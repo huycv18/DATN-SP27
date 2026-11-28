@@ -117,7 +117,7 @@ Hệ thống cốt truyện giữ bối cảnh, năm chương, nhân vật truy�
 
 | Tên [TẠM] | Mã (gd-character) | Vai | Xuất hiện |
 |---|---|---|---|
-| Noor Haddad, Jonas Weber, Mei Tanaka, Tariq Bello | PC-1 đến PC-4 | Bốn hồ sơ mặc định của tổ Ember: kíp vận hành trạm, không có nghề riêng (nhân vật người chơi, đổi tên được) | Chương 1 |
+| Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle | PC-1 đến PC-4 | Bốn hồ sơ mặc định của tổ Ember: kíp vận hành trạm, không có vai trò riêng (nhân vật người chơi, đổi tên được) | Chương 1 |
 | Ingrid Halvorsen | RS-1 | Người vớt: Kỹ sư, xưởng | Chương 1, Station Cinder |
 | Linh Tran | RS-2 | Người vớt: Thông dịch viên, khoang liên lạc và cảng | Chương 1, Station Cinder |
 | Rafael Ortega (Rafa) | RS-3 | Người vớt: Hoa tiêu, khoang dẫn đường và bến Skiff | Chương 2, Station Wick |
@@ -538,9 +538,33 @@ Hồ sơ ngoại hình và yêu cầu art do gd-character giữ ở `ho-so-nhan-
 
 #### Tổ Ember (nhân vật người chơi) `MVP`
 
-- Bốn hồ sơ mặc định: Noor Haddad, Jonas Weber, Mei Tanaka, Tariq Bello. Cả bốn là kíp vận hành trạm, không ai là chuyên gia. Chuyên gia là những người vớt.
+- Bốn hồ sơ mặc định: Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle. Cả bốn là kíp vận hành trạm, không ai là chuyên gia. Chuyên gia là những người vớt.
 - Người chơi chọn một hồ sơ và đổi tên được. Hồ sơ không ai chọn mà rơi vào buồng hỏng thì là người đã chết, tên trên buồng giữ tên mặc định.
 - Nhân vật người chơi không có lời thoại riêng. Nhân vật khác gọi họ bằng tên người chơi đặt, hoặc gọi chung là "Ember".
+
+**Tính cách bốn hồ sơ mặc định** (GD-079) `MVP`
+
+Tính cách của PC chỉ hiện qua kênh không phải lời thoại: idle trong trạm, biểu cảm, mô tả preset, cách người vớt nhắc. Không có câu nói nào của PC. Nghề cũ thuộc kíp vận hành của Cradle, chỉ là nền, không ai thành chuyên gia: mở tính năng trạm vẫn là việc của người vớt. Bốn người chung một khuôn: nền là người thường làm việc ở hậu trường con tàu, hài đến từ tính cách chứ không từ câu đùa.
+
+| Mã | Tên, quốc gia | Giới tính, tuổi | Da và tóc | Nghề cũ trên Cradle (chỉ là nền) | Vai trong nhóm | 3 nét tính cách | Thói quen nhìn thấy (idle đứng tại chỗ) | Nét mặt | Nhãn |
+|---|---|---|---|---|---|---|---|---|---|
+| PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Da sáng ngả vàng nhạt, tóc đen dài ngang vai búi gọn dưới mũ | Nhân viên trực ca ở khu ngủ đông | Người truyền lửa | Nhiệt huyết, lạc quan lì, làm trước nghĩ sau | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai rồi ngẩng nhìn ra xa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng | MVP |
+| PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Da sáng, tóc nâu rối, râu lún phún | Nhân viên bảo trì băng tải và cửa khoang ở kho Cradle | Chỗ dựa | Điềm tĩnh, trung thành, chậm một nhịp | Khoanh tay đứng yên lâu, thỉnh thoảng đẩy gọng kính dù kính không trượt | Mắt hiền sau kính, hơi gù khi nghe, gật chậm | MVP |
+| PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Da sáng, tóc đen ngắn bồng | Nhân viên dịch vụ khu ở tập thể của đoàn | Cây hài | Tò mò, bốc đồng, nghĩ ra trò lạ | Vỗ balo hai cái, nhún tại chỗ rồi xoay tròn nhìn quanh | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác | Sau MVP |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Da sáng có tàn nhang, tóc nâu đỏ buộc đuôi thấp gọn trong mũ | Nhân viên bốc xếp ở bến hàng Cradle | Bộ não | Cẩn thận, hay lo, lên kế hoạch trước | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | Mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen | Sau MVP |
+
+Ghi chú để bốn người khác nhau và không trùng người vớt:
+
+- Bốn người ngang nhau về luật (Lead chốt 2026-11-25): cùng chỉ số, cùng kỹ năng, không vai trò riêng. Bảng trên chỉ là nền để art dựng asset, không đồ vật hay thói quen nào gợi một vai gameplay. Nghề cũ chỉ là nền, không cấp lợi thế nào.
+- Vai trong nhóm theo khung 4 vai tâm lý (Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`): Người truyền lửa, Chỗ dựa, Cây hài, Bộ não. Vai chỉ hiện qua hình khối, dáng, idle, biểu cảm và mô tả preset, không phải vai gameplay. PC không có lời thoại nên nhóm không diễn với nhau theo kịch bản. Vai phát huy ở màn chọn preset và khi 2 đến 4 người đứng cạnh nhau trong co-op.
+- Trục khác nhau: Việt hăng (đấm tay, ngẩng nhìn xa), Jonas vững (khoanh tay đứng yên), Mei nảy (nhún, xoay tròn), Niamh lo (liếc đồng hồ Oxy, gãi gáy). Mỗi người một nhịp idle riêng nên hai người cùng đứng trong trạm vẫn tách nhau, kể cả khi tô đen.
+- Không trùng người vớt: không ai thẳng và khô như Ingrid, không ai lịch sự bối rối như Linh, không ai mê tín như Rafa, không ai nói chuyện với vật như Amara, không ai ồn như Yusuf. Hồ sơ PC im lặng, người vớt là người nói.
+- Hài nhẹ: Jonas đẩy kính khi kính không trượt, Mei vỗ balo giữa cảnh hỏng, Niamh liếc đồng hồ Oxy khi bình còn đầy, Việt đấm tay hăng hái giữa lúc căng. Không câu đùa nào, không dùng ở mốc mất mát.
+- Biểu cảm 8 loại (`ho-so-nhan-vat.md` 2b.1) là bộ chung. Mỗi hồ sơ có biểu cảm "bình thường" đặt khác nhau như cột Nét mặt ở trên, và cùng một sự kiện thì thời gian giữ biểu cảm khác nhau. Các hoạt cảnh idle ở bảng là clip đứng tại chỗ, tắt được trong tùy chọn, không chạy khi đang điều khiển.
+- Mô tả ngắn trên màn chọn preset (không phải lời của PC, ghi ngôi thứ ba, tối đa 80 ký tự, ví dụ trình gd-ux): Việt "Nhiệt huyết, lạc quan. Làm trước, nghĩ sau." Jonas "Điềm tĩnh, trung thành. Chậm một nhịp." Mei "Tò mò, bốc đồng. Luôn có trò mới." Niamh "Cẩn thận, hay lo. Luôn có kế hoạch B." Màn chọn luôn kèm một dòng cố định: "Bốn hồ sơ giống nhau về chỉ số và kỹ năng."
+- Người vớt nhắc tới họ qua nét nhìn thấy, không qua lời của PC. Ví dụ hướng: Ingrid nhận xét người hay đấm tay giữa lúc căng là người không chịu căng theo, Linh nhận xét người hay liếc đồng hồ Oxy là người lo hộ cả trạm, Yusuf mời trà người đang xoay tròn nhìn quanh. Chỉ nhắc nét của hồ sơ đang có người chơi dùng, gọi theo tên người chơi đặt (luật 14). Hồ sơ buồng hỏng không được người vớt nhắc tên.
+- Buồng của người đã mất đóng nắp thành hòm: nắp kim loại kín che mặt kính, biển tên gắn trên nắp. Một asset hòm dùng chung cho mọi buồng tắt, tên trên biển là chữ của game, không vẽ vào ảnh. Bấm vào hòm hiện tên và dòng ở mục "Dòng trên buồng đã tắt" (cuối file), không thêm cảnh. Người chơi đọc ra ai đã mất qua biển tên.
+- Người vào sau (luật 11 mục 2, biến thể B, đặt tên mới) dùng chung thói quen và idle của slot, vì thói quen gắn với hình preset chứ không gắn với người chơi. Người chơi nhập vai tự do: tính cách chỉ là nền nhìn thấy, không ép hành vi hay kỹ năng.
 
 #### Năm người vớt
 
@@ -608,7 +632,7 @@ Cảnh tỉnh dậy theo số người tỉnh dậy ban đầu host chọn (C2):
 | 4 | Cả bốn buồng mở. Không có buồng tắt | Như trên |
 
 - Cảnh dài như nhau với mọi số người. Không nhân vật nào nói thay người chơi.
-- Buồng tắt bấm vào được: hiện tên người trong buồng và một dòng (bảng "Dòng trên buồng đã tắt của Ember" ở mục 13). Không bắt buộc, không phải vật manh mối.
+- Buồng tắt đóng nắp thành hòm có biển tên (hòm dùng chung, mục Tính cách bốn hồ sơ mặc định). Bấm vào hòm: hiện tên người trong buồng và một dòng (bảng "Dòng trên buồng đã tắt của Ember" ở mục 13). Không bắt buộc, không phải vật manh mối.
 - Chơi bốn người thì Ember không có buồng tắt. Người chơi gặp buồng tắt lần đầu ở Station Cinder (MM1.3), nên không thiếu nhịp mất mát.
 
 Người chơi vào sau (C2):
@@ -1014,7 +1038,7 @@ Nguồn tra:
 | Nơi khác (tên vùng do gd-world giữ) | Ember Anchorage, Shepherd Belt, Glass Nebula, Veyl Waypost, Warden Rig, The Hearth |
 | Chủng tộc | The Veyl (tên chung), Oru, Sennari, Brakk, Aelith, Kesh |
 | Sinh vật | Driftlife. Tên loài và boss đã chốt ở combat-driftlife.md |
-| Tổ Ember | Noor Haddad, Jonas Weber, Mei Tanaka, Tariq Bello |
+| Tổ Ember | Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle |
 | Người vớt | Ingrid Halvorsen, Linh Tran, Rafael Ortega, Amara Okafor, Yusuf Demir |
 | Người khác | Odile Laurent, Bram Kowalski, Elias Vance, Wren |
 | Thương nhân | Tikko, Ilsume (tên giả của Sevra Ilvane), Vaeth, Dromm, Nhem |
@@ -1180,18 +1204,18 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 
 ### Dòng trên buồng đã tắt của Ember `MVP`
 
-Hiện khi người chơi bấm vào một buồng tắt (mục 2.7). Hồ sơ nào có người chơi dùng thì không có dòng này.
+Hiện khi người chơi bấm vào hòm của một buồng tắt (mục 2.7). Hồ sơ nào có người chơi dùng thì không có dòng này.
 
 | Mã | Hồ sơ | Dòng |
 |---|---|---|
-| SO_BUONG_PC1 | Noor Haddad | Noor Haddad. Buồng tắt khi trạm còn trôi. |
+| SO_BUONG_PC1 | Nguyễn Việt | Nguyễn Việt. Buồng tắt khi trạm còn trôi. |
 | SO_BUONG_PC2 | Jonas Weber | Jonas Weber. Không tỉnh lại. |
 | SO_BUONG_PC3 | Mei Tanaka | Mei Tanaka. Buồng mất khí giữa giấc ngủ. |
-| SO_BUONG_PC4 | Tariq Bello | Tariq Bello. Đèn buồng tắt trước khi trạm gọi dậy. |
+| SO_BUONG_PC4 | Niamh Doyle | Niamh Doyle. Đèn buồng tắt trước khi trạm gọi dậy. |
 
 ## 14. Khối GAME STORY (dán vào một ô Sheet)
 
-Khi tỉnh khỏi giấc ngủ đông, Noor Haddad phát hiện trạm Ember đang trôi giữa xác Cradle, con tàu mẹ từng đưa đoàn di cư rời Trái Đất để đến Solace. Cùng những người sống sót, Noor thu hồi vật liệu để sửa trạm và tìm cách tiếp tục hành trình. Khi lần theo tọa độ cũ, họ phát hiện The Wardens đang phong tỏa bãi vỡ. Trong một chuyến đi, cả nhóm cứu được Sevra Ilvane, người thừa kế của Sennar đang sống dưới vỏ bọc thương nhân. Cô tiết lộ rằng Daskel, kẻ đã lật đổ cha cô, dùng một hồ sơ khảo sát giả để dụ Cradle vào ổ phục kích. Mang mối hận từ cuộc chiến cũ, hắn biến đoàn di cư thành kẻ thù chung để củng cố quyền lực ở Sennar. Tổ Ember quay lại Cradle và tìm được bản ghi xác nhận con tàu đã phát hiện tọa độ giả ngay trước khi bị tấn công. Họ chuyển bằng chứng cho Sevra, rồi giữ chân Daskel tại Warden Rig để lực lượng của cô có thời gian giành quyền kiểm soát ở Sennar. Daskel bị bắt, vòng phong tỏa được dỡ bỏ và những con tàu cứu hộ bắt đầu tìm kiếm các buồng ngủ đông còn tín hiệu. Sevra trao cho Ember tọa độ của một hành tinh có sự sống. Sau khi tự kiểm tra tọa độ trên bản đồ sao thu được ở Warden Rig, cả kíp nhả neo, đưa trạm rời bãi vỡ để tiếp tục hành trình tìm một nơi định cư.
+Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember đang trôi giữa xác Cradle, con tàu mẹ từng đưa đoàn di cư rời Trái Đất để đến Solace. Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm và tìm cách tiếp tục hành trình. Khi lần theo tọa độ cũ, họ phát hiện The Wardens đang phong tỏa bãi vỡ. Trong một chuyến đi, cả nhóm cứu được Sevra Ilvane, người thừa kế của Sennar đang sống dưới vỏ bọc thương nhân. Cô tiết lộ rằng Daskel, kẻ đã lật đổ cha cô, dùng một hồ sơ khảo sát giả để dụ Cradle vào ổ phục kích. Mang mối hận từ cuộc chiến cũ, hắn biến đoàn di cư thành kẻ thù chung để củng cố quyền lực ở Sennar. Tổ Ember quay lại Cradle và tìm được bản ghi xác nhận con tàu đã phát hiện tọa độ giả ngay trước khi bị tấn công. Họ chuyển bằng chứng cho Sevra, rồi giữ chân Daskel tại Warden Rig để lực lượng của cô có thời gian giành quyền kiểm soát ở Sennar. Daskel bị bắt, vòng phong tỏa được dỡ bỏ và những con tàu cứu hộ bắt đầu tìm kiếm các buồng ngủ đông còn tín hiệu. Sevra trao cho Ember tọa độ của một hành tinh có sự sống. Sau khi tự kiểm tra tọa độ trên bản đồ sao thu được ở Warden Rig, cả kíp nhả neo, đưa trạm rời bãi vỡ để tiếp tục hành trình tìm một nơi định cư.
 
 ## Lệch với vai khác (cập nhật ở vòng QA 2, 2026-11-20)
 
@@ -1213,7 +1237,7 @@ Khi tỉnh khỏi giấc ngủ đông, Noor Haddad phát hiện trạm Ember đa
 - gd-quan: luật 38 (lần hai và lần ba của TA08 chờ mốc), luật 15 (quest của Linh là KH06 và KH07), luật 14 (Hồi sức), tên TA02 và TA09.
 - gd-ux: giới hạn ký tự của hộp thoại, radio, bong bóng, dòng Sổ tay và lời theo trạng thái, tên Sổ tay, cảnh sau giờ giao thương, bước T29, thẻ tên chương.
 - gd-combat: vai truyện và vị trí của BS-1 tới BS-5, loài mang thẻ, cỡ M cho mốc C2.4.
-- gd-character: cảnh đến của người vào sau, bốn hồ sơ người chơi không có nghề riêng.
+- gd-character: cảnh đến của người vào sau, bốn hồ sơ người chơi không có vai trò riêng.
 
 ## Điểm tự quyết (gd-story, để GDM gom vào log)
 
@@ -1292,7 +1316,7 @@ Khi tỉnh khỏi giấc ngủ đông, Noor Haddad phát hiện trạm Ember đa
 | 2026-11-20 | Viết lại chương 4, chương 5 và kết theo Solace là thông tin mồi và kết mở. Khớp boss, khe manh mối, quest sửa khoang, loại tàu với file của các vai khác | Khung đổi B4, B9, B11, K10 sau khi Lead chốt kết mở. File các vai khác có sau bản đầu | gd-story |
 | 2026-11-20 | Thêm mục 2.9 gieo nghi ngờ về Solace ở chương 1 tới 3, hai vật manh mối MM3.6 và MM3.7. Khớp ID vật kể chuyện STY và luật V4 của gd-items (bản cuối: vật nhiệm vụ chiếm túi, mất thì về vị trí gốc), loài mang thẻ DL-X05 của gd-combat, lý do mở Vành đai trong của gd-world | Tin cập nhật của GDM và tin trả lời của gd-items, gd-combat, gd-world, gd-quan | gd-story |
 | 2026-11-20 | Đợt 1b: quest của Kỹ sư mở thêm Súng lưới cho loài nhỏ ở chương 1, chương 2 đổi thành nuôi và bắt sống loài lớn. Ghi kết quả GDM xử 8 phản biện. Gỡ dấu chờ gd-character | Khung sửa lần 2, log GDM dòng 43 đến 49 | gd-story |
-| 2026-11-20 | Gỡ dấu chờ gd-ux (bước T02, T29, T30, màn UI-19 và UI-53). Giữ tên cũ của vụ phục kích, đưa phương án đổi tên xuống mục 10. Ghi rõ Odile tin Solace tới chương 4. Bốn hồ sơ người chơi không có nghề riêng | Tin của gd-ux, lỗi validator của gd-tech, mục lệch của gd-character | gd-story |
+| 2026-11-20 | Gỡ dấu chờ gd-ux (bước T02, T29, T30, màn UI-19 và UI-53). Giữ tên cũ của vụ phục kích, đưa phương án đổi tên xuống mục 10. Ghi rõ Odile tin Solace tới chương 4. Bốn hồ sơ người chơi không có vai trò riêng | Tin của gd-ux, lỗi validator của gd-tech, mục lệch của gd-character | gd-story |
 | 2026-11-20 | Thêm cột Kênh cho 36 câu mẫu, cắt VO_MAR_01 và VO_BRA_03 xuống dưới 60 ký tự. Script soát kiểm giới hạn theo kênh | gd-ux chốt story.box 80, story.radio 60, story.bubble 60 | gd-story |
 | 2026-11-20 | Đính chính sàn ngày chương 5 từ 4 xuống 3 (tổng 25). Ghi kết quả sim của gd-economy và bảng bốn chỗ hạ sàn được, chưa áp | Tin của gd-economy, tự soát lại bảng sàn | gd-story |
 | 2026-11-20 | Luật 21 khớp luật 25 và 26 của `ux-ui.md`: cảnh sau giờ giao thương phát ở màn Kết thúc giờ giao thương hoặc Cuối ngày, khi giờ giao thương đang chạy không cảnh nào chặn màn của ai. Thêm năm thẻ tên chương | Tin của gd-ux | gd-story |
@@ -1308,6 +1332,11 @@ Khi tỉnh khỏi giấc ngủ đông, Noor Haddad phát hiện trạm Ember đa
 | 2026-11-23 | Sửa câu văn theo đánh giá humanizer (production/reports/2026-11-23-humanizer-gdd.md): bỏ lịch sử trong thân luật, phủ định thừa, câu chốt lặp. Không đổi luật, số, ID. Bảng mốc ở đầu file bỏ cột Trước, giá trị cũ: C3.7 là cú lật Driftlife bản trước, C3.8 là tàu TA08 cập bến lần thứ ba, C4.6 là nguồn ẩn danh (Nhem ở N4), C4.7 là ngày kế tiếp sau C4.5, C5.1 là tàu TA06 cập bến, C5.2 là ngày kế tiếp sau C5.1, C5.6 là nộp bản đồ sao thật. Mục 5 bỏ câu kể lịch sử sàn ngày (bản đầu 6, 5, 8, 3, 4, chương 1 sửa thành 7 ở vòng QA 2) | Báo cáo humanizer GDD của GDM | GDM |
 | 2026-11-23 | Theo rà chéo Sheet nhóm C (qa/2026-11-23-ra-cheo-C.md): Station Cinder ghi rõ buồng Ingrid và Linh còn chạy, hai buồng khác đã tắt. Không đổi luật | Báo cáo humanizer GDD của GDM | GDM |
 | 2026-11-23 | Mục 9: dòng Kết ghi điều nguồn C4 nói (Epilogue: Friends sau chương 7, chỉ qua tóm tắt tìm kiếm), dòng Số chương ghi 7 chương tính cả prologue (C3). Không đổi luật | Lead giao sửa 8 chỗ lệch mục 9 (production/reports/2026-11-23-teardown-dot12.md) | gd-research |
+| 2026-11-25 | Thêm bảng tính cách PC-1 đến PC-4 (nghề cũ, quốc gia, 3 nét, thói quen, gợi ý dáng và mặt, vật để lại khi buồng hỏng) ở mục Tổ Ember. Không đổi luật lời thoại, tên, slot, màu | GD-079, Lead yêu cầu bổ sung tính cách PC | gd-story |
+| 2026-11-25 | Lượt 2 GD-079: đổi đội hình PC theo Lead. PC-1 nam Việt Nam Lê Quốc Bảo (Lead sửa cùng ngày: nam chính, PC-4 thành nữ) thay hồ sơ PC-1 cũ, PC-4 nữ Niamh Doyle (Ireland) thay hồ sơ PC-4 cũ, Jonas và Mei giữ tên. Bảng thêm giới tính, tuổi, da và tóc, nét mặt, nhãn. Bỏ đồ vật và thói quen gợi vai (hộp y tế, đếm khẩu phần, hướng dẫn, đếm khóa). Đổi tên ở truyện kể, dòng buồng tắt, khối GAME STORY | Lead chốt 2026-11-25: bốn người ngang luật, nhân vật chính là người Việt | gd-story |
+| 2026-11-25 | Lead đặt tên PC-1 là Nguyễn Việt (gọi ngắn Việt), thay Lê Quốc Bảo | GD-079 | GDM |
+| 2026-11-26 | Bảng tính cách PC theo khung 4 vai tâm lý: thêm cột Vai trong nhóm (Việt Người truyền lửa, Jonas Chỗ dựa, Mei Cây hài, Niamh Bộ não), đổi 3 nét, idle, nét mặt, mô tả preset, ví dụ người vớt nhắc. Không đổi luật, tên, slot, màu | Lead duyệt `de-xuat-4-pc-vai-tam-ly.md` | GDM |
+| 2026-11-26 | Bỏ 4 vật để lại khi buồng hỏng (sổ, kính, thú bông, găng) và cột của nó. Buồng người đã mất đóng nắp thành một hòm dùng chung có biển tên, giữ 4 dòng SO_BUONG. Lead: "khi chết thì cho đóng hòm hết", chốt "Đổi sang hòm" | GD-078 | GDM |
 
 ### Lệch đã xong (chuyển từ mục Lệch với vai khác, 2026-11-23)
 

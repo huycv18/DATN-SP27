@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { kiem } from './validate-gdd.mjs';
+import { trichNhanVat, trichDriftlife, rutGonWiki, dung as dungWiki, choArtifact } from './xuat-wiki.mjs';
 
 let ok = 0;
 const t = (ten, fn) => { fn(); ok++; console.log(`ĐẠT  ${ten}`); };
@@ -334,5 +335,61 @@ t('validate-gdd: bắt cụm phản diện cũ ở GDD và TSV Sheet, bỏ qua �
   } finally { rmSync(goc, { recursive: true }); }
   function TABS_DEM(r, dem) { return SC2.TABS.map((tab) => dem(tab)); }
 }
+
+// xuat-wiki: ghép nhiều bảng vào một nhân vật theo Mã và theo bí danh, tách tên phụ, bắt khuôn thiếu chỗ dữ liệu.
+t('xuat-wiki: ghép bảng theo Mã và theo tên, tách tên phụ', () => {
+  const hs = '### 2b.2 Người vớt\nGhi chú nhóm.\n\n| Mã | Tên | Màu nhận diện | Nhãn |\n|---|---|---|---|\n| RS-3 | Rafael Ortega (Rafa) | Đỏ `#B8665C` | Sau MVP |\n\n'
+    + '| Tên | Chương |\n|---|---|\n| Rafa | 2 |\n\n### 2b.4 The Wardens\n| Mã | Tên | Nhãn |\n|---|---|---|\n| WD-P1 | Daskel, danh xưng First Warden | Sau MVP |\n';
+  const l = trichNhanVat(hs, '');
+  const g = (ten) => l.nhom.find((x) => x.ten === ten);
+  const rs = g('Người vớt').muc[0];
+  assert.equal(rs.ten, 'Rafael Ortega'); assert.equal(rs.tenPhu, 'Rafa'); assert.equal(rs.mau, '#B8665C');
+  assert.deepEqual(rs.phan.flatMap((p) => p.truong).find(([h]) => h === 'Chương'), ['Chương', '2']);
+  assert.deepEqual(g('Người vớt').ghiChu, ['Ghi chú nhóm.']);
+  const wd = g('The Wardens').muc[0];
+  assert.equal(wd.ma, 'WD-P1'); assert.equal(wd.ten, 'Daskel'); assert.equal(wd.tenPhu, 'danh xưng First Warden');
+  assert.match(dungWiki('<script>const D = /*DATA*/null</script>', [l]), /"Rafael Ortega"/);
+  assert.throws(() => dungWiki('<html>', [l]), /DATA/);
+});
+t('xuat-wiki: cột khóa không phải cột đầu, ô nhiều mã, mã lặp thành bảng con, nguồn phụ chỉ ghép', () => {
+  const chinh = '### Danh mục\n| ID | Tên | Dải | Nhãn |\n|---|---|---|---|\n| DL-G01 | Driftmoth | Vành đai ngoài | MVP |\n| DL-G03 | Latchjaw | Vành đai ngoài | Sau MVP |\n\n'
+    + '### Đòn\n| Loài | Đòn | DMG |\n|---|---|---|\n| DL-G03 | Đớp | 12 |\n| DL-G03 | Cắn | 5 |\n\n'
+    + '### Di chuyển\n| Loài | Tốc độ |\n|---|---|\n| DL-G01, DL-G03 (Hiền) | 1,5 |\n';
+  const phu = '### Danh sách tham chiếu sinh từ script\n- Loài Driftlife và hệ số (ghi chú). Cột Số\n\n| Số | Mã gd-combat | Hệ số k |\n|---|---|---|\n| 111 | DL-G01 | 0,45 |\n| 115 | DL-M05 | 0,5 |\n';
+  const l = trichDriftlife(chinh, phu);
+  const ds = l.nhom.flatMap((g) => g.muc);
+  assert.deepEqual(ds.map((m) => m.ma), ['DL-G01', 'DL-G03']);
+  const [moth, jaw] = ds;
+  assert.deepEqual(moth.phan.map((p) => p.ten), ['Danh mục', 'Di chuyển', 'Loài Driftlife và hệ số']);
+  assert.deepEqual(jaw.phan.find((p) => p.ten === 'Di chuyển').truong, [['Tốc độ', '1,5']]);
+  assert.deepEqual(jaw.bangCon, [{ ten: 'Đòn', head: ['Đòn', 'DMG'], rows: [['Đớp', '12'], ['Cắn', '5']] }]);
+  assert.equal(l.nhom[0].ten, 'Vành đai ngoài');
+});
+t('xuat-wiki: bản tra cứu loại trường nội bộ và giữ mã để dẫn sang mục liên quan', () => {
+  const muc = (ma, truong, tenPhu = '') => ({ ma, ten: ma, tenPhu, nhan: 'MVP', anh: '', phan: [{ ten: 'Nguồn', truong }] });
+  const loai = (id, ...muc) => ({ id, ten: id, nhom: [{ ten: 'Nhóm', muc, ghiChu: ['Ghi chú nội bộ'] }] });
+  const ds = rutGonWiki([
+    loai('nhan-vat',
+      muc('PC-1', [['Tên, quốc gia', 'Nguyễn Việt, Việt Nam'], ['Tỉ lệ preset', '1,2'], ['3 nét tính cách', 'Nhiệt huyết']]),
+      muc('TR-2', [['Chủng', 'Sennari']], 'Tên giả để lộ danh tính')),
+    loai('driftlife', muc('DL-G01', [['Sinh lực', '10'], ['Bắt sống', 'Có'], ['Khi bắt hoặc sinh thiết', 'LIV-111']])),
+    loai('vat-pham',
+      muc('SLV-101', [['Bảng rơi (ID, trọng số, số lượng mỗi lần)', 'RES-101 w60 x1, RES-102 w40 x1'], ['GTĐ kỳ vọng', '1,1']]),
+      muc('RES-101', [['Nguồn nhận', 'SLV-101 (gd-world)'], ['Nguồn tiêu', 'Sửa khoang (tram-va-cang.md mục 2.6c)'], ['Khối', '1']])),
+  ]).flatMap((l) => l.nhom[0].muc);
+  const truong = (m) => m.phan.flatMap((p) => p.truong);
+  assert.deepEqual(truong(ds[0]), [['Quốc gia', 'Việt Nam'], ['Tính cách', 'Nhiệt huyết']]);
+  assert.equal(ds[1].tenPhu, '');
+  assert.deepEqual(truong(ds[2]), [['Bắt sống', 'Có'], ['Khi bắt hoặc sinh thiết', 'LIV-111']]);
+  assert.deepEqual(truong(ds[3]), [['Có thể nhận', 'RES-101, RES-102']]);
+  assert.deepEqual(truong(ds[4]), [['Cách nhận', 'SLV-101'], ['Dùng để', 'Sửa khoang'], ['Khối', '1']]);
+});
+t('xuat-wiki: bản Artifact bỏ thẻ khung, body thành div, ảnh về anh/', () => {
+  const html = '<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="x">\n<title>W</title>\n</head>\n<body class="a b">\n<img src="../../../art/C/05-nhan-vat/demo-pc/pc1.webp">\n</body>\n</html>\n';
+  const ra = choArtifact(html);
+  assert.ok(ra.startsWith('<title>W</title>'));
+  assert.ok(ra.includes('<div class="a b">') && ra.includes('src="anh/pc1.webp"'));
+  assert.ok(!/<(html|head|body|meta)\b/i.test(ra));
+});
 
 console.log(`\n${ok} phép kiểm ĐẠT.`);

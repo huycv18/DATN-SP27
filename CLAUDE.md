@@ -17,11 +17,20 @@ Một câu: tỉnh dậy trên trạm hỏng giữa bãi vỡ của tàu mẹ, m
 | Nhóm | 1 Game Designer, 4 Game Developer, 1 Artist 2D |
 | Cách định nghĩa | Lead đưa ý tưởng, phòng cùng phát triển, chốt từng bước |
 
+## Hai repo của dự án
+
+| Repo | Là gì | Máy công ty |
+|---|---|---|
+| `huycv18/DATN-SP27` (repo này) | Thiết kế: GDD, sim, tool thiết kế, art direction. Phòng Game Designer làm ở đây | `D:\DATN SP27` và các worktree |
+| `huyhao27/The-Novent` | Code game Unity, là sản phẩm cuối. Asset nằm ở submodule `Assets/NoventAssets` (repo private `huyhao27/the-novent-assets`) | `D:\GitHub\The-Novent` |
+
+The-Novent có bộ `.claude/` riêng (luật code, skill, hook), làm trong repo đó thì theo `.claude/CLAUDE.md` của nó. Phòng Game Designer không sửa code gameplay ở The-Novent, chỉ bàn giao yêu cầu và data.
+
 Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ hoặc Remote Control, phiên Đám mây chỉ làm được tài liệu và script.
 
 ## Quy tắc cho mọi phiên (kể cả phiên đám mây, vốn không đọc CLAUDE.md global của máy)
 - Trả lời tiếng Việt có dấu, thuật ngữ kỹ thuật giữ tiếng Anh. Kết luận trước, ngắn. Không emoji, không gạch dài, chỉ dùng "-". Số liệu để trong bảng.
-- Không push khi chưa được bảo. Không --no-verify. Commit đứng tên Huy, không thêm Co-Authored-By.
+- Nhánh claude-cty: tự commit khi việc đã qua cổng máy và tự push nhánh claude-cty lên origin ngay sau đó, không cần hỏi (Lead 2026-11-25: "tự động commit và push"). Nhánh khác và `main` vẫn chỉ push khi Lead bảo. Không --no-verify. Commit đứng tên Huy, không thêm Co-Authored-By.
 - Tri thức dự án ghi vào file trong repo (CLAUDE.md, DECISIONS.md), không để trong memory của máy.
 
 ## DECISIONS (repo)
@@ -30,6 +39,9 @@ Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ ho�
 - 2026-11-19: Làm từ xa bằng Remote Control vào máy công ty (desktop, không pin). Phiên mới tự nối Remote Control. Tắt sleep khi cắm điện (standby-timeout-ac 0) để lúc nào cũng remote được.
 - 2026-11-19: Cài phòng Game Designer (skill gd-department) vào repo, chuyển khung Puzzle mobile sang game indie. Quyết định của phòng ghi tiếp ở `production/DECISIONS.md`, của game ở `projects/space-salvage/DECISIONS.md`.
 - 2026-11-20: Tách nhánh theo máy và công cụ (Lead: "tách 3 nhánh cho 1 Claude trên công ty, 1 Claude trên Laptop Ahy G15, 1 CodeX trên công ty"). Bảng và luật ở mục Nhánh theo máy dưới đây.
+- 2026-11-25: Tách nhánh `art` từ `main` (Lead: "tách 1 nhánh art ra cho t"), worktree `D:\DATN-SP27-art`. Theo luật chung của bảng nhánh.
+- 2026-11-25: Lead: "tự động commit và push". Phiên `claude-cty` tự commit khi qua cổng máy và tự push nhánh `claude-cty`. Không áp cho `main` và nhánh khác.
+- 2026-11-27: Lead làm rõ hai repo: DATN-SP27 phục vụ việc GDD, The-Novent (`huyhao27/The-Novent`) là repo code game, sản phẩm sau này. Unity project đã có ở The-Novent, thay giả định "chưa tạo Unity project" ngày 2026-11-19. Bảng ở mục Hai repo của dự án.
 
 ## Nhánh theo máy
 
@@ -39,12 +51,13 @@ Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ ho�
 | `claude-cty` | Claude Code | Công ty | `D:\DATN-SP27-claude` (worktree) |
 | `codex-cty` | Codex | Công ty | `D:\DATN-SP27-codex` (worktree) |
 | `claude-g15` | Claude Code | Laptop Ahy G15 | bản clone trên laptop |
+| `art` | Việc art (asset 2D, art direction, ảnh mẫu) | Công ty | `D:\DATN-SP27-art` (worktree) |
 
 - Mỗi phiên chỉ commit vào nhánh của mình. Mở phiên: kiểm `git branch --show-current` đúng nhánh trong bảng, rồi `git merge main` để lấy việc mới.
 - Mỗi việc GD-### chỉ một nhánh làm. Ghi tên nhánh vào cột Agent của `production/BACKLOG.md` khi nhận việc. Một tab Sheet chỉ một nhánh dán tại một thời điểm.
 - Gộp vào `main` khi việc đã qua cổng máy (`selftest.mjs`, `validate-gdd.mjs`, `doi-chieu-sheet.mjs` cho tab vừa dán) và gd-qa ĐẠT. Xung đột ở file luật thì dừng, báo Lead, không tự chọn một bên.
-- Laptop và máy công ty trao đổi qua GitHub, nên mỗi lần push nhánh hay `main` phải được Lead bảo.
-- Hai worktree trên máy công ty dùng chung một `.git`. Không checkout nhánh của phiên khác. Không xóa worktree khi chưa hỏi Lead.
+- Laptop và máy công ty trao đổi qua GitHub, nên mỗi lần push nhánh hay `main` phải được Lead bảo. Riêng `claude-cty` tự push sau mỗi commit (2026-11-25).
+- Các worktree trên máy công ty dùng chung một `.git`. Không checkout nhánh của phiên khác. Không xóa worktree khi chưa hỏi Lead.
 
 ---
 
