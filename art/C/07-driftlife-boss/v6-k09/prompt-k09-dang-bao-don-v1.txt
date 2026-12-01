@@ -1,0 +1,20 @@
+Concept art pose sheet for a video game, ONE landscape image (16:9), plain white background.
+Follow the drawing style of the FIRST attached image exactly: anime cel illustration, thin even dark outlines, flat color fills with ONE flat shadow tone, no gradients, white background. Do NOT redraw the human characters of that image.
+The SECOND attached image shows the creature designs to keep: reuse the exact same ARC EEL design (dark steel-blue S-curve eel, glowing aqua side stripes and eyes, pointed lower jaw, flat dorsal fin) and the exact same STING KRILL design (small dark segmented mantis-shrimp creature, two hooked spiked claws, head crest, fan tail, aqua belly lights, translucent sail scales). Do not copy the human, Driftmoth or Skitter Ray.
+
+Draw the ATTACK WARNING POSES ("telegraph" poses) of two creatures, in two rows, each pose with a tiny clean label. 3/4 view from above at about 45 degrees. The warning color is drawn as flat bright shapes on the body, no soft glow gradient. Reading rule: a player must understand in one second "this one is about to hit me". Also add a small silhouette thumbnail (solid black, about 50 px tall) next to each pose to prove each creature is readable when tiny.
+
+ROW 1, ARC EEL (the same size in every pose, long body):
+1. ALERT: head raised toward the viewer, body coiled in a tight S, dorsal fin raised into a saw-tooth crest, eyes brighter. NO warm color yet.
+2. BITE WIND-UP (label BITE WARNING): body pulled back like a compressed spring, jaw slightly open, the jaw glows AMBER-YELLOW (#FFB020) and the amber spreads over the head and front of the body.
+3. BITE LUNGE: body stretched fully straight like a spear, jaw wide open, amber kept on the head, thin motion streaks behind.
+4. RING DISCHARGE WIND-UP (label RING WARNING): body curled into an almost closed ring around its center, the side stripes glowing RED (#FF3B30) from the head backwards, the whole body flashing red; draw a faint flat circle on the ground around it to show the danger zone.
+5. RECOVER after discharge: body stretched limp and soft, all stripes dark, jaw closed, clearly weak and vulnerable.
+
+ROW 2, STING KRILL (small, drawn bigger here for clarity, a tiny scale bar showing it is 0.4 unit long):
+1. DRIFT: swimming calmly, legs paddling, claws folded, tiny amber dots at the claw tips.
+2. LUNGE WARNING: body bent into a C shape, hooked claws pulled back to charge, claw tips glow AMBER-YELLOW (#FFB020) and the amber spreads over the front half of the body.
+3. LUNGE: body stretched straight into an arrow, claws forward, motion streaks.
+4. A SWARM: five small krill in a dense dark cluster, only one of them lit up amber, to show how the warning stands out inside the swarm.
+
+Palette: dark blue-black bodies, aqua-teal glow for normal state, amber-yellow and red ONLY for warning. Do not use bone-white plus acid-green together anywhere. No other text, no watermark.

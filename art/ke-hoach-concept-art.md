@@ -194,9 +194,9 @@ Người dùng: "Tạo nhiều Phiên để chúng có thể gen nhiều loại 
 | gen-k18-k13 | K18 8 khoang Ember, K13 Cinder | `C/06-moi-truong/v6-k18-k13/` | **Duyệt 2026-12-02:** mặt bằng Ember `so-do-ember-v2-1.png` làm khung cho K18. Đang triển khai tiếp K18. K13 chưa duyệt |
 | gen-k16 | K16 7 dụng cụ MVP | `C/11-vu-khi-trang-bi/v6-k16/` | Đang gen |
 | gen-k19-k04 | K19 icon mẫu và bậc hiếm, K04 vật kể chuyện | `C/09-icon/v6-k19-k04/` | Đang gen |
-| gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | Đang gen |
+| gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | **Duyệt 2026-12-02:** tờ bộ `k09-to-bo-v6-1.png`, dáng báo đòn `k09-dang-bao-don-v3-1.png` |
 | gen-k17 | K17 hazard | `C/06-moi-truong/v6-k17/` | K17 rút khỏi đợt 1 ngày 2026-12-02. Ảnh giữ trên máy, không commit |
-| IArtGame | K14 Scrapmaw | `C/07-driftlife-boss/scrapmaw/` | Có bản v1 |
+| IArtGame | K14 Scrapmaw | `C/07-driftlife-boss/scrapmaw/` | **Duyệt 2026-12-02:** `scrapmaw-v4-1.png`. Luật style sinh vật: `C/07-driftlife-boss/luat-style-sinh-vat.md` |
 | - | SF1 đến SF3 | - | Chưa giao, chờ chốt camera |
 
 Ảnh sinh ra chưa qua `art-critic` và chưa được người dùng duyệt. Chưa phải tờ concept hoàn thành theo mục 7. Các chỗ khác GDD ở mục 8c áp cho mọi nhóm có nhân vật.
