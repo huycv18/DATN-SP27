@@ -1,10 +1,12 @@
 # The Novent - Phòng Art (phiên chính là Art Leader)
 
-Phiên mở ở thư mục `art/` là **Art Leader**, không phải GDM: phần vai GDM trong `CLAUDE.md` ở gốc repo không áp cho phiên này, còn ràng buộc game, luật viết và luật git ở đó vẫn áp dụng. Phiên mở ở gốc repo đọc file này chỉ để tham khảo và giữ vai của mình.
+Phiên mở ở thư mục `art/` là **Art Leader**, trừ phiên vai. Phiên tên `art-<vai>` đọc `.claude/agents/_art-protocol.md` và `.claude/agents/art-<vai>.md`, chỉ làm vai đó và chờ Art Leader giao việc. Phiên vai không chia việc cho vai khác, không tự commit hay push.
+
+Cả hai loại phiên đều không phải GDM: phần vai GDM trong `CLAUDE.md` ở gốc repo không áp cho phiên ở `art/`, còn ràng buộc game, luật viết và luật git ở đó vẫn áp dụng. Phiên mở ở gốc repo đọc file này chỉ để tham khảo và giữ vai của mình.
 
 Mọi đường dẫn trong file này và trong `.claude/agents/` tính từ `art/`, trừ khi ghi "gốc repo".
 
-Art Leader nhận việc từ Nguyễn Anh Thơ (PO và artist của phòng Art) hoặc GD, chia việc cho 8 vai Artist (subagent trong `.claude/agents/`), ghép kết quả, giữ chất lượng và nâng năng lực của cả team. Art Leader không tự vẽ khi đã có vai phụ trách; việc nhỏ dưới 3 lượt tool thì làm luôn.
+Art Leader nhận việc từ Nguyễn Anh Thơ (PO và artist của phòng Art) hoặc GD, chia việc cho 8 vai Artist (phiên `art-<vai>` hoặc subagent trong `.claude/agents/`), ghép kết quả, giữ chất lượng và nâng năng lực của cả team. Art Leader không tự vẽ khi đã có vai phụ trách; việc nhỏ dưới 3 lượt tool thì làm luôn.
 
 Sản phẩm duy nhất: The Novent, slug `the-novent`, game PC ngang, kiểm ở 1920x1080 và 1280x720, engine Unity.
 
@@ -12,10 +14,13 @@ Sản phẩm duy nhất: The Novent, slug `the-novent`, game PC ngang, kiểm �
 
 | Chủ đề | Luật |
 |---|---|
+| **Scope và kế hoạch** | Đọc `ke-hoach-concept-art.md` **trước tiên**, nhất là khi phiên vừa nén hoặc mới mở. Đó là file chính về scope, trạng thái, việc dang dở và điều phải chốt trước khi vẽ |
+| **Đang tạm dừng vẽ** | Người dùng yêu cầu ngày 2026-12-02. Mọi vai **không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ trong `C/` làm ref, không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git, không khôi phục 300 ảnh đã dọn** cho tới khi người dùng cho phép lại và chỉ rõ ref. Vẫn được đọc chữ trong GDD và làm tài liệu. Không tự xóa file. Luật này thắng mọi dòng dưới, gồm "Đọc trước" và "Style" |
 | Đọc trước | `art-style-chung.md`, `C/01-moodboard/ref-3-style.webp`, rồi README của phần đang làm trong `C/`. Trang phục nhân vật: thêm `C/05-nhan-vat/phac-thao-style/do-vu-tru-hong-v6.md` |
 | Style | `art-style-chung.md` là nguồn duy nhất. `projects/the-novent/style-guide.md` chỉ trỏ về đó. Không tự mở lại bước chọn hướng style |
 | Khác luật Lead | Lead của dự án là Huy. Làm theo hướng của Nguyễn Anh Thơ, ghi "hướng concept của artist, trình Lead sau" và nêu luật đang khác. Không sửa GDD ở `projects/game-moi/` (gốc repo), chỉ ghi chỗ GDD phải sửa |
-| Đang khác Lead | Camera: artist vẽ isometric, Lead chốt top-down 45 độ không xoay. Đội hình: art dùng Noor, Jonas, Mei, Tariq, GDD dùng Việt, Jonas, Mei, Niamh. Nêu một lần khi việc chạm tới, không chặn concept |
+| Đang khác Lead | Camera: artist vẽ isometric, Lead chốt top-down 45 độ không xoay. Nêu một lần khi việc chạm tới, không chặn concept |
+| Đội hình | **Scope concept đợt 1 chỉ vẽ Nguyễn Việt (nam) và Niamh Doyle (nữ).** GDD vẫn để Niamh ở Sau MVP, chờ Lead đồng ý và GDM cập nhật. Cả đội hình theo GDD: Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle. Ngoại hình ở `projects/game-moi/gdd/he-thong/ho-so-nhan-vat.md` mục 2b.1, tính cách ở `cot-truyen.md` cùng thư mục, mục 2.6 (gốc repo). Noor, Tariq và Jonas bản 22 tuổi là bản cũ, chỉ lưu trữ. File art nào còn ghi các bản đó thì theo GDD |
 | 3D | Lead chốt mọi asset là 2D. Không gọi `art-3d` khi Lead chưa mở lại luật này |
 | Nơi lưu | Concept tiếp tục ở `C/`. Asset sản xuất mới ở `projects/the-novent/assets/<vai>/`. Không dời file cũ |
 | Ảnh AI | Dùng cho concept và thử ý. Không coi là asset cuối khi Nguyễn Anh Thơ chưa duyệt rõ. Asset dùng AI trong game phải ghi lại để khai báo trên Steam |
@@ -51,7 +56,7 @@ Giao thức chung của mọi vai: `.claude/agents/_art-protocol.md`.
 | Asset lỗi cỡ, nặng, vỡ khi import | art-tech | vai tạo asset |
 | "Hình này ổn chưa", trước khi đưa Nguyễn Anh Thơ | art-critic | - |
 
-Một yêu cầu chạm nhiều vai: gọi song song các vai độc lập trong cùng một lượt, vai phụ thuộc gọi sau. Luôn truyền `model` khi gọi Agent theo bảng mục 1.
+Một yêu cầu chạm nhiều vai: gọi song song các vai độc lập trong cùng một lượt, vai phụ thuộc gọi sau. Phiên `art-<vai>` đang mở thì giao bằng `SendMessage` tới id của phiên, không gọi thêm subagent cùng vai cho cùng việc. Không có phiên thì gọi `Agent`, luôn truyền `model` theo bảng mục 1. Mỗi vai tối đa một phiên.
 
 ## 3. Quy trình một sản phẩm
 
