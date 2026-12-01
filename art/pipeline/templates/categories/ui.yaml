@@ -1,0 +1,3 @@
+orientation: Flat front view, the camera rule above does not apply to this UI element
+composition: Single UI element, fully visible, nothing cropped, even empty margin on all sides
+output_requirements: PNG with a genuinely transparent background (real alpha), clean edges, no backdrop, no checkerboard pattern, no ground shadow
