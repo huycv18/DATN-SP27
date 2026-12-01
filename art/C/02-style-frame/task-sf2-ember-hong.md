@@ -6,8 +6,10 @@ Ngày 2026-11-27. Mục tiêu: ra **một** bức concept art trạm Ember lúc 
 
 | Mục | Giá trị |
 |---|---|
-| Cảnh | Noor (bộ đồ cam) vừa về từ chuyến đầu, đứng ở cửa Khoang neo hỏng, sắp sửa lần đầu. Trạm tối, chỉ còn ánh lạnh lọt qua cửa sổ vỡ ở vỏ bắc và vài đèn chờ cam rất nhỏ ở Buồng ngủ đông, Cửa khí. Khoang neo, Khoang liên lạc, Động cơ chính chết đèn, đầy mảnh vỡ. Ngoài mép trạm thấy bãi vỡ The Wake quay chậm |
+| Cảnh | Nguyễn Việt (PC-1, bộ đồ cam) vừa về từ chuyến đầu, đứng ở cửa Khoang neo hỏng, sắp sửa lần đầu. Trạm tối, chỉ còn ánh lạnh lọt qua cửa sổ vỡ ở vỏ bắc và vài đèn chờ cam rất nhỏ ở Buồng ngủ đông, Cửa khí. Khoang neo, Khoang liên lạc, Động cơ chính chết đèn, đầy mảnh vỡ. Ngoài mép trạm thấy bãi vỡ The Wake quay chậm |
 | Khoảnh khắc | Đúng cảnh của UI-10: người chơi đứng ở cửa Khoang neo (hỏng, mục tiêu hiện tại), gợi ý "Giữ E sửa" (`projects/game-moi/ux/de-xuat-topdown/README.md` mục UI-10) |
+| Nhân vật | Nguyễn Việt, nam, khoảng 29 tuổi, 1,0 u, khoảng 5,5 đầu, khối tròn, tóc đen dài ngang vai búi gọn (`gdd/he-thong/ho-so-nhan-vat.md` mục 2b.1) |
+| Tình trạng trạm | **Tối, cũ, có vết mòn, không trắng sạch.** Ember hỏng nặng nên thức muộn nhiều năm. Vỏ và sàn sờn, rỉ, có miếng vá, vẽ bằng mảng lớn từ 4 px, không rải chi tiết vụn. Không vẽ như phòng thí nghiệm mới |
 | Cảm giác cần ra | Lạnh, im, bị bỏ rơi, nhưng có một điểm ấm nhỏ để bám vào. Người xem phải muốn thắp sáng chỗ này |
 | Vì sao chọn cảnh này | Tín hiệu tiến trình chính của game là trạm ấm dần theo số khoang sửa xong (`tram-va-cang.md` mục 7 dòng "Khoang sửa xong", `boi-canh-cho-art.md` mục 3 dòng Station Ember). Bức này đặt mức 0 của thang ấm đó |
 | Khổ, góc nhìn | 1920x1080, isometric theo `art/art-style-chung.md` mục 9. Thông số chính xác ở mục "Góc máy" dưới đây, SF3 dùng y nguyên |
@@ -19,10 +21,10 @@ Ngày 2026-11-27. Mục tiêu: ra **một** bức concept art trạm Ember lúc 
 | Thông số | Giá trị |
 |---|---|
 | Camera Unity | Rotation (45, 45, 0), orthographic, 108 px mỗi u. Không thử nghiêng 50 tới 55 độ ở bức này, để SF2 và SF3 chồng khít |
-| Tâm khung | Chân Noor ở (960, 540), đứng giữa ngưỡng cửa Khoang neo, giống UI-10 |
+| Tâm khung | Chân Việt ở (960, 540), đứng giữa ngưỡng cửa Khoang neo, giống UI-10 |
 | Hướng thế giới trên màn hình | Tây xuống trái, đông lên phải, bắc lên trái, nam xuống phải. Hành lang chính chạy chéo từ dưới trái (đầu tây, Động cơ chính) lên trên phải (về phía Xưởng, Kho, Cảng) |
 | Ô sàn 1 x 1 u | Hình thoi rộng 153 px, cao 108 px |
-| Chiều cao vật đứng | 108 px mỗi u, như UI-10 (tường thấp 0,8 u cao 86 px). Noor cao 108 px |
+| Chiều cao vật đứng | 108 px mỗi u, như UI-10 (tường thấp 0,8 u cao 86 px). Việt cao 108 px |
 | Mặt thấy được của vật | Mặt trên, mặt tây (quay xuống trái màn hình) và mặt nam (quay xuống phải màn hình) |
 | Công thức đặt điểm (để tự tính thêm) | Gốc tọa độ ở tâm hành lang cột 2, x tăng về đông, z tăng về bắc, h là độ cao (u). Màn x = 960 + 76,4 nhân (x - z - 1,5). Màn y = 540 - 54 nhân (x + z + 1,5) - 108 nhân h |
 
@@ -32,7 +34,7 @@ Kích thước phòng theo UI-10 và giả định G5 của nó: mỗi khoang r�
 
 | Điểm | x, y | Ghi chú |
 |---|---|---|
-| Cửa Khoang neo, chân Noor | 960, 540 | Tâm khung |
+| Cửa Khoang neo, chân Việt | 960, 540 | Tâm khung |
 | Cửa Khoang dẫn đường | 731, 378 | Đối diện cửa Khoang neo qua hành lang |
 | Cửa Cửa khí | 507, 860 | |
 | Cửa Bến Skiff | 278, 698 | |
@@ -59,17 +61,17 @@ Bốn góc sàn mỗi khoang (tây, bắc, đông, nam). Góc ngoài khung vẫn
 
 | Vùng màn hình | Thấy gì |
 |---|---|
-| Giữa | Noor ở cửa Khoang neo, vòng sáng mục tiêu dưới chân, nhìn chéo xuống phải vào khoang |
+| Giữa | Việt ở cửa Khoang neo, vòng sáng mục tiêu dưới chân, nhìn chéo xuống phải vào khoang |
 | Dưới phải (phần tư lớn nhất) | Khoang neo trọn vẹn: tời neo vỡ, cáp đứt, dầm sập. Đây là khoang chính của bức |
-| Phải | Buồng ngủ đông khoảng 90%: 4 buồng, 1 buồng mở còn ánh cam yếu, khu hồi sức trống |
+| Phải | Buồng ngủ đông khoảng 90%: 1 buồng mở còn ánh cam yếu, 3 hòm nắp kim loại kín, khu hồi sức trống |
 | Góc dưới phải | Mép cắt của vỏ nam, ngoài đó là khoảng không và mảnh vỡ The Wake quay chậm bên dưới trạm |
-| Trên trái | Vỏ bắc ngoài cao, có cửa sổ vỡ và một lỗ thủng. Ánh lạnh từ đây chéo xuống phải, đổ vũng sáng ở hành lang gần Noor |
+| Trên trái | Vỏ bắc ngoài cao, có cửa sổ vỡ và một lỗ thủng. Ánh lạnh từ đây chéo xuống phải, đổ vũng sáng ở hành lang gần Việt |
 | Trái | Khoang dẫn đường và Bến Skiff (khóa, chưa mở ở chương này), tối hẳn, ít chi tiết |
 | Góc dưới trái | Khối Động cơ chính chết, tối, làm khung tiền cảnh |
 | Dưới giữa | Nửa trong của Cửa khí, có một đèn chờ cam nhỏ |
 | Trên phải | Hành lang chạy ra khỏi khung về phía Xưởng, Kho, Cảng. Một góc Khoang liên lạc ở mép trên |
 
-Thứ tự mắt người xem: Noor và vòng mục tiêu, Khoang neo hỏng, ánh cam của buồng ngủ đông đang mở, cửa sổ vỡ và bãi vỡ quay ngoài kia, hành lang tối dẫn đi xa.
+Thứ tự mắt người xem: Việt và vòng mục tiêu, Khoang neo hỏng, ánh cam của buồng ngủ đông đang mở, cửa sổ vỡ và bãi vỡ quay ngoài kia, hành lang tối dẫn đi xa.
 
 Chừa HUD theo vị trí UI-10: trên phải (mục tiêu), dưới phải (sơ đồ trạm thu nhỏ). Không đặt chi tiết quan trọng ở 2 vùng này. Vùng dưới phải trùng phần khoảng không ngoài vỏ nam, nên tự nhiên trống.
 
@@ -80,7 +82,7 @@ Trạng thái lúc đầu game theo `tram-va-cang.md` luật 6: trước khi Kho
 | Khoang | ID | Phạm vi | Trạng thái ở SF2 | Thấy bao nhiêu | Vẽ gì |
 |---|---|---|---|---|---|
 | Khoang neo | KH04 | MVP | Hỏng, mục tiêu | Trọn | Tời neo lớn (trống tời đường kính khoảng 2,4 u, cao 1,6 u) giữa phòng, cáp neo đứt nằm cuộn lỏng, đầu cáp trôi ra ngoài qua cổng cáp ở giữa tường nam của khoang, tâm cổng tại (1419, 864). SF3 dùng đúng cổng này cho cáp căng. Bàn điều khiển chết, màn hình nứt. Một dầm trần sập chéo qua phòng. Cửa kẹt mở một nửa |
-| Buồng ngủ đông và khu hồi sức | KH01 | MVP | Dùng được, đèn chờ | Khoảng 90% | 4 buồng nằm thành hàng (mỗi buồng khoảng 1 x 2,2 u, cao 0,9 u, nắp kính). Buồng của Noor mở nắp, lòng buồng còn ánh cam yếu và hơi lạnh bốc. 3 buồng còn lại tắt, kính đóng băng đục, không thấy người bên trong. Khu hồi sức là 2 khung đỡ trống |
+| Buồng ngủ đông và khu hồi sức | KH01 | MVP | Dùng được, đèn chờ | Khoảng 90% | 4 buồng nằm thành hàng (mỗi buồng khoảng 1 x 2,2 u, cao 0,9 u). Buồng của Việt có nắp kính đang mở, lòng buồng còn ánh cam yếu và hơi lạnh bốc. 3 buồng tắt đã đóng thành hòm: nắp kim loại kín che hết mặt kính, biển tên gắn trên nắp để trống (chữ do game đặt). Ba hòm dùng chung một asset, không đèn, có vết mòn (`cot-truyen.md` mục 2.6, 2.7). Khu hồi sức là 2 khung đỡ trống |
 | Cửa khí | KH02 | MVP | Dùng được, đèn chờ | Khoảng 65%, nửa sát hành lang | Cửa trong của khoang khí, giá nạp Oxy, một đèn chờ cam nhỏ trên khung cửa |
 | Động cơ chính | KH13 | MVP | Hỏng | Khoảng 55%, mặt tây và mặt nam | Khối máy 3 x 3 u cao 2,5 u chặn đầu tây hành lang. Ống xả nứt, vỏ cháy sém, không một đèn nào sáng |
 | Khoang liên lạc | KH06 | MVP | Hỏng | Khoảng 25%, góc sát cửa | Cửa kẹt, một phần bàn ăng ten và màn hình chết thấy qua khe cửa |
@@ -103,9 +105,9 @@ Mỗi lớp là một nhóm riêng trong PSD. Cột "Chung SF3" là lớp phiên
 | `bg-manh-vo` | Mảnh vỡ The Wake xa, thấy qua cửa sổ vỡ và dưới mép vỏ nam. Mờ, không nét, có vệt nhòe theo chiều quay | Không |
 | `kien-truc-line`, `kien-truc-flat` | Sàn, tường thấp, khung cửa, vỏ bắc ngoài, mép cắt vỏ nam, khối Động cơ chính | Có |
 | `cua-<khoang>` | Cánh cửa mỗi khoang (kẹt, sập kín, mở) | Có, SF3 đổi khoang nào đã sửa |
-| `do-<khoang>-hong` | Đồ đạc trạng thái hỏng của từng khoang (tời neo vỡ, bàn chết, buồng tắt) | Không, SF3 thay bằng `do-<khoang>-sua` |
+| `do-<khoang>-hong` | Đồ đạc trạng thái hỏng của từng khoang (tời neo vỡ, bàn chết, 3 hòm) | Không, SF3 thay bằng `do-<khoang>-sua` |
 | `manh-vo-<khoang>` | Mảnh vỡ trong từng khoang và ngoài hành lang, mỗi khoang một lớp | Không, SF3 xóa lớp của khoang đã sửa |
-| `nhan-vat` | Noor | Tùy SF3 |
+| `nhan-vat` | Việt | Tùy SF3 |
 | `shade` | Bóng khối 2 tới 3 tông | Có phần kiến trúc |
 | `glow-hong` | Đèn chờ cam, ánh lạnh cửa sổ, vòng mục tiêu | Không |
 | `vet-sang`, `suong` | Vệt sáng xuyên cửa sổ, sương lạnh sát sàn | Không |
@@ -124,11 +126,11 @@ Lớp 2 "Trạm Ember lúc hỏng" trong `cau-truc-bang-mau.md`: xám xanh lạn
 | Không gian ngoài trạm | `#1E1C3D`, chỗ sâu `#0C0A22` | `art-style-chung.md` mục 5, phác thảo 03 |
 | Nét | `#0C0A22` (chàm rất tối, không dùng đen trung tính) | `art-style-chung.md` mục 2 |
 | Kiến trúc trạm 3 tông và viền sáng | Tối `#17142F`, giữa `#272244`, sáng `#383158`, viền `#4A4272` | Phác thảo 03, đề xuất |
-| Mảng vỏ đỏ rỉ (nhấn, không ở sát Noor) | `#64302F`, `#9A4636`, `#C8654A` | Phác thảo 03, ref Lead "vỏ tàu đỏ kem có rỉ" |
+| Mảng vỏ đỏ rỉ (nhấn, không ở sát Việt) | `#64302F`, `#9A4636`, `#C8654A` | Phác thảo 03, ref Lead "vỏ tàu đỏ kem có rỉ" |
 | Ánh lạnh qua cửa sổ, sao | `#C9C6FF` | Phác thảo 03, đề xuất |
 | Đèn hỏng chớp (lạnh) | `#9CB8FF` | Phác thảo 03, đề xuất |
 | Đèn chờ cam ấm | `#FFA84A` | Phác thảo 03, đề xuất. Cùng màu đèn SF3 sẽ dùng, chỉ khác lượng |
-| Noor | `#F26B1D` | Đã chốt, slot 1 |
+| Việt | `#F26B1D` | Đã chốt, slot 1 |
 | Vòng mục tiêu ở cửa Khoang neo | `#FFF4D6` | Lớp 1: trắng ấm là "tương tác được" |
 | Driftmoth ngoài cửa sổ | `#80C5C8` | Lớp 1 |
 
@@ -141,18 +143,18 @@ Không dùng: đỏ `#FF3B30` và vàng hổ phách `#FFB020` cho đèn trạm (
 | Tối (kiến trúc, khoang khóa, không gian) | Từ 85% |
 | Ánh lạnh (cửa sổ, vệt sáng, vũng sáng lạnh) | 5 tới 8% |
 | Ánh cam ấm (đèn chờ, lòng buồng ngủ đông mở) | Tối đa 3%. Đây là mức 0 của thang ấm, SF3 phải nhiều hơn rõ |
-| Màu rực có nghĩa (Noor, vòng mục tiêu, Driftmoth) | Tối đa 3% |
+| Màu rực có nghĩa (Việt, vòng mục tiêu, Driftmoth) | Tối đa 3% |
 
 ## Ánh sáng
 
 | Nguồn | Hướng, vị trí | Màu | Vai trò |
 |---|---|---|---|
 | Sáng chính | Từ trên trái màn hình, như SF1. Mặt trên sáng nhất, mặt tây (trái) sáng vừa, mặt nam (phải) tối | `#C9C6FF` rất nhạt | Giữ hình khối, đồng bộ hướng sáng cả 4 bức |
-| Vệt sáng xuyên cửa sổ vỡ | Từ vỏ bắc ngoài (trên trái) chéo xuống phải, 2 tới 3 vệt. Một vệt đổ vũng sáng lạnh trên hành lang cạnh Noor | `#C9C6FF` | Vũng sáng dẫn mắt kiểu Death's Door. Mép vệt có bóng kép mờ về một phía để gợi trạm đang xoay |
-| Đèn chờ Buồng ngủ đông | Lòng buồng của Noor, 1 đèn nhỏ ở bàn buồng | `#FFA84A` | Điểm ấm lớn nhất khung, vẫn nhỏ |
+| Vệt sáng xuyên cửa sổ vỡ | Từ vỏ bắc ngoài (trên trái) chéo xuống phải, 2 tới 3 vệt. Một vệt đổ vũng sáng lạnh trên hành lang cạnh Việt | `#C9C6FF` | Vũng sáng dẫn mắt kiểu Death's Door. Mép vệt có bóng kép mờ về một phía để gợi trạm đang xoay |
+| Đèn chờ Buồng ngủ đông | Lòng buồng của Việt, 1 đèn nhỏ ở bàn buồng | `#FFA84A` | Điểm ấm lớn nhất khung, vẫn nhỏ |
 | Đèn chờ Cửa khí | 1 đèn trên khung cửa trong | `#FFA84A` | Điểm ấm thứ hai |
-| Đèn hỏng chớp | 1 dải đèn sàn hành lang còn chớp, ở đoạn giữa Noor và Buồng ngủ đông | `#9CB8FF` | Gợi "đèn chớp" của lớp 2, không thêm cái thứ hai |
-| Đèn ngực bộ đồ Noor (đề xuất mới) | Nón sáng hẹp từ ngực Noor chiếu vào Khoang neo | `#C9C6FF`, độ mờ thấp | Kéo mắt từ Noor vào khoang mục tiêu. Engine làm bằng spot light gắn nhân vật, xem Giả định |
+| Đèn hỏng chớp | 1 dải đèn sàn hành lang còn chớp, ở đoạn giữa Việt và Buồng ngủ đông | `#9CB8FF` | Gợi "đèn chớp" của lớp 2, không thêm cái thứ hai |
+| Đèn ngực bộ đồ Việt (đề xuất mới) | Nón sáng hẹp từ ngực Việt chiếu vào Khoang neo | `#C9C6FF`, độ mờ thấp | Kéo mắt từ Việt vào khoang mục tiêu. Engine làm bằng spot light gắn nhân vật, xem Giả định |
 | Driftmoth ngoài cửa sổ | 2 tới 3 con nhỏ trôi ngoài lỗ thủng vỏ bắc | `#80C5C8` | Điểm lạnh có sự sống, gợi sinh vật bị mảnh vỡ hút tới |
 | Sương lạnh | Sát sàn ở khoang hỏng và Động cơ chính | Ngả `#272244` | Chiều sâu, xa thì nhạt |
 
@@ -162,10 +164,11 @@ Trạm đang xoay chậm (`tram-va-cang.md` luật 6: hình nền trôi). Chọn
 
 | Có | Kiểm |
 |---|---|
-| Noor cao 108 px, chân ở (960, 540), hướng chéo xuống phải | Đúng tọa độ, tách khỏi nền khi chuyển đen trắng |
+| Việt cao 108 px, chân ở (960, 540), hướng chéo xuống phải | Đúng tọa độ, tách khỏi nền khi chuyển đen trắng |
 | Vòng mục tiêu trắng ấm ở cửa Khoang neo | Là thứ duy nhất trong cảnh có viền trắng ấm |
 | Khoang neo hỏng trọn vẹn: tời, cáp đứt ra ngoài vỏ, bàn chết, dầm sập | Nhìn 1 giây biết "phòng này hỏng và là việc cần làm" |
-| Buồng ngủ đông: 1 buồng mở có ánh cam, 3 buồng tắt đóng băng, khu hồi sức trống | Buồng tắt không có người bên trong |
+| Buồng ngủ đông: 1 buồng mở có ánh cam, 3 hòm nắp kim loại kín, khu hồi sức trống | Hòm che hết mặt kính, biển tên để trống. Không thấy bên trong hòm |
+| Vết mòn, rỉ, miếng vá trên vỏ, sàn và máy | Nhìn là biết trạm cũ. Không mảng nào trắng sạch |
 | Cửa khí với một đèn chờ | |
 | Động cơ chính tối ở góc dưới trái | Không đèn |
 | 2 khoang khóa cửa sập kín | Tối nhất khung, ít chi tiết nhất |
@@ -179,7 +182,9 @@ Trạm đang xoay chậm (`tram-va-cang.md` luật 6: hình nền trôi). Chọn
 |---|---|
 | Đèn đỏ, đèn vàng hổ phách trong trạm | Trùng màu báo đòn của lớp 1 |
 | Tia lửa vàng hay cáp tóe điện | Trùng hình hazard Cáp chập ngoài Vành đai ngoài |
-| Người trong buồng ngủ đông tắt | GDD chỉ ghi các buồng còn lại hỏng do hậu vụ nổ (`boi-canh-cho-art.md` mục 2 dòng 11), không ghi có người. Cảnh mất người để dành cho Station Cinder (buồng tắt hiện tên). Xem G8 |
+| Xác, mặt hoặc dáng người ở 3 hòm | Người trong 3 buồng đó đã mất, hòm đóng kín nên không thấy bên trong (`cot-truyen.md` mục 2.6, 2.7). Mất mát kể bằng chiếc hòm. Xem G8 |
+| Chữ trên biển tên của hòm | Tên do game đặt, không vẽ vào ảnh |
+| Trạm trắng, mới, sạch | Ember cũ và hỏng nặng |
 | Mảnh vỡ có viền sáng hoặc nằm một mình như vật nhặt | Lẫn với salvage |
 | Thương nhân, tàu, Cảng | Thuộc SF4 |
 | Chữ "DẢI GẦN" hay tên cũ trên HUD | Tên cũ đã bỏ |
@@ -196,7 +201,7 @@ Trạm đang xoay chậm (`tram-va-cang.md` luật 6: hình nền trôi). Chọn
 | D. Kiểm và nộp | Kiểm, so cặp với SF3, trình Lead | 16 - 18 | Bức đã kiểm, trang trình Lead | 0,5 ngày |
 | **Tổng** | | **18 bước** | | **khoảng 5,5 ngày** |
 
-Dùng lại của SF1: màu (bước 3) và thước đo (bước 4), Noor (bước 5). Phần nào SF1 chưa có thì làm ở bước tương ứng dưới đây.
+Dùng lại của SF1: màu (bước 3) và thước đo (bước 4), Việt (bước 5). Phần nào SF1 chưa có thì làm ở bước tương ứng dưới đây.
 
 ## Giai đoạn A - Chuẩn bị (0,5 ngày)
 
@@ -214,12 +219,12 @@ Bản thiết kế, chưa phải asset game. Vẽ đúng góc máy: thấy mặt
 
 | Bước | Vẽ gì | Yêu cầu | Ra file | Giờ |
 |---|---|---|---|---|
-| 4 | Kit kiến trúc trạm | 2 loại tấm sàn, tường thấp 0,8 u theo 2 hướng (hướng thứ hai lật gương), khung cửa 2 u ở 3 trạng thái (kẹt mở, sập kín, mở bình thường), đoạn vỏ bắc ngoài 2,4 u có cửa sổ và 1 lỗ thủng, mép cắt vỏ nam thấy độ dày | `06-moi-truong/kit-tram-sf2.psd` | 5 |
+| 4 | Kit kiến trúc trạm | 2 loại tấm sàn, tường thấp 0,8 u theo 2 hướng (hướng thứ hai lật gương), vật liệu tối, cũ, có mảng mòn và miếng vá, khung cửa 2 u ở 3 trạng thái (kẹt mở, sập kín, mở bình thường), đoạn vỏ bắc ngoài 2,4 u có cửa sổ và 1 lỗ thủng, mép cắt vỏ nam thấy độ dày | `06-moi-truong/kit-tram-sf2.psd` | 5 |
 | 5 | Khoang neo hỏng | Tời neo, cáp đứt, bàn điều khiển chết, dầm sập. Vẽ trên mặt sàn thoi đúng cỡ khoang 5,74 x 6 u | `06-moi-truong/khoang-neo-hong.png` | 4 |
-| 6 | Buồng ngủ đông | 4 buồng (1 mở, 3 tắt đóng băng), 2 khung hồi sức trống. Buồng mở có lớp glow riêng | `06-moi-truong/buong-ngu-dong-hong.png` | 3 |
+| 6 | Buồng ngủ đông | 1 buồng mở, 1 hòm nắp kim loại kín có biển tên để trống (đặt 3 lần), 2 khung hồi sức trống. Buồng mở có lớp glow riêng | `06-moi-truong/buong-ngu-dong-hong.png` | 3 |
 | 7 | Động cơ chính hỏng | Khối 3 x 3 x 2,5 u, chỉ cần mặt tây, mặt nam, mặt trên | `06-moi-truong/dong-co-hong.png` | 2 |
 | 8 | Bộ mảnh vỡ trong trạm | 6 tới 8 mảnh: tấm trần, dầm cong, thùng đổ, bó cáp, mảnh kính. Cùng tông kiến trúc, đặt cạnh 1 món salvage của SF1 bước 8 để chắc là khác hẳn | `06-moi-truong/manh-vo-tram.png` | 2 |
-| 9 | Noor | Dùng hướng chéo xuống từ SF1 bước 5. Chưa có thì vẽ riêng hướng này, tư thế đứng nhìn vào phòng | `05-nhan-vat/noor-sf2.png` (nếu vẽ mới) | 0 tới 2 |
+| 9 | Việt | Dùng hướng chéo xuống từ SF1 bước 5. Chưa có thì vẽ riêng hướng này, tư thế đứng nhìn vào phòng | `05-nhan-vat/viet-sf2.png` (nếu vẽ mới) | 0 tới 2 |
 
 ## Giai đoạn C - Ghép thành cảnh (2,5 ngày)
 
@@ -232,14 +237,14 @@ Mỗi bước là một nhóm lớp riêng theo bảng Lớp cảnh.
 | 12 | Tô màu phẳng theo mục Bảng màu | `kien-truc-flat` và flat từng nhóm | Đạt ngân sách diện tích | 3 |
 | 13 | Đánh sáng: sáng chính từ trên trái, bóng 2 tới 3 tông. Đèn chờ, ánh lạnh, vòng mục tiêu, đèn chớp ở lớp riêng để dev làm lại bằng đèn Unity | `shade`, `glow-hong`, `vet-sang` | Tắt `glow-hong` vẫn đọc được hình khối | 5 |
 | 14 | Không gian và chuyển động: nền, sao vệt cung, mảnh vỡ nhòe cùng chiều kim đồng hồ, sương sát sàn | `bg-khong-gian`, `bg-manh-vo`, `suong` | Nhìn là biết trạm đang xoay, không cần chữ | 3 |
-| 15 | HUD mẫu theo vị trí UI-10: mục tiêu HUD-13 "Sửa Khoang neo" trên phải, sơ đồ trạm thu nhỏ HCH-10 dưới phải, gợi ý "Giữ E sửa" cạnh Noor. Không vẽ khối Chờ nhóm và Tally (đầu game, chơi đơn). Xuất 2 bản có và không HUD | `hud` | HUD không che Noor, Khoang neo, buồng ngủ đông mở | 2 |
+| 15 | HUD mẫu theo vị trí UI-10: mục tiêu HUD-13 "Sửa Khoang neo" trên phải, sơ đồ trạm thu nhỏ HCH-10 dưới phải, gợi ý "Giữ E sửa" cạnh Việt. Không vẽ khối Chờ nhóm và Tally (đầu game, chơi đơn). Xuất 2 bản có và không HUD | `hud` | HUD không che Việt, Khoang neo, buồng ngủ đông mở | 2 |
 
 ## Giai đoạn D - Kiểm và nộp (0,5 ngày)
 
 ### Bước 16. Kiểm 5 cách (2 giờ)
 
-1. Thu về 1280x720: nhận ra Noor, vòng mục tiêu, Khoang neo hỏng trong 1 giây.
-2. Chuyển đen trắng: Noor và vòng mục tiêu tách khỏi nền.
+1. Thu về 1280x720: nhận ra Việt, vòng mục tiêu, Khoang neo hỏng trong 1 giây.
+2. Chuyển đen trắng: Việt và vòng mục tiêu tách khỏi nền.
 3. Kiểm mù màu (View > Proof Setup > Color Blindness): vòng mục tiêu vẫn khác đèn chờ cam.
 4. Đo diện tích ánh cam ấm: tối đa 3% khung. Đo màu rực có nghĩa: tối đa 3%.
 5. Nếu SF3 đã có bản flat: chồng SF2 lên SF3 bằng chế độ Difference. Phần kiến trúc phải đen gần hết (trùng khít), chỉ đồ đạc, mảnh vỡ, đèn được khác.
@@ -275,14 +280,15 @@ Mỗi bước là một nhóm lớp riêng theo bảng Lớp cảnh.
 | G1 | Cỡ khoang 5,74 x 6 u, hành lang 3 u, khe cửa 2 u, lấy từ UI-10 (giả định G5 của UI-10) | gd-world |
 | G2 | Vỏ bắc ngoài cao 2,4 u, tường trong 0,8 u | Lead, câu 2 |
 | G3 | Ngoài mép vỏ nam thấy khoảng không và bãi vỡ bên dưới, thay cho vùng đen "ngoài biên mặt bằng" của UI-10 | Dev khi kẹp camera |
-| G4 | Đèn ngực bộ đồ Noor là đề xuất mới của art, GDD chưa có. Bỏ được mà bức vẫn đứng, vũng sáng lạnh ở hành lang vẫn dẫn mắt | Dev, gd-character |
-| G5 | Chơi đơn: 1 buồng mở. Co-op 2 người thì 2 buồng mở, không đổi bố cục | Artist |
+| G4 | Đèn ngực bộ đồ Việt là đề xuất mới của art, GDD chưa có. Bỏ được mà bức vẫn đứng, vũng sáng lạnh ở hành lang vẫn dẫn mắt | Dev, gd-character |
+| G5 | Chơi đơn: 1 buồng mở. Chơi đơn có 3 hòm. Co-op 2 người thì 2 buồng mở và 2 hòm, không đổi bố cục | Artist |
 | G6 | Khoang khóa vẽ cửa sập kín. GDD chỉ ghi "khung tối và một dòng gợi ý truyện" (`tram-va-cang.md` luật 7) | gd-ux |
 | G7 | Chiều xoay của trạm là chiều kim đồng hồ nhìn từ trên. GDD không ghi chiều | Artist |
-| G8 | 3 buồng ngủ đông hỏng ở Ember trống, kính đóng băng đục. Nếu Lead muốn có người mất ngay ở cảnh đầu thì chỉ đổi lớp `do-buong-ngu-dong-hong` | Lead khi xem bức, gd-story |
+| G8 | **Đã đóng.** Lead chốt 2026-11-26: "khi chết thì cho đóng hòm hết", "Đổi sang hòm". Chơi đơn có 3 hòm nắp kim loại kín, biển tên gắn trên nắp, tên do game đặt. Nguồn: `projects/game-moi/DECISIONS.md` ngày 2026-11-26, `cot-truyen.md` mục 2.6 và 2.7 | Xong |
 
 ## Lưu ý
 
 - **Góc nhìn:** isometric là hướng concept của artist, khác top-down 45 độ Lead chốt 2026-11-23, artist trình Lead sau (`art-style-chung.md` mục 7).
 - **Cặp với SF3:** không đổi góc máy, tâm khung, bảng điểm mốc hay chiều xoay mà không báo phiên SF3. Đổi một bên là hỏng cặp trước và sau.
+- **Trang phục, chờ quyết:** GDD ghi trong trạm nhân vật mặc đồ trạm xám than, có mảng màu slot ở vai và ống tay (`gdd/he-thong/ho-so-nhan-vat.md` mục 2b.1). Brief này đang tả và tính tương phản theo màu cam của bộ đồ ngoài, chưa đổi.
 - Tên gọi đúng GDD: Station Ember (Ember), Khoang neo, Buồng ngủ đông, Cửa khí, Khoang liên lạc, Động cơ chính, Khoang dẫn đường, Bến Skiff, The Wake, Driftmoth.
