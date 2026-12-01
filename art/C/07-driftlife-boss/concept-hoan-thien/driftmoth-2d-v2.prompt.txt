@@ -1,0 +1,16 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\07-driftlife-boss\concept-hoan-thien\driftmoth-2d-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Image 1 is the current concept sheet of the Driftmoth. Redraw the same sheet (header DRIFTMOTH, SILHOUETTE, POSES, PALETTE panels, same flat 2D style, same colors, same background and camera angle) with this design correction:
+
+DESIGN CORRECTION (most important):
+- The body is much SMALLER: a small teardrop-shaped body, about one third of its current size relative to the wings. The head is just the rounded front of the teardrop, not a separate big head.
+- The WINGS are the main identifying feature and dominate the silhouette: one pair of large rounded wing lobes, together spanning about twice the body width or more, each wing clearly bigger than the whole body. The wings should read first at a glance, the body second.
+- Two short, thick, rounded antennae (not thin).
+- No spikes, no sharp corners anywhere. Soft and gentle.
+- Bioluminescence only in two places: the wing veins (a clear branching vein pattern glowing turquoise #80C5C8 on each wing) and a small glowing core in the belly of the teardrop body. No other glowing spots.
+- Small dark gentle eyes on the teardrop's front, kept simple.
+
+STYLE (unchanged from image 1): flat 2D game art, bold dark indigo ink outline (#0D0B24), exactly 3 flat tones per material with hard-edged shadow shapes, thin flat rim light from the upper left, no gradients, no texture, low detail readable at about 60 pixels. Body and wings in cool periwinkle and slate blue. No red or yellow.
+Update the SILHOUETTE panel and the POSES (wings up, wings down, fleeing with wings folded around the small body) to the new proportions.

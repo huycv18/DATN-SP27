@@ -1,0 +1,29 @@
+Create an original game style frame, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels.
+
+Two attached images, each with a different role:
+- Image 1 (flat purple greybox blocks) is the EXACT LAYOUT and CAMERA. Keep every room, wall, door gap, block and the character position where it is. The orange bar is the character, the brown cube is a big anchor winch, the four pale blocks are cryo pods, the dark tall block at bottom-left is the main engine, the brown strip at bottom-right is the cut edge of the outer hull. Replace the flat blocks with fully painted art. Do not keep its flat colors.
+- Image 2 is the STYLE reference only: line weight, shape language, level of detail, palette family, character scale. Do not copy its space scene, creatures or layout.
+
+CAMERA: isometric interior. High orthographic camera looking down about 45 degrees, scene rotated 45 degrees, so objects show their top face and two side faces. The main corridor runs diagonally from bottom-left to top-right. Rooms sit on both sides of it, separated by LOW waist-high interior walls (so we can see inside every room). No ceiling.
+
+SETTING: the inside of a small broken colony station that has just been woken up after drifting for years in a debris field. It is dark, cold, silent and abandoned, slowly rotating. One small warm light is still alive, enough to make the viewer want to bring this place back to life.
+
+STYLE: hand-painted 2D game art. Bold ink outlines tinted very dark indigo (#0C0A22), never neutral black. Thick outline (3 px) on the character, 2 px on furniture and walls, thin on far parts. Angular, decisive shapes. Large flat shadow shapes with clear edges, 3 tones per material plus a thin colored rim light. Low detail: no rivet noise, no hatching, at most one identifying motif per object. Lighting does the beauty work: soft pools of light on the floor, light haze, bloom only on glowing things.
+
+COLOR: 85 percent of the frame is dark cold grey-blue and indigo (#17142F, #272244, #383158, rim #4A4272). Small patches of desaturated rusty red hull plating (#64302F, #9A4636) away from the character. Shadows lean indigo, never grey. Cold light is pale lavender (#C9C6FF). Warm orange light (#FFA84A) covers at most 3 percent of the frame. NO red or yellow warning lights anywhere, no sparks, no electric arcs.
+
+ROOMS AND CONTENT, following image 1:
+1. CENTER: a slim young woman astronaut in an orange space suit (#F26B1D) with dark stripes, big helmet with clear visor, oversized oxygen tank on her back. About 1/10 of the frame height. She stands in the doorway of the anchor room, facing down-right into it. A thin warm white ring (#FFF4D6) on the floor under her feet marks the repair spot. A faint narrow cone of pale light from her chest lamp falls into the anchor room.
+2. BOTTOM-RIGHT, the main room of the image: the broken anchor room. A large anchor winch drum in the middle, cracked. The thick anchor cable is snapped and lies in loose coils on the floor, its end trailing out through a port in the outer hull at the bottom-right. A dead control desk with a cracked dark screen. One ceiling beam has fallen diagonally across the room. The door is jammed half open. Scattered debris.
+3. RIGHT: the cryo room. Four cryo pods in a row with glass lids. The pod nearest the character is open, a weak warm orange glow inside and cold mist spilling out: this is the biggest warm spot of the image, still small. The other three pods are dark, glass frosted opaque white, nobody visible inside. Two empty medical support frames.
+4. BOTTOM-CENTER: the inner door of the airlock room, an oxygen refill rack, one tiny warm orange standby light above the door frame.
+5. BOTTOM-LEFT CORNER: the dead main engine, a heavy block machine with a cracked exhaust pipe and scorched casing, no lights at all, dark foreground frame.
+6. TOP-LEFT: two locked rooms with sealed shut doors, almost nothing visible inside, the darkest part of the image.
+7. TOP EDGE: a corner of the comms room behind a jammed door, a dead antenna desk barely visible.
+8. CORRIDOR: debris scattered along it, same dull tones as the walls, nothing glowing. One strip of floor lights between the character and the cryo room still flickers pale cold blue (#9CB8FF). Cold mist lies low on the floor.
+9. LIGHT: 2 to 3 diagonal shafts of pale lavender light come from broken windows in the high outer hull beyond the top-left edge, falling down-right and making one pool of cold light on the corridor floor next to the character. The shafts have a faint double edge suggesting the station is rotating.
+10. OUTSIDE, beyond the cut hull edge at bottom-right: open dark indigo space (#1E1C3D, #0C0A22), stars stretched into short clockwise arcs, blurred floating wreck debris far below. Two or three small turquoise glowing moth-like creatures (#80C5C8) drift outside.
+
+Reading order: the astronaut and the ring under her feet, the broken anchor room, the warm open cryo pod, the light shafts, the corridor fading into the dark.
+
+Keep the debris readable as dull scenery, never outlined or glowing like pickups. Keep plenty of dark negative space.

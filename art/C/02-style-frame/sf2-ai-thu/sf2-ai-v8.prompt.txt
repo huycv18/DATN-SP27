@@ -1,0 +1,21 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v8.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit image 1. Output one image with exactly the same size, camera, composition and drawing style as image 1.
+
+Two attached images, each with a different role:
+- Image 1 is the BASE. It is the final design: white station, flat cel-shaded 2D, thin soft blue-grey outlines, small blue screens, small yellow lamps, no lighting effects, no people. Everything outside the anchor room must stay EXACTLY as in image 1: the corridor, the airlock room, the cryo room, the comms corner, the two dark locked rooms, the engine, the outer hull and the space outside.
+- Image 2 is a LAYOUT reference for the anchor room only, seen from its doorway. Use it only for WHAT objects are in the room and HOW they are arranged. Do NOT copy its colors, its brown rusty palette, its dark floor, its heavy black outlines, its painterly rendering or its front camera. Redraw every object in the design language of image 1: white and light grey panels, flat tones, thin soft outlines, isometric view from above like the rest of image 1.
+
+CHANGE ONLY THE ANCHOR ROOM (the room in the center-bottom-right of image 1 with the big winch), rearranged like image 2:
+1. The big cracked winch stays in the middle of the room, same design as image 1.
+2. The thick anchor cable has come off the drum: many long loose loops sprawl across the whole floor around the winch, overlapping each other, like image 2. One long run crosses the floor and leaves the room through the round port in the outer hull wall (keep the port where it is in image 1).
+3. A second cut cable end with frayed wires lies on the floor in front of the winch, with a wrench and a bolt next to it.
+4. A fallen ceiling beam leans diagonally from the far wall corner (the wall shared with the corridor) down onto the floor toward the winch, like image 2. Next to it a fallen glass panel with small glass shards on the floor.
+5. On the wall shared with the corridor: two cut cables hang out of wall conduits with frayed wire ends, and a small wall vent.
+6. Against the wall shared with the cryo room: the dead console with the cracked screen and a few small blue buttons (same design as image 1), and next to it a small open wall cabinet with a wrench and pliers on hooks.
+7. A few broken floor panel pieces and small debris scattered around, same white and grey tones as the station.
+8. Remove the cart and the small cable reel from the anchor room.
+
+Keep the same flat white palette, the same thin outline weight, the same amount of detail as the rest of image 1. No lighting effects, no glows, no people, no text.

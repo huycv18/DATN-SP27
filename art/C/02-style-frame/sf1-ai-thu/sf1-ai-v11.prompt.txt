@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v11.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image. Keep EVERYTHING exactly the same and in exactly the same position: the big wreck on the right with all its details, every debris piece, the small distant station on the lower-left with its warm orange airlock, the violet-to-cold-blue space gradient, the faint cold blue nebula band, the flat 2D drawing style with thin outlines, the isometric camera, all object colors. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY CHANGE THE ORBIT ARC in the deepest background layer:
+- Make the orbit arc CLEARER and LARGER. Keep its direction: it is a huge ellipse whose center lies off-frame to the right (toward the wreck), so the arc bows around to the left, passing just outside/behind the distant station near the lower-left, and sweeping up and right across the upper part of the frame, disappearing behind the big wreck. Make it bigger so a larger, more visible portion of the ellipse sweeps through the frame.
+- Draw it as a thin but clearly visible line in pale cold blue at moderate opacity (around 45 to 55 percent), slightly thicker than now (about 2 px at 1080p). It may fade softly toward its ends.
+- Along the arc, place small points of light at irregular spacing, a bit larger and brighter than the background stars, so they clearly read as objects sitting on that orbit, with a tiny soft glow.
+
+HIERARCHY (very important): the arc and its points must stay a BACKGROUND element. They must be clearly less prominent than both the big wreck and the station: lower contrast than any object, no saturated colors, no warm colors, thinner than any object outline, always passing BEHIND the station and the wreck. The warm orange airlock stays the only warm point and still stands out.

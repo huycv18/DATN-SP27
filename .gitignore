@@ -11,3 +11,7 @@ projects/game-moi/book/ket-qua/
 # Ảnh sơ đồ sinh bằng xuat-book.mjs
 projects/game-moi/book/hinh/so-do-*.png
 __pycache__/
+
+# Ban thu va log sinh anh cua art, khong dua vao git (kế hoạch art 2026-12-01)
+art/_thu/
+art/**/*.log

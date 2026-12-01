@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\ghep-trang-phuc-pose\gpt-ghep-1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Use the first reference image as the character and pose reference. Keep the character's identity: face, short navy-blue bob hairstyle, body proportions. Keep the exact pose of the first reference: body turned about three quarters toward the right side of the picture, head turned slightly, one arm hanging relaxed near the side, the other arm extended outward to the side, weight on one leg.
+
+Replace the character's clothing with the outfit from the second reference image: a light blue and white high-collar jumpsuit with a zipper line, dark teal shoulder and forearm guards with small orange accents, dark teal harness straps crossing the chest, a belt with an orange band and small pouches, a thigh pouch, and tall dark teal boots with white accents. Copy the outfit design only. Do not copy any logo, text, numbers or watermark from the second reference.
+
+Style: clean flat-color anime character illustration matching the first reference, crisp outlines, flat shading, full body visible from head to boots, plain off-white background. No weapon. No text, no logos, no numbers, no watermarks.

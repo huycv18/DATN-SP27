@@ -1,0 +1,28 @@
+STYLE (follow strictly):
+- Game prop concept sheet for a 2.5D sci-fi salvage game. Hand-painted 2D game art in the spirit of Hades 2 but with LESS detail: bold dark ink outlines tinted deep indigo (#16132E, never pure black), thick outer line and thin inner lines only at major form breaks, angular decisive shapes, large clearly shaped flat shadow areas, exactly 3 tones per material plus one thin bright rim light on the top-left edges. No brush texture noise, no cross hatching, no greebles. At most ONE signature motif per object.
+- Lighting like Death's Door: one main light from the TOP-LEFT, soft bloom ONLY on emissive parts.
+- Camera: isometric high three-quarter view looking down at about 45 degrees, rotated 45 degrees (object lies diagonally, tip pointing to the lower right).
+- Palette: worn cream metal (#F0E4C6, #CBB892, shadow #7D7080), beige (#D6BE98, #A88E6C), desaturated rust red-orange accents (#C27A5A, #93503F, #57323F), dark violet-gray grips (#6A6070, #463E50). Background is flat deep cosmic indigo #1E1C3D with a faint diagonal light shaft from the top-left.
+- Glow colors have fixed meaning: warm white #FFF4D6 for cables, nets, drill tips and status lights. Electric blue #3D7BFF ONLY for the stun prod. Soft teal #80C5C8 ONLY for living creatures. NEVER use bright red, amber or yellow-black hazard stripes anywhere. No neon decoration.
+- Two families: "Seed Station issue" = molded one-piece shell, chamfered corners, one rust band with a small stencilled serial number, paint worn at the grip. "Ingrid-made" = riveted steel plates, braided cord wrapped grips, an exposed small circuit board with one light, hose clamps; honest, sturdy workshop craft, not junk.
+- Tools are rescue and salvage equipment, NOT military weapons. No guns-with-magazines look, no energy blades.
+- Clean presentation sheet, generous spacing, all items fully visible, nothing cropped. NO text, NO letters, NO labels, NO numbers, NO watermark, NO UI. 16:9 landscape.
+
+Reference image: a style board (Hades 2 screenshots, Death's Door screenshots, and the lead's AI color reference of a purple-indigo space wreck field with rusty red-cream hulls). Use it ONLY for rendering style, lighting and color mood. Do not copy any character, object or scene from it.
+
+SUBJECT: four consumable items for the tools, shown as a lineup of small isometric props, all in the same style and scale relationship:
+1. "Net Cartridge": a round flat rust-colored drum with a visible coiled net core (it plugs into the side of the net launcher).
+2. "Sedative Ampoule": a glass tube with two metal caps holding milky white liquid.
+3. "Tow Buoy": a round buoy with 3 clamping legs and a tiny thruster, one warm white blinking light, used to send a stunned medium creature back to the station.
+4. "Biopsy Needle": a long hollow needle with a transparent sample chamber and a thumb trigger.
+LAYOUT: the 4 items in a row, evenly spaced, each with a soft drop shadow below. Under each one a tiny solid black silhouette. Background flat deep indigo.
+
+DETAIL BALANCE PASS. Reference images in order: (1) the style board, (2) the CURRENT version of this sheet (slightly too simple), (3) an OLDER version of this sheet (too detailed).
+Keep from image 2: the same objects, designs, silhouettes, layout, composition, colors and states.
+Bring back about HALF of the detail that image 3 has and image 2 lost:
+- 6 to 10 rivets per object at structural corners and plate edges
+- a few clean panel seams that follow the big forms, one or two small vents or grooves
+- the circuit board gets a few simple traces and one or two chips, still readable as one block
+- small wear: a few chipped paint edges on corners, no scratch noise
+- cords and wraps show their braid or turns clearly
+Still 3 tones per material plus rim light, clean thick outline, no texture noise, no hatching. Do not add new parts.

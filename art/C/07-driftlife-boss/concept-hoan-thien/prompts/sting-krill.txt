@@ -1,0 +1,10 @@
+CREATURE: "Sting Krill", a tiny hostile space creature that swims in dense swarms of 5 to 8. It ignores the player until one is hit, then the swarm darts in and stings.
+
+Design:
+- Comma-shaped tiny body: angular armored head with two eyes on short stalks, a curved segmented shell body like an Antarctic krill, ending in one sharp curved stinger at the tail.
+- More angular and spiky than a harmless creature: hard plated shell segments, small pointed legs underneath.
+- Eyes glow pale turquoise (glowing eyes read as hostile). A row of small glowing photophore dots along the underside, a paler turquoise than #80C5C8.
+- Colors: shell in muted dusky violet and plum with darker shadow masses, lilac rim light. One small deep-red dot on the stinger tip (the danger mark), dark and not glowing in the idle pose.
+- Should read clearly as "small but dangerous".
+
+Pose insets on the right: "swarm" (5 to 6 of them together, slight size and hue variation, reading as one dangerous mass), "wind-up" (body curled into a C shape, the stinger and then the whole body glowing warning yellow #FFB020), "stunned" (curled on its side, glow dimmed).

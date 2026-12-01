@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-toc-sau.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image from the back view (we see her from behind), keeping exactly the same pose (one hand on the hip, hips tilted, one leg bent) and the same costume, and change the hair to long hair that falls down the back.
+
+Hair: long, layered, straight-to-wavy black hair. The hair behind the shoulders reaches down past the buttocks, to about the hip-to-buttock line, with soft layers and a few loose strands at the ends. Keep the top of the head covered by the hair with a clear part line, so the head reads as a head and not a flat block. The hair is BLACK, solid, no gray highlights.
+
+Keep from the first reference, unchanged: the costume seen from behind (orange spacesuit with full orange sleeves and high collar with zipper, white crossed back straps, white waist belt, white thigh pockets, white knee pads from behind, white gloves, white boots with orange soles), the very long legs, no helmet, no weapon, no face details visible from behind.
+
+Style: flat 2D game illustration, EXACTLY 5 solid colors (orange, white, dark brown thin outlines, black hair, warm tan skin), no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, plain white background. No text, logos, numbers or watermarks.

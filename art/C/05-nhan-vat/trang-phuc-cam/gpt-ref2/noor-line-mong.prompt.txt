@@ -1,0 +1,20 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-line-mong.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-render the character from the first reference image in the same flat 2D style with EXACTLY 5 solid colors, but with thin outlines.
+
+Line work: change all outlines to thin, fine dark-brown lines, about 1 to 2 pixels at this size, like a light ink line. Remove the thick black-brown outline around the silhouette. Seam lines and fold lines are even thinner. Keep line weight consistent across the whole figure.
+
+The 5 colors (use only these, nothing else, no gradients, no texture):
+1. Orange, for the spacesuit body, the full sleeves, the high collar and the orange soles.
+2. White, for the chest pockets, shoulder straps, waist belt, thigh pockets, knee pads, gloves, boots and the background.
+3. Dark brown, for the thin outlines and fine seam lines.
+4. Black, for the long straight hair.
+5. Warm tan skin, for the face, hands and visible skin.
+
+Keep everything else from the first reference, unchanged: no helmet, the bare head with long straight black hair past the shoulders, the orange high stand-up collar, the pose (one hand on hip, hips tilted, one leg bent), the very long legs, all costume elements (white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots, full orange sleeves).
+
+Face: serious and calm expression, closed mouth, no smile, steady gaze, large eyes with thin dark brown lines, a small beauty mark on the cheek.
+
+Plain white background. Do not add a weapon, text, logos, numbers or watermarks.

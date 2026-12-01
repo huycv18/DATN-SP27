@@ -1,0 +1,29 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create an original game style frame, 1920x1080 landscape (16:9), no HUD, no text, no UI.
+
+Use the attached image only as a reference for camera angle, color family and asset scale. Do not copy its layout, creatures or HUD.
+
+CAMERA: isometric view of open space. High orthographic camera looking down about 45 degrees, scene rotated 45 degrees, so objects show their top face and two side faces. Floor plane is a diamond grid (never visible). There is NO floor or deck under the character: she floats freely in empty space.
+
+SETTING: the outer ring of a debris field left by an exploded colony mothership. Cold, dark, quiet, dangerous, but home is not far.
+
+STYLE: hand-painted 2D game art. Bold ink outlines tinted very dark indigo (#100E24), never neutral black. Thick outline (3 px) on the character, creatures and pickups, 2 px on foreground debris, almost no outline on distant background. Angular, decisive shapes. Large flat shadow shapes with clear edges, 3 tones per material plus a thin colored rim light. Low detail: no rivet noise, no hatching, at most one identifying motif per object. Lighting does the beauty work: one key light from top-left, soft pools of light, light haze, bloom only on glowing things.
+
+COLOR: 85 to 90 percent of the frame is dark indigo-violet space (#1E1C3D, #2A2652, patches of deep navy nebula #1C2F4A). Hull metal is desaturated: cream #9C8374/#7F6A66/#4A3C4C as the main hull, rusty red #9A5544/#6E3B38 on the big wreck, small moss-green patches #6F816B. Shadows lean indigo, never grey. Only 5 to 10 percent of the frame is bright, and only for gameplay things. The character's orange suit is the brightest non-glowing element; no environment surface may be brighter than her.
+
+COMPOSITION, reading order: the astronaut, then the eel, then the pickups, then the warm light at far left.
+
+1. CENTER (slightly left of center): a slim young woman astronaut in an orange space suit (#F26B1D) with dark stripes, big helmet with a clear visor, oversized oxygen tank and small thrusters on her back, small blue thruster puff. She is about 1/10 of the frame height. She floats upward-diagonal, using a handheld drill/pry tool on a broken technical crate right next to her, and glances over her shoulder toward the eel. A thin circular progress ring around her.
+2. The broken technical crate next to her: small, cream metal, with a thin warm white outline glow (#FFF4D6) marking it as a pickup.
+3. LEFT-CENTER: a long dark navy space eel about twice her length, coiled into a nearly closed ring, two bioluminescent stripes along its flanks glowing turquoise, now flaring RED (#FF3B30) as a warning. On the empty plane below it, a faint flat red ellipse shows the danger radius; the astronaut is just outside its edge.
+4. TOP-RIGHT, cut off by the frame edge: a large derelict hull section in rusty red and cream, one small blinking cold-white light, one large loose hull plate on it with a thin warm white outline. Along its flank, between two broken cable ends, a straight crackling electric arc in white core with violet glow (#F0ECFF, #9F8CFF), not blue.
+5. BOTTOM-RIGHT: a group of five small round moth-like creatures, droplet body with a pair of wide soft wings, glowing turquoise (#80C5C8), drifting around a small piece of debris, each slightly different in hue and size. One loose scrap pickup near them with a warm white outline.
+6. RIGHT EDGE: a round chunk of debris drifting diagonally toward the moth swarm, a short dust trail in front of it.
+7. BOTTOM-RIGHT CORNER: a broken pipe stub starting to hiss a small puff of white steam (#CFCBD8).
+8. FAR LEFT EDGE: no station visible, only warm orange light (#FF9A3C) spilling in from off-screen, tinting the left rim of nearby objects.
+9. BACKGROUND: faint violet silhouettes of distant wreck rings, a few small ice chunks (#7289A0), soft gas haze, tiny stars. A belt of small floating debris and haze along a diagonal from bottom-center to right edge.
+
+Keep the frame uncluttered with plenty of dark negative space around the astronaut and the eel.

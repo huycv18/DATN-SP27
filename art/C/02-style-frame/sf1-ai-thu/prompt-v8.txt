@@ -1,0 +1,8 @@
+Edit the attached image. Keep EVERYTHING exactly the same and in exactly the same position: the big wreck on the right, every debris piece, the small distant station on the lower-left with its warm orange airlock, the flat 2D drawing style with thin outlines, the isometric camera, the colors of every object. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY CHANGE THE SPACE BACKGROUND COLOR AND LIGHT:
+- NEAR side (right, around the big wreck): add a soft wide streak of VIOLET light in the background, a purple glow (around #3A2A66 to #4B3580 at its brightest) behind and around the wreck, like a faint purple nebula light catching the debris. It can come in as a broad soft diagonal band from the top-right.
+- Moving left toward the distant station, the space becomes progressively COLDER, BLUER and DARKER: purple shifts to cold blue (#16284A) in the middle, then to very dark cold navy almost black (#050A16) around the station on the lower-left.
+- Smooth, subtle transition, soft flat haze bands that fit the flat 2D style. Stars stay small.
+- Debris near the wreck may pick up a faint violet rim on their right side. Do not recolor the objects themselves.
+- The warm orange airlock glow of the station must still stand out clearly against the darkest cold area.

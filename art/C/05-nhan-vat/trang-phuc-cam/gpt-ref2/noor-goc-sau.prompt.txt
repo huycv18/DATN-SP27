@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-goc-sau.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image from the back view (we see her from behind, the body turned 180 degrees from the front), keeping exactly the same pose: one hand on the hip (the hand on the hip is seen from behind), hips tilted, one leg bent, the other leg straight, and the same weight distribution.
+
+Keep exactly the same design from the first reference: bare head seen from behind with long straight black hair falling down the back past the shoulders, the orange high stand-up collar with its zipper at the back of the neck, the full orange sleeves, the white harness straps crossing the back, the white waist belt, the white thigh pockets, white knee pads from behind, white gloves, white boots with orange soles, the very long legs.
+
+Keep the style: flat 2D game illustration with EXACTLY 5 solid colors (orange, white, dark brown thin outlines, black hair, warm tan skin), no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, and a plain white background. No face details visible, no helmet, no weapon, no text, logos, numbers or watermarks.

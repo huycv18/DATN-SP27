@@ -1,0 +1,13 @@
+Image 1 is the current approved concept sheet of this creature. Redraw the SAME creature, same design, same silhouette, same pose, same colors, same sheet layout (header name, SILHOUETTE, POSES, PALETTE panels), but push it to a much more detailed, finished, high-quality concept art level.
+Image 2 is only a style and lighting reference. Do not copy anything from it.
+
+Add detail like a polished creature concept painting from a stylized action RPG:
+- Bold dark indigo ink outline kept around the silhouette, plus thinner ink lines for interior form breaks.
+- Richer cel shading: clear 3-tone shadow shapes, a second softer occlusion shadow where parts overlap, colored rim light on every edge facing the upper-left key light, subtle bounce light from the turquoise glow on the undersides.
+- Surface detail on the main form: fine skin or shell texture, subtle markings and patterns, small wear and pores, translucency where described, tiny specular highlights on eyes and wet surfaces.
+- Bioluminescence: glowing parts get an inner bright core, soft bloom, and light spill that tints nearby surfaces and the floor.
+- The pose insets on the right get the same level of finish as the hero, not rough thumbnails.
+- Keep the shapes clear and readable: details must support the big shapes, not break the silhouette. No new body parts, no extra creatures beyond what is shown.
+- Same background (dark cosmic indigo with faint isometric grid), no logos, no watermark.
+
+Sting Krill detail notes: hard chitin shell plates with crisp bevelled edges, small scratches and pitting, a slightly glossy sheen, darker seams between segments, fine bristles on the legs and antennae, compound-eye texture on the glowing stalk eyes, the underside photophores as small glowing lenses, the hooked stinger with a darker sharp tip and the small deep-red danger dot. In the WIND-UP inset, the stinger glows warning yellow first and the yellow spreads along the body. Reads small but dangerous.

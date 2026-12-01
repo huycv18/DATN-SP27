@@ -1,0 +1,13 @@
+Image 1 is the current Sting Krill concept sheet. Keep the same sheet layout (header STING KRILL, SILHOUETTE, POSES with swarm / wind-up / stunned, PALETTE), the same flat 2D style, the same violet shell colors, glowing turquoise accents, background and camera angle.
+
+DESIGN CHANGE (most important): it currently reads like a SCORPION because of the tail curled up over the back. Redesign it to be clearly inspired by a MANTIS SHRIMP (stomatopod), not a scorpion:
+- Body long, low and horizontal, slightly flattened, made of overlapping armored segments. NO tail curled over the back.
+- Tail end is a flat FAN tail (central spiky telson plate plus two side paddles) held flat and low behind the body, like a mantis shrimp.
+- Head: big distinctive eyes on mobile stalks, each eye a rounded oval with a horizontal band across it (the mantis shrimp eye look), glowing pale turquoise. A pair of short antennae and a small flat antenna scale plate on each side.
+- Weapon: a pair of folded RAPTORIAL SPEAR CLAWS tucked under the front of the head, like a praying mantis's arms, the last segment a sharp spiked spear. These are the danger feature. The spear tips carry the small deep-red danger dot (dark, not glowing, in the idle pose).
+- A row of small swimming legs (pleopods) under the belly segments, and a few small glowing turquoise photophore dots along the underside.
+- Small and dangerous, angular, but clearly a shrimp.
+
+Poses: SWARM = 5 to 6 of the new design together with slight size and hue variation, reading as one dangerous mass. WIND-UP = body crouched, the raptorial claws cocked back ready to strike, the claw tips glowing warning yellow #FFB020 first and the yellow spreading onto the front of the body. STUNNED = rolled onto its side, claws limp, glow dimmed.
+
+Style unchanged: flat 2D game art, bold dark indigo ink outline (#0D0B24), 3 flat tones with hard-edged shadows, thin rim light from upper left, no gradients, no texture, low detail readable at about 45 pixels. Update the SILHOUETTE panel to the new shape.

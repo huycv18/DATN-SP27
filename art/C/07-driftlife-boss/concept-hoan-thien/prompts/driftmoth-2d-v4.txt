@@ -1,0 +1,13 @@
+Image 1 is the approved Driftmoth concept sheet. Keep EVERYTHING the same: design, proportions (small teardrop body, big rounded wings as the main feature), pose, colors, flat 2D style, sheet layout, background, camera angle.
+
+Only add a LITTLE more detail, still flat 2D cel-shaded game art. It must NOT look 3D, NOT painterly, NOT over-rendered. No gradients, no soft airbrush, no realistic texture, no noise.
+
+Add only these, drawn as flat shapes and clean lines:
+- Wings: a thin slightly lighter band along the outer edge of each wing (the translucent wing margin), plus 2 or 3 small flat oval spots near the wing tips in a slightly lighter blue. Vein branches get a slightly brighter flat core line inside the turquoise lines.
+- Wing shading: one extra flat mid-shadow shape where the near wing overlaps the far wing.
+- Body: 2 or 3 soft flat segment bands across the teardrop body toward the tail, a small flat collar of short fluffy tufts (simple scalloped shape, not fur strands) where the wings attach.
+- Eyes: each eye gets one small white highlight dot.
+- Antennae: rounded knob tips in a slightly lighter tone.
+- Belly core: one inner ring shape inside the glow so it reads like a little lantern.
+- 3 to 5 tiny flat glowing dust dots drifting behind the wings.
+Keep the bold dark indigo ink outline, 3 flat tones plus thin rim light, no new body parts. Apply the same small detail level to the three POSE insets. Update nothing else.

@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v6.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image. Keep EVERYTHING exactly the same: composition, the big wreck on the right, all debris pieces, the small distant station on the left with its warm orange airlock, the flat 2D drawing style with thin outlines, the isometric camera, the colors of every object. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY CHANGE THE SPACE BACKGROUND LIGHTING:
+- Around the big wreck on the right side, the empty space is brighter: a soft, wide, cool blue-teal glow in the background behind and around the wreck (around #1E3550 to #24405E at its brightest, near the right and top-right), as if faint light is reflecting off the wreck and nearby gas.
+- From there it darkens smoothly toward the left, so the space around the distant station on the left is the darkest, near black navy (#070D18 to #0B1424).
+- Keep it subtle and smooth, a gentle background gradient or flat soft haze bands that fit the flat 2D style. Stars stay small; slightly fewer visible on the bright right side, more on the dark left side.
+- The warm orange airlock glow of the distant station must still stand out clearly against the darkest area.

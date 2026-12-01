@@ -1,0 +1,16 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-pose3-v4.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image, keeping its costume, face, hair, arms and hand placement exactly as they are, and change only the legs and hips so they match the legs and hips of the second reference image.
+
+Legs and hips, copied from the second reference:
+- The two feet are close together, not wide apart. The stance is narrow, about one foot's width between the ankles.
+- It is a staggered stance: one foot is in front of the other, one leg forward and one leg back. The feet are staggered front to back, not side by side.
+- The front leg is straight and carries the weight. The back leg is slightly bent at the knee, with the heel lifted off the ground.
+- The hips shift a little to one side, with the pelvis tilted to match the stance.
+- The torso stays slim and upright above the hips, the shoulders relaxed.
+
+Keep from the first reference: the orange spacesuit with white chest pockets, white straps and belt, white thigh pockets, white knee pads, white gloves, white boots, the orange helmet with white rim and clear visor, the long straight black hair, the cold calm expression with eyes glancing sideways, the plain warm off-white background, the very long slim legs.
+
+Do not add a weapon. Keep the costume orange and white only, dark brown outlines. Style: clean flat-color anime character illustration, flat shading, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

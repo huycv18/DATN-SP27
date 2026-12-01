@@ -1,0 +1,30 @@
+STYLE (follow strictly):
+- Game prop concept sheet for a 2.5D sci-fi salvage game. Hand-painted 2D game art in the spirit of Hades 2 but with LESS detail: bold dark ink outlines tinted deep indigo (#16132E, never pure black), thick outer line and thin inner lines only at major form breaks, angular decisive shapes, large clearly shaped flat shadow areas, exactly 3 tones per material plus one thin bright rim light on the top-left edges. No brush texture noise, no cross hatching, no greebles. At most ONE signature motif per object.
+- Lighting like Death's Door: one main light from the TOP-LEFT, soft bloom ONLY on emissive parts.
+- Camera: isometric high three-quarter view looking down at about 45 degrees, rotated 45 degrees (object lies diagonally, tip pointing to the lower right).
+- Palette: worn cream metal (#F0E4C6, #CBB892, shadow #7D7080), beige (#D6BE98, #A88E6C), desaturated rust red-orange accents (#C27A5A, #93503F, #57323F), dark violet-gray grips (#6A6070, #463E50). Background is flat deep cosmic indigo #1E1C3D with a faint diagonal light shaft from the top-left.
+- Glow colors have fixed meaning: warm white #FFF4D6 for cables, nets, drill tips and status lights. Electric blue #3D7BFF ONLY for the stun prod. Soft teal #80C5C8 ONLY for living creatures. NEVER use bright red, amber or yellow-black hazard stripes anywhere. No neon decoration.
+- Two families: "Seed Station issue" = molded one-piece shell, chamfered corners, one rust band with a small stencilled serial number, paint worn at the grip. "Ingrid-made" = riveted steel plates, braided cord wrapped grips, an exposed small circuit board with one light, hose clamps; honest, sturdy workshop craft, not junk.
+- Tools are rescue and salvage equipment, NOT military weapons. No guns-with-magazines look, no energy blades.
+- Clean presentation sheet, generous spacing, all items fully visible, nothing cropped. NO text, NO letters, NO labels, NO numbers, NO watermark, NO UI. 16:9 landscape.
+
+Reference image: a style board (Hades 2 screenshots, Death's Door screenshots, and the lead's AI color reference of a purple-indigo space wreck field with rusty red-cream hulls). Use it ONLY for rendering style, lighting and color mood. Do not copy any character, object or scene from it.
+
+SUBJECT: "Specimen Cage", a short horizontal cylindrical incubator cage that floats behind the player on a tether and holds up to 3 small living space creatures (Ingrid-made family). It must feel like a caring incubator, rounded and gentle, the opposite of an industrial harvesting cage.
+Shape: a short horizontal cylinder with a beige frame, 4 rust bands dividing it into 3 round glass windowed compartments in a row (the signature), a pale ice-white water tube running along the top, a tow handle at one end with a cable going off-frame.
+SHEET LAYOUT:
+1. Large hero view (left half): cage with 1 creature inside, isometric, floating, cable trailing to the left.
+2. Top right: clean side orthographic view, empty, windows dark.
+3. Middle right: full state, all 3 windows lit from inside by small soft teal (#80C5C8) glowing creatures; the cage itself does not glow, light comes from the creatures.
+4. Bottom right: a small sketch of it swinging on its tether behind a flying astronaut seen tiny from above (simple shapes only).
+5. Bottom left corner: tiny solid black silhouette.
+
+DETAIL BALANCE PASS. Reference images in order: (1) the style board, (2) the CURRENT version of this sheet (slightly too simple), (3) an OLDER version of this sheet (too detailed).
+Keep from image 2: the same objects, designs, silhouettes, layout, composition, colors and states.
+Bring back about HALF of the detail that image 3 has and image 2 lost:
+- 6 to 10 rivets per object at structural corners and plate edges
+- a few clean panel seams that follow the big forms, one or two small vents or grooves
+- the circuit board gets a few simple traces and one or two chips, still readable as one block
+- small wear: a few chipped paint edges on corners, no scratch noise
+- cords and wraps show their braid or turns clearly
+Still 3 tones per material plus rim light, clean thick outline, no texture noise, no hatching. Do not add new parts.

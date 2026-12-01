@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\ghep-trang-phuc-pose\dang-giu-goc-sau-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Use the reference image as the exact character, costume and pose. Keep the same character: short navy-blue bob hair, body proportions, and the same outfit with every piece, color and strap in the same place.
+
+Draw a rear view of this character, facing away from the viewer, with the same pose as the reference. Side matters: in the reference, the arm that is extended outward with the open hand at waist height is the character's left arm, which appears on the RIGHT side of the picture. In this rear view, that same arm must stay extended outward on the viewer's RIGHT side, with the open hand at waist height. The arm that hangs relaxed on the reference's other side stays relaxed on the viewer's LEFT side, with the hand near the hip. The weight stays on the same leg as the reference. The head turns toward the character's left, the same side as the extended arm. Do not swap the arms or the sides.
+
+Show the back of the navy bob hair, the high collar, the harness straps crossing the back, the belt and pouches, and the back of the boots. Infer the back details so they follow logically from the front outfit. Full body visible from head to boots.
+
+Style: clean flat-color anime character illustration matching the reference, crisp outlines, flat shading, plain off-white background. No weapon. No text, no logos, no numbers, no watermarks.

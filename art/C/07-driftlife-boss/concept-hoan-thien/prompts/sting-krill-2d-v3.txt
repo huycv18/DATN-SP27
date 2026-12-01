@@ -1,0 +1,16 @@
+Image 1 is the current Sting Krill concept sheet (flat 2D, violet shell, turquoise glow). Keep the same sheet layout (header STING KRILL, SILHOUETTE, POSES swarm / wind-up / stunned, PALETTE), same flat 2D style, same colors, background and camera angle, same long horizontal segmented lower body with flat fan tail and belly photophores.
+
+Image 2 is a vintage engraving of a real mantis shrimp seen from above. Use it ONLY as inspiration for the FRONT HALF (head and upper body). The artist loves its upper half: the broad flat head shield, the two big folded raptorial claws curling in on both sides like sickles, the oval paddle-like antenna scales, the stalked eyes, and the long fine antennae. Do not copy the engraving style.
+
+REDESIGN THE FRONT HALF so it looks like a beautiful ALIEN creature that does not exist on Earth, for a space game:
+- Head shield: a broad flat carapace stylized into an elegant crest, like a crescent or a pointed crown, with a few clean geometric ridges, and thin glowing turquoise seams running along the ridges.
+- Raptorial claws: two large curled sickle claws folded on both sides of the head, inspired by image 2, more graceful and exaggerated, each with a row of 3 to 4 sharp spines on the inner edge and the very tip carrying the small deep-red danger dot. They are the main, signature shape of the creature.
+- Antenna scales: the oval paddles become translucent fin-sails or petals with glowing turquoise vein lines, framing the head like a fan.
+- Eyes: two stalked eyes with an unusual alien look, for example a horizontal glowing slit band or a double pupil, glowing pale turquoise.
+- Antennae: two long fine whip antennae swept back, plus two shorter ones ending in small glowing tips.
+- Overall: graceful, symmetrical and striking from the front, clearly dangerous, still readable as a small shrimp-like creature. Avoid looking like a scorpion (no tail curled over the back).
+
+Show the hero at a 3/4 high angle facing diagonally down-left so the head crest, both sickle claws and the fin-sails are clearly visible.
+Poses: SWARM (5 to 6 together, slight size and hue variation), WIND-UP (claws cocked open wide, claw tips glowing warning yellow #FFB020 then spreading to the head), STUNNED (on its side, claws limp, glow dimmed).
+
+Style unchanged: flat 2D game art, bold dark indigo ink outline (#0D0B24), 3 flat tones with hard-edged shadows, thin rim light from upper left, no gradients, no texture, not 3D, not over-detailed, still readable at about 45 pixels. Update the SILHOUETTE panel to the new shape.

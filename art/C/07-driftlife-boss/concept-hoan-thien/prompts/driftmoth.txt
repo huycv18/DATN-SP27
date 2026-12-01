@@ -1,0 +1,11 @@
+CREATURE: "Driftmoth", a small gentle space creature (harmless, passive), lives in drifting swarms around small wreck debris and eats metal dust.
+
+Design:
+- Small teardrop body, soft and round, with a translucent belly showing a glowing turquoise core inside (like a sea angel).
+- One pair of very large rounded wings, about twice as wide as the body, shaped like swimming lobes of a sea butterfly (pteropod), not insect wings. Wing veins glow turquoise.
+- Two short, thick, rounded antennae. Big dark gentle eyes.
+- Absolutely no spikes, no sharp corners, no teeth. Everything reads soft, calm and friendly.
+- Colors: body in cool desaturated periwinkle and slate blue (darker than the glow, a little lighter than the background), rim light pale cyan. Glow turquoise #80C5C8. No red, no yellow anywhere.
+- A few tiny sparkles of glowing dust trailing from the wings.
+
+Pose insets on the right: "wings up", "wings down", "fleeing" (wings folded tight to the body, body tilted forward, dust trail).

@@ -1,0 +1,9 @@
+Image 1 is the Sting Krill concept sheet. Keep EVERYTHING exactly the same (claws, eyes, fin-sails crown, head crest, body, tail, photophores, colors, flat 2D style, sheet layout, background, camera angle, thin straight segmented antennae with tiny glowing tips) EXCEPT fix the two short antennae on the right side of the nose, which still point to the right (sideways). Wrong.
+
+HARD RULE for all four antennae:
+- The creature faces LEFT. Every antenna tip must be to the LEFT of the nose tip. Nothing may extend to the right of the nose, except the tiny sockets where the antennae attach on the flanks of the nose.
+- The far-side pair (attached on the right flank of the nose, the side farther from the viewer) starts at its socket and goes LEFT, passing just above the top of the snout, running parallel to the near-side pair, slightly higher on screen because it is farther away. Like 4 parallel rods all aimed forward.
+- 2 long + 2 short. The long ones reach well past the claws, the short ones about one third as long, all straight, all pointing left, nearly parallel, slight spread only.
+
+Apply to the SILHOUETTE panel and the three POSES.
+Style unchanged: flat 2D game art, bold dark indigo ink outline, 3 flat tones, hard-edged shadows, no gradients, no texture, not 3D.

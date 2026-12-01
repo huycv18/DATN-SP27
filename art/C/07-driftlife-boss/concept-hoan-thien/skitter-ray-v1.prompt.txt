@@ -1,0 +1,25 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\07-driftlife-boss\concept-hoan-thien\skitter-ray-v1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+STYLE (applies to the whole image):
+- Original creature concept sheet for a 2D isometric action game set in space salvage fields. 16:9 landscape.
+- Rendering: bold dark ink outlines tinted deep indigo (#0D0B24, never neutral black), thicker on the shadow side. Clean angular shapes, large hard-edged shadow masses, flat cel shading with exactly 3 tones per material plus a thin colored rim light on edges facing the light. Minimal interior lines, no hatching, no busy patterns, very light brush texture only on big surfaces. Readable at small size.
+- Lighting: one key light from the upper left. Bioluminescent parts are the brightest thing in the image: glowing turquoise #80C5C8 with soft bloom, and they cast a soft turquoise pool of light on the floor below the creature.
+- Background: dark cosmic indigo #1E1C3D, plain, with a faint isometric diamond floor grid and a soft floor shadow under the creature. Creature floats about knee height above the floor.
+- Camera: high orthographic isometric view looking down at about 45 degrees, rotated 45 degrees (like a diamond-grid isometric game). Main view: the creature faces diagonally down-left toward the viewer.
+- Use image 1 only as a style and color reference (ink, shadow shapes, lighting, palette). Do not copy any character, creature or scene from it.
+- Use image 2 only as the shape and proportion reference for this creature (the rough sketch). Keep its silhouette idea, but render it far more finished.
+- Layout: one large hero render on the left two thirds. On the right third, stacked small panels: (a) a pure black silhouette of the hero view, (b) the pose insets listed below, (c) a row of 4 to 5 flat color swatches. Small clean labels in English allowed only for panel names. No logos, no watermark, no UI, no extra creatures beyond what is asked.
+
+CREATURE: "Skitter Ray", a small skittish space creature that never attacks and flees in fast bursts, then stops and spreads flat to rest. Valuable to catch alive.
+
+Design:
+- Flat rhombus / diamond body like a spotted eagle ray, wing tips swept back into points, thin membrane edges along the wing margins that are slightly translucent.
+- A whip-like tail about one and a half times the body length.
+- Small rounded head bump at the front with two small dark eyes. No weapons, no stinger, no teeth.
+- Show the wings with a gentle upward curl so the diamond shape reads clearly from the high isometric camera (not a flat triangle).
+- Colors: cool teal and deep sea-blue body (desaturated), pale cyan rim light. A pattern of 6 to 8 glowing turquoise #80C5C8 spots on the back. No red, no yellow anywhere.
+- Reads as fast and slippery but harmless.
+
+Pose insets on the right: "dash" (wings folded into an arrow, tail straight, speed streak), "rest" (wings spread fully flat), "stunned" (flipped on its side showing the pale belly, wings curled up).

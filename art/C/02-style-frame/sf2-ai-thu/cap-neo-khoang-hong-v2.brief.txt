@@ -1,0 +1,15 @@
+Create ONE original 2D game concept image, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels, no logos, no watermark.
+
+Keep EVERYTHING from the reference image: isometric 45-degree camera, the room layout, the large dead winch drum in the middle of the room, the snapped anchor cable coiled loose on the dark brown floor and leaving through the round cable port in the lower-right wall, the dead control desk with the cracked monitor on the left, the fallen ceiling beam crossing diagonally, the cracked window in the upper-right, the cream aged walls with rust stains, the flat cel-shaded style, the muted colors, and the dim cold light with no warm light sources.
+
+Add these details, all cold and dead, no glow, no light shafts:
+1. A jammed sliding door at the back-left wall, stuck open about halfway, with its bottom edge bent and caught in the floor track.
+2. A wall tool cabinet beside the desk with its door hanging open, a few spare tools (wrench, pliers) visible inside.
+3. A dropped wrench and a loose bolt on the floor near the winch base.
+4. Two loose cable bundles hanging down from the ceiling near the fallen beam, with torn sheathing and exposed wire ends.
+5. Scattered debris: a few small metal plates and broken wall panel pieces on the floor, and one shattered ceiling light panel on the floor under the beam.
+6. Frost or ice crust along the bottom edge of the window frame and the rim of the cable port.
+7. Small scorch marks and a few hairline cracks on the floor near the desk.
+8. Keep the amount of detail moderate. The cable and the winch drum must stay the most readable shapes in the room.
+
+Style: flat cel-shaded 2D drawing, dark soft blue-grey outlines, 3 flat tones per material. No purple tint, no violet, no indigo. No people, no characters, no creatures.

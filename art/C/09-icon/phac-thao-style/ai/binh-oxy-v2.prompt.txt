@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\binh-oxy-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Draw a small oxygen canister for a sci-fi salvage game in the drawing style of the attached reference image: clean ink line art with a confident dark outline of varying weight, flat cel shading with large simple shadow shapes, a slightly gritty hand-drawn feel, white and light grey armored plating, a transparent window in the middle showing glowing liquid inside, an orange screw cap on top, a small green indicator light, rows of tiny vent slits, small bolts and a little side valve nub. Hard-surface industrial design, rounded rectangular body, chunky armor plates at top and bottom.
+
+Differences from the reference: this is an oxygen canister, so the glowing contents in the window are pale teal-turquoise (#52D6C2 family) with a few small bubbles, and nothing else is inside: no lemon, no fruit slice, no text, no letters, no symbols, no label. Slightly smaller proportions overall so it reads as a handheld canister: body about 1.8 times taller than wide.
+
+Line color: very dark indigo (#16143B) instead of black. Plating colors: warm light grey and off-white with cool blue-grey shadows, a touch of dirt and scratches. Light from the upper left.
+
+Place it centered on a flat dark indigo background (#1E1C3D), square canvas, the canister occupying about 75 percent of the canvas height, a little empty margin all around, no ground, no frame, no text, no watermark.

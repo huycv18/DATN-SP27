@@ -1,0 +1,22 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\06-moi-truong\gpt-buong-ngu-dong-cam.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Isometric 2D game concept art of a cryo sleep chamber room inside a damaged space station. Camera: 45-degree top-down isometric view, the whole room visible, landscape 16:9 composition (1920x1080). Style: clean pixel-smooth illustration, crisp outlines, soft glow lighting, warm and cozy-but-desolate mood. The overall palette is dominated by warm orange and amber tones.
+
+Room layout:
+- Tall back walls along the upper-left and upper-right edges of the room. Front walls are cut low so the interior floor is fully visible.
+- Along the back-right wall, a row of four cryo sleep pods standing side by side against the wall. Pod 3 (third from the corner) is open, its lid raised, and the inside glows warm orange light. Pods 1, 2 and 4 are closed: their glass is frosted over with pale white frost and cloudy translucent ice, with no glow inside.
+- Two empty healing frames (open upright support stands, no occupant) on the left side of the room.
+- A control desk in the center of the room with a glowing monitor screen on top.
+- A large window in the back wall showing a view of a wreck field outside: broken spacecraft hulls and debris in deep space.
+- Two oxygen tanks standing together in the front-right corner.
+- A cargo crate on the floor near the front.
+- Thin cables running across the floor between the desk, the pods and the tanks.
+- An airlock door set in the left wall, with a small amber indicator light above it.
+
+Floor: dark rust-brown square tile grid.
+
+Background: deep space nebula in orange and amber tones, soft glowing clouds, scattered small stars. No violet, no indigo, no blue-purple tint anywhere in the scene. Only the frost on the closed pods may carry a faint cool white highlight.
+
+Do not include any characters, text, UI elements, labels, logos or watermarks.

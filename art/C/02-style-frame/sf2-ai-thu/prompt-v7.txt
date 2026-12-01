@@ -1,0 +1,11 @@
+Create an original game style frame, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels.
+
+Two attached images, each with a different role:
+- Image 1 (flat purple greybox blocks) is the EXACT LAYOUT and CAMERA. Keep every room, wall, door gap and block where it is. Ignore the orange bar in image 1, it is not part of the scene.
+- Image 2 is the previous version of this same scene. Keep EVERYTHING from it: composition, rooms, props, amount of detail, white station colors, small blue screens, small yellow lamps, no lighting effects, no character, flat cel-shaded 2D drawing. Make only the changes below.
+
+CHANGES FROM IMAGE 2:
+1. LIGHTER LINEWORK: reduce the outlines clearly. Outer outlines about half as thick as in image 2 (thin, about 1 to 1.5 px at 1080p). Inner detail lines (panel seams, vents, cracks, hinges) much thinner and lighter: drawn in a mid grey-blue (#9AA2B8) instead of dark, some seams shown only as a slight tone change with no line. Outline color is a soft dark blue-grey (#3A3F58), not near-black. Shapes are separated more by flat color and tone than by lines. Keep the shading tones, the colors and the shapes exactly as they are.
+2. The snapped anchor cable must leave the room THROUGH a round port in the outer hull wall at the bottom-right, not hang over the top of the wall.
+
+No people anywhere. No light shafts, glows, bloom or mist.

@@ -1,0 +1,12 @@
+Redraw the attached oxygen canister icon (first attached image) with just a tiny bit more detail, about 10 percent more than it has now. The second attached image is the design reference. Keep exactly the same composition, silhouette, camera angle, colors, thick continuous dark indigo outline (#16143B), three tones per material plus a thin bright rim light on the upper-left edges, crisp flat shadow shapes, same position and size on the canvas, and the same flat dark indigo background (#1E1C3D).
+
+Add only these small details, keeping the style clean and angular, no sketchy lines, no dirt noise:
+- six vent slits on each side rail instead of four.
+- a thin panel seam line on each of the four big armor plates, and one small extra bolt on each upper plate.
+- a short row of three tick marks along the left edge of the window, and one soft vertical white highlight streak inside the window next to the existing bubbles, plus one more small bubble.
+- a thin ridge ring and a few knurl notches on the orange cap, and a small darker inner ring on its top face.
+- a small hex nut and a short hose ring on the side valve nub at the upper left, still teal.
+- a small rectangular hazard-stripe plate (orange and dark grey, two stripes only) on the lower center above the round port, and one extra thin ring around the port.
+- two or three very small chips on the outer edges of the lower armor plates.
+
+The indicator light and the side valve tip stay teal, not green. No text, no letters, no label, no lemon. Single item centered, square canvas, clear margin, no frame.
