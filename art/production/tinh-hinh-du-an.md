@@ -2,7 +2,7 @@
 
 Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài liệu repo. File dùng chung cho cả phòng: brief giao vai trỏ tới đây thay cho việc mỗi vai tự đọc lại cả repo. Scope và kế hoạch chính vẫn là `ke-hoach-concept-art.md`. Khi hai file lệch nhau thì theo file đó, và sửa file này.
 
-**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 33,7 ngày công) nhưng chưa vẽ mục nào. Việc vẽ đang dừng theo yêu cầu người dùng. Trước khi vẽ lại phải chốt 4 điều: PO là ai, style và ref, camera, quyền vẽ. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác 3 điều Lead đã chốt.
+**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 33,7 ngày công) nhưng chưa vẽ xong mục nào. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style nhân vật, nên nhân vật được vẽ lại. Mọi phần khác vẫn dừng. Còn phải chốt PO, camera, style cho phần không phải nhân vật. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
 
 ## 1. Game trong 5 dòng
 
@@ -31,16 +31,17 @@ Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài li�
 | 2026-12-02 | `42c447f` | Sửa 4 brief `C/02-style-frame/task-sf*.md` theo GDD. **Chưa nghiệm thu**, SF2 và SF3 còn lỗi trang phục trong trạm |
 | 2026-12-02 | `1e6dbf0` | 12 ảnh thử style cho Việt, vòng 1 đến 4 (`C/05-nhan-vat/style-5-huong/`). Chỉ để chọn hướng, chưa phải thiết kế |
 | 2026-12-02 | `478e120` | Chốt scope đợt 1, `ke-hoach-concept-art.md`, `de-xuat-scope-concept-art.md` |
+| 2026-12-02 | (commit này) | Người dùng chốt bản v6 dàn 4 PC (`C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png`) làm mẫu style nhân vật, theo ref anime. Ảnh AI. Chi tiết ở `ke-hoach-concept-art.md` mục 8c |
 
 Nhánh `feature/artist` đã khớp `origin`, đi trước `main` 8 commit, thiếu 2 commit wiki của `main` (`bdc33a2`, `e364731`). GDD trên `feature/artist` chỉ khác `main` ở phần wiki.
 
-Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`, style guide đã chốt.
+Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`, style guide viết thành văn. Style nhân vật hiện chỉ có ảnh mẫu v6.
 
 ## 3. Việc đang dừng và vì sao
 
 | Việc | Dừng từ | Vì sao | Khi nào mở lại |
 |---|---|---|---|
-| Mọi việc vẽ và sinh ảnh, trừ 12 ảnh thử style đã làm | 2026-12-02 | Người dùng yêu cầu. Không dùng ảnh hay bản nháp cũ làm ref, không dựng lại từ prompt, log hay Git | Khi người dùng cho phép và chỉ rõ ref |
+| Mọi việc vẽ và sinh ảnh, **trừ nhân vật** | 2026-12-02 | Người dùng yêu cầu. Không dùng ảnh hay bản nháp cũ làm ref, không dựng lại từ prompt, log hay Git | Nhân vật đã mở lại 2026-12-02 theo bản v6. Phần còn lại mở khi người dùng cho phép và chỉ rõ ref |
 | K01 color script, việc B của `brief-dot-0.md` | 2026-12-02 | Cùng yêu cầu trên. K01 cũng không nằm trong scope đã chốt | Không làm lại nếu chưa được phép |
 | `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng | 2026-12-02 | Không được dùng làm nguồn style cho tới khi người dùng xác nhận | Khi người dùng chốt mục 8 câu 2 trong `ke-hoach-concept-art.md` |
 | `art-3d` | 2026-11-23 | Lead chốt mọi asset là 2D | Khi Lead mở lại luật này |
@@ -65,9 +66,9 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 | # | Câu | Tình trạng |
 |---|---|---|
 | 1 | PO là ai | Phòng đang ghi Nguyễn Anh Thơ, nhưng chưa xác nhận. Không suy ra người dùng là ai từ tên git |
-| 2 | Style và ref | Đang làm rõ. Người dùng nói: 2D vector, 2.5D, nhân vật chính 3D, style kiểu Hades 2, dáng theo ref vòng 4. Ref chỉ có trong chat, không đưa vào repo vì repo public |
+| 2 | Style và ref | **Nhân vật: đã chốt 2026-12-02** theo ref anime (nét mảnh đều, màu phẳng một tông bóng, nền trắng), bản mẫu v6. Ref chỉ có trong chat, không đưa vào repo vì repo public. **Bối cảnh, vật phẩm, Driftlife: chưa chốt.** Người dùng còn nói 2.5D, nhân vật chính 3D |
 | 3 | Camera | Người dùng chọn isometric. Lead chốt top-down 45 độ |
-| 4 | Quyền vẽ, AI có được dựng phác khối không | Chờ người dùng |
+| 4 | Quyền vẽ, AI có được dựng phác khối không | Nhân vật theo v6: được vẽ. Phần khác chờ người dùng |
 
 ## 6. Ràng buộc Lead đã chốt liên quan art
 
@@ -89,9 +90,9 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 |---|---|---|---|---|
 | 1 | Camera | Top-down 45 độ | Isometric (người dùng chọn) | Lead, rồi gd-tech sửa spec camera, UI-10, UI-40 |
 | 2 | Nhân vật 3D | Mọi asset 2D | Nhân vật chính là model 3D | Lead. Nhóm không có người làm 3D, cần thêm người dựng, rig và làm hoạt ảnh |
-| 3 | Tỉ lệ đầu | Khoảng 5,5 đầu | Ảnh vòng 4: khoảng 7,1 đến 7,3 đầu, dáng thon | Lead |
+| 3 | Tỉ lệ và dáng | Khoảng 5,5 đầu. Niamh mảnh, tóc buộc đuôi thấp, có tàn nhang. Đồ mòn, vá, bẩn | Bản v6: khoảng 7 đầu. Jonas lực lưỡng, Mei đầy đặn hông rộng, Niamh tóc dài buông xõa có mái, ngực hông đầy hơn, tàn nhang gần như mất. Đồ sạch, không đội mũ | Lead (hướng concept của artist, trình Lead sau) |
 | 4 | Đội hình MVP | Preset 1 và 2 (Việt, Jonas) là MVP, Niamh để Sau MVP | Scope đợt 1 vẽ Việt và Niamh | Lead đồng ý, rồi GDM sửa GDD và các tab liên quan |
-| 5 | Kiểu vẽ | `ho-so-nhan-vat.md`: 2D vector, bóng 2 mức, nét theo màu tối của vùng | Hades 2: nét mực dày mỏng, mảng bóng gắt. Ảnh vòng 2 có áo ngắn, cổ cao, khác hồ sơ Việt | Lead |
+| 5 | Kiểu vẽ | `ho-so-nhan-vat.md`: 2D vector, bóng 2 mức, nét theo màu tối của vùng | Nhân vật theo ref anime: nét mảnh đều, màu phẳng một tông bóng. Gần với "2D vector" nhưng chỉ có 1 mức bóng | Lead |
 | 6 | Màu Niamh | `#D6309B` trên nền `#1E1C3D` đạt 3,69:1. Delta E giữa Việt và Niamh khi mô phỏng mù màu là 10,4 | Sát ngưỡng. Art tách Niamh bằng dáng và viền sáng, không tự đổi mã màu | gd-character nếu phải đổi màu |
 | 7 | Hình trạm, tàu, Driftlife | GDD chỉ có kích thước greybox và hành vi, không tả hình | Art tự đề xuất ở K02, K09 | GDM ghi vào GDD sau khi duyệt (`boi-canh-cho-art.md` mục 7A) |
 | 8 | Vỏ và nội thất Cinder | Vỏ 32 x 16 u, nội thất 64 x 24 u | Chưa khớp khi vẽ cả hai | gd-world |

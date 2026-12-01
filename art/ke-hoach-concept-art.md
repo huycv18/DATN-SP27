@@ -8,7 +8,7 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 |---|---|
 | Scope | **Đã chốt 2026-12-02: scope đợt 1**, 6 nhóm, 14 mục, khoảng 33,7 ngày công họa sĩ, chưa tính vòng sửa |
 | Nhân vật | **Nam: Nguyễn Việt. Nữ: Niamh Doyle** |
-| Vẽ | **Đang dừng theo yêu cầu người dùng, chỉ trừ 5 ảnh vòng 1, 3 ảnh vòng 2, 2 ảnh vòng 3 và 2 ảnh vòng 4 ở mục 8b.** Không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ làm ref. Không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git. Chốt scope **không phải** lệnh vẽ |
+| Vẽ | **Nhân vật: đã mở lại 2026-12-02**, người dùng chốt bản v6 `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png` làm mẫu style nhân vật (mục 8c). **Mọi phần khác vẫn dừng theo yêu cầu người dùng, chỉ trừ 5 ảnh vòng 1, 3 ảnh vòng 2, 2 ảnh vòng 3 và 2 ảnh vòng 4 ở mục 8b.** Không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ làm ref. Không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git. Chốt scope **không phải** lệnh vẽ |
 | Nguồn được dùng | Chữ trong GDD. Hai ảnh ref style người dùng gửi trong chat ngày 2026-12-02 (mục 8b), **chỉ để phân tích cách vẽ**. Ảnh, style khác chỉ dùng khi người dùng xác nhận rõ |
 | Việc kế tiếp | Chốt 4 điều ở mục 8, rồi viết brief đợt 1 khi người dùng giao. **Chưa giao việc mới cho vai nào** |
 | Nhánh | `feature/artist`. Trạng thái commit và push xem bằng `git status` và `git log` |
@@ -146,9 +146,9 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | # | Câu hỏi | Tình trạng |
 |---|---|---|
 | 1 | **PO là ai?** | Phòng đang ghi Nguyễn Anh Thơ, đề xuất ban đầu lấy từ tên git và người dùng đã chọn. Sau đó người dùng nhận các commit về Việt, vốn ghi tác giả `Ahy18`, và nhắc tới Nguyễn Anh Thơ như một người khác. **Chưa xác nhận, chưa tự đổi.** Không tự suy ra người dùng là ai |
-| 2 | **Style và ref nào được dùng?** | **Đang làm rõ, chưa chốt.** Định hướng mới và hai ref ở mục 8b. `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng, ảnh trong `C/` và phần style trong brief cũ vẫn **không được dùng làm nguồn** |
+| 2 | **Style và ref nào được dùng?** | **Nhân vật: đã chốt 2026-12-02**, theo ref anime và bản v6 (mục 8c). **Bối cảnh, vật phẩm, Driftlife: chưa chốt.** Định hướng trước đó và hai ref ở mục 8b. `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng, ảnh trong `C/` và phần style trong brief cũ vẫn **không được dùng làm nguồn** |
 | 3 | **Camera?** | Người dùng xác nhận hướng **isometric** ngày 2026-12-02. Lead vẫn chốt top-down 45 độ, không xoay. Phải có Lead đồng ý, chốt góc cụ thể và thử trong Unity trước khi vẽ mục phụ thuộc góc nhìn |
-| 4 | **Khi nào được vẽ lại, AI có được dựng phác khối không?** | Chờ người dùng cho phép rõ |
+| 4 | **Khi nào được vẽ lại, AI có được dựng phác khối không?** | Nhân vật theo bản v6: được vẽ lại từ 2026-12-02. Phần khác chờ người dùng cho phép rõ |
 
 ### 8b. Định hướng style đang làm rõ (2026-12-02, chưa chốt)
 
@@ -167,6 +167,19 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | 2 ảnh vòng 3 | Ở `C/05-nhan-vat/style-5-huong/vong-3/`: N1 không mũ, N2 đội mũ. Thiết kế và dáng từ V1, cách vẽ từ bảng nhân vật của trang trên. Lượt N1 có gửi V1 và bảng nhân vật cho Codex ImageGen, N2 chỉ dùng N1. Khoảng 6,5 đầu (ước đo). **Chờ người dùng chọn, không phải asset cuối** |
 | Tỉ lệ người, vòng 4 | Người dùng thấy đầu, người, dáng của vòng 3 **dị**, yêu cầu theo tỉ lệ và dáng người trong ref mới (2 nhân vật đồ cam, đồ xanh). Số ước đo: đồ xanh 7,3 đầu, đồ cam 6,6 đầu, đáy quần ở 44 đến 45% chiều cao tính từ đỉnh tóc. N1 bị 57%, đây là lỗi chính. Ảnh mới ở `C/05-nhan-vat/style-5-huong/vong-4/`: P1 khoảng 7,3 đầu, P2 gồm 3 góc khoảng 7,1 đầu, đáy quần cả hai khoảng 47%. Đứng thẳng, cổ ngắn. **Thay dáng của vòng 1 đến 3, chờ duyệt.** Khác mức 5,5 đầu trong GDD, cần Lead duyệt. Cần sửa: bình Oxy dính vào đệm vai, chưa có bản đội mũ theo dáng mới. Ref không đưa vào repo, không gửi Codex |
 | Còn phải hỏi | NPC và Driftlife là 2D hay 3D. Ai dựng model, rig, hoạt ảnh. Góc camera. Phần nào của hai ref được giữ. Ref cho bối cảnh, vật phẩm và Driftlife |
+
+### 8c. Style nhân vật đã chốt (2026-12-02)
+
+| Mục | Nội dung |
+|---|---|
+| Người dùng nói | "chốt v6" |
+| Bản mẫu | `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png`, dàn 4 PC. Prompt `prompt-dan-4-pc-v1.txt` tới `v7.txt` cùng thư mục |
+| Style | Theo ref anime người dùng gửi trong chat: nét mảnh đều, màu phẳng một tông bóng, nền trắng. Ref không đưa vào repo vì repo public |
+| Cách làm | GPT (Codex, gpt-6.2-sol) qua `pipeline/scripts/codex_adapter.py`. Mỗi lượt sửa ảnh lượt trước, ref gửi kèm làm ảnh style. **Ảnh AI, phải khai báo nếu dùng trong game** |
+| Thay | Ảnh thử vòng 1 đến 4 ở mục 8b, cho phần style nhân vật. Không nhầm với "v6 hồng" cũ (`do-vu-tru-hong-v6.md`), bản đó vẫn không dùng |
+| Khác GDD, trình Lead sau | Tỉ lệ khoảng 7 đầu (Lead chốt 5,5). Jonas lực lưỡng, vai rộng. Mei đầy đặn, hông rộng. Niamh tóc dài thẳng buông xõa có mái, ngực và hông đầy hơn (GDD: mảnh, tóc buộc đuôi thấp). Bộ đồ sạch, không vá bẩn (GDD: mòn, vá, bẩn). Ảnh mẫu không đội mũ |
+| Phải sửa khi vẽ tiếp | Tàn nhang Niamh gần như mất. Chưa có bản đội mũ |
+| Chưa áp | Bối cảnh, vật phẩm, Driftlife vẫn dừng và chưa có style |
 
 **Câu khác, không chặn đợt 1:**
 
