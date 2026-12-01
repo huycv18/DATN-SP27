@@ -1,0 +1,116 @@
+# Tình hình dự án art - The Novent
+
+Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài liệu repo. File dùng chung cho cả phòng: brief giao vai trỏ tới đây thay cho việc mỗi vai tự đọc lại cả repo. Scope và kế hoạch chính vẫn là `ke-hoach-concept-art.md`. Khi hai file lệch nhau thì theo file đó, và sửa file này.
+
+**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 33,7 ngày công) nhưng chưa vẽ mục nào. Việc vẽ đang dừng theo yêu cầu người dùng. Trước khi vẽ lại phải chốt 4 điều: PO là ai, style và ref, camera, quyền vẽ. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác 3 điều Lead đã chốt.
+
+## 1. Game trong 5 dòng
+
+| | |
+|---|---|
+| Là gì | The Novent: hành động phiêu lưu kết hợp mô phỏng quản lý (cấu trúc kiểu Dave the Diver). Unity, PC, bán đứt |
+| Vòng chơi | Tỉnh dậy trên trạm Ember hỏng giữa The Wake, bãi vỡ của tàu mẹ Cradle. Ra ngoài đổi Oxy lấy tài nguyên và Driftlife, về sửa trạm, bán hàng ở Giờ Giao Thương lấy Tally, nâng cấp để đi xa hơn |
+| Người chơi | Chơi đơn hoặc co-op online 2 đến 4 người. MVP có co-op 2 người |
+| MVP | Chương 1: Vành đai ngoài, Station Cinder, Ingrid và Linh, 8 khoang, Giờ Giao Thương 1 bến 3 cửa neo (Tikko, Tàu vội), 4 Driftlife (Driftmoth, Skitter Ray, Sting Krill, Arc Eel), boss Scrapmaw, 3 hazard |
+| Nhóm | 1 GD, 4 dev, 1 artist 2D. Lead là Huy. GDD ở `../projects/game-moi/gdd/`, code ở repo `huyhao27/The-Novent` |
+
+## 2. Art đã làm tới đâu (theo commit)
+
+| Ngày | Commit | Việc |
+|---|---|---|
+| 2026-11-23 | (DECISIONS game) | Lead chốt không gian 3D, đồ họa 2.5D, top-down 45 độ, mọi asset 2D. Duyệt 2 ảnh mẫu cảnh bay |
+| 2026-11-25 | (DECISIONS game) | Đội hình 4 PC: Nguyễn Việt (PC-1), Jonas Weber, Mei Tanaka, Niamh Doyle. Thay Noor và Tariq |
+| 2026-11-25 đến 11-27 | (không có commit riêng) | Artist viết `dinh-huong-art.md`, sau đó `art-style-chung.md`: Hades 2 bớt chi tiết, ánh sáng Death's Door, isometric. Đều là hướng của artist, chưa trình Lead |
+| 2026-11-26 | `a781410` đến `be9b73a` | Concept 4 PC qua 4 bản. Lead chốt tỉ lệ khoảng 5,5 đầu, Niamh cao 0,98 u. Buồng của người đã mất đóng thành hòm (`b2627de`) |
+| 2026-11-26 | `0c54c74` đến `2832d77` | Nguyễn Anh Thơ viết bản 3 đến 6 cho tính cách và nét ngược của nhóm nhân vật chính |
+| 2026-12-01 | `e3e0ee6` | `ke-hoach-to-chuc.md`, `boi-canh-cho-art.md`, ảnh bối cảnh Vành đai ngoài |
+| 2026-12-01 | `8ea7618` | Commit gom toàn bộ bản nháp concept, prompt và script kiểm (268 file nhị phân) |
+| 2026-12-02 | `8f71003` | Dựng phòng Art: 8 vai, docs, `tools/asset_gate.py` |
+| 2026-12-02 | `f150182` | `pipeline/` gen asset bằng Codex ImageGen. 45 ca test đạt trên backend giả, **chưa gen asset nào** |
+| 2026-12-02 | `2d646d4` | Dọn 300 ảnh nháp cũ trong `C/`. Link và script trỏ tới các ảnh đó chưa sửa |
+| 2026-12-02 | `42c447f` | Sửa 4 brief `C/02-style-frame/task-sf*.md` theo GDD. **Chưa nghiệm thu**, SF2 và SF3 còn lỗi trang phục trong trạm |
+| 2026-12-02 | `1e6dbf0` | 12 ảnh thử style cho Việt, vòng 1 đến 4 (`C/05-nhan-vat/style-5-huong/`). Chỉ để chọn hướng, chưa phải thiết kế |
+| 2026-12-02 | `478e120` | Chốt scope đợt 1, `ke-hoach-concept-art.md`, `de-xuat-scope-concept-art.md` |
+
+Nhánh `feature/artist` đã khớp `origin`, đi trước `main` 8 commit, thiếu 2 commit wiki của `main` (`bdc33a2`, `e364731`). GDD trên `feature/artist` chỉ khác `main` ở phần wiki.
+
+Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`, style guide đã chốt.
+
+## 3. Việc đang dừng và vì sao
+
+| Việc | Dừng từ | Vì sao | Khi nào mở lại |
+|---|---|---|---|
+| Mọi việc vẽ và sinh ảnh, trừ 12 ảnh thử style đã làm | 2026-12-02 | Người dùng yêu cầu. Không dùng ảnh hay bản nháp cũ làm ref, không dựng lại từ prompt, log hay Git | Khi người dùng cho phép và chỉ rõ ref |
+| K01 color script, việc B của `brief-dot-0.md` | 2026-12-02 | Cùng yêu cầu trên. K01 cũng không nằm trong scope đã chốt | Không làm lại nếu chưa được phép |
+| `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng | 2026-12-02 | Không được dùng làm nguồn style cho tới khi người dùng xác nhận | Khi người dùng chốt mục 8 câu 2 trong `ke-hoach-concept-art.md` |
+| `art-3d` | 2026-11-23 | Lead chốt mọi asset là 2D | Khi Lead mở lại luật này |
+| `pipeline/` | - | Chưa được giao việc | Khi được giao |
+
+## 4. Scope đợt 1 còn lại
+
+Chưa xong mục nào: còn cả 14 mục, 33,7 ngày công họa sĩ, chưa tính vòng sửa. Chi tiết ở `ke-hoach-concept-art.md` mục 1 và 4.
+
+| Đợt | Mục | Ngày | Chờ |
+|---|---|---|---|
+| 1. Hai trạm | K02, K03, K18, K13 | 7,25 | 4 câu ở mục 5 dưới đây |
+| 2. Nhân vật và dụng cụ | K08 (Việt, Niamh), K16 | 4 | Đợt 1 |
+| 3. Driftlife và vật phẩm | K09, K14, K19, K04 | 6,25 | Đợt 2 |
+| 4. Bối cảnh | K17, SF1 đến SF3 | 15,2 | Đợt 1 đến 3 |
+| 5. Trọn bộ | Trang so sánh, trang trình Lead | 1 | Đợt 4 |
+
+Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3D. Hai việc này chưa nằm trong 33,7 ngày.
+
+## 5. Phải chốt trước khi vẽ
+
+| # | Câu | Tình trạng |
+|---|---|---|
+| 1 | PO là ai | Phòng đang ghi Nguyễn Anh Thơ, nhưng chưa xác nhận. Không suy ra người dùng là ai từ tên git |
+| 2 | Style và ref | Đang làm rõ. Người dùng nói: 2D vector, 2.5D, nhân vật chính 3D, style kiểu Hades 2, dáng theo ref vòng 4. Ref chỉ có trong chat, không đưa vào repo vì repo public |
+| 3 | Camera | Người dùng chọn isometric. Lead chốt top-down 45 độ |
+| 4 | Quyền vẽ, AI có được dựng phác khối không | Chờ người dùng |
+
+## 6. Ràng buộc Lead đã chốt liên quan art
+
+| Ràng buộc | Giá trị | Nguồn |
+|---|---|---|
+| Hình | Không gian 3D, đồ họa 2.5D, top-down 45 độ không xoay. Mọi asset 2D, không có model 3D | DECISIONS game 2026-11-23, `so-hien-hanh.md` |
+| Bố cục | Trạm UI-10 và cảng UI-40 là mặt bằng nhìn từ trên, đã duyệt | DECISIONS game 2026-11-23 (GD-077) |
+| Ảnh mẫu cảnh bay | 2 ảnh Lead duyệt (`projects/game-moi/art/gameplay-dai-gan-*.png`). HUD còn chữ cũ "Dải Gần" | DECISIONS game 2026-11-23 |
+| Nhân vật | 4 PC ngang nhau về luật, 2 nam 2 nữ, không da màu. Không chi tiết nào gợi vai gameplay | DECISIONS game 2026-11-25 |
+| Tỉ lệ | Khoảng 5,5 đầu, thân gọn khỏe. Chiều cao: Jonas 1,1 u, Việt 1,0, Niamh 0,98, Mei 0,9. PC nữ không cao hơn PC nam | DECISIONS game 2026-11-26, `ho-so-nhan-vat.md` |
+| Rig | Một rig xương chung cho nhân loại. Mỗi preset chỉnh tỉ lệ xương trong khoảng 0,8 đến 1,25 lần | `ho-so-nhan-vat.md` luật 4 |
+| Màu slot | ○ cam `#F26B1D`, △ lam ngọc `#1FB5D6`, □ vàng chanh `#D8E21F`, ◇ hồng tím `#D6309B`. Trắng xương và lục acid chỉ dành cho The Wardens | `ho-so-nhan-vat.md` luật 3, 6 |
+| Hòm | Buồng của người đã mất đóng nắp thành hòm có biển tên. Không vẽ xác người | DECISIONS game 2026-11-26 |
+| Phạm vi | Asset chỉ làm dòng MVP trong `gdd/sheet/Assets.tsv` | `ho-so-nhan-vat.md`, tab Assets |
+
+## 7. Chỗ mâu thuẫn hoặc thiếu giữa GDD và kế hoạch art
+
+| # | Chỗ | GDD hoặc Lead | Art đang làm | Ai quyết |
+|---|---|---|---|---|
+| 1 | Camera | Top-down 45 độ | Isometric (người dùng chọn) | Lead, rồi gd-tech sửa spec camera, UI-10, UI-40 |
+| 2 | Nhân vật 3D | Mọi asset 2D | Nhân vật chính là model 3D | Lead. Nhóm không có người làm 3D, cần thêm người dựng, rig và làm hoạt ảnh |
+| 3 | Tỉ lệ đầu | Khoảng 5,5 đầu | Ảnh vòng 4: khoảng 7,1 đến 7,3 đầu, dáng thon | Lead |
+| 4 | Đội hình MVP | Preset 1 và 2 (Việt, Jonas) là MVP, Niamh để Sau MVP | Scope đợt 1 vẽ Việt và Niamh | Lead đồng ý, rồi GDM sửa GDD và các tab liên quan |
+| 5 | Kiểu vẽ | `ho-so-nhan-vat.md`: 2D vector, bóng 2 mức, nét theo màu tối của vùng | Hades 2: nét mực dày mỏng, mảng bóng gắt. Ảnh vòng 2 có áo ngắn, cổ cao, khác hồ sơ Việt | Lead |
+| 6 | Màu Niamh | `#D6309B` trên nền `#1E1C3D` đạt 3,69:1. Delta E giữa Việt và Niamh khi mô phỏng mù màu là 10,4 | Sát ngưỡng. Art tách Niamh bằng dáng và viền sáng, không tự đổi mã màu | gd-character nếu phải đổi màu |
+| 7 | Hình trạm, tàu, Driftlife | GDD chỉ có kích thước greybox và hành vi, không tả hình | Art tự đề xuất ở K02, K09 | GDM ghi vào GDD sau khi duyệt (`boi-canh-cho-art.md` mục 7A) |
+| 8 | Vỏ và nội thất Cinder | Vỏ 32 x 16 u, nội thất 64 x 24 u | Chưa khớp khi vẽ cả hai | gd-world |
+| 9 | Cảnh "cửa sổ" ở C1.1 | `cot-truyen.md` tả bãi vỡ xoay ngoài cửa sổ, nhưng trạm là mặt bằng | Art đề xuất cho thấy bãi vỡ ở mép và chỗ vỏ vỡ | Lead, gd-story, trước K11 |
+| 10 | Icon | 15 nhóm ITEM LIST, nhưng quy tắc chỉ có 6 nhóm. Chưa có icon nâng cấp, thiếu cột ID, sao và bậc hiếm chồng nhau | Scope đợt 1 chỉ làm 12 icon mẫu cho 6 nhóm | GDM (`vat-pham-cho-art.md` mục 7, 17 điểm) |
+| 11 | Dụng cụ cầm tay và VFX | Tab Assets chưa có dòng riêng | K16 vẽ 7 món | GDM thêm dòng |
+| 12 | Lỗi trong brief SF2, SF3 | Trong trạm nhân vật mặc đồ xám than | Brief còn để bộ đồ ngoài màu cam | `art-concept` sửa |
+
+### Tài liệu art cũ, đọc có chọn lọc
+
+| File | Vấn đề |
+|---|---|
+| `art-style-chung.md`, `dinh-huong-art.md` | Còn nhắc Noor, đang bị tạm dừng làm nguồn. `CLAUDE.md` vẫn ghi "Đọc trước" hai file này, nhưng luật tạm dừng thắng |
+| `ke-hoach-to-chuc.md` | Đề xuất không dựng 8 vai và số dung lượng 368 MB, đã bị thay ngày 2026-12-02 |
+| `de-xuat-scope-concept-art.md`, `projects/the-novent/brief-dot-0.md` | Lịch sử, chỉ dùng để tra |
+| `projects/the-novent/brief.md` | Dòng Style trỏ tới style guide chưa được xác nhận |
+
+### Rủi ro
+
+- **Repo public từ 2026-11-19.** 12 ảnh thử style và bản nháp concept đã nằm trên `origin`, và ảnh đã dọn vẫn còn trong lịch sử Git.
+- **Chưa có mốc ngày cho art.** 33,7 ngày công chưa xếp lịch.
+- **Nếu đổi camera hoặc chuyển sang nhân vật 3D,** số hình phải vẽ và việc của dev đều đổi (ví dụ 75 bộ hình nhân vật theo 3 hướng). Nên chốt trước đợt 1.
