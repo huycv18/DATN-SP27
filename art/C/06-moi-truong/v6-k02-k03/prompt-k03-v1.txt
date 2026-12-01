@@ -1,0 +1,13 @@
+Concept design sheet, game prop art for a 2.5D sci-fi survival game. Draw in EXACTLY the same drawing style as the attached style reference: clean anime cel look, thin even dark line art of uniform weight, flat fills with ONE single shadow tone per color, no gradients, no painterly texture, pure white background. Do not redraw or copy the characters of the reference, take only the rendering style.
+
+SUBJECT: one cryo-sleep pod design, shown in four states, the same pod model in all four so they read as one family. Four pods in a single row, equal scale, 3/4 view from above-front (about 45 degrees from above), no scene, no floor, no text, no letters, no numbers, no labels. NO people, NO bodies, NO faces anywhere.
+
+POD DESIGN: a man-sized capsule lying flat on a short stand: rounded-rectangle metal shell, scuffed grey with a muted color band, a long curved glass window on top under a hinged lid, a small status lamp strip on the head end, small hose ports on the foot end, a small rectangular mounting spot on the top lid.
+
+THE FOUR STATES, left to right:
+1. OPEN, just woken: lid raised wide open on its hinge, interior empty with a worn padded bed and loose straps and a few drops of melt water, thin wisps of cold vapour curling out, a very weak pale cold glow inside the bowl only, status lamp dim. Slightly frosty edges.
+2. STILL RUNNING (a living sleeper inside): lid closed, glass fully frosted white-grey from inside so nothing inside is visible, status lamp strip glowing soft cold cyan-blue, drawn with small glow marks to suggest a slow steady pulse, tiny heartbeat-line light on the lid panel.
+3. BROUGHT BACK TO THE STATION: same closed pod with frosted glass, now with its status lamp strip glowing warm amber, hose ports connected by two short cables to a small wall-side resuscitation dock stub, a gentle warm glow around the lamp.
+4. COFFIN (the sleeper has died): the lid is replaced by a solid sealed flat metal cover plate covering the whole glass area, no window visible, lamps completely dark, hose ports capped, dull and still. On the top of the cover plate a blank empty rectangular nameplate frame, plain empty metal, absolutely no writing on it.
+
+Palette muted: greys, steel, dark navy shadows, cyan-blue and amber only for the lamps. Do NOT use bone white with acid green. Do NOT use magenta or hot pink. The coffin must look clearly different from the running pod at small size and in black and white, even without color. Keep it dignified and serious, no humour.

@@ -2,7 +2,7 @@
 
 Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài liệu repo. File dùng chung cho cả phòng: brief giao vai trỏ tới đây thay cho việc mỗi vai tự đọc lại cả repo. Scope và kế hoạch chính vẫn là `ke-hoach-concept-art.md`. Khi hai file lệch nhau thì theo file đó, và sửa file này.
 
-**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 33,7 ngày công) nhưng chưa vẽ xong mục nào. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style nhân vật, nên nhân vật được vẽ lại. Mọi phần khác vẫn dừng. Còn phải chốt PO, camera, style cho phần không phải nhân vật. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
+**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 32,7 ngày công cộng turnaround chưa ước) nhưng chưa vẽ xong mục nào. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style, rồi mở gen concept đợt 1 song song bằng 7 phiên, trừ SF1 đến SF3 vì còn chờ chốt camera (`ke-hoach-concept-art.md` mục 8d). Còn phải chốt PO và camera. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
 
 ## 1. Game trong 5 dòng
 
@@ -41,7 +41,8 @@ Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`,
 
 | Việc | Dừng từ | Vì sao | Khi nào mở lại |
 |---|---|---|---|
-| Mọi việc vẽ và sinh ảnh, **trừ nhân vật** | 2026-12-02 | Người dùng yêu cầu. Không dùng ảnh hay bản nháp cũ làm ref, không dựng lại từ prompt, log hay Git | Nhân vật đã mở lại 2026-12-02 theo bản v6. Phần còn lại mở khi người dùng cho phép và chỉ rõ ref |
+| SF1 đến SF3 | 2026-12-02 | Chờ chốt camera. Các nhóm concept khác đã mở gen theo style v6 cùng ngày | Khi chốt camera |
+| Dùng ảnh hay bản nháp cũ làm ref | 2026-12-02 | Người dùng yêu cầu. Không dựng lại từ prompt, log hay Git | Khi người dùng chỉ rõ ref |
 | K01 color script, việc B của `brief-dot-0.md` | 2026-12-02 | Cùng yêu cầu trên. K01 cũng không nằm trong scope đã chốt | Không làm lại nếu chưa được phép |
 | `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng | 2026-12-02 | Không được dùng làm nguồn style cho tới khi người dùng xác nhận | Khi người dùng chốt mục 8 câu 2 trong `ke-hoach-concept-art.md` |
 | `art-3d` | 2026-11-23 | Lead chốt mọi asset là 2D | Khi Lead mở lại luật này |
@@ -49,17 +50,17 @@ Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`,
 
 ## 4. Scope đợt 1 còn lại
 
-Chưa xong mục nào: còn cả 14 mục, 33,7 ngày công họa sĩ, chưa tính vòng sửa. Chi tiết ở `ke-hoach-concept-art.md` mục 1 và 4.
+Chưa xong mục nào: còn cả 14 mục, 32,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 rút K17 hazard sang đợt sau, thêm K08T turnaround 4 góc cho Việt và Niamh. Chi tiết ở `ke-hoach-concept-art.md` mục 1 và 4.
 
 | Đợt | Mục | Ngày | Chờ |
 |---|---|---|---|
 | 1. Hai trạm | K02, K03, K18, K13 | 7,25 | 4 câu ở mục 5 dưới đây |
-| 2. Nhân vật và dụng cụ | K08 (Việt, Niamh), K16 | 4 | Đợt 1 |
+| 2. Nhân vật và dụng cụ | K08 (Việt, Niamh), K08T turnaround, K16 | 4 + K08T | Đợt 1 |
 | 3. Driftlife và vật phẩm | K09, K14, K19, K04 | 6,25 | Đợt 2 |
-| 4. Bối cảnh | K17, SF1 đến SF3 | 15,2 | Đợt 1 đến 3 |
+| 4. Bối cảnh | SF1 đến SF3 | 14,2 | Đợt 1 đến 3 |
 | 5. Trọn bộ | Trang so sánh, trang trình Lead | 1 | Đợt 4 |
 
-Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3D. Hai việc này chưa nằm trong 33,7 ngày.
+Nếu Lead duyệt nhân vật 3D thì còn phải cộng model 3D, việc này chưa nằm trong scope.
 
 ## 5. Phải chốt trước khi vẽ
 
@@ -67,8 +68,8 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 |---|---|---|
 | 1 | PO là ai | Phòng đang ghi Nguyễn Anh Thơ, nhưng chưa xác nhận. Không suy ra người dùng là ai từ tên git |
 | 2 | Style và ref | **Nhân vật: đã chốt 2026-12-02** theo ref anime (nét mảnh đều, màu phẳng một tông bóng, nền trắng), bản mẫu v6. Ref chỉ có trong chat, không đưa vào repo vì repo public. **Bối cảnh, vật phẩm, Driftlife: chưa chốt.** Người dùng còn nói 2.5D, nhân vật chính 3D |
-| 3 | Camera | Người dùng chọn isometric. Lead chốt top-down 45 độ |
-| 4 | Quyền vẽ, AI có được dựng phác khối không | Nhân vật theo v6: được vẽ. Phần khác chờ người dùng |
+| 3 | Camera | **Concept: isometric**, người dùng chốt 2026-12-02. Lead chốt top-down 45 độ, cần Lead duyệt trước khi đổi trong game |
+| 4 | Quyền vẽ, AI có được dựng phác khối không | Đã mở gen concept đợt 1 theo style v6, trừ SF1 đến SF3 |
 
 ## 6. Ràng buộc Lead đã chốt liên quan art
 
@@ -90,7 +91,7 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 |---|---|---|---|---|
 | 1 | Camera | Top-down 45 độ | Isometric (người dùng chọn) | Lead, rồi gd-tech sửa spec camera, UI-10, UI-40 |
 | 2 | Nhân vật 3D | Mọi asset 2D | Nhân vật chính là model 3D | Lead. Nhóm không có người làm 3D, cần thêm người dựng, rig và làm hoạt ảnh |
-| 3 | Tỉ lệ và dáng | Khoảng 5,5 đầu. Niamh mảnh, tóc buộc đuôi thấp, có tàn nhang. Đồ mòn, vá, bẩn | Bản v6: khoảng 7 đầu. Jonas lực lưỡng, Mei đầy đặn hông rộng, Niamh tóc dài buông xõa có mái, ngực hông đầy hơn, tàn nhang gần như mất. Đồ sạch, không đội mũ | Lead (hướng concept của artist, trình Lead sau) |
+| 3 | Tỉ lệ và dáng | Khoảng 5,5 đầu. Niamh mảnh, tóc buộc đuôi thấp, có tàn nhang. Đồ mòn, vá, bẩn | Bản v6: khoảng 7 đầu. Jonas lực lưỡng, Mei đầy đặn hông rộng, Niamh tóc dài buông xõa có mái, ngực hông đầy hơn, tàn nhang gần như mất. Đồ luôn sạch (người dùng chốt 2026-12-02), không đội mũ | Lead (hướng concept của artist, trình Lead sau) |
 | 4 | Đội hình MVP | Preset 1 và 2 (Việt, Jonas) là MVP, Niamh để Sau MVP | Scope đợt 1 vẽ Việt và Niamh | Lead đồng ý, rồi GDM sửa GDD và các tab liên quan |
 | 5 | Kiểu vẽ | `ho-so-nhan-vat.md`: 2D vector, bóng 2 mức, nét theo màu tối của vùng | Nhân vật theo ref anime: nét mảnh đều, màu phẳng một tông bóng. Gần với "2D vector" nhưng chỉ có 1 mức bóng | Lead |
 | 6 | Màu Niamh | `#D6309B` trên nền `#1E1C3D` đạt 3,69:1. Delta E giữa Việt và Niamh khi mô phỏng mù màu là 10,4 | Sát ngưỡng. Art tách Niamh bằng dáng và viền sáng, không tự đổi mã màu | gd-character nếu phải đổi màu |
@@ -99,7 +100,7 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 | 9 | Cảnh "cửa sổ" ở C1.1 | `cot-truyen.md` tả bãi vỡ xoay ngoài cửa sổ, nhưng trạm là mặt bằng | Art đề xuất cho thấy bãi vỡ ở mép và chỗ vỏ vỡ | Lead, gd-story, trước K11 |
 | 10 | Icon | 15 nhóm ITEM LIST, nhưng quy tắc chỉ có 6 nhóm. Chưa có icon nâng cấp, thiếu cột ID, sao và bậc hiếm chồng nhau | Scope đợt 1 chỉ làm 12 icon mẫu cho 6 nhóm | GDM (`vat-pham-cho-art.md` mục 7, 17 điểm) |
 | 11 | Dụng cụ cầm tay và VFX | Tab Assets chưa có dòng riêng | K16 vẽ 7 món | GDM thêm dòng |
-| 12 | Lỗi trong brief SF2, SF3 | Trong trạm nhân vật mặc đồ xám than | Brief còn để bộ đồ ngoài màu cam | `art-concept` sửa |
+| 12 | Đồ trạm và brief SF2, SF3 | Trong trạm nhân vật mặc đồ xám than, mảng màu slot ở vai và ống tay | Người dùng đổi đồ trạm sang nền trắng, màu slot nhiều hơn (2026-12-02). Brief SF2, SF3 còn để bộ đồ ngoài màu cam | Lead duyệt. `art-concept` sửa brief |
 
 ### Tài liệu art cũ, đọc có chọn lọc
 
@@ -113,5 +114,5 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng turnaround và model 3
 ### Rủi ro
 
 - **Repo public từ 2026-11-19.** 12 ảnh thử style và bản nháp concept đã nằm trên `origin`, và ảnh đã dọn vẫn còn trong lịch sử Git.
-- **Chưa có mốc ngày cho art.** 33,7 ngày công chưa xếp lịch.
+- **Chưa có mốc ngày cho art.** 32,7 ngày công cộng turnaround chưa xếp lịch.
 - **Nếu đổi camera hoặc chuyển sang nhân vật 3D,** số hình phải vẽ và việc của dev đều đổi (ví dụ 75 bộ hình nhân vật theo 3 hướng). Nên chốt trước đợt 1.

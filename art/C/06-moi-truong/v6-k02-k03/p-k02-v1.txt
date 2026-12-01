@@ -1,0 +1,14 @@
+Concept design sheet, game environment art for a 2.5D sci-fi survival game. Draw in EXACTLY the same drawing style as the attached style reference: clean anime cel look, thin even dark line art of uniform weight, flat fills with ONE single shadow tone per color, no gradients, no painterly texture, pure white background. Do not redraw or copy the characters of the reference, take only the rendering style.
+
+SUBJECT: a family of "Seed Station" life-boat space stations that launched from one big colony ship. They share the same modular parts. Objects drawn as a design sheet in a 3/4 view from above-front (about 45 degrees from above), no scene, no stars, no background, no text, no letters, no labels, no numbers, no people.
+
+SHARED MODULE LANGUAGE (must be recognisable on both stations): a long rounded-rectangle hull built from ribbed segments with panel seams; an airlock collar ring at the left (bow) end; a row of four identical small rounded cryo-sleep bay blisters along the top of the hull; a blunt cockpit nose block at the right end; an engine block with two nozzles at the stern underneath; thin antenna mast and a few cable runs.
+
+LAYOUT of the sheet, three rows:
+ROW 1 (large, colored): two stations side by side at the same scale, shown 3/4 view.
+ LEFT = Station Ember: the hull is whole but heavily worn, dim and cold: dull warm grey and faded rust-brown plating, patched panels with mismatched plates, dark windows, scuffs and grime, only one or two tiny weak warm-orange lamps. It is slightly larger than the other station (about 5/4). No bright glow.
+ RIGHT = Station Cinder: same family and same parts, but a dead wreck: darker charcoal and scorched black-grey plating with soot streaks, one hull segment torn open showing dark empty interior frames, the cockpit nose bent and twisted, one engine nozzle missing, bent antenna, loose hanging cables, and one small cold blue-white blinking lamp on the hull as its only light. The cause of the damage must stay ambiguous: no cannon holes, no clean cut lines, no weapon marks.
+ROW 2 (medium): the same two stations at the same scale as row 1, as flat solid black silhouettes on white, no inner detail. The two silhouettes must still clearly look like the same family (same bow collar, four bay bumps, nose block, stern engine block) but must be clearly different from each other (Cinder has the torn gap, bent nose and missing nozzle).
+ROW 3 (small): the shared module kit drawn separately, evenly spaced, same colors as Ember: airlock collar, one ribbed hull segment, one cryo bay blister, cockpit nose block, engine block.
+
+Do NOT use bone white with acid green. Do NOT use magenta or hot pink. Palette muted: greys, rust brown, dark navy shadows, tiny orange and one cold blue lamp. Clean, readable at small size.

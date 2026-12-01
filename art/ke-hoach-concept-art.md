@@ -6,11 +6,11 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 
 | Mục | Giá trị |
 |---|---|
-| Scope | **Đã chốt 2026-12-02: scope đợt 1**, 6 nhóm, 14 mục, khoảng 33,7 ngày công họa sĩ, chưa tính vòng sửa |
+| Scope | **Đã chốt 2026-12-02: scope đợt 1**, 6 nhóm, 14 mục, khoảng 32,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 rút K17 (hazard, 1 ngày) sang đợt sau, thêm turnaround 4 góc cho Việt và Niamh |
 | Nhân vật | **Nam: Nguyễn Việt. Nữ: Niamh Doyle** |
-| Vẽ | **Nhân vật: đã mở lại 2026-12-02**, người dùng chốt bản v6 `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png` làm mẫu style nhân vật (mục 8c). **Mọi phần khác vẫn dừng theo yêu cầu người dùng, chỉ trừ 5 ảnh vòng 1, 3 ảnh vòng 2, 2 ảnh vòng 3 và 2 ảnh vòng 4 ở mục 8b.** Không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ làm ref. Không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git. Chốt scope **không phải** lệnh vẽ |
+| Vẽ | **Đã mở gen concept đợt 1 theo style v6 ngày 2026-12-02, trừ SF1 đến SF3** (chờ chốt camera). Mẫu style: `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png` (mục 8c). 7 phiên gen chạy song song, mỗi phiên một nhóm (mục 8d). Ảnh chỉ commit sau khi người dùng duyệt từng nhóm. Vẫn không dùng ảnh hay bản nháp cũ làm ref. Không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ làm ref. Không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git. Chốt scope **không phải** lệnh vẽ |
 | Nguồn được dùng | Chữ trong GDD. Hai ảnh ref style người dùng gửi trong chat ngày 2026-12-02 (mục 8b), **chỉ để phân tích cách vẽ**. Ảnh, style khác chỉ dùng khi người dùng xác nhận rõ |
-| Việc kế tiếp | Chốt 4 điều ở mục 8, rồi viết brief đợt 1 khi người dùng giao. **Chưa giao việc mới cho vai nào** |
+| Việc kế tiếp | Người dùng duyệt ảnh của từng nhóm gen ở mục 8d. Chốt camera rồi mới gen SF1 đến SF3. PO vẫn chưa xác nhận |
 | Nhánh | `feature/artist`. Trạng thái commit và push xem bằng `git status` và `git log` |
 
 Đường dẫn art tính từ `art/`. GDD ở `../projects/game-moi/gdd/`, bản trên `feature/artist`. Game Story đã so với Google Sheet ngày 2026-12-02, khớp nội dung. GDD trên nhánh `claude-cty` cũ hơn, không dùng.
@@ -20,6 +20,7 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 | Nhóm | Mã | Đầu ra | Ngày |
 |---|---|---|---|
 | **Nhân vật** | K08 | Việt và Niamh. Mỗi người: đồ ngoài, đồ trạm, 4 biểu cảm chính, idle riêng, mảnh bộ đồ MVP | 2,5 |
+| | K08T | Turnaround 4 góc cho Việt và Niamh. Thêm ngày 2026-12-02 theo người dùng, trước nằm ngoài scope | Chưa ước |
 | **Trạm Ember và Cinder** | K02 | Họ Seed Station: module chung, vỏ ngoài Ember và Cinder. Tô đen vẫn nhận ra cùng họ nhưng khác trạm | 2 |
 | | K03 | Buồng ngủ đông và hòm, 4 trạng thái: đang mở, còn chạy, về trạm, hòm. Biển tên để trống, chữ do game đặt | 0,75 |
 | | K18 | 8 khoang Ember: phác khối lúc hỏng và hoạt động, 1 quy tắc chung cho lúc đang nâng cấp | 2 |
@@ -29,12 +30,11 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 | | K04 | Vật kể chuyện STY-101, STY-102, STY-111, STY-601. Dấu chung của vật manh mối. Recall Beacon | 0,75 |
 | **Driftlife** | K09 | Driftmoth, Skitter Ray, Sting Krill, Arc Eel: thiết kế mới thành một bộ, có dáng báo đòn nếu loài đó có đòn | 2,5 |
 | | K14 | Boss Scrapmaw: 2 pha, tín hiệu báo đòn, 2 cách kết (bị hạ, bị xua đi) | 1,5 |
-| **Bối cảnh** | K17 | Mảnh trôi, Cáp chập, Ống xì: lúc thường và lúc báo trước. Rạn vụn: lúc chặn và lúc mở | 1 |
-| | K10, K11, K12 | 3 cảnh hoàn chỉnh 1920x1080: SF1 Vành đai ngoài, SF2 Ember hỏng, SF3 Ember đã sửa. SF3 chỉ gồm thiết kế Ingrid cơ bản cho cảnh đó | 14,2 |
+| **Bối cảnh** | K10, K11, K12 | 3 cảnh hoàn chỉnh 1920x1080: SF1 Vành đai ngoài, SF2 Ember hỏng, SF3 Ember đã sửa. SF3 chỉ gồm thiết kế Ingrid cơ bản cho cảnh đó | 14,2 |
 | **Ghép trọn bộ** | - | Trang so sánh, trang trình Lead | 1 |
-| **Tổng** | 14 mục | | **33,7** |
+| **Tổng** | 14 mục | | **32,7 + K08T** |
 
-**Phủ 29 trên 62 dòng Assets MVP cần định hướng hình.** Một số dòng mới có một phần (39, 40, 42, 64, 66). Các dòng (STT): 1, 4, 5, 10 đến 16, 30 đến 36, 39 đến 45, 47, 49, 64 đến 66. "Phủ" nghĩa là đủ hướng để vẽ tiếp, không phải asset đã xong.
+**Phủ 29 trên 62 dòng Assets MVP cần định hướng hình** (số đếm trước khi rút K17, cần đếm lại các dòng hazard). Một số dòng mới có một phần (39, 40, 42, 64, 66). Các dòng (STT): 1, 4, 5, 10 đến 16, 30 đến 36, 39 đến 45, 47, 49, 64 đến 66. "Phủ" nghĩa là đủ hướng để vẽ tiếp, không phải asset đã xong.
 
 ### Để lại đợt sau, chưa làm
 
@@ -44,8 +44,9 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 | Cảng | Cảnh giờ giao thương (SF4), cửa neo, ô quầy, Loose Bolt, Tàu vội. Riêng khoang Cảng có phác khối ở K18 |
 | VFX, UI | Ngôn ngữ VFX, hướng UI. Nên chốt trước bản chơi thử có hình |
 | Color script | K01, 9 khung chương 1. Đã dừng |
+| Hazard | K17: Mảnh trôi, Cáp chập, Ống xì lúc thường và lúc báo trước, Rạn vụn lúc chặn và lúc mở. 1 ngày công. Rút tạm ngày 2026-12-02 (người dùng: "Bỏ nhóm 5 hazard ra tạm khỏi Concept Art"). Ảnh đã gen ở `C/06-moi-truong/v6-k17/` giữ trên máy, không commit |
 
-**Ngoài scope:** mọi thứ Sau MVP, trừ Niamh (chốt riêng). Turnaround và hình theo từng hướng, hoạt ảnh, rig, sprite, tile, đủ 43 icon MVP, model 3D, art marketing.
+**Ngoài scope:** mọi thứ Sau MVP, trừ Niamh (chốt riêng). Hình theo từng hướng ngoài turnaround K08T, hoạt ảnh, rig, sprite, tile, đủ 43 icon MVP, model 3D, art marketing.
 
 **Khóa scope:** thêm mục thì bỏ mục có ngày công tương đương, hoặc PO duyệt tăng ngày. Ý mới ghi vào đợt sau.
 
@@ -98,11 +99,11 @@ Mốc liên quan tới scope (hình lấy từ GDD, ánh sáng là đề xuất 
 | Đợt | Gồm | Ngày | Chờ | Qua đợt khi |
 |---|---|---|---|---|
 | 1. Hai trạm | K02, K03, K18, K13 | 7,25 | Mục 8 | Nhận ra Ember và Cinder cùng họ. Phân biệt được hỏng và hoạt động. Hòm khác hẳn buồng còn chạy |
-| 2. Nhân vật và dụng cụ | K08, K16 | 4 | Đợt 1 | Phân biệt được Việt và Niamh khi tô đen và ở cỡ 108 px mỗi u. 4 món cầm tay không nhầm nhau |
+| 2. Nhân vật và dụng cụ | K08, K08T, K16 | 4 + K08T | Đợt 1 | Phân biệt được Việt và Niamh khi tô đen và ở cỡ 108 px mỗi u. 4 món cầm tay không nhầm nhau |
 | 3. Driftlife và vật phẩm | K09, K14, K19, K04 | 6,25 | Đợt 2 | Nhận ra 4 loài trong 1 giây, không nhầm màu slot. Thấy được Scrapmaw giữ tổ. 6 nhóm icon và 4 bậc hiếm phân biệt được cả khi bỏ màu |
-| 4. Bối cảnh | K17, rồi K10, K11, K12 | 15,2 | Đợt 1 đến 3 | Hazard báo trước đọc rõ. Đặt SF2 cạnh SF3, người chưa biết game chỉ đúng khoang đã sửa |
+| 4. Bối cảnh | K10, K11, K12 | 14,2 | Đợt 1 đến 3 | Đặt SF2 cạnh SF3, người chưa biết game chỉ đúng khoang đã sửa |
 | 5. Trọn bộ | Trang so sánh, trang trình Lead | 1 | Đợt 4 | PO duyệt trọn bộ, đạt mục 7 |
-| **Tổng** | | **33,7** | | |
+| **Tổng** | | **32,7 + K08T** | | |
 
 - **Cách tính SF:** SF1 7,5 + SF2 5,5 + SF3 3,2 = 16,2 ngày. Trừ 16 giờ trùng với K03, K08, K09 (2 ngày) còn 14,2. Giữ 4 giờ thiết kế Ingrid cơ bản cho SF3.
 - **Độ tin cậy:** số của SF lấy từ brief, phần còn lại là [GIẢ ĐỊNH]. Tính theo hướng thiết kế mới, không dùng lại ảnh cũ. Đo giờ thật sau đợt 1 rồi tính lại. Chưa có hạn nên chưa xếp lịch.
@@ -148,7 +149,7 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | 1 | **PO là ai?** | Phòng đang ghi Nguyễn Anh Thơ, đề xuất ban đầu lấy từ tên git và người dùng đã chọn. Sau đó người dùng nhận các commit về Việt, vốn ghi tác giả `Ahy18`, và nhắc tới Nguyễn Anh Thơ như một người khác. **Chưa xác nhận, chưa tự đổi.** Không tự suy ra người dùng là ai |
 | 2 | **Style và ref nào được dùng?** | **Nhân vật: đã chốt 2026-12-02**, theo ref anime và bản v6 (mục 8c). **Bối cảnh, vật phẩm, Driftlife: chưa chốt.** Định hướng trước đó và hai ref ở mục 8b. `art-style-chung.md`, `ref-3-style.webp`, bản v6 hồng, ảnh trong `C/` và phần style trong brief cũ vẫn **không được dùng làm nguồn** |
 | 3 | **Camera?** | Người dùng xác nhận hướng **isometric** ngày 2026-12-02. Lead vẫn chốt top-down 45 độ, không xoay. Phải có Lead đồng ý, chốt góc cụ thể và thử trong Unity trước khi vẽ mục phụ thuộc góc nhìn |
-| 4 | **Khi nào được vẽ lại, AI có được dựng phác khối không?** | Nhân vật theo bản v6: được vẽ lại từ 2026-12-02. Phần khác chờ người dùng cho phép rõ |
+| 4 | **Khi nào được vẽ lại, AI có được dựng phác khối không?** | Đã mở gen concept đợt 1 theo style v6 từ 2026-12-02, trừ SF1 đến SF3 (chờ camera) |
 
 ### 8b. Định hướng style đang làm rõ (2026-12-02, chưa chốt)
 
@@ -159,7 +160,7 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | Nét chung của ref (Art Leader phân tích) | Nét mảnh, mảng màu phẳng, rất ít bóng. Nền trắng hoặc xám, vài màu nhấn nhỏ. Hình lớn rõ, chi tiết dồn vào cổ áo, găng, giày, dụng cụ. Khoảng 7 đầu (ước đo) |
 | Không chép từ ref | Thiết kế nhân vật, trang phục, dụng cụ. Trắng ngà kết hợp xanh lá sáng vì gần bộ màu dành cho The Wardens. Đồ hở da, bó sát. Tỉ lệ 7 đầu, trừ khi Lead đổi mức 5,5 đầu |
 | Khác luật Lead | Isometric và nhân vật 3D. Chưa sửa GDD, **chưa giao `art-3d`**. Cần Lead duyệt, GDM và gd-tech cập nhật |
-| Ảnh hưởng scope | Concept nhân vật để dựng 3D cần hình trước, bên, sau. Turnaround và model 3D đang ngoài scope, **chưa cộng ngày vào 33,7**. Nếu được duyệt thì tính lại |
+| Ảnh hưởng scope | Concept nhân vật để dựng 3D cần hình trước, bên, sau. Turnaround 4 góc đã vào scope (K08T, chưa ước ngày). Model 3D vẫn ngoài scope. Nếu được duyệt thì tính lại |
 | 5 ảnh thử style | Người dùng yêu cầu ngày 2026-12-02. Nhân vật Việt, đồ ngoài trạm, ở `C/05-nhan-vat/style-5-huong/`: S1 nét màu mảnh, S2 ký họa nét tay, S3 khối màu không viền, S4 cel 2 mức có viền sáng, S5 nét đậm và mảng bóng lớn. Xem `bang-so-sanh.png` và `thu-co-nho.png`. Ảnh sinh bằng Codex ImageGen, không đính kèm ref hay bản nháp cũ. **Chờ người dùng chọn, không phải thiết kế hay asset cuối, chưa là ref.** Tỉ lệ khoảng 6 đầu, chưa đạt 5,5. S2 lật pose và khác vài chi tiết đồ |
 | Định hướng vòng 2 | Người dùng gửi thêm ref 3 (nhân vật tóc xanh đen, đồ xanh ngọc nhạt, đai cam), **dùng cho trang phục và dáng người**. Ref cao khoảng 7,2 đầu (ước đo). Người dùng muốn **style giống Hades 2**. Cách áp dụng: lấy nét mực dày mỏng, mảng bóng gắt, màu rực, viền sáng. Không chép nhân vật, trang phục hay bộ nhận diện của Hades và của ref. Ref chỉ có trong chat, không đưa vào repo. Người dùng chưa chọn S1 đến S5 |
 | 3 ảnh vòng 2 | Ở `C/05-nhan-vat/style-5-huong/vong-2/`: V1 dáng thon, mực gọn (khoảng 6,5 đầu). V2 cùng thiết kế V1, mực đậm kịch tính. V3 dáng gọn, mực gọn (khoảng 6 đầu). Sinh bằng Codex ImageGen, không đính kèm ref của người dùng. **Chờ chọn, không phải thiết kế hay asset cuối.** Ở 72 px V3 rõ nhất, chân V2 chìm vào nền tối. Áo ngắn, cổ cao, dáng thon khác hồ sơ Việt trong GDD, cần Lead duyệt |
@@ -177,9 +178,28 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | Style | Theo ref anime người dùng gửi trong chat: nét mảnh đều, màu phẳng một tông bóng, nền trắng. Ref không đưa vào repo vì repo public |
 | Cách làm | GPT (Codex, gpt-6.2-sol) qua `pipeline/scripts/codex_adapter.py`. Mỗi lượt sửa ảnh lượt trước, ref gửi kèm làm ảnh style. **Ảnh AI, phải khai báo nếu dùng trong game** |
 | Thay | Ảnh thử vòng 1 đến 4 ở mục 8b, cho phần style nhân vật. Không nhầm với "v6 hồng" cũ (`do-vu-tru-hong-v6.md`), bản đó vẫn không dùng |
-| Khác GDD, trình Lead sau | Tỉ lệ khoảng 7 đầu (Lead chốt 5,5). Jonas lực lưỡng, vai rộng. Mei đầy đặn, hông rộng. Niamh tóc dài thẳng buông xõa có mái, ngực và hông đầy hơn (GDD: mảnh, tóc buộc đuôi thấp). Bộ đồ sạch, không vá bẩn (GDD: mòn, vá, bẩn). Ảnh mẫu không đội mũ |
+| Bổ sung cùng ngày | Camera isometric cho concept (người dùng: "Isometric"). Đồ trạm nền trắng, màu slot nhiều hơn, không chỉ ở vai và ống tay. Trang phục luôn sạch. Trắng của đồ trạm phải khác trắng xương `#EDEBE0` của The Wardens |
+| Khác GDD, trình Lead sau | Camera isometric (Lead chốt top-down 45 độ). Đồ trạm trắng (GDD: xám than). Tỉ lệ khoảng 7 đầu (Lead chốt 5,5). Jonas lực lưỡng, vai rộng. Mei đầy đặn, hông rộng. Niamh tóc dài thẳng buông xõa có mái, ngực và hông đầy hơn (GDD: mảnh, tóc buộc đuôi thấp). Bộ đồ sạch, không vá bẩn (GDD: mòn, vá, bẩn). Ảnh mẫu không đội mũ |
 | Phải sửa khi vẽ tiếp | Tàn nhang Niamh gần như mất. Chưa có bản đội mũ |
-| Chưa áp | Bối cảnh, vật phẩm, Driftlife vẫn dừng và chưa có style |
+| Áp cho | Mọi nhóm concept đợt 1, trừ SF1 đến SF3 (mục 8d) |
+
+### 8d. Gen concept đợt 1 song song (2026-12-02)
+
+Người dùng: "Tạo nhiều Phiên để chúng có thể gen nhiều loại song song trong Concept Art cho tôi". Mỗi phiên gen theo style v6, tối đa 4 lần gen, không commit. Script chung: `C/_gen/gen_concept.py`. Phiên gốc IArtGame điều phối.
+
+| Phiên | Nhóm | Thư mục ảnh | Trạng thái |
+|---|---|---|---|
+| gen-k08 | K08 Việt và Niamh: đồ trạm, biểu cảm | `C/05-nhan-vat/v6-k08/` | Đang gen |
+| gen-k02-k03 | K02 họ Seed Station, K03 buồng ngủ đông và hòm | `C/06-moi-truong/v6-k02-k03/` | **Duyệt 2026-12-02:** K02 v3 (`k02-v3-1.png`), K03 v2 (`k03-v2-1.png`). Lỗi còn lại ở `ghi-chu.md` |
+| gen-k18-k13 | K18 8 khoang Ember, K13 Cinder | `C/06-moi-truong/v6-k18-k13/` | Đang gen |
+| gen-k16 | K16 7 dụng cụ MVP | `C/11-vu-khi-trang-bi/v6-k16/` | Đang gen |
+| gen-k19-k04 | K19 icon mẫu và bậc hiếm, K04 vật kể chuyện | `C/09-icon/v6-k19-k04/` | Đang gen |
+| gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | Đang gen |
+| gen-k17 | K17 hazard | `C/06-moi-truong/v6-k17/` | K17 rút khỏi đợt 1 ngày 2026-12-02. Ảnh giữ trên máy, không commit |
+| IArtGame | K14 Scrapmaw | `C/07-driftlife-boss/scrapmaw/` | Có bản v1 |
+| - | SF1 đến SF3 | - | Chưa giao, chờ chốt camera |
+
+Ảnh sinh ra chưa qua `art-critic` và chưa được người dùng duyệt. Chưa phải tờ concept hoàn thành theo mục 7. Các chỗ khác GDD ở mục 8c áp cho mọi nhóm có nhân vật.
 
 **Câu khác, không chặn đợt 1:**
 
@@ -193,7 +213,7 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | Việc | Trạng thái |
 |---|---|
 | 4 brief `C/02-style-frame/task-sf*.md` | `art-concept` đã sửa. Art Leader mới kiểm là không còn chữ Noor, **chưa nghiệm thu phần còn lại**. SF4 ngoài scope. Phần style, ref và góc nhìn chưa được xác nhận |
-| Lỗi cần sửa ở SF2, SF3 | Trong trạm nhân vật phải mặc đồ xám than có mảng màu slot, không mặc bộ đồ ngoài màu cam (`ho-so-nhan-vat.md` mục 2b.1) |
+| Lỗi cần sửa ở SF2, SF3 | Trong trạm nhân vật mặc đồ trạm, không mặc bộ đồ ngoài màu cam. Đồ trạm theo hướng mới ngày 2026-12-02: nền trắng, màu slot nhiều hơn (mục 8c). GDD còn ghi xám than |
 | SF4 | `art-concept` báo lệch về tàu thứ 9, số tàu, đồng hồ, cửa neo, tàu chờ và thùng. Art Leader chưa kiểm. Xem lại khi mở đợt cảng |
 | K01 | Đã dừng. Bản nháp của lượt đó được báo là nằm trong Thùng rác. Không làm lại nếu chưa được phép |
 | Dọn ảnh cũ | **Xong 2026-12-02.** Người dùng duyệt ở phiên `art-concept`, 300 ảnh được chuyển vào Thùng rác. Trong `C/` còn 24 ảnh và `C/Untitled-1.psb`: 5 ảnh mà `pipeline/` dùng, `ref-3-style.webp`, 18 ảnh gồm bộ `demo-pc/` và `ref-ti-le-lead.webp`. **Ảnh còn lại không mặc nhiên là ref được dùng.** Không khôi phục 300 ảnh từ Thùng rác hay Git. Lần xóa được commit riêng ngày 2026-12-02 theo yêu cầu người dùng. Ảnh vẫn còn trong lịch sử Git. Link và script cũ trỏ tới ảnh đã dọn chưa được sửa |
