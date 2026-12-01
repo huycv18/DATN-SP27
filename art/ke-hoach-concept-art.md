@@ -192,7 +192,7 @@ Người dùng: "Tạo nhiều Phiên để chúng có thể gen nhiều loại 
 | gen-k08 | K08 Việt và Niamh: đồ trạm, biểu cảm | `C/05-nhan-vat/v6-k08/` | **Duyệt 2026-12-02:** đồ trạm v2, biểu cảm v2, turnaround Việt v1, Niamh v3b. Chưa có idle, mảnh bộ đồ MVP |
 | gen-k02-k03 | K02 họ Seed Station, K03 buồng ngủ đông và hòm | `C/06-moi-truong/v6-k02-k03/` | **Duyệt 2026-12-02:** K02 v3 (`k02-v3-1.png`), K03 v2 (`k03-v2-1.png`). Lỗi còn lại ở `ghi-chu.md` |
 | gen-k18-k13 | K18 8 khoang Ember, K13 Cinder | `C/06-moi-truong/v6-k18-k13/` | **Duyệt 2026-12-02:** mặt bằng Ember `so-do-ember-v2-1.png` làm khung cho K18. Đang triển khai tiếp K18. K13 chưa duyệt |
-| gen-k16 | K16 7 dụng cụ MVP | `C/11-vu-khi-trang-bi/v6-k16/` | Đang gen |
+| gen-k16 | K16 7 dụng cụ MVP | `C/11-vu-khi-trang-bi/v6-k16/` | **Duyệt 2026-12-02:** `to1-v4-1.png` (4 món cầm tay), `to2-v4-1.png` (3 món khác) |
 | gen-k19-k04 | K19 icon mẫu và bậc hiếm, K04 vật kể chuyện | `C/09-icon/v6-k19-k04/` | Đang gen |
 | gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | **Duyệt 2026-12-02:** tờ bộ `k09-to-bo-v6-1.png`, dáng báo đòn `k09-dang-bao-don-v3-1.png` |
 | gen-k17 | K17 hazard | `C/06-moi-truong/v6-k17/` | K17 rút khỏi đợt 1 ngày 2026-12-02. Ảnh giữ trên máy, không commit |
