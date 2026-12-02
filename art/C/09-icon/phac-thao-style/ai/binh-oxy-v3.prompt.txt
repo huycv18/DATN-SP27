@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\binh-oxy-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Draw a small oxygen canister whose DESIGN follows the second attached image (the armored canister) but whose DRAWING STYLE exactly follows the first attached image (the sheet of nine icons, especially its oxygen canister, crate and boss core).
+
+Design to take from the second image: a tall rounded body with white and light grey armor plates framing a transparent window in the middle, chunky armor plates at the top and bottom corners, an orange screw cap on top, a small indicator light on the upper plate, rows of tiny vent slits on both side rails, a few bolts, a small side valve nub at the upper left, a round port at the bottom. The window shows glowing pale teal-turquoise contents (#52D6C2 family) with a few small bubbles. No lemon, no text, no letters, no label.
+
+Style to take from the first image, and apply to every part: thick continuous dark indigo outline (#16143B, never black), simplified angular chunky shapes, only three tones per material plus one thin bright rim light on the upper-left edges, large crisp flat shadow shapes, no fine texture, no scratches or dirt noise, low detail overall (fewer bolts and fewer vent slits than the reference, three to four slits per side is enough), same three-quarter top-down camera, light from the upper left. The indicator light is the same teal as the window, not green. Do not copy the thin sketchy line work of the second image.
+
+Single item centered on a flat dark indigo background (#1E1C3D), the canister about 75 percent of the canvas height, a clear margin around it, square canvas. No ground, no frame, no text, no watermark.

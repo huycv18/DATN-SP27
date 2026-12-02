@@ -1,0 +1,14 @@
+{
+  "palette": ["#D03030", "#F08080", "#3050D0", "#F2C230", "#FFFFFF", "#202030"],
+  "piece_colors": {"red": "#D03030", "blue": "#3050D0", "yellow": "#F2C230"},
+  "text_pairs": [
+    {"name": "hud_score", "fg": "#FFFFFF", "bg": "#202030", "kind": "text"},
+    {"name": "btn_play_label", "fg": "#FFFFFF", "bg": "#3050D0", "kind": "large"},
+    {"name": "red_tile_on_board", "fg": "#D03030", "bg": "#F5F0E6", "kind": "piece"}
+  ],
+  "budget_kb": {"ui_": 200, "ic_": 60, "gp_": 100, "vfx_": 100, "bg_": 800},
+  "max_edge": {"ui_": 1024, "ic_": 512, "gp_": 1024, "vfx_": 512, "bg_": 2048},
+  "atlas_prefixes": ["ui_atlas", "gp_atlas"],
+  "tile_prefixes": ["gp_tile"],
+  "display_px": 48
+}

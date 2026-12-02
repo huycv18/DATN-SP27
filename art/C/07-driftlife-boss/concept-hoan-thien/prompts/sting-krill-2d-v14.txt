@@ -1,0 +1,11 @@
+Image 1 is the approved Sting Krill sheet with antennae pointing up. Image 2 is a failed try where the antennae point forward but droop down and cross over the claws, hiding the hooks.
+Redraw image 1, keeping EVERYTHING exactly the same (big armored claws with hooks curving toward each other and the two red dots meeting in the middle, crimson slit eyes, fin-sails, head crest, comma-curved body, fan tail, photophores, colors, flat 2D style, sheet layout, background, camera angle), except the antennae:
+
+- The two long segmented antennae with glowing tips start at the head and reach FORWARD, out in front of the creature in the direction it faces (to the left and slightly toward the viewer), travelling ABOVE and OUTSIDE the claws, never crossing over or in front of the claws or the hooks.
+- Shape: a high, gentle forward arc, like two whip feelers held level or slightly raised, spreading a little apart (one goes more left-up, the other more left-forward), tips ending well in front of the claws, glowing tips kept.
+- The space between the two hooks in front of the face must stay completely clear.
+- The two short antennae with glowing beads point forward too, short, sitting just above the claws between the eyes.
+- Clean, symmetrical-ish, segmented, no tangles.
+
+Apply to the SILHOUETTE panel and the three POSES (SWARM, WIND-UP, STUNNED with antennae drooping but still not covering the claws).
+Style unchanged: flat 2D game art, bold dark indigo ink outline (#0D0B24), 3 flat tones with hard-edged shadows, no gradients, no texture, not 3D.

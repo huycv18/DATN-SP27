@@ -1,12 +1,12 @@
 # Định hướng art - bản nháp của artist
 
-Ngày 2026-11-25. Chưa phải luật. Phần camera và model 3D cần Lead chốt (mục 4). Các con số là đề xuất, chốt sau khi vẽ thử style frame.
+Ngày 2026-11-25. Chưa phải luật. Phần camera và model 3D cần Lead chốt (mục 4). Các con số là đề xuất, chốt sau khi vẽ thử style frame. Bản tổng hợp art style mới nhất (2026-11-27): `art-style-chung.md`, khi lệch thì theo file đó.
 
 ## 1. Công thức
 
 | Thành phần | Lấy từ | Nội dung |
 |---|---|---|
-| Camera | Isometric | Chờ Lead chốt, xem mục 4 |
+| Camera | Isometric | Hướng của artist, trình Lead sau. Quy ước ở `art-style-chung.md` mục 9 |
 | Nhân vật chính và boss | Model 3D | Chờ Lead chốt, xem mục 4. Mọi thứ còn lại là 2D |
 | Màu | Cách dùng màu của Hades 2 | Nền trầm, điểm nhấn neon |
 | Ánh sáng và khối | Death's Door | Khối to, mảng sáng tối lớn, ánh sáng do engine làm |

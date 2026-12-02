@@ -1,0 +1,14 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v11.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit image 1. Output one image with exactly the same size, camera, composition and drawing style as image 1. Keep everything in image 1 exactly as it is, except the changes below inside the anchor room (the room with the winch and the cable loops).
+
+CHANGE: MOVE THE FALLEN BEAM PILE.
+- Now the long fallen ceiling beam lies diagonally along the low wall between the corridor and the anchor room, with a fallen broken glass panel and small glass shards next to it, left of the computer console.
+- Move this whole pile (the beam, the broken glass panel and the glass shards) to the floor on the RIGHT side of the computer console, against the same wall where the console stands (the wall shared with the cryo room). The beam lies on the floor along that wall, one end slightly raised against the wall, the glass panel and shards in front of it. Same design and size. The wall cabinet with the tools stays mounted on the wall above.
+- The place where the pile was, along the corridor wall, becomes clean empty white floor, with the low corridor wall fully visible.
+
+SECOND CHANGE: MAKE THE WINCH A BIT BIGGER. Scale the cracked winch with its base up by about 20 percent, keeping it at the same place near the round cable port at the bottom-right of the room. Same design, same cracks, same tones. The cable loops around it grow with it and still sprawl on the floor and run out through the round port.
+
+Do not change the computer console, the cable loops, the cut cables, the walls, the other rooms or anything else. Same flat white palette, same thin soft outlines, same amount of detail. No lighting effects, no glows, no people, no text.

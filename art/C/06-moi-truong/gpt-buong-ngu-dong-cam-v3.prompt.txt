@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\06-moi-truong\gpt-buong-ngu-dong-cam-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached isometric 2D game concept art of a cryo sleep chamber room. Keep the exact same layout, camera angle and object placement as the reference image: 4 cryo pods along the right back wall (pod 3 open with a warm glowing interior), 2 empty healing frames on the left, the control desk with a monitor in the center, the window on the back wall, 2 oxygen tanks in the front-right corner, a cargo crate near the front, floor cables, and the airlock door on the left wall. Keep the isometric 45-degree view, the tall back walls and the low front walls. Output size exactly 1920x1080, landscape.
+
+Change 1: walls become light-colored. Repaint all walls (back walls and front low walls) in a clean, light warm cream or pale sand-grey, soft and matte, with only a little surface variation. The light walls must still read as the room's enclosure against the dark brown floor.
+
+Change 2: reduce the amount of detail by about 30 percent. Remove or simplify roughly one third of the small details: fewer pipes and conduits on the walls, fewer panel seams, fewer rivets and bolts, less grime and rust texture, fewer small wall vents, fewer cable runs on the floor (keep the main cables but thinner count), a simpler floor tile grid with larger and cleaner tiles, fewer debris pieces and small ships in the window view, simpler pod and frame surfaces. Keep the main silhouettes readable: pods, frames, desk, tanks, crate, door and window must remain clearly identifiable.
+
+Keep from the previous version: the cold blue-white electronics (desk monitor, window screen, frozen pods 1, 2 and 4 with frost, airlock indicator, blue stripes on the oxygen tanks), the muted warm brown floor, and the small warm amber-orange lights (wall lamps and the glow inside open pod 3) as the only warm light sources. Keep the space background dark and calm with very few faint stars.
+
+Do not add text, characters, UI labels, logos or watermarks. No violet, no indigo, no purple tint.

@@ -1,0 +1,18 @@
+Redraw the scene in image 1 as a new 16:9 landscape game style frame (1920x1080), no HUD, no text, no UI, no characters, no creatures.
+
+Image 1 = COMPOSITION reference: keep exactly this layout. Small station chunk at the left edge with the round open airlock glowing warm orange. Huge derelict wreck corner entering from the right and top-right, cut off by the frame. Small debris floating out from the wreck's broken edge, thinning toward the middle. Deep blue-black space background.
+
+Image 2 = DRAWING STYLE reference: redraw EVERYTHING (station, wreck, debris) in the drawing language of image 2, so both objects clearly belong to the same game:
+- Clean flat 2D vector-like illustration, not painterly, not 3D-rendered. No brush texture, no gradients on surfaces, no soft airbrushed shading.
+- THIN, uniform, dark outlines on every object (about 1.5 to 2 px at 1080p), dark navy-tinted, never pure black. The wreck must have the same thin outline as the station.
+- Flat color fills with 2 to 3 flat tones per material (lit top face, mid side face, dark side face), clean hard edges between tones.
+- Simple geometric panel shapes, few panel lines, simple rounded door frames, small simple vents. REDUCE detail compared to image 1: fewer torn edges, fewer ribs, fewer cables, fewer small debris pieces, larger simpler shapes.
+- Same isometric camera as both references: high orthographic camera looking down about 45 degrees, scene rotated 45 degrees, objects show top face and two side faces.
+
+COLORS:
+- Space: deep blue-black (#0B1424 to #101C30), a few tiny stars, one or two faint flat cool-blue haze shapes.
+- Station (left): light grey hull like image 2 but dimmed for being outside in shadow (#A9ADBF lit top, #7E8399 side, #535872 dark side), orange hazard stripes kept small and slightly muted, one small warm-lit window, airlock interior warm orange (#FF9A3C) with a soft flat pool of warm light.
+- Wreck (right): CREAM dominant (#C9B49E lit top, #9C8374 side, #6B5A5A dark side), rusty red secondary on some torn panels (#A35A45, #6E3B38), moss green (#6F816B) only on two or three small patches. Exposed ribs in dark brown-grey. One tiny cold-white light.
+- Debris: small flat pieces in the wreck's cream and red, darker and smaller toward the middle.
+
+Keep 85 to 90 percent of the frame dark. The only warm bright light is the airlock.

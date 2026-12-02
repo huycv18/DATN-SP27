@@ -1,0 +1,7 @@
+Edit the attached image. Keep EVERYTHING exactly the same and in exactly the same position: the big wreck on the right with all its details, every debris piece, the small distant station on the lower-left with its warm orange airlock, the violet-to-cold-blue space gradient, the flat 2D drawing style with thin outlines, the isometric camera, all object colors. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY ADD, in the DEEPEST BACKGROUND LAYER (behind every object, behind the station, the wreck and the debris):
+1. An ORBIT PATH: one large, thin, faint elliptical arc line sweeping across the background (for example from the lower-left, passing behind the distant station, curving up toward the upper-middle), drawn as a thin pale cold-blue line at low opacity (around 25 to 35 percent), like a faint orbital trail. Along this arc, place a few small stars or star-like points of light, slightly brighter than the normal stars, spaced irregularly along the line, as if bodies sit on that orbit. Optionally a second, fainter, partial arc parallel to it.
+2. A faint COLD BLUE NEBULA BAND: a soft, wide, low-opacity band of cold blue haze (#1B3556 to #24466E, very subtle) drifting across the lower and left part of the background, behind the station, in flat soft shapes that fit the flat 2D style.
+
+Both stay subtle and low contrast, clearly behind everything. They must not be brighter than the objects, and the warm orange airlock must still be the only warm point and still stand out clearly. The area around the station stays cold and dark overall.

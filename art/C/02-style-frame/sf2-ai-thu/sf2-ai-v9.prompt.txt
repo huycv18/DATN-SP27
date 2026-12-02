@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v9.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit image 1. Output one image with exactly the same size, camera, composition and drawing style as image 1. Keep everything in image 1 exactly as it is, except the changes below inside the anchor room (the room with the big winch and the cable loops).
+
+CHANGES:
+1. MOVE THE MACHINE CORNER: the dead console with the cracked screen and the small open wall cabinet with the wrench and pliers are now in the left corner of the anchor room (against the wall shared with the airlock room). Move both of them, unchanged in design and size, to the RIGHT side of the anchor room: stand them against the wall shared with the cryo room (the wall on the right of the anchor room, between the anchor room and the cryo pods), the cabinet mounted on that wall right next to the console. The left corner where they were becomes empty white floor with a few small debris pieces.
+2. Restore the low waist-high wall between the corridor and the anchor room, with the door gap in its middle, like the low walls of the other rooms. The fallen beam stays inside the room, leaning from the back corner onto the floor, not replacing the wall.
+3. MOVE AND SHRINK THE WINCH: the big cracked winch is no longer in the middle of the room. Move it, with its base, a little toward the outer hull wall at the bottom-right of the room, closer to the round cable port (about one sixth of the room width), and make it slightly smaller, about 10 to 15 percent smaller than now. Same design, same cracks, same tones. The cable loops on the floor follow the winch and still sprawl around it. The floor it leaves free near the room center becomes empty white floor with a few debris pieces.
+4. The anchor cable: one long run of cable goes from the loops on the floor across to the round port in the outer hull wall and passes through it, continuous with the cut cable end already outside the port.
+
+Same flat white palette, same thin soft outlines, same amount of detail. No lighting effects, no glows, no people, no text.

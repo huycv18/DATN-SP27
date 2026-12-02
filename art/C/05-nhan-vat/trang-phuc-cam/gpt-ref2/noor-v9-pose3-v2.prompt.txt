@@ -1,0 +1,18 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-pose3-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image in the pose and attitude of the second reference image. The second reference is the pose and mood reference only: copy its body angle, limb placement and expression, not its costume.
+
+Pose, copied from the second reference:
+- The body is turned about three quarters toward the right side of the picture, with the chest angled away from the viewer.
+- The head is turned toward the viewer, chin lowered slightly, eyes looking sideways and slightly down, not straight at the viewer.
+- Weight sits on one hip. The hip on the back side is pushed out. The leg on the same side is straight; the other leg is bent and placed slightly forward.
+- One arm hangs relaxed and slightly away from the body. The other arm is bent at the elbow with the hand held low near the hip.
+- Stance is slim and elegant, the shoulders relaxed and slightly dropped.
+
+Attitude: cold, aloof, detached. The expression is calm and unimpressed, mouth closed, eyes narrowed, no smile, no emotion. The overall feeling is composed and distant.
+
+Keep from the first reference: the costume exactly as drawn (orange spacesuit, white chest pockets, white straps and belt, white thigh pockets, white knee pads, white gloves, white boots, orange helmet with white rim and clear visor), the long straight black hair, the very long slim legs, the face shape, the plain warm off-white background.
+
+Do not add a weapon. Keep the costume orange and white only, with dark brown outlines. Style: clean flat-color anime character illustration, crisp outlines, flat shading, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

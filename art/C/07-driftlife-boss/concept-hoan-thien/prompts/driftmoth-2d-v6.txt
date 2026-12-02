@@ -1,0 +1,19 @@
+Image 1 is our current Driftmoth concept sheet. Image 2 is an inspiration picture of a glowing butterfly.
+
+DO NOT copy the butterfly in image 2. Do not make an Earth butterfly. Use image 2 only as inspiration for the WING SHAPE LANGUAGE, and design OUR OWN alien creature, the Driftmoth, a small gentle space drifter for a game set in a space wreck field.
+
+What to take from image 2 (inspiration only):
+- The elegant wing silhouette rhythm: a longer upper wing sweeping up and back, a lower wing with a softly scalloped edge that flows into one long trailing ribbon-like tail.
+- Wing cells divided by vein lines, like stained glass, with light glowing through.
+
+What stays from image 1 (our creature's identity):
+- A small teardrop body, short thick rounded antennae, small dark gentle eyes, a glowing lantern core in the belly.
+- The wings are the main identifying feature and dominate the silhouette.
+- Soft and gentle, no spikes.
+- Our sheet layout: header DRIFTMOTH, SILHOUETTE (solid black silhouette), POSES (wings up, wings down, fleeing), PALETTE. Dark indigo background #1E1C3D with a faint isometric grid, same camera angle as image 1.
+
+Make it clearly alien and our own:
+- One pair of wings per side is fine, but the shapes are our own invention: rounded-tipped, petal-like upper wing, and a lower wing ending in a single long glowing ribbon tail that drifts behind it like a comet trail.
+- Wing cells in deep indigo to turquoise (#80C5C8), veins glowing turquoise, wing edges near-white glow. Small floating crystal dust motes around it.
+- Flat 2D game art: thin dark indigo outline on body and outer wing silhouette, flat color cells, soft bloom on the glowing parts only, no realistic texture, not 3D. Cool colors only, no red, no yellow.
+- Readable when shrunk to about 60 pixels.

@@ -1,0 +1,22 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\sheet-9-vat-pham-v1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create a single 3x3 sheet of 9 game item icons for a 2D action-salvage game set in space wreckage. All nine drawn by the same hand, each centered in its own cell on a flat dark indigo background (#1E1C3D), no frames, no text, no labels, no numbers, generous empty margin around each item. Three-quarter top-down view from above-left, one fixed light source from the upper left.
+
+Art style (match the attached reference image, especially the Hades 2 screenshots for line and shading, and the purple space-wreck AI concept art for the colors): thick dark ink outline in very dark indigo (#16143B, never pure black), bold angular shapes, large flat shadow shapes with crisp edges, three tones per material plus a thin bright rim light along the edge facing the upper left, slightly saturated colors on a dark ground, a hand-painted but clean look. Keep detail low: at most one identifying motif per item, no tiny noise, no photorealism, no gradients, no glow except where stated.
+
+Row 1, left to right:
+1. A jagged broken hull plate fragment, cream-beige painted surface on top with one patch of orange-red paint, rust streaks, dark red-brown underside, a few rivets, torn edge.
+2. A single frayed black-purple cable bent in a Z shape, braided ridges, a small orange clamp in the middle, copper strands sticking out at both ends.
+3. A chunk of raw meteoric iron ore, purple-grey faceted rock with a silvery metal vein across one face and two small pale crystals sticking out of the top.
+Row 2, left to right:
+4. A faceted block of cloudy ice, white-blue, milky center, a few tiny air bubbles and one crack, small sparkle at the top right.
+5. A burnt circuit board, brown-copper board with copper traces, one grey square chip with legs, one small capacitor, gold contact teeth on the left edge, a black scorched patch with a faint orange ember edge on the lower right corner.
+6. A glowing bio sample, a soft rounded teal-green tissue blob (#80C5C8 family) with veins radiating from a bright round nucleus in the center, wet highlights, a faint teal glow around it. This is the only item allowed to glow.
+Row 3, left to right:
+7. A small oxygen canister, grey steel cylinder with a valve and orange-yellow handwheel on top, a round pressure gauge on the shoulder, a bright teal band around the middle with tick marks, a few scratches.
+8. A mechanical boss core, an octagonal dark metal casing with bolts at the corners and hairline cracks, a large faceted pale mint-green crystal at the center, thin mint light lines running out of the crystal into the gaps of the casing. Rarest item, slightly larger and richer than the others.
+9. A salvage crate, wooden-looking beige box seen in three-quarter view with dark metal corner brackets, a paper label showing a small orange hull-shard drawing on the left face, a yellow-black hazard stripe strip on the right face, rivets.
+
+Keep the nine items the same scale, same outline weight and same lighting. Do not draw characters, hands, or any text.

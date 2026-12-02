@@ -1,0 +1,19 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image into a new 16:9 landscape game style frame (1920x1080), no HUD, no text, no UI. Keep the same rendering style, outline weight, isometric camera angle (high orthographic camera looking down about 45 degrees, scene rotated 45 degrees, objects show top face and two side faces) and lighting from top-left.
+
+CHANGES:
+
+1. REMOVE the astronaut completely. No character in the frame.
+
+2. LEFT SIDE: keep the home space station exactly as designed (grey hull, rounded cylindrical modules, torn panels, bent antenna dish, dark windows, one small warm-lit window, orange hazard stripes, the round OPEN airlock glowing warm orange with a short pool of warm light). But SHRINK it to about HALF its current on-screen size, so it occupies roughly the left quarter of the frame, still partly cut off by the left edge. Same angle, same orientation.
+
+3. SPACE BACKGROUND: change from indigo-violet to a deep BLUE-BLACK (very dark navy, around #0B1424 to #101C30, slightly lighter #16243C haze patches). Tiny stars, a few faint cool-blue haze clouds, very faint distant wreck silhouettes in dark slate blue, no outline.
+
+4. RIGHT SIDE: replace the scattered pickups, moths and distant wreck with ONE huge derelict ship wreck. It is BIGGER than the station on the left: only one corner of it is visible, entering from the right edge and the top-right corner, the rest is cut off by the frame. Its hull: CREAM as the dominant color (#9C8374 lit, #7F6A66 mid, #4A3C4C shadow), rusty red as secondary (#9A5544, #6E3B38) on some panels and torn edges, moss green (#6F816B) only on a few small patches. Torn plating, exposed girders and ribs at the broken edge, a few dangling cables, one tiny blinking cold-white light. Large flat shadow shapes, low detail, no rivet noise.
+
+5. BETWEEN THEM: open blue-black space with many small hull fragments, bolts, plate shards and tiny debris pieces floating, scattered more densely near the broken edge of the big wreck and thinning out toward the middle. They are muted, dark, no glow, no outlines highlight (they are decoration, not pickups).
+
+COLOR BUDGET: 85 to 90 percent of the frame is dark and muted. The only warm bright light is the station airlock. The big wreck stays muted and slightly darker than the station near its lit side.

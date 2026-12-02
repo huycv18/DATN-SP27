@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-ao-ref2-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image (a tall, slender young woman in a spacesuit with a helmet, shown as a front full-body standing pose) so that she wears the outfit design from the second reference image, with long black hair.
+
+Proportions: very long legs, like the tall slim figure in the first reference. The legs make up about half of the total body height, from the hips down to the boots. Slim waist, narrow ankles, an elegant standing pose with a total height of about 7.5 heads. Do not shorten the legs.
+
+Hair: long straight black hair falling past the shoulders, black only.
+
+Keep from the first reference: the face and expression, the front standing pose, and the spacesuit helmet with its clear visor.
+
+Costume colors: use ONLY orange and white. No black, no dark charcoal, no dark gray anywhere on the costume. Shadows use deeper orange. Apply from the second reference: a tailored orange top with a high stand-up collar and wide flared orange sleeves with white panels; a white sash or harness across the body with white buckles; a fitted orange bodysuit with white panels down the legs; white-and-orange angular boots with thick soles.
+
+Style: clean flat-color anime character illustration, crisp outlines, flat shading with minimal soft gradients, a plain warm off-white background, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\nen-v20.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image. Keep EVERYTHING that is already there exactly the same and in exactly the same position: the big wreck on the right with all its details, every existing debris piece, the small distant station on the lower-left with its warm orange airlock, the thin faint orbit line, the violet-to-cold-blue space gradient, the flat 2D drawing style with thin dark outlines, the isometric camera (looking down about 45 degrees, scene rotated 45 degrees, objects show top face and two side faces), all existing colors. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ADD ONLY these environment pieces, all in the SAME flat 2D style (2 to 3 flat tones, thin dark navy outline, low detail), all smaller and less prominent than the wreck:
+
+1. ICE CHUNKS: three or four small faceted ice chunks floating in the mid-ground, pale cold blue-white with a flat lighter top face (#7289A0 top, #5F7C99 side, #3E4E74 dark side). One near the wreck's debris cloud, two scattered in the upper-middle area, one small one lower-middle. Sizes similar to the medium debris pieces.
+2. ASTEROIDS: two small angular rocks (dark grey-brown, #4A4458 top, #35304A side, #241F36 dark side), one in the lower-middle area, one smaller one in the upper-left area. Simple low-poly faceted shapes.
+3. GAS CLOUDS: two or three soft, flat, low-opacity cloud bands (cold blue #24406A and dusty violet #3B3566 at 30 to 45 percent), drawn as simple flat layered shapes with soft edges, drifting diagonally: one through the middle of the frame between the station and the wreck, one along the bottom edge. They sit behind the objects and must not hide them.
+4. A SHORT DEBRIS TRAIL FROM THE STATION: five or six tiny grey hull fragments drifting away from the station toward the right, showing the station is damaged and drifting. Very small, close to the station.
+5. RIM LIGHT: a thin violet rim light on the left/top edges of the wreck plates and on the larger debris near the wreck, and a tiny warm orange spill from the airlock onto the station's own nearby hull edge.
+
+Keep the large empty center of the frame mostly open: that is the play space. Keep 85 to 90 percent of the frame dark. The only warm bright point is still the station airlock.

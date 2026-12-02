@@ -1,0 +1,13 @@
+Edit the FIRST image (a creature size-comparison sheet). The other three images are STYLE REFERENCES of the actual game (a character sheet, a tool sheet and a space station sheet): redraw the creatures so they match their rendering exactly, do not copy their objects or characters.
+Keep: the layout, white background, five labels, Viet unchanged at the left, all creature SHAPES and silhouettes, the 3 small copies of Driftmoth and Sting Krill, the two Skitter Ray poses, and the sizes (Driftmoth wingspan about half of Viet's height, Skitter Ray wingspan about 0.9 of Viet's height, Sting Krill 0.4, Arc Eel twice Viet's height).
+Change the RENDERING to match the game's style:
+- Outlines: thin, even, one single thickness, dark brown-black, same as the character reference. No colored or glowing outlines.
+- Shading: flat color fills with ONE flat shadow tone and at most one small highlight shape per mass. NO gradients, NO airbrush, NO soft glow halos anywhere.
+- Detail: moderate, only 2 to 4 secondary details per large shape, leave large flat areas calm.
+- Saturation: muted and dark like the game's station and spacesuits. Bodies low to medium saturation. Only tiny glowing shapes may be bright. Glow is drawn as small flat bright shapes like the LED lights and glowing windows of the station, at most 8 separate light spots per creature, under 15 percent of the body area.
+New muted palette, one identity color per creature, harmonious with a grey-beige station and a dark space background:
+- DRIFTMOTH (gentle, cold): slate blue-grey body, pale light-blue translucent wings, soft ice-blue small glow shapes. No red, no yellow.
+- SKITTER RAY (gentle, cold): dark indigo body, small lavender-violet spots and wing edges. No red, no yellow, no pink.
+- STING KRILL (predator, warm): dark rusty brown carapace, sand-colored translucent sail scales, only a few small pale amber glow dots (eyes and a few belly lights), claw tips red. Much less gold than now.
+- ARC EEL (territorial): dark grey-blue charcoal body, the two electric stripes along the sides and the eyes glow a cold silver-white-blue. REMOVE all green. One small amber dot on the jaw, nothing else warm. Pale grey-blue dorsal fin.
+Do not use the human suit colors (orange, teal, lime, magenta) as a creature's main color, and never bone-white together with acid-green. No new elements, no other text.

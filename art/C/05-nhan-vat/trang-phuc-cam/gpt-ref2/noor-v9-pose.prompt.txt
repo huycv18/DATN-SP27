@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-pose.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image (a tall young woman with long straight black hair, orange spacesuit with white accents, helmet with clear visor, flat anime illustration) so that she is posed exactly like the character in the second reference image.
+
+Pose to copy from the second reference: a dynamic contrapposto stance, body turned to a three-quarter view, weight shifted onto one leg, the other leg bent and stepping slightly forward, hips tilted, one hand resting on the hip, the other arm hanging loosely at the side, head tilted slightly, chin lifted. Match the pose angle and the limb placement, not the outfit.
+
+Keep from the first reference: the costume exactly as drawn (orange spacesuit body with full orange sleeves, white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots, orange helmet with white rim and clear visor), the face, the long black hair, the very long legs, the plain warm off-white background.
+
+Do not add a weapon or any prop. Do not change the colors: orange and white costume, black hair, dark brown outlines. Style: clean flat-color anime character illustration, crisp outlines, flat shading, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

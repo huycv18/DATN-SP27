@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\quang-sat-v4.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the attached rock icon (first attached image) with a little more detail, about 15 to 20 percent more than it has now. Keep exactly the same composition, silhouette, camera angle, colors, outline weight (thick dark indigo #16143B), light from the upper left and the same flat dark indigo background (#1E1C3D), same position and size on the canvas.
+
+Add only these small details: a few extra facet planes and chips on the larger boulders, a couple of short cracks and edge chips, small lighter specks of ore on the lit upper-left faces, slightly more varied tones between neighbouring boulders, a few thin extra glowing hairline cracks branching off the main glowing veins, and one or two tiny pebbles at the base. Keep the glow only in the cracks and nuggets, same warm orange to pale yellow. Keep the style clean and angular with crisp flat shadow shapes, no soft painterly blur, no fine brush texture.
+
+Square canvas, a clear empty band at the bottom, no text, no frame, no labels.

@@ -1,6 +1,6 @@
 # So sánh 3 art style: The Novent (ảnh mẫu), Death's Door, Hades 2
 
-Ngày 2026-11-25. Mục đích: chọn hướng art cho concept, đánh giá độ khó theo sức 1 artist 2D.
+Ngày 2026-11-25. Mục đích: chọn hướng art cho concept, đánh giá độ khó theo sức 1 artist 2D. Hướng mới (2026-11-27): `art/art-style-chung.md` lấy Hades 2 làm nền nét và khối, khi lệch thì theo file đó.
 
 **Kết luận:** Giữ nền style của 2 ảnh mẫu Lead đã duyệt (2D nét viền, cel shading). Lấy thêm từ Hades 2 cách chia màu theo vùng và vật phát sáng trên nền tối. Lấy thêm từ Death's Door không khí ánh sáng, nhưng phần này do engine làm (đèn 2D, bloom, vignette trong Unity), không phải artist vẽ. Không đi theo Death's Door làm nền vì đó là game 3D thật.
 

@@ -1,0 +1,11 @@
+Image 1 is the approved Sting Krill concept sheet. Keep EVERYTHING exactly the same (big armored claws with hooks curving toward each other and the two red dots meeting in the middle, crimson slit eyes, fin-sails crown around the head, head crest, comma-curved body, fan tail, photophores, colors, flat 2D style, sheet layout, background, camera angle) EXCEPT the antennae.
+
+ANTENNAE, exact count and shape:
+- Exactly 4 antennae in total: on EACH side of the nose there is exactly ONE long antenna and ONE short antenna. Left side: 1 long + 1 short. Right side: 1 long + 1 short. No more, no fewer.
+- All four grow from the front tip of the head (the nose) and point STRAIGHT FORWARD, straight rigid lines, no curves.
+- The two long antennae diverge slightly in a narrow V, passing above the claws, tips well in front of the claws. The two short antennae are about one third the length of the long ones, sitting just below the long ones on their own side.
+- Make all antennae much THINNER and finer than in image 1: thin hair-like segmented lines, only about 2 to 3 pixels thick in the hero view, with a thin ink outline. Each tip ends in a small glowing turquoise dot, smaller than now.
+- Clean, symmetrical left and right, never crossing over the claws or hooks.
+
+Apply the same 4 thin straight antennae (1 long + 1 short per side) to the SILHOUETTE panel and the three POSES (SWARM, WIND-UP, STUNNED with antennae tilted down but still straight).
+Style unchanged: flat 2D game art, bold dark indigo ink outline (#0D0B24) on the body, 3 flat tones with hard-edged shadows, no gradients, no texture, not 3D.

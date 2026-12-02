@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v10.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit image 1. Output one image with exactly the same size, camera, composition and drawing style as image 1. Keep everything in image 1 exactly as it is, except this one change inside the anchor room (the room with the winch and the cable loops).
+
+CHANGE: SWAP TWO THINGS ON THE RIGHT WALL OF THE ANCHOR ROOM (the wall shared with the cryo room).
+- Now, near the far back corner of that wall (top of the room, next to the small wall vent and the fallen glass panel) there are two cut cables hanging out of wall conduits with frayed blue wire ends. Further down the same wall there is the dead computer console with the cracked screen and the small open wall cabinet with the wrench and pliers.
+- Move the computer console and the open wall cabinet UP to the place where the two cut cables are now, near the far back corner, standing against the same wall. Same design and size.
+- Move the two cut cables with frayed wire ends DOWN to where the console was, hanging out of conduits on the same wall.
+
+Do not change the winch, the cable loops, the fallen beam, the glass panel, the walls, the other rooms or anything else. Same flat white palette, same thin soft outlines, same amount of detail. No lighting effects, no glows, no people, no text.

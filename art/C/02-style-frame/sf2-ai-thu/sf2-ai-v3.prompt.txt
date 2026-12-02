@@ -1,0 +1,36 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create an original game style frame, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels.
+
+Three attached images, each with a different role:
+- Image 1 (flat purple greybox blocks) is the EXACT LAYOUT and CAMERA. Keep every room, wall, door gap, block and the character position where it is. The orange bar is the character, the brown cube is a big anchor winch, the four pale blocks are cryo pods, the dark tall block at bottom-left is the main engine, the brown strip at bottom-right is the cut edge of the outer hull.
+- Image 2 is the previous version of this same scene. Keep its composition, its props and its amount of detail. CHANGE its colors and rendering completely as described below.
+- Image 3 is a reference for outline color and character scale only.
+
+RENDERING: a clean 2D game illustration, clearly flat and hand-drawn, NOT a 3D render. Cel-shaded: flat color fills, 2 to 3 hard-edged tones per material, no soft gradients on surfaces, no photographic texture, no realistic reflections. Bold ink outlines in very dark indigo (#1A1838), never neutral black, thicker (3 px) on the character, 2 px on props and walls. Angular, decisive shapes. Detail is drawn with lines and flat shapes (panel seams, cracks, cables, vents, stenciled pictograms without letters), like a senior 2D game artist's finished style frame. Light is shown with flat shapes: hard-edged pools of light on the floor, flat translucent light shafts, simple glow halos around light sources.
+
+CAMERA: isometric interior. High orthographic camera looking down about 45 degrees, scene rotated 45 degrees, objects show their top face and two side faces. The main corridor runs diagonally from bottom-left to top-right. Rooms sit on both sides, separated by LOW waist-high interior walls so the inside of every room is visible. No ceiling.
+
+COLOR OF THE STATION INTERIOR: the station is built from WHITE panels: off-white and pale grey-white walls and floors (#E9ECF2, #C9CFDA, shadow #8E96AB, darkest shadow #5A6078 leaning blue-violet, never brown). It is broken and unpowered, so the white is dim, dusty and scuffed in the dark rooms, with cracks, scorch marks, frost and grime in the corners, but it must still clearly read as a white station. Accent colors come only from:
+- ELECTRONICS: small cool blue-cyan glows (#5AB8FF) on screens, status LEDs, panel indicators, the cracked console, a strip of floor lights in the corridor. Many small points, never large areas.
+- WARM YELLOW LIGHT (#FFD27A, core #FFF1C2) only from rooms that still have lights: the open cryo pod and the cryo room ceiling light at the right, and the small light above the airlock door at the bottom. This yellow light spills onto the white floor as soft pools and makes those white surfaces glow warm.
+- The broken rooms (anchor room, engine, comms corner, locked rooms) have NO working lights: they are grey-white in cool shadow, lit only by the blue electronics and by light coming from outside.
+- Small worn red-orange hazard stripes on doors and machinery are allowed, desaturated (#B8563E).
+Do not use red warning lights.
+
+OUTSIDE, beyond the cut hull edge at bottom-right and through the broken high windows beyond the top-left: dark indigo space (#1E1C3D, #0C0A22), stars stretched into short clockwise arcs, blurred floating wreck debris far below, two or three small turquoise glowing moth-like creatures (#80C5C8) drifting outside. Pale lavender light shafts (#D8D6FF) come from the top-left windows and fall across the corridor.
+
+CHARACTER, center: a slim young woman astronaut in an orange space suit (#F26B1D) with dark stripes, big helmet with clear visor, oversized oxygen tank on her back, about 1/10 of the frame height, standing in the doorway of the anchor room, facing down-right into it, a small cool chest lamp. A thin warm white ring on the floor under her feet. She must be the most readable thing in the frame: keep a calm, less detailed patch of floor right around her, and give her a strong dark outline so the orange separates from the white floor.
+
+CONTENT, following images 1 and 2:
+1. BOTTOM-RIGHT: the broken anchor room. Large cracked anchor winch drum, the thick cable snapped and lying in loose coils, its end leaving through a round port in the outer hull wall. A dead console with a cracked screen and a few blinking blue LEDs. One ceiling beam fallen diagonally across the room.
+2. RIGHT: the cryo room, warm yellow light. Four cryo pods in a row, the nearest one open with yellow light and cold mist, the other three dark with frosted glass, nobody visible inside. Two empty medical frames.
+3. BOTTOM-CENTER: the airlock inner door, oxygen tank rack, one small yellow light above the door making a small warm pool on the white floor.
+4. BOTTOM-LEFT CORNER: the dead main engine, a heavy machine in grey-white casing with scorch marks and a cracked exhaust, no lights.
+5. TOP-LEFT: two locked rooms with sealed doors, in deep cool shadow.
+6. TOP EDGE: a corner of the comms room behind a jammed door, a dead antenna desk with one weak blue screen.
+7. CORRIDOR: dusty white floor with the character's footprints, a few pieces of white panel debris, one flickering blue floor light strip.
+
+Reading order: the astronaut, the broken anchor room, the warm yellow cryo room, the light shafts, the corridor fading away.

@@ -1,0 +1,4 @@
+Edit the attached sheet. Keep EXACTLY the same style, the same five labelled subjects, the same designs, colors, order and white background. Change ONLY the relative scale of two creatures, and move things as needed to fit them:
+- SKITTER RAY (both poses, spread-wings and folded arrow): enlarge so that its wingspan when spread is about 0.9 of Viet's full height (nearly as wide as Viet is tall, roughly 700 pixels wide when Viet is about 780 pixels tall). The tail stays one and a half times body length.
+- DRIFTMOTH (the big one and the 3 small ones): enlarge so that the wingspan of one moth is about HALF of Viet's height (roughly 390 pixels wide). Keep the three small ones the same size as the big one.
+Viet, Sting Krill and Arc Eel keep their current size. Rearrange spacing so nothing overlaps or is cropped, the labels stay under each subject. Do not add any other element.

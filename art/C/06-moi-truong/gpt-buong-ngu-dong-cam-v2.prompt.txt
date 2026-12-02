@@ -1,0 +1,17 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\06-moi-truong\gpt-buong-ngu-dong-cam-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached isometric 2D game concept art of a cryo sleep chamber room. Keep the exact same layout, camera and object placement as the reference image: 4 cryo pods along the right back wall (pod 3 open with a glowing interior), 2 empty healing frames on the left, the control desk with a monitor in the center, the window on the back wall showing the wreck field, 2 oxygen tanks in the front-right corner, a cargo crate near the front, floor cables, and the airlock door on the left wall. Keep the same isometric 45-degree camera, the same low front walls and tall back walls. Output size exactly 1920x1080, landscape.
+
+Change the mood from a hot furnace to a warm but cool-toned room. The goal: a cozy, calm room, with small warm orange lights as the only warm sources, sitting in a cold blue-white environment. It must NOT look like an oven or a fire.
+
+1. Floor and walls: change to a muted, warm dark brown. Lower the saturation and reduce glow. The surfaces must not emit red light and must not look like rusty fire. Fewer shadows and less contrast on the walls.
+
+2. Background space: calmer. A faint, dark, sparse nebula in dim amber-brown, low contrast and blurred, very few clouds. No bright orange flames, no glowing fire-like clouds. Keep small stars.
+
+3. Cold electronics, all in pale icy blue and cool white: the control desk monitor screen, the window display screen, the body and inner surface of the 3 frozen cryo pods (pods 1, 2, 4: frost-white with pale blue tint), the airlock indicator light, and the stripe marks on the oxygen tanks (pale blue and cool white instead of orange).
+
+4. Warm light: keep the wall lamps and the glow inside the open pod 3 in warm amber-orange. These are the only warm light sources in the room, so they should look small and cozy against the cool surroundings.
+
+Do not add text, characters, UI labels, logos or watermarks. No violet, no indigo, no purple tint.

@@ -1,0 +1,22 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-5-mang.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-render the character from the first reference image as a flat 2D game illustration that uses EXACTLY 5 solid colors, each one a flat color area with no gradients, no texture and no soft shading.
+
+The 5 colors (use only these, nothing else):
+1. Orange, for the spacesuit body, the full sleeves, the collar and the orange soles.
+2. White, for the chest pockets, shoulder straps, waist belt, thigh pockets, knee pads, gloves, boots and the bright side of the costume.
+3. Dark brown, for all outlines and the fine seam lines.
+4. Black, for the long straight hair.
+5. Warm tan skin, for the face, the hands and the visible skin.
+
+Shade by changing to a deeper orange only where needed as a separate flat area, but keep the total palette to these 5 colors. The background is plain white.
+
+Remove the helmet completely. The head is bare: long straight black hair falls past the shoulders, the face is fully visible, and the orange high stand-up collar stays at the neck.
+
+Keep from the first reference: the pose (one hand on hip, hips tilted, one leg bent), the very long legs, the costume elements (white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots, full orange sleeves).
+
+Face: serious and calm expression, closed mouth, no smile, steady gaze, warm tan skin, large eyes with dark brown lines, a small beauty mark on the cheek.
+
+Do not add a weapon, text, logos, numbers or watermarks.

@@ -1,0 +1,5 @@
+Draw one new item icon, a crystal ore cluster, following the shape and colors of the second attached image: a cluster of tall faceted cyan-turquoise crystal prisms of different heights growing out of a small bed of dark purple-grey rubble and flat stone chips, one big central crystal with smaller crystals leaning against it on both sides, pale white-cyan edge highlights along the facets, a few darker blue crystals behind.
+
+Draw it in the exact same style as the first attached sheet of nine icons so it can be placed next to them: thick dark indigo outline (#16143B), simplified angular shapes with fewer details than the second image (about three tones per crystal plus a thin bright rim light on the upper-left edges, large crisp flat shadow shapes, no fine texture, no soft painterly blur), same three-quarter top-down camera, light from the upper left. Only a very faint cyan halo around the crystals, nothing else glows. Keep the facet lines clean and few.
+
+Single item centered on a flat dark indigo background (#1E1C3D), occupying about 70 percent of the width, a clear empty band at the bottom, square canvas. No text, no frame, no labels, no hands, no characters.

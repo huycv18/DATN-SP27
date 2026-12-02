@@ -1,0 +1,16 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\07-driftlife-boss\concept-hoan-thien\sting-krill-2d-v19.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Image 1 is the Sting Krill concept sheet with antennae attached on both sides of the nose (correct attachment), but the right pair spreads out sideways to the right like whiskers (wrong direction).
+Image 2 is an earlier version where all antennae point forward (correct direction, but they all start from one point).
+
+Redraw image 1, keeping EVERYTHING exactly the same (claws, eyes, fin-sails crown, head crest, comma-curved body, fan tail, photophores, colors, flat 2D style, sheet layout, background, camera angle, antenna look: very thin straight segmented lines with tiny glowing tips), and fix only the antenna direction:
+
+- Keep the attachment of image 1: one pair (1 long + 1 short) grows from the left flank of the nose, one pair (1 long + 1 short) grows from the right flank of the nose.
+- ALL FOUR antennae point FORWARD, in the direction the creature faces (to the LEFT of the image, ahead of the claws), like image 2. They run nearly parallel to each other, only very slightly spread (a few degrees), like two pairs of rails or lances extending straight ahead from the nose.
+- NO antenna spreads out to the sides, NO antenna points right or back over the body, NO whisker spread.
+- They pass above the claws and never cross the claws or hooks. Long ones end well in front of the claws, short ones about one third as long.
+
+Apply to the SILHOUETTE panel and the three POSES (all antennae pointing forward where each creature faces; STUNNED tilted down but still forward).
+Style unchanged: flat 2D game art, bold dark indigo ink outline, 3 flat tones, hard-edged shadows, no gradients, no texture, not 3D.

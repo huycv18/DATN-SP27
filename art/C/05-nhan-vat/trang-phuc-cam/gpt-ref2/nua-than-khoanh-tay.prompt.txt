@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\nua-than-khoanh-tay.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image as a half-body portrait, from the top of the head down to the hips, facing the viewer straight on. Keep a different pose from a hand on the hip: both arms crossed in front of the chest, hands tucked under the opposite upper arms, shoulders squared, head held slightly tilted, a composed and self-assured stance.
+
+Keep from the first reference: the long wavy black hair with the side tucked behind one ear (the ear shows a small dark stud earring), the same fringe, the serious calm face with closed mouth and a small beauty mark, the warm tan skin, the orange high collar with the zipper, the full orange sleeves, the white chest pockets and the white diagonal shoulder straps and waist belt, the white gloves.
+
+No helmet. No weapon. Strictly 5 solid colors: orange, white, dark brown thin outlines of about 1 to 2 pixels, black hair, warm tan skin. No gradients, no texture. Plain white background. No text, logos, numbers or watermarks.

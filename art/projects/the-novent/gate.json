@@ -1,0 +1,9 @@
+{
+  "piece_colors": {"slot_1": "#F26B1D", "slot_2": "#1FB5D6", "slot_3": "#D8E21F", "slot_4": "#D6309B"},
+  "text_pairs": [
+    {"name": "slot_1_tren_nen", "fg": "#F26B1D", "bg": "#1E1C3D", "kind": "piece"},
+    {"name": "slot_2_tren_nen", "fg": "#1FB5D6", "bg": "#1E1C3D", "kind": "piece"},
+    {"name": "slot_3_tren_nen", "fg": "#D8E21F", "bg": "#1E1C3D", "kind": "piece"},
+    {"name": "slot_4_tren_nen", "fg": "#D6309B", "bg": "#1E1C3D", "kind": "piece"}
+  ]
+}

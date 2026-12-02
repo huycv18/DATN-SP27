@@ -1,0 +1,25 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v2-ember-mooring.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create an original game style frame, 16:9 landscape (1920x1080), no HUD, no text, no UI.
+
+Two reference images are attached. Image 1 (space scene): match its rendering style, color mood, outline weight, camera angle and the orange-suited astronaut. Image 2 (station interior): match the station's hull material language only (light grey-white panels, orange hazard stripes, rounded heavy door frames), but seen from OUTSIDE. Do not copy either layout.
+
+CAMERA: same isometric view as image 1. High orthographic camera looking down about 45 degrees, scene rotated 45 degrees, objects show their top face and two side faces. Open space, no floor. The astronaut floats freely.
+
+SCENE: the very first, safest area of a debris field, right next to the player's home space station. The station is broken and still mostly dark at this point in the game, but one airlock works and is lit. Feeling: cold dark space, but home is right here.
+
+1. LEFT THIRD OF THE FRAME: part of the home station's outer hull, cut off by the left, top and bottom frame edges, so we only see a large chunk of it. A long boxy hull with rounded cylindrical modules, light grey-white panels gone dull and dusty, orange hazard stripes, some panels torn open, bent antenna, a few dark dead windows. One small window glows faint warm orange. The station is slightly tilted, as if drifting.
+2. On the station's right-facing side, at about left-center of the frame: a round heavy airlock door, OPEN, its interior glowing warm orange (#FF9A3C) with a short pool of warm light spilling out into space. This airlock is the only strong warm light in the scene.
+3. Just outside the airlock, slightly right of it: the small slim young woman astronaut in the orange suit (#F26B1D), oversized helmet and oxygen tank, small blue thruster puff, flying out diagonally toward the right, about 1/10 of the frame height.
+4. CENTER AND RIGHT: open dark indigo space (#1E1C3D) with calm floating salvage. Four or five small loose scrap pieces and one broken technical crate, each with a thin warm white outline (#FFF4D6) marking them as pickups. One small iron ore rock with dull metallic veins, one small murky blue-white ice chunk (#7289A0). Spaced apart, easy to read.
+5. RIGHT-CENTER: a swarm of five small round moth-like creatures (droplet body, a pair of wide soft wings) glowing turquoise (#80C5C8), drifting gently around a small piece of debris.
+6. FAR TOP-RIGHT, small and dim in the distance: the silhouette of a large derelict station wreck in rusty red and cream (#6E3B38, #7F6A66), with one tiny blinking cold-white light. It is a landmark, far away, low contrast, no outline.
+7. BACKGROUND: faint violet silhouettes of distant wreck rings, soft gas haze, a thin belt of small dim floating debris along the right and bottom edges to hide tile seams, tiny stars.
+
+NO hazards, NO electric arcs, NO predators, NO eel in this frame. This area is safe.
+
+STYLE: hand-painted 2D game art. Bold ink outlines tinted very dark indigo (#100E24), never black. Thick outline on the astronaut, creatures and pickups, thinner on the station hull, almost none on the distant background. Angular decisive shapes, large flat shadow shapes, 3 tones per material plus a thin rim light. Low detail, no rivet noise, no hatching. One key light from top-left, cold white. Shadows lean indigo. Objects near the airlock get a warm orange rim on their left side, objects near the moths get a turquoise rim.
+
+COLOR BUDGET: 85 to 90 percent of the frame is dark and muted. The station hull must stay darker than the astronaut's orange suit; dull it with shadow and dust. Bright colors only on the airlock light, the astronaut, the pickup outlines and the glowing moths.

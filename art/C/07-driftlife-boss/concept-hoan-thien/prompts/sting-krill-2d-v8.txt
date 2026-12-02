@@ -1,0 +1,14 @@
+Image 1 is the current Sting Krill concept sheet. Keep EVERYTHING the same (crimson slit eyes, antennae, fin-sails, head crest, body, fan tail, photophores, colors, flat 2D style, sheet layout, background, camera angle) EXCEPT fix the claws.
+Image 2 is the artist's claw reference (watercolor mantis shrimp raptorial claws). Follow its claw anatomy more closely.
+
+PROBLEMS in image 1: the claws are thin uniform tubes with ball joints, they look like robotic stick legs, and they touch the floor so they read as walking legs, not weapons.
+
+FIX, following image 2:
+- Organic chitin, not mechanical: no ball joints, no uniform tubes. Segments taper and swell naturally like in image 2.
+- Segment shapes: a short base, a medium upper arm, then a WIDE, flattened, leaf-like forearm (the propodus), clearly broader than the other segments, with a groove along its inner edge. The final segment is a long slender curved hook blade (dactyl) that folds back into that groove like a jackknife, its sharp tip curling past the end of the forearm. Exactly the folded hook silhouette of image 2.
+- Pose: the two claws are RAISED and folded in front of the head at chest height, like a praying mantis waiting to strike, NOT resting on the floor. The real small walking legs stay underneath the body.
+- Thin glowing turquoise seam along the outer edge of each wide forearm. Hook tips keep the small deep-red danger dot.
+- Elegant, lethal, clearly the signature weapon.
+
+Apply the same claws to the SILHOUETTE panel and the three POSES (SWARM; WIND-UP with both hook blades flicked open forward and their edges glowing warning yellow #FFB020; STUNNED with claws folded limp).
+Style unchanged: flat 2D game art, bold dark indigo ink outline (#0D0B24), 3 flat tones with hard-edged shadows, thin rim light from upper left, no gradients, no texture, not 3D.
