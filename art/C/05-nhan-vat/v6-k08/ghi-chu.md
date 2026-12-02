@@ -28,6 +28,40 @@ Lỗi còn lại ở turnaround (cả hai, hàng đồ trạm): góc nghiêng v�
 
 Số lần gen đã dùng: 9 thành công (3 ở lượt đồ trắng; 1 ở lượt sửa Niamh v2; 2 ở lượt tóc phủ bình v3 và v3b, trần 2, hết). 2 lần lỗi đăng nhập không tính.
 
+## Phần còn thiếu K08 (idle, mảnh bộ đồ, mũ Niamh)
+
+| Việc | File | Trạng thái |
+|---|---|---|
+| Idle Việt | `idle-viet-v1-1.png` | Xong. 5 khung, đồ ngoài và mũ: 1 đứng, 2 nắm tay đưa lên lòng bàn tay, 3 đấm nhẹ vào lòng bàn tay, 4 vươn vai, 5 ngẩng nhìn xa |
+| Idle Niamh | `idle-niamh-v2-1.png` (sửa `--edit` từ `idle-niamh-v1-1.png`) | Xong, **bản dùng là v2**. 5 khung, đồ ngoài và mũ hồng tím: 1 chính diện đứng (mẫu mũ chính diện), 2 liếc đồng hồ Oxy, 3 gãi gáy khi thấy bị nhìn, 4 xoay vai, 5 đứng nghỉ. v2 thêm bình Oxy trên vai và đặt lại ký hiệu ◇ cho khớp turnaround |
+| Mảnh bộ đồ MVP | `manh-bo-do-v1-1.png` | Xong, còn lỗi nhãn ở góc 3/4 (dưới). Việt không mũ, 4 hình: 3/4 thấp, 3/4 cao, sau thấp, sau cao, mỗi mảnh có nhãn TANK, THRUSTER, BAG, TOOL BELT, SUIT |
+
+Đối chiếu GDD (CHR-PART, 9 biến thể MVP) trên tờ mảnh bộ đồ:
+
+| Trục | Bậc thấp (0) | Bậc cao (1) | Khớp GDD |
+|---|---|---|---|
+| Bình Oxy | một bình nhỏ vuông | hai bình vuông ghép ngang | Có (GDD bình nhỏ tới ba bình ghép) |
+| Vỏ | vải trơn | giữ nguyên (cấp 0, ghi "same for both") | Có (MVP chỉ cấp 0) |
+| Bộ đẩy | một vòi nhỏ | hai vòi lớn, đầu vòi phát sáng | Có |
+| Túi | một túi nhỏ ở hông | túi lớn buộc ngoài ở hông | Có |
+| Đai dụng cụ | 3 ô | 4 ô | Có (GDD 3, 4 ô) |
+
+Màu slot không đổi giữa hai bậc, đổi bậc chỉ đổi hình và số lượng. Các mảnh không che nhau ở góc sau. Đủ 9 biến thể: 2 bình, 1 vỏ, 2 bộ đẩy, 2 túi, 2 đai.
+
+Lỗi còn lại, chưa sửa (hết trần 4 lần gen):
+- `manh-bo-do-v1`, hình 3/4 cao: nhãn "THRUSTER" chỉ nhầm vào túi, góc 3/4 không thấy bộ đẩy ở cả hai bậc, bình hai ngăn ở bậc cao cũng khó thấy ở 3/4. Dùng hai hình góc sau để đọc bộ đẩy và bình. Sửa bằng `--edit` nếu cần.
+- `idle-niamh-v2`: khung 5 ký hiệu ◇ nằm vai bên phải ảnh trong khi khung 1, 2, 4 ở bên trái. Khung 3 bị tay che nên chỉ thấy một phần. Bình Oxy thấy rõ hơn ở khung 2, 3, 5. Tóc chưa phủ bình ở chính diện.
+- Idle Việt khung 2 và 3 gần giống nhau (khác nhau ở khoảng cách giữa nắm tay và lòng bàn tay).
+
+Chỗ khác GDD:
+- GDD ghi clip idle chạy khi đứng yên trong trạm, bản vẽ này vẽ ở bộ đồ ngoài có mũ theo yêu cầu người dùng. Idle trong trạm (đồ trạm trắng, không mũ) chưa vẽ.
+- Mũ Niamh: GDD ghi mũ đáy phẳng, kính vát góc. Bản này dùng mẫu mũ tròn của Việt đổi sang hồng tím, **bỏ ăng-ten chữ L** (ăng-ten là dấu riêng của Việt) để dáng hai người còn khác nhau khi tô đen. Thêm lại ăng-ten nếu người dùng muốn giống hệt.
+- Đồng hồ Oxy: GDD chỉ ghi "liếc đồng hồ Oxy", chưa có chi tiết. Vẽ thành màn hình tròn nhỏ buộc ở cẳng tay trái Niamh. Việt không có.
+- Tóc dài buông của Niamh chảy ra từ vành mũ xuống vai, chưa chắc hợp lý với mũ kín, cần người dùng xem.
+- Chữ nhãn trên tờ mảnh bộ đồ viết tiếng Anh vì sinh ảnh dễ sai dấu tiếng Việt.
+
+Số lần gen lượt này: 4 trên 4 (idle Việt, idle Niamh v1, mảnh bộ đồ, idle Niamh v2). Tổng 13 thành công.
+
 ## Chọn 3 biểu cảm phụ
 GDD có 8 biểu cảm, "4 chính" không ghi rõ là bốn nào. Chọn bình thường, vui, lo, quyết tâm theo `C/05-nhan-vat/demo-pc/prompt.md`. Đổi được nếu người dùng muốn bốn khác.
 

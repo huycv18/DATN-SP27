@@ -6,7 +6,7 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 
 | Mục | Giá trị |
 |---|---|
-| Scope | **Đã chốt 2026-12-02: scope đợt 1**, 6 nhóm, 14 mục, khoảng 32,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 rút K17 (hazard, 1 ngày) sang đợt sau, thêm turnaround 4 góc cho Việt và Niamh |
+| Scope | **Đã chốt 2026-12-02: scope đợt 1**, 6 nhóm, 15 mục, khoảng 35,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 thêm K20 nền map Vành đai ngoài (3 ngày). Ngày 2026-12-02 rút K17 (hazard, 1 ngày) sang đợt sau, thêm turnaround 4 góc cho Việt và Niamh |
 | Nhân vật | **Nam: Nguyễn Việt. Nữ: Niamh Doyle** |
 | Vẽ | **Đã mở gen concept đợt 1 theo style v6 ngày 2026-12-02, trừ SF1 đến SF3** (chờ chốt camera). Mẫu style: `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png` (mục 8c). 7 phiên gen chạy song song, mỗi phiên một nhóm (mục 8d). Ảnh chỉ commit sau khi người dùng duyệt từng nhóm. Vẫn không dùng ảnh hay bản nháp cũ làm ref. Không vẽ, không sinh ảnh, không mở ảnh hay bản nháp cũ làm ref. Không lấy ý hay dựng lại chúng từ prompt, log, script, file mô tả hay lịch sử Git. Chốt scope **không phải** lệnh vẽ |
 | Nguồn được dùng | Chữ trong GDD. Hai ảnh ref style người dùng gửi trong chat ngày 2026-12-02 (mục 8b), **chỉ để phân tích cách vẽ**. Ảnh, style khác chỉ dùng khi người dùng xác nhận rõ |
@@ -31,8 +31,9 @@ Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope v
 | **Driftlife** | K09 | Driftmoth, Skitter Ray, Sting Krill, Arc Eel: thiết kế mới thành một bộ, có dáng báo đòn nếu loài đó có đòn | 2,5 |
 | | K14 | Boss Scrapmaw: 2 pha, tín hiệu báo đòn, 2 cách kết (bị hạ, bị xua đi) | 1,5 |
 | **Bối cảnh** | K10, K11, K12 | 3 cảnh hoàn chỉnh 1920x1080: SF1 Vành đai ngoài, SF2 Ember hỏng, SF3 Ember đã sửa. SF3 chỉ gồm thiết kế Ingrid cơ bản cho cảnh đó | 14,2 |
+| | K20 | Nền map Vành đai ngoài: các lớp nền (xa, giữa), kit mảnh vỡ trang trí, 1 ảnh ghép thử 1920x1080. Thêm ngày 2026-12-02 theo người dùng: "chưa có phần vẽ bối cảnh background map" | 3 [GIẢ ĐỊNH] |
 | **Ghép trọn bộ** | - | Trang so sánh, trang trình Lead | 1 |
-| **Tổng** | 14 mục | | **32,7 + K08T** |
+| **Tổng** | 15 mục | | **35,7 + K08T** |
 
 **Phủ 29 trên 62 dòng Assets MVP cần định hướng hình** (số đếm trước khi rút K17, cần đếm lại các dòng hazard). Một số dòng mới có một phần (39, 40, 42, 64, 66). Các dòng (STT): 1, 4, 5, 10 đến 16, 30 đến 36, 39 đến 45, 47, 49, 64 đến 66. "Phủ" nghĩa là đủ hướng để vẽ tiếp, không phải asset đã xong.
 
@@ -101,9 +102,9 @@ Mốc liên quan tới scope (hình lấy từ GDD, ánh sáng là đề xuất 
 | 1. Hai trạm | K02, K03, K18, K13 | 7,25 | Mục 8 | Nhận ra Ember và Cinder cùng họ. Phân biệt được hỏng và hoạt động. Hòm khác hẳn buồng còn chạy |
 | 2. Nhân vật và dụng cụ | K08, K08T, K16 | 4 + K08T | Đợt 1 | Phân biệt được Việt và Niamh khi tô đen và ở cỡ 108 px mỗi u. 4 món cầm tay không nhầm nhau |
 | 3. Driftlife và vật phẩm | K09, K14, K19, K04 | 6,25 | Đợt 2 | Nhận ra 4 loài trong 1 giây, không nhầm màu slot. Thấy được Scrapmaw giữ tổ. 6 nhóm icon và 4 bậc hiếm phân biệt được cả khi bỏ màu |
-| 4. Bối cảnh | K10, K11, K12 | 14,2 | Đợt 1 đến 3 | Đặt SF2 cạnh SF3, người chưa biết game chỉ đúng khoang đã sửa |
+| 4. Bối cảnh | K20, K10, K11, K12 | 17,2 | Đợt 1 đến 3 | Nền map không che vật nhặt, Driftlife và nhân vật ở 1280x720. Đặt SF2 cạnh SF3, người chưa biết game chỉ đúng khoang đã sửa |
 | 5. Trọn bộ | Trang so sánh, trang trình Lead | 1 | Đợt 4 | PO duyệt trọn bộ, đạt mục 7 |
-| **Tổng** | | **32,7 + K08T** | | |
+| **Tổng** | | **35,7 + K08T** | | |
 
 - **Cách tính SF:** SF1 7,5 + SF2 5,5 + SF3 3,2 = 16,2 ngày. Trừ 16 giờ trùng với K03, K08, K09 (2 ngày) còn 14,2. Giữ 4 giờ thiết kế Ingrid cơ bản cho SF3.
 - **Độ tin cậy:** số của SF lấy từ brief, phần còn lại là [GIẢ ĐỊNH]. Tính theo hướng thiết kế mới, không dùng lại ảnh cũ. Đo giờ thật sau đợt 1 rồi tính lại. Chưa có hạn nên chưa xếp lịch.
@@ -136,7 +137,7 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 
 ## 7. Scope hoàn thành khi
 
-1. Cả 14 mục đủ đầu ra ở mục 1. Mỗi đợt từ 1 đến 4 được `art-critic` chấm đạt (không tiêu chí nào dưới 3, trung bình từ 4) và PO duyệt. PO duyệt trọn bộ ở đợt 5.
+1. Cả 15 mục đủ đầu ra ở mục 1. Mỗi đợt từ 1 đến 4 được `art-critic` chấm đạt (không tiêu chí nào dưới 3, trung bình từ 4) và PO duyệt. PO duyệt trọn bộ ở đợt 5.
 2. Cả 29 dòng Assets trỏ được tới tờ concept, quy tắc hoặc mẫu. Dòng mới có một phần thì ghi rõ phần còn thiếu.
 3. 3 cảnh cùng style và bảng màu đã được xác nhận.
 4. Hình liên quan gameplay đọc được ở 1920x1080 và 1280x720, bản đen trắng và bản mô phỏng mù màu. Nhân vật đọc được ở 108 px mỗi u (1080p) và 72 px mỗi u (720p).
@@ -189,14 +190,15 @@ Người dùng: "Tạo nhiều Phiên để chúng có thể gen nhiều loại 
 
 | Phiên | Nhóm | Thư mục ảnh | Trạng thái |
 |---|---|---|---|
-| gen-k08 | K08 Việt và Niamh: đồ trạm, biểu cảm | `C/05-nhan-vat/v6-k08/` | **Duyệt 2026-12-02:** đồ trạm v2, biểu cảm v2, turnaround Việt v1, Niamh v3b. Chưa có idle, mảnh bộ đồ MVP |
+| gen-k08 | K08 Việt và Niamh: đồ trạm, biểu cảm | `C/05-nhan-vat/v6-k08/` | **Duyệt 2026-12-02:** đồ trạm v2, biểu cảm v2, turnaround Việt v1, Niamh v3b. Chưa có idle, mảnh bộ đồ MVP. **Giao tiếp 2026-12-02:** idle riêng và mảnh bộ đồ MVP |
 | gen-k02-k03 | K02 họ Seed Station, K03 buồng ngủ đông và hòm | `C/06-moi-truong/v6-k02-k03/` | **Duyệt 2026-12-02:** K02 v3 (`k02-v3-1.png`), K03 v2 (`k03-v2-1.png`). Lỗi còn lại ở `ghi-chu.md` |
 | gen-k18-k13 | K18 8 khoang Ember, K13 Cinder | `C/06-moi-truong/v6-k18-k13/` | **Duyệt 2026-12-02:** mặt bằng Ember `so-do-ember-v2-1.png` làm khung cho K18. Đang triển khai tiếp K18. K13 chưa duyệt |
 | gen-k16 | K16 7 dụng cụ MVP | `C/11-vu-khi-trang-bi/v6-k16/` | **Duyệt 2026-12-02:** `to1-v4-1.png` (4 món cầm tay), `to2-v4-1.png` (3 món khác) |
 | gen-k19-k04 | K19 icon mẫu và bậc hiếm, K04 vật kể chuyện | `C/09-icon/v6-k19-k04/` | Đang gen |
-| gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | **Duyệt 2026-12-02:** tờ bộ `k09-to-bo-v6-1.png`, dáng báo đòn `k09-dang-bao-don-v3-1.png` |
+| gen-k09 | K09 4 loài Driftlife | `C/07-driftlife-boss/v6-k09/` | **Duyệt 2026-12-02:** tờ bộ `k09-to-bo-v6-1.png`, dáng báo đòn `k09-dang-bao-don-v3-1.png`. **Giao tiếp 2026-12-02:** phần còn thiếu của K14 Scrapmaw (tín hiệu báo đòn, 2 cách kết: bị hạ, bị xua đi) |
 | gen-k17 | K17 hazard | `C/06-moi-truong/v6-k17/` | K17 rút khỏi đợt 1 ngày 2026-12-02. Ảnh giữ trên máy, không commit |
-| IArtGame | K14 Scrapmaw | `C/07-driftlife-boss/scrapmaw/` | **Duyệt 2026-12-02:** `scrapmaw-v4-1.png`. Luật style sinh vật: `C/07-driftlife-boss/luat-style-sinh-vat.md` |
+| gen-k17 | K20 nền map Vành đai ngoài: lớp nền, kit mảnh vỡ, ghép thử | `C/06-moi-truong/v6-map/` | Giao 2026-12-02, đang gen |
+| IArtGame | K14 Scrapmaw | `C/07-driftlife-boss/scrapmaw/` | **Duyệt 2026-12-02:** `scrapmaw-v4-1.png` (thiết kế 2 pha). Phần còn thiếu giao gen-k09. Luật style sinh vật: `C/07-driftlife-boss/luat-style-sinh-vat.md` |
 | - | SF1 đến SF3 | - | Chưa giao, chờ chốt camera |
 
 Ảnh sinh ra chưa qua `art-critic` và chưa được người dùng duyệt. Chưa phải tờ concept hoàn thành theo mục 7. Các chỗ khác GDD ở mục 8c áp cho mọi nhóm có nhân vật.

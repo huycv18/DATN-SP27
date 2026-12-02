@@ -2,7 +2,7 @@
 
 Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài liệu repo. File dùng chung cho cả phòng: brief giao vai trỏ tới đây thay cho việc mỗi vai tự đọc lại cả repo. Scope và kế hoạch chính vẫn là `ke-hoach-concept-art.md`. Khi hai file lệch nhau thì theo file đó, và sửa file này.
 
-**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (14 mục, 32,7 ngày công cộng turnaround chưa ước) nhưng chưa vẽ xong mục nào. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style, rồi mở gen concept đợt 1 song song bằng 7 phiên, trừ SF1 đến SF3 vì còn chờ chốt camera (`ke-hoach-concept-art.md` mục 8d). Còn phải chốt PO và camera. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
+**Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (15 mục, 35,7 ngày công cộng turnaround chưa ước). Đã duyệt một phần K02, K03, K08, K09, K14, K16 và mặt bằng K18. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style, rồi mở gen concept đợt 1 song song bằng 7 phiên, trừ SF1 đến SF3 vì còn chờ chốt camera (`ke-hoach-concept-art.md` mục 8d). Còn phải chốt PO và camera. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
 
 ## 1. Game trong 5 dòng
 
@@ -50,14 +50,14 @@ Chưa có: asset sản xuất nào, dòng nào trong `production/review-log.md`,
 
 ## 4. Scope đợt 1 còn lại
 
-Chưa xong mục nào: còn cả 14 mục, 32,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 rút K17 hazard sang đợt sau, thêm K08T turnaround 4 góc cho Việt và Niamh. Chi tiết ở `ke-hoach-concept-art.md` mục 1 và 4.
+Scope 15 mục, 35,7 ngày công họa sĩ cộng turnaround chưa ước, chưa tính vòng sửa. Ngày 2026-12-02 thêm K20 nền map Vành đai ngoài (3 ngày, giả định). Trạng thái từng nhóm ở `ke-hoach-concept-art.md` mục 8d. Ngày 2026-12-02 rút K17 hazard sang đợt sau, thêm K08T turnaround 4 góc cho Việt và Niamh. Chi tiết ở `ke-hoach-concept-art.md` mục 1 và 4.
 
 | Đợt | Mục | Ngày | Chờ |
 |---|---|---|---|
 | 1. Hai trạm | K02, K03, K18, K13 | 7,25 | 4 câu ở mục 5 dưới đây |
 | 2. Nhân vật và dụng cụ | K08 (Việt, Niamh), K08T turnaround, K16 | 4 + K08T | Đợt 1 |
 | 3. Driftlife và vật phẩm | K09, K14, K19, K04 | 6,25 | Đợt 2 |
-| 4. Bối cảnh | SF1 đến SF3 | 14,2 | Đợt 1 đến 3 |
+| 4. Bối cảnh | K20 nền map, SF1 đến SF3 | 17,2 | Đợt 1 đến 3 |
 | 5. Trọn bộ | Trang so sánh, trang trình Lead | 1 | Đợt 4 |
 
 Nếu Lead duyệt nhân vật 3D thì còn phải cộng model 3D, việc này chưa nằm trong scope.
@@ -114,5 +114,5 @@ Nếu Lead duyệt nhân vật 3D thì còn phải cộng model 3D, việc này 
 ### Rủi ro
 
 - **Repo public từ 2026-11-19.** 12 ảnh thử style và bản nháp concept đã nằm trên `origin`, và ảnh đã dọn vẫn còn trong lịch sử Git.
-- **Chưa có mốc ngày cho art.** 32,7 ngày công cộng turnaround chưa xếp lịch.
+- **Chưa có mốc ngày cho art.** 35,7 ngày công cộng turnaround chưa xếp lịch.
 - **Nếu đổi camera hoặc chuyển sang nhân vật 3D,** số hình phải vẽ và việc của dev đều đổi (ví dụ 75 bộ hình nhân vật theo 3 hướng). Nên chốt trước đợt 1.

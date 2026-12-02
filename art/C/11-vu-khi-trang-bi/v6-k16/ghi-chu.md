@@ -126,3 +126,12 @@ Lưu ý:
 - Vàng nghệ ngả hổ phách, gần màu cảnh báo đòn thường `#FFB020`. Cần duyệt.
 - Hộp Lưới cuộn trên Súng lưới nay nắp vàng, Lưới cuộn ở tờ 2 vẫn olive. Cần chốt một màu cho cả họ lưới.
 - Tờ 2: `to2-v4-1.png` đã đồng nhất 3 cuộn Lưới cuộn theo góp ý. Nếu người dùng không bỏ yêu cầu đó thì dùng `to2-v4-1.png`, không dùng `to2-v3-1.png`. Cần xác nhận.
+
+# CHỐT bản dùng (2026-12-02), thay mọi mục "bản đang dùng" ở trên
+
+Người dùng chọn "v4 đi". **Tờ 1 dùng `to1-v4-1.png`. Tờ 2 dùng `to2-v4-1.png`.** Không gen thêm.
+
+- `to1-v4-1.png`: Dùi xung càng kẹp (tím), Súng lưới vàng nghệ với loa có lưới căng ngang miệng và quả nặng ở mép, ống lưới ở thân (nắp vàng). Khoan xanh lá cầm 2 tay, Lao từ navy, Việt mặc đồ ngoài v6 với mũ phi hành gia.
+- `to2-v4-1.png`: Lồng mẫu, Bộ kích nguồn, 3 cuộn Lưới cuộn cùng tỉ lệ.
+- Hủy: `to1-v8-1.png` đã gen xong, giữ file nhưng không dùng. Các bản v5, v6, v7 của tờ 1 cũng không dùng (giữ để tra).
+- Lưu ý còn mở: vàng nghệ ngả hổ phách (gần `#FFB020`), Lưới cuộn tờ 2 olive trong khi nắp hộp lưới trên Súng lưới vàng, Việt khoảng 7 đầu và ăng-ten mũ chưa chữ L rõ, nhãn chữ do AI vẽ. Các mục chưa có hình vẫn như ghi ở vòng v2 và v3.

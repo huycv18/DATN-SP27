@@ -86,3 +86,7 @@ Số lần chạy gen (ra ảnh): 9 (v1, dáng báo đòn v1, v2, v3, v4, v5, d�
 | Boss giảm chi tiết quá đà | scrapmaw-v4: giáp nhiều mảnh đinh tán, ống, 3 đến 4 vòng răng kim, hàng đốm tròn đỏ cam, gai và móc vuốt. Bão hòa TB 0,36 | Hơi dày ở pha 1 quanh lõi, còn đọc được silhouette. Lõi đồng cỡ |
 
 Số lần gen theo yêu cầu này: 3 trên trần 4 (v6, dáng báo đòn v3, Scrapmaw v4). Tổng số lần ra ảnh từ đầu phiên: 12.
+
+## K14 phần báo đòn và kết
+
+Ghi ở `../scrapmaw/ghi-chu.md`: `scrapmaw-bao-don-v2-1.png` (tờ báo đòn), `scrapmaw-ket-v1-1.png` (hạ và xua đi). 3 lượt gen trên trần 4.
