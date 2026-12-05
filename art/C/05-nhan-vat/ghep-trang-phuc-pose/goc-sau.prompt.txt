@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\ghep-trang-phuc-pose\goc-sau.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Use the reference image as the exact character and costume. Keep the same character: short navy-blue bob hair, body proportions, and the same outfit as the reference: light blue and white high-collar jumpsuit, dark teal shoulder and forearm guards with orange accents, dark teal harness straps, orange belt with pouches, thigh pouch, tall dark teal boots with white accents.
+
+Draw a full rear view of this same character, facing away from the viewer, standing relaxed with the weight on one leg. Show the back of the navy bob hair, the back of the high collar, the harness straps crossing the back, the belt and pouches, and the back of the boots. Infer the back details so they follow logically from the front outfit. Full body visible from head to boots.
+
+Style: clean flat-color anime character illustration matching the reference, crisp outlines, flat shading, plain off-white background. No weapon. No text, no logos, no numbers, no watermarks.

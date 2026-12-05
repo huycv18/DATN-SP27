@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-goc-3-4.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image from a three-quarter view (the body turned about 45 degrees to the viewer's right, so we see the front and one side of the body), keeping exactly the same pose: one hand on the hip, hips tilted, one leg bent, the other leg straight, and the same weight distribution.
+
+Keep exactly the same design from the first reference: bare head with long straight black hair past the shoulders, the serious calm face with closed mouth and a small beauty mark, the orange high stand-up collar, the full orange sleeves, the white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots with orange soles, the very long legs.
+
+Keep the style: flat 2D game illustration with EXACTLY 5 solid colors (orange, white, dark brown thin outlines, black hair, warm tan skin), no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, and a plain white background. No helmet, no weapon, no text, logos, numbers or watermarks.

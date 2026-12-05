@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\07-driftlife-boss\concept-hoan-thien\sting-krill-2d-v18.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Image 1 is the Sting Krill concept sheet. Keep EVERYTHING exactly the same (claws, eyes, fin-sails crown, head crest, comma-curved body, fan tail, photophores, colors, flat 2D style, sheet layout, background, camera angle, and the antennae look: very thin straight segmented lines with tiny glowing tips, all pointing forward) EXCEPT where the antennae attach.
+
+ATTACHMENT FIX:
+- The head has a pointed nose (rostrum) in the middle between the claws. The antennae must grow from the TWO SIDES of that nose, like whiskers growing from both nostrils: one cluster on the left flank of the nose, one cluster on the right flank of the nose, mirrored.
+- Left flank of the nose: 1 long + 1 short antenna. Right flank of the nose: 1 long + 1 short antenna. Each pair starts from a small visible socket on its own side of the nose, with a clear gap between the left and right pairs (the nose tip itself sits between them).
+- All four stay straight, thin, and point forward in the direction the creature faces. The left pair angles slightly outward to the left of the nose line, the right pair slightly outward to the right, forming a symmetric spread in front of the face, above the claws, never crossing the claws or hooks.
+
+Apply to the SILHOUETTE panel and the three POSES.
+Style unchanged: flat 2D game art, bold dark indigo ink outline, 3 flat tones, hard-edged shadows, no gradients, no texture, not 3D.

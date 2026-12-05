@@ -11,3 +11,14 @@ projects/game-moi/book/ket-qua/
 # Ảnh sơ đồ sinh bằng xuat-book.mjs
 projects/game-moi/book/hinh/so-do-*.png
 __pycache__/
+
+# Ban thu va log sinh anh cua art, khong dua vao git (kế hoạch art 2026-12-01)
+art/_thu/
+art/**/*.log
+
+# Pipeline gen asset: ảnh sinh ra, khóa chạy và job nháp, chỉ lưu trên máy
+art/pipeline/output/
+art/pipeline/.lock
+art/pipeline/jobs/pending/*
+!art/pipeline/jobs/pending/.gitkeep
+art/pipeline/reports/*.png

@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-toc-3-4.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image from a three-quarter view (the body turned about 45 degrees to the viewer's right), keeping exactly the same pose (one hand on the hip, hips tilted, one leg bent) and the same costume, but change the hairstyle to the hairstyle of the second reference image.
+
+Hairstyle to copy from the second reference (the shape and layering only, not the white color): long layered hair with a side part, a long side-swept fringe falling across the forehead, soft wispy strands framing the face, a few flyaway strands at the crown, and the front hair falling in long layers over the shoulders to the chest. Clean, silky strands with thin dark lines.
+
+Hair color: BLACK, not white. The palette is strictly 5 colors: orange, white, dark brown thin outlines, black hair, warm tan skin. Solid black hair, no gray highlights.
+
+Back hair: the long hair behind the shoulders reaches down past the buttocks, to about the hip-to-buttock line.
+
+Keep from the first reference, unchanged: the costume (orange spacesuit with full orange sleeves and high collar, white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots with orange soles), the very long legs, the serious calm face with closed mouth and a small beauty mark, no helmet, no weapon.
+
+Style: flat 2D game illustration, EXACTLY 5 solid colors, no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, plain white background. No text, logos, numbers or watermarks.

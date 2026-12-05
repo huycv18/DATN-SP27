@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\bang-nuoc-duc-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the murky ice item (the ice block in the middle-left cell of the attached sheet) as a new single icon in the exact same drawing style as that sheet: thick dark indigo outline (#16143B), simplified angular shapes, flat crisp shadow shapes, a thin bright rim light on the upper-left edges, light from the upper left, same three-quarter top-down camera, flat dark indigo background (#1E1C3D).
+
+Problems to fix in the old drawing: it looked like an opaque blue cube. The new one must read clearly as ICE:
+- Irregular, natural shape, NOT a cube and NOT a box: a lumpy, chipped chunk of ice with an uneven silhouette, one thicker end and one tapered end, a few broken stepped edges and small jagged shards and chips, a couple of small ice pieces beside it. No straight parallel sides, no right angles.
+- Translucent. Murky but not opaque: the ice is semi-transparent, so the dark indigo background and the ground shadow show through the thinner edges and corners (lower opacity at the thin edges, milky at the thick center). Inside, show depth: a paler cloudy white-blue core in the middle, a few trapped air bubbles, one or two internal frozen cracks and fracture planes with lighter lines, and a slightly refracted, darker band inside along the lower right edge.
+- Surface: a few big smooth glassy facets with crisp white highlight streaks and a small sparkle, one wet-looking glint, a thin frost rim on the top edges.
+- Colors: white and pale icy blue with slight green-grey murk in the center (this is dirty water ice, so a bit of grey-brown cloudiness inside), shadows in blue-indigo, no saturated blue.
+
+Keep detail at the same low level as the other icons of the sheet, not photorealistic, no gradients except the soft cloudy core, no glow. The item is centered, about 70 percent of the canvas width, clear empty band at the bottom, square canvas. No text, no frame, no labels.

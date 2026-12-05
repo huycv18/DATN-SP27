@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\quang-sat-v3.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the iron ore item (the third icon in the first attached sheet, the purple rock with a silver vein) so that its shape and colors follow the second attached image: a tall stack of rounded, chunky brown-tan boulders clustered together, with bright glowing orange-gold molten veins running through the cracks between the boulders and a couple of small glowing orange nuggets wedged in the gaps, a warm yellow-white hot spot where the cracks meet near the upper middle.
+
+Keep it in the exact same drawing style as the first attached sheet so it can be dropped back into that sheet: thick dark indigo outline (#16143B), simplified angular-but-chunky shapes with fewer details than the second image (about three tones per boulder plus a thin bright rim light on the upper-left edges, large crisp flat shadow shapes, no fine brush texture, no soft painterly blur), same three-quarter top-down camera, light from the upper left. The glow comes only from the cracks and nuggets: a soft small orange-yellow halo around the cracks, nothing else glows. Colors: boulders warm brown, tan and dark umber with slight indigo-tinted shadows, veins orange (#FF9A1F) to pale yellow (#FFE27A).
+
+Single item centered on a flat dark indigo background (#1E1C3D), occupying about 70 percent of the width of the canvas, a clear empty band at the bottom. Square canvas. No text, no frame, no labels, no hands, no characters.

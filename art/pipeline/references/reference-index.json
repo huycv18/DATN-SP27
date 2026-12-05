@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ref_icon_01",
+    "category": "icon",
+    "path": "art/C/09-icon/phac-thao-style/ai/binh-oxy-v4.png",
+    "style_version": "draft-v1",
+    "sha256": "f3af2e45362f7e46ff1b7a35bbefa2182360379b42f630158b37de1f2000d74d",
+    "status": "proposed",
+    "approved_by": null,
+    "approved_at": null,
+    "note": "Nền trơn, không chữ. Cần xem: vẽ nhìn thẳng, không xoay isometric"
+  },
+  {
+    "id": "ref_icon_02",
+    "category": "icon",
+    "path": "art/C/09-icon/phac-thao-style/ai/quang-sat-v5.png",
+    "style_version": "draft-v1",
+    "sha256": "6c674aad0da85db6834df02c1205c838ece07b8a91d110187bef44285f095844",
+    "status": "proposed",
+    "approved_by": null,
+    "approved_at": null,
+    "note": "Khối đá góc cạnh, nền trơn, không chữ"
+  },
+  {
+    "id": "ref_prop_01",
+    "category": "prop",
+    "path": "art/C/11-vu-khi-trang-bi/phac-thao-ai/02-dung-cu-khai-thac.png",
+    "style_version": "draft-v1",
+    "sha256": "07e1e9bb36ae7e61d1a2053b75a3e6adbe64653cdcdb2bc86edcff1aac145945",
+    "status": "proposed",
+    "approved_by": null,
+    "approved_at": null,
+    "note": "Đúng màu kem và rỉ. Là tờ nhiều ô, nên cắt riêng hình chính trước khi duyệt"
+  },
+  {
+    "id": "ref_creature_01",
+    "category": "creature",
+    "path": "art/C/07-driftlife-boss/concept-hoan-thien/driftmoth-2d-v4.png",
+    "style_version": "draft-v1",
+    "sha256": "68087db09a781b8ca29f1972656b5dd4c9481685492658b30884de4365333aea",
+    "status": "proposed",
+    "approved_by": null,
+    "approved_at": null,
+    "note": "Hướng 2D phẳng artist chọn. Có chữ và ô phụ, nên cắt riêng hình chính. Góc nhìn chưa đúng camera"
+  },
+  {
+    "id": "ref_env_01",
+    "category": "environment",
+    "path": "art/C/02-style-frame/sf2-ai-thu/sf2-ai-v10.png",
+    "style_version": "draft-v1",
+    "sha256": "b794a0b5841d404e1f34fcd3a885670a7b2553c14427768e21b0d8e1955c4145",
+    "status": "proposed",
+    "approved_by": null,
+    "approved_at": null,
+    "note": "Đúng góc isometric nhưng là cả cảnh trạm trắng, chưa có màu rỉ của Vành đai ngoài"
+  }
+]

@@ -1,0 +1,10 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\ghep-trang-phuc-pose\nua-than-1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Use the first reference image as the exact character: short navy-blue bob hair, face shape, body proportions, and the same outfit (light blue high-collar jumpsuit with zipper, dark teal harness with orange ring, orange belt with pouches, dark teal gauntlets). Use the second reference image only for the expressive, sketch-influenced line style of the face. Do not add a helmet or any element from the second reference.
+
+Framing: upper body only, from the top of the hair down to the waist.
+Pose: a different pose from the reference. Body turned about 30 degrees toward the viewer's left, shoulders relaxed, both arms crossed in front of the chest, head turned slightly toward the viewer with a calm, confident expression.
+
+Style: clean flat-color anime illustration matching the first reference, crisp outlines, flat shading, pure white background. No weapon. No text, no logos, no numbers, no watermarks.

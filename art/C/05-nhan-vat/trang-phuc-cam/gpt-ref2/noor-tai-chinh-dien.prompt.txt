@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-tai-chinh-dien.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image with one change: the hair on ONE side of the head (the viewer's right side of the face) is swept back and tucked behind the ear, so the ear is fully visible with a small dark stud earring, like the ear and hair in the second reference image. The hair on the other side stays as it is in the first reference, falling over the shoulder.
+
+Keep everything else exactly as in the first reference: the pose (one hand on the hip, hips tilted, one leg bent), the long layered black hair with the side fringe, the serious calm face with closed mouth and a small beauty mark, the costume (orange spacesuit with full orange sleeves and high collar, white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots with orange soles), the very long legs.
+
+Hair color: BLACK. Strictly 5 solid colors (orange, white, dark brown thin outlines, black hair, warm tan skin), no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, plain white background. No helmet, no weapon, no text, logos, numbers or watermarks.

@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\cap-neo-khoang-hong-v1.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create ONE original 2D game concept image, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels, no logos, no watermark.
+
+Scene: the broken anchor bay ("Khoang neo") of a damaged space station, seen from an isometric camera at 45 degrees, looking down into the room from the doorway side. The room is dark and dead: only cold blue-white light comes through a cracked window and a few dim cold indicators. No warm light sources in this room.
+
+Main subject: a large dead winch drum (anchor winch) standing in the middle of the room, about 2.4 units wide, dull grey-cream metal with rust streaks and a cracked housing. The anchor cable was snapped. The loose cable lies coiled and tangled on the dark brown floor around the winch base, and its free end runs across the floor toward a round cable port cut into the south wall of the room, at the lower-right of the image. The cable is thick, dark grey-blue, with frayed ends and a few kinks. It clearly leaves the room through the port and disappears outside into the dark. The port is a round hatch opening, with a dark rim, in the lower-right wall.
+
+Other props: a dead control desk with a cracked monitor on the left side, its screen dark, with a small cold blue indicator. One broken ceiling beam has fallen diagonally across the room. A few loose debris pieces and a torn cable bundle on the floor. Walls are off-white and cream, aged, with panel seams and a few vents. The floor is dark brown.
+
+Style: flat cel-shaded 2D drawing with simple solid shapes, a clear dark outline in soft dark blue-grey, and shading in 3 flat tones per material. Keep detail moderate. The cable and the winch drum must be the most readable shapes in the room. No glows, no bloom, no mist, no light shafts. Colors are muted; the only saturated accent is a small cold blue on the monitor and the indicator. No purple tint, no violet, no indigo.
+
+No people, no characters, no creatures.

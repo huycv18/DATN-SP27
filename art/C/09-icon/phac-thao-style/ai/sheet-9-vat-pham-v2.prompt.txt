@@ -1,0 +1,24 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\sheet-9-vat-pham-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the attached 3x3 sheet of nine game item icons (first attached image) with about 20 percent LESS detail, keeping the same nine items, the same order, the same camera angle, the same lighting from the upper left and the same dark indigo background (#1E1C3D). The second attached image is the style reference (Hades 2 line and shading, purple space-wreck concept art colors).
+
+Layout change: each item must sit in the upper 70 percent of its cell and be a little smaller, leaving a clear empty band of flat background at the bottom of every cell, where a text label will be added later. Do not draw any text, numbers, labels or frames yourself.
+
+Simplify as follows, keeping every item clearly recognizable by silhouette:
+- Fewer, bigger shapes. Remove about one fifth of the small details: fewer rivets, fewer scratches, fewer hairline cracks, fewer tiny bubbles, no fine texture. Keep thick, confident dark indigo outlines (#16143B) of the same weight on all nine items, three tones per material plus one thin bright rim light on the upper-left edges, large crisp flat shadow shapes.
+- Make everything more angular and less soft or painterly.
+
+Per item changes:
+1. Hull plate fragment: cream-beige painted metal sheet with one patch of orange-red paint and a few rust streaks, jagged torn edge, only 3 rivets. It must read as ship hull metal, not wood: smooth flat painted panel, no wood grain, no long vertical stripes.
+2. Frayed cable: keep the Z shape, simpler braiding with fewer rows, small orange clamp, copper strands at both ends.
+3. Iron ore: purple-grey faceted rock, one silvery vein, two small pale crystals on top.
+4. Ice block: sharp angular faceted block, white-blue with three flat tones, bold outline like the other items, one small crack, one sparkle. No cloudy or misty texture.
+5. Burnt circuit board: simpler, one chip, one capacitor, gold contacts on the left edge, fewer copper traces, a black scorched corner with a small orange ember edge.
+6. Bio sample: rounded teal-green tissue blob with bright teal-white veins and a bright pale teal-white nucleus (no purple or pink anywhere), faint teal glow, fewer bubbles. Only this item glows.
+7. Oxygen canister: grey steel cylinder, valve with orange handwheel, pressure gauge, teal band with only three tick marks, no scratches.
+8. Boss core: octagonal dark metal casing with bolts only at four corners, one crack, large faceted pale mint crystal, fewer light lines. Slightly richer than the others.
+9. Salvage crate: beige box with dark metal corner brackets, a label with a simple orange hull-shard shape, one yellow-black hazard strip, fewer rivets.
+
+Same scale, same outline weight, same lighting for all nine. No characters, no hands, no text.

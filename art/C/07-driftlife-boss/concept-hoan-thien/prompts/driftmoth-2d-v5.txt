@@ -1,0 +1,11 @@
+Image 1 is the current Driftmoth concept sheet (flat 2D, small teardrop body, two big rounded wings, glowing turquoise veins, glowing belly lantern core, short thick antennae). Keep its sheet layout (header DRIFTMOTH, SILHOUETTE, POSES wings up / wings down / fleeing, PALETTE), the dark indigo background (#1E1C3D), the camera angle and its identity: small teardrop body, wings as the main identifying feature, short thick rounded antennae, no spikes, glow only on wing veins and belly core.
+
+Image 2 is the artist's style reference: a luminous ethereal butterfly. Combine image 1 with the STYLE of image 2:
+- Wings become luminous and translucent like stained glass or glowing crystal: pale icy cyan to turquoise cells separated by bright vein lines, the wing edges glowing almost white, a soft inner light radiating from the body outward through the wings.
+- Wing shape: keep two large rounded lobes but give them more elegant graceful contours inspired by image 2 (softly scalloped edges, one gentle tail-like extension at the bottom of each lower edge), still rounded and gentle, no sharp spikes.
+- Strong but soft bloom glow around the wings and the belly core, small glowing crystal shards and sparkle stars floating around, like light dust.
+- The body stays a small teardrop, slightly translucent, with the bright glowing lantern core inside.
+- Keep it clean 2D game art: a thin dark indigo outline only on the body and the outer wing silhouette (thinner than image 1), flat color cells inside the wings, no realistic texture, not 3D, not painterly noise. The glow and bloom can be soft.
+- Colors: cool palette only, deep indigo, blue, cyan, turquoise #80C5C8, near-white highlights. No red, no yellow.
+
+Update the SILHOUETTE panel and the three POSES to the new wing shape and glowing style. Readable when shrunk to about 60 pixels.

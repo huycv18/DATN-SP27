@@ -1,0 +1,18 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf2-ai-thu\sf2-ai-v4.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Create an original game style frame, 1920x1080 landscape (16:9), no HUD, no text, no UI, no labels.
+
+Two attached images, each with a different role:
+- Image 1 (flat purple greybox blocks) is the EXACT LAYOUT and CAMERA. Keep every room, wall, door gap, block and the character position where it is.
+- Image 2 is the previous version of this same scene. Keep its composition, its rooms, its props, its white station colors and its 2D flat cel-shaded drawing style. Make the changes below.
+
+CHANGES FROM IMAGE 2:
+1. SIMPLER: reduce the amount of detail by about 30 percent. Fewer small props, fewer pipes, fewer cracks, fewer debris pieces, fewer panel seams and stencils, no icicles, fewer footprints. Keep only the big readable shapes and one identifying detail per object. Large calm flat areas of white floor and wall.
+2. NO LIGHTING EFFECTS: remove all light shafts, light beams, light pools on the floor, glow halos, bloom, haze and mist. The character holds no flashlight. The whole scene is evenly lit by one neutral key light from the top-left, shown only as simple flat cel shading: top faces lightest, left faces middle, right faces darkest. Every room has the same exposure. The broken rooms are not darker than the others, except the two sealed locked rooms at the top-left which stay a bit darker grey.
+3. Colors stay as flat fills, not light: small flat blue-cyan (#5AB8FF) screens and LEDs on electronics (anchor room console, comms desk, a few wall panels, a short floor indicator strip in the corridor). Small flat warm yellow (#FFD27A) light panels on the lamps of the rooms that still have power: the open cryo pod interior, a ceiling lamp panel in the cryo room, the lamp above the airlock door. These are colored shapes only, they do not cast light on anything.
+4. Interior walls between rooms and along the corridor are LOW, about waist height of the character, so the floor of every room is fully visible.
+5. The snapped anchor cable leaves the room through a round port in the outer hull wall, not over the top of the wall.
+
+KEEP: station built from white panels (#E9ECF2, #C9CFDA, shadow #8E96AB, darkest #5A6078), small desaturated orange hazard stripes, bold dark indigo outlines (#1A1838), thicker on the character. Character in the center: slim young woman astronaut in an orange suit (#F26B1D) with dark stripes, big clear helmet, oxygen tank, about 1/10 of the frame height, standing in the doorway of the anchor room, facing down-right, a thin warm white ring on the floor under her feet. Anchor room with the cracked winch, snapped cable, dead console and one fallen beam. Cryo room with four pods, one open, three frosted shut, empty medical frames. Airlock door with oxygen rack. Dead main engine at bottom-left. Comms corner at the top. Outside the hull at the bottom-right: flat dark indigo space (#1E1C3D), a few small stars, a few flat simple debris silhouettes, two small turquoise moth creatures (#80C5C8) as flat shapes without glow.

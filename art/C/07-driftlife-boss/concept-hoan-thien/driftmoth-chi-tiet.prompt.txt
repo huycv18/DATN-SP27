@@ -1,0 +1,17 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\07-driftlife-boss\concept-hoan-thien\driftmoth-chi-tiet.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Image 1 is the current approved concept sheet of this creature. Redraw the SAME creature, same design, same silhouette, same pose, same colors, same sheet layout (header name, SILHOUETTE, POSES, PALETTE panels), but push it to a much more detailed, finished, high-quality concept art level.
+Image 2 is only a style and lighting reference. Do not copy anything from it.
+
+Add detail like a polished creature concept painting from a stylized action RPG:
+- Bold dark indigo ink outline kept around the silhouette, plus thinner ink lines for interior form breaks.
+- Richer cel shading: clear 3-tone shadow shapes, a second softer occlusion shadow where parts overlap, colored rim light on every edge facing the upper-left key light, subtle bounce light from the turquoise glow on the undersides.
+- Surface detail on the main form: fine skin or shell texture, subtle markings and patterns, small wear and pores, translucency where described, tiny specular highlights on eyes and wet surfaces.
+- Bioluminescence: glowing parts get an inner bright core, soft bloom, and light spill that tints nearby surfaces and the floor.
+- The pose insets on the right get the same level of finish as the hero, not rough thumbnails.
+- Keep the shapes clear and readable: details must support the big shapes, not break the silhouette. No new body parts, no extra creatures beyond what is shown.
+- Same background (dark cosmic indigo with faint isometric grid), no logos, no watermark.
+
+Driftmoth detail notes: wings are soft translucent lobes, show the glowing turquoise vein network branching through them and a faint gradient of translucency toward the wing edges, a fine velvety fuzz on the body and the base of the wings, a glowing core visible through the semi-transparent belly with soft inner swirls, tiny glowing dust specks falling from the wing edges, glossy big gentle eyes with two highlights. Still round, soft, no spikes. No red or yellow anywhere.

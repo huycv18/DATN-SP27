@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-song-chinh-dien.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-draw the character from the first reference image with one change: the hair is now long, voluminous, big S-shaped beach waves, like the wavy hair in the second reference image. The waves are large and loose, with a soft wide bounce at the ends, falling past the shoulders and down the back to about the hip line. The top of the head has a full, rounded volume with soft wavy strands, and the fringe is a soft wavy side-swept fringe.
+
+Keep one side of the hair tucked behind the ear as in the first reference, so the ear and its small dark stud earring stay visible.
+
+Keep everything else exactly as in the first reference: the pose (one hand on the hip, hips tilted, one leg bent), the serious calm face with closed mouth and a small beauty mark, the costume (orange spacesuit with full orange sleeves and high collar, white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots with orange soles), the very long legs.
+
+Hair color: BLACK. Strictly 5 solid colors (orange, white, dark brown thin outlines, black hair, warm tan skin), no gradients, no texture, thin dark-brown outlines of about 1 to 2 pixels, plain white background. No helmet, no weapon, no text, logos, numbers or watermarks.

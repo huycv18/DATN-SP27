@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-2d-art.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Re-render the entire character in the first reference image as a finished 2D digital game-art illustration, using the painting style of the second reference image for the whole figure, not only the face.
+
+Rendering style for everything (face, hair, costume, boots, background): 2D painterly digital illustration with soft gradient shading and gentle color transitions, a warm light from the upper left with a soft rim light on the edges, subtle painterly brush texture, rich but clean value contrast, dark warm-brown outlines that vary in weight instead of uniform flat lines. Materials read clearly: matte orange fabric, slightly glossy white plastic on the pockets, straps, gloves, knee pads and boots, and a reflective clear visor on the helmet. Keep the rendering consistent across the whole body so it reads as one character in a 2D game.
+
+Keep from the first reference, unchanged: the character design and every costume element (orange spacesuit with full orange sleeves, white chest pockets, white diagonal shoulder straps and waist belt, white thigh pockets, white knee pads, white gloves, white boots with orange soles, orange helmet with white rim and clear visor), the pose (one hand on hip, hips tilted, one leg bent), the very long legs, and the plain warm off-white background.
+
+Face: serious and calm expression, closed mouth, no smile, steady gaze, with the face style of the second reference (warm tan skin, large eyes with thick lashes and a highlight, a small beauty mark on the cheek, glossy lips).
+
+Hair: long straight black hair falling past the shoulders, black only.
+
+Do not add a weapon, text, logos, numbers or watermarks.

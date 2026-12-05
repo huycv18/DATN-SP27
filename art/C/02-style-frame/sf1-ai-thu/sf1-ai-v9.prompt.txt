@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v9.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image. Keep EVERYTHING exactly the same and in exactly the same position: composition, the violet-to-cold-blue space background, every debris piece, the small distant station on the lower-left with its warm orange airlock, the flat 2D drawing style with thin outlines, the isometric camera, all colors. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY CHANGE: add a LITTLE more detail to the big wreck on the right, just slightly, staying in the same clean flat 2D style with thin outlines and flat tones:
+- a few more panel seam lines and a few small rectangular hatches or vents on the cream hull plates,
+- a few small rivet rows or bolt dots along some plate edges (sparse, not everywhere),
+- slightly more structure inside the exposed ribs: a couple of thin cross-beams, one or two hanging cables,
+- a small amount of extra wear: a few chipped corners, small scratches, slightly irregular rust edges on the red bands.
+Keep it restrained: the wreck should still read as large simple shapes from a distance. Do not add texture, gradients or painterly shading. Do not change its shape, size, colors or position.

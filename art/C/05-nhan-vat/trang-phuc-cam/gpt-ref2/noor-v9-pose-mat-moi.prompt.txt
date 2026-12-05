@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-pose-mat-moi.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image (a young woman in an orange spacesuit with white accents, hand on hip, full body, flat anime illustration) and change only her face and head drawing style to match the face style of the second reference image.
+
+Face style to copy from the second reference: a warm tan skin tone with soft peach shading, large expressive eyes with thick dark eyelashes and a clear highlight in each eye, a thin defined eyebrow, a small beauty mark on the cheek, a relaxed slight smile showing teeth, a small defined nose, glossy lips, and soft blush. Keep the stylized, painterly anime look of the second reference, with clean line work on the face and soft cel shading.
+
+Keep from the first reference, unchanged: the full body pose (hand on hip, hip tilt, one bent leg), the orange spacesuit with white pockets, straps, belt, knee pads, gloves and boots, the orange helmet with white rim and clear visor, the very long legs, the plain warm off-white background.
+
+Hair: keep long straight black hair, falling past the shoulders, black only. Do not use the red hair of the second reference.
+
+Do not add a weapon, text, logos, numbers or watermarks.

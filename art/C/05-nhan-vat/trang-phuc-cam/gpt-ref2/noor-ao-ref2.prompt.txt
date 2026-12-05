@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-ao-ref2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the character from the first reference image (a young woman with a short bob haircut, wearing a white astronaut spacesuit with a helmet, shown as a front full-body standing pose with a character turnaround sheet) so that she wears the outfit design from the second reference image.
+
+Keep from the first reference: the face, the bob hairstyle, the body proportions, the front standing pose, and the spacesuit helmet with its visor.
+
+Apply from the second reference: a fitted dark charcoal bodysuit underneath; a tailored orange jacket-like top with a high stand-up collar and wide flared sleeves with orange panels; the orange-and-white color blocking; white armored shoulder and chest panels; white-and-orange angular boots with thick soles; a white sash or harness across the body with white hardware details.
+
+Style: clean flat-color anime character illustration, crisp dark outlines, flat shading with minimal soft gradients, a plain warm off-white background, full body visible from head to boots, orange as the dominant costume color with white accents. Do not add text, logos, numbers or watermarks.

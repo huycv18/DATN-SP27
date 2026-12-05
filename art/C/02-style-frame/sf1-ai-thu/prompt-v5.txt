@@ -1,0 +1,15 @@
+Redraw the attached image as a new 16:9 landscape game style frame (1920x1080), no HUD, no text, no UI, no characters, no creatures.
+
+KEEP from the attached image: the drawing language (clean flat 2D vector-like illustration, thin uniform dark navy outlines on every object, 2 to 3 flat tones per material, no gradients, no brush texture, low detail, simple geometric panels), the isometric camera (high orthographic view looking down about 45 degrees, scene rotated 45 degrees), the deep blue-black space background (#0B1424 to #101C30) with tiny stars, and the big derelict wreck on the right with its colors (cream dominant, rusty red bands, a few small moss-green patches, one tiny cold-white light). Give the wreck the same thin dark outline as everything else.
+
+CHANGES:
+
+1. DEPTH. The scene must read clearly as near and far:
+   - The big wreck on the right is the NEAR object, close to the viewer. Keep it large, entering from the right edge and top-right corner, cut off by the frame, crisp, full contrast.
+   - The home station on the left is FAR away in the distance.
+
+2. THE STATION (left): draw the WHOLE station, fully visible inside the frame, not cut by any edge, placed in the left part of the frame around the left-middle, with dark space all around it. Make it about HALF the size it has in the attached image (the complete station spans only about 12 to 15 percent of the frame width). Same design as the attached image: grey boxy hull with rounded cylindrical modules at both ends, a small antenna dish, small dark windows, one small warm-lit window, small orange hazard stripes, and the round OPEN airlock glowing warm orange (#FF9A3C) with a small soft glow. Since it is far: slightly lower contrast, slightly bluer and hazier tones, thinner outline, fewer details. The warm airlock glow is still clearly visible as the one warm point of light.
+
+3. DEBRIS FROM THE WRECK: add many more small hull fragments breaking off the big wreck: plate shards, bent ribs, bolts, small panel pieces in the wreck's cream and rusty red colors, all in the same flat style with thin outlines. Dense and larger near the wreck's torn edge (foreground, close to the viewer), getting smaller, sparser and dimmer as they drift toward the middle and toward the distant station, which helps the depth. A few larger near pieces may overlap the bottom edge of the frame in the foreground.
+
+Keep 85 to 90 percent of the frame dark. The only warm bright light is the distant station airlock.

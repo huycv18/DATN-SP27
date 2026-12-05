@@ -1,0 +1,13 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\ghep-trang-phuc-pose\dang-giu-chinh-dien-v2.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Use the first reference image as the exact character, costume and base pose. It is a three-quarter view, and the goal is to turn it into a true front view of the same character.
+
+Keep the character: short navy-blue bob hair, face shape, body proportions, and the same outfit with every piece, color and strap in the same place.
+
+Turn the body to face the viewer directly: shoulders and hips square to the camera, chest facing forward, head facing straight at the viewer with eyes looking forward, not turned to one side. Keep the same pose logic as the reference: the arm that is extended outward with the open hand at waist height in the reference stays extended outward on the viewer's RIGHT side, and the arm that hangs relaxed in the reference stays relaxed on the viewer's LEFT side with the hand near the hip. Keep the weight and leg placement the same as the reference. Do not swap the arms or change the stance.
+
+Use the second reference image for the costume details if needed: the harness, belt, pouches and boots must match the first reference exactly.
+
+Style: clean flat-color anime character illustration matching the reference, crisp outlines, flat shading, full body visible from head to boots, plain off-white background. No weapon. No text, no logos, no numbers, no watermarks.

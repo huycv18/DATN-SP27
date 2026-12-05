@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-pose3-v5.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the character in the reference image: make her bust larger and her hips and buttocks larger and rounder, with a fuller feminine body shape. Keep everything else exactly the same.
+
+Keep exactly: the pose (narrow staggered stance with one foot in front of the other, the feet close together, the front leg straight, the back leg slightly bent with the heel lifted, one hand on the hip, the other arm hanging), the head turn and cold calm expression with the eyes glancing sideways, the orange helmet with white rim and clear visor, the long straight black hair, the orange spacesuit with white chest pockets, white straps and belt, white thigh pockets, white knee pads, white gloves, white boots, the very long slim legs, the plain warm off-white background.
+
+Adjust only the costume fit to the new shapes: the chest pockets, straps and belt follow the fuller bust and hips, and the orange suit fits the larger curves.
+
+Do not add a weapon. Keep the costume orange and white only, dark brown outlines. Style: clean flat-color anime character illustration, flat shading, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

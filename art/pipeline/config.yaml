@@ -1,0 +1,42 @@
+# Cấu hình riêng của pipeline này, KHÔNG phải config của Codex.
+provider: codex_imagegen
+# manual_until_verified: chỉ xuất job, người chạy tay trong Codex rồi ingest.
+# codex_exec: gọi Codex CLI trên máy, chỉ khi có `generate --execute` và qua mọi cổng.
+execution_mode: codex_exec
+models:
+  # ID thật lấy từ `codex debug models`, CLI 0.171.0-alpha.13.2, kiểm 2026-12-02.
+  production: gpt-6-luna          # GPT-6 Luna. Thấy tool image_gen, CHƯA từng gen ảnh trên máy này
+  production_reasoning: low
+  fallback: gpt-6.2-sol           # GPT-6.2 Sol. Đã gen 192 ảnh trên máy này
+  fallback_reasoning: medium
+style_version: draft-v1           # phải khớp art-bible.md
+production:
+  dry_run_default: true
+  pilot_assets: 10
+  pilot_approved: false           # người đổi thành true sau khi pilot đạt. Còn false thì chỉ gọi gen cho tối đa pilot_assets dòng
+  max_concurrency: 1
+  max_generation_calls_per_run: 10
+  max_attempts_per_asset: 2
+  timeout_seconds: 600
+  pause_on_quota_error: true
+  require_approved_style: true
+  require_approved_references: true
+  skip_approved_assets: true
+  auto_export: false
+output:
+  format: png
+  engine_asset_directory: null    # TBD: The-Novent và submodule asset không có trên máy này
+  preserve_raw: true
+  review_background: "#1E1C3D"    # nền Vành đai ngoài, art/C/04-bang-mau
+  # size: [rộng, cao] px. padding: px mỗi cạnh. pivot: [x, y] từ 0 tới 1 trên hình đã crop, gốc dưới trái như Unity.
+  # null là TBD: pipeline không gen nhóm đó cho tới khi điền.
+  specs_by_category:
+    # icon: giả định hiển thị 64 px ở 1080p (bản nháp art/C/09-icon), xuất gấp 4
+    icon:        {size: [256, 256], padding: 16, pivot: [0.5, 0.5]}
+    # prop: 432 px mỗi u (108 px ở 1080p x 4, ho-so-nhan-vat.md:33). Cố ý để size null, mỗi món điền target_size
+    # trong manifest = cạnh dài nhất (u) x 432 + 2 x padding. Pivot đáy giữa, dụng cụ cầm tay do dev đặt lại.
+    prop:        {size: null, padding: 16, pivot: [0.5, 0]}
+    character:   {size: null, padding: null, pivot: null}
+    creature:    {size: null, padding: null, pivot: null}
+    environment: {size: null, padding: null, pivot: null}
+    ui:          {size: null, padding: null, pivot: null}

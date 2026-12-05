@@ -1,0 +1,6 @@
+
+Creature notes:
+- Driftmoth: keep teardrop body, two big rounded wing lobes with 2 to 3 simple glowing vein lines each, two short thick antennae, big dark eyes, glowing belly core as one flat shape. Soft and round, no spikes, no red or yellow.
+- Skitter Ray: keep diamond ray body with swept-back wing tips and whip tail, 6 to 8 flat glowing spots on the back, two small eyes. No mottling, no gill detail. No red or yellow.
+- Sting Krill: keep angular head with rostrum spike, two glowing stalk eyes, two antennae, 5 to 6 shell plates as simple flat shapes, a few simple pointed legs, curled tail with hooked stinger and one small deep-red dot at the tip. Wind-up inset: stinger and body flat warning yellow #FFB020.
+Only the creature named in image 1's header applies.

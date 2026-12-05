@@ -1,0 +1,11 @@
+CREATURE: "Skitter Ray", a small skittish space creature that never attacks and flees in fast bursts, then stops and spreads flat to rest. Valuable to catch alive.
+
+Design:
+- Flat rhombus / diamond body like a spotted eagle ray, wing tips swept back into points, thin membrane edges along the wing margins that are slightly translucent.
+- A whip-like tail about one and a half times the body length.
+- Small rounded head bump at the front with two small dark eyes. No weapons, no stinger, no teeth.
+- Show the wings with a gentle upward curl so the diamond shape reads clearly from the high isometric camera (not a flat triangle).
+- Colors: cool teal and deep sea-blue body (desaturated), pale cyan rim light. A pattern of 6 to 8 glowing turquoise #80C5C8 spots on the back. No red, no yellow anywhere.
+- Reads as fast and slippery but harmless.
+
+Pose insets on the right: "dash" (wings folded into an arrow, tail straight, speed streak), "rest" (wings spread fully flat), "stunned" (flipped on its side showing the pale belly, wings curled up).

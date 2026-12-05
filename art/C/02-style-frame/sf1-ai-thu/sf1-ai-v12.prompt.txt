@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\02-style-frame\sf1-ai-thu\sf1-ai-v12.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Edit the attached image. Keep EVERYTHING exactly the same and in exactly the same position: the big wreck on the right with all its details, every debris piece, the small distant station on the lower-left with its warm orange airlock, the violet-to-cold-blue space gradient, the faint cold blue nebula band, the flat 2D drawing style with thin outlines, the isometric camera, all object colors. The orbit arc keeps exactly the same path and the same points of light on it. No characters, no creatures, no HUD, no text. 16:9 landscape.
+
+ONLY CHANGE THE THICKNESS OF THE ORBIT ARC:
+- Make the arc line thicker overall, and TAPERED: thinnest at its lower-left end near the distant station (about 2 px at 1080p), gradually getting thicker as it sweeps up and to the right, thickest where it approaches and passes behind the big wreck on the right (about 6 to 8 px at 1080p). This taper also reinforces the near-far depth: near the wreck is closer, near the station is far.
+- Keep the same pale cold blue color and soft look. As it thickens it may get a very soft faint glow, but it stays semi-transparent.
+- The points of light on the arc can grow slightly larger along with the thickness.
+
+HIERARCHY (very important): the arc stays a BACKGROUND element, always BEHIND the station and the wreck, less contrast than both ships, no saturated or warm colors. Even at its thickest it must not look heavier or brighter than the wreck's outlines and shapes.

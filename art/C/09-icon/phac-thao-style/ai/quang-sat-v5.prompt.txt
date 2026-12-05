@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\09-icon\phac-thao-style\ai\quang-sat-v5.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redraw the attached rock icon (first attached image) with these changes only, keeping the same composition, silhouette, camera angle, thick dark indigo outline (#16143B), light from the upper left, same position and size, and the same flat dark indigo background (#1E1C3D):
+
+1. Remove the two glowing orange nuggets completely. Nothing orange, yellow or gold anywhere.
+2. Remove all glow. Nothing in the image emits light, no halo, no hot spot.
+3. Turn the glowing cracks into plain iron: the cracks between the boulders become dark gaps, and the bright veins become thin veins of metallic grey-white iron (pale silver-grey #C9CED6 to near-white #EEF0F3 on the lit side, darker steel grey on the shaded side), with small flat highlight streaks like polished metal.
+4. Recolor the boulders from warm brown to a cool iron palette: dark slate grey and blue-grey stone with a slight indigo tint in the shadows, lighter grey-tan on the upper-left lit faces, a few small rusty brown-grey stains. Keep three tones per boulder plus a thin pale rim light on the upper-left edges.
+
+Keep the same level of detail as the attached image (facets, chips, cracks, pebbles at the base), angular chunky shapes, crisp flat shadow shapes, no soft painterly blur. Square canvas, a clear empty band at the bottom, no text, no frame, no labels.

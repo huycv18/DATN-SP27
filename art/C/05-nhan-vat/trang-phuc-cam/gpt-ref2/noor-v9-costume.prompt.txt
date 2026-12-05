@@ -1,0 +1,22 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+D:\DATN-SP27\art\C\05-nhan-vat\trang-phuc-cam\gpt-ref2\noor-v9-costume.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Redress the character from the first reference image (a tall slender young woman with long straight black hair, very long legs, front full-body standing pose, flat anime illustration) in the spacesuit costume shown in the second reference image.
+
+Keep from the first reference: the face and expression, the long black hair, the very long legs and slim proportions, the front standing pose, the plain warm off-white background.
+
+Costume to draw, from the second reference:
+- Orange spacesuit body with a high stand-up collar and a front zipper line down the center.
+- Full orange sleeves, fitted at the arms, with white cuffs at the wrists.
+- Two white boxy chest pockets, one on each side of the chest.
+- Two white diagonal shoulder straps crossing the chest, plus a white waist belt.
+- Two white side pockets on the outer thighs.
+- White knee pads on both knees.
+- Orange helmet shell with a white rim and a clear visor around the face.
+- White gloves on both hands.
+- Orange legs with white boots and thick orange soles.
+
+Colors: only orange and white on the costume, with a dark brown outline. No black or dark charcoal on the costume. Hair stays black.
+
+Style: clean flat-color anime character illustration, crisp outlines, flat shading, full body visible from head to boots. Do not add text, logos, numbers or watermarks.

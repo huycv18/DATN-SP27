@@ -6,7 +6,7 @@ Concept tổng thể (art bible) là bộ tài liệu hình ảnh chốt game tr
 
 | Mục | Giá trị | Nguồn |
 |---|---|---|
-| Không gian và góc nhìn | Unity dựng cảnh 3D, đồ họa 2.5D, camera top-down nghiêng 45 độ (orthographic). Mọi asset là 2D, không có model 3D | `projects/game-moi/DECISIONS.md` 2026-11-23 |
+| Không gian và góc nhìn | Unity dựng cảnh 3D, đồ họa 2.5D, mọi asset là 2D. Lead chốt camera top-down nghiêng 45 độ (2026-11-23). Concept của artist vẽ isometric (`art-style-chung.md` mục 9), artist trình Lead sau | `projects/game-moi/DECISIONS.md` 2026-11-23 |
 | Mẫu cảnh bay | 2 ảnh Lead duyệt: `projects/game-moi/art/gameplay-dai-gan-thu-hoi.png`, `gameplay-dai-gan-bai-vo.png` | DECISIONS 2026-11-23 |
 | Không khí | Sci-fi sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần theo từng khoang sửa xong | `gdd/00-khung-game.md` mục 13 |
 | Màu chủ | Không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang | mục 13 |

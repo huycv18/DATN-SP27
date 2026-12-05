@@ -1,0 +1,7 @@
+Redraw the attached crystal ore icon (first attached image) with a little more detail, about 15 to 20 percent more than it has now, and make the crystals clearly luminous (bioluminescent). Keep the same composition, silhouette, camera angle, thick dark indigo outline (#16143B), light from the upper left and the same flat dark indigo background (#1E1C3D), same position and size on the canvas.
+
+Detail to add: a few extra facet lines and small secondary facets on the big crystals, a couple of tiny hairline internal cracks, small chips at the crystal tips, one or two extra small crystal shards near the base, a few more rubble stones and flat chips in the base bed with lighter top edges.
+
+Glow to add: the crystals emit light from inside. Brighter pale cyan-white core running up the center of the big crystal and weaker cores in the smaller ones, a clear soft cyan halo around the whole cluster, faint cyan light spilling onto the rubble and the ground around the base, a few tiny floating light specks above the tips, small bright sparkle points on the tips. The glow stays in cyan-turquoise, no other glowing colors. Keep the shapes angular with crisp flat shadow shapes, the outline stays solid and dark.
+
+Square canvas, a clear empty band at the bottom, no text, no frame, no labels.
