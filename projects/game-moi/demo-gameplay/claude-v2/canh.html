@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>The Novent - demo cảnh bay ngoài (isometric)</title>
+<style>html,body{margin:0;background:#000}svg{display:block}text{font-family:"Segoe UI",Arial,sans-serif}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+// Spec: ../spec-canh-bay-ngoai.md. Camera isometric Rotation (45, 45, 0), orthographic, Zmin (DECISIONS 2026-12-20).
+// Mặt phẳng chơi: +X lên phải màn hình, +Z lên trái. Vật cứng (xác tàu, mảnh vỡ) chiếu 3D, sprite (người, Driftlife) quay mặt camera.
+const U = 108, KX = U * Math.SQRT1_2, KY = U * 0.5, KH = U * Math.SQRT1_2;
+const P = (dx, dz, h = 0) => [960 + (dx - dz) * KX, 540 - (dx + dz) * KY - h * KH];
+// đặt vật theo điểm màn hình mong muốn trên mặt phẳng, đổi về u để ghi spec
+const W = (sx, sy) => { const a = (sx - 960) / KX, b = -(sy - 540) / KY; return [(a + b) / 2, (b - a) / 2]; };
+const svg = document.getElementById('s');
+let out = '';
+const add = s => out += s;
+const ink = hex => { const n = parseInt(hex.slice(1), 16); const f = c => Math.round(c * 0.38).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); };
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = c => Math.max(0, Math.min(255, Math.round(c * k))).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); };
+const rnd = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+const log = [];
+
+add(`<defs>
+<radialGradient id="bg" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#2A2654"/><stop offset=".55" stop-color="#1E1C3D"/><stop offset="1" stop-color="#110F24"/></radialGradient>
+<radialGradient id="neb1"><stop offset="0" stop-color="#4B3C8A" stop-opacity=".55"/><stop offset="1" stop-color="#4B3C8A" stop-opacity="0"/></radialGradient>
+<radialGradient id="neb2"><stop offset="0" stop-color="#2E6F86" stop-opacity=".35"/><stop offset="1" stop-color="#2E6F86" stop-opacity="0"/></radialGradient>
+<radialGradient id="ember"><stop offset="0" stop-color="#FFB15C" stop-opacity=".95"/><stop offset=".35" stop-color="#F2801D" stop-opacity=".45"/><stop offset="1" stop-color="#F2801D" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowT"><stop offset="0" stop-color="#BFF3F2" stop-opacity=".9"/><stop offset=".4" stop-color="#80C5C8" stop-opacity=".45"/><stop offset="1" stop-color="#80C5C8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowY"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFC24A" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR"><stop offset=".6" stop-color="#FF4B2B" stop-opacity="0"/><stop offset=".93" stop-color="#FF4B2B" stop-opacity=".28"/><stop offset="1" stop-color="#FF6A3D" stop-opacity=".55"/></radialGradient>
+<radialGradient id="flame"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFE3A3"/><stop offset=".7" stop-color="#FF8A2A" stop-opacity=".8"/><stop offset="1" stop-color="#FF5A1A" stop-opacity="0"/></radialGradient>
+<linearGradient id="shaft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF" stop-opacity=".16"/><stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/></linearGradient>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0H14M0 0V14" stroke="#BFF3F2" stroke-width="1.6" opacity=".85"/></pattern>
+</defs>`);
+
+// ---------- nền ----------
+add(`<rect width="1920" height="1080" fill="url(#bg)"/>`);
+add(`<ellipse cx="560" cy="300" rx="760" ry="330" fill="url(#neb1)"/><ellipse cx="1500" cy="820" rx="620" ry="300" fill="url(#neb2)"/><ellipse cx="1350" cy="180" rx="420" ry="160" fill="url(#neb1)" opacity=".6"/>`);
+for (let i = 0; i < 260; i++) { const x = rnd() * 1920, y = rnd() * 1080, r = rnd() < .1 ? 1.6 : .8; add(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#E8E4FF" opacity="${(.25 + rnd() * .55).toFixed(2)}"/>`); }
+add(`<g opacity=".28" fill="#3A3366"><path d="M1180 150 a260 90 -12 1 1 520 -40 l-30 6 a228 70 -12 1 0 -456 34z"/><path d="M1460 60 l70 -18 l40 30 l-60 26z"/><path d="M1320 205 l90 -10 l-20 34 l-80 6z"/></g>`);
+add(`<polygon points="0,0 520,0 1500,1080 900,1080" fill="url(#shaft)"/><polygon points="640,0 760,0 1650,1080 1530,1080" fill="url(#shaft)" opacity=".7"/>`);
+// Ember ở phía tây (-X), trên màn hình là góc dưới trái
+add(`<ellipse cx="-20" cy="1060" rx="340" ry="250" fill="url(#ember)"/>`);
+
+// ---------- khối cứng chiếu isometric: đáy đa giác (u, ngược chiều kim đồng hồ), cao h, nổi ở độ cao y ----------
+function prism(cx, cz, poly, h, y, top, side, o = {}) {
+  const pts = poly.map(([a, b]) => [cx + a, cz + b]);
+  const n = pts.length, faces = [];
+  for (let i = 0; i < n; i++) {
+    const [x1, z1] = pts[i], [x2, z2] = pts[(i + 1) % n], nx = z2 - z1, nz = -(x2 - x1);
+    if (nx + nz >= 0) continue; // mặt quay ra xa camera
+    const L = Math.hypot(nx, nz), k = .62 + .3 * (-nx / L) * .5 + .1 * (-nz / L) * -.5; // sáng từ trên trái: mặt quay -X sáng hơn mặt quay -Z
+    const q = [P(x1, z1, y), P(x2, z2, y), P(x2, z2, y + h), P(x1, z1, y + h)];
+    faces.push({ d: (x1 + x2 + z1 + z2), s: `<path d="M${q.map(p => p.join(' ')).join(' L')}z" fill="${shade(side, k)}" stroke="${ink(side)}" stroke-width="2.5" stroke-linejoin="round"/>` });
+  }
+  faces.sort((a, b) => b.d - a.d).forEach(f => add(f.s));
+  const T = pts.map(([x, z]) => P(x, z, y + h));
+  add(`<path d="M${T.map(p => p.join(' ')).join(' L')}z" fill="${top}" stroke="${o.rim || '#F3E6CC'}" stroke-width="${o.rimW || 2.5}" stroke-linejoin="round"/>`);
+  return T;
+}
+
+// ---------- đĩa trên mặt phẳng ----------
+const disc = (sx, sy, r, attrs) => add(`<ellipse cx="${sx}" cy="${sy}" rx="${r * U}" ry="${r * U * Math.SQRT1_2}" ${attrs}/>`);
+
+// ---------- danh sách vật, đặt theo điểm màn hình trên mặt phẳng ----------
+const items = [];
+const put = (name, sx, sy, fn, info) => { const [x, z] = W(sx, sy); log.push([name, x.toFixed(1), z.toFixed(1), info || '']); items.push({ d: x + z, fn: () => fn(sx, sy, x, z) }); };
+
+const VIET = [800, 640], JONAS = [1120, 420], MOTH = [1460, 300], EEL = [330, 470], KRILL = [1440, 860];
+
+// vùng báo Phóng điện vòng Arc Eel (bán kính 2,5 u), vùng nổ lưới (1,5 u), vệt Lao chích 4 u về phía Việt
+disc(EEL[0], EEL[1], 2.5, `fill="url(#glowR)" stroke="#FF6A3D" stroke-width="4" stroke-dasharray="18 10"`);
+disc(MOTH[0], MOTH[1], 1.5, `fill="#80C5C8" fill-opacity=".12" stroke="#BFF3F2" stroke-width="3"`);
+{ const [kx, kz] = W(KRILL[0] - 40, KRILL[1] - 10), [vx, vz] = W(...VIET), L = Math.hypot(vx - kx, vz - kz), ex = kx + (vx - kx) / L * 4, ez = kz + (vz - kz) / L * 4;
+  const a = [KRILL[0] - 40, KRILL[1] - 10], b = [960 + (ex - ez) * KX, 540 - (ex + ez) * KY], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  add(`<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#FF5A3A" stroke-width="10" stroke-linecap="round" opacity=".35"/><path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#FF8A5A" stroke-width="3" stroke-dasharray="14 8"/>`);
+  add(`<path d="M${b[0] - 26 * Math.cos(ang - .5)} ${b[1] - 26 * Math.sin(ang - .5)} L${b[0]} ${b[1]} L${b[0] - 26 * Math.cos(ang + .5)} ${b[1] - 26 * Math.sin(ang + .5)}" fill="none" stroke="#FF8A5A" stroke-width="4" stroke-linejoin="round"/>`);
+  log.push(['Vệt Lao chích', '', '', `dài 4 u, ${Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]))} px trên màn`]); }
+
+// Xác lớn G-X01: khối gãy 6 x 3 u, cao 2 u, nổi
+put('Xác lớn G-X01', 360, 170, (sx, sy, x, z) => {
+  const T = prism(x, z, [[-3, -1.2], [-0.4, -1.6], [2.6, -1.3], [3.1, 0.2], [2.2, 1.5], [-1.5, 1.6], [-3.2, 0.6]], 1.4, 0.3, '#C9B79A', '#8A4A3E');
+  // khoang vỡ lộ khung sườn trên mặt trên
+  const H = prism(x + 0.6, z - 0.2, [[-1, -0.6], [1.1, -0.7], [1.2, 0.5], [-0.9, 0.7]], 0.05, 1.7, '#2A1830', '#2A1830', { rim: '#5A3A4A', rimW: 2 });
+  for (let i = 0; i < 4; i++) { const [a1, b1] = P(x - 0.3 + i * 0.5, z - 0.8, 1.75), [a2, b2] = P(x - 0.3 + i * 0.5, z + 0.6, 1.75); add(`<path d="M${a1} ${b1} L${a2} ${b2}" stroke="#9C8A70" stroke-width="5" stroke-linecap="round"/>`); }
+  const [lx, ly] = P(x - 2.6, z - 1.2, 1.2); add(`<circle cx="${lx}" cy="${ly}" r="7" fill="#FFB15C" filter="url(#bloom)"/>`);
+}, '6 x 3 u, cao 1,4 u');
+
+// mảnh vỡ nhỏ, điểm neo Driftmoth
+put('Mảnh vỡ nhỏ', 1590, 230, (sx, sy, x, z) => prism(x, z, [[-0.5, -0.4], [0.6, -0.3], [0.5, 0.5], [-0.4, 0.6]], 0.5, 0.4, '#D8C4A4', '#A58C78'), '1,1 x 1 u, cao 0,5 u');
+
+// Driftmoth, sải cánh 0,5 u = 54 px, bay lơ lửng
+function moth(sx, sy, caught, flip) {
+  const s = 27;
+  add(`<g transform="translate(${sx} ${sy - 50}) scale(${flip ? -1 : 1} 1) rotate(${flip ? 8 : -6})">`);
+  add(`<circle r="30" fill="url(#glowT)" opacity="${caught ? .5 : .8}"/>`);
+  for (const d of [-1, 1]) add(`<path d="M0 -2 C${d * s * .6} ${-s * .9} ${d * s * 1.1} ${-s * .5} ${d * s} ${-s * .05} C${d * s * .8} ${s * .25} ${d * s * .3} ${s * .2} 0 2z" fill="#B9D7E8" fill-opacity=".75" stroke="#4F6F86" stroke-width="1.5"/><path d="M0 2 C${d * s * .5} ${s * .3} ${d * s * .7} ${s * .7} ${d * s * .35} ${s * .8} C${d * s * .15} ${s * .7} 0 ${s * .4} 0 4z" fill="#B9D7E8" fill-opacity=".7" stroke="#4F6F86" stroke-width="1.5"/>`);
+  add(`<path d="M0 -10 L0 16" stroke="#2D4A5E" stroke-width="4" stroke-linecap="round"/><path d="M0 -8 L0 12" stroke="#BFF8F6" stroke-width="1.6"/><circle cy="-11" r="3" fill="#BFF8F6"/><path d="M-2 -12 C-6 -22 -10 -24 -13 -22 M2 -12 C6 -22 10 -24 13 -22" stroke="#2D4A5E" stroke-width="1.2" fill="none"/></g>`);
+}
+[[1400, 330, 1], [1480, 280, 1], [1530, 330, 1], [1640, 390, 0], [1330, 220, 0]].forEach(([a, b, c], i) => put('Driftmoth DL-G01', a, b, (sx, sy) => moth(sx, sy, c, i % 2), 'sải cánh 0,5 u'));
+put('Lưới bung', MOTH[0], MOTH[1] + 60, () => { const [sx, sy] = MOTH; add(`<g filter="url(#bloom)"><ellipse cx="${sx}" cy="${sy - 46}" rx="${1.3 * U}" ry="${1.3 * U * Math.SQRT1_2}" fill="url(#net)" opacity=".55"/><ellipse cx="${sx}" cy="${sy - 46}" rx="${1.3 * U}" ry="${1.3 * U * Math.SQRT1_2}" fill="none" stroke="#DFFFFF" stroke-width="3"/></g>`); for (let a = 0; a < 6; a++) { const t = a / 6 * Math.PI * 2; add(`<circle cx="${sx + Math.cos(t) * 1.3 * U}" cy="${sy - 46 + Math.sin(t) * 1.3 * U * Math.SQRT1_2}" r="6" fill="#DFFFFF" filter="url(#bloom)"/>`); } }, 'bán kính 1,5 u');
+
+// Arc Eel, thân 2 u = 216 px, lơ lửng, đang Báo trước
+put('Arc Eel DL-G05', EEL[0], EEL[1], (sx, sy) => {
+  const body = `M${sx - 108} ${sy - 40} C${sx - 70} ${sy - 90} ${sx - 30} ${sy} ${sx + 10} ${sy - 40} C${sx + 45} ${sy - 76} ${sx + 70} ${sy - 60} ${sx + 92} ${sy - 56}`;
+  add(`<path d="${body}" stroke="#7FE8FF" stroke-width="36" stroke-linecap="round" fill="none" opacity=".35" filter="url(#blur8)"/><path d="${body}" stroke="#141A2E" stroke-width="27" stroke-linecap="round" fill="none"/><path d="${body}" stroke="#2B3550" stroke-width="22" stroke-linecap="round" fill="none"/><path d="${body}" stroke="#D6FBFF" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#bloom)" transform="translate(0 -4)"/>`);
+  add(`<path d="M${sx + 84} ${sy - 68} L${sx + 122} ${sy - 64} L${sx + 128} ${sy - 54} L${sx + 98} ${sy - 44} L${sx + 80} ${sy - 48}z" fill="#2B3550" stroke="#141A2E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${sx + 110}" cy="${sy - 60}" r="4" fill="#E6FDFF" filter="url(#bloom)"/>`);
+  for (let i = 0; i < 6; i++) add(`<path d="M${sx - 92 + i * 30} ${sy - 56 + (i % 2 ? 24 : -14)} l6 -12 l6 12" fill="#5B6A8A" stroke="#141A2E" stroke-width="1.5"/>`);
+  for (let i = 0; i < 4; i++) add(`<path d="M${sx - 40 + i * 40} ${sy - 60} l${8 - i * 3} -18 l6 6 l4 -16" stroke="#FFF2B0" stroke-width="2.2" fill="none" filter="url(#bloom)"/>`);
+}, 'thân 2 u, vùng báo 2,5 u');
+
+// người chơi bay: thân nghiêng theo hướng bay, chân duỗi về sau, không chạm sàn, không bóng đổ
+const TIP = {};
+function flyer(sx, sy, o) {
+  const k = o.h * U / 100;
+  { const r = a => a * Math.PI / 180, rot = (x, y, cx, cy, a) => [cx + (x - cx) * Math.cos(r(a)) - (y - cy) * Math.sin(r(a)), cy + (x - cx) * Math.sin(r(a)) + (y - cy) * Math.cos(r(a))];
+    let [x, y] = rot(78, -63, 16, -62, o.aim); [x, y] = rot(x, y, 0, -50, o.lean); TIP[o.tool] = [sx + x * k, sy - 18 + y * k]; }
+  add(`<g transform="translate(${sx} ${sy - 18}) scale(${k}) rotate(${o.lean} 0 -50)">`);
+  const suit = '#3A3842', suitL = '#5A5866', acc = o.acc, accD = ink(acc), boot = '#D9CDB6', skin = '#F2CBA8';
+  // vệt phụt bộ đẩy, ngược hướng bay
+  add(`<g filter="url(#bloom)"><ellipse cx="-44" cy="-50" rx="${o.thrust * 26}" ry="9" fill="url(#flame)" transform="rotate(-10 -44 -50)"/><ellipse cx="-38" cy="-64" rx="${o.thrust * 18}" ry="7" fill="url(#flame)"/>${o.thrust > .8 ? '<circle cx="-78" cy="-44" r="3" fill="#FFE3A3" opacity=".7"/><circle cx="-92" cy="-56" r="2" fill="#FFE3A3" opacity=".5"/><circle cx="-104" cy="-46" r="1.6" fill="#FFE3A3" opacity=".4"/>' : ''}</g>`);
+  if (o.tank === 'ngang') add(`<rect x="-30" y="-76" width="26" height="30" rx="5" fill="#CFC6BA" stroke="${ink('#CFC6BA')}" stroke-width="2"/><rect x="-30" y="-76" width="26" height="8" rx="3" fill="#E9E2D8"/><rect x="-27" y="-58" width="20" height="5" fill="${acc}"/>`);
+  else add(`<rect x="-28" y="-86" width="18" height="46" rx="7" fill="#CFC6BA" stroke="${ink('#CFC6BA')}" stroke-width="2"/><rect x="-26" y="-60" width="14" height="5" fill="#E8C93A"/><path d="M-22 -86 q0 -8 8 -8" stroke="#6B6670" stroke-width="4" fill="none"/>`);
+  // chân duỗi trôi về sau (bay), gối hơi co
+  const legs = o.legs;
+  for (const [i, L] of legs.entries()) add(`<path d="M${L[0]} ${L[1]} L${L[2]} ${L[3]} L${L[4]} ${L[5]}" stroke="${ink(suit)}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M${L[0]} ${L[1]} L${L[2]} ${L[3]} L${L[4]} ${L[5]}" stroke="${suit}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${i ? `<path d="M${L[0] + 2} ${L[1] + 4} L${L[2]} ${L[3]}" stroke="${acc}" stroke-width="4"/>` : ''}<ellipse cx="${L[4]}" cy="${L[5]}" rx="8" ry="5" fill="${boot}" stroke="${ink(boot)}" stroke-width="2" transform="rotate(${L[6] || 0} ${L[4]} ${L[5]})"/>`);
+  const sw = o.vai || 1;
+  add(`<path d="M${-14 * sw} -68 Q0 -74 ${15 * sw} -68 L13 -38 Q0 -32 -13 -38z" fill="${suit}" stroke="${ink(suit)}" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -70 L-1 -36" stroke="${suitL}" stroke-width="7"/><path d="M${-14 * sw} -67 L-10 -48" stroke="${acc}" stroke-width="6"/><path d="M${15 * sw} -67 L11 -48" stroke="${acc}" stroke-width="6"/>`);
+  add(`<path d="M-12 -66 L11 -42" stroke="#24222A" stroke-width="3.5"/><rect x="-13" y="-42" width="27" height="5" rx="2" fill="#24222A"/><rect x="-2" y="-43" width="6" height="7" fill="#C8A23A"/>`);
+  if (o.tank === 'ngang') add(`<circle cx="-14" cy="-66" r="8" fill="${acc}" stroke="${accD}" stroke-width="2"/><circle cx="15" cy="-66" r="8" fill="${acc}" stroke="${accD}" stroke-width="2"/><circle cx="-14" cy="-67" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>`);
+  else add(`<rect x="${-14 * sw - 6}" y="-74" width="15" height="14" rx="3" fill="${acc}" stroke="${accD}" stroke-width="2"/><rect x="${15 * sw - 8}" y="-74" width="15" height="14" rx="3" fill="${acc}" stroke="${accD}" stroke-width="2"/><path d="M${-14 * sw + 1} -70 l4 7 h-8z" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>`);
+  add(`<path d="M-15 -62 L-24 -52 L-20 -42" stroke="${ink(suit)}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-15 -62 L-24 -52 L-20 -42" stroke="${suit}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-20" cy="-41" r="5" fill="#2A2830"/>`);
+  add(`<g transform="rotate(${o.aim} 16 -62)"><path d="M16 -62 L30 -60 L42 -62" stroke="${ink(suit)}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 -62 L30 -60 L42 -62" stroke="${suit}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`);
+  if (o.tool === 'lao') add(`<g transform="translate(42 -63)"><rect x="-4" y="-5" width="30" height="10" rx="3" fill="#6B6670" stroke="#2A2830" stroke-width="2"/><rect x="2" y="-8" width="10" height="4" fill="#8E8794"/><path d="M26 -6 L36 0 L26 6z" fill="#7FE8FF" stroke="#2A5A66" stroke-width="1.5"/><circle cx="8" cy="3" r="2.4" fill="#7FE8FF"/></g>`);
+  else add(`<g transform="translate(42 -63)"><rect x="-4" y="-6" width="26" height="12" rx="4" fill="#6B6670" stroke="#2A2830" stroke-width="2"/><circle cx="26" cy="0" r="7" fill="#4C5A63" stroke="#2A2830" stroke-width="2"/><circle cx="26" cy="0" r="3" fill="#BFF3F2"/></g>`);
+  add(`<circle cx="42" cy="-62" r="5.5" fill="#2A2830"/></g>`);
+  if (o.tank === 'ngang') {
+    add(`<path d="M18 -94 L18 -110 L26 -110" stroke="#4A4652" stroke-width="2.5" fill="none"/><circle cx="26" cy="-110" r="2.6" fill="${acc}"/><circle cx="2" cy="-84" r="18" fill="#DCE8F2" fill-opacity=".35" stroke="#3A4250" stroke-width="2.5"/>`);
+    add(`<path d="M-10 -92 Q-8 -100 4 -99 Q14 -98 13 -88 L13 -82 Q4 -86 -10 -84z" fill="#1E1A1E"/><ellipse cx="4" cy="-80" rx="9" ry="10" fill="${skin}"/><path d="M-6 -88 Q2 -96 13 -88" fill="#1E1A1E"/><circle cx="7" cy="-81" r="1.6" fill="#2A1A10"/><circle cx="1" cy="-81" r="1.6" fill="#2A1A10"/><path d="M2 -75 q3 1.5 5 0" stroke="#8A4A3A" stroke-width="1.2" fill="none"/>`);
+    add(`<path d="M-12 -92 A16 16 0 0 1 4 -100" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".85"/><path d="M-16 -70 Q2 -62 20 -70" stroke="${acc}" stroke-width="5" fill="none"/>`);
+  } else {
+    add(`<rect x="-16" y="-104" width="36" height="34" rx="9" fill="#DCE8F2" fill-opacity=".35" stroke="#3A4250" stroke-width="2.5"/><path d="M-8 -96 Q2 -104 14 -96 L14 -90 Q4 -94 -8 -90z" fill="#7A4A2A"/><ellipse cx="4" cy="-85" rx="9.5" ry="10" fill="${skin}"/><path d="M-8 -94 Q4 -102 15 -93 L13 -90 Q4 -96 -6 -90z" fill="#7A4A2A"/>`);
+    add(`<rect x="-2" y="-89" width="7" height="5" rx="1.5" fill="none" stroke="#1E1E24" stroke-width="1.3"/><rect x="7" y="-89" width="7" height="5" rx="1.5" fill="none" stroke="#1E1E24" stroke-width="1.3"/><path d="M3 -79 q3 1.5 5 0" stroke="#8A4A3A" stroke-width="1.2" fill="none"/><path d="M-12 -100 L6 -100" stroke="#FFFFFF" stroke-width="3" opacity=".85"/><rect x="-17" y="-72" width="38" height="5" rx="2" fill="${acc}"/>`);
+  }
+  add(`<path d="M-14 -68 L-13 -40" stroke="#FFD9B8" stroke-width="1.6" opacity=".7"/></g>`);
+}
+put('Jonas PC-2', JONAS[0], JONAS[1], (sx, sy) => flyer(sx, sy, { h: 1.1, acc: '#1FB5D6', tank: 'doc', tool: 'luoi', aim: -26, vai: 1.15, lean: -6, thrust: .6, legs: [[-10, -36, -20, -16, -16, -2, 20], [4, -36, 14, -18, 22, -6, -10]] }), 'cao 1,1 u, lơ lửng bắn lưới');
+put('Tia lưới', JONAS[0] + 1, JONAS[1] + 1, () => { const [gx, gy] = TIP.luoi; add(`<path d="M${gx} ${gy} Q${(gx + MOTH[0]) / 2} ${gy - 60} ${MOTH[0] - 110} ${MOTH[1] - 60}" stroke="#BFF3F2" stroke-width="2.5" stroke-dasharray="6 7" fill="none" opacity=".8"/>`); });
+
+// vật nhặt (sprite nhỏ, lơ lửng xoay nhẹ)
+function pickup(name, sx, sy, kind) {
+  put(name, sx, sy, (px, py, x, z) => {
+    if (kind === 'bang') { prism(x, z, [[-0.35, -0.3], [0.35, -0.35], [0.4, 0.3], [-0.3, 0.38]], 0.55, 0.3, '#F2FAFF', '#BFD9EC', { rim: '#FFE7A0', rimW: 3 }); return; }
+    add(`<g transform="translate(${px} ${py - 30}) rotate(${kind === 'phe' ? -14 : 0})"><circle r="28" fill="url(#glowY)" opacity=".45"/>`);
+    if (kind === 'phe') add(`<path d="M-16 8 L-8 -14 L12 -10 L17 4 L4 14z" fill="#B7A68E" stroke="#FFE7A0" stroke-width="3"/><path d="M-8 -10 L10 4" stroke="#6E5A44" stroke-width="2"/><rect x="-4" y="-6" width="8" height="5" fill="#E0B24A"/>`);
+    if (kind === 'tinh') add(`<path d="M0 -18 L11 4 L0 18 L-11 4z" fill="#C59BFF" stroke="#FFE7A0" stroke-width="3"/><path d="M0 -18 L0 18 M-11 4 L11 4" stroke="#F1E3FF" stroke-width="1.5"/>`);
+    add(`</g>`);
+  }, kind === 'bang' ? '0,7 u, cao 0,55 u' : '0,3 u');
+}
+pickup('Phế liệu', 1000, 560, 'phe'); pickup('Tinh thể', 640, 420, 'tinh'); pickup('Phế liệu', 930, 740, 'phe'); pickup('Băng', 700, 820, 'bang');
+
+// Nguyễn Việt PC-1, bay sang đông bắc, thân chúi về trước, Lao từ móc tấm vỏ
+put('Việt PC-1', VIET[0], VIET[1], (sx, sy) => flyer(sx, sy, { h: 1.0, acc: '#F26B1D', tank: 'ngang', tool: 'lao', aim: -22, lean: 24, thrust: 1, legs: [[-10, -36, -24, -22, -38, -16, 30], [4, -36, -8, -18, -22, -8, 20]] }), 'cao 1 u, bay');
+
+// Tấm vỏ lớn SLV-105 bị kéo bằng dây từ trường
+put('Tấm vỏ SLV-105', 1220, 650, (sx, sy, x, z) => {
+  const T = prism(x, z, [[-0.6, -0.35], [0.65, -0.4], [0.6, 0.35], [-0.55, 0.4]], 0.22, 0.45, '#D8C4A4', '#A6503E', { rim: '#FFE7A0', rimW: 3 });
+  const [hx, hy] = TIP.lao, [tx, ty] = T[3];
+  add(`<path d="M${hx} ${hy} Q${(hx + tx) / 2} ${(hy + ty) / 2 - 20} ${tx} ${ty}" stroke="#7FE8FF" stroke-width="10" opacity=".3" fill="none" filter="url(#blur3)"/><path d="M${hx} ${hy} Q${(hx + tx) / 2} ${(hy + ty) / 2 - 20} ${tx} ${ty}" stroke="#DFFCFF" stroke-width="2.5" fill="none"/><circle cx="${tx}" cy="${ty}" r="9" fill="#7FE8FF" filter="url(#bloom)"/>`);
+  const px = sx + 96, py = sy - 110;
+  add(`<circle cx="${px}" cy="${py}" r="22" fill="none" stroke="#FFFFFF33" stroke-width="5"/><path d="M${px} ${py - 22} A22 22 0 1 1 ${px - 21} ${py + 6}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><rect x="${px + 32}" y="${py - 15}" width="30" height="30" rx="5" fill="#15132A" stroke="#FFFFFF" stroke-width="2"/><text x="${px + 47}" y="${py + 7}" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">E</text><text x="${px + 72}" y="${py + 8}" font-size="22" font-weight="600" fill="#FFFFFF" stroke="#110F24" stroke-width="4" paint-order="stroke">Kéo</text>`);
+}, '1,25 x 0,75 u, dày 0,22 u');
+
+// Mảnh trôi H01, bán kính 1 u, trôi theo +X (lên phải), vệt bụi phía trước
+put('Mảnh trôi H01', 190, 760, (sx, sy, x, z) => {
+  const [ax, ay] = P(x + 1.2, z, 0.6), [bx, by] = P(x + 4.2, z, 0.6);
+  add(`<path d="M${ax} ${ay} L${bx} ${by}" stroke="#D6C8FF" stroke-width="44" stroke-linecap="round" opacity=".12" filter="url(#blur8)"/>`);
+  for (let i = 0; i < 14; i++) { const t = rnd(); add(`<circle cx="${ax + (bx - ax) * t + rnd() * 20 - 10}" cy="${ay + (by - ay) * t + rnd() * 24 - 12}" r="${1.5 + rnd() * 2.5}" fill="#E0D6FF" opacity="${(.3 + rnd() * .4).toFixed(2)}"/>`); }
+  prism(x, z, [[-0.9, -0.5], [0.2, -1], [1, -0.2], [0.7, 0.8], [-0.4, 1], [-1, 0.3]], 0.8, 0.2, '#9C8A90', '#6E5A62', { rim: '#B8A6AE' });
+}, 'bán kính 1 u');
+
+// Skitter Ray, sải cánh 0,9 u = 97 px, chạy trốn
+put('Skitter Ray DL-G02', 520, 880, (sx, sy) => {
+  add(`<g transform="translate(${sx} ${sy - 46}) rotate(-12)"><path d="M30 0 L80 -6 M30 8 L88 10" stroke="#A99BFF" stroke-width="3" opacity=".45" stroke-linecap="round"/><path d="M-44 -2 C-30 -26 -10 -30 4 -14 C14 -24 36 -26 48 -16 C36 -4 20 10 4 14 C-12 18 -30 14 -44 -2z" fill="#3A2F5C" stroke="#1A1430" stroke-width="2"/><path d="M4 14 C18 18 40 24 60 30" stroke="#3A2F5C" stroke-width="3" fill="none"/><path d="M-30 4 C-16 12 0 12 14 6 L30 -4" stroke="#8E7FD0" stroke-width="5" fill="none" opacity=".8"/>`);
+  for (const [x, y, r] of [[-4, -4, 4], [-14, -10, 2.4], [8, -6, 2.4], [-2, 4, 2], [14, 2, 1.8], [-22, -2, 1.8]]) add(`<circle cx="${x}" cy="${y}" r="${r}" fill="#B7AEF0"/>`);
+  add(`<circle cx="-30" cy="-8" r="4" fill="#C9C0FF"/></g>`);
+}, 'sải cánh 0,9 u');
+
+// bầy Sting Krill, thân 0,4 u = 43 px, quay về phía Việt
+function krill(sx, sy, warn) {
+  add(`<g transform="translate(${sx} ${sy - 30}) scale(-1 1) rotate(-14)">`);
+  if (warn) add(`<circle r="26" fill="#FF5A3A" opacity=".3" filter="url(#blur3)"/>`);
+  add(`<path d="M-20 0 C-14 -10 6 -10 14 -4 C18 0 14 6 6 6 C-6 8 -16 6 -20 0z" fill="#5A2E24" stroke="#2A140E" stroke-width="2"/><path d="M-6 -7 C-2 -12 8 -10 10 -5" fill="#C9A878" stroke="#2A140E" stroke-width="1.2"/><path d="M14 -3 L22 -6 M14 2 L22 4" stroke="#5A2E24" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-6" r="2" fill="#E0342A"/><circle cx="23" cy="4" r="2" fill="#E0342A"/><path d="M-20 0 L-27 -5 L-26 4z" fill="#C9A878" stroke="#2A140E" stroke-width="1"/><path d="M-4 -8 C-10 -20 -20 -24 -28 -22" stroke="#C9A878" stroke-width="1.5" fill="none"/><rect x="6" y="-4" width="5" height="3" fill="#FFB04A"/></g>`);
+}
+[[KRILL[0] - 40, KRILL[1] - 10, 1], [1510, 820, 0], [1550, 900, 0], [1470, 940, 0]].forEach(([a, b, w]) => put('Sting Krill DL-G04', a, b, (sx, sy) => krill(sx, sy, w), 'thân 0,4 u'));
+
+items.sort((a, b) => b.d - a.d).forEach(i => i.fn());
+
+// ---------- HUD (UI-30 phóng 1,5 lần) ----------
+const T = (x, y, s, txt, o = {}) => add(`<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.w || 600}" fill="${o.c || '#F2F0FF'}" text-anchor="${o.a || 'start'}" stroke="#0B0A18" stroke-width="${o.sw ?? 4}" paint-order="stroke" letter-spacing="${o.ls || 0}">${txt}</text>`);
+const panel = (x, y, w, h) => add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#0E0C22" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".12"/>`);
+T(120, 95, 26, 'OXY', { w: 800 });
+add(`<rect x="200" y="76" width="480" height="22" rx="4" fill="#0B0A18" stroke="#FFFFFF" stroke-opacity=".5"/><rect x="200" y="76" width="${480 * .52}" height="22" rx="4" fill="#7FE8FF"/><rect x="200" y="76" width="${480 * .52}" height="7" rx="3" fill="#E6FDFF" opacity=".7"/><rect x="${200 + 480 * .22 - 2}" y="70" width="5" height="34" fill="#FF4B2B"/>`);
+T(200 + 480 * .22 - 10, 64, 16, 'Vạch đủ về', { c: '#FF8A6A', sw: 3 }); T(200, 128, 22, '187  ·  ~3:07  ·  x1,0');
+T(120, 175, 26, 'TÚI', { w: 800 });
+add(`<rect x="200" y="157" width="480" height="20" rx="4" fill="#0B0A18" stroke="#FFFFFF" stroke-opacity=".5"/><rect x="200" y="157" width="${480 * .7}" height="20" rx="4" fill="#F2B34A"/><rect x="${200 + 480 * .6}" y="152" width="3" height="30" fill="#FFFFFF"/>`);
+T(200, 207, 20, '56/80  ·  Nặng: -6% tốc độ, hao +6%', { w: 500, c: '#D9D4F2' });
+T(120, 255, 22, 'GHIM: Mảnh lõi (hiếm)', { w: 700, c: '#FFE7A0' }); T(120, 284, 19, 'Còn hồi 82 Oxy', { w: 500, c: '#B9B3D9' });
+T(120, 340, 22, '△ Jonas', { w: 700, c: '#5FD3EE' });
+add(`<rect x="230" y="324" width="190" height="16" rx="3" fill="#0B0A18" stroke="#FFFFFF" stroke-opacity=".5"/><rect x="230" y="324" width="${190 * .61}" height="16" rx="3" fill="#1FB5D6"/><rect x="${230 + 190 * .2}" y="320" width="4" height="24" fill="#FF4B2B"/>`); T(434, 339, 20, '61');
+T(960, 82, 30, 'VÀNH ĐAI NGOÀI', { a: 'middle', w: 800, ls: 3 }); T(960, 114, 20, 'Dải Gần', { a: 'middle', w: 500, c: '#C9C3EA' });
+panel(1380, 52, 470, 56); add(`<path d="M1400 70 l10 10 l-10 10z" fill="#F26B1D"/>`); T(1422, 88, 23, 'Mục tiêu: Sửa Khoang neo');
+T(1830, 250, 24, '+3 Phế liệu', { a: 'end', w: 700, c: '#FFE7A0' }); T(1830, 284, 24, '+1 Băng', { a: 'end', w: 700, c: '#CFE6F5' });
+// Ember ở hướng tây (dưới trái màn hình), Beacon hướng đông (trên phải)
+add(`<path d="M24 800 l30 -6 l-14 26z" fill="#F2801D" stroke="#FFE3C0" stroke-width="2" transform="rotate(-20 36 806)"/>`); T(66, 812, 22, 'Ember 240 u', { w: 700, c: '#FFD2A0' });
+add(`<path d="M1898 400 l-26 -18 v36z" fill="#C9C3EA" stroke="#FFFFFF" stroke-width="2"/>`); T(1862, 408, 22, 'Beacon 85 u', { a: 'end', w: 700, c: '#E2DEFF' });
+[['1', 'Lao từ', 1], ['2', 'Dùi xung', 0], ['3', 'Súng lưới · 6', 0]].forEach(([k, n, sel], i) => {
+  const x = 735 + i * 155 + (i ? 10 : 0), w = sel ? 160 : 140, y = sel ? 926 : 936, h = sel ? 108 : 92;
+  add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#0E0C22" fill-opacity="${sel ? .85 : .6}" stroke="${sel ? '#7FE8FF' : '#FFFFFF'}" stroke-opacity="${sel ? 1 : .3}" stroke-width="${sel ? 3 : 1.5}"/>`);
+  T(x + 14, y + 30, 20, k, { w: 800, c: sel ? '#7FE8FF' : '#9C96C2', sw: 0 });
+  const cx = x + w / 2, cy = y + h / 2 + 2;
+  if (i === 0) add(`<path d="M${cx - 30} ${cy + 6} L${cx + 18} ${cy - 10}" stroke="#E6E2F5" stroke-width="8" stroke-linecap="round"/><path d="M${cx + 14} ${cy - 18} L${cx + 34} ${cy - 16} L${cx + 22} ${cy - 2}z" fill="#7FE8FF"/>`);
+  if (i === 1) add(`<rect x="${cx - 26}" y="${cy - 10}" width="34" height="18" rx="4" fill="#E6E2F5"/><path d="M${cx + 8} ${cy - 6} L${cx + 30} ${cy - 1} L${cx + 8} ${cy + 4}z" fill="#B9B3D9"/>`);
+  if (i === 2) add(`<circle cx="${cx}" cy="${cy - 2}" r="16" fill="none" stroke="#E6E2F5" stroke-width="3"/><path d="M${cx - 16} ${cy - 2} H${cx + 16} M${cx} ${cy - 18} V${cy + 14} M${cx - 11} ${cy - 13} L${cx + 11} ${cy + 9} M${cx + 11} ${cy - 13} L${cx - 11} ${cy + 9}" stroke="#E6E2F5" stroke-width="1.6"/>`);
+  T(cx, y + h - 12, 19, n, { a: 'middle', c: sel ? '#FFFFFF' : '#C9C3EA', sw: 0 });
+});
+T(120, 1000, 22, 'Cần: Phế liệu x4', { c: '#D9D4F2' }); T(1830, 1000, 22, 'Ping 3', { a: 'end', c: '#D9D4F2' });
+{ const y = JONAS[1] - 1.1 * U - 40; add(`<rect x="${JONAS[0] - 52}" y="${y - 24}" width="104" height="28" rx="6" fill="#0E0C22" fill-opacity=".7" stroke="#1FB5D6" stroke-width="2"/>`); T(JONAS[0], y - 3, 18, '△ Jonas', { a: 'middle', w: 700, c: '#7FE0F5', sw: 0 }); }
+T(1900, 1066, 14, 'The Novent · ảnh minh họa gameplay, không phải art cuối · Claude v2 isometric, tỉ lệ theo GDD', { a: 'end', w: 500, c: '#8E88B8', sw: 0 });
+
+svg.innerHTML = out;
+document.title = JSON.stringify(log);
+</script>
+</body></html>

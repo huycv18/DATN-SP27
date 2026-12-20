@@ -1,0 +1,37 @@
+EDIT the first attached image. It is a precise layout blockout of an in-game screenshot for a 2.5D co-op space salvage action game with an ISOMETRIC camera. Repaint it as a finished, polished in-game screenshot while keeping the layout EXACT. The second and third attached images are style references only (characters and creatures): never copy their white background or their name labels.
+
+OUTPUT: 1920x1080 landscape, same framing as the blockout. No cropping, no zoom, no reframing.
+
+=== LOCKED: DO NOT CHANGE ===
+1. Camera: fixed ISOMETRIC view like the camera of a modern isometric action roguelike: orthographic, looking down at about 45 degrees and rotated 45 degrees around the vertical axis. Every solid object shows its top face and two side faces, edges run along the two diagonal isometric axes. No perspective, no vanishing point, far objects are the same size as near ones.
+2. DEPTH LAYER SYSTEM (the most important part). Zero gravity space, the scene is stacked in depth layers seen from the same isometric camera. Characters fly and never stand.
+   LAYER 0, FOREGROUND, about 3 units ABOVE the play layer: dark, slightly blurred wreck slabs close to the camera. One large slab at the upper middle sits IN FRONT OF the teal partner Jonas and fully hides his body. Only his teal dashed outline capsule shows through it, exactly where the blockout draws it. Keep that slab opaque and keep the dashed teal outline and his name tag on top. Another foreground slab at the bottom right corner.
+   LAYER 1, PLAY LAYER: all characters, creatures, pickups, the hull plate being pulled, the eel warning ring, the net ring, the red lunge arrow. Crisp, fully lit, brightest values in the scene.
+   LAYER 2, NEAR WRECKAGE, about 2 units BELOW: a few broken mothership hull slabs with girders and small warm lamps, darker and lightly fogged, with wide gaps between them.
+   LAYER 3, FAR WRECKAGE, about 4.5 units BELOW: smaller, darker, more fogged slabs, visible through the gaps of layer 2.
+   LAYER 4, ABYSS, about 10 units BELOW: the colossal spine and ribs of the mothership crossing diagonally, barely visible through deep indigo fog, a few faint orange lights.
+   Beyond that, the starry nebula sky.
+   SHADOWS: each flying object casts a soft dark shadow on the nearest slab below it. The closer the slab, the bigger, darker and sharper the shadow. Viet's shadow lands on a layer 2 slab (medium, fairly sharp). Jonas's shadow lands far below on a layer 3 slab (small, faint, blurry). Objects above empty abyss cast no visible shadow. Keep the thin dashed drop line from each player down to its own shadow and the colored ring at each player's flight level.
+   The viewer must instantly read how high everything floats and which layer is which, by value and fog: layer 1 brightest, each deeper layer darker and more indigo. Never turn the wreckage into a continuous floor.
+3. Every object keeps the same screen position and pixel size as in the blockout. Scale reference: the orange player is 108 px tall from helmet to boots. Do not enlarge anything.
+   - Orange player (Viet), center about (810, 565): flying diagonally to the right, body leaning forward about 25 degrees, legs trailing behind, jetpack firing a strong orange-white thrust jet backwards, arm extended holding a magnetic harpoon gun, a cyan magnetic tether runs from the gun muzzle to the floating hull plate.
+   - Teal partner (Jonas), center about (1120, 340), 119 px tall: hidden behind the layer 0 foreground slab, shown only as the teal dashed outline capsule with his name tag. His dotted net trail still reaches the net.
+   - Moth creatures top right: 5 moths, 54 px wingspan, 3 caught inside the glowing net.
+   - Electric eel left: 216 px body, inside the red dashed warning ellipse, crackling with electricity (telegraphing an area shock).
+   - Shrimp swarm bottom right: 4 creatures, 43 px each, one glowing red telegraphing a lunge, red dashed arrow toward the player.
+   - Manta creature bottom left, 97 px, fleeing left with motion streaks.
+   - Floating isometric solids, keep their shape, size and isometric faces: big broken wreck top left (partly behind HUD), small debris block in the net, the hull plate being pulled (right of the player), a drifting rock hazard bottom left with a dust trail ahead of it to the upper right, an ice block bottom center, small scrap pieces and a violet crystal.
+4. HUD: keep every HUD element, its position and its Vietnamese text EXACTLY, character by character with diacritics: "OXY", "Vạch đủ về", "187 · ~3:07 · x1,0", "TÚI", "56/80 · Nặng: -6% tốc độ, hao +6%", "GHIM: Mảnh lõi (hiếm)", "Còn hồi 82 Oxy", "△ Jonas", "61", "VÀNH ĐAI NGOÀI", "Dải Gần", "Mục tiêu: Sửa Khoang neo", "+3 Phế liệu", "+1 Băng", "Ember 240 u", "Beacon 85 u", "Lao từ", "Dùi xung", "Súng lưới · 6", "Cần: Phế liệu x4", "Ping 3", "E", "Kéo". You may restyle HUD panels into clean sci-fi flat UI (thin lines, semi-transparent dark indigo panels, cyan oxygen bar, amber bag bar) but the text stays identical. Remove the small footer caption at the bottom right.
+
+=== WHAT TO IMPROVE ===
+- Isometric solids: repaint as real floating space wreckage: torn hull plates, exposed ribs and frames, panel seams, rust, a few small warm lamps. Low-saturation red, cream and beige hull with rust, chunky angular shapes, big clear shadow planes on the side faces, top faces lit, 3 tones per material plus a colored rim light. Rock and ice keep their isometric block silhouettes but become natural (chipped rock, translucent ice).
+- Characters: clean anime line art exactly like the character reference, thin even ink lines about 2 px, flat colors with one shadow tone and a rim light, seen from above at an isometric angle (top of helmet and shoulders visible). The pose must clearly read as flying in zero gravity like a diver swimming through space.
+  - Viet: round helmet with a clear visor showing his face and black hair in a bun, small L-shaped antenna on the right of the helmet, wide horizontal square oxygen tank on his back, orange (#F26B1D) and charcoal suit, chest strap.
+  - Jonas: rounded-square helmet with glasses visible inside, broad square shoulders, big hands, one tall vertical barrel oxygen tank, grey suit with teal (#1FB5D6) only on shoulders and helmet trim.
+- Creatures exactly like the creature reference: pale translucent blue moths with a glowing teal (#80C5C8) body line, dark navy electric eel with glowing light-blue stripes, brown-red armored shrimp with orange glowing eyes, dark purple manta with lilac spots.
+- Space: deep indigo-violet (#1E1C3D), faint stars, layered nebula fog fainter with distance, a broken mothership ring far away in the background, a few far hull fragments without outlines, floating dust motes to sell depth and zero gravity.
+- Lighting: one main light from the upper left, soft diagonal light shafts, warm orange glow in the bottom left corner from the home station airlock (the only warm light), bloom only on glowing things (tether, net, moths, eel stripes, pickups, warnings, thrusters). Thin ink outlines in a darker shade of the local color, never pure black.
+
+Color budget: 80 to 90 percent of the screen is dark muted indigo. Saturated color only on meaningful things. In grayscale the two players must still stand out.
+
+Do not add any new objects, characters, creatures, text, logos or watermarks. Do not turn the deep wreckage into a continuous floor. No photorealism, no 3D render look, no pixel art.

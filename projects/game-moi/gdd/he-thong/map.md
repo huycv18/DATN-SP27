@@ -52,13 +52,14 @@ Hệ thống này dựng toàn bộ không gian ngoài trạm: map tổng The Wa
 
 ## Hiện hành
 
-- Góc nhìn top-down nghiêng 45 độ (Lead chốt 2026-11-23): mọi không gian trong file là mặt bằng nhìn từ trên xuống. Trên, dưới, trái, phải theo màn hình, phía trên màn hình là phía bắc của map. Ngoài không gian vẫn bay tự do 8 hướng trên mặt phẳng chơi.
-- Map tổng trải từ trái sang phải màn hình: Ember ở mép trái, đi sang phải là đi xa trạm và về phía tâm vụ nổ. Ba vùng Vành đai ngoài, Vành đai trong, Vùng trung tâm nối tiếp nhau theo trục x.
-- Mỗi dải là lưới mảnh 40 x 24 u, 3 hàng xếp từ dưới lên trên màn hình. Vành đai ngoài 4 cột, Vành đai trong 6 cột, Vùng trung tâm 8 cột. Mảnh dựng tay, ghép lại mỗi chuyến, một số ô cố định.
+- Góc nhìn top-down 45 độ (2026-11-23) thay bởi isometric kiểu Hades 2 (Lead chốt 2026-12-20): camera isometric Rotation (45, 45, 0), orthographic, cố định. Mọi không gian trong file là mặt bằng XZ của Unity, gọi hướng theo la bàn của map: đông là +X, bắc là +Z. Trên màn hình đông là lên phải, bắc là lên trái, lên thẳng màn hình là đông bắc. Ngoài không gian vẫn bay tự do 8 hướng trên mặt phẳng chơi (lớp 1).
+- Map tổng trải theo hướng đông (+X): Ember ở biên tây, trên màn hình là góc dưới trái, đi về đông (lên phải màn hình) là đi xa trạm và về phía tâm vụ nổ. Ba vùng Vành đai ngoài, Vành đai trong, Vùng trung tâm nối tiếp nhau theo trục x.
+- Mỗi dải là lưới mảnh 40 x 24 u, 3 hàng xếp từ nam lên bắc (trên màn hình từ dưới phải lên trên trái). Vành đai ngoài 4 cột, Vành đai trong 6 cột, Vùng trung tâm 8 cột. Mảnh dựng tay, ghép lại mỗi chuyến, một số ô cố định.
 - Dải chưa mở bị chặn bằng Rạn vụn. Dải đã mở mà vỏ bộ đồ thiếu cấp môi trường thì hao nền nhân hệ số thiếu cấp của gd-character (2,5 hoặc 4).
 - Recall Beacon: Vành đai ngoài 1, Vành đai trong 2, Vùng trung tâm 3 mỗi chuyến, giữ phím 5 giây, dùng nhiều lần, ai cũng dùng được.
 - Skiff mở ở chương 2, đưa cả nhóm tới lối vào một map nhánh đã từng vào, tính là một chuyến, chỉ đi vào map nhánh đó.
 - Map nhánh giữ trạng thái giữa các chuyến (cửa đã mở, boss đã hạ, đường tắt).
+- Ngoài không gian có lớp 0 tiền cảnh, lớp 1 lớp chơi, lớp 2 tới 4 bên dưới và nền trời. Chỉ lớp 1 có luật chơi. Lớp 2 tới 4 đặt theo mảnh, mật độ theo dải (2.11, 3.10), không va chạm, không đổi luật sinh mảnh.
 - Thang đã chốt (GDM, log 54): túi bậc 0 đến 4 là 80, 100, 126, 168, 216 Khối, bình là 330, 450, 600, 780, 1000. Giây khai thác mỗi node đã nhân 2 (gd-items). Thời lượng chuyến và tỉ lệ bị kéo về hiện hành ở mục 3.9, chép từ sim bằng script.
 
 ## 1. Mục đích với người chơi
@@ -79,7 +80,7 @@ Quyết định người chơi đưa ra trong hệ thống này:
 
 ### 2.1 Map tổng và mảnh
 
-1. Map tổng The Wake là một mặt phẳng chơi nhìn từ trên xuống, camera top-down nghiêng 45 độ. Trục x (trái sang phải màn hình) là khoảng cách tới Ember, trục y (dưới lên trên màn hình, nam lên bắc) là chiều dọc của dải. Ember nằm ngoài lưới, ở mép trái, cửa khí mở vào giữa chiều dọc map. (MVP)
+1. Map tổng The Wake là một mặt phẳng chơi (lớp 1, mặt XZ của Unity ở Y = 0), camera isometric Rotation (45, 45, 0). Trục x (đông, +X, lên phải màn hình) là khoảng cách tới Ember, trục y (bắc, +Z, lên trái màn hình) là chiều dọc của dải. Ember nằm ngoài lưới, ở biên tây (góc dưới trái màn hình), cửa khí mở vào giữa chiều dọc map. Tên cổng mảnh giữ theo la bàn, không theo màn hình: Trái là cạnh tây, Phải là cạnh đông, Trên là cạnh bắc, Dưới là cạnh nam. (MVP)
 2. Map tổng gồm ba dải nối tiếp theo trục x: Vành đai ngoài, Vành đai trong, Vùng trung tâm. Mỗi dải là một lưới mảnh, số cột theo bảng tham số, 3 hàng theo trục y. (MVP cho Vành đai ngoài)
 3. Mảnh là khối dựng tay cùng kích thước. Mỗi cạnh của mảnh khai báo một cổng: mở (lỗ rộng bằng tham số cổng mảnh, ở giữa cạnh) hoặc đóng. Hai mảnh cạnh nhau chỉ thông nhau khi cả hai cạnh chạm nhau đều mở. (MVP)
 4. Mỗi mảnh thuộc đúng một dải và một loại: Mở, Hành lang, Ổ, Xác lớn, Thưởng, Cố định. Định nghĩa loại ở bảng 3.3. (MVP)
@@ -198,7 +199,7 @@ Lối vào mỗi map nhánh mở theo mốc truyện (bảng mốc ở `cot-truy
 **N1 Station Cinder (MVP).**
 - Xác Seed Station đầu tiên, Vành đai ngoài, chương 1.
 - Ô lối vào cố định ở Vành đai ngoài cột 3 hàng trên, vỏ xác nhìn thấy từ Ember Mooring làm mốc.
-- Mặt bằng nhìn từ trên gồm hai dãy song song chạy trái sang phải: dãy nam ở nửa dưới màn hình, dãy bắc ở nửa trên. Vách ngăn giữa hai dãy kín, chỉ thông ở lối nối đầu trái C2 và ở C7 (C7 chiếm cả hai dãy). Tọa độ ở mục 6.5.
+- Mặt bằng gồm hai dãy song song chạy theo trục đông tây: dãy nam ở phía -Z (trên màn hình lệch về dưới phải), dãy bắc ở phía +Z (lệch về trên trái). Vách ngăn giữa hai dãy kín, chỉ thông ở lối nối đầu trái C2 và ở C7 (C7 chiếm cả hai dãy). Tọa độ ở mục 6.5.
 
 | Khu | Vị trí | Có gì |
 |---|---|---|
@@ -256,6 +257,19 @@ Hòm và vật kể chuyện trong map nhánh (hòm là điểm khai thác SLV c
 | Cradle Interior | 2 SLV-112 mỗi khu | STY-411 (M1, Broken Hold), STY-412 (M2, Cryo Deck), STY-105 (M3, Engine Core), bản gốc Lodestar Survey (M4) và STY-401 hộp ghi hành trình (V1) ở Bridge Archive | Mỗi khu 2 hòm |
 | Warden Rig | Không | STY-501 bản đồ sao thật (V1), STY-502 lệnh phục kích Cradle mang dấu Daskel (M1) | Data Core, mở sau BS-5 |
 
+### 2.11 Lớp sâu ngoài không gian
+
+Nguồn: `demo-gameplay/de-xuat-he-thong-lop-sau.md` (Lead chốt 2026-12-20). Độ cao, sương, parallax, bóng, che của lớp 0 do gd-tech giữ ở `ky-thuat.md`. Mục này chỉ đặt nội dung lớp theo mảnh và dải.
+
+1. Ngoài không gian có lớp 0 tiền cảnh, lớp 1 lớp chơi, lớp 2 xác gần, lớp 3 xác xa, lớp 4 vực và nền trời. Mọi luật trong file này (mảnh, cổng, khe điểm sinh, hazard, beacon, ranh, khe hở tối thiểu 3 u, đường chính 6 u) chỉ áp cho lớp 1. (MVP)
+2. Lớp 0, 2, 3, 4 không có va chạm, không có khe điểm sinh, không có vật nhặt, không có Driftlife đánh được, không chặn la bàn, ping hay đường bay. Chúng không đổi thứ tự sinh 2.9, kiểm hợp lệ bố cục và mật độ 3.6. Người chơi không xuống lớp 2 tới 4. (MVP)
+3. Trang trí lớp sâu là một phần của mảnh: mỗi mảnh dựng tay kèm một ô lớp 0, 2, 3 và 4, sinh cùng mảnh theo seed chuyến, không quay ngẫu nhiên riêng. Ô cố định (Ember Mooring, lối vào map nhánh) giữ nguyên lớp sâu qua mọi chuyến. (MVP)
+4. Ô lớp của mảnh là ô mảnh nhân hệ số parallax của lớp, tính từ gốc mặt bằng (6.4): tọa độ trong lớp = tọa độ mặt bằng x hệ số. Hệ số lớp 0 1,25, lớp 2 0,85, lớp 3 0,65, lớp 4 0,4. Khi camera ở tâm mảnh thì ô lớp của mảnh đó nằm đúng dưới màn, ô lớp của hai mảnh kề nhau khít nhau. Cỡ ô lớp của mảnh 40 x 24 u: lớp 0 50 x 30 u, lớp 2 34 x 20,4 u, lớp 3 26 x 15,6 u, lớp 4 16 x 9,6 u. (MVP)
+5. Mặt nhận bóng là lớp 2, hoặc lớp 3 khi bên dưới không có lớp 2 (luật bóng ở `ky-thuat.md`). Chỗ không có lớp 2, 3 là vực. Ô Ember Mooring có lớp 2 dày (3.10) và một tấm sàn dưới cửa khí, để chuyến đầu người chơi thấy bóng và vạch thả ngay. (MVP)
+6. Map nhánh trong xác Seed Station (Cinder, Wick, Flint, Cradle Interior): lớp 2 là sàn khoang ở Y = -2, phủ cả phòng trừ lỗ thủng vỏ vẽ sẵn. Lớp 3, 4 chỉ thấy qua lỗ thủng. Lớp 0 là dầm trần và dây cáp, cùng giới hạn che 15% màn. (MVP cho Cinder)
+7. Thiên thạch ở lớp 1 có hai dạng, đều dựng trong mảnh, không thêm khe, không đổi luật sinh mảnh. Vật cản: khối 1 tới 4 u, lớp va chạm Rắn, đứng yên, đặt tay như vỏ xác, tính vào khe hở tối thiểu 3 u và đường chính 6 u. Mỏ khoáng: hình thiên thạch có vân quặng của điểm khai thác SLV-102 Mạch quặng (gd-items), khai thác bằng Dụng cụ khai thác TOL-102, chỉ hiện khi khe SP-R chọn SLV-102. Điểm neo "thiên thạch khoáng" của khe SP-D (2.4.7) là một khối thiên thạch vật cản đặt sẵn cạnh khe. (MVP)
+8. Sinh vật cảnh ở lớp 0, 2, 3, 4 là hình Driftlife tô bóng, không va chạm, không khe điểm sinh, không tính vào khe SP-D, chỉ trôi theo đường vẽ sẵn trong ô lớp, mật độ ở 3.10. Lớp 0 không qua tâm màn. Hành vi và cách phân biệt với Driftlife lớp 1 do gd-combat giữ, trần nén thị giác (nhòe, bão hòa, tương phản, tốc độ trôi) do gd-tech giữ theo mục 2d của đề xuất lớp sâu. (MVP cho lớp 0, 2, 3)
+
 ## 3. Tham số
 
 ### 3.1 Không gian và di chuyển
@@ -276,8 +290,11 @@ Hòm và vật kể chuyện trong map nhánh (hòm là điểm khai thác SLV c
 - Bán kính tầm nhìn tối thiểu R của một dải là số lớn hơn trong hai số. Một: vùng phát hiện lớn nhất của loài trong dải, để người chơi thấy quái trước khi quái thấy mình. Hai: tốc độ bay lớn nhất nhân báo trước dài nhất của mối đe dọa không có chỉ báo ở mép, để người bay thẳng vào một đòn vẫn thấy nguồn đòn ngay khi báo trước bắt đầu.
 - Vành đai ngoài: Arc Eel 7 u (`combat-driftlife.md` 3.4). Bộ đẩy bậc 1 6,5 u/s nhân 1,0 giây (Phóng điện vòng của Arc Eel, Cáp chập) ra 6,5 u. R = 7 u.
 - Vành đai trong và Vùng trung tâm: Gulper, Shardbrood Queen 10 u. Bộ đẩy bậc 3 7,5 u/s nhân 1,0 giây (Nuốt, Vùng hút, Hàng rào cắt) ra 7,5 u. R = 10 u.
-- Không tính: Mảnh trôi, Dòng đá vụn, Bùng tinh vân (có chỉ báo ở mép, luật 2.3.2), Băng nứt (chỉ nổ ở node người chơi đang khai thác), phóng điện lõi BS-1 báo trước 1,3 giây (người ở đâu trong phòng C6 16 x 12 u thì lõi giữa phòng cũng chỉ cách tối đa 8 u ngang, 6 u dọc, nằm trong vùng nhìn ở Zmin).
-- Camera orthographic nghiêng 45 độ nên vùng thấy trên mặt phẳng là hình chữ nhật đều: nửa dọc bằng size x 1,41, nửa ngang bằng size x 1,78 ở 16:9 (gd-tech). R áp theo nửa dọc vì nửa dọc ngắn hơn. Co-op: R áp cho từng người, gd-tech quyết cách giữ trong khung chung.
+- Không tính: Mảnh trôi, Dòng đá vụn, Bùng tinh vân (có chỉ báo ở mép, luật 2.3.2), Băng nứt (chỉ nổ ở node người chơi đang khai thác), phóng điện lõi BS-1 báo trước 1,3 giây, bán kính 4 u (`ky-thuat.md`): người chỉ trúng khi ở trong 4 u quanh lõi, 4 u nhỏ hơn 7,07 u nên lõi luôn trong vùng nhìn khi đòn chạm được người. Ở 4 góc phòng C6 16 x 12 u (cách lõi 10 u) lõi nằm ngoài màn ở Zmin, khoảng 10% diện tích phòng, người ở đó không bị đòn chạm.
+- Vùng nhìn trên mặt phẳng ở Zmin (phép tính, camera isometric Rotation (45, 45, 0), ortho size s = 5, 16:9). Vector phải của camera là (0,71, 0, -0,71), nằm trong mặt phẳng chơi. Vector lên là (0,5, 0,71, 0,5). Điểm (dX, dZ) trên mặt phẳng ra trên màn: ngang = (dX - dZ) x 0,71, dọc = (dX + dZ) x 0,5 (đơn vị camera, 1 đơn vị là 108 px ở Zmin). Khung màn là |ngang| ≤ s x 16/9 = 8,89 và |dọc| ≤ s = 5. Trên mặt phẳng đó là hình chữ nhật: nửa theo hướng ngang màn (đông nam, tây bắc) 8,89 u, nửa theo hướng dọc màn (đông bắc, tây nam) 5 / 0,71 = 7,07 u. Vùng nhìn 17,8 x 14,1 u, xoay 45 độ so với trục X, Z. Vùng nhìn không phải hình thoi: vector phải nằm trong mặt phẳng nên phép chiếu giữ góc vuông. Thứ hiện thành hình thoi trên màn là ô 1 x 1 u theo trục X, Z.
+- Bán kính đường tròn nội tiếp vùng nhìn quanh tâm = min(8,89, 7,07) = 7,07 u. Không đổi so với camera cũ vì cùng size, cùng góc nghiêng 45 độ, chỉ xoay hướng. Khoảng tới mép theo hướng bay: hướng dọc màn 7,07 u, hướng ngang màn 8,89 u, dọc trục X hoặc Z 7,07 / cos 45 độ = 10 u.
+- Kết luận: Vành đai ngoài cần 7 u, có 7,07 u, đạt sát như trước. Vành đai trong và Vùng trung tâm cần 10 u, ở Zmin chỉ có 7,07 u, cần size từ 10 / 1,41 = 7,07 (`ky-thuat.md` đã ghi). Đổi camera không làm mức này tốt lên hay xấu đi. Sau MVP, gd-tech chọn zoom theo dải hay chỉ báo mép. Co-op: R áp cho từng người, gd-tech quyết cách giữ trong khung chung.
+- Lớp 0 (2.11) che tối đa 15% màn cùng lúc và che được Driftlife. R không trừ phần che vì vùng báo đòn vẽ đè lên lớp 0. Rủi ro: ý "thấy quái trước khi quái thấy mình" yếu đi khi quái ở sau lớp 0, đo khi playtest.
 
 ### 3.2 Oxy và nhịp chuyến
 
@@ -388,7 +405,7 @@ Hazard làm node khó lấy:
 | H08 | Vùng nhiễu | Môi trường cục bộ | Tắt la bàn, ping, tín hiệu beacon. Không trừ Oxy | Màn hình nhiễu ở mép | Luôn bật, bán kính 15 đến 25 u | Nhớ đường, ra khỏi vùng | Vùng trung tâm | Sau MVP |
 | H09 | Hàng rào cắt | Tĩnh theo nhịp | Tia giữa hai cột, trừ 25 Oxy, đẩy mạnh. Máy phát 60 máu (một người) | Tia mờ 1 giây | Bật 3 giây, tắt 2 giây | Đi qua lúc tắt hoặc phá máy phát | Vùng trung tâm từ chương 3 | Sau MVP |
 
-- Kiểm phép tính: vùng nhìn trên mặt phẳng chơi ở Zmin là 17,8 u ngang x 14,1 u dọc ở 16:9 (`ky-thuat.md` 2.6), nửa ngang 8,9 u, nửa dọc 7,05 u. Tốc độ tương đối lớn nhất của Mảnh trôi là 17 u/s (lướt 15 u/s cộng trôi 2 u/s), đi hết 8,9 u trong 0,52 giây và 7,05 u trong 0,41 giây, đều dưới 1 giây. Vì vậy H01, H04, H07 cần chỉ báo ở mép (luật 2.3.2).
+- Kiểm phép tính (camera isometric, vùng nhìn ở 3.1): vùng nhìn ở Zmin là hình chữ nhật 17,8 x 14,1 u xoay 45 độ so với trục X, Z. Từ người chơi ở tâm tới mép, hướng xấu nhất là hướng dọc màn (đông bắc hoặc tây nam trên mặt phẳng): 7,07 u. Hướng ngang màn 8,89 u. Dọc trục X hoặc Z (hướng trôi của H01) 10 u. Tốc độ tương đối lớn nhất của Mảnh trôi là 17 u/s (lướt 15 u/s cộng trôi 2 u/s). Người chơi lướt theo 8 hướng nên hướng tương đối là mọi hướng: hết 7,07 u trong 0,42 giây, 8,89 u trong 0,52 giây, 10 u trong 0,59 giây, đều dưới 1 giây. Vì vậy H01, H04, H07 vẫn cần chỉ báo ở mép (luật 2.3.2). Chỉ báo bám mép màn hình theo hướng nguồn trên màn, không theo trục X, Z.
 - Báo trước tối thiểu của mọi hazard gây hại: 1 giây. Bán kính an toàn quanh beacon không có hazard: 8 u.
 - Khoảng cách khe: khe SP-R cách vùng gây hại của hazard (tia, luồng, đường trôi, bán kính nổ) ít nhất 2 u. "Cạnh Cáp chập" nghĩa là khe SP-R cách vùng tia của H02 từ 2 đến 4 u.
 
@@ -493,6 +510,50 @@ Một người, kịch bản trung bình, theo chương:
 - Bản chạy thử dùng để chọn hướng (đổi diện tích, giây khai thác, cỡ túi và bình) nằm ở `projects/game-moi/sim/do-nhay-chuyen.md`, sinh bởi `sim/do_nhay_chuyen.mjs`. Kết quả: thêm diện tích hay mật độ không kéo dài chuyến, túi quyết thời lượng đầu game, bình quyết cuối game.
 - Hướng đã chọn: map giữ nguyên kích thước và mật độ ở mục 3.1 đến 3.7. Giây khai thác nhân 2 (gd-items). Túi 80 đến 216 Khối và bình 330 đến 1000 (GDM, log 54).
 
+### 3.10 Lớp sâu theo dải
+
+Mật độ là phần diện tích ô lớp của mảnh có vật. Mức chuẩn chốt từ giả định mục 4 của `de-xuat-he-thong-lop-sau.md`. Từng mảnh lệch quanh mức chuẩn nhưng không ra ngoài khoảng của bảng lớp mục 2 cùng file (lớp 2 25 tới 40%, lớp 3 20 tới 35%). Chưa đo trên build.
+
+| Chỉ số | Vành đai ngoài | Vành đai trong | Vùng trung tâm | Nguồn |
+|---|---|---|---|---|
+| Lớp 2 phủ, mức chuẩn | 25%, riêng Ember Mooring 40% | 40% | 30% | Đề xuất lớp sâu mục 4, khoảng 25 tới 40% |
+| Lớp 3 phủ, mức chuẩn | 20% | 35% | 30% | Đề xuất lớp sâu mục 4, khoảng 20 tới 35% |
+| Lớp 4 | 1 khối vành tàu mẹ mỗi ô lớp 4 | 1 khoang tàu lớn mỗi ô | 1 mảng lõi tàu mẹ phát sáng mỗi ô | Ô lớp 4 16 x 9,6 u = 154 u², màn 251 u², ra 1,6 khối mỗi màn, trong khoảng 1 tới 2 của bảng lớp |
+| Lớp 0 | 0 tới 2 mảnh mỗi màn, che tối đa 15% | như Vành đai ngoài | như Vành đai ngoài | Đề xuất lớp sâu mục 2 và 2b |
+| Khoảng cho từng mảnh: mức chuẩn ±10 điểm, cắt trong khoảng bảng lớp | Lớp 2 25 tới 35%. Lớp 3 20 tới 30% | Lớp 2 30 tới 40%. Lớp 3 25 tới 35% | Lớp 2 25 tới 40%. Lớp 3 20 tới 35% | ước. Mảnh Mở thưa, mảnh Xác lớn dày. Vành đai ngoài ở sàn khoảng nên chỉ lệch lên, trung bình dải đo được nằm từ 25 tới 35% |
+| Phần chỗ có mặt nhận bóng dưới người chơi | 40% | 61% | 51% | Phép tính ở mức chuẩn: lớp 2 + lớp 3 x (1 - lớp 2), giả định hai lớp đặt độc lập. Chưa đo |
+| Phần phủ lớp 2 và 3 chia xác tàu : thiên thạch | 60 : 40 | 45 : 55 | 70 : 30 | Vành đai ngoài theo tỉ lệ khuyên dùng 50 : 35 của đề xuất lớp sâu mục 2c (50 / 85 = 59%). Vành đai trong nhiều đá và băng (môi trường Lạnh sâu), Vùng trung tâm gần lõi tàu mẹ nhiều xác. ước |
+| Khoảng trống cho sinh vật cảnh, lớp 2 và 3 | Ít nhất 15% ô lớp, liền một khối, lấy từ phần vực | như Vành đai ngoài | như Vành đai ngoài | Đề xuất lớp sâu mục 2c (15%). Phủ tối đa 40% nên luôn còn ít nhất 60% vực để đặt |
+| Sinh vật cảnh lớp 0 | Bóng bầy nhỏ hoặc vây lớn lướt qua mép, tối đa 1 lần mỗi 20 giây | như Vành đai ngoài | như Vành đai ngoài | Đề xuất lớp sâu mục 2c |
+| Sinh vật cảnh lớp 2 | 1 bầy nhỏ 3 tới 6 con mỗi ô lớp 2, khoảng 0,36 bầy mỗi màn | như Vành đai ngoài | như Vành đai ngoài | ước. Ô lớp 2 34 x 20,4 u = 694 u², màn 251 u². Trôi tối đa 0,3 u/s (mục 2d) |
+| Sinh vật cảnh lớp 3 | 1 bầy cá đuối hoặc lươn 1 tới 3 con mỗi 2 ô lớp 3, khoảng 0,31 bầy mỗi màn | như Vành đai ngoài | như Vành đai ngoài | ước. Ô lớp 3 26 x 15,6 u = 406 u², 251 / 812. Trôi tối đa 0,2 u/s |
+| Sinh vật cảnh lớp 4 | 1 sinh vật khổng lồ mỗi dải | như Vành đai ngoài | như Vành đai ngoài | Sau MVP |
+| Loài làm sinh vật cảnh | Loài Driftlife của chính dải | Loài của dải | Loài của dải | Dùng lại sprite Driftlife của dải, tô bóng, không vẽ mới |
+| Đèn, màu | Lạnh, đèn hỏng thưa | Lạnh, nhiều đèn nhỏ làm mốc | Đèn đỏ ở lớp 2, đáy sáng từ lớp 4 | Đề xuất lớp sâu mục 4 |
+| Cảm giác | Thoáng, nhiều vực | Chật, nhiều bóng, nhiều mốc | Đáy sáng từ dưới lên | Đề xuất lớp sâu mục 4 |
+
+Kit mảnh xác lớp sâu, dùng chung ba dải (số mảnh là ước, GDM chốt ở Assets):
+
+| Kit | Lớp | Số mảnh | Tái dùng | Nhãn |
+|---|---|---|---|---|
+| Tấm vỏ, sàn tàu, dầm, đèn hỏng còn sáng | 2 | 8 | Cả ba dải, đổi tint theo dải. Vùng trung tâm thêm đèn đỏ | MVP |
+| Khoang tàu vỡ, khung sườn lớn | 3 | 2 mới | Cộng 8 mảnh lớp 2 phóng 1,5 tới 2 lần, tô tối | MVP |
+| Khối vực | 4 | 3 (vành tàu mẹ, khoang tàu lớn, lõi tàu mẹ), mỗi khối 1 biến thể lật | Một khối mỗi dải | MVP cho vành tàu mẹ |
+| Tiền cảnh | 0 | 0 mới | Dầm và cáp của lớp 2, tô gần đen, nhòe | MVP |
+| Sàn khoang Seed Station | 2 trong map nhánh | 0 mới | Bộ nội thất Seed Station | MVP |
+
+Kit thiên thạch, dùng chung ba dải (số hình là ước, GDM chốt ở Assets):
+
+| Dạng | Lớp | Cỡ (u) | Số hình mới | Tái dùng | Nhãn |
+|---|---|---|---|---|---|
+| Thiên thạch vật cản | 1 | 1 tới 4 | 4 (cỡ 1, 2, 3, 4 u), mỗi hình 1 biến thể lật | Collider tròn hoặc hộp theo khối, lớp Rắn | MVP |
+| Mỏ khoáng SLV-102 | 1 | 2 tới 3 | 1 (vân quặng phủ lên hình 2 u và 3 u) | Viền sáng vật nhặt theo luật lớp 1 | MVP |
+| Đá nhỏ tiền cảnh | 0 | 0,5 tới 1,5 | 0 | Hình 1 u lớp 1 thu nhỏ, tô gần đen, nhòe | MVP |
+| Mảng thiên thạch | 2 | 1 tới 3, cụm 3 tới 7 viên | 0 | 4 hình lớp 1, tô theo trần lớp 2 | MVP |
+| Thiên thạch xa | 3 | 3 tới 8 | 1 | Cộng 4 hình lớp 1 phóng 2 lần, tô theo trần lớp 3 | MVP |
+| Thiên thạch khổng lồ | 4 | 10 tới 25 | 1 | Lật, xoay để đổi dáng | Sau MVP |
+| Cộng hình mới MVP | | | 6 | | |
+
 ## 4. Trường hợp biên
 
 | Ca | Phán quyết |
@@ -551,9 +612,10 @@ Chuyến bắt đầu (seed, N, chương), vào dải, ra dải, thấy beacon, 
 
 ### 6.4 Spec greybox MVP: Vành đai ngoài
 
-- Đơn vị Unity: 1 u, sprite nhân vật cao 1 u và chiếm khoảng 1 u trên mặt phẳng chơi. Unity dựng cảnh 3D, mặt phẳng chơi là mặt XZ ở độ cao Y = 0, mọi asset là sprite 2D. Tọa độ (x, y) trong mục 6.4 và 6.5 là tọa độ mặt bằng: x là trục X của Unity (phải màn hình), y là trục Z của Unity (lên màn hình, phía bắc). Gốc: x = 0 ở cửa khí của Ember, y = 0 ở biên dưới (nam) của map.
-- Camera theo `ky-thuat.md` mục 2.6 (gd-tech): orthographic, nghiêng 45 độ, không xoay. Zmin size 5 cho vùng nhìn 17,8 u ngang x 14,1 u dọc ở 16:9, Zmax size 9 (co-op) cho 32 x 25,5 u. Màn rộng hơn 16:9 mở thêm chiều ngang tới 21:9 (gd-ux). Một mảnh 40 x 24 u bằng khoảng 2,2 x 1,7 màn hình ở Zmin. Bán kính tầm nhìn tối thiểu ở mục 3.1.
-- Vật Rắn cao (vỏ xác, thiên thạch lớn, Rạn vụn) che người chơi thì làm mờ phần che theo spec che khuất của gd-tech.
+- Đơn vị Unity: 1 u, sprite nhân vật cao 1 u và chiếm khoảng 1 u trên mặt phẳng chơi. Unity dựng cảnh 3D, mặt phẳng chơi là mặt XZ ở độ cao Y = 0, mọi asset là sprite 2D. Tọa độ (x, y) trong mục 6.4 và 6.5 là tọa độ mặt bằng: x là trục X của Unity (đông, lên phải màn hình), y là trục Z của Unity (bắc, lên trái màn hình). Gốc: x = 0 ở cửa khí của Ember, y = 0 ở biên nam của map. Ember ở -X nên trên màn hình nằm ở góc dưới trái.
+- Camera theo `ky-thuat.md` mục 2.6 (gd-tech): isometric Rotation (45, 45, 0), orthographic, cố định. Zmin size 5 cho vùng nhìn 17,8 x 14,1 u (hình chữ nhật xoay 45 độ so với trục X, Z, phép tính ở 3.1), Zmax size 9 (co-op) cho 32 x 25,5 u. Màn rộng hơn 16:9 mở thêm chiều ngang tới 21:9 (gd-ux). Một mảnh 40 x 24 u bằng khoảng 3,8 màn hình theo diện tích ở Zmin (960 / 251 u²). Mảnh nằm chéo trên màn nên hình bao là 2,5 x 3,2 màn hình ((40 + 24) / 1,41 = 45,3 u, chia 17,8 và 14,1). Bán kính tầm nhìn tối thiểu ở mục 3.1.
+- Vật Rắn cao ở lớp 1 (vỏ xác, thiên thạch lớn, Rạn vụn) che người chơi thì làm mờ phần che theo luật che khuất của gd-tech. Lớp 0 che thật, không làm mờ, người chơi hiện viền (2.11).
+- Lớp sâu: mỗi mảnh kèm ô lớp 2, 3, 4 theo 2.11.4, mật độ theo 3.10. Greybox MVP dựng lớp 2 bằng tấm phẳng xám ở Y = -2, lớp 3 ở Y = -4,5, lớp 4 một khối ở Y = -10, không collider.
 
 | Phần | Tọa độ (u) | Ghi chú |
 |---|---|---|
@@ -607,7 +669,7 @@ Lớp va chạm:
 
 ### 6.5 Spec greybox MVP: Station Cinder
 
-- Scene riêng. Mặt bằng nhìn từ trên, gốc tọa độ ở góc dưới trái (tây nam) của vỏ xác, trục x là đông tây, trục y là nam bắc. Nội thất 64 x 24 u gồm hai dãy: dãy nam y từ 0 tới 12 (C1, C2, D1, C6) và dãy bắc y từ 12 tới 24 (C3, C4, C5, C8), C7 chiếm cả hai dãy.
+- Scene riêng. Mặt bằng XZ, gốc tọa độ ở góc tây nam của vỏ xác (trên màn hình là góc dưới cùng), trục x là đông tây (+X đông), trục y là nam bắc (+Z bắc). Lớp sâu theo 2.11.6. Nội thất 64 x 24 u gồm hai dãy: dãy nam y từ 0 tới 12 (C1, C2, D1, C6) và dãy bắc y từ 12 tới 24 (C3, C4, C5, C8), C7 chiếm cả hai dãy.
 - Vách ngăn hai dãy tại y = 12, x từ 8 tới 56, lớp Rắn, kín trừ lối nối x từ 10 tới 13 (rộng 3 u bằng khe hở tối thiểu).
 - Lý do giữ hai dãy (thẩm quyền gd-world, GD-070): giữ nguyên mọi tọa độ, đường đi lần 1 và lần 2, quãng bay và thời lượng 90 và 150 giây đã ước, một mặt bằng duy nhất nên camera không đổi tầng. Giếng của bản nhìn ngang đổi thành lối nối cùng vị trí. Đã bỏ: xếp một dãy dài 128 x 12 u (đổi quãng bay, phải ước lại thời lượng và vị trí beacon).
 
@@ -640,7 +702,7 @@ Lớp va chạm:
 | Kéo buồng ngủ đông | Dây kéo, buồng phát sáng nhịp tim | Tiếng máy buồng | Tutorial lần 1 ở Cinder | MVP |
 | Skiff đi | Cảnh xuồng tách bến, bay qua các dải | Động cơ | | Sau MVP |
 
-Art 2.5D, một artist: Unity dựng cảnh 3D, mọi asset là sprite 2D, camera top-down nghiêng 45 độ. Map tổng dựng từ một bộ kit dùng chung cho mỗi dải (khối vỏ tàu, thiên thạch, băng, mây khí). Mảnh là cách xếp kit, không phải tranh vẽ riêng. Map nhánh xác Seed Station dùng chung một bộ nội thất.
+Art 2.5D, một artist: Unity dựng cảnh 3D, mọi asset là sprite 2D, camera isometric Rotation (45, 45, 0). Map tổng dựng từ một bộ kit dùng chung cho mỗi dải (khối vỏ tàu, thiên thạch, băng, mây khí), cộng kit lớp sâu ở 3.10. Mảnh là cách xếp kit, không phải tranh vẽ riêng. Map nhánh xác Seed Station dùng chung một bộ nội thất.
 
 ## 7b. Cảm giác
 
@@ -717,8 +779,8 @@ Không có luật cần đúng N người: không cửa nào cần hai người 
 
 | # | Điểm | Chọn | Vì sao | Đã bỏ | Đảo |
 |---|---|---|---|---|---|
-| W1 | Hình học map tổng | Dải một trục từ trái sang phải màn hình, Ember ở mép trái | Khoảng cách tới trạm là một trục, tính Oxy được, ghép mảnh theo cột đơn giản | Vòng tròn đồng tâm quanh trạm (diện tích tăng bậc hai, nặng art) | Đắt |
-| W2 | Đơn vị ghép | Lưới mảnh 40 x 24 u, 3 hàng | Mỗi mảnh khoảng 2,2 x 1,7 màn hình ở Zmin, đủ chỗ cho một ý | Mảnh tự do không lưới | Vừa |
+| W1 | Hình học map tổng | Dải một trục theo hướng đông (+X), Ember ở biên tây (góc dưới trái màn hình) | Khoảng cách tới trạm là một trục, tính Oxy được, ghép mảnh theo cột đơn giản | Vòng tròn đồng tâm quanh trạm (diện tích tăng bậc hai, nặng art) | Đắt |
+| W2 | Đơn vị ghép | Lưới mảnh 40 x 24 u, 3 hàng | Mỗi mảnh khoảng 3,8 màn hình theo diện tích ở Zmin, đủ chỗ cho một ý | Mảnh tự do không lưới | Vừa |
 | W3 | Bảo đảm đường | Đường chính kiểu một hàng mỗi cột, ít nhất một vòng mỗi dải | Không sinh bố cục hỏng, có lựa chọn đường | Cây phân nhánh | Rẻ |
 | W4 | Mở dải | Rạn vụn chặn dải chưa mở, mở theo mốc chương. Vành đai trong mở bởi mốc đóng chương 1, Vùng trung tâm bởi mốc đóng chương 2 | Khớp K6 (mở theo chương) và gd-story (Hoa tiêu ở Wick trong Vành đai trong, mở Vùng trung tâm) | Hoa tiêu mở Vành đai trong (Hoa tiêu nằm trong Vành đai trong nên không tới được) | Rẻ |
 | W5 | Cấp môi trường từng dải | Vành đai ngoài 0, Vành đai trong 1, Vùng trung tâm 2, Cradle Interior và Warden Rig 3 (môi trường E3 Lõi rò). Hệ số thiếu cấp dùng của gd-character | Mỗi chương lớn cần một bậc vỏ, khớp bảng T-VO của gd-character. Thiếu 1 cấp còn 29 đến 33% thời gian làm việc: đi được nhưng đắt (K6) | Cradle dùng E2 của Vùng trung tâm (cấp 3 của T-VO không có chỗ dùng) | Rẻ |
@@ -736,7 +798,10 @@ Không có luật cần đúng N người: không cửa nào cần hai người 
 | W20 | Hướng sửa thời lượng chuyến | Không đổi map. Giây khai thác nhân 2 (gd-items đã làm). Túi bậc 0 đến 4 là 80, 100, 126, 168, 216 và bình 330, 450, 600, 780, 1000 (GDM đã chốt, log 54) | Sim: diện tích, mật độ, hazard không kéo dài chuyến đủ. Túi quyết đầu game, bình quyết cuối game | Tăng số hàng, mật độ, giảm hazard (sim cho ngắn hơn hoặc thêm dưới 1 phút) | Vừa |
 | W21 | Định nghĩa để dựng bộ sinh mảnh | Trùng mảnh là cùng mảnh cùng ô. Cờ nửa ngoài "Có" là chỉ cột 3, 4. Cổng ô cố định Ember Mooring 1111, Cinder 1101. Beacon không cùng ô chuyến trước. Đường chính nối liền giữa hai dải. Bố cục dự phòng dựng tay. Kiểm bằng `sim/bo_cuc.py` | QA GD-031: các luật cũ chưa dựng được, cách đọc khác nhau lệch tỉ lệ hợp lệ hàng nghìn lần | Trùng tính theo tập mảnh (kho 16 không đạt tiêu chí) | Rẻ |
 | W22 | Nơi cứu và hộ tống Sevra (lời Lead, GD-033) | Dùng lại N4 Veyl Waypost theo đề xuất của gd-story. Cứu ở Waypost Outer Ring, kén về Ember bằng beacon hoặc cửa khí (C3.8). Hộ tống: Skiff chở kén tới cửa N4, kéo tới cửa The Hearth (C5.1). Trong hộ tống kén không theo beacon, lưu ở beacon cố định gần nhất | Không thêm map nhánh và art mới. Một đích cho mỗi mốc. Kén không theo beacon để hộ tống không bị bỏ qua bằng một lần kích | Station Flint, kéo kén xuyên map tổng từ Ember | Rẻ |
-| W23 | Mặt bằng Station Cinder theo top-down 45 độ (GD-070) | Hai dãy nam và bắc giữ nguyên tọa độ bản nhìn ngang, giếng thành lối nối cùng vị trí, C6 cạnh dài đông tây, 3 Neo giữa vách bắc, nam, đông | Không đổi số, đường đi, thời lượng. Neo cách lõi 6 đến 8 u như gd-combat cần | Một dãy dài 128 x 12 u | Rẻ |
+| W23 | Mặt bằng Station Cinder (GD-070). Camera top-down 45 độ thay bởi isometric 2026-12-20, tọa độ giữ nguyên | Hai dãy nam và bắc giữ nguyên tọa độ bản nhìn ngang, giếng thành lối nối cùng vị trí, C6 cạnh dài đông tây, 3 Neo giữa vách bắc, nam, đông | Không đổi số, đường đi, thời lượng. Neo cách lõi 6 đến 8 u như gd-combat cần | Một dãy dài 128 x 12 u | Rẻ |
+| W24 | Cách gắn lớp sâu vào map | Trang trí lớp 2 tới 4 là một phần của mảnh, ô lớp bằng ô mảnh nhân hệ số parallax | Không thêm bước sinh, không đổi kiểm hợp lệ bố cục. Ô lớp của các mảnh kề nhau khít nhau ở mọi khoảng cách tới Ember. Ô cố định giữ nguyên cảnh | Lớp sâu sinh ngẫu nhiên riêng theo dải (thêm bước sinh, cảnh dưới Ember Mooring đổi mỗi chuyến) | Rẻ |
+| W25 | Mật độ lớp theo dải | Lớp 2 25, 40, 30%. Lớp 3 20, 35, 30%. Ember Mooring lớp 2 40% | Giữ giả định của đề xuất lớp sâu, nằm trong khoảng của bảng lớp. Ember Mooring dày để chuyến đầu thấy bóng và vạch thả ngay | Mọi dải cùng mật độ (mất cảm giác đổi vùng) | Rẻ |
+| W26 | Lớp sâu trong xác Seed Station | Lớp 2 là sàn khoang phủ cả phòng trừ lỗ thủng, lớp 3, 4 chỉ thấy qua lỗ thủng | Trong xác luôn có mặt nhận bóng, dùng lại bộ nội thất Seed Station | Xác không có sàn, nhìn xuyên ra vực | Rẻ |
 | W17 | Kho mảnh MVP | 16 mảnh Vành đai ngoài, 2 ô cố định | Tỉ lệ kho trên ô ghép 1,6, vừa sức 1 artist khi dựng bằng kit | 22 mảnh ngay MVP | Rẻ |
 | W19 | Nơi đặt vật kể chuyện chương 4 và 5 | Hộp ghi hành trình ở Bridge Archive (khu cuối Cradle Interior). Bản đồ sao thật và lệnh phục kích mang dấu Daskel ở Data Core của Warden Rig, mở sau BS-5 | Vật kể chuyện là phần thưởng của trận cuối, người chơi tự tay lấy | Rơi từ boss (dễ lỡ khi xua hoặc rớt mạng) | Rẻ |
 | W18 | Boss chương 2 và 3 | BS-2 ở Lantern Outer Ring, BS-3 ở Flint. Waypost và Wick không boss | BS-2 là Gulper vây Lantern (mô tả của gd-combat), lần đầu tới Lantern thành trận cứu trạm. BS-3 là máy thu hoạch, đặt ở Flint thì trận boss và manh mối cú lật Driftlife nói cùng một điều. Waypost trung lập giữ vai bến buôn | BS-2 ở Wick, BS-3 ở Waypost | Rẻ |
@@ -753,6 +818,8 @@ Không có luật cần đúng N người: không cửa nào cần hai người 
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng. Sửa L10: lệch ±10 điểm cắt trong khoảng bảng lớp, ghi khoảng cho từng mảnh. Thêm 2.11.7 thiên thạch lớp 1 (vật cản 1 tới 4 u, mỏ khoáng SLV-102), 2.11.8 sinh vật cảnh. 3.10 thêm tỉ lệ xác tàu, thiên thạch, khoảng trống, mật độ sinh vật cảnh theo lớp, kit thiên thạch. Không đổi số luật chơi | Brief `briefs/dot11b-sua-qa-va-moi-truong.md`, phiếu `production/reports/2026-12-20-qa-dot11.md`, đề xuất lớp sâu mục 2c, 2d | gd-world |
+| 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt). Trục màn hình mới (+X lên phải, +Z lên trái, Ember góc dưới trái), tên cổng theo la bàn. Vùng nhìn Zmin tính lại: hình chữ nhật 17,8 x 14,1 u xoay 45 độ, bán kính nội tiếp 7,07 u (không đổi). Chỉ báo mép tính lại theo hướng xấu nhất (7,07 u, 0,42 giây). Ghi chú góc phòng C6. Thêm 2.11 lớp sâu, 3.10 mật độ lớp theo dải và kit, W24 tới W26. Không đổi số luật chơi | Brief `briefs/dot11-camera-isometric-lop-sau.md`, `demo-gameplay/de-xuat-he-thong-lop-sau.md` | gd-world |
 | 2026-11-23 | GD-070: viết lại không gian theo top-down 45 độ. Map tổng và greybox theo mặt bằng (x đông tây, y nam bắc, Unity XZ), Station Cinder hai dãy thay hai tầng, giếng thành lối nối, C6 và 3 Neo theo GD-073, BS-4 hai dãy sàn, camera theo `ky-thuat.md` 2.6, thêm bán kính tầm nhìn tối thiểu (3.1), bỏ chữ rơi không phải luật. Không đổi luật, số | Lead chốt Art 2026-11-23, brief đợt 10, tin gd-tech và gd-combat | gd-world |
 | 2026-11-20 | Ghi Danh mục sơ bộ | Luật đợt số 11 | gd-world |
 | 2026-11-20 | GD-033 phản diện mới: N4 thêm nơi cứu Sevra và The Hearth, luật hộ tống 2.7.9, Warden Rig là nơi Daskel chỉ huy ở bãi vỡ, STY-502 đổi nội dung. Sửa theo QA GD-033 vòng 1: đích C3.8 là Ember, Skiff chở kén tới N4, kén không theo beacon khi hộ tống, lưu vị trí kén, khoảng cách đường hộ tống | Brief đợt 6, tên của gd-story, phiếu `qa/GD-033-map.md` | gd-world |

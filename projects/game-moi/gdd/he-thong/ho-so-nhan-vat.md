@@ -1,6 +1,6 @@
 # GDD hệ thống: Hồ sơ nhân vật (người chơi, người vớt, thương nhân, The Wardens)
 
-Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20) | Nguồn: khung mục 3, 7, 10, K12, C2, C10, `cot-truyen.md` (Danh mục sơ bộ của gd-story), `story/game-story-v3.md`, brief GD-023 việc 8
+Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20), đợt 11 camera isometric (2026-12-20) | Nguồn: khung mục 3, 7, 10, K12, C2, C10, `cot-truyen.md` (Danh mục sơ bộ của gd-story), `story/game-story-v3.md`, brief GD-023 việc 8
 
 ## Tóm tắt
 
@@ -36,6 +36,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,9 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thùng, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
 5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 5 trục (bình Oxy, vỏ, bộ đẩy, túi, đai dụng cụ) theo `nguoi-choi.md`, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật.
 6. Màu và hình slot `MVP`: slot gán cố định theo slot, không theo người, hiện trên HUD đồng đội và ping kèm hình để không chỉ dựa vào màu: Slot 1 ○ cam `#F26B1D`, Slot 2 △ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`. Bảng này là nguồn duy nhất, `ux-ui.md` đọc từ đây.
+    Màu slot cũng dùng cho viền nét đứt khi người chơi bị lớp 0 che và cho vòng tầm bay (ellipse trên mặt phẳng lớp 1) ngoài không gian (`nguoi-choi.md` mục 7). Hex không đổi, vẫn đọc từ bảng này.
 7. Nguồn tính cách `MVP`: tính cách, nghề, quốc gia, mâu thuẫn, quest theo `cot-truyen.md`.
 8. Solace `MVP`: là thông tin mồi, kết game mở (B4, B9, K10). Hồ sơ không viết Solace là đích thật hay giả. Riêng Odile (NP-1) giữ niềm tin "tới Solace" tới hết chương 3 và mất niềm tin ở chương 4 (log 73, `cot-truyen.md`). Hồ sơ của mọi nhân vật khác không gắn đích Solace.
 9. Co-op `MVP`: không nhân vật nào cần đúng N người chơi để hiện diện (P3). Chơi 1 người thì ba buồng còn lại tắt, tên trên buồng lấy từ các preset chưa dùng.
@@ -214,7 +215,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 
 Yêu cầu chung: 2D vector, rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
-Tải art theo hướng (top-down 45 độ, GD-072): mỗi clip vẽ 3 hướng (lên, xuống, ngang), ngang lật gương. Ngoài không gian 17 clip thành 51 bộ hình, trong trạm 8 clip thành 24 bộ hình, tổng 75 bộ thay cho 25 bộ khi nhìn ngang.
+Tải art theo hướng (camera isometric, đợt 11): số hướng vẽ chưa chốt, đề xuất cách A của `art/art-style-chung.md` mục 9, tức 2 hướng vẽ (chéo xuống, chéo lên) lật gương ra 4 hướng chéo, bảng quy đổi 8 hướng ở `nguoi-choi.md` 7c. Theo cách A: ngoài không gian 17 clip thành 34 bộ hình, trong trạm 8 clip thành 16 bộ hình, tổng 50 bộ mỗi skin (48 nếu gộp clip 2 và 3 của trạm). Cách B là 100 bộ, cách C là 125 bộ, bản 3 hướng cũ là 75 bộ. Số bộ hình ở các bảng dưới tính theo cách chốt cuối. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
 
 Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin):
 
@@ -238,13 +239,13 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 16 | Ping chỉ tay | 0,3 | Không | MVP |
 | 17 | Dùng dụng cụ bắt | 0,5 | Không | MVP |
 
-Clip trong trạm (top-down 45 độ, 3 hướng vẽ lên, xuống, ngang, ngang lật gương, đi 8 hướng dùng hướng gần nhất):
+Clip trong trạm (isometric, đi 8 hướng dùng hướng vẽ theo bảng 7c của `nguoi-choi.md`, đề xuất 2 hướng vẽ chéo xuống và chéo lên, lật gương):
 
 | # | Clip | Thời lượng | Loop | Nhãn |
 |---|---|---|---|---|
 | 1 | Idle | 2,0 | Có | MVP |
-| 2 | Đi ngang (lật gương cho trái, phải) | 0,8 | Có | MVP |
-| 3 | Đi lên và đi xuống (hai hướng vẽ) | 0,8 | Có | MVP |
+| 2 | Đi (cách A: một clip, hai hướng vẽ chéo xuống và chéo lên, lật gương cho trái, phải) | 0,8 | Có | MVP |
+| 3 | Đi hướng vẽ riêng cho lên hoặc xuống màn hình (chỉ khi artist chọn cách B hoặc C, cách A gộp vào clip 2 và bỏ dòng này) | 0,8 | Có | MVP |
 | 4 | Mang thùng (đi) | 0,8 | Có | MVP |
 | 5 | Nhặt và giao thùng | 0,4 | Không | MVP |
 | 6 | Tương tác | 0,5 | Không | MVP |
@@ -395,3 +396,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-11-26 | Tỉ lệ chung chắc, khoảng 4,5 đầu, theo ảnh mẫu Lead. Niamh bỏ "rất cao gầy, chân tay dài", bảng Tỉ lệ preset của Niamh về gần chuẩn (đầu 1,0, chân 1,05). Lead: "kiểu như này đẹp mà, người kiểu kia dài ngoằng ấy" | Lead xem concept bản 2 | GDM |
 | 2026-11-26 | Khung 4 vai tâm lý: cột Vai trong nhóm, silhouette theo hình khối (tròn, vuông, tròn phóng đại, tam giác), bảng Tỉ lệ preset, luật 4 cho chỉnh tỉ lệ xương riêng từng preset 0,8 đến 1,25 lần, nét mặt và clip idle mới. Không đổi chỉ số, va chạm, slot, màu | Lead duyệt `de-xuat-4-pc-vai-tam-ly.md` | GDM |
 | 2026-11-26 | Bỏ CHR-PROP-PC (4 vật để lại, 2 MVP), thay bằng CHR-PROP-HOM (1 hòm dùng chung có biển tên). Lead: "khi chết thì cho đóng hòm hết" | GD-078 | GDM |
+| 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): bỏ "top-down 3 hướng" ở mục 7, thay bằng đề xuất cách A (2 hướng vẽ, 50 bộ mỗi skin, chưa chốt), clip 2 và 3 của trạm ghi theo cách chốt, thêm câu ngoài không gian lơ lửng, ghi màu slot dùng cho viền khi bị lớp 0 che và vòng tầm bay. Không đổi số, màu, chỉ số | Lead chốt 2026-12-20, brief đợt 11 | gd-character |

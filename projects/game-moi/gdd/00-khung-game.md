@@ -14,7 +14,7 @@ Mọi tên riêng tiếng Anh là [TẠM]. Số trong file này là mục tiêu 
 - Fantasy (G): tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
 - Người chơi mục tiêu (G): người chơi PC thích Dave the Diver, Subnautica, Core Keeper, Stardew Valley co-op. Chơi phiên 30 đến 60 phút. Chơi một mình là chính, rủ bạn vào giữa chừng được.
 - Thể loại (L): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC.
-- Góc nhìn (L, 2026-11-23): không gian game 3D, đồ họa 2.5D, camera top-down nghiêng 45 độ. Unity dựng cảnh 3D, mọi asset là 2D. Ngoài không gian vẫn bay tự do 8 hướng trên mặt phẳng nhìn từ trên xuống. Luật góc nhìn ngang và mặt cắt trạm (log 9) hết hiệu lực, các mục còn ghi theo góc nhìn ngang đang chờ sửa (DECISIONS 2026-11-23).
+- Góc nhìn (L, 2026-11-23, đổi camera 2026-12-20): không gian game 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic, cố định). Unity dựng cảnh 3D, mọi asset là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng chơi (lớp 1), bên dưới có các lớp xác tàu mẹ và vực, phía trên có lớp tiền cảnh che thật. Chỉ lớp 1 có luật chơi. Hệ thống lớp sâu: `demo-gameplay/de-xuat-he-thong-lop-sau.md`, `ky-thuat.md`. Luật góc nhìn ngang và mặt cắt trạm (log 9) hết hiệu lực, các mục còn ghi theo góc nhìn ngang đang chờ sửa (DECISIONS 2026-11-23).
 
 ## 2. Core Pillars (L)
 
@@ -282,7 +282,7 @@ Priority ở tab Assets (GDM đặt 2026-11-25): Highest là vòng lõi chơi th
 
 ## 13. Art Direction (L phong cách, G phần còn lại)
 
-- Phong cách (L, 2026-11-23): không gian game 3D, đồ họa 2.5D, góc nhìn top-down 45 độ. Unity dựng cảnh 3D, mọi asset do artist 2D làm (sprite nhân vật, Driftlife, vật phẩm, nền, tile, hiệu ứng), không có model 3D
+- Phong cách (L, 2026-11-23, đổi camera 2026-12-20): không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian có hệ thống lớp sâu. Unity dựng cảnh 3D, mọi asset do artist 2D làm (sprite nhân vật, Driftlife, vật phẩm, nền, tile, hiệu ứng), không có model 3D
 - Ảnh mẫu cảnh bay Lead duyệt (2026-11-23, nhánh codex-cty): [Thu hồi cạnh xác tàu](../art/gameplay-dai-gan-thu-hoi.png) và [Bay giữa bãi vỡ](../art/gameplay-dai-gan-bai-vo.png). Dùng làm mẫu bố cục, chiều sâu và độ đọc vật cản, Driftlife, tương tác ngoài không gian
 - Không khí: khoa học viễn tưởng sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần lên theo từng khoang sửa xong (thấy được tiến trình bằng mắt)
 - Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Giáp chế độ The Wardens trắng xương EDEBE0 và lục acid 7CFC3A, không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ○, lam ngọc △, vàng chanh □, hồng tím ◇
@@ -331,3 +331,4 @@ Ngày và đêm: nhịp sinh hoạt của trạm, không có đồng hồ thật
 | 2026-11-20 | Sửa lần 6 theo Lead sửa phản diện | `log-gdm-tu-quyet.md` dòng 84 đến 92 |
 | 2026-11-23 | Sửa câu văn theo đánh giá humanizer, dòng trạng thái chuyển lịch sử xuống bảng này. Không đổi luật, số, ID | `production/reports/2026-11-23-humanizer-gdd.md` |
 | 2026-11-23 | Bỏ mục "Nguyên tắc nền Solo or Together" khỏi Core Pillars theo Lead. Mô tả, cách đo và điều cấm chuyển vào đầu mục 6 Co-op. Bảng mã cũ: P3 đọc là luật co-op C1 đến C10 | DECISIONS 2026-11-23 "Bỏ hàng Nguyên tắc nền" |
+| 2026-12-20 | Đợt 11: góc nhìn và phong cách đổi sang camera isometric kiểu Hades 2, thêm hệ thống lớp sâu ngoài không gian (Lead chốt). Không đổi luật chơi, số | DECISIONS 2026-12-20, `briefs/dot11-camera-isometric-lop-sau.md` |

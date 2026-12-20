@@ -15,7 +15,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 14	Driftlife Sting Krill (8 hoạt ảnh, đi bầy)	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Điểm đỏ hoặc vàng báo săn mồi
 15	Driftlife Arc Eel (8 hoạt ảnh, miễn choáng, hiệu ứng điện)	MVP	Medium		Nguồn: combat-driftlife.md mục 7. Ở MVP chỉ hạ được, chưa bắt sống
 16	Boss Scrapmaw (hoạt ảnh các đòn và chuyển pha, lõi năng lượng)	MVP	Medium		Nguồn: combat-driftlife.md mục 7. Station Cinder, khoang máy
-17	VFX báo trước đòn: thân sáng vàng hoặc đỏ, viền vùng trúng, mũi tên mép màn hình chỉ hướng	MVP	Highest		Nguồn: combat-driftlife.md mục 7
+17	VFX báo trước đòn: thân sáng vàng hoặc đỏ, viền vùng trúng, mũi tên mép màn hình chỉ hướng, dấu nguồn đòn (vòng nét đứt màu mức đòn quanh kẻ địch bị lớp 0 che, vẽ đè lên lớp 0)	MVP	Highest		Nguồn: combat-driftlife.md mục 7 và 2.9 (đợt 11)
 18	VFX người chơi trúng đòn và miễn sát thương: nháy trắng 2 khung, vệt đỏ Oxy, nhấp nháy 0,8 giây	MVP	Highest		Nguồn: combat-driftlife.md mục 7
 19	VFX lao móc trúng: hitstop 3 khung, tia lửa, dây căng	MVP	Highest		Nguồn: combat-driftlife.md mục 7
 20	VFX choáng: vòng xanh dương, sao quay, đồng hồ vòng đếm ngược	MVP	Highest		Nguồn: combat-driftlife.md mục 7
@@ -97,3 +97,6 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 96	Cảnh Cryo Deck của Cradle và cảnh không có gì ở đó (khoang dẫn đường, chỗ Solace trống)	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
 97	Cảnh rời neo và cảnh ngoài bãi vỡ (bầu trời sao sạch), màn hình tên game	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
 98	Sevra Ilvane trạng thái bỏ mạng (lớp phủ thứ hai trên rig của Ilsume, huy hiệu nhà Ilvane, 5 biểu cảm)	Sau MVP	Low		Nguồn: ho-so-nhan-vat.md mục 7
+99	Kit mảnh xác lớp sâu ngoài không gian: lớp 2 8 mảnh (tấm vỏ, sàn tàu, dầm, đèn hỏng), lớp 3 2 mảnh mới (khoang vỡ, khung sườn) cộng lớp 2 phóng to tô tối, lớp 4 khối vành tàu mẹ, lớp 0 dùng lại dầm và cáp lớp 2 tô gần đen. Tint theo dải	MVP	High		Nguồn: map.md mục 3.10, ky-thuat.md mục 2.8 (đợt 11)
+100	Kit thiên thạch: 4 vật cản 1 tới 4 u, 1 vân quặng SLV-102, 1 thiên thạch xa. Lớp 0 và lớp 2 dùng lại hình lớp 1, thiên thạch khổng lồ lớp 4 Sau MVP	MVP	High		Nguồn: map.md luật 2.11.7 và mục 3.10 (đợt 11b)
+101	Sinh vật cảnh lớp 0, 2, 3: dùng lại sprite Driftlife của dải, tô bóng đen và làm nhòe theo trần nén thị giác, không vẽ mới. Sinh vật khổng lồ lớp 4 vẽ mới	MVP (lớp 4 Sau MVP)	Medium		Nguồn: map.md luật 2.11.8, combat-driftlife.md 2.9, ky-thuat.md mục 2.8 (đợt 11b)

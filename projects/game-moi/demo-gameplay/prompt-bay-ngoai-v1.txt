@@ -1,0 +1,26 @@
+A mock in-game screenshot of a 2.5D co-op space salvage action game, 1920x1080 landscape, used to show the team what gameplay will look like.
+
+Camera: top-down view tilted 45 degrees, looking down at a flat play plane floating in deep space, like a high top-down action RPG camera. Not side view, not isometric diorama.
+
+Scene: the outer belt of a wreck field around a destroyed mothership. Deep indigo-violet space background (#1E1C3D) with faint stars and soft nebula fog layers, farther things fainter. Large broken hull plates of red, cream and beige with rust and low saturation drift at different depths, some ice chunks in pale blue-white. One main light source from the upper left, with soft light shafts through gaps in the wreck.
+
+Characters (style exactly like the attached character reference: clean anime line art, thin even lines, flat colors with one shadow tone):
+- Center of screen: the player, a young man in an orange and dark grey space suit with a large oxygen backpack, flying with jetpack thrust (short orange-white flame puffs from the backpack), holding a magnetic harpoon tool that is pulling a glowing salvage crate toward him with a cyan tether beam. Character is small on screen, about 1/10 of screen height, with a bright rim light so he reads clearly.
+- Upper right of the player: a co-op partner, a woman in a magenta-pink and light grey suit, firing a net gun at a small creature.
+Creatures (style like the attached creature reference): two pale translucent blue moth-like Driftlife glowing teal (#80C5C8) drifting near a wreck, one is being caught in a glowing net. Further away, a dark purple manta-ray creature with lilac spots gliding, with a red attack warning arc on the ground in front of it.
+Pickups: a few small glowing scrap pieces and crystals with a soft outline glow scattered on the plane.
+Far left edge: a warm orange glowing light of the home station airlock, the only warm light area in the cold scene.
+
+HUD overlay (clean flat game UI, thin white lines, semi-transparent dark panels, small readable English labels):
+- Top left: a horizontal OXYGEN bar about 60% full in cyan with a red marker line labeled "RETURN", text "187  ~3:07"; under it a BAG bar 56/80.
+- Top center: zone name "OUTER BELT".
+- Top right: "Objective: Repair the docking bay".
+- Right side mid-height: "+3 Scrap  +1 Ice" pickup notifications.
+- Left edge: an arrow marker "Ember 240u" pointing toward the station.
+- Bottom center: 3 tool slots: "1 Harpoon" (selected, highlighted), "2 Pulse Drill", "3 Net Gun 6".
+- Small "E Pull" prompt next to the crate being pulled.
+- Small teammate name tag above the partner in pink.
+
+Color rules: 80-90% of the screen is dark muted indigo; bright saturated color only for meaningful things: the orange player suit, teal Driftlife glow, pickups, the warning arc, UI signals. Bloom only on glowing things. Readable silhouettes at small size, low detail density.
+
+No photo realism, no 3D render look, no watermark, no logo, no extra text beyond the HUD labels above.

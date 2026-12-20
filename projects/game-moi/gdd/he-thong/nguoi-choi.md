@@ -1,10 +1,10 @@
 # GDD hệ thống: Người chơi (nhân vật ngoài không gian và trong trạm)
 
-Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20) | Nguồn: khung K1 đến K4, K6, K9, K12, K22 đến K27, C1 đến C10, log GDM dòng 9 đến 11 và 22 đến 27, brief GD-023
+Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20), đợt 11 camera isometric (2026-12-20) | Nguồn: khung K1 đến K4, K6, K9, K12, K22 đến K27, C1 đến C10, log GDM dòng 9 đến 11 và 22 đến 27, brief GD-023
 
 ## Tóm tắt
 
-Nhân vật người chơi là một người sống sót mặc bộ đồ không gian: bay 8 hướng bằng bộ đẩy với quán tính nhẹ, mang một túi đồ có sức chứa, tiêu một chỉ số duy nhất là Oxy (vừa là thời gian vừa là máu), và đi bộ 8 hướng trên mặt bằng trạm khi ở nhà (camera top-down 45 độ ở mọi nơi). Người chơi điều khiển trực tiếp và tiêu Oxy theo từng giây (P1). Tầng: lõi. Ưu tiên: prototype di chuyển và Oxy trước, sau đó bản đầu. Phụ thuộc chính: gd-combat (sát thương, i-frame, bắt sống), gd-items (khối lượng, dụng cụ), gd-world (cấp môi trường theo dải, Recall Beacon), gd-economy (giá nâng cấp), gd-tech (prototype thử số).
+Nhân vật người chơi là một người sống sót mặc bộ đồ không gian: bay lơ lửng 8 hướng bằng bộ đẩy với quán tính nhẹ, mang một túi đồ có sức chứa, tiêu một chỉ số duy nhất là Oxy (vừa là thời gian vừa là máu), và đi bộ 8 hướng trên mặt bằng trạm khi ở nhà (camera isometric Rotation (45, 45, 0), orthographic, cố định, một camera cho trạm, cảng và ngoài không gian). Người chơi điều khiển trực tiếp và tiêu Oxy theo từng giây (P1). Tầng: lõi. Ưu tiên: prototype di chuyển và Oxy trước, sau đó bản đầu. Phụ thuộc chính: gd-combat (sát thương, i-frame, bắt sống), gd-items (khối lượng, dụng cụ), gd-world (cấp môi trường theo dải, Recall Beacon), gd-economy (giá nâng cấp), gd-tech (prototype thử số).
 
 ## Hiện hành
 
@@ -54,7 +54,7 @@ Tên thao tác: Bay, Lướt, Hãm, Ngắm, Dùng dụng cụ, Đổi dụng c�
 
 ### 2.1 Di chuyển ngoài không gian (MVP)
 
-1. Bay 8 hướng: bàn phím WASD cho 8 hướng rời rạc (chéo được chuẩn hóa), gamepad cho analog. Tốc độ cuối bằng đúng tốc độ tối đa theo hướng đẩy, không cộng dồn khi đi chéo.
+1. Bay 8 hướng: bàn phím WASD cho 8 hướng rời rạc (chéo được chuẩn hóa), gamepad cho analog. Tốc độ cuối bằng đúng tốc độ tối đa theo hướng đẩy, không cộng dồn khi đi chéo. 8 hướng tính trên mặt phẳng X Z theo trục màn hình của camera isometric (bảng ở mục 2.7b), tốc độ 6,0 u/s đúng ở mọi hướng.
 2. Điều khiển trực tiếp: bấm đẩy thì gia tốc ngay, không độ trễ nạp lực. Đẩy ngược hướng đang trôi nhận gia tốc gấp 1,5 lần (đảo chiều gọn).
 3. Quán tính nhẹ (log dòng 22): buông phím thì tốc độ giảm theo hãm tự nhiên 12 u/s2, từ tốc độ tối đa bậc 0 dừng sau 0,5 giây và đi thêm 1,5 u.
 4. Hãm (giữ Space, LT): hãm 36 u/s2, từ tốc độ tối đa dừng sau 0,17 giây và đi thêm 0,5 u. Hãm không tốn Oxy. Hãm là cách dừng chính xác để nhặt và khai thác.
@@ -72,6 +72,9 @@ Tên thao tác: Bay, Lướt, Hãm, Ngắm, Dùng dụng cụ, Đổi dụng c�
 | Nặng | BNG-101 Buồng ngủ đông | 0,50 | Không | 1,25 |
 
 Thêm người cùng kéo một vật nặng hoặc vừa: mỗi người thêm cộng 0,15 vào hệ số, trần 0,95. Một mình vẫn kéo được ở 0,50 (không luật nào cần đúng N người). Lớp vật theo ID của gd-items: lớp Nhẹ là Lồng mẫu (LIV cỡ S, tối đa 3 con, mỗi người 1 lồng), lớp Nặng là BNG-101, lớp Vừa chưa gán vật nào (giữ chỗ cho vật kéo lớn về sau). Driftlife cỡ M không kéo bằng dây mà gửi về kho bằng Phao kéo (gd-items). Hành vi Driftlife trong lồng do gd-combat.
+
+11. Tư thế ngoài không gian (đợt 11): nhân vật bay lơ lửng, không có tư thế đứng, không chân chạm sàn, không vòng dưới chân đứng (không tính vòng tầm bay ở mục 7). Idle là trôi nhẹ, nhấp nhô hình ảnh ±0,2 u (chỉ hình, không đổi vòng va chạm 0,4 u và không đổi vị trí trên lớp 1). Khi bay thân nghiêng 10 độ theo hướng đẩy (clip Bay). Tư thế đứng và đi bộ chỉ có trong trạm (mục 2.8).
+12. Nhân vật ở lớp 1 (lớp chơi, độ cao 0) của hệ thống lớp sâu và không lặn xuống lớp 2 tới 4. Mọi luật di chuyển, va chạm, nhặt trên mặt phẳng X Z, độ cao chỉ là hình ảnh (`de-xuat-he-thong-lop-sau.md` mục 2).
 
 ### 2.2 Oxy (K1, K2) (MVP)
 
@@ -207,9 +210,48 @@ Quan hệ trục: T-OXY quyết định độ dài chuyến, T-VO quyết địn
 
 Quy tắc: không phím nào đổi nghĩa theo chế độ ngoài hai ngữ cảnh (ngoài không gian, trong trạm). Trong túi mở, Ghim món dùng R3 nên không đụng Y (Kích Recall) và X (Chia Oxy). Trong trạm: Tab là Xem kho nhanh, J (Y) là Sổ tay, E hoặc Space là Tương tác, nhặt và giao thùng (giữ 1 giây để bơm khí), chuột trái vào ô quầy hay cửa neo để tự chạy tới. Bảng đầy đủ của trạm và menu nằm ở `ux-ui.md` mục 2.9, bảng này là phần ngoài không gian và luật. Mọi phím gán lại được, trừ Esc và Start. Giữ E cũng dùng để vá điểm rò trong sự cố cảng (gd-quan). Một mình tạm dừng được từ menu, co-op không tạm dừng (C7). Chi tiết HUD, wireframe, FTUE ở `ux-ui.md`.
 
+### 2.7b Điều khiển theo camera isometric (MVP, đợt 11)
+
+Camera Rotation (45, 45, 0), orthographic, cố định, người chơi không xoay được, nên bảng phím cố định ở trạm, cảng và ngoài không gian. Phím đọc theo màn hình, rồi xoay 45 độ sang mặt phẳng X Z. Trục màn hình (`spec-canh-bay-ngoai.md` mục 1): +X chạy lên phải, +Z chạy lên trái, lên màn hình là +X +Z. Ember nằm ở -X, tức góc dưới trái màn.
+
+| Phím (cần trái) | Hướng trên màn hình | Vector đơn vị trên mặt phẳng (X, Z) | Ghi chú |
+|---|---|---|---|
+| W | Lên | (0,707, 0,707) | Đường chéo của mặt phẳng |
+| S | Xuống | (-0,707, -0,707) | Đường chéo |
+| D | Phải | (0,707, -0,707) | Đường chéo |
+| A | Trái | (-0,707, 0,707) | Đường chéo |
+| W + D | Chéo lên phải | (1, 0) | Đi đúng trục +X |
+| W + A | Chéo lên trái | (0, 1) | Đi đúng trục +Z |
+| S + D | Chéo xuống phải | (0, -1) | Đi đúng trục -Z |
+| S + A | Chéo xuống trái | (-1, 0) | Đi đúng trục -X, về phía Ember |
+
+Luật:
+
+1. Phím nhấn được đọc theo màn hình rồi chuẩn hóa thành vector độ dài 1 trên mặt phẳng. Tốc độ, gia tốc, hãm, Lướt tính theo u trên mặt phẳng nên không đổi số nào (6,0 u/s, 18 u/s2, 3,3 u).
+2. Cần trái analog: xoay vector cần 45 độ (cần lên là +X +Z), giữ nguyên độ lớn. Cần phải và chuột ngắm cũng tính hướng trên mặt phẳng, nón aim assist 15 độ là góc trên mặt phẳng.
+3. Ngắm bằng chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn hình): dX = (dx / 76,4 - dy / 54) / 2 và dZ = (-dy / 54 - dx / 76,4) / 2. Con trỏ lệch phải ngang màn hình ra hướng (+X, -Z), không phải một góc trên màn.
+4. Lướt không đẩy phím thì theo hướng nhân vật quay (mục 2.1 điểm 5), hướng này cũng là hướng trên mặt phẳng.
+5. Trong trạm dùng cùng phép xoay: W A S D đi 8 hướng theo bảng trên, 5,5 u/s đúng mọi hướng.
+
+Tốc độ nhìn thấy trên màn (1080p, 108 px mỗi u chiều cao, 76,4 px ngang và 54 px dọc mỗi u theo trục X hoặc Z, nguồn `spec-canh-bay-ngoai.md` mục 1), ở vmax bậc 0 là 6,0 u/s:
+
+| Đi theo | Px trên màn mỗi u | Phép tính | Px mỗi giây ở 6 u/s | So với ngang màn hình | Lướt 3,3 u (px) |
+|---|---|---|---|---|---|
+| Ngang màn hình (A, D) | 108,0 | 2 x 0,707 x 76,4 | 648 | 1,00 | 356 |
+| Trục X hoặc Z (W+D, W+A, S+D, S+A) | 93,6 | căn(76,4^2 + 54^2), ngang 76,4 (0,707 của 108), dọc 54 (0,50 của 108) | 561 | 0,87 | 309 |
+| Dọc màn hình (W, S) | 76,4 | 2 x 0,707 x 54 | 458 | 0,71 | 252 |
+
+Hệ quả cảm giác:
+
+- Câu cũ "chạy dọc màn hình chậm hơn 0,71 lần" vẫn đúng về con số (dọc 76,4 chia ngang 108 là 0,707, bằng sin 45 độ) nhưng nghĩa đổi: "dọc màn hình" nay là đường chéo của mặt phẳng X Z (W, S), không còn là một trục. Đi đúng trục X hoặc Z thì mỗi u cho 0,707 của chiều ngang và 0,50 của chiều dọc, nên hướng đi nằm 35,3 độ so với ngang màn hình chứ không phải 45 độ.
+- Tốc độ nhìn: tốc độ thật là 6,0 u/s ở mọi hướng, nhưng mắt thấy A, D nhanh hơn W, S 1,41 lần. Băng hết chiều ngang 1920 px mất 2,96 giây, hết chiều dọc 1080 px mất 2,36 giây. Bản camera cũ cũng thế (ngang 108, dọc 76 px mỗi u) nên không cần chỉnh số, chỉ phải đo prototype bằng u, không bằng px.
+- Tám hướng phím không cách đều trên màn: ngang 0 độ, trục X 35,3 độ, dọc 90 độ, trục Z 144,7 độ, rồi đối xứng. Bốn hướng chéo của phím nằm gần ngang hơn gần dọc. Người chơi sẽ đọc "chéo" là đi theo trục lưới và hành lang của trạm.
+- Quãng trôi sau khi buông phím (1,5 u) ra 162 px khi đi ngang và 115 px khi đi dọc, quãng Hãm (0,5 u) ra 54 px và 38 px. Dọc màn hình dừng "ngắn" hơn trên mắt, vẫn đúng trên mặt phẳng.
+- Phương án đã bỏ: W đi +X (lên phải màn hình). Phím lên đưa nhân vật chéo, người chơi mới thấy ngược, trái bảng phím mọi game 8 hướng.
+
 ### 2.8 Trong trạm (MVP)
 
-1. Trạm là một mặt bằng nhìn từ trên xuống (camera top-down 45 độ, khoang là phòng nối bằng hành lang). Nhân vật đi bộ 8 hướng trên mặt phẳng bằng W A S D hoặc cần trái, quay mặt theo hướng đi (không ngắm trong trạm). Không có nhảy, không có leo.
+1. Trạm là một mặt bằng dựng trên lưới thoi, nhìn bằng camera isometric như ngoài không gian (khoang là phòng nối bằng hành lang). Nhân vật đi bộ 8 hướng trên mặt phẳng bằng W A S D hoặc cần trái theo trục màn hình ở mục 2.7b, quay mặt theo hướng đi (không ngắm trong trạm). Không có nhảy, không có leo.
 2. Tốc độ đi 5,5 u/s theo mọi hướng (đi chéo không nhanh hơn). Không chạy riêng, vì giờ giao thương (K13) có áp lực thời gian nên tốc độ cố định cho dễ đọc.
 3. Trong trạm nhân vật không có Oxy, không Ngạt. Không dùng dụng cụ trong trạm trừ sự cố do gd-quan quy định.
 4. Mang thùng trong giờ giao thương: bấm E hoặc Space để nhặt ở ô quầy và giao ở cửa neo. Mỗi người mang 1 thùng (hoặc 1 lồng) một lần, tốc độ chạy không đổi khi mang, không cùng mang một thùng, không đặt thùng xuống. Giữ E 1 giây ở cửa neo để bơm khí. Bấm chuột trái vào ô quầy hay cửa neo để tự chạy tới, giữ phím di chuyển giữa đường thì hủy. Luật đầy đủ ở `tram-va-cang.md` luật 26 tới 28.
@@ -336,7 +378,7 @@ Núm gap: ba tham số nối ý đồ với số đo: dung lượng Oxy bậc 0 
 ## 5. Ràng buộc vật lý của luật
 
 - Tốc độ tối đa ở bậc 3 là 7,5 u/s, không vượt 8 u/s vì tốc độ quá lớn làm khe và mảnh dựng tay khó đọc. Tăng mỗi bậc tối đa 8%.
-- Camera thấy khoảng 17,8 u theo chiều ngang và 10 u theo chiều dọc màn hình, tức 14,1 u trên mặt đất vì camera nghiêng 45 độ (chốt ở `ky-thuat.md` mục 2.6), nên ở 7,5 u/s nhân vật mất 1,2 giây để băng qua nửa màn.
+- Camera orthographic size 5 ở Zmin thấy trên mặt phẳng 17,8 u theo hướng ngang màn hình (1920 / 108) và 14,1 u theo hướng dọc màn hình (1080 / 76,4), còn theo trục X hoặc Z là 20 u (bị chặn bởi chiều dọc, 540 / 54 = 10 u mỗi bên). Vùng nhìn là hình chữ nhật xoay 45 độ (hình thoi chỉ đúng cho ô 1 u), số chốt ở `ky-thuat.md` mục 2.6 (gd-tech tính lại đợt 11). Ở 7,5 u/s nhân vật mất 1,19 giây băng nửa màn ngang (8,9 u) và 0,94 giây băng nửa màn dọc (7,07 u).
 - Co-op 4 người tách nhau: mỗi người một camera nên cần đồng bộ vị trí 4 nhân vật tại 20 Hz (xem mục 6).
 - Chia Oxy cần từ 2 người trở lên, một mình vẫn thoát được qua Recall, cửa khí, hoặc Ngạt rồi bị kéo về.
 - Ngạt luôn kết thúc, trần thời gian = 12 giây cộng tối đa thời gian đang được chia (người cho đủ 20 Oxy để cho, nên hữu hạn).
@@ -385,12 +427,37 @@ Núm gap: ba tham số nối ý đồ với số đo: dung lượng Oxy bậc 0 
 | Túi nặng | Bộ đẩy phụt lớn hơn, nhân vật cúi | Xì nặng hơn | Gợi ý lần đầu ở 60% | Trung bình |
 | Ghim món | Biểu tượng ghim trên túi | Click | "Món ghim giữ lại khi ngạt" ở lần ngạt đầu | Cao |
 | Dùng vật tiêu hao | Nhân vật nâng bình lên cổ, thanh Oxy dâng, hiện "Còn hồi n" | Xì nạp ấm 1,5 giây | "Hồi Oxy có trần" lần đầu Oxy dưới 50% | Cao |
+| Lơ lửng (Idle trôi) | Không tư thế đứng, không chân chạm sàn. Thân hơi nghiêng, chân duỗi về sau, nhấp nhô ±0,2 u quanh độ cao lớp 1, chu kỳ 2,0 giây. Không vòng dưới chân. Bóng chỉ theo luật khoảng cách của `ky-thuat.md` (mặt nhận trong 5 u) | Xì khí rất nhẹ | Không | Cao |
+| Bị lớp 0 che | Viền nét đứt màu slot theo silhouette sprite, không tô, vẽ sau lớp 0, chỉ lộ phần bị che. Đồng đội cũng thấy viền của nhau. Vùng báo đòn và chỉ báo mép vẽ đè lên lớp 0 (khớp `de-xuat-he-thong-lop-sau.md` mục 2b) | Không | Không | Cao |
+| Vòng tầm bay và vạch thả | Vòng màu slot là ellipse nằm trên mặt phẳng lớp 1 quanh người chơi (tầm bay, không phải vòng dưới chân đứng), cỡ r = 0,4 u (bằng bán kính va chạm) ra 86 x 61 px (đã chốt (G), `log-gdm-tu-quyet.md` dòng 122, đo lại ở prototype). Vạch thả là vạch đứt từ vòng xuống bóng trên mặt nhận khi d từ 5 u trở xuống (dài d x 76,4 px, tối đa 382 px). Không có mặt nhận thì chỉ còn vòng và một dấu mờ nhỏ hướng xuống. Vòng và vạch thả vẽ cùng lượt với viền khi bị lớp 0 che [GIẢ ĐỊNH] | Không | Hiện lần đầu: "Vạch đứt chỉ độ cao bên dưới" [GIẢ ĐỊNH] | Trung bình |
 
 Phản hồi thị giác và âm thanh phải bật tắt được từng lớp khi thử (juice không che thông tin). Chi tiết art nhân vật trong `ho-so-nhan-vat.md`.
 
-### 7c. Hướng sprite nhân vật (top-down 45 độ)
+### 7c. Hướng sprite nhân vật (isometric)
 
-Nhân vật là sprite 2D đứng quay mặt về camera. Artist vẽ 3 hướng (lên, xuống, ngang), hướng ngang lật gương cho trái và phải. Đi hoặc bay 8 hướng dùng hướng vẽ gần nhất: 4 hướng chéo dùng hướng ngang cho chéo ngang và hướng lên hoặc xuống theo thành phần dọc lớn hơn [GIẢ ĐỊNH]. Ngoài không gian, tư thế bay theo hướng 3 hướng vẽ này cộng độ nghiêng thân theo vận tốc. Cần thêm hướng chéo riêng thì gd-character ghi lý do trước khi nhờ artist.
+Nhân vật là sprite 2D quay mặt về camera, camera cố định nên hướng vẽ cố định theo màn hình, không xoay theo mặt phẳng. Hướng ngắm và hướng đi tính trên mặt phẳng X Z (mục 2.7b), sau đó quy về hướng vẽ.
+
+Đề xuất, chưa chốt (artist chọn theo `art/art-style-chung.md` mục 9): cách A, 2 hướng vẽ là chéo xuống và chéo lên, lật gương ra 4 hướng chéo, tức 4 trục lưới +X, +Z, -X, -Z. Quy ước hướng vẽ gốc quay về bên phải màn hình.
+
+| Hướng trên mặt phẳng | Trên màn hình | Hướng vẽ | Lật gương |
+|---|---|---|---|
+| +X | Chéo lên phải | Chéo lên | Không |
+| +Z | Chéo lên trái | Chéo lên | Có |
+| -Z | Chéo xuống phải | Chéo xuống | Không |
+| -X | Chéo xuống trái | Chéo xuống | Có |
+| W, S (lên, xuống màn hình) | Cách đều hai trục | Chéo lên cho W, chéo xuống cho S | Giữ nhánh trái hoặc phải của lần trước, mặc định phải |
+| D, A (phải, trái màn hình) | Cách đều hai trục | Nhánh phải cho D, nhánh trái cho A | Giữ nhánh lên hoặc xuống của lần trước, mặc định xuống (thấy mặt nhân vật) |
+
+Lý do chọn A:
+
+- Rẻ nhất cho 1 artist: khoảng 50 bộ hình mỗi skin, so với 75 của bản 3 hướng cũ, 100 của cách B và 125 của cách C (art-style-chung mục 9).
+- Trạm và hành lang dựng trên lưới thoi, đi dọc trục lưới là hướng chéo trên màn, nên phần lớn thời gian trong trạm dùng đúng 4 hướng vẽ.
+- Ngoài không gian thân nghiêng theo vận tốc (clip Bay, 4 nghiêng blend) và đổi hướng nhanh, mắt khó thấy lệch 45 độ ở W, S, A, D.
+- Hướng ngắm thật của dụng cụ đọc từ vạch ngắm của gd-combat và gd-ux, không đọc từ hướng sprite [GIẢ ĐỊNH, cần gd-combat xác nhận có vạch ngắm].
+
+Rủi ro: bốn phím thẳng dùng hướng chéo gần nhất, lệch 45 độ trên mặt phẳng, và nhánh giữ lần trước có thể gây lật gương nhìn như nháy khi đổi phím. Chặn bằng quy tắc giữ nhánh ở bảng trên (không lật khi hướng không đổi nhánh). Phương án lùi nếu playtest thấy sai: thêm hướng vẽ ngang cho riêng clip Bay (cách C một phần, thêm 3 hướng vẽ mỗi skin), không đổi luật.
+
+Ngoài không gian tư thế bay dùng hướng vẽ này cộng độ nghiêng thân theo vận tốc (mục 2.1 điểm 11). Trong trạm đứng và đi bộ. Cần thêm hướng vẽ riêng thì gd-character ghi lý do trước khi nhờ artist.
 
 ## 7b. Cảm giác (game feel)
 
@@ -439,10 +506,11 @@ Tiêu chí nghiệm thu (gd-qa pass hoặc fail):
 | 2 | Lướt có nên tốn Oxy theo giây giữ phím thay vì một lần không | Giữ một lần 4 Oxy cho đo lường dễ, thử trong prototype | gd-tech |
 | 3 | Người ngạt không bị nhắm tới và không nhận đòn | Đã chốt: `combat-driftlife.md` luật 10 và E9 đã có luật này | Đóng |
 | 4 | Thang tải của vật phẩm và lớp vật kéo | gd-items đặt, giữ trần mẻ lớn nhất không quá 2 lần túi bậc 0 | gd-items |
-| 5 | Camera 17,8 nhân 10 u có hợp bản đồ greybox không | Giữ ước, chốt cùng gd-world và gd-ux | gd-world, gd-ux |
+| 5 | Vùng nhìn mặt phẳng ở Zmin (hình chữ nhật xoay 45 độ: 17,8 u ngang màn, 14,1 u dọc màn, 20 u theo trục X Z) có hợp bản đồ greybox không | Giữ ước, gd-tech chốt ở `ky-thuat.md` 2.6 cùng gd-world và gd-ux | gd-tech, gd-world, gd-ux |
 | 6 | Chuyển host khi host rớt | Không làm: host thoát thì về điểm lưu (C10) | Đóng |
 | 7 | Người rời phiên có nên có mặt trong giờ giao thương như NPC hỗ trợ không | Không, nhân vật chỉ đứng trang trí (Sau MVP bàn lại) | gd-quan, GDM |
 | 8 | Cấp Vỏ có cần giảm đòn không hay chỉ cần là cổng môi trường | Giữ giảm nhẹ 5 phần trăm mỗi cấp để cấp có cảm giác | gd-combat |
+| 9 | Số hướng vẽ nhân vật: cách A (2 hướng vẽ, khoảng 50 bộ hình mỗi skin) hay B, C | Đề xuất A (mục 7c), artist chốt, nếu khác thì sửa bảng clip ở `ho-so-nhan-vat.md` mục 7 | Artist, Lead |
 
 ## Co-op 1 đến 4 người
 
@@ -494,6 +562,9 @@ Giờ giao thương đặc biệt: hai người cùng bị kéo về cạnh nhau
 | Nâng cấp bộ đồ | 5 trục, tốc độ tăng tối đa 8% mỗi bậc | Giữ cảm giác tay không đổi mỗi bậc | Tăng tốc lớn | Vừa |
 | Đai dụng cụ | 3, 4, 5 ô, đổi ở trạm | Hợp bắt sống ở chương 2, không đổi giữa chuyến để giữ chuẩn bị là một pha | Đổi ngoài không gian | Rẻ |
 | Trong trạm | Không nhảy, không chạy, 5,5 u/s, 1 thùng mỗi người, tốc độ không đổi khi mang | Giờ giao thương cần đọc dễ, nhân vật tập trung nhiệm vụ | Có nhảy, nhiều thùng | Vừa |
+| Trục điều khiển isometric | W lên màn hình là +X +Z, hai phím cạnh nhau đi đúng trục, xoay 45 độ rồi chuẩn hóa | Phím lên là lên màn hình, đúng thói quen, không đổi tốc độ u/s | W đi +X (lên phải) | Rẻ |
+| Tư thế ngoài không gian | Lơ lửng, không tư thế đứng, nhấp nhô hình ±0,2 u, không vòng dưới chân đứng (không tính vòng tầm bay) | Lead chốt 2026-12-20 nhân vật bay, vòng màu slot nằm ở tầm bay | Nhân vật đứng như bản camera cũ | Rẻ |
+| Số hướng vẽ nhân vật | Đề xuất cách A (2 hướng vẽ, lật gương ra 4) | Rẻ nhất cho 1 artist, trạm đi theo trục lưới. Chưa chốt, artist chọn | B, C (100 và 125 bộ) | Vừa |
 | Vào sau | Thế giới giữ tối đa 4 nhân vật, người mới chiếm slot trống | Đơn giản hóa dữ liệu, 4 buồng ngủ đông | Không giới hạn nhân vật | Vừa |
 | Rớt mạng | Giữ chỗ 15 giây, rồi tính như Bị kéo về (giữ 1 món), theo C10 | Không treo nhóm, không biến thoát thành Recall tức thì | Recall tức thì giữ cả túi (trái K4 và C10) | Rẻ |
 | Ping | 4 loại, 3 ping mỗi người, 8 giây | Giao tiếp tối thiểu khi không có voice chat | Chat chữ đầy đủ | Rẻ |
@@ -515,7 +586,7 @@ Giờ giao thương đặc biệt: hai người cùng bị kéo về cạnh nhau
 | 2 | `ky-thuat.md` dòng 68 | `CharacterProfile` thiếu tiền tố NP | Thêm NP hoặc ghi NP Sau MVP (đã ghi ở `ho-so-nhan-vat.md` mục 6) |
 | 3 | `ux-ui.md` dòng 29 và bảng 2.9 | Bộ màu slot khác `ho-so-nhan-vat.md` luật 6. Ghim món gamepad đang Y (trùng Kích Recall), hàng hành động phụ menu ghi X | Ghim món gamepad đổi sang R3, bộ màu theo hồ sơ nhân vật |
 | 4 | `combat-driftlife.md` dòng 714 | Điểm tự quyết 21 còn chữ "kéo chậm", Lồng mẫu là lớp Nhẹ hệ số 1,00 | Đã xong: combat bỏ chữ "kéo chậm" ở QA vòng 1 (Lịch sử thay đổi của file đó) |
-| 5 | `tram-va-cang.md` dòng 332 | "tốc độ thường" chưa có số | Ghi tốc độ đi 5,5 u/s (mục 2.8). Tốc độ leo thang 3,5 u/s bỏ ở GD-072 vì trạm top-down không còn thang |
+| 5 | `tram-va-cang.md` dòng 332 | "tốc độ thường" chưa có số | Ghi tốc độ đi 5,5 u/s (mục 2.8). Tốc độ leo thang 3,5 u/s bỏ ở GD-072 vì trạm đi trên mặt phẳng không còn thang |
 | 6 | `map.md` map nhánh có buồng ngủ đông | Cần tính thời gian kéo buồng về cửa | Dùng hệ số kéo lớp Nặng 0,50 |
 | 7 | `vat-pham.md` | CON-101 cần đưa vào sim chuyến để chốt số 40 và chi phí chế | gd-tech mô hình, gd-items chỉnh nếu lời ròng quá trần |
 
@@ -532,3 +603,5 @@ Giờ giao thương đặc biệt: hai người cùng bị kéo về cạnh nhau
 | 2026-11-23 | Theo rà chéo Sheet nhóm B (qa/2026-11-23-ra-cheo-B.md): mục 2.7 ghi rõ mọi phím gán lại được trừ Esc và Start, khớp ux-ui.md mục 2.9. Không đổi luật | Đánh giá humanizer GDD | gd-character |
 | 2026-11-23 | GD-072: góc nhìn top-down 45 độ. Trạm đi 8 hướng trên mặt bằng thay đi ngang và leo thang, bỏ tham số tốc độ leo thang 3,5 u/s (không còn thang), thêm mục 7c hướng sprite. Số khác giữ nguyên | Lead chốt Art 2026-11-23 | gd-character |
 | 2026-11-23 | Mục 9: dòng Túi đồ ghi Dave cũng bơi chậm khi quá tải (B2, B6), khác thật là phạt thêm Oxy. Dòng Oxy nhắc Sea People Bracelet (B1). Không đổi luật | Lead giao sửa 8 chỗ lệch mục 9 (production/reports/2026-11-23-teardown-dot12.md) | gd-research |
+| 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): camera Rotation (45, 45, 0) thay top-down. Thêm mục 2.7b (W lên màn hình là +X +Z, hướng chéo phím là đúng trục, phép tính tốc độ trên màn 648, 561 và 458 px/s, ngắm chuột chiếu về mặt phẳng), 2.1 điểm 11 và 12 (tư thế bay lơ lửng, ở lớp 1), 2.8 trạm trên lưới thoi, mục 5 vùng nhìn, mục 7 thêm hàng Lơ lửng, Bị lớp 0 che, Vòng tầm bay và vạch thả, 7c viết lại (đề xuất cách A, chưa chốt). Không đổi số tốc độ, Lướt, Oxy | Lead chốt 2026-12-20, brief đợt 11 | gd-character |
+| 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng: L1 vùng nhìn là hình chữ nhật xoay 45 độ (mục 5, câu hỏi 5), L6 Lướt 3,3 u ngang màn hình 356 px, L7 vòng tầm bay r 0,4 u đã chốt (G) log 122, L8 "không vòng dưới chân đứng (không tính vòng tầm bay)". Không đổi số | QA đợt 11 | gd-character |

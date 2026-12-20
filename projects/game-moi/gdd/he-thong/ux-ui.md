@@ -12,7 +12,7 @@ Gồm 30 màn, HUD ngoài không gian và trong giờ giao thương, bảng phí
 
 | Mục | Giá trị khởi điểm | Nhãn |
 |---|---|---|
-| Khung hình | 16:9, thiết kế ở 1280x720, lề an toàn 5% (64 x 36 px), vùng nhìn ngoài không gian 17,8 x 10 u trên màn hình, tức 17,8 x 14,1 u mặt đất ở Zmin (`ky-thuat.md` mục 2.6) | MVP |
+| Khung hình | 16:9, thiết kế ở 1280x720, lề an toàn 5% (64 x 36 px), vùng nhìn ngoài không gian 17,8 x 10 u trên màn hình (camera isometric, vùng nhìn trên mặt phẳng là hình chữ nhật 17,8 x 14,1 u xoay 45 độ, không phải hình thoi, gd-tech tính ở `ky-thuat.md` mục 2.6) | MVP |
 | Cỡ chữ | Thân chữ tối thiểu 12 px ở 720p (tương đương 18 px ở 1080p), người chơi chọn 100%, 150%, 200% | MVP |
 | Số màn | 30 màn (bảng 2.2), 28 màn MVP và 2 màn Sau MVP. Wireframe trên Figma (mục 2.8) | MVP và Sau MVP |
 | HUD ngoài không gian | 18 phần tử HUD-01 đến HUD-18 (gồm bánh ping, HUD boss, thanh Choáng trên Driftlife), chỉ Oxy, túi, dụng cụ luôn hiện | MVP |
@@ -41,7 +41,7 @@ Gồm 30 màn, HUD ngoài không gian và trong giờ giao thương, bảng phí
 
 ### 2.1 Luật chung của giao diện (MVP trừ khi ghi khác)
 
-1. Khung hình thiết kế ở 16:9, 1280x720. Vùng nhìn tối thiểu luôn là 17,8 x 10,0 u trên màn hình (camera nghiêng 45 độ, tương ứng 17,8 x 14,1 u trên mặt đất, `ky-thuat.md` mục 2.6). Màn rộng hơn 16:9 (tới 21:9) được mở thêm chiều ngang, màn hẹp hơn 16:9 (16:10, 4:3) được mở thêm chiều cao, không có thanh đen trong khoảng 4:3 đến 21:9. HUD neo theo lề an toàn 5%.
+1. Khung hình thiết kế ở 16:9, 1280x720. Vùng nhìn tối thiểu luôn là 17,8 x 10,0 u trên màn hình (camera isometric Rotation (45, 45, 0) cố định, vùng nhìn trên mặt phẳng do gd-tech tính lại ở `ky-thuat.md` mục 2.6). Màn rộng hơn 16:9 (tới 21:9) được mở thêm chiều ngang, màn hẹp hơn 16:9 (16:10, 4:3) được mở thêm chiều cao, không có thanh đen trong khoảng 4:3 đến 21:9. HUD neo theo lề an toàn 5%.
 2. Thân chữ tối thiểu 12 px ở 720p, tương đương 18 px ở 1080p theo mức tối thiểu PC của Xbox Accessibility Guideline 101. Người chơi chọn cỡ chữ 100%, 150%, 200% cho toàn bộ chữ và biểu tượng nút, không mất nội dung và không cuộn hai chiều. Mức Steam Deck (ký tự nhỏ nhất không dưới 9 px cao ở 1280x800) thấp hơn mốc này, vì 12 px ở 720p quy ra 13,3 px ở 800p. Nguồn: `45-ux-ui.md` S1, S5.
 3. Font có đủ dấu tiếng Việt và có phương án sans serif không cách điệu. Mọi chữ nằm trên cảnh có viền hoặc nền mờ để đọc được trên mọi nền.
 4. Tương phản chữ cỡ chuẩn tối thiểu 4,5:1, chữ lớn tối thiểu 3:1, phần tử không hoạt động tối thiểu 3:1. Số tỉ lệ ghi trong brief art phải lấy từ script đo, không gõ tay. Nguồn: `45-ux-ui.md` S2, S4.
@@ -144,7 +144,7 @@ Câu thứ nhất nói đang ở đâu, câu thứ hai nói làm được gì, c
 | UI-02 | Ở: tạo thế giới. Làm: đặt tên và chọn 1 hoặc 2 người tỉnh dậy (ô 3 và 4 khóa kèm "Sắp có"), bạn vào sau vẫn được. Về: Esc về menu chính, chưa tạo gì. | Bấm Tạo |
 | UI-04 | Ở: màn tìm thế giới của bạn. Làm: chọn bạn bè hoặc nhập mã để vào. Về: Esc về menu chính. | Bấm Vào |
 | UI-05 | Ở: cảnh mở đầu hay cảnh đến. Làm: xem cảnh ngắn của nhân vật. Về: bấm một lần ở bất kỳ câu nào là bỏ qua. | Bỏ qua hoặc xem tiếp |
-| UI-10 | Ở: mặt bằng Station Ember nhìn từ trên. Làm: đi tới khoang cần dùng, sửa, chế, lập danh mục bán. Khi có người còn ngoài chuyến (Chờ nhóm, C9): thấy hàng đồng đội, xem bản đồ chuyến chỉ xem, ping nhắc, chế trước. Về: không có thoát, thoát game qua Esc. | Đi tới khoang kế tiếp trong mục tiêu |
+| UI-10 | Ở: mặt bằng Station Ember nhìn bằng camera isometric. Làm: đi tới khoang cần dùng, sửa, chế, lập danh mục bán. Khi có người còn ngoài chuyến (Chờ nhóm, C9): thấy hàng đồng đội, xem bản đồ chuyến chỉ xem, ping nhắc, chế trước. Về: không có thoát, thoát game qua Esc. | Đi tới khoang kế tiếp trong mục tiêu |
 | UI-11 | Ở: cửa khí. Làm: chọn dụng cụ trong đai, xác nhận ra ngoài hoặc ở lại trạm, xem số chuyến hôm nay. Về: Esc ở lại trạm. | Xác nhận ra ngoài |
 | UI-12 | Ở: kho dùng chung. Làm: xem số lượng, sao chất lượng và giá của từng loại, lọc theo nhóm, tìm theo tên. Về: Esc về màn đã mở nó. | Tìm một loại vật phẩm |
 | UI-13 | Ở: xưởng. Làm: chọn công thức, đặt vào hàng đợi, nhận đồ chế xong. Về: Esc về trạm. | Bấm Chế |
@@ -219,7 +219,7 @@ Ba phần tử luôn hiện: Oxy (HUD-01 và HUD-02), túi (HUD-03 và HUD-04), 
 | HUD-03 | Thanh tải túi | Dưới HUD-01 | Luôn | Thanh tải, số "x/80" (bậc 0 là 80 Khối), vạch mốc 60%. Quá 60% hiện chữ "Nặng" và "-p% tốc độ, hao +p%" cùng một p theo công thức của `nguoi-choi.md` mục 3. Chạm 100% hiện chữ Đầy | Vạch mốc, chữ Nặng, bộ đẩy phụt lớn |
 | HUD-04 | Món ghim | Dưới HUD-03 | Luôn | Biểu tượng ghim và biểu tượng món đang ghim. Chưa ghim hiện "Chưa ghim" cùng gợi ý phím. Ghim tự đổi (vật hiếm nhất vừa nhặt) hiện thông báo "Đã ghim ..." | Biểu tượng ghim |
 | HUD-05 | Đai dụng cụ | Dưới giữa | Luôn | 3 đến 5 ô theo bậc đai (`nguoi-choi.md` T-DUNGCU, MVP 3 và 4 ô), ô đang cầm to hơn kèm phím 1 đến 5. Hiện hồi chiêu dạng vòng quay, độ nóng của Dùi xung, số Lưới cuộn còn lại khi cầm Súng lưới | Số phím, vòng hồi chiêu |
-| HUD-06 | La bàn viền | Mép màn hình | Khi mục tiêu nằm ngoài màn | Mũi tên ở mép: Ember (luôn), Recall Beacon đã thấy, đồng đội (hình slot), điểm ping. Mũi tên kèm khoảng cách bằng u tính trên mặt đất, không đo theo màn hình. Khi đội xa hơn ngưỡng co-op, camera đứng ở Zmax và giữ người của máy trong 60% giữa màn (`ky-thuat.md` luật 42): mũi tên đồng đội nằm trong lề an toàn, người đang Ngạt thêm biểu tượng Ngạt và đồng hồ vòng để người ở xa nhìn ra cần cứu. Đòn từ kẻ địch ngoài màn có mũi tên chỉ báo riêng ở mép ngay từ đầu pha báo trước (vàng hay đỏ theo mức đòn, đòn lớn dùng mũi tên đôi, kèm âm định hướng). Hazard của map cũng có chỉ báo mép theo `map.md` mục 3.5: Mảnh trôi (MVP) mũi tên theo hướng tới và tiếng có hướng trái phải, 1 giây trước khi vào màn. Dòng đá vụn (Sau MVP) là vạch đỏ theo làn ở mép, 2 giây trước đợt. Bùng tinh vân (Sau MVP) chỉ báo cùng lúc túi khí sáng dần khi cách mép dưới 5 u. Mũi tên Ember có hình trạm, Beacon có hình tháp | Hình riêng từng loại, không chỉ màu |
+| HUD-06 | La bàn viền | Mép màn hình | Khi mục tiêu nằm ngoài màn | Mũi tên ở mép: Ember (luôn), Recall Beacon đã thấy, đồng đội (hình slot), điểm ping. Mũi tên kèm khoảng cách bằng u tính trên mặt đất, không đo theo màn hình. Khi đội xa hơn ngưỡng co-op, camera đứng ở Zmax và giữ người của máy trong 60% giữa màn (`ky-thuat.md` luật 42): mũi tên đồng đội nằm trong lề an toàn, người đang Ngạt thêm biểu tượng Ngạt và đồng hồ vòng để người ở xa nhìn ra cần cứu. Đòn từ kẻ địch ngoài màn có mũi tên chỉ báo riêng ở mép ngay từ đầu pha báo trước (vàng hay đỏ theo mức đòn, đòn lớn dùng mũi tên đôi, kèm âm định hướng). Hazard của map cũng có chỉ báo mép theo `map.md` mục 3.5: Mảnh trôi (MVP) mũi tên theo hướng tới và tiếng có hướng trái phải, 1 giây trước khi vào màn. Dòng đá vụn (Sau MVP) là vạch đỏ theo làn ở mép, 2 giây trước đợt. Bùng tinh vân (Sau MVP) chỉ báo cùng lúc túi khí sáng dần khi cách mép dưới 5 u. Mũi tên Ember có hình trạm, Beacon có hình tháp. Hướng mũi tên theo trục màn hình của camera isometric (đợt 11): vector mặt phẳng (dX, dZ) từ người chơi ra màn hình ở (sx, sy) = ((dX - dZ) x 76,4 và (dX + dZ) x 54) px ở 1080p, nên +X chỉ lên phải, +Z lên trái, -X xuống trái, -Z xuống phải. Mũi tên đặt tại giao của tia từ tâm màn với khung lề an toàn. Mũi tên chỉ tới vị trí chiếu của mục tiêu trên màn hình, không theo góc trên mặt phẳng: trục dọc bị nén (54 so với 76,4 px mỗi u), nên mục tiêu ở góc 45 độ trên mặt phẳng, như (+X, +Z) ra thẳng lên trên màn, không phải xéo 45 độ. Tỉ lệ dọc trên ngang của tia là 54 chia 76,4 bằng 0,707. Ví dụ Ember ở -X cách 240 u: tia xuống trái, khung 1280x720 lề 64 x 36 px có nửa cao 324 px, nên chạm mép dưới tại 324 chia 0,707 bằng 458 px bên trái tâm, tức mũi tên ở (182, 684) góc dưới trái. Khoảng cách vẫn là u mặt phẳng, căn bậc hai của dX bình cộng dZ bình, không đo theo màn hình. Hai mũi tên chồng nhau hoặc chồng HUD thì trượt dọc mép tới chỗ trống, HUD không đổi chỗ. Thứ tự ưu tiên khi hết chỗ: đòn, đồng đội Ngạt, Ember, Beacon, ping. Mảnh trôi H01 trôi theo +X nên vào màn từ mép dưới trái đi lên phải | Hình riêng từng loại, không chỉ màu |
 | HUD-07 | Đồng đội | Mép trái, dưới HUD-04 | Từ 2 người | Tối đa 3 hàng: hình slot, tên, thanh Oxy nhỏ, trạng thái (Ngạt có đồng hồ vòng, Được chia Oxy, Đã về), biểu tượng mạng ba mức (ổn, trễ, Giữ chỗ có đồng hồ 15 giây, quá hạn tính như bị kéo về theo C10). Người chia Oxy thấy mốc sàn 20 trên thanh Oxy của mình, chạm sàn thì dừng chia và hiện "Dừng chia: giữ lại {n} Oxy" | Hình slot, chữ trạng thái |
 | HUD-08 | Số ping còn lại | Dưới phải | Khi có ping đang hiện | "Ping 3" giảm dần, hết thì "0", ping hiện 8 giây trong thế giới và ở La bàn nếu ngoài màn | Chữ |
 | HUD-09 | Thông báo nhặt | Phải, dưới HUD-13 | Khi nhặt | Tối đa 3 dòng, 32 ký tự, gộp loại ("+3 Phế liệu"). Vật hiếm có viền và hình riêng theo bậc | Viền, hình bậc |
@@ -242,14 +242,34 @@ Ba phần tử luôn hiện: Oxy (HUD-01 và HUD-02), túi (HUD-03 và HUD-04), 
 | HUD-04 GHIM: (pin) Mảnh lõi                        +1 Băng              |
 | HUD-07 (o) An   [####.] 61                                              |
 |     (^) Bo   NGẠT (vòng 8 s)                                         |
-|  <-- HUD-06 Ember 240 u               (vùng chơi)     Beacon 85 u -->   |
+|                                       (vùng chơi)     Beacon 85 u -->   |
 |                                HUD-10 "E Kéo" (vòng HUD-14)               |
-|                                                                      |
+|  HUD-06 Ember 240 u (mũi tên chéo xuống trái)                         |
 | HUD-12 Cần: Phế liệu x4     HUD-05 [1 Lao từ][2 Dùi xung]  HUD-08 Ping 3 |
 +----------------------------------------------------------------------+
 ```
 
-Ghi chú: ○ △ □ ◇ trong bản vẽ thay bằng (o) (^) vì khối chữ ASCII. Thanh HUD-01 phần "////" là phần dưới vạch "đủ về".
+Ghi chú: ○ △ □ ◇ trong bản vẽ thay bằng (o) (^) vì khối chữ ASCII. Thanh HUD-01 phần "////" là phần dưới vạch "đủ về". Vị trí mọi HUD giữ nguyên khi đổi sang camera isometric (đợt 11), chỉ mũi tên HUD-06 đổi hướng theo trục màn hình mới (Ember ở -X nằm góc dưới trái, không còn ở giữa mép trái).
+
+### 2.6b UI thế giới ngoài không gian (đợt 11)
+
+Nguồn: `demo-gameplay/de-xuat-he-thong-lop-sau.md` mục 2b và 3, `demo-gameplay/spec-canh-bay-ngoai.md` mục 1. UI thế giới là thứ vẽ trên cảnh theo vị trí người chơi hay kẻ địch, khác HUD neo lề an toàn ở mục 2.6. Thứ tự vẽ từ dưới lên: lớp 0, UI thế giới trong bảng dưới, HUD. Mọi số px ở 1080p, đổi sang 720p nhân 2/3. Không phần tử nào nhấp nháy quá 3 lần mỗi giây (luật 14 mục 2.1). Hình theo ước, đo ở prototype của gd-tech.
+
+| Phần tử | Vẽ ở đâu | Hình và số | Hiện khi | Tín hiệu không dựa vào màu |
+|---|---|---|---|---|
+| Viền slot khi bị lớp 0 che | Quanh bóng người chơi, vẽ sau lớp 0 | Nét đứt 2 px ở 720p, không tô, màu slot kèm hình slot nhỏ phía trên đầu (○ △ □ ◇). Đồng đội bị che cũng hiện viền theo slot của họ. Kẻ địch bị che không có viền | Một phần nhân vật bị lớp 0 che. Lớp 0 che tối đa 15% màn cùng lúc | Hình slot, nét đứt |
+| Vòng tầm bay | Trên mặt phẳng lớp 1, dưới người chơi, vẽ đè lên lớp 0 | Đĩa bán kính r = 0,4 u (bằng bán kính va chạm nhân vật, `nguoi-choi.md`, GDM chốt 2026-12-20) ra ellipse rộng 2r x 108 = 86 px, cao 2r x 76 = 61 px (58 x 41 px ở 720p), màu slot | Luôn ngoài không gian | Hình slot cạnh vòng |
+| Vạch thả | Nối từ vòng tầm bay xuống tâm bóng trên mặt nhận, vẽ đè lên lớp 0 | Nét đứt. Mặt nhận là mặt đầu tiên trong 5 u phía dưới, cách d u. Dài dọc 76,4 x d px (1 u chênh độ cao lệch 76,4 px), lệch ngang 24,4 x d px (bóng lệch 0,16 x d u về +X và -Z, 0,32 x d x 76,4). Tối đa d = 5 u ra 382 px dọc (254 px ở 720p) | Có mặt nhận trong 5 u | Nét đứt, độ dài đọc ra độ cao |
+| Dấu vực | Dưới vòng tầm bay | Không có mặt nhận trong 5 u thì không vạch, chỉ một dấu mờ nhỏ hình V hướng xuống | Không có mặt nhận | Hình V |
+| Vùng báo đòn | Trên mặt phẳng lớp 1, vẽ đè lên lớp 0 | Đĩa bán kính r ra ellipse rộng 2r x 108, cao 2r x 76 px (Arc Eel r = 2,5 u ra 540 x 382 px). Viền nét đứt 3 px, tô mờ. Vàng cho đòn nhẹ, đỏ cho đòn lớn kèm biểu tượng khác hình | Suốt pha báo trước, tối thiểu 0,7 giây (đòn hẹp) và 1,0 giây (đòn vùng) theo `combat-driftlife.md` | Biểu tượng theo mức đòn, nét đứt |
+| Dấu nguồn đòn | Quanh kẻ địch bị lớp 0 che, vẽ đè lên lớp 0 | Vòng nét đứt 3 px quanh vị trí kẻ địch, màu theo mức đòn (vàng nhẹ, đỏ lớn) kèm biểu tượng mức đòn, ở trên vùng báo đòn. Chỉ hiện khi kẻ địch bị che mà đã vào Báo trước. Kẻ địch bị che chưa Báo trước không có dấu (`combat-driftlife.md` 2.9) | Từ đầu pha Báo trước tới hết pha | Biểu tượng mức đòn, nét đứt |
+| Viền sáng vật nhặt | Trên lớp 1, vẽ đè lên lớp 0 | Vật nhặt đang ghim và vật nhặt lớp 1 giữ viền vàng khi bị lớp 0 che. Lớp 2 đến 4 không có vật nhặt | Vật bị che | Viền, hình bậc |
+
+Luật:
+1. Kẻ địch ẩn sau lớp 0 không hiện viền ở trạng thái thường, vào Báo trước thì hiện dấu nguồn đòn, và vùng báo đòn của nó vẫn hiện đầy đủ và chỉ báo mép HUD-06 (đã ở trên cùng) vẫn hiện ngay từ đầu pha báo trước, kèm âm định hướng (luật 8 của `combat-driftlife.md`). `MVP`
+2. Chỉ lớp 1 có viền sáng vật nhặt, màu báo đòn và màu slot. Người chơi không phải đoán thứ gì tương tác được. `MVP`
+3. UI thế giới không bao giờ trỏ vào sinh vật cảnh hay thiên thạch lớp sâu (lớp 2 đến 4): không viền, không vòng, không dấu nguồn đòn, không chỉ báo mép, không lời nhắc thao tác. Sinh vật cảnh không đánh được, không bắt được, không có báo trước (đợt 11b, `de-xuat-he-thong-lop-sau.md` mục 2c, 2d). Chỉ lớp 1 có UI thế giới. `MVP`
+4. Vòng tầm bay và vạch thả thay câu "không vòng dưới chân" của bản cũ (`spec-canh-bay-ngoai.md` mục 1 dòng Ngoài không gian). Nhân vật vẫn lơ lửng, không đứng. `MVP`
 
 ### 2.7 HUD giờ giao thương và trạm (UI-40, UI-10)
 
@@ -278,7 +298,7 @@ HUD trong trạm (UI-10 ngoài giờ giao thương):
 | HTR-04 | Dấu cảnh chờ | Trên nhân vật hay khoang | Biểu tượng cạnh người vớt hay khoang có cảnh đang chờ phát. Hàng chờ cảnh và dấu là riêng từng người chơi. Cảnh chặn màn chỉ phát ở trạm khi giờ giao thương không chạy. Mốc xảy ra giữa giờ giao thương chỉ có bong bóng trong giờ giao thương, cảnh của mốc phát ở UI-44 bằng UI-53 | Biểu tượng, chữ |
 
 Bố cục UI-10 (Lead duyệt 2026-11-23, bản vẽ `ux/de-xuat-topdown/UI-10.svg`):
-1. Camera Zmin bám người chơi, chân người chơi ở giữa màn. Hành lang chính 3 u nằm ngang, khoang hai bên. Tường phía bắc của các phòng phía bắc là tường thấp 0,8 u, che 86 px nền phòng ở 1080p, thấy trong phòng qua khe cửa và phần trên. Trong trạm không dùng vách cao cần dither. `MVP`
+1. Camera Zmin bám người chơi, chân người chơi ở giữa màn. Hành lang chính rộng 3 u chạy dọc +X, tức chéo lên phải trên màn hình, khoang hai bên. Độ dốc trên màn: 54 chia 76,4 bằng 0,707, góc khoảng 35 độ so với ngang. Bề rộng đọc ở một cột màn hình: đi 3 u theo Z mà giữ nguyên sx thì phải đi thêm 3 u theo X, dọc đổi (3 + 3) x 54 = 324 px ở 1080p (216 px ở 720p). Mỗi u dọc hành lang ra 76,4 px ngang và 54 px dọc, 14 u hành lang ra 1070 px ngang và 756 px dọc. Tường phía bắc của các phòng phía bắc là tường thấp 0,8 u, cao 0,8 x 76,4 = 61 px trên màn ở 1080p (vật cứng cao h u ra h x 76,4 px ở camera isometric, bản top-down cũ là 86 px = 0,8 x 108), chạy chéo cùng hành lang, thấy trong phòng qua khe cửa và phần trên. Hướng và tên "bắc" trên lưới thoi theo `tram-va-cang.md`. Trong trạm không dùng vách cao cần dither. `MVP`
 2. HUD trạm không có đồng hồ giờ trong ngày, vì luật chưa có. `MVP`
 3. Khối Chờ nhóm ở trên trái, gom HUD-07, nút "Xem bản đồ chuyến" và nút "Ping", chỉ hiện khi có người còn ngoài chuyến. HTR-01 ở trên giữa, chỉ hiện khi có người xác nhận. Tally, mục tiêu HUD-13 và HTR-02 xếp dọc ở trên phải. HCH-10 và HCH-07 ở dưới phải. `MVP`
 
@@ -287,12 +307,12 @@ Quy tắc giờ giao thương:
 2. Bong bóng gọi món (HCH-06) là bản nhìn trong cảnh. Danh mục còn (HCH-04) là bản nhìn khi người chơi chạy xa tàu. Hai bản dùng cùng một dữ liệu. `MVP`
 3. Giao sai cửa neo hiện lời từ chối ngắn của thương nhân (gd-story) và lý do ngắn "Sai cửa neo, tàu gọi thùng khác", thùng ở lại tay. `MVP`
 4. Trong giờ giao thương không có Oxy. HUD trạm ở UI-10 gồm Tally (HCH-09), mục tiêu Sổ tay (HUD-13), sơ đồ trạm (HCH-10), hàng đợi xưởng (HCH-07), lời nhắc thao tác và ba phần tử HTR-01 đến HTR-04. `MVP`
-5. Giờ giao thương dựng ô quầy và 3 cửa neo trong cùng một màn 1280x720, không cuộn: cánh cảng ở đầu đông, ô quầy và 3 cửa neo thẳng hàng dọc mép bắc hành lang bến, tàu cập từ mép trên vào cửa neo, tàu chờ ngoài xếp ở mép trên màn hình ngay dưới dải HUD. Kho chỉ là hình sát quầy, có thể nằm ngoài khung. HCH-01 đến HCH-03 ở dải HUD trên (cao 56 px ở 720p), HCH-04 và HCH-05 ở dải dưới (cao tối đa 84 px), sàn chạy nằm giữa hai dải nên HUD không đè quầy, cửa neo hay lối chạy. Khung camera cố định ở tâm cảng (`ky-thuat.md` luật 43, 14,03 u từ ô quầy 1 tới cửa neo 3 trong 17,8 u ngang). [GIẢ ĐỊNH] chiều sâu bắc nam của cánh cảng đủ chứa tàu, bong bóng và sàn chạy trong 14,1 u dọc mặt đất, gd-tech kiểm khi dựng. Số giờ giao thương trong mục này lấy từ `de-xuat-ca-cang-kieu-dave.md` mục 4 (ước, demo bot 2026-11-20), số thật do sim giờ giao thương của gd-tech. `MVP`
+5. Giờ giao thương dựng ô quầy và 3 cửa neo trong cùng một màn 1280x720, không cuộn: cánh cảng ở đầu đông, ô quầy và 3 cửa neo thẳng hàng dọc mép bắc hành lang bến, tàu cập từ mép trên vào cửa neo, tàu chờ ngoài xếp ở mép trên màn hình ngay dưới dải HUD. Kho chỉ là hình sát quầy, có thể nằm ngoài khung. HCH-01 đến HCH-03 ở dải HUD trên (cao 56 px ở 720p), HCH-04 và HCH-05 ở dải dưới (cao tối đa 84 px), sàn chạy nằm giữa hai dải nên HUD không đè quầy, cửa neo hay lối chạy. Khung camera cố định ở tâm cảng (`ky-thuat.md` luật 43, L = 14,03 u từ ô quầy 1 tới cửa neo 3). Hàng ô quầy tới cửa neo 3 đặt dọc đường chéo (+X, -Z), nằm ngang màn (Lead chốt 2026-12-20): L chiếm 14,03 u ngang trong 17,8 u, S nằm trong 14,14 u dọc. [GIẢ ĐỊNH] chiều sâu cánh cảng đủ chứa tàu, bong bóng và sàn chạy, gd-tech kiểm khi dựng. Số giờ giao thương trong mục này lấy từ `de-xuat-ca-cang-kieu-dave.md` mục 4 (ước, demo bot 2026-11-20), số thật do sim giờ giao thương của gd-tech. `MVP`
 6. Bấm chuột trái vào ô quầy, cửa neo hay điểm trên sàn thì nhân vật tự chạy tới, tới nơi tự làm việc ở đích (nhặt, giao hoặc bắt đầu bơm khí). Điểm đích hiện vòng sáng dưới sàn. Giữ phím di chuyển giữa đường thì hủy đường tự chạy. `MVP`
-7. Bố cục UI-40 (Lead duyệt 2026-11-23, `ux/de-xuat-topdown/UI-40.svg`): ở 1080p dải trên cao 84 px, dải dưới cao tối đa 126 px (56 và 84 px nhân 1,5). Chữ dải trên đặt trong vùng an toàn 5% (từ 54 px tính từ mép trên), cỡ chữ 26 px. Ô quầy 1 tới cửa neo 3 dài 1514 px (14,03 u nhân 108 px) trong 1920 px ngang, lề 1,9 u mỗi bên. `MVP`
+7. Bố cục UI-40 (Lead duyệt 2026-11-23, `ux/de-xuat-topdown/UI-40.svg`): ở 1080p dải trên cao 84 px, dải dưới cao tối đa 126 px (56 và 84 px nhân 1,5). Chữ dải trên đặt trong vùng an toàn 5% (từ 54 px tính từ mép trên), cỡ chữ 26 px. Ô quầy 1 tới cửa neo 3 dài 1515 px (14,03 u nhân 108 px) trong 1920 px ngang, lề 1,9 u mỗi bên. Hàng chạy dọc đường chéo (+X, -Z) nên mỗi u ra (76,4 + 76,4) / căn 2 = 108 px ngang, 14,03 u ra 1515 px (Lead chốt 2026-12-20, câu hỏi 11). `MVP`
 
 ```
-1280x720 giờ giao thương (mặt bằng cánh cảng, bắc ở trên, không cuộn)
+1280x720 giờ giao thương (cánh cảng, camera isometric, hàng cửa neo nằm ngang màn khi đặt theo đường chéo (+X, -Z), không cuộn)
 +----------------------------------------------------------------------+
 | HCH-01 Còn 2:41  HCH-02 Tally 412 Tip 86  HCH-03 Điểm cảng 12 Tàu 7/25  | dải HUD trên, cao 56 px
 |  tàu chờ ngoài, xếp ở mép trên (vòng chờ 14 s)  (vòng chờ 9 s)       |
@@ -310,7 +330,7 @@ Quy tắc giờ giao thương:
 
 Bản wireframe đủ màn MVP (28 khung 1280x720, lề an toàn 5%) ở Figma The Novent, trang "Wireframe MVP": https://www.figma.com/design/rwemYZkNuUXZKONbA2c2EW/The-Novent . Khuôn dùng chung: UI-35 và UI-36, UI-17 và UI-18. Bản chữ dưới đây giữ làm bản đối chiếu, đổi luật thì sửa cả hai.
 
-Wireframe trạm (UI-10) theo sơ đồ mặt bằng của `tram-va-cang.md` mục 2.6b, camera top-down 45 độ, bắc ở trên, đọc từ tây (trái) sang đông (phải). Khoang hỏng tối với khung đỏ, khoang hoạt động sáng. Màn trạm chỉ là cảnh theo người chơi, mục này là bản đồ đối chiếu, không phải khung hình một lần.
+Wireframe trạm (UI-10) theo sơ đồ mặt bằng của `tram-va-cang.md` mục 2.6b, camera isometric Rotation (45, 45, 0), mặt bằng dựng trên lưới thoi. Bảng dưới là sơ đồ phẳng bắc ở trên đọc từ tây (trái) sang đông (phải) để đối chiếu, không phải hướng trên màn hình (trên màn +X chỉ lên phải, +Z lên trái). Khoang hỏng tối với khung đỏ, khoang hoạt động sáng. Màn trạm chỉ là cảnh theo người chơi, mục này là bản đồ đối chiếu, không phải khung hình một lần.
 
 ```
 Bắc       | KH09 Bến Skiff | KH08 Dẫn đường | KH06 Liên lạc | KH10 Nghiên cứu | KH11 Sinh quyển | KH12 Bến 2 (nhánh bắc)
@@ -891,7 +911,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 
 | Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
 |---|---|---|---|---|---|---|
-| Chiều cao vùng nhìn ngoài không gian trên màn hình | 10,0 u màn hình, tức 14,1 u mặt đất (ngang 17,8 u ở 16:9, nhân vật 72 px ở 720p, camera theo `ky-thuat.md` mục 2.6) | 9 đến 12 | Thấy xa, nhân vật nhỏ | Hẹp, hazard vào màn muộn | Đọc map, hazard, bắn | ước, chốt giữa `nguoi-choi.md` mục 5 (18 x 10), `ho-so-nhan-vat.md` (106 điểm ảnh mỗi u, khoảng 10 u ở 1080p) và `map.md` mục 6.4 (đề xuất 12 x 21) |
+| Chiều cao vùng nhìn ngoài không gian trên màn hình | 10,0 u màn hình, vùng nhìn trên mặt phẳng tính lại ở `ky-thuat.md` mục 2.6 (ngang 17,8 u ở 16:9, nhân vật 72 px ở 720p, camera theo `ky-thuat.md` mục 2.6) | 9 đến 12 | Thấy xa, nhân vật nhỏ | Hẹp, hazard vào màn muộn | Đọc map, hazard, bắn | ước, chốt giữa `nguoi-choi.md` mục 5 (18 x 10), `ho-so-nhan-vat.md` (106 điểm ảnh mỗi u, khoảng 10 u ở 1080p) và `map.md` mục 6.4 (đề xuất 12 x 21) |
 | Camera trong trạm | Cùng tỉ lệ nhân vật với ngoài không gian (72 px mỗi u ở 720p), theo nhân vật và kẹp trong biên mặt bằng, giờ giao thương cố định ở tâm cảng (`ky-thuat.md` luật 43) | | Thấy nhiều khoang | Mất ngữ cảnh | Trạm, giờ giao thương | ước, trả lời `ho-so-nhan-vat.md` dòng 146 (silhouette giữ nguyên). HCH-10 bù phần không thấy |
 | Tỉ lệ màn hỗ trợ | 4:3 đến 21:9, vùng nhìn tối thiểu 17,8 x 10,0 u | 4:3 đến 21:9 | Màn rộng thấy thêm ngang | Màn hẹp thấy thêm chiều cao | Công bằng nhìn | ước, vùng nhìn tối thiểu là luật 1 mục 2.1 |
 | Cột trái HUD tối đa | 400 px ở 720p, mọi cỡ chữ (thanh Oxy và thanh tải giữ 320 px, chỉ chữ và biểu tượng phóng) | 360 đến 440 | Thấy nhiều | Vào vùng giữa màn | Bố cục | tính: vùng giữa 25% rộng 320 px bắt đầu từ 480 px, mà 64 + 400 = 464 |
@@ -1071,6 +1091,10 @@ Tiêu chí nghiệm thu (gd-qa pass hoặc fail):
 | 8 | Tùy chọn trợ năng "tự nhặt thùng": bấm chuột vào cửa neo thì chạy tới quầy lấy thùng của tàu đó rồi giao | ĐÃ CHỐT 2026-11-20: Sau MVP, không viết vào MVP. Nếu mở lại, gd-tech chạy lại sim đo rảnh | GDM |
 | 9 | Giao sai cửa neo thì thùng ở lại tay tới khi giao đúng hoặc tàu rời. Có cho đặt thùng về ô quầy không | ĐÃ CHỐT 2026-11-20 (A): không đặt thùng xuống, giữ nguyên demo, xem lại sau playtest co-op | gd-quan |
 | 10 | Nút Ghim hàng và HUD-12 trong luật giờ giao thương mới | ĐÃ CHỐT 2026-11-20 (A): giữ Ghim, ghim loại hàng còn thiếu cho danh mục (khớp `tram-va-cang.md` mục 2.9) | gd-quan, GDM |
+| 11 | Đợt 11: hàng ô quầy và 3 cửa neo đặt theo đường chéo (+X, -Z) thì nằm ngang màn và giữ 1515 px (14,03 x 108). Đặt theo một trục thì chéo màn, dài 1072 x 758 px | ĐÃ CHỐT (Lead 2026-12-20, "Ngang màn như UI-40"): đường chéo (+X, -Z), hàng nằm ngang màn 1515 px, mặt bằng xoay 45 độ so với lưới tile | Khớp bản vẽ UI-40 đã duyệt | Lead |
+| 12 | Đợt 11: mũi tên Ember xuống trái ở (182, 684) chồng HUD-12 (dưới trái). HUD không đổi chỗ | A: mũi tên trượt dọc mép tránh HUD (đề xuất, đang ghi ở HUD-06). B: dời HUD-12 lên cao 40 px | GDM, Lead vì wireframe Lead vẽ |
+| 13 | ĐÃ CHỐT (GDM 2026-12-20): vòng tầm bay r = 0,4 u, bằng bán kính va chạm nhân vật, ellipse 86 x 61 px ở 1080p | Khớp `nguoi-choi.md` | GDM |
+| 14 | Người chơi bị lớp 0 che: viền nét đứt màu slot có đủ đọc khi lớp 0 cùng tông tím chàm | A: viền sáng 2 px kèm hình slot (đề xuất). B: thêm silhouette mờ 30% tô trong | gd-tech, Artist |
 
 ## Co-op 1 đến 4 người
 
@@ -1159,3 +1183,6 @@ Kiểm: không giao diện nào hỏi "có đúng N người không", mọi số
 | 2026-11-23 | Sửa câu văn theo đánh giá humanizer (production/reports/2026-11-23-humanizer-gdd.md): bỏ lịch sử trong thân luật, phủ định thừa, câu chốt lặp. Không đổi luật, số, ID | Đánh giá humanizer | gd-ux |
 | 2026-11-23 | Theo đánh giá wireframe Figma: 35 màn còn 30 (UI-03 bỏ, UI-20 thành trạng thái UI-10, UI-45 vào UI-43, UI-32, UI-41, UI-42 thành HUD-16, HCH-06, HCH-12), thêm UI-54 hộp xác nhận, xóa thế giới ở UI-01, HUD-17 boss, HUD-18 Choáng trên Driftlife, đai 3 đến 5 ô theo `nguoi-choi.md`, link Figma ở 2.8, luật 32, 33 | Lead chọn sửa ux-ui.md, báo cáo `production/reports/2026-11-23-wireframe-figma.md` | GDM |
 | 2026-11-23 | Theo rà chéo Sheet nhóm C (qa/2026-11-23-ra-cheo-C.md): ô Bến ngoài đổi thành mảnh Ember Mooring theo map.md, UI-30 liệt kê đủ thao tác mà Tutorials dạy. Không đổi luật | Lead chọn sửa ux-ui.md, báo cáo `production/reports/2026-11-23-wireframe-figma.md` | GDM |
+| 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): HUD-06 tính hướng mũi tên theo trục màn hình mới (Ember ở -X là góc dưới trái, ví dụ (182, 684) ở 1280x720), thêm mục 2.6b UI thế giới (viền slot khi bị lớp 0 che, vòng tầm bay, vạch thả, vùng báo đòn và viền vật nhặt vẽ đè lớp 0), bỏ chiều 14,1 u mặt đất, đổi chữ top-down sang isometric ở UI-10, mục 2.8, UI-40, tường 0,8 u thành 61 px, câu hỏi 11 đến 14 (câu 13 chốt vòng tầm bay r = 0,4 u, 86 x 61 px), hành lang trạm chạy chéo lên phải (rộng 3 u ra 324 px dọc), chỉ báo mép theo vị trí chiếu không theo góc mặt phẳng, thêm dấu nguồn đòn. Không đổi vị trí HUD, luật chơi, số có nguồn | Lead chốt 2026-12-20, brief `briefs/dot11-camera-isometric-lop-sau.md` | gd-ux |
+| 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng: L1 vùng nhìn là hình chữ nhật xoay không phải hình thoi, L2 luật 5 giờ giao thương ghi hai phương án hướng hàng với ràng buộc L + S <= 20 u, L3 hướng hàng chưa chốt (câu 11 chờ Lead), L5 bỏ dấu chấm phẩy ở HUD-06, thêm luật 2.6b: UI thế giới không trỏ vào sinh vật cảnh và thiên thạch lớp sâu | `production/reports/2026-12-20-qa-dot11.md`, brief đợt 11b | gd-ux |
+| 2026-12-20 | Lead chốt hướng hàng quầy tới cửa neo là đường chéo (+X, -Z), ngang màn 1515 px: câu hỏi 11 đã chốt, luật 5 và 7 giờ giao thương chỉ giữ phương án đường chéo, bỏ phép tính phương án một trục | Lead 2026-12-20, `log-gdm-tu-quyet.md` dòng 124 | gd-ux |

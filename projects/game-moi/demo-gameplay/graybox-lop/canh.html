@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>The Novent - graybox hệ thống lớp sâu</title>
+<style>html,body{margin:0;background:#000}svg{display:block}text{font-family:"Segoe UI",Arial,sans-serif}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+// Graybox theo ../de-xuat-he-thong-lop-sau.md. Camera isometric (45, 45, 0) ortho Zmin, 1 u = 108 px, cao 1 u lệch 76,4 px.
+const U = 108, KX = U * Math.SQRT1_2, KY = U * 0.5, KH = U * Math.SQRT1_2;
+const P = (x, z, h = 0) => [960 + (x - z) * KX, 540 - (x + z) * KY - h * KH];
+// điểm màn hình mong muốn của một vật ở độ cao h -> tọa độ thế giới
+const Wh = (sx, sy, h = 0) => { const a = (sx - 960) / KX, b = -(sy + h * KH - 540) / KY; return [(a + b) / 2, (b - a) / 2]; };
+let out = ''; const add = s => out += s;
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = c => Math.max(0, Math.min(255, Math.round(c * k))).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); };
+const SKY = '#1C1C22';
+const tag = (x, y, t1, t2, col = '#FFFFFF', anchor = 'start') => { add(`<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="${col}" stroke="#111114" stroke-width="4" paint-order="stroke" text-anchor="${anchor}">${t1}</text>`); if (t2) add(`<text x="${x}" y="${y + 17}" font-size="13" fill="#C8C8CF" stroke="#111114" stroke-width="4" paint-order="stroke" text-anchor="${anchor}">${t2}</text>`); };
+function prism(cx, cz, poly, h, y, col, o = {}) {
+  const pts = poly.map(([a, b]) => [cx + a, cz + b]), n = pts.length, faces = [];
+  for (let i = 0; i < n; i++) {
+    const [x1, z1] = pts[i], [x2, z2] = pts[(i + 1) % n], nx = z2 - z1, nz = -(x2 - x1);
+    if (nx + nz >= 0) continue;
+    const L = Math.hypot(nx, nz), k = .72 + .18 * (-nx / L) - .1 * (-nz / L);
+    const q = [P(x1, z1, y), P(x2, z2, y), P(x2, z2, y + h), P(x1, z1, y + h)];
+    faces.push({ d: x1 + x2 + z1 + z2, s: `<path d="M${q.map(p => p.join(' ')).join(' L')}z" fill="${shade(col, k)}" stroke="${o.ink || '#18181C'}" stroke-width="1.5" stroke-linejoin="round"/>` });
+  }
+  faces.sort((a, b) => b.d - a.d).forEach(f => add(f.s));
+  const T = pts.map(([x, z]) => P(x, z, y + h));
+  add(`<path d="M${T.map(p => p.join(' ')).join(' L')}z" fill="${shade(col, 1.15)}" stroke="${o.ink || '#18181C'}" stroke-width="1.5" stroke-linejoin="round"/>`);
+  return T;
+}
+const fog = a => add(`<rect width="1920" height="1080" fill="${SKY}" opacity="${a}"/>`);
+const rect = (w, d) => [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]];
+const LAYER = { 0: '#D4D4DA', 1: '#FFFFFF', 2: '#9FC7A0', 3: '#9FB4D6', 4: '#B49FD0' };
+
+// mặt nhận bóng: [x, z, w, d, yTop, lớp]
+const receivers = [], LOG = [];
+function slab(sx, sy, w, d, yTop, layer, col) {
+  const [x, z] = Wh(sx, sy, yTop); prism(x, z, rect(w, d), 0.3, yTop - 0.3, col);
+  receivers.push([x, z, w, d, yTop, layer]);
+  // dầm trên mặt
+  const a = P(x - w * .4, z, yTop), b = P(x + w * .4, z, yTop); add(`<path d="M${a.join(' ')} L${b.join(' ')}" stroke="#18181C" stroke-width="3" opacity=".6"/>`);
+  return [x, z];
+}
+
+// ---------- nền trời ----------
+add(`<rect width="1920" height="1080" fill="${SKY}"/>`);
+for (let i = 0; i < 160; i++) { const x = (i * 733) % 1920, y = (i * 389) % 1080; add(`<circle cx="${x}" cy="${y}" r="${i % 7 ? 1 : 1.6}" fill="#55555E"/>`); }
+add(`<path d="M1180 120 a300 80 -10 1 1 600 -40" stroke="#34343C" stroke-width="16" fill="none"/>`);
+
+// ---------- lớp 4 vực, -10 u: xương sống tàu mẹ ----------
+{ const [x, z] = Wh(700, 520, -10); prism(x, z, [[-14, -1.4], [14, -1.4], [14, 1.4], [-14, 1.4]], 2.2, -12.2, '#74747F'); for (let k = -12; k <= 12; k += 3) prism(x + k, z, rect(0.7, 7), 0.8, -10.4, '#74747F'); }
+{ const [x, z] = Wh(1650, 700, -9); prism(x, z, rect(4, 9), 1.5, -10.5, '#74747F'); }
+fog(.5); // cộng dồn với hai lớp sương sau: lớp 4 chìm 75%, lớp 3 chìm 51%, lớp 2 chìm 15%
+// ---------- lớp 3 xác xa, -4,5 u ----------
+const L3 = [[1290, 700, 3.6, 2.6], [380, 720, 3.2, 2.6], [1560, 880, 3.4, 2.4], [300, 230, 3, 2.2], [980, 980, 3, 2]];
+L3.forEach(([sx, sy, w, d]) => slab(sx, sy, w, d, -4.5, 3, '#5E5E68'));
+fog(.42);
+// ---------- lớp 2 xác gần, -2 u ----------
+const VIET = [760, 620], JONAS = [1180, 360], KRILL = [1500, 700];
+const L2 = [[820, 760, 3.4, 2.6], [520, 430, 2.8, 2.2], [1200, 930, 3, 2.2], [150, 900, 2.6, 2.2]];
+L2.forEach(([sx, sy, w, d]) => slab(sx, sy, w, d, -2, 2, '#72727C'));
+fog(.15);
+
+// ---------- lớp 1: vật chơi ----------
+// lưới 1 u của lớp chơi, mờ, quanh vùng giữa
+add(`<g stroke="#A8A8B4" stroke-width="1" opacity=".13">`);
+for (let k = -16; k <= 16; k++) { const a = P(k, -16), b = P(k, 16), c = P(-16, k), d = P(16, k); add(`<path d="M${a.join(' ')} L${b.join(' ')} M${c.join(' ')} L${d.join(' ')}"/>`); }
+add(`</g>`);
+
+// bóng theo khoảng cách tới mặt nhận gần nhất trong 5 u
+function castShadow(x, z, width) {
+  let best = null;
+  for (const r of receivers) {
+    const d = -r[4]; if (d > 5) continue;
+    const lx = x + 0.16 * d, lz = z - 0.16 * d;
+    if (Math.abs(lx - r[0]) <= r[2] / 2 && Math.abs(lz - r[1]) <= r[3] / 2 && (!best || d < best.d)) best = { d, lx, lz, y: r[4], layer: r[5] };
+  }
+  if (!best) return null;
+  const s = Math.max(.4, 1 - best.d / 8), a = Math.max(.12, .6 * (1 - best.d / 6)), blur = 1.5 * best.d;
+  const [bx, by] = P(best.lx, best.lz, best.y);
+  add(`<filter id="b${Math.round(bx)}"><feGaussianBlur stdDeviation="${blur / 2}"/></filter><ellipse cx="${bx}" cy="${by}" rx="${width * s / 2}" ry="${width * s * .38 / 2}" fill="#050507" opacity="${a.toFixed(2)}" filter="url(#b${Math.round(bx)})"/>`);
+  LOG.push([Math.round(x * 10) / 10, Math.round(z * 10) / 10, best.layer, best.d]);
+  return { ...best, s, a, blur, bx, by };
+}
+function capsule(sx, sy, h, col, name) {
+  const H = h * U, w = .45 * U, y0 = sy - 18;
+  add(`<rect x="${sx - w / 2}" y="${y0 - H}" width="${w}" height="${H}" rx="${w / 2}" fill="#E4E4EA" stroke="#18181C" stroke-width="2"/><rect x="${sx - w / 2 + 6}" y="${y0 - H + 6}" width="${w - 12}" height="${w - 12}" rx="${(w - 12) / 2}" fill="${col}"/>`);
+  add(`<ellipse cx="${sx}" cy="${sy}" rx="34" ry="24" fill="none" stroke="${col}" stroke-width="2.5"/>`);
+  tag(sx + w / 2 + 8, y0 - H + 8, name, `cao ${String(h).replace('.', ',')} u`, col);
+}
+function shadowNote(sh, sx, sy, col) {
+  if (!sh) return;
+  add(`<path d="M${sx} ${sy} L${sh.bx} ${sh.by}" stroke="${col}" stroke-width="2" stroke-dasharray="4 6" opacity=".8"/>`);
+  const f = v => String(Math.round(v * 100)) + '%';
+  tag(sh.bx + 40, sh.by + 6, `Bóng trên lớp ${sh.layer} · d ${String(sh.d).replace('.', ',')} u`, `cỡ ${f(sh.s)}, đậm ${f(sh.a)}, nhòe ${String(Math.round(sh.blur * 10) / 10).replace('.', ',')} px`, LAYER[sh.layer]);
+}
+// Việt: có lớp 2 ngay dưới
+{ const [x, z] = Wh(...VIET); const sh = castShadow(x, z, 80); shadowNote(sh, ...VIET, '#F26B1D'); capsule(...VIET, 1.0, '#F26B1D', 'Việt PC-1'); }
+// Jonas: chỉ có lớp 3 dưới
+{ const [x, z] = Wh(...JONAS); const sh = castShadow(x, z, 86); shadowNote(sh, ...JONAS, '#1FB5D6'); capsule(...JONAS, 1.1, '#1FB5D6', 'Jonas PC-2'); }
+// bầy Sting Krill trên vực: không mặt nhận
+{ const pts = [[0, 0], [60, -30], [90, 30], [30, 50]]; for (const [dx, dy] of pts) { const [x, z] = Wh(KRILL[0] + dx, KRILL[1] + dy); const sh = castShadow(x, z, 40); add(`<ellipse cx="${KRILL[0] + dx}" cy="${KRILL[1] + dy - 28}" rx="21" ry="9" fill="#D08A80" stroke="#18181C" stroke-width="2"/>`); if (sh) shadowNote(sh, KRILL[0] + dx, KRILL[1] + dy, '#D08A80'); }
+  add(`<path d="M${KRILL[0] + 40} ${KRILL[1] + 70} v26 m-7 -9 l7 9 l7 -9" stroke="#D08A80" stroke-width="2" fill="none" opacity=".7"/>`);
+  tag(KRILL[0] + 60, KRILL[1] + 90, 'Sting Krill trên vực', 'không có mặt nhận trong 5 u: không bóng, chỉ dấu mờ', '#F09A88'); }
+// Driftmoth trên lớp 2 gần (bóng nhỏ, rõ)
+{ const base = [560, 330]; for (const [dx, dy] of [[0, 0], [50, -20], [-40, 20]]) { const [x, z] = Wh(base[0] + dx, base[1] + dy); castShadow(x, z, 54); add(`<ellipse cx="${base[0] + dx}" cy="${base[1] + dy - 40}" rx="27" ry="13" fill="#8FB3C9" stroke="#18181C" stroke-width="2"/>`); }
+  tag(base[0] + 60, base[1] - 70, 'Driftmoth x3', 'bóng nhỏ theo cỡ vật', '#A9D4EC'); }
+// Xác lớn lớp 1 (vật cản có va chạm)
+{ const [x, z] = Wh(1500, 260); castShadow(x, z, 300); prism(x, z, [[-1.6, -0.8], [1.5, -1], [1.7, 0.6], [-1.4, 0.9]], 1.2, 0, '#A8A8B2'); tag(1560, 330, 'Xác lớn · lớp 1', 'có va chạm, đổ bóng', '#FFFFFF'); }
+// vật nhặt lớp 1
+for (const [sx, sy] of [[960, 520], [640, 560]]) { const [x, z] = Wh(sx, sy); castShadow(x, z, 34); prism(x, z, rect(.3, .3), .3, .15, '#E8D27A'); }
+tag(985, 500, 'Vật nhặt · lớp 1', 'chỉ lớp 1 có viền sáng', '#F0E2A0');
+
+// ---------- lớp 0 tiền cảnh, +3 u: nhòe, tối, tự cắt khi che người ----------
+{ const [x, z] = Wh(1240, 300, 3.2);
+  add(`<filter id="b0f"><feGaussianBlur stdDeviation="2.5"/></filter><g filter="url(#b0f)">`);
+  prism(x, z, [[-1.6, -0.6], [1.8, -0.9], [1.4, 0.8], [-1.5, 0.7]], 0.35, 3, '#3A3A42', { ink: '#0E0E10' });
+  add(`</g>`);
+  // lớp 0 che thật, người chơi chỉ hiện viền màu slot xuyên qua
+  { const H = 1.1 * U, w = .45 * U, y0 = JONAS[1] - 18; add(`<rect x="${JONAS[0] - w / 2}" y="${y0 - H}" width="${w}" height="${H}" rx="${w / 2}" fill="none" stroke="#1FB5D6" stroke-width="3" stroke-dasharray="7 5"/>`); }
+  tag(1300, 150, 'Lớp 0 · +3 u', 'che thật nhân vật và tầm nhìn, người chơi hiện viền màu slot', LAYER[0]); tag(JONAS[0] + 33, JONAS[1] - 1.1 * U - 10, 'Jonas PC-2', 'bị lớp 0 che, hiện viền', '#1FB5D6'); }
+{ const [x, z] = Wh(1830, 1020, 3.2); add(`<g filter="url(#b0f)">`); prism(x, z, [[-1.4, -0.9], [1.5, -1], [1.2, 1], [-1.2, 0.9]], 0.35, 3, '#3A3A42', { ink: '#0E0E10' }); add(`</g>`); }
+
+// ---------- nhãn lớp tại chỗ ----------
+tag(820 - 120, 760 + 170, 'Lớp 2 · -2 u', 'xác gần, sương 15%, parallax 0,85', LAYER[2]);
+tag(380 - 160, 720 + 120, 'Lớp 3 · -4,5 u', 'xác xa, sương 45%, parallax 0,65', LAYER[3]);
+tag(40, 600, 'Lớp 4 · -10 u', 'xương sống tàu mẹ, sương 75%, parallax 0,4', LAYER[4]);
+
+// ---------- bảng lớp bên trái ----------
+{ const x0 = 28, y0 = 28, w = 330; add(`<rect x="${x0}" y="${y0}" width="${w}" height="232" rx="10" fill="#111114" fill-opacity=".88" stroke="#55555E"/>`);
+  add(`<text x="${x0 + 16}" y="${y0 + 30}" font-size="18" font-weight="700" fill="#FFFFFF">Hệ thống lớp sâu</text>`);
+  [['0', 'Tiền cảnh', '+3 u', 'che thật, hiện viền'], ['1', 'Lớp chơi', '0', 'duy nhất có luật chơi'], ['2', 'Xác gần', '-2 u', 'mặt nhận bóng chính'], ['3', 'Xác xa', '-4,5 u', 'bóng nhỏ, mờ'], ['4', 'Vực', '-10 u', 'không nhận bóng'], ['', 'Nền trời', 'vô cực', 'parallax 0,05']].forEach(([n, a, b, c], i) => {
+    const y = y0 + 58 + i * 28; add(`<rect x="${x0 + 16}" y="${y - 13}" width="14" height="14" fill="${LAYER[n] || '#55555E'}"/><text x="${x0 + 38}" y="${y}" font-size="14" font-weight="700" fill="#E8E8EE">${n ? 'Lớp ' + n : ''} ${a}</text><text x="${x0 + 170}" y="${y}" font-size="13" fill="#C8C8CF">${b}</text><text x="${x0 + 222}" y="${y}" font-size="12" fill="#9A9AA6">${c}</text>`); }); }
+add(`<text x="1900" y="1066" font-size="13" fill="#8A8A92" text-anchor="end">The Novent · graybox hệ thống lớp sâu · isometric (45, 45, 0) ortho Zmin · bóng: cỡ max(0,4, 1-d/8), đậm max(0,12, 0,6(1-d/6)), nhòe 1,5 px/u, chỉ khi d ≤ 5 u</text>`);
+document.getElementById('s').innerHTML = out; document.title = JSON.stringify(LOG);
+</script>
+</body></html>

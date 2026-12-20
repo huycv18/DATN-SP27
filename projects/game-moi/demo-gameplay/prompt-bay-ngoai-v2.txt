@@ -1,0 +1,34 @@
+EDIT the first attached image. It is a precise layout blockout of an in-game screenshot for a 2.5D co-op space salvage action game. Repaint it as a finished, polished in-game screenshot while keeping the layout EXACT. The second and third attached images are style references only (characters and creatures), never copy their white background or their labels.
+
+OUTPUT: exactly 1920x1080, landscape, same framing as the blockout. No cropping, no zoom, no reframing.
+
+=== LOCKED: DO NOT CHANGE ===
+1. Camera: orthographic camera tilted 45 degrees down, NOT rotated around the vertical axis. Straight top-down-tilted view like a high action RPG camera. No perspective, no vanishing point, no isometric diamond grid, no side view. Things farther north (higher on screen) are the same size as things near the bottom.
+2. Every object stays at the same screen position and the same pixel size as in the blockout. Scale reference: the orange player character is exactly 108 px tall (1 world unit). Do not enlarge any character or creature for readability.
+   - Orange player (Viet): 108 px tall, feet at about (798, 655).
+   - Teal-shouldered partner (Jonas): 119 px tall, feet at about (1122, 426).
+   - Moth creatures: wingspan 54 px each, 5 of them, top right, 3 inside the net.
+   - Net burst disc: ellipse about 324 x 229 px around the moths.
+   - Electric eel: body 216 px long, left middle, inside a red dashed warning ellipse about 540 x 382 px.
+   - Small shrimp swarm: 4 creatures, body 43 px each, bottom right, with a red dashed attack warning line about 432 px long pointing left.
+   - Manta ray creature: wingspan 97 px, bottom left of center, fleeing left.
+   - Hull plate being pulled: about 130 x 86 px, right of the player, connected by a cyan magnetic tether.
+   - Large wreck: about 650 px wide, top left, partly cut by the frame.
+   - Drifting rock hazard: about 216 px, left lower, with a dust trail ahead of it to the right.
+   - Pickups (scrap, a violet crystal, a block of ice): same spots and sizes.
+3. Ground discs (warning areas, net area, shadows) are flat ellipses lying on the play plane, width to height ratio 1.41. Keep their outlines and positions.
+4. HUD: keep every HUD element, its position and its Vietnamese text EXACTLY, character by character, including diacritics: "OXY", "Vạch đủ về", "187 · ~3:07 · x1,0", "TÚI", "56/80 · Nặng: -6% tốc độ, hao +6%", "GHIM: Mảnh lõi (hiếm)", "Còn hồi 82 Oxy", "△ Jonas", "61", "VÀNH ĐAI NGOÀI", "Dải Gần", "Mục tiêu: Sửa Khoang neo", "+3 Phế liệu", "+1 Băng", "Ember 240 u", "Beacon 85 u", "Lao từ", "Dùi xung", "Súng lưới · 6", "Cần: Phế liệu x4", "Ping 3", "E", "Kéo". You may restyle HUD panels into clean sci-fi flat UI (thin lines, semi-transparent dark indigo panels, cyan for oxygen, amber for bag), but the text must stay identical and readable. Remove the small footer caption at the bottom right.
+
+=== WHAT TO IMPROVE ===
+Art style, matching the attached references:
+- Characters: clean anime line art like the character reference, thin even ink lines about 2 px, flat colors with one shadow tone and a colored rim light. Seen from 45 degrees above: top of the helmet and shoulders visible.
+  - Viet: round helmet with clear visor showing his face and black hair in a bun, a small L-shaped antenna on the right of the helmet, a wide horizontal square oxygen tank on his back, orange (#F26B1D) and charcoal suit, chest strap. Jetpack firing short orange-white thrust puffs behind him. Holding a magnetic harpoon gun aimed at the hull plate.
+  - Jonas: rounded-square helmet with glasses visible inside, broad square shoulders, big hands, one tall vertical barrel oxygen tank, grey suit with teal (#1FB5D6) only on shoulders and helmet trim. Firing a net gun toward the moths.
+- Creatures exactly like the creature reference: pale translucent blue moths with a glowing teal (#80C5C8) body line, a dark navy electric eel with glowing light-blue stripes (now brightening and crackling because it is telegraphing an area shock), brown-red armored shrimp with orange glowing eyes, a dark purple manta with lilac spots.
+- Environment: deep indigo-violet space (#1E1C3D), faint stars, layered nebula fog that gets fainter with distance, a broken mothership ring far in the background, a few far hull fragments with no outlines. Wreck hull plates in low-saturation red, cream and beige with rust, chunky angular shapes, big clear shadow shapes, 3 tones per material plus a rim light. Thin ink outlines in a darker shade of the local color, never pure black.
+- Lighting like a moody top-down action game: one main light from the upper left, soft diagonal light shafts, a warm orange glow at the left edge from the home station airlock (the only warm light in the scene), bloom only on glowing things (tether, net, moths, eel stripes, pickups, warnings, thrusters). Each standing object casts a small sharp dark crimson (#60183A) shadow ellipse offset down-right.
+- Pickups have a soft yellow outline glow. The warning ellipse of the eel is a red-orange dashed ring on the plane with a faint red fill near the rim.
+
+Color budget: 80 to 90 percent of the screen is dark muted indigo. Saturated color only on meaningful things: Viet's orange suit, teal glow, pickups, warnings, UI signals. In grayscale the two players must still stand out from the background.
+
+Do not add any new objects, characters, creatures, text, logos or watermarks. No photorealism, no 3D render look, no pixel art.

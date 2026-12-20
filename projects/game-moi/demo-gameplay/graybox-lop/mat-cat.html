@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>The Novent - mặt cắt hệ thống lớp sâu</title>
+<style>html,body{margin:0;background:#000}svg{display:block}text{font-family:"Segoe UI",Arial,sans-serif}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+// Mặt cắt ngang (nhìn từ bên hông) của ../de-xuat-he-thong-lop-sau.md. Trục ngang và dọc cùng thang 1 u = 45 px.
+const S = 45, X0 = 880, Y0 = 300; // gốc: x = 0 u, độ cao 0 (lớp chơi)
+const X = u => X0 + u * S, Y = h => Y0 - h * S;
+let out = ''; const add = s => out += s;
+const txt = (x, y, s, t, o = {}) => add(`<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.w || 400}" fill="${o.c || '#E4E4EA'}" text-anchor="${o.a || 'start'}">${t}</text>`);
+const LAYERS = [
+  { n: 'Lớp 0 · Tiền cảnh', h: [2.5, 4], c: '#D4D4DA', info: '+2,5 tới +4 u · nhòe · parallax 1,25|che thật, người chơi hiện viền' },
+  { n: 'Lớp 1 · Lớp chơi', h: [-0.2, 0.2], c: '#FFFFFF', info: '0 u · duy nhất có luật chơi|va chạm, viền sáng' },
+  { n: 'Lớp 2 · Xác gần', h: [-2.5, -1.5], c: '#9FC7A0', info: '-1,5 tới -2,5 u · sương 15%|parallax 0,85 · mặt nhận bóng chính' },
+  { n: 'Lớp 3 · Xác xa', h: [-5, -4], c: '#9FB4D6', info: '-4 tới -5 u · sương 45%|parallax 0,65 · bóng nhỏ, mờ' },
+  { n: 'Lớp 4 · Vực', h: [-12, -8], c: '#B49FD0', info: '-8 tới -12 u · sương 75%|parallax 0,4 · không nhận bóng' },
+];
+add(`<rect width="1920" height="1080" fill="#18181D"/>`);
+txt(40, 52, 30, 'Mặt cắt ngang · Hệ thống lớp sâu', { w: 700, c: '#FFFFFF' });
+txt(40, 82, 16, 'Nhìn từ bên hông. Trục dọc là độ cao (u), trục ngang là khoảng cách (u), cùng thang 1 u = 45 px. Camera thật nhìn chéo 45 độ từ trên trái xuống.', { c: '#A8A8B4' });
+
+// dải lớp
+for (const L of LAYERS) {
+  const y1 = Y(L.h[1]), y2 = Y(L.h[0]);
+  add(`<rect x="${X(-12)}" y="${y1}" width="${25.5 * S}" height="${Math.max(4, y2 - y1)}" fill="${L.c}" opacity="${L.h[1] - L.h[0] < 1 ? .5 : .08}"/>`);
+  txt(40, (y1 + y2) / 2 - 8, 16, L.n, { w: 700, c: L.c }); L.info.split('|').forEach((t, i) => txt(40, (y1 + y2) / 2 + 10 + i * 15, 12, t, { c: '#A8A8B4' }));
+}
+// thước độ cao
+for (let h = 4; h >= -12; h -= 2) { add(`<path d="M${X(-12) - 8} ${Y(h)} h8" stroke="#77777F"/>`); txt(X(-12) - 14, Y(h) + 4, 12, (h > 0 ? '+' : '') + h + ' u', { a: 'end', c: '#8A8A94' }); }
+add(`<path d="M${X(-12)} ${Y(4.5)} V${Y(-12.5)}" stroke="#55555E"/>`);
+// giới hạn nhận bóng 5 u
+add(`<path d="M${X(-12)} ${Y(-5.2)} H${X(13.5)}" stroke="#E36A55" stroke-width="2" stroke-dasharray="10 7"/>`);
+txt(X(13.5), Y(-5.2) - 8, 14, 'Giới hạn nhận bóng 5 u', { a: 'end', w: 700, c: '#F09A88' });
+
+// mặt xác
+const slab = (a, b, h, c) => add(`<rect x="${X(a)}" y="${Y(h)}" width="${(b - a) * S}" height="${0.3 * S}" fill="${c}" stroke="#101013"/>`);
+slab(-9, -3, -2, '#7A7A84'); slab(5.5, 8.5, -2, '#7A7A84');
+slab(-1, 4.5, -4.5, '#5E5E68'); slab(-11, -6, -4.5, '#5E5E68');
+add(`<path d="M${X(-12)} ${Y(-9)} C${X(-4)} ${Y(-8)} ${X(6)} ${Y(-8.4)} ${X(13.5)} ${Y(-9.6)} L${X(13.5)} ${Y(-11.8)} L${X(-12)} ${Y(-11.8)}z" fill="#4A4A54" stroke="#101013"/>`);
+txt(X(1), Y(-10.4), 14, 'Thân tàu mẹ khổng lồ', { a: 'middle', c: '#C9BDE0' });
+// tiền cảnh
+add(`<rect x="${X(-2.5)}" y="${Y(3.4)}" width="${3.4 * S}" height="${0.35 * S}" fill="#3A3A42" stroke="#101013"/>`);
+
+// vật lớp 1 và bóng
+function caster(u, h, w, col, name, slabH, note) {
+  add(`<rect x="${X(u) - 0.45 * S / 2}" y="${Y(h)}" width="${0.45 * S}" height="${h * S}" rx="${0.45 * S / 2}" fill="#E4E4EA" stroke="#101013" stroke-width="2"/><circle cx="${X(u)}" cy="${Y(h) + 11}" r="7" fill="${col}"/>`);
+  txt(X(u) + 20, Y(h) + 4, 15, name, { w: 700, c: col });
+  if (slabH === null) { add(`<path d="M${X(u)} ${Y(0)} V${Y(-5.2)}" stroke="${col}" stroke-width="2" stroke-dasharray="3 6" opacity=".5"/>`); txt(X(u) + 14, Y(-3), 13, note, { c: '#F09A88' }); return; }
+  const d = -slabH, s = Math.max(.4, 1 - d / 8), a = Math.max(.12, .6 * (1 - d / 6)), lean = 0.16 * d;
+  add(`<path d="M${X(u)} ${Y(0)} L${X(u + lean)} ${Y(slabH)}" stroke="${col}" stroke-width="2" stroke-dasharray="5 5"/>`);
+  add(`<ellipse cx="${X(u + lean)}" cy="${Y(slabH) - 3}" rx="${w * s * S / 2}" ry="5" fill="#000" opacity="${(a + .15).toFixed(2)}"/>`);
+  add(`<path d="M${X(u) - 40} ${Y(0)} V${Y(slabH)}" stroke="#9A9AA6"/><path d="M${X(u) - 46} ${Y(0)} h12 M${X(u) - 46} ${Y(slabH)} h12" stroke="#9A9AA6"/>`);
+  txt(X(u) - 50, (Y(0) + Y(slabH)) / 2 + 4, 13, 'd ' + String(d).replace('.', ',') + ' u', { a: 'end', c: '#C8C8CF' });
+  txt(X(u + lean) + w * s * S / 2 + 10, Y(slabH) - 6, 13, `bóng ${Math.round(s * 100)}% · đậm ${Math.round(a * 100)}%`, { c: '#E4E4EA' });
+}
+caster(-6, 1.0, 0.9, '#F26B1D', 'Việt · lớp 1', -2);
+caster(2, 1.1, 0.9, '#1FB5D6', 'Jonas · lớp 1', -4.5);
+caster(10.5, 0.4, 0.4, '#D08A80', 'Sting Krill', null, 'không mặt nhận trong 5 u → không bóng');
+add(`<path d="M${X(-12)} ${Y(0)} H${X(13.5)}" stroke="#FFFFFF" stroke-width="2" opacity=".6"/>`);
+
+// ánh sáng và camera
+add(`<g stroke="#FFE7A0" stroke-width="2" opacity=".7">${[-10, -7, -4].map(u => `<path d="M${X(u)} ${Y(4.2)} l${0.16 * 2.4 * S} ${2.4 * S}"/>`).join('')}</g>`);
+txt(X(-8.6), Y(2.1), 13, 'Ánh sáng chính trên trái, gần thẳng đứng', { c: '#FFE7A0' }); txt(X(-8.6), Y(2.1) + 16, 13, 'bóng lệch 0,16 u mỗi 1 u sâu', { c: '#FFE7A0' });
+add(`<g opacity=".55" stroke="#7FE8FF" stroke-width="1.5" stroke-dasharray="6 6">${[0, 3, 6].map(u => `<path d="M${X(u - 4)} ${Y(4.5)} L${X(u + 6)} ${Y(-5.5)}"/>`).join('')}</g>`);
+txt(X(6.5), Y(4.2), 13, 'Tia nhìn camera nghiêng 45 độ (ortho, song song)', { c: '#7FE8FF' });
+txt(X(6.5), Y(4.2) + 17, 13, 'mỗi 1 u sâu hơn: hình lệch xuống 76 px trên màn', { c: '#A8E8F4' });
+
+// biểu đồ bóng theo d
+{ const gx = 1500, gy = 640, gw = 360, gh = 230; add(`<rect x="${gx - 40}" y="${gy - 60}" width="${gw + 70}" height="${gh + 150}" rx="10" fill="#111114" stroke="#44444C"/>`);
+  txt(gx - 10, gy - 30, 17, 'Bóng theo khoảng cách d', { w: 700, c: '#FFFFFF' });
+  add(`<path d="M${gx} ${gy} V${gy + gh} H${gx + gw}" stroke="#77777F" fill="none"/>`);
+  for (let d = 0; d <= 6; d++) { add(`<path d="M${gx + d * gw / 6} ${gy + gh} v6" stroke="#77777F"/>`); txt(gx + d * gw / 6, gy + gh + 20, 12, d + ' u', { a: 'middle', c: '#8A8A94' }); }
+  for (const v of [0, .5, 1]) txt(gx - 8, gy + gh - v * gh + 4, 12, Math.round(v * 100) + '%', { a: 'end', c: '#8A8A94' });
+  const curve = f => Array.from({ length: 51 }, (_, i) => { const d = i * 5 / 50; return `${gx + d * gw / 6} ${gy + gh - f(d) * gh}`; }).join(' L');
+  add(`<path d="M${curve(d => Math.max(.4, 1 - d / 8))}" stroke="#7FE8FF" stroke-width="3" fill="none"/><path d="M${curve(d => Math.max(.12, .6 * (1 - d / 6)))}" stroke="#F2B34A" stroke-width="3" fill="none"/>`);
+  add(`<path d="M${gx + 5 * gw / 6} ${gy} V${gy + gh}" stroke="#E36A55" stroke-dasharray="6 5"/>`); txt(gx + 5 * gw / 6 + 6, gy + 16, 12, 'tắt ở 5 u', { c: '#F09A88' });
+  for (const [d, n] of [[2, 'lớp 2'], [4.5, 'lớp 3']]) { add(`<circle cx="${gx + d * gw / 6}" cy="${gy + gh - Math.max(.4, 1 - d / 8) * gh}" r="5" fill="#7FE8FF"/>`); txt(gx + d * gw / 6, gy + gh + 38, 12, n, { a: 'middle', c: '#C8C8CF' }); }
+  txt(gx, gy + gh + 62, 13, 'Cỡ = max(0,4, 1 - d/8)', { c: '#7FE8FF' }); txt(gx, gy + gh + 80, 13, 'Đậm = max(0,12, 0,6(1 - d/6))', { c: '#F2B34A' }); }
+
+document.getElementById('s').innerHTML = out;
+</script>
+</body></html>
