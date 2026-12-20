@@ -76,7 +76,8 @@ export function chayNguoi(cfg, ch, kb, N, map, p, rng) {
   // Trừ Oxy theo thời gian hoặc đòn. Về 0 thì ngạt: có đồng đội thì có thể được cứu, không thì bị kéo về.
   const ngat = () => {
     const pCuu = 1 - (1 - cfg.coop.pCuuMoiDongDoi) ** (N - 1);
-    if (rng() < pCuu) { t += O.ngat / 2; oxy = O.oxyThoatNgat; cuu = true; return false; }
+    // Sơ cứu (Player.tsv): giữ F giuSoCuu giây, người Ngạt nhận nửa Oxy người cứu lúc bắt đầu giữ (thay oxyThoatNgat 30). Oxy người cứu = max(ngưỡng, tỉ lệ x bình) [GIẢ ĐỊNH]
+    if (rng() < pCuu) { t += O.ngat / 2 + O.giuSoCuu; oxy = O.tiLeChia * Math.max(O.nguongNguoiCuu, O.oxyNguoiCuuTiLe * C.binh); cuu = true; return false; }
     t += O.ngat; return true;
   };
   const tieu = (giay, dmg = 0) => {

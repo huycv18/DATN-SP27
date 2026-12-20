@@ -38,7 +38,7 @@ Cập nhật lần cuối: 2026-11-20, sau đợt 9 (giờ giao thương khung D
 |---|---|---|
 | Túi bậc 0 đến 4 (Khối) | 80, 100, 126, 168, 216 | (G) log 54, sim chuyến |
 | Bình Oxy bậc 0 đến 4 | 330, 450, 600, 780, 1000. 1 Oxy hao trong 1 giây ở mức nền | (G) log 54 |
-| Ngạt | 12 giây chờ cứu, sau đó bị kéo về và giữ 1 món. Chia Oxy không xuống dưới sàn 20 | `nguoi-choi.md`, (G) log 11, 41, 57 |
+| Ngạt | 12 giây chờ cứu, sau đó bị kéo về và giữ 1 món. Cứu bằng Sơ cứu: giữ F 3 giây, tầm 1,5 u, người cứu từ 60 Oxy, người Ngạt nhận nửa Oxy người cứu. Chia Oxy chỉ cho đồng đội còn tỉnh, không xuống dưới sàn 20 | `nguoi-choi.md`, (G) log 11, 41, 57, (L) DECISIONS 2026-12-20 Sơ cứu |
 | Oxy hồi từ vật tiêu hao | Không quá 25% dung lượng bình mỗi chuyến, tối đa 2 bình Oxy nhỏ | (G) log 72 |
 | Hệ số co-op lượng nhặt k(N) | 1 cộng a nhân (N trừ 1). a bằng 0,30 ở Vành đai ngoài, 0,25 ở Vành đai trong, 0,38 ở Vùng trung tâm | (S) `map.md` 3.8 |
 | Giờ giao thương chương 1, 1 người | Thùng = 0,4 kiện. Danh mục tối đa 4 loại hàng. Số tàu theo số người 1, 2, 3, 4: 25, 55, 55, 60, 3 cửa neo ở mọi số người, đến trong cửa sổ 225 giây. Chờ ngoài 20 giây. Trần giờ giao thương 300 giây. Kiên nhẫn Loose Bolt 60, Vừa 45, Tàu vội 30 giây. Tip tối đa 25% giá thùng nhân kiên nhẫn còn lại. Bơm khí: 50% tàu bật lúc cập, hồi 25% kiên nhẫn, cộng 10 Tally. Giờ giao thương đầu tiên 2 tàu Loose Bolt | (S) sim GD-054 cho số tàu, (G) GD-051 cho trần giờ giao thương, bơm khí, giờ giao thương đầu (ước). sim GD-054 vòng 2 |

@@ -13,7 +13,7 @@ STT	Group	Event Name	When To Send	Event Params Key	Description	Value Type	Phiên
 12	Trip	player_dash	Lướt	player_id\noxy_cost	Lướt có thành cách đi chính không	string\nfloat	MVP
 13	Trip	player_choking_start	Oxy về 0	player_id\nx\nbag_value	Tỉ lệ người chơi bị ngạt	string\nfloat\nfloat	MVP
 14	Trip	player_choking_end	Hết ngạt	player_id\nresult (rescued, recovered, pulled_back)\nkept_item	Co-op cứu được bao nhiêu	string\nstring\nstring	MVP
-15	Trip	player_oxy_share	Chia Oxy xong	from\nto\namount	Chia Oxy cho đồng đội nhiều hay ít	string\nstring\nfloat	MVP
+15	Trip	player_oxy_share	Chia Oxy xong (cho đồng đội còn tỉnh)	from\nto\namount	Chia Oxy cho đồng đội nhiều hay ít	string\nstring\nfloat	MVP
 16	Trip	recall_start	Bắt đầu giữ Recall Beacon	player_id\nbeacon_id	Số lần giữ Recall Beacon	string\nstring	MVP
 17	Trip	recall_end	Xong hoặc hủy	player_id\ndone\ncancel_reason	Recall có bị hủy quá nhiều không	string\nbool\nstring	MVP
 18	Trip	branch_enter	Vào map nhánh	player_id\nbranch_id\nvia (gate, skiff)	Vào map nhánh bằng cổng hay Skiff	string\nstring\nstring	MVP
@@ -72,5 +72,7 @@ STT	Group	Event Name	When To Send	Event Params Key	Description	Value Type	Phiên
 71	UX	ux_dead_end	Đứng yên ở một màn trên 20 giây	screen_id\nidle_seconds	Màn nào làm người chơi bí	string\nfloat	MVP
 72	Port	air_pump_done	Bơm khí xong	player_id\nship_type\npatience_gain_pct\ntally	Việc phụ có được làm không	string\nstring\nfloat\nint	MVP
 73	Port	port_player_idle	Kết thúc giờ giao thương, mỗi người một dòng	player_id\nidle_seconds\nshift_seconds	Mỗi người rảnh tối đa 30% khi người chơi trễ 2 giây. Rảnh là lúc không có thùng nào chờ nhặt, không đang cầm thùng, không có tàu chờ bơm khí	string\nfloat\nfloat	MVP
-74	Mọi nhóm	(trường chung)	Kèm mọi sự kiện ở trên	session_id\nworld_id\nworld_seed\nbuild\nt\nplay_seconds_total\nday\nchapter\nn_players\nslot	Ghi ra file JSON Lines cục bộ mỗi phiên, không gửi mạng. Sự kiện do host nắm thì chỉ máy host ghi, sự kiện của người chơi thì máy nào tự ghi máy đó, gộp theo session_id	string\nstring\nint\nstring\nfloat\nfloat\nint\nint\nint\nint	MVP
+74	Trip	player_first_aid_start	Người cứu bắt đầu Sơ cứu (host nhận)	rescuer\ntarget\noxy_truoc	Cứu người Ngạt có được dùng không	string\nstring\nfloat	MVP
+75	Trip	player_first_aid_end	Sơ cứu xong hoặc hủy	rescuer\ntarget\noxy_truoc\noxy_chia\nresult (done, cancel)	Người cứu mất bao nhiêu Oxy, hủy vì sao	string\nstring\nfloat\nfloat\nstring	MVP
+76	Mọi nhóm	(trường chung)	Kèm mọi sự kiện ở trên	session_id\nworld_id\nworld_seed\nbuild\nt\nplay_seconds_total\nday\nchapter\nn_players\nslot	Ghi ra file JSON Lines cục bộ mỗi phiên, không gửi mạng. Sự kiện do host nắm thì chỉ máy host ghi, sự kiện của người chơi thì máy nào tự ghi máy đó, gộp theo session_id	string\nstring\nint\nstring\nfloat\nfloat\nint\nint\nint\nint	MVP
 	Ref				Bản đủ: ky-thuat.md mục 2.4. Sự kiện của tính năng Sau MVP chỉ ghi khi tính năng có trong build		MVP

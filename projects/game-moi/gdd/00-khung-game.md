@@ -162,7 +162,7 @@ Một ngày (từ trong game: "ngày", trong truyện là một chu kỳ trạm)
 - K24 (G): sau cảnh kết game về menu chính. Bản lưu nằm ở ngày cuối với mọi mốc truyện đã xong, Ember còn ở neo để chơi tự do, không có nội dung mới. Cảnh kết không phát lại khi vào bản lưu, xem lại được từ Sổ tay.
 - K25 (G): "qua chương" chỉ có một nghĩa. Chương đóng và vùng mới mở khi mốc đóng chương của truyện xong. Mốc đóng chương chỉ kích hoạt khi giai đoạn động cơ của chương đó đã lắp. Kinh tế và trạm không có cổng chương riêng, các mốc kinh tế khác chỉ là gợi ý tiến độ.
 - K26 (G): Oxy hồi từ vật tiêu hao trong một chuyến không quá 25% dung lượng bình của người đó. Vật tiêu hao hồi Oxy không dùng được khi đang ngạt và không hồi vượt dung lượng.
-- K27 (G): người đang ngạt không trao và không thả được đồ. Đồng đội cứu bằng chia Oxy, không vét túi hộ.
+- K27 (G): người đang ngạt không trao và không thả được đồ. Đồng đội cứu bằng Sơ cứu (C6), không vét túi hộ.
 
 ## 6. Co-op (khung)
 
@@ -176,7 +176,7 @@ Co-op không phải pillar (Lead chốt bảng 5 pillar đúng như Dave the Div
 - C3 (G): dùng chung cả nhóm: trạm, kho, Tally, nâng cấp trạm, cấp trang bị, bản thiết kế, bản đồ, tiến trình truyện, Hạng cảng. Riêng từng người: Oxy, túi đồ trong chuyến, dụng cụ đang mang.
 - C4 (G): nâng cấp trang bị mua một lần cho cả nhóm, mọi bộ đồ cùng lên cấp. Lý do: bạn vào giữa chừng không bị yếu, một ví chung, ít màn hình.
 - C5 (G): chuyến bắt đầu khi mọi người đang online đã xác nhận ở cửa khí. Ai không đi thì chọn ở lại trạm và vẫn dùng được xưởng, khoang nuôi. Ai không trả lời trong 30 giây thì tính là ở lại. Ngoài không gian mỗi người tự do tách nhau, mỗi người một màn hình.
-- C6 (G): mỗi người kết thúc chuyến riêng. Người ngạt được đồng đội chia Oxy để cứu. Chuyến kết thúc khi người cuối cùng đã về hoặc bị kéo về.
+- C6 (G, cách cứu đổi theo Lead 2026-12-20): mỗi người kết thúc chuyến riêng. Người ngạt được đồng đội Sơ cứu (giữ F 3 giây, người cứu từ 60 Oxy, Oxy người cứu chia đôi). Chia Oxy chỉ dùng cho đồng đội còn tỉnh. Chuyến kết thúc khi người cuối cùng đã về hoặc bị kéo về.
 - C9 (G): người đã về trạm (về sớm hoặc bị kéo về) không ra lại trong cùng chuyến. Trong lúc chờ, người đó làm việc trạm: xưởng (chế trước hàng cần chế cho danh mục), khoang nuôi, sửa khoang, và xem được vị trí đồng đội. Lý do không cho ra lại: về trạm nạp đầy Oxy rồi ra lại sẽ phá giới hạn Oxy (K1).
 - C10 (G): rời phiên hoặc mất kết nối giữa chuyến không phải là đường về an toàn. Khách mất kết nối được giữ chỗ 15 giây, quá hạn thì tính như bị kéo về (K2, chỉ giữ 1 món). Khách chủ động rời giữa chuyến cũng tính như bị kéo về. Host thoát thì phiên kết thúc và thế giới trở về điểm lưu gần nhất (K23). Chơi một mình thoát giữa chuyến thì mất đồ trong chuyến và chuyến đó vẫn tính vào hạn 2 chuyến theo K23.
 - C7 (G): không tạm dừng toàn cục khi có từ 2 người. Mở menu không dừng thời gian. Chơi một mình được tạm dừng.

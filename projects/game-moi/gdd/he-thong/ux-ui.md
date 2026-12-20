@@ -21,7 +21,7 @@ Gồm 30 màn, HUD ngoài không gian và trong giờ giao thương, bảng phí
 | Input | Bàn phím chuột và gamepad (Xbox, PlayStation, Steam Deck), đổi phím, glyph tự đổi theo thiết bị | MVP |
 | FTUE chương 1 | 37 bước T01 đến T37, mỗi bước một ý, tắt sau hành động đầu có ý nghĩa, gợi ý không chặn màn | MVP |
 | Tạm dừng | Một mình có tạm dừng, từ 2 người không tạm dừng toàn cục (C7) | MVP |
-| Strings | 287 key tiếng Việt, mỗi key một giới hạn ký tự, máy kiểm bằng `ux/kiem-ux.mjs` | MVP |
+| Strings | 303 key tiếng Việt, mỗi key một giới hạn ký tự, máy kiểm bằng `ux/kiem-ux.mjs` | MVP |
 | Chế độ giảm nhấp nháy và rung, chuyển "giữ" thành "bật" | Tùy chọn trợ năng | giảm nhấp nháy MVP, "bật" Sau MVP |
 
 ## Danh mục sơ bộ (để vai khác đọc)
@@ -33,7 +33,7 @@ Gồm 30 màn, HUD ngoài không gian và trong giờ giao thương, bảng phí
 ## 1. Mục đích với người chơi
 
 - Cảm thấy: nhìn một lần biết mình còn bao lâu và có đủ về không, giao thùng xong thấy Tally và tip bay lên ngay, bước vào trạm thấy mọi việc cần làm đứng yên trên mặt bằng, không phải mở menu mới thấy.
-- Quyết định mà giao diện phải hỗ trợ: đi tiếp hay về (vạch "đủ về", thời gian còn), tham hay nhẹ túi (thanh tải và mốc 60%), ghim món nào, chia Oxy cho bạn hay giữ, bán loại hàng nào và bao nhiêu thùng (danh mục bán), tàu nào giao trước (thanh kiên nhẫn).
+- Quyết định mà giao diện phải hỗ trợ: đi tiếp hay về (vạch "đủ về", thời gian còn), tham hay nhẹ túi (thanh tải và mốc 60%), ghim món nào, sơ cứu hay chia Oxy cho bạn hay giữ, bán loại hàng nào và bao nhiêu thùng (danh mục bán), tàu nào giao trước (thanh kiên nhẫn).
 - Pillar: P1 (Oxy là số đọc được, không ẩn), P2 (mặt bằng trạm là giao diện chính của nửa ở nhà, mỗi khoang sửa xong đổi hình), P3 (giao diện giống nhau với 1 đến 4 người, thêm người là thêm hàng đồng đội).
 - 30 giây đầu (một mình, thế giới mới): xem cảnh tỉnh dậy (bỏ qua được), đi tới điểm sáng trong trạm tối bằng W A S D, thấy dòng mục tiêu "Sửa Khoang neo" ở góc, ra cửa khí, bay tới vòng sáng đầu tiên, thấy thanh Oxy tụt và vạch "đủ về" nhích theo.
 
@@ -156,10 +156,10 @@ Câu thứ nhất nói đang ở đâu, câu thứ hai nói làm được gì, c
 | UI-19 | Ở: Sổ tay chung của nhóm. Làm: đọc mục tiêu hiện tại, mốc đã xong, manh mối đã nhặt, cách chơi. Về: Esc về trạm. | Đọc mục tiêu hiện tại |
 | UI-21 | Ở: phòng nghiên cứu. Làm: chọn mẫu và đổi sang bản thiết kế. Về: Esc về trạm. | Bấm Nghiên cứu |
 | UI-22 | Ở: khoang sinh quyển. Làm: thả con vào ô, cho ăn, lấy sản phẩm. Về: Esc về trạm. | Cho ăn |
-| UI-30 | Ở: ngoài không gian, thấy Oxy, túi, dụng cụ, la bàn, đồng đội. Làm: bay, hãm, lướt, nhặt, khai thác, bắn, kết nhanh, chia Oxy, trao đồ, dùng vật tiêu hao, ping bằng bánh ping (HUD-16). Về: bay vào cửa khí hoặc giữ F ở Recall Beacon. | Bay |
+| UI-30 | Ở: ngoài không gian, thấy Oxy, túi, dụng cụ, la bàn, đồng đội. Làm: bay, hãm, lướt, nhặt, khai thác, bắn, kết nhanh, sơ cứu đồng đội Ngạt, chia Oxy, trao đồ, dùng vật tiêu hao, ping bằng bánh ping (HUD-16). Về: bay vào cửa khí hoặc giữ F ở Recall Beacon. | Bay |
 | UI-31 | Ở: túi đồ, thời gian vẫn chạy. Làm: xem tải, thả đồ (đang ngạt không thả được), ghim một món. Về: Tab hay Esc đóng. | Ghim một món |
 | UI-33 | Ở: bản đồ phần đã đi trong chuyến này. Làm: xem Ember, Recall Beacon, lối vào map nhánh đã thấy, đồng đội. Về: M hay Esc đóng. | Nhìn đường về |
-| UI-34 | Ở: bị ngạt, còn 12 giây. Làm: chọn món ghim (đang ngạt không trao và không thả đồ), chờ đồng đội chia Oxy hoặc bay tới cửa khí. Về: không có nút thoát, Esc không làm gì, màn tự kết thúc khi được cứu, chạm cửa khí hay hết giờ. | Chọn món ghim hoặc bay |
+| UI-34 | Ở: bị ngạt, còn 12 giây. Làm: chọn món ghim (đang ngạt không trao và không thả đồ), chờ đồng đội sơ cứu (giữ F 3 giây cạnh bạn) hoặc bay tới cửa khí. Về: không có nút thoát, Esc không làm gì, màn tự kết thúc khi được cứu, chạm cửa khí hay hết giờ. | Chọn món ghim hoặc bay |
 | UI-35 | Ở: cảnh bị kéo về. Làm: xem món giữ, món mất và vật nhiệm vụ về chỗ cũ. Về: bấm Tiếp tục sau 1,5 giây. | Bấm Tiếp tục |
 | UI-36 | Ở: về an toàn. Làm: xem tóm tắt chuyến, túi đã vào kho. Về: bấm tiếp. | Bấm Tiếp tục |
 | UI-40 | Ở: trong giờ giao thương, thấy giờ giao thương, Tally, tàu ở các cửa neo và danh mục còn. Làm: nhặt thùng ở ô quầy, mang tới đúng cửa neo, giao, bơm khí cho tàu đang chờ. Về: không thoát giữa giờ giao thương, một mình dùng Esc để tạm dừng. | Giao một thùng đúng cửa neo |
@@ -196,7 +196,7 @@ Trống: không có dữ liệu để hiện. Đang tải: chờ máy hoặc m�
 | UI-30 | Không áp dụng, HUD luôn có Oxy | Vào chuyến: nạp tối 0,3 giây | Oxy, túi, dụng cụ, la bàn, đồng đội | Mất kết nối: biểu tượng mạng cạnh tên mình, nhân vật bất tử 15 giây | Túi đầy hay Oxy thấp: viền và nhãn tương ứng |
 | UI-31 | Túi rỗng: chữ Túi trống | Không áp dụng, dữ liệu cục bộ | Danh sách theo nhóm, thanh tải, món ghim | Không nhặt được: dòng Túi đầy | Chạm 100% tải: thanh đầy kèm chữ Đầy |
 | UI-33 | Chưa đi đâu: chỉ Ember và vòng quanh nhân vật | Không áp dụng | Phần đã đi, Recall Beacon, lối map nhánh, đồng đội | Vùng nhiễu (Sau MVP): màn nhiễu và chữ "Mất tín hiệu" | Không áp dụng |
-| UI-34 | Túi rỗng: chữ "Không có gì để mất", đồng hồ vòng vẫn chạy | Không áp dụng | Đồng hồ vòng 12 giây, danh sách món, nút ghim, ghi chú "Ghim giữ lại 1 đơn vị" | Mất kết nối: đồng hồ tạm dừng tối đa 15 giây, hiện "Giữ chỗ" | Đang được chia Oxy: đồng hồ dừng kèm "Đang được chia Oxy". Đang ngạt: nút thả và trao mờ kèm "Đang ngạt: không trao, không thả đồ". Hết giờ: sang UI-35 |
+| UI-34 | Túi rỗng: chữ "Không có gì để mất", đồng hồ vòng vẫn chạy | Không áp dụng | Đồng hồ vòng 12 giây, danh sách món, nút ghim, ghi chú "Ghim giữ lại 1 đơn vị" | Mất kết nối: đồng hồ tạm dừng tối đa 15 giây, hiện "Giữ chỗ" | Đang được sơ cứu: đồng hồ vẫn chạy kèm "Đồng đội đang sơ cứu", đồng hồ hết giữa lúc giữ thì sang UI-35 và không nhận Oxy. Sơ cứu xong thì người Ngạt nhận nửa Oxy người cứu và màn kết thúc. Đang ngạt: nút thả và trao mờ kèm "Đang ngạt: không trao, không thả đồ". Hết giờ: sang UI-35 |
 | UI-35 | Túi trống: chữ "Không mất gì" | Cảnh kéo 1,5 giây | Hai cột Giữ và Mất, dòng "Vật nhiệm vụ về chỗ cũ" nếu có | Không áp dụng, màn tự kết thúc | Không áp dụng |
 | UI-36 | Chuyến trống: chữ "Chuyến trống" | Đổ túi vào kho: thanh ngắn | Tóm tắt vật nhặt, mẫu, thời gian, Oxy còn, biểu tượng "Đã lưu" khi tự lưu sau chuyến | Kho đồng bộ lỗi: Thử lại, túi giữ nguyên | Không áp dụng |
 | UI-40 | Chưa có tàu cập: "Chờ tàu đầu tiên" | Sinh lịch giờ giao thương, Thông dịch viên đóng thùng: màn tối ngắn | Giờ giao thương, Tally, tip, điểm cảng, số tàu, danh mục còn, thùng đang cầm, tàu ở cửa neo | Mất kết nối host: banner kèm "Mất kết nối", giờ giao thương tạm dừng cho người đó. Giao sai cửa neo: thùng ở lại tay, hiện "Sai cửa neo, tàu gọi thùng khác" (HCH-06) | Tay đang cầm thùng: biểu tượng đầy cạnh thùng, bấm nhặt thì hiện "Tay đang bận, mỗi lần 1 thùng". Một loại hết hàng: mục xám kèm "Hết". Dưới 30 giây giờ giao thương: số đậm kèm biểu tượng đồng hồ |
@@ -220,14 +220,14 @@ Ba phần tử luôn hiện: Oxy (HUD-01 và HUD-02), túi (HUD-03 và HUD-04), 
 | HUD-04 | Món ghim | Dưới HUD-03 | Luôn | Biểu tượng ghim và biểu tượng món đang ghim. Chưa ghim hiện "Chưa ghim" cùng gợi ý phím. Ghim tự đổi (vật hiếm nhất vừa nhặt) hiện thông báo "Đã ghim ..." | Biểu tượng ghim |
 | HUD-05 | Đai dụng cụ | Dưới giữa | Luôn | 3 đến 5 ô theo bậc đai (`nguoi-choi.md` T-DUNGCU, MVP 3 và 4 ô), ô đang cầm to hơn kèm phím 1 đến 5. Hiện hồi chiêu dạng vòng quay, độ nóng của Dùi xung, số Lưới cuộn còn lại khi cầm Súng lưới | Số phím, vòng hồi chiêu |
 | HUD-06 | La bàn viền | Mép màn hình | Khi mục tiêu nằm ngoài màn | Mũi tên ở mép: Ember (luôn), Recall Beacon đã thấy, đồng đội (hình slot), điểm ping. Mũi tên kèm khoảng cách bằng u tính trên mặt đất, không đo theo màn hình. Khi đội xa hơn ngưỡng co-op, camera đứng ở Zmax và giữ người của máy trong 60% giữa màn (`ky-thuat.md` luật 42): mũi tên đồng đội nằm trong lề an toàn, người đang Ngạt thêm biểu tượng Ngạt và đồng hồ vòng để người ở xa nhìn ra cần cứu. Đòn từ kẻ địch ngoài màn có mũi tên chỉ báo riêng ở mép ngay từ đầu pha báo trước (vàng hay đỏ theo mức đòn, đòn lớn dùng mũi tên đôi, kèm âm định hướng). Hazard của map cũng có chỉ báo mép theo `map.md` mục 3.5: Mảnh trôi (MVP) mũi tên theo hướng tới và tiếng có hướng trái phải, 1 giây trước khi vào màn. Dòng đá vụn (Sau MVP) là vạch đỏ theo làn ở mép, 2 giây trước đợt. Bùng tinh vân (Sau MVP) chỉ báo cùng lúc túi khí sáng dần khi cách mép dưới 5 u. Mũi tên Ember có hình trạm, Beacon có hình tháp. Hướng mũi tên theo trục màn hình của camera isometric (đợt 11): vector mặt phẳng (dX, dZ) từ người chơi ra màn hình ở (sx, sy) = ((dX - dZ) x 76,4 và (dX + dZ) x 54) px ở 1080p, nên +X chỉ lên phải, +Z lên trái, -X xuống trái, -Z xuống phải. Mũi tên đặt tại giao của tia từ tâm màn với khung lề an toàn. Mũi tên chỉ tới vị trí chiếu của mục tiêu trên màn hình, không theo góc trên mặt phẳng: trục dọc bị nén (54 so với 76,4 px mỗi u), nên mục tiêu ở góc 45 độ trên mặt phẳng, như (+X, +Z) ra thẳng lên trên màn, không phải xéo 45 độ. Tỉ lệ dọc trên ngang của tia là 54 chia 76,4 bằng 0,707. Ví dụ Ember ở -X cách 240 u: tia xuống trái, khung 1280x720 lề 64 x 36 px có nửa cao 324 px, nên chạm mép dưới tại 324 chia 0,707 bằng 458 px bên trái tâm, tức mũi tên ở (182, 684) góc dưới trái. Khoảng cách vẫn là u mặt phẳng, căn bậc hai của dX bình cộng dZ bình, không đo theo màn hình. Hai mũi tên chồng nhau hoặc chồng HUD thì trượt dọc mép tới chỗ trống, HUD không đổi chỗ. Thứ tự ưu tiên khi hết chỗ: đòn, đồng đội Ngạt, Ember, Beacon, ping. Mảnh trôi H01 trôi theo +X nên vào màn từ mép dưới trái đi lên phải | Hình riêng từng loại, không chỉ màu |
-| HUD-07 | Đồng đội | Mép trái, dưới HUD-04 | Từ 2 người | Tối đa 3 hàng: hình slot, tên, thanh Oxy nhỏ, trạng thái (Ngạt có đồng hồ vòng, Được chia Oxy, Đã về), biểu tượng mạng ba mức (ổn, trễ, Giữ chỗ có đồng hồ 15 giây, quá hạn tính như bị kéo về theo C10). Người chia Oxy thấy mốc sàn 20 trên thanh Oxy của mình, chạm sàn thì dừng chia và hiện "Dừng chia: giữ lại {n} Oxy" | Hình slot, chữ trạng thái |
+| HUD-07 | Đồng đội | Mép trái, dưới HUD-04 | Từ 2 người | Tối đa 3 hàng: hình slot, tên, thanh Oxy nhỏ, trạng thái (Ngạt có đồng hồ vòng, Đang được sơ cứu, Được cứu, Được chia Oxy, Đã về), biểu tượng mạng ba mức (ổn, trễ, Giữ chỗ có đồng hồ 15 giây, quá hạn tính như bị kéo về theo C10). Người chia Oxy thấy mốc sàn 20 trên thanh Oxy của mình, chạm sàn thì dừng chia và hiện "Dừng chia: giữ lại {n} Oxy". Người cứu thấy mốc 60 trên thanh Oxy của mình khi có đồng đội Ngạt trong 8 u (cần từ 60 Oxy để sơ cứu) | Hình slot, chữ trạng thái |
 | HUD-08 | Số ping còn lại | Dưới phải | Khi có ping đang hiện | "Ping 3" giảm dần, hết thì "0", ping hiện 8 giây trong thế giới và ở La bàn nếu ngoài màn | Chữ |
 | HUD-09 | Thông báo nhặt | Phải, dưới HUD-13 | Khi nhặt | Tối đa 3 dòng, 32 ký tự, gộp loại ("+3 Phế liệu"). Vật hiếm có viền và hình riêng theo bậc | Viền, hình bậc |
 | HUD-10 | Lời nhắc thao tác | Cạnh nhân vật | Khi có đích tương tác | Phím theo thiết bị và động từ ngắn ("E Kéo"). Nhiều đích thì hiện đích ưu tiên theo `nguoi-choi.md` 2.5 và một chấm "+1". Lối map nhánh thiếu điều kiện hiện chữ nêu thiếu gì ("Cần {tool} để mở"). Vật cản dải chưa mở hiện "Chưa có đường qua" | Chữ, glyph |
 | HUD-11 | Tên dải và cảnh báo môi trường | Trên giữa | Qua ranh dải | Tên dải hiện 2 giây. Vào dải thiếu cấp vỏ (Sau MVP): thêm biểu tượng, chữ "Thiếu cấp vỏ, hao Oxy x2,5" và hệ số HUD-01 đổi | Biểu tượng, chữ, âm cảnh báo bộ đồ |
 | HUD-12 | Hàng đã ghim | Dưới trái | Khi đã ghim ở bảng tàu (loại hàng còn thiếu cho danh mục) | Một đến hai dòng: "Cần: Phế liệu x4" (tên nhóm hàng và số) | Chữ |
 | HUD-13 | Mục tiêu Sổ tay | Trên phải | Luôn trong chương 1 | Một dòng mục tiêu hiện tại của Sổ tay, ví dụ "Sửa Khoang neo", kèm tên nơi phải tới | Chữ |
-| HUD-14 | Vòng tiến độ thao tác giữ | Quanh nhân vật | Khi giữ Kích Recall, Kéo, Khai thác, Kết nhanh, Chia Oxy | Vòng đầy dần theo thời gian giữ của thao tác, chữ nhỏ nêu cách hủy ("Thả phím hủy") | Vòng, chữ |
+| HUD-14 | Vòng tiến độ thao tác giữ | Quanh nhân vật | Khi giữ Kích Recall, Sơ cứu, Kéo, Khai thác, Kết nhanh, Chia Oxy | Vòng đầy dần theo thời gian giữ của thao tác, chữ nhỏ nêu cách hủy ("Thả phím hủy") | Vòng, chữ |
 | HUD-15 | Trần hồi Oxy từ vật tiêu hao | Dưới HUD-01 | Khi có vật tiêu hao hồi Oxy trong túi hoặc đã dùng trong chuyến | "Còn hồi {n} Oxy" (trần 25% dung lượng bình mỗi chuyến, K26). Vật trong túi hiện số hồi thật nếu vượt trần. Đạt trần hiện "Đã hồi tối đa chuyến này". Đang ngạt bấm dùng hiện "Không dùng được khi ngạt" | Chữ, số |
 | HUD-16 | Bánh ping | Quanh nhân vật | Khi giữ T hoặc D-pad lên | Bốn ô có biểu tượng và chữ, chọn bằng chuột hay cần phải rồi thả phím, thả mà chưa chọn là hủy. Hết 3 ping thì các ô mờ kèm chữ Hết ping, chờ ping tự hết. Không lấy focus, không dừng thời gian | Biểu tượng, chữ |
 | HUD-17 | Thanh boss | Trên giữa, thay chỗ HUD-11 | Từ lúc vào phòng boss chưa kết tới khi boss kết hoặc người chơi rời phòng | Tên boss, thanh Sinh lực có vạch mốc chuyển pha, "Pha n/m", bộ đếm cơ chế của pha và đồng hồ vòng khi boss Choáng. BS-1 Scrapmaw: vạch mốc 50%, pha 1 đếm "Neo đứt a/3" và đồng hồ Choáng 4 giây, pha 2 đếm "Dây nối a/2" và đồng hồ Choáng 6 giây. Boss không có thanh Choáng vì chỉ Bất lực theo cơ chế pha (`combat-driftlife.md` mục 3.7). Thanh hiện theo phần trăm vì Sinh lực nhân theo số người (C8). Lúc chuyển pha thanh nháy một lần kèm chữ Chuyển pha. Boss Choáng ở pha cuối thì HUD-10 hiện "Giữ E cắt Dây nối" ở gốc Dây nối, HUD-14 đếm 3 giây | Vạch mốc, số pha, bộ đếm, đồng hồ vòng |
@@ -389,7 +389,7 @@ Ngạt và chọn món ghim (UI-34), mở ở chế độ chồng lên HUD, khô
 |  [x] Mảnh lõi (hiếm)    1   <- GHIM, giữ khi bị kéo về               |
 |  [ ] Phế liệu           8   mất nếu bị kéo về                        |
 |  [ ] Băng               3   mất nếu bị kéo về                        |
-|  Tổng mất nếu hết giờ: 11 món      Oxy: 0   cần 30 để thoát ngạt    |
+|  Tổng mất nếu hết giờ: 11 món      Oxy: 0   đồng đội giữ F 3 giây để sơ cứu |
 +----------------------------------------------------------------------+
 ```
 
@@ -411,8 +411,9 @@ Ngoài không gian:
 | Hãm | Space | LT | |
 | Tương tác, Kéo, Trao đồ, Mở lối, Bắt tay cỡ S | E | A | Ưu tiên ở 2.5 `nguoi-choi.md` |
 | Kết nhanh | Q giữ 0,6 giây | B giữ 0,6 giây | Dùng được trên mọi cỡ đang Bất lực. E chỉ còn Tương tác (bắt tay cỡ S, gắn Phao kéo, cạy, sinh thiết, Xua đi boss). Giữ cả hai phím thì thao tác bấm trước thắng. Khớp `nguoi-choi.md` 2.7 |
-| Kích Recall | F giữ | Y giữ | |
-| Chia Oxy | V giữ | X giữ | |
+| Kích Recall | F giữ 5 giây | Y giữ 5 giây | Đứng tại Recall Beacon. Cạnh đồng đội Ngạt thì F là Sơ cứu (hàng dưới), thắng Kích Recall khi cả hai hợp lệ, dưới 60 Oxy thì F rơi về Kích Recall |
+| Sơ cứu | F giữ 3 giây | Y giữ 3 giây | Đích là đồng đội Ngạt trong 1,5 u, người cứu cần từ 60 Oxy. Hủy khi thả phím, rời tầm, trúng đòn hay Lướt (vòng HUD-14). Khớp `Player.tsv` |
+| Chia Oxy | V giữ | X giữ | Đích là đồng đội còn tỉnh, không dùng để cứu người Ngạt (đó là Sơ cứu) |
 | Dùng vật tiêu hao | G | D-pad xuống | Hồi Oxy có trần 25% mỗi chuyến, không dùng khi ngạt (K26). Khớp `nguoi-choi.md` 2.7 |
 | Mở túi | Tab | Back | Không dừng thời gian |
 | Ghim món (trong túi) | R | Bấm cần phải (R3) | Chỉ khi túi đang mở. R3 không đụng Y (Kích Recall) và X (Chia Oxy), khớp `nguoi-choi.md` 2.7 |
@@ -457,7 +458,7 @@ Luật:
 3. Mọi thao tác giữ hiện vòng HUD-14. Tùy chọn "chuyển Giữ thành Bật" cho Kích Recall, Kéo, Chia Oxy, Khai thác: bấm một lần để bắt đầu, bấm lần nữa hay bị đòn thì hủy. `Sau MVP`
 4. Hỗ trợ ngắm gamepad, độ nhạy ngắm, rung tay cầm, rung màn hình đều tắt hay chỉnh được ở UI-51. `MVP`
 5. Phím không đổi nghĩa theo chế độ ngoài hai ngữ cảnh ngoài không gian và trong trạm (khớp `nguoi-choi.md` 2.7). `MVP`
-6. Bảng phím ngoài không gian đã đối chiếu từng hàng với `nguoi-choi.md` 2.7 (Bay, Ngắm, Dụng cụ, Lướt, Hãm, Tương tác, Recall, Chia Oxy, Ghim món R3, Dùng vật tiêu hao G, Kết nhanh Q và B, Bản đồ M và LB, Túi, Ping, Menu): khớp hết. Bản chính của phần ngoài không gian là `nguoi-choi.md`, bản đầy đủ của trạm và menu là mục này (`nguoi-choi.md` đã trỏ sang đây). Còn lệch một câu: `nguoi-choi.md` ghi "Mọi phím gán lại được", UX ghi Esc và Start cố định, đề nghị gd-character sửa thành "trừ Esc và Start". `MVP`
+6. Bảng phím ngoài không gian đã đối chiếu từng hàng với `nguoi-choi.md` 2.7 (Bay, Ngắm, Dụng cụ, Lướt, Hãm, Tương tác, Recall, Sơ cứu, Chia Oxy, Ghim món R3, Dùng vật tiêu hao G, Kết nhanh Q và B, Bản đồ M và LB, Túi, Ping, Menu): khớp hết. Bản chính của phần ngoài không gian là `nguoi-choi.md`, bản đầy đủ của trạm và menu là mục này (`nguoi-choi.md` đã trỏ sang đây). Còn lệch một câu: `nguoi-choi.md` ghi "Mọi phím gán lại được", UX ghi Esc và Start cố định, đề nghị gd-character sửa thành "trừ Esc và Start". `MVP`
 
 ### 2.10 FTUE chương 1
 
@@ -510,7 +511,7 @@ Mỗi bước có Design Intent (ý đồ), Trigger (kích khi), Setup (cảnh d
 | T31 | Lướt có giá bằng Oxy | Lần đầu bấm Lướt | Không cần dựng riêng | Bấm Lướt, thấy Oxy tụt và hồi chiêu | Lướt xong 1 lần | `nguoi-choi.md` 2.1.5, mục 7 |
 | T32 | Bản đồ chuyến chỉ đường về | Đã đi qua 3 mảnh hoặc Oxy chạm 50% lần đầu | Không cần dựng riêng | Bấm M xem đường về | Mở bản đồ 1 lần | K4, K5, `map.md` mục 6.1 |
 | T33 | Ping thay lời nói | Lần đầu có đồng đội trong cùng chuyến (từ 2 người) | Không cần dựng riêng | Nhấn T, chọn một ping | Ping 1 lần | `nguoi-choi.md` 2.5 |
-| T34 | Chia Oxy để cứu bạn | Đồng đội trong 8 u rơi vào Ngạt lần đầu và mình còn trên 20 Oxy | Tình huống tự có | Giữ V cạnh bạn | Chia xong hoặc sau 8 giây | C6, `nguoi-choi.md` 2.3 |
+| T34 | Sơ cứu bạn | Đồng đội trong 8 u rơi vào Ngạt lần đầu và mình có từ 60 Oxy | Tình huống tự có | Giữ F cạnh bạn 3 giây | Sơ cứu xong hoặc sau 8 giây | C6, `nguoi-choi.md` 2.3 |
 | T35 | Trao đồ cho bạn khi cần | Lần đầu đồng đội trong 1,5 u còn chỗ trong túi và mình có đồ trong túi | Tình huống tự có, không dùng khi đồng đội đang ngạt (K27) | Giữ E chọn món trao | Trao 1 lần | K27, `nguoi-choi.md` 2.5 |
 | T36 | Hồi Oxy có trần, không phải bơm vô hạn | Oxy dưới 50% lần đầu khi có vật tiêu hao hồi Oxy trong túi | Không cần dựng riêng, phụ thuộc gd-items đưa vật tiêu hao vào chương 1 | Bấm G dùng vật, thấy "Còn hồi {n} Oxy" giảm | Dùng 1 lần | K26 |
 | T37 | Món đặt trước phải có trong danh mục | Lần đầu bảng tàu có đơn đặt trước (giờ giao thương thứ hai trở đi) | Đơn đặt trước của một tàu, loại hàng đang có trong kho nhưng chưa vào danh mục | Thêm loại hàng đó vào danh mục | Loại đó vào danh mục | K13, `tram-va-cang.md` luật 71 và 72 |
@@ -540,6 +541,7 @@ Mỗi dòng là một khoảnh khắc cần có phản hồi. "Thời gian" là 
 | Oxy chạm vạch đủ về | Tín hiệu nên quay về | Chữ ĐỦ VỀ sáng 2 giây | Một tiếng chuông | 1 khung | `nguoi-choi.md` 2.2.9 |
 | Về tới cửa khí | An toàn, thở ra | Cảnh vào khoang, Oxy đầy lại | Hít sâu, khóa khí | Dưới 1 giây ước | `nguoi-choi.md` bảng trạng thái |
 | Kích Recall xong | Được kéo đi trong nhịp sáng | Vòng đầy, chớp sáng rồi cắt cảnh về trạm | Bíp tăng dần rồi cắt | 5 giây giữ | `map.md` mục 7b |
+| Được sơ cứu | Nhẹ nhõm, được cứu | Vòng đầy 3 giây quanh người Ngạt, dây sáng nối hai bộ đồ, Oxy người Ngạt nhảy lên nửa Oxy người cứu | Tiếng nạp ấm, thở ra | 1 khung | `Player.tsv` Sơ cứu |
 | Được chia Oxy | Ấm, được cứu | Dây sáng nối hai bộ đồ, hạt chạy theo dây | Tiếng nạp ấm | 1 khung | `nguoi-choi.md` mục 7 |
 | Bị kéo về | Nuối nhưng không bị phạt nặng | Dây kéo về hướng trạm, bình mờ dần | Thu dây | 1,5 giây | `nguoi-choi.md` mục 7 |
 | Sửa khoang xong | Trạm sống lại | Khoang sáng dần, mảnh vỡ biến mất, người vớt bước vào | Máy khởi động, ù nền | 0,5 giây ước | `tram-va-cang.md` mục 7 |
@@ -594,7 +596,7 @@ Mỗi luật khung mà người chơi cần thấy phải có tín hiệu. Cột
 | C3 | Dùng chung và riêng | UI-12 nhãn "Kho chung", HUD-01 và HUD-03 là riêng, nhãn "Chung cả nhóm" ở UI-16 | MVP |
 | C4 | Nâng cấp mua cho cả nhóm | UI-16 dòng "Áp cho cả nhóm" | MVP |
 | C5 | Cả nhóm xác nhận ở cửa khí | UI-11 tick từng người, HTR-01 đồng hồ 30 giây, nút "Ở lại trạm" | MVP |
-| C6 | Chuyến kết thúc riêng từng người, chia Oxy | HUD-07, UI-34, UI-36 | MVP |
+| C6 | Chuyến kết thúc riêng từng người, sơ cứu, chia Oxy | HUD-07, UI-34, UI-36 | MVP |
 | C7 | Từ 2 người online không tạm dừng | UI-50 biểu tượng "Thời gian vẫn chạy", luật 26 | MVP |
 | C8 | Cân bằng theo số người | UI-14 ghi chú "Số tàu theo số người đang chơi", số tàu tính lại khi có người vào hay rời và chốt lúc Mở giao thương, người vào giữa giờ giao thương không đổi lịch giờ giao thương đó, không có hệ số riêng | MVP |
 | C9 | Người về sớm không ra lại, làm việc trạm | UI-10 trạng thái Chờ nhóm, HUD-07 hàng "Đã về" | MVP |
@@ -630,6 +632,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | hud.team.lost | Giữ chỗ | 12 | UI-30 |
 | prompt.pull | {key} Kéo | 14 | UI-30 |
 | prompt.recall | Giữ {key} về trạm | 24 | UI-30 |
+| prompt.first_aid | Giữ {key} sơ cứu, cho {n} Oxy | 32 | UI-30 |
+| prompt.first_aid_low | Cần 60 Oxy để sơ cứu | 24 | UI-30 |
 | prompt.share | Giữ {key} chia Oxy | 24 | UI-30 |
 | prompt.trade | Giữ {key} trao đồ | 24 | UI-30 |
 | prompt.open_door | Giữ {key} mở lối | 24 | UI-30 |
@@ -642,6 +646,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | toast.bag_full | Túi đầy | 12 | UI-30 |
 | toast.recall_cancel | Recall bị hủy | 20 | UI-30 |
 | toast.oxy_shared | Đã chia {n} Oxy | 24 | UI-30 |
+| toast.aided | Đã sơ cứu {name} | 28 | UI-30 |
 | toast.tally | +{n} Tally | 16 | UI-40 |
 | toast.craft_done | {item} đã chế xong | 32 | UI-10 |
 | toast.room_fixed | {room} đã sửa xong | 32 | UI-10 |
@@ -752,7 +757,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.no_friends | Chưa có bạn nào đang chơi | 32 | UI-04 |
 | lbl.nothing_to_lose | Không có gì để mất | 24 | UI-34 |
 | lbl.pin_one | Ghim giữ lại 1 đơn vị | 28 | UI-34 |
-| lbl.being_shared | Đang được chia Oxy | 24 | UI-34 |
+| lbl.being_aided | Đồng đội đang sơ cứu | 24 | UI-34 |
 | lbl.quest_back | Vật nhiệm vụ về chỗ cũ | 32 | UI-35 |
 | lbl.trip_of | Chuyến {n}/{m} | 16 | UI-11 |
 | lbl.no_trips | Hôm nay hết chuyến ra ngoài | 36 | UI-11 |
@@ -778,7 +783,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t31 | Lướt tốn {n} Oxy, hồi {s} giây | 40 | T31 |
 | tut.t32 | {map} mở bản đồ chuyến | 40 | T32 |
 | tut.t33 | {ping} mở bánh ping cho đồng đội | 40 | T33 |
-| tut.t34 | Giữ {share} để chia Oxy cho bạn | 40 | T34 |
+| tut.t34 | Giữ {first_aid} để sơ cứu bạn | 40 | T34 |
 | tut.ping_oxy | Đồng đội ping Cần Oxy | 30 | T33 |
 | tut.t35 | Giữ {interact} để trao đồ cho bạn | 40 | T35 |
 | state.engineer_wait | Kỹ sư chưa tới | 24 | UI-13 |
@@ -1072,7 +1077,7 @@ Tiêu chí nghiệm thu (gd-qa pass hoặc fail):
 | Mục | Tham chiếu làm thế nào | Mình lệch ở đâu | Bằng chứng không tệ hơn |
 |---|---|---|---|
 | Hướng dẫn | Nhiều người chơi và Destructoid nêu một số phần chưa được giải thích, ngoài ra có ý kiến quá nhiều hệ thống cùng lúc (`45-ux-ui.md` S13) | 37 bước chia theo core loop, mỗi bước một ý, kích bằng sự kiện, xem lại ở Sổ tay | Chưa đo, playtest sẽ đo funnel từng bước |
-| Thoát chuyến | Escape Pod giữ Space 6 giây, hủy khi bị đẩy (`06` D9) | Recall 5 giây theo K4, thêm cửa khí và chia Oxy, vòng tiến độ và cách hủy hiện cạnh vòng | Cùng cấu trúc, thêm tín hiệu |
+| Thoát chuyến | Escape Pod giữ Space 6 giây, hủy khi bị đẩy (`06` D9) | Recall 5 giây theo K4, thêm cửa khí và sơ cứu, vòng tiến độ và cách hủy hiện cạnh vòng | Cùng cấu trúc, thêm tín hiệu |
 | Giờ giao thương | Dave the Diver chọn thực đơn trước giờ giao thương rồi phục vụ khách trong giờ giao thương (`de-xuat-ca-cang-kieu-dave.md` mục 1) | Lấy cấu trúc chọn trước rồi phục vụ. Lệch: khách là tàu ở cửa neo, người chơi chạy dọc hành lang bến trong một màn để mang thùng, bơm khí thay rót trà, tip theo kiên nhẫn còn lại | Demo bot 2026-11-20: ở trễ phản xạ 2 giây người chơi rảnh 24% giờ giao thương. Chưa đo bằng người chơi thật |
 | Theo dõi tiến độ | App điện thoại Cooksta theo dõi quán và bộ sưu tập (`06` D2, D10) | Sổ tay một mục tiêu cố định cộng bảng tàu cho nửa cảng | Giữ việc kế tiếp ở một nơi duy nhất |
 | Giao diện diegetic | Hardspace: Shipbreaker pha diegetic với giao diện rõ, NME chê màn hub (`45-ux-ui.md` S10, S11) | HUD bay là HUD phẳng có thẩm mỹ kính mũ, màn trạm là mặt bằng trực quan | Chưa đo, nhận định theo nghiên cứu Peacocke (`45-ux-ui.md` S7): máu đọc tốt hơn ở HUD |
@@ -1186,3 +1191,4 @@ Kiểm: không giao diện nào hỏi "có đúng N người không", mọi số
 | 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): HUD-06 tính hướng mũi tên theo trục màn hình mới (Ember ở -X là góc dưới trái, ví dụ (182, 684) ở 1280x720), thêm mục 2.6b UI thế giới (viền slot khi bị lớp 0 che, vòng tầm bay, vạch thả, vùng báo đòn và viền vật nhặt vẽ đè lớp 0), bỏ chiều 14,1 u mặt đất, đổi chữ top-down sang isometric ở UI-10, mục 2.8, UI-40, tường 0,8 u thành 61 px, câu hỏi 11 đến 14 (câu 13 chốt vòng tầm bay r = 0,4 u, 86 x 61 px), hành lang trạm chạy chéo lên phải (rộng 3 u ra 324 px dọc), chỉ báo mép theo vị trí chiếu không theo góc mặt phẳng, thêm dấu nguồn đòn. Không đổi vị trí HUD, luật chơi, số có nguồn | Lead chốt 2026-12-20, brief `briefs/dot11-camera-isometric-lop-sau.md` | gd-ux |
 | 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng: L1 vùng nhìn là hình chữ nhật xoay không phải hình thoi, L2 luật 5 giờ giao thương ghi hai phương án hướng hàng với ràng buộc L + S <= 20 u, L3 hướng hàng chưa chốt (câu 11 chờ Lead), L5 bỏ dấu chấm phẩy ở HUD-06, thêm luật 2.6b: UI thế giới không trỏ vào sinh vật cảnh và thiên thạch lớp sâu | `production/reports/2026-12-20-qa-dot11.md`, brief đợt 11b | gd-ux |
 | 2026-12-20 | Lead chốt hướng hàng quầy tới cửa neo là đường chéo (+X, -Z), ngang màn 1515 px: câu hỏi 11 đã chốt, luật 5 và 7 giờ giao thương chỉ giữ phương án đường chéo, bỏ phép tính phương án một trục | Lead 2026-12-20, `log-gdm-tu-quyet.md` dòng 124 | gd-ux |
+| 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): Sơ cứu thay Chia Oxy làm cách cứu người Ngạt. UI-34 chờ đồng đội sơ cứu và đồng hồ vẫn chạy (bỏ "đồng hồ dừng"), khung mẫu bỏ "cần 30 để thoát ngạt", HUD-07 và HUD-14 thêm Sơ cứu, mốc 60 Oxy của người cứu, bảng phím thêm hàng Sơ cứu (F giữ 3 giây, Y), Chia Oxy V chỉ cho đồng đội còn tỉnh, T34 đổi thành Sơ cứu bạn từ 60 Oxy theo `Tutorials.tsv`, game feel Được sơ cứu, strings thêm prompt.first_aid, prompt.first_aid_low, toast.aided, đổi lbl.being_shared thành lbl.being_aided, tut.t34 dùng {first_aid} | Lead chốt 2026-12-20, brief `briefs/dot12-so-cuu.md` | gd-ux |

@@ -579,7 +579,7 @@ ITEM LIST (tab Sheet, một dòng mỗi vật phẩm, cột Nguồn nhận và N
 | 4 | Như 2, số điểm khai thác theo k(4) |
 
 - Dùng chung (C3): kho, bản thiết kế, cấp dụng cụ, cấp nâng cấp bộ đồ, hàng đợi chế. Riêng: túi, dụng cụ đang mang, vật tiêu hao đang mang. Không có luật cần đúng N người: tất cả công thức, kiện và điểm khai thác chạy đúng với 1 người. Người vào sau nhận mọi nâng cấp đã mua (C4), không bị yếu. Người rời phiên giữa chuyến áp luật C10 (mục 4): không giữ túi, chỉ giữ 1 món.
-Chia Oxy cứu đồng đội (C6): do gd-character định, hệ thống này không thêm vật phẩm. Bình Oxy nhỏ (CON-101) là vật tiêu hao dùng cho chính người mang, không thể thả cho người khác (đề xuất, chờ gd-character).
+Sơ cứu đồng đội (C6): do gd-character định, hệ thống này không thêm vật phẩm. Bình Oxy nhỏ (CON-101) là vật tiêu hao dùng cho chính người mang, không thể thả cho người khác (đề xuất, chờ gd-character).
 
 ## 6. Yêu cầu cho engineer và tool
 

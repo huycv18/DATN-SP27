@@ -18,7 +18,7 @@ Cầu nối giữa GDD và 4 dev Unity. File này chốt cách dữ liệu đi t
 | Đồng bộ co-op | Mô hình host nắm quyền, mục 2.2 | file này |
 | Camera và dựng cảnh | Isometric Rotation (45, 45, 0), orthographic, sprite đứng, bóng theo khoảng cách, lớp 0 che thật, camera co-op, hệ lớp sâu, mục 2.6 đến 2.8. Số là [GIẢ ĐỊNH] chờ build | file này |
 | Netcode | Dev chọn, bảng so sánh ở mục 6.3 | file này |
-| Event Tracking | 73 sự kiện, mục 2.4: 46 gộp từ các GDD, 20 bổ sung, 5 của `ux-ui.md`, 2 của giờ giao thương khung Dave. Tab Sheet là bản đọc sửa tay, không sinh lại bằng `tools/xuat-event-tracking.mjs` | file này, tab Event Tracking |
+| Event Tracking | 75 sự kiện, mục 2.4: 46 gộp từ các GDD, 20 bổ sung, 5 của `ux-ui.md`, 2 của giờ giao thương khung Dave, 2 của Sơ cứu (đợt 12). Tab Sheet là bản đọc sửa tay, không sinh lại bằng `tools/xuat-event-tracking.mjs` | file này, tab Event Tracking |
 | Prototype bay | Chạy được: bay 8 hướng, hãm, lướt, Oxy, túi, thử né S6, 16 thanh chỉnh, xuất JSON. Số bậc 0 khớp `nguoi-choi.md` (đo trong trình duyệt: buông từ vmax dừng sau 0,51 giây và 1,5 u, hãm dừng sau 0,18 giây, lướt 15 u/s) | `tools/prototype/bay.html` |
 
 Số và kết luận của sim chỉ nằm ở file kết quả (`tools/ket-qua/sim-chuyen.md`, `sim-ca-cang.md`, `sim-combat.md`), mỗi file có mục đối chiếu mục tiêu.
@@ -82,7 +82,7 @@ Dữ liệu động (không phải SO): `ItemInstance` (itemId, soLuong, sao 1 �
 | Hệ thống | Trạng thái | Ai nắm quyền | Gửi | Ghi chú |
 |---|---|---|---|---|
 | Người chơi | Vị trí, vận tốc, hướng, lướt | Máy của người đó | 20 lần mỗi giây, máy khác nội suy trễ 100 ms | Trả lời điểm chờ gd-tech của `nguoi-choi.md`: 20 Hz. Host kiểm tốc độ, vượt vmax cộng lực ngoài quá dung sai (mục 3) thì kéo về vị trí host |
-| Người chơi | Oxy, túi đồ, tải | Máy của người đó tính, host kiểm | Khi đổi và 5 lần mỗi giây | Host quyết ngạt, kéo về, chia Oxy (theo `nguoi-choi.md`). Host giữ bộ đếm Oxy đã hồi từ vật tiêu hao trong chuyến của từng người, từ chối khi vượt 25% dung lượng bình, khi đang ngạt, hoặc khi bình đầy (K26) |
+| Người chơi | Oxy, túi đồ, tải | Máy của người đó tính, host kiểm | Khi đổi và 5 lần mỗi giây | Host quyết ngạt, kéo về, chia Oxy, nhận Sơ cứu và chia nửa Oxy người cứu cho người Ngạt (theo `nguoi-choi.md`). Host giữ bộ đếm Oxy đã hồi từ vật tiêu hao trong chuyến của từng người, từ chối khi vượt 25% dung lượng bình, khi đang ngạt, hoặc khi bình đầy (K26) |
 | Người chơi | Ngạt, được cứu, bị kéo về, Recall Beacon, Giữ chỗ | Host | Sự kiện tin cậy | |
 | Người chơi | Trao đồ giữa hai người, thả đồ | Host | Yêu cầu gửi host, host chuyển và trả kết quả cho hai máy. Host từ chối khi người trao hoặc người thả đang ngạt (K27) | Không máy nào tự trừ túi trước khi host đồng ý |
 | Vật kéo | Buồng ngủ đông, Lồng mẫu, kiện nổ, vật nặng | Người đang giữ nắm vị trí. Từ 2 người cùng kéo thì host nắm | 20 lần mỗi giây | Khớp luật kéo chung của `nguoi-choi.md` 2.1 |
@@ -164,7 +164,7 @@ Dữ liệu động (không phải SO): `ItemInstance` (itemId, soLuong, sao 1 �
 | 12 | Trip | player_dash | Lướt | player_id, oxy_cost | Lướt có thành cách đi chính không | string, float | `nguoi-choi.md` |
 | 13 | Trip | player_choking_start | Oxy về 0 | player_id, x, bag_value | Tỉ lệ ngạt (khung mục 9) | string, float, float | `nguoi-choi.md` |
 | 14 | Trip | player_choking_end | Hết ngạt | player_id, result (rescued, recovered, pulled_back), kept_item | Co-op cứu được bao nhiêu | string, string, string | `nguoi-choi.md` |
-| 15 | Trip | player_oxy_share | Chia Oxy xong | from, to, amount | | string, string, float | `nguoi-choi.md` |
+| 15 | Trip | player_oxy_share | Chia Oxy xong (cho đồng đội còn tỉnh, không dùng để cứu người Ngạt, cứu là Sơ cứu, sự kiện 74 và 75) | from, to, amount | Chia Oxy cho đồng đội nhiều hay ít | string, string, float | `nguoi-choi.md` |
 | 16 | Trip | recall_start | Bắt đầu giữ Recall Beacon | player_id, beacon_id | | string, string | `map.md`, `nguoi-choi.md` |
 | 17 | Trip | recall_end | Xong hoặc hủy | player_id, done, cancel_reason | Recall có bị hủy quá nhiều không | string, bool, string | `map.md`, `nguoi-choi.md` |
 | 18 | Trip | branch_enter | Vào map nhánh | player_id, branch_id, via (gate, skiff) | | string, string, string | `map.md` 6.2 |
@@ -228,6 +228,8 @@ Sự kiện 47 đến 73:
 | 71 | UX | ux_dead_end | Đứng yên ở một màn trên 20 giây | screen_id, idle_seconds | Màn nào làm người chơi bí | string, float | `ux-ui.md` mục 6 |
 | 72 | Port | air_pump_done | Bơm khí xong | player_id, ship_type, patience_gain_pct, tally | Việc phụ có được làm không (sim giờ giao thương mục 6) | string, string, float, int | `tram-va-cang.md` |
 | 73 | Port | port_player_idle | Kết thúc giờ giao thương, mỗi người một dòng | player_id, idle_seconds, shift_seconds | Rảnh mỗi người tối đa 30% ở người chơi trễ 2 giây (sim giờ giao thương). Rảnh là thời gian không có thùng ở quầy chưa ai nhận, không đang cầm thùng, không có tàu đang chờ bơm khí | string, float, float | `tram-va-cang.md` |
+| 74 | Trip | player_first_aid_start | Người cứu bắt đầu Sơ cứu (host nhận) | rescuer, target, oxy_truoc | Cứu người Ngạt có được dùng không | string, string, float | `nguoi-choi.md` (đợt 12) |
+| 75 | Trip | player_first_aid_end | Sơ cứu xong hoặc hủy | rescuer, target, oxy_truoc, oxy_chia, result (done, cancel) | Người cứu mất bao nhiêu Oxy, hủy vì sao | string, string, float, float, string | `nguoi-choi.md` (đợt 12) |
 
 Sự kiện 72 và 73 thêm ở đợt 9 cho giờ giao thương khung Dave (cùng với việc viết lại 30 đến 37). Sự kiện 67 đến 71 lấy từ bảng sự kiện của `ux-ui.md` mục 6, tham số đổi sang tên tiếng Anh snake_case theo luật 26. Từ đợt 8 (2026-11-20) tab Event Tracking là bản đọc sửa tay, `tools/xuat-event-tracking.mjs` chỉ còn dùng cho selftest (DECISIONS 2026-11-20).
 
@@ -534,3 +536,4 @@ File này là phần co-op kỹ thuật của mọi hệ thống: mục 2.2 và 
 | 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): mục 2.6 viết lại cho Rotation (45, 45, 0): trục màn hình, công thức chiếu px, luật 36b bóng theo khoảng cách và vạch thả (thay bóng giả), luật 37 sort theo -(X + Z), luật 38 tile thoi, luật 40 lớp 0 che thật + viền slot + dấu nguồn đòn (dither chỉ còn cho vật cao lớp 1), 40b ngắm bỏ qua lớp 0, luật 41 đến 43 hộp bao theo trục màn (u, v) và vùng nhìn tính lại (12,57 x 10,0 u theo X, Z), cảng 14,03 u có điều kiện L + S <= 20 u và cách gỡ dời tâm 2,98 u. Bảng tham số, mục 2.7 cập nhật, mục 2.8 mới hệ lớp sâu. Không đổi luật chơi và số GDD | Lead chốt 2026-12-20 | gd-tech |
 | 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng: L3 luật 43 ghi hướng hàng cảng chưa chốt (log GDM 124), giữ phép tính hai phương án. L11 ghi lề dọc là tổng hai phía. Mục 2.8 thêm bảng trần nén thị giác theo lớp, cách làm Unity (4 tham số shader theo lớp), cổng đo ảnh 20% và 22%, việc chuyển cổng sang build, và cách dựng thiên thạch và sinh vật cảnh. Không đổi số có nguồn | QA đợt 11, Lead xem ảnh v5 2026-12-20 | gd-tech |
 | 2026-12-20 | Lead chốt hướng hàng quầy tới cửa neo "ngang màn như UI-40" (đường chéo +X -Z): luật 43 chỉ giữ phương án này, tính lại khung (14,03 x 108 = 1515 px, lề 1,87 u mỗi bên, S <= 14,14 u), bỏ cách dời tâm 2,98 u và bám người, thêm ghi chú dev Tilemap con xoay Y 45 độ cho cánh cảng. Không đổi số có nguồn | Lead chốt 2026-12-20, log GDM 124 | gd-tech |
+| 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): thêm sự kiện 74 player_first_aid_start và 75 player_first_aid_end như Event Tracking.tsv, sự kiện 15 player_oxy_share chỉ còn Chia Oxy cho đồng đội còn tỉnh, bảng quyền (host nhận Sơ cứu và chia nửa Oxy). Sim chuyến: được cứu thì Oxy người Ngạt bằng nửa Oxy người cứu (thay `oxyThoatNgat` 30), thêm giữ F 3 giây, Oxy người cứu [GIẢ ĐỊNH] 60% bình. Không đổi số khác | Lead chốt 2026-12-20 | gd-tech |

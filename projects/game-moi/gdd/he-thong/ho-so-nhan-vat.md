@@ -230,7 +230,7 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 7 | Dùng dụng cụ hạ | 0,4 | Không | MVP |
 | 8 | Kéo vật | 0,8 | Có | MVP |
 | 9 | Kích Recall | 1,0 | Có | MVP |
-| 10 | Chia Oxy | 0,8 | Có | MVP |
+| 10 | Chia Oxy và Sơ cứu (dùng chung clip, Sơ cứu thêm vòng nạp 3 giây) | 0,8 | Có | MVP |
 | 11 | Trao đồ | 0,5 | Không | MVP |
 | 12 | Trúng đòn | 0,3 | Không | MVP |
 | 13 | Ngạt | 1,5 | Có | MVP |
@@ -397,3 +397,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-11-26 | Khung 4 vai tâm lý: cột Vai trong nhóm, silhouette theo hình khối (tròn, vuông, tròn phóng đại, tam giác), bảng Tỉ lệ preset, luật 4 cho chỉnh tỉ lệ xương riêng từng preset 0,8 đến 1,25 lần, nét mặt và clip idle mới. Không đổi chỉ số, va chạm, slot, màu | Lead duyệt `de-xuat-4-pc-vai-tam-ly.md` | GDM |
 | 2026-11-26 | Bỏ CHR-PROP-PC (4 vật để lại, 2 MVP), thay bằng CHR-PROP-HOM (1 hòm dùng chung có biển tên). Lead: "khi chết thì cho đóng hòm hết" | GD-078 | GDM |
 | 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): bỏ "top-down 3 hướng" ở mục 7, thay bằng đề xuất cách A (2 hướng vẽ, 50 bộ mỗi skin, chưa chốt), clip 2 và 3 của trạm ghi theo cách chốt, thêm câu ngoài không gian lơ lửng, ghi màu slot dùng cho viền khi bị lớp 0 che và vòng tầm bay. Không đổi số, màu, chỉ số | Lead chốt 2026-12-20, brief đợt 11 | gd-character |
+| 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): clip 10 ghi Chia Oxy và Sơ cứu dùng chung clip. Không đổi số khác | Lead chốt 2026-12-20, brief đợt 12 | gd-character |

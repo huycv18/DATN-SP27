@@ -19,7 +19,7 @@ STT	Task	Sub Task	Short Description	Ref	Ref 2	Phiên bản
 		Sinh lại, không phạt	Driftlife và tài nguyên sinh lại mỗi chuyến. Không có cạn kiệt, không phạt khai thác	combat-driftlife.md		MVP
 		Bắt sống	Loài cỡ S và M bắt sống luôn có giá trị hơn hạ. Driftlife sống dùng để nuôi, nghiên cứu, giao đơn cảng giá cao. Hạ thì chỉ được nguyên liệu. Loài cỡ L không bắt sống được, chỉ lấy mẫu sinh thiết	combat-driftlife.md		MVP
 		Trần hồi Oxy	Oxy hồi từ vật tiêu hao trong một chuyến tối đa 25% dung tích bình. Không dùng được khi đang ngạt, không hồi quá dung tích	nguoi-choi.md		MVP
-		Ngạt không trao đồ	Người đang ngạt không trao hay thả đồ được. Đồng đội cứu bằng cách chia Oxy, không lấy túi hộ	nguoi-choi.md		MVP
+		Ngạt không trao đồ	Người đang ngạt không trao hay thả đồ được. Đồng đội cứu bằng Sơ cứu (giữ F 3 giây, Oxy người cứu chia đôi), không lấy túi hộ	nguoi-choi.md		MVP
 5	Luật trạm và cảng	Neo và rời neo	Ember neo một chỗ suốt game. Việc sửa đầu tiên là hãm trôi và neo. Sửa động cơ chính là mục tiêu dài nhất, xong thì rời neo đi tới hành tinh thật mà Sevra trao tọa độ. Game kết mở	tram-va-cang.md		MVP một phần
 		Khoang	Khoang hỏng phải sửa bằng vật liệu mang về. Mỗi khoang sửa xong đổi hình trạm và trả lại một chức năng	tram-va-cang.md		MVP
 		Người vớt mở tính năng	Mỗi người vớt mở một tính năng qua quest nhỏ hoặc mốc chương: Kỹ sư mở xưởng, Thông dịch viên mở khoang liên lạc, giờ giao thương và Shop, Hoa tiêu mở Vùng trung tâm và Skiff, Nhà sinh học mở nghiên cứu và nuôi, Trưởng cảng mở bến và tiện ích cảng	tram-va-cang.md		MVP một phần
@@ -41,7 +41,7 @@ STT	Task	Sub Task	Short Description	Ref	Ref 2	Phiên bản
 		Chung và riêng	Dùng chung: trạm, kho, Tally, nâng cấp trạm, cấp trang bị, bản thiết kế, bản đồ, tiến trình truyện, Hạng cảng\nRiêng mỗi người: Oxy, túi đồ trong chuyến, dụng cụ đang mang	00-khung-game.md mục 6	ky-thuat.md	MVP
 		Nâng cấp một lần cho cả nhóm	Mua nâng cấp trang bị một lần là mọi bộ đồ cùng lên cấp. Bạn vào giữa chừng không bị yếu hơn. Cả nhóm một ví chung	00-khung-game.md mục 6	kinh-te-tien-trinh.md	MVP
 		Xác nhận ra chuyến	Chuyến bắt đầu khi mọi người đang online đã xác nhận ở cửa khí. Ai không trả lời trong 30 giây thì tính là ở lại. Ra ngoài rồi mỗi người tự do, mỗi người một màn hình. Chi tiết ở tab Day	00-khung-game.md mục 6	ky-thuat.md	MVP
-		Kết thúc chuyến riêng	Mỗi người tự kết thúc chuyến của mình. Người ngạt được đồng đội chia Oxy. Chuyến kết thúc khi người cuối cùng đã về hoặc bị kéo về	00-khung-game.md mục 6	nguoi-choi.md	MVP
+		Kết thúc chuyến riêng	Mỗi người tự kết thúc chuyến của mình. Người ngạt được đồng đội sơ cứu. Chuyến kết thúc khi người cuối cùng đã về hoặc bị kéo về	00-khung-game.md mục 6	nguoi-choi.md	MVP
 		Không tạm dừng khi co-op	Từ 2 người trở lên thì không có tạm dừng chung, mở menu không dừng thời gian. Chơi một mình thì tạm dừng được	00-khung-game.md mục 6	ux-ui.md	MVP
 		Cân bằng theo số người	Không gian giữ nguyên. Lượng tài nguyên, sức chịu của Driftlife và boss, số tàu trong giờ giao thương tăng theo số người. Giá sửa khoang và nâng cấp không đổi. Không nội dung nào mở theo số người	00-khung-game.md mục 6	map.md	MVP
 		Người đã về không ra lại	Người đã về trạm không ra lại trong cùng chuyến. Trong lúc chờ thì làm việc ở trạm và xem được vị trí đồng đội. Chi tiết ở tab Day	00-khung-game.md mục 6	nguoi-choi.md	MVP

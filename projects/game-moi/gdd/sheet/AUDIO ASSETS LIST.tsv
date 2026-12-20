@@ -13,7 +13,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 12	SFX_Oxy_Beep	SFX	Bíp theo ngưỡng Oxy 50, 25, 10 phần trăm. Cảnh báo 10 phần trăm dùng âm và viền, không rung	Oxy chạm 50 phần trăm, 25 phần trăm, 10 phần trăm, bíp lặp theo ngưỡng cho tới khi Oxy lên lại	Lặp	MVP	nguoi-choi.md mục 7, ux-ui.md mục 7		
 13	SFX_Player_Hit	SFX	Thịch trúng đòn, va đập mũ, thở gấp	Người chơi trúng đòn và mất Oxy	Một lần	MVP	nguoi-choi.md, combat-driftlife.md mục 7		
 14	SFX_Suffocate_Loop	SFX	Thở yếu, tim đập khi ngạt	Oxy chạm 0, người chơi vào trạng thái Ngạt	Lặp	MVP	nguoi-choi.md mục 7		
-15	SFX_Oxy_Share	SFX	Tiếng nạp ấm khi chia Oxy	Đang chia Oxy cho đồng đội hoặc được đồng đội chia Oxy	Lặp	MVP	nguoi-choi.md mục 7		
+15	SFX_Oxy_Share	SFX	Tiếng nạp ấm khi chia Oxy hoặc sơ cứu (sơ cứu tăng dần trong 3 giây, xì nhẹ lúc chia đôi)	Đang chia Oxy cho đồng đội, được chia Oxy, hoặc đang sơ cứu và được sơ cứu	Lặp	MVP	nguoi-choi.md mục 7		
 16	SFX_Rescued	SFX	Hít sâu khi được cứu	Người đang Ngạt nhận đủ Oxy và sang trạng thái Được cứu	Một lần	MVP	nguoi-choi.md mục 7		
 17	SFX_Pulled_Back	SFX	Tiếng thu dây khi bị kéo về trạm	Hết 12 giây Ngạt, người chơi bị kéo về trạm	Một lần	MVP	nguoi-choi.md mục 7		
 18	SFX_Recall_Charge	SFX	Bíp tăng dần theo 5 giây giữ Recall Beacon	Đang giữ phím ở Recall Beacon, tăng dần trong 5 giây	Lặp	MVP	nguoi-choi.md, map.md mục 7		

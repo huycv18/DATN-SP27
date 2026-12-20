@@ -559,7 +559,7 @@ Kit thiên thạch, dùng chung ba dải (số hình là ước, GDM chốt ở 
 | Ca | Phán quyết |
 |---|---|
 | Kích beacon khi Oxy còn đủ đúng thời gian giữ, Oxy về 0 cùng lúc giữ xong | Giữ xong tính trước. Người chơi về trạm, không vào ngạt |
-| Đang giữ beacon thì đồng đội ngạt ngay cạnh | Không tự hủy. Người giữ tự chọn thả phím để chia Oxy |
+| Đang giữ beacon thì đồng đội ngạt ngay cạnh | Không tự hủy. Người giữ tự chọn thả phím để Sơ cứu (cùng phím F, Sơ cứu thắng Kích Recall khi cả hai hợp lệ) |
 | Hai người cùng giữ một beacon | Mỗi người tính riêng, cả hai về khi đủ thời gian của mình |
 | Đang kéo buồng ngủ đông mà Oxy về 0 | Buồng bị thả tại chỗ, ở lại map nhánh với trạng thái chưa vớt. Không mất người vớt |
 | Kéo Driftlife sống vào beacon nhưng nó ở ngoài bán kính kéo theo | Driftlife không đi cùng, ở lại map |

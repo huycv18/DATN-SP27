@@ -545,7 +545,7 @@ Cột ròng theo thước đo thứ hai:
 | E9 | Người chơi ngạt trong phòng boss, đồng đội còn đánh | Người ngạt không bị boss nhắm tới, không nhận sát thương (luật 10), chờ cứu hoặc bị kéo về theo K2. Boss không hồi. Boss chỉ hồi theo luật 36: không còn người chơi nào trong phòng quá 10 giây, hoặc cả nhóm đã về trạm |
 | E10 | Boss vừa về 0 Sinh lực đúng lúc đủ điều kiện Xua đi | Hạ thắng vì bước 2 xử lý trước. Xua đi chỉ hoàn tất bằng Tương tác 3 giây |
 | E11 | Người bắt rớt mạng giữa lúc giữ Tương tác | Việc bắt hủy. Con vật vẫn bất lực tới hết thời gian. Mất kết nối quá 15 giây thì người đó tính như bị kéo về (C10), Lồng mẫu theo luật 25 |
-| E12 | Lao từ trúng đồng đội đang Ngạt | Kéo người ngạt về phía người bắn để chia Oxy nhanh hơn (luật chia Oxy của gd-character). Không kéo theo Lồng mẫu của người ngạt (K27) |
+| E12 | Lao từ trúng đồng đội đang Ngạt | Kéo người ngạt về phía người bắn để Sơ cứu nhanh hơn (luật Sơ cứu của gd-character). Không kéo theo Lồng mẫu của người ngạt (K27) |
 | E13 | Warden Harvester bị hạ khi đang kéo Driftlife cỡ L | Con L được thả, choáng 6 s, chỉ sinh thiết được (L không bắt sống) |
 | E14 | Mirror Mantis dội Lao từ về người bắn | Đòn dội gây 50% sát thương của đòn gốc vào Oxy người bắn, có miễn sát thương như đòn thường |
 | E15 | Hai người cùng Tương tác bắt một con | Người bắt đầu trước được. Người sau nhận thông báo "đang có người bắt" |

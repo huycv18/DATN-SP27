@@ -4,7 +4,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 3	Thương nhân Tikko, rig Oru (6 clip, 5 biểu cảm) và biến thể màu Oru cho Tàu vội	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7
 4	Biểu cảm người chơi (8)	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7. Đổi trong 1 khung hình khi có sự kiện
 5	Mảnh bộ đồ (9 biến thể: bình 2, vỏ 1, bộ đẩy 2, túi 2, đai 2)	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7. Cả game 21 biến thể, 12 biến thể còn lại làm Sau MVP
-6	Clip người chơi ngoài không gian (17 clip x 3 hướng vẽ = 51 bộ): Idle, Bay, Hãm, Lướt, Nhặt, Khai thác, Dùng dụng cụ hạ, Kéo vật, Kích Recall, Chia Oxy, Trao đồ, Trúng đòn, Ngạt, Được cứu, Bị kéo về, Ping, Dùng dụng cụ bắt	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Mỗi clip dùng cho 4 skin
+6	Clip người chơi ngoài không gian (17 clip x 3 hướng vẽ = 51 bộ): Idle, Bay, Hãm, Lướt, Nhặt, Khai thác, Dùng dụng cụ hạ, Kéo vật, Kích Recall, Chia Oxy và Sơ cứu (dùng chung clip), Trao đồ, Trúng đòn, Ngạt, Được cứu, Bị kéo về, Ping, Dùng dụng cụ bắt	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Mỗi clip dùng cho 4 skin
 7	Clip người chơi trong trạm (8 clip x 3 hướng vẽ = 24 bộ): Idle, Đi ngang, Đi lên và xuống, Mang thùng, Nhặt và giao thùng, Tương tác, Mặc bộ đồ, Thức dậy từ buồng ngủ đông	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7
 8	Clip riêng NPC (14 clip): Ingrid 4, Linh 4, Tikko 6	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7
 9	Rig nhân loại và rig Oru (cả game 3 rig, rig trẻ em làm Sau MVP)	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7
@@ -25,7 +25,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 24	VFX bắt được: súng lưới co lại, mẫu bay vào lồng mẫu, hiện số sao	MVP	Highest		Nguồn: combat-driftlife.md mục 7
 25	VFX bộ đẩy: phụt ngược hướng đẩy khi Bay, phụt ngược hướng trôi kèm bụi băng khi Hãm, vệt mờ 3 khung và phụt lớn khi Lướt, phụt lớn hơn khi túi nặng	MVP	Highest		Nguồn: nguoi-choi.md mục 7. Thân nghiêng 10 độ theo hướng đẩy
 26	VFX Ngạt: viền màn hình tối, đồng hồ vòng quanh đầu, nhân vật co, túi mở	MVP	Highest		Nguồn: nguoi-choi.md mục 7. Ngạt kéo dài 12 giây
-27	VFX Chia Oxy và Được cứu: dây sáng nối hai bộ đồ, hạt sáng chạy theo dây, quầng sáng 2 giây khi được cứu	MVP	High		Nguồn: nguoi-choi.md mục 7
+27	VFX Sơ cứu, Chia Oxy và Được cứu: Chia Oxy là dây sáng nối hai bộ đồ, hạt sáng chạy theo dây. Sơ cứu là vòng 3 giây quanh người cứu, hạt sáng chia đôi chạy từ người cứu sang người Ngạt khi xong, quầng sáng 2 giây khi được cứu	MVP	High		Nguồn: nguoi-choi.md mục 7
 28	VFX Bị kéo về: dây kéo về hướng trạm, bình mờ dần	MVP	Highest		Nguồn: nguoi-choi.md mục 7
 29	Biểu tượng ghim món trên túi và hiệu ứng dùng vật tiêu hao (nâng bình lên cổ, thanh Oxy dâng, hiện số lần hồi còn lại)	MVP	High		Nguồn: nguoi-choi.md mục 7
 30	Icon vector phế liệu (nhóm hình khối góc cạnh)	MVP	Highest		Nguồn: vat-pham.md mục 7. MVP cần 43 icon cho 6 nhóm (các món nhãn MVP trong ITEM LIST), cả game khoảng 155

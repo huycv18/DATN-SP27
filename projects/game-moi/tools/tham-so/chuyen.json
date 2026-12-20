@@ -202,9 +202,12 @@
     "nguongTai": 0.6,
     "phatTaiToiDa": 0.15,
     "ngat": 12,
-    "oxyThoatNgat": 30,
+    "tiLeChia": 0.5,
+    "nguongNguoiCuu": 60,
+    "oxyNguoiCuuTiLe": 0.6,
+    "giuSoCuu": 3,
     "giuBeacon": 5,
-    "_nguon": "nguoi-choi.md 3 (hao nền, phạt tải, Ngạt 12 giây, Oxy thoát ngạt 30, giữ Recall 5 giây)"
+    "_nguon": "nguoi-choi.md 3 (hao nền, phạt tải, Ngạt 12 giây, giữ Recall 5 giây). Sơ cứu theo Player.tsv (đợt 12, Lead chốt): giữ F 3 giây, người cứu từ 60 Oxy, người Ngạt nhận nửa Oxy người cứu lúc bắt đầu giữ, thay oxyThoatNgat 30. oxyNguoiCuuTiLe [GIẢ ĐỊNH]: người cứu còn 60% bình khi tới cứu (sim chỉ mô phỏng một người, không có Oxy thật của đồng đội)"
   },
   "kichBan": {
     "_nguon": "[GIẢ ĐỊNH] gd-tech đặt, chưa có playtest. HUD là ngưỡng dự trù quay về 15% bình (map.md 3.2). vachVe nhân với vạch đủ về của nguoi-choi.md. pTrung là xác suất trúng mỗi lần đi qua hazard hoặc mỗi đòn của loài chủ động. chonLoc: người tốt bỏ node GTĐ mỗi Khối dưới 1,05 khi túi đã quá nửa. danh: xác suất người chơi giao chiến với một Driftlife gặp trên cột (bắt nếu được, không thì hạ). tham (gd-world xin): bỏ qua một phần vạch quay về, chỉ quay khi HUD dưới 4,5% bình hoặc Oxy dưới 0,7 lần vạch đủ về",
@@ -246,7 +249,7 @@
     "kHeSo": 0.47,
     "pCuuMoiDongDoi": 0.5,
     "giuKhiBiKeo": 0.5,
-    "_nguon": "a của k(N) = 1 + a (N - 1) theo dải đọc thẳng từ map.md 3.8 (gd-world giữ), không ghi ở đây. kHeSo chỉ dùng khi không đọc được. pCuuMoiDongDoi [GIẢ ĐỊNH] mỗi đồng đội có 50% tới kịp trong 12 giây ngạt. giuKhiBiKeo [GIẢ ĐỊNH] món giữ lại khi bị kéo về (K2) bằng nửa GTĐ node quý nhất đã lấy"
+    "_nguon": "a của k(N) = 1 + a (N - 1) theo dải đọc thẳng từ map.md 3.8 (gd-world giữ), không ghi ở đây. kHeSo chỉ dùng khi không đọc được. pCuuMoiDongDoi [GIẢ ĐỊNH] mỗi đồng đội có 50% tới kịp trong 9 giây đầu của 12 giây ngạt (cần giữ F 3 giây trước khi hết giờ). giuKhiBiKeo [GIẢ ĐỊNH] món giữ lại khi bị kéo về (K2) bằng nửa GTĐ node quý nhất đã lấy"
   },
   "lan": 2000,
   "driftlife": {
