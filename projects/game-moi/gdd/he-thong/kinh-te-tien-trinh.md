@@ -1,812 +1,583 @@
 # GDD hệ thống: Kinh tế và tiến trình
 
-- Project: game-moi (The Novent) | Chủ sở hữu: gd-economy | Trạng thái: bản đủ, đợt 9 theo giờ giao thương khung Dave (GD-055, 2026-11-20), chờ gd-qa GD-056 | Nguồn quyết định: `../00-khung-game.md` K9, K13, K15, K18 đến K21, C3, C4, C8, mục 9, `../../DECISIONS.md` mục "Giờ giao thương theo khung Dave (đợt 9)", `../../log-gdm-tu-quyet.md` dòng 40, 50, 53
+Project: game-moi (The Novent) | Vai giữ: gd-economy | Trạng thái: viết lại 2026-12-23 theo gói bàn giao 22/12 (GD-SRC-01) | Nguồn: `config/DecisionRegister.csv`, `config/Chapter-1-Balance-Overlay.csv`, `config/ReferenceValues.csv`, `nguon/goi-2212/Chapter-1-Detailed-Design.md` mục C1-07, luật khung K15, K18 đến K21, K25, K30, C3, C4, C8
 
-Mọi bảng số giữa dấu `<!--khoi:...-->` và mọi số giữa dấu `<!--v:...-->` do sim in, không sửa tay. Một lệnh in lại tất cả:
-`python projects/game-moi/sim/economy/sim-kinh-te.py --ghi` (chạy sim, ghi bảng vào file này, rồi chạy cổng kiểm `economy_doc.py kiem`). Tham số ở `projects/game-moi/sim/economy/tham-so.json`. Tự kiểm: `--selftest`. Dò β: `--do`. Tab ECONOMIC bản đọc: `--tab`. Kiểu danh mục đo bằng `sim/economy/do-danh-muc.mjs` trên mô hình giờ giao thương của gd-tech (`tools/sim-ca-cang.mjs`).
+Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game](../00-khung-game.md). Ô ghi TBD là chưa có giá trị, không phải 0.
 
 ## Tóm tắt
 
-- Hệ thống này đặt giá cho mọi thứ trao đổi bằng Tally, quyết nhịp mở khóa theo chương và đo bằng sim rằng game đạt mục tiêu thời lượng của khung với 1 tới 4 người. Tầng: lõi. Ưu tiên: bản đầu (MVP chương 1), số cho cả 5 chương. Phụ thuộc chính: GTĐ của gd-items (`vat-pham.md`), luật giờ giao thương và Hạng cảng của gd-quan (`tram-va-cang.md`), sim giờ giao thương và sim chuyến của gd-tech (`tools/ket-qua/`), bậc bộ đồ của gd-character (`nguoi-choi.md`), nhịp chuyến và k(N) của gd-world (`map.md`).
+- File này giữ mọi giá bằng Tally, dòng vào ra của vật liệu và Tally, chi phí để qua chương, lộ trình nâng cấp và mục tiêu thời lượng năm chương.
+- Ý chính: vật liệu mang về có ba chỗ dùng là sửa, chế và bán. Tally có hai hướng dùng là mua van để qua chương và mua nâng cấp để các chuyến sau hiệu quả hơn. Người chơi tự chọn thứ tự, game không bắt cày theo ngày hay theo số phiên bán.
+- Số chương 1 nằm ở [bộ số chương 1](../../config/chuong-1/README.md), nhãn PROPOSED. Mục 3.4 có phép ước lượng của gói và kết quả sim ngày 23/12/2026. Chưa có playtest.
+- Luật phiên bán, RP và dịch vụ nằm ở [tram-va-cang.md](tram-va-cang.md). Danh sách vật phẩm, công thức và sản phẩm nằm ở [vat-pham.md](vat-pham.md). Chuỗi mốc chương 1 nằm ở [chuong-1.md](chuong-1.md).
 
 ## Hiện hành
 
 | Mục | Giá trị | Nhãn |
 |---|---|---|
-| Đồng tiền | Tally duy nhất, chỉ đến từ giờ giao thương (K18) | MVP |
-| Đơn vị bán | Thùng. 1 kiện = 2,5 thùng, lồng sinh vật sống là một đơn vị không chia (Lead chốt, D0) | MVP |
-| Giá thùng | GTĐ một thùng nhân 10 nhân hệ số bậc giá. 5 bậc: chợ 0,75, sinh học 1,0, chế 1,35, sống 1,3, hiếm 1,5. Thùng chương 1 từ 40 tới 80 Tally, lồng 55 tới 75 (mục 3.1) | MVP |
-| Tip | Tip cơ bản tối đa 25% giá thùng nhân phần kiên nhẫn còn lại. Tàu vội gấp đôi, Tikko gọi đồ Trái Đất gấp đôi, bơm khí cộng 10 Tally Sim đo tip chiếm <!--v:tip-tb-->26%<!--/v--> Tally (tệ <!--v:tip-te-->21%<!--/v-->, tốt <!--v:tip-tot-->30%<!--/v-->) | MVP |
-| Điểm cảng | 1 mỗi tàu phục vụ xong, thêm 1 nếu còn từ 2/3 kiên nhẫn trở lên (Lead chốt). Một giờ giao thương một người trung bình <!--v:diem-ca-1-->46<!--/v--> điểm | MVP |
-| Ngưỡng Hạng cảng 2 tới 8 | <!--v:nguong-hien-hanh-->70, 135, 285, 400, 560, 680, 910<!--/v--> (mục 3.5, gd-quan đã nhận (luật 41)) | MVP hạng 2, 3 |
-| Giá Tally của nâng cấp, ENG, Shop | Ngân sách chương chia theo tỉ lệ. Ngân sách chương bằng β nhân ngày mục tiêu nhân thu nhập tham chiếu một ngày, hệ số ngân sách β bằng <!--v:beta-->0,54<!--/v--> | MVP |
-| Thời lượng đo được, trung bình, một người | Chương 1 <!--v:gio-ch1-tb-->1,77<!--/v--> giờ, cả game <!--v:gio-game-tb-->14,2<!--/v--> giờ (mục tiêu 1,5 đến 2 và 12 đến 15) | MVP |
-| Co-op | Số tàu một giờ giao thương 25, 55, 55, 60 cho 1 tới 4 người, 3 cửa neo (luật gd-quan, sim giờ giao thương gd-tech, C8). k(N) bằng 1 cộng a nhân (N trừ 1), a bằng <!--v:kc-->0,30 ở Vành đai ngoài, 0,25 ở Vành đai trong, 0,38 ở Vùng trung tâm<!--/v--> (gd-world). Nhóm 4 tới hết game bằng <!--v:coop4-game-->70%<!--/v--> thời gian một mình, trong mục tiêu 60 đến 75% (GDM, log 69) | MVP 2 người |
-| Túi và bình | Túi 80, 100, 126, 168, 216 Khối, bình 330, 450, 600, 780, 1000 (GDM chốt, log 54). Phút và GTĐ một chuyến đọc từ sim chuyến gd-tech (mục 8.5) | MVP bậc 0 và 1 |
+| Đồng tiền | Tally, một ví chung cả nhóm, số nguyên, không âm | LOCKED K18, C3 |
+| Tally lúc đầu | 0 | PROPOSED I-C1-11 |
+| Nguồn Tally | Chỉ từ Giờ giao thương: giá sản phẩm, tip, thưởng dịch vụ | LOCKED K18 |
+| Chỗ dùng vật liệu | Sửa, chế, bán | LOCKED K19 |
+| Hướng dùng Tally | Van để qua chương, nâng cấp để hiệu quả hơn | LOCKED D-C1-19 |
+| Khoản Tally bắt buộc ở chương 1 | Một khoản duy nhất: van tiết lưu | LOCKED D-C1-03, D-ECO-01 |
+| Giá van tiết lưu | 2.000 Tally. Số tham chiếu cũ là 1.850 | PROTOTYPE C1-07, số cũ REFERENCE |
+| Giá Oxy, Cargo, Thruster cấp đầu | 930, 930, 650 Tally, cộng vật liệu | REFERENCE |
+| Giá nâng cấp vũ khí, dụng cụ | 300 đến 500 Tally mỗi món, giá từng món ở mục 3.2 | PROPOSED, trong khoảng 300 đến 600 của gói |
+| Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
+| Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
+| Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
+| Kết quả sim | Chương 1, một người: 93 phút khi chỉ mua van, 113 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
 
-## 1. Mục đích với người chơi
+## 1. Mục đích
 
-- Người chơi cảm thấy: mỗi giờ giao thương là ngày lương, mỗi nâng cấp mua về làm chuyến sau khác đi thấy rõ (túi to hơn, Oxy dài hơn, vào được dải mới). Tally không bao giờ thành số vô nghĩa trước chương 5.
-- Quyết định chính: đem hàng trong kho đi sửa trạm hay lập danh mục bán (P2). Lập danh mục nào: hàng chợ rẻ mà tàu nào cũng gọi, hay hàng chuẩn bị trước (bắt sống, chế nước, đồ Trái Đất) đắt mà ít. Mua nâng cấp nào trước.
-- Pillar: P2 (mọi thứ mang về có hai chỗ tiêu nhìn thấy được: trạm và cảng, giá theo bậc làm hai chỗ tiêu kéo ngược nhau), P1 (giữ 1 món khi ngạt là mất thật, đo ở mục 8), P3 (một mình vẫn xong game trong 12 đến 15 giờ, có bạn thì nhanh hơn mà không ai nghèo).
-- 30 giây đầu của giờ giao thương đầu tiên (giờ giao thương hướng dẫn, sớm nhất ngày 5, 2 tàu Loose Bolt chỉ gọi thùng phế liệu): thùng phế liệu đầu tiên lên tàu, số Tally nhảy lên <!--v:gia-thung-phe-->42<!--/v--> cộng tip. Từ giờ giao thương thứ hai người chơi tự lập danh mục, lồng Driftmoth bắt sống ở chuyến sáng lên tàu được 65. Cuối ngày giờ giao thương thứ hai người chơi mở Xưởng thấy T-TUI bậc 1 giá <!--v:gia-tui1-->930<!--/v--> Tally cộng 24,2 GTĐ vật liệu, biết phải để dành Tally qua vài giờ giao thương.
+- Người chơi cảm thấy: mỗi món trong kho là một lựa chọn. Tấm thép này để sửa khoang, để chế dụng cụ, hay để đổi lấy tiền tối nay.
+- Quyết định chính trong một buổi tối: nạp bao nhiêu nguyên liệu vào Fabricator, giữ lại bao nhiêu để sửa. Có tiền rồi thì mua Oxy ngay để chuyến mai đi lâu hơn, hay để dành cho van.
+- Pillar: CP3 (đánh đổi giữa sửa, chế, bán), CP4 (nâng cấp thấy rõ ở chuyến sau), CP2 (thất bại mất loot của chuyến, không mất Tally hay thứ đã sở hữu).
+- Cảm giác phải tránh: phải cày thêm ngày vì game chưa cho đi tiếp, tiền nhiều mà không có gì để mua, mua nâng cấp xong thấy mình bị phạt vì chậm truyện.
 
 ## 2. Luật
 
-### 2.1 Tally và giá ở giờ giao thương
-1. Tally là đồng tiền duy nhất, dùng chung cả nhóm (K18, C3). `MVP`
-2. Nguồn Tally duy nhất là giờ giao thương: giá thùng khi tàu nhận thùng, tip theo kiên nhẫn còn lại, bơm khí (K13, luật giờ giao thương của gd-quan ở `tram-va-cang.md`). Không có Tally từ quest, hòm, bán ở Shop. `MVP`
-3. Đơn vị bán là thùng: 1 kiện = 2,5 thùng (D0). Giá một kiện bằng giá một thùng nhân 2,5. Lồng sinh vật sống không chia, giá theo loài bên trong. `MVP`
-4. Giá một thùng bằng GTĐ một thùng (GTĐ kiện của gd-items chia 2,5, `vat-pham.md` mục 2.6b) nhân 10 Tally mỗi GTĐ nhân hệ số bậc giá của kiện (mục 3.1), làm tròn tới số chẵn để giá kiện là số nguyên. Giá lồng bằng GTĐ mẫu sống nhân 10 nhân hệ số Hàng sống, làm tròn 5. Không nhân theo Hạng cảng, không nhân theo số người. `MVP`
-5. Bậc giá gắn với độ gọi: hàng rẻ thì độ gọi cao, hàng đắt thì độ gọi thấp. Khi tàu chọn món trong danh mục, trọng số của món là độ gọi nhân độ ưa của loại tàu (gd-quan giữ độ ưa). `MVP`
-6. Tip một tàu bằng giá thùng nhân 25% nhân phần kiên nhẫn còn lại lúc giao. Tàu vội nhân 2. Tikko (Loose Bolt) nhận đồ Trái Đất nhân 2. Bơm khí xong cộng 10 Tally. Tàu hết kiên nhẫn rời đi thì không trả gì, thùng về kho (luật giờ giao thương của gd-quan). `MVP`
-7. Đơn đặt trước trả giá thùng nhân 1,5 (gd-quan giữ luật đơn đặt trước, file này giữ hệ số). `MVP`
+### 2.1 Dòng vào ra của vật liệu và Tally
 
-### 2.2 Shop là bảng giá duy nhất (K20)
-8. Mọi giá Tally của game nằm ở mục 3.1 và 3.2 của file này (tab Shop và Upgrade khi dán Sheet). Tab khác ghi tên và trỏ về, không ghi lại số. `MVP`
-9. Giá Tally của mọi thứ mua mở ở chương c lấy từ ngân sách chương: Ngân sách(c) = β x Ngày mục tiêu(c) x Thu nhập tham chiếu một ngày(c). Giá một thứ = Ngân sách(c) x Tỉ lệ của loại / Tổng tỉ lệ các thứ mở ở chương c. Công thức đủ ở mục 3.3. `MVP`
-10. Nâng cấp bộ đồ (5 trục của `nguoi-choi.md` mục 2.6) và nâng cấp dụng cụ tốn hai phần: vật liệu đúng bằng cột Σ GTĐ vào của bảng UPG trong `vat-pham.md` và Tally theo luật 9. Chương mở lấy từ cột Mở bằng của bảng UPG. UPG-RACK-1 không tốn Tally vì là thưởng quest Kỹ sư đi kèm Dùi xung. Làm ở Xưởng, xong qua đêm (`vat-pham.md` luật C2). `MVP` bậc 1
-11. Linh kiện động cơ ENG-101 tới ENG-104 chỉ mua ở Shop. ENG-10c mở khi Hạng cảng đạt hạng trần của chương c: ENG-101 hạng 3, ENG-102 hạng 5, ENG-103 hạng 7, ENG-104 hạng 8. ENG-105 không bán (`vat-pham.md` luật E1). `MVP` ENG-101
-12. Shop bán thêm: cảng cấp 2 KH07-C2 (cửa neo thứ 4 của bến 1, Hạng 4, chương 2, không theo số người), bản thiết kế BPR-103 (Hạng 4), BPR-106 (Hạng 6), BPR-105 (chương 3, cũng có ở hòm Station Flint). Danh mục mở theo Hạng cảng và chương (K20). Shop không bán tài nguyên, kiện, vật tiêu hao. `Sau MVP` cảng cấp 2
-13. Giá không đổi theo số người (C8). Giá không giảm và không tăng theo thời gian. `MVP`
+```mermaid
+flowchart LR
+  EXP["Expedition: tài nguyên, mẫu chết, mẫu sống"] --> KHO["Kho chung"]
+  BOSS["Hạ Scrapmaw: loot nhiệm vụ"] --> KHO
+  SHOPV["Shop: vật tư thường, stock theo ngày"] --> KHO
+  KHO -->|"1. Sửa"| SUA["Sửa khoang, lắp động cơ"]
+  KHO -->|"2. Chế"| CHE["Xưởng: tinh chế, trang bị, nâng cấp"]
+  KHO -->|"3. Bán"| FAB["Fabricator theo menu đã chọn"]
+  CHE -->|"vật liệu tinh chế"| KHO
+  FAB -->|"thành phẩm giao được"| TAU["Tàu"]
+  FAB -->|"thành phẩm chưa bán"| KHO
+  FAB -.->|"nguyên liệu nạp mà chưa dùng"| MAT["Mất 100%"]
+  TAU -->|"giá, tip, thưởng dịch vụ"| VI["Ví Tally chung"]
+  VI -->|"Hướng 1: qua chương"| VAN["Van tiết lưu ở Shop"]
+  VI -->|"Hướng 2: hiệu quả hơn"| UPG["Nâng cấp ở Xưởng"]
+  VI --> SHOPV
+  VAN --> SUA
+  CHE --> UPG
+  UPG -.->|"chuyến sau dài hơn, mang nhiều hơn"| EXP
+```
 
-### 2.3 Tiến trình và mở khóa
-14. Qua chương theo K25: chương đóng và vùng mới mở khi mốc đóng chương của truyện xong (gd-story), mốc đó chỉ kích hoạt khi giai đoạn động cơ của chương đã lắp. Kinh tế không có cổng chương riêng. Ba mốc kinh tế là gợi ý tiến độ. Sim ước ngày đóng chương khi: sửa xong mọi khoang và giai đoạn động cơ của chương (vật liệu theo `vat-pham.md` mục 2.7), đã lắp ENG-10c (c từ 1 tới 4), đã đi đủ chuyến map nhánh (số chuyến 2, 3, 2, 4, 3 theo `map.md` mục 2.10, trong 2 chuyến mỗi ngày của K22), và đã qua sàn ngày truyện của chương. T-VO không chặn chương: thiếu cấp vẫn vào dải mới nhưng thời gian làm việc chỉ còn khoảng 27% (K6, `map.md` mục 3.2), nên sim mua T-VO trước tiên khi chương mở nó. `MVP` chương 1
-15. Mọi nâng cấp khác không chặn chương. Sim mua theo thứ tự: ENG và T-VO trước, rồi các dòng còn lại của bảng 3.2 theo chương mở, khi đủ Tally và vật liệu.
-16. Mỗi chương mở các thứ mua mới đúng một lần. Thứ chương trước chưa mua vẫn mua được với giá cũ.
-17. Hạng cảng theo luật của gd-quan, Hạng không giảm. Nguồn điểm: 1 mỗi tàu phục vụ xong, thêm 1 nếu còn từ 2/3 kiên nhẫn trở lên. Ngưỡng Hạng 2 tới 8 ở mục 3.5, đặt để ngày đủ điểm giữ nhịp mở theo chương đã duyệt. `MVP` hạng 2, 3
+1. **Tally là tiền duy nhất (LOCKED K18, C3).** Cả nhóm dùng một ví. Tally là số nguyên và không xuống dưới 0. Không có tiền thứ hai, không có XP.
+2. **Nguồn vào của Tally (LOCKED K18, PROPOSED I-C1-11).** Ván mới bắt đầu với 0 Tally. Tally chỉ vào ví trong Giờ giao thương: giá của sản phẩm khi giao xong, tip, thưởng dịch vụ. Mỗi đơn chỉ ghi nhận một lần. Quest, container, loot và Shop không trả Tally.
+3. **Chỗ ra của Tally.** Shop (van, linh kiện động cơ, vật tư thường) và phần Tally của nâng cấp. Mọi khoản chi đều do người chơi bấm xác nhận.
+4. **Không có khoản trừ ngầm (LOCKED K17, D-EXP-07, PROPOSED I-C1-12).** Không phí duy trì, không phí cứu hộ. Expedition thất bại không trừ Tally. Lương và nợ của thuyền viên thuộc phần Sau MVP (LOCKED D-TRADE-33 đến 35).
+5. **Ba chỗ dùng vật liệu (LOCKED K19).** Vật liệu trong kho dùng để sửa khoang và động cơ, để tinh chế hoặc chế trang bị và nâng cấp, hoặc để nạp vào Fabricator. Trừ vật liệu lúc người chơi xác nhận, và chỉ trừ một lần. Không bắt mọi hàng bán đi qua Xưởng (LOCKED D-TRADE-03).
+6. **Cái giá của việc bán quá tay (LOCKED D-TRADE-11, 12).** Nguyên liệu đã nạp vào Fabricator mà chưa dùng thì mất hết khi phiên kết thúc. Thành phẩm chưa bán thì giữ lại. Vì vậy chọn số lượng trong menu là một quyết định kinh tế, không chỉ là danh sách hàng. Luật phiên bán ở [tram-va-cang.md](tram-va-cang.md).
+7. **Vật nhiệm vụ không phải hàng hóa (LOCKED D-EXP-07, D-C1-10).** Loot nhiệm vụ của Scrapmaw và các vật truyện không vào menu bán và không bị Craft Missing tự lấy làm nguyên liệu.
 
-- Thắng khi, thua khi: hệ thống không có trạng thái thắng thua. Người chơi không thể mất Tally (K2). Tally không âm.
-Cam kết với người chơi: giá in trên Shop không đổi, không có chi phí duy trì, không có cách nào làm Tally giảm ngoài mua.
+Ví dụ: "Mình về với 14 phế liệu và 2 con Driftmoth còn sống. Động cơ cần tấm thép, mà tấm thép làm từ phế liệu, nên tối nay mình chỉ nạp Driftmoth và một ít phế liệu để bán. Bán xong có hơn một nghìn Tally, mua Oxy thì mai đi lâu hơn, mà để dành thì tối mai đủ tiền mua van."
 
-### Trạng thái của một thứ mua
-| Trạng thái | Vào khi | Ra khi | Hành vi | Người chơi thấy gì |
-|---|---|---|---|---|
-| Khóa | Chưa tới chương hoặc chưa đủ Hạng cảng | Đủ điều kiện | Không mua được | Ô xám, ghi điều kiện mở |
-| Mở, thiếu | Đủ điều kiện, thiếu Tally hoặc vật liệu | Đủ cả hai | Không mua được | Giá đỏ ở phần thiếu |
-| Mua được | Đủ Tally và vật liệu | Người chơi xác nhận | Trừ ngay Tally và vật liệu | Nút sáng |
-| Đang làm | Đã mua, chờ qua đêm (nâng cấp, dụng cụ) | Ngủ | Đã trừ | Thanh đang chế ở Xưởng |
-| Xong | Sáng hôm sau, hoặc ngay với mục Shop | Không | Hiệu ứng áp cho cả nhóm (C4) | Hình bộ đồ hoặc khoang đổi |
+### 2.2 Giá và Shop
 
-- Thứ tự xử lý cuối ngày: 1. Bảng tổng kết giao thương cộng Tally và điểm cảng. 2. Lên Hạng cảng nếu đủ điểm và chưa chạm trần. 3. Mở mục Shop theo Hạng mới. 4. Người chơi mua. 5. Ngủ: xong hàng đợi qua đêm, lưu.
+8. **File này là bảng giá duy nhất.** Mọi giá Tally nằm ở mục 3 và ở hai tab Shop, Upgrade. GDD và tab khác ghi tên rồi link về đây.
+9. **Giá bán cố định (LOCKED D-TRADE-30).** Mỗi sản phẩm có một giá theo họ và phẩm cấp. Giá không đổi theo ngày, theo cung cầu, theo loại tàu, theo Hạng cảng hay theo số người chơi.
+10. **Phẩm cấp của hàng sinh học (LOCKED D-C1-13, 14).** Mỗi loài có tối đa bốn cấp: mẫu chết, sống 1 sao, sống 2 sao, sống 3 sao. Mỗi cấp có một giá riêng. HP còn lại lúc bắt quyết định số sao, luật ở [combat-driftlife.md](combat-driftlife.md). Ở chương 1 cả bốn loài MVP có đủ bốn cấp, Arc Eel cần Tether cấp 2 mới bắt sống được (LOCKED D-GDD-02).
+11. **Bán đúng cấp tàu đặt.** Tàu gọi Driftmoth 2 sao thì phải giao đúng 2 sao và nhận đúng giá 2 sao (PROPOSED I-C1-03).
+12. **Shop (LOCKED K20, D-ST-07, D-ECO-01).** Shop nằm ở Khoang liên lạc, dùng ví chung và stock chung. Shop bán hai nhóm:
+    - Linh kiện bắt buộc: hiện ra khi truyện đã mở, luôn còn hàng cho tới khi mua. Không đòi Hạng cảng.
+    - Vật tư thường: có giới hạn số lượng mỗi ngày trong game. Danh sách và giá thử của chương 1 ở mục 3.2.
+    Shop không bán đồ hiếm, không bán đồ boss và không mua lại hàng của người chơi.
+13. **Làm mới stock (PROPOSED I-CFG-11).** Khi cả nhóm ngủ sang ngày mới, stock vật tư thường quay về mức đặt sẵn. Hàng cũ còn lại không cộng dồn. Về từ Expedition, thoát game, vào lại phiên hay mở lại Shop đều không làm mới stock.
+14. **Quyền lợi theo Highest Rank.** Highest Rank chỉ được giữ các quyền tùy chọn, ví dụ thêm món vật tư thường (LOCKED D-ST-07). Nội dung quyền là TBD-28. Không được gắn van, boss hay truyện vào hạng (LOCKED K15).
+
+### 2.3 Nâng cấp
+
+15. **Đường thẳng (LOCKED D-EXP-44, K30).** Mỗi track đi từ cấp này sang cấp kế tiếp. Không chia nhánh, không phân điểm, không nhảy cấp. Cấp mới ghi giá trị tuyệt đối, không cộng dồn từ cấp trước.
+16. **Chung và riêng (LOCKED D-EXP-43, 63).** Oxy, Cargo, Thruster và Suit nâng một lần, cả nhóm cùng nhận. Vũ khí, dụng cụ và cấp của chúng thuộc từng người. Blueprint và công thức mở một lần cho cả nhóm.
+17. **Chi phí (LOCKED D-ST-04).** Một cấp tốn vật liệu và có thể tốn Tally. Xưởng trừ cả hai cùng lúc khi xác nhận. Thiếu một trong hai thì không trừ gì.
+18. **Có hiệu lực ngay (LOCKED D-ST-03).** Nâng cấp xong tức thời. Chuyến sau dùng giá trị mới.
+19. **Một mốc ở chương 1 (LOCKED D-C1-17).** Mỗi track có đúng một nâng cấp đáng kể trong chương 1. Chương sau không bị giới hạn này.
+20. **Cargo lớn dần (LOCKED D-EXP-42).** Cấp càng cao thì mỗi lần nâng cộng càng nhiều kg. Không có nâng cấp số ô hiển thị, và Toolbelt luôn là 4 ô.
+21. **Không ép mua (LOCKED D-C1-19, PROPOSED I-C1-14).** Không nâng cấp nào là điều kiện của boss, van hay qua chương. Vùng đã mở thì vào được dù trang bị yếu, đổi lại rủi ro cao hơn. Node cứng vẫn cần đúng bậc dụng cụ, luật ở [vat-pham.md](vat-pham.md).
+
+Ví dụ: "Jonas nâng Mining Drill của mình thì Drill của Mei không đổi. Còn khi cả nhóm mua Oxy 450 thì chuyến sau ai cũng có 450."
+
+### 2.4 Tiến trình và qua chương
+
+22. **Điều kiện qua chương 1 (LOCKED K25, D-C1-01 đến 03).** Đủ cả bốn: giao xong đơn tutorial, có van tiết lưu, có loot nhiệm vụ của Scrapmaw, có vật liệu động cơ giai đoạn 1. Lắp động cơ xong là mốc C1.9, đóng chương 1 và mở chương 2.
+23. **Mở khóa sau tutorial (LOCKED D-C1-01 đến 03).** Giao thành công đơn tutorial (mốc C1.8 ở [cot-truyen.md](cot-truyen.md)) thì ba thứ mở cùng lúc: manh mối và khu Scrapmaw, van ở Shop, Night Expedition. Kiếm tiền và chuẩn bị đánh boss chạy song song. Mua van trước hay hạ boss trước đều được.
+24. **Hoạt động ở cảng mở dần (LOCKED D-C1-04).** Bảy hoạt động mở theo tình huống có ý nghĩa, không theo ngày hay Hạng cảng. Kinh tế không thêm điều kiện riêng.
+25. **Không có cổng giả (LOCKED D-ECO-02, V-038).** Không sàn số ngày, không sàn số phiên bán, không Hạng cảng tối thiểu, không nâng cấp tối thiểu. Muốn chương dài hơn thì thêm nội dung hoặc sửa đúng chỗ nghẽn, không thêm cổng chờ.
+26. **Tally mang sang chương sau (PROPOSED I-C1-15).** Tally dư giữ nguyên khi qua chương. Nâng cấp chưa mua vẫn mua được với giá cũ.
+27. **Linh kiện động cơ của chương sau (LOCKED D-ECO-01).** Mua bằng Tally sau mốc truyện, không đòi Hạng cảng. Linh kiện ở giai đoạn cuối là đồ chế nếu nguồn truyện đúng như vậy, việc kiểm nguồn là TBD-22.
+
+### 2.5 RP và tiền
+
+28. **Current Rank và Highest Rank (LOCKED D-TRADE-31, 32).** Current Rank đi lên và đi xuống theo RP. Nó đổi số tàu và cơ hội ở các phiên sau, nên đổi thu nhập gián tiếp. Highest Rank chỉ đi lên và giữ mọi quyền đã mở. Tụt hạng không lấy lại thứ gì.
+29. **Lúc tính (PROPOSED I-CFG-18).** RP cộng trừ một lần ở bảng kết phiên. Hạng mới có tác dụng từ phiên sau. Ở RP 0 vẫn có mức tàu tối thiểu để người chơi gượng lại được.
+30. **RP không đổi giá.** Hạng cao cho thêm cơ hội bán, không cho giá cao hơn (LOCKED D-TRADE-30). Luật cộng trừ RP đầy đủ ở [tram-va-cang.md](tram-va-cang.md).
+
+### 2.6 Trạng thái của một thứ mua
+
+| Trạng thái | Vào khi | Ra khi | Người chơi thấy |
+|---|---|---|---|
+| Khóa | Chưa tới mốc truyện hoặc chưa có Blueprint | Mốc hoặc Blueprint xong | Ô mờ, ghi việc cần làm để mở |
+| Mở, còn thiếu | Đã mở, thiếu Tally hoặc vật liệu | Đủ cả hai | Phần thiếu đổi màu kèm số còn thiếu |
+| Mua được | Đủ Tally và vật liệu | Xác nhận | Nút sáng |
+| Hết hôm nay | Vật tư thường đã mua hết stock ngày | Sang ngày mới | Ô ghi "Có lại ngày mai". Không áp dụng cho linh kiện bắt buộc |
+| Xong | Đã xác nhận và host đã trừ | Không | Hiệu ứng có ngay |
+
+Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, tính nguyên liệu mất, chốt Tally, chốt RP và hạng, rồi hiện bảng kết phiên. Sau đó người chơi mua ở Shop hoặc Xưởng như thường.
 
 ## 3. Tham số
 
-### 3.1 Giá thùng (tab Shop, phần tàu trả)
+### 3.1 Chi phí bắt buộc để qua chương 1
 
-- Bậc giá theo vai của món trong dải: hàng chợ là khối lớn cũng dùng để xây, hàng chế phải chế ở Xưởng trước giờ giao thương, hàng sống là lồng bắt sống, hàng hiếm là đồ ít gặp không dùng để xây. Độ gọi ngược với giá. Bảng bậc:
+Đây là toàn bộ thứ người chơi phải trả để sang chương 2. Khoản nào không nằm trong bảng này là tùy chọn.
 
-<!--khoi:bac-gia-->
-| Bậc giá | Hệ số giá | Độ gọi | Ý đồ | Giá chương 1 (MVP, Tally một thùng hoặc lồng) |
+| Bước | Thứ phải có | Vật liệu | Tally | Nhãn |
 |---|---|---|---|---|
-| Hàng chợ | 0,75 | 3,0 | Hàng khối lớn của dải, cũng là vật liệu xây. Rẻ, tàu nào cũng gọi | Kiện phế liệu 42, Kiện cáp 40, Kiện quặng 40, Kiện băng 42 |
-| Hàng sinh học | 1,00 | 2,0 | Phụ phẩm khi hạ Driftlife, sản phẩm nuôi. Giá gốc | Kiện mô sinh học 54 |
-| Hàng chế | 1,35 | 1,5 | Kiện tinh Vành đai ngoài phải chế ở Xưởng trước ca. Trả công chế | Kiện nước tinh khiết 64 |
-| Hàng sống | 1,30 | 1,0 | Lồng Driftlife bắt sống. Giữ K9 trong 1,2 tới 2 lần hạ | lồng Driftmoth 65, lồng Skitter Ray 75, lồng Sting Krill 55 |
-| Hàng hiếm | 1,50 | 1,0 | Đồ ít gặp, không dùng để xây. Đắt, ít tàu gọi | Kiện đặc sản Vành đai ngoài 80, Kiện đồ Trái Đất 76 |
-<!--/khoi-->
+| Sửa Khoang neo | Chỉ dùng thứ nhặt tay, Mining Drill hoặc container lấy được | 9,7 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
+| Sửa Xưởng | Như trên | 17,6 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
+| Chế Bộ kích nguồn | Mở khu Linh ở Cinder | 7,0 kg thô, [vat-pham.md](vat-pham.md) mục 2.5 | 0 | Luật LOCKED D-C1-05, số PROPOSED |
+| Sửa Khoang liên lạc và Cảng | Mở Shop và Giờ giao thương | 30,3 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Số PROPOSED |
+| Đơn tutorial | Nguyên liệu cho một sản phẩm. Hỏng thì làm lại được (PROPOSED I-C1-06) | Tikko mang đủ cho đúng 1 suất (LOCKED P-GDM-13) | Nhận Tally, không tốn | Luật LOCKED D-C1-01 |
+| Van tiết lưu (ENG-101) | Mua ở Shop sau tutorial | Không | 2.000 | PROTOTYPE C1-07. Số cũ 1.850 là REFERENCE |
+| Loot nhiệm vụ của Scrapmaw (SMP-191) | Hạ Scrapmaw | 1 đơn vị (REFERENCE), không mua được | 0 | Luật LOCKED D-C1-03, D-C1-10 |
+| Vật liệu động cơ giai đoạn 1 | Lắp cùng van và loot boss | 31,2 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-03, số PROPOSED |
+| Tổng bắt buộc | | Khoảng 95,8 kg thô, chưa tính loot boss | 2.000 | Tally PROTOTYPE, vật liệu PROPOSED |
 
-- Lồng sinh vật sống (CGO-121, CGO-221, CGO-321) không có một giá chung: giá theo loài bên trong (bảng Lồng dưới). Bảng tàu hiện giá loài rẻ nhất kèm chữ "từ". Con nuôi đưa vào lồng giao trả 0,5 lần giá lồng bắt thật của cùng loài, tối đa 1 lồng mỗi loài mỗi ngày (`vat-pham.md` luật M5). Hệ số sao của lồng (1,0, 1,25, 1,5, `vat-pham.md` luật G5) nhân vào giá lồng.
-- Cột Giá Tally một kiện là số `tools/sim-ca-cang.mjs` đang đọc (chia 2,5 ra giá thùng). Giá thùng và độ gọi cũng ghi ở `tools/tham-so/ca-cang.json` khối giaThung để gd-tech nối, `sim-kinh-te.py --selftest` kiểm hai nơi khớp nhau.
+- Số vật liệu trên quy hết về tài nguyên thô bằng công thức tinh chế và khối lượng ở [vat-pham.md](vat-pham.md): 76 RES-101, 26 RES-102, 37 RES-103, 10 RES-104.
+- Tổng đó hơn ba chuyến đầy Cargo 30 kg. Bản trước là 53,3 kg, chưa tới hai chuyến, nên vật liệu không kéo nhau với bán hàng. Lead duyệt hướng tăng ngày 23/12/2026 (LOCKED D-GDD-05, con số PROPOSED).
 
-<!--khoi:gia-kien-->
-| ID kiện | Tên | Dải | GTĐ kiện (gd-items) | Giá Tally một kiện | Giá Tally một thùng | Bậc giá | Hệ số giá | Độ gọi | Nhãn |
-|---|---|---|---|---|---|---|---|---|---|
-| CGO-101 | Kiện phế liệu | Vành đai ngoài | 14,0 | 105 | 42 | Hàng chợ | 0,75 | 3,0 | MVP |
-| CGO-102 | Kiện cáp | Vành đai ngoài | 13,2 | 100 | 40 | Hàng chợ | 0,75 | 3,0 | MVP |
-| CGO-103 | Kiện quặng | Vành đai ngoài | 13,2 | 100 | 40 | Hàng chợ | 0,75 | 3,0 | MVP |
-| CGO-104 | Kiện băng | Vành đai ngoài | 14,0 | 105 | 42 | Hàng chợ | 0,75 | 3,0 | MVP |
-| CGO-105 | Kiện mô sinh học | Vành đai ngoài | 13,5 | 135 | 54 | Hàng sinh học | 1,00 | 2,0 | MVP |
-| CGO-109 | Kiện đồ Trái Đất | Vành đai ngoài | 12,5 | 190 | 76 | Hàng hiếm | 1,50 | 1,0 | MVP |
-| CGO-111 | Kiện cơ khí | Vành đai ngoài | 13,4 | 180 | 72 | Hàng chế | 1,35 | 1,5 | Sau MVP |
-| CGO-112 | Kiện điện tử | Vành đai ngoài | 16,1 | 215 | 86 | Hàng chế | 1,35 | 1,5 | Sau MVP |
-| CGO-113 | Kiện nước tinh khiết | Vành đai ngoài | 12,0 | 160 | 64 | Hàng chế | 1,35 | 1,5 | MVP |
-| CGO-106 | Kiện đặc sản Vành đai ngoài | Vành đai ngoài | 13,2 | 200 | 80 | Hàng hiếm | 1,50 | 1,0 | MVP |
-| CGO-107 | Kiện sản phẩm nuôi Vành đai ngoài | Vành đai ngoài | 42,9 | 430 | 172 | Hàng sinh học | 1,00 | 2,0 | Sau MVP |
-| CGO-141 | Kiện vật tư | Vành đai ngoài | 46,9 | 705 | 282 | Hàng hiếm | 1,50 | 1,0 | Sau MVP |
-| CGO-131 | Bản sao dữ liệu | Vành đai ngoài | 20,9 | 315 | 315 (bán nguyên cái) | Hàng hiếm | 1,50 | 1,0 | Sau MVP |
-| CGO-211 | Kiện hợp kim | Vành đai trong | 40,4 | 305 | 122 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-212 | Kiện cảm biến | Vành đai trong | 31,3 | 235 | 94 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-213 | Kiện dung dịch lạnh | Vành đai trong | 44,9 | 335 | 134 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-206 | Kiện đặc sản Vành đai trong | Vành đai trong | 44,0 | 660 | 264 | Hàng hiếm | 1,50 | 1,0 | Sau MVP |
-| CGO-207 | Kiện sản phẩm nuôi Vành đai trong | Vành đai trong | 46,2 | 460 | 184 | Hàng sinh học | 1,00 | 2,0 | Sau MVP |
-| CGO-311 | Kiện giáp | Vùng trung tâm | 107,6 | 805 | 322 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-312 | Kiện plasma | Vùng trung tâm | 86,9 | 650 | 260 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-313 | Kiện lõi nguội | Vùng trung tâm | 111,1 | 835 | 334 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-306 | Kiện đặc sản Vùng trung tâm | Vùng trung tâm | 99,0 | 1485 | 594 | Hàng hiếm | 1,50 | 1,0 | Sau MVP |
-| CGO-307 | Kiện sản phẩm nuôi Vùng trung tâm | Vùng trung tâm | 107,8 | 1080 | 432 | Hàng sinh học | 1,00 | 2,0 | Sau MVP |
-| CGO-411 | Kiện linh kiện Cradle | Cradle | 161,0 | 1210 | 484 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-| CGO-421 | Kiện tin mật | Vùng trung tâm | 86,9 | 1305 | 1305 (bán nguyên cái) | Hàng hiếm | 1,50 | 1,0 | Sau MVP |
-| CGO-511 | Kiện linh kiện Warden | Vùng trung tâm | 193,2 | 1450 | 580 | Hàng chợ | 0,75 | 3,0 | Sau MVP |
-<!--/khoi-->
+### 3.2 Chi phí tùy chọn ở chương 1
 
-Giá lồng sinh vật sống theo loài:
-
-<!--khoi:gia-song-->
-| Lồng | Loài bên trong | Dải | GTĐ mẫu sống (gd-items) | Giá Tally một lồng | Nhãn |
-|---|---|---|---|---|---|
-| CGO-121 | DL-G01 Driftmoth | Vành đai ngoài | 5,14 | 65 | MVP |
-| CGO-121 | DL-G02 Skitter Ray | Vành đai ngoài | 5,74 | 75 | MVP |
-| CGO-121 | DL-G04 Sting Krill | Vành đai ngoài | 4,04 | 55 | MVP |
-| CGO-121 | DL-G05 Arc Eel | Vành đai ngoài | 30,71 | 400 | MVP (hạ), Sau MVP (bắt) |
-| CGO-121 | DL-G03 Latchjaw | Vành đai ngoài | 16,91 | 220 | Sau MVP |
-| CGO-221 | DL-M02 Lumen Jelly | Vành đai trong | 25,91 | 335 | Sau MVP |
-| CGO-221 | DL-M03 Orebiter | Vành đai trong | 28,91 | 375 | Sau MVP |
-| CGO-221 | DL-M04 Needlefin | Vành đai trong | 10,26 | 135 | Sau MVP |
-| CGO-321 | DL-X01 Prism Wisp | Vùng trung tâm | 33,49 | 435 | Sau MVP |
-| CGO-321 | DL-X02 Mirror Mantis | Vùng trung tâm | 69,51 | 905 | Sau MVP |
-| CGO-321 | DL-X05 Shardbrood Hatchling | Vùng trung tâm | 23,04 | 300 | Sau MVP |
-<!--/khoi-->
-
-Chỉ số giá của từng kịch bản: Tally giá thùng của danh mục đại diện chia (GTĐ x 10). Sim kinh tế nhân chỉ số này vào mọi GTĐ bán ở giờ giao thương, mọi chương (`[GIẢ ĐỊNH]` danh mục đại diện ở tham-so.json, chương 2 tới 5 coi như cùng tỉ lệ bậc):
-
-<!--khoi:chi-so-gia-->
-| Kịch bản | Danh mục đại diện, chương 1, một người (đơn vị) | Đơn vị | Tally giá thùng | Chỉ số giá (Tally trên GTĐ x 10) |
-|---|---|---|---|---|
-| tệ | Lồng sinh vật sống Vành đai ngoài 4, Kiện phế liệu 9, Kiện cáp 6, Kiện quặng 6 | 25 | 1118 | 0,84 |
-| trung bình | Lồng sinh vật sống Vành đai ngoài 5, Kiện đồ Trái Đất 2, Kiện nước tinh khiết 3, Kiện phế liệu 15 | 25 | 1299 | 0,97 |
-| tốt | Lồng sinh vật sống Vành đai ngoài 6, Kiện đồ Trái Đất 3, Kiện nước tinh khiết 5, Kiện phế liệu 11 | 25 | 1400 | 1,07 |
-<!--/khoi-->
-
-Độ khác nhau giữa các kiểu danh mục đo bằng mô hình giờ giao thương của gd-tech (`tools/sim-ca-cang.mjs`, trễ phản xạ 2 giây, 300 lượt giao thương mỗi dòng, cửa neo và số tàu theo N như mục 6b) với giá và độ gọi ở trên, qua `sim/economy/do-danh-muc.mjs`:
-
-<!--khoi:danh-muc-->
-| Số người | Kiểu danh mục | Thùng bày (lồng tính 1) | Tàu xong / không tới | Tally một lượt giao thương | So với Chuẩn bị kỹ | Tip trong Tally | Đơn đặt trước đạt | Tally mỗi tàu | Tally mỗi GTĐ đã bán |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hàng chợ, không chuẩn bị | Kiện phế liệu 9, Kiện cáp 8, Kiện quặng 8 | 22,9 / 2,1 | 1203 | -28% | 23% | 0% | 53 | 9,8 |
-| 2 | Hàng chợ, không chuẩn bị | Kiện phế liệu 20, Kiện cáp 18, Kiện quặng 18 | 50,2 / 4,7 | 2659 | -27% | 23% | 0% | 53 | 9,8 |
-| 3 | Hàng chợ, không chuẩn bị | Kiện phế liệu 20, Kiện cáp 18, Kiện quặng 18 | 50,3 / 4,7 | 2782 | -25% | 27% | 0% | 55 | 10,3 |
-| 4 | Hàng chợ, không chuẩn bị | Kiện phế liệu 22, Kiện cáp 19, Kiện quặng 19 | 54,0 / 5,5 | 2988 | -26% | 26% | 0% | 55 | 10,2 |
-| 1 | Như demo, thêm đồ Trái Đất | Kiện phế liệu 10, Kiện cáp 8, Kiện quặng 8, Kiện đồ Trái Đất 5 | 23,6 / 1,4 | 1589 | -5% | 26% | 100% | 67 | 12,6 |
-| 2 | Như demo, thêm đồ Trái Đất | Kiện phế liệu 22, Kiện cáp 18, Kiện quặng 18, Kiện đồ Trái Đất 11 | 52,1 / 2,8 | 3454 | -5% | 26% | 100% | 66 | 12,4 |
-| 3 | Như demo, thêm đồ Trái Đất | Kiện phế liệu 22, Kiện cáp 18, Kiện quặng 18, Kiện đồ Trái Đất 11 | 52,1 / 2,9 | 3592 | -4% | 29% | 100% | 69 | 12,9 |
-| 4 | Như demo, thêm đồ Trái Đất | Kiện phế liệu 24, Kiện cáp 19, Kiện quặng 19, Kiện đồ Trái Đất 12 | 55,6 / 3,5 | 3841 | -4% | 29% | 100% | 69 | 13,0 |
-| 1 | Chuẩn bị kỹ | Lồng sinh vật sống Vành đai ngoài 5, Kiện đồ Trái Đất 3, Kiện nước tinh khiết 5, Kiện phế liệu 12 | 22,1 / 2,9 | 1666 | +0% | 24% | 100% | 76 | 14,4 |
-| 2 | Chuẩn bị kỹ | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện phế liệu 26 | 48,6 / 6,4 | 3629 | +0% | 25% | 100% | 75 | 14,3 |
-| 3 | Chuẩn bị kỹ | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện phế liệu 26 | 48,3 / 6,7 | 3732 | +0% | 27% | 100% | 77 | 14,8 |
-| 4 | Chuẩn bị kỹ | Lồng sinh vật sống Vành đai ngoài 12, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 12, Kiện phế liệu 29 | 52,5 / 7,3 | 4021 | +0% | 27% | 100% | 77 | 14,6 |
-| 1 | Ít mà đắt | Lồng sinh vật sống Vành đai ngoài 5, Kiện đồ Trái Đất 3, Kiện nước tinh khiết 5, Kiện đặc sản Vành đai ngoài 2 | 15,0 / 10,0 | 1414 | -15% | 24% | 100% | 94 | 19,0 |
-| 2 | Ít mà đắt | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện đặc sản Vành đai ngoài 4 | 33,0 / 22,0 | 3059 | -16% | 25% | 100% | 93 | 18,7 |
-| 3 | Ít mà đắt | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện đặc sản Vành đai ngoài 4 | 33,0 / 22,0 | 3137 | -16% | 26% | 100% | 95 | 19,2 |
-| 4 | Ít mà đắt | Lồng sinh vật sống Vành đai ngoài 12, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 12, Kiện đặc sản Vành đai ngoài 5 | 36,0 / 24,0 | 3412 | -15% | 26% | 100% | 95 | 19,1 |
-| 1 | Chuẩn bị kỹ nhưng bày thừa hàng chợ | Lồng sinh vật sống Vành đai ngoài 5, Kiện đồ Trái Đất 3, Kiện nước tinh khiết 5, Kiện phế liệu 30 | 22,1 / 2,9 | 1658 | -1% | 24% | 100% | 75 | 13,9 |
-| 2 | Chuẩn bị kỹ nhưng bày thừa hàng chợ | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện phế liệu 66 | 48,6 / 6,4 | 3621 | +0% | 25% | 100% | 75 | 13,8 |
-| 3 | Chuẩn bị kỹ nhưng bày thừa hàng chợ | Lồng sinh vật sống Vành đai ngoài 11, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 11, Kiện phế liệu 66 | 48,3 / 6,7 | 3728 | +0% | 27% | 100% | 77 | 14,3 |
-| 4 | Chuẩn bị kỹ nhưng bày thừa hàng chợ | Lồng sinh vật sống Vành đai ngoài 12, Kiện đồ Trái Đất 7, Kiện nước tinh khiết 12, Kiện phế liệu 72 | 52,5 / 7,3 | 4016 | +0% | 27% | 100% | 76 | 14,2 |
-| 1 | Chuẩn bị kỹ, bỏ đồ Trái Đất | Lồng sinh vật sống Vành đai ngoài 5, Kiện nước tinh khiết 5, Kiện đặc sản Vành đai ngoài 3, Kiện phế liệu 12 | 21,9 / 3,1 | 1551 | -7% | 22% | 0% | 71 | 13,4 |
-| 2 | Chuẩn bị kỹ, bỏ đồ Trái Đất | Lồng sinh vật sống Vành đai ngoài 11, Kiện nước tinh khiết 11, Kiện đặc sản Vành đai ngoài 7, Kiện phế liệu 26 | 48,0 / 7,0 | 3437 | -5% | 22% | 0% | 72 | 13,6 |
-| 3 | Chuẩn bị kỹ, bỏ đồ Trái Đất | Lồng sinh vật sống Vành đai ngoài 11, Kiện nước tinh khiết 11, Kiện đặc sản Vành đai ngoài 7, Kiện phế liệu 26 | 47,7 / 7,3 | 3522 | -6% | 25% | 0% | 74 | 14,0 |
-| 4 | Chuẩn bị kỹ, bỏ đồ Trái Đất | Lồng sinh vật sống Vành đai ngoài 12, Kiện nước tinh khiết 12, Kiện đặc sản Vành đai ngoài 7, Kiện phế liệu 29 | 52,1 / 7,8 | 3834 | -5% | 25% | 0% | 74 | 13,9 |
-<!--/khoi-->
-
-- Kết quả, một người: bày hàng chợ không chuẩn bị kém Chuẩn bị kỹ <!--v:dm-cho-->-28%<!--/v--> Tally một giờ giao thương. Ít mà đắt kém <!--v:dm-it-->-15%<!--/v--> vì 10 tàu không tới, nhưng Tally mỗi GTĐ gấp đôi hàng chợ, nghĩa là giữ được hàng chợ để xây. Bày thừa hàng chợ cạnh hàng chuẩn bị kém <!--v:dm-thua-->-1%<!--/v--> vì tàu gọi hàng chợ trước, hàng đắt ở lại kho. Bỏ đồ Trái Đất (trượt đơn đặt trước, mất tip gấp đôi của Tikko) kém <!--v:dm-bo-td-->-7%<!--/v-->. Tip ở mọi kiểu nằm trong <!--v:dm-tip-->22% đến 29%<!--/v-->, trong mục tiêu 20 đến 30%.
-- Thế cân hiện hành: chuẩn bị trước giờ giao thương (bắt sống, chế nước, giữ đồ Trái Đất) thêm khoảng 30% Tally một giờ giao thương, hoặc bán ít mà đắt để giữ hàng chợ cho trạm.
-- Cách gd-tech đo lại khi nối khối giaThung vào `sim-ca-cang.mjs`: chạy mục 5 của sim giờ giao thương với 6 kiểu danh mục ở tham-so.json khóa do_danh_muc, so cột Tally và Tip với bảng trên, lệch quá 3% thì báo gd-economy.
-
-### 3.2 Giá mua bằng Tally (tab Upgrade và Shop)
-
-- Mỗi dòng là một ID. Nâng cấp dùng đúng ID, bậc, vật liệu và chương mở của bảng UPG trong `vat-pham.md`. Ánh xạ trục: T-OXY là UPG-OXY, T-TUI là UPG-BAG, T-DAY là UPG-THR, T-VO là UPG-ENV, T-DUNGCU là UPG-RACK. Dụng cụ là UPG-MIN, UPG-HAR, UPG-NET. ID khoang theo gd-quan (luật 5 của `tram-va-cang.md`): KH07-C2 là cảng cấp 2, KH05-C2 là Xưởng cấp 2, KH11-C3 là khoang sinh quyển cấp 3, mở ở chương 3 (`tram-va-cang.md` bảng 2.6). KHxx-C3 là cấp 3 của từng khoang còn lại, mở ở chương 4, dòng giá ở đây là tổng cho các khoang đó. Giá KH11-C3 bằng ngân sách chương 3 nhân tỉ lệ Nâng cấp khoang 0,4 chia tổng trọng số các dòng khác của chương 3, dòng này không cộng vào tổng trọng số, nên giá các dòng khác của chương 3 giữ nguyên (điểm tự quyết 17). Nâng cấp bộ đồ từ bậc 2 (T-OXY, T-TUI, T-DAY, T-VO, T-DUNGCU) cần Xưởng cấp 2 KH05-C2 (`tram-va-cang.md` mục 2.7). Dụng cụ UPG-MIN, UPG-HAR, UPG-NET không qua cổng này. Làm tròn: dưới 100 làm tròn 5, dưới 1000 làm tròn 10, còn lại làm tròn 50.
-
-<!--khoi:gia-mua-->
-| Chương mở | ID | Tên | Trục bộ đồ (nguoi-choi.md) | Mở bằng hoặc nơi | Vật liệu (GTĐ, gd-items) | Giá Tally | Nhãn |
+| ID | Track | Của ai | Giá trị trước và sau | Loại | Tally | Vật liệu | Nhãn giá |
 |---|---|---|---|---|---|---|---|
-| 1 | UPG-THR-1 | - | T-DAY bộ đẩy bậc 1 | Kỹ sư (chương 1) | 26,2 | 650 | MVP |
-| 1 | UPG-RACK-1 | - | T-DUNGCU số ô dụng cụ bậc 1 | Quest Kỹ sư (chương 1), đi kèm Dùi xung | 23,1 | 0 (quest Kỹ sư) | MVP |
-| 1 | UPG-HAR-2 | - | Dụng cụ (UPG-MIN, UPG-HAR, UPG-NET) | Kỹ sư (chương 1) | 27,0 | 280 | MVP |
-| 1 | UPG-MIN-2 | - | Dụng cụ (UPG-MIN, UPG-HAR, UPG-NET) | Kỹ sư (chương 1) | 24,4 | 280 | MVP |
-| 1 | ENG-101 | Linh kiện động cơ | - | Shop, cần Hạng cảng 3 | - | 1850 | MVP |
-| 1 | UPG-OXY-1 | - | T-OXY dung lượng Oxy bậc 1 | Kỹ sư (chương 1) | 26,0 | 930 | MVP |
-| 1 | UPG-BAG-1 | - | T-TUI sức chứa túi bậc 1 | Kỹ sư (chương 1) | 24,2 | 930 | MVP |
-| 2 | BPR-103 | Bản thiết kế Máy quét xung | Bản thiết kế ở Shop | Shop | - | 3000 | Sau MVP |
-| 2 | KH07-C2 | Cảng cấp 2 (cửa neo thứ 4 của bến 1, Hạng 4) | Nâng cấp cảng | Shop | - | 2000 | Sau MVP |
-| 2 | UPG-THR-2 | - | T-DAY bộ đẩy bậc 2 | Chương 2, cần Xưởng cấp 2 | 43,4 | 3500 | Sau MVP |
-| 2 | UPG-RACK-2 | - | T-DUNGCU số ô dụng cụ bậc 2 | Chương 2, cần Xưởng cấp 2 | 37,4 | 4000 | Sau MVP |
-| 2 | UPG-HAR-3 | - | Dụng cụ (UPG-MIN, UPG-HAR, UPG-NET) | Chương 2 | 43,4 | 1500 | Sau MVP |
-| 2 | UPG-MIN-3 | - | Dụng cụ (UPG-MIN, UPG-HAR, UPG-NET) | Chương 2 | 44,3 | 1500 | Sau MVP |
-| 2 | UPG-NET-2 | - | Dụng cụ (UPG-MIN, UPG-HAR, UPG-NET) | BPR-101 | 25,7 | 1500 | Sau MVP |
-| 2 | ENG-102 | Linh kiện động cơ | - | Shop, cần Hạng cảng 5 | - | 10050 | Sau MVP |
-| 2 | KH05-C2 | Xưởng cấp 2 | Nâng cấp khoang | Xưởng | - | 4000 | Sau MVP |
-| 2 | UPG-OXY-2 | - | T-OXY dung lượng Oxy bậc 2 | Chương 2, cần Xưởng cấp 2 | 49,4 | 5000 | Sau MVP |
-| 2 | UPG-BAG-2 | - | T-TUI sức chứa túi bậc 2 | Chương 2, cần Xưởng cấp 2 | 40,6 | 5000 | Sau MVP |
-| 2 | UPG-ENV-1 | - | T-VO cấp môi trường bậc 1 | Chương 2 (Vành đai trong) | 48,1 | 6000 | Sau MVP |
-| 3 | BPR-105 | Bản thiết kế Máy cắt thân tàu (cũng có ở hòm Station Flint) | Bản thiết kế ở Shop | Shop | - | 11000 | Sau MVP |
-| 3 | BPR-106 | Bản thiết kế tiện ích cảng | Bản thiết kế ở Shop | Shop | - | 11000 | Sau MVP |
-| 3 | UPG-THR-3 | - | T-DAY bộ đẩy bậc 3 | Chương 3 | 75,4 | 12850 | Sau MVP |
-| 3 | ENG-103 | Linh kiện động cơ | - | Shop, cần Hạng cảng 7 | - | 36700 | Sau MVP |
-| 3 | KH11-C3 | Khoang sinh quyển cấp 3 (môi trường Vùng trung tâm) | Nâng cấp khoang | Xưởng | - | 14700 | Sau MVP |
-| 3 | UPG-OXY-3 | - | T-OXY dung lượng Oxy bậc 3 | Chương 3 | 74,4 | 18350 | Sau MVP |
-| 3 | UPG-BAG-3 | - | T-TUI sức chứa túi bậc 3 | Chương 3 | 79,4 | 18350 | Sau MVP |
-| 3 | UPG-ENV-2 | - | T-VO cấp môi trường bậc 2 | Chương 3 (Vùng trung tâm), cần Xưởng cấp 2 | 90,6 | 22050 | Sau MVP |
-| 4 | ENG-104 | Linh kiện động cơ | - | Shop, cần Hạng cảng 8 | - | 45850 | Sau MVP |
-| 4 | KHxx-C3 | Cấp 3 các khoang còn lại (KHxx-C3 từng khoang, trừ khoang sinh quyển, giá ở đây là tổng, gd-quan chốt danh sách khoang) | Nâng cấp khoang | Xưởng | - | 18350 | Sau MVP |
-| 4 | UPG-OXY-4 | - | T-OXY dung lượng Oxy bậc 4 | Chương 4 đến 5 | 133,2 | 22950 | Sau MVP |
-| 4 | UPG-BAG-4 | - | T-TUI sức chứa túi bậc 4 | Chương 4 đến 5 | 121,2 | 22950 | Sau MVP |
-| 4 | UPG-ENV-3 | - | T-VO cấp môi trường bậc 3 | Chương 4 (Cradle) | 126,6 | 27500 | Sau MVP |
-<!--/khoi-->
+| UPG-OXY-1 | Oxy | Cả nhóm | 330 lên 450 Oxy (REFERENCE) | Chỉ là số: ở ngoài lâu hơn, chịu thêm đòn | 930 | Có | REFERENCE |
+| UPG-BAG-1 | Cargo | Cả nhóm | 30 lên 40 kg (PROTOTYPE) | Chỉ là số: mang về nhiều hơn | 930 | Có | REFERENCE |
+| UPG-THR-1 | Thruster | Cả nhóm | Tốc độ 6 lên 6,5 u/s, gia tốc 18 lên 20, hồi Dash 1,2 xuống 1,1 giây (REFERENCE) | Chỉ là số: chuyến gọn hơn, né dễ hơn | 650 | Có | REFERENCE |
+| UPG-ENV-1 | Suit | Cả nhóm | Giảm sát thương vào Oxy 0% lên 10% (PROPOSED, bản cũ 5%) | Chỉ là số: chịu hazard và đòn tốt hơn, không phải vé vào vùng | 600 | Có | PROPOSED |
+| UPG-TET-2 | Plasma Tether | Từng người | Sát thương giữ 3 (LOCKED D-GDD-01 cho hướng gần phẳng), lực bắt 15 lên 25, tầm 7 lên 8 u, bậc bắt 1 lên 2 (PROTOTYPE) | Mở khả năng: bắt được loài kháng cự mạnh hơn (LOCKED D-EXP-19) | 450 | Có | PROPOSED |
+| UPG-DRL-2 | Mining Drill | Từng người | Mining Damage 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 | Đào nhanh hơn. Vành đai ngoài chưa có khoáng bậc 2 | 350 | Có | PROPOSED |
+| UPG-THC-2 | Thermal Cutter | Từng người | Như trên | Cắt băng nhanh hơn. Vành đai ngoài chưa có băng bậc 2 | 300 | Có | PROPOSED |
+| UPG-SVC-2 | Salvage Cutter | Từng người | Như trên | Mở khả năng: mở được SLV-112 trong Cinder | 400 | Có | PROPOSED |
+| UPG-STA-2 | Stasis Gun | Từng người | Tê liệt 3 lên 4 giây, 6 lên 8 đạn, tầm 8 lên 9 u. Sát thương luôn bằng 0 | Chỉ là số | 400 | Có | PROPOSED |
+| UPG-RIF-2 | Plasma Rifle | Từng người | Sát thương 8 lên 10, 24 lên 30 đạn, tầm 11 lên 12 u | Chỉ là số | 500 | Có | PROPOSED |
 
-Nâng cấp nào mở khả năng mới, nâng cấp nào chỉ là số:
+- Vật liệu từng cấp ở [vat-pham.md](vat-pham.md) mục Nâng cấp.
+- Giá trị trước và sau của Oxy, Cargo, Thruster, Suit do [nguoi-choi.md](nguoi-choi.md) giữ. Chỉ số vũ khí và dụng cụ do [combat-driftlife.md](combat-driftlife.md) và [vat-pham.md](vat-pham.md) giữ.
+- Chi phí chế lần đầu của Thermal Cutter, Salvage Cutter, Stasis Gun và Plasma Rifle ở [vat-pham.md](vat-pham.md). Khoảng 300 đến 600 Tally ở trên là giá nâng cấp, không phải giá chế. Gói không cho số Tally nào cho việc chế.
+- Vật tư thường ở Shop cũng là khoản tùy chọn. Danh sách thử (PROPOSED):
 
-| Trục | Loại | Vì sao |
+| Món | Tally | Số lượng mỗi ngày |
 |---|---|---|
-| T-VO cấp môi trường | Mở khả năng | Vào Vành đai trong, Vùng trung tâm, Cradle mà không hao Oxy gấp 2,5 hoặc 4 (K6). Không chặn chương, thiếu thì làm việc còn khoảng 27% |
-| T-DUNGCU số ô dụng cụ | Mở khả năng | Thêm một kiểu chơi mang theo cùng lúc (khai thác, hạ, bắt) |
-| Cảng cấp 2 | Mở khả năng | Cửa neo thứ 4 của bến 1, Hạng 4, chương 2 (gd-quan). Luật hiện hành 3 cửa neo đã đạt mục tiêu rảnh ở mọi số người (sim giờ giao thương mục 4), nên cửa thứ 4 chỉ để thuận tiện |
-| T-OXY, T-TUI | Chỉ là số | Chuyến dài hơn, mang về nhiều hơn. Đây là nguồn tăng thu nhập chính |
-| T-DAY bộ đẩy | Chỉ là số | Chuyến gọn hơn, tăng nhỏ để không đổi cảm giác tay (`nguoi-choi.md`) |
-| Xưởng cấp 2 | Mở khả năng | Cổng của nâng cấp bộ đồ từ bậc 2, chế 2 mẻ song song (`tram-va-cang.md` mục 2.7) |
-| Khoang sinh quyển cấp 3 | Mở khả năng | Môi trường Vùng trung tâm, nuôi được loài Vùng trung tâm từ chương 3 (`tram-va-cang.md` luật 52) |
-| Dụng cụ khai thác bậc 2, 3 | Chỉ là số, có cổng mềm | Khai thác điểm cứng hơn không bị chậm gấp 4 (`vat-pham.md` luật S3) |
+| RES-101 | 15 | 8 |
+| RES-102 | 15 | 8 |
+| RES-103 | 40 | 4 |
+| RES-105 | 40 | 4 |
+| RES-104 | 60 | 2 |
+| CON-101 | 80 | 2 |
 
-### 3.3 Công thức và núm gap
+- Giá mua luôn cao hơn tiền thu về khi chế món đó thành sản phẩm rồi bán, kể cả lúc ăn trọn tip. Vì vậy không có vòng mua đi bán lại. RES-104 có bán để người chơi xui không kẹt ở khoang cần bo mạch.
 
-| Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
-|---|---|---|---|---|---|---|
-| Tally mỗi GTĐ | 10 | cố định | Mọi giá Tally phình theo | | Đơn vị | gd-economy tự quyết |
-| Hệ số ngân sách β | 0,54 | 0,49 đến 0,59 (cả game <!--v:beta-lo-->13,1<!--/v--> đến <!--v:beta-hi-->15,2<!--/v--> giờ) | Chương dài hơn | Chương ngắn hơn, Tally dư | Thời lượng mọi chương | Sim, dò bằng `--do` |
-| Giờ dùng tính ngân sách từng chương | 0,8, 2,75, 3,5, 3,0, 1,5 | Tổng 12 đến 15 | | | Ngân sách từng chương | Không phải giờ đo. Giờ đo và lệch ở bảng ngay dưới công thức |
-| Tỉ lệ giá trong ngân sách chương | ENG 1,0, T-VO 0,6, T-OXY 0,5, T-TUI 0,5, T-DUNGCU 0,4, khoang cấp 0,4, T-DAY 0,35, bản thiết kế 0,3, cảng cấp 2 0,2, mỗi nâng cấp dụng cụ 0,15 | | Thứ đó đắt hơn trong chương | | Thứ tự mua | gd-economy tự quyết |
-| Hệ số bậc giá | Chợ 0,75, sinh học 1,0, chế 1,35, sống 1,3, hiếm 1,5 | Sống 1,1 đến 1,4 (giữ K9 trong 1,2 đến 2 lần hạ), chợ 0,7 đến 0,85 | Bậc đó đắt hơn, danh mục nghiêng về nó | Danh mục bỏ bậc đó | Lập danh mục, chỉ số giá | gd-economy, đợt 9 |
-| Độ gọi | Chợ 3, sinh học 2, chế 1,5, sống 1, hiếm 1 | 1 đến 4 | Hàng đó bán trước khi bày thừa | | Thế cân bày thừa | gd-economy, đợt 9. gd-quan giữ độ ưa của loại tàu |
-| Tip tối đa | 25% giá thùng | 20 đến 30% (tip kể cả bơm khí trong 20 đến 30% Tally giờ giao thương) | Tip lớn hơn phần Tally | | Giờ giao thương | Đề xuất demo 30%, GDM hạ 25% ở đợt 9 vòng 2 |
-| Hệ số co-op k(N), phần thêm mỗi người | 0,30 ở Vành đai ngoài, 0,25 ở Vành đai trong, 0,38 ở Vùng trung tâm | | Co-op nhanh, mỗi người giàu | Co-op chậm | Co-op | gd-world giữ, sim xác nhận |
+### 3.3 Giá bán sản phẩm
+
+Cột giá là số thử của chương 1 (PROPOSED), đã chạy sim. Cột tham khảo là giá của hệ thống bán hàng trước ngày 22/12. Đơn vị bán khi đó khác bây giờ, nên chỉ để tra, không nhập vào config.
+
+Một sản phẩm là thứ Fabricator chế ra cho đúng một đơn (LOCKED D-TRADE-01, 08).
+
+| ID họ | Họ sản phẩm | Phẩm cấp | Giá thử (Tally) | Tham khảo hệ cũ (REFERENCE) | Phạm vi |
+|---|---|---|---|---|---|
+| CGO-101 | Phế liệu | Một cấp | 35 | 42 | MVP |
+| CGO-102 | Cáp | Một cấp | 35 | 40 | MVP |
+| CGO-103 | Quặng | Một cấp | 45 | 40 | MVP |
+| CGO-104 | Băng | Một cấp | 40 | 42 | MVP |
+| CGO-109 | Đồ Trái Đất | Một cấp | 65 | 76 | MVP |
+| CGO-113 | Nước tinh khiết | Một cấp | 50 | 64 | MVP |
+| CGO-151 | Driftmoth | Chết, 1 sao, 2 sao, 3 sao | Chết 20, 1 sao 30, 2 sao 40, 3 sao 45 | Sống 1 sao 65, chết TBD | MVP |
+| CGO-152 | Skitter Ray | Chết, 1 sao, 2 sao, 3 sao | Chết 35, 1 sao 60, 2 sao 75, 3 sao 90 | Sống 1 sao 75, chết TBD | MVP |
+| CGO-153 | Sting Krill | Chết, 1 sao, 2 sao, 3 sao | Chết 30, 1 sao 45, 2 sao 55, 3 sao 70 | Sống 1 sao 55, chết TBD | MVP |
+| CGO-154 | Arc Eel | Chết, 1 sao, 2 sao, 3 sao | Chết 90, 1 sao 140, 2 sao 175, 3 sao 210 | Sống 1 sao 400, chết TBD | MVP |
+| CGO-111 | Cơ khí | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-112 | Điện tử | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-211 | Hợp kim | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-212 | Cảm biến | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-213 | Dung dịch lạnh | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-311 | Giáp | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-312 | Plasma | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-313 | Lõi nguội | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-411 | Linh kiện Cradle | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-511 | Linh kiện Warden | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-131 | Bản sao dữ liệu | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+| CGO-421 | Tin mật | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
+
+Hệ số giá theo phẩm cấp:
+
+| Phẩm cấp | Hệ số so với sống 1 sao | Ngưỡng HP lúc bắt | Nhãn |
+|---|---|---|---|
+| Chết | 0,58 đến 0,67 tùy loài | HP về 0 | PROPOSED |
+| Sống 1 sao | 1 | Dưới 30% | REFERENCE |
+| Sống 2 sao | 1,25 | Từ 30% đến dưới 70% | REFERENCE |
+| Sống 3 sao | 1,5 | Từ 70% trở lên | REFERENCE |
+
+Hệ số chỉ là công cụ để người thiết kế điền giá. Trong game, mỗi cấp là một giá cố định đã ghi sẵn.
+
+Ba sản phẩm ví dụ trong nghiên cứu Giờ giao thương (REFERENCE, không phải danh sách hàng):
+
+| Ví dụ | Giá (Tally) | Giây chế | Tally mỗi giây máy |
+|---|---|---|---|
+| Hợp kim | 60 | 4 | 15,0 |
+| Mạch điện | 100 | 7 | 14,3 |
+| Thiết bị công nghệ | 180 | 15 | 12,0 |
+
+Nguyên tắc khi điền giá chính thức (PROPOSED):
+
+- Giá nhìn vào bốn thứ: nguyên liệu tốn bao nhiêu kg và khó kiếm tới đâu, có phải tinh chế trước không, máy làm mất mấy giây, sinh bao nhiêu nhiệt và chất thải.
+- Hàng đắt nên cho ít Tally hơn trên mỗi giây máy, như ba ví dụ trên. Khi đó hàng rẻ vẫn có chỗ trong menu lúc cảng đông.
+- Mẫu sống phải đáng hơn mẫu chết sau khi tính cả công và rủi ro bắt sống. Bộ số thử đặt sống 1 sao gấp khoảng 1,5 đến 1,7 lần mẫu chết.
+- Arc Eel ở hệ cũ là 400, vài con đủ mua van. Bộ số thử đặt 90 đến 210, vẫn là hàng đắt nhất chương 1. Máy mất 20 giây cho một con. Đưa 3 con 3 sao vào menu thì phiên thu khoảng 1.830 Tally so với 1.560 khi dùng Driftmoth, đổi lại hỏng thêm 1 đến 2 đơn và mất uy tín. Bản đầu thử 34 giây thì một họ Arc Eel làm mất gần nửa doanh thu, nên đã bỏ.
+- Giây chế ở bộ số thử dài hơn dải mẫu 3 đến 8 giây. Với dải cũ, máy nhanh hơn tàu tới nên không ai phải chọn món. Bảng giây chế ở [vat-pham.md](vat-pham.md) mục 2.6.
+
+### 3.4 Ước lượng sức mua chương 1
+
+Phần đầu mục này là phép tính của gói bàn giao, đã tính lại và khớp. Nó không phải kết quả sim. Kết quả sim ở cuối mục.
+
+| Đầu vào | Giá trị | Nhãn |
+|---|---|---|
+| Đơn giao thành công mỗi phiên | 18 | PROTOTYPE C1-07 |
+| Giá trung bình mỗi đơn | 65 Tally | PROTOTYPE C1-07 |
+| Thưởng cộng thêm, tip và dịch vụ gộp lại | 15% giá hàng | PROTOTYPE C1-07 |
+| Tally từ phiên tutorial | 60 | PROTOTYPE C1-07 |
+| Thời gian truyện nền | 65 phút | PROTOTYPE C1-07 |
+| Mỗi vòng kiếm tiền thêm | 16 phút | PROTOTYPE C1-07 |
 
 Công thức:
-- Ngày mục tiêu(c) = Giờ mục tiêu(c) x 60 / Phút một ngày tham chiếu(c). Phút một ngày tham chiếu(c) = 2 x Phút một chuyến đo được của chương (mục 8.5) + phút giờ giao thương + 3 phút chuẩn bị và cuối ngày. Phút giờ giao thương lấy từ sim giờ giao thương gd-tech (một người, trễ 2 giây): <!--v:phut-ca-->3,83, 3,83, 3,83, 3,83, 3,83<!--/v--> phút. Sim giờ giao thương mới chỉ có chương 1, chương 2 tới 5 dùng cùng số.
-- Thu nhập tham chiếu một ngày(c) = 2 chuyến x (GTĐ một chuyến đo được của chương chia 0,9) x 10 x chỉ số giá kịch bản trung bình x 1 / (1 trừ phần tip). Chia 0,9 vì sim chuyến đo ở mức túi đầy 90% của kịch bản trung bình. Chia (1 trừ phần tip) vì tip là phần của Tally giờ giao thương, không phải phần cộng thêm trên giá.
-- Tally một giờ giao thương trong sim = thùng bán x GTĐ một thùng x 10 x chỉ số giá của kịch bản / (1 trừ phần tip của kịch bản và số người). Thùng bán = số nhỏ hơn giữa tàu phục vụ xong (sim giờ giao thương) và thùng còn trong kho sau khi giữ phần để xây.
-- Mật độ GTĐ mỗi Khối lấy trung bình bảng NODE của gd-items: <!--v:mat-do-->Vành đai ngoài 1,16, Vành đai trong 3,09, Vùng trung tâm 7,78<!--/v-->. Chương 4 và 5 dùng mật độ Vùng trung tâm, khớp sim chuyến của gd-tech (mục 8.5).
-- Ví dụ chương 1: Phút một ngày = 2 x <!--v:vd-chuyen-->4,4<!--/v--> + <!--v:vd-ca-->3,8<!--/v--> + 3 = <!--v:vd-phut-->15,6<!--/v-->. Ngày mục tiêu = 0,8 x 60 chia Phút một ngày = <!--v:vd-ngay-->3,1<!--/v-->. Thu nhập tham chiếu = 2 x (<!--v:vd-gtd-->102,1<!--/v--> chia 0,9) x 10 x <!--v:chi-so-tb-->0,97<!--/v--> chia (1 trừ <!--v:tip-tb-->26%<!--/v-->) = <!--v:vd-thu-->3000<!--/v-->. Ngân sách = β x Ngày mục tiêu x Thu nhập tham chiếu = <!--v:vd-ngan-sach-->4950<!--/v--> Tally.
 
-<!--khoi:ngan-sach-->
-| Chương | Giờ dùng tính ngân sách | Phút một ngày tham chiếu | Ngày mục tiêu | Thu nhập tham chiếu một ngày (Tally) | Ngân sách Tally của chương |
-|---|---|---|---|---|---|
-| 1 | 0,80 | 15,6 | 3,1 | 3000 | 4950 |
-| 2 | 2,75 | 17,6 | 9,4 | 9350 | 47100 |
-| 3 | 3,50 | 19,8 | 10,6 | 22800 | 130350 |
-| 4 | 3,00 | 23,2 | 7,7 | 32900 | 137600 |
-| 5 | 1,50 | 27,6 | 3,3 | 43700 | không có thứ mua mới |
-<!--/khoi-->
+- Tally mỗi phiên = làm tròn(18 x 65 x 1,15) = làm tròn(1.345,5) = 1.346
+- Số phiên thường = làm tròn lên((chi phí - 60) / 1.346), nhỏ nhất là 0
+- Số phút = 65 + số phiên x 16
 
-Giờ dùng tính ngân sách so với giờ đo:
+Ba ca của gói:
 
-<!--khoi:gio-lech-->
-| Chương | Giờ dùng tính ngân sách | Giờ đo (trung bình, một người) | Lệch |
-|---|---|---|---|
-| 1 | 0,80 | 1,77 | +122% |
-| 2 | 2,75 | 3,58 | +30% |
-| 3 | 3,50 | 4,36 | +25% |
-| 4 | 3,00 | 3,07 | +2% |
-| 5 | 1,50 | 1,37 | -9% |
-<!--/khoi-->
-
-Núm gap: β (một núm cho cả 5 chương). Mọi giá Tally đi theo thu nhập của chương nên khi gd-items hoặc gd-character đổi mật độ, túi, Oxy thì giá tự đổi theo, chạy lại sim là xong. Giá thùng và hệ số bậc không đổi thời lượng nhiều vì ngân sách chương đọc chỉ số giá, chúng đổi cách người chơi lập danh mục.
-
-### 3.4 Thứ tự mua trong sim và kịch bản
-
-- Thứ tự mua trong sim: theo chương mở của bảng 3.2, trong mỗi chương mua ENG, T-VO và Xưởng cấp 2 trước, nâng cấp bộ đồ từ bậc 2 chỉ mua sau khi có Xưởng cấp 2, rồi các dòng còn lại theo thứ tự bảng, khi đủ Tally và vật liệu.
-
-| Tham số hành vi | Tệ | Trung bình | Tốt | Nguồn |
+| Ca, một người | Chi phí (Tally) | Phép chia | Số phiên thường | Số phút ước lượng |
 |---|---|---|---|---|
-| Phần túi đầy mỗi chuyến | 75% | 90% | 100% | `[GIẢ ĐỊNH]`, chờ sim chuyến gd-tech |
-| Hệ số mật độ (nhặt đồ hiếm) | 0,9 | 1,0 | 1,15 | `[GIẢ ĐỊNH]` |
-| Tỉ lệ chuyến ngạt, một người | 25% | 15% | 7% | Khung mục 9: người cẩn thận dưới 5%, người tham 15 đến 40%. Ba mức là `[GIẢ ĐỊNH]` nằm giữa hai đầu |
-| Trễ phản xạ ở giờ giao thương | 3 giây | 2 giây | 1 giây | Sim giờ giao thương gd-tech mục 4: tàu xong, giây một giờ giao thương, tip, điểm mỗi tàu theo N |
-| Chỉ số giá của danh mục | <!--v:chi-so-te-->0,84<!--/v--> | <!--v:chi-so-tb-->0,97<!--/v--> | <!--v:chi-so-tot-->1,07<!--/v--> | Danh mục đại diện mục 3.1, `[GIẢ ĐỊNH]` |
-| Hệ số phút một ngày | 1,15 | 1,0 | 0,9 | `[GIẢ ĐỊNH]` |
+| Chỉ mua van | 2.000 | 1.940 / 1.346 = 1,44 | 2 | 97 |
+| Van và Oxy | 2.930 | 2.870 / 1.346 = 2,13 | 3 | 113 |
+| Van, Oxy và Cargo | 3.860 | 3.800 / 1.346 = 2,82 | 3 | 113 |
 
-- Giả định chung của sim (ghi đủ ở `tham-so.json`, kèm nguồn ở mục ghi chú nguồn): mỗi chương không xong trước sàn ngày truyện của gd-story (7, 5, 8, 3, 3 ngày, `cot-truyen.md` mục 5). Giờ giao thương chương 1 sớm nhất ngày 5 (log GDM 111, khớp `cot-truyen.md` mục 5): lịch tàu sinh đầu ngày, nên cảng phải sửa đủ 98 GTĐ của 5 khoang từ ngày trước. Giờ giao thương đầu là giờ giao thương hướng dẫn (`tram-va-cang.md` luật 67): 2 tàu Loose Bolt chỉ gọi thùng phế liệu, khoảng 28 giây, 2 điểm mỗi tàu, tip theo phần tip của kịch bản. Từ giờ giao thương thứ hai giờ giao thương đủ theo sim giờ giao thương của gd-tech. Mỗi ngày đúng 2 chuyến, đúng trần của K22, ngày chỉ sang khi ngủ (K23). Lượng nhặt một chuyến là số nhỏ hơn giữa túi đầy và thời gian làm việc nhân tốc độ nhặt thực. Tốc độ nhặt thực đặt để túi bậc 0 đầy ở 65% thời gian làm việc chương 1 (mục tiêu của gd-items). Kết quả nhân hệ số để khớp GTĐ một chuyến của sim chuyến gd-tech (mục 8.5), gồm cả Driftlife bắt và hạ. Chuyến map nhánh cho 50% lượng nhặt. Người vớt tỉnh sau một đêm. Co-op làm mỗi ngày dài thêm 5% mỗi người thêm (chờ người về cuối). Đồng đội cứu nhau làm tỉ lệ ngạt giảm một nửa khi từ 2 người. Ngạt giữ món đắt nhất của dải. Khi còn thứ phải xây, người chơi giữ lại 40% kho cho xây trước khi lập danh mục. Hết hàng thì giờ giao thương ngắn lại theo phần tàu được phục vụ (D8). Qua chương thì 30% giá trị kho mang sang. Tally thu mỗi giờ giao thương làm tròn số nguyên, nên số dư cuối ngày là số nguyên. 200 lượt chạy mỗi ô, seed 20261120.
+Tính thêm bằng đúng công thức đó:
 
-### 3.5 Ngưỡng Hạng cảng (gd-quan đã nhận, luật 41)
+| Ca | Chi phí (Tally) | Số phiên thường | Số phút ước lượng | Nhận xét |
+|---|---|---|---|---|
+| Chỉ mua van, giá cũ 1.850 | 1.850 | 2 | 97 | Đổi 1.850 thành 2.000 không đổi số phiên |
+| Van và Thruster | 2.650 | 2 | 97 | Còn dư sau khi mua van, nên Thruster gần như không làm chậm truyện |
+| Van và một dụng cụ | 2.300 đến 2.600 | 2 | 97 | Như trên |
+| Van, Oxy, Cargo và Thruster | 4.510 | 4 | 129 | Vượt mục tiêu 120 phút |
+| Như trên, thêm cả 6 vũ khí và dụng cụ | 6.310 đến 8.110 | 5 đến 6 | 145 đến 161 | Mua hết mọi thứ là lối chơi dài, không phải lối mặc định |
 
-- Cách tính: ngưỡng đặt để ngày đủ điểm trung bình (một người, kịch bản trung bình, chưa tính trần chương) giữ nhịp mở theo chương đã duyệt. Hàm `nguong_theo_ngay_cu()` của sim dò từng ngưỡng theo bước 5 điểm, lặp tới khi đứng yên. Sim in lại đề xuất mỗi lần chạy: <!--v:nguong-de-xuat-->5, 55, 195, 315, 480, 605, 845<!--/v-->. Đổi ngưỡng thì gd-quan đổi ở `tram-va-cang.md` rồi gd-economy sửa tham-so.json.
-- Hạng 2 cần 2 lượt giao thương (một giờ giao thương một người tới 50 điểm). Hạng 6 và 8 lên ở ngày mở chương vì trần chương, như bản cũ.
+Số Tally cộng dồn sau mỗi phiên khi chưa mua gì:
 
-<!--khoi:nguong-hang-->
-| Hạng | Trần ở chương | Ngưỡng điểm (sim dùng số này) | Ngày đủ điểm, bản trước đợt 9 | Ngày đủ điểm, đo lại | Ngày lên hạng (có trần chương) |
+| Sau phiên thường thứ | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Tally cộng dồn | 1.406 | 2.752 | 4.098 | 5.444 |
+
+Đọc bảng này: tổng chi vượt một mốc thì mất thêm đúng một phiên. Van và Oxy tốn 2.930, chỉ hơn mốc 2.752 có 178 Tally. Vì vậy Oxy đang là món đánh đổi rõ nhất với van.
+
+Phép tính nhạy tới đâu khi đầu vào đổi (các mức thấp và cao là số thử của bảng này, không phải số của game):
+
+| Kịch bản | Đơn, giá, thưởng | Tally mỗi phiên | Chỉ mua van | Van và Oxy | Van, Oxy, Cargo | Thêm Thruster |
+|---|---|---|---|---|---|---|
+| Tệ | 14, 50, 5% | 735 | 3 phiên, 113 phút | 4 phiên, 129 phút | 6 phiên, 161 phút | 7 phiên, 177 phút |
+| Trung bình, số của gói | 18, 65, 15% | 1.346 | 2 phiên, 97 phút | 3 phiên, 113 phút | 3 phiên, 113 phút | 4 phiên, 129 phút |
+| Tốt | 22, 80, 25% | 2.200 | 1 phiên, 81 phút | 2 phiên, 97 phút | 2 phiên, 97 phút | 3 phiên, 113 phút |
+
+Phép ước lượng này không mô phỏng:
+
+- Nguồn nguyên liệu: có đủ đồ để làm 18 sản phẩm mỗi phiên hay không, và phần vật liệu đã dùng để sửa.
+- Yếu tố ngẫu nhiên và thời gian thật của Expedition.
+- Khả năng giao hàng khi phải làm cả 7 hoạt động.
+- Menu chọn sai hoặc thiếu nguyên liệu.
+- Expedition thất bại.
+- Vật liệu của từng nâng cấp.
+- Việc nâng cấp giúp các chuyến và phiên sau kiếm được nhiều hơn.
+- Phần truyện và phần kiếm tiền chồng lên nhau. Người chơi thường kiếm tiền trong lúc làm truyện.
+- Co-op.
+
+Con số 65 và 16 phút chỉ là đầu vào của phép tính. Game không đặt hạn mức ngày hay phiên từ đó.
+
+Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm từ đồ của hai chuyến trong ngày, mỗi chuyến 30 kg đầy túi, thì trung bình mỗi sản phẩm tốn tối đa 60 / 18 = 3,3 kg nguyên liệu. Với Cargo 40 kg là 80 / 18 = 4,4 kg. Đó là khi không giữ lại gì để sửa trạm, nên số thật phải thấp hơn.
+
+**Kết quả sim chương 1 (23/12/2026).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 400 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
+
+| Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Ngày | Chuyến | Phiên bán thường |
+|---|---|---|---|---|---|---|
+| Trung bình | Chỉ van | 93 | 88 đến 100 | 7 | 11 | 2 |
+| Trung bình | Tether cấp 2, rồi van | 94 | 89 đến 103 | 7 | 11 | 2 |
+| Trung bình | Oxy, rồi van | 100 | 91 đến 115 | 8 | 12 | 2 |
+| Trung bình | Oxy, Cargo, rồi van | 113 | 108 đến 121 | 8 | 13 | 3 |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 123 | 110 đến 134 | 9 | 14 | 4 |
+| Trung bình | Mua hết | 159 | 148 đến 175 | 11 | 18 | 5 |
+| Mới chơi | Chỉ van | 108 | 101 đến 118 | 8 | 12 | 2 |
+| Mới chơi | Oxy, rồi van | 126 | 115 đến 136 | 9 | 14 | 3 |
+| Giỏi | Chỉ van | 81 | 76 đến 87 | 7 | 11 | 2 |
+
+| Chỉ số | Mục tiêu | Sim | Đạt |
+|---|---|---|---|
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 93 đến 113 | Đạt |
+| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 81 và 126 | Chưa đạt |
+| Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | 3,9 và 4,0 | Người mới chưa đạt, trung bình sát đáy |
+| Một chuyến khi đủ dụng cụ | 4 đến 6 phút | 3,9, người giỏi 3,6, người tham 5,1, có Oxy và Cargo 5,3 | Chưa đạt khi chưa nâng cấp |
+| Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
+| Thất bại, chơi tham | 15 đến 40% | 11% ở hồ sơ tham của sim (chừa 8 Oxy). 23% khi không chừa Oxy, 49% khi về muộn | Chưa đạt |
+| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.374, người mới 1.180, người giỏi 1.494 | Đạt |
+| Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
+| Thời gian ở ngoài trời | Khoảng 60% | 45 đến 54% | Chưa đạt |
+| Mọi lần chạy đều xong chương | 100% | 100% | Đạt |
+
+Đọc kết quả:
+
+- Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
+- Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
+- Chuyến ngắn và phần ngoài trời thấp có cùng gốc: khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 80 đến 98% số chuyến. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 18% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
+- Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút.
+- Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và trận Scrapmaw. Chưa sim cả chương. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.
+
+### 3.5 RP và Hạng cảng
+
+[tram-va-cang.md](tram-va-cang.md) giữ luật. Bảng này chỉ ghi số mà kinh tế dùng.
+
+| Việc | RP | Nhãn |
+|---|---|---|
+| Giao thành công một đơn | +2 | REFERENCE |
+| Giao nhanh | +1 | REFERENCE |
+| Dịch vụ thành công | +1 | REFERENCE |
+| Đơn đã nhận mà không giao được | -4 | REFERENCE |
+| Dịch vụ đã nhận mà không xong | -2 | PROPOSED |
+| Từ chối dịch vụ, bỏ phiên, tàu chưa tiếp nhận, hết menu | 0 | LOCKED D-TRADE-19, còn lại theo config |
+| RP thấp nhất | 0 | PROTOTYPE |
+
+Ngưỡng thử nghiệm cho năm hạng: 0, 70, 150, 300, 500 RP (REFERENCE, TBD-28).
+
+Ví dụ của gói: đầu phiên có 140 RP, giao thành công 20 đơn, trong đó 12 đơn nhanh, hỏng 5 đơn, xong 8 dịch vụ. RP cuối phiên = 140 + 40 + 12 - 20 + 8 = 180. Current Rank từ hạng 2 lên hạng 3, Highest Rank cũng thành 3. Phiên sau tụt xuống 145 RP thì Current Rank về 2, Highest Rank vẫn là 3 và mọi quyền đã mở còn nguyên.
+
+### 3.6 Tiến trình năm chương
+
+Mục tiêu thời lượng để đo, không phải điều kiện trong game.
+
+| Chương | Thời lượng, một người (phút) | Nhãn | Một Expedition (phút) | Nhãn |
+|---|---|---|---|---|
+| 1 | 90 đến 120 | LOCKED D-ECO-04 | 4 đến 6 | LOCKED D-EXP-66 |
+| 2 | 120 đến 150 | PROTOTYPE | 5 đến 7 | PROTOTYPE |
+| 3 | 150 đến 180 | PROTOTYPE | 6 đến 9 | PROTOTYPE |
+| 4 | 150 đến 210 | PROTOTYPE | 8 đến 10 | PROTOTYPE |
+| 5 | 210 đến 240 | PROTOTYPE | 10 đến 12 | LOCKED D-EXP-66 |
+| Cả game | 720 đến 900, tức 12 đến 15 giờ | LOCKED D-ECO-04 | | |
+
+Mỗi chương mở gì (chương 1 theo gói, chương 2 đến 5 là khung REFERENCE, Sau MVP):
+
+| Chương | Học gì | Vùng và map nhánh | Sức mạnh tăng | Tally bắt buộc | Tiền dùng vào đâu |
 |---|---|---|---|---|---|
-| 2 | 1 | 70 | 5,0 | 7,0 | 7,0 |
-| 3 | 1 | 135 | 7,0 | 8,0 | 8,0 |
-| 4 | 2 | 285 | 12,5 | 14,7 | 14,7 |
-| 5 | 2 | 400 | 16,1 | 17,9 | 17,9 |
-| 6 | 3 | 560 | 20,1 | 21,4 | 22,1 |
-| 7 | 3 | 680 | 24,3 | 25,9 | 25,9 |
-| 8 | 4 | 910 | 30,5 | 31,6 | 35,7 |
-<!--/khoi-->
+| 1 | Bay, Oxy, khai thác, bắt bằng Plasma Tether, sửa khoang, Giờ giao thương, Night Expedition, boss | Vành đai ngoài, Station Cinder | Một mốc mỗi track | Van tiết lưu 2.000 (PROTOTYPE) | Van hoặc nâng cấp |
+| 2 | Nuôi Driftlife, bắt loài khó hơn | Vành đai trong, Station Lantern | Oxy, Cargo, Thruster, Suit và trang bị cấp kế tiếp | Buồng đốt tái chế (ENG-102), giá TBD-30 | Linh kiện, nâng cấp, mở rộng khoang |
+| 3 | Kẻ địch có vũ khí, sự cố trạm trong Giờ giao thương | Vùng trung tâm, Veyl Waypost | Cấp kế tiếp | Cuộn ổn định từ (ENG-103), giá TBD-30 | Như chương 2, thêm khoang sinh quyển |
+| 4 | Map nhánh lớn, đi nhiều chuyến | Cradle Interior | Cấp cuối của Oxy và Cargo | Bơm nhiên liệu Veyl (ENG-104), giá TBD-30 | Chuẩn bị trận cuối |
+| 5 | Hộ tống, trận đối đầu cuối | Warden Rig | Không thêm track mới | Không. Lõi dẫn hướng (ENG-105) là đồ chế, nguồn TBD-22 | Tally dư không còn món lớn, xem mục 10 |
+
+Giá trị tham chiếu của các cấp sau chương 1, để thấy đường cong. Giá Tally và vật liệu là TBD-30, TBD-19.
+
+| Track | Cấp 0 | Cấp 1 | Cấp 2 | Cấp 3 | Cấp 4 | Nhãn |
+|---|---|---|---|---|---|---|
+| Oxy | 330 | 450 | 600 | 780 | 1.000 | Cấp 0 và 1 REFERENCE, còn lại PROTOTYPE |
+| Cargo (kg) | 30 | 40 | 55 | 75 | 100 | PROTOTYPE |
+| Mức tăng Cargo (kg) | | +10 | +15 | +20 | +25 | Tính từ hàng trên, khớp D-EXP-42 |
+
+Các khoản mở rộng trạm đã nghĩ tới cho chương 2 đến 5: Xưởng cấp cao, khoang sinh quyển, bến mở rộng, cấp cao của các khoang khác (REFERENCE, Sau MVP). Giá là TBD-30, nội dung ở [tram-va-cang.md](tram-va-cang.md). Shop chương 3 còn có hai Blueprint BPR-105 và BPR-106 (REFERENCE, Sau MVP, giá TBD-30).
+
+Giá Tally của chương 2 đến 5 trong bản trước hết hiệu lực. Chúng tính từ thang thu nhập của cách bán hàng đã bỏ. Muốn điền lại phải có sim mới.
+
+### 3.7 Mục tiêu dùng khi cân bằng
+
+| Mục tiêu | Giá trị | Nhãn |
+|---|---|---|
+| Chuyến thất bại khi chơi cẩn thận | Dưới 5% | LOCKED D-EXP-68 |
+| Chuyến thất bại khi chơi tham | 15 đến 40% | LOCKED D-EXP-68 |
+| Thứ kết thúc chuyến | Khi là Oxy, khi là Cargo, tùy hoạt động. Không để một giới hạn quyết định mọi chuyến | LOCKED D-EXP-67 |
+| Thời gian 2 người so với 1 người | 80 đến 95% | PROPOSED I-CFG-20 |
+| Cơ cấu thu khi đã mở dịch vụ: hàng, tip, dịch vụ | 65%, 15%, 20% | REFERENCE |
+| Đơn hoàn thành | Từ 85% | REFERENCE |
+| Nguyên liệu nạp bị mất | Tối đa 15% | REFERENCE |
+| Fabricator bận | 65 đến 90% thời gian | REFERENCE |
+| Người chơi rảnh tay trong phiên | Tối đa 20% thời gian | REFERENCE |
+| Thời gian hoàn vốn của một nâng cấp | TBD-30 | TBD |
+| Tỷ lệ người mua từng nâng cấp tùy chọn | TBD-30 | TBD |
 
 ## 4. Trường hợp biên
 
-| Ca | Xử lý |
+| Tình huống | Xử lý |
 |---|---|
-| Tally bằng 0 | Không mua được gì, không có phạt. Giờ giao thương hôm sau vẫn có tàu. Không thể kẹt: thùng hàng chợ đóng thẳng từ tài nguyên thô không cần Tally |
-| Bỏ mọi giờ giao thương | Không có Tally, không lên Hạng cảng, kẹt ở ENG-101. Đây là lựa chọn người chơi, game không ép. Bảng tàu nhắc ENG cần Hạng 3 |
-| Đủ Tally, thiếu Hạng cảng cho ENG | Mục ENG hiện điều kiện "cần Hạng N". Sim đo: Hạng 3 tới trước khi chương 1 xong (bảng 3.5) |
-| Đủ điểm, chạm trần hạng chương | Điểm cộng dồn, lên hạng khi chương sau mở (gd-quan) |
-| Danh mục ít hơn số tàu | Tàu không tới khi hết hàng, giờ giao thương kết thúc sớm (D8). Không phạt, không mất điểm đã có |
-| Tàu rời vì hết kiên nhẫn | Không trả giá, không tip, không điểm. Thùng về kho, không mất |
-| Đơn đặt trước trượt (món không có trong danh mục) | Tàu đó gọi món khác trong danh mục với giá thường. Không phạt |
-| Thùng chưa bán cuối giờ giao thương | Về kho, bán được giờ giao thương sau với cùng giá |
-| Mua cùng lúc trong co-op | Ví chung, người bấm trước được, người sau thấy giá đỏ nếu thiếu. Máy chủ xử lý theo thứ tự tới |
-| Người vào sau | Không mang Tally riêng, dùng ví chung, bộ đồ cùng bậc với nhóm (C4) |
-| Tally rất lớn ở chương 5 hoặc nhóm 3, 4 người | Chương 5 không có thứ mua mới, Tally dư. Nhóm đông dư nhiều hơn (bảng 8.2). Ghi ở mục 10 |
-| Giao lồng loài A cho tàu gọi loài B | Tàu từ chối (gd-quan). Không có giá |
+| Tally bằng 0 | Không mua được gì, không bị phạt. Phiên sau vẫn có tàu. Hàng phi sinh học làm được từ thứ nhặt tay nên luôn có đường kiếm tiền |
+| Không bao giờ mở Giờ giao thương | Không có Tally, không mua được van. Người chơi dừng ở chương 1 theo lựa chọn của mình. Quest nhắc van còn thiếu bao nhiêu Tally |
+| Đã bán hết vật liệu cần cho động cơ | Đi Expedition lấy lại. Tài nguyên sinh lại ở chuyến sau (REFERENCE K8) |
+| Tiêu hết Tally vào nâng cấp, thiếu tiền van | Van vẫn còn ở Shop, giá không đổi. Bán thêm là đủ |
+| Mua van trước khi hạ Scrapmaw, hoặc ngược lại | Cả hai thứ tự đều được. Động cơ chỉ lắp khi đủ van, loot boss và vật liệu |
+| Mua van lần thứ hai | Không cho. Ô van chuyển sang "Đã có" sau khi mua (PROPOSED) |
+| Mất loot nhiệm vụ của boss | Xuất hiện lại ở khu boss, boss không hồi sinh (LOCKED K33) |
+| Hai người cùng bấm mua | Host xử lý theo thứ tự nhận. Người sau thấy số dư mới. Không trừ hai lần, không âm |
+| Mất kết nối ngay lúc xác nhận | Giao dịch hoặc xong trọn vẹn hoặc chưa hề xảy ra. Vào lại không mua lại lần nữa |
+| Thoát game rồi vào lại để làm mới Shop | Stock giữ nguyên tới khi sang ngày |
+| Người chơi vào sau | Dùng ví chung và nâng cấp chung ngay. Vũ khí và dụng cụ riêng ở cấp đầu, tự nâng (TBD-06 cho đồ khởi đầu) |
+| Expedition thất bại | Không mất Tally, kho, nâng cấp. Chỉ mất loot thường của chuyến, giữ 1 đơn vị |
+| Tụt Current Rank | Phiên sau có thể ít tàu hơn. Giá và quyền đã mở không đổi |
+| Mua vật tư ở Shop, chế, rồi bán lại có lời | Được phép ở mức nhỏ vì stock có hạn mỗi ngày. Lời mỗi giờ không được hơn đi Expedition (V-022, V-039) |
+| Qua chương khi còn nhiều Tally | Giữ nguyên |
 
-## 5. Ràng buộc vật lý của luật
+## 5. Ràng buộc
 
-- Tally tối đa một giờ giao thương bằng số tàu nhân giá thùng đắt nhất trong danh mục nhân 1,5 (tip tối đa 25%, gấp đôi là 50%), cộng phần 0,5 thêm của đơn đặt trước, cộng 10 Tally mỗi lần bơm khí. K22 cho một giờ giao thương mỗi ngày nên ngân sách chương luôn đo được bằng số ngày.
-- Không có vòng tiền vô hạn: nuôi có trần ô (4, 6, 9) và lãi ròng 2,2 / 5,0 / 9,5 GTĐ mỗi ô mỗi ngày, khoảng 3 đến 4% thu nhập. Shop không bán tài nguyên, kiện, vật tiêu hao nên không có mua rẻ bán đắt. Chế rồi bán có biên lợi (hàng chế 1,35) nhưng nguyên liệu gốc chỉ đến từ chuyến ngoài, mà chuyến ngoài có Oxy và túi giới hạn, còn số thùng một giờ giao thương có số tàu giới hạn. Giá không đổi theo số người và thời gian.
-- Thời gian một chương có sàn không phụ thuộc giá: chuyến map nhánh, đêm chờ người vớt, sửa khoang, Hạng cảng. Sim đo sàn chương 1 khi giá Tally gần 0 là <!--v:san-ch1-goc-->1,8<!--/v--> giờ. Chương 5 gần như chỉ có sàn (bảng 8.1).
-- Co-op không thể nhanh hơn sàn: chương 5 của nhóm 4 dài gần bằng chơi một mình (bảng 8.1).
+- Tally vào mỗi ngày bị chặn bởi một phiên bán mỗi tối, thời gian phiên, công suất một Fabricator, số tàu và menu đã nạp. Chọn Night Expedition thì tối đó không có Tally.
+- Phiên 300 giây (REFERENCE), hàng chế trung bình 6 giây và máy hữu dụng 80% thì tối đa khoảng 40 sản phẩm. Số đó cao hơn 25 tàu trung bình, nên với hàng nhanh thì chỗ nghẽn là nhu cầu và tay người chơi. Hàng 15 giây thì máy thành chỗ nghẽn.
+- Boss hạ rồi không quay lại, nên loot nhiệm vụ chỉ được có một chỗ dùng bắt buộc, trừ khi boss rơi đủ cho mọi chỗ.
+- Mỗi giá chỉ nằm ở một hàng PriceProfile. Đổi giá thì đổi ở Master Config, tab Shop hoặc Upgrade, và mục 3 của file này trong cùng một lần, rồi ghi một dòng vào tab Balance Sheet.
 
-## 6. Yêu cầu cho engineer và tool
+## 5b. Co-op
 
-- Dữ liệu: bảng giá kiện và thùng (ID kiện, Tally một kiện, Tally một thùng, bậc giá, độ gọi), bảng giá lồng theo loài, bảng thứ mua (ID, chương mở, Hạng cần, Tally, bộ vật liệu), tip tối đa, hệ số Tàu vội, hệ số Tikko, Tally bơm khí, hệ số đơn đặt trước, ngưỡng Hạng. Tất cả lấy từ `ket-qua.json` và `tham-so.json`, gd-tech chuyển sang ScriptableObject. Không gõ giá trong code.
-- Lưu: Tally (số nguyên, chung thế giới), điểm cảng, Hạng cảng, danh sách thứ đã mua, thùng chưa bán trong kho.
-- Sự kiện cho event tracking (gd-tech): `tally_nhan` (nguồn: thùng, tip, bơm khí, đơn đặt trước, kèm loại hàng và bậc giá), `tally_chi` (thứ mua), `hang_cang_len`, `chuong_xong` (ngày, giờ chơi, số người), `danh_muc_lap` (loại hàng, số thùng mỗi loại). Dùng để so với bảng mục 8 và bảng kiểu danh mục mục 3.1 khi playtest.
-- Nơi phải đổi cùng khi đổi số: `tham-so.json`, chạy lại sim với `--ghi`, sửa khối giaThung của `tools/tham-so/ca-cang.json` (selftest bắt lệch), gd-tech xuất lại data. Đổi GTĐ ở `vat-pham.md` thì chạy lại sim, giá tự theo.
+- Giá không đổi theo số người (LOCKED D-ECO-03, PROPOSED I-C1-13). Fabricator không nhanh hơn khi đông người (LOCKED D-TRADE-23). Nhóm nhanh hơn nhờ chia việc, nhặt được nhiều hơn và có nhiều tàu hơn: 34 tàu cho 2 người so với 25 tàu cho 1 người (REFERENCE).
+- Ai cũng được tiêu ví và kho chung, không cần biểu quyết (LOCKED D-EXP-64). Host trừ đúng một lần. Người khác thấy thông báo ai vừa mua gì.
+- Khoản chung không nặng thêm khi có bạn: van, Oxy, Cargo, Thruster, Suit chỉ mua một lần.
+- Khoản riêng nhân theo số người. Một nâng cấp dụng cụ giá 300 đến 600 thì hai người cùng nâng tốn 600 đến 1.200. Nhóm có thể chia vai, mỗi người nâng món mình dùng.
 
-## 6b. Co-op 1 đến 4 người
+Ví dụ: "Nhóm có 1.400 Tally. Mình muốn mua Oxy cho cả hai, bạn mình muốn nâng Drill riêng. Mua cả hai thì tối mai chưa đủ tiền van."
 
-<!--khoi:coop-he-so-->
-| Phần | 1 người | 2 người | 3 người | 4 người |
-|---|---|---|---|---|
-| Ví Tally, giá, Hạng cảng | Chung | Chung | Chung | Chung |
-| Hệ số khe điểm sinh k(N) (gd-world), Vành đai ngoài, Vành đai trong, Vùng trung tâm | 1,00, 1,00, 1,00 | 1,30, 1,25, 1,38 | 1,60, 1,50, 1,76 | 1,90, 1,75, 2,14 |
-| Mỗi người so với chơi một mình, sim chuyến gd-tech, chương 1 tới 5 | 100%, 100%, 100%, 100%, 100% | 85%, 92%, 95%, 92%, 85% | 73%, 85%, 91%, 87%, 75% | 66%, 80%, 89%, 83%, 69% |
-| Số tàu một lượt giao thương và cửa neo (sim giờ giao thương gd-tech, C8) | 25 tàu, 3 cửa neo | 55 tàu, 3 cửa neo | 55 tàu, 3 cửa neo | 60 tàu, 3 cửa neo |
-| Điểm cảng một lượt giao thương, kịch bản trung bình, kho đủ | 46 | 102 | 105 | 111 |
-| Giá nâng cấp, sửa khoang | Không đổi | Không đổi | Không đổi | Không đổi |
-<!--/khoi-->
+Phép ước lượng ở mục 3.4 không cho thấy lợi thế co-op, vì nó chỉ đếm Tally. Lợi thế thật nằm ở Expedition và phần chia việc trong phiên, phải đo bằng sim và playtest.
 
-Không luật nào cần đúng N người. Bảng đo:
+## 6. Yêu cầu cho engineer
 
-<!--khoi:coop-->
-| Kịch bản | Số người | Mỗi người nhặt so với một mình | Tới hết chương 1 (cộng dồn) | Tới hết chương 2 (cộng dồn) | Tới hết chương 3 (cộng dồn) | Tới hết chương 4 (cộng dồn) | Hết game |
-|---|---|---|---|---|---|---|---|
-| tệ | 2 | 90% | 78% | 57% | 55% | 54% | 57% |
-| tệ | 3 | 82% | 81% | 46% | 46% | 44% | 48% |
-| tệ | 4 | 77% | 85% | 49% | 48% | 46% | 51% |
-| trung bình | 2 | 90% | 90% | 58% | 59% | 58% | 62% |
-| trung bình | 3 | 82% | 94% | 61% | 64% | 62% | 67% |
-| trung bình | 4 | 77% | 99% | 65% | 67% | 65% | 70% |
-| tốt | 2 | 90% | 90% | 70% | 74% | 73% | 77% |
-| tốt | 3 | 82% | 94% | 74% | 78% | 77% | 81% |
-| tốt | 4 | 77% | 98% | 78% | 82% | 81% | 85% |
-<!--/khoi-->
+### 6.1 Bảng config
 
-- Số tàu một giờ giao thương tăng theo số người (C8) nên điểm cảng một giờ giao thương tăng theo, không cần hệ số riêng. Mỗi người nhóm 4 nhặt <!--v:moi-nguoi-4-->66% đến 89%<!--/v--> so với một mình (sim chuyến gd-tech), từ 60% như mục tiêu. Nhóm 4 tới hết game bằng <!--v:coop4-game-->70%<!--/v--> thời gian một mình, hết chương 1 (cộng dồn) bằng <!--v:coop4-ch1-->99%<!--/v-->, hết chương 2 (cộng dồn) bằng <!--v:coop4-ch2-->65%<!--/v-->. Nguyên nhân là sàn ngày của chuỗi mốc truyện (`cot-truyen.md` mục 5): tổng <!--v:san-tong-->26<!--/v--> ngày, không đổi theo số người. Nhóm đông đi chạm sàn ở mọi chương. Phương án hạ sàn không áp: nếu áp thì sàn còn <!--v:san-ha-tong-->22<!--/v--> ngày và nhóm 4 xuống <!--v:coop4-san-ha-->63%<!--/v-->.
-- Ở kịch bản tốt, nhóm đông xong chương 1 chậm hơn chơi một mình (trên 100% ở bảng trên): người chơi tốt một mình cũng chạm sàn ngày truyện, mà một ngày co-op dài hơn 5% mỗi người thêm (chờ người về cuối, `[GIẢ ĐỊNH]`). Cùng số ngày, ngày dài hơn thì giờ nhiều hơn.
+Tên field theo [Master Config Specification](../../config/Master-Config-Specification.md). File này chỉ nói bảng nào chứa quyết định nào.
 
-## 7. Yêu cầu cho art, UI, tutorial, audio
+| Bảng | Dùng cho | Điểm phải đúng |
+|---|---|---|
+| Currency | Tally | Số nguyên, MinimumBalance 0, SharedCurrency true, LostOnExpeditionFailure false, DynamicMarketPrice false, CoopPriceMultiplier 1. InitialBalance 0 (PROPOSED I-C1-11) |
+| PriceProfile | Mọi giá mua và bán | Context phân biệt ShopBuy, TradeSell, RecipeCost. Không có field nhân giá theo hạng hay số người |
+| ShopCatalog, ShopEntry | Danh mục Shop | Van: StockMode GuaranteedRequired, RequiredForProgression true, UnlockConditionID trỏ mốc tutorial, không trỏ PortRank. Vật tư thường: LimitedDaily, có DailyStockLimit |
+| RestockProfile | Làm mới stock | NewGameDay, ResetToConfiguredStock. Các cờ OnReturn, OnReconnect, OnPlayerJoin, OnShopReopen đều false |
+| UpgradeTrack | Mỗi track nâng cấp | OwnershipScope: Oxy, Suit, Thruster, Cargo, Module là Shared. Equipment là Personal. Không có track Toolbelt hay sức chứa kho |
+| UpgradeLevel | Từng cấp | ToLevel bằng FromLevel cộng 1. TargetStatProfileIDs ghi giá trị tuyệt đối. Chi phí nằm ở CostRecipeID |
+| EngineStage | Động cơ 5 giai đoạn | Giai đoạn 1 cần RequiredEnginePartID (van), RequiredBossRewardGroupID (loot Scrapmaw), RequiredMaterialRecipeID. Không có điều kiện ngày hay hạng |
+| PortRank, Reputation | RP | UpdateRankAtSettlement true, MinRP 0, DeclinedServiceRP 0 |
+| ChapterDefinition, EconomyTarget, CoopEconomyTarget | Mục tiêu đo | Chỉ để so khi sim và playtest. Code gameplay không đọc các bảng này |
+| ChapterBudget, ResourceBalance | Cung cầu từng chương | Tính theo từng ItemID và Tally riêng, không gộp vật liệu thành một điểm giá trị chung |
 
-| Sự kiện | Hình | Âm | Text / tutorial | Ưu tiên |
-|---|---|---|---|---|
-| Nhận Tally từ thùng | Số giá bay lên từ cửa neo về góc ví, số tip bay sau, nhỏ hơn và khác màu | Tiếng xu, tip cao thì tiếng cao hơn | Không | Cao |
-| Màn lập danh mục | Mỗi loại hàng hiện giá thùng và độ gọi bằng biểu tượng (nhiều tàu gọi, ít tàu gọi), số thùng có trong kho | | Lần đầu: một câu của Thông dịch viên: hàng chuẩn bị trước đắt hơn, hàng chợ thì tàu nào cũng gọi (gd-ux) | Cao |
-| Mở Shop lần đầu | Danh mục chia theo Hạng, ô khóa ghi điều kiện | | Một câu của Thông dịch viên: tàu trả Tally, Shop bán thứ trạm không tự làm | Cao |
-| Mua nâng cấp | Bộ đồ đổi hình sáng hôm sau | Tiếng máy Xưởng | Lần đầu: nâng cấp xong qua đêm | Cao |
-| Thiếu Tally hoặc vật liệu | Phần thiếu đỏ, ghi số còn thiếu | | Không | Cao |
-| ENG khóa vì Hạng | Ô ENG ghi "cần Hạng cảng N", thanh điểm tới hạng | | FTUE chương 1: lần đầu chạm ô ENG-101 | Cao |
+Quy tắc kiểm phải chạy trước khi publish: V-022 vòng lặp sinh lời, V-023 chế nguyên tử, V-024 nâng cấp tuyến tính, V-028 linh kiện bắt buộc, V-029 sang ngày, V-035 doanh thu ghi một lần, V-036 sàn RP, V-038 tiến trình tới được, V-039 chênh giá Shop, V-041 lưu và mạng.
 
-gd-ux: mỗi giá hiện cả hai phần (Tally và vật liệu). Màn Shop, Upgrade, lập danh mục đọc giá từ data, không có số trong strings.
+### 6.2 Giao dịch và lưu
 
-## 7b. Cảm giác (game feel)
+- Mua, chế, nâng cấp và kết phiên là giao dịch nguyên tử trên host, có mã giao dịch để phát lại không trừ hai lần.
+- Lưu: Tally, RP, Current Rank, Highest Rank, stock Shop trong ngày, danh sách đã mua, cấp nâng cấp chung, cấp trang bị từng người, thành phẩm chưa bán.
+- Giá lấy từ bản config đã chốt lúc mở phiên. Publish giá mới giữa phiên không đổi phiên đang chạy.
+- Event cần có (tên cuối do [ky-thuat.md](ky-thuat.md) giữ): Tally vào kèm nguồn, Tally ra kèm thứ mua, vật liệu ra kèm một trong ba chỗ dùng, nguyên liệu mất cuối phiên, RP và hai loại hạng sau phiên, mốc chương kèm phút đã chơi.
 
-- Tham chiếu: khoảnh khắc Dave nhận tiền cuối giờ giao thương sushi, tiền đếm lên từng dòng món [D theo `docs/knowledge/indie/06-dave-the-diver-cau-truc.md`]. Ở đây đếm theo từng tàu trên bảng tổng kết giao thương, tách giá và tip.
-- Phản tham chiếu: không có số Tally nhảy kiểu máy đánh bạc, không có hiệu ứng mua sắm kiểu cửa hàng game di động.
-- Mua nâng cấp: không có hoạt ảnh dài, xác nhận một lần, kết quả thấy ở sáng hôm sau trên hình bộ đồ.
+### 6.3 Yêu cầu cho sim mới
 
-## 8. Cách đo thành công và tiêu chí nghiệm thu
+Sim cũ ở `sim/economy/` chạy trên luật đã bỏ. Không chạy lại, không lấy số, và không dùng lệnh ghi của nó lên file này. Sim chương 1 đã có ở `sim/chuong-1.mjs`, đọc bộ số trong `config/chuong-1/`, đủ cả ba lớp dưới đây cho một người. Còn thiếu: cả chương với 2 người, chương 2 đến 5, và đọc thẳng JSON đã publish từ Master Config (TBD-32).
 
-### 8.1 Mốc chương theo kịch bản và số người
+Ba lớp (PROPOSED I-CFG-21):
 
-Mỗi ô là ngày thứ mấy xong chương và số giờ chơi của riêng chương đó (trung bình 200 lượt).
-
-<!--khoi:moc-chuong-->
-| Kịch bản | Số người | Chương 1 | Chương 2 | Chương 3 | Chương 4 | Chương 5 | Cả game (giờ) | Lượt chạy xong game |
-|---|---|---|---|---|---|---|---|---|
-| tệ | 1 | 9 ngày, 2,37 giờ | 28 ngày, 5,77 giờ | 48 ngày, 7,33 giờ | 61 ngày, 5,39 giờ | 64 ngày, 1,52 giờ | 22,4 | 100% |
-| tệ | 2 | 7 ngày, 1,84 giờ | 15 ngày, 2,78 giờ | 26 ngày, 3,89 giờ | 32 ngày, 2,77 giờ | 35 ngày, 1,59 giờ | 12,9 | 100% |
-| tệ | 3 | 7 ngày, 1,93 giờ | 12 ngày, 1,81 giờ | 20 ngày, 3,34 giờ | 24 ngày, 2,02 giờ | 27 ngày, 1,71 giờ | 10,8 | 100% |
-| tệ | 4 | 7 ngày, 2,02 giờ | 12 ngày, 1,94 giờ | 20 ngày, 3,51 giờ | 24 ngày, 2,08 giờ | 27 ngày, 1,84 giờ | 11,4 | 100% |
-| trung bình | 1 | 8 ngày, 1,77 giờ | 21 ngày, 3,58 giờ | 35 ngày, 4,36 giờ | 43 ngày, 3,07 giờ | 46 ngày, 1,37 giờ | 14,2 | 100% |
-| trung bình | 2 | 7 ngày, 1,60 giờ | 12 ngày, 1,49 giờ | 20 ngày, 2,69 giờ | 24 ngày, 1,59 giờ | 27 ngày, 1,41 giờ | 8,8 | 100% |
-| trung bình | 3 | 7 ngày, 1,67 giờ | 12 ngày, 1,60 giờ | 20 ngày, 2,90 giờ | 24 ngày, 1,72 giờ | 27 ngày, 1,53 giờ | 9,4 | 100% |
-| trung bình | 4 | 7 ngày, 1,75 giờ | 12 ngày, 1,71 giờ | 20 ngày, 3,08 giờ | 24 ngày, 1,81 giờ | 27 ngày, 1,61 giờ | 10,0 | 100% |
-| tốt | 1 | 8 ngày, 1,59 giờ | 17 ngày, 2,38 giờ | 28 ngày, 3,13 giờ | 34 ngày, 2,09 giờ | 37 ngày, 1,24 giờ | 10,4 | 100% |
-| tốt | 2 | 7 ngày, 1,43 giờ | 12 ngày, 1,36 giờ | 20 ngày, 2,47 giờ | 24 ngày, 1,47 giờ | 27 ngày, 1,31 giờ | 8,0 | 100% |
-| tốt | 3 | 7 ngày, 1,50 giờ | 12 ngày, 1,45 giờ | 20 ngày, 2,62 giờ | 24 ngày, 1,54 giờ | 27 ngày, 1,37 giờ | 8,5 | 100% |
-| tốt | 4 | 7 ngày, 1,57 giờ | 12 ngày, 1,53 giờ | 20 ngày, 2,75 giờ | 24 ngày, 1,61 giờ | 27 ngày, 1,43 giờ | 8,9 | 100% |
-<!--/khoi-->
-
-| Mục tiêu khung mục 9 | Mục tiêu | Đo (trung bình, một người trừ khi ghi) | Đạt |
+| Lớp | Trả lời câu hỏi gì | Đầu vào | Đầu ra |
 |---|---|---|---|
-| Chương 1 | 1,5 đến 2 giờ | <!--v:gio-ch1-tb-->1,77<!--/v--> giờ | Đạt (từ GD-067 giờ ngân sách chương 1 là 0,8, Lead chốt) |
-| Cả game | 12 đến 15 giờ | <!--v:gio-game-tb-->14,2<!--/v--> giờ | Đạt |
-| Độ dài một ngày (khung mục 9) | Chương 1: 15 đến 20 phút. Chương 5: 25 đến 30 phút | Chương 1 <!--v:phut-ngay-ch1-->15,6<!--/v--> phút, chương 5 <!--v:phut-ngay-ch5-->27,6<!--/v--> phút (2 chuyến đo được, giờ giao thương, 3 phút chuẩn bị) | Đạt |
-| Số ngày tới hết game | Không đặt | <!--v:ngay-game-tb-->46<!--/v--> ngày | Để tham khảo |
-| Nhóm 4 so với một mình, tới hết game | 60 đến 75% (GDM, log 69) | <!--v:coop4-game-->70%<!--/v--> | Đạt |
-| Mỗi người nhóm 4 nhặt so với một mình | từ 60% | <!--v:moi-nguoi-4-->66% đến 89%<!--/v--> | Đạt |
-| Tip trong Tally giờ giao thương (khung mục 9) | 20 đến 30% | <!--v:tip-tb-->26%<!--/v--> (tệ <!--v:tip-te-->21%<!--/v-->, tốt <!--v:tip-tot-->30%<!--/v-->), mọi kiểu danh mục <!--v:dm-tip-->22% đến 29%<!--/v--> | Đạt |
-| Sống so với hạ, cỡ S và M, sau khi trừ vật tiêu hao, tính bằng Tally | 1,2 đến 2 lần (khung mục 9) | <!--v:luoi-min-->1,44<!--/v--> đến <!--v:luoi-max-->1,81<!--/v--> qua lưới, <!--v:tay-min-->1,50<!--/v--> đến <!--v:tay-max-->1,94<!--/v--> bắt tay (mục 8.4) | Đạt |
-| Kiểu danh mục khác nhau rõ (Lead "cần làm cho nó tốt hơn") | Không đặt số | Hàng chợ <!--v:dm-cho-->-28%<!--/v-->, ít mà đắt <!--v:dm-it-->-15%<!--/v--> so với Chuẩn bị kỹ (mục 3.1) | Để GDM xem |
+| Phân tích từng bảng | Một sản phẩm, một nâng cấp tốn bao nhiêu nguyên liệu gốc, bao nhiêu kg, đáng giá không | Item, Recipe, Loot, Price, UpgradeLevel | Nguyên liệu gốc, Tally mỗi kg, Tally mỗi giây máy, thời gian hoàn vốn |
+| Sự kiện từng phiên | Một Expedition và một Giờ giao thương diễn ra thế nào | Oxy, Cargo, tốc độ, spawn, hazard, loài. Số tàu, kiên nhẫn, 7 hoạt động, menu | Kg và món mang về, lý do kết thúc chuyến, thất bại. Đơn giao, đơn hỏng, Tally theo nguồn, nguyên liệu mất, thời gian máy và người rảnh |
+| Cả chiến dịch | Người chơi qua chương lúc nào, kẹt ở đâu | Hai lớp trên, đồ thị mốc truyện, chi phí sửa, chính sách mua | Phút tới từng mốc, số chuyến và phiên, Tally và kho ở mỗi mốc, món nào nghẽn, tỷ lệ kẹt |
 
-- Kịch bản tệ một người dài <!--v:gio-game-te-->22,4<!--/v--> giờ, kịch bản tốt <!--v:gio-game-tot-->10,4<!--/v--> giờ. Tệ dài vì người không chuẩn bị chỉ bán hàng chợ, chỉ số giá 0,84. Đây là chủ ý của giá theo bậc: chuẩn bị danh mục rút ngắn game. Chương 2 trung bình dài <!--v:gio-ch2-tb-->3,6<!--/v--> giờ so với 2,75 giờ đặt ra (lệch <!--v:lech-ch2-->30%<!--/v-->) vì chương 2 có 3 chuyến map nhánh và hai người vớt. Tổng vẫn trong mục tiêu nên không chỉnh thêm, ghi ở mục 10.
+Kịch bản người chơi:
 
-### 8.2 Source và sink Tally
+| Trục | Giá trị |
+|---|---|
+| Kỹ năng | Beginner, Average, Expert |
+| Chiến lược | Cautious, Balanced, Greedy |
+| Số người | 1 và 2 |
+| Cách tiêu tiền | Van trước, Oxy và Cargo trước, dụng cụ trước, mua hết |
+| Buổi tối | Luôn bán, xen kẽ với Night Expedition |
 
-<!--khoi:source-sink-->
-| Kịch bản | Số người | Tally thu cả game | Phần tip trong thu | Chi cho ENG | Chi cho bộ đồ | Chi cho dụng cụ, khoang, Shop khác | Tally dư cuối game | Dư so với thu |
-|---|---|---|---|---|---|---|---|---|
-| tệ | 1 | 381661 | 21% | 28% | 51% | 21% | 47091 | 12% |
-| tệ | 2 | 421527 | 23% | 28% | 51% | 21% | 86957 | 21% |
-| tệ | 3 | 450395 | 29% | 28% | 51% | 21% | 115825 | 26% |
-| tệ | 4 | 517888 | 29% | 28% | 51% | 21% | 183318 | 35% |
-| trung bình | 1 | 415244 | 26% | 28% | 51% | 21% | 80674 | 19% |
-| trung bình | 2 | 495901 | 26% | 28% | 51% | 21% | 161331 | 33% |
-| trung bình | 3 | 662937 | 29% | 28% | 51% | 21% | 328367 | 50% |
-| trung bình | 4 | 713635 | 29% | 28% | 51% | 21% | 379065 | 53% |
-| tốt | 1 | 438051 | 30% | 28% | 51% | 21% | 103481 | 24% |
-| tốt | 2 | 731873 | 30% | 28% | 51% | 21% | 397303 | 54% |
-| tốt | 3 | 757389 | 30% | 28% | 51% | 21% | 422819 | 56% |
-| tốt | 4 | 835056 | 30% | 28% | 51% | 21% | 500486 | 60% |
-<!--/khoi-->
+Ba kịch bản báo cho GDM: tệ là Beginner và Cautious, trung bình là Average và Balanced, tốt là Expert và Balanced (PROPOSED). Greedy chạy riêng để đo tỷ lệ thất bại.
 
-- Tally không phải cổng ở chương 3 và 4 (cổng là vật liệu, Hạng và chuyến map nhánh), nên Tally trong ví có lúc lên vài ngày lương (Phụ lục). Dư cuối game phần lớn đến từ chương 5 (không có thứ mua mới, GDM chấp nhận). Nhóm 3 và 4 người dư nhiều vì 55 và 60 tàu một giờ giao thương bán hơn gấp đôi một người, còn giá không đổi theo số người (C8).
+Cách chạy:
 
-### 8.3 Điểm treo log 40: giữ 1 món khi ngạt có quá đau ở chương 1
+- 200 lượt cho kiểm nhanh, 1.000 lượt cho kiểm sâu (PROTOTYPE). Cùng bộ seed khi so hai phiên bản số.
+- Báo P10, P50, P90, không chỉ trung bình. Lượt không xong chương phải đếm riêng, không bỏ đi.
+- Bot chỉ để đo. Game thật không tự đổi độ khó theo người chơi.
 
-<!--khoi:log40-->
-| Kịch bản | Tỉ lệ chuyến ngạt (đầu vào) | Phần nhặt mất vì ngạt, cả game | Giờ chương 1, giữ 1 món | Giờ chương 1, giữ 3 món | Chênh (phút) |
-|---|---|---|---|---|---|
-| tệ | 25% | 22,7% | 2,37 | 2,36 | 1 |
-| trung bình | 15% | 13,6% | 1,77 | 1,77 | 0 |
-| tốt | 7% | 7,0% | 1,59 | 1,59 | 0 |
-<!--/khoi-->
+Chỉ số bắt buộc trong báo cáo:
 
-<!--khoi:mon-giu-->
-| Chương | Dải | Túi đầy (GTĐ, bậc túi theo chương) | Món đắt nhất một đơn vị (GTĐ) | Giữ 1 món còn lại bao nhiêu |
-|---|---|---|---|---|
-| 1 | Vành đai ngoài | 93 | 5,0 | 5% |
-| 2 | Vành đai trong | 309 | 10,0 | 3% |
-| 3 | Vùng trung tâm | 981 | 18,0 | 2% |
-| 4 | Vùng trung tâm | 1308 | 18,0 | 1% |
-| 5 | Vùng trung tâm | 1681 | 18,0 | 1% |
-<!--/khoi-->
+| Nhóm | Chỉ số | So với |
+|---|---|---|
+| Thời gian | Phút tới từng mốc chương 1, phút cả chương | 90 đến 120 phút |
+| Đánh đổi | Chênh thời gian giữa mua van trước và mua nâng cấp trước | Mỗi cách đều có người chơi hợp với nó, không cách nào thắng mọi kịch bản |
+| Tiền | Tally mỗi phiên, tách hàng, tip, dịch vụ | Mục 3.4 và 3.7 |
+| Vật liệu | Phần dùng để sửa, chế, bán. Phần mất trong Fabricator | Mất tối đa 15% |
+| Chuyến | Phút mỗi chuyến, lý do kết thúc, tỷ lệ thất bại | Mục 3.7 |
+| Co-op | Thời gian 2 người chia cho 1 người, tiền chi cho đồ riêng | 80 đến 95% |
+| An toàn | Tỷ lệ kẹt ở mỗi mốc | Bằng 0 |
 
-- Kết luận: với túi 80 Khối, giữ 1 món là mất thật: món giữ lại chỉ bằng <!--v:giu-ch1-->5%<!--/v--> túi đầy ở chương 1 và <!--v:giu-ch5-->1%<!--/v--> ở chương 5. Nhưng ngạt hiếm, nên đổi sang giữ 3 món chỉ đổi chương 1 khoảng <!--v:chenh-tb-->0<!--/v--> phút ở kịch bản trung bình và <!--v:chenh-te-->1<!--/v--> phút ở kịch bản tệ. GDM đã chốt giữ 1 món (log 57).
-- Lồng mẫu: trước khi sửa, lồng 3 con đắt nhất Vành đai ngoài trị <!--v:long-3-->92,1<!--/v--> GTĐ, ngang túi đầy chương 1 (<!--v:tui-ch1-->92,6<!--/v--> GTĐ), nên ngạt với lồng đầy gần như không mất gì. gd-combat đã sửa luật 25, GDM chốt ở log 57: chọn lồng làm món giữ lại thì chỉ giữ con sao cao nhất.
+Thứ tự nên làm: điền giá sản phẩm và công thức của chương 1, chạy lớp phân tích để loại số vô lý, chạy phiên bán để thay các con số 18, 65 và 15%, rồi mới chạy chiến dịch để xem lại giá 2.000 của van.
 
-### 8.4 Bắt sống so với hạ, tính bằng Tally (K9)
+## 7. Art, UI, audio
 
-- Hạ một con: mô sinh học bán theo thùng mô (Hàng sinh học), phần đặc sản đóng kiện đặc sản (Hàng hiếm, hệ số chế 1,1). Bắt sống: giá lồng (Hàng sống). Lưới cuộn trừ <!--v:luoi-gtd-->1,10<!--/v--> GTĐ x 10 Tally mỗi phát, chia theo số con một phát trúng.
-
-<!--khoi:bat-song-->
-| Loài cỡ S | Dải | Hạ (Tally kỳ vọng, bán mô sinh học và đặc sản) | Lồng sống (Tally) | Sống trên hạ, bắt tay sau choáng | Ròng trên hạ, lưới trúng 1 con | 2 con | 3 con | Nhãn |
-|---|---|---|---|---|---|---|---|---|
-| DL-G01 Driftmoth | Vành đai ngoài | 35,0 | 65 | 1,86 | 1,54 | 1,70 | 1,75 | MVP |
-| DL-G02 Skitter Ray | Vành đai ngoài | 41,7 | 75 | 1,80 | 1,54 | 1,67 | 1,71 | MVP |
-| DL-G04 Sting Krill | Vành đai ngoài | 28,3 | 55 | 1,94 | 1,55 | 1,75 | 1,81 | MVP |
-| DL-M04 Needlefin | Vành đai trong | 81,7 | 135 | 1,65 | 1,52 | 1,59 | 1,61 | Sau MVP |
-| DL-X01 Prism Wisp | Vùng trung tâm | 290,0 | 435 | 1,50 | 1,46 | 1,48 | 1,49 | Sau MVP |
-| DL-X05 Shardbrood Hatchling | Vùng trung tâm | 200,0 | 300 | 1,50 | 1,44 | 1,47 | 1,48 | Sau MVP |
-<!--/khoi-->
-
-- Kết luận: qua lưới, ròng trên hạ từ <!--v:luoi-min-->1,44<!--/v--> tới <!--v:luoi-max-->1,81<!--/v-->. Bắt tay sau choáng không tốn vật tiêu hao nên được <!--v:tay-min-->1,50<!--/v--> đến <!--v:tay-max-->1,94<!--/v--> lần, trong trần 2,0 của khung. Bắt sống luôn đáng hơn hạ (K9) mà không vượt trần. Hệ số Hàng sống 1,3 thấp hơn Hàng hiếm 1,5 có chủ ý: đặc sản rơi khi hạ đã đắt, lồng đắt hơn nữa thì Sting Krill vượt trần 2.
-
-### 8.4b Tally một giờ giao thương theo số người, kho thùng sau hai chuyến
-
-Tally một giờ giao thương chương 1 khi kho đủ (tàu xong theo sim giờ giao thương, giá theo chỉ số giá của kịch bản) so với giá trị hai chuyến đầy túi của cả nhóm. Mốc cũ là 60% cho mọi số người, cột cuối là mốc theo số người:
-
-<!--khoi:tally-ca-->
-| Kịch bản | Số người | Số tàu | Tàu xong (sim giờ giao thương) | Tally một lượt giao thương, kho đủ | Hai chuyến đầy túi của nhóm, quy ra Tally | Mốc: phần hai chuyến bán ở một lượt giao thương | Điểm cảng một lượt giao thương |
-|---|---|---|---|---|---|---|---|
-| tệ | 1 | 25 | 23,7 | 1345 | 2394 | 56% | 42 |
-| tệ | 2 | 55 | 49,5 | 2882 | 4629 | 62% | 88 |
-| tệ | 3 | 55 | 50,6 | 3195 | 6617 | 48% | 93 |
-| tệ | 4 | 60 | 51,2 | 3233 | 7942 | 41% | 95 |
-| trung bình | 1 | 25 | 24,7 | 1744 | 2989 | 58% | 46 |
-| trung bình | 2 | 55 | 54,5 | 3848 | 5058 | 76% | 102 |
-| trung bình | 3 | 55 | 54,7 | 4025 | 6837 | 59% | 105 |
-| trung bình | 4 | 60 | 57,9 | 4261 | 8225 | 52% | 111 |
-| tốt | 1 | 25 | 24,8 | 2038 | 3195 | 64% | 50 |
-| tốt | 2 | 55 | 54,7 | 4495 | 4864 | 92% | 109 |
-| tốt | 3 | 55 | 54,8 | 4504 | 6357 | 71% | 110 |
-| tốt | 4 | 60 | 59,8 | 4915 | 7764 | 63% | 120 |
-<!--/khoi-->
-
-- Mốc mới, kịch bản trung bình: một người <!--v:moc-1-->58%<!--/v-->, 2 người <!--v:moc-2-->76%<!--/v-->, 3 người <!--v:moc-3-->59%<!--/v-->, 4 người <!--v:moc-4-->52%<!--/v--> giá trị hai chuyến đầy túi. Tally một giờ giao thương <!--v:tally-ca-1-->1744<!--/v-->, <!--v:tally-ca-2-->3848<!--/v-->, <!--v:tally-ca-3-->4025<!--/v-->, <!--v:tally-ca-4-->4261<!--/v-->. Nhóm 2 người bán phần kho lớn hơn một mình vì vật liệu xây không nhân theo số người, nên nhóm có nhiều hàng rảnh để bán. 3 và 4 người có 55 và 60 tàu nên bán phần kho nhỏ dần.
-
-Kho thùng sau hai chuyến (kịch bản theo cột, sim chuyến gd-tech) so với số tàu một giờ giao thương, chưa trừ phần giữ để xây:
-
-<!--khoi:kho-thung-->
-| Chương | Kịch bản | GTĐ một thùng trung bình | 1 người: thùng sau hai chuyến / số tàu | 2 người: thùng sau hai chuyến / số tàu | 3 người: thùng sau hai chuyến / số tàu | 4 người: thùng sau hai chuyến / số tàu |
-|---|---|---|---|---|---|---|
-| 1 | tệ | 5,4 | 32 / 25 đủ | 60 / 55 đủ | 79 / 55 đủ | 94 / 60 đủ |
-| 1 | trung bình | 5,4 | 38 / 25 đủ | 64 / 55 đủ | 84 / 55 đủ | 101 / 60 đủ |
-| 1 | tốt | 5,4 | 39 / 25 đủ | 59 / 55 đủ | 77 / 55 đủ | 94 / 60 đủ |
-| 2 | trung bình | 16,5 | 39 / 25 đủ | 71 / 55 đủ | 98 / 55 đủ | 123 / 60 đủ |
-| 3 | trung bình | 41,0 | 38 / 25 đủ | 72 / 55 đủ | 104 / 55 đủ | 135 / 60 đủ |
-| 4 | trung bình | 64,4 | 35 / 25 đủ | 64 / 55 đủ | 91 / 55 đủ | 116 / 60 đủ |
-| 5 | trung bình | 77,3 | 39 / 25 đủ | 66 / 55 đủ | 87 / 55 đủ | 107 / 60 đủ |
-<!--/khoi-->
-
-- Mọi ô đủ. Một người chương 1 có <!--v:kho-ch1-1-->38<!--/v--> thùng sau hai chuyến, còn <!--v:kho-ch1-1-xay-->23<!--/v--> nếu giữ 40% để xây, dưới 25 tàu. Hàng tồn từ ngày 1 tới 4 (cảng chưa mở) và giờ giao thương hướng dẫn ngày 5 (chỉ 2 thùng) bù phần thiếu: sim đo một người chương 1, không tính giờ giao thương hướng dẫn, bán trung bình <!--v:ban-ch1-->24,7<!--/v--> thùng mỗi giờ giao thương.
-
-Thùng bán thật mỗi giờ giao thương trong sim (sau khi giữ phần để xây, kho mang sang 30% khi qua chương):
-
-<!--khoi:ban-chuong-->
-| Kịch bản | Số người | Số tàu | Chương 1: thùng bán mỗi lượt giao thương (phần số tàu) | Chương 2: thùng bán mỗi lượt giao thương (phần số tàu) | Chương 3: thùng bán mỗi lượt giao thương (phần số tàu) | Chương 4: thùng bán mỗi lượt giao thương (phần số tàu) | Chương 5: thùng bán mỗi lượt giao thương (phần số tàu) |
-|---|---|---|---|---|---|---|---|
-| tệ | 1 | 25 | 23,1 (92%) | 15,3 (61%) | 16,7 (67%) | 16,2 (65%) | 15,9 (64%) |
-| tệ | 2 | 55 | 49,5 (90%) | 29,9 (54%) | 34,8 (63%) | 32,2 (59%) | 28,9 (53%) |
-| tệ | 3 | 55 | 50,6 (92%) | 38,9 (71%) | 42,2 (77%) | 43,7 (80%) | 37,7 (69%) |
-| tệ | 4 | 60 | 51,2 (85%) | 46,3 (77%) | 46,7 (78%) | 51,1 (85%) | 47,8 (80%) |
-| trung bình | 1 | 25 | 24,7 (99%) | 17,5 (70%) | 20,0 (80%) | 20,6 (82%) | 23,0 (92%) |
-| trung bình | 2 | 55 | 54,5 (99%) | 41,6 (76%) | 41,8 (76%) | 41,3 (75%) | 39,7 (72%) |
-| trung bình | 3 | 55 | 54,7 (99%) | 50,0 (91%) | 51,6 (94%) | 54,7 (99%) | 54,1 (98%) |
-| trung bình | 4 | 60 | 57,9 (96%) | 55,4 (92%) | 56,2 (94%) | 57,9 (96%) | 57,9 (96%) |
-| tốt | 1 | 25 | 24,8 (99%) | 20,7 (83%) | 22,3 (89%) | 24,2 (97%) | 24,7 (99%) |
-| tốt | 2 | 55 | 54,7 (99%) | 49,3 (90%) | 50,6 (92%) | 54,6 (99%) | 53,5 (97%) |
-| tốt | 3 | 55 | 54,8 (100%) | 53,5 (97%) | 53,5 (97%) | 54,8 (100%) | 54,8 (100%) |
-| tốt | 4 | 60 | 59,8 (100%) | 59,7 (100%) | 59,8 (100%) | 59,8 (100%) | 59,8 (100%) |
-<!--/khoi-->
-
-- Từ chương 2 một người chỉ lấp khoảng 70 tới 90% số tàu vì vật liệu sửa khoang chương mới lớn và kho mang sang chỉ còn 30%. Tàu không tới khi hết hàng (D8), không phải tàu bỏ đi, nên không trái mục tiêu tàu phục vụ xong của khung. Nếu gd-quan muốn giờ giao thương chương 2 đầy hơn thì bớt tàu hoặc giảm GTĐ một thùng chương 2, không đổi giá.
-
-### 8.5 So với sim chuyến của gd-tech
-
-<!--khoi:so-gd-tech-->
-| Chương | Bình | Túi (Khối) | Phút một chuyến | GTĐ một chuyến (gồm Driftlife) | GTĐ túi đầy chỉ tài nguyên, sim này | Hệ số nhân vào sim này | Nguồn |
-|---|---|---|---|---|---|---|---|
-| 1 | 330 | 80 | 4,4 | 102,1 | 83 | 1,22 | sim chuyến gd-tech |
-| 2 | 450 | 100 | 5,4 | 318,6 | 278 | 1,15 | sim chuyến gd-tech |
-| 3 | 600 | 126 | 6,5 | 778,8 | 883 | 0,88 | sim chuyến gd-tech |
-| 4 | 780 | 168 | 8,2 | 1123,5 | 1177 | 0,95 | sim chuyến gd-tech |
-| 5 | 1000 | 216 | 10,4 | 1492,3 | 1513 | 0,99 | sim chuyến gd-tech |
-<!--/khoi-->
-
-- Sim này đọc thẳng phút và GTĐ một chuyến (trung bình, một người, gồm Driftlife) khi cột Bình của sim chuyến khớp thang hiện hành. Nguồn hiện tại: <!--v:nguon-chuyen-->sim chuyến gd-tech<!--/v-->. GTĐ nhân vào lượng nhặt và thu nhập tham chiếu. Phút dùng cho độ dài một ngày.
-- Với thang túi và bình GDM chốt (log 54), chuyến không kết thúc sớm vì túi đầy. Cột Phút một chuyến khớp khung mục 9 (4 đến 6 phút ở chương 1, 10 đến 12 ở chương 5).
-
-<!--khoi:tay-khoan-->
-| Điểm | Tên | Dụng cụ | GTĐ mỗi giây tại chỗ | GTĐ mỗi giây gồm 6 giây đi | Giây đầy túi 80 Khối | GTĐ mỗi Khối |
-|---|---|---|---|---|---|---|
-| SLV-101 | Mảnh vỡ trôi | Tay | 0,69 | 0,14 | 608 | 1,10 |
-| SLV-102 | Mạch quặng sắt | TOL-102 | 0,55 | 0,31 | 280 | 1,10 |
-| SLV-103 | Khối băng trôi | TOL-102 | 0,57 | 0,31 | 260 | 1,00 |
-| SLV-104 | Hòm kỹ thuật vỡ | TOL-102 | 0,83 | 0,42 | 310 | 1,61 |
-| SLV-105 | Tấm vỏ lớn | TOL-102 | 0,43 | 0,30 | 267 | 1,00 |
-<!--/khoi-->
-
-- Nhặt tay so với khoan (bảng trên, gồm 6 giây đi giữa hai điểm `[GIẢ ĐỊNH]`): nhặt tay đầy túi chậm nhất trong các cách lấy.
-
-### 8.7 Tiêu chí nghiệm thu (gd-qa kiểm)
-
-- Chạy `python projects/game-moi/sim/economy/sim-kinh-te.py --ghi` trên bản sạch: `economy_doc.py kiem` ra 0 lỗi, file này không đổi so với bản đã nộp (cùng seed).
-- `--selftest` in "selftest xanh": cùng seed cùng kết quả, kịch bản trung bình một người xong game, tệ chậm hơn trung bình chậm hơn tốt, bậc giá đúng thứ tự, K9 trong 1,2 tới 2 lần, khối giaThung của ca-cang.json khớp bảng giá.
-- Mọi giá Tally trong mọi GDD khác trỏ về mục 3 của file này.
-- Mọi mục 8.1 ghi Đạt, trừ dòng có điều kiện thì điều kiện đã được vai kia nhận.
-
-Tiêu chí đo được khi có build:
-
-| Feature | Category | Acceptance Criteria đo được | Nhãn |
+| Lúc nào | Hình | Âm | Chữ |
 |---|---|---|---|
-| Tally là nguồn duy nhất | Kinh tế | Mọi event `tally_nhan` có nguồn là thùng, tip, bơm khí hoặc đơn đặt trước, không nguồn khác trong 100 phiên thử | MVP |
-| Giá một thùng | Kinh tế | Giá hiển thị bằng cột Giá Tally một thùng ở bảng 3.1, giá kiện bằng thùng nhân 2,5 | MVP |
-| Giá lồng sống | Kinh tế | Giá bằng bảng Lồng theo loài nhân hệ số sao, bảng tàu hiện "từ" giá loài rẻ nhất | MVP |
-| Tip | Kinh tế | Tip bằng giá thùng x 25% x phần kiên nhẫn còn lại, Tàu vội và Tikko gọi đồ Trái Đất gấp đôi, bơm khí cộng 10 | MVP |
-| Phần tip trong thu | Kinh tế | 20 đến 30% tổng Tally giờ giao thương trong cả phiên | MVP |
-| Giá nâng cấp và Shop | Kinh tế | Bằng bảng 3.2, không đổi khi số người đổi từ 1 đến 4 kể cả giữa phiên (C8) | MVP |
-| Điểm cảng | Tiến trình | Mỗi tàu xong cộng 1, cộng thêm 1 khi còn từ 2/3 kiên nhẫn trở lên, tàu rời không cộng | MVP |
-| Qua chương 1 | Tiến trình | Chương 1 đóng khi mốc đóng chương của truyện xong và ENG-101 đã lắp vào động cơ (K25), không có cổng kinh tế riêng | MVP |
-| ENG-101 | Tiến trình | Chỉ mua được khi Hạng cảng 3, ô ENG hiện "cần Hạng 3" khi chưa đủ | MVP |
-| Thời lượng chương 1 | Tiến trình | Event `chuong_xong` chương 1 của 5 người chơi mới, trung bình trong 1,5 đến 2 giờ | MVP |
-| Thời lượng cả game | Tiến trình | 12 đến 15 giờ trung bình, nhóm 4 bằng 60 đến 75% thời gian một mình tới hết game (log 69) | Sau MVP |
-| Lập danh mục có tác động | Kinh tế | Event `danh_muc_lap`: giờ giao thương có từ 3 thùng hàng chế, sống hoặc hiếm cho Tally mỗi tàu cao hơn giờ giao thương chỉ hàng chợ từ 20% | MVP |
-| Không mất Tally | Kinh tế | Ngạt, bị kéo về, thoát giữa chuyến không làm Tally giảm (K2) | MVP |
-| Không có vòng tiền | Kinh tế | Tally một giờ giao thương không vượt số tàu x giá thùng đắt nhất trong danh mục x 1,5 cộng phần đơn đặt trước và bơm khí | MVP |
+| Giao xong một đơn | Số Tally bay từ dock về ví. Tip là số nhỏ hơn, khác hình | Tiếng xu ngắn | Không |
+| Chọn menu trước phiên | Giá từng cấp, số trong kho, nguyên liệu sẽ nạp | Tiếng xác nhận khi nạp | Nhắc: nạp mà không dùng thì mất |
+| Xem Shop | Linh kiện bắt buộc nằm riêng ở trên, vật tư thường ghi số còn lại hôm nay | | Ô khóa ghi việc cần làm, không ghi Hạng cảng cho van |
+| Xem nâng cấp | Giá trị trước và sau đặt cạnh nhau, Tally và vật liệu đặt cạnh nhau, nhãn "Cả nhóm" hoặc "Của bạn" | | Phần thiếu ghi rõ còn thiếu bao nhiêu |
+| Nâng cấp xong | Bộ đồ hoặc trang bị đổi chi tiết ngay | Tiếng Xưởng | Tên nâng cấp và giá trị mới |
+| Bảng kết phiên | Tally theo ba nguồn, thành phẩm giữ lại, nguyên liệu mất, RP tăng giảm, Current Rank và Highest Rank | Đếm từng dòng, bỏ qua được | Không |
 
-## 9. Lệch khỏi tham chiếu (Dave the Diver)
+- Phẩm cấp hàng sinh học dùng chung model, khác viền màu, số sao và nhãn (LOCKED D-C1-13). Luôn có số sao đi kèm màu.
+- Đề xuất: ở màn chọn menu, vật liệu mà nhiệm vụ chính đang cần có dấu nhắc kèm số còn thiếu (PROPOSED). Chỉ nhắc, không chặn.
+- Màn hình và chữ do [ux-ui.md](ux-ui.md) giữ. Mọi giá đọc từ data, không gõ trong strings.
 
-| Phần | Dave làm thế nào | The Novent làm thế nào | Vì sao lệch |
+## 7b. Cảm giác
+
+- Mua xong thấy khác ngay. Không chờ sang ngày mới, không cắt cảnh dài.
+- Tiền vào phải đọc được từng nguồn, để người chơi biết mình giỏi lên ở đâu.
+- Không hiệu ứng kiểu máy đánh bạc hay cửa hàng game di động.
+- Nhìn vào van là thấy mình còn cách đích bao xa, không thấy một bức tường.
+
+## 8. Đo và nghiệm thu
+
+| Việc | Đạt khi | Cách kiểm |
+|---|---|---|
+| Nguồn Tally | Mọi Tally vào ví có nguồn là giá hàng, tip hoặc thưởng dịch vụ | Đọc event của toàn bộ phiên thử |
+| Không mất ngầm | Tally không giảm khi Expedition thất bại, thoát game, sang ngày hay tụt hạng | Thử từng ca |
+| Giá cố định | Giá bán và giá mua giống nhau ở mọi ngày, mọi hạng, 1 người và 2 người | So với PriceProfile |
+| Van | Hiện ở Shop ngay sau tutorial ở RP 0, luôn mua được khi đủ tiền | Bản lưu có RP 0 |
+| Qua chương 1 không nâng cấp | Đi hết chương khi không mua nâng cấp nào | Một lượt chơi trọn |
+| Hai thứ tự | Van trước boss và boss trước van đều lắp được động cơ | Hai lượt chơi |
+| Stock | Chỉ làm mới khi sang ngày, đúng mức đặt sẵn, không cộng dồn | Vào lại phiên, về từ chuyến, mở lại Shop |
+| Nâng cấp chung và riêng | Oxy, Cargo, Thruster, Suit đổi cho cả nhóm. Trang bị chỉ đổi cho người nâng | Phiên 2 người |
+| Trừ một lần | Hai người bấm cùng lúc, hoặc mất mạng lúc xác nhận, chỉ trừ một lần và không âm | Thử có trễ mạng |
+| Current và Highest Rank | Tụt RP làm giảm Current, không đổi Highest và quyền đã mở | Bản lưu gần ngưỡng |
+| Thời lượng chương 1 | 90 đến 120 phút với người mới, một người | Playtest, đo bằng event mốc chương |
+| Có đánh đổi thật | Người chơi kể được vì sao họ mua van trước hay nâng cấp trước. Không quá nhiều người chọn cùng một thứ tự vì thấy hiển nhiên | Phỏng vấn sau playtest |
+
+## 9. Lệch tham chiếu
+
+Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
+
+| Phần | Dave the Diver | The Novent | Vì sao |
 |---|---|---|---|
-| Đồng tiền | Gold từ quán sushi, thêm Bei cho trang bị | Một đồng Tally | K18, một bảng giá |
-| Nguồn tiền | Doanh thu giờ giao thương tối theo món, giá món tăng theo cấp món, tip theo độ hài lòng | Giá thùng cố định theo GTĐ và bậc giá, tip theo kiên nhẫn còn lại. Không có cấp món | Thùng nối thẳng với lượng nhặt, người chơi tính được. Thế cân nằm ở bậc giá thay cho nâng cấp món |
-| Chọn thực đơn | Chọn món từ đồ bắt về, món đắt bán ít suất | Lập danh mục tối đa 4 loại hàng, hàng đắt ít tàu gọi | Cùng cấu trúc, lấy bậc giá và độ gọi làm trục cân |
-| Nâng cấp | Mua bằng tiền, mở độ sâu và thời gian lặn | Tally cộng vật liệu, T-VO là cổng dải | P2: nâng cấp phải tiêu đồ mang về |
-| Hạng quán | Cooksta theo like, mở nhân viên | Hạng cảng theo tàu phục vụ và kiên nhẫn, mở tàu và Shop | Cùng vai trò, gd-quan giữ luật |
-| Thiếu tiền | Tiền có thể tụt vì chi phí vận hành | Không có chi phí duy trì (K17), Tally không giảm | Không phạt người nghỉ |
+| Tiền | Có tiền chính và tiền phụ cho trang bị | Một loại Tally | K18, người chơi chỉ nhìn một số |
+| Hàng bán | Món ăn có cấp món | Sản phẩm theo họ và phẩm cấp, giá cố định | Giá nối thẳng với cách bắt ngoài không gian |
+| Nâng cấp | Chủ yếu tốn tiền | Tốn Tally và vật liệu | Giữ đánh đổi giữa bán và dùng |
+| Danh tiếng quán | Mở thêm nhân viên và quyền lợi | RP lên xuống, quyền đã mở giữ nguyên, không khóa truyện | D-TRADE-31, 32 |
+| Độ sâu và trang bị | Trang bị quyết định lặn sâu tới đâu | Truyện mở vùng, trang bị quyết định sống và khai thác tốt tới đâu | D-EXP-46 |
 
 ## 10. Câu hỏi mở
 
-| Câu hỏi | Phương án đề xuất | Ai quyết |
-|---|---|---|
-
-| Chương 2 dài hơn giờ đặt ra <!--v:lech-ch2-->30%<!--/v--> | Giữ, tổng game trong mục tiêu. Muốn rút thì bớt 1 chuyến map nhánh chương 2 | GDM, gd-world |
-| Nguồn RES-401 và RES-305 mỗi ngày có đủ cho khoảng 25 thùng CGO-411, CGO-511 một giờ giao thương không | gd-world và gd-combat đo số RES mỗi chuyến chương 4, 5 | gd-world, gd-combat |
-| Số tàu và phút giờ giao thương chương 2 tới 5 | Sim dùng số chương 1 (25, 55, 55, 60 tàu). Cần sim giờ giao thương của gd-tech cho tàu chương sau | gd-quan, gd-tech |
-| Tally dư ở nhóm 3, 4 người (bảng 8.2) | Chấp nhận như chương 5, hoặc thêm sink tùy chọn cho nhóm đông khi Lead mở phạm vi | GDM |
-
-## Số hiện hành đề xuất (GDM chép sang `so-hien-hanh.md`)
-
-| Mục | Giá trị đề xuất | Nguồn |
-|---|---|---|
-| Tally mỗi GTĐ | 10 | GD-028 mục 2.1 |
-| Đơn vị bán | 1 kiện = 2,5 thùng, lồng không chia | Lead chốt (D0) |
-| Hệ số bậc giá | Chợ 0,75, sinh học 1,0, chế 1,35, sống 1,3, hiếm 1,5 | GD-055 mục 3.1 |
-| Độ gọi | Chợ 3, sinh học 2, chế 1,5, sống 1, hiếm 1 | GD-055 mục 3.1 |
-| Giá thùng chương 1 (MVP) | Phế liệu 42, cáp 40, quặng 40, băng 42, mô sinh học 54, nước tinh khiết 64, đồ Trái Đất 76, đặc sản Vành đai ngoài 80. Lồng Driftmoth 65, Skitter Ray 75, Sting Krill 55 | GD-055 mục 3.1 |
-| Tip | Tip cơ bản tối đa 25% giá thùng nhân phần kiên nhẫn còn lại, Tàu vội và Tikko gọi đồ Trái Đất gấp đôi, bơm khí cộng 10 | Lead chốt (K13), GDM hạ 30% xuống 25% |
-| Điểm cảng | 1 mỗi tàu xong, thêm 1 nếu còn từ 2/3 kiên nhẫn trở lên | Lead chốt |
-| Ngưỡng điểm Hạng cảng 2 tới 8 | 70, 135, 285, 400, 560, 680, 910 | GD-055 mục 3.5, gd-quan đã nhận (luật 41) |
-| Hệ số ngân sách β | 0,54 | GD-055 mục 3.3 |
-| Giờ mục tiêu chương 1 tới 5 trong công thức | 0,8, 2,75, 3,5, 3,0, 1,5 | Lead chốt chương 1 là 0,8 (DECISIONS game 2026-11-23), chương 2 tới 5 GDM log 55 |
-| Túi và bình bậc 0 tới 4 | Túi 80, 100, 126, 168, 216. Bình 330, 450, 600, 780, 1000 | GDM chốt, log 54 |
-| Tally một giờ giao thương theo số người, kịch bản trung bình | <!--v:tally-ca-1-->1744<!--/v-->, <!--v:tally-ca-2-->3848<!--/v-->, <!--v:tally-ca-3-->4025<!--/v-->, <!--v:tally-ca-4-->4261<!--/v-->, bằng <!--v:moc-1-->58%<!--/v-->, <!--v:moc-2-->76%<!--/v-->, <!--v:moc-3-->59%<!--/v-->, <!--v:moc-4-->52%<!--/v--> hai chuyến đầy túi | GD-055 mục 8.4b |
-| k(N) phần thêm mỗi người | 0,30 ở Vành đai ngoài, 0,25 ở Vành đai trong, 0,38 ở Vùng trung tâm | gd-world, map.md 3.8 |
-| ENG mở theo Hạng cảng | 3, 5, 7, 8 | GD-028 luật 11 |
-| Đo được (trung bình, một người) | Chương 1 <!--v:gio-ch1-tb-->1,77<!--/v--> giờ, cả game <!--v:gio-game-tb-->14,2<!--/v--> giờ. Nhóm 4 xong game bằng <!--v:coop4-game-->70%<!--/v--> thời gian một mình. Tip chiếm <!--v:tip-tb-->26%<!--/v--> Tally giờ giao thương | Sim GD-055 |
-
-## Balance Sheet (lịch sử đổi số, tab Balance Sheet)
-
-<!--khoi:balance-->
-| Tham số | Nơi giữ | Cũ | Kết quả thử | Mới | Vai sửa |
-|---|---|---|---|---|---|
-| Hệ số tài nguyên co-op k(N), phần thêm mỗi người | map.md 3.8 (gd-world) | 0,13 | Nhóm 4 mỗi người nhặt 35% so với một mình (log 50). Sim GD-028 với 0,47: mỗi người 60%, nhóm 4 hết game bằng 57% thời gian một mình (trung bình) | 0,47 (gd-world đã đổi ở 1b, sim xác nhận) | Giữ |
-| Điểm cảng mỗi đơn đủ | tram-va-cang.md mục 3 (gd-quan) | 2, thêm 1 khi nhanh, mọi số người | Điểm không theo quy mô đơn thì nhóm 4 hết game bằng 82% thời gian một mình, trượt mục tiêu 45 đến 60% | 2 và 1 nhân (N cộng 1) chia 2, làm tròn lên (gd-quan đã nhận) | gd-quan |
-| Quy mô đơn một ca | tram-va-cang.md (gd-quan): 3 tàu, 1 đến 4 dòng, 2 kiện mỗi dòng gốc | Đơn đòi 146% (chương 1) tới 440% (chương 2) lượng nhặt một ngày | Hạng cảng chặn mọi chương, chương 2 và 3 kéo dài trên 6 giờ, Tally dư hàng chục lần | Giá trị đơn bằng 60% hai chuyến đầy túi (gd-quan đã nhận). Số kiện theo phương án B: kiện nhỏ hơn, khoảng 10 kiện mỗi ca một người | gd-quan, gd-items |
-| Ngưỡng điểm Hạng cảng 2 tới 8 | tram-va-cang.md mục 3 (gd-quan) | 8, 20, 36, 56, 80, 108, 140, rồi 18, 45, 85, 130, 185, 245, 310 sau sim giờ giao thương GD-030 | Bản sau đặt theo ca đủ hàng (8,5 điểm một ca) nên chương 1 kéo tới 2,9 giờ vì cảng mở muộn và kho chưa đủ hàng | 10, 20, 45, 70, 100, 135, 195 (gd-quan đã nhận) | gd-quan |
-| Vật liệu sửa khoang chương 1 | vat-pham.md mục 2.7 (gd-items) | 145 GTĐ | Vòng 3 thử nhân 0,7: chương 1 xuống 1,9 giờ. Sau khi đổi ngưỡng Hạng cảng thì chương 1 vào mục tiêu mà không cần | 145 GTĐ, không đổi | Giữ |
-| Đơn vị quy đổi GTĐ sang Tally | chưa có | - | Cần một đơn vị để Shop là bảng giá duy nhất | 10 Tally mỗi GTĐ | gd-economy |
-| Giá Tally theo chương | chưa có | Vòng 1: B1 600 nhân 2,4 mũ (chương trừ 1) | Tally dư 30 đến 100 lần chi, Hạng cảng chặn, cả game 22 giờ | Vòng 3: ngân sách chương bằng β nhân ngày mục tiêu nhân thu nhập tham chiếu một ngày, β 0,40 | gd-economy |
-| Lưới cuộn mỗi mẻ RCP-132, mở ở | vat-pham.md (gd-items) | 2 mỗi mẻ, chương 2 | Bắt bằng lưới lỗ so với hạ khi trúng 1 con | 4 mỗi mẻ, chương 1 (gd-items, 1b), rồi 10 mỗi mẻ (gd-items, sau QA). Sim xác nhận ròng 1,28 lần trở lên | Giữ |
-| Thưởng đủ đơn, thưởng nhanh | tram-va-cang.md (gd-quan) | 25%, 15% | Không thấy vấn đề | 25%, 15%, rồi bỏ từ đợt 9 (Lead chốt giờ giao thương khung Dave), thay bằng tip | Giữ |
-| Giờ mục tiêu chương 1 trong công thức ngân sách | GD-028 | 1,75 | Sau khi dùng lượng nhặt của sim chuyến gd-tech (có Driftlife, cao hơn 1,4 đến 2 lần), chương 1 dài 2,24 giờ với β 0,40 | 1,5, chương 1 đo được trong 1,5 đến 2 giờ | gd-economy |
-| Túi và bình bậc 0 tới 4 | nguoi-choi.md (gd-character), map.md (gd-world) | Túi 20, 30, 42, 56, 72. Bình 300, 400, 520, 650, 800 | Chuyến kết thúc vì đầy túi sau 1,5 phút ở chương 1 (sim GD-030) | Túi 80, 100, 126, 168, 216. Bình 330, 450, 600, 780, 1000 (GDM chốt, log 54) | gd-character, gd-world |
-| Hệ số ngân sách β và giờ mục tiêu chương 1 trong công thức | GD-028 | 0,40 và 1,5 | Thang túi mới làm thu nhập một chuyến tăng 3 đến 4 lần, cả game còn 9,5 giờ với β 0,40 | 0,60 và 1,25 (GDM chốt, log 55) | gd-economy |
-| Hệ số k(N), phần thêm mỗi người | map.md 3.8 (gd-world) | 0,47 mọi dải | Với thang túi mới, Oxy là giới hạn từ chương 2, mỗi người nhóm 4 nhặt 73 đến 91%, nhóm 4 hết chương 1 ở 31%, chương 2 ở 29% | 0,30 ở Vành đai ngoài, 0,25 ở Vành đai trong, 0,38 ở Vùng trung tâm (gd-world, sau QA GD-026) | gd-world |
-| Hệ số ngân sách β | GD-028 | 0,60 (GDM chốt, log 55) | Sau sửa QA GD-031 (cảng mở ngày 4, T-VO 1 sang chương 2, giá theo ID gd-items, chặn sức chở giờ giao thương, sàn ngày truyện, kiện chương 4 và 5): giữ 0,60 thì chương 1 2,33 giờ, cả game 18,9 giờ (gd-qa đo) | 0,40, cả game trong 12 đến 15 giờ (bảng 8.1). GDM nhận lại ở log 70 | gd-economy |
-| Ngày mở giờ giao thương chương 1 trong sim | GD-028 | Ngày đầu đủ vật liệu 5 khoang (thường ngày 1) | QA GD-031: trái chuỗi vớt Thông dịch viên | Từ ngày 4 (tram-va-cang.md, mốc C1.8) | gd-economy |
-| Ngày mở giờ giao thương chương 1 và ca đầu trong sim | tham-so.json ngay_mo_cang_ch1, ca_day (gd-economy) | Từ ngày 4, ca đầu là ca đủ 25 tàu | QA GD-061 C-V1, C-V2: lệch cot-truyen.md mục 5 (ca thứ nhất ngày 5) và tram-va-cang.md luật 67 (giờ giao thương hướng dẫn 2 tàu). Chạy lại: chương 1 1,90 thành 2,29 giờ, cả game 14,2 thành 14,6 giờ, nhóm 4 71% thành 68% | Sớm nhất ngày 5, ngày sau khi cảng sửa xong. Ca đầu là giờ giao thương hướng dẫn 2 tàu Loose Bolt bán thùng phế liệu (log GDM 111). Chương 1 quá mục tiêu 2 giờ, chỉnh ở dòng sau | gd-economy |
-| Giờ mục tiêu chương 1 trong công thức ngân sách | tham-so.json gio_muc_tieu_chuong (gd-economy) | 1,25. Ngân sách chương 1 7750, giá chương 1 cộng lại 7680 | Sau khi giờ giao thương sớm nhất ngày 5 và ca đầu là giờ giao thương hướng dẫn: chương 1 2,29 giờ, quá mục tiêu 1,5 đến 2. Hạ ngưỡng Hạng 2 và 3 về 50 và 95 không đổi gì vì Tally là chỗ chặn | 0,8 (Lead chốt 2026-11-23). Ngân sách 4950, giá cộng lại 4920. Chương 1 1,77 giờ, cả game 14,2 giờ, nhóm 4 70% | gd-economy |
-| T-VO là cổng chương | GD-028 | T-VO bậc c chặn qua chương c, vật liệu 25, 45, 81 | QA GD-031: trái vat-pham.md (UPG-ENV-1 mở chương 2, vật liệu 48,1 / 90,6 / 126,6) | Không chặn chương, mua đầu chương mở nó, vật liệu theo bảng UPG | gd-economy |
-| Sàn ngày truyện mỗi chương trong sim | cot-truyen.md mục 5 (gd-story) | Không có, chỉ đếm đêm chờ người vớt | QA GD-031 lỗi 4, 5 của truyện: nhóm xong chương 1 ở ngày 2 đến 4, dưới sàn 6 | 7, 5, 8, 3, 3 ngày (gd-story bản cuối sau QA vòng 2) | gd-story |
-| GTĐ một kiện | vat-pham.md (gd-items) | Chương 1 khoảng 2,5 | Đơn một ca cần 54 kiện, ca chở khoảng 10 | Chương 1 khoảng 13,4, chương 2 khoảng 41, chương 3 khoảng 102 (gd-items đã đổi). Chương 4 và 5 chưa có kiện riêng | gd-items |
-| Thu một ca trong sim | GD-028 | Theo đơn, không chặn sức chở | QA GD-031 lỗi chặn | Chặn bằng số kiện sim giờ giao thương giao được nhân GTĐ một kiện. β dò lại 0,30, rồi 0,35 (sàn chương 5 còn 3 ngày), rồi 0,40 (có kiện chương 4 và 5) | gd-economy |
-| Kiện chương 4 và 5 | vat-pham.md (gd-items) | Dùng kiện Vùng trung tâm, khoảng 102 GTĐ | Đơn chương 4, 5 cần khoảng 150 và 199 GTĐ mỗi kiện, chương 4 kéo dài | CGO-411 161,0 và CGO-511 193,2 GTĐ (gd-items thêm) | gd-items |
-| Mục tiêu nhóm 4 so với một mình, hết game | khung mục 9 (GDM) | 45 đến 60% | Sàn ngày truyện 26 ngày không đổi theo số người, đo được 72% | 60 đến 75%, giữ sàn ngày truyện (GDM, log 69) | GDM |
-| Mục tiêu sống so với hạ | khung mục 9 (GDM) | 1,5 đến 2 lần | Lưới trúng 1 con của loài rẻ cho 1,28 lần | 1,2 đến 2 lần cho cỡ S và M, sau khi trừ vật tiêu hao (khung sửa lần 5) | GDM |
-| Đơn vị bán ở giờ giao thương và giá | kinh-te-tien-trinh.md mục 3.1 (gd-economy) | Giá kiện bằng GTĐ x 10, một thùng bằng giá kiện chia 2,5: thùng chương 1 từ 48 tới 56 Tally | Sim giờ giao thương GD-054: giữ hàng cho đơn đặt trước chỉ chênh dưới 2,5% Tally, lập danh mục không có thế cân | Giá thùng theo 5 bậc giá: chợ 0,75, sinh học 1,0, chế 1,35, sống 1,3, hiếm 1,5. Thùng chương 1 từ 40 tới 80 Tally, lồng 55 tới 75 | gd-economy |
-| Thưởng theo đơn | tram-va-cang.md (gd-quan), kinh-te-tien-trinh.md | Thưởng đủ đơn 25%, thưởng nhanh 15% | Lead chốt giờ giao thương khung Dave 2026-11-20, bỏ đơn nhiều dòng | Tip tối đa 30% (sau hạ 25%) giá thùng nhân kiên nhẫn còn lại, Tàu vội gấp đôi, Tikko gọi đồ Trái Đất gấp đôi, bơm khí cộng 10. Sim đo tip 22 tới 26% Tally | Lead |
-| Điểm cảng | tram-va-cang.md (gd-quan) | 2 mỗi đơn đủ, thêm 1 khi nhanh, nhân (N cộng 1) chia 2 | Luật mới không còn đơn | 1 mỗi tàu phục vụ xong, thêm 1 nếu còn từ 2/3 kiên nhẫn trở lên. Sim trễ 2 giây: một ca 46, 102, 105, 111 điểm cho 1 tới 4 người | Lead |
-| Ngưỡng điểm Hạng cảng 2 tới 8 | tram-va-cang.md mục 3 (gd-quan) | 10, 20, 45, 70, 100, 135, 195 | Điểm mới gấp 7 tới 8 lần mỗi ca, ngưỡng cũ thì Hạng không còn chặn ENG | 70, 135, 285, 400, 560, 680, 910, giữ ngày đủ điểm của bản trước (5, 7, 13, 16, 20, 24, 31). Chờ gd-quan nhận | gd-economy |
-| Hệ số ngân sách β | GD-028 | 0,40 | Ca khung Dave bán gần đủ 25 thùng mỗi ca và có tip: giữ 0,40 thì cả game 11,0 giờ | 0,54, cả game trung bình 13,9 giờ, nhóm 4 bằng 73% thời gian một mình | gd-economy |
-| Tip tối đa | ca-cang.json (GDM) | 30% giá thùng nhân kiên nhẫn còn lại | Bơm khí bật lúc cập (luật 28): tip kể cả bơm khí vượt 30% Tally ở 3 và 4 người | 25%, tip kể cả bơm khí 26 tới 29% ở trễ 2 giây | GDM |
-| Số tàu một ca theo số người và cửa neo | tram-va-cang.md (gd-quan), sim giờ giao thương gd-tech | 25, 50, 70, 70 tàu, 4 cửa neo khi 3 và 4 người | Luật mới 3 cửa neo cho mọi số người (không mở nội dung theo số người) | 25, 55, 55, 60 tàu, 3 cửa neo. Kho sau hai chuyến vẫn đủ ở mọi chương | gd-quan, gd-tech |
-| Lộ trình mua chương 2 và 3 trong sim | kinh-te-tien-trinh.md mục 3.2, 3.4 (gd-economy) | Bộ đồ bậc 2 mua trước Xưởng cấp 2. Khoang sinh quyển cấp 3 gộp trong gói chương 4 | Rà chéo nhóm A 2026-11-23: trái cổng Xưởng cấp 2 và mốc chương 3 của khoang sinh quyển cấp 3 (tram-va-cang.md 2.6, 2.7) | Xưởng cấp 2 là cổng bộ đồ từ bậc 2. KH11-C3 14700 Tally ở chương 3, ngoài phần chia. Cả game 13,9 thành 14,2 giờ | GDM |
-<!--/khoi-->
-
-## Điểm tự quyết
-
-| # | Điểm | Chọn | Vì sao | Đã bỏ | Đảo |
-|---|---|---|---|---|---|
-| 1 | Đơn vị quy đổi | 10 Tally mỗi GTĐ | Số tròn, dễ đọc, nhân với hệ số bậc ra giá thùng | Quy đổi một đổi một (giá lẻ thập phân) | Rẻ |
-| 2 | Cách đặt giá Tally | Ngân sách chương neo thu nhập tham chiếu và ngày mục tiêu, một núm β | Mật độ Vùng trung tâm gấp <!--v:xa-gan-->6,7<!--/v--> Vành đai ngoài, giá mũ một hệ số làm Tally dư hàng chục lần (vòng 1) | Giá gốc nhân hệ số mũ theo chương | Rẻ |
-| 3 | Giá thùng theo Hạng cảng | Không nhân | Hạng đã mở tàu và Shop, nhân thêm là vòng dương kép | Cộng 4% mỗi hạng | Rẻ |
-| 4 | Nguồn Tally | Chỉ giờ giao thương | K18. Tally từ quest làm người nghỉ giao thương vẫn tiến | Tally từ quest người vớt | Rẻ |
-| 5 | Cổng chương | Sửa khoang, ENG, chuyến map nhánh, sàn ngày truyện. T-VO không chặn chương | Khớp `vat-pham.md` (UPG-ENV-1 mở ở chương 2) và K6 (thiếu cấp vẫn vào được, chỉ đắt) | T-VO là cổng chương, bắt mua mọi nâng cấp | Vừa |
-| 6 | ENG mở theo Hạng | 3, 5, 7, 8 (hạng trần của chương) | gd-quan đã ghi hạng 3 và hạng 8, điền hai hạng giữa theo trần chương | Mở theo chương, không theo Hạng | Rẻ |
-| 7 | Giờ từng chương | 0,8 (Lead chốt 2026-11-23), 2,75, 3,5, 3,0, 1,5 | Khung chỉ đặt chương 1 và tổng. Chương 3 dài nhất vì Vùng trung tâm, sự cố và nhiều tàu. Chương 5 ngắn vì chỉ còn truyện | Chia đều | Rẻ |
-| 8 | Độ dài một ngày | 2 chuyến cộng phút giờ giao thương của gd-tech cộng 3 phút, co-op thêm 5% mỗi người | Khớp khung mục 4 và mục 9 | Không tính thời gian chờ co-op | Rẻ |
-| 9 | Ba kịch bản | Bảng 3.4, giờ giao thương theo trễ phản xạ 3, 2, 1 giây của sim gd-tech | Tệ là người mới hay ngạt, giao chậm, không chuẩn bị danh mục. Tốt là người tối ưu | Chỉ một kịch bản | Rẻ |
-| 10 | Bộ đồ | Dùng 5 trục của `nguoi-choi.md` (T-OXY, T-VO, T-DAY, T-TUI, T-DUNGCU), vật liệu theo công thức gd-items | Chọn bộ của chủ hệ thống bộ đồ | Bộ UPG của gd-items | Rẻ |
-| 11 | Xưởng cấp 2 | Chương 2, là cổng của nâng cấp bộ đồ từ bậc 2. Dụng cụ không qua cổng | Bậc 2 bộ đồ là chương 2. `tram-va-cang.md` mục 2.7: Kỹ sư cấp 2 mới nâng cấp bậc 2 (GDM chốt giữ cổng 2026-11-23) | Chương 1. Bỏ cổng, chỉ giữ chế 2 mẻ song song | Rẻ |
-| 12 | Hàng mang sang chương mới | Giữ 30% giá trị | Hàng dải cũ vẫn bán được nhưng tàu ít gọi | Giữ 100% | Rẻ |
-| 13 | Giãn giá thùng | 5 bậc giá theo vai của món trong dải, hệ số 0,75 tới 1,5, độ gọi ngược với giá | Giá sát nhau thì lập danh mục không có thế cân (sim GD-054 chênh dưới 13%). Bậc theo vai giữ một quy tắc cho cả 5 dải, không chỉnh từng món | Hệ số riêng từng món, hoặc giá theo độ hiếm của gd-items | Rẻ |
-| 14 | Hàng sống 1,3 thấp hơn hàng hiếm 1,5 | Giữ K9 trong 1,2 tới 2 lần hạ | Đặc sản rơi khi hạ đã ở bậc hiếm. Sống 1,5 thì Sting Krill bắt tay lên 2,24 lần, vượt trần | Sống 1,5 | Rẻ |
-| 15 | Ngưỡng Hạng | Giữ ngày đủ điểm của bản trước đợt 9 | Nhịp mở theo chương đã được duyệt, đổi nguồn điểm không phải lý do đổi nhịp | Đặt lại theo 70% điểm tới ngày mục tiêu như vòng 3 | Rẻ |
-| 16 | Chỉ số giá mỗi kịch bản | Danh mục đại diện chương 1, áp cho mọi chương | Sim mức giá trị không theo từng loại hàng. Chương sau giữ cùng tỉ lệ bậc | Theo dõi kho từng loại hàng | Vừa |
-| 17 | Giá khoang sinh quyển cấp 3 (chương 3) | Đơn giá một phần trọng số của chương 3 nhân 0,4, không cộng vào tổng trọng số chương 3. Gói cấp 3 các khoang còn lại ở chương 4 giữ dòng và giá 18350 | Thêm một dòng mà không đổi giá đã chốt của chương 3 và 4. Chương 3 chi thật 145000 so với ngân sách 130350. Sim đo chương 3 dài thêm 0,38 giờ, cả game 14,2 giờ, trong mục tiêu | Chia lại ngân sách chương 3 có dòng mới (7 giá chương 3 giảm khoảng 10%), hoặc trừ phần khoang sinh quyển khỏi gói chương 4 (giá chương 4 khác đổi) | Rẻ |
-
-## Phản biện khung
-
-| # | Điểm | Vấn đề | Bằng chứng | Phương án |
+| # | Vấn đề | Phương án | Đề xuất | Ai quyết |
 |---|---|---|---|---|
-| 1 | Mục tiêu khung mục 9 "Tally từ giờ giao thương trên 80%" | Luôn đạt 100% vì K18 | Bảng 8.2 | Đã thay bằng mục tiêu tip 20 đến 30% (khung mục 9 đợt 9) |
-| 2 | Hai mục tiêu co-op (60 đến 75% thời gian, từ 60% mỗi người) | Chỉ cùng đạt khi điểm cảng tăng theo số người | Bảng 6b | Đã đạt tự nhiên vì số tàu tăng theo số người (C8) và điểm tính trên mỗi tàu |
-| 3 | K19 sink của Tally | Chương 5 và nhóm 3, 4 người không còn sink, Tally dư | Bảng 8.2 | GDM chấp nhận Tally dư ở chương 5. Nhóm đông dư hơn nửa thu, nêu lại ở mục 10 |
-| 4 | Độ gọi chỉ có tác dụng khi bày thừa | Luật D3, D8: tàu chỉ gọi món còn trong danh mục. Người chơi bày đúng 25 thùng thì mọi thùng đều bán, độ gọi không đổi gì. Thế cân thật nằm ở bậc giá và kho (giữ hàng chợ để xây) | Bảng kiểu danh mục mục 3.1: bày thừa chỉ kém 5% | gd-quan đã có cơ chế này cho TA05, TA09 (danh mục không có nhóm hàng của tàu thì tàu không tới), nhưng chỉ từ chương 2. Đề xuất cho gd-quan (luật, không tự đổi): đưa vào chương 1, ví dụ Tàu vội chỉ tới khi danh mục có băng hoặc khoáng. Khi đó bỏ hàng chợ khỏi danh mục là mất tàu thật, "hàng đắt ít tàu gọi" thành quyết định thật |
-
-## Bàn giao
-
-| Vai | Việc | Đọc |
-|---|---|---|
-| gd-quan | Nhận ngưỡng Hạng 2 tới 8 (70, 135, 285, 400, 560, 680, 910) vào luật 41 của `tram-va-cang.md`. Luật 24: trọng số chọn món bằng độ gọi của bậc giá nhân hàng hay gọi của bảng 2.4. Luật 30 giữ (giá kiện chia 2,5 ra đúng giá thùng). Chốt cảng cấp 2 là cửa neo thứ 4. Xem phản biện 4 | Mục 2.1, 3.1, 3.5 |
-| gd-tech | Nối khối giaThung của `tools/tham-so/ca-cang.json` vào `sim-ca-cang.mjs` (giá thùng thay cho giá kiện chia 2,5, lồng theo loài, thêm mô sinh học và đặc sản), chạy lại mục 5 so với bảng kiểu danh mục. Sửa phép kiểm `selftest.mjs` dòng 111 (giá thùng mới: đồ Trái Đất 76, phế liệu 42). Sim giờ giao thương cho tàu chương 2 tới 5 | Mục 3.1, 6, 10 |
-| gd-ux | Màn lập danh mục hiện giá thùng và độ gọi, bảng tổng kết giao thương tách giá và tip | Mục 7 |
-| gd-items | Không có việc mới. Giá thùng đọc GTĐ ở bảng 2.6b | Mục 3.1 |
-
-## Phụ lục
-
-### Tally theo ngày, kịch bản trung bình, một người (một lượt, seed 20261120)
-
-<!--khoi:tally-ngay-->
-| Ngày | Chương | Nhặt cả ngày (GTĐ) | Thùng bán ở giờ giao thương | Tally thu ở giờ giao thương | Tally còn cuối ngày | Điểm cảng cộng dồn | Hạng cảng | Giờ chơi cộng dồn |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | 153 | 0,0 | 0 | 0 | 0 | 1 | 0,20 |
-| 2 | 1 | 153 | 0,0 | 0 | 0 | 0 | 1 | 0,39 |
-| 3 | 1 | 10 | 0,0 | 0 | 0 | 0 | 1 | 0,59 |
-| 4 | 1 | 107 | 0,0 | 0 | 0 | 0 | 1 | 0,79 |
-| 5 | 1 | 107 | 2,0 | 114 | 114 | 4 | 1 | 0,99 |
-| 6 | 1 | 204 | 24,7 | 1744 | 278 | 50 | 1 | 1,25 |
-| 7 | 1 | 204 | 24,7 | 1744 | 532 | 96 | 2 | 1,51 |
-| 8 | 1 | 255 | 24,7 | 1744 | 426 | 142 | 3 | 1,77 |
-| 9 | 2 | 189 | 4,3 | 930 | 1356 | 150 | 3 | 2,01 |
-| 10 | 2 | 259 | 11,1 | 2420 | 776 | 171 | 3 | 2,27 |
-| 11 | 2 | 259 | 11,3 | 2463 | 1739 | 192 | 3 | 2,53 |
-| 12 | 2 | 339 | 15,2 | 3320 | 1059 | 220 | 3 | 2,80 |
-| 13 | 2 | 339 | 18,4 | 4006 | 65 | 254 | 3 | 3,08 |
-| 14 | 2 | 259 | 15,0 | 3260 | 1325 | 282 | 3 | 3,35 |
-| 15 | 2 | 259 | 15,4 | 3351 | 1176 | 311 | 4 | 3,62 |
-| 16 | 2 | 478 | 21,9 | 4777 | 953 | 352 | 4 | 3,90 |
-| 17 | 2 | 478 | 24,6 | 5369 | 322 | 397 | 4 | 4,20 |
-| 18 | 2 | 823 | 24,7 | 5383 | 1705 | 443 | 5 | 4,49 |
-| 19 | 2 | 431 | 24,7 | 5383 | 4088 | 489 | 5 | 4,79 |
-| 20 | 2 | 823 | 24,7 | 5383 | 9471 | 535 | 5 | 5,08 |
-| 21 | 2 | 431 | 24,7 | 5383 | 4804 | 581 | 5 | 5,37 |
-| 22 | 3 | 664 | 10,5 | 5677 | 10481 | 601 | 6 | 5,67 |
-| 23 | 3 | 664 | 13,9 | 7520 | 5151 | 627 | 6 | 5,97 |
-| 24 | 3 | 867 | 17,2 | 9261 | 3412 | 659 | 6 | 6,28 |
-| 25 | 3 | 867 | 19,5 | 10553 | 2965 | 695 | 7 | 6,60 |
-| 26 | 3 | 93 | 9,2 | 4956 | 7921 | 712 | 7 | 6,89 |
-| 27 | 3 | 867 | 16,4 | 8831 | 2052 | 743 | 7 | 7,20 |
-| 28 | 3 | 480 | 13,6 | 7324 | 9376 | 768 | 7 | 7,50 |
-| 29 | 3 | 867 | 18,1 | 9779 | 805 | 802 | 7 | 7,81 |
-| 30 | 3 | 642 | 15,6 | 8397 | 9202 | 831 | 7 | 8,12 |
-| 31 | 3 | 1191 | 23,7 | 12771 | 3623 | 875 | 7 | 8,45 |
-| 32 | 3 | 642 | 17,7 | 9554 | 13177 | 908 | 7 | 8,76 |
-| 33 | 3 | 642 | 16,5 | 8895 | 22 | 939 | 7 | 9,07 |
-| 34 | 3 | 93 | 6,6 | 3577 | 3599 | 951 | 7 | 9,35 |
-| 35 | 3 | 1113 | 18,9 | 10230 | 13829 | 986 | 7 | 9,67 |
-| 36 | 3 | 1113 | 23,9 | 12892 | 26721 | 1031 | 7 | 10,00 |
-| 37 | 3 | 2134 | 24,7 | 13337 | 3358 | 1077 | 7 | 10,33 |
-| 38 | 4 | 990 | 13,5 | 11429 | 14787 | 1102 | 8 | 10,69 |
-| 39 | 4 | 990 | 14,6 | 12396 | 4233 | 1129 | 8 | 11,05 |
-| 40 | 4 | 1312 | 16,8 | 14272 | 155 | 1160 | 8 | 11,41 |
-| 41 | 4 | 512 | 11,5 | 9757 | 9912 | 1182 | 8 | 11,77 |
-| 42 | 4 | 1720 | 20,6 | 17500 | 4462 | 1220 | 8 | 12,14 |
-| 43 | 4 | 1720 | 23,2 | 19639 | 24101 | 1263 | 8 | 12,53 |
-| 44 | 4 | 1720 | 24,7 | 20953 | 17554 | 1309 | 8 | 12,91 |
-| 45 | 4 | 2975 | 24,7 | 20953 | 38507 | 1355 | 8 | 13,30 |
-| 46 | 4 | 2975 | 24,7 | 20953 | 13610 | 1401 | 8 | 13,69 |
-| 47 | 5 | 2324 | 24,7 | 25143 | 38753 | 1447 | 8 | 14,15 |
-| 48 | 5 | 2324 | 24,7 | 25143 | 63896 | 1493 | 8 | 14,61 |
-| 49 | 5 | 2324 | 24,7 | 25143 | 89039 | 1539 | 8 | 15,07 |
-<!--/khoi-->
-
-### Sức mạnh theo chương (đầu vào cho PROCESSING)
-
-<!--khoi:suc-manh-->
-| Chương | Dải | Oxy (bậc theo chương) | Túi (Khối) | GTĐ một chuyến (gồm Driftlife) | Quy ra Tally | Ngân sách Tally của chương | Phút ra ngoài một ngày |
-|---|---|---|---|---|---|---|---|
-| 1 | Vành đai ngoài | 330 | 80 | 102 | 1021 | 4950 | 8,8 |
-| 2 | Vành đai trong | 450 | 100 | 319 | 3186 | 47100 | 10,8 |
-| 3 | Vùng trung tâm | 600 | 126 | 779 | 7788 | 130350 | 13,0 |
-| 4 | Vùng trung tâm | 780 | 168 | 1124 | 11235 | 137600 | 16,4 |
-| 5 | Vùng trung tâm | 1000 | 216 | 1492 | 14923 | - | 20,8 |
-<!--/khoi-->
-
-### PROCESSING (tab Sheet, theo chương)
-
-- Số túi và Oxy từng bậc ở bảng Sức mạnh theo chương ngay trên (do sim in), cột Sức mạnh tăng dưới đây chỉ ghi bậc lên theo bảng 3.2.
-
-| Chương | Người chơi học gì | Mở tài nguyên | Mở map | Mở trang bị | Mở Driftlife | Sức mạnh tăng | Ý đồ |
-|---|---|---|---|---|---|---|---|
-| 1 | Bay, Oxy, nhặt, khoan, nạy, hạ, bắt sống loài nhỏ, sửa khoang, lập danh mục, giờ giao thương, mua nâng cấp đầu tiên | Tài nguyên Vành đai ngoài | Vành đai ngoài, Station Cinder | Dùi xung, Súng lưới, Lồng mẫu, Bộ kích nguồn, bậc 1 bộ đồ | 5 loài Vành đai ngoài (MVP làm 4), BS-1 | T-TUI và T-OXY lên bậc 1, T-DAY bậc 1, thêm ô dụng cụ (quest) | Dạy trọn vòng lặp trong 2 giờ |
-| 2 | Nuôi, bắt loài lớn, nghiên cứu, Skiff | Tài nguyên Vành đai trong | Vành đai trong, Wick, Lantern | Súng gây mê, Phao kéo, Kim sinh thiết, Máy quét xung, bậc 2 (cần Xưởng cấp 2) | Loài Vành đai trong, BS-2 | T-TUI, T-OXY, T-DAY lên bậc 2, T-VO bậc 1, thêm ô dụng cụ | Nhịp chậm lại, trạm lớn lên rõ |
-| 3 | Sự cố trong giờ giao thương, kẻ địch có vũ khí, nhiều bến | Tài nguyên Vùng trung tâm | Vùng trung tâm, Flint, Veyl Waypost | Bậc 3 | Loài Vùng trung tâm, The Wardens, BS-3 | T-TUI, T-OXY, T-DAY lên bậc 3, T-VO bậc 2, khoang sinh quyển cấp 3 | Chương dài nhất, giữa game |
-| 4 | Map nhánh lớn nhiều chuyến | Linh kiện Cradle | Cradle Interior | Máy cắt thân tàu, bậc 4 | BS-4 | T-TUI, T-OXY lên bậc 4, T-VO bậc 3 | Lộ sự thật, chuẩn bị trận cuối |
-| 5 | Trận cuối nhiều chuyến | Linh kiện Warden | Warden Rig | Không | BS-5 | Không thêm | Kết, Tally không còn vai trò |
+| 1 | Mua đủ van, Oxy, Cargo và Thruster ra 123 phút theo sim (gói ước lượng 129), quá mục tiêu 120 | A: chấp nhận, vì mục tiêu dành cho người chơi đi truyện. B: hạ giá Oxy và Cargo. C: tăng thu mỗi phiên | GDM chọn A, xem lại sau playtest | GDM |
+| 2 | Hai giả định của gói về tiền thưởng lệch nhau. Mục C1-07 dùng thưởng bằng 15% giá hàng. Nghiên cứu Giờ giao thương đặt hàng 65%, tip 15%, dịch vụ 20% tổng thu. Theo tỷ lệ sau thì một phiên là 1.800 Tally, không phải 1.346, và ca van với Oxy còn 2 phiên | A: dùng 15% cho phiên đầu khi chưa mở dịch vụ, 65/15/20 cho phiên đủ hoạt động. B: chọn một số chung | A | gd-quan, gd-economy sau khi có số dịch vụ (TBD-26) |
+| 3 | 18 đơn trên 25 tàu là 72%, thấp hơn mục tiêu đơn hoàn thành 85% | Định nghĩa 85% tính trên đơn đã nhận, còn 18 trên 25 tính trên số tàu tiềm năng | Ghi rõ mẫu số trong sim và event | gd-tech |
+| 4 | Đồ riêng tốn gấp đôi khi chơi 2 người, còn giá không được đổi theo số người | A: để vậy, nhóm tự chia vai. B: giảm giá mọi nâng cấp vũ khí và dụng cụ cho cả Solo | A, đo tiền chi cho đồ riêng trong sim | GDM sau sim |
+| 5 | Shop bán vật tư thường nào, bao nhiêu mỗi ngày | Danh sách thử ở mục 3.2 | Giữ danh sách thử tới khi có playtest | gd-items, gd-economy |
+| 6 | Linh kiện động cơ giai đoạn 5 là đồ chế hay mua | Giữ đồ chế nếu đúng nguồn truyện (D-ECO-01) | Giữ đồ chế | gd-story, gd-items (TBD-22) |
+| 7 | Chương 5 không còn món lớn để mua | A: chấp nhận. B: thêm món tùy chọn | A, xem lại khi làm chương 5 | GDM, Sau MVP |
 
 ## Lịch sử thay đổi
 
@@ -836,3 +607,5 @@ Tiêu chí đo được khi có build:
 | 2026-11-23 | Sửa theo rà chéo nhóm A: bảng PROCESSING thêm Lồng mẫu ở chương 1, Máy quét xung về chương 2, 5 loài Vành đai ngoài (MVP làm 4). Xưởng cấp 2 là cổng của bộ đồ từ bậc 2, sim mua đúng cổng. Thêm dòng giá KH11-C3 khoang sinh quyển cấp 3 chương 3 (14700 Tally), gói KHxx-C3 chương 4 thành các khoang còn lại. Sim làm tròn Tally thu mỗi giờ giao thương về số nguyên. Chạy lại sim: chương 1 1,90 giờ, cả game 14,2 giờ | qa/2026-11-23-ra-cheo-A.md, GDM chốt | gd-economy |
 | 2026-11-23 | Sửa theo QA GD-061 (log GDM 111, 113): sim mở giờ giao thương sớm nhất ngày 5, ngày sau khi cảng sửa xong, giờ giao thương đầu là giờ giao thương hướng dẫn 2 tàu Loose Bolt bán thùng phế liệu (tham số ngay_mo_cang_ch1, ca_day). Điểm cảng ghi "từ 2/3 kiên nhẫn trở lên". Chạy lại: chương 1 1,90 thành 2,29 giờ (không đạt mục tiêu, phương án ở mục 10), cả game 14,2 thành 14,6 giờ, nhóm 4 71% thành 68% | qa/GD-061-C.md, log GDM 111, 113 | gd-economy |
 | 2026-11-23 | Lead chốt hạ giờ ngân sách chương 1 từ 1,25 xuống 0,8 (DECISIONS game 2026-11-23). Ngân sách chương 1 7750 thành 4950: Bình Oxy và Túi đồ bậc 1 1450 thành 930, Bộ đẩy bậc 1 1000 thành 650, Dụng cụ khai thác và Lao từ bậc 2 440 thành 280, Van tiết lưu 2900 thành 1850. Chạy lại: chương 1 2,29 thành 1,77 giờ (đạt), cả game 14,6 thành 14,2 giờ, nhóm 4 68% thành 70%. Ngưỡng Hạng cảng giữ nguyên | DECISIONS game, GD-067 | gd-economy |
+| 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. Bỏ giá theo thùng, kiện và 5 bậc giá, độ gọi, tip theo món mê, đơn đặt trước, bơm khí, hệ số ngân sách 0,54, sàn số ngày, cổng Hạng cảng cho ENG-101 đến 104, UPG-RACK, UPG-HAR, UPG-MIN, UPG-NET, chế qua đêm, giá chương 2 đến 5, mọi bảng số của sim cũ. Thêm mô hình ba chỗ dùng vật liệu và hai hướng dùng Tally, bảng chi phí bắt buộc và tùy chọn của chương 1, van 1.850 thành 2.000 (PROTOTYPE), Suit có mốc ở chương 1, giá theo họ và phẩm cấp (TBD-C1-04), phép ước lượng của gói đã tính lại, RP lên xuống với Current và Highest, yêu cầu cho sim mới. Lịch sử đổi từng số ở tab Balance Sheet | GD-SRC-01, D-ECO-01 đến 04, D-C1-17, D-C1-19, D-TRADE-30 đến 32 | gd-economy |
+| 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |

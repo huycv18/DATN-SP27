@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// LƯU TRỮ đợt 14 (2026-12-23): theo luật đã gỡ, kết quả hết hiệu lực (P-GDM-06). Xem README.md cùng thư mục.
 // Sim giờ giao thương theo khung Dave (GD-054, đợt 9). Luật: de-xuat-ca-cang-kieu-dave.md mục 2 (D0 tới D13), khung K13, C8, C9.
 // Chạy: node projects/game-moi/tools/sim-ca-cang.mjs [--seed 1] [--lan 300] [--ra <file.md>]
 // Mô hình: một trục ngang như demo ca-cang-dave.html. Quầy cảng (3 ô) bên trái, cửa neo bên phải. N người chia việc,
@@ -9,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rngTu, tb, vn, pt, bangMd, dauChay } from './lib.mjs';
+import { rngTu, tb, vn, pt, bangMd, dauChay } from '../lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GDD = join(HERE, '..', 'gdd', 'he-thong');

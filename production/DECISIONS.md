@@ -22,3 +22,16 @@ Lead: "xóa tri thức liên quan tới puzzle game khỏi dự án này, không
 - Không đụng `.claude/skills`, `.agents/skills`, `.gd-department`. Skill gốc Puzzle (level-forge, gdd-v05, gdd-v1 sheet) vẫn còn, CLAUDE.md mục "Skill gốc Puzzle, đọc thế nào" ghi cách dùng.
 - Lead: "xóa luôn phần vai Puzzle trong to-chuc.md". Viết lại `docs/org/to-chuc.md`: bỏ 7 vai gộp từ 13 role, bảng tên cũ, sở hữu file và RACI theo vai Puzzle. Giữ sơ đồ 10 vai hiện hành, vòng đời việc, model, ranh giới an toàn, phần còn lại trỏ về CLAUDE.md.
 - Đã gỡ mọi chỗ trỏ tới file đã xóa ở CLAUDE.md, AGENTS.md, docs/org, .claude/agents, kho và playbook indie.
+
+### 2026-12-23 - GDM không trực tiếp làm
+
+- Lead: "Tôi nhắc lại là bạn ko trực tiếp làm". Lý do: ở GD-087 GDM tự viết bảng số, sim, sửa GDD và tab, chỉ giao phần QA.
+- Từ nay GDM chỉ chia việc, viết brief, gỡ bất đồng, nghiệm thu, ghi DECISIONS và BACKLOG, báo Lead. Nội dung GDD, tab, config, sim, tool và sửa lỗi QA đều giao vai giữ hệ thống, kể cả khi GDM làm nhanh hơn.
+
+### 2026-12-23 - Tách mảng kỹ thuật cho Tech Lead
+
+- Lead: "Những gì về technical thì bạn đảm nhận GDM đảm nhận mảng thiết kế và GDD".
+- GDM giữ: luật chơi, số cân bằng, nội dung GDD và Sheet, nghiệm thu thiết kế, các vai thiết kế.
+- Tech Lead cụ thể hóa phần mình như sau, Lead chưa duyệt từng dòng: `ky-thuat.md`, schema và cấu trúc config, `tools/`, validator, code của sim, Event Tracking, git và gộp nhánh, bàn giao và đối chiếu code với The-Novent, các TBD có chủ là Dev. Vai gd-tech nhận việc kỹ thuật từ Tech Lead.
+- Chỗ giao nhau: thiết kế ra đề và số cho sim, kỹ thuật viết và chạy sim. Kỹ thuật thấy luật không làm được thì báo GDM, không tự đổi luật.
+- Không đổi: commit và push ở nhánh `claude-g15` vẫn chờ Lead bảo.

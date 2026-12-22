@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// LƯU TRỮ đợt 14 (2026-12-23): theo luật đã gỡ, kết quả hết hiệu lực (P-GDM-06). Xem README.md cùng thư mục.
 // Sim chuyến ra ngoài (GD-030 mục 2). RNG có seed, tham số ở tham-so/chuyen.json, điểm khai thác đọc từ vat-pham.md.
 // Chạy: node projects/game-moi/tools/sim-chuyen.mjs [--seed 1] [--lan 2000] [--ra <file.md>]
 // Mô hình: map tổng thu về các cột của dải đích. Mỗi người bay ra mép trong của dải, làm từng cột từ trong ra ngoài,
@@ -7,7 +8,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rngTu, phanVi, tb, vn, pt, soVn, docKhoi, bangMd, docHeSoDai, dauChay } from './lib.mjs';
+import { rngTu, phanVi, tb, vn, pt, soVn, bangMd, dauChay } from '../lib.mjs';
+import { docKhoi, docHeSoDai } from './doc-khoi.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const CFG = JSON.parse(readFileSync(join(HERE, 'tham-so', 'chuyen.json'), 'utf8'));

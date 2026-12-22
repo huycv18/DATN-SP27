@@ -1,0 +1,43 @@
+The Novent | Expedition – Core DirectionTHE NOVENTMục lục01 · Game Foundation02 · Core & Daily Loop03 · Expedition04 · Station05 · Trade HourDesign Research / 03 · 06.12.2026
+# Expedition – Core Direction
+Định hướng hoạt động khám phá đã thống nhất; chưa phải bản thiết kế chi tiết hoàn chỉnh.
+Design baseline Chưa playtest / chưa sửa GDD gốc01. Player-driven Activities02. Designer-driven Activities03. Gameplay direction04. Detailed Design chưa nghiên cứu
+## 01. Player-driven Activities
+### 01 · Scrap Collection
+Thu thập phế liệu, vật phẩm trôi nổi.
+### 02 · Mining
+Khai thác khoáng sản, tài nguyên.
+### 03 · Driftlife Capture
+Bắt giữ sinh vật còn sống.
+### 04 · Driftlife Hunting
+Tiêu diệt Driftlife để lấy tài nguyên.
+Người chơi tự chọn mục tiêu chuyến đi. Không bắt buộc thực hiện đủ bốn hoạt động. Không chuẩn bị chuyến đi dựa trên dự báo thương nhân hay đơn đặt trước.
+## 02. Designer-driven Activities
+| Hoạt động | Vai trò |
+| Discover Branch Maps | Mở khu vực mới, tạo động lực khám phá. |
+| Rescue Survivors | Giải cứu NPC quan trọng, mở hệ thống, tiến triển cốt truyện. |
+| Discover Clues | Tìm manh mối về thế giới và các sự kiện chính. |
+Những sự kiện này gắn với tiến trình do Game Designer kiểm soát, không phải mục tiêu lặp lại mỗi chuyến. Người chơi có đủ năng lực để đến vùng sâu hơn mới tiếp cận các phát hiện tương ứng.
+Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: khám phá dưới nước, chỉ số Oxy, độ sâu và tải trọng. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.
+## 03. Gameplay direction
+Chuẩn bị
+→Ra ngoài
+→Chọn mục tiêu
+→Quản lý Oxy / rủi ro
+→Trở về
+→Tài nguyên → Station
+Đã thống nhất định hướng, chưa thay thế thiết kế chi tiết Expedition trong GDD. Các thông số Oxy, combat, map và sinh vật hiện hành cần được đọc và rà soát riêng.
+## 04. Detailed Design chưa nghiên cứu
+| Nhóm | Cần xem xét |
+| Movement & Controls | Cảm giác bay, điều khiển, dash, camera. |
+| Oxygen & Survival | Oxy là sinh lực và thời gian, thất bại và recovery. |
+| Combat & Hazards | Độ khó, phản hồi, encounter, chiến đấu. |
+| Mining & Capture | Luồng khai thác và bắt sống; giá trị tài nguyên. |
+| Creature AI | Hành vi Driftlife và cách tương tác. |
+| Inventory & Loot | Sức chứa, khối lượng, lồng bắt sống và luồng vật phẩm. |
+| World & Maps | Map generation, branch map, progression. |
+| Night Expedition | Luật và ý nghĩa của chuyến tối. |
+| Expedition Co-op | Đồng bộ, trở về, chia tài nguyên và hỗ trợ. |
+← 02 · Core & Daily Loop04 · Station →
+The Novent · Tổng hợp quyết định trong phiên nghiên cứu. Sơ đồ và số liệu ví dụ không phải kết quả đo thực tế. Ảnh tham chiếu bên ngoài cần kết nối mạng; các phần còn lại chạy offline. Không thay đổi tài liệu gốc.

@@ -1,0 +1,34 @@
+The Novent | Core Gameplay & Daily LoopTHE NOVENTMục lục01 · Game Foundation02 · Core & Daily Loop03 · Expedition04 · Station05 · Trade HourDesign Research / 02 · 06.12.2026
+# Core Gameplay & Daily Loop
+Hai vòng gameplay nuôi lẫn nhau, cấu trúc ngày linh hoạt và các thay đổi so với GDD cũ.
+Design baseline Chưa playtest / chưa sửa GDD gốc01. Core Gameplay Loop02. Daily Loop – thiết kế mới03. Những vấn đề cần nghiên cứu tiếp
+## 01. Core Gameplay Loop
+60% Expedition40% Station & Trade
+Tỷ trọng định hướng toàn game, không phải giới hạn thời gian trong từng ngày.
+Expedition
+→Thu thập tài nguyên
+→Station / Workshop
+→Trade Hour
+→Tally
+→Nâng cấp → chuyến sau
+Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: khám phá dưới nước, chỉ số Oxy, độ sâu và tải trọng. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: bố cục nhà hàng, đơn hàng trên khách và giao diện phục vụ. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.
+Trade Hour là gameplay chính thứ hai. Station là hub kết nối; không ép người chơi ở lại quá lâu. Co-op xuyên suốt, không phải pillar độc lập.
+## 02. Daily Loop – thiết kế mới
+Luồng chức năng đã thống nhất. Hai lựa chọn buổi tối thay thế nhau.
+| Thiết kế cũ | Thiết kế mới |
+| Tối đa hai chuyến/ngày | Có thể thực hiện chuyến thứ ba vào buổi tối thay Trade Hour |
+| Airlock khóa sau mở/bỏ trade | Cho phép chọn Night Expedition |
+| Menu từ sáng, dự báo tàu | Menu ngay trước Trade Hour, không dự báo |
+| Đơn đặt trước | Loại bỏ |
+| Thời gian tại trạm | Không có đồng hồ toàn cục chạy liên tục |
+Expedition không có giới hạn phiên cố định ngoài ngân sách Oxy. Trở về (kể cả thất bại ngay đầu chuyến) làm tiến tới phiên tiếp theo. Có thể bỏ qua chiều, bỏ trade hoặc thay trade bằng chuyến đêm, sau đó sang ngày mới.
+## 03. Những vấn đề cần nghiên cứu tiếp
+| Vấn đề | Trạng thái |
+| Night Expedition | Chưa chốt khác biệt về sinh vật, nguy hiểm hoặc phần thưởng; không mặc định khó hơn. |
+| Co-op day transition | Cần rà soát quy tắc last-player-return và việc người đã về dùng trạm; chưa chốt luật mới. |
+| Thời lượng thực tế | Mô phỏng cũ 15,6 phút/ngày chưa được kiểm chứng với Trade Hour mới. |
+| Mốc mở khóa và tiết tấu | Cần đồng bộ tiến trình, tutorial và dữ liệu playtest. |
+← 01 · Game Foundation03 · Expedition →
+The Novent · Tổng hợp quyết định trong phiên nghiên cứu. Sơ đồ và số liệu ví dụ không phải kết quả đo thực tế. Ảnh tham chiếu bên ngoài cần kết nối mạng; các phần còn lại chạy offline. Không thay đổi tài liệu gốc.

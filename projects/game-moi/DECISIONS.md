@@ -569,3 +569,28 @@ Khi dán Sheet đợt 11, GDM thấy 8 tab trên Sheet (Player, Assets, CORE LOO
 Luật (nguyên văn tab Player): đồng đội đang Ngạt trong tầm 1,5 u, giữ F 3 giây (thắng Kích Recall, dưới 60 Oxy thì F rơi về Kích Recall), người cứu cần từ 60 Oxy. Xong thì người Ngạt nhận đúng nửa Oxy người cứu lúc bắt đầu giữ, người cứu còn nửa đó trừ hao 3 giây, người Ngạt sang Được cứu. Đồng hồ Ngạt và Oxy người cứu chạy bình thường, hết giờ giữa lúc giữ thì Bị kéo về, không chia Oxy. Hủy khi thả phím, rời tầm, trúng đòn, Lướt. Mỗi người Ngạt một người cứu. Chia Oxy (V) chỉ còn cho đồng đội còn tỉnh.
 Thay: luật cũ giữ V Chia Oxy để cứu, đồng hồ Ngạt dừng, đủ 30 Oxy thì thoát Ngạt.
 Hệ quả: 8 TSV đã gộp từ Sheet (giữ thay đổi đợt 11 ở các ô cả hai cùng sửa). Phải lan sang `nguoi-choi.md`, `ux-ui.md`, `ky-thuat.md` (sự kiện player_first_aid_start, _end), sim chuyến (`oxyThoatNgat`), `00-khung-game.md` C6 (GDM đã sửa). Đợt: `briefs/dot12-so-cuu.md`.
+
+## 2026-12-23 - Gói bàn giao 22/12 là nguồn thiết kế hiện hành (đợt 14)
+
+Lead gửi `The-Novent-Full-Handover-2026-12-22.zip` và giao GDM cập nhật toàn bộ Design Document. Khi GDM hỏi về các chỗ gói lệch với repo, Lead trả lời: "Dùng theo tài liệu ko theo repo vào GDD hiện tại cứ follow theo tài liệu mà tôi gửi trên là được vì cái đó tôi đã clear và chốt".
+Hệ quả: mọi quyết định trước ngày này mà trái `config/DecisionRegister.csv` thì hết hiệu lực. Trong đó có Sơ cứu (chốt 2026-12-20), giờ giao thương đóng thùng và bơm khí (2026-11-20), túi tính Khối, lưới và lồng bắt sinh vật, tối đa 2 chuyến mỗi ngày, hai cách kết trận Scrapmaw.
+Lớp sâu theo D-MAP-01 phương án B, che khuất có kiểm soát. Bản ghi này không có trong ZIP, GDM lấy từ Google Sheet Master Config ngày 22/12.
+Nguồn chép vào repo: `nguon/goi-2212/` (tài liệu gốc) và `config/` (sổ quyết định, TBD, validation, giá trị tham chiếu, đặc tả config, Visual Depth).
+Phân vai giữa Sheet GDD và Sheet Master Config: lúc đó chưa có lời Lead, sau được duyệt cùng ngày thành D-GDD-08 (mục dưới).
+Kết quả sim cũ hết hiệu lực vì luật đổi (P-GDM-06).
+Giữ từ repo vì gói không đổi: USP bản Lead 2026-11-23, bối cảnh và cốt truyện 5 chương, hồ sơ nhân vật, camera isometric.
+
+GDM chốt thêm trong lúc soát chéo, nhãn PROPOSED (P-GDM-08 đến 14, chi tiết ở `config/DecisionRegister.csv`): ô cất thành phẩm cạnh quầy, chỉ phạt RP khi đã nhận dịch vụ rồi để hết giờ, mốc ngừng nhận đơn, pha Sáng không có nút bỏ qua, TA02 có từ phiên thường đầu tiên, đơn hướng dẫn được cấp đủ nguyên liệu, thoát game giữa phiên bán vẫn tính đã dùng pha Tối.
+
+### 2026-12-23 - Lead duyệt cả 11 đề xuất của đợt 14
+
+Lead nói "Duyệt hết" cho 11 mục ở `production/reports/2026-12-23-cap-nhat-design-document.md` mục 5. Ghi thành D-GDD-01 đến D-GDD-09 trong `config/DecisionRegister.csv`. P-GDM-01 đến 14, D-EXP-05, 50, 55 chuyển sang LOCKED. Phần phân vai hai Sheet nay đã chốt (D-GDD-08). Con số nằm trong các mã này vẫn là số thử.
+
+### 2026-12-23 - Bộ số thử chương 1 và sim (GD-087, P-GDM-15)
+
+- Số chương 1 nằm ở một chỗ: `config/chuong-1/` (16 CSV). `tools/dong-bo-chuong-1.mjs` chép sang bảng GDD và tab Recipe, Salvage, ITEM LIST, Shop. Sửa số ở CSV, không sửa ở GDD.
+- Mọi số mới là PROPOSED. Lead mới duyệt hướng (D-GDD-01, 02, 05), chưa duyệt từng con số.
+- Khác số của gói, GDM tự quyết để đạt mục tiêu của gói: mật độ tài nguyên Vành đai ngoài 40% xuống 25% và Driftlife 40% xuống 35% (túi đầy quá sớm), bảng rơi SLV-104, giây chế 7 đến 20 (dải 3 đến 8 làm máy luôn rảnh), Suit cấp 1 giảm 10% thay 5%.
+- Sim đạt thời lượng 93 đến 113 phút cho người trung bình. Chưa đạt: phần ngoài trời 45 đến 54% so với khoảng 60%, chuyến 3,6 đến 4,0 phút khi chưa nâng cấp, người tham thất bại 11% so với 15 đến 40%, người giỏi 81 phút, người mới mua thêm Oxy 126 phút. Giữ nguyên, không ép số khi chưa có playtest.
+- Tether cấp 3 đến 5 của gói (5, 7, 9) trái D-GDD-01, để lại cho chương 2.
+- QA độc lập trả lại một vòng. Đã sửa: Arc Eel 34 giây chế làm mất gần nửa doanh thu nên còn 20 giây, rút đều phẩm cấp đúng D-GDD-03, Tether cấp 2 giữ nhịp bắn 0,8 giây đúng D-GDD-01 (gói ghi 0,75), giá trị enum theo FieldRegistry.

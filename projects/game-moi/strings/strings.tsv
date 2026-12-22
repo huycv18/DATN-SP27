@@ -1,66 +1,98 @@
 key	text	gioi_han	man
 hud.oxy.label	Oxy	8	UI-30
-hud.oxy.time	còn ~{m}:{s}	14	UI-30
-hud.oxy.mult	x{n}	8	UI-30
-hud.oxy.low	THẤP	8	UI-30
-hud.oxy.back_ok	ĐỦ VỀ	10	UI-30
-hud.return.airlock	Về cửa khí	14	UI-30
-hud.return.beacon	Về Beacon	14	UI-30
-hud.bag.label	Túi	8	UI-30
-hud.bag.heavy	Nặng	8	UI-30
-hud.bag.full	Đầy	8	UI-30
-hud.bag.penalty	-{p}% tốc độ, hao +{p}%	28	UI-30
-hud.pin.label	Ghim	8	UI-30
-hud.pin.none	Chưa ghim	14	UI-30
-hud.pin.set	Đã ghim {item}	28	UI-30
-hud.tool.ammo	Lưới cuộn x{n}	18	UI-30
-hud.ping.left	Ping {n}	10	UI-30
-hud.zone.under	Thiếu cấp vỏ, hao Oxy x{n}	32	UI-30
-hud.goal.pinned	Cần: {group} x{n}	28	UI-30
-hud.team.choking	Ngạt {s} giây	14	UI-30
-hud.team.sharing	Đang chia Oxy	16	UI-30
-hud.team.home	Đã về trạm	14	UI-30
-hud.team.lost	Giữ chỗ	12	UI-30
-prompt.pull	{key} Kéo	14	UI-30
-prompt.recall	Giữ {key} về trạm	24	UI-30
-prompt.share	Giữ {key} chia Oxy	24	UI-30
-prompt.trade	Giữ {key} trao đồ	24	UI-30
-prompt.open_door	Giữ {key} mở lối	24	UI-30
-prompt.airlock	{key} vào cửa khí	24	UI-30
-prompt.finish	Giữ {key} kết nhanh	24	UI-30
-prompt.repair	Giữ {key} sửa	18	UI-17
-prompt.use	{key} dùng	14	UI-10
-prompt.release	Thả phím để hủy	20	UI-30
-toast.pick	+{n} {item}	32	UI-30
-toast.bag_full	Túi đầy	12	UI-30
-toast.recall_cancel	Recall bị hủy	20	UI-30
-toast.oxy_shared	Đã chia {n} Oxy	24	UI-30
-toast.tally	+{n} Tally	16	UI-40
-toast.craft_done	{item} đã chế xong	32	UI-10
-toast.room_fixed	{room} đã sửa xong	32	UI-10
+hud.oxy.value	{n}/{m}	12	HUD-01
+hud.oxy.fast	Hao nhanh	10	HUD-01
+hud.oxy.low	Oxy thấp	12	HUD-21
+hud.oxy.critical	Oxy nguy cấp	16	HUD-21
+hud.oxy.refill	Còn hồi được {n} Oxy	28	HUD-15
+hud.oxy.refill_max	Đã hồi tối đa chuyến này	32	HUD-15
+hud.oxy.bottles	Bình x{n}	10	HUD-15
+hud.cargo.label	Cargo	8	UI-30
+hud.cargo.kg	{n}/{m} kg	14	HUD-03
+hud.cargo.full	Đầy	8	HUD-03
+hud.ammo	Đạn {n}	10	HUD-05
+hud.ammo.empty	Hết đạn	10	HUD-05
+hud.goal	Mục tiêu: {goal}	36	HUD-13
+hud.team.choking	Ngạt {s} giây	14	HUD-07
+hud.team.receiving	Đang nhận Oxy	16	HUD-07
+hud.team.out	Đã thoát	10	HUD-07
+hud.team.dead	Đã chết	10	HUD-07
+hud.team.hold	Giữ chỗ {s} giây	18	HUD-07
+hud.team.hold_short	Giữ chỗ	10	HUD-07
+hud.ping.left	Ping {n}	10	HUD-08
+hud.capture.stable	Đang bắt	10	HUD-20
+hud.capture.grace	Giữ lại!	10	HUD-20
+hud.capture.slipping	Sắp thoát	12	HUD-20
+hud.capture.escaped	Thoát	8	HUD-20
+hud.capture.done	{name} {n} sao	24	HUD-20
+hud.capture.dead	Mẫu chết: {name}	28	HUD-20
+hud.capture.immune	Chỉ gây sát thương	22	HUD-20
+hud.choke.guide	Tới đồng đội hoặc vùng thoát	32	UI-34
+hud.share.low	Không còn đủ để chia	24	UI-34
+prompt.pick	{key} nhặt	14	HUD-10
+prompt.open	Giữ {key} mở	16	HUD-10
+prompt.pull	Giữ {key} kéo	16	HUD-10
+prompt.share	Giữ {key} chia Oxy	24	HUD-10
+prompt.trade	Giữ {key} trao đồ	24	HUD-10
+prompt.hand_catch	Giữ {key} bắt	16	HUD-10
+prompt.recall	Giữ {key} về trạm	24	HUD-10
+prompt.extract	{key} về trạm	18	HUD-10
+prompt.oxy_cache	Giữ {key} lấy Oxy	24	HUD-10
+prompt.bottle	Giữ {key} dùng bình	24	HUD-10
+prompt.need_key	Cần {tool} để mở	28	HUD-10
+prompt.weak_tool	Cần dụng cụ tốt hơn	24	HUD-10
+prompt.release	Thả phím để hủy	20	HUD-14
+toast.pick	+{n} {item} ({kg} kg)	32	HUD-09
+toast.no_kg	Đầy kg	16	HUD-09
+toast.recall_cancel	Beacon bị hủy	20	HUD-09
+toast.craft_done	{item} đã chế xong	32	UI-13
+toast.room_fixed	{room} đã hoạt động	32	UI-10
 toast.goal_new	Mục tiêu mới	16	UI-10
 toast.joined	{name} đã vào	28	UI-10
 toast.left	{name} đã rời phiên	32	UI-10
-toast.home	{name} đã về trạm	32	UI-30
+toast.tally	+{n} Tally	16	HCH-02
+toast.ship_left	Tàu đã rời	16	UI-40
+toast.wrong_item	Sai loại	12	UI-40
+toast.miss	Trượt, thử lại	16	UI-46
 btn.continue_world	Chơi tiếp	14	UI-01
 btn.new_world	Thế giới mới	16	UI-01
 btn.join	Tham gia	12	UI-01
 btn.settings	Cài đặt	12	UI-01
 btn.quit	Thoát	10	UI-01
+btn.delete_world	Xóa thế giới	16	UI-01
 btn.create	Tạo	8	UI-02
-btn.invite	Mời bạn	12	UI-50
 btn.enter	Vào	8	UI-04
 btn.skip	Bỏ qua	10	UI-05
-btn.continue	Tiếp tục	12	UI-35
-btn.back	Quay lại	12	UI-50
-btn.confirm	Xác nhận	12	UI-11
-btn.stay	Ở lại trạm	14	UI-11
+btn.ready	Sẵn sàng	12	UI-11
+btn.unready	Bỏ sẵn sàng	14	UI-11
+btn.kick	Mời ra	12	UI-11
 btn.craft	Chế	8	UI-13
+btn.refine	Tinh chế	10	UI-13
+btn.craft_missing	Chế phần thiếu	18	UI-13
+btn.confirm_plan	Chế cả chuỗi	16	UI-13
 btn.upgrade	Nâng cấp	12	UI-16
-btn.order	Đặt hàng	12	UI-15
+btn.buy	Mua	8	UI-15
+btn.repair	Sửa	8	UI-17
+btn.install	Lắp	8	UI-18
+btn.trade	Giờ giao thương	18	UI-38
+btn.night	Đi đêm	10	UI-38
+btn.skip_evening	Bỏ qua tối nay	18	UI-38
+btn.agree	Đồng ý	10	HTR-01
+btn.no	Không	8	HTR-01
 btn.open_shift	Mở bán	8	UI-14
-btn.pin_group	Ghim hàng	18	UI-14
-btn.sleep	Vào buồng ngủ	18	UI-44
+btn.add	Thêm	8	UI-14
+btn.remove	Bỏ	8	UI-14
+btn.accept	Nhận	8	UI-46
+btn.decline	Từ chối	10	UI-46
+btn.sleep	Ngủ	8	UI-44
+btn.keep	Giữ món này	14	UI-35
+btn.continue	Tiếp tục	12	UI-43
+btn.invite	Mời bạn	12	UI-50
+btn.back	Quay lại	12	UI-54
+btn.confirm	Xác nhận	12	UI-54
+btn.leave_anyway	Vẫn thoát	12	UI-54
+btn.menu_main	Về menu chính	18	UI-50
+btn.delete	Xóa	8	UI-54
 btn.retry	Thử lại	10	UI-01
 btn.swap	Hoán đổi	12	UI-52
 btn.reset	Mặc định	12	UI-52
@@ -69,40 +101,127 @@ title.join	Tham gia thế giới	20	UI-04
 title.airlock	Cửa khí	12	UI-11
 title.storage	Kho	8	UI-12
 title.workshop	Xưởng	8	UI-13
-title.shipboard	Bảng tàu	12	UI-14
-title.shop	Shop	8	UI-15
 title.upgrade	Nâng cấp	12	UI-16
+title.shop	Shop	8	UI-15
 title.repair	Sửa khoang	14	UI-17
 title.engine	Động cơ chính	16	UI-18
 title.notebook	Sổ tay	10	UI-19
-title.wait	Chờ nhóm	12	UI-10
-title.map	Bản đồ chuyến	16	UI-33
+title.evening	Tối nay làm gì?	18	UI-38
+title.sleep	Buồng ngủ đông	16	UI-44
+title.cargo	Cargo	8	UI-31
+title.map	Bản đồ	10	UI-33
 title.choking	Ngạt	8	UI-34
-title.pulled	Bị kéo về	14	UI-35
-title.home	Về an toàn	14	UI-36
-title.shift_end	Tổng kết	10	UI-43
-title.day_end	Cuối ngày	12	UI-44
-title.rank_up	Lên Hạng cảng	16	UI-43
+title.failed	Chuyến thất bại	18	UI-35
+title.out	Đã thoát	10	UI-36
+title.waiting	Chờ cả nhóm	14	UI-37
+title.spectate	Đang theo dõi {name}	32	UI-37
+title.prepare	Chuẩn bị phiên bán	20	UI-14
+title.report	Báo cáo phiên bán	20	UI-43
 title.paused	Tạm dừng	12	UI-50
 title.menu	Menu	8	UI-50
 title.keys	Đổi phím	12	UI-52
-lbl.keep	Giữ	8	UI-35
-lbl.lose	Mất	8	UI-35
+title.confirm_delete	Xóa thế giới {name}?	36	UI-54
+title.confirm_menu	Về menu chính?	20	UI-54
+title.confirm_shift	Mở bán bây giờ?	20	UI-54
+lbl.keep_one	Chọn đúng 1 đơn vị để giữ	28	UI-35
+lbl.lose	Sẽ mất	10	UI-35
+lbl.quest_safe	Vật nhiệm vụ không mất	28	UI-35
+lbl.nothing_to_lose	Không có gì để mất	24	UI-35
 lbl.empty_trip	Chuyến trống	14	UI-36
-lbl.none_lost	Không mất gì	16	UI-35
-lbl.room_full	Phòng đầy	12	UI-04
-lbl.clock_runs	Thời gian vẫn chạy	22	UI-50
+lbl.wait_team	Đồ vào kho khi cả nhóm xong	32	UI-36
+lbl.no_station	Chưa dùng được trạm	24	UI-37
+lbl.shared	Chung cả nhóm	16	UI-16
+lbl.personal	Của bạn	10	UI-16
 lbl.max	Tối đa	10	UI-16
-lbl.missing	Thiếu {n}	12	UI-17
+lbl.need	Cần {n} {item}	32	UI-17
+lbl.have	Có {n}	10	UI-13
+lbl.plan_preview	Sẽ chế trước các món này	32	UI-13
+lbl.substitute	Chọn vật liệu thay thế	28	UI-13
+lbl.stock_today	Hôm nay còn {n}	18	UI-15
+lbl.required_part	Linh kiện cần cho truyện	28	UI-15
+lbl.engine_need	Van, loot boss, vật liệu	28	UI-18
+lbl.menu_slots	Menu {n}/{m} loại	18	UI-14
+lbl.use_stock	Dùng {n} có sẵn	18	UI-14
+lbl.load_total	Nạp {n} suất mới	20	UI-14
+lbl.loss_warning	Nguyên liệu nạp mà không dùng sẽ mất	40	UI-14
+lbl.confirm_load	Nạp {n} suất vào máy. Phần thừa mất	44	UI-54
+lbl.no_undo	Không hoàn tác được	24	UI-54
+lbl.max_value	Doanh thu tối đa {n} Tally	32	UI-14
+lbl.dock	Dock {n}	10	UI-40
+lbl.sold_out	Hết suất	10	HCH-04
+lbl.shift_left	Còn {m}:{s}	16	HCH-01
+lbl.last_orders	Ngừng nhận tàu	16	HCH-01
+lbl.tally	Tally {n}	14	HCH-02
+lbl.waste_near	Gần đầy	10	HCH-15
+lbl.waste_full	Máy kẹt, cần nén	20	HCH-15
+lbl.heat_hot	Máy nóng	10	HCH-16
+lbl.heat_over	Quá nhiệt	12	HCH-16
+lbl.in_use	Đang dùng	12	UI-46
+lbl.svc.recharge	Nạp năng lượng	16	HCH-18
+lbl.svc.hull	Vá vỏ	8	HCH-18
+lbl.svc.diag	Chẩn đoán	12	HCH-18
+lbl.svc.offered	Được mời	10	UI-46
+lbl.svc.accepted	Đã nhận	10	UI-46
+lbl.svc.done	Xong	8	UI-46
+lbl.svc.declined	Đã từ chối	12	UI-46
+lbl.svc.failed	Hỏng	8	UI-46
+lbl.res.orders	Đơn giao được {a}/{b}	26	UI-43
+lbl.res.left	Tàu rời khi chưa giao	28	UI-43
+lbl.res.goods	Doanh thu sản phẩm	22	UI-43
+lbl.res.tip	Tip	8	UI-43
+lbl.res.service	Dịch vụ	10	UI-43
+lbl.res.total	Tổng Tally	14	UI-43
+lbl.res.rp	Uy tín {n}	14	UI-43
+lbl.res.rank	Hạng {n}, cao nhất {m}	28	UI-43
+lbl.res.kept	Thành phẩm về kho	20	UI-43
+lbl.res.wasted	Nguyên liệu đã mất	22	UI-43
+lbl.phase.morning	Sáng	8	HTR-02
+lbl.phase.afternoon	Chiều	8	HTR-02
+lbl.phase.evening	Tối	8	HTR-02
+lbl.day	Ngày {n}	10	HTR-02
+lbl.wait_names	Chờ: {names}	32	HTR-01
+lbl.proposes_shift	{name} muốn mở bán	28	HTR-01
+lbl.proposes_night	{name} muốn đi đêm	28	HTR-01
+lbl.proposes_skip	{name} muốn bỏ qua pha	32	HTR-01
+lbl.saved	Đã lưu	10	HTR-03
+lbl.room_broken	Đang hỏng	12	HTR-04
+lbl.room_need_npc	Cần người phụ trách	22	HTR-04
+lbl.clock_runs	Thời gian vẫn chạy	22	UI-50
+lbl.how_to	Cách chơi	12	UI-19
+lbl.room_full	Phòng đầy	12	UI-04
+lbl.soon	Sắp có	10	UI-02
+lbl.no_friends	Chưa có bạn nào đang chơi	32	UI-04
+lbl.last_save	Lần lưu: Ngày {n}	24	UI-01
+lbl.final_day	Ngày cuối	12	UI-01
+confirm.leave_trip	Thoát bây giờ mất đồ của chuyến này	40	UI-54
+confirm.leave_shift	Thoát bây giờ về lần lưu gần nhất	40	UI-54
+confirm.leave_save	Lần sau vào lại ở lần lưu gần nhất	40	UI-54
+confirm.leave_host	Chủ phòng thoát thì phiên kết thúc	44	UI-54
 err.save_read	Không đọc được bản lưu	32	UI-01
 err.name_dup	Tên đã dùng	20	UI-02
 err.code_bad	Mã sai hoặc hết hạn	32	UI-04
+err.version	Khác phiên bản game	24	UI-04
 err.net_lost	Mất kết nối	20	UI-30
 err.host_lost	Mất kết nối chủ phòng	24	UI-10
 err.save_fail	Lưu lỗi, thử lại	24	UI-44
-err.not_enough	Không đủ {res}	24	UI-16
-err.queue_full	Hàng đợi đầy	20	UI-13
+err.no_material	Không đủ vật liệu	22	UI-13
+err.no_tally	Không đủ Tally	18	UI-16
+err.no_ingredient	Không đủ nguyên liệu	24	UI-14
 err.locked	Chưa mở ở chương này	28	UI-10
+err.choking	Đang ngạt	12	UI-31
+state.storage_empty	Kho trống	14	UI-12
+state.bag_empty	Túi trống	14	UI-31
+state.no_samples	Chưa có mẫu	14	UI-21
+state.no_blueprints	Hết bản thiết kế	20	UI-21
+state.first_ship	Chờ tàu đầu tiên	24	UI-40
+state.menu_full	Menu đầy	10	UI-14
+state.shop_empty	Shop chưa có hàng	22	UI-15
+state.shop_sold	Hết hàng hôm nay	20	UI-15
+state.done	Xong	8	UI-18
+state.no_signal	Mất tín hiệu	16	UI-33
+state.saving	Đang lưu	12	UI-44
+state.unset	Chưa gán	12	UI-52
+state.fixed	Cố định	12	UI-52
 set.text_size	Cỡ chữ	12	UI-51
 set.reduce_flash	Giảm nhấp nháy và rung	28	UI-51
 set.aim_assist	Hỗ trợ ngắm	16	UI-51
@@ -114,188 +233,62 @@ set.vol_music	Nhạc	12	UI-51
 set.vol_sfx	Hiệu ứng	14	UI-51
 set.vol_alert	Cảnh báo	14	UI-51
 set.captions	Chú thích âm	20	UI-51
-state.storage_empty	Kho trống	14	UI-12
-state.bag_empty	Túi trống	14	UI-31
-state.no_ships	Hôm nay không có tàu	28	UI-14
-state.first_ship	Chờ tàu đầu tiên	24	UI-40
-state.no_ping	Hết ping	12	HUD-16
-state.ping_wait	Chờ ping tự hết	18	HUD-16
-state.shift_on	Đang giao thương	16	UI-14
-state.unset	Chưa gán	12	UI-52
-state.fixed	Cố định	12	UI-52
-state.next_chapter	Chương sau	14	UI-18
-state.done	Xong	8	UI-18
-state.waiting_out	Chờ ngoài	14	UI-40
-state.just_back	Nhóm vừa về	16	UI-10
-lbl.how_to	Cách chơi	12	UI-19
-state.saving	Đang lưu	12	UI-44
-state.saved	Đã lưu	10	UI-44
-state.no_signal	Mất tín hiệu	16	UI-33
-hud.block	Chưa có đường qua	24	UI-30
-prompt.need_key	Cần {tool} để mở	24	UI-30
-hud.share.floor	Dừng chia: giữ lại {n} Oxy	32	UI-30
-hud.rank	Hạng {n} ({a}/{b})	24	UI-40
-hud.chapter	Chương {n}: {name}	40	UI-05
-hud.team.hold	Giữ chỗ {s} giây	18	UI-30
-net.ok	Mạng ổn	10	UI-30
-net.lag	Mạng trễ	12	UI-30
-lbl.last_save	Lần lưu: Ngày {n}	24	UI-01
-lbl.final_day	Ngày cuối	12	UI-01
-lbl.soon	Sắp có	10	UI-02
-lbl.no_friends	Chưa có bạn nào đang chơi	32	UI-04
-lbl.nothing_to_lose	Không có gì để mất	24	UI-34
-lbl.pin_one	Ghim giữ lại 1 đơn vị	28	UI-34
-lbl.being_shared	Đang được chia Oxy	24	UI-34
-lbl.quest_back	Vật nhiệm vụ về chỗ cũ	32	UI-35
-lbl.trip_of	Chuyến {n}/{m}	16	UI-11
-lbl.no_trips	Hôm nay hết chuyến ra ngoài	36	UI-11
-lbl.open_shift_warn	Mở bán là hết ra ngoài hôm nay	40	UI-14
-lbl.skip_shift_warn	Nghỉ bán cũng hết ra ngoài hôm nay	40	UI-14
-lbl.for_group	Áp cho cả nhóm	20	UI-16
-lbl.shop_soon	Shop sắp có hàng	24	UI-15
-btn.skip_shift	Nghỉ bán	8	UI-14
-btn.cancel	Hủy	8	HTR-01
-btn.leave_anyway	Vẫn thoát	12	UI-50
-btn.menu_main	Về menu chính	18	UI-50
-hud.confirm.go	Ra ngoài sau {s} giây	28	HTR-01
-hud.confirm.sleep	Ngủ sau {s} giây	24	HTR-01
-hud.confirm.wait	Chờ: {names}	32	HTR-01
-hud.trip_count	Chuyến {n}/{m}	16	HTR-02
-hud.saved	Đã lưu	10	HTR-03
-confirm.leave_trip	Thoát giữa chuyến tính như bị kéo về, chỉ giữ 1 món	64	UI-50
-confirm.leave_trip_solo	Mất đồ nhặt và vẫn tính 1 chuyến	40	UI-50
-confirm.leave_save	Lần sau vào lại ở lần lưu gần nhất	40	UI-50
-err.version	Khác phiên bản game	24	UI-04
-err.host_world	Thế giới về lần lưu gần nhất	40	UI-10
-err.save_menu	Lưu lỗi: thế giới về lần lưu gần nhất	56	UI-44
-tut.t31	Lướt tốn {n} Oxy, hồi {s} giây	40	T31
-tut.t32	{map} mở bản đồ chuyến	40	T32
-tut.t33	{ping} mở bánh ping cho đồng đội	40	T33
-tut.t34	Giữ {share} để chia Oxy cho bạn	40	T34
-tut.ping_oxy	Đồng đội ping Cần Oxy	30	T33
-tut.t35	Giữ {interact} để trao đồ cho bạn	40	T35
-state.engineer_wait	Kỹ sư chưa tới	24	UI-13
-state.wait_update	Chờ cập nhật	16	UI-10
-state.no_samples	Chưa có mẫu	14	UI-21
-state.no_blueprints	Hết bản thiết kế	20	UI-21
-lbl.shift_blocked	Còn người đang ở ngoài chuyến	36	UI-14
-state.shift_done	Hôm nay đã giao thương	24	UI-14
-hud.confirm.shift	Mở giao thương sau {s} giây	28	HTR-01
-hud.confirm.skip	Nghỉ bán sau {s} giây	28	HTR-01
+cap.oxy_low	Bíp: Oxy thấp	20	HUD-21
+cap.dock	Tàu vào dock {n}	24	UI-40
+cap.big_attack	Sắp có đòn lớn	24	UI-30
 story.box	{câu thoại}	80	UI-53
-story.radio	{dòng radio}	60	UI-30
 story.bubble	{lời bong bóng}	60	UI-40
 notebook.line	{dòng Sổ tay}	60	UI-19
-lbl.lost_since	Mất việc từ: {point}	32	UI-44
-lbl.no_give_choking	Đang ngạt: không trao, không thả đồ	40	UI-34
-hud.oxy.refill	Còn hồi {n} Oxy	24	HUD-15
-hud.oxy.refill_max	Đã hồi tối đa chuyến này	32	HUD-15
-err.no_use_choking	Không dùng được khi ngạt	28	HUD-15
-prompt.use_item	{key} dùng {item}	28	UI-30
-confirm.leave_host	Chủ phòng thoát thì phiên kết thúc	44	UI-50
-confirm.leave_shift	Thoát giữa chừng sẽ mất lượt đang dở	40	UI-50
-tut.t36	{use} dùng vật tiêu hao hồi Oxy	40	T36
-story.line	{lời nhân vật}	60	UI-10
+tut.t30	Bấm {skip} để bỏ qua cảnh	40	T30
 tut.t01	{move} đi tới điểm sáng	40	T01
 tut.t02	Mục tiêu ở góc phải, {notebook} Sổ tay	40	T02
-tut.t03	{interact} ở cửa khí để ra ngoài	40	T03
+tut.t03	Chọn đồ ở Cửa khí rồi Sẵn sàng	40	T03
 tut.t04	{move} để bay tới vòng sáng	40	T04
 tut.t05	Giữ {brake} để dừng gọn	40	T05
-tut.t06	Oxy là thời gian, hết là bị kéo về	40	T06
-tut.t07	Bay lại gần để nhặt	40	T07
-tut.t08	Giữ {tool} lên điểm để khai thác	40	T08
-tut.t09	Oxy chạm vạch ĐỦ VỀ, quay về ngay	40	T09
-tut.t10	Túi nặng thì chậm và hao Oxy nhanh	40	T10
-tut.t11	{bag} mở túi, {pin} ghim món	40	T11
-tut.t12	Giữ {interact} để sửa khoang	40	T12
-tut.t13	{tool} để bắn Lao từ	40	T13
-tut.t14	Sáng đỏ là sắp đánh, {dash} để né	40	T14
-tut.t15	Giữ {recall} ở Beacon để về trạm	40	T15
+tut.t06	Oxy vừa là thời gian, vừa là mạng	40	T06
+tut.t07	{interact} để nhặt phế liệu	40	T07
+tut.t11	{bag} mở Cargo, tính bằng kg	40	T11
+tut.t10	Cargo đầy thì thả bớt hoặc quay về	40	T10
+tut.t08	Giữ {tool} để khoan cho tới khi vỡ	40	T08
+tut.t38	Giữ {interact} để mở container	40	T38
+tut.t09	Bay vào hành lang thu hồi để về	40	T09
+tut.t12	Đủ vật liệu thì xác nhận sửa	40	T12
+tut.t32	{map} mở bản đồ	40	T32
+tut.t13	Giữ {tool} để Tether bám con vật	40	T13
+tut.t19	Giữ bám tới khi đầy vòng để bắt	40	T19
+tut.t39	Vòng rung: ngắm theo trước khi thoát	40	T39
+tut.t14	Thấy báo đòn thì {dash} để né	40	T14
+tut.t31	Mỗi lần Dash tốn Oxy	40	T31
+tut.t36	Giữ {use} dùng bình hồi Oxy	40	T36
+tut.t54	Bình dự trữ trên map có hạn	40	T54
 tut.t16	Giữ {interact} để kéo buồng ngủ	40	T16
-tut.t17	Chọn công thức rồi bấm Chế	40	T17
-tut.t18	Choáng rồi, giữ {finish} kết nhanh	40	T18
-tut.t19	Súng lưới bắt loài nhỏ còn sống	40	T19
-tut.t20	Chờ cứu hoặc bay tới cửa khí	40	T20
-tut.t21	Xem danh mục rồi bấm Mở giao thương	40	T21
-tut.t22	Tàu gọi món, thanh là thời gian chờ	40	T22
-tut.t23	{interact} nhặt thùng ở ô quầy sáng	40	T23
-tut.t24	Tới cửa neo cùng số, {interact} giao	40	T24
-tut.t25	Giữ {interact} ở cửa neo để bơm khí	40	T25
-tut.t26	Hàng chưa bán sẽ về kho, không mất	40	T26
-tut.t27	Nâng cấp có tác dụng từ chuyến sau	40	T27
-tut.t28	Đặt hàng cuối ngày, hàng tới sáng mai	40	T28
 tut.t29	Manh mối đã ghi vào Sổ tay	40	T29
-tut.t30	Bấm {skip} để bỏ qua cảnh	40	T30
-tut.t37	Món đặt trước phải có trong danh mục	40	T37
-hud.shift.left	Còn {m}:{s}	16	HCH-01
-hud.tally.shift	Tally {n}	14	HCH-02
-hud.tip	Tip {n}	12	HCH-02
-hud.port_score	Điểm cảng {n}	16	HCH-03
-hud.ships	Tàu {a}/{b}	12	HCH-03
-hud.catalog.left	Danh mục còn	16	HCH-04
-hud.carry	Cầm {item}, cửa neo {n}	32	HCH-05
-lbl.dock	Cửa neo {n}	14	UI-40
-lbl.counter	Quầy cảng	12	UI-40
-lbl.preorder	Đặt trước	12	HCH-06
-lbl.pump_ask	Bơm khí!	10	HCH-12
-state.sold_out	Hết	8	HCH-04
-state.greeting	Đang chào hỏi	18	HCH-06
-prompt.take	{key} nhặt thùng	20	HCH-11
-prompt.give	{key} giao thùng	20	HCH-11
-prompt.pump	Giữ {key} bơm khí	24	HCH-11
-err.hand_full	Tay đang bận, mỗi lần 1 thùng	36	HCH-11
-err.pump_hand	Giao thùng trước khi bơm khí	32	HCH-12
-err.wrong_dock	Sai cửa neo, tàu gọi thùng khác	36	HCH-06
-toast.ship_left	Tàu đã rời	16	UI-40
-toast.crate_back	Tàu đã rời, thùng về kho	32	UI-40
-toast.tally_tip	+{n} tip +{t}	20	UI-40
-toast.pump	+{n} bơm khí	16	HCH-12
-btn.delete_world	Xóa thế giới	16	UI-01
-title.confirm_delete	Xóa thế giới {name}?	36	UI-54
-title.confirm_menu	Về menu chính?	20	UI-54
-title.confirm_open_shift	Mở bán bây giờ?	20	UI-54
-title.confirm_skip_shift	Nghỉ bán hôm nay?	20	UI-54
-lbl.no_undo	Không hoàn tác được	24	UI-54
-btn.delete	Xóa	8	UI-54
-hud.boss.phase	Pha {n}/{m}	12	HUD-17
-hud.boss.phase_change	Chuyển pha	12	HUD-17
-hud.boss.anchor	Neo đứt {n}/{m}	16	HUD-17
-hud.boss.tether	Dây nối {n}/{m}	16	HUD-17
-hud.boss.cut	Giữ {key} cắt Dây nối	24	HUD-17
-hud.dl.helpless	Bất lực	10	HUD-18
-hud.dl.catch	{key} Bắt	10	HUD-18
-lbl.catalog	Danh mục bán	16	UI-14
-lbl.catalog_count	{n}/{m} loại	14	UI-14
-lbl.catalog_empty	Chưa có món nào	20	UI-14
-lbl.catalog_full	Danh mục đầy	16	UI-14
-lbl.have	Có {n}	10	UI-14
-btn.add	Thêm	8	UI-14
-btn.remove	Bỏ	8	UI-14
-btn.added	Đã chọn	10	UI-14
-lbl.crates_total	Tổng {n} thùng cho {s} tàu	32	UI-14
-lbl.short_stock	Thiếu hàng: tối đa {n} tàu không tới	44	UI-14
-lbl.catalog_value	Giá trị danh mục {n} Tally	32	UI-14
-lbl.ship_skip	Không có {group}: tàu {ship} không tới	44	UI-14
-lbl.demand	Độ gọi	10	UI-14
-lbl.pre_line	{name} đặt 1 {item}, giá x{k}	44	UI-14
-lbl.pre_ok	Đã có trong danh mục	28	UI-14
-lbl.pre_missing	Chưa có trong danh mục, mất đơn đặt trước	48	UI-14
-lbl.ships_by_players	Số tàu theo số người đang chơi	40	UI-14
-lbl.packed_note	Thông dịch viên đóng thùng khi mở bán	44	UI-14
-lbl.res.served	Tàu phục vụ xong	24	UI-43
-lbl.res.left	Tàu rời khi chưa giao	28	UI-43
-lbl.res.skipped	Tàu không tới vì hết hàng	32	UI-43
-lbl.res.goods	Tally từ giá hàng	24	UI-43
-lbl.res.tip	Tip, kể cả bơm khí	24	UI-43
-lbl.res.total	Tổng Tally	14	UI-43
-lbl.res.score	Điểm cảng	14	UI-43
-lbl.res.pre	Đơn đặt trước	20	UI-43
-lbl.res.back	Hàng về kho	16	UI-43
-lbl.res.sold_out	Bán hết	10	UI-43
-state.pre_done	Đã giao	10	UI-43
-state.pre_nostock	Không có trong danh mục	28	UI-43
-lbl.res.end_time	Hết giờ	14	UI-43
-lbl.res.end_last	Tàu cuối đã rời	20	UI-43
-lbl.res.end_stock	Hết hàng trong danh mục	28	UI-43
-btn.trip_map	Xem bản đồ chuyến	20	UI-10
-btn.ping	Ping	8	UI-10
+tut.t15	Giữ {recall} ở Beacon để về	40	T15
+tut.t17	Chọn công thức rồi bấm Chế	40	T17
+tut.t40	Bộ kích nguồn mở được cửa này	40	T40
+tut.t41	Đổi ô đúng dụng cụ cho từng vật liệu	40	T41
+tut.t21	Nạp mà không dùng sẽ mất	40	T21
+tut.t22	Tàu chờ có hạn, xem thanh trên tàu	40	T22
+tut.t23	{interact} lấy thành phẩm đã xong	40	T23
+tut.t24	{interact} giao cho tàu đúng món	40	T24
+tut.t26	Xem phần Mất để biết đã phí gì	40	T26
+tut.t51	Thương nhân biết chỗ con thú lớn	40	T51
+tut.t28	Shop có van cần cho động cơ	40	T28
+tut.t48	Tối nay: bán, đi đêm hoặc bỏ qua	40	T48
+tut.t27	Nâng cấp có hiệu lực ngay	40	T27
+tut.t42	Đầy thì giữ {interact} để nén	40	T42
+tut.t43	Máy nóng, giữ {interact} làm mát	40	T43
+tut.t44	Giữ {interact} để reset dock	40	T44
+tut.t45	Giữ rồi thả trong vùng sáng	40	T45
+tut.t58	{decline} để từ chối, không bị phạt	40	T58
+tut.t46	Vá từng điểm hỏng trên vỏ	40	T46
+tut.t47	Chọn module đang bất thường	40	T47
+tut.t49	Stasis Gun làm tê liệt, không sát thương	40	T49
+tut.t59	Giữ {interact} bắt con đang tê liệt	40	T59
+tut.t35	Giữ {interact} để trao đồ cho bạn	40	T35
+tut.t50	Đạn đầy lại mỗi chuyến	40	T50
+tut.t53	Chọn 1 món giữ, còn lại mất	40	T53
+tut.t33	{ping} để ping cho đồng đội	40	T33
+tut.t20	Bay tới bạn hoặc vùng thoát	40	T20
+tut.t52	Giữ {share} chia Oxy cho bạn	40	T52
+tut.t57	{move} đổi người đang theo dõi	40	T57

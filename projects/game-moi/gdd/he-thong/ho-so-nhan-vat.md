@@ -1,6 +1,6 @@
 # GDD hệ thống: Hồ sơ nhân vật (người chơi, người vớt, thương nhân, The Wardens)
 
-Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20), đợt 11 camera isometric (2026-12-20) | Nguồn: khung mục 3, 7, 10, K12, C2, C10, `cot-truyen.md` (Danh mục sơ bộ của gd-story), `story/game-story-v3.md`, brief GD-023 việc 8
+Project: game-moi | Chủ sở hữu: gd-character | Trạng thái: bản đủ, đã sửa đợt 4 sau phiếu GD-031 (2026-11-20), đợt 11 camera isometric (2026-12-20), đợt 14 theo gói bàn giao 22/12 (2026-12-23) | Nguồn: khung mục 3, 7, 10, K12, C2, C10, `../../config/DecisionRegister.csv`, `cot-truyen.md` (Danh mục sơ bộ của gd-story), `story/game-story-v3.md`, brief GD-023 việc 8
 
 ## Tóm tắt
 
@@ -25,7 +25,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 - Người chơi nhận ra đồng đội trong co-op ở cỡ 108 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera thấy 17,8 u ngang) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
 - Người vớt và thương nhân là chỗ đặt giọng hài nhẹ (B9). Hình dáng phải gợi được tính cách.
-- Phục vụ pillar P4 (vũ trụ kể chuyện qua thứ bạn vớt được): màu và chi tiết ngoại hình mang manh mối, ví dụ kẻ cải trang sạch hơn thương nhân thật.
+- Phục vụ pillar CP1 (khám phá) và CP5 (vũ trụ kể chuyện qua thứ bạn vớt được): màu và chi tiết ngoại hình mang manh mối, ví dụ kẻ cải trang sạch hơn thương nhân thật.
 - 30 giây đầu: người chơi thấy 1 đến 4 buồng và màu cùng hình slot trên bộ đồ của mình. Ingrid và Linh chưa xuất hiện, họ lần đầu hiện ở mốc C1.4 và C1.6 của `cot-truyen.md` (khi vớt từ Station Cinder).
 
 ## 2. Luật (quy ước chung, áp cho mọi hồ sơ)
@@ -33,16 +33,18 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 1. Thang tỉ lệ `MVP`: người trưởng thành cao 1 u. Mỗi hồ sơ ghi chiều cao theo u. Cỡ hiển thị mục tiêu 108 điểm ảnh một u trên màn 1080p, nguồn vẽ gấp 4 lần.
 2. Silhouette test `MVP`: tô đen cả nhóm trong cùng cảnh, ở cỡ hiển thị, phải phân biệt từng nhân vật trong 1 giây. Mỗi nhân vật có ít nhất hai đặc điểm ngoại hình nhận ra được khi tô đen (hình mũ, tỉ lệ thân, đồ mang sau lưng, phụ kiện).
 3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở bộ đồ ngoài. Người vớt và thương nhân dùng nhấn tới 45%. Giáp và cờ của chế độ The Wardens dùng cặp trắng xương và lục acid, không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
-4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,9 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thùng, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
-5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 5 trục (bình Oxy, vỏ, bộ đẩy, túi, đai dụng cụ) theo `nguoi-choi.md`, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật.
+4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,9 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
+5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 4 trục (bình Oxy, Suit, bộ đẩy, Cargo) ở `nguoi-choi.md` mục 2.6, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật. Toolbelt cố định 4 ô nên không có biến thể theo số ô (LOCKED D-EXP-40). Cấp vũ khí và dụng cụ là của từng người, hình thiết bị do `vat-pham.md` giữ.
 6. Màu và hình slot `MVP`: slot gán cố định theo slot, không theo người, hiện trên HUD đồng đội và ping kèm hình để không chỉ dựa vào màu: Slot 1 ○ cam `#F26B1D`, Slot 2 △ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`. Bảng này là nguồn duy nhất, `ux-ui.md` đọc từ đây.
     Màu slot cũng dùng cho viền nét đứt khi người chơi bị lớp 0 che và cho vòng tầm bay (ellipse trên mặt phẳng lớp 1) ngoài không gian (`nguoi-choi.md` mục 7). Hex không đổi, vẫn đọc từ bảng này.
 7. Nguồn tính cách `MVP`: tính cách, nghề, quốc gia, mâu thuẫn, quest theo `cot-truyen.md`.
 8. Solace `MVP`: là thông tin mồi, kết game mở (B4, B9, K10). Hồ sơ không viết Solace là đích thật hay giả. Riêng Odile (NP-1) giữ niềm tin "tới Solace" tới hết chương 3 và mất niềm tin ở chương 4 (log 73, `cot-truyen.md`). Hồ sơ của mọi nhân vật khác không gắn đích Solace.
-9. Co-op `MVP`: không nhân vật nào cần đúng N người chơi để hiện diện (P3). Chơi 1 người thì ba buồng còn lại tắt, tên trên buồng lấy từ các preset chưa dùng.
-10. Hình không đổi luật `MVP`: chiều cao, tỉ lệ xương từng preset (luật 4) và silhouette chỉ là hình. Va chạm, tầm nhặt, vùng trúng giữ bán kính 0,4 u cho mọi preset (P3, công bằng co-op).
+9. Co-op `MVP`: không nhân vật nào cần đúng N người chơi để hiện diện (C4). Chơi 1 người thì ba buồng còn lại tắt, tên trên buồng lấy từ các preset chưa dùng.
+10. Hình không đổi luật `MVP`: chiều cao, tỉ lệ xương từng preset (luật 4) và silhouette chỉ là hình. Va chạm, tầm nhặt, vùng trúng giữ bán kính 0,4 u cho mọi preset (công bằng co-op).
 11. Slot và người vào sau `MVP`: người tỉnh dậy ban đầu chọn preset, mỗi preset một slot, không trùng. Người vào sau lấy slot trống thấp nhất, dùng ngoại hình preset đó ở biến thể B (đổi tóc, râu hoặc kính), và bắt buộc đặt tên mới. Buồng tắt vẫn tắt với tên mặc định của preset, người vào sau là người khác, không lấp buồng. Hết slot thì hiện "Phòng đầy" (xem `nguoi-choi.md` 2.9).
 12. Màu cùng cảnh `MVP`: hai nhân vật cùng cảnh phải khác nhau từ 25 độ Hue hoặc từ 25 điểm bão hòa hoặc từ 25 điểm sáng (V của HSV). Bộ màu đã kiểm bằng script cho cả 20 nhân vật, 0 cặp trượt.
+
+13. Người cứu tỉnh ngay trong ngày được cứu `MVP` (LOCKED D-ST-05). Sửa khoang người đó phụ trách thì mở chức năng.
 
 ## 2b. Hồ sơ từng nhân vật
 
@@ -52,10 +54,10 @@ Vai: người sống sót của Ember, kíp vận hành trạm, không ai là ch
 
 | Mã | Slot, màu nhận diện | Tên mặc định | Vai truyện | Vai trong nhóm | Chiều cao | Silhouette (khi tô đen) | Ngoại hình | Nhãn |
 |---|---|---|---|---|---|---|---|---|
-| PC-1 | Slot 1 ○, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Khối tròn, dáng chuẩn làm mốc: mũ tròn có ăng-ten chữ L bên phải, vai tròn, bình Oxy vuông ngang rộng sau lưng | Tóc đen dài ngang vai búi gọn dưới mũ, găng dày, bộ đồ cam xám than, đai dụng cụ chéo ngực | MVP |
-| PC-2 | Slot 2 △, lam ngọc `#1FB5D6` | Jonas Weber | Kíp vận hành trạm | Chỗ dựa | 1,1 u | Khối vuông: mũ vuông bo góc, vai rộng ngang, tay và bàn tay to, một bình Oxy dài dọc lưng kiểu thùng | Gọng kính trong mũ, bộ đồ lam xám, dây đai vai dày | MVP |
-| PC-3 | Slot 3 □, vàng chanh `#D8E21F` | Mei Tanaka | Kíp vận hành trạm | Cây hài | 0,9 u | Khối tròn phóng đại: mũ trứng có chóp sáng, đầu to hơn chuẩn, tay chân ngắn, balo tròn nhỏ | Tóc ngắn bồng thấy qua tấm kính mũ, bộ đồ vàng chanh đen, găng ngón mảnh | Sau MVP |
-| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,98 u | Khối tam giác: dáng cao và mảnh của một phụ nữ cao, không cao hơn hai PC nam, tỉ lệ thường, không chân tay dài, vai hẹp, mũ đáy phẳng kính vát góc, bình Oxy nghiêng trên vai, túi dụng cụ hông | Tóc nâu đỏ đuôi thấp trong mũ, bộ đồ hồng tím và xám, túi dụng cụ thường đeo hông | Sau MVP |
+| PC-1 | Slot 1 ○, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Hình tròn, dáng chuẩn làm mốc: mũ tròn có ăng-ten chữ L bên phải, vai tròn, bình Oxy vuông ngang rộng sau lưng | Tóc đen dài ngang vai búi gọn dưới mũ, găng dày, bộ đồ cam xám than, đai Toolbelt chéo ngực | MVP |
+| PC-2 | Slot 2 △, lam ngọc `#1FB5D6` | Jonas Weber | Kíp vận hành trạm | Chỗ dựa | 1,1 u | Hình vuông: mũ vuông bo góc, vai rộng ngang, tay và bàn tay to, một bình Oxy dài dọc lưng hình ống trụ | Gọng kính trong mũ, bộ đồ lam xám, dây đai vai dày | MVP |
+| PC-3 | Slot 3 □, vàng chanh `#D8E21F` | Mei Tanaka | Kíp vận hành trạm | Cây hài | 0,9 u | Hình tròn phóng đại: mũ trứng có chóp sáng, đầu to hơn chuẩn, tay chân ngắn, balo tròn nhỏ | Tóc ngắn bồng thấy qua tấm kính mũ, bộ đồ vàng chanh đen, găng ngón mảnh | Sau MVP |
+| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,98 u | Hình tam giác: dáng cao và mảnh của một phụ nữ cao, không cao hơn hai PC nam, tỉ lệ thường, không chân tay dài, vai hẹp, mũ đáy phẳng kính vát góc, bình Oxy nghiêng trên vai, túi dụng cụ hông | Tóc nâu đỏ đuôi thấp trong mũ, bộ đồ hồng tím và xám, túi dụng cụ thường đeo hông | Sau MVP |
 
 Tỉ lệ preset (luật 4, số khởi điểm, artist chỉnh khi thử 3 clip, giữ trong 0,8 đến 1,25). Hệ số nhân sau scale chiều cao. Hình khối theo quy ước tròn thân thiện, vuông vững, tam giác sắc:
 
@@ -85,7 +87,7 @@ Trong trạm: nhân vật không mặc bộ đồ ngoài, mặc đồ trạm mà
 
 Biểu cảm cần có (8, mặt thấy trong trạm và qua tấm kính mũ ngoài không gian): bình thường, vui, lo, đau (trúng đòn), sợ và ngạt, mệt, quyết tâm, ngạc nhiên. Cảm xúc phụ cho emote: vẫy, ngón cái (hai emote MVP).
 
-Yêu cầu art: rig chung, 4 skin. Mỗi người có hai bộ màu (bộ đồ ngoài và đồ trạm), mỗi bộ tối đa 6 màu chính cộng 2 nhấn. Biến thể bộ đồ: bình Oxy 5 bậc, vỏ 4 cấp, bộ đẩy 4 bậc, túi 5 bậc, đai dụng cụ 3 bậc, xem bảng 7.
+Yêu cầu art: rig chung, 4 skin. Mỗi người có hai bộ màu (bộ đồ ngoài và đồ trạm), mỗi bộ tối đa 6 màu chính cộng 2 nhấn. Biến thể bộ đồ: bình Oxy 5 bậc, Suit 4 cấp, bộ đẩy 4 bậc, Cargo 5 bậc, xem bảng 7. Đai Toolbelt 4 ô là chi tiết cố định trên skin.
 
 ### 2b.2 Người vớt (RS-1 đến RS-5), mở tính năng trạm (K12)
 
@@ -123,14 +125,14 @@ Chương xuất hiện và chức năng K12 đầy đủ:
 
 ### 2b.3 Thương nhân The Veyl (TR-1 đến TR-5)
 
-Mỗi chủng một rig và hình khối riêng, để người chơi đọc chủng tộc từ xa rồi mới đến tên. Tính cách theo `cot-truyen.md`. Tàu: Tikko TA01, Ilsume TA04, Vaeth TA05, Dromm TA06, Nhem TA10, Maro TA08 (Bram TA03).
+Mỗi chủng một rig và hình khối riêng, để người chơi đọc chủng tộc từ xa rồi mới đến tên. Tính cách theo `cot-truyen.md`. Tính cách chỉ đổi lời, dáng và biểu cảm: không thương nhân nào có sở thích hàng, giá riêng hay mặc cả được. Món mỗi tàu gọi chọn đồng đều trong các loại còn khả dụng và giá cố định (LOCKED D-TRADE-13, D-TRADE-30, luật ở `tram-va-cang.md`). "Mặc cả" ở bảng clip là diễn, không phải cơ chế. Tàu: Tikko TA01, Ilsume TA04, Vaeth TA05, Dromm TA06, Nhem TA10, Maro TA08 (Bram TA03).
 
 | Mã | Tên | Chủng | Chiều cao, tỉ lệ | Silhouette | Ngoại hình | Màu nhận diện | Tính cách (gd-story) | Biểu cảm cần có | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
-| TR-1 | Tikko | Oru | 0,7 u, tròn | Thân tròn nhỏ, bốn tay mảnh, đội thùng tôn làm mũ | Da nâu tro, bộ đồ vá chằng, túi đựng phế liệu đeo đầy | Hổ phách nhạt `#C2A77E` | Kẻ mê đồ Trái Đất, trả giá cao cho thứ con người coi là rác, hiểu sai công dụng | Tò mò, mê mẩn, bối rối, mặc cả, vui | MVP |
+| TR-1 | Tikko | Oru | 0,7 u, tròn | Thân tròn nhỏ, bốn tay mảnh, đội hộp tôn làm mũ | Da nâu tro, bộ đồ vá chằng, túi đựng phế liệu đeo đầy | Hổ phách nhạt `#C2A77E` | Kẻ mê đồ Trái Đất, quý thứ con người coi là rác, hiểu sai công dụng | Tò mò, mê mẩn, bối rối, mặc cả, vui | MVP |
 | TR-2 | Ilsume (tên giả của Sevra Ilvane, trạng thái 1: thương nhân che mạng) | Sennari | 1,6 u, thon | Áo choàng dài nhiều lớp nghi lễ, mũ nhọn cao, mạng che kín mặt | Da trắng ngọc, tay dài, vòng cổ nghi thức, giọng bà lão trang trọng (giả). Dưới áo là dáng người trẻ | Hồng rượu trầm `#A5667A` | Trọng nghi thức, mỗi giao dịch có chuỗi lễ dài (vỏ bọc). Sợ bị nhận ra, đúng mực, lo giấu sau lễ nghi | Trang nghiêm, sốt ruột bị che giấu, hài lòng, bối rối khi lễ bị phá, giật mình khi nghe tên Daskel | Sau MVP |
-| TR-3 | Dromm | Brakk | 1,8 u cao, 1,6 u rộng, thân khối | Khối vuông lớn, giáp đá, đầu nhỏ chìm giữa vai | Một mắt lớn, da xám đá có vân kim loại | Xám đá `#6E6A66` nhấn đồng `#B87333` | Ít lời, không bao giờ nói thẳng giá, mặc cả bằng ánh nhìn | Im lặng, nhìn xuống, nhướng mắt, gật rất nhỏ | Sau MVP |
-| TR-4 | Vaeth | Aelith | 1,3 u, uyển chuyển | Tua mềm như sứa quanh thân, bể thủy tinh nhỏ đeo vai | Da trong mờ, tua phát sáng, bể chứa một sinh vật nhỏ sống | Oải hương `#CBA6E4` | Nhà sưu tầm sinh vật sống, quan tâm Driftlife còn sống hơn Tally | Mê say, thương cảm, giận khi thấy Driftlife bị hạ | Sau MVP |
+| TR-3 | Dromm | Brakk | 1,8 u cao, 1,6 u rộng, thân khối | Hình vuông lớn, giáp đá, đầu nhỏ chìm giữa vai | Một mắt lớn, da xám đá có vân kim loại | Xám đá `#6E6A66` nhấn đồng `#B87333` | Ít lời, không bao giờ nói thẳng giá, mặc cả bằng ánh nhìn | Im lặng, nhìn xuống, nhướng mắt, gật rất nhỏ | Sau MVP |
+| TR-4 | Vaeth | Aelith | 1,3 u, uyển chuyển | Tua mềm như sứa quanh thân, bể thủy tinh nhỏ đeo vai | Da trong mờ, tua phát sáng, bể chứa một sinh vật nhỏ sống | Oải hương `#CBA6E4` | Nhà sưu tầm sinh vật, coi Driftlife còn sống quý hơn Tally | Mê say, thương cảm, giận khi thấy Driftlife bị hạ | Sau MVP |
 | TR-5 | Nhem | Kesh | 1,0 u, lơ lửng | Thân dẹt trôi, nhiều mắt nhỏ, bó dây cáp mạng buông dưới | Da xám đen, mắt trắng nhỏ như điểm sáng, dây cáp có đèn | Xám đen nhấn đỏ tươi nhỏ `#D8382C` | Dân buôn tin, giữ The Lattice, câu ngắn hai vế, áy náy về thông tin giả | Nhìn nghiêng, im lặng, sợ, dè dặt, thú nhận | Sau MVP |
 
 Sevra (NP-5, trạng thái 2, xem mục 2b.5) lộ ra ở cuối chương 3 (C3.8). Từ đó Ilsume không còn che mạng trong trạm.
@@ -146,7 +148,7 @@ Yêu cầu art thương nhân: tàu của mỗi chủng cần màu và hình kh�
 | Mã | Tên | Vai | Chiều cao | Silhouette | Ngoại hình | Màu nhận diện | Biểu cảm cần có | Nhãn |
 |---|---|---|---|---|---|---|---|---|
 | WD-P1 | Daskel, danh xưng tự phong First Warden | Độc tài cầm quyền Sennar, đứng đầu The Wardens, boss BS-5 (chương 3 đến 5, qua lời Maro và tín hiệu, tới Warden Rig ở chương 5). Ghét loài người vì cha là sĩ quan chết trong cuộc chiến vũ trụ đầu tiên giữa các hành tinh (tên cuộc chiến ở `cot-truyen.md` mục Tên mới), cái nhìn phiến diện của hắn | 2,0 u (cao hơn Ilsume nhờ giáp và bục), rất gầy | Cao, tay dài quá gối, vòng sáng tròn sau gáy (halo), mặt nạ nhẵn, vai giáp nhọn đối xứng | Áo giáp choàng trắng xương không một vết bẩn, đường lục acid chạy dọc áo, huy hiệu chế độ trên ngực, không thấy mắt. Sạch vì hắn tin mình đang dọn dẹp | Trắng xương và lục acid | Bình thản, khinh miệt nhẹ, cuồng tín (mặt nạ nứt khi mất bình tĩnh), thương hại giả, giận lạnh khi nhắc tên Sevra hay cha mình | Sau MVP |
-| WD-P2 | Maro | Gián điệp của Daskel săn Sevra, chỉ huy toán bắt cóc. Người Sennari, giả thương nhân của một thương hội Sennari không có thật (tàu TA08), hai lần cập bến khi còn cải trang, lộ mặt ở N4 khi chỉ huy toán bắt cóc (C3.8) | 1,7 u khi cải trang (khom người), 2,0 u sau khi lộ | Cải trang: dáng thương nhân Sennari, áo choàng nghi lễ rút gọn, che đầu bằng khăn, sạch hơn hẳn thương nhân thật. Lộ mặt: dáng cao gầy cùng kiểu Daskel, ít chi tiết hơn, giáp chế độ | Khi cải trang: áo xám không vết, đường lục acid mờ 10 phần trăm ở gáy, chi tiết thưởng cho người tinh ý, không ai cần nó để hiểu truyện (P4). Lộ mặt: đường lục 100 phần trăm, bỏ khăn, huy hiệu The Wardens | Xám nhạt `#A3A8A0`, lục acid mờ khi cải trang, lục acid sáng khi lộ | Vồn vã, hào phóng, hỏi quá nhiều, khi lộ mặt thì phẳng lặng, soi mói | Sau MVP |
+| WD-P2 | Maro | Gián điệp của Daskel săn Sevra, chỉ huy toán bắt cóc. Người Sennari, giả thương nhân của một thương hội Sennari không có thật (tàu TA08), hai lần cập bến khi còn cải trang, lộ mặt ở N4 khi chỉ huy toán bắt cóc (C3.8) | 1,7 u khi cải trang (khom người), 2,0 u sau khi lộ | Cải trang: dáng thương nhân Sennari, áo choàng nghi lễ rút gọn, che đầu bằng khăn, sạch hơn hẳn thương nhân thật. Lộ mặt: dáng cao gầy cùng kiểu Daskel, ít chi tiết hơn, giáp chế độ | Khi cải trang: áo xám không vết, đường lục acid mờ 10 phần trăm ở gáy, chi tiết thưởng cho người tinh ý, không ai cần nó để hiểu truyện (CP1). Lộ mặt: đường lục 100 phần trăm, bỏ khăn, huy hiệu The Wardens | Xám nhạt `#A3A8A0`, lục acid mờ khi cải trang, lục acid sáng khi lộ | Vồn vã, hào phóng, hỏi quá nhiều, khi lộ mặt thì phẳng lặng, soi mói | Sau MVP |
 
 Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng chung rig Sennari, mũ giáp che mặt, 3 biến thể theo loại đơn vị (gd-combat cấp danh sách). Yêu cầu art: Maro cần hai biến thể (cải trang và lộ mặt) dùng chung rig Sennari, đổi lớp phủ. Tàu của Maro cần sạch bất thường trong cảng (gd-quan lấy làm manh mối). Daskel là boss BS-5 nên ngoài 6 clip hội thoại (Idle, Nói, Chỉ tay, Giận, Rút, Rời) cần danh sách clip chiến đấu và cỡ boss do gd-combat cấp (`combat-driftlife.md`), Sau MVP.
 
@@ -187,7 +189,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 | Maro lộ mặt ở N4 (C3.8) | Hiện biến thể lộ mặt khi chỉ huy toán bắt cóc. Ở cảng Maro chỉ xuất hiện trong dáng cải trang (gd-quan, TA08 hai lần cập bến) |
 | Người chơi đổi tên | Tên đổi được, hồ sơ không đổi (màu, silhouette, nghề không đổi theo tên) |
 | Hai nhân vật người chơi chồng lên nhau khi cùng ở cảng | Đi xuyên nhau (xem `nguoi-choi.md`), màu slot phân biệt |
-| Bộ đồ nhiều biến thể cùng lúc | 5 trục độc lập, mỗi mảnh vẽ không che mảnh khác (kiểm lắp thử mọi tổ hợp bậc đầu và bậc cuối) |
+| Bộ đồ nhiều biến thể cùng lúc | 4 trục độc lập, mỗi mảnh vẽ không che mảnh khác (kiểm lắp thử mọi tổ hợp bậc đầu và bậc cuối) |
 | Nền không gian tối trùng màu với áo xám đen | Nhân vật có viền sáng mảnh 2 điểm ảnh khi ngoài không gian |
 | Cảnh trong trạm cỡ khác ngoài không gian | Giữ 108 điểm ảnh một u, nếu camera trạm khác thì silhouette test lại (UI quyết, `ux-ui.md`) |
 | Người vào sau khi đã có đủ 4 nhân vật lưu | Hiện "Phòng đầy", host xóa nhân vật người đã rời để nhường slot |
@@ -206,7 +208,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 |---|---|
 | Rig | Một prefab xương chung cho nhân loại, skin theo preset, bộ phận hoán đổi theo ID mảnh (ví dụ `part_oxy_0`) |
 | Màu slot | Đọc từ bảng slot (4 mã hex) để dùng cho HUD, ping, viền đồng đội |
-| Biến thể bộ đồ | Gắn mảnh theo cấp nâng cấp chung của nhóm (`nguoi-choi.md` mục 2.6) |
+| Biến thể bộ đồ | Gắn mảnh theo cấp Suit, Oxy, Thruster, Cargo chung của nhóm (`nguoi-choi.md` mục 2.6) |
 | Biểu cảm | Hoán đổi bộ phận mặt theo sự kiện (trúng đòn, ngạt, cứu, nhặt vật hiếm) |
 | Dữ liệu | Hồ sơ nhân vật ở dạng ScriptableObject (`CharacterProfile`): ID, tên, màu, preset, chiều cao. Tiền tố PC, RS, TR, WD-P cho MVP và sau, NP chưa đưa vào ScriptableObject (Sau MVP) |
 | Tên | Tên người chơi đổi được, lưu theo nhân vật |
@@ -215,7 +217,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 
 Yêu cầu chung: 2D vector, rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
-Tải art theo hướng (camera isometric, đợt 11): số hướng vẽ chưa chốt, đề xuất cách A của `art/art-style-chung.md` mục 9, tức 2 hướng vẽ (chéo xuống, chéo lên) lật gương ra 4 hướng chéo, bảng quy đổi 8 hướng ở `nguoi-choi.md` 7c. Theo cách A: ngoài không gian 17 clip thành 34 bộ hình, trong trạm 8 clip thành 16 bộ hình, tổng 50 bộ mỗi skin (48 nếu gộp clip 2 và 3 của trạm). Cách B là 100 bộ, cách C là 125 bộ, bản 3 hướng cũ là 75 bộ. Số bộ hình ở các bảng dưới tính theo cách chốt cuối. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
+Tải art theo hướng (camera isometric, đợt 11): số hướng vẽ chưa chốt, đề xuất cách A của `art/art-style-chung.md` mục 9, tức 2 hướng vẽ (chéo xuống, chéo lên) lật gương ra 4 hướng chéo, bảng quy đổi 8 hướng ở `nguoi-choi.md` 7c. Theo cách A: ngoài không gian 17 clip thành 34 bộ hình, trong trạm 7 clip thành 14 bộ hình (gộp clip 2 và 3 vì đã có hai hướng vẽ), tổng 48 bộ mỗi skin. Cách B là 100 bộ, cách C là 125 bộ, bản 3 hướng cũ là 75 bộ. Số bộ hình ở các bảng dưới tính theo cách chốt cuối. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
 
 Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin):
 
@@ -226,18 +228,18 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 3 | Hãm | 0,3 | Không | MVP |
 | 4 | Lướt | 0,25 | Không | MVP |
 | 5 | Nhặt | 0,2 | Không | MVP |
-| 6 | Khai thác | 0,8 | Có | MVP |
-| 7 | Dùng dụng cụ hạ | 0,4 | Không | MVP |
+| 6 | Khai thác (Drill, Cutter) | 0,8 | Có | MVP |
+| 7 | Bắn vũ khí | 0,4 | Không | MVP |
 | 8 | Kéo vật | 0,8 | Có | MVP |
 | 9 | Kích Recall | 1,0 | Có | MVP |
-| 10 | Chia Oxy và Sơ cứu (dùng chung clip, Sơ cứu thêm vòng nạp 3 giây) | 0,8 | Có | MVP |
+| 10 | Chia Oxy | 0,8 | Có | MVP |
 | 11 | Trao đồ | 0,5 | Không | MVP |
 | 12 | Trúng đòn | 0,3 | Không | MVP |
 | 13 | Ngạt | 1,5 | Có | MVP |
 | 14 | Được cứu | 1,0 | Không | MVP |
-| 15 | Bị kéo về | 1,5 | Không | MVP |
+| 15 | Gục và thất bại | 1,5 | Không | MVP |
 | 16 | Ping chỉ tay | 0,3 | Không | MVP |
-| 17 | Dùng dụng cụ bắt | 0,5 | Không | MVP |
+| 17 | Bắn Plasma Tether (giữ, kéo theo mục tiêu) | 0,5 | Không | MVP |
 
 Clip trong trạm (isometric, đi 8 hướng dùng hướng vẽ theo bảng 7c của `nguoi-choi.md`, đề xuất 2 hướng vẽ chéo xuống và chéo lên, lật gương):
 
@@ -246,8 +248,8 @@ Clip trong trạm (isometric, đi 8 hướng dùng hướng vẽ theo bảng 7c 
 | 1 | Idle | 2,0 | Có | MVP |
 | 2 | Đi (cách A: một clip, hai hướng vẽ chéo xuống và chéo lên, lật gương cho trái, phải) | 0,8 | Có | MVP |
 | 3 | Đi hướng vẽ riêng cho lên hoặc xuống màn hình (chỉ khi artist chọn cách B hoặc C, cách A gộp vào clip 2 và bỏ dòng này) | 0,8 | Có | MVP |
-| 4 | Mang thùng (đi) | 0,8 | Có | MVP |
-| 5 | Nhặt và giao thùng | 0,4 | Không | MVP |
+| 4 | Mang thành phẩm (đi) | 0,8 | Có | MVP |
+| 5 | Lấy và giao thành phẩm | 0,4 | Không | MVP |
 | 6 | Tương tác | 0,5 | Không | MVP |
 | 7 | Mặc bộ đồ | 1,0 | Không | MVP |
 | 8 | Thức dậy từ buồng ngủ đông | 3,0 | Không | MVP |
@@ -267,10 +269,9 @@ Biến thể mảnh bộ đồ (xem `nguoi-choi.md` mục 2.6):
 | Trục | Số biến thể | Mô tả hình | MVP cần |
 |---|---|---|---|
 | Bình Oxy | 5 | Từ một bình nhỏ tới ba bình ghép | Bậc 0 và 1 |
-| Vỏ bộ đồ | 4 | Từ vải trơn tới giáp dày | Cấp 0 (cấp 1 đến 3 Sau MVP) |
+| Suit | 4 | Từ vải trơn tới giáp dày | Cấp 0 và 1 |
 | Bộ đẩy | 4 | Từ một vòi tới hai vòi lớn, phụt sáng hơn | Bậc 0 và 1 |
-| Túi đồ | 5 | Từ túi nhỏ tới túi lớn buộc ngoài | Bậc 0 và 1 |
-| Đai dụng cụ | 3 | 3, 4, 5 ô thấy được | Bậc 0 và 1 |
+| Cargo | 5 | Từ túi nhỏ tới túi lớn buộc ngoài | Bậc 0 và 1 |
 
 Clip riêng NPC MVP (rig nhân loại cho Ingrid và Linh, rig Oru cho Tikko):
 
@@ -291,7 +292,7 @@ Danh sách yêu cầu để GDM đưa vào tab Assets:
 | CHR-SEVRA | Sevra và Ilsume: một rig Sennari, hai lớp phủ (che mạng, bỏ mạng), 5 biểu cảm trạng thái 2, clip Idle, Nói, Chạy trốn, Kiệt sức, Bị kéo trong kén | 2 lớp phủ, 4 clip | Sau MVP |
 | CHR-NP | Người phụ | 4 | Sau MVP |
 | CHR-FACE | Biểu cảm người chơi | 8 | MVP |
-| CHR-PART | Mảnh bộ đồ theo 5 trục | 21 biến thể tổng (5, 4, 4, 5, 3), MVP cần 9 (bình 2, vỏ 1, bộ đẩy 2, túi 2, đai 2) | MVP |
+| CHR-PART | Mảnh bộ đồ theo 4 trục | 18 biến thể tổng (5, 4, 4, 5), MVP cần 8 (bình 2, Suit 2, bộ đẩy 2, Cargo 2) | MVP |
 | CHR-ANIM | Clip người chơi ngoài và trong trạm | 17 và 8 (cộng 1 Sau MVP) | MVP |
 | CHR-ANIM-PC-IDLE | Clip idle riêng 4 preset (bảng trên) | 4 (2 MVP) | MVP |
 | CHR-PROP-HOM | Hòm buồng ngủ đông của người đã mất: buồng đóng nắp kim loại kín, biển tên trên nắp, tên là chữ của game. Một asset dùng chung cho mọi buồng tắt | 1 | MVP |
@@ -302,7 +303,7 @@ Danh sách yêu cầu để GDM đưa vào tab Assets:
 
 ## 7b. Cảm giác (game feel)
 
-- Tham chiếu: khách và người của Dave the Diver có hồ sơ riêng và hài hước từ tính cách [theo `15-character.md` mục 4, nguồn 16 và 18], Spiritfarer cho cách gắn sở thích vào luật [nguồn 15 của `15-character.md`]. Mượn đúng khoảnh khắc nhận ra nhân vật qua dáng.
+- Tham chiếu: khách và người của Dave the Diver có hồ sơ riêng và hài hước từ tính cách [theo `15-character.md` mục 4, nguồn 16 và 18], Spiritfarer cho cách tính cách lộ qua cử chỉ [nguồn 15 của `15-character.md`]. Mượn đúng khoảnh khắc nhận ra nhân vật qua dáng.
 - Phản tham chiếu: không để nhân vật khác nhau chỉ ở màu da hay màu áo (lỗi hai loài khách giống nhau trong playbook).
 - Phản hồi nhân vật: biểu cảm đổi trong 1 khung hình khi có sự kiện (đau, sợ, cứu), không có độ trễ lên mặt.
 
@@ -312,9 +313,9 @@ Tiêu chí nghiệm thu (gd-qa pass hoặc fail):
 1. Silhouette test: tô đen 4 preset người chơi cạnh nhau ở 108 điểm ảnh một u, 5 người dùng thử phân biệt đúng 4 nhân vật trong 1 giây ở ít nhất 90% lượt. Lặp ở 1280x720 (72 điểm ảnh một u) với cùng ngưỡng 90% `MVP` (preset 1 và 2).
 2. Tô đen người vớt và thương nhân MVP (Ingrid, Linh, Tikko), mỗi nhân vật nhận ra đúng vai ở ít nhất 80% lượt `MVP`. Phần còn lại Sau MVP.
 3. Mỗi nhân vật có từ 1 đến 6 màu chính cộng tối đa 2 nhấn, đo bằng công cụ lấy mẫu màu, và bão hòa (S của HSV) đúng khoảng mục 3 `MVP`.
-4. `MVP` Lắp thử bộ đồ ở bậc 0 và bậc cuối của mọi trục: không mảnh nào che hoặc cắt mảnh khác.
+4. Lắp thử bộ đồ ở bậc 0 và bậc cuối của mọi trục: không mảnh nào che hoặc cắt mảnh khác. `MVP` chỉ tới bậc cuối có art MVP (bậc 1 của bình, Suit, bộ đẩy, Cargo), bậc còn lại Sau MVP.
 5. `MVP` Hai nhân vật bất kỳ trong cùng cảnh cách nhau từ 25 độ Hue, hoặc chênh bão hòa từ 25 điểm, hoặc chênh sáng từ 25 điểm (luật 12). Đo lại bằng script khi artist đổi màu.
-6. `MVP` Mọi nhân vật MVP có đủ clip trong bảng mục 7 và biểu cảm 8.
+6. `MVP` Mọi nhân vật MVP có đủ clip trong bảng mục 7. Biểu cảm: người chơi đủ 8, Ingrid, Linh, Tikko đủ 5 theo bảng mục 7.
 
 ## 9. Lệch khỏi tham chiếu
 
@@ -348,37 +349,6 @@ Tiêu chí nghiệm thu (gd-qa pass hoặc fail):
 
 Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển thị và số buồng tắt.
 
-## Điểm tự quyết
-
-| Điểm | Chọn | Vì sao | Đã bỏ | Đảo |
-|---|---|---|---|---|
-| Số preset người chơi | 4 preset cố định gắn 4 slot | Đủ co-op 4, ít việc cho một artist, đọc co-op dễ | Tùy chỉnh toàn bộ ngoại hình | Vừa |
-| Màu theo slot | Cam, lam ngọc, vàng chanh, hồng tím, S từ 78%, kèm hình ○ △ □ ◇, hex ở luật 6 là nguồn duy nhất | Tách hue, nhận diện co-op và HUD, không dựa riêng vào màu | Màu người chơi tự chọn, bộ màu khác của ux-ui | Rẻ |
-| Người vào sau | Biến thể B của preset, ép đặt tên | Không trùng người chết trên buồng, không đổi slot | Dùng nguyên preset | Rẻ |
-| Bộ màu NPC | Kiểm bằng script, 0 cặp trượt luật 12 | Tiêu chí 5 đo được | Chọn màu theo cảm tính | Rẻ |
-| NPC bão hòa thấp | Nhấn trầm tới 45% | Không nhầm người chơi với NPC | Mọi nhân vật cùng bão hòa | Rẻ |
-| Rig chung | Một xương cho nhân loại, ghép mảnh | Một artist không đủ cho rig riêng mỗi người | Rig riêng từng người | Đắt |
-| Chủng The Veyl | Rig riêng, mức đơn giản | Đọc chủng tộc từ xa, hài đến từ lệch văn hóa | Dùng chung rig nhân loại | Vừa |
-| Giáp The Wardens | Trắng xương cộng lục acid, sạch và đối xứng | Đối lập thương nhân lấm lem và mạng lưới cách mạng chắp vá, gợi chế độ kỷ luật tự cho mình là sạch | Đen đỏ kiểu phản diện thường | Rẻ |
-| Sevra và Ilsume | Một nhân vật, hai lớp phủ trên rig Sennari. Mã TR-2 (che mạng) và NP-5 (bỏ mạng), chốt NP-5 | Người chơi nhận ra Ilsume khi lộ mặt nhờ dáng và màu cùng gốc, không cần rig thứ hai | Hai nhân vật tách rời | Rẻ |
-| Maro cải trang | Sạch hơn thương nhân thật, đường lục mờ ở gáy, là người Sennari của Daskel | Manh mối cho người tinh ý, đúng P4 | Cải trang hoàn hảo | Rẻ |
-| Preset người chơi | Dùng 4 tên gd-story, vai truyện là kíp vận hành trạm, không nghề | gd-story ghi đây không phải chuyên gia, chuyên gia là người vớt | Gán nghề cho preset | Rẻ |
-| Người vớt gọi bằng tên gd-story | Ingrid, Linh, Rafa, Amara, Yusuf | Khớp `cot-truyen.md` | Tên khác | Rẻ |
-| Clip người chơi ngoài và trong | 17 và 8 | Đủ phản hồi cho mọi trạng thái trong `nguoi-choi.md`, không thừa | Ít hơn (thiếu phản hồi) | Rẻ |
-
-## Phản biện khung
-
-| Luật khung | Vấn đề | Lý do | Bằng chứng | Phương án thay |
-|---|---|---|---|---|
-| Mục 12 (MVP: 2 người vớt, 1 boss nhỏ, co-op 2 người) cùng một artist 2D | Art MVP tối thiểu: 2 skin người chơi, 2 người vớt, 1 thương nhân, 9 mảnh bộ đồ (21 tổng), 39 clip (17 ngoài, 8 trong trạm, 14 NPC), 8 biểu cảm người chơi cộng 15 biểu cảm NPC | 25 clip người chơi chỉ làm một lần vì 2 skin dùng chung rig, nên khả thi, nhưng khối lượng mảnh bộ đồ và biểu cảm vẫn lớn so với một artist | Đếm từ bảng 7, chưa có số giờ làm | Cắt mảnh bộ đồ xuống bậc 0 duy nhất ở MVP đầu, bậc 1 vào bản kế, hoặc cắt biểu cảm NPC xuống 3 mỗi người. Gd-qa và GDM xem lại khi biết tốc độ artist |
-
-## Lệch cần vai khác sửa
-
-| # | File, dòng | Lệch | Đề xuất |
-|---|---|---|---|
-| 1 | `ux-ui.md` dòng 29 | Bộ màu và hình slot khác luật 6 (Slot 1 xanh lục ○, Slot 2 cam △, Slot 3 xanh dương □, Slot 4 tím ◇) | Đổi theo luật 6: Slot 1 ○ cam `#F26B1D`, Slot 2 △ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`, hình giữ nguyên thứ tự |
-| 2 | `combat-driftlife.md` bảng màu Driftlife | Chưa nhận đề xuất tránh cam, vàng chanh, hồng tím | Xác nhận hoặc ghi chấp nhận trùng |
-
 ## Lịch sử thay đổi
 
 | Ngày | Thay đổi | Lý do | Ai |
@@ -398,3 +368,5 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-11-26 | Bỏ CHR-PROP-PC (4 vật để lại, 2 MVP), thay bằng CHR-PROP-HOM (1 hòm dùng chung có biển tên). Lead: "khi chết thì cho đóng hòm hết" | GD-078 | GDM |
 | 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): bỏ "top-down 3 hướng" ở mục 7, thay bằng đề xuất cách A (2 hướng vẽ, 50 bộ mỗi skin, chưa chốt), clip 2 và 3 của trạm ghi theo cách chốt, thêm câu ngoài không gian lơ lửng, ghi màu slot dùng cho viền khi bị lớp 0 che và vòng tầm bay. Không đổi số, màu, chỉ số | Lead chốt 2026-12-20, brief đợt 11 | gd-character |
 | 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): clip 10 ghi Chia Oxy và Sơ cứu dùng chung clip. Không đổi số khác | Lead chốt 2026-12-20, brief đợt 12 | gd-character |
+| 2026-12-23 | GD-083: tiêu chí 4 ghi phạm vi bậc ở MVP theo cột Notes của checklist, tiêu chí 6 tách biểu cảm người chơi (8) và NPC (5) theo bảng mục 7. Không đổi luật, số | GD-083 | gd-character |
+| 2026-12-23 | Đợt 14: mảnh bộ đồ còn 4 trục (bỏ đai dụng cụ, Toolbelt cố định 4 ô), MVP cần 8 mảnh gồm Suit cấp 1 (một mốc nâng cấp mỗi trục), clip đổi theo Plasma Tether, Chia Oxy, gục và thất bại, mang thành phẩm thay clip Sơ cứu và mang thùng, thương nhân không có sở thích hàng hay mặc cả, người cứu tỉnh cùng ngày. Bỏ mục Điểm tự quyết, Phản biện khung, Lệch cần vai khác sửa | GD-SRC-01, D-EXP-40, D-C1-17, D-TRADE-13, D-TRADE-30, D-ST-05 | gd-character |

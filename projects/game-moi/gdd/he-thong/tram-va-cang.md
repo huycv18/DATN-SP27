@@ -1,678 +1,1141 @@
 # GDD hệ thống: Trạm và cảng
 
-Project: game-moi (The Novent) | Chủ sở hữu: gd-quan | Trạng thái: bản đủ, giờ giao thương viết lại theo khung bán sushi của Dave đợt 9 GD-051 (2026-11-20), chờ QA GD-056 | Nguồn quyết định: `gdd/00-khung-game.md` K10 đến K27, C1 đến C10, `DECISIONS.md` mục "Giờ giao thương theo khung Dave (đợt 9)", `log-gdm-tu-quyet.md`
+Project: game-moi (The Novent) | Chủ sở hữu: gd-quan | Trạng thái: viết lại 2026-12-23 theo gói bàn giao 22/12, chờ gd-qa | Nguồn: `config/DecisionRegister.csv`, `nguon/goi-2212/05-Trade-Hour-Core-Design.txt`, `nguon/goi-2212/Chapter-1-Detailed-Design.md`, khung [00-khung-game.md](../00-khung-game.md) K10 đến K17, K20, K35, K36, C3 đến C5, C8, C9
 
-Số giờ giao thương chương 1 lấy từ sim giờ giao thương GD-054 (`tools/ket-qua/sim-ca-cang.md`, khớp demo bot 2026-11-20 của `tools/prototype/ca-cang-dave.html` trong 1 điểm phần trăm). Số chương 2 tới 5 ghi "chưa đo". Số còn lại ghi nguồn ở cột Nguồn của mục 3, chữ "ước" là chưa đo. ID vật phẩm theo `vat-pham.md` của gd-items, tên thương nhân theo `cot-truyen.md`, hành vi Driftlife theo `combat-driftlife.md`, giá Tally theo `kinh-te-tien-trinh.md` mục 3.1.
+Nhãn LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo định nghĩa ở đầu khung. PROPOSED không kèm mã I-... hay P-GDM-... là đề xuất của gd-quan. Đề xuất nào cần người khác quyết thì có một dòng ở mục 10. Mã luật: T là trạm, G là Giờ giao thương, S là Sau MVP. Công thức và sản phẩm ở [vat-pham.md](vat-pham.md), giá và mức thưởng ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md), màn hình ở [ux-ui.md](ux-ui.md), hồ sơ nhân vật ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md), mốc truyện C1.1 đến C5.7 ở [cot-truyen.md](cot-truyen.md).
 
 ## Tóm tắt
 
-Trạm và cảng là nửa ở nhà của The Novent. Người chơi sửa từng khoang của Station Ember, đánh thức người vớt để mở tính năng, nuôi Driftlife, và chơi giờ giao thương, nửa chơi tay thứ hai. Trước giờ giao thương người chơi lập danh mục bán từ hàng trong kho. Trong giờ giao thương tàu thương nhân cập vào 3 cửa neo, mỗi tàu gọi 1 thùng, người chơi mang thùng từ quầy cảng tới đúng cửa neo trước khi tàu hết kiên nhẫn và bơm khí cho tàu đang chờ để lấy Tally và tip. Tầng: lõi. Ưu tiên: bản đầu (MVP chương 1). Phụ thuộc chính: vật phẩm (gd-items), Driftlife (gd-combat), kinh tế (gd-economy), cốt truyện (gd-story).
+Trạm là nhà, cảng là nơi kiếm tiền. Người chơi mang vật liệu về sửa từng khoang của Station Ember, cứu người để mở chức năng, chế và nâng cấp ở Xưởng, rồi buổi tối mở Giờ giao thương.
+
+Giờ giao thương là vòng chơi tay thứ hai của game. Trước phiên, người chơi chọn bán gì, bao nhiêu, và nạp nguyên liệu vào Fabricator. Trong phiên, tàu cập 3 dock, mỗi tàu đặt 1 sản phẩm, Fabricator tự chế theo thứ tự đơn, người chơi lấy thành phẩm đem giao, giữ cho máy không nghẽn và làm dịch vụ cho tàu để kiếm thêm. Nạp thiếu thì hết hàng sớm. Nạp thừa thì phần nguyên liệu chưa dùng mất hết.
+
+Phụ thuộc: vật phẩm và công thức (gd-items), giá và nâng cấp (gd-economy), hồ sơ thương nhân (gd-character), mốc truyện (gd-story), HUD và tutorial (gd-ux).
 
 ## Hiện hành
 
-| Mục | Giá trị hiện hành | Nhãn |
-|---|---|---|
-| Số khoang | 13 khoang, 7 khoang có ở chương 1 | MVP một phần |
-| Sửa khoang | Mang đủ vật liệu tới khoang, giữ phím sửa | MVP |
-| Trước giờ giao thương | Lập danh mục bán tối đa 4 loại hàng (chương 1), Thông dịch viên tự đóng thùng lúc Mở giao thương. Hàng cần chế phải chế xong ở xưởng trước giờ giao thương | MVP |
-| Giờ giao thương | Bến 1 có 3 cửa neo. Tàu cập theo nhịp, mỗi tàu gọi 1 thùng. Mang thùng từ quầy cảng tới đúng cửa neo, bơm khí cho tàu đang chờ. Trả giá thùng cộng tip theo kiên nhẫn còn lại | MVP |
-| Thất bại trong giờ giao thương | Tàu hết kiên nhẫn thì rời, chỉ mất món đó. Thùng về kho, không trừ Tally, không giảm Hạng cảng | MVP |
-| Đơn đặt trước | 1 đơn mỗi ngày ở chương 1, hiện ở bảng tàu, giá thùng nhân 1,5 | MVP |
-| Hạng cảng | 8 hạng, điểm cảng theo tàu phục vụ xong, có trần theo chương, không bao giờ giảm. Ngưỡng 70, 135, 285, 400, 560, 680, 910 (GD-055) | MVP tới hạng 3 |
-| Nuôi Driftlife | 4 ô lên 9 ô, cặp cùng loài sinh con non, cho ăn thì ra sản phẩm, không cho ăn không chết | Sau MVP |
-| Sự cố | Từ chương 3: rò khí ở cửa neo, chập điện ở quầy, Driftlife sổng ôm thùng | Sau MVP |
-| Co-op | Mọi luật đúng với 1 đến 4 người. Bến 1 luôn 3 cửa neo. Số tàu một giờ giao thương 25, 55, 55, 60 cho 1 tới 4 người (sim GD-054 vòng 2 mục 4) | MVP 2 người |
+| Mục | Giá trị hiện hành | Nhãn | Phạm vi |
+|---|---|---|---|
+| Hình dạng trạm | Một tầng, cụm module quanh trung tâm kết nối, bố cục cố định, cảng là khu riêng | LOCKED D-C1-18, D-ST-09 | MVP |
+| Chức năng chương 1 | 8: buồng ngủ đông, cửa khí, kho, khoang neo, Xưởng, khoang liên lạc và Shop, cảng, động cơ giai đoạn 1 | LOCKED D-C1-18 | MVP |
+| Sửa khoang | Xác nhận, trừ vật liệu một lần, animation ngắn, hoạt động ngay. Không xuống cấp | LOCKED D-ST-06 | MVP |
+| Người cứu | Tỉnh ngay trong ngày, sửa khoang phụ trách để mở chức năng | LOCKED D-ST-05 | MVP |
+| Kho | Chung, không giới hạn, tự nhận loot khi cả nhóm kết thúc chuyến | LOCKED D-ST-01 | MVP |
+| Xưởng | Tinh chế, chế, nâng cấp tức thời, làm hàng loạt, có Craft Missing | LOCKED D-ST-03, 04 | MVP |
+| Shop | Giá cố định, stock chung làm mới theo ngày trong game, không mua lại hàng người chơi | LOCKED D-ST-07 | MVP |
+| Mở phiên | Buổi tối, chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua | LOCKED R02-DAY, D-C1-07 | MVP |
+| Chuẩn bị | Menu gồm loại sản phẩm và số lượng tối đa, nạp đủ nguyên liệu lúc mở | LOCKED D-TRADE-09 đến 11 | MVP |
+| Sản xuất | 1 Fabricator, 1 sản phẩm mỗi lúc, theo thứ tự đơn đến | LOCKED D-TRADE-01 đến 04 | MVP |
+| Đơn | Mỗi tàu 1 đơn, mỗi đơn 1 sản phẩm. Giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp | LOCKED D-TRADE-08, 21 | MVP |
+| Hoạt động | 7: Delivery, Waste Disposal, Cooling, Dock Reset, Recharging, Hull Repair, Diagnostics. Mở dần theo tình huống | LOCKED D-TRADE-15, 16, D-C1-04 | MVP |
+| Cảng | 3 dock xếp chữ U, đối diện Fabricator và khu bảo trì | LOCKED D-TRADE-22 | MVP |
+| Hết giờ | Tàu rời, thành phẩm giữ lại, nguyên liệu nạp mà chưa dùng mất 100% | LOCKED D-TRADE-12, 20 | MVP |
+| Thời lượng phiên | 300 giây, tàu đến trong 225 giây đầu | REFERENCE R05 | MVP |
+| Số tàu trung bình | 25 cho 1 người, 34 cho 2 người, dao động 15% | REFERENCE R05 | MVP |
+| Uy tín | RP tăng và giảm cuối phiên. Current Rank đổi nhu cầu, Highest Rank giữ quyền đã mở | LOCKED D-TRADE-31, 32 | MVP |
+| Thuyền viên thuê, khoang sinh quyển, bến mở rộng, sự cố | Giữ thiết kế ở Phần C | LOCKED D-TRADE-35, D-ST-02 cho hai mục đầu, REFERENCE cho hai mục sau | Sau MVP |
+
+Sim 23/12/2026 trên bộ số chương 1, một người trung bình: giao 20 đơn, thu 1.374 Tally, máy chạy 70% phiên, 5 tàu bỏ đi. Hai người: 23 đơn, 1.600 Tally. Đây là phép tính trên mô hình, bản in ở `tools/ket-qua/sim-chuong-1.md`. Sim trước ngày 22/12 chạy trên luật khác nên không dùng (P-GDM-06).
 
 ## Danh mục
 
 ### Khoang của Ember
-| ID | Khoang | Chức năng | Người vớt | Mở ở chương | Nhãn |
-|---|---|---|---|---|---|
-| KH01 | Buồng ngủ đông (4 buồng, N buồng chạy) và khu hồi sức | Ngủ sang ngày, lưu. Khu hồi sức giữ buồng của người chơi vào sau và người vớt chờ tỉnh (luật 62) | Có sẵn | 1 | MVP |
-| KH02 | Cửa khí | Ra và về chuyến, nạp đầy Oxy khi chuyến kết thúc, tối đa 2 chuyến mỗi ngày (luật 63, K22) | Có sẵn | 1 | MVP |
-| KH03 | Kho | Chỗ chứa đồ chung | Có sẵn | 1 | MVP |
-| KH04 | Khoang neo | Hãm trôi và neo Ember, việc sửa đầu tiên | Có sẵn | 1 | MVP |
-| KH05 | Xưởng | Chế và nâng cấp trang bị, chế trước hàng cảng cần chế | Kỹ sư | 1 | MVP |
-| KH06 | Khoang liên lạc | Gọi tàu, bảng tàu, lập danh mục bán, mở giờ giao thương, shop | Thông dịch viên | 1 | MVP |
-| KH07 | Cảng (bến 1 có 3 cửa neo, quầy cảng) | Giờ giao thương | Thông dịch viên | 1 | MVP |
-| KH08 | Khoang dẫn đường | Mở dải, đọc lõi dẫn đường | Hoa tiêu | 2 | Sau MVP |
-| KH09 | Bến Skiff | Đi thẳng tới map nhánh | Hoa tiêu | 2 | Sau MVP |
-| KH10 | Phòng nghiên cứu | Nghiên cứu mẫu Driftlife | Nhà sinh học | 2 | Sau MVP |
-| KH11 | Khoang sinh quyển | Nuôi Driftlife | Nhà sinh học | 2 | Sau MVP |
-| KH12 | Bến 2, bến 3, tiện ích cảng | Thêm cửa neo ở hai nhánh hành lang xa quầy hơn bến 1, quầy phụ sát bến xa | Trưởng cảng | 3 | Sau MVP |
-| KH13 | Động cơ chính | Tiến độ rời neo, 5 giai đoạn | Có sẵn (hỏng) | 1 đến 5 | MVP giai đoạn 1 |
 
-### Loại tàu và thương nhân
+| ID | Khoang | Chức năng | Người phụ trách | Trạng thái đầu game | Mở ở chương | Phạm vi |
+|---|---|---|---|---|---|---|
+| KH01 | Buồng ngủ đông và khu hồi sức | Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại | Có sẵn | Hoạt động | 1 | MVP |
+| KH02 | Cửa khí | Xuất phát và về, nạp đầy Oxy khi cả nhóm kết thúc chuyến | Có sẵn | Hoạt động | 1 | MVP |
+| KH03 | Kho | Chỗ chứa chung, tìm và lọc đồ | Có sẵn | Hoạt động | 1 | MVP |
+| KH04 | Khoang neo | Hãm trôi và neo Ember, việc sửa đầu tiên | Có sẵn | Hỏng | 1 | MVP |
+| KH05 | Xưởng | Tinh chế, chế, nâng cấp | Kỹ sư | Hỏng | 1 | MVP |
+| KH06 | Khoang liên lạc | Shop, liên lạc, nối tín hiệu gọi tàu tới cảng | Thông dịch viên | Hỏng | 1 | MVP |
+| KH07 | Cảng | Chuẩn bị menu và mở Giờ giao thương. Có Fabricator, khu bảo trì, 3 dock | Thông dịch viên | Hỏng | 1 | MVP |
+| KH08 | Khoang dẫn đường | Đọc lõi dẫn đường, mở vùng theo truyện | Hoa tiêu | Hỏng | 2 | Sau MVP |
+| KH09 | Bến Skiff | Đi thẳng tới map nhánh đã biết. Sửa cùng lúc với KH08 | Hoa tiêu | Hỏng | 2 | Sau MVP |
+| KH10 | Phòng nghiên cứu | Nghiên cứu mẫu Driftlife | Nhà sinh học | Hỏng | 2 | Sau MVP |
+| KH11 | Khoang sinh quyển | Nuôi Driftlife (S6 đến S10) | Nhà sinh học | Hỏng | 2 | Sau MVP |
+| KH12 | Bến mở rộng và tiện ích cảng | Thêm dock (S11, S12) | Trưởng cảng | Hỏng | 3 | Sau MVP |
+| KH13 | Động cơ chính | Tiến độ rời neo, 5 giai đoạn | Có sẵn | Hỏng | 1 đến 5 | MVP giai đoạn 1 |
 
-Tên gọi bám vào người đặt. Loose Bolt là tên Tikko đặt cho tàu gom phế liệu, Lamplighter theo hệ tên ánh sáng của các trạm con, Vellune là tên đăng ký của tàu dưới vỏ bọc thương nhân Ilsume. Glasswing gợi mẫu vật sống mong manh mà Vaeth chở, Iron Keel là cách gọi nặng và thẳng của Dromm, Stayfast gợi chủ trương bám trụ của The Remainers. Backchannel là tên tàu của người buôn tin Nhem, Pilot Light là mật danh The Kindling dùng cho chuyến tàu chuyển tin.
-Mã mốc truyện dạng C1.8 theo `cot-truyen.md` mục 2.5.
-| ID | Tàu | Ai (tên theo `cot-truyen.md` sơ bộ) | Mở | Nhãn |
+Trạng thái đầu game của KH01 đến KH07 và KH13 là REFERENCE (bảng `ModuleDefinition`). Danh sách 8 chức năng MVP là LOCKED D-C1-18. Chương mở của KH08 đến KH12 là REFERENCE.
+
+### Tàu và thương nhân
+
+Tàu chỉ khác nhau ở người lái, giọng, hình dáng và nhịp kiên nhẫn. Không tàu nào ưu tiên một loại hàng (LOCKED D-TRADE-13). Bảng tính cách ở mục "Hồ sơ hành vi của tàu".
+
+| ID | Tàu | Ai | Có mặt từ | Phạm vi |
 |---|---|---|---|---|
-| TA01 | Loose Bolt (Tàu gom phế liệu) | Tikko, thương nhân người Oru, khách quen đầu tiên | Mốc C1.8 | MVP |
-| TA02 | Tàu vội | Dân Oru vãng lai, không tên riêng | Chương 1, Hạng cảng 2 | MVP |
-| TA03 | Lamplighter (Xuồng tiếp tế Lantern) | Bram Kowalski, Station Lantern | Sau mốc C2.2 | Sau MVP |
-| TA04 | Vellune (Tàu trọng nghi thức) | Sennari, thương nhân Ilsume. Thật ra là Sevra Ilvane (Y) giả danh | Mốc C2.7 tới mốc C3.8 | Sau MVP |
-| TA05 | Glasswing (Tàu sưu tầm) | Aelith, thương nhân Vaeth | Mốc C2.4 | Sau MVP |
-| TA06 | Iron Keel (Tàu không nói giá) | Brakk, thương nhân Dromm | Mốc C3.1 | Sau MVP |
-| TA07 | Stayfast (Tàu The Remainers) | The Remainers, Elias Vance | Mốc C3.5 | Sau MVP |
-| TA08 | Tàu lạ | Maro, gián điệp của Daskel (The Wardens) cải trang, săn Sevra | Mốc C3.3, hai lần cập bến | Sau MVP |
-| TA09 | Tàu đơn gấp | Người đưa hàng gấp của thương hội Sennari, không tên riêng | Hạng cảng 6 | Sau MVP |
-| TA10 | Backchannel (Tàu buôn tin) | Kesh, thương nhân Nhem, giữ The Lattice | Mốc C3.1 | Sau MVP |
-| TA11 | Pilot Light (Tàu của mạng lưới) | The Kindling, mạng lưới cách mạng | Ngày kế tiếp sau mốc C3.8 | Sau MVP |
+| TA01 | Loose Bolt | Tikko, thương nhân người Oru, khách quen đầu tiên | Phiên hướng dẫn, mở ở mốc C1.7 | MVP |
+| TA02 | Tàu vội | Dân Oru vãng lai, không tên riêng | Phiên thường đầu tiên (PROPOSED, xem mục 10) | MVP |
+| TA03 | Lamplighter | Bram Kowalski, Station Lantern | Phiên kế tiếp sau mốc C2.2 | Sau MVP |
+| TA04 | Vellune | Ilsume, thương nhân người Sennari. Thật ra là Sevra Ilvane giả danh | Mốc C2.7 đến mốc C3.8 | Sau MVP |
+| TA05 | Glasswing | Vaeth, thương nhân người Aelith | Mốc C2.4 | Sau MVP |
+| TA06 | Iron Keel | Dromm, thương nhân người Brakk | Phiên kế tiếp sau mốc C3.1 | Sau MVP |
+| TA07 | Stayfast | Elias Vance và The Remainers | Mốc C3.5 | Sau MVP |
+| TA08 | Tàu lạ | Maro, gián điệp của Daskel cải trang, săn Sevra | Mốc C3.3, hai lần cập bến | Sau MVP |
+| TA09 | Tàu đơn gấp | Người đưa hàng của thương hội Sennari, không tên riêng | Chương 3 | Sau MVP |
+| TA10 | Backchannel | Nhem, thương nhân người Kesh, giữ The Lattice | Phiên kế tiếp sau mốc C3.1 | Sau MVP |
+| TA11 | Pilot Light | The Kindling, mạng lưới cách mạng | Phiên kế tiếp sau mốc C3.8 | Sau MVP |
 
-### Nhóm hàng cảng (ID kiện theo `vat-pham.md` luật G2)
-- Một loại hàng trong danh mục bán là một ID kiện CGO của gd-items. Nhóm hàng gom các ID kiện để gán sở thích của loại tàu (bảng 2.4) và mở theo chương. Mọi ID kiện trong ITEM LIST thuộc đúng một nhóm.
-- Cột Trước giờ giao thương nói người chơi phải làm gì trước khi Mở giao thương. Đóng thùng luôn do Thông dịch viên làm tự động lúc Mở giao thương (luật 22).
-| ID nhóm | Nhóm hàng | ID kiện (gd-items) | Làm từ | Trước giờ giao thương | Mở |
-|---|---|---|---|---|---|
-| HC01 | Kiện phế liệu | CGO-101, CGO-102 | Phế liệu thô | Có hàng trong kho | Chương 1, MVP |
-| HC02 | Kiện khoáng | CGO-103 | Khoáng thô | Có hàng trong kho | Chương 1, MVP |
-| HC03 | Kiện băng | CGO-104 (thô), CGO-113 (chế) | Băng, khối nước tinh khiết COM-105 | CGO-104 có hàng trong kho. CGO-113 chế COM-105 ở xưởng trước giờ giao thương | Chương 1, MVP. CGO-113 là hàng cần chế duy nhất của chương 1 (log 67) |
-| HC04 | Kiện linh kiện | CGO-111, CGO-112 | Vật liệu chế COM của xưởng | Chế ở xưởng trước giờ giao thương | Chương 2, Sau MVP |
-| HC05 | Kiện mẫu Driftlife | CGO-105 | Mẫu Driftlife đã hạ SMP | Có hàng trong kho | Chương 1, Hạng 3, MVP |
-| HC06 | Lồng sinh vật sống | CGO-121 Vành đai ngoài (RCP-126 cho LIV-111 tới 113 cỡ S, RCP-128 cho LIV-114, 115 cỡ M), CGO-221, CGO-321. Lồng nhớ loài bên trong, giá theo loài (luật 30) | Mẫu sống LIV | Bắt sống trong chuyến. Thông dịch viên đưa vào lồng giao lúc Mở giao thương. Không chia thùng | CGO-121 chương 1, MVP (RCP-128 chương 2). CGO-221 chương 2, CGO-321 chương 3, Sau MVP |
-| HC07 | Kiện sản phẩm nuôi | CGO-107, CGO-207, CGO-307 | Sản phẩm nuôi BIO | Có hàng trong kho | Chương 2, Hạng 5, Sau MVP |
-| HC08 | Kiện vật tư | CGO-141 | 1 Bình Oxy nhỏ CON-101, 1 Lưới cuộn CON-102 (RCP-127) | Chế vật tiêu hao ở xưởng trước giờ giao thương | Chương 2, Sau MVP |
-| HC09 | Bản sao dữ liệu | CGO-131 (sao bằng RCP-141) | Sao từ vật kể chuyện loại dữ liệu STY-101, STY-401 ở khoang liên lạc, vật gốc ở lại trạm | Sao một lần mỗi vật gốc. Không chia thùng | Chương 3, Sau MVP |
-| HC10 | Kiện đồ Trái Đất | CGO-109 (RCP-116) | Đồ cũ của Cradle RES-106 | Có hàng trong kho | Chương 1, MVP |
-| HC11 | Kiện đặc sản Driftlife | CGO-106, CGO-206, CGO-306 | Mẫu đặc sản từng loài SMP (CGO-106: 1 trong SMP-111 tới 115, RCP-124) | Có hàng trong kho | CGO-106 chương 1, Hạng 3, MVP. CGO-206 chương 2, CGO-306 chương 3, Sau MVP |
-| HC12 | Kiện tinh Vành đai trong | CGO-211, CGO-212, CGO-213 | Vật liệu chế COM Vành đai trong | Chế ở xưởng trước giờ giao thương | Chương 2, Sau MVP |
-| HC13 | Kiện tinh Vùng trung tâm | CGO-311, CGO-312, CGO-313 | Vật liệu chế COM Vùng trung tâm | Chế ở xưởng trước giờ giao thương | Chương 3, Sau MVP |
-| HC14 | Kiện linh kiện đặc biệt | CGO-411, CGO-511 | Linh kiện Cradle RES-401 (RCP-421), linh kiện Warden RES-305 (RCP-521) | Có hàng trong kho | CGO-411 chương 4, CGO-511 chương 5, Sau MVP |
-| HC15 | Kiện tin mật | CGO-421 | 1 Gói tin mật STY-701 (khoang liên lạc nhận từ mạng lưới, tối đa 1 gói mỗi ngày) và 1 kiện vỏ bọc Vùng trung tâm (RCP-422) | Có gói tin trong ngày. Không chia thùng | Chương 4, Sau MVP. Chỉ tàu của mạng lưới (TA11) gọi |
+Mốc có mặt của TA03 đến TA11 là REFERENCE. Tên tàu bám vào người đặt: Loose Bolt là tên Tikko đặt cho tàu gom phế liệu, Lamplighter theo hệ tên ánh sáng của các trạm con, Vellune là tên đăng ký dưới vỏ bọc Ilsume, Glasswing gợi mẫu vật mong manh, Iron Keel nặng và thẳng như Dromm, Stayfast là chủ trương bám trụ, Backchannel là tàu của người buôn tin, Pilot Light là mật danh chuyến chuyển tin.
+
+### Nhóm menu
+
+Màn chuẩn bị gom sản phẩm theo nhóm để danh sách không dài (PROPOSED I-C1-03). Mỗi mã HC là một nhóm hiển thị, chứa các họ sản phẩm CGO định nghĩa ở [vat-pham.md](vat-pham.md). Một CGO là một họ, đơn vị bán là 1 sản phẩm (LOCKED P-GDM-02). Nhóm menu không ảnh hưởng tới việc tàu gọi gì.
+
+| ID nhóm | Nhóm menu | Họ sản phẩm (gd-items) | Phẩm cấp | Phạm vi |
+|---|---|---|---|---|
+| HC01 | Phế liệu và cáp | CGO-101, CGO-102 | Không có | MVP |
+| HC02 | Quặng | CGO-103 | Không có | MVP |
+| HC03 | Băng và nước | CGO-104, CGO-113 | Không có | MVP |
+| HC05 | Driftlife Vành đai ngoài | CGO-151, CGO-152, CGO-153, CGO-154 | Tối đa 4 mỗi họ | MVP |
+| HC10 | Đồ Trái Đất | CGO-109 | Không có | MVP |
+| HC04 | Linh kiện | CGO-111, CGO-112 | Không có | Sau MVP |
+| HC09 | Dữ liệu | CGO-131 (xem mục 10 câu 13) | Không có | Sau MVP |
+| HC12 | Hàng tinh Vành đai trong | CGO-211, CGO-212, CGO-213 | Không có | Sau MVP |
+| HC13 | Hàng tinh Vùng trung tâm | CGO-311, CGO-312, CGO-313 | Không có | Sau MVP |
+| HC14 | Linh kiện đặc biệt | CGO-411, CGO-511 | Không có | Sau MVP |
+| HC15 | Tin mật | CGO-421 (xem mục 10 câu 12) | Không có | Sau MVP |
+
+Bốn phẩm cấp của họ Driftlife là chết, sống 1 sao, sống 2 sao, sống 3 sao, cùng một model, khác viền màu, sao và nhãn (LOCKED D-C1-13, 14). Không phải loài nào cũng có đủ 4 phẩm cấp ở mọi thời điểm. Hàng từ loài chương 2 đến 5 và từ sản phẩm nuôi vào nhóm khi được cấp mã. Công thức và giá thử của chương 1 ở [vat-pham.md](vat-pham.md) mục 2.6 và [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md) mục 3.3 (PROPOSED).
 
 ## 1. Mục đích với người chơi
 
-- Pillar P2 (mang về là để trạm sống lại): mỗi chuyến về là có thứ để sửa, mỗi khoang sửa xong đổi hình trên mặt bằng trạm và trả một chức năng.
-- Pillar P1 kéo dài sang nhà: bảng tàu cho biết hôm nay loại tàu nào ghé, tàu đó hay gọi gì và đơn đặt trước nào đang chờ, nên quyết định đi dải nào và mang gì về bắt đầu từ cảng.
-- Pillar P3: giờ giao thương có đủ việc cho 4 người nhưng một người vẫn chơi trọn, vì số tàu co giãn theo số người và mỗi tàu chỉ cần 1 thùng.
-- Pillar P4: thương nhân ghé cảng là nơi kể truyện giữa hai nửa ngày, kể cả tàu lạ của gián điệp Maro và Ilsume, người thừa kế Sevra giả danh.
-- Cảm giác giờ giao thương: tay bận, đầu nhẹ. Quyết định nặng nằm trước giờ giao thương (bán gì, bao nhiêu). Trong giờ giao thương người chơi đọc bong bóng, chọn tàu sắp hết kiên nhẫn để phục vụ trước, chen bơm khí khi rảnh tay. Chậm thì mất tip trước, chậm nữa mới mất món.
-- 30 giây đầu của giờ giao thương đầu tiên (luật 67): màn lập danh mục mở với thùng phế liệu chọn sẵn, người chơi bấm Mở giao thương. TA01 cập cửa neo 1, bong bóng hiện thùng phế liệu, 3 giây sau thùng viền màu cửa neo 1 hiện ở quầy. Người chơi nhặt thùng, chạy tới cửa neo 1, giao, thấy giá và tip bay lên. Tàu thứ hai cập khi tay trống và bật bơm khí ngay.
+- CP3 Management & Optimization: người chơi quyết trước phiên (bán gì, nạp bao nhiêu) và quyết từng giây trong phiên (giao, hạ nhiệt hay nhận dịch vụ trước).
+- CP4 Progression & Growth: khoang sửa xong thì trạm sáng thêm một phần và có thêm một việc làm được. Hạng cảng xuống được nhưng quyền đã mở không mất.
+- CP2 Risk & Reward: cùng một mẻ vật liệu có thể đem sửa, đem chế hoặc nạp vào Fabricator. Nạp là đặt cược, hết phiên không lấy lại được.
+- CP5 Variety & Delight: mỗi thương nhân một giọng, trạm đổi hình theo tiến trình.
+- Trạm phải nhanh và rõ việc (LOCKED R04-HUB). Không thêm việc chỉ để kéo dài thời gian ở trạm.
+- Nhịp Giờ giao thương là Balanced Pressure (LOCKED D-TRADE-36): có đoạn kiểm soát được, có đoạn cao điểm. Thua một đơn thì người chơi hiểu vì sao.
+
+Lời người chơi mong nghe được: "Tối nay tôi bắt được hai con Driftmoth sao cao nên nạp ít phế liệu lại. Giữa phiên máy nóng, tôi bỏ qua một tàu nhờ sạc để hạ nhiệt trước, kịp giao cả ba tàu đang chờ."
 
 ## 2. Luật
 
-### Luật trạm và khoang (K10, K11)
+## Phần A. Trạm
 
-1. Ember có 13 khoang ở bảng Danh mục. Mỗi khoang ở một trong bốn trạng thái: Hỏng, Hoạt động, Đang sự cố, Đang nâng cấp. `MVP` (trừ Đang sự cố)
-2. Khoang Hỏng không dùng được chức năng, vẫn đi qua được. `MVP`
-3. Sửa khoang: mọi vật liệu trong danh sách sửa phải nằm trong kho, người chơi đứng ở khoang và giữ phím sửa trong thời gian sửa. Bắt đầu giữ phím thì vật liệu bị trừ khỏi kho. Thả phím giữa chừng thì tiến độ giữ nguyên, vật liệu không hoàn lại, giữ phím lại thì làm tiếp. `MVP`
-4. Sửa xong thì khoang sang Hoạt động cấp 1, mặt bằng trạm đổi hình khoang đó và hiện người vớt phụ trách (nếu có). `MVP`
-5. Nâng cấp khoang lên cấp 2 và cấp 3 theo cùng cách sửa, cần vật liệu và Tally theo bảng của gd-economy. Trong lúc nâng cấp khoang vẫn dùng được. ID nâng cấp là ID khoang cộng cấp: KH05-C2 là xưởng cấp 2, KH07-C2 là Cảng cấp 2: cửa neo thứ 4 của bến 1 (mua ở shop, Hạng 4), là nâng cấp, không theo số người, KH12-KP là quầy phụ cạnh bến 2 và bến 3, KHxx-C3 là cấp 3 của khoang xx. Xưởng cấp 2 mở ở chương 2. Mọi nâng cấp khoang `Sau MVP`, trừ kho cấp 2 sửa ở chương 1 (`MVP`, có trong sim kinh tế chương 1)
-6. Khoang neo là khoang đầu tiên sửa được. Trước khi khoang neo Hoạt động, chỉ cửa khí, kho, buồng ngủ đông dùng được, và Ember trôi chậm (hình nền trôi, không ảnh hưởng luật). Sửa xong khoang neo thì Ember đứng yên tới hết game. `MVP`
-7. Một khoang chỉ sửa được khi chương của khoang đã mở (bảng 2.6). Khoang có người vớt phụ trách (xưởng, khoang liên lạc, cảng, khoang dẫn đường, bến Skiff, phòng nghiên cứu, khoang sinh quyển, bến 2, bến 3) chỉ sửa được sau khi người vớt đó tỉnh và giao quest (luật 15). Khoang chưa sửa được hiện khung tối và một dòng gợi ý truyện. `MVP`
-8. Kho không giới hạn số lượng. Đồ trong túi đồ tự vào kho khi người chơi qua cửa khí về trạm. `MVP`
-9. Trạm không xấu đi theo thời gian: khoang Hoạt động không tự hỏng lại. Chỉ sự cố (từ chương 3) làm một phần của cảng tạm Đang sự cố trong giờ giao thương. `MVP`
+### A1. Bố cục trạm
 
-### Luật động cơ chính (K10)
+- T1 (LOCKED D-C1-18, D-ST-09, K11, MVP): Ember một tầng, dạng cụm module ghép quanh trung tâm kết nối. Bố cục cố định, không xây tự do (PROPOSED I-C1-08 cho cách mở module theo tiến trình). Cảng là khu riêng nối với trung tâm.
+- T2 (LOCKED D-ST-09, MVP): phòng có trong bản build thì đi vào được từ đầu, chức năng mở dần. Phòng hỏng có hình dạng hỏng và vẫn đi qua được (PROPOSED I-C1-05).
+- T3 (PROPOSED, MVP): khoang Sau MVP chưa có phòng trong bản build thì chỗ nối ở trung tâm là vách bịt. Không để cửa khóa gợi ý nội dung chưa có.
+- T4 (LOCKED K10): Ember neo cố định suốt game sau khi sửa khoang neo. Trước đó nền ngoài cửa sổ trôi chậm, không ảnh hưởng luật (REFERENCE).
+- T5 (LOCKED D-ST-08, I-C1-07 nhắc lại, MVP): người chơi đi xuyên qua nhau trong trạm và trong cảng, không va chạm. Trong trạm không hao Oxy, không dùng vũ khí (LOCKED `StationMovement`).
 
-10. Động cơ chính có 5 giai đoạn. Mỗi chương mở đúng một giai đoạn. Mỗi giai đoạn cần một bộ vật liệu gồm tài nguyên của dải mới và một linh kiện động cơ. Giai đoạn 1 tới 4 dùng ENG-101 tới ENG-104 mua ở shop. Giai đoạn 5 dùng ENG-105 chế ở xưởng (RCP-207) từ bản đồ sao thật lấy ở Warden Rig và hộp ghi hành trình Cradle, không mua được. `MVP` giai đoạn 1
-11. Sửa một giai đoạn theo luật 3. Xong giai đoạn thì động cơ hiện thêm một phần sáng đèn. Mốc đóng chương của truyện chỉ kích hoạt khi giai đoạn động cơ của chương đã lắp, chương đóng khi mốc đó xong (K25). Trạm không có cổng chương riêng. `MVP` giai đoạn 1
-12. Giai đoạn 5 chỉ sửa được sau mốc C5.6 (lấy bản đồ sao thật ở Warden Rig). Xong giai đoạn 5 thì Ember rời neo, rời bãi vỡ, game sang cảnh kết mở C5.7, không tới Solace (K10). Sau cảnh kết game về menu chính. Bản lưu ở ngày cuối với mọi mốc truyện đã xong, Ember còn ở neo để chơi tự do, không có nội dung mới. Cảnh kết không phát lại, xem lại từ Sổ tay (K24). `Sau MVP`
+Mặt bằng công năng. Hình cho biết phòng nào nối với đâu, không phải tọa độ hay tỉ lệ. Kích thước, đường đi, vị trí cửa: TBD-20.
 
-### Luật người vớt mở tính năng (K12)
+```mermaid
+flowchart TB
+  KH01["KH01 Buồng ngủ đông và hồi sức"] --- H(("Trung tâm kết nối"))
+  KH02["KH02 Cửa khí"] --- H
+  KH03["KH03 Kho"] --- H
+  KH04["KH04 Khoang neo"] --- H
+  KH05["KH05 Xưởng"] --- H
+  KH06["KH06 Khoang liên lạc và Shop"] --- H
+  KH13["KH13 Động cơ chính"] --- H
+  H === KH07["KH07 Cảng chữ U"]
+  H -.- KH08["KH08 Khoang dẫn đường (Sau MVP)"]
+  H -.- KH09["KH09 Bến Skiff (Sau MVP)"]
+  H -.- KH10["KH10 Phòng nghiên cứu (Sau MVP)"]
+  H -.- KH11["KH11 Khoang sinh quyển (Sau MVP)"]
+  KH07 -.- KH12["KH12 Bến mở rộng (Sau MVP)"]
+```
 
-13. Mỗi người vớt nằm trong một buồng ngủ đông còn chạy (BNG-101) ở một map nhánh. Người chơi tìm buồng, kéo buồng về cửa khí của Ember (luật kéo vật của gd-character). Người vớt nào gd-story đặt ngoài buồng ngủ đông (ví dụ người đang sống ở Station Lantern) thì tới Ember theo mốc truyện, bỏ qua luật 13 và 14, vẫn áp luật 15. `MVP` cho Kỹ sư, Thông dịch viên
-14. Buồng kéo về qua cửa khí thì đặt vào khu hồi sức cạnh buồng ngủ đông, người vớt ở trạng thái Hồi sức. Mốc truyện của việc vớt xong lúc buồng qua cửa khí. Người vớt tỉnh vào đầu ngày kế tiếp và giao quest lúc tỉnh. `MVP`
-15. Người vớt tỉnh thì giao quest mở: sửa khoang của người đó (luật 3). Thông dịch viên có hai khoang, quest là sửa cả khoang liên lạc KH06 và cảng KH07 (khớp luật 18 và mốc C1.7). Sửa xong thì tính năng mở và người vớt đứng làm việc ở khoang đó. `MVP`
-16. Mỗi người vớt có tính năng lớn dần theo cấp khoang và theo chương (bảng 2.7). Người vớt không chết, không rời trạm, không cần ăn (K17). `MVP`
-17. Người vớt không phải nhân vật người chơi. Người chơi vào phiên sau là người sống sót vớt về theo luật C2, không chiếm chỗ của 5 người vớt. `MVP`
+Ý đồ xếp phòng để greybox kiểm (PROPOSED):
 
-### Luật giờ giao thương (K13)
-
-18. Giờ giao thương chỉ có khi khoang liên lạc và cảng (bến 1) đều Hoạt động. Trước đó pha giờ giao thương tự bỏ qua. `MVP`
-19. Giờ giao thương bắt đầu khi một người chơi tương tác với bảng tàu ở khoang liên lạc và chọn Mở giao thương, theo điều kiện ở luật 64 tới 66. Chọn Nghỉ giao thương thì giờ giao thương bỏ qua, không phạt, tàu hôm đó không tới, kho giữ nguyên. `MVP`
-20. Danh mục bán: trước khi Mở giao thương, người chơi lập danh mục ở bảng tàu. Danh mục gồm tối đa M loại hàng, mỗi loại hàng là một ID kiện đã mở (bảng Nhóm hàng cảng). Mỗi loại đặt số thùng từ 1 tới số thùng kho làm được. M theo Hạng cảng (mục 3). Danh mục rỗng thì không Mở giao thương được. Danh mục chốt lúc Mở giao thương, không sửa trong giờ giao thương. `MVP`
-21. Thùng là đơn vị bán trong giờ giao thương, bằng 0,4 kiện. Số thùng kho làm được của một ID kiện bằng số kiện làm được theo công thức của gd-items nhân 2,5, làm tròn xuống. Lồng sinh vật sống, bản sao dữ liệu và kiện tin mật không chia: một đơn vị là một thùng. `MVP` (bản sao, tin mật `Sau MVP`)
-22. Lúc Mở giao thương, Thông dịch viên đóng thùng tự động cho cả danh mục và trừ hàng khỏi kho ngay, không tốn thời gian giờ giao thương. Hàng cần chế phải chế xong ở xưởng trước khi Mở giao thương (luật 53). Trong giờ giao thương không chế, không đóng gì. `MVP`
-23. Bến 1 có 3 cửa neo, mỗi cửa neo chứa một tàu. Số cửa neo không đổi theo số người (GDM chốt đợt 9, sim GD-054 vòng 2 đạt mục tiêu ở 1 tới 4 người). Cửa neo thứ 4 chỉ có qua nâng cấp KH07-C2. Tàu tới mà có cửa neo trống thì cập cửa neo trống có số nhỏ nhất. Mọi cửa neo bận thì tàu chờ ngoài, xếp hàng ở mép màn hình kèm đồng hồ chờ ngoài. Có cửa neo trống thì tàu chờ lâu nhất cập trước. Hết đồng hồ chờ ngoài thì tàu bỏ đi. `MVP`
-24. Lúc tới, mỗi tàu chọn đúng 1 thùng trong các loại hàng còn thùng của danh mục. Trọng số chọn bằng độ gọi của bậc giá (gd-economy, `kinh-te-tien-trinh.md` mục 3.1: Hàng chợ 3, Hàng sinh học 2, Hàng chế 1,5, Hàng sống 1, Hàng hiếm 1) nhân hệ số hàng hay gọi của loại tàu (bảng 2.4, loại hàng không ghi có hệ số 1). Tàu có cột "chỉ gọi" ở bảng 2.4 chỉ chọn trong các nhóm đó. Thùng đó giữ riêng cho tàu từ lúc chọn. Tàu có đơn đặt trước chọn đúng thùng đã đặt (luật 72). Danh mục không còn thùng nào tàu đó gọi được thì tàu không tới. Từ chương 1, TA02 chỉ gọi băng hoặc khoáng, nên danh mục không có hai nhóm đó thì Tàu vội không tới và mất tip gấp đôi của nó. Người chơi phải chọn giữa bán hàng đắt và giữ chỗ cho hàng tàu tip cao gọi. Tàu cập cửa neo thì hiện món gọi bằng bong bóng trên tàu. `MVP`
-25. Quầy cảng có 3 ô, mỗi ô cùng màu một cửa neo. 3 giây sau khi tàu cập, thùng tàu gọi hiện ở ô quầy cùng màu cửa neo đó. `MVP`
-26. Mang thùng: người chơi tay trống nhặt thùng ở ô quầy bằng tương tác. Mỗi lần mang 1 thùng, tốc độ chạy không đổi khi mang. Tới cửa neo nhấn tương tác để giao. Thùng giao vào cửa neo khác thì tàu từ chối, thùng ở lại tay. Thùng đã nhặt không đặt xuống được, chỉ giao (GDM chốt cho MVP). Thứ tự xử lý ở mục "Thứ tự xử lý khi giao thùng". `MVP`
-27. Kiên nhẫn: mỗi tàu có thanh kiên nhẫn đầy lúc cập cửa neo và giảm 1 mỗi giây. Kiên nhẫn tối đa theo loại tàu (bảng 2.4). Lúc chờ ngoài chỉ chạy đồng hồ chờ ngoài, không trừ kiên nhẫn. Hết kiên nhẫn thì tàu rời chưa giao (luật 32). `MVP`
-28. Bơm khí: lúc cập, mỗi tàu có 50% bật yêu cầu bơm khí ngay. Tàu chưa giao thì bật yêu cầu nữa sau 10 tới 18 giây kể từ lúc cập hoặc lần bơm trước. Người chơi tay trống đứng ở cửa neo đó giữ tương tác 1 giây. Xong thì kiên nhẫn hồi 25% kiên nhẫn tối đa, không vượt tối đa, và cộng 10 Tally tính vào tip. Rời cửa neo trước 1 giây thì không tính, làm lại từ đầu. Bỏ qua yêu cầu không bị trừ gì. Lý do bật lúc cập: sim GD-054 cho thấy tàu thường được giao trong 10 giây, bơm khí bật sau 10 giây thì người chơi một mình không bao giờ gặp. Bật lúc cập thì bơm khí tranh 3 giây chờ thùng ra quầy với việc chạy về quầy. Số 50% là ước, gd-tech đo lại. `MVP`
-29. Giao đúng thì tàu nhận thùng, trả Tally ngay bằng giá thùng cộng tip (luật 30, 31), cộng điểm cảng (luật 40), rồi rời cửa neo. Cửa neo trống khi tàu khuất. `MVP`
-30. Giá thùng bằng giá ID kiện chia 2,5, gd-economy đặt (`kinh-te-tien-trinh.md` mục 3.1). Hàng không chia (luật 21) giữ giá một đơn vị. Lồng tính giá theo loài bên trong. Thùng của đơn đặt trước nhân 1,5 (luật 71). Giá không nhân theo Hạng cảng, không nhân theo số người. `MVP`
-31. Tip cơ bản tối đa 25% giá thùng, nhân phần kiên nhẫn còn lại lúc giao (0 tới 1), nhân hệ số tip của loại tàu, nhân 2 nếu là món mê của tàu đó (bảng 2.4), làm tròn. MVP tip tối đa 50% giá thùng, chưa kể bơm khí. Bơm khí cộng thêm 10 Tally mỗi lần (luật 28). Tip là chỗ duy nhất tốc độ đổi ra Tally. `MVP`
-32. Tàu rời chưa giao khi hết kiên nhẫn hoặc hết giờ giao thương. Tàu bỏ đi khi hết đồng hồ chờ ngoài. Cả hai chỉ mất món của tàu đó: không có giá, tip, điểm cảng cho tàu đó, không trừ gì. Thùng của tàu (ở quầy hay trên tay) về lại danh mục, tàu sau gọi được. `MVP`
-33. Tàu không bán gì trong giờ giao thương. Mua hàng chỉ ở shop của khoang liên lạc vào cuối ngày (K20). `MVP`
-34. Giờ giao thương kết thúc ở điều tới trước trong ba điều: hết giờ giao thương (300 giây), tàu cuối của lịch đã rời, hoặc danh mục hết thùng (kể cả thùng giữ cho đơn đặt trước) và không còn tàu ở cửa neo hay chờ ngoài. Hết danh mục thì tàu còn lại trong lịch không tới. Hết giờ giao thương thì mọi tàu ở cửa neo rời ngay và tàu chờ ngoài bỏ đi, áp luật 32. `MVP`
-35. Cuối giờ giao thương hiện bảng tổng kết giao thương: số tàu phục vụ xong trên số tàu trong lịch, số tàu rời chưa giao, số tàu không tới vì hết hàng, Tally từ giá thùng, tip (kể cả bơm khí), tổng Tally, điểm cảng, kết quả đơn đặt trước, số thùng về kho theo loại, lời một thương nhân. Thùng còn lại về kho ngay, giữ qua ngày, không hỏng. Bảng tổng kết giao thương không chặn người chơi khác trong co-op. Mốc truyện xảy ra trong giờ giao thương (C1.8, C2.3, C3.3, C3.4, C4.7, C5.2) chỉ hiện lời bong bóng trong giờ giao thương, cảnh phát ở pha Cuối ngày, đồng hồ giờ giao thương không dừng. `MVP`
-36. Thời gian trong giờ giao thương không dừng khi mở menu nếu có từ 2 người (C7). Chơi một mình thì tạm dừng được. `MVP`
-
-Thắng khi (giờ giao thương): phục vụ xong mọi tàu khi kiên nhẫn còn cao. Không có trạng thái thua giờ giao thương. Giờ giao thương tệ nhất là mọi tàu rời chưa giao, khi đó giờ giao thương không có Tally, mọi thùng về kho, Hạng cảng không đổi.
-Cam kết với người chơi: không mất hàng vì tàu rời, không trừ Tally, không giảm Hạng cảng, thùng không hỏng, bảng tàu không nói dối (TA06 gọi bằng gợi ý, bảng tàu ghi rõ).
-
-### Luật loại tàu (K13, chi tiết từng loại ở bảng 2.4)
-
-37. Mỗi loại tàu khác nhau ở tối đa ba trục: kiên nhẫn, hàng hay gọi (trọng số sở thích hoặc chỉ gọi một số nhóm), một luật riêng. Không loại nào chỉ khác nhau ở số. `MVP`
-38. TA08 tàu lạ không thuộc túi trộn. TA08 cập bến đúng 2 lần, mỗi ngày tối đa 1 lần. Lần 1 vào lịch từ ngày kế tiếp sau khi bến 2 (KH12) Hoạt động, lần cập bến này hoàn thành mốc C3.3, tàu gọi 1 thùng như tàu thường. Lần 2 vào lịch từ ngày kế tiếp sau mốc C3.4, đặt trước 1 bản sao dữ liệu (HC09) của nhật ký trạm (hiện ở bảng tàu như đơn đặt trước) kèm lời thoại dò hỏi về các thương hội Sennari ghé Ember. Sau mốc C3.8 TA08 không ghé nữa. Truyện đếm lần cập bến, giao hay không giao đều không đổi truyện. Bán bản sao không mất vật gốc và không mất manh mối. `Sau MVP`
-
-### Luật Hạng cảng (K15)
-
-39. Hạng cảng là một thang duy nhất từ hạng 1 tới hạng 8, chung cả nhóm. `MVP` tới hạng 3
-40. Điểm cảng: mỗi tàu phục vụ xong cho 1 điểm, thêm 1 điểm khi lúc giao còn từ 2/3 kiên nhẫn trở lên. Tàu rời chưa giao, bỏ đi, không tới cho 0 điểm. Điểm không nhân theo số người vì số tàu đã tăng theo số người (luật 68). Điểm cảng không bao giờ giảm. `MVP`
-41. Đủ điểm ngưỡng thì lên hạng ngay sau bảng tổng kết giao thương. Mỗi chương có trần hạng: đủ điểm nhưng chạm trần thì điểm vẫn cộng dồn, lên hạng khi chương sau mở. Ngưỡng điểm Hạng cảng 2 tới 8: 70, 135, 285, 400, 560, 680, 910 (gd-economy GD-055, `kinh-te-tien-trinh.md` mục 3.5). `MVP`
-42. Mỗi hạng mở đúng các thứ ở bảng 2.5: loại tàu, trần danh mục M, loại hàng bán được, mục shop. `MVP` tới hạng 3
-
-### Luật sự cố (K14)
-
-43. Trước chương 3 không có sự cố. Sự cố bắt đầu từ giờ giao thương kế tiếp sau lần đầu TA08 cập bến (lý do truyện: thiết bị Maro để lại làm trạm trục trặc, theo gd-story). Từ đó mỗi giờ giao thương có số sự cố theo bảng tham số, giờ xảy ra ngẫu nhiên trong giờ giao thương nhưng không trong 30 giây đầu giờ giao thương. `Sau MVP`
-44. Sự cố làm một cửa neo, một ô quầy cảng hoặc khoang sinh quyển sang Đang sự cố. Xử lý bằng thao tác ở bảng 2.8. Xử lý xong thì chỗ đó về trạng thái trước. `Sau MVP`
-45. Sự cố bỏ mặc chỉ gây hậu quả trong giờ giao thương đó. Hết giờ giao thương thì mọi sự cố tự hết, không có hư hại lâu dài, không mất hàng. `Sau MVP`
-46. Driftlife sổng chỉ xảy ra khi khoang sinh quyển có Driftlife nuôi. Loài sổng là một loài đang nuôi. Thùng con sổng ôm không mất: tóm được thì thùng về ô quầy cũ, hết giờ giao thương thì thùng về kho. Tàu đang chờ thùng đó vẫn giảm kiên nhẫn. `Sau MVP`
-
-### Luật nuôi Driftlife (K16)
-
-47. Khoang sinh quyển mở ở chương 2 khi Nhà sinh học tỉnh và khoang được sửa. Khoang có số ô nuôi theo cấp khoang, mỗi ô chứa một con. `Sau MVP`
-48. Thả Driftlife sống vào ô trống bằng cách mang lồng tới khoang. Chỉ loài gd-combat ghi "nuôi được" mới thả được. `Sau MVP`
-49. Cho ăn là bỏ 1 thức ăn đúng dải (FED-101, FED-201, FED-301, làm ở khoang sinh quyển từ mô sinh học) cho mỗi con. Mỗi ngày, mỗi con trưởng thành được cho ăn thì ra một sản phẩm nuôi (BIO của loài đó) vào đầu ngày kế tiếp. Không cho ăn thì không ra sản phẩm, con vật không chết, không yếu đi. Sản phẩm nuôi và Driftlife nuôi chỉ ra Tally khi bán ở giờ giao thương (HC06, HC07, HC11), nên lợi từ nuôi mỗi ngày có trần là số tàu một giờ giao thương và trần M của danh mục. `Sau MVP`
-50. Hai con cùng loài cùng trưởng thành và được cho ăn trong ngày thì đầu ngày kế tiếp sinh một con non nếu khoang còn ô trống. Một cặp sinh tối đa một con non mỗi ngày. Con non trưởng thành sau số ngày theo tham số. `Sau MVP`
-51. Lấy Driftlife trưởng thành ra khỏi ô bỏ vào lồng thì dùng được như Driftlife bắt sống: bán ở giờ giao thương (HC06), nghiên cứu, thả ra ngoài. Lồng con nuôi có giá bằng 0,5 lần lồng bắt ngoài chuyến cùng loài, mỗi loài tối đa 1 lồng con nuôi mỗi ngày (luật M5 của `vat-pham.md`). Con non chưa trưởng thành không lấy ra được. `Sau MVP`
-52. Nâng cấp khoang sinh quyển thêm ô. Môi trường cho loài Vùng trung tâm có ở cấp 3, riêng khoang sinh quyển được nâng cấp 3 từ chương 3 (bảng 2.6). Loài Vùng trung tâm không thả được vào khoang chưa có môi trường đó. `Sau MVP`
-
-### Luật chế trước và lập danh mục (C9)
-
-53. Chế trước: hàng cần chế (CGO-113, HC04, HC08, HC12, HC13) phải chế ở xưởng trước khi Mở giao thương. Xưởng chạy một mẻ một lúc và giữ thêm mẻ chờ trong hàng đợi chế. Hàng đợi cấp 1 có 2 chỗ, tính cả mẻ đang chạy (một chạy, một chờ). Mẻ chạy theo thời gian thực kể cả khi người chơi ra chuyến. Mẻ còn trong hàng đợi lúc ngủ thì xong khi sang ngày (chế qua đêm). Mẻ xong sau khi Mở giao thương thì vào kho, không vào danh mục giờ giao thương đó. `MVP` cho CGO-113
-54. Người đang ở trạm trong lúc đồng đội còn ở ngoài (về sớm, bị kéo về, hoặc chọn ở lại theo C5) không ra lại trong chuyến đó (C9) và được làm mọi việc trạm: chế trước ở xưởng, lập danh mục nháp, sửa khoang, chăm khoang nuôi. Người đó xem vị trí đồng đội trên bản đồ ở khoang liên lạc (hiển thị do gd-ux). `MVP`
-55. Lập danh mục làm được bất cứ lúc nào trước Mở giao thương, ở bảng tàu của khoang liên lạc. Danh mục nháp lưu lại tới khi Mở giao thương, kể cả khi thoát bảng tàu. Co-op có một danh mục chung, ai ở khoang liên lạc cũng sửa được, người Mở giao thương chốt. Chơi một mình áp cùng luật. `MVP`
-56. Danh mục chỉ dùng hàng đã nằm trong kho. Hàng trong túi đồ của đồng đội còn ở ngoài chưa dùng được cho tới khi người đó về qua cửa khí (K3). Kho giảm sau khi lập nháp thì số thùng của loại đó tự hạ về số kho làm được. `MVP`
-57. Bảng tàu giúp lập danh mục: hiện số tàu dự kiến, hàng mỗi loại tàu hôm nay hay gọi, đơn đặt trước, giá thùng từng loại, tổng thùng so với số tàu (cảnh báo khi ít hơn số tàu: giờ giao thương có thể kết thúc sớm). Bảng tàu không chọn hộ. `MVP`
-58. Chế trước và danh mục rộng được trả bằng việc bán được nhiều tàu hơn và đơn đặt trước giá cao, không có thưởng riêng. Hệ số 1,35 của bậc Hàng chế là giá của loại hàng đó (gd-economy mục 3.1), trả công chế qua giá thùng. `MVP`
-
-### Luật buồng ngủ đông và cửa khí (KH01, KH02, C5, K22, K23)
-
-59. Sang ngày mới: mỗi người vào chỗ ngủ của mình (luật 62) là xác nhận sẵn sàng. Khi mọi người đang online đã xác nhận thì cả nhóm ngủ, lưu, sang ngày mới. Chơi một mình thì vào buồng là ngủ ngay. `MVP`
-60. Từ lúc người đầu tiên vào buồng, người chưa vào có 30 giây (K23), đồng hồ hiện trên HUD của mọi người. Hết 30 giây, người chưa xác nhận tự tính sẵn sàng và nhân vật tự về buồng. Người đã vào buồng được ra lại để hủy xác nhận, đồng hồ không dừng. `MVP`
-61. Cửa khí: người chưa trả lời xác nhận ra chuyến trong 30 giây kể từ khi người đầu tiên xác nhận thì tự tính là ở lại trạm (C5), chuyến bắt đầu với những người đã xác nhận. Người tự tính ở lại áp luật 54. Người đã xác nhận được hủy xác nhận trước khi chuyến bắt đầu. `MVP`
-62. KH01 có 4 buồng ngủ đông. Lúc tạo thế giới, N buồng chạy cho N người tỉnh, các buồng còn lại hỏng và người trong đó đã chết, không sửa được (B7, `cot-truyen.md`). Người chơi vào sau tới trong buồng ngủ đông của trạm khác, buồng đó đặt ở khu hồi sức cạnh KH01 và là chỗ ngủ của người đó. Người vào sau không lấp buồng tắt. Khu hồi sức không giới hạn số buồng. `MVP`
-63. Cửa khí nạp đầy Oxy cho người về trạm khi chuyến của người đó kết thúc. Một ngày có tối đa 2 chuyến, đi bằng Skiff cũng tính một chuyến. Sau chuyến thứ 2, hoặc khi giờ giao thương đã mở hay đã bỏ, cửa khí khóa tới ngày mới (K22). `MVP`
-
-### Luật mở giao thương, sinh lịch và đơn đặt trước (chi tiết luật 19, 24)
-
-64. Mở giao thương chỉ được khi không còn ai ở ngoài chuyến. N của giờ giao thương là số người online lúc mở giao thương. Số tàu và giãn cách chốt theo N đó, không đổi tới hết giờ giao thương (khớp `ky-thuat.md` luật 12). `MVP`
-65. Mỗi ngày có đúng một giờ giao thương. Giờ giao thương đã kết thúc hoặc đã bỏ thì không mở lại trong ngày. Mở giao thương hoặc Nghỉ giao thương thì cửa khí khóa tới ngày mới (luật 63), vì giờ giao thương là pha sau các chuyến (K22). `MVP`
-66. Khi có từ 2 người online: Nghỉ giao thương, và Mở giao thương lúc nhóm chưa đi đủ 2 chuyến, cần mọi người online xác nhận, không trả lời trong 30 giây tính là đồng ý (cùng cách K23). Mở giao thương sau khi đã đi đủ 2 chuyến không cần xác nhận. `MVP`
-67. Giờ giao thương đầu tiên của thế giới cố định để dạy: danh mục chọn sẵn một loại là thùng phế liệu CGO-101 với mọi thùng kho làm được, người chơi chỉ bấm Mở giao thương. Lịch có 2 tàu TA01 kiên nhẫn Dài, không có đơn đặt trước. Tàu 1 tới đầu giờ giao thương, không bật bơm khí. Tàu 2 cập khi tay người chơi trống sau lần giao đầu và bật yêu cầu bơm khí ngay. Kho làm được 1 thùng phế liệu thì chỉ có tàu 1. Giờ giao thương này ngắn hơn mục tiêu thời lượng giờ giao thương, chủ ý. Kho không có phế liệu thì nút Mở bán xám kèm gợi ý mang phế liệu về, Nghỉ giao thương vẫn được. Giờ giao thương này tính Tally, tip và điểm cảng như mọi giờ giao thương. Giờ giao thương thứ hai là giờ giao thương đầu tiên người chơi tự lập danh mục, từ giờ giao thương thứ hai lịch sinh theo luật 68 tới 70. `MVP`
-68. Cấu hình lịch (số tàu, giãn cách, chờ ngoài) lấy theo chương, số cửa neo Hoạt động và N, ở bảng "Cấu hình lịch" mục 3. Số tàu tăng theo N, giãn cách co lại để tàu vẫn tới trong cửa sổ đến (C8). Số cửa neo không đổi theo N. `MVP` cho chương 1
-69. Chọn loại tàu cho từng chỗ trong lịch: chỗ đầu dành cho tàu có điều kiện truyện đang chờ, tối đa 2 chỗ mỗi giờ giao thương, theo thứ tự mốc truyện. Chỗ của đơn đặt trước gắn đúng loại tàu đã đặt (luật 71). Chỗ còn lại rút từ túi trộn: mỗi loại tàu đã mở (theo chương, Hạng cảng, mốc truyện, không gồm TA08 và TA11) góp số thẻ bằng trọng số ở bảng 2.4, rút không hoàn lại, hết túi thì trộn lại túi mới. Món mỗi tàu gọi không chọn lúc sinh lịch mà lúc tàu tới, theo danh mục còn lại (luật 24). Tàu có điều kiện truyện (TA03 cho mốc C2.3, TA06 cho mốc C3.2, TA08 hai lần cập bến, TA11 cho mốc C4.7 và C5.2) có trong lịch mỗi ngày tới khi điều kiện truyện đó xong. `MVP`
-70. Giờ đến: tàu đầu tới ở giây thứ 2 của giờ giao thương. Mọi tàu tới trong cửa sổ đến 225 giây đầu giờ giao thương: giãn cách trung bình bằng 225 chia số tàu, mỗi khoảng lệch ngẫu nhiên tới 22% (25 tàu là 7 tới 11 giây). Giờ giao thương kéo tới 300 giây để tàu cập cuối cửa sổ còn đủ kiên nhẫn được phục vụ. Hai tàu cùng giờ đến xếp theo thứ tự trong lịch. `MVP`
-71. Đơn đặt trước: lịch của ngày có đơn đặt trước, hiện ở bảng tàu từ pha chuẩn bị: tàu nào, tàu thứ mấy trong lịch, loại hàng, giá thùng nhân 1,5. Chương 1 có 1 đơn mỗi ngày, ở tàu thứ 9 của lịch, là TA01. Loại hàng chương 1 là thùng đồ Trái Đất CGO-109. Từ ngày có Súng lưới, ngày chẵn đặt 1 lồng sống CGO-121 thay cho đồ Trái Đất. Từ chương 2 có 1 đơn mỗi ngày, từ Hạng cảng 8 có 2 đơn mỗi ngày (bảng 2.5), loại hàng rút từ hàng tàu đó hay gọi đã mở, ưu tiên hàng phải ra ngoài mới có. `MVP`
-72. Lúc Mở giao thương, danh mục có loại hàng đặt thì 1 thùng được giữ riêng cho đơn đó. Tàu đặt tới thì gọi đúng thùng đó. Danh mục không có loại hàng đặt thì tàu đó gọi món khác như tàu thường, đơn đặt trước không đạt, không có phạt ngoài mất phần giá cao. Tàu đặt rời chưa giao thì đơn không đạt, thùng giữ riêng về kho. `MVP`
-73. Đơn đặt trước đạt thì ghi vào bảng tổng kết giao thương và vào số lần phục vụ xong của thương nhân có tên (mục 6, Lưu). Phần lợi của đơn chỉ là giá nhân 1,5 và tip tính trên giá đó. `MVP`
-
-### Trạng thái và chuyển tiếp
-
-Khoang và chỗ trong cảng:
-| Trạng thái | Vào khi | Ra khi | Hành vi | Người chơi thấy gì |
-|---|---|---|---|---|
-| Hỏng | Bắt đầu game | Sửa xong | Không có chức năng, đi qua được | Khoang tối, mảnh vỡ, khung đỏ khi đứng gần kèm danh sách vật liệu |
-| Hoạt động | Sửa xong, xử lý xong sự cố, hết giờ giao thương | Bắt đầu nâng cấp, có sự cố | Đủ chức năng theo cấp | Khoang sáng, người vớt đứng làm việc |
-| Đang nâng cấp | Giữ phím nâng cấp lần đầu | Nâng cấp xong | Vẫn đủ chức năng cấp hiện tại | Giàn giáo, thanh tiến độ |
-| Đang sự cố | Sự cố xảy ra trong giờ giao thương ở cửa neo, ô quầy hoặc khoang sinh quyển | Xử lý xong hoặc hết giờ giao thương | Theo bảng 2.8 | Đèn đỏ nháy, biểu tượng sự cố trên mặt bằng |
-
-Tàu:
-| Trạng thái | Vào khi | Ra khi | Hành vi | Người chơi thấy gì |
-|---|---|---|---|---|
-| Trong lịch | Lịch sinh ra đầu ngày | Tới giờ đến | Chưa có trong giờ giao thương | Loại tàu trên bảng tàu |
-| Không tới | Tới giờ đến mà danh mục không còn thùng tàu đó gọi được | Ngay | Không giữ thùng | Không thấy tàu. Bảng tổng kết giao thương đếm vào tàu không tới |
-| Chờ ngoài | Tới giờ đến, đã giữ 1 thùng, mọi cửa neo bận | Có cửa neo trống (sang Cập), hết đồng hồ chờ ngoài (sang Bỏ đi) | Đồng hồ chờ ngoài chạy, kiên nhẫn chưa chạy | Tàu nhỏ xếp hàng ở mép màn hình, vòng đồng hồ |
-| Cập | Có cửa neo trống | Sau 1 giây (sang Ở cửa neo) | Chưa nhận thùng | Tàu trượt vào cửa neo |
-| Ở cửa neo | Cập xong | Giao đúng (sang Rời xong), hết kiên nhẫn hoặc hết giờ giao thương (sang Rời chưa giao) | Kiên nhẫn giảm, thùng ra quầy sau 3 giây, bật yêu cầu bơm khí theo luật 28 | Bong bóng món gọi, thanh kiên nhẫn, nút bơm khí khi có yêu cầu |
-| Rời xong | Giao đúng | Tàu khuất (khoảng 1,3 giây) | Không nhận gì | Thương nhân vẫy, giá và tip bay lên |
-| Rời chưa giao | Hết kiên nhẫn hoặc hết giờ giao thương | Tàu khuất | Không nhận gì, thùng về danh mục | Thương nhân lắc đầu, bong bóng tắt |
-| Bỏ đi | Hết đồng hồ chờ ngoài | Tàu khuất | Không cập, thùng về danh mục | Tàu quay đầu ở mép màn hình |
-
-Thùng: Trong danh mục -> Giữ cho tàu (lúc tàu tới) -> Ở quầy (3 giây sau khi tàu cập) -> Trên tay -> Đã giao. Tàu rời chưa giao hoặc bỏ đi thì thùng từ Giữ cho tàu, Ở quầy hay Trên tay về Trong danh mục. Hết giờ giao thương thì thùng Trong danh mục về kho. Không có thùng nằm trên sàn.
-
-### Thứ tự xử lý khi giao thùng
-
-1. Người chơi đang mang thùng, đứng ở một cửa neo, nhấn tương tác.
-2. Cửa neo không có tàu ở trạng thái Ở cửa neo thì không nhận, thùng ở lại tay.
-3. Thùng không phải thùng tàu ở cửa neo này đang chờ thì tàu từ chối, thùng ở lại tay, hiện lời từ chối ngắn. Kiên nhẫn không bị trừ thêm.
-4. Nhận thùng: lấy phần kiên nhẫn còn lại lúc nhấn, tính giá thùng (nhân 1,5 nếu là đơn đặt trước), tính tip theo luật 31, cộng Tally, cộng điểm cảng theo luật 40, ghi đơn đặt trước đạt nếu có.
-5. Tàu sang Rời xong, bong bóng và thanh kiên nhẫn tắt, cửa neo trống khi tàu khuất.
-6. Tàu đã sang Rời chưa giao đúng lúc nhấn thì không nhận, thùng đã về danh mục và biến khỏi tay.
-7. Co-op: hai người nhặt cùng một thùng hoặc bơm cùng một cửa neo cùng khung hình thì yêu cầu tới máy chủ trước được nhận, người sau không có gì đổi. Mỗi tàu chỉ có 1 thùng nên không có hai thùng giao cho cùng một tàu.
-
-### 2.4 Bảng loại tàu
-
-Kiên nhẫn Dài là 60 giây, Vừa 45 giây, Ngắn 30 giây (mục 3). Hệ số tip nhân vào tip của mọi thùng (luật 31). Hàng hay gọi là hệ số nhân với độ gọi của bậc giá ở luật 24, áp cho mọi ID kiện trong nhóm, loại hàng không ghi có hệ số 1. "Chỉ gọi" nghĩa là tàu chỉ chọn trong các nhóm đó và không tới khi danh mục không còn nhóm nào trong đó. Món mê là hàng giao cho tàu đó được tip gấp đôi. Trọng số cuối bảng dùng cho túi trộn ở luật 69. Tàu chỉ vào túi khi đã mở theo cột Mở. Cột khớp `ShipTypeData` ở `ky-thuat.md` mục 2.1 (kienNhan, tipHeSo, thichHang, mePhan, luatRieng, trongSo).
-| ID | Kiên nhẫn | Hệ số tip | Hàng hay gọi (trọng số) | Món mê | Luật riêng | Trọng số | Mở | Nhãn |
-|---|---|---|---|---|---|---|---|---|
-| TA01 | Dài | 1 | Mọi hàng. Đồ Trái Đất HC10 hệ số 6 (trọng số cuối 6, gấp đôi mỗi loại hàng chợ là 3). Phế liệu hệ số 1 để giữ chất mê đồ Trái Đất | Đồ Trái Đất CGO-109 | Chủ đơn đặt trước của chương 1 (luật 71). Tikko mê đồ Trái Đất | 3 | Chương 1 | MVP |
-| TA02 | Ngắn | 2 | Chỉ gọi băng HC03 và khoáng HC02 | Không | Danh mục không còn băng hay khoáng thì không tới (luật 24) | 1 | Chương 1, Hạng 2 | MVP |
-| TA03 | Vừa | 1 | Băng HC03 3, sản phẩm nuôi HC07 3, vật tư HC08 3 | Không | Từ Hạng 4: giao xong khi còn từ 2/3 kiên nhẫn thì tàu gọi thêm 1 thùng thứ hai trong nhóm nó thích, giá gấp rưỡi, kiên nhẫn không hồi. Tàu truyện cho mốc C2.3: có trong lịch mỗi ngày tới khi một giờ giao thương phục vụ xong TA03 | 2 | Sau mốc C2.2 | Sau MVP |
-| TA04 | Dài | 1 | Linh kiện HC04 3, kiện tinh Vành đai trong HC12 3 | Không | 15 giây đầu là nghi lễ chào: thùng ra quầy sau 15 giây thay vì 3, kiên nhẫn chưa giảm trong 15 giây đó, cửa neo vẫn bị chiếm | 2 | Mốc C2.7. Sau mốc C3.8 ra khỏi túi trộn, không ghé nữa (Sevra ở ẩn trên Ember) | Sau MVP |
-| TA05 | Vừa | 1 | Chỉ gọi lồng sống HC06 và đặc sản HC11 | Lồng sống HC06 | Danh mục không còn hai nhóm đó thì không tới. Chê hàng mẫu đã hạ qua lời thoại | 2 | Mốc C2.4 | Sau MVP |
-| TA06 | Vừa | 1 | Khoáng HC02 3, kiện tinh HC12 3, HC13 3 | Không | Gọi bằng gợi ý (ví dụ "thứ lạnh") thay vì tên hàng. Thùng không tự ra quầy: người chơi chọn loại hàng ở ô quầy theo gợi ý. Chọn sai thì tàu từ chối, thùng sai về danh mục, chọn lại được. Bảng tàu ghi rõ TA06 gọi bằng gợi ý | 2, từ chương 4 là 3 | Mốc C3.1 | Sau MVP |
-| TA07 | Dài | 1 | Lồng sống HC06 2, vật tư HC08 2, đặc sản HC11 2, linh kiện đặc biệt HC14 2 | Không | Không bật yêu cầu bơm khí (tàu tự cấp khí). Hỏi về vị trí xác trạm qua lời thoại | 2 | Mốc C3.5 | Sau MVP |
-| TA08 | Dài | 1 | Lần 1 mọi hàng đã mở trừ HC15. Lần 2 đặt trước 1 bản sao HC09 | Không | Luật 38. Không vào túi trộn | Không | Mốc C3.3 | Sau MVP |
-| TA09 | Ngắn | 0 | Chỉ gọi kiện tinh và linh kiện đặc biệt HC04, HC12, HC13, HC14 | Không | Không có tip, giá thùng gấp rưỡi. Danh mục không còn các nhóm đó thì không tới | 1, từ chương 4 là 2 | Hạng 6 | Sau MVP |
-| TA10 | Vừa | 1 | Bản sao HC09 3, kiện tinh HC12 2, HC13 2 | Không | Mỗi giờ giao thương mua tối đa 1 bản sao. Giao xong kể một tin trên The Lattice, gợi manh mối hành lang an toàn | 1 | Mốc C3.1 | Sau MVP |
-| TA11 | Dài | 1 | Kiện tin mật HC15 như đơn đặt trước tự sinh mỗi ngày. Danh mục không có kiện tin mật thì gọi kiện tinh Vùng trung tâm HC13 như tàu thường | Không | Tàu có điều kiện truyện, không vào túi trộn. Có trong lịch mỗi ngày từ ngày kế tiếp sau mốc C3.8 tới khi mốc C5.2 xong, và luôn có trong lịch ngày đầu chương 4 và ngày đầu chương 5. Giao kiện tin mật là một đơn tin mật tới nơi. Mốc C4.7 cần ít nhất 1 đơn, mốc C5.2 cần tổng 2 đơn cộng dồn từ chương 4 (`cot-truyen.md`). Kiện tin mật không sinh thêm Tally so với kiện vỏ bọc (log 87) | Không | Ngày kế tiếp sau C3.8 | Sau MVP |
-
-### 2.5 Bảng Hạng cảng
-
-| Hạng | Trần ở chương | Mở | Nhãn |
-|---|---|---|---|
-| 1 | 1 | TA01, bến 1 với 3 cửa neo, danh mục 4 loại, shop danh mục cơ bản | MVP |
-| 2 | 1 | TA02 | MVP |
-| 3 | 1 | Danh mục bán được kiện mẫu HC05 và đặc sản CGO-106. Mục shop ENG-101 | MVP |
-| 4 | 2 | Danh mục 5 loại, TA03 gọi thùng thứ hai, mục shop bản thiết kế Vành đai trong, mục shop Cảng cấp 2 KH07-C2 (cửa neo thứ 4 của bến 1) | Sau MVP |
-| 5 | 2 | Danh mục bán được sản phẩm nuôi HC07, mục shop ENG-102 | Sau MVP |
-| 6 | 3 | TA09, danh mục 6 loại, mục shop tiện ích cảng | Sau MVP |
-| 7 | 3 | TA06 và TA10 gọi được kiện tinh Vùng trung tâm HC13, mục shop ENG-103 | Sau MVP |
-| 8 | 4 | Mục shop ENG-104, đơn đặt trước tới 2 mỗi ngày ở mọi chương sau | Sau MVP |
-
-Trần ở chương nghĩa là hạng đó đạt được sớm nhất ở chương ghi trong cột. Chương 5 không mở hạng mới, đúng mạch truyện thương nhân thưa dần.
-
-### 2.6 Thứ tự mở khoang theo chương
-
-| Chương | Khoang sửa được | Người vớt | Giai đoạn động cơ | Nhãn |
-|---|---|---|---|---|
-| 1 | Khoang neo, kho cấp 2, xưởng, khoang liên lạc, cảng bến 1 (3 cửa neo, quầy cảng) | Kỹ sư, Thông dịch viên | 1 | MVP |
-| 2 | Khoang dẫn đường, bến Skiff, phòng nghiên cứu, khoang sinh quyển cấp 1 và 2, xưởng cấp 2, Cảng cấp 2 (cửa neo thứ 4 của bến 1) | Hoa tiêu, Nhà sinh học | 2 | Sau MVP |
-| 3 | Bến 2, tiện ích cảng, khoang sinh quyển cấp 3 (môi trường Vùng trung tâm) | Trưởng cảng | 3 | Sau MVP |
-| 4 | Bến 3, quầy phụ, cấp 3 các khoang còn lại | Không | 4 | Sau MVP |
-| 5 | Không có khoang mới | Không | 5 | Sau MVP |
-
-### 2.6b Sơ đồ mặt bằng
-
-Trạm nằm trọn trên một mặt bằng. Camera trạm và cảng là camera isometric Rotation (45, 45, 0), orthographic, cố định, cùng một camera với ngoài không gian (`DECISIONS.md` 2026-12-20, thay bởi camera top-down nghiêng 45 độ cũ). Đông là +X, chạy lên phải màn hình. Bắc là +Z, chạy lên trái màn hình (`ky-thuat.md` luật 34). Không chia tầng, camera không phải đổi tầng. Hành lang chính chạy từ tây sang đông. Khoang là phòng hai bên hành lang, cửa mở vào hành lang. Cánh cảng nối vào đầu đông của hành lang chính. Bảng đọc từ tây (dưới trái màn hình) sang đông (trên phải màn hình).
-
-- Mặt bằng phòng (UI-10, giờ giao thương ở UI-40) giữ nguyên bố cục hàng và cột ở bảng dưới, dựng trên lưới thoi: tường và cửa chạy theo trục X và Z, ô 1 u là hình thoi 153 x 108 px ở Zmin (`demo-gameplay/spec-canh-bay-ngoai.md` mục 1). Riêng cánh cảng xoay 45 độ: hàng quầy tới cửa neo chạy theo đường chéo (+X, -Z), nằm ngang màn như UI-40 (Lead chốt 2026-12-20, xem Khung hình bên dưới). Không đổi kích thước phòng, không đổi quãng chạy theo u.
-- Trong trạm không có lớp sâu, mọi thứ nằm trên lớp chơi. Trạm và cảng không dùng lớp 0, không có gì che người chơi, quầy hay cửa neo. Chỉ ngoài cửa sổ khoang và ngoài mép cánh cảng có thể thấy lớp bên dưới làm nền (lớp 2 tới 4 và nền trời của `demo-gameplay/de-xuat-he-thong-lop-sau.md`). Nền này có xác tàu, thiên thạch và sinh vật cảnh theo bảng mục 2c của file đó (sinh vật cảnh lớp 4 là Sau MVP), và chịu cùng trần nén thị giác mục 2d (nhòe, bão hòa, tương phản, độ sáng, tốc độ trôi, không nhấp nháy). Đó là trang trí: không luật, không va chạm, không vật nhặt, không UI nào trỏ vào. Sinh vật cảnh ngoài cảng không dùng màu xanh ngọc của Driftlife để không lẫn với lồng sống trên quầy. Góc màn hình nằm ngoài biên mặt bằng (khung màn chiếu xuống mặt phẳng là hình chữ nhật xoay 45 độ) cũng lấp bằng nền này.
-
-| Hàng | Cột 1 (tây) | Cột 2 | Cột 3 | Cột 4 | Cột 5 | Cánh cảng (đông) |
-|---|---|---|---|---|---|---|
-| Bắc | Bến Skiff KH09 | Khoang dẫn đường KH08 | Khoang liên lạc KH06 | Phòng nghiên cứu KH10 | Khoang sinh quyển KH11 | Bến 2 KH12: nhánh rẽ lên bắc ở cuối hành lang bến (2 cửa neo, ước) |
-| Hành lang chính | Động cơ chính KH13, chặn đầu tây | Hành lang | Hành lang | Hành lang | Hành lang | Hành lang bến KH07: quầy cảng 3 ô rồi bến 1 với cửa neo 1, 2, 3, thẳng hàng dọc mép bắc |
-| Nam | Cửa khí KH02 | Khoang neo KH04 | Buồng ngủ đông và khu hồi sức KH01 | Xưởng KH05 | Kho KH03 | Bến 3 KH12: nhánh rẽ xuống nam ở cuối hành lang bến (2 cửa neo, ước) |
-
-Vị trí trên cánh cảng theo trục tây đông của cánh cảng, tức đường chéo (+X, -Z), chạy ngang màn từ trái sang phải. Cột sim là đơn vị của `tools/tham-so/ca-cang.json` (người đi 280 mỗi giây). Cột u đổi theo tốc độ đi trong trạm 5,5 u/s (`nguoi-choi.md`), tức 1 đơn vị sim bằng 5,5/280 u, để thời gian chạy giữ đúng sim. Gốc x là gốc của sim, đặt ở mép tây cánh cảng:
-
-| Điểm | x (sim) | x (u) | Nguồn |
-|---|---|---|---|
-| Ô quầy 1, 2, 3 | 96, 156, 216 | 1,89, 3,06, 4,24 | quayX 96, quayDai 120 |
-| Cửa neo 1, 2, 3 | 470, 640, 810 | 9,23, 12,57, 15,91 | neoX 470, neoDai 340 |
-| Chỗ đứng đầu giờ giao thương | 300, người sau cách 40 | 5,89, người sau cách 0,79 | nguoiX, nguoiCach |
-
-Quãng chạy, mang thùng không chậm (luật 26):
-
-| Đường | Quãng (sim) | Quãng (u) | Giây chạy một chiều | Khứ hồi (giây) |
-|---|---|---|---|---|
-| Ô 1 tới cửa neo 1 | 374 | 7,35 | 1,34 | 2,67 |
-| Ô 2 tới cửa neo 2 | 484 | 9,51 | 1,73 | 3,46 |
-| Ô 3 tới cửa neo 3 | 594 | 11,67 | 2,12 | 4,24 |
-| Giữa quầy (ô 2) tới cửa neo 1, 2, 3 | 314, 484, 654 | 6,17, 9,51, 12,85 | 1,12, 1,73, 2,34 | Là số demo 1,1, 1,7, 2,3 |
-| Ô 1 tới cửa neo 3 | 714 | 14,03 | 2,55 | Không có đường mang thùng này vì thùng ô 1 chỉ giao cửa neo 1 (luật 25). Chỉ gặp khi đi bơm khí |
-
-- Ý đồ: ô quầy và ba cửa neo thẳng hàng dọc mép bắc hành lang bến, người chơi chạy theo trục tây đông, nên quãng chạy là hiệu số x, đúng bố cục một trục của sim GD-054. Tiêu chí "quầy tới cửa neo 3 dưới 2,5 giây chạy" đạt: ô 3 tới cửa neo 3 là 2,12 giây, giữa quầy tới cửa neo 3 là 2,34 giây. Cửa neo xa hơn thì đường dài hơn, đó là lý do người chơi chọn tàu nào phục vụ trước.
-- [GIẢ ĐỊNH] Đoạn hành lang bến từ ô quầy 1 tới cửa neo 3 thẳng, không góc rẽ, không vật cản, để giữ số sim. Thêm góc rẽ hay vật cản thì quãng đổi, gd-tech chạy lại sim.
-- Tàu cập từ phía bắc của cánh cảng (hướng (+X, +Z), thẳng lên trên màn hình) vào cửa neo ở mép bắc, tàu chờ ngoài xếp ở mép trên màn hình. Tàu nằm phía bắc người chơi nên có X + Z lớn hơn. Theo `ky-thuat.md` luật 37, vật có X + Z lớn hơn được vẽ trước và bị vật gần camera che, nên tàu nằm sau người chơi trên màn và không che người chơi.
-- Kho (Nam, cột 5) sát quầy chỉ là hình, trong giờ giao thương không có việc ở kho.
-- Cửa neo thứ 4 (KH07-C2, chương 2) nối tiếp phía đông cửa neo 3, vị trí và quãng chạy chưa đo.
-- Bến 2 và bến 3 nằm ở hai nhánh rẽ cuối hành lang bến, xa quầy hơn cửa neo 3 và thêm một góc rẽ. Đó là nguồn khó mới ở chương 3 và 4 mà không đổi luật, quầy phụ sát bến xa (tiện ích Trưởng cảng) gỡ bớt. Quãng chạy chưa đo.
-- Trường dữ liệu vị trí khoang là `viTriMatBang` ({x, z, rong, sau} theo u, schema ở `ky-thuat.md`). Bảng hàng và cột trên là bố cục, số đo từng phòng do gd-tech và gd-world đặt, riêng ô quầy và cửa neo phải theo cột u ở trên. Kích thước phòng và tỉ lệ do gd-world và art quyết.
-- Khung hình (tính lại theo camera isometric, thay bởi phép tính khung ngang 17,8 u của camera top-down): ở Zmin 5, 1920 x 1080, điểm trên mặt phẳng lệch (dX, dZ) u so với tâm camera hiện ở sx = 960 + (dX - dZ) x 76,4, sy = 540 - (dX + dZ) x 54 (spec mục 1). Vùng nhìn mặt phẳng là |dX - dZ| tối đa 12,57 u (960 / 76,4) và |dX + dZ| tối đa 10,0 u (540 / 54).
-  - Hướng hàng ô quầy tới cửa neo: Lead chốt 2026-12-20 "Ngang màn như UI-40" (`DECISIONS.md` 2026-12-20, `log-gdm-tu-quyet.md` dòng 124). Hàng chạy theo đường chéo (+X, -Z) của lưới, nằm ngang màn, giữ đúng bố cục UI-40 đã duyệt. Hướng dọc trục +X (hàng xéo khoảng 35 độ trên màn) đã cân nhắc, Lead chọn đường chéo. Không đổi vị trí theo u, quãng chạy, luật giờ giao thương.
-  - Phép tính: 1 u dọc (+X, -Z) là dX = 0,707, dZ = -0,707, ra 1,414 x 76,4 = 108 px ngang, 0 px dọc. Đoạn ô quầy 1 tới cửa neo 3 dài 14,03 u ra 14,03 x 108 = 1515 px ngang, lề (1920 - 1515) / 2 = 202 px tức 1,9 u mỗi bên. 1 u theo hướng bắc nam của cánh cảng (+X, +Z) ra 1,414 x 54 = 76,4 px dọc, khung dọc 1080 / 76,4 = 14,1 u cho dải bắc (tàu cập, tàu chờ ngoài), quầy và dải nam. Camera giờ giao thương cố định ở tâm cánh cảng, không cần dời tâm (`ky-thuat.md` luật 43). Sprite đứng cao h u lấn lên h x 108 px, tức 1,41h u của khung dọc. Chiều sâu bắc nam của cánh cảng chưa đặt, vừa khung khi không quá 14,1 u.
-  - Hệ quả: tường cánh cảng cắt chéo ô lưới XZ. Sàn cánh cảng không dựng bằng tile ô vuông XZ như phần còn lại của trạm, art và dev dựng sàn cánh cảng theo hướng xoay 45 độ (tile riêng hoặc một mảng sàn liền). Chỗ nối đầu đông hành lang chính (theo +X) với cánh cảng (theo (+X, -Z)) là một đoạn chuyển góc 45 độ, nằm ngoài đoạn ô quầy 1 tới cửa neo 3 nên không đổi quãng chạy. `viTriMatBang` của KH07 cần thêm góc xoay (gd-tech quyết schema).
-
-### 2.6c Vật liệu sửa khoang theo nhóm
-
-Số lượng do gd-economy đặt, bảng ID đầy đủ ở `vat-pham.md` mục 2.7. Khoang neo và xưởng chỉ dùng tài nguyên thô vì chưa có xưởng thì chưa chế được COM. Khoang của chương nào dùng tài nguyên của dải mở ở chương đó, để mỗi dải mới có chỗ tiêu nhìn thấy trên trạm (P2).
-| Khoang | Nhóm vật liệu | Có phần mua ở shop | Nhãn |
-|---|---|---|---|
-| Khoang neo | Phế liệu Vành đai ngoài, linh kiện | Không | MVP |
-| Kho cấp 2 | Phế liệu Vành đai ngoài, khoáng Vành đai ngoài | Không | MVP |
-| Xưởng | Phế liệu, khoáng, linh kiện Vành đai ngoài | Không | MVP |
-| Khoang liên lạc | Linh kiện, khoáng Vành đai ngoài | Không | MVP |
-| Cảng bến 1, quầy cảng | Phế liệu, linh kiện Vành đai ngoài | Không | MVP |
-| Khoang dẫn đường, bến Skiff | Linh kiện, khoáng Vành đai trong, mảnh lõi dẫn đường, hạch hoặc mẫu boss BS-1 (SMP-191, SMP-192) | Không | Sau MVP |
-| Phòng nghiên cứu, khoang sinh quyển | Băng, khoáng Vành đai trong, mẫu Driftlife | Không | Sau MVP |
-| Bến 2, bến 3, tiện ích cảng | Phế liệu, khoáng Vùng trung tâm, linh kiện | Bản thiết kế tiện ích | Sau MVP |
-| Động cơ chính giai đoạn 1 đến 5 | Tài nguyên dải mới của chương, giai đoạn 1 thêm 1 hạch hoặc 1 mẫu boss BS-1 (SMP-191 hoặc SMP-192), linh kiện Warden ở giai đoạn 4 và 5 | ENG-101 tới ENG-104 ở giai đoạn 1 tới 4. ENG-105 chế, không mua | MVP giai đoạn 1 |
-
-### 2.7 Người vớt và tính năng lớn dần
-
-| Người vớt | Khoang | Tính năng khi mở | Lớn dần theo cấp khoang và chương | Nhãn |
-|---|---|---|---|---|
-| Kỹ sư | Xưởng | Chế dụng cụ cơ bản, chế trước khối nước tinh khiết COM-105 cho CGO-113, nâng cấp bộ đồ bậc 1 | Cấp 2 (chương 2): chế 2 mẻ song song, bậc 2. Cấp 3: bậc cao nhất, chế HC08 | MVP cấp 1 |
-| Thông dịch viên | Khoang liên lạc, cảng | Bảng tàu, lập danh mục, đóng thùng tự động lúc Mở giao thương, giờ giao thương, shop | Chương 2: gọi xuồng Lantern, mở TA04, TA05. Chương 3: hiểu ngôn ngữ Veyl Waypost, mở TA06, TA07, TA10, dịch lời tàu lạ. Chương 4: liên lạc với The Kindling, nhận Gói tin mật STY-701 mỗi ngày | MVP chương 1 |
-| Hoa tiêu | Khoang dẫn đường, bến Skiff | Mở Vùng trung tâm (Vành đai trong đã mở khi xong chương 1), Skiff tới map nhánh đã tìm ra | Mỗi lõi dẫn đường đọc được mở một map nhánh hoặc một dải | Sau MVP |
-| Nhà sinh học (Amara Okafor) | Phòng nghiên cứu, khoang sinh quyển | Tới bằng xuồng TA03 sau giờ giao thương đầu tiên phục vụ xong TA03 (C2.3). Nghiên cứu mẫu, nuôi Driftlife | Cấp 2: thêm ô, cấp 3: môi trường Vùng trung tâm. Mốc chương 3: cú lật Driftlife | Sau MVP |
-| Trưởng cảng (Yusuf Demir) | Bến 2, bến 3, tiện ích cảng | Về bằng Skiff sau giờ giao thương đầu tiên có TA06 cập bến (C3.2). Bến 2 | Tiện ích: quầy phụ 3 ô cạnh bến 2 và bến 3 (thùng của tàu ở bến xa ra quầy sát bến đó), bến 3 ở chương 4 | Sau MVP |
-
-### 2.8 Bảng sự cố
-
-| Sự cố | Ảnh hưởng | Xử lý | Bỏ mặc thì | Từ chương |
-|---|---|---|---|---|
-| Rò khí | Một cửa neo bị rò. Tàu ở cửa neo đó mất kiên nhẫn nhanh gấp đôi, yêu cầu bơm khí ở đó không bật | Giữ phím vá ở điểm rò cạnh cửa neo, tiêu 1 Keo vá CON-104. Kho hết Keo vá thì vẫn vá được nhưng thời gian xử lý gấp 3 | Cửa neo rò tới hết giờ giao thương | 3 |
-| Chập điện | Một ô quầy cảng tắt: thùng của cửa neo cùng màu không ra quầy. Thùng đang nằm ở ô đó vẫn nhặt được | Giữ phím ở tủ điện của quầy, tiêu 1 Cầu chì dự phòng CON-105. Kho hết Cầu chì thì thời gian xử lý gấp 3 | Tàu ở cửa neo đó không có thùng tới hết giờ giao thương, chỉ rời chưa giao | 3 |
-| Driftlife sổng | Một loài đang nuôi chạy ra khu cảng (loài bầy sổng thành 3 con). Mỗi chu kỳ ôm 1 thùng trên quầy. Thùng bị ôm không mất (luật 46) | Tóm bằng tay theo kiểu loài ở `combat-driftlife.md` mục "Driftlife trong trạm", không dùng dụng cụ. Tóm xong con vật tự về ô nuôi, thùng về ô quầy | Giữ thùng tới hết giờ giao thương, hết giờ giao thương tự về khoang, thùng về kho. Không chết, không mất con, không mất hàng | 3, khi có nuôi |
-
-### 2.9 Bảng tàu ở pha chuẩn bị
-
-Bảng tàu ở khoang liên lạc, mở được từ pha chuẩn bị tới khi mở giao thương. Lập danh mục làm ngay trên bảng này. Người chơi thấy:
-| Mục | Hiện | Nhãn |
+| Cặp phòng | Muốn | Vì sao |
 |---|---|---|
-| Tàu hôm nay | Số tàu dự kiến theo số người đang online, loại tàu ghé và số lượng mỗi loại, chân dung thương nhân | MVP |
-| Từng loại tàu | Kiên nhẫn (Dài, Vừa, Ngắn), hàng hay gọi, luật riêng một dòng | MVP |
-| Đơn đặt trước | Tàu, thứ tự trong lịch, loại hàng, giá thùng nhân 1,5, dấu có hoặc thiếu trong kho | MVP |
-| Kho theo thùng | Số thùng làm được của mỗi loại hàng đã mở, giá thùng. Hàng cần chế ghi số mẻ còn trong xưởng | MVP |
-| Danh mục | Loại hàng đã chọn trên trần M, số thùng mỗi loại, tổng thùng so với số tàu dự kiến, cảnh báo thiếu hàng | MVP |
-| Ghim | Ghim loại hàng của đơn đặt trước hoặc loại hàng còn thiếu, hiện trên HUD khi ra chuyến | MVP |
-| Gợi ý của TA06 | Ghi rõ "gọi bằng gợi ý" | Sau MVP |
-| Số người | Dòng ghi chú "Số tàu theo số người đang chơi" khi N từ 2 (C8) | MVP |
+| Cửa khí, kho, Xưởng | Gần nhau | Về chuyến là xem đồ rồi sửa hoặc chế ngay |
+| Kho, cảng | Gần nhau | Liếc kho rồi sang cảng chuẩn bị menu |
+| Buồng ngủ đông | Nhìn thấy từ trung tâm | Điểm kết ngày, co-op thấy ai đã sẵn sàng |
+| Động cơ chính | Thấy được phần đã sáng từ trung tâm | Mục tiêu dài hạn luôn ở trong mắt |
 
-Buổi sáng người chơi đọc bảng tàu để biết hôm nay nên mang gì về, giống đọc danh sách trước khi đi chợ. Tối lập danh mục từ thứ đã mang về.
+### A2. Xem từ xa, làm tại phòng
+
+- T6 (LOCKED D-ST-08, MVP): ở bất kỳ đâu trong trạm, người chơi mở xem được kho, nhiệm vụ, bản đồ và công thức. Muốn sửa, chế, nâng cấp, mua, mở phiên hoặc ngủ thì phải tới đúng phòng.
+- T7 (PROPOSED, MVP): khi xem một công thức hoặc một danh sách sửa từ xa, màn hình ghi rõ phòng cần tới và phần còn thiếu.
+
+| Việc | Xem từ xa | Làm ở |
+|---|---|---|
+| Kho, tìm và lọc | Có | Không cần tới phòng |
+| Chế, tinh chế, nâng cấp trang bị | Xem công thức | KH05 |
+| Sửa khoang | Xem danh sách vật liệu | Khoang cần sửa |
+| Lắp giai đoạn động cơ | Xem danh sách | KH13 |
+| Mua ở Shop | Không | KH06 |
+| Chuẩn bị menu, mở phiên | Không | KH07 (PROPOSED) |
+| Ngủ | Không | KH01 |
+| Xuất phát | Xem bản đồ | KH02 |
+
+Ví dụ: đang đứng ở kho, người chơi mở công thức Thermal Cutter, thấy thiếu 2 vật liệu và dòng "Chế ở Xưởng". Người chơi ghim món đó rồi ra cửa khí.
+
+### A3. Sửa khoang
+
+- T8 (LOCKED D-ST-06, MVP): người chơi tới khoang hỏng, xem danh sách, bấm xác nhận. Kho đủ thì toàn bộ vật liệu bị trừ đúng một lần. Trạng thái khoang đổi sang Hoạt động ngay lúc xác nhận, animation ngắn chỉ để nhìn (PROPOSED I-CFG-10). Không có thao tác giữ phím dài, không có tiến độ dở dang.
+- T9 (LOCKED D-ST-06, MVP): việc sửa chính theo điều kiện trước sau của truyện. Việc sửa tùy chọn thì làm lúc nào cũng được khi đủ vật liệu.
+- T10 (LOCKED D-ST-06, K17, MVP): khoang Hoạt động không tự hỏng lại, không cần bảo trì, không có phí duy trì (phí duy trì: PROPOSED I-C1-12).
+- T11 (LOCKED D-C1-16, MVP): vật liệu sửa khoang neo và Xưởng phải lấy được bằng nhặt tay, Mining Drill hoặc Salvage Container, trước khi có dụng cụ khác. Vật liệu tinh chế không nằm trong hai danh sách này vì Xưởng chưa chạy.
+- T12 (PROPOSED, MVP): danh sách và số lượng vật liệu từng khoang ở [vat-pham.md](vat-pham.md) mục 2.7, tổng tăng theo D-GDD-05.
+
+| Trạng thái khoang | Vào khi | Ra khi | Người chơi thấy |
+|---|---|---|---|
+| Hỏng | Đầu game | Xác nhận sửa | Phòng tối, mảnh vỡ, đi qua được. Đứng gần hiện danh sách vật liệu hoặc lý do chưa sửa được |
+| Hoạt động | Xác nhận sửa thành công | Không quay lại Hỏng | Phòng sáng ấm, người phụ trách đứng làm việc |
+
+Chuỗi sửa chính ở chương 1 (LOCKED D-C1-01 đến 05, D-ST-05):
+
+```mermaid
+flowchart LR
+  A["Sửa KH04: Ember neo lại"] --> B["Cứu Ingrid, tỉnh cùng ngày"]
+  B --> C["Sửa KH05: Xưởng"]
+  C --> D["Cứu Linh, tỉnh cùng ngày"]
+  D --> E["Sửa KH06 và KH07"]
+  E --> F["Tutorial: giao xong đơn đầu"]
+  F --> G["Mua van ở Shop"]
+  F --> H["Hạ Scrapmaw"]
+  G --> I["Lắp động cơ giai đoạn 1"]
+  H --> I
+```
+
+Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kết thúc chuyến thì Linh tỉnh. Kho đủ vật liệu nên nhóm sửa khoang liên lạc và cảng ngay buổi trưa, bỏ pha Chiều, tối đó Tikko cập bến.
+
+### A4. Người được cứu và người phụ trách khoang
+
+- T13 (LOCKED D-ST-05, K12, MVP): buồng ngủ đông kéo về và cả nhóm kết thúc chuyến thì người trong buồng tỉnh ngay trong ngày. Cách kéo buồng ở [nguoi-choi.md](nguoi-choi.md).
+- T14 (LOCKED D-ST-05, MVP): người tỉnh lại giao việc sửa khoang mình phụ trách. Sửa xong thì chức năng mở. Kéo buồng thất bại thì buồng quay lại chỗ cũ, không mất người vĩnh viễn (LOCKED `NPCRescueProfile.RestorePodOnFailedRescue`).
+- T15 (LOCKED D-ST-09, K17): người phụ trách không ăn, không ngủ, không đòi lương, không rời trạm.
+- T16 (REFERENCE, Sau MVP): người đang sống ở nơi khác, như Amara ở Lantern, tới Ember theo mốc truyện chứ không qua buồng ngủ đông. Phần giao việc sửa khoang áp như trên.
+
+| Người | Khoang | Mở ngay khi sửa xong | Phạm vi |
+|---|---|---|---|
+| Ingrid Halvorsen, Kỹ sư | KH05 | Tinh chế, chế, nâng cấp. Mở Thermal Cutter và Salvage Cutter (LOCKED D-C1-16) | MVP |
+| Linh Tran, Thông dịch viên | KH06, KH07 | Shop, Giờ giao thương. Cả hai khoang xong là mốc C1.7 | MVP |
+| Rafael Ortega, Hoa tiêu | KH08, KH09 | Đọc lõi dẫn đường, Skiff tới map nhánh đã biết | Sau MVP |
+| Amara Okafor, Nhà sinh học | KH10, KH11 | Nghiên cứu mẫu, nuôi Driftlife. Mốc C3.7: cú lật Driftlife | Sau MVP |
+| Yusuf Demir, Trưởng cảng | KH12 | Bến mở rộng, tiện ích cảng | Sau MVP |
+
+Vai của Linh lớn dần theo truyện (REFERENCE, Sau MVP): chương 2 gọi được xuồng Lantern, chương 3 hiểu tiếng ở Veyl Waypost, chương 4 liên lạc với The Kindling.
+
+### A5. Kho
+
+- T17 (LOCKED D-ST-01, K35, MVP): kho chung cho cả nhóm, không giới hạn. Loot tự vào kho khi cả nhóm kết thúc chuyến, không phải khi từng người về.
+- T18 (LOCKED D-ST-01, MVP): tài nguyên xếp chồng theo loại. Mẫu sống lưu riêng loài, số sao và kg. Có tìm kiếm và lọc. Kho không có bậc nâng cấp.
+- T19 (LOCKED D-ST-02, K16, MVP): mẫu sống là nguyên liệu của Fabricator, để trong kho không hết hạn.
+- T20 (LOCKED D-EXP-64, C4, MVP): ai cũng dùng được kho và ví chung, không cần biểu quyết. Host trừ đúng một lần.
+
+### A6. Xưởng
+
+- T21 (LOCKED D-ST-03, K35, MVP): tinh chế, chế và nâng cấp xong ngay khi xác nhận. Làm nhiều món một lần được. Không có hàng đợi, không có thời gian chờ.
+- T22 (LOCKED D-ST-04, MVP): công thức cơ bản dùng nguyên liệu thô. Công thức cao cấp dùng vật liệu tinh chế cộng nguyên liệu khác. Nâng cấp dùng vật liệu, thêm Tally nếu công thức có.
+- T23 (LOCKED D-ST-04, MVP): Craft Missing. Thiếu vật liệu tinh chế mà kho còn đủ nguyên liệu thô thì màn hình cho xem trước cả chuỗi chế, bấm xác nhận một lần là làm hết. Chi tiết chọn nguyên liệu thay thế: PROPOSED I-CFG-08.
+- T24 (LOCKED D-EXP-43, 63, C3, MVP): vũ khí và dụng cụ thuộc về người chế. Nâng cấp Suit, Oxy, Thruster, Cargo dùng chung cả nhóm.
+- T25 (LOCKED D-TRADE-03, R04-HUB, MVP): Xưởng và Fabricator là hai máy khác nhau. Hàng bán không bắt buộc đi qua Xưởng.
+
+| | Xưởng KH05 | Fabricator ở cảng KH07 |
+|---|---|---|
+| Làm gì | Tinh chế, chế trang bị, nâng cấp | Chế sản phẩm để bán |
+| Khi nào | Mọi lúc ở trạm, ngoài phiên bán | Chỉ trong Giờ giao thương |
+| Tốc độ | Tức thời, nhiều món một lần | Có thời gian, một sản phẩm mỗi lúc |
+| Ai bấm | Người chơi | Máy tự chạy theo đơn |
+
+Ví dụ: người chơi muốn chế món cần 4 tấm thép, kho chỉ có phế liệu. Màn hình báo cần thêm phần phế liệu tương ứng để tinh chế, người chơi bấm xác nhận một lần và nhận món đồ.
+
+### A7. Shop
+
+- T26 (LOCKED D-ST-07, K20, MVP): Shop ở khoang liên lạc, mở khi KH06 Hoạt động. Giá cố định, không đổi theo Hạng cảng, theo ngày hay theo số người (LOCKED D-ECO-03).
+- T27 (LOCKED D-ST-07, D-ECO-01, MVP): linh kiện bắt buộc để qua chương luôn có hàng từ lúc truyện mở nó, không cần Hạng cảng. Ở chương 1 là Van tiết lưu ENG-101, có từ mốc C1.8, khi giao xong đơn hướng dẫn (LOCKED D-C1-03).
+- T28 (LOCKED D-ST-07, MVP): vật tư thường có số lượng giới hạn mỗi ngày trong game, cả nhóm dùng chung. Sang ngày mới thì về đúng mức đầy, không cộng dồn (PROPOSED I-CFG-11). Về chuyến, vào lại phiên, mở lại Shop hay đồng hồ máy đều không làm mới hàng.
+- T29 (LOCKED D-ST-07, MVP): Shop không bán đồ hiếm, không bán đồ boss, không mua lại đồ của người chơi.
+- T30 (LOCKED D-ST-07): Highest Rank có thể giữ các quyền lợi tùy chọn ở Shop. Không quyền nào trong đó được là thứ bắt buộc để qua chương.
+- T31 (PROPOSED, MVP): danh sách hàng, giá và mức giới hạn mỗi ngày ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md) mục 3.2.
+
+### A8. Động cơ chính
+
+- T32 (LOCKED K10, K25, D-C1-03): động cơ có 5 giai đoạn, mỗi chương một giai đoạn. Giai đoạn 1 cần Van tiết lưu ENG-101, loot của Scrapmaw SMP-191 và vật liệu.
+- T33 (LOCKED D-ECO-02): không có sàn số ngày, số phiên, Hạng cảng hay cấp nâng cấp cho giai đoạn nào.
+- T34 (LOCKED D-ST-06): lắp một giai đoạn theo đúng cách sửa khoang ở T8. Xong thì một phần động cơ sáng lên.
+- T35 (REFERENCE, Sau MVP): giai đoạn 2 đến 4 dùng linh kiện mua ở Shop ENG-102 đến ENG-104. Giai đoạn 5 dùng ENG-105 chế ở Xưởng từ bản đồ sao thật và hộp ghi hành trình của Cradle, không mua được (LOCKED D-ECO-01 giữ nguồn chế ở giai đoạn cuối). Lắp xong giai đoạn 5 thì Ember rời neo và game kết.
+
+### A9. Buồng ngủ đông, cửa khí và các pha trong ngày
+
+- T36 (LOCKED D-ST-06, MVP): sang ngày mới khi mọi người đang online đã Ready ở buồng ngủ đông. Lúc đó game lưu, Shop làm mới hàng, ngày tăng lên một.
+- T37 (LOCKED D-EXP-65, C5, MVP): mọi người online Ready ở cửa khí thì mới xuất phát. Không ai ở lại trạm.
+- T38 (LOCKED D-EXP-56, 59, C9, MVP): người thoát chuyến trước đồng đội không dùng được trạm cho tới khi cả nhóm kết thúc.
+- T39 (LOCKED D-ST-06, MVP): cả nhóm kết thúc chuyến thì Oxy của mọi người được nạp đầy.
+- T40 (LOCKED R02-DAY, D-C1-07, MVP): buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Night Expedition chỉ có sau tutorial Giờ giao thương. Trạm không có đồng hồ chạy.
+- T41 (LOCKED D-ST-07, MVP): sửa xong liên lạc và cảng trong ngày thì tối đó mở phiên được, miễn là chưa qua pha Tối.
+- T42 (PROPOSED I-CFG-12, MVP): bỏ qua một pha cần cả nhóm đang online đồng ý.
+- T43 (REFERENCE): KH01 có 4 buồng. N người chơi thì N buồng chạy, buồng còn lại hỏng theo truyện và không sửa được. Người vào sau có buồng riêng đặt ở khu hồi sức.
+
+## Phần B. Giờ giao thương
+
+### B1. Một phiên nhìn từ trên xuống
+
+```mermaid
+flowchart LR
+  A["Chọn menu ở KH07"] --> B["Nạp nguyên liệu, mở phiên"]
+  B --> C["Tàu cập dock và đặt đơn"]
+  C --> D["Fabricator chế theo đơn"]
+  D --> E["Lấy thành phẩm, giao tàu"]
+  E --> C
+  D -.-> F["Waste, Cooling"]
+  C -.-> S["Recharging, Hull Repair, Diagnostics"]
+  E -.-> R["Dock Reset"]
+  C --> X["Hết giờ: đóng phiên"]
+  E --> X
+  X --> Y["Báo cáo, Tally, RP, lưu"]
+```
+
+Hình khối quyết định của người chơi:
+
+| Lúc | Quyết định | Cái giá nếu sai |
+|---|---|---|
+| Trước phiên | Bán loại nào, bao nhiêu, giữ lại gì để sửa và chế | Nạp thừa mất nguyên liệu, nạp thiếu hết hàng sớm |
+| Đầu phiên | Đứng chờ ở quầy hay nhận dịch vụ của tàu vừa tới | Đơn đầu trễ |
+| Cao điểm | Giao tàu nào trước, hạ nhiệt lúc nào, dọn chất thải lúc nào | Máy dừng, tàu bỏ đi |
+| Cuối phiên | Còn làm dịch vụ sau giao hay chạy nốt đơn đang chờ | Đơn đã nhận mà không kịp giao |
+
+### B2. Mở phiên
+
+- G1 (LOCKED R02-DAY, D-ST-07, K13, MVP): mở được khi KH06 và KH07 đều Hoạt động, đang ở pha Tối, cả nhóm đang ở trạm. Một buổi tối có tối đa một phiên.
+- G2 (LOCKED D-TRADE-09, MVP): màn chuẩn bị mở ngay trước phiên. Không có thông tin trước về tàu nào sẽ tới hay sẽ gọi gì (LOCKED D-TRADE-14).
+- G3 (LOCKED D-TRADE-31, MVP): bỏ phiên không mất gì. Kho và RP giữ nguyên (LOCKED `Reputation.SkippedSessionRP`).
+- G4 (PROPOSED I-CFG-13, MVP): lúc bấm mở, host chụp lại số người đang online và Current Rank. Số tàu của phiên tính theo hai số đó và không đổi giữa phiên.
+- G5 (PROPOSED I-CFG-12, MVP): co-op cần cả nhóm Ready mới mở phiên. Trước lúc đó ai cũng sửa được menu chung.
+
+### B3. Menu và cam kết nguyên liệu
+
+- G6 (LOCKED D-TRADE-09, MVP): người chơi chọn loại sản phẩm và số lượng tối đa cho từng loại. Với họ Driftlife thì đặt số lượng theo từng phẩm cấp (PROPOSED I-C1-03). Loại bán được mở dần khi người chơi tìm ra nguyên liệu và mở chức năng, không cần Blueprint cho từng món, không khóa bằng Hạng cảng (PROPOSED I-C1-09).
+- G7 (REFERENCE, MVP): menu tối đa 4 loại. Đếm theo họ, một loài có 4 phẩm cấp chỉ chiếm một chỗ (LOCKED D-GDD-03). Số lượng tối thiểu mỗi loại là 1 (PROTOTYPE).
+- G8 (LOCKED D-TRADE-10, MVP): số lượng là trần cứng. Tàu đặt đơn thì giữ một suất, đơn hủy thì suất được trả lại. Đã bán cộng đang giữ không bao giờ vượt trần.
+- G9 (PROPOSED EC-01 của R05, MVP): dùng thành phẩm tồn kho trước, chỉ nạp nguyên liệu cho phần còn thiếu. Ví dụ menu 10 suất phế liệu, kho còn 3 thành phẩm từ phiên trước, người chơi chỉ nạp nguyên liệu cho 7 suất.
+- G10 (LOCKED D-TRADE-11, MVP): bấm mở phiên thì nguyên liệu của mọi suất cần chế bị trừ khỏi kho một lần và chuyển vào Fabricator. Chưa bấm thì chưa trừ gì.
+- G11 (PROPOSED EC-02 của R05, MVP): nhiều công thức dùng chung một nguyên liệu thì cộng dồn trước khi kiểm. Tổng vượt kho thì không mở được và màn hình chỉ rõ nguyên liệu nào thiếu bao nhiêu.
+- G12 (LOCKED D-TRADE-12, D-ST-02, MVP): hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Không hoàn lại Tally hay vật phẩm. Màn chuẩn bị luôn hiện câu cảnh báo này cạnh nút mở.
+- G13 (REFERENCE R05 EC-08, MVP): menu trống thì nút mở bị khóa. Bán đúng một loại là hợp lệ, không phải lỗi cần chặn.
+- G14 (PROPOSED, MVP): menu chốt lúc mở phiên, không sửa và không nạp thêm giữa phiên.
+
+Giữ suất và nguyên liệu luôn khớp nhau. Ở mọi thời điểm, với mỗi loại và phẩm cấp:
+
+`trần menu = đã bán + thành phẩm chưa bán + job đang chế + suất nguyên liệu còn trong máy`
+
+Nhờ vậy đơn nào đã nhận thì chắc chắn có đủ hàng hoặc nguyên liệu để làm. Đơn chỉ thất bại vì hết thời gian, không vì hết nguyên liệu.
+
+### B4. Tàu đến và đặt đơn
+
+- G15 (LOCKED D-TRADE-14, MVP): số tàu tiềm năng của phiên dao động quanh một mức trung bình. Mức trung bình theo tiến trình, Current Rank và số người. Tham chiếu 25 tàu cho 1 người, 34 tàu cho 2 người, dao động 15% (REFERENCE).
+- G16 (PROPOSED I-CFG-13, MVP): giờ đến rải theo một đường cong có kiểm soát, có đoạn thưa và đoạn dày để ra nhịp Balanced Pressure (LOCKED D-TRADE-36). Hình dạng đường cong, khoảng cách tối thiểu, số tàu dồn cùng lúc: TBD-24.
+- G17 (LOCKED D-TRADE-22, MVP): 3 dock, mỗi dock một tàu. Dock trống thì tàu chờ lâu nhất vào (cách chọn dock trống đầu tiên là PROTOTYPE).
+- G18 (REFERENCE, MVP): mọi dock bận thì tàu chờ ở ngoài. Tàu ngoài chưa đặt đơn, chưa chạy kiên nhẫn. Chờ quá lâu thì tàu bỏ đi, không đổi RP. Hàng chờ chứa 3 tàu, chờ tối đa 30 giây (PROPOSED, bản cũ 20 giây).
+- G19 (LOCKED D-TRADE-08, 13, MVP): tàu vào dock thì đặt đúng 1 sản phẩm, chọn ngẫu nhiên đồng đều trong các loại còn suất. Không xét giá, sở thích hay loại thương nhân.
+- G20 (LOCKED D-GDD-03, MVP): chọn hai bước. Bước một rút đều giữa các họ còn suất. Bước hai rút đều giữa các phẩm cấp còn suất của họ đó. Làm vậy để một loài có 4 phẩm cấp không bị gọi gấp bốn lần một loại phế liệu.
+- G21 (LOCKED D-TRADE-05, MVP): kiên nhẫn bắt đầu chạy khi tàu đặt đơn. Đặt đơn lúc đã vào dock xong là đề xuất của R05 (PROPOSED).
+- G22 (LOCKED D-TRADE-31, MVP): không còn loại nào còn suất thì tàu mới không đặt đơn và không bị tính thất bại. Suất được trả lại do một đơn hủy thì tàu tới sau gọi được.
+
+Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2 sao 2. Có 3 họ nên mỗi họ có một phần ba cơ hội. Tàu rút trúng Driftmoth thì mỗi phẩm cấp có một nửa cơ hội.
+
+### B5. Vòng đời một đơn hàng
+
+```mermaid
+stateDiagram-v2
+  [*] --> ChoNgoai: tàu tới, dock bận
+  [*] --> VaoDock: tàu tới, có dock trống
+  ChoNgoai --> VaoDock: có dock trống
+  ChoNgoai --> BoDi: chờ quá lâu, không phạt
+  VaoDock --> ChoHang: đặt đơn, giữ suất, kiên nhẫn chạy
+  ChoHang --> DichVuTruoc: tàu nhờ dịch vụ
+  DichVuTruoc --> ChoHang: xong, từ chối hoặc bỏ qua
+  ChoHang --> DaGiao: nhận đúng loại và phẩm cấp
+  DichVuTruoc --> DaGiao: đồng đội giao hàng
+  ChoHang --> DonThatBai: hết kiên nhẫn hoặc hết giờ
+  DichVuTruoc --> DonThatBai: hết kiên nhẫn hoặc hết giờ
+  DaGiao --> DichVuSau: tàu nhờ dịch vụ
+  DaGiao --> Roi: không nhờ gì
+  DichVuSau --> Roi: xong, từ chối, hết đồng hồ dịch vụ
+  DonThatBai --> Roi: trả suất, RP giảm cuối phiên
+  Roi --> CanReset: một số tàu làm kẹt khóa neo
+  Roi --> DockTrong
+  CanReset --> DockTrong: Dock Reset xong
+  BoDi --> [*]
+  DockTrong --> [*]
+```
+
+| Trạng thái | Đồng hồ nào chạy | Người chơi thấy |
+|---|---|---|
+| Chờ ngoài | Đồng hồ chờ ngoài, không phải kiên nhẫn | Tàu nhỏ ngoài cảng |
+| Vào dock | Không | Tàu trượt vào, kẹp neo đóng |
+| Chờ hàng | Kiên nhẫn của đơn | Bong bóng sản phẩm kèm phẩm cấp, thanh kiên nhẫn |
+| Dịch vụ trước | Vẫn là kiên nhẫn của đơn | Thêm biểu tượng dịch vụ, nút Nhận và Từ chối |
+| Đã giao | Không | Giá bay lên, thưởng bay riêng |
+| Dịch vụ sau | Đồng hồ dịch vụ riêng | Biểu tượng dịch vụ kèm vòng đếm khác màu |
+| Cần reset | Không | Khóa neo đỏ, dock chưa nhận tàu |
+
+### B6. Fabricator và hàng đợi
+
+- G23 (LOCKED D-TRADE-01, 03, MVP): Fabricator tự chế khi có đơn hợp lệ. Người chơi không bấm chế, không chọn món cho máy. Máy không chế trước khi có đơn.
+- G24 (LOCKED D-TRADE-02, 07, MVP): một máy, một sản phẩm mỗi lúc. Mỗi sản phẩm có thời gian chế riêng. Chương 1 thử 7 đến 20 giây (PROPOSED), bảng ở [vat-pham.md](vat-pham.md) mục 2.6. Dải mẫu cũ 3 đến 8 giây làm máy luôn nhanh hơn tàu tới.
+- G25 (LOCKED D-TRADE-04, PROPOSED I-CFG-14 cho cách tính, MVP): máy xét các đơn đang mở theo thứ tự đặt. Với mỗi loại và phẩm cấp, thành phẩm đang có và job đang chế được tính cho các đơn đặt sớm nhất trước. Đơn đầu tiên chưa có gì che là món máy chế tiếp.
+- G26 (LOCKED D-TRADE-21, MVP): thứ tự chế không ép thứ tự giao. Thành phẩm làm ra vì đơn của tàu này giao được cho tàu khác gọi đúng loại. Sau mỗi lần giao, máy tính lại G25 để không chế trùng và không bỏ sót.
+- G27 (LOCKED D-TRADE-06, MVP): đơn hủy thì yêu cầu chưa chế bị bỏ. Món đang chế dở vẫn chế cho xong và thành phẩm được giữ.
+- G28 (PROPOSED I-CFG-14, 15, MVP): trước khi bắt đầu một job, máy kiểm chỗ trên quầy và chỗ trong khay chất thải. Thiếu một trong hai thì máy đứng và hiện lý do. Quầy có 3 chỗ (REFERENCE).
+- G29 (PROPOSED, MVP): đơn gọi loại còn thành phẩm tồn kho thì thành phẩm đó ra quầy ngay, không qua chế, vẫn cần một chỗ trên quầy.
+- G30 (LOCKED D-TRADE-23, C8, MVP): đông người chơi thì máy không nhanh hơn.
+
+```mermaid
+stateDiagram-v2
+  [*] --> ChoMay: có đơn chưa được che (G25)
+  ChoMay --> Bo: đơn hủy hoặc đã có hàng khác che
+  ChoMay --> KiemCho: tới lượt, máy rảnh
+  KiemCho --> KiemCho: thiếu chỗ quầy hoặc khay chất thải đầy
+  KiemCho --> DangChe: giữ chỗ quầy và chỗ khay, dùng 1 suất nguyên liệu
+  DangChe --> TamDung: quá nhiệt, giữ tiến độ
+  TamDung --> DangChe: nhiệt xuống dưới ngưỡng chạy lại
+  DangChe --> TrenQuay: xong, cộng chất thải
+  DangChe --> VeKho: hết phiên, kết toán job đang chạy (I-CFG-17)
+  TrenQuay --> DaGiao: giao đúng tàu
+  TrenQuay --> VeKho: hết phiên
+  Bo --> [*]
+  DaGiao --> [*]
+  VeKho --> [*]
+```
+
+Ví dụ: Loose Bolt đặt phế liệu, rồi một tàu vội cũng đặt phế liệu và sắp hết kiên nhẫn. Phế liệu đầu tiên ra quầy, người chơi đem cho tàu vội. Máy tính lại, thấy Loose Bolt vẫn chưa có hàng nên chế tiếp một phế liệu nữa, đúng chỗ của Loose Bolt trong hàng đợi.
+
+Ca quầy bị nghẽn: 3 tàu bỏ đi sau khi hàng đã chế xong thì 3 chỗ quầy đầy hàng không ai gọi, và máy đứng vì không còn chỗ. Cạnh quầy có ô cất (LOCKED P-GDM-08, số ô TBD-27). Người chơi cầm một thành phẩm thừa bỏ vào ô cất thì món đó về phần tồn, chỗ quầy trống lại. Có tàu gọi đúng loại thì món ra quầy theo G29.
+
+### B7. Giao đúng, giao sai, cầm hàng
+
+- G31 (PROTOTYPE, MVP): mỗi người cầm 1 thành phẩm, đi không chậm lại. Đặt lại quầy được.
+- G32 (LOCKED D-TRADE-21, MVP): tàu nhận khi đúng loại và đúng phẩm cấp (phẩm cấp: PROPOSED I-C1-03). Tiền giá ghi ngay lúc giao, mỗi đơn chỉ quyết toán một lần (LOCKED `Delivery.DeliveryRewardTrigger`).
+- G33 (PROTOTYPE, MVP): giao sai thì tàu không nhận, hàng còn trên tay, không phạt.
+- G34 (REFERENCE R05 mục 04, MVP): tàu rời đi khi người chơi đang cầm hàng của nó thì hàng vẫn ở trên tay. Người chơi giao cho tàu khác gọi đúng loại hoặc đặt lại quầy.
+
+### B8. Kiên nhẫn
+
+- G35 (LOCKED D-TRADE-05, 18, MVP): mỗi đơn có một đồng hồ kiên nhẫn, chạy từ lúc đặt tới lúc nhận hàng. Dịch vụ trước giao không làm đồng hồ dừng.
+- G36 (LOCKED D-TRADE-18, MVP): giao hàng xong thì đồng hồ đơn tắt. Nếu tàu nhờ dịch vụ sau giao thì dịch vụ có đồng hồ riêng. Dịch vụ sau giao hỏng không lấy lại tiền hàng.
+- G37 (REFERENCE R05, MVP): thanh kiên nhẫn có ba mức nhìn là thường, cảnh báo, nguy cấp. Thử 45 giây cho mọi tàu, lệch 15% giữa các tàu (PROPOSED). Hai ngưỡng đổi mức nhìn: TBD-23. Mốc cũ 60, 45, 30 giây theo từng loại tàu không dùng ở chương 1.
+- G38 (LOCKED D-TRADE-31, MVP): hết kiên nhẫn trước khi nhận hàng thì đơn thất bại. Tàu rời, suất được trả lại, RP giảm lúc kết toán. Không mất Tally, không mất thành phẩm.
+
+### B9. Bảy hoạt động
+
+Cả bảy thuộc MVP (LOCKED D-TRADE-16, K14). Mọi thao tác diễn ra tại chỗ với UI nhỏ cạnh nhân vật hoặc thiết bị, thời gian cảng không dừng (LOCKED D-TRADE-29). Số PROTOTYPE trong các bảng dưới lấy từ giá trị mặc định của Master Config, chưa thử trên build. Phần chưa có số thuộc TBD-25.
+
+| Nhóm | Hoạt động | Trả lại cho người chơi |
+|---|---|---|
+| Lõi | Delivery | Tiền hàng, tip, RP |
+| Bảo trì | Waste Disposal, Cooling, Dock Reset | Máy và dock tiếp tục chạy. Không trả Tally |
+| Dịch vụ trả tiền | Recharging, Hull Repair, Diagnostics | Tiền dịch vụ, RP |
+
+#### B9.1 Delivery (giao hàng)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Hoạt động chính, nối Fabricator với tàu. Người chơi chọn cứu tàu nào trước |
+| Xuất hiện khi | Có thành phẩm trên quầy và có tàu đang gọi đúng loại. Mở từ tutorial (PROPOSED I-CFG-19) |
+| Các bước | 1. Đọc bong bóng trên tàu. 2. Tới quầy, bấm lấy 1 thành phẩm. 3. Đi qua lối giữa tới dock. 4. Bấm giao |
+| Thành công | Tàu nhận hàng, tiền giá vào ví, tip theo kiên nhẫn còn lại, đơn tính vào RP (LOCKED D-TRADE-21, 30) |
+| Thất bại | Đơn hết kiên nhẫn trước khi nhận hàng (G38). Giao sai loại không phải thất bại (G33) |
+| Từ chối | Không có nút từ chối đơn chính. Người chơi chỉ có thể không giao, khi đó đơn thất bại |
+| Co-op | Hai người cùng bấm lấy một món thì host xác nhận người tới trước, người kia tay vẫn trống. Hai người giao hai món cho cùng một tàu thì món tới trước được nhận, món sau ở lại tay |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `Delivery.CarryCapacity` | 1 | PROTOTYPE |
+| `Delivery.CarryMovementMultiplier` | 1 | PROTOTYPE |
+| `Delivery.CanReturnProduct` | true | PROTOTYPE |
+| `Delivery.ProductMatchingMode` | ExactTradeProductID | LOCKED |
+| `Delivery.WrongDeliveryConsumesItem` | false | PROTOTYPE |
+| `Delivery.PickupDuration` | trống | TBD |
+| `Delivery.DeliveryDuration` | trống | TBD |
+
+#### B9.2 Waste Disposal (nén chất thải)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Cho sản xuất một cái giá phải dọn. Người chơi chọn dọn sớm lúc rảnh hay để dồn rồi bị chặn lúc cao điểm |
+| Xuất hiện khi | Mỗi job chế xong cộng chất thải vào khay (PROPOSED I-CFG-15). Mở ở giai đoạn 1 |
+| Các bước | 1. Tới máy nén ở khu bảo trì. 2. Giữ phím tới khi vòng đầy. 3. Khay trống lại |
+| Thành công | Khay giảm theo `WasteRemovedPerCycle`, máy chạy tiếp nếu đang bị chặn. Không thưởng Tally, không ra vật phẩm (LOCKED `Waste.DisposalTallyReward`) |
+| Thất bại | Không có trạng thái thua. Khay không còn chỗ cho job kế tiếp thì máy không bắt đầu job mới. Job đang chạy vẫn xong vì đã giữ chỗ trước |
+| Từ chối | Bỏ mặc được, cái giá là máy đứng. Thả phím giữa chừng thì làm lại từ đầu |
+| Co-op | Một người nén mỗi lúc. Người kia tranh thủ giao hàng còn trên quầy |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `Waste.WasteCapacity` | 100 điểm | PROTOTYPE |
+| `Waste.DefaultWastePerProduct` | 10 điểm | PROTOTYPE |
+| `Waste.WarningThreshold` | 0.7 | PROTOTYPE |
+| `Waste.CriticalThreshold` | 0.9 | PROTOTYPE |
+| `Waste.DisposalDuration` | 2.5 giây | PROTOTYPE |
+| `Waste.WasteRemovedPerCycle` | 100 điểm | PROTOTYPE |
+| `Waste.InterruptPolicy` | ResetIncomplete | PROTOTYPE |
+| `Waste.ConcurrentDisposalLimit` | 1 người | PROTOTYPE |
+| `Waste.DisposalTallyReward` | 0 | LOCKED |
+| `TradeProduct.WasteGenerated` | 10 cho mọi sản phẩm, bằng mặc định | PROPOSED |
+
+#### B9.3 Cooling (làm mát Fabricator)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Nhiệt phạt việc chạy máy liên tục. Khác Waste ở chỗ nhiệt tăng theo thời gian chạy, tự giảm khi máy nghỉ và làm máy chậm dần trước khi dừng hẳn |
+| Xuất hiện khi | Máy chạy thì nhiệt tăng từng giây, máy nghỉ thì tự nguội (PROPOSED I-CFG-15). Mở ở giai đoạn 1 |
+| Các bước | 1. Thấy máy đỏ hoặc nghe tiếng rít. 2. Tới van làm mát ở khu bảo trì. 3. Giữ phím, nhiệt tụt dần. 4. Thả lúc nào cũng được, phần đã hạ giữ nguyên |
+| Thành công | Nhiệt xuống dưới mức cảnh báo, máy về tốc độ thường |
+| Thất bại | Nhiệt chạm ngưỡng quá nhiệt thì job đang chạy tạm dừng, giữ tiến độ. Nhiệt xuống dưới ngưỡng chạy lại thì tiếp tục. Không hỏng hàng, không mất nguyên liệu |
+| Từ chối | Bỏ mặc được. Máy chậm lại rồi dừng, tự nguội và tự chạy lại |
+| Co-op | Một người làm mát mỗi lúc, làm được cả khi máy đang chạy |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `Cooling.MaxHeat` | 100 | PROTOTYPE |
+| `Cooling.DefaultHeatGainPerActiveSecond` | 3 mỗi giây | PROTOTYPE |
+| `Cooling.PassiveCoolingRate` | 1 mỗi giây khi nghỉ | PROTOTYPE |
+| `Cooling.ManualCoolingRate` | 15 mỗi giây | PROTOTYPE |
+| `Cooling.HeatWarningThreshold` | 60 | PROTOTYPE |
+| `Cooling.OverheatThreshold` | 100 | PROTOTYPE |
+| `Cooling.ResumeHeatThreshold` | 70 | PROTOTYPE |
+| `Cooling.ManualCoolingWhileProducing` | true | PROTOTYPE |
+| `Cooling.ConcurrentCoolingLimit` | 1 người | PROTOTYPE |
+| `TradeProduct.HeatGenerated` | 0 cho mọi sản phẩm. Nhiệt chỉ tính theo thời gian máy chạy | PROPOSED |
+
+Rủi ro R05 nêu: Waste và Cooling có thể cho cùng một cảm giác "tới khu bảo trì rồi giữ phím". Playtest từng hoạt động riêng trước khi ghép.
+
+#### B9.4 Dock Reset (mở lại khóa neo)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Dock là tài nguyên. Kéo người chơi ra phía dock vào lúc họ muốn ở gần máy |
+| Xuất hiện khi | Một số tàu rời đi để lại khóa neo kẹt, cả khi giao xong và khi đơn thất bại (PROTOTYPE). Mở ở giai đoạn 2 |
+| Các bước | 1. Thấy khóa neo đỏ. 2. Tới dock đó. 3. Giữ phím ngắn. 4. Khóa xanh, dock nhận tàu |
+| Thành công | Dock trống, tàu chờ ngoài vào ngay |
+| Thất bại | Không có. Chưa reset thì dock chưa nhận tàu mới |
+| Từ chối | Bỏ mặc được. Cảng chỉ còn 2 dock chạy, tàu chờ ngoài có thể bỏ đi, không đổi RP |
+| Co-op | Mỗi dock một người reset. Hai dock kẹt thì hai người làm song song được |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `DockReset.DefaultResetChance` | 0.25 | PROTOTYPE |
+| `DockReset.ResetInteractionDuration` | 1.5 giây | PROTOTYPE |
+| `DockReset.ResetOnSuccessfulDeparture` | true | PROTOTYPE |
+| `DockReset.ResetOnFailedDeparture` | true | PROTOTYPE |
+| `DockReset.ConcurrentResetLimitPerDock` | 1 người | PROTOTYPE |
+| `Ship.DockResetChance` | Chưa đặt riêng, mọi tàu dùng mặc định 0.25 | PROPOSED |
+
+#### B9.5 Recharging (nạp năng lượng cho tàu)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Dịch vụ ngắn, đòi canh nhịp. Hợp lúc đang chờ máy chế xong |
+| Xuất hiện khi | Tàu ở dock nhờ nạp, trước hoặc sau khi nhận hàng. Mở ở giai đoạn 2 |
+| Các bước | 1. Bấm Nhận ở dock. 2. Giữ phím, thanh năng lượng dâng. 3. Thả phím khi thanh nằm trong vùng sáng |
+| Thành công | Thả đúng vùng: nhận tiền dịch vụ, RP tăng cuối phiên |
+| Thất bại | Thả sai vùng thì làm lại từ đầu sau một nhịp ngắn, chưa phải thất bại. Hết đồng hồ khi đã Nhận mà chưa xong thì tính thất bại |
+| Từ chối | Bấm Từ chối: không phạt tiền, không phạt RP (LOCKED D-TRADE-19) |
+| Co-op | Một người làm một tàu. Người kia vẫn giao hàng cho chính tàu đó được |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `Recharging.ChargeFillSpeed` | 0.4 thanh mỗi giây | PROTOTYPE |
+| `Recharging.ChargeTargetCenter` | 0.75 | PROTOTYPE |
+| `Recharging.ChargeTargetWidth` | 0.18 | PROTOTYPE |
+| `Recharging.RequiredSuccessfulCycles` | 1 | PROTOTYPE |
+| `Recharging.RetryAllowed` | true | PROTOTYPE |
+| `Recharging.RetryDelay` | 0.5 giây | PROTOTYPE |
+| `Recharging.WrongReleasePolicy` | RestartCycle | PROTOTYPE |
+| `Recharging.TargetVariation` | trống | TBD |
+
+#### B9.6 Hull Repair (vá vỏ tàu)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Dịch vụ dài hơn, đòi di chuyển quanh tàu. Người chơi cân xem có đủ thời gian không trước khi nhận |
+| Xuất hiện khi | Tàu ở dock nhờ vá, có vài điểm hư đánh dấu sẵn. Mở ở giai đoạn 2 |
+| Các bước | 1. Bấm Nhận. 2. Tới một điểm hư, giữ phím tới khi kín. 3. Lặp lại cho các điểm còn lại, thứ tự tùy ý |
+| Thành công | Mọi điểm kín: nhận tiền dịch vụ, RP tăng cuối phiên. Không tốn vật liệu |
+| Thất bại | Đã Nhận mà hết đồng hồ khi còn điểm hở. Điểm đã vá giữ nguyên nếu người chơi rời ra rồi quay lại |
+| Từ chối | Không phạt (LOCKED D-TRADE-19) |
+| Co-op | Hai người vá hai điểm khác nhau của cùng một tàu được (PROPOSED). Thưởng vẫn một lần |
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `HullRepair.MinDamagePoints` | 2 điểm | PROTOTYPE |
+| `HullRepair.MaxDamagePoints` | 4 điểm | PROTOTYPE |
+| `HullRepair.RepairDurationPerPoint` | 1.2 giây | PROTOTYPE |
+| `HullRepair.RequiredRepairOrder` | false | PROTOTYPE |
+| `HullRepair.ProgressPersistence` | KeepCompletedPoints | PROTOTYPE |
+| `HullRepair.DamageAnchorIDs` | trống | TBD |
+
+#### B9.7 Diagnostics (chẩn đoán)
+
+| Mục | Nội dung |
+|---|---|
+| Mục đích | Dịch vụ đọc và chọn, không đòi giữ phím. Đổi nhịp khỏi các việc tay chân |
+| Xuất hiện khi | Tàu ở dock nhờ kiểm tra. Độc lập với Hull Repair. Mở ở giai đoạn 2 |
+| Các bước | 1. Bấm Nhận. 2. Xem 6 module kèm tín hiệu. 3. Chọn module có tín hiệu bất thường |
+| Thành công | Chọn đúng: nhận tiền dịch vụ, RP tăng cuối phiên |
+| Thất bại | Chọn sai thì có báo sai và một nhịp chờ, rồi chọn lại được. Hết đồng hồ khi đã Nhận mà chưa đúng thì thất bại |
+| Từ chối | Không phạt (LOCKED D-TRADE-19) |
+| Co-op | Một người thao tác, người kia đứng gần thấy cùng bảng tín hiệu để góp lời (PROPOSED) |
+
+Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I-CFG-16). Module lỗi khác module thường ở cả hình và nhịp, không chỉ ở màu.
+
+| Tham số | Giá trị | Nhãn |
+|---|---|---|
+| `Diagnostics.DisplayedModuleCount` | 6 | PROTOTYPE |
+| `Diagnostics.MinFaultyModuleCount` | 1 | PROTOTYPE |
+| `Diagnostics.MaxFaultyModuleCount` | 1 | PROTOTYPE |
+| `Diagnostics.WrongSelectionPolicy` | RetryWithFeedback | PROTOTYPE |
+| `Diagnostics.WrongSelectionDelay` | 0.5 giây | PROTOTYPE |
+| `Diagnostics.AnomalyIntensity` | trống | TBD |
+| `Diagnostics.SignalUpdateRate` | trống | TBD |
+
+### B10. Dịch vụ theo giai đoạn
+
+- G39 (LOCKED D-TRADE-17, MVP): tàu nhờ dịch vụ lần lượt, trước hoặc sau khi nhận hàng, không bao giờ hai việc cùng lúc. Đề xuất prototype là tối đa 1 lần trước và 1 lần sau (PROTOTYPE), cả ba loại đều có thể ở cả hai chỗ.
+- G40 (LOCKED D-TRADE-18, MVP): trước giao hàng dùng chung đồng hồ của đơn. Sau giao hàng dùng đồng hồ riêng.
+- G41 (LOCKED D-TRADE-19, MVP): người chơi từ chối được, không mất tiền, không mất RP. Từ chối trước giao thì tàu tiếp tục chờ hàng. Từ chối sau giao thì tàu rời đi.
+- G42 (PROPOSED I-CFG-16, MVP): mỗi dịch vụ có trạng thái rõ là Mời, Đã nhận, Xong, Từ chối, Thất bại. Chỉ Đã nhận mới có thể thành Thất bại.
+- G43 (PROPOSED, MVP): không bấm gì thì tính như từ chối, không phạt.
+- G44 (PROPOSED, MVP): dịch vụ đã nhận mà thất bại mất 2 RP. Tàu nhờ trước khi giao 15%, sau khi giao 25%. Mỗi dịch vụ xong trả 20 Tally. Trọng số ba loại dịch vụ: TBD-26.
+- G45 (LOCKED D-TRADE-15, MVP): chỉ loại dịch vụ đã mở theo B11 mới xuất hiện.
+
+| Tình huống | Đồng hồ | Tiền hàng | RP | Tàu làm gì |
+|---|---|---|---|---|
+| Từ chối trước giao | Kiên nhẫn chạy tiếp | Chưa có | Không đổi | Chờ hàng |
+| Xong trước giao | Kiên nhẫn chạy tiếp | Chưa có, tiền dịch vụ ghi ngay | Tăng | Chờ hàng |
+| Từ chối sau giao | Tắt | Giữ nguyên | Không đổi | Rời, có thể kẹt khóa neo |
+| Xong sau giao | Tắt | Giữ nguyên, thêm tiền dịch vụ | Tăng | Rời |
+| Đã nhận, hết đồng hồ sau giao | Hết | Giữ nguyên | Giảm 2 (PROPOSED) | Rời |
+
+Ví dụ: tàu vội vừa vào dock, nhờ vá vỏ 4 điểm trong lúc chờ quặng. Người chơi thấy kiên nhẫn đã vào mức cảnh báo nên bấm Từ chối, chạy đi lấy quặng. Tàu nhận quặng, không ai bị phạt.
+
+### B11. Mở dần bảy hoạt động
+
+- G46 (LOCKED D-TRADE-15, D-C1-04, MVP): hoạt động mở theo tình huống hoặc mốc có nghĩa. Không theo số ngày, không theo Hạng cảng.
+- G47 (LOCKED D-GDD-04, MVP): thứ tự mở ở bảng dưới, giai đoạn 2 và 3 cũ gộp làm một. Điều kiện chuyển giai đoạn là PROPOSED (TBD-28).
+- G48 (PROPOSED, MVP): giai đoạn mới bắt đầu từ phiên kế tiếp, không bật giữa phiên. Hoạt động chưa mở thì tắt hẳn: chưa mở Waste thì khay không đầy, chưa mở Cooling thì máy không nóng, chưa mở Dock Reset thì khóa neo không kẹt.
+
+| Giai đoạn | Hoạt động mở thêm | Điều kiện đề xuất | Câu dẫn trong game |
+|---|---|---|---|
+| Tutorial | Delivery | Phiên đầu tiên | Tikko đặt đơn đầu |
+| 1 | Waste Disposal, Cooling | Xong tutorial | Linh báo máy đã chạy hết công suất |
+| 2 | Dock Reset, Recharging, Hull Repair, Diagnostics | Đã nén chất thải và đã làm mát ít nhất một lần | Tàu lạ mặt bắt đầu ghé nhiều hơn |
+
+Người chơi gặp đủ bảy hoạt động từ phiên thứ ba kể cả tutorial, tức trong chương 1. Phiên đầu của giai đoạn 2 chỉ giới thiệu mỗi loại dịch vụ một lần, từng loại một, để không dồn bốn thứ mới cùng lúc (PROPOSED).
+
+### B12. Tutorial
+
+- G49 (LOCKED D-C1-01, 02, 03, 07, MVP): KH06 và KH07 cùng Hoạt động là mốc C1.7, phiên hướng dẫn mở được. Giao thành công đơn hướng dẫn là mốc C1.8, khi đó bốn việc xảy ra: Tikko đưa manh mối Scrapmaw, Shop bán Van tiết lưu, Night Expedition mở, các phiên sau dùng luật thường. Không cần thêm số ngày, số phiên hay Hạng cảng.
+- G50 (PROPOSED I-C1-06, MVP): đơn đầu được thiết kế sẵn, điều kiện chuẩn bị nói rõ, thử lại được.
+- G51 (PROPOSED, MVP): phiên tutorial chọn sẵn một loại phế liệu CGO-101, số lượng 1, một tàu là TA01. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko nói một câu và đặt lại đúng đơn đó, không trừ RP. Hết giờ mà chưa giao thì Tikko quay lại ở phiên sau. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
+- G52 (PROTOTYPE): thu nhập tutorial trong mô hình của gói là 60 Tally, không phải mức thưởng cứng.
+
+Các bước người chơi học: đọc cảnh báo mất nguyên liệu, mở phiên, nhìn bong bóng, nhìn máy chế, lấy hàng, giao, đọc báo cáo. Lời và nhịp dẫn do gd-ux và gd-story viết.
+
+### B13. Bố cục cảng
+
+- G53 (LOCKED D-TRADE-22, MVP): 3 dock xếp chữ U, đối diện Fabricator và khu bảo trì, lối đi chung ở giữa.
+- G54 (LOCKED P-GDM-04, MVP): trục từ Fabricator tới dock chạy ngang màn, theo lời Lead 2026-12-20 "Ngang màn như UI-40". Trên camera isometric đó là hướng (+X, -Z).
+- G55 (REFERENCE R05 mục 07, MVP): cả cảng nằm trong một khung camera nếu được. Dịch vụ làm ngay tại dock. Thiết bị bảo trì sát Fabricator. Không đặt vật cản chỉ để kéo dài đường đi.
+- G56 (TBD-20, TBD-24, MVP): khoảng cách, bề rộng lối đi, vị trí tương tác chưa có số, đo bằng greybox.
+
+```mermaid
+flowchart LR
+  subgraph TRAI["Đầu trái màn hình: khu máy"]
+    direction TB
+    M1["Van làm mát"]
+    F["Fabricator"]
+    Q["Quầy thành phẩm 3 chỗ và ô cất"]
+    M2["Máy nén chất thải"]
+  end
+  L(("Lối đi chung ở giữa"))
+  subgraph PHAI["Chữ U mở về phía Fabricator"]
+    direction TB
+    D1["Dock 1, cạnh trên"]
+    D2["Dock 2, đáy chữ U, đối diện máy"]
+    D3["Dock 3, cạnh dưới"]
+  end
+  M1 --- F
+  F --- Q
+  Q --- M2
+  Q === L
+  L === D1
+  L === D2
+  L === D3
+```
+
+| Điều greybox phải trả lời | Vì sao |
+|---|---|
+| Cảng có vừa một khung ở mức zoom gần nhất không. Khung nhìn mặt phẳng là 17,8 u ngang màn và 14,1 u dọc màn (REFERENCE, `ky-thuat.md` phần camera) | Người chơi phải thấy cả 3 dock và máy cùng lúc |
+| Tàu ở dock 3 nằm phía gần camera có che lối đi không | Vật gần camera vẽ đè lên vật xa. Tàu dock 3 cần nằm thấp hơn mép sàn, hạ thân tàu hoặc mờ đi khi che người chơi |
+| Quãng từ quầy tới dock 1, 2, 3 chênh nhau bao nhiêu | Dock 2 xa nhất thì tàu ở đó khó phục vụ hơn, chênh nhiều quá thành bất công |
+| Hai người đi ngược chiều có đọc được nhau không khi không va chạm | Co-op |
+
+### B14. Hết giờ và đóng phiên
+
+- G57 (LOCKED D-TRADE-20, MVP): hết giờ thì dừng bán ngay. Không giao thêm được, không nhận tàu mới, không bắt đầu job mới. Mọi tàu rời cảng.
+- G58 (LOCKED D-TRADE-12, 20, MVP): thành phẩm trên quầy, trên tay và trong phần tồn về kho. Nguyên liệu nạp mà chưa dùng mất 100%.
+- G59 (PROPOSED I-CFG-17, MVP): job đang chế lúc hết giờ được tính là xong, thành phẩm về kho, không bán trong phiên này.
+- G60 (PROPOSED EC-04 của R05, MVP): đơn đã nhận mà chưa giao lúc hết giờ tính là đơn thất bại. Tàu ngoài chưa đặt đơn thì không tính.
+- G61 (LOCKED P-GDM-10, MVP): có một mốc ngừng nhận đơn mới trước khi hết giờ, để người chơi không bị phạt vì đơn không thể kịp. Thử ở giây 270 của phiên (PROPOSED).
+- G62 (PROPOSED, MVP): phiên đóng sớm khi mọi tàu đã rời và không còn tàu nào có thể tới hoặc có thể gọi hàng. Kết toán như lúc hết giờ.
+
+```mermaid
+flowchart TD
+  A["Hết giờ, hoặc không còn tàu nào có thể gọi hàng"] --> B["Khóa thao tác bán, tàu rời dock"]
+  B --> C["Đơn đã nhận chưa giao: thất bại"]
+  C --> D["Bỏ các yêu cầu chưa chế"]
+  D --> E["Job đang chế: tính là xong"]
+  E --> F["Mọi thành phẩm về kho"]
+  F --> G["Xóa nguyên liệu nạp còn dư"]
+  G --> H["Cộng RP, tính lại Current Rank và Highest Rank"]
+  H --> I["Báo cáo và lưu"]
+```
+
+Ba bước E, F, G chạy trong cùng một giao dịch ở host. Rớt mạng giữa chừng không được mất hàng hay nhân đôi hàng.
+
+### B15. Báo cáo cuối phiên
+
+| Phần | Hiện gì | Phạm vi |
+|---|---|---|
+| Tiền | Tiền hàng, tip, tiền dịch vụ, tổng Tally | MVP |
+| Khách | Số đơn giao xong trên số đơn đã nhận, số tàu bỏ đi từ hàng chờ | MVP |
+| Hàng | Đã bán, thành phẩm về kho, suất nguyên liệu bị mất theo từng loại | MVP |
+| Dịch vụ | Xong trên số đã nhận, theo từng loại | MVP |
+| Uy tín | RP trước, thay đổi, sau. Current Rank và Highest Rank | MVP |
+| Lời thương nhân | Một câu của một tàu trong phiên (gd-story) | MVP |
+| Lương và nợ | Lương thuyền viên, nợ còn lại | Sau MVP |
+
+- G63 (PROPOSED, MVP): báo cáo nói rõ một nguyên nhân làm mất nhiều nhất trong phiên, ví dụ "Máy dừng 24 giây vì quá nhiệt". Mục đích là để người chơi hiểu vì sao thua đơn (LOCKED D-TRADE-36).
+- G64 (REFERENCE R05, MVP): số trên báo cáo khớp đúng kho, ví và RP. Tổng Tally trên báo cáo không phải lợi nhuận vì chưa trừ giá trị nguyên liệu, nên không gọi là "lãi".
+- G65 (REFERENCE K23, MVP): game tự lưu sau báo cáo.
+
+### B16. Uy tín và Hạng cảng
+
+- G66 (LOCKED D-TRADE-31, K15, MVP): RP tăng hoặc giảm theo kết quả phiên và có thể tụt hạng.
+- G67 (PROPOSED I-CFG-18, MVP): RP cộng một lần lúc kết toán. Hạng không đổi giữa phiên.
+- G68 (LOCKED D-TRADE-32, MVP): Current Rank ảnh hưởng số tàu, cơ hội gặp một số thương nhân và tần suất nhờ dịch vụ. Highest Rank giữ mọi quyền đã mở, tụt hạng không mất.
+- G69 (LOCKED D-ECO-01, D-C1-02, 03, MVP): Hạng cảng không khóa truyện, van, boss, chương hay công thức bán bắt buộc.
+- G70 (PROPOSED I-CFG-18, MVP): RP không xuống dưới 0 và luôn có một mức tàu tối thiểu, để người chơi tụt hạng vẫn gỡ lại được. Mức tối thiểu thử 18 tàu một phiên (PROPOSED).
+
+| Việc | RP | Nhãn |
+|---|---|---|
+| Giao xong một đơn | +2 | REFERENCE |
+| Giao nhanh | +1 thêm | REFERENCE, định nghĩa "nhanh" là TBD-26 |
+| Xong một dịch vụ | +1 | REFERENCE |
+| Đơn đã nhận mà thất bại | -4 | REFERENCE |
+| Dịch vụ đã nhận mà thất bại | -2 | PROPOSED |
+| Từ chối dịch vụ | 0 | LOCKED D-TRADE-19 |
+| Bỏ phiên, tàu chưa đặt đơn bỏ đi | 0 | REFERENCE |
+
+| Hạng | RP cần | Nhãn |
+|---|---|---|
+| 1 | 0 | REFERENCE |
+| 2 | 70 | REFERENCE |
+| 3 | 150 | REFERENCE |
+| 4 | 300 | REFERENCE |
+| 5 | 500 | REFERENCE |
+
+| Đổi theo Current Rank | Giữ theo Highest Rank |
+|---|---|
+| Số tàu trung bình mỗi phiên | Quyền lợi tùy chọn ở Shop |
+| Cơ hội gặp thương nhân hiếm | Loại sản phẩm, thiết bị cảng và nâng cấp tùy chọn đã mở |
+| Tần suất nhờ dịch vụ | Số chỗ thuyền viên thuê (Sau MVP) |
+
+Quyền cụ thể ở từng hạng chưa có danh sách: TBD-28. Ở MVP không quyền nào được là điều kiện bắt buộc.
+
+### B17. Tiền trong phiên
+
+- G71 (LOCKED D-TRADE-30, D-ECO-03, MVP): mỗi loại và phẩm cấp có một giá cố định. Không đổi theo ngày, theo tàu, theo hạng hay theo số người.
+- G72 (REFERENCE R05, MVP): tip khi giao tăng theo phần kiên nhẫn còn lại. Chương 1 thử 25% giá sản phẩm nhân phần kiên nhẫn còn lại (PROPOSED), do gd-economy giữ ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md).
+- G73 (LOCKED K18, MVP): mọi Tally vào ví chung. Phiên tệ nhất là phiên không có thu nhập, không bao giờ trừ Tally đang có.
+
+### B18. Hồ sơ hành vi của tàu
+
+Mọi tàu theo đúng luật B4 đến B10. Bảng này chỉ cho cách nói, dáng và gợi ý nhịp. Ngoại hình và biểu cảm ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md), lời thoại do gd-story.
+
+| ID | Tính cách và cách nói trong phiên | Nhịp kiên nhẫn (REFERENCE) | Phạm vi |
+|---|---|---|---|
+| TA01 | Tikko tò mò, mê đồ Trái Đất và hiểu sai công dụng. Nhận hàng gì cũng đoán xem để làm gì. Chờ lâu thì lẩm bẩm, không gắt | Dài | MVP |
+| TA02 | Câu ngắn, luôn đang trễ. Nhận hàng là đi, không chào | Ngắn | MVP |
+| TA03 | Bram to tiếng, hay than thở, xin thêm một chút gì đó | Vừa | Sau MVP |
+| TA04 | Ilsume có chuỗi lễ chào dài trước khi đặt đơn. Tàu vào dock lâu hơn, kiên nhẫn chỉ chạy sau khi đặt đơn (G21) | Dài | Sau MVP |
+| TA05 | Vaeth quan tâm sinh vật còn sống hơn Tally. Buồn ra mặt khi được giao mẫu chết, vẫn nhận | Vừa | Sau MVP |
+| TA06 | Dromm ít lời, nói bằng ánh nhìn. Bong bóng vẫn hiện rõ món cần | Vừa | Sau MVP |
+| TA07 | Elias Vance dò hỏi vị trí các xác trạm | Dài | Sau MVP |
+| TA08 | Maro lịch sự, sạch bất thường giữa cảng lấm lem. Hỏi về các thương hội Sennari ghé Ember | Dài | Sau MVP |
+| TA09 | Người đưa hàng nói theo mẫu, không chuyện trò | Ngắn | Sau MVP |
+| TA10 | Nhem nói câu ngắn hai vế, dè dặt. Giao xong có thể kể một tin trên The Lattice | Vừa | Sau MVP |
+| TA11 | Người của The Kindling nói mật ngữ, luôn nhìn quanh | Dài | Sau MVP |
+
+- G74 (REFERENCE, Sau MVP): tàu đang giữ một mốc truyện (TA03 cho mốc C2.3, TA06 cho C3.2, TA08 cho C3.3, TA11 cho C4.7 và C5.2) chắc chắn có mặt một lần trong mỗi phiên cho tới khi mốc đó xong, tối đa 2 tàu như vậy mỗi phiên. Tàu truyện vẫn gọi hàng ngẫu nhiên theo G19 như mọi tàu. Người chơi không được báo trước. Bỏ phiên thì không mất mốc.
+- G75 (LOCKED D-C1-02, MVP): TA01 chắc chắn có mặt trong phiên tutorial.
+- G76 (REFERENCE, Sau MVP): TA11 đặt đơn thường. Truyện đếm số đơn đã giao xong cho TA11, ngưỡng TBD ở [cot-truyen.md](cot-truyen.md) mục 3. Gói tin STY-701 đi kèm món hàng giao, không cần thao tác thêm ở cảng.
+- G77 (REFERENCE, Sau MVP): TA04 và TA08 không ghé Ember nữa sau mốc C3.8.
+- G78 (REFERENCE, Sau MVP): cảnh truyện nổ ra trong phiên chỉ hiện lời bong bóng, cảnh đầy đủ phát sau báo cáo. Đồng hồ phiên không dừng.
+
+### B19. Ví dụ một phiên
+
+Số trong ví dụ là REFERENCE hoặc PROTOTYPE của gói ghép lại để minh họa. Đây không phải kết quả đo.
+
+Việt chơi một mình. Phiên thường đầu tiên, giai đoạn 1 nên có Waste và Cooling, chưa có dịch vụ.
+
+1. Chuẩn bị. Menu 22 suất, 4 loại: phế liệu 8, quặng 6, băng 6, Driftmoth sống 2 sao 2. Kho còn 3 phế liệu thành phẩm từ trước nên Việt chỉ nạp nguyên liệu cho 19 suất. Việt giữ lại phần quặng còn thiếu để sửa đồ, không nạp hết.
+2. Giây 5. Loose Bolt vào dock 1, gọi phế liệu. Có hàng tồn nên món ra quầy ngay. Việt giao, còn gần đầy kiên nhẫn, tip cao.
+3. Giây 40. Hai tàu vào gần nhau, gọi quặng và băng. Máy chế quặng trước vì đơn quặng tới sớm hơn.
+4. Giây 95. Máy ở mức cảnh báo nhiệt, khay chất thải 70%. Cả 3 dock có tàu. Việt giao xong món trên quầy rồi mới giữ van làm mát 2 giây, máy trở lại tốc độ thường.
+5. Giây 130. Một tàu vội gọi băng, trong khi băng vừa chế xong là cho tàu khác. Việt đem cho tàu vội trước. Máy tự xếp lại một băng cho tàu kia.
+6. Giây 170. Khay đầy, máy đứng. Việt đang ở dock 3 nên chạy về nén mất vài giây. Hai tàu hết kiên nhẫn trong lúc đó, một món quặng làm xong không còn ai gọi.
+7. Giây 225. Không còn tàu mới. Việt giao nốt.
+8. Giây 300. Còn một tàu chưa giao, một Driftmoth đang chế dở.
+
+| Kết toán | Phép tính | Kết quả |
+|---|---|---|
+| Đơn đã nhận | 18 giao xong, 3 hết kiên nhẫn, 1 chưa giao lúc hết giờ | 22 |
+| Tiền hàng | 18 x 65 Tally (giá trung bình mô hình) | 1.170 Tally |
+| Tip | 15% (giả định mô hình) | khoảng 176 Tally |
+| Thành phẩm về kho | 1 quặng trên quầy, 1 Driftmoth từ job đang chế | 2 |
+| Nguyên liệu mất | 22 - 18 - 2 | 2 suất |
+| RP | 18 x 2, cộng 10 đơn giao nhanh, trừ 4 x 4 | +30 |
+
+## Phần C. Sau MVP
+
+Phần này giữ thiết kế để kiến trúc chừa đủ chỗ ngay từ đầu. Không sản xuất trong MVP, không điều kiện nghiệm thu MVP nào phụ thuộc vào nó.
+
+### C1. Thuyền viên thuê
+
+- S1 (LOCKED D-TRADE-35, K36, Sau MVP): MVP làm tay toàn bộ. Tuyển, AI, lương, nợ đều ở sau.
+- S2 (LOCKED D-TRADE-24, 27, Sau MVP): tuyển qua khoang liên lạc bằng Tally. Ứng viên và lộ trình kỹ năng là nhân vật thiết kế sẵn, chọn từ danh sách. Tách khỏi người cứu theo truyện. Đăng tin rồi ngày sau có ứng viên là PROPOSED.
+- S3 (LOCKED D-TRADE-25, Sau MVP): thuyền viên tự tìm việc hợp kỹ năng, người chơi không phải xếp thứ tự ưu tiên. Cách so việc gấp với khoảng cách: TBD-29.
+- S4 (LOCKED D-TRADE-28, Sau MVP): số chỗ theo mức phát triển cảng, không theo số người chơi. Số chỗ giữ theo Highest Rank là PROPOSED.
+- S5 (LOCKED D-TRADE-26, 33, 34, Sau MVP): chỉ trả lương người làm trong phiên, trả cuối phiên từ doanh thu và ví. Thiếu tiền thì thành nợ. Đang nợ vẫn dùng thuyền viên bình thường. Không lãi, không tịch thu, không khóa (PROPOSED). Thứ tự trả nợ cũ và lương mới: TBD-29.
+
+| Mẫu thuyền viên (PROPOSED, R05) | Việc làm được |
+|---|---|
+| Cargo Specialist | Giao hàng, Dock Reset |
+| Maintenance Specialist | Waste Disposal, Cooling |
+| Service Specialist | Recharging, Hull Repair, Diagnostics |
+| Generalist | Nhiều việc, không việc nào nổi trội |
+
+| Chỉ số (PROPOSED, R05) | Ảnh hưởng |
+|---|---|
+| Mobility | Tốc độ đi |
+| Efficiency | Tốc độ thao tác |
+| Proficiency | Chất lượng dịch vụ |
+| Special Skills | Việc đã mở |
+| Level | Bậc đào tạo |
+
+Luồng dùng: đăng tuyển, chọn ứng viên, trả Tally tuyển, đào tạo, chọn đội cho phiên, trả lương cuối phiên.
+
+Yêu cầu cho MVP từ phần này: mọi việc trong cảng đi qua một hệ task và tương tác chung, để sau này thuyền viên dùng lại đúng hệ đó. Người đang đi tới một việc chưa khóa việc đó, chỉ khóa khi bắt đầu thao tác (PROPOSED EC-06 của R05).
+
+### C2. Khoang sinh quyển
+
+- S6 (LOCKED D-ST-02 cho việc ở Sau MVP, còn lại REFERENCE K16): KH11 mở ở chương 2 khi Amara tới và khoang được sửa. Mỗi ô nuôi chứa một con. Số ô theo cấp khoang là 4, 6, 9.
+- S7 (REFERENCE, Sau MVP): lấy mẫu sống từ kho thả vào ô trống. Chỉ loài ghi là nuôi được ở [combat-driftlife.md](combat-driftlife.md) mới thả được. Loài Vùng trung tâm cần khoang cấp 3.
+- S8 (REFERENCE, Sau MVP): mỗi ngày cho mỗi con ăn 1 thức ăn đúng dải. Con trưởng thành được cho ăn thì đầu ngày sau ra 1 sản phẩm nuôi. Không cho ăn thì không ra sản phẩm, con vật không chết và không yếu đi.
+- S9 (REFERENCE, Sau MVP): hai con cùng loài đã trưởng thành, cùng được cho ăn trong ngày thì đầu ngày sau sinh 1 con non nếu còn ô trống. Con non trưởng thành sau 2 ngày.
+- S10 (REFERENCE, Sau MVP): lấy con trưởng thành ra thì nó thành mẫu sống trong kho, dùng làm nguyên liệu Fabricator như mọi mẫu sống. Con non chưa lấy ra được. Số sao của con nuôi: chưa có luật, xem mục 10.
+
+Sản phẩm nuôi và thức ăn định nghĩa ở [vat-pham.md](vat-pham.md) mục 2.3. Hàng bán làm từ sản phẩm nuôi được cấp mã khi làm chương 2.
+
+Ví dụ: người chơi thả hai con Lumen Jelly, cho ăn trước khi ngủ. Sáng sau có 2 sản phẩm nuôi và 1 con non.
+
+### C3. Bến mở rộng
+
+- S11 (REFERENCE, Sau MVP): KH12 thêm dock từ chương 3 khi có Yusuf. Dock mới ở xa Fabricator hơn 3 dock đầu. Đó là nguồn khó mới mà không đổi luật giao hàng.
+- S12 (REFERENCE, Sau MVP): tiện ích cảng gồm quầy thành phẩm phụ gần dock xa. Số dock thêm, vị trí và giá: TBD. Vẫn một Fabricator, một job mỗi lúc (LOCKED D-TRADE-02).
+
+### C4. Sự cố trạm chen ngang phiên
+
+- S13 (REFERENCE, Sau MVP): từ phiên kế tiếp sau mốc C3.3, phiên có thể có sự cố. Lần đầu là mốc C3.4. Lý do truyện là thiết bị Maro để lại khi TA08 cập bến lần thứ nhất. Không có sự cố trong 30 giây đầu phiên.
+- S14 (REFERENCE, Sau MVP): chương 3 có 1 sự cố mỗi phiên, chương 4 và 5 có 1 đến 2.
+- S15 (REFERENCE, Sau MVP): sự cố chỉ ảnh hưởng phiên đó. Hết phiên thì tự hết, không hư hại lâu dài, không mất hàng.
+
+| Sự cố | Ảnh hưởng | Xử lý | Bỏ mặc thì | Chồng với |
+|---|---|---|---|---|
+| Rò khí | Tàu ở một dock mất kiên nhẫn nhanh gấp đôi | Tới điểm rò cạnh dock, dùng 1 keo vá CON-104, giữ phím vá | Dock rò tới hết phiên | Hull Repair (cùng thao tác vá điểm), Dock Reset (cùng chỗ) |
+| Chập điện | Một chỗ trên quầy thành phẩm tắt, máy còn 2 chỗ để ra hàng | Dùng 1 cầu chì CON-105 ở tủ điện khu bảo trì | Quầy thiếu một chỗ tới hết phiên | Waste Disposal và Cooling (cùng khu, cùng kiểu giữ phím) |
+| Driftlife sổng | Một con đang nuôi chạy ra cảng, mỗi 20 giây ôm một thành phẩm trên quầy | Tóm bằng tay | Giữ món đó tới hết phiên, rồi con vật tự về ô, hàng về kho | Không chồng. Cần có khoang sinh quyển |
+
+Kho hết keo vá hoặc cầu chì thì vẫn xử lý được, thời gian giữ phím gấp 3 (REFERENCE).
+
+Tới chương 3 người chơi đã có đủ bảy hoạt động. Thêm rò khí và chập điện có nguy cơ chỉ là thêm chỗ giữ phím. Câu hỏi giữ hay thay ở mục 10.
+
+## Co-op
+
+Mọi luật đúng với 1 đến 4 người. MVP có 1 và 2 người. Không có vai cố định, ai cũng đổi việc lúc nào cũng được (LOCKED `TradeCoopProfile.PlayerRoleLock`).
+
+| Phần | 1 người | 2 người | 3 và 4 người (Sau MVP) |
+|---|---|---|---|
+| Số tàu trung bình | 25 (REFERENCE) | 34, tức hệ số 1.36 (REFERENCE) | TBD-24 |
+| Dock, Fabricator, tốc độ máy, giá | 3 dock, 1 máy | Không đổi (LOCKED D-TRADE-22, 23, D-ECO-03) | Không đổi |
+| Menu và nguyên liệu | Một menu | Một menu chung, ai cũng sửa được. Mở phiên cần cả nhóm Ready | Như 2 người |
+| Cầm hàng | 1 món | Mỗi người 1 món | Như 2 người |
+| Khu bảo trì | Tự xoay vòng | Mỗi thiết bị một người mỗi lúc | Như 2 người |
+| Tạm dừng | Được | Không. Một người mở menu thì phiên vẫn chạy | Không |
+| Tally, RP, kho | Của mình | Chung | Chung |
+| Sửa khoang, Shop, Xưởng | Tự làm | Ai cũng làm được, host trừ một lần (LOCKED D-EXP-64) | Như 2 người |
+
+Hai người cùng lúc:
+
+| Tình huống | Xử lý |
+|---|---|
+| Cùng lấy một thành phẩm | Host nhận người tới trước, người kia tay trống |
+| Cùng giao cho một tàu | Món tới trước được nhận, món sau ở lại tay |
+| Cùng sửa một khoang, cùng mua món cuối | Giao dịch tới host trước thắng, kho và ví chỉ trừ một lần |
+| Một người nhận dịch vụ, người kia bấm Từ chối | Lệnh tới host trước có hiệu lực, lệnh sau bị bỏ |
+| Người đang cầm hàng mất kết nối | Hết thời gian giữ chỗ thì hàng về quầy, quầy đầy thì về phần tồn (PROPOSED EC-07 của R05). Số tàu của phiên không đổi |
+| Người vào giữa phiên | Tay trống, làm việc được ngay, số tàu không đổi (PROPOSED I-CFG-13) |
+| Host thoát | Phiên hủy. Pha Tối tính là đã dùng, nguyên liệu đã nạp bị mất, như khi thoát lúc chơi một mình (LOCKED P-GDM-14) |
+| Một người treo máy khi cả nhóm cần Ready | Host mời người đó ra khỏi phiên, người đó vào lại được | LOCKED D-GDD-06 |
+
+Cách chia việc dự kiến: một người ở nửa máy lo quầy, nhiệt, chất thải, một người ở nửa dock lo giao và dịch vụ. Cao điểm thì cả hai cùng giao.
 
 ## 3. Tham số
 
-| Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
-|---|---|---|---|---|---|---|
-| Thời gian giữ phím sửa khoang | 5 giây | 3 đến 8 | Sửa thấy công sức hơn | Sửa nhanh, ít cảm giác | Trạm | ước |
-| Thùng so với kiện | 0,4 kiện (giá kiện chia 2,5, số trong kho nhân 2,5) | 0,25 đến 0,5 | Ít tàu hơn, rảnh hơn | Nhiều tàu hơn, giờ giao thương vội | Cảng, kinh tế | demo bot 2026-11-20: 10 tàu mỗi tàu 1 kiện thì rảnh 76% |
-| Số loại tối đa trong danh mục M | 4 ở Hạng 1 tới 3 (chương 1), 5 từ Hạng 4, 6 từ Hạng 6 | 3 đến 7 | Lập danh mục dễ, ít thế cân | Phải bỏ bớt hàng | Cảng | Chương 1 theo `de-xuat-ca-cang-kieu-dave.md` mục 4. Hạng 4 và 6 ước |
-| Cửa neo ở bến 1 | 3 ở mọi số người. Cửa neo thứ 4 qua nâng cấp Cảng cấp 2 KH07-C2 từ Hạng 4 | 2 đến 4 | Ít tàu chờ ngoài, nhiều việc song song | Tàu chờ ngoài nhiều | Cảng | Lead chốt 3 (DECISIONS đợt 9). GDM chốt 3 cho mọi số người sau sim GD-054 vòng 2 mục 4 |
-| Cửa neo ở bến 2, bến 3 | 2 mỗi bến | 1 đến 3 | Giờ giao thương rộng hơn | Bến xa ít tác dụng | Cảng | ước, chờ sim |
-| Số tàu một giờ giao thương, chương 1 | 25, 55, 55, 60 cho 1, 2, 3, 4 người | 1 người 20 đến 35, 2 người 35 đến 65 | Bận hơn, Tally theo hàng | Rảnh hơn | Cảng | sim GD-054 vòng 2 mục 4, mục 3 cho dải đạt |
-| Cửa sổ đến và giãn cách | Mọi tàu tới trong 225 giây đầu giờ giao thương. Giãn cách trung bình 225 chia số tàu, lệch tới 22% (25 tàu là 7 tới 11 giây) | 200 đến 240 giây | Giờ giao thương thưa, rảnh | Tàu dồn, chờ ngoài nhiều | Cảng | sim GD-054, khớp demo |
-| Giờ đến của tàu đầu | Giây thứ 2 của giờ giao thương | 0 đến 5 | | | Cảng | demo |
-| Chờ ngoài tối đa | 20 giây | 10 đến 30 | Ít tàu bỏ đi | Phải phục vụ nhanh để giải phóng cửa neo | Cảng | demo bot 2026-11-20 |
-| Kiên nhẫn Dài, Vừa, Ngắn | 60, 45, 30 giây | 20 đến 90 | Giờ giao thương dễ, tip cao | Giờ giao thương căng, nhiều tàu rời | Cảng | Dài và Ngắn demo bot 2026-11-20. Vừa ước |
-| Thùng ra quầy sau khi tàu cập | 3 giây | 1 đến 5 | Có khoảng trống để bơm khí | Giờ giao thương dồn dập | Cảng | demo bot 2026-11-20 |
-| Tip tối đa | 25% giá thùng nhân phần kiên nhẫn còn lại | 15% đến 35% | Tốc độ đáng tiền hơn | Tốc độ ít ý nghĩa | Kinh tế | GDM hạ đợt 9 vì tip kể cả bơm khí vượt 30% ở 3, 4 người. Sau khi hạ: tip 26 tới 29% Tally ở trễ 2 giây (sim GD-054 vòng 2 mục 4) |
-| Độ gọi theo bậc giá | Hàng chợ 3, Hàng sinh học 2, Hàng chế 1,5, Hàng sống 1, Hàng hiếm 1. Nhân với hệ số hàng hay gọi ở bảng 2.4 | | Hàng đó bán nhanh hơn | Hàng đó ít được gọi | Cảng, kinh tế | gd-economy GD-055 mục 3.1 |
-| Hệ số tip | TA02 gấp 2. TA01 với đồ Trái Đất gấp 2. TA05 với lồng sống gấp 2. TA09 bằng 0 | 0 đến 2 | | | Kinh tế | TA01, TA02 demo bot. TA05, TA09 ước |
-| Bơm khí | Lúc cập 50% tàu bật yêu cầu ngay, tàu chưa giao bật lại sau 10 tới 18 giây. Giữ 1 giây, hồi 25% kiên nhẫn tối đa, cộng 10 Tally | Tỉ lệ lúc cập 30% đến 70% | Bơm khí chiếm nhiều Tally hơn | Bơm khí hiếm gặp | Cảng, kinh tế | Giữ, hồi, Tally theo demo bot. Bật lúc cập 50% ước (sim GD-054 bảng 6: bật sau 10 tới 18 giây thì 0% Tally ở mọi số người) |
-| Đơn đặt trước | Chương 1: 1 mỗi ngày, tàu thứ 9, giá thùng nhân 1,5. Từ chương 2: 1 mỗi ngày. Từ Hạng cảng 8: 2 mỗi ngày | Nhân 1,25 đến 2 | Đáng đổi dải theo đơn | Bỏ qua đơn | Cảng, kinh tế | Chương 1 demo bot. Từ chương 2 ước |
-| Điểm cảng | 1 mỗi tàu phục vụ xong, thêm 1 khi còn từ 2/3 kiên nhẫn | | Lên hạng nhanh | Lên hạng chậm | Hạng cảng | demo bot 2026-11-20 |
-| Ngưỡng điểm Hạng cảng 2 tới 8 | 70, 135, 285, 400, 560, 680, 910 | | Chậm mở nội dung | Nhanh mở nội dung | Hạng cảng | gd-economy GD-055 mục 3.5 |
-| Thời lượng giờ giao thương tối đa | 300 giây | 240 đến 300 | Người chậm phục vụ hết tàu đã cập | Tàu bị đuổi vì hết giờ | Cảng, một ngày | Khung mục 9 cho 3 tới 5 phút. Sim GD-054 bảng 4: ở 240 giây, người trễ 3 giây chạm trần 54% số giờ giao thương ở 1 người, 100% từ 2 người. Giờ giao thương của người trễ 2 giây vẫn dài 231 tới 239 giây vì cửa sổ đến 225 giây không đổi. 300 là ước, gd-tech đo lại |
-| Cấu hình lịch | Bảng "Cấu hình lịch" ngay dưới | | | | Cảng | sim GD-054 |
-| Tally một giờ giao thương | Khoảng 60% giá trị hai chuyến đầy túi của chương. Tip khoảng 20 tới 30% Tally một giờ giao thương | 40% đến 80% | Thiếu hàng để sửa trạm | Cảng yếu | Cảng, kinh tế | gd-economy mục 8.4, khung mục 9. Sim GD-054 vòng 2, trễ 2 giây: Tally 1654, 3602, 3760, 3996 cho 1 tới 4 người, tip kể cả bơm khí 26 tới 29% |
-| Tốc độ chạy khi mang thùng | Bằng tốc độ thường | | | | Cảng | demo |
-| Hàng đợi chế của xưởng, cấp 1 | 2 chỗ, tính cả mẻ đang chạy | 1 đến 4 | Chế qua đêm nhiều, danh mục rộng | Ít hàng chế | Xưởng | ước, gd-items đề xuất |
-| Thời gian chế ở xưởng một mẻ | Theo công thức, tab Recipe (Lọc băng 12 giây) | 8 đến 20 | Chế trước tốn thời gian hơn | Chế dễ | Xưởng | `vat-pham.md` khối RECIPE, log GDM 106 |
-| Số sự cố mỗi giờ giao thương, chương 3, chương 4 và 5 | 1, 1 đến 2 | 0 đến 3 | Giờ giao thương hỗn loạn | Giờ giao thương như chương 1 | Cảng | ước |
-| Chu kỳ ôm thùng của Driftlife sổng | 20 giây | 10 đến 40 | Bỏ mặc được | Phải xử ngay | Cảng | ước |
-| Thời gian xử lý sự cố | 4 giây | 2 đến 8 | Sự cố tốn người | Sự cố vô hại | Cảng | ước |
-| Ô nuôi cấp 1, 2, 3 | 4, 6, 9 | 4 đến 12 | Nhiều sản phẩm nuôi | Ít | Nuôi | gốc Dave [D8] cho 4 và 9 |
-| Ngày con non trưởng thành | 2 | 1 đến 4 | Đàn lớn chậm | Đàn lớn nhanh | Nuôi | ước, Dave ấp 1 ngày [D15] |
-| Sản phẩm mỗi con mỗi ngày | 1 | 1 đến 2 | Nuôi lấn giờ giao thương | Nuôi vô nghĩa | Nuôi, kinh tế | ước |
+Số chương 1 lấy từ [bộ số chương 1](../../config/chuong-1/README.md). Cột Khóa là tên bảng và trường trong Master Config. Ô "trống" nghĩa là chưa có giá trị, không phải 0. Tham số của bảy hoạt động nằm ngay ở B9.
 
-- Cấu hình lịch theo luật 68 (trễ phản xạ 2 giây, danh mục đủ hàng):
-| Chương | Số người N | Cửa neo | Số tàu | Giãn cách trung bình | Kết quả sim | Nguồn | Nhãn |
-|---|---|---|---|---|---|---|---|
-| 1 | 1 | 3 | 25 | 9 giây | 99% tàu xong, rảnh 14%, giờ giao thương 230 giây, tip 26% | sim GD-054 vòng 2 mục 4 | MVP |
-| 1 | 2 | 3 | 55 | 4,1 giây | 99% tàu xong, rảnh 6%, giờ giao thương 251 giây, tip 26% | sim GD-054 vòng 2 mục 4 | MVP |
-| 1 | 3 | 3 | 55 | 4,1 giây | 99% tàu xong, rảnh 19%, giờ giao thương 241 giây, tip 29% | sim GD-054 vòng 2 mục 4 | Sau MVP |
-| 1 | 4 | 3 | 60 | 3,8 giây | 97% tàu xong, rảnh 27%, giờ giao thương 252 giây, tip 29% | sim GD-054 vòng 2 mục 4 | Sau MVP |
-| 2 tới 5 | 1 tới 4 | Theo bến đã sửa | Chưa đo | Chưa đo | | Chờ sim | Sau MVP |
+| Khóa | Giá trị | Nhãn | Tăng thì | Giảm thì |
+|---|---|---|---|---|
+| `TradeSession.SessionDuration` | 300 giây | REFERENCE | Phiên dài, dễ mỏi | Ít đơn kịp giao |
+| `TradeSession.ArrivalWindowEnd` | 225 giây | REFERENCE | Tàu cuối dễ bị đuổi | Tàu dồn hơn |
+| `TradeSession.LateOrderAcceptanceCutoff` | 270 giây | PROPOSED | Cuối phiên rảnh | Nhiều đơn không thể kịp |
+| `DemandProfile.BasePotentialCustomers` | 25 tàu | REFERENCE | Bận hơn | Rảnh hơn |
+| `DemandProfile.DemandVariation` | 0.15 | REFERENCE | Khó đoán, dễ nạp thừa | Dễ đoán |
+| `DemandProfile.DemandMinimum` | 18 tàu | PROPOSED | Tụt hạng dễ gỡ | Tụt hạng khó gỡ |
+| `DemandProfile.OuterQueueCapacity` | 3 tàu | PROPOSED | Ít tàu bỏ đi | Cao điểm mất khách |
+| `DemandProfile.OutsideQueueTimeout` | 30 giây | PROPOSED | Ít tàu bỏ đi | Cao điểm mất khách |
+| `TradeCoopProfile.CustomerDemandMultiplier` | 1.36 cho 2 người | REFERENCE | Hai người bận hơn | Có người đứng chơi |
+| `TradeCoopProfile.FabricatorSpeedMultiplier` | 1 | LOCKED | Không đổi | Không đổi |
+| `TradeCoopProfile.ProductPriceMultiplier` | 1 | LOCKED | Không đổi | Không đổi |
+| `Menu.MaxProductTypes` | 4 loại | REFERENCE | Menu ít thế cân | Phải bỏ bớt hàng |
+| `Menu.UnusedMaterialLossRatio` | 1 | LOCKED | Không đổi | Không đổi |
+| `Fabricator.ConcurrentJobLimit` | 1 job | LOCKED | Không đổi | Không đổi |
+| `Fabricator.OutputCapacity` | 3 chỗ | REFERENCE | Ít nghẽn quầy | Phải giao đều tay |
+| `TradeProduct.ProductionDuration` | 7 đến 20 giây tùy họ, bảng ở [vat-pham.md](vat-pham.md) mục 2.6 | PROPOSED | Máy là nút thắt | Người là nút thắt |
+| `PatienceProfile.BaseOrderPatience` | 45 giây, dao động 15% | PROPOSED | Dễ, tip cao | Nhiều đơn hỏng |
+| `PatienceProfile.PostServicePatience` | 25 giây | PROPOSED | Dịch vụ dễ | Ít ai nhận dịch vụ |
+| `ServiceProfile.PreDeliveryRequestChance` | 0.15 | PROPOSED | Nhiều dịch vụ lúc chờ | Ít dịch vụ |
+| `ServiceProfile.PostDeliveryRequestChance` | 0.25 | PROPOSED | Dock bị giữ lâu | Ít dịch vụ |
+| `ServiceProfile.MaxPreDeliveryServices` | 1 | PROTOTYPE | Dồn việc trước giao | Không có dịch vụ trước giao |
+| `ServiceProfile.MaxPostDeliveryServices` | 1 | PROTOTYPE | Dock bị giữ lâu | Không có dịch vụ sau giao |
+| `RewardProfile.MaxTipPerOrder` | 25% giá sản phẩm, nhân phần kiên nhẫn còn lại lúc giao, làm tròn | PROPOSED | Tốc độ đáng tiền | Tốc độ ít nghĩa |
+| `RewardProfile.ServiceBaseReward` | 20 Tally | PROPOSED | Dịch vụ lấn bán hàng | Không ai làm dịch vụ |
+| `Reputation.OrderSuccessRP` | 2 | REFERENCE | Lên hạng nhanh | Lên hạng chậm |
+| `Reputation.FastDeliveryBonusRP` | 1 | REFERENCE | Thưởng người nhanh | Giao lúc nào cũng như nhau |
+| `Reputation.ServiceSuccessRP` | 1 | REFERENCE | Dịch vụ đáng làm | Dịch vụ chỉ vì tiền |
+| `Reputation.OrderFailureRP` | -4 | REFERENCE | Phạt nhẹ hơn | Phạt nặng hơn |
+| `Reputation.ServiceFailureRP` | -2 | PROPOSED | Phạt nhẹ hơn | Phạt nặng hơn, người chơi ngại nhận |
+| `Reputation.MinRP` | 0 | PROTOTYPE | Không áp dụng | Không áp dụng |
+| `PortLayout.FabricatorCount` | 1 máy | LOCKED | Không đổi | Không đổi |
+| `StationMovement.MoveSpeed` | 5.5 u mỗi giây | REFERENCE | Cảng nhỏ lại | Đường đi thành gánh nặng |
+| `StationMovement.TeammateCollision` | false | LOCKED | Không đổi | Không đổi |
+| `ShopEntry.DailyStockLimit` | 8, 8, 4, 4, 2, 2 tùy món, bảng ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md) mục 3.2 | PROPOSED | Shop thay Expedition | Vật tư khan |
+| `Repair.AnimationDuration` | trống | TBD-21 | Đợi lâu | Sửa khoang thiếu cảm giác |
 
-Núm co-op (C8):
-- Số tàu tăng theo N, cửa sổ đến giữ 225 giây nên giãn cách co lại. Kiên nhẫn, chờ ngoài không đổi theo N.
-- Mục tiêu: rảnh mỗi người không quá 30% ở trễ phản xạ 2 giây, tàu phục vụ xong 85 tới 100% ở chương 1 (khung mục 9). Sim GD-054 vòng 2: có bơm khí lúc cập thì 3 cửa neo đạt ở mọi số người. Ở 240 giây trần, giờ giao thương 2 tới 4 người dài 241 tới 252 giây, nên trần 300 giây là cần. Trễ 3 giây: tàu xong 85 tới 95%, 0% giờ giao thương chạm trần 300.
-- N lấy lúc Mở giao thương. Người vào giữa giờ giao thương không đổi lịch giờ giao thương đó.
+Số dock của MVP là 3 (LOCKED D-TRADE-22). Bảng `PortLayout.DockCount` trong Master Config còn ghi REFERENCE, dev theo sổ quyết định.
 
 ## 4. Trường hợp biên
 
-| Ca | Phán quyết |
-|---|---|
-| Danh mục rỗng | Nút Mở bán xám. Nghỉ giao thương vẫn được |
-| Kho không có hàng nào bán được | Danh mục rỗng, như trên. Bảng tàu gợi ý ra ngoài mang hàng về. Nghỉ giao thương không phạt |
-| Tổng thùng ít hơn số tàu | Mở giao thương được, bảng tàu cảnh báo. Hết danh mục thì tàu còn lại không tới, giờ giao thương kết thúc sớm (luật 34) |
-| Danh mục có hàng loại tàu hôm nay không thích | Vẫn được gọi với trọng số 1 |
-| Danh mục chỉ còn thùng giữ cho đơn đặt trước | Tàu khác tới thì không tới. Thùng vẫn giữ cho tàu đặt |
-| Giao vào sai cửa neo | Tàu từ chối, thùng ở lại tay, kiên nhẫn không bị trừ thêm |
-| Nhặt thùng khi tay đang mang thùng khác | Không nhặt, hiện "Mỗi lần mang 1 thùng" |
-| Muốn bơm khí khi tay đang mang thùng | Không bơm được. Tương tác ở cửa neo là giao. Giao thùng xong mới bơm |
-| Tàu rời chưa giao khi người chơi đang mang thùng của nó | Thùng biến khỏi tay, về danh mục, hiện "Tàu đã rời, thùng về kho" |
-| Tàu rời đúng lúc người chơi nhấn giao | Tàu đã sang Rời chưa giao thì không nhận (thứ tự xử lý bước 6) |
-| Hai người nhặt cùng một thùng | Yêu cầu tới máy chủ trước được nhận, người sau tay vẫn trống |
-| Spam phím giao khi tay trống và cửa neo không có yêu cầu bơm khí | Không có hành động, không phạt |
-| Nghỉ giao thương | Tàu hôm đó không tới, kho giữ nguyên vì chưa đóng thùng, không đổi Hạng cảng |
-| Hết giờ giao thương (300 giây) khi tàu đang ở cửa neo | Tàu rời ngay, áp luật 32. Hiếm vì tàu cuối tới trước giây 225 |
-| Mọi tàu rời chưa giao | Giờ giao thương vẫn kết thúc bình thường, bảng tổng kết giao thương không có chữ thất bại, chỉ ghi số |
-| Đơn đặt trước mà kho không có loại hàng đặt | Bảng tàu đánh dấu thiếu. Tàu đặt gọi món khác, đơn không đạt, không phạt |
-| Hai đơn đặt trước cùng loại hàng | Giữ 2 thùng nếu đủ. Thiếu thì đơn của tàu tới trước được giữ |
-| Hàng cần chế còn trong xưởng lúc Mở giao thương | Mẻ chạy tiếp, xong thì vào kho, không vào danh mục giờ giao thương này (luật 53) |
-| Kho giảm sau khi lập danh mục nháp (đem đi sửa khoang) | Số thùng của loại đó tự hạ về số kho làm được, về 0 thì loại đó rời danh mục (luật 56) |
-| Người chơi rời phiên giữa giờ giao thương | Nhân vật ở lại trạm, thùng trên tay về ô quầy của nó |
-| Host rời phiên giữa giờ giao thương | Phiên kết thúc với mọi người, thế giới về điểm tự lưu gần nhất là lúc mọi người về trạm sau chuyến cuối (K23, C10, log 65, `ky-thuat.md` luật 17). Giờ giao thương đang dở không tính, kho trở về trước lúc đóng thùng |
-| Người rời phiên khi đang đếm 30 giây sang ngày | Người rời không còn tính trong "mọi người online", nhóm sang ngày khi những người còn lại đã xác nhận |
-| Người vào phiên khi đang đếm 30 giây sang ngày | Người mới vào tính chưa xác nhận, đồng hồ không đặt lại |
-| Người vào phiên giữa giờ giao thương | Vào trạm với tay không, làm việc ngay, số tàu không đổi |
-| TA06 bị chọn sai loại hàng | Tàu từ chối, thùng sai về danh mục, người chơi chọn lại ở quầy, kiên nhẫn vẫn giảm |
-| TA05 hoặc TA09 mà danh mục không còn hàng nó gọi | Không tới, bảng tổng kết giao thương đếm vào tàu không tới |
-| Thả phím sửa khoang giữa chừng | Tiến độ giữ, vật liệu đã trừ không hoàn |
-| Sửa khoang khi kho thiếu một vật liệu | Không bắt đầu được, khung khoang liệt kê vật liệu thiếu |
-| Driftlife sổng khi quầy trống | Không ôm gì, vẫn chạy trong cảng tới khi bị tóm hoặc hết giờ giao thương |
-| Rò khí hoặc chập điện khi kho hết Keo vá, Cầu chì | Vẫn xử lý được, thời gian xử lý gấp 3 |
-| Khoang sinh quyển đầy, cặp sinh sản đủ điều kiện | Không sinh con non, không mất gì |
-| Không cho ăn nhiều ngày | Không ra sản phẩm, không sinh con non, con vật không chết |
-| Chương chưa mở khoang của người vớt đã tỉnh | Không xảy ra: người vớt chỉ nằm ở map nhánh của chương mở khoang đó |
-| Người chơi chưa qua mốc C3.4 | TA08 lần 2 chưa vào lịch (luật 38) |
-| Nghỉ giao thương ở ngày có TA08 hoặc TA11 | Lần cập bến không tính, tàu có lại trong lịch ngày sau tới khi điều kiện truyện xong, không mất mốc |
-| TA03 rời chưa giao ở chương 2 | Amara chưa tới, TA03 có lại trong lịch ngày sau tới khi có một giờ giao thương phục vụ xong TA03 |
-| Nghỉ giao thương ở ngày có TA06 | TA06 không tính đã cập bến, Yusuf chưa về, TA06 có lại trong lịch ngày sau |
-| Đủ điểm cảng nhưng chạm trần hạng của chương | Điểm cộng dồn, lên hạng ngay khi chương sau mở |
-| Mở giao thương khi một người còn ngoài chuyến | Không mở được, nút Mở bán xám kèm lý do (luật 64) |
-| Muốn ra chuyến sau khi giờ giao thương đã mở hoặc đã đi 2 chuyến | Cửa khí khóa tới ngày mới (luật 63) |
-| Hai tàu truyện cùng chờ | Tối đa 2 chỗ cho tàu truyện, theo thứ tự mốc, tàu truyện còn lại sang ngày sau (luật 69) |
-| Bến 2 chưa sửa ở chương 3 | Lịch dùng cấu hình chỉ có bến 1 (luật 68) |
+| Ca | Phán quyết | Nhãn |
+|---|---|---|
+| Menu trống | Nút mở khóa. Bỏ pha Tối hoặc đi Night Expedition vẫn được | PROPOSED |
+| Nguyên liệu đủ cho từng món nhưng thiếu khi cộng chung | Không mở được, chỉ rõ thiếu gì (G11) | PROPOSED EC-02 |
+| Đồng đội dùng kho để chế trong lúc menu đang soạn | Số suất tính lại theo kho hiện có, món vượt kho đỏ lên | PROPOSED |
+| Hết suất giữa phiên | Tàu mới không gọi được gì nữa. Phiên đóng sớm khi tàu cuối rời (G62) | PROPOSED |
+| Tàu bỏ đi khi món của nó đang chế | Chế nốt, món ra quầy, chờ tàu khác (G27) | LOCKED D-TRADE-06 |
+| Quầy đầy hàng không ai gọi | Máy đứng. Bỏ bớt vào ô cất (B6) | LOCKED P-GDM-08, số ô TBD-27 |
+| Khay chất thải đầy và quầy cũng đầy | Máy hiện cả hai lý do, dọn đủ cả hai mới chạy | PROPOSED |
+| Quá nhiệt giữa job | Tạm dừng, giữ tiến độ, không mất nguyên liệu | PROTOTYPE |
+| Hủy đơn đúng lúc job xong | Thành phẩm giữ, không nhân đôi | LOCKED D-TRADE-06 |
+| Bấm giao đúng lúc hết kiên nhẫn | Host quyết theo thứ tự nhận lệnh. Đơn chỉ có một kết quả | PROPOSED |
+| Đang làm dịch vụ trước giao thì đồng đội giao hàng | Đơn quyết toán ngay. Dịch vụ đã nhận chuyển sang đồng hồ sau giao và chiếm luôn lượt dịch vụ sau giao | PROPOSED, TBD-26 |
+| Hết kiên nhẫn khi dịch vụ trước giao đã nhận mà chưa xong | Chỉ tính một lần thất bại là đơn chính, không trừ thêm RP cho dịch vụ | PROPOSED, TBD-26 |
+| Dịch vụ trước giao đã xong, sau đó đơn thất bại | Tiền và RP dịch vụ giữ nguyên | PROPOSED |
+| Hết giờ khi đang làm dịch vụ sau giao | Tàu rời. Tính như không nhận, không trừ RP | PROPOSED, TBD-26 |
+| Cả 3 dock cần reset | Không có tàu mới vào tới khi reset ít nhất một dock | PROTOTYPE |
+| Đơn hướng dẫn hỏng vì hết giờ | Tikko đặt lại ở phiên sau, tới khi giao được. Mốc C1.8 chưa xong, van và Night Expedition chưa mở (G51) | LOCKED D-C1-02 cho điều kiện mở, cách lặp PROPOSED I-C1-06 |
+| Tàu TA11 tới mà đơn của nó hỏng | Không cộng vào số đơn đếm cho truyện. Tàu quay lại phiên sau (G74) | REFERENCE |
+| RP đang 0 mà phiên có nhiều đơn hỏng | RP đứng ở 0, số tàu không xuống dưới mức tối thiểu | PROPOSED I-CFG-18 |
+| Tụt hạng sau khi đã mở quyền | Quyền giữ nguyên, chỉ số tàu và cơ hội gặp khách đổi | LOCKED D-TRADE-32 |
+| Kho hết sạch, ví 0 Tally | Ra chuyến lấy đồ. Sửa khoang và xuất phát không tốn Tally nên không kẹt | LOCKED D-ST-06 |
+| Van đã mở bán nhưng chưa đủ tiền | Van luôn còn hàng, không hết hạn | LOCKED D-ST-07 |
+| Đã qua pha Tối mới sửa xong cảng | Phiên đầu mở vào tối hôm sau | LOCKED D-ST-07 |
+| Rớt mạng ngay lúc xác nhận sửa khoang | Hoặc trừ đủ và khoang Hoạt động, hoặc không có gì xảy ra | PROPOSED I-CFG-10 |
+| Cả nhóm thất bại chuyến khi đang kéo buồng | Buồng về chỗ cũ, cứu lại được | LOCKED |
+| Thoát game giữa phiên khi chơi một mình | Pha Tối tính là đã dùng, nguyên liệu đã nạp bị mất | LOCKED P-GDM-14 |
 
-## 5. Ràng buộc vật lý của luật
+## 5. Ràng buộc
 
-| Ràng buộc | Số hoặc lý do |
-|---|---|
-| Thông lượng một người | Một tàu cần ít nhất 3 giây chờ thùng ra quầy, cộng đường chạy quầy tới cửa neo 1,1 tới 2,3 giây và quay về. Sim GD-054: một người với 25 tàu rảnh 44%, 23%, 4% ở trễ 1, 2, 3 giây. Tới 30 tàu vẫn đạt, từ 35 tàu thì tàu rời chưa giao tăng nhanh vì một người không giao nhanh hơn khoảng 29 tàu mỗi giờ giao thương |
-| Thông lượng 3 cửa neo | Một tàu chiếm cửa neo từ lúc cập tới lúc khuất, ít nhất khoảng 6 giây. Sim GD-054 vòng 2: 3 cửa neo đạt mục tiêu ở 1 tới 4 người với 25, 55, 55, 60 tàu. 3 và 4 người dừng ở khoảng 55 tới 60 tàu vì 3 ô quầy và 3 cửa neo chung, bơm khí lấp phần rảnh |
-| Trần thời gian | Cửa sổ đến 225 giây, giờ giao thương tối đa 300 giây. Tàu cập cuối cửa sổ với kiên nhẫn Dài 60 giây vẫn kịp phục vụ |
-| Kho không giới hạn | Không có ràng buộc kho trong giờ giao thương. Ràng buộc nằm ở trần M loại và lượng hàng mang về. Sim GD-054 bảng 5: danh mục thiếu hàng làm Tally hụt 13 tới 16% |
-| Tải mặt bằng | Quầy tới cửa neo 3 dưới 2,5 giây chạy (ô 3 là 2,12 giây, giữa quầy là 2,34 giây, mục 2.6b). Bến 2, bến 3 ở nhánh hành lang xa hơn, là cách tạo độ khó mới ở chương 3, 4 mà không đổi luật |
+Các phép tính dưới là nhân chia tay từ số REFERENCE và PROTOTYPE, để biết chỗ nào cần sim trước. Không phải kết quả đo.
 
-## 6. Yêu cầu cho engineer / tool
+| Ràng buộc | Phép tính | Hệ quả |
+|---|---|---|
+| Nhịp tàu | 225 / 25 = 9 giây một tàu. 225 / 34 = 6,6 giây một tàu | Hai người có nhịp dày hơn khoảng 36% |
+| Khoảng dao động | 25 cộng trừ 15% là 21 đến 29 tàu. 34 cộng trừ 15% là 29 đến 39 tàu | Người chơi không biết trước nên luôn phải đoán số suất nạp |
+| Máy với 2 người | 34 món x 8 giây = 272 giây, tức 91% phiên | Menu toàn món chậm thì máy là nút thắt, chưa kể dừng vì nhiệt và chất thải |
+| Máy với 1 người | 25 món x 5,5 giây = 137,5 giây, tức 46% phiên | Thấp hơn mục tiêu thử 65 đến 90% của R05. Muốn đạt 65% cần trung bình 7,8 giây một món |
+| Đơn xấu nhất | Job không còn ai gọi 8 giây + 2 đơn trước 16 giây + món của mình 8 giây = 32 giây mới có hàng | Kiên nhẫn 30 giây (mốc cũ của TA02) có thể ra đơn không thể thắng. Trái tiêu chí công bằng ở mục 8 |
+| Nhiệt | 100 / 3 = 33 giây chạy liên tục thì quá nhiệt | Khoảng 6 món 5,5 giây nối nhau |
+| Chất thải | 100 / 10 = 10 món một khay | 25 món cần nén ít nhất 2 lần |
+| Reset dock | 25 x 0,25 = khoảng 6 lần mỗi phiên | Khoảng 9 giây giữ phím, chưa kể đường đi |
+| RP hòa vốn | 2 điểm mỗi đơn xong, mất 4 mỗi đơn hỏng | Phải xong hơn hai phần ba số đơn thì RP mới dương, chưa kể giao nhanh và dịch vụ |
+| Đường tới hạng 2 | 70 RP / 30 RP mỗi phiên như ví dụ B19 = 2,3 phiên | Thứ gì đặt sau hạng 2 có thể không kịp thấy trong chương 1 |
+| Đơn đếm cho TA11 | Mỗi tàu một đơn mỗi phiên, tàu truyện có mặt một lần mỗi phiên | Ngưỡng N đơn nghĩa là ít nhất N phiên. Ngưỡng trên 1 thành sàn số phiên, chạm D-ECO-02 |
+
+Chiến lược cần canh:
+
+| Cách chơi | Đánh giá | Vì sao |
+|---|---|---|
+| Menu chỉ một loại đắt nhất | Hợp lệ (R05 EC-08) | Bị giới hạn bằng nguồn nguyên liệu và thời gian chế |
+| Nạp rất ít để không bao giờ mất nguyên liệu | An toàn, ít tiền | Đánh đổi đúng ý đồ, phiên kết sớm |
+| Cố để đơn hỏng cuối phiên lấy thành phẩm về kho | Theo dõi | Đơn hỏng trừ RP nên có giá, nhưng ở 0 RP thì không còn gì để trừ |
+| Từ chối mọi dịch vụ | Hợp lệ (D-TRADE-19) | Chỉ mất phần tiền dịch vụ |
+| Thoát game để hủy phiên lỗ | Theo dõi | Mất cả tiền phiên đó và thời gian đã chơi |
+
+## 6. Yêu cầu cho engineer
 
 | Hạng mục | Nội dung |
 |---|---|
-| Dữ liệu khoang | ID, tên, chương mở, danh sách vật liệu theo cấp, thời gian sửa, người vớt, vị trí trên mặt bằng (`viTriMatBang`, mục 2.6b) |
-| Dữ liệu tàu | ID loại, kiên nhẫn, bảng trọng số sở thích theo nhóm hàng hoặc danh sách chỉ gọi, hệ số tip theo loại hàng, luật riêng, có bật bơm khí không, chương và hạng mở, trọng số túi trộn |
-| Danh mục | Danh sách {ID kiện, số thùng}, trần M theo Hạng cảng, chốt lúc Mở giao thương. Đổi kho sang thùng theo công thức đóng thùng của gd-items (0,4 kiện mỗi thùng, hàng không chia là 1) |
-| Sinh lịch | Đầu ngày theo luật 67 tới 73, có seed để tái hiện. Túi trộn loại tàu giữ qua các ngày (lưu cùng thế giới). Món gọi chọn lúc tàu tới bằng RNG có seed của giờ giao thương |
-| Thùng | Vật thể có ID kiện, tàu chủ, vị trí (giữ cho tàu, ô quầy, tay, đã giao). Không có thùng trên sàn |
-| Sự kiện cho Event Tracking | Lập danh mục (số loại, tổng thùng), mở giao thương (N, số tàu), nghỉ giao thương, tàu tới, tàu không tới, tàu cập, tàu bỏ đi, tàu rời chưa giao, giao thùng (kiên nhẫn còn, giá, tip), giao sai cửa neo, bơm khí, đơn đặt trước đạt hay không, hết danh mục, kết thúc giờ giao thương, lên hạng, sự cố bắt đầu, sự cố xử lý, khoang sửa xong, người vớt tỉnh, con non sinh ra. Tên event do gd-tech đặt |
-| Đồng bộ co-op | Máy chủ giữ danh mục, thùng, kiên nhẫn, yêu cầu bơm khí, cửa neo, ô quầy. Máy người chơi chỉ gửi host ba yêu cầu: nhặt thùng ở ô quầy, giao thùng ở cửa neo, bắt đầu hoặc dừng giữ bơm khí (`ky-thuat.md` bảng đồng bộ mục 2.2 và luật 29 tới 31) |
-| Lưu | Danh mục nháp. Số đơn tin mật đã tới nơi (TA11). Số tàu phục vụ xong của từng thương nhân có tên (mở chuyện riêng ở lần 3, 6, 10 theo `cot-truyen.md` mục 2.6). Bản lưu ngày cuối trước rời neo giữ sau cảnh kết (K24). Trạng thái và cấp mọi khoang, giai đoạn động cơ, hàng đợi xưởng, điểm và hạng cảng, ô nuôi (loài, tuổi, đã cho ăn), người vớt đã tỉnh, quest mở, số chuyến đã đi và giờ giao thương đã mở trong ngày. Tự lưu sau mỗi chuyến khi mọi người đã về trạm, sau giờ giao thương, và lúc ngủ (K23). Giờ giao thương không lưu giữa chừng |
-| Nơi phải cùng đổi khi đổi luật | GDD này, tab Customer, sim giờ giao thương, dữ liệu tàu và khoang, ITEM LIST, Recipe, tab Shop (mục mở theo hạng), WIREFRAME, Tutorials, Event Tracking |
+| Config trạm | `StationLayout`, `RoomDefinition`, `ModuleDefinition`, `Repair`, `NPCRescueProfile`, `InteractionPoint`, `ShopCatalog`, `ShopEntry`, `RestockProfile`, `EngineStage` |
+| Config cảng | `TradeSession`, `Menu`, `DemandProfile`, `TradeCoopProfile`, `Merchant`, `Ship`, `PatienceProfile`, `Fabricator`, `TradeProduct`, `ServiceProfile`, `Reputation`, `PortRank`, `PortLayout`, `ActivityUnlock` và 7 bảng hoạt động ở B9 |
+| Giao dịch một lần | Sửa khoang, mua, chế, nạp nguyên liệu, giao hàng, nhận tiền dịch vụ, kết toán: host kiểm và ghi đúng một lần, gửi lại lệnh không nhân đôi |
+| Bất biến để kiểm | Công thức ở B3 đúng sau mọi sự kiện, cho từng loại và phẩm cấp. Vi phạm thì ghi log và dừng bản test |
+| Tính lại nhu cầu | G25 chạy lại sau các sự kiện: đặt đơn, giao, hủy, job xong, hàng vào ô cất, hàng ra từ phần tồn |
+| Ngẫu nhiên | Số tàu, giờ đến, loại gọi, dịch vụ, khóa neo kẹt dùng seed của phiên để tái hiện được |
+| Co-op | Host giữ menu, đơn, kiên nhẫn, máy, nhiệt, chất thải, dock, RP. Số người và Current Rank chụp lúc mở phiên |
+| Hệ task chung | Mọi việc ở cảng là một task có vị trí, người đang làm, trạng thái. Thuyền viên thuê sau này dùng lại |
+| Lưu | Trạng thái khoang, giai đoạn động cơ, thành phẩm tồn, RP, Highest Rank, hoạt động đã mở, stock Shop của ngày, số đơn đã giao cho từng thương nhân có tên (truyện đọc số này). Không lưu giữa phiên |
+| Validation | V-026 đến V-037 ở `config/ValidationRules.csv` |
+| Sự kiện cần đo | Mở phiên, nạp nguyên liệu, tàu tới, đặt đơn, job bắt đầu và xong, máy dừng kèm lý do, giao, giao sai, đơn hỏng, dịch vụ theo từng trạng thái, làm mát, nén, reset, đóng phiên, đổi hạng, sửa khoang, mua hàng. Tên event do gd-tech đặt |
+| Hệ số số tàu | `DemandProfile` cho phép ghi đè theo co-op, `TradeCoopProfile` cũng có hệ số. Chỉ dùng một chỗ, đề xuất `TradeCoopProfile`, để không nhân hai lần |
 
-### Đề sim giờ giao thương cho gd-tech (GD-054 đã chạy, việc vòng sau)
+### Đề sim cho gd-tech
 
-Kết quả sim GD-054 vòng 2 cho các mục gd-quan đề, bản đầy đủ ở `tools/ket-qua/sim-ca-cang.md`:
+| Câu hỏi | Cách chạy | Cần in ra |
+|---|---|---|
+| Có đơn nào không thể thắng không | Người chơi lý tưởng, không trễ | Tỉ lệ đơn mà thời gian sớm nhất có hàng vượt kiên nhẫn |
+| Dải thời gian chế nào cho 1 và 2 người cùng ổn | Quét 5 đến 25 giây | Phần trăm máy chạy, đơn xong, thời gian rảnh mỗi người |
+| Kiên nhẫn tối thiểu | Quét 30 đến 90 giây | Đơn xong, số đơn hỏng theo nguyên nhân |
+| Quầy 3 chỗ có nghẽn vì hàng không ai gọi không | Có và không có ô cất | Số giây máy đứng vì quầy |
+| Waste và Cooling cộng dồn | Bật từng cái rồi bật cả hai | Số giây máy đứng theo từng lý do |
+| Nạp bao nhiêu thì hợp lý | Quét số suất từ 15 đến 40 | Tiền, phần nguyên liệu mất |
+| RP có xoáy xuống không | 10 phiên liên tiếp, người chơi yếu | RP và số tàu từng phiên |
 
-| Phần | Nội dung |
+Mỗi cấu hình chạy cùng bộ seed cho 1 và 2 người, với ít nhất ba kiểu người chơi: cẩn thận, trung bình, tham.
+
+## 7. Art, UI, tutorial, audio
+
+Màn hình, wireframe và chuỗi hướng dẫn ở [ux-ui.md](ux-ui.md). Phần này ghi thông tin luật cần được nhìn hoặc nghe thấy.
+
+| Đối tượng | Cần gì | Ghi chú cho Art |
+|---|---|---|
+| Mỗi khoang | 2 trạng thái: hỏng, hoạt động | Hỏng tối, lạnh, mảnh vỡ nhưng vẫn chừa lối đi. Hoạt động sáng ấm |
+| Động cơ chính | 5 phần sáng dần | Nhìn từ trung tâm thấy phần nào đã sáng |
+| Cửa sổ trạm | Nền bãi vỡ phía ngoài | Chỉ trang trí, không có tương tác theo lớp sâu |
+| Tàu | 1 thân cho mỗi tàu, biến thể vào, đậu, rời. TA02 cần vài biến thể màu | Dáng phân biệt được khi thu nhỏ ở hàng chờ |
+| Sản phẩm | Mỗi họ một model hộp. Phẩm cấp đổi viền màu, số sao, nhãn | LOCKED D-C1-13, 14. Dấu phẩm cấp đọc được không cần màu |
+| Fabricator | Trạng thái: chờ đơn, đang chế, thiếu chỗ quầy, khay đầy, nóng, quá nhiệt | Thân máy đổi màu theo nhiệt, có hình riêng cho từng lý do dừng |
+| Khu bảo trì | Máy nén, van làm mát | Hai dáng khác hẳn nhau để không nhầm việc |
+| Dock | Kẹp neo mở, đóng, kẹt | Kẹt có đèn đỏ và hình khóa |
+| Điểm hư của tàu | 2 đến 4 điểm đánh dấu | Đọc được trên mọi thân tàu |
+
+| Âm thanh | Khi nào |
 |---|---|
-| Bơm khí lúc cập | Bơm khí chiếm 3,5%, 3,9%, 7,2% Tally ở 1, 2, 4 người. Người một mình có gặp. Tip kể cả bơm khí 26 tới 29% sau khi hạ tip tối đa xuống 25% |
-| Trần giờ giao thương 300 giây | 0% giờ giao thương chạm trần ở mọi số người, kể cả trễ 3 giây |
-| Giờ giao thương đầu tiên | 2 tàu xong trong 23 tới 33 giây (sim GD-054 vòng 2 mục 1) |
-| Trọng số theo bậc giá | Danh mục 5 thùng đồ Trái Đất bán hết trước tàu thứ 9 ở 22% số giờ giao thương một người. Đơn đặt trước vẫn đạt 100% vì thùng đặt được giữ riêng lúc Mở giao thương |
-| Tàu vội chỉ gọi băng, khoáng | Thiếu cả băng và quặng thì hụt 16,6 tới 20,6% Tally. Chỉ thiếu băng thì hụt dưới 5%. Đạt ý đồ: bỏ hẳn hai nhóm thì mất Tàu vội và tip gấp đôi |
-| Còn mở | Chương 2 tới 5 và hai mục dưới |
-| Hạng 1 chỉ có TA01 | So với có TA02 (sim vòng đầu có TA02 từ đầu) |
-| Kiên nhẫn Vừa 45 giây | Một cấu hình thử cho tàu chương 2 |
-| Chạy | Tối thiểu 200 seed mỗi cấu hình, in bảng theo N và trễ phản xạ |
+| Còi tàu theo từng thương nhân | Tàu vào dock |
+| Chuông máy | Thành phẩm ra quầy |
+| Rít hơi tăng dần | Nhiệt vượt mức cảnh báo |
+| Tiếng máy tắt nặng | Máy dừng vì bất kỳ lý do nào |
+| Nhịp gấp theo dock | Kiên nhẫn vào mức nguy cấp |
+| Tiếng xu và câu ngắn | Giao thành công |
+| Hồi còi dài | Hết giờ |
 
-## 7. Yêu cầu cho art, UI, tutorial, audio
+Phân ưu tiên thông tin trên HUD cảng (REFERENCE R05 mục 11): kiên nhẫn và sản phẩm đang gọi nằm trên tàu, trạng thái máy nằm trên máy, trạng thái dịch vụ nằm tại dock. Góc màn hình chỉ có đồng hồ phiên, Tally của phiên và số suất còn lại.
 
-| Sự kiện | Hình (VFX, trạng thái) | Âm (SFX) | Text / tutorial | Ưu tiên |
-|---|---|---|---|---|
-| Khoang sửa xong | Khoang sáng dần từ tối, mảnh vỡ biến mất, người vớt bước vào | Máy khởi động, tiếng ù nền của khoang | Tên khoang và chức năng mới | Cao |
-| Mở giao thương, Thông dịch viên đóng thùng | Thùng xếp ra quầy thành hàng nhỏ theo màu loại hàng trong 1 giây | Tiếng băng chuyền ngắn | Danh mục còn hiện ở góc HUD | Cao |
-| Tàu cập cửa neo | Tàu trượt vào cửa neo, kẹp neo đóng, vạch màu cửa neo sáng. Mỗi cửa neo có số lớn kèm màu, bộ màu khác nhau cả độ sáng để người mù màu vẫn phân biệt (gd-ux, Artist) | Kẹp neo, chuông cửa neo | Bong bóng món gọi bật lên trên tàu | Cao |
-| Thùng ra quầy | Thùng hiện ở ô quầy, viền màu cửa neo | Tiếng đặt hàng nhẹ | Không | Cao |
-| Thanh kiên nhẫn | Thanh trên tàu: xanh trên 2/3, vàng trên 1/3, đỏ dưới 1/3 | Tích tắc nhanh dần dưới 1/3 | Không | Cao |
-| Yêu cầu bơm khí | Nhãn "Bơm khí" nảy cạnh tàu, vòng tiến độ 1 giây khi giữ | Tiếng xì khí khi xong | Lần đầu: gợi ý giữ phím ở cửa neo | Cao |
-| Giao thùng | Thùng trượt vào khoang hàng, giá và tip bay lên hai màu | Tiếng nhận hàng, tiếng xu, tip có thêm tiếng chuông nhỏ | Không | Cao |
-| Giao sai cửa neo | Thùng bật nhẹ về tay, cửa neo đúng nháy màu | Tiếng từ chối trầm | "Sai cửa neo" | Cao |
-| Tàu rời chưa giao | Thương nhân lắc đầu, bong bóng tắt | Hợp âm trung tính, không chói | Không có chữ thất bại | Cao |
-| Tàu chờ ngoài | Tàu nhỏ xếp hàng ở mép màn hình kèm vòng chờ | Còi xa | Không | Vừa |
-| Đơn đặt trước tới | Bong bóng có nhãn "đặt trước" | Âm riêng ngắn | Lời Tikko | Vừa |
-| Hết danh mục | Bảng danh mục ở HUD tắt dần | Âm kết | "Hết hàng, giờ giao thương kết thúc sớm" | Vừa |
-| Lên hạng cảng | Bảng hạng sáng, liệt kê thứ mới mở | Chuông dài | Danh sách mở khóa | Vừa |
-| Sự cố | Đèn đỏ nháy ở cửa neo hoặc ô quầy, biểu tượng trên mặt bằng và HUD | Còi báo động ngắn, không lặp liên tục | Tên sự cố và cách xử lý lần đầu | Vừa |
-| Driftlife sinh con non | Con non cạnh bố mẹ trong ô | Âm sinh vật | Không | Thấp |
+## 7b. Cảm giác
 
-- Tutorial cần có (gd-ux viết): giờ giao thương đầu tiên theo luật 67: danh mục chọn sẵn, chỉ bấm Mở giao thương, đọc bong bóng, nhặt thùng ở quầy, giao đúng cửa neo, bơm khí lần đầu ở tàu thứ 2. Giờ giao thương thứ hai: lập danh mục lần đầu (chọn loại, đặt số thùng, đọc đơn đặt trước). Lần đầu có tàu chờ ngoài. Lần đầu có hàng cần chế trước giờ giao thương: hướng dẫn chế ở xưởng trước khi Mở giao thương. Lần đầu có TA02 (kiên nhẫn ngắn, tip gấp đôi). Lần đầu sự cố mỗi loại. Lần đầu ghim hàng của đơn đặt trước.
+| Khoảnh khắc | Người chơi cảm thấy | Phản hồi cần có |
+|---|---|---|
+| Khoang sáng lại | Nhà hồi sinh nhờ mình | Đèn bật từng dãy, tiếng máy lên, người phụ trách nói một câu |
+| Bấm mở phiên | Đã đặt cược | Nguyên liệu trôi vào máy, cổng cảng mở |
+| Thành phẩm ra đúng lúc tàu sắp bỏ đi | Vừa kịp | Chuông máy trùng nhịp gấp của dock, giao xong thì nhịp gấp tắt ngay |
+| Giao | Gọn, đáp ngay | Hàng bay khỏi tay, số Tally nảy, tip bay riêng |
+| Giao sai | Nhận ra nhầm, không bị mắng | Tàu lắc nhẹ, bong bóng nháy lại món đúng |
+| Hạ nhiệt | Nhẹ người | Hơi xả mạnh, máy từ đỏ về màu thường |
+| Vá điểm cuối | Trọn vẹn | Mối vá sáng quanh thân, tàu chớp đèn |
+| Tàu bỏ đi | Tiếc và biết vì sao | Bong bóng vỡ, còi ngắn, không rung màn hình |
+| Hết giờ | Thở ra | Còi dài, tàu rời cùng lúc, đèn cảng dịu xuống |
 
-## 7b. Cảm giác (game feel)
+Độ trễ từ lúc bấm tới phản hồi đầu tiên: gd-ux giữ con số chung. Trên máy client của co-op, thao tác lấy và giao phản hồi ngay ở máy mình, host sửa lại nếu lệch.
 
-- Tham chiếu cảm giác: Dave the Diver ở nhịp giờ giao thương bán ngắn, bong bóng món, tip khi phục vụ nhanh, và khoảnh khắc cuối giờ giao thương hiện tổng doanh thu và lời khách. Overcooked ở khoảnh khắc thả món vào ô giao, phản hồi tức thì kèm số.
-- Phản tham chiếu là game co-op party kiểu ném đồ hỗn loạn: giờ giao thương không có đếm ngược ồn ào, không có màn hình thua giờ giao thương.
-- Phản hồi: giao thùng tới khi số Tally hiện dưới 150 ms. Tip bay riêng, màu khác giá. Bến rung nhẹ khi tàu cập. Chuỗi giao liên tiếp khi còn từ 2/3 kiên nhẫn thì âm giao cao dần, đứt chuỗi khi một tàu rời chưa giao.
+## 8. Đo và nghiệm thu
 
-## 8. Cách đo thành công và tiêu chí nghiệm thu
+Mục tiêu dưới là REFERENCE của R05 để playtest, không phải cổng cứng. Chưa có kết quả nào.
 
-Chỉ số kết quả gồm tỉ lệ tàu phục vụ xong, Tally mỗi giờ giao thương, phần tip, tỉ lệ đơn đặt trước đạt, số ngày tới mỗi hạng, tỉ lệ giờ giao thương bị bỏ. Chỉ số trải nghiệm gồm phần trăm thời gian rảnh mỗi người trong giờ giao thương, số loại trong danh mục, người chơi có đổi dải theo đơn đặt trước không, đo bằng event ghim.
+| Đo gì | Mục tiêu thử | Đo bằng |
+|---|---|---|
+| Thời lượng phiên thực tế | 180 đến 300 giây | Event đóng phiên |
+| Đơn xong trên đơn đã nhận | 85 đến 100% | Event giao và đơn hỏng |
+| Thời gian rảnh của mỗi người | Dưới 20% | Playtest quan sát, event thao tác |
+| Phần trăm máy chạy | 65 đến 90% | Event job và máy dừng |
+| Nguyên liệu mất trên nguyên liệu nạp | Dưới 15% | Event đóng phiên |
+| Dịch vụ xong trên dịch vụ được mời | 50 đến 85% | Event dịch vụ |
+| Cơ cấu tiền: hàng, tip, dịch vụ | 65, 15, 20% | Báo cáo phiên |
 
-Tiêu chí nghiệm thu:
+Nghiệm thu chức năng:
 
-Giờ giao thương:
-- Sim chương 1, trễ phản xạ 2 giây: tàu phục vụ xong 85 tới 100%, rảnh không quá 30%, giờ giao thương 180 tới 300 giây, tip 20 tới 30% Tally. sim GD-054 vòng 2 mục 4, 3 cửa neo: 1 người 25 tàu (99%, rảnh 14%, giờ giao thương 230 giây, tip 26%), 2 người 55 tàu (99%, rảnh 6%, giờ giao thương 251 giây, tip 26%), 3 người 55 tàu (99%, rảnh 19%, giờ giao thương 241 giây, tip 29%), 4 người 60 tàu (97%, rảnh 27%, giờ giao thương 252 giây, tip 29%). Đạt.
-- Bơm khí lúc cập: người một mình gặp, bơm khí chiếm 3,5% Tally ở 1 người (sim vòng 2). Trần giờ giao thương 300 giây: 0% giờ giao thương chạm trần. Giờ giao thương đầu 2 tàu xong trong 23 tới 33 giây (sim GD-054 vòng 2 mục 1). Đạt.
-- Lập danh mục: thiếu cả băng và quặng hụt 16,6 tới 20,6% Tally, thiếu một trong hai hụt dưới 5%. Đồ Trái Đất 5 thùng hết trước tàu thứ 9 ở 22% số giờ giao thương một người, đơn đặt trước đạt 100% (sim vòng 2).
-- Tàu rời chưa giao hoặc bỏ đi: Tally không giảm, thùng về danh mục, hết giờ giao thương thùng về kho đúng số, Hạng cảng không đổi, kiểm bằng log event.
-- Danh mục: không vượt M loại, không vượt số thùng kho làm được. Mở giao thương trừ kho đúng số thùng nhân 0,4 kiện. Hết giờ giao thương số thùng chưa bán về kho đúng, kiểm bằng log.
-- Nghỉ giao thương: tàu không tới, kho không đổi, không có dòng log trừ gì, cửa khí khóa tới ngày mới.
-- Hết danh mục: tàu còn lại trong lịch không tới, giờ giao thương kết thúc khi tàu cuối ở cửa neo rời, kiểm bằng log.
-- Giờ giao thương đầu tiên của thế giới: đúng 2 tàu TA01 (1 tàu nếu kho chỉ làm được 1 thùng phế liệu), chỉ gọi thùng phế liệu, không có đơn đặt trước, tàu 2 cập khi tay trống và bật bơm khí ngay (luật 67).
-- Đơn đặt trước: danh mục có loại hàng đặt thì tàu thứ 9 gọi đúng thùng đó, giá nhân 1,5. Danh mục không có thì tàu thứ 9 gọi món khác, bảng tổng kết giao thương ghi không đạt.
-- Giao sai cửa neo: tàu từ chối, thùng ở lại tay, kiên nhẫn không bị trừ thêm.
-- Điểm cảng: tàu phục vụ xong còn từ 2/3 kiên nhẫn cho 2 điểm, dưới 2/3 cho 1 điểm, tàu rời chưa giao cho 0 (luật 40).
-- Ở 2 người, hai người nhặt cùng một thùng cùng khung hình: đúng 1 người cầm thùng.
-- Co-op: người thứ hai vào phiên ở pha chuẩn bị thì bảng tàu đổi số tàu dự kiến. Sau Mở giao thương, người vào thêm không đổi số tàu (luật 64).
-- Mở giao thương: khi còn người ngoài chuyến thì không mở được. Mỗi ngày có đúng 1 lượt giao thương. Sau khi mở giao thương, cửa khí khóa, kiểm bằng log event.
-- Mang thùng không đổi tốc độ chạy. Mỗi người chỉ mang 1 thùng, thùng đã nhặt không đặt xuống được.
-- Mọi loại tàu có ít nhất một trục khác loại khác ngoài số (đọc bảng 2.4).
-- Mọi ID kiện CGO trong ITEM LIST thuộc đúng một nhóm hàng HC01 tới HC15 (validator gd-tech).
+| # | Điều kiện đạt | Kiểm bằng |
+|---|---|---|
+| 1 | Mỗi khoang chương 1 sửa được bằng vật liệu lấy được ở thời điểm đó | Bảng kiểm ở `vat-pham.md` mục 2.7 |
+| 2 | Sửa, mua, nạp, giao trừ hoặc cộng đúng một lần khi hai người bấm cùng lúc | Test co-op |
+| 3 | Bất biến ở B3 không vỡ trong 1.000 phiên giả lập | Sim gd-tech |
+| 4 | Số bán mỗi loại không vượt số lượng trong menu | Sim và test |
+| 5 | Giao chéo hai tàu cùng loại thì máy không chế trùng, không bỏ sót | Test theo ví dụ B6 |
+| 6 | Hủy đơn khi đang chế thì thành phẩm được giữ | Test |
+| 7 | Từ chối dịch vụ không đổi Tally và RP | Test |
+| 8 | Hết giờ: thành phẩm về kho, nguyên liệu dư về 0, không nhân đôi khi rớt mạng | Test |
+| 9 | Tụt hạng không làm mất quyền đã mở | Test |
+| 10 | Hoạt động chưa mở thì không gây ảnh hưởng gì | Test từng giai đoạn |
+| 11 | Hỏng đơn hướng dẫn bao nhiêu lần cũng làm lại được, kể cả khi kho trống | Test |
+| 12 | Không có đơn nào mà thao tác hoàn hảo vẫn thua | Sim, câu hỏi đầu tiên ở đề sim |
+| 13 | Người chơi lần đầu nói được vì sao một đơn hỏng | Playtest, hỏi sau phiên |
+| 14 | Hai người chơi đều có việc trong cao điểm, không ai chỉ đứng nhìn | Playtest co-op |
+| 15 | Bảy hoạt động nhìn khác nhau và thao tác khác nhau | Playtest, chú ý Waste với Cooling |
 
-Trạm, người vớt, Hạng:
-- Sửa khoang: thiếu một vật liệu thì không bắt đầu được. Thả phím giữa chừng giữ tiến độ, vật liệu không hoàn. Sửa xong thấy khoang đổi hình (chơi, log).
-- Người vớt: kéo buồng về cửa khí, người vớt tỉnh đầu ngày kế, khoang của người đó sửa được sau khi tỉnh và không sửa được trước đó, sửa xong thì thấy tính năng mở (chơi, log).
-- Hạng cảng: điểm cộng đúng luật 40 ở mọi N, không giảm, chạm trần thì dồn, lên hạng khi chương sau mở (sim và log).
-- Mọi khoang trong bảng 2.6 có danh sách vật liệu chỉ gồm ID có trong ITEM LIST (validator gd-tech).
+## 9. Lệch tham chiếu
 
-Co-op và một ngày:
-- Sang ngày khi 2 người, một người treo máy: nhóm sang ngày sau 30 giây (K23).
-- Ra chuyến khi 2 người, một người treo máy: chuyến bắt đầu sau 30 giây, người đó tính ở lại.
-- Một ngày đi được đúng 2 chuyến, chuyến thứ 3 bị cửa khí chặn (K22).
-- Co-op 2 người, một người về sớm: người đó chế được ở xưởng và sửa danh mục nháp khi đồng đội còn ở ngoài, không ra lại được, hàng chế xong trước Mở giao thương vào được danh mục cùng ngày.
-- Người vào sau: có chỗ ngủ ở khu hồi sức, buồng tắt của KH01 vẫn tắt (luật 62).
+Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 
-Sau MVP:
-- Không có sự cố trước chương 3 trong 100 lượt giao thương sim chương 1 và 2.
-- Driftlife sổng bỏ mặc tới hết giờ giao thương: 0 thùng và 0 đơn vị hàng bị mất.
-- Khoang sinh quyển không cho ăn 5 ngày: 0 con chết, 0 sản phẩm.
-
-## 9. Lệch khỏi tham chiếu (Dave the Diver)
-
-| Phần | Dave làm thế nào | Giờ giao thương và trạm làm thế nào | Vì sao lệch |
+| Điểm | Dave the Diver | The Novent | Lý do |
 |---|---|---|---|
-| Nửa thứ hai trong ngày | Giờ giao thương tối ở quán sushi, khách vào gọi món, Dave và nhân viên phục vụ, dọn [D14][C1, chỉ qua tóm tắt tìm kiếm] | Giờ giao thương: tàu cập 3 cửa neo, mỗi tàu gọi 1 thùng, người chơi mang thùng từ quầy tới đúng cửa neo | Lead bỏ nhà ăn, giữ cảng. Không nấu ăn (K17). Lead chốt lấy cấu trúc giờ giao thương bán của Dave cho đơn giản mà vẫn vui |
-| Ai chọn thực đơn | Người chơi đặt thực đơn quán trước giờ mở [C2, chỉ qua tóm tắt tìm kiếm] | Người chơi lập danh mục tối đa M loại từ kho, Thông dịch viên tự đóng thùng | Giống: quyết định dồn về trước giờ giao thương. Khác: không nấu, thùng không hỏng, thùng chưa bán về kho |
-| Gọi món | Khách ngồi ghế, món hiện bằng bong bóng (theo đề xuất đã chốt mục 2 luật D3, chưa có nguồn kho) | 3 cửa neo, bong bóng trên tàu, thùng ra ô quầy cùng màu cửa neo | Màu cửa neo thay cho việc nhớ ghế nào gọi gì |
-| Việc phụ | Rót trà cho khách đang chờ (đề xuất mục 2 luật D6, chưa có nguồn kho) | Bơm khí: hồi kiên nhẫn, cộng tip nhỏ | Đúng chủ đề trạm không gian |
-| Nhân lực | Thuê nhân viên có chỉ số nấu, phục vụ, thu mua [C1][C6, chỉ qua tóm tắt tìm kiếm] | Không có nhân viên. Co-op là thêm tay. Trưởng cảng thêm quầy phụ | P3: thêm người là thêm tay. Bớt một hệ quản lý cho 4 dev |
-| Chỉ số tiến trình | Hạng Cooksta chạy từ Bronze lên Diamond, mỗi bậc đòi lượng người theo dõi, số công thức đã nghiên cứu, độ ngon của món. Lên bậc mở công thức, ô thực đơn, chỗ nhân viên, tăng chi phí vận hành và số khách mỗi tối [A7][A8][C1][C2, chỉ qua tóm tắt tìm kiếm, các nguồn lệch số khách ở bậc cao nhất] | Hạng cảng quyết loại tàu, trần danh mục, loại hàng bán được, mục shop | Giống: một chỉ số dễ hiểu. Khác: số tàu theo chương và số người để giờ giao thương giữ trong 300 giây |
-| Thất bại | Khách bỏ đi mất doanh thu khách đó | Tàu rời chưa giao mất món đó, thùng về kho | Giống: thất bại ở mức khách lẻ. Khác: hàng không mất vì hàng là công cả chuyến |
-| Bản cũ của Ember trước đợt 9 | | Tàu đưa đơn nhiều dòng theo lịch biết trước, đơn đủ và đơn trượt, thưởng đủ đơn, thưởng nhanh, máy đóng kiện chạy trong giờ giao thương, kệ kiện, tốc độ chạy theo cỡ kiện, quy mô đơn theo số người | Lead muốn giờ giao thương đơn giản mà vẫn vui (DECISIONS đợt 9) |
-| Nuôi | Fish Farm 9 ô mỗi khu, bắt đầu 4 ô, cần một cặp cùng loài, roe ấp 1 ngày [D8][D15] | Một khoang sinh quyển, 4 lên 9 ô, cặp cùng loài sinh con non, cần cho ăn để ra sản phẩm | Giữ số ô của Dave. Một khoang thay vì nhiều khu để gọn mặt bằng. Thêm cho ăn để nuôi có một quyết định mỗi ngày mà không phạt |
-| NPC mở tính năng | Duff, Cobra, Otto mở shop, farm qua quest [D10][D8] | 5 người vớt, mỗi người một khoang, quest là sửa khoang | Giống cấu trúc. Khác: quest nối với sửa trạm (P2) thay vì quest giao đồ |
+| Nấu ăn | Đầu bếp nấu theo món đã đặt | Fabricator chế tự động, một món mỗi lúc | Người chơi lo giao và giữ máy, không lo nấu |
+| Chuẩn bị | Chọn thực đơn và số phần | Chọn loại và số lượng, nạp nguyên liệu thật | Giữ cảm giác cân nhắc, phần dư mất hết |
+| Phục vụ | Bưng món, rót trà, dọn bàn | Giao hàng, bảo trì máy, dịch vụ cho tàu | Hợp bối cảnh cảng không gian |
+| Nhân viên | Thuê sớm | Sau MVP | D-TRADE-35 |
+| Co-op | Không có | 1 đến 4 người, việc chia được cho hai tay | Trụ của game |
+| Hạng quán | Theo đánh giá, chỉ tăng | Current Rank lên xuống, Highest Rank giữ quyền | D-TRADE-32 |
 
 ## 10. Câu hỏi mở
 
-| Câu hỏi | Phương án đề xuất | Ai quyết |
-|---|---|---|
-| Danh mục có sửa được giữa giờ giao thương không | Không, chốt lúc Mở giao thương. Sửa giữa giờ giao thương làm mất quyết định trước giờ giao thương | GDM |
-| Giờ giao thương đầu tiên khi kho không có phế liệu | Nút Mở bán xám kèm gợi ý (luật 67). Không cho Tikko mang hàng bù để không sinh hàng miễn phí | GDM, gd-ux |
-| Trần giờ giao thương 300 giây thay 240 | Nâng (luật 34, mục 3). Cửa sổ đến giữ 225 giây nên người chơi thường không thấy khác, người chậm không bị đuổi tàu vì đồng hồ | GDM duyệt, sửa `so-hien-hanh.md` |
-| Có cho từ chối từng tàu ngay khi cập không | Không, giữ luật bỏ cả giờ giao thương. Từ chối từng tàu thêm thao tác mà không thêm quyết định | GDM |
-| Tên loài, thương nhân, lời thoại quest người vớt và lời tàu trong giờ giao thương | Theo `cot-truyen.md` | gd-story |
-
-## Co-op 1 đến 4 người
-
-| Phần | 1 người | 2 người | 3 người | 4 người |
-|---|---|---|---|---|
-| Sửa khoang | Một người giữ phím | Nhiều người giữ cùng khoang: tốc độ nhân (1 + 0,5 nhân số người thêm), trần 2 lần | Như 2 người, trần 2 lần | Như 2 người, trần 2 lần |
-| Số tàu chương 1 | 25 | 55 | 55 | 60 |
-| Cửa neo bến 1 | 3 | 3 | 3 | 3 |
-| Danh mục | Một danh mục | Một danh mục chung, ai ở khoang liên lạc cũng sửa, người Mở giao thương chốt | Như 2 người | Như 2 người |
-| Mang thùng | 1 thùng | Mỗi người 1 thùng | Như 2 người | Như 2 người |
-| Bơm khí | Một người | Một người mỗi cửa neo một lúc | Như 2 người | Như 2 người |
-| Tạm dừng | Được | Không | Không | Không |
-| Sự cố mỗi giờ giao thương | Theo bảng tham số | Theo bảng tham số | Cộng 1 | Cộng 1 |
-| Tally, Hạng cảng, kho, ô nuôi | Chung | Chung | Chung | Chung |
-| Ai mở giao thương | Người chơi, khi không ở ngoài chuyến | Bất kỳ ai ở khoang liên lạc khi không còn ai ngoài chuyến. Nghỉ giao thương hoặc mở giao thương sớm cần mọi người xác nhận, 30 giây không trả lời là đồng ý (luật 64 tới 66) | Như 2 người | Như 2 người |
-| Ở lại hoặc về sớm khi người khác còn ở ngoài | Giữa hai chuyến được chế trước và lập danh mục nháp (luật 55) | Không ra lại, được chế trước, lập danh mục nháp, sửa khoang, chăm khoang nuôi, xem vị trí đồng đội (luật 53 tới 58, C9) | Như 2 người | Như 2 người |
-
-Không có luật nào cần đúng N người, vì một người phục vụ được mọi tàu (số tàu co theo N), mỗi tàu chỉ cần 1 thùng, và mọi thao tác giờ giao thương một người làm được.
-
-## Điểm tự quyết
-
-| Điểm | Chọn | Vì sao | Đã bỏ | Đảo |
-|---|---|---|---|---|
-| Kho có giới hạn không | Không giới hạn | Giới hạn đã nằm ở túi đồ (K3). Thêm giới hạn kho là thêm việc sắp xếp không vui | Kho theo ô | Rẻ |
-| Trả Tally khi nào | Mỗi thùng trả ngay khi giao, tip theo kiên nhẫn còn lại | Phản hồi tức thì, tốc độ đổi ra tiền ở tip (K13 đợt 9) | Trả cả giờ giao thương khi kết thúc giờ giao thương | Rẻ |
-| Thất bại giờ giao thương | Không có trạng thái thua, tàu rời chưa giao chỉ mất món đó | Khung yêu cầu thất bại dứt khoát mà không phá tiến trình. Hàng là công cả chuyến | Phạt Hạng cảng, mất hàng | Rẻ |
-| Chế trước | Hàng cần chế phải xong trước Mở giao thương, mẻ xong sau Mở giao thương để ngày sau | K13 đợt 9 bỏ chế trong giờ giao thương. Người ở lại trạm có việc (C9) | Chế trong giờ giao thương | Rẻ |
-| Thời điểm chọn món | Món chọn lúc tàu tới, theo danh mục còn lại | Món phụ thuộc danh mục người chơi lập. Chọn sớm từ đầu ngày thì danh mục mất nghĩa | Lịch đủ món từ sáng | Rẻ |
-| Đơn đặt trước | 1 mỗi ngày ở chương 1, giá nhân 1,5, không đạt không phạt | Giữ mối nối đọc bảng tàu rồi chọn dải (D9) | Bỏ hẳn bảng tàu buổi sáng | Rẻ |
-| Thứ tự cập cửa neo | Cửa neo trống số nhỏ nhất, tàu chờ lâu nhất cập trước | Giống demo, dễ đọc. Cửa neo 1 gần quầy nhất nên tàu đầu luôn dễ | Ngẫu nhiên cửa neo | Rẻ |
-| Kiên nhẫn chạy khi nào | Chỉ khi ở cửa neo. Chờ ngoài có đồng hồ riêng | Người chơi chỉ chịu trách nhiệm tàu đã cập, thứ họ thấy và với tới được | Kiên nhẫn chạy từ lúc tới | Rẻ |
-| Đặt thùng xuống | Không, thùng đã nhặt chỉ giao (GDM chốt cho MVP) | Mỗi thùng chỉ có một tàu nhận nên người chơi không kẹt. Ít thao tác hơn | Đặt về ô quầy | Rẻ |
-| Bơm khí bật lúc cập | 50% tàu bật ngay lúc cập, bật lại sau 10 tới 18 giây nếu chưa giao | Sim GD-054: bật sau 10 giây thì người một mình không bao giờ gặp bơm khí. GDM nghiêng bật lúc cập | Bật sau 10 tới 18 giây như demo | Rẻ |
-| Tàu vội chỉ gọi băng, khoáng | Có, thiếu hai nhóm đó thì Tàu vội không tới | Cải thiện theo ý Lead "cần làm cho nó tốt hơn", GDM duyệt từ đề xuất của gd-economy. Lập danh mục có giá phải trả thật | Tàu vội gọi mọi hàng | Rẻ |
-| Hệ số hàng hay gọi của Tikko | Đồ Trái Đất 6, phế liệu bỏ ưu tiên | Trọng số nay là độ gọi nhân hệ số. Giữ hệ số cũ thì phế liệu 6, đồ Trái Đất 3, Tikko thành tàu mê phế liệu | Đồ Trái Đất 3, phế liệu 2 | Rẻ |
-| Trần giờ giao thương | 300 giây, cửa sổ đến 225 giây | Sim GD-054: ở 240 giây người trễ 3 giây chạm trần 54% số giờ giao thương ở 1 người, 100% từ 2 người. Tàu bị đuổi vì đồng hồ là thất bại không do người chơi. Vẫn trong 3 tới 5 phút của khung | 240 giây | Rẻ |
-| Giờ giao thương đầu tiên | 2 tàu TA01, tàu 2 bật bơm khí ngay | Khớp tutorial của gd-ux, đủ dạy nhặt, giao, bơm khí trong một phút | 5 tàu giãn cách 15 giây | Rẻ |
-| Thùng 0,4 kiện | Có | Demo bot: 10 tàu một kiện rảnh 76%, 25 tàu một thùng rảnh 24% ở trễ 2 giây, Tally một giờ giao thương gần như không đổi | Giữ kiện làm đơn vị bán | Rẻ |
-| Điểm cảng không nhân theo N | Không nhân | Số tàu đã tăng theo N nên điểm nhóm tự tăng. gd-economy kiểm lại mục tiêu thời gian co-op | Nhân (N + 1) chia 2 như bản cũ | Rẻ |
-| Lịch tàu | Loại tàu, số tàu, đơn đặt trước biết từ pha chuẩn bị, không đổi trong ngày | Nối giờ giao thương với lựa chọn dải trong chuyến (P1, P2) | Tàu ngẫu nhiên hoàn toàn trong giờ giao thương | Vừa |
-| Hạng cảng giảm không | Không bao giờ giảm, có trần theo chương | Không phá tiến trình. Trần giữ nội dung không vượt truyện | Giảm khi tàu rời | Rẻ |
-| Số hạng | 8 hạng | 5 chương, chương 5 không mở hạng mới theo mạch thương nhân thưa dần | 10 hạng | Rẻ |
-| Quest người vớt | Sửa khoang của người đó | Nối người vớt với sửa trạm (P2), một luật cho cả 5 người | Quest giao đồ riêng từng người | Vừa |
-| Người vớt tỉnh khi nào | Đầu ngày kế tiếp | Cho cảnh tỉnh dậy chỗ trong pha chuẩn bị, không chen giữa chuyến | Tỉnh ngay | Rẻ |
-| Nuôi cần cho ăn | Có, không cho ăn thì không ra sản phẩm, không chết | Một quyết định nhỏ mỗi ngày, đúng K16 và K17 | Không cần cho ăn | Rẻ |
-| Số ô nuôi | 4, 6, 9 | Giữ khung Dave 4 lên 9 đã chứng minh | 6 lên 12 | Rẻ |
-| Sự cố hết khi hết giờ giao thương | Có | Hậu quả chỉ trong giờ giao thương, không có hư hại lâu dài, đúng K17 | Khoang hỏng lại sau sự cố | Rẻ |
-| Co-op: tăng gì theo N | Số tàu 25, 55, 55, 60, giãn cách co lại. Cửa neo, kiên nhẫn không đổi | C8 đợt 9. sim GD-054 vòng 2 mục 4: 3 cửa neo đạt ở mọi số người khi có bơm khí lúc cập. Không mở nội dung theo số người | Thêm cửa neo theo số người | Vừa |
-| Hàng Driftlife sống ở chương 1 | Lồng sống bán được trong danh mục chương 1. Từ ngày có Súng lưới, ngày chẵn đơn đặt trước là lồng sống | Log 49: MVP phải thử được bắt sống đáng hơn hạ. Đơn đặt trước kéo người chơi đi bắt sống mà không ép mỗi giờ giao thương | Ép mỗi giờ giao thương có tàu gọi lồng | Rẻ |
-| TA06 gọi bằng gợi ý | Thùng không tự ra quầy, người chơi chọn ở quầy theo gợi ý. Bảng tàu ghi rõ | Thùng tự ra theo màu thì gợi ý vô nghĩa. Giữ cam kết bảng tàu không nói dối | Thùng tự ra như tàu khác | Rẻ |
-| Bán vật kể chuyện | Không bán vật gốc. Tàu mua bản sao dữ liệu (HC09) | gd-items ghi vật kể chuyện không bán, và bán vật gốc làm mất manh mối. Vẫn giữ mốc truyện bán hàng cho kẻ thù | Bán vật gốc | Rẻ |
-| Người vớt ngoài buồng ngủ đông | Tới theo mốc truyện, vẫn qua quest sửa khoang | gd-story đặt Nhà sinh học ở Station Lantern còn người sống | Ép mọi người vào buồng | Rẻ |
-| TA05 | Tàu sưu tầm Driftlife sống của Aelith, chỉ gọi lồng sống và đặc sản | Khớp chủng tộc gd-story đã đặt, và cho bắt sống một người mua riêng (K9) | Mê đồ Trái Đất | Rẻ |
-| Vật tiêu hao cho sự cố | Rò khí tiêu 1 Keo vá, chập điện tiêu 1 Cầu chì. Hết thì vẫn xử lý được, chậm gấp 3 | Cho CON-104, CON-105 của gd-items một chỗ tiêu, không tạo tình huống kẹt | Bắt buộc có vật tiêu hao | Rẻ |
-| Mốc bắt đầu sự cố | Giờ giao thương kế tiếp sau lần đầu TA08 cập bến | Khớp lý do truyện của gd-story, vẫn trong chương 3 theo K14 | Đầu chương 3 | Rẻ |
-| Sự cố ở đâu | Rò khí ở cửa neo, chập điện ở ô quầy, Driftlife sổng ôm thùng trên quầy | Giờ giao thương mới chỉ xoay quanh quầy và cửa neo, phạt vào kiên nhẫn đúng chỗ người chơi đang nhìn | Rò khí làm đi qua khoang chậm thêm 3 giây (bản trước đợt 9) | Rẻ |
-| Ai quyết sang ngày khi co-op | Mọi người online xác nhận bằng cách vào buồng, người không vào sau 30 giây tự tính sẵn sàng (khớp K23) | Không ai bị kẹt bởi một người treo máy, không cho host quyền riêng (P3). Đề xuất của gd-ux | Host quyết, hoặc người vào buồng cuối quyết | Rẻ |
-| Người không trả lời ở cửa khí | Sau 30 giây tự tính ở lại trạm | Một người treo máy không kẹt cả nhóm. Đề xuất của gd-ux | Chờ vô hạn | Rẻ |
-| Trần rảnh trong giờ giao thương | 30% ở trễ phản xạ 2 giây, mọi số người | Khung mục 9. Demo bot đạt 24% ở 1 người | 25% | Rẻ |
-| Một giờ giao thương mỗi ngày, mở giao thương khóa cửa khí | Có | Khớp K22, thang Hạng và nhịp kinh tế dựa vào một giờ giao thương mỗi ngày | Mở nhiều giờ giao thương | Rẻ |
-| Khoang của người vớt | Chỉ sửa được sau khi người vớt tỉnh | Quest mở là sửa khoang, cho mỗi người vớt một khoảnh khắc trả chức năng | Sửa trước, người vớt tới sau | Rẻ |
-| Chỗ ngủ người vào sau | Buồng của họ đặt ở khu hồi sức | Khớp L4: buồng tắt vẫn tắt. Không cần khoang mới | Lấp buồng tắt | Rẻ |
-| Driftlife sổng | Ôm thùng chứ không làm mất | Giữ cam kết không mất hàng | Mất hàng | Rẻ |
-| Khoang hỏng đi qua được | Có | Mặt bằng không bị chặn đường, sửa là để có chức năng | Khoang hỏng chặn lối | Rẻ |
-
-## Phản biện khung
-
-| Luật khung | Vấn đề | Lý do và bằng chứng | Phương án thay |
+| # | Câu hỏi | Phương án (đề xuất đứng đầu) | Ai quyết |
 |---|---|---|---|
-| C8 "số tàu trong giờ giao thương tăng theo số người" và "không nội dung nào mở khóa theo số người" (đợt 9) | Sim vòng đầu: 3 cửa neo không đạt ở 3 và 4 người, thêm cửa neo theo số người thì trái C8 | Sim GD-054 vòng 2: có bơm khí lúc cập thì 3 cửa neo đạt ở mọi số người | Đã xử: GDM chốt 3 cửa neo cho mọi số người, không đổi C8 |
-| C10, K23 "host thoát thì về đầu ngày" | Host rớt giữa giờ giao thương làm cả nhóm mất hai chuyến và việc trạm của ngày | GDM đã xử, log dòng 65: K23 tự lưu ở ba điểm | Đã áp ở mục biên và mục 6 |
-| K19 sink "đóng kiện bán" | Người chơi không đóng kiện, Thông dịch viên đóng thùng lúc Mở giao thương | Chữ cũ, không sai luật | GDM sửa thành "bán ở giờ giao thương" khi rảnh |
-| Khung mục 4 pha 1 "chăm khoang nuôi" và khung mục 12 MVP không có khoang sinh quyển | Không trái: pha 1 ở MVP không có việc chăm nuôi | K16 mở nuôi ở chương 2, MVP là chương 1 | Không cần đổi |
+| 1 | "Loại" trong chọn đều (D-TRADE-13) là họ hay phẩm cấp, và giới hạn 4 loại đếm theo gì | A: đếm theo họ, chọn họ rồi chọn phẩm cấp (I-C1-04). B: mỗi phẩm cấp là một loại, đúng chữ `Menu.SelectionMode` nhưng một loài chiếm hết menu | Lead chọn A, D-GDD-03 |
+| 2 | Kiên nhẫn 45 giây và món chế 20 giây có thể ra đơn không thể thắng khi hai món dài đứng liền nhau | A: đặt kiên nhẫn thấp nhất theo ca xấu nhất cộng thời gian đi, sau sim. B: rút dải thời gian chế | gd-quan với gd-tech (TBD-23) |
+| 3 | Mục tiêu máy chạy 65 đến 90% khó đạt khi chơi một mình | A: tách mục tiêu cho 1 và 2 người. B: tăng thời gian chế trung bình, khi đó 2 người dễ nghẽn máy | gd-quan (TBD-24) |
+| 4 | Quầy đầy hàng không ai gọi thì máy đứng tới hết phiên | A: ô cất cạnh quầy. B: máy tự đưa hàng thừa về phần tồn. C: tăng số chỗ | GDM chọn A, P-GDM-08 |
+| 5 | Chương 1 cần khoảng 2 đến 3 phiên thường, chưa đủ để gặp cả bảy hoạt động | A: chấp nhận, Hull Repair và Diagnostics gặp ở cuối chương 1 hoặc chương 2. B: gộp giai đoạn 2 và 3. C: mở ngay trong phiên khi đủ điều kiện. Bản MVP một chương phải cho thấy đủ bảy hoạt động thì nghiêng về B | Lead chọn B, D-GDD-04 |
+| 6 | Dịch vụ: bỏ mặc, đang làm dở lúc giao hàng, lúc hết giờ thì tính thế nào | Theo bảng mục 4, chỉ phạt khi đã nhận rồi để hết đồng hồ sau giao | GDM chọn theo bảng, P-GDM-09 |
+| 7 | Tàu đặt đơn sát giờ đóng thì đơn gần như chắc hỏng mà vẫn trừ RP | A: có mốc ngừng nhận đơn. B: đơn mở lúc hết giờ không trừ RP | GDM chọn A, P-GDM-10 |
+| 8 | Cả nhóm phải Ready (D-ST-06, D-EXP-65) mà một người treo máy thì kẹt | A: host mời ra khỏi phiên. B: tự Ready sau một thời gian, nhưng trái chữ "mọi người Ready" | Lead chọn A, D-GDD-06 |
+| 9 | Pha Sáng có bỏ qua được không. Bản khung cũ ghi có, R02-DAY và `DayPhase.SkipAllowed` chỉ ghi chiều và tối | A: theo khung, sửa registry. B: theo registry, sửa khung | GDM chọn B, P-GDM-11 |
+| 10 | TA02 có mặt từ khi nào. Bản cũ đặt sau Hạng 2, chương 1 có thể kết trước mốc đó | A: có từ phiên thường đầu tiên. B: giữ Hạng 2 | GDM chọn A, P-GDM-12 |
+| 11 | Số đơn đếm cho TA11 ở C4.7 và C5.2 (truyện để TBD) | Giữ 1 đơn cho mỗi mốc. Mỗi phiên TA11 chỉ đặt một đơn nên ngưỡng cao hơn thành sàn số phiên, chạm D-ECO-02 | GDM với gd-story |
+| 12 | CGO-421 Hàng tin mật còn cần không khi truyện đếm đơn thường và gói tin STY-701 giấu trong hàng | A: gỡ CGO-421, menu không có hàng riêng cho một tàu. B: giữ, nhưng tàu khác cũng có thể gọi nó, tin mật đi nhầm chỗ | GDM với gd-items |
+| 13 | CGO-131 làm ở khoang liên lạc, không qua Fabricator, trong khi D-TRADE-01 cho Fabricator làm hàng bán | A: bán như thành phẩm tồn sẵn, cần Lead xác nhận là ngoại lệ. B: chuyển sang công thức Fabricator | gd-items, Sau MVP |
+| 14 | Rò khí và chập điện ở chương 3 trùng kiểu thao tác với các hoạt động cảng | A: đổi hai sự cố thành biến cố làm khó hoạt động sẵn có. B: bỏ, chỉ giữ Driftlife sổng. C: giữ | Lead, khi làm chương 3 |
+| 15 | Con nuôi được bao nhiêu sao | A: cố định 1 sao để bắt ngoài vẫn đáng hơn. B: theo sao của bố mẹ | gd-economy, Sau MVP |
+| 16 | Phiên hướng dẫn cấp nguyên liệu thế nào khi kho trống | A: Tikko mang sẵn đủ nguyên liệu cho đúng 1 suất. B: thành phẩm có sẵn trên quầy, khi đó mất bước nhìn máy chế | GDM chọn A, P-GDM-13 |
 
 ## Lịch sử thay đổi
 
@@ -727,3 +1190,6 @@ Không có luật nào cần đúng N người, vì một người phục vụ �
 | 2026-12-20 | Đợt 11 camera isometric và lớp sâu (Lead chốt): mục 2.6b thay camera top-down 45 độ bằng camera isometric Rotation (45, 45, 0) ortho, cùng camera với ngoài không gian. Đông +X lên phải, bắc +Z lên trái màn hình. Mặt bằng phòng giữ bố cục, dựng trên lưới thoi. Trong trạm không có lớp sâu, ngoài cửa sổ và ngoài cảng thấy lớp xác bên dưới chỉ làm trang trí. Tính lại khung cảng: đoạn ô quầy 1 tới cửa neo 3 14,03 u ra 1072 x 758 px, vừa khung, trục ràng buộc nay là dọc, còn 5,97 u cho dải bắc cửa neo 3 cộng dải nam quầy, có cờ đối chiếu `ky-thuat.md` 2.6. Không đổi luật giờ giao thương, Tally, kích thước phòng, quãng chạy | DECISIONS 2026-12-20, `briefs/dot11-camera-isometric-lop-sau.md`, `demo-gameplay/spec-canh-bay-ngoai.md` mục 1 | gd-quan |
 | 2026-12-20 | Đợt 11b sửa QA và môi trường đa dạng: L3 mục 2.6b ghi hướng hàng quầy tới cửa neo "chưa chốt, hai phương án" (A dọc trục +X, B dọc đường chéo (+X, -Z)) theo log GDM 124, giữ phép tính A và thêm phép tính B (1515 px ngang, lề 1,9 u, khung dọc 14,1 u). L9 câu tàu không che người chơi viết lại theo `ky-thuat.md` luật 37 (X + Z lớn hơn vẽ trước). Nền ngoài cửa sổ và ngoài cảng thêm thiên thạch và sinh vật cảnh theo `de-xuat-he-thong-lop-sau.md` 2c, chịu trần nén thị giác 2d, trạm và cảng không dùng lớp 0. Không đổi luật, số có nguồn | `production/reports/2026-12-20-qa-dot11.md` L3, L9, log GDM 124, 125, `briefs/dot11b-sua-qa-va-moi-truong.md` | gd-quan |
 | 2026-12-20 | Lead chốt hướng hàng quầy tới cửa neo "Ngang màn như UI-40": mục 2.6b bỏ "chưa chốt, hai phương án", ghi hàng chạy theo đường chéo (+X, -Z), 1515 px ngang, lề 202 px mỗi bên, khung dọc 14,1 u, camera không dời tâm. Bỏ phép tính và cờ của hướng trục X, chỉ giữ câu đã cân nhắc. Thêm hệ quả: tường cánh cảng cắt chéo ô lưới XZ, sàn cánh cảng không dựng bằng tile ô vuông XZ, đoạn chuyển góc 45 độ ở chỗ nối hành lang chính. Tàu cập từ thẳng trên màn. Không đổi vị trí theo u, quãng chạy, luật | DECISIONS 2026-12-20, log GDM 124 | gd-quan |
+| 2026-12-23 | GD-083: luật 28 ghi thêm "thả phím" cạnh "rời cửa neo" (khớp tiêu chí 133 và `ux-ui.md` HCH-12). Luật 41 ghi rõ ngưỡng Hạng tính trên tổng điểm, lên hạng không trừ điểm (khớp cách tính của `sim-kinh-te.py`). Không đổi luật, số, ID | `briefs/dot13-chot-thiet-ke-mvp.md` | gd-quan |
+| 2026-12-23 | Đợt 14: viết lại cả file theo gói bàn giao 22/12 (GD-SRC-01). Bỏ kiện, thùng, đóng kiện, danh mục bán, độ gọi, món mê và hệ số giá theo tàu, bảng tàu, đơn đặt trước, bơm khí, chế qua đêm, kho cấp 2, xưởng cấp 2, điều kiện Hạng cảng cho hàng Driftlife và cho linh kiện động cơ, người vớt tỉnh hôm sau. Thêm Fabricator chế theo đơn, cam kết nguyên liệu, 1 đơn 1 sản phẩm, 7 hoạt động mở dần, dịch vụ trước và sau giao, Current Rank và Highest Rank, cảng 3 dock chữ U, trạm cụm module. Thuyền viên thuê, khoang sinh quyển, bến mở rộng, sự cố để ở Phần C. Gỡ HC06, HC07, HC08, HC11 vì sản phẩm Driftlife nay theo loài. Đánh số luật lại: T, G, S. Kết quả sim cũ hết hiệu lực, chưa có sim mới | Brief đợt 14, sổ quyết định D-ST, D-TRADE, D-C1, D-ECO | gd-quan |
+| 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |

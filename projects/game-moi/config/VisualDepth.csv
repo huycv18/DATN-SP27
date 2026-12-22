@@ -1,0 +1,88 @@
+Table,RowID,Field,Value,Unit,Status,Note
+LayerVisualProfile,L0,HeightRange,2.5..4,u,PROTOTYPE,Tiền cảnh
+LayerVisualProfile,L0,Parallax,1.25,x,PROTOTYPE,
+LayerVisualProfile,L0,Fog,0,%,PROTOTYPE,
+LayerVisualProfile,L0,BrightnessCap,35,%,PROTOTYPE,
+LayerVisualProfile,L0,PiecesPerScreen,0..2,mảnh,PROTOTYPE,
+LayerVisualProfile,L0,Blur,3,px 1080p,PROTOTYPE,
+LayerVisualProfile,L0,Saturation,30,%,PROTOTYPE,
+LayerVisualProfile,L0,Outline,0,px,PROTOTYPE,
+LayerVisualProfile,L0,AmbientCreatureMinInterval,20,giây,PROTOTYPE,Sinh vật cảnh
+LayerVisualProfile,L0,HasGameplay,FALSE,,LOCKED,D-MAP-01
+LayerVisualProfile,L1,HeightRange,0,u,PROTOTYPE,Mặt phẳng chơi
+LayerVisualProfile,L1,Parallax,1,x,PROTOTYPE,
+LayerVisualProfile,L1,Fog,0,%,PROTOTYPE,
+LayerVisualProfile,L1,BrightnessCap,100,%,PROTOTYPE,
+LayerVisualProfile,L1,Blur,0,px 1080p,PROTOTYPE,
+LayerVisualProfile,L1,Saturation,100,%,PROTOTYPE,
+LayerVisualProfile,L1,Outline,2,px,PROTOTYPE,
+LayerVisualProfile,L1,HasGameplay,TRUE,,LOCKED,D-MAP-01
+LayerVisualProfile,L2,HeightRange,-2.5..-1.5,u,PROTOTYPE,Xác gần
+LayerVisualProfile,L2,Parallax,0.85,x,PROTOTYPE,
+LayerVisualProfile,L2,Fog,15,%,PROTOTYPE,
+LayerVisualProfile,L2,BrightnessCap,60,%,PROTOTYPE,
+LayerVisualProfile,L2,Blur,1.5,px 1080p,PROTOTYPE,
+LayerVisualProfile,L2,Saturation,55,%,PROTOTYPE,
+LayerVisualProfile,L2,MaxDriftSpeed,0.3,u/s,PROTOTYPE,
+LayerVisualProfile,L2,EdgeDensityCap,20,%,PROTOTYPE,
+LayerVisualProfile,L2,LocalContrastCap,22,%,PROTOTYPE,
+LayerVisualProfile,L2,ReceivesShadow,TRUE,,PROTOTYPE,
+LayerVisualProfile,L2,HasGameplay,FALSE,,LOCKED,D-MAP-01
+LayerVisualProfile,L3,HeightRange,-5..-4,u,PROTOTYPE,Xác xa
+LayerVisualProfile,L3,Parallax,0.65,x,PROTOTYPE,
+LayerVisualProfile,L3,Fog,45,%,PROTOTYPE,
+LayerVisualProfile,L3,BrightnessCap,40,%,PROTOTYPE,
+LayerVisualProfile,L3,Blur,3,px 1080p,PROTOTYPE,
+LayerVisualProfile,L3,Saturation,35,%,PROTOTYPE,
+LayerVisualProfile,L3,MaxDriftSpeed,0.2,u/s,PROTOTYPE,
+LayerVisualProfile,L3,EdgeDensityCap,20,%,PROTOTYPE,
+LayerVisualProfile,L3,LocalContrastCap,22,%,PROTOTYPE,
+LayerVisualProfile,L3,ReceivesShadow,TRUE,,PROTOTYPE,
+LayerVisualProfile,L3,HasGameplay,FALSE,,LOCKED,D-MAP-01
+LayerVisualProfile,L4,HeightRange,-12..-8,u,PROTOTYPE,Vực
+LayerVisualProfile,L4,Parallax,0.4,x,PROTOTYPE,
+LayerVisualProfile,L4,Fog,75,%,PROTOTYPE,
+LayerVisualProfile,L4,BrightnessCap,25,%,PROTOTYPE,
+LayerVisualProfile,L4,PiecesPerScreen,1..2,khối,PROTOTYPE,
+LayerVisualProfile,L4,Blur,6,px 1080p,PROTOTYPE,
+LayerVisualProfile,L4,Saturation,20,%,PROTOTYPE,
+LayerVisualProfile,L4,MaxDriftSpeed,0.1,u/s,PROTOTYPE,
+LayerVisualProfile,L4,EdgeDensityCap,20,%,PROTOTYPE,
+LayerVisualProfile,L4,LocalContrastCap,22,%,PROTOTYPE,
+LayerVisualProfile,L4,ReceivesShadow,FALSE,,PROTOTYPE,
+LayerVisualProfile,L4,HasGameplay,FALSE,,LOCKED,D-MAP-01
+LayerVisualProfile,Sky,Parallax,0.05,x,PROTOTYPE,Nền trời
+ShadowVisualProfile,default,MaxReceiverDistance,5,u,PROTOTYPE,
+ShadowVisualProfile,default,SizeFloor,0.4,x,PROTOTYPE,"Cỡ = max(0.4, 1 - d/8)"
+ShadowVisualProfile,default,SizeDistanceDivisor,8,,PROTOTYPE,
+ShadowVisualProfile,default,OpacityFloor,0.12,,PROTOTYPE,"Độ đậm = max(0.12, 0.6 x (1 - d/6))"
+ShadowVisualProfile,default,OpacityBase,0.6,,PROTOTYPE,
+ShadowVisualProfile,default,OpacityDistanceDivisor,6,,PROTOTYPE,
+ShadowVisualProfile,default,BlurPerUnit,1.5,px/u,PROTOTYPE,
+ShadowVisualProfile,default,StrengthMultiplier,1,x,PROTOTYPE,
+ShadowVisualProfile,default,PlayerRingRadius,0.4,u,PROTOTYPE,
+ShadowVisualProfile,default,ReceiverTransition,,giây,TBD,Sheet để trống
+OcclusionVisualProfile,default,MaxScreenCoverage,15,%,PROTOTYPE,D-MAP-01 ghi là giới hạn prototype
+OcclusionVisualProfile,default,ShowPlayerOutline,TRUE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,EnemyOutlineWhenIdle,FALSE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,ShowAttackTelegraphs,TRUE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,ProtectEssentialCues,TRUE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,DoesBlockCollision,FALSE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,DoesBlockProjectile,FALSE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,AffectsDetection,FALSE,,LOCKED,D-MAP-01
+OcclusionVisualProfile,default,AutoFadeCriticalOcclusion,TRUE,,PROTOTYPE,
+OcclusionVisualProfile,default,FadeDuration,,giây,TBD,Sheet để trống
+OcclusionVisualProfile,default,StealthEnabled,FALSE,,PROTOTYPE,Hậu MVP là TBD-MAP-03
+MapVisualDepthProfile,default,UseDeepLayersInActiveStation,FALSE,,PROTOTYPE,Trạm và cảng không có lớp sâu
+GD_VisualDepth,outer_belt,NearCoverage / FarCoverage,25 / 20,%,PROTOTYPE,"Vành đai ngoài, MVP"
+GD_VisualDepth,outer_belt,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
+GD_VisualDepth,outer_belt,WreckRatio / DriftMultiplier,60 / 1,% / x,PROTOTYPE,Phần còn lại là thiên thạch
+GD_VisualDepth,ember_mooring,NearCoverage / FarCoverage,40 / 20,%,PROTOTYPE,"Ember Mooring, MVP"
+GD_VisualDepth,ember_mooring,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
+GD_VisualDepth,ember_mooring,WreckRatio / DriftMultiplier,60 / 1,% / x,PROTOTYPE,
+GD_VisualDepth,inner_belt,NearCoverage / FarCoverage,40 / 35,%,PROTOTYPE,"Vành đai trong, hậu MVP"
+GD_VisualDepth,inner_belt,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
+GD_VisualDepth,inner_belt,WreckRatio / DriftMultiplier,45 / 1,% / x,PROTOTYPE,
+GD_VisualDepth,center,NearCoverage / FarCoverage,30 / 30,%,PROTOTYPE,"Vùng trung tâm, hậu MVP"
+GD_VisualDepth,center,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
+GD_VisualDepth,center,WreckRatio / DriftMultiplier,70 / 1,% / x,PROTOTYPE,

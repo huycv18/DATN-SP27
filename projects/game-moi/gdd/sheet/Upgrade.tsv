@@ -1,39 +1,42 @@
 STT	Task	Sub Task	Short Description	Ref	Phiên bản
-1	Luật chung	Cách mua	Nâng cấp ở Xưởng, tốn Tally cộng vật liệu. Mua xong thì làm qua đêm, sáng hôm sau có hiệu lực. Bộ đồ (Bình Oxy, Túi đồ, Bộ đẩy, Vỏ bộ đồ, Đai dụng cụ) từ bậc 2 cần Xưởng cấp 2. Dụng cụ không cần	kinh-te-tien-trinh.md mục 2.2	MVP
-		Co-op	Mua một lần, cả nhóm cùng được. Giá không đổi theo số người		MVP
-		Không chặn chương	Không nâng cấp nào chặn qua chương. Thứ chương trước chưa mua vẫn mua được với giá cũ		MVP
-		Cách đánh bậc	Bộ đồ tính từ bậc 0, dụng cụ tính từ bậc 1. Vì thế nâng cấp đầu tiên của dụng cụ là bậc 2		MVP
-2	Bình Oxy	Loại	Chỉ là số: Oxy nhiều hơn thì chuyến dài hơn. Cùng với Túi đồ, đây là hai nâng cấp chính làm tăng thu nhập	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md mục 2.6	MVP một phần
-		Bậc 1	Oxy 330 lên 450. 930 Tally, vật liệu 26,0 GTĐ. Mở chương 1 (Kỹ sư). MVP		MVP
-		Bậc 2	Oxy 600. 5000 Tally, vật liệu 49,4 GTĐ. Mở chương 2, cần Xưởng cấp 2. Sau MVP		Sau MVP
-		Bậc 3	Oxy 780. 18350 Tally, vật liệu 74,4 GTĐ. Mở chương 3. Sau MVP		Sau MVP
-		Bậc 4	Oxy 1000. 22950 Tally, vật liệu 133,2 GTĐ. Mở chương 4. Sau MVP		Sau MVP
-3	Túi đồ	Loại	Chỉ là số: túi lớn hơn thì mang về nhiều hơn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md mục 2.6	MVP một phần
-		Bậc 1	Túi 80 lên 100 Khối. 930 Tally, vật liệu 24,2 GTĐ. Mở chương 1 (Kỹ sư). MVP		MVP
-		Bậc 2	Túi 126 Khối. 5000 Tally, vật liệu 40,6 GTĐ. Mở chương 2, cần Xưởng cấp 2. Sau MVP		Sau MVP
-		Bậc 3	Túi 168 Khối. 18350 Tally, vật liệu 79,4 GTĐ. Mở chương 3. Sau MVP		Sau MVP
-		Bậc 4	Túi 216 Khối. 22950 Tally, vật liệu 121,2 GTĐ. Mở chương 4. Sau MVP		Sau MVP
-4	Bộ đẩy	Loại	Chỉ là số: bay nhanh hơn, chuyến gọn hơn. Mỗi bậc tăng nhỏ để không đổi cảm giác tay	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md mục 2.6	MVP một phần
-		Bậc 1	Tốc độ tối đa 6,5 u/s, gia tốc 20, lướt tốn 4, hồi chiêu lướt 1,1 s. 650 Tally, vật liệu 26,2 GTĐ. Mở chương 1 (Kỹ sư). MVP		MVP
-		Bậc 2	Tốc độ tối đa 7,0 u/s, gia tốc 22, lướt tốn 3,5, hồi chiêu lướt 1,0 s. 3500 Tally, vật liệu 43,4 GTĐ. Mở chương 2, cần Xưởng cấp 2. Sau MVP		Sau MVP
-		Bậc 3	Tốc độ tối đa 7,5 u/s, gia tốc 24, lướt tốn 3, hồi chiêu lướt 0,9 s. 12850 Tally, vật liệu 75,4 GTĐ. Mở chương 3. Sau MVP		Sau MVP
-5	Vỏ bộ đồ	Loại	Mở khả năng: đủ cấp thì vào dải mới không bị hao Oxy gấp 2,5 (thiếu 1 cấp) hay gấp 4 (thiếu 2 cấp). Thiếu cấp vẫn vào được nhưng thời gian làm việc chỉ còn khoảng 27%	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md mục 2.6	Sau MVP
-		Cấp 1	Chịu được Vành đai trong, giảm đòn 5%. 6000 Tally, vật liệu 48,1 GTĐ. Mở chương 2. Sau MVP		Sau MVP
-		Cấp 2	Chịu được Vùng trung tâm, giảm đòn 10%. 22050 Tally, vật liệu 90,6 GTĐ. Mở chương 3, cần Xưởng cấp 2. Sau MVP		Sau MVP
-		Cấp 3	Chịu được Cradle và Warden Rig, giảm đòn 15%. 27500 Tally, vật liệu 126,6 GTĐ. Mở chương 4. Sau MVP		Sau MVP
-6	Đai dụng cụ	Loại	Mở khả năng: mang thêm một dụng cụ, thêm một kiểu chơi cùng lúc (khai thác, hạ, bắt)	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md mục 2.6	MVP một phần
-		Bậc 1	3 lên 4 ô dụng cụ. 0 Tally (thưởng quest Kỹ sư, đi kèm Dùi xung), vật liệu 23,1 GTĐ. Mở chương 1. MVP		MVP
-		Bậc 2	5 ô dụng cụ. 4000 Tally, vật liệu 37,4 GTĐ. Mở chương 2, cần Xưởng cấp 2. Sau MVP		Sau MVP
-7	Dụng cụ khai thác	Loại	Chỉ là số, có cổng mềm: bậc dụng cụ thấp hơn độ cứng thì khoan, nạy chậm gấp 4	kinh-te-tien-trinh.md mục 3.2, vat-pham.md mục 2.2	MVP một phần
-		Bậc 2	Khai thác nhanh gấp 1,4. 280 Tally, vật liệu 24,4 GTĐ. Mở chương 1 (Kỹ sư). MVP		MVP
-		Bậc 3	Khai thác nhanh gấp 1,9. 1500 Tally, vật liệu 44,3 GTĐ. Mở chương 2. Sau MVP		Sau MVP
-8	Lao từ	Loại	Chỉ là số: đánh mạnh hơn, xa hơn	kinh-te-tien-trinh.md mục 3.2, combat-driftlife.md mục 3.3	MVP một phần
-		Bậc 2	14 sát thương, nhịp 0,75 s, tầm 9 u. 280 Tally, vật liệu 27,0 GTĐ. Mở chương 1 (Kỹ sư). MVP		MVP
-		Bậc 3	20 sát thương, nhịp 0,7 s, tầm 10 u, móc dây kéo được cả cỡ M đang Bất lực. 1500 Tally, vật liệu 43,4 GTĐ. Mở chương 2. Sau MVP		Sau MVP
-9	Súng lưới	Loại	Chỉ là số: vùng lưới rộng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md mục 2.4	Sau MVP
-		Bậc 2	Bán kính lưới 2,2 u, nạp lại 2,5 s, tầm 8 u, tối đa 3 con. 1500 Tally, vật liệu 25,7 GTĐ. Mở bằng Bản thiết kế Súng lưới bậc 2 (nghiên cứu Driftmoth sống, chương 2). Sau MVP		Sau MVP
-10	Nâng cấp khoang	Loại	Mở khả năng: khoang thêm tính năng. Trong lúc nâng cấp, khoang vẫn dùng được	kinh-te-tien-trinh.md mục 3.2, tram-va-cang.md mục 2	Sau MVP
-		Xưởng cấp 2	Chế 2 mẻ song song, làm được nâng cấp bậc 2. 4000 Tally, vật liệu chưa có số. Mở chương 2. Sau MVP		Sau MVP
-		Khoang sinh quyển cấp 3	Môi trường Vùng trung tâm, nuôi được loài Vùng trung tâm. 14700 Tally, vật liệu chưa có số. Mở chương 3. Sau MVP		Sau MVP
-		Cấp 3 các khoang còn lại	Cấp 3 của từng khoang trừ khoang sinh quyển, giá ở đây là tổng các khoang đó. 18350 Tally, vật liệu chưa có số. Mở chương 4. Sau MVP		Sau MVP
-		Cảng cấp 2	Cửa neo thứ 4 của bến 1, không theo số người. Mua ở tab Shop, cần Hạng cảng 4, mở chương 2. Sau MVP		Sau MVP
+1	Luật chung	Cách mua	Nâng ở Xưởng, tốn vật liệu và Tally. Xác nhận là trừ một lần và có hiệu lực ngay	kinh-te-tien-trinh.md mục 2.3	MVP
+		Đường thẳng	Mỗi track đi từng cấp, không chia nhánh, không phân điểm		MVP
+		Chung và riêng	Bình Oxy, Cargo, Thruster, Suit mua một lần cho cả nhóm. Vũ khí, dụng cụ và cấp của chúng là của từng người		MVP
+		Co-op	Giá không đổi theo số người. Hai người cùng nâng một dụng cụ thì trả hai lần		MVP
+		Chương 1	Mỗi track có đúng một nâng cấp đáng kể		MVP
+		Không bắt buộc	Không nâng cấp nào là điều kiện để đánh boss, mua van hay qua chương. Chưa mua thì chương sau vẫn mua được với giá cũ		MVP
+2	Bình Oxy	Loại	Chỉ là số, dùng chung cả nhóm: ở ngoài lâu hơn và chịu được thêm đòn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
+		Cấp 1	Oxy 330 lên 450 (tham chiếu). 930 Tally (tham chiếu) và vật liệu. Chương 1		MVP
+		Cấp 2	Oxy 600 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+		Cấp 3	Oxy 780 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+		Cấp 4	Oxy 1.000 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+3	Cargo	Loại	Chỉ là số, dùng chung cả nhóm: mang về nhiều kg hơn. Cấp càng cao thì mỗi lần nâng cộng càng nhiều	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
+		Cấp 1	30 lên 40 kg (thử nghiệm). 930 Tally (tham chiếu) và vật liệu. Chương 1		MVP
+		Cấp 2	55 kg (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+		Cấp 3	75 kg (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+		Cấp 4	100 kg (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
+4	Thruster	Loại	Chỉ là số, dùng chung cả nhóm: chuyến gọn hơn, né dễ hơn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
+		Cấp 1	Tốc độ tối đa 6 lên 6,5 u/s, gia tốc 18 lên 20, hồi chiêu Dash 1,2 xuống 1,1 giây (tham chiếu). 650 Tally (tham chiếu) và vật liệu. Chương 1		MVP
+		Cấp sau	Chỉ số, giá và vật liệu chưa có. Sau MVP		Sau MVP
+5	Suit	Loại	Dùng chung cả nhóm: chịu môi trường và hazard tốt hơn. Không phải vé vào vùng, thiếu cấp vẫn vào được	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
+		Cấp 1	Giảm 10% Oxy mất vì đòn và hazard (đề xuất). 600 Tally (đề xuất) và vật liệu: 3 Tấm thép nén, 1 Nước tinh khiết. Chương 1		MVP
+		Cấp sau	Chỉ số, giá và vật liệu chưa có. Sau MVP		Sau MVP
+6	Plasma Tether	Loại	Mở khả năng, của từng người: bắt được loài kháng cự mạnh hơn	kinh-te-tien-trinh.md mục 3.2, combat-driftlife.md	MVP
+		Cấp 2	Sát thương giữ 3, lực bắt 15 lên 25, tầm 7 lên 8 u, giữ ngắm nhanh hơn 5% (thử nghiệm). 450 Tally (đề xuất) và vật liệu. Bắt được Arc Eel. Chương 1		MVP
+		Cấp sau	Đã có số minh họa tới cấp 5. Giá và vật liệu chưa có. Sau MVP		Sau MVP
+7	Mining Drill	Loại	Dùng cho khoáng, của từng người. Tăng bậc khai thác thì phá được node cứng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 2	Sức đào 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 (đề xuất). 350 Tally (đề xuất) và vật liệu. Chương 1		MVP
+		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
+8	Thermal Cutter	Loại	Dùng cho băng, của từng người. Tăng bậc khai thác thì phá được node cứng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 2	Sức cắt 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 (đề xuất). 300 Tally (đề xuất) và 2 Tấm thép nén, 2 Dây dẫn bện. Chương 1		MVP
+		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
+9	Salvage Cutter	Loại	Dùng cho xác gắn cứng, của từng người. Tăng bậc khai thác thì tháo được xác cứng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 2	Sức cắt 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2, mở được Kho hàng Seed gia cố (đề xuất). 400 Tally (đề xuất) và 2 Thỏi sắt, 2 Tấm thép nén. Chương 1		MVP
+		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
+10	Stasis Gun	Loại	Chỉ là số, của từng người. Làm choáng, luôn không gây sát thương	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 2	Làm choáng 3 lên 4 giây, 6 lên 8 đạn, tầm 8 lên 9 u (đề xuất). 400 Tally (đề xuất) và 2 Mạch phục hồi, 1 Dây dẫn bện. Chương 1		MVP
+		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
+11	Plasma Rifle	Loại	Chỉ là số, của từng người. Vũ khí combat	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 2	Sát thương 8 lên 10, 24 lên 30 đạn, tầm 11 lên 12 u (đề xuất). 500 Tally (đề xuất) và 2 Thỏi sắt, 2 Mạch phục hồi. Chương 1		MVP
+		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
+12	Mở rộng khoang trạm	Loại	Xưởng cấp cao, khoang sinh quyển, bến mở rộng và cấp cao của các khoang khác. Nội dung và giá chưa có	kinh-te-tien-trinh.md mục 3.6, tram-va-cang.md	Sau MVP

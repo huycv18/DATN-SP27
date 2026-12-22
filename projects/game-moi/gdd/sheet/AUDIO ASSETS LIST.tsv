@@ -1,111 +1,137 @@
 STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
-1	BGM_Station_Day	BGM	Nhạc nền trong trạm, ấm hơn so với bên ngoài. Chất hài chỉ có ở trong trạm và giờ giao thương	Người chơi ở trong khoang trạm ngoài giờ giao thương	Lặp	MVP	cot-truyen.md mục 7b		
-2	BGM_Port_Shift	BGM	Nhạc giờ giao thương, nhịp nhanh vừa phải, không đếm ngược hét lên	Từ lúc bấm Mở bán tới khi hết giờ giao thương	Lặp	MVP	tram-va-cang.md mục 7b		
-3	BGM_Wake_Near	BGM	Nhạc nền Vành đai ngoài (Ember Anchorage). Đổi tầng nhạc khi qua ranh dải	Người chơi ở Vành đai ngoài, đổi tầng nhạc khi qua ranh dải	Lặp	MVP	map.md mục 7		
-4	BGM_Wake_Mid	BGM	Nhạc nền Vành đai trong (Shepherd Belt)	Người chơi ở Vành đai trong	Lặp	Sau MVP	map.md mục 7		
-5	BGM_Wake_Far	BGM	Nhạc nền Vùng trung tâm (Glass Nebula)	Người chơi ở Vùng trung tâm	Lặp	Sau MVP	map.md mục 7		
-6	BGM_Boss_Scrapmaw	BGM	Nhạc boss Scrapmaw, đổi đoạn khi chuyển pha	Người chơi vào phòng lõi năng lượng của Scrapmaw, đổi đoạn khi boss chuyển pha	Lặp	MVP	combat-driftlife.md mục 7		
-7	BGM_Boss_Generic	BGM	Nhạc boss các map nhánh sau, đổi đoạn theo pha	Người chơi vào phòng boss của map nhánh sau, đổi đoạn khi boss chuyển pha	Lặp	Sau MVP	combat-driftlife.md mục 7		
-8	BGM_Theme_Ending	BGM	Nhạc chủ đề đủ bài cho cảnh ngoài bãi vỡ, cho cảm giác thắng trước khi câu hỏi kết mở	Cảnh kết ngoài bãi vỡ ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7, 7b		
-9	SFX_Thrust_Loop	SFX	Bộ đẩy xì nhẹ liên tục theo tốc độ	Đang bay, âm lượng theo tốc độ	Lặp	MVP	nguoi-choi.md mục 7		
-10	SFX_Brake	SFX	Hãm xì ngắn gắt	Bấm Hãm khi đang bay	Một lần	MVP	nguoi-choi.md mục 7		
-11	SFX_Dash	SFX	Lướt vút ngắn	Bấm Lướt và đủ điều kiện lướt	Một lần	MVP	nguoi-choi.md mục 7		
-12	SFX_Oxy_Beep	SFX	Bíp theo ngưỡng Oxy 50, 25, 10 phần trăm. Cảnh báo 10 phần trăm dùng âm và viền, không rung	Oxy chạm 50 phần trăm, 25 phần trăm, 10 phần trăm, bíp lặp theo ngưỡng cho tới khi Oxy lên lại	Lặp	MVP	nguoi-choi.md mục 7, ux-ui.md mục 7		
-13	SFX_Player_Hit	SFX	Thịch trúng đòn, va đập mũ, thở gấp	Người chơi trúng đòn và mất Oxy	Một lần	MVP	nguoi-choi.md, combat-driftlife.md mục 7		
-14	SFX_Suffocate_Loop	SFX	Thở yếu, tim đập khi ngạt	Oxy chạm 0, người chơi vào trạng thái Ngạt	Lặp	MVP	nguoi-choi.md mục 7		
-15	SFX_Oxy_Share	SFX	Tiếng nạp ấm khi chia Oxy hoặc sơ cứu (sơ cứu tăng dần trong 3 giây, xì nhẹ lúc chia đôi)	Đang chia Oxy cho đồng đội, được chia Oxy, hoặc đang sơ cứu và được sơ cứu	Lặp	MVP	nguoi-choi.md mục 7		
-16	SFX_Rescued	SFX	Hít sâu khi được cứu	Người đang Ngạt nhận đủ Oxy và sang trạng thái Được cứu	Một lần	MVP	nguoi-choi.md mục 7		
-17	SFX_Pulled_Back	SFX	Tiếng thu dây khi bị kéo về trạm	Hết 12 giây Ngạt, người chơi bị kéo về trạm	Một lần	MVP	nguoi-choi.md mục 7		
-18	SFX_Recall_Charge	SFX	Bíp tăng dần theo 5 giây giữ Recall Beacon	Đang giữ phím ở Recall Beacon, tăng dần trong 5 giây	Lặp	MVP	nguoi-choi.md, map.md mục 7		
-19	SFX_Recall_Cancel	SFX	Tiếng tắt khi giữ Beacon bị hủy	Nhả phím hoặc bị đánh giữa lúc giữ Recall Beacon	Một lần	MVP	map.md mục 7		
-20	SFX_Beacon_Found	SFX	Tiếng bíp phát hiện Recall Beacon lần đầu	Lần đầu Recall Beacon vào tầm thấy trong chuyến	Một lần	MVP	map.md mục 7		
-21	SFX_Pickup	SFX	Tick nhặt, cao độ theo độ hiếm	Nhặt một món vào túi	Một lần	MVP	nguoi-choi.md, vat-pham.md mục 7		
-22	SFX_Bag_Heavy	SFX	Xì nặng hơn khi túi nặng	Túi nặng quá ngưỡng, âm bộ đẩy nặng hơn khi bay	Lặp	MVP	nguoi-choi.md mục 7		
-23	SFX_Bag_Full	SFX	Cảnh báo ngắn khi túi đầy	Nhặt hoặc thêm món khi túi đã đầy	Một lần	MVP	vat-pham.md mục 7		
-24	SFX_Pin_Click	SFX	Click ghim món	Ghim hoặc bỏ ghim một món trong túi	Một lần	MVP	nguoi-choi.md mục 7		
-25	SFX_Oxy_Refill	SFX	Xì nạp ấm 1,5 giây khi dùng vật tiêu hao hồi Oxy	Dùng vật tiêu hao hồi Oxy	Một lần	MVP	nguoi-choi.md mục 7		
-26	SFX_Mine_Drill	SFX	Tiếng khoan khi khai thác điểm, ì ạch ở cổng mềm	Đang giữ phím khai thác một điểm khai thác	Lặp	MVP	vat-pham.md mục 7		
-27	SFX_Mine_Break	SFX	Tiếng vỡ khi hoàn thành khai thác	Hoàn thành khai thác một điểm	Một lần	MVP	vat-pham.md mục 7		
-28	SFX_Craft_Machine	SFX	Tiếng máy theo loại công thức ở xưởng	Xưởng đang chế một công thức	Lặp	MVP	vat-pham.md mục 7		
-29	SFX_Pack_Crate	SFX	Tiếng dán, thả hộp khi Thông dịch viên đóng thùng lúc Mở giao thương	Bấm Mở bán và Thông dịch viên đóng thùng	Một lần	MVP	vat-pham.md mục 7		
-30	SFX_Rarity_Chime	SFX	Nhạc nhặt tăng cao độ theo 4 bậc hiếm	Nhặt món có độ hiếm từ bậc thứ hai trở lên, đi kèm tiếng nhặt	Một lần	MVP	vat-pham.md mục 7		
-31	SFX_Upgrade_Start	SFX	Tiếng khởi động và máy Xưởng khi nhận đồ nâng cấp	Mua xong một nâng cấp và bắt đầu nhận đồ	Một lần	MVP	vat-pham.md, kinh-te-tien-trinh.md mục 7		
-32	SFX_Enemy_Telegraph	SFX	Âm tích ngắn, cao dần báo trước đòn, phát theo hướng stereo	Driftlife vào pha Báo trước của một đòn, phát theo hướng của nó	Một lần	MVP	combat-driftlife.md mục 7		
-33	SFX_Harpoon_Hit	SFX	Âm xuyên và dây rít khi lao móc trúng	Lao từ trúng Driftlife hoặc trúng một Neo xúc tu	Một lần	MVP	combat-driftlife.md mục 7		
-34	SFX_Stun	SFX	Âm điện xẹt rồi ù khi choáng	Driftlife vào trạng thái Choáng	Một lần	MVP	combat-driftlife.md mục 7		
-35	SFX_Enemy_Defeated	SFX	Âm vỡ trầm khi hạ Driftlife	Driftlife bị hạ	Một lần	MVP	combat-driftlife.md mục 7		
-36	SFX_Stun_Immune	SFX	Âm dội khi miễn choáng (Arc Eel)	Dùi xung trúng Arc Eel và nó miễn Choáng	Một lần	MVP	combat-driftlife.md mục 7		
-37	SFX_Boss_Phase	SFX	Một tiếng nhấn nặng lúc nhạc boss đổi đoạn	Boss chuyển pha	Một lần	MVP	combat-driftlife.md mục 7		
-38	SFX_Sleep	SFX	Âm ngáy nhẹ khi Driftlife ngủ	Driftlife vào trạng thái Ngủ	Lặp	Sau MVP	combat-driftlife.md mục 7		
-39	SFX_Capture_Success	SFX	Âm pốp vui, hợp âm ngắn theo số sao khi bắt được	Súng lưới bắt được một mẫu sống, hợp âm theo số sao	Một lần	MVP	combat-driftlife.md mục 7		
-40	SFX_Buoy_Tow	SFX	Động cơ nhỏ xa dần khi Phao kéo bay về	Phao kéo con vật bay về trạm	Một lần	Sau MVP	combat-driftlife.md mục 7		
-41	SFX_Warden_Net	SFX	Âm điện rè khi bị lưới The Wardens trói	Người chơi bị lưới của The Wardens trói	Một lần	Sau MVP	combat-driftlife.md mục 7		
-42	SFX_Zone_Cross	SFX	Tầng nhạc đổi khi qua ranh dải, âm chuyển ngắn nối hai bài nền	Người chơi qua ranh giữa hai dải	Một lần	MVP	map.md mục 7		
-43	SFX_Zone_Underequipped	SFX	Tiếng cảnh báo bộ đồ khi vào dải thiếu cấp	Vào dải mà cấp vỏ bộ đồ thấp hơn cấp môi trường	Một lần	Sau MVP	map.md mục 7		
-44	SFX_Hazard_Warn	SFX	Mỗi hazard một tiếng báo riêng, chỉ báo mép màn hình có hướng trái phải. Chỉ 3 hazard đầu thuộc MVP	Hazard sắp vào màn hình, 1 giây trước, có hướng trái phải	Một lần	MVP	map.md mục 7		
-45	SFX_Cryo_Pod_Pull	SFX	Tiếng máy buồng khi kéo buồng ngủ đông	Đang kéo buồng ngủ đông về trạm	Lặp	MVP	map.md mục 7		
-46	SFX_Skiff_Engine	SFX	Động cơ Skiff tách bến	Skiff tách bến để vào map nhánh	Một lần	Sau MVP	map.md mục 7		
-47	SFX_Room_Online	SFX	Máy khởi động và tiếng ù nền của khoang khi sửa xong	Sửa xong một khoang, khoang chuyển sang Hoạt động	Một lần	MVP	tram-va-cang.md, cot-truyen.md mục 7		
-48	SFX_Ship_Dock	SFX	Kẹp neo, chuông bến khi tàu cập	Một tàu cập cửa neo trong giờ giao thương	Một lần	MVP	tram-va-cang.md mục 7		
-49	SFX_Dock_Timer	SFX	Tích tắc nhanh dần khi kiên nhẫn của tàu dưới 1/3	Kiên nhẫn của một tàu xuống dưới một phần ba	Lặp	MVP	tram-va-cang.md mục 7		
-50	SFX_Crate_Accepted	SFX	Tiếng nhận hàng khi giao đúng thùng tới đúng tàu	Giao đúng thùng tới đúng cửa neo	Một lần	MVP	tram-va-cang.md mục 7		
-51	SFX_Tip_Chime	SFX	Tiếng chuông nhỏ, sáng, nhẹ hơn tiếng xu	Giao đúng thùng và có tip	Một lần	MVP	tram-va-cang.md mục 7 (hàng Giao thùng)		
-52	SFX_Crate_Rejected	SFX	Tiếng từ chối trầm	Giao thùng sai tàu hoặc sai cửa neo	Một lần	MVP	tram-va-cang.md mục 7		
-53	SFX_Air_Pump	SFX	Tiếng xì khí khi bơm khí xong cho tàu ở cửa neo	Bơm khí xong cho tàu ở cửa neo	Một lần	MVP	tram-va-cang.md mục 7		
-54	SFX_Crate_Spawn	SFX	Tiếng đặt hàng nhẹ khi thùng hiện ở ô quầy, cao độ theo số cửa neo, kèm tiếng băng chuyền ngắn lúc Mở giao thương	Một thùng hiện ra ở ô quầy	Một lần	MVP	tram-va-cang.md mục 7, ux-ui.md mục 2.11 (hàng Thùng hiện ở quầy)		
-55	SFX_Ship_Served	SFX	Hợp âm đi lên, cao dần theo số tàu giao liên tiếp khi còn từ 2/3 kiên nhẫn	Tàu rời bến sau khi giao đủ, còn từ hai phần ba kiên nhẫn trở lên	Một lần	MVP	tram-va-cang.md mục 7, 7b		
-56	SFX_Ship_Left	SFX	Hợp âm trung tính, không chói, không có chữ thất bại	Tàu rời bến khi hết kiên nhẫn mà chưa giao	Một lần	MVP	tram-va-cang.md mục 7		
-57	SFX_Ship_Waiting	SFX	Còi xa khi tàu chờ ngoài	Tàu tiếp theo chờ ngoài cảng khi cửa neo đang đầy	Một lần	MVP	tram-va-cang.md mục 7		
-58	SFX_Port_Rank_Up	SFX	Chuông dài khi lên Hạng cảng	Lên Hạng cảng sau bảng tổng kết giao thương	Một lần	Sau MVP	tram-va-cang.md mục 7		
-59	SFX_Incident_Alarm	SFX	Còi báo động ngắn, không lặp liên tục khi có sự cố	Xảy ra một sự cố trong giờ giao thương	Một lần	Sau MVP	tram-va-cang.md mục 7		
-60	SFX_Tally_Coin	SFX	Tiếng xu khi nhận Tally, cao độ theo giá và tip	Nhận Tally từ một tàu	Một lần	MVP	kinh-te-tien-trinh.md mục 7		
-61	SFX_Shop_Unlock	SFX	Tiếng mở khóa khi học bản thiết kế	Học xong một bản thiết kế mới	Một lần	Sau MVP	vat-pham.md mục 7		
-62	SFX_UI_Click	UI	Click, hover, xác nhận, hủy của bộ kit UI	Bấm, rê chuột, xác nhận hoặc hủy trên bất kỳ nút nào	Một lần	MVP	ux-ui.md mục 7		
-63	SFX_Ping_Go	UI	Ping Tới đây, mỗi ping một âm ngắn khác nhau	Đặt ping Tới đây	Một lần	MVP	ux-ui.md mục 7		
-64	SFX_Ping_Danger	UI	Ping Cảnh báo	Đặt ping Cảnh báo	Một lần	MVP	ux-ui.md mục 7		
-65	SFX_Ping_NeedOxy	UI	Ping Cần Oxy	Đặt ping Cần Oxy	Một lần	MVP	ux-ui.md mục 7		
-66	SFX_Ping_Found	UI	Ping Tìm thấy	Đặt ping Tìm thấy	Một lần	MVP	ux-ui.md mục 7		
-67	SFX_Story_Clue	SFX	Một tiếng chuông ngắn khi nhặt vật manh mối	Nhặt một vật manh mối của truyện	Một lần	MVP	cot-truyen.md mục 7		
-68	SFX_Wake_Alarm	SFX	Báo động yếu và tiếng buồng xả khí khi tỉnh dậy	Cảnh tỉnh dậy ở đầu game	Một lần	MVP	cot-truyen.md mục 7		
-69	SFX_Anchor_Lock	SFX	Tiếng bộ neo bắt vào khối xác khi neo trạm	Cảnh neo trạm vào khối xác	Một lần	MVP	cot-truyen.md mục 7		
-70	SFX_Pod_Pulse	SFX	Nhịp bíp đều của buồng ngủ đông còn chạy trong map nhánh	Buồng ngủ đông còn chạy nằm trong tầm nghe ở map nhánh	Lặp	MVP	cot-truyen.md mục 7		
-71	SFX_Pod_Lock	SFX	Tiếng khóa buồng khi buồng về trạm	Buồng ngủ đông về tới trạm	Một lần	MVP	cot-truyen.md mục 7		
-72	SFX_Oru_Engine	SFX	Động cơ lọc xọc của tàu Oru đầu tiên	Tàu Oru đầu tiên tới cảng	Một lần	MVP	cot-truyen.md mục 7		
-73	SFX_Lantern_Signal	SFX	Giọng người lẫn nhiễu của sóng Lantern	Bắt được sóng Lantern ở mốc đóng chương một	Một lần	MVP	cot-truyen.md mục 7		
-74	SFX_Far_Static	SFX	Tiếng rè khi vào Vùng trung tâm lần đầu	Lần đầu vào Vùng trung tâm	Một lần	Sau MVP	cot-truyen.md mục 7		
-75	SFX_Main_Engine	SFX	Động cơ chính khi rời neo	Trạm rời neo ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7		
-76	SFX_Black_Box_Static	SFX	Tiếng hộp ghi rè rồi tắt ở cảnh không có gì ở đó	Cảnh hộp ghi ở cuối truyện	Một lần	Sau MVP	cot-truyen.md mục 7		
-77	SFX_Cable_Hold_Loop	SFX	Dây căng ken két, cao độ tăng theo vòng giữ phím	Đang giữ Tương tác 3 giây ở gốc Dây nối của Scrapmaw, tắt khi xong hoặc nhả phím	Lặp	MVP	combat-driftlife.md mục 7 (hàng Cắt Dây nối)		
-78	SFX_Cable_Cut	SFX	Âm dây đứt trầm, đoạn đứt rơi xuống sàn	Giữ đủ 3 giây và cắt xong một đoạn Dây nối, cả đoạn thứ nhất và đoạn thứ hai	Một lần	MVP	combat-driftlife.md mục 7 (hàng Cắt Dây nối)		
-79	SFX_Cable_Locked	SFX	Âm cạch từ chối ngắn, khô, không chói	Bấm giữ Tương tác ở gốc Dây nối khi Sinh lực Scrapmaw còn từ 50 phần trăm trở lên (đoạn thứ hai bị khóa)	Một lần	MVP	combat-driftlife.md mục 7 (hàng Cắt Dây nối)		
-80	SFX_Boss_Retreat	SFX	Tiếng gầm kéo xa dần rồi tắt, nhạc boss dừng	Cắt xong đoạn thứ hai của Dây nối và Scrapmaw bỏ đi (kết cục Xua đi)	Một lần	MVP	combat-driftlife.md mục 7 (hàng Cắt Dây nối), combat-driftlife.md mục 3		
-81	SFX_Tentacle_Snap	SFX	Tiếng cáp thịt bật đứt nặng, dây rít cuối câu	Giật đứt xong một Neo xúc tu của Scrapmaw ở pha 1 (giữ 2 giây sau khi Lao từ trúng)	Một lần	MVP	combat-driftlife.md mục 3 (Scrapmaw pha 1)		
-82	SFX_Core_Discharge	SFX	Lõi ù lên cao dần trong thời gian báo trước rồi nổ vòng điện	Lõi năng lượng phóng điện vòng quanh trong phòng Scrapmaw ở pha 2, từ lúc báo trước tới lúc nổ	Một lần	MVP	combat-driftlife.md mục 3 (Scrapmaw pha 2)		
-83	SFX_Enemy_Alert	SFX	Gầm nhỏ trong cổ, thấp, không chói	Driftlife đổi sang trạng thái Cảnh giác khi thấy người chơi	Một lần	MVP	combat-driftlife.md mục 2 (trạng thái Cảnh giác)		
-84	SFX_Harpoon_Fire	SFX	Tiếng bật phóng ngắn, dây tuột ra khỏi ống	Bấm bắn Lao từ	Một lần	MVP	combat-driftlife.md mục 7 (hàng Lao từ trúng), Đề xuất gd-ux, GDD chưa có dòng âm		
-85	SFX_Net_Fire	SFX	Tiếng phụt khí, lưới bung ra	Bấm bắn Súng lưới	Một lần	MVP	combat-driftlife.md mục 7 (hàng Bắt được), Đề xuất gd-ux, GDD chưa có dòng âm		
-86	SFX_Return_Ready	SFX	Một tiếng chuông sáng, ngắn, khác bíp Oxy	Oxy của người chơi chạm vạch đủ về	Một lần	MVP	nguoi-choi.md mục 2.2.9, ux-ui.md mục 2.11		
-87	SFX_Recall_Complete	SFX	Bíp tăng dần rồi cắt sạch, nối vào chớp sáng	Giữ đủ 5 giây ở Recall Beacon và bị kéo về trạm	Một lần	MVP	map.md mục 7b, ux-ui.md mục 2.11		
-88	SFX_Item_Drop	SFX	Tiếng thả nhẹ, món trôi ra khỏi túi	Thả một món khỏi túi đồ	Một lần	MVP	ux-ui.md mục 2 (màn túi đồ)		
-89	SFX_Airlock_Cycle	SFX	Cửa khí xì khí, kẹp mở rồi đóng	Người chơi xác nhận chuyến và qua cửa khí đi ra, hoặc về tới cửa khí kết chuyến	Một lần	MVP	ux-ui.md mục 2 (cửa khí, kết chuyến)		
-90	SFX_Airlock_Breath	SFX	Hít sâu ngắn, khóa khí kêu cạch khi vào lại trạm	Người chơi về tới cửa khí kết chuyến	Một lần	MVP	ux-ui.md mục 2.11 (hàng Về tới cửa khí)		
-91	SFX_Player_Join	SFX	Hai nhịp bíp ấm, hơi rè như bắt sóng	Một người chơi vào thế giới co-op	Một lần	MVP	ux-ui.md mục 2 (tạo và tham gia thế giới), Đề xuất gd-ux, GDD chưa có dòng âm		
-92	SFX_Repair_Loop	SFX	Tiếng hàn và vặn ốc đều	Đang giữ phím sửa một khoang hỏng	Lặp	MVP	ux-ui.md mục 2 (màn sửa khoang), Đề xuất gd-ux, GDD chưa có dòng âm		
-93	SFX_Craft_Done	SFX	Một tiếng ting gọn của xưởng	Xưởng chế xong một món, kể cả món chế qua đêm khi người chơi quay lại	Một lần	MVP	vat-pham.md mục 7		
-94	SFX_Crate_Grab	SFX	Tiếng nhấc thùng khẽ, bìa cứng cọ vào găng, cao độ theo số cửa neo	Người chơi nhấc một thùng khỏi ô quầy	Một lần	MVP	ux-ui.md mục 2.11 (hàng Nhặt thùng)		
-95	SFX_Trade_Summary	SFX	Chuỗi xu rơi nhanh rồi một tiếng chuông ngắn	Hết giờ giao thương và hiện màn Tổng kết giao thương, Tally chạy số	Một lần	MVP	ux-ui.md mục 2.11 (hàng Tổng kết giao thương)		
-96	SFX_Day_End	SFX	Buồng ngủ đóng nhẹ, tiếng máy hạ dần	Người chơi vào buồng ngủ để kết thúc ngày	Một lần	MVP	ux-ui.md mục 2 (cuối ngày), Đề xuất gd-ux, GDD chưa có dòng âm		
-97	UI_Panel_Open	UI	Tiếng trượt ngắn, nhẹ, đi lên	Mở một màn hoặc bảng (túi đồ, bản đồ, xưởng, shop, nâng cấp, cài đặt)	Một lần	MVP	ux-ui.md mục 7		
-98	UI_Panel_Close	UI	Tiếng trượt ngắn, nhẹ, đi xuống	Đóng một màn hoặc bảng bằng Esc hoặc nút Đóng	Một lần	MVP	ux-ui.md mục 7		
-99	UI_Confirm_Box_Open	UI	Hai nhịp thấp, cho cảm giác cân nhắc	Hiện hộp xác nhận có hệ quả bằng số	Một lần	MVP	ux-ui.md mục 2 (hộp xác nhận)		
-100	UI_Not_Enough_Tally	UI	Âm cạch thấp ngắn, không chói, không có chữ thất bại	Bấm mua hoặc đặt hàng khi không đủ Tally	Một lần	MVP	ux-ui.md mục 2 (shop, nâng cấp), Đề xuất gd-ux, GDD chưa có dòng âm		
-101	UI_Purchase_Done	UI	Tiếng xu rơi vào khay rồi ting gọn	Mua xong một món ở shop hoặc đặt xong một nâng cấp	Một lần	MVP	ux-ui.md mục 2 (shop, nâng cấp), Đề xuất gd-ux, GDD chưa có dòng âm		
-102	UI_Tutorial_Pop	UI	Bíp mềm một nhịp, khác ping của đồng đội	Hiện một gợi ý hướng dẫn lần đầu trên HUD	Một lần	MVP	ux-ui.md mục 4 (FTUE)		
-103	UI_Dialog_Advance	UI	Tick nhỏ như nhịp gõ chữ	Hiện từng câu trong hộp thoại truyện, bấm để sang câu tiếp	Một lần	MVP	ux-ui.md mục 2 (hộp thoại truyện)		
-104	UI_Volume_Test	UI	Một mẫu ngắn của đúng nhóm âm đang chỉnh	Thả thanh âm lượng ở Cài đặt, phát mẫu để nghe mức mới	Một lần	MVP	ux-ui.md mục 2.1 (luật 22, bốn thanh âm lượng)		
-105	UI_Keybind_Set	UI	Click khô, chắc	Gán xong một phím mới ở màn Đổi phím	Một lần	MVP	ux-ui.md mục 2 (đổi phím), Đề xuất gd-ux, GDD chưa có dòng âm		
-106	BGM_Main_Menu	BGM	Nhạc nền menu, cùng chủ đề với nhạc trong trạm nhưng thưa hơn	Người chơi ở menu chính, danh sách thế giới và màn tạo thế giới	Lặp	MVP	ux-ui.md mục 2 (menu chính), Đề xuất gd-ux, GDD chưa có dòng âm		
-107	AMB_Station_Hum	Ambience	Ù máy trạm đều, tiếng ống và đèn, ấm	Người chơi ở trong khoang trạm	Lặp	MVP	Đề xuất gd-ux, GDD chưa có dòng âm		
-108	AMB_Helmet_Breath	Ambience	Tiếng thở trong mũ, nhịp nhanh dần khi Oxy xuống thấp	Người chơi ở ngoài không gian, nhịp đổi tại 50, 25, 10 phần trăm Oxy	Lặp	MVP	map.md mục 7b, nguoi-choi.md mục 2.2.9		
-109	AMB_Void_Outer	Ambience	Rất thưa, tiếng kim loại trôi xa và tiếng rè nhẹ của vỏ xác lớn	Người chơi ở ngoài không gian Vành đai ngoài	Lặp	MVP	Đề xuất gd-ux, GDD chưa có dòng âm		
-110	AMB_Core_Hum	Ambience	Ù lõi năng lượng nặng, có nhịp đập chậm	Người chơi ở trong phòng lõi năng lượng của Scrapmaw, kể cả lúc chờ boss	Lặp	MVP	Đề xuất gd-ux, GDD chưa có dòng âm		
+1	BGM_Main_Menu	BGM	Nhạc nền menu, cùng chủ đề với nhạc trong trạm nhưng thưa hơn	Người chơi ở menu chính, danh sách thế giới và màn tạo thế giới	Lặp	MVP	ux-ui.md mục 2.2 (đề xuất)		
+2	BGM_Station_Day	BGM	Nhạc nền trong trạm, ấm hơn so với bên ngoài. Chất hài chỉ có ở trong trạm và giờ giao thương	Người chơi ở trong khoang trạm ngoài giờ giao thương	Lặp	MVP	cot-truyen.md mục 7b		
+3	BGM_Port_Shift	BGM	Nhạc giờ giao thương, nhịp nhanh vừa phải, không đếm ngược hét lên	Từ lúc bấm Mở bán tới khi hết giờ giao thương	Lặp	MVP	tram-va-cang.md mục 7		
+4	BGM_Wake_Near	BGM	Nhạc nền Vành đai ngoài (Ember Anchorage). Thêm lớp nhạc khi đi từ khu Gần ra Giữa và Xa	Người chơi ở Vành đai ngoài, lớp nhạc dày dần theo khu	Lặp	MVP	map.md mục 7		
+5	BGM_Wake_Mid	BGM	Nhạc nền Vành đai trong (Shepherd Belt)	Người chơi ở Vành đai trong	Lặp	Sau MVP	map.md mục 7		
+6	BGM_Wake_Far	BGM	Nhạc nền Vùng trung tâm (Glass Nebula)	Người chơi ở Vùng trung tâm	Lặp	Sau MVP	map.md mục 7		
+7	BGM_Boss_Scrapmaw	BGM	Nhạc boss Scrapmaw, đổi đoạn khi chuyển sang đánh lõi	Người chơi vào khoang máy có Scrapmaw, đổi đoạn khi vỡ đủ ba điểm neo, tắt khi rời phòng hoặc hạ boss	Lặp	MVP	combat-driftlife.md mục 7		
+8	BGM_Boss_Generic	BGM	Nhạc boss các map nhánh sau, đổi đoạn theo pha	Người chơi vào phòng boss của map nhánh sau, đổi đoạn khi boss chuyển pha	Lặp	Sau MVP	combat-driftlife.md mục 7		
+9	BGM_Theme_Ending	BGM	Nhạc chủ đề đủ bài cho cảnh ngoài bãi vỡ, cho cảm giác thắng trước khi câu hỏi kết mở	Cảnh kết ngoài bãi vỡ ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7, 7b		
+10	AMB_Station_Hum	Ambience	Ù máy trạm đều, tiếng ống và đèn, ấm	Người chơi ở trong khoang trạm	Lặp	MVP	tram-va-cang.md mục 7b (đề xuất)		
+11	AMB_Helmet_Breath	Ambience	Tiếng thở trong mũ, nhịp nhanh dần khi Oxy xuống thấp	Người chơi ở ngoài không gian, nhịp đổi tại 50, 25, 10 phần trăm Oxy	Lặp	MVP	ux-ui.md mục 2.6, nguoi-choi.md mục 7		
+12	AMB_Void_Outer	Ambience	Rất thưa, tiếng kim loại trôi xa và tiếng rè nhẹ của vỏ xác lớn	Người chơi ở ngoài không gian Vành đai ngoài	Lặp	MVP	map.md mục 7		
+13	AMB_Void_Night	Ambience	Lớp nền đêm thưa và lạnh hơn ban ngày	Đang ở Night Expedition	Lặp	MVP	map.md mục 7		
+14	AMB_Cinder_Interior	Ambience	Kim loại rền trong xác trạm, rõ dần khi tới gần	Người chơi ở gần hoặc trong Station Cinder	Lặp	MVP	map.md mục 7		
+15	AMB_Core_Hum	Ambience	Ù lõi năng lượng nặng, có nhịp đập chậm	Người chơi ở trong khoang máy có lõi năng lượng của Scrapmaw	Lặp	MVP	Đề xuất gd-ux, GDD chưa có dòng âm		
+16	AMB_Corridor_Radio	Ambience	Sóng trạm rõ dần, cho cảm giác sắp về nhà	Người chơi ở trong Recovery Corridor	Lặp	MVP	map.md mục 7		
+17	SFX_Thrust_Loop	SFX	Bộ đẩy xì nhẹ liên tục theo tốc độ	Đang bay, âm lượng theo tốc độ	Lặp	MVP	nguoi-choi.md mục 7		
+18	SFX_Brake	SFX	Phanh xì ngắn gắt	Bấm Phanh khi đang bay	Một lần	MVP	nguoi-choi.md mục 7		
+19	SFX_Dash	SFX	Dash vút ngắn	Bấm Dash và đủ điều kiện	Một lần	MVP	nguoi-choi.md mục 7		
+20	SFX_Oxy_Beep	SFX	Bíp theo ngưỡng Oxy 50, 25, 10 phần trăm, nhanh dần. Cảnh báo 10 phần trăm dùng âm và viền, không rung	Oxy chạm 50 phần trăm, 25 phần trăm, 10 phần trăm, bíp lặp theo ngưỡng cho tới khi Oxy lên lại	Lặp	MVP	ux-ui.md mục 2.6, nguoi-choi.md mục 7		
+21	SFX_Player_Hit	SFX	Va vào mũ, xì hơi, thở gấp	Người chơi trúng đòn và mất Oxy	Một lần	MVP	combat-driftlife.md mục 7, nguoi-choi.md mục 7		
+22	SFX_Suffocate_Loop	SFX	Thở yếu, tim đập khi Ngạt. Chỉ co-op	Oxy về 0 trong co-op, người chơi vào trạng thái Ngạt	Lặp	MVP	nguoi-choi.md mục 7		
+23	SFX_Oxy_Share	SFX	Tiếng khí nạp ấm khi Chia Oxy	Đang chia Oxy cho đồng đội hoặc đang được chia	Lặp	MVP	nguoi-choi.md mục 7		
+24	SFX_Rescued	SFX	Hít sâu khi được cứu	Người đang Ngạt nhận đủ Oxy và trở lại chơi	Một lần	MVP	nguoi-choi.md mục 7		
+25	SFX_Expedition_Fail	SFX	Tiếng tắt dần, không chói, không có chữ thất bại	Chuyến đi thất bại (Oxy về 0 khi chơi một mình hoặc hết giờ Ngạt), hiện màn chọn món giữ lại	Một lần	MVP	ux-ui.md mục 2.11		
+26	SFX_Oxy_Refill	SFX	Xì nạp ấm 1,5 giây khi dùng bình Oxy hoặc lấy Oxy từ Cache	Giữ phím dùng bình Oxy hoặc Emergency Oxygen Cache	Một lần	MVP	nguoi-choi.md mục 7		
+27	SFX_Recall_Charge	SFX	Bíp tăng dần theo 5 giây giữ Recall Beacon	Đang giữ phím ở Recall Beacon, tăng dần trong 5 giây	Lặp	MVP	nguoi-choi.md mục 7, map.md mục 7		
+28	SFX_Recall_Cancel	SFX	Tiếng tắt khi giữ Beacon bị hủy	Nhả phím hoặc bị đánh giữa lúc giữ Recall Beacon	Một lần	MVP	map.md mục 7		
+29	SFX_Recall_Complete	SFX	Bíp tăng dần rồi cắt sạch, nối vào chớp sáng	Giữ đủ 5 giây ở Recall Beacon và về trạm	Một lần	MVP	map.md mục 7, ux-ui.md mục 2.11		
+30	SFX_Beacon_Found	SFX	Tiếng bíp phát hiện Recall Beacon lần đầu	Lần đầu Recall Beacon vào tầm thấy trong chuyến	Một lần	MVP	map.md mục 7		
+31	SFX_Corridor_Enter	SFX	Chuông nhẹ khi vào vùng thoát	Người chơi bay vào Recovery Corridor, hiện lệnh Return to Station	Một lần	MVP	nguoi-choi.md mục 7		
+32	SFX_Return_Station	SFX	Tiếng nhẹ nhõm, nối vào cảnh chuyển ngắn	Xác nhận Return to Station, hoặc về tới trạm bằng lối thoát	Một lần	MVP	ux-ui.md mục 2.11		
+33	SFX_Airlock_Cycle	SFX	Cửa khí xì khí, kẹp mở rồi đóng	Cả nhóm Ready và qua cửa khí đi ra	Một lần	MVP	ux-ui.md mục 2.2		
+34	SFX_Airlock_Breath	SFX	Hít sâu ngắn, khóa khí kêu cạch khi vào lại trạm	Người chơi vào lại trạm sau chuyến	Một lần	MVP	ux-ui.md mục 2.11 (hàng Về tới cửa khí)		
+35	SFX_Pickup	SFX	Tiếng nhặt theo nhóm vật, cao độ theo độ hiếm	Nhặt một món vào Cargo	Một lần	MVP	vat-pham.md mục 7, ux-ui.md mục 2.11		
+36	SFX_Rarity_Chime	SFX	Nhạc nhặt cao hơn theo độ hiếm	Nhặt món có độ hiếm cao hơn bậc thường, đi kèm tiếng nhặt	Một lần	MVP	vat-pham.md mục 7		
+37	SFX_Bag_Full	SFX	Cảnh báo ngắn khi túi đầy	Không nhặt được vì quá kg Cargo	Một lần	MVP	vat-pham.md mục 7		
+38	SFX_Item_Drop	SFX	Tiếng thả nhẹ, món trôi ra khỏi Cargo	Thả một món khỏi Cargo	Một lần	MVP	nguoi-choi.md mục 7		
+39	SFX_Pin_Click	SFX	Click ghim	Ghim hoặc bỏ ghim trên World Map, hoặc ghim công thức	Một lần	MVP	map.md mục 2.12, tram-va-cang.md mục Xem từ xa, làm tại phòng		
+40	SFX_Container_Open	SFX	Tiếng chốt bật, nắp mở	Giữ đủ để mở một hòm	Một lần	MVP	vat-pham.md mục 7		
+41	SFX_Mine_Drill	SFX	Tiếng khoan quặng khi Mining Drill đánh node, mỗi hit một tiếng	Đang dùng Mining Drill lên node quặng	Lặp	MVP	vat-pham.md mục 7		
+42	SFX_Mine_Thermal	SFX	Tiếng cắt nhiệt xèo, băng rạn	Đang dùng Thermal Cutter lên tảng băng	Lặp	MVP	vat-pham.md mục 7		
+43	SFX_Mine_Salvage	SFX	Tiếng cắt kim loại rít, mối gắn bật	Đang dùng Salvage Cutter lên tấm vỏ hoặc hòm gia cố	Lặp	MVP	vat-pham.md mục 7		
+44	SFX_Mine_Break	SFX	Tiếng vỡ trầm khi node vỡ, loot bung	Node hết độ bền	Một lần	MVP	vat-pham.md mục 7		
+45	SFX_Tool_Wrong	SFX	Tiếng kim loại chát, khác tiếng trúng thường	Dùng sai dụng cụ hoặc thiếu bậc lên node	Một lần	MVP	vat-pham.md mục 7		
+46	SFX_Tether_Fire	SFX	Tiếng phóng luồng plasma ngắn	Bấm dùng Plasma Tether	Một lần	MVP	combat-driftlife.md mục 7		
+47	SFX_Tether_Weak_Hit	SFX	Tiếng xẹt cụt khi trúng nhưng chưa bắt được hoặc không bắt được	Tether trúng Driftlife chưa đủ yếu hoặc loài không bắt được	Một lần	MVP	combat-driftlife.md mục 7		
+48	SFX_Tether_Hold_Loop	SFX	Âm kéo đều, cao độ tăng theo tiến độ bắt	Tether đang giữ con vật, ngắm và tầm hợp lệ	Lặp	MVP	combat-driftlife.md mục 7, ux-ui.md mục 2.11		
+49	SFX_Tether_Slip	SFX	Âm rung đứt quãng, bíp nhanh khi sắp thoát	Lệch ngắm hoặc quá tầm, còn trong khoảng cứu vãn	Lặp	MVP	combat-driftlife.md mục 7, ux-ui.md mục 2.11		
+50	SFX_Tether_Break	SFX	Tiếng đứt trầm	Hết khoảng cứu vãn, con vật thoát	Một lần	MVP	combat-driftlife.md mục 7		
+51	SFX_Capture_Success	SFX	Âm pốp vui, hợp âm ngắn theo 1 đến 3 sao	Đầy vòng bắt, hoặc bắt tay được loài nhỏ đang tê liệt	Một lần	MVP	combat-driftlife.md mục 7		
+52	SFX_Stun	SFX	Đạn choáng xẹt điện rồi ù nhẹ, tắt khi con vật tỉnh	Stasis Gun trúng, Driftlife vào Tê liệt	Một lần	MVP	combat-driftlife.md mục 7		
+53	SFX_Stun_Immune	SFX	Âm dội khi miễn nhiễm Tê liệt	Stasis Gun trúng loài miễn nhiễm	Một lần	MVP	combat-driftlife.md mục 7		
+54	SFX_Stasis_Fire	SFX	Tiếng bắn đạn choáng gọn, trầm	Bắn Stasis Gun	Một lần	MVP	combat-driftlife.md mục 2.7		
+55	SFX_Rifle_Fire	SFX	Tiếng bắn plasma đanh, ngắn	Bắn Plasma Rifle	Một lần	MVP	combat-driftlife.md mục 2.7		
+56	SFX_Ammo_Empty	SFX	Tiếng cạch khô	Bắn khi hết đạn	Một lần	MVP	ux-ui.md mục 2.6		
+57	SFX_Ammo_Pickup	SFX	Tiếng khớp đạn	Nhặt đạn trên map	Một lần	MVP	combat-driftlife.md mục 2.7		
+58	SFX_Enemy_Alert	SFX	Gầm nhỏ trong cổ, thấp, không chói	Driftlife đổi sang trạng thái Cảnh giác khi thấy người chơi	Một lần	MVP	combat-driftlife.md mục 7		
+59	SFX_Enemy_Telegraph	SFX	Âm cao dần báo trước đòn, khác nhau theo loài, phát theo hướng stereo	Driftlife vào pha Báo trước của một đòn, phát theo hướng của nó	Một lần	MVP	combat-driftlife.md mục 7		
+60	SFX_Enemy_Defeated	SFX	Âm vỡ trầm khi hạ Driftlife, khác hẳn tiếng bắt được	Driftlife chết	Một lần	MVP	combat-driftlife.md mục 7		
+61	SFX_Anchor_Crack	SFX	Tiếng rạn lan	Tether trúng điểm neo của Scrapmaw	Một lần	MVP	combat-driftlife.md mục 7		
+62	SFX_Anchor_Break	SFX	Xúc tu đứt văng rồi gầm	Một điểm neo của Scrapmaw vỡ	Một lần	MVP	combat-driftlife.md mục 7		
+63	SFX_Boss_Armor_Clank	SFX	Tiếng kim loại cụt, khô	Bắn vào thân Scrapmaw khi lõi chưa hở	Một lần	MVP	combat-driftlife.md mục 7		
+64	SFX_Boss_Phase	SFX	Một tiếng nhấn nặng lúc nhạc boss đổi đoạn	Vỡ đủ ba điểm neo, Scrapmaw rời tổ	Một lần	MVP	combat-driftlife.md mục 7		
+65	SFX_Core_Expose_Loop	SFX	Nhịp đập to dần, nhanh trước khi lõi khép	Lõi của Scrapmaw đang lộ	Lặp	MVP	combat-driftlife.md mục 7		
+66	SFX_Core_Break	SFX	Lõi vỡ, tiếng gầm tắt dần, lõi phòng ngân đều	Hạ Scrapmaw	Một lần	MVP	combat-driftlife.md mục 7, cot-truyen.md mục 7		
+67	SFX_Core_Discharge	SFX	Lõi phòng ù lên cao dần rồi nổ vòng điện	Lõi năng lượng phòng phóng điện vòng quanh trong trận Scrapmaw	Một lần	MVP	combat-driftlife.md mục 2.12		
+68	SFX_Hazard_Warn	SFX	Mỗi hazard một tiếng báo riêng: Mảnh trôi có hướng trái phải, Cáp chập rè tăng dần, Ống xì xì hơi trước khi phun	Trước khi hazard gây hại ít nhất 1 giây	Một lần	MVP	map.md mục 7		
+69	SFX_Zone_Cross	SFX	Tầng nhạc đổi khi qua ranh dải, âm chuyển ngắn nối hai bài nền	Người chơi qua ranh giữa hai dải	Một lần	MVP	map.md mục 7		
+70	SFX_Zone_Underequipped	SFX	Tiếng cảnh báo bộ đồ khi vào dải thiếu cấp	Vào dải mà Suit chưa đủ cấp so với môi trường	Một lần	Sau MVP	map.md mục 7		
+71	SFX_Door_Unlock	SFX	Cửa cấp nguồn, chốt nặng mở	Mở cửa khóa nguồn ở Cinder bằng Bộ kích nguồn	Một lần	MVP	map.md mục 2.10.1		
+72	SFX_Door_Thumping	SFX	Tiếng đập và kéo lê sau cửa	Đứng gần cửa khoang máy trước khi nó mở	Lặp	MVP	map.md mục 7		
+73	SFX_Cryo_Pod_Pull	SFX	Tiếng máy buồng khi kéo buồng ngủ đông	Đang kéo buồng ngủ đông về trạm	Lặp	MVP	map.md mục 2.10.1		
+74	SFX_Pod_Pulse	SFX	Nhịp bíp đều của buồng ngủ đông còn chạy trong map nhánh	Buồng ngủ đông còn chạy nằm trong tầm nghe ở map nhánh	Lặp	MVP	cot-truyen.md mục 7		
+75	SFX_Pod_Lock	SFX	Tiếng khóa buồng khi buồng về trạm	Buồng ngủ đông về tới trạm	Một lần	MVP	cot-truyen.md mục 7		
+76	SFX_Story_Clue	SFX	Một tiếng chuông ngắn khi nhặt vật manh mối	Nhặt một vật manh mối của truyện	Một lần	MVP	cot-truyen.md mục 7		
+77	SFX_Wake_Alarm	SFX	Báo động yếu và tiếng buồng xả khí khi tỉnh dậy	Cảnh tỉnh dậy ở đầu game	Một lần	MVP	cot-truyen.md mục 7		
+78	SFX_Anchor_Lock	SFX	Tiếng bộ neo bắt vào khối xác khi neo trạm	Cảnh neo trạm vào khối xác	Một lần	MVP	cot-truyen.md mục 7		
+79	SFX_Oru_Engine	SFX	Động cơ lọc xọc của tàu Oru đầu tiên	Tàu Oru đầu tiên tới cảng	Một lần	MVP	cot-truyen.md mục 7		
+80	SFX_Lantern_Signal	SFX	Giọng người lẫn nhiễu của sóng Lantern	Bắt được sóng Lantern ở mốc đóng chương một	Một lần	MVP	cot-truyen.md mục 7		
+81	SFX_Skiff_Engine	SFX	Động cơ Skiff tách bến	Skiff tách bến để vào map nhánh	Một lần	Sau MVP	map.md mục 7		
+82	SFX_Warden_Net	SFX	Âm điện rè khi bị lưới The Wardens trói	Người chơi bị lưới của The Wardens trói	Một lần	Sau MVP	combat-driftlife.md mục 7		
+83	SFX_Far_Static	SFX	Tiếng rè khi vào Vùng trung tâm lần đầu	Lần đầu vào Vùng trung tâm	Một lần	Sau MVP	cot-truyen.md mục 7		
+84	SFX_Main_Engine	SFX	Động cơ chính khi rời neo	Trạm rời neo ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7		
+85	SFX_Black_Box_Static	SFX	Tiếng hộp ghi rè rồi tắt ở cảnh không có gì ở đó	Cảnh hộp ghi ở cuối truyện	Một lần	Sau MVP	cot-truyen.md mục 7		
+86	SFX_Repair_Confirm	SFX	Tiếng hàn và vặn ốc ngắn theo cảnh sửa	Xác nhận sửa một khoang	Một lần	MVP	tram-va-cang.md mục Sửa khoang		
+87	SFX_Room_Online	SFX	Đèn bật từng dãy, máy khởi động và tiếng ù nền của khoang	Sửa xong một khoang, khoang chuyển sang Hoạt động	Một lần	MVP	tram-va-cang.md mục 7		
+88	SFX_Craft_Machine	SFX	Tiếng máy ngắn của Xưởng	Chế hoặc tinh chế ở Xưởng	Một lần	MVP	vat-pham.md mục 7		
+89	SFX_Craft_Done	SFX	Một tiếng ting gọn của Xưởng, vật hiện ngay	Chế xong một món	Một lần	MVP	vat-pham.md mục 7		
+90	SFX_Upgrade_Done	SFX	Tiếng Xưởng khởi động khi nâng cấp xong	Xác nhận một nâng cấp	Một lần	MVP	kinh-te-tien-trinh.md mục 7		
+91	SFX_Blueprint_Unlock	SFX	Tiếng mở khóa khi có công thức trang bị mới	Nhặt hoặc nhận một Blueprint	Một lần	MVP	vat-pham.md mục 2.4		
+92	SFX_Day_End	SFX	Buồng ngủ đóng nhẹ, tiếng máy hạ dần	Người chơi vào buồng ngủ để kết thúc ngày	Một lần	MVP	ux-ui.md mục 2.2		
+93	SFX_Session_Start	SFX	Nguyên liệu trôi vào máy, cổng cảng mở	Xác nhận Mở bán	Một lần	MVP	tram-va-cang.md mục 7b		
+94	SFX_Ship_Dock	SFX	Còi tàu riêng theo thương nhân, kèm kẹp neo	Một tàu vào dock	Một lần	MVP	tram-va-cang.md mục 7		
+95	SFX_Ship_Waiting	SFX	Còi xa khi tàu chờ ngoài	Tàu tiếp theo chờ ngoài cảng khi cửa neo đang đầy	Một lần	MVP	tram-va-cang.md mục 7		
+96	SFX_Fabricator_Loop	SFX	Máy chế chạy đều	Fabricator đang chế	Lặp	MVP	tram-va-cang.md mục Fabricator và hàng đợi		
+97	SFX_Product_Ready	SFX	Chuông máy khi thành phẩm ra quầy	Một sản phẩm chế xong và ra quầy	Một lần	MVP	tram-va-cang.md mục 7		
+98	SFX_Product_Take	SFX	Tiếng nhấc hàng khẽ	Lấy một thành phẩm khỏi quầy	Một lần	MVP	tram-va-cang.md mục Giao hàng		
+99	SFX_Delivery_Accepted	SFX	Tiếng nhận hàng và một câu ngắn của thương nhân	Giao đúng sản phẩm cho tàu đang gọi	Một lần	MVP	tram-va-cang.md mục 7		
+100	SFX_Delivery_Wrong	SFX	Tiếng từ chối trầm	Giao sai loại hoặc sai phẩm cấp	Một lần	MVP	tram-va-cang.md mục 7		
+101	SFX_Tally_Coin	SFX	Tiếng xu khi nhận Tally, cao độ theo số tiền	Nhận Tally từ giao hàng hoặc dịch vụ	Một lần	MVP	kinh-te-tien-trinh.md mục 7		
+102	SFX_Tip_Chime	SFX	Tiếng chuông nhỏ, sáng, nhẹ hơn tiếng xu	Giao hàng có tip	Một lần	MVP	tram-va-cang.md mục 7		
+103	SFX_Ship_Served	SFX	Hợp âm đi lên, cao dần theo số tàu giao liên tiếp khi còn từ 2/3 kiên nhẫn	Tàu rời bến sau khi giao đủ, còn từ hai phần ba kiên nhẫn trở lên	Một lần	MVP	tram-va-cang.md mục 7b (đề xuất)		
+104	SFX_Dock_Timer	SFX	Nhịp gấp nhanh dần theo dock	Kiên nhẫn của một tàu vào mức nguy cấp	Lặp	MVP	tram-va-cang.md mục 7		
+105	SFX_Ship_Left	SFX	Còi ngắn trung tính, bong bóng vỡ, không chói	Tàu rời khi chưa được giao	Một lần	MVP	tram-va-cang.md mục 7		
+106	SFX_Waste_Press	SFX	Máy nén ép chất thải	Giữ phím nén chất thải	Lặp	MVP	tram-va-cang.md mục Nén chất thải		
+107	SFX_Cooling_Vent	SFX	Hơi xả mạnh	Giữ phím làm mát	Lặp	MVP	tram-va-cang.md mục Làm mát		
+108	SFX_Heat_Warning	SFX	Rít hơi tăng dần	Nhiệt Fabricator vượt mức cảnh báo	Lặp	MVP	tram-va-cang.md mục 7		
+109	SFX_Machine_Stop	SFX	Tiếng máy tắt nặng	Fabricator dừng vì quá nhiệt hoặc khay chất thải đầy	Một lần	MVP	tram-va-cang.md mục 7		
+110	SFX_Dock_Stuck	SFX	Kẹp neo kẹt, một tiếng báo lỗi ngắn	Một dock bị kẹt khóa sau khi tàu rời	Một lần	MVP	tram-va-cang.md mục Mở lại khóa neo		
+111	SFX_Dock_Reset	SFX	Khóa neo bật mở gọn	Giữ đủ để reset dock	Một lần	MVP	tram-va-cang.md mục Mở lại khóa neo		
+112	SFX_Service_Request	SFX	Một tiếng gọi ngắn từ tàu	Tàu nhờ một dịch vụ	Một lần	MVP	tram-va-cang.md mục Dịch vụ theo giai đoạn		
+113	SFX_Recharge_Loop	SFX	Năng lượng dâng, cao độ theo thanh nạp	Giữ phím nạp năng lượng cho tàu	Lặp	MVP	tram-va-cang.md mục Nạp năng lượng		
+114	SFX_Recharge_Slip	SFX	Tiếng trượt ngắn	Thả phím ngoài vùng mục tiêu	Một lần	MVP	ux-ui.md mục 2.7		
+115	SFX_Hull_Weld	SFX	Tiếng hàn điểm	Giữ phím vá một điểm hư	Lặp	MVP	tram-va-cang.md mục Vá vỏ tàu		
+116	SFX_Diagnostic_Wrong	SFX	Âm sai khô, ngắn	Chọn sai module	Một lần	MVP	tram-va-cang.md mục Chẩn đoán		
+117	SFX_Service_Complete	SFX	Hợp âm xong việc, tàu chớp đèn	Hoàn thành một dịch vụ trả phí	Một lần	MVP	tram-va-cang.md mục 7b		
+118	SFX_Session_End	SFX	Hồi còi dài	Hết giờ giao thương	Một lần	MVP	tram-va-cang.md mục 7		
+119	SFX_Trade_Summary	SFX	Đếm từng dòng rồi một tiếng chuông ngắn	Hiện báo cáo phiên bán, số chạy từng dòng	Một lần	MVP	ux-ui.md mục 2.7, kinh-te-tien-trinh.md mục 7		
+120	SFX_Port_Rank_Up	SFX	Chuông dài khi lên Hạng cảng	Lên Hạng cảng sau bảng tổng kết giao thương	Một lần	MVP	tram-va-cang.md mục Uy tín và Hạng cảng		
+121	SFX_Incident_Alarm	SFX	Còi báo động ngắn, không lặp liên tục khi có sự cố	Xảy ra một sự cố trong giờ giao thương	Một lần	Sau MVP	tram-va-cang.md mục 7		
+122	SFX_Player_Join	SFX	Hai nhịp bíp ấm, hơi rè như bắt sóng	Một người chơi vào thế giới co-op	Một lần	MVP	ux-ui.md mục 2.2 (đề xuất)		
+123	SFX_Ping_Go	UI	Ping Tới đây, mỗi ping một âm ngắn khác nhau	Đặt ping Tới đây	Một lần	MVP	ux-ui.md mục 2.6		
+124	SFX_Ping_Danger	UI	Ping Cảnh báo	Đặt ping Cảnh báo	Một lần	MVP	ux-ui.md mục 2.6		
+125	SFX_Ping_NeedOxy	UI	Ping Cần Oxy	Đặt ping Cần Oxy	Một lần	MVP	ux-ui.md mục 2.6		
+126	SFX_Ping_Found	UI	Ping Tìm thấy	Đặt ping Tìm thấy	Một lần	MVP	ux-ui.md mục 2.6		
+127	SFX_UI_Click	UI	Click, hover, xác nhận, hủy của bộ kit UI	Bấm, rê chuột, xác nhận hoặc hủy trên bất kỳ nút nào	Một lần	MVP	ux-ui.md mục 7		
+128	UI_Panel_Open	UI	Tiếng trượt ngắn, nhẹ, đi lên	Mở một màn hoặc bảng (Cargo, bản đồ, Kho, Xưởng, Shop, Cài đặt)	Một lần	MVP	ux-ui.md mục 2		
+129	UI_Panel_Close	UI	Tiếng trượt ngắn, nhẹ, đi xuống	Đóng một màn hoặc bảng bằng Esc hoặc nút Đóng	Một lần	MVP	ux-ui.md mục 2		
+130	UI_Confirm_Box_Open	UI	Hai nhịp thấp, cho cảm giác cân nhắc	Hiện hộp xác nhận có hệ quả bằng số	Một lần	MVP	ux-ui.md mục 2		
+131	UI_Not_Enough_Tally	UI	Âm cạch thấp ngắn, không chói, không có chữ thất bại	Bấm mua hoặc đặt hàng khi không đủ Tally	Một lần	MVP	ux-ui.md mục 2 (đề xuất)		
+132	UI_Purchase_Done	UI	Tiếng xu rơi vào khay rồi ting gọn	Mua xong một món ở Shop	Một lần	MVP	ux-ui.md mục 2 (đề xuất)		
+133	UI_Tutorial_Pop	UI	Bíp mềm một nhịp, khác ping của đồng đội	Hiện một gợi ý hướng dẫn lần đầu trên HUD	Một lần	MVP	ux-ui.md mục 2.10		
+134	UI_Dialog_Advance	UI	Tick nhỏ như nhịp gõ chữ	Hiện từng câu trong hộp thoại truyện, bấm để sang câu tiếp	Một lần	MVP	ux-ui.md mục 2		
+135	UI_Volume_Test	UI	Một mẫu ngắn của đúng nhóm âm đang chỉnh	Thả thanh âm lượng ở Cài đặt, phát mẫu để nghe mức mới	Một lần	MVP	ux-ui.md mục 2		
+136	UI_Keybind_Set	UI	Click khô, chắc	Gán xong một phím mới ở màn Đổi phím	Một lần	MVP	ux-ui.md mục 2.9		

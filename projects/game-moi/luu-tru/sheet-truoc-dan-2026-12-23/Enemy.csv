@@ -1,0 +1,511 @@
+d,,,,,
+STT,Task,Sub Task,Short Description,Ref,Phiên bản
+1,Luật combat và bắt sống,Sát thương,"- Trúng đòn thì mất Oxy, không có thanh máu riêng
+- Trúng đòn bị đẩy lùi, mất điều khiển 0,25 s, rồi miễn sát thương 0,8 s tính từ lúc trúng. Trong 0,8 s đó đòn khác chỉ đẩy lùi, không trừ Oxy
+- Lướt có 0,2 s đầu miễn sát thương. Đây là cách né chủ động duy nhất
+- Trúng đòn hủy mọi thao tác giữ phím: kích Recall, bắt, sinh thiết, cạy. Dụng cụ đang nạp không mất đạn
+- Người đang Ngạt hoặc Được cứu không bị nhắm, không nhận sát thương, kể cả đòn vùng
+- Không có sát thương đồng đội. Lao từ trúng đồng đội thì kéo người đó về phía mình
+- Ngắm tự do bằng chuột hoặc cần phải, không khóa mục tiêu. Gamepad được ngắm hỗ trợ lệch tối đa 6 độ
+- Trong trạm không dùng được dụng cụ combat","combat-driftlife.md mục 2, 3.1 đến 3.3, 6b",MVP
+,,Báo trước,"- Mọi đòn có ba pha: Báo trước, Đánh, Hồi. Báo trước có cả hình và tiếng
+- Báo trước tối thiểu: đòn hẹp dưới 15 Oxy là 0,7 s, đòn hẹp từ 15 Oxy là 0,8 s, đòn vùng bán kính 2 đến 3 u là 1,0 s, vùng trên 3 đến 4 u là 1,3 s
+- Vùng lớn hơn 4 u phải có cách chống ngoài việc bay ra, ví dụ bám mảnh vỡ
+- Đòn từ ngoài màn có mũi tên ở mép màn và âm định hướng, hiện ngay từ đầu pha Báo trước
+- Ngoại lệ: người chơi tự lao vào con có gai hoặc bỏng thì không có báo trước, mất tối đa 5 Oxy mỗi lần",,MVP
+,,Vé tấn công và mục tiêu,"- Mỗi người có vé riêng: 2 vé ở Vành đai ngoài, 3 vé ở Vành đai trong và Vùng trung tâm
+- Kẻ địch phải giữ một vé của người đó mới được ra đòn. Hết vé thì lượn quanh cách 4 u để chờ
+- Đòn tiếp xúc và đòn vùng không cần vé
+- Kẻ địch nhắm người vừa đánh, choáng hoặc mê nó gần nhất trong 3 s. Không có thì nhắm người gần nhất trong vùng phát hiện
+- Mục tiêu ra khỏi khoảng bỏ đuổi thì kẻ địch quay về chỗ cũ",,MVP
+,,Choáng và Mê,"- Mỗi Driftlife có Sinh lực, thanh Choáng và thanh Mê. Sinh lực về 0 thì bị hạ
+- Dùi xung cộng thanh Choáng, đầy thì Choáng 4 s. Không bị trúng thêm 1 s thì thanh tụt 20% ngưỡng mỗi giây
+- Súng gây mê cộng thanh Mê sau 1,5 s, đầy thì Ngủ 12 s. Không bị trúng thêm 3 s thì thanh tụt 10% ngưỡng mỗi giây (Sau MVP)
+- Con đang Ngủ bị đánh thì tỉnh ngay, đòn đánh thức gây gấp đôi sát thương. Con đang Choáng bị đánh thì không tỉnh
+- Choáng hoặc Ngủ gọi chung là Bất lực: không di chuyển, không ra đòn, chỉ trôi chậm
+- Giảm dần: vừa tỉnh thì miễn cả choáng lẫn mê 2 s. Ngưỡng của loại vừa tỉnh nhân 1,5, tối đa 3 lần, về như cũ sau 20 s
+- Loài miễn choáng thì Dùi xung không có tác dụng. Máy The Wardens miễn mê",,MVP một phần
+,,Bắt sống,"- Cỡ S (MVP): Súng lưới bắt tối đa 3 con trong vùng bán kính 1,5 u. Hoặc Tương tác giữ 1,5 s khi con vật đang Bất lực, không tốn vật tiêu hao
+- Súng lưới trúng con cỡ M trở lên thì quấn nó 2 s, giảm 70% tốc độ, không bắt được
+- Mẫu sống cỡ S vào Lồng mẫu: mỗi lồng 3 con, mỗi người kéo 1 lồng. Lồng không làm chậm, không chiếm túi
+- Cỡ M (Sau MVP): làm Bất lực rồi Tương tác giữ 1 s để gắn Phao kéo, 3 s sau phao đưa con vật về kho. Latchjaw phải cạy 1,5 s trước khi gắn
+- Cỡ L (Sau MVP): không bắt sống. Làm Bất lực rồi giữ Kim sinh thiết 2 s để lấy mẫu sinh thiết, con vật tỉnh dậy và bỏ đi. Loài hiền không cần làm Bất lực
+- Kết nhanh (phím riêng, giữ 0,6 s): hạ con đang Bất lực, cho nguyên liệu 2 sao
+- Ngạt rồi bị kéo về: nếu ghim Lồng mẫu thì giữ 1 con sao cao nhất, các con khác mất. Đang Ngạt thì lồng khóa tại chỗ, đồng đội không kéo đi được",,MVP một phần
+,,Chất lượng mẫu,"- Mẫu sống: còn từ 70% Sinh lực là 3 sao, từ 30 đến dưới 70% là 2 sao, dưới 30% là 1 sao
+- Hạ thường cho 1 sao, Kết nhanh cho 2 sao, sinh thiết luôn 3 sao
+- Bắt sống giá trị hơn hạ: với loài cỡ S, M, mẫu sống luôn đáng hơn hạ sau khi trừ vật tiêu hao. Giá ở tab Shop
+- Hạ hay bắt đều cho mẫu dùng được ở trạm",,MVP
+,,Thứ tự xử lý,"- Trong một khung hình, xử lý lần lượt: đòn của người chơi, kiểm hạ, kiểm Bất lực, đòn của kẻ địch, kiểm Ngạt, hoàn tất bắt
+- Con vừa đầy thanh Choáng vừa hết Sinh lực cùng lúc thì bị hạ. Hai thanh cùng đầy thì vào Ngủ
+- Người bắt trúng đòn đúng khung hoàn tất bắt thì việc bắt bị hủy
+- Hai đòn trúng cùng khung: đòn đầu trừ Oxy, đòn sau chỉ đẩy lùi. Oxy không xuống dưới 0",,MVP
+,,Dụng cụ combat,"- Lao từ (MVP): có từ đầu. 10 sát thương, nhịp 0,8 s, tầm 8 u, không giới hạn. Trúng cỡ S hoặc vật thì móc dây, giữ phím để kéo về phía mình
+- Lao từ bậc 2 (MVP): chương 1, Kỹ sư. 14 sát thương, nhịp 0,75 s, tầm 9 u
+- Lao từ bậc 3 (Sau MVP): chương 2, Kỹ sư. 20 sát thương, nhịp 0,7 s, tầm 10 u, kéo được cả con cỡ M đang Bất lực
+- Dùi xung (MVP): chương 1, quest Kỹ sư. 0 sát thương, 20 điểm Choáng, nón 60 độ trước mặt, tầm 2,5 u, nhịp 0,5 s. Bắn liền 12 lần thì nóng, nghỉ 4 s. Nóng tính riêng từng người
+- Súng lưới (MVP): chương 1, quest Kỹ sư, mở cùng Dùi xung. Nạp lại 3 s, tầm 7 u, mỗi phát tốn 1 Lưới cuộn
+- Súng lưới bậc 2 (Sau MVP): chương 2, Nhà sinh học, cần Bản thiết kế Súng lưới bậc 2 từ nghiên cứu Driftmoth. Vùng bán kính 2,2 u, vẫn tối đa 3 con, nạp lại 2,5 s, tầm 8 u
+- Súng gây mê (Sau MVP): chương 2, Nhà sinh học. 60 điểm Mê, tác dụng sau 1,5 s, nhịp 3 s, tầm 10 u, mỗi phát tốn 1 Ống gây mê
+- Phao kéo (Sau MVP): chương 2, chế ở xưởng. Gắn vào con cỡ M đang Bất lực để gửi về kho. Vật tiêu hao
+- Kim sinh thiết (Sau MVP): chương 2, Nhà sinh học. Lấy mẫu sinh thiết cỡ L. Vật tiêu hao
+- Dụng cụ không có độ bền. Lồng mẫu không chiếm ô đai dụng cụ",,MVP một phần
+,,Co-op,"- Sinh lực, ngưỡng choáng và ngưỡng mê Driftlife tăng theo số người, để mỗi người chịu tải ngang như chơi một mình
+- Hệ số với 1, 2, 3, 4 người: Vành đai ngoài 1, 1,54, 1,88, 2,11. Vành đai trong 1, 1,6, 2, 2,29. Vùng trung tâm 1, 1,45, 1,7, 1,87
+- Sinh lực boss, Sinh lực và ngưỡng choáng đơn vị The Wardens: 1, 1,6, 2,2, 2,8
+- Sát thương lên người chơi không đổi theo số người
+- Số người tính lúc kẻ địch sinh ra hoặc lúc vào phòng boss",,MVP
+,,Boss chung,"- Mỗi chương một boss, chỉ ở map nhánh. Boss không sinh lại, kết rồi không đánh lại
+- Cửa phòng boss không khóa. Rút ra bằng Recall Beacon đặt ngay ngoài phòng. Boss và con do boss sinh ra không rời phòng
+- Không còn ai trong phòng quá 10 s, hoặc cả nhóm đã về trạm, thì boss hồi đầy và về pha 1
+- Chuyển pha theo mốc Sinh lực. Lúc chuyển pha boss miễn sát thương 2 s, có báo trước rõ
+- Mọi boss miễn Dùi xung và Súng gây mê, chỉ Bất lực theo cơ chế của từng pha
+- Boss Driftlife có hai cách kết: Hạ, hoặc Xua đi (làm Bất lực ở pha cuối rồi Tương tác giữ 3 s ở điểm yếu). Cả hai đều mở tiếp chương
+- Boss The Wardens chỉ có một cách kết",,MVP
+2,Driftmoth,Type,"- Vành đai ngoài, cỡ S, kiểu Hiền, trôi thành đám
+- Nhãn: MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai ngoài, Đặc sản Driftmoth (mẫu mô, phấn sinh học). Nguyên liệu chung 1, đặc sản 30%
+- Bắt sống cho: Mẫu sống Driftmoth","combat-driftlife.md mục 3.4, 3.4b, 3.5",MVP
+,,Characteristic,"- Trôi thành đám quanh mảnh vỡ, ăn bụi kim loại, không phản ứng
+- Sinh theo đàn, 4 đến 6 con mỗi điểm sinh, quanh mảnh vỡ nhỏ
+- Người chơi học: bắn, nhặt, thấy mẫu rơi",,MVP
+,,Attribute,"- Sinh lực: 10
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 4 u
+- Tốc độ thường: 1,5 u/s
+- Bị tấn công thì bơi ra xa 3,0 u/s
+- Không đuổi",,MVP
+,,Skill 1,- Không có đòn,,MVP
+,,Capture,"- Lý do bắt: con nuôi đầu tiên, sinh phấn sinh học đều
+- Lý do hạ: một phát lao là xong, gọn túi
+- Khắc chế: dụng cụ nào cũng được",,MVP
+3,Skitter Ray,Type,"- Vành đai ngoài, cỡ S, kiểu Chạy trốn
+- Nhãn: MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai ngoài, Đặc sản Skitter Ray (mẫu màng). Nguyên liệu chung 1, đặc sản 40%
+- Bắt sống cho: Mẫu sống Skitter Ray","combat-driftlife.md mục 3.4, 3.4b, 3.5",MVP
+,,Characteristic,"- Thấy người thì lướt đi, nhanh hơn người chơi bậc 0, không bao giờ đánh
+- Sinh đơn, 1 đến 2 con mỗi điểm sinh
+- Người chơi học: tiếp cận chậm, dùng địa hình",,MVP
+,,Attribute,"- Sinh lực: 20
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 6 u
+- Tốc độ thường: 2,0 u/s
+- Chạy: 7,8 u/s (1,3 lần người chơi bậc 0) trong 3 s, nghỉ 2 s
+- Không đuổi",,MVP
+,,Skill 1,- Không có đòn,,MVP
+,,Capture,"- Lý do bắt: đơn Driftlife sống ở cảng giá cao, nuôi ra màng
+- Lý do hạ: có mẫu màng, nhưng khó đuổi kịp
+- Khắc chế: Súng gây mê từ xa, Súng lưới, dồn vào góc mảnh vỡ. Co-op thì người lùa người chặn",,MVP
+4,Latchjaw,Type,"- Vành đai ngoài, cỡ M, kiểu Phục kích, bám mảnh vỡ
+- Nhãn: Sau MVP
+- Bắt sống: Có, cạy khi Bất lực. Nuôi: Không
+- Rơi khi hạ: Mô sinh học Vành đai ngoài, Đặc sản Latchjaw (vỏ khoáng, tuyến keo). Nguyên liệu chung 2, đặc sản 60%
+- Bắt sống cho: Mẫu sống Latchjaw","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Giả làm vật salvage, người lại gần 2 u thì đớp, rồi bám lại
+- Sinh đơn, 1 con mỗi điểm sinh, bám mảnh vỡ cỡ vừa
+- Người chơi học: không vơ mọi thứ trông như đồ nhặt",,Sau MVP
+,,Attribute,"- Sinh lực: 60
+- Ngưỡng choáng: 90
+- Ngưỡng mê: 90
+- Vùng phát hiện: 2 u
+- Đứng yên khi bám, không đuổi",,Sau MVP
+,,Skill 1,"- Đớp: nón 90 độ trước mặt, tầm 2 u, mất 12 Oxy
+- Báo trước 0,7 s, đánh 0,2 s, hồi 0,8 s, hồi chiêu 3 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: tuyến keo sống cho nghiên cứu
+- Lý do hạ: vỏ khoáng sinh học dùng sửa khoang
+- Khắc chế: bắn từ xa trước khi lại gần, choáng rồi cạy",,Sau MVP
+5,Sting Krill,Type,"- Vành đai ngoài, cỡ S, kiểu Đi bầy
+- Nhãn: MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai ngoài, Đặc sản Sting Krill (vỏ giáp nhỏ). Nguyên liệu chung 1 mỗi con, đặc sản 20% mỗi con
+- Bắt sống cho: Mẫu sống Sting Krill","combat-driftlife.md mục 3.4, 3.4b, 3.5",MVP
+,,Characteristic,"- Cả bầy bỏ qua người cho tới khi một con bị đánh, rồi lần lượt lao vào theo vé
+- Sinh theo đàn, 5 đến 8 con mỗi điểm sinh
+- Người chơi học: đánh một con là đánh cả bầy",,MVP
+,,Attribute,"- Sinh lực: 10 mỗi con
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 5 u
+- Tốc độ thường: 2,5 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: 12 u",,MVP
+,,Skill 1,"- Lao chích: lao thẳng 4 u với 10 u/s, va chạm thân, mất 4 Oxy
+- Báo trước 0,7 s, đánh 0,4 s, hồi 0,6 s, hồi chiêu 4 s
+- Cần vé: Có",,MVP
+,,Capture,"- Lý do bắt: nuôi cần từ 2 con, cho vỏ giáp đều
+- Lý do hạ: từng con yếu
+- Khắc chế: Súng lưới một phát 3 con, Dùi xung hình nón, lùi ra quá 12 u",,MVP
+6,Arc Eel,Type,"- Vành đai ngoài, cỡ M, kiểu Giữ lãnh thổ
+- Nhãn: MVP (chỉ hạ)
+- Bắt sống: Có, chỉ khi Ngủ (Sau MVP). Nuôi: Có (Sau MVP)
+- Rơi khi hạ: Mô sinh học Vành đai ngoài, Đặc sản Arc Eel (tuyến điện, mẫu mô). Nguyên liệu chung 2, đặc sản 60%
+- Bắt sống cho: Mẫu sống Arc Eel","combat-driftlife.md mục 3.4, 3.4b, 3.5",MVP một phần
+,,Characteristic,"- Tuần quanh xác có điện. Miễn choáng, Dùi xung chỉ làm nó sáng thêm
+- Ở MVP chỉ hạ được. Bắt sống từ chương 2 khi có Súng gây mê và Phao kéo
+- Sinh đơn, 1 con mỗi điểm sinh, ở xác có điện hoặc Cáp chập
+- Người chơi học: dụng cụ sai thì vô dụng, phải đọc báo trước",,MVP một phần
+,,Attribute,"- Sinh lực: 80
+- Ngưỡng choáng: Miễn choáng
+- Ngưỡng mê: 90
+- Vùng phát hiện: 7 u
+- Tốc độ thường: 2,0 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: cách điểm neo 10 u",,MVP
+,,Skill 1,"- Lao cắn: lao thẳng 5 u với 12 u/s, va chạm đầu, mất 8 Oxy
+- Báo trước 0,7 s, đánh 0,4 s, hồi 0,8 s, hồi chiêu 3 s
+- Cần vé: Có",,MVP
+,,Skill 2,"- Phóng điện vòng: tròn bán kính 2,5 u quanh thân, mất 15 Oxy
+- Báo trước 1,0 s, đánh 0,3 s, hồi 1,2 s, hồi chiêu 8 s
+- Cần vé: Không, đòn vùng",,MVP
+,,Capture,"- Lý do bắt: nuôi cho tế bào điện
+- Lý do hạ: tuyến điện cho linh kiện
+- Khắc chế: Súng gây mê, đánh trong lúc nó hồi sau phóng điện, lướt để né vòng điện",,MVP một phần
+7,Shepherd Whale,Type,"- Vành đai trong, cỡ L, kiểu Hiền khổng lồ, không hạ được
+- Nhãn: Sau MVP
+- Bắt sống: Không, chỉ sinh thiết. Nuôi: Không
+- Rơi khi hạ: Không hạ được
+- Sinh thiết cho: Mẫu sinh thiết Shepherd Whale","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Trôi chậm, khổng lồ, các loài nhỏ bám theo nó
+- Sinh đơn, 1 con mỗi điểm sinh, kèm 1 đàn Lumen Jelly bơi theo
+- Người chơi học: không phải con nào cũng để đánh",,Sau MVP
+,,Attribute,"- Sinh lực: Không hạ được
+- Miễn sát thương, choáng, mê
+- Không có vùng phát hiện
+- Tốc độ thường: 1,5 u/s
+- Bị tấn công thì bơi ra xa 3,0 u/s
+- Không đuổi",,Sau MVP
+,,Skill 1,"- Va chạm thân: đẩy lùi 8 u/s, không mất Oxy
+- Không báo trước, không hồi chiêu, không cần vé",,Sau MVP
+,,Capture,"- Lý do bắt: sinh thiết mẫu quý, không cần làm Bất lực
+- Lý do hạ: không hạ được
+- Khắc chế: tiếp cận từ từ, đừng lướt va vào",,Sau MVP
+8,Lumen Jelly,Type,"- Vành đai trong, cỡ M, kiểu Hiền, chạm thì bỏng
+- Nhãn: Sau MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai trong, Đặc sản Lumen Jelly (gel phát quang). Nguyên liệu chung 2, đặc sản 40%
+- Bắt sống cho: Mẫu sống Lumen Jelly","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Trôi theo đàn, phát sáng soi vùng tối, chạm vào thì bỏng
+- Sinh theo đàn, 3 đến 5 con mỗi điểm sinh
+- Người chơi học: giữ khoảng cách",,Sau MVP
+,,Attribute,"- Sinh lực: 50
+- Ngưỡng choáng: 100
+- Ngưỡng mê: 100
+- Không có vùng phát hiện
+- Tốc độ thường: 1,5 u/s
+- Bị tấn công thì bơi ra xa 3,0 u/s
+- Không đuổi",,Sau MVP
+,,Skill 1,"- Tiếp xúc bỏng: người chơi chạm vào thân thì mất 5 Oxy, mỗi lần chạm cách nhau ít nhất 1 s
+- Không báo trước vì người chơi tự lao vào, không cần vé",,Sau MVP
+,,Capture,"- Lý do bắt: gel phát quang nuôi được, có đơn ở cảng
+- Lý do hạ: được ít gel hơn
+- Khắc chế: bắn từ xa, gắn Phao kéo khi nó Ngủ",,Sau MVP
+9,Orebiter,Type,"- Vành đai trong, cỡ M, kiểu Giữ lãnh thổ, ăn khoáng
+- Nhãn: Sau MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai trong, Đặc sản Orebiter (khoáng tinh, mẫu mô). Nguyên liệu chung 2, đặc sản 60%
+- Bắt sống cho: Mẫu sống Orebiter","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Giữ thiên thạch khoáng và gặm dần: để yên 60 s thì một khối khoáng biến mất
+- Sinh đơn, 1 con mỗi điểm sinh, ở thiên thạch khoáng
+- Người chơi học: combat là tranh tài nguyên với thời gian",,Sau MVP
+,,Attribute,"- Sinh lực: 120
+- Ngưỡng choáng: 180
+- Ngưỡng mê: 180
+- Vùng phát hiện: 6 u
+- Tốc độ thường: 2,0 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: cách điểm neo 10 u",,Sau MVP
+,,Skill 1,"- Húc: lao thẳng 6 u với 10 u/s, mất 14 Oxy
+- Báo trước 0,7 s, đánh 0,6 s, hồi 1,0 s, hồi chiêu 4 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: nuôi ra khoáng tinh, lý do lớn nhất để có khoang sinh quyển
+- Lý do hạ: có khoáng tinh ngay trong túi
+- Khắc chế: gây mê rồi gắn Phao kéo, hoặc hạ nhanh để cứu khối khoáng",,Sau MVP
+10,Needlefin,Type,"- Vành đai trong, cỡ S, kiểu Đi bầy, săn mồi
+- Nhãn: Sau MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vành đai trong, Đặc sản Needlefin (gai, vỏ giáp nhỏ). Nguyên liệu chung 1 mỗi con, đặc sản 15% mỗi con
+- Bắt sống cho: Mẫu sống Needlefin","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Bầy săn mồi bao vây, đổi màu đỏ trước khi lao
+- Sinh theo đàn, 8 đến 12 con mỗi điểm sinh
+- Người chơi học: vé tấn công, bị bao vây",,Sau MVP
+,,Attribute,"- Sinh lực: 12 mỗi con
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 8 u
+- Tốc độ thường: 2,5 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: 12 u",,Sau MVP
+,,Skill 1,"- Lao gai: lao thẳng 5 u với 12 u/s, mất 5 Oxy
+- Báo trước 0,7 s, đánh 0,4 s, hồi 0,6 s, hồi chiêu 5 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: nuôi ra gai
+- Lý do hạ: gai, vỏ giáp
+- Khắc chế: Súng lưới, đứng sát mảnh vỡ để bớt hướng bị lao",,Sau MVP
+11,Gulper,Type,"- Vành đai trong, cỡ L, kiểu Săn mồi, nuốt
+- Nhãn: Sau MVP
+- Bắt sống: Không, chỉ sinh thiết. Nuôi: Không
+- Rơi khi hạ: Mô sinh học Vành đai trong, Đặc sản Gulper (túi tiêu hóa). Nguyên liệu chung 4, đặc sản 100%, cộng 3 đến 5 phế liệu và linh kiện ngẫu nhiên của dải
+- Sinh thiết cho: Mẫu sinh thiết Gulper","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Đuổi người, há miệng hút rồi nuốt, giữ người 2 s
+- Sinh đơn, 1 con mỗi điểm sinh
+- Người chơi học: kẻ săn mồi lớn, đáng hạ để lấy đồ trong bụng",,Sau MVP
+,,Attribute,"- Sinh lực: 300
+- Ngưỡng choáng: 150
+- Ngưỡng mê: 140
+- Vùng phát hiện: 10 u
+- Tốc độ thường: 2,5 u/s
+- Tốc độ đuổi: 5,0 u/s, chậm hơn người chơi bậc 0 nên chạy thoát được
+- Bỏ đuổi: 18 u",,Sau MVP
+,,Skill 1,"- Đớp: nón 90 độ, tầm 3 u, mất 15 Oxy
+- Báo trước 0,8 s, đánh 0,3 s, hồi 1,0 s, hồi chiêu 4 s
+- Cần vé: Có",,Sau MVP
+,,Skill 2,"- Nuốt: hút hình nón 60 độ, tầm 5 u, kéo 3 u/s. Trúng thì bị giữ 2 s, mỗi giây mất 4 Oxy, tổng 8 Oxy
+- Báo trước 1,0 s, hút 1,5 s rồi giữ 2 s, hồi 2,0 s, hồi chiêu 12 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: sinh thiết khi nó Choáng
+- Lý do hạ: túi tiêu hóa chứa phế liệu và linh kiện nó đã nuốt, đáng giá
+- Khắc chế: né lúc há miệng (báo trước 1 s), choáng nó giữa pha hút",,Sau MVP
+12,Prism Wisp,Type,"- Vùng trung tâm, cỡ S, kiểu Chạy trốn, ẩn trong mây khí
+- Nhãn: Sau MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vùng trung tâm, Đặc sản Prism Wisp (tinh thể lăng kính). Nguyên liệu chung 1, đặc sản 50%
+- Bắt sống cho: Mẫu sống Prism Wisp","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Ẩn trong mây khí, người chơi phải đứng yên mới thấy
+- Sinh theo đàn, 2 đến 3 con mỗi điểm sinh, trong mây khí
+- Người chơi học: kiên nhẫn đổi lấy hàng hiếm",,Sau MVP
+,,Attribute,"- Sinh lực: 25
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 6 u. Người chơi đứng yên quá 1 s mới thấy nó
+- Tốc độ thường: 2,0 u/s
+- Chạy: 7,8 u/s (1,3 lần người chơi bậc 0) trong 3 s, nghỉ 2 s
+- Không đuổi",,Sau MVP
+,,Skill 1,- Không có đòn,,Sau MVP
+,,Capture,"- Lý do bắt: hiếm, đơn ở cảng giá cao nhất dải
+- Lý do hạ: tinh thể lăng kính
+- Khắc chế: đứng yên quan sát, Súng lưới",,Sau MVP
+13,Mirror Mantis,Type,"- Vùng trung tâm, cỡ M, kiểu Phục kích, mặt trước dội ngược đạn
+- Nhãn: Sau MVP
+- Bắt sống: Có, chỉ khi Ngủ. Nuôi: Không, chỉ để nghiên cứu
+- Rơi khi hạ: Mô sinh học Vùng trung tâm, Đặc sản Mirror Mantis (vỏ gương, mẫu mô). Nguyên liệu chung 2, đặc sản 60%
+- Bắt sống cho: Mẫu sống Mirror Mantis","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Phục kích. Mặt trước dội ngược đạn và tia về người bắn, gây 50% sát thương của đòn gốc
+- Sinh đơn, 1 con mỗi điểm sinh, bám mảnh vỡ
+- Người chơi học: chọn vị trí quan trọng hơn bắn nhiều",,Sau MVP
+,,Attribute,"- Sinh lực: 140
+- Ngưỡng choáng: 210
+- Ngưỡng mê: 280
+- Miễn đạn từ mặt trước, đạn bị dội lại
+- Vùng phát hiện: 3 u
+- Đứng yên khi bám, không đuổi",,Sau MVP
+,,Skill 1,"- Chém: nón 120 độ, tầm 2,5 u, mất 18 Oxy
+- Mặt gương quay theo người chơi gần nhất, 120 độ mỗi giây. Trong pha Hồi thì đứng yên, không quay
+- Báo trước 0,8 s, đánh 0,2 s, hồi 0,8 s, hồi chiêu 3 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: bắt khi Ngủ cho nghiên cứu
+- Lý do hạ: vỏ gương
+- Khắc chế: vòng ra sau lưng, bắn Súng gây mê từ phía sau",,Sau MVP
+14,Storm Siphon,Type,"- Vùng trung tâm, cỡ L, kiểu Giữ lãnh thổ, hút Oxy
+- Nhãn: Sau MVP
+- Bắt sống: Không, chỉ sinh thiết. Nuôi: Không
+- Rơi khi hạ: Mô sinh học Vùng trung tâm, Đặc sản Storm Siphon (lõi khí, mẫu mô). Nguyên liệu chung 4, đặc sản 100%
+- Sinh thiết cho: Mẫu sinh thiết Storm Siphon","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Giữ một vùng, theo chu kỳ hút người vào và hút Oxy
+- Sinh đơn, 1 con mỗi điểm sinh, ở một vùng cố định. Trong 8 u quanh nó không sinh hazard khác
+- Người chơi học: đây là hazard sống, phải quản lý Oxy",,Sau MVP
+,,Attribute,"- Sinh lực: 400
+- Ngưỡng choáng: 200
+- Ngưỡng mê: 175
+- Vùng phát hiện: 9 u
+- Tốc độ thường: 2,0 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: cách điểm neo 10 u",,Sau MVP
+,,Skill 1,"- Vùng hút: tròn bán kính 6 u, kéo về tâm 4 u/s, mỗi giây mất 3 Oxy, tổng 12 Oxy
+- Báo trước 1,0 s, hút 4,0 s, hồi 6,0 s, hồi chiêu 10 s
+- Cần vé: Không, đòn vùng. Chống bằng cách bám mảnh vỡ",,Sau MVP
+,,Capture,"- Lý do bắt: sinh thiết lõi khí sống
+- Lý do hạ: lõi khí
+- Khắc chế: bám mảnh vỡ để chống hút, đánh lúc nó nghỉ",,Sau MVP
+15,Shardbrood Queen,Type,"- Vùng trung tâm, cỡ L, kiểu Đẻ bầy liên tục
+- Nhãn: Sau MVP
+- Bắt sống: Không, chỉ sinh thiết. Nuôi: Không
+- Rơi khi hạ: Mô sinh học Vùng trung tâm, Đặc sản Shardbrood Queen (túi trứng, mẫu mô). Nguyên liệu chung 4, đặc sản 100%
+- Sinh thiết cho: Mẫu sinh thiết Shardbrood Queen","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Đẻ bầy liên tục. Hạ con mẹ thì cả bầy tan
+- Sinh theo tổ: 1 con mẹ và 3 con non, tổ trên xác lớn
+- Người chơi học: chọn mục tiêu ưu tiên",,Sau MVP
+,,Attribute,"- Sinh lực: 350
+- Ngưỡng choáng: 175
+- Ngưỡng mê: 175
+- Vùng phát hiện: 10 u
+- Tốc độ thường: 1,0 u/s
+- Tốc độ đuổi: 3,0 u/s
+- Bỏ đuổi: cách tổ 10 u",,Sau MVP
+,,Skill 1,"- Đẻ bầy: sinh 3 Shardbrood Hatchling cạnh thân, tối đa 9 con sống
+- Hồi chiêu 8 s, không báo trước, không cần vé",,Sau MVP
+,,Skill 2,"- Húc: lao thẳng 5 u với 9 u/s, mất 16 Oxy
+- Báo trước 0,8 s, đánh 0,5 s, hồi 1,2 s, hồi chiêu 5 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: sinh thiết túi trứng
+- Lý do hạ: túi trứng
+- Khắc chế: bỏ qua bầy, đánh con mẹ. Co-op thì chia vai",,Sau MVP
+16,Shardbrood Hatchling,Type,"- Vùng trung tâm, cỡ S, kiểu Đi bầy, con của Shardbrood Queen
+- Nhãn: Sau MVP
+- Bắt sống: Có. Nuôi: Có
+- Rơi khi hạ: Mô sinh học Vùng trung tâm, Đặc sản Shardbrood Hatchling (vỏ giáp nhỏ). Nguyên liệu chung 1 mỗi con, đặc sản 20% mỗi con
+- Bắt sống cho: Mẫu sống Shardbrood Hatchling","combat-driftlife.md mục 3.4, 3.4b, 3.5",Sau MVP
+,,Characteristic,"- Bầy con, bơi đi khi con mẹ bị hạ
+- Sinh theo đàn 4 đến 6 con mỗi điểm sinh, hoặc do Shardbrood Queen đẻ ra
+- Người chơi học: bắt hàng loạt",,Sau MVP
+,,Attribute,"- Sinh lực: 15 mỗi con
+- Ngưỡng choáng: 25
+- Ngưỡng mê: 35
+- Vùng phát hiện: 6 u
+- Tốc độ thường: 2,5 u/s
+- Tốc độ đuổi: 4,5 u/s
+- Bỏ đuổi: 12 u",,Sau MVP
+,,Skill 1,"- Cắn: nón 60 độ, tầm 1,5 u, mất 5 Oxy
+- Báo trước 0,7 s, đánh 0,2 s, hồi 0,5 s, hồi chiêu 3 s
+- Cần vé: Có",,Sau MVP
+,,Capture,"- Lý do bắt: nuôi được, dễ bắt nhất Vùng trung tâm
+- Lý do hạ: vỏ giáp nhỏ
+- Khắc chế: Súng lưới",,Sau MVP
+17,Warden Harvester,Type,"- Phe The Wardens, Vùng trung tâm, từ chương 3, cỡ M
+- Nhãn: Sau MVP
+- Không bắt sống, miễn mê
+- Rơi khi hạ: Linh kiện Warden, Hợp kim Warden. Thả Driftlife đang bị giữ","combat-driftlife.md mục 2.5, 3.6",Sau MVP
+,,Characteristic,"- Máy của The Wardens đi bắt Driftlife
+- Bắn lưới năng lượng giữ một Driftlife, kéo về Warden Collector
+- Hạ nó thì con Driftlife được thả, Choáng 6 s, bắt sống được ngay. Con cỡ L thì chỉ sinh thiết được",,Sau MVP
+,,Attribute,"- Sinh lực: 80
+- Ngưỡng choáng: 60
+- Khiên: Không",,Sau MVP
+,,Skill 1,"- Không đánh người. Bị chắn đường thì đẩy ra, không mất Oxy",,Sau MVP
+18,Warden Lancer,Type,"- Phe The Wardens, Vùng trung tâm, từ chương 3, cỡ M
+- Nhãn: Sau MVP
+- Không bắt sống, miễn mê
+- Rơi khi hạ: Linh kiện Warden, Hợp kim Warden","combat-driftlife.md mục 2.5, 3.6",Sau MVP
+,,Characteristic,"- Lính có khiên trước
+- Giữ khoảng cách 6 u, quay khiên về người gần nhất
+- Phải vòng ra sau hoặc nhờ đồng đội đánh lạc hướng. Một mình thì dùng Lao từ kéo vật nổ vào, hoặc dụ Driftlife giữ lãnh thổ tới",,Sau MVP
+,,Attribute,"- Sinh lực: 120
+- Ngưỡng choáng: 100
+- Khiên: khiên trước chặn hết sát thương và choáng từ phía trước",,Sau MVP
+,,Skill 1,"- Tia: mất 12 Oxy
+- Báo trước 0,7 s, hồi chiêu 2,5 s",,Sau MVP
+19,Warden Snarer,Type,"- Phe The Wardens, Vùng trung tâm, từ chương 3, cỡ M
+- Nhãn: Sau MVP
+- Không bắt sống, miễn mê
+- Rơi khi hạ: Linh kiện Warden, Hợp kim Warden, lưới năng lượng","combat-driftlife.md mục 2.5, 3.6",Sau MVP
+,,Characteristic,"- Lính bắn lưới vào người chơi
+- Giữ cách 8 u, ưu tiên người đang kéo vật hoặc đang bắt sống",,Sau MVP
+,,Attribute,"- Sinh lực: 90
+- Ngưỡng choáng: 75
+- Khiên: Không",,Sau MVP
+,,Skill 1,"- Lưới trói: người trúng bị trói tối đa 2 s rồi lưới tự tan. Trong lúc bị trói không bay được, mỗi giây mất 2 Oxy
+- Thoát sớm: Lướt 3 lần liên tiếp, hoặc đồng đội bắn Lao từ cắt lưới. Đang kéo vật lớp Nặng thì chờ lưới tan, hoặc thả vật rồi Lướt
+- Gọi 1 Warden Harvester mỗi 15 s",,Sau MVP
+20,Warden Collector,Type,"- Phe The Wardens, Vùng trung tâm, từ chương 3, cỡ Boss nhỏ
+- Nhãn: Sau MVP
+- Không bắt sống, miễn mê
+- Rơi khi hạ: Linh kiện Warden, Hợp kim Warden","combat-driftlife.md mục 2.5, 3.6",Sau MVP
+,,Characteristic,"- Tàu thu gom có khoang chứa Driftlife, trôi qua Vùng trung tâm theo đường cố định, thả drone
+- Phá cả 2 động cơ thì tàu rút, khoang chứa vỡ, thả 3 đến 5 Driftlife đang choáng",,Sau MVP
+,,Attribute,"- Sinh lực: 600
+- Miễn choáng
+- Giáp toàn thân. 2 động cơ là điểm yếu, mỗi cái 150 Sinh lực",,Sau MVP
+,,Skill 1,"- Thả 2 Warden Harvester mỗi 20 s
+- Tháp tia: mất 15 Oxy, báo trước 1,0 s, hồi chiêu 6 s",,Sau MVP
+21,Scrapmaw,Type,"- Boss chương 1. Driftlife làm tổ quanh lõi năng lượng
+- Nơi: Station Cinder, Khoang máy (phòng lõi năng lượng), sau Cửa khóa nguồn
+- Nhãn: MVP
+- Rơi khi hạ: 1 Hạch thủ lĩnh Vành đai ngoài, 5 Mô sinh học Vành đai ngoài
+- Rơi khi xua đi: 1 Mẫu boss Vành đai ngoài, 2 Mô sinh học Vành đai ngoài","combat-driftlife.md mục 2.6, 3.7",MVP
+,,Attribute,"- Sinh lực (một mình): 600
+- Số pha: 2
+- Thời gian mục tiêu khi đánh một mình: 1 đến 2 phút",,MVP
+,,Skills và pha,"- Pha 1 kéo dài tới khi đứt hết 3 Neo hoặc Sinh lực dưới 50%. Scrapmaw quấn quanh lõi, thân giữ bằng 3 Neo xúc tu trên tường
+- Bắn Lao từ vào một Neo rồi giữ 2 s để giật đứt, bị đánh thì hủy. Mỗi Neo đứt thì Scrapmaw Choáng 4 s
+- Ở pha 1 thân chỉ nhận sát thương khi đang Choáng, vì xúc tu quấn che thân
+- Đòn pha 1: quét xúc tu nón 120 độ, tầm 4 u (mất 8 Oxy, báo trước 0,8 s, hồi chiêu 4 s). Phun 2 Sting Krill (hồi chiêu 20 s, tối đa 3 con sống)
+- Pha 2: rời lõi, thân nhận sát thương mọi lúc, vẫn nối với lõi bằng Dây nối (xúc tu dài, gốc cố định sát lõi). Không phun bầy nữa
+- Đòn pha 2: đuổi người chơi, lao húc thẳng 5 u với 10 u/s (mất 10 Oxy, báo trước 1,0 s, hồi chiêu 5 s)
+- Lõi phóng điện vòng bán kính 4 u mỗi 10 s (mất 8 Oxy). Báo trước 1,3 s: lõi sáng dần, vòng đỏ hiện trên sàn
+- Scrapmaw dính phóng điện thì Choáng 6 s. Đây là cách duy nhất làm nó Bất lực ở pha 2: dụ nó vào vùng lõi lúc lõi sáng",,MVP
+,,Cách kết,"- Hạ: đưa Sinh lực về 0 bằng Lao từ
+- Xua đi: Dây nối có 2 đoạn. Mỗi lần Scrapmaw Choáng 6 s do phóng điện, Tương tác giữ 3 s ở gốc Dây nối (tầm 1,5 u) để cắt 1 đoạn
+- Cắt đoạn thứ hai khi Sinh lực boss dưới 50% thì boss bỏ đi. Xua đi tốn công ngang hạ, không phải đường tắt
+- Đoạn đầu cắt được ở mọi mức Sinh lực. Đoạn thứ hai chỉ cắt được khi Sinh lực boss dưới 50%, kiểm lúc bắt đầu giữ phím: còn từ 50% trở lên thì gốc Dây nối hiện dấu khóa, giữ Tương tác không chạy
+- Đoạn đã cắt giữ tới hết trận, chỉ về lại 2 đoạn khi boss hồi đầy. Cắt đoạn đầu không đổi hành vi boss
+- Lúc cắt không có đòn nào hủy thao tác, trừ Sting Krill còn sót từ pha 1. Không cần dụng cụ chương 2",,MVP
+22,Tempest Gulper,Type,"- Boss chương 2. Gulper đầu đàn vây Station Lantern, cắt đường tiếp tế
+- Nơi: Station Lantern, bến cập hàng ở vành ngoài
+- Nhãn: Sau MVP
+- Rơi khi hạ: Đặc sản Tempest Gulper, cộng phế liệu nó đã nuốt
+- Rơi khi xua đi: Mẫu boss Vành đai trong","combat-driftlife.md mục 2.6, 3.7",Sau MVP
+,,Attribute,"- Sinh lực (một mình): 900
+- Số pha: 2
+- Thời gian mục tiêu khi đánh một mình: 3 đến 5 phút",,Sau MVP
+,,Skills và pha,"- Pha 1: nó nuốt kiện hàng tiếp tế trôi quanh vành ngoài
+- Khi nó há miệng hút (báo trước 1,2 s), kéo kiện nổ vào miệng bằng Lao từ thì nó Choáng 5 s
+- Pha 2: hút liên tục. Người chơi bám mảnh vỡ hoặc dây neo, đánh 2 túi khí bên sườn",,Sau MVP
+,,Cách kết,"- Hạ
+- Xua đi: làm nó Choáng ở pha 2 rồi tiêm an thần vào túi khí",,Sau MVP
+23,Warden Reaper,Type,"- Boss chương 3. Máy săn bắt Driftlife của The Wardens
+- Nơi: Station Flint, khoang hàng bị biến thành trạm thu
+- Nhãn: Sau MVP
+- Rơi khi hạ: Linh kiện Warden
+- Không có xua đi","combat-driftlife.md mục 2.6, 3.7",Sau MVP
+,,Attribute,"- Sinh lực (một mình): 1200
+- Số pha: 2
+- Thời gian mục tiêu khi đánh một mình: 4 đến 6 phút",,Sau MVP
+,,Skills và pha,"- Pha 1: máy hút Driftlife vào 3 khoang chứa. Phá mỗi khoang (200 Sinh lực) thì Driftlife được thả và quay sang đánh máy
+- Đòn pha 1: lưỡi gặt quét (mất 18 Oxy, báo trước 1,0 s, hồi chiêu 5 s), thả drone Warden Harvester
+- Pha 2: bật khiên năng lượng. Chỉ hạ được khiên bằng cách dùng Lao từ kéo lõi nổ trong phòng vào máy",,Sau MVP
+,,Cách kết,- Hạ,,Sau MVP
+24,Cradle Custodian,Type,"- Boss chương 4. Hệ an ninh của Cradle bị The Wardens cài lại
+- Nơi: Cradle Interior, Lõi máy
+- Nhãn: Sau MVP
+- Rơi khi hạ: Linh kiện Cradle
+- Không có xua đi","combat-driftlife.md mục 2.6, 3.7",Sau MVP
+,,Attribute,"- Sinh lực (một mình): 1000
+- Số pha: 3
+- Thời gian mục tiêu khi đánh một mình: 4 đến 6 phút",,Sau MVP
+,,Skills và pha,"- Hệ an ninh chặn đường tới hộp ghi hành trình, điều khiển cửa khoang và tia quét
+- Tia quét báo trước bằng đường quét đỏ 1,0 s
+- Người chơi phá 4 rơ le theo thứ tự hiện trên bảng điều khiển trong phòng. Mỗi rơ le phá xong mở một đoạn hành lang
+- Pha 3: lõi Custodian lộ ra",,Sau MVP
+,,Cách kết,- Hạ,,Sau MVP
+25,Daskel,Type,"- Boss chương 5. Độc tài của Sennar, đứng đầu The Wardens, tự tới bãi vỡ để bắt Sevra Ilvane
+- Nơi: Warden Rig, Command Deck
+- Nhãn: Sau MVP
+- Rơi khi hạ: Không rơi trực tiếp, vật truyện mở sau trận
+- Không có xua đi","combat-driftlife.md mục 2.6, 3.7",Sau MVP
+,,Attribute,"- Sinh lực (một mình): 1500
+- Số pha: 3
+- Thời gian mục tiêu khi đánh một mình: 6 đến 9 phút",,Sau MVP
+,,Skills và pha,"- Pha 1: khiên được nuôi bằng Driftlife nhốt trong 4 ống chứa. Giải thoát hết 4 ống thì khiên tắt
+- Pha 2: Daskel bắn lưới của The Wardens bắt người chơi như bắt Driftlife. Người trúng bị trói như lưới của Warden Snarer, tối đa 5 s
+- Pha 3 (Sinh lực dưới 30%): Rig quá tải, sàn vỡ dần theo đoạn trong 90 s, chỗ đứng thu hẹp. Daskel vẫn nhận sát thương bình thường
+- Hết 90 s chưa xong thì sàn dừng vỡ ở vùng nhỏ nhất, trận tiếp tục. Không thua vì hết giờ
+- Tổ Ember giữ chân Daskel trong lúc The Kindling nổi dậy ở Sennar",,Sau MVP
+,,Cách kết,"- Khuất phục: Sinh lực về 0 thì Daskel gục, bị bắt và giao cho The Kindling. Không hạ chết",,Sau MVP
+26,Sự kiện combat theo truyện,Toán bắt cóc Sevra Ilvane,"- Lần đầu kẻ địch có vũ khí của chương 3 xuất hiện đủ đội hình. Maro chỉ huy, áp mạn tàu Vellune của Ilsume ở Waypost Outer Ring, cuối chương 3
+- Đội hình: 2 Warden Lancer, 1 Warden Snarer, 2 Warden Harvester. Không có loại mới
+- Maro không chiến đấu, rút lên tàu của mình khi toán bị hạ
+- Hạ hết toán thì gỡ được kén của Sevra. Toán không sinh lại
+- Nhãn: Sau MVP","combat-driftlife.md mục 2.5, 2.8",Sau MVP
+,,Kén của Sevra,"- Kén thoát hiểm của Ilsume là vật kéo lớp Nặng, cùng luật với buồng ngủ đông. Sevra không ra đòn
+- Cứu Sevra (cuối chương 3): hạ hết toán, Tương tác giữ 2 s để gỡ kén khỏi mạn tàu, rồi kéo về Ember qua cửa khí hoặc Recall Beacon
+- Kén không bị nhắm, không nhận sát thương. Warden Snarer ưu tiên người đang kéo kén
+- Người kéo bị trói thì chờ lưới tự tan sau tối đa 2 s, hoặc thả kén rồi Lướt
+- Người kéo Ngạt thì thả kén, đồng đội kéo tiếp. Cả nhóm về trạm thì kén nằm lại, chuyến sau kéo tiếp
+- Lúc cứu Sevra, kén đi theo người kích Recall Beacon. Lúc hộ tống Sevra (chương 5), kén không theo beacon
+- Hộ tống Sevra: kéo kén từ cửa Veyl Waypost qua vòng phong tỏa tới cửa The Hearth. Giữa các chuyến kén nằm ở beacon cố định gần nhất đã qua, chưa qua beacon nào thì ở cửa Veyl Waypost
+- Kén không ghim được, không mất theo túi. Sevra không chết
+- Nhãn: Sau MVP",,Sau MVP

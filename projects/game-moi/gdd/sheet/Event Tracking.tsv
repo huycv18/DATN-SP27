@@ -1,78 +1,87 @@
 STT	Group	Event Name	When To Send	Event Params Key	Description	Value Type	Phiên bản
-1	Session	session_start	Mở thế giới	world_id\nis_host\ninput_device	Số phiên và thiết bị đang dùng	string\nbool\nstring	MVP
-2	Session	session_end	Thoát hoặc rớt	reason (quit, host_lost, crash)\nminutes	Phiên dài bao lâu, rớt mạng bao nhiêu	string\nfloat	MVP
-3	Session	player_join	Người vào giữa chừng	player_id\nphase	Vào giữa chừng có chờ lâu không	string\nstring	MVP
-4	Session	player_leave	Người rời	player_id\nphase\nreason	Ai rời, lúc nào, vì sao	string\nstring\nstring	MVP
-5	Day	day_start	Thức dậy	ships_scheduled	Một ngày dài bao lâu	int	MVP
-6	Day	day_end	Vào buồng ngủ	minutes\ntrips\nport_shift_done	Một ngày có mấy chuyến, giờ giao thương có xong không	float\nint\nbool	MVP
-7	Trip	trip_start	Cả nhóm xác nhận ở cửa khí	seed\nchapter\nzone_target\nn_players	Thời lượng chuyến theo chương	int\nint\nstring\nint	MVP
-8	Trip	player_trip_start	Mỗi người rời cửa khí	player_id\nslot\nsuit_tiers\ntools	Bộ đồ và dụng cụ mang theo mỗi chuyến	string\nint\nstring\nstring	MVP
-9	Trip	zone_enter	Vào dải	player_id\nzone\nenv_ok	Người chơi có vào dải thiếu cấp bộ đồ không	string\nstring\nbool	MVP
-10	Trip	player_oxy_threshold	Oxy qua 50, 25, 10, 0%	player_id\nthreshold\ntrip_seconds\ncan_return	Ngưỡng cảnh báo có kịp không	string\nint\nfloat\nbool	MVP
-11	Trip	player_hit	Người chơi trúng đòn hoặc hazard	player_id\nsource_id\ndmg_raw\ndmg_final	Combat và hazard ăn bao nhiêu Oxy	string\nstring\nfloat\nfloat	MVP
-12	Trip	player_dash	Lướt	player_id\noxy_cost	Lướt có thành cách đi chính không	string\nfloat	MVP
-13	Trip	player_choking_start	Oxy về 0	player_id\nx\nbag_value	Tỉ lệ người chơi bị ngạt	string\nfloat\nfloat	MVP
-14	Trip	player_choking_end	Hết ngạt	player_id\nresult (rescued, recovered, pulled_back)\nkept_item	Co-op cứu được bao nhiêu	string\nstring\nstring	MVP
-15	Trip	player_oxy_share	Chia Oxy xong (cho đồng đội còn tỉnh)	from\nto\namount	Chia Oxy cho đồng đội nhiều hay ít	string\nstring\nfloat	MVP
-16	Trip	recall_start	Bắt đầu giữ Recall Beacon	player_id\nbeacon_id	Số lần giữ Recall Beacon	string\nstring	MVP
-17	Trip	recall_end	Xong hoặc hủy	player_id\ndone\ncancel_reason	Recall có bị hủy quá nhiều không	string\nbool\nstring	MVP
-18	Trip	branch_enter	Vào map nhánh	player_id\nbranch_id\nvia (gate, skiff)	Vào map nhánh bằng cổng hay Skiff	string\nstring\nstring	MVP
-19	Trip	player_trip_end	Mỗi người kết thúc chuyến	player_id\nend_type (airlock, recall, pulled_back, left)\nload\nbag_value\noxy_left\nend_reason (bag_full, oxy, choice)	Chuyến về vì túi hay vì Oxy (sim chuyến)	string\nstring\nfloat\nfloat\nfloat\nstring	MVP
-20	Trip	trip_end	Người cuối cùng về	minutes\nteam_value	Thời lượng chuyến nhóm	float\nfloat	MVP
-21	Item	item_pickup	Nhặt hoặc khai thác xong	player_id\nitem_id\nqty\nsource_id	Lượng nhặt theo dải và theo người, để kiểm hệ số co-op k(N)	string\nstring\nint\nstring	MVP
-22	Item	item_lost_on_recall	Bị kéo về	player_id\nlost (list)\nkept	Bị kéo về mất bao nhiêu đồ	string\nstring\nstring	MVP
-23	Item	item_craft	Chế xong	recipe_id\nroom\nqty	Công thức nào được dùng	string\nstring\nint	MVP
-24	Combat	creature_disabled	Driftlife vào Choáng hoặc Ngủ	creature_id\nkind (stun, sleep)\nn_attackers	Driftlife có bị khóa liên tục không	string\nstring\nint	MVP
-25	Combat	creature_captured	Bắt sống xong	creature_id\nmethod\nstars\nseconds	Bắt sống so với hạ	string\nstring\nint\nfloat	MVP
-26	Combat	creature_killed	Hạ xong	creature_id\nfinisher (weapon, quick_finish)\nseconds	Bắt sống so với hạ	string\nstring\nfloat	MVP
-27	Combat	capture_failed	Bắt hỏng	creature_id\nreason	Bắt có quá khó không	string\nstring	MVP
-28	Combat	boss_phase	Boss chuyển pha	boss_id\nphase\nseconds	Thời lượng từng pha boss	string\nint\nfloat	MVP
-29	Combat	boss_end	Boss kết	boss_id\nending (defeat, drive_off)\nseconds\nn_players	Boss kết thúc ra sao, mất bao lâu	string\nstring\nfloat\nint	MVP
-30	Port	port_shift_start	Mở giao thương	ships\nn_players\ndocks\ncatalog_types\ncrates_total	Số tàu theo số người, danh mục lúc mở có đủ hàng không	int\nint\nint\nint\nint	MVP
-31	Port	port_shift_skip	Nghỉ giao thương	day	Giờ giao thương có bị bỏ nhiều không	int	MVP
-32	Port	ship_docked	Tàu cập cửa neo	ship_type\ndock\nwaited	Tàu chờ ngoài bao lâu mới cập	string\nint\nfloat	MVP
-33	Port	port_catalog_set	Bấm Mở giao thương sau khi lập danh mục	items (list item_id và số thùng)\ncrates_total\nhas_preorder\nseconds_on_screen	Người chơi lập danh mục thế nào, mất bao lâu, có giữ hàng cho đơn đặt trước không	string\nint\nbool\nfloat	MVP
-34	Port	ship_called	Tàu cập cửa neo và hiện món gọi	ship_type\nitem_id\npreorder\npatience_max	Món nào hay được gọi, tàu nào gọi gì	string\nstring\nbool\nfloat	MVP
-35	Port	crate_delivered	Giao thùng được nhận	ship_type\nitem_id\nprice\ntip\npatience_left_pct\nplayer_id	Tally và tip mỗi lần giao, ai giao	string\nstring\nint\nint\nfloat\nstring	MVP
-36	Port	ship_left_unserved	Tàu rời khi chưa giao	ship_type\nitem_id\nreason (patience, waited_out, shift_end)\nseconds_docked	Tỉ lệ tàu phục vụ xong (sim giờ giao thương)	string\nstring\nstring\nfloat	MVP
-37	Port	port_shift_end	Kết thúc giờ giao thương	seconds\nserved\nleft\nnot_arrived\ntally\ntip\nport_points\nend_reason (timeout, last_ship, out_of_stock)	Giờ giao thương dài bao lâu, giờ giao thương có kết sớm vì hết hàng không	float\nint\nint\nint\nint\nint\nint\nstring	MVP
-38	Port	incident	Sự cố bắt đầu hoặc xong	incident_id\nstate\nseconds	Sự cố kéo dài bao lâu	string\nstring\nfloat	Sau MVP
-39	Station	room_repaired	Khoang sửa xong	room_id\nlevel	Nhịp sửa trạm theo ngày	string\nint	MVP
-40	Station	survivor_awake	Người vớt tỉnh	survivor_id	Nhịp người vớt tỉnh theo ngày	string	MVP
-41	Economy	tally_gain	Nhận Tally	source (crate, tip, air_pump, preorder)\namount	Tally từ cảng chiếm bao nhiêu phần	string\nint	MVP
-42	Economy	tally_spend	Tiêu Tally	item_id\namount	Tiêu Tally vào đâu	string\nint	MVP
-43	Economy	port_rank_up	Lên Hạng cảng	rank\nday	Số ngày tới Hạng 3	int\nint	MVP
-44	Story	story_beat_done	Mốc truyện xong	beat_id	Thời lượng từng chương	string	MVP
-45	Story	cutscene_skipped	Bỏ qua cảnh	scene_id\nline_index	Cảnh có dài quá không	string\nint	MVP
-46	UX	ux_tutorial_step	Bước tutorial hiện, xong hoặc bỏ	step_id\nstate\nseconds\ntrips_done	FTUE chương 1	string\nstring\nfloat\nint	MVP
-47	Trip	player_item_trade	Trao đồ xong	from\nto\nitem_id\nqty	Co-op có trao đồ không	string\nstring\nstring\nint	MVP
-48	Trip	player_pinned_item	Ghim món	player_id\nitem_id	Ghim món trước lần ngạt đầu (mục tiêu trên 70%)	string\nstring	MVP
-49	Trip	beacon_seen	Thấy Recall Beacon lần đầu trong chuyến	player_id\nbeacon_id	Thời gian từ thấy tới dùng beacon	string\nstring	MVP
-50	Trip	zone_exit	Ra dải	player_id\nzone	Thời gian ở mỗi dải	string\nstring	MVP
-51	Trip	branch_exit	Ra map nhánh	player_id\nbranch_id\nminutes	Thời lượng mỗi lần vào map nhánh	string\nstring\nfloat	MVP
-52	Trip	branch_unlock	Mở khóa cửa hay vách map nhánh	branch_id\nlock_id	Mở cửa hoặc vách map nhánh	string\nstring	MVP
-53	Trip	hazard_warn	Hazard bắt đầu báo trước gần người chơi	hazard_id\nwarn_seconds\non_screen	Thời gian báo trước, đo trên build, tiêu chí từ 1 giây ở map.md. on_screen: vùng báo trước có nằm trong màn không (ky-thuat.md mục 2.6)	string\nfloat\nbool	MVP
-54	Combat	creature_wake	Driftlife tỉnh khỏi Choáng hoặc Ngủ	creature_id\nkind	Driftlife tỉnh sau bao lâu	string\nstring	MVP
-55	Combat	attack_ticket	Vé tấn công cấp hoặc trả	creature_id\nplayer_id\nstate	Áp lực mỗi người	string\nstring\nstring	MVP
-56	Station	creature_born	Con non sinh ở khoang sinh quyển	species_id	Nhịp nuôi	string	Sau MVP
-57	Story	clue_picked	Nhặt vật manh mối	clue_id\nitem_id	Manh mối có bị bỏ sót không	string\nstring	MVP
-58	Story	quest_item_dropped	Vật nhiệm vụ rơi khi bị kéo về	item_id\nbranch_id	Vật nhiệm vụ bị rơi khi bị kéo về	string\nstring	MVP
-59	Story	survivor_feature_open	Người vớt mở tính năng	survivor_id\nroom_id	Nhịp mở tính năng của trạm	string\nstring	MVP
-60	Net	net_hold_start	Một người vào Giữ chỗ	player_id\nphase	Rớt mạng bao nhiêu	string\nstring	MVP
-61	Net	net_hold_end	Hết Giữ chỗ	player_id\nresult (rejoined, pulled_back)	Giữ chỗ kết thúc ra sao	string\nstring	MVP
-62	Net	net_rollback	Máy người chơi lùi lại sau dự đoán sai	action\nms	Lùi lại có hiếm không	string\nint	MVP
-63	Net	net_reject_hash	Từ chối vào phiên vì lệch hash dữ liệu	build_host\nbuild_client	Từ chối vào phiên vì lệch dữ liệu giữa các máy	string\nstring	MVP
-64	Net	net_rtt	Mỗi 30 giây	player_id\nrtt_ms	Độ trễ thực tế	string\nint	MVP
-65	Session	save_written	Tự lưu xong ở một trong ba điểm, hoặc ghi nhanh số chuyến lúc qua cửa khí	save_point (after_trip, after_shift, sleep, trip_start)\nms	Lưu chậm hay không, người chơi thoát ở điểm nào	string\nint	MVP
-66	Session	save_failed	Một lần ghi lưu lỗi	save_point\nattempt (1 đến 3)	Lưu lỗi bao nhiêu lần, lùi về điểm nào	string\nint	MVP
-67	UX	ux_screen_open	Mở một màn	screen_id\ndevice\nday_phase	Màn nào hay mở, mở lúc nào trong ngày	string\nstring\nstring	MVP
-68	UX	ux_pin_changed	Đổi món ghim	item_id\nsource (auto, player)	Người chơi có tự ghim không	string\nstring	MVP
-69	UX	ux_input_device_change	Đổi giữa bàn phím chuột và gamepad	from\nto	Tỉ lệ dùng gamepad	string\nstring	MVP
-70	UX	ux_settings_change	Đổi một cài đặt	key\nvalue	Cài đặt nào hay bị đổi	string\nstring	MVP
-71	UX	ux_dead_end	Đứng yên ở một màn trên 20 giây	screen_id\nidle_seconds	Màn nào làm người chơi bí	string\nfloat	MVP
-72	Port	air_pump_done	Bơm khí xong	player_id\nship_type\npatience_gain_pct\ntally	Việc phụ có được làm không	string\nstring\nfloat\nint	MVP
-73	Port	port_player_idle	Kết thúc giờ giao thương, mỗi người một dòng	player_id\nidle_seconds\nshift_seconds	Mỗi người rảnh tối đa 30% khi người chơi trễ 2 giây. Rảnh là lúc không có thùng nào chờ nhặt, không đang cầm thùng, không có tàu chờ bơm khí	string\nfloat\nfloat	MVP
-74	Trip	player_first_aid_start	Người cứu bắt đầu Sơ cứu (host nhận)	rescuer\ntarget\noxy_truoc	Cứu người Ngạt có được dùng không	string\nstring\nfloat	MVP
-75	Trip	player_first_aid_end	Sơ cứu xong hoặc hủy	rescuer\ntarget\noxy_truoc\noxy_chia\nresult (done, cancel)	Người cứu mất bao nhiêu Oxy, hủy vì sao	string\nstring\nfloat\nfloat\nstring	MVP
-76	Mọi nhóm	(trường chung)	Kèm mọi sự kiện ở trên	session_id\nworld_id\nworld_seed\nbuild\nt\nplay_seconds_total\nday\nchapter\nn_players\nslot	Ghi ra file JSON Lines cục bộ mỗi phiên, không gửi mạng. Sự kiện do host nắm thì chỉ máy host ghi, sự kiện của người chơi thì máy nào tự ghi máy đó, gộp theo session_id	string\nstring\nint\nstring\nfloat\nfloat\nint\nint\nint\nint	MVP
+1	Session	session_start	Mở thế giới	is_host\ninput_device	Bao nhiêu phiên, chơi bằng thiết bị gì	bool\nstring	MVP
+2	Session	session_end	Thoát hoặc rớt	reason (quit, host_lost, crash)\nminutes	Một phiên dài bao lâu, rớt mạng bao nhiêu	string\nfloat	MVP
+3	Session	player_join	Có người vào phiên	player_id\njoined_in (station, expedition, trade)\nwait_seconds	Vào giữa chừng phải chờ bao lâu	string\nstring\nfloat	MVP
+4	Session	player_leave	Có người rời phiên	player_id\nleft_in (station, expedition, trade)\nreason (quit, timeout)	Người chơi rời lúc nào, vì sao	string\nstring\nstring	MVP
+5	Session	save_written	Tự lưu xong, hoặc ghi nhanh pha đã dùng lúc xuất phát	save_point (after_trip, after_trade, sleep, phase_mark)\nms	Lưu có chậm không	string\nint	MVP
+6	Session	save_failed	Một lần ghi lưu lỗi	save_point\nattempt	Lưu lỗi bao nhiêu lần	string\nint	MVP
+7	Day	day_start	Bắt đầu ngày mới	tally\nmaterials_value	Nhóm bắt đầu ngày với bao nhiêu của cải	int\nfloat	MVP
+8	Day	phase_end	Xong một pha Sáng, Chiều hoặc Tối	activity (expedition, trade, night_expedition, skip)\nminutes	Pha nào hay bị bỏ, buổi tối người chơi chọn gì	string\nfloat	MVP
+9	Day	day_end	Cả nhóm vào buồng ngủ	minutes\ntrips	Một ngày dài bao lâu, có mấy chuyến	float\nint	MVP
+10	Trip	trip_start	Cả nhóm Ready và xuất phát	trip_seed\nfallback_map	Chuyến nào chạy map nào, map dựng tay phải dùng thay bao nhiêu lần	int\nbool	MVP
+11	Trip	player_trip_start	Mỗi người rời trạm	player_id\nsuit_levels\nloadout	Người chơi mang trang bị gì	string\nstring\nstring	MVP
+12	Trip	zone_enter	Vào một dải	player_id\nzone_id\nband (near, mid, far)	Người chơi đi xa tới đâu	string\nstring\nstring	MVP
+13	Trip	zone_exit	Ra khỏi một dải	player_id\nzone_id\nseconds	Ở mỗi dải bao lâu	string\nstring\nfloat	MVP
+14	Trip	player_oxy_threshold	Oxy qua 50, 25, 10, 0%	player_id\nthreshold\ntrip_seconds	Cảnh báo có đủ sớm để quyết quay về không	string\nint\nfloat	MVP
+15	Trip	player_oxy_restore	Hồi Oxy bằng bình hoặc cache	player_id\nsource (tank, cache)\namount	Nguồn hồi nào được dùng, có thừa không	string\nstring\nfloat	MVP
+16	Trip	player_oxy_share	Một lần chia Oxy kết thúc	from\nto\namount\ntimer_paused_seconds	Đồng đội có cứu nhau không, mất bao nhiêu Oxy	string\nstring\nfloat\nfloat	MVP
+17	Trip	player_hit	Người chơi trúng đòn hoặc hazard	player_id\nsource_id\noxy_lost\nsource_on_screen	Thứ gì ăn Oxy nhiều nhất, có bị đánh từ ngoài màn không	string\nstring\nfloat\nbool	MVP
+18	Trip	player_dash	Dash	player_id\noxy_cost\navoided_hit	Dash dùng để né hay để đi đường dài	string\nfloat\nbool	MVP
+19	Trip	player_suffocate_start	Oxy về 0 khi chơi co-op	player_id\ncargo_kg\nnearest_ally	Ngạt xảy ra ở đâu, đồng đội có ở gần không	string\nfloat\nfloat	MVP
+20	Trip	player_suffocate_end	Hết ngạt	player_id\nresult (rescued, self_exit, dead)\nseconds	Tỉ lệ cứu được trong thời gian ngạt	string\nstring\nfloat	MVP
+21	Trip	player_cargo_full	Không nhặt được vì đủ kg	player_id\ncargo_kg\ntrip_seconds	Chuyến kết vì Cargo hay vì Oxy	string\nfloat\nfloat	MVP
+22	Trip	player_item_drop	Thả đồ	player_id\nitem_id\nqty\nkg	Người chơi bỏ gì để lấy gì	string\nstring\nint\nfloat	MVP
+23	Trip	player_item_trade	Trao đồ xong	from\nto\nitem_id\nqty	Co-op có trao đồ không	string\nstring\nstring\nint	MVP
+24	Trip	beacon_seen	Phát hiện Recall Beacon	player_id\nbeacon_id\ntrip_seconds	Beacon có dễ tìm không	string\nstring\nfloat	MVP
+25	Trip	player_recall_start	Bắt đầu giữ Recall Beacon	player_id\nbeacon_id	Beacon có được dùng không	string\nstring	MVP
+26	Trip	player_recall_end	Recall xong hoặc bị hủy	player_id\ndone\ncancel_reason	Recall bị hủy vì sao	string\nbool\nstring	MVP
+27	Trip	player_extract	Thoát thành công	player_id\nroute (corridor, beacon)\noxy_left\ncargo_kg\ntrip_seconds	Về lối nào, còn bao nhiêu Oxy và chỗ trống	string\nstring\nfloat\nfloat\nfloat	MVP
+28	Trip	player_fail	Thất bại	player_id\nreason (oxy, left, disconnect)\nkept_item\nlost_value\nauto_pick	Tỉ lệ thất bại, mất bao nhiêu, giữ món gì	string\nstring\nstring\nfloat\nbool	MVP
+29	Trip	player_spectate	Hết thời gian xem đồng đội	player_id\nstate (exited, dead)\nseconds	Người về trước hoặc chết sớm phải chờ bao lâu	string\nstring\nfloat	MVP
+30	Trip	tow_end	Thôi kéo vật nhiệm vụ	item_id\npullers\nseconds\ndelivered	Một mình có kéo về được không	string\nint\nfloat\nbool	MVP
+31	Trip	branch_enter	Vào map nhánh	player_id\nbranch_id	Bao giờ người chơi vào map nhánh	string\nstring	MVP
+32	Trip	branch_exit	Ra khỏi map nhánh	player_id\nbranch_id\nminutes	Mỗi lần vào map nhánh dài bao lâu	string\nstring\nfloat	MVP
+33	Trip	branch_unlock	Mở cửa hoặc khu trong map nhánh	branch_id\nlock_id	Thứ tự mở khu có đúng ý đồ không	string\nstring	MVP
+34	Trip	hazard_warn	Hazard bắt đầu báo trước gần người chơi	hazard_id\nwarn_seconds\non_screen	Báo trước có nằm trong màn không	string\nfloat\nbool	MVP
+35	Trip	trip_end	Cả nhóm kết thúc chuyến	minutes\nexited\nfailed\nteam_value	Thời lượng chuyến, tỉ lệ về được	float\nint\nint\nfloat	MVP
+36	Item	item_pickup	Nhặt xong	player_id\nitem_id\nqty\nsource_id	Nhặt gì, ở đâu, theo số người	string\nstring\nint\nstring	MVP
+37	Item	node_break	Node vỡ	node_id\ntool_id\nhits\nminers	Khai thác mất mấy nhát, có mấy người cùng làm	string\nstring\nint\nint	MVP
+38	Item	gate_blocked	Đánh node bằng dụng cụ sai loại hoặc thấp bậc	player_id\nnode_id\ntool_id\nneed_tier	Người chơi có hiểu vì sao không khai thác được không	string\nstring\nstring\nint	MVP
+39	Item	container_open	Mở xong Salvage Container	player_id\ncontainer_id\nseconds	Container có đáng mở không	string\nstring\nfloat	MVP
+40	Item	field_gear_found	Nhặt được trang bị trong chuyến	player_id\ngear_id\nduplicate	Trang bị nhặt được có được dùng không	string\nstring\nbool	MVP
+41	Item	item_craft	Chế xong ở Xưởng	recipe_id\nqty\ncraft_missing	Công thức nào được dùng, có dùng Craft Missing không	string\nint\nbool	MVP
+42	Item	upgrade_bought	Nâng cấp xong	track_id\nlevel\nscope (shared, personal)	Nâng cấp nào được chọn trước	string\nint\nstring	MVP
+43	Combat	capture_start	Plasma Tether bắt đầu bắt	player_id\ncreature_id\nhp_pct	Người chơi bắt đầu bắt khi con vật còn bao nhiêu HP	string\nstring\nfloat	MVP
+44	Combat	capture_grace	Lệch ngắm hoặc quá tầm trong lúc bắt	player_id\ncreature_id\nrecovered\nseconds	Khoảng cứu vãn có đủ dài không	string\nstring\nbool\nfloat	MVP
+45	Combat	creature_captured	Bắt sống xong	creature_id\nstars\nhp_left_pct\nkg\nseconds	Bắt mất bao lâu, được mấy sao	string\nint\nfloat\nfloat\nfloat	MVP
+46	Combat	capture_failed	Bắt hỏng	creature_id\nreason (aim_lost, out_of_range, hp_high, tier_low)	Bắt có quá khó không, hỏng vì sao	string\nstring	MVP
+47	Combat	creature_killed	Driftlife chết	creature_id\nweapon_id\nseconds\nduring_capture	Hạ so với bắt, có lỡ tay giết khi đang bắt không	string\nstring\nfloat\nbool	MVP
+48	Combat	creature_stasis	Stasis Gun trúng	player_id\ncreature_id\nreapplied	Stasis có bị dùng để khóa liên tục không	string\nstring\nbool	MVP
+49	Combat	ammo_empty	Hết đạn trang bị phụ	player_id\nweapon_id\ntrip_seconds	Đạn có đủ cho một chuyến không	string\nstring\nfloat	MVP
+50	Combat	boss_start	Vào trận boss	boss_id\nattempt	Cần mấy lần thử	string\nint	MVP
+51	Combat	boss_phase	Boss chuyển phase	boss_id\nboss_phase_no\nseconds	Phase nào kéo dài	string\nint\nfloat	MVP
+52	Combat	boss_end	Trận boss kết thúc	boss_id\nresult (defeated, abandoned, team_down)\nseconds	Trận dài bao lâu, bỏ trận bao nhiêu	string\nstring\nfloat	MVP
+53	Port	trade_start	Mở Giờ giao thương	menu_types\nmenu_qty\nmaterials_value\nsetup_seconds	Người chơi chọn menu thế nào, mất bao lâu	int\nint\nfloat\nfloat	MVP
+54	Port	ship_docked	Tàu vào dock	ship_type\ndock\nwait_seconds	Tàu chờ ngoài bao lâu	string\nint\nfloat	MVP
+55	Port	order_placed	Tàu gọi món	ship_type\nproduct_id\ngrade\npatience_max	Món nào được gọi, có đều theo loại không	string\nstring\nstring\nfloat	MVP
+56	Port	order_end	Đơn kết thúc	ship_type\nproduct_id\nresult (delivered, patience_out, closed)\npatience_left_pct\nplayer_id\ntip	Tỉ lệ đơn giao được, ai giao, tip bao nhiêu	string\nstring\nstring\nfloat\nstring\nint	MVP
+57	Port	fabricator_job	Fabricator làm xong một món	product_id\ngrade\nqueue_seconds\nmake_seconds\noutput (order, storage)	Máy có là nút thắt không	string\nstring\nfloat\nfloat\nstring	MVP
+58	Port	fabricator_stop	Fabricator dừng rồi chạy lại	reason (heat, waste, output_full)\nseconds	Máy dừng vì gì, bao lâu	string\nfloat	MVP
+59	Port	activity_done	Xong một hoạt động ở cảng	player_id\nactivity (delivery, waste, cooling, dock_reset, recharging, hull_repair, diagnostics)\nseconds\nsuccess	Hoạt động nào mất thời gian, hay hỏng	string\nstring\nfloat\nbool	MVP
+60	Port	service_result	Một yêu cầu dịch vụ kết thúc	service_id\ntiming (before, after)\nresult (completed, declined, failed)\nseconds	Dịch vụ có đáng nhận không	string\nstring\nstring\nfloat	MVP
+61	Port	port_player_idle	Hết Giờ giao thương, mỗi người một dòng	player_id\nidle_seconds\ntrade_seconds	Có ai không có việc làm không	string\nfloat\nfloat	MVP
+62	Port	trade_end	Kết toán Giờ giao thương	seconds\nships\norders_done\ntally\ntip\nrp_delta\nmaterials_lost	Một phiên lãi bao nhiêu, bỏ phí bao nhiêu nguyên liệu	float\nint\nint\nint\nint\nint\nfloat	MVP
+63	Port	port_rank_change	Hạng cảng lên hoặc xuống	rank_from\nrank_to\nhighest_rank	Bao lâu lên hạng, có hay tụt không	int\nint\nint	MVP
+64	Port	incident	Sự cố ở trạm bắt đầu hoặc xong	incident_id\nstate\nseconds	Sự cố có thú vị hay chỉ phiền	string\nstring\nfloat	Sau MVP
+65	Station	room_repaired	Sửa xong một khoang	room_id\nrepair_level	Nhịp sửa trạm theo ngày	string\nint	MVP
+66	Station	survivor_awake	Người sống sót tỉnh	survivor_id	Bao giờ cứu được từng người	string	MVP
+67	Station	creature_born	Con non sinh ở khoang nuôi	species_id	Nhịp nuôi Driftlife	string	Sau MVP
+68	Economy	tally_gain	Nhận Tally	source (product, tip, service)\namount	Tally đến từ đâu	string\nint	MVP
+69	Economy	tally_spend	Tiêu Tally	sink (engine_part, upgrade, shop)\nitem_id\namount	Người chơi mua van trước hay nâng cấp trước	string\nstring\nint	MVP
+70	Story	story_beat_done	Xong một mốc truyện	beat_id	Thời lượng chương, mốc nào làm người chơi khựng	string	MVP
+71	Story	cutscene_skipped	Bỏ qua cảnh	scene_id\nline_index	Cảnh có dài quá không	string\nint	MVP
+72	Story	clue_picked	Nhặt manh mối	clue_id	Manh mối có bị bỏ sót không	string	MVP
+73	Story	quest_item_lost	Vật nhiệm vụ bị mất và hiện lại chỗ cũ	item_id\nrespawn_place	Luật lấy lại vật nhiệm vụ có chạy đúng không	string\nstring	MVP
+74	UX	ux_tutorial_step	Bước hướng dẫn hiện, xong hoặc bị bỏ	step_id\nstate\nseconds	Bước nào người chơi mắc	string\nstring\nfloat	MVP
+75	UX	ux_screen_open	Mở một màn	screen_id\ndevice	Màn nào hay mở, mở lúc nào trong ngày	string\nstring	MVP
+76	UX	ux_input_device_change	Đổi giữa bàn phím chuột và tay cầm	from\nto	Tỉ lệ dùng tay cầm	string\nstring	MVP
+77	UX	ux_settings_change	Đổi một cài đặt	key\nvalue	Cài đặt nào hay bị đổi	string\nstring	MVP
+78	UX	ux_dead_end	Đứng yên ở một màn trên 20 giây	screen_id\nidle_seconds	Màn nào làm người chơi bí	string\nfloat	MVP
+79	Net	net_hold_start	Bắt đầu giữ chỗ cho người mất kết nối	player_id\nhold_in (station, expedition, trade)	Rớt mạng bao nhiêu, lúc nào	string\nstring	MVP
+80	Net	net_hold_end	Hết giữ chỗ	player_id\nresult (rejoined, failed)\nseconds	15 giây có đủ để vào lại không	string\nstring\nfloat	MVP
+81	Net	net_rollback	Máy khách lùi lại sau dự đoán sai	action\nms	Lùi lại có hiếm không	string\nint	MVP
+82	Net	transaction_rejected	Host từ chối một giao dịch	player_id\naction\nreason	Người chơi tranh nhau kho hay loot bao nhiêu lần	string\nstring\nstring	MVP
+83	Net	net_reject_hash	Từ chối vào phiên vì khác phiên bản	build_host\nbuild_client	Người chơi có hay lệch phiên bản không	string\nstring	MVP
+84	Net	net_rtt	Mỗi 30 giây	player_id\nrtt_ms	Độ trễ thật của người chơi thử	string\nint	MVP
+85	Mọi nhóm	(trường chung)	Kèm mọi sự kiện ở trên	session_id\nworld_id\nworld_seed\nbuild\nconfig_version\nt\nplay_seconds_total\nday\nphase\nchapter\nn_players\nslot	Ghi ra file JSON Lines cục bộ mỗi phiên, không gửi mạng. Sự kiện do host nắm thì chỉ máy host ghi, sự kiện của người chơi thì máy nào tự ghi máy đó, gộp theo session_id	string\nstring\nint\nstring\nstring\nfloat\nfloat\nint\nstring\nint\nint\nint	MVP
 	Ref				Bản đủ: ky-thuat.md mục 2.4. Sự kiện của tính năng Sau MVP chỉ ghi khi tính năng có trong build		MVP

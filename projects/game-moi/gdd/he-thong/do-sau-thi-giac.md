@@ -1,0 +1,195 @@
+# GDD hệ thống: Độ sâu thị giác
+
+Project: game-moi | Vai giữ: gd-world (GDM viết bản đầu) | Trạng thái: hiện hành từ 2026-12-23 | Nguồn: D-MAP-01, `config/VisualDepth.csv`, `demo-gameplay/de-xuat-he-thong-lop-sau.md`
+
+## Tóm tắt
+
+Ngoài không gian có 5 lớp hình, đánh số L0 đến L4, cộng nền trời. Chỉ L1 có luật chơi. Các lớp còn lại tạo cảm giác bay lơ lửng giữa một bãi vỡ sâu, không thêm chướng ngại, không thêm chỗ nấp và không đổi độ khó. L0 được phép che kẻ địch lúc chúng chưa tấn công, nhưng mọi thông tin sống còn luôn đọc được. Đây là phương án B, che khuất có kiểm soát (LOCKED D-MAP-01).
+
+## Hiện hành
+
+| Mục | Trạng thái |
+|---|---|
+| Năm lớp, chỉ L1 có gameplay, cách L0 che khuất | LOCKED D-MAP-01 |
+| Độ cao, sương, parallax, bóng, mật độ | PROTOTYPE, đo trên build (TBD-MAP-01, TBD-MAP-02) |
+| Latchjaw nấp sau L0, camera nhìn 10 u từ Vành đai trong | Sau MVP (TBD-MAP-03) |
+| Đồng bộ bảng Visual Depth giữa Sheet, Editor và Unity | TBD-MAP-04 |
+
+## 1. Mục đích và cảm giác
+
+- Người chơi thấy mình lơ lửng trên một vực sâu, không phải trượt trên sàn.
+- Nhìn một lần biết thứ gì chạm được. Không ai phải đoán một mảnh vỡ có chặn đường hay không.
+- Phục vụ CP1 (tò mò, choáng ngợp) và CP2 (có rủi ro bị che tầm nhìn nhưng không chết oan).
+
+## 2. Hai loại chiều sâu
+
+| | Chiều sâu thị giác | Chiều sâu gameplay |
+|---|---|---|
+| Là gì | Các lớp hình trên và dưới mặt phẳng chơi | Độ xa so với Station Ember |
+| Trục | Độ cao của lớp, từ L0 xuống L4 | Khoảng cách ngang: Gần, Giữa, Xa rồi các dải sau |
+| Ảnh hưởng | Cảm giác không gian, độ dễ đọc | Tài nguyên, sinh vật, rủi ro, đường về |
+| Người chơi di chuyển được không | Không. Không lặn xuống, không bay lên | Có, đây là chuyến đi |
+| Luật ở đâu | File này | [map.md](map.md) |
+
+Đổi số ở file này không được làm đổi spawn, độ khó, AI hay đường đi (LOCKED D-MAP-01).
+
+## 3. Năm lớp
+
+```
+  mắt nhìn (camera isometric, orthographic)
+      |
+  L0  +2,5 đến +4 u    tiền cảnh: dầm, cáp, đá nhỏ. Che thật, trôi qua nhanh
+  L1   0 u             MẶT PHẲNG CHƠI: người chơi, Driftlife, loot, hazard, vật cản
+  L2  -1,5 đến -2,5 u  xác gần: tấm vỏ, sàn tàu, thiên thạch nhỏ. Nhận bóng
+  L3  -4 đến -5 u      xác xa: khoang vỡ, khung sườn. Nhận bóng
+  L4  -8 đến -12 u     vực: thân tàu mẹ, khối lớn chìm trong sương
+  Nền trời             tinh vân, sao
+```
+
+![Mặt cắt các lớp](../../demo-gameplay/graybox-lop/mat-cat.png)
+
+![Cảnh graybox đủ các lớp](../../demo-gameplay/graybox-lop/graybox-lop-sau.png)
+
+| Lớp | Nội dung | Parallax | Sương | Trần sáng | Nhòe (px, 1080p) | Bão hòa | Viền | Trôi tối đa |
+|---|---|---|---|---|---|---|---|---|
+| L0 | Dầm, cáp, đá 0,5 đến 1,5 u, bóng sinh vật lướt mép. 0 đến 2 mảnh mỗi màn | 1,25 | 0% | 35% | 3 | 30% | Không | |
+| **L1** | Mọi thứ có luật chơi | 1 | 0% | 100% | 0 | 100% | 2 px | Theo luật |
+| L2 | Tấm vỏ, sàn, dầm, đèn hỏng, thiên thạch 1 đến 3 u | 0,85 | 15% | 60% | 1,5 | 55% | Không | 0,3 u/s |
+| L3 | Khoang vỡ, khung sườn, thiên thạch 3 đến 8 u | 0,65 | 45% | 40% | 3 | 35% | Không | 0,2 u/s |
+| L4 | Thân tàu mẹ, 1 đến 2 khối mỗi màn | 0,4 | 75% | 25% | 6 | 20% | Không | 0,1 u/s |
+| Nền trời | Tinh vân, sao, vành tàu mẹ ở chân trời | 0,05 | | | | | | |
+
+Tất cả số trong bảng là PROTOTYPE. Camera orthographic nên vật ở mọi lớp cùng cỡ trên màn. Chiều sâu đến từ bốn thứ: bóng, sương, parallax và độ sáng giảm dần.
+
+## 4. Luật
+
+### 4.1 Chỉ L1 có gameplay (LOCKED)
+
+- L0, L2, L3, L4 không va chạm, không chặn đạn, không có điểm sinh, không có vật nhặt, không có Driftlife đánh hay bắt được.
+- Các lớp đó không đổi AI, không đổi việc phát hiện người chơi, không đổi những gì bản đồ đã khám phá.
+- Chỉ L1 được dùng viền vật nhặt, màu báo đòn và màu slot người chơi.
+- Muốn một mảnh vỡ thành chỗ nấp hay vật cản thì đặt nó ở L1.
+
+### 4.2 L0 che khuất (LOCKED)
+
+Khi một mảnh L0 trôi qua trước một vật ở L1:
+
+| Vật bị che | Người chơi thấy gì |
+|---|---|
+| Người chơi và đồng đội | Viền nét đứt màu slot, xuyên qua L0 |
+| Kẻ địch không tấn công | Bị che thật, không viền. Đây là rủi ro có chủ ý |
+| Kẻ địch đang ra đòn | Dấu nguồn đòn: vòng nét đứt quanh hitbox, từ lúc Báo trước tới hết pha đánh |
+| Vùng báo đòn và hướng đòn | Luôn vẽ đè lên L0 |
+| Hazard | Luôn đọc được |
+| Đồng đội đang ngạt và nút cứu | Luôn đọc được |
+| Objective và tương tác thiết yếu | Luôn đọc được |
+| Loot thường, node thường | Bị che thật |
+
+- L0 không đứng yên một chỗ. Mảnh phải trôi qua do người chơi và camera di chuyển.
+- L0 che tối đa 15% màn hình cùng lúc (PROTOTYPE, giới hạn thử). Vượt trần thì bớt mảnh.
+- Mảnh L0 che một thông tin thiết yếu thì tự mờ đi (PROTOTYPE). Thời gian mờ là TBD, ô config còn trống.
+
+Ví dụ: người chơi đang khoan quặng thì một thanh dầm trôi qua góc trái và phủ lên một con Arc Eel. Lúc nó còn bơi tuần, người chơi không thấy nó. Nó bắt đầu lấy đà thì vòng nét đứt hiện lên xuyên qua thanh dầm cùng vệt báo hướng lao, người chơi vẫn đủ thời gian Dash.
+
+### 4.3 Bóng theo khoảng cách (PROTOTYPE)
+
+Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 u: L2, hoặc L3 nếu bên dưới không có L2. Gọi d là khoảng cách tới mặt đó.
+
+| Thông số | Công thức | d = 2 | d = 4,5 | d lớn hơn 5 |
+|---|---|---|---|---|
+| Cỡ so với bề rộng vật | max(0,4, 1 - d/8) | 75% | 44% | Không bóng |
+| Độ đậm | max(0,12, 0,6 x (1 - d/6)) | 40% | 15% | Không bóng |
+| Độ nhòe | 1,5 px mỗi u | 3 px | 6,75 px | |
+
+- Người chơi có thêm vòng màu slot bán kính 0,4 u ở tầm bay và vạch đứt nối xuống bóng.
+- Bên dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
+- L4 không nhận bóng. Thời gian chuyển bóng khi bay từ mặt nhận này sang mặt khác là TBD.
+
+### 4.4 Chống rối mắt
+
+- L2 đến L4 có mật độ cạnh tối đa 20% và tương phản cục bộ tối đa 22% so với L1 (PROTOTYPE).
+- Sinh vật cảnh là sprite Driftlife tô bóng đen và làm nhòe. Không viền, không mắt sáng, không dùng màu báo tương tác.
+- Sinh vật cảnh ở L0 cách nhau ít nhất 20 giây và chỉ lướt qua mép màn (PROTOTYPE).
+- Cần đo ở nhiều độ phân giải, ban ngày và ban đêm, solo và co-op (TBD-MAP-02).
+
+### 4.5 Phạm vi áp dụng
+
+- Áp cho The Wake và map nhánh. Trạm và cảng không có lớp sâu (`UseDeepLayersInActiveStation = FALSE`, PROTOTYPE).
+- Trong Station Cinder, L2 là sàn khoang, L3 và L4 chỉ thấy qua lỗ thủng vỏ tàu, L0 là dầm trần và dây cáp.
+- Trang trí của các lớp gắn sẵn trong từng chunk và sinh cùng chunk, không quay ngẫu nhiên riêng.
+
+## 5. Tham số theo khu vực
+
+| Tham số | Vành đai ngoài | Ember Mooring | Vành đai trong | Vùng trung tâm |
+|---|---|---|---|---|
+| Phạm vi | MVP | MVP | Sau MVP | Sau MVP |
+| L2 phủ | 25% | 40% | 40% | 30% |
+| L3 phủ | 20% | 20% | 35% | 30% |
+| Sương L2, L3, L4 | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% |
+| Tỷ lệ xác tàu, còn lại là thiên thạch | 60% | 60% | 45% | 70% |
+| Hệ số trôi | 1 | 1 | 1 | 1 |
+| Cảm giác | Thoáng, nhiều vực | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
+
+Nhãn: PROTOTYPE. Nguồn đầy đủ: [config/VisualDepth.csv](../../config/VisualDepth.csv).
+
+GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, sương, tỷ lệ xác tàu, trôi, trần che L0, cường độ bóng, cự ly nhận bóng. Các bảng `LayerVisualProfile`, `ShadowVisualProfile`, `OcclusionVisualProfile`, `MapVisualDepthProfile` nằm ở phần Advanced.
+
+## 6. Trường hợp biên
+
+| Trường hợp | Xử lý | Nhãn |
+|---|---|---|
+| Hai mảnh L0 chồng nhau vượt 15% | Không sinh mảnh thứ hai cho tới khi mảnh đầu ra khỏi màn | PROPOSED |
+| Người chơi đứng yên dưới mảnh L0 | Mảnh có tốc độ trôi riêng nên vẫn đi qua. Viền slot luôn hiện | PROPOSED |
+| Bốn người đứng chồng nhau dưới L0 | Mỗi người giữ viền màu slot của mình, người điều khiển vẽ trên cùng | PROPOSED |
+| Loot nhiệm vụ bị che | Tính là objective, luôn đọc được | LOCKED D-MAP-01 |
+| Bóng rơi vào khe giữa hai mảnh L2 | Lấy mặt L3 nếu còn trong 5 u, không thì bỏ bóng | PROTOTYPE |
+| Driftlife nấp sau L0 để phục kích | Không có ở MVP. Latchjaw chờ quyết định | TBD-MAP-03 |
+
+## 7. Yêu cầu
+
+**Dev**
+- Tách dữ liệu hình và dữ liệu luật. Không component gameplay nào đọc lớp L0, L2, L3, L4.
+- Thứ tự vẽ từ dưới lên: nền trời, L4, L3, L2, bóng, L1, L0, viền slot, dấu nguồn đòn, vùng báo đòn, UI. Chi tiết shader và ngân sách vẽ ở [ky-thuat.md](ky-thuat.md).
+- Có công tắc debug tắt từng lớp và in phần trăm màn bị L0 che.
+
+**Art (MVP, số hình là ước tính, REFERENCE)**
+
+| Kit | Hình mới | Dùng lại |
+|---|---|---|
+| Xác tàu L2 | 8 | Đổi tint theo khu |
+| Xác tàu L3 | 2 | 8 mảnh L2 phóng to, tô tối |
+| Khối vực L4 | 1, vành tàu mẹ | |
+| Tiền cảnh L0 | 0 | Dầm, cáp của L2 và đá của L1, tô gần đen |
+| Thiên thạch | 6 | L2 dùng lại hình của L1 |
+| Sinh vật cảnh | 0 | Sprite Driftlife của khu |
+
+**UX**: viền slot, dấu nguồn đòn và vùng báo đòn phải khác nhau về hình chứ không chỉ về màu, để người mù màu đọc được (PROPOSED).
+
+## 8. Đo và nghiệm thu
+
+| Phép kiểm | Đạt khi | Nhãn |
+|---|---|---|
+| Tắt hết L0, L2, L3, L4 | Kết quả gameplay với cùng seed không đổi | LOCKED D-MAP-01 |
+| Đo che màn | L0 không vượt 15% ở mọi khung hình | PROTOTYPE |
+| Người chơi trúng đòn khi kẻ địch bị che | Vẫn chỉ ra được đòn tới từ đâu | PROPOSED |
+| Hỏi người chơi mới "vật nào chạm được" trên 10 ảnh | Trả lời đúng gần hết. Ngưỡng cần đặt khi playtest | TBD-MAP-02 |
+
+## 9. Liên kết
+
+[map.md](map.md) đặt nội dung vào chunk. [combat-driftlife.md](combat-driftlife.md) giữ pha báo đòn. [ux-ui.md](ux-ui.md) giữ viền và chỉ báo. [ky-thuat.md](ky-thuat.md) giữ camera và cách vẽ. [master-config.md](master-config.md) giữ cách chỉnh số.
+
+## 10. Câu hỏi mở
+
+| Mã | Câu hỏi | Phạm vi |
+|---|---|---|
+| TBD-MAP-01 | Số parallax, bóng, độ phủ, thời gian mờ, mật độ cạnh, tương phản trên camera thật | MVP |
+| TBD-MAP-02 | Độ dễ đọc khi đông người, ban đêm, nhiều độ phân giải | MVP |
+| TBD-MAP-03 | Latchjaw nấp sau L0. Tầm nhìn 10 u trong khi camera chỉ thấy khoảng 7 u | Sau MVP |
+| TBD-MAP-04 | Sheet, Config Editor và Unity importer cho các bảng Visual Depth | MVP |
+
+## Lịch sử thay đổi
+
+| Ngày | Thay đổi | Nguồn |
+|---|---|---|
+| 2026-12-20 | Lead chốt hệ thống lớp sâu, luật nằm rải ở map, combat, kỹ thuật | `demo-gameplay/de-xuat-he-thong-lop-sau.md` |
+| 2026-12-23 | Gom thành một GDD. Thêm bảo vệ hazard, cứu đồng đội, objective khi bị L0 che. Thêm nhãn và tham số từ Master Config | D-MAP-01 |

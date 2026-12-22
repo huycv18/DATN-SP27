@@ -1,84 +1,44 @@
 # Khung The Novent - nguồn chung cho mọi GDD hệ thống
 
-Project: game-moi | Chủ sở hữu: GDM | Trạng thái: đã chốt 2026-11-20 theo ủy quyền của Lead, sửa 6 lần, lịch sử ở cuối file | Nguồn: `DECISIONS.md` mục "2026-11-20 - Lead giao toàn quyền cho GDM", `log-gdm-tu-quyet.md`
+Project: game-moi | Chủ sở hữu: GDM | Trạng thái: viết lại 2026-12-23 theo gói bàn giao 22/12/2026 (GD-SRC-01) | Nguồn: `config/DecisionRegister.csv`, `nguon/goi-2212/`, `DECISIONS.md`
 
-Define GDD và Game Vision & Concept bản cho người đọc ngoài phòng: tab OVERVIEW của Sheet (nguồn `gdd/sheet/OVERVIEW.tsv`).
-Cách đọc: mọi vai đọc file này trước khi viết GDD hệ thống của mình. Luật khung đánh mã K. GDD hệ thống không được trái luật K. Thấy luật K có vấn đề thì phản biện trong báo cáo (luật 12 giao thức chung), không tự đổi.
-Nhãn nguồn: (L) Lead chốt bằng lời, (G) GDM tự quyết theo ủy quyền, có dòng trong `log-gdm-tu-quyet.md`.
-Mọi tên riêng tiếng Anh là [TẠM]. Số trong file này là mục tiêu ý đồ, chưa đo. Số hiện hành chỉ có sau khi gd-economy và gd-tech chạy sim.
+Đây là điểm vào của Design Document. Mục lục toàn bộ tài liệu: [gdd/README.md](README.md).
+Cách đọc: mọi vai đọc file này trước khi sửa GDD hệ thống. Luật khung đánh mã K (chuyến, trạm, kinh tế) và C (co-op), mỗi luật ghi mã quyết định nguồn D-... GDD hệ thống không được trái luật K, C. Khi hai nơi lệch nhau, thứ tự ưu tiên là: lời Lead mới nhất, `config/DecisionRegister.csv`, file này, GDD hệ thống, tab Sheet.
+
+Nhãn trạng thái dùng trong mọi tài liệu:
+
+| Nhãn | Nghĩa | Được làm gì |
+|---|---|---|
+| LOCKED | Lead đã chốt | Dev và Art làm theo, đổi thì phải có lời Lead |
+| PROTOTYPE | Số hoặc cách làm để thử | Dựng để test, chỉnh tự do trong config |
+| REFERENCE | Lấy từ GDD cũ hoặc nghiên cứu, chưa kiểm với luật mới | Dùng làm điểm bắt đầu, không coi là số cuối |
+| PROPOSED | Đề xuất của GDM hoặc agent, chưa có lời Lead | Làm được nhưng phải dễ đổi |
+| TBD | Chưa có quyết định | Không tự điền. Số ở `config/TBD-Register.csv` |
+
+Ô trống trong config nghĩa là chưa có giá trị, không phải 0. Mọi tên riêng tiếng Anh là [TẠM].
 
 ## 1. Một câu, fantasy, người chơi
 
 - Một câu: tỉnh dậy trên một trạm hỏng giữa bãi vỡ của tàu mẹ, mỗi ngày đổi oxy lấy thứ làm trạm sống lại, buôn bán với thương nhân ngoài hành tinh ở cảng, một mình hoặc cùng tối đa ba người bạn, cho tới khi trạm đủ sức rời neo.
-- Mục tiêu người chơi theo chặng (L, G): chương 1 đến 3 là sống sót và tìm đường tới Solace, cuối chương 3 cứu Sevra. Chương 4 lộ ra Solace là mồi do Daskel dựng và giúp mạng lưới của Sevra. Chương 5 hộ tống Sevra, nối tình báo, cách mạng thành công, nhận tọa độ hành tinh có sự sống thật và rời neo. Kết mở: hành trình tới hành tinh thật để cho phần sau.
-- Fantasy (G): tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
-- Người chơi mục tiêu (G): người chơi PC thích Dave the Diver, Subnautica, Core Keeper, Stardew Valley co-op. Chơi phiên 30 đến 60 phút. Chơi một mình là chính, rủ bạn vào giữa chừng được.
-- Thể loại (L): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC.
-- Góc nhìn (L, 2026-11-23, đổi camera 2026-12-20): không gian game 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic, cố định). Unity dựng cảnh 3D, mọi asset là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng chơi (lớp 1), bên dưới có các lớp xác tàu mẹ và vực, phía trên có lớp tiền cảnh che thật. Chỉ lớp 1 có luật chơi. Hệ thống lớp sâu: `demo-gameplay/de-xuat-he-thong-lop-sau.md`, `ky-thuat.md`. Luật góc nhìn ngang và mặt cắt trạm (log 9) hết hiệu lực, các mục còn ghi theo góc nhìn ngang đang chờ sửa (DECISIONS 2026-11-23).
+- Mục tiêu người chơi theo chặng (LOCKED): chương 1 đến 3 là sống sót và tìm đường tới Solace, cuối chương 3 cứu Sevra. Chương 4 lộ ra Solace là mồi do Daskel dựng và giúp mạng lưới của Sevra. Chương 5 hộ tống Sevra, nối tình báo, cách mạng thành công, nhận tọa độ hành tinh có sự sống thật và rời neo. Kết mở: hành trình tới hành tinh thật để cho phần sau.
+- Fantasy: tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
+- Thể loại (LOCKED): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC. Thời gian phát triển 6 tháng, nhóm 1 GD, 4 Dev, 1 Artist 2D.
+- Hai vòng chơi (LOCKED D-R01-01): Expedition khoảng 60%, trạm và Giờ giao thương khoảng 40%. Đây là tỷ trọng định hướng cho cả game, không phải hạn mức từng ngày.
+- Góc nhìn (LOCKED): không gian 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic). Unity dựng cảnh 3D, mọi asset là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng, không có trục độ cao. Chiều sâu là hình ảnh, chỉ lớp L1 có luật chơi (D-MAP-01, xem [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md)).
 
-## 2. Core Pillars (L)
+## 2. Core Pillars (LOCKED D-R01-02)
 
-Lead 2026-11-20: "tôi muốn giữ giống như Dave the Diver đó là điểm mà game sẽ follow." Năm pillar theo đúng Five Core Pillars của Dave the Diver (tên, thứ tự, Player Experience), nội dung viết cho game này. Mỗi tính năng phải phục vụ ít nhất một pillar và không phạm cột Cấm. Khi hai pillar xung đột, ưu tiên theo thứ tự CP1 đến CP5.
+Năm pillar theo đúng tên và thứ tự Five Core Pillars của Dave the Diver, nội dung viết cho game này. Co-op đi xuyên suốt, không phải pillar. Mỗi tính năng phục vụ ít nhất một pillar và không phạm cột Cấm. Khi hai pillar xung đột, ưu tiên theo thứ tự CP1 đến CP5.
 
-Mã cũ trong các GDD hệ thống đọc theo bảng này:
+| Pillar | Người chơi cảm thấy | Giữ bằng luật | Cấm |
+|---|---|---|---|
+| CP1 Exploration & Discovery | Curiosity, Wonder, Discovery | K5 khung cố định và nội dung đổi mỗi chuyến, K6 vùng mở theo truyện, K7 map nhánh dựng tay, K28 bản đồ chỉ hiện thứ đã khám phá | Map lặp y hệt. Chỉ đường tự động. Vùng mới chỉ khác màu |
+| CP2 Risk & Reward | Tension, Challenge, Satisfaction | K1 Oxy là thời gian và sinh lực, K2 thất bại giữ 1 món, K3 giới hạn kg, K4 chỉ thoát ở nơi hợp lệ, K9 bắt sống theo HP còn lại, K29 hazard có đường tránh | Thanh máu riêng. Tự hồi Oxy khi đứng yên. Phạt tải. Mất trắng khi thất bại |
+| CP3 Management & Optimization | Ownership, Strategy, Efficiency | K11 sửa khoang, K13 chọn menu và cam kết nguyên liệu, K14 bảy hoạt động, K19 đánh đổi giữa sửa, chế và bán | Tài nguyên chỉ để lấy số. Trạm tự xấu đi. Thu nhập kẹt vì phải cày số ngày |
+| CP4 Progression & Growth | Achievement, Empowerment, Growth | K18 Tally duy nhất, K20 Shop, K21 năm chương, K25 qua chương, K30 nâng cấp tuyến tính | Tiền thứ hai, XP. Mất trang bị hay nâng cấp khi thất bại. Khóa truyện bằng Hạng cảng |
+| CP5 Variety & Delight | Surprise, Humor, Relaxation | K21 kiểu chơi mới theo chương, B8 dấu vết phản diện, B9 giọng nghiêm và hài nhẹ | Cắt cảnh dài chặn vòng chơi. Chương sau chỉ là chương trước với số lớn hơn |
 
-| Mã cũ trong GDD | Nghĩa nay |
-|---|---|
-| P1 Mỗi hơi thở là một quyết định | CP2 Risk & Reward |
-| P2 Mang về là để trạm sống lại | CP3 Management & Optimization |
-| P3 Một mình vẫn trọn, có bạn thì vui hơn | Không còn là pillar. Đọc là luật co-op C1 đến C10 ở mục 6 |
-| P4 Vũ trụ kể chuyện qua thứ bạn vớt được | CP1 Exploration & Discovery và CP5 Variety & Delight |
-| P5 Progression & Growth | CP4 Progression & Growth |
-
-### CP1. Exploration & Discovery - Khám phá
-
-| Mục | Nội dung |
-|---|---|
-| Mô tả | Khuyến khích người chơi khám phá bãi vỡ của tàu mẹ Cradle: ba vùng Vành đai ngoài, Vành đai trong, Vùng trung tâm, các map nhánh, loài Driftlife mới, tài nguyên hiếm, xác các trạm con, người còn sống để vớt và những điều bất ngờ. Mỗi chuyến bố cục đổi khác, mỗi chương mở vùng mới |
-| Player Experience | Curiosity, Wonder, Discovery |
-| Giữ bằng luật | K5 map sinh lại mỗi chuyến, K6 dải mở theo chương, K7 map nhánh dựng tay giữ người vớt, vật manh mối, boss |
-| Đo bằng | mỗi dải có ít nhất 2 tài nguyên chỉ dải đó có. Mỗi chương mở ít nhất 1 vùng hoặc map nhánh mới |
-| Cấm | Map cố định lặp lại y hệt. Nội dung một lần nằm ở chỗ sinh lại ngẫu nhiên. Vùng mới chỉ khác màu mà không có thứ mới |
-
-### CP2. Risk & Reward - Rủi ro và phần thưởng
-
-| Mục | Nội dung |
-|---|---|
-| Mô tả | Người chơi phải cân nhắc lượng Oxy, sức chứa túi đồ, Driftlife nguy hiểm và thời điểm quay về. Oxy vừa là thời gian vừa là máu. Đi càng xa càng có phần thưởng giá trị nhưng rủi ro cũng cao hơn. Lựa chọn luôn có thông tin để tính (vạch "đủ về", cảnh báo theo phần trăm) |
-| Player Experience | Tension, Challenge, Satisfaction |
-| Giữ bằng luật | K1 Oxy là chỉ số duy nhất, K2 hết Oxy giữ 1 món, K3 túi đồ, K4 Recall Beacon, K9 bắt sống giá trị hơn hạ, K22 tối đa 2 chuyến mỗi ngày, K26 trần Oxy hồi từ vật tiêu hao, K27 đang ngạt không trao đồ |
-| Đo bằng | chuyến chương 1 dài 4 đến 6 phút, chương 5 dài 10 đến 12 phút. Bị kéo về: người cẩn thận dưới 5%, người tham 15 đến 40% |
-| Cấm | Thanh máu riêng. Hồi Oxy miễn phí giữa chuyến. Chuyến đi không có giới hạn. Về trạm nạp Oxy rồi ra lại không giới hạn. Mất trắng khi hết Oxy |
-
-### CP3. Management & Optimization - Quản lý và tối ưu
-
-| Mục | Nội dung |
-|---|---|
-| Mô tả | Thứ mang về trở thành vật liệu sửa trạm và hàng hóa cho giờ giao thương. Người chơi chọn sửa khoang nào trước, nuôi Driftlife nào, bán gì ở giờ giao thương, mang hàng lên tàu thương nhân kịp giờ, để người vớt về vận hành các khoang, và tối ưu thu nhập Tally |
-| Player Experience | Ownership, Strategy, Efficiency |
-| Giữ bằng luật | K11 khoang sửa xong đổi hình trạm, K12 người vớt vận hành khoang, K13 giờ giao thương, K14 sự cố, K15 Hạng cảng, K16 nuôi Driftlife, K19 nguồn tiêu của tài nguyên |
-| Đo bằng | tàu phục vụ xong ở giờ giao thương 85 đến 100% (chương 1). Tip chiếm 20 đến 30% Tally của giờ giao thương. 100% vật phẩm có ít nhất một nguồn tiêu |
-| Cấm | Tài nguyên chỉ để bán lấy số. Vật phẩm không có nguồn tiêu. Hệ đói, chi phí duy trì làm trạm xấu đi khi người chơi nghỉ |
-
-### CP4. Progression & Growth - Phát triển liên tục
-
-| Mục | Nội dung |
-|---|---|
-| Mô tả | Tally kiếm được dùng nâng cấp bộ đồ (bình Oxy, vỏ, bộ đẩy, túi, đai dụng cụ), dụng cụ và trạm. Nâng cấp mở ra dải mới, chuyến dài hơn, loài lớn hơn để bắt. Đích của cả hành trình là sửa xong động cơ và rời neo |
-| Player Experience | Achievement, Empowerment, Growth |
-| Giữ bằng luật | K6 cấp bộ đồ theo dải, K18 Tally là đồng tiền duy nhất, K20 Shop, K21 mỗi chương thêm kiểu chơi mới, K25 qua chương |
-| Đo bằng | chương 1 dài 1,5 đến 2 giờ, cả game 12 đến 15 giờ (một người, kịch bản trung bình) |
-| Cấm | Nâng cấp chỉ tăng số mà không mở gì mới. Mất tiến trình (hết Oxy chỉ mất túi, không mất nâng cấp hay Tally). Tiền tệ thứ hai hay XP |
-
-### CP5. Variety & Delight - Đa dạng và bất ngờ
-
-| Mục | Nội dung |
-|---|---|
-| Mô tả | Cốt truyện (vụ The Scattering, tên độc tài Daskel, người thừa kế Sevra), người vớt về và thương nhân The Veyl mỗi loài một tính cách, hài nhẹ từ tính cách nhân vật. Cơ chế mới xuất hiện theo chương (bắt sống, nuôi Driftlife, sự cố giờ giao thương, hộ tống), nên chương sau không lặp chương trước |
-| Player Experience | Surprise, Humor, Relaxation |
-| Giữ bằng luật | K21 mỗi chương thêm một đến hai kiểu chơi mới, K25 qua chương theo mốc truyện, B8 dấu vết phản diện lộ dần, B9 giọng nền nghiêm hài nhẹ |
-| Đo bằng | mỗi chương có ít nhất 3 mốc truyện và 2 vật manh mối có nơi đặt cố định. Mỗi chương có kiểu chơi mới |
-| Cấm | Cắt cảnh dài chặn vòng chơi. Truyện chỉ kể qua chữ mà không qua thứ người chơi tự tìm thấy. Hài lấn át những mốc mất mát. Chương sau chỉ là chương trước với số lớn hơn |
+Mã pillar cũ trong tài liệu cũ: P1 đọc là CP2, P2 là CP3, P3 là luật co-op, P4 là CP1 và CP5, P5 là CP4.
 
 ## 3. Bối cảnh đã chốt (tóm tắt, bản đủ ở GDD cốt truyện)
 
@@ -98,187 +58,233 @@ Mã cũ trong các GDD hệ thống đọc theo bảng này:
 
 ## 4. Core loop và một ngày
 
-Vòng lớn: ra ngoài thu thập -> mang về kho -> sửa trạm, chế đồ, nuôi -> lập danh mục, bán ở giờ giao thương lấy Tally -> nâng cấp bộ đồ và trạm, mua thứ không tự làm được -> đi xa hơn, lâu hơn, gặp thứ mới -> lộ thêm truyện.
+Vòng lớn: ra ngoài lấy tài nguyên và Driftlife, mang về sửa trạm và chế đồ, bán hàng ở Giờ giao thương lấy Tally, dùng vật liệu và Tally để nâng cấp, rồi đi xa hơn và lộ thêm truyện.
 
 ```mermaid
 flowchart TD
-  A["Sáng: đọc bảng tàu, chọn dải và dụng cụ"] -->|"Oxy đầy, túi trống"| B["Chuyến: khai thác, bắt sống hoặc hạ Driftlife"]
+  A["Chuẩn bị: chọn 3 vũ khí hoặc dụng cụ, xem bản đồ"] --> B["Expedition: nhặt, khai thác, bắt hoặc hạ Driftlife"]
   B --> C{"Lấy thêm hay quay về?"}
-  C -->|"Lấy thêm: Oxy tụt, rủi ro ngạt"| B
-  C -->|"Quay về: cửa khí hoặc Recall Beacon"| D["Kho: giữ cả túi"]
-  B -.->|"Oxy cạn, không ai cứu"| E["Bị kéo về: giữ 1 món"]
+  C -->|"Lấy thêm: Oxy tụt"| B
+  C -->|"Về: Recovery Corridor hoặc Recall Beacon"| D["Kho chung nhận loot khi cả nhóm kết thúc"]
+  B -.->|"Oxy về 0, không cứu được"| E["Thất bại: giữ 1 món"]
   E --> D
-  D -->|"vật liệu"| F["Trạm: sửa khoang, chế, nuôi"]
-  D -->|"hàng thô, lồng sống"| G["Giờ giao thương: bán thùng cho tàu"]
-  F -->|"hàng chế"| G
-  G -->|"Tally, điểm cảng"| H["Nâng cấp bộ đồ, dụng cụ, trạm, mua ở shop"]
-  H -->|"bình Oxy, túi, dụng cụ mới"| A
-  B -.->|"người vớt, manh mối"| I["Truyện: mở tính năng trạm, mở dải mới"]
+  D -->|"vật liệu"| F["Trạm: sửa khoang, chế, nâng cấp"]
+  D -->|"nguyên liệu, mẫu sống"| G["Giờ giao thương: Fabricator chế theo đơn, giao tàu"]
+  F -->|"vật liệu tinh chế"| G
+  G -->|"Tally"| H["Shop và nâng cấp"]
+  H --> A
+  B -.->|"người sống sót, manh mối"| I["Truyện: mở khoang, mở vùng"]
   I -.-> F
 ```
 
-Sơ đồ trên là core loop tổng. Giải thích từng nhánh ở Book mục II.1.1.
+Một ngày (LOCKED R02-DAY, D-C1-07). Ngày đi theo pha, không có đồng hồ chạy trong trạm.
 
-Một ngày (từ trong game: "ngày", trong truyện là một chu kỳ trạm):
-
-| Pha | Người chơi làm gì | Kết thúc khi | Bỏ qua được |
+| Pha | Người chơi làm gì | Sang pha sau khi | Bỏ qua được |
 |---|---|---|---|
-| 1. Chuẩn bị | Xem bảng tàu hôm nay và đơn đặt trước, chọn dụng cụ mang theo, nhận đồ chế xong, chăm khoang nuôi | Người chơi ra cửa khí | Có |
-| 2. Chuyến 1 | Ra ngoài: nhặt phế liệu, khai khoáng, bắt sống hoặc hạ Driftlife, vào map nhánh, vớt người, tìm manh mối | Mọi người đã về trạm (cửa khí, Recall Beacon) hoặc bị kéo về | Có |
-| 3. Chuyến 2 | Như chuyến 1. Giữa hai chuyến được vào kho, xưởng | Như trên | Có |
-| 4. Giờ giao thương | Lập danh mục bán, mở giao thương. Tàu cập vào cửa neo, mỗi tàu gọi 1 thùng, người chơi mang thùng từ quầy tới đúng tàu, bơm khí cho tàu đang chờ, nhận Tally và tip | Hết giờ giao thương, tàu cuối rời, hoặc hết hàng trong danh mục | Có, không bị phạt |
-| 5. Cuối ngày | Nâng cấp, nghiên cứu, đặt hàng ở shop, nói chuyện với người trong trạm, nhận quest, xem truyện. Ngủ thì lưu và sang ngày mới | Người chơi vào buồng ngủ | Không |
+| Sáng | Expedition thứ nhất | Cả nhóm kết thúc chuyến, dù thành công hay thất bại | Không. Muốn về ngay thì thoát ở Recovery Corridor (LOCKED P-GDM-11) |
+| Chiều | Expedition thứ hai | Như trên | Có |
+| Tối | Chọn một: Giờ giao thương, hoặc Night Expedition, hoặc bỏ qua. Night Expedition chỉ có sau khi xong tutorial Giờ giao thương | Xong phiên bán hoặc xong chuyến | Có |
+| Ngủ | Cả nhóm vào buồng ngủ đông. Lưu và sang ngày mới | Cả nhóm Ready | Không |
+
+- Giữa các pha người chơi dùng trạm tự do: sửa khoang, chế, nâng cấp, mua ở Shop, nói chuyện.
+- Một ngày có tối đa 3 Expedition khi buổi tối chọn Night Expedition. Không bắt buộc dùng hết.
+- Không có dự báo tàu, bảng tàu hay đơn đặt trước. Menu bán chọn ngay trước khi mở bán.
+- Bỏ qua một pha cần cả nhóm đang online đồng ý (PROPOSED I-CFG-12).
+
+Ví dụ một ngày: buổi sáng bay ra dải Gần nhặt phế liệu và bắt hai con Driftmoth. Về trạm sửa xong Xưởng. Buổi chiều vào Cinder tìm Linh. Buổi tối còn Oxy đầy nhưng cần tiền mua van, nên mở Giờ giao thương thay vì đi đêm.
 
 ## 5. Luật khung
 
-### Chuyến ra ngoài
-- K1 (L, G): Oxy là một chỉ số duy nhất, vừa là thời gian chuyến đi vừa là máu. Oxy giảm đều theo thời gian và giảm thêm khi trúng đòn hay vào vùng môi trường xấu. Không có thanh máu riêng.
-- K2 (G): Oxy về 0 thì người đó vào trạng thái ngạt trong một khoảng ngắn. Hết khoảng đó mà không ai cứu thì bị kéo về trạm, chỉ giữ đúng 1 món tự chọn trong túi đồ, mất phần còn lại của túi. Không mất Tally, không có phí cứu hộ, không có nợ. Ngoại lệ: vật manh mối tự ghi lại ngay khi nhặt và không chiếm túi, vật nhiệm vụ mất cùng túi thì trở về vị trí gốc để lấy lại.
-- K3 (G): túi đồ có giới hạn sức chứa. Đây là giới hạn thứ hai sau Oxy. Đồ trong túi chỉ thành của trạm khi người chơi về tới trạm.
-- K4 (L): kết thúc chuyến bằng cửa khí của trạm hoặc Recall Beacon. Recall Beacon: giữ phím vài giây, bị đánh thì hủy, về trạm giữ nguyên túi đồ. Trong map tổng vị trí Recall Beacon đổi mỗi chuyến. Trong map nhánh Recall Beacon nằm cố định.
-- K5 (L, G): map tổng có 3 dải theo khoảng cách tới trạm: Vành đai ngoài, Vành đai trong, Vùng trung tâm. Bố cục sinh lại mỗi chuyến bằng cách ghép các mảnh dựng tay từ một kho mảnh. Loài Driftlife và loại tài nguyên gắn với dải, không ngẫu nhiên giữa các dải.
-- K6 (G): dải mở theo chương truyện. Mỗi dải có một điều kiện môi trường cần cấp bộ đồ tương ứng. Thiếu cấp vẫn vào được nhưng Oxy hao nhanh hơn nhiều (đi được nhưng đắt). Dải chưa mở theo chương thì bị chặn cứng bằng vật cản do gd-world định.
-- K7 (L, G): map nhánh là khu dựng tay, không sinh lại, vào qua một lối trong map tổng. Người để vớt, vật manh mối, boss chỉ nằm ở map nhánh. Mốc truyện thì được diễn ra cả ở trạm và cảng. Skiff đưa người chơi từ trạm thẳng tới map nhánh đã tìm ra, tính là một chuyến.
-- K8 (L): Driftlife và tài nguyên sinh lại mỗi chuyến. Không có luật cạn kiệt, không phạt khai thác.
-- K9 (G): với loài bắt sống được (cỡ S và M), bắt sống luôn có giá trị hơn hạ. Driftlife sống dùng để nuôi, nghiên cứu và bán ở giờ giao thương giá cao. Driftlife đã hạ chỉ cho nguyên liệu. Loài cỡ L không bắt sống được: mẫu sinh thiết là cách lấy mẫu nghiên cứu mà không hạ, đứng ngoài luật này.
+### Expedition
+- K1 (LOCKED D-EXP-03, 04): Oxy vừa là thời gian chuyến đi vừa là sinh lực. Oxy hao đều và bị trừ khi trúng đòn hoặc vào môi trường xấu. Không có HP, stamina hay nhiệt của người chơi. Oxy chỉ hồi từ bình mang theo, Emergency Oxygen Cache hữu hạn trên map và đồng đội chia. Đứng yên không hồi.
+- K2 (LOCKED D-EXP-06, 07): chơi một mình, Oxy về 0 là thất bại ngay. Co-op, Oxy về 0 thì vào trạng thái ngạt để đồng đội cứu hoặc tự tới vùng thoát. Thất bại thì chọn giữ đúng 1 đơn vị vật phẩm, mất phần loot thường còn lại. Không mất trang bị đã sở hữu, nâng cấp, kho, Tally, ghi chép truyện. Vật nhiệm vụ luôn có đường lấy lại.
+- K3 (LOCKED D-EXP-02, 18, 41A, 42): Cargo giới hạn duy nhất bằng kg. Tài nguyên, mẫu chết và mẫu sống dùng chung Cargo. Túi đầy không làm chậm và không tăng hao Oxy. Lưới hiển thị không phải giới hạn số ô, đề xuất 6 x 4 có cuộn (PROPOSED).
+- K4 (LOCKED D-EXP-08, 45, 58): chỉ thoát ở Recovery Corridor dọc rìa gần của bãi vỡ hoặc ở Recall Beacon. Không thoát từ vị trí bất kỳ. Mỗi người trong nhóm được thoát ở lối khác nhau.
+- K5 (LOCKED D-EXP-45, 47, 48, 50): The Wake gồm các dải bãi vỡ nối tiếp theo độ xa: Vành đai ngoài, Vành đai trong, Vùng trung tâm. Landmark và khung định hướng cố định, địa hình và nội dung quanh đó đổi mỗi chuyến bằng cách ghép chunk. Chunk là đơn vị kỹ thuật, không được lộ thành phòng nối cửa. Nội dung đặt theo spawn marker của từng zone, ngẫu nhiên có kiểm soát.
+- K6 (LOCKED D-EXP-46): truyện mở lối tới vùng mới. Vùng đã mở thì vào được dù trang bị yếu, nhưng rủi ro cao và có thể không khai thác được node cứng.
+- K7 (LOCKED D-C1-05, R03): map nhánh dựng tay, gắn cốt truyện: người sống sót, manh mối, boss. Tài nguyên thường trong map nhánh sinh lại theo chuyến (REFERENCE).
+- K8 (REFERENCE): tài nguyên và Driftlife sinh theo chuyến, không sinh lại trong cùng chuyến. Không cạn kiệt qua các ngày.
+- K9 (LOCKED D-EXP-15 đến 20, D-C1-11 đến 14): Plasma Tether vừa gây sát thương vừa tạo cơ hội bắt. HP về 0 trước khi bắt xong thì thành mẫu chết của đúng loài đó. Bắt được thì HP còn lại quyết định mẫu sống 1, 2 hay 3 sao. Lệch ngắm hoặc quá tầm thì có một khoảng cứu vãn trước khi con vật thoát.
+- K22 (LOCKED R02-DAY): mỗi pha Sáng, Chiều, Tối có tối đa một Expedition. Chuyến thất bại vẫn dùng mất pha.
+- K26 (REFERENCE): bình Oxy nhỏ hồi 40, giữ 1,5 giây, tối đa 2 bình mỗi chuyến, tổng hồi từ bình không quá 25% dung lượng. Không dùng được khi đang ngạt.
+- K27 (REFERENCE): đang ngạt thì không dùng vũ khí, Dash, bình Oxy, Recall Beacon và bỏ vật đang kéo. Tốc độ còn khoảng 40%.
+- K28 (LOCKED D-EXP-49): có Minimap và World Map. Fog of War chỉ nằm trên bản đồ, không che màn chơi. Bản đồ hiện Recovery Corridor, zone, đồng đội, Landmark đã biết, và Beacon hay POI sau khi phát hiện. Không đánh dấu tài nguyên hay sinh vật thường, không chỉ đường, không ước lượng Oxy để về.
+- K29 (LOCKED D-EXP-52, 53): hazard vừa cản vừa tạo cơ hội. Hazard nằm trên đường chính thì luôn có cách tránh hợp lệ.
+- K31 (LOCKED D-EXP-09 đến 14): phế liệu rời nhặt bằng tay. Salvage Container mở bằng giữ phím. Node khai thác có độ bền, mỗi hit trừ Mining Damage, vỡ thì rơi loot. Bậc dụng cụ thấp hơn độ cứng thì không gây Mining Damage. Drill cho khoáng, Thermal Cutter cho băng, Salvage Cutter cho xác gắn cứng. Nhiều người đánh chung một node, loot không nhân theo số người.
+- K32 (LOCKED D-EXP-38 đến 41, D-C1-15): Toolbelt cố định 4 ô suốt game: 1 ô Plasma Tether, 3 ô tự chọn vũ khí hoặc dụng cụ. Đồ thả xuống nằm nguyên chỗ tới hết chuyến của nhóm.
+- K33 (LOCKED D-EXP-29 đến 32): mỗi boss có cơ chế riêng, không có thanh HP boss. Bỏ trận thì boss chưa hạ reset toàn bộ. Boss đã hạ không hồi sinh. Loot boss là vật nhặt tính kg, loot truyện mất thì xuất hiện lại ở khu boss.
+- K34 (LOCKED D-MAP-01): che khuất có kiểm soát. Lớp L0 được che kẻ địch ngoài pha tấn công. Người chơi, đồng đội, dấu nguồn đòn, vùng và hướng báo đòn, hazard, cứu đồng đội, objective và tương tác thiết yếu luôn đọc được. L0 không va chạm, không chặn đạn, không đổi AI hay khám phá.
 
-### Trạm và cảng
-- K10 (L, G): Ember neo cố định suốt game. Việc sửa đầu tiên là hãm trôi và neo. Sửa động cơ chính là mục tiêu dài nhất, xong thì Ember rời neo, lên đường tới hành tinh thật Sevra trao tọa độ, và game kết (kết mở, chưa tới hành tinh đó trong game này).
-- K11 (G): trạm gồm các khoang. Khoang hỏng phải sửa bằng vật liệu mới dùng được. Mỗi khoang sửa xong đổi hình trạm và trả lại một chức năng.
-- K12 (L, G): mỗi người vớt về mở một tính năng của trạm qua một quest nhỏ hoặc mốc chương. Năm người: Kỹ sư (xưởng: chế và nâng cấp trang bị), Thông dịch viên (khoang liên lạc: gọi tàu, mở giờ giao thương, shop), Hoa tiêu (khoang dẫn đường: mở Vùng trung tâm, Skiff. Vành đai trong mở khi xong chương 1), Nhà sinh học (nghiên cứu và nuôi Driftlife), Trưởng cảng (thêm bến, tiện ích cảng). Không có bếp trưởng.
-- K13 (L, 2026-11-20 đổi theo khung bán sushi của Dave the Diver): giờ giao thương là nửa chơi tay thứ hai. Trước giờ giao thương người chơi lập danh mục bán từ hàng trong kho, Thông dịch viên tự đóng thùng. Trong giờ giao thương tàu cập vào các cửa neo, mỗi tàu gọi 1 thùng trong danh mục. Người chơi nhặt thùng ở quầy cảng, mang tới đúng cửa neo trước khi tàu hết kiên nhẫn, và bơm khí cho tàu đang chờ. Giao xong nhận giá thùng cộng tip theo kiên nhẫn còn lại. Không chế, không đóng kiện trong giờ giao thương. Tàu chỉ mua, không bán trong giờ giao thương. Bản luật đủ: `gdd/he-thong/tram-va-cang.md`, nguồn đề xuất: `de-xuat-ca-cang-kieu-dave.md`.
-- K14 (G): từ chương 3, giờ giao thương có sự cố trạm chen ngang (rò khí, chập điện, Driftlife sổng khoang nuôi). Trước chương 3 không có sự cố.
-- K15 (G): có một thang Hạng cảng duy nhất, tăng theo kết quả các giờ giao thương. Hạng cảng mở thêm loại tàu, loại hàng giá cao, trần danh mục bán và danh mục shop. Không có danh tiếng riêng từng phe.
-- K16 (L, G): nuôi Driftlife trong khoang sinh quyển là nguồn hàng đều, mở ở chương 2. Nuôi là lựa chọn có lợi, không phải nghĩa vụ.
-- K17 (G): không có hệ đói, không có chi phí duy trì cư dân, không nấu ăn. Trạm không xấu đi khi người chơi nghỉ.
+### Trạm và Giờ giao thương
+- K10 (LOCKED): Ember neo cố định suốt game. Việc sửa đầu tiên là hãm trôi và neo. Sửa xong động cơ chính ở chương 5 thì rời neo và game kết.
+- K11 (LOCKED D-ST-06, 09, D-C1-18): Ember một tầng, dạng cụm module quanh trung tâm kết nối, bố cục cố định. Phòng có từ đầu và đi vào được, chức năng mở dần. Sửa khoang: xác nhận, trừ vật liệu một lần, chạy animation ngắn rồi hoạt động. Không xuống cấp, không xây tự do.
+- K12 (LOCKED D-ST-05): người sống sót cứu về tỉnh ngay trong ngày. Sửa khoang người đó phụ trách thì mở chức năng. Năm người: Kỹ sư, Thông dịch viên, Hoa tiêu, Nhà sinh học, Trưởng cảng.
+- K13 (LOCKED D-TRADE-01 đến 14, 20 đến 23, 30): trước phiên, người chơi chọn loại sản phẩm và số lượng tối đa, rồi nạp đủ nguyên liệu vào Fabricator. Mỗi tàu một đơn, mỗi đơn một sản phẩm. Fabricator tự chế một sản phẩm mỗi lúc theo thứ tự đơn đến. Người chơi lấy thành phẩm giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp. Ba dock xếp chữ U đối diện Fabricator và khu bảo trì. Hết giờ thì tàu rời, thành phẩm giữ lại, nguyên liệu đã nạp mà chưa dùng mất 100%. Giá cố định.
+- K14 (LOCKED D-TRADE-15 đến 19, D-C1-04): bảy hoạt động Delivery, Waste Disposal, Cooling, Dock Reset, Recharging, Hull Repair, Diagnostics đều thuộc MVP và mở dần theo tình huống. Dịch vụ phụ đến lần lượt trước hoặc sau giao hàng, từ chối không bị phạt.
+- K15 (LOCKED D-TRADE-31, 32, D-ECO-01): Uy tín (RP) tăng và giảm theo phiên. Current Rank ảnh hưởng nhu cầu, Highest Rank giữ mọi quyền đã mở. Hạng cảng không khóa truyện, van hay boss.
+- K16 (LOCKED D-ST-02, phạm vi): khoang sinh quyển và nuôi Driftlife là Sau MVP. Mẫu sống ở MVP là nguyên liệu của Fabricator, không hết hạn.
+- K17 (LOCKED D-ST-06, 09): không hệ đói, không nhu cầu NPC, không phí duy trì, trạm không tự xấu đi.
+- K35 (LOCKED D-ST-01, 03, 04): kho chung không giới hạn, tự nhận loot khi cả nhóm kết thúc chuyến. Xưởng tinh chế, chế và nâng cấp tức thời, làm hàng loạt được, có Craft Missing.
+- K36 (LOCKED D-TRADE-24 đến 28, 33 đến 35): thuyền viên thuê, AI thuyền viên, lương và nợ đã thiết kế nhưng là Sau MVP. MVP làm tay toàn bộ.
 
 ### Kinh tế và tiến trình
-- K18 (L, G): Tally là đồng tiền duy nhất. Nguồn chính là giờ giao thương. Không có tiền thứ hai, không có XP. Nghiên cứu tiêu mẫu vật và vật liệu.
-- K19 (G): sink của tài nguyên: sửa khoang, chế trang bị, nghiên cứu, nuôi, bán ở giờ giao thương. Sink của Tally: nâng cấp bộ đồ và trạm, mua ở shop thứ Ember không tự làm được (linh kiện động cơ, bản thiết kế).
-- K20 (G): Shop là bảng giá duy nhất, nằm ở khoang liên lạc, đặt hàng cuối ngày. Danh mục mở theo Hạng cảng và chương.
-- K21 (G): tiến trình đi theo 5 chương. Mỗi chương mở một dải hoặc map nhánh lớn và thêm một hoặc hai kiểu chơi mới.
-- K22 (G): một ngày có tối đa 2 chuyến. Đi bằng Skiff cũng tính là một chuyến. Sau chuyến thứ hai cửa khí khóa tới ngày mới. Giờ giao thương luôn sau các chuyến: đã mở giờ giao thương thì không ra ngoài được nữa trong ngày đó. Lý do: về trạm nạp đầy Oxy rồi ra lại không giới hạn sẽ phá K1.
-- K23 (G): ngày không có đồng hồ. Ngày chỉ sang khi người chơi vào buồng ngủ đông (co-op: vào buồng là xác nhận, đếm 30 giây từ người đầu tiên, người chưa vào tự tính là đồng ý). Game tự lưu ở ba điểm: sau mỗi chuyến khi mọi người đã về trạm, sau giờ giao thương, và lúc ngủ. Khi cả nhóm qua cửa khí ra chuyến, game ghi số chuyến đã dùng vào file lưu (ghi nhanh, không phải điểm lưu đầy đủ). Thoát giữa một chuyến (chơi một mình, hoặc host thoát khi co-op) thì lần sau vào lại ở điểm lưu sau chuyến trước, đồ nhặt trong chuyến dở mất, nhưng chuyến dở vẫn tính vào hạn 2 chuyến của ngày. Thoát giữa giờ giao thương thì vào lại ở điểm lưu gần nhất, mất phần đang dở. Bố cục map của từng chuyến được lưu theo ngày và số thứ tự chuyến, chuyến kế dùng số thứ tự kế nên bố cục khác chuyến dở. Nguồn: DECISIONS 2026-11-23, Lead chọn "Tính là một chuyến".
-- K24 (G): sau cảnh kết game về menu chính. Bản lưu nằm ở ngày cuối với mọi mốc truyện đã xong, Ember còn ở neo để chơi tự do, không có nội dung mới. Cảnh kết không phát lại khi vào bản lưu, xem lại được từ Sổ tay.
-- K25 (G): "qua chương" chỉ có một nghĩa. Chương đóng và vùng mới mở khi mốc đóng chương của truyện xong. Mốc đóng chương chỉ kích hoạt khi giai đoạn động cơ của chương đó đã lắp. Kinh tế và trạm không có cổng chương riêng, các mốc kinh tế khác chỉ là gợi ý tiến độ.
-- K26 (G): Oxy hồi từ vật tiêu hao trong một chuyến không quá 25% dung lượng bình của người đó. Vật tiêu hao hồi Oxy không dùng được khi đang ngạt và không hồi vượt dung lượng.
-- K27 (G): người đang ngạt không trao và không thả được đồ. Đồng đội cứu bằng Sơ cứu (C6), không vét túi hộ.
+- K18 (LOCKED): Tally là tiền duy nhất, ví chung, nguồn là Giờ giao thương. Bắt đầu bằng 0, mang sang chương sau, không mất khi thất bại (PROPOSED I-C1-11, 12, 15).
+- K19 (LOCKED D-C1-19): vật liệu có ba chỗ dùng là sửa, chế và bán. Tally có hai hướng là mua van để qua chương và nâng cấp để đi hiệu quả hơn. Không ép mua nâng cấp trước boss.
+- K20 (LOCKED D-ST-07): Shop ở khoang liên lạc, giá cố định, stock chung làm mới theo ngày trong game. Linh kiện bắt buộc luôn có hàng khi truyện đã mở. Không bán đồ hiếm hay đồ boss, không mua lại hàng của người chơi.
+- K21 (LOCKED khung chương): năm chương, mỗi chương mở vùng hoặc map nhánh và thêm kiểu chơi mới.
+- K23 (REFERENCE): tự lưu sau mỗi chuyến khi cả nhóm đã kết thúc, sau Giờ giao thương và lúc ngủ. Thoát giữa chuyến thì mất đồ trong chuyến dở và pha đó vẫn tính là đã dùng. Giờ giao thương cũng vậy, nguyên liệu đã nạp bị mất (LOCKED P-GDM-14).
+- K24 (REFERENCE): sau cảnh kết về menu chính, bản lưu ở ngày cuối để chơi tự do.
+- K25 (LOCKED D-ECO-01, 02, D-C1-01 đến 03): qua chương 1 cần tutorial Giờ giao thương, van, loot Scrapmaw và vật liệu động cơ giai đoạn 1. Không có sàn số ngày, số phiên, Hạng cảng hay nâng cấp.
+- K30 (LOCKED D-EXP-44, D-C1-17): mỗi trang bị nâng cấp theo một đường thẳng, không chia nhánh, không phân điểm. Chương 1 có một mốc nâng cấp đáng kể cho mỗi track.
 
-## 6. Co-op (khung)
+## 6. Co-op
 
-Co-op không phải pillar (Lead chốt bảng 5 pillar đúng như Dave the Diver, 2026-11-23). Mọi luật đúng với 1 đến 4 người. Thêm người là thêm tay để chia việc, không mở thêm nội dung.
+Mọi luật đúng với 1 đến 4 người. Thêm người là thêm tay, không mở thêm nội dung. MVP có Solo và co-op 2 người.
 
-- Đo: mỗi người trong nhóm 4 nhặt được từ 60% so với chơi một mình. Nhóm 4 hết game bằng 60 đến 75% thời gian chơi một mình.
-- Cấm: luật chỉ đúng khi có đúng N người, nội dung chỉ co-op mới có, mở thêm bến, vùng hay tính năng theo số người.
+- C1 (LOCKED): 1 đến 4 người, online, không PvP. Chơi một mình là cách chơi chính ngang với co-op.
+- C2 (REFERENCE): thế giới thuộc về host. Người vào sau là người sống sót vớt về. Vào giữa Expedition thì chờ tới khi chuyến kết thúc (TBD-06).
+- C3 (LOCKED D-EXP-43, 63, 64): chung cả nhóm là kho, Tally, Blueprint, công thức, truyện, bản đồ, nâng cấp Suit, Oxy, Thruster, Cargo. Riêng từng người là Oxy hiện có, Cargo trong chuyến, vũ khí, dụng cụ, cấp của chúng và Loadout.
+- C4 (LOCKED D-EXP-43, 64): mở khóa một lần cho cả nhóm, mỗi người tự chế hoặc tự tìm vũ khí và dụng cụ của mình. Ai cũng được dùng kho và ví chung, không cần biểu quyết. Host trừ đúng một lần.
+- C5 (LOCKED D-EXP-56, 65): mọi người online Ready mới xuất phát. Đi cả nhóm, về cả nhóm. Không ai ở lại trạm. Người treo máy thì host mời ra khỏi phiên (LOCKED D-GDD-06).
+- C6 (LOCKED D-EXP-06, 60): đồng đội cứu người ngạt bằng Chia Oxy liên tục. Đồng hồ ngạt chỉ dừng khi Oxy đang thật sự chuyển sang. Mốc 12 giây là REFERENCE, mức chia và ngưỡng thoát ngạt là TBD-05.
+- C7 (REFERENCE): từ 2 người trở lên không có tạm dừng toàn cục. Chơi một mình tạm dừng được.
+- C8 (LOCKED D-EXP-51, 61, D-ECO-03): số người đổi mật độ tài nguyên, sinh vật, HP, Capture Resistance, boss và số tàu bằng các hệ số riêng, không nhân đều. Giá không đổi theo số người. Fabricator không nhanh hơn khi đông người.
+- C9 (LOCKED D-EXP-57, 59): người thoát thành công giữ loot, ngừng hao Oxy, chờ hoặc xem đồng đội, không quay lại chuyến và không dùng trạm cho tới khi cả nhóm kết thúc. Người chết xem theo camera đồng đội còn sống.
+- C10 (LOCKED P-GDM-07): mất kết nối giữ chỗ 15 giây, quá hạn hoặc chủ động rời thì tính là thất bại như K2. Host thoát thì về điểm lưu gần nhất.
 
-- C1 (L): 1 đến 4 người, co-op online, không PvP. Chơi một mình là cách chơi chính ngang với co-op.
-- C2 (G): thế giới thuộc về người tạo (host). Lúc tạo, host chọn số người tỉnh dậy ban đầu từ 1 đến 4. Người vào sau là người sống sót vớt về, tối đa 4 người chơi cùng lúc. Người rời phiên thì nhân vật ở lại trạm.
-- C3 (G): dùng chung cả nhóm: trạm, kho, Tally, nâng cấp trạm, cấp trang bị, bản thiết kế, bản đồ, tiến trình truyện, Hạng cảng. Riêng từng người: Oxy, túi đồ trong chuyến, dụng cụ đang mang.
-- C4 (G): nâng cấp trang bị mua một lần cho cả nhóm, mọi bộ đồ cùng lên cấp. Lý do: bạn vào giữa chừng không bị yếu, một ví chung, ít màn hình.
-- C5 (G): chuyến bắt đầu khi mọi người đang online đã xác nhận ở cửa khí. Ai không đi thì chọn ở lại trạm và vẫn dùng được xưởng, khoang nuôi. Ai không trả lời trong 30 giây thì tính là ở lại. Ngoài không gian mỗi người tự do tách nhau, mỗi người một màn hình.
-- C6 (G, cách cứu đổi theo Lead 2026-12-20): mỗi người kết thúc chuyến riêng. Người ngạt được đồng đội Sơ cứu (giữ F 3 giây, người cứu từ 60 Oxy, Oxy người cứu chia đôi). Chia Oxy chỉ dùng cho đồng đội còn tỉnh. Chuyến kết thúc khi người cuối cùng đã về hoặc bị kéo về.
-- C9 (G): người đã về trạm (về sớm hoặc bị kéo về) không ra lại trong cùng chuyến. Trong lúc chờ, người đó làm việc trạm: xưởng (chế trước hàng cần chế cho danh mục), khoang nuôi, sửa khoang, và xem được vị trí đồng đội. Lý do không cho ra lại: về trạm nạp đầy Oxy rồi ra lại sẽ phá giới hạn Oxy (K1).
-- C10 (G): rời phiên hoặc mất kết nối giữa chuyến không phải là đường về an toàn. Khách mất kết nối được giữ chỗ 15 giây, quá hạn thì tính như bị kéo về (K2, chỉ giữ 1 món). Khách chủ động rời giữa chuyến cũng tính như bị kéo về. Host thoát thì phiên kết thúc và thế giới trở về điểm lưu gần nhất (K23). Chơi một mình thoát giữa chuyến thì mất đồ trong chuyến và chuyến đó vẫn tính vào hạn 2 chuyến theo K23.
-- C7 (G): không tạm dừng toàn cục khi có từ 2 người. Mở menu không dừng thời gian. Chơi một mình được tạm dừng.
-- C8 (G): cân bằng theo số người: không gian chơi giữ nguyên, lượng tài nguyên một chuyến và sức chịu của Driftlife, boss (máu, ngưỡng choáng) tăng theo số người, số tàu trong giờ giao thương tăng theo số người đang chơi lúc mở giao thương, bảng tàu ghi rõ điều này. Giá sửa khoang và nâng cấp không đổi theo số người, vì số người đổi được giữa các phiên. Không nội dung nào mở khóa theo số người. Hệ số do sim đặt. Mục tiêu ý đồ ở mục 9.
+## 7. Tiến trình 5 chương
 
-## 7. Tiến trình 5 chương (G)
-
-| Chương | Tên tạm | Vùng mới | Người vớt | Kiểu chơi mới | Mốc truyện |
+| Chương | Tên tạm | Vùng mới | Người cứu | Kiểu chơi mới | Mốc truyện |
 |---|---|---|---|---|---|
-| 1 | Tỉnh dậy | Vành đai ngoài, xác Seed Station đầu tiên | Kỹ sư, Thông dịch viên | Khai thác, bắt sống loài nhỏ bằng lưới, giờ giao thương | Neo trạm, sửa cảng, tàu buôn đầu tiên ghé, bắt được sóng của Lantern |
-| 2 | Không cô độc | Vành đai trong, Station Lantern | Hoa tiêu, Nhà sinh học | Nuôi Driftlife, bắt sống cỡ M (gây mê, Phao kéo), lấy mẫu sinh thiết cỡ L | Gặp người sống ở Lantern, dấu vết phá từ ngoài vào trên các xác trạm |
-| 3 | Kẻ canh giữ | Vùng trung tâm, Veyl Waypost, The Remainers | Trưởng cảng | Sự cố trong giờ giao thương, kẻ địch có vũ khí | Tàu lạ ghé cảng, cú lật Driftlife, quân The Wardens lộ mặt. Cuối chương: cứu Sevra khỏi cuộc tấn công bắt cóc, Sevra lộ danh tính |
-| 4 | Tâm vụ nổ | Cradle Interior | Không | Map nhánh lớn trong nội thất tàu | Hộp ghi hành trình: Solace là thông tin mồi do chế độ Daskel dựng. Sevra kể chuyện đảo chính. Mục tiêu đổi từ "tới Solace" sang "giúp Sevra lật đổ Daskel". Chuyển tin cho mạng lưới qua giờ giao thương |
-| 5 | Rời neo | Warden Rig | Không | Hộ tống Sevra, trận đối đầu cuối | Hộ tống Sevra về căn cứ, nối tình báo, đánh Warden Rig (đầu não của Daskel ở bãi vỡ) khi cách mạng nổ ra. Sevra lên nắm quyền, trao tọa độ hành tinh thật. Sửa xong động cơ chính, rời neo |
+| 1 | Tỉnh dậy | Vành đai ngoài, Station Cinder | Kỹ sư, Thông dịch viên | Khai thác, bắt bằng Plasma Tether, Giờ giao thương, Night Expedition, boss Scrapmaw | Neo trạm, sửa cảng, đơn hàng đầu tiên, hạ Scrapmaw, bắt được sóng của Lantern |
+| 2 | Không cô độc | Vành đai trong, Station Lantern | Hoa tiêu, Nhà sinh học | Nuôi Driftlife, bắt loài khó hơn bằng Tether cấp cao và trang bị chuyên dụng | Gặp người sống ở Lantern, dấu vết phá từ ngoài vào trên các xác trạm |
+| 3 | Kẻ canh giữ | Vùng trung tâm, Veyl Waypost, The Remainers | Trưởng cảng | Kẻ địch có vũ khí, sự cố trạm trong Giờ giao thương (REFERENCE) | Tàu lạ ghé cảng, cú lật Driftlife, quân The Wardens lộ mặt. Cuối chương: cứu Sevra, Sevra lộ danh tính |
+| 4 | Tâm vụ nổ | Cradle Interior | Không | Map nhánh lớn trong nội thất tàu | Hộp ghi hành trình: Solace là thông tin mồi. Mục tiêu đổi sang giúp Sevra lật đổ Daskel |
+| 5 | Rời neo | Warden Rig | Không | Hộ tống Sevra, trận đối đầu cuối | Cách mạng nổ ra, Sevra lên nắm quyền, trao tọa độ hành tinh thật. Sửa xong động cơ, rời neo |
+
+Chương 1 đã xong hướng thiết kế (D-C1-01 đến 19), đọc ở [chuong-1.md](he-thong/chuong-1.md). Chương 2 đến 5 là khung truyện LOCKED, nội dung và cân bằng chi tiết còn TBD.
 
 ## 8. Hệ thống và chủ sở hữu
 
-| Hệ thống | Vai | File GDD (`projects/game-moi/gdd/he-thong/`) | Tab Sheet |
+| Hệ thống | Vai | File ở `gdd/he-thong/` | Tab Sheet |
 |---|---|---|---|
-| Khung, core loop, một ngày | GDM | `../00-khung-game.md` | OVERVIEW, CORE LOOP, Day |
-| Cốt truyện, chương, nhân vật truyện, tên gọi | gd-story | `cot-truyen.md` | GAME STORY |
-| Nhân vật người chơi: di chuyển, Oxy, bộ đồ, túi đồ, ngạt và cứu, điều khiển. Hồ sơ người vớt và thương nhân | gd-character | `nguoi-choi.md`, `ho-so-nhan-vat.md` | Player |
-| Combat, bắt sống, Driftlife, The Wardens, boss | gd-combat | `combat-driftlife.md` | Enemy |
-| Tài nguyên, vật phẩm, dụng cụ, công thức, hàng hóa | gd-items | `vat-pham.md` | Salvage, ITEM LIST, Recipe |
-| Map tổng, map nhánh, hazard, Recall Beacon, Skiff, nhịp chuyến | gd-world | `map.md` | Zone |
-| Trạm và cảng: khoang, người vớt mở tính năng, giờ giao thương, Hạng cảng, nuôi Driftlife, sự cố | gd-quan | `tram-va-cang.md` | Customer (thương nhân và tàu) |
-| Tally, giá, nâng cấp, nhịp mở khóa, cân bằng 1 đến 4 người | gd-economy | `kinh-te-tien-trinh.md` | ECONOMIC, Shop, Upgrade, PROCESSING, Balance Sheet |
-| HUD, màn hình, input, FTUE | gd-ux | `ux-ui.md` | WIREFRAME, Tutorials |
-| Sim, schema dữ liệu, yêu cầu đồng bộ co-op, event | gd-tech | `ky-thuat.md` | Event Tracking |
-| Nghiệm thu | gd-qa | `../qa/` | MVP Criteria Checklist |
+| Khung, core loop, một ngày, MVP | GDM | `../00-khung-game.md`, `chuong-1.md` | OVERVIEW, CORE LOOP, Day |
+| Cốt truyện, tên gọi | gd-story | `cot-truyen.md` | GAME STORY |
+| Người chơi: di chuyển, Oxy, Cargo, Toolbelt, ngạt và cứu | gd-character | `nguoi-choi.md` | Player |
+| Hồ sơ nhân vật và thương nhân | gd-character | `ho-so-nhan-vat.md` | |
+| Combat, bắt, Driftlife, boss | gd-combat | `combat-driftlife.md` | Enemy |
+| Vật phẩm, công thức, sản phẩm bán, trang bị | gd-items | `vat-pham.md` | Salvage, ITEM LIST, Recipe |
+| Map, bản đồ, hazard, ngày và đêm | gd-world | `map.md` | Zone |
+| Lớp sâu, bóng, che khuất | gd-world | `do-sau-thi-giac.md` | |
+| Trạm, Shop, Giờ giao thương | gd-quan | `tram-va-cang.md` | Customer |
+| Tally, giá, nâng cấp, nhịp chương | gd-economy | `kinh-te-tien-trinh.md` | ECONOMIC, Shop, Upgrade, PROCESSING, Balance Sheet |
+| HUD, màn hình, FTUE | gd-ux | `ux-ui.md` | WIREFRAME, Tutorials |
+| Đồng bộ co-op, save, event | gd-tech | `ky-thuat.md` | Event Tracking |
+| Master Config, Config Editor, validation | gd-tech | `master-config.md` | Sheet Master Config |
 
-Chủ tên gọi: gd-items giữ tên và ID vật phẩm, gd-combat giữ tên Driftlife và kẻ địch, gd-world giữ tên vùng và hazard, gd-story giữ tên riêng trong truyện. Vai khác cần tên chưa có thì đặt tạm, đánh dấu `[CHỜ <vai>]` và nhắn thẳng vai chủ.
+### 8b. Bảng đổi ID (P-GDM-01, 02)
 
-## 9. Mục tiêu ý đồ (G, chưa đo)
+Mã đã gỡ không dùng lại. Chỉ được nhắc ở mục Lịch sử thay đổi, trừ bảng này.
 
-| Mục | Mục tiêu | Ai đo |
+| Mã cũ đã gỡ | Thay bằng | Lý do |
 |---|---|---|
-| Thời lượng một chuyến, chương 1 | 4 đến 6 phút | gd-world, gd-tech |
-| Thời lượng một chuyến, chương 5 | 10 đến 12 phút | gd-world, gd-tech |
-| Thời lượng giờ giao thương | 3 đến 5 phút | gd-quan, gd-tech |
-| Một ngày đủ 2 chuyến và giờ giao thương | Chương 1: 15 đến 20 phút. Chương 5: 25 đến 30 phút | GDM |
-| Chương 1 | 1,5 đến 2 giờ | gd-economy |
-| Cả game | 12 đến 15 giờ | gd-economy |
-| Tỉ lệ chuyến bị kéo về vì hết Oxy | Người chơi cẩn thận dưới 5%, người chơi tham 15 đến 40%. Đo lại bằng playtest khi có build | gd-tech |
-| Thứ kết thúc chuyến | Chương 1 túi đầy trước ở khoảng 60% chuyến, từ chương 2 Oxy là giới hạn chính | gd-world, gd-tech |
-| Thời gian tới hết game của nhóm 4 người so với chơi một mình | 60 đến 75% (bị chặn dưới bởi số ngày tối thiểu của chuỗi mốc truyện) | gd-economy, gd-tech |
-| Lượng nhặt được của mỗi người trong nhóm 4 so với khi chơi một mình | từ 60% trở lên | gd-world, gd-tech |
-| Phần Tally của giờ giao thương đến từ tip (kể cả bơm khí) | 20 đến 30% (demo bot 2026-11-20: 23 đến 26%) | gd-economy |
-| Giá trị Driftlife sống so với đã hạ (cỡ S và M, sau khi trừ vật tiêu hao) | 1,2 đến 2 lần | gd-items, gd-economy |
-| Tỉ lệ tàu phục vụ xong trong giờ giao thương | Chương 1: 85 đến 100%. Từ chương 2: 75 đến 95% | gd-quan, gd-tech |
-| Thời gian rảnh mỗi người trong giờ giao thương | Không quá 30% ở người chơi trễ phản xạ 2 giây, mọi số người | gd-quan, gd-tech |
+| TOL-211 Lao từ, TOL-202 Súng lưới, TOL-203 Súng gây mê, TOL-501 Lồng mẫu | TOL-601 Plasma Tether | D-EXP-15, 16, 18 |
+| TOL-201 Dùi xung | TOL-602 Stasis Gun | D-C1-15 |
+| Chưa có | TOL-603 Plasma Rifle | D-C1-15 |
+| TOL-102 Dụng cụ khai thác | TOL-604 Mining Drill, TOL-605 Thermal Cutter, TOL-606 Salvage Cutter | D-EXP-13 |
+| Chưa có | TOL-607 Containment Gun, Sau MVP | D-C1-15 |
+| TOL-301 Máy quét xung | Gỡ, không thay | P-GDM-05 |
+| UPG-RACK-n | Gỡ, Toolbelt cố định 4 ô | D-EXP-40 |
+| UPG-HAR-n, UPG-NET-n, UPG-MIN-n | UPG-TET-n, UPG-STA-n, UPG-RIF-n, UPG-DRL-n, UPG-THC-n, UPG-SVC-n | D-EXP-44 |
+| UPG-BAG-n | Giữ mã, tên mới là Cargo, đơn vị kg | D-EXP-02 |
+| UPG-ENV-n | Giữ mã, tên mới là Suit | D-EXP-63 |
+| CON-102 Lưới cuộn, CON-103 Ống gây mê, CON-106 Phao kéo | Gỡ | D-EXP-15, 18, 21 |
+| SMP-101, SMP-201, SMP-301 mô sinh học chung | Gỡ, dùng mẫu chết theo loài | D-C1-11 |
+| SMP-111 đến SMP-115 đặc sản theo loài | Giữ mã, nghĩa mới là Mẫu chết của đúng loài đó | D-C1-11 |
+| SMP-192 mẫu boss bị xua | Gỡ, chỉ còn SMP-191 loot Scrapmaw | D-C1-10 |
+| CGO-105, CGO-106, CGO-121 | CGO-151 Driftmoth, CGO-152 Skitter Ray, CGO-153 Sting Krill, CGO-154 Arc Eel, mỗi họ tối đa 4 phẩm cấp | D-C1-12 đến 14 |
+| CGO-141 kiện vật tư | Gỡ | Chứa lưới cuộn đã bỏ |
+| RCP đóng kiện, đóng lồng | Công thức Fabricator: 1 sản phẩm mỗi lần chế | D-TRADE-01, 08 |
 
-## 10. Từ điển (dùng đúng từ này trong mọi GDD)
+Họ sản phẩm phi sinh học của MVP giữ mã CGO-101 phế liệu, CGO-102 cáp, CGO-103 quặng, CGO-104 băng, CGO-109 đồ Trái Đất, CGO-113 nước tinh khiết. Công thức và giá thử của chương 1 ở `config/chuong-1/` (PROPOSED).
+
+## 9. Mục tiêu trải nghiệm
+
+Mục tiêu để đo bằng playtest, không phải điều kiện trong game.
+
+| Mục | Mục tiêu | Nhãn |
+|---|---|---|
+| Một Expedition, chương 1 và chương 5 | 4 đến 6 phút và 10 đến 12 phút | LOCKED D-EXP-66 |
+| Chương 1, một người | 90 đến 120 phút | LOCKED D-ECO-04 |
+| Cả game, một người | 12 đến 15 giờ | LOCKED D-ECO-04 |
+| Chuyến thất bại, chơi cẩn thận và chơi tham | Dưới 5% và 15 đến 40% | LOCKED D-EXP-68 |
+| Tỷ trọng Expedition và trạm | 60 và 40% | LOCKED D-R01-01 |
+| Thứ kết thúc chuyến | Oxy hay Cargo tùy hoạt động, không để một giới hạn quyết định mọi chuyến | LOCKED D-EXP-67 |
+| Thời gian co-op 2 người so với một người | 80 đến 95% | PROPOSED I-CFG-20 |
+| Một phiên Giờ giao thương | 300 giây, tàu đến trong 225 giây đầu | REFERENCE |
+| Số tàu trung bình, 1 người và 2 người | 25 và 34 | REFERENCE |
+
+Các số đo bằng sim trước ngày 22/12 chạy trên luật cũ nên không còn là bằng chứng cân bằng (P-GDM-06).
+
+## 10. Từ điển
 
 | Từ | Nghĩa |
 |---|---|
 | Trạm, Ember | Station Ember, nhà của người chơi |
 | Khoang | Một phòng chức năng của trạm |
-| Buồng ngủ đông | Nơi người ngủ. Ember có 4 buồng |
-| Chuyến | Một lần ra ngoài không gian rồi về |
-| Vành đai ngoài, Vành đai trong, Vùng trung tâm | Ba dải của map tổng The Wake. Tên riêng: Ember Anchorage, Shepherd Belt, Glass Nebula |
+| Expedition, chuyến | Một lần ra ngoài không gian rồi về |
+| Night Expedition | Expedition ở pha Tối, thay cho Giờ giao thương |
+| The Wake | Map tổng. Ba dải: Vành đai ngoài (Ember Anchorage), Vành đai trong (Shepherd Belt), Vùng trung tâm (Glass Nebula) |
+| Gần, Giữa, Xa | Ba mức độ xa bên trong Vành đai ngoài ở chương 1 |
+| Recovery Corridor | Hành lang dọc rìa gần bãi vỡ, nơi về trạm |
+| Recall Beacon | Điểm thoát nằm sâu trong map, phải tìm ra |
 | Map nhánh | Khu dựng tay vào qua một lối trong map tổng |
+| Landmark, POI | Mốc định hướng cố định, điểm đáng ghé thay đổi theo chuyến |
 | Oxy | Chỉ số duy nhất của người chơi ngoài không gian |
-| Bộ đồ, bộ đẩy, túi đồ | Trang bị mặc, thiết bị di chuyển, chỗ chứa đồ trong chuyến |
-| Kho | Chỗ chứa đồ chung của trạm |
-| Driftlife | Sinh vật trôi trong chân không. Bắt sống hoặc hạ |
-| Phế liệu, khoáng, băng, linh kiện, mẫu | Các nhóm tài nguyên. Chi tiết do gd-items giữ |
-| Kiện | Đơn vị hàng hóa trong kho và trong kinh tế (giá kiện) |
-| Thùng | Đơn vị bán trong giờ giao thương, bằng 0,4 kiện. Lồng sinh vật sống là một đơn vị riêng, không chia |
-| Danh mục bán | Các loại hàng và số thùng người chơi đưa ra bán trước giờ giao thương |
-| Bến, cửa neo, tàu | Khu cảng, chỗ một tàu cập (bến có nhiều cửa neo), tàu thương nhân |
-| Kiên nhẫn, tip, bơm khí | Thanh thời gian của tàu ở cửa neo, tiền thêm theo kiên nhẫn còn lại, việc phụ hồi kiên nhẫn |
-| Đơn đặt trước | Thùng một tàu cụ thể đặt từ đầu ngày, giá cao, hiện ở bảng tàu |
-| Giờ giao thương | Pha bán hàng cho tàu để lấy Tally |
+| Suit, Thruster, Cargo | Bộ đồ, bộ đẩy, chỗ chứa đồ trong chuyến tính bằng kg |
+| Toolbelt | 4 ô trang bị: Plasma Tether và 3 món tự chọn |
+| Driftlife | Sinh vật trôi trong chân không |
+| Mẫu chết, mẫu sống | Driftlife đã hạ, Driftlife bắt được (1 đến 3 sao). Cả hai theo loài và tính kg |
+| Kho | Chỗ chứa chung của trạm, không giới hạn |
+| Giờ giao thương | Trade Hour, phiên bán hàng buổi tối |
+| Sản phẩm | Thứ Fabricator chế ra và bán cho tàu. Có loại và phẩm cấp |
+| Menu | Loại sản phẩm và số lượng tối đa chọn trước phiên |
+| Fabricator | Máy chế ở cảng, khác Xưởng |
+| Dock, cửa neo | Chỗ một tàu đỗ. MVP có 3 dock. Ưu tiên dùng "dock" |
+| Dịch vụ | Việc phụ tàu nhờ: nạp năng lượng, vá vỏ, chẩn đoán |
 | Tally | Đồng tiền duy nhất |
-| Hạng cảng | Thang tiến trình của cảng |
-| Người vớt | Người sống sót đưa về trạm, mở tính năng |
-| Recall Beacon | Điểm thoát kéo về trạm |
-| Skiff | Xuồng đi thẳng tới map nhánh đã tìm ra |
+| RP, Hạng cảng | Uy tín cảng và bậc quy ra từ uy tín |
+| Người sống sót | Người cứu về trạm, mở chức năng khoang |
+| Skiff | Xuồng đi thẳng tới map nhánh đã biết, Sau MVP |
 | The Veyl, The Wardens, Daskel, Sevra, Sennari | Tên chung người ngoài hành tinh, chế độ và quân của tên độc tài, tên độc tài (First Warden), người thừa kế hợp pháp (giả làm thương nhân Ilsume), chủng tộc của hai người |
 | Cradle, Seed Station, Solace, The Scattering, United Accord, Lantern, The Remainers, Veyl Waypost, Warden Rig | Tên riêng trong truyện, xem GDD cốt truyện |
 
-## 11. Không làm (G)
+Từ đã bỏ, không dùng trong luật hiện hành: Sơ cứu, Khối, phạt tải, bậc đai dụng cụ, Lao từ, Súng lưới, Lồng mẫu, kiện, thùng, danh mục bán, bơm khí, đơn đặt trước, bảng tàu, món mê, chế qua đêm, xua boss, vạch đủ về.
 
-PvP. Chơi chung một máy. Tiền thứ hai. XP và cấp nhân vật. Hệ đói, nấu ăn, phục vụ ăn uống. Sinh map thủ tục hoàn toàn. Danh tiếng từng phe. Xây trạm tự do theo ô. Phí cứu hộ và nợ. Chọn chặng trên bản đồ. Solace là vùng chơi.
+## 11. Không làm
 
-## 12. Phạm vi MVP đề xuất (G, Lead nên xem lại vì chạm thời hạn)
+PvP. Chơi chung một máy. Tiền thứ hai. XP và cấp nhân vật. HP, stamina, nhiệt của người chơi. Độ bền trang bị. Phạt tải. Hệ đói, nấu ăn, nhu cầu NPC. Phí duy trì, phí cứu hộ. Danh tiếng từng phe. Giá thay đổi theo ngày. Dự báo tàu, đơn đặt trước. Chỉ đường tự động. Thanh HP boss. Xây trạm tự do. Solace là vùng chơi.
 
-Chương 1 trọn vẹn, dài 1,5 đến 2 giờ (sim 1,77 giờ). GDD viết cho cả game, mỗi mục ghi nhãn MVP hoặc Sau MVP. Danh sách nội dung MVP (làm rõ 2026-11-25, không đổi phạm vi):
+## 12. Phạm vi MVP
 
-| Phần | MVP |
-|---|---|
-| Map | Vành đai ngoài (Ember Anchorage), 1 map nhánh Station Cinder (xác Seed Station) |
-| Người vớt | Ingrid (Kỹ sư), Linh (Thông dịch viên) |
-| Trạm | 8 khoang: Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc, Cảng, Động cơ chính |
-| Giờ giao thương | 1 bến 3 cửa neo, thương nhân Tikko và Tàu vội, 1 loại hàng phải chế trước (CGO-113), 1 loại hàng Driftlife sống |
-| Driftlife | 4 loài: Driftmoth, Skitter Ray, Sting Krill, Arc Eel (Arc Eel chỉ hạ). Bắt sống cỡ S bằng lưới |
-| Boss | Scrapmaw (BS-1) |
-| Hazard | Mảnh trôi, Cáp chập, Ống xì |
-| Co-op | Online 2 người (L, 2026-11-23) |
+MVP là trọn chương 1. Giới hạn MVP nằm ở Art (GD-SCOPE-01): không cắt chiều sâu gameplay, không rút gọn hệ thống hay config vì lý do MVP. Kiến trúc và schema làm đủ cho năm chương ngay từ đầu, nội dung chỉ sản xuất cho chương 1. Ưu tiên dùng lại asset bằng đổi màu, theme, trạng thái hỏng, hiệu ứng và cách ghép module.
 
-Priority ở tab Assets (GDM đặt 2026-11-25): Highest là vòng lõi chơi thử (một chuyến ra bãi vỡ, nhặt, gặp Driftlife, về trạm). High là trọn một ngày (người vớt, xưởng, giờ giao thương, co-op 2 người). Medium là trọn chương 1 (boss, cảnh truyện, hoạt ảnh NPC, VFX phụ). Low là Sau MVP.
+| Phần | MVP | Nguồn |
+|---|---|---|
+| Map | Vành đai ngoài chia Gần, Giữa, Xa. Station Cinder ba khu: Ingrid, Linh, Scrapmaw. Bản đồ và Fog of War đủ | D-C1-05, 06, D-EXP-49 |
+| Ngày | Sáng, Chiều, Tối với Giờ giao thương hoặc Night Expedition | D-C1-07 |
+| Người cứu | Ingrid (Kỹ sư), Linh (Thông dịch viên) | D-C1-05 |
+| Trạm | 8 chức năng: Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính giai đoạn 1 | D-C1-18 |
+| Giờ giao thương | Đủ 7 hoạt động, 3 dock chữ U, 1 Fabricator, làm tay toàn bộ | D-TRADE-16, 22, 35 |
+| Trang bị | 6 món: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter. Một mốc nâng cấp mỗi track | D-C1-15 đến 17 |
+| Driftlife | 4 loài: Driftmoth, Skitter Ray, Sting Krill, Arc Eel. Dùng chung cho ngày và đêm | D-C1-08 |
+| Sản phẩm sinh học | Theo loài, 4 cấp: chết, sống 1, 2, 3 sao. Cùng model, đổi viền màu, sao, nhãn | D-C1-12 đến 14 |
+| Boss | Scrapmaw: phá 3 điểm neo rồi đánh lõi | D-C1-09, 10 |
+| Hazard | Mảnh vụn trôi, cáp chập điện, ống xì (vent) | PROPOSED I-C1-02 |
+| Co-op | Online 2 người | LOCKED |
+| Lớp sâu | 5 lớp L0 đến L4, chỉ L1 có gameplay | D-MAP-01 |
+
+Sau MVP, giữ thiết kế: thuyền viên thuê, khoang sinh quyển, Containment Gun, Skiff, phòng nghiên cứu, bến mở rộng, chương 2 đến 5.
 
 ## 13. Art Direction (L phong cách, G phần còn lại)
 
@@ -286,25 +292,24 @@ Priority ở tab Assets (GDM đặt 2026-11-25): Highest là vòng lõi chơi th
 - Ảnh mẫu cảnh bay Lead duyệt (2026-11-23, nhánh codex-cty): [Thu hồi cạnh xác tàu](../art/gameplay-dai-gan-thu-hoi.png) và [Bay giữa bãi vỡ](../art/gameplay-dai-gan-bai-vo.png). Dùng làm mẫu bố cục, chiều sâu và độ đọc vật cản, Driftlife, tương tác ngoài không gian
 - Không khí: khoa học viễn tưởng sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần lên theo từng khoang sửa xong (thấy được tiến trình bằng mắt)
 - Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Giáp chế độ The Wardens trắng xương EDEBE0 và lục acid 7CFC3A, không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ○, lam ngọc △, vàng chanh □, hồng tím ◇
-- Nhân vật: silhouette đọc được ở 72 điểm ảnh mỗi u (720p). Mỗi nhân vật tối đa 6 màu chính cộng 2 nhấn. Người chơi bão hòa từ 70%, NPC tới 45%. Rig xương chung cho nhân loại, mảnh bộ đồ hoán đổi theo 5 trục nâng cấp
-- Môi trường: map tổng ghép từ kho mảnh dựng tay (tái dùng tối đa), trạm là mặt bằng nhìn từ trên, khoang là phòng nối bằng hành lang, mỗi dải một bảng màu và loại mảnh vỡ riêng
+- Nhân vật: silhouette đọc được ở 72 điểm ảnh mỗi u (720p). Mỗi nhân vật tối đa 6 màu chính cộng 2 nhấn. Người chơi bão hòa từ 70%, NPC tới 45%. Rig xương chung cho nhân loại, mảnh bộ đồ hoán đổi theo 4 trục nâng cấp
+- Môi trường: map tổng ghép từ kho mảnh dựng tay (tái dùng tối đa), trạm là cụm module ghép quanh trung tâm kết nối, một tầng, các Seed Station dùng chung một bộ kit, mỗi dải một bảng màu và loại mảnh vỡ riêng
 - UI: 16:9, chữ đọc được ở 1280x720, mỗi trạng thái quan trọng có tín hiệu hình kèm màu
 - Tham chiếu cảm giác: Dave the Diver (đọc rõ, vui mắt, nhân vật nhiều biểu cảm). Chỉ lấy cảm giác, không lấy asset
 - Chi tiết: tab Assets, ho-so-nhan-vat.md mục 7
 
-## 14. Project Scope (G, mốc thời gian chờ Lead)
+## 14. Project Scope
 
-- Nhóm: 1 Game Designer, 4 Game Developer, 1 Artist 2D. Unity, PC, co-op online 2 đến 4 người
-- Cả game: 5 chương, 3 dải map tổng, 8 map nhánh, 15 loài Driftlife, 4 đơn vị The Wardens, 5 boss, khoảng 150 vật phẩm, 5 người vớt, 5 thương nhân, 12 đến 15 giờ chơi một mình
-- MVP: trọn chương 1, nội dung ở mục 12
-- Ngoài phạm vi: PvP, chơi chung một máy, tiền thứ hai, XP, sinh map thủ tục hoàn toàn, chọn chặng trên bản đồ, vùng chơi trên hành tinh Sennar hay hành tinh đích
-- Mốc thời gian: chưa có, chờ Lead. Phạm vi art tính lại khi có mốc
-- Chi tiết: tab TRACKING, MVP Criteria Checklist
+- Nhóm: 1 Game Designer, 4 Game Developer, 1 Artist 2D. Unity, PC, co-op online 2 đến 4 người.
+- Cả game: 5 chương, 3 dải map tổng, 8 map nhánh, 15 loài Driftlife, 4 đơn vị The Wardens, 5 boss, 5 người cứu, 5 thương nhân (REFERENCE, ngoài MVP chưa duyệt từng nội dung).
+- MVP: trọn chương 1, nội dung ở mục 12.
+- Mốc thời gian: TBD, chờ Lead.
+- Config: Google Sheet Master Config là nơi soạn số, Config Editor để chỉnh và mô phỏng, game đọc JSON đã publish (LOCKED GD-CONFIG-01, 02). Xem [master-config.md](he-thong/master-config.md).
 
 ## 15. USP (L)
 
 Lead chốt cách viết 2026-11-23: theo khung USP của Dave the Diver, giọng giới thiệu sản phẩm, mỗi ý một tên và một đoạn ngắn. Ý 1 và 3 là lời Lead, ý 2 và 4 do GDM viết (DECISIONS 2026-11-23, log dòng 100). Bản này thay bản 2 có cột so với Dave.
-Ngày và đêm: nhịp sinh hoạt của trạm, không có đồng hồ thật (K23). Ngày là pha Chuyến 1 và Chuyến 2, đêm là pha Giờ giao thương.
+Ngày và đêm: nhịp sinh hoạt của trạm, không có đồng hồ thật (mục 4). Ngày là pha Sáng và Chiều, đêm là pha Tối (Giờ giao thương hoặc Night Expedition). Câu chữ USP là bản Lead 2026-11-23, đề xuất viết lại D-R01-04 chưa duyệt.
 
 1. Kết hợp thể loại game độc đáo: Kết hợp hành động, phiêu lưu ngoài không gian với mô phỏng quản lý trạm thương cảng trong một vòng lặp ngày đêm rõ rệt. Ban ngày bay ra bãi vỡ của tàu mẹ để thu thập tài nguyên và Driftlife, ban đêm mở giờ giao thương với thương nhân ngoài hành tinh.
 2. Nội dung đa dạng, nhịp độ thư giãn: Xen giữa các chuyến bay căng thẳng là nhịp chậm trên trạm: sửa khoang, nuôi Driftlife, trò chuyện với người sống sót, giao thương với thương nhân mỗi loài một tính cách. Hoạt động mới mở dần theo chương, thất bại không bị phạt nặng, không gò bó như làm việc.
@@ -332,3 +337,4 @@ Ngày và đêm: nhịp sinh hoạt của trạm, không có đồng hồ thật
 | 2026-11-23 | Sửa câu văn theo đánh giá humanizer, dòng trạng thái chuyển lịch sử xuống bảng này. Không đổi luật, số, ID | `production/reports/2026-11-23-humanizer-gdd.md` |
 | 2026-11-23 | Bỏ mục "Nguyên tắc nền Solo or Together" khỏi Core Pillars theo Lead. Mô tả, cách đo và điều cấm chuyển vào đầu mục 6 Co-op. Bảng mã cũ: P3 đọc là luật co-op C1 đến C10 | DECISIONS 2026-11-23 "Bỏ hàng Nguyên tắc nền" |
 | 2026-12-20 | Đợt 11: góc nhìn và phong cách đổi sang camera isometric kiểu Hades 2, thêm hệ thống lớp sâu ngoài không gian (Lead chốt). Không đổi luật chơi, số | DECISIONS 2026-12-20, `briefs/dot11-camera-isometric-lop-sau.md` |
+| 2026-12-23 | Đợt 14: viết lại mục 1, 2, 4 đến 12, 14 theo gói bàn giao 22/12. Luật K, C giữ mã, đổi nội dung. Thêm K28 đến K36. Bỏ mọi luật cũ trái gói. USP, Art Direction, bối cảnh B1 đến B11 giữ nguyên | GD-SRC-01, `config/DecisionRegister.csv` |

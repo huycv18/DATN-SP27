@@ -1,0 +1,374 @@
+The Novent | Trade Hour – Core DesignTHE NOVENTMục lục01 · Game Foundation02 · Core & Daily Loop03 · Expedition04 · Station05 · Trade HourDesign Research / 05 · 06.12.2026
+# Trade Hour – Core Design
+Final Consolidation · 36 quyết định, 7 hoạt động, Manual-only MVP, hệ thống Crew post-MVP. Các simulator và sơ đồ được dựng lại từ phiên nghiên cứu.
+Design baseline Chưa playtest / chưa sửa GDD gốc01. Vision & gameplay loop02. Decision Register – 36 quyết định03. Menu, Inventory & Material Commitment04. Production, Orders & Patience05. Bảy hoạt động gameplay06. Sequential services & phase-based patience07. Port layout & Co-op08. Economy & balancing09. Reputation & Port Progression10. Crew Management – POST-MVP11. Trade Hour UI/UX12. System edge cases & hard closing13. MVP Scope & implementation order14. Acceptance Criteria & playtest15. Difficulty & pending validation16. Handoff: thay đổi GDD/TDD & nội dung chưa chốt
+### Decisions
+36/36
+Đã thống nhất
+### Gameplay Activities
+7
+1 chính + 6 phụ
+### MVP
+Solo / 2P
+Vận hành thủ công
+### Core Design
+Complete
+Chưa triển khai / playtest
+## 01. Vision & gameplay loop
+Trade Hour là vòng lặp kinh doanh trực tiếp: đưa thành quả từ Expedition vào Fabricator, phục vụ tàu, kiếm Tally và phát triển Station Ember. Fantasy: từ người sống sót tự vận hành cảng nhỏ thành người điều hành trạm giao thương phát triển.
+Expedition
+→Inventory
+→Chọn Menu
+→Material Commitment
+→Tàu đặt hàng
+→Sản xuất & phục vụ
+→Hard Closing
+→Report & Progression
+Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: bố cục nhà hàng, đơn hàng trên khách và giao diện phục vụ. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: phương thức tuyển dụng qua quảng cáo. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.
+Lấy cảm hứng từ Dave the Diver: chuyển đổi giữa khám phá và kinh doanh; thao tác trực tiếp, quản lý thời gian, tự động hóa dần bằng nhân sự sau MVP. Không sao chép nhà hàng hoặc mô phỏng thị trường phức tạp.
+## 02. Decision Register – 36 quyết định
+Đã chốt Bảng là nguồn quyết định cho handoff. Thông số ví dụ và quy tắc triển khai chưa được quyết định riêng được ghi ở phần sau.
+| ID | Decision | Kết quả | Luật thiết kế |
+| D-TRADE-01 | Production Method | A · Automatic Production | Fabricator tự chế tạo khi có đơn hợp lệ, đủ nguyên liệu; người chơi lấy và giao thành phẩm. |
+| D-TRADE-02 | Production Capacity | A · One at a Time | Một máy, một sản phẩm đang chế tạo tại một thời điểm. |
+| D-TRADE-03 | Production Facility | Dedicated Fabricator | Fabricator ở cảng, tách Workshop; không bắt buộc mọi nguyên liệu đi qua Workshop. |
+| D-TRADE-04 | Production Queue | A · FIFO | Thứ tự sản xuất theo đơn đến trước; điều phối lại nhu cầu khi giao hàng cùng loại. |
+| D-TRADE-05 | Patience Start | Khi tàu đặt hàng | Không bắt đầu đồng hồ kiên nhẫn từ buổi sáng; đề xuất đơn được đặt tại cửa neo. |
+| D-TRADE-06 | Order Cancellation | B · Finish In-progress | Hủy yêu cầu chưa sản xuất khi không còn nhu cầu; hoàn thành sản phẩm đang chế tạo, giữ thành phẩm. |
+| D-TRADE-07 | Production Duration | B · Product-specific | Mỗi sản phẩm có thời gian riêng, chưa chốt số. |
+| D-TRADE-08 | Order Quantity | A · One Unit | Mỗi tàu một đơn chính, một đơn vị sản phẩm; có thể yêu cầu dịch vụ bổ sung. |
+| D-TRADE-09 | Menu Configuration | B · Type + Quantity | Chọn loại sản phẩm và số lượng tối đa ngay trước mở bán. |
+| D-TRADE-10 | Quantity Limit | A · Hard Quantity Limit | Giữ chỗ khi nhận đơn; giải phóng khi hủy. Tổng số bán không vượt Menu. |
+| D-TRADE-11 | Material Commitment | A · Material Commitment | Nạp đủ nguyên liệu cho số suất cần chế tạo vào Fabricator khi mở Trade Hour. |
+| D-TRADE-12 | Unused Materials | A · 100% Loss | Nguyên liệu đã nạp nhưng chưa dùng mất hoàn toàn cuối phiên; không trả Tally hay vật phẩm. Thành phẩm giữ lại. |
+| D-TRADE-13 | Product Selection | A · Random Selection | Chọn ngẫu nhiên đồng đều theo loại hàng còn khả dụng; không ưu tiên sở thích, giá, nhóm thương nhân. |
+| D-TRADE-14 | Customer Demand | B · Variable Demand | Số tàu tiềm năng dao động quanh mức trung bình theo progression và số người chơi, không dự báo trước. |
+| D-TRADE-15 | Gameplay Complexity | B · Progressive Complexity | Mở khóa dần hoạt động, tránh đưa toàn bộ độ phức tạp ngay từ đầu. |
+| D-TRADE-16 | Auxiliary Activities | All Six | Waste Disposal, Cooling, Dock Reset, Recharging, Hull Repair, Diagnostics đều thuộc MVP. |
+| D-TRADE-17 | Service Requests | B · Sequential | Yêu cầu dịch vụ lần lượt trước hoặc sau giao hàng, không dồn tất cả cùng lúc. |
+| D-TRADE-18 | Service Patience | B · Phase-based | Trước giao hàng, đồng hồ đơn chính vẫn chạy. Sau giao, dịch vụ có đồng hồ riêng. |
+| D-TRADE-19 | Service Rejection | B · Manual Rejection | Có thể chủ động từ chối mà không phạt tiền/uy tín. Trước giao tiếp tục chờ hàng; sau giao tàu rời đi. |
+| D-TRADE-20 | Closing Method | A · Hard Closing | Hết giờ dừng bán, tàu rời cảng; không bắt đầu đơn mới. Thành phẩm giữ lại, nguyên liệu dư mất. |
+| D-TRADE-21 | Product Assignment | B · Interchangeable | Giao hàng đúng loại cho bất kỳ tàu nào yêu cầu; FIFO sản xuất không ép FIFO giao. |
+| D-TRADE-22 | Port Layout | B · U-shaped | Ba cửa neo đối diện Fabricator và khu bảo trì, lối đi chung ở giữa. |
+| D-TRADE-23 | Co-op Production | A · Shared Capacity | Không tăng tốc độ máy theo số người; phối hợp để khai thác công suất tốt hơn. |
+| D-TRADE-24 | Crew Recruitment | A · Recruitment | Tuyển qua hệ thống liên lạc bằng Tally; tách khỏi cứu NPC cốt truyện. |
+| D-TRADE-25 | Crew Assignment | B · Autonomous | Nhân viên tự tìm công việc phù hợp kỹ năng, không yêu cầu người chơi đặt ưu tiên. |
+| D-TRADE-26 | Crew Salary | C · Per-session | Chỉ trả lương nhân viên tham gia phiên bán. |
+| D-TRADE-27 | Crew Generation | A · Handcrafted | Nhân vật và lộ trình kỹ năng thiết kế sẵn, ứng viên được chọn từ danh sách. |
+| D-TRADE-28 | Crew Capacity | A · Fixed Slots | Số slot tùy mức phát triển cảng, không thay đổi theo số người chơi. |
+| D-TRADE-29 | Interaction Presentation | B · Contextual | UI nhỏ cạnh nhân vật/thiết bị; thời gian cảng tiếp tục chạy. |
+| D-TRADE-30 | Product Pricing | A · Fixed Pricing | Giá mỗi sản phẩm cố định; không biến động theo ngày hay cung cầu. |
+| D-TRADE-31 | Reputation System | B · Dynamic | Uy tín có thể tăng/giảm theo hiệu suất; có thể tụt hạng. |
+| D-TRADE-32 | Rank Downgrade | B · Permanent Unlock, Dynamic Demand | Current Rank ảnh hưởng cơ hội kinh doanh; Highest Rank bảo vệ quyền đã mở khóa. |
+| D-TRADE-33 | Salary Payment | B · Post-session | Thanh toán cuối phiên từ doanh thu và Tally sở hữu; phần thiếu thành nợ. |
+| D-TRADE-34 | Debt Consequences | A · Unrestricted Debt | Vẫn dùng được nhân viên khi có nợ; nợ được tích lũy và thanh toán bằng thu nhập tương lai. |
+| D-TRADE-35 | Crew MVP Scope | A · Manual-only MVP | Crew Management, AI, lương và nợ chuyển sang Post-MVP. |
+| D-TRADE-36 | Difficulty Philosophy | B · Balanced Pressure | Có thời gian kiểm soát và cao điểm xen kẽ; tối ưu doanh thu là phần thưởng cho thành thạo. |
+## 03. Menu, Inventory & Material Commitment
+Chọn Menu ngay trước Trade Hour, không có dự báo hoặc preorder. Mỗi loại có giới hạn số bán. Mở bán khi tổng nguyên liệu đủ, trừ kho một lần. Không sản xuất trước phiên; sản xuất khi có nhu cầu.
+Đề xuất sử dụng thành phẩm tồn trước, chỉ nạp nguyên liệu cho phần còn thiếu. Ví dụ Menu 10 A, tồn kho 3 A thì nạp 7 suất. Nguyên liệu không nạp an toàn; thành phẩm không bán vẫn giữ. Không đánh đồng mẫu sống/cage với vật liệu nạp máy: quy tắc hàng sống cần nghiên cứu riêng.
+3 tồn kho7 suất chế tạo mới
+Chưa chốt giới hạn số loại Menu, số ô output hay công thức vật phẩm. 4 loại và 3 ô là baseline thử nghiệm, không phải luật cuối cùng.
+## 04. Production, Orders & Patience
+Tàu đặt hàng
+→Giữ chỗ Menu
+→Kiểm tra thành phẩm
+→FIFO nếu thiếu
+→Fabricator
+→Output
+→Giao đúng loại
+→Quyết toán
+| Tình huống | Quy tắc |
+| Tàu đến | Chọn ngẫu nhiên đồng đều theo loại hàng khả dụng; nếu hết hàng hoặc hết slot đã đặt, loại khỏi tập chọn. |
+| Đơn bị hủy khi đang chờ | Hủy yêu cầu sản xuất dư; nếu còn khách cần loại đó, giữ nhu cầu phù hợp. |
+| Đơn bị hủy khi đang chế tạo | Tiếp tục chế tạo, không hoàn nguyên liệu. |
+| Sản phẩm đã hoàn tất | Giao cho bất kỳ khách cùng yêu cầu hoặc đưa về kho cuối phiên. |
+| Giao khác thứ tự sản xuất | Ghi nhận đơn được giao, cập nhật queue để không sản xuất trùng; giữ FIFO của các công việc còn hợp lệ. |
+| Kiên nhẫn | Bắt đầu khi đặt đơn; đề xuất lúc đã neo, không tính thời gian chờ ngoài. |
+| Giao đúng loại | Ghi nhận doanh thu ngay, tip phụ thuộc thời gian; một đơn chỉ quyết toán một lần. |
+| Giao sai loại | Không nhận, không mất sản phẩm. |
+| Đang cầm thành phẩm | Đề xuất một đơn vị, không phạt tốc độ; nếu khách rời đi thì chuyển khách khác hoặc đặt lại quầy. |
+FIFO là thứ tự chế tạo, không phải thứ tự giao. Một thành phẩm A có thể cứu đơn A sắp hết kiên nhẫn dù ban đầu được sản xuất cho tàu khác.
+## 05. Bảy hoạt động gameplay
+| Hoạt động | Vai trò | Tương tác đề xuất |
+| Product Delivery | Core | Lấy một thành phẩm từ quầy, đi đến tàu và giao đúng loại. |
+| Waste Disposal | Maintenance | Chất thải tăng theo sản phẩm hoàn tất; đầy thì chặn sản xuất tiếp. Nén chất thải thủ công; không nhận tài nguyên/Tally. |
+| Fabricator Cooling | Maintenance | Nhiệt tăng theo thời gian chạy; cao làm chậm, quá nhiệt tạm dừng; tự nguội khi nghỉ. Giữ tương tác làm mát. |
+| Dock Reset | Maintenance | Một số tàu rời đi cần reset khóa neo trước khi nhận tàu tiếp theo; giữ nút ngắn. |
+| Ship Recharging | Paid Service | Căn thời điểm giữ/thả tại vùng mục tiêu. Không cần mô phỏng điện toàn trạm ở MVP. |
+| Hull Repair | Paid Service | Xử lý các điểm hư hỏng được đánh dấu. |
+| Ship Diagnostics | Paid Service | Chọn module bất thường, độc lập với sửa chữa. |
+Ba hoạt động bảo trì hỗ trợ throughput, ba dịch vụ bổ sung tạo doanh thu. Tất cả mở khóa dần, không nhất thiết cùng xuất hiện trong tutorial. Ngưỡng nhiệt, tần suất reset và thao tác cụ thể chưa chốt. Cần kiểm tra Cooling và Waste không trùng lặp cảm giác chơi.
+## 06. Sequential services & phase-based patience
+Tàu đặt hàng
+→Có thể yêu cầu dịch vụ trước giao
+→Giao sản phẩm
+→Có thể yêu cầu dịch vụ sau giao
+→Rời cảng
+| Tình huống | Hệ quả |
+| Dịch vụ trước giao | Không tạm dừng kiên nhẫn của đơn chính. |
+| Dịch vụ sau giao | Bắt đầu đồng hồ dịch vụ riêng; thất bại không xóa doanh thu sản phẩm. |
+| Từ chối trước giao | Không phạt, tàu tiếp tục chờ sản phẩm. |
+| Từ chối sau giao | Không phạt, tàu rời đi; có thể phải reset neo. |
+| Dịch vụ thất bại | Đề xuất chỉ trừ Reputation khi đã nhận cam kết; chưa chốt cách phân biệt nhận/từ chối trong UI. |
+Đề xuất prototype: tối đa một yêu cầu trước và một yêu cầu sau giao, cả ba loại dịch vụ có thể xuất hiện ở hai giai đoạn. Không phải giới hạn đã được duyệt.
+## 07. Port layout & Co-op
+Final Functional Layout: U-shaped, 3 cửa neo MVP. Kích thước và khoảng cách cần Greybox. Player 1 và 2 có thể đổi việc tự do.
+| Tiêu chí | Linear | U-shaped | Central Hub |
+| Dễ triển khai | 5 | 4 | 3 |
+| Quan sát | 5 | 5 | 3 |
+| Chiều sâu di chuyển | 2 | 4 | 5 |
+| Solo | 4 | 5 | 4 |
+| Co-op | 3 | 5 | 5 |
+| Mở rộng | 3 | 4 | 5 |
+| Tổng (đánh giá sơ bộ) | 22/30 | 27/30 | 25/30 |
+Giữ trong cùng một khung camera nếu khả thi; thao tác dịch vụ ngay tại dock, thiết bị bảo trì sát Fabricator, không chặn đường nhau. Không tạo chướng ngại chỉ để kéo dài thời gian đi lại. Chia việc tự nhiên, không class/role cố định; kho, Tally và Menu dùng chung. Solo có thể tạm dừng, Co-op không dừng toàn phiên khi một người thao tác.
+## 08. Economy & balancing
+| Thông số thử nghiệm | Solo | Co-op 2P |
+| Trade Hour tối đa | 300s | 300s |
+| Cửa sổ tàu xuất hiện | 225s | 225s |
+| Số tàu trung bình | 25 | 34 |
+| Dao động nhu cầu | ±15% | ±15% |
+| Cửa neo | 3 | 3 |
+| Fabricator | 1 | 1 |
+| Thời gian chế tạo mẫu | 3–8s | 3–8s |
+| Số loại Menu mẫu | 4 | 4 |
+Không giữ số liệu simulation cũ 25/55 làm cân bằng mới. Các giá trị trên chỉ là điểm bắt đầu kiểm chứng. Công suất chia sẻ, không tăng tốc máy khi Co-op.
+Interactive simulator
+### Production Capacity
+Kiểm tra giới hạn một Fabricator theo thời gian và tỷ lệ hữu dụng.
+Thời lượng phiên300sThời gian chế tạo trung bình6sTỷ lệ thời gian hữu dụng80%40 sản phẩm
+Không tính hàng tồn, khoảng cách, giờ đến, kiên nhẫn hoặc service; không phải throughput thực tế.
+| Sản phẩm mẫu | Giá bán | Chế tạo | Giá trị nguyên liệu quy ước | Tally/s |
+| Thùng hợp kim | 60 T | 4s | 30 | 15 |
+| Mạch điện | 100 T | 7s | 45 | 14,29 |
+| Thiết bị công nghệ | 180 T | 15s | 85 | 12 |
+Hợp kim15 T/s
+Mạch điện14.29 T/s
+Thiết bị12 T/s
+Ví dụ minh họa, không phải danh sách sản phẩm chính thức. Giá trị nguyên liệu là điểm quy ước chứ không phải Tally đã chi.
+Fixed Pricing. Lựa chọn sản phẩm cân nhắc giá, nguyên liệu, thời gian chế tạo, chất thải và nhiệt. Bán một loại sản phẩm được phép, không phải exploit. Tip và dịch vụ không thay thế nguồn thu từ sản phẩm.
+Interactive simulator
+### Menu Investment Simulator
+Giả định một loại sản phẩm, giá 60 Tally, 3 nguyên liệu mỗi suất, không có tồn kho cuối phiên.
+Số lượng đưa vào Menu30Tàu tiềm năng25Tỷ lệ hoàn thành đơn90%22 sản phẩm bán
+Giả định đơn chưa bán đều chưa sản xuất, không có thành phẩm giữ lại; không tính tip, dịch vụ, lương.
+### Revenue structure – mục tiêu đề xuất
+Bán sản phẩm 65%
+Tip 15%
+Dịch vụ 20%
+Giả thuyết phân bổ doanh thu khi đã mở dịch vụ, không phải dữ liệu đo hoặc tỷ lệ bắt buộc.Tally
+→Expedition Gear / Station & Port / Crew
+→Nâng cao năng lực
+→Chuyến đi & phiên bán sau
+## 09. Reputation & Port Progression
+Dynamic Reputation: điểm tăng hoặc giảm khi kết toán cuối Trade Hour (đề xuất). Current Rank ảnh hưởng nhu cầu/cơ hội, Highest Rank bảo vệ mở khóa vĩnh viễn. Duy trì mức nhu cầu tối thiểu ở RP 0 để phục hồi.
+| Hành động | Điểm đề xuất |
+| Giao hàng thành công | Tăng |
+| Giao nhanh | Thưởng thêm |
+| Dịch vụ thành công | Tăng |
+| Không giao được đơn đã nhận | Giảm |
+| Đã nhận dịch vụ nhưng không hoàn thành | Giảm |
+| Từ chối dịch vụ / bỏ Trade Hour / tàu chưa tiếp nhận / hết Menu | Không đổi |
+| Current Rank | Highest Rank |
+| Số tàu, cơ hội gặp thương nhân cao cấp, tần suất yêu cầu dịch vụ | Quyền tiếp cận sản phẩm, dịch vụ, thiết bị, nâng cấp, nhân viên, Crew Slots |
+Rank, ngưỡng điểm, cách tính thưởng nhanh, mức phạt và tần suất dịch vụ chưa chốt. Không áp dụng lại sở thích hàng hóa cũ hay giá thay đổi.
+Interactive simulator
+### Dynamic Reputation Simulator
+Ví dụ điểm: +2/đơn thành công, +1/giao nhanh, +1/dịch vụ thành công, −4/đơn thất bại.
+RP đầu phiên140Đơn thành công20Đơn giao nhanh12Đơn thất bại5Dịch vụ hoàn thành8180 RP
+Ngưỡng thử nghiệm 0 / 70 / 150 / 300 / 500; chưa tính dịch vụ thất bại, không phải balancing chính thức.
+## 10. Crew Management – POST-MVP
+Không thuộc MVPTuyển dụng qua liên lạc bằng Tally, ứng viên lấy từ danh sách thiết kế sẵn; Story NPC giải cứu vẫn độc lập. Tuyển, đào tạo và chọn đội hình tạo chiều sâu quản lý. NPC tự động chọn công việc dựa trên kỹ năng, không cần đặt ưu tiên.
+Ảnh tham chiếu không tải được trong trình duyệt. Mở ảnh gốc.
+Dave the Diver: phương thức tuyển dụng qua quảng cáo. · Nguồn ảnh · Ảnh game tham chiếu, không phải asset The Novent.Kiếm Tally
+→Đăng tuyển
+→Chọn ứng viên
+→Tuyển
+→Đào tạo
+→Chọn đội hình
+→Tự động hóa
+| Archetype đề xuất | Kỹ năng tiềm năng |
+| Cargo Specialist | Giao hàng, reset dock |
+| Maintenance Specialist | Waste Disposal, Cooling |
+| Service Specialist | Recharging, Hull Repair, Diagnostics |
+| Generalist | Nhiều nhóm công việc, chuyên môn không vượt trội |
+| Thuộc tính đề xuất | Ảnh hưởng |
+| Mobility | Tốc độ di chuyển |
+| Efficiency | Tốc độ thao tác |
+| Proficiency | Chất lượng dịch vụ |
+| Special Skills | Công việc đã mở khóa |
+| Level | Tiến triển đào tạo |
+Đề xuất: đăng thông báo, nhận ứng viên ngày sau, phí tuyển và đào tạo; cấp cảng mở slot cố định, không phụ thuộc số người chơi. Nhân viên chỉ nhận lương khi làm phiên bán, trả cuối phiên. AI có thể tự đánh giá mức khẩn cấp và khoảng cách; chia sẻ hệ thống task và xác nhận tương tác của người chơi.
+Các tên nhân viên, chỉ số, số cấp, số slot, phí, tỷ lệ xuất hiện ứng viên và thứ tự kỹ năng chưa chốt. Không cam kết tự động hóa hoàn toàn hay số lượng nhân viên cụ thể.
+Interactive simulator
+### Crew Payment Simulator
+Post-session payment với Unrestricted Debt: không đủ tiền thì phát sinh nợ, vẫn có thể thuê nhân viên.
+Tally đầu phiên100 TDoanh thu phiên180 TLương phiên350 TNợ cũ0 T70 T nợ
+Đề xuất thanh toán gộp nghĩa vụ cũ và mới; không lãi suất, không tịch thu tài sản, không khóa sử dụng nhân viên. Quy tắc ưu tiên trả nợ cụ thể còn cần kiểm chứng.
+## 11. Trade Hour UI/UX
+Bốn màn hình chính: Preparation, Trade HUD, Contextual Interaction, Trade Report. Không dự báo khách. Không đóng băng thế giới trong minigame. Giao diện và NPC không che thông tin thiết yếu.
+Interactive wireframe
+### Trade Preparation
+Station Ember · 2.450 T · Product Menu
+| Sản phẩm mẫu | Giá | Số lượng |
+| Thùng hợp kim | 65 T |  |
+| Mạch điện | 95 T |  |
+| Nước tinh khiết | 45 T |  |
+| Mẫu sinh học | 120 T |  |
+Số sản phẩm chuẩn bị22
+Doanh thu tối đa từ sản phẩm1625 T
+Nguyên liệu đã nạp không thể thu hồi sau mở bán.
+OPEN TRADE · PreviewMVP không có Crew tab. Mô hình UI, chưa kết nối kho hoặc mở phiên game.
+### Trade HUD
+HUD wireframe: thời gian, Tally, loại đơn và kiên nhẫn tại tàu. Hai player là ví dụ Co-op.
+| Vị trí | Thông tin |
+| Trên màn hình | Thời gian còn lại, Tally kiếm được |
+| Trên tàu | Order bubble, patience, service request |
+| Fabricator | Tiến độ sản xuất, trạng thái máy |
+| Output | Thành phẩm sẵn sàng |
+| Thiết bị bảo trì | Nhiệt, chất thải |
+| Dock | Trạng thái neo và reset |
+### Contextual interaction
+### Ship Recharging
+Căn thời điểm truyền năng lượng.
+### Hull Repair
+Xử lý điểm hư hỏng.
+### Ship Diagnostics
+NAVPOWERCOMMSPROPRADARCTRL
+Chọn module bất thường.
+### Waste Disposal
+Khoang chất thải: 75%
+Nén chất thải thủ công.
+Wireframe đề xuất, không phải thiết kế minigame đã nghiệm thu.
+### Trade Report
+### Tally sau lương
+1.580 T
+Ví dụ post-MVP
+### Khách mua hàng
+22/26
+Ví dụ phiên bán
+| Financial Summary | Tally |
+| Product Revenue | +1.400 |
+| Product Tips | +180 |
+| Service Revenue | +240 |
+| Crew Salary (post-MVP) | −240 |
+2226
+Đã bánThành phẩm giữ lạiSuất nguyên liệu bị mất
+| Service Performance | Hoàn thành / yêu cầu |
+| Recharging | 6/8 |
+| Hull Repair | 3/5 |
+| Diagnostics | 4/4 |
+Dữ liệu report giả định. MVP bỏ lương/nợ. Thu nhập sau lương không phải lợi nhuận kinh tế đầy đủ vì chưa quy đổi giá trị nguyên liệu. Report cũng cần hiển thị biến động RP, hàng tồn và thất bại.
+## 12. System edge cases & hard closing
+| ID | Trường hợp | Xử lý đề xuất / đã chốt |
+| EC-01 | Tồn kho từ phiên trước | Ưu tiên tồn kho; chỉ nạp nguyên liệu cho phần thiếu. Tồn vẫn tính vào quota Menu. |
+| EC-02 | Công thức dùng chung nguyên liệu | Tính tổng theo tất cả sản phẩm; kiểm tra toàn kho trước khi mở bán; không trừ trùng. |
+| EC-03 | Hủy đơn | Giữ thành phẩm đã hoàn tất; hoàn thành sản phẩm đang chế tạo, hủy job dư chưa bắt đầu. |
+| EC-04 | Hard Closing | Hủy đơn chờ, không nhận khách hay job mới. Đề xuất hoàn tất job đang chạy trong quyết toán, giữ sản phẩm, tiêu hủy phần nguyên liệu chưa dùng. Đơn đã nhận nhưng chưa giao tính thất bại. |
+| EC-05 | Thiếu tiền trả lương | Post-MVP: nợ không khóa nhân viên theo D-34; supersedes đề xuất Crew Suspension. |
+| EC-06 | Tương tác đồng thời | Host xác nhận lấy/giao/hoàn tất một lần; NPC đang đi chưa khóa cứng, khi thực hiện thì khóa tương tác. |
+| EC-07 | Mất kết nối | Đề xuất giải phóng nhiệm vụ sau reconnect timeout, trả thành phẩm về quầy/kho chờ; không đổi số tàu giữa phiên. Host exit theo session/save toàn game. |
+| EC-08 | Exploit | Kiểm tra transaction nguyên liệu, hàng, Tally và RP; ngăn nhận thưởng trùng hoặc rollback có lợi. Không coi menu một loại là exploit. |
+Hết giờ
+→Tàu rời đi
+→Hủy job chờ
+→Kết toán job đang chạy
+→Hàng về kho
+→Hủy nguyên liệu dư
+→Report / save
+Luồng kết toán job đang chạy và cơ chế lưu atomically là đề xuất triển khai, chưa chốt riêng. Không tự động coi toàn bộ Edge Cases là quyết định đã được phê duyệt.
+Interactive simulator
+### Shared Material Allocation
+Kho ví dụ có 30 Metal Scrap, ba công thức dùng chung.
+Product A · 3 Scrap4Product B · 2 Scrap2Product C · 5 Scrap226/30 Scrap
+Mô hình minh họa, không phải dữ liệu playtest.
+## 13. MVP Scope & implementation order
+### Core Prototype
+Ba sản phẩm mẫu, Menu và commitment, Fabricator FIFO, giao hàng, kiên nhẫn, nhu cầu biến động, Waste Disposal, U-shaped 3 dock, hard closing và báo cáo cơ bản. Solo/2P.
+### Feature Complete MVP
+Thêm 5 hoạt động phụ còn lại, dịch vụ theo giai đoạn, fixed pricing, Dynamic Reputation, tồn kho, contextual UI, kiểm thử Co-op. Tất cả 7 hoạt động trong phạm vi.
+### POST-MVP
+Crew Recruitment, Training, Slots, AI, salary/debt, tự động hóa, mở rộng cảng nâng cao, Co-op 3–4P.
+Inventory & Product Data
+→Menu
+→Order Management
+→Fabricator
+→Delivery & Services
+→Economy & Reputation
+Chuẩn bị kiến trúc Shared Task / Interaction System để bổ sung Crew sau. Không triển khai AI nhân viên trong MVP. Không biến hệ thống nhân sự thành phụ thuộc bắt buộc cho nghiệm thu MVP.
+## 14. Acceptance Criteria & playtest
+### Functional Acceptance
+0/21
+### Preparation & Inventory
+Không thể phân bổ nguyên liệu vượt kho.Không dùng trùng nguyên liệu giữa công thức.Chỉ trừ nguyên liệu khi xác nhận mở bán.Thành phẩm tồn kho được ưu tiên sử dụng.
+### Production & Delivery
+Chỉ sản xuất khi có nhu cầu hợp lệ.Một sản phẩm tại một thời điểm, FIFO.Giao bất kỳ tàu nào yêu cầu đúng loại.Hủy đơn không nhân đôi hoặc mất thành phẩm ngoài quy định.
+### Customer & Services
+Tàu chỉ yêu cầu sản phẩm trong Menu còn khả dụng.Kiên nhẫn đúng từng giai đoạn.Có thể chủ động từ chối dịch vụ.Cả sáu hoạt động phụ vận hành đúng chức năng.
+### Economy & Reputation
+Doanh thu và tip chỉ ghi nhận một lần.Nguyên liệu cam kết chưa dùng bị tiêu hủy.RP tăng giảm đúng kết quả phục vụ.Tụt Rank không mất nội dung đã mở khóa.
+### Multiplayer & Closing
+Hai người không lấy cùng thành phẩm.Không nhận thưởng hai lần từ một đơn.Mất kết nối không mất/nhân đôi tài nguyên trái luật.Hard Closing kết thúc đúng quy định.Report khớp kho, Tally và RP.Checklist tương tác để kiểm tra build; hiện chưa có kết quả kiểm thử. Tick trong trình duyệt không thay đổi trạng thái thiết kế.
+| Experience Acceptance | Mục tiêu |
+| Engagement | Có việc có ý nghĩa, không đứng chờ thường xuyên. |
+| Decision Making | Cân nhắc giao, bảo trì, dịch vụ. |
+| Readability | Nhìn nhanh tàu sắp rời và máy gặp sự cố. |
+| Fairness | Hiểu nguyên nhân thất bại, không bị giới hạn máy khiến đơn bất khả thi. |
+| Mastery | Cải thiện nhờ thao tác, kinh nghiệm, chiến thuật. |
+| Cooperation | Cả hai người đều có việc, phối hợp có giá trị. |
+| Playtest metric | Mục tiêu thử nghiệm |
+| Trade Duration | 180–300s |
+| Order Completion Rate | 85–100% trên đơn đã nhận |
+| Player Idle Time | <20% |
+| Fabricator Utilization | 65–90% |
+| Material Waste Rate | <15% |
+| Optional Service Completion | 50–85% |
+| Revenue Mix | 65% sản phẩm / 15% tip / 20% dịch vụ |
+Chỉ là giả thuyết cho người chơi đã quen cơ chế và cảng đã mở dịch vụ; không dùng như ngưỡng nghiệm thu cứng. Cần đo từng player trong Co-op.
+### Workload distribution
+Giao hàngSolo 35% · Co-op mỗi người 30%
+Bảo trìSolo 20% · Co-op mỗi người 20%
+Dịch vụSolo 20% · Co-op mỗi người 25%
+Di chuyển khácSolo 15% · Co-op mỗi người 15%
+ChờSolo 10% · Co-op mỗi người 10%
+Phân bổ thời gian giả định, không tính trùng nhóm. Chưa playtest.
+| ID | Kịch bản |
+| PT-01 | Solo chỉ giao hàng |
+| PT-02 | Solo đầy đủ hoạt động |
+| PT-03 | Co-op 2P |
+| PT-04 | Menu một loại |
+| PT-05 | Menu nhiều loại |
+| PT-06 | Sản phẩm chế tạo chậm |
+| PT-07 | Chuẩn bị thừa nguyên liệu |
+| PT-08 | Reputation thấp |
+| PT-09 | Reputation cao |
+| PT-10 | Nhiều phiên liên tục |
+## 15. Difficulty & pending validation
+Balanced Pressure: nhịp áp lực dao động, không quá thư giãn cũng không liên tục hỗn loạn. Thất bại phải dễ hiểu, người chơi có thể cải thiện bằng kỹ năng. Không tạo áp lực chiến đấu hay sinh tồn kiểu Expedition.
+Đường cong áp lực minh họa, không phải dữ liệu thực tế.
+| Rủi ro | Hướng kiểm chứng |
+| Nút thắt Fabricator | Throughput, queue, thời gian chờ và đơn khả thi. |
+| Waste và Cooling trùng lặp | Playtest từng hoạt động, kiểm tra quyết định ưu tiên. |
+| Material waste bất công | Dao động nhu cầu và tỷ lệ lãng phí. |
+| Co-op thiếu việc | Idle time mỗi người, phân công và khả năng hỗ trợ. |
+| RP giảm liên tục | Demand floor, khả năng phục hồi. |
+| Nợ bị lợi dụng (sau MVP) | Thanh toán, tích lũy và khả năng phục hồi, không tự ý thêm hình phạt. |
+| Hard Closing / save | Đảm bảo quyết toán nhất quán và không nhân đôi. |
+## 16. Handoff: thay đổi GDD/TDD & nội dung chưa chốt
+| Thiết kế cũ | Baseline mới |
+| Menu sáng, dự báo, đặt trước | Menu ngay trước Trade Hour; bỏ dự báo và preorder. |
+| Đóng gói toàn bộ trước phiên | Fabricator theo đơn. |
+| Ưu tiên sở thích, trọng số theo hàng | Random Selection đồng đều theo loại khả dụng. |
+| Gas Refilling | Sáu hoạt động phụ mới. |
+| Hàng đóng gói dư giữ lại | Chỉ thành phẩm giữ; nguyên liệu đã nạp chưa dùng bị mất. |
+| Port Rank chỉ tăng | Dynamic Reputation + Highest Rank permanent unlock. |
+| 25/55 tàu / mô phỏng cũ | Cần mô phỏng lại, không dùng KPI cũ như kết quả mới. |
+| Mở hoặc skip trade khóa airlock | Daily Loop mới có Night Expedition thay thế. |
+Content Design & Balancing: Product Database, Merchant Database, công thức, giá, thời gian, heat/waste, service rewards, tip, mức nhu cầu, mở khóa, rank, progression, Crew Database post-MVP, kinh tế toàn game, Greybox và playtest. Cần rà soát luồng hàng sống, output buffer, atomic save, reconnect và sự kiện cuối phiên trước khi triển khai.
+Core Design hoàn thành 36 quyết định; chưa sửa GDD/TDD, chưa chốt mọi tham số, chưa nghiệm thu hoặc playtest. Không mở rộng hệ thống ở giai đoạn này.
+← 04 · StationVề mục lục →
+The Novent · Tổng hợp quyết định trong phiên nghiên cứu. Sơ đồ và số liệu ví dụ không phải kết quả đo thực tế. Ảnh tham chiếu bên ngoài cần kết nối mạng; các phần còn lại chạy offline. Không thay đổi tài liệu gốc.

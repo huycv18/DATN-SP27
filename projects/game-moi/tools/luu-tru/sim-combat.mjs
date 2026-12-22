@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// LƯU TRỮ đợt 14 (2026-12-23): theo luật đã gỡ, kết quả hết hiệu lực (P-GDM-06). Xem README.md cùng thư mục.
 // Sim combat (GD-030 mục 4), theo "Đề sim combat cho gd-tech" ở combat-driftlife.md: S1 phần Oxy mất mỗi trận, S2 phần thời gian, S3, S4.
 // Chạy: node projects/game-moi/tools/sim-combat.mjs [--seed 1] [--lan 2000] [--ra <file.md>]
 // Mô hình một trận: N người cùng đánh một con từ lúc giao chiến. Hạ: mọi người bắn Lao từ. Bắt: cỡ S dùng Súng lưới,
@@ -8,7 +9,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rngTu, phanVi, tb, vn, pt, soVn, docKhoi, bangMd, docHeSoDai, dauChay } from './lib.mjs';
+import { rngTu, phanVi, tb, vn, pt, soVn, bangMd, dauChay } from '../lib.mjs';
+import { docKhoi, docHeSoDai } from './doc-khoi.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GDD = join(HERE, '..', 'gdd', 'he-thong');

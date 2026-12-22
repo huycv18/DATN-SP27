@@ -15,3 +15,5 @@ STT	Description	Planned-In	In Charge	Done-In	Status	Updated	Update Details	Note
 14	Sim chuyến và giờ giao thương, schema dữ liệu, yêu cầu đồng bộ co-op, event	Đợt 2	gd-tech	Đợt 2	Done	20/11/2026	gdd/he-thong/ky-thuat.md, tools/ có selftest	QA ĐẠT
 15	Review chéo toàn bộ GDD, MVP Criteria Checklist	Đợt 3	gd-qa	Đợt 4	Done	20/11/2026	Mỗi GDD một phiếu QA ĐẠT, validator 0 lỗi	Hoàn tất sau vòng chấm lại việc người chơi
 16	Chuyển GDD sang TSV theo khuôn và dán 25 tab Sheet GDD, đối chiếu 0 dòng lệch	Đợt 5	GDM, mọi vai giữ tab		Doing	20/11/2026	Mỗi tab đối chiếu 0 dòng lệch, phiếu QA ở qa/	Đang dán từng tab
+17	Cập nhật toàn bộ GDD theo gói bàn giao 22/12	Đợt 14	GDM, mọi vai		Doing	23/12/2026	gdd/README.md, config/	Kết quả sim cũ hết hiệu lực
+18	Bộ số chương 1 và mô phỏng cân bằng	Đợt 14	GDM		Doing	23/12/2026	config/chuong-1/, tools/ket-qua/sim-chuong-1.md	Số đề xuất, chờ chơi thật

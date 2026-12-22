@@ -1,7 +1,7 @@
 1. TÓM TẮT CỐT TRUYỆN							
 STT	Giai đoạn	Diễn biến	Chương				Phiên bản
 1	Tỉnh dậy	Nguyễn Việt tỉnh dậy khỏi giấc ngủ đông. Trạm Ember đang trôi giữa xác Cradle, con tàu mẹ chở đoàn di cư rời Trái Đất đi Solace	1				MVP
-2	Sửa trạm	Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm	1 và 2				MVP một phần
+2	Sửa trạm	Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm. Muốn chạy lại động cơ, cả nhóm phải hạ Scrapmaw để lấy cái lõi nó đang giữ	1 và 2				MVP một phần
 3	Gặp The Wardens	Họ lần theo tọa độ cũ thì gặp The Wardens đang phong tỏa bãi vỡ	3				Sau MVP
 4	Cứu Sevra	Cả nhóm cứu Sevra Ilvane, người thừa kế của Sennar đang giả làm thương nhân	3				Sau MVP
 5	Lời nói dối của Daskel	Sevra kể Daskel đã lật đổ cha cô, rồi dùng hồ sơ khảo sát giả để dụ Cradle vào ổ phục kích	3 và 4				Sau MVP
@@ -28,48 +28,48 @@ STT	Thời điểm	Việc xảy ra					Phiên bản
 							
 3. NĂM CHƯƠNG (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mục tiêu người chơi	Map nhánh có truyện	Người vớt	Đóng chương khi	Phạm vi	Phiên bản
-1	Chương 1. Tỉnh dậy	Hãm trôi và neo Ember, vớt hai người đầu tiên, sửa cảng, bán chuyến hàng đầu, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
-2	Chương 2. Không cô độc	Phá vây cho Lantern, đưa về Nhà sinh học và Hoa tiêu, học nuôi và bắt sống Driftlife cỡ M, tìm hiểu vì sao các trạm con vỡ	Station Lantern, Station Wick	Amara, Rafa	Thấy vết phá từ ngoài vào, mở Vùng trung tâm	Sau MVP	Sau MVP
+1	Chương 1. Tỉnh dậy	Hãm trôi và neo Ember, cứu Ingrid rồi Linh, sửa cảng, giao đơn hàng đầu tiên, hạ Scrapmaw lấy lõi cho động cơ, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Lắp xong động cơ giai đoạn 1 (cần van tiết lưu, lõi của Scrapmaw và vật liệu), bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
+2	Chương 2. Không cô độc	Phá vây cho Lantern, đưa về Nhà sinh học và Hoa tiêu, học nuôi và bắt sống loài Driftlife khó hơn, tìm hiểu vì sao các trạm con vỡ	Station Lantern, Station Wick	Amara, Rafa	Thấy vết phá từ ngoài vào, mở Vùng trung tâm	Sau MVP	Sau MVP
 3	Chương 3. Kẻ canh giữ	Vào Vùng trung tâm, tới Veyl Waypost và The Raft, đón Trưởng cảng, biết ai đã đánh Cradle, cứu một thương nhân khỏi tay The Wardens	Veyl Waypost, The Raft, Station Flint	Yusuf	Cứu Sevra khỏi toán bắt cóc của The Wardens, Sevra lộ danh tính	Sau MVP	Sau MVP
-4	Chương 4. Tâm vụ nổ	Vào trong Cradle lấy bằng chứng của chính loài người, xem đường tới Solace có thật không	Cradle Interior	Không	Hộp ghi hành trình xác nhận Solace là mồi. Kiện tin mật đầu tiên tới The Kindling	Sau MVP	Sau MVP
+4	Chương 4. Tâm vụ nổ	Vào trong Cradle lấy bằng chứng của chính loài người, xem đường tới Solace có thật không	Cradle Interior	Không	Hộp ghi hành trình xác nhận Solace là mồi. Gói tin mật đầu tiên tới The Kindling	Sau MVP	Sau MVP
 5	Chương 5. Rời neo	Đưa Sevra về căn cứ của The Kindling, giữ đường dây tin thông suốt, đánh Warden Rig khi cách mạng nổ ra, lấy bản đồ sao thật, sửa xong động cơ chính và rời neo	Warden Rig	Không	Daskel thua ở Warden Rig, Sevra lên nắm quyền và trao tọa độ hành tinh thật. Ember rời neo	Sau MVP	Sau MVP
 							
 4. MỐC TRUYỆN (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mốc	Điều kiện	Nơi diễn ra	Mở ra	Phạm vi	Phiên bản
-1	1	Tỉnh dậy	Bắt đầu game	Ember, buồng ngủ đông	Cửa khí, Vành đai ngoài	MVP	MVP
-2	1	Hãm trôi và neo	Khoang neo hoạt động	Ember	Trạm ngừng xoay, lối vào Station Cinder	MVP	MVP
+1	1	Tỉnh dậy	Bắt đầu game	Ember, buồng ngủ đông	Cửa khí, Vành đai ngoài. Trang bị đầu là Plasma Tether và Mining Drill	MVP	MVP
+2	1	Hãm trôi và neo	Khoang neo hoạt động	Ember	Trạm ngừng xoay, lối vào khu Ingrid của Station Cinder	MVP	MVP
 3	1	Một trạm khác	Tới lối vào Station Cinder	Station Cinder, khu ngoài	Vật truyện của Station Cinder hiện ra	MVP	MVP
-4	1	Người đầu tiên	Buồng của Ingrid đã qua cửa khí của Ember	Ember	Ingrid vào khu hồi sức, tỉnh vào đầu ngày kế tiếp và giao quest sửa xưởng	MVP	MVP
-5	1	Xưởng sáng đèn	Xưởng hoạt động	Ember, xưởng	Xưởng chế được Bộ kích nguồn và Súng lưới cho loài nhỏ	MVP	MVP
-6	1	Người thứ hai	Buồng của Linh đã qua cửa khí của Ember	Ember	Linh vào khu hồi sức, tỉnh vào đầu ngày kế tiếp và giao quest sửa khoang liên lạc và cảng	MVP	MVP
-7	1	Lời gọi đầu tiên	Khoang liên lạc và cảng đều hoạt động	Ember, khoang liên lạc	Khoang liên lạc, cảng, shop. Tàu Loose Bolt vào lịch từ ngày kế tiếp	MVP	MVP
-8	1	Tàu đầu tiên	Ngày kế tiếp sau Lời gọi đầu tiên và tàu Loose Bolt của Tikko cập bến	Ember, bến 1	Giờ giao thương (kiểu chơi mới)	MVP	MVP
-9	1	Sóng của Lantern (đóng chương)	Đủ số giờ giao thương đã xong theo ngưỡng chương 1, và động cơ chính đã lắp giai đoạn 1	Ember, khoang liên lạc	Vành đai trong, lối vào Station Lantern, chương 2	MVP	MVP
+4	1	Người đầu tiên	Buồng của Ingrid đã về tới Ember	Ember	Ingrid tỉnh ngay trong ngày và giao quest sửa xưởng	MVP	MVP
+5	1	Xưởng sáng đèn	Xưởng hoạt động	Ember, xưởng	Xưởng chế được Bộ kích nguồn, mở Thermal Cutter và Salvage Cutter	MVP	MVP
+6	1	Người thứ hai	Buồng của Linh đã về tới Ember	Ember	Linh tỉnh ngay trong ngày và giao quest sửa khoang liên lạc và cảng	MVP	MVP
+7	1	Lời gọi đầu tiên	Khoang liên lạc và cảng đều hoạt động	Ember, khoang liên lạc	Khoang liên lạc, cảng, shop. Phiên hướng dẫn giờ giao thương với tàu Loose Bolt của Tikko, mở được ngay trong ngày nếu đang là buổi tối	MVP	MVP
+8	1	Đơn đầu tiên	Giao thành công đơn hướng dẫn đầu tiên cho Tikko	Ember, cảng	Tikko kể manh mối về Scrapmaw, mở khu Scrapmaw trong Station Cinder, van tiết lưu ở shop, chuyến đêm	MVP	MVP
+9	1	Sóng của Lantern (đóng chương)	Động cơ chính đã lắp giai đoạn 1, cần van tiết lưu, lõi lấy từ Scrapmaw và vật liệu	Ember, khoang liên lạc	Vành đai trong, lối vào Station Lantern, chương 2	MVP	MVP
 10	2	Đèn của Lantern	Tới lối vào Station Lantern	Station Lantern, vành ngoài	Trận Tempest Gulper đang vây bến cập. Vật truyện của Station Lantern hiện ra	Sau MVP	Sau MVP
-11	2	Phá vây	Trận Tempest Gulper xong (hạ hoặc xua)	Station Lantern, lõi trạm	Cửa cập mở. Gặp Odile Laurent, Bram, Amara. Odile ra điều kiện cho Amara đi. Tàu Lamplighter của Bram vào lịch từ ngày kế tiếp	Sau MVP	Sau MVP
-12	2	Chuyến xuồng đặc biệt	Phục vụ xong tàu Lamplighter	Ember, bến	Bram chở Amara sang Ember. Quest sửa phòng nghiên cứu và khoang sinh quyển	Sau MVP	Sau MVP
-13	2	Mẫu sống cho Amara	Phòng nghiên cứu và khoang sinh quyển hoạt động, và một con Driftlife cỡ M còn sống đã về kho của trạm	Ember, phòng nghiên cứu	Nuôi Driftlife. Tàu Glasswing của Vaeth vào lịch	Sau MVP	Sau MVP
-14	2	Nhịp buồng trong vành đai	Ngày kế tiếp sau Mẫu sống cho Amara	Ember, khoang liên lạc	Lối vào Station Wick	Sau MVP	Sau MVP
-15	2	Người chỉ đường	Buồng của Rafa đã qua cửa khí của Ember	Ember	Rafa vào khu hồi sức, tỉnh vào đầu ngày kế tiếp và giao quest sửa khoang dẫn đường	Sau MVP	Sau MVP
+11	2	Phá vây	Trận Tempest Gulper xong (hạ hoặc xua)	Station Lantern, lõi trạm	Cửa cập mở. Gặp Odile Laurent, Bram, Amara. Odile ra điều kiện cho Amara đi. Tàu Lamplighter của Bram ghé từ phiên giờ giao thương kế tiếp	Sau MVP	Sau MVP
+12	2	Chuyến xuồng đặc biệt	Giao xong đơn cho tàu Lamplighter	Ember, bến	Bram chở Amara sang Ember. Quest sửa phòng nghiên cứu và khoang sinh quyển	Sau MVP	Sau MVP
+13	2	Mẫu sống cho Amara	Phòng nghiên cứu và khoang sinh quyển hoạt động, và một mẫu sống của loài khó bắt hơn đã về kho của trạm	Ember, phòng nghiên cứu	Nuôi Driftlife. Tàu Glasswing của Vaeth vào lịch	Sau MVP	Sau MVP
+14	2	Nhịp buồng trong vành đai	Mẫu sống cho Amara đã xong, mở liền	Ember, khoang liên lạc	Lối vào Station Wick	Sau MVP	Sau MVP
+15	2	Người chỉ đường	Buồng của Rafa đã qua cửa khí của Ember	Ember	Rafa tỉnh ngay trong ngày và giao quest sửa khoang dẫn đường	Sau MVP	Sau MVP
 16	2	Không nổ từ trong ra	Đã nhặt Mảng vỏ thân của Station Wick và Nhật ký trạm của Wick	Ember, xưởng	Cảnh Ingrid xem mảng vỏ. Tàu Vellune của Ilsume vào lịch	Sau MVP	Sau MVP
 17	2	Bản đồ có một lỗ đen (đóng chương)	Khoang dẫn đường hoạt động, đã nộp Mảnh lõi dẫn đường Wick, và động cơ chính đã lắp giai đoạn 2	Ember, khoang dẫn đường	Bến Skiff, Vùng trung tâm, lối vào Veyl Waypost, chương 3	Sau MVP	Sau MVP
-18	3	Bến của The Veyl	Tới lối vào Veyl Waypost	Veyl Waypost, sảnh chính	Nhem, Dromm, Yusuf Demir. Tàu Iron Keel và Backchannel vào lịch từ ngày kế tiếp. Vật truyện của Veyl Waypost hiện ra	Sau MVP	Sau MVP
+18	3	Bến của The Veyl	Tới lối vào Veyl Waypost	Veyl Waypost, sảnh chính	Nhem, Dromm, Yusuf Demir. Tàu Iron Keel và Backchannel ghé từ phiên giờ giao thương kế tiếp. Vật truyện của Veyl Waypost hiện ra	Sau MVP	Sau MVP
 19	3	Trưởng cảng về bến	Đã xong một giờ giao thương có tàu Iron Keel của Dromm cập bến, và sau giờ giao thương đó tới Veyl Waypost bằng Skiff	Ember, bến	Yusuf về Ember cùng chuyến Skiff. Quest sửa bến 2, bến 3 và tiện ích cảng	Sau MVP	Sau MVP
 20	3	Tàu lạ	Bến 2, bến 3 và tiện ích cảng hoạt động, và Tàu lạ của Maro cập bến lần thứ nhất	Ember, bến	Maro vào truyện: thương nhân Sennari trả hậu, đúng giờ, hay hỏi những thương hội nào ghé Ember	Sau MVP	Sau MVP
 21	3	Sự cố đầu tiên	Sự cố đầu tiên xảy ra ở giờ giao thương kế tiếp sau Tàu lạ	Ember	Sự cố trong giờ giao thương (đường điện ở bến chập chờn). Ingrid lần theo cáp, gỡ được thiết bị nghe lén Maro gắn dưới sàn. Lối vào The Raft	Sau MVP	Sau MVP
 22	3	Những người ở lại	Tới lối vào The Raft	The Raft	Elias Vance, Wren. Tàu Stayfast của The Remainers. Lối vào Station Flint	Sau MVP	Sau MVP
 23	3	Trạm bị cướp	Đã nộp Mẫu mang dấu săn bắt Wardens ở phòng nghiên cứu	Ember, phòng nghiên cứu	Cảnh Amara nhận mẫu	Sau MVP	Sau MVP
-24	3	Dấu săn trộm	Ngày kế tiếp sau Trạm bị cướp	Ember, phòng nghiên cứu	Cú lật Driftlife. Cuộc bắt cóc ở Veyl Waypost sẵn sàng xảy ra từ ngày kế tiếp	Sau MVP	Sau MVP
-25	3	Người thừa kế (đóng chương)	Kén thoát hiểm của Ilsume về tới Ember (qua cửa khí hoặc bằng Recall Beacon). Cuộc bắt cóc chỉ xảy ra khi động cơ chính đã lắp giai đoạn 3	Veyl Waypost, vành ngoài, rồi Ember	Sevra lộ danh tính, kể Daskel đã ra lệnh đánh Cradle và hồ sơ Solace là mồi dẫn tàu vào ổ phục kích. Tàu Pilot Light của The Kindling vào lịch từ ngày kế tiếp. Lối vào Cradle Interior, chương 4	Sau MVP	Sau MVP
+24	3	Dấu săn trộm	Ngày kế tiếp sau Trạm bị cướp, vì Amara cần một đêm phân tích mẫu	Ember, phòng nghiên cứu	Cú lật Driftlife. Cuộc bắt cóc ở Veyl Waypost sẵn sàng xảy ra	Sau MVP	Sau MVP
+25	3	Người thừa kế (đóng chương)	Kén thoát hiểm của Ilsume về tới Ember (qua cửa khí hoặc bằng Recall Beacon). Cuộc bắt cóc chỉ xảy ra khi động cơ chính đã lắp giai đoạn 3	Veyl Waypost, vành ngoài, rồi Ember	Sevra lộ danh tính, kể Daskel đã ra lệnh đánh Cradle và hồ sơ Solace là mồi dẫn tàu vào ổ phục kích. Tàu Pilot Light của The Kindling ghé từ phiên giờ giao thương kế tiếp. Lối vào Cradle Interior, chương 4	Sau MVP	Sau MVP
 26	4	Vào Cradle	Tới lối vào Cradle Interior	Cradle Interior, Broken Hold	Map nhánh lớn trong nội thất tàu (kiểu chơi mới). Vật truyện của Cradle Interior hiện ra	Sau MVP	Sau MVP
 27	4	Những dãy buồng	Tới Cryo Deck	Cradle Interior	Sự kiện hình không lời, hàng dãy buồng đã tắt	Sau MVP	Sau MVP
 28	4	Kẻ đã vào trước	Trận Cradle Custodian xong và đã nhặt Lõi dẫn đường của Cradle đã bị xóa	Cradle Interior, Engine Core	Đường sang Bridge Archive	Sau MVP	Sau MVP
 29	4	Tên người dịch	Đã nhặt Bản gốc Lodestar Survey	Cradle Interior, Bridge Archive	Lời thú nhận của Linh	Sau MVP	Sau MVP
 30	4	Hộp ghi hành trình	Đã nộp Hộp ghi hành trình Cradle ở khoang dẫn đường	Ember, khoang dẫn đường	Cảnh Rafa và Linh nhận hộp	Sau MVP	Sau MVP
-31	4	Không có gì ở đó	Ngày kế tiếp sau Hộp ghi hành trình	Ember, khoang dẫn đường	Hộp ghi hành trình chứng minh Solace là mồi. Sevra kể chuyện đảo chính và động cơ của Daskel. Dòng mục tiêu trong Sổ tay đổi	Sau MVP	Sau MVP
-32	4	Đường dây thứ nhất (đóng chương)	Giao xong số đơn đặt trước tin mật của tàu Pilot Light theo ngưỡng chương 4, và động cơ chính đã lắp giai đoạn 4	Ember, bến	The Kindling biết Sevra còn sống và nhận được bằng chứng của Cradle. Maro báo cho Daskel, Daskel tới Warden Rig và cho quân khép các tuyến bay quanh Ember. Lối vào Warden Rig, chương 5	Sau MVP	Sau MVP
+31	4	Không có gì ở đó	Ngày kế tiếp sau Hộp ghi hành trình, vì hộp ghi cần một đêm để giải mã	Ember, khoang dẫn đường	Hộp ghi hành trình chứng minh Solace là mồi. Sevra kể chuyện đảo chính và động cơ của Daskel. Dòng mục tiêu trong Sổ tay đổi	Sau MVP	Sau MVP
+32	4	Đường dây thứ nhất (đóng chương)	Giao xong đủ số đơn cho tàu Pilot Light để gửi tin mật (số đơn chưa chốt), và động cơ chính đã lắp giai đoạn 4	Ember, bến	The Kindling biết Sevra còn sống và nhận được bằng chứng của Cradle. Maro báo cho Daskel, Daskel tới Warden Rig và cho quân khép các tuyến bay quanh Ember. Lối vào Warden Rig, chương 5	Sau MVP	Sau MVP
 33	5	Đưa người thừa kế về	Kén thoát hiểm của Sevra chạm cửa The Hearth	Veyl Waypost, từ cửa vào tới The Hearth	Hộ tống bằng luật kéo sẵn có. Skiff chở nhóm và kén từ Ember tới cửa Veyl Waypost, người chơi kéo kén qua vòng phong tỏa. Cửa The Hearth mở khi kén tới. Sevra nắm lại mạng lưới	Sau MVP	Sau MVP
-34	5	Lời nói dối đi đường nào	Giao xong tổng số đơn đặt trước tin mật của tàu Pilot Light theo ngưỡng chương 5	Ember, bến	Nhem mở The Lattice cho The Kindling, bằng chứng của Cradle tới Sennar. Ngày nổi dậy được định. Trong giờ giao thương chỉ có lời bong bóng, cảnh ngắn phát sau giờ giao thương	Sau MVP	Sau MVP
+34	5	Lời nói dối đi đường nào	Giao xong đủ tổng số đơn cho tàu Pilot Light để gửi tin mật (số đơn chưa chốt)	Ember, bến	Nhem mở The Lattice cho The Kindling, bằng chứng của Cradle tới Sennar. Ngày nổi dậy được định. Trong giờ giao thương chỉ có lời bong bóng, cảnh ngắn phát sau giờ giao thương	Sau MVP	Sau MVP
 35	5	Vào Warden Rig	Tới Warden Rig bằng Skiff	Warden Rig, bãi đáp	Sennar nổi dậy. Tổ Ember giữ chân Daskel ở Rig. Vật truyện của Warden Rig hiện ra	Sau MVP	Sau MVP
 36	5	Mở lồng	Đã thả Driftlife ở Holding Pens	Warden Rig, Holding Pens	Driftlife quay sang đánh lính The Wardens. Đường vào Command Deck	Sau MVP	Sau MVP
 37	5	First Warden	Trận Daskel xong	Warden Rig, Command Deck	Trận đối đầu cuối (kiểu chơi mới). Daskel bị khuất phục, bị bắt và giao cho The Kindling. Data Core mở	Sau MVP	Sau MVP
@@ -104,7 +104,7 @@ STT	Chủng tộc	Đặc điểm	Thương nhân có tên	Tàu	Phạm vi		Phiên 
 							
 7. TRẠM CON CÓ TRUYỆN (nguồn: cot-truyen.md mục 12)							
 STT	Nơi	Tình trạng	Truyện đặt ở đây	Phạm vi			Phiên bản
-1	Station Cinder	Xác	Buồng của Ingrid và Linh còn chạy, hai buồng khác đã tắt	MVP			MVP
+1	Station Cinder	Xác	Buồng của Ingrid và Linh còn chạy, hai buồng khác đã tắt. Scrapmaw làm tổ ở khoang máy, giữ lõi mà động cơ Ember cần	MVP			MVP
 2	Station Wick	Xác	Buồng của Rafa, vết phá từ ngoài vào	Sau MVP			Sau MVP
 3	Station Lantern	Còn người sống	Odile, Bram, Amara đang thức ở đây	Sau MVP			Sau MVP
 4	Station Flint	Xác, bị lính The Wardens chiếm làm trạm săn bắt	Không có người để vớt, có manh mối cú lật Driftlife	Sau MVP			Sau MVP
@@ -133,17 +133,17 @@ STT	Tên	Nghĩa					Phiên bản
 9. LUẬT KỂ CHUYỆN (nguồn: cot-truyen.md mục 2.1)							
 STT	Chủ đề	Luật	Phạm vi				Phiên bản
 1	Một đường	Truyện đi một đường: không lựa chọn hội thoại, không nhánh, không nhiều kết, không có trạng thái thua	MVP				MVP
-2	Không khóa vòng ngày	Truyện không khóa vòng ngày. Mốc chưa xong thì người chơi vẫn ra ngoài, làm giờ giao thương, nâng cấp. Mốc chỉ khóa nội dung mới: dải, map nhánh, tính năng, loại tàu	MVP				MVP
+2	Không khóa vòng ngày	Truyện không khóa vòng ngày. Mốc chưa xong thì người chơi vẫn ra ngoài, sửa, chế, nâng cấp. Mốc chỉ khóa nội dung mới: vùng, map nhánh, khu, tính năng, loại tàu, món ở shop, chuyến đêm	MVP				MVP
 3	Mốc truyện	Mỗi mốc có danh sách điều kiện và đúng một nơi diễn ra. Mốc xong ngay khi mọi điều kiện cùng đúng, cảnh chỉ là phần trình bày	MVP				MVP
-4	Vật manh mối	Vật manh mối chỉ đặt ở map nhánh, chỗ cố định. Nhặt là ghi ngay vào Sổ tay của cả nhóm, không chiếm túi, không mất khi bị kéo về	MVP				MVP
+4	Vật manh mối	Vật manh mối chỉ đặt ở map nhánh, chỗ cố định. Nhặt là ghi ngay vào Sổ tay của cả nhóm, không tính vào chỗ chứa đồ, không mất khi chuyến thất bại	MVP				MVP
 5	Vật nhiệm vụ	Vật nhiệm vụ phải mang về trạm. Nộp là đặt vào khoang nhận, vật vào kho và ở lại đó	MVP				MVP
-6	Nơi có cảnh	Cảnh truyện chỉ diễn ra ở điểm nghỉ: pha Chuẩn bị, lúc vừa về trạm, pha Cuối ngày, khu có khí của map nhánh. Không cảnh nào ở map tổng hay dừng giờ giao thương	MVP				MVP
+6	Nơi có cảnh	Cảnh truyện chỉ diễn ra ở điểm nghỉ: đầu ngày sau khi ngủ dậy, lúc vừa về trạm, sau giờ giao thương, trước khi ngủ, khu có khí của map nhánh. Không cảnh nào ở map tổng hay dừng giờ giao thương	MVP				MVP
 7	Radio và bong bóng	Ngoài không gian chỉ nói qua radio: một dòng chữ ở mép màn hình, tự tắt, không dừng điều khiển. Trong giờ giao thương chỉ có lời bong bóng	MVP				MVP
 8	Độ dài cảnh	Cảnh ngắn tối đa 3 câu, cảnh dài tối đa 8 câu. Mọi cảnh bỏ qua được bằng một lần bấm, Sổ tay vẫn ghi tóm tắt	MVP				MVP
 9	Sổ tay	Sổ tay ghi mọi mốc đã xong, mọi manh mối đã nhặt và đúng một dòng mục tiêu hiện tại kèm nơi phải tới	MVP				MVP
-10	Người vớt tỉnh dậy	Người vớt nằm trong buồng tỉnh vào đầu ngày kế tiếp sau khi buồng về trạm, rồi mới giao quest. Quest không giới hạn thời gian	MVP				MVP
+10	Người được cứu tỉnh dậy	Người được cứu tỉnh ngay trong ngày về tới trạm và giao quest. Quest không giới hạn thời gian	MVP				MVP
 11	Lời thoại	Lời truyện không chứa số và không dạy thao tác. Mỗi người chơi xem mỗi cảnh nhiều nhất một lần	MVP				MVP
-12	Chuyện thương nhân	Mỗi thương nhân có tên có một chuỗi chuyện riêng 3 đoạn, mở dần theo số lần phục vụ xong tàu của họ	Sau MVP				Sau MVP
+12	Chuyện thương nhân	Mỗi thương nhân có tên có một chuỗi chuyện riêng 3 đoạn, mở dần theo số lần giao xong đơn cho tàu của họ	Sau MVP				Sau MVP
 13	Cam kết	Với người chơi: không bao giờ lỡ một mốc, không bao giờ mất manh mối hay vật nhiệm vụ, luôn bỏ qua được cảnh, luôn biết việc kế tiếp	MVP				MVP
 							
 10. GIỌNG VĂN (nguồn: cot-truyen.md mục 13)							

@@ -1,0 +1,130 @@
+﻿Group,Table,PrimaryKey,Purpose,Source,Authoring,Scope,ReleaseScope,FieldCount
+CFG-01,ConditionDefinition,ConditionDefinitionID,"Node predicate typed, không chạy script tự do",CFG-05/06/08,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-01,ConfigManifest,ConfigManifestID,"Version immutable, schema và nguồn release",CFG-01 / GD-CONFIG-01,RELEASE_METADATA,BASE,SYSTEM_FOUNDATION,10
+CFG-01,CurveDefinition,CurveID,"Đường cong typed dùng lại cho resistance, heat, tip, spawn",CFG-01/04/07,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-01,CurvePoint,CurvePointID,Hàng điểm của một curve; X tăng nghiêm ngặt,CFG-01,CONFIG,BASE,SYSTEM_FOUNDATION,4
+CFG-01,EffectDefinition,EffectDefinitionID,"Module effect typed do code đăng ký, không arbitrary script",CFG-01/05/06/08,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-01,OverrideRule,OverrideRuleID,"Override whitelist, không wildcard hoặc thay luật khóa",CFG-01,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-01,SchemaField,SchemaFieldID,Metadata từng trường (CSV registry là nguồn schema draft),CFG-01 / CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,18
+CFG-02,DashProfile,DashProfileID,Dash ngắn có i-frame theo D-EXP-23,06 §2/4; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-02,ExpeditionRules,ExpeditionRulesID,"Luật nhóm, thất bại và settlement",D-EXP-06/07/41/56–65; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-02,ExtractionProfile,ExtractionProfileID,Recovery Corridor + Recall Beacon,D-EXP-08/45/58/59; 06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,16
+CFG-02,OxyWarningProfile,OxyWarningProfileID,"Cảnh báo theo ngưỡng, không GPS/estimated return",D-EXP-05; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-02,OxygenCache,OxygenCacheID,Cache hữu hạn ngoài map,D-EXP-04; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-02,OxygenConsumable,OxygenConsumableID,"Bình mang theo, tham chiếu item",06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-02,OxygenProfile,OxygenProfileID,Oxy hợp nhất: thời gian và sinh mạng,D-EXP-03–06; 06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-02,PlayerMovement,PlayerMovementID,"Bay isometric assisted inertia, aim độc lập",D-EXP-01/02; 06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-02,PlayerRescueProfile,PlayerRescueProfileID,Co-op suffocation và share liên tục,D-EXP-06/56–60; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-02,TowProfile,TowProfileID,"Tether vật lý cho mission object, không phải Plasma Tether capture",D-EXP-62; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-03,ChunkDefinition,ChunkDefinitionID,Pool chunk kỹ thuật; không tạo dungeon room giả,D-EXP-47/48; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-03,Connector,ConnectorID,Kết nối geometry theo chunk; không door mặc định,CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-03,EnvironmentProfile,EnvironmentProfileID,"Hazard nền/oxy theo zone, không dùng HP riêng",CFG-02/03; D-EXP-46,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-03,HazardProfile,HazardProfileID,"Chướng ngại + cơ hội, đường né luôn có",D-EXP-52/53; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,19
+CFG-03,Landmark,LandmarkID,Anchor/POI đặc biệt; position cố định hoặc discovery,D-EXP-48/49; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-03,MapAnchorInstance,MapAnchorInstanceID,Anchor position trong layout; khóa instance theo story,D-EXP-48; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-03,MapLayout,MapLayoutID,Anchored procedural map / branch map handcrafted,06 §7; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,16
+CFG-03,NavigationProfile,NavigationProfileID,UI-only Fog & shared discovery,D-EXP-49; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-03,SpawnEntry,SpawnEntryID,Dòng content eligible theo zone/depth/phase,CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-03,SpawnMarker,SpawnMarkerID,Điểm đặt entity; marker của chunk,CFG-03; D-EXP-50,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-03,SpawnProfile,SpawnProfileID,"Budget theo group, weighted marker, coverage; no respawn",D-EXP-50/51/54/55; 06 §8; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,17
+CFG-03,SpawnScalingProfile,SpawnScalingProfileID,Hệ số co-op độc lập theo content group,D-EXP-51; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-03,ZoneDefinition,ZoneDefinitionID,"Layered Debris Belt, natural connectivity; story gate",D-EXP-45–55; 06 §7; CFG-03,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-04,AIProfile,AIProfileID,"Thư viện hành vi, không attack ticket",D-EXP-25/26/34/37; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,18
+CFG-04,AmmoPickup,AmmoPickupID,"Nhặt đạn ngoài map, chỉ tương thích thiết bị",D-EXP-21; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,4
+CFG-04,AmmoProfile,AmmoProfileID,Đạn theo instance; nạp đầy đầu chuyến miễn phí,D-EXP-15/21; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-04,AttackPattern,AttackPatternID,"Telegraph, active, recovery; hit reaction per attack",D-EXP-24; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,23
+CFG-04,AttackSet,AttackSetID,Danh sách đòn có thể sử dụng,CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,2
+CFG-04,BossDefinition,BossDefinitionID,"Core mechanic riêng, nhiều phase/parts/defeat",D-EXP-29–32; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,18
+CFG-04,BossMechanicCondition,BossMechanicConditionID,"Typed runtime boss predicates, không arbitrary scripts",CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-04,BossPart,BossPartID,Weakpoint/part riêng; reset cùng trận,CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-04,BossPhase,BossPhaseID,Phase có điều kiện typed và set đòn riêng,CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,19
+CFG-04,CaptureMethodModifier,CaptureMethodModifierID,Per method special equipment; extension to avoid forcing all capture methods same HP rule,D-EXP-19/28; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-04,CaptureProfile,CaptureProfileID,Eligibility deterministic + tracking; per method per species,D-EXP-15–20; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,20
+CFG-04,CaptureStruggle,CaptureStruggleID,"Kéo/kháng, grace pause/resume",CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-04,CombatScalingProfile,CombatScalingProfileID,Chọn lọc multiplier theo entity và player count,D-EXP-61; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-04,CreatureDefinition,CreatureDefinitionID,Root loài Driftlife: stats/AI/capture/loot,D-EXP-15–37; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,16
+CFG-04,CreatureMovement,CreatureMovementID,Movement theo loài,CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-04,CreatureStats,CreatureStatsID,Sinh lực và cân nặng cá thể,D-EXP-27/36; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-04,EquipmentDefinition,EquipmentDefinitionID,"Root weapon/tool; personal ownership, shared unlock",D-EXP-21/22/38–44; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,18
+CFG-04,EquipmentLevelStats,EquipmentLevelStatsID,"Chỉ số tuyệt đối mỗi cấp, only applicable fields",CFG-04; D-EXP-44,CONFIG,BASE,SYSTEM_FOUNDATION,21
+CFG-04,FieldEquipmentDrop,FieldEquipmentDropID,Gear nhặt dùng ngay; permanent grant sau extract đề xuất,D-EXP-39/43; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-04,FieldPickupRules,FieldPickupRulesID,"Loose scrap/manual loot, persistent physical drops",D-EXP-09/41; CFG-04/05,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-04,HitReaction,HitReactionID,Mỗi nhóm đòn có reaction riêng,D-EXP-24; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-04,MiningToolStats,MiningToolStatsID,"Hit based, tool chuyên dụng hard gate",D-EXP-11–14; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-04,PopulationProfile,PopulationProfileID,Cá thể/đàn lightweight schooling,D-EXP-33/35; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-04,QualityProfile,QualityProfileID,Quy tắc sao mẫu sống theo HP tại thời điểm bắt,D-EXP-17; 06 §4; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,2
+CFG-04,QualityTier,QualityTierID,Threshold row của QualityProfile; lower bound inclusive,CFG-04; D-EXP-17,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-04,ResourceNode,ResourceNodeID,Node durability và loot vật lý,D-EXP-11–14; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-04,SalvageContainer,SalvageContainerID,"Hold to open, roll một lần; manual pickup",D-EXP-09/10; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-04,StasisProfile,StasisProfileID,No damage; tái áp dụng không cap chung,D-EXP-28; CFG-04,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-04,ToolbeltRules,ToolbeltRulesID,4 slot cố định chung weapon/tool,D-EXP-38/40,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-05,CargoStats,CargoStatsID,"Capacity kg theo cấp, không đổi số ô",D-EXP-42/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,3
+CFG-05,Ingredient,IngredientID,"Exact item, group/tag selectors; allocation shared stock",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-05,InventoryRules,InventoryRulesID,"Cargo riêng, Warehouse chung vô hạn; UI grid không cap",D-EXP-02/18/41/41A/42; D-ST-01,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-05,ItemDefinition,ItemDefinitionID,Item master; giá trị nội bộ khác Tally; kg canonical,D-EXP-02/07/18/41A; D-ST-01/02; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,18
+CFG-05,ItemGroup,ItemGroupID,Nhóm nguyên liệu thay thế được,CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,3
+CFG-05,ItemUsage,ItemUsageID,"Quy tắc sử dụng, nguồn nhận suy từ graph",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-05,LootEntry,LootEntryID,"Tỷ lệ và số lượng, không lấy từ Rarity",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-05,LootGroup,LootGroupID,"Guaranteed, Weighted, IndependentChance",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-05,LootTable,LootTableID,"Bảng loot, group chứa các kiểu roll",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,3
+CFG-05,QuestProtection,QuestProtectionID,"Physical quest items recoverable, journal persistent",D-EXP-07/32; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-05,RecipeDefinition,RecipeDefinitionID,Công thức instant Workshop / one-unit Fabricator,D-ST-03/04; D-TRADE-01/02/07; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-05,RecipeOutput,RecipeOutputID,"Typed outputs, không giả item equipment",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-05,SuitStats,SuitStatsID,"Profile bậc Suit, không cấm zone mở chỉ vì suit thấp",D-EXP-46/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-05,UpgradeLevel,UpgradeLevelID,Chi phí exact level từ recipe; stat absolute per level,D-EXP-44/63/64; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-05,UpgradeTrack,UpgradeTrackID,Linear theo trục shared/personal,D-EXP-42–44/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-06,DailyRules,DailyRulesID,Shared transitions; no global real-time timer,R02; D-EXP-56/65; D-ST-06/07,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-06,DayPhase,DayPhaseID,"Non-clock phase graph, trade OR night",R02; D-EXP-56/65; D-ST-06; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-06,EngineStage,EngineStageID,"Năm giai đoạn, story gate; không rank/min-day gate",D-ECO-01/02; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-06,InteractionPoint,InteractionPointID,Contextual actions; remote read vs execute in room,D-ST-08; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,16
+CFG-06,ModuleDefinition,ModuleDefinitionID,"Room chức năng, repair mở nhanh, no decay",D-ST-03/05/06; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-06,NPCDefinition,NPCDefinitionID,Survivor chức năng; không needs/crew salary,D-ST-05/09; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,15
+CFG-06,NPCRescueProfile,NPCRescueProfileID,"Cứu buồng ngủ đông, tỉnh ngay sau group return",D-ST-05; D-EXP-56/62; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-06,Repair,RepairID,"Confirm atomic -> operational, animation cosmetic",D-ST-06; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-06,RestockProfile,RestockProfileID,"Reset mỗi game day, không reconnect/restock exploit",D-ST-07; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-06,RoomDefinition,RoomDefinitionID,Room hình học tách Module chức năng,D-ST-09; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-06,ShopCatalog,ShopCatalogID,"Shop tại Comms, một ví/stock nhóm",D-ST-07; D-ECO-01; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-06,ShopEntry,ShopEntryID,Hàng tiến trình bảo đảm; vật tư giới hạn hằng game day,D-ST-07; D-ECO-01; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,15
+CFG-06,StationLayout,StationLayoutID,"Mặt bằng một tầng cố định, chức năng mở dần",D-ST-08/09; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-06,StationMovement,StationMovementID,"Movement station, không Oxy/weapon",D-ST-08; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-06,VisualState,VisualStateID,"Reusable art states; bottleneck Art, không buộc model mới",CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-07,ActivityUnlock,ActivityUnlockID,"Progressive complexity; all seven MVP, no forced day count",D-TRADE-15/16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-07,Cooling,CoolingID,Activity 03 — heat slows/pauses; passive cooling when idle,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-07,CrewDefinition,CrewDefinitionID,"FUTURE ONLY: handcrafted member, no implementation requirement MVP",D-TRADE-24–28/33–35; R05,CONFIG,BASE,POST_MVP,9
+CFG-07,CrewRecruitment,CrewRecruitmentID,FUTURE ONLY: pool handcrafted and fixed slots,D-TRADE-24/27/28/35,CONFIG,BASE,POST_MVP,5
+CFG-07,CrewSalary,CrewSalaryID,"FUTURE ONLY: salary at settlement, unrestricted debt",D-TRADE-26/33/34/35,CONFIG,BASE,POST_MVP,6
+CFG-07,CrewSkill,CrewSkillID,FUTURE ONLY: autonomous tasks & training,D-TRADE-25/27/35,CONFIG,BASE,POST_MVP,6
+CFG-07,Delivery,DeliveryID,Activity 01 — product delivery,D-TRADE-21; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,14
+CFG-07,DemandProfile,DemandProfileID,Demand independent from product price/preference,D-TRADE-13/14/32/36; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-07,DiagnosticSignalPattern,DiagnosticSignalPatternID,Typed data for readable diagnostics; no generic random guessing,CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-07,Diagnostics,DiagnosticsID,Activity 07 — select module with readable anomaly,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-07,DockReset,DockResetID,Activity 04 — lock reset after departure,D-TRADE-16/22; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-07,Fabricator,FabricatorID,"FIFO one job, demand resolver; finish in-progress",D-TRADE-01–07/20/21/23; CFG-07/08,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-07,HullRepair,HullRepairID,Activity 06 — marked anchors; no crafting materials by default,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-07,Menu,MenuID,Type + quantity; commit once; uniform eligible product types,D-TRADE-09–13; D-ST-02; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-07,Merchant,MerchantID,Handcrafted merchant; không sở thích hàng,D-TRADE-13/32; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,9
+CFG-07,PatienceProfile,PatienceProfileID,"Order timer starts when ordered, pre-service shares clock",D-TRADE-05/18; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-07,PortLayout,PortLayoutID,U-shaped shared capacity,D-TRADE-02/22/23; R05; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-07,PortRank,PortRankID,"Current demand, Highest permanent unlock",D-TRADE-31/32; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-07,Recharging,RechargingID,Activity 05 — charge hold/release target,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-07,Reputation,ReputationID,"Dynamic RP, settle Rank at session end",D-TRADE-31/32; R05; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-07,RewardProfile,RewardProfileID,"Tip và service reward, fixed product price riêng",D-TRADE-30; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-07,ServiceDifficultyEntry,ServiceDifficultyEntryID,Per service profile mapping,CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-07,ServiceProfile,ServiceProfileID,"Sequential pre/post, service offered vs accepted",D-TRADE-17–19; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-07,Ship,ShipID,Loại tàu và interaction anchor,D-TRADE-08/13/17; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,16
+CFG-07,TradeCoopProfile,TradeCoopProfileID,"Scale demand/services, giữ công suất và giá",D-TRADE-23; D-ECO-03; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-07,TradeProduct,TradeProductID,"Canonical product production stats + fixed price, recipe refs",D-TRADE-01/02/07/30; CFG-05/07,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-07,TradeSession,TradeSessionID,Session duration và arrival window; snapshot start,D-TRADE-14/20/36; R05; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,11
+CFG-07,Waste,WasteID,Activity 02 — disposal; reserve capacity at start,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,12
+CFG-08,ChapterBudget,ChapterBudgetID,"Derived cost composition, not gameplay gate",CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,11
+CFG-08,ChapterDefinition,ChapterDefinitionID,"5 chapter; time ranges are balance targets, never gates",D-EXP-66; D-ECO-02/04; CFG-08,CONFIG,BASE,SYSTEM_FOUNDATION,15
+CFG-08,CoopEconomyTarget,CoopEconomyTargetID,"Diagnostic targets, do not scale price or shared costs",D-ECO-03; CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,8
+CFG-08,Currency,CurrencyID,"Single Tally; wallet shared, never negative MVP",D-ECO-01/03; CFG-08,CONFIG,BASE,SYSTEM_FOUNDATION,8
+CFG-08,EconomyTarget,EconomyTargetID,"KPI targets, not runtime gates",D-EXP-66/67/68; D-ECO-04; R05; CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,17
+CFG-08,Milestone,MilestoneID,"Story linear prerequisites; meaningful objectives, no min days",D-ECO-02; CFG-08,CONFIG,BASE,SYSTEM_FOUNDATION,13
+CFG-08,Objective,ObjectiveID,Objective typed; journal progression,CFG-08,CONFIG,BASE,SYSTEM_FOUNDATION,6
+CFG-08,PlayerBehavior,PlayerBehaviorID,Simulation only; no adaptive difficulty runtime,CFG-07/08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,23
+CFG-08,PriceProfile,PriceProfileID,"Canonical fixed price (buy/sell/cost), referenced everywhere",D-TRADE-30; D-ST-07; D-ECO-03; CFG-08,CONFIG,BASE,SYSTEM_FOUNDATION,5
+CFG-08,ResourceBalance,ResourceBalanceID,Supply demand by item and chapter; never synthetic currency,CFG-05/08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,13
+CFG-08,SimulationScenario,SimulationScenarioID,"Batch seeds/version/profile, no actual simulated result provided",CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,13
+CFG-08,ValidationRule,ValidationRuleID,Typed validators; error/critical block publish,CFG-08,DESIGN_TOOL,BASE,SYSTEM_FOUNDATION,7

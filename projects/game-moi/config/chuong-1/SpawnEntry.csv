@@ -1,0 +1,28 @@
+SpawnEntryID,ChunkType,ContentType,ContentID,Weight,MinCount,Status,Note
+SE-OA-1,OpenArea,ResourceNode,SLV-101,25,,PROPOSED,
+SE-OA-2,OpenArea,ResourceNode,SLV-102,45,,PROPOSED,
+SE-OA-3,OpenArea,ResourceNode,SLV-103,30,,PROPOSED,
+SE-CO-1,Corridor,ResourceNode,SLV-101,25,,PROPOSED,
+SE-CO-2,Corridor,ResourceNode,SLV-104,75,,PROPOSED,
+SE-CN-1,CreatureNest,ResourceNode,SLV-101,25,,PROPOSED,
+SE-CN-2,CreatureNest,ResourceNode,SLV-102,75,,PROPOSED,
+SE-LW-1,LargeWreck,ResourceNode,SLV-104,40,,PROPOSED,
+SE-LW-2,LargeWreck,ResourceNode,SLV-105,60,,PROPOSED,
+SE-RA-1,RewardArea,ResourceNode,SLV-102,30,,PROPOSED,
+SE-RA-2,RewardArea,ResourceNode,SLV-103,25,,PROPOSED,
+SE-RA-3,RewardArea,ResourceNode,SLV-104,35,,PROPOSED,
+SE-RA-4,RewardArea,ResourceNode,SLV-105,10,,PROPOSED,
+SE-D1,Near,CreatureDefinition,DL-G01,60,,PROPOSED,Ban ngày
+SE-D2,Near,CreatureDefinition,DL-G02,30,,PROPOSED,Ban ngày
+SE-D3,Near,CreatureDefinition,DL-G04,8,,PROPOSED,Ban ngày
+SE-D4,Near,CreatureDefinition,DL-G05,2,,PROPOSED,Ban ngày
+SE-D5,Mid,CreatureDefinition,DL-G01,32,,PROPOSED,Ban ngày
+SE-D6,Mid,CreatureDefinition,DL-G02,32,,PROPOSED,Ban ngày
+SE-D7,Mid,CreatureDefinition,DL-G04,28,,PROPOSED,Ban ngày
+SE-D8,Mid,CreatureDefinition,DL-G05,8,,PROPOSED,Ban ngày
+SE-D9,Far,CreatureDefinition,DL-G01,15,,PROPOSED,Ban ngày
+SE-D10,Far,CreatureDefinition,DL-G02,15,,PROPOSED,Ban ngày
+SE-D11,Far,CreatureDefinition,DL-G04,40,,PROPOSED,Ban ngày
+SE-D12,Far,CreatureDefinition,DL-G05,30,,PROPOSED,Ban ngày
+SE-EM-1,EmberMooring,ResourceNode,SLV-101,0,6,REFERENCE,Luôn có. map.md mục 4
+SE-EM-2,EmberMooring,CreatureDefinition,DL-G01,0,1,REFERENCE,Luôn có. map.md mục 4

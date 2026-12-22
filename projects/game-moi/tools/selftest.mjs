@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync, mkdirSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { kiem } from './validate-gdd.mjs';
+import { kiem, maDaGo, TU_DA_BO } from './validate-gdd.mjs';
 import { trichNhanVat, trichDriftlife, rutGonWiki, dung as dungWiki, choArtifact } from './xuat-wiki.mjs';
 
 let ok = 0;
@@ -41,17 +41,62 @@ t('validate-gdd: bộ cài lỗi bắt đúng từng loại', () => {
     'vat-pham.md|Thiếu nhãn MVP',
   ]);
 });
-t('validate-gdd: kiện CGO phải thuộc đúng một nhóm HC', () => {
+t('validate-gdd: có bảng HC thì mỗi họ sản phẩm CGO thuộc đúng một nhóm, không có bảng thì bỏ qua', () => {
   const kq = dung({
     'vat-pham.md': '| ID | Tên | Nhãn |\n|---|---|---|\n| CGO-101 | A | MVP |\n| CGO-102 | B | MVP |\n| CGO-103 | C | MVP |\n',
     'tram-va-cang.md': '| ID nhóm | Nhóm | ID kiện | Mở |\n|---|---|---|---|\n| HC01 | X | CGO-101, CGO-102 | Chương 1, MVP |\n| HC02 | Y | CGO-102 | Chương 1, MVP |\n',
-  }).loi.filter((e) => e.kiem === 'Kiện không thuộc đúng một nhóm').map((e) => e.chiTiet.slice(0, 7)).sort();
+  }).loi.filter((e) => e.kiem === 'Sản phẩm không thuộc đúng một nhóm').map((e) => e.chiTiet.slice(0, 7)).sort();
   assert.deepEqual(kq, ['CGO-102', 'CGO-103']);
+  assert.deepEqual(dung({ 'vat-pham.md': '| ID | Tên | Nhãn |\n|---|---|---|\n| CGO-101 | A | MVP |\n', 'tram-va-cang.md': 'Chọn đều theo loại.\n' }).loi, []);
 });
-t('validate-gdd: bắt số túi cũ và câu trái C10, bỏ qua câu đúng luật', () => {
-  const them = ['Túi 20, 30, 42, 56, 72 Khối.', 'Rời phiên giữa chuyến thì về an toàn giữ nguyên túi.', 'Tự thoát tới cửa khí thì Về an toàn, giữ nguyên túi.'].join('\n');
-  const kq = dung({ ...SACH, 'map.md': SACH['map.md'] + them + '\n' }).loi.map((e) => e.kiem).sort();
-  assert.deepEqual(kq, ['Số túi cũ (trước log 54)', 'Trái C10: rời hoặc rớt giữa chuyến không giữ nguyên túi']);
+t('validate-gdd: bắt câu trái C10 (rời hoặc mất kết nối mà giữ nguyên đồ), bỏ qua câu đúng luật', () => {
+  const them = ['Chủ động rời giữa chuyến thì về an toàn, giữ nguyên túi.', 'Mất kết nối quá 15 giây thì tính thất bại, chỉ giữ 1 món.',
+    'Vào lại trong 15 giây sau khi mất kết nối thì giữ nguyên túi.', 'Thoát bằng Recall Beacon thì giữ toàn bộ loot.', 'Chủ động rời thì không giữ túi.'].join('\n');
+  const kq = dung({ ...SACH, 'map.md': SACH['map.md'] + them + '\n' }).loi.map((e) => [e.kiem, e.n]);
+  assert.deepEqual(kq, [['Trái C10: rời hoặc mất kết nối giữa chuyến là thất bại, chỉ giữ 1 món', 5]]);
+});
+// Bộ có khung và config bên cạnh, để thử mã đã gỡ, từ đã bỏ, mã quyết định.
+const dungGoc = (files, khung, sheet = {}) => {
+  const goc = mkdtempSync(join(tmpdir(), 'vgdd-')), ht = join(goc, 'gdd', 'he-thong');
+  for (const d of [ht, join(goc, 'gdd', 'sheet'), join(goc, 'config')]) mkdirSync(d, { recursive: true });
+  for (const [f, s] of Object.entries(files)) writeFileSync(join(ht, f), s);
+  for (const [f, s] of Object.entries(sheet)) writeFileSync(join(goc, 'gdd', 'sheet', f), s);
+  writeFileSync(join(goc, 'gdd', '00-khung-game.md'), khung);
+  writeFileSync(join(goc, 'config', 'DecisionRegister.csv'), '\uFEFFDecisionID,Status\nD-EXP-01,LOCKED\nD-EXP-41A,LOCKED\nI-C1-02,PROTOTYPE\nP-GDM-07,PROPOSED\nGD-SCOPE-01,LOCKED\nR02-DAY,LOCKED\n');
+  writeFileSync(join(goc, 'config', 'TBD-Register.csv'), '\uFEFFTBD_ID,Owner\nTBD-05,x\nTBD-C1-08,x\n');
+  try { return kiem(ht); } finally { rmSync(goc, { recursive: true }); }
+};
+const KHUNG = ['# Khung', '### 8b. Đổi ID', '| Cũ | Mới |', '|---|---|', '| TOL-211 Lao từ | TOL-601 |', '| UPG-RACK-n | Bỏ |', '| UPG-BAG-n | Giữ mã, đổi nghĩa |', '## 10. Không làm',
+  `Từ đã bỏ, không dùng trong GDD, UI, chuỗi: ${Object.keys(TU_DA_BO).join(', ')}.`, ''].join('\n');
+t('validate-gdd: đọc mã đã gỡ từ khung 8b, bỏ hàng Giữ mã, bắt trong GDD và TSV, cho qua mục Lịch sử', () => {
+  assert.deepEqual(maDaGo(KHUNG), ['TOL-211', 'UPG-RACK-n']);
+  const kq = dungGoc({ ...SACH, 'map.md': SACH['map.md'] + 'Dùng TOL-211 với UPG-RACK-2 và UPG-BAG-1.\n## Lịch sử thay đổi\n### Đợt 14\n- Bỏ TOL-211, UPG-RACK-n.\n' }, KHUNG,
+    { 'Shop.tsv': 'STT\tTên\n1\tTOL-211\n', 'Balance Sheet.tsv': 'STT\tTên\n1\tTOL-211\n' }).loi.filter((e) => e.kiem.startsWith('Mã đã gỡ')).map((e) => `${e.file}|${e.vai}|${e.chiTiet}`).sort();
+  assert.deepEqual(kq, ['map.md|gd-world|TOL-211', 'map.md|gd-world|UPG-RACK-2', 'sheet/Shop.tsv|gd-economy|TOL-211']);
+});
+t('validate-gdd: mỗi từ đã bỏ bắt được câu theo luật cũ', () => {
+  const cau = { 'Sơ cứu': 'Giữ phím để Sơ cứu bạn', 'Khối': 'Túi chứa 80 Khối', 'phạt tải': 'Có phạt tải khi đầy', 'bậc đai dụng cụ': 'Mua bậc đai dụng cụ', 'Lao từ': 'Bắn Lao từ', 'Súng lưới': 'Dùng Súng lưới', 'Lồng mẫu': 'Đặt Lồng mẫu',
+    'kiện': 'Giá mỗi kiện', 'thùng': 'Người chơi đóng thùng', 'danh mục bán': 'Lập danh mục bán', 'bơm khí': 'Giúp tàu bơm khí', 'đơn đặt trước': 'Nhận đơn đặt trước', 'bảng tàu': 'Mở bảng tàu', 'món mê': 'Đúng món mê',
+    'chế qua đêm': 'Đặt chế qua đêm', 'xua boss': 'Cách xua boss', 'vạch đủ về': 'Vạch đủ về' };
+  assert.deepEqual(Object.keys(cau).sort(), Object.keys(TU_DA_BO).sort());
+  for (const [tu, c] of Object.entries(cau)) {
+    const kq = dungGoc({ 'map.md': `${c}.\n` }, KHUNG).loi.map((e) => e.chiTiet);
+    assert.ok(kq.some((x) => x.startsWith(`"${tu}"`)), `không bắt "${tu}" ở câu: ${c}`);
+  }
+});
+t('validate-gdd: chữ thường trùng từ đã bỏ và câu phủ định thì cho qua', () => {
+  const sach = ['Điều kiện mở khoang, sự kiện Net, linh kiện, phụ kiện.', 'Thùng vỡ trôi trên map, thùng container cũ.', 'Khối đá lớn che tầm nhìn. SLV-103 Khối băng trôi. 2 x Khối nước tinh khiết.', 'Nó lao từ trên xuống.', 'Khối lượng tính bằng kg.',
+    'Game không có đơn đặt trước, không có bảng tàu.', 'Không dự báo tàu, danh mục bán hay món mê.', 'Dự trữ còn đủ, về tới trạm thì hồi.', 'Con thú xua đi rồi quay lại.', 'Người chơi ngủ qua đêm.'];
+  assert.deepEqual(dungGoc({ 'map.md': sach.join('\n') + '\n### Không làm\n- Lồng mẫu, bơm khí.\n' }, KHUNG).loi, []);
+  assert.equal(dungGoc({ 'map.md': 'Không đủ Oxy thì dùng Sơ cứu.\n' }, KHUNG).loi.length, 1); // phủ định của vế khác không cứu câu này
+});
+t('validate-gdd: từ mới trong khung chưa có luật bắt thì báo gd-tech', () => {
+  const kq = dungGoc({ 'map.md': 'x\n' }, KHUNG.replace('món mê', 'món mê, từ lạ')).loi;
+  assert.deepEqual(kq.map((e) => [e.vai, e.kiem]), [['gd-tech', 'Từ đã bỏ chưa có luật bắt']]);
+});
+t('validate-gdd: mã quyết định phải có trong config, số việc GD-030 cho qua', () => {
+  const kq = dungGoc({ 'map.md': 'Theo D-EXP-01, D-EXP-41A, I-C1-02, P-GDM-07, GD-SCOPE-01, R02-DAY, TBD-05, TBD-C1-08, việc GD-030.\nSai: D-EXP-99, TBD-77, P-GDM-99, I-CFG-88.\n' }, KHUNG).loi;
+  assert.deepEqual(kq.map((e) => `${e.kiem}|${e.chiTiet.split(' ')[0]}`).sort(), ['D-EXP-99', 'I-CFG-88', 'P-GDM-99', 'TBD-77'].map((m) => `Mã quyết định không có trong sổ|${m}`));
 });
 t('validate-gdd: vật truyện cần ID STY, khe có ở map nhánh, mốc hiện có định nghĩa', () => {
   const ct = SACH['cot-truyen.md'] + '## 2.5 Năm chương\n| Mốc | Nội dung |\n|---|---|\n| C1.3 | Vào Cinder |\n\n| Mã | Là gì | ID vật | Nơi | Hiện từ mốc | Nói gì |\n|---|---|---|---|---|---|\n| MM1.1 | Nhật ký | STY-101 | N1, khe M4 | C1.3 | x |\n| MM1.2 | Bản tin | - | N1, khe M9 | C1.9 | y |\n';
@@ -69,134 +114,9 @@ t('validate-gdd: bắt ID trùng ở bảng định nghĩa của file chủ và 
 t('validate-gdd: bắt tên The Sundering và chữ chờ GDM, bỏ qua mục lịch sử', () => {
   const them = 'Sau sự kiện Sundering. Luật này chờ GDM duyệt.\n## Lịch sử thay đổi\n- Đổi The Sundering thành The Scattering, hết chờ GDM.\n';
   const kq = dung({ ...SACH, 'map.md': SACH['map.md'] + them }).loi.map((e) => e.kiem).sort();
-  assert.deepEqual(kq, ['Còn chờ GDM (thay bằng quyết định ở log-gdm-tu-quyet.md, ghi số dòng)', 'Tên cũ đã bỏ']);
+  assert.deepEqual(kq, ['Còn chờ GDM (ghi vào mục 10 Câu hỏi mở kèm phương án)', 'Tên cũ đã bỏ']);
 });
 t('validate-gdd: lỗi gán đúng vai giữ file', () => assert.ok(dung(LOI).loi.every((e) => e.vai === (e.file === 'vat-pham.md' ? 'gd-items' : 'gd-character'))));
-
-// sim-chuyen: ca tính tay và tất định.
-const SC = await import('./sim-chuyen.mjs');
-t('sim-chuyen: ca tính tay một cột một node (0,8 giây, 1,1 GTĐ), chương 1', () => {
-  // Vào cột: 0,5 x 40 x 1,3 / (0,8 x 6) = 5,417 s. Node: d = 0,5 x căn(40 x 24 x 3 / 1) = 26,83 u, bay 26,83 / 4,8 = 5,590 s, thao tác 0,8 s.
-  // Về cửa khí từ x = 20 u: 20 / 4,8 = 4,167 s. Tổng 15,973 s, GTĐ 1,1, Oxy cuối 300 - 15,973.
-  const node = { id: 'TEST', gtd: 1.1, khoi: 1, giay: 0.8, cung: 0 }; // số cố định, không đọc GDD đang sửa
-  const map = [{ c: 0, nodes: [[node]], drift: [0], haz: 0, beacon: false }];
-  const r = SC.chayNguoi(SC.CFG, '1', 'trung bình', 1, map, 0, () => 0.99);
-  assert.ok(Math.abs(r.t - 15.973) < 0.01, `t = ${r.t}`);
-  assert.equal(r.gtd, 1.1);
-  assert.equal(r.ket, 'cửa khí');
-});
-t('sim-chuyen: cùng seed cùng kết quả, khác seed khác kết quả', () => {
-  const a = SC.moPhong(SC.CFG, '3', 'tệ', 2, 0.47, 7, 300), b = SC.moPhong(SC.CFG, '3', 'tệ', 2, 0.47, 7, 300);
-  assert.deepEqual(a, b);
-  assert.notDeepEqual(a, SC.moPhong(SC.CFG, '3', 'tệ', 2, 0.47, 8, 300));
-});
-t('sim-chuyen: ngạt không ai cứu thì bị kéo về, chỉ giữ một món', () => {
-  const map = [{ c: 0, nodes: [[SC.NODE['SLV-104'], SC.NODE['SLV-104']]], drift: [0], haz: 40, beacon: false }];
-  const r = SC.chayNguoi(SC.CFG, '1', 'tệ', 1, map, 0, () => 0.01); // mọi lần thử đều trúng
-  assert.equal(r.ket, 'kéo về');
-});
-
-t('sim-chuyen: K26 Oxy hồi từ Bình Oxy nhỏ một chuyến không quá 25% bình, mang 10 bình vẫn chặn', () => {
-  const map = [{ c: 0, nodes: [[SC.NODE['SLV-104'], SC.NODE['SLV-104']]], drift: [0], haz: 40, beacon: false }];
-  const cfg = { ...SC.CFG, binhOxy: { ...SC.CFG.binhOxy, soMang: 10 } };
-  const r = SC.chayNguoi(cfg, '1', 'tệ', 1, map, 0, () => 0.01);
-  assert.ok(r.daHoi > 0 && r.daHoi <= 0.25 * SC.CFG.chuong['1'].binh + 1e-9, `daHoi ${r.daHoi}`);
-});
-
-// sim-ca-cang (khung Dave, GD-054): ca tính tay một tàu một thùng, trễ phản xạ, chia việc co-op, hết hàng, tất định.
-const CC = await import('./sim-ca-cang.mjs');
-const { rngTu } = await import('./lib.mjs');
-// Chỉ có tàu Loose Bolt, đơn đặt trước trỏ vào món không có trong danh mục, danh mục chỉ một loại.
-const ccx = (so, dm) => ({ ...CC.CFG, cuaSoDen: 0, soTauGoc: so, tau: { ...CC.CFG.tau, voi: { ...CC.CFG.tau.voi, w: 0 } }, datTruoc: { ...CC.CFG.datTruoc, item: 'bang' }, danhMuc: { x: dm }, bom: { ...CC.CFG.bom, batLucCap: 0 } });
-const ca = (cfg, N, tre, soTau) => CC.chayCa(cfg, { N, tre, soTau, danhMuc: 'x' }, rngTu(1));
-t('sim-ca-cang: giá thùng đọc từ khối giaThung (đồ Trái Đất 76, phế liệu 42, lồng theo loài trung bình 65)', () => {
-  assert.equal(CC.CFG.hang.td.gia, 76); assert.equal(CC.CFG.hang.phe.gia, 42); assert.equal(CC.CFG.hang.long.gia, 65); assert.ok(CC.CFG.hang.mo.gia > 0 && CC.CFG.hang.dacsan.gia > 0);
-});
-t('sim-ca-cang: ca tính tay một tàu Loose Bolt gọi 1 thùng đồ Trái Đất, một người, trễ 0: giao khoảng 9,2 giây, rời, ca khoảng 10,5 giây', () => {
-  // Tàu tới 2,0, vào 1, cập 1, thùng hiện sau 3 (7,1), đi quầy 204 px / 280 = 0,73, đi cửa neo 374 / 280 = 1,34, rời 1,3.
-  const r = ca(ccx(1, { td: 1 }), 1, 0, 1);
-  assert.ok(r.giay >= 10.0 && r.giay <= 11.2, `giây ${r.giay}`);
-  assert.equal(r.served, 1); assert.equal(r.left, 0);
-  assert.ok(r.tally >= 104 && r.tally <= 121, `tally ${r.tally}`); // 76 cộng tip 76 x 0,3 x phần kiên nhẫn x 2 (mê đồ Trái Đất)
-});
-t('sim-ca-cang: trễ phản xạ 2 giây thêm 4 giây cho một tàu (hai lần đi: nhặt rồi giao)', () => {
-  const d = ca(ccx(1, { td: 1 }), 1, 2, 1).giay - ca(ccx(1, { td: 1 }), 1, 0, 1).giay;
-  assert.ok(d >= 3.8 && d <= 4.4, `chênh ${d}`);
-});
-t('sim-ca-cang: bơm khí bật ngay lúc cập (luật 28) cộng khoảng 10 Tally vào tip so với không bơm', () => {
-  const base = ca(ccx(1, { td: 1 }), 1, 0, 1), cfg = ccx(1, { td: 1 }); cfg.bom = { ...cfg.bom, batLucCap: 1 };
-  const b = ca(cfg, 1, 0, 1);
-  assert.ok(b.tally - base.tally >= 7 && b.tally - base.tally <= 11, "chênh " + (b.tally - base.tally));
-});
-t('sim-ca-cang: Tàu vội chỉ gọi băng và khoáng, danh mục không có thì không tới (luật 24)', () => {
-  const cfg = ccx(3, { phe: 5 }); cfg.tau = { ...cfg.tau, voi: { ...cfg.tau.voi, w: 1 }, bolt: { ...cfg.tau.bolt, w: 0 } };
-  const r = ca(cfg, 1, 1, 3);
-  assert.equal(r.served, 0); assert.equal(r.skipped, 3);
-});
-t('sim-ca-cang: ca đầu 2 tàu Loose Bolt, tàu 2 chỉ tới sau lần giao đầu (luật 67)', () => {
-  const cfg = ccx(2, { phe: 5 }), r = CC.chayCa(cfg, { N: 1, tre: 1, soTau: 2, danhMuc: 'x', caDau: true }, rngTu(1));
-  assert.equal(r.served, 2);
-  assert.ok(r.giay > 15);
-});
-t('sim-ca-cang: hai người chia việc cho hai tàu đến cùng lúc, nhanh hơn một người và không ai nhặt trùng thùng', () => {
-  const cfg = ccx(2, { td: 4 });
-  const mot = ca(cfg, 1, 1, 2), hai = ca(cfg, 2, 1, 2);
-  assert.equal(hai.served, 2); assert.ok(hai.giay < mot.giay - 1, `1 người ${mot.giay}, 2 người ${hai.giay}`);
-});
-t('sim-ca-cang: danh mục chỉ 3 thùng cho 6 tàu thì 3 tàu không tới, ca kết thúc sớm, Tally không âm', () => {
-  const r = ca(ccx(6, { td: 3 }), 1, 1, 6);
-  assert.equal(r.served, 3); assert.equal(r.skipped, 3); assert.ok(r.giay < CC.CFG.caToiDa);
-});
-t('sim-ca-cang: hết kiên nhẫn thì tàu rời, thùng quay về danh mục (tàu 30 giây, người chơi trễ 40 giây)', () => {
-  const cfg = ccx(1, { td: 2 }); cfg.tau = { ...cfg.tau, bolt: { ...cfg.tau.bolt, kn: 5 } };
-  const r = ca(cfg, 1, 40, 1);
-  assert.equal(r.served, 0); assert.equal(r.left, 1); assert.equal(r.thungDu, 2);
-});
-t('sim-ca-cang: cùng seed cùng kết quả', () => {
-  const o = { N: 3, tre: 2, soTau: 40, danhMuc: Object.keys(CC.CFG.danhMuc)[0], cua: 4 };
-  assert.deepEqual(CC.moPhong(CC.CFG, o, 5, 5), CC.moPhong(CC.CFG, o, 5, 5));
-});
-
-// sim-combat: ca tính tay, đọc đúng bảng 3.4.
-const CB = await import('./sim-combat.mjs');
-const luonTrung = Object.assign(() => 0, { int: () => 0, chon: (a) => a[0] }); // mọi phát trúng, mọi đòn né được
-t('sim-combat: ca tính tay hạ con 80 Sinh lực, một người, Lao từ 10 mỗi 0,8 giây: 8 phát, phát cuối lúc 5,6 giây', () => {
-  const s = { id: 'T', ten: 'T', co: 'M', kieu: '', bat: 'Có', sinhLuc: 80, nguongChoang: 50, nguongMe: 70, don: [{ dmg: 8, bao: 0.5, cd: 3 }] };
-  const r = CB.tran(CB.CFG, s, 1, 'trung bình', 'hạ', luonTrung);
-  assert.ok(Math.abs(r.t - 5.6) < 0.06, `t = ${r.t}`);
-  assert.equal(r.oxy, 0);
-});
-t('sim-combat: co-op nhân Sinh lực 1,22 ở 2 người: 80 x 1,22 = 97,6 cần 10 phát, 2 người bắn cùng nhịp xong ở phát thứ 5 (3,2 giây)', () => {
-  const s = { id: 'T', ten: 'T', co: 'M', kieu: '', bat: 'Có', sinhLuc: 80, nguongChoang: 50, nguongMe: 70, don: [] };
-  assert.ok(Math.abs(CB.tran(CB.CFG, s, 2, 'trung bình', 'hạ', luonTrung).t - 3.2) < 0.06);
-});
-t('sim-combat: hệ số Sinh lực bằng N / k(N) với a theo dải đọc từ map.md (a = 0,27 thì N = 4 ra 4 / 1,81)', () => {
-  const c = { ...CB.CFG, coop: { ...CB.CFG.coop, kTheoDai: { 'Vành đai ngoài': 0.27 } } };
-  assert.ok(Math.abs(CB.heSoN(c, { dai: 'Vành đai ngoài' }, 4) - 4 / 1.81) < 1e-9);
-  assert.equal(CB.heSoN(c, { dai: 'Vành đai ngoài' }, 1), 1);
-});
-t('sim-combat: đọc được loài MVP từ combat-driftlife.md, Arc Eel miễn choáng thì bắt bằng mê', () => {
-  const L = CB.docLoai();
-  const eel = L.find((s) => s.id === 'DL-G05');
-  assert.ok(L.length >= 5 && eel && eel.nguongChoang === Infinity);
-  assert.equal(CB.cachBat(eel).kieu, 'mê');
-});
-t('sim-combat: boss BS-1 kết được cả hạ và xua đi khi mọi phát trúng, mọi đòn né; xua đi nhanh hơn hạ, không mất Oxy do đòn', () => {
-  const ha = CB.bossBS1(CB.CFG, 1, 'trung bình', 'hạ', luonTrung), xua = CB.bossBS1(CB.CFG, 1, 'trung bình', 'xua', luonTrung);
-  assert.ok(ha.xong && xua.xong && xua.t < ha.t && ha.dmg === 0 && xua.dmg === 0, JSON.stringify({ ha, xua }));
-});
-t('sim-combat: bắt tay chỉ cho cỡ S có ngưỡng choáng, không tốn vật tiêu hao', () => {
-  const S = { id: 'T', ten: 'T', co: 'S', kieu: '', bat: 'Có', sinhLuc: 10, nguongChoang: 25, nguongMe: 35, don: [] };
-  const r = CB.tran(CB.CFG, S, 1, 'trung bình', 'bắt tay', luonTrung);
-  assert.ok(r.xong && Object.keys(r.vt).length === 0);
-  assert.equal(CB.tran(CB.CFG, { ...S, co: 'M' }, 1, 'trung bình', 'bắt tay', luonTrung), null);
-});
-const { docHeSoDai } = await import('./lib.mjs');
-t('lib: a theo dải ở map.md 3.8 có đủ Vành đai ngoài, Vành đai trong, Vùng trung tâm, giá trị trong 0 đến 1', () => {
-  const k = docHeSoDai(new URL('../gdd/he-thong/map.md', import.meta.url));
-  assert.ok(['Vành đai ngoài', 'Vành đai trong', 'Vùng trung tâm'].every((d) => k[d] > 0 && k[d] < 1));
-});
-
 
 // Sheet: tách tham số ngoài ngoặc, so bảng nguồn với CSV của tab.
 {
@@ -206,7 +126,11 @@ t('lib: a theo dải ở map.md 3.8 có đủ Vành đai ngoài, Vành đai tron
     assert.deepEqual(XE.tachThamSo('player_id, result (rejoined, pulled_back), ms'), ['player_id', 'result (rejoined, pulled_back)', 'ms']);
     const { rows, loi } = XE.sinh(readFileSync(new URL('../gdd/he-thong/ky-thuat.md', import.meta.url), 'utf8'));
     assert.deepEqual(loi, []);
-    assert.equal(rows.at(-1)[0], 'Ref');
+    assert.equal(rows.at(-1)[1], 'Ref');
+    const tsv = readFileSync(new URL('../gdd/sheet/Event Tracking.tsv', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(tsv, XE.sangTsv(rows), 'TSV cũ hơn ky-thuat.md, chạy lại xuat-event-tracking.mjs');
+    const hong = '| No | Group | Event Name | x |\n|---|---|---|---|\n| 1 | A | a_b | Khi | p, q |  | int | MVP | n |\n| 2 | A | a_b | Khi | p | Hỏi gì | int | Có | n |\n';
+    assert.equal(XE.sinh(hong).loi.length, 4); // lệch số kiểu, thiếu câu hỏi, phiên bản sai, tên trùng
   });
   t('doi-chieu-sheet: bắt ô lệch và hàng thừa, bỏ khoảng trắng cuối ô', () => {
     const csv = [['TIÊU ĐỀ'], ['A', 'B'], ['1', 'x '], ['2', 'y'], ['3', 'thừa'], ['']];

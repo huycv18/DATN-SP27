@@ -1,0 +1,22 @@
+The Novent | Station – Core DirectionTHE NOVENTMục lục01 · Game Foundation02 · Core & Daily Loop03 · Expedition04 · Station05 · Trade HourDesign Research / 04 · 06.12.2026
+# Station – Core Direction
+Station Ember là hub chức năng kết nối Expedition, Workshop, nâng cấp và Trade Hour.
+Design baseline Chưa playtest / chưa sửa GDD gốc01. Functional Hub02. Workshop vs Fabricator03. Station – nhiệm vụ tiếp theo
+## 01. Functional Hub
+Sơ đồ chức năng, không phải mặt bằng đầy đủ. Các phòng khác trong GDD vẫn cần rà soát.Station cần nhanh, dễ hiểu và có mục đích. Không bổ sung hoạt động chỉ để kéo dài thời gian ở trạm. Hoạt động thư giãn, giao tiếp hoặc minigame có thể nghiên cứu sau.
+## 02. Workshop vs Fabricator
+| Workshop | Port Fabricator |
+| Tinh chế tài nguyên | Sản xuất hàng thương mại |
+| Chế tạo trang bị | Tự động sản xuất theo đơn |
+| Nâng cấp thiết bị | Hoạt động trong Trade Hour |
+| Phục vụ phát triển lâu dài | Phục vụ kinh doanh trực tiếp |
+Không bắt buộc tất cả sản phẩm thương mại phải qua Workshop. Một số có thể dùng nguyên liệu thô trực tiếp. Công thức cụ thể sẽ chốt trong Item & Crafting Design.
+## 03. Station – nhiệm vụ tiếp theo
+| Nhóm | Trạng thái |
+| Warehouse & inventory | Cần đồng bộ tài nguyên, hàng tồn, vật phẩm bắt sống. |
+| Workshop | Rà soát công thức, queue, thời gian vận hành và thời điểm hoàn thành. |
+| Recovery & upgrades | Cần xác định thời điểm đầu tư, nâng cấp, ngủ. |
+| Comms & Port | Trade Hour core design hoàn thành, UI/UX chi tiết chưa triển khai. |
+| Station layout & story | Cần rà soát phòng, tầng, các NPC và sự thay đổi hữu hình của Ember. |
+← 03 · Expedition05 · Trade Hour →
+The Novent · Tổng hợp quyết định trong phiên nghiên cứu. Sơ đồ và số liệu ví dụ không phải kết quả đo thực tế. Ảnh tham chiếu bên ngoài cần kết nối mạng; các phần còn lại chạy offline. Không thay đổi tài liệu gốc.

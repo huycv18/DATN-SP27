@@ -8,11 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-// File nào do vai nào giữ (khung mục 8). File đợt 2 chưa có thì bỏ qua.
+// File nào do vai nào giữ (khung mục 8). File chưa có thì bỏ qua.
 export const CHU_FILE = {
   'cot-truyen.md': 'gd-story', 'nguoi-choi.md': 'gd-character', 'ho-so-nhan-vat.md': 'gd-character',
   'combat-driftlife.md': 'gd-combat', 'vat-pham.md': 'gd-items', 'map.md': 'gd-world',
   'tram-va-cang.md': 'gd-quan', 'kinh-te-tien-trinh.md': 'gd-economy', 'ux-ui.md': 'gd-ux', 'ky-thuat.md': 'gd-tech',
+  'do-sau-thi-giac.md': 'gd-world', 'chuong-1.md': 'GDM', 'master-config.md': 'gd-tech',
 };
 // Họ ID và file định nghĩa. Mẫu khớp cả ID, nhóm 1 là tiền tố để báo.
 const HO_ID = [
@@ -41,14 +42,39 @@ const TAB_VAI = {
   'Balance Sheet': 'gd-economy', WIREFRAME: 'gd-ux', Tutorials: 'gd-ux', 'Event Tracking': 'gd-tech', 'MVP Criteria Checklist': 'gd-qa',
 };
 const TU_CU = [/Hollower/i, /Bếp trưởng/i, /Sundering/i]; // Sundering đổi thành The Scattering (log 75)
-const BO_QUA_MUC = /^#+\s*(Lịch sử thay đổi|Balance Sheet)/; // số và tên cũ được nhắc trong lịch sử
-// Cụm trái luật khung đã đổi: số túi cũ trước log 54, đường về an toàn khi rời hoặc rớt giữa chuyến (trái C10).
+const BO_QUA_MUC = /^#+[\s\d.]*(Lịch sử thay đổi|Balance Sheet)/; // số và tên cũ được nhắc trong lịch sử
+// Câu trái luật rời phiên C10: mất kết nối quá 15 giây hoặc chủ động rời thì tính là thất bại, chỉ giữ 1 món (K2).
 const CUM_CU = [
-  { re: /chờ GDM/i, ten: 'Còn chờ GDM (thay bằng quyết định ở log-gdm-tu-quyet.md, ghi số dòng)' },
-  { re: /\b20, 30, 42, 56, 72\b/, ten: 'Số túi cũ (trước log 54)' },
-  { re: /\b2\/3\/4 ô|\b2, 3, 4 ô|ô 2, 3, 4\b/, ten: 'Số ô đai cũ (đúng là 3, 4, 5 ô theo nguoi-choi.md)' },
-  { re: /(thoát giữa|thoát game|rời phiên|rời giữa|mất kết nối|rớt|Giữ chỗ|quá 15 giây|Về an toàn)[^|.]*(?<!không )giữ nguyên túi/i, ten: 'Trái C10: rời hoặc rớt giữa chuyến không giữ nguyên túi', tru: /Tự thoát|không phải đường về/ },
+  { re: /chờ GDM/i, ten: 'Còn chờ GDM (ghi vào mục 10 Câu hỏi mở kèm phương án)' },
+  { re: /(thoát giữa|thoát game|rời phiên|rời giữa|chủ động rời|mất kết nối|rớt mạng|quá hạn|quá 15 giây)[^|.]*(?<!không )giữ (nguyên |hết |toàn bộ |lại )*(túi|cargo|loot|đồ trong chuyến)/iu, ten: 'Trái C10: rời hoặc mất kết nối giữa chuyến là thất bại, chỉ giữ 1 món', tru: /vào lại|trong 15 giây|trước khi hết/i },
 ];
+// Từ đã bỏ ở cuối khung mục 10. Khóa là đúng chữ trong khung, giá trị là cụm bắt trong GDD và TSV.
+// "kiện", "thùng", "Khối" cũng có nghĩa thường (điều kiện, thùng vỡ trên map, khối đá) nên chỉ bắt cụm mang nghĩa luật cũ.
+const chu = (p, co = 'iu') => new RegExp(`(?<![\\p{L}\\d])(?:${p})(?![\\p{L}\\d])`, co);
+export const TU_DA_BO = {
+  'Sơ cứu': chu('sơ cứu'),
+  'Khối': /(?<=[\p{Ll}\d,(=] ?)Khối(?! (?:nước|băng|đá))(?!\p{L})|\|\s*Khối\s*(?=[|(])/u, // "Khối nước tinh khiết", "Khối băng trôi" là tên vật
+  'phạt tải': chu('phạt tải'),
+  'bậc đai dụng cụ': chu('bậc đai'),
+  'Lao từ': chu('Lao từ(?! (?:trên|trong|ngoài|phía|bên|xa|bóng|dưới))', 'u'),
+  'Súng lưới': chu('súng lưới'),
+  'Lồng mẫu': chu('lồng mẫu'),
+  'kiện': /(?<!\p{L})(?:đóng kiện|thùng mỗi kiện|giá kiện|cỡ kiện|mỗi kiện|một kiện|\d+ kiện)(?!\p{L})|(?<![\p{L}\d])Kiện (?!nổ|cáo|hàng)(?=\p{L})/u,
+  'thùng': chu('đóng thùng|thùng mỗi (?:kiện|tàu)|giá thùng|giao thùng|hệ số thùng|số thùng'),
+  'danh mục bán': chu('danh mục bán'),
+  'bơm khí': chu('bơm khí'),
+  'đơn đặt trước': chu('đơn đặt trước'),
+  'bảng tàu': chu('bảng tàu'),
+  'món mê': chu('món mê'),
+  'chế qua đêm': chu('(?<!(?:ngủ|ở lại) )qua đêm'),
+  'xua boss': chu('xua boss|boss bị xua|bị xua đi|xua đi BS-\\d'),
+  'vạch đủ về': chu('"?đủ về"?'),
+};
+// Câu phủ định ("không có đơn đặt trước", "không dự báo tàu, bảng tàu") thì cho qua.
+const phuDinh = (truoc) => /(?<!\p{L})(không|cấm|đã bỏ|đã gỡ)(?!\p{L})(?:(?!(?<!\p{L})(?:thì|nên|mà|để|khi|nếu|vì|nhưng)(?!\p{L})).){0,70}$/iu.test(truoc.split(/[.|\t:]|\\n/).at(-1));
+const MUC_KHONG_LAM = /^#+[\s\d.]*Không làm/; // mục liệt kê thứ không làm
+// Mã quyết định trích trong GDD. GD-### là số việc của BACKLOG nên không kiểm.
+const MA_QD = /\b(?:[DI]-[A-Z][A-Z0-9]*-\d+[A-Z]?|P-GDM-\d+|TBD-(?:[A-Z][A-Z0-9]*-)?\d+|GD-[A-Z]+-\d+|R0\d-[A-Z]+)\b/g;
 const BO_QUA_TEN = /^#+[\s\d.]*(Câu hỏi mở|Tên game|Lệch khỏi tham chiếu|Lịch sử thay đổi)/; // đề xuất tên, game tham chiếu
 
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
@@ -58,10 +84,14 @@ function docThuMuc(dir) {
   const files = {};
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
     const lines = readFileSync(join(dir, f), 'utf8').split(/\r?\n/);
-    let boQua = false, boQuaTen = false, tuQuyet = false;
+    let capBoQua = 0, boQuaTen = false, tuQuyet = false, khongLam = false;
     files[f] = lines.map((text, i) => {
-      if (/^#/.test(text)) { boQua = BO_QUA_MUC.test(text); boQuaTen = BO_QUA_TEN.test(text); tuQuyet = /^#+[\s\d.]*Điểm tự quyết/i.test(text); }
-      return { n: i + 1, text, boQua, boQuaTen, tuQuyet };
+      const h = text.match(/^(#+)\s/);
+      if (h) {
+        if (!capBoQua || h[1].length <= capBoQua) capBoQua = BO_QUA_MUC.test(text) ? h[1].length : 0; // mục con của Lịch sử cũng bỏ qua
+        boQuaTen = BO_QUA_TEN.test(text); tuQuyet = /^#+[\s\d.]*Điểm tự quyết/i.test(text); khongLam = MUC_KHONG_LAM.test(text);
+      }
+      return { n: i + 1, text, boQua: capBoQua > 0, boQuaTen, tuQuyet, khongLam };
     });
   }
   return files;
@@ -83,8 +113,37 @@ function tenRieng(files) {
   return out;
 }
 
+// Bảng đổi ID ở khung mục 8b: cột đầu là mã đã gỡ, trừ hàng ghi "Giữ mã". "UPG-RACK-n" khớp mọi bậc.
+export function maDaGo(khung) {
+  const muc = khung.split(/^### 8b\./m)[1]?.split(/^##/m)[0] || '';
+  const out = [];
+  for (const l of muc.split(/\r?\n/)) {
+    if (!laHangBang(l)) continue;
+    const [cu, moi] = cells(l);
+    if (/^Giữ mã/.test(moi || '')) continue;
+    for (const m of cu.matchAll(/\b(?:UPG-[A-Z]{3,4}-n|[A-Z]{3}-\d{3})\b/g)) out.push(m[0]);
+  }
+  return out;
+}
+export function tuDaBoCuaKhung(khung) {
+  const m = khung.match(/^Từ đã bỏ[^:]*:(.*)$/m);
+  return m ? m[1].replace(/\.\s*$/, '').split(',').map((s) => s.trim()) : [];
+}
+// Mã có thật trong hai sổ ở config/: ô đầu mỗi hàng CSV.
+function docSo(configDir) {
+  const out = new Set();
+  for (const f of ['DecisionRegister.csv', 'TBD-Register.csv']) {
+    for (const m of readFileSync(join(configDir, f), 'utf8').matchAll(/^\uFEFF?([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+),/gm)) out.add(m[1]);
+  }
+  return out;
+}
+
 export function kiem(dir) {
   const files = docThuMuc(dir);
+  const khungPath = join(dir, '..', '00-khung-game.md');
+  const khungText = existsSync(khungPath) ? readFileSync(khungPath, 'utf8') : '';
+  const daGo = maDaGo(khungText);
+  const reDaGo = daGo.length ? new RegExp(`\\b(?:${daGo.map((m) => m.replace(/-n$/, '-(?:\\d|n)')).join('|')})\\b`, 'g') : null;
   const loi = [];
   const them = (file, n, kiemTen, chiTiet, vai) => loi.push({ file, n, kiem: kiemTen, chiTiet, vai: vai || CHU_FILE[file] || 'GDM' });
 
@@ -109,6 +168,7 @@ export function kiem(dir) {
         if (l.boQua) continue;
         for (const m of l.text.matchAll(ho.re)) {
           if (/bỏ\s*$/i.test(l.text.slice(0, m.index))) continue; // câu ghi đã bỏ ID này
+          if (reDaGo && m[0].match(reDaGo)) continue; // mã đã gỡ báo riêng ở kiểm 8c
           if (!dinhNghia.has(m[0])) them(f, l.n, 'ID không có trong file chủ', `${m[0]} không có trong ${ho.file} (chủ ${chu})`);
         }
       }
@@ -183,7 +243,7 @@ export function kiem(dir) {
       }
     }
   }
-  // 6. Mọi kiện CGO định nghĩa ở vat-pham.md thuộc đúng một nhóm hàng HC ở tram-va-cang.md (luật 23, 69).
+  // 6. Nếu tram-va-cang.md còn bảng nhóm hàng HC thì mỗi họ sản phẩm CGO thuộc đúng một nhóm. Không có bảng HC thì bỏ qua (D-TRADE-13 chọn đều theo loại, không cần nhóm).
   if (files['tram-va-cang.md'] && files['vat-pham.md']) {
     const nhom = {};
     for (const l of files['tram-va-cang.md']) {
@@ -191,10 +251,10 @@ export function kiem(dir) {
       if (!m || nhom[m[1]]) continue;
       nhom[m[1]] = { n: l.n, ids: new Set(cells(l.text)[2]?.match(/CGO-\d{3}/g) || []) };
     }
-    for (const [id, d] of dinhNghia) {
+    if (Object.keys(nhom).length) for (const [id, d] of dinhNghia) {
       if (!id.startsWith('CGO-')) continue;
       const thuoc = Object.keys(nhom).filter((h) => nhom[h].ids.has(id));
-      if (thuoc.length !== 1) them('tram-va-cang.md', 0, 'Kiện không thuộc đúng một nhóm', `${id} thuộc ${thuoc.length ? thuoc.join(', ') : 'không nhóm nào'} (vat-pham.md dòng ${d.n})`);
+      if (thuoc.length !== 1) them('tram-va-cang.md', 0, 'Sản phẩm không thuộc đúng một nhóm', `${id} thuộc ${thuoc.length ? thuoc.join(', ') : 'không nhóm nào'} (vat-pham.md dòng ${d.n})`);
     }
   }
   // 7. ID trùng trong một bảng danh mục: khối ITEM của vat-pham.md và các bảng dưới tiêu đề "Danh mục".
@@ -218,7 +278,7 @@ export function kiem(dir) {
       else bang.set(dau, l.n);
     }
   }
-  // 8. Cụm trái luật khung đã đổi.
+  // 8. Câu trái luật khung.
   for (const [f, L] of Object.entries(files)) for (const l of L) {
     if (l.boQua) continue;
     for (const c of CUM_CU) if (c.re.test(l.text) && !c.tru?.test(l.text)) them(f, l.n, c.ten, l.text.match(c.re)[0].slice(0, 80));
@@ -228,29 +288,49 @@ export function kiem(dir) {
     if (l.boQua || l.tuQuyet) continue;
     const m = l.text.match(PHAN_DIEN_CU); if (m) them(f, l.n, 'Cụm phản diện cũ (GD-033)', m[0]);
   }
+  // 8c. Mã đã gỡ (khung 8b) và từ đã bỏ (cuối khung mục 10) ngoài Lịch sử thay đổi. Mỗi dòng báo một lần mỗi mã, mỗi từ.
+  const kiemCu = (text, bao) => {
+    if (reDaGo) for (const ma of new Set([...text.matchAll(reDaGo)].map((m) => m[0]))) bao('Mã đã gỡ (khung 8b)', ma);
+    if (khungText) for (const [tu, re] of Object.entries(TU_DA_BO)) {
+      const m = [...text.matchAll(new RegExp(re.source, re.flags + 'g'))].find((x) => !phuDinh(text.slice(0, x.index)));
+      if (m) bao('Từ đã bỏ (khung mục 10)', `"${tu}": ${text.slice(Math.max(0, m.index - 25), m.index + m[0].length + 15).trim()}`);
+    }
+  };
+  for (const [f, L] of Object.entries(files)) for (const l of L) if (!l.boQua && !l.khongLam) kiemCu(l.text, (k, c) => them(f, l.n, k, c));
+  for (const tu of tuDaBoCuaKhung(khungText)) if (!TU_DA_BO[tu]) them('00-khung-game.md', 0, 'Từ đã bỏ chưa có luật bắt', `"${tu}" có ở khung mục 10, thiếu trong TU_DA_BO của validate-gdd.mjs`, 'gd-tech');
+  // 8d. Mã quyết định trích trong GDD và khung phải có trong DecisionRegister.csv hoặc TBD-Register.csv.
+  const configDir = join(dir, '..', '..', 'config');
+  if (existsSync(configDir)) {
+    const so = docSo(configDir);
+    const nguon = { ...files, '00-khung-game.md': khungText.split(/\r?\n/).map((text, i) => ({ n: i + 1, text })) };
+    for (const [f, L] of Object.entries(nguon)) for (const l of L) {
+      for (const ma of new Set([...l.text.matchAll(MA_QD)].map((m) => m[0]))) if (!so.has(ma)) them(f, l.n, 'Mã quyết định không có trong sổ', `${ma} không có trong config/DecisionRegister.csv, TBD-Register.csv`);
+    }
+  }
   const sheetDir = join(dir, '..', 'sheet');
   if (existsSync(sheetDir)) for (const f of readdirSync(sheetDir).filter((x) => x.endsWith('.tsv'))) {
+    const vai = TAB_VAI[f.slice(0, -4)];
     readFileSync(join(sheetDir, f), 'utf8').split(/\r?\n/).forEach((text, i) => {
-      const m = text.match(PHAN_DIEN_CU); if (m) them(`sheet/${f}`, i + 1, 'Cụm phản diện cũ (GD-033)', m[0], TAB_VAI[f.slice(0, -4)]);
+      const m = text.match(PHAN_DIEN_CU); if (m) them(`sheet/${f}`, i + 1, 'Cụm phản diện cũ (GD-033)', m[0], vai);
+      if (f !== 'Balance Sheet.tsv') kiemCu(text, (k, c) => them(`sheet/${f}`, i + 1, k, c, vai)); // Balance Sheet là tab lịch sử đổi số
     });
   }
   // 9. Mọi luật K và C của khung được ít nhất một GDD hệ thống nhắc tới.
-  const khung = join(dir, '..', '00-khung-game.md');
-  if (existsSync(khung)) {
+  if (khungText) {
     const tatCa = Object.values(files).flat().map((l) => l.text).join('\n');
-    for (const m of readFileSync(khung, 'utf8').matchAll(/^- ([KC]\d+) \(/gm)) {
+    for (const m of khungText.matchAll(/^- ([KC]\d+) \(/gm)) {
       if (!new RegExp(`\\b${m[1]}\\b`).test(tatCa)) them('00-khung-game.md', 0, 'Luật khung chưa GDD nào nhắc', `${m[1]} không xuất hiện ở file hệ thống nào`, 'GDM');
     }
   }
-  // 10. Mọi kiện CGO ở ITEM LIST có giá trong bảng giá kiện của kinh-te-tien-trinh.md.
+  // 10. Mọi họ sản phẩm CGO ở vat-pham.md có hàng trong bảng giá của kinh-te-tien-trinh.md. Giá chưa có thì ô giá ghi TBD.
   const kt = files['kinh-te-tien-trinh.md'];
   if (kt) {
-    const coGia = new Set(kt.map((l) => l.text.match(/^\| (CGO-\d{3}) \|/)?.[1]).filter(Boolean));
-    for (const [id, d] of dinhNghia) if (id.startsWith('CGO-') && !coGia.has(id)) them('kinh-te-tien-trinh.md', 0, 'Kiện chưa có giá', `${id} có ở ITEM LIST (vat-pham.md dòng ${d.n}) nhưng không có hàng giá`);
+    const coGia = new Set(kt.map((l) => l.text.match(/^\| (CGO-\d{3})\b/)?.[1]).filter(Boolean));
+    for (const [id, d] of dinhNghia) if (id.startsWith('CGO-') && !coGia.has(id)) them('kinh-te-tien-trinh.md', 0, 'Sản phẩm chưa có hàng giá', `${id} có ở vat-pham.md (dòng ${d.n}) nhưng không có hàng ở bảng giá`);
   }
   // 11. Ngưỡng Hạng cảng: dãy số ở kinh-te-tien-trinh.md (ngoài lịch sử) phải khớp tram-va-cang.md.
   const tvc = files['tram-va-cang.md'];
-  const day = (L) => L.filter((l) => !l.boQua && /ngưỡng/i.test(l.text) && /hạng/i.test(l.text)).flatMap((l) => [...l.text.matchAll(/\b\d+(?:, \d+){5,6}\b/g)].map((m) => ({ n: l.n, s: m[0] })));
+  const day = (L) => L.filter((l) => !l.boQua && /ngưỡng/i.test(l.text) && /hạng/i.test(l.text)).flatMap((l) => [...l.text.matchAll(/\b\d+(?:, \d+){4,6}\b/g)].map((m) => ({ n: l.n, s: m[0] })));
   if (tvc && kt) {
     const goc = day(tvc)[0]?.s;
     if (goc) for (const x of day(kt)) if (!goc.endsWith(x.s) && !x.s.endsWith(goc)) them('kinh-te-tien-trinh.md', x.n, 'Ngưỡng Hạng cảng lệch', `${x.s} khác tram-va-cang.md (${goc})`);
@@ -295,7 +375,10 @@ export function bang(kq) {
   const dem = {};
   for (const e of kq.loi) dem[e.vai] = (dem[e.vai] || 0) + 1;
   const tom = Object.entries(dem).map(([v, n]) => `${v} ${n}`).join(', ') || 'không';
-  return `Đọc ${kq.soFile} file, ${kq.soId} ID định nghĩa. Lỗi: ${kq.loi.length} (${tom}).\n\n${kq.loi.length ? out.join('\n') : ''}`;
+  const theoFile = {};
+  for (const e of kq.loi) theoFile[e.file] = (theoFile[e.file] || 0) + 1;
+  const file = Object.entries(theoFile).map(([f, n]) => `| ${f} | ${n} |`).join('\n');
+  return `Đọc ${kq.soFile} file, ${kq.soId} ID định nghĩa. Lỗi: ${kq.loi.length} (${tom}).\n${file ? `\n| File | Số lỗi |\n|---|---|\n${file}\n` : ''}\n${kq.loi.length ? out.join('\n') : ''}`;
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'validate-gdd.mjs') {

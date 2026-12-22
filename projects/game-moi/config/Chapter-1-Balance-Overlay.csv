@@ -1,0 +1,28 @@
+﻿Group,Parameter,Value,Unit,Status,Source,Note
+Expedition,Thời lượng một chuyến Chapter 1,4–6,phút,LOCKED_TARGET,D-EXP-66,Không phải điều kiện runtime.
+Campaign,Thời lượng Chapter 1 solo,90–120,phút,LOCKED_TARGET,D-ECO-04,"Mục tiêu trải nghiệm, đo playtest."
+Campaign,Thời lượng toàn game solo,12–15,giờ,LOCKED_TARGET,D-ECO-04,Mục tiêu xuyên 5 chapter.
+Campaign,Tỷ trọng Expedition / Station và Trade,60 / 40,%,LOCKED_TARGET,R01-LOOP,"Định hướng, không ép quota."
+Expedition,Oxy ban đầu / nâng một cấp,330 / 450,đơn vị Oxy,REFERENCE,GDD / Master ReferenceValues,"Không thêm HP người chơi. Thời lượng thực phụ thuộc sink, combat và di chuyển."
+Expedition,Cargo ban đầu / nâng một cấp,30 / 40,kg,PROTOTYPE,CFG-05 / D-C1-17,Kg giới hạn duy nhất.
+Map,Khung chunk prototype,4 × 3,chunk,PROTOTYPE,I-C1-01,Không phải số lượng production.
+Driftlife,Driftmoth HP,10,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.
+Driftlife,Skitter Ray HP,20,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.
+Driftlife,Sting Krill HP,10,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.
+Driftlife,Arc Eel HP,80,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.
+Trade,Thời gian phiên / cửa sổ đến,300 / 225,giây,REFERENCE,CFG-07,Điều chỉnh sau greybox.
+Trade,Khách tiềm năng trung bình Solo / Co-op 2P,25 / 34,khách,REFERENCE,CFG-07 / R05,"Không dùng 55 khách của GDD cũ; có dao động, không dự báo."
+Trade,Dock hoạt động MVP,3,dock,LOCKED_RULE,D-TRADE-22,Bố trí chữ U; cố định trong Ch1.
+Trade,Giá trung bình hàng bán dùng trong mô hình,65,Tally/đơn,PROTOTYPE,C1-07,Giá trung bình mô hình; không thay catalog giá cố định.
+Trade,Số đơn giao thành công trung bình trong mô hình,18,đơn/phiên,PROTOTYPE,C1-07,Không đảm bảo hoặc hard gate.
+Trade,Tiền thưởng bình quân dùng trong mô hình,15,% giá hàng,PROTOTYPE,C1-07,Placeholder cho tổng thưởng; công thức thực TBD.
+Trade,Thu nhập tutorial mô hình,60,Tally,PROTOTYPE,C1-07,Không phải phần thưởng cứng.
+Shop,Giá Van tiết lưu,2000,Tally,PROTOTYPE,C1-07,"Đề xuất mới; tham chiếu gốc 1850, không ghi đè production."
+Upgrade,Giá Oxy cấp 1,930,Tally,REFERENCE,GDD / Master / C1-07,Còn vật liệu; test.
+Upgrade,Giá Cargo cấp 1,930,Tally,REFERENCE,GDD / C1-07,Còn vật liệu; cargo mới đơn vị kg.
+Upgrade,Giá Thruster cấp 1,650,Tally,REFERENCE,GDD / Master / C1-07,Còn vật liệu; mức tốc độ TBD.
+Upgrade,Giá nâng cấp dụng cụ,300–600,Tally,PROTOTYPE,C1-07,"Khoảng đề xuất, cần giá từng món và vật liệu."
+Simulator,Thời gian truyện nền,65,phút,PROTOTYPE,C1-07,Giả định gồm mở trạm/tut/boss/engine không tính vòng kiếm tiền bổ sung.
+Simulator,Thời gian mỗi chu kỳ kiếm tiền bổ sung,16,phút,PROTOTYPE,C1-07,"Chu kỳ mô hình, không ép 2 chuyến/ngày hoặc số phiên cố định."
+QA,Tỉ lệ thất bại khi chơi cẩn thận,<5,% chuyến,LOCKED_TARGET,D-EXP-68,Đo bằng playtest.
+QA,Tỉ lệ thất bại khi tham/mạo hiểm,15–40,% chuyến,LOCKED_TARGET,D-EXP-68,Đo bằng playtest.

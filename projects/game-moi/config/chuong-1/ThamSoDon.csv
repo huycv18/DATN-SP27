@@ -1,0 +1,72 @@
+Table,RowID,Field,Value,Status,Note
+OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,
+OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,
+OxygenProfile,oxy_lv0,BaseConsumption,1,REFERENCE,
+CargoStats,cargo_lv0,CapacityKg,30,PROTOTYPE,
+CargoStats,cargo_lv1,CapacityKg,40,PROTOTYPE,
+PlayerMovement,thruster_lv0,MaxMoveSpeed,6,REFERENCE,
+PlayerMovement,thruster_lv1,MaxMoveSpeed,6.5,REFERENCE,
+SuitStats,suit_lv1,CombatOxyDamageMultiplier,0.9,PROPOSED,
+OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
+OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,
+OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,
+OxygenCache,cache_c1,UseDuration,2,PROPOSED,
+OxygenCache,cache_c1,UseLimitPerTrip,1,PROPOSED,Một điểm ở khu Giữa hoặc Xa mỗi chuyến
+SpawnProfile,c1_day,ResourceMarkerFillRatio,0.25,PROPOSED,Bản cũ 0.4. Giảm để túi không đầy trước khi Oxy có nghĩa
+SpawnProfile,c1_day,CreatureMarkerFillRatio,0.35,PROPOSED,Bản cũ 0.4
+SpawnProfile,c1_day,HazardChunkRatio,0.3,REFERENCE,
+SpawnScalingProfile,c1_2p,ResourceMultiplier,1.3,REFERENCE,
+SpawnScalingProfile,c1_2p,CreatureMultiplier,1.3,REFERENCE,
+CombatScalingProfile,regular_2p,CaptureResistanceScale,1.15,PROTOTYPE,
+CombatScalingProfile,boss_2p,BossHPScale,1.6,PROTOTYPE,Áp cho cả neo và lõi
+BossDefinition,BS-1,MaxHP,75,PROPOSED,Độ bền lõi. Không hiện thanh
+BossDefinition,BS-1,ResetDelay,10,REFERENCE,
+BossPart,BS-1-NEO,PartHP,24,PROPOSED,Mỗi neo. Có 3 neo
+BossPart,BS-1-LOI,VulnerableDurationA,2.5,PROPOSED,Sau mỗi cú lao trượt
+BossPart,BS-1-LOI,VulnerableDurationB,6,PROPOSED,Khi dụ vào vùng phóng điện
+BossPhase,BS-1-P1,AttackInterval,4,PROPOSED,Pha neo. Quét 8 Oxy
+BossPhase,BS-1-P1,OxyDamage,8,REFERENCE,
+BossPhase,BS-1-P2,AttackInterval,6,PROPOSED,Pha lõi. Lao 10 Oxy
+BossPhase,BS-1-P2,OxyDamage,10,REFERENCE,
+BossPhase,BS-1-P2,BaitInterval,18,PROPOSED,Lõi năng lượng phòng sẵn sàng phóng lại
+TradeSession,c1,SessionDuration,300,REFERENCE,
+TradeSession,c1,ArrivalWindowEnd,225,REFERENCE,
+TradeSession,c1,LateOrderAcceptanceCutoff,270,PROPOSED,
+DemandProfile,c1_rank1,BasePotentialCustomers,25,REFERENCE,
+DemandProfile,c1_rank1,DemandVariation,0.15,REFERENCE,
+DemandProfile,c1_rank1,DemandMinimum,18,PROPOSED,
+DemandProfile,c1_rank1,OuterQueueCapacity,3,PROPOSED,
+DemandProfile,c1_rank1,OutsideQueueTimeout,30,PROPOSED,Tàu bỏ đi không trừ RP
+TradeCoopProfile,2p,CustomerDemandMultiplier,1.36,REFERENCE,
+Ship,c1,DockingDuration,3,PROPOSED,
+Ship,c1,UndockingDuration,2,PROPOSED,
+PatienceProfile,c1,BaseOrderPatience,45,PROPOSED,Mốc cũ 60 45 30
+PatienceProfile,c1,OrderPatienceVariation,0.15,PROPOSED,
+PatienceProfile,c1,PostServicePatience,25,PROPOSED,
+Menu,c1,MaxProductTypes,4,REFERENCE,Đếm theo họ
+Menu,c1,UnusedMaterialLossRatio,1,LOCKED,
+Fabricator,c1,OutputCapacity,3,REFERENCE,
+PortLayout,c1,DockCount,3,LOCKED,
+StationMovement,c1,MoveSpeed,5.5,REFERENCE,
+RewardProfile,c1,MaxTipRatio,0.25,PROPOSED,Trần tip theo giá hàng. Nhân phần kiên nhẫn còn lại
+RewardProfile,c1,ServiceBaseReward,20,PROPOSED,
+ServiceProfile,c1,PreDeliveryRequestChance,0.15,PROPOSED,
+ServiceProfile,c1,PostDeliveryRequestChance,0.25,PROPOSED,
+ServiceProfile,c1,ServiceDuration,6,PROPOSED,Trung bình ba loại. Chỉ dùng cho sim
+DockReset,c1,DefaultResetChance,0.25,PROTOTYPE,
+DockReset,c1,ResetInteractionDuration,1.5,PROTOTYPE,
+Waste,c1,WasteCapacity,100,PROTOTYPE,
+Waste,c1,DisposalDuration,2.5,PROTOTYPE,
+Cooling,c1,MaxHeat,100,PROTOTYPE,
+Cooling,c1,DefaultHeatGainPerActiveSecond,3,PROTOTYPE,
+Cooling,c1,PassiveCoolingRate,1,PROTOTYPE,
+Cooling,c1,ManualCoolingRate,15,PROTOTYPE,
+Cooling,c1,HeatWarningThreshold,60,PROTOTYPE,
+Cooling,c1,OverheatThreshold,100,PROTOTYPE,
+Cooling,c1,ResumeHeatThreshold,70,PROTOTYPE,
+Reputation,c1,OrderSuccessRP,2,REFERENCE,
+Reputation,c1,FastDeliveryBonusRP,1,REFERENCE,
+Reputation,c1,ServiceSuccessRP,1,REFERENCE,
+Reputation,c1,OrderFailureRP,-4,REFERENCE,
+Reputation,c1,ServiceFailureRP,-2,PROPOSED,
+Reputation,c1,MinRP,0,PROTOTYPE,

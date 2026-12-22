@@ -1,0 +1,176 @@
+﻿Table,RowID,Field,Value,Status,Source,Note
+OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+OxygenProfile,oxy_lv2,OxygenCapacity,600,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+OxygenProfile,oxy_lv3,OxygenCapacity,780,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+OxygenProfile,oxy_lv4,OxygenCapacity,1000,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+PlayerMovement,thruster_lv0,MaxMoveSpeed,6,REFERENCE,GDD II.2.7 / CFG-05,
+PlayerMovement,thruster_lv0,Acceleration,18,REFERENCE,GDD II.2.7 / CFG-05,
+DashProfile,dash_lv0,DashCooldown,1.2,REFERENCE,GDD II.2.7 / CFG-05,
+PlayerMovement,thruster_lv1,MaxMoveSpeed,6.5,REFERENCE,GDD II.2.7 / CFG-05,
+PlayerMovement,thruster_lv1,Acceleration,20,REFERENCE,GDD II.2.7 / CFG-05,
+DashProfile,dash_lv1,DashCooldown,1.1,REFERENCE,GDD II.2.7 / CFG-05,
+CargoStats,cargo_lv0,CapacityKg,30,PROTOTYPE,CFG-05 mockup,Không dùng Khối cũ; chưa chốt kg.
+CargoStats,cargo_lv1,CapacityKg,40,PROTOTYPE,CFG-05 mockup,Không dùng Khối cũ; chưa chốt kg.
+CargoStats,cargo_lv2,CapacityKg,55,PROTOTYPE,CFG-05 mockup,Không dùng Khối cũ; chưa chốt kg.
+CargoStats,cargo_lv3,CapacityKg,75,PROTOTYPE,CFG-05 mockup,Không dùng Khối cũ; chưa chốt kg.
+CargoStats,cargo_lv4,CapacityKg,100,PROTOTYPE,CFG-05 mockup,Không dùng Khối cũ; chưa chốt kg.
+EnvironmentProfile,normal,BaseOxyMultiplier,1,REFERENCE,CFG-02 baseline,
+EnvironmentProfile,degraded,BaseOxyMultiplier,2.5,REFERENCE,CFG-02 baseline,
+EnvironmentProfile,severe,BaseOxyMultiplier,4,REFERENCE,CFG-02 baseline,
+CreatureStats,driftmoth,MaxHP,10,REFERENCE,GDD II.4.6,Không dùng lại combat cũ.
+AIProfile,driftmoth,DetectionRadius,4,REFERENCE,GDD II.4.6,
+CreatureStats,skitter_ray,MaxHP,20,REFERENCE,GDD II.4.6,Không dùng lại combat cũ.
+AIProfile,skitter_ray,DetectionRadius,6,REFERENCE,GDD II.4.6,
+CreatureStats,sting_krill,MaxHP,10,REFERENCE,GDD II.4.6,Không dùng lại combat cũ.
+AIProfile,sting_krill,DetectionRadius,5,REFERENCE,GDD II.4.6,
+CreatureStats,arc_eel,MaxHP,80,REFERENCE,GDD II.4.6,Không dùng lại combat cũ.
+AIProfile,arc_eel,DetectionRadius,7,REFERENCE,GDD II.4.6,
+AttackPattern,krill_charge,OxyDamage,4,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,krill_charge,TelegraphDuration,0.7,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,krill_charge,RecoveryDuration,0.6,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,krill_charge,Cooldown,4,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_bite,OxyDamage,8,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_bite,TelegraphDuration,0.7,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_bite,RecoveryDuration,0.8,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_bite,Cooldown,3,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_electric,OxyDamage,15,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_electric,TelegraphDuration,1,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_electric,RecoveryDuration,1.2,REFERENCE,GDD II.4.6 / CFG-04,
+AttackPattern,eel_electric,Cooldown,8,REFERENCE,GDD II.4.6 / CFG-04,
+QualityTier,live_star_1,StarCount,1,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_1,MinHPRatio,0,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_1,ValueMultiplier,1,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_2,StarCount,2,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_2,MinHPRatio,0.3,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_2,ValueMultiplier,1.25,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_3,StarCount,3,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_3,MinHPRatio,0.7,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+QualityTier,live_star_3,ValueMultiplier,1.5,REFERENCE,06 §4; GDD II.4.4,"Capture HP at completion, lower bound inclusive."
+EquipmentLevelStats,tether_lv1,DamagePerHit,3,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv1,CapturePower,15,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv1,EffectiveRange,7,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv1,FireInterval,0.8,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv1,CaptureDurationMultiplier,1,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv1,CaptureTier,1,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,DamagePerHit,4,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,CapturePower,25,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,EffectiveRange,8,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,FireInterval,0.75,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,CaptureDurationMultiplier,0.95,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv2,CaptureTier,2,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,DamagePerHit,5,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,CapturePower,40,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,EffectiveRange,9,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,FireInterval,0.7,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,CaptureDurationMultiplier,0.9,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv3,CaptureTier,3,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,DamagePerHit,7,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,CapturePower,60,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,EffectiveRange,10,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,FireInterval,0.65,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,CaptureDurationMultiplier,0.85,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv4,CaptureTier,4,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,DamagePerHit,9,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,CapturePower,85,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,EffectiveRange,11,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,FireInterval,0.6,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,CaptureDurationMultiplier,0.8,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,tether_lv5,CaptureTier,5,PROTOTYPE,CFG-04 example,Kiểm tra capture impossibility khi damage quá cao.
+EquipmentLevelStats,stasis_gun_base,DamagePerHit,0,LOCKED,Handover 06 §4,Stasis Gun không damage.
+AmmoProfile,plasma_tether,AmmoMode,Infinite,LOCKED,D-EXP-15/21,
+CombatScalingProfile,boss_2p_demo,BossHPScale,1.6,PROTOTYPE,CFG-04 example,
+CombatScalingProfile,regular_2p_demo,CaptureResistanceScale,1.15,PROTOTYPE,CFG-04 example,
+SpawnScalingProfile,2p_demo,CreatureMultiplier,1.3,REFERENCE,GDD II.3.4 / CFG-03,Không bắt buộc mọi group có cùng scale.
+HazardProfile,moving_debris,OxyDamage,8,PROTOTYPE,CFG-03 example,
+HazardProfile,electric_cable,OxyDamage,12,PROTOTYPE,CFG-03 example,
+HazardProfile,vent,OxyDamage,0,PROTOTYPE,CFG-03 example,
+ItemDefinition,cradle_scrap,UnitWeightKg,0.5,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,cradle_scrap,InternalValue,1,REFERENCE,GDD II.5.2,
+ItemDefinition,broken_cable,UnitWeightKg,0.4,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,broken_cable,InternalValue,1.2,REFERENCE,GDD II.5.2,
+ItemDefinition,iron_ore,UnitWeightKg,1.2,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,iron_ore,InternalValue,2.2,REFERENCE,GDD II.5.2,
+ItemDefinition,burnt_board,UnitWeightKg,0.3,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,burnt_board,InternalValue,3,REFERENCE,GDD II.5.2,
+ItemDefinition,cloudy_ice,UnitWeightKg,1,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,cloudy_ice,InternalValue,2,REFERENCE,GDD II.5.2,
+ItemDefinition,earth_relic,UnitWeightKg,0.5,PROTOTYPE,CFG-05 mockup,
+ItemDefinition,earth_relic,InternalValue,2.5,REFERENCE,GDD II.5.2,
+LootEntry,broken_crate_burnt_board,Weight,30,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_burnt_board,MinQuantity,1,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_burnt_board,MaxQuantity,1,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_broken_cable,Weight,30,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_broken_cable,MinQuantity,2,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_broken_cable,MaxQuantity,2,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_cradle_scrap,Weight,25,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_cradle_scrap,MinQuantity,2,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_cradle_scrap,MaxQuantity,2,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_earth_relic,Weight,15,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_earth_relic,MinQuantity,1,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootEntry,broken_crate_earth_relic,MaxQuantity,1,REFERENCE,GDD II.5.2; CFG-05 simulator,
+LootGroup,broken_crate_demo,MinRollCount,2,REFERENCE,GDD II.5.2,
+LootGroup,broken_crate_demo,MaxRollCount,2,REFERENCE,GDD II.5.2,
+Ingredient,steel_plate_in_cradle_scrap,RequiredItemID,cradle_scrap,REFERENCE,GDD II.5.6,
+Ingredient,steel_plate_in_cradle_scrap,RequiredQuantity,3,REFERENCE,GDD II.5.6,
+RecipeOutput,steel_plate_out,Quantity,1,REFERENCE,GDD II.5.6,
+Ingredient,braided_wire_in_broken_cable,RequiredItemID,broken_cable,REFERENCE,GDD II.5.6,
+Ingredient,braided_wire_in_broken_cable,RequiredQuantity,3,REFERENCE,GDD II.5.6,
+RecipeOutput,braided_wire_out,Quantity,1,REFERENCE,GDD II.5.6,
+Ingredient,iron_ingot_in_iron_ore,RequiredItemID,iron_ore,REFERENCE,GDD II.5.6,
+Ingredient,iron_ingot_in_iron_ore,RequiredQuantity,2,REFERENCE,GDD II.5.6,
+RecipeOutput,iron_ingot_out,Quantity,1,REFERENCE,GDD II.5.6,
+Ingredient,restored_circuit_in_burnt_board,RequiredItemID,burnt_board,REFERENCE,GDD II.5.6,
+Ingredient,restored_circuit_in_burnt_board,RequiredQuantity,2,REFERENCE,GDD II.5.6,
+Ingredient,restored_circuit_in_broken_cable,RequiredItemID,broken_cable,REFERENCE,GDD II.5.6,
+Ingredient,restored_circuit_in_broken_cable,RequiredQuantity,1,REFERENCE,GDD II.5.6,
+RecipeOutput,restored_circuit_out,Quantity,1,REFERENCE,GDD II.5.6,
+Ingredient,pure_water_in_cloudy_ice,RequiredItemID,cloudy_ice,REFERENCE,GDD II.5.6,
+Ingredient,pure_water_in_cloudy_ice,RequiredQuantity,2,REFERENCE,GDD II.5.6,
+RecipeOutput,pure_water_out,Quantity,1,REFERENCE,GDD II.5.6,
+Ingredient,oxy_upgrade_lv1_steel_plate,RequiredQuantity,4,REFERENCE,GDD II.5.5; CFG-05,
+Ingredient,oxy_upgrade_lv1_pure_water,RequiredQuantity,2,REFERENCE,GDD II.5.5; CFG-05,
+PriceProfile,oxy_upgrade_lv1,PriceAmount,930,REFERENCE,GDD II.7.4,Không còn rank gate và budget cũ; re-sim.
+PriceProfile,thruster_upgrade_lv1,PriceAmount,650,REFERENCE,GDD II.7.4,Không còn rank gate và budget cũ; re-sim.
+PriceProfile,engine_throttle_valve,PriceAmount,1850,REFERENCE,GDD II.7.4,Không còn rank gate và budget cũ; re-sim.
+PriceProfile,alloy_crate_demo_sell,PriceAmount,60,REFERENCE,R05 section 08,"Ví dụ, không chốt danh sách sản phẩm."
+TradeProduct,alloy_crate_demo,ProductionDuration,4,REFERENCE,R05 section 08,
+PriceProfile,circuit_demo_sell,PriceAmount,100,REFERENCE,R05 section 08,"Ví dụ, không chốt danh sách sản phẩm."
+TradeProduct,circuit_demo,ProductionDuration,7,REFERENCE,R05 section 08,
+PriceProfile,tech_device_demo_sell,PriceAmount,180,REFERENCE,R05 section 08,"Ví dụ, không chốt danh sách sản phẩm."
+TradeProduct,tech_device_demo,ProductionDuration,15,REFERENCE,R05 section 08,
+DemandProfile,solo_base_demo,BasePotentialCustomers,25,REFERENCE,R05 section 08,
+TradeCoopProfile,2p_demo,CustomerDemandMultiplier,1.36,REFERENCE,R05 section 08,34/25 — không dùng 55 khách cũ.
+PortRank,rank_demo_1,RequiredRP,0,REFERENCE,R05 RP simulator,"Ngưỡng thử nghiệm, chưa chốt"
+PortRank,rank_demo_2,RequiredRP,70,REFERENCE,R05 RP simulator,"Ngưỡng thử nghiệm, chưa chốt"
+PortRank,rank_demo_3,RequiredRP,150,REFERENCE,R05 RP simulator,"Ngưỡng thử nghiệm, chưa chốt"
+PortRank,rank_demo_4,RequiredRP,300,REFERENCE,R05 RP simulator,"Ngưỡng thử nghiệm, chưa chốt"
+PortRank,rank_demo_5,RequiredRP,500,REFERENCE,R05 RP simulator,"Ngưỡng thử nghiệm, chưa chốt"
+ChapterDefinition,ch01,TargetPlaytimeMin,90,LOCKED,D-ECO-04,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ChapterDefinition,ch01,TargetPlaytimeMax,120,LOCKED,D-ECO-04,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ChapterDefinition,ch01,TargetExpeditionDurationMin,240,LOCKED,D-EXP-66,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ChapterDefinition,ch01,TargetExpeditionDurationMax,360,LOCKED,D-EXP-66,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ChapterDefinition,ch02,TargetPlaytimeMin,120,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch02,TargetPlaytimeMax,150,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch02,TargetExpeditionDurationMin,300,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch02,TargetExpeditionDurationMax,420,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch03,TargetPlaytimeMin,150,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch03,TargetPlaytimeMax,180,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch03,TargetExpeditionDurationMin,360,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch03,TargetExpeditionDurationMax,540,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch04,TargetPlaytimeMin,150,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch04,TargetPlaytimeMax,210,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch04,TargetExpeditionDurationMin,480,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch04,TargetExpeditionDurationMax,600,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch05,TargetPlaytimeMin,210,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch05,TargetPlaytimeMax,240,PROTOTYPE,CFG-08 proposal,"Target, không gate."
+ChapterDefinition,ch05,TargetExpeditionDurationMin,600,LOCKED,D-EXP-66,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ChapterDefinition,ch05,TargetExpeditionDurationMax,720,LOCKED,D-EXP-66,"Mục tiêu balance đã chọn, không điều kiện runtime; chỉ giữ đúng ngữ cảnh chapter."
+ModuleDefinition,airlock,InitialState,Operational,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,warehouse,InitialState,Operational,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,recovery,InitialState,Operational,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,anchor,InitialState,Damaged,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,workshop,InitialState,Damaged,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,comms,InitialState,Damaged,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,port,InitialState,Damaged,REFERENCE,GDD II.6.2; CFG-06,
+ModuleDefinition,main_engine,InitialState,Damaged,REFERENCE,GDD II.6.2; CFG-06,

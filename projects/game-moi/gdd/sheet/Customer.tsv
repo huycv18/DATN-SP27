@@ -1,123 +1,119 @@
 STT	Task	Sub Task	Short Description	Ref	Phiên bản
-1	Loose Bolt (Tàu gom phế liệu)	Type	- Ai: Tikko, thương nhân người Oru, khách quen đầu tiên\n- Nhãn: MVP	tram-va-cang.md mục 2.4	MVP
-		Characteristic	- Tikko mê đồ Trái Đất: giao thùng đồ Trái Đất thì tip gấp đôi\n- Chủ đơn đặt trước của chương 1		MVP
-		Attribute	- Kiên nhẫn: Dài (60 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 3 (số càng lớn tàu càng hay có trong lịch ngày)		MVP
-		Order	- Gọi mọi hàng trong danh mục\n- Rất hay gọi đồ Trái Đất (hệ số 6, gấp đôi một loại hàng chợ)		MVP
-		Unlock	Chương 1, từ ngày sau khi sửa xong khoang liên lạc và cảng		MVP
-2	Tàu vội	Type	- Ai: Dân Oru vãng lai, không tên riêng\n- Nhãn: MVP	tram-va-cang.md mục 2.4	MVP
-		Characteristic	- Kiên nhẫn ngắn, tip gấp đôi\n- Danh mục không còn băng hay khoáng thì Tàu vội không tới		MVP
-		Attribute	- Kiên nhẫn: Ngắn (30 giây)\n- Hệ số tip: 2\n- Tần suất ghé: 1		MVP
-		Order	Chỉ gọi băng và khoáng		MVP
-		Unlock	Chương 1, Hạng 2		MVP
-3	Lamplighter (Xuồng tiếp tế Lantern)	Type	- Ai: Bram Kowalski, xuồng tiếp tế của Station Lantern\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Có trong lịch mỗi ngày tới khi một giờ giao thương phục vụ xong xuồng này. Lần đầu phục vụ xong đưa Amara sang Ember (mốc Chuyến xuồng đặc biệt)\n- Từ Hạng 4: giao xong khi còn từ 2/3 kiên nhẫn thì xuồng gọi thêm 1 thùng thứ hai, giá gấp rưỡi, kiên nhẫn không hồi		Sau MVP
-		Attribute	- Kiên nhẫn: Vừa (45 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 2		Sau MVP
-		Order	Hay gọi băng, sản phẩm nuôi, vật tư (trọng số 3)		Sau MVP
-		Unlock	Chương 2, từ ngày sau mốc Phá vây		Sau MVP
-4	Vellune (Tàu trọng nghi thức)	Type	- Ai: Ilsume, thương nhân người Sennari. Thật ra là Sevra Ilvane giả danh\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	15 giây đầu là nghi lễ chào: thùng ra quầy sau 15 giây thay vì 3. Kiên nhẫn chưa giảm trong lúc chào nhưng cửa neo vẫn bị chiếm		Sau MVP
-		Attribute	- Kiên nhẫn: Dài (60 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 2		Sau MVP
-		Order	Hay gọi linh kiện và kiện tinh Vành đai trong (trọng số 3)		Sau MVP
-		Unlock	Chương 2, mốc Không nổ từ trong ra. Sau mốc Người thừa kế thì không ghé nữa (Sevra ở ẩn trên Ember)		Sau MVP
-5	Glasswing (Tàu sưu tầm)	Type	- Ai: Vaeth, thương nhân người Aelith\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Danh mục không còn lồng sống hay đặc sản thì tàu không tới\n- Mê lồng sống: giao lồng sống thì tip gấp đôi\n- Chê hàng mẫu đã hạ qua lời thoại		Sau MVP
-		Attribute	- Kiên nhẫn: Vừa (45 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 2		Sau MVP
-		Order	Chỉ gọi Lồng sinh vật sống và đặc sản Driftlife		Sau MVP
-		Unlock	Chương 2, mốc Mẫu sống cho Amara		Sau MVP
-6	Iron Keel (Tàu không nói giá)	Type	- Ai: Dromm, thương nhân người Brakk\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Gọi bằng gợi ý (ví dụ "thứ lạnh") thay vì tên hàng\n- Thùng không tự ra quầy. Người chơi chọn loại hàng ở ô quầy theo gợi ý. Chọn sai thì tàu từ chối, thùng sai về danh mục, chọn lại được\n- Bảng tàu ghi rõ tàu này gọi bằng gợi ý\n- Có trong lịch mỗi ngày tới khi xong một giờ giao thương có Iron Keel cập bến (mốc Trưởng cảng về bến)		Sau MVP
-		Attribute	- Kiên nhẫn: Vừa (45 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 2, từ chương 4 là 3		Sau MVP
-		Order	Hay gọi khoáng, kiện tinh Vành đai trong, kiện tinh Vùng trung tâm (trọng số 3)		Sau MVP
-		Unlock	Chương 3, từ ngày sau mốc Bến của The Veyl		Sau MVP
-7	Stayfast (Tàu The Remainers)	Type	- Ai: Elias Vance và The Remainers\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Tàu tự cấp khí, không bao giờ cần bơm khí\n- Hỏi về vị trí xác trạm qua lời thoại		Sau MVP
-		Attribute	- Kiên nhẫn: Dài (60 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 2		Sau MVP
-		Order	Hay gọi lồng sống, vật tư, đặc sản Driftlife, linh kiện đặc biệt (trọng số 2)		Sau MVP
-		Unlock	Chương 3, mốc Những người ở lại		Sau MVP
-8	Tàu lạ	Type	- Ai: Maro, gián điệp của Daskel (The Wardens) cải trang, săn Sevra\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Không ghé theo lịch ngẫu nhiên. Cập bến đúng 2 lần, mỗi ngày tối đa 1 lần\n- Lần 1 vào lịch từ ngày sau khi bến 2 Hoạt động. Lần cập bến này là mốc Tàu lạ\n- Lần 2 vào lịch từ ngày sau mốc Sự cố đầu tiên. Maro đặt trước bản sao nhật ký trạm, dò hỏi về các thương hội Sennari ghé Ember\n- Giao hay không giao đều không đổi truyện. Bán bản sao không mất vật gốc, không mất manh mối\n- Sau mốc Người thừa kế thì không ghé nữa		Sau MVP
-		Attribute	- Kiên nhẫn: Dài (60 giây)\n- Hệ số tip: 1\n- Tần suất ghé: Không		Sau MVP
-		Order	- Lần 1: gọi mọi hàng đã mở, trừ Kiện tin mật\n- Lần 2: đặt trước 1 Bản sao dữ liệu		Sau MVP
-		Unlock	Chương 3, từ ngày sau khi bến 2 Hoạt động		Sau MVP
-9	Tàu đơn gấp	Type	- Ai: Người đưa hàng gấp của thương hội Sennari, không tên riêng\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Không có tip, bù lại giá thùng gấp rưỡi\n- Danh mục không còn hàng tàu này gọi thì tàu không tới		Sau MVP
-		Attribute	- Kiên nhẫn: Ngắn (30 giây)\n- Hệ số tip: 0\n- Tần suất ghé: 1, từ chương 4 là 2		Sau MVP
-		Order	Chỉ gọi kiện linh kiện, kiện tinh Vành đai trong, kiện tinh Vùng trung tâm, kiện linh kiện đặc biệt		Sau MVP
-		Unlock	Hạng 6		Sau MVP
-10	Backchannel (Tàu buôn tin)	Type	- Ai: Nhem, thương nhân người Kesh, giữ The Lattice\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Mỗi giờ giao thương mua tối đa 1 bản sao dữ liệu\n- Giao xong kể một tin trên The Lattice, gợi manh mối hành lang an toàn		Sau MVP
-		Attribute	- Kiên nhẫn: Vừa (45 giây)\n- Hệ số tip: 1\n- Tần suất ghé: 1		Sau MVP
-		Order	Hay gọi Bản sao dữ liệu (trọng số 3), kiện tinh Vành đai trong và Vùng trung tâm (trọng số 2)		Sau MVP
-		Unlock	Chương 3, từ ngày sau mốc Bến của The Veyl		Sau MVP
-11	Pilot Light (Tàu của mạng lưới)	Type	- Ai: The Kindling, mạng lưới cách mạng\n- Nhãn: Sau MVP	tram-va-cang.md mục 2.4	Sau MVP
-		Characteristic	- Tàu truyện, không vào túi trộn\n- Có trong lịch mỗi ngày từ ngày sau mốc Người thừa kế tới khi xong mốc Lời nói dối đi đường nào. Luôn có trong lịch ngày đầu chương 4 và ngày đầu chương 5\n- Giao Kiện tin mật là một đơn tin mật tới nơi\n- Mốc Đường dây thứ nhất cần ít nhất 1 đơn. Mốc Lời nói dối đi đường nào cần tổng 2 đơn, tính từ chương 4\n- Kiện tin mật không cho thêm Tally so với kiện vỏ bọc		Sau MVP
-		Attribute	- Kiên nhẫn: Dài (60 giây)\n- Hệ số tip: 1\n- Tần suất ghé: Không		Sau MVP
-		Order	- Gọi Kiện tin mật như một đơn đặt trước tự sinh mỗi ngày\n- Danh mục không có Kiện tin mật thì gọi kiện tinh Vùng trung tâm như tàu thường		Sau MVP
-		Unlock	Từ ngày sau mốc Người thừa kế (mốc đóng chương 3)		Sau MVP
-12	Nhóm hàng cảng	Luật	- Một loại hàng trong danh mục bán là một loại kiện. Nhóm hàng gom các loại kiện để gán sở thích của loại tàu và mở theo chương\n- Đơn vị bán trong giờ giao thương là thùng, bằng 0,4 kiện. Lồng sinh vật sống, Bản sao dữ liệu, Kiện tin mật không chia, một cái là một thùng\n- Giá thùng bằng giá kiện ở tab Shop chia 2,5. Lồng sống giá theo loài bên trong\n- Thông dịch viên tự đóng thùng lúc Mở giao thương. Mục Trước giờ giao thương là việc người chơi phải làm trước khi Mở giao thương	tram-va-cang.md mục Danh mục	MVP
-		Kiện phế liệu	- Gồm: Kiện phế liệu, Kiện cáp\n- Làm từ: Phế liệu thô\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Chương 1, MVP		MVP
-		Kiện khoáng	- Gồm: Kiện quặng\n- Làm từ: Khoáng thô\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Chương 1, MVP		MVP
-		Kiện băng	- Gồm: Kiện băng (thô), Kiện nước tinh khiết (chế)\n- Làm từ: Băng. Kiện nước tinh khiết làm từ Khối nước tinh khiết\n- Trước giờ giao thương: Kiện băng có hàng trong kho. Kiện nước tinh khiết chế Khối nước tinh khiết ở xưởng trước giờ giao thương\n- Mở: Chương 1, MVP. Kiện nước tinh khiết là hàng cần chế duy nhất của chương 1		MVP
-		Kiện linh kiện	- Gồm: Kiện cơ khí, Kiện điện tử\n- Làm từ: Vật liệu chế của xưởng\n- Trước giờ giao thương: Chế ở xưởng\n- Mở: Chương 2, Sau MVP		Sau MVP
-		Kiện mẫu Driftlife	- Gồm: Kiện mô sinh học\n- Làm từ: Mẫu Driftlife đã hạ\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Chương 1, Hạng 3, MVP		MVP
-		Lồng sinh vật sống	- Gồm: Lồng sinh vật sống Vành đai ngoài, Vành đai trong, Vùng trung tâm\n- Làm từ: Driftlife bắt sống\n- Trước giờ giao thương: Bắt sống trong chuyến. Thông dịch viên đưa vào lồng giao lúc Mở giao thương. Không chia thùng\n- Lồng nhớ loài bên trong, giá theo loài\n- Loài Vành đai ngoài cỡ S: Driftmoth, Skitter Ray, Sting Krill. Cỡ M: Arc Eel, Latchjaw\n- Mở: Lồng Vành đai ngoài chương 1, MVP (loài cỡ M từ chương 2). Lồng Vành đai trong chương 2, lồng Vùng trung tâm chương 3, Sau MVP		MVP một phần
-		Kiện sản phẩm nuôi	- Gồm: Kiện sản phẩm nuôi Vành đai ngoài, Vành đai trong, Vùng trung tâm\n- Làm từ: Sản phẩm nuôi của khoang sinh quyển\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Chương 2, Hạng 5, Sau MVP		Sau MVP
-		Kiện vật tư	- Gồm: Kiện vật tư\n- Làm từ: Bình Oxy nhỏ và Lưới cuộn, số lượng ở tab Recipe\n- Trước giờ giao thương: Chế vật tiêu hao ở xưởng\n- Mở: Chương 2, Sau MVP		Sau MVP
-		Bản sao dữ liệu	- Gồm: Bản sao dữ liệu\n- Làm từ: Sao ở khoang liên lạc từ vật kể chuyện loại dữ liệu (Nhật ký trạm, Hộp ghi hành trình Cradle). Vật gốc ở lại trạm\n- Trước giờ giao thương: Mỗi vật gốc sao một lần. Không chia thùng\n- Mở: Chương 3, Sau MVP		Sau MVP
-		Kiện đồ Trái Đất	- Gồm: Kiện đồ Trái Đất\n- Làm từ: Đồ Trái Đất vụn\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Chương 1, MVP		MVP
-		Kiện đặc sản Driftlife	- Gồm: Kiện đặc sản Vành đai ngoài, Vành đai trong, Vùng trung tâm\n- Làm từ: Mẫu đặc sản của từng loài. Kiện đặc sản Vành đai ngoài làm từ mẫu đặc sản của 1 trong 5 loài Vành đai ngoài\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Kiện đặc sản Vành đai ngoài chương 1, Hạng 3, MVP. Vành đai trong chương 2, Vùng trung tâm chương 3, Sau MVP		MVP một phần
-		Kiện tinh Vành đai trong	- Gồm: Kiện hợp kim, Kiện cảm biến, Kiện dung dịch lạnh\n- Làm từ: Vật liệu chế Vành đai trong\n- Trước giờ giao thương: Chế ở xưởng\n- Mở: Chương 2, Sau MVP		Sau MVP
-		Kiện tinh Vùng trung tâm	- Gồm: Kiện giáp, Kiện plasma, Kiện lõi nguội\n- Làm từ: Vật liệu chế Vùng trung tâm\n- Trước giờ giao thương: Chế ở xưởng\n- Mở: Chương 3, Sau MVP		Sau MVP
-		Kiện linh kiện đặc biệt	- Gồm: Kiện linh kiện Cradle, Kiện linh kiện Warden\n- Làm từ: Linh kiện Cradle, Linh kiện Warden\n- Trước giờ giao thương: Có hàng trong kho\n- Mở: Kiện linh kiện Cradle chương 4, Kiện linh kiện Warden chương 5, Sau MVP		Sau MVP
-		Kiện tin mật	- Gồm: Kiện tin mật\n- Làm từ: 1 Gói tin mật và 1 kiện vỏ bọc Vùng trung tâm. Khoang liên lạc nhận Gói tin mật từ mạng lưới, tối đa 1 gói mỗi ngày\n- Trước giờ giao thương: Có gói tin trong ngày. Không chia thùng\n- Mở: Chương 4, Sau MVP. Chỉ tàu Pilot Light gọi		Sau MVP
-13	Luật giờ giao thương (tóm tắt)	Mở giao thương	- Giờ giao thương chỉ có khi khoang liên lạc và cảng đều Hoạt động. Trước đó pha giờ giao thương tự bỏ qua\n- Một người chọn Mở giao thương ở bảng tàu của khoang liên lạc. Chọn Nghỉ giao thương thì không phạt, tàu hôm đó không tới, kho giữ nguyên\n- Chỉ mở giao thương được khi không còn ai ở ngoài chuyến. Danh mục rỗng thì không mở được\n- Mỗi ngày có đúng một giờ giao thương. Giờ giao thương đã xong hoặc đã bỏ thì không mở lại trong ngày\n- Mở giao thương hoặc Nghỉ giao thương thì cửa khí khóa tới ngày mới\n- Từ 2 người online: Nghỉ giao thương, hoặc Mở giao thương khi nhóm chưa đi đủ 2 chuyến, cần mọi người xác nhận. Không trả lời trong 30 giây tính là đồng ý	tram-va-cang.md mục 2	MVP
-		Danh mục bán	- Trước giờ giao thương, người chơi lập danh mục ở bảng tàu: chọn tối đa 4 loại hàng (chương 1), đặt số thùng mỗi loại, không vượt số kho làm được\n- Trần số loại: 4 ở Hạng 1 tới 3, 5 từ Hạng 4, 6 từ Hạng 6\n- Danh mục nháp giữ nguyên tới khi Mở giao thương, kể cả khi thoát bảng tàu. Co-op có một danh mục chung\n- Lúc Mở giao thương, Thông dịch viên tự đóng thùng cả danh mục, trừ kho ngay, không tốn thời gian giờ giao thương\n- Hàng cần chế phải chế xong ở xưởng trước khi Mở giao thương. Trong giờ giao thương không chế, không đóng gì\n- Hàng chế giá cao hơn vì công chế đã tính vào giá, không có thưởng riêng\n- Bảng tàu hiện số tàu dự kiến, hàng mỗi loại tàu hay gọi, đơn đặt trước, cảnh báo khi tổng thùng ít hơn số tàu		MVP
-		Giờ giao thương đầu tiên	- Danh mục chọn sẵn thùng phế liệu, người chơi chỉ bấm Mở giao thương\n- 2 tàu Loose Bolt kiên nhẫn dài, không có đơn đặt trước\n- Tàu thứ hai cập khi tay người chơi trống và bật bơm khí ngay\n- Kho không có phế liệu thì nút Mở bán xám kèm gợi ý mang phế liệu về\n- Giờ giao thương này tính Tally, tip và điểm cảng như mọi giờ giao thương		MVP
-		Lịch tàu	- Loại tàu, số tàu và đơn đặt trước của ngày hiện ở bảng tàu từ pha chuẩn bị, không đổi trong ngày\n- Chương 1: 25 tàu cho 1 người, 55 cho 2 người, 55 cho 3 người, 60 cho 4 người. Số tàu chốt theo số người lúc Mở giao thương\n- Mọi tàu tới trong 225 giây đầu giờ giao thương. 25 tàu thì cách nhau 7 đến 11 giây\n- Chỗ đầu lịch dành cho tàu truyện đang chờ, tối đa 2 chỗ mỗi giờ giao thương. Chỗ còn lại rút từ túi trộn theo tần suất ghé\n- Tàu truyện (Lamplighter, Iron Keel, Tàu lạ, Pilot Light) có trong lịch mỗi ngày tới khi điều kiện truyện của nó xong		MVP
-		Cửa neo và tàu	- Bến 1 có 3 cửa neo, mỗi cửa neo chứa một tàu, ở mọi số người. Cửa neo thứ 4 chỉ có qua nâng cấp Cảng cấp 2\n- Tàu tới cập cửa neo trống số nhỏ nhất. Hết cửa neo trống thì tàu chờ ngoài ở mép màn hình, tối đa 20 giây, quá thì bỏ đi\n- Có cửa neo trống thì tàu chờ lâu nhất cập trước		MVP
-		Gọi món và quầy	- Lúc tới, mỗi tàu chọn đúng 1 thùng còn trong danh mục. Món càng rẻ càng hay được gọi: hàng chợ 3, hàng sinh học 2, hàng chế 1,5, hàng sống và hàng hiếm 1, nhân với độ thích của loại tàu\n- Thùng đó giữ riêng cho tàu\n- Danh mục không còn thùng nào tàu gọi được thì tàu không tới. Ví dụ danh mục không có băng hay khoáng thì không có Tàu vội\n- Tàu cập thì hiện món gọi bằng bong bóng\n- 3 giây sau thùng hiện ở ô quầy cảng cùng màu và số với cửa neo		MVP
-		Mang và giao	- Tay trống thì nhặt thùng ở quầy. Mỗi lần mang 1 thùng, chạy không chậm đi\n- Thùng đã nhặt không đặt xuống được, chỉ giao\n- Mang tới đúng cửa neo và nhấn tương tác để giao. Sai cửa neo thì tàu từ chối, thùng ở lại tay		MVP
-		Kiên nhẫn và bơm khí	- Tàu cập thì thanh kiên nhẫn đầy và giảm 1 mỗi giây. Lúc chờ ngoài chưa giảm\n- Hết kiên nhẫn thì tàu rời, chỉ mất món đó\n- Lúc cập, khoảng một nửa số tàu bật yêu cầu bơm khí ngay. Tàu chưa giao thì bật lại sau 10 đến 18 giây\n- Bơm khí: tay trống, đứng ở cửa neo giữ tương tác 1 giây. Kiên nhẫn hồi 25%, cộng 10 Tally\n- Bỏ qua bơm khí không bị trừ gì		MVP
-		Thứ tự khi giao	1. Cửa neo không có tàu đang chờ thì không nhận, thùng ở lại tay\n2. Thùng không phải món tàu này gọi thì tàu từ chối, thùng ở lại tay, kiên nhẫn không bị trừ thêm\n3. Tàu nhận thùng, trả giá thùng và tip theo kiên nhẫn còn lại lúc giao, cộng điểm cảng\n4. Tàu rời, cửa neo trống khi tàu khuất\n5. Tàu đã rời đúng lúc giao thì không nhận, thùng về danh mục\n6. Hai người nhặt cùng một thùng: yêu cầu tới máy chủ trước được nhận		MVP
-		Tally và tip	- Mỗi thùng giao đúng được trả ngay giá thùng cộng tip\n- Tip bằng giá thùng nhân 25%, nhân phần kiên nhẫn còn lại, nhân hệ số tip của tàu. Món tàu mê thì tip gấp đôi\n- Bơm khí cộng thêm 10 Tally mỗi lần, tính vào tip\n- Giá không đổi theo Hạng cảng hay số người. Tàu không bán gì trong giờ giao thương		MVP
-		Đơn đặt trước	- Bảng tàu buổi sáng hiện đơn đặt trước: tàu nào, tàu thứ mấy, loại hàng, giá thùng gấp 1,5\n- Chương 1 có 1 đơn mỗi ngày của Loose Bolt ở tàu thứ 9: thùng đồ Trái Đất. Từ ngày có Súng lưới, ngày chẵn đặt 1 lồng sống\n- Từ chương 2 có 1 đơn mỗi ngày. Từ Hạng cảng 8 có 2 đơn mỗi ngày\n- Danh mục có món đặt thì 1 thùng được giữ riêng lúc Mở giao thương. Không có thì tàu đó gọi món khác, đơn không đạt, không phạt		MVP một phần
-		Thất bại	- Tàu hết kiên nhẫn, tàu chờ ngoài quá 20 giây, hoặc hết giờ giao thương: chỉ mất món của tàu đó\n- Thùng của tàu về danh mục, tàu sau gọi được. Không trừ Tally, không giảm Hạng cảng, không có thua giờ giao thương		MVP
-		Kết thúc giờ giao thương	- Giờ giao thương kết thúc khi hết 300 giây, khi tàu cuối đã rời, hoặc khi danh mục hết thùng và không còn tàu nào ở cửa neo\n- Bảng tổng kết giao thương: số tàu phục vụ xong, tàu rời, tàu không tới vì hết hàng, Tally từ giá thùng và tip tách riêng, tổng Tally, điểm cảng, đơn đặt trước, thùng về kho, lời một thương nhân\n- Thùng chưa bán về kho, giữ qua ngày, không hỏng\n- Bảng không ghi chữ thất bại, không chặn người khác trong co-op\n- Mốc truyện xảy ra trong giờ giao thương chỉ hiện lời bong bóng. Cảnh truyện phát ở pha Cuối ngày\n- Chơi một mình thì tạm dừng được. Từ 2 người thì giờ giao thương không dừng khi mở menu		MVP
-		Chế trước	- Xưởng chạy một mẻ một lúc, giữ thêm mẻ chờ trong hàng đợi. Mẻ chạy cả khi người chơi ra chuyến. Mẻ còn lúc ngủ thì xong khi sang ngày\n- Mẻ xong sau khi Mở giao thương thì vào kho, không vào danh mục giờ giao thương đó\n- Người đã về trạm khi đồng đội còn ở ngoài: chế trước, sửa danh mục nháp, sửa khoang, chăm khoang nuôi\n- Danh mục chỉ dùng hàng đã nằm trong kho. Hàng trong túi của người còn ở ngoài chưa dùng được		MVP
-		Sự cố (Sau MVP)	- Trước chương 3 không có sự cố. Sự cố bắt đầu từ giờ giao thương kế tiếp sau lần đầu Tàu lạ cập bến (thiết bị Maro để lại làm trạm trục trặc)\n- Rò khí: một cửa neo bị rò, tàu ở đó mất kiên nhẫn nhanh gấp đôi. Vá bằng Keo vá\n- Chập điện: một ô quầy tắt, thùng của cửa neo cùng màu không ra. Sửa ở tủ điện bằng Cầu chì dự phòng\n- Driftlife sổng: con vật ôm thùng trên quầy, tóm được thì thùng về chỗ cũ\n- Chương 3 mỗi giờ giao thương 1 sự cố, chương 4 và 5 mỗi giờ giao thương 1 đến 2. Không xảy ra trong 30 giây đầu giờ giao thương\n- Hết giờ giao thương thì sự cố tự hết, không hư hại lâu dài, không mất hàng		Sau MVP
-14	Hạng cảng	Luật	- Hạng cảng là một thang từ hạng 1 tới hạng 8, chung cả nhóm. Điểm cảng không bao giờ giảm\n- Mỗi tàu phục vụ xong cho 1 điểm, thêm 1 điểm nếu lúc giao còn từ 2/3 kiên nhẫn. Tàu rời không cho điểm\n- Điểm không nhân theo số người vì số tàu đã tăng theo số người\n- Đủ điểm thì lên hạng ngay sau bảng tổng kết giao thương. Mỗi chương có trần hạng: chạm trần thì điểm vẫn cộng dồn, lên hạng khi chương sau mở	tram-va-cang.md mục 2.5	MVP
-		Hạng 1	- Đạt sớm nhất ở chương: 1\n- Mở: Loose Bolt, bến 1 với 3 cửa neo, danh mục 4 loại, shop danh mục cơ bản\n- Nhãn: MVP		MVP
-		Hạng 2	- Đạt sớm nhất ở chương: 1\n- Mở: Tàu vội\n- Nhãn: MVP		MVP
-		Hạng 3	- Đạt sớm nhất ở chương: 1\n- Mở: Danh mục bán được Kiện mô sinh học và Kiện đặc sản Vành đai ngoài. Shop bán Van tiết lưu (linh kiện động cơ giai đoạn 1)\n- Nhãn: MVP		MVP
-		Hạng 4	- Đạt sớm nhất ở chương: 2\n- Mở: Danh mục 5 loại. Lamplighter gọi thùng thứ hai. Shop bán bản thiết kế Vành đai trong. Shop bán Cảng cấp 2 (cửa neo thứ 4 của bến 1)\n- Nhãn: Sau MVP		Sau MVP
-		Hạng 5	- Đạt sớm nhất ở chương: 2\n- Mở: Danh mục bán được Kiện sản phẩm nuôi. Shop bán Buồng đốt tái chế (linh kiện động cơ giai đoạn 2)\n- Nhãn: Sau MVP		Sau MVP
-		Hạng 6	- Đạt sớm nhất ở chương: 3\n- Mở: Tàu đơn gấp, danh mục 6 loại. Shop bán tiện ích cảng\n- Nhãn: Sau MVP		Sau MVP
-		Hạng 7	- Đạt sớm nhất ở chương: 3\n- Mở: Iron Keel và Backchannel gọi được kiện tinh Vùng trung tâm. Shop bán Cuộn ổn định từ (linh kiện động cơ giai đoạn 3)\n- Nhãn: Sau MVP		Sau MVP
-		Hạng 8	- Đạt sớm nhất ở chương: 4\n- Mở: Đơn đặt trước tới 2 mỗi ngày. Shop bán Bơm nhiên liệu Veyl (linh kiện động cơ giai đoạn 4)\n- Nhãn: Sau MVP		Sau MVP
-		Ngưỡng điểm	Hạng 2 tới 8: 70, 135, 285, 400, 560, 680, 910 điểm cảng		MVP một phần
-15	Khoang trạm	Luật	- Sửa khoang: đủ vật liệu trong kho, đứng ở khoang và giữ phím sửa 5 giây. Bắt đầu giữ phím thì vật liệu bị trừ khỏi kho\n- Thả phím giữa chừng thì tiến độ giữ nguyên, vật liệu không hoàn lại. Giữ lại thì làm tiếp\n- Khoang chỉ sửa được khi chương của nó đã mở. Khoang có người vớt phụ trách chỉ sửa được sau khi người đó tỉnh và giao quest\n- Khoang chưa sửa được hiện khung tối và một dòng gợi ý truyện\n- Khoang Hoạt động không tự hỏng lại. Chỉ sự cố (từ chương 3) làm một phần cảng tạm Đang sự cố trong giờ giao thương	tram-va-cang.md mục Danh mục, mục 2.6	MVP
-		Buồng ngủ đông và khu hồi sức	- Chức năng: Ngủ sang ngày, lưu. Có 4 buồng, số buồng chạy bằng số người lúc tạo thế giới. Khu hồi sức giữ buồng của người chơi vào sau và người vớt chờ tỉnh\n- Người vớt: Có sẵn\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Cửa khí	- Chức năng: Ra và về chuyến, nạp đầy Oxy khi chuyến kết thúc. Tối đa 2 chuyến mỗi ngày\n- Người vớt: Có sẵn\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Kho	- Chức năng: Chỗ chứa đồ chung\n- Người vớt: Có sẵn\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Khoang neo	- Chức năng: Hãm trôi và neo Ember, việc sửa đầu tiên\n- Người vớt: Có sẵn\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Xưởng	- Chức năng: Chế và nâng cấp trang bị, chế trước hàng cảng cần chế\n- Người vớt: Kỹ sư\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Khoang liên lạc	- Chức năng: Gọi tàu, bảng tàu, lập danh mục bán, mở giờ giao thương, shop\n- Người vớt: Thông dịch viên\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Cảng (bến 1 có 3 cửa neo, quầy cảng)	- Chức năng: Giờ giao thương\n- Người vớt: Thông dịch viên\n- Mở ở chương: 1\n- Nhãn: MVP		MVP
-		Khoang dẫn đường	- Chức năng: Mở dải, đọc lõi dẫn đường\n- Người vớt: Hoa tiêu\n- Mở ở chương: 2\n- Nhãn: Sau MVP		Sau MVP
-		Bến Skiff	- Chức năng: Đi thẳng tới map nhánh\n- Người vớt: Hoa tiêu\n- Mở ở chương: 2\n- Nhãn: Sau MVP		Sau MVP
-		Phòng nghiên cứu	- Chức năng: Nghiên cứu mẫu Driftlife\n- Người vớt: Nhà sinh học\n- Mở ở chương: 2\n- Nhãn: Sau MVP		Sau MVP
-		Khoang sinh quyển	- Chức năng: Nuôi Driftlife\n- Người vớt: Nhà sinh học\n- Mở ở chương: 2\n- Nhãn: Sau MVP		Sau MVP
-		Bến 2, bến 3, tiện ích cảng	- Chức năng: Thêm cửa neo ở hai nhánh hành lang xa quầy hơn bến 1, quầy phụ sát bến xa\n- Người vớt: Trưởng cảng\n- Mở ở chương: 3\n- Nhãn: Sau MVP		Sau MVP
-		Động cơ chính	- Chức năng: Tiến độ rời neo, 5 giai đoạn\n- Người vớt: Có sẵn (hỏng)\n- Mở ở chương: 1 đến 5, mỗi chương một giai đoạn\n- Nhãn: MVP giai đoạn 1		MVP một phần
-		Luật động cơ chính	- Mỗi giai đoạn cần tài nguyên của dải mới và một linh kiện động cơ\n- Giai đoạn 1 tới 4 dùng linh kiện mua ở shop: Van tiết lưu, Buồng đốt tái chế, Cuộn ổn định từ, Bơm nhiên liệu Veyl\n- Giai đoạn 5 dùng Lõi dẫn hướng rời bãi vỡ, chế ở xưởng từ bản đồ sao thật (lấy ở Warden Rig) và Hộp ghi hành trình Cradle, không mua được\n- Sửa giai đoạn giống sửa khoang. Xong giai đoạn thì động cơ sáng thêm một phần\n- Mốc đóng chương chỉ kích hoạt khi giai đoạn động cơ của chương đã lắp. Trạm không có cổng chương riêng		MVP một phần
-16	Người vớt mở tính năng	Luật	- Mỗi người vớt nằm trong một buồng ngủ đông còn chạy ở một map nhánh. Người chơi tìm buồng, kéo về cửa khí của Ember\n- Buồng qua cửa khí thì vào khu hồi sức. Người vớt tỉnh đầu ngày kế tiếp và giao quest sửa khoang của mình\n- Người vớt không ở buồng ngủ đông (như người sống ở Station Lantern) tới Ember theo mốc truyện, vẫn giao quest khi tới\n- Thông dịch viên giao quest sửa cả khoang liên lạc và cảng\n- Sửa xong thì tính năng mở, người vớt đứng làm việc ở khoang đó\n- Người vớt không chết, không rời trạm, không cần ăn, không phải nhân vật người chơi	tram-va-cang.md mục 2.7	MVP
-		Kỹ sư (Ingrid Halvorsen)	- Khoang: Xưởng\n- Khi mở: Chế dụng cụ cơ bản, chế trước Khối nước tinh khiết cho Kiện nước tinh khiết, nâng cấp bộ đồ bậc 1\n- Lớn dần: Cấp 2 (chương 2) chế 2 mẻ song song, nâng cấp bậc 2. Cấp 3 nâng cấp bậc cao nhất, chế Kiện vật tư\n- Nhãn: MVP cấp 1		MVP một phần
-		Thông dịch viên (Linh Tran)	- Khoang: Khoang liên lạc, cảng\n- Khi mở: Bảng tàu, lập danh mục, tự đóng thùng lúc Mở giao thương, giờ giao thương, shop\n- Lớn dần: Chương 2 gọi xuồng Lantern, mở Vellune và Glasswing\n- Chương 3 hiểu ngôn ngữ Veyl Waypost, mở Iron Keel, Stayfast, Backchannel, dịch lời Tàu lạ\n- Chương 4 liên lạc với The Kindling, nhận 1 Gói tin mật mỗi ngày\n- Nhãn: MVP chương 1		MVP một phần
-		Hoa tiêu (Rafael Ortega)	- Khoang: Khoang dẫn đường, bến Skiff\n- Khi mở: Mở Vùng trung tâm (Vành đai trong đã mở khi xong chương 1). Skiff tới map nhánh đã tìm ra\n- Lớn dần: Mỗi lõi dẫn đường đọc được mở một map nhánh hoặc một dải\n- Nhãn: Sau MVP		Sau MVP
-		Nhà sinh học (Amara Okafor)	- Khoang: Phòng nghiên cứu, khoang sinh quyển\n- Khi mở: Tới bằng xuồng Lamplighter sau giờ giao thương đầu tiên phục vụ xong xuồng này. Nghiên cứu mẫu, nuôi Driftlife\n- Lớn dần: Cấp 2 thêm ô nuôi, cấp 3 có môi trường Vùng trung tâm. Mốc chương 3: cú lật Driftlife\n- Nhãn: Sau MVP		Sau MVP
-		Trưởng cảng (Yusuf Demir)	- Khoang: Bến 2, bến 3, tiện ích cảng\n- Khi mở: Về bằng Skiff sau giờ giao thương đầu tiên có Iron Keel cập bến. Mở bến 2\n- Lớn dần: Quầy phụ cạnh bến 2 và bến 3 (thùng của tàu ở bến xa ra quầy sát bến đó), bến 3 ở chương 4\n- Nhãn: Sau MVP		Sau MVP
-17	Nuôi Driftlife (Sau MVP)	Mở và thả	- Khoang sinh quyển mở ở chương 2 khi Nhà sinh học tỉnh và khoang được sửa. Mỗi ô nuôi chứa một con\n- Mang lồng Driftlife sống tới khoang để thả vào ô trống. Chỉ loài được ghi là nuôi được mới thả được	tram-va-cang.md mục 2	Sau MVP
-		Cho ăn và sản phẩm	- Mỗi con ăn 1 thức ăn đúng dải mỗi ngày (Thức ăn nuôi Vành đai ngoài, Vành đai trong, Vùng trung tâm, làm ở khoang sinh quyển từ mô sinh học)\n- Con trưởng thành được cho ăn thì đầu ngày kế tiếp ra 1 sản phẩm nuôi của loài đó\n- Không cho ăn thì không ra sản phẩm. Con vật không chết, không yếu đi\n- Sản phẩm nuôi và Driftlife nuôi chỉ ra Tally khi bán ở giờ giao thương		Sau MVP
-		Sinh con non	- Hai con cùng loài đã trưởng thành, cùng được cho ăn trong ngày thì đầu ngày kế tiếp sinh 1 con non, nếu khoang còn ô trống\n- Một cặp sinh tối đa 1 con non mỗi ngày. Con non trưởng thành sau 2 ngày		Sau MVP
-		Lấy ra	- Lấy con trưởng thành bỏ vào lồng thì dùng như Driftlife bắt sống: bán ở giờ giao thương, nghiên cứu, thả ra ngoài\n- Lồng con nuôi có giá bằng 0,5 lần lồng bắt ngoài chuyến cùng loài. Mỗi loài tối đa 1 lồng con nuôi mỗi ngày\n- Con non chưa trưởng thành không lấy ra được		Sau MVP
-		Ô nuôi	- Cấp 1, 2, 3: 4, 6, 9 ô\n- Cấp 3 (từ chương 3) có môi trường cho loài Vùng trung tâm. Chưa có môi trường đó thì không thả được loài Vùng trung tâm		Sau MVP
+1	Loose Bolt (Tàu gom phế liệu)	Type	- Ai: Tikko, thương nhân người Oru, khách quen đầu tiên\n- Nhãn: MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	MVP
+		Characteristic	- Tò mò, mê đồ Trái Đất và hiểu sai công dụng. Nhận hàng gì cũng đoán xem để làm gì\n- Chờ lâu thì lẩm bẩm, không gắt\n- Khách của phiên hướng dẫn		MVP
+		Attribute	Nhịp kiên nhẫn: 45 giây như mọi tàu ở chương 1 (đề xuất). Tính cách chờ lâu chỉ thể hiện qua lời thoại		MVP
+		Unlock	Chương 1, khi khoang liên lạc và cảng đã hoạt động		MVP
+2	Tàu vội	Type	- Ai: Dân Oru vãng lai, không tên riêng\n- Nhãn: MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	MVP
+		Characteristic	- Câu ngắn, luôn đang trễ. Nhận hàng là đi, không chào\n- Mỗi lần ghé một biến thể màu		MVP
+		Attribute	Nhịp kiên nhẫn: 45 giây như mọi tàu ở chương 1 (đề xuất). Vẻ vội chỉ thể hiện qua lời thoại		MVP
+		Unlock	Chương 1, từ phiên thường đầu tiên (đề xuất)		MVP
+3	Lamplighter (Xuồng tiếp tế Lantern)	Type	- Ai: Bram Kowalski, xuồng tiếp tế của Station Lantern\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	- To tiếng, hay than thở, lần nào cũng xin thêm một thứ\n- Chắc chắn có mặt mỗi phiên tới khi được giao xong một đơn. Lần đó xuồng đưa Amara sang Ember		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Vừa, 45 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 2, phiên kế tiếp sau khi phá vây Lantern		Sau MVP
+4	Vellune	Type	- Ai: Ilsume, thương nhân người Sennari. Thật ra là Sevra Ilvane giả danh\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	Lễ chào dài trước khi đặt đơn. Kiên nhẫn chỉ chạy sau khi đặt đơn		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Dài, 60 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Cuối chương 2. Không ghé nữa sau khi chương 3 đóng		Sau MVP
+5	Glasswing	Type	- Ai: Vaeth, thương nhân người Aelith\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	Say mê sinh vật còn sống, buồn ra mặt khi được giao mẫu chết nhưng vẫn nhận		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Vừa, 45 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 2, khi phòng nghiên cứu và khoang sinh quyển đã sửa và có mẫu sống cho Amara		Sau MVP
+6	Iron Keel	Type	- Ai: Dromm, thương nhân người Brakk\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	- Ít lời, nói bằng ánh nhìn. Bong bóng vẫn hiện rõ món cần\n- Chắc chắn có mặt mỗi phiên tới lần cập bến đầu tiên, mở đường cho Yusuf về Ember		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Vừa, 45 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 3, phiên kế tiếp sau khi tới Veyl Waypost		Sau MVP
+7	Stayfast	Type	- Ai: Elias Vance và The Remainers\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	Dò hỏi vị trí các xác trạm		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Dài, 60 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 3, sau khi gặp The Remainers		Sau MVP
+8	Tàu lạ	Type	- Ai: Maro, gián điệp của Daskel cải trang\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	- Lịch sự, sạch bất thường giữa cảng lấm lem. Hỏi về các thương hội Sennari ghé Ember\n- Hai lần cập bến. Thiết bị để lại lần đầu gây ra sự cố trạm về sau		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Dài, 60 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 3, sau khi bến mở rộng hoạt động. Không ghé nữa sau khi chương 3 đóng		Sau MVP
+9	Tàu đơn gấp	Type	- Ai: Người đưa hàng của một thương hội Sennari, không tên riêng\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	Nói theo mẫu, không chuyện trò		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Ngắn, 30 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 3		Sau MVP
+10	Backchannel	Type	- Ai: Nhem, thương nhân người Kesh, giữ The Lattice\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	Câu ngắn hai vế, dè dặt. Giao xong có thể kể một tin		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Vừa, 45 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Chương 3, phiên kế tiếp sau khi tới Veyl Waypost		Sau MVP
+11	Pilot Light	Type	- Ai: The Kindling, mạng lưới cách mạng\n- Nhãn: Sau MVP	tram-va-cang.md Danh mục, mục Hồ sơ hành vi của tàu	Sau MVP
+		Characteristic	- Nói mật ngữ, luôn nhìn quanh\n- Đặt đơn thường như mọi tàu. Truyện đếm số đơn đã giao xong cho tàu này ở chương 4 và 5, ngưỡng chưa chốt\n- Gói tin mật đi kèm món hàng, không cần thao tác thêm		Sau MVP
+		Attribute	Nhịp kiên nhẫn: Dài, 60 giây (số thử, cần sim lại)		Sau MVP
+		Unlock	Phiên kế tiếp sau khi chương 3 đóng		Sau MVP
+12	Nhóm menu	Luật	- Nhóm chỉ để danh sách ở màn chuẩn bị gọn. Nhóm không ảnh hưởng tới việc tàu gọi gì\n- Đơn vị bán là 1 sản phẩm\n- Sản phẩm Driftlife theo loài, tối đa 4 phẩm cấp: chết, sống 1 sao, 2 sao, 3 sao. Cùng một model, khác viền màu, sao và nhãn\n- Giá ở tab ECONOMIC	tram-va-cang.md mục Nhóm menu	MVP
+		Phế liệu và cáp	Hàng phế liệu, Hàng cáp		MVP
+		Quặng	Hàng quặng		MVP
+		Băng và nước	Hàng băng, Hàng nước tinh khiết		MVP
+		Driftlife Vành đai ngoài	Hàng Driftmoth, Hàng Skitter Ray, Hàng Sting Krill, Hàng Arc Eel. Mỗi loài tối đa 4 phẩm cấp		MVP
+		Đồ Trái Đất	Hàng đồ Trái Đất		MVP
+		Linh kiện	Hàng cơ khí, Hàng điện tử		Sau MVP
+		Dữ liệu	Bản sao dữ liệu, làm ở khoang liên lạc		Sau MVP
+		Hàng tinh Vành đai trong	Hàng hợp kim, Hàng cảm biến, Hàng dung dịch lạnh		Sau MVP
+		Hàng tinh Vùng trung tâm	Hàng giáp, Hàng plasma, Hàng lõi nguội		Sau MVP
+		Linh kiện đặc biệt	Hàng linh kiện Cradle, Hàng linh kiện Warden		Sau MVP
+		Tin mật	Hàng tin mật. Còn cần hay không đang chờ quyết		Sau MVP
+13	Luật Giờ giao thương	Mở phiên	- Buổi tối, khi khoang liên lạc và cảng đều hoạt động. Mỗi tối tối đa một phiên\n- Buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Bỏ qua không mất gì\n- Co-op cần cả nhóm sẵn sàng	tram-va-cang.md Phần B	MVP
+		Chuẩn bị menu	- Chọn loại sản phẩm và số lượng tối đa cho từng loại. Tối đa 4 loại (số thử), đếm theo họ sản phẩm\n- Thành phẩm có sẵn trong kho được dùng trước\n- Bấm mở thì nguyên liệu cho phần còn thiếu chuyển hết vào Fabricator\n- Không được biết trước tàu nào tới hay gọi gì		MVP
+		Nguyên liệu dư	Hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Thành phẩm giữ lại		MVP
+		Tàu đến	- Trung bình 25 tàu cho 1 người, 34 cho 2 người, dao động 15% (số thử)\n- Phiên 300 giây, tàu đến trong 225 giây đầu (số thử)\n- 3 dock, mỗi dock một tàu. Dock bận thì tàu chờ ngoài, chờ lâu quá thì bỏ đi, không bị phạt		MVP
+		Đơn hàng	- Mỗi tàu một đơn, mỗi đơn 1 sản phẩm\n- Gọi ngẫu nhiên đồng đều trong các loại còn suất. Không tàu nào ưu tiên một loại hàng, không tàu nào có giá riêng\n- Hết suất thì tàu mới không đặt đơn		MVP
+		Fabricator	- Một máy, chế một sản phẩm mỗi lúc, tự chạy theo thứ tự đơn đến\n- Mỗi sản phẩm có thời gian chế riêng, 7 đến 20 giây (đề xuất)\n- Quầy thành phẩm có 3 chỗ (số thử). Quầy đầy hoặc khay chất thải đầy thì máy đứng\n- Đơn hủy khi món đang chế thì chế nốt và giữ thành phẩm\n- Đông người chơi máy không nhanh hơn		MVP
+		Giao hàng	- Giao cho bất kỳ tàu nào đang gọi đúng loại và đúng phẩm cấp, không cần theo thứ tự đặt\n- Giao sai thì tàu không nhận, hàng còn trên tay, không phạt\n- Giá cố định. Tip tối đa 25% giá, nhân phần kiên nhẫn còn lại (đề xuất)		MVP
+		Kiên nhẫn	- Bắt đầu chạy khi tàu đặt đơn, tắt khi nhận hàng\n- Hết kiên nhẫn: tàu rời, đơn thất bại, uy tín giảm. Không mất Tally, không mất thành phẩm\n- 45 giây, dao động 15% (đề xuất)		MVP
+		Dịch vụ của tàu	- Tàu có thể nhờ Recharging, Hull Repair hoặc Diagnostics, lần lượt, trước hoặc sau khi nhận hàng\n- Trước giao hàng: dùng chung kiên nhẫn của đơn. Sau giao hàng: có đồng hồ riêng 25 giây\n- Mỗi dịch vụ xong trả 20 Tally (đề xuất)\n- Từ chối không mất tiền, không mất uy tín		MVP
+		Phiên hướng dẫn	- Mở được ngay trong ngày sửa xong khoang liên lạc và cảng, nếu chưa qua buổi tối\n- Tikko đặt một đơn dựng sẵn, chỉ có việc giao hàng. Hỏng thì đặt lại, tới khi giao được\n- Giao xong: Tikko cho manh mối Scrapmaw, Shop bán Van tiết lưu, Night Expedition mở		MVP
+		Bố cục cảng	- 3 dock xếp chữ U, đối diện Fabricator và khu bảo trì, lối đi chung ở giữa\n- Từ máy sang dock đi ngang màn hình\n- Kích thước chờ greybox		MVP
+		Đóng phiên	- Hết giờ: dừng bán, mọi tàu rời, không nhận đơn mới\n- Món đang chế được tính là xong và về kho (đề xuất)\n- Đơn đã nhận mà chưa giao tính là thất bại (đề xuất)\n- Phiên đóng sớm khi không còn tàu nào có thể tới hoặc gọi hàng (đề xuất)		MVP
+		Báo cáo	- Tiền hàng, tip, tiền dịch vụ. Đơn xong trên đơn nhận. Thành phẩm về kho, nguyên liệu mất. Dịch vụ xong. Uy tín trước và sau\n- Chỉ rõ một nguyên nhân làm mất nhiều nhất trong phiên\n- Lương và nợ thuyền viên chỉ có ở bản Sau MVP		MVP
+		Co-op	- Chung menu, ví, kho, uy tín. Không có vai cố định\n- Mỗi người cầm 1 món. Mỗi thiết bị một người mỗi lúc\n- Hai người cùng lấy một món thì người tới trước được, không nhân đôi\n- Từ 2 người không có tạm dừng		MVP
+14	Bảy hoạt động ở cảng	Mở dần	- Mở theo tình huống, không theo ngày, không theo Hạng cảng\n- Thứ tự: Delivery, rồi Waste Disposal và Cooling, rồi bốn hoạt động còn lại cùng một giai đoạn\n- Hoạt động chưa mở thì tắt hẳn	tram-va-cang.md mục Bảy hoạt động	MVP
+		Delivery (giao hàng)	- Lấy thành phẩm trên quầy, đem tới tàu đang gọi đúng món\n- Trả: tiền hàng, tip, uy tín		MVP
+		Waste Disposal (nén chất thải)	- Mỗi món chế xong thêm 10 điểm chất thải, khay chứa 100 (số thử)\n- Giữ phím 2,5 giây ở máy nén để dọn sạch. Khay đầy thì máy không bắt đầu món mới\n- Không trả Tally		MVP
+		Cooling (làm mát)	- Máy chạy thì nóng dần, nghỉ thì nguội. Nóng thì chậm, quá nhiệt thì tạm dừng và giữ tiến độ\n- Giữ phím ở van để hạ nhiệt, thả lúc nào cũng được\n- Không trả Tally		MVP
+		Dock Reset (mở khóa neo)	- Một số tàu rời đi để lại khóa neo kẹt, tỉ lệ thử 25%\n- Giữ phím 1,5 giây ở dock. Chưa mở thì dock không nhận tàu mới\n- Không trả Tally		MVP
+		Recharging (nạp năng lượng)	- Giữ phím cho thanh năng lượng dâng, thả đúng vùng sáng. Sai thì làm lại\n- Trả: tiền dịch vụ, uy tín		MVP
+		Hull Repair (vá vỏ tàu)	- Tàu có 2 đến 4 điểm hư, giữ phím 1,2 giây mỗi điểm, thứ tự tùy ý (số thử)\n- Điểm đã vá giữ nguyên nếu rời ra\n- Trả: tiền dịch vụ, uy tín		MVP
+		Diagnostics (chẩn đoán)	- Xem tín hiệu 6 module, chọn đúng module bất thường. Sai thì chờ một nhịp rồi chọn lại\n- Tín hiệu lỗi nhìn ra được, không phải đoán\n- Trả: tiền dịch vụ, uy tín		MVP
+15	Uy tín và Hạng cảng	Luật	- Uy tín tăng giảm theo kết quả phiên, tính một lần ở cuối phiên\n- Hạng hiện tại có thể tụt: đổi số tàu, cơ hội gặp thương nhân hiếm, tần suất nhờ dịch vụ\n- Hạng cao nhất từng đạt giữ mọi quyền đã mở\n- Hạng cảng không khóa truyện, van, boss hay chương	tram-va-cang.md mục Uy tín và Hạng cảng	MVP
+		Điểm uy tín	- Giao xong một đơn: +2. Giao nhanh: +1 thêm. Xong một dịch vụ: +1\n- Đơn đã nhận mà thất bại: -4. Dịch vụ đã nhận mà để hết giờ: -2 (đề xuất)\n- Từ chối dịch vụ, bỏ phiên, tàu chưa đặt đơn bỏ đi: 0\n- Các số cộng trừ là số thử		MVP
+		Ngưỡng hạng	- Hạng 1 đến 5: 0, 70, 150, 300, 500 điểm uy tín (số thử)\n- Quyền ở từng hạng chưa chốt		MVP
+16	Khoang trạm	Bố cục	- Một tầng, các phòng ghép quanh trung tâm kết nối. Bố cục cố định, không xây tự do. Cảng là khu riêng\n- Phòng hỏng vẫn đi vào được, chức năng mở khi sửa xong\n- Người chơi đi xuyên qua nhau, trong trạm không hao Oxy	tram-va-cang.md Danh mục, mục Bố cục trạm, Sửa khoang	MVP
+		Sửa khoang	- Tới khoang, xem danh sách, xác nhận. Vật liệu trừ một lần, hoạt động ngay\n- Khoang đã sửa không tự hỏng lại, không có phí duy trì\n- Vật liệu từng khoang (đề xuất): Khoang neo 14 Mảnh vỏ, 6 Dây cáp, 1 Bo mạch. Xưởng 14 Mảnh vỏ, 4 Dây cáp, 7 Quặng, 2 Bo mạch. Khoang liên lạc 4 Dây cáp, 8 Quặng, 3 Bo mạch. Cảng 16 Mảnh vỏ, 6 Dây cáp, 6 Quặng, 2 Bo mạch		MVP
+		Xem từ xa	- Ở đâu trong trạm cũng xem được kho, nhiệm vụ, bản đồ, công thức\n- Sửa, chế, mua, mở phiên, ngủ thì phải tới đúng phòng		MVP
+		Buồng ngủ đông và khu hồi sức	- Chức năng: Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
+		Cửa khí	- Chức năng: Xuất phát và về, nạp đầy Oxy khi cả nhóm kết thúc chuyến\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
+		Kho	- Chức năng: Chỗ chứa chung, tìm và lọc đồ\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
+		Khoang neo	- Chức năng: Hãm trôi và neo Ember, việc sửa đầu tiên\n- Người phụ trách: Có sẵn\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
+		Xưởng	- Chức năng: Tinh chế, chế, nâng cấp\n- Người phụ trách: Kỹ sư\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
+		Khoang liên lạc	- Chức năng: Shop, liên lạc, gọi tàu tới cảng\n- Người phụ trách: Thông dịch viên\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
+		Cảng	- Chức năng: Chuẩn bị menu và Giờ giao thương. Fabricator, khu bảo trì, 3 dock\n- Người phụ trách: Thông dịch viên\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
+		Động cơ chính	- Chức năng: Tiến độ rời neo, 5 giai đoạn, mỗi chương một giai đoạn. Giai đoạn 1 cần Van tiết lưu mua ở Shop, loot Scrapmaw và vật liệu\n- Người phụ trách: Có sẵn\n- Đầu game: Hỏng\n- Mở ở chương: 1 đến 5		MVP một phần
+		Khoang dẫn đường	- Chức năng: Đọc lõi dẫn đường, mở vùng theo truyện\n- Người phụ trách: Hoa tiêu\n- Đầu game: Hỏng\n- Mở ở chương: 2		Sau MVP
+		Bến Skiff	- Chức năng: Đi thẳng tới map nhánh đã biết. Sửa cùng khoang dẫn đường\n- Người phụ trách: Hoa tiêu\n- Đầu game: Hỏng\n- Mở ở chương: 2		Sau MVP
+		Phòng nghiên cứu	- Chức năng: Nghiên cứu mẫu Driftlife\n- Người phụ trách: Nhà sinh học\n- Đầu game: Hỏng\n- Mở ở chương: 2		Sau MVP
+		Khoang sinh quyển	- Chức năng: Nuôi Driftlife\n- Người phụ trách: Nhà sinh học\n- Đầu game: Hỏng\n- Mở ở chương: 2		Sau MVP
+		Bến mở rộng và tiện ích cảng	- Chức năng: Thêm dock\n- Người phụ trách: Trưởng cảng\n- Đầu game: Hỏng\n- Mở ở chương: 3		Sau MVP
+17	Kho, Xưởng, Shop	Kho	- Chung cả nhóm, không giới hạn, không có bậc nâng cấp\n- Loot tự vào kho khi cả nhóm kết thúc chuyến\n- Mẫu sống lưu riêng loài, số sao, kg. Không hết hạn	tram-va-cang.md mục Kho, Xưởng, Shop	MVP
+		Xưởng	- Tinh chế, chế, nâng cấp xong ngay, làm nhiều món một lần được\n- Thiếu vật liệu tinh chế mà đủ nguyên liệu thô thì xem trước cả chuỗi và xác nhận một lần\n- Khác với Fabricator ở cảng: Xưởng làm trang bị và vật liệu, Fabricator làm hàng bán		MVP
+		Shop	- Giá cố định. Linh kiện bắt buộc luôn có hàng khi truyện đã mở, không cần Hạng cảng\n- Vật tư thường giới hạn mỗi ngày trong game, cả nhóm dùng chung, sang ngày mới thì đầy lại\n- Không bán đồ hiếm, đồ boss. Không mua lại hàng của người chơi		MVP
+18	Người được cứu mở chức năng	Luật	- Người nằm trong một buồng ngủ đông còn chạy ở map nhánh. Người chơi tìm buồng và kéo về Ember\n- Cả nhóm kết thúc chuyến thì người đó tỉnh ngay trong ngày và giao việc sửa khoang của mình\n- Kéo thất bại thì buồng về chỗ cũ, không mất người\n- Người phụ trách không ăn, không ngủ, không đòi lương, không rời trạm	tram-va-cang.md mục Người được cứu và người phụ trách khoang	MVP một phần
+		Kỹ sư	- Người: Ingrid Halvorsen\n- Mở khi sửa xong khoang: Xưởng. Tinh chế, chế, nâng cấp, mở Thermal Cutter và Salvage Cutter		MVP
+		Thông dịch viên	- Người: Linh Tran\n- Mở khi sửa xong khoang: Khoang liên lạc và cảng. Shop, Giờ giao thương		MVP
+		Hoa tiêu	- Người: Rafael Ortega\n- Mở khi sửa xong khoang: Khoang dẫn đường và bến Skiff		Sau MVP
+		Nhà sinh học	- Người: Amara Okafor, tới Ember bằng xuồng Lantern\n- Mở khi sửa xong khoang: Phòng nghiên cứu và khoang sinh quyển		Sau MVP
+		Trưởng cảng	- Người: Yusuf Demir, tới Ember bằng Skiff\n- Mở khi sửa xong khoang: Bến mở rộng và tiện ích cảng		Sau MVP
+19	Thuyền viên thuê (Sau MVP)	Tuyển	- Tuyển qua khoang liên lạc bằng Tally, từ danh sách nhân vật thiết kế sẵn. Tách khỏi người được cứu\n- Số chỗ theo mức phát triển cảng, không theo số người chơi	tram-va-cang.md mục Thuyền viên thuê	Sau MVP
+		Làm việc	- Tự tìm việc hợp kỹ năng, người chơi không phải xếp ưu tiên\n- Bốn mẫu đề xuất: Cargo Specialist, Maintenance Specialist, Service Specialist, Generalist		Sau MVP
+		Lương và nợ	- Chỉ trả lương người làm trong phiên, trả ở cuối phiên\n- Thiếu tiền thì thành nợ. Đang nợ vẫn dùng thuyền viên bình thường		Sau MVP
+20	Nuôi Driftlife (Sau MVP)	Khoang và ô nuôi	- Mở ở chương 2. Mỗi ô một con, 4, 6, 9 ô theo cấp khoang\n- Loài Vùng trung tâm cần khoang cấp 3	tram-va-cang.md mục Khoang sinh quyển	Sau MVP
+		Cho ăn và thu	- Mỗi ngày mỗi con 1 thức ăn đúng dải. Con trưởng thành được cho ăn thì đầu ngày sau ra 1 sản phẩm nuôi\n- Không cho ăn thì không ra sản phẩm, con vật không chết và không yếu đi		Sau MVP
+		Sinh sản	- Hai con cùng loài trưởng thành, cùng được cho ăn thì đầu ngày sau sinh 1 con non nếu còn ô trống\n- Con non trưởng thành sau 2 ngày		Sau MVP
+		Lấy ra	Con trưởng thành lấy ra thì thành mẫu sống trong kho, dùng làm nguyên liệu Fabricator		Sau MVP
+21	Bến mở rộng và sự cố (Sau MVP)	Bến mở rộng	Chương 3, khi có Trưởng cảng: thêm dock ở xa máy hơn và quầy thành phẩm phụ. Vẫn một Fabricator	tram-va-cang.md mục Bến mở rộng, Sự cố trạm	Sau MVP
+		Luật sự cố	- Từ chương 3. Chương 3 có 1 sự cố mỗi phiên, chương 4 và 5 có 1 đến 2\n- Chỉ ảnh hưởng phiên đó, không mất hàng, không hư hại lâu dài		Sau MVP
+		Rò khí	- Tàu ở một dock mất kiên nhẫn nhanh gấp đôi\n- Vá điểm rò cạnh dock bằng 1 Keo vá. Hết keo thì vá lâu gấp 3		Sau MVP
+		Chập điện	- Quầy thành phẩm mất một chỗ\n- Sửa ở tủ điện bằng 1 Cầu chì dự phòng. Hết cầu chì thì sửa lâu gấp 3		Sau MVP
+		Driftlife sổng	- Một con đang nuôi chạy ra cảng, mỗi 20 giây ôm một thành phẩm trên quầy\n- Tóm bằng tay. Không tóm thì hết phiên con vật tự về ô, hàng về kho		Sau MVP

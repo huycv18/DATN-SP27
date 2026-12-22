@@ -1,49 +1,32 @@
 STT	Item List	Quantity	Unit	Value	Price (Tally)	New Price (Tally)	Note	Phiên bản
-1	Thùng phế liệu	1	thùng	5,60	42		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 105. Vành đai ngoài. MVP	MVP
-2	Thùng cáp	1	thùng	5,28	40		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 100. Vành đai ngoài. MVP	MVP
-3	Thùng quặng	1	thùng	5,28	40		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 100. Vành đai ngoài. MVP	MVP
-4	Thùng băng	1	thùng	5,60	42		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 105. Vành đai ngoài. MVP	MVP
-5	Thùng mô sinh học	1	thùng	5,40	54		Tàu trả. Hàng sinh học, độ gọi 2. Một kiện bằng 2,5 thùng, giá kiện 135. Vành đai ngoài. MVP	MVP
-6	Thùng đồ Trái Đất	1	thùng	5,00	76		Tàu trả. Hàng hiếm, độ gọi 1. Một kiện bằng 2,5 thùng, giá kiện 190. Vành đai ngoài. MVP	MVP
-7	Thùng cơ khí	1	thùng	5,36	72		Tàu trả. Hàng chế, độ gọi 1,5. Một kiện bằng 2,5 thùng, giá kiện 180. Vành đai ngoài. Sau MVP	Sau MVP
-8	Thùng điện tử	1	thùng	6,44	86		Tàu trả. Hàng chế, độ gọi 1,5. Một kiện bằng 2,5 thùng, giá kiện 215. Vành đai ngoài. Sau MVP	Sau MVP
-9	Thùng nước tinh khiết	1	thùng	4,80	64		Tàu trả. Hàng chế, độ gọi 1,5. Một kiện bằng 2,5 thùng, giá kiện 160. Vành đai ngoài. MVP	MVP
-10	Thùng đặc sản Vành đai ngoài	1	thùng	5,28	80		Tàu trả. Hàng hiếm, độ gọi 1. Một kiện bằng 2,5 thùng, giá kiện 200. Vành đai ngoài. MVP	MVP
-11	Thùng sản phẩm nuôi Vành đai ngoài	1	thùng	17,16	172		Tàu trả. Hàng sinh học, độ gọi 2. Một kiện bằng 2,5 thùng, giá kiện 430. Vành đai ngoài. Sau MVP	Sau MVP
-12	Thùng vật tư	1	thùng	18,76	282		Tàu trả. Hàng hiếm, độ gọi 1. Một kiện bằng 2,5 thùng, giá kiện 705. Vành đai ngoài. Sau MVP	Sau MVP
-13	Bản sao dữ liệu	1	cái	20,90	315		Tàu trả. Hàng hiếm, độ gọi 1. Bán nguyên cái, không chia thùng. Vành đai ngoài. Sau MVP	Sau MVP
-14	Thùng hợp kim	1	thùng	16,16	122		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 305. Vành đai trong. Sau MVP	Sau MVP
-15	Thùng cảm biến	1	thùng	12,52	94		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 235. Vành đai trong. Sau MVP	Sau MVP
-16	Thùng dung dịch lạnh	1	thùng	17,96	134		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 335. Vành đai trong. Sau MVP	Sau MVP
-17	Thùng đặc sản Vành đai trong	1	thùng	17,60	264		Tàu trả. Hàng hiếm, độ gọi 1. Một kiện bằng 2,5 thùng, giá kiện 660. Vành đai trong. Sau MVP	Sau MVP
-18	Thùng sản phẩm nuôi Vành đai trong	1	thùng	18,48	184		Tàu trả. Hàng sinh học, độ gọi 2. Một kiện bằng 2,5 thùng, giá kiện 460. Vành đai trong. Sau MVP	Sau MVP
-19	Thùng giáp	1	thùng	43,04	322		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 805. Vùng trung tâm. Sau MVP	Sau MVP
-20	Thùng plasma	1	thùng	34,76	260		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 650. Vùng trung tâm. Sau MVP	Sau MVP
-21	Thùng lõi nguội	1	thùng	44,44	334		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 835. Vùng trung tâm. Sau MVP	Sau MVP
-22	Thùng đặc sản Vùng trung tâm	1	thùng	39,60	594		Tàu trả. Hàng hiếm, độ gọi 1. Một kiện bằng 2,5 thùng, giá kiện 1485. Vùng trung tâm. Sau MVP	Sau MVP
-23	Thùng sản phẩm nuôi Vùng trung tâm	1	thùng	43,12	432		Tàu trả. Hàng sinh học, độ gọi 2. Một kiện bằng 2,5 thùng, giá kiện 1080. Vùng trung tâm. Sau MVP	Sau MVP
-24	Thùng linh kiện Cradle	1	thùng	64,40	484		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 1210. Dải Cradle. Sau MVP	Sau MVP
-25	Kiện tin mật	1	cái	86,90	1305		Tàu trả. Hàng hiếm, độ gọi 1. Bán nguyên cái, không chia thùng. Vùng trung tâm. Sau MVP	Sau MVP
-26	Thùng linh kiện Warden	1	thùng	77,28	580		Tàu trả. Hàng chợ, độ gọi 3. Một kiện bằng 2,5 thùng, giá kiện 1450. Vùng trung tâm. Sau MVP	Sau MVP
-27	Lồng sinh vật sống: Driftmoth	1	lồng	5,14	65		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai ngoài. MVP	MVP
-28	Lồng sinh vật sống: Skitter Ray	1	lồng	5,74	75		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai ngoài. MVP	MVP
-29	Lồng sinh vật sống: Sting Krill	1	lồng	4,04	55		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai ngoài. MVP	MVP
-30	Lồng sinh vật sống: Arc Eel	1	lồng	30,71	400		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai ngoài. Hạ là MVP, bắt sống là Sau MVP	MVP một phần
-31	Lồng sinh vật sống: Latchjaw	1	lồng	16,91	220		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai ngoài. Sau MVP	Sau MVP
-32	Lồng sinh vật sống: Lumen Jelly	1	lồng	25,91	335		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai trong. Sau MVP	Sau MVP
-33	Lồng sinh vật sống: Orebiter	1	lồng	28,91	375		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai trong. Sau MVP	Sau MVP
-34	Lồng sinh vật sống: Needlefin	1	lồng	10,26	135		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vành đai trong. Sau MVP	Sau MVP
-35	Lồng sinh vật sống: Prism Wisp	1	lồng	33,49	435		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vùng trung tâm. Sau MVP	Sau MVP
-36	Lồng sinh vật sống: Mirror Mantis	1	lồng	69,51	905		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vùng trung tâm. Sau MVP	Sau MVP
-37	Lồng sinh vật sống: Shardbrood Hatchling	1	lồng	23,04	300		Tàu trả theo loài trong lồng, không chia thùng. Hàng sống, độ gọi 1. Vùng trung tâm. Sau MVP	Sau MVP
-38	Cảng cấp 2	1	cái	-	2000		Shop bán. Cửa neo thứ 4 của bến 1, không theo số người. Cần Hạng cảng 4. Mở chương 2. Sau MVP	Sau MVP
-39	Bản thiết kế Máy quét xung	1	cái	-	3000		Shop bán. Cũng có ở hòm Seed Station thứ hai. Cần Hạng cảng 4. Mở chương 2. Sau MVP	Sau MVP
-40	Bản thiết kế Máy cắt thân tàu	1	cái	-	11000		Shop bán. Cũng có ở hòm Station Flint. Mở chương 3. Sau MVP	Sau MVP
-41	Bản thiết kế tiện ích cảng	1	cái	-	11000		Shop bán. Cần Hạng cảng 6. Mở chương 3. Sau MVP	Sau MVP
-42	Van tiết lưu (động cơ giai đoạn 1)	1	cái	-	1850		Shop bán. Cần Hạng cảng 3. Mở chương 1. MVP	MVP
-43	Buồng đốt tái chế (động cơ giai đoạn 2)	1	cái	-	10050		Shop bán. Cần Hạng cảng 5. Mở chương 2. Sau MVP	Sau MVP
-44	Cuộn ổn định từ (động cơ giai đoạn 3)	1	cái	-	36700		Shop bán. Cần Hạng cảng 7. Mở chương 3. Sau MVP	Sau MVP
-45	Bơm nhiên liệu Veyl (động cơ giai đoạn 4)	1	cái	-	45850		Shop bán. Cần Hạng cảng 8. Mở chương 4. Sau MVP	Sau MVP
-	Ghi chú: Tally chỉ đến từ giờ giao thương. Giá một thùng bằng GTĐ thùng (cột Value) nhân 10 nhân hệ số bậc giá, làm tròn số chẵn. Giá lồng bằng GTĐ mẫu sống nhân 10 nhân 1,3, làm tròn 5						Bậc giá: hàng chợ 0,75, sinh học 1,0, chế 1,35, sống 1,3, hiếm 1,5. Độ gọi ngược với giá: chợ 3, sinh học 2, chế 1,5, sống và hiếm 1	MVP
-	Ghi chú: tip tối đa 25% giá thùng nhân kiên nhẫn còn lại. Tàu vội gấp đôi, Tikko gọi đồ Trái Đất gấp đôi, bơm khí cộng 10. Đơn đặt trước trả giá thùng nhân 1,5						Con nuôi bỏ vào lồng trả nửa giá, tối đa 1 lồng mỗi loài mỗi ngày. Lồng nhân hệ số sao 1,0, 1,25, 1,5	MVP
-	Ghi chú: giá không đổi theo số người và theo thời gian. Shop không bán tài nguyên, kiện, vật tiêu hao. Giá nâng cấp ở tab Upgrade						Bảng giá duy nhất của game. Tab khác ghi tên và trỏ về đây	MVP
+1	Phế liệu	1	sản phẩm	-	42	35	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
+2	Cáp	1	sản phẩm	-	40	35	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
+3	Quặng	1	sản phẩm	-	40	45	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
+4	Băng	1	sản phẩm	-	42	40	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
+5	Đồ Trái Đất	1	sản phẩm	-	76	65	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
+6	Nước tinh khiết	1	sản phẩm	-	64	50	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo. Phải tinh chế ở Xưởng trước.	MVP
+7	Driftmoth, mẫu chết	1	sản phẩm	-	-	20	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
+8	Driftmoth, sống 1 sao	1	sản phẩm	-	65	30	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
+9	Driftmoth, sống 2 sao	1	sản phẩm	-	-	40	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
+10	Driftmoth, sống 3 sao	1	sản phẩm	-	-	45	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
+11	Skitter Ray, mẫu chết	1	sản phẩm	-	-	35	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
+12	Skitter Ray, sống 1 sao	1	sản phẩm	-	75	60	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
+13	Skitter Ray, sống 2 sao	1	sản phẩm	-	-	75	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
+14	Skitter Ray, sống 3 sao	1	sản phẩm	-	-	90	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
+15	Sting Krill, mẫu chết	1	sản phẩm	-	-	30	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
+16	Sting Krill, sống 1 sao	1	sản phẩm	-	55	45	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
+17	Sting Krill, sống 2 sao	1	sản phẩm	-	-	55	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
+18	Sting Krill, sống 3 sao	1	sản phẩm	-	-	70	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
+19	Arc Eel, mẫu chết	1	sản phẩm	-	-	90	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
+20	Arc Eel, sống 1 sao	1	sản phẩm	-	400	140	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo.	MVP
+21	Arc Eel, sống 2 sao	1	sản phẩm	-	-	175	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
+22	Arc Eel, sống 3 sao	1	sản phẩm	-	-	210	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
+23	Van tiết lưu (động cơ giai đoạn 1)	1	cái	-	1850	2000	Shop bán. Hiện ra sau khi giao thành công đơn hướng dẫn, luôn còn hàng, không cần Hạng cảng. Khoản Tally bắt buộc duy nhất của chương 1. 2.000 là số thử nghiệm, 1.850 là số tham chiếu cũ	MVP
+24	Vật tư thường	1	theo món	-	-	Xem Note	Shop bán, giá và số mỗi ngày (đề xuất): Mảnh vỏ Cradle 15, 8 cái. Dây cáp đứt 15, 8 cái. Quặng sắt thiên thạch 40, 4 cái. Băng nước đục 40, 4 cái. Bo mạch cháy 60, 2 cái. Bình Oxy nhỏ 80, 2 cái. Sang ngày mới thì về mức đặt sẵn, không cộng dồn	MVP
+25	Buồng đốt tái chế (động cơ giai đoạn 2)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 2, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+26	Cuộn ổn định từ (động cơ giai đoạn 3)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 3, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+27	Bơm nhiên liệu Veyl (động cơ giai đoạn 4)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 4, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+28	Sản phẩm của chương 2 đến 5	-	sản phẩm	-	-	Chưa có	Tàu trả. Giá cũ hết hiệu lực vì thang thu nhập đã đổi. Danh sách ở tab ITEM LIST	Sau MVP
+	Ghi chú: Tally chỉ đến từ giờ giao thương. Mỗi sản phẩm và mỗi phẩm cấp có một giá cố định						Giá không đổi theo ngày, theo loại tàu, theo Hạng cảng và theo số người chơi	MVP
+	Ghi chú: Shop không bán đồ hiếm, không bán đồ boss, không mua lại hàng của người chơi						Stock dùng chung cả nhóm. Thoát game, vào lại hay về từ chuyến đi không làm mới stock	MVP
+	Ghi chú: cột Price (Tally) là số cũ để tham khảo, cột New Price (Tally) là số đang dùng						Chưa có nghĩa là chưa có số, không phải miễn phí. Giá nâng cấp ở tab Upgrade	MVP

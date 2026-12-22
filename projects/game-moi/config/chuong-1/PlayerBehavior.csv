@@ -1,0 +1,6 @@
+PlayerBehaviorID,SkillProfile,StrategyProfile,NavigationEfficiency,TaskSwitchDelay,CombatHitRate,DodgeSuccessRate,CaptureTrackingAccuracy,ReturnOxygenMargin,ReturnEstimateNoise,TradeTaskEfficiency,StoryPace,Status,Note
+moi_can_than,Beginner,Cautious,0.55,1.4,0.7,0.6,0.7,70,0.3,1.3,1.2,PROPOSED,Người mới chơi chắc
+tb_can_than,Average,Cautious,0.65,1.0,0.8,0.75,0.8,60,0.25,1.0,1.0,PROPOSED,Hồ sơ chính để đo thời lượng
+tb_can_bang,Average,Balanced,0.65,1.0,0.8,0.75,0.8,35,0.25,1.0,1.0,PROPOSED,
+tb_tham,Average,Greedy,0.65,1.0,0.8,0.75,0.8,8,0.25,1.0,1.0,PROPOSED,Cố thêm một điểm nữa
+gioi_can_bang,Expert,Balanced,0.75,0.6,0.92,0.88,0.92,25,0.15,0.75,0.85,PROPOSED,

@@ -1,0 +1,43 @@
+﻿RuleID,Group,Severity,Predicate,Message
+V-001,CFG-01,Error,unique_pk,"ID duy nhất, immutable, không recycle; required type/range/nullable/enum đúng."
+V-002,CFG-01,Error,valid_fk,Mọi FK/polymorphic ID/asset/localization required của row active tồn tại; không active row trỏ tới disabled mandatory.
+V-003,CFG-01,Critical,locked_invariant,Không chỉnh luật LOCKED trái Decision Register; thay luật cần phê duyệt và schema/version change.
+V-004,CFG-01,Error,override_conflict,"Chỉ whitelist; đúng scope, exact row/field, deterministic ordering; trùng scope error; validate effective values."
+V-005,CFG-01,Error,snapshot_integrity,Schema/version/hash hợp lệ; Sheets revision conflict không tự overwrite; publish chỉ khi validation green.
+V-006,CFG-01,Error,curve_constraint,X unique sorted; Y finite; clamp/out-of-range; constraints per usage.
+V-007,CFG-02,Error,oxy_rescue_constraints,"Threshold, donor minimum, timer, dash iframe hợp lệ; solo no suffocation, 2P pause chỉ transfer >0."
+V-008,CFG-02,Critical,expedition_settlement_once,"Mỗi player secure/fail đúng một lần; không reentry, no Station before group end, không trùng deposit/loot."
+V-009,CFG-02,Critical,inventory_invariants,"Oxy unified, weight-only Cargo, giữ 1 unit khi fail, owned gear/warehouse/Tally không mất."
+V-010,CFG-03,Critical,map_reachable,Anchors/mandatory objectives accessible và route về corridor không cần tool gate ngoài yêu cầu; fallback hợp lệ.
+V-011,CFG-03,Critical,hazard_bypass,Đường chính có hazard phải có cách tránh hợp lệ không chịu damage bắt buộc.
+V-012,CFG-03,Warning,spawn_coverage,"Budget theo group, marker compatibility, cluster spacing, empty area, density/repetition; không nhân scale trùng."
+V-013,CFG-03,Critical,night_optional,Không main-story dependency buộc Night Expedition-only content.
+V-014,CFG-04,Critical,capture_possible,Loài bắt buộc có đường bắt với thiết bị khả dụng; HP=0 ưu tiên chết; damage không vô tình làm mất mọi capture path.
+V-015,CFG-04,Warning,quality_unreachable,Ngưỡng HP/damage/curve làm sao cao không thể đạt; GD xác nhận nếu chủ đích.
+V-016,CFG-04,Critical,boss_reachable,"Boss solo khả thi, mọi phase có đường thoát/defeat, không bắt buộc gear chưa mở."
+V-017,CFG-04,Critical,boss_story_recovery,"Boss đã hạ không respawn; story token nếu mất có thể lấy lại, chống duplicate."
+V-018,CFG-04,Warning,attack_avoidable,"Telegraph, shape, player speed/dash, geometry và reaction time; không coi phép tính là playtest."
+V-019,CFG-04,Error,equipment_invariants,"Fixed4 slot, Tether infinite, Stasis damage0, refill limited đầu chuyến, không refill switch, không durability."
+V-020,CFG-04,Error,mining_hard_gate,Below tier=0; tool tags/tier; simultaneous shared damage; one loot emission.
+V-021,CFG-05,Error,item_values,"Physical kg >0, fixed grams; qty integer; live specimen actual kg and quality per instance; no expiry."
+V-022,CFG-05,Critical,recipe_cycle_exploit,Không vòng lặp tạo tài nguyên/Tally vô hạn trái thiết kế; check alternate inputs/cycles và lãi thực.
+V-023,CFG-05,Critical,craft_atomic,"Allocate cùng stock snapshot, không nguyên liệu trùng, không negative, idempotent, đúng scope."
+V-024,CFG-05,Error,linear_upgrade,"From->To contiguous, valid target absolute stats; đúng ownership, no toolbelt/warehouse cap upgrade."
+V-025,CFG-05,Warning,unused_item_or_cost_jump,"Item không nguồn/không nơi dùng, cost spike, chain depth, scarce inputs, auto-craft quest protection."
+V-026,CFG-06,Critical,repair_dependency,Anchor/Workshop trước mở có nguồn raw; graph không vòng tròn; room và interaction reachable.
+V-027,CFG-06,Critical,npc_unique,"Rescue token duy nhất; NPC wake same group return, restore pod nếu fail, no duplicate."
+V-028,CFG-06,Critical,mandatory_shop_part,"Linh kiện bắt buộc không rank gate, không hết stock vĩnh viễn, đúng story, không fake source rare/boss."
+V-029,CFG-06,Error,day_transition,"Ready/sleep, tối trade XOR night, restock exactly once per day, không OS clock/rejoin."
+V-030,CFG-07,Critical,menu_commitment,"Quota sold+reserved<=menu, nguồn raw không dùng trùng; trừ once; unused loss100%, output carryover."
+V-031,CFG-07,Critical,fabricator_queue,"1 job, FIFO valid requests; output/waste reserve; finish started on cancel; no sale/new job after close."
+V-032,CFG-07,Error,cooling_waste,"Heat thresholds sorted, resume achievable, waste per job<=capacity, no double heat add."
+V-033,CFG-07,Critical,service_patience,"Sequential requests; before main clock, after own; manual reject no penalties; accepted failures distinct."
+V-034,CFG-07,Error,service_anchor_signal,Hull anchors count valid; diagnostics cues distinguishable; charge window valid.
+V-035,CFG-07,Critical,revenue_once,Order/product/tip/service settled exactly once; report not double credit; fixed price/no coop speed boost.
+V-036,CFG-07,Critical,rank_floor,RP minimum and positive demand floor; Highest Rank monotonic; no price change; no unlock loss.
+V-037,CFG-07,Warning,trade_capacity,"Patience vs feasible tasks, arrival vs machine/dock/player capacity, waste/idle/service/rate diagnostics."
+V-038,CFG-08,Critical,progression_reachable,Reachability AND/OR + quantity and unique tokens; no mandatory day/count/rank artificial gate; positive recovery path.
+V-039,CFG-08,Warning,economy_arbitrage,"Shop buy-craft-trade net rate and stock effect vs expedition, not blanket forbid positive route."
+V-040,CFG-08,Warning,campaign_target,Compare P10/P50/P90 and fail rate per skill/strategy/solo-coop; target deviation is not runtime gate.
+V-041,CFG-08,Critical,save_network_atomic,"Host transaction IDs, replay-safe, config snapshot pinned per activity, migration no silent deletion/duplication."
+V-042,CFG-08,Error,required_tbd,"Mọi field required của active production row có giá trị/asset; Prototype/Reference phải review, không mặc định publish."
