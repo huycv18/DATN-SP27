@@ -25,7 +25,20 @@ Trong `C/05-nhan-vat/style-citizen-sleeper/`: `viet-ngoai-d5-mau.png`, `niamh-ng
 | `trang-bi/` | K16 | 6 trang bị MVP (D-C1-15): Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter. Thêm Bộ kích nguồn nếu GDD còn giữ. Kèm bản tô đen, cỡ icon 96 px và cỡ trên tay |
 | `driftlife/` | K09, K14 | Tờ bộ 4 Driftlife. Tờ dáng báo đòn. Tờ Scrapmaw 2 pha với 3 neo và lõi yếu trong thân |
 
-Đợt 2, mở sau khi đợt 1 được duyệt: SF1 Vành đai ngoài, SF2 Ember hỏng, SF3 Ember đã sửa, K20 nền map, K13 Cinder, K19 icon, K04 vật kể chuyện, trang web tổng hợp.
+Người dùng duyệt đợt 1 ngày 2026-12-24, các điểm chốt ở `production/DECISIONS.md`.
+
+## Đợt 2, vẫn bốn phiên đó
+
+Người dùng: "đẩy xong thì mở luôn đợt 2 nhé".
+
+| Thư mục | Mã | Phiên | Tờ phải có |
+|---|---|---|---|
+| `ember-canh/` | SF2, SF3 | Trạm | Hai cảnh Ember 1920x1080 cùng góc máy, cùng khung, cùng chỗ đứng: lúc hỏng và sau khi sửa. Khớp `tram/03` và `tram/04-cat-mai-v2.png`. Nhân vật mặc đồ trong trạm, Việt cao 140 px |
+| `vanh-dai/` | SF1, K20 | Driftlife | Cảnh Vành đai ngoài 1920x1080, Việt và Niamh đang bay, Việt cao 108 px. Nền map tách lớp xa, giữa, lớp chơi, tiền cảnh, kèm bộ mảnh vỡ rời và một ảnh ghép thử |
+| `cinder-trong/` | K13 | Nhân vật | Bên trong Station Cinder: C1 lối vào, C3 khoang ngủ đông, C6 khoang máy. Khớp dáng vỏ ở `tram/01-dang-vo-v1.png` và `map.md` 2.10.1 |
+| `icon-vat-pham/` | K19, K04 | Trang bị | Quy tắc icon, 12 icon mẫu, 4 ký hiệu độ hiếm. Vật kể chuyện STY-101, STY-102, STY-111, STY-601, dấu chung của vật manh mối, Recall Beacon |
+
+Sau đợt 2: trang web tổng hợp, Scrapmaw đóng vỏ ngực và lao húc, dáng bước của Niamh, vẽ lại phòng Cảng chữ U và buồng ngủ đông nằm, đổi nhân vật cũ trong UI và poster.
 
 ## Cách làm
 
