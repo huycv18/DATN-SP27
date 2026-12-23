@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 11,
-  "LayoutHash": "ba6d10d8",
+  "LayoutVersion": 12,
+  "LayoutHash": "aaa69ea7",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -1578,7 +1578,7 @@
       {"PropID": "NEO-N", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [48,12], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo bắc"},
       {"PropID": "NEO-S", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [48,0], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo nam"},
       {"PropID": "NEO-E", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [56,6], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo đông, gắn trên vách x = 56"},
-      {"PropID": "BOX-C6", "PropType": "Container", "ZoneID": "C6", "Position": [54.7,1.35], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-112, mở được sau trận"},
+      {"PropID": "BOX-C6", "PropType": "Container", "ZoneID": "C6", "Position": [54.9,3.9], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-112, mở được sau trận"},
       {"PropID": "CLUE-M3", "PropType": "Clue", "ZoneID": "C7", "Position": [60,18], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Bản tin, khe M3"},
       {"PropID": "QUEST-V1", "PropType": "QuestItem", "ZoneID": "C7", "Position": [58,13], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Vật nhiệm vụ, khe V1"},
       {"PropID": "BOX-C7", "PropType": "Container", "ZoneID": "C7", "Position": [62,21], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-111"}

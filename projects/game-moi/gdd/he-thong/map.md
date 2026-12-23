@@ -806,7 +806,7 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | D1 Cửa khóa nguồn | 27 đến 33 | y = 12 | Rộng 6 u. Mở bằng TOL-401, giữ mở mãi |
 | C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định ở (38, 14,5) (PROPOSED) chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | x = 40 | 3 đến 9 | Rộng 6 u. Mở theo mốc C1.8, giữ mở mãi |
-| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2). Kho SLV-112 (54,7, 1,35) (PROPOSED) |
+| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2). Kho SLV-112 (54,9, 3,9), sát vách đông, không đè đầu cáp (54, 2) (PROPOSED) |
 | Cửa C6 sang C7 | x = 56 | 8,5 đến 11,5 | Rộng 3 u, bằng khe tối thiểu ở 3.1, không đè neo đông. Đóng kín, mở khi BS-1 bị hạ (PROPOSED) |
 | C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 13), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
@@ -827,7 +827,7 @@ Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy
 | Qua ranh dải | Bảng màu và bụi đổi hẳn | Nhạc đổi | Tên dải hiện 2 giây | Sau MVP |
 | Thấy Beacon | Cột sáng, biểu tượng hiện trên bản đồ của cả nhóm | Tiếng bíp phát hiện | Lần đầu: giữ phím để về trạm | MVP |
 | Đang giữ Beacon, bị hủy | Vòng tiến độ quanh nhân vật, vỡ khi hủy | Âm tăng dần, tắt khi hủy | | MVP |
-| Báo trước hazard | Theo mục 3.5. Tia điện H02 màu trắng lam, không dùng vàng và đỏ vì hai màu đó báo đòn của Driftlife (PROPOSED). Luôn đọc được kể cả khi bị L0 che | Mỗi hazard một tiếng riêng. Tiếng của H01 có hướng | Lần đầu gặp mỗi hazard: một dòng gợi ý | MVP |
+| Báo trước hazard | Theo mục 3.5. Tia điện H02 màu trắng lam, không dùng vàng và đỏ vì hai màu đó báo đòn của Driftlife (PROPOSED). Tia và đầu cáp không chặn luồng Tether hay đạn, chỉ gây hại cho người và Driftlife ở trong tia (PROPOSED). Luôn đọc được kể cả khi bị L0 che | Mỗi hazard một tiếng riêng. Tiếng của H01 có hướng | Lần đầu gặp mỗi hazard: một dòng gợi ý | MVP |
 | Rạn vụn | Tường mảnh vỡ dày, chớp nhẹ ở khe khi dải mở | | Chạm lần đầu: chưa có đường qua | MVP |
 | Mở sương bản đồ | Sương tan dần quanh người chơi | | Lần đầu ở Ember Mooring: mở World Map | MVP |
 | Station Cinder nhìn từ xa | Bóng xác lớn, đèn nháy riêng | Tiếng kim loại rền khi tới gần | | MVP |
@@ -1004,3 +1004,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Cửa khí là hai trụ thấp, không vòm. Bóng Cinder ở lớp L4 nhìn từ Ember Mooring (2.11) | GDM duyệt concept Ember Mooring 24/12 | GDM |
 | 2026-12-24 | Đèn Recovery Corridor trắng, cách 4 u. Trụ cắm nguồn cạnh cửa D1 | GDM duyệt concept Corridor và C2 24/12 | GDM |
 | 2026-12-24 | Khe V1 dời sang (58, 13) cho trống lối vào C7. Đèn buồng còn chạy xanh ngọc. Tia H02 trắng lam | GDM duyệt concept Cinder 24/12 | GDM |
+| 2026-12-24 | Kho SLV-112 ở C6 dời sang (54,9, 3,9). Tia H02 không chặn đường bắn | Hình C6 bản 3 cho thấy kho đè đầu cáp | GDM |
