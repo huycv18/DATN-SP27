@@ -57,7 +57,7 @@
   "src/render/bat.mjs": "0ebd76d78a55b3fb",
   "src/render/bui.mjs": "5a23cbc81787e8ef",
   "src/render/cang-hud.mjs": "5619c75bfda8b055",
-  "src/render/cang.mjs": "13bf7fffb9ba33a8",
+  "src/render/cang.mjs": "025849bddfc8c2eb",
   "src/render/cinder.mjs": "a771e51f5bed65aa",
   "src/render/dan.mjs": "8888cbbbbcb2cd86",
   "src/render/dem.mjs": "f8cf6b4fa1a71dc9",
@@ -67,10 +67,10 @@
   "src/render/khoi.mjs": "163c4698d1206b45",
   "src/render/lop.mjs": "114295f78ec99e9b",
   "src/render/mau.mjs": "2b7ad217bb80df8c",
-  "src/render/nguoi.mjs": "9cbafeb6c4efe9ee",
+  "src/render/nguoi.mjs": "bac78aa50d5d41d8",
   "src/render/nhac.mjs": "8ab18eea8d8a934d",
   "src/render/nhan.mjs": "79400d8457046c45",
-  "src/render/render.mjs": "f00709824ee236fa",
+  "src/render/render.mjs": "ed8783ee4e067ccc",
   "src/render/song.mjs": "5ce75aa8076fc9ff",
   "src/tools/bang.mjs": "bf93db35b43d95cd",
   "src/tools/index.mjs": "2eee44ddc9a4b33e",
@@ -146,7 +146,7 @@
   "anh/nhan-vat/viet-ngoai.webp": "1c33fe2b8ac0f873",
   "anh/nhan-vat/viet-tram.webp": "7411f4eda206c21e",
   "vo/vo.mjs": "62a0375303fcc05c",
-  "vo/ban-tin.json": "63090dc0043854c4",
+  "vo/ban-tin.json": "76cf9cb549b3e0e2",
   "index.html": "2264d479419b3380"
  }
 }
