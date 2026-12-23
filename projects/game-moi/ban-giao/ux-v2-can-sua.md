@@ -22,7 +22,7 @@ Không minigame tách riêng, không thanh năng lượng, vòng không hiện s
 
 | Sửa | Đúng là | Ảnh |
 |---|---|---|
-| Người chơi thứ hai | Niamh, slot 4 ◇ hồng tím `#D6309B`, EVA trắng có mảng màu slot. Việt: slot 1 ○ cam `#F26B1D` | 02, 03, 07 đến 09, 11 đến 14, 16 đến 19 |
+| Người chơi thứ hai | Niamh, slot 4 ◇ hồng tím `#D6309B`, EVA trắng có mảng màu slot. Việt: slot 1 ▽ cam `#F26B1D` | 02, 03, 07 đến 09, 11 đến 14, 16 đến 19 |
 | Tên và Oxy đồng đội | Theo màu slot, kèm hình slot. Trên HUD, cyan chỉ cho thanh Oxy của mình. Beacon và tia Tether trong cảnh giữ cyan, Beacon trên Minimap có biểu tượng riêng | 07 đến 14 |
 | Nút chính | Amber, khung đặc | Tất cả |
 | Vật hiếm | Thêm sao hoặc hình riêng, không chỉ đổi màu | 04, 10, 14 |

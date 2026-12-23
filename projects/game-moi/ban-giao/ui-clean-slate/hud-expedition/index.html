@@ -70,7 +70,7 @@ const key=(x,y,k,s=34)=>rect(x,y,s,s,C.text)+T(x+s/2,y+s*0.74,k,s*0.68,{fill:C.c
 /* Hình slot */
 function slot(n,x,y,r,o={}){
   const col=o.color||(n===1?C.s1:C.s2), w=o.w||r*0.34;
-  const d=n===1?`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`:`M${x} ${y-r*1.15}L${x+r*1.15} ${y}L${x} ${y+r*1.15}L${x-r*1.15} ${y}Z`;
+  const d=n===1?`M${x-r*1.12} ${y-r*.8}H${x+r*1.12}L${x} ${y+r*1.1}Z`:`M${x} ${y-r*1.15}L${x+r*1.15} ${y}L${x} ${y+r*1.15}L${x-r*1.15} ${y}Z`;
   return o.cased?sig(d,col,w):path(d,{stroke:col,'stroke-width':w});
 }
 /* ===== Icon ===== */

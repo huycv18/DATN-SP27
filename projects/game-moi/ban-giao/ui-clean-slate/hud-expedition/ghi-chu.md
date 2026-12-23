@@ -51,6 +51,6 @@ Tấm vát, gờ, hình slot, thanh đo (cột, thước, thanh nhỏ), vòng gi
 ## Điều chưa chắc
 - Cột Oxy ở dưới trái chưa được thử liếc dưới 0,5 giây với người chơi thật. Cần thử khi có build, so với đặt cạnh nhân vật.
 - Bahnschrift là phông của Windows, không chắc được đóng gói kèm game. Cần chọn phông OFL có đủ dấu tiếng Việt trước khi làm Unity.
-- Hai màu slot 3, 4 (△ □) chưa có trong concept.
+- Hai màu slot 3, 4 (○ □) chưa có trong concept.
 - Chữ ngoài bảng strings 2.13: "Bạn", "Còn 50%", "MỤC TIÊU" tách dòng, "Thoát - bắn lại", "Sắp có đòn lớn" (lấy từ chú thích âm), "Đã vào Cargo", "giữ 20", "mốc 30".
 - Chưa làm: bánh ping, bình Oxy đang dùng, tên khu, Tether không bắt được và tê liệt, người chơi tự ngạt.

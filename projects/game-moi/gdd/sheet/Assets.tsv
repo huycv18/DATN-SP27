@@ -86,7 +86,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 85	Biểu tượng 3 dịch vụ trả phí, thẻ Nhận và Từ chối, biểu tượng khóa dock	MVP	High		Nguồn: ux-ui.md mục 2.7 và 7
 86	Bộ kit UI: khung, nút 5 trạng thái, thanh, danh sách, bảng, vòng tiến độ	MVP	Highest		Nguồn: ux-ui.md mục 7
 87	Font sans đủ dấu tiếng Việt, số có độ rộng đều (tối thiểu 12 px ở 720p)	MVP	Highest		Nguồn: ux-ui.md mục 7
-88	Màu và hình slot đồng đội: 4 màu, 4 hình (tròn, tam giác, vuông, thoi), phải qua kiểm tra mù màu	MVP	High		Nguồn: ux-ui.md mục 7
+88	Màu và hình slot đồng đội: 4 màu, 4 hình (tam giác ngược, tròn, vuông, thoi), phải qua kiểm tra mù màu	MVP	High		Nguồn: ux-ui.md mục 7
 89	Biểu tượng ping (Tới đây, Cảnh báo, Cần Oxy, Tìm thấy), bánh ping và chỉ báo ngoài màn	MVP	Highest		Nguồn: ux-ui.md mục 2.6 và 7
 90	Biểu tượng trạng thái Oxy: bình đủ, 50%, 25%, 10%, biểu tượng Hao nhanh	MVP	Highest		Nguồn: ux-ui.md mục 2.6
 91	HUD ngoài không gian: thanh Oxy, thanh kg Cargo, 4 ô Toolbelt, khung Minimap, hàng đồng đội, lời nhắc phím, vòng giữ phím	MVP	Highest		Nguồn: ux-ui.md mục 2.6 và 7. Ghép từ bộ kit UI
