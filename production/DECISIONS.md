@@ -58,3 +58,7 @@ Lead: "Đưa Phiên GPT lên Art Lead quản lý" (nói ở phiên Tech Lead).
 1. Art Lead giao việc, duyệt kết quả và quyết khi nào phiên GPT chạy. Tech Lead không điều phiên này nữa.
 2. Phiên khác cần GPT vẽ hoặc góp ý thì gửi yêu cầu qua Art Lead.
 3. Phiên GPT tính vào giới hạn 2 phiên con chạy cùng lúc.
+
+## 2026-12-24 - Skill nằm trong repo
+
+Lead: "tổng hợp các skill dùng trong dự án này vào dự án này". Chép `gpt-bridge`, `tach-nen-icon`, `vietnamese-hmr`, `iartgame` từ plugin vào `.claude/skills/`, để đổi máy hoặc tài khoản vẫn dùng được. Bảng nguồn: `.claude/skills/README.md`.

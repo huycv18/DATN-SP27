@@ -148,6 +148,12 @@ GDM viết yêu cầu bàn giao trong file và báo Lead.
 | `/playtest moi|phan-tich` | gd-qa | Playtest có cấu trúc khi có build |
 | `/retro` | GDM | Bài học thành sửa file (playbook, prompt, knowledge) |
 | `/gd-department kiem|cap-nhat|mo-vai` | GDM | Kiểm, cập nhật khung, bật vai |
+| `/gpt-bridge` | GDM, Art | Vẽ, sửa ảnh và hỏi góp ý với GPT qua app Codex |
+| `/tach-nen-icon` | Art | Tách nền icon |
+| `/vietnamese-hmr` | mọi vai | Viết, sửa, soi văn tiếng Việt và tiếng Anh |
+| `/iartgame` | Art | Khung phòng Art, đã dùng để dựng `art/` |
+
+Danh sách đủ và nguồn từng skill: `.claude/skills/README.md`.
 
 Không dùng cho game này: `/gdd-v05`, `/gdd-v1 sheet`, `level-forge` (đều cho Puzzle).
 

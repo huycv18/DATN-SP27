@@ -1,0 +1,3 @@
+
+# Script bash phải giữ LF, CRLF làm hỏng khi chạy trên Git Bash
+*.sh text eol=lf
