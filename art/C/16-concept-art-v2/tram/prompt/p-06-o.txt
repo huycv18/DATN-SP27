@@ -1,0 +1,18 @@
+TASK: redraw image 1 as a clean sheet of six separate small hand-inked game objects on one flat dark navy background, three on the top row, three on the bottom row. Image 1 is a plain block layout and it is EXACT: keep every object at the same place, same size, same camera (high game camera looking down at 45 degrees), same silhouette. Do not move, enlarge, crop or add anything. Image 2 shows the finished room these objects belong to: use exactly its off-white metal, its fabricator design, its floor, its caps, its line weight.
+
+TOP ROW, one station docking gate in the low wall, seen from inside, three states of the same gate with two steel clamp arms that reach out into space:
+1) LEFT, OPEN: both claws swung wide apart, empty between them, small soft teal lamps on the two posts.
+2) MIDDLE, CLOSED: both blunt claws hold a plain blue-grey ship collar between them, tight, soft teal lamps on the posts.
+3) RIGHT, JAMMED: the claws stand crooked, the left arm is stuck half way and shorter than the right one, empty between them, a grey bar blocks the opening and one big simple RED padlock hangs on the bar, both post lamps RED.
+
+BOTTOM ROW, the same chunky fabricator with the dark loading funnel on top, wide oven slot in front, one orange stripe and the short chute on the right side, three heat states:
+1) LEFT, COLD: off-white body, dark empty oven slot.
+2) MIDDLE, HOT: the whole body tinted warm amber, the oven slot glowing yellow-orange.
+3) RIGHT, OVERHEATED: the whole body tinted strong red, the oven slot glowing pale yellow, two or three simple soft steam puffs just above the funnel.
+
+Red appears ONLY in the two objects on the right. No acid green. NO people, no ships except the plain collar. Background: one completely flat dark navy #262A4F, no stars, no floor, no frames, no shadows outside the objects.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people, NO creatures. NO letters, NO numbers, NO circles or lines drawn on the floor, NO logos, NO signature.
