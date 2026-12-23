@@ -31,3 +31,31 @@ Scrapmaw ghép nguyên từ `../driftlife/scrapmaw-pha1-v1-1.png`, phòng không
 ## Chạy lại
 
 `khung_cinder.py` dựng khung khối (dùng `../tram/iso.py`), prompt ở `prompt/`, ảnh sinh ở `gen/`, `ghep_cinder.py` ghép cả bốn tờ (cần `vanh-dai/` và `icon-vat-pham/`).
+
+## C6 bản 2 theo GDD mới (ART-39 chặng 1, 2026-12-24)
+
+Trạng thái: Lead duyệt 2026-12-24, đã sửa hai lỗi Lead nêu: vá đế trụ lõi và thêm tia lửa hai cáp, đều bằng code trong `ghep_c6_v2.py`. `c6-khoang-may.png` cũ giữ để tra, sai bố cục trận.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c6-khoang-may-v2.png` | Phòng 16 x 12 u, ba xúc tu tới đúng ba tường, D2 mở, C7 đóng, vòng quét 4 u, bóng đen 1 u | 1/4, ảnh AI |
+| `c6-bo-cuc-tran.png` | Mặt bằng có số đo, tầm Tether 7 u, chỗ đứng bắn | 0, dựng bằng code |
+
+- Vành neo trên ảnh lệch khung 0,18 u (bắc), 0,22 u (đông), 0,38 u (nam). Ngưỡng 0,5 u.
+- Chạy lại, chỉ cần Pillow: `khung_c6_v2.py` dựng khung, prompt ở `prompt/p-c6-v2.txt`, ref là `khung/c6-v2.png`, `khung/c6-v2-ref-quai.png`, `gen/c6-a-1.png`. `do_c6_v2.py gen/c6-v2-a-1.png` đo neo, `ghep_c6_v2.py gen/c6-v2-a-1.png` ghép hai tờ.
+- Còn sai: bóng người vẽ ngang tầm mắt, chờ dáng xiên 45 độ.
+- GDD chưa ghi, hình tự đặt: vị trí cửa C7 (Y 8,7 đến 11,3), chỗ đặt SLV-112 (14,7, 1,35). Chưa có số: hướng và độ dài tia hai cáp chập, xúc tu căng có chặn người không.
+
+## C1 bản 2 và tờ ba khu (ART-39 chặng 2, 2026-12-24)
+
+Trạng thái: chưa duyệt. `c1-cua-khi.png`, `cinder-ba-khu.png` cũ giữ để tra, C1 cũ vẽ ngược hai lối.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c1-cua-khi-v2.png` | Phòng 8 x 12 u, cửa khí hỏng ở tường tây, lối sang C2 ở tường đông, Beacon B1 ở (4, 4), bóng đen 1 u | 1/4, ảnh AI |
+| `cinder-ba-khu-v2.png` | C1 bản 2, C3 cũ, C6 bản 2, cùng 30 px mỗi u, sơ đồ nối phòng | 0, ghép bằng code |
+
+- C1 vẽ ở 76 px mỗi u để vừa cả phòng trong khung. Cỡ trong game là 108 px mỗi u.
+- Chạy lại, chỉ cần Pillow: `khung_c1_v2.py` dựng khung, prompt ở `prompt/p-c1-v2.txt`, ref là `khung/c1-v2.png`, `gen/c6-v2-a-1.png`. `ghep_c1_v2.py gen/c1-v2-a-1.png` ghép hai tờ.
+- Còn sai: C3 là hình cũ, dáng bát giác, buồng và hòm to quá tỉ lệ khi phóng phòng đúng 16 x 12 u. `c3-ngu-dong.png` còn người cỡ cũ, tờ ba khu đã bỏ người ở C3. Mép tường C1 ngả vàng hơn C6 một chút. Beacon là PNG ghép, nét sạch hơn phòng.
+- GDD chưa ghi, hình tự đặt: Y và bề rộng hai cửa C1 (đều Y 4 đến 8, rộng 4 u), chiều cao Beacon (1,5 u), chỗ tủ đồ (X 1,3 đến 5,3).

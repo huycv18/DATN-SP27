@@ -1,7 +1,7 @@
 # Bảng việc phòng Art - The Novent
 
 Cập nhật 2026-12-23, Art Leader. **Muốn biết đang làm gì, chờ ai thì xem file này trước.** Nội dung từng mục K ở `ke-hoach-concept-art.md`, asset MVP ở `../projects/game-moi/gdd/sheet/Assets.tsv`.
-Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` / `chờ greybox` / `xong`. Chỉ Art Leader đổi trạng thái. Mã `ART-##` tăng dần, không dùng lại. Mã lớn nhất: ART-38.
+Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` / `chờ greybox` / `xong`. Chỉ Art Leader đổi trạng thái. Mã `ART-##` tăng dần, không dùng lại. Mã lớn nhất: ART-39.
 
 **Lead 2026-12-23: nhân vật làm trước.** Đường găng là ART-15, 16, 18, 19, 20, luật ở `projects/the-novent/style-nhan-vat.md`. Duyệt bộ Việt và Niamh xong mới làm sprite, biểu cảm (ART-06). ART-01, 02, 17 làm nốt phần đang dở rồi dừng, ART-03 tạm dừng. Style chung ở `projects/the-novent/style-guide.md`.
 
@@ -47,6 +47,7 @@ K13 Cinder chưa được duyệt, nhưng bản mặt bằng nháp cũng đã c�
 | ART-36 | Gom file nguồn cuối của Việt và Niamh, gộp nét manga vào file gốc | K08 | ART-35 | art-2d | chờ duyệt: Lead chọn cổ Việt 20% hay 30%. Phần gom đạt 2026-12-23. Khi chọn xong thì hạ mảng cổ áo trong xanh xám bên trái cho xuôi vai, phiên `art-canh-mau`. Brief `projects/the-novent/brief-art-36-gom-file-nguon.md` | Xuất lại từ file gốc trùng cặp đã chốt, chỉ khác các vạch ngắn đã bỏ của Việt |
 | ART-37 | Khung chuẩn map 1920 x 1080 theo nét manga đã chốt: vỏ tàu có chỗ gãy, thiên thạch, vành tàu mẹ, mảnh lớp sâu, một hòm nhặt được | K20 | ART-35 | art-2d | sẵn sàng, chạy sau ART-38 và ART-26 (Lead chọn). Phiên `art-bai-vo`. Brief `projects/the-novent/brief-art-37-khung-chuan-map.md` | GD-108. Thu 480 px, chuyển xám: thấy người, rồi vật nhặt, rồi cấu trúc. Lead gật |
 | ART-38 | Đồ ngoài không gian (EVA) cho Việt và Niamh, cùng dáng và nét với cặp đã chốt | K08 | ART-36 | art-2d | chặng 1 có `C/05-nhan-vat/art-38/mau-do.png`, chờ Lead duyệt kiểu đồ. Đang sửa một vòng lỗi vẽ (mặt, tóc, nét Niamh, đai Việt). Phiên `art-canh-mau`. Brief `projects/the-novent/brief-art-38-eva-viet-niamh.md` | Lead gật mẫu đồ, rồi gật bản hoàn thiện |
+| ART-39 | Sửa và vẽ nốt Concept Art v2 theo GDD mới | K02, K09, K13, K14, K18, K19 | - | art-concept | C6 xong, đã commit. Chặng 2 (C1 bản 2, tờ ba khu bản 2) chờ Lead duyệt, kèm câu hỏi vẽ lại C3. Phiên `art-scrapmaw`. Brief `projects/the-novent/brief-art-39-concept-v2-phan-1.md`. Style và cặp nhân vật theo `README.md`, nên ART-26, 37, 38 ở trên còn trỏ cặp cũ, không chạy theo bản đó |
 | ART-29 | Bảy ảnh tổng thể map theo hướng style mới (GPT) | K20 | - | art-concept | dừng cách gen. Ảnh từng khu ghép từ asset map sau bước 4 của `xep-viec-map.md`. Phiên `art-bai-vo`. Brief `projects/the-novent/brief-art-29-anh-tong-the-map.md` | GD-103. Đúng bố cục GDD, cùng một thế giới |
 | ART-30 | Poster game 40 x 60 cm, nhìn từ dưới lên, ít màu, chấm halftone | - | - | art-marketing | chờ Lead chọn một trong ba phác bố cục vòng 3 do GDM dựng (`C/12-poster/art-30/vong-3/`, vector), thay ba phác GPT vòng 2. Vẽ bản thật sau ART-37, người theo ART-38, xác tàu theo ART-37. Phiên `art-poster`. Brief `projects/the-novent/brief-art-30-poster.md` | Lead chọn một phác, bản in 4724 x 7087 px, chữ vector |
 | ART-20 | Việt mặc EVA | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Như ART-19 |
@@ -120,4 +121,4 @@ Cho tới khi ART-14 xong, file nào trong danh sách trên lệch GDD thì theo
 4. Nguyễn Anh Thơ duyệt hình. Chỗ khác luật Lead thì lên mục 3 cho Lead quyết.
 5. Art Leader đổi trạng thái ở đây, ghi `production/DECISIONS.md`, báo GDM chỗ GDD cần sửa.
 
-Công cụ theo máy: laptop G15 không có Python, Node và Codex CLI. Vẽ bằng SVG, canvas rồi xuất bằng `tools/xuat-anh.ps1` (chạy thử được 2026-12-23). Không chạy được `C/_gen/gen_concept.py` và `tools/asset_gate.py`, hai thứ này chạy ở máy công ty. Đợt đang chạy: `projects/the-novent/phoi-hop-dot-1.md`.
+Công cụ theo máy: laptop G15 có Python 3.13, Pillow và Codex (từ 2026-12-24, đường dẫn Codex lấy bằng `find-codex.sh` của skill `gpt-bridge`), numpy, scipy (Lead cho cài), chưa có Node và OpenCV. `tools/asset_gate.py` chạy được, test đạt. Đợt đang chạy: `projects/the-novent/phoi-hop-dot-1.md`.

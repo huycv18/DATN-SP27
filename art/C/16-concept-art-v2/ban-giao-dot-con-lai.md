@@ -1,5 +1,7 @@
 # Bàn giao các đợt còn lại của bộ Concept Art v2 (2026-12-24)
 
+> **Art Lead đang làm (laptop G15, nhánh `claude-g15`, từ 2026-12-24).** Đang ở phần 1: sửa hình đã có, bắt đầu từ phòng C6. Muốn nhận phần nào thì hỏi Art Lead trước để khỏi trùng. Việc và thứ tự: `../../projects/the-novent/brief-art-39-concept-v2-phan-1.md`.
+
 **Đợt 1 và 2 artist đã duyệt và có trên `main`. Lead duyệt đợt 1 kèm danh sách sửa, đợt 2 chờ Lead xem. Còn ba đợt chưa ai nhận.** File này đủ để người hoặc phiên khác làm tiếp mà không cần lịch sử chat.
 
 | Đợt | Việc | Vẽ mới | Chờ gì |
@@ -137,7 +139,7 @@ Danh sách đủ nằm ở mục lỗi trong từng `ghi-chu.md`.
 | Nền poster tím hay ấm | Artist | Chưa có |
 | Tranh Vành đai ngoài nhiều đổ nát hơn luật map mới | Lead xem | Giữ, vì là tranh minh họa, không phải map chơi |
 | Cách chia 6 nhóm icon, ký hiệu độ hiếm, dấu manh mối | Lead, GDD chưa có | Theo `icon-vat-pham/ghi-chu.md` |
-| Việt cao 140 px trong trạm (artist chọn), GDD ghi 108 px | Lead và artist | 140 px cho cảnh trong trạm, 108 px cho map ngoài |
+| Cỡ Việt trong trạm | Đã chốt | Lead 2026-12-24: 108 px ở cả trong trạm và ngoài không gian |
 | Vài dòng trong `../../production/BACKLOG.md` còn trỏ cặp nhân vật cũ (ART-36, 37, 38) | Lead | Sửa theo mục "Đã thống nhất với Lead" ở `../../README.md` |
 
 ## Cách làm và cổng duyệt
