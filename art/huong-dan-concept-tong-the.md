@@ -1,5 +1,7 @@
 # Hướng dẫn làm concept tổng thể - The Novent
 
+> Bản cũ, hết hiệu lực về style từ 2026-12-24. Bản đang dùng xem `README.md` cùng thư mục.
+
 Concept tổng thể (art bible) là bộ tài liệu hình ảnh chốt game trông thế nào, để mọi asset sau đó vẽ ra cùng một tay, và dev dựng vào Unity không phải hỏi lại. Làm theo thứ tự dưới đây, mỗi mốc có dấu Lead duyệt thì dừng chờ duyệt rồi mới đi tiếp.
 
 ## 0. Đã chốt, không cần làm lại

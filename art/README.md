@@ -1,11 +1,26 @@
 # Art - The Novent
 
-Không gian nghiên cứu và làm việc với art của game, làm trên nhánh `feature/artist`. Trên nhánh này Lead cho phép tự commit và push, không cần hỏi lại (2026-11-25).
+Cập nhật 2026-12-24. Mở file này trước, nó chỉ tới bản đang dùng.
 
-Ràng buộc Lead đã chốt: không gian game 3D, đồ họa 2.5D, góc nhìn top-down 45 độ. Unity dựng cảnh 3D, mọi asset là 2D. Hướng concept artist đang làm (2026-11-27, chưa trình Lead): góc nhìn isometric, style theo `art-style-chung.md`.
+**Hướng đang làm (artist chốt 2026-12-24, trình Lead sau):**
 
-Concept tổng thể chia 10 phần trong `C/`, đánh số theo thứ tự ưu tiên, mỗi thư mục có README ghi việc cần làm, đầu ra và file cần đọc. Cách làm chung: `huong-dan-concept-tong-the.md`.
+| Phần | Bản đang dùng |
+|---|---|
+| Cách vẽ | `C/15-style-citizen-sleeper/style-chung.md` |
+| Nhân vật | Việt và Niamh trong `C/05-nhan-vat/style-citizen-sleeper/`: `viet-ngoai-d5-mau.png`, `niamh-ngoai-d10.png`, `viet-trong-d5-mau.png`, `niamh-trong-d6-mau.png` |
+| Bộ Concept Art v2 | Kế hoạch và luật chung ở `C/16-concept-art-v2/ke-hoach.md`, đang vẽ |
+| Hình thử theo cách vẽ này | `C/15-style-citizen-sleeper/`: phòng trong trạm, map, UI, trang bị, poster, quái. Chưa duyệt |
+| Logo pop art | `C/12-nhan-dien/logo/popart/`, chưa chọn bản |
+| Mốc nội dung đợt 12-10 | `C/14-dot-12-10/`, trang xem `web/dot-12-10.html` |
+| Nội dung game | GDD ở `../projects/game-moi/gdd/`, mã LOCKED ở `../projects/game-moi/config/DecisionRegister.csv` |
+| Quyết định | `production/DECISIONS.md` |
 
-Ảnh gameplay đã có từ trước nằm ở `projects/game-moi/art/`. Danh sách asset game cần nằm ở tab Assets của Sheet GDD.
+**Đang khác với chốt của Lead, chờ hai bên thống nhất:** ngày 2026-12-23 Lead chốt một cặp Việt, Niamh khác (`C/05-nhan-vat/art-35/`) và style ở `projects/the-novent/style-guide.md`. Việc theo hướng của Lead nằm ở `production/BACKLOG.md`. Hai bên chưa thống nhất thì không gửi hình của hướng nào cho Dev làm asset cuối.
 
-Pipeline gen asset bằng Codex ImageGen nằm ở `pipeline/`, đọc `pipeline/README.md` trước khi chạy.
+**Đã chốt với mọi hướng:** Unity dựng cảnh 3D, mọi asset là 2D, camera isometric kiểu Hades 2 (Lead 2026-12-20). File nào còn ghi top-down 45 độ là bản cũ.
+
+**Hết hiệu lực về style, chỉ để tra:** `art-style-chung.md`, `dinh-huong-art.md`, `huong-dan-concept-tong-the.md`, `de-xuat-scope-concept-art.md`, `C/05-nhan-vat/style-ref-anime/`, `C/05-nhan-vat/style-5-huong/` và các thư mục `v6-*`.
+
+**Bản lưu trữ:** các đợt thử cũ, bản nháp, prompt và file Photoshop gốc đã đưa ra khỏi repo ngày 2026-12-24, nằm ở `D:\DATN-SP27-luu-tru` trên máy artist. Ghi chú nào nhắc tới file không thấy trong repo thì tìm ở đó.
+
+Repo công khai: không đưa vào tranh, ảnh, font của bên khác. Pipeline gen asset ở `pipeline/`, đọc `pipeline/README.md` trước khi chạy.

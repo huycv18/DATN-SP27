@@ -1,5 +1,7 @@
 # Định hướng art - bản nháp của artist
 
+> Bản cũ, hết hiệu lực về style từ 2026-12-24. Bản đang dùng xem `README.md` cùng thư mục.
+
 Ngày 2026-11-25. Chưa phải luật. Phần camera và model 3D cần Lead chốt (mục 4). Các con số là đề xuất, chốt sau khi vẽ thử style frame. Bản tổng hợp art style mới nhất (2026-11-27): `art-style-chung.md`, khi lệch thì theo file đó.
 
 ## 1. Công thức

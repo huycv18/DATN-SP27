@@ -1,5 +1,7 @@
 # Art style chung của The Novent
 
+> Bản cũ, hết hiệu lực về style từ 2026-12-24. Bản đang dùng xem `README.md` cùng thư mục.
+
 Ngày 2026-11-27. Đây là hướng concept của artist. Artist làm theo hướng này trước rồi tự trình Lead sau. Những chỗ khác với luật Lead đã chốt nằm ở mục 7. File này thay phần công thức ở `dinh-huong-art.md` mục 1 và phần đề xuất ở `C/01-moodboard/so-sanh-3-style.md` mục 4. Khi lệch thì theo file này.
 
 **Kết luận:** Toàn game theo một style lấy từ 3 nguồn. Cách vẽ và cách dùng màu theo Hades 2 nhưng bớt chi tiết. Ánh sáng và góc nhìn theo Death's Door, làm trên asset 2D. Màu vũ trụ theo ref AI của Lead: nền tím chàm, nhân vật chính màu cam.

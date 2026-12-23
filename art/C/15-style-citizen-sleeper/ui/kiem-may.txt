@@ -1,0 +1,4 @@
+Số dòng chữ đo: 81
+Chữ nhỏ nhất: 18 px ở 1080p = 12 px ở 720p
+Tương phản thấp nhất: 4.83 (Hộp thoại: 'E', 20 px)
+Dòng dưới 4,5: 0

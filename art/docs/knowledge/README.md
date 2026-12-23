@@ -24,6 +24,7 @@ Nghiên cứu web và GitHub ngày 2026-11-06. Chủ file: Art Leader. Mỗi fil
 | `10-art-nen-tang.md` | Đọc quân, màu OKLCH, mù màu, xu hướng casual, quy trình concept, texture Unity, 3D mobile, gate cuối đợt |
 | `20-ui-va-motion.md` | Quy đổi pt/px, HUD, vùng chạm, safe area, chữ, tương phản, font, uGUI, juice, bảng timing, VFX mobile |
 | `30-art-marketing.md` | Icon store và A/B, cỡ screenshot hiện hành, ad creative, chính sách, quy trình creative, fatigue |
+| `35-thiet-ke-logo.md` | 7 nguyên tắc logo (Airey), brief và quy trình nhận diện, phân loại logo theo hình (Müller, Evamy), checklist logo The Novent. Vai đọc: art-marketing, art-concept, phiên logo |
 | `40-tech-art-va-ai.md` | Import sprite, ASTC, ngân sách, alpha bleeding, đặc tả cổng kiểm 19 mục, atlas, đồng bộ style AI, tách nền, pháp lý |
 
 ## 2. Mâu thuẫn đã xử lý
