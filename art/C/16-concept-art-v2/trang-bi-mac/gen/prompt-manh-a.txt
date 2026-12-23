@@ -1,0 +1,23 @@
+The first attached picture shows an approved astronaut suit from the front and from behind. The second is an approved tool. Take ink line, colours, shading and paper grain from them. Do NOT draw the astronaut or the tool.
+
+TASK: a parts sheet of LOOSE equipment pieces that will be mounted on that suit. Ten separate objects, laid out in a clean grid of two rows and five columns, wide empty space around each object, nothing touching, nothing overlapping, each object complete and floating on its own. No person, no body, no mannequin.
+
+TOP ROW, left to right:
+1. TWIN OXYGEN TANKS seen straight from behind, perfectly symmetrical: two tall fat upright cylinders standing side by side, off-white #F3EFE6, with big rounded domed tops in saturated orange #F26B1D and a small grey valve on each dome, rounded bottoms, joined by two wide navy straps with one metal clamp in the middle. Overall height one and a quarter times the overall width. Obviously different from a boxy backpack.
+2. The SAME twin tanks seen in pure side profile: only one fat upright cylinder is visible, same height, same orange dome, same two navy straps at the same heights.
+3. BREASTPLATE seen straight from the front, symmetrical: one hard shell plate of cool mid grey metal #8C93A3, wide at the top and narrowing to a narrow waist, a wide shallow V cut into its top edge, one centre ridge, a riveted rim. Empty, no emblem.
+4. SHOULDER ARMOUR for the left side of the picture, seen from the front: one big rounded shell of the same cool mid grey metal, two overlapping layers like an armadillo, covers a round shoulder, riveted rim.
+5. THIGH PLATE seen from the front: one tall narrow rounded shield of the same grey metal, one vertical ridge, two short navy strap ends at the left and right.
+
+BOTTOM ROW, left to right:
+6. SMALL THRUSTER seen from behind: one small short bell nozzle pointing straight DOWN, grey metal, under a small navy mounting block. No flame.
+7. LARGE THRUSTER seen from behind, symmetrical: one very wide flattened bell nozzle pointing straight DOWN, about twice as wide as tall, grey ribbed metal, one saturated orange ring around its neck, navy mounting block on top, pale cyan glow inside the lower lip. No flame.
+8. SMALL EXHAUST: only a short narrow soft tongue of thrust pointing down, pale blue, inked contour.
+9. LARGE EXHAUST: only a wide bright thrust plume pointing down, white core, clear cyan #7FE3F2 outer layer, two or three rounded tips at the bottom, inked contour. No yellow, no orange, no red.
+10. BIG CARGO BAG seen from the front: one bulging navy #3B4468 canvas bag, taller than wide, rounded, big flap with one metal buckle and thin orange piping, a small rolled bundle in off-white cloth tied on its outside with two straps, one belt strap coming out at the top.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+FRAMING: wide landscape canvas. Transparent background, no floor, no cast shadow, no frame, no grid lines, no numbers, no text, no letters, no logo.
