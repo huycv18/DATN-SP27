@@ -74,13 +74,13 @@ than, gang, HOP = viet()
 def dau_to(to, tieu_de, phu):
     d = ImageDraw.Draw(to)
     d.text((32, 16), tieu_de, font=chu(32, True), fill=MUC)
-    d.text((1888, 18), "Ảnh AI, concept, duyệt 2026-12-24", font=chu(20, True), fill=MUC, anchor="ra")
+    d.text((1888, 18), "Ảnh AI, concept", font=chu(20, True), fill=MUC, anchor="ra")
     d.text((1888, 46), phu, font=chu(16), fill=MO, anchor="ra")
     return d
 
 
 to = Image.new("RGBA", (1920, 1080), NEN)
-d = dau_to(to, "K16 - Trang bị", "6 trang bị MVP (D-C1-15) và Bộ kích nguồn. Hướng của artist, trình Lead sau")
+d = dau_to(to, "Trang bị", "6 trang bị MVP và Bộ kích nguồn. GDM duyệt 2026-12-24")
 RONG, CAO = 464, 492
 for i in range(8):
     x, y = 24 + (i % 4) * (RONG + 8), 82 + (i // 4) * (CAO + 8)
@@ -115,7 +115,7 @@ def lum(c):
 
 L_NAVY = lum(np.array([36, 48, 79]))
 to = Image.new("RGBA", (1920, 1080), NEN)
-d = dau_to(to, "K16 - Tờ kiểm: tô đen và cỡ icon", "Số dưới icon: tương phản trung vị của món so với navy #24304F")
+d = dau_to(to, "Tờ kiểm: tô đen và cỡ icon", "Số dưới icon: tương phản trung vị của món so với navy #24304F. GDM duyệt 2026-12-24")
 for y, nhan in ((96, "Tô đen"), (400, "Món"), (700, "Icon 96 px"), (880, "Icon 48 px")):
     d.text((32, y), nhan, font=chu(22, True), fill=MUC)
 for i, (ten, nhan, *_) in enumerate(MON):
