@@ -706,14 +706,14 @@ PROTOTYPE I-C1-01, chốt ở TBD-07 và TBD-C1-02. 1 u là 1 đơn vị Unity. 
 
 | Phần | Tọa độ (u) | Ghi chú |
 |---|---|---|
-| Station Ember (vỏ ngoài) | x từ -40 đến 0, y từ 24 đến 48 | Cửa khí ở (0, 36) |
-| Recovery Corridor | Dải ngay phía tây x = 0, y từ 0 đến 72 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Đang đè lên vỏ trạm, xem ghi chú dưới bảng |
+| Station Ember (vỏ ngoài) | x từ -40 đến -6, y từ 14 đến 47 | Vừa cụm khoang MVP rộng 34 x 33 u. Nằm ngoài vùng chơi, chỉ để nhìn. Người chơi xuất phát ở (0, 36) (PROPOSED) |
+| Recovery Corridor | Dải ngay phía tây x = 0, y từ 0 đến 72 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Greybox thử 6 u, x từ -6 đến 0 |
 | Ember Mooring | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu và 1 SP-D Driftmoth luôn có, không hazard, không loài tấn công |
-| Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam. Mở phía tây, đông, nam |
+| Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam, rộng 4 u (PROPOSED). Mở phía tây, đông, nam |
 | Rạn vụn | x từ 160 đến 168, y từ 0 đến 72 | Va chạm cứng, có khe khi sang chương 2 |
 | Rìa bắc và nam | y = 72 và y = 0 | Va chạm vô hình sau lớp mảnh vỡ dày |
 
-Vỏ trạm và Corridor đang chồng nhau, vì cả hai đều nằm ngay phía tây x = 0. Greybox tạm để Corridor rộng 6 u, x từ -6 đến 0, và lùi mép đông vỏ trạm về x = -6. Người chơi vẫn xuất phát ở (0, 36). Cách chốt chờ TBD-07 (PROPOSED).
+Corridor nằm giữa vỏ trạm và bãi vỡ nên hai thứ không đè nhau. Đổi bề rộng Corridor ở TBD-07 thì dời vỏ trạm theo.
 
 Lớp va chạm:
 
@@ -780,16 +780,16 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 
 | Khu | x (u) | y (u) | Ghi chú dựng |
 |---|---|---|---|
-| C1 Cửa khí hỏng | 0 đến 8 | 0 đến 12 | Cửa ra The Wake ở x = 0. Beacon B1 tại (4, 4) |
-| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Khoảng giữa y từ 3 đến 9 luôn trống để né. Beacon B3 tại (34, 4) |
-| C3 Khoang ngủ đông trái | 8 đến 24 | 12 đến 24 | Buồng Ingrid (16, 15), buồng tắt M1 (20, 15), khe M4 (12, 20) |
+| C1 Cửa khí hỏng | 0 đến 8 | 0 đến 12 | Cửa ra The Wake ở x = 0 và lối sang C2 ở x = 8, đều y từ 4 đến 8 (PROPOSED). Beacon B1 tại (4, 4) |
+| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Khoảng giữa y từ 3 đến 9 luôn trống để né. Beacon B3 tại (34, 4). Hòm SLV-111 (37, 9,5) (PROPOSED) |
+| C3 Khoang ngủ đông trái | 8 đến 24 | 12 đến 24 | Buồng Ingrid (16, 15), buồng tắt M1 (20, 15), khe M4 (12, 20). Hòm SLV-111 (22, 21,5) (PROPOSED) |
 | C4 Vách sập | 24 đến 26 | 12 đến 24 | Rắn, có khe nứt nhìn xuyên qua |
 | D1 Cửa khóa nguồn | 27 đến 33 | y = 12 | Rộng 6 u. Mở bằng TOL-401, giữ mở mãi |
-| C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
+| C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định ở (38, 14,5) (PROPOSED) chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | x = 40 | 3 đến 9 | Rộng 6 u. Mở theo mốc C1.8, giữ mở mãi |
-| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2) |
-| Vách C6 sang C7 | x = 56 | 0 đến 12 | Mở khi BS-1 bị hạ |
-| C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 10), Beacon B2 (60, 4) |
+| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2). Kho SLV-112 (54,7, 1,35) (PROPOSED) |
+| Cửa C6 sang C7 | x = 56 | 8,7 đến 11,3 | Rộng 2,6 u, không đè neo đông. Đóng kín, mở khi BS-1 bị hạ (PROPOSED) |
+| C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 10), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
 
 Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy khi kéo 1,25 mỗi giây ([nguoi-choi.md](nguoi-choi.md) mục 2.5):
@@ -930,3 +930,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-11-23 | Mục 9: dòng Sinh lại sửa theo A1, A4, A9 (dựng tay, chọn tổ hợp cảnh theo tiến độ, A9 chỉ qua tóm tắt). Dòng lặp đường đi ghi chưa có nguồn. Không đổi luật | Lead giao sửa 8 chỗ lệch mục 9 (production/reports/2026-11-23-teardown-dot12.md) | gd-research |
 | 2026-12-23 | GD-088: thêm luật cổng hai chunk kề phải khớp (2.9), đổi hai ô cột 3 của map dự phòng (6.4), chạy lại bảng tỷ lệ mục 8. H01 là một cú hất, trúng lại sau 2 giây. H03 thử 4 u/s với mốc 6, bị đẩy không hủy thao tác giữ (2.3, 3.5). Chọn loài trước, marker sau, và chỉ bật hazard ở chunk có marker SP-H dùng được (2.4). Thêm tag cho G-O03, G-H02, G-H03 và cách tạm khi vỏ trạm đè Corridor (6.4). Mục 4 ghi nguồn P-GDM-11 cho lệnh về trạm lúc vừa xuất phát, luật không đổi. Mọi mục mới là PROPOSED | Greybox web, `qa/GD-088-greybox-web.md`, log 131, 132, 135, 137 | gd-world |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-24 | Mục 6.4 và 6.5: chốt tạm các số còn thiếu để vẽ concept map. Vỏ Ember theo cụm khoang 34 x 33 u, cửa C6 sang C7 và kho SLV-112 theo hình Lead duyệt 24/12, cửa C1 rộng 4 u theo hình Lead duyệt, tọa độ ba hòm SLV-111 và hòm BPR-112 theo greybox | GDM, brief `muc-tieu-concept-art.md` | GDM |
