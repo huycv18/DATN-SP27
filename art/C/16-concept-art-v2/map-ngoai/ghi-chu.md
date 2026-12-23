@@ -9,7 +9,8 @@
 | `loi-vao-cinder.png` | Sửa vòng 2: lòng cửa có chiều sâu, trụ phải gãy, cánh cửa bật khỏi khung. GDM duyệt 2026-12-24 |
 | `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. GDM duyệt 2026-12-24 |
 | `ba-hazard.png` | ART-46. GDM duyệt 2026-12-24. Phiên `art-scrapmaw` đọc `kit/cap.png` và kiểu tia điện ở tờ này: giữ nguyên tên và hình file đó |
-| `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-46. GDM duyệt 2026-12-24 |
+| `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-46. GDM duyệt 2026-12-24. Sau duyệt chỉ thay hình thật của Oxygen Cache ở ba tờ sau |
+| `oxygen-cache.png` | ENV-27, hai trạng thái. Chưa duyệt |
 
 ## Cụm rời trong `kit/` (PNG nền trong, điểm neo và px mỗi u ở `kit/kit.json`)
 
@@ -28,6 +29,7 @@
 | `vo-tren-a`, `-b`, `vo-ben-a`, `-b` | không còn dùng từ bản nét Cinder | mặt trên 4 x 4 u, mặt bên, ảnh phẳng chưa xiên |
 | `mep-vo-a`, `-b`, `than-be` | hình mẫu, không đặt lên map | thân cao có hai đầu gãy, thân thấp có gân ngang, thân rộng có bệ tám cạnh. Dựng bằng `xac.py`, không tốn lượt sinh |
 | `da-a`, `-b`, `-c` | theo bảng README | vẽ ở r 1,6 u, thu phóng theo r |
+| `oxygen-cache-con`, `-da-dung` | (103, 18) khu Giữa, (204, 58,5) khu Xa | tròn r 0,4, cao 1 u |
 | `cap` | hai đầu H02 | đế 0,8 u, lõi cao 0,62 u nằm đúng tầm bay |
 | `ong`, `ong-y` | miệng ống H03, thổi +x và +y | dài 1,4 u |
 | `manh-troi` | tâm H01 | r 1 u, cắt từ `../cinder-trong/gen/c2-manh-troi-a-1.png` (chỉ đọc) |
@@ -136,9 +138,31 @@ Mảnh vỡ rìa bắc và nam: 434 mảnh vỏ và 297 viên đá, 0 mảnh có
 
 Đơn vị u, in đậm là quá 0,4 u. Khuất là bị khối khác che nên không thấy hụt. Góc bắc không thấy chân, phải đo ở mép nóc, nên số gồm cả gờ vát và có thể lớn hơn chân thật. GDM chốt 2026-12-24: giữ hình, va chạm của sáu khối trong Unity vát theo hình (`map.md`).
 
+## Oxygen Cache (ENV-27, `cache.py`)
+
+Dựng bằng code, không sinh ảnh: khối 3D nhỏ chiếu đúng góc camera, bóng cứng ba tông. Chạy `python -X utf8 cache.py`.
+
+| Trạng thái | Đèn | Van | Đồng hồ |
+|---|---|---|---|
+| Còn khí | sáng, có quầng lam | nằm ngang trên cổ bình | cung lam, kim ở mức đầy |
+| Đã dùng | tắt hẳn | bật nghiêng sang phải, lộ miệng ống | cung xám, kim về 0 |
+
+| Phép đo | Oxygen Cache | Mốc |
+|---|---|---|
+| Cỡ ở 108 px mỗi u | 86 x 120 px, đã dùng 86 x 124 px | khung 86 x 138 px. Thấp hơn vì đỉnh là van nhỏ, không phải nắp rộng bằng thân |
+| Bán kính, cao | 0,398 u, 0,985 u. Đã dùng 0,419 u ở vành van, 1,0 u | 0,4 u, 1 u |
+| Độ dày nét | 0,015 u | cửa khí Ember Mooring 0,014 u |
+| Hạt mặt sáng, mặt tối | 1,45%, 2,81% | phao Recovery Corridor 1,43%, 2,79% |
+| Sắc lam (vòng màu) | 194 độ | CON-101 197 độ, Recall Beacon 184 độ |
+| Điểm ảnh vàng hoặc đỏ | 0 | 0 |
+| Tô đen hai trạng thái | lệch nhau 9,8% diện tích, đều ở van | |
+
+Ba tờ map: ngoài vùng Oxygen Cache và nhãn của nó, 0 điểm ảnh đổi.
+
 ## Tự quyết, cần người duyệt xem
 
-- Oxygen Cache mượn hình bình oxy CON-101, cao 1 u, vì ENV-27 chưa vẽ (ART-23). Recall Beacon dùng `../icon-vat-pham/gp_recall_beacon.png`, cao 2 u.
+- Recall Beacon dùng `../icon-vat-pham/gp_recall_beacon.png`, cao 2 u.
+- Oxygen Cache: quầng lam quanh bình còn khí là code vẽ khi ghép, không nằm trong PNG.
 - Đá `G-M05` là ba khối chữ nhật trong GDD, vẽ thành đống đá nằm trọn trong chân khối.
 - Trên map đứng yên H01 vẽ ở giữa đường trôi, H02 và H03 vẽ lúc gây hại.
 - Cửa khí là hai trụ thấp và ngưỡng sàn. Bản đầu là vòm cao 2,5 u (còn trong `gen/ember-vat-v1-1.png`, khối đã bỏ khỏi `khung.py`): ở cỡ thật nó che kín người vừa ra cửa.

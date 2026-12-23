@@ -5,7 +5,7 @@ import numpy as np
 from math import cos, sin, pi
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import ghep as G
-import xac
+import cache, xac
 from ghep import D, V2, R, F, May, TROI, MUC, KIT, chu, khung_o, diu, sat, nguoi, vong, hinh, troi, xoay, hop, CAM, HONG
 
 # ---------------------------------------------------------------- bảng tọa độ
@@ -160,6 +160,7 @@ def bai_da(m, v):
 def mo_hinh(m, ten, x, y, cao, mau=None):
     if mau: G.quang(m, *m.p(x, y, cao * .8), 1.5 * m.U, mau, 90)
     m.s0 = x + y - .4; hinh(m, _slv.setdefault(ten, sat(V2 / f"icon-vat-pham/{ten}.png")), x, y, cao=cao, h=-.05, chan=True)
+def binh_nap(m, v): m.s0 = v["x"] + v["y"] - .4; cache.dat(m, "con", v["x"], v["y"])
 def canh(m, x0, x1, ember=True, dut=True):
     """Dựng cảnh cho x từ x0 tới x1. Khu bên cạnh chìm dần trong 8 u, rìa bắc và nam chìm dần trong 9 u."""
     g = the_gioi(); ember = ember and x0 == 0
@@ -176,7 +177,7 @@ def canh(m, x0, x1, ember=True, dut=True):
         o_ember = x < 40 and 24 <= y <= 48      # AN-EMBER do canh_ember vẽ
         if l == "Vật cản, đá" and not o_ember: viec.append((x + y, bai_da if "w" in v else lambda m, v: da(m, v["x"], v["y"], v["r"]), v))
         if l == "Vật khai thác" and not (o_ember and ember): viec.append((x + y, lambda m, v: slv(m, v["vat"][4:7], v["x"], v["y"]), v))
-        if l == "Bình nạp": viec.append((x + y, lambda m, v: mo_hinh(m, "ic_con101_binh_oxy", v["x"], v["y"], 1), v))      # shortcut: ENV-27 chưa có hình (ART-23), mượn bình oxy CON-101
+        if l == "Bình nạp": viec.append((x + y, binh_nap, v))
         if l == "Beacon": viec.append((x + y, lambda m, v: mo_hinh(m, "gp_recall_beacon", v["x"], v["y"], 2, (90, 220, 235)), v))
     if x0 < 120 and x1 > 80:
         def tram(m, v): m.s0 = None; G.canh_cinder(m, nen=False)
@@ -201,8 +202,8 @@ HZ = {"H01": "Mảnh trôi", "H02": "Cáp chập", "H03": "Ống xì"}
 class Nhan:
     """Đặt nhãn cạnh vật, tự tránh vật và nhãn khác."""
     def __init__(s, to, vat, cam=()): s.d = ImageDraw.Draw(to); s.o = [(x - r, y - r, x + r, y + r) for x, y, r in vat] + list(cam)
-    def dat(s, X, Y, t, n, r, mau="#DCD9F2", phu=""):
-        t += f" ({phu})" if phu else ""; w, h = s.d.textlength(t, font=F(n, True)), n * 1.25; tot = None
+    def dat(s, X, Y, t, n, r, mau="#DCD9F2"):
+        w, h = s.d.textlength(t, font=F(n, True)), n * 1.25; tot = None
         for i, (dx, dy) in enumerate(((0, r + h / 2), (r + w / 2, 0), (0, -r - h / 2), (-r - w / 2, 0), (r * .7 + w / 2, r * .7 + h / 2), (-r * .7 - w / 2, r * .7 + h / 2), (r * .7 + w / 2, -r * .7 - h / 2), (-r * .7 - w / 2, -r * .7 - h / 2))):
             b = (X + dx - w / 2 - 4, Y + dy - h / 2, X + dx + w / 2 + 4, Y + dy + h / 2); de = sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in s.o)
             if tot is None or de < tot[0] - 1: tot = (de, i, b)
@@ -217,7 +218,7 @@ def to_khu(tep, muc, ten, goc, x0, x1, o_goc, ng, moc=(), U=20, phu=""):
     for v in diem:
         if v["loai"] == "Hazard":
             if U == 20: nh.dat(*m.p(v["x"], v["y"]), HZ[v["vat"][:3]], 28, 1.3 * U, "#DCEBFF")
-        elif v["loai"] != "Vật khai thác": nh.dat(*m.p(v["x"], v["y"], .6), v["vat"], 28 if U == 20 else 32, (1.2 if v["loai"] == "Beacon" else .9) * U, "#BDF0F2", "hình tạm" if v["loai"] == "Bình nạp" else "")
+        elif v["loai"] != "Vật khai thác": nh.dat(*m.p(v["x"], v["y"], .6), v["vat"], 28 if U == 20 else 32, (1.2 if v["loai"] == "Beacon" else .9) * U, "#BDF0F2")
     if U == 20:
         con = [v for v in diem if v["loai"] == "Vật khai thác"]
         while con:      # vật cùng mã nằm gần nhau dùng chung một nhãn
