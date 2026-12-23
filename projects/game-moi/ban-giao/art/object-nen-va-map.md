@@ -107,7 +107,7 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-30 | Tia điện, H02 | L1, phẳng | Sàn | 4 x 0,5, phẳng | 344 x 243 | 864 x 108 | 1 | 0 | 2, dài 4,5 và 7,5 u | Trigger khi phóng | 58 | ART-13, mở lại |
 | ENV-31 | Miệng ống xì, H03 | L1 | Sprite | 1,4 x 2,2 x 0,8 | 275 x 256 | 560 x 520 | 1 | 0 | 1, trên nóc khối G-H02:V8, miệng ở mép đông của khối | Không | 58 | ART-13, mở lại |
 | ENV-32 | Luồng khí, H03 | L1, phẳng | Sàn | 4 x 3, phẳng | 535 x 378 | 864 x 648 | 1 | 0 | 1 dải 12 x 3 u, 3 ô | Trigger khi thổi | 58 | ART-13, mở lại |
-| ENV-33 | Rạn vụn, rìa đông | L1 | Khối, Sprite | 8 x 96, cao 2,4 | Theo món dùng lại | Không có file | 0 | 0 | 1 dải, thêm 18 tảng ENV-07 trên nóc | Rắn | 59 | ART-03, mở rộng |
+| ENV-33 | Rạn vụn, rìa đông | L1 | Khối, Sprite | 8 x 96, cao 2,4 | `ran-a` 1411 x 1240, `ran-b` 1384 x 1313 | TBD | 2 | 0 | 8 cụm chân 8 x 12 u, mỗi file đặt 4 lần | Rắn | 59 | ART-03, mở rộng |
 | ENV-35 | Xác xa: khoang vỡ, khung sườn | L3 | Sprite | 7 x 5 x 1,6 | 917 x 770 | 928 x 780 | 0 | 0 | 1 đến 2 mỗi màn | Không | 66 | ART-03, giữ nguyên |
 | ENV-36 | Tiền cảnh | L0 | Sprite | 0,5 đến 1,5 | Theo món dùng lại | Không có file | 0 | 0 | 0 đến 2 mỗi màn | Không | 66 | ART-03, giữ nguyên |
 
@@ -217,7 +217,7 @@ Chờ greybox mốc 2 bay được rồi mới vẽ. Thêm một hình chỉnh l
 | ENV-48 Vách sập có khe, C4 | Mặt bên: tấm vách và dầm đổ chồng, giữa có khe nứt dọc lọt ánh đèn của buồng bên kia. Mặt trên lấy của ENV-03 | Chỉ vẽ mặt bên |
 | ENV-49 Cửa D1, D2, D3 | Cánh cửa trượt hai tấm khép ở giữa, sọc gờ ngang, ổ khóa tròn chỗ khép. Trụ cửa là cột vuông có đèn trạng thái, đứng hai bên và ở lại khi cửa mở | Cánh đóng và trụ (mới), cánh có ổ cấp nguồn cho D1 (chỉnh). D2 rung thì code làm |
 | ENV-50 Cửa ra The Wake | Hai trụ của ENV-49, ở giữa để trống nhìn ra không gian | Dùng lại |
-| ENV-51 Buồng ngủ đông | Kén nằm bo tròn, nắp kính một phần ba phía đầu, bảng nhịp tim bên hông. Biển tên để trống, chữ do game đặt | Còn chạy (mới), đã tắt (chỉnh) |
+| ENV-51 Buồng ngủ đông | Kén nằm bo tròn, nắp kính một phần ba phía đầu, bảng nhịp tim bên hông. Buồng còn chạy đèn xanh ngọc. Biển tên để trống, chữ do game đặt | Còn chạy (mới), đã tắt (chỉnh) |
 | ENV-52 Hòm kỹ thuật Seed, SLV-111 | Cùng dáng ENV-24 nhưng lành, vuông vắn, đèn khóa còn sáng | Đóng, mở, cả hai chỉnh từ ENV-24 |
 | ENV-53 Kho Seed gia cố, SLV-112 | ENV-52 lớn hơn, thêm hai đai thép bắt chéo và ổ khóa kép ở mặt trước | Đóng, mở, cả hai chỉnh từ ENV-52 |
 | ENV-54 Lõi năng lượng | Trụ lõi đứng giữa khoang máy, lồng khung bốn thanh, bên trong là khối sáng yếu. Phải khác lõi yếu trong ngực Scrapmaw | 1 |
