@@ -1,6 +1,6 @@
 # Chỗ lệch và chỗ GDD thiếu, gom khi làm Concept Art v2
 
-Art Lead gom để báo GDM khi trình từng nhóm. Khung tọa độ của Tech Lead: `C/16-concept-art-v2/khung-map/README.md`. **Khung 01 đến 04 tạm dừng, không vẽ:** Lead muốn map ngoài lớn hơn, chờ khung mới (GDM 2026-12-24). Khung 05 Cinder và 06 Ember vẫn dùng được.
+Art Lead gom để báo GDM khi trình từng nhóm. Khung tọa độ của Tech Lead: `C/16-concept-art-v2/khung-map/README.md`. Khung 01 đến 04 đã xuất lại theo map ngoài 240 x 96 u (2026-12-24), công thức cũ không dùng nữa. Dùng vẽ được từ commit `c773a5c`, làm sau nhóm Driftlife. Vẽ trước bốn thứ cố định: Ember Mooring, lối vào Cinder, Recovery Corridor, Rạn vụn. Cỡ map còn PROPOSED, GDM báo nếu Lead đổi. Khung 05 Cinder và 06 Ember không đổi.
 
 ## GDM đã chốt 2026-12-24, số nằm ở `map.md` mục 6.4 và 6.5
 

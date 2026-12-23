@@ -1,0 +1,5 @@
+Edit the FIRST picture. It shows the same non-human man from another planet twice in pure profile, facing right: left with a pleated hood, right without. The SECOND picture shows his approved FRONT faces: small flat nose, smooth face.
+
+PROBLEM: in profile the nose is long and pointed and sticks out. CHANGE ONLY THE NOSE and the profile line between brow and upper lip, in both heads: a LOW, FLAT, SHORT nose. The bridge hardly rises from the face, the line from the forehead runs down almost straight, the nose is only a small soft rounded bump just above the mouth, sticking out less than a third of what it does now, tip blunt and rounded, one tiny curved line for the nostril. Never pointed, never hooked, never turned up like a button. Where the old nose was, paint the plain grey-blue background #8F95A3. The chin and forehead line stay where they are.
+
+KEEP EXACTLY, pixel for pixel in place: head positions and sizes, forehead, eyes, brows, mouths (left smiling, right straight and cold), chin, ear, hair, hood, collars, skin colour, plain background, framing, ink line and paper grain. No text, no new objects, no border between the two heads.
