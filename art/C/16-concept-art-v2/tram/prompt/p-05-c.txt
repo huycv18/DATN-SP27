@@ -1,0 +1,15 @@
+TASK: edit image 1, a part of a cut-open space station seen from a fixed high isometric camera. The room in the middle holds four sleeping capsules in a row and one low bed at its right side. Keep everything else pixel for pixel: same canvas and crop, same camera angle, same rooms, same wall positions, same floor outline, same line weight and paper grain. Nothing moved, nothing rescaled, no new rooms, no new walls.
+
+ONLY CHANGE two spots of this room, a small recovery corner for two people who moved in:
+A) the one low bed at the right stays at its place and becomes a made bed: mattress, pillow, a folded teal blanket.
+B) where the dark plant grows at the bottom, along the low front wall, stands a second bed of the same design and the same small size, lying parallel to that low front wall, with a pillow and a folded orange blanket. The plant is gone; one small green plant in a pot stands in the very corner.
+The floor between the two beds, with the faint circle, and the way to the door at the lower right stay completely FREE. One small plain wall shelf with a mug on the wall right behind bed A.
+The four capsules stay EXACTLY as they are: three closed ones with a plain grey metal lid and no light, and one open one with its warm lit inside. The room above it, the wall at the right and the solar panel stay exactly as they are.
+LIGHT: repaired rooms are switched on: soft warm amber light on walls and floor from a few simple rectangular cream wall lamps, shadows stay blue-violet. Calm and cosy, not bright yellow, no fire. The deep navy space outside stays exactly the same.
+FEW DETAILS: large quiet shapes, tidy, almost empty floors. Nothing in the middle of a floor or in a doorway. No red, no acid green.
+NO people, NO creatures. NO letters, NO numbers.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people, NO creatures. NO letters, NO numbers, NO circles or lines drawn on the floor, NO logos, NO signature.
