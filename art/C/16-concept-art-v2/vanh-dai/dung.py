@@ -179,9 +179,12 @@ def chong(lop):
 
 def nhan(to, chu="Ảnh AI, concept, duyệt 2026-12-24"):
     d = ImageDraw.Draw(to)
-    w = d.textlength(chu, font=f(18, True))
-    d.rectangle((W - w - 36, H - 38, W - 8, H - 8), fill=GIAY)
-    d.text((W - w - 22, H - 36), chu, font=f(18, True), fill="#B4471A")
+    phai = W - 8
+    for c in (chu, "Không theo tỉ lệ game"):
+        w = d.textlength(c, font=f(18, True))
+        d.rectangle((phai - w - 28, H - 38, phai, H - 8), fill=GIAY)
+        d.text((phai - w - 14, H - 36), c, font=f(18, True), fill="#B4471A")
+        phai -= w + 36
 
 
 def caro(w, h, o=16):
@@ -215,7 +218,7 @@ def to_k20(m, lop, ghep):
         o.alpha_composite(lop[k].resize((544, 306), Image.LANCZOS))
         to.alpha_composite(o, (x, y))
         d.text((x, y + 312), ten, font=f(21, True), fill=MUC)
-        d.text((x, y + 340), mo + ("" if i == 0 else f". Phủ {phu(lop[k]):.0%}"), font=f(16), fill=MO)
+        d.text((x, y + 340), mo, font=f(16), fill=MO)
     d.line((40, 862, 1880, 862), fill="#B9B7B2", width=2)
     d.text((40, 872), "Bộ 4 mảnh vỡ rời (PNG trong suốt, thư mục kit/)", font=f(21, True), fill=MUC)
     for i, (k, ten) in enumerate(KIT):
