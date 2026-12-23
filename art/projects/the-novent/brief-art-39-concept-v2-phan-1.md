@@ -2,7 +2,7 @@
 
 Art Lead giao 2026-12-24. Lead: "Giao Lead Art tiếp tục làm nốt Concept Art đi", "phần Concept Art dag làm với GDD cũ vì thế cũng ta cần sửa lại cho đúng với GDD mới" (nói ở phiên GDM).
 
-Mỗi lúc một phiên vẽ. **Làm xong một chặng thì dừng, gửi ảnh cho Art Lead, chờ Lead xem rồi mới sang chặng sau.**
+Mỗi lúc một phiên vẽ. **Từ 2026-12-24 GDM duyệt thay Lead, làm xong một chặng thì gửi Art Lead soi.** Bảng dưới gộp vào các nhóm của `muc-tieu-concept-art.md`: chặng 3 vào nhóm map, chặng 4 vào Driftlife và vật phẩm, chặng 5 vào nhóm Việt và Niamh.
 
 | Chặng | Việc | Mục trong danh sách sửa |
 |---|---|---|
@@ -127,7 +127,7 @@ Trước hết sửa nhỏ C1 bằng code: kéo màu mép tường bớt vàng c
 |---|---|---|
 | Phòng | 16 x 12 | Chữ nhật, cùng tường với C6 |
 | Buồng Ingrid, còn chạy | (8, 3) | Nằm ngang, dài 2 u, rộng 0,9, cao 0,8 (`object-nen-va-map.md` ENV-51). Thiết kế "Còn chạy" ở `tram/02-buong-ngu-dong-v1.png`, người trong kính chỉ là bóng mờ sau sương |
-| Buồng đã tắt, khe M1 | (12, 3) | Cùng cỡ. Thiết kế "Hòm" ở tờ trên: tấm che kín, không đèn, có thẻ tên STY-601 để trống chữ |
+| Buồng đã tắt, khe M1 | (12, 3) | Cùng cỡ. Thiết kế "Hòm" ở tờ trên: tấm che kín, không đèn, có thẻ tên STY-601 mang tên người, nhặt được |
 | Nhật ký trạm, khe M4 | (4, 8) | Bệ máy có sổ STY-101, lấy PNG như tờ cũ |
 | Lối xuống hành lang C2 | tường nam, X từ 2 đến 5 | Mép dưới phải. Có khung cửa rõ, cùng kiểu khung ở C1 |
 | Vách sập C4 | tường đông, mép trên phải | Khối rắn chặn kín, không đi qua được, có một khe nứt lọt ánh đèn xanh ngọc từ buồng của Linh |
