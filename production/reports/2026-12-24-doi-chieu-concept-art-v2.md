@@ -107,3 +107,114 @@ Không soát bản nháp, `goc/`, `ref/`, `khung-*`, `gen/` (chỉ mở bản ch
 - Lỗi 2 giữ Chặn, sửa nhỏ: tắt đèn ba buồng đóng.
 - Tàn nhang của Niamh: bỏ khỏi GDD theo lời Lead "cứ theo hình mới nhé", làm ở đợt gd-character sau.
 - Duyệt đợt 1 và mày của Niamh: chờ Lead.
+
+## 10. Đợt 2 (gd-qa, 2026-12-24)
+
+Phạm vi: 14 tờ và ảnh ghép thử ở `art/C/16-concept-art-v2/{ember-canh,vanh-dai,cinder-trong,icon-vat-pham}/`, đã xem hình thật, đọc 4 `ghi-chu.md`. GDD là chuẩn (Lead 2026-12-24). Kết quả đợt 2: **TRẢ LẠI**. Danh sách cho artist: `projects/game-moi/ban-giao/art/sua-concept-art-v2-dot-2.md`.
+
+| Mức | Số chỗ |
+|---|---|
+| Chặn | 1 |
+| Nên sửa | 8 |
+| Nhỏ | 7 |
+
+| # | Mức | Tờ | Hình đang vẽ | GDD | Tái hiện | Ai sửa |
+|---|---|---|---|---|---|---|
+| D2-1 | Chặn | `cinder-trong/c6-khoang-may.png`, `cinder-ba-khu.png` | 3 neo là tấm cột ôm sát lõi, cách lõi cỡ 2 u ước theo cỡ nhân vật | `combat-driftlife.md` L309, L555 và ví dụ dưới luật 72: neo trên tường bắc, nam, đông, xúc tu căng tới vách, đứng ngoài 4 u vẫn bắn tới neo. `map.md` 6.5: neo (48,12), (48,0), (56,6), lõi (48,6) | Mở c6, so khoảng neo tới lõi với bề cao Việt (108 đến 112 px là khoảng 1 u). Cả 3 neo nằm trong nón quét 4 u | Art |
+| D2-2 | Nên sửa | `c6-khoang-may.png` | Cửa D2 (từ C2) ở mép dưới phải, tức phía nam | `map.md` 6.5: D2 ở x = 40, vách tây. Camera (45,45,0): tây là mép dưới trái. Tường tây không đặt neo vì là cửa vào | Mở c6, xem nhãn "Cửa D2 từ C2" | Art |
+| D2-3 | Nên sửa | `c1-cua-khi.png` | Cửa khí hỏng ở trên phải (đông), lối sang C2 ở dưới trái (tây): đảo ngược | `map.md` 6.5: cửa ra The Wake ở x = 0 (tây), C2 ở phía đông | Mở c1, đọc hai nhãn lối | Art |
+| D2-4 | Nên sửa | `sf2`, `sf3`, `so-sanh-sf2-sf3.png` | Buồng đóng đã tắt đèn (đã zoom, không còn đèn) nhưng vẫn nắp kính băng như buồng còn người | `cot-truyen.md` L578, L647: buồng tắt đóng nắp kim loại kín, có biển tên. C3 đã vẽ đúng | Zoom mép trái sf2 | Art |
+| D2-5 | Nên sửa | `sf2`, `sf3`, `c1`, `c3`, `c6`, `ghep-thu-gameplay.png`. Áp cả sprite đợt 1 và `bay-v1-1.png` | Người vẽ ngang tầm mắt, dán vào phòng nhìn xiên 45 độ | `ky-thuat.md` L349: sprite nhìn xiên 45 độ từ trên xuống, thấy đỉnh đầu, không vẽ nhìn ngang. Đợt 1 tôi bỏ sót điểm này | So dáng người với mặt trên của hòm, buồng trong cùng tờ | Art, trước khi vẽ sprite. Tờ turnaround giữ nguyên |
+| D2-6 | Nên sửa | `to-k19-icon`, `to-k19-quy-tac` | Ký hiệu độ hiếm "Đặc biệt" là ngôi sao | Sao đang là phẩm cấp mẫu sống 1 đến 3 sao (`combat-driftlife.md` L24, D-C1-14). GDM thấy đúng | Đặt icon LIV cạnh BNG-101 | Art. Ký hiệu độ hiếm GDD chưa có, hình nào thay thì do Art chọn |
+| D2-7 | Nên sửa | `to-k19-icon`, `to-k19-quy-tac`, và `trang-bi` (đã ghi ở đợt 1) | Mẫu sống đựng "bình kín", súng Tether đeo bình kính | D-EXP-18: bỏ lồng mẫu. Con bắt được thu thẳng vào thiết bị | Mở icon LIV-111 và `to-trang-bi` | Art |
+| D2-8 | Nên sửa | `to-k04-vat-ke-chuyen` | STY-102 mang dấu manh mối | `vat-pham.md` L533: STY-102 là vật nhiệm vụ, có kg, nộp về trạm. `ux-ui.md` T29: vật có dấu manh mối tự vào Sổ tay, không chiếm Cargo | Đọc 4 ô STY | Art |
+| D2-9 | Nên sửa | `to-k04-vat-ke-chuyen` | Chú thích Beacon "Lối về ở vùng xa, đứng cố định" | `map.md` L177, L179: ở Vành đai ngoài Beacon đổi vị trí mỗi chuyến, nằm khu Giữa hoặc Xa. Chỉ map nhánh mới đứng cố định | Đọc chú thích | Art (sửa chữ) |
+| D2-10 | Nhỏ | `sf1`, `ghep-thu-gameplay.png` | Arc Eel lúc bình thường vẫn mắt đỏ | Cùng lỗi đợt 1, sửa một lượt | Zoom đầu Eel | Art |
+| D2-11 | Nhỏ | `cinder-ba-khu` | Câu "Ba khu mở lần lượt" đi với 3 hình C1, C3, C6 | `map.md` 2.10.1: ba khu là Ingrid, Linh, Scrapmaw. Khu Linh (C5) không có hình | Đọc tiêu đề. Sơ đồ nối khu khớp GDD | Art |
+| D2-12 | Nhỏ | `c1`, `c3`, `c6` | Ba phòng cùng cỡ | `map.md` 6.5 (REFERENCE): C1 8 x 12 u, C3 và C6 16 x 12 u | So bề rộng ba tờ | Art, khi dựng map |
+| D2-13 | Nhỏ | `to-k19-icon` BNG-101 | Thấy rõ mặt người sau kính | Tờ C3 và K02 dùng bóng mờ sau sương | So hai tờ | Art |
+| D2-14 | Nhỏ | `to-k20-cac-lop` | Ghi độ phủ L2 14%, L3 8% | `do-sau-thi-giac.md` mục 5: 25% và 20%, PROTOTYPE | Đọc nhãn | Art bỏ số khỏi tờ, không bắt vẽ lại |
+| D2-15 | Nhỏ | `to-k20-cac-lop`, `ghep-thu-gameplay.png` | Mảnh L1 không viền | `do-sau-thi-giac.md` mục 3: L1 viền 2 px (PROTOTYPE) | Phóng lớp L1 | Dev shader hoặc Art |
+| D2-16 | Nhỏ | `sf1`, `ghep-thu-gameplay.png` | Ember nhỏ so với người, Việt ở sf1 khoảng 320 px | `map.md` 6: vỏ Ember 40 x 24 u. Là tranh minh họa và ảnh ghép thử | Không dùng làm mốc tỉ lệ | Không phải vẽ lại, ghi chữ "không theo tỉ lệ" |
+
+Kiểm lại các điểm GDM nêu:
+
+| Điểm | Kết quả |
+|---|---|
+| C6 dùng Scrapmaw cũ, neo sát thân | Đúng. Giữ Chặn: đây là tờ bố cục phòng, khác tờ thiết kế sinh vật đã hạ mức ở mục 9 |
+| Ngôi sao độ hiếm trùng sao mẫu sống | Đúng, D2-6 |
+| Buồng đóng ở Ember còn sáng hay đã tắt | Đã tắt. Còn lỗi nắp kính, D2-4 |
+| Việt 140 px trong trạm so với 108 px | Không bắt Art. Trạm dùng camera Zmin 5 (PROTOTYPE, cho 5 đến 6), 1 u = 108 px. Muốn 140 px thì GDD phải đổi size camera trạm còn khoảng 3,9. Lead quyết, đề xuất giữ 108 |
+| `sf1` là tranh minh họa | Đúng, D2-16. Dùng làm nền menu được |
+
+Không bắt Art vì GDD chưa chốt hoặc tự lệch:
+
+| Việc | Tình trạng |
+|---|---|
+| STY-601: `vat-pham.md` L551 ghi Sau MVP, `map.md` 2.10.1 và `cot-truyen.md` MM1.3 đặt ở Cinder chương 1 | GDD lệch nhau, gd-items và gd-story chốt |
+| Cỡ phòng trạm (TBD-20), ký hiệu độ hiếm, dấu manh mối, 6 nhóm icon | GDD chưa có |
+| Đổi Skitter Ray từ chàm sang xanh dương vừa | Đề xuất của artist, chưa thử cạnh màu slot 2 `#1FB5D6`. Lead quyết |
+| Đồ đạc và đèn thêm ở hành lang giữa trạm khi đã sửa | Trang trí, không có luật |
+
+`cinder-trong/ghi-chu.md` ghi cỡ phòng và vị trí cửa chưa có trong GDD: không đúng, `map.md` 6.5 có (REFERENCE).
+
+## 11. Dấu vết GDD cũ ở đợt 1 và 2
+
+Có, ít và khu trú. Cách kiểm: so với trang cũ `art/web/index.html`, mục đã bỏ ở khung và `DecisionRegister.csv`, grep chữ cũ trong `art/C/16-concept-art-v2/*.md`, xem hình.
+
+| Dấu vết | Ở đâu | Bằng chứng | Xử lý |
+|---|---|---|---|
+| Lồng mẫu | Bình kính trên Plasma Tether (đợt 1), "Mẫu sống: bình kín" (đợt 2) | D-EXP-18 bỏ lồng mẫu, trang cũ có "Lồng mẫu" | D2-7 |
+| Scrapmaw pha 2 đỏ thẫm | `driftlife/to-3-scrapmaw.png` (đợt 1) | Trang cũ: "Pha 2 đỏ thẫm, gai lưng". Lead đã yêu cầu đổi tím xám | Đã nằm ở đợt 3A |
+| Scrapmaw cuộn quanh lõi, neo là xúc tu sát thân | Đợt 1 và C6 đợt 2 | Cùng bố cục câu mô tả ở trang cũ: "cuộn quanh lõi với 3 neo". Chưa chứng minh được lấy từ luật cũ | D2-1 |
+
+Không thấy: Lao từ, Dùi xung, Súng lưới, Lưới cuộn, Dụng cụ khai thác cũ, dây nối lõi 2 đoạn, "hạ hoặc xua đi", ký hiệu slot cũ (tờ mới đúng Việt ▽, Niamh ◇), kiện, thùng, Sơ cứu.
+
+Hình cũ còn nằm ngoài hai đợt: `15-style-citizen-sleeper/boi-canh/05` (3 dock thẳng hàng), `boi-canh/01` (buồng dựng đứng), UI hồ sơ (ký hiệu slot cũ). Đợt 4A, 4D đã ghi.
+
+GDD mới cần mà danh sách tờ của cả bộ không có (đều MVP):
+
+| # | Thiếu | Nguồn |
+|---|---|---|
+| 1 | Ingrid, Linh, Tikko theo style mới, tàu Oru và tàu ở dock | Khung mục 12, `cot-truyen.md` L70, `ux-ui.md` HCH-06 |
+| 2 | Vật khai thác: SLV-101 đến 105 (mảnh trôi, mạch quặng, tảng băng, hòm vỡ, tấm vỏ lớn) | `vat-pham.md` L371-375 |
+| 3 | Hazard: Mảnh trôi, Ống xì, kèm báo trước. Mới chỉ có Cáp chập trong C6 | `map.md` H01 đến H03 (PROPOSED) |
+| 4 | Recovery Corridor hai hàng đèn dẫn, tường Rạn vụn, D2 rung, biến thể ban đêm | `map.md` mục 7 |
+| 5 | Cinder C2, C5, C7 | `map.md` 2.10.1 |
+| 6 | Viền phẩm cấp 1, 2, 3 sao và dấu mẫu chết, icon hàng Driftlife CGO-151 | D-C1-12 đến 14 (LOCKED) |
+| 7 | 7 hoạt động ở cảng: kẹp neo kẹt, điểm hư tàu, xử lý rác, nạp điện | Khung mục 12, `ux-ui.md` |
+| 8 | Dáng kéo buồng bằng Tether, người Ngạt trôi, Chia Oxy, khoan và cắt | `nguoi-choi.md`, co-op 2 người |
+
+## 12. File bàn giao `ban-giao-dot-con-lai.md`
+
+| Yêu cầu | Đúng GDD mới chưa | Thiếu hoặc sai |
+|---|---|---|
+| 3A tắt đèn buồng | Thiếu | Buồng tắt phải đóng nắp kim loại có biển tên. `ember-canh/` đã tắt đèn, chỉ còn lỗi nắp |
+| 3A khoang hỏng, cảng, quầy 3 chỗ, Shop | Đúng | - |
+| 3A Scrapmaw pha 2 và phòng 16 x 12 u | Đúng | Chưa nói vẽ lại C6 đợt 2 theo cùng bố cục, cửa ở tường tây |
+| 3A màu báo, đầu Skitter Ray, mày Niamh | Đúng | - |
+| 3A bình kính Tether "artist chọn" | Sai mức | D-EXP-18 đã bỏ lồng mẫu, không còn là tùy chọn |
+| 3A còn thiếu | Thiếu | Không có việc sửa nào cho đợt 2 |
+| 3B trang web | Đúng | Chỉ đưa tờ đợt 2 lên sau khi sửa, hoặc ghi "chờ sửa" |
+| 4A cảng | Thiếu | G54 (LOCKED P-GDM-04): trục Fabricator tới dock chạy ngang màn. Cả cảng trong một khung 17,8 x 14,1 u, tàu dock 3 không che lối đi, quầy 3 chỗ |
+| 4A buồng ngủ đông | Thiếu | 4 buồng (T43), buồng tắt nắp kim loại, khu hồi sức đã ghi |
+| 4B dáng Scrapmaw | Thiếu | Lõi phòng phóng điện (vòng 4 u, báo trước 1,3 giây) và dáng khựng lộ lõi 6 giây. Báo trước quét 1,3 giây. Neo trên tường. Bắn thân khi chưa hở |
+| 4B trạng thái 4 loài | Đúng | Còn thiếu trôi, hồi, miễn nhiễm Tê liệt. Vẽ góc 45 độ |
+| 4C dáng | Thiếu | Không nói góc 45 độ và 2 hướng chéo (`nguoi-choi.md` 7c, PROPOSED). Thiếu kéo buồng, Ngạt, Chia Oxy, khoan |
+| 4C "dáng bay dùng lại `bay-v1-1`" | Sai | Là dáng nhìn ngang, không làm sprite được |
+| 4C biểu cảm, bậc đồ, Rifle hai tay | Đúng | - |
+| 4D HUD, menu, hồ sơ, thoại, poster | Đúng phần đã ghi | HUD phải theo `ux-ui.md`: Cargo kg, 3 ô đai dụng cụ, cyan chỉ cho thanh Oxy của mình. Thiếu chân dung Linh, Tikko |
+| 5 lỗi nhỏ | Thiếu | C1 đảo lối, C6 sai phía cửa, dấu STY-102, ngôi sao độ hiếm, chú thích Beacon, bình mẫu sống |
+| Chờ người quyết: Việt 140 px | Đúng | Ghi thêm: chọn 140 thì phải đổi size camera trạm |
+
+Cần Lead quyết thêm: cỡ nhân vật trong trạm (108 hay 140 px) và màu mới của Skitter Ray.
+
+Bỏ qua: không kiểm lại script dựng tờ, không đo tương phản và mù màu, chưa mở ảnh `boi-canh/`, `ui/`, `map/`, `poster/` của style 15. Không có build nên không playtest.
+
+## 13. GDM nghiệm thu mục 10 đến 12
+
+Đã xem lại hình C6, C1, cảnh Ember, tờ icon và đối chiếu với `map.md` 2.10.1, `combat-driftlife.md` L305 đến 312, `cot-truyen.md` L578, `DecisionRegister.csv` D-EXP-18. Nhận cả danh sách.
+
+- GDD là chuẩn, hình sửa theo GDD (Lead 2026-12-24). Đợt 2 chưa được Lead duyệt.
+- Bản GDD artist dùng khi vẽ đợt 1 đã có map, trạm, combat, vật phẩm ngày 2026-12-23. Từ đó GDD chỉ đổi ngoại hình, ký hiệu, chiều cao hai nhân vật.
+- STY-601: `cot-truyen.md` L765 và `map.md` L315 dùng ở chương 1, `vat-pham.md` L551 ghi Sau MVP. Chờ Lead.
