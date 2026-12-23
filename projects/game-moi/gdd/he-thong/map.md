@@ -293,7 +293,7 @@ flowchart LR
 | C2 Hành lang trục | Xương sống của map, nối tới mọi khu. Hai đường Mảnh trôi, đàn Driftmoth, phế liệu, một hòm SLV-111. Thấy cả cửa D1 và D2 ngay từ lần vào đầu |
 | C3 Khoang ngủ đông trái | Buồng của Ingrid còn chạy, một buồng đã tắt (khe M1), nhật ký trạm (khe M4), một hòm SLV-111 luôn có thêm Blueprint Stasis Gun BPR-111 (D-GDD-09) |
 | C4 Vách sập | Chặn giữa C3 và C5. Nhìn qua khe nứt thấy ánh đèn buồng của Linh |
-| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn rồi giữ mở |
+| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn rồi giữ mở. Cạnh cửa có trụ cắm nguồn thấy được từ xa, để người chơi biết cửa này cần nguồn (PROPOSED) |
 | C5 Khoang ngủ đông phải | Buồng của Linh còn chạy, một buồng đã tắt (khe M2). Một hòm cố định chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | Cuối C2. Đóng tới mốc C1.8. Beacon B3 đứng ngay phía ngoài |
 | C6 Khoang máy | Lõi năng lượng, tổ của BS-1 Scrapmaw, 3 điểm neo, hai Cáp chập. Kho SLV-112 mở được sau trận |
@@ -822,7 +822,7 @@ Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy
 
 | Sự kiện | Hình | Âm | Text, tutorial | Phạm vi |
 |---|---|---|---|---|
-| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm chạy dọc rìa, khác hẳn đèn của xác tàu | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
+| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm chạy dọc rìa, đèn trắng sáng đều, cách nhau 4 u. Đèn xác tàu màu hổ phách, thưa, có cái tắt (PROPOSED) | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
 | Đổi khu Gần, Giữa, Xa | Mật độ xác và màu nền đổi dần | Lớp nhạc nền dày thêm | Tên khu hiện 2 giây | MVP |
 | Qua ranh dải | Bảng màu và bụi đổi hẳn | Nhạc đổi | Tên dải hiện 2 giây | Sau MVP |
 | Thấy Beacon | Cột sáng, biểu tượng hiện trên bản đồ của cả nhóm | Tiếng bíp phát hiện | Lần đầu: giữ phím để về trạm | MVP |
@@ -1002,3 +1002,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Vành đai ngoài lớn gấp đôi: lưới 6 x 4, vùng chơi 240 x 96 u, thêm một hàng ở phía bắc, mỗi khu hai cột. Kho thêm bản lật bắc nam, bản gốc và bản lật không kề nhau. Beacon luôn ở khu Xa, Oxygen Cache hai điểm, thử sinh 40 lần, map dự phòng 24 ô. Ranh hai dải sau MVP dời theo. Chạy lại sim và số đo ở mục 8. Đóng câu hỏi khu Xa có đủ xa không, mở câu hỏi mật độ theo khu. Mọi số mới là PROPOSED | Lead 2026-12-24 "map cần làm lớn hơn nữa", đề bài `ban-giao/greybox-web/map-lon-gap-doi.md` | gd-world |
 | 2026-12-24 | Mật độ theo khu ở Vành đai ngoài: nhân 0,6 ở Gần, 0,8 ở Giữa, 1,4 ở Xa cho cả điểm tài nguyên và Driftlife, trừ Ember Mooring (3.6). Đo lại node, vật liệu bắt buộc và sim chuyến (8). Đóng câu hỏi mật độ theo khu, chốt `MinCount` 2 SLV-102 và 2 SLV-104 (2.4). Bản lật giữ nguyên góc xoay của khối (3.4) | GDM duyệt phương án mật độ theo khu 2026-12-24 | gd-world |
 | 2026-12-24 | Cửa khí là hai trụ thấp, không vòm. Bóng Cinder ở lớp L4 nhìn từ Ember Mooring (2.11) | GDM duyệt concept Ember Mooring 24/12 | GDM |
+| 2026-12-24 | Đèn Recovery Corridor trắng, cách 4 u. Trụ cắm nguồn cạnh cửa D1 | GDM duyệt concept Corridor và C2 24/12 | GDM |
