@@ -144,7 +144,7 @@ export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
   const layout = anchoredLayout(data);
   const { CellOrder, ColumnDepthTags } = data.GeneratorSettings;
   const r = createRng((seed + rules.RngSalt) >>> 0);
-  const density = (depth) => spawn[`DensityMultiplier${depth}`] ?? 1; // chunk neo không nhân
+  const density = (depth) => spawn[`DensityMultiplier${depth}`]; // chunk neo không nhân
   const stochastic = (x) => Math.floor(x) + (r() < x - Math.floor(x) ? 1 : 0);
 
   const defs = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c]));
@@ -212,15 +212,16 @@ export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
   // 4. Tài nguyên theo từng chunk.
   const loose = new Set(data.NodeInteraction.filter((n) => n.Kind === 'Loose').map((n) => n.ContentID)); // SLV-101
   const scope = (entry) => data.SpawnEntryScope.filter((s) => s.SpawnEntryID === entry.SpawnEntryID);
+  const clear = (chunkId, list) => list.filter((m) => { // bỏ marker sát Oxygen Cache
+    const p = pos(chunkId, m.LocalPosition);
+    return cacheAt.every((c) => Math.hypot(p[0] - c[0], p[1] - c[1]) >= rules.CacheResourceMinDistance);
+  });
   for (const chunk of chunks) {
     const all = markers(chunk.id, 'Resource');
     const entries = data.SpawnEntry.filter((e) => e.ContentType === 'ResourceNode' && e.Weight > 0 && scope(e).some((s) => s.ChunkType === chunk.type));
     const count = stochastic(all.length * spawn.ResourceMarkerFillRatio * density(chunk.depth));
     const scrapCap = Math.max(1, Math.floor(all.length * spawn.ScrapMaxRatio));
-    const free = all.filter((m) => {
-      const p = pos(chunk.id, m.LocalPosition);
-      return cacheAt.every((c) => Math.hypot(p[0] - c[0], p[1] - c[1]) >= rules.CacheResourceMinDistance);
-    });
+    const free = clear(chunk.id, all);
     let first = null;
     let scrap = 0;
     for (let i = 0; i < count && free.length && entries.length; i++) {
@@ -251,6 +252,29 @@ export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
       free.splice(free.indexOf(marker), 1);
       sample(marker, 'CreatureDefinition', entry.ContentID, groupSize(entry.ContentID));
       i++;
+    }
+  }
+
+  // 6. Vật liệu bắt buộc: thiếu loại nào thì đổi node khác trong các khu đó, ở chunk ra được loại ấy. Không thêm node.
+  const { DepthTags, MinCount } = rules.RequiredNodes;
+  const typeOf = new Map(chunks.filter((c) => DepthTags.includes(c.depth)).map((c) => [c.id, c.type]));
+  const chunkOf = new Map(data.SpawnMarker.map((m) => [m.SpawnMarkerID, m.ChunkID]));
+  const nodes = samples.filter((s) => s.ContentType === 'ResourceNode' && typeOf.has(chunkOf.get(s.SpawnMarkerID)));
+  const countOf = (id) => nodes.filter((s) => s.ContentID === id).length;
+  const minOf = (id) => MinCount.find((m) => m.ContentID === id)?.Count ?? 0;
+  for (const { ContentID: id, Count } of MinCount) {
+    const types = data.SpawnEntry.filter((e) => e.ContentID === id && e.Weight > 0).flatMap((e) => scope(e).map((s) => s.ChunkType));
+    while (countOf(id) < Count) {
+      const spare = nodes.filter((s) => s.ContentID !== id && countOf(s.ContentID) > minOf(s.ContentID));
+      const swap = spare.filter((s) => types.includes(typeOf.get(chunkOf.get(s.SpawnMarkerID))));
+      if (!swap.length) { // hiếm: dời một node dư sang chunk cùng khu ra được loại này mà còn trống
+        const used = new Set(nodes.map((s) => chunkOf.get(s.SpawnMarkerID)));
+        const empty = [...typeOf].filter(([c, type]) => types.includes(type) && !used.has(c)).flatMap(([c]) => clear(c, markers(c, 'Resource')));
+        if (!spare.length || !empty.length) break;
+        swap.push(pick(r, spare));
+        swap[0].SpawnMarkerID = pick(r, empty).SpawnMarkerID;
+      }
+      pick(r, swap).ContentID = id;
     }
   }
 

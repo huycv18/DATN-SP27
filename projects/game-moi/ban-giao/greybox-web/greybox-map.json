@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "LayoutVersion": 9,
-  "LayoutHash": "7ff898cf",
+  "LayoutHash": "7322eb9a",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -447,10 +447,10 @@
         {"ObstacleID": "V1", "Shape": "Box", "Center": [6,23.1], "Size": [12,3.4], "Radius": null, "RotationDeg": 0, "Height": 2.4, "Role": "ClosedSide", "Kind": "Wreck"},
         {"ObstacleID": "V2", "Shape": "Box", "Center": [20,23.2], "Size": [16,2.4], "Radius": null, "RotationDeg": 0, "Height": 2.4, "Role": "ClosedSide", "Kind": "Wreck"},
         {"ObstacleID": "V3", "Shape": "Box", "Center": [34,23], "Size": [12,4], "Radius": null, "RotationDeg": 0, "Height": 2.4, "Role": "ClosedSide", "Kind": "Wreck"},
-        {"ObstacleID": "V4", "Shape": "Box", "Center": [8.4,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Mirror": {"Center": [7.15,5.1]}, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
-        {"ObstacleID": "V5", "Shape": "Box", "Center": [17,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Mirror": {"Center": [15.75,5.1]}, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
-        {"ObstacleID": "V6", "Shape": "Box", "Center": [25.6,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Mirror": {"Center": [24.35,5.1]}, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
-        {"ObstacleID": "V7", "Shape": "Box", "Center": [34.2,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Mirror": {"Center": [32.95,5.1]}, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"}
+        {"ObstacleID": "V4", "Shape": "Box", "Center": [8.4,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
+        {"ObstacleID": "V5", "Shape": "Box", "Center": [17,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
+        {"ObstacleID": "V6", "Shape": "Box", "Center": [25.6,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"},
+        {"ObstacleID": "V7", "Shape": "Box", "Center": [34.2,18.4], "Size": [1.3,9], "Radius": null, "RotationDeg": -14, "Height": 1.2, "Role": "Interior", "Kind": "Wreck"}
       ]
     },
     {
@@ -748,7 +748,7 @@
     {"SpawnMarkerID": "G-O03:D2", "ChunkID": "G-O03", "LocalPosition": [13,11.2], "MarkerType": "Creature", "HabitatTags": ["SmallDebris", "PoweredWreck"], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": false},
     {"SpawnMarkerID": "G-O03:D3", "ChunkID": "G-O03", "LocalPosition": [30.2,17.5], "MarkerType": "Creature", "HabitatTags": ["SmallDebris", "PoweredWreck"], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": false},
     {"SpawnMarkerID": "G-O03:D4", "ChunkID": "G-O03", "LocalPosition": [29.5,11], "MarkerType": "Creature", "HabitatTags": ["SmallDebris", "PoweredWreck"], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": false},
-    {"SpawnMarkerID": "G-O03:H1", "ChunkID": "G-O03", "LocalPosition": [16.5,14.4], "MarkerType": "Hazard", "HabitatTags": [], "SpawnRadius": null, "MinSpacing": 0, "ClusterAllowed": false},
+    {"SpawnMarkerID": "G-O03:H1", "ChunkID": "G-O03", "LocalPosition": [16.5,14.4], "Mirror": {"LocalPosition": [18.5,9.6]}, "MarkerType": "Hazard", "HabitatTags": [], "SpawnRadius": null, "MinSpacing": 0, "ClusterAllowed": false},
     {"SpawnMarkerID": "G-X01:R1", "ChunkID": "G-X01", "LocalPosition": [16,18.5], "MarkerType": "Resource", "HabitatTags": [], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": true},
     {"SpawnMarkerID": "G-X01:R2", "ChunkID": "G-X01", "LocalPosition": [18.2,19.6], "MarkerType": "Resource", "HabitatTags": [], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": true},
     {"SpawnMarkerID": "G-X01:R3", "ChunkID": "G-X01", "LocalPosition": [20.4,18.4], "MarkerType": "Resource", "HabitatTags": [], "SpawnRadius": null, "MinSpacing": 2, "ClusterAllowed": true},
@@ -812,7 +812,7 @@
   "HazardPlacement": [
     {"HazardPlacementID": "G-M01:H01", "SpawnMarkerID": "G-M01:H1", "HazardProfileID": "H01", "Start": [2,5], "End": [38,5], "PhaseOffset": 0},
     {"HazardPlacementID": "G-M02:H01", "SpawnMarkerID": "G-M02:H1", "HazardProfileID": "H01", "Start": [2,5.8], "End": [38,5.8], "PhaseOffset": 0},
-    {"HazardPlacementID": "G-M02:H03", "SpawnMarkerID": "G-M02:H1", "HazardProfileID": "H03", "Start": [21.9,16], "End": [33.9,16], "PhaseOffset": 0, "Mirror": {"Start": [20.5,11], "End": [28.985,2.515]}},
+    {"HazardPlacementID": "G-M02:H03", "SpawnMarkerID": "G-M02:H1", "HazardProfileID": "H03", "Start": [21.9,16], "End": [33.9,16], "PhaseOffset": 0, "Mirror": {"Start": [19.5,10.5], "End": [27.985,2.015]}},
     {"HazardPlacementID": "G-M03:H01", "SpawnMarkerID": "G-M03:H1", "HazardProfileID": "H01", "Start": [2,5], "End": [38,5], "PhaseOffset": 0},
     {"HazardPlacementID": "G-M04:H03", "SpawnMarkerID": "G-M04:H1", "HazardProfileID": "H03", "Start": [22.4,12], "End": [34.4,12], "PhaseOffset": 0},
     {"HazardPlacementID": "G-M05:H01", "SpawnMarkerID": "G-M05:H1", "HazardProfileID": "H01", "Start": [8,19], "End": [38,19], "PhaseOffset": 0},
@@ -822,7 +822,7 @@
     {"HazardPlacementID": "G-H02:H03", "SpawnMarkerID": "G-H02:H2", "HazardProfileID": "H03", "Start": [12.9,8.9], "End": [24.9,8.9], "PhaseOffset": 2.5},
     {"HazardPlacementID": "G-H03:H03", "SpawnMarkerID": "G-H03:H1", "HazardProfileID": "H03", "Start": [14.6,4.6], "End": [14.6,16.6], "PhaseOffset": 0},
     {"HazardPlacementID": "G-O01:H01", "SpawnMarkerID": "G-O01:H1", "HazardProfileID": "H01", "Start": [2,19.5], "End": [38,19.5], "PhaseOffset": 0},
-    {"HazardPlacementID": "G-O03:H02", "SpawnMarkerID": "G-O03:H1", "HazardProfileID": "H02", "Start": [16.5,14.4], "End": [23.6,14.4], "PhaseOffset": 0},
+    {"HazardPlacementID": "G-O03:H02", "SpawnMarkerID": "G-O03:H1", "HazardProfileID": "H02", "Start": [16.5,14.4], "End": [23.6,14.4], "PhaseOffset": 0, "Mirror": {"Start": [18.5,9.6], "End": [25.6,9.6]}},
     {"HazardPlacementID": "G-X01:H02", "SpawnMarkerID": "G-X01:H1", "HazardProfileID": "H02", "Start": [24.2,16.6], "End": [24.2,12.1], "PhaseOffset": 0},
     {"HazardPlacementID": "G-X02:H01", "SpawnMarkerID": "G-X02:H1", "HazardProfileID": "H01", "Start": [2,7.6], "End": [38,7.6], "PhaseOffset": 0},
     {"HazardPlacementID": "G-X03:H02", "SpawnMarkerID": "G-X03:H1", "HazardProfileID": "H02", "Start": [18.8,20], "End": [18.8,14.5], "PhaseOffset": 0},
@@ -1493,7 +1493,7 @@
     {"SpawnEntryScopeID": "SCOPE-SE-EM-2", "SpawnEntryID": "SE-EM-2", "ChunkType": null, "ChunkID": "AN-EMBER"}
   ],
   "SpawnRules": [
-    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 2, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5}
+    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 2, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5, "RequiredNodes": {"DepthTags": ["Near", "Mid"], "MinCount": [{"ContentID": "SLV-102", "Count": 2}, {"ContentID": "SLV-104", "Count": 2}]}}
   ],
   "OxygenCachePoint": [
     {"OxygenCachePointID": "G-M01:C1", "ChunkID": "G-M01", "LocalPosition": [14,12]},
@@ -1506,7 +1506,7 @@
     {"OxygenCachePointID": "G-H03:C1", "ChunkID": "G-H03", "LocalPosition": [32.5,9.5]},
     {"OxygenCachePointID": "G-O01:C1", "ChunkID": "G-O01", "LocalPosition": [25.5,5.5]},
     {"OxygenCachePointID": "G-O02:C1", "ChunkID": "G-O02", "LocalPosition": [35,4]},
-    {"OxygenCachePointID": "G-O03:C1", "ChunkID": "G-O03", "LocalPosition": [15,20], "Mirror": {"LocalPosition": [12,4.5]}},
+    {"OxygenCachePointID": "G-O03:C1", "ChunkID": "G-O03", "LocalPosition": [15,20]},
     {"OxygenCachePointID": "G-X01:C1", "ChunkID": "G-X01", "LocalPosition": [18,7.5]},
     {"OxygenCachePointID": "G-X02:C1", "ChunkID": "G-X02", "LocalPosition": [8.5,19.5]},
     {"OxygenCachePointID": "G-X03:C1", "ChunkID": "G-X03", "LocalPosition": [23,18]},
@@ -1746,7 +1746,7 @@
     {"Table": "HazardMotion", "Fields": ["MoveSpeed", "PushSpeed", "StunDuration", "EdgeArrowLeadTime", "CyclePeriod"], "Status": "REFERENCE", "Source": "map.md 3.5. Riêng PushSpeed của H03 xem hàng dưới"},
     {"Table": "HazardMotion", "Fields": ["H03.PushSpeed", "PushSpeedReference"], "Status": "PROPOSED", "Source": "log-gdm-tu-quyet.md số 131. PushSpeedReference là mốc so sánh 6 u/s của map.md 3.5"},
     {"Table": "HazardMotion", "Fields": ["LoopMode"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
-    {"Table": "HazardPlacement", "Fields": ["Start", "End", "PhaseOffset"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
+    {"Table": "HazardPlacement", "Fields": ["Start", "End", "PhaseOffset", "Mirror"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "Landmark", "Fields": ["Position"], "Status": "PROTOTYPE", "Source": "map.md 6.4"},
     {"Table": "PlayerMovement", "Fields": ["MaxMoveSpeed", "Acceleration", "Deceleration", "BrakeDeceleration"], "Status": "REFERENCE", "Source": "nguoi-choi.md 3"},
     {"Table": "PlayerMovement", "Fields": ["WallSlide", "CornerCorrection", "ExternalForceSpeedCap"], "Status": "PROTOTYPE", "Source": "nguoi-choi.md 3"},
@@ -1802,11 +1802,11 @@
     {"Table": "SpawnEntry", "Fields": ["Weight", "MinCount"], "Status": "PROPOSED", "Source": "config/chuong-1/SpawnEntry.csv. Hai dòng Ember Mooring là REFERENCE, map.md 2.4"},
     {"Table": "SpawnEntry", "Fields": ["RequiredHabitatTags"], "Status": "PROPOSED", "Source": "map.md 6.4"},
     {"Table": "SpawnEntryScope", "Fields": ["ChunkType", "ChunkID"], "Status": "PROPOSED", "Source": "config/chuong-1/SpawnEntry.csv"},
-    {"Table": "SpawnProfile", "Fields": ["ResourceMarkerFillRatio", "CreatureMarkerFillRatio"], "Status": "PROPOSED", "Source": "config/chuong-1/ThamSoDon.csv"},
+    {"Table": "SpawnProfile", "Fields": ["ResourceMarkerFillRatio", "CreatureMarkerFillRatio", "DensityMultiplierNear", "DensityMultiplierMid", "DensityMultiplierFar"], "Status": "PROPOSED", "Source": "config/chuong-1/ThamSoDon.csv"},
     {"Table": "SpawnProfile", "Fields": ["HazardChunkRatio", "RareInnerRatio", "RareOuterRatio"], "Status": "REFERENCE", "Source": "FieldRegistry CFG-03, map.md 3.6"},
     {"Table": "SpawnProfile", "Fields": ["ScrapMaxRatio", "MinClusterSize", "MaxClusterSize", "ClusterRadius"], "Status": "PROTOTYPE", "Source": "FieldRegistry CFG-03, map.md 2.4"},
     {"Table": "SpawnProfile", "Fields": ["RespawnWithinExpedition"], "Status": "LOCKED", "Source": "D-EXP-50"},
-    {"Table": "SpawnRules", "Fields": ["RngSalt", "ResourceBudgetScope", "CreatureBudgetScope", "CreaturePickOrder", "HazardCandidateRule", "HazardFirstChunkType", "CacheCountPerTrip", "CacheDepthTags", "CacheResourceMinDistance"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
+    {"Table": "SpawnRules", "Fields": ["RngSalt", "ResourceBudgetScope", "CreatureBudgetScope", "CreaturePickOrder", "HazardCandidateRule", "HazardFirstChunkType", "CacheCountPerTrip", "CacheDepthTags", "CacheResourceMinDistance", "RequiredNodes"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "SpawnRules", "Fields": ["HazardBeaconMinDistance"], "Status": "REFERENCE", "Source": "map.md 3.7"},
     {"Table": "OxygenCachePoint", "Fields": ["LocalPosition"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "CinderEntrance", "Fields": ["EnterHoldSeconds", "ExitHoldSeconds"], "Status": "REFERENCE", "Source": "nguoi-choi.md 2.5"},

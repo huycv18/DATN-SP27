@@ -1275,6 +1275,9 @@
       "PhaseID": null,
       "ResourceMarkerFillRatio": 0.25,
       "CreatureMarkerFillRatio": 0.35,
+      "DensityMultiplierNear": 1,
+      "DensityMultiplierMid": 1,
+      "DensityMultiplierFar": 1,
       "HazardChunkRatio": 0.3,
       "RareInnerRatio": 0.05,
       "RareOuterRatio": 0.15,
@@ -1336,7 +1339,7 @@
     {"SpawnEntryScopeID": "SCOPE-SE-EM-2", "SpawnEntryID": "SE-EM-2", "ChunkType": null, "ChunkID": "AN-EMBER"}
   ],
   "SpawnRules": [
-    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 1, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5}
+    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 1, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5, "RequiredNodes": {"DepthTags": [], "MinCount": []}}
   ],
   "OxygenCachePoint": [
     {"OxygenCachePointID": "G-M01:C1", "ChunkID": "G-M01", "LocalPosition": [14,12]},

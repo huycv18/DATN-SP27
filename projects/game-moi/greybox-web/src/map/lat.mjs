@@ -1,5 +1,5 @@
 // Thêm bản lật bắc nam của mọi chunk động (map-lon-gap-doi.md). Dữ liệu chỉ ghi bản gốc.
-// Hàng nào lật xong bị vướng thì ghi vị trí riêng cho bản lật ở trường Mirror (tọa độ trong chunk đã lật).
+// Hazard nào lật xong không còn bám vật cản thì ghi vị trí riêng ở trường Mirror (tọa độ trong chunk đã lật).
 // Hàm thuần, chạy trước mọi bước khác. Gọi lại trên dữ liệu đã có bản lật thì trả nguyên.
 
 const NGUOC = { N: 'S', S: 'N' };
@@ -23,19 +23,19 @@ export function themBanLat(data) {
       ChunkDefinitionID: ten(c.ChunkDefinitionID), MirrorOf: c.ChunkDefinitionID,
       ChunkName: `${c.ChunkName}, lật`, RecognitionMark: `Bản lật bắc nam. ${c.RecognitionMark}`,
       ConnectorIDs: c.ConnectorIDs.map(cong), SpawnMarkerIDs: c.SpawnMarkerIDs.map(ten),
-      Obstacles: c.Obstacles.map((o) => ({ ...o, Center: lat(o.Center), ...o.Mirror })), // góc xoay giữ nguyên để dùng lại đúng sprite
+      Obstacles: c.Obstacles.map((o) => ({ ...o, Center: lat(o.Center) })), // góc xoay giữ nguyên để dùng lại đúng sprite
     })),
     Connector: them(data.Connector, (c) => goc.has(c.ChunkID), (c) => ({
       ...c, ConnectorID: cong(c.ConnectorID), ChunkID: ten(c.ChunkID), Position: lat(c.Position), Facing: (360 - c.Facing) % 360,
     })),
     SpawnMarker: them(data.SpawnMarker, (m) => goc.has(m.ChunkID), (m) => ({
-      ...m, SpawnMarkerID: ten(m.SpawnMarkerID), ChunkID: ten(m.ChunkID), LocalPosition: lat(m.LocalPosition),
+      ...m, SpawnMarkerID: ten(m.SpawnMarkerID), ChunkID: ten(m.ChunkID), LocalPosition: lat(m.LocalPosition), ...m.Mirror,
     })),
     HazardPlacement: them(data.HazardPlacement, (p) => goc.has(chunkCua(p.SpawnMarkerID)), (p) => ({
       ...p, HazardPlacementID: ten(p.HazardPlacementID), SpawnMarkerID: ten(p.SpawnMarkerID), Start: lat(p.Start), End: lat(p.End), ...p.Mirror,
     })),
     OxygenCachePoint: data.OxygenCachePoint && them(data.OxygenCachePoint, (p) => goc.has(p.ChunkID), (p) => ({
-      ...p, OxygenCachePointID: ten(p.OxygenCachePointID), ChunkID: ten(p.ChunkID), LocalPosition: lat(p.LocalPosition), ...p.Mirror,
+      ...p, OxygenCachePointID: ten(p.OxygenCachePointID), ChunkID: ten(p.ChunkID), LocalPosition: lat(p.LocalPosition),
     })),
   };
 }

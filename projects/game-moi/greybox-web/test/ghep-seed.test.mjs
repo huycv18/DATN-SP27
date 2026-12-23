@@ -150,6 +150,10 @@ test('1000 seed: số node, kg, nhóm Driftlife khớp bảng 8.1', () => {
   console.log(`            p10 / p50 / p90: node ${row(nodes)}, kg ${row(kg, 1)}, nhóm ${row(groups)}, Arc Eel khu Gần ${(near.eel / near.all * 100).toFixed(1)}%`);
   assert.ok(Math.abs(percentile(nodes, 0.5) - 35) <= 1, `p50 node ${percentile(nodes, 0.5)}`);
   assert.ok(Math.abs(percentile(groups, 0.5) - 15) <= 1, `p50 nhóm ${percentile(groups, 0.5)}`);
+  for (const m of everyMap()) {
+    const gan = new Set(m.chunks.filter((c) => c.id !== 'AN-EMBER' && c.depth !== 'Far').map((c) => c.id));
+    for (const id of ['SLV-102', 'SLV-104']) assert.ok(m.nodes.filter((n) => n.contentId === id && gan.has(n.chunkId)).length >= 2, `seed ${m.seed}: thiếu ${id} ở khu Gần và Giữa`);
+  }
   for (const [k, he] of [['Near', 0.6], ['Mid', 0.8], ['Far', 1.4]]) {
     const [n, mn, g, mg] = khu[k];
     console.log(`            khu ${k}: ${(n / SO_SEED).toFixed(1)} node, ${(g / SO_SEED).toFixed(1)} nhóm mỗi map, dùng ${(n / mn * 100).toFixed(1)}% và ${(g / mg * 100).toFixed(1)}% marker`);

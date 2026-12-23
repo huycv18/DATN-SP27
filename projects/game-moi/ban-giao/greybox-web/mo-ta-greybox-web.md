@@ -397,7 +397,7 @@ Lố tính từ mép vùng bay. Vậy ra xa nhất khoảng 11,3 u so với vùn
 | 1, Giữa | Ember Mooring | G-H01 | G-O01 | G-M01 | G-X01-L | G-M04-L, Beacon |
 | 0, Nam | G-M02 | G-H02 | G-X03 | G-X02 | G-M02-L | G-M01-L |
 
-Đuôi -L là bản lật bắc nam của chunk cùng tên. JSON chỉ ghi bản gốc, code tự thêm bản lật lúc nạp (`src/map/lat.mjs`, theo `GeneratorSettings.MirrorSuffix`). Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hàng nào lật xong bị vướng thì ghi vị trí riêng cho bản lật ở trường `Mirror`. Hiện có bốn thanh sườn và điểm Cache của G-O03, luồng H03 của G-M02.
+Đuôi -L là bản lật bắc nam của chunk cùng tên. JSON chỉ ghi bản gốc, code tự thêm bản lật lúc nạp (`src/map/lat.mjs`, theo `GeneratorSettings.MirrorSuffix`). Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard nào lật xong không còn bám vật cản thì ghi vị trí riêng cho bản lật ở trường `Mirror`. Hiện có luồng H03 của G-M02 và cáp H02 của G-O03 (cả marker của nó).
 
 Quãng ngắn nhất, đo từ cửa khí trên map dự phòng, hazard tắt:
 
@@ -614,6 +614,7 @@ Luật và số dùng chung cho web và Unity. Tất cả là số thử, chờ 
 | 4 | Tài nguyên | Mỗi chunk dùng 25% marker, nhân hệ số của khu. Bỏ marker cách Cache dưới 2,5 u. Node thứ hai trở đi ưu tiên marker trong 4 u quanh node đầu, để thành cụm 2 đến 3 |
 | 5 | Driftlife | Mỗi khu dùng 35% marker của khu, nhân hệ số của khu. Bốc loài theo trọng số của khu trước, rồi mới bốc marker có tag hợp. Loài hết marker hợp thì bốc lại trong các loài còn lại |
 
+- Vật liệu bắt buộc, chạy sau hàng 5: khu Gần và Giữa, không tính Ember Mooring, có ít nhất 2 SLV-102 và 2 SLV-104 (`SpawnRules.RequiredNodes`). Thiếu thì đổi một node khác trong hai khu, ở chunk ra được loại đó. Không có node nào đổi được thì dời một node dư sang chunk còn trống ra được loại đó. Tổng số node giữ nguyên. Đo 5000 seed: 592 map phải đổi, 5 map phải dời, không map nào thiếu.
 - Hệ số khu nằm ở `SpawnProfile`: `DensityMultiplierNear` 0,6, `DensityMultiplierMid` 0,8, `DensityMultiplierFar` 1,4. Ember Mooring không nhân.
 - Số lẻ khi nhân tỷ lệ: lấy phần nguyên, phần lẻ là xác suất thêm một. Ví dụ 3 marker ở khu Giữa x 25% x 0,8 = 0,6, tức 60% có một node.
 - Node bốc theo trọng số của loại chunk. SLV-101 chiếm tối đa 25% số marker của chunk, làm tròn xuống, ít nhất cho phép một.
@@ -641,7 +642,7 @@ Trọng số trong `SpawnEntry`. Phạm vi loại chunk nằm ở `SpawnEntrySco
 | Số đo | p10 | p50 | p90 |
 |---|---|---|---|
 | Số node | 32 | 35 | 39 |
-| Tổng kg nếu lấy hết | 57,7 | 64,8 | 72,4 |
+| Tổng kg nếu lấy hết | 57,7 | 64,9 | 72,3 |
 | Số nhóm Driftlife | 13 | 15 | 16 |
 
 | Trung bình mỗi map | Gần | Giữa | Xa |
@@ -659,6 +660,8 @@ Chưa có trong dữ liệu: tỷ lệ độ hiếm, số lượng tối thiểu
 ### 8.2 Kết quả ghép
 
 Kết quả chạy bản tham chiếu 5000 seed: đạt ngay lần đầu 15%, trung bình 6,4 lần thử, 4 seed (0,08%) phải dùng map dự phòng. Đo hình học 24 map đầu: khe hẹp nhất 3,06 u, quãng tới cửa Cinder p10, p50, p90 là 104, 104, 105 u.
+
+Bay bằng phím từ cửa khí tới sát Rạn vụn rồi về, seed 1 đến 3, mỗi seed ba đích nam, giữa, bắc (`test/bay-het-map.test.mjs`): đi 39,4 đến 42,2 giây, về 39,6 đến 42,2 giây, còn 234 đến 251 trên 330 Oxy, không kẹt chỗ nào. Bay thẳng, không nhặt đồ, không Dash.
 
 ## 9. Định dạng JSON
 

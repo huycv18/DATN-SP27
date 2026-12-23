@@ -210,7 +210,7 @@ Vành đai ngoài, khu Xa. 1 u = 20 px. Đổi sang px: X = 1920 + 20 x 0,7071 x
 | Hazard | H03 Ống xì | 174,6 | 82,6 | 1015 | 1028 | từ x 174,6 y 76,6 tới x 174,6 y 88,6 |
 | Hazard, chỗ có thể có | H01 Mảnh trôi | 220 | 19 | 2556 | 1210 | từ x 202 y 19 tới x 238 y 19 |
 | Hazard | H01 Mảnh trôi | 180 | 18,2 | 2002 | 1618 | từ x 162 y 18,2 tới x 198 y 18,2 |
-| Hazard, chỗ có thể có | H03 Ống xì | 184,74 | 6,76 | 2231 | 1685 | từ x 180,5 y 11 tới x 188,99 y 2,52 |
+| Hazard, chỗ có thể có | H03 Ống xì | 183,74 | 6,26 | 2224 | 1700 | từ x 179,5 y 10,5 tới x 187,99 y 2,02 |
 | Hazard, chỗ có thể có | H03 Ống xì | 228,4 | 36 | 2435 | 956 | từ x 222,4 y 36 tới x 234,4 y 36 |
 | Hazard, chỗ có thể có | H02 Cáp chập | 184,2 | 33,65 | 1843 | 1422 | từ x 184,2 y 31,4 tới x 184,2 y 35,9 |
 | Hazard | H03 Ống xì | 208,4 | 91 | 1374 | 606 | từ x 202,4 y 91 tới x 214,4 y 91 |

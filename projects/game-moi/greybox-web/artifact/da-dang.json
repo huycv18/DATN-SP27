@@ -30,10 +30,10 @@
   "src/hazard/index.mjs": "a61e8aa131d7d969",
   "src/hazard/phase.mjs": "921d00b576739536",
   "src/map/build.mjs": "0ab2f203782b1232",
-  "src/map/ghep.mjs": "c35678eb78fd0ee1",
+  "src/map/ghep.mjs": "fee05fa51e622883",
   "src/map/index.mjs": "5f55a679d6202fb8",
-  "src/map/lat.mjs": "10ad0ad7e1ef8623",
-  "src/map/load.mjs": "6c2f4a4d9138c456",
+  "src/map/lat.mjs": "c1923dba7a2a5186",
+  "src/map/load.mjs": "c6a84ff05aaec0bd",
   "src/map/loot.mjs": "721f74cb4cce0a8a",
   "src/map/params.mjs": "88e22d7cd1755ff3",
   "src/map/ria.mjs": "a2987b9dc19313dd",
@@ -113,7 +113,7 @@
   "thu-vien/three.core.js": "4a9c0b0804d4d268",
   "thu-vien/three.module.js": "78be4fe8dfe09f95",
   "modules.json": "49bd25f11b0d5cb1",
-  "du-lieu/greybox-map.json": "ac89db071da61a46",
+  "du-lieu/greybox-map.json": "2dc8b30917615332",
   "du-lieu/chuong-1/CaptureProfile.csv": "b66b83864e3e7492",
   "du-lieu/chuong-1/CreatureStats.csv": "42aa4175c8383dad",
   "du-lieu/chuong-1/EquipmentLevelStats.csv": "41420c42826fe09a",
@@ -147,7 +147,7 @@
   "anh/nhan-vat/viet-ngoai.webp": "1c33fe2b8ac0f873",
   "anh/nhan-vat/viet-tram.webp": "7411f4eda206c21e",
   "vo/vo.mjs": "62a0375303fcc05c",
-  "vo/ban-tin.json": "dda58c876b27c884",
+  "vo/ban-tin.json": "7424811574c8a14d",
   "index.html": "2264d479419b3380"
  }
 }

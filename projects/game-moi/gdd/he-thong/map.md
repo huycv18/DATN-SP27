@@ -159,7 +159,7 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 2. Ngẫu nhiên có kiểm soát: mỗi nhóm nội dung có ngân sách riêng cho từng khu, và máy kiểm không để vùng trống quá lớn hay dồn hết vào một góc (LOCKED D-EXP-50, I-CFG-03). Ngân sách và độ phủ là TBD-08.
 3. Bảy nhóm có ngân sách tách nhau: tài nguyên, Driftlife, hazard, POI, Beacon, Oxygen Cache, trang bị. Không nhóm nào lấy phần của nhóm khác.
 4. Tài nguyên và Driftlife sinh một lần khi chuyến bắt đầu. Đã lấy, đã bắt, đã chết thì trống tới hết chuyến. Chuyến sau sinh lại đầy đủ, map không cạn dần qua các ngày (REFERENCE K8, `RespawnWithinExpedition` = false).
-5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 2 SLV-102 và 2 SLV-104 trong mỗi chuyến, tính chung hai khu (PROPOSED, `MinCount`). Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Số đo ở mục 8.
+5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 2 SLV-102 và 2 SLV-104 trong mỗi chuyến, tính chung hai khu (PROPOSED, `MinCount`). Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
 6. Loài có chỗ bám riêng chỉ sinh ở marker có đúng tag đó, ví dụ Arc Eel cần xác có điện hoặc cạnh Cáp chập. Tag do gd-combat cấp (REFERENCE). Máy chọn loài theo tỷ lệ của khu trước, rồi mới tìm marker có tag hợp. Làm ngược lại thì Arc Eel chiếm 24% ở khu Giữa thay vì 8%, vì marker xác có điện chỉ nhận một loài (PROPOSED).
 7. Thứ quý đi cùng rủi ro: chunk Reward Area luôn có ít nhất một hazard hoặc một loài tấn công ở gần (REFERENCE). Khi chọn chunk để bật hazard, máy chỉ bốc trong các chunk có marker SP-H dùng được, tức còn chỗ đặt cách Beacon ít nhất 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chunk Reward Area được chọn trước (PROPOSED).
 8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Mooring là ngoại lệ: luôn có 6 SLV-101 và 1 Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
@@ -898,7 +898,7 @@ Vật liệu sửa Khoang neo và Xưởng (D-C1-16) ở khu Gần và Giữa, �
 | Map không có container SLV-104 nào ở hai khu | 0,5% | 2,0% |
 | Map không có SLV-102 nào ở hai khu | 0% | 0,5% |
 
-Cộng hai chuyến thì 95 đến 99% trường hợp đủ vật liệu cho một khoang mà không cần ra khu Xa. Hai hàng cuối đo trước khi có `MinCount` ở luật 2.4.
+Cộng hai chuyến thì 95 đến 99% trường hợp đủ vật liệu cho một khoang mà không cần ra khu Xa. Hai hàng cuối đo trước khi có `MinCount` ở luật 2.4. Có luật rồi thì đo 5000 seed trong greybox: 592 map phải đổi node, không map nào thiếu.
 
 Khoảng hở vật lý của 16 chunk, map dự phòng và 24 map ghép có bản lật đã qua `tools/kiem-greybox.mjs` cùng ngày: khe hẹp nhất 3,06 u, ít nhất 3 vòng, từ mọi chỗ về được hành lang. Quãng ngắn nhất từ cuối khu Xa về hành lang là 239 u, tức 40 giây.
 

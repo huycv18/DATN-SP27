@@ -21,10 +21,10 @@ const LATER = {
   Connector: ['ConnectorID', ['ChunkID', 'Facing']],
   MapAnchorInstance: ['MapAnchorInstanceID', ['LayoutID', 'GridPosition', 'ChunkID']],
   CinderEntrance: ['CinderEntranceID', ['EnterTrigger', 'EnterHoldSeconds', 'ExitHoldSeconds', 'ReturnPosition', 'ReturnFacingDeg']],
-  SpawnProfile: ['SpawnProfileID', ['ResourceMarkerFillRatio', 'CreatureMarkerFillRatio', 'HazardChunkRatio', 'ScrapMaxRatio', 'MaxClusterSize', 'ClusterRadius']],
+  SpawnProfile: ['SpawnProfileID', ['ResourceMarkerFillRatio', 'CreatureMarkerFillRatio', 'DensityMultiplierNear', 'DensityMultiplierMid', 'DensityMultiplierFar', 'HazardChunkRatio', 'ScrapMaxRatio', 'MaxClusterSize', 'ClusterRadius']],
   SpawnEntry: ['SpawnEntryID', ['ContentType', 'ContentID', 'Weight', 'MinCount', 'RequiredHabitatTags', 'DepthTags']],
   SpawnEntryScope: ['SpawnEntryScopeID', ['SpawnEntryID']],
-  SpawnRules: ['SpawnRulesID', ['RngSalt', 'HazardFirstChunkType', 'HazardBeaconMinDistance', 'CacheDepthTags', 'CacheResourceMinDistance']],
+  SpawnRules: ['SpawnRulesID', ['RngSalt', 'HazardFirstChunkType', 'HazardBeaconMinDistance', 'CacheDepthTags', 'CacheResourceMinDistance', 'RequiredNodes']],
   OxygenCachePoint: ['OxygenCachePointID', ['ChunkID', 'LocalPosition']],
   CreatureToken: ['CreatureTokenID', ['GroupMin', 'GroupMax']],
 };
