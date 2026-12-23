@@ -765,3 +765,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead ở phiên GDM: "Làm UI và Poster cho tôi", kèm hai file. Hai việc này chạy ngay, không chờ khung chuẩn map như thứ tự cũ. Đồ EVA và khung map vẫn theo thứ tự đã có.
 - UI: file gửi kèm giống hệt bản `ui-clean-slate` đã nhận, hướng D-UI-01 đã duyệt. GDM hiểu là mở sang mọi màn MVP còn lại trong FigCraft (GD-111, brief `briefs/dot23-ui-figcraft-dot-2.md`).
 - Poster: file gửi kèm phân tích ba poster phim (MISERY, HELL FEST, NO ESCAPE). GDM hiểu là lấy thủ pháp để làm poster The Novent, không dựng lại poster phim, vì đó là hình có bản quyền và tên phim khác. Ba phác mới thay ba phác GPT vòng 2 (GD-112, `art/C/12-poster/art-30/vong-3/`, chỉ có trên laptop G15).
+
+### 2026-12-24 - Theo hướng art mới trên main
+
+- Lead: "Main mới đã có được định hướng style Art mới và có 2 nhân vật mới đó đồng thời dọn dẹp đi những bản rác cũ. Nhưng ở nhánh này chúng ta có hệ thống Map đồng thời có bản GDD mới nhất."
+- GDM hiểu: style và cặp Việt, Niamh trên `main` thay cặp chốt 2026-12-23 (`art-35`, `art-36`, `art-38`) và luật nét manga. Cách vẽ: `art/C/15-style-citizen-sleeper/style-chung.md`. Hình: `art/C/05-nhan-vat/style-citizen-sleeper/`. GDD và hệ thống map theo nhánh `claude-g15`.
+- Chưa sửa GDD theo hình mới, còn lệch ba chỗ chờ Lead: Việt mang ký hiệu tam giác trong khi GDD ghi ○ cho slot 1 (△ là của Jonas), Niamh cao khoảng 80% Việt trong khi GDD ghi 0,98 u, tóc Niamh nâu lạnh trong khi GDD ghi cam.

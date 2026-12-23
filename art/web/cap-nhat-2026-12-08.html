@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Novent - Cập nhật concept art 2026-12-07 và 12-08</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1c22;--mute:#5d5a66;--line:#e2dfe8;--accent:#F26B1D;--ok:#2e7d4f;--warn:#a86400}
+@media (prefers-color-scheme:dark){:root{--bg:#15141a;--card:#1f1e26;--ink:#ecebf0;--mute:#a8a5b3;--line:#33313d;--accent:#ff8a45;--ok:#6fcf97;--warn:#f2b54a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:21px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:6px 0}
+.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:14px}
+nav a,a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:10px 12px 12px;font-size:14px}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>The Novent - Cập nhật concept art</h1>
+<p class="mute">Ngày 2026-12-07 và 2026-12-08. Bản mới nhất của từng mảng, <b>chưa duyệt</b>. Hướng concept của artist, trình Lead sau. Phần lớn là ảnh AI, phải khai báo nếu dùng trong game. Trang bản đã duyệt đợt 1: <a href="index.html">index.html</a>.</p>
+<table><tr><th>Thay đổi lớn</th><th>Nội dung</th></tr>
+<tr><td>Style nhân vật</td><td>Bỏ anime v6, chốt style1v1 v11 (phương Tây, giấy cắt phẳng). Đồ đổi theo 3 cấp nâng cấp</td></tr>
+<tr><td>Màu toàn game</td><td>Màu sạch, bão hòa cao, chất vũ trụ. Bỏ kem, nâu, xám, hạt in. Bảng hex chung trong <code>C/05-nhan-vat/style-my/README-style1-v1.md</code></td></tr>
+<tr><td>Map</td><td>Vùng bay ngoài vũ trụ theo GDD, không đáp xuống hành tinh</td></tr>
+<tr><td>Nhận diện</td><td>Logo chốt v1, poster F, capsule D. Tri thức logo từ 4 sách ở <code>docs/knowledge/35-thiet-ke-logo.md</code></td></tr>
+</table>
+<nav><a href="#moi-12-09"><b>Mới 12-09</b></a><a href="#style">Style nhân vật style1v1</a><a href="#noi-dung">Quái nhỏ, vật phẩm, dụng cụ</a><a href="#giao-dien">Giao diện</a><a href="#boi-canh">Bối cảnh (nền trống, 1 ô = 108 px trên 1080)</a><a href="#nhan-dien">Nhận diện</a></nav>
+<h2 id="moi-12-09">Mới 2026-12-09</h2>
+<div class="grid">
+<figure class="wide"><a href="img/ember-full-v1-1.webp"><img src="img/ember-full-v1-1.webp" alt="Background full màn: nội thất Ember" loading="lazy"></a>
+<figcaption><h3>Background full màn: nội thất Ember</h3>Nhiều khoang nối bằng tường module, sàn ô lát kim loại, chỗ vỏ thủng và cửa sổ thấy không gian. Học cấu trúc từ ảnh ref bản đồ nhiều phòng.</figcaption></figure>
+<figure class="wide"><a href="img/bai-vo-full-v1-1.webp"><img src="img/bai-vo-full-v1-1.webp" alt="Background full màn: bãi vỡ ngoài trạm" loading="lazy"></a>
+<figcaption><h3>Background full màn: bãi vỡ ngoài trạm</h3>Mảnh vỏ tàu ghép module trôi giữa không gian, cửa Ember bên trái, xác tàu mẹ ở xa.</figcaption></figure>
+<figure class="wide"><a href="img/luong-man-v3.webp"><img src="img/luong-man-v3.webp" alt="Luồng màn vòng chơi MVP" loading="lazy"></a>
+<figcaption><h3>Luồng màn vòng chơi MVP</h3>Ô viền trắng là 8 màn mới đợt này.</figcaption></figure>
+<figure><a href="img/ui17-sua-khoang-3-co-du-lieu.webp"><img src="img/ui17-sua-khoang-3-co-du-lieu.webp" alt="UI-17 Sửa khoang" loading="lazy"></a>
+<figcaption><h3>UI-17 Sửa khoang</h3>Có đủ 5 trạng thái (rỗng, đang tải, có dữ liệu, lỗi, biên), đây là trạng thái có dữ liệu.</figcaption></figure>
+<figure><a href="img/ui13-xuong.webp"><img src="img/ui13-xuong.webp" alt="UI-13 Xưởng, chế" loading="lazy"></a>
+<figcaption><h3>UI-13 Xưởng, chế</h3></figcaption></figure>
+<figure><a href="img/ui16-nang-cap.webp"><img src="img/ui16-nang-cap.webp" alt="UI-16 Nâng cấp" loading="lazy"></a>
+<figcaption><h3>UI-16 Nâng cấp</h3></figcaption></figure>
+<figure><a href="img/ui12-kho.webp"><img src="img/ui12-kho.webp" alt="UI-12 Kho" loading="lazy"></a>
+<figcaption><h3>UI-12 Kho</h3></figcaption></figure>
+<figure><a href="img/ui11-cua-khi.webp"><img src="img/ui11-cua-khi.webp" alt="UI-11 Cửa khí, đích chuyến" loading="lazy"></a>
+<figcaption><h3>UI-11 Cửa khí, đích chuyến</h3></figcaption></figure>
+<figure><a href="img/ui31-tui-do.webp"><img src="img/ui31-tui-do.webp" alt="UI-31 Túi đồ" loading="lazy"></a>
+<figcaption><h3>UI-31 Túi đồ</h3></figcaption></figure>
+<figure><a href="img/ui14-bang-tau.webp"><img src="img/ui14-bang-tau.webp" alt="UI-14 Bảng tàu, danh mục" loading="lazy"></a>
+<figcaption><h3>UI-14 Bảng tàu, danh mục</h3></figcaption></figure>
+<figure><a href="img/ui44-cuoi-ngay.webp"><img src="img/ui44-cuoi-ngay.webp" alt="UI-44 Cuối ngày" loading="lazy"></a>
+<figcaption><h3>UI-44 Cuối ngày</h3></figcaption></figure>
+<figure><a href="img/poster-f-v4-1.webp"><img src="img/poster-f-v4-1.webp" alt="Poster F v4: thêm một nấc chi tiết" loading="lazy"></a>
+<figcaption><h3>Poster F v4: thêm một nấc chi tiết</h3>Bản sơ bộ, phiên poster còn đang sinh thêm.</figcaption></figure>
+<figure><a href="img/capsule-d-v4-logo-main.webp"><img src="img/capsule-d-v4-logo-main.webp" alt="Capsule D v4 có logo chốt" loading="lazy"></a>
+<figcaption><h3>Capsule D v4 có logo chốt</h3></figcaption></figure>
+</div>
+<h2 id="style">Style nhân vật style1v1</h2>
+<div class="grid">
+<figure class="wide"><a href="img/dan-4-pc-style1v1-v11-1.webp"><img src="img/dan-4-pc-style1v1-v11-1.webp" alt="v11: bản style đã duyệt" loading="lazy"></a>
+<figcaption><h3>v11: bản style đã duyệt</h3>Giấy cắt phẳng, khối lớn, ít chi tiết. Thứ tự cao Việt > Jonas > Niamh > Mei. Gốc của mọi phần bên dưới.</figcaption></figure>
+<figure><a href="img/so-sanh-style1v1-3-cap-bo-do.webp"><img src="img/so-sanh-style1v1-3-cap-bo-do.webp" alt="Đồ đổi theo 3 cấp nâng cấp" loading="lazy"></a>
+<figcaption><h3>Đồ đổi theo 3 cấp nâng cấp</h3>Cấp 1 trơn, cấp 2 thêm module và sọc, cấp 3 phủ màu slot ở vai, nóc ba lô, viền mũ, chỗ camera top-down thấy.</figcaption></figure>
+<figure><a href="img/so-sanh-style1v1-v19-v23-v24-mau.webp"><img src="img/so-sanh-style1v1-v19-v23-v24-mau.webp" alt="Đổi sang màu sạch" loading="lazy"></a>
+<figcaption><h3>Đổi sang màu sạch</h3>v19 màu cũ cạnh v23, v24 màu sạch: bỏ kem, nâu, hạt in. Bộ đồ trắng lạnh, đai găng ủng kim loại tối.</figcaption></figure>
+<figure><a href="img/dan-4-pc-style1v1-v23-mau-sach-iso-1.webp"><img src="img/dan-4-pc-style1v1-v23-mau-sach-iso-1.webp" alt="v23 màu sạch, góc isometric" loading="lazy"></a>
+<figcaption><h3>v23 màu sạch, góc isometric</h3>Dàn 4 người trên sàn kim loại ở góc game.</figcaption></figure>
+<figure><a href="img/turnaround-viet-niamh-v2.webp"><img src="img/turnaround-viet-niamh-v2.webp" alt="Turnaround 4 góc Việt và Niamh, màu sạch" loading="lazy"></a>
+<figcaption><h3>Turnaround 4 góc Việt và Niamh, màu sạch</h3>Bản 4 góc cho scope đợt 1.</figcaption></figure>
+</div>
+<h2 id="noi-dung">Quái nhỏ, vật phẩm, dụng cụ</h2>
+<div class="grid">
+<figure class="wide"><a href="img/tong-quai-vat-pham-vu-khi-v2.webp"><img src="img/tong-quai-vat-pham-vu-khi-v2.webp" alt="Đồng bộ màu sạch v2" loading="lazy"></a>
+<figcaption><h3>Đồng bộ màu sạch v2</h3>4 Driftlife MVP theo độ mạnh, 12 vật phẩm có dải màu độ hiếm, 4 dụng cụ mỗi món 3 bậc, thử ở 64 px.</figcaption></figure>
+</div>
+<h2 id="giao-dien">Giao diện</h2>
+<div class="grid">
+<figure class="wide"><a href="img/ui-b1-b2-st11-1080.webp"><img src="img/ui-b1-b2-st11-1080.webp" alt="HUD bay trên map isometric" loading="lazy"></a>
+<figcaption><h3>HUD bay trên map isometric</h3>Oxy, túi, phi hành đoàn co-op bằng ký hiệu slot, thanh dụng cụ. Map vùng bay ngoài vũ trụ theo GDD.</figcaption></figure>
+<figure><a href="img/ban-chot-ui.webp"><img src="img/ban-chot-ui.webp" alt="UI mở game và hồ sơ nhân vật, kit v4" loading="lazy"></a>
+<figcaption><h3>UI mở game và hồ sơ nhân vật, kit v4</h3>Menu chính, tạo thế giới, tham gia, hồ sơ nhân vật (UI-55 là màn đề xuất, GDD chưa có). Chữ nhỏ nhất 12 px ở 720p.</figcaption></figure>
+<figure><a href="img/hud-bay-v22-1080-v2.webp"><img src="img/hud-bay-v22-1080-v2.webp" alt="Kit UI style1v1 v2 màu sạch" loading="lazy"></a>
+<figcaption><h3>Kit UI style1v1 v2 màu sạch</h3>HUD ghép lên dàn nhân vật, panel nền tối, oxy cyan có hình thanh.</figcaption></figure>
+</div>
+<h2 id="boi-canh">Bối cảnh (nền trống, 1 ô = 108 px trên 1080)</h2>
+<div class="grid">
+<figure><a href="img/sf2-v4-1.webp"><img src="img/sf2-v4-1.webp" alt="SF2 Ember hỏng" loading="lazy"></a>
+<figcaption><h3>SF2 Ember hỏng</h3>Trạm lúc hỏng, kim loại lạnh trơn.</figcaption></figure>
+<figure><a href="img/sf3-v4-1.webp"><img src="img/sf3-v4-1.webp" alt="SF3 Ember đã sửa" loading="lazy"></a>
+<figcaption><h3>SF3 Ember đã sửa</h3>Cùng khung SF2, phần đã sửa thêm mảng màu sạch.</figcaption></figure>
+<figure><a href="img/sf1-v5-1.webp"><img src="img/sf1-v5-1.webp" alt="SF1 Vành đai ngoài" loading="lazy"></a>
+<figcaption><h3>SF1 Vành đai ngoài</h3>Vùng bay ngoài trạm.</figcaption></figure>
+<figure><a href="img/k20-v4-1.webp"><img src="img/k20-v4-1.webp" alt="K20 nền map Vành đai ngoài" loading="lazy"></a>
+<figcaption><h3>K20 nền map Vành đai ngoài</h3>Lớp nền cho map bay.</figcaption></figure>
+</div>
+<h2 id="nhan-dien">Nhận diện</h2>
+<div class="grid">
+<figure class="wide"><a href="img/logo-chot-v1.webp"><img src="img/logo-chot-v1.webp" alt="Logo chốt v1" loading="lazy"></a>
+<figcaption><h3>Logo chốt v1</h3>4 hình slot co-op đục thành 4 buồng sáng trong O, V, E, N, đúng 4 buồng ngủ đông của Ember. Chơi N người thì N buồng sáng. Có bản đen trắng và thử ở 64 px, capsule.</figcaption></figure>
+<figure><a href="img/poster-f-v3-1.webp"><img src="img/poster-f-v3-1.webp" alt="Poster F (dọc 2:3) màu sạch" loading="lazy"></a>
+<figcaption><h3>Poster F (dọc 2:3) màu sạch</h3>Vùng logo còn trống.</figcaption></figure>
+<figure><a href="img/capsule-d-v3-1.webp"><img src="img/capsule-d-v3-1.webp" alt="Capsule D (ngang)" loading="lazy"></a>
+<figcaption><h3>Capsule D (ngang)</h3>Bản cắt cho Steam.</figcaption></figure>
+<figure class="wide"><a href="img/poster-20-y-tuong.webp"><img src="img/poster-20-y-tuong.webp" alt="20 ý tưởng poster" loading="lazy"></a>
+<figcaption><h3>20 ý tưởng poster</h3>Kho ý để chọn bố cục tiếp theo.</figcaption></figure>
+</div>
+</main>
+</body>
+</html>

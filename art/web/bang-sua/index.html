@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Novent - Bảng trình bày đã sửa</title>
+<style>
+  :root{
+    --nen:#1c1946; --nen2:#262158; --o:#2f2a6b; --o2:#3a3480;
+    --chu:#ece9f7; --mo:#a9a3d6;
+    --cam:#ff6a1a; --hong:#ff3f8e; --ngoc:#3fe0d0; --vang:#ffc531; --do:#ff5a5a; --lam:#6a8db8; --tim:#8a7fc9;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:linear-gradient(180deg,var(--nen) 0%,#231e5c 55%,var(--nen) 100%);color:var(--chu);
+       font:15px/1.55 "Segoe UI",Roboto,Arial,sans-serif;padding:32px 0 80px}
+  .w{max-width:1240px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-weight:800;letter-spacing:.01em}
+  h2{font-size:26px;margin:56px 0 6px}
+  h2 small{display:block;font-size:14px;font-weight:600;color:var(--mo);margin-top:2px}
+  h3{font-size:16px;margin-bottom:8px}
+  p{color:var(--chu)}
+  .mo{color:var(--mo)}
+  img{display:block;max-width:100%;border-radius:14px}
+  /* chat giay: hat nhieu nhe tren mang mau phang, giong style ban dau tien */
+  :root{--giay:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .the{background:var(--giay),var(--o);border-radius:18px;padding:20px}
+  .ly-do li,.tl div,tr td,.tag,span[style*='box-shadow']{background-image:var(--giay)}
+  .the.toi{background:var(--giay),#161338}
+  .luoi{display:grid;gap:18px}
+  .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.c2,.c3,.c4{grid-template-columns:1fr}}
+  /* nhãn lý do: mảng màu, không viền */
+  .tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+       padding:3px 9px;border-radius:99px;margin:0 6px 6px 0}
+  .bc{background:var(--cam);color:#2a1300}.nt{background:var(--ngoc);color:#062a27}.gp{background:var(--vang);color:#2b2000}
+  .ly-do{list-style:none;padding:0;margin-top:12px}
+  .ly-do li{background:var(--o2);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .ly-do b{color:#fff}
+  /* ô tư liệu */
+  .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .tl div{background:#14113a;border-radius:12px;padding:12px;min-height:92px;font-size:12.5px;color:var(--mo)}
+  .tl img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+  .tl i{display:block;font-size:11px;margin-top:4px;opacity:.75}
+  .tl div b{display:block;color:var(--chu);font-size:13px;margin-bottom:3px}
+  .chuoi{display:grid;grid-template-columns:1fr auto 1.3fr;gap:14px;align-items:center}
+  .mui{font-size:28px;color:var(--ngoc);font-weight:900}
+  @media(max-width:860px){.chuoi{grid-template-columns:1fr}.mui{display:none}}
+  .nhan{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mo);margin:10px 0 6px}
+  .sua{background:var(--hong);color:#2a0015}.giu{background:#5b56a0;color:#fff}
+  header .luoi{grid-template-columns:1.1fr 1fr;align-items:center}
+  @media(max-width:860px){header .luoi{grid-template-columns:1fr}}
+  .bang-mau{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .bang-mau span{width:64px;height:64px;border-radius:12px;font-size:10px;display:flex;align-items:flex-end;padding:5px;color:#fff;font-weight:700}
+  .muc{counter-reset:m}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{text-align:left;padding:9px 12px;vertical-align:top}
+  tr:nth-child(odd) td{background:var(--o2)} tr:nth-child(even) td{background:var(--o)}
+  th{background:#14113a;color:var(--mo);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .ghi{font-size:13px;color:var(--mo);margin-top:8px}
+  .so{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hong);color:#fff;font-weight:900;font-size:13px;margin-right:6px}
+  footer{margin-top:60px;color:var(--mo);font-size:13px}
+table a{color:#ffc46b;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="w">
+
+<!-- 1. GIỚI THIỆU -->
+<header>
+  <div class="luoi">
+    <div><img src="img/logo-khong-vien.png" alt="Logo The Novent, bản không viền" style="border-radius:0"></div>
+    <div class="the">
+      <h1 style="font-size:22px">The Novent</h1>
+      <p style="margin:8px 0 12px">Tỉnh dậy trên trạm Ember hỏng giữa bãi vỡ của tàu mẹ Cradle. Mỗi ngày ra ngoài đổi oxy lấy tài nguyên và Driftlife, về sửa trạm, buôn bán với thương nhân ngoài hành tinh, cho tới khi trạm đủ sức rời neo.</p>
+      <table>
+        <tr><td>Thể loại</td><td>Hành động phiêu lưu kết hợp mô phỏng quản lý</td></tr>
+        <tr><td>Nền tảng</td><td>PC (Steam), chơi đơn hoặc co-op online 2 đến 4 người</td></tr>
+        <tr><td>Người chơi</td><td>Người chơi PC thích Dave the Diver, Subnautica, Stardew Valley co-op. Phiên chơi 30 đến 60 phút</td></tr>
+        <tr><td>Cái hay</td><td>Oxy là đồng hồ: mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về thấy trạm đổi khác</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="the" style="margin-top:18px">
+    <span class="tag bc">Bối cảnh</span><span class="tag gp">Gameplay</span>
+    <p><b>Logo:</b> chữ ghép từ tấm kim loại bắt đinh vì trạm được vá víu từ đồ vớt. Chữ O là miếng vá chứa 4 ký hiệu tam giác, tròn, vuông, thoi, là 4 người chơi co-op. Bản này bỏ viền đen ngoài theo luật style chung.</p>
+  </div>
+</header>
+
+<!-- 2. LUẬT STYLE -->
+<h2>Luật style chung<small>Theo cách vẽ của bản style đầu tiên, giữ màu sáng. Áp cho mọi nhóm: nhân vật, sinh vật, dụng cụ, bối cảnh, UI, logo</small></h2>
+<div class="the" style="margin-bottom:18px"><div class="nhan">Cách vẽ gốc: bản style đầu tiên (chỉ lấy cách vẽ, màu theo bảng màu bên dưới)</div><img src="img/style-dau-tien.jpg" alt="Bản style đầu tiên: Jonas, Việt, Niamh, Mei" style="background:#fff"></div>
+<div class="luoi c2">
+  <div class="the">
+    <span class="tag nt">Nguyên tắc</span>
+    <ul class="ly-do">
+      <li><b>Khối hình học lớn, ít chi tiết.</b> Mỗi nhân vật, vật thể là vài khối đơn giản. Nhân vật đầu nhỏ, thân lớn, tay găng to, chân thon về đế giày.</li>
+      <li><b>Mảng màu, không viền.</b> Hình tách khỏi nền bằng độ sáng và màu, không bằng nét.</li>
+      <li><b>Một tông bóng phẳng mỗi màu, chất giấy.</b> Không chuyển màu, không phát sáng mờ. Hạt giấy nhẹ trong mảng màu, mép hơi mềm như cắt tay.</li>
+      <li><b>Màu rực chỉ cho thứ có nghĩa.</b> Khoảng 80 đến 90% màn hình là màu trầm. Người chơi biết nhìn vào đâu.</li>
+      <li><b>Kiểm ở 720p và đen trắng.</b> Nhân vật, Driftlife, vật nhặt phải nhận ra trong 1 giây.</li>
+    </ul>
+  </div>
+  <div class="the">
+    <span class="tag bc">Bối cảnh</span><span class="tag nt">Nguyên tắc</span>
+    <p class="mo">Bảng màu: không gian lạnh, chỗ ấm là chỗ có sự sống.</p>
+    <div class="bang-mau">
+      <span style="background:#1c1946">Nền</span><span style="background:#3a3480">Vỏ trạm</span><span style="background:#ece9f7;color:#333">Bộ đồ</span>
+      <span style="background:var(--cam)">Việt</span><span style="background:var(--hong)">Niamh</span><span style="background:var(--lam)">Ingrid</span><span style="background:var(--tim)">Linh</span>
+      <span style="background:var(--ngoc);color:#062a27">Driftlife</span><span style="background:var(--do)">Săn mồi</span><span style="background:var(--vang);color:#2b2000">Cảnh báo</span>
+    </div>
+    <p class="ghi">4 màu slot người chơi không dùng cho môi trường. Màu đỏ chỉ dành cho loài săn mồi và cảnh báo nguy hiểm.</p>
+  </div>
+</div>
+
+<!-- 3. NHÂN VẬT -->
+<h2>Nhân vật<small>Trang phục đi từ môi trường và hoạt động</small></h2>
+
+<div class="the" style="margin-bottom:18px">
+  <h3>Cơ sở từ câu chuyện</h3>
+  <p class="ghi">Bốn người là kíp vận hành ở hậu trường tàu mẹ Cradle, người thường, không ai là chuyên gia, tỉnh dậy trên một trạm hỏng và sống bằng đồ vớt. Vì vậy cả bốn mặc cùng một kiểu đồ làm việc, chỉ khác màu và hình slot, và đồ có vết mòn, miếng vá.</p>
+  <table>
+    <tr><th>Nhân vật</th><th>Câu chuyện (GDD cốt truyện)</th><th>Chi tiết vẽ lấy từ truyện</th><th>Còn lệch GDD</th></tr>
+    <tr><td>Việt</td><td>Việt Nam, 29 tuổi, trực ca khu ngủ đông. Người truyền lửa: làm trước nghĩ sau, hay đấm tay, ngẩng nhìn xa</td><td>Cằm ngẩng nhìn xa, nắm đấm chống hông, tóc đen dài búi</td><td>GDD gán hình tròn, bản vẽ là khối vuông</td></tr>
+    <tr><td>Jonas</td><td>Đức, 34 tuổi, bảo trì băng tải và cửa khoang. Chỗ dựa: điềm tĩnh, khoanh tay đứng yên, đẩy gọng kính</td><td>Găng dày, túi đồ nghề của thợ bảo trì, kính, tóc rối, dáng đứng yên hơi gù</td><td>GDD gán hình vuông, cao nhất. Bản vẽ quả trứng, thấp hơn Việt. Chưa có râu lún phún</td></tr>
+    <tr><td>Niamh</td><td>Ireland, 36 tuổi, bốc xếp ở bến hàng. Bộ não: cẩn thận, lên kế hoạch, hay liếc đồng hồ Oxy</td><td>Máy tính bảng để lập kế hoạch, túi dụng cụ hông, dáng nghiêng như đang tính</td><td>GDD: tam giác vai hẹp, tóc nâu đỏ đuôi thấp gọn, tàn nhang. Bản vẽ tóc nâu dài buông</td></tr>
+    <tr><td>Mei</td><td>Nhật Bản, 26 tuổi, dịch vụ khu ở tập thể. Cây hài: tò mò, bốc đồng, hay vỗ balo hai cái rồi xoay tròn</td><td>Balo tròn nổi bật để vỗ, cười toe, tóc đen ngắn bồng</td><td>GDD: đầu to, tay chân ngắn. Bản vẽ đầu nhỏ, chân dài</td></tr>
+    <tr><td>Ingrid</td><td>Na Uy, kỹ sư, cả đời làm giàn khoan biển. Thẳng, khô, không chịu được đồ hỏng</td><td>Đồ bảo hộ thợ giàn khoan: đai công cụ lớn, kính bảo hộ đẩy lên trán, cờ lê</td><td>GDD: thấp, rộng vai, tay áo xắn, tạp dề, vết dầu, xanh cobalt trầm. Bản vẽ tròn hiền, xanh tươi</td></tr>
+    <tr><td>Linh</td><td>Việt Nam, thông dịch viên, từng ở phái bộ thương mại. Lịch sự, khéo, giữ thể diện cho hai bên</td><td>Áo khoác dài chỉnh tề kiểu ngoại giao, tai nghe vành lớn, máy bảng, thẻ tên</td><td>GDD: Linh cao hơn Ingrid. Bản vẽ ngược lại</td></tr>
+  </table>
+  <p class="ghi">Bản vẽ khác luật hình khối và tỉ lệ Lead duyệt ngày 2026-11-26 (GDD hồ sơ nhân vật 2b.1): GDD 5,5 đầu, tay và giày cỡ thường, chiều cao chênh tối đa 20%. Bản vẽ đầu 1/8 tới 1/10, găng và ủng rất to, chênh 30%. Hướng concept của artist, trình Lead sau.</p>
+</div>
+
+<div class="the" style="margin-bottom:18px">
+  <h3>Cơ sở hình thành style nhân vật</h3>
+  <table>
+    <tr><th>Ràng buộc của game</th><th>Quyết định vẽ</th><th>Bằng chứng</th></tr>
+    <tr><td>Nhân vật chỉ cao 108 px khi gần, 60 px khi xa ở 1080p, camera nhìn xiên 45 độ (GDD kỹ thuật)</td><td>Nhận diện bằng khối và mảng màu, không bằng mặt. Đầu nhỏ, mặt tối giản</td><td>Phép thử cỡ nhỏ bên dưới: ở 60 px mặt chỉ còn vài điểm ảnh</td></tr>
+    <tr><td>Co-op 4 người phải nhận ra đồng đội trong một liếc (GDD hồ sơ nhân vật)</td><td>Mảng màu slot lớn cắt chéo qua tay chân, thay cho sọc mảnh</td><td>Màu slot trên thân: Việt 21% lên 30%, Niamh 17% lên 21%</td></tr>
+    <tr><td>Không được chỉ dựa vào màu</td><td>Mỗi người khác cả hình lẫn màu</td><td><a href="https://uxdesign.cc/the-importance-of-colorblind-friendly-design-case-study-among-us-dcd042c87b9" target="_blank" rel="noopener">Among Us</a> nhận diện bằng màu và phải làm thêm hỗ trợ người mù màu</td></tr>
+    <tr><td>Tính cách trong GDD: Việt truyền lửa, Jonas chỗ dựa, Niamh bộ não, Mei cây hài</td><td>Mỗi người một hình gốc. Bản vẽ: khối vuông, quả trứng, dải mảnh chữ S, que có quả bóng (GDD gán khác, xem khung câu chuyện)</td><td>Shape language: Pixar dựng Carl (Up) hình vuông, Russell hình quả trứng (<a href="https://www.cgw.com/Publications/CGW/2009/Volume-32-Issue-6-June-2009-/The-Shape-of-Animation.aspx" target="_blank" rel="noopener">CGW</a>, <a href="https://www.pixar.com/feature-films/up" target="_blank" rel="noopener">Pixar</a>), <a href="https://waltdisney.org/sites/default/files/2020-04/T&amp;T_ShapeLang_v9.pdf" target="_blank" rel="noopener">Walt Disney Family Museum</a></td></tr>
+    <tr><td>Bộ đồ EVA thật</td><td>Thân trên to, thân là một khối, chân gọn</td><td>Thân trên là <a href="https://en.wikipedia.org/wiki/Hard_Upper_Torso" target="_blank" rel="noopener">vỏ cứng</a>, NASA ghi đồ có <a href="https://ntrs.nasa.gov/api/citations/20260003038/downloads/Final_ICES2026_Mars_Mass_1.pdf" target="_blank" rel="noopener">thân trên nặng hơn</a></td></tr>
+    <tr><td>1 Artist 2D cho cả game</td><td>Không viền, một tông bóng, ít chi tiết</td><td><a href="https://www.unrealengine.com/en-US/developer-interviews/inspired-space-inside-the-development-of-astroneer" target="_blank" rel="noopener">Astroneer</a> chọn khối lớn, màu tươi vì làm nhanh và bắt mắt từ xa</td></tr>
+  </table>
+  <div class="luoi c2" style="margin-top:14px">
+    <div><div class="nhan">Phép thử bóng đen: hàng 1 bản cũ, hàng 2 bản mới, hàng 3 bốn nhân vật chính</div><img src="img/thu-bong-den.png" alt="Phép thử bóng đen" style="background:#fff"></div>
+    <div><div class="nhan">Phép thử cỡ nhỏ: bản cũ và bản mới ở 108 px và 60 px (60 px phóng 3 lần)</div><img src="img/thu-co-nho.jpg" alt="Phép thử cỡ nhỏ"></div>
+  </div>
+  <ul class="ly-do">
+    <li><span class="tag nt">Nguyên tắc</span><b>Đo độ trùng bóng đen (1 là trùng hẳn).</b> Trung bình bản cũ 0,51, bản mới 0,49: gần như ngang nhau, nên không lấy "dễ nhận biết hơn" làm lý do chính.</li>
+    <li><span class="tag nt">Nguyên tắc</span><b>Điểm yếu còn lại.</b> Niamh và Mei trùng bóng 0,75, cả hai là nhân vật người chơi. Cần làm balo khác hẳn (ống dài với quả bóng to), giữ chênh chiều cao và idle riêng.</li>
+  </ul>
+</div>
+
+<div class="the">
+  <h3><span class="so">3</span>Nhân vật chính: trong trạm và ngoài trạm</h3>
+  <div class="luoi c2">
+    <div><div class="nhan"><span class="tag giu">Trong trạm</span>Jonas, Việt, Niamh, Mei, không mũ</div><img src="img/nhan-vat-chinh.jpg" alt="Bốn nhân vật chính Jonas, Việt, Niamh, Mei"></div>
+    <div><div class="nhan"><span class="tag sua">Ngoài trạm</span>mũ kín, đủ thiết bị</div><img src="img/ngoai-tram-2.jpg" alt="Việt và Niamh ngoài trạm, cùng dáng với trong trạm, có mũ kín"></div>
+  </div>
+  <ul class="ly-do">
+    <li><span class="tag nt">Nguyên tắc</span><b>Mỗi người một hình gốc, balo lặp lại hình đó.</b> Bản vẽ: Việt khối vuông vai rộng, Jonas quả trứng, Niamh dải mảnh chữ S, Mei que thẳng có quả bóng. Hướng concept của artist: GDD gán Việt tròn, Jonas vuông, Mei tròn đầu to, Niamh tam giác, trình Lead sau. Camera 45 độ nhìn nhân vật rất nhỏ, chơi 4 người phải tô đen vẫn nhận ra ai là ai.</li>
+    <li><span class="tag bc">Bối cảnh</span><b>Thân to, giấu giải phẫu.</b> Bộ đồ EVA thật dày và cứng, che dáng người thành khối (xem ảnh EMU bên dưới). Vẽ thân thành khối là bám đồ thật, không chỉ là khẩu vị.</li>
+    <li><span class="tag nt">Nguyên tắc</span><b>Đầu nhỏ, thân to, tay chân to.</b> Đầu chỉ 1/8 tới 1/10 chiều cao, nam không cổ và găng to, nữ eo cao tay mảnh, cả bốn đi ủng to. Chi tiết chỉ ở dải ngực và thắt lưng.</li>
+    <li><span class="tag bc">Bối cảnh</span><b>Mũ kín, tóc gom trong mũ, bỏ khăn.</b> Ngoài khoang là chân không và không trọng lực. Tóc buông hay khăn bay là phi lý.</li>
+    <li><span class="tag gp">Gameplay</span><b>Niamh có bình oxy và bộ đẩy như Việt.</b> Hai người chơi cùng một luật nên cùng một bộ thiết bị. Chỉ khác hình và màu slot.</li>
+    <li><span class="tag bc">Bối cảnh</span><b>Vết trầy và miếng vá.</b> Họ sống sót trên một trạm hỏng, đồ không thể mới tinh.</li>
+    <li><span class="tag nt">Nguyên tắc</span><b>Màu slot ở mũ, vai và bình.</b> Chơi 4 người phải nhận ra ai là ai từ xa.</li>
+  </ul>
+  <div class="nhan">Tư liệu thật</div>
+  <div class="tl">
+    <div><a href="https://commons.wikimedia.org/wiki/File:STS-131_Clayton_Anderson_and_Rick_Mastracchio_attired_in_their_EMU_spacesuits.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/STS-131_Clayton_Anderson_and_Rick_Mastracchio_attired_in_their_EMU_spacesuits.jpg/500px-STS-131_Clayton_Anderson_and_Rick_Mastracchio_attired_in_their_EMU_spacesuits.jpg" alt="Bộ EMU của NASA" loading="lazy"></a><b>Bộ EMU của NASA</b>Thân đồ chia mảnh, khớp vai, găng. Lấy cấu trúc bộ đồ.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/500px-Bruce_McCandless_II_during_EVA_in_1984.jpg" alt="Bộ đẩy MMU (1984)" loading="lazy"></a><b>Bộ đẩy MMU (1984)</b>Bộ đẩy gắn lưng, bay tự do. Lấy hình bộ đẩy.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Christina_Hammock_Koch%E2%80%93space-selfie_during_first_all_female_spacewalk_in_history%E2%80%932019-10-18.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Christina_Hammock_Koch%E2%80%93space-selfie_during_first_all_female_spacewalk_in_history%E2%80%932019-10-18.jpg/500px-Christina_Hammock_Koch%E2%80%93space-selfie_during_first_all_female_spacewalk_in_history%E2%80%932019-10-18.jpg" alt="Mũ kín khi đi bộ ngoài không gian" loading="lazy"></a><b>Mũ kín khi đi bộ ngoài không gian</b>Christina Koch, 2019. Mũ kín, kính phản quang, tóc nằm trong mũ.<i>Christina Koch, NASA, phạm vi công cộng</i></div>
+  </div>
+</div>
+
+<div class="luoi c2" style="margin-top:18px">
+  <div class="the">
+    <h3><span class="so">5</span>Linh: thông dịch viên, mở Khoang liên lạc</h3>
+    <div class="luoi c2">
+      <div><div class="nhan"><span class="tag giu">Trước</span></div><img src="img/linh-truoc.jpg" alt="Linh bản gốc"></div>
+      <div><div class="nhan"><span class="tag sua">Sau</span></div><img src="img/linh-sau-2.jpg" alt="Linh bản sửa"></div>
+    </div>
+    <ul class="ly-do">
+      <li><span class="tag bc">Bối cảnh</span><b>Bỏ áo trắng, giữ dáng áo khoác dài.</b> Áo trắng dài đọc thành bác sĩ. Màu tím xám của Linh giữ dáng theo GDD mà đúng nghề hơn.</li>
+      <li><span class="tag nt">Nguyên tắc</span><b>Thân que mảnh theo khuôn Mei.</b> Áo khoác thành một cột hẹp, tay nhỏ, ủng to như cả nhóm.</li>
+      <li><span class="tag bc">Bối cảnh</span><b>Tai nghe to, micro, phù hiệu sóng.</b> Dụng cụ của nghề liên lạc, nhìn là biết Linh làm gì.</li>
+    </ul>
+    <div class="tl">
+      <div><a href="https://commons.wikimedia.org/wiki/File:Flight_Controllers_in_Mission_Control_Center_during_splashdown_of_Apollo_14_(S71-18400).jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Flight_Controllers_in_Mission_Control_Center_during_splashdown_of_Apollo_14_%28S71-18400%29.jpg/500px-Flight_Controllers_in_Mission_Control_Center_during_splashdown_of_Apollo_14_%28S71-18400%29.jpg" alt="Phòng điều khiển bay" loading="lazy"></a><b>Phòng điều khiển bay</b>Apollo 14. Hàng bàn điều khiển, người trực liên lạc.<i>NASA, phạm vi công cộng</i></div>
+      <div><a href="https://commons.wikimedia.org/wiki/File:Erika_at_the_Interpreter_Booth.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Erika_at_the_Interpreter_Booth.jpg/500px-Erika_at_the_Interpreter_Booth.jpg" alt="Thông dịch viên trong cabin" loading="lazy"></a><b>Thông dịch viên trong cabin</b>Tai nghe vành lớn, micro. Lấy dụng cụ nghề của Linh.<i>Blossom Ozurumba, CC BY-SA 4.0</i></div>
+      <div><a href="https://commons.wikimedia.org/wiki/File:Ship%27s_Radio_Room_SLNSW_FL1130101.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Ship%27s_Radio_Room_SLNSW_FL1130101.jpg/500px-Ship%27s_Radio_Room_SLNSW_FL1130101.jpg" alt="Phòng radio trên tàu" loading="lazy"></a><b>Phòng radio trên tàu</b>Máy thu phát, bàn ghi. Lấy không gian Khoang liên lạc.<i>Sam Hood, phạm vi công cộng</i></div>
+    </div>
+  </div>
+  <div class="the">
+    <h3>Ingrid: kỹ sư, mở Xưởng</h3>
+    <img src="img/ingrid-2.jpg" alt="Ingrid, kỹ sư">
+    <ul class="ly-do">
+      <li><span class="tag bc">Bối cảnh</span><b>Giữ nguyên.</b> Đồ yếm, cờ lê, thắt lưng đồ nghề, kính bảo hộ khớp nghề kỹ sư.</li>
+      <li><span class="tag nt">Nguyên tắc</span><b>Dáng quả trứng theo khuôn Jonas.</b> Không cổ, găng to, chân ngắn. Tách hẳn với dáng mảnh của Linh và Niamh, tô đen vẫn nhận ra.</li>
+    </ul>
+    <div class="tl">
+      <div><a href="https://commons.wikimedia.org/wiki/File:A_woman_a_welder_(cropped).jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_woman_a_welder_%28cropped%29.jpg/500px-A_woman_a_welder_%28cropped%29.jpg" alt="Nữ thợ hàn" loading="lazy"></a><b>Nữ thợ hàn</b>Mặt nạ, găng dày, đồ bảo hộ. Lấy đồ nghề của Ingrid.<i>War Industries Board, phạm vi công cộng</i></div>
+      <div><a href="https://commons.wikimedia.org/wiki/File:Photograph_of_the_Engine_Room_of_an_Oil-Burning_German_Submarine_-_NARA_-_533183.tif" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Photograph_of_the_Engine_Room_of_an_Oil-Burning_German_Submarine_-_NARA_-_533183.tif/lossy-page1-500px-Photograph_of_the_Engine_Room_of_an_Oil-Burning_German_Submarine_-_NARA_-_533183.tif.jpg" alt="Buồng máy tàu ngầm" loading="lazy"></a><b>Buồng máy tàu ngầm</b>Thợ máy làm việc trong không gian chật. Lấy dáng làm việc.<i>NARA, phạm vi công cộng</i></div>
+      <div><a href="https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_108_01-01220_-_Mitarbeiter_der_Werkstaette_Zuerich_beim_Zusammenschweissen_von_Stahlschienen.tif" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/SBB_Historic_-_F_108_01-01220_-_Mitarbeiter_der_Werkstaette_Zuerich_beim_Zusammenschweissen_von_Stahlschienen.tif/lossy-page1-500px-SBB_Historic_-_F_108_01-01220_-_Mitarbeiter_der_Werkstaette_Zuerich_beim_Zusammenschweissen_von_Stahlschienen.tif.jpg" alt="Thợ hàn ray" loading="lazy"></a><b>Thợ hàn ray</b>Đồ yếm, đồ nghề mang theo người. Lấy trang phục lao động.<i>SBB Historic, CC0</i></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. BỐI CẢNH -->
+<h2>Bối cảnh: khoang trạm<small>Fantasy lõi là kéo trạm sống lại, nên phải thấy trước và sau</small></h2>
+<div class="the">
+  <h3><span class="so">8</span>Khoang neo: hỏng và đã sửa</h3>
+  <div class="luoi c2">
+    <div><div class="nhan"><span class="tag giu">Hỏng</span>tối, lạnh, ống rò, cây mọc hoang</div><img src="img/tram-hong.jpg" alt="Khoang neo hỏng"></div>
+    <div><div class="nhan"><span class="tag sua">Đã sửa</span>đèn cam, ống vá, cây vào chậu</div><img src="img/tram-da-sua.jpg" alt="Khoang neo đã sửa"></div>
+  </div>
+  <ul class="ly-do">
+    <li><span class="tag gp">Gameplay</span><b>Cùng khung, đổi trạng thái.</b> Người chơi thấy công sức của mình ngay trên màn hình.</li>
+    <li><span class="tag nt">Nguyên tắc</span><b>Lạnh sang ấm.</b> Đèn cam là dấu hiệu sự sống, khớp bảng màu chung.</li>
+    <li><span class="tag bc">Bối cảnh</span><b><span class="so" style="width:auto;padding:0 6px">9</span>Cây trong trạm.</b> Lúc hỏng, bào tử Driftlife bám vào ống rò và mọc hoang. Sửa xong thì cây được đưa vào chậu có đèn trồng, thành nguồn oxy nhỏ của trạm.</li>
+  </ul>
+  <div class="tl">
+    <div><a href="https://commons.wikimedia.org/wiki/File:S120E007033_-_STS-120_-_Wilson_in_Destiny_laboratory_module_-_DPLA_-_b8bc1f80320e8eed061fa780960c7ee1.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/S120E007033_-_STS-120_-_Wilson_in_Destiny_laboratory_module_-_DPLA_-_b8bc1f80320e8eed061fa780960c7ee1.jpg/500px-S120E007033_-_STS-120_-_Wilson_in_Destiny_laboratory_module_-_DPLA_-_b8bc1f80320e8eed061fa780960c7ee1.jpg" alt="Module Destiny trên ISS" loading="lazy"></a><b>Module Destiny trên ISS</b>Vách đầy thiết bị, dây, nhãn. Lấy độ chật và cách xếp đồ.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:ISS-44_VEGGIE_hardware_validation_test.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/ISS-44_VEGGIE_hardware_validation_test.jpg/500px-ISS-44_VEGGIE_hardware_validation_test.jpg" alt="Khu trồng rau Veggie trên ISS" loading="lazy"></a><b>Khu trồng rau Veggie trên ISS</b>Đèn LED hồng tím. Cơ sở cho cây trong chậu ở trạm đã sửa.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Vladivostok_Submarine_S-56_Control_room_P8050518_2475.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Vladivostok_Submarine_S-56_Control_room_P8050518_2475.jpg/500px-Vladivostok_Submarine_S-56_Control_room_P8050518_2475.jpg" alt="Phòng điều khiển tàu ngầm S-56" loading="lazy"></a><b>Phòng điều khiển tàu ngầm S-56</b>Kim loại sơn cũ, đồng hồ, van. Lấy cảm giác cũ và đã sửa.<i>Alexxx1979, CC BY-SA 4.0</i></div>
+  </div>
+</div>
+
+<!-- 5. DRIFTLIFE -->
+<h2>Driftlife<small>Loài hiền và loài săn mồi đọc được bằng hình và màu</small></h2>
+<div class="the">
+  <h3><span class="so">7</span>Đổi nhãn "quái nhỏ" thành Driftlife, chia hai nhóm</h3>
+  <img src="img/driftlife.jpg" alt="Driftmoth, Skitter Ray, Sting Krill, Arc Eel">
+  <table style="margin-top:14px">
+    <tr><th>Nhóm</th><th>Loài</th><th>Đọc bằng gì</th></tr>
+    <tr><td>Hiền, bắt sống đem bán</td><td>Driftmoth, Skitter Ray</td><td>Dáng tròn, cánh mềm, màu lạnh xanh ngọc và tím. Không có điểm đỏ</td></tr>
+    <tr><td>Săn mồi, phải né hoặc đánh</td><td>Sting Krill, Arc Eel</td><td>Dáng nhọn, càng, gai. Có điểm báo đỏ ở càng, mắt, sọc thân</td></tr>
+  </table>
+  <ul class="ly-do">
+    <li><span class="tag nt">Nguyên tắc</span><b>Đỏ là nguy hiểm.</b> Người chơi nhìn màu là biết nên bắt hay nên tránh, không cần đọc chữ.</li>
+    <li><span class="tag bc">Bối cảnh</span><b>Hình lấy từ sinh vật biển sâu.</b> Bãi vỡ trôi trong không gian được xem như một vùng biển sâu.</li>
+  </ul>
+  <div class="tl">
+    <div><a href="https://commons.wikimedia.org/wiki/File:Manta_Ray_Swimming_Upside_Down.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Manta_Ray_Swimming_Upside_Down.jpg/500px-Manta_Ray_Swimming_Upside_Down.jpg" alt="Cá đuối manta" loading="lazy"></a><b>Cá đuối manta</b>Cánh rộng, lượn chậm. Dáng Skitter Ray.<i>Thewaydu, CC0</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Antarctic_krill_(Euphausia_superba).jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Antarctic_krill_%28Euphausia_superba%29.jpg/500px-Antarctic_krill_%28Euphausia_superba%29.jpg" alt="Tôm krill Nam Cực" loading="lazy"></a><b>Tôm krill Nam Cực</b>Thân đốt, chân chèo, đi theo bầy. Dáng Sting Krill.<i>Uwe Kils, CC BY-SA 3.0</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Idiacanthus_atlanticus.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Idiacanthus_atlanticus.jpg/500px-Idiacanthus_atlanticus.jpg" alt="Cá rồng biển sâu" loading="lazy"></a><b>Cá rồng biển sâu</b>Thân dài, răng nhọn, phát sáng. Dáng Arc Eel.<i>G. M. Woodward, phạm vi công cộng</i></div>
+  </div>
+</div>
+
+<!-- 6. DỤNG CỤ -->
+<h2>Dụng cụ<small>Hình theo công dụng</small></h2>
+<div class="the">
+  <h3><span class="so">10</span>Mỗi món có tên và công dụng</h3>
+  <img src="img/dung-cu.jpg" alt="Bộ dụng cụ bậc 1">
+  <table style="margin-top:14px">
+    <tr><th>Món</th><th>Công dụng</th><th>Hình nói công dụng ở đâu</th></tr>
+    <tr><td>Mining Tool</td><td>Khoan lấy tài nguyên từ xác tàu và thiên thạch</td><td>Mũi khoan xoắn</td></tr>
+    <tr><td>Mag Harpoon</td><td>Bắn móc từ, kéo vật ở xa về</td><td>Cuộn dây và móc</td></tr>
+    <tr><td>Pulse Prod</td><td>Chích điện cận chiến, làm choáng</td><td>Hai càng phóng điện ở đầu</td></tr>
+    <tr><td>Net Gun</td><td>Bắn lưới bắt sống Driftlife nhỏ</td><td>Miệng loe như phễu lưới</td></tr>
+    <tr><td>Specimen Cage</td><td>Giữ Driftlife bắt sống mang về trạm</td><td>Lồng có quai xách</td></tr>
+    <tr><td>Power Primer</td><td>Nạp điện cho thiết bị hỏng (chờ GDD xác nhận)</td><td>Phích cắm và mặt đồng hồ</td></tr>
+  </table>
+  <p class="ghi">Bộ dụng cụ này đã theo luật mảng màu không viền. Màu be là màu đồ nghề bậc 1, lên bậc thì đổi màu.</p>
+</div>
+
+<!-- 7. UI -->
+<h2>UI<small>Cấu trúc đi từ chức năng và bối cảnh dùng</small></h2>
+<div class="luoi c2">
+  <div class="the toi">
+    <h3>HUD oxy: 3 mức, mảng màu, không viền</h3>
+    <svg viewBox="0 0 520 300" width="100%" role="img" aria-label="HUD oxy ba mức đầy, thấp, nguy hiểm">
+      <defs><filter id="giay" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0" result="h"/><feComposite in="h" in2="SourceGraphic" operator="in" result="hm"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hm"/></feMerge></filter></defs>
+      <g font-family="Segoe UI,Arial" font-weight="800" filter="url(#giay)">
+        <!-- mức đầy -->
+        <g transform="translate(10,10)">
+          <polygon points="0,0 72,0 36,62" fill="#ff6a1a"/><polygon points="12,8 60,8 36,50" fill="#3a3480"/>
+          <circle cx="36" cy="24" r="11" fill="#f4c8a8"/><rect x="25" y="10" width="22" height="9" rx="4" fill="#2a2040"/>
+          <rect x="88" y="6" width="380" height="24" rx="8" fill="#2f2a6b"/><rect x="88" y="6" width="380" height="24" rx="8" fill="#3fe0d0"/>
+          <text x="98" y="23" font-size="13" fill="#062a27">OXY</text><text x="458" y="23" font-size="13" fill="#062a27" text-anchor="end">330/330</text>
+          <rect x="88" y="36" width="260" height="16" rx="6" fill="#2f2a6b"/><rect x="88" y="36" width="78" height="16" rx="6" fill="#a9a3d6"/>
+          <text x="98" y="49" font-size="11" fill="#1c1946">TÚI</text><text x="340" y="49" font-size="11" fill="#ece9f7" text-anchor="end">24/80</text>
+        </g>
+        <!-- mức thấp -->
+        <g transform="translate(10,105)">
+          <polygon points="0,0 72,0 36,62" fill="#ff6a1a"/><polygon points="12,8 60,8 36,50" fill="#3a3480"/>
+          <circle cx="36" cy="24" r="11" fill="#f4c8a8"/><rect x="25" y="10" width="22" height="9" rx="4" fill="#2a2040"/>
+          <rect x="88" y="6" width="380" height="24" rx="8" fill="#2f2a6b"/><rect x="88" y="6" width="184" height="24" rx="8" fill="#ffc531"/>
+          <text x="98" y="23" font-size="13" fill="#2b2000">OXY</text><text x="458" y="23" font-size="13" fill="#ece9f7" text-anchor="end">160/330</text>
+          <rect x="88" y="36" width="260" height="16" rx="6" fill="#2f2a6b"/><rect x="88" y="36" width="182" height="16" rx="6" fill="#a9a3d6"/>
+          <text x="98" y="49" font-size="11" fill="#1c1946">TÚI</text><text x="340" y="49" font-size="11" fill="#ece9f7" text-anchor="end">56/80</text>
+        </g>
+        <!-- nguy hiểm -->
+        <g transform="translate(10,200)">
+          <polygon points="0,0 72,0 36,62" fill="#ff5a5a"/><polygon points="12,8 60,8 36,50" fill="#5a1630"/>
+          <circle cx="36" cy="24" r="11" fill="#f4c8a8"/><rect x="25" y="10" width="22" height="9" rx="4" fill="#2a2040"/>
+          <rect x="88" y="6" width="380" height="24" rx="8" fill="#5a1630"/><rect x="88" y="6" width="36" height="24" rx="8" fill="#ff5a5a"/>
+          <text x="134" y="23" font-size="13" fill="#ff5a5a">OXY</text><text x="458" y="23" font-size="13" fill="#ff5a5a" text-anchor="end">30/330</text>
+          <rect x="88" y="36" width="260" height="16" rx="6" fill="#5a1630"/><rect x="88" y="36" width="260" height="16" rx="6" fill="#ffb3b3"/>
+          <text x="98" y="49" font-size="11" fill="#5a1630">TÚI ĐẦY</text><text x="340" y="49" font-size="11" fill="#5a1630" text-anchor="end">80/80</text>
+        </g>
+      </g>
+    </svg>
+    <ul class="ly-do">
+      <li><span class="tag gp">Gameplay</span><b>Oxy to và nằm trên cùng.</b> Oxy là đồng hồ sống còn, túi đồ là thứ hai.</li>
+      <li><span class="tag nt">Nguyên tắc</span><b>Xanh, vàng, đỏ.</b> Quy ước cảnh báo chung, đọc bằng màu trước khi đọc số.</li>
+      <li><span class="tag bc">Bối cảnh</span><b>Bám mép màn hình như chữ hiện trên kính mũ.</b> Avatar trong tam giác slot theo màu người chơi.</li>
+    </ul>
+  </div>
+  <div class="the toi">
+    <h3>Nút: mảng màu, không viền</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0 18px">
+      <span style="background:#3a3480;color:#ece9f7;font-weight:800;padding:12px 20px;border-radius:12px;box-shadow:0 5px 0 #262158">‹ 1080p ›</span>
+      <span style="background:#ffc531;color:#2b2000;font-weight:800;padding:12px 22px;border-radius:12px;box-shadow:0 5px 0 #c98f00">▶ Chơi tiếp</span>
+      <span style="background:#3a3480;color:#ece9f7;font-weight:900;padding:12px 16px;border-radius:12px;box-shadow:0 5px 0 #262158">☰</span>
+      <span style="background:#3a3480;color:#ece9f7;font-weight:900;padding:12px 16px;border-radius:12px;box-shadow:0 5px 0 #262158">✕</span>
+    </div>
+    <ul class="ly-do">
+      <li><span class="tag nt">Nguyên tắc</span><b>Khối nổi bằng mảng tối phía dưới, không bằng viền.</b> Cùng cách với bóng khối của nhân vật.</li>
+      <li><span class="tag nt">Nguyên tắc</span><b>Một nút chính màu vàng mỗi màn.</b> Người chơi biết bấm đâu trước.</li>
+    </ul>
+    <h3 style="margin-top:18px">Hồ sơ nhân vật</h3>
+    <img src="img/ho-so-niamh.jpg" alt="Màn hồ sơ Niamh">
+    <p class="ghi">Giữ bố cục. Khi làm lại thì bỏ viền khung và chữ để khớp luật chung.</p>
+  </div>
+</div>
+<div class="the" style="margin-top:18px">
+  <div class="nhan">Tư liệu UI</div>
+  <div class="tl">
+    <div><a href="https://commons.wikimedia.org/wiki/File:ISS-30_Andr%C3%A9_Kuipers_configures_the_Gas_Control_Panel_in_the_ATV-3.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/ISS-30_Andr%C3%A9_Kuipers_configures_the_Gas_Control_Panel_in_the_ATV-3.jpg/500px-ISS-30_Andr%C3%A9_Kuipers_configures_the_Gas_Control_Panel_in_the_ATV-3.jpg" alt="Bảng điều khiển khí trên ISS" loading="lazy"></a><b>Bảng điều khiển khí trên ISS</b>Nút to, nhãn rõ, thao tác được khi mặc đồ.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Head-up_Display_on_civil_Boeing_B_727_-_NASA.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Head-up_Display_on_civil_Boeing_B_727_-_NASA.jpg" alt="HUD buồng lái" loading="lazy"></a><b>HUD buồng lái</b>Thông tin chồng lên tầm nhìn, giữa để trống. Lấy cách đặt HUD oxy.<i>NASA, phạm vi công cộng</i></div>
+    <div><a href="https://commons.wikimedia.org/wiki/File:Control_panel_(32170142677).jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Control_panel_%2832170142677%29.jpg/500px-Control_panel_%2832170142677%29.jpg" alt="Tủ điều khiển công nghiệp" loading="lazy"></a><b>Tủ điều khiển công nghiệp</b>Khối to, đồng hồ tròn, nút màu. Lấy cấu trúc màn trạm.<i>Sergei F, CC BY 2.0</i></div>
+  </div>
+</div>
+
+<!-- 8. NHẬN DIỆN -->
+<h2>Nhận diện<small>Poster giữ nguyên, sẽ chỉnh sau</small></h2>
+<div class="luoi c2">
+  <div><img src="img/poster.jpg" alt="Poster The Novent"></div>
+  <div class="the">
+    <span class="tag gp">Gameplay</span>
+    <p><b>Poster kể đúng vòng chơi:</b> nhìn qua kính mũ, vạch đo oxy, bàn tay nhặt mảnh vỡ. Người xem hiểu game làm gì trong 1 giây.</p>
+    <p class="ghi">Còn phải làm: capsule Steam các cỡ, mockup trang store, 1 tờ rơi A5.</p>
+  </div>
+</div>
+
+<!-- 9. ĐỐI CHIẾU -->
+<h2>Đã sửa những gì<small>Theo đánh giá ngày 14/12</small></h2>
+<table>
+  <tr><th>#</th><th>Lỗi</th><th>Đã làm trên trang này</th><th>Còn lại</th></tr>
+  <tr><td>1</td><td>Không có tư liệu và lý do</td><td>Mỗi khối có nhãn lý do và 3 ảnh tư liệu thật có nguồn</td><td>-</td></tr>
+  <tr><td>2</td><td>Không giới thiệu game</td><td>Thêm dải giới thiệu cạnh logo</td><td>-</td></tr>
+  <tr><td>3, 4</td><td>Không mũ, tóc buông, Niamh thiếu thiết bị</td><td>Bản ngoài trạm: mũ kín, tóc trong mũ, bình và bộ đẩy hồng</td><td>Vẽ lại turnaround ngoài trạm</td></tr>
+  <tr><td>5</td><td>Linh như bác sĩ</td><td>Áo tím xám, tai nghe, micro, phù hiệu sóng</td><td>Vẽ lại turnaround</td></tr>
+  <tr><td>6</td><td>Đồ trắng sạch</td><td>Vết trầy và miếng vá ở bản ngoài trạm và Linh</td><td>Áp cho đồ trạm</td></tr>
+  <tr><td>7</td><td>Cá đuối bị gọi là quái</td><td>Chia Driftlife hiền và săn mồi theo điểm báo đỏ</td><td>-</td></tr>
+  <tr><td>8, 9</td><td>Không có trạm hỏng và đã sửa, cây không có lý do</td><td>Khoang neo hai trạng thái, cây có lý do</td><td>Làm tiếp các khoang khác</td></tr>
+  <tr><td>10</td><td>Vật phẩm không tên</td><td>Bảng tên và công dụng</td><td>GDD xác nhận Power Primer</td></tr>
+  <tr><td>11</td><td>Style không đồng bộ</td><td>Mọi hình theo cách vẽ của bản style đầu tiên: khối lớn, không viền, một tông bóng, chất giấy. HUD và nút thêm hạt giấy</td><td>Vẽ lại poster và màn hồ sơ theo khuôn dáng mới</td></tr>
+  <tr><td>12</td><td>Nền xanh trời, bỏ trống</td><td>Nền tím chàm, không còn chỗ trống</td><td>-</td></tr>
+</table>
+
+<footer>The Novent, bảng trình bày đã sửa, 14/12/2026. Ảnh có nhãn "sau" và "đã sửa" là concept sinh bằng AI từ bản vẽ của artist, chưa phải asset cuối. Mọi hình nhân vật, bối cảnh, Driftlife, dụng cụ và logo đã vẽ lại theo cách vẽ của bản style đầu tiên, giữ màu sáng. Poster và màn hồ sơ chưa vẽ lại. Ảnh tư liệu lấy từ Wikimedia Commons, bấm vào ảnh để xem nguồn và giấy phép. Ảnh CC BY và CC BY-SA ghi tên tác giả ngay dưới ảnh.</footer>
+</div>
+</body>
+</html>

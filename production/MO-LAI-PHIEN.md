@@ -29,11 +29,11 @@ Dùng khi mở dự án ở tài khoản mới. Lead dán prompt này vào phiê
 | Dev 4 - Công cụ, số đo, test (greybox) | dev-4-cong-cu-test | Tech Lead | như Dev 1, thêm `GIAO-DIEN.md` |
 | Dev 5 - Cảng, giờ giao thương (greybox) | dev-5-cang | Tech Lead | như Dev 1, thêm `GIAO-DIEN.md` |
 | GPT | gpt | Tech Lead, Art Lead | Chỉ dùng khi Lead bảo gen ảnh |
-| Art - Việt | art-viet | Art Lead | `art/projects/the-novent/luat-di-net.md`, đã chốt màu và nét |
+| Art - Việt | art-viet | Art Lead | `art/C/15-style-citizen-sleeper/style-chung.md`, theo cặp mới 2026-12-24 |
 | Art - Cảnh thử style | art-canh-mau | Art Lead | `art/projects/the-novent/style-nhan-vat.md` |
 | Art - Kit bãi vỡ, lớp sâu | art-bai-vo | Art Lead | `art/projects/the-novent/brief-art-34-lam-thu-map-nen.md`, đang dở |
 | Art - Trang bị | art-trang-bi | Art Lead | `art/projects/the-novent/brief-art-01-trang-bi.md` |
-| Art - Niamh | art-niamh | Art Lead | `art/projects/the-novent/luat-di-net.md`, đã chốt màu và nét |
+| Art - Niamh | art-niamh | Art Lead | `art/C/15-style-citizen-sleeper/style-chung.md`, theo cặp mới 2026-12-24 |
 | Art - Niamh EVA và chân dung | art-niamh-eva | Art Lead | `art/projects/the-novent/brief-art-24-niamh-eva-dung.md` |
 | Art - Poster | art-poster | Art Lead | `art/projects/the-novent/brief-art-30-poster.md`, chờ duyệt khung thử map |
 | Art - Scrapmaw | art-scrapmaw | Art Lead | `art/projects/the-novent/brief-art-02-scrapmaw.md` |

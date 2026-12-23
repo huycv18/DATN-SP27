@@ -17,7 +17,8 @@ def make_wrap(edit):
     def wrap(prompt, refs, transparent):
         paths = json.dumps([Path(r).as_posix() for r in refs])
         role = ("The first attached image is the image to edit, the others are style references only."
-                if edit else "The attached images are style references only, not edit targets.")
+                if edit else "The attached images are style references only, not edit targets." if refs
+                else "No reference images, create from the text only.")
         return (
             f"Call your built-in image generation tool EXACTLY ONCE to create ONE {'edited' if edit else 'new'} image.\n"
             "Pass the text between the PROMPT markers verbatim as the tool prompt, do not rewrite it.\n"
@@ -61,11 +62,12 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--name", required=True, help="tên file không đuôi, vd driftmoth-v1")
     ap.add_argument("--ref", action="append", default=[], help="mặc định là bản v6 style nhân vật")
+    ap.add_argument("--no-ref", action="store_true", help="gen chỉ từ chữ, không gắn bản v6 mặc định")
     ap.add_argument("--edit", action="store_true")
     ap.add_argument("--transparent", action="store_true")
     a = ap.parse_args()
 
-    refs = [str(Path(r).resolve()) for r in a.ref] or [str(STYLE_V6)]
+    refs = [str(Path(r).resolve()) for r in a.ref] or ([] if a.no_ref else [str(STYLE_V6)])
     for r in refs:
         if not Path(r).is_file():
             sys.exit(f"Không thấy ref: {r}")

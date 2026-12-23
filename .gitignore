@@ -28,3 +28,16 @@ file-craft/PhotoCraft/
 file-craft/VectorCraft/
 file-craft/FigCraft/
 file-craft/.da-chep.json
+
+# Tranh, ảnh, font của bên khác dùng làm tham chiếu: repo public nên chỉ giữ trên máy
+art/C/01-moodboard/a4-trinh-thay/
+art/C/05-nhan-vat/style-my/phac-esa/ref-style/
+art/C/05-nhan-vat/style-my/phac-esa/ref-style-*.png
+art/C/05-nhan-vat/style-my/style-niamh-moi/ref-net.png
+art/C/05-nhan-vat/style-my/style-niamh-moi/so-sanh-viet-net-*.png
+art/C/08-ui-art/setting/tham-chieu-bo-cuc-setting.png
+art/C/12-nhan-dien/poster/logo-funtap-goc.png
+art/C/12-nhan-dien/logo/theo-ref-explore/behance-embers/
+art/C/12-nhan-dien/logo/theo-ref-explore/embers-*
+art/C/12-nhan-dien/logo/theo-ref-explore/ref-embers-*
+art/C/12-nhan-dien/logo/theo-ref-explore/the-novent-embers-test.ai
