@@ -13,7 +13,7 @@ Lead 2026-12-24: "hoàn thiện cho tôi concept Art và tự động duyệt m�
 | 3 | NPC: Ingrid (RS-1), Linh (RS-2) | Mỗi người turnaround và 5 biểu cảm theo hồ sơ, dáng nằm trong buồng ngủ đông dùng chung | `ho-so-nhan-vat.md` 2b.2 | Đủ |
 | 4 | Driftlife: Driftmoth, Skitter Ray, Sting Krill, Arc Eel | Mỗi loài một tờ: bình thường, cảnh giác, báo đòn, tê liệt, bị bắt, chết | `combat-driftlife.md` | Đủ |
 | 5 | Boss Scrapmaw | Pha 1 với neo rạn và neo đứt, chuyển pha, pha 2 đóng và mở ngực, lao húc, lõi vỡ | `combat-driftlife.md` luật 66 đến 72 | Đủ |
-| 6 | Map | Vành đai ngoài ba khu Gần, Giữa, Xa kèm tường Rạn vụn, vật khai thác và ba hazard đặt đúng chỗ. Cinder đủ bảy khu. Ember lúc hỏng và đã sửa, phòng Cảng, buồng ngủ đông. Một tờ nhìn tổng thể cả map chương 1 | `map.md`, `do-sau-thi-giac.md`, `tram-va-cang.md` | Đủ, còn hình Oxygen Cache đang để tạm |
+| 6 | Map | Vành đai ngoài ba khu Gần, Giữa, Xa kèm tường Rạn vụn, vật khai thác và ba hazard đặt đúng chỗ. Cinder đủ bảy khu. Ember lúc hỏng và đã sửa, phòng Cảng, buồng ngủ đông. Một tờ nhìn tổng thể cả map chương 1 | `map.md`, `do-sau-thi-giac.md`, `tram-va-cang.md` | Đủ |
 | 7 | Vật phẩm | Đủ icon MVP, danh sách ở dưới | `vat-pham.md` | Đủ 46 |
 | 8 | Vũ khí và dụng cụ | Plasma Tether (bỏ bình kính), Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter, Bộ kích nguồn | `vat-pham.md` TOL | Đủ bảy |
 | 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Đủ, trừ vòi Thruster bậc 0 chờ Lead |
@@ -22,9 +22,9 @@ Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM
 
 | Việc còn lại | Cách làm |
 |---|---|
-| Oxygen Cache: vẽ hình thật thay hình tạm trên khu Giữa, khu Xa, tờ tổng thể | Mô tả ENV-27 ở `object-nen-va-map.md` |
-| Arc Eel trên SF1 và `ghep-thu-gameplay`: đổi sang bản mắt trắng xanh đã duyệt | Đỏ là màu báo đòn |
 | Vòi Thruster bậc 0 sau lưng Việt, Niamh | Chờ Lead |
+
+Hình mẫu cho xác tàu và thiên thạch lớp chơi là `map-ngoai/kit/` (tím xám). Mảnh vỡ xanh lam ở `vanh-dai/to-k20-cac-lop.png` và `ghep-thu-gameplay.png` là bản cũ, chỉ dùng để xem cách tách lớp.
 
 Chuyển sang lúc dựng asset và animation: cửa D2 rung, Driftlife trôi, hồi sau đòn và miễn nhiễm tê liệt. Ban đêm dùng chung asset ban ngày (LOCKED D-C1-08) nên không cần tờ riêng.
 
