@@ -45,7 +45,11 @@ Cách đọc hướng trên hình: theo camera của game, bắc là mép trên 
 - `to-k20`: bỏ số phần trăm độ phủ trên tờ, game dùng số khác và còn chỉnh.
 - `to-k20`, lớp chơi: thêm viền mảnh quanh vật chạm được để tách khỏi nền.
 
-Cỡ Việt trong trạm (140 hay 108 px), màu mới của Skitter Ray, thẻ tên STY-601 thuộc bản nào: phòng thiết kế và Lead quyết, artist chưa phải sửa.
+Lead đã chốt 2026-12-24:
+
+- Việt cao 108 px ở cả trong trạm và ngoài không gian. Cảnh trong trạm đang vẽ Việt 140 px thì đưa về 108 px khi vẽ lại, giữ tỉ lệ với phòng và đồ vật.
+- Skitter Ray dùng màu sáng mới `#6B9AD4` (`vanh-dai/skitter-ray-sang.png`), áp cho mọi tờ còn màu cũ `#4250B9`.
+- Thẻ tên buồng ngủ đông STY-601 thuộc MVP, tờ `to-k04` giữ nguyên thẻ này.
 
 ## 5. Bổ sung cho đợt 3, 4, 5
 

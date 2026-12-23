@@ -217,4 +217,4 @@ Bỏ qua: không kiểm lại script dựng tờ, không đo tương phản và 
 
 - GDD là chuẩn, hình sửa theo GDD (Lead 2026-12-24). Đợt 2 chưa được Lead duyệt.
 - Bản GDD artist dùng khi vẽ đợt 1 đã có map, trạm, combat, vật phẩm ngày 2026-12-23. Từ đó GDD chỉ đổi ngoại hình, ký hiệu, chiều cao hai nhân vật.
-- STY-601: `cot-truyen.md` L765 và `map.md` L315 dùng ở chương 1, `vat-pham.md` L551 ghi Sau MVP. Chờ Lead.
+- STY-601: `cot-truyen.md` L765 và `map.md` L315 dùng ở chương 1, `vat-pham.md` L551 ghi Sau MVP. Lead chốt MVP (2026-12-24), đã sửa `vat-pham.md`.

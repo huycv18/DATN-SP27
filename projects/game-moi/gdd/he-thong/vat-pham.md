@@ -548,7 +548,7 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | STY-414 | Bản gốc Lodestar Survey / Original Lodestar Survey | Vật manh mối | Đặc biệt | 0 | - | - | Cradle Interior | Sổ tay | Sau MVP |
 | STY-501 | Bản đồ sao thật / True Star Chart | Vật nhiệm vụ | Đặc biệt | TBD | - | - | Warden Rig | Nộp về trạm, RCP-207 | Sau MVP |
 | STY-502 | Lệnh phục kích Cradle mang dấu Daskel / Daskel-Marked Ambush Order | Vật manh mối | Đặc biệt | 0 | - | - | Warden Rig | Sổ tay | Sau MVP |
-| STY-601 | Thẻ tên buồng ngủ đông / Cryo Pod Nameplate | Vật manh mối | Đặc biệt | 0 | - | - | Station Cinder | Treo ở khoang ngủ đông | Sau MVP |
+| STY-601 | Thẻ tên buồng ngủ đông / Cryo Pod Nameplate | Vật manh mối | Đặc biệt | 0 | - | - | Station Cinder | Treo ở khoang ngủ đông | MVP |
 | STY-701 | Gói tin mật / Sealed Dispatch | Vật nhiệm vụ | Đặc biệt | TBD | - | - | Khoang liên lạc | Fabricator (RCP-742), RCP-742 | Sau MVP |
 | BNG-101 | Buồng ngủ đông (có người) / Cryo Pod | Vật kéo | Đặc biệt | - | - | Vành đai ngoài | Station Cinder | Đưa về trạm để cứu người | MVP |
 | BNG-102 | Kén thoát hiểm của Ilsume / Ilsume Escape Pod | Vật kéo | Đặc biệt | - | - | Vùng trung tâm | Cốt truyện chương 3 | Đưa về trạm để cứu Sevra | Sau MVP |
