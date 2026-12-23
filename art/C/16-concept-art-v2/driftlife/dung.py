@@ -49,12 +49,36 @@ def bac(im, toi=1.0):
     return r
 
 
-def to_moi(ten, phu):
+def mau_nghi(im, vang=(190, 38, 246), do=(196, 150, .5)):
+    """Vàng và đỏ chỉ dành cho báo đòn (ART-41): đèn vàng và đầu càng đỏ, mắt đỏ lúc bình thường đổi sang màu nghỉ (HSV, số cuối dưới 2 là hệ số)."""
+    h, s, v = [np.array(c, np.float32) for c in im.convert("RGB").convert("HSV").split()]
+    for m, (a, b, c) in ((((h > 22) & (h < 55) & (s > 60)), vang), ((((h < 12) | (h > 245)) & (s > 110)), do)):
+        h[m], s[m], v[m] = a, b, v[m] * c if c < 2 else c
+    o = Image.merge("HSV", [Image.fromarray(c.clip(0, 255).astype(np.uint8)) for c in (h, s, v)]).convert("RGBA")
+    o.putalpha(im.getchannel("A"))
+    return o
+
+
+def ray_sang():
+    """Skitter Ray #6B9AD4 của tờ vành đai, bỏ hai chấm trắng ở gốc đuôi vì dễ nhầm thành mắt."""
+    im = Image.open(D.parent / "vanh-dai/skitter-ray-sang.png").convert("RGBA")
+    im.putalpha(im.getchannel("A").point(lambda v: 0 if v < 12 else v))
+    im = im.crop(im.getbbox())
+    a, k = np.array(im), im.width / 440
+    R = int(11 * k)
+    yy, xx = np.mgrid[-R:R + 1, -R:R + 1]
+    for x, y in ((202, 199), (226, 205)):
+        x, y = int(x * k), int(y * k)
+        a[y - R:y + R + 1, x - R:x + R + 1][xx ** 2 + yy ** 2 <= R * R] = a[int(y + 22 * k), x]
+    return Image.fromarray(a)
+
+
+def to_moi(ten, phu, ai="duyệt"):
     to = Image.new("RGBA", (1920, 1080), NEN)
     d = ImageDraw.Draw(to)
     d.text((40, 20), ten, font=f(38, True), fill=MUC)
     d.text((40, 72), phu, font=f(20), fill=MO)
-    d.text((1880, 34), "Ảnh AI, concept, duyệt 2026-12-24", font=f(18, True), fill="#B4471A", anchor="ra")
+    d.text((1880, 34), f"Ảnh AI, concept, {ai} 2026-12-24", font=f(18, True), fill="#B4471A", anchor="ra")
     return to, d
 
 
@@ -245,11 +269,12 @@ def to3():
 def to1():
     h = {k: sach(k) for k in CON}
     cu = h["sting-krill"]
-    h["sting-krill"] = sang(cu)
-    h["arc-eel"] = bac(h["arc-eel"])
+    h["sting-krill"] = mau_nghi(sang(cu))
+    h["skitter-ray"] = ray_sang()
+    h["arc-eel"] = mau_nghi(bac(h["arc-eel"]), do=(148, 45, 245))
     h["arc-eel"].save(D / "arc-eel-bac.png")
     v = viet()
-    to, d = to_moi("BỐN LOÀI DRIFTLIFE", "Vành đai ngoài, chương 1. Cả năm hình cùng một tỉ lệ, Việt cao 1 u (108 px trong game).")
+    to, d = to_moi("BỐN LOÀI DRIFTLIFE", "Vành đai ngoài, chương 1. Cả năm hình cùng một tỉ lệ, Việt cao 1 u (108 px trong game).", "GDM duyệt")
     S = 4.1
     day = 640
     ten = lambda cx, t, m, p: (d.text((cx, 662), t, font=f(27, True), fill=MUC, anchor="ma"),

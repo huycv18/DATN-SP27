@@ -1,5 +1,7 @@
 # Driftlife và Scrapmaw, Concept Art v2 (K09, K14) - 2026-12-24
 
+**`to-2-dang-bao-don.png` và `to-3-scrapmaw.png` đã thay bằng bộ `trang-thai/` (ART-41, 2026-12-24).** Hai tờ cũ giữ để tra, không dùng làm mẫu: còn đèn vàng, mắt đỏ lúc bình thường và Scrapmaw pha 2 nâu đỏ.
+
 **Ảnh AI (GPT), concept, người dùng duyệt 2026-12-24 kèm chỗ sửa ("Duyệt, sửa rồi đẩy"). Phải khai báo nếu dùng trong game.** Hướng của artist, trình Lead sau (khác board style Lead chốt 2026-12-23).
 
 ## Bản trình

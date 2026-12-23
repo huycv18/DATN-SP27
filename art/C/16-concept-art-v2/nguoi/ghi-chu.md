@@ -1,6 +1,6 @@
 # ART-40: Ingrid, Linh, Daskel, Maro
 
-Ngày 2026-12-24. Ảnh AI, concept. GDM duyệt Ingrid 2026-12-24 (cả tóc vàng rơm, tuổi 45 đến 50, cách tính 0,95 u). GDM duyệt mặt và dáng Linh, Daskel, Maro hai dạng cùng ngày, gồm mũ trùm và huy hiệu ba vạch. Biểu cảm chưa duyệt.
+Ngày 2026-12-24. Ảnh AI, concept. GDM duyệt Ingrid 2026-12-24 (cả tóc vàng rơm, tuổi 45 đến 50, cách tính 0,95 u). GDM duyệt mặt và dáng Linh, Daskel, Maro hai dạng cùng ngày, gồm mũ trùm và huy hiệu ba vạch. GDM duyệt bốn tờ biểu cảm và tờ dáng nằm cùng ngày.
 
 | Tờ (1920x1080) | Lượt sinh | Tự soi |
 |---|---|---|
@@ -10,6 +10,10 @@ Ngày 2026-12-24. Ảnh AI, concept. GDM duyệt Ingrid 2026-12-24 (cả tóc v�
 | `turnaround-maro-cai-trang.png` | 4/4 | Đạt |
 | `turnaround-maro-lo-mat.png` | 2/4 | Đạt |
 | `bieu-cam-ingrid.png` | 1/4 | Đạt |
+| `bieu-cam-linh.png` | 1/4 | Đạt |
+| `bieu-cam-daskel.png` | 1/4 | Đạt |
+| `bieu-cam-maro.png` | 2/4 | Đạt |
+| `nam-buong-ingrid-linh.png` | 1/4 | Đạt |
 | `so-co.png` | 0 (ghép bằng code) | Đạt, tô đen phân biệt được cả bảy dáng ở 108 px một u |
 
 ## Ingrid làm thế nào
@@ -73,9 +77,18 @@ Khung dáng: `khung_ba_nguoi.py` ra `khung-<tên>.png`, nền xám đậm để 
 
 ## Biểu cảm Ingrid
 
-- `bieu-cam-ingrid.png`: 1/4 lượt (`gen/bieu-cam-ingrid-a-1.png`), ghép bằng `ghep_bieu_cam.py`. Chưa duyệt.
+- `bieu-cam-ingrid.png`: 1/4 lượt (`gen/bieu-cam-ingrid-a-1.png`), ghép bằng `ghep_bieu_cam.py`. GDM duyệt 2026-12-24.
 - Ô "Mệt": ảnh sinh có chân mày xếch thành buồn, đã lấy chân mày ô "Bình thường" và thêm quầng mắt nhẹ bằng code.
 - Mặt bình thường (miệng ngang) sinh cùng lượt ở ba góc, đã ghép về `turnaround-ingrid.png` (`gen/ingrid-xoay-e.png`). Phần còn lại của tờ giữ theo bản GDM duyệt.
+
+## Biểu cảm Linh, Daskel, Maro và dáng nằm (GDM duyệt 2026-12-24)
+
+Ghép: `ghep_bieu_cam.py <tên>`, `ghep_buong.py`. Khung đưa vào máy vẽ: `khung-bieu-cam-*.png`, `khung-buong.png`, `khung-buong-nguoi.png`.
+
+- Linh: ô "Bối rối" áp tay vào tai nghe để nghe rõ. Chấm lấm tấm trên áo lọc bằng code. Ô "Bình thường" miệng ngang, còn turnaround giữ mặt cười nhẹ vì GDM đã duyệt mặt đó, không ghép về.
+- Daskel: bình thản là đầu thẳng, vòng tròn đều. Khinh miệt là ngửa đầu, vòng nghiêng theo, phẩy tay. Cuồng tín là vòng to có tia, mặt nạ nứt sáng lục, hai tay giơ. Giận lạnh là cúi đầu, vai dựng, vòng tụt xuống và tối, nắm tay. Chỉ ô cuồng tín có vết nứt. Giữ nền xám để thấy vầng sáng. Huy hiệu đặt bằng code, ô giận lạnh bị nắm tay che.
+- Maro: lượt 1 ô "Vồn vã" vẽ hai tay chụm đầu ngón, mắt híp, đọc ra khuôn mẫu chế giễu con buôn có thật nên bỏ. Lượt 2 vẽ lại riêng ô đó: hai tay mở rộng, mắt mở. Bốn ô kia lấy ở lượt 1.
+- Dáng nằm: ngửa, chân duỗi, hai tay đặt trên bụng, ba dây đai. Bỏ găng, đai công cụ và máy bảng khi ngủ, giữ kính và tai nghe để nhận ra người. Buồng là bản "Đang mở" đã duyệt ở `../tram/02-buong-ngu-dong-v1.png`.
 
 ## Lỗi còn lại của ba người
 
