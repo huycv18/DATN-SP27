@@ -737,3 +737,31 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead ở phiên Art Lead: "Chốt cặp này", gồm màu và nét manga. Style nhân vật đã xong, dùng làm mẫu cho asset map, background, poster. Luật nét: `art/projects/the-novent/luat-di-net.md`.
 - Hình ở `art/C/05-nhan-vat/art-35/`, chỉ có trên laptop G15.
+
+### 2026-12-23 - Bắt đầu map và bối cảnh theo style nhân vật (đợt 22)
+
+- Lead ở phiên GDM: "Chốt được style của nhân vật rồi, giờ chúng ta sẽ dựa vào style này để bắt đầu làm map, bối cảnh". GDM chuyển Art Lead làm, brief `briefs/dot22-map-boi-canh.md` (GD-108).
+- GDM hiểu lời này là lệnh bắt đầu, chưa phải duyệt khung thử ART-34, vì khung đó vẽ trước khi chốt nét manga. Art làm khung chuẩn trước, Lead gật rồi mới vẽ hàng loạt.
+- GDM bớt danh sách object theo lời Lead "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật": tạm bỏ ENV-02 khung lộ, ENV-05 dầm gãy, ENV-06 ống cáp, ENV-10 sàn lưới thủng. ENV-04 còn 2 hình, mỗi khối tối đa một chỗ vỡ. Vẽ mới từ 69 xuống 62 hình, nhịp 1A từ 14 xuống 7. Thay ý "xác tàu vỡ hơn" và ba biến thể a, b, c của ENV-03 trước đó. Lead chưa nói riêng từng món.
+- Ảnh bối cảnh từng khu ghép từ asset thật, không vẽ tranh riêng.
+
+### 2026-12-23 - Thứ tự làm hình: đồ EVA, map, UX/UI, Poster, Dev gắn dần
+
+- Lead ở phiên GDM: "Giờ cần có thêm trang phục ngoài không gian cho nhân vật. Chốt style rồi thì triển khai sang Bối cảnh, map, assets Object trong map. UX/UI, rồi Poster. Dev thì cứ có Assets thì gắn vào Greybox".
+- Thứ tự: đồ EVA của Việt và Niamh (ART-38), khung chuẩn map (ART-37), asset map hàng loạt và ảnh bối cảnh (GD-108), UX/UI đợt 2 (GD-106, GD-107), Poster (ART-30).
+- Dev gắn hình vào greybox ngay khi Art giao file, không chờ Lead duyệt từng hình và không chờ gom đợt (GD-109). Thay phần "Dev chỉ chạy khi Lead đã chơi và có lỗi cụ thể" ở luật làm việc gọn, chỉ cho việc gắn hình.
+- GDM tự quyết, Lead đổi được: UX/UI bắt đầu khi Lead gật khung chuẩn map, không chờ vẽ hết asset map, vì hai việc do hai người khác nhau làm và UI cần tông màu của khung đó. Đồ EVA phải có thêm bộ đẩy và túi Cargo, tách lớp riêng, vì hai món này đổi hình theo nâng cấp (`ho-so-nhan-vat.md` mục 7).
+- Vẫn tối đa 2 phiên con chạy cùng lúc: một phiên vẽ, một phiên Dev hoặc UX.
+
+### 2026-12-23 - Nhân vật dựng 3D bằng three.js vào thẳng greybox, và thư mục file Craft
+
+- Lead ở phiên GDM: "Nào chốt xong nhân vật thì chuyển nhân vật sang three.js để ở 3D rồi cho vào greybox luôn. Tạo thư mục chứa các file dùng được cho các phần mềm Craft".
+- Nhân vật: Lead gật mẫu đồ EVA thì Art vẽ ba góc thẳng (ART-26), Dev dựng model three.js và đưa vào greybox ngay (GD-110). Bỏ bước dừng so 2D với 3D, bỏ sprite 2D để so. Chi tiết: `greybox-web/NHAN-VAT-3D.md`.
+- Chỉ áp cho greybox web. Luật "mọi asset là 2D" của bản Unity (Lead 2026-11-23) chưa đổi, Lead chưa nói.
+- Thư mục `file-craft/` ở gốc repo giữ bản chép mới nhất của mọi file mở được bằng PhotoCraft, VectorCraft, FigCraft. File gốc không dời. Có bản mới thì sửa `file-craft/danh-sach.json` và chạy `file-craft/gom.mjs`.
+
+### 2026-12-23 - Làm UI đợt 2 và Poster ngay
+
+- Lead ở phiên GDM: "Làm UI và Poster cho tôi", kèm hai file. Hai việc này chạy ngay, không chờ khung chuẩn map như thứ tự cũ. Đồ EVA và khung map vẫn theo thứ tự đã có.
+- UI: file gửi kèm giống hệt bản `ui-clean-slate` đã nhận, hướng D-UI-01 đã duyệt. GDM hiểu là mở sang mọi màn MVP còn lại trong FigCraft (GD-111, brief `briefs/dot23-ui-figcraft-dot-2.md`).
+- Poster: file gửi kèm phân tích ba poster phim (MISERY, HELL FEST, NO ESCAPE). GDM hiểu là lấy thủ pháp để làm poster The Novent, không dựng lại poster phim, vì đó là hình có bản quyền và tên phim khác. Ba phác mới thay ba phác GPT vòng 2 (GD-112, `art/C/12-poster/art-30/vong-3/`, chỉ có trên laptop G15).

@@ -47,6 +47,14 @@ Lead: "Đưa tổ chức và hoạt động tiết kiệm token đi chút". Lúc
 5. gd-qa chỉ chấm khi một đợt chơi được trọn, không chấm thứ còn đang đổi.
 6. Kiểm bằng script trước, chụp màn hình chỉ khi script không thấy được, chụp cỡ nhỏ.
 7. Sheet dán gom một lượt cuối mốc.
-8. (Lead nhắc lần hai, hạn mức 5 giờ 91%) Tối đa 2 phiên con chạy cùng lúc tính cả Art. Art một phiên vẽ một lúc. Dev chỉ chạy khi Lead đã chơi và có lỗi cụ thể.
+8. (Lead nhắc lần hai, hạn mức 5 giờ 91%) Tối đa 2 phiên con chạy cùng lúc tính cả Art. Art một phiên vẽ một lúc. Dev chỉ chạy khi Lead đã chơi và có lỗi cụ thể, hoặc khi Art giao hình để gắn vào greybox (Lead 2026-12-23).
 9. Hạn mức 5 giờ trên 80% thì chỉ làm việc Lead đang chờ, việc khác để sau khi làm mới.
 10. Phiên GDM đầy quá nửa cửa sổ ngữ cảnh thì đề nghị Lead nén (`/compact`), vì mỗi lượt đều phải đọc lại toàn bộ.
+
+### 2026-12-24 - Phiên GPT do Art Lead quản lý
+
+Lead: "Đưa Phiên GPT lên Art Lead quản lý" (nói ở phiên Tech Lead).
+
+1. Art Lead giao việc, duyệt kết quả và quyết khi nào phiên GPT chạy. Tech Lead không điều phiên này nữa.
+2. Phiên khác cần GPT vẽ hoặc góp ý thì gửi yêu cầu qua Art Lead.
+3. Phiên GPT tính vào giới hạn 2 phiên con chạy cùng lúc.

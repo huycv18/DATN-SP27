@@ -1,0 +1,16 @@
+[
+  { "app": "VectorCraft", "ten": "nhan-vat-viet", "nguon": "art/C/05-nhan-vat/art-36/viet.vectorcraft", "la": "Việt, đồ trạm, đã gộp nét manga. Toàn vector, chia lớp theo bộ phận", "tinhTrang": "Đã chốt. Cổ đã thu 20%, chờ Lead chọn 20% hay 30%" },
+  { "app": "PhotoCraft", "ten": "nhan-vat-niamh", "nguon": "art/C/05-nhan-vat/art-36/niamh.pcraft", "la": "Niamh, đồ trạm, đã gộp nét manga. Lớp màu, bóng, nét là ảnh điểm", "tinhTrang": "Đã chốt" },
+  { "app": "VectorCraft", "ten": "nhan-vat-niamh-net-manga", "nguon": "art/C/05-nhan-vat/art-36/niamh-net-manga.vectorcraft", "la": "Nét manga của Niamh dạng vector. File PhotoCraft đã có sẵn nét này ở dạng ảnh điểm", "tinhTrang": "Đã chốt" },
+  { "app": "VectorCraft", "ten": "nhan-vat-niamh-mang-bong", "nguon": "art/C/05-nhan-vat/art-31/nguon/mang-bong.vectorcraft", "la": "Đường bóng và highlight của Niamh dạng vector", "tinhTrang": "Đã chốt" },
+  { "app": "PhotoCraft", "ten": "map-env-01-nen-troi-a", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-01_a.pcraft", "la": "Nền trời, hình a", "tinhTrang": "Bản thử" },
+  { "app": "PhotoCraft", "ten": "map-env-01-nen-troi-b", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-01_b.pcraft", "la": "Nền trời, hình b", "tinhTrang": "Bản thử, khung chuẩn dùng hình này" },
+  { "app": "VectorCraft", "ten": "map-env-03-vo-tau-mat-tren", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-03_top_a.vectorcraft", "la": "Vỏ tàu, texture mặt trên", "tinhTrang": "Bản thử, ART-37 sẽ vẽ lại" },
+  { "app": "VectorCraft", "ten": "map-env-03-vo-tau-mat-ben", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-03_side_a.vectorcraft", "la": "Vỏ tàu, texture mặt bên", "tinhTrang": "Bản thử, ART-37 sẽ vẽ lại" },
+  { "app": "VectorCraft", "ten": "map-env-07-thien-thach-a", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-07_a.vectorcraft", "la": "Thiên thạch, hình a", "tinhTrang": "Bản thử, ART-37 đi lại nét" },
+  { "app": "FigCraft", "ten": "ui-the-novent", "nguon": "projects/game-moi/ban-giao/figcraft/the-novent-ui.figcraft", "la": "UI đợt 1: component, HUD, màn mở đầu, Cargo", "tinhTrang": "Chờ Lead duyệt" },
+  { "app": "PhotoCraft", "ten": "logo-the-novent", "nguon": "art/C/08-ui-art/logo/lead/the-novent-logo.png", "la": "Logo Lead gửi, đã tách nền. Ảnh phẳng, chưa có lớp", "tinhTrang": "Đã chốt" },
+  { "app": "VectorCraft", "ten": "poster-phac-a-binh-oxy", "nguon": "art/C/12-poster/art-30/vong-3/phac-a-binh-oxy.vectorcraft", "la": "Poster, phác A: bình Oxy", "tinhTrang": "Phác, chờ Lead chọn" },
+  { "app": "VectorCraft", "ten": "poster-phac-b-ham-tau", "nguon": "art/C/12-poster/art-30/vong-3/phac-b-ham-tau.vectorcraft", "la": "Poster, phác B: hàm tàu", "tinhTrang": "Phác, chờ Lead chọn" },
+  { "app": "VectorCraft", "ten": "poster-phac-c-khe-troi", "nguon": "art/C/12-poster/art-30/vong-3/phac-c-khe-troi.vectorcraft", "la": "Poster, phác C: khe trời", "tinhTrang": "Phác, chờ Lead chọn" }
+]

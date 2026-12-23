@@ -193,7 +193,7 @@ $env:ELECTRON_RUN_AS_NODE='1'; & "$env:LOCALAPPDATA\Programs\Microsoft VS Code\C
 
 `test/cinder.test.mjs` cho bot đi một chuyến: ra khỏi trạm, vào Cinder, mở cửa, kéo buồng, ra, về Corridor, rồi phát lại.
 
-`test/tram.test.mjs` kiểm kho, sửa, Xưởng, pha trong ngày, lưu, Shop, phiên bán, động cơ và màn trạm. `test/choi.test.mjs` cho máy chơi từ thế giới mới tới hết chương 1 bằng phím, chuột và thao tác ở trạm, có hai đường tắt: tiền mua van và trận Scrapmaw. Bot dùng chung ở `test/bot.mjs`.
+`test/tram.test.mjs` kiểm kho, sửa, Xưởng, pha trong ngày, lưu, Shop, phiên bán, động cơ và màn trạm. `test/choi.test.mjs` cho máy chơi từ thế giới mới tới hết chương 1 bằng phím, chuột và thao tác ở trạm, không đường tắt, rồi chơi lại nửa sau để so kết quả. `test/choi-lai.test.mjs` chơi nửa đầu hai lượt để so. Lượt chơi nằm ở `test/choi-chuong.mjs`. Bot dùng chung ở `test/bot.mjs`.
 
 `test/ghep.test.mjs` chạy ba kịch bản A, B, C trên `test/du-lieu/greybox-map.json`, là bản đóng băng. Đổi map bàn giao thì bản này không tự đổi theo.
 

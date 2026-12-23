@@ -22,3 +22,9 @@ art/pipeline/.lock
 art/pipeline/jobs/pending/*
 !art/pipeline/jobs/pending/.gitkeep
 art/pipeline/reports/*.png
+
+# Bản chép file Craft để Lead mở, chỉ lưu trên máy (repo công khai)
+file-craft/PhotoCraft/
+file-craft/VectorCraft/
+file-craft/FigCraft/
+file-craft/.da-chep.json

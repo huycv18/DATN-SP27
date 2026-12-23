@@ -80,7 +80,7 @@ gd-combat ghi vào `config/chuong-1/`, tên bảng và cột theo FieldRegistry 
 |---|---|---|---|
 | Trang bị, bắn, bắt, khai thác, Cargo | Dev 2 | `src/gear/`, `test/trang-bi.test.mjs` | `gear`, `cargo`, `drops` |
 | Driftlife, node có độ bền, bảng rơi, Scrapmaw | Dev 3 | `src/creature/`, thêm trong `src/map/`, `test/driftlife.test.mjs` | `creatures`, `boss` |
-| Trạm, ngày, kho, sửa, chế, nâng cấp, Shop, mốc, lưu | Dev 4 | `src/game/`, `src/data/`, `src/tools/tram.mjs`, `test/tram.test.mjs`, `test/choi.test.mjs` | `game`, `c1` |
+| Trạm, ngày, kho, sửa, chế, nâng cấp, Shop, mốc, lưu | Dev 4 | `src/game/`, `src/data/`, `src/tools/tram.mjs`, `test/tram.test.mjs`, `test/choi.test.mjs`, `test/choi-lai.test.mjs`, `test/choi-chuong.mjs` | `game`, `c1` |
 | Giờ giao thương | Dev 2 (đợt B) | `src/trade/`, `test/giao-thuong.test.mjs` | `trade` |
 | Vẽ mọi thứ trên trừ cảng, input, thứ tự bước | Dev 1 | File đang giữ | `input`, `camera` |
 | Vẽ cảng | Dev 5 | `src/render/cang.mjs` | |
@@ -185,5 +185,5 @@ Phần giao diện (GD-100) có cách chia riêng, xem [GIAO-DIEN.md](GIAO-DIEN.
 - Đợt A: chơi mới tới lúc cứu được Linh mà không dùng công cụ thử. Đủ ca: Driftmoth bắn 1 phát bắt được 3 sao, 4 phát thì chết, Arc Eel không bắt được bằng Tether cấp 1, đầy kg, hết Oxy giữ một món, tắt trang mở lại.
 - Đợt B: phiên hướng dẫn giao một đơn cho Tikko, phiên thường chạy đủ 300 giây, tổng nguyên liệu và Tally trước sau khớp.
 - Đợt C: từ Chơi mới tới lắp xong động cơ, không kẹt ở bước nào.
-- `test/choi.test.mjs`: máy chơi đi hết các mốc bằng đúng sự kiện và input, cùng seed ra cùng kết quả.
+- `test/choi.test.mjs`: máy chơi đi hết các mốc bằng đúng sự kiện và input. Cùng seed ra cùng kết quả: `choi.test.mjs` chơi lại nửa sau, `test/choi-lai.test.mjs` chơi lại nửa đầu.
 - Cả bộ test vẫn dưới 60 giây.

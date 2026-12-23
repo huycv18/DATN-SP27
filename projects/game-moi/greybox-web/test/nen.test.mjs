@@ -1,5 +1,6 @@
 // Test phần nền của Dev 1. Chạy:
 // ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" test/nen.test.mjs
+import { readFileSync } from 'node:fs';
 import { test, assert, gan as near, docJson } from './khung.mjs';
 import { request } from 'node:http';
 import { start } from '../phuc-vu.mjs';
@@ -427,13 +428,13 @@ async function fakeImages(table, warnings = []) {
 }
 
 // Bay một đoạn phím cố định, vẽ mỗi bước. Trả trạng thái cuối và lệnh vẽ của khung cuối.
-async function flyAndDraw({ images, mode, steps = 150, at }) {
+async function flyAndDraw({ images, mode, steps = 150, at, makeCanvas = (w, h) => fakeCanvas(w, h) }) {
   const { createRenderer } = await import('../src/render/render.mjs');
   const { loadModules, createWorld: make } = await import('../src/core/index.mjs');
   const world = await make(structuredClone(map), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
   const log = [];
   const canvas = fakeCanvas(1920, 1080, log);
-  const renderer = createRenderer(canvas, world.ctx, { makeCanvas: (w, h) => fakeCanvas(w, h), images });
+  const renderer = createRenderer(canvas, world.ctx, { makeCanvas, images });
   if (mode) world.ctx.render.imageMode = mode;
   if (at) world.ctx.events.emit('player:teleport', at);
   for (let i = 0; i < steps; i++) {
@@ -568,7 +569,7 @@ test('ảnh không đổi mô phỏng: cùng đoạn phím ra cùng kết quả 
 });
 
 test('mảnh chắp: không chồng nhau, không thò quá đầu mép, mép ngắn thì bỏ, cùng mã ra cùng chỗ', async () => {
-  const { trimLayout, boxTrims, CORNER_REACH } = await import('../src/render/anh.mjs');
+  const { trimLayout, boxTrims } = await import('../src/render/anh.mjs');
   const list = [{ name: 'a', base: { len: 1 } }, { name: 'b', base: { len: 2 } }];
   let total = 0;
   for (let n = 0; n < 200; n++) {
@@ -587,12 +588,18 @@ test('mảnh chắp: không chồng nhau, không thò quá đầu mép, mép ng�
   assert.deepEqual(trimLayout(0.9, [list[0]], 3, () => 0.999), []);
   const store = { spacing: 3, trims: (keys, edge) => (edge === 'corner' ? [{ edge, base: {} }] : [{ edge, base: { len: 2 } }]) };
   const poly = footprint({ shape: 'box', x: 10, z: 20, w: 12, d: 6 });
-  const got = boxTrims(store, ['v1', 'Wreck'], 'v1', poly);
-  assert.deepEqual(got, boxTrims(store, ['v1', 'Wreck'], 'v1', poly));
-  const corner = got.at(-1);
-  assert.deepEqual([corner.entry.edge, corner.x, corner.z], ['corner', 4, 17]);
-  for (const t of got.filter((t) => t.entry.edge === 'left')) assert.ok(t.x === 4 && t.z - 1 >= 17 + CORNER_REACH - 1e-9 && t.z + 1 <= 23 + 1e-9);
-  for (const t of got.filter((t) => t.entry.edge === 'right')) assert.ok(t.z === 17 && t.x - 1 >= 4 + CORNER_REACH - 1e-9 && t.x + 1 <= 16 + 1e-9);
+  const seen = new Set();
+  for (let n = 0; n < 60; n++) {
+    const got = boxTrims(store, [`v${n}`, 'Wreck'], `v${n}`, poly);
+    assert.deepEqual(got, boxTrims(store, [`v${n}`, 'Wreck'], `v${n}`, poly));
+    assert.equal(got.length, 1, 'tối đa một mảnh mỗi khối');
+    const [t] = got;
+    seen.add(t.entry.edge);
+    if (t.entry.edge === 'corner') assert.deepEqual([t.x, t.z], [4, 17]);
+    if (t.entry.edge === 'left') assert.ok(t.x === 4 && t.z - 1 >= 17 - 1e-9 && t.z + 1 <= 23 + 1e-9);
+    if (t.entry.edge === 'right') assert.ok(t.z === 17 && t.x - 1 >= 4 - 1e-9 && t.x + 1 <= 16 + 1e-9);
+  }
+  assert.deepEqual([...seen].sort(), ['corner', 'left', 'right']);
 });
 
 test('mảnh chắp trong phần vẽ: có ở khối thẳng lưới, khối xoay thì không, F9 khối thì tắt, mô phỏng không đổi', async () => {
@@ -602,14 +609,92 @@ test('mảnh chắp trong phần vẽ: có ở khối thẳng lưới, khối xo
   const probe = await flyAndDraw({ images: null, steps: 1 });
   const big = probe.ctx.map.solids.find((s) => !s.rotDeg && s.shape !== 'circle' && s.kind === 'Wreck' && s.w >= 6 && s.d >= 3.5);
   const at = { x: big.x - big.w / 2 - 2, z: big.z - big.d / 2 - 2 };
+  const trims = (log) => ['left.png', 'right.png', 'corner.png'].reduce((n, tag) => n + drawn(log, tag).length, 0);
   const on = await flyAndDraw({ images, mode: 'anh', steps: 1, at });
-  for (const tag of ['left.png', 'right.png', 'corner.png']) assert.ok(drawn(on.log, tag).length > 0, tag);
+  assert.ok(trims(on.log) > 0);
   const off = await flyAndDraw({ images, mode: 'khoi', steps: 1, at });
-  assert.equal(drawn(off.log, 'left.png').length, 0);
+  assert.equal(trims(off.log), 0);
+  // Ba kiểu cùng khai cho một khối: chỉ vẽ một mảnh.
+  const one = await fakeImages({ images: { l: trim('left'), r: trim('right'), c: trim('corner') }, use: { [`${big.id}:trim`]: ['l', 'r', 'c'] } });
+  assert.equal(trims((await flyAndDraw({ images: one, mode: 'anh', steps: 1, at })).log), 1);
   // Chỉ để mảnh chắp cho một khối xoay: không được vẽ.
   const rotated = on.ctx.map.solids.find((s) => s.rotDeg && s.shape !== 'circle' && s.kind === 'Wreck');
   const only = await fakeImages({ images: { c: trim('corner') }, use: { [`${rotated.id}:trim`]: ['c'] } });
   assert.equal(drawn((await flyAndDraw({ images: only, steps: 1, at: { x: rotated.x, z: rotated.z - 6 } })).log, 'corner.png').length, 0);
+  assert.deepEqual((await flyAndDraw({ images })).state, (await flyAndDraw({ images: null })).state);
+});
+
+// Hình giả đúng quy cách ART-37 (object-nen-va-map.md: ENV-04, 08, 09, 24), để khi có file thật chỉ việc khai bảng.
+const ART37 = {
+  images: {
+    e4l: { type: 'trim', edge: 'left', file: 'ENV-04_left.png', anchorUp: 180, base: { len: 2 } },
+    e4r: { type: 'trim', edge: 'right', file: 'ENV-04_right.png', anchorUp: 180, base: { len: 2 } },
+    e8: { type: 'sprite', file: 'ENV-08.png', base: { w: 16, d: 5 } },
+    e9: { type: 'sprite', file: 'ENV-09.png', base: { w: 2.2, d: 1.6 } },
+    e24: { type: 'sprite', file: 'ENV-24.png', base: { w: 1, d: 0.7 } },
+  },
+  use: { 'Wreck:trim': ['e4l', 'e4r'], L4: ['e8'], L2: ['e9'], L3: ['e9'], 'SLV-104': ['e24'] },
+};
+
+// Canvas nướng giả mang tên ảnh vẽ vào nó (thêm 'lật:' nếu vẽ lật), để biết lớp sâu vẽ bằng hình nào.
+function taggedCanvas(w, h) {
+  const log = [];
+  const canvas = fakeCanvas(w, h, log);
+  return Object.defineProperty(canvas, 'tag', {
+    get: () => {
+      const from = log.find((c) => c[0] === 'drawImage' && c[1])?.[1];
+      return from && (log.some((c) => c[0] === 'scale' && c[1] === -1) ? `lật:${from}` : from);
+    },
+  });
+}
+
+test('ART-37: ENV-04 là mép rách của Wreck, mỗi khối tối đa một mảnh', async () => {
+  const { boxTrims } = await import('../src/render/anh.mjs');
+  const images = await fakeImages(ART37);
+  const seen = new Set();
+  for (const s of (await flyAndDraw({ images: null, steps: 1 })).ctx.map.solids) {
+    if (s.rotDeg || s.shape === 'circle' || s.kind !== 'Wreck') continue;
+    const got = boxTrims(images, [s.id, s.kind], s.id, footprint(s));
+    assert.ok(got.length <= 1, s.id);
+    for (const t of got) seen.add(t.entry.edge);
+  }
+  assert.deepEqual([...seen].sort(), ['left', 'right']);
+});
+
+test('ART-37: mép rách không gắn vào khối của Ember theo bảng ảnh thật', async () => {
+  const { boxTrims } = await import('../src/render/anh.mjs');
+  const real = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  const none = Object.fromEntries(Object.entries(real.use).filter(([key]) => key.endsWith(':trim') && key !== 'Wreck:trim'));
+  const images = await fakeImages({ images: ART37.images, use: { ...ART37.use, ...none } });
+  const boxes = (await flyAndDraw({ images: null, steps: 1 })).ctx.map.solids.filter((s) => !s.rotDeg && s.shape !== 'circle' && s.kind === 'Wreck');
+  const count = (list) => list.reduce((n, s) => n + boxTrims(images, [s.id, s.kind], s.id, footprint(s)).length, 0);
+  const ember = boxes.filter((s) => s.id.startsWith('AN-EMBER:'));
+  assert.ok(ember.length > 0);
+  assert.equal(count(ember), 0);
+  assert.ok(count(boxes.filter((s) => !s.id.startsWith('AN-EMBER:'))) > 0);
+});
+
+test('ART-37: ENV-08 vào L4, ENV-09 vào L2 và L3 có lật ngang, sàn bến không lấy ảnh lớp', async () => {
+  const { mirrored } = await import('../src/render/anh.mjs');
+  const store = await fakeImages(ART37);
+  const asked = new Set();
+  const images = { ...store, find: (keys, opts) => { asked.add(String(opts.id)); return store.find(keys, opts); } };
+  const seen = new Set();
+  for (const at of [{ x: 20, z: 36 }, { x: 70, z: 30 }, { x: 130, z: 50 }]) {
+    const { log } = await flyAndDraw({ images, mode: 'anh', steps: 1, at, makeCanvas: taggedCanvas });
+    for (const call of log) if (call[0] === 'drawImage' && /ENV-0[89]/.test(call[1])) seen.add(call[1]);
+  }
+  assert.deepEqual([...seen].sort(), ['ENV-08.png', 'ENV-09.png', 'lật:ENV-08.png', 'lật:ENV-09.png']);
+  assert.ok([...asked].some((id) => id.startsWith('L2:')), 'L2 có hỏi ảnh');
+  assert.ok(!asked.has('L2:LM-AIRLOCK'), 'sàn bến lấy ảnh chung của lớp');
+  assert.equal(mirrored('L2:a'), mirrored('L2:a'));
+});
+
+test('ART-37: ENV-24 vào node SLV-104, có hay không bốn hình thì mô phỏng như nhau', async () => {
+  const images = await fakeImages(ART37);
+  const node = (await flyAndDraw({ images: null, steps: 1 })).ctx.map.nodes.find((n) => n.contentId === 'SLV-104');
+  const shot = await flyAndDraw({ images, mode: 'anh', steps: 1, at: { x: node.x - 3, z: node.z - 3 }, makeCanvas: taggedCanvas });
+  assert.ok(drawn(shot.log, 'ENV-24.png').length > 0);
   assert.deepEqual((await flyAndDraw({ images })).state, (await flyAndDraw({ images: null })).state);
 });
 

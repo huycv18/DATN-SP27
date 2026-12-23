@@ -8,9 +8,12 @@ Người viết: Tech Lead, 2026-12-23. Lead nói ở phiên Tech Lead: "À về
 
 ## Thứ tự
 
-1. Rìa map mở và đợt A xong trước.
-2. Art giao ba góc thẳng của Việt, dựng Việt. Lead xem rồi mới tới Niamh.
-3. Lead so 3D với 2D trên cùng một cảnh, rồi chốt cho Unity.
+Lead 2026-12-23, ở phiên GDM: "Nào chốt xong nhân vật thì chuyển nhân vật sang three.js để ở 3D rồi cho vào greybox luôn". Thay thứ tự cũ, không còn dừng lại so 2D với 3D.
+
+1. Lead gật mẫu đồ EVA (ART-38).
+2. Art giao ba góc thẳng, bảng màu và ảnh mặt của Việt, rồi của Niamh (ART-26).
+3. Có hình của ai thì dựng người đó và đưa vào greybox ngay. Việt trước, Niamh nối tiếp, không chờ Lead xem xong Việt.
+4. Lead xem trong game rồi góp ý. Có dùng 3D cho Unity hay không thì chốt sau, theo hai số ở mục "Khi Lead xem trong game".
 
 ## Phạm vi
 
@@ -26,7 +29,7 @@ Người viết: Tech Lead, 2026-12-23. Lead nói ở phiên Tech Lead: "À về
 1. Ba góc thẳng: trước, nghiêng trái, sau. Cùng chiều cao, cùng tỷ lệ, không phối cảnh, nền trong suốt.
 2. Dáng trung tính: đứng thẳng, hai tay dang chéo xuống khoảng 45 độ, chân hơi mở, không cầm gì.
 3. Bộ EVA trước, vì phần chơi ngoài không gian dùng bộ này. Đồ trạm sau.
-4. Mũ, ba lô Oxy và đồ cầm tay vẽ rời, không dính vào người.
+4. Mũ, đồ cầm tay, và ba món sau lưng (bộ đẩy, bình Oxy, túi Cargo) vẽ rời từng món, không dính vào người.
 5. Bảng màu: mỗi mảng một mã màu sáng và một mã màu tối.
 6. Mặt: PNG 512 x 512, nền trong suốt, nhìn thẳng, chỉ có mắt, lông mày, mũi, miệng. Không tô da, không vẽ viền mặt, tai, tóc: da là màu của model. Trục giữa mặt nằm đúng giữa ảnh, đường mắt ở nửa chiều cao ảnh. Mỗi biểu cảm một ảnh cùng khung, bản đầu chỉ cần mặt bình thường.
 7. Tóc vẽ ở cả ba góc, là khối riêng. Bộ EVA dùng tóc gọn vừa trong mũ, thấy được qua kính.
@@ -38,6 +41,7 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Việc | Cách làm |
 |---|---|
 | Model | Mỗi nhân vật một file trong `src/nhan-vat/`, dựng từ khối cơ bản, tiện tròn và ép khối. Các khớp vai, khuỷu, hông, gối, cổ là nhóm lồng nhau để cử động bằng code |
+| Đồ sau lưng | Bộ đẩy, bình Oxy, túi Cargo là ba khối rời gắn vào điểm neo ở lưng. Nâng cấp là thay khối, không sửa model người |
 | Màu | Hai mức sáng tối, không bóng loáng. Viền ngoài tối, không viền đen bên trong, theo style của map |
 | Mặt | Dán hình 2D của Art |
 | Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,98 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
@@ -46,12 +50,11 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Động tác | Lơ lửng, bay nghiêng theo hướng, Dash, ngắm, giữ thao tác, ngạt. Chỉ đọc `ctx`, không đổi mô phỏng |
 | Máy không có WebGL | Vẽ trụ như hiện nay |
 
-Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.min.js` và `three.core.min.js`, đặt trong `greybox-web/thu-vien/`. Chưa tải, chờ Lead cho phép.
+Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 KB) và `three.core.js` (1,5 MB), đặt trong `greybox-web/thu-vien/`. Lead cho tải 2026-12-23, đã đặt sẵn, tải từ npm, mã băm khớp. Không sửa hai file này. Bộ gom Artifact (`artifact/gom.mjs`) chưa lấy thư mục này, phải thêm khi dựng model.
 
-## Để Lead so 3D với 2D
+## Khi Lead xem trong game
 
-- Một phím đổi giữa model 3D và hình 2D phẳng của cùng nhân vật, đang bay cũng đổi được. HUD ghi rõ đang xem kiểu nào.
-- Hình 2D phẳng: một sprite của Việt mặc EVA, nhìn từ góc camera mặc định, 216 px mỗi u.
+- Model 3D là hình mặc định. Không cần Art vẽ sprite 2D để so.
 - Chỗ so: cạnh xác tàu và thiên thạch, cỡ thật trong game.
 - Người dựng ghi lại ở cuối file này: thời gian dựng một nhân vật, và những chỗ phải làm lại khi sang Unity. Nhóm chưa có người làm model 3D, nên hai số này quyết định có theo được không.
 

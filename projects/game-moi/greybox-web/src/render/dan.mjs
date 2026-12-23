@@ -192,6 +192,15 @@ export function createPainter(g, makeCanvas) {
       const m = textureMatrix(pxPerU, [origin[0], origin[1], h], [along[0], along[1], 0], [along[1], -along[0], 0], cam.proj());
       fill(cam, screenPoly(cam, poly, h), img, m);
     },
+    // Bản lật ngang của một ảnh đã nướng, cho mảnh lớp sâu.
+    mirror(img) {
+      const canvas = makeCanvas(img.width, img.height);
+      const c = canvas.getContext('2d');
+      c.translate(img.width, 0);
+      c.scale(-1, 1);
+      c.drawImage(img, 0, 0);
+      return canvas;
+    },
     // Ảnh của lớp sâu chịu cùng nhòe, bão hòa, độ sáng, sương như khối của lớp. factor là tỉ lệ thu.
     bake(img, profile, factor, blurScale) {
       const canvas = makeCanvas(Math.max(1, Math.round(img.width * factor)), Math.max(1, Math.round(img.height * factor)));

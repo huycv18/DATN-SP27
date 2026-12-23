@@ -4,15 +4,17 @@ Người viết: gd-world, 2026-12-23. Người nhận: Art Lead. Cỡ file, đi
 
 ## 1. Tóm tắt
 
-**Kết luận:** cả danh sách có 60 món. Phải vẽ mới 69 hình và chỉnh lại 17 hình từ hình đã có. Xong đợt 1 thì map bay thử hết khối xám và nhìn ra bãi vỡ của tàu mẹ. Đợt 1 cần 35 hình vẽ mới, vì khối hộp dùng texture chung thay cho hình riêng từng khối.
+**Kết luận:** cả danh sách có 60 món, tạm bỏ 4 món từ 2026-12-23 (ENV-02, 05, 06, 10). Phải vẽ mới 62 hình và chỉnh lại 17 hình từ hình đã có. Xong đợt 1 thì map bay thử hết khối xám và nhìn ra bãi vỡ của tàu mẹ. Đợt 1 cần 28 hình vẽ mới, vì khối hộp dùng texture chung thay cho hình riêng từng khối.
 
 | Đợt | Món có hình | Vẽ mới | Chỉnh lại | Xong thì thấy gì |
 |---|---|---|---|---|
 | 0 | 2 | 3 | 0 | Xác tàu và thiên thạch trên map hết xám. Lead nhìn rồi mới vẽ tiếp |
-| 1 | 31 | 35 | 4 | Map dự phòng hết khối xám, trừ sinh vật và người chơi |
+| 1 | 27 | 28 | 4 | Map dự phòng hết khối xám, trừ sinh vật và người chơi |
 | 2 | 17 | 18 | 6 | Đỡ lặp hình, từng chỗ có nét riêng, node đổi hình khi khai thác, đủ cho map ghép theo seed |
 | 3 | 13 | 13 | 7 | Nội thất Station Cinder |
-| **Cộng** | | 69 | 17 | |
+| **Cộng** | | 62 | 17 | |
+
+**Đổi 2026-12-23, sau khi Lead chốt style nhân vật và cho làm map.** Lời Lead cho map: "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật của các vật thể cấu trúc trong game." Vì vậy bỏ khung lộ, dầm gãy, ống cáp thòng, sàn lưới thủng, và mỗi khối xác tàu chỉ còn tối đa một chỗ vỡ. Lead muốn lấy lại món nào thì mở lại dòng đó. Lý do và cách làm: `../../briefs/dot22-map-boi-canh.md`.
 
 Một món có thể nằm ở nhiều đợt. "Chỉnh lại" là đổi tông, thêm vết nứt hay tắt đèn trên hình đã vẽ, rồi xuất thành file riêng.
 
@@ -20,7 +22,7 @@ Một món có thể nằm ở nhiều đợt. "Chỉnh lại" là đổi tông,
 
 | Nhịp | Món | Vẽ mới | Chỉnh lại | Xong thì thấy gì |
 |---|---|---|---|---|
-| 1A | ENV-01, 02, 04 đến 11, hình b của ENV-07 | 14 | 0 | Nền trời, lớp sâu, xác tàu có mép vỡ. Lúc này map đã nhìn trọn |
+| 1A | ENV-01, 04, 08, 09, 11, hình b của ENV-07 | 7 | 0 | Nền trời, lớp sâu, xác tàu có chỗ vỡ gọn. Lúc này map đã nhìn trọn |
 | 1B | ENV-12 đến 20 | 9 | 3 | Ember, Mooring, Corridor, Cinder |
 | 1C | ENV-21 đến 32 | 12 | 1 | Node, container, Beacon, Cache, ba hazard |
 
@@ -76,13 +78,13 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | Mã | Tên | Lớp | Kiểu hình | Cỡ thật (u) | Cỡ hiện (px, 1080p) | Cỡ file (px) | Vẽ mới | Chỉnh lại | Số lần trên map | Va chạm | Dòng Assets | Mã ART |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ENV-01 | Nền trời | Sky | Nền | Không áp dụng | 1920 x 1080 thấy một lúc | 2880 x 1728. Rìa mở cần tối thiểu 3176 x 1968 | 1 | 0 | 1, đứng sau cả map | Không | 66 | ART-03, mở rộng |
-| ENV-02 | Khoang lộ khung | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 20 khối giữa đường bay | Rắn | 54 | ART-03, mở rộng |
-| ENV-04 | Mép rách | L1 | Mảnh chắp | mép 2, phủ xuống tối đa 1 | 172 x 198 | 352 x 404 | 3 | 0 | Code rải, khoảng 3 u một mảnh | Không | 54 | ART-03, mở rộng |
-| ENV-05 | Dầm gãy | L1 | Mảnh chắp | mép 1, phủ xuống tối đa 1 | 96 x 144 | 200 x 296 | 2 | 0 | Như ENV-04 | Không | 54 | ART-03, mở rộng |
-| ENV-06 | Ống và cáp | L1 | Mảnh chắp | mép 2, phủ xuống tối đa 1 | 172 x 198 | 352 x 404 | 1 | 0 | Như ENV-04, chỉ mép phải | Không | 54 | ART-03, mở rộng |
+| ENV-02 | Khoang lộ khung | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 0, tạm bỏ | 0 | 20 khối giữa đường bay, dùng ENV-03 | Rắn | 54 | ART-03, mở rộng |
+| ENV-04 | Mép rách | L1 | Mảnh chắp | mép 2, phủ xuống tối đa 1 | 172 x 198 | 352 x 404 | 2 | 0 | Tối đa 1 mảnh mỗi khối | Không | 54 | ART-03, mở rộng |
+| ENV-05 | Dầm gãy | L1 | Mảnh chắp | mép 1, phủ xuống tối đa 1 | 96 x 144 | 200 x 296 | 0, tạm bỏ | 0 | 0 | Không | 54 | ART-03, mở rộng |
+| ENV-06 | Ống và cáp | L1 | Mảnh chắp | mép 2, phủ xuống tối đa 1 | 172 x 198 | 352 x 404 | 0, tạm bỏ | 0 | 0 | Không | 54 | ART-03, mở rộng |
 | ENV-08 | Đốt vành tàu mẹ | L4 | Sprite | 16 x 5 x 2 | 1604 x 1287 | 812 x 652 | 1 | 0 | 1 đến 2 mỗi màn, 28 cả map | Không | 66 | ART-03, giữ nguyên |
 | ENV-09 | Tấm vỏ rách | L2, L3 | Sprite | 2,2 x 1,6 x 0,4 | 290 x 236 | 592 x 480 | 1 | 0 | Khoảng 320 ở L2 | Không | 66 | ART-03, giữ nguyên |
-| ENV-10 | Mảnh sàn vỡ | L2, L3 | Sprite | 2 x 1,7 x 0,4 | 283 x 230 | 576 x 472 | 1 | 0 | Khoảng 320 ở L2 | Không | 66 | ART-03, giữ nguyên |
+| ENV-10 | Mảnh sàn vỡ | L2, L3 | Sprite | 2 x 1,7 x 0,4 | 283 x 230 | 576 x 472 | 0, tạm bỏ | 0 | 0, thay bằng ENV-09 và ENV-11 | Không | 66 | ART-03, giữ nguyên |
 | ENV-11 | Bó dầm | L2, L3, L0 | Sprite | 3 x 1 x 0,6 | 306 x 262 | 620 x 532 | 1 | 0 | Khoảng 320 ở L2, cộng một phần của L0 | Không | 66 | ART-03, giữ nguyên |
 | ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 24 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
 | ENV-13 | Cửa khí Ember | L1 | Sprite | 4 x 4 x 1,2 | 611 x 524 | 1232 x 1056 | 1 | 0 | 1, đề xuất tại [-8, 36], trên nóc cao 2,4 u | Không | 57 | ART-05, mở rộng |
@@ -112,13 +114,13 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | Món | Tả hình | Trạng thái và bản |
 |---|---|---|
 | ENV-01 Nền trời | Nền chàm tối phẳng, sao thưa ba cỡ. Tinh vân tím là mảng cứng mép răng cưa, dồn ở góc trên phải. Bóng vành tàu mẹ gãy nằm mờ ở phía trên. Ở Ember người chơi thấy góc dưới trái của tranh, bay ra khu Xa thì thấy góc trên phải. Vì vậy góc dưới trái để yên, chi tiết tăng dần về góc trên phải | 1 tranh. File gốc giữ sao, tinh vân, vành tàu thành ba lớp |
-| ENV-02 Khoang lộ khung | Cùng con tàu với ENV-03 nhưng đã mất lớp vỏ ngoài. Mặt trên: lưới khung sườn vuông, vài ô còn tấm sàn, các ô khác tối và sâu. Mặt bên: cột khung đứng cách đều, giữa các cột là vách trong nhạt hơn vỏ ngoài | Mặt trên, mặt bên |
-| ENV-04 Mép rách | Tấm vỏ bị xé, 3 đến 5 răng nhọn to nhỏ lệch nhau, cong ra ngoài. Mép xé sáng hơn mặt vỏ một bậc. Bản trái và bản phải là hai dáng khác nhau. Bản góc là một mảnh vỏ gập ôm qua đỉnh | Trái 2 u, phải 2 u, góc 0,5 u |
-| ENV-05 Dầm gãy | Đầu một dầm chữ I thò ra khỏi mép khối, gãy vát, kèm một thanh giằng cong. Dáng gọn và thẳng, khác răng nhọn của ENV-04 | Trái 1 u, phải 1 u |
-| ENV-06 Ống và cáp | Hai ống song song chạy theo mép khối, một ống gãy ở giữa. Một bó cáp ba sợi vắt từ ống xuống mặt bên, đầu tua. Không có lõi đồng sáng hay tia lửa, để khác cáp chập ENV-29 | Phải 2 u |
+| ENV-02 Khoang lộ khung (tạm bỏ) | Cùng con tàu với ENV-03 nhưng đã mất lớp vỏ ngoài. Mặt trên: lưới khung sườn vuông, vài ô còn tấm sàn, các ô khác tối và sâu. Mặt bên: cột khung đứng cách đều, giữa các cột là vách trong nhạt hơn vỏ ngoài | Mặt trên, mặt bên |
+| ENV-04 Mép rách | Một vết gãy lớn, 2 đến 3 cạnh thẳng gãy góc, không răng cưa, không dây hay khung thò ra. Mép gãy sáng hơn mặt vỏ một bậc. Bản trái và bản phải là hai dáng khác nhau | Trái 2 u, phải 2 u |
+| ENV-05 Dầm gãy (tạm bỏ) | Đầu một dầm chữ I thò ra khỏi mép khối, gãy vát, kèm một thanh giằng cong. Dáng gọn và thẳng, khác răng nhọn của ENV-04 | Trái 1 u, phải 1 u |
+| ENV-06 Ống và cáp (tạm bỏ) | Hai ống song song chạy theo mép khối, một ống gãy ở giữa. Một bó cáp ba sợi vắt từ ống xuống mặt bên, đầu tua. Không có lõi đồng sáng hay tia lửa, để khác cáp chập ENV-29 | Phải 2 u |
 | ENV-08 Đốt vành tàu mẹ | Một đốt của vành tàu mẹ khổng lồ: thân dầm dày, ba xương sườn ngang, một mảng vỏ còn dính. Hai đầu gãy lởm chởm để đặt nối tiếp mà không cần khớp. Chỉ cần mảng khối, vì code sẽ làm nhòe và tối | 1 đốt. Lặp, lật ngang và nghiêng nhẹ để ra cung vành |
 | ENV-09 Tấm vỏ rách | Một mảnh vỏ vỡ rời, dáng đa giác lệch 5 đến 6 cạnh, viền gãy cả vòng, một góc cong lên. Không có hai cạnh song song, để không nhìn ra gạch lát sàn. Mặt trên trống và nhẵn vì đây là chỗ nhận bóng của người chơi | 1 |
-| ENV-10 Mảnh sàn vỡ | Một mảnh sàn lưới bị xé, dáng gần tam giác, viền gãy, thủng một lỗ lớn lệch tâm nhìn xuyên xuống vực. Một cạnh còn hai đoạn ống ngắn thò ra. Khác ENV-09 ở lỗ thủng và mặt lưới | 1 |
+| ENV-10 Mảnh sàn vỡ (tạm bỏ) | Một mảnh sàn lưới bị xé, dáng gần tam giác, viền gãy, thủng một lỗ lớn lệch tâm nhìn xuyên xuống vực. Một cạnh còn hai đoạn ống ngắn thò ra. Khác ENV-09 ở lỗ thủng và mặt lưới | 1 |
 | ENV-11 Bó dầm | Hai dầm chữ I bắt chéo nhau thành góc hẹp, một dây cáp quấn quanh chỗ giao. Dáng dài và mảnh, đọc được khi tô đen hết, vì ở L0 gần như chỉ còn bóng | 1 |
 | ENV-12 Vỏ trạm Ember | Họ Seed Station, lấy vật liệu từ ảnh K02 đã duyệt: tấm vỏ lớn xám ấm, sạch, mép bo, khe ghép mảnh. Mặt trên: tấm lục giác lớn, vài nắp kỹ thuật nhỏ. Mặt bên: vỏ nhẵn, mỗi 4 u một ô đèn nhỏ màu ấm. Sạch và lành, đối lập hẳn với ENV-03 | Mặt trên, mặt bên |
 | ENV-13 Cửa khí Ember | Vành cửa khí tròn dày gắn nửa chìm trên nóc vỏ, có mái che nhô về phía đông. Cửa quay về hướng khuất camera, nên người chơi chỉ thấy lưng vành, nóc mái và ánh đèn ấm hắt ra ở mép trên phải | 1 |
@@ -212,7 +214,7 @@ Chờ greybox mốc 2 bay được rồi mới vẽ. Thêm một hình chỉnh l
 | ENV-45 Sàn khoang Cinder | Sàn khoang Seed Station: ô 2 u, rãnh thoát, ít hoa văn. Bản b thủng một lỗ lớn, thấy L3 và L4 bên dưới | a nguyên, b thủng |
 | ENV-46 Vách khoang Cinder | Vách trong dày 0,4 u, cao 1,2 u. Mặt bên: tấm ốp nhạt, một gờ tay vịn ngang, một ô bảng điện tắt mỗi 4 u. Mặt trên: lõi vách bị cắt, hai mép sáng | Mặt trên, mặt bên |
 | ENV-47 Khoang sập kín | Mặt trên lấy của ENV-18, mặt bên lấy của ENV-46 | Dùng lại |
-| ENV-48 Vách sập có khe, C4 | Mặt bên: tấm vách và dầm đổ chồng, giữa có khe nứt dọc lọt ánh đèn của buồng bên kia. Mặt trên lấy của ENV-02 | Chỉ vẽ mặt bên |
+| ENV-48 Vách sập có khe, C4 | Mặt bên: tấm vách và dầm đổ chồng, giữa có khe nứt dọc lọt ánh đèn của buồng bên kia. Mặt trên lấy của ENV-03 | Chỉ vẽ mặt bên |
 | ENV-49 Cửa D1, D2, D3 | Cánh cửa trượt hai tấm khép ở giữa, sọc gờ ngang, ổ khóa tròn chỗ khép. Trụ cửa là cột vuông có đèn trạng thái, đứng hai bên và ở lại khi cửa mở | Cánh đóng và trụ (mới), cánh có ổ cấp nguồn cho D1 (chỉnh). D2 rung thì code làm |
 | ENV-50 Cửa ra The Wake | Hai trụ của ENV-49, ở giữa để trống nhìn ra không gian | Dùng lại |
 | ENV-51 Buồng ngủ đông | Kén nằm bo tròn, nắp kính một phần ba phía đầu, bảng nhịp tim bên hông. Biển tên để trống, chữ do game đặt | Còn chạy (mới), đã tắt (chỉnh) |
@@ -246,12 +248,12 @@ Lead cho thử rìa map mở ở bắc, nam và hai bên trạm (GD-095, `briefs
 | Bộ | Dùng cho | Hình vẽ mới | Vì sao tách hay gộp |
 |---|---|---|---|
 | ENV-03 Vỏ tàu mẹ | Vách, khối góc, Rạn vụn | 2 | Cùng một con tàu. Rạn vụn khác đi nhờ đá xếp trên nóc |
-| ENV-02 Khoang lộ khung | Khối đứng giữa đường bay | 2 | Người chơi bay sát loại này nhất, nên cần khác vách |
+| ENV-02 Khoang lộ khung | Tạm bỏ, khối giữa đường bay dùng ENV-03 | 0 | Khung lộ trái lời Lead giảm đổ nát. Hai loại khối cùng luật va chạm nên không mất thông tin chơi |
 | ENV-12 Vỏ Ember | Station Ember | 2 | Mốc cố định, phải sạch và ấm |
 | ENV-18 Vỏ Cinder | Station Cinder nhìn từ ngoài | 0, chỉnh lại 2 | Cùng họ với Ember nên lấy lại hình |
 | ENV-41 Vách đá | Ba khối đá hình hộp ở G-M05 | 1, chỉnh lại 1 | Xem mục 4.3 |
 
-Muốn bớt nữa thì gộp ENV-02 vào ENV-03, bớt 2 hình. Khi đó khối giữa đường và vách trông giống nhau.
+Ở bảng 4.2, mọi khối ghi cột ENV-02 dùng hình ENV-03 cho tới khi Lead mở lại ENV-02.
 
 ### 4.2 Bảng gán vật cản
 
@@ -312,19 +314,17 @@ G-M05 không có trong map dự phòng nên việc này để đợt 2.
 
 ### 4.4 Mảnh chắp gắn vào đâu
 
-Sáu hình, cách gắn theo quy cách mục 3b. Mép phải dài gấp hơn hai lần mép trái (600 u so với 269 u trên map dự phòng), nên mép phải có ba hình, mép trái hai, góc một.
+Hai hình của ENV-04, một cho mép trái, một cho mép phải, cách gắn theo quy cách mục 3b. Mỗi khối tối đa một mảnh. ENV-05 và ENV-06 tạm bỏ.
 
 | Mảnh | Trái | Phải | Góc | Gắn vào | Không gắn vào |
 |---|---|---|---|---|---|
-| ENV-04 Mép rách | Có | Có | Có | ENV-03, ENV-02, ENV-18, Rạn vụn | Ember |
-| ENV-05 Dầm gãy | Có | Có | | Ưu tiên ENV-02, rồi ENV-03 | Ember, Cinder |
-| ENV-06 Ống và cáp | | Có | | ENV-03, ENV-02, ENV-18 | Ember |
+| ENV-04 Mép rách | Có | Có | | ENV-03, ENV-18, Rạn vụn | Ember |
 
 ### 4.5 Loại khối của greybox và món tương ứng
 
 | Khối trong mô tả greybox mục 3 | Món |
 |---|---|
-| `Wreck` | ENV-03, riêng khối giữa đường ENV-02, cọc neo ENV-15, vỏ Cinder ENV-18 |
+| `Wreck` | ENV-03, cọc neo ENV-15, vỏ Cinder ENV-18 |
 | `Asteroid` | ENV-07, riêng khối hộp ENV-41 |
 | Vỏ trạm Ember | ENV-12, cửa khí ENV-13 |
 | Rạn vụn | ENV-33 |

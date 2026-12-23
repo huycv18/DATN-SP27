@@ -106,8 +106,10 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
       }
       return null;
     },
+    // Khai danh sách rỗng cho một khóa ("AN-EMBER:V1:trim": []) là khối đó không gắn mảnh nào.
     trims(keys, edge) {
       for (const key of keys) {
+        if (key && use[`${key}:trim`]?.length === 0) return [];
         const list = key ? listOf(`${key}:trim`).filter((e) => e.type === 'trim' && e.edge === edge) : [];
         if (list.length) return list;
       }
@@ -193,8 +195,12 @@ export function trimLayout(length, list, spacing, random, reserve = 0) {
 // Mảnh góc choán mỗi mép tối đa chừng này u.
 export const CORNER_REACH = 0.5;
 
-// Mảnh chắp của một khối hộp thẳng lưới: mép trái (mặt -X), mép phải (mặt -Z), góc -X -Z.
-// Trả [{ entry, x, z }] trên mép trên. Vị trí và kiểu lấy từ băm mã vật, không đụng ctx.rng.
+// Lớp sâu (L2, L3, L4) được lật ngang để một hình ra hai dáng. Lấy từ băm mã mảnh, không đụng ctx.rng.
+export const mirrored = (id) => createRng(hashSeed(0, `flip:${id}`))() < 0.5;
+
+// Mảnh chắp của một khối hộp thẳng lưới, tối đa một mảnh mỗi khối (ENV-04).
+// Ứng viên ở mép trái (mặt -X), mép phải (mặt -Z), góc -X -Z, chọn một theo băm mã vật, không đụng ctx.rng.
+// Trả [] hoặc [{ entry, x, z }] trên mép trên.
 export function boxTrims(store, keys, id, poly, proj = DEFAULT_PROJECTION) {
   const xs = poly.map((p) => p[0]);
   const zs = poly.map((p) => p[1]);
@@ -207,17 +213,10 @@ export function boxTrims(store, keys, id, poly, proj = DEFAULT_PROJECTION) {
   const seeLeft = proj.facing(-1, 0);
   const seeRight = proj.facing(0, -1);
   const corners = seeLeft && seeRight ? store.trims(keys, 'corner') : [];
-  let reserve = 0;
-  if (corners.length && Math.min(dx, dz) >= CORNER_REACH) {
-    out.push({ entry: corners[Math.floor(random() * corners.length)], x: x0, z: z0 });
-    reserve = CORNER_REACH;
-  }
+  if (corners.length && Math.min(dx, dz) >= CORNER_REACH) out.push({ entry: corners[Math.floor(random() * corners.length)], x: x0, z: z0 });
   const left = seeLeft ? store.trims(keys, 'left') : [];
   const right = seeRight ? store.trims(keys, 'right') : [];
-  // Mảnh xa camera vẽ trước.
-  if (left.length) for (const t of trimLayout(dz, left, store.spacing, random, reserve).reverse()) out.push({ entry: t.entry, x: x0, z: z0 + t.at });
-  if (right.length) for (const t of trimLayout(dx, right, store.spacing, random, reserve).reverse()) out.push({ entry: t.entry, x: x0 + t.at, z: z0 });
-  // Mảnh góc vẽ sau cùng vì gần camera nhất.
-  if (reserve) out.push(out.shift());
-  return out;
+  if (left.length) for (const t of trimLayout(dz, left, store.spacing, random)) out.push({ entry: t.entry, x: x0, z: z0 + t.at });
+  if (right.length) for (const t of trimLayout(dx, right, store.spacing, random)) out.push({ entry: t.entry, x: x0 + t.at, z: z0 });
+  return out.length ? [out[Math.floor(random() * out.length)]] : out;
 }

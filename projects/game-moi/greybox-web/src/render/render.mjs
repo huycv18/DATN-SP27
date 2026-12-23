@@ -7,7 +7,7 @@ import { footprint, screenBox, sortScene, shadowParams, blendReceiver, pointInPo
 import { flat, path, prism, cylinder, solid, ring, screenPoly } from './khoi.mjs';
 import { buildDecor, bakeVariant, bakeShadow, pieceAt } from './lop.mjs';
 import { shadowProfile, shapeOf, scatterRadius, shapePoly } from './bang.mjs';
-import { PX_PER_U, basePoint, fitScale, spriteBox, boxTrims } from './anh.mjs';
+import { PX_PER_U, basePoint, fitScale, spriteBox, boxTrims, mirrored } from './anh.mjs';
 import { createPainter } from './dan.mjs';
 import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
@@ -179,21 +179,24 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   // Mảnh của một lớp đang nằm trong màn.
   // Sprite của một mảnh lớp sâu: ảnh nếu có khai cho lớp, không thì khối nướng sẵn.
+  // Mảnh đặt tay (sàn bến) không lấy ảnh chung của lớp. L2, L3, L4 lật ngang theo mã mảnh, L0 thì không.
   function layerSprite(name, layer, piece) {
-    const entry = findImage([name], { id: piece.id, types: ['sprite'] });
+    const entry = piece.landmark ? null : findImage([name], { id: piece.id, types: ['sprite'] });
     if (!entry) return layer.sprites.get(piece.variant);
     layer.baked ??= new Map();
     let baked = layer.baked.get(entry);
     if (!baked) {
       const canvas = painter.bake(entry.img, layer.profile, (layer.res * PX_PER_U) / entry.pxPerU, layer.res);
-      layer.baked.set(entry, baked = { canvas, fill: painter.opaqueShare(entry.img), sprites: new Map() });
+      layer.baked.set(entry, baked = { canvas, fill: painter.opaqueShare(entry.img), faces: [] });
     }
-    let sprite = baked.sprites.get(piece.variant);
+    const side = name !== 'L0' && mirrored(piece.id) ? 1 : 0;
+    const face = (baked.faces[side] ??= { canvas: side ? painter.mirror(baked.canvas) : baked.canvas, sprites: new Map() });
+    let sprite = face.sprites.get(piece.variant);
     if (!sprite) {
       // Tâm chân đế của mảnh lớp sâu là tâm mặt trên.
       const box = spriteBox(entry, 0, 0, fitScale(entry.base, piece.variant.ext));
-      sprite = { canvas: baked.canvas, fill: baked.fill, ox: -box.x0, oy: -box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 };
-      baked.sprites.set(piece.variant, sprite);
+      sprite = { canvas: face.canvas, fill: baked.fill, ox: -box.x0, oy: -box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 };
+      face.sprites.set(piece.variant, sprite);
     }
     return sprite;
   }

@@ -226,13 +226,15 @@ Driftlife lúc chơi (Dev 1, 2026-12-23), chỉ nhận `sprite`:
 | Hướng nhìn | Không lật ngang. Dấu chỉ hướng vẫn vẽ đè |
 | Đè lên hình | Vòng đỏ lúc ra đòn, tên, thanh HP, dấu trạng thái. Hào quang ban đêm ở dưới như với khối |
 
+Hình của L2, L3, L4 được lật ngang theo hàm băm mã mảnh, L0 thì không. Sàn bến (`LM-AIRLOCK`) không lấy hình chung của L2.
+
 Một khóa có thể trỏ cả `sprite` lẫn `block`. Vật tròn chỉ lấy hình `sprite`, vật hộp ưu tiên `block`. Cần vậy vì G-M05 có ba khối `Asteroid` hình hộp.
 
 Cách vẽ kiểu `block`: camera orthographic nên mỗi mặt hộp hiện thành hình bình hành, khớp đúng một phép affine. Dùng `createPattern` với `setTransform` cho mặt trên và hai mặt bên thấy được, lặp theo u. Mặt bên neo ở mép trên, cắt phía dưới. Nhân sáng 1, 0,82 (trái), 0,56 (phải). Vật tròn khai kiểu `block` thì bỏ qua, vẽ khối cũ. Khoét lỗ khi che người và thứ tự vẽ giữ nguyên.
 
 Mỗi khối lệch điểm bắt đầu của texture, để 104 khối không lặp giống nhau (Art Lead yêu cầu, GDM duyệt 2026-12-23). Mặt trên lệch theo cả hai chiều, mỗi mặt bên chỉ lệch theo chiều ngang. Lệch theo nấc 0,5 u, lấy từ hàm băm mã khối, không gọi `ctx.rng`. Cùng một khối luôn ra cùng một kiểu, qua mọi lần tải trang.
 
-Cách vẽ kiểu `trim` (GDM đưa vào đợt 1): `edge` là `left` (mặt -X), `right` (mặt -Z) hoặc `corner` (góc -X -Z). Điểm neo nằm trên mép trên của khối, giữa đoạn dài `base.len`, với `corner` là đúng đỉnh góc. Rải dọc mép, trung bình `trimSpacing` u một mảnh, vị trí và kiểu lấy từ hàm băm mã vật. Không để hai mảnh chồng nhau hay thò quá đầu mép. Mép ngắn hơn `base.len` thì bỏ. Khối có `rotDeg` khác 0 thì bỏ. Vẽ ngay sau khối của nó, trong cùng lượt sắp thứ tự và cùng lỗ khoét khi che người. Thiếu mảnh thì khối vẫn vẽ bình thường.
+Cách vẽ kiểu `trim` (GDM đưa vào đợt 1): `edge` là `left` (mặt -X), `right` (mặt -Z) hoặc `corner` (góc -X -Z). Điểm neo nằm trên mép trên của khối, giữa đoạn dài `base.len`, với `corner` là đúng đỉnh góc. Mỗi khối tối đa một mảnh (2026-12-23, theo `object-nen-va-map.md` mục 4.4), mép, vị trí và kiểu lấy từ hàm băm mã vật. Không thò quá đầu mép. Khai danh sách rỗng cho một khối (`"AN-EMBER:V1:trim": []`) thì khối đó không gắn mảnh nào, hai khối của Ember đang khai như vậy. Mép ngắn hơn `base.len` thì bỏ. Khối có `rotDeg` khác 0 thì bỏ. Vẽ ngay sau khối của nó, trong cùng lượt sắp thứ tự và cùng lỗ khoét khi che người. Thiếu mảnh thì khối vẫn vẽ bình thường.
 
 Nghiệm thu: ca thiếu bảng, thiếu file, ảnh hỏng, vật xoay lệch lưới, F9 đủ ba kiểu, dấu vết mô phỏng giống nhau khi có và không có ảnh, thời gian vẽ trước và sau.
 

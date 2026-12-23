@@ -9,23 +9,22 @@ Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài li�
 
 ## 0. Trạng thái 2026-12-23, đọc mục này trước khi nhận việc
 
-Ghi để đổi tài khoản không mất việc. Chi tiết quyết định ở `DECISIONS.md`, bảng việc ở `BACKLOG.md` (ART-26 đến ART-35). Chưa commit gì. Nhiều ảnh nằm trong `.gitignore`, chỉ có trên laptop G15.
+Ghi để đổi tài khoản không mất việc. Chi tiết quyết định ở `DECISIONS.md`, bảng việc ở `BACKLOG.md` (ART-26 đến ART-38). Chưa commit gì. Nhiều ảnh nằm trong `.gitignore`, chỉ có trên laptop G15.
 
 | Việc | Trạng thái | File | Bước tiếp |
 |---|---|---|---|
-| Niamh, màu | Lead chốt ("Chốt màu Niamh") | `C/05-nhan-vat/art-31/niamh.png`, `.psd`, `.pcraft` | Gom file nguồn cuối theo `quy-cach-file-giao.md`, xóa một chấm đen dưới nét ở lọn tóc trái |
-| Niamh, nét manga | Lead duyệt lượt 2 ("Đủ") | `C/05-nhan-vat/art-35/niamh/niamh-manga-2.png`, `net-manga-2.vectorcraft` | Dùng làm chuẩn |
-| Việt, màu | Lead chốt ("Chốt cặp này") | `C/05-nhan-vat/art-33/viet.png`, `.psd`, `.vectorcraft`, `cap.png` | Gom file nguồn cuối |
-| Việt, nét manga | Lead chốt ("Chốt cặp này") | `C/05-nhan-vat/art-35/viet/`, `art-35/cap-manga.png` | Khi gom file nguồn thì bỏ các vạch ngắn cũ không có điểm neo ở đùi, ống quần, mũi ủng |
-| Map thử (ART-34) | Có khung thử, đang dừng, chờ Lead duyệt | `C/06-moi-truong/art-34/ghep-thu.png`, `giao/`, `nguon/` | Kiểm mở lại file gốc ENV-03, ENV-07. Nền trời dùng bản b |
-| Map hàng loạt | Chưa mở | `projects/game-moi/ban-giao/art/object-nen-va-map.md` | Sau khi Lead duyệt map thử. Mỗi lúc một phiên |
-| Poster (ART-30) | Dừng ở ba phác | `C/12-poster/` | Sau map. Dùng logo của Lead, cần file logo lớn hơn |
+| Niamh, đồ trạm | Lead chốt cả màu và nét manga, đã gộp một file (ART-36) | `C/05-nhan-vat/art-36/niamh.pcraft`, `.psd`, `.png` | Xong |
+| Việt, đồ trạm | Lead chốt, đã gộp nét manga (ART-36), đang thu nhỏ cổ theo lời Lead | `C/05-nhan-vat/art-36/viet.vectorcraft`, `.psd`, `.png` | Gửi Lead ảnh so cổ, rồi cập nhật `file-craft/` ở gốc repo |
+| Đồ EVA hai người (ART-38) | Đang làm mẫu đồ | `C/05-nhan-vat/art-38/` | Lead gật thì chạy ART-26, rồi hoàn thiện |
+| Khung chuẩn map (ART-37) | Chưa vẽ, thay ART-34 | Brief `projects/the-novent/brief-art-37-khung-chuan-map.md` | Chạy sau ART-26 và ART-38 chặng 2. Nền trời dùng bản b |
+| Map hàng loạt | Chưa mở | `projects/the-novent/xep-viec-map.md` | Sau khi Lead gật khung chuẩn. Mỗi lúc một phiên |
+| Poster (ART-30) | Có ba phác bố cục vòng 3 do GDM dựng, thay ba phác GPT vòng 2, chờ Lead chọn | `C/12-poster/art-30/vong-3/` | Vẽ bản thật sau ART-37: người theo ART-38, xác tàu theo ART-37, nét theo `luat-di-net.md`, khổ in theo `brief-art-30-poster.md` bước 2 |
 | Logo | Lead chốt bản của Lead | `C/08-ui-art/logo/lead/the-novent-logo.png` | Đã giao Tech Lead |
-| Hình ba góc để dựng 3D (ART-26) | Chưa vẽ | `projects/the-novent/yeu-cau-art-26-hinh-dung-3d.md` | Mở được, làm Việt trước, có bản đội mũ |
+| Hình ba góc để dựng 3D (ART-26) | Chưa vẽ | `projects/the-novent/yeu-cau-art-26-hinh-dung-3d.md` | Chạy ngay khi Lead gật mẫu đồ EVA, Việt rồi Niamh |
 
 **Luật đang dùng:** `projects/the-novent/luat-di-net.md` (nét), `brief-art-28-vong-2.md` (tô), `huong-style-moi.md` mục Vật thể cấu trúc (map), `quy-cach-file-giao.md` (file giao).
 
-**Cách làm Lead đã nói:** Art Lead không tự vẽ, chỉ giao và soi. Vẽ bằng VectorCraft, PhotoCraft, không gen thẳng làm hình giao. Có ảnh là gửi Lead xem. Tiết kiệm token: một phiên vẽ một lúc, mỗi bản tự soi một lần.
+**Cách làm Lead đã nói:** Art Lead không tự vẽ, chỉ giao và soi. Vẽ bằng VectorCraft, PhotoCraft, không gen thẳng làm hình giao. Có ảnh là gửi Lead xem. Tiết kiệm token: một phiên vẽ một lúc, mỗi bản tự soi một lần. Phiên GPT do Art Lead quản lý từ 2026-12-24, chỉ dùng cho phác và tham khảo, tối đa 2 phiên con chạy cùng lúc.
 
 ## 1. Game trong 5 dòng
 

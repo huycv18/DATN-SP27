@@ -25,3 +25,6 @@ Lead, 2026-12-23: "chốt được style như thế rồi gen các Assets Map, B
 2. Đổi màu một bộ phận và tắt một lớp nét, xuất thử: chỉ bộ phận đó đổi, dưới nó không có lỗ trống ngoài ý.
 3. Xuất lại PNG từ file gốc, trùng với PNG giao.
 4. Ghi vào `ghi-chu.md`: đã thử lớp nào, lớp nào còn là ảnh điểm.
+
+## Gom về một chỗ cho Lead
+Art Leader soát xong thì sửa dòng tương ứng ở `../file-craft/danh-sach.json` và chạy `gom.mjs` theo README cùng thư mục. Phiên vẽ không tự ghi vào `file-craft/`.

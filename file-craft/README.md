@@ -1,0 +1,51 @@
+# File mở được bằng PhotoCraft, VectorCraft, FigCraft
+
+Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho bộ Craft. Ở đây chỉ có bản mới nhất, mỗi phần mềm một thư mục.
+
+- **Đây là bản chép.** File gốc nằm ở cột cuối, không bị dời.
+- **Sửa thẳng ở đây được.** Lệnh gom không ghi đè bản đã sửa tay. Sửa xong thì nhắn Art Lead (hình) hoặc GDM (UI) để đưa ngược về file gốc.
+- File hình không lên GitHub vì repo công khai, chỉ có trên laptop G15.
+- `.psd` không gom vào đây. Cần thì lấy ở cạnh file gốc.
+
+<!-- bang -->
+
+### PhotoCraft
+
+| File | Là gì | Tình trạng | File gốc |
+|---|---|---|---|
+| [nhan-vat-niamh.pcraft](PhotoCraft/nhan-vat-niamh.pcraft) | Niamh, đồ trạm, đã gộp nét manga. Lớp màu, bóng, nét là ảnh điểm | Đã chốt | `art/C/05-nhan-vat/art-36/niamh.pcraft` |
+| [map-env-01-nen-troi-a.pcraft](PhotoCraft/map-env-01-nen-troi-a.pcraft) | Nền trời, hình a | Bản thử | `art/C/06-moi-truong/art-34/nguon/ENV-01_a.pcraft` |
+| [map-env-01-nen-troi-b.pcraft](PhotoCraft/map-env-01-nen-troi-b.pcraft) | Nền trời, hình b | Bản thử, khung chuẩn dùng hình này | `art/C/06-moi-truong/art-34/nguon/ENV-01_b.pcraft` |
+| [logo-the-novent.png](PhotoCraft/logo-the-novent.png) | Logo Lead gửi, đã tách nền. Ảnh phẳng, chưa có lớp | Đã chốt | `art/C/08-ui-art/logo/lead/the-novent-logo.png` |
+
+### VectorCraft
+
+| File | Là gì | Tình trạng | File gốc |
+|---|---|---|---|
+| [nhan-vat-viet.vectorcraft](VectorCraft/nhan-vat-viet.vectorcraft) | Việt, đồ trạm, đã gộp nét manga. Toàn vector, chia lớp theo bộ phận | Đã chốt. Cổ đã thu 20%, chờ Lead chọn 20% hay 30% | `art/C/05-nhan-vat/art-36/viet.vectorcraft` |
+| [nhan-vat-niamh-net-manga.vectorcraft](VectorCraft/nhan-vat-niamh-net-manga.vectorcraft) | Nét manga của Niamh dạng vector. File PhotoCraft đã có sẵn nét này ở dạng ảnh điểm | Đã chốt | `art/C/05-nhan-vat/art-36/niamh-net-manga.vectorcraft` |
+| [nhan-vat-niamh-mang-bong.vectorcraft](VectorCraft/nhan-vat-niamh-mang-bong.vectorcraft) | Đường bóng và highlight của Niamh dạng vector | Đã chốt | `art/C/05-nhan-vat/art-31/nguon/mang-bong.vectorcraft` |
+| [map-env-03-vo-tau-mat-tren.vectorcraft](VectorCraft/map-env-03-vo-tau-mat-tren.vectorcraft) | Vỏ tàu, texture mặt trên | Bản thử, ART-37 sẽ vẽ lại | `art/C/06-moi-truong/art-34/nguon/ENV-03_top_a.vectorcraft` |
+| [map-env-03-vo-tau-mat-ben.vectorcraft](VectorCraft/map-env-03-vo-tau-mat-ben.vectorcraft) | Vỏ tàu, texture mặt bên | Bản thử, ART-37 sẽ vẽ lại | `art/C/06-moi-truong/art-34/nguon/ENV-03_side_a.vectorcraft` |
+| [map-env-07-thien-thach-a.vectorcraft](VectorCraft/map-env-07-thien-thach-a.vectorcraft) | Thiên thạch, hình a | Bản thử, ART-37 đi lại nét | `art/C/06-moi-truong/art-34/nguon/ENV-07_a.vectorcraft` |
+| [poster-phac-a-binh-oxy.vectorcraft](VectorCraft/poster-phac-a-binh-oxy.vectorcraft) | Poster, phác A: bình Oxy | Phác, chờ Lead chọn | `art/C/12-poster/art-30/vong-3/phac-a-binh-oxy.vectorcraft` |
+| [poster-phac-b-ham-tau.vectorcraft](VectorCraft/poster-phac-b-ham-tau.vectorcraft) | Poster, phác B: hàm tàu | Phác, chờ Lead chọn | `art/C/12-poster/art-30/vong-3/phac-b-ham-tau.vectorcraft` |
+| [poster-phac-c-khe-troi.vectorcraft](VectorCraft/poster-phac-c-khe-troi.vectorcraft) | Poster, phác C: khe trời | Phác, chờ Lead chọn | `art/C/12-poster/art-30/vong-3/phac-c-khe-troi.vectorcraft` |
+
+### FigCraft
+
+| File | Là gì | Tình trạng | File gốc |
+|---|---|---|---|
+| [ui-the-novent.figcraft](FigCraft/ui-the-novent.figcraft) | UI đợt 1: component, HUD, màn mở đầu, Cargo | Chờ Lead duyệt | `projects/game-moi/ban-giao/figcraft/the-novent-ui.figcraft` |
+
+<!-- het bang -->
+
+## Thêm hoặc cập nhật
+
+Có file gốc mới hoặc bản mới thay bản cũ: sửa `danh-sach.json`, rồi chạy trong Git Bash ở gốc repo:
+
+```
+ELECTRON_RUN_AS_NODE=1 "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe" file-craft/gom.mjs
+```
+
+Chỉ đưa vào bản đang dùng. Lượt cũ và bản Lead đã bỏ thì không đưa. Đổi nguồn của một dòng thì giữ nguyên `ten`, file cũ được thay tại chỗ.
