@@ -76,3 +76,42 @@ Trạng thái: GDM duyệt 2026-12-24. `c3-ngu-dong.png` cũ giữ để tra.
 - Hòm SLV-111 dời bằng code về (14, 9,5), dài 1 u, theo `map.md` 6.5 và ENV-52. Ảnh sinh đặt ở (10,5, 11,45) và to 1,3 lần. Đo lại trên tờ cuối: (14,15, 9,66). `khung/c3-v2.png` đã sửa theo chỗ mới, khung dùng lúc sinh ảnh giữ ở `khung/c3-v2-luot-1.png`.
 - GDD chưa ghi, hình tự đặt: đoạn sập trên tường đông Y 3 đến 9. GDD ghi C4 là khối 2 x 12 u, tức sập hết tường đông.
 - Sửa nốt 2026-12-24: xóa sao nền trong vùng chữ của tờ C3 (`bo_sao`). Chấm ở dòng "D2, mở từ C1.8" của tờ ba khu là đoạn đường nối lòi ra sau chữ, không phải sao, đã ngắt đường ở chỗ chữ.
+
+## C2 (ART-45, 2026-12-24)
+
+Trạng thái: GDM duyệt 2026-12-24, giữ trụ cắm nguồn cạnh D1.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c2-hanh-lang.png` | Hành lang 32 x 12 u, lối từ C1, lối sang C3, D1 và D2 đóng, B3, hòm SLV-111, hai mảnh trôi H01, sáu Driftmoth, hai mảnh SLV-101, Việt 1 u, ô cỡ thật 108 px mỗi u | 4/4, ảnh AI |
+
+- Vẽ hai nửa chồng mép 4 u để giữ nét, ghép ở đường nối sàn x = 24. Lượt 3 vẽ hai mảnh trôi. Lượt 4 vẽ lại riêng cửa D2 vì vết lồi ở lượt 1 phình quá to.
+- Đo lại trên ảnh sinh: khung C3 lệch tối đa 0,12 u, D1 0,16 u, trụ nguồn 0, D2 0,18 u (ngưỡng 0,3 u). `ghep_c2.py` tự đo mỗi lần chạy, số px đọc bằng mắt trên ảnh. Vật ghép bằng code đúng tọa độ khung 05.
+- Chạy lại: `khung_c2.py` dựng khung, prompt ở `prompt/p-c2-*.txt`, ref là `khung/c2-*.png`, `gen/c6-v2-a-1.png`, `gen/c1-v2-a-1.png`. `ghep_c2.py` ghép tờ. `soi_khung.py` chồng nét khung lên ảnh sinh để soi lệch.
+- B3 vẽ tắt: GDD ghi B3 chỉ bật khi D2 đã mở (PROPOSED).
+- GDD chưa ghi, hình tự đặt: hình hai cửa, trụ nguồn cạnh D1 ở (34,1, 11,7) để cắm Bộ kích nguồn, vết lồi ở D2, chỗ phế liệu và Driftmoth.
+- Còn sai: ở cỡ 108 px mỗi u nền phòng hơi mềm vì ảnh sinh chỉ khoảng 52 px mỗi u, riêng cửa D2 nét hơn.
+
+## C5, C7, C3 bản 3 và tờ cả trạm (ART-45, 2026-12-24)
+
+Trạng thái: chưa duyệt, chờ Art Lead soi.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c5-ngu-dong-phai.png` | Phòng 14 x 12 u, D1 mở nhìn từ trong, buồng của Linh, buồng tắt (M2), hòm BPR-112, vách sập C4, Việt 1 u, ô cỡ thật | 1/4, ảnh AI |
+| `c7-khoang-lai.png` | Phòng 8 x 24 u, cửa từ C6 mở, bàn lái, hai ghế (một đổ), cửa sổ mũi, khe M3, khe V1, B2, hòm SLV-111, Việt 1 u, ô cỡ thật | 2/4, ảnh AI |
+| `c3-ngu-dong-v3.png` | C3 bản 2 thay hòm nâu bằng `ic_slv111_hom_seed.png`, dài 1,1 u, ánh lọt khe nứt C4 đổi sang hổ phách | 0, bằng code |
+| `cinder-bay-khu.png` | Cả trạm 64 x 24 u, 2560x1440, 28,5 px mỗi u, hai khối sập, tên khu, tên cửa, thứ tự ba khu | 0, ghép bằng code |
+
+- C7 lượt 1 vẽ ghế như khối hộp, lượt 2 vẽ lại riêng hai ghế. Hai trụ cửa C7 hạ về màu thép sẫm bằng code cho khớp cửa ở C6.
+- Buồng của Linh (`vat_buong.py`): lấy buồng chạy đã duyệt ở C3, đổi đèn sang hổ phách, ghép hình Linh đã duyệt ở `../nguoi/nam-buong-ingrid-linh.png` vào sau kính. Không sinh ảnh.
+- Màu đèn đã chốt (Art Lead báo 2026-12-24): đèn trong xác tàu hổ phách, thưa, có cái tắt. Đèn trắng sáng đều chỉ cho trạm Ember. Đã áp: khe nứt C4, buồng Linh, đèn tường C7 (Y 20,5 sáng, Y 3 tắt, vẽ bằng code). C5 không thêm đèn tường để buồng Linh là chỗ sáng chính.
+- Đo lại bằng máy (`do()` trong `ghep_c57.py`, ngưỡng 0,3 u): C5 lệch tối đa 0,15 u, C7 0,08 u. Độ khớp nét 0,28 tới 0,70, thấp nhất ở trụ trái D1, chỗ đó đã soi thêm bằng nét khung chồng. Vật ghép bằng code đúng tọa độ khung 05.
+- Tờ cả trạm vẽ mọi cửa lúc đã mở nên không phải một thời điểm trong game: Scrapmaw còn sống mà cửa C7 đã mở. Tường thấp của phòng sau che tường cao của phòng trước, nên chân bám trên tường đông C6 và cửa C7 đóng không thấy ở tờ này.
+- Chạy lại: `khung_c57.py` dựng khung, prompt ở `prompt/p-c5.txt`, `prompt/p-c7.txt`, `prompt/p-c7-ghe.txt`, `gen45.sh` sinh ảnh, `ghep_c57.py` ghép C5 và C7, `ghep_bay_khu.py` ghép cả trạm. C3 bản 3: gọi `c3(gen/c3-v2-a-1.png, 3)` trong `ghep_c1_v2.py`.
+- GDD chưa ghi, hình tự đặt: cửa sổ mũi ở tường đông C7, bàn lái ở (62,9, 13), hình máy liên lạc ở M3, đế tròn ở V1, chỗ ba tấm sập nhô vào C5.
+
+Cần GDM trả lời:
+
+1. Buồng của Ingrid ở C3 (đã duyệt) vẫn sáng xanh ngọc. Luật đèn hổ phách có áp cho đèn buồng ngủ đông không? Đang giữ nguyên.
+2. V1 ở (58, 10) nằm đúng giữa lối vào cửa C6, cách cửa 2 u. Đế vẽ rộng 1 u nên còn lối hai bên. Có dời lệch khỏi trục cửa không?

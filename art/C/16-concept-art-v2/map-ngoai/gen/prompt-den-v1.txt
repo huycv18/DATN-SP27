@@ -1,0 +1,12 @@
+TASK: redraw image 1 as a finished sheet of four separate hand-inked game props seen from above at 45 degrees. Image 1 is a plain 3D block layout: keep every block exactly where it is, with the same size, angle, outline and overall silhouette. Do not add, remove, move or rescale anything. Image 2 is only a guide for the drawing style, ignore its content.
+What the props are:
+1 LEFT, a healthy guide buoy of a working station: off-white #F3EFE6 round base, one thin clean orange #F26B1D ring, a cylinder of evenly glowing PURE WHITE glass, a flat off-white cap. Perfect, clean, symmetric, new.
+2 TOP MIDDLE, an old wall lamp on a dead wreck, still burning: a dented grey-violet base plate, slightly crooked, a dusty boxy AMBER #F0AC54 glass behind two thin bars.
+3 TOP RIGHT, the same old wall lamp but dead: dark navy glass with one crack, no light at all.
+4 BOTTOM MIDDLE, a broken signal bar: a long grey-violet bar with three small round bulbs, only the middle bulb glows amber, the other two are dark and cracked, one end of the bar is snapped.
+Simple shapes, few lines. No glow halo around the props, no light rays.
+Background: one completely flat plain green #78C878, no shadow on it, no stars, no ground, nothing else.
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people, NO creatures. NO letters, NO numbers, NO logos, NO signature.

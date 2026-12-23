@@ -69,17 +69,18 @@ def xoa(a, hinh, ii, jj):
     return a * (1 - f) + (c + bu) * f
 
 
-def sua_do(to):
+def sua_do(to, hom_nau=True):
     """Ảnh phòng vẽ buồng dài khoảng 2,5 u và lệch hướng, hòm to và sai chỗ. Xóa cả ba, dán lại đúng cỡ và đúng tọa độ."""
     goc = to.copy(); a = np.asarray(to).astype(float); vh, bh = ([(760 + x / 8, 270 + y / 8) for x, y in p] for p in HOM)
     for vien, bong, _ in BUONG: a = xoa(a, [[(940 + x / 4, 440 + y / 4) for x, y in p] for p in (vien, bong)], range(190, 227), range(130, 165))
     a = xoa(a, [vh, bh], range(78, 92), range(-67, -53)); to.paste(Image.fromarray(a.clip(0, 255).astype("uint8")))
-    # hòm dài 1 u ở (14, 9,5) theo map.md 6.5, bóng đổ cùng hướng với đồ khác
-    t = 1 / 1.3; (u, v), o = ch6(14, 9.5), (785, 285, 895, 400); dat = lambda p: [(u + (x - 840.8) * t, v + (y - 358.4) * t) for x, y in p]
-    q = Image.new("L", (3840, 2160)); ImageDraw.Draw(q).polygon([(2 * x, 2 * y) for x, y in dat([vh[1], *bh[1:3], *bh[4:], vh[3]])], fill=255)
-    to.paste(Image.merge("RGB", [k.point(lambda v, h=h: round(v * h)) for k, h in zip(to.split(), (.62, .65, .8))]), mask=q.resize(to.size, Image.LANCZOS))
-    m = Image.new("L", (7680, 4320)); ImageDraw.Draw(m).polygon([(4 * x, 4 * y) for x, y in vh], fill=255); m = m.resize(to.size, Image.LANCZOS)
-    w = (round(110 * t), round(115 * t)); q = tuple(round(k) for k in dat([o[:2]])[0]); to.paste(goc.crop(o).resize(w, Image.LANCZOS), q, m.crop(o).resize(w, Image.LANCZOS))
+    if hom_nau:
+        # hòm dài 1 u ở (14, 9,5) theo map.md 6.5, bóng đổ cùng hướng với đồ khác
+        t = 1 / 1.3; (u, v), o = ch6(14, 9.5), (785, 285, 895, 400); dat = lambda p: [(u + (x - 840.8) * t, v + (y - 358.4) * t) for x, y in p]
+        q = Image.new("L", (3840, 2160)); ImageDraw.Draw(q).polygon([(2 * x, 2 * y) for x, y in dat([vh[1], *bh[1:3], *bh[4:], vh[3]])], fill=255)
+        to.paste(Image.merge("RGB", [k.point(lambda v, h=h: round(v * h)) for k, h in zip(to.split(), (.62, .65, .8))]), mask=q.resize(to.size, Image.LANCZOS))
+        m = Image.new("L", (7680, 4320)); ImageDraw.Draw(m).polygon([(4 * x, 4 * y) for x, y in vh], fill=255); m = m.resize(to.size, Image.LANCZOS)
+        w = (round(110 * t), round(115 * t)); q = tuple(round(k) for k in dat([o[:2]])[0]); to.paste(goc.crop(o).resize(w, Image.LANCZOS), q, m.crop(o).resize(w, Image.LANCZOS))
     rieng = Image.open(C / "gen/c3-buong-v2-a-1.png").convert("RGB").resize((1920, 1080), Image.LANCZOS); t = 60 / 380
     nen = rieng.copy(); ImageDraw.floodfill(nen, (5, 5), (255, 0, 255), thresh=42); ImageDraw.floodfill(nen, (960, 540), (255, 0, 255), thresh=42)
     m = np.any(np.asarray(nen) != (255, 0, 255), 2); m = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MedianFilter(5))
@@ -96,23 +97,33 @@ def bo_sao(to, *vung):
     for o in vung: p = to.crop(o); m = p.filter(ImageFilter.MedianFilter(15)); to.paste(ImageChops.darker(p, m.point(lambda v: v + 10)), o)
 
 
-def nen_c3(anh):
+def khe_ho(to):
+    """Ánh lọt khe nứt C4 từ xanh ngọc sang hổ phách, cùng màu đèn buồng Linh ở C5."""
+    o = (1215, 215, 1305, 385); a = np.asarray(to.crop(o)).astype(float); r, g, b = np.moveaxis(a, 2, 0); s = np.maximum(g, b); t = np.clip((np.minimum(g, b) - r + 14) / 22, 0, 1)
+    t = gaussian_filter(t, 1) * (gaussian_filter((t > .5).astype(float), 8) > .03); a += (np.stack([np.minimum(255, s * 1.12), s * .8, s * .42], 2) - a) * t[..., None]; to.paste(Image.fromarray(a.clip(0, 255).astype("uint8")), o[:2])
+
+
+def nen_c3(anh, ban=2):
     """Phòng C3 có sổ STY-101 trên bệ máy ở (4, 8), quầng xanh ngọc quanh buồng Ingrid."""
-    to = Image.open(anh).convert("RGB").resize((1920, 1080), Image.LANCZOS); sua_do(to); x, y = map(round, ch6(4, 7.8, .85)); so = vat("gp_sty101_nhat_ky", rong=32)
-    to.paste(so, (x - so.width // 2, y - so.height // 2), so); return to
+    to = Image.open(anh).convert("RGB").resize((1920, 1080), Image.LANCZOS); sua_do(to, ban == 2); x, y = map(round, ch6(4, 7.8, .85)); so = vat("gp_sty101_nhat_ky", rong=32)
+    to.paste(so, (x - so.width // 2, y - so.height // 2), so)
+    if ban == 3: khe_ho(to)
+    if ban == 3:                                                                  # hòm trắng xanh của bộ vật phẩm GDM duyệt, dài 1,1 u
+        h = vat("ic_slv111_hom_seed", rong=66); u, v = ch6(14, 9.5); quang(to, u, v, 36, 25, (18, 16, 40), 150, 4); u, v = ch6(13.8, 9.3); to.paste(h, (round(u - h.width / 2), round(v - h.height)), h)
+    return to
 
 
-def c3(anh):
-    to = nen_c3(anh); ng = bong_den(to, *ch6(5.9, 3.5)); bo_sao(to, (20, 12, 900, 104), (1520, 12, 1910, 70)); d = ImageDraw.Draw(to)
-    dau(d, "C3. Khoang ngủ đông trái, bản 2", "Phòng 16 x 12 u. Buồng của Ingrid còn chạy, đường sang C5 bị vách sập C4 chặn", DUYET)
+def c3(anh, ban=2):
+    to = nen_c3(anh, ban); ng = bong_den(to, *ch6(5.9, 3.5)); bo_sao(to, (20, 12, 900, 104), (1520, 12, 1910, 70)); d = ImageDraw.Draw(to)
+    dau(d, f"C3. Khoang ngủ đông trái, bản {ban}", "Phòng 16 x 12 u. Buồng của Ingrid còn chạy, đường sang C5 bị vách sập C4 chặn", DUYET if ban == 2 else "Ảnh AI, concept, chưa duyệt")
     nhan(d, 40, 200, "Hòm kỹ thuật SLV-111", "Luôn có thêm bản vẽ Stasis Gun", [ch6(13.7, 9.5, .6)])
     nhan(d, 40, 420, "Nhật ký trạm", "Quyển sổ STY-101, khe manh mối M4", [ch6(3.42, 7.9, .4)], (175, 150, 225))
     nhan(d, 40, 940, "Bóng đen cao 1 u", "Để so cỡ, buồng dài 2 u", [ng])
-    nhan(d, 1560, 170, "C4 vách sập", "Chặn kín, khe nứt lọt đèn của Linh", [ch6(15.6, 6.4, 1.2)], LAM)
+    nhan(d, 1560, 170, "C4 vách sập", "Chặn kín, khe nứt lọt đèn của Linh", [ch6(15.6, 6.4, 1.2)], LAM if ban == 2 else HO)
     nhan(d, 1450, 600, "Buồng đã tắt", "Tấm che kín, thẻ tên STY-601 nhặt được, khe M1", [ch6(12.2, 2.8, .7)])
     nhan(d, 1540, 740, "Buồng của Ingrid", "Còn chạy, chỉ thấy bóng mờ sau sương", [ch6(8.3, 2.8, .7)], LAM)
     nhan(d, 1560, 900, "Lối xuống hành lang C2", "Khung cửa còn nguyên, rộng 3 u", [ch6(4.2, -.9)])
-    to.save(C / "c3-ngu-dong-v2.png")
+    to.save(C / f"c3-ngu-dong-v{ban}.png")
 
 
 def ba_khu(anh, anh3):
