@@ -86,7 +86,7 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-09 | Tấm vỏ rách | L2, L3 | Sprite | 2,2 x 1,6 x 0,4 | 290 x 236 | 592 x 480 | 1 | 0 | Khoảng 320 ở L2 | Không | 66 | ART-03, giữ nguyên |
 | ENV-10 | Mảnh sàn vỡ | L2, L3 | Sprite | 2 x 1,7 x 0,4 | 283 x 230 | 576 x 472 | 0, tạm bỏ | 0 | 0, thay bằng ENV-09 và ENV-11 | Không | 66 | ART-03, giữ nguyên |
 | ENV-11 | Bó dầm | L2, L3, L0 | Sprite | 3 x 1 x 0,6 | 306 x 262 | 620 x 532 | 1 | 0 | Khoảng 320 ở L2, cộng một phần của L0 | Không | 66 | ART-03, giữ nguyên |
-| ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 24 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
+| ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 33 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
 | ENV-13 | Cửa khí Ember | L1 | Sprite | 4 x 4 x 1,2 | 611 x 524 | 1232 x 1056 | 1 | 0 | 1, đề xuất tại [-8, 36], trên nóc cao 2,4 u | Không | 57 | ART-05, mở rộng |
 | ENV-14 | Sàn bến | L2 | Sàn | 4 x 4, phẳng | 611 x 432 | 864 x 864 | 1 | 0 | 1 tấm 16 x 10 u, tức 10 ô, tại [4, 36] | Không | 57 | ART-05, mở rộng |
 | ENV-15 | Cọc neo Mooring | L1 | Sprite | 3 x 1,4 x 1,2 | 336 x 329 | 684 x 668 | 1 | 0 | 2 | Rắn | 57 | ART-05, mở rộng |
@@ -197,7 +197,7 @@ Chờ greybox mốc 2 bay được rồi mới vẽ. Thêm một hình chỉnh l
 | ENV-46 | Vách khoang Cinder | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 14 đoạn, tổng 197 u | Rắn | 55 | ART-10, giữ nguyên |
 | ENV-47 | Khoang sập kín | L1 | Khối | 8 x 12 và 16 x 12, cao 1,2 | Theo món dùng lại | Không có file | 0 | 0 | 2 khối: W6, W7 | Rắn | 55 | ART-10, giữ nguyên |
 | ENV-48 | Vách sập có khe, C4 | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 540 | 1 | 0 | 1 khối 2 x 12 u: W8 | Rắn | 56 | ART-10, giữ nguyên |
-| ENV-49 | Cửa D1, D2, D3 | L1 | Khối, Sprite | 6 x 0,4 x 1,2 | 489 x 437 | Cánh 1296 x 260, trụ 132 x 352 | 2 | 1 | 3 cánh, 6 trụ | Rắn khi đóng | 56 | ART-10, giữ nguyên |
+| ENV-49 | Cửa D1, D2, D3 | L1 | Khối, Sprite | D1, D2: 6 x 0,4 x 1,2. D3: 3 x 0,4 x 1,2 | 489 x 437 | Cánh 1296 x 260, D3 648 x 260, trụ 132 x 352 | 2 | 1 | 3 cánh, 6 trụ | Rắn khi đóng | 56 | ART-10, giữ nguyên |
 | ENV-50 | Cửa ra The Wake | L1 | Sprite | rộng 6 | Theo món dùng lại | Không có file | 0 | 0 | 1 | Trigger | 56 | ART-10, giữ nguyên |
 | ENV-51 | Buồng ngủ đông | L1 | Sprite | 2 x 0,9 x 0,8 | 222 x 218 | 452 x 444 | 1 | 1 | 4: hai còn chạy, hai đã tắt | Không | 64 | ART-10, dùng dáng K03 đã duyệt |
 | ENV-52 | Hòm kỹ thuật Seed, SLV-111 | L1 | Sprite | 1 x 0,7 x 0,6 | 130 x 138 | 268 x 284 | 0 | 2 | 4, tính cả hòm cố định ở C5 | Không | 49 | ART-22 |

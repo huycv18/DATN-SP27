@@ -68,7 +68,7 @@ test('map dự phòng: 12 chunk đúng ô và các bộ đếm', () => {
   // Vỏ trạm và tường tây khớp MapBounds
   const hull = m.solids.find((s) => s.id === 'station-hull');
   assert.equal(hull.kind, 'Hull');
-  assert.deepEqual([hull.x - hull.w / 2, hull.x + hull.w / 2], data.MapBounds.StationHull.Min[0] === -40 ? [-40, -6] : null);
+  assert.deepEqual([hull.x - hull.w / 2, hull.x + hull.w / 2, hull.z - hull.d / 2, hull.z + hull.d / 2], [-40, -6, 14, 47]);
   assert.equal(m.corridor.minX, data.MapBounds.RecoveryCorridor.Min[0]);
 });
 
@@ -461,7 +461,7 @@ test('cổng vào ra Cinder và đổi cảnh: phát scene:changed đúng chỗ,
   const inside = ctx.map;
   assert.equal(inside.corridor, null);
   assert.deepEqual(inside.zones.map((z) => z.id), ['C1', 'C2', 'C3', 'C5', 'C6', 'C7']);
-  assert.deepEqual(inside.portals, [{ id: 'cinder-exit', to: 'wake', minX: -1, maxX: 0.6, minZ: 3, maxZ: 9, holdSeconds: 1 }]);
+  assert.deepEqual(inside.portals, [{ id: 'cinder-exit', to: 'wake', minX: -1, maxX: 0.6, minZ: 4, maxZ: 8, holdSeconds: 1 }]);
   assert.deepEqual(inside.doors.map((d) => [d.id, d.testKey, d.open]), [['D1', '1', false], ['D2', '2', false], ['D3', '3', false]]);
   assert.ok(inside.solids.every((s) => !s.id.endsWith(':D1')), 'cửa chỉ nằm ở doors[]');
   assert.equal(inside.solids.filter((s) => s.kind === 'CinderWall').length, data.CinderScene.Walls.length);

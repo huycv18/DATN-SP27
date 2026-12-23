@@ -259,7 +259,7 @@ export function caHongSo() {
     ['HazardMotion tự ghi LOCKED', (J) => { J.FieldStatus.find((f) => f.Table === 'HazardMotion').Status = 'LOCKED'; }],
     ['L0 có gameplay', (J) => { J.LayerVisualProfile.find((l) => l.LayerID === 'L0').HasGameplay = true; }],
     ['PlayerStart trong vỏ trạm', (J) => { J.MapBounds.PlayerStart = [-20, 36]; }],
-    ['Vỏ trạm đè cửa khí', (J) => { J.MapBounds.StationHull.Max = [2, 48]; }],
+    ['Vỏ trạm đè cửa khí', (J) => { J.MapBounds.StationHull.Max = [2, 47]; }],
     ['Rạn vụn dời về x = 100', (J) => { J.MapBounds.Shatterline.Min = [100, 0]; }],
     ['Dời mép Corridor', (J) => { J.MapBounds.RecoveryCorridor.Min = [-3, 0]; }],
     ['Rìa mở đẩy 5 u/s', (J) => { J.MapBounds.OpenRim.PushSpeed = 5; }],

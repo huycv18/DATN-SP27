@@ -1,6 +1,6 @@
 # Greybox web: mô tả cho Dev
 
-GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 3). Cổng kiểm: `tools/kiem-greybox.mjs`.
+GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 8). Cổng kiểm: `tools/kiem-greybox.mjs`.
 
 ## 1. Tóm tắt
 
@@ -136,7 +136,7 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 | Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm | Trắng `#FFFFFF` | Có |
 | Vật cản `Kind: Wreck` | Hộp theo `Size`, `RotationDeg`, cao `Height` | Xám `#8A8A9A` | Rắn |
 | Vật cản `Kind: Asteroid` | Trụ theo `Radius`, cao `Height`. Vài khối là hộp | Nâu xám `#96877A` | Rắn |
-| Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 24 đến 48 | Xanh xám `#4A5A6A` | Rắn |
+| Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 14 đến 47 | Xanh xám `#4A5A6A` | Rắn |
 | Rạn vụn, rìa đông | Hộp x từ 160 đến 168. Rìa mở: z từ -48 đến 120. Rìa cũ: z từ 0 đến 72 | Nâu `#5A4A3A` | Rắn |
 | Dòng trôi ở rìa | Vệt mảnh vụn chảy về map, xem mục 5.1 | Nâu xám `#96877A`, trong 40% | Không, chỉ đẩy |
 | Tường tàng hình | z = 0, z = 72, x = -6. Chỉ có ở rìa cũ | Không vẽ, chỉ hiện khi bật công cụ | Rắn |
@@ -462,21 +462,19 @@ C4 là vách sập ở giữa C3 và C5, khối đặc.
 
 | Lối | Chỗ | Rộng (u) | Mở khi | Nhãn |
 |---|---|---|---|---|
-| Cửa ra | x = 0, z 3 đến 9 | 6 | Luôn mở | PROPOSED |
-| C1 sang C2 | x = 8, z 2 đến 10 | 8 | Luôn mở | PROPOSED |
+| Cửa ra | x = 0, z 4 đến 8 | 4 | Luôn mở | PROPOSED |
+| C1 sang C2 | x = 8, z 4 đến 8 | 4 | Luôn mở | PROPOSED |
 | C2 sang C3 | z = 12, x 10 đến 13 | 3 | Luôn mở | REFERENCE |
 | D1, C2 sang C5 | z = 12, x 27 đến 33 | 6 | Phím 1 | Vị trí LOCKED, bề rộng REFERENCE |
 | D2, C2 sang C6 | x = 40, z 3 đến 9 | 6 | Phím 2 | Vị trí LOCKED, bề rộng REFERENCE |
-| D3, C6 sang C7 | x = 56, z 3 đến 9 | 6 | Phím 3, giả lập hạ boss | PROPOSED |
-
-D3 khác `map.md` 6.5. Ở đó cả vách x = 56 mở ra khi hạ boss. Greybox chỉ mở một cửa 6 u, để hai mẩu vách còn lại giữ hình phòng boss.
+| D3, C6 sang C7 | x = 56, z 8,5 đến 11,5 | 3 | Phím 3, giả lập hạ boss | PROPOSED |
 
 Ra vào Cinder, số ở bảng `CinderEntrance`:
 
 | Việc | Chỗ đứng, xét theo tâm người | Thao tác | Hiện ra ở |
 |---|---|---|---|
 | Vào | Map ngoài, x 98 đến 102, z 54 đến 56 | Giữ E 1 giây | `[1.5, 6]` trong Cinder, mặt về +X |
-| Ra | Trong Cinder, vùng `ExitTrigger`: x -1 đến 0,6, z 3 đến 9 | Giữ E 1 giây | `[100, 52.9]` ở map ngoài, mặt về -Z |
+| Ra | Trong Cinder, vùng `ExitTrigger`: x -1 đến 0,6, z 4 đến 8 | Giữ E 1 giây | `[100, 52.9]` ở map ngoài, mặt về -Z |
 
 - Giữ E 1 giây là REFERENCE, vị trí là PROPOSED. Hiện ra thì vận tốc bằng 0.
 - Chỗ hiện ra nằm ngoài vùng vào nên không bị hút lại vào Cinder.

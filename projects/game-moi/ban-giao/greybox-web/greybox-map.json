@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 6,
-  "LayoutHash": "95122484",
+  "LayoutVersion": 8,
+  "LayoutHash": "a9ef56dc",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -914,7 +914,7 @@
   "MapBounds": {
     "PlayArea": {"Min": [0,0], "Max": [160,72]},
     "RecoveryCorridor": {"Min": [-6,0], "Max": [0,72]},
-    "StationHull": {"Min": [-40,24], "Max": [-6,48]},
+    "StationHull": {"Min": [-40,14], "Max": [-6,47]},
     "Shatterline": {"Min": [160,0], "Max": [168,72]},
     "InvisibleWalls": ["z = 0", "z = 72", "x = -6"],
     "OpenRim": {
@@ -1412,16 +1412,16 @@
     "WallThickness": 0.4,
     "WallHeight": 1.2,
     "Openings": [
-      {"OpeningID": "EXIT", "OpeningName": "Cửa ra The Wake", "From": [0,3], "To": [0,9], "Width": 6, "Status": "PROPOSED"},
-      {"OpeningID": "C1-C2", "OpeningName": "Lối C1 sang C2", "From": [8,2], "To": [8,10], "Width": 8, "Status": "PROPOSED"},
+      {"OpeningID": "EXIT", "OpeningName": "Cửa ra The Wake", "From": [0,4], "To": [0,8], "Width": 4, "Status": "PROPOSED"},
+      {"OpeningID": "C1-C2", "OpeningName": "Lối C1 sang C2", "From": [8,4], "To": [8,8], "Width": 4, "Status": "PROPOSED"},
       {"OpeningID": "C2-C3", "OpeningName": "Lối nối C2 sang C3", "From": [10,12], "To": [13,12], "Width": 3, "Status": "REFERENCE"},
       {"OpeningID": "D1", "OpeningName": "C2 sang C5", "From": [27,12], "To": [33,12], "Width": 6, "Status": "REFERENCE", "Note": "Vị trí là LOCKED P-GDM-03, bề rộng là REFERENCE"},
       {"OpeningID": "D2", "OpeningName": "C2 sang C6", "From": [40,3], "To": [40,9], "Width": 6, "Status": "REFERENCE", "Note": "Vị trí là LOCKED P-GDM-03, bề rộng là REFERENCE"},
-      {"OpeningID": "D3", "OpeningName": "C6 sang C7", "From": [56,3], "To": [56,9], "Width": 6, "Status": "PROPOSED", "Note": "Khác map.md 6.5: ở đó cả vách x = 56 mở ra khi hạ boss. Greybox chỉ mở 6 u"}
+      {"OpeningID": "D3", "OpeningName": "C6 sang C7", "From": [56,8.5], "To": [56,11.5], "Width": 3, "Status": "PROPOSED"}
     ],
     "PlayerStart": [1.5,6],
-    "ExitGap": [3,9],
-    "ExitTrigger": {"Min": [-1,3], "Max": [0.6,9]},
+    "ExitGap": [4,8],
+    "ExitTrigger": {"Min": [-1,4], "Max": [0.6,8]},
     "Zones": [
       {"ZoneID": "C1", "ZoneName": "Cửa khí hỏng", "Min": [0,0], "Max": [8,12], "Probe": [4.1,6.1]},
       {"ZoneID": "C2", "ZoneName": "Hành lang trục", "Min": [8,0], "Max": [40,12], "Probe": [28.1,6.1]},
@@ -1431,8 +1431,8 @@
       {"ZoneID": "C7", "ZoneName": "Khoang lái", "Min": [56,0], "Max": [64,24], "Probe": [60.1,12.1]}
     ],
     "Walls": [
-      {"ObstacleID": "W1", "Shape": "Box", "Center": [0,1.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "W2", "Shape": "Box", "Center": [0,10.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
+      {"ObstacleID": "W1", "Shape": "Box", "Center": [0,2], "Size": [0.4,4], "Radius": null, "RotationDeg": 0},
+      {"ObstacleID": "W2", "Shape": "Box", "Center": [0,10], "Size": [0.4,4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W3", "Shape": "Box", "Center": [32,0], "Size": [64,0.4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W4", "Shape": "Box", "Center": [32,24], "Size": [64,0.4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W5", "Shape": "Box", "Center": [64,12], "Size": [0.4,24], "Radius": null, "RotationDeg": 0},
@@ -1442,36 +1442,36 @@
       {"ObstacleID": "W9", "Shape": "Box", "Center": [9,12], "Size": [2,0.4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W10", "Shape": "Box", "Center": [20,12], "Size": [14,0.4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W11", "Shape": "Box", "Center": [36.5,12], "Size": [7,0.4], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "W12", "Shape": "Box", "Center": [8,1], "Size": [0.4,2], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "W13", "Shape": "Box", "Center": [8,11], "Size": [0.4,2], "Radius": null, "RotationDeg": 0},
+      {"ObstacleID": "W12", "Shape": "Box", "Center": [8,2], "Size": [0.4,4], "Radius": null, "RotationDeg": 0},
+      {"ObstacleID": "W13", "Shape": "Box", "Center": [8,10], "Size": [0.4,4], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W14", "Shape": "Box", "Center": [40,1.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W15", "Shape": "Box", "Center": [40,10.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "W16", "Shape": "Box", "Center": [56,1.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "W17", "Shape": "Box", "Center": [56,10.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0}
+      {"ObstacleID": "W16", "Shape": "Box", "Center": [56,4.25], "Size": [0.4,8.5], "Radius": null, "RotationDeg": 0},
+      {"ObstacleID": "W17", "Shape": "Box", "Center": [56,11.75], "Size": [0.4,0.5], "Radius": null, "RotationDeg": 0}
     ],
     "Doors": [
       {"DoorID": "D1", "DoorName": "Cửa khóa nguồn", "Collider": {"Shape": "Box", "Center": [30,12], "Size": [6,0.4], "Radius": null, "RotationDeg": 0}, "OpensBy": "Bộ kích nguồn TOL-401, sau mốc C1.5", "TestKey": "1"},
       {"DoorID": "D2", "DoorName": "Cửa khoang máy", "Collider": {"Shape": "Box", "Center": [40,6], "Size": [0.4,6], "Radius": null, "RotationDeg": 0}, "OpensBy": "Mốc truyện C1.8", "TestKey": "2"},
-      {"DoorID": "D3", "DoorName": "Vách C6 sang C7", "Collider": {"Shape": "Box", "Center": [56,6], "Size": [0.4,6], "Radius": null, "RotationDeg": 0}, "OpensBy": "Hạ boss BS-1", "TestKey": "3"}
+      {"DoorID": "D3", "DoorName": "Cửa C6 sang C7", "Collider": {"Shape": "Box", "Center": [56,10], "Size": [0.4,3], "Radius": null, "RotationDeg": 0}, "OpensBy": "Hạ boss BS-1", "TestKey": "3"}
     ],
     "Beacons": [{"BeaconID": "B1", "Position": [4,4], "ActiveWhen": "Luôn bật", "PositionSource": "map.md 6.5"}, {"BeaconID": "B3", "Position": [34,4], "ActiveWhen": "D2 đã mở", "PositionSource": "map.md 6.5"}, {"BeaconID": "B2", "Position": [60,4], "ActiveWhen": "D3 đã mở", "PositionSource": "map.md 6.5"}],
     "Props": [
       {"PropID": "POD-INGRID", "PropType": "TowPod", "ZoneID": "C3", "Position": [16,15], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Buồng của Ingrid, kéo được"},
       {"PropID": "POD-M1", "PropType": "DeadPod", "ZoneID": "C3", "Position": [20,15], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Buồng đã tắt, khe manh mối M1"},
       {"PropID": "CLUE-M4", "PropType": "Clue", "ZoneID": "C3", "Position": [12,20], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Nhật ký trạm, khe M4"},
-      {"PropID": "BOX-C3", "PropType": "Container", "ZoneID": "C3", "Position": [22,21.5], "Collides": false, "Collider": null, "PositionSource": "PROPOSED", "Note": "SLV-111, luôn có Blueprint BPR-111"},
-      {"PropID": "BOX-C2", "PropType": "Container", "ZoneID": "C2", "Position": [37,9.5], "Collides": false, "Collider": null, "PositionSource": "PROPOSED", "Note": "SLV-111"},
+      {"PropID": "BOX-C3", "PropType": "Container", "ZoneID": "C3", "Position": [22,21.5], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-111, luôn có Blueprint BPR-111"},
+      {"PropID": "BOX-C2", "PropType": "Container", "ZoneID": "C2", "Position": [37,9.5], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-111"},
       {"PropID": "POD-LINH", "PropType": "TowPod", "ZoneID": "C5", "Position": [36,19], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Buồng của Linh, kéo được"},
       {"PropID": "POD-M2", "PropType": "DeadPod", "ZoneID": "C5", "Position": [30,21], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Buồng đã tắt, khe manh mối M2"},
-      {"PropID": "BOX-C5", "PropType": "Container", "ZoneID": "C5", "Position": [38,14.5], "Collides": false, "Collider": null, "PositionSource": "PROPOSED", "Note": "Hòm cố định, Blueprint BPR-112"},
+      {"PropID": "BOX-C5", "PropType": "Container", "ZoneID": "C5", "Position": [38,14.5], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Hòm cố định, Blueprint BPR-112"},
       {"PropID": "CORE", "PropType": "EnergyCore", "ZoneID": "C6", "Position": [48,6], "Collides": true, "Collider": {"Shape": "Circle", "Center": [48,6], "Size": null, "Radius": 1, "RotationDeg": 0}, "PositionSource": "map.md 6.5", "Note": "Lõi năng lượng của phòng"},
       {"PropID": "NEO-N", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [48,12], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo bắc"},
       {"PropID": "NEO-S", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [48,0], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo nam"},
-      {"PropID": "NEO-E", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [56,6], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo đông, gắn trên vách D3"},
-      {"PropID": "BOX-C6", "PropType": "Container", "ZoneID": "C6", "Position": [54,10], "Collides": false, "Collider": null, "PositionSource": "PROPOSED", "Note": "SLV-112, mở được sau trận"},
+      {"PropID": "NEO-E", "PropType": "BossAnchor", "ZoneID": "C6", "Position": [56,6], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Điểm neo đông, gắn trên vách x = 56"},
+      {"PropID": "BOX-C6", "PropType": "Container", "ZoneID": "C6", "Position": [54.7,1.35], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-112, mở được sau trận"},
       {"PropID": "CLUE-M3", "PropType": "Clue", "ZoneID": "C7", "Position": [60,18], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Bản tin, khe M3"},
       {"PropID": "QUEST-V1", "PropType": "QuestItem", "ZoneID": "C7", "Position": [58,10], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "Vật nhiệm vụ, khe V1"},
-      {"PropID": "BOX-C7", "PropType": "Container", "ZoneID": "C7", "Position": [62,21], "Collides": false, "Collider": null, "PositionSource": "PROPOSED", "Note": "SLV-111"}
+      {"PropID": "BOX-C7", "PropType": "Container", "ZoneID": "C7", "Position": [62,21], "Collides": false, "Collider": null, "PositionSource": "map.md 6.5", "Note": "SLV-111"}
     ],
     "HazardPlacement": [
       {"HazardPlacementID": "CINDER:H01", "SpawnMarkerID": null, "HazardProfileID": "H01", "Start": [13,2], "End": [25,2], "PhaseOffset": 0},
@@ -1479,7 +1479,7 @@
       {"HazardPlacementID": "CINDER:H02", "SpawnMarkerID": null, "HazardProfileID": "H02", "Start": [42,10], "End": [46,10], "PhaseOffset": 0},
       {"HazardPlacementID": "CINDER:H02-2", "SpawnMarkerID": null, "HazardProfileID": "H02", "Start": [50,2], "End": [54,2], "PhaseOffset": 2.5}
     ],
-    "TowRoutes": [{"PropID": "POD-INGRID", "Points": [[16,15],[11.5,12],[4,4]], "ExpectedDistance": 16.4}, {"PropID": "POD-LINH", "Points": [[36,19],[30,12],[4,4]], "ExpectedDistance": 36.4}]
+    "TowRoutes": [{"PropID": "POD-INGRID", "Points": [[16,15],[11.5,12],[8,7.4],[4,4]], "ExpectedDistance": 16.4}, {"PropID": "POD-LINH", "Points": [[36,19],[30,12],[4,4]], "ExpectedDistance": 36.4}]
   },
   "CinderEntrance": [
     {"CinderEntranceID": "cinder_c1", "EnterTrigger": {"Min": [98,54], "Max": [102,56]}, "EnterHoldSeconds": 1, "ExitHoldSeconds": 1, "ReturnPosition": [100,52.9], "ReturnFacingDeg": 270}
