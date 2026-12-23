@@ -1,0 +1,223 @@
+// Ảnh thử thay khối (KIEN-TRUC, mục "Gắn ảnh thử"). Ảnh chỉ đổi hình: mô phỏng không đọc file này.
+// Phần này không vẽ: đọc bảng anh/bang-anh.json, chọn hình cho từng vật, tính khung và ma trận.
+import { DEFAULT_PROJECTION } from '../core/camera.mjs';
+import { createRng, hashSeed } from '../core/rng.mjs';
+
+export const PX_PER_U = 108;
+// Thứ tự F9. 'anh' là mặc định (VisualDepth.csv: L1 có viền 2 px).
+export const IMAGE_MODES = ['khoi', 'anh', 'tron', 'vien'];
+export const MODE_NAMES = { khoi: 'khối', anh: 'ảnh có viền', tron: 'ảnh không viền', vien: 'ảnh kèm viền va chạm' };
+const TYPES = ['sprite', 'block', 'floor', 'trim'];
+const EDGES = ['left', 'right', 'corner'];
+
+export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) && !f.split('/').some((p) => !p || p === '..');
+
+export function readImage(raw) {
+  if (!raw || !TYPES.includes(raw.type)) return null;
+  const files = raw.type === 'block' ? { top: raw.top, side: raw.side } : { file: raw.file };
+  if (!Object.values(files).every(safeFile)) return null;
+  // Biến thể theo ô của khối: mỗi dòng { top, side, weight }, mặt thiếu thì dùng hình gốc.
+  const cells = [];
+  for (const c of (raw.type === 'block' && Array.isArray(raw.cells) ? raw.cells : [])) {
+    if (!(c?.weight > 0) || ![c.top, c.side].some(Boolean) || ![c.top, c.side].every((f) => f === undefined || safeFile(f))) return null;
+    cells.push({ top: c.top, side: c.side, weight: c.weight });
+  }
+  const positive = (v) => (Number.isFinite(v) && v > 0 ? v : null);
+  const base = raw.base ?? {};
+  const row = {
+    type: raw.type,
+    files,
+    pxPerU: positive(raw.pxPerU) ?? 216,
+    anchorUp: Number.isFinite(raw.anchorUp) ? raw.anchorUp : 0,
+    base: { r: positive(base.r), w: positive(base.w), d: positive(base.d), len: positive(base.len) },
+    edge: raw.edge ?? null,
+    state: raw.state ?? null,
+  };
+  if (cells.length) row.cells = cells;
+  if (row.type === 'trim' && (!EDGES.includes(row.edge) || (row.edge !== 'corner' && !row.base.len))) return null;
+  return row;
+}
+
+// load(file) trả Promise ra thứ vẽ được bằng drawImage, có width và height.
+export function createImageStore({ load, warn = (text) => console.warn(text) }) {
+  let images = new Map();
+  let use = {};
+  let spacing = 3;
+  let version = 0;
+  const listOf = (key) => (use[key] ?? []).map((name) => images.get(name)).filter(Boolean);
+  // Có hình đúng trạng thái thì lấy, không thì lấy hình thường.
+  const byState = (list, state) => {
+    const exact = state ? list.filter((e) => e.state === state) : [];
+    return exact.length ? exact : list.filter((e) => !e.state);
+  };
+  return {
+    async load(table) {
+      const bad = [];
+      const next = new Map();
+      await Promise.all(Object.entries(table?.images ?? {}).map(async ([name, raw]) => {
+        const row = readImage(raw);
+        if (!row) { bad.push(`${name} (khai sai)`); return; }
+        const parts = {};
+        try {
+          for (const [part, file] of Object.entries(row.files)) {
+            parts[part] = await load(file);
+            if (!(parts[part]?.width > 0 && parts[part]?.height > 0)) throw new Error(file);
+          }
+        } catch {
+          bad.push(name);
+          return;
+        }
+        let cells;
+        if (row.cells) {
+          // Hỏng một biến thể thì ô đó dùng hình gốc, khối vẫn có hình.
+          cells = await Promise.all(row.cells.map(async (c) => {
+            const out = { weight: c.weight };
+            for (const part of ['top', 'side']) {
+              if (!c[part]) continue;
+              try {
+                const img = await load(c[part]);
+                if (!(img?.width > 0 && img?.height > 0)) throw new Error(c[part]);
+                out[part] = img;
+              } catch {
+                bad.push(`${name} (ô ${c[part]})`);
+              }
+            }
+            return out;
+          }));
+        }
+        next.set(name, { name, ...row, img: parts.file, ...parts, cells });
+      }));
+      images = next;
+      use = table?.use ?? {};
+      spacing = table?.trimSpacing > 0 ? table.trimSpacing : 3;
+      version++;
+      if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`);
+    },
+    // keys theo thứ tự ưu tiên (mã riêng rồi loại). Vật hộp ưu tiên block, vật tròn chỉ nhận sprite.
+    // Một khóa nhiều hình thì chọn theo băm mã vật, không đụng ctx.rng.
+    find(keys, { id = keys[0], box = false, state = null, types = box ? ['block', 'sprite'] : ['sprite'] } = {}) {
+      for (const key of keys) {
+        if (!key) continue;
+        const list = listOf(key);
+        for (const type of types) {
+          const fit = byState(list.filter((e) => e.type === type), state);
+          if (fit.length) return fit[hashSeed(0, id) % fit.length];
+        }
+      }
+      return null;
+    },
+    trims(keys, edge) {
+      for (const key of keys) {
+        const list = key ? listOf(`${key}:trim`).filter((e) => e.type === 'trim' && e.edge === edge) : [];
+        if (list.length) return list;
+      }
+      return [];
+    },
+    get spacing() { return spacing; },
+    get size() { return images.size; },
+    get version() { return version; },
+  };
+}
+
+// Độ lệch dùng cho một chiều của mặt: khối có biến thể mà mặt hẹp hơn một ô thì canh tâm ô vào tâm mặt,
+// để vết rách ở giữa ô không bị cắt nửa. length và period tính bằng u.
+export const cellOffset = (offset, length, period, cells) => (cells && length < period ? (period - length) / 2 : offset);
+
+// Biến thể của một ô (i, j) trên một mặt khối: chỉ số trong cells, hoặc -1 là hình gốc.
+// weight là phần trăm số ô. Băm theo mã khối, mặt và ô, nên lần nào cũng ra như nhau.
+export function cellVariant(cells, id, face, i, j) {
+  let roll = createRng(hashSeed(0, `cell:${id}:${face}:${i}:${j}`))() * 100;
+  return cells.findIndex((c) => (roll -= c.weight) < 0);
+}
+
+// Độ lệch texture của một khối (u, nấc 0,5 u trong một lần lặp của ảnh), để các khối không giống hệt nhau.
+// Lấy từ băm mã khối: cùng khối luôn ra cùng kiểu. top, side là { u, v } cỡ một lần lặp.
+export const TEXTURE_STEP = 0.5;
+export function textureOffset(id, top, side) {
+  const random = createRng(hashSeed(0, `tex:${id}`));
+  const pick = (size) => Math.floor(random() * Math.max(1, Math.round(size / TEXTURE_STEP))) * TEXTURE_STEP;
+  return { u: pick(top.u), v: pick(top.v), side: pick(side.u) };
+}
+
+// Dời ma trận texture du u theo trục ngang và dv u theo trục dọc của ảnh.
+export function shiftMatrix(m, pxPerU, du, dv = 0) {
+  const x = du * pxPerU;
+  const y = dv * pxPerU;
+  return { ...m, e: m.e - m.a * x - m.c * y, f: m.f - m.b * x - m.d * y };
+}
+
+// Điểm (x, z, h) trong tọa độ màn ở tâm nhìn (0, 0), size 5.
+export const basePoint = (x, z, h = 0, proj = DEFAULT_PROJECTION) => [proj.X(x, z), proj.Y(x, z, h)];
+
+// Tỉ lệ phóng từ chân đế của hình (r hoặc w, d) sang chân đế của vật { w, d }. Hộp lấy cạnh nhỏ hơn.
+export function fitScale(base, extent) {
+  const w = base.w ?? (base.r ? base.r * 2 : null);
+  const d = base.d ?? (base.r ? base.r * 2 : null);
+  return w && d && extent ? Math.min(extent.w / w, extent.d / d) : 1;
+}
+
+// Khung của sprite: giữa bề ngang là tâm chân đế, anchorUp px tính từ mép dưới ảnh lên.
+export function spriteBox(entry, gx, gy, scale = 1) {
+  const k = (PX_PER_U / entry.pxPerU) * scale;
+  const w = entry.img.width * k;
+  const y1 = gy + entry.anchorUp * k;
+  return { x0: gx - w / 2, y0: y1 - entry.img.height * k, x1: gx + w / 2, y1 };
+}
+
+// Ma trận đưa px của texture ra màn cơ sở. origin [x, z, h] là góc trên trái của texture,
+// right và down là vector 1 u [x, z, h] ứng với trục ngang và trục dọc của ảnh.
+export function textureMatrix(pxPerU, origin, right, down, proj = DEFAULT_PROJECTION) {
+  const dir = ([x, z, h]) => [proj.X(x, z) / pxPerU, proj.Y(x, z, h) / pxPerU];
+  const [a, b] = dir(right);
+  const [c, d] = dir(down);
+  const [e, f] = basePoint(origin[0], origin[1], origin[2], proj);
+  return { a, b, c, d, e, f };
+}
+
+// Rải mảnh chắp dọc một mép dài length u, trung bình spacing u một mảnh. reserve là đầu mép đã có mảnh góc.
+// Chia mép thành các ô bằng nhau, mỗi ô một mảnh nên không chồng nhau và không thò quá đầu mép.
+export function trimLayout(length, list, spacing, random, reserve = 0) {
+  const room = length - reserve;
+  const count = Math.floor(room / spacing + random());
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const slot = room / count;
+    const fit = list.filter((e) => e.base.len <= slot);
+    if (!fit.length) continue;
+    const entry = fit[Math.floor(random() * fit.length)];
+    out.push({ entry, at: reserve + slot * i + entry.base.len / 2 + random() * (slot - entry.base.len) });
+  }
+  return out;
+}
+
+// Mảnh góc choán mỗi mép tối đa chừng này u.
+export const CORNER_REACH = 0.5;
+
+// Mảnh chắp của một khối hộp thẳng lưới: mép trái (mặt -X), mép phải (mặt -Z), góc -X -Z.
+// Trả [{ entry, x, z }] trên mép trên. Vị trí và kiểu lấy từ băm mã vật, không đụng ctx.rng.
+export function boxTrims(store, keys, id, poly, proj = DEFAULT_PROJECTION) {
+  const xs = poly.map((p) => p[0]);
+  const zs = poly.map((p) => p[1]);
+  const x0 = Math.min(...xs);
+  const z0 = Math.min(...zs);
+  const dx = Math.max(...xs) - x0;
+  const dz = Math.max(...zs) - z0;
+  const random = createRng(hashSeed(0, `trim:${id}`));
+  const out = [];
+  const seeLeft = proj.facing(-1, 0);
+  const seeRight = proj.facing(0, -1);
+  const corners = seeLeft && seeRight ? store.trims(keys, 'corner') : [];
+  let reserve = 0;
+  if (corners.length && Math.min(dx, dz) >= CORNER_REACH) {
+    out.push({ entry: corners[Math.floor(random() * corners.length)], x: x0, z: z0 });
+    reserve = CORNER_REACH;
+  }
+  const left = seeLeft ? store.trims(keys, 'left') : [];
+  const right = seeRight ? store.trims(keys, 'right') : [];
+  // Mảnh xa camera vẽ trước.
+  if (left.length) for (const t of trimLayout(dz, left, store.spacing, random, reserve).reverse()) out.push({ entry: t.entry, x: x0, z: z0 + t.at });
+  if (right.length) for (const t of trimLayout(dx, right, store.spacing, random, reserve).reverse()) out.push({ entry: t.entry, x: x0 + t.at, z: z0 });
+  // Mảnh góc vẽ sau cùng vì gần camera nhất.
+  if (reserve) out.push(out.shift());
+  return out;
+}

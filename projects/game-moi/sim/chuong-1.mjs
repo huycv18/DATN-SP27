@@ -88,6 +88,8 @@ export function boss(R, p, { rifle = 0, nguoi = 1 } = {}) {
 }
 
 // ---- Chuyến ----
+// Sim chỉ chạy chuyến ban ngày. AllowedPhaseIDs trống là mọi pha.
+const banNgay = e => !e.AllowedPhaseIDs || /Morning|Afternoon/.test(e.AllowedPhaseIDs);
 export function taoMap(R, nguoi = 1) {
   const kho = Object.entries(GD.ti).flatMap(([k, n]) => Array(n).fill(k)), [w, h] = GD.chunk, ds = [], haz = [];
   const heR = nguoi > 1 ? P('SpawnScalingProfile', 'c1_2p', 'ResourceMultiplier') : 1, heD = nguoi > 1 ? P('SpawnScalingProfile', 'c1_2p', 'CreatureMultiplier') : 1;
@@ -99,7 +101,7 @@ export function taoMap(R, nguoi = 1) {
     let i = Math.floor(R() * kho.length); for (let k = 0; k < 20 && c === 0 && kho[i] === 'RewardArea'; k++) i = Math.floor(R() * kho.length);
     const type = kho.splice(i, 1)[0];
     if (R() < P('SpawnProfile', 'c1_day', 'HazardChunkRatio')) haz.push(c * 10 + r);
-    const nap = B.SpawnEntry.filter(e => e.ChunkType === type), nd = B.SpawnEntry.filter(e => e.ChunkType === (c === 0 ? 'Near' : c === 3 ? 'Far' : 'Mid'));
+    const nap = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === type), nd = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === (c === 0 ? 'Near' : c === 3 ? 'Far' : 'Mid'));
     for (let k = 0; k < GD.spR[type]; k++) if (R() < fR) ds.push({ ...o(c, r), id: chon(R, nap, e => e.Weight).ContentID });
     for (let k = 0; k < GD.spD[type]; k++) if (R() < fD) ds.push({ ...o(c, r), loai: chon(R, nd, e => e.Weight).ContentID });
   }

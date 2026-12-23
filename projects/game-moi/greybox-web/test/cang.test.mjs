@@ -1,0 +1,276 @@
+// Cảng trên màn (Dev 5): cảnh, HUD, màn buổi tối, chuẩn bị bán, báo cáo. Mô hình đọc từ phiên thật, không dựng DOM.
+// Chữ tràn và đè nhau kiểm ở xem-ui.html, window.kiemUi().
+import { test, assert, busGia } from './khung.mjs';
+import * as trade from '../src/trade/index.mjs';
+import { planMenu, stageOf } from '../src/trade/menu.mjs';
+import { SO_TAM } from '../src/trade/so-tam.mjs';
+import { napC1 } from '../src/data/chuong-1.mjs';
+import { createCamera } from '../src/core/camera.mjs';
+import { createInput } from '../src/core/input.mjs';
+import { drawPort, shipSpot, promptSpot } from '../src/render/cang.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH } from '../src/render/cang-hud.mjs';
+import * as cang from '../src/ui/man/cang.mjs';
+import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
+import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
+import * as baoCao from '../src/ui/man/bao-cao.mjs';
+
+const DT = 1 / 50;
+const C1 = await napC1();
+const MA = /(RES-|SMP-|TOL-|KH0|UI-|HUD-|CGO-|DL-|TA0)/;
+const mau = (speciesId, star, uid) => ({ uid, speciesId, live: star > 0, star, kg: 1 });
+
+function tao({ huongDan = false } = {}) {
+  const ctx = {
+    c1: C1, events: busGia(), input: {},
+    game: {
+      where: 'station', phase: 'evening', saveSeed: 7, day: 4, tally: 420, hangCaoNhat: 1, flags: {}, lastTrade: null, loadout: [], equipment: {},
+      rooms: { KH04: true, KH05: true, KH06: true, KH07: true }, milestones: huongDan ? { 'C1.7': 3 } : { 'C1.7': 3, 'C1.8': 3 },
+      storage: { items: { 'RES-101': 100, 'RES-102': 100, 'RES-103': 100, 'RES-105': 100 }, specimens: [mau('DL-G01', 2, 'a'), mau('DL-G01', 2, 'b'), mau('DL-G01', 0, 'c')] },
+    },
+  };
+  trade.init(ctx);
+  return ctx;
+}
+function mo(ctx, menu) {
+  const p = planMenu(ctx, menu);
+  assert.equal(p.ok, true, p.lyDo);
+  ctx.game.storage = p.storage;
+  ctx.game.where = 'port';
+  ctx.events.emit('trade:start', { menu, stage: stageOf(ctx), fromStock: p.fromStock });
+  return ctx.trade;
+}
+const chay = (ctx, n = 1, input = {}) => { for (let i = 0; i < n; i++) { ctx.input = { moveX: 0, moveZ: 0, ...input }; trade.step(ctx, DT); } };
+const cho = (ctx, dk) => { let i = 0; while (!dk() && i++ < 20000) chay(ctx); assert.ok(dk(), 'chờ quá lâu'); };
+const dungO = (ctx, p) => { Object.assign(ctx.trade.player, { x: p.x, z: p.z }); chay(ctx); };
+const THUONG = [{ key: 'CGO-101', qty: 6 }, { key: 'CGO-103', qty: 4 }];
+
+// Canvas giả: ghi lại chữ đã vẽ, mọi lệnh khác bỏ qua.
+function chuTrenCanh(ctx, the = []) {
+  const ra = [];
+  const g = new Proxy({}, {
+    get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y) => ra.push({ s, x, y }) : k === 'rect' ? (x, y, w, h) => { if (h > 60) the.push({ x, y, w, h }); } : k === 'measureText' ? (s) => ({ width: s.length * 11 }) : () => ({ addColorStop() {} })),
+    set: (o, k, v) => { o[k] = v; return true; },
+  });
+  drawPort(g, createCamera(), ctx, 1);
+  return ra;
+}
+
+test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên món, số giây, không lộ mã, chữ nằm trong màn', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  cho(ctx, () => t.orders.length > 0);
+  const ra = chuTrenCanh(ctx);
+  const chu = ra.map((r) => r.s);
+  for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0', 'Dock 2: trống']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
+  assert.ok(chu.some((s) => /^Chất thải \d+\/100$/.test(s)));
+  assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
+  assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
+  assert.deepEqual(chu.filter((s) => MA.test(s)), []);
+  for (const r of ra) assert.ok(r.x >= 0 && r.x <= 1920 && r.y >= 0 && r.y <= 1080, `${r.s} ${r.x} ${r.y}`);
+});
+
+test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì các thẻ không đè nhau', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  t.docks.forEach((d, i) => {
+    d.ship = { id: 90 + i, type: 'TA02', state: 'waiting', orderId: 90 + i, timer: 0, service: { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 10 } };
+  });
+  t.orders = [0, 1, 2].map((i) => ({ id: 90 + i, dock: i, shipId: 90 + i, key: 'CGO-101', patience: 20, patienceMax: 40 }));
+  for (const dock of [0, 1, 2]) {
+    t.prompt = { type: 'accept', i: dock };
+    const the = [];
+    chuTrenCanh(ctx, the);
+    assert.equal(the.length, 6);
+    the.forEach((a, i) => the.slice(i + 1).forEach((b) => {
+      const de = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
+      assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
+    }));
+  }
+});
+
+test('cảnh cảng: tàu trượt vào từ ngoài rồi đứng sát mép sàn, vòng nhắc nằm đúng chỗ làm việc', () => {
+  const ctx = tao();
+  const { layout } = mo(ctx, THUONG);
+  const xa = shipSpot(ctx, [6, 0], 1, { state: 'docking', timer: 1e9 });
+  const day = shipSpot(ctx, [6, 0], 1, { state: 'waiting' });
+  assert.ok(xa[0] > day[0] && day[0] > layout.half.u);
+  assert.equal(promptSpot(layout, { type: 'take', i: 1 }), layout.counter[1]);
+  assert.equal(promptSpot(layout, { type: 'deliver', i: 2 }), layout.docks[2]);
+  assert.equal(promptSpot(layout, null), null);
+});
+
+test('phím từ chối dịch vụ: thẻ hiện R, bấm R từ chối, giữ F thì không', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  cho(ctx, () => t.orders.length > 0);
+  const dock = t.orders[0].dock;
+  const tau = t.docks[dock].ship;
+  tau.service = { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 25 };
+  dungO(ctx, t.layout.docks[dock]);
+  const chu = chuTrenCanh(ctx).map((r) => r.s);
+  assert.ok(chu.includes('R') && chu.includes('Từ chối') && !chu.includes('F'), chu.join(' | '));
+  const cua = new EventTarget();
+  const doc = createInput(cua);
+  const bam = (loai, code) => cua.dispatchEvent(Object.assign(new Event(loai, { cancelable: true }), { code }));
+  const cam = createCamera();
+  bam('keydown', 'KeyF');
+  ctx.input = doc.read(cam);
+  trade.step(ctx, DT);
+  assert.equal(tau.service.state, 'offered');
+  bam('keydown', 'KeyR');
+  ctx.input = doc.read(cam);
+  trade.step(ctx, DT);
+  assert.equal(tau.service.state, 'declined');
+  assert.equal(doc.read(cam).decline, false, 'mỗi lần bấm chỉ tính một lần');
+});
+
+test('cảnh cảng: mọi món bán được đều có hình riêng', () => {
+  for (const p of C1.TradeProduct) assert.ok(HINH[p.TradeProductID], p.TradeProductID);
+});
+
+test('mô hình cảnh: cầm đúng món thì mời giao, cầm sai thì nói tàu cần gì', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  cho(ctx, () => t.orders.length > 0);
+  const don = t.orders[0];
+  t.hand = don.key;
+  dungO(ctx, t.layout.docks[don.dock]);
+  assert.deepEqual(moHinhVat(ctx).nhac, { phim: 'E', chu: 'Giao hàng' });
+  t.hand = don.key === 'CGO-101' ? 'CGO-103' : 'CGO-101';
+  chay(ctx);
+  const m = moHinhVat(ctx);
+  assert.equal(m.nhac.phim, null);
+  assert.match(m.nhac.chu, /^Sai loại, tàu cần Hàng/);
+});
+
+test('mô hình cảnh: hàng đợi máy bỏ đơn đã có hàng, thanh kiên nhẫn ba nấc', () => {
+  const t = { stash: { a: 1 }, counter: [null, 'b', null], hand: null, fab: { job: { key: 'c' }, loaded: { a: 3, b: 3, c: 3 } }, orders: ['a', 'a', 'b', 'c', 'c', 'd'].map((key) => ({ key })) };
+  assert.deepEqual(hangDoiMay(t), ['a', 'c'], 'món không còn suất nạp thì máy không chế được');
+  assert.deepEqual([1, 0.67, 0.5, 0.33, 0].map(nac), [3, 3, 2, 1, 1]);
+});
+
+test('mô hình cảnh: nhiệt và chất thải báo sắp kẹt rồi mới báo kẹt, phiên hướng dẫn thì ẩn', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  Object.assign(t, { heat: 0, waste: 0 });
+  let m = moHinhVat(ctx);
+  assert.equal(m.nhiet.chu, null);
+  assert.equal(m.thai.chu, null);
+  Object.assign(t, { heat: 75, waste: 85 });
+  m = moHinhVat(ctx);
+  assert.deepEqual([m.nhiet.chu, m.nhiet.nguy, m.may.canh, m.thai.chu, m.thai.nguy], ['Máy nóng', false, true, 'Gần đầy', false]);
+  Object.assign(t, { heat: 95, overheated: true, waste: 100 });
+  m = moHinhVat(ctx);
+  assert.deepEqual([m.nhiet.chu, m.nhiet.nguy, m.thai.chu, m.thai.nguy], ['Quá nhiệt', true, 'Máy kẹt, cần nén', true]);
+  const hd = tao({ huongDan: true });
+  mo(hd, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
+  m = moHinhVat(hd);
+  assert.equal(m.nhiet, null);
+  assert.equal(m.thai, null);
+});
+
+test('mô hình cảnh: giữ E ở chỗ làm mát hiện thẻ tại chỗ, đi khỏi thì hết thẻ', () => {
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  t.heat = 80;
+  dungO(ctx, t.layout.cooling);
+  assert.equal(moHinhVat(ctx).the.ten, 'Làm mát máy');
+  chay(ctx, 5, { interactHeld: true });
+  assert.equal(moHinhVat(ctx).the.dang, true);
+  dungO(ctx, { x: 0, z: 0 });
+  assert.equal(moHinhVat(ctx).the, null);
+});
+
+test('HUD cảng: chỉ có trong phiên, đếm lùi, Menu trừ suất đã nhận, gộp khi quá 5 dòng, +Tally 1,5 giây', () => {
+  const ctx = tao();
+  assert.equal(cang.moHinh(ctx), null);
+  const t = mo(ctx, THUONG);
+  const nho = {};
+  let m = cang.moHinh(ctx, 0, nho);
+  assert.equal(m.gio, 'Còn 5:00');
+  assert.deepEqual(m.menu.map((x) => x.con), ['6/6', '4/4']);
+  cho(ctx, () => t.orders.length > 0);
+  m = cang.moHinh(ctx, 1, nho);
+  assert.equal(m.menu.reduce((a, x) => a + Number(x.con.split('/')[0]), 0), 10 - t.orders.length);
+  t.stats.goods += 35;
+  assert.equal(cang.moHinh(ctx, 2, nho).cong, '+35 Tally');
+  assert.equal(cang.moHinh(ctx, 3.4, nho).cong, '+35 Tally');
+  assert.equal(cang.moHinh(ctx, 3.6, nho).cong, null);
+  t.time = t.duration - 8;
+  m = cang.moHinh(ctx, 4, nho);
+  assert.deepEqual([m.gio, m.gap, m.ngung], ['Còn 0:08', true, 'Ngừng nhận tàu']);
+  t.menu = { 'CGO-101': 1, 'CGO-102': 1, 'CGO-103': 1, 'CGO-104': 1, 'CGO-151:2': 1, 'CGO-151:3': 1 };
+  t.sold = { 'CGO-101': 1 };
+  t.reserved = {};
+  m = cang.moHinh(ctx, 5, nho);
+  assert.equal(m.menu.length, 5);
+  assert.equal(m.menu[4].ten, 'Và 2 món nữa');
+  assert.ok(m.menu.slice(0, 4).every((x) => !x.het));
+});
+
+test('HUD cảng: phiên hướng dẫn chỉ từng bước từ lúc chờ tàu tới lúc giao xong', () => {
+  const ctx = tao({ huongDan: true });
+  const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
+  const goi = () => cang.moHinh(ctx, 0, {}).goiY;
+  assert.match(goi(), /Tikko sắp tới/);
+  cho(ctx, () => t.orders.length > 0);
+  assert.match(goi(), /Fabricator tự chế/);
+  cho(ctx, () => t.counter.some(Boolean));
+  assert.match(goi(), /Tới quầy/);
+  t.hand = t.orders[0].key;
+  t.counter = [null, null, null];
+  assert.match(goi(), new RegExp(`dock ${t.orders[0].dock + 1}`));
+});
+
+test('Buổi tối: thẻ khóa nói lý do, đúng một nút chính, chuẩn bị bán mở menu', () => {
+  const ctx = tao();
+  let m = buoiToi.moHinh(ctx);
+  assert.equal(m.the.filter((t) => t.chinh).length, 1);
+  assert.ok(m.the.find((t) => t.ma === 'dem').viec.some((s) => s.startsWith('Số thử')));
+  ctx.game.rooms.KH07 = false;
+  m = buoiToi.moHinh(ctx);
+  assert.ok(m.the[0].lyDo);
+  assert.equal(m.the[0].chinh, false);
+  const goi = [];
+  buoiToi.thaoTac({ ctx, doi: (x) => goi.push(x) }).toi.ban();
+  assert.deepEqual(goi, [{ menu: {} }]);
+});
+
+test('Chuẩn bị bán: chọn món, trừ nguyên liệu, thiếu thì khóa kèm lý do, đầy menu thì khóa loại mới', () => {
+  const ctx = tao();
+  assert.equal(chuanBi.moHinh(ctx, { menu: {} }).lyDo, 'Chưa chọn món nào');
+  let m = chuanBi.moHinh(ctx, { menu: { 'CGO-101': 2 }, hoiMo: true });
+  assert.equal(m.lyDo, null);
+  assert.equal(m.suatMoi, 'Nạp 2 suất mới');
+  assert.ok(m.nap.length > 0);
+  assert.match(m.hoi, /^Nạp 2 suất/);
+  assert.deepEqual(JSON.stringify([m.nap, m.menu.map((x) => x.ten), m.ho.map((h) => h.ten)]).match(MA), null);
+  m = chuanBi.moHinh(ctx, { menu: { 'CGO-101': 999 }, hoiMo: true });
+  assert.ok(m.lyDo && m.thieu.length);
+  assert.equal(m.hoi, null, 'không hỏi mở bán khi còn thiếu');
+  const loai = [...new Set(chuanBi.moHinh(ctx, {}).ho.map((h) => h.hang[0].key))];
+  m = chuanBi.moHinh(ctx, { menu: Object.fromEntries(loai.slice(0, 4).map((k) => [k, 1])) });
+  assert.ok(m.day);
+  assert.ok(m.ho.slice(4).every((h) => h.hang.every((s) => s.khoa)));
+  const hd = tao({ huongDan: true });
+  m = chuanBi.moHinh(hd, { menu: chuanBi.menuDau(hd) });
+  assert.ok(m.huongDan && m.menu.length === 1 && m.menu[0].coDinh);
+});
+
+test('Báo cáo: chưa có phiên thì không hiện, suất mất đổi ra nguyên liệu, uy tín có dấu', () => {
+  const ctx = tao();
+  assert.equal(baoCao.moHinh(ctx), null);
+  ctx.game.lastTrade = { done: 2, taken: 3, queueLeft: 1, goods: 70, tips: 5, services: 20, tally: 95, rpTruoc: 10, rpSau: 8, leftover: { 'CGO-103': 1 }, lost: { 'CGO-101': 2, 'CGO-151:2': 1 }, cause: null };
+  const m = baoCao.moHinh(ctx);
+  assert.deepEqual([m.don, m.roi, m.tong, m.uyTin], ['2/3', '2', '95 Tally', '-2 (đang có 8)']);
+  assert.equal(m.giu.length, 1);
+  assert.ok(m.mat.some((x) => x.ten.includes('★★☆')));
+  assert.equal(JSON.stringify(m).match(MA), null);
+});
+
+test('màn mẫu của cảng: ít nhất hai trạng thái, không lộ mã', () => {
+  for (const s of [cang, chuanBi, buoiToi, baoCao]) {
+    assert.ok(Object.keys(s.mau).length >= 2, s.id);
+    assert.equal(JSON.stringify(s.mau).match(MA), null, s.id);
+  }
+});

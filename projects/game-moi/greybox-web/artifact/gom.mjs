@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Gom đúng những file trang cần để đăng lên Artifact. Không sửa gì trong src/, chỉ đổi đường dẫn ở bản gom.
+//   node artifact/gom.mjs <thư mục ra> [--gio "HH:MM ngày D/M"]
+// Thư mục ra phải chưa có hoặc do chính script này tạo (có file .gom).
+// Chỉ gom theo danh sách cho phép, nên test/, md, phuc-vu.mjs không lọt vào.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const WEB = resolve(fileURLToPath(new URL('../', import.meta.url)));
+const GAME = resolve(WEB, '..');
+const { MODULE_ORDER } = await import(new URL('../src/core/world.mjs', import.meta.url));
+const { BANG } = await import(new URL('../src/data/chuong-1.mjs', import.meta.url));
+
+const ra = process.argv[2] && resolve(process.argv[2]);
+if (!ra) throw new Error('Thiếu thư mục ra');
+if (existsSync(ra)) {
+  if (!existsSync(join(ra, '.gom'))) throw new Error(`${ra} không phải do gom.mjs tạo, không ghi đè`);
+  rmSync(ra, { recursive: true });
+}
+mkdirSync(ra, { recursive: true });
+writeFileSync(join(ra, '.gom'), '');
+
+const file = [];
+const ghi = (as, noi) => {
+  mkdirSync(dirname(join(ra, as)), { recursive: true });
+  writeFileSync(join(ra, as), noi);
+  file.push(as);
+};
+const doc = (...p) => readFileSync(join(...p), 'utf8');
+// Neo phải có đúng số lần đã biết. Dev đổi code làm mất neo thì gom dừng, không đăng bản hỏng.
+const thay = (chu, neo, moi, lan = 1) => {
+  const n = chu.split(neo).length - 1;
+  if (n !== lan) throw new Error(`Neo "${neo}" có ${n} chỗ, cần ${lan}`);
+  return chu.split(neo).join(moi);
+};
+
+// Code
+const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
+for (const p of code) {
+  let chu = doc(WEB, p);
+  if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/greybox-web/greybox-map.json'", "'du-lieu/greybox-map.json'");
+  if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
+  // Artifact không cho đọc ?..., vo.mjs đặt sẵn NOVENT_DIA_CHI.
+  chu = chu.replace(/(?:cua\.)?\blocation\??\.search(?: \?\? '')?/g, 'globalThis.NOVENT_DIA_CHI');
+  if (/ban-giao\/|\.\.\/config\/|location\??\.search/.test(chu.replace(/^\s*\/\/.*$/gm, ''))) throw new Error(`${p} còn đường dẫn ra ngoài bản gom`);
+  ghi(p, chu);
+}
+ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
+
+// Dữ liệu
+ghi('du-lieu/greybox-map.json', doc(GAME, 'ban-giao/greybox-web/greybox-map.json'));
+for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-1/${b}.csv`));
+
+// Hình: chỉ file có trong bảng
+const bangAnh = doc(WEB, 'anh/bang-anh.json');
+ghi('anh/bang-anh.json', bangAnh);
+for (const ten of new Set(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])) {
+  if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
+  if (!existsSync(join(WEB, 'anh', ten))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
+  mkdirSync(dirname(join(ra, 'anh', ten)), { recursive: true });
+  copyFileSync(join(WEB, 'anh', ten), join(ra, 'anh', ten));
+  file.push(`anh/${ten}`);
+}
+
+// Vỏ riêng cho Artifact
+const n = new Date();
+const co = process.argv.indexOf('--gio');
+const gio = co > 0 ? process.argv[co + 1] : `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')} ngày ${n.getDate()}/${n.getMonth() + 1}`;
+ghi('vo/vo.mjs', doc(WEB, 'artifact/vo.mjs'));
+ghi('vo/ban-tin.json', JSON.stringify({ gio, ...JSON.parse(doc(WEB, 'artifact/ban-tin.json')) }));
+let html = doc(WEB, 'index.html');
+html = thay(html, '<script type="module" src="src/main.mjs"></script>', '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>');
+html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử (greybox) trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
+ghi('index.html', html);
+
+// Rà lần cuối
+for (const p of file) {
+  if (/\.(md|psd|tsv)$/i.test(p) || p.startsWith('test/')) throw new Error(`File không được đăng: ${p}`);
+  if (/\.(mjs|json|csv|html)$/.test(p) && /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i.test(doc(ra, p))) throw new Error(`${p} có email`);
+}
+// So với lần đăng trước (da-dang.json): chỉ cần đăng file đổi, và xóa file không còn dùng.
+const ma = Object.fromEntries(file.map((p) => [p, createHash('sha256').update(readFileSync(join(ra, p))).digest('hex').slice(0, 16)]));
+const cu = existsSync(join(WEB, 'artifact/da-dang.json')) ? JSON.parse(doc(WEB, 'artifact/da-dang.json')).file : {};
+writeFileSync(join(ra, '..', 'da-dang-moi.json'), JSON.stringify({ file: ma }, null, 1));
+console.log(`${file.length} file, giờ ${gio}`);
+console.log('Đăng (files):', JSON.stringify(file.filter((p) => cu[p] !== ma[p]).map((as) => ({ as, path: join(ra, as).replaceAll('\\', '/') }))));
+console.log('Xóa (remove):', JSON.stringify(Object.keys(cu).filter((p) => !(p in ma))));

@@ -8,6 +8,7 @@ Sim đang dùng: `sim/chuong-1.mjs` (GD-087). Ba sim cũ hết hiệu lực (P-G
 
 | Lệnh | Làm gì | Ra |
 |---|---|---|
+| `node projects/game-moi/tools/kiem-greybox.mjs` | Kiểm `ban-giao/greybox-web/greybox-map.json`: tham chiếu, khe hở, lối đi, hazard có lối né, ghép theo seed, số, nhãn và rìa map mở (K12, ở `kiem-greybox-so.mjs`). Số PROPOSED chỉ chặn khi phá luật hoặc vô lý. `--tu-thu` chạy các ca làm hỏng cố ý, `--phan 1/3` chạy một phần, `--chi-tiet` in hết lỗi, `--seed <số>` in map của một seed. Selftest gọi cả hai chế độ | thoát 0 khi đạt |
 | `node projects/game-moi/tools/selftest.mjs` | Selftest mọi tool (bộ file nhỏ có lỗi cố ý, câu đúng luật phải được cho qua). Chạy trước khi báo xong | thoát 0 khi đạt |
 | `node projects/game-moi/tools/validate-gdd.mjs [--ra projects/game-moi/tools/ket-qua/validate-gdd.md]` | Kiểm chéo mọi file `gdd/he-thong/*.md` và TSV trong `gdd/sheet/`, in số lỗi theo file rồi bảng lỗi theo vai, file, dòng. Danh sách kiểm ở mục Validator bắt gì | thoát 1 khi có lỗi |
 | `node projects/game-moi/sim/chuong-1.mjs [--lan 400] [--seed 2212] [--ra <file.md>]` | Kiểm tĩnh bộ số `config/chuong-1/`, rồi mô phỏng bắt sống, Scrapmaw, chuyến, phiên bán, cả chương 1. 400 lần mất khoảng 20 giây | `tools/ket-qua/sim-chuong-1.md` |

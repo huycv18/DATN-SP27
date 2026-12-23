@@ -1,0 +1,745 @@
+// Trạm, ngày, kho, sửa, chế, lưu (Dev 4). Chạy trên ctx giả: chỉ params, game và sự kiện.
+import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
+import * as params from '../src/params/index.mjs';
+import { readFileSync } from 'node:fs';
+import { CANH } from '../src/data/thoai.mjs';
+import { createWorld } from '../src/core/world.mjs';
+import * as game from '../src/game/index.mjs';
+import { napC1, docCsv } from '../src/data/chuong-1.mjs';
+import { moHinhTram, hanhDong, cauBoChuyen } from '../src/tools/tram.mjs';
+import * as tools from '../src/tools/index.mjs';
+import { xoayBanDo, vatTrenBanDo, moHinhRia, bienSuong } from '../src/tools/logic.mjs';
+import { gocManHinh } from '../src/metrics/index.mjs';
+import { createCamera, createProjection } from '../src/core/camera.mjs';
+
+const data = docJson('../ban-giao/greybox-web/greybox-map.json');
+const C1 = await napC1();
+
+async function moi({ kho = game.khoBoNho(), seed = 7, do_ = {} } = {}) {
+  const ctx = { data, c1: C1, events: busGia(), tick: 0 };
+  params.init(ctx);
+  await game.init(ctx);
+  assert.equal(game.choiMoi(ctx, { seed, kho }).ok, true);
+  Object.assign(ctx.game.storage.items, do_);
+  return { ctx, g: ctx.game, kho, su: (ten) => ctx.events.log.filter((s) => s.ten === ten).map((s) => s.data) };
+}
+// Một chuyến giả: xuất phát rồi kết thúc với Cargo cho sẵn.
+function chuyen(ctx, ket = 'extracted', { stacks = [], specimens = [], giao = [] } = {}) {
+  const r = game.xuatPhat(ctx);
+  assert.equal(r.ok, true, r.lyDo);
+  ctx.cargo = { kg: 0, capKg: 30, stacks, specimens };
+  ctx.tow ??= { attachedId: null, pods: [] };
+  for (const id of giao) ctx.tow.pods.push({ id, x: 0, z: 0, delivered: true });
+  ctx.events.emit('trip:end', { state: ket, exitKind: ket === 'extracted' ? 'corridor' : ket });
+  ctx.tow.pods = [];
+}
+const dong = (itemId, qty, unitKg = 0.5) => ({ itemId, qty, unitKg });
+const mau = (uid, live = true) => ({ uid, speciesId: 'DL-G01', live, star: live ? 3 : 0, kg: 1.2 });
+
+test('c1: đủ bảng, đúng kiểu, công thức có đầu ra', () => {
+  assert.equal(C1.CreatureStats.find((r) => r.CreatureStatsID === 'DL-G01').MaxHP, 10);
+  assert.equal(C1.ItemDefinition.find((r) => r.ItemDefinitionID === 'SMP-111').UnitWeightKg, null);
+  assert.equal(C1.so.OxygenProfile.oxy_lv1.OxygenCapacity, 450);
+  const r = Object.fromEntries(C1.Recipe.map((x) => [x.RecipeID, x]));
+  assert.equal(r['RCP-101'].OutputID, 'COM-101');
+  assert.equal(r['RCP-601'].OutputID, 'CGO-101');
+  assert.deepEqual(r['RPR-KH04'].inputs, [{ itemId: 'RES-101', qty: 14 }, { itemId: 'RES-102', qty: 6 }, { itemId: 'RES-104', qty: 1 }]);
+  assert.throws(() => docCsv('A,B\n1\n'), /lệch cột/);
+});
+
+test('chơi mới: ngày 1 buổi sáng, Tether và Drill, lưu ngay, đọc lại y nguyên', async () => {
+  const { ctx, g, kho } = await moi();
+  assert.deepEqual([g.day, g.phase, g.where, g.tally], [1, 'morning', 'station', 0]);
+  assert.deepEqual(g.loadout, ['TOL-601', 'TOL-604', null, null]);
+  assert.deepEqual(game.docBanLuu(kho.doc()), g);
+  assert.equal(game.tinhTrangLuu(kho).loai, 'co');
+  const hai = await moi({ kho: game.khoBoNho() });
+  assert.equal(game.choiTiep(hai.ctx, { kho }).ok, true);
+  assert.deepEqual(hai.ctx.game, g);
+  game.veMoDau(ctx);
+  assert.equal(ctx.game, null);
+});
+
+test('bản lưu hỏng thì báo lý do, không ghi đè và không đổi trạng thái', async () => {
+  const { ctx } = await moi();
+  const tot = JSON.parse(JSON.stringify(ctx.game));
+  for (const [chu, lyDo] of [['{khong phai json', /hỏng/], [JSON.stringify({ ...tot, version: 99 }), /phiên bản 99/],
+    [JSON.stringify({ ...tot, storage: null }), /storage/], [JSON.stringify({ ...tot, day: '1' }), /day/], ['null', /phiên bản/]]) {
+    const kho = game.khoBoNho(chu);
+    assert.equal(game.tinhTrangLuu(kho).loai, 'hong', chu);
+    const r = game.choiTiep(ctx, { kho });
+    assert.equal(r.ok, false);
+    assert.match(r.lyDo, lyDo);
+    assert.equal(kho.doc(), chu);
+  }
+  assert.equal(ctx.game.day, 1);
+  assert.equal(game.tinhTrangLuu(game.khoBoNho()).loai, 'khong');
+});
+
+test('ghi bản lưu lỗi thì vẫn chơi tiếp và báo', async () => {
+  const { ctx } = await moi({ kho: { doc: () => null, ghi: () => { throw new Error('đầy chỗ'); } } });
+  assert.match(game.loiLuu(ctx), /đầy chỗ/);
+});
+
+test('sửa Khoang neo: thiếu thì không trừ gì, đủ thì trừ đúng một lần và đạt C1.2', async () => {
+  const { ctx, g } = await moi({ do_: { 'RES-101': 15, 'RES-102': 5, 'RES-104': 1 } });
+  const r = game.sua(ctx, 'KH04');
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.thieu, [{ itemId: 'RES-102', qty: 1 }]);
+  assert.equal(g.storage.items['RES-101'], 15);
+  g.storage.items['RES-102'] = 6;
+  assert.equal(game.sua(ctx, 'KH04').ok, true);
+  assert.deepEqual(g.storage.items, { 'RES-101': 1 });
+  assert.equal(g.milestones['C1.2'], 1);
+  assert.equal(game.sua(ctx, 'KH04').ok, false);
+});
+
+test('khoang sau chỉ sửa được khi truyện tới, Cảng và Liên lạc xong là C1.7', async () => {
+  const du = Object.fromEntries(['RES-101', 'RES-102', 'RES-103', 'RES-104'].map((id) => [id, 99]));
+  const { ctx, g } = await moi({ do_: du });
+  assert.equal(game.kiemSua(ctx, 'KH05').lyDo, 'Cần cứu Ingrid');
+  assert.equal(game.kiemSua(ctx, 'KH06').lyDo, 'Cần cứu Linh');
+  Object.assign(g.milestones, { 'C1.4': 1, 'C1.6': 1 });
+  assert.equal(game.sua(ctx, 'KH05').ok, true);
+  assert.equal(g.milestones['C1.5'], 1);
+  game.sua(ctx, 'KH06');
+  assert.equal(g.milestones['C1.7'], undefined);
+  game.sua(ctx, 'KH07');
+  assert.equal(g.milestones['C1.7'], 1);
+});
+
+test('Xưởng: chưa sửa thì chưa chế, tinh chế nhiều, Craft Missing làm cả chuỗi một lần', async () => {
+  const { ctx, g } = await moi({ do_: { 'RES-101': 8, 'RES-102': 3 } });
+  assert.equal(game.che(ctx, 'RCP-101').lyDo, 'Cần sửa Xưởng');
+  g.rooms.KH05 = true;
+  assert.equal(game.che(ctx, 'RCP-101', 3).ok, false);
+  assert.equal(game.che(ctx, 'RCP-101', 2).ok, true);
+  assert.deepEqual(g.storage.items, { 'RES-101': 2, 'RES-102': 3, 'COM-101': 2 });
+  // Thermal Cutter cần 2 tấm thép và 1 dây bện: có sẵn thép, thiếu dây thì tinh chế từ cáp.
+  const k = game.kiemChe(ctx, 'RCP-211');
+  assert.equal(k.ok, false);
+  const t = game.kiemChe(ctx, 'RCP-211', 1, { cheThieu: true });
+  assert.deepEqual(t.cheTruoc, [{ recipeId: 'RCP-102', outputId: 'COM-102', n: 1 }]);
+  assert.equal(game.che(ctx, 'RCP-211', 1, { cheThieu: true }).ok, true);
+  assert.equal(g.equipment['TOL-605'], 1);
+  assert.deepEqual(g.storage.items, { 'RES-101': 2 });
+  assert.equal(game.che(ctx, 'RCP-211', 1, { cheThieu: true }).lyDo, 'Đã có');
+  // Stasis Gun cần Blueprint.
+  assert.match(game.kiemChe(ctx, 'RCP-213', 1, { cheThieu: true }).lyDo, /bản thiết kế/);
+  assert.equal(game.kiemChe(ctx, 'RPR-KH04').ok, false);
+});
+
+test('ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố định, đổi chỗ khi trùng', async () => {
+  const { ctx, g } = await moi({ do_: { 'CON-101': 3 } });
+  assert.equal(game.datLoadout(ctx, 0, 'TOL-604').ok, false);
+  assert.equal(game.datLoadout(ctx, 2, 'TOL-605').ok, false);
+  assert.equal(game.datLoadout(ctx, 3, 'TOL-604').ok, true);
+  assert.deepEqual(g.loadout, ['TOL-601', null, null, 'TOL-604']);
+  assert.equal(game.datBinh(ctx, 3).ok, false);
+  assert.equal(game.datBinh(ctx, 2).ok, true);
+});
+
+test('pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm chờ C1.8', async () => {
+  const { ctx, g } = await moi();
+  assert.equal(game.boQua(ctx).ok, false);
+  assert.equal(game.ngu(ctx).ok, false);
+  chuyen(ctx);
+  assert.equal(g.phase, 'afternoon');
+  assert.equal(game.boQua(ctx).ok, true);
+  assert.equal(g.phase, 'evening');
+  assert.match(game.kiemXuatPhat(ctx).lyDo, /đêm/);
+  g.milestones['C1.8'] = 1;
+  assert.equal(game.kiemXuatPhat(ctx).night, true);
+  assert.equal(game.boQua(ctx).ok, true);
+  assert.equal(game.kiemXuatPhat(ctx).ok, false);
+  g.shopStock = { x: 1 };
+  assert.equal(game.ngu(ctx).ok, true);
+  assert.deepEqual([g.day, g.phase, g.shopStock], [2, 'morning', {}]);
+});
+
+test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyến, khóa cổng, không dùng ngẫu nhiên', async () => {
+  await khoaNgauNhien(async () => {
+    const { ctx, g, su } = await moi({ do_: { 'CON-101': 1 } });
+    g.suit.oxygen = 1;
+    g.suit.thruster = 1;
+    game.datBinh(ctx, 1);
+    assert.equal(game.xuatPhat(ctx).ok, true);
+    const p = ctx.params;
+    assert.deepEqual([p['OxygenProfile.OxygenCapacity'], p['CargoStats.CapacityKg'], p['PlayerMovement.MaxMoveSpeed'], p['DashProfile.DashCooldown'],
+      p['GreyboxRules.StartOxygenConsumableCount']], [450, 30, 6.5, 1.1, 1]);
+    assert.equal(g.storage.items['CON-101'], undefined);
+    assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1) }]);
+    assert.deepEqual(su('game:launch'), [{ night: false }]);
+    assert.deepEqual(su('portal:lock'), [{ id: 'cinder-enter', locked: true, text: 'Cần sửa Khoang neo' }]);
+    assert.notEqual(game.seedChuyen(7, 1), game.seedChuyen(7, 2));
+    assert.notEqual(game.seedChuyen(7, 1), game.seedChuyen(8, 1));
+    assert.equal(game.xuatPhat(ctx).ok, false, 'đang ở ngoài');
+    assert.equal(game.sua(ctx, 'KH04').lyDo, 'Đang ở ngoài trạm');
+    // Về màn mở đầu: số trở lại như Bay thử.
+    game.veMoDau(ctx);
+    assert.equal(ctx.params['OxygenProfile.OxygenCapacity'], 330);
+    assert.equal(ctx.params['PlayerMovement.MaxMoveSpeed'], 6);
+    assert.equal('SuitStats.HazardOxyDamageMultiplier' in ctx.params, false);
+  });
+});
+
+test('về thành công: đồ, mẫu, Blueprint vào kho và giữ qua lần tải lại', async () => {
+  const { ctx, g, kho } = await moi();
+  chuyen(ctx, 'extracted', { stacks: [dong('RES-101', 4), dong('BPR-111', 1, 0)], specimens: [mau('mau:1')] });
+  assert.deepEqual(g.storage.items, { 'RES-101': 4 });
+  assert.deepEqual(g.blueprints, ['BPR-111']);
+  assert.deepEqual(g.storage.specimens, [mau('1-mau:1')]);
+  chuyen(ctx, 'extracted', { specimens: [mau('mau:1', false)] });
+  assert.deepEqual(g.storage.specimens.map((m) => m.uid), ['1-mau:1', '2-mau:1']);
+  assert.equal(g.lastResult.outcome, 'extracted');
+  assert.equal(game.docBanLuu(kho.doc()).storage.items['RES-101'], 4);
+});
+
+test('hết Oxy: giữ đúng một đơn vị, phần còn lại mất, chưa chọn thì chưa làm gì được', async () => {
+  const { ctx, g, su } = await moi();
+  chuyen(ctx, 'failed', { stacks: [dong('RES-101', 9), dong('RES-103', 2)], specimens: [mau('mau:1')] });
+  assert.equal(g.pendingKeep.length, 3);
+  assert.deepEqual(g.storage.items, {});
+  assert.equal(game.xuatPhat(ctx).lyDo, 'Chọn một món để giữ trước');
+  assert.equal(game.giuMot(ctx, 9).ok, false);
+  assert.equal(game.giuMot(ctx, 0).ok, true);
+  assert.deepEqual(g.storage.items, { 'RES-101': 1 });
+  assert.deepEqual(su('cargo:keep'), [{ itemId: 'RES-101' }]);
+  assert.equal(g.pendingKeep, null);
+  chuyen(ctx, 'failed');
+  assert.equal(g.pendingKeep, null, 'Cargo rỗng thì không phải chọn');
+});
+
+test('bỏ chuyến mất đồ vẫn mất pha, tắt trang giữa chuyến cũng vậy', async () => {
+  const { ctx, g, kho } = await moi({ do_: { 'CON-101': 1 } });
+  chuyen(ctx, 'quit', { stacks: [dong('RES-101', 9)] });
+  assert.deepEqual([g.phase, g.where, g.storage.items['RES-101']], ['afternoon', 'station', undefined]);
+  game.datBinh(ctx, 1);
+  game.xuatPhat(ctx);
+  assert.equal(JSON.parse(kho.doc()).where, 'trip');
+  const hai = await moi({ kho: game.khoBoNho() });
+  assert.equal(game.choiTiep(hai.ctx, { kho }).ok, true);
+  assert.deepEqual([hai.ctx.game.where, hai.ctx.game.phase, hai.ctx.game.lastResult.outcome], ['station', 'evening', 'quit']);
+  assert.equal(hai.ctx.game.storage.items['CON-101'], undefined);
+});
+
+test('chuyến cũ bị đóng lúc nạp map không tính vào chuyến mới', async () => {
+  const { ctx, g } = await moi();
+  ctx.events.on('map:request', () => ctx.events.emit('trip:end', { state: 'quit', exitKind: 'quit' }));
+  assert.equal(game.xuatPhat(ctx).ok, true);
+  assert.deepEqual([g.where, g.phase, g.lastResult], ['trip', 'morning', null]);
+});
+
+test('cứu người: buồng về tới nơi thì tỉnh cùng ngày, chỉ tính khi thoát được, không kéo lại lần nữa', async () => {
+  const { ctx, g } = await moi();
+  chuyen(ctx, 'failed', { giao: ['POD-INGRID'] });
+  assert.equal(g.milestones['C1.4'], undefined);
+  chuyen(ctx, 'extracted', { giao: ['POD-INGRID'] });
+  assert.equal(g.milestones['C1.4'], 1);
+  assert.deepEqual(g.lastResult.rescued, ['Ingrid']);
+  g.phase = 'morning';
+  game.xuatPhat(ctx);
+  assert.deepEqual(ctx.tow.pods, [{ id: 'POD-INGRID', x: 0, z: 0, delivered: true }]);
+});
+
+test('vào Cinder: đạt C1.3, mở cửa theo đồ và mốc đang có', async () => {
+  const { ctx, g, su } = await moi();
+  game.xuatPhat(ctx);
+  ctx.events.emit('scene:changed', { from: 'wake', to: 'cinder' });
+  assert.equal(g.milestones['C1.3'], 1);
+  assert.deepEqual(su('door:open'), []);
+  g.equipment['TOL-401'] = 1;
+  g.milestones['C1.8'] = 1;
+  ctx.events.emit('scene:changed', { from: 'wake', to: 'cinder' });
+  assert.deepEqual(su('door:open'), [{ id: 'D1' }, { id: 'D2' }]);
+});
+
+test('nâng cấp: hiện giá Tally, chưa đủ Tally thì chưa mua được, đủ thì tăng cấp', async () => {
+  const du = { 'COM-101': 4, 'COM-105': 2 };
+  const { ctx, g } = await moi({ do_: du });
+  g.rooms.KH05 = true;
+  const k = game.kiemNangCap(ctx, 'UPG-OXY-1');
+  assert.deepEqual([k.ok, k.tally, k.lyDo], [false, 930, 'Cần 930 Tally']);
+  assert.equal(game.nangCap(ctx, 'UPG-OXY-1').ok, false);
+  assert.deepEqual(g.storage.items, du);
+  g.tally = 1000;
+  assert.equal(game.nangCap(ctx, 'UPG-OXY-1').ok, true);
+  assert.deepEqual([g.suit.oxygen, g.tally, g.storage.items], [1, 70, {}]);
+  assert.equal(game.kiemNangCap(ctx, 'UPG-OXY-1').xong, true);
+});
+
+test('dòng nhiệm vụ đổi theo tiến độ', async () => {
+  const { ctx, g } = await moi();
+  const thay = new Set([game.nhiemVu(ctx)]);
+  for (const sua of [() => { g.rooms.KH04 = true; }, () => { g.milestones['C1.4'] = 1; }, () => { g.rooms.KH05 = true; },
+    () => { g.equipment['TOL-401'] = 1; }, () => { g.milestones['C1.6'] = 1; }, () => { g.rooms.KH06 = true; g.rooms.KH07 = true; }]) {
+    sua();
+    thay.add(game.nhiemVu(ctx));
+  }
+  assert.equal(thay.size, 7);
+});
+
+test('camera xoay: bản đồ và hướng về trạm xoay theo, góc 45 giữ nguyên số cũ', () => {
+  const tiLe = [3, 1.5];
+  assert.deepEqual(xoayBanDo(10, 4, tiLe, 45), xoayBanDo(10, 4, tiLe));
+  const gan45 = xoayBanDo(10, 4, tiLe, 45.000001);
+  assert.ok(Math.abs(gan45.x - 18) < 1e-4 && Math.abs(gan45.y + 21) < 1e-4);
+  const bac = xoayBanDo(0, 5, tiLe, 0); // góc 0: +Z là thẳng lên
+  assert.equal(Math.abs(bac.x) < 1e-9, true);
+  assert.ok(bac.y < 0);
+  assert.equal(gocManHinh(0, 0, 0, 5, createProjection(0, 45)), 0);
+  assert.equal(gocManHinh(0, 0, 5, 0, createProjection(0, 45)), 90);
+  assert.equal(gocManHinh(0, 0, 5, 5), 0);
+});
+
+test('phím ở chế độ Chơi: Tab mở Cargo, Esc đóng rồi tạm dừng, R và phím cửa bị khóa, C để cho camera', async () => {
+  const { ctx } = await moi();
+  const nghe = new Map();
+  const cua = { addEventListener: (t, f) => nghe.set(t, f) };
+  const phanTu = () => ({
+    style: {}, dataset: {}, value: '', append() {}, replaceChildren() {}, addEventListener() {}, remove() {}, click() {}, blur() {},
+    getContext: () => new Proxy({}, { get: () => () => ({ data: [] }) }),
+  });
+  const doc = { defaultView: cua, createElement: phanTu, querySelector: phanTu, body: phanTu() };
+  Object.assign(ctx.debug, { paused: false, layers: {} });
+  ctx.render = { addOverlay() {} };
+  ctx.camera = createCamera();
+  const { trang } = tools.init(ctx, { document: doc, canvas: {}, toCanvas: () => null });
+  const bam = (code, them = {}) => {
+    let chan = false;
+    nghe.get('keydown')({ code, target: {}, preventDefault: () => { chan = true; }, ...them });
+    return chan;
+  };
+  assert.equal(bam('KeyC'), false);
+  ctx.map = { scene: 'wake', rim: { mode: 'open' } };
+  ctx.events.emit('game:changed', {}); // màn trạm đang che
+  bam('F4');
+  assert.deepEqual(ctx.events.log.filter((s) => s.ten === 'rim:set').map((s) => s.data), [], 'đang ở trạm thì F4 không đổi gì');
+  assert.equal(bam('Tab'), true, 'Tab không được nhảy tiêu điểm');
+  assert.deepEqual([trang.cargo, trang.man.loai], [false, 'kho'], 'ở trạm thì Tab mở Kho, không mở Cargo');
+  bam('Escape');
+  assert.equal(trang.man.loai, 'tram');
+  bam('KeyJ');
+  assert.equal(trang.man.loai, 'sotay');
+  bam('KeyJ');
+  assert.equal(trang.man.loai, 'tram');
+  game.xuatPhat(ctx);
+  ctx.map = { scene: 'wake', rim: { mode: 'open' }, doors: [{ id: 'D1', open: false, testKey: 1 }] };
+  ctx.trip = { state: 'flying' };
+  bam('F4');
+  assert.deepEqual(ctx.events.log.filter((s) => s.ten === 'rim:set').map((s) => s.data), [{ mode: 'wall' }]);
+  bam('Digit1');
+  bam('KeyR');
+  assert.deepEqual(ctx.events.log.filter((s) => s.ten === 'door:open' || s.ten === 'trip:reset'), []);
+  bam('Tab');
+  assert.deepEqual([trang.cargo, ctx.debug.paused], [true, false], 'Cargo không dừng thời gian');
+  bam('Escape');
+  assert.deepEqual([trang.cargo, trang.tamDung, ctx.debug.paused], [false, false, false]);
+  bam('Escape', { defaultPrevented: true });
+  assert.equal(trang.tamDung, false, 'bảng khác đã nhận Esc');
+  bam('Escape');
+  assert.deepEqual([trang.tamDung, trang.man.loai, ctx.debug.paused], [true, 'tamdung', true]);
+  bam('Escape');
+  assert.deepEqual([trang.man, ctx.debug.paused], [null, false]);
+});
+
+test('rìa mở: HUD ghi đang ở rìa nào, cảnh báo bay nhanh, viền nét đứt theo vùng gốc', () => {
+  const rim = { mode: 'open', base: { minX: -6, minZ: 0, maxX: 160, maxZ: 72 }, maxSpeed: 12 };
+  const ctx = { data, map: { rim, beacons: [] }, params: { 'PlayerMovement.MaxMoveSpeed': 6.5 } };
+  assert.deepEqual(moHinhRia(ctx), { chu: 'Rìa: mở (F4)', canhBao: null });
+  assert.equal(moHinhRia({ ...ctx, rimFlow: { active: true } }).cuon, 'Tới rìa: đang bị cuốn vào');
+  ctx.params['PlayerMovement.MaxMoveSpeed'] = 11;
+  assert.equal(moHinhRia(ctx).canhBao, 'Bay nhanh: có thể vượt rìa');
+  const vien = () => vatTrenBanDo(ctx).find((v) => v.loai === 'ZoneBounds');
+  assert.deepEqual([vien().minX, vien().maxZ, vien().dut], [-6, 72, true]);
+  rim.mode = 'wall';
+  assert.deepEqual(moHinhRia(ctx), { chu: 'Rìa: cũ (F4)', canhBao: null });
+  assert.equal(vien().dut, undefined);
+  // Sương phủ cả chỗ bay ra được.
+  // Khung lấy theo dữ liệu (gd-world đổi số Rạn vụn được). Phủ tới đầu trên của thanh kéo F8.
+  const o = data.MapBounds.OpenRim;
+  const ra = 20 + o.HardLimitDistance;
+  const s = bienSuong(ctx);
+  assert.ok(s.minX <= o.BaseArea.Min[0] - ra);
+  assert.deepEqual([s.maxX, s.minZ, s.maxZ], [o.Shatterline.Max[0], Math.min(o.BaseArea.Min[1] - ra, o.Shatterline.Min[1]), Math.max(o.BaseArea.Max[1] + ra, o.Shatterline.Max[1])]);
+});
+
+// Mô hình màn và thao tác, như người chơi bấm.
+function man(ctx) {
+  const ui = { moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, phong: null, khoUi: {}, xuong: {}, soTay: {} };
+  const viec = {
+    ve() {}, bao() {}, dongCargo() { ui.cargo = false; }, veMoDau() { game.veMoDau(ctx); ui.moDau = true; ui.tamDung = false; },
+    tinhTrangLuu: () => ({ loai: 'khong' }), banDo(mo) { ui.banDoMo = mo; },
+  };
+  const xem = () => moHinhTram(ctx, ui, viec);
+  const lam = hanhDong(ctx, ui, viec);
+  return { ui, xem, lam };
+}
+
+test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất phát, giữ một món, xem kết quả', async () => {
+  const { ctx, g } = await moi({ do_: { 'RES-101': 14, 'RES-102': 6, 'RES-104': 1 } });
+  const { xem, lam, ui } = man(ctx);
+  assert.equal(xem().loai, 'tram');
+  assert.match(xem().mo.tieuDe, /Ngày 1, pha Sáng/);
+  assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['KH04']);
+  assert.deepEqual(xem().mo.thieu.map((t) => [t.co, t.can]), [[14, 14], [6, 6], [1, 1]]);
+  lam.moPhong('ngu');
+  assert.deepEqual([xem().mo.ok, xem().mo.lyDo, xem().mo.boQua], [false, 'Chưa tới tối', false]);
+  lam.dong();
+  lam.moPhong('KH04');
+  assert.deepEqual([xem().loai, xem().mo.ok], ['khoang', true]);
+  lam.sua();
+  assert.equal(g.rooms.KH04, true);
+  assert.equal(xem().loai, 'tram');
+  lam.moPhong('cuakhi');
+  assert.deepEqual([xem().mo.xuatPhat.ok, xem().mo.o[0].khoa], [true, true]);
+  lam.xuatPhat();
+  assert.equal(g.where, 'trip');
+  assert.equal(xem(), null, 'đang bay thì không che màn');
+  ctx.cargo = { kg: 1.5, capKg: 30, stacks: [dong('RES-101', 3)], specimens: [mau('mau:1')] };
+  ui.cargo = true;
+  assert.deepEqual([xem().loai, xem().mo.kg, xem().mo.capKg], ['cargo', 1.5, 30]);
+  const tha = [];
+  ctx.events.on('cargo:drop', (d) => tha.push(d));
+  lam.cargo().tha(xem().mo.chon.tha);
+  lam.cargo().chon('mau:1');
+  lam.cargo().tha(xem().mo.chon.tha);
+  lam.cargo().dong();
+  assert.equal(ui.cargo, false);
+  assert.deepEqual(tha, [{ itemId: 'RES-101', qty: 1 }, { uid: 'mau:1' }]);
+  ctx.events.emit('trip:end', { state: 'failed', exitKind: 'oxygen' });
+  assert.equal(xem().loai, 'giu');
+  assert.deepEqual(xem().mo.loot.map((m) => [m.soLuong, m.chon]), [['x3', false], ['x1', true]], 'mẫu sống được chọn sẵn');
+  assert.deepEqual(xem().mo.mat, ['Mảnh vỏ Cradle x3']);
+  lam.chonGiu(0);
+  assert.equal(xem().mo.mat[0], 'Mảnh vỏ Cradle x2');
+  lam.giu();
+  assert.equal(g.storage.items['RES-101'], 1);
+  ui.xemKetQua = true;
+  assert.equal(xem().loai, 'ketqua');
+  assert.match(xem().mo.giuLai, /Mảnh vỏ Cradle/);
+  lam.tiepTuc();
+  assert.equal(xem().loai, 'tram');
+});
+
+test('Xưởng, Shop, Sổ tay: mô hình đủ dữ liệu, chế và chế phần thiếu qua thao tác', async () => {
+  const { ctx, g } = await moi({ do_: { 'RES-101': 30, 'RES-102': 30 } });
+  Object.assign(g.rooms, { KH04: true, KH05: true, KH06: true });
+  const { xem, lam } = man(ctx);
+  lam.moPhong('KH05');
+  lam.chonCongThuc('RCP-101');
+  assert.deepEqual([xem().loai, xem().mo.the, xem().mo.chiTiet.ok], ['xuong', 'che', true]);
+  lam.soLuong(3);
+  lam.che();
+  assert.equal(g.storage.items['COM-101'], 3);
+  lam.chonCongThuc('RCP-211');
+  assert.deepEqual([xem().mo.chiTiet.ok, xem().mo.chiTiet.cheThieu, xem().mo.hoi], [false, true, null]);
+  lam.hoiCheThieu();
+  assert.match(xem().mo.hoi.tinhChe, /^1 /);
+  assert.match(xem().mo.hoi.tru, /x\d/);
+  lam.cheThieu();
+  assert.equal(g.equipment['TOL-605'], 1);
+  lam.theXuong('nang');
+  assert.equal(xem().mo.chiTiet.ok, false);
+  lam.dong();
+  lam.moPhong('KH06');
+  assert.equal(xem().loai, 'shop');
+  assert.equal(xem().mo.ds[0].tienTrinh, true, 'hàng tiến trình nằm trên cùng');
+  g.tally = 100;
+  lam.chonHang('SHP-02');
+  lam.mua();
+  assert.equal(g.tally, 85);
+  lam.dong();
+  lam.soTay();
+  assert.deepEqual(xem().mo.muc.map((m) => m.id), ['muctieu', 'congthuc', 'cachchoi']);
+  lam.chonMuc('cachchoi');
+  assert.ok(xem().mo.noiDung.length > 0);
+  assert.ok(!/RES-|SMP-|TOL-|KH0|RCP-/.test(JSON.stringify(xem().mo.ds.map((d) => d.ten))));
+});
+
+test('tạm dừng giữa chuyến hỏi lại trước khi về màn mở đầu', async () => {
+  const { ctx, kho } = await moi();
+  const { ui, xem, lam } = man(ctx);
+  game.xuatPhat(ctx);
+  ctx.cargo = { kg: 2, capKg: 30, stacks: [dong('RES-101', 4)], specimens: [] };
+  ctx.events.on('trip:reset', () => ctx.events.emit('trip:end', { state: 'quit', exitKind: 'quit' }));
+  ui.tamDung = true;
+  lam.veMoDau();
+  assert.ok(ctx.game, 'chưa bỏ chuyến khi mới hỏi');
+  assert.deepEqual(xem().mo.hoi.heQua, ['Cargo 2 kg (4 món) sẽ mất', 'Vẫn mất một pha']);
+  lam.boVeMoDau();
+  assert.equal(ctx.game, null);
+  assert.deepEqual([JSON.parse(kho.doc()).where, JSON.parse(kho.doc()).phase], ['station', 'afternoon']);
+});
+
+// ---- Đợt B: Shop, Giờ giao thương ----
+
+const coCang = async (them = {}) => {
+  const r = await moi(them);
+  Object.assign(r.g.rooms, { KH04: true, KH05: true, KH06: true, KH07: true });
+  Object.assign(r.g.milestones, { 'C1.6': 1, 'C1.7': 1 });
+  r.g.phase = 'evening';
+  return r;
+};
+const ketPhien = (ctx, them = {}) => ctx.events.emit('trade:end', {
+  tally: 35, rp: 2, sold: { 'CGO-101': 1 }, leftover: {},
+  report: { goods: 35, tips: 0, services: 0, done: 1, taken: 1, queueLeft: 0, lost: {}, delivered: true, disposed: false, cooled: false }, ...them,
+});
+
+test('Shop: trừ Tally, giới hạn mỗi ngày, van mở sau đơn hướng dẫn và chỉ mua một lần', async () => {
+  const { ctx, g } = await coCang();
+  g.tally = 3000;
+  const van = () => game.kiemMua(ctx, 'SHP-01');
+  assert.equal(van().lyDo, 'Mở sau đơn hướng dẫn');
+  for (let n = 0; n < 2; n++) assert.equal(game.mua(ctx, 'SHP-07').ok, true);
+  assert.equal(game.mua(ctx, 'SHP-07').lyDo, 'Hết hàng hôm nay');
+  assert.deepEqual([g.tally, g.storage.items['CON-101']], [2840, 2]);
+  assert.equal(game.ngu(ctx).ok, true);
+  assert.equal(game.mua(ctx, 'SHP-07').ok, true);
+  g.milestones['C1.8'] = 2;
+  assert.equal(game.mua(ctx, 'SHP-01').ok, true);
+  assert.deepEqual([g.tally, g.storage.items['ENG-101']], [760, 1]);
+  assert.equal(van().lyDo, 'Đã mua');
+  delete g.storage.items['ENG-101']; // lắp vào động cơ rồi cũng không bán lại
+  assert.equal(van().xong, true);
+  g.tally = 10;
+  assert.equal(game.mua(ctx, 'SHP-02').lyDo, 'Cần 15 Tally');
+});
+
+test('phiên hướng dẫn qua màn: trừ kho một lần, kết toán cộng Tally, RP, mốc C1.8, sang ngủ', async () => {
+  const { ctx, g, su, kho } = await coCang({ do_: { 'RES-101': 1 } });
+  const { ui, xem, lam } = man(ctx);
+  lam.moPhong('KH07');
+  assert.equal(xem().loai, 'buoitoi');
+  assert.deepEqual(xem().mo.the.map((t) => [t.ma, t.chinh]), [['ban', true], ['dem', false], ['ngu', false]]);
+  lam.toi.ban();
+  assert.equal(xem().loai, 'menu');
+  assert.match(xem().mo.huongDan, /Tikko/);
+  lam.moBan();
+  assert.deepEqual(su('trade:start'), [{ menu: [{ key: 'CGO-101', qty: 1 }], stage: 'tutorial', fromStock: {} }]);
+  assert.deepEqual([g.where, g.storage.items['RES-101'] ?? 0], ['port', 0], 'thiếu phế liệu vẫn mở được');
+  assert.equal(xem(), null, 'trong phiên không che màn');
+  assert.equal(game.kiemXuatPhat(ctx).ok, false);
+  ketPhien(ctx);
+  assert.deepEqual([g.where, g.phase, g.tally, g.rp, g.milestones['C1.8']], ['station', 'sleep', 35, 2, 1]);
+  assert.equal(game.docBanLuu(kho.doc()).tally, 35);
+  ui.xemBaoCao = true;
+  assert.equal(xem().loai, 'baocao');
+  assert.equal(xem().mo.tong, '35 Tally');
+  lam.xongBaoCao();
+  assert.deepEqual([xem().loai, xem().mo.ten], ['thoai', 'Tikko'], 'cảnh C1.8 phát sau phiên');
+  lam.boThoai();
+  assert.equal(xem().loai, 'tram');
+  assert.equal(game.kiemMoPhien(ctx).lyDo, 'Đến giờ ngủ', 'mỗi tối một phiên');
+});
+
+test('menu phiên thường: nút cộng trừ, thiếu nguyên liệu thì không mở, RP không âm, thành phẩm về kho', async () => {
+  const { ctx, g } = await coCang({ do_: { 'RES-101': 9, 'CGO-101': 1 } });
+  g.milestones['C1.8'] = 1;
+  const { xem, ui, lam } = man(ctx);
+  assert.equal(game.moPhien(ctx, [{ key: 'CGO-101', qty: 9 }]).lyDo, 'Thiếu nguyên liệu');
+  assert.equal(g.storage.items['RES-101'], 9, 'mở không được thì không trừ gì');
+  lam.moPhong('KH07');
+  lam.toi.ban();
+  assert.ok(xem().mo.lyDo, 'menu trống thì chưa mở được');
+  const mon = xem().mo.ho.find((h) => h.ten === 'Hàng phế liệu').hang[0].key;
+  lam.themMon(mon);
+  lam.datSuat(mon, xem().mo.menu[0].max);
+  assert.deepEqual(xem().mo.nap.map((n) => n.so), ['x8']);
+  lam.datSuat(mon, xem().mo.menu[0].n - 1);
+  lam.hoiMoBan();
+  assert.ok(xem().mo.hoi, 'hỏi lại trước khi nạp');
+  lam.moBan();
+  assert.equal(ui.menu, null);
+  assert.deepEqual([g.where, g.storage.items['RES-101']], ['port', 5]);
+  g.rp = 1;
+  ketPhien(ctx, { tally: 0, rp: -12, sold: {}, leftover: { 'CGO-101': 2 }, report: { lost: {}, disposed: true, cooled: true, delivered: false } });
+  assert.deepEqual([g.rp, g.storage.items['CGO-101'], g.flags.disposed, g.flags.cooled], [0, 2, true, true]);
+  assert.equal(game.tenVat(ctx, 'CGO-151:2'), 'Hàng Driftmoth (2 sao)');
+});
+
+test('đóng trang giữa phiên là bỏ phiên, bản lưu đợt A vẫn đọc được', async () => {
+  const mot = await coCang({ do_: { 'RES-101': 4 } });
+  mot.g.milestones['C1.8'] = 1;
+  assert.equal(game.moPhien(mot.ctx, [{ key: 'CGO-101', qty: 1 }]).ok, true);
+  const hai = await moi();
+  assert.equal(game.choiTiep(hai.ctx, { kho: mot.kho }).ok, true);
+  const g = hai.ctx.game;
+  assert.deepEqual([g.where, g.phase, g.tally, g.storage.items['RES-101']], ['station', 'sleep', 0, undefined]);
+  assert.match(g.flags.notice, /bỏ giữa phiên/);
+  const cu = JSON.parse(mot.kho.doc());
+  delete cu.hangCaoNhat;
+  delete cu.lastTrade;
+  cu.rp = 160;
+  assert.equal(game.docBanLuu(JSON.stringify(cu)).hangCaoNhat, 3);
+});
+
+test('cảng thật: giao đơn hướng dẫn cho Tikko, rồi một phiên thường đủ 300 giây, nguyên liệu và Tally khớp', async () => {
+  const { createWorld } = await import('../src/core/world.mjs');
+  const { banHang } = await import('./bot.mjs');
+  const w = await createWorld(data, { seed: 1 });
+  const { ctx } = w;
+  assert.equal(game.choiMoi(ctx, { seed: 5 }).ok, true);
+  const g = ctx.game;
+  Object.assign(g.rooms, { KH04: true, KH05: true, KH06: true, KH07: true });
+  g.milestones['C1.7'] = 1;
+  g.phase = 'evening';
+  assert.equal(game.moPhien(ctx, [{ key: 'CGO-101', qty: 1 }]).ok, true);
+  banHang(w);
+  assert.deepEqual([g.where, g.phase, g.tally, g.milestones['C1.8']], ['station', 'sleep', 35, 1]);
+
+  assert.equal(game.ngu(ctx).ok, true);
+  g.phase = 'evening';
+  Object.assign(g.storage.items, { 'RES-101': 50, 'RES-102': 40 });
+  const menu = [{ key: 'CGO-101', qty: 12 }, { key: 'CGO-102', qty: 10 }];
+  const mo = game.moPhien(ctx, menu);
+  assert.equal(mo.ok, true, mo.lyDo);
+  const can = Object.fromEntries(menu.flatMap((m) => game.congThuc(ctx, ctx.c1.TradeProduct.find((p) => p.TradeProductID === m.key).RecipeID)
+    .inputs.map((i) => [i.itemId, i.qty * m.qty])));
+  assert.deepEqual([g.storage.items['RES-101'] ?? 0, g.storage.items['RES-102'] ?? 0], [50 - can['RES-101'], 40 - can['RES-102']]);
+  const { giay } = banHang(w);
+  assert.equal(g.where, 'station', 'phiên phải tự đóng');
+  assert.ok(giay > 200 && giay <= 301, `phiên dài ${giay} giây`);
+  const t = g.lastTrade;
+  assert.equal(g.tally, 35 + t.tally);
+  assert.equal(t.tally, t.goods + t.tips + t.services);
+  assert.ok(t.done > 0, 'không giao được đơn nào');
+  for (const { key, qty } of menu) assert.equal((t.sold[key] ?? 0) + (t.leftover[key] ?? 0) + (t.lost[key] ?? 0), qty, key);
+  for (const { key } of menu) assert.equal(g.storage.items[key] ?? 0, t.leftover[key] ?? 0, `kho ${key}`);
+});
+
+test('lắp động cơ: dòng nhiệm vụ kể thứ còn thiếu, xong thì C1.9 và màn hết chương một lần', async () => {
+  const { ctx, g, kho } = await coCang();
+  Object.assign(g.milestones, { 'C1.4': 1, 'C1.8': 1 });
+  assert.match(game.nhiemVu(ctx), /Van tiết lưu.*Scrapmaw.*0\/8/);
+  Object.assign(g.storage.items, { 'ENG-101': 1, 'SMP-191': 1 });
+  assert.equal(game.kiemSua(ctx, 'ENG1').lyDo, 'Thiếu vật liệu');
+  for (const i of game.congThuc(ctx, 'RPR-ENG1').inputs) g.storage.items[i.itemId] = i.qty;
+  assert.equal(game.nhiemVu(ctx), 'Sửa Động cơ giai đoạn 1');
+  const { xem, lam, ui } = man(ctx);
+  lam.moPhong('ENG1');
+  assert.deepEqual([xem().loai, xem().mo.ok, xem().mo.nhom.map((n) => n.ten)], ['khoang', true, ['Van tiết lưu', 'Lõi của Scrapmaw', 'Vật liệu']]);
+  lam.sua();
+  assert.ok(g.milestones['C1.9']);
+  assert.deepEqual([xem().loai, xem().mo.ten], ['thoai', 'Bram'], 'cảnh đóng chương đứng trước màn hết chương');
+  lam.tiepCanh();
+  assert.equal(xem().loai, 'hetchuong');
+  assert.equal(game.docBanLuu(kho.doc()).flags.daXemKet, undefined, 'chưa bấm thì tải lại vẫn thấy');
+  lam.choiTiep();
+  assert.equal(xem().loai, 'tram');
+  assert.equal(game.docBanLuu(kho.doc()).flags.daXemKet, true);
+  assert.equal(ui.loi, null);
+});
+
+test('đi đêm: xuất phát lúc tối rải Driftlife theo bảng đêm (GD-098)', async () => {
+  // Đổi mọi dòng đêm thành một loài để thấy chuyến đang đọc bảng nào.
+  const dem = structuredClone(data);
+  const dongDem = dem.SpawnEntry.filter((e) => e.ContentType === 'CreatureDefinition' && e.AllowedPhaseIDs?.includes('NightExpedition'));
+  assert.ok(dongDem.length, 'JSON chưa có bảng sinh ban đêm');
+  for (const e of dongDem) Object.assign(e, { ContentID: 'DL-G05', RequiredHabitatTags: [] });
+  const ra = async (pha) => {
+    const { ctx } = await createWorld(dem, { seed: 0 });
+    assert.equal(game.choiMoi(ctx, { seed: 7, kho: game.khoBoNho() }).ok, true);
+    ctx.game.milestones['C1.8'] = 1;
+    ctx.game.phase = pha;
+    assert.equal(game.xuatPhat(ctx).ok, true);
+    // Ember Mooring luôn có một đàn DL-G01 cố định (SpawnEntry SE-EM-2), không tính.
+    const khac = ctx.map.creatures.filter((c) => c.contentId !== 'DL-G05').map((c) => c.contentId);
+    return { pha: ctx.map.phase, khac, night: ctx.game.flags.night };
+  };
+  const toi = await ra('evening');
+  const sang = await ra('morning');
+  assert.deepEqual([toi.night, toi.pha, toi.khac], [true, 'NightExpedition', ['DL-G01']]);
+  assert.deepEqual([sang.night, sang.pha], [false, 'Morning']);
+  assert.ok(sang.khac.length > 1);
+});
+
+test('F8 kéo khoảng bay tự do: viền cuốn và viền bản đồ đổi ngay giữa chuyến, được ghi vào paramLog', async () => {
+  const { ctx } = await createWorld(data, { seed: 0 });
+  const o = data.MapBounds.OpenRim;
+  assert.equal(ctx.params['OpenRim.CalmWidth'], o.CalmWidth);
+  const vien = () => vatTrenBanDo(ctx).find((v) => v.loai === 'ZoneBounds').minZ;
+  assert.equal(vien(), o.BaseArea.Min[1] - o.CalmWidth);
+  for (const u of [0, 20]) {
+    assert.equal(params.datSo(ctx, 'OpenRim.CalmWidth', u), true);
+    assert.equal(vien(), o.BaseArea.Min[1] - u);
+  }
+  assert.deepEqual(ctx.debug.paramLog.map((d) => [d.key, d.to]), [['OpenRim.CalmWidth', 0], ['OpenRim.CalmWidth', 20]]);
+});
+
+test('thoát giữa chuyến: màn mở đầu báo trước, Chơi tiếp trả về pha mới. Lưu ở trạm thì không báo gì', async () => {
+  const kho = game.khoBoNho();
+  const { ctx } = await moi({ kho });
+  const ngoai = await moi({ kho: game.khoBoNho() });
+  game.veMoDau(ngoai.ctx); // màn mở đầu chỉ có khi chưa vào game
+  const moDau = () => moHinhTram(ngoai.ctx, { moDau: true }, { tinhTrangLuu: () => game.tinhTrangLuu(kho) });
+  ctx.game.phase = 'afternoon';
+  kho.ghi(JSON.stringify(ctx.game));
+  assert.equal(game.tinhTrangLuu(kho).where, undefined);
+  assert.equal(moDau().mo.canhBao, null);
+  const o = await moi({ kho: game.khoBoNho() });
+  assert.equal(game.choiTiep(o.ctx, { kho }).boChuyen, undefined);
+
+  kho.ghi(JSON.stringify({ ...ctx.game, where: 'trip' }));
+  assert.equal(game.tinhTrangLuu(kho).where, 'trip');
+  assert.match(moDau().mo.canhBao, /Chuyến đang dở.*mất đồ.*đã dùng pha Chiều$/);
+  const dang = await moi({ kho: game.khoBoNho() });
+  const r = game.choiTiep(dang.ctx, { kho });
+  assert.deepEqual([r.ok, r.boChuyen, dang.ctx.game.where], [true, 'Tối', 'station']);
+  assert.equal(cauBoChuyen(r.boChuyen), 'Chuyến dở đã tính là thất bại. Giờ là pha Tối');
+  // Đã về trạm và đã lưu: mở lại lần nữa không báo.
+  assert.equal(game.tinhTrangLuu(kho).where, undefined);
+  assert.equal(moDau().mo.canhBao, null);
+});
+
+test('bản vẽ hiện theo tên trang bị, không hiện mã BPR', async () => {
+  const { ctx } = await moi();
+  assert.equal(game.tenVat(ctx, 'BPR-111'), 'Bản vẽ Stasis Gun');
+  assert.equal(game.tenVat(ctx, 'BPR-112'), 'Bản vẽ Plasma Rifle');
+});
+
+test('chế độ Chơi không hiện chữ phím F4 của rìa, lời báo bị cuốn vẫn hiện', async () => {
+  const { ctx } = await moi();
+  ctx.map = { ...ctx.map, rim: { mode: 'open', maxSpeed: 99 } };
+  ctx.rimFlow = { active: true };
+  const r = moHinhRia(ctx);
+  assert.deepEqual([r.chu, r.cuon], [null, 'Tới rìa: đang bị cuốn vào']);
+  assert.equal(moHinhRia({ ...ctx, game: null }).chu, 'Rìa: mở (F4)');
+});
+
+test('UI-05 chỉ hiện khi tạo thế giới mới, bỏ qua một lần là vào trạm', async () => {
+  const { ctx } = await moi();
+  const ui = { canhMo: true };
+  assert.equal(moHinhTram(ctx, ui, {}).loai, 'tinhday');
+  const bao = [];
+  const lam = hanhDong(ctx, ui, { ve() {}, bao: (chu) => bao.push(chu) });
+  lam.boCanh();
+  assert.deepEqual([ui.canhMo, bao], [false, ['Chương 1: Tỉnh dậy']]);
+  assert.notEqual(moHinhTram(ctx, ui, {})?.loai, 'tinhday');
+});
+
+test('UI-53 hiện ở mốc truyện khi đã về trạm, đọc hết hoặc bỏ qua thì không hiện lại', async () => {
+  const { ctx } = await moi();
+  const g = ctx.game;
+  assert.equal(g.flags.canh, undefined);
+  g.flags.canh = ['C1.4', 'C1.8'];
+  const ui = {};
+  const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
+  const doc = () => moHinhTram(ctx, ui, {});
+  assert.deepEqual([doc().loai, doc().mo.ten], ['thoai', 'Ingrid']);
+  lam.tiepCanh(); // cảnh một câu: Tiếp là đóng
+  assert.equal(doc().mo.cau, CANH['C1.8'][0].cau);
+  lam.tiepCanh();
+  assert.equal(doc().mo.cau, CANH['C1.8'][1].cau);
+  lam.boThoai(); // bỏ cả cảnh
+  assert.equal(g.flags.canh, undefined);
+  assert.notEqual(doc()?.loai, 'thoai');
+});
+
+test('câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự', () => {
+  const goc = readFileSync(new URL('../../gdd/he-thong/cot-truyen.md', import.meta.url), 'utf8');
+  for (const c of Object.values(CANH).flat()) {
+    assert.ok(goc.includes(`| ${c.ma} |`) && goc.includes(c.cau), c.ma);
+    assert.ok([...c.cau].length <= 80, c.ma);
+  }
+});

@@ -1,0 +1,201 @@
+// Điểm vào của trình duyệt: nạp map, dựng world, chạy bước 1/50 giây, vẽ mỗi khung có nội suy.
+import { createWorld, MODULE_ORDER } from './core/world.mjs';
+import { createStepper, advanceSim, DT } from './core/loop.mjs';
+import { createCamera, SCREEN_W, SCREEN_H, PX_X, PX_Y } from './core/camera.mjs';
+import { createInput } from './core/input.mjs';
+import { createRenderer } from './render/render.mjs';
+import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
+import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
+
+const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
+const IMAGE_WAIT_MS = 3000;
+
+const banner = (text) => {
+  const el = document.getElementById('loi');
+  el.textContent = text;
+  el.hidden = false;
+};
+
+async function getJson(url) {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Không đọc được ${url} (${res.status})`);
+  return res.json();
+}
+
+async function main() {
+  const query = new URLSearchParams(location.search);
+  const canvas = document.getElementById('man');
+  const data = await getJson(DATA_URL);
+  // Máy chủ cho biết phần nào đã có, để không gọi file chưa viết.
+  const have = await getJson('modules.json').catch(() => [...MODULE_ORDER]);
+  const modules = {};
+  for (const name of MODULE_ORDER) {
+    if (have.includes(name)) modules[name] = await import(`./${name}/index.mjs`);
+  }
+  // trade tới đợt B mới có, chưa có thì không báo.
+  const missing = MODULE_ORDER.filter((n) => !modules[n] && n !== 'trade');
+  if (missing.length) banner(`Chưa có phần: ${missing.join(', ')}`);
+
+  const world = await createWorld(data, { seed: Number(query.get('seed') ?? 0), modules });
+  const { ctx } = world;
+
+  const toCanvas = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * SCREEN_W, y: ((e.clientY - r.top) / r.height) * SCREEN_H };
+  };
+  ctx.render.canvas = canvas;
+  ctx.render.toCanvas = toCanvas;
+  const input = createInput(window, { toCanvas, canvas });
+  // Ảnh thử trong anh/. Ảnh nạp xong lúc nào thì thay khối lúc đó.
+  const images = createImageStore({
+    // Chờ sự kiện load, không dùng img.decode(): ở tab nền decode không bao giờ xong.
+    load: (file) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(file));
+      img.src = `anh/${file.split('/').map(encodeURIComponent).join('/')}`;
+    }),
+  });
+  // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
+  const loading = getJson('anh/bang-anh.json')
+    .then((table) => images.load(table))
+    .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
+  await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
+  const renderer = createRenderer(canvas, ctx, {
+    makeCanvas: (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }),
+    images,
+  });
+
+  // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
+  let storage = null;
+  try { storage = window.localStorage; } catch { /* trình duyệt chặn thì không lưu */ }
+  const viewControl = createViewControl(ctx.camera, { storage, baseSize: () => ctx.params?.['Camera.Size'] ?? 5 });
+  mountViewPanel(viewControl, ctx.camera, { win: window, canvas, hasImages: () => images.size > 0 && ctx.render.imageMode !== 'khoi' });
+
+  // F9: khối, ảnh có viền, ảnh không viền, ảnh kèm viền va chạm.
+  ctx.render.imageMode = 'anh';
+  let modeShownUntil = 0;
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'F9') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    ctx.render.imageMode = IMAGE_MODES[(IMAGE_MODES.indexOf(ctx.render.imageMode) + 1) % IMAGE_MODES.length];
+    modeShownUntil = performance.now() + 2000;
+  });
+  ctx.render.addOverlay((g) => {
+    if (performance.now() > modeShownUntil) return;
+    const text = `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`;
+    g.font = '600 28px Segoe UI, sans-serif';
+    g.textAlign = 'center';
+    g.lineWidth = 6;
+    g.strokeStyle = '#18181C';
+    g.fillStyle = '#FFFFFF';
+    g.strokeText(text, SCREEN_W / 2, SCREEN_H - 40);
+    g.fillText(text, SCREEN_W / 2, SCREEN_H - 40);
+  });
+
+  // Công cụ và HUD của Dev 4 khởi động sau phần vẽ.
+  let tools = null;
+  if (have.includes('tools')) {
+    try {
+      tools = await import('./tools/index.mjs');
+      await tools.init?.(ctx);
+    } catch (err) {
+      console.error(err);
+      banner(`src/tools lỗi: ${err.message}`);
+    }
+  }
+
+  // Nhớ trạng thái trước bước cuối để vẽ nội suy.
+  let prev = null;
+  const snapshot = () => ({
+    cam: { x: ctx.camera.x, z: ctx.camera.z },
+    player: ctx.player ? { x: ctx.player.x, z: ctx.player.z } : null,
+    hazards: new Map((ctx.hazards ?? []).map((h) => [h.id, { x: h.x, z: h.z }])),
+  });
+  const stepper = createStepper(() => {
+    prev = snapshot();
+    world.step(input.read(ctx.camera));
+  });
+
+  const lerp = (a, b, t) => {
+    // Nhảy xa thì không nội suy (dịch chuyển, H01 hiện lại ở đầu đường).
+    if (!a || Math.hypot(b.x - a.x, b.z - a.z) > 4) return { x: b.x, z: b.z };
+    return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t };
+  };
+
+  const eye = createCamera();
+  const overview = query.get('xem') === 'map';
+  if (overview) ctx.render.addOverlay(drawChunks);
+
+  let last = performance.now();
+  const times = [];
+  let broken = false;
+  const frame = (now) => {
+    const seconds = Math.min(0.25, (now - last) / 1000);
+    last = now;
+    try {
+      // Đứng thì vẫn đọc input để bỏ cú Dash hay E bấm trong lúc che màn.
+      advanceSim(stepper, seconds, ctx.debug?.paused, () => input.read(ctx.camera));
+      const t = stepper.alpha();
+      const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
+      Object.assign(eye, lerp(prev?.cam, ctx.camera, t), { size, yawDeg, pitchDeg, dragging });
+      if (overview) Object.assign(eye, fitAll(ctx.map));
+      const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
+      const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
+      renderer.draw({ camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds });
+      times.push(seconds * 1000);
+      if (times.length > 120) times.shift();
+      const sorted = [...times].sort((a, b) => a - b);
+      ctx.render.stats.frameMs = sorted[sorted.length >> 1];
+      ctx.render.stats.frameP95 = sorted[Math.floor(sorted.length * 0.95)];
+      ctx.render.stats.fps = 1000 / (ctx.render.stats.frameMs || 16.7);
+    } catch (err) {
+      if (!broken) {
+        broken = true;
+        console.error(err);
+        banner(`Lỗi: ${err.message}`);
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  // Để xem số đo từ console.
+  window.greybox = { ctx, world, renderer, images, viewControl };
+}
+
+// Tâm và cỡ camera vừa hết các chunk, có chừa lề. Camera size 5 thấy 1920 x 1080 px.
+function fitAll(map) {
+  const chunks = map?.chunks ?? [];
+  if (!chunks.length) return {};
+  const x0 = Math.min(...chunks.map((c) => c.x));
+  const z0 = Math.min(...chunks.map((c) => c.z));
+  const x1 = Math.max(...chunks.map((c) => c.x + c.w));
+  const z1 = Math.max(...chunks.map((c) => c.z + c.d));
+  const span = x1 - x0 + (z1 - z0);
+  const size = 5.4 * Math.max((span * PX_X) / SCREEN_W, (span * PX_Y) / SCREEN_H);
+  return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, size };
+}
+
+// Chỉ dùng với ?xem=map: ranh chunk và tên, để soát đủ 12 chunk.
+function drawChunks(g, ctx, view) {
+  g.font = '600 20px Segoe UI, sans-serif';
+  g.textAlign = 'center';
+  for (const c of ctx.map?.chunks ?? []) {
+    const pts = [[c.x, c.z], [c.x + c.w, c.z], [c.x + c.w, c.z + c.d], [c.x, c.z + c.d]].map(([x, z]) => view.toScreen(x, z));
+    g.beginPath();
+    pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+    g.closePath();
+    g.strokeStyle = 'rgba(255,255,255,0.6)';
+    g.lineWidth = 2;
+    g.stroke();
+    const mid = view.toScreen(c.x + c.w / 2, c.z + c.d / 2);
+    g.fillStyle = '#FFFFFF';
+    g.fillText(c.id, mid.x, mid.y);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  banner(`Lỗi khi mở: ${err.message}`);
+});

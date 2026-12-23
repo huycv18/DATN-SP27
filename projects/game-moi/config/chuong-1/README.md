@@ -17,18 +17,33 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 | `ResourceNode.csv`, `LootGroup.csv`, `LootEntry.csv` | Độ bền, dụng cụ, bảng rơi | `Kind`, `OpenHoldDuration`: node gộp chung với hòm |
 | `SpawnEntry.csv` | Tỷ lệ node theo loại chunk, loài theo khu, ban ngày | `ChunkType` |
 | `CreatureStats.csv` | HP, kg, số con, tầm và góc nhìn | `MinGroupSize`, `MaxGroupSize`, `DetectionRadius`, `DetectionAngle`, `GroupFleeEnabled`: gốc ở bảng spawn và cảm nhận |
+| `CreatureDefinition.csv` | Nối một loài với các hồ sơ bên dưới. `AttackSetID` trống là loài không có đòn | |
+| `CreatureMovement.csv` | Tốc độ, gia tốc, xoay của 4 loài và Scrapmaw pha 2 | |
+| `AIProfile.csv` | Phát hiện, đuổi, bỏ đuổi, chạy trốn | `AggroTrigger`: `None`, `OnSight`, `OnDamaged`. `DisengageFrom`: `Target` (cách người chơi), `Anchor` (cách điểm neo). `PatrolRadius` |
+| `PopulationProfile.csv` | Đàn và báo động đàn. Số con ở `CreatureStats.csv` | |
+| `AttackPattern.csv`, `AttackSet.csv` | Đòn của 4 loài và Scrapmaw, và bộ đòn | |
+| `HitReaction.csv` | Người chơi trúng đòn: đẩy lùi, mất điều khiển, miễn sát thương, thao tác bị ngắt | |
 | `CaptureProfile.csv`, `StasisProfile.csv` | Bắt sống, Tê liệt | `ResistanceAtZeroHP`: đầu cuối của đường cong kháng, kháng đi thẳng từ đầy HP tới 0 |
 | `EquipmentLevelStats.csv`, `MiningToolStats.csv` | Chỉ số cấp 1 và 2 | `AmmoCapacity`, `AmmoPickupAmount`, `EquipmentID`, `Level` |
 | `Ingredient.csv` | Vật liệu mọi công thức, sửa khoang, nâng cấp | `Use` |
 | `TradeProduct.csv` | Giá, giây chế, nhiệt, chất thải | `PriceBase`, `PriceDead`, `PriceStar1` đến `PriceStar3`: thay `PriceProfileID` |
 | `UpgradeLevel.csv`, `ShopEntry.csv` | Giá nâng cấp, hàng Shop | `PriceAmount`, `TargetID`, `Effect` |
-| `ThamSoDon.csv` | Tham số bảng một hàng, dạng dài: Table, RowID, Field, Value | `VulnerableDurationA`, `VulnerableDurationB`, `AttackInterval`, `OxyDamage`, `BaitInterval` của boss, `MaxTipRatio` (25% giá, thay số Tally cố định của `MaxTipPerOrder`), `ServiceDuration` (chỉ cho sim) |
+| `ThamSoDon.csv` | Tham số bảng một hàng, dạng dài: Table, RowID, Field, Value | `VulnerableDurationA`, `VulnerableDurationB`, `AttackInterval`, `OxyDamage`, `BaitInterval`, `PartCount`, `HitboxRadius` của boss, `MaxTipRatio` (25% giá, thay số Tally cố định của `MaxTipPerOrder`), `ServiceDuration` (chỉ cho sim) |
 | `PlayerBehavior.csv` | Hồ sơ người chơi giả định của sim. Không đưa vào game | |
+
+### Quy ước của các bảng Driftlife và Scrapmaw
+
+- Số lấy từ `gdd/he-thong/combat-driftlife.md`, mục nguồn ở cột `Source`. `Status` là nhãn của số lấy từ GDD. Cột có tên trong `ProposedFields` là số tạm PROPOSED, chưa duyệt.
+- Ô không dùng để trống. Danh sách trong ô ngăn bằng `|`.
+- `KnockbackForce` là vận tốc đẩy u/s, giữ trong `KnockbackDuration` giây. FieldRegistry đang ghi đơn vị "engine force", bản web và bộ số này dùng u/s.
+- `Cooldown` tính từ lúc hết pha Hồi. Ba đòn của Scrapmaw để trống `Cooldown`: nhịp ra đòn theo `BossPhase.AttackInterval`, tính từ đầu đòn này tới đầu đòn sau, phòng phóng điện theo `BossPhase.BaitInterval`.
+- `DetectionRadius`, `DetectionAngle`, `GroupFleeEnabled` chỉ nằm ở `CreatureStats.csv`.
+- Sát thương hai đòn boss có ở cả `AttackPattern.csv` và `ThamSoDon.csv` (sim đọc). Đổi thì đổi cả hai.
 
 ## Trước khi nhập vào Master Config
 
 Bộ này đủ số để cân bằng, chưa đủ trường để publish. Dev hoặc gd-tech phải bổ sung:
 
-- Trường bắt buộc không phải số cân bằng: icon, prefab, tag, `StackMode`, `UsageProfileID`, `ProductPrefabID`, `HitboxRadius`, `CollisionRadius`, `DamageVisualThresholds`, `DisplayOrder`.
-- Tách bảng gộp: giá sang `PriceProfile`, đường cong kháng sang bảng curve, hòm ra khỏi `ResourceNode`, đòn boss sang bảng attack.
+- Trường bắt buộc không phải số cân bằng: icon, prefab, tag, `StackMode`, `UsageProfileID`, `ProductPrefabID`, `DamageVisualThresholds`, `DisplayOrder`.
+- Tách bảng gộp: giá sang `PriceProfile`, đường cong kháng sang bảng curve, hòm ra khỏi `ResourceNode`.
 - Bảng chưa có dòng nào: Milestone, Quest, Condition (TBD-C1-01), Shape map và spawn ban đêm (TBD-C1-02), tham số riêng của Recharging, Hull Repair, Diagnostics (TBD-C1-06).

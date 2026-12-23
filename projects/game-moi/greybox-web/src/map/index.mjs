@@ -1,0 +1,172 @@
+// Chủ của ctx.map. Giữ cả hai cảnh của chuyến: map ngoài (wake) và Station Cinder.
+import { loadMapData, hasCinder, requireCinder, requireSeed } from './load.mjs';
+import { buildMap, buildCinder, fallbackLayout, withRim } from './build.mjs';
+import { CALM_KEY, rimData, syncEdge, xoaRia } from './ria.mjs';
+import { ghepBoCuc, raiNoiDung } from './ghep.mjs';
+import { readParam } from './params.mjs';
+import { addPlayContent } from './loot.mjs';
+
+const LAYOUTS = new Set(['fallback', 'seed', 'cinder']);
+
+function outerLayout(db, { layout, seed, phase }) {
+  if (layout !== 'seed') return { ...fallbackLayout(db), id: layout };
+  requireSeed(db);
+  const plan = ghepBoCuc(db, seed);
+  if (!plan) return { ...fallbackLayout(db), id: 'seed', seed, usedFallback: true };
+  return {
+    id: 'seed', seed, mapLayoutId: fallbackLayout(db).mapLayoutId,
+    cells: plan.cells, beaconMarkerId: plan.beaconMarkerId, ...raiNoiDung(db, plan, seed, phase),
+  };
+}
+
+// Pha của game ra DayPhase mà SpawnEntry.AllowedPhaseIDs trỏ tới. Đi lúc Tối là chuyến đêm.
+const DAY_PHASE = { morning: 'Morning', afternoon: 'Afternoon', evening: 'NightExpedition' };
+
+function buildOuter(ctx, db, selected, rimMode) {
+  const profile = db.ExtractionProfile[0];
+  return buildMap(db, outerLayout(db, selected), {
+    rimMode,
+    corridorWidth: readParam(ctx, 'ExtractionProfile', 'CorridorWidth', profile.ExtractionProfileID, profile.CorridorWidth),
+    cacheValue: (cache, field) => readParam(ctx, 'OxygenCache', field, cache.OxygenCacheID, cache[field]),
+  });
+}
+
+// Beacon trong Cinder bật theo cửa. Map ngoài luôn bật.
+function refreshBeacons(map) {
+  for (const b of map.beacons) b.active = !b.requiresDoor || map.doors.some((d) => d.id === b.requiresDoor && d.open);
+}
+
+// Đưa một cảnh về lúc bắt đầu chuyến.
+function resetScene(map) {
+  for (const n of map.nodes) n.done = false;
+  for (const b of map.beacons) b.known = false;
+  for (const c of map.caches) c.used = false;
+  for (const d of map.doors) d.open = false;
+  for (const n of map.nodes) if (n.maxDurability != null) n.durability = n.maxDurability;
+  refreshBeacons(map);
+}
+
+// Cờ trạng thái chuyến nằm trên map, giữ lại khi dựng lại hình học.
+function copyFlags(from, to) {
+  for (const [list, flag] of [['nodes', 'done'], ['nodes', 'durability'], ['beacons', 'known'], ['caches', 'used'], ['portals', 'locked'], ['portals', 'lockedText']]) {
+    for (const item of to[list]) {
+      const old = from[list].find((i) => i.id === item.id);
+      if (old && flag in old) item[flag] = old[flag];
+    }
+  }
+}
+
+export function init(ctx) {
+  const db = loadMapData(ctx.data);
+  let selected;
+  let rimMode = rimData(db)?.enabled ? 'open' : 'wall'; // F4 đổi trong lúc chạy, không ghi vào dữ liệu
+  let playContent = false; // hai cảnh đang dựng có độ bền, loot, hòm của chế độ Chơi
+  let scenes;
+
+  const returnPoint = () => {
+    const enter = db.CinderEntrance[0];
+    return { x: enter.ReturnPosition[0], z: enter.ReturnPosition[1], facingDeg: enter.ReturnFacingDeg };
+  };
+  const startScene = () => (selected.layout === 'cinder' ? 'cinder' : 'wake');
+  const select = (next) => {
+    selected = next;
+    xoaRia(ctx); // map mới, cảnh mới hay làm lại chuyến đều bắt đầu không bị cuốn
+    const wake = buildOuter(ctx, db, selected, rimMode);
+    if (selected.phase) wake.phase = selected.phase; // DayPhase đã dùng để rải, phát lại đưa vào map:request
+    if (selected.layout === 'cinder') requireCinder(db);
+    scenes = { wake, ...(hasCinder(db) && { cinder: buildCinder(db, wake) }) };
+    playContent = !!ctx.game;
+    if (playContent) addPlayContent(ctx, scenes);
+    ctx.map = scenes[startScene()];
+    syncEdge(ctx, scenes.wake);
+  };
+  const loaded = () => ctx.events.emit('map:loaded', { id: ctx.map.id, hash: ctx.map.layoutHash });
+  const mark = (list, id, flag) => {
+    const item = ctx.map[list].find((i) => i.id === id);
+    if (item) item[flag] = true;
+  };
+
+  select({ layout: 'fallback', seed: null });
+
+  ctx.events.on('node:done', ({ nodeId }) => mark('nodes', nodeId, 'done'));
+  ctx.events.on('beacon:found', ({ beaconId }) => mark('beacons', beaconId, 'known'));
+  ctx.events.on('oxygen:restore', ({ source, id }) => {
+    if (source === 'cache') mark('caches', id, 'used');
+  });
+  ctx.events.on('door:open', ({ id } = {}) => {
+    const door = scenes.cinder?.doors.find((d) => d.id === id);
+    if (!door) return;
+    door.open = true;
+    refreshBeacons(scenes.cinder);
+  });
+  // Chế độ Chơi: dụng cụ gõ vào node, về 0 thì node vỡ.
+  ctx.events.on('node:damage', ({ nodeId, amount } = {}) => {
+    const node = ctx.map.nodes.find((n) => n.id === nodeId);
+    if (!ctx.game || !node || node.done || !(node.durability > 0)) return;
+    node.durability = Math.max(0, node.durability - amount);
+    if (node.durability === 0) ctx.events.emit('node:done', { nodeId });
+  });
+  ctx.events.on('portal:lock', ({ id, locked, text = null } = {}) => {
+    for (const map of Object.values(scenes)) {
+      for (const p of map.portals) if (p.id === id) Object.assign(p, { locked: !!locked, lockedText: locked ? text : null });
+    }
+  });
+  ctx.events.on('boss:down', () => {
+    const door = scenes.cinder?.doors.find((d) => d.id === 'D3');
+    if (!door) return;
+    door.open = true;
+    refreshBeacons(scenes.cinder);
+  });
+  // Làm lại chuyến: cùng map đang chọn, từ cảnh bắt đầu. Chạy trước hazard và player vì map init trước.
+  ctx.events.on('trip:reset', () => {
+    for (const map of Object.values(scenes)) resetScene(map);
+    xoaRia(ctx);
+    ctx.map = scenes[startScene()];
+  });
+  // Vào ra Cinder: chuyến vẫn chạy, không phát map:loaded.
+  ctx.events.on('scene:request', ({ to } = {}) => {
+    const from = ctx.map.scene;
+    if (to === from || !Object.hasOwn(scenes, to)) return;
+    if (ctx.game && ctx.map.portals.some((p) => p.to === to && p.locked)) return; // cổng đang khóa
+    ctx.map = scenes[to];
+    xoaRia(ctx);
+    const at = to === 'cinder'
+      ? { x: ctx.map.spawn.x, z: ctx.map.spawn.z, facingDeg: ctx.map.spawn.facingDeg }
+      : returnPoint();
+    ctx.events.emit('scene:changed', { from, to, ...at });
+  });
+  // Rời chế độ Chơi về màn mở đầu thì dựng lại map sạch cho Bay thử.
+  ctx.events.on('game:changed', () => {
+    if (ctx.game || !playContent) return;
+    select({ ...selected, phase: undefined });
+    loaded();
+  });
+  ctx.events.on('map:request', ({ layout = 'fallback', seed = null, phase } = {}) => {
+    if (!LAYOUTS.has(layout)) return;
+    select({ layout, seed: layout === 'seed' ? Number(seed) >>> 0 : null, phase: phase ?? DAY_PHASE[ctx.game?.phase] });
+    loaded();
+  });
+  // Đổi rìa lúc đang chơi. Người ở ngoài map khi về 'wall' do module player đưa vào.
+  ctx.events.on('rim:set', ({ mode } = {}) => {
+    if (mode !== 'open' && mode !== 'wall') return;
+    const here = ctx.map === scenes.wake;
+    rimMode = mode;
+    scenes.wake = withRim(db, scenes.wake, mode);
+    syncEdge(ctx, scenes.wake);
+    if (here) ctx.map = scenes.wake;
+  });
+  ctx.events.on('params:changed', ({ key = '' } = {}) => {
+    if (key === CALM_KEY) syncEdge(ctx, scenes.wake);
+    if (!/^(ExtractionProfile\.CorridorWidth|OxygenCache\.)/.test(key)) return;
+    const scene = ctx.map.scene;
+    const old = scenes.wake;
+    scenes.wake = buildOuter(ctx, db, selected, rimMode);
+    if (ctx.game) addPlayContent(ctx, { wake: scenes.wake });
+    copyFlags(old, scenes.wake);
+    syncEdge(ctx, scenes.wake);
+    ctx.map = scenes[scene];
+  });
+  loaded();
+}
+
+export function step() {}

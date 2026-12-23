@@ -1,0 +1,99 @@
+// Camera orthographic, góc xoay và góc nghiêng chỉnh được. Thuần tính toán, không đụng DOM.
+export const SCREEN_W = 1920;
+export const SCREEN_H = 1080;
+export const BASE_SIZE = 5;
+export const YAW = 45;
+export const PITCH = 45;
+export const PX_U = SCREEN_H / (2 * BASE_SIZE); // 108 px cho 1 u ở size 5, chưa tính góc
+export const PX_X = 108 * Math.SQRT1_2; // ở góc 45, 45: phần ngang của 1 u theo X hoặc Z
+export const PX_Y = 54; // phần dọc của 1 u theo X hoặc Z
+export const PX_H = 108 * Math.SQRT1_2; // 1 u chiều cao
+
+const RAD = Math.PI / 180;
+// Bỏ đuôi số lẻ để góc vuông ra đúng 0 và 1.
+const clean = (v) => (Math.abs(v) < 1e-12 ? 0 : v);
+
+// Phép chiếu của một góc nhìn. X, Y là px màn ở tâm nhìn (0, 0), size 5.
+// Hướng lên màn trên mặt đất là W = (sin a, cos a), sang phải là D = (cos a, -sin a).
+export function createProjection(yawDeg = YAW, pitchDeg = PITCH) {
+  const ca = clean(Math.cos(yawDeg * RAD));
+  const sa = clean(Math.sin(yawDeg * RAD));
+  const sb = clean(Math.sin(pitchDeg * RAD));
+  const cb = clean(Math.cos(pitchDeg * RAD));
+  return Object.freeze({
+    yawDeg, pitchDeg, ca, sa, sb, cb,
+    squash: sb, // vòng tròn trên mặt đất hiện thành ellipse có ry = rx * squash
+    X: (x, z) => PX_U * (x * ca - z * sa),
+    Y: (x, z, h = 0) => -PX_U * (sb * (x * sa + z * ca) + cb * h),
+    side: (x, z) => x * ca - z * sa, // lớn hơn là nằm bên phải
+    depth: (x, z) => x * sa + z * ca, // lớn hơn là xa camera hơn
+    facing: (nx, nz) => nx * sa + nz * ca < -1e-9, // mặt đứng có pháp tuyến này quay về camera
+  });
+}
+export const DEFAULT_PROJECTION = createProjection();
+
+// Hình chiếu của một độ lệch (dx, dz, h) so với tâm màn, ở size 5.
+export const isoX = (dx, dz, p = DEFAULT_PROJECTION) => p.X(dx, dz);
+export const isoY = (dx, dz, h = 0, p = DEFAULT_PROJECTION) => p.Y(dx, dz, h);
+
+export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25, deadZone = 1, yawDeg = YAW, pitchDeg = PITCH } = {}) {
+  let proj = DEFAULT_PROJECTION;
+  const cam = {
+    x, z, size, smoothTime, deadZone, yawDeg, pitchDeg,
+    userSize: null, // cỡ khung người dùng đặt ở bảng camera, đè lên Camera.Size
+    scale: () => BASE_SIZE / cam.size,
+    proj() {
+      if (proj.yawDeg !== cam.yawDeg || proj.pitchDeg !== cam.pitchDeg) proj = createProjection(cam.yawDeg, cam.pitchDeg);
+      return proj;
+    },
+    toScreen(px, pz, h = 0) {
+      const k = cam.scale();
+      const p = cam.proj();
+      return {
+        x: SCREEN_W / 2 + p.X(px - cam.x, pz - cam.z) * k,
+        y: SCREEN_H / 2 + p.Y(px - cam.x, pz - cam.z, h) * k,
+      };
+    },
+    // Chỉ đúng với mặt phẳng chơi, h = 0.
+    toWorld(sx, sy) {
+      const k = cam.scale();
+      const p = cam.proj();
+      const r = (sx - SCREEN_W / 2) / k / PX_U; // dọc theo D
+      const u = -(sy - SCREEN_H / 2) / k / PX_U / p.sb; // dọc theo W
+      return { x: cam.x + r * p.ca + u * p.sa, z: cam.z - r * p.sa + u * p.ca };
+    },
+  };
+  return cam;
+}
+
+// Bám người chơi: SmoothDamp như Unity, vùng chết tính bằng u trên mặt phẳng.
+export function createFollow(camera) {
+  let vx = 0;
+  let vz = 0;
+  let gx = camera.x;
+  let gz = camera.z;
+  const damp = (cur, goal, vel, t, dt) => {
+    const omega = 2 / t;
+    const k = omega * dt;
+    const decay = 1 / (1 + k + 0.48 * k * k + 0.235 * k * k * k);
+    const change = cur - goal;
+    const temp = (vel + omega * change) * dt;
+    return [goal + (change + temp) * decay, (vel - omega * temp) * decay];
+  };
+  return {
+    snap(x, z) { camera.x = gx = x; camera.z = gz = z; vx = vz = 0; },
+    update(x, z, dt) {
+      const dx = x - gx;
+      const dz = z - gz;
+      const dist = Math.hypot(dx, dz);
+      if (dist > camera.deadZone) {
+        const pull = (dist - camera.deadZone) / dist;
+        gx += dx * pull;
+        gz += dz * pull;
+      }
+      const t = Math.max(0.0001, camera.smoothTime);
+      [camera.x, vx] = damp(camera.x, gx, vx, t, dt);
+      [camera.z, vz] = damp(camera.z, gz, vz, t, dt);
+    },
+  };
+}

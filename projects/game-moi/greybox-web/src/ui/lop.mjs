@@ -1,0 +1,157 @@
+// Lớp phủ: phóng khung 1920 x 1080 theo khung game, một màn mở một lúc, giữ chỗ cuộn và focus
+// khi vẽ lại, phím. Màn đang mở không chặn mô phỏng: chỗ gọi tự quyết có dừng hay không.
+import { el } from './bo.mjs';
+import { KIEU } from './kieu.mjs';
+import { CO } from './mau.mjs';
+
+const NHAN_FOCUS = 'button:not([disabled]), input:not([disabled])';
+
+const chung = new WeakMap();
+/** Một lớp cho mỗi khung game: mọi màn và HUD dùng chung. */
+export function lopChung(khung) {
+  let l = chung.get(khung);
+  if (!l) chung.set(khung, l = taoLop(khung));
+  return l;
+}
+
+export function datKieu(doc) {
+  if (doc.getElementById('ui-kieu')) return;
+  const s = doc.createElement('style');
+  s.id = 'ui-kieu';
+  s.textContent = KIEU;
+  doc.head.append(s);
+}
+
+// vao: gắn lớp vào trong phần tử này (trang xem mẫu). Không có thì nổi trên trang, bám theo khung game.
+export function taoLop(khung, { doc = document, cua = window, vao = null } = {}) {
+  datKieu(doc);
+  const hud = el('div', 'ui-hud');
+  const lopMan = el('div', 'ui-man-lop');
+  const goc = el('div', 'ui-goc', [hud, lopMan]);
+  Object.assign(goc.style, { position: vao ? 'absolute' : 'fixed', left: '0px', top: '0px', transformOrigin: '0 0', zIndex: '30', pointerEvents: 'none' });
+  (vao ?? doc.body).append(goc);
+  let cu = { khoa: null, chu: null };
+  let moBoi = null; // data-khoa của nút đã mở hộp xác nhận
+
+  function canh() {
+    const r = khung.getBoundingClientRect();
+    if (!vao) Object.assign(goc.style, { left: `${r.left}px`, top: `${r.top}px` });
+    goc.style.transform = `scale(${r.width / CO.rong})`;
+  }
+  canh();
+  cua.addEventListener('resize', canh);
+  const theoDoi = cua.ResizeObserver ? new cua.ResizeObserver(canh) : null;
+  theoDoi?.observe(khung);
+
+  // Phần trên cùng: hộp xác nhận nếu đang mở, không thì cả màn.
+  const xacNhanDangMo = () => lopMan.querySelector('[data-xac-nhan]');
+  const tren = () => xacNhanDangMo() ?? lopMan.querySelector('.ui-hop') ?? lopMan;
+  const cacNut = () => [...tren().querySelectorAll(NHAN_FOCUS)];
+
+  /** Vẽ màn khi mô hình đổi. khoa: mã màn. dung(model) trả phần tử. */
+  function mo(khoa, model, dung) {
+    const chu = JSON.stringify(model);
+    if (khoa === cu.khoa && chu === cu.chu) return;
+    const cungMan = khoa === cu.khoa;
+    const coHopCu = cungMan && !!xacNhanDangMo();
+    if (!cungMan) { moBoi = null; donBao(); }
+    cu = { khoa, chu };
+    const dang = cungMan && doc.activeElement && lopMan.contains(doc.activeElement) ? doc.activeElement : null;
+    const giu = dang ? { khoa: dang.dataset.khoa, tu: dang.selectionStart, den: dang.selectionEnd } : null;
+    const cuon = cungMan ? new Map([...lopMan.querySelectorAll('[data-cuon]')].map((e) => [e.dataset.cuon, e.scrollTop])) : null;
+    lopMan.replaceChildren(dung(model));
+    for (const e of lopMan.querySelectorAll('[data-cuon]')) e.scrollTop = cuon?.get(e.dataset.cuon) ?? 0;
+    // Hộp xác nhận vừa mở: nhớ nút đã mở nó, focus theo data-focus. Vừa đóng: trả focus về nút đó.
+    const coHop = !!xacNhanDangMo();
+    let nhan = giu?.khoa;
+    if (coHop && !coHopCu) { moBoi = nhan ?? null; nhan = null; }
+    else if (!coHop && coHopCu) { nhan = moBoi; moBoi = null; }
+    const lai = nhan ? cacNut().find((e) => e.dataset.khoa === nhan) : null;
+    const dich = lai ?? tren().querySelector('[data-focus]') ?? tren().querySelector('.ui-nut.chinh:not([disabled])') ?? cacNut()[0];
+    dich?.focus({ preventScroll: !!lai });
+    if (lai && giu && nhan === giu.khoa && giu.tu !== null && giu.tu !== undefined) { try { lai.setSelectionRange(giu.tu, giu.den); } catch { /* kiểu input không có chọn chữ */ } }
+  }
+
+  // Đổi màn thì dòng báo cũ tắt.
+  function donBao() {
+    for (const e of goc.querySelectorAll('.ui-bao:not([data-moi])')) e.remove();
+  }
+
+  function dong() {
+    if (cu.khoa === null) return;
+    cu = { khoa: null, chu: null };
+    moBoi = null;
+    donBao();
+    if (doc.activeElement && lopMan.contains(doc.activeElement)) doc.activeElement.blur();
+    lopMan.replaceChildren();
+  }
+
+  function phimXuong(e) {
+    if (cu.khoa === null) return;
+    const o = e.target;
+    const nhap = o?.tagName === 'INPUT';
+    // Space là Phanh khi bay: không được bấm nhầm nút đang focus.
+    if (e.code === 'Space' && !nhap && lopMan.contains(o)) { e.preventDefault(); return; }
+    if (e.type !== 'keydown') return;
+    if (e.code === 'Escape') {
+      const lui = tren().querySelector('[data-lui]');
+      if (lui) { e.preventDefault(); e.stopPropagation(); lui.click(); }
+      return;
+    }
+    // data-bay: panel mở lúc đang bay (Cargo). Tab để công cụ đóng nó, mũi tên không lái nhân vật.
+    const bay = !!lopMan.querySelector('[data-bay]');
+    if (!nhap && /^Key[A-Z]$/.test(e.code)) {
+      const n = tren().querySelector(`[data-phim="${e.code.slice(3)}"]:not([disabled])`);
+      if (n) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) n.click(); }
+      return;
+    }
+    if (e.code === 'Tab') {
+      if (bay) return;
+      e.preventDefault();
+      e.stopPropagation();
+      nhayVung(e.shiftKey ? -1 : 1);
+      return;
+    }
+    const buoc = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code];
+    if (!buoc || (nhap && (e.code === 'ArrowLeft' || e.code === 'ArrowRight'))) return;
+    if (!cacNut().length) return;
+    e.preventDefault();
+    if (bay) e.stopPropagation();
+    ke(cacNut(), buoc);
+  }
+
+  const ke = (ds, buoc) => {
+    const i = ds.indexOf(doc.activeElement);
+    ds[i < 0 ? 0 : (i + buoc + ds.length) % ds.length]?.focus();
+  };
+
+  // Tab và Shift Tab nhảy giữa các vùng (đầu, từng panel, chân). Chỉ một vùng thì đi từng nút.
+  function nhayVung(buoc) {
+    const vung = [...tren().querySelectorAll('.ui-dau, .ui-panel, .ui-chan, .nut-hop')].filter((v) => v.querySelector(NHAN_FOCUS));
+    if (vung.length < 2) { ke(cacNut(), buoc); return; }
+    const i = vung.findIndex((v) => v.contains(doc.activeElement));
+    const dich = vung[i < 0 ? 0 : (i + buoc + vung.length) % vung.length];
+    (dich.querySelector('.dang-chon:not([disabled])') ?? dich.querySelector(NHAN_FOCUS)).focus();
+  }
+  cua.addEventListener('keydown', phimXuong, true);
+  cua.addEventListener('keyup', phimXuong, true);
+
+  return {
+    goc, hud, mo, dong, canh,
+    dangMo: () => cu.khoa,
+    // Dòng báo (bo.baoDong) nổi trên mọi màn, chỉ giữ dòng mới nhất. Dòng đăng cùng lượt với việc đổi màn thì đi theo màn mới.
+    bao(e) {
+      for (const cuBao of goc.querySelectorAll('.ui-bao')) cuBao.remove();
+      e.dataset.moi = '1';
+      queueMicrotask(() => delete e.dataset.moi);
+      goc.append(e);
+    },
+    huy() {
+      cua.removeEventListener('keydown', phimXuong, true);
+      cua.removeEventListener('keyup', phimXuong, true);
+      cua.removeEventListener('resize', canh);
+      theoDoi?.disconnect();
+      goc.remove();
+    },
+  };
+}

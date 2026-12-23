@@ -4,8 +4,21 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync, mkdirSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { kiem, maDaGo, TU_DA_BO } from './validate-gdd.mjs';
 import { trichNhanVat, trichDriftlife, rutGonWiki, dung as dungWiki, choArtifact } from './xuat-wiki.mjs';
+
+// kiem-greybox chạy lâu nên tách thành bốn tiến trình riêng, song song với các phép kiểm dưới, đợi kết quả ở cuối file.
+const chayGreybox = (...co) => new Promise((xong) => {
+  const p = spawn(process.execPath, [fileURLToPath(new URL('./kiem-greybox.mjs', import.meta.url)), ...co]);
+  let ra = '';
+  p.stdout.on('data', (d) => { ra += d; });
+  p.stderr.on('data', (d) => { ra += d; });
+  p.on('error', (e) => xong({ ma: -1, ra: e.message }));
+  p.on('close', (ma) => xong({ ma, ra }));
+});
+const greybox = Promise.all([chayGreybox(), ...[1, 2, 3].map((i) => chayGreybox('--tu-thu', '--phan', `${i}/3`))]);
 
 let ok = 0;
 const t = (ten, fn) => { fn(); ok++; console.log(`ĐẠT  ${ten}`); };
@@ -315,5 +328,9 @@ t('xuat-wiki: bản Artifact bỏ thẻ khung, body thành div, ảnh về anh/'
   assert.ok(ra.includes('<div class="a b">') && ra.includes('src="anh/pc1.webp"'));
   assert.ok(!/<(html|head|body|meta)\b/i.test(ra));
 });
+
+const [greyboxThat, ...greyboxHong] = await greybox;
+t('kiem-greybox: dữ liệu map đang dùng 0 lỗi', () => assert.equal(greyboxThat.ma, 0, greyboxThat.ra));
+t('kiem-greybox: bắt đủ các ca làm hỏng cố ý', () => greyboxHong.forEach((r) => assert.equal(r.ma, 0, r.ra)));
 
 console.log(`\n${ok} phép kiểm ĐẠT.`);

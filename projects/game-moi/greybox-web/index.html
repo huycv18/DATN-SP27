@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Novent - greybox web</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: "Segoe UI", Arial, sans-serif; }
+  #khung { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #man { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
+  #loi { position: fixed; left: 8px; bottom: 8px; padding: 4px 10px; background: #5a2020; color: #fff; font-size: 13px; z-index: 50; pointer-events: none; }
+  #loi[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="khung"><canvas id="man" width="1920" height="1080"></canvas></div>
+<div id="loi" hidden></div>
+<script type="module" src="src/main.mjs"></script>
+</body>
+</html>

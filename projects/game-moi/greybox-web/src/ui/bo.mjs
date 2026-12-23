@@ -1,0 +1,157 @@
+// Bộ khung chung (GIAO-DIEN.md). Mỗi hàm trả một phần tử DOM. Màn chỉ dùng các hàm này,
+// thiếu gì thì thêm ở đây, không chép riêng.
+import { MAU } from './mau.mjs';
+
+/** el('div', 'lop', 'chữ' | phần tử | mảng). Con null hay false thì bỏ. */
+export function el(the, lop, con) {
+  const e = document.createElement(the);
+  if (lop) e.className = lop;
+  for (const c of [con].flat(Infinity)) {
+    if (c === null || c === undefined || c === false || c === '') continue;
+    e.append(c.nodeType ? c : String(c));
+  }
+  return e;
+}
+
+const bam = (e, lam) => { if (lam) e.addEventListener('click', () => lam()); };
+const nutBam = (lop, con, khoa) => {
+  const b = el('button', lop, con);
+  b.type = 'button';
+  if (khoa) b.dataset.khoa = khoa; // vẽ lại thì focus về đúng nút này
+  return b;
+};
+
+export const phim = (chu) => el('kbd', null, chu);
+
+/** Khung màn. chan: chữ, hoặc [{ phim, chu }]. */
+export function man({ ten, phu, phai, than, chan }) {
+  return el('div', 'ui-man', [
+    el('header', 'ui-dau', [el('h1', null, ten), phu && el('div', 'ui-phu', phu), phai && el('div', 'ui-phai', phai)]),
+    el('main', 'ui-than', than),
+    el('footer', 'ui-chan', Array.isArray(chan) ? chan.map((c) => el('span', null, [phim(c.phim), ' ', c.chu])) : chan),
+  ]);
+}
+
+/** rong: bề rộng cố định tính bằng px thiết kế, bỏ trống thì giãn đều. */
+export function panel({ ten, phu, con, rong, khoa }) {
+  const than = el('div', 'ui-panel-than', con);
+  than.dataset.cuon = khoa ?? ten ?? 'panel';
+  const e = el('section', 'ui-panel', [ten && el('h2', null, ten), phu && el('div', 'ui-phu', phu), than]);
+  if (rong) e.style.flex = `0 0 ${rong}px`;
+  return e;
+}
+
+/** chinh: nút Amber, mỗi màn một nút. lui: Esc bấm nút này. Nút tắt phải có lyDo. */
+export function nut({ chu, phim: p, phimTat, chinh, nguy, chon, tat, lyDo, lam, khoa, lui }) {
+  const b = nutBam(`ui-nut${chinh ? ' chinh' : ''}${nguy ? ' nguy' : ''}${chon ? ' dang-chon' : ''}`, [p && phim(p), el('span', null, chu)], khoa ?? chu);
+  if (lui) b.dataset.lui = '1';
+  if (phimTat) b.dataset.phim = p; // lop.mjs bấm nút này khi gõ đúng chữ cái
+  if (chon !== undefined) b.setAttribute('aria-pressed', String(!!chon));
+  b.disabled = !!tat;
+  if (!tat) { bam(b, lam); return b; }
+  return el('span', 'ui-nut-bao', [b, el('small', 'ui-ly-do', lyDo)]);
+}
+
+const DAU = { dat: '✓ ', thieu: '✕ ' }; // đủ, thiếu: không chỉ dựa vào màu
+
+export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
+  const con = [el('span', null, nhan), giaTri !== undefined && el('span', 'gia-tri', [DAU[muc], giaTri])];
+  const lop = `${muc ? ` ${muc}` : ''}${chon ? ' dang-chon' : ''}`;
+  if (!lam) return el('div', `ui-hang${lop}`, con);
+  const b = nutBam(`ui-hang-nut${lop}`, con, khoa ?? String(nhan));
+  bam(b, lam);
+  return b;
+}
+
+export const luoi = (con) => el('div', 'ui-luoi', con);
+export const trong = (chu) => el('div', 'ui-trong', chu);
+
+export const saoChu = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+
+/** Thẻ vật phẩm. Chỗ hình là ô màu kèm tên, chờ Art. sao: 1 đến 3. */
+export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa }) {
+  const lop = `${hiem ? ' hiem' : ''}${chet ? ' chet' : ''}${chon ? ' dang-chon' : ''}`;
+  const con = [
+    el('span', 'hinh', ten),
+    el('span', 'duoi', [
+      el('span', 'so', soLuong),
+      sao ? el('span', null, saoChu(sao)) : null,
+      chet ? el('span', null, '✕ Chết') : null,
+      hiem ? el('span', 'dau-hiem', '◆ Hiếm') : null,
+    ]),
+    phu && el('span', 'phu', phu),
+  ];
+  if (!lam) return el('div', `ui-the${lop}`, con);
+  const b = nutBam(`ui-the-nut${lop}`, con, khoa ?? ten);
+  bam(b, lam);
+  return b;
+}
+
+/** Thanh Oxy, kg, kiên nhẫn, nhiệt. mau: tên trong MAU. e.capNhat đổi số mà không dựng lại. */
+export function thanh({ nhan, giaTri, toiDa, mau = 'chu', chu }) {
+  const trai = el('span');
+  const phai = el('span');
+  const day = el('div', 'day');
+  day.style.background = `var(--ui-${mau === 'chuPhu' ? 'chu-phu' : mau in MAU ? mau : 'chu'})`;
+  const e = el('div', 'ui-thanh', [el('div', 'nhan', [trai, phai]), el('div', 'ray', day)]);
+  e.capNhat = (v, max = toiDa, moi = chu, ten = nhan) => {
+    const w = `${max > 0 ? Math.max(0, Math.min(1, v / max)) * 100 : 0}%`;
+    if (day.style.width !== w) day.style.width = w;
+    if (trai.textContent !== (ten ?? '')) trai.textContent = ten ?? '';
+    const t = moi ?? `${Math.round(v)}/${Math.round(max)}`;
+    if (phai.textContent !== t) phai.textContent = t;
+  };
+  e.capNhat(giaTri, toiDa, chu);
+  return e;
+}
+
+/** Ô Toolbelt. dan: số đạn, null khi không dùng đạn. */
+export function oTrangBi({ phim: p, ten, dan, dangCam }) {
+  const het = dan === 0;
+  return el('div', `ui-o-tb${dangCam ? ' cam' : ''}${het ? ' het' : ''}`, [
+    phim(p), el('span', 'ten', ten ?? 'Trống'),
+    dan === null || dan === undefined ? null : el('span', 'dan', het ? 'Hết đạn' : `Đạn ${dan}`),
+  ]);
+}
+
+export function chinhSo({ giaTri, min = 0, max, doi, khoa = 'so' }) {
+  const mot = (chu, buoc, het) => {
+    const b = nutBam('ui-nut', chu, `${khoa}${chu}`);
+    b.disabled = het;
+    bam(b, () => doi(giaTri + buoc));
+    return het ? el('span', 'ui-nut-bao', [b, el('small', 'ui-ly-do', buoc < 0 ? 'Ít nhất' : 'Tối đa')]) : b;
+  };
+  return el('span', 'ui-so', [mot('-', -1, giaTri <= min), el('span', 'gia-tri', giaTri), mot('+', 1, giaTri >= max)]);
+}
+
+export function oNhap({ giaTri, goiY, doi, khoa = 'tim' }) {
+  const i = el('input', 'ui-nhap');
+  i.type = 'search';
+  i.value = giaTri ?? '';
+  i.placeholder = goiY ?? '';
+  i.setAttribute('aria-label', goiY ?? '');
+  i.dataset.khoa = khoa;
+  if (doi) i.addEventListener('input', () => doi(i.value));
+  return i;
+}
+
+/** Hộp xác nhận (UI-54). "Quay lại" là nút chính và có sẵn focus, Esc cũng là quay lại. Nút làm việc đó viền đỏ. heQua nêu bằng số. */
+export function xacNhan({ ten, heQua, dongY, quayLai }) {
+  const lui = nut({ chu: quayLai.chu ?? 'Quay lại', chinh: true, lam: quayLai.lam, lui: true });
+  lui.dataset.focus = '1';
+  const hop = el('div', 'ui-hop', [
+    el('h2', null, ten),
+    [heQua].flat().filter(Boolean).map((d) => el('p', null, d)),
+    el('div', 'nut-hop', [lui, nut({ chu: dongY.chu ?? 'Xác nhận', nguy: true, lam: dongY.lam })]),
+  ]);
+  hop.dataset.xacNhan = '1'; // lop.mjs phân biệt với hộp giữa màn thường
+  return el('div', 'ui-hop-nen', hop);
+}
+
+/** Dòng báo, tự ẩn sau 3 giây. */
+export function baoDong(chu, muc, song = 3000) {
+  const e = el('div', `ui-bao${muc ? ` ${muc}` : ''}`, [DAU[muc], chu]);
+  e.setAttribute('role', 'status');
+  if (song) setTimeout(() => e.remove(), song);
+  return e;
+}

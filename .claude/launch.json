@@ -6,6 +6,17 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8796", "--bind", "127.0.0.1"],
       "port": 8796, "autoPort": false
+    },
+    {
+      "name": "greybox",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:ELECTRON_RUN_AS_NODE='1'; & (Join-Path $env:LOCALAPPDATA 'Programs\\Microsoft VS Code\\Code.exe') projects/game-moi/greybox-web/phuc-vu.mjs | Out-Host"
+      ],
+      "port": 8797,
+      "autoPort": false
     }
   ]
 }

@@ -1,0 +1,199 @@
+// Vẽ ảnh thử lên canvas: sprite, khối ghép từ hai texture, sàn, và nướng hiệu ứng lớp sâu.
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { path, screenPoly } from './khoi.mjs';
+import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
+import { MAU } from './mau.mjs';
+
+// Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
+const darkness = (proj, nx, nz) => 0.31 + 0.13 * Math.SQRT2 * (proj.side(nx, nz) / Math.hypot(nx, nz));
+
+// Bao lồi của các điểm màn, để kẻ viền ngoài của một khối hộp.
+export function hull(points) {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => {
+    const out = [];
+    for (const p of list) {
+      while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], p) <= 1e-9) out.pop();
+      out.push(p);
+    }
+    out.pop();
+    return out;
+  };
+  return [...half(sorted), ...half([...sorted].reverse())];
+}
+
+export function createPainter(g, makeCanvas) {
+  const patterns = new Map();
+  const patternOf = (img) => {
+    if (!patterns.has(img)) patterns.set(img, g.createPattern(img, 'repeat'));
+    return patterns.get(img);
+  };
+  const place = (cam) => {
+    const k = cam.scale();
+    const proj = cam.proj();
+    const offX = proj.X(cam.x, cam.z);
+    const offY = proj.Y(cam.x, cam.z);
+    return { k, X: (x) => (x - offX) * k + SCREEN_W / 2, Y: (y) => (y - offY) * k + SCREEN_H / 2 };
+  };
+
+  // Ô (một lần lặp của texture) trên một mặt khối dùng biến thể nào. u0..u1, v0..v1 tính bằng px texture.
+  const picks = new Map();
+  function cellsOn(entry, part, id, face, [u0, u1], [v0, v1]) {
+    const img = entry[part];
+    const key = `${entry.name}|${id}|${face}|${u0}|${u1}|${v0}|${v1}`;
+    let list = picks.get(key);
+    if (!list) {
+      list = [];
+      for (let i = Math.floor(u0 / img.width); i * img.width < u1 - 0.5; i++) {
+        for (let j = Math.floor(v0 / img.height); j * img.height < v1 - 0.5; j++) {
+          const other = entry.cells[cellVariant(entry.cells, id, face, i, j)]?.[part];
+          if (other) list.push({ img: other, x: i * img.width, y: j * img.height, w: img.width, h: img.height });
+        }
+      }
+      if (picks.size > 4000) picks.clear();
+      picks.set(key, list);
+    }
+    return list;
+  }
+
+  // Tô đa giác màn bằng texture theo ma trận m (tọa độ màn cơ sở), tô đè các ô biến thể, rồi phủ tối một lần.
+  function fill(cam, pts, img, m, dark = 0, cells = []) {
+    const { k, X, Y } = place(cam);
+    const transform = { a: m.a * k, b: m.b * k, c: m.c * k, d: m.d * k, e: X(m.e), f: Y(m.f) };
+    const paint = (source) => {
+      const pattern = patternOf(source);
+      pattern.setTransform(transform);
+      g.fillStyle = pattern;
+      g.fill();
+    };
+    path(g, pts);
+    paint(img);
+    if (cells.length) {
+      g.save();
+      g.clip();
+      for (const c of cells) {
+        path(g, [[c.x, c.y], [c.x + c.w, c.y], [c.x + c.w, c.y + c.h], [c.x, c.y + c.h]]
+          .map(([u, v]) => [transform.a * u + transform.c * v + transform.e, transform.b * u + transform.d * v + transform.f]));
+        paint(c.img);
+      }
+      g.restore();
+      path(g, pts);
+    }
+    if (!dark) return;
+    g.save();
+    g.globalAlpha *= dark;
+    g.fillStyle = '#000000';
+    g.fill();
+    g.restore();
+  }
+
+  const outline = (pts) => {
+    path(g, pts);
+    g.strokeStyle = MAU.ink;
+    g.lineWidth = 2;
+    g.lineJoin = 'round';
+    g.stroke();
+  };
+
+  // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
+  const rings = new Map();
+  function ringOf(img, pad) {
+    const byPad = rings.get(img) ?? rings.set(img, new Map()).get(img);
+    let canvas = byPad.get(pad);
+    if (!canvas) {
+      byPad.set(pad, canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2));
+      const c = canvas.getContext('2d');
+      for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = MAU.ink;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    return canvas;
+  }
+
+  return {
+    fill,
+    // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
+    sprite(cam, img, box, alpha = 1, ringed = false) {
+      const { k, X, Y } = place(cam);
+      g.save();
+      g.globalAlpha *= alpha;
+      if (ringed) {
+        const unit = (box.x1 - box.x0) / img.width; // đơn vị màn cơ sở cho 1 px ảnh
+        const pad = Math.max(1, Math.round(2 / unit));
+        const ring = ringOf(img, pad);
+        g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
+      }
+      g.drawImage(img, X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
+      g.restore();
+    },
+    // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.
+    // Không kẻ cạnh bên trong, ringed thì kẻ một viền bao ngoài.
+    block(cam, entry, o, poly, h, id = o.id, ringed = true) {
+      const points = [];
+      const period = (img) => ({ u: img.width / entry.pxPerU, v: img.height / entry.pxPerU });
+      const off = textureOffset(id, period(entry.top), period(entry.side));
+      const proj = cam.proj();
+      for (let i = 0; i < poly.length; i++) {
+        let p = poly[i];
+        let q = poly[(i + 1) % poly.length];
+        const nx = q[1] - p[1];
+        const nz = -(q[0] - p[0]);
+        if (!proj.facing(nx, nz)) continue; // mặt quay đi
+        if (proj.side(p[0], p[1]) > proj.side(q[0], q[1])) [p, q] = [q, p]; // p là đầu bên trái trên màn
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const du = cellOffset(off.side, len, entry.side.width / entry.pxPerU, entry.cells);
+        // Mặt bên chỉ lệch ngang: mép trên của ảnh luôn nằm ở mép trên của khối.
+        const m = shiftMatrix(textureMatrix(entry.pxPerU, [p[0], p[1], h], [(q[0] - p[0]) / len, (q[1] - p[1]) / len, 0], [0, 0, -1], proj), entry.pxPerU, du);
+        const low = screenPoly(cam, [p, q], 0);
+        const top = screenPoly(cam, [p, q], h);
+        const face = [low[0], low[1], top[1], top[0]];
+        // Mặt gắn theo khối (cạnh thứ i), nên xoay camera không đổi hình.
+        const cells = entry.cells && cellsOn(entry, 'side', id, i, [du * entry.pxPerU, (len + du) * entry.pxPerU], [0, h * entry.pxPerU]);
+        fill(cam, face, entry.side, m, darkness(proj, nx, nz), cells || []);
+        points.push(...face);
+      }
+      const rot = ((o.rotDeg ?? 0) * Math.PI) / 180;
+      const ux = [Math.cos(rot), Math.sin(rot)];
+      const uz = [-Math.sin(rot), Math.cos(rot)];
+      const corner = [o.x - (o.w / 2) * ux[0] + (o.d / 2) * uz[0], o.z - (o.w / 2) * ux[1] + (o.d / 2) * uz[1], h];
+      const top = screenPoly(cam, poly, h);
+      const tu = cellOffset(off.u, o.w, entry.top.width / entry.pxPerU, entry.cells);
+      const tv = cellOffset(off.v, o.d, entry.top.height / entry.pxPerU, entry.cells);
+      const cells = entry.cells && cellsOn(entry, 'top', id, 'top', [tu * entry.pxPerU, (o.w + tu) * entry.pxPerU], [tv * entry.pxPerU, (o.d + tv) * entry.pxPerU]);
+      fill(cam, top, entry.top, shiftMatrix(textureMatrix(entry.pxPerU, corner, [ux[0], ux[1], 0], [-uz[0], -uz[1], 0], proj), entry.pxPerU, tu, tv), 0, cells || []);
+      points.push(...top);
+      if (ringed) outline(hull(points));
+    },
+    // Sàn phẳng ở độ cao h. along là hướng [x, z] của trục ngang ảnh, origin là một góc trên trái.
+    floor(cam, img, pxPerU, poly, h, origin, along = [1, 0]) {
+      const m = textureMatrix(pxPerU, [origin[0], origin[1], h], [along[0], along[1], 0], [along[1], -along[0], 0], cam.proj());
+      fill(cam, screenPoly(cam, poly, h), img, m);
+    },
+    // Ảnh của lớp sâu chịu cùng nhòe, bão hòa, độ sáng, sương như khối của lớp. factor là tỉ lệ thu.
+    bake(img, profile, factor, blurScale) {
+      const canvas = makeCanvas(Math.max(1, Math.round(img.width * factor)), Math.max(1, Math.round(img.height * factor)));
+      const c = canvas.getContext('2d');
+      c.filter = `blur(${(profile.Blur ?? 0) * blurScale}px) saturate(${profile.Saturation ?? 100}%) brightness(${profile.BrightnessCap ?? 100}%)`;
+      c.drawImage(img, 0, 0, canvas.width, canvas.height);
+      c.filter = 'none';
+      c.globalCompositeOperation = 'source-atop';
+      c.globalAlpha = (profile.Fog ?? 0) / 100;
+      c.fillStyle = MAU.sky;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      return canvas;
+    },
+    // Phần không trong suốt của ảnh, để tính mức che của L0. Không đọc được thì lấy 0,6.
+    opaqueShare(img) {
+      const n = 32;
+      const c = makeCanvas(n, n).getContext('2d');
+      c.drawImage(img, 0, 0, n, n);
+      const data = c.getImageData?.(0, 0, n, n)?.data;
+      if (!data) return 0.6;
+      let sum = 0;
+      for (let i = 3; i < data.length; i += 4) sum += data[i] / 255;
+      return sum / (n * n);
+    },
+  };
+}

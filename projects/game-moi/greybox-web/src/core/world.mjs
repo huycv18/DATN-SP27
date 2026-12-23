@@ -1,0 +1,117 @@
+// createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
+import { createEvents } from './events.mjs';
+import { createRng } from './rng.mjs';
+import { createCamera, createFollow } from './camera.mjs';
+import { DT } from './loop.mjs';
+import { param } from './params.mjs';
+
+const PORT_CAMERA_SIZE = 6;
+
+// Thứ tự init, cũng là thứ tự step. Input nạp trước, camera chạy sau cùng.
+export const MODULE_ORDER = ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics'];
+
+// Module nào chạy bước ở từng chỗ. Bay thử (ctx.game = null) tính như đang đi chuyến.
+const RUNS = {
+  trip: (name) => name !== 'trade',
+  port: (name) => name === 'trade' || name === 'metrics',
+  station: () => false,
+};
+
+export const emptyInput = () => ({
+  moveX: 0, moveZ: 0, aimX: 0, aimZ: 0, aimActive: false,
+  dash: false, interact: false, decline: false, // vừa bấm (decline: từ chối dịch vụ ở cảng)
+  brake: false, interactHeld: false, recallHeld: false, useOxygenHeld: false, // đang giữ
+  fire: false, fireHeld: false, // chuột trái: vừa nhấn, đang giữ
+  slot: 0, slotStep: 0, // đổi ô trang bị: phím 1 đến 4 (0 là không đổi), con lăn -1, 0, 1
+});
+
+// Nạp các module đang có. Module chưa viết thì bỏ qua, module có lỗi thì báo lỗi.
+export async function loadModules(names = MODULE_ORDER) {
+  const found = {};
+  for (const name of names) {
+    const url = new URL(`../${name}/index.mjs`, import.meta.url);
+    try {
+      found[name] = await import(url.href);
+    } catch (err) {
+      // Chỉ bỏ qua khi thiếu chính file index.mjs. Module có mà import hỏng thì phải báo.
+      const head = String(err.message).split(' imported from ')[0].replace(/['"]$/, '').replace(/\\/g, '/');
+      const missing = err.code === 'ERR_MODULE_NOT_FOUND' && head.endsWith(`/src/${name}/index.mjs`);
+      if (!missing) throw err;
+    }
+  }
+  return found;
+}
+
+// data: nội dung greybox-map.json. modules: các tên trong MODULE_ORDER, mỗi cái
+// { init(ctx), step(ctx, dt) }, thiếu cái nào cũng chạy được. Bỏ trống modules thì tự nạp.
+export async function createWorld(data, { seed = 0, modules } = {}) {
+  const mods = modules ?? await loadModules();
+  const camera = createCamera();
+  const overlays = [];
+  const ctx = {
+    data,
+    tick: 0,
+    seed: seed >>> 0,
+    rng: createRng(seed),
+    events: createEvents(),
+    input: emptyInput(),
+    camera,
+    render: {
+      stats: {},
+      overlays,
+      // fn(g, ctx, view) gọi sau khi vẽ xong cảnh, mỗi khung. Trả về hàm gỡ.
+      addOverlay(fn) {
+        overlays.push(fn);
+        return () => { const i = overlays.indexOf(fn); if (i >= 0) overlays.splice(i, 1); };
+      },
+    },
+  };
+  const present = MODULE_ORDER.filter((n) => mods[n]);
+  for (const name of present) {
+    if (mods[name].init) await mods[name].init(ctx);
+  }
+
+  const follow = createFollow(camera);
+  const snapToPlayer = () => {
+    const p = ctx.player;
+    if (p) follow.snap(p.x, p.z);
+    else {
+      const start = data?.MapBounds?.PlayerStart;
+      if (start) follow.snap(start[0], start[1]);
+    }
+  };
+  snapToPlayer();
+  // Nhảy vị trí thì camera nhảy theo. Phần nghe đăng ký sau player nên chạy sau khi player đã đổi chỗ.
+  let jumped = false;
+  for (const name of ['player:teleport', 'trip:reset', 'map:loaded', 'scene:changed']) {
+    ctx.events.on(name, () => { jumped = true; });
+  }
+
+  const applyCameraParams = () => {
+    camera.size = camera.userSize ?? param(ctx, 'Camera.Size', 5);
+    camera.smoothTime = param(ctx, 'Camera.SmoothTime', 0.25);
+    camera.deadZone = param(ctx, 'Camera.DeadZone', 1);
+  };
+  applyCameraParams();
+
+  const step = (input) => {
+    Object.assign(ctx.input, emptyInput(), input);
+    ctx.tick++;
+    applyCameraParams();
+    const where = ctx.game?.where ?? 'trip';
+    const runs = RUNS[where] ?? RUNS.trip;
+    for (const name of MODULE_ORDER) {
+      if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
+    }
+    // Cảng: camera đứng giữa sàn và lùi ra, để cả sàn 15 x 10 u cùng tàu nằm lọt giữa các dòng HUD.
+    if ((ctx.game?.where ?? where) === 'port') {
+      camera.size = Math.max(camera.size, PORT_CAMERA_SIZE);
+      follow.snap(0, 0);
+    }
+    else if (jumped) { jumped = false; snapToPlayer(); }
+    else if (ctx.player && where === 'trip') follow.update(ctx.player.x, ctx.player.z, DT);
+    return ctx;
+  };
+
+  return { ctx, step, modules: present };
+}

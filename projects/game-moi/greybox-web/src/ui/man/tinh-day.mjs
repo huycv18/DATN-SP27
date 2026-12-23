@@ -1,0 +1,32 @@
+// UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt. Bấm một lần là bỏ qua.
+// Hình là khối chờ Art. Dòng radio tự động của trạm chưa có câu chữ nên chưa hiện.
+import { el, nut } from '../bo.mjs';
+import { laFocus } from './chung.mjs';
+
+export const id = 'tinh-day';
+
+export function dung(mo, lam = {}) {
+  const buong = el('div', null, mo.buong.map((sang) => {
+    const o = el('div');
+    Object.assign(o.style, {
+      width: '220px', height: '420px', borderRadius: '110px', borderStyle: 'solid', borderWidth: '2px',
+      borderColor: sang ? 'var(--ui-chu)' : 'var(--ui-vien)', background: sang ? 'var(--ui-vien-nut)' : 'var(--ui-o)',
+    });
+    return o;
+  }));
+  Object.assign(buong.style, { display: 'flex', gap: '64px' });
+  const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
+  const e = el('div', null, [buong, boQua]);
+  Object.assign(e.style, {
+    position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+    gap: '96px', background: 'var(--ui-nen)', pointerEvents: 'auto',
+  });
+  // Bấm chỗ nào cũng bỏ qua cả cảnh. Nút tự xử lý lượt bấm của nó.
+  e.addEventListener('click', (ev) => { if (!ev.target.closest?.('button')) lam.boCanh?.(); });
+  return e;
+}
+
+export const mau = {
+  'Một người': { buong: [true, false, false, false] },
+  'Bốn người': { buong: [true, true, true, true] },
+};

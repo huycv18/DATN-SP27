@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>The Novent - xem giao diện</title>
+<style>
+  body { margin: 0; background: #000; color: #fff; font: 14px "Segoe UI", sans-serif; }
+  #thanh { display: flex; gap: 12px; align-items: center; padding: 8px; flex-wrap: wrap; }
+  #khung { position: relative; overflow: hidden; margin: 0 8px 8px; }
+  #nen { position: absolute; inset: 0; background: linear-gradient(135deg, #20304a, #0c1220); }
+  #kq { padding: 0 8px 16px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="thanh">
+  <label>Màn <select id="man"></select></label>
+  <label>Trạng thái <select id="tt"></select></label>
+  <label>Cỡ <select id="co"><option value="1280">1280 x 720</option><option value="1920">1920 x 1080</option></select></label>
+  <button id="kiem">Chạy kiemUi()</button>
+</div>
+<div id="khung"><div id="nen"></div></div>
+<div id="kq"></div>
+<script type="module">
+  import { taoLop } from './src/ui/lop.mjs';
+  import { kiemPhanTu } from './src/ui/kiem.mjs';
+  import { baoDong } from './src/ui/bo.mjs';
+  import { MAN } from './src/ui/danh-sach.mjs';
+
+  const $ = (id) => document.getElementById(id);
+  const khung = $('khung');
+  const nen = $('nen');
+  let lop = null;
+
+  function chonCo(rong) {
+    $('co').value = String(rong);
+    khung.style.width = `${rong}px`;
+    khung.style.height = `${(rong * 9) / 16}px`;
+  }
+  // Lớp của xem-ui nằm trong khung (không phải position fixed) để chụp và đo được.
+  function ve(ten, tt) {
+    const m = MAN.find((x) => x.id === ten);
+    lop?.huy();
+    lop = taoLop(nen, { vao: khung });
+    const mo = m.mau[tt];
+    if (m.hud) lop.hud.append(m.dung(mo, {}));
+    else lop.mo(m.id, mo, (x) => m.dung(x, {}));
+  }
+  function chon() {
+    const m = MAN.find((x) => x.id === $('man').value);
+    $('tt').replaceChildren(...Object.keys(m.mau).map((k) => new Option(k)));
+    ve(m.id, $('tt').value);
+  }
+
+  window.kiemUi = async () => {
+    await document.fonts.ready;
+    const loi = [];
+    for (const rong of [1280, 1920]) {
+      chonCo(rong);
+      for (const m of MAN) {
+        for (const tt of Object.keys(m.mau)) {
+          ve(m.id, tt);
+          // Mỗi trạng thái kèm một dòng báo dài hai dòng, để kiểm lề và chỗ đè.
+          lop.bao(baoDong('Chuyến dở đã tính là thất bại, Cargo mang theo đã mất hết', 'thieu', 0));
+          loi.push(...kiemPhanTu(lop.goc).map((l) => `${rong} ${m.id} / ${tt}: ${l}`));
+        }
+      }
+    }
+    chonCo(1280);
+    chon();
+    return loi;
+  };
+
+  $('man').replaceChildren(...MAN.map((m) => new Option(m.id)));
+  $('man').onchange = chon;
+  $('tt').onchange = () => ve($('man').value, $('tt').value);
+  $('co').onchange = () => { chonCo(Number($('co').value)); ve($('man').value, $('tt').value); };
+  $('kiem').onclick = async () => {
+    const loi = await window.kiemUi();
+    $('kq').textContent = loi.length ? `${loi.length} lỗi:\n${loi.join('\n')}` : 'Không có lỗi';
+  };
+  chonCo(1280);
+  chon();
+</script>
+</body>
+</html>

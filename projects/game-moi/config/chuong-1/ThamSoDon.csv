@@ -22,13 +22,25 @@ CombatScalingProfile,boss_2p,BossHPScale,1.6,PROTOTYPE,Áp cho cả neo và lõi
 BossDefinition,BS-1,MaxHP,75,PROPOSED,Độ bền lõi. Không hiện thanh
 BossDefinition,BS-1,ResetDelay,10,REFERENCE,
 BossPart,BS-1-NEO,PartHP,24,PROPOSED,Mỗi neo. Có 3 neo
+BossPart,BS-1-NEO,PartCount,3,LOCKED,Số neo. LOCKED D-C1-09. Vị trí ở greybox-map.json: NEO-N NEO-S NEO-E của khoang C6
+BossPart,BS-1-NEO,HitboxRadius,0.6,PROPOSED,Bán kính trúng đạn. Lấy số tạm của bản web
 BossPart,BS-1-LOI,VulnerableDurationA,2.5,PROPOSED,Sau mỗi cú lao trượt
 BossPart,BS-1-LOI,VulnerableDurationB,6,PROPOSED,Khi dụ vào vùng phóng điện
+BossPart,BS-1-LOI,HitboxRadius,1.0,PROPOSED,Bán kính trúng đạn khi lõi lộ. Tâm trùng tâm thân. Bằng nửa bề rộng đường lao
 BossPhase,BS-1-P1,AttackInterval,4,PROPOSED,Pha neo. Quét 8 Oxy
 BossPhase,BS-1-P1,OxyDamage,8,REFERENCE,
 BossPhase,BS-1-P2,AttackInterval,6,PROPOSED,Pha lõi. Lao 10 Oxy
 BossPhase,BS-1-P2,OxyDamage,10,REFERENCE,
 BossPhase,BS-1-P2,BaitInterval,18,PROPOSED,Lõi năng lượng phòng sẵn sàng phóng lại
+BossPhase,BS-1-P1,AvailableAttackSetID,scrapmaw_p1,REFERENCE,Bộ đòn pha neo. combat-driftlife.md 2.12 và TBD-15
+BossPhase,BS-1-P1,SummonCreatureID,DL-G04,REFERENCE,Gọi Sting Krill. combat-driftlife.md 2.12. Có thể bỏ
+BossPhase,BS-1-P1,SummonCount,2,REFERENCE,
+BossPhase,BS-1-P1,SummonInterval,20,REFERENCE,
+BossPhase,BS-1-P1,SummonCap,3,REFERENCE,Số con sống tối đa
+BossPhase,BS-1-P2,TransitionDuration,2,REFERENCE,Chuyển sang pha lõi. Không ra đòn
+BossPhase,BS-1-P2,TransitionInvulnerability,2,REFERENCE,Giây miễn sát thương
+BossPhase,BS-1-P2,AvailableAttackSetID,scrapmaw_p2,REFERENCE,Bộ đòn pha lõi. combat-driftlife.md 2.12 và TBD-15
+BossPhase,BS-1-P2,MovementProfileID,BS-1-P2,PROPOSED,Di chuyển giữa hai cú lao
 TradeSession,c1,SessionDuration,300,REFERENCE,
 TradeSession,c1,ArrivalWindowEnd,225,REFERENCE,
 TradeSession,c1,LateOrderAcceptanceCutoff,270,PROPOSED,

@@ -1,0 +1,121 @@
+// Phần giao diện kiểm được không cần trình duyệt. Chữ tràn, đè nhau, nút: xem-ui.html, window.kiemUi().
+import { readFileSync, readdirSync } from 'node:fs';
+import { test, assert } from './khung.mjs';
+import { MAN } from '../src/ui/danh-sach.mjs';
+import * as kho from '../src/ui/man/kho.mjs';
+import { napC1 } from '../src/data/chuong-1.mjs';
+
+const GOC = new URL('../src/ui/', import.meta.url);
+const tep = (thu = GOC) => readdirSync(thu, { withFileTypes: true })
+  .flatMap((d) => (d.isDirectory() ? tep(new URL(`${d.name}/`, thu)) : [new URL(d.name, thu)]));
+const ten = (u) => u.pathname.split('/src/ui/')[1];
+
+test('mã màu chỉ viết trong mau.mjs', () => {
+  for (const u of tep()) {
+    if (ten(u) === 'mau.mjs') continue;
+    const sai = readFileSync(u, 'utf8').match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g);
+    assert.equal(sai, null, `${ten(u)}: ${sai}`);
+  }
+});
+
+test('màu oxy chỉ dùng ở HUD', () => {
+  for (const u of tep()) {
+    if (['mau.mjs', 'hud.mjs', 'kieu.mjs'].includes(ten(u))) continue;
+    assert.ok(!/mau:\s*'oxy'|--ui-oxy|MAU\.oxy/.test(readFileSync(u, 'utf8')), ten(u));
+  }
+});
+
+test('mô hình mẫu không lộ mã nội bộ, mỗi màn có ít nhất hai trạng thái', () => {
+  const MA = /(RES-|SMP-|TOL-|KH0|UI-|HUD-)/;
+  const chu = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.entries(v).filter(([k]) => !['khoa', 'id', 'loc'].includes(k)).flatMap(([, x]) => chu(x)) : []);
+  for (const m of MAN) {
+    assert.ok(Object.keys(m.mau).length >= 2, m.id);
+    for (const [tt, mo] of Object.entries(m.mau)) assert.deepEqual(chu(mo).filter((s) => MA.test(s)), [], `${m.id} ${tt}`);
+  }
+});
+
+test('Kho: gộp mẫu theo loài và sao, lọc theo nhóm, tìm không cần dấu, kho trống', async () => {
+  const c1 = await napC1();
+  const mauVat = (speciesId, star, live = true) => ({ speciesId, star, live, kg: 1.2 });
+  const ctx = { c1, game: { storage: { items: { 'RES-101': 4, 'RES-103': 2, 'COM-101': 0 }, specimens: [mauVat('DL-G01', 3), mauVat('DL-G01', 3), mauVat('DL-G01', 0, false)] } } };
+  const mo = kho.moHinh(ctx, {});
+  assert.equal(mo.rong, null);
+  assert.deepEqual(mo.nhom[0].muc.map((m) => [m.soLuong, m.sao, m.chet]), [['x2', 3, false], ['x1', 0, true]]);
+  assert.equal(mo.nhom[0].muc[0].phu, '2,4 kg');
+  assert.ok(!mo.nhom.flatMap((g) => g.muc).some((m) => m.khoa === 'COM-101'), 'số 0 thì không hiện');
+  assert.ok(!JSON.stringify(mo.nhom.map((g) => g.muc.map((m) => m.ten))).match(/RES-|DL-/));
+  assert.deepEqual(kho.moHinh(ctx, { loc: 'RawMaterial' }).nhom.map((g) => g.ten), ['Phế liệu thô']);
+  assert.deepEqual(kho.moHinh(ctx, { tim: 'quang sat' }).nhom.flatMap((g) => g.muc.map((m) => m.khoa)), ['RES-103']);
+  assert.equal(kho.moHinh(ctx, { tim: 'zzz' }).rong, 'Không có món khớp');
+  assert.equal(kho.moHinh({ c1, game: { storage: { items: {}, specimens: [] } } }, {}).rong, 'Kho trống');
+});
+
+test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 giây, tên khu 2 giây', async () => {
+  const { moHinhHudUi } = await import('../src/ui/hud.mjs');
+  const ctx = {
+    tick: 0,
+    params: { 'CargoStats.CapacityKg': 30, 'OxyWarningProfile.LowThreshold': 0.5, 'OxyWarningProfile.CriticalThreshold': 0.25,
+      'OxyWarningProfile.EmergencyThreshold': 0.1, 'ExtractionProfile.RecallCancelRange': 4 },
+    player: { x: 0, z: 0, oxygen: 82, oxygenMax: 330, bottles: 2, bottleLeft: 110.6 },
+    trip: { cargoKg: 0 },
+    map: { zones: [{ id: 'Near', minX: -10, maxX: 10 }] },
+    cargo: { stacks: [] },
+  };
+  const nho = {};
+  const trang = { lucCham: -99, lucNhan: -99 };
+  let mo = moHinhHudUi(ctx, trang, 0, nho);
+  assert.equal(mo.muc, 25);
+  assert.equal(mo.canhBao, 'Oxy thấp');
+  assert.equal(mo.hoi, 'Còn hồi được 110 Oxy');
+  assert.equal(mo.khu, 'Vành đai ngoài, khu Gần');
+  assert.deepEqual(mo.nhat, []);
+
+  ctx.cargo.stacks = [{ itemId: 'x', qty: 2, unitKg: 0.5 }];
+  mo = moHinhHudUi(ctx, trang, 1, nho);
+  assert.deepEqual(mo.nhat, ['+2 x (1 kg)']);
+  ctx.cargo.stacks = [{ itemId: 'x', qty: 3, unitKg: 0.5 }];
+  mo = moHinhHudUi(ctx, trang, 2.5, nho);
+  assert.deepEqual(mo.nhat, ['+3 x (1,5 kg)'], 'cùng loại thì cộng vào dòng đang hiện');
+  assert.equal(mo.khu, null);
+  assert.deepEqual(moHinhHudUi(ctx, trang, 6, nho).nhat, []);
+
+  ctx.game = { where: 'station' };
+  assert.equal(moHinhHudUi(ctx, trang, 7, nho), null);
+});
+
+test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, thả phát đúng lệnh', async () => {
+  const cargo = await import('../src/ui/man/cargo.mjs');
+  const phat = [];
+  const ctx = {
+    c1: { ItemDefinition: [{ ItemDefinitionID: 'x', DisplayName: 'Mảnh thử', NameVi: 'Mảnh thử' }] },
+    cargo: { kg: 2.2, capKg: 30, stacks: [{ itemId: 'x', qty: 2, unitKg: 0.5 }], specimens: [{ uid: 'u1', speciesId: 'z', live: false, star: 0, kg: 1.2 }] },
+    gear: { slots: ['a', null], active: 0, ammo: {} },
+    trip: { state: 'flying' },
+    events: { emit: (ten, d) => phat.push([ten, d]) },
+  };
+  const ui = { chon: 'x', n: 9 };
+  let mo = cargo.moHinh(ctx, ui);
+  assert.equal(mo.mon.length, 2);
+  assert.equal(mo.chon.n, 2, 'không chọn quá tồn');
+  assert.deepEqual(mo.chon.tha, { itemId: 'x', qty: 2 });
+  assert.equal(mo.day, false);
+
+  const lam = cargo.thaoTac(ctx, ui, { ve: () => {}, dong: () => {} });
+  lam.chon('u1');
+  mo = cargo.moHinh(ctx, ui);
+  assert.ok(mo.chon.phu.endsWith('mẫu chết'));
+  lam.tha(mo.chon.tha);
+  assert.deepEqual(phat, [['cargo:drop', { uid: 'u1' }]]);
+
+  ctx.trip.state = 'failed';
+  ctx.player = { oxygen: 0 };
+  assert.equal(cargo.moHinh(ctx, ui).lyDo, 'Đang ngạt');
+});
+
+test('mọi biến --ui-* dùng trong CSS đều có khai báo (thiếu thì trình duyệt bỏ cả dòng, chữ dính mép)', async () => {
+  const { KIEU } = await import('../src/ui/kieu.mjs');
+  const { bienCss } = await import('../src/ui/mau.mjs');
+  const co = new Set([...(bienCss() + KIEU).matchAll(/(--ui-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+  const moCoi = [...KIEU.matchAll(/var\((--ui-[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((v) => !co.has(v));
+  assert.deepEqual([...new Set(moCoi)], []);
+});
