@@ -44,7 +44,7 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Đồ sau lưng | Bộ đẩy, bình Oxy, túi Cargo là ba khối rời gắn vào điểm neo ở lưng. Nâng cấp là thay khối, không sửa model người |
 | Màu | Hai mức sáng tối, không bóng loáng. Viền ngoài tối, không viền đen bên trong, theo style của map |
 | Mặt | Dán hình 2D của Art |
-| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,98 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
+| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,80 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
 | Ghép vào cảnh 2D | Vẽ nhân vật ra một canvas trong suốt riêng, rồi đặt vào cảnh như một hình sprite. Nhờ vậy thứ tự che nhau, lỗ khoét và bóng giữ nguyên code hiện có |
 | Góc nhìn | Camera trực giao theo đúng `yawDeg`, `pitchDeg` của `ctx.camera`, nên xoay camera thì nhân vật vẫn đúng |
 | Động tác | Lơ lửng, bay nghiêng theo hướng, Dash, ngắm, giữ thao tác, ngạt. Chỉ đọc `ctx`, không đổi mô phỏng |

@@ -32,8 +32,8 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 1. Thang tỉ lệ `MVP`: người trưởng thành cao 1 u. Mỗi hồ sơ ghi chiều cao theo u. Cỡ hiển thị mục tiêu 108 điểm ảnh một u trên màn 1080p, nguồn vẽ gấp 4 lần.
 2. Silhouette test `MVP`: tô đen cả nhóm trong cùng cảnh, ở cỡ hiển thị, phải phân biệt từng nhân vật trong 1 giây. Mỗi nhân vật có ít nhất hai đặc điểm ngoại hình nhận ra được khi tô đen (hình mũ, tỉ lệ thân, đồ mang sau lưng, phụ kiện).
-3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở mảng màu slot trên bộ EVA trắng. Trắng của EVA ngả lạnh, không ngả vàng, để khác trắng xương của The Wardens. Người vớt và thương nhân dùng nhấn tới 45%. Giáp và cờ của chế độ The Wardens dùng cặp trắng xương và lục acid, không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
-4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,9 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ tranh của artist (Lead 2026-12-23). Tỉ lệ sprite trong game Lead chưa nói, đang tạm dừng, chưa coi là đã đổi. Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
+3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở mảng màu slot trên bộ EVA trắng. Vải trắng của đồ trạm và EVA theo hình là `#F5ECE0` (ngả ấm), khác The Wardens ở chỗ không đi cặp với lục acid. Người vớt và thương nhân dùng nhấn tới 45%. Giáp và cờ của chế độ The Wardens dùng cặp trắng xương và lục acid, không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
+4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,8 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ của bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` (Lead 2026-12-24). Tỉ lệ sprite trong game Lead chưa nói, đang tạm dừng, chưa coi là đã đổi. Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
 5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 4 trục (bình Oxy, Suit, bộ đẩy, Cargo) ở `nguoi-choi.md` mục 2.6, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật. Toolbelt cố định 4 ô nên không có biến thể theo số ô (LOCKED D-EXP-40). Cấp vũ khí và dụng cụ là của từng người, hình thiết bị do `vat-pham.md` giữ.
 6. Màu và hình slot `MVP`: slot gán cố định theo slot, không theo người, hiện trên HUD đồng đội và ping kèm hình để không chỉ dựa vào màu: Slot 1 ▽ cam `#F26B1D`, Slot 2 ○ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`. Việt đổi từ ○ sang ▽, Jonas nhận ○ (2026-12-24). Bảng này là nguồn duy nhất, `ux-ui.md` đọc từ đây.
     Màu slot cũng dùng cho viền nét đứt khi người chơi bị lớp 0 che và cho vòng tầm bay (ellipse trên mặt phẳng lớp 1) ngoài không gian (`nguoi-choi.md` mục 7). Hex không đổi, vẫn đọc từ bảng này.
@@ -48,7 +48,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 ### 2a. Số đo màu cùng cảnh của dàn MVP (2026-12-23)
 
-Màu đo: Việt `#F26B1D`, Niamh `#D6309B` (mảng slot trên EVA và màu chính của đồ trạm), Ingrid `#6A8DB8`, Linh `#8A7FC9`, Tikko `#C2A77E`. Luật 12 (HSV, mắt thường): cả 10 cặp đạt. Cột sau là ΔE CIEDE2000, mù màu giả lập theo Machado 2009 mức 1,0, "xám" là chỉ còn độ sáng. Ngưỡng 10 lấy theo phép kiểm của Art (PROPOSED), số dưới ngưỡng in đậm.
+Màu đo: Việt `#F26B1D`, Niamh `#D6309B` (mảng slot trên EVA và viền, cổ, dải nhấn của đồ trạm), Ingrid `#6A8DB8`, Linh `#8A7FC9`, Tikko `#C2A77E`. Luật 12 (HSV, mắt thường): cả 10 cặp đạt. Cột sau là ΔE CIEDE2000, mù màu giả lập theo Machado 2009 mức 1,0, "xám" là chỉ còn độ sáng. Ngưỡng 10 lấy theo phép kiểm của Art (PROPOSED), số dưới ngưỡng in đậm.
 
 | Cặp | Mắt thường | Protan | Deutan | Tritan | Xám |
 |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Màu đo: Việt `#F26B1D`, Niamh `#D6309B` (mảng slot trên EVA và màu chí
 | Ingrid - Tikko | 34,9 | 35,4 | 38,6 | 39,0 | 10,3 |
 | Linh - Tikko | 41,3 | 40,9 | 42,1 | 27,7 | 10,9 |
 
-Kết luận: không dựa vào màu để phân biệt. Cặp Việt và Niamh sát ngưỡng ở tritan và xám, nên phải tách bằng (1) silhouette (Việt vai rộng, Niamh hông rộng, hình mũ và bình Oxy khác nhau), (2) ký hiệu ▽ và ◇ vẽ ngay trên ngực và ba lô, không chỉ trên HUD, (3) bố cục mảng màu khác hình: Việt mảng ngang, Niamh mảng chéo (PROPOSED). Các cặp có NPC dưới ngưỡng tách bằng silhouette ở mục 2b.
+Kết luận: không dựa vào màu để phân biệt. Cặp Việt và Niamh sát ngưỡng ở tritan và xám, nên phải tách bằng (1) silhouette (chiều cao 1,0 u và 0,80 u, Việt vai rộng, Niamh hông rộng, tóc búi và tóc đuôi ngựa dài), (2) ký hiệu ▽ và ◇ trên ngực, không chỉ trên HUD. Hai người chung một mẫu đồng phục ngoài không gian nên mũ và ba lô không dùng để phân biệt. Các cặp có NPC dưới ngưỡng tách bằng silhouette ở mục 2b.
 
 ## 2b. Hồ sơ từng nhân vật
 
@@ -73,47 +73,47 @@ Vai: người sống sót của Ember, kíp vận hành trạm, không ai là ch
 
 | Mã | Slot, màu nhận diện | Tên mặc định | Vai truyện | Vai trong nhóm | Chiều cao | Silhouette (khi tô đen) | Ngoại hình | Nhãn |
 |---|---|---|---|---|---|---|---|---|
-| PC-1 | Slot 1 ▽, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Hình tròn, dáng chuẩn làm mốc: mũ tròn có ăng-ten chữ L bên phải, bình Oxy vuông ngang rộng sau lưng. Thân theo tranh: vai rất rộng, eo thon, chân dài (tam giác ngược) | Mặt theo tranh artist. Tóc đen ánh xanh mực búi gọn, găng dày, bộ EVA trắng có mảng cam, đai Toolbelt chéo ngực | MVP |
+| PC-1 | Slot 1 ▽, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Tam giác ngược, dáng chuẩn làm mốc: đầu rất nhỏ, vai và bắp tay rất to, eo nhỏ, chân thuôn thành chữ V. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Tóc búi gọn sau gáy. Trong trạm: áo khoác chần bông trắng lót và cổ cam mở phanh, ▽ trên ngực áo, áo lót navy không tay, quần liền thân trắng tuột nửa trên buộc tay áo ngang hông, một tay áo đẩy quá khuỷu, dây vải cam ở cổ tay, đèn tròn đeo chéo ngực, túi đùi mở nhét găng, bốt navy đế cam. Ngoài: đồng phục chung (mô tả dưới bảng), mảng cam | MVP |
 | PC-2 | Slot 2 ○, lam ngọc `#1FB5D6` | Jonas Weber | Kíp vận hành trạm | Chỗ dựa | 1,1 u | Hình vuông: mũ vuông bo góc, vai rộng ngang, tay và bàn tay to, một bình Oxy dài dọc lưng hình ống trụ | Gọng kính trong mũ, bộ EVA trắng có mảng lam ngọc, dây đai vai dày | Sau MVP |
 | PC-3 | Slot 3 □, vàng chanh `#D8E21F` | Mei Tanaka | Kíp vận hành trạm | Cây hài | 0,9 u | Hình tròn phóng đại: mũ trứng có chóp sáng, đầu to hơn chuẩn, tay chân ngắn, balo tròn nhỏ | Tóc ngắn bồng thấy qua tấm kính mũ, bộ EVA trắng có mảng vàng chanh, găng ngón mảnh | Sau MVP |
-| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,98 u | Thân theo tranh: chân tay dài, vai hẹp, eo rất thon, hông rất rộng (đồng hồ cát, nặng dưới), không cao hơn Việt. Mũ đáy phẳng kính vát góc, bình Oxy nghiêng trên vai, túi dụng cụ hông | Mặt theo tranh artist. Sprite: tóc cam gọn, đuôi thấp trong mũ. Chân dung và key art: tóc rất dài xõa theo tranh. Bộ EVA trắng có mảng hồng tím, túi dụng cụ thường đeo hông | MVP |
+| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,80 u | Thấp hơn Việt, đầu nhỏ, eo rất nhỏ, hông rất rộng, tay chân mảnh thuôn. Trong trạm thêm đuôi ngựa dài. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Trong trạm: tóc đuôi ngựa cao dây buộc hồng, bộ liền thân trắng ôm kéo khóa kín, cổ đứng hồng tím, gile bốc hàng navy vai độn viền hồng tím, hai miếng ◇ ở ngực, thẻ tên trơn, túi ngực cài bút, đai navy, hộp danh sách kiểm bên hông, dải hồng tím ở bắp tay và đùi, đệm gối, bốt navy cổ hồng tím. Ngoài: tóc gọn trong mũ, đồng phục chung, mảng hồng tím | MVP |
 
-Tỉ lệ preset (luật 4). Tranh của artist Nguyễn Anh Thơ (`art/C/05-nhan-vat/tranh-tho-2026-12-23/`) là chuẩn cho mặt, dáng và tỉ lệ cơ thể của Việt và Niamh, chỉ đổi trang phục và bổ sung đồ họa (Lead 2026-12-23). Áp cho hình thiết kế, chân dung và hình dựng 3D, chưa áp cho sprite (chờ Lead). Số đo dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
+Đồng phục ngoài không gian dùng chung cho Việt và Niamh, may theo vóc, chỉ khác màu slot và ký hiệu: mũ bầu kính vỏ trắng vành màu slot, hai đèn vuông, vòng cổ kim loại, tấm vai ngực màu slot mang ký hiệu, hộp điều khiển có đồng hồ áp nối ống về ba lô, ba lô nắp màu slot có đèn tròn và ăng-ten gập, khớp vải navy ở vai và khuỷu, vòng kim loại ở bắp tay, cổ tay, eo, dải màu slot ở bắp tay và đùi, đai và túi đùi navy, đệm gối, găng navy, bốt navy cổ màu slot.
+
+Tỉ lệ preset (luật 4). Bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` là chuẩn cho mặt, dáng và tỉ lệ cơ thể của Việt và Niamh (Lead 2026-12-24, thay tranh artist 2026-12-23). Áp cho hình thiết kế, chân dung và hình dựng 3D, chưa áp cho sprite (chờ Lead). Số tạo hình dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
 
 | Preset | Vai trong nhóm | Hình khối | Chiều cao | Đầu | Bề rộng vai | Hông | Tay, bàn tay | Chân |
 |---|---|---|---|---|---|---|---|---|
-| PC-1 Việt | Người truyền lửa | Theo tranh | 1,0 u | theo tranh | theo tranh | theo tranh | theo tranh | theo tranh |
+| PC-1 Việt | Người truyền lửa | Theo hình | 1,0 u | theo hình | theo hình | theo hình | theo hình | theo hình |
 | PC-2 Jonas | Chỗ dựa | Vuông | 1,1 u | 1,0 | 1,2 | 1,05 | 1,2 | 1,0 |
 | PC-3 Mei | Cây hài | Tròn | 0,9 u | 1,2 | 0,9 | 1,05 | 0,85 | 0,85 |
-| PC-4 Niamh | Bộ não | Theo tranh | 0,98 u | theo tranh | theo tranh | theo tranh | theo tranh | theo tranh |
+| PC-4 Niamh | Bộ não | Theo hình | 0,80 u | theo hình | theo hình | theo hình | theo hình | theo hình |
 
-Số đo trên tranh (Art Leader đo 2026-12-23, chiều cao đo bằng máy, còn lại ước bằng mắt, sai số 5 đến 10%, đầu tính từ đỉnh tóc tới cằm):
+Tỉ lệ tạo hình (theo `art/C/05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, là luật dựng dáng, tính trên chiều cao người):
 
-| Preset | Số đầu | Rộng vai | Eo | Hông | Chân trên chiều cao |
-|---|---|---|---|---|---|
-| PC-1 Việt | 10,1 (ngửa đầu, thật có thể dưới 10) | 3,2 | 0,9 | 1,6 | 55% |
-| PC-4 Niamh | 9,1 (mũi chân duỗi) | 1,7 | 0,8 | 2,3 (đứng lệch hông) | 62% |
+| Preset | Đầu | Eo | Hông |
+|---|---|---|---|
+| PC-1 Việt | Khoảng 1/13 | Nhỏ, ở 45% chiều cao tính từ đỉnh đầu | Khoảng 22% chiều cao |
+| PC-4 Niamh | Khoảng 1/9 | Khoảng 1/3 bề ngang hông | Trái 12,6%, phải 11,2% chiều cao tính từ giữa eo |
 
-Đứng thẳng thì số đầu và bề rộng hông của Niamh giảm một ít.
+Đo trên hình đứng cạnh nhau, Niamh cao bằng 0,80 lần Việt trong trạm và 0,84 lần khi đội mũ ngoài không gian. GDD dùng 0,80 u. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
 
-Trên cùng khung tranh Niamh cao bằng 0,97 lần Việt, khớp 0,98 u và 1,0 u. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. Lời Lead 2026-12-23 thay luật "khoảng 5,5 đầu, không dài ngoằng" (2026-11-26) cho hình thiết kế, chân dung và hình 3D của Việt và Niamh. Sprite của hai người vẫn để ngỏ. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
+Chưa thử tô đen hình mới ở 108 px và 72 px. Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có sprite cùng clip.
 
-Thử tô đen từ tranh ở 108 px và 72 px (2026-12-23): Việt và Niamh phân biệt được ở cả hai cỡ, có hoặc không có khối tóc dài (vai rộng đối hông rộng). Hai tranh khác thế đứng, nên phải thử lại khi có sprite cùng clip, đội mũ và mặc EVA.
-
-Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Niamh 0,98, Mei 0,9. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo thon, Niamh hông rộng chân tay dài. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
+Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Mei 0,9, Niamh 0,80. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo nhỏ, Niamh hông rộng tay chân mảnh. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
 
 Nhân dạng để art dựng (khớp `cot-truyen.md` khối GD-079, GD-079 Lead chốt 2026-11-25: bốn PC ngang nhau về luật, không vai trò hay kỹ năng riêng, 2 nam 2 nữ, không ai da màu, PC-1 là nam chính người Việt Nam):
 
 | Mã | Tên, quốc gia | Giới tính, tuổi | Da | Tóc | Nét mặt khi bình thường |
 |---|---|---|---|---|---|
-| PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Ngăm nhẹ (`#D9B096`) | Đen ánh xanh (`#1F2B63`), dài ngang vai, búi gọn dưới mũ | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
+| PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Sáng ấm (`#FDBE97`) | Nâu đen (`#413844`), dài, búi gọn sau gáy, vài lọn xõa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
 | PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Sáng | Nâu rối, râu lún phún | Mắt hiền sau kính, hơi gù khi nghe, gật chậm |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Sáng | Đen ngắn bồng | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác |
-| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng có tàn nhang | Cam (`#C0451C`), sprite đuôi thấp gọn trong mũ, chân dung tóc rất dài | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng có tàn nhang | Nâu lạnh (`#654F51`), dài, trong trạm đuôi ngựa cao dây buộc hồng, ngoài trạm gọn trong mũ | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
 
 Cả bốn dùng chung rig, chung chỉ số, chung kỹ năng. Ngoại hình ở bảng trên chỉ là hình, không chi tiết nào gợi vai gameplay.
 
-Trong trạm: nhân vật không mặc bộ đồ ngoài, mặc đồ trạm lấy màu slot làm màu chính, phần còn lại là tông tối cùng họ màu (Niamh áo hồng quần mận, Việt họ cam). Không mặc trắng, để nhìn là biết đang ở trong hay ngoài (Lead 2026-12-23). Mặt thấy rõ nên cần biểu cảm đầy đủ. Lead chốt màu Niamh và dáng Việt 2026-12-23: cả hai mặc áo khoác lửng và ủng màu slot, ký hiệu slot rỗng trên ngực, đồ trong tối cùng họ màu, găng tối. Đai, túi, balo của cả hai màu đen (`#2B2D3A`). Việt xắn tay áo, tóc xanh đen túm sau gáy, đồ trong xám xanh. Lead chốt cặp cả màu và nét manga 2026-12-23. Bảng mã: `art-31/ghi-chu.md`, `art-33/ghi-chu.md` trong `art/C/05-nhan-vat/` (chỉ có trên laptop G15).
+Trong trạm: nhân vật không mặc bộ đồ ngoài, mặc đồ trạm riêng theo tính cách (mô tả ở bảng PC-1, PC-4), nền trắng `#F5ECE0` và navy, màu slot ở cổ, lót, viền và dải nhấn. Phân biệt trong và ngoài (PROPOSED): trong trạm không mũ, không ba lô, thấy rõ tóc. Mặt thấy rõ nên cần biểu cảm đầy đủ. Theo hình mới (Lead 2026-12-24), thay luật đồ trạm không mặc trắng 2026-12-23.
 
 Biểu cảm cần có (8, mặt thấy trong trạm và qua tấm kính mũ ngoài không gian): bình thường, vui, lo, đau (trúng đòn), sợ và ngạt, mệt, quyết tâm, ngạc nhiên. Cảm xúc phụ cho emote: vẫy, ngón cái (hai emote MVP).
 
@@ -197,7 +197,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 | Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
 |---|---|---|---|---|---|---|
 | Điểm ảnh mỗi u (1080p) | 108 | 72 (720p) đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | ước (1920 chia 17,8 u, 720p là 72 điểm ảnh một u) |
-| Chiều cao nhân loại | 0,9 đến 1,2 u | 0,8 đến 1,3 | Nhân vật lớn | Nhỏ | Silhouette | ước |
+| Chiều cao nhân loại | 0,8 đến 1,2 u | 0,8 đến 1,3 | Nhân vật lớn | Nhỏ | Silhouette | ước |
 | Màu chính mỗi nhân vật | 6 | 4 đến 8 | Mịn hơn | Dễ đọc hơn | Art | ước |
 | Màu nhấn nhỏ mỗi nhân vật | 2 | 1 đến 3 | Chi tiết | Gọn | Art | ước |
 | Bão hòa nhấn người chơi (S của HSV) | từ 70% (đo 78 đến 88%) | 65% đến 90% | Nổi bật | Mờ | Nhận diện co-op | ước, đo bằng script |
@@ -405,3 +405,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-23 | GD-101: tranh artist là chuẩn mặt, dáng, tỉ lệ cho Việt và Niamh (hình thiết kế, chân dung, 3D, chưa áp sprite). Thêm số đo tranh, sửa luật 4, bảng Tỉ lệ preset, silhouette PC-1 và PC-4. Jonas, Mei chờ Lead | Lead chốt ở phiên Art 2026-12-23 | gd-character |
 | 2026-12-23 | Tóc Niamh nâu đỏ thành cam, mô tả đồ trạm của Việt và Niamh, đai túi balo màu đen | Lead chốt màu Niamh, dáng Việt ở phiên Art, ART-31 | GDM |
 | 2026-12-24 | Ký hiệu slot: Việt ○ thành ▽, Jonas △ thành ○ | Lead "Đổi sang tam giác", theo hình nhân vật mới | GDM |
+| 2026-12-24 | Ngoại hình Việt và Niamh theo bốn hình đã chốt ở `style-citizen-sleeper/`: Niamh 0,80 u, tóc nâu lạnh, đồ trạm mới, một đồng phục ngoài chung, thay chuẩn tranh artist và luật không mặc trắng | Lead: "Sửa theo hình", "Nghe này cứ theo hình mới nhé" | gd-character |

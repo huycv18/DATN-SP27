@@ -771,4 +771,5 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Main mới đã có được định hướng style Art mới và có 2 nhân vật mới đó đồng thời dọn dẹp đi những bản rác cũ. Nhưng ở nhánh này chúng ta có hệ thống Map đồng thời có bản GDD mới nhất."
 - GDM hiểu: style và cặp Việt, Niamh trên `main` thay cặp chốt 2026-12-23 (`art-35`, `art-36`, `art-38`) và luật nét manga. Cách vẽ: `art/C/15-style-citizen-sleeper/style-chung.md`. Hình: `art/C/05-nhan-vat/style-citizen-sleeper/`. GDD và hệ thống map theo nhánh `claude-g15`.
 - Lead 2026-12-24: "Đổi sang tam giác". Việt (slot 1) dùng ▽ như trên hình. Jonas (slot 2, sau MVP) nhận ○ để không trùng, GDM tự quyết. Đã đổi ở GDD, bản Sheet trong repo, concept HUD, file FigCraft. Chưa dán lên Google Sheet.
-- Còn lệch hai chỗ, chờ Lead: Niamh cao khoảng 80% Việt trong khi GDD ghi 0,98 u, tóc Niamh nâu lạnh trong khi GDD ghi cam.
+- Đã chốt chiều cao và tóc Niamh: Lead "Sửa theo hình". Niamh 0,80 u, tóc nâu lạnh (`#654F51`), Việt giữ 1,0 u.
+- Lead: "Nghe này cứ theo hình mới nhé". Ngoại hình Việt và Niamh trong GDD theo bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/`, cả đồ trạm và đồ ngoài. Thay luật đồ trạm không mặc trắng (Lead 2026-12-23). Cách phân biệt trong và ngoài (không mũ, không ba lô, thấy tóc) là GDM đề xuất, PROPOSED.
