@@ -347,11 +347,12 @@ Phòng boss. Cơ chế trận do [combat-driftlife.md](combat-driftlife.md) gi�
 
 ### 2.11 Lớp sâu và map
 
-Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Map chỉ giữ ba yêu cầu nội dung:
+Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Map chỉ giữ bốn yêu cầu nội dung:
 
 1. Mọi luật trong file này áp cho L1, lớp chơi duy nhất (LOCKED D-MAP-01). Đổi trang trí L0, L2, L3, L4 không được làm đổi kết quả sinh map.
-2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Mooring có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE).
-3. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
+2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Mooring có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE). Cửa khí là hai trụ thấp ở L1, lòng 4 u, không có vòm để không che người vừa ra. Hai trụ là vật cản (PROPOSED).
+3. Từ Ember Mooring thấy một bóng Station Cinder ở L4, đúng hướng Cinder (lên phải trên màn), đèn nháy tối đa 1 lần mỗi giây và không bị sương phủ. Bóng này mờ hẳn khi người chơi ra khỏi Ember Mooring, để không bao giờ thấy hai Cinder cùng lúc (PROPOSED).
+4. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
 
 Thiên thạch ở L1 có hai dạng: vật cản đứng yên 1 đến 4 u, hoặc mỏ SLV-102 khai thác bằng Mining Drill. Mỏ phải có vân quặng rõ để phân biệt với vật cản (REFERENCE).
 
@@ -1000,3 +1001,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Mục 6.4 và 6.5: chốt tạm các số còn thiếu để vẽ concept map. Vỏ Ember theo cụm khoang 34 x 33 u, cửa C6 sang C7 và kho SLV-112 theo hình Lead duyệt 24/12, cửa C1 rộng 4 u theo hình Lead duyệt, tọa độ ba hòm SLV-111 và hòm BPR-112 theo greybox | GDM, brief `muc-tieu-concept-art.md` | GDM |
 | 2026-12-24 | Vành đai ngoài lớn gấp đôi: lưới 6 x 4, vùng chơi 240 x 96 u, thêm một hàng ở phía bắc, mỗi khu hai cột. Kho thêm bản lật bắc nam, bản gốc và bản lật không kề nhau. Beacon luôn ở khu Xa, Oxygen Cache hai điểm, thử sinh 40 lần, map dự phòng 24 ô. Ranh hai dải sau MVP dời theo. Chạy lại sim và số đo ở mục 8. Đóng câu hỏi khu Xa có đủ xa không, mở câu hỏi mật độ theo khu. Mọi số mới là PROPOSED | Lead 2026-12-24 "map cần làm lớn hơn nữa", đề bài `ban-giao/greybox-web/map-lon-gap-doi.md` | gd-world |
 | 2026-12-24 | Mật độ theo khu ở Vành đai ngoài: nhân 0,6 ở Gần, 0,8 ở Giữa, 1,4 ở Xa cho cả điểm tài nguyên và Driftlife, trừ Ember Mooring (3.6). Đo lại node, vật liệu bắt buộc và sim chuyến (8). Đóng câu hỏi mật độ theo khu, chốt `MinCount` 2 SLV-102 và 2 SLV-104 (2.4). Bản lật giữ nguyên góc xoay của khối (3.4) | GDM duyệt phương án mật độ theo khu 2026-12-24 | gd-world |
+| 2026-12-24 | Cửa khí là hai trụ thấp, không vòm. Bóng Cinder ở lớp L4 nhìn từ Ember Mooring (2.11) | GDM duyệt concept Ember Mooring 24/12 | GDM |
