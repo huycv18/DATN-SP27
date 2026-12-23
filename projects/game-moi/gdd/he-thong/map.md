@@ -788,7 +788,7 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định ở (38, 14,5) (PROPOSED) chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | x = 40 | 3 đến 9 | Rộng 6 u. Mở theo mốc C1.8, giữ mở mãi |
 | C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2). Kho SLV-112 (54,7, 1,35) (PROPOSED) |
-| Cửa C6 sang C7 | x = 56 | 8,7 đến 11,3 | Rộng 2,6 u, không đè neo đông. Đóng kín, mở khi BS-1 bị hạ (PROPOSED) |
+| Cửa C6 sang C7 | x = 56 | 8,5 đến 11,5 | Rộng 3 u, bằng khe tối thiểu ở 3.1, không đè neo đông. Đóng kín, mở khi BS-1 bị hạ (PROPOSED) |
 | C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 10), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
 
