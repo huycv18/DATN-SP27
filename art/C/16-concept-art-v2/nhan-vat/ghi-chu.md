@@ -24,10 +24,9 @@ Ngày 2026-12-24. Ảnh AI, concept, duyệt 2026-12-24. Gốc là bốn hình �
 - Góc sau đồ ngoài của Việt có mẩu nắp ba lô thừa, đã xóa bằng code.
 - Dáng bước của Niamh để đợt sau.
 
-## Hướng của artist, trình Lead sau
+## Khớp với Lead 2026-12-24
 
-- Đồ trong trạm mặc trắng, nhấn màu slot. Luật Lead 2026-12-23: đồ trạm mang màu slot, không mặc trắng.
-- Ký hiệu của Việt là tam giác ngược. GDD ghi hình tròn cho Slot 1, tam giác thuộc Slot 2.
+Lead đã nhận bốn hình này. GDD đổi theo: Việt mang ▽, Niamh cao 0,80 u, đồ trạm được mặc trắng.
 
 ## Đã chọn
 

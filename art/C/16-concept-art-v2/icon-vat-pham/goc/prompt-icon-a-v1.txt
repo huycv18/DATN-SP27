@@ -1,0 +1,21 @@
+Draw exactly SIX separate game item icons on one wide canvas, in a strict grid of 3 columns and 2 rows, each centred in its own cell, all about the same size, with a wide empty gap between them. Nothing touches, overlaps or crosses a cell. These are inventory ICONS shown at 48 px, so each one is ONE chunky object or one tight cluster with a bold, simple, clearly different silhouette and very few inner lines.
+
+Row 1, left to right:
+1. HULL SHARD: one large irregular torn piece of a ship hull plate, pale steel with a broad teal painted band, jagged but rounded broken edges, three rivets.
+2. SCORCHED CIRCUIT: a small square green circuit board with one broken corner, two chunky chips and a charred dark burn patch.
+3. IRON INGOT: two thick trapezoid metal ingots, one stacked across the other, cool grey-blue metal.
+Row 2, left to right:
+4. PURIFIED WATER: a clear squat round-shouldered canister with a metal cap and a carry ring, filled with bright clear pale blue water, a big water drop shape moulded on its front.
+5. SCRAP GOODS (a packed trade parcel): a square off-white shipping crate with slate corner guards and one wide teal strap, its open top piled with a few bent metal scraps.
+6. WATER GOODS (a packed trade parcel): the SAME square off-white shipping crate with slate corner guards and one wide teal strap, but closed, carrying three blue water canister caps poking out of the lid.
+
+Image 1 is a finished tool from the same game, the DRAWING STYLE REFERENCE: match its ink line weight, flat colouring, blue-violet hard shadow, paper grain, amount of marks and camera angle. Do not copy the tool itself.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+RESTRAINT: calmer than the reference. At most two dashed seams, at most two screws and two tiny x marks per item. No tiny parts.
+VIEW: all six in the same three-quarter view from slightly above, light from the upper left.
+COLOURS: off-white #F3EFE6, bare metal #D3DEEE and #8297BC, slate #4A5B85 as the darkest big area so nothing disappears on a dark navy tile. No orange, no pink, no warm yellow, no bright red.
+OUTPUT: transparent background, no ground, no cast shadow, no text, no letters, no numbers, no logo, no cell borders, no frame.

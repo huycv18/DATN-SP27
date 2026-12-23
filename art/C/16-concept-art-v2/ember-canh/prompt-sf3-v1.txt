@@ -1,0 +1,11 @@
+TASK: edit image 1 to show the SAME station weeks later, after the crew has repaired it. It must be the identical picture: same camera, same crop, every wall, doorway, floor, passage, lamp position, pod, shelf, airlock ring and every piece of distant wreckage in space exactly where it is. Only change damage, light and belongings. Do not move, add or remove any wall or room.
+
+CHANGES:
+1. The WORKSHOP (upper left large room) is fully repaired and working: the torn hole in its back wall is closed with a neat riveted patch panel, the workbench is whole again with a lit work lamp above it, the tool cabinet stands upright, the two broken machines are rebuilt and standing with small orange and warm lights, tools hang in a tidy row, a coil of cable, no debris on the floor. It glows warm.
+2. The central hub (the big floor in the lower half): all debris swept away, cracked and buckled plates replaced, a few newer patch plates, hanging cables tied up, the red emergency light is now a warm cream lamp, the lamp on the middle bulkhead is lit, a few more small warm lamps along the walls.
+3. Signs of life, only against walls and in corners: a potted green plant, a small stack of supply crates with an orange strap, a tool trolley, a folded blanket, a mug. Keep the lower middle of the hub floor completely empty.
+4. All other rooms: cracks patched, loose pieces gone, their lamps brighter.
+LIGHT: the whole station is warmer and brighter, soft warm amber pools on the floors and walls, shadows still blue-violet. Space outside stays the same cold navy, so the station reads as a warm home inside a cold wreck field.
+
+Keep exactly the same hand-inked drawing style, line quality and paper grain as image 1.
+NO people, NO creatures, NO animals. NO letters, NO numbers, NO logos, NO signature.

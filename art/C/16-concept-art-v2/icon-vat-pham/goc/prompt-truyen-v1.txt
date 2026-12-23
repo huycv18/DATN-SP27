@@ -1,0 +1,18 @@
+Draw exactly FOUR separate game objects on one wide canvas in a grid of 2 columns and 2 rows, each centred in its own cell with wide empty gaps.
+Row 1, left: STATION LOG: a thick hard-cover logbook bound with two metal corner clips and a cloth strap, a stylus tucked in the strap, worn slate cover.
+Row 1, right: NAVIGATION CORE FRAGMENT: a broken wedge of a round navigation core disc, pale crystal and brass-free grey metal, with concentric engraved orbit rings cut off at the broken edge.
+Row 2, left: COMM MESSAGE: a small handheld station communicator with a short antenna, a round speaker grille and a tiny pale blue screen showing a simple sound wave.
+Row 2, right: CRYO POD NAMEPLATE: a wide flat metal name plate with two screw holes and a completely BLANK smooth off-white name field, no writing at all, with a short broken chain.
+
+THE SHARED STORY MARK: every one of these story objects carries the very same emblem, large and clearly visible: a ring of off-white enamel with a small round dot in its centre and ONE short notch breaking the ring at the top right, set on a round violet #7B5CD6 seal plate about one quarter the width of the object. Identical on all of them. This mark means "this is a memory, not goods".
+
+Image 1 is a finished tool from the same game, the DRAWING STYLE REFERENCE: match its ink line weight, flat colouring, blue-violet hard shadow, paper grain, amount of marks and camera angle. Do not copy the tool itself.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+RESTRAINT: calmer than the reference. At most two dashed seams, at most two screws and two tiny x marks per item. No tiny parts.
+VIEW: all four in the same three-quarter view from slightly above, light from the upper left.
+COLOURS: off-white #F3EFE6, bare metal #D3DEEE and #8297BC, slate #4A5B85 as the darkest big area so nothing disappears on a dark navy tile. No orange, no pink, no warm yellow, no bright red.
+OUTPUT: transparent background, no ground, no cast shadow, no text, no letters, no numbers, no logo, no cell borders, no frame.
