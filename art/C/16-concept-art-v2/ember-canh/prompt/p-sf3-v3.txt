@@ -1,0 +1,7 @@
+Edit the first image. Keep the same camera, the same walls, doors, floor grid, walkway plates, capsules, lamps, light, colors, ink lines and paper texture. Every wall and doorway stays at exactly the same pixel position. Change only these loose objects, because they are too large for the room:
+1. Remove the orange blanket and the mug on the walkway plate at lower left. Show the clean empty walkway plate there.
+2. Redraw the potted plant at the left diagonal wall at half its size, its pot standing on the floor right at the foot of the wall, at the same place.
+3. Redraw the two strapped crates in front of the center wall at half their size, standing at the foot of the wall at its right end.
+4. Redraw the tool cart at lower right at half its size, close to the wall post.
+5. In the workshop at upper left, redraw the orange toolbox, the hanging wrenches and screwdrivers at about half their size, on the same bench and the same wall.
+Fill the freed areas with the same plain floor, wall and warm light. Add no new objects, no people, no text, no letters, no symbols.

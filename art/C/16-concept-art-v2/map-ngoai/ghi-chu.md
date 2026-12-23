@@ -1,15 +1,15 @@
 # Map ngoài, Concept Art v2 (ART-44 bốn phần cố định, ART-46 khu và hazard, 2026-12-24)
 
-**Ảnh AI (GPT qua Codex), concept, chưa duyệt. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` bản commit `3251471`, map 240 x 96 u.
+**Ảnh AI (GPT qua Codex), concept. Trạng thái duyệt từng tờ ở bảng dưới. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` bản commit `3251471`, map 240 x 96 u.
 
 | Tờ | Trạng thái |
 |---|---|
 | `ember-mooring.png` | GDM duyệt 2026-12-24, gồm cả bản sửa: phao đèn trắng, vỏ trạm v2 đúng tỉ lệ, cửa khí dời x 0,4, bóng Cinder ở L4 |
 | `recovery-corridor.png` | GDM duyệt 2026-12-24. Sau duyệt chỉ dời tên tờ và vẽ lại ô mặt bằng cho chữ to |
-| `loi-vao-cinder.png` | Sửa vòng 2: lòng cửa có chiều sâu, trụ phải gãy, cánh cửa bật khỏi khung. Chờ Art Lead soi |
-| `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. Chờ Art Lead soi |
-| `ba-hazard.png`, `khu-gan.png` | ART-46 chặng 1, chờ Art Lead soi |
-| `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-46 chặng 2, chưa làm, chờ duyệt chặng 1 |
+| `loi-vao-cinder.png` | Sửa vòng 2: lòng cửa có chiều sâu, trụ phải gãy, cánh cửa bật khỏi khung. GDM duyệt 2026-12-24 |
+| `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. GDM duyệt 2026-12-24 |
+| `ba-hazard.png` | ART-46. GDM duyệt 2026-12-24. Phiên `art-scrapmaw` đọc `kit/cap.png` và kiểu tia điện ở tờ này: giữ nguyên tên và hình file đó |
+| `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-46. GDM duyệt 2026-12-24 |
 
 ## Cụm rời trong `kit/` (PNG nền trong, điểm neo và px mỗi u ở `kit/kit.json`)
 
@@ -25,8 +25,8 @@
 | `cinder-den-sang`, `-tat`, `-hieu` | 3 sáng, 3 tắt, thanh hiệu ở (100, 68) | 0,77 x 0,5 u, thanh hiệu 3 u theo `LM-CINDER` |
 | `corridor-phao` | x -6 và 0, y từ 2 đến 94, cách nhau 4 u. Bỏ (0, 34) và (0, 38). Tổng 46 | rộng 0,55 u, đỉnh cao hơn tầm bay 0,3 u |
 | `ran-a`, `ran-b` | (240, y), xen kẽ mỗi 12 u, chu kỳ 24 u | 8 x 12 u, cao tới 5,2 u |
-| `vo-tren-a`, `-b`, `vo-ben-a`, `-b` | phủ theo tọa độ map | mặt trên 4 x 4 u, mặt bên, ảnh phẳng chưa xiên |
-| `mep-vo-a`, `-b` | cạnh nam của khối dài từ 8 u | mẫu mép mẻ rộng 2 u, dựng bằng code, không tốn lượt sinh |
+| `vo-tren-a`, `-b`, `vo-ben-a`, `-b` | không còn dùng từ bản nét Cinder | mặt trên 4 x 4 u, mặt bên, ảnh phẳng chưa xiên |
+| `mep-vo-a`, `-b`, `than-be` | hình mẫu, không đặt lên map | thân cao có hai đầu gãy, thân thấp có gân ngang, thân rộng có bệ tám cạnh. Dựng bằng `xac.py`, không tốn lượt sinh |
 | `da-a`, `-b`, `-c` | theo bảng README | vẽ ở r 1,6 u, thu phóng theo r |
 | `cap` | hai đầu H02 | đế 0,8 u, lõi cao 0,62 u nằm đúng tầm bay |
 | `ong`, `ong-y` | miệng ống H03, thổi +x và +y | dài 1,4 u |
@@ -54,7 +54,7 @@ Khung ảnh là bề ngang và bề cao trên màn, gồm cả phần tấm vỏ
 
 ## Dựng lại
 
-`python -X utf8 khung.py` (khối đúng cỡ), `bash gen.sh <tên> v1` (GPT đồ nét), `python -X utf8 kit.py` (tách nền, ép về đúng cỡ khối), `python -X utf8 ghep.py` (cả bốn tờ, hoặc thêm `ember`, `cinder`, `corridor`, `ran`), `python -X utf8 bai.py` (`mep`, `hazard`, `gan`).
+`python -X utf8 khung.py` (khối đúng cỡ), `bash gen.sh <tên> v1` (GPT đồ nét), `python -X utf8 kit.py` (tách nền, ép về đúng cỡ khối), `python -X utf8 ghep.py` (cả bốn tờ, hoặc thêm `ember`, `cinder`, `corridor`, `ran`), `python -X utf8 bai.py` (`mep`, `hazard`, `gan`, `giua`, `xa`, `tong`). `python -X utf8 xac.py` là tự kiểm của bộ vẽ thân tàu.
 Ảnh mẫu nét (tham số thứ ba của `gen.sh`): hai ảnh `cinder-*` dùng `../tram/01-cinder-v1-1.png`, `den` và `ran-a` dùng `gen/ember-vat-v1-1.png`, `ran-b` dùng `gen/ran-a-v1-1.png`.
 Lượt sinh: Ember 4/4 (`ember-vat`, `ember-san`, `nguoi-xien`, `ember-cua`), Cinder 3/4 (`cinder-cua` hai bản, `cinder-than`), Corridor 1/4 (`den`, dùng chung với Cinder), Rạn vụn 4/4 (`ran-a`, `ran-b`, mỗi cụm hai bản). ART-46: bộ kit 3/4 (`vo`, `da` hai bản), hazard 2/4 (`hazard` hai bản). Bản dùng khai ở `CHON` trong `kit.py`. Prompt gốc ở `gen/prompt-*.txt`.
 
@@ -75,16 +75,72 @@ Cỡ điểm khai thác GDM chốt, theo cạnh dài (Art Lead báo 2026-12-24):
 
 ## ART-46, cách dựng khu
 
-- `bai.py` đọc bảng tọa độ trong `../khung-map/README.md` bằng code, không gõ lại số. Khu Gần 20 px mỗi u, cùng gốc với khung 01, mỗi lần chạy tự so điểm chân với cột px, quá 1 px là dừng.
-- Chỉ vẽ hazard ở hàng "Hazard". Bảy hàng "Hazard, chỗ có thể có" bỏ qua. Bảng khu Gần không có hàng Beacon và Oxygen Cache nên tờ này không có.
-- Khối chạm nhau vẽ thành một thân, không kẻ vạch giữa. Mảnh vỡ dày ở rìa bắc và nam nằm ngoài vùng chơi, đặt ngẫu nhiên theo số cố định, không có tọa độ trong GDD.
-- Từ x 80 trở đi là khu Giữa, vẽ mờ dần tới x 88.
+- `bai.py` đọc bảng tọa độ trong `../khung-map/README.md` bằng code, không gõ lại số. Ba khu 20 px mỗi u, tổng thể 10 px mỗi u, cùng gốc với khung 01 đến 04. Mỗi lần chạy tự so điểm chân với cột px, quá 1 px là dừng.
+- Chỉ vẽ hazard ở hàng "Hazard". Hàng "Hazard, chỗ có thể có" bỏ qua. Bảng khu Gần không có hàng Beacon và Oxygen Cache nên tờ đó không có.
+- Mảnh vỡ dày ở rìa bắc và nam nằm ngoài vùng chơi, đặt ngẫu nhiên theo số cố định, không có tọa độ trong GDD.
+- Khu bên cạnh vẽ mờ dần trong 8 u qua ranh. Cả map dựng một lần, nên thân tàu ở mọi tờ và ô cỡ thật là cùng một hình.
+
+## Bộ thân tàu (`xac.py`)
+
+| Phần | Luật |
+|---|---|
+| Thân | Khối chạm nhau, cùng cao thì liền một thân. Dãy ngang gãy ở chỗ giáp hai mảnh 40 u, boong thấp vẫn liền nên không có khe hở |
+| Vát | Góc lồi vát 0,54 u (thân cao 2,4 u) hoặc 0,45 u (khối 1,2 và 1,6 u) |
+| Đầu gãy | Hai lớp vỏ sáng kẹp lõi tối như Rạn vụn, lùi từ 0,55 tới 1,8 u. Phần mẻ còn boong cao 45% thân. Thân từ 5 u một đầu, từ 8 u hai đầu nếu có đủ đầu tự do |
+| Điểm nhận diện | Mỗi thân một cái, thân dài hơn 45 u được hai: bệ tám cạnh (rộng từ 5 u), nắp hầm, hoặc hai gân ngang. Các điểm cách nhau từ 9 u |
+| Sắc độ | Khối 1,2 và 1,6 u tối bằng 76% thân 2,4 u |
+| Đường ghép tấm | Chỉ kẻ ngang trục dài, thân ngắn cách khoảng 3,5 u, thân từ 9 u cách khoảng 7 u |
+
+Nét lấy số từ `kit/cinder-than.png`, vẽ hoàn toàn bằng code. Bộ `kit/vo-*` không còn dùng.
+
+| Nét | Vỏ Cinder | Thân xác tàu |
+|---|---|---|
+| Màu mực gốc | (29, 32, 69) | cùng số, hạ sáng như Cinder |
+| Độ dày viền | 1,1 tới 2,0 px ở 33 px mỗi u, trung vị 1,8 px, bằng 0,055 u | 0,055 u |
+| Cạnh đứng ở ô cỡ thật | 5,0 px | 5,5 px |
+| Viền ngoài, cạnh gờ vát | nét liền, nét đứt | nét liền, nét đứt dài 0,42 u hở 0,08 u |
+| Đường ghép tấm | không có | nét đứt 0,048 u, khoảng 5 px ở 108 px mỗi u |
+
+Đo từng tờ bằng `python -X utf8 do.py`, tám khối lớn nhất mỗi khu, ở ô cỡ thật. Hạt giấy là độ lệch chuẩn độ sáng chia độ sáng trung bình, cửa sổ 46 x 30 px, lấy trung vị. Nét là cạnh đứng.
+
+| Phép đo | Vỏ Cinder | Khu Gần | Khu Giữa | Khu Xa |
+|---|---|---|---|---|
+| Nét (px) | 5,4 tới 5,95 | 5,80 | 5,55 | 5,62 |
+| Hạt vách phải | 4,15 tới 5,38% | 5,29% | 5,25% | 5,04% |
+| Hạt vách trái | 3,82 tới 5,06% | 4,01% | 3,95% | 3,97% |
+| Hạt nóc | 1,56% | 1,59% | 1,57% | 1,57% |
+| Điểm lọt ngoài chân | | 0 / 6.750 | 0 / 4.725 | 0 / 4.932 |
+| Hụt sâu nhất (tối đa 0,4 u) | | 0,382 u | 0,396 u | 0,382 u |
+| Mảnh rìa lấn vùng chơi | | 0 / 247 | 0 / 208 | 0 / 276 |
+
+Cả ba khu đạt, lệch cho phép 15% so với khoảng đo của Cinder. Hạt nóc 1,56% của Cinder đo trên trọn nóc sáng. Số 1,93% ghi ở bản trước đo sai vì chỉ lấy một góc nhỏ, làm nóc xác tàu ra 2,06 tới 2,08%, nên `HAT["noc"]` hạ từ 0,021 xuống 0,016 (Art Lead đồng ý 2026-12-24). Khu Giữa trước và sau: hình khối và đường bao không đổi, màu lệch tối đa 3/255 ở nóc và đá.
+
+Tờ tổng thể gồm cả ba khu nên hình học lấy theo bảng trên. Ở 10 px mỗi u nét đứt chỉ còn những chấm vụn, làm rối mép, nên tờ này bỏ nét đứt (`ve(..., dut=False)`), giữ viền ngoài và hạt giấy.
+
+Đá cũng có viền mực và hạt giấy này (`xac.ve_da`).
+
+Số đo 2026-12-24, cả map: 16.407 điểm biên thân tàu, 0 điểm lọt ra ngoài chân va chạm. Hình phủ 98,5% diện tích chân, chỗ hụt sâu nhất 0,397 u (mức cho phép 0,4 u). Collider giữ chữ nhật.
+
+Mảnh vỡ rìa bắc và nam: 434 mảnh vỏ và 297 viên đá, 0 mảnh có chân nằm trong y từ 0 tới 96. Mảnh gần nhất cách mép 0,1 u. Hàm `ria` cũ chỉ tính tâm mảnh, nay tính cả bề ngang.
+
+## Góc vỏ Cinder so với chân va chạm
+
+| Khối | Góc nam | Góc đông | Góc tây | Góc bắc |
+|---|---|---|---|---|
+| V1 | 0,38 | 0,25 | 0,40 | **0,73** |
+| V2 | **0,87** | **0,85** | khuất | **1,08** |
+| V3 | khuất | 0,40 | khuất | **0,72** |
+| V4 | **0,73** | **0,71** | khuất | khuất |
+| V5 | 0,21 | 0,12 | 0,21 | **0,64** |
+| V6 | 0,24 | 0,26 | 0,14 | **0,54** |
+
+Đơn vị u, in đậm là quá 0,4 u. Khuất là bị khối khác che nên không thấy hụt. Góc bắc không thấy chân, phải đo ở mép nóc, nên số gồm cả gờ vát và có thể lớn hơn chân thật. GDM chốt 2026-12-24: giữ hình, va chạm của sáu khối trong Unity vát theo hình (`map.md`).
 
 ## Tự quyết, cần người duyệt xem
 
-- Mép vỡ là vết mẻ 2 u sâu 0,85 u, chỉ thấy ở tranh. Hình va chạm vẫn là khối chữ nhật của GDD.
+- Oxygen Cache mượn hình bình oxy CON-101, cao 1 u, vì ENV-27 chưa vẽ (ART-23). Recall Beacon dùng `../icon-vat-pham/gp_recall_beacon.png`, cao 2 u.
+- Đá `G-M05` là ba khối chữ nhật trong GDD, vẽ thành đống đá nằm trọn trong chân khối.
 - Trên map đứng yên H01 vẽ ở giữa đường trôi, H02 và H03 vẽ lúc gây hại.
-
 - Cửa khí là hai trụ thấp và ngưỡng sàn. Bản đầu là vòm cao 2,5 u (còn trong `gen/ember-vat-v1-1.png`, khối đã bỏ khỏi `khung.py`): ở cỡ thật nó che kín người vừa ra cửa.
 - Cỡ và chỗ sàn lấy từ `LM-AIRLOCK` trong `greybox-map.json` (PROPOSED). Cầu nối về vỏ trạm là thêm vào, để sàn không lơ lửng.
 - Vỏ trạm và vật cản hạ sáng bằng code khi ghép (`diu`), file gốc giữ nguyên.

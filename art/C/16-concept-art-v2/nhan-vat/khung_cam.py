@@ -1,0 +1,41 @@
+"""Khung dáng cầm đồ: dáng lơ lửng đã đạt, dụng cụ đã duyệt đặt đúng cỡ. Chạy: python -X utf8 khung_cam.py
+CAO: chiều cao đứng thẳng của từng người ở đúng cỡ hình lơ lửng, ước từ bề ngang đai và hông so với turnaround. Cỡ món theo trang-bi/ghep.py.
+"""
+from PIL import Image, ImageOps
+
+NEN = (230, 230, 230)
+CO = {"plasma_tether": .40, "stasis_gun": .35, "plasma_rifle": .72, "mining_drill": .45, "thermal_cutter": .45, "salvage_cutter": .45, "bo_kich_nguon": .35}
+TAY = {"plasma_tether": (.75, .76), "stasis_gun": (.83, .62), "plasma_rifle": (.73, .52), "mining_drill": (.73, .71),
+       "thermal_cutter": (.73, .71), "salvage_cutter": (.75, .70), "bo_kich_nguon": (.49, .08)}
+# chiều cao Việt quy về cỡ hình của từng ảnh (Niamh cao 0,84 lần Việt khi đội mũ), điểm nắm trên hình lơ lửng, món
+AI = {"viet": (580, (128, 338), ("plasma_rifle", "mining_drill", "salvage_cutter", "bo_kich_nguon")),
+      "niamh": (590 / .84, (112, 338), ("plasma_tether", "stasis_gun", "thermal_cutter"))}
+
+
+def mon(ten, dai):
+    """Món đã lật để chĩa sang phải, cạnh dài `dai` px, kèm điểm nắm."""
+    m = Image.open(f"../trang-bi/gp_{ten}.png").convert("RGBA")
+    x, y = TAY[ten]
+    if ten != "bo_kich_nguon":
+        m, x = ImageOps.mirror(m), 1 - x
+    c = round(dai * 1024 / 940)
+    return m.resize((c, c), Image.LANCZOS), (round(x * c), round(y * c))
+
+
+if __name__ == "__main__":
+    for ai, (cao, tay, ds) in AI.items():
+        nguoi = Image.open(f"dang/{ai}-bay-1.png")
+        to = Image.new("RGB", (1536, 1024), NEN)
+        for i, ten in enumerate(ds):
+            x, y = (90, 1536 // 2 + 90)[i % 2] if len(ds) > 3 or i < 2 else 480, (8, 520)[i // 2]
+            to.paste(nguoi, (x, y), nguoi)
+            m, (gx, gy) = mon(ten, CO[ten] * cao)
+            tx, ty = (36, 276) if ten == "bo_kich_nguon" else tay
+            to.paste(m, (x + tx - gx, y + ty - gy), m)
+        to.save(f"khung-cam-{ai}.png")
+        bang = Image.new("RGB", (1536, 1024), NEN)
+        for i, ten in enumerate(ds):
+            m = Image.open(f"../trang-bi/gp_{ten}.png").convert("RGBA")
+            m = (m if ten == "bo_kich_nguon" else ImageOps.mirror(m)).resize((500, 500), Image.LANCZOS)
+            bang.paste(m, (134 + i % 2 * 768, 6 + i // 2 * 512), m)
+        bang.save(f"ref/mon-{ai}.png")

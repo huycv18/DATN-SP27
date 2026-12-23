@@ -179,7 +179,7 @@ def ember():
     to.save(D / "ember-mooring.png"); do_lai(m, {k: iso.tron_p(*VAT[k], CO_VAT[k][0] / 2, 12) if "da" in k else vat(hop(*VAT[k], *CO_VAT[k]), .25) for k in VAT})
     do_lai(m, {"ember-cua-khi": vat(hop(.4, 33.65, .8, .7), .15) + vat(hop(.4, 38.35, .8, .7), .15)}, h=-2)
 
-NHAN = "Ảnh AI, concept, chưa duyệt"
+NHAN = "Ảnh AI, concept. GDM duyệt 2026-12-24"
 def dau(to, ten, phu, y=18, nhan=NHAN):
     d = ImageDraw.Draw(to); chu(d, 30, y, ten, 32, True); chu(d, 30, y + 44, phu, 17, mau="#B9B7D6"); chu(d, 1892, 24, nhan, 18, True, "#FFB98A", "ra"); return d
 
@@ -191,8 +191,9 @@ CV = {"V1": (82, 70.5, 4, 5, 0), "V2": (100, 68.75, 32, 8.5, 0), "V3": (118, 71,
 DEN_SANG = [(87.6, 66.2, 2.4), (113.4, 70.4, 2.4), (95, 58.6, 1.6)]                                      # hổ phách, thưa, lệch chỗ
 DEN_TAT = [(93.4, 71.6, 2.4), (104.8, 66.4, 2.4), (105.4, 62.6, 1.6)]
 
-def canh_cinder(m, ng=()):
-    troi(m); toi = lambda i, U: diu(i, k=.66)
+def canh_cinder(m, ng=(), nen=True):
+    if nen: troi(m)
+    toi = lambda i, U: diu(i, k=.66)
     def dv(ds, ten, sang):
         for x, y, h in ds:
             if sang: quang(m, *m.p(x, y, h + .3), .9 * m.U, (240, 172, 84), 110)
@@ -245,7 +246,7 @@ def bang_corridor(w, h):
 
 def recovery():
     m = May(40, (-3, 64), (1230, 540), (1920, 1080)); troi(m); corridor(m, dai=34); nhom_nguoi(m, [("viet", -2.2, 65), ("niamh", -3.8, 63)]); to = m.to.convert("RGB")
-    d = dau(to, "Recovery Corridor", "Tranh ở 40 px mỗi u. Trong game 108 px mỗi u.", 440, "Ảnh AI, concept. GDM duyệt 2026-12-24"); moc_doan(m, d, 1.6, 52, 76, "Một đoạn 24 u", "lm")
+    d = dau(to, "Recovery Corridor", "Tranh ở 40 px mỗi u. Trong game 108 px mỗi u.", 440); moc_doan(m, d, 1.6, 52, 76, "Một đoạn 24 u", "lm")
     khung_o(to, bang_corridor(380, 400), 1516, 110, "Mặt bằng, đơn vị u")
     o = May(108, (-3, 64), (310, 262), (620, 480)); troi(o); corridor(o, dai=34); nhom_nguoi(o, [("viet", -2.2, 64.7), ("niamh", -3.9, 63.6)]); khung_o(to, o.to, 24, 576, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
     s = May(120, (0, 0), (0, 0), (330, 356)); q = ImageDraw.Draw(s.to)
