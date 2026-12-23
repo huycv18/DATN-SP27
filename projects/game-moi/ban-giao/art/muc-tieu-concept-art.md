@@ -8,17 +8,28 @@ Lead 2026-12-24: "hoàn thiện cho tôi concept Art và tự động duyệt m�
 
 | # | Nhóm | Phải có | Nguồn luật | Đã có |
 |---|---|---|---|---|
-| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Turnaround, 4 biểu cảm |
-| 2 | Phản diện: Daskel (WD-P1), Maro (WD-P2) | Mỗi người turnaround và 4 biểu cảm. Maro đủ hai dạng: cải trang và lộ mặt. Một tờ so cỡ với Việt | `ho-so-nhan-vat.md` 2b.4 | Chưa |
-| 3 | NPC: Ingrid (RS-1), Linh (RS-2) | Mỗi người turnaround và 5 biểu cảm theo hồ sơ, dáng nằm trong buồng ngủ đông dùng chung | `ho-so-nhan-vat.md` 2b.2 | Chưa |
-| 4 | Driftlife: Driftmoth, Skitter Ray, Sting Krill, Arc Eel | Mỗi loài một tờ: bình thường, cảnh giác, báo đòn, tê liệt, bị bắt, chết | `combat-driftlife.md` | Bộ bốn loài, dáng báo đòn, cần sửa theo dot-1 |
-| 5 | Boss Scrapmaw | Pha 1 với neo rạn và neo đứt, chuyển pha, pha 2 đóng và mở ngực, lao húc, lõi vỡ | `combat-driftlife.md` luật 66 đến 72 | Hai pha, phòng C6 |
-| 6 | Map | Vành đai ngoài ba khu Gần, Giữa, Xa kèm tường Rạn vụn, vật khai thác và ba hazard đặt đúng chỗ. Cinder đủ bảy khu. Ember lúc hỏng và đã sửa, phòng Cảng, buồng ngủ đông. Một tờ nhìn tổng thể cả map chương 1 | `map.md`, `do-sau-thi-giac.md`, `tram-va-cang.md` | C1, C6, cảnh Ember, cảnh Vành đai ngoài |
-| 7 | Vật phẩm | Đủ icon MVP, danh sách ở dưới | `vat-pham.md` | 16 trên 46 |
-| 8 | Vũ khí và dụng cụ | Plasma Tether (bỏ bình kính), Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter, Bộ kích nguồn | `vat-pham.md` TOL | Đủ bảy, còn sửa Tether |
-| 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Chưa vẽ rời |
+| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Turnaround, 8 biểu cảm, 5 dáng bay, 7 dáng cầm. Vòi Thruster bậc 0 chờ Lead |
+| 2 | Phản diện: Daskel (WD-P1), Maro (WD-P2) | Mỗi người turnaround và 4 biểu cảm. Maro đủ hai dạng: cải trang và lộ mặt. Một tờ so cỡ với Việt | `ho-so-nhan-vat.md` 2b.4 | Đủ |
+| 3 | NPC: Ingrid (RS-1), Linh (RS-2) | Mỗi người turnaround và 5 biểu cảm theo hồ sơ, dáng nằm trong buồng ngủ đông dùng chung | `ho-so-nhan-vat.md` 2b.2 | Đủ |
+| 4 | Driftlife: Driftmoth, Skitter Ray, Sting Krill, Arc Eel | Mỗi loài một tờ: bình thường, cảnh giác, báo đòn, tê liệt, bị bắt, chết | `combat-driftlife.md` | Đủ |
+| 5 | Boss Scrapmaw | Pha 1 với neo rạn và neo đứt, chuyển pha, pha 2 đóng và mở ngực, lao húc, lõi vỡ | `combat-driftlife.md` luật 66 đến 72 | Đủ |
+| 6 | Map | Vành đai ngoài ba khu Gần, Giữa, Xa kèm tường Rạn vụn, vật khai thác và ba hazard đặt đúng chỗ. Cinder đủ bảy khu. Ember lúc hỏng và đã sửa, phòng Cảng, buồng ngủ đông. Một tờ nhìn tổng thể cả map chương 1 | `map.md`, `do-sau-thi-giac.md`, `tram-va-cang.md` | Khu Giữa, Cinder bảy khu, Ember lúc hỏng, Cảng. Còn khu Gần, khu Xa, tờ tổng thể và Ember đã sửa |
+| 7 | Vật phẩm | Đủ icon MVP, danh sách ở dưới | `vat-pham.md` | Đủ 46 |
+| 8 | Vũ khí và dụng cụ | Plasma Tether (bỏ bình kính), Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter, Bộ kích nguồn | `vat-pham.md` TOL | Đủ bảy |
+| 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Đủ, trừ vòi Thruster bậc 0 chờ Lead |
 
-Việc còn lại của `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md` vẫn phải xong. Ngoài mục tiêu, để sau: Tikko và tàu Oru, UI, poster, logo, 7 hoạt động ở cảng.
+Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM đối chiếu lại 2026-12-24, chỉ còn các việc dưới đây.
+
+| Việc còn lại | Cách làm |
+|---|---|
+| `tram/05-cat-mai-da-sua.png`: hai giường của Ingrid và Linh đổi thành hai buồng ngủ đông riêng ở khu hồi sức | Theo `tram-va-cang.md` T43 |
+| `tram/05-cat-mai-da-sua.png`: vá lỗ thủng ở vách Cửa khí KH02 | Cửa khí hoạt động từ đầu, SF3 đã vẽ vách vá kín |
+| Một tờ thao tác co-op: kéo buồng ngủ đông bằng dây kéo, người Ngạt, chia Oxy ở tầm 1,5 u | `nguoi-choi.md` D-EXP-60, D-EXP-62. Dây kéo không phải Plasma Tether |
+| Ghi "Việt 1,0 u", "Niamh 0,80 u" lên hai tờ turnaround. Ghi "không theo tỉ lệ game" lên SF1. Bỏ số phần trăm trên `to-k20` | Sửa chữ, không vẽ lại |
+
+Chuyển sang lúc dựng asset và animation: cửa D2 rung, Driftlife trôi, hồi sau đòn và miễn nhiễm tê liệt. Ban đêm dùng chung asset ban ngày (LOCKED D-C1-08) nên không cần tờ riêng.
+
+Ngoài mục tiêu, để sau: Tikko và tàu Oru, UI, poster, logo, 7 hoạt động ở cảng.
 
 ## 46 vật phẩm MVP
 
