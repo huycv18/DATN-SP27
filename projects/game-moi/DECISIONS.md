@@ -783,3 +783,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "map cần làm lớn hơn nữa". GDM hiểu là tăng vùng chơi có nội dung của Vành đai ngoài, vì ngày 23/12 đã nới khoảng trống quanh viền mà Lead vẫn thấy chưa đủ. Thay lựa chọn "Thêm chỗ bay" ngày 23/12.
 - GDM chọn 6 cột x 4 hàng, 240 x 96 u, gấp đôi diện tích (PROPOSED). Dùng lại 16 chunk và bản lật bắc nam, Art không phải vẽ thêm chunk. Cinder, Ember, Oxy và tốc độ bay giữ nguyên. Đề bài: `ban-giao/greybox-web/map-lon-gap-doi.md`.
 - Sim cho thấy rải đồ đều thì chỉ 6 đến 14% chuyến cẩn thận tới khu Xa, nên GDM đổi mật độ theo khu: 0,6 ở Gần, 0,8 ở Giữa, 1,4 ở Xa (PROPOSED).
+
+## 2026-12-24: GDM duyệt bộ Concept Art v2 thay Lead
+
+- Lead: "hoàn thiện cho tôi concept Art và tự động duyệt mà không cần tôi". GDM đã duyệt đủ 9 nhóm trong `ban-giao/art/muc-tieu-concept-art.md`, còn ba việc nhỏ ghi ở file đó.
+- Giường trong KH01 ở tờ Ember lúc hỏng không dựng thành asset. Chỗ đó để trống cho buồng của Ingrid và Linh (`tram-va-cang.md` T43).
+- Chia Oxy vẽ bằng ống mềm trắng xám nối hai bộ đồ, dài tối đa 1,5 u (PROPOSED).
+- Các hình là concept sinh bằng AI. Asset vào game vẽ lại bằng PhotoCraft hoặc VectorCraft.
