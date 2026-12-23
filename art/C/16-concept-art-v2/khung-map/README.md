@@ -353,9 +353,9 @@ Station Cinder, đủ bảy khu. 1 u = 40 px. Đổi sang px: X = 1920 + 40 x 0,
 | Vật | Neo bắc | 48 | 12 | 2373 | 760 |  |
 | Vật | Neo nam | 48 | 0 | 2712 | 1000 |  |
 | Vật | Neo đông | 56 | 6 | 2769 | 720 |  |
-| Vật khai thác | Kho SLV-112 | 54,7 | 1,35 | 2863 | 839 |  |
+| Vật khai thác | Kho SLV-112 | 54,9 | 3,9 | 2797 | 784 |  |
 | Vật | Khe M3 | 60 | 18 | 2542 | 400 |  |
-| Vật | Khe V1 | 58 | 10 | 2712 | 600 |  |
+| Vật | Khe V1 | 58 | 13 | 2627 | 540 |  |
 | Vật khai thác | Hòm SLV-111 | 62 | 21 | 2514 | 300 |  |
 | Beacon | Beacon B1 | 4 | 4 | 1354 | 1800 | vòng nét đứt là tầm kích 1,5 u |
 | Beacon | Beacon B3 | 34 | 4 | 2203 | 1200 | vòng nét đứt là tầm kích 1,5 u |

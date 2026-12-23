@@ -1,6 +1,6 @@
 # Greybox web: mô tả cho Dev
 
-GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 10). Cổng kiểm: `tools/kiem-greybox.mjs`.
+GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 12). Cổng kiểm: `tools/kiem-greybox.mjs`.
 
 ## 1. Tóm tắt
 
