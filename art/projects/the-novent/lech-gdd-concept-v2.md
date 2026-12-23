@@ -1,6 +1,6 @@
 # Chỗ lệch và chỗ GDD thiếu, gom khi làm Concept Art v2
 
-Art Lead gom để báo GDM khi trình từng nhóm. Khung tọa độ của Tech Lead: `C/16-concept-art-v2/khung-map/README.md`. Đủ sáu khung, dùng vẽ được hết (GDM 2026-12-24, commit `74b0089`).
+Art Lead gom để báo GDM khi trình từng nhóm. Khung tọa độ của Tech Lead: `C/16-concept-art-v2/khung-map/README.md`. **Khung 01 đến 04 tạm dừng, không vẽ:** Lead muốn map ngoài lớn hơn, chờ khung mới (GDM 2026-12-24). Khung 05 Cinder và 06 Ember vẫn dùng được.
 
 ## GDM đã chốt 2026-12-24, số nằm ở `map.md` mục 6.4 và 6.5
 

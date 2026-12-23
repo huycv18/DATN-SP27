@@ -48,14 +48,31 @@ Trạng thái: Lead duyệt 2026-12-24, đã sửa hai lỗi Lead nêu: vá đ�
 
 ## C1 bản 2 và tờ ba khu (ART-39 chặng 2, 2026-12-24)
 
-Trạng thái: chưa duyệt. `c1-cua-khi.png`, `cinder-ba-khu.png` cũ giữ để tra, C1 cũ vẽ ngược hai lối.
+Trạng thái: Lead duyệt C1 và tờ ba khu 2026-12-24. Sau đó mép tường C1 được kéo bớt vàng bằng code (`bot_vang`), tờ ba khu ghép lại với C3 mới, GDM duyệt 2026-12-24. `c1-cua-khi.png`, `cinder-ba-khu.png` cũ giữ để tra, C1 cũ vẽ ngược hai lối.
 
 | Tờ | Gồm | Lượt sinh |
 |---|---|---|
 | `c1-cua-khi-v2.png` | Phòng 8 x 12 u, cửa khí hỏng ở tường tây, lối sang C2 ở tường đông, Beacon B1 ở (4, 4), bóng đen 1 u | 1/4, ảnh AI |
-| `cinder-ba-khu-v2.png` | C1 bản 2, C3 cũ, C6 bản 2, cùng 30 px mỗi u, sơ đồ nối phòng | 0, ghép bằng code |
+| `cinder-ba-khu-v2.png` | C1, C3, C6 bản 2, cùng 30 px mỗi u, sơ đồ nối phòng | 0, ghép bằng code |
 
 - C1 vẽ ở 76 px mỗi u để vừa cả phòng trong khung. Cỡ trong game là 108 px mỗi u.
-- Chạy lại, chỉ cần Pillow: `khung_c1_v2.py` dựng khung, prompt ở `prompt/p-c1-v2.txt`, ref là `khung/c1-v2.png`, `gen/c6-v2-a-1.png`. `ghep_c1_v2.py gen/c1-v2-a-1.png` ghép hai tờ.
-- Còn sai: C3 là hình cũ, dáng bát giác, buồng và hòm to quá tỉ lệ khi phóng phòng đúng 16 x 12 u. `c3-ngu-dong.png` còn người cỡ cũ, tờ ba khu đã bỏ người ở C3. Mép tường C1 ngả vàng hơn C6 một chút. Beacon là PNG ghép, nét sạch hơn phòng.
+- Chạy lại, cần Pillow, numpy, scipy: `khung_c1_v2.py` dựng khung, prompt ở `prompt/p-c1-v2.txt`, ref là `khung/c1-v2.png`, `gen/c6-v2-a-1.png`. `ghep_c1_v2.py gen/c1-v2-a-1.png gen/c3-v2-a-1.png` ghép C1, C3 và tờ ba khu.
+- Còn sai: Beacon là PNG ghép, nét sạch hơn phòng.
 - GDD chưa ghi, hình tự đặt: Y và bề rộng hai cửa C1 (đều Y 4 đến 8, rộng 4 u), chiều cao Beacon (1,5 u), chỗ tủ đồ (X 1,3 đến 5,3).
+- `map.md` 6.5 đã nhận hai cửa C1 ở Y 4 đến 8 (PROPOSED), nhưng `object-nen-va-map.md` ENV-50 vẫn ghi cửa ra The Wake rộng 6 u.
+- C6 lệch bản GDD mới: `map.md` ghi cửa C7 rộng 3 u (Y 8,5 đến 11,5), hình vẽ 2,6 u. ENV-53 ghi kho SLV-112 cỡ 1,3 x 0,9 x 0,8 u, hình vẽ 1,7 x 1,3 x 1 u.
+
+## C3 bản 2 (ART-39 chặng 2b, 2026-12-24)
+
+Trạng thái: GDM duyệt 2026-12-24. `c3-ngu-dong.png` cũ giữ để tra.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c3-ngu-dong-v2.png` | Phòng 16 x 12 u, buồng Ingrid (8, 3), buồng tắt (12, 3), bệ nhật ký (4, 8), lối xuống C2, vách sập C4, hòm SLV-111, bóng đen 1 u | 2/4, ảnh AI |
+
+- Lượt 1 vẽ cả phòng (`gen/c3-v2-a-1.png`), buồng ra dài 2,5 u và lệch hướng. Lượt 2 vẽ riêng hai buồng đúng hướng (`gen/c3-buong-v2-a-1.png`), `sua_do` trong `ghep_c1_v2.py` vá sàn rồi dán buồng đúng 2 u.
+- Chạy lại: `khung_c3_v2.py`, `khung_buong_v2.py` dựng khung, prompt ở `prompt/p-c3-v2.txt`, `prompt/p-c3-buong-v2.txt`, ref là hai khung đó cùng `khung/c3-v2-ref-phong.png`, `khung/c3-v2-ref-buong.png`.
+- Còn sai: nét viền hai buồng mảnh hơn nét của phòng vì thu nhỏ từ bản vẽ lớn. Sổ STY-101 là PNG ghép.
+- Hòm SLV-111 dời bằng code về (14, 9,5), dài 1 u, theo `map.md` 6.5 và ENV-52. Ảnh sinh đặt ở (10,5, 11,45) và to 1,3 lần. Đo lại trên tờ cuối: (14,15, 9,66). `khung/c3-v2.png` đã sửa theo chỗ mới, khung dùng lúc sinh ảnh giữ ở `khung/c3-v2-luot-1.png`.
+- GDD chưa ghi, hình tự đặt: đoạn sập trên tường đông Y 3 đến 9. GDD ghi C4 là khối 2 x 12 u, tức sập hết tường đông.
+- Sửa nốt 2026-12-24: xóa sao nền trong vùng chữ của tờ C3 (`bo_sao`). Chấm ở dòng "D2, mở từ C1.8" của tờ ba khu là đoạn đường nối lòi ra sau chữ, không phải sao, đã ngắt đường ở chỗ chữ.
