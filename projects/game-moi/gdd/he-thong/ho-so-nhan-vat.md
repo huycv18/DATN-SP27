@@ -109,7 +109,7 @@ Nhân dạng để art dựng (khớp `cot-truyen.md` khối GD-079, GD-079 Lead
 | PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Sáng ấm (`#FDBE97`) | Nâu đen (`#413844`), dài, búi gọn sau gáy, vài lọn xõa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
 | PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Sáng | Nâu rối, râu lún phún | Mắt hiền sau kính, hơi gù khi nghe, gật chậm |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Sáng | Đen ngắn bồng | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác |
-| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng có tàn nhang | Nâu lạnh (`#654F51`), dài, trong trạm đuôi ngựa cao dây buộc hồng, ngoài trạm gọn trong mũ | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng | Nâu lạnh (`#654F51`), dài, trong trạm đuôi ngựa cao dây buộc hồng, ngoài trạm gọn trong mũ | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
 
 Cả bốn dùng chung rig, chung chỉ số, chung kỹ năng. Ngoại hình ở bảng trên chỉ là hình, không chi tiết nào gợi vai gameplay.
 
@@ -406,3 +406,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-23 | Tóc Niamh nâu đỏ thành cam, mô tả đồ trạm của Việt và Niamh, đai túi balo màu đen | Lead chốt màu Niamh, dáng Việt ở phiên Art, ART-31 | GDM |
 | 2026-12-24 | Ký hiệu slot: Việt ○ thành ▽, Jonas △ thành ○ | Lead "Đổi sang tam giác", theo hình nhân vật mới | GDM |
 | 2026-12-24 | Ngoại hình Việt và Niamh theo bốn hình đã chốt ở `style-citizen-sleeper/`: Niamh 0,80 u, tóc nâu lạnh, đồ trạm mới, một đồng phục ngoài chung, thay chuẩn tranh artist và luật không mặc trắng | Lead: "Sửa theo hình", "Nghe này cứ theo hình mới nhé" | gd-character |
+| 2026-12-24 | Bỏ tàn nhang của Niamh, hình chuẩn không có | Lead: "Nghe này cứ theo hình mới nhé" | GDM |
