@@ -47,3 +47,34 @@ test('3 seed: bay tới sát Rạn vụn ở phía nam, giữa, phía bắc rồ
     }
   }
 });
+
+test('Hai trụ cửa khí: lòng 4 u, bay thẳng qua giữa không chạm, tì vào trụ từ 8 hướng vẫn trượt qua', async () => {
+  const w = await createWorld(DATA, { seed: 1 });
+  const { ctx } = w;
+  w.step({});
+  ctx.events.emit('map:request', { layout: 'seed', seed: 1 });
+  const tru = ctx.map.solids.filter((s) => s.id.startsWith('LM-AIRLOCK:')).sort((a, b) => a.z - b.z);
+  assert.equal(tru.length, 2);
+  assert.ok(Math.abs(tru[1].z - tru[1].d / 2 - (tru[0].z + tru[0].d / 2) - 4) < 1e-9, 'lòng phải đúng 4 u');
+  assert.ok(tru.every((t) => t.x - t.w / 2 >= ctx.map.corridor.maxX - 1e-9), 'trụ không được lấn vào Corridor');
+  const bay = (x, z, moveX, moveZ, giay) => {
+    ctx.events.emit('player:teleport', { x, z });
+    w.step({});
+    let sau = 0;
+    for (let n = 0; n < giay * 50; n++) {
+      w.step({ moveX, moveZ });
+      sau = Math.max(sau, penetration(ctx.map, ctx.player.x, ctx.player.z, ctx.params['PlayerExtra.BodyRadius']));
+    }
+    return sau;
+  };
+  for (const chieu of [-1, 1]) { // vào Corridor, rồi ra
+    bay(-chieu * 3, CUA_KHI, chieu, 0, 1);
+    assert.ok(ctx.player.x * chieu > 1.5 && Math.abs(ctx.player.z - CUA_KHI) < 0.01, `bay thẳng qua cửa bị cản, đang ở ${ctx.player.x}, ${ctx.player.z}`);
+  }
+  for (const t of tru) for (let k = 0; k < 8; k++) {
+    const [a, lech] = [(k * Math.PI) / 4, Math.PI / 9]; // nhắm lệch 20 độ như người bay vội
+    const sau = bay(t.x + 3 * Math.cos(a), t.z + 3 * Math.sin(a), -Math.cos(a + lech), -Math.sin(a + lech), 2);
+    const qua = (ctx.player.x - t.x) * Math.cos(a) + (ctx.player.z - t.z) * Math.sin(a);
+    assert.ok(qua < 0 && sau < 0.05, `trụ ${t.id}, hướng ${k * 45} độ: ${qua < 0 ? `lún ${sau}` : 'kẹt lại'}`);
+  }
+});

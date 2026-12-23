@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 9,
-  "LayoutHash": "7322eb9a",
+  "LayoutVersion": 10,
+  "LayoutHash": "19205d29",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -903,7 +903,10 @@
   ],
   "Landmark": [
     {"LandmarkID": "LM-CORRIDOR", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "RecoveryCorridor", "Position": [-3,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
-    {"LandmarkID": "LM-AIRLOCK", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Station", "Position": [0,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
+    {"LandmarkID": "LM-AIRLOCK", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Station", "Position": [0,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null, "Obstacles": [
+      {"ObstacleID": "P1", "Shape": "Box", "Center": [0.4,2.35], "Size": [0.8,0.7], "Radius": null, "RotationDeg": 0, "Height": 0.75, "Role": "Interior", "Kind": "Wreck"},
+      {"ObstacleID": "P2", "Shape": "Box", "Center": [0.4,-2.35], "Size": [0.8,0.7], "Radius": null, "RotationDeg": 0, "Height": 0.75, "Role": "Interior", "Kind": "Wreck"}
+    ]},
     {"LandmarkID": "LM-MOORING", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Station", "Position": [20,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
     {"LandmarkID": "LM-CINDER", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Story", "Position": [100,56], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": "C1_2"}
   ],
@@ -1748,6 +1751,7 @@
     {"Table": "HazardMotion", "Fields": ["LoopMode"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "HazardPlacement", "Fields": ["Start", "End", "PhaseOffset", "Mirror"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "Landmark", "Fields": ["Position"], "Status": "PROTOTYPE", "Source": "map.md 6.4"},
+    {"Table": "Landmark", "Fields": ["Obstacles"], "Status": "PROPOSED", "Source": "map.md 2.11, cỡ theo art/C/16-concept-art-v2/map-ngoai/khung.py"},
     {"Table": "PlayerMovement", "Fields": ["MaxMoveSpeed", "Acceleration", "Deceleration", "BrakeDeceleration"], "Status": "REFERENCE", "Source": "nguoi-choi.md 3"},
     {"Table": "PlayerMovement", "Fields": ["WallSlide", "CornerCorrection", "ExternalForceSpeedCap"], "Status": "PROTOTYPE", "Source": "nguoi-choi.md 3"},
     {"Table": "PlayerMovement", "Fields": ["AimIndependent", "CargoSpeedMultiplier"], "Status": "LOCKED", "Source": "D-EXP-01, D-EXP-02"},

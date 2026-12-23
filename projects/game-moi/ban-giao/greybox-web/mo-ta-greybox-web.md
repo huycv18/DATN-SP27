@@ -1,6 +1,6 @@
 # Greybox web: mô tả cho Dev
 
-GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 9). Cổng kiểm: `tools/kiem-greybox.mjs`.
+GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 10). Cổng kiểm: `tools/kiem-greybox.mjs`.
 
 ## 1. Tóm tắt
 
@@ -101,6 +101,8 @@ vị trí vẽ so với tâm màn = chiếu((P - A) - k * (C - A))
 Không nhân thẳng C với k. Làm vậy thì mảnh nền ở đầu xa của map lệch khỏi chỗ đặt tới gần trăm u.
 
 Mảnh nền không có trong JSON. Dev tự rải theo seed từ `LayerCoverage`. Hai mảnh bắt buộc nằm ở `LandmarkDecor`: sàn bến ở L2 ngay dưới cửa khí và đèn nháy trên vỏ Cinder.
+
+Cửa khí có hai trụ ở L1, là vật cản, khai ở `Obstacles` của mốc `LM-AIRLOCK`, `Center` tính từ `Position` của mốc (PROPOSED, `map.md` 2.11). Mỗi trụ 0,8 x 0,7 u, cao 0,75 u, tâm ở (0,4, 33,65) và (0,4, 38,35), lòng 4 u. Tâm lệch 0,4 u về phía đông để mặt tây trụ nằm đúng mép Corridor: đặt ở x = 0 thì Corridor chỗ đó còn 5,6 u, dưới 6 u. Trụ không nằm trong chunk nên luật cổng chunk rộng 8 u không áp cho nó, nhưng phép đo map ghép (K9) có tính nó.
 
 **Rải L2 để không thành sàn nhà** (PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
 

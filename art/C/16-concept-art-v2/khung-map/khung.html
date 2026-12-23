@@ -98,7 +98,7 @@ function ngoai(k, x0, x1, { gon = false } = {}) {
   if (x0 < 0) {
     k.nhan('Recovery Corridor', -3, gon ? 12 : 58, 0, { mau: '#2F6B3A', co: 14 }); k.ghi('Lối về', 'Recovery Corridor', -3, 36, 'x từ -6 đến 0, y từ 0 đến 96. Bề rộng 6 u là số tạm, TBD-07');
     k.nhan('Station Ember', gon ? -25.4 : -9, gon ? 33.4 : 36, gon ? 0 : 26, { co: gon ? 18 : 14 }); k.ghi('Trạm', 'Vỏ Station Ember', -23, 30.5, 'x từ -40 đến -6, y từ 14 đến 47');
-    k.cua([0, 34], [0, 38], 'Cửa khí', 'điểm ra vào (0, 36). Bề rộng 4 u trên hình là tạm, GDD chưa ghi', 18);
+    k.cua([0, 34], [0, 38], 'Cửa khí', 'điểm ra vào (0, 36). Lòng 4 u giữa hai trụ thấp, không vòm', 18);
   }
   for (const o of wake.solids.filter((s) => trong(s) && ['Wreck', 'Asteroid'].includes(s.kind))) k.ghi(o.kind === 'Wreck' ? 'Vật cản, xác' : 'Vật cản, đá', o.id, o.x, o.z, `${o.shape === 'circle' ? `tròn, bán kính ${so(o.r)}` : `${so(o.w)} x ${so(o.d)} u${o.rotDeg ? `, xoay ${so(o.rotDeg)} độ` : ''}`}, cao ${so(o.h)} u`);
   for (const n of wake.nodes.filter(trong)) {

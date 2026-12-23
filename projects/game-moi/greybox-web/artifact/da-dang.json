@@ -29,7 +29,7 @@
   "src/gear/so-tam.mjs": "3686a46c896adbf7",
   "src/hazard/index.mjs": "a61e8aa131d7d969",
   "src/hazard/phase.mjs": "921d00b576739536",
-  "src/map/build.mjs": "0ab2f203782b1232",
+  "src/map/build.mjs": "bdb6dc15316e1131",
   "src/map/ghep.mjs": "fee05fa51e622883",
   "src/map/index.mjs": "5f55a679d6202fb8",
   "src/map/lat.mjs": "c1923dba7a2a5186",
@@ -113,7 +113,7 @@
   "thu-vien/three.core.js": "4a9c0b0804d4d268",
   "thu-vien/three.module.js": "78be4fe8dfe09f95",
   "modules.json": "49bd25f11b0d5cb1",
-  "du-lieu/greybox-map.json": "2dc8b30917615332",
+  "du-lieu/greybox-map.json": "e73179267e49d945",
   "du-lieu/chuong-1/CaptureProfile.csv": "b66b83864e3e7492",
   "du-lieu/chuong-1/CreatureStats.csv": "42aa4175c8383dad",
   "du-lieu/chuong-1/EquipmentLevelStats.csv": "41420c42826fe09a",
@@ -147,7 +147,7 @@
   "anh/nhan-vat/viet-ngoai.webp": "1c33fe2b8ac0f873",
   "anh/nhan-vat/viet-tram.webp": "7411f4eda206c21e",
   "vo/vo.mjs": "62a0375303fcc05c",
-  "vo/ban-tin.json": "7424811574c8a14d",
+  "vo/ban-tin.json": "95c7f6f174cf69d7",
   "index.html": "2264d479419b3380"
  }
 }

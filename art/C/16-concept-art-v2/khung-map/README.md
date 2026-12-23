@@ -49,7 +49,7 @@ Vành đai ngoài, khu Gần. 1 u = 20 px. Đổi sang px: X = 1920 + 20 x 0,707
 | Hazard, chỗ có thể có | H02 Cáp chập | 58,8 | 78,75 | 1808 | 545 | từ x 58,8 y 76 tới x 58,8 y 81,5 |
 | Lối về | Recovery Corridor | -3 | 36 | 1538 | 1590 | x từ -6 đến 0, y từ 0 đến 96. Bề rộng 6 u là số tạm, TBD-07 |
 | Trạm | Vỏ Station Ember | -23 | 30,5 | 1333 | 1845 | x từ -40 đến -6, y từ 14 đến 47 |
-| Cửa | Cửa khí | 0 | 36 | 1581 | 1560 | điểm ra vào (0, 36). Bề rộng 4 u trên hình là tạm, GDD chưa ghi |
+| Cửa | Cửa khí | 0 | 36 | 1581 | 1560 | điểm ra vào (0, 36). Lòng 4 u giữa hai trụ thấp, không vòm |
 | Vật cản, xác | G-M02:V1 | 4,5 | 1,2 | 2136 | 1863 | 9 x 4,4 u, cao 2,4 u |
 | Vật cản, xác | G-M02:V2 | 15 | 0,85 | 2290 | 1762 | 12 x 2,7 u, cao 2,4 u |
 | Vật cản, xác | G-M02:V3 | 25 | 1,3 | 2425 | 1657 | 8 x 4,6 u, cao 2,4 u |
@@ -105,6 +105,8 @@ Vành đai ngoài, khu Gần. 1 u = 20 px. Đổi sang px: X = 1920 + 20 x 0,707
 | Vật cản, xác | G-X03-L:V3 | 75 | 72,9 | 2119 | 441 | 10 x 2,6 u, cao 2,4 u |
 | Vật cản, xác | G-X03-L:V4 | 69 | 81,4 | 1914 | 416 | 2,2 x 12,4 u, cao 1,6 u |
 | Vật cản, xác | G-X03-L:V5 | 61 | 86,5 | 1729 | 445 | 14 x 2,2 u, cao 1,6 u |
+| Vật cản, xác | LM-AIRLOCK:P1 | 0,4 | 38,35 | 1553 | 1533 | 0,8 x 0,7 u, cao 0,75 u |
+| Vật cản, xác | LM-AIRLOCK:P2 | 0,4 | 33,65 | 1619 | 1580 | 0,8 x 0,7 u, cao 0,75 u |
 | Vật khai thác | SLV-101 Mảnh vỡ trôi | 6 | 35 | 1680 | 1510 |  |
 | Vật khai thác | SLV-101 Mảnh vỡ trôi | 8,5 | 37 | 1687 | 1465 |  |
 | Vật khai thác | SLV-101 Mảnh vỡ trôi | 9 | 34 | 1736 | 1490 |  |
@@ -307,7 +309,7 @@ Tổng thể map chương 1. 1 u = 10 px. Đổi sang px: X = 1920 + 10 x 0,7071
 |---|---|---|---|---|---|---|
 | Lối về | Recovery Corridor | -3 | 36 | 1248 | 1675 | x từ -6 đến 0, y từ 0 đến 96. Bề rộng 6 u là số tạm, TBD-07 |
 | Trạm | Vỏ Station Ember | -23 | 30,5 | 1146 | 1802 | x từ -40 đến -6, y từ 14 đến 47 |
-| Cửa | Cửa khí | 0 | 36 | 1269 | 1660 | điểm ra vào (0, 36). Bề rộng 4 u trên hình là tạm, GDD chưa ghi |
+| Cửa | Cửa khí | 0 | 36 | 1269 | 1660 | điểm ra vào (0, 36). Lòng 4 u giữa hai trụ thấp, không vòm |
 | Bình nạp | Oxygen Cache | 103 | 18 | 2125 | 1235 |  |
 | Bình nạp | Oxygen Cache | 204 | 58,5 | 2553 | 528 |  |
 | Beacon | Recall Beacon | 209 | 32 | 2776 | 635 | vòng nét đứt là tầm kích 1,5 u |

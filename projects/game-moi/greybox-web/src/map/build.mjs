@@ -80,6 +80,13 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
   const solids = [];
   const origins = new Map();
   let topHeight = 0;
+  const addSolid = (owner, ox, oz, o) => {
+    const base = { id: `${owner}:${o.ObstacleID}`, x: ox + o.Center[0], z: oz + o.Center[1], h: o.Height, kind: o.Kind };
+    topHeight = Math.max(topHeight, o.Height);
+    solids.push(o.Shape === 'Circle'
+      ? { ...base, shape: 'circle', r: o.Radius }
+      : { ...base, shape: 'box', w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg });
+  };
   for (const cell of layout.cells) {
     const def = chunkDefs.get(cell.chunkId);
     if (!def) throw new Error(`Bố cục trỏ tới chunk không có: ${cell.chunkId}`);
@@ -93,14 +100,10 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
       col: cell.col, row: cell.row, depth: zone?.id ?? null,
       x: ox, z: oz, w: W, d: D, cx: ox + W / 2, cz: oz + D / 2,
     });
-    for (const o of def.Obstacles) {
-      const base = { id: `${def.ChunkDefinitionID}:${o.ObstacleID}`, x: ox + o.Center[0], z: oz + o.Center[1], h: o.Height, kind: o.Kind };
-      topHeight = Math.max(topHeight, o.Height);
-      solids.push(o.Shape === 'Circle'
-        ? { ...base, shape: 'circle', r: o.Radius }
-        : { ...base, shape: 'box', w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg });
-    }
+    for (const o of def.Obstacles) addSolid(def.ChunkDefinitionID, ox, oz, o);
   }
+  const marks = db.Landmark.filter((l) => l.LayoutID === layout.mapLayoutId);
+  for (const l of marks) for (const o of l.Obstacles ?? []) addSolid(l.LandmarkID, ...l.Position, o); // hai trụ cửa khí
 
   const toMap = (chunkId, local) => {
     const origin = origins.get(chunkId);
@@ -159,7 +162,7 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
     };
   });
 
-  const landmarks = db.Landmark.filter((l) => l.LayoutID === layout.mapLayoutId).map((l) => ({
+  const landmarks = marks.map((l) => ({
     id: l.LandmarkID, type: l.LandmarkType, x: l.Position[0], z: l.Position[1],
     discoveryRadius: l.DiscoveryRadius ?? null, permanent: l.IsPermanent,
   }));
