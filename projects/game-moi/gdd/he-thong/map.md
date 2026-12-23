@@ -504,7 +504,7 @@ Vành đai trong và Vùng trung tâm (Sau MVP, REFERENCE):
 | Vành đai trong | 18 | 2 (lối vào Wick, Lantern) | 16 | 32 | REFERENCE, Sau MVP |
 | Vùng trung tâm | 24 | 4 (lối vào Waypost, Raft, Flint, Cradle) | 20 | 40 | REFERENCE, Sau MVP |
 
-Mỗi bản xuất hiện tối đa một lần trong một map (REFERENCE, `MaxUsesPerLayout` = 1). Bản lật đổi chỗ bắc với nam của vật cản, cổng, marker và hazard. Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard bám vào khối như vậy phải đặt lại cho chạm khối. Loại chunk, số marker, khu cho phép và rủi ro giữ như bản gốc. Tên bản lật thêm đuôi -L (PROPOSED).
+Mỗi bản xuất hiện tối đa một lần trong một map (REFERENCE, `MaxUsesPerLayout` = 1). Bản lật đổi chỗ bắc với nam của vật cản, cổng, marker và hazard. Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard bám vào khối như vậy phải đặt lại cho chạm khối. Bản lật nào có vật bị vướng thì dời riêng trong bản lật, bản gốc giữ nguyên. Hiện có G-O03 (bốn thanh sườn, Oxygen Cache) và G-M02 (H03), tọa độ nằm trong `greybox-map.json`. Loại chunk, số marker, khu cho phép và rủi ro giữ như bản gốc. Tên bản lật thêm đuôi -L (PROPOSED).
 
 ### 3.5 Hazard
 
