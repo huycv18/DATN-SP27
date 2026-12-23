@@ -2,7 +2,7 @@
 
 Cập nhật 2026-12-24. Mở file này trước, nó chỉ tới bản đang dùng.
 
-**Hướng đang làm (artist chốt 2026-12-24, trình Lead sau):**
+**Hướng đang làm (artist chốt 2026-12-24, Lead nhận cùng ngày):**
 
 | Phần | Bản đang dùng |
 |---|---|
@@ -15,7 +15,7 @@ Cập nhật 2026-12-24. Mở file này trước, nó chỉ tới bản đang d�
 | Nội dung game | GDD ở `../projects/game-moi/gdd/`, mã LOCKED ở `../projects/game-moi/config/DecisionRegister.csv` |
 | Quyết định | `production/DECISIONS.md` |
 
-**Đang khác với chốt của Lead, chờ hai bên thống nhất:** ngày 2026-12-23 Lead chốt một cặp Việt, Niamh khác (`C/05-nhan-vat/art-35/`) và style ở `projects/the-novent/style-guide.md`. Việc theo hướng của Lead nằm ở `production/BACKLOG.md`. Hai bên chưa thống nhất thì không gửi hình của hướng nào cho Dev làm asset cuối.
+**Đã thống nhất với Lead 2026-12-24** (`projects/game-moi/DECISIONS.md` ở gốc repo, mục "Theo hướng art mới trên main"): style và cặp Việt, Niamh ở trên thay cặp `art-35`, `art-36`, `art-38` và luật nét manga. Việt mang ký hiệu ▽, Niamh cao 0,80 u, bỏ luật đồ trạm không mặc trắng. Dòng nào ở `production/BACKLOG.md` còn trỏ cặp cũ thì theo mục này. GDD và hệ thống map theo bản trên `main`.
 
 **Đã chốt với mọi hướng:** Unity dựng cảnh 3D, mọi asset là 2D, camera isometric kiểu Hades 2 (Lead 2026-12-20). File nào còn ghi top-down 45 độ là bản cũ.
 

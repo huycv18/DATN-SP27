@@ -1,0 +1,22 @@
+Draw exactly SIX separate game item icons on one wide canvas, in a strict grid of 3 columns and 2 rows, each centred in its own cell, all about the same size, with a wide empty gap between them. Nothing touches, overlaps or crosses a cell. These are inventory ICONS shown at 48 px, so each one is ONE chunky object or one tight cluster with a bold, simple, clearly different silhouette and very few inner lines.
+
+Image 2 shows the small creature Driftmoth. Image 3 shows the boss creature Scrapmaw.
+Row 1, left to right:
+1. DEAD SPECIMEN of the Driftmoth of image 2: the same moth, wings folded down and limp, colours dull and greyed, eyes closed, lying flat inside a shallow open metal specimen tray. No blood.
+2. LIVE SPECIMEN of the same Driftmoth: an upright rounded glass specimen jar with a thick blue metal cap, the bright aqua moth floating inside with wings spread wide and awake.
+3. SCRAPMAW CORE: a big faceted pale ice-blue crystal heart held in a torn rust-brown and purple-brown organic collar with two short broken metal clamps, matching the core of image 3.
+Row 2, left to right:
+4. SPARE OXYGEN CANISTER: a short horizontal-standing pressure bottle, off-white with a cyan-blue band, a chunky valve wheel on top and a short hose loop.
+5. CRYO POD WITH A PERSON: a long rounded capsule lying diagonally, off-white shell, frosted pale blue glass window showing the soft outline of a sleeping head, two thick towing handles.
+6. BLUEPRINT: a partly unrolled blue technical sheet with a thick rolled end, showing only simple white line drawing of a gadget, no letters.
+
+Image 1 is the DRAWING STYLE REFERENCE: match its ink line weight, flat colouring, blue-violet hard shadow, paper grain, amount of marks and camera angle. Do not copy the tool itself.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+RESTRAINT: calmer than the reference. At most two dashed seams, at most two screws and two tiny x marks per item. No tiny parts.
+VIEW: all six in the same three-quarter view from slightly above, light from the upper left.
+COLOURS: off-white #F3EFE6, bare metal #D3DEEE and #8297BC, slate #4A5B85 as the darkest big area so nothing disappears on a dark navy tile. No orange, no pink, no warm yellow, no bright red.
+OUTPUT: transparent background, no ground, no cast shadow, no text, no letters, no numbers, no logo, no cell borders, no frame.

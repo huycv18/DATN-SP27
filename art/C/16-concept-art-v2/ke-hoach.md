@@ -38,7 +38,9 @@ Người dùng: "đẩy xong thì mở luôn đợt 2 nhé".
 | `cinder-trong/` | K13 | Nhân vật | Bên trong Station Cinder: C1 lối vào, C3 khoang ngủ đông, C6 khoang máy. Khớp dáng vỏ ở `tram/01-dang-vo-v1.png` và `map.md` 2.10.1 |
 | `icon-vat-pham/` | K19, K04 | Trang bị | Quy tắc icon, 12 icon mẫu, 4 ký hiệu độ hiếm. Vật kể chuyện STY-101, STY-102, STY-111, STY-601, dấu chung của vật manh mối, Recall Beacon |
 
-Sau đợt 2: trang web tổng hợp, Scrapmaw đóng vỏ ngực và lao húc, dáng bước của Niamh, vẽ lại phòng Cảng chữ U và buồng ngủ đông nằm, đổi nhân vật cũ trong UI và poster.
+Người dùng duyệt đợt 2 ngày 2026-12-24.
+
+Việc còn lại: trang web tổng hợp, Scrapmaw đóng vỏ ngực và lao húc, dáng bước của Niamh, vẽ lại phòng Cảng chữ U và buồng ngủ đông nằm, đổi nhân vật cũ trong UI và poster.
 
 ## Cách làm
 
