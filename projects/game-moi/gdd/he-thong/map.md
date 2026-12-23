@@ -743,6 +743,8 @@ Lớp va chạm:
 | Lối | Corridor, Beacon, cửa map nhánh | Trigger | Không |
 | Marker | Điểm sinh | Không | Không |
 
+Góc va chạm của vật cản ghép trong chunk là chữ nhật, hình chỉ được vát góc tối đa 0,4 u để người chơi không khựng ở chỗ mắt thấy trống. Riêng sáu khối vỏ Station Cinder giữ góc vát lớn của hình, nên va chạm trong bản Unity vát theo hình. Greybox giữ chữ nhật: vát chỉ làm khối nhỏ đi nên khe quanh Cinder không hẹp hơn số đã đo (PROPOSED).
+
 Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. Số marker là REFERENCE. Cột Khu là `DepthTags` (PROPOSED). Bảng chỉ ghi bản gốc, bản lật theo luật ở mục 3.4, nên cổng bắc và cổng nam đổi chỗ:
 
 | ID | Loại | Cổng | SP-R | SP-D | SP-H cho phép | SP-B | Khu |
@@ -1005,3 +1007,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Đèn Recovery Corridor trắng, cách 4 u. Trụ cắm nguồn cạnh cửa D1 | GDM duyệt concept Corridor và C2 24/12 | GDM |
 | 2026-12-24 | Khe V1 dời sang (58, 13) cho trống lối vào C7. Đèn buồng còn chạy xanh ngọc. Tia H02 trắng lam | GDM duyệt concept Cinder 24/12 | GDM |
 | 2026-12-24 | Kho SLV-112 ở C6 dời sang (54,9, 3,9). Tia H02 không chặn đường bắn | Hình C6 bản 3 cho thấy kho đè đầu cáp | GDM |
+| 2026-12-24 | Mục 6: hình vật cản vát góc tối đa 0,4 u, riêng vỏ Cinder va chạm vát theo hình | GDM duyệt concept khu Giữa 24/12 | GDM |
