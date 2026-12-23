@@ -135,12 +135,12 @@ test('đổi về tường lúc đang ở ngoài thì về chỗ trống trong m
   assert.deepEqual([p.vx, p.vz], [0, 0]);
 });
 
-// Sau khi nâng Thruster, người bay nhanh tới mức đè được dòng cuốn và bị ép đứng ở khe hẹp (x 33, biên bắc, seed 1).
+// Sau khi nâng Thruster, người bay nhanh tới mức đè được dòng cuốn và bị ép đứng ở khe hẹp (x 73, biên bắc, seed 2).
 // map.rim.inputFactor hãm phím lại. Giữ nguyên mọi vách, quét góc như test/ria.test.mjs nhưng bay bằng module player.
 for (const tocDo of [7.5, 8]) {
-  test(`bay ${String(tocDo).replace('.', ',')} u/s quanh khe x = 33 biên bắc: đang bị cuốn không bị ép đứng quá 0,5 giây, không bị cuốn liền quá 2 giây`, async () => {
+  test(`bay ${String(tocDo).replace('.', ',')} u/s quanh khe x = 73 biên bắc: đang bị cuốn không bị ép đứng quá 0,5 giây, không bị cuốn liền quá 2 giây`, async () => {
     const { ctx, step } = await createWorld(DATA, { seed: 1, modules: { params, map, player } });
-    ctx.events.emit('map:request', { layout: 'seed', seed: 1 });
+    ctx.events.emit('map:request', { layout: 'seed', seed: 2 });
     step({});
     ctx.params['OxygenProfile.OxygenCapacity'] = 1e6;
     ctx.params['PlayerMovement.MaxMoveSpeed'] = tocDo;
@@ -162,7 +162,7 @@ for (const tocDo of [7.5, 8]) {
     let lienMax = 0; // cổng K12 trong KIEN-TRUC.md
     let oDau = '';
     for (const dash of [false, true]) {
-      for (let x = 30; x <= 36; x += 0.5) {
+      for (let x = 70; x <= 76; x += 0.5) {
         for (let a = 10; a <= 170; a += 10) {
           const cho = choDung(x, base.maxZ - 1);
           if (!cho) continue;

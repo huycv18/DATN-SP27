@@ -54,6 +54,7 @@ export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hz
     const r = hang(t, id);
     if (r && r[tr] !== undefined && nhan !== 'PROPOSED' && String(r[tr]) !== String(+v)) sai(`${t} ${id}: ${tr} = ${r[tr]}, ThamSoDon.csv ghi ${v} (${nhan})`);
   }
+  for (const [t, id, tr, v] of tsd) if (t === 'SpawnProfile' && /^DensityMultiplier|FillRatio$/.test(tr) && hang(t, id)?.[tr] !== +v) sai(`${t} ${id}: ${tr} = ${hang(t, id)?.[tr]}, ThamSoDon.csv ghi ${v}`);
   for (const l of J.LayerVisualProfile) {
     if (l.HasGameplay !== (l.LayerID === 'L1')) sai(`${l.LayerID}: HasGameplay = ${l.HasGameplay}, chỉ L1 có gameplay (LOCKED D-MAP-01)`);
   }
@@ -192,16 +193,21 @@ export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hz
   }
 
   // Map dự phòng: Cache và hazard đang bật
-  const F = J.FallbackLayout, CP = F.CachePlacement, oC = F.Cells.find((c) => c.ChunkID === CP.ChunkID), bat = F.ActiveHazardPlacementIDs.map((i) => hzId[i]).filter(Boolean);
-  if (!J.OxygenCache.some((c) => c.OxygenCacheID === CP.OxygenCacheID)) sai(`CachePlacement: không có ${CP.OxygenCacheID}`);
-  if (!oC) sai(`CachePlacement: map dự phòng không có chunk ${CP.ChunkID}`);
-  else {
-    if (oC.GridPosition[0] === 0) sai('CachePlacement: Cache ở khu Gần, phải ở Giữa hoặc Xa');
-    const [x, z] = CP.LocalPosition;
-    if (!(x >= 0 && x <= L.ChunkWidth && z >= 0 && z <= L.ChunkHeight)) sai('CachePlacement: nằm ngoài chunk');
-    const ho = Math.min(...theo[CP.ChunkID].Obstacles.map((o) => sdf(o, x, z)));
-    if (ho < HAN.mepCache) sai(`CachePlacement: cách vật cản ${ho.toFixed(2)} u, cần ${HAN.mepCache}`);
-    for (const h of bat) if (mkId[h.SpawnMarkerID].ChunkID === CP.ChunkID && daiVung(h, x, z) < HAN.mepCache) sai(`CachePlacement: sát ${h.HazardPlacementID}`);
+  const F = J.FallbackLayout, bat = F.ActiveHazardPlacementIDs.map((i) => hzId[i]).filter(Boolean);
+  const khuO = (id) => J.GeneratorSettings.ColumnDepthTags[F.Cells.find((c) => c.ChunkID === id)?.GridPosition[0]];
+  khop('CachePlacements, khu', F.CachePlacements.map((c) => khuO(c.ChunkID)), J.SpawnRules[0].CacheDepthTags);
+  khop('Số Oxygen Cache mỗi chuyến', [J.SpawnRules[0].CacheCountPerTrip], [J.SpawnRules[0].CacheDepthTags.length]);
+  for (const CP of F.CachePlacements) {
+    const oC = F.Cells.find((c) => c.ChunkID === CP.ChunkID);
+    if (!J.OxygenCache.some((c) => c.OxygenCacheID === CP.OxygenCacheID)) sai(`CachePlacements: không có ${CP.OxygenCacheID}`);
+    if (!oC) sai(`CachePlacements: map dự phòng không có chunk ${CP.ChunkID}`);
+    else {
+      const [x, z] = CP.LocalPosition;
+      if (!(x >= 0 && x <= L.ChunkWidth && z >= 0 && z <= L.ChunkHeight)) sai('CachePlacements: nằm ngoài chunk');
+      const ho = Math.min(...theo[CP.ChunkID].Obstacles.map((o) => sdf(o, x, z)));
+      if (ho < HAN.mepCache) sai(`CachePlacements: cách vật cản ${ho.toFixed(2)} u, cần ${HAN.mepCache}`);
+      for (const h of bat) if (mkId[h.SpawnMarkerID].ChunkID === CP.ChunkID && daiVung(h, x, z) < HAN.mepCache) sai(`CachePlacements: sát ${h.HazardPlacementID}`);
+    }
   }
   const chunkBat = new Set(bat.map((h) => mkId[h.SpawnMarkerID].ChunkID)), oDong = F.Cells.filter((c) => !theo[c.ChunkID]?.IsAnchor).length, can = Math.round(oDong * J.GeneratorSettings.HazardChunkRatio);
   if (chunkBat.size !== can) sai(`Map dự phòng bật hazard ở ${chunkBat.size} chunk, HazardChunkRatio cho ${can}`);
@@ -255,6 +261,7 @@ export function caHongSo() {
     ['Giữ node 45 giây', (J) => { J.NodeInteraction[1].HoldSeconds = 45; }],
     ['Kéo buồng không chậm lại', (J) => { J.TowProfile[0].SoloSpeedMultiplier = 1; }],
     ['Ngưỡng thất bại 50%', (J) => { J.PlaytestThresholds.find((t) => t.Metric === 'FailRateCareful').Value = 0.5; }],
+    ['Mật độ khu Xa gấp 3', (J) => { J.SpawnProfile[0].DensityMultiplierFar = 3; }],
     ['L2 phủ 90%', (J) => { J.LayerCoverage[0].L2CoveragePercent = 90; }],
     ['HazardMotion tự ghi LOCKED', (J) => { J.FieldStatus.find((f) => f.Table === 'HazardMotion').Status = 'LOCKED'; }],
     ['L0 có gameplay', (J) => { J.LayerVisualProfile.find((l) => l.LayerID === 'L0').HasGameplay = true; }],
@@ -274,8 +281,8 @@ export function caHongSo() {
     ['Rìa mở, Rạn vụn không kéo dài', (J) => { J.MapBounds.OpenRim.Shatterline = J.MapBounds.Shatterline; }],
     ['Rìa mở, mảnh nền chỉ rải 12 u', (J) => { const O = J.MapBounds.OpenRim; O.DecorMargin = 12; O.DebrisCoverage = [{ ...O.DebrisCoverage[0], ToDistance: 12 }]; }],
     ['Mảnh L2 được chồng nhau', (J) => { J.LayerScatter[0].AllowOverlap = true; }],
-    ['Cache trong vách', (J) => { const F = J.FallbackLayout.CachePlacement; F.LocalPosition = [...J.ChunkDefinition.find((c) => c.ChunkDefinitionID === F.ChunkID).Obstacles[0].Center]; }],
-    ['Cache ở khu Gần', (J) => { const F = J.FallbackLayout; F.CachePlacement.ChunkID = F.Cells.find((c) => c.GridPosition[0] === 0 && !c.ChunkID.startsWith('AN')).ChunkID; }],
+    ['Cache trong vách', (J) => { const F = J.FallbackLayout.CachePlacements[0]; F.LocalPosition = [...J.ChunkDefinition.find((c) => c.ChunkDefinitionID === F.ChunkID).Obstacles[0].Center]; }],
+    ['Cache ở khu Gần', (J) => { const F = J.FallbackLayout; F.CachePlacements[0].ChunkID = F.Cells.find((c) => c.GridPosition[0] === 0 && !c.ChunkID.startsWith('AN')).ChunkID; }],
     ['Bớt một hazard đang bật', (J) => { J.FallbackLayout.ActiveHazardPlacementIDs.pop(); }],
     ['Bớt một trong hai cáp của hẻm', (J) => { J.FallbackLayout.ActiveHazardPlacementIDs.shift(); }],
     ['Đầu chuyến có 2 bình', (J) => { J.GreyboxRules[0].StartOxygenConsumableCount = 2; }],

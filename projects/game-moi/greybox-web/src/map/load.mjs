@@ -1,5 +1,6 @@
 // Nạp greybox-map.json từ object đã đọc sẵn. Không fetch, không đụng DOM.
 // Trả bản sao, trường null được điền từ TempValues. Thiếu trường thì ném lỗi kèm đúng tên.
+import { themBanLat } from './lat.mjs';
 
 const TABLES = {
   MapLayout: ['MapLayoutID', ['MapLayoutID', 'GenerationMode', 'GridColumns', 'GridRows', 'ChunkWidth', 'ChunkHeight']],
@@ -44,7 +45,7 @@ export function loadMapData(data) {
   if (!data || typeof data !== 'object') throw new Error('Chưa có dữ liệu greybox-map.json (ctx.data)');
   need(data, ['LayoutVersion', 'LayoutHash', 'TempValues', 'MapBounds', 'FallbackLayout', ...Object.keys(TABLES)], 'gốc');
   if (data.CinderScene) need(data.CinderScene, ['MapLayoutID', 'Size', 'WallHeight', 'Walls', 'Doors', 'Zones', 'Beacons', 'Props', 'HazardPlacement', 'PlayerStart', 'ExitTrigger'], 'CinderScene');
-  if (data.GeneratorSettings) need(data.GeneratorSettings, ['CellOrder', 'ColumnDepthTags', 'RequireMatchingConnectors'], 'GeneratorSettings');
+  if (data.GeneratorSettings) need(data.GeneratorSettings, ['CellOrder', 'ColumnDepthTags', 'BeaconDepthTags', 'RequireMatchingConnectors'], 'GeneratorSettings');
   const db = structuredClone(data);
 
   const tables = { ...TABLES, ...Object.fromEntries(Object.entries(LATER).filter(([table]) => db[table] !== undefined)) };
@@ -86,6 +87,6 @@ export function loadMapData(data) {
     need(rim, ['Enabled', 'BaseArea', 'CalmWidth', 'PushSpeed', 'RampTime', 'TargetDepth', 'ReleaseDepth', 'ReleaseDeceleration', 'SideRatio', 'SideDeadZone', 'InputFactor', 'HardLimitDistance', 'Shatterline'], 'MapBounds.OpenRim');
     for (const key of ['BaseArea', 'Shatterline']) need(rim[key], ['Min', 'Max'], `MapBounds.OpenRim.${key}`);
   }
-  need(db.FallbackLayout, ['MapLayoutID', 'Cells', 'BeaconMarkerID', 'ActiveHazardPlacementIDs', 'CachePlacement', 'SpawnSample'], 'FallbackLayout');
-  return db;
+  need(db.FallbackLayout, ['MapLayoutID', 'Cells', 'BeaconMarkerID', 'ActiveHazardPlacementIDs', 'CachePlacements', 'SpawnSample'], 'FallbackLayout');
+  return themBanLat(db);
 }

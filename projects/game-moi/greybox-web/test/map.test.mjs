@@ -37,28 +37,29 @@ test('nạp: thiếu trường thì báo đúng tên, null thì lấy TempValues
   broken((d) => { delete d.ChunkDefinition[0].Obstacles[0].Center; }, '.Center');
 });
 
-test('map dự phòng: 12 chunk đúng ô và các bộ đếm', () => {
+test('map dự phòng: 24 chunk đúng ô và các bộ đếm', () => {
   const ctx = world();
   const m = ctx.map;
   const table = [
-    ['G-M02', 'G-H02', 'G-X03', 'G-X02'],
-    ['AN-EMBER', 'G-H01', 'G-O01', 'G-M01'],
-    ['G-M03', 'G-X01', 'AN-CINDER', 'G-M04'],
+    ['G-M02', 'G-H02', 'G-X03', 'G-X02', 'G-M02-L', 'G-M01-L'],
+    ['AN-EMBER', 'G-H01', 'G-O01', 'G-M01', 'G-X01-L', 'G-M04-L'],
+    ['G-M03', 'G-X01', 'AN-CINDER', 'G-M04', 'G-O02', 'G-M05'],
+    ['G-H02-L', 'G-X03-L', 'G-M03-L', 'G-T01', 'G-H03', 'G-T02-L'],
   ];
-  assert.equal(m.chunks.length, 12);
+  assert.equal(m.chunks.length, 24);
   table.forEach((row, r) => row.forEach((id, c) => {
     const chunk = m.chunks.find((k) => k.col === c && k.row === r);
     assert.equal(chunk.id, id, `ô cột ${c} hàng ${r}`);
     assert.deepEqual([chunk.x, chunk.z, chunk.w, chunk.d], [c * 40, r * 24, 40, 24]);
-    assert.equal(chunk.depth, ['Near', 'Mid', 'Mid', 'Far'][c]);
+    assert.equal(chunk.depth, ['Near', 'Near', 'Mid', 'Mid', 'Far', 'Far'][c]);
   }));
-  assert.equal(m.nodes.length, 24);
-  assert.equal(m.creatures.length, 7);
-  assert.equal(m.caches.length, 1);
+  assert.equal(m.nodes.length, 43);
+  assert.equal(m.creatures.length, 15);
+  assert.equal(m.caches.length, 2);
   assert.equal(m.beacons.length, 1);
-  assert.equal(ctx.hazards.length, 5);
-  assert.deepEqual([m.beacons[0].x, m.beacons[0].z], [129, 64]);
-  assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 160, minZ: 0, maxZ: 72 }); // biên cứng theo chế độ rìa: ria.test.mjs
+  assert.equal(ctx.hazards.length, 11);
+  assert.deepEqual([m.beacons[0].x, m.beacons[0].z], [209, 32]);
+  assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 240, minZ: 0, maxZ: 96 }); // biên cứng theo chế độ rìa: ria.test.mjs
   assert.deepEqual(m.spawn, { x: 0, z: 36, facingDeg: 0 });
   assert.equal(new Set(m.solids.map((s) => s.id)).size, m.solids.length, 'id vật rắn trùng');
   for (const s of m.solids) {
@@ -106,7 +107,7 @@ test('H02 và H03: 10 chu kỳ khớp bảng mục 5', () => {
   const want = { H02: { period: 250, idle: 125, warning: 50, active: 75 }, H03: { period: 300, idle: 100, warning: 50, active: 150 } };
   const ctx0 = world();
   const timed = ctx0.hazards.filter((h) => h.type !== 'H01').map((h) => [h.id, h.type]);
-  assert.equal(timed.length, 3);
+  assert.equal(timed.length, 7);
   for (const [id, type] of timed) {
     const w = want[type];
     const seg = segments(world(), id, w.period * 11).slice(1); // bỏ đoạn đầu bị cắt vì PhaseOffset
@@ -179,14 +180,14 @@ test('ba chế độ hazard', () => {
   assert.ok(byId(ctx, 'G-M02:H01') && !byId(ctx, 'G-M02:H03'));
   for (const s of ctx.map.hazardSites.filter((x) => x.byMap)) assert.ok(byId(ctx, s.id), s.id);
   set('map');
-  assert.equal(ctx.hazards.length, 5);
+  assert.equal(ctx.hazards.length, 11);
   // công tắc ghi thẳng ở ctx.debug.hazardMode ăn ở bước kế
   const debug = { hazardMode: 'off' };
   const other = world({ debug });
   assert.equal(other.hazards.length, 0);
   debug.hazardMode = 'map';
   run(other, 1);
-  assert.equal(other.hazards.length, 5);
+  assert.equal(other.hazards.length, 11);
   debug.hazardMode = 'off';
   run(other, 1);
   assert.equal(other.hazards.length, 0);
@@ -372,7 +373,7 @@ function distances(m, from) {
   const CELL = 0.25;
   const R = 0.4;
   const x0 = m.bounds.minX;
-  const nx = Math.round((168 - x0) / CELL);
+  const nx = Math.round((m.bounds.maxX - x0) / CELL);
   const nz = Math.round((m.bounds.maxZ - m.bounds.minZ) / CELL);
   const blocked = new Uint8Array(nx * nz);
   for (const s of m.solids) {
@@ -425,7 +426,7 @@ function distances(m, from) {
 test('quãng ngắn nhất từ cửa khí lệch bảng mục 6.1 tối đa 5%', () => {
   const m = world().map;
   const to = distances(m, [0.1, 36.1]);
-  const table = [['Cửa Cinder', 100, 52.9, 105], ['Beacon G-M04', 129, 64, 136], ['Beacon G-X02', 126, 20, 135], ['Tâm khu Xa', 140.1, 38, 141], ['Cuối khu Xa', 158, 36, 159]];
+  const table = [['Cửa Cinder', 100, 52.9, 105], ['Beacon G-M04-L', 209, 32, 211], ['Beacon G-M05', 206.5, 57, 224], ['Cuối khu Gần', 80, 36, 80], ['Cuối khu Giữa', 160, 36, 161], ['Cuối khu Xa', 238, 36, 240]];
   for (const [name, x, z, want] of table) {
     const got = to(x, z);
     console.log(`      ${name}: ${got.toFixed(1)} u, bảng ${want} u, lệch ${(((got - want) / want) * 100).toFixed(1)}%`);
@@ -503,7 +504,7 @@ test('map:request cinder: bắt đầu trong Cinder, R vẫn làm lại trong Ci
   assert.deepEqual(ctx.map.spawn, { x: 1.5, z: 6, facingDeg: 0 });
   goTo(ctx, 'wake');
   assert.equal(ctx.map.id, 'cinder', 'cả chuyến cùng một id');
-  assert.equal(ctx.map.chunks.length, 12);
+  assert.equal(ctx.map.chunks.length, 24);
   ctx.events.emit('trip:reset', {});
   assert.equal(ctx.map.scene, 'cinder');
 });

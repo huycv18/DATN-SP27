@@ -213,8 +213,8 @@ CFG-03,MapAnchorInstance,GridPosition,,vec2,chunk,True,,inside grid,—,TBD,True
 CFG-03,MapAnchorInstance,Rotation,,decimal,deg,True,0,compatible with connector,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-48; CFG-03,Xoay.,,0.0,True
 CFG-03,MapLayout,MapLayoutID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,06 §7; CFG-03,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-03,MapLayout,GenerationMode,,"enum:AnchoredProcedural,Handcrafted",—,True,AnchoredProcedural,AnchoredProcedural for expedition layout; Handcrafted for branch; enum,—,SCHEMA,True,NONE,NONE,,D-EXP-48,"Phân loại layout, không đảo thiết kế Anchored Procedural của map chính.","AnchoredProcedural,Handcrafted","""AnchoredProcedural""",True
-CFG-03,MapLayout,GridColumns,,int,chunk,True,4,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Lưới kỹ thuật.,,4,True
-CFG-03,MapLayout,GridRows,,int,chunk,True,3,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Lưới kỹ thuật.,,3,True
+CFG-03,MapLayout,GridColumns,,int,chunk,True,6,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Lưới kỹ thuật.,,6,True
+CFG-03,MapLayout,GridRows,,int,chunk,True,4,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Lưới kỹ thuật.,,4,True
 CFG-03,MapLayout,ChunkWidth,,decimal,u,True,40,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Kích thước chunk.,,40.0,True
 CFG-03,MapLayout,ChunkHeight,,decimal,u,True,24,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Kích thước chunk.,,24.0,True
 CFG-03,MapLayout,MinPassageWidth,,decimal,u,True,3,>0,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Lối hẹp tối thiểu.,,3.0,True
@@ -223,7 +223,7 @@ CFG-03,MapLayout,ConnectorWidth,,decimal,u,True,8,>0,decimal finite (schema sets
 CFG-03,MapLayout,MinimumAlternateRoutes,,int,route,True,1,>=0; hazard bypass bắt buộc,integer,PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Đường vòng.,,1,True
 CFG-03,MapLayout,MaxAdjacentHighRiskChunks,,int,chunk,True,1,>=0,integer,PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Giới hạn cụm nguy hiểm.,,1,True
 CFG-03,MapLayout,MaxRepeatedDynamicChunkRatio,,decimal,ratio,True,0.5,0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Kiểm đa dạng.,,0.5,True
-CFG-03,MapLayout,MaxGenerationAttempts,,int,lần,True,20,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Sau đó fallback hợp lệ.,,20,True
+CFG-03,MapLayout,MaxGenerationAttempts,,int,lần,True,40,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Sau đó fallback hợp lệ.,,40,True
 CFG-03,MapLayout,FallbackLayoutAssetID,,asset,—,True,,reachable layout,—,TBD,True,NONE,NONE,,06 §7; CFG-03,Map fallback.,,,False
 CFG-03,MapLayout,SeedStrategy,,enum:WorldDayTrip,—,True,WorldDayTrip,enum,—,PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Seed ổn định host.,WorldDayTrip,"""WorldDayTrip""",True
 CFG-03,MapLayout,AnchorIDs,FK,refs:Landmark,—,True,[],required anchors exist,—,SCHEMA,True,NONE,NONE,Landmark,06 §7; CFG-03,Điểm cố định.,,[],True
@@ -265,6 +265,9 @@ CFG-03,SpawnProfile,ZoneID,FK,ref:ZoneDefinition,—,True,,existing,—,SCHEMA,T
 CFG-03,SpawnProfile,PhaseID,FK,ref:DayPhase,—,False,null,phase eligible,—,SCHEMA,True,NONE,NONE,DayPhase,D-EXP-50/51/54/55; 06 §8; CFG-03,Day/Night.,,null,True
 CFG-03,SpawnProfile,ResourceMarkerFillRatio,,decimal,ratio,True,0.4,0..1,decimal finite (schema sets precision),REFERENCE,True,"Zone,Phase,ZonePhase,Coop",REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-50/51/54/55; 06 §8; CFG-03,Baseline solo.,,0.4,True
 CFG-03,SpawnProfile,CreatureMarkerFillRatio,,decimal,ratio,True,0.4,0..1,decimal finite (schema sets precision),REFERENCE,True,"Zone,Phase,ZonePhase,Coop",REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-50/51/54/55; 06 §8; CFG-03,Baseline solo.,,0.4,True
+CFG-03,SpawnProfile,DensityMultiplierNear,,decimal,ratio,True,0.6,>=0,decimal finite (schema sets precision),PROPOSED,True,"Zone,Phase,ZonePhase",REPLACE (ADD/MULTIPLY only via explicit whitelist),,GDD map 3.6; CFG-03,Nhân ResourceMarkerFillRatio và CreatureMarkerFillRatio ở chunk động khu Gần. Không nhân chunk neo.,,0.6,True
+CFG-03,SpawnProfile,DensityMultiplierMid,,decimal,ratio,True,0.8,>=0,decimal finite (schema sets precision),PROPOSED,True,"Zone,Phase,ZonePhase",REPLACE (ADD/MULTIPLY only via explicit whitelist),,GDD map 3.6; CFG-03,Nhân ResourceMarkerFillRatio và CreatureMarkerFillRatio ở chunk động khu Giữa. Không nhân chunk neo.,,0.8,True
+CFG-03,SpawnProfile,DensityMultiplierFar,,decimal,ratio,True,1.4,>=0,decimal finite (schema sets precision),PROPOSED,True,"Zone,Phase,ZonePhase",REPLACE (ADD/MULTIPLY only via explicit whitelist),,GDD map 3.6; CFG-03,Nhân ResourceMarkerFillRatio và CreatureMarkerFillRatio ở chunk động khu Xa. Không nhân chunk neo.,,1.4,True
 CFG-03,SpawnProfile,HazardChunkRatio,,decimal,ratio,True,0.3,0..1,decimal finite (schema sets precision),REFERENCE,True,"Zone,Phase,ZonePhase",REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-50/51/54/55; 06 §8; CFG-03,Baseline.,,0.3,True
 CFG-03,SpawnProfile,RareInnerRatio,,decimal,ratio,True,0.05,0..1,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-50/51/54/55; 06 §8; CFG-03,"Tỷ lệ hiếm nửa trong theo GDD cũ; kiểm lại hướng depth, không khóa.",,0.05,True
 CFG-03,SpawnProfile,RareOuterRatio,,decimal,ratio,True,0.15,0..1,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-50/51/54/55; 06 §8; CFG-03,"Tỷ lệ hiếm nửa ngoài theo GDD cũ; kiểm lại hướng depth, không khóa.",,0.15,True

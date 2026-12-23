@@ -83,8 +83,8 @@ const CHU_NGOAI = [[MAU.Wreck, 'Vật cản: xác tàu, vỏ vỡ'], [MAU.Astero
 function ngoai(k, x0, x1, { gon = false } = {}) {
   const trong = (o) => o.x >= x0 && o.x < x1;
   const cot = [x0, x1];
-  k.luoi(Math.max(x0, -6), 0, Math.min(x1, 168), 72, gon ? 20 : 10);
-  if (x0 <= 0) { K.flat(k.g, k.cam, hop(-6, 0, 0, 72), '#C9E3C6', '#4B8A55', 1.5); }
+  k.luoi(Math.max(x0, -6), 0, Math.min(x1, 248), 96, gon ? 20 : 10);
+  if (x0 <= 0) { K.flat(k.g, k.cam, hop(-6, 0, 0, 96), '#C9E3C6', '#4B8A55', 1.5); }
   // Vỏ trạm chỉ là đường bao: khối cao sẽ che Corridor.
   if (x0 < 0) { K.flat(k.g, k.cam, hop(gon ? -40 : -12, 14, -6, 47), '#C5C2D4', MUC, 2);
     // Cụm khoang của khung 06, dời để cửa khí ngang y = 36.
@@ -92,11 +92,11 @@ function ngoai(k, x0, x1, { gon = false } = {}) {
   }
   const hz = wake.hazardSites.filter((s) => trong({ x: (s.startX + s.endX) / 2 }) && !(gon && !s.byMap));
   hz.forEach((s) => k.hazard(s, true));
-  k.khoi(wake.solids.filter((o) => o.kind !== 'Invisible' && o.kind !== 'Hull' && (o.kind === 'Shatterline' ? x1 > 160 : trong(o))));
+  k.khoi(wake.solids.filter((o) => o.kind !== 'Invisible' && o.kind !== 'Hull' && (o.kind === 'Shatterline' ? x1 > 240 : trong(o))));
   hz.forEach((s) => k.hazard(s));
-  k.vien(hop(Math.max(cot[0], 0), 0, Math.min(cot[1], 160), 72), MUC, 4);
+  k.vien(hop(Math.max(cot[0], 0), 0, Math.min(cot[1], 240), 96), MUC, 4);
   if (x0 < 0) {
-    k.nhan('Recovery Corridor', -3, gon ? 12 : 58, 0, { mau: '#2F6B3A', co: 14 }); k.ghi('Lối về', 'Recovery Corridor', -3, 36, 'x từ -6 đến 0, y từ 0 đến 72. Bề rộng 6 u là số tạm, TBD-07');
+    k.nhan('Recovery Corridor', -3, gon ? 12 : 58, 0, { mau: '#2F6B3A', co: 14 }); k.ghi('Lối về', 'Recovery Corridor', -3, 36, 'x từ -6 đến 0, y từ 0 đến 96. Bề rộng 6 u là số tạm, TBD-07');
     k.nhan('Station Ember', gon ? -25.4 : -9, gon ? 33.4 : 36, gon ? 0 : 26, { co: gon ? 18 : 14 }); k.ghi('Trạm', 'Vỏ Station Ember', -23, 30.5, 'x từ -40 đến -6, y từ 14 đến 47');
     k.cua([0, 34], [0, 38], 'Cửa khí', 'điểm ra vào (0, 36). Bề rộng 4 u trên hình là tạm, GDD chưa ghi', 18);
   }
@@ -109,18 +109,18 @@ function ngoai(k, x0, x1, { gon = false } = {}) {
   for (const c of wake.caches.filter(trong)) { K.cylinder(k.g, k.cam, c.x, c.z, 0.5, 0.9, '#5AE68C'); k.nhan('Oxygen Cache', c.x, c.z, 15, { mau: CACHE, co: 13 }); k.ghi('Bình nạp', 'Oxygen Cache', c.x, c.z); }
   for (const b of wake.beacons.filter(trong)) k.beacon(b);
   if (x0 <= 100 && x1 > 100) { k.cua([98, 56], [102, 56], 'Cửa vào Station Cinder', 'cạnh nam vỏ xác 32 x 16 u, x từ 84 đến 116, y từ 56 đến 72. Cửa rộng 4 u', 20); }
-  if (x1 > 160) { k.nhan('Rạn vụn', 164, gon ? 60 : 36, 0, { co: 16 }); k.ghi('Tường', 'Rạn vụn', 164, 36, 'x từ 160 đến 168, y từ 0 đến 72, chặn cứng'); }
+  if (x1 > 240) { k.nhan('Rạn vụn', 244, gon ? 84 : 48, 0, { co: 16 }); k.ghi('Tường', 'Rạn vụn', 244, 48, 'x từ 240 đến 248, y từ 0 đến 96, chặn cứng'); }
 }
 
-{ const k = khung('01-khu-gan', 'Vành đai ngoài, khu Gần', 27, 16, 36); ngoai(k, -12, 40); k.nhan('Ember Mooring', 25, 27, 0, { co: 17 });
-  k.ghi('Vùng', 'Ember Mooring', 20, 36, 'x từ 0 đến 40, y từ 24 đến 48, cố định, không hazard'); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 0 đến 40, y từ 0 đến 72.'); }
-{ const k = khung('02-khu-giua', 'Vành đai ngoài, khu Giữa', 27, 80.5, 36.5); ngoai(k, 40, 120); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 40 đến 120, y từ 0 đến 72.'); }
-{ const k = khung('03-khu-xa', 'Vành đai ngoài, khu Xa', 27, 144, 36); ngoai(k, 120, 168); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 120 đến 160, y từ 0 đến 72. Rạn vụn từ x = 160 đến 168.'); }
-{ const k = khung('04-tong-the-chuong-1', 'Tổng thể map chương 1', 13.5, 64, 36); ngoai(k, -40, 168, { gon: true });
-  for (const x of [40, 120]) k.doan([x, 0], [x, 72], CAM, 2.5, [12, 8]);
-  for (const [t, x] of [['KHU GẦN', 20], ['KHU GIỮA', 80], ['KHU XA', 140]]) k.nhan(t, x, -7, 0, { co: 20, mau: CAM });
+{ const k = khung('01-khu-gan', 'Vành đai ngoài, khu Gần', 20, 36, 48); ngoai(k, -12, 80); k.nhan('Ember Mooring', 25, 27, 0, { co: 17 });
+  k.ghi('Vùng', 'Ember Mooring', 20, 36, 'x từ 0 đến 40, y từ 24 đến 48, cố định, không hazard'); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 0 đến 80, y từ 0 đến 96.'); }
+{ const k = khung('02-khu-giua', 'Vành đai ngoài, khu Giữa', 20, 120.5, 48.5); ngoai(k, 80, 160); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 80 đến 160, y từ 0 đến 96.'); }
+{ const k = khung('03-khu-xa', 'Vành đai ngoài, khu Xa', 20, 204, 48); ngoai(k, 160, 248); k.ket(CHU_NGOAI, 'Vùng chơi: x từ 160 đến 240, y từ 0 đến 96. Rạn vụn từ x = 240 đến 248.'); }
+{ const k = khung('04-tong-the-chuong-1', 'Tổng thể map chương 1', 10, 104, 48); ngoai(k, -40, 248, { gon: true });
+  for (const x of [80, 160]) k.doan([x, 0], [x, 96], CAM, 2.5, [12, 8]);
+  for (const [t, x] of [['KHU GẦN', 40], ['KHU GIỮA', 120], ['KHU XA', 200]]) k.nhan(t, x, -7, 0, { co: 20, mau: CAM });
   k.nhan('Ember Mooring', 25, 26, 0, { co: 14 });
-  k.ket([...CHU_NGOAI.slice(0, -1).filter(([m]) => m).map(([m, c]) => [m, m === NUT ? 'Vật khai thác, mã xem ba khung khu' : c]), [CAM, 'Nét đứt cam: ranh khu, trong game không có vạch']], 'Vùng chơi: x từ 0 đến 160, y từ 0 đến 72. Bảng chỉ ghi các mốc chính. Vật khác tra tọa độ x, y ở ba khung khu rồi đổi bằng công thức trên.', (d) => /^\| (Lối về|Trạm|Cửa|Tường|Beacon|Bình nạp) /.test(d)); }
+  k.ket([...CHU_NGOAI.slice(0, -1).filter(([m]) => m).map(([m, c]) => [m, m === NUT ? 'Vật khai thác, mã xem ba khung khu' : c]), [CAM, 'Nét đứt cam: ranh khu, trong game không có vạch']], 'Vùng chơi: x từ 0 đến 240, y từ 0 đến 96. Bảng chỉ ghi các mốc chính. Vật khác tra tọa độ x, y ở ba khung khu rồi đổi bằng công thức trên.', (d) => /^\| (Lối về|Trạm|Cửa|Tường|Beacon|Bình nạp) /.test(d)); }
 
 { // Station Cinder theo map.md 6.5.
   const k = khung('05-cinder-bay-khu', 'Station Cinder, đủ bảy khu', 40, 32, 12);

@@ -15,7 +15,7 @@ export function fallbackLayout(db) {
     cells: f.Cells.map((c) => ({ col: c.GridPosition[0], row: c.GridPosition[1], chunkId: c.ChunkID })),
     beaconMarkerId: f.BeaconMarkerID,
     hazardIds: f.ActiveHazardPlacementIDs,
-    cache: f.CachePlacement,
+    caches: f.CachePlacements,
     samples: f.SpawnSample,
   };
 }
@@ -150,15 +150,14 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
     ? [{ id: layout.beaconMarkerId, ...markerAt(layout.beaconMarkerId, 'Beacon'), known: false, active: true }]
     : [];
 
-  const caches = [];
-  if (layout.cache) {
-    const def = db.OxygenCache.find((c) => c.OxygenCacheID === layout.cache.OxygenCacheID);
-    if (!def) throw new Error(`greybox-map.json thiếu trường: OxygenCache[${layout.cache.OxygenCacheID}]`);
-    caches.push({
-      id: def.OxygenCacheID, chunkId: layout.cache.ChunkID, ...toMap(layout.cache.ChunkID, layout.cache.LocalPosition),
+  const caches = layout.caches.map((c) => {
+    const def = db.OxygenCache.find((o) => o.OxygenCacheID === c.OxygenCacheID);
+    if (!def) throw new Error(`greybox-map.json thiếu trường: OxygenCache[${c.OxygenCacheID}]`);
+    return {
+      id: `${def.OxygenCacheID}:${c.ChunkID}`, chunkId: c.ChunkID, ...toMap(c.ChunkID, c.LocalPosition),
       restoreAmount: cacheValue(def, 'RestoreAmount'), useDuration: cacheValue(def, 'UseDuration'), used: false,
-    });
-  }
+    };
+  });
 
   const landmarks = db.Landmark.filter((l) => l.LayoutID === layout.mapLayoutId).map((l) => ({
     id: l.LandmarkID, type: l.LandmarkType, x: l.Position[0], z: l.Position[1],

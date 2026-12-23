@@ -1,6 +1,7 @@
 // Ghép map theo seed và rải nội dung. Hàm thuần: không đọc file, không đụng ctx, không dùng ctx.rng,
 // để Unity ra cùng map với cùng seed. Bố cục theo mô tả mục 8, nội dung theo mục 8.1.
 import { createRng } from '../core/rng.mjs'; // mulberry32 của mục 8
+import { themBanLat } from './lat.mjs';
 
 const SIDES = { E: [1, 0, 'W'], W: [-1, 0, 'E'], N: [0, 1, 'S'], S: [0, -1, 'N'] };
 const FACING = { 180: 'W', 0: 'E', 90: 'N', 270: 'S' };
@@ -61,13 +62,15 @@ function graphOk(cells, open, columns, rows, minLoops) {
 }
 
 /** Bố cục của một seed: { cells, attempts, beaconMarkerId }, hoặc null nếu quá số lần thử. */
-export function ghepBoCuc(data, seed) {
+export function ghepBoCuc(tho, seed) {
+  const data = themBanLat(tho);
   const layout = anchoredLayout(data);
   const open = openSides(data);
   const risk = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.RiskTag]));
+  const goc = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.MirrorOf ?? c.ChunkDefinitionID]));
   const pool = data.ChunkDefinition.filter((c) => !c.IsAnchor);
   const anchors = data.MapAnchorInstance.filter((a) => a.LayoutID === layout.MapLayoutID && a.ChunkID);
-  const { CellOrder, ColumnDepthTags, RequireMatchingConnectors } = data.GeneratorSettings;
+  const { CellOrder, ColumnDepthTags, BeaconDepthTags, RequireMatchingConnectors } = data.GeneratorSettings;
 
   for (let attempt = 0; attempt < layout.MaxGenerationAttempts; attempt++) {
     const r = createRng((seed + Math.imul(attempt, 0x9E3779B9)) >>> 0);
@@ -84,6 +87,7 @@ export function ghepBoCuc(data, seed) {
         for (const [side, [dx, dy, back]] of Object.entries(SIDES)) {
           const other = cells.get(`${x + dx},${y + dy}`);
           if (!other) continue;
+          if (goc.get(other) === goc.get(id)) return false; // bản gốc và bản lật không đứng kề nhau
           const theirs = open.get(other).has(back);
           if (RequireMatchingConnectors && mine.has(side) !== theirs) return false;
           if (mine.has(side) && theirs) {
@@ -101,14 +105,15 @@ export function ghepBoCuc(data, seed) {
     if (!ok || !graphOk(cells, open, layout.GridColumns, layout.GridRows, layout.MinimumAlternateRoutes)) continue;
 
     const column = new Map([...cells].map(([k, id]) => [id, Number(k.split(',')[0])]));
-    const beacons = data.SpawnMarker.filter((m) => m.MarkerType === 'Beacon' && column.get(m.ChunkID) >= 1);
+    const beacons = data.SpawnMarker.filter((m) => m.MarkerType === 'Beacon' && BeaconDepthTags.includes(ColumnDepthTags[column.get(m.ChunkID)]));
+    if (!beacons.length) continue;
     return {
       cells: [...cells].map(([k, chunkId]) => {
         const [col, row] = k.split(',').map(Number);
         return { col, row, chunkId };
       }),
       attempts: attempt + 1,
-      beaconMarkerId: beacons.length ? pick(r, beacons).SpawnMarkerID : null,
+      beaconMarkerId: pick(r, beacons).SpawnMarkerID,
     };
   }
   return null;
@@ -131,13 +136,15 @@ export function zoneDistance(profile, start, end, point) {
   return Math.hypot(Math.max(qa, 0), Math.max(qb, 0)) + Math.min(Math.max(qa, qb), 0);
 }
 
-/** Nội dung của một bố cục: { hazardIds, cache, samples }, cùng dạng FallbackLayout. */
-export function raiNoiDung(data, boCuc, seed, phase = 'Morning') {
+/** Nội dung của một bố cục: { hazardIds, caches, samples }, cùng dạng FallbackLayout. */
+export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
+  const data = themBanLat(tho);
   const rules = data.SpawnRules[0];
   const spawn = data.SpawnProfile.find((p) => p.SpawnProfileID === rules.SpawnRulesID) ?? data.SpawnProfile[0];
   const layout = anchoredLayout(data);
   const { CellOrder, ColumnDepthTags } = data.GeneratorSettings;
   const r = createRng((seed + rules.RngSalt) >>> 0);
+  const density = (depth) => spawn[`DensityMultiplier${depth}`] ?? 1; // chunk neo không nhân
   const stochastic = (x) => Math.floor(x) + (r() < x - Math.floor(x) ? 1 : 0);
 
   const defs = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c]));
@@ -193,12 +200,14 @@ export function raiNoiDung(data, boCuc, seed, phase = 'Morning') {
   const hazardIds = [];
   for (const chunk of chosen) for (const list of chunk.options) hazardIds.push(pick(r, list).HazardPlacementID);
 
-  // 3. Một Oxygen Cache ở khu Giữa hoặc Xa.
+  // 3. Oxygen Cache: mỗi khu trong CacheDepthTags một hộp.
   const cacheDef = data.OxygenCache.find((c) => c.SpawnProfileID === spawn.SpawnProfileID) ?? data.OxygenCache[0];
-  const cacheChunk = pick(r, chunks.filter((c) => rules.CacheDepthTags.includes(c.depth)));
-  const point = data.OxygenCachePoint.find((p) => p.ChunkID === cacheChunk.id);
-  const cache = { OxygenCacheID: cacheDef.OxygenCacheID, ChunkID: cacheChunk.id, LocalPosition: [...point.LocalPosition] };
-  const cacheAt = pos(cacheChunk.id, point.LocalPosition);
+  const caches = rules.CacheDepthTags.map((tag) => {
+    const { id } = pick(r, chunks.filter((c) => c.depth === tag));
+    const point = data.OxygenCachePoint.find((p) => p.ChunkID === id);
+    return { OxygenCacheID: cacheDef.OxygenCacheID, ChunkID: id, LocalPosition: [...point.LocalPosition] };
+  });
+  const cacheAt = caches.map((c) => pos(c.ChunkID, c.LocalPosition));
 
   // 4. Tài nguyên theo từng chunk.
   const loose = new Set(data.NodeInteraction.filter((n) => n.Kind === 'Loose').map((n) => n.ContentID)); // SLV-101
@@ -206,11 +215,11 @@ export function raiNoiDung(data, boCuc, seed, phase = 'Morning') {
   for (const chunk of chunks) {
     const all = markers(chunk.id, 'Resource');
     const entries = data.SpawnEntry.filter((e) => e.ContentType === 'ResourceNode' && e.Weight > 0 && scope(e).some((s) => s.ChunkType === chunk.type));
-    const count = stochastic(all.length * spawn.ResourceMarkerFillRatio);
+    const count = stochastic(all.length * spawn.ResourceMarkerFillRatio * density(chunk.depth));
     const scrapCap = Math.max(1, Math.floor(all.length * spawn.ScrapMaxRatio));
     const free = all.filter((m) => {
       const p = pos(chunk.id, m.LocalPosition);
-      return Math.hypot(p[0] - cacheAt[0], p[1] - cacheAt[1]) >= rules.CacheResourceMinDistance;
+      return cacheAt.every((c) => Math.hypot(p[0] - c[0], p[1] - c[1]) >= rules.CacheResourceMinDistance);
     });
     let first = null;
     let scrap = 0;
@@ -233,7 +242,7 @@ export function raiNoiDung(data, boCuc, seed, phase = 'Morning') {
   for (const depth of ['Near', 'Mid', 'Far']) {
     const free = chunks.filter((c) => c.depth === depth).flatMap((c) => markers(c.id, 'Creature'));
     let species = data.SpawnEntry.filter((e) => e.ContentType === 'CreatureDefinition' && e.Weight > 0 && e.DepthTags.includes(depth) && inPhase(e));
-    const count = stochastic(free.length * spawn.CreatureMarkerFillRatio);
+    const count = stochastic(free.length * spawn.CreatureMarkerFillRatio * density(depth));
     for (let i = 0; i < count && species.length;) {
       const entry = weighted(r, species);
       const fit = free.filter((m) => hasTags(m, entry));
@@ -245,5 +254,5 @@ export function raiNoiDung(data, boCuc, seed, phase = 'Morning') {
     }
   }
 
-  return { hazardIds, cache, samples };
+  return { hazardIds, caches, samples };
 }

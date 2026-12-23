@@ -9,7 +9,7 @@ Bản bay thử trên trình duyệt để trả lời: map có dễ lạc khôn
 
 | Mốc | Dựng gì | Xong khi |
 |---|---|---|
-| 1 | Vành đai ngoài theo map dự phòng 4 x 3 chunk | Bay hết một chuyến, xuất được số đo |
+| 1 | Vành đai ngoài theo map dự phòng 6 x 4 chunk | Bay hết một chuyến, xuất được số đo |
 | 2 | Station Cinder | Đi hết C1 đến C7, mở D1, D2 bằng nút giả lập |
 | 3 | Ghép map theo seed từ 16 chunk | Cùng seed ra cùng map, map đạt luật kiểm |
 
@@ -249,7 +249,7 @@ Lead: "Oke dựng greybox cho các đủ các map luôn nhé". Phạm vi: Statio
 | `layout` | Ra map | `map.seed` |
 |---|---|---|
 | `fallback` | Map dự phòng | null |
-| `seed` | Ghép theo `seed`, rải nội dung theo 8.1 | Số seed. Quá 20 lần thử thì dùng map dự phòng, `map.usedFallback = true` |
+| `seed` | Ghép theo `seed`, rải nội dung theo 8.1 | Số seed. Quá 40 lần thử thì dùng map dự phòng, `map.usedFallback = true` |
 | `cinder` | Vào thẳng Station Cinder để thử, map ngoài là map dự phòng | null |
 
 `map:loaded` vẫn nghĩa là bắt đầu chuyến mới. R làm lại đúng map đang chọn, từ cảnh bắt đầu của map đó: cửa đóng lại, buồng về chỗ cũ.
@@ -339,7 +339,7 @@ Số của gd-world, nằm ở `MapBounds.OpenRim` (JSON `LayoutVersion` 4). Kh�
 | Trường | Giá trị |
 |---|---|
 | `Enabled` | true. Là `mode` lúc mở trang, F4 đổi trong lúc chạy, không ghi ngược vào dữ liệu |
-| `BaseArea` | [-6, 0] tới [160, 72] |
+| `BaseArea` | [-6, 0] tới [240, 96] |
 | `CalmWidth` | 8 u, khoảng bay tự do ngoài viền |
 | `PushSpeed`, `RampTime` | 12 u/s, lên đủ lực trong 0,5 giây |
 | `TargetDepth`, `ReleaseDepth` | Nhắm vào sâu 3 u, tới 2 u thì tắt |
@@ -347,7 +347,7 @@ Số của gd-world, nằm ở `MapBounds.OpenRim` (JSON `LayoutVersion` 4). Kh�
 | `SideRatio`, `SideDeadZone` | 0,9 và 0,2 u, kéo ngang về đúng khe vừa ra |
 | `InputFactor` | 0,5. Lúc `ctx.rimFlow.active`, Dev 2 nhân `moveX`, `moveZ` với `map.rim.inputFactor`. Dash giữ nguyên. Thiếu thì ở 7,5 và 8 u/s có lượt kẹt ở khe hẹp |
 | `HardLimitDistance` | 8 u, biên cứng chỉ để chặn lỗi |
-| `Shatterline`, `DecorMargin` | [160, -48] tới [168, 120], mảnh nền phủ 48 u. Đủ cho cả lúc kéo `CalmWidth` lên 20 (20 + 8 + tầm nhìn khoảng 11 u) |
+| `Shatterline`, `DecorMargin` | [240, -48] tới [248, 144], mảnh nền phủ 48 u. Đủ cho cả lúc kéo `CalmWidth` lên 20 (20 + 8 + tầm nhìn khoảng 11 u) |
 
 Mỗi bước, p là tâm người, b là chỗ vừa bước ra:
 

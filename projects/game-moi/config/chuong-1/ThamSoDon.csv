@@ -11,9 +11,12 @@ OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
 OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,
 OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,
 OxygenCache,cache_c1,UseDuration,2,PROPOSED,
-OxygenCache,cache_c1,UseLimitPerTrip,1,PROPOSED,Một điểm ở khu Giữa hoặc Xa mỗi chuyến
+OxygenCache,cache_c1,UseLimitPerTrip,2,PROPOSED,Hai điểm mỗi chuyến: một ở khu Giữa và một ở khu Xa. Mỗi điểm dùng một lần
 SpawnProfile,c1_day,ResourceMarkerFillRatio,0.25,PROPOSED,Bản cũ 0.4. Giảm để túi không đầy trước khi Oxy có nghĩa
 SpawnProfile,c1_day,CreatureMarkerFillRatio,0.35,PROPOSED,Bản cũ 0.4
+SpawnProfile,c1_day,DensityMultiplierNear,0.6,PROPOSED,Nhân cả hai tỷ lệ trên cho chunk động ở khu Gần. Không nhân chunk neo như Ember Mooring
+SpawnProfile,c1_day,DensityMultiplierMid,0.8,PROPOSED,Như trên. Khu Giữa
+SpawnProfile,c1_day,DensityMultiplierFar,1.4,PROPOSED,Như trên. Khu Xa
 SpawnProfile,c1_day,HazardChunkRatio,0.3,REFERENCE,
 SpawnScalingProfile,c1_2p,ResourceMultiplier,1.3,REFERENCE,
 SpawnScalingProfile,c1_2p,CreatureMultiplier,1.3,REFERENCE,

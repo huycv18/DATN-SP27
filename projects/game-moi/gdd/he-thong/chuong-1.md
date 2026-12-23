@@ -128,9 +128,9 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 
 Bộ số chương 1 bản đầu đã có ở [bộ số chương 1](../../config/chuong-1/README.md): node, loài, sản phẩm, công thức, giá, trang bị, Shop, boss, phiên bán. Còn thiếu: Milestone, Quest và Condition (TBD-C1-01), Shape map và bảng ban đêm (TBD-C1-02), tham số riêng của Recharging, Hull Repair, Diagnostics (TBD-C1-06).
 
-Mốc theo sim, người chơi trung bình, mua Oxy trước (phút): Khoang neo 16, cứu Ingrid 23, Xưởng 35, cứu Linh 42, Cảng 49, xong đơn hướng dẫn 55, hạ Scrapmaw 65, mua van 95, kết chương 100.
+Mốc theo sim, người chơi trung bình, mua Oxy trước (phút): Khoang neo 16, cứu Ingrid 23, Xưởng 36, cứu Linh 43, Cảng 50, xong đơn hướng dẫn 57, hạ Scrapmaw 67, mua van 101, kết chương 105.
 
-Thứ tự boss trước van không bắt buộc. Trong khoảng từ phút 65 tới 95, người chơi đã xong boss và chỉ còn kiếm tiền van. Đây là đoạn dễ thấy lặp nhất của chương, nên playtest phải hỏi riêng.
+Thứ tự boss trước van không bắt buộc. Trong khoảng từ phút 67 tới 101, người chơi đã xong boss và chỉ còn kiếm tiền van. Đây là đoạn dễ thấy lặp nhất của chương, nên playtest phải hỏi riêng.
 
 ## Lịch sử thay đổi
 
@@ -138,3 +138,4 @@ Thứ tự boss trước van không bắt buộc. Trong khoảng từ phút 65 t
 |---|---|---|
 | 2026-12-23 | Tạo file từ gói bàn giao | GD-SRC-01 |
 | 2026-12-23 | Thêm bộ số chương 1 và mốc phút theo sim | GD-087 |
+| 2026-12-24 | Chép lại mốc phút theo sim trên map 6 x 4 chunk | `map.md` mục 8 |

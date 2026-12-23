@@ -32,6 +32,16 @@ const GD = {
   truyen: { mo: 5, ingrid: 2.5, linh: 2.5, huongDan: 5, manhMoi: 1.5, ket: 4 }, suaPhut: 0.6, chuanBiChuyen: 0.9, chuanBiBan: 1.0, ngu: 0.4,
 };
 
+// Lưới Vành đai ngoài, map.md mục 3.1 và 3.4. `cu` giữ lại để so trước và sau khi nới map (Lead 2026-12-24).
+// nhan: mỗi loại chunk trong kho có mấy bản (bản gốc và bản lật bắc nam). cache: khoảng x của từng Oxygen Cache.
+export const LUOI = {
+  moi: { ten: '6 x 4', cot: 6, hang: 4, khu: ['Near', 'Near', 'Mid', 'Mid', 'Far', 'Far'], nhan: 2, cache: [[80, 160], [160, 240]],
+    heMatDo: Object.fromEntries(['Near', 'Mid', 'Far'].map(z => [z, P('SpawnProfile', 'c1_day', 'DensityMultiplier' + z)])) },
+  cu: { ten: '4 x 3', cot: 4, hang: 3, khu: ['Near', 'Mid', 'Mid', 'Far'], nhan: 1, cache: [[40, 160]] },
+};
+// heMatDo nhân tỷ lệ điểm tài nguyên và Driftlife theo khu, trừ chunk neo (map.md 3.6). `deu` là cùng lưới, không nhân, chỉ để so.
+LUOI.deu = { ...LUOI.moi, ten: '6 x 4, mật độ đều', heMatDo: null };
+
 export const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1));
 const chon = (R, ds, w) => { let s = ds.reduce((a, x) => a + w(x), 0) * R(); for (const x of ds) if ((s -= w(x)) <= 0) return x; return ds.at(-1); };
@@ -90,33 +100,33 @@ export function boss(R, p, { rifle = 0, nguoi = 1 } = {}) {
 // ---- Chuyến ----
 // Sim chỉ chạy chuyến ban ngày. AllowedPhaseIDs trống là mọi pha.
 const banNgay = e => !e.AllowedPhaseIDs || /Morning|Afternoon/.test(e.AllowedPhaseIDs);
-export function taoMap(R, nguoi = 1) {
-  const kho = Object.entries(GD.ti).flatMap(([k, n]) => Array(n).fill(k)), [w, h] = GD.chunk, ds = [], haz = [];
+export function taoMap(R, nguoi = 1, luoi = LUOI.moi) {
+  const kho = Object.entries(GD.ti).flatMap(([k, n]) => Array(n * luoi.nhan).fill(k)), [w, h] = GD.chunk, ds = [], haz = [];
   const heR = nguoi > 1 ? P('SpawnScalingProfile', 'c1_2p', 'ResourceMultiplier') : 1, heD = nguoi > 1 ? P('SpawnScalingProfile', 'c1_2p', 'CreatureMultiplier') : 1;
   const fR = P('SpawnProfile', 'c1_day', 'ResourceMarkerFillRatio') * heR, fD = P('SpawnProfile', 'c1_day', 'CreatureMarkerFillRatio') * heD;
   const o = (c, r) => ({ x: c * w + R() * w, y: r * h + R() * h });
-  for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < luoi.cot; c++) for (let r = 0; r < luoi.hang; r++) {
     if (c === 0 && r === 1) { for (const e of B.SpawnEntry.filter(e => e.ChunkType === 'EmberMooring')) for (let i = 0; i < e.MinCount; i++) ds.push({ ...o(c, r), [e.ContentType === 'ResourceNode' ? 'id' : 'loai']: e.ContentID }); continue; }
-    if (c === 2 && r === 1) continue; // lối vào Cinder
-    let i = Math.floor(R() * kho.length); for (let k = 0; k < 20 && c === 0 && kho[i] === 'RewardArea'; k++) i = Math.floor(R() * kho.length);
-    const type = kho.splice(i, 1)[0];
+    if (c === 2 && r === 2) continue; // lối vào Cinder
+    let i = Math.floor(R() * kho.length); for (let k = 0; k < 20 && luoi.khu[c] === 'Near' && kho[i] === 'RewardArea'; k++) i = Math.floor(R() * kho.length);
+    const type = kho.splice(i, 1)[0], he = luoi.heMatDo?.[luoi.khu[c]] ?? 1;
     if (R() < P('SpawnProfile', 'c1_day', 'HazardChunkRatio')) haz.push(c * 10 + r);
-    const nap = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === type), nd = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === (c === 0 ? 'Near' : c === 3 ? 'Far' : 'Mid'));
-    for (let k = 0; k < GD.spR[type]; k++) if (R() < fR) ds.push({ ...o(c, r), id: chon(R, nap, e => e.Weight).ContentID });
-    for (let k = 0; k < GD.spD[type]; k++) if (R() < fD) ds.push({ ...o(c, r), loai: chon(R, nd, e => e.Weight).ContentID });
+    const nap = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === type), nd = B.SpawnEntry.filter(e => banNgay(e) && e.ChunkType === luoi.khu[c]);
+    for (let k = 0; k < GD.spR[type]; k++) if (R() < fR * he) ds.push({ ...o(c, r), id: chon(R, nap, e => e.Weight).ContentID });
+    for (let k = 0; k < GD.spD[type]; k++) if (R() < fD * he) ds.push({ ...o(c, r), loai: chon(R, nd, e => e.Weight).ContentID });
   }
-  return { ds, haz, cache: { x: 40 + R() * 120, y: R() * 72 } };
+  return { ds, haz, luoi, cache: luoi.cache.map(([a, b]) => ({ x: a + R() * (b - a), y: R() * luoi.hang * h })) };
 }
 const giaBac = (pr, b) => pr.PriceBase ?? [pr.PriceDead, pr.PriceStar1, pr.PriceStar2, pr.PriceStar3][b];
 const giaDon = {}; for (const pr of B.TradeProduct) for (const [k, v] of Object.entries(REC[pr.RecipeID])) if (!k.startsWith('DL')) for (const [a, n] of Object.entries(tho(k))) giaDon[a] = Math.max(giaDon[a] || 0, pr.PriceBase / (v * n));
 giaDon['RES-104'] = GD.giaBoMach; // không vào sản phẩm nào, chỉ để hồ sơ người chơi biết nó đáng nhặt
 
 export function chuyen(R, p, tb0 = {}) {
-  const g = { oxy: 0, bag: 0, thr: 0, suit: 0, tet: 1, drill: 1, thermal: 0, salvage: 0, can: {}, nguoi: 1, vaoCinder: 0, thuaSong: {}, ...tb0 };
+  const g = { oxy: 0, bag: 0, thr: 0, suit: 0, tet: 1, drill: 1, thermal: 0, salvage: 0, can: {}, nguoi: 1, vaoCinder: 0, thuaSong: {}, luoi: LUOI.moi, ...tb0 };
   const cap = P('OxygenProfile', 'oxy_lv' + g.oxy, 'OxygenCapacity'), tai = P('CargoStats', 'cargo_lv' + g.bag, 'CapacityKg'), v = P('PlayerMovement', 'thruster_lv' + g.thr, 'MaxMoveSpeed') * p.NavigationEfficiency;
   const hao = P('OxygenProfile', 'oxy_lv0', 'BaseConsumption');
   const heDon = g.suit ? P('SuitStats', 'suit_lv1', 'CombatOxyDamageMultiplier') : 1;
-  const m = g.map || taoMap(R, g.nguoi); let chunkCu = '', x = 0, y = 36, t = 0, oxy = cap, nang = 0, dungCache = false; const tui = {}, mau = []; const canCon = { ...g.can }; const daBat = {};
+  const m = g.map || taoMap(R, g.nguoi, g.luoi), { cot, hang, khu } = m.luoi; let chunkCu = '', x = 0, y = 36, t = 0, oxy = cap, nang = 0, xaNhat = 0; const cache = [...m.cache]; const tui = {}, mau = []; const canCon = { ...g.can }; const daBat = {};
   const ngheo = 1 + (R() - 0.5) * 2 * p.ReturnEstimateNoise;
   const mat = a => { oxy -= a * heDon; }; const troi = s => { t += s; oxy -= s * hao; if (m.haz.includes(chunkCu)) for (let k = s / GD.hazNhip; k > 0; k--) if (R() < GD.hazGap * Math.min(1, k)) mat(R() > p.DodgeSuccessRate ? GD.hazDmg : 4); };
   const tool = id => { const n = NODE[id]; if (n.Kind !== 'Node') return n.Kind === 'Loose' ? GD.nhatGiay : n.OpenHoldDuration; const c = { Mineral: ['drill', g.drill], Ice: ['thermal', g.thermal], FixedWreck: ['salvage', g.salvage] }[n.RequiredToolTags]; if (!c[1]) return null; const s = MT[c[0] + '_lv' + c[1]]; return Math.ceil(n.MaxDurability / s.MiningDamage) * s.MiningHitInterval; };
@@ -125,10 +135,11 @@ export function chuyen(R, p, tb0 = {}) {
   const giaTri = it => giaDon[it] * (canCon[it] > 0 ? 3 : 1);
   const giaSong = l => { const e = giaBac(PROD[LOAI[l]], 3) * 0.85, co = (g.thuaSong[l] || 0) + (daBat[l] || 0); return co >= 6 ? e * 0.25 : e; };
   let con = m.ds.slice(); const daXem = new Set(['0,1']); let doi = 0;
-  const di = (nx, ny) => { const d = Math.hypot(nx - x, ny - y); troi(d / v); x = nx; y = ny; const c = Math.floor(Math.min(159, x) / 40) * 10 + Math.floor(Math.min(71, y) / 24); if (c !== chunkCu && m.haz.includes(c)) { if (R() > p.DodgeSuccessRate) mat(GD.hazDmg); else mat(1.5); } chunkCu = c; };
+  const di = (nx, ny) => { const d = Math.hypot(nx - x, ny - y); troi(d / v); x = nx; y = ny; const c = Math.floor(Math.min(cot * 40 - 1, x) / 40) * 10 + Math.floor(Math.min(hang * 24 - 1, y) / 24); xaNhat = Math.max(xaNhat, Math.floor(c / 10)); if (c !== chunkCu && m.haz.includes(c)) { if (R() > p.DodgeSuccessRate) mat(GD.hazDmg); else mat(1.5); } chunkCu = c; };
   while (oxy > 0) {
-    const ve = s => Math.hypot(s.x, s.y - 36) / v * ngheo + p.ReturnOxygenMargin;
-    if (!dungCache && oxy < cap - P('OxygenCache', 'cache_c1', 'RestoreAmount') * 0.8 && Math.hypot(m.cache.x - x, m.cache.y - y) < 35) { di(m.cache.x, m.cache.y); troi(P('OxygenCache', 'cache_c1', 'UseDuration')); if (oxy > 0) oxy = Math.min(cap, oxy + P('OxygenCache', 'cache_c1', 'RestoreAmount')); dungCache = true; continue; }
+    const ve = s => s.x / v * ngheo + p.ReturnOxygenMargin;
+    const ic = oxy < cap - P('OxygenCache', 'cache_c1', 'RestoreAmount') * 0.8 ? cache.findIndex(k => Math.hypot(k.x - x, k.y - y) < 35) : -1;
+    if (ic >= 0) { const [k] = cache.splice(ic, 1); di(k.x, k.y); troi(P('OxygenCache', 'cache_c1', 'UseDuration')); if (oxy > 0) oxy = Math.min(cap, oxy + P('OxygenCache', 'cache_c1', 'RestoreAmount')); continue; }
     let best = null, bv = 0;
     for (const s of con) {
       const d = Math.hypot(s.x - x, s.y - y); if (d > GD.thay) continue; let val, tt;
@@ -143,7 +154,7 @@ export function chuyen(R, p, tb0 = {}) {
       if (!re) break; doi++; let bo = 0; while (tui[re] > 0 && bo < 3) { tui[re]--; nang -= ITEM[re].UnitWeightKg; bo += ITEM[re].UnitWeightKg; } continue;
     }
     if (!best) { // không thấy gì đáng lấy thì bay sang chunk chưa xem gần nhất
-      let q = null, qd = 1e9; for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) { if (daXem.has(c + ',' + r)) continue; const e = { x: c * 40 + 20, y: r * 24 + 12, k: c + ',' + r }, d = Math.hypot(e.x - x, e.y - y) * (0.8 + 0.4 * R()); if (d < qd && oxy - d / v * 1.1 - 8 > ve(e)) { qd = d; q = e; } }
+      let q = null, qd = 1e9; for (let c = 0; c < cot; c++) for (let r = 0; r < hang; r++) { if (daXem.has(c + ',' + r)) continue; const e = { x: c * 40 + 20, y: r * 24 + 12, k: c + ',' + r }, d = Math.hypot(e.x - x, e.y - y) * (0.8 + 0.4 * R()); if (d < qd && oxy - d / v * 1.1 - 8 > ve(e)) { qd = d; q = e; } }
       if (!q) break; daXem.add(q.k); di(q.x, q.y); continue;
     }
     con = con.filter(s => s !== best); di(best.x, best.y); troi(p.TaskSwitchDelay);
@@ -161,10 +172,11 @@ export function chuyen(R, p, tb0 = {}) {
       }
     }
   }
-  if (oxy > 0) di(0, 36);
+  if (oxy > 0) di(0, y); // về được ở mọi chỗ dọc Recovery Corridor (D-EXP-45)
   const hong = oxy <= 0;
-  if (hong) { const a = mau.sort((q, w) => w.bac - q.bac)[0]; return { t, hong, kg: nang, tui: {}, mau: a ? [a] : [], oxy: 0 }; }
-  return { t, hong, kg: nang, tui, mau, oxy, day: nang > tai - 1 };
+  if (hong) { const a = mau.sort((q, w) => w.bac - q.bac)[0]; return { t, hong, kg: nang, tui: {}, mau: a ? [a] : [], oxy: 0, xa: khu[xaNhat], tien: a ? giaBac(PROD[LOAI[a.loai]], a.bac) : 0 }; }
+  const tien = Object.entries(tui).reduce((a, [k, n]) => a + (k === 'RES-104' ? 0 : giaDon[k]) * n, 0) + mau.reduce((a, k) => a + giaBac(PROD[LOAI[k.loai]], k.bac), 0);
+  return { t, hong, kg: nang, tui, mau, oxy, day: nang > tai - 1, xa: khu[xaNhat], tien };
 }
 
 // ---- Giờ giao thương ----
@@ -234,7 +246,7 @@ export function chuong(R, p, mua, o = {}) {
   const bay = (can, map) => {
     if (pha === 2) { pha = 0; ngay++; them(GD.ngu); }
     them(GD.chuanBiChuyen * p.TaskSwitchDelay); const th = {}; for (const l in mau) th[l] = mau[l].reduce((a, b) => a + b, 0);
-    const c = chuyen(R, p, { ...g, can: thieu(can), thuaSong: th, map }); chuyenSo++; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
+    const c = chuyen(R, p, { ...g, can: thieu(can), thuaSong: th, map, ...(o.luoi ? { luoi: o.luoi } : {}) }); chuyenSo++; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
     for (const [k, n] of Object.entries(c.tui)) kho[k] = (kho[k] || 0) + n; for (const m of c.mau) mau[m.loai][m.bac]++; quaPha(); return c;
   };
   const vaoCinder = (giay, hom = GD.homTruocBoss) => { if (pha === 2) { pha = 0; ngay++; them(GD.ngu); } them(GD.chuanBiChuyen * p.TaskSwitchDelay); const m = (2 * GD.denCinder / (6 * p.NavigationEfficiency) + giay * p.StoryPace) / 60; ph += m; phutBay += m; chuyenSo++; for (let i = 0; i < hom; i++) for (const [k, n] of Object.entries(roi(R, 'LT-111'))) kho[k] = (kho[k] || 0) + n; quaPha(); };
@@ -304,6 +316,7 @@ export function kiem() {
   { const co = new Set(['SLV-101', 'SLV-102', 'SLV-104', 'SLV-111'].flatMap(n => B.LootEntry.filter(e => B.LootGroup.find(g => g.LootGroupID === e.LootGroupID).LootTableID === NODE[n].LootTableID).map(e => e.ItemID))); for (const r of ['RPR-KH04', 'RPR-KH05', 'RCP-205']) for (const k in REC[r]) if (!co.has(k)) E('V-026', `${r} cần ${k} khi chưa có dụng cụ`); }
   for (const s of B.ShopEntry.filter(x => !x.RequiredForProgression || x.RequiredForProgression === 'false')) if (giaDon[s.ItemID] && s.PriceAmount <= giaDon[s.ItemID] * (1 + P('RewardProfile', 'c1', 'MaxTipRatio'))) E('V-039', `${s.ItemID} mua ${s.PriceAmount}, bán ra ${giaDon[s.ItemID].toFixed(1)}`);
   if (!(P('Cooling', 'c1', 'ResumeHeatThreshold') < P('Cooling', 'c1', 'OverheatThreshold') && P('Cooling', 'c1', 'OverheatThreshold') <= P('Cooling', 'c1', 'MaxHeat'))) E('V-032', 'ngưỡng nhiệt');
+  if (LUOI.moi.cache.length !== P('OxygenCache', 'cache_c1', 'UseLimitPerTrip')) E('Oxygen Cache', 'UseLimitPerTrip khác số điểm trên map ở map.md 3.8');
   return loi;
 }
 
@@ -320,8 +333,21 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   for (const [lo, c] of [['DL-G01', 1], ['DL-G02', 1], ['DL-G04', 1], ['DL-G05', 2]]) for (const h of ['moi_can_than', 'tb_can_than', 'gioi_can_bang']) { const k = lap(R => bat(R, lo, c, HS[h])), d = b => k.filter(x => x.bac === b).length / N; w(`| ${lo} | ${c} | ${h} | ${pc(d(0))} | ${pc(d(1))} | ${pc(d(2))} | ${pc(d(3))} | ${f(tb(k.map(x => x.t)))} | ${Math.round(tb(k.map(x => giaBac(PROD[LOAI[lo]], x.bac))))} |`); } w('');
   w('## 4. Scrapmaw'); w(''); w('| Hồ sơ | Vũ khí | Số người | Phút P50 | Phút P90 | Oxy mỗi người P50 | Oxy P90 |'); w('|---|---|---|---|---|---|---|');
   for (const [h, r, n] of [['moi_can_than', 0, 1], ['tb_can_than', 0, 1], ['gioi_can_bang', 0, 1], ['tb_can_than', 1, 1], ['tb_can_than', 0, 2]]) { const k = lap(R => boss(R, HS[h], { rifle: r, nguoi: n })); w(`| ${h} | ${r ? 'Tether và Rifle' : 'Tether cấp 1'} | ${n} | ${f(phan(k.map(x => x.t), .5) / 60)} | ${f(phan(k.map(x => x.t), .9) / 60)} | ${Math.round(phan(k.map(x => x.oxy), .5))} | ${Math.round(phan(k.map(x => x.oxy), .9))} |`); } w('');
-  w('## 5. Một chuyến ngoài trời, ban ngày'); w(''); w('| Hồ sơ | Trang bị | Phút P50 | P10 đến P90 | kg mang về | Đầy túi | Thất bại | Mẫu mỗi chuyến |'); w('|---|---|---|---|---|---|---|---|');
-  for (const [h, ten, g] of [['moi_can_than', 'Đầu game', {}], ['tb_can_than', 'Đầu game', {}], ['tb_can_than', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_can_bang', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_tham', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['gioi_can_bang', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_can_than', 'Oxy 450', { thermal: 1, salvage: 1, oxy: 1 }], ['tb_can_than', 'Cargo 40', { thermal: 1, salvage: 1, bag: 1 }], ['tb_can_than', 'Oxy 450 và Cargo 40', { thermal: 1, salvage: 1, oxy: 1, bag: 1 }], ['tb_can_than', 'Tether cấp 2', { thermal: 1, salvage: 1, tet: 2 }]]) { const k = lap(R => chuyen(R, HS[h], g)), t = k.map(x => x.t / 60), ok = k.filter(x => !x.hong); w(`| ${h} | ${ten} | ${f(phan(t, .5))} | ${f(phan(t, .1))} đến ${f(phan(t, .9))} | ${f(tb(ok.map(x => x.kg)))} | ${pc(ok.filter(x => x.day).length / ok.length)} | ${pc(k.filter(x => x.hong).length / N)} | ${f(tb(ok.map(x => x.mau.length)))} |`); } w('');
+  w('## 5. Một chuyến ngoài trời, ban ngày'); w(''); w(`Lưới ${LUOI.moi.ten}, 240 x 96 u. Chưa mô phỏng Recall Beacon. "Khu xa nhất" là phần trăm chuyến chỉ tới Gần, tới Giữa, tới Xa.`); w(''); w('| Hồ sơ | Trang bị | Phút P50 | P10 đến P90 | kg mang về | Đầy túi | Thất bại | Mẫu mỗi chuyến | Tally mang về | Khu xa nhất |'); w('|---|---|---|---|---|---|---|---|---|---|');
+  const DU = { thermal: 1, salvage: 1 }, xaToi = k => ['Near', 'Mid', 'Far'].map(z => pc(k.filter(x => x.xa === z).length / N)).join(', ');
+  for (const [h, ten, g] of [['moi_can_than', 'Đầu game', {}], ['tb_can_than', 'Đầu game', {}], ['tb_can_than', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_can_bang', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_tham', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['gioi_can_bang', 'Đủ dụng cụ', { thermal: 1, salvage: 1 }], ['tb_can_than', 'Oxy 450', { thermal: 1, salvage: 1, oxy: 1 }], ['tb_can_than', 'Cargo 40', { thermal: 1, salvage: 1, bag: 1 }], ['tb_can_than', 'Oxy 450 và Cargo 40', { thermal: 1, salvage: 1, oxy: 1, bag: 1 }], ['tb_can_than', 'Tether cấp 2', { thermal: 1, salvage: 1, tet: 2 }]]) { const k = lap(R => chuyen(R, HS[h], g)), t = k.map(x => x.t / 60), ok = k.filter(x => !x.hong); w(`| ${h} | ${ten} | ${f(phan(t, .5))} | ${f(phan(t, .1))} đến ${f(phan(t, .9))} | ${f(tb(ok.map(x => x.kg)))} | ${pc(ok.filter(x => x.day).length / ok.length)} | ${pc(k.filter(x => x.hong).length / N)} | ${f(tb(ok.map(x => x.mau.length)))} | ${Math.round(tb(k.map(x => x.tien)))} | ${xaToi(k)} |`); } w('');
+  { // D-C1-16: vật liệu Khoang neo và Xưởng phải có ở khu Gần, Giữa từ nguồn nhặt tay, Mining Drill, container.
+    const can = { 'Khoang neo': thoCong('RPR-KH04'), 'Xưởng': thoCong('RPR-KH05') }, nguon = ['SLV-101', 'SLV-102', 'SLV-104'], ds = ['RES-101', 'RES-102', 'RES-103', 'RES-104'];
+    const co1 = lap(R => { const o = { node: 0 }; for (const d of taoMap(R).ds) if (nguon.includes(d.id) && d.x < 160) { o.node++; for (const [k, v] of Object.entries(roi(R, NODE[d.id].LootTableID))) o[k] = (o[k] || 0) + v; } return o; });
+    const du = (o, c) => Object.entries(c).every(([k, v]) => (o[k] || 0) >= v), hai = co1.map((o, i) => { const b = co1[(i + 1) % N]; return Object.fromEntries(ds.map(k => [k, (o[k] || 0) + (b[k] || 0)])); });
+    w(`Vật liệu bắt buộc ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101, SLV-102, SLV-104, gồm 6 SLV-101 của Ember Mooring. Số node mỗi chuyến: ít nhất ${Math.min(...co1.map(o => o.node))}, P10 ${phan(co1.map(o => o.node), .1)}, P50 ${phan(co1.map(o => o.node), .5)}.`); w(''); w('| Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi chuyến, P10 | P50 |'); w('|---|---|---|---|---|');
+    for (const k of ds) w(`| ${k} | ${can['Khoang neo'][k] || 0} | ${can['Xưởng'][k] || 0} | ${phan(co1.map(o => o[k] || 0), .1)} | ${phan(co1.map(o => o[k] || 0), .5)} |`); w('');
+    w('Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: ' + Object.entries(can).map(([t, c]) => `${t} ${pc(co1.filter(o => du(o, c)).length / N)} và ${pc(hai.filter(o => du(o, c)).length / N)}`).join(', ') + '.'); w(''); }
+  w(`So ba lưới, cùng seed. Mỗi ô ghi lần lượt: lưới cũ 4 x 3 (160 x 72 u), lưới 6 x 4 cùng mật độ ở mọi khu, lưới 6 x 4 đang dùng (điểm tài nguyên và Driftlife nhân ${['Near', 'Mid', 'Far'].map(z => f(LUOI.moi.heMatDo[z])).join(', ')} ở Gần, Giữa, Xa). "Đầy túi" là chuyến kết thúc vì Cargo, còn lại vì Oxy.`); w(''); w('| Hồ sơ | Trang bị | Phút P50 | Đầy túi | Thất bại | Tally mang về | Đổi Tally so với lưới cũ | Tới khu Xa |'); w('|---|---|---|---|---|---|---|---|');
+  for (const [h, ten, g] of [['moi_can_than', 'Đầu game', {}], ['tb_can_than', 'Đầu game', {}], ['tb_can_than', 'Đủ dụng cụ', DU], ['tb_can_bang', 'Đủ dụng cụ', DU], ['gioi_can_bang', 'Đủ dụng cụ', DU], ['tb_tham', 'Đủ dụng cụ', DU], ['tb_can_than', 'Oxy 450 và Cargo 40', { ...DU, oxy: 1, bag: 1 }]]) {
+    const kk = ['cu', 'deu', 'moi'].map(l => lap(R => chuyen(R, HS[h], { ...g, luoi: LUOI[l] }))), cot = fn => kk.map(fn).join(' / '), tien = kk.map(k => tb(k.map(x => x.tien)));
+    w(`| ${h} | ${ten} | ${cot(k => f(phan(k.map(x => x.t / 60), .5)))} | ${cot(k => { const ok = k.filter(x => !x.hong); return pc(ok.filter(x => x.day).length / ok.length); })} | ${cot(k => pc(k.filter(x => x.hong).length / N))} | ${tien.map(Math.round).join(' / ')} | ${tien.slice(1).map(x => f((x / tien[0] - 1) * 100) + '%').join(' / ')} | ${cot(k => pc(k.filter(x => x.xa === 'Far').length / N))} |`);
+  } w('');
   w('Người tham tới mức nào thì hỏng (hồ sơ trung bình, đủ dụng cụ, luôn đổi đồ rẻ lấy đồ quý):'); w(''); w('| Oxy chừa lại khi quay về | Sai số ước lượng đường về | Phút P50 | Thất bại |'); w('|---|---|---|---|'); for (const [mg, no] of [[20, .25], [8, .25], [0, .25], [0, .4], [-10, .4]]) { const k = lap(R => chuyen(R, { ...HS.tb_tham, ReturnOxygenMargin: mg, ReturnEstimateNoise: no }, { thermal: 1, salvage: 1 })); w(`| ${mg} | ${pc(no)} | ${f(phan(k.map(x => x.t / 60), .5))} | ${pc(k.filter(x => x.hong).length / N)} |`); } w('');
   const M = { 'CGO-103': [6], 'CGO-113': [6], 'CGO-151': [0, 0, 2, 4], 'CGO-152': [0, 1, 1, 4] }; const M2 = { 'CGO-103': [8], 'CGO-113': [8], 'CGO-151': [0, 0, 3, 5], 'CGO-152': [0, 1, 3, 4] };
   w('## 6. Một phiên Giờ giao thương'); w(''); w('Menu thử: 6 quặng, 6 nước, 6 Driftmoth, 6 Skitter Ray. Hai người nạp 8 mỗi loại.'); w(''); w('| Hồ sơ | Người | Giai đoạn | Đơn nhận | Đơn giao | Giao trên đơn nhận | Tàu bỏ đi | Máy chạy | Người rảnh | Hàng, tip, dịch vụ (Tally) | Tổng | RP |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|');
@@ -334,5 +360,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   const O = 'UPG-OXY-1', C = 'UPG-BAG-1', T = 'UPG-THR-1', E = 'UPG-TET-2'; const het = Object.keys(UPG);
   for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = lap(R => chuong(R, HS[h], m, oo)), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} |`); } w('');
   { const k = lap(R => chuong(R, HS.tb_can_than, [O], { vanTruoc: false })); w('Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): ' + ['neo', 'ingrid', 'xuong', 'linh', 'cang', 'huongDan', 'boss', 'van'].map(m => `${m} ${Math.round(phan(k.map(x => x.moc[m] ?? 999), .5))}`).join(', ') + `. Chuyến trước tutorial P50 ${phan(k.map(x => x.chuyenTruoc), .5)}. RP cuối chương P50 ${Math.round(phan(k.map(x => x.rp), .5))}.`); }
+  w(''); w('Cả chương 1 theo ba lưới, chỉ mua van (phút P50, số chuyến P50): ' + [['tb_can_than', 'trung bình'], ['moi_can_than', 'người mới']].map(([h, ten]) => ten + ' ' + ['cu', 'deu', 'moi'].map(l => { const k = lap(R => chuong(R, HS[h], [], { luoi: LUOI[l] })); return `${Math.round(phan(k.map(x => x.ph), .5))} (${phan(k.map(x => x.chuyenSo), .5)})`; }).join(' / ')).join(', ') + '.');
   const s = ra.join('\n') + '\n'; const file = co('--ra'); if (file) writeFileSync(file, s); console.log(s); process.exitCode = l.length ? 1 : 0;
 }

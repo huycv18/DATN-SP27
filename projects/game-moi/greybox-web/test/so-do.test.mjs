@@ -2,6 +2,7 @@
 import { test, assert, gan, docJson, busGia } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import * as metrics from '../src/metrics/index.mjs';
+import { themBanLat } from '../src/map/lat.mjs';
 import { taoLuoi, truongKhoangCach, quangTai } from '../src/metrics/duong.mjs';
 
 const { datSo, traMacDinh, soDaDoi, dungBang } = params;
@@ -103,10 +104,10 @@ test('số đo: bay thẳng 12 u ở 6 u/s ra đúng quãng, giờ, khu và vệ
 test('số đo rìa mở: giây ngoài vùng gốc tính vào Rim, đếm mỗi lần bị cuốn, đổi rìa giữa chừng ghi mixed', () => {
   const g = gia();
   g.toi(12);
-  g.toi(12, 72); // tới viền bắc, chưa bị cuốn
+  g.toi(12, 96); // tới viền bắc, chưa bị cuốn
   g.ctx.rimFlow = { active: true }; // dòng rìa do src/map ghi, ở đây đặt tay
-  g.toi(12, 85); // ra bắc 13 u
-  g.toi(12, 72);
+  g.toi(12, 109); // ra bắc 13 u
+  g.toi(12, 96);
   g.ctx.rimFlow.active = false;
   g.toi(12, 36);
   g.toi(-6, 36);
@@ -244,17 +245,18 @@ test('quãng ngắn nhất: vòng qua đầu vách, sai dưới 3%', () => {
 
 test('quãng ngắn nhất trên map dự phòng khớp bảng 6.1 của gd-world, sai dưới 5%', () => {
   const solids = [{ shape: 'box', x: -23, z: 36, w: 34, d: 24, rotDeg: 0 }];
+  const kho = themBanLat(data).ChunkDefinition;
   for (const o of data.FallbackLayout.Cells) {
-    const chunk = data.ChunkDefinition.find((c) => c.ChunkDefinitionID === o.ChunkID);
+    const chunk = kho.find((c) => c.ChunkDefinitionID === o.ChunkID);
     for (const v of chunk.Obstacles) {
       const x = o.GridPosition[0] * 40 + v.Center[0];
       const z = o.GridPosition[1] * 24 + v.Center[1];
       solids.push(v.Shape === 'Circle' ? { shape: 'circle', x, z, r: v.Radius } : { shape: 'box', x, z, w: v.Size[0], d: v.Size[1], rotDeg: v.RotationDeg });
     }
   }
-  const luoi = taoLuoi({ solids, minX: -6, maxX: 160, minZ: 0, maxZ: 72 });
+  const luoi = taoLuoi({ solids, minX: -6, maxX: 240, minZ: 0, maxZ: 96 });
   const cuaKhi = truongKhoangCach(luoi, (x, z) => x ** 2 + (z - 36) ** 2 <= 0.25);
-  for (const [x, z, bang] of [[100, 52.9, 105], [129, 64, 136], [126, 20, 135], [140.1, 38, 141], [158, 36, 159]]) {
+  for (const [x, z, bang] of [[100, 52.9, 105], [209, 32, 211], [206.5, 57, 224], [80, 36, 80], [160, 36, 161], [238, 36, 240]]) {
     gan(quangTai(luoi, cuaKhi, x, z), bang, bang * 0.05, `tới (${x}, ${z})`);
   }
 });
@@ -266,8 +268,8 @@ import { veHud, veWorldMap } from '../src/tools/ve.mjs';
 
 const BIEN = bienBanDo(data.MapBounds);
 
-test('bản đồ: phủ từ Corridor tới hết Shatterline, tâm [81, 36], sương mở bán kính 10 u', () => {
-  assert.deepEqual(BIEN, { minX: -6, maxX: 168, minZ: 0, maxZ: 72 });
+test('bản đồ: phủ từ Corridor tới hết Shatterline, tâm [121, 48], sương mở bán kính 10 u', () => {
+  assert.deepEqual(BIEN, { minX: -6, maxX: 248, minZ: 0, maxZ: 96 });
   const s = taoSuong(BIEN);
   const moi = moSuong(s, 40, 36, 10);
   assert.ok(Math.abs(moi.length - Math.PI * 100) < 25, `${moi.length} ô`);
@@ -284,13 +286,13 @@ test('bản đồ: chỉ vẽ vật cản dài từ 3 u, không vẽ tường t�
 test('bản đồ: cỡ, chỗ đặt, tỷ lệ, độ đục và màu lấy từ MapDisplay, MapDisplayElement', () => {
   const g = gia();
   assert.deepEqual(khungBanDo(g.ctx, 'minimap'), { x: 1524, y: 54, w: 300, h: 212, tiLe: [5.3, 3.75], doDuc: 1, coNhoNhat: 3 });
-  assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 151, w: 1280, h: 900, tiLe: [5.1, 3.6], doDuc: 0.97, coNhoNhat: 3 });
+  assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 151, w: 1280, h: 900, tiLe: [3.32, 2.35], doDuc: 0.97, coNhoNhat: 3 });
   assert.equal(mauBanDo(g.ctx, 'Obstacle'), '#8A8A9A');
   assert.equal(mauBanDo(g.ctx, 'CinderEntrance'), '#B478FF');
   // Cả vùng bản đồ nằm lọt trong khung World Map.
   const k = khungBanDo(g.ctx, 'world_map');
-  for (const [x, z] of [[-6, 0], [168, 0], [168, 72], [-6, 72]]) {
-    const d = xoayBanDo(x - 81, z - 36, k.tiLe);
+  for (const [x, z] of [[-6, 0], [248, 0], [248, 96], [-6, 96]]) {
+    const d = xoayBanDo(x - 121, z - 48, k.tiLe);
     assert.ok(Math.abs(d.x) <= k.w / 2 && Math.abs(d.y) <= k.h / 2, `góc ${x}, ${z} lọt ngoài`);
   }
 });
