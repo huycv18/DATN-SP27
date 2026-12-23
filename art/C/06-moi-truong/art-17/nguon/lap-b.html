@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#121236}</style><body><canvas id=c width=1920 height=1080></canvas><script>TOAN="b"</script><script src=tron.js></script><script>
+(async()=>{const{T,S}=await bo(),g=c.getContext('2d');g.imageSmoothingQuality='high';const k=1880/5184;
+// 6 x 3 ô mặt trên: đúng 11 a, 4 b, 3 c
+const X=['aabaca','baaaba','acaabc'];window.chonO=X;const m=document.createElement('canvas');m.width=5184;m.height=2592;const q=m.getContext('2d');
+if(window.TOAN)for(let j=0;j<3;j++)for(let i=0;i<6;i++)q.drawImage(T[window.TOAN],i*864,j*864);else X.forEach((r,j)=>[...r].forEach((v,i)=>q.drawImage(T[v],i*864,j*864)));
+g.drawImage(m,20,14,1880*.84,940*.84);
+const n=document.createElement('canvas');n.width=5184;n.height=540;const p=n.getContext('2d');[...(window.TOAN?window.TOAN.repeat(6):'acabaa')].forEach((v,i)=>p.drawImage(S[v],i*864,0));
+g.drawImage(n,20,840,1880,1880*540/5184)})()</script>

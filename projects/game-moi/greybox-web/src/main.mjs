@@ -85,11 +85,11 @@ async function main() {
   ctx.render.addOverlay((g) => {
     if (performance.now() > modeShownUntil) return;
     const text = `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`;
-    g.font = '600 28px Segoe UI, sans-serif';
+    g.font = '600 28px Segoe UI, sans-serif'; // công cụ đo
     g.textAlign = 'center';
     g.lineWidth = 6;
-    g.strokeStyle = '#18181C';
-    g.fillStyle = '#FFFFFF';
+    g.strokeStyle = '#18181C'; // công cụ đo
+    g.fillStyle = '#FFFFFF'; // công cụ đo
     g.strokeText(text, SCREEN_W / 2, SCREEN_H - 40);
     g.fillText(text, SCREEN_W / 2, SCREEN_H - 40);
   });
@@ -179,18 +179,18 @@ function fitAll(map) {
 
 // Chỉ dùng với ?xem=map: ranh chunk và tên, để soát đủ 12 chunk.
 function drawChunks(g, ctx, view) {
-  g.font = '600 20px Segoe UI, sans-serif';
+  g.font = '600 20px Segoe UI, sans-serif'; // công cụ đo
   g.textAlign = 'center';
   for (const c of ctx.map?.chunks ?? []) {
     const pts = [[c.x, c.z], [c.x + c.w, c.z], [c.x + c.w, c.z + c.d], [c.x, c.z + c.d]].map(([x, z]) => view.toScreen(x, z));
     g.beginPath();
     pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
     g.closePath();
-    g.strokeStyle = 'rgba(255,255,255,0.6)';
+    g.strokeStyle = 'rgba(255,255,255,0.6)'; // công cụ đo
     g.lineWidth = 2;
     g.stroke();
     const mid = view.toScreen(c.x + c.w / 2, c.z + c.d / 2);
-    g.fillStyle = '#FFFFFF';
+    g.fillStyle = '#FFFFFF'; // công cụ đo
     g.fillText(c.id, mid.x, mid.y);
   }
 }

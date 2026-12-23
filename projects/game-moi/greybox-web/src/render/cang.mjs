@@ -107,8 +107,8 @@ export function drawPort(g, baseCam, ctx, time) {
     if (t.waste > 0) prism(g, cam, box(waste.x, waste.z, 0.7, 0.7), (0.7 * t.waste) / 100, '#9A8F4A', { y0: 0.3 });
   });
 
-  const shipAt = t.docks.map((dock, i) => {
-    if (!dock.ship) return null;
+  t.docks.forEach((dock, i) => {
+    if (!dock.ship) return;
     const p = toWorld(...shipSpot(ctx, uvOf(layout.docks[i]), i, dock.ship));
     const color = SHIPS[dock.ship.type] ?? SHIPS.TA02;
     const along = i === 1 ? 45 : -45; // thân tàu nằm song song mép sàn
@@ -116,7 +116,6 @@ export function drawPort(g, baseCam, ctx, time) {
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);
       prism(g, cam, box(p.x, p.z, 0.9, 0.6, along), 0.4, shade(color, 1.25), { y0: 0.7 });
     });
-    return p;
   });
 
   const me = t.player;
@@ -136,5 +135,6 @@ export function drawPort(g, baseCam, ctx, time) {
     const s = cam.toScreen(me.x, me.z, 0.5);
     holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);
   }
-  veChuCang(g, cam, ctx, shipAt);
+  // Thẻ và lời thoại bám chỗ tàu đậu, không trôi theo tàu lúc cập và rời.
+  veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))));
 }

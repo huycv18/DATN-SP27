@@ -87,15 +87,7 @@ export const thaoTac = ({ ctx, ui, doi, lam }) => ({
   dongMenu: () => doi({ menu: null, hoiMo: false }),
 });
 
-const dong = (con, css) => {
-  const e = el('div', null, con);
-  if (css) e.style.cssText = css;
-  return e;
-};
-
 export function dung(mo, lam = {}) {
-  const canh = el('p', null, '▲ Nguyên liệu nạp mà không dùng sẽ mất');
-  canh.style.cssText = 'color:var(--ui-nguy);font-weight:700';
   const khung = man({
     ten: 'Chuẩn bị phiên bán',
     phu: mo.phienDai,
@@ -103,29 +95,29 @@ export function dung(mo, lam = {}) {
       panel({
         ten: 'Sản phẩm', khoa: 'san-pham',
         con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : mo.ho.map((h) => [
-          dong(h.ten, 'font-weight:700;margin-top:8px'),
+          el('div', 'ui-muc', h.ten),
           h.hang.map((s) => hang({ nhan: s.ten, giaTri: s.gia, chon: s.chon, khoa: `sp:${s.key}`, lam: s.khoa ? undefined : () => lam.themMon?.(s.key) })),
         ]),
       }),
       panel({
         ten: mo.menuTen, khoa: 'menu',
         con: [
-          mo.day && dong(mo.day, 'color:var(--ui-chu-phu)'),
+          mo.day && el('div', 'ui-phu', mo.day),
           !mo.menu.length && trong('Chọn một sản phẩm bên trái'),
-          mo.menu.map((m) => dong([
-            dong([m.ten, ' ', m.cap === 'Thường' ? null : m.cap], 'font-weight:600'),
-            m.coDinh ? dong('Số lượng 1') : dong([
+          mo.menu.map((m) => el('div', 'ui-mon', [
+            el('div', 'ten', [m.ten, ' ', m.cap === 'Thường' ? null : m.cap]),
+            m.coDinh ? el('div', null, 'Số lượng 1') : el('div', 'nut-mon', [
               chinhSo({ giaTri: m.n, min: 1, max: m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` }),
               nut({ chu: `Lấy cả ${m.max}`, khoa: `het:${m.key}`, lam: () => lam.datSuat?.(m.key, m.max) }),
               nut({ chu: 'Bỏ', khoa: `bo:${m.key}`, lam: () => lam.boMon?.(m.key) }),
-            ], 'display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap'),
-          ], 'display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:2px solid var(--ui-vien)')),
+            ]),
+          ])),
         ],
       }),
       panel({
         ten: 'Sẽ nạp', khoa: 'nap', rong: 460,
         con: [
-          canh,
+          el('p', 'ui-dam ui-chu-nguy', '▲ Nguyên liệu nạp mà không dùng sẽ mất'),
           mo.suatMoi && el('p', null, mo.suatMoi),
           mo.coSan && el('p', null, mo.coSan),
           mo.nap.map((n) => hang({ nhan: n.ten, giaTri: n.so })),

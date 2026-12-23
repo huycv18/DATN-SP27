@@ -2,7 +2,7 @@
 // Mỗi trạng thái khác nhau cả hình và chữ. Vòng chỉ dùng trắng và amber. Chỉ đọc ctx.
 import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
-import { MAU as UI, PHONG } from '../ui/mau.mjs';
+import { MAU as UI, MAU_HUD as H, phongHud } from '../ui/mau.mjs';
 import { SPECIES, FLY, creatureHeight } from './song.mjs';
 
 // Mã màu chỉ viết ở src/ui/mau.mjs. Xuất lại cho các phần vẽ khác bám theo vật trong cảnh.
@@ -66,55 +66,90 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const widthOf = (g, text, size) => g.measureText?.(text)?.width ?? text.length * size * 0.55;
 
 // Chữ đứng thẳng, viền tối để đọc được trên mọi nền, kẹp trong lề an toàn.
-export function words(g, text, x, y, color = WHITE, size = 22) {
-  g.font = `600 ${size}px ${PHONG}`;
+export function words(g, text, x, y, color = H.chu, size = 22) {
+  g.font = phongHud(size);
   g.textAlign = 'center';
   const half = widthOf(g, text, size) / 2;
   const px = clamp(x, SAFE.x + half, SCREEN_W - SAFE.x - half);
   const py = clamp(y, SAFE.y + size, SCREEN_H - SAFE.y);
-  g.lineWidth = 5;
+  g.lineWidth = 6;
   g.lineJoin = 'round';
-  g.strokeStyle = INK;
+  g.strokeStyle = H.lot;
   g.strokeText(text, px, py);
   g.fillStyle = color;
   g.fillText(text, px, py);
   g.textAlign = 'left';
 }
 
-// Chữ trạng thái: 28 px đậm trên nền tối, ngay trên vòng, sát mép trên thì xuống dưới.
-function stateLabel(g, text, x, y, r, color, warn) {
-  const size = 28;
-  g.font = `700 ${size}px ${PHONG}`;
-  const icon = warn ? 36 : 0;
-  const width = widthOf(g, text, size) + icon + 24;
-  const height = size + 16;
-  const above = y - r - 16 - height;
-  const top = clamp(above < SAFE.y ? y + r + 16 : above, SAFE.y, SCREEN_H - SAFE.y - height);
-  const left = clamp(x - width / 2, SAFE.x, SCREEN_W - SAFE.x - width);
-  g.fillStyle = BACK;
-  g.fillRect(left, top, width, height);
-  if (warn) {
-    // Tam giác chấm than đứng trước chữ.
-    const cx = left + 26;
-    g.fillStyle = color;
-    g.beginPath();
-    g.moveTo(cx, top + 8);
-    g.lineTo(cx + 15, top + height - 9);
-    g.lineTo(cx - 15, top + height - 9);
-    g.closePath();
-    g.fill();
-    g.fillStyle = INK;
-    g.fillRect(cx - 2, top + 17, 4, 10);
-    g.fillRect(cx - 2, top + 30, 4, 4);
-  }
-  g.textAlign = 'left';
-  g.fillStyle = color;
-  g.fillText(text, left + 12 + icon, top + size + 4);
+// Tấm khí cụ: nền đặc, vát góc trên phải, gờ dày bên trái nếu có.
+export function tam(g, left, top, w, h, { fill = H.tam, vien = H.net, ray = null, vat = 16 } = {}) {
+  g.beginPath();
+  g.moveTo(left, top);
+  g.lineTo(left + w - vat, top);
+  g.lineTo(left + w, top + vat);
+  g.lineTo(left + w, top + h);
+  g.lineTo(left, top + h);
+  g.closePath();
+  g.fillStyle = fill;
+  g.fill();
+  g.strokeStyle = vien;
+  g.lineWidth = 2;
+  g.stroke();
+  if (ray) { g.fillStyle = ray; g.fillRect(left, top, 8, h); }
 }
 
-function arc(g, x, y, r, from, to, color, width, dash = []) {
+function tamGiac(g, cx, cy, s, mau, dau) {
+  g.fillStyle = mau;
+  g.beginPath();
+  g.moveTo(cx, cy - s);
+  g.lineTo(cx + s * 1.1, cy + s * 0.8);
+  g.lineTo(cx - s * 1.1, cy + s * 0.8);
+  g.closePath();
+  g.fill();
+  g.fillStyle = dau;
+  g.fillRect(cx - 2, cy - s * 0.35, 4, s * 0.65);
+  g.fillRect(cx - 2, cy + s * 0.45, 4, 4);
+}
+
+// Thẻ tên trạng thái: ngay trên vòng, sát mép trên thì xuống dưới. Sắp thoát thì đảo màu.
+function stateLabel(g, text, x, y, r, kind) {
+  const size = kind === 'leaving' ? 36 : 32;
+  g.font = phongHud(size, 'rat');
+  const warn = kind === 'leaving' || kind === 'slipping';
+  const icon = warn ? 40 : 0;
+  const width = widthOf(g, text, size) + icon + 36;
+  const height = size + 22;
+  const above = y - r - 24 - height;
+  const top = clamp(above < SAFE.y ? y + r + 24 : above, SAFE.y, SCREEN_H - SAFE.y - height);
+  const left = clamp(x - width / 2, SAFE.x, SCREEN_W - SAFE.x - width);
+  const fill = kind === 'leaving' ? H.mat : H.tam;
+  const ink = kind === 'leaving' ? H.lot : kind === 'slipping' || kind === 'immune' ? H.chuY : H.chu;
+  tam(g, left, top, width, height, { fill, vien: kind === 'leaving' ? H.lot : ink === H.chuY ? H.chuY : H.net });
+  if (warn) tamGiac(g, left + 34, top + height / 2 + 1, 15, ink, fill);
+  g.textAlign = 'left';
+  g.fillStyle = ink;
+  g.fillText(text, left + 18 + icon, top + size + 8);
+}
+
+// Bốn ngàm kẹp quanh con vật.
+function ngam(g, x, y, r, mau, dai = 34) {
+  for (const [c, w] of [[H.lot, 15], [mau, 8]]) {
+    g.strokeStyle = c;
+    g.lineWidth = w;
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const px = x + a * r, py = y + b * r;
+      g.beginPath();
+      g.moveTo(px - a * dai, py);
+      g.lineTo(px, py);
+      g.lineTo(px, py - b * dai);
+      g.stroke();
+    }
+  }
+}
+
+function arc(g, x, y, r, from, to, color, width, dash = [], lot = H.lot) {
   g.setLineDash(dash);
-  for (const [c, w] of [[INK, width + 4], [color, width]]) {
+  for (const [c, w] of [[lot, width + 7], [color, width]]) {
     g.strokeStyle = c;
     g.lineWidth = w;
     g.beginPath();
@@ -125,9 +160,7 @@ function arc(g, x, y, r, from, to, color, width, dash = []) {
 }
 
 function track(g, x, y, r) {
-  g.globalAlpha = 0.5;
-  arc(g, x, y, r, 0, TURN, EDGE, 10);
-  g.globalAlpha = 1;
+  arc(g, x, y, r, 0, TURN, H.net, 4);
 }
 
 const TOP = -Math.PI / 2;
@@ -135,9 +168,10 @@ const TURN = Math.PI * 2;
 const DASH = [14, 10];
 
 // Vòng giữ thao tác (HUD-14): đầy dần theo progress.
-export function holdRing(g, x, y, r, progress) {
-  arc(g, x, y, r, 0, TURN, EDGE, 6);
-  arc(g, x, y, r, TOP, TOP + TURN * clamp(progress, 0, 1), AMBER, 8);
+// Mặc định giữ màu giao diện tạm (cảng). HUD lúc bay truyền mau của HUD.
+export function holdRing(g, x, y, r, progress, mau = { nen: EDGE, day: AMBER, lot: INK }) {
+  arc(g, x, y, r, 0, TURN, mau.nen, 6, [], mau.lot);
+  arc(g, x, y, r, TOP, TOP + TURN * clamp(progress, 0, 1), mau.day, mau.rong ?? 8, [], mau.lot);
 }
 
 // Thanh ngang, x là giữa.
@@ -150,41 +184,58 @@ export function meter(g, x, y, width, ratio, color) {
 
 // calm: người chơi bật giảm chuyển động, bỏ rung và nháy.
 const RING = {
+  // Đang giữ: nét liền dày, ngàm vuông khít.
   holding(g, x, y, r, item) {
     track(g, x, y, r);
-    arc(g, x, y, r, TOP, TOP + TURN * item.progress, WHITE, 10);
+    arc(g, x, y, r, TOP, TOP + TURN * item.progress, H.chu, 14);
+    ngam(g, x, y, r + 24, H.chu);
   },
-  // Nét đứt, rung ngang 6 px, đứng yên ở tiến độ đang có.
+  // Lệch: nét đứt, ngàm nới, rung ngang 6 px, đứng yên ở tiến độ đang có.
   slipping(g, x, y, r, item, time, calm) {
     const cx = x + (calm ? 0 : Math.sin(time * 42) * 6);
     track(g, cx, y, r);
-    arc(g, cx, y, r, TOP, TOP + TURN * item.progress, AMBER, 10, DASH);
+    arc(g, cx, y, r, TOP, TOP + TURN * item.progress, H.chuY, 14, [22, 14]);
+    ngam(g, cx, y, r + 40, H.chuY);
   },
-  // Co còn 80%, nháy 3 lần mỗi giây.
+  // Sắp thoát: co còn 80%, nét chấm, ngàm thành mũi tên chéo, nháy 2,5 lần mỗi giây.
   leaving(g, x, y, r, item, time, calm) {
-    track(g, x, y, r * 0.8);
-    g.globalAlpha = calm || (time * 3) % 1 < 0.6 ? 1 : 0.25;
-    arc(g, x, y, r * 0.8, TOP, TOP + TURN * item.progress, AMBER, 10, DASH);
+    const rr = r * 0.8;
+    track(g, x, y, rr);
+    g.globalAlpha = calm || (time * 2.5) % 1 < 0.6 ? 1 : 0.35;
+    arc(g, x, y, rr, TOP, TOP + TURN * item.progress, H.mat, 14, [8, 10]);
+    for (let i = 0; i < 4; i++) {
+      const a = (i * TURN) / 4 + TURN / 8, c = Math.cos(a), s = Math.sin(a);
+      const px = x + c * (rr + 26), py = y + s * (rr + 26);
+      for (const [mau, w] of [[H.lot, 15], [H.mat, 8]]) {
+        g.strokeStyle = mau;
+        g.lineWidth = w;
+        g.beginPath();
+        g.moveTo(px + 18 * (c + s), py + 18 * (s - c));
+        g.lineTo(px, py);
+        g.lineTo(px + 18 * (c - s), py + 18 * (s + c));
+        g.stroke();
+      }
+    }
     g.globalAlpha = 1;
   },
-  // Vỡ thành bốn mảnh văng ra.
+  // Thoát: vòng vỡ thành tám mảnh văng ra.
   escaped(g, x, y, r, item) {
     const out = item.age * 45;
     g.globalAlpha = 1 - item.age / SHOW.escaped;
-    for (let i = 0; i < 4; i++) {
-      const a = (i * TURN) / 4 + 0.2;
-      arc(g, x + Math.cos(a + 0.5) * out, y + Math.sin(a + 0.5) * out, r, a, a + 1.1, WHITE, 8);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * TURN) / 8 + 0.2;
+      arc(g, x + Math.cos(a) * out, y + Math.sin(a) * out, r + (i % 2) * 14, a, a + 0.3, H.phu, 10);
     }
     g.globalAlpha = 1;
   },
   // Tether không bắt được: vòng nét mảnh có gạch chéo. Miễn tê liệt: vòng chia khúc như Tê liệt, gạch chữ X.
   immune(g, x, y, r, item) {
     const stasis = item.by === 'stasis';
-    if (stasis) for (let i = 0; i < 6; i++) arc(g, x, y, r, (i * TURN) / 6 + 0.12, ((i + 1) * TURN) / 6 - 0.12, AMBER, 4);
-    else arc(g, x, y, r, 0, TURN, AMBER, 4);
+    if (stasis) for (let i = 0; i < 6; i++) arc(g, x, y, r, (i * TURN) / 6 + 0.12, ((i + 1) * TURN) / 6 - 0.12, H.chuY, 6);
+    else arc(g, x, y, r, 0, TURN, H.chuY, 6);
     const d = r * Math.SQRT1_2;
     for (const side of stasis ? [1, -1] : [1]) {
-      for (const [c, w] of [[INK, 8], [AMBER, 4]]) {
+      for (const [c, w] of [[H.lot, 12], [H.chuY, 6]]) {
         g.strokeStyle = c;
         g.lineWidth = w;
         g.beginPath(); g.moveTo(x - d, y - d * side); g.lineTo(x + d, y + d * side); g.stroke();
@@ -195,7 +246,7 @@ const RING = {
   stasis(g, x, y, r, item) {
     const n = 12;
     const lit = Math.ceil(item.left * n);
-    for (let i = 0; i < lit; i++) arc(g, x, y, r, TOP + (i * TURN) / n + 0.07, TOP + ((i + 1) * TURN) / n - 0.07, WHITE, 6);
+    for (let i = 0; i < lit; i++) arc(g, x, y, r, TOP + (i * TURN) / n + 0.07, TOP + ((i + 1) * TURN) / n - 0.07, H.chu, 6);
   },
 };
 
@@ -216,26 +267,22 @@ function card(g, x, y, item, taken) {
   }
   taken.push({ left, top });
   const dead = item.kind === 'dead';
-  g.fillStyle = PANEL;
-  g.fillRect(left, top, CARD.w, CARD.h);
-  g.strokeStyle = dead ? MUTED : EDGE;
-  g.lineWidth = 2;
-  g.strokeRect(left, top, CARD.w, CARD.h);
+  tam(g, left, top, CARD.w, CARD.h, { vien: dead ? H.mat : H.net, ray: dead ? H.mat : H.chu, vat: 22 });
   const mid = left + CARD.w / 2;
   if (dead) {
     // Dấu gạch chéo lớn, không có ô sao.
-    g.strokeStyle = MUTED;
-    g.lineWidth = 6;
+    g.strokeStyle = H.mat;
+    g.lineWidth = 8;
     g.beginPath();
     g.moveTo(mid - 18, top + 16); g.lineTo(mid + 18, top + 52);
     g.moveTo(mid + 18, top + 16); g.lineTo(mid - 18, top + 52);
     g.stroke();
-    words(g, item.label, mid, top + 90, MUTED, 24);
+    words(g, item.label, mid, top + 90, H.mat, 28);
     return;
   }
-  words(g, item.label, mid, top + 32, WHITE, 26);
-  words(g, stars(item.star), mid, top + 68, AMBER, 30);
-  words(g, kgText(item.kg), mid, top + 99, WHITE, 22);
+  words(g, item.label, mid, top + 34, H.chu, 30);
+  words(g, stars(item.star), mid, top + 70, H.chu, 30);
+  words(g, kgText(item.kg), mid, top + 101, H.chu, 24);
 }
 
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {
@@ -255,7 +302,7 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
           const t = item.age / PULL;
           const to = cam.toScreen(player.x, player.z, 0.6);
           g.globalAlpha = 1 - t;
-          arc(g, p.x, p.y, r, 0, TURN, WHITE, 10);
+          arc(g, p.x, p.y, r, 0, TURN, H.chu, 10);
           g.globalAlpha = 1;
           g.fillStyle = SPECIES[item.speciesId]?.color ?? WHITE;
           g.beginPath();
@@ -268,8 +315,7 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
       }
       if (item.kind === 'dead') { card(g, p.x, p.y, item, cards); continue; }
       RING[item.kind](g, p.x, p.y, r, item, time, still);
-      const white = item.kind === 'holding' || item.kind === 'stasis' || item.kind === 'escaped';
-      stateLabel(g, item.label, p.x, p.y, r, white ? WHITE : AMBER, item.kind === 'leaving');
+      stateLabel(g, item.label, p.x, p.y, r, item.kind);
     }
   };
 }

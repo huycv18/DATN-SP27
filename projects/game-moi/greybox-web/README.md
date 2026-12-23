@@ -47,6 +47,8 @@ Mỗi lần đăng, trang đang mở bị tải lại: chuyến bay dở mất, 
 | Hết Oxy | Chọn đúng một đơn vị để giữ, phần còn lại mất, buồng về chỗ cũ |
 | Bỏ chuyến giữa chừng | Mất đồ trong Cargo, pha vẫn tính. Đóng trang giữa chuyến cũng vậy |
 | Bỏ phiên bán giữa chừng | Mất nguyên liệu đã nạp, không có Tally, sang đêm. Đóng trang giữa phiên cũng vậy |
+| Cảnh và thoại | Tạo thế giới mới thì có cảnh tỉnh dậy (UI-05), bấm một lần là bỏ qua (lối tắt `?choi=1` không hiện). Thoại truyện (UI-53) phát khi về trạm ở C1.4, C1.8, C1.9 và lần đầu mang về mẫu sống ba sao, game đứng. Câu chữ ở `src/data/thoai.mjs`, chép từ `cot-truyen.md` |
+| Cài đặt | UI-51, mở từ menu chính và menu tạm dừng: cỡ giao diện 100% hoặc 125% (phóng chữ và nút), giảm chuyển động (bỏ rung, nháy). Lưu ở khóa `novent.caidat`, tách khỏi bản lưu thế giới |
 | Lưu | Tự lưu sau mỗi thao tác ở trạm, lúc xuất phát và lúc kết thúc chuyến. Khóa `novent.choi` trong localStorage. Bản lưu hỏng hoặc khác phiên bản thì màn mở đầu báo lý do, không ghi đè nếu chưa hỏi |
 
 | Phím | Việc ở chế độ Chơi |

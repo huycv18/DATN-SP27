@@ -1,0 +1,120 @@
+# Bảng việc phòng Art - The Novent
+
+Cập nhật 2026-12-23, Art Leader. **Muốn biết đang làm gì, chờ ai thì xem file này trước.** Nội dung từng mục K ở `ke-hoach-concept-art.md`, asset MVP ở `../projects/game-moi/gdd/sheet/Assets.tsv`.
+Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` / `chờ greybox` / `xong`. Chỉ Art Leader đổi trạng thái. Mã `ART-##` tăng dần, không dùng lại. Mã lớn nhất: ART-35.
+
+**Lead 2026-12-23: nhân vật làm trước.** Đường găng là ART-15, 16, 18, 19, 20, luật ở `projects/the-novent/style-nhan-vat.md`. Duyệt bộ Việt và Niamh xong mới làm sprite, biểu cảm (ART-06). ART-01, 02, 17 làm nốt phần đang dở rồi dừng, ART-03 tạm dừng. Style chung ở `projects/the-novent/style-guide.md`.
+
+**Kết luận:** GDD đổi theo gói bàn giao 22/12 làm 2 nhóm concept đã duyệt phải vẽ lại (dụng cụ, mặt bằng Ember) và 2 nhóm phải sửa một phần (vỏ Ember, Scrapmaw). Camera isometric đã được Lead chốt 2026-12-20, nên SF1 đến SF3 hết vướng camera. Chưa có asset sản xuất nào trên 101 dòng MVP.
+
+## 1. Concept đã duyệt 2026-12-02, soi lại với GDD ngày 2026-12-23
+
+| Mã | Ảnh | Kết quả | Vì sao | Còn dùng được gì |
+|---|---|---|---|---|
+| K03 | Buồng ngủ đông, hòm | **Giữ** | GDD không đổi | Tất cả |
+| K08 | Việt, Niamh | **Sửa đồ trạm** | Lead chốt 2026-12-23: đồ trong trạm mang màu slot, thay nền trắng. Việt và Niamh là hai PC của MVP | Biểu cảm, đồ mang theo, dáng đồ ngoài. Hết hiệu lực: `do-tram-v2-1.png` và hàng đồ trạm trong hai turnaround |
+| K09 | 4 Driftlife, dáng báo đòn | **Giữ** | Vẫn đúng 4 loài. Bắt bằng Plasma Tether nên về sau cần thêm dáng Tê liệt, Bị bắt, Chết | Tất cả |
+| K02 | Vỏ Ember, Cinder | **Sửa dáng Ember** | D-C1-18: Ember là cụm module ghép quanh trung tâm kết nối, cảng là khu riêng. Ảnh đang là một khối vòm liền | Vật liệu, màu, cánh pin, chảo ăng-ten, vòng cửa khí, nắp tròn |
+| K14 | Scrapmaw | **Sửa một phần** | D-C1-10 bỏ cách kết xua đi. D-GDD-07: lõi yếu nằm trong thân nó, sau lớp vỏ trước ngực, khác lõi năng lượng của phòng. Ảnh duyệt chưa có lõi trong thân, pha 2 còn dây nối vào lõi phòng | Dáng con vật, pha 1 quấn lõi phòng, 3 neo |
+| K16 | 7 dụng cụ | **Vẽ lại 5 trang bị** | Lao từ, Dùi xung, Súng lưới, Lồng mẫu, Lưới cuộn đã bỏ (khung mục 8b, D-C1-15) | Dáng khoan cho Mining Drill, Bộ kích nguồn, mẫu mũ của Việt |
+| K18 | Mặt bằng Ember, bản cắt mái | **Hết hiệu lực** | Hành lang thẳng đổi thành trung tâm kết nối. 3 cửa neo thẳng hàng đổi thành 3 dock chữ U đối diện Fabricator (D-TRADE-22) | Cách vẽ phòng, đồ đạc từng khoang |
+| - | `demo-gameplay/bay-ngoai-v6-1920.png` | **Chỉ xem cách xếp lớp sâu** | HUD, Lao từ, Dùi xung, Súng lưới, lưới bắt trong ảnh là luật cũ | Độ tối, độ nhòe từng lớp, bóng rơi |
+
+Cột Kết quả nói về **thiết kế**. Cách vẽ của mọi ảnh trên là style v6 cũ, nên khi lên asset đều vẽ theo style guide mới. Không vẽ lại concept chỉ để đổi style.
+
+K13 Cinder chưa được duyệt, nhưng bản mặt bằng nháp cũng đã cũ: D1 nay mở thẳng vào C5, D2 vào C6, bỏ C8 (`map.md` mục 2.10.1).
+
+## 2. Việc
+
+### Đợt A - làm được ngay, không chờ chốt gì
+
+| ID | Việc | Mục | Dòng Assets | Vai | Trạng thái | Xong khi |
+|---|---|---|---|---|---|---|
+| **ART-15** | **Thử style trên một cảnh 1920x1080:** Việt đội mũ đang bay, 1 Driftmoth, 1 Plasma Tether, 1 mảnh xác, 1 khối băng. Kèm chân dung Niamh | - | - | art-concept | đang làm, phiên `art-canh-mau`. Dùng bản Niamh và Việt artist đang vẽ, sửa theo `projects/the-novent/review/2026-12-23-wip-niamh-viet.md`. Brief `projects/the-novent/brief-art-15-thu-style.md`. Làm trước mọi việc khác | Lead và artist duyệt trong cảnh thật, không duyệt trên nền trắng |
+| ART-16 | Hoàn thiện tranh Niamh đồ trạm artist đang vẽ: ủng, găng, bóng, màu slot. Giữ mặt, dáng, tóc | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Lead và artist xem bản A, B cạnh bản gốc |
+| ART-18 | Việt mặc đồ trạm, hoàn thiện từ tranh artist | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Đứng cạnh Niamh nhìn như một người vẽ |
+| ART-19 | Niamh mặc EVA và chân dung nửa người | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Cùng mặt với ART-16, cùng mẫu EVA với ART-20 |
+| ART-24 | Niamh trong tranh artist, giữ mặt, tóc xõa, dáng bước, thay đồ vũ trụ | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Đặt cạnh tranh gốc thấy cùng một người, cùng tư thế |
+| ART-25 | Tạo ảnh Việt, Niamh đồ vũ trụ bằng GPT, làm mẫu trước khi vẽ | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Lead chọn hình. Ảnh AI, chưa phải asset |
+| ART-26 | Hình dựng 3D cho Việt và Niamh, bộ EVA trước: ba góc thẳng, đồ rời, mặt phẳng, bảng màu | K08 | - | art-concept | chờ Lead chốt ART-28. Việt làm trước (`art-viet`), Niamh chờ Lead xem bản 3D. Yêu cầu `projects/the-novent/yeu-cau-art-26-hinh-dung-3d.md` | Đủ 6 mục trong file yêu cầu, ba góc cùng chiều cao |
+| ART-27 | GPT mặc đồ vũ trụ cho Niamh và Việt từ tranh của Thơ | K08 | - | art-concept | dừng ở vòng 2, thay bằng ART-28. Phiên `art-canh-mau`. Brief `projects/the-novent/brief-art-27-gpt-tu-tranh-tho.md` | Mặt, tóc, dáng, tỉ lệ như tranh gốc, chỉ khác trang phục |
+| ART-28 | Niamh và Việt theo hướng style mới, giữ mặt và dáng của Thơ (GPT) | K08 | - | art-concept | dừng, giữ làm phác tham khảo. Thay bằng ART-31 (vẽ bằng VectorCraft). Brief vòng 2 `projects/the-novent/brief-art-28-vong-2.md`. Phiên `art-canh-mau`. Brief `projects/the-novent/brief-art-28-nhan-vat-style-moi.md` | GD-103. Mặt, dáng, tỉ lệ như tranh gốc, đọc được ở 108 px |
+| ART-31 | Niamh: tô màu trên bản nét A đã sửa vai | K08 | - | art-2d | xong, Lead chốt màu 2026-12-23, phiên `art-canh-mau`. Brief `projects/the-novent/brief-art-31-niamh-to-mau.md` | Lead và Artist duyệt dáng, nét, màu |
+| ART-32 | Logo The Novent: tách nền ảnh của Lead | - | - | art-2d | xong 2026-12-23, đã giao Tech Lead `C/08-ui-art/logo/lead/the-novent-logo.png`. Ảnh gốc `../projects/game-moi/ban-giao/logo/the-novent-logo-lead.png`. Hai bản vẽ ở `C/08-ui-art/logo/` giữ để tra | PNG nền trong, đặt lại lên nền chàm trùng ảnh gốc, giao Tech Lead |
+| ART-33 | Việt: nét rồi màu theo cách của Niamh bản A | K08 | ART-31 (mã màu chung) | art-2d | dáng đã chốt, đang sửa nét rồi tô, phiên `art-viet`. Brief `projects/the-novent/brief-art-33-viet.md` | Lead duyệt nét, rồi duyệt màu |
+| ART-34 | Làm thử nền trời, vỏ xác tàu, thiên thạch theo style nhân vật, file gốc nhiều lớp | K08 | ART-31, ART-33 được chốt | art-2d | có khung thử `C/06-moi-truong/art-34/ghep-thu.png`, đã dừng, chờ Lead xem, phiên `art-bai-vo` (nền trời) và `art-trang-bi` (xác tàu, thiên thạch). Brief `projects/the-novent/brief-art-34-lam-thu-map-nen.md` | Lead gật ảnh ghép, Tech Lead gắn được |
+| ART-35 | Thử nét manga trên Niamh và Việt, hai mức, lớp riêng | K08 | ART-31, ART-33 | art-2d | rút gọn: mức vừa trên Niamh, phiên `art-canh-mau`. Việt chờ Lead xem. Brief `projects/the-novent/brief-art-35-net-manga.md` | Lead chọn không có, vừa hay đậm |
+| ART-29 | Bảy ảnh tổng thể map theo hướng style mới (GPT) | K20 | - | art-concept | tạm dừng, chờ Lead chốt nhân vật (ART-28). Phiên `art-bai-vo`. Brief `projects/the-novent/brief-art-29-anh-tong-the-map.md` | GD-103. Đúng bố cục GDD, cùng một thế giới |
+| ART-30 | Poster game 40 x 60 cm, nhìn từ dưới lên, ít màu, chấm halftone | - | - | art-marketing | tạm dừng ở ba phác vòng 2, chờ Lead chốt nhân vật (ART-28). Phiên `art-poster`. Brief `projects/the-novent/brief-art-30-poster.md` | Lead chọn một phác, bản in 4724 x 7087 px, chữ vector |
+| ART-20 | Việt mặc EVA | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Như ART-19 |
+| ART-17 | Ba hình thử môi trường cho greybox web: thiên thạch, mặt trên và mặt bên xác tàu | K20 | 54, 67 | art-concept | Lead duyệt hướng 2026-12-23, xác tàu a, b, c đã lên bản web, Tech Lead đang mời Lead xem. Lỗ lặp và lỗ bị cắt nửa là do code, Dev 1 sửa. Bản đầu đã giao vào `greybox-web/anh/` 2026-12-23. Brief `projects/the-novent/brief-art-17-ba-hinh-thu.md`. Danh sách object đầy đủ GDM gửi sau, chưa xếp việc theo bản viết dở | Lead xem trong greybox web |
+| ART-01 | 6 trang bị MVP và Bộ kích nguồn | K16 | 12, 13, 45 | art-concept | đang làm phần bóng đen, phiên `art-trang-bi`, lên màu chờ ART-15. Brief `projects/the-novent/brief-art-01-trang-bi.md` | Tô đen vẫn phân biệt đủ 6 món ở cỡ 108 px mỗi u, artist duyệt |
+| ART-02 | Scrapmaw: vỏ ngực đóng, bật ra lộ lõi, khép, vỡ. Neo 3 trạng thái. Bỏ dây nối ở pha 2, bỏ tờ xua đi | K14 | 19, 20, 32 | art-concept | đang làm phần phác, phiên `art-scrapmaw`, lên màu chờ ART-15. Brief `projects/the-novent/brief-art-02-scrapmaw.md` | Người xem chỉ đúng chỗ phải bắn ở từng pha, không nhầm với lõi của phòng |
+| ART-03 | Kit bãi vỡ và lớp sâu: 8 mảnh xác L2, 2 mảnh L3, 1 vành tàu mẹ L4, 6 hình thiên thạch | K20 | 54, 66, 67 | art-concept, rồi art-2d | chờ nhân vật và chờ Lead xem ART-17. Món và thứ tự ở `projects/the-novent/xep-viec-map.md`, thay số lượng ở cột Việc, phiên `art-bai-vo`, cỡ file theo quy cách nạp hình của Tech Lead. Brief `projects/the-novent/brief-art-03-bai-vo.md`. Lên màu chờ ART-15. Mẫu là ảnh 13 của board. Ở máy công ty có thể còn ảnh nháp của phiên gen-k17, kiểm trước khi làm mới | Ghép thử 1920x1080, vật L1 nổi hơn mọi lớp khác theo trần sáng ở `do-sau-thi-giac.md` mục 3 |
+| ART-21 | Recovery Corridor: đèn phao, vệt dẫn | ENV-16, 17 | 60 | art-concept | chờ chốt | GDM chốt rìa map (GD-095) |
+| ART-22 | Node và container: mảnh vỡ, quặng, băng, hòm, tấm vỏ | ENV-21 đến 25, 52, 53 | 46 đến 49 | art-concept | chờ, sau nhịp 1A | Tô đen vẫn phân biệt từng loại node |
+| ART-23 | Recall Beacon, Oxygen Cache | ENV-26, 27 | 51, 62 | art-concept | chờ, sau nhịp 1A | Đọc được từ xa ở 1280x720 |
+| ART-04 | Quy tắc icon, 12 icon mẫu, ký hiệu 4 phẩm cấp mẫu (chết, sống 1 đến 3 sao), độ hiếm | K19, K04 | 38 đến 44, 99 | art-concept, art-ui | chờ ART-15. Ảnh nháp của phiên gen-k19-k04 chưa có trong repo | Phân biệt được khi bỏ màu, ở 48 px [GIẢ ĐỊNH, art-ui chốt cỡ] |
+
+### Đợt B - chờ Lead chốt mục 3
+
+| ID | Việc | Mục | Dòng Assets | Vai | Trạng thái | Chờ |
+|---|---|---|---|---|---|---|
+| ART-05 | 3 bóng dáng Ember dạng cụm module, chọn 1 rồi lên màu | K02 | 57, 70 | art-concept | chờ chốt | Lead chọn bóng dáng. Phần phác có thể làm trước |
+| ART-06 | Nốt K08: đồ trạm màu slot cho Việt và Niamh, idle, 8 mảnh bộ đồ, bản đội mũ | K08 | 1, 4, 5, 10 | art-concept | sẵn sàng phần phác, lên màu chờ ART-15 | ART-15 |
+| ART-07 | Thử 3 clip Mang thành phẩm, Kéo vật, Ngạt trên rig chung trước khi vẽ đủ 48 bộ hình | - | 6, 7, 9 | art-motion, art-tech | chờ chốt | Câu 3, ART-06 |
+
+### Đợt C - chờ greybox của phòng Game Designer
+
+| ID | Việc | Mục | Dòng Assets | Vai | Trạng thái | Chờ |
+|---|---|---|---|---|---|---|
+| ART-08 | Nội thất Ember: trung tâm kết nối, 8 chức năng, Hỏng và Hoạt động | K18 | 70, 71, 72 | art-concept | chờ greybox | TBD-20, ART-05 |
+| ART-09 | Cảng chữ U: 3 dock, Fabricator, khu bảo trì | mới | 76, 77, 80 đến 84 | art-concept, art-ui | chờ greybox | TBD-20, TBD-C1-06 |
+| ART-10 | Station Cinder 3 khu | K13 | 55, 56, 64 | art-concept | chờ greybox | GD-088 mốc 2 |
+
+### Đợt D - sau khi A và B được duyệt
+
+| ID | Việc | Mục | Vai | Trạng thái | Chờ |
+|---|---|---|---|---|---|
+| ART-11 | SF1 Vành đai ngoài. Brief cũ còn Lao từ, sửa brief trước | K10 | art-concept | chờ duyệt đợt A | ART-01, 02, 03 |
+| ART-12 | SF2 Ember hỏng, SF3 Ember đã sửa. Brief cũ sai trang phục và bố cục trạm | K11, K12 | art-concept | chờ duyệt | ART-05, 08 |
+| ART-13 | 3 hazard: Mảnh trôi, Cáp chập, Ống xì | K17 | art-concept | chờ, nhịp 1C. GDM mở lại 2026-12-23 | Người dùng rút khỏi đợt 1 ngày 2026-12-02, nhưng dòng 58 là MVP Highest nên phải mở lại |
+
+### Việc dọn tài liệu
+
+| ID | Việc | Vai | Trạng thái |
+|---|---|---|---|
+| ART-14 | Sửa tài liệu art còn luật cũ (Lao từ, Súng lưới, Dùi xung, Lồng mẫu, xua đi, top-down 45 độ): `vat-pham-cho-art.md`, `boi-canh-cho-art.md`, `C/11-vu-khi-trang-bi/*.md`, `C/10-vfx/*.md`, `C/02-style-frame/task-sf*.md`. Chỉ sửa file khi đợt vẽ cần tới nó | art-concept, art-motion | sẵn sàng |
+
+Cho tới khi ART-14 xong, file nào trong danh sách trên lệch GDD thì theo GDD.
+
+## 3. Chờ Lead chốt
+
+| # | Câu | Đề xuất của Art Leader | Vì sao |
+|---|---|---|---|
+| 1 | **Đã chốt 2026-12-23.** Preset thứ hai của MVP | Niamh, thay Jonas | Còn phải xử lý: cặp Việt, Niamh sát ngưỡng mù màu (delta E 10,4, ngưỡng 10), nên tách thêm bằng dáng và hình slot. Kiểm ở ART-15 |
+| 2 | **Theo luật đã có, không chờ nữa.** Tỉ lệ người, đồ sạch hay mòn | Sprite 5,5 đầu (Lead chốt 2026-11-26). Chân dung, key art kéo dài. Đồ sạch theo board, Lead xác nhận khi xem ART-15 | GDD đã sửa theo (GD-092). Dáng hông của Niamh cũng hỏi ở ART-15 |
+| 3 | Số hướng vẽ nhân vật | **Tạm dừng 2026-12-23**, chưa bỏ. Đề xuất cũ: 2 hướng, lật gương ra 4 | Lead "Thử web trước": so 3D với 2D trên bản web rồi mới chốt cho Unity |
+| 4 | Bóng dáng Ember | Chọn trên 3 phác của ART-05 | GDD chỉ chốt là cụm module, chưa chốt hình |
+| 5 | **Đã chốt 2026-12-23.** Đồ mặc trong trạm | Màu slot như tranh mới | Ra ngoài không gian mặc bộ EVA trắng có mảng màu slot |
+
+## 4. Rủi ro
+
+| Rủi ro | Mức | Cách giảm |
+|---|---|---|
+| 101 dòng asset MVP (43 Highest, 36 High, 19 Medium, 3 Low), 1 artist, chưa có mốc ngày | Cao | Sau đợt A đo giờ thật rồi xếp lịch. Nếu không vừa thì trình Lead danh sách cắt |
+| Vẽ kỹ rồi luật lại đổi, như K16 và K18 | Cao | Chỉ lên màu khi mục đó LOCKED trong `config/DecisionRegister.csv` hoặc đã có greybox |
+| Ingrid lẫn với Linh (3,6) và Niamh (8,3) khi mù màu deutan, ngưỡng 10. Số ở `ho-so-nhan-vat.md` mục 2a | Vừa | Vẽ Ingrid và Linh thì tách bằng dáng: Ingrid thấp rộng vai, đai công cụ lớn. Kiểm ảnh xám trước khi lên màu |
+| Bốn PC đều mặc đồ trắng nên lẫn nhau trong co-op | Cao | Màu slot từ 30% diện tích bộ đồ trên sprite, thử ở ART-15 |
+| Ảnh concept đều là ảnh AI | Vừa | Không dùng làm asset cuối khi artist chưa duyệt rõ. Ghi lại để khai báo trên Steam |
+| Ảnh nháp chưa commit chỉ nằm trên máy đã gen | Vừa | Kiểm máy công ty trước khi làm ART-03, ART-04, ART-10 |
+
+## 5. Cách chạy một việc
+
+1. Art Leader viết brief, đối chiếu từng món với GDD và `config/DecisionRegister.csv`.
+2. Vai làm, tự kiểm. Mỗi việc tối đa 4 lần sinh ảnh, quá thì dừng báo Art Leader.
+3. `art-critic` chấm, ghi `production/review-log.md`. Không tiêu chí nào dưới 3, trung bình từ 4.
+4. Nguyễn Anh Thơ duyệt hình. Chỗ khác luật Lead thì lên mục 3 cho Lead quyết.
+5. Art Leader đổi trạng thái ở đây, ghi `production/DECISIONS.md`, báo GDM chỗ GDD cần sửa.
+
+Công cụ theo máy: laptop G15 không có Python, Node và Codex CLI. Vẽ bằng SVG, canvas rồi xuất bằng `tools/xuat-anh.ps1` (chạy thử được 2026-12-23). Không chạy được `C/_gen/gen_concept.py` và `tools/asset_gate.py`, hai thứ này chạy ở máy công ty. Đợt đang chạy: `projects/the-novent/phoi-hop-dot-1.md`.

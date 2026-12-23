@@ -1,2 +1,20 @@
 tools/.venv/
 __pycache__/
+
+# Tranh goc cua artist va file ghep tu tranh goc: repo cong khai, chi commit khi Lead cho phep (2026-12-23)
+C/05-nhan-vat/tranh-tho-*/*.png
+C/05-nhan-vat/**/nguon/*wip*
+C/05-nhan-vat/art-20/
+C/05-nhan-vat/art-24/
+C/05-nhan-vat/**/*.psd
+C/05-nhan-vat/**/*.pcraft
+C/05-nhan-vat/art-27/
+C/05-nhan-vat/art-16/
+C/05-nhan-vat/art-25-gpt/
+C/05-nhan-vat/art-28/
+C/06-moi-truong/art-29/
+C/12-poster/
+C/05-nhan-vat/art-31/
+C/05-nhan-vat/art-33/
+C/05-nhan-vat/art-35/
+C/05-nhan-vat/art-18/

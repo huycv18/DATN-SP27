@@ -82,3 +82,4 @@ Reputation,c1,ServiceSuccessRP,1,REFERENCE,
 Reputation,c1,OrderFailureRP,-4,REFERENCE,
 Reputation,c1,ServiceFailureRP,-2,PROPOSED,
 Reputation,c1,MinRP,0,PROTOTYPE,
+Waste,c1,WarningThreshold,0.7,PROPOSED,Gần đầy của khay chất thải

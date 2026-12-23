@@ -1,12 +1,12 @@
 {
   "them": [
-    "Dòng báo ở trạm nằm gọn phía trên, tự tắt khi sang màn khác",
-    "Bản đồ lớn (phím M): chú giải nằm ngoài khung, không còn che lối về",
-    "Bản vẽ mang về hiện tên thay cho mã"
+    "Phiên bán đầu tiên: tàu của Tikko đậu thêm 1 giây để kịp đọc lời thoại",
+    "Chơi được trọn chương 1, từ tỉnh dậy tới lắp xong động cơ",
+    "HUD mới lúc bay"
   ],
   "chuaXong": [
-    "Bản đồ lớn còn bị thanh trang bị và thẻ Oxy đè lên mép",
-    "Vệt mảnh vụn báo dòng cuốn ở rìa map còn chỉnh tiếp",
-    "Nhân vật và Driftlife còn là hình khối"
+    "Màn trạm, cảng và menu còn là giao diện tạm",
+    "Nhân vật và Driftlife còn là hình khối",
+    "Số liệu chương 1 còn là số thử"
   ]
 }

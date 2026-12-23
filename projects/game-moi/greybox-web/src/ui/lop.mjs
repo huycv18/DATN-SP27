@@ -28,7 +28,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   const hud = el('div', 'ui-hud');
   const lopMan = el('div', 'ui-man-lop');
   const goc = el('div', 'ui-goc', [hud, lopMan]);
-  Object.assign(goc.style, { position: vao ? 'absolute' : 'fixed', left: '0px', top: '0px', transformOrigin: '0 0', zIndex: '30', pointerEvents: 'none' });
+  if (!vao) goc.classList.add('noi');
   (vao ?? doc.body).append(goc);
   let cu = { khoa: null, chu: null };
   let moBoi = null; // data-khoa của nút đã mở hộp xác nhận

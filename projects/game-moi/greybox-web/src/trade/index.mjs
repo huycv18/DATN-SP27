@@ -142,6 +142,8 @@ function deliver(ctx, st, dock) {
     ship.service.when = 'post';
   } else if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PostDeliveryRequestChance')) {
     ship.service = newService(ctx, 'post');
+  } else if (st.tutorial) {
+    ship.timer = SO_TAM.tutorialStay;
   } else {
     leave(ctx, ship);
   }
@@ -177,6 +179,8 @@ function stepShips(ctx, st, dt) {
       const order = t.orders.find((o) => o.id === ship.orderId);
       order.patience -= dt;
       if (order.patience <= 1e-9) failOrder(ctx, st, order);
+    } else if (ship.state === 'done' && !ship.service) {
+      if ((ship.timer -= dt) <= 1e-9) leave(ctx, ship); // tàu hướng dẫn đậu thêm cho kịp đọc lời Tikko
     } else if (ship.state === 'done') {
       ship.service.patience -= dt;
       if (ship.service.patience <= 1e-9) {

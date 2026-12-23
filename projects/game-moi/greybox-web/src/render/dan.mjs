@@ -3,6 +3,7 @@ import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
+import { nightFill } from './dem.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
 const darkness = (proj, nx, nz) => 0.31 + 0.13 * Math.SQRT2 * (proj.side(nx, nz) / Math.hypot(nx, nz));
@@ -29,6 +30,24 @@ export function createPainter(g, makeCanvas) {
     if (!patterns.has(img)) patterns.set(img, g.createPattern(img, 'repeat'));
     return patterns.get(img);
   };
+  // Ảnh pha màu đêm, làm một lần cho mỗi mức tối. painter.night > 0 thì sprite và khối lấy ảnh này.
+  let night = 0;
+  const tintedBy = new WeakMap(); // img -> { level, canvas }
+  function tinted(img, level) {
+    if (!level) return img;
+    let made = tintedBy.get(img);
+    if (made?.level !== level) {
+      if (made) patterns.delete(made.canvas);
+      const canvas = makeCanvas(img.width, img.height);
+      const c = canvas.getContext('2d');
+      c.drawImage(img, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      c.fillStyle = nightFill(level);
+      c.fillRect(0, 0, img.width, img.height);
+      tintedBy.set(img, made = { level, canvas });
+    }
+    return made.canvas;
+  }
   const place = (cam) => {
     const k = cam.scale();
     const proj = cam.proj();
@@ -62,7 +81,7 @@ export function createPainter(g, makeCanvas) {
     const { k, X, Y } = place(cam);
     const transform = { a: m.a * k, b: m.b * k, c: m.c * k, d: m.d * k, e: X(m.e), f: Y(m.f) };
     const paint = (source) => {
-      const pattern = patternOf(source);
+      const pattern = patternOf(tinted(source, night));
       pattern.setTransform(transform);
       g.fillStyle = pattern;
       g.fill();
@@ -114,6 +133,8 @@ export function createPainter(g, makeCanvas) {
 
   return {
     fill,
+    tinted,
+    set night(level) { night = level; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
     sprite(cam, img, box, alpha = 1, ringed = false) {
       const { k, X, Y } = place(cam);
@@ -125,7 +146,7 @@ export function createPainter(g, makeCanvas) {
         const ring = ringOf(img, pad);
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }
-      g.drawImage(img, X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
+      g.drawImage(tinted(img, night), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
       g.restore();
     },
     // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.

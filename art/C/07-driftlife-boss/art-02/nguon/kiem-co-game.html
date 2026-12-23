@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><canvas id=c width=1280 height=720></canvas><script src=ve.js></script><script>
+// Cụm ngực ở đúng cỡ game khi chạy 1280x720 (tỉ lệ 0,46 x 2/3), ảnh xám
+const c=document.getElementById('c').getContext('2d');c.fillStyle=G(46);c.fillRect(0,0,1280,720);c.filter='grayscale(1)';
+const T=['dong','mo','khep','vo'],N=['Đóng','Bật ra','Sắp khép','Lõi vỡ'];
+['A','B'].forEach((k,j)=>{T.forEach((t,i)=>{const x=220+i*280,y=150+j*330;c.save();c.translate(x,y);c.scale(2/3,2/3);seed(3);const S=spl([[60,210,50],[24,150,60],[2,60,62],[0,-60,56]],{b:-.3});tube(c,S,{rg:20});mieng(c,-6,-84,60,.8,-.12);nguc(c,0,30,.02,.46,k,t);c.restore();chu(c,N[i],x,y+190,22,220,'center')});chu(c,'Cách '+k,30,160+j*330,24,220)});
+</script>

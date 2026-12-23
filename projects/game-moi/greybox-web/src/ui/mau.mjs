@@ -1,4 +1,5 @@
-// Bảng màu và cỡ của giao diện. Mã và tên theo ux-ui.md 2.14 "Bảng màu giao diện". Mã màu chỉ viết trong file này.
+// Bảng màu, cỡ và phông của giao diện. Mã và tên theo ux-ui.md 2.14 "Bảng màu giao diện".
+// Thay giao diện thì sửa ba file: mau.mjs, kieu.mjs, bo.mjs. File khác không viết mã màu hay tên phông (test/giao-dien-nguon.test.mjs).
 export const MAU = {
   nen: '#121236', panel: '#1B2350', o: '#252F63',
   vien: '#4E5A8A',          // đường chia, viền trang trí
@@ -21,14 +22,43 @@ export const CO = {
   ten: 42, panel: 30, chu: 22, phu: 20, nhoNhat: 20,
   leNgang: 58, leDoc: 32, giuaPanel: 32, trongPanel: 24, o: 8,
   bo: 12, vien: 2, nut: 56,
+  khe: 16, kheRong: 64, boNho: 8,
 };
 
 export const PHONG = '"Segoe UI", system-ui, sans-serif';
+
+// Chữ và nền vẽ thẳng lên canvas. Giá trị giữ đúng như đang vẽ, giao diện mới gộp dần với MAU.
+export const MAU_CANVAS = {
+  chu: '#FFFFFF',                 // chữ trắng trên cảnh
+  vienChu: '#18181C',             // viền chữ trên cảnh
+  vienChuDam: 'rgba(0,0,0,0.75)', // viền chữ của HUD bản đồ (tools/ve.mjs)
+  nenNhac: 'rgba(10,19,33,0.82)', // nền lời nhắc cạnh người
+  muc: '#0A1321',                 // nét đậm của lời nhắc và hiệu ứng (render/nhac.mjs INK)
+  nenBanDo: '#000000',            // nền World Map
+};
+
+// HUD lúc bay (ban-giao/ui-clean-slate/hud-expedition). Màn trạm, cảng, menu vẫn dùng MAU. CSS: --ui-hud-<tên>.
+export const MAU_HUD = {
+  tam: '#0D1116', lot: '#05070A', net: '#66727E',
+  chu: '#EEF1E8', phu: '#AEB8C0',
+  oxy: '#3FE3F0',    // chỉ Oxy của mình
+  chuY: '#FFD23F',   // cần chú ý: hazard, lệch, đầy
+  mat: '#FF6A5C',    // mất ngay: Oxy 10%, sắp thoát, mẫu chết
+};
+export const PHONG_HUD = 'Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif';
+export const phongHud = (co = 'chu', dam = 'dam') => `${DAM[dam] ?? dam} ${CO_CANVAS[co] ?? co}px ${PHONG_HUD}`;
+
+// Cỡ chữ và độ đậm cho canvas (px của canvas).
+export const CO_CANVAS = { nhanNho: 13, nhanMoc: 14, nhan: 15, phu: 20, chu: 22, vua: 24, to: 28, sao: 30, tieuDe: 40 };
+export const DAM = { thuong: 500, dam: 600, rat: 700 };
+/** Chuỗi cho g.font. co, dam: tên trong CO_CANVAS và DAM, hoặc số. */
+export const phongCanvas = (co = 'chu', dam = 'dam') => `${DAM[dam] ?? dam} ${CO_CANVAS[co] ?? co}px ${PHONG}`;
 
 const gach = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
 /** Biến CSS: --ui-nen, --ui-chu-phu, --ui-co-ten ... */
 export const bienCss = () => [
   ...Object.entries(MAU).map(([k, v]) => `--ui-${gach(k)}:${v}`),
+  ...Object.entries(MAU_HUD).map(([k, v]) => `--ui-hud-${gach(k)}:${v}`),
   ...Object.entries(CO).map(([k, v]) => `--ui-co-${gach(k)}:${v}px`),
 ].join(';');

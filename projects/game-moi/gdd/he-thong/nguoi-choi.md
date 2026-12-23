@@ -62,13 +62,15 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 3. Đẩy là gia tốc ngay, không độ trễ nạp lực. Đẩy ngược hướng đang trôi thì gia tốc nhân 1,5 để đảo chiều gọn (REFERENCE).
 4. Buông phím thì tự giảm tốc 12 u/s2. Từ tốc độ tối đa bậc 0 dừng sau 0,5 giây và đi thêm 1,5 u (REFERENCE, 06 mục 2).
 5. Phanh chủ động (giữ Space hoặc LT): giảm tốc 36 u/s2, dừng sau 0,167 giây và đi thêm 0,5 u. Phanh không tốn Oxy. Đây là cách dừng đúng chỗ để khai thác và nhặt.
-6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng nhìn. Tốn 4 Oxy, hồi 1,2 giây ở bậc 0. Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 6 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
+6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng nhìn. Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 6 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
 7. Va chạm: nhân vật là hình tròn bán kính 0,4 u. Chạm tường thì mất thành phần vận tốc vuông góc và trượt dọc tường (PROTOTYPE `WallSlide`). Va tường không mất Oxy. Corner correction 0,25 u để không kẹt góc (PROTOTYPE).
 8. Lực ngoài (vent, dòng đẩy của hazard, `map.md`) cộng vào vận tốc, phần do lực ngoài gây ra chặn ở 12 u/s (PROTOTYPE `ExternalForceSpeedCap`). Trần này không áp cho Dash.
 9. Kẹt vào địa hình quá 2 giây thì tự đẩy ra điểm trống gần nhất (REFERENCE).
 10. Tư thế ngoài không gian: lơ lửng, không đứng, không chân chạm sàn. Idle trôi nhấp nhô hình ảnh ±0,2 u, không đổi vòng va chạm. Khi bay thân nghiêng 10 độ theo hướng đẩy.
 11. Nhân vật ở lớp L1 (lớp chơi) của hệ thống lớp sâu và không lặn xuống lớp khác. Độ cao chỉ là hình ảnh (LOCKED D-MAP-01, [do-sau-thi-giac.md](do-sau-thi-giac.md)).
 12. Túi đầy không làm chậm, không giảm gia tốc, không tăng hao Oxy (LOCKED D-EXP-02). Chỉ kéo vật và trạng thái Ngạt làm giảm tốc.
+13. Choáng (đòn hoặc hazard có ghi Choáng, `map.md`): không bay, phanh, Dash, dùng trang bị và không làm thao tác giữ nào. Không nhặt được đồ. Vẫn trôi theo đà và giảm tốc 12 u/s2 như khi buông phím, vẫn xoay ngắm, vẫn ping được, vẫn hao Oxy (PROPOSED, log GDM 132, 134).
+14. Bị đẩy (lực ngoài) không phải trúng đòn nên không hủy thao tác giữ. Bị đẩy ra ngoài bán kính hủy của thao tác thì vẫn hủy (PROPOSED, log GDM 132).
 
 Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răng nó khép, mất 4 Oxy thay vì một cú cắn."
 
@@ -93,9 +95,9 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 
 | Ngưỡng | Hiển thị | Âm |
 |---|---|---|
-| 50% | Thanh chuyển vàng | Bíp chậm mỗi 3 giây |
-| 25% | Thanh đỏ nhấp nháy | Bíp mỗi 1,5 giây |
-| 10% | Viền màn hình đỏ, thở dốc | Bíp mỗi 0,7 giây |
+| 50% | Thanh chuyển vàng | Một tiếng khi vừa chạm, không lặp (PROPOSED, log GDM 133) |
+| 25% | Thanh đỏ nhấp nháy | Bíp lặp mỗi 1,5 giây |
+| 10% | Viền màn hình đỏ, thở dốc | Bíp lặp mỗi 0,7 giây |
 
 10. Oxy chạm 0: Solo là thất bại ngay (mục 2.3.1). Co-op là Ngạt (mục 2.3.2). Chạm 0 khi chưa giữ xong Recall thì hủy Recall rồi xử như trên. Giữ xong đúng cùng lúc Oxy về 0 thì tính là đã thoát.
 
@@ -160,7 +162,7 @@ Ví dụ: "Bạn tôi về 0, tôi phanh sát bên, giữ V. Đồng hồ của 
 #### 2.4.1 Cargo
 
 1. Cargo giới hạn duy nhất bằng kg. Không giới hạn số ô, mang đầy không bị phạt (LOCKED D-EXP-02, D-EXP-41A). Sức chứa theo cấp ở mục 2.6.
-2. Tài nguyên, mẫu chết và mẫu sống dùng chung một Cargo (LOCKED D-EXP-18). Vật nhiệm vụ quản lý riêng. Trang bị ở Toolbelt không tính kg.
+2. Tài nguyên, mẫu chết và mẫu sống dùng chung một Cargo (LOCKED D-EXP-18). Vật nhiệm vụ nhỏ (như SMP-191) cũng vào Cargo và tính kg như món khác. Vật nhiệm vụ lớn phải kéo (như buồng ngủ đông) nằm ngoài Cargo, không tính kg (LOCKED D-EXP-62, mục 2.5). Cả hai loại không bao giờ mất vĩnh viễn. Trang bị ở Toolbelt không tính kg.
 3. Giao diện lưới, đề xuất 6 x 4 (24 ô), vượt thì cuộn hoặc chuyển trang (PROTOTYPE `DisplayGridColumns`, `DisplayGridRows`). Mỗi icon 1 x 1, không xoay, không xếp hình. Trang bị hiển thị riêng phía trên lưới.
 4. Xếp chồng: tài nguyên cùng loại gộp một ô, vật tiêu hao gộp được. Mẫu sống gộp theo loài và sao nhưng mỗi cá thể lưu loài, sao và kg riêng. Mẫu sống và mẫu chết không gộp với nhau.
 5. Nhặt thủ công: ngắm hoặc đứng gần rồi bấm nhặt, không tự hút khi bay ngang (LOCKED D-EXP-09). Một lần bấm là đề xuất, tầm và thời gian nhặt TBD (`InventoryRules`).
@@ -306,7 +308,7 @@ Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau.
 
 1. Một ngày có tối đa một chuyến ở mỗi pha Sáng, Chiều, Tối (K22, LOCKED R02-DAY). Chuyến thất bại vẫn dùng mất pha. Luật ngày ở `../00-khung-game.md` mục 4.
 2. Mọi người đang online bấm Ready thì mới xuất phát. Đi cả nhóm, về cả nhóm, không ai ở lại trạm (LOCKED D-EXP-56, D-EXP-65).
-3. Thế giới giữ tối đa 4 nhân vật (4 slot màu), thuộc host (C1, C2). Người vào sau lấy slot trống thấp nhất, là người sống sót vớt về, đặt tên mới (`cot-truyen.md`, `ho-so-nhan-vat.md` luật 11). Trang bị ban đầu của người vào sau là Plasma Tether và Mining Drill (PROPOSED, theo D-C1-16), còn lại tự chế từ công thức chung. Bộ đồ theo cấp chung.
+3. Thế giới giữ tối đa 4 nhân vật (4 slot màu), thuộc host (C1, C2). Người vào sau lấy preset trống đầu tiên theo thứ tự Việt, Niamh, Jonas, Mei (màu và slot đi theo preset), là người sống sót vớt về, đặt tên mới (`cot-truyen.md`, `ho-so-nhan-vat.md` luật 11). Trang bị ban đầu của người vào sau là Plasma Tether và Mining Drill (PROPOSED, theo D-C1-16), còn lại tự chế từ công thức chung. Bộ đồ theo cấp chung.
 4. Người vào giữa lúc nhóm đang ở ngoài thì chờ tới khi chuyến kết thúc (C2, TBD-06).
 5. Hết slot thì hiện "Phòng đầy". Host xóa nhân vật của người đã rời lâu để nhường slot (REFERENCE).
 6. Mất kết nối giữa chuyến: giữ chỗ 15 giây, nhân vật đứng yên, bất tử, Oxy đóng băng (C10, LOCKED P-GDM-07, số trong `ExpeditionRules.ReconnectGraceDuration` còn TBD-06). Quá hạn hoặc khách chủ động rời thì tính là thất bại như K2, giữ 1 đơn vị (người chọn hay game tự chọn khi vắng mặt là TBD-06).
@@ -315,7 +317,7 @@ Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau.
 ### 2.10 Thoát chuyến (K4)
 
 1. Chỉ thoát ở hai nơi hợp lệ, không thoát từ vị trí bất kỳ (LOCKED D-EXP-08, D-EXP-45).
-2. Recovery Corridor: hành lang dọc rìa gần bãi vỡ, không phải một cửa. Vào bất kỳ đâu trong hành lang, xác nhận Return to Station rồi chuyển cảnh ngắn (cách xác nhận là PROPOSED, 06 mục 7). Bề rộng hành lang và thời gian chuyển cảnh TBD (TBD-07).
+2. Recovery Corridor: hành lang dọc rìa gần bãi vỡ, không phải một cửa. Vào bất kỳ đâu trong hành lang, xác nhận Return to Station rồi chuyển cảnh ngắn (cách xác nhận là PROPOSED, 06 mục 7). Từ lúc xác nhận thì tính là đã thoát: Oxy ngừng hao, không nhận sát thương. Xác nhận đúng khung Oxy về 0 vẫn tính là thoát, giữ toàn bộ Cargo (PROPOSED, log GDM 129). Bề rộng hành lang và thời gian chuyển cảnh TBD (TBD-07).
 3. Recall Beacon (số REFERENCE, `ExtractionProfile`): chương 1 có 1 điểm mỗi chuyến, vị trí đổi, phát hiện trong 30 u rồi chia sẻ cho nhóm. Đứng trong 1,5 u, giữ F 5 giây, vẫn hao Oxy. Hủy khi thả phím, trúng đòn hoặc ra quá 2,5 u. Dùng được nhiều lần, mỗi người kích riêng.
 4. Mỗi người trong nhóm được thoát bằng lối khác nhau (LOCKED D-EXP-58).
 5. Người thoát thành công giữ toàn bộ Cargo, ngừng hao Oxy, chờ hoặc xem đồng đội, không quay lại chuyến và không dùng trạm cho tới khi cả nhóm kết thúc (LOCKED D-EXP-59).
@@ -391,7 +393,8 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 | Ca | Xử lý |
 |---|---|
 | Oxy về 0 đúng khung Recall hoàn tất | Recall thắng, tính là thoát (REFERENCE, thứ tự xử lý ở mục 6) |
-| Đòn trúng đúng khung Recall hoàn tất | Đòn thắng, Recall bị hủy |
+| Đòn trúng đúng khung thao tác giữ hoàn tất (Recall, bình Oxy, cache) | Đã giữ đủ thời gian trong khung đó thì tính là xong, đòn xử sau. Recall xong là đã thoát nên không nhận đòn. Trúng khi chưa giữ đủ thì hủy (PROPOSED, log GDM 128) |
+| Xác nhận Return to Station đúng khung Oxy về 0 | Tính là đã thoát, giữ toàn bộ Cargo (PROPOSED, log GDM 129) |
 | Oxy về 0 do hao nền, không do đòn | Như mọi trường hợp về 0 |
 | Solo, Oxy về 0 ngay sát Corridor nhưng chưa vào | Thất bại, không có Ngạt |
 | Co-op, chỉ còn một người Active rồi người đó Ngạt | Vẫn có Ngạt, không ai chia được, chỉ còn cách tới Corridor (PROPOSED) |
@@ -400,7 +403,7 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 | Hai người cùng chia cho một người | Cho phép, Oxy cộng dồn (PROPOSED, tốc độ chốt TBD-05) |
 | Người cho chạm mức tối thiểu giữa lúc chia | Ngừng chảy, đồng hồ Ngạt chạy tiếp |
 | Dùng bình khi Oxy gần đầy hoặc chạm trần 25% | Hồi phần còn lại, bình vẫn tiêu |
-| Bị đánh giữa lúc dùng bình hay cache | Hủy, chưa tiêu |
+| Bị đánh giữa lúc dùng bình hay cache, chưa giữ đủ | Hủy, chưa tiêu |
 | Cargo đầy, mẫu vừa bắt không vừa kg | Mẫu nằm lại tại chỗ như vật rơi (PROPOSED, chi tiết TBD-12) |
 | Mở Cargo giữa lúc bị đánh | Không dừng thời gian, màn mở như lớp chồng |
 | Thả đồ rồi chết | Đồ đã thả nằm lại cho đồng đội nhặt tới hết chuyến |
@@ -426,7 +429,7 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 
 Trạng thái người chơi: Active, Suffocating, Recovered, Dead, Exited (CFG-02). Exited không hao Oxy và không quay lại. Chỉ khi mọi người Dead hoặc Exited mới settle.
 
-Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhật vận tốc, va chạm, tương tác giữ (Recall, Chia Oxy, bình, cache), hao Oxy, áp sát thương, kiểm Recall xong, kiểm Oxy về 0, kiểm đồng hồ Ngạt. Host quyết: trừ Oxy chia, Ngạt, chết, nhặt, thả, giữ 1 đơn vị, trừ kho và Tally đúng một lần.
+Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhật vận tốc, va chạm, tương tác giữ (Recall, Chia Oxy, bình, cache: giữ đủ thời gian thì hoàn tất ngay ở bước này), hao Oxy, áp sát thương (hủy thao tác giữ chưa đủ), kiểm Oxy về 0, kiểm đồng hồ Ngạt. Host quyết: trừ Oxy chia, Ngạt, chết, nhặt, thả, giữ 1 đơn vị, trừ kho và Tally đúng một lần.
 
 | Sự kiện (gửi gd-tech cho Event Tracking) | Tham số |
 |---|---|
@@ -575,3 +578,6 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-23 | Bỏ số camera nhìn trước 1,5 u và trễ 0,15 giây: số camera chỉ ở `ky-thuat.md` mục 2.6, MVP không nhìn trước (log GDM 126) | GD-083 | gd-character |
 | 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. Bỏ Sơ cứu (cứu bằng Chia Oxy liên tục), bỏ ngạt khi Solo, bỏ ghim món (chọn 1 đơn vị lúc thất bại), túi Khối và phạt tải thành Cargo kg, đai dụng cụ 3 đến 5 ô thành Toolbelt 4 ô, nhặt tự động thành nhặt thủ công, đồ thả 30 giây thành nằm tới hết chuyến, cửa khí thành Recovery Corridor, bỏ vạch đủ về, đi cả nhóm về cả nhóm, thêm Oxygen Cache, spectator, dây kéo vật nhiệm vụ. Gỡ mã TOL-102, TOL-201, TOL-202, TOL-203, TOL-211, TOL-501, CON-102, CON-103, UPG-RACK, trục T-DUNGCU, mục Điểm tự quyết, Phản biện khung, Lệch cần vai khác sửa. Bỏ số sim cũ | GD-SRC-01, DecisionRegister, brief đợt 14 | gd-character |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-23 | GD-091: ghi log GDM 128 đến 133 cho greybox, nhãn PROPOSED: thao tác giữ đủ thời gian thắng đòn cùng khung (đổi thứ tự xử lý ở mục 6, bỏ ca "đòn thắng Recall"), xác nhận ở Recovery Corridor cùng khung Oxy 0 là thoát, Dash cần Oxy lớn hơn chi phí và hồi tính từ đầu cú, Choáng và bị đẩy, bíp 50% chỉ một tiếng, Choáng giảm tốc như buông phím và không nhặt được | GD-088, log GDM 128, 129, 130, 132, 133, 134 | gd-character |
+| 2026-12-23 | GD-092: người vào sau lấy preset trống theo thứ tự Việt, Niamh, Jonas, Mei thay cho slot trống thấp nhất | DECISIONS 2026-12-23 | gd-character |
+| 2026-12-23 | Mục 2.4.1: bỏ câu "vật nhiệm vụ quản lý riêng". Vật nhỏ như SMP-191 vào Cargo và tính kg, vật kéo nằm ngoài Cargo, cả hai không mất vĩnh viễn | Log GDM 143 | gd-character |

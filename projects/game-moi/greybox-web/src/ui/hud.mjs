@@ -2,7 +2,8 @@
 // Vòng bắt, vòng giữ và lời nhắc cạnh người vẽ trên canvas, không ở đây.
 //   moHinhHudUi(ctx, trang, giay, nho) -> mô hình | null   (null: không phải lúc bay)
 //   capNhatHud(ctx, trang, giay)        gọi mỗi khung hình từ src/tools/ve.mjs
-import { el, thanh, oTrangBi } from './bo.mjs';
+import { el, hinhDungCu } from './bo.mjs';
+import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { lopChung } from './lop.mjs';
 import { moHinhHud, doNhay, khungBanDo } from '../tools/logic.mjs';
 import { tenVat } from '../game/index.mjs';
@@ -16,6 +17,9 @@ const KHU = { Near: 'Vành đai ngoài, khu Gần', Mid: 'Vành đai ngoài, khu
 const GIAY_KHU = 2;    // HUD-11
 const GIAY_NHAT = 3;
 const DONG_NHAT = 3;   // HUD-09: tối đa 3 dòng, gộp loại
+const GAN_DAY = 0.9;   // Cargo từ mức này thì gắn nhãn "Gần đầy"
+const SO_DOT = 20;     // cột Oxy, mỗi đốt 5%
+const loaiDungCu = (ten) => (!ten ? 'trong' : /Tether/.test(ten) ? 'tether' : /Drill/.test(ten) ? 'drill' : /Stasis/.test(ten) ? 'stasis' : null);
 
 function tenKhu(ctx) {
   const p = ctx.player;
@@ -35,6 +39,13 @@ function trongTui(ctx) {
   // Mẫu bắt được đã có thẻ HUD-20, không báo lại ở đây.
   return ra;
 }
+
+// World Map chiếm gần hết màn: chỉ còn Oxy và cảnh báo Oxy, thu gọn vào lề trái.
+const chiOxy = (mo) => (!mo.banDo ? mo : {
+  ...mo,
+  o: null, kg: null, kgMax: null, day: false, khu: null, binh: null, hoi: null, thieuDash: false, dong: [], nhat: [], ketThuc: null,
+  nhan: null, baoLoi: null, ria: null, ngay: null, mucTieu: null, canh: null, khungMap: null,
+});
 
 export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
   if (ctx.game && ctx.game.where !== 'trip') return null;
@@ -59,7 +70,7 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
 
   const binhConHoi = ctx.player.bottleLeft ?? null;
   const k = ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
-  return {
+  return chiOxy({
     oxy: h.oxy, oxyMax: h.oxyMax,
     muc: h.muc, canhBao: CANH_BAO[h.muc] ?? null,
     nhay: Math.round(doNhay(h.muc, giay - (trang.lucCham ?? -99), ctx.params) * 10) / 10,
@@ -81,7 +92,8 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
     ketThuc: h.ketThuc && !h.choi ? h.ketThuc : null,
     banDo: !!trang.banDoMo,
     canh: k ? { y: Math.round(k.y + k.h) } : null,
-  };
+    khungMap: k ? { x: Math.round(k.x), y: Math.round(k.y), w: Math.round(k.w), h: Math.round(k.h) } : null,
+  });
 }
 
 const chu = (e, v) => {
@@ -90,40 +102,64 @@ const chu = (e, v) => {
   e.hidden = !s;
 };
 
-/** Dựng một lần, e.capNhat(mo) chỉ đổi chữ và bề rộng thanh. */
+/** Dựng một lần, e.capNhat(mo) chỉ đổi chữ và độ đầy. */
 export function taoHud() {
-  const canhBao = el('div', 'ui-hud-the canh-bao ui-hud-canh');
-  const oxy = thanh({ nhan: 'Oxy', giaTri: 0, toiDa: 1, mau: 'oxy' });
-  const hao = el('div', 'thieu', 'Hao nhanh');
+  const vien = el('div', 'ui-hud-vien');
+  const goc4 = el('div', 'ui-hud-goc nhip', [el('i'), el('i'), el('i'), el('i')]);
+
+  const dot = Array.from({ length: SO_DOT }, () => el('i'));
+  const cot = el('div', 'ui-hud-cot ui-tam', dot.map((i) => el('div', 'ui-hud-dot', i)));
+  const vach = [[0.5, '50%'], [0.25, '25%'], [0.1, '10%']].map(([p, c]) => {
+    const e = el('div', 'ui-hud-vach', `- ${c}`);
+    e.style.bottom = `${Math.round(p * SO_DOT * 16) + 50}px`;
+    return e;
+  });
+
+  const dauBao = el('span', null, '▲ ');
+  const chuBao = el('span');
+  const canhBao = el('div', 'ui-hud-the ui-hud-canh ui-tam', [dauBao, chuBao]);
+  const dash = el('div', 'ui-hud-the ui-tam thieu', '✕ Không đủ Oxy để Dash');
   const binh = el('div');
   const hoi = el('div', 'phu');
-  const cargo = thanh({ nhan: 'Cargo', giaTri: 0, toiDa: 1 });
-  const dash = el('div', 'thieu', '✕ Không đủ Oxy để Dash');
+  const theBinh = el('div', 'ui-hud-the ui-hud-binh ui-tam', [hinhDungCu('binh'), el('div', null, [binh, hoi])]);
+  const hao = el('span', 'hao', '›› Hao nhanh');
+  const soOxy = el('b');
+  const toiDa = el('span');
+  const khoiSo = el('div', 'ui-hud-the ui-hud-so ui-tam ray-b', [el('div', 'dau', [el('span', 'nhan-muc', 'OXY'), hao]), el('div', 'so', [soOxy, toiDa])]);
+  khoiSo.style.setProperty('--ray', 'var(--ui-hud-oxy)');
+  const duoiTrai = el('div', 'ui-hud-duoi-trai', [canhBao, dash, theBinh, khoiSo]);
   const dong = el('div', 'ui-hud-dong');
-  const theBinh = el('div', 'ui-hud-the ui-hud-binh', [binh, hoi]);
-  const theCargo = el('div', 'ui-hud-the kg', cargo);
-  const trai = el('div', 'ui-hud-trai', [el('div', 'ui-hud-the', [oxy, hao]), theCargo, dash, dong]);
 
+  const nhanDay = el('div', 'ui-hud-the ui-tam tl chu-y');
+  const soKg = el('b');
+  const kgToiDa = el('span');
+  const thuoc = el('i');
+  const theCargo = el('div', 'ui-hud-the ui-hud-cargo ui-tam tl ray-r', [
+    el('div', 'dau', [el('span', 'nhan-muc', 'CARGO'), el('span', 'kg', [soKg, kgToiDa])]),
+    el('div', 'ui-hud-thuoc', thuoc), el('div', 'ui-hud-khac'),
+  ]);
+  const nhat = el('div', 'ui-hud-nhat');
+  const duoiPhai = el('div', 'ui-hud-duoi-phai', [nhat, nhanDay, theCargo]);
+
+  const khungMap = el('div', 'ui-hud-map');
   const ngay = el('div', 'phu');
   const mucTieu = el('div');
-  const theMucTieu = el('div', 'ui-hud-the', [ngay, mucTieu]);
+  const theMucTieu = el('div', 'ui-hud-the ui-tam bl ray-r', [ngay, mucTieu]);
   const ria = el('div', 'phu');
   const riaCanh = el('div', 'thieu');
   const phai = el('div', 'ui-hud-phai', [theMucTieu, ria, riaCanh]);
 
-  const khu = el('div', 'ui-hud-the');
-  const cuon = el('div', 'ui-hud-the amber');
+  const khu = el('div', 'ui-hud-the ui-tam');
+  const cuon = el('div', 'ui-hud-the ui-tam chu-y');
   const giua = el('div', 'ui-hud-giua', [khu, cuon]);
 
-  const bao = el('div', 'ui-hud-the amber');
-  const nhan = el('div', 'ui-hud-the');
+  const bao = el('div', 'ui-hud-the ui-tam chu-y amber');
+  const nhan = el('div', 'ui-hud-the ui-tam ray-l');
   const o = el('div', 'ui-hud-o');
   const duoi = el('div', 'ui-hud-duoi', [nhan, bao, o]);
 
-  const nhat = el('div', 'ui-hud-nhat');
-  const vien = el('div', 'ui-hud-vien');
   const ket = el('div', 'ui-hud-ket');
-  const goc = el('div', 'ui-hud-man', [vien, canhBao, theBinh, trai, phai, giua, duoi, nhat, ket]);
+  const goc = el('div', 'ui-hud-man', [vien, goc4, cot, ...vach, duoiTrai, dong, khungMap, phai, giua, duoi, duoiPhai, ket]);
   let oCu = '';
   let dongCu = '';
   let nhatCu = '';
@@ -131,26 +167,59 @@ export function taoHud() {
   goc.capNhat = (mo) => {
     goc.hidden = !mo;
     if (!mo) return;
-    chu(canhBao, mo.canhBao && `▲ ${mo.canhBao}`);
-    canhBao.classList.toggle('gap', mo.muc === 10);
-    vien.hidden = !(mo.muc && mo.nhay > 0) && mo.muc !== 10;
-    vien.style.opacity = String(mo.muc === 10 ? Math.max(0.5, mo.nhay) : mo.nhay);
-    vien.classList.toggle('gap', mo.muc === 10);
-    oxy.capNhat(mo.oxy, mo.oxyMax, `${mo.oxy}/${mo.oxyMax}`);
-    oxy.classList.toggle('thieu-dash', !!mo.thieuDash);
+    goc.classList.toggle('tinh', giamChuyenDong());
+    goc.classList.toggle('ban-do', mo.banDo);
+    const muc10 = mo.muc === 10;
+    canhBao.hidden = !mo.canhBao;
+    chu(chuBao, mo.canhBao);
+    // Chỉ viền và tam giác nháy, chữ đứng yên.
+    dauBao.className = muc10 ? 'nhip nhanh' : mo.muc === 25 ? 'nhip' : '';
+    canhBao.className = `ui-hud-the ui-hud-canh ui-tam${muc10 ? ' mat muc10' : mo.muc === 25 ? ' chu-y muc25' : ' ray-l'}`;
+    vien.hidden = !(mo.muc && mo.nhay > 0) && !muc10;
+    vien.style.opacity = String(muc10 ? Math.max(0.5, mo.nhay) : mo.nhay);
+    vien.classList.toggle('gap', muc10);
+    vien.classList.toggle('nhip', muc10);
+    vien.classList.toggle('nhanh', muc10);
+    goc4.hidden = mo.muc !== 25;
+
+    const day = mo.oxyMax > 0 ? Math.max(0, Math.min(1, mo.oxy / mo.oxyMax)) * SO_DOT : 0;
+    dot.forEach((e, i) => {
+      const h = `${Math.round(Math.max(0, Math.min(1, day - i)) * 100)}%`;
+      if (e.style.height !== h) e.style.height = h;
+    });
+    cot.classList.toggle('muc25', mo.muc === 25);
+    cot.classList.toggle('muc10', muc10);
+    cot.classList.toggle('thieu-dash', !!mo.thieuDash);
+    chu(soOxy, String(mo.oxy));
+    chu(toiDa, `/${mo.oxyMax}`);
     hao.hidden = !mo.haoNhanh;
     chu(binh, mo.binh);
     chu(hoi, mo.hoi);
     theBinh.hidden = !mo.binh;
-    theCargo.hidden = mo.kgMax === null;
-    if (mo.kgMax !== null) cargo.capNhat(mo.kg, mo.kgMax, `${so(mo.kg)}/${so(mo.kgMax)} kg${mo.day ? ' - Đầy' : ''}`);
     dash.hidden = !mo.thieuDash;
-    const d = mo.dong.join('\n');
-    if (d !== dongCu) { dongCu = d; dong.replaceChildren(...mo.dong.map((s) => el('div', 'ui-hud-the amber', s))); }
 
-    // Minimap bị World Map che thì cột phải ẩn theo.
+    theCargo.hidden = mo.kgMax === null;
+    const gan = mo.kgMax > 0 && !mo.day && mo.kg / mo.kgMax >= GAN_DAY;
+    nhanDay.hidden = theCargo.hidden || !(mo.day || gan);
+    if (mo.kgMax !== null) {
+      chu(nhanDay, mo.day ? '▲ Đầy' : gan ? '▲ Gần đầy' : '');
+      chu(soKg, so(mo.kg));
+      chu(kgToiDa, ` / ${so(mo.kgMax)} kg`);
+      thuoc.style.width = `${mo.kgMax > 0 ? Math.max(0, Math.min(1, mo.kg / mo.kgMax)) * 100 : 0}%`;
+      theCargo.classList.toggle('gan', gan);
+      theCargo.classList.toggle('day', !!mo.day);
+    }
+    const d = mo.dong.join('\n');
+    if (d !== dongCu) { dongCu = d; dong.replaceChildren(...mo.dong.map((s) => el('div', 'ui-hud-the ui-tam ray-l', s))); }
+
+    // Minimap bị World Map che thì khung và cột phải ẩn theo.
     phai.hidden = mo.banDo;
-    if (mo.canh) phai.style.top = `${mo.canh.y + 16}px`;
+    khungMap.hidden = mo.banDo || !mo.khungMap;
+    if (mo.khungMap) {
+      const k = mo.khungMap;
+      Object.assign(khungMap.style, { left: `${k.x - 2}px`, top: `${k.y - 8}px`, width: `${k.w + 4}px`, height: `${k.h + 10}px` });
+    }
+    if (mo.canh) phai.style.top = `calc(${mo.canh.y}px + var(--ui-co-khe))`;
     theMucTieu.hidden = !mo.mucTieu;
     chu(ngay, mo.ngay);
     chu(mucTieu, mo.mucTieu && `Mục tiêu: ${mo.mucTieu}`);
@@ -164,10 +233,16 @@ export function taoHud() {
     const chuoiO = JSON.stringify(mo.o);
     if (chuoiO !== oCu) {
       oCu = chuoiO;
-      o.replaceChildren(...(mo.o ?? []).map((s) => oTrangBi({ phim: s.so, ten: s.ten, dan: s.dan, dangCam: s.dung })));
+      o.replaceChildren(...(mo.o ?? []).map((s) => {
+        const het = s.dan === 0;
+        return el('div', `ui-hud-slot ui-tam${s.dung ? ' cam' : ''}${het ? ' het' : ''}`, [
+          el('kbd', null, s.so), hinhDungCu(loaiDungCu(s.ten)), el('span', 'ten', s.ten ?? 'Trống'),
+          s.dan === null || s.dan === undefined ? null : el('span', null, het ? 'Hết đạn' : `Đạn ${s.dan}`),
+        ]);
+      }));
     }
     const n = mo.nhat.join('\n');
-    if (n !== nhatCu) { nhatCu = n; nhat.replaceChildren(...mo.nhat.map((s) => el('div', 'ui-hud-the', s))); }
+    if (n !== nhatCu) { nhatCu = n; nhat.replaceChildren(...mo.nhat.map((s) => el('div', 'ui-hud-the ui-tam tl ray-r', s))); }
     nhat.hidden = mo.banDo;
     ket.hidden = !mo.ketThuc;
     if (mo.ketThuc && ket.dataset.chu !== mo.ketThuc) {
@@ -229,6 +304,7 @@ export const mau = {
       { so: 3, ten: 'Plasma Rifle', dung: true, dan: 24 }, { so: 4, ten: 'Salvage Cutter', dung: false, dan: null },
     ],
   },
+  'Mở bản đồ, Oxy nguy cấp': chiOxy({ ...GOC, banDo: true, muc: 10, canhBao: CANH_BAO[10], nhay: 1, oxy: 40, oxyMax: 450, haoNhanh: true }),
   'Nguy cấp, túi đầy': { ...GOC, oxy: 21, muc: 10, canhBao: CANH_BAO[10], nhay: 1, kg: 30, day: true },
   'Bay thử, hết chuyến': { ...GOC, o: null, ngay: null, mucTieu: null, kgMax: null, oxy: 0, muc: 10, canhBao: CANH_BAO[10], ketThuc: 'Hết Oxy. Chuyến thất bại' },
 };

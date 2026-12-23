@@ -11,6 +11,6 @@ Brief nền, không phải lệnh bắt đầu sản xuất. Mỗi đợt, Nguy�
 | 2D, 3D hay bán 3D | Cảnh Unity 3D, đồ họa 2.5D, mọi asset là 2D |
 | Style | `projects/the-novent/style-guide.md` |
 | Scope Concept Art | Scope đợt 1 ở `ke-hoach-concept-art.md`. Nhân vật: Nguyễn Việt và Niamh Doyle. **Đang dừng vẽ.** Dòng Style trong bảng này chưa được người dùng xác nhận |
-| Đang khác Lead | Niamh thay Jonas trong MVP (chờ Lead). Camera. Xem `CLAUDE.md` mục 0. Số hướng vẽ chưa chọn |
+| Đang khác GDD | Xem `CLAUDE.md` mục 0. Số hướng vẽ chưa chọn |
 | Danh sách asset | `projects/game-moi/gdd/sheet/Assets.tsv` (gốc repo), chỉ dòng MVP |
 | Hạn và mức bản | MVP, chưa có mốc ngày |

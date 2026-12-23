@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#cbcbcb;width:2560px;height:1640px}text{font-family:"Segoe UI",sans-serif;fill:#161616}</style><div id=d></div>
+<script src="trang-bi-2d.js"></script><script src="viet-2d.js"></script><script>
+const t=(x,y,s,z=30,w=600,a='start',f='#161616')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" text-anchor="${a}" style="fill:${f}">${s}</text>`,S=.85;
+const M=[[tetherA,150,370,60,'TOL-601 Plasma Tether','Bắt. Bầu kính đang giữ mẫu'],[stasis,590,370,456,'TOL-602 Stasis Gun','Khống chế. Đầu trống tù, 6 viên đạn lộ ra'],[rifle,1185,370,942,'TOL-603 Plasma Rifle','Giết. Món duy nhất có báng vai và nòng dài'],
+[drill,185,810,60,'TOL-604 Mining Drill','Khoáng. Mũi khoan'],[thermal,735,810,610,'TOL-605 Thermal Cutter','Băng. Vòng nung và hai vành tản nhiệt'],[salvage,1290,810,1165,'TOL-606 Salvage Cutter','Xác tàu. Hàm cắt thủy lực']];
+let h=`<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1640">${SIL}<rect x="1740" width="820" height="1640" fill="#bdbdbd"/>`+t(60,84,'ART-01 - bộ 7 trang bị, mảng xám, cùng tỉ lệ',44,700)
++t(60,132,'Mọi món và Việt vẽ cùng một thước. Trắng tinh là chỗ sẽ phát sáng. Chưa phải màu.',26,400);
+for(const[f,x,y,lx,n,d]of M)h+=G(x,y,S,f(0))+t(lx,y+(y>500?222:146),n)+t(lx,y+(y>500?256:180),d,23,400);
+h+=G(262,1130,S,kich())+t(60,1582,'TOL-401 Bộ kích nguồn',30)+t(60,1616,'Chìa. Hai kẹp kích điện',23,400)+'';
+h+=t(560,1130,'Cấp 2: thêm chi tiết trắng, không đổi bóng dáng',28);
+[[tetherA,660,1250],[stasis,920,1250],[rifle,1290,1250],[drill,660,1455],[thermal,980,1455],[salvage,1330,1455]].forEach(([f,x,y])=>h+=G(x,y,.4,f(1)));
+const VY=330,VX=2000;h+=`<g transform="translate(${VX},${VY}) scale(${S})">${viet(G(336,404,1,tetherA(0,0),0))}</g>`;
+h+=`<path d="M1756,${VY} L1786,${VY} M1771,${VY} L1771,${VY+850} M1756,${VY+850} L1786,${VY+850}" stroke="#161616" stroke-width="3" fill="none"/>`+t(1756,VY-18,'1,0 u',24)+t(1770,84,'Nguyễn Việt, bộ EVA',34,700)+t(1770,124,'Xám vừa ở vai, tay, đùi, ủng là chỗ cam slot',23,400);
+h+=t(1770,1270,'Dài so với chiều cao Việt',28);
+[['Plasma Tether','0,38'],['Stasis Gun','0,51'],['Plasma Rifle','0,80'],['Mining Drill','0,60'],['Thermal Cutter','0,61'],['Salvage Cutter','0,62'],['Bộ kích nguồn, rộng','0,48']].forEach(([a,b],i)=>h+=t(1770,1312+i*36,a,24,400)+t(2160,1312+i*36,b,24,600,'end'));
+d.innerHTML=h+'</svg>';</script>

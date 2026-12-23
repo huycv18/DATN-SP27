@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><pre id=o style="font:20px Consolas"></pre><script src="iso-khoi.js"></script><script src="chung.js"></script><script>
+const D=['tetherA','stasis','rifle','drill','thermal','salvage'];let s='';const px=(m,a,h)=>{const v=anh(m,a,h,1),d=v.getContext('2d').getImageData(0,0,v.width,v.height).data,r=new Uint8Array(d.length/4);for(let i=0;i<r.length;i++)r[i]=d[i*4+3]>127;r.w=v.width;return r;};
+for(const h of[108,72])for(const a of[38,3,-35]){const P=D.map(m=>px(m,a,h)),B=px(null,a,h);s+=`\n${h}px goc ${a}: vuon ra ngoai than (px ngang) `;
+ const ext=p=>{let M=0;for(let i=0;i<p.length;i++)if(p[i])M=Math.max(M,i%p.w);return M;};s+=P.map((p,i)=>D[i]+' '+(ext(p)-ext(B))).join(', ')+'\n  khac nhau tung cap (px2, % bong Viet): ';
+ let A=B.reduce((x,y)=>x+y,0),mn=1e9,l=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){let n=0;for(let k=0;k<B.length;k++)n+=P[i][k]!=P[j][k];l.push([n,D[i]+'-'+D[j]]);}l.sort((x,y)=>x[0]-y[0]);s+=l.slice(0,5).map(([n,t])=>`${t} ${n} (${(n/A*100).toFixed(1)}%)`).join(', ')+'\n';}
+o.textContent=s;</script>

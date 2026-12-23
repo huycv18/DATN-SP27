@@ -73,29 +73,23 @@ const chu = (e, v) => {
   if (e.textContent !== s) e.textContent = s;
   e.hidden = !s;
 };
-const dat = (e, kieu) => { Object.assign(e.style, kieu); return e; };
 
 export function taoHudCang() {
-  const gio = dat(el('div'), { fontSize: 'var(--ui-co-panel)', fontWeight: '700' });
+  const gio = el('div', 'ui-to');
   const ngung = el('div');
-  const theGio = dat(el('div', 'ui-hud-the', [gio, ngung]), { textAlign: 'center' });
   const goi = el('div', 'ui-hud-the amber');
-  const giua = dat(el('div', null, [theGio]), { position: 'absolute', left: '768px', width: '384px', top: '54px', display: 'flex', justifyContent: 'center' });
+  const giua = el('div', 'ui-cang-gio', el('div', 'ui-hud-the', [gio, ngung]));
 
-  const tally = dat(el('div'), { fontSize: 'var(--ui-co-panel)', fontWeight: '700' });
-  const cong = dat(el('div'), { color: 'var(--ui-dat)', fontWeight: '700' });
-  const cho = dat(el('div'), { color: 'var(--ui-amber)', fontWeight: '600' });
-  const phai = dat(el('div', 'ui-hud-the', [tally, cong, cho]), { position: 'absolute', right: '96px', top: '54px', textAlign: 'right' });
+  const tally = el('div', 'ui-to');
+  const cong = el('div', 'ui-dam ui-chu-dat');
+  const cho = el('div', 'cho');
+  const phai = el('div', 'ui-hud-the ui-cang-tally', [tally, cong, cho]);
 
-  const ds = dat(el('div'), { display: 'flex', flexDirection: 'column', gap: '4px' });
-  const menu = dat(el('div', 'ui-hud-the', [dat(el('div', null, 'Còn nhận đơn'), { color: 'var(--ui-chu-phu)' }), ds]), { position: 'absolute', left: '96px', top: '54px', width: '360px' });
+  const ds = el('div', 'ds');
+  const menu = el('div', 'ui-hud-the ui-cang-menu', [el('div', 'ui-phu', 'Còn nhận đơn'), ds]);
 
-  const phimDung = dat(el('div', null, [phim('W A S D'), ' Đi   ', phim('E'), ' Lấy, đặt, giao, giữ để làm   ', phim('Esc'), ' Tạm dừng']), {
-    color: 'var(--ui-chu-phu)', fontSize: 'var(--ui-co-phu)', whiteSpace: 'pre',
-  });
-  const duoi = dat(el('div', null, [goi, dat(el('div', 'ui-hud-the', phimDung), {})]), {
-    position: 'absolute', left: '96px', bottom: '54px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '8px',
-  });
+  const phimDung = el('div', 'ui-cang-phim', [phim('W A S D'), ' Đi   ', phim('E'), ' Lấy, đặt, giao, giữ để làm   ', phim('Esc'), ' Tạm dừng']);
+  const duoi = el('div', 'ui-cang-duoi', [goi, el('div', 'ui-hud-the', phimDung)]);
   const goc = el('div', 'ui-hud-man', [menu, giua, phai, duoi]);
   let menuCu = '';
 
@@ -103,7 +97,7 @@ export function taoHudCang() {
     goc.hidden = !mo;
     if (!mo) return;
     chu(gio, mo.gio);
-    gio.style.color = mo.gap ? 'var(--ui-nguy)' : '';
+    gio.classList.toggle('ui-chu-nguy', !!mo.gap);
     chu(ngung, mo.ngung);
     chu(tally, mo.tally);
     chu(cong, mo.cong);
@@ -112,7 +106,11 @@ export function taoHudCang() {
     const s = JSON.stringify(mo.menu);
     if (s === menuCu) return;
     menuCu = s;
-    ds.replaceChildren(...mo.menu.map((m) => dat(hang({ nhan: m.ten, giaTri: m.con }), { minHeight: '0', padding: '4px 8px', color: m.het ? 'var(--ui-chu-phu)' : '' })));
+    ds.replaceChildren(...mo.menu.map((m) => {
+      const h = hang({ nhan: m.ten, giaTri: m.con });
+      h.classList.toggle('het', !!m.het);
+      return h;
+    }));
   };
   return goc;
 }

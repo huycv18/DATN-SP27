@@ -21,5 +21,6 @@ import * as manCang from './man/cang.mjs';
 import * as manBaoCaoPhien from './man/bao-cao.mjs';
 import * as manTinhDay from './man/tinh-day.mjs';
 import * as manThoai from './man/thoai.mjs';
+import * as manCaiDat from './man/cai-dat.mjs';
 
-export const MAN = [kho, hud, cargo, manMoDau, manTram, manCuaKhi, manXuong, manShop, manKhoang, manSoTay, manKetChuyen, manNgu, manTamDung, manBanDo, manHetChuong, manBuoiToi, manChuanBi, manCang, manBaoCaoPhien, manTinhDay, manThoai];
+export const MAN = [kho, hud, cargo, manMoDau, manTram, manCuaKhi, manXuong, manShop, manKhoang, manSoTay, manKetChuyen, manNgu, manTamDung, manBanDo, manHetChuong, manBuoiToi, manChuanBi, manCang, manBaoCaoPhien, manTinhDay, manThoai, manCaiDat];

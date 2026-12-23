@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#d6d6d6;font-family:"Segoe UI",sans-serif;color:#161616;width:1920px;height:1080px;position:relative;overflow:hidden}
+.a{position:absolute}h1{font-size:34px;margin:0;font-weight:700}h2{font-size:28px;margin:0 0 6px}p{font-size:20px;margin:0;line-height:1.38}.de{background:#161616;color:#fff;padding:3px 12px;font-size:20px;font-weight:600;margin-left:12px;vertical-align:3px}.n{font-size:18px;color:#444}</style>
+<div class=a style="left:0;top:96px;width:640px;height:984px;background:#e6e6e6"></div>
+<svg class=a id=s width=1920 height=1080></svg><canvas class=a id=c width=1920 height=1080></canvas>
+<h1 class=a style="left:40px;top:28px">TOL-601 Plasma Tether - 3 phác bóng đen</h1>
+<div id=t></div>
+<script src="trang-bi-2d.js"></script><script src="iso-khoi.js"></script><script src="chung.js"></script><script>
+const K=[['A. Bầu thu',tetherA,'tetherA','Miệng loe phát luồng, bầu kính ngay sau miệng là chỗ thu mẫu. Hình cầu nhìn từ hướng nào cũng tròn, nên vẫn nhận ra bầu khi Việt xoay hướng.'],
+['B. Vòng thu',tetherB,'tetherB','Luồng phát từ giữa vòng, ống mẫu nằm sau tay cầm. Lỗ vòng rất rõ khi nhìn ngang, nhưng dễ nhầm với vòng nhiệt của Thermal Cutter.'],
+['C. Găng thu',tetherC,'tetherC','Đeo cẳng tay, bàn tay trống. Gọn nhất, nhưng ở cỡ nhỏ chỉ như một cánh tay to, và đổi ô Toolbelt phải tháo găng.']];
+let svg=SIL;const g=c.getContext('2d');let h='';
+K.forEach(([n,f,m,d],i)=>{const X=i*640;svg+=G(X+[215,250,350][i],400,[1.12,1,1.05][i],f(0),0,'sil')+G(X+[88,106,130][i],655,[.42,.36,.42][i],f(0));
+ dan(g,anh(m,38,108,1),X+345,660,2);dan(g,anh(m,38,108,1),X+515,640);dan(g,anh(m,38,72,1),X+525,760);
+ h+=`<div class=a style="left:${X+40}px;top:116px"><h2>${n}${i?'':'<span class=de>Đề xuất</span>'}</h2></div><div class="a n" style="left:${X+300}px;top:790px">Phóng 2 lần</div><div class="a n" style="left:${X+555}px;top:560px">108 px</div><div class="a n" style="left:${X+555}px;top:790px">72 px</div><p class=a style="left:${X+40}px;top:850px;width:560px">${d}</p>`;});
+s.innerHTML=svg;t.innerHTML=h;</script>

@@ -75,6 +75,11 @@ test('hướng dẫn: Tikko đặt một phế liệu, hết kiên nhẫn thì �
   assert.equal(t.hand, 'CGO-101');
   toi(ctx, t.layout.docks[ship.dock]);
   bam(ctx);
+  assert.equal(ship.state, 'done');
+  chay(ctx, 0.9 / DT);
+  assert.equal(ship.state, 'done', 'đậu thêm 1 giây cho kịp đọc lời Tikko');
+  chay(ctx, 0.2 / DT);
+  assert.equal(ship.state, 'undocking');
   cho(ctx, () => t.state === 'report');
   const kq = ketThuc(ctx);
   assert.equal(kq.tally, 35);

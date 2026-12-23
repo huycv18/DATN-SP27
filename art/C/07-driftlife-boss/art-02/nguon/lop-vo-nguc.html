@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><canvas id=c width=1920 height=1080></canvas><script src=ve.js></script><script>
+const c=document.getElementById('c').getContext('2d');c.fillStyle=G(38);c.fillRect(0,0,1920,1080);
+function hinh(kieu,tt){seed(3);const vo=tt=='vo';
+ const T=[[[158,300,20],[96,262,17],[46,300,13],[34,356,9]],[[160,345,20],[104,340,17],[62,388,12],[66,432,8]],[[300,300,20],[362,258,17],[412,292,13],[428,350,9]],[[300,350,20],[356,346,17],[398,390,12],[396,434,8]]];
+ T.forEach((p,i)=>xuctu(c,p,{cv:i<2?-.5:.5,mong:34}));
+ const S=spl([[330,500,58],[286,420,84],[240,320,106],[230,220,100],[232,130,86]],{b:-.32});
+ for(let i=0;i<6;i++){const s=.2+i*.13,q=at(S,s);horn(c,q.x+q.nx*q.r*.8,q.y+q.ny*q.r*.8,q.nx-q.tx*.25,q.ny-q.ty*.25,104-i*7,21,-.28)}
+ tube(c,S,{rg:30});plate(c,S,.06,.2,-.9,-.1);plate(c,S,.62,.8,-1,-.62);plate(c,S,.58,.76,.64,1.02);dom(c,S,.3,-.84,7);dom(c,S,.42,-.88,7);dom(c,S,.32,.86,7);
+ mieng(c,230,106,90,.8,-.1);nguc(c,232,290,.02,.72,kieu,tt)}
+const TT=[['dong','1  Đóng'],['mo','2  Bật ra, lộ lõi'],['khep','3  Sắp khép'],['vo','4  Lõi vỡ']];
+TT.forEach(([t,n],i)=>{['A','B'].forEach((k,j)=>{const x=74+i*462,y=66+j*508;c.save();c.beginPath();c.rect(x,y,452,496);c.clip();c.fillStyle=G(48);c.fillRect(x,y,452,496);c.translate(x-6,y+6);hinh(k,t);c.restore()});chu(c,n,74+i*462+226,46,30,226,'center')});
+['A - hai cánh','B - năm mảnh xòe'].forEach((t,j)=>{c.save();c.translate(48,66+j*508+248);c.rotate(-Math.PI/2);chu(c,t,0,0,30,226,'center');c.restore()});
+</script>

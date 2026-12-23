@@ -1,0 +1,34 @@
+// Đêm (map.md 2.13 mục 6 và bảng mục 5): nền và vật rắn tối và lạnh hơn, lớp nền thưa hơn,
+// đèn trạm và sinh vật phát sáng nổi lên. Vật nhặt, hazard, báo đòn giữ độ sáng như ban ngày.
+// Không phủ lớp tối lên cả khung: nền được phủ trước khi vẽ vật chơi, vật rắn thì pha màu riêng.
+import { param } from '../core/params.mjs';
+import { hexToRgb, mix } from './mau.mjs';
+import { ring } from './khoi.mjs';
+
+export const NIGHT_COLOR = '#00122A';
+export const NIGHT_KEEP = 0.65; // phần mảnh lớp nền còn lại ban đêm
+export const NIGHT_DEFAULT = 0.55; // F8: Night.Darkness
+const NIGHT_MAX = 0.9;
+
+// 0 là ban ngày (và Bay thử). Làm tròn 2 số để ảnh pha sẵn không phải làm lại theo từng nấc lẻ.
+export function nightLevel(ctx) {
+  if (!ctx.game?.flags?.night) return 0;
+  const v = Number(param(ctx, 'Night.Darkness', NIGHT_DEFAULT));
+  return Number.isFinite(v) ? Math.round(Math.max(0, Math.min(NIGHT_MAX, v)) * 100) / 100 : 0;
+}
+
+const rgba = (hex, a) => `rgba(${hexToRgb(hex).join(',')},${a})`;
+export const nightFill = (level) => rgba(NIGHT_COLOR, level);
+export const nightColor = (hex, level) => (level ? mix(hex, NIGHT_COLOR, level) : hex);
+
+// Bỏ mảnh nào là cố định theo id, camera đi qua đi lại mảnh không chớp.
+export function sparseOut(id) {
+  let h = 2166136261;
+  for (const ch of String(id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return ((h >>> 0) % 1000) / 1000 >= NIGHT_KEEP;
+}
+
+export function glow(g, cam, x, z, r, color, h = 0) {
+  ring(g, cam, x, z, r, { fill: rgba(color, 0.12), h });
+  ring(g, cam, x, z, r * 0.6, { fill: rgba(color, 0.2), h });
+}

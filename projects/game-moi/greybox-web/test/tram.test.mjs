@@ -3,12 +3,14 @@ import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import { readFileSync } from 'node:fs';
 import { CANH } from '../src/data/thoai.mjs';
+import { KHOA_CAI_DAT, napCaiDat, coGiaoDien, giamChuyenDong } from '../src/data/cai-dat.mjs';
+import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
 import { napC1, docCsv } from '../src/data/chuong-1.mjs';
 import { moHinhTram, hanhDong, cauBoChuyen } from '../src/tools/tram.mjs';
 import * as tools from '../src/tools/index.mjs';
-import { xoayBanDo, vatTrenBanDo, moHinhRia, bienSuong } from '../src/tools/logic.mjs';
+import { xoayBanDo, vatTrenBanDo, moHinhRia, bienSuong, doNhay } from '../src/tools/logic.mjs';
 import { gocManHinh } from '../src/metrics/index.mjs';
 import { createCamera, createProjection } from '../src/core/camera.mjs';
 
@@ -622,7 +624,7 @@ test('lắp động cơ: dòng nhiệm vụ kể thứ còn thiếu, xong thì C
   lam.sua();
   assert.ok(g.milestones['C1.9']);
   assert.deepEqual([xem().loai, xem().mo.ten], ['thoai', 'Bram'], 'cảnh đóng chương đứng trước màn hết chương');
-  lam.tiepCanh();
+  lam.boThoai();
   assert.equal(xem().loai, 'hetchuong');
   assert.equal(game.docBanLuu(kho.doc()).flags.daXemKet, undefined, 'chưa bấm thì tải lại vẫn thấy');
   lam.choiTiep();
@@ -727,7 +729,9 @@ test('UI-53 hiện ở mốc truyện khi đã về trạm, đọc hết hoặc 
   const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
   const doc = () => moHinhTram(ctx, ui, {});
   assert.deepEqual([doc().loai, doc().mo.ten], ['thoai', 'Ingrid']);
-  lam.tiepCanh(); // cảnh một câu: Tiếp là đóng
+  lam.tiepCanh();
+  assert.equal(doc().mo.cau, CANH['C1.4'][1].cau);
+  lam.tiepCanh(); // hết câu: Tiếp là đóng
   assert.equal(doc().mo.cau, CANH['C1.8'][0].cau);
   lam.tiepCanh();
   assert.equal(doc().mo.cau, CANH['C1.8'][1].cau);
@@ -738,8 +742,58 @@ test('UI-53 hiện ở mốc truyện khi đã về trạm, đọc hết hoặc 
 
 test('câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự', () => {
   const goc = readFileSync(new URL('../../gdd/he-thong/cot-truyen.md', import.meta.url), 'utf8');
+  const chuoi = readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8');
   for (const c of Object.values(CANH).flat()) {
     assert.ok(goc.includes(`| ${c.ma} |`) && goc.includes(c.cau), c.ma);
     assert.ok([...c.cau].length <= 80, c.ma);
+    const dongTsv = chuoi.split(/\r?\n/).find((l) => l.startsWith(`${c.ma}\t`));
+    if (dongTsv) assert.equal(c.cau, dongTsv.split('\t')[1], c.ma);
   }
+});
+
+test('UI-51: mở từ menu chính và menu tạm dừng, lưu khóa riêng, đóng thì về màn trước', async () => {
+  const { ctx } = await moi();
+  const o = new Map();
+  const storage = { getItem: (k) => o.get(k) ?? null, setItem: (k, v) => o.set(k, v) };
+  napCaiDat(storage);
+  const ui = { tamDung: true };
+  const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
+  const doc = () => moHinhTram(ctx, ui, {});
+  assert.equal(doNhay(25, 0, ctx.params), 1);
+  lam.caiDat();
+  assert.deepEqual([doc().loai, doc().mo], ['caidat', { coGiaoDien: 1, giamChuyenDong: false }]);
+  lam.chonCo(1.25);
+  lam.chonGiam(true);
+  assert.deepEqual(doc().mo, { coGiaoDien: 1.25, giamChuyenDong: true });
+  assert.deepEqual([...o.keys()], [KHOA_CAI_DAT]);
+  assert.equal(doNhay(25, 0, ctx.params), 0, 'giảm chuyển động thì không nháy');
+  lam.dongCaiDat();
+  assert.equal(doc().loai, 'tamdung');
+  napCaiDat(storage); // tải lại trang
+  assert.deepEqual([coGiaoDien(), giamChuyenDong()], [1.25, true]);
+  assert.equal(moHinhTram({ ...ctx, game: null }, { caiDat: true }, {}).loai, 'caidat');
+  napCaiDat(null); // trả về mặc định cho test sau
+});
+
+test('UI-51: cỡ 125% chỉ phóng cỡ chữ và nút, cỡ 100% không ghi đè gì', () => {
+  assert.equal(cssCoGiaoDien(1), '');
+  const css = cssCoGiaoDien(1.25);
+  assert.match(css, /--ui-co-chu:28px !important/);
+  assert.match(css, /--ui-co-nut:70px !important/);
+  assert.doesNotMatch(css, /--ui-co-(le|rong|cao)/);
+});
+
+test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', async () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(CANH).map(([k, v]) => [k, v.map((c) => c.ma.slice(3)).join(' ')])), {
+    'UI-05': 'EMB_01 EMB_02', 'C1.4': 'ING_01 ING_06', 'sua-KH05': 'ING_07', 'C1.6': 'LIN_04 LIN_05',
+    'C1.7': 'LIN_06 LIN_07', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_3', 'C1.9': 'BRA_01 LIN_08 BRA_04 LIN_09',
+  });
+  const { ctx } = await moi();
+  const g = ctx.game;
+  g.milestones['C1.4'] = 1;
+  g.storage.items = {};
+  for (const i of game.congThuc(ctx, 'RPR-KH05').inputs) g.storage.items[i.itemId] = i.qty;
+  assert.equal(game.sua(ctx, 'KH05').ok, true);
+  assert.deepEqual(g.flags.canh, ['sua-KH05']);
+  assert.equal(moHinhTram(ctx, {}, {}).mo.cau, CANH['sua-KH05'][0].cau);
 });

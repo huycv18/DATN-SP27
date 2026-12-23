@@ -211,6 +211,21 @@ Lead: "Cứ dựng trên web đi, sau tôi sẽ gen ảnh và thử nhìn". Dev 
 
 Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `CinderWall`, `CinderProp` là khối, `LM-AIRLOCK` là sàn bến. `state`: Cache dùng `used`, node đã lấy dùng `done`, Beacon đã biết dùng `on`. `sky`: 1 px file là 1 px màn, bỏ qua `pxPerU`. H02, H03: texture nằm dưới, hình trạng thái vẫn vẽ đè.
 
+Driftlife lúc chơi (Dev 1, 2026-12-23), chỉ nhận `sprite`:
+
+| Khóa | Dùng cho |
+|---|---|
+| Mã con (`cr.id`), rồi loài `DL-G01`, `DL-G02`, `DL-G04`, `DL-G05` | Từng con |
+| Mã con, rồi `BS-1` | Thân Scrapmaw |
+| Mã con, rồi `BS-1:anchor` | Neo của Scrapmaw, không lấy hình thân |
+
+| Điểm | Cách vẽ |
+|---|---|
+| `state` | Theo trạng thái con vật: `drift`, `alert`, `flee`, `attack`, `stasis`, `dead`, `p1`, `p2`, `transition`. Không có hình cho trạng thái đó thì dùng hình thường. Chưa có hoạt ảnh |
+| Cỡ và điểm neo | `base.r` chia theo bán kính con vật. Tâm chân đế đặt ở độ cao bay 0,25 u như khối, riêng neo đặt ở mặt tầng chơi |
+| Hướng nhìn | Không lật ngang. Dấu chỉ hướng vẫn vẽ đè |
+| Đè lên hình | Vòng đỏ lúc ra đòn, tên, thanh HP, dấu trạng thái. Hào quang ban đêm ở dưới như với khối |
+
 Một khóa có thể trỏ cả `sprite` lẫn `block`. Vật tròn chỉ lấy hình `sprite`, vật hộp ưu tiên `block`. Cần vậy vì G-M05 có ba khối `Asteroid` hình hộp.
 
 Cách vẽ kiểu `block`: camera orthographic nên mỗi mặt hộp hiện thành hình bình hành, khớp đúng một phép affine. Dùng `createPattern` với `setTransform` cho mặt trên và hai mặt bên thấy được, lặp theo u. Mặt bên neo ở mép trên, cắt phía dưới. Nhân sáng 1, 0,82 (trái), 0,56 (phải). Vật tròn khai kiểu `block` thì bỏ qua, vẽ khối cũ. Khoét lỗ khi che người và thứ tự vẽ giữ nguyên.

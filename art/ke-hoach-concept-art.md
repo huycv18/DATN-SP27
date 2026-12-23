@@ -2,6 +2,8 @@
 
 Cập nhật 2026-12-02. Người soạn: Art Leader. **File chính về scope và kế hoạch Concept Art. Phiên mới hoặc phiên vừa nén đọc file này đầu tiên.** File khác ghi khác về scope hay kế hoạch thì theo file này.
 
+**Cập nhật 2026-12-23:** GDD đổi theo gói bàn giao 22/12 và camera isometric đã được Lead chốt 2026-12-20. Trạng thái việc, thứ tự làm và concept nào hết hiệu lực nay nằm ở `production/BACKLOG.md`. Chỗ nào ở dưới trái file đó thì theo file đó: K16 (danh sách dụng cụ), K18 (mặt bằng Ember), K14 (hai cách kết), K02 (dáng Ember), K13 (cửa Cinder), mục 0 và mục 8 (camera, dừng vẽ). Style v6 ở mục 0, 8c, 8d cũng đã thay: theo `projects/the-novent/style-guide.md`.
+
 ## 0. Trạng thái
 
 | Mục | Giá trị |
@@ -179,7 +181,7 @@ Ngày công là của **họa sĩ vẽ chính**. Art Leader và các vai AI khô
 | Style | Theo ref anime người dùng gửi trong chat: nét mảnh đều, màu phẳng một tông bóng, nền trắng. Ref không đưa vào repo vì repo public |
 | Cách làm | GPT (Codex, gpt-6.2-sol) qua `pipeline/scripts/codex_adapter.py`. Mỗi lượt sửa ảnh lượt trước, ref gửi kèm làm ảnh style. **Ảnh AI, phải khai báo nếu dùng trong game** |
 | Thay | Ảnh thử vòng 1 đến 4 ở mục 8b, cho phần style nhân vật. Không nhầm với "v6 hồng" cũ (`do-vu-tru-hong-v6.md`), bản đó vẫn không dùng |
-| Bổ sung cùng ngày | Camera isometric cho concept (người dùng: "Isometric"). Đồ trạm nền trắng, màu slot nhiều hơn, không chỉ ở vai và ống tay. Trang phục luôn sạch. Trắng của đồ trạm phải khác trắng xương `#EDEBE0` của The Wardens |
+| Bổ sung cùng ngày | Camera isometric cho concept (người dùng: "Isometric"). Đồ trạm nền trắng, màu slot nhiều hơn, không chỉ ở vai và ống tay. Trang phục luôn sạch. Trắng của đồ trạm phải khác trắng xương `#EDEBE0` của The Wardens. **Thay 2026-12-23:** đồ trạm mang màu slot, xem `projects/the-novent/style-guide.md` mục 2 |
 | Khác GDD, trình Lead sau | Camera isometric (Lead chốt top-down 45 độ). Đồ trạm trắng (GDD: xám than). Tỉ lệ khoảng 7 đầu (Lead chốt 5,5). Jonas lực lưỡng, vai rộng. Mei đầy đặn, hông rộng. Niamh tóc dài thẳng buông xõa có mái, ngực và hông đầy hơn (GDD: mảnh, tóc buộc đuôi thấp). Bộ đồ sạch, không vá bẩn (GDD: mòn, vá, bẩn). Ảnh mẫu không đội mũ |
 | Phải sửa khi vẽ tiếp | Tàn nhang Niamh gần như mất. Chưa có bản đội mũ |
 | Áp cho | Mọi nhóm concept đợt 1, trừ SF1 đến SF3 (mục 8d) |
@@ -215,7 +217,7 @@ Người dùng: "Tạo nhiều Phiên để chúng có thể gen nhiều loại 
 | Việc | Trạng thái |
 |---|---|
 | 4 brief `C/02-style-frame/task-sf*.md` | `art-concept` đã sửa. Art Leader mới kiểm là không còn chữ Noor, **chưa nghiệm thu phần còn lại**. SF4 ngoài scope. Phần style, ref và góc nhìn chưa được xác nhận |
-| Lỗi cần sửa ở SF2, SF3 | Trong trạm nhân vật mặc đồ trạm, không mặc bộ đồ ngoài màu cam. Đồ trạm theo hướng mới ngày 2026-12-02: nền trắng, màu slot nhiều hơn (mục 8c). GDD còn ghi xám than |
+| Lỗi cần sửa ở SF2, SF3 | Trong trạm nhân vật mặc đồ trạm, không mặc bộ đồ ngoài màu cam. Đồ trạm theo hướng mới: màu slot làm màu chính (chốt 2026-12-23, thay nền trắng). GDD còn ghi xám than |
 | SF4 | `art-concept` báo lệch về tàu thứ 9, số tàu, đồng hồ, cửa neo, tàu chờ và thùng. Art Leader chưa kiểm. Xem lại khi mở đợt cảng |
 | K01 | Đã dừng. Bản nháp của lượt đó được báo là nằm trong Thùng rác. Không làm lại nếu chưa được phép |
 | Dọn ảnh cũ | **Xong 2026-12-02.** Người dùng duyệt ở phiên `art-concept`, 300 ảnh được chuyển vào Thùng rác. Trong `C/` còn 24 ảnh và `C/Untitled-1.psb`: 5 ảnh mà `pipeline/` dùng, `ref-3-style.webp`, 18 ảnh gồm bộ `demo-pc/` và `ref-ti-le-lead.webp`. **Ảnh còn lại không mặc nhiên là ref được dùng.** Không khôi phục 300 ảnh từ Thùng rác hay Git. Lần xóa được commit riêng ngày 2026-12-02 theo yêu cầu người dùng. Ảnh vẫn còn trong lịch sử Git. Link và script cũ trỏ tới ảnh đã dọn chưa được sửa |

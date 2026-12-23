@@ -18,7 +18,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 17	SFX_Thrust_Loop	SFX	Bộ đẩy xì nhẹ liên tục theo tốc độ	Đang bay, âm lượng theo tốc độ	Lặp	MVP	nguoi-choi.md mục 7		
 18	SFX_Brake	SFX	Phanh xì ngắn gắt	Bấm Phanh khi đang bay	Một lần	MVP	nguoi-choi.md mục 7		
 19	SFX_Dash	SFX	Dash vút ngắn	Bấm Dash và đủ điều kiện	Một lần	MVP	nguoi-choi.md mục 7		
-20	SFX_Oxy_Beep	SFX	Bíp theo ngưỡng Oxy 50, 25, 10 phần trăm, nhanh dần. Cảnh báo 10 phần trăm dùng âm và viền, không rung	Oxy chạm 50 phần trăm, 25 phần trăm, 10 phần trăm, bíp lặp theo ngưỡng cho tới khi Oxy lên lại	Lặp	MVP	ux-ui.md mục 2.6, nguoi-choi.md mục 7		
+20	SFX_Oxy_Beep	SFX	Bíp theo ngưỡng Oxy: 50 phần trăm một tiếng, 25 phần trăm lặp mỗi 1,5 giây, 10 phần trăm lặp mỗi 0,7 giây. Cảnh báo 10 phần trăm dùng âm và viền, không rung	Oxy chạm 50 phần trăm thì kêu một tiếng. Chạm 25 phần trăm hoặc 10 phần trăm thì bíp lặp cho tới khi Oxy lên lại	Lặp	MVP	ux-ui.md mục 2.6, nguoi-choi.md mục 7		
 21	SFX_Player_Hit	SFX	Va vào mũ, xì hơi, thở gấp	Người chơi trúng đòn và mất Oxy	Một lần	MVP	combat-driftlife.md mục 7, nguoi-choi.md mục 7		
 22	SFX_Suffocate_Loop	SFX	Thở yếu, tim đập khi Ngạt. Chỉ co-op	Oxy về 0 trong co-op, người chơi vào trạng thái Ngạt	Lặp	MVP	nguoi-choi.md mục 7		
 23	SFX_Oxy_Share	SFX	Tiếng khí nạp ấm khi Chia Oxy	Đang chia Oxy cho đồng đội hoặc đang được chia	Lặp	MVP	nguoi-choi.md mục 7		
@@ -135,3 +135,4 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 134	UI_Dialog_Advance	UI	Tick nhỏ như nhịp gõ chữ	Hiện từng câu trong hộp thoại truyện, bấm để sang câu tiếp	Một lần	MVP	ux-ui.md mục 2		
 135	UI_Volume_Test	UI	Một mẫu ngắn của đúng nhóm âm đang chỉnh	Thả thanh âm lượng ở Cài đặt, phát mẫu để nghe mức mới	Một lần	MVP	ux-ui.md mục 2		
 136	UI_Keybind_Set	UI	Click khô, chắc	Gán xong một phím mới ở màn Đổi phím	Một lần	MVP	ux-ui.md mục 2.9		
+137	SFX_Dash_No_Oxy	SFX	Tiếng cạch hụt ngắn, khô, khác tiếng Dash và không giống tiếng báo mua hàng	Bấm Dash khi Oxy không lớn hơn chi phí Dash	Một lần	MVP	nguoi-choi.md mục 2.1		

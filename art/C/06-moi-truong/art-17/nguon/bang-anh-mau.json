@@ -1,0 +1,1 @@
+{"images":{"ENV-07_a":{"type":"sprite","file":"ENV-07_a.png","pxPerU":216,"anchorUp":332,"base":{"r":2}},"ENV-03_a":{"type":"block","top":"ENV-03_top_a.png","side":"ENV-03_side_a.png","pxPerU":216}},"use":{"Asteroid":["ENV-07_a"],"Wreck":["ENV-03_a"]},"trimSpacing":3}

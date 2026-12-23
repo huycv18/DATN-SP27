@@ -13,10 +13,11 @@ while (Date.now() - t0 < HAN) {
   const m = moi(), calm = JSON.parse(fs.readFileSync('ban-giao/greybox-web/greybox-map.json', 'utf8')).MapBounds.OpenRim.CalmWidth;
   if (m !== daThu && Date.now() - m > 8e3) {
     daThu = m; fs.rmSync(ra, { recursive: true, force: true }); fs.mkdirSync(path.join(ra, 'ban-giao'), { recursive: true });
-    for (const n of ['greybox-web', 'tools', 'config', 'strings', 'ban-giao/greybox-web']) fs.cpSync(path.join(goc, n), path.join(ra, n), { recursive: true });
+    for (const n of ['greybox-web', 'tools', 'config', 'strings', 'gdd/he-thong', 'ban-giao/greybox-web']) fs.cpSync(path.join(goc, n), path.join(ra, n), { recursive: true });
     if (moi() === m) {
       const r = spawnSync(process.execPath, ['greybox-web/test/chay.mjs'], { cwd: ra, encoding: 'utf8', env: process.env });
       cuoi = r.stdout.trim().split('\n').at(-1);
+      if (r.status !== 0) console.log('chưa đạt', new Date().toLocaleTimeString('vi'), r.stdout.split('\n').filter((d) => /RỚT|CHỜ/.test(d)).slice(0, 6).join(' | '));
       if (r.status === 0) { console.log('ĐẠT', new Date().toLocaleTimeString('vi'), 'CalmWidth', calm, cuoi); process.exit(0); }
     }
   }

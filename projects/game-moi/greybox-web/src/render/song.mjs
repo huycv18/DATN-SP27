@@ -1,7 +1,8 @@
 // Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, tia Tether và vòng bắt, đồ rơi, độ bền node.
 // Chỉ đọc ctx. Màu và cỡ ở file này là PROPOSED, chỉ để nhìn ra loài và trạng thái trên khối.
 import { MAU, shade } from './mau.mjs';
-import { path, screenPoly, cylinder, prism } from './khoi.mjs';
+import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
+import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
 
 export const SPECIES = {
@@ -96,20 +97,30 @@ export function drawCreature(g, cam, c, time) {
   const h = creatureHeight(c);
   const y0 = c.part === 'anchor' ? 0 : FLY;
   cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.state === 'attack' ? '#FF4646' : MAU.ink, width: c.state === 'attack' ? 4 : 2 });
-  if (c.part === 'anchor') return;
+  if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
+}
+
+// Con vật vẽ bằng ảnh: viền đỏ lúc ra đòn và dấu chỉ hướng vẫn đè lên như khối. Ảnh không lật theo hướng (sáng sẽ sai phía).
+export function drawCreatureCue(g, cam, c) {
+  const y0 = c.part === 'anchor' ? 0 : FLY;
+  if (c.state === 'attack') ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
+  if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + creatureHeight(c));
+}
+
+function drawFacing(g, cam, c, top) {
   const a = (c.faceDeg * Math.PI) / 180;
-  const from = cam.toScreen(c.x, c.z, y0 + h);
-  const to = cam.toScreen(c.x + Math.cos(a) * c.radius * 1.5, c.z + Math.sin(a) * c.radius * 1.5, y0 + h);
+  const from = cam.toScreen(c.x, c.z, top);
+  const to = cam.toScreen(c.x + Math.cos(a) * c.radius * 1.5, c.z + Math.sin(a) * c.radius * 1.5, top);
   g.strokeStyle = MAU.ink;
   g.lineWidth = 3;
   g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(to.x, to.y); g.stroke();
 }
 
-function tag(g, text, x, y, color = '#FFFFFF', size = 15) {
-  g.font = `600 ${size}px Segoe UI, sans-serif`;
+function tag(g, text, x, y, color = MAU_CANVAS.chu, size = 15) {
+  g.font = phongCanvas(size);
   g.textAlign = 'center';
   g.lineWidth = 4;
-  g.strokeStyle = MAU.ink;
+  g.strokeStyle = MAU_CANVAS.vienChu;
   g.strokeText(text, x, y);
   g.fillStyle = color;
   g.fillText(text, x, y);
@@ -199,9 +210,9 @@ export function drawDrop(g, cam, drop) {
   }
 }
 
-export function drawDropLabel(g, cam, drop) {
+export function drawDropLabel(g, cam, drop, text = dropLabel(drop)) {
   const p = cam.toScreen(drop.x, drop.z, 0.3);
-  tag(g, dropLabel(drop), p.x, p.y - 18, '#D8E070', 13);
+  tag(g, text, p.x, p.y - 18, '#D8E070', 13);
 }
 
 // Độ bền node: chỉ hiện khi đã mẻ. Đang khoan thì thêm tia từ người tới node.

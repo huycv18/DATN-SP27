@@ -35,3 +35,18 @@ Lead: "xóa tri thức liên quan tới puzzle game khỏi dự án này, không
 - Tech Lead cụ thể hóa phần mình như sau, Lead chưa duyệt từng dòng: `ky-thuat.md`, schema và cấu trúc config, `tools/`, validator, code của sim, Event Tracking, git và gộp nhánh, bàn giao và đối chiếu code với The-Novent, các TBD có chủ là Dev. Vai gd-tech nhận việc kỹ thuật từ Tech Lead.
 - Chỗ giao nhau: thiết kế ra đề và số cho sim, kỹ thuật viết và chạy sim. Kỹ thuật thấy luật không làm được thì báo GDM, không tự đổi luật.
 - Không đổi: commit và push ở nhánh `claude-g15` vẫn chờ Lead bảo.
+
+### 2026-12-23 - Làm việc gọn để tiết kiệm token
+
+Lead: "Đưa tổ chức và hoạt động tiết kiệm token đi chút". Lúc đó hạn mức 5 giờ đã dùng 77%, có 6 phiên con chạy cùng lúc.
+
+1. Tối đa 3 phiên chạy cùng lúc trong phần thiết kế và Dev: 1 thiết kế, 2 Dev. Art do Lead điều.
+2. Mỗi lúc một mục tiêu Lead thấy được. Xong mới mở việc tiếp, không giao trước.
+3. Việc nhỏ (sửa số, đổi chữ, một câu luật) GDM tự sửa, không mở phiên. Việc vừa dùng một subagent Sonnet.
+4. Mỗi việc một tin giao, dưới 15 dòng, và một báo cáo dưới 10 dòng. Không báo giữa chừng, không cảm ơn, không báo "đã nhận". Các vai hỏi nhau thì hỏi một lần, gộp câu.
+5. gd-qa chỉ chấm khi một đợt chơi được trọn, không chấm thứ còn đang đổi.
+6. Kiểm bằng script trước, chụp màn hình chỉ khi script không thấy được, chụp cỡ nhỏ.
+7. Sheet dán gom một lượt cuối mốc.
+8. (Lead nhắc lần hai, hạn mức 5 giờ 91%) Tối đa 2 phiên con chạy cùng lúc tính cả Art. Art một phiên vẽ một lúc. Dev chỉ chạy khi Lead đã chơi và có lỗi cụ thể.
+9. Hạn mức 5 giờ trên 80% thì chỉ làm việc Lead đang chờ, việc khác để sau khi làm mới.
+10. Phiên GDM đầy quá nửa cửa sổ ngữ cảnh thì đề nghị Lead nén (`/compact`), vì mỗi lượt đều phải đọc lại toàn bộ.

@@ -26,6 +26,7 @@ export const SO_THEM = {
   'Playtest.EmptyRadius': 7,
   'Playtest.PassRadius': 4,
   'Playtest.TrailSeconds': 0.25,
+  'Night.Darkness': 0.55, // src/render/dem.mjs đọc, 0 đến 0,9
 };
 
 // GreyboxRules: code chỉ đọc các trường này. Phần còn lại là luật GDM đã chốt, chỉ xem, không chỉnh.

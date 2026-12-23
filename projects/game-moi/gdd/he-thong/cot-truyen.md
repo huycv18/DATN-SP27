@@ -80,7 +80,7 @@ Hệ thống cốt truyện giữ bối cảnh, năm chương, nhân vật truy�
 
 | Tên [TẠM] | Mã (gd-character) | Vai | Xuất hiện |
 |---|---|---|---|
-| Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle | PC-1 đến PC-4 | Bốn hồ sơ mặc định của tổ Ember: kíp vận hành trạm, không có vai trò riêng (nhân vật người chơi, đổi tên được) | Chương 1 |
+| Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle | PC-1 đến PC-4 | Bốn hồ sơ mặc định của tổ Ember: kíp vận hành trạm, không có vai trò riêng (nhân vật người chơi, đổi tên được). Bản MVP chỉ cho chọn Việt và Niamh | Chương 1 |
 | Ingrid Halvorsen | RS-1 | Người vớt: Kỹ sư, xưởng | Chương 1, Station Cinder |
 | Linh Tran | RS-2 | Người vớt: Thông dịch viên, khoang liên lạc và cảng | Chương 1, Station Cinder |
 | Rafael Ortega (Rafa) | RS-3 | Người vớt: Hoa tiêu, khoang dẫn đường và bến Skiff | Chương 2, Station Wick |
@@ -321,6 +321,27 @@ Người vớt của chương:
 Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): khoang liên lạc bắt được một giọng người lặp đi lặp lại một lời gọi cũ. Cả trạm đứng nghe. Linh trả lời. Bram Kowalski đọc vị trí của Station Lantern, và Linh giải từ sóng đó ra một khe đi qua Rạn vụn đang chặn Vành đai trong ([map.md](map.md)).
 
 
+##### Thoại cảnh chương 1 `MVP`
+
+- Câu mới (mọi mã trừ VO_ING_01 và VO_BRA_01) là PROPOSED, chờ Lead đọc. Chuỗi tiếng Việt nằm ở `strings/strings.tsv`, bản tiếng Anh ở bảng này.
+- Cột Thứ tự là thứ tự hiện trong chương. Radio tối đa 60 ký tự, hộp thoại tối đa 80.
+
+| Thứ tự | Cảnh | Mã | Người nói | Câu | Tiếng Anh | Kênh |
+|---|---|---|---|---|---|---|
+| 1 | UI-05, cảnh tỉnh dậy | VO_EMB_01 | Trạm Ember | Station Ember. Trạm đang trôi, chưa neo. | Station Ember. Adrift. Not anchored. | Radio |
+| 2 | UI-05, cảnh tỉnh dậy | VO_EMB_02 | Trạm Ember | Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng. | Cryopods open. Comms down. Dock down. | Radio |
+| 3 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Đừng cảm ơn. Đưa tôi cái cờ lê. | Don't thank me. Hand me the wrench. | Hộp thoại |
+| 4 | C1.4, giao quest Xưởng | VO_ING_06 | Ingrid | Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây. | Workshop's dead. Bring hull scrap, ore, cable and boards. | Hộp thoại |
+| 5 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Bo mạch này cháy quá nửa. Thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
+| 6 | C1.6, Linh tỉnh | VO_LIN_04 | Linh | Cảm ơn đã kéo tôi về. Tôi vừa dậy là nói nhiều, xin lỗi trước. | Thanks for hauling me in. I talk a lot when I wake. Sorry in advance. | Hộp thoại |
+| 7 | C1.6, giao quest KH06 và KH07 | VO_LIN_05 | Linh | Giúp tôi sửa liên lạc và cảng. Không gọi được thì chẳng ai ghé. | Help me fix comms and the dock. If we can't call, no one comes. | Hộp thoại |
+| 8 | C1.7, lời gọi đầu tiên | VO_LIN_06 | Linh | Đây là Station Ember. Chúng tôi còn sống, cảng đang mở. | This is Station Ember. We are alive. Our dock is open. | Radio |
+| 9 | C1.7, lời gọi đầu tiên | VO_LIN_07 | Linh | Ai nghe được, mời ghé. Chúng tôi tiếp khách tử tế. | If you can hear us, come by. We treat guests well. | Radio |
+| 10 | C1.9, cảnh đóng | VO_BRA_01 | Bram | Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không? | Anyone out there? This is Lantern. Please, is anyone there? | Hộp thoại |
+| 11 | C1.9, cảnh đóng | VO_LIN_08 | Linh | Lantern, đây là Ember. Có người. Chúng tôi nghe rõ. | Lantern, this is Ember. We're here. We hear you clearly. | Hộp thoại |
+| 12 | C1.9, cảnh đóng | VO_BRA_04 | Bram | Ối trời, có thật! Lantern ở Vành đai trong. Toạ độ đây, ghi lẹ, lưng tôi đau. | Well, I'll be! Lantern's in the Inner Belt. Coordinates coming. My back hurts. | Hộp thoại |
+| 13 | C1.9, cảnh đóng | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm. Trong sóng có một khe đi qua Rạn vụn. | He means he's thrilled. There's a gap through the Shoals in this signal. | Hộp thoại |
+
 #### Chương 2 - Không cô độc `Sau MVP`
 
 Mục tiêu người chơi: phá vây cho Lantern, đưa về Nhà sinh học và Hoa tiêu, học nuôi và bắt sống loài Driftlife khó hơn, tìm hiểu vì sao các trạm con vỡ.
@@ -529,7 +550,7 @@ Hồ sơ ngoại hình và yêu cầu art do gd-character giữ ở `ho-so-nhan-
 
 #### Tổ Ember (nhân vật người chơi) `MVP`
 
-- Bốn hồ sơ mặc định: Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle. Cả bốn là kíp vận hành trạm, không ai là chuyên gia. Chuyên gia là những người vớt.
+- Bốn hồ sơ mặc định: Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle. Cả bốn là kíp vận hành trạm, không ai là chuyên gia. Chuyên gia là những người vớt. Bản MVP chỉ cho chọn Việt và Niamh, Jonas và Mei là Sau MVP.
 - Người chơi chọn một hồ sơ và đổi tên được. Hồ sơ không ai chọn mà rơi vào buồng hỏng thì là người đã chết, tên trên buồng giữ tên mặc định.
 - Nhân vật người chơi không có lời thoại riêng. Nhân vật khác gọi họ bằng tên người chơi đặt, hoặc gọi chung là "Ember".
 
@@ -540,9 +561,9 @@ Tính cách của PC chỉ hiện qua kênh không phải lời thoại: idle tr
 | Mã | Tên, quốc gia | Giới tính, tuổi | Da và tóc | Nghề cũ trên Cradle (chỉ là nền) | Vai trong nhóm | 3 nét tính cách | Thói quen nhìn thấy (idle đứng tại chỗ) | Nét mặt | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
 | PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Da sáng ngả vàng nhạt, tóc đen dài ngang vai búi gọn dưới mũ | Nhân viên trực ca ở khu ngủ đông | Người truyền lửa | Nhiệt huyết, lạc quan lì, làm trước nghĩ sau | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai rồi ngẩng nhìn ra xa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng | MVP |
-| PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Da sáng, tóc nâu rối, râu lún phún | Nhân viên bảo trì băng tải và cửa khoang ở kho Cradle | Chỗ dựa | Điềm tĩnh, trung thành, chậm một nhịp | Khoanh tay đứng yên lâu, thỉnh thoảng đẩy gọng kính dù kính không trượt | Mắt hiền sau kính, hơi gù khi nghe, gật chậm | MVP |
+| PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Da sáng, tóc nâu rối, râu lún phún | Nhân viên bảo trì băng tải và cửa khoang ở kho Cradle | Chỗ dựa | Điềm tĩnh, trung thành, chậm một nhịp | Khoanh tay đứng yên lâu, thỉnh thoảng đẩy gọng kính dù kính không trượt | Mắt hiền sau kính, hơi gù khi nghe, gật chậm | Sau MVP |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Da sáng, tóc đen ngắn bồng | Nhân viên dịch vụ khu ở tập thể của đoàn | Cây hài | Tò mò, bốc đồng, nghĩ ra trò lạ | Vỗ balo hai cái, nhún tại chỗ rồi xoay tròn nhìn quanh | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác | Sau MVP |
-| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Da sáng có tàn nhang, tóc nâu đỏ buộc đuôi thấp gọn trong mũ | Nhân viên bốc xếp ở bến hàng Cradle | Bộ não | Cẩn thận, hay lo, lên kế hoạch trước | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | Mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen | Sau MVP |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Da sáng có tàn nhang, tóc nâu đỏ rất dài. Sprite buộc gọn trong mũ, chân dung để tóc rất dài | Nhân viên bốc xếp ở bến hàng Cradle | Bộ não | Cẩn thận, hay lo, lên kế hoạch trước | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | Mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen | MVP |
 
 Ghi chú để bốn người khác nhau và không trùng người vớt:
 
@@ -552,10 +573,10 @@ Ghi chú để bốn người khác nhau và không trùng người vớt:
 - Không trùng người vớt: không ai thẳng và khô như Ingrid, không ai lịch sự bối rối như Linh, không ai mê tín như Rafa, không ai nói chuyện với vật như Amara, không ai ồn như Yusuf. Hồ sơ PC im lặng, người vớt là người nói.
 - Hài nhẹ: Jonas đẩy kính khi kính không trượt, Mei vỗ balo giữa cảnh hỏng, Niamh liếc đồng hồ Oxy khi bình còn đầy, Việt đấm tay hăng hái giữa lúc căng. Không câu đùa nào, không dùng ở mốc mất mát.
 - Biểu cảm 8 loại (`ho-so-nhan-vat.md` 2b.1) là bộ chung. Mỗi hồ sơ có biểu cảm "bình thường" đặt khác nhau như cột Nét mặt ở trên, và cùng một sự kiện thì thời gian giữ biểu cảm khác nhau. Các hoạt cảnh idle ở bảng là clip đứng tại chỗ, tắt được trong tùy chọn, không chạy khi đang điều khiển.
-- Mô tả ngắn trên màn chọn preset (không phải lời của PC, ghi ngôi thứ ba, tối đa 80 ký tự, ví dụ trình gd-ux): Việt "Nhiệt huyết, lạc quan. Làm trước, nghĩ sau." Jonas "Điềm tĩnh, trung thành. Chậm một nhịp." Mei "Tò mò, bốc đồng. Luôn có trò mới." Niamh "Cẩn thận, hay lo. Luôn có kế hoạch B." Màn chọn luôn kèm một dòng cố định: "Bốn hồ sơ giống nhau về chỉ số và kỹ năng."
+- Mô tả ngắn trên màn chọn preset (không phải lời của PC, ghi ngôi thứ ba, tối đa 80 ký tự, ví dụ trình gd-ux): Việt "Nhiệt huyết, lạc quan. Làm trước, nghĩ sau." Jonas "Điềm tĩnh, trung thành. Chậm một nhịp." Mei "Tò mò, bốc đồng. Luôn có trò mới." Niamh "Cẩn thận, hay lo. Luôn có kế hoạch B." Màn chọn luôn kèm một dòng cố định: "Bốn hồ sơ giống nhau về chỉ số và kỹ năng." Bản MVP chỉ có hai hồ sơ Việt và Niamh, dòng cố định là "Hai hồ sơ giống nhau về chỉ số và kỹ năng."
 - Người vớt nhắc tới họ qua nét nhìn thấy, không qua lời của PC. Ví dụ hướng: Ingrid nhận xét người hay đấm tay giữa lúc căng là người không chịu căng theo, Linh nhận xét người hay liếc đồng hồ Oxy là người lo hộ cả trạm, Yusuf mời trà người đang xoay tròn nhìn quanh. Chỉ nhắc nét của hồ sơ đang có người chơi dùng, gọi theo tên người chơi đặt (luật 14). Hồ sơ buồng hỏng không được người vớt nhắc tên.
 - Buồng của người đã mất đóng nắp thành hòm: nắp kim loại kín che mặt kính, biển tên gắn trên nắp. Một asset hòm dùng chung cho mọi buồng tắt, tên trên biển là chữ của game, không vẽ vào ảnh. Bấm vào hòm hiện tên và dòng ở mục "Dòng trên buồng đã tắt" (cuối file), không thêm cảnh. Người chơi đọc ra ai đã mất qua biển tên.
-- Người vào sau (luật 11 mục 2, biến thể B, đặt tên mới) dùng chung thói quen và idle của slot, vì thói quen gắn với hình preset chứ không gắn với người chơi. Người chơi nhập vai tự do: tính cách chỉ là nền nhìn thấy, không ép hành vi hay kỹ năng.
+- Người vào sau (luật 11 mục 2, bắt buộc đặt tên mới) ở MVP dùng ngoại hình gốc của preset còn trống, biến thể B là Sau MVP. Họ dùng chung thói quen và idle của preset đó, vì thói quen gắn với hình preset chứ không gắn với người chơi. Người chơi nhập vai tự do: tính cách chỉ là nền nhìn thấy, không ép hành vi hay kỹ năng.
 
 #### Năm người vớt
 
@@ -815,7 +836,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Vật manh mối | Phát sáng nhẹ, có một dấu riêng dùng chung cả game | Một tiếng chuông ngắn khi nhặt | Thông báo một dòng, mục Sổ tay | `MVP` |
 | Khoang mở tính năng | Khoang sáng đèn, có người đứng trong | Tiếng máy khởi động theo khoang | Tên tính năng | `MVP` |
 | Tàu đầu tiên (C1.7) | Tàu Oru nhỏ, chắp vá, cập bến lệch | Động cơ lọc xọc | Trong Giờ giao thương: lời bong bóng của Tikko | `MVP` |
-| Sóng của Lantern (C1.9) | Đèn khoang liên lạc nhấp theo giọng nói | Giọng người lẫn nhiễu | Cảnh 8 câu | `MVP` |
+| Sóng của Lantern (C1.9) | Đèn khoang liên lạc nhấp theo giọng nói | Giọng người lẫn nhiễu | Cảnh 4 câu | `MVP` |
 | Cú lật Driftlife (C3.7) | Ảnh phóng to cái thẻ và vết cắt mô | Im lặng, bỏ nhạc nền | Cảnh 3 câu | `Sau MVP` |
 | Cuộc bắt cóc (C3.8), ở N4 | Tàu TA04 bị áp mạn, một kén thoát hiểm bị kéo đi giữa các tàu đang đậu | Nhạc bến tắt, chỉ còn sóng radio | Lời radio của Maro, một dòng mỗi lần | `Sau MVP` |
 | Sevra lộ danh tính (C3.8), khi kén về tới Ember | Cô gỡ mạng che của thương hội. Cùng một nhân vật, hai trạng thái hình | Không nhạc | Cảnh 8 câu | `Sau MVP` |
@@ -1207,6 +1228,7 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 2026-11-26 | Bảng tính cách PC theo khung 4 vai tâm lý: thêm cột Vai trong nhóm (Việt Người truyền lửa, Jonas Chỗ dựa, Mei Cây hài, Niamh Bộ não), đổi 3 nét, idle, nét mặt, mô tả preset, ví dụ người vớt nhắc. Không đổi luật, tên, slot, màu | Lead duyệt `de-xuat-4-pc-vai-tam-ly.md` | GDM |
 | 2026-11-26 | Bỏ 4 vật để lại khi buồng hỏng (sổ, kính, thú bông, găng) và cột của nó. Buồng người đã mất đóng nắp thành một hòm dùng chung có biển tên, giữ 4 dòng SO_BUONG. Lead: "khi chết thì cho đóng hòm hết", chốt "Đổi sang hòm" | GD-078 | GDM |
 | 2026-12-23 | Đợt 14: theo gói bàn giao 22/12. Viết lại điều kiện và việc mở của C1.1 đến C1.9 (cứu Ingrid, Linh tỉnh cùng ngày, đơn hướng dẫn, manh mối và khu Scrapmaw, van, Night Expedition, đóng chương theo động cơ giai đoạn 1). Scrapmaw giữ lõi động cơ, chỉ hạ, bỏ nhánh xua ở boss này. Gỡ sàn ngày, ngưỡng số giờ giao thương, đơn đặt trước, người vớt tỉnh ngày kế tiếp, tên dụng cụ cũ. Thêm cảnh manh mối Tikko. Bỏ mục Điểm tự quyết, Phản biện khung, Lệch với vai khác. Mã: D-C1-01 đến 07, 10, 19, D-ST-05, D-ECO-01, 02, D-TRADE-13, R02-DAY, P-GDM-01, 03, K7, K12, K25 |
+| 2026-12-23 | GD-092: MVP chỉ có hai hồ sơ Việt và Niamh, Jonas và Mei chuyển Sau MVP. Tóc Niamh: sprite buộc gọn trong mũ, chân dung để tóc rất dài | Lead chốt 2026-12-23, mục cuối `DECISIONS.md` | gd-story |
 
 ### Lệch đã xong (chuyển từ mục Lệch với vai khác, 2026-11-23)
 
@@ -1227,3 +1249,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 3 | Gốc của tai nạn nằm ở đâu | Hết hiệu lực từ đợt 6. Lead sửa: gốc là hận thù của Daskel, cái nhìn loài người tham lam là phiến diện. Xem dòng 41 | Lead sửa phản diện 2026-11-20 | Bản trước: lỗi của United Accord | Rẻ |
 | 11 | Maro lộ mặt thế nào | Hết hiệu lực từ đợt 6. Xem dòng 44 | Lead sửa phản diện 2026-11-20 | Bản trước: cập bến ba lần rồi tự lộ mặt | Rẻ |
 | 31 | Điều kiện của C5.1 | Hết hiệu lực từ đợt 6: mốc này nay là hộ tống Sevra tới The Hearth. Xem dòng 38 | Lead sửa phản diện 2026-11-20 | Bản trước: tàu của Dromm cập bến | Rẻ |
+| 2026-12-23 | GD-105: thêm thoại cảnh chương 1 cho UI-05, C1.4, C1.6, C1.7, C1.9 (11 câu mới PROPOSED, mã VO_EMB, VO_ING_06, 07, VO_LIN_04 đến 09, VO_BRA_04) | Dev ghép vào greybox web | gd-story |

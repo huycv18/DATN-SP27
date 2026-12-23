@@ -30,10 +30,10 @@ Nút chính: Đi tới mục tiêu hiện tại.
 Vào từ: Cảnh tỉnh dậy, Về tới nơi thoát, Báo cáo phiên bán, Ngủ và lưu. Ra tới: các màn trong trạm, Chọn hoạt động buổi tối.
 Ảnh cũ, cần vẽ lại: trạm nay là cụm module quanh trung tâm, không còn người ở lại trạm chờ nhóm."	MVP
 6	Chuẩn bị chuyến ở Cửa khí	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-11.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Cửa khí trước chuyến.
-Làm: chọn 3 món cho Toolbelt, xem World Map, Ready.
-Về: Esc bỏ Ready và quay lại trạm.
+Làm: chọn 3 món cho Toolbelt, xem Oxy, kg túi và World Map, bấm Sẵn sàng thì bảng thu gọn lên HUD.
+Về: Esc đóng bảng khi chưa Ready. Đã Ready thì bấm Bỏ sẵn sàng, đổi trang bị hoặc rời khu Cửa khí cũng hủy Ready.
 Ô 1 luôn là Plasma Tether, 3 ô còn lại tự chọn.
-Mọi người online bấm Sẵn sàng mới xuất phát.
+Mọi người online bấm Sẵn sàng mới xuất phát. Người chưa Ready vẫn đi lại chuẩn bị, host có nút Mời ra.
 Nút chính: Ready.
 Vào từ: Trạm Station Ember, Chọn hoạt động buổi tối. Ra tới: HUD ngoài không gian, Trạm Station Ember.
 Ảnh cũ, cần vẽ lại: Toolbelt 4 ô và cả nhóm Sẵn sàng."	MVP
@@ -75,7 +75,7 @@ Nút chính: Lắp giai đoạn.
 Vào từ: Trạm Station Ember (khoang động cơ). Ra tới: Trạm Station Ember.
 Ảnh cũ, cần vẽ lại: màn lắp động cơ cần van, loot boss và vật liệu."	MVP một phần
 13	Sổ tay	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-19.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Sổ tay chung của nhóm.
-Làm: đọc mục tiêu, mốc đã xong, manh mối, cách chơi.
+Làm: đọc theo mục Mục tiêu, Driftlife, Vật phẩm, Bản đồ, Công thức, Manh mối, Cách chơi.
 Về: Esc.
 Nút chính: Đọc mục tiêu.
 Vào từ: Trạm Station Ember, Menu. Ra tới: Màn đã mở nó."	MVP
@@ -109,7 +109,9 @@ Làm: bay, nhặt, khoan, mở container, bắn, bắt, chia Oxy, thoát.
 Về: Recovery Corridor hoặc Recall Beacon.
 Luôn hiện Oxy (số hiện có trên tổng, không ước lượng đường về), Cargo tính bằng kg, 4 ô Toolbelt và đạn, Minimap.
 Hiện khi có việc: đồng đội, bình Oxy, lời nhắc thao tác, phản hồi đang bắt (đang giữ, lệch, sắp thoát, bắt được mấy sao), trạng thái ngạt.
-Không có thanh máu, stamina, thanh nhiệt hay thanh máu boss.
+Không có thanh máu, stamina, thanh nhiệt, thanh máu boss, bảng phase hay số neo đã phá.
+Không có mũi tên mép màn về Ember hay Beacon.
+Thanh Oxy của mình màu cyan. Đồng đội đi cùng màu và hình slot.
 Nút chính: Bay.
 Vào từ: Chuẩn bị chuyến ở Cửa khí. Ra tới: Cargo, World Map, Ngạt (co-op), Thất bại: chọn 1 món giữ lại, Về tới nơi thoát.
 Ảnh cũ, cần vẽ lại: HUD mới có Minimap, phản hồi đang bắt, cảnh báo Oxy theo ngưỡng."	MVP
@@ -144,22 +146,22 @@ Về: xác nhận.
 Chọn đúng 1 đơn vị, mất phần loot còn lại.
 Trang bị, nâng cấp, kho, Tally và vật nhiệm vụ không mất.
 Nút chính: Giữ món này.
-Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Trạm Station Ember.
+Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Tổng kết chuyến cả nhóm, Trạm Station Ember.
 Ảnh cũ, cần vẽ lại: chọn 1 đơn vị để giữ."	MVP
 23	Về tới nơi thoát	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-35.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: đã thoát an toàn.
 Làm: xem loot mang về.
 Về: Tiếp tục.
 Nút chính: Tiếp tục.
-Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Trạm Station Ember.
+Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Tổng kết chuyến cả nhóm, Trạm Station Ember.
 Ảnh cũ, cần vẽ lại: loot vào kho khi cả nhóm xong."	MVP
 24	Chờ và theo dõi đồng đội		ux-ui.md mục 2.4 và 2.5	"Ở: đã xong chuyến, nhóm còn người ngoài.
 Làm: theo dõi đồng đội, đổi người đang xem, không tương tác.
-Về: tự sang trạm khi cả nhóm xong.
+Về: sang Tổng kết chuyến khi cả nhóm xong.
 Người đã thoát chờ hoặc xem đồng đội.
 Người đã chết xem theo camera đồng đội.
 Không dùng trạm cho tới khi cả nhóm xong.
 Nút chính: Đổi người theo dõi.
-Vào từ: Thất bại: chọn 1 món giữ lại, Về tới nơi thoát. Ra tới: Trạm Station Ember.
+Vào từ: Thất bại: chọn 1 món giữ lại, Về tới nơi thoát. Ra tới: Tổng kết chuyến cả nhóm.
 Chưa có khung Figma."	MVP
 25	Chuẩn bị phiên bán	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-14.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.7. Figma Wireframe MVP	"Ở: cảng trước phiên.
 Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp.
@@ -194,6 +196,7 @@ Chưa có khung Figma."	MVP
 Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất.
 Về: Tiếp tục.
 Đơn đã giao, tàu rời, doanh thu, tip, dịch vụ, uy tín, thành phẩm giữ lại và nguyên liệu đã mất.
+Hạng cao nhất kèm dòng Quyền đã mở không bị thu hồi.
 Nút chính: Tiếp tục.
 Vào từ: HUD cảng. Ra tới: Trạm Station Ember.
 Ảnh cũ, cần vẽ lại: báo cáo có uy tín, dịch vụ và nguyên liệu mất."	MVP
@@ -203,7 +206,7 @@ Về: Esc.
 Nút chính: Tiếp tục.
 Vào từ: Esc hoặc Start. Ra tới: Màn trước, Sổ tay, Cài đặt, Hộp xác nhận."	MVP
 30	Cài đặt	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-51.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: cài đặt.
-Làm: chỉnh hình, âm, điều khiển, trợ năng, gợi ý.
+Làm: chỉnh hình, âm, điều khiển, trợ năng, gợi ý, cỡ giao diện, giảm chuyển động.
 Về: Esc.
 Nút chính: Chỉnh một mục.
 Vào từ: Menu chính, Menu. Ra tới: Màn trước, Đổi phím."	MVP
@@ -222,3 +225,9 @@ Làm: đọc hệ quả bằng số, chọn.
 Về: Esc là Quay lại.
 Nút chính: Quay lại.
 Vào từ: Menu chính, Chuẩn bị phiên bán, Menu. Ra tới: Màn đã mở nó, Menu chính, HUD cảng."	MVP
+34	Tổng kết chuyến cả nhóm		ux-ui.md mục 2.4 và 2.5. Chưa có khung Figma	"Ở: cả nhóm vừa xong chuyến, chỉ khi chơi từ 2 người.
+Làm: xem từng người Thoát hay Thất bại, mang về và mất gì.
+Về: Tiếp tục.
+Đồ vào kho chung đúng một lần. Chơi một mình không có màn này.
+Nút chính: Tiếp tục.
+Vào từ: Thất bại: chọn 1 món giữ lại, Về tới nơi thoát, Chờ và theo dõi đồng đội. Ra tới: Trạm Station Ember."	MVP

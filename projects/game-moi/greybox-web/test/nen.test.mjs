@@ -406,7 +406,7 @@ function fakeCanvas(w, h, log) {
       if (k === 'createPattern') return { tag: args[0].tag, setTransform: (m) => log?.push(['pattern', args[0].tag, m.a, m.b, m.c, m.d, m.e, m.f]) };
       return undefined;
     })),
-    set: (t, k, v) => { t[k] = v; if (k === 'fillStyle' && v?.tag) log?.push(['fillStyle', v.tag]); return true; },
+    set: (t, k, v) => { t[k] = v; if (k === 'fillStyle') log?.push(['fillStyle', v?.tag ?? v]); return true; },
   });
   return { width: w, height: h, getContext: () => g };
 }
@@ -923,6 +923,7 @@ function playScene(extra = {}) {
     const c = (id, over) => ({ id, groupId: id.split(':')[0], speciesId: 'DL-G04', x: me.x + 2, z: me.z + 1, faceDeg: 0, radius: 0.3, hp: 10, maxHp: 10, state: 'drift', attack: null, ...over });
     ctx.creatures = [c('a:0', {}), c('b:0', { speciesId: 'DL-G05', x: me.x - 2, hp: 4, state: 'held' })];
     ctx.boss = null;
+    ctx.c1 ??= { ItemDefinition: [{ ItemDefinitionID: 'SMP-101', NameKey: 'Mẫu thử' }, { ItemDefinitionID: 'SMP-999', NameKey: 'Mẫu cảnh khác' }], Recipe: [] };
     ctx.drops = [{ id: 'drop:1', scene: ctx.map.scene ?? 'wake', x: me.x + 1, z: me.z - 1, stack: { itemId: 'SMP-101', qty: 2 } },
       { id: 'drop:2', scene: 'khac', x: me.x, z: me.z, stack: { itemId: 'SMP-999', qty: 1 } }];
     ctx.gear = { beam: { state: 'holding', targetId: 'b:0', progress: 0.5, grace: 1 }, mining: { nodeId: null } };
@@ -935,7 +936,8 @@ test('chế độ Chơi: vẽ con vật thật thay điểm sinh, thanh HP, đ�
   const shot = await inCinder({ x: 16, z: 15 }, { prepare: playScene() });
   const words = written(shot.log);
   assert.ok(words.includes('Sting Krill') && words.includes('Arc Eel'), words.join(' '));
-  assert.ok(words.includes('SMP-101 x2') && !words.includes('SMP-999 x1'), 'đồ rơi của cảnh khác không vẽ');
+  assert.ok(words.includes('Mẫu thử x2') && !words.includes('Mẫu cảnh khác x1'), 'đồ rơi của cảnh khác không vẽ: ' + words);
+  assert.ok(!words.some((t) => String(t).startsWith('SMP-')), 'chế độ Chơi không hiện mã');
   const arcs = shot.log.filter((c) => c[0] === 'arc');
   assert.ok(arcs.some((c) => near2(c[5] - c[4], 3.2)), 'vòng bắt quay tới đúng tiến độ 0,5 (log làm tròn 1 số lẻ)');
   const rects = shot.log.filter((c) => c[0] === 'fillRect' && c[4] === 5);
@@ -1243,4 +1245,173 @@ test('HUD-20: miễn tê liệt có chữ riêng, không ghi câu của Tether',
   const hit = (by) => ({ creatures: [], gear: { tick: 5, beam: { state: 'idle' }, feedback: [{ kind: 'immune', by, id: 'c', speciesId: 'DL-G05', x: 1, z: 1, tick: 5 }] } });
   assert.equal(moHinhBat(hit('stasis'))[0].label, 'Không tê liệt được');
   assert.equal(moHinhBat(hit('tether'))[0].label, 'Chỉ gây sát thương');
+});
+
+// ---- Đêm và nhãn trên đồ ----
+
+// Một khung đứng yên tại chỗ. choi: chạy như chế độ Chơi với dữ liệu game tối thiểu.
+async function frameAt(at, { choi = null, images = null, prepare } = {}) {
+  const { createRenderer } = await import('../src/render/render.mjs');
+  const { loadModules, createWorld: make } = await import('../src/core/index.mjs');
+  const world = await make(structuredClone(map), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
+  const { ctx } = world;
+  const log = [];
+  const renderer = createRenderer(fakeCanvas(1920, 1080, log), ctx, { makeCanvas: (w, h) => fakeCanvas(w, h), images });
+  const spot = typeof at === 'function' ? at(ctx) : at;
+  ctx.events.emit('player:teleport', spot);
+  world.step({});
+  if (choi) {
+    ctx.game = { where: 'trip', day: 1, phase: 'morning', flags: { night: !!choi.night }, milestones: {}, rooms: {}, equipment: {}, loadout: [], storage: { items: {}, specimens: [] } };
+    ctx.c1 ??= { ItemDefinition: [{ ItemDefinitionID: 'RES-101', NameKey: 'Mảnh vỏ Cradle' }], Recipe: [] };
+  }
+  prepare?.(ctx);
+  renderer.draw({ camera: ctx.camera, player: { ...ctx.player }, hazards: ctx.hazards, time: 0, dt: DT });
+  return { ctx, log };
+}
+const chuDaViet = (log) => log.filter((c) => c[0] === 'fillText').map((c) => c[1]);
+const styles = (log) => new Set(log.filter((c) => c[0] === 'fillStyle').map((c) => c[1]));
+const fullRects = (log) => log.filter((c) => c[0] === 'fillRect' && c[3] === 1920 && c[4] === 1080).length;
+
+test('đêm: chỉ chế độ Chơi đi đêm mới tối, mức tối chỉnh được và chặn ở 0,9', async () => {
+  const { nightLevel, nightColor, sparseOut, NIGHT_KEEP } = await import('../src/render/dem.mjs');
+  const night = { game: { flags: { night: true } }, params: {} };
+  assert.equal(nightLevel({ game: null, params: {} }), 0);
+  assert.equal(nightLevel({ game: { flags: { night: false } }, params: {} }), 0);
+  assert.equal(nightLevel(night), 0.55);
+  assert.equal(nightLevel({ ...night, params: { 'Night.Darkness': 0.3 } }), 0.3);
+  assert.equal(nightLevel({ ...night, params: { 'Night.Darkness': 5 } }), 0.9);
+  assert.equal(nightLevel({ ...night, params: { 'Night.Darkness': 0 } }), 0);
+  assert.equal(nightColor('#808080', 0), '#808080');
+  assert.ok(parseInt(nightColor('#808080', 0.55).slice(1, 3), 16) < 0x60);
+  const ids = Array.from({ length: 1000 }, (_, i) => 'L3:' + i);
+  const kept = ids.filter((id) => !sparseOut(id)).length / ids.length;
+  assert.ok(Math.abs(kept - NIGHT_KEEP) < 0.06, 'giữ ' + kept);
+});
+
+test('đêm: phủ nền một lớp, vật rắn pha màu, vật nhặt và người giữ nguyên, lớp nền thưa hơn', async () => {
+  const at = (ctx) => ({ x: ctx.map.nodes[0].x + 1, z: ctx.map.nodes[0].z });
+  const day = await frameAt(at, { choi: {} });
+  const night = await frameAt(at, { choi: { night: true } });
+  assert.equal(fullRects(night.log), fullRects(day.log) + 1);
+  const node = day.ctx.data.GreyboxShape.find((r) => r.ShapeID === 'Node' || r.Role === 'Node')?.Color;
+  if (node) assert.ok(styles(day.log).has(node) && styles(night.log).has(node), 'mỏ phải giữ màu ban ngày');
+  assert.ok(styles(day.log).has('#FFFFFF') && styles(night.log).has('#FFFFFF'));
+  const images = (log) => log.filter((c) => c[0] === 'drawImage').length;
+  assert.ok(images(night.log) < images(day.log), 'lớp nền phải thưa hơn');
+});
+
+test('đêm: có ảnh thì ảnh vật rắn đổi sang bản pha màu, ảnh người giữ nguyên', async () => {
+  const images = await fakeImages(ALL);
+  const at = (ctx) => { const s = ctx.map.solids.find((o) => o.shape !== 'circle' && ['Asteroid', 'Wreck', 'Hull'].includes(o.kind)); return { x: s.x, z: s.z - s.d / 2 - 1.5 }; };
+  const day = await frameAt(at, { choi: {}, images });
+  const night = await frameAt(at, { choi: { night: true }, images });
+  assert.ok(patterned(day.log, 'top.png').length > 0, 'cảnh thử không có vật rắn dùng ảnh');
+  assert.equal(patterned(night.log, 'top.png').length, 0);
+  assert.equal(drawn(night.log, 'nguoi.png').length, drawn(day.log, 'nguoi.png').length);
+  assert.ok(drawn(night.log, 'nguoi.png').length > 0);
+});
+
+test('nhãn: chế độ Chơi không hiện mã, đứng gần mới hiện tên; Bay thử và lúc đo giữ mã', async () => {
+  const at = (ctx) => ({ x: ctx.map.nodes[0].x + 1, z: ctx.map.nodes[0].z });
+  const near1 = await frameAt(at, { choi: {} });
+  const name = (await import('../src/render/nhan.mjs')).nameOf(near1.ctx, near1.ctx.map.nodes[0].contentId);
+  assert.ok(name && !/^SLV-/.test(name));
+  assert.ok(chuDaViet(near1.log).includes(name), 'đứng gần phải thấy tên: ' + chuDaViet(near1.log));
+  assert.ok(!chuDaViet(near1.log).some((t) => /SLV-|RES-/.test(String(t))), 'còn mã: ' + chuDaViet(near1.log));
+  const far = await frameAt((ctx) => ({ x: ctx.map.nodes[0].x + 5, z: ctx.map.nodes[0].z + 1 }), { choi: {}, prepare: (ctx) => { ctx.map.nodes.splice(1); } });
+  assert.ok(!chuDaViet(far.log).includes(name), 'đứng xa không được hiện tên');
+  const measuring = await frameAt(at, { choi: {}, prepare: (ctx) => { ctx.debug.measuring = true; } });
+  assert.ok(chuDaViet(measuring.log).some((t) => /^SLV-/.test(String(t))));
+  const test_ = await frameAt(at);
+  assert.ok(chuDaViet(test_.log).some((t) => /^SLV-/.test(String(t))));
+});
+
+test('nhãn: đồ rơi mang tên, Beacon đứng gần hiện tên và phím', async () => {
+  const at = (ctx) => ({ x: ctx.map.beacons[0].x + 2, z: ctx.map.beacons[0].z });
+  const shot = await frameAt(at, {
+    choi: {},
+    prepare: (ctx) => { ctx.drops = [{ scene: ctx.map.scene ?? 'wake', x: ctx.player.x + 1, z: ctx.player.z, stack: { itemId: 'RES-101', qty: 2 } }]; },
+  });
+  const seen = chuDaViet(shot.log);
+  assert.ok(seen.includes('Mảnh vỏ Cradle x2'), String(seen));
+  assert.ok(seen.includes('Recall Beacon') && seen.includes('Giữ F về trạm'), String(seen));
+  const { beaconLines } = await import('../src/render/nhan.mjs');
+  const b = { id: 'B1', x: 0, z: 0, active: true };
+  assert.deepEqual(beaconLines(b, { x: 1, z: 0, prompt: { type: 'recall', targetId: 'B1' } }), ['Recall Beacon']);
+  assert.deepEqual(beaconLines({ ...b, active: false }, { x: 1, z: 0 }), ['Recall Beacon']);
+  assert.deepEqual(beaconLines(b, { x: 9, z: 0 }), []);
+  const flying = await frameAt(at);
+  assert.ok(!chuDaViet(flying.log).includes('Recall Beacon'), 'Bay thử không thêm nhãn');
+});
+
+test('giảm chuyển động: người bất tử mờ đứng yên, vệt hazard không nháy', async () => {
+  const { datCaiDat } = await import('../src/data/cai-dat.mjs');
+  const { drawHazardFloor } = await import('../src/render/hazard.mjs');
+  const h = { type: 'H02', phase: 'warning', startX: 0, startZ: 0, endX: 4, endZ: 0, width: 0.5 };
+  const cam = createCamera();
+  const paint = (time, calm) => {
+    const log = [];
+    drawHazardFloor(fakeCanvas(10, 10, log).getContext('2d'), cam, h, time, calm);
+    return JSON.stringify(log);
+  };
+  assert.notEqual(paint(0, false), paint(0.09, false));
+  assert.equal(paint(0, true), paint(0.09, true));
+  assert.equal(paint(0, true), paint(0.35, true));
+  // Người bất tử: log không ghi globalAlpha nên đọc ngay lúc tô khối.
+  const alphas = [];
+  const { createRenderer } = await import('../src/render/render.mjs');
+  const world = await createWorld(structuredClone(map), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
+  const canvas = fakeCanvas(1920, 1080);
+  const g = canvas.getContext('2d');
+  let low = false;
+  g.ellipse = () => { if (g.globalAlpha === 0.45) low = true; };
+  const renderer = createRenderer(canvas, world.ctx, { makeCanvas: (w, h) => fakeCanvas(w, h), images: null });
+  const draw = (time) => {
+    low = false;
+    renderer.draw({ camera: world.ctx.camera, player: { ...world.ctx.player, invulnerable: true }, hazards: [], time, dt: DT });
+    alphas.push(low);
+  };
+  try {
+    datCaiDat({ giamChuyenDong: false });
+    draw(0); draw(1.5 / 16);
+    datCaiDat({ giamChuyenDong: true });
+    draw(0); draw(1.5 / 16);
+  } finally {
+    datCaiDat({ giamChuyenDong: null });
+  }
+  assert.deepEqual(alphas, [true, false, true, true]);
+});
+
+test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình, giữ dấu hướng, trạng thái riêng thì đổi hình', async () => {
+  const one = (over) => (ctx) => {
+    const me = ctx.player;
+    ctx.creatures = [{ id: 'a:0', groupId: 'a', speciesId: 'DL-G01', x: me.x + 2, z: me.z, faceDeg: 0, radius: 0.3, hp: 10, maxHp: 10, state: 'drift', attack: null, ...over }];
+    ctx.boss = null;
+    ctx.gear = null;
+  };
+  const table = {
+    images: { bay: { type: 'sprite', file: 'moth.png', base: { r: 0.3 } }, ne: { type: 'sprite', file: 'moth-stasis.png', base: { r: 0.3 }, state: 'stasis' },
+      neo: { type: 'sprite', file: 'neo.png' }, than: { type: 'sprite', file: 'than.png' } },
+    use: { 'DL-G01': ['bay', 'ne'], 'BS-1': ['than'], 'BS-1:anchor': ['neo'] },
+  };
+  const images = await fakeImages(table);
+  const at = { x: 20, z: 36 };
+  const moves = (log) => log.filter((c) => c[0] === 'moveTo').length;
+  const plain = await frameAt(at, { choi: {}, prepare: one() });
+  const empty = await frameAt(at, { choi: {}, images: await fakeImages({}), prepare: one() });
+  assert.equal(JSON.stringify(empty.log), JSON.stringify(plain.log), 'không có hình thì y như cũ');
+  const pictured = await frameAt(at, { choi: {}, images, prepare: one() });
+  assert.equal(drawn(pictured.log, 'moth.png').length, 1);
+  assert.equal(drawn(pictured.log, 'moth-stasis.png').length, 0);
+  assert.ok(written(pictured.log).includes('Driftmoth'));
+  assert.ok(moves(pictured.log) > 0, 'dấu chỉ hướng');
+  const held = await frameAt(at, { choi: {}, images, prepare: one({ state: 'stasis' }) });
+  assert.equal(drawn(held.log, 'moth-stasis.png').length, 1);
+  const fleeing = await frameAt(at, { choi: {}, images, prepare: one({ state: 'flee' }) });
+  assert.equal(drawn(fleeing.log, 'moth.png').length, 1, 'trạng thái không có hình riêng thì dùng hình thường');
+  const attack = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack' }) });
+  assert.ok(styles(attack.log).size > 0 && attack.log.filter((c) => c[0] === 'ellipse').length > pictured.log.filter((c) => c[0] === 'ellipse').length, 'vòng đỏ lúc ra đòn');
+  const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
+  assert.equal(drawn(anchor.log, 'neo.png').length, 1);
+  assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
 });

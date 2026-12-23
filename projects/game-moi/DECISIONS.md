@@ -594,3 +594,141 @@ Lead nói "Duyệt hết" cho 11 mục ở `production/reports/2026-12-23-cap-nh
 - Sim đạt thời lượng 93 đến 113 phút cho người trung bình. Chưa đạt: phần ngoài trời 45 đến 54% so với khoảng 60%, chuyến 3,6 đến 4,0 phút khi chưa nâng cấp, người tham thất bại 11% so với 15 đến 40%, người giỏi 81 phút, người mới mua thêm Oxy 126 phút. Giữ nguyên, không ép số khi chưa có playtest.
 - Tether cấp 3 đến 5 của gói (5, 7, 9) trái D-GDD-01, để lại cho chương 2.
 - QA độc lập trả lại một vòng. Đã sửa: Arc Eel 34 giây chế làm mất gần nửa doanh thu nên còn 20 giây, rút đều phẩm cấp đúng D-GDD-03, Tether cấp 2 giữ nhịp bắn 0,8 giây đúng D-GDD-01 (gói ghi 0,75), giá trị enum theo FieldRegistry.
+
+### 2026-12-23 - Nhân vật MVP và trang phục theo tranh mới (Lead chốt ở phiên Art)
+
+- Preset thứ hai của MVP là Niamh, thay Jonas (Lead: "Niamh"). Jonas và Mei là Sau MVP.
+- Đồ mặc trong trạm lấy màu slot làm màu chính, thay xám than. Đồ ngoài không gian là bộ EVA trắng có mảng màu slot (Lead: "Theo tranh mới").
+- Đồ sạch, không mòn, vá, bẩn. Art Leader đọc từ board style Lead gửi ("đây là style Art mà chúng ta sẽ đi theo"), Lead chưa nói riêng câu này.
+- Hệ quả GDM tự quyết: người vào sau lấy preset trống đầu tiên theo thứ tự Việt, Niamh, Jonas, Mei, thay cho "slot trống thấp nhất". Màu, ký hiệu và số slot của từng người giữ nguyên, nên MVP dùng Slot 1 và Slot 4.
+- Nguồn bàn giao: `art/projects/the-novent/ban-giao-gdm-2026-12-23.md`. Việc sửa GDD: GD-092.
+
+### 2026-12-23 - Greybox có hình nền và object thật, chưa có sinh vật
+
+- Lead: "tôi cần dựng Background bối cảnh và Map vì thế cần xác định Gray box có thể đẹp kha khá. có đủ được object khác trước mắt chưa cần sinh vật sống. Hãy lên list Object và bàn giao cho Art Lead sản xuất".
+- Thay giới hạn "không làm art" của greybox web ở đợt 16. Sinh vật, NPC vẫn để khối.
+- GDM hiểu phạm vi là map ngoài không gian trước (Vành đai ngoài, Ember nhìn từ ngoài), Station Cinder sau. Nội thất Ember chưa tính.
+- Việc: GD-093 danh sách object, GD-094 nạp hình vào bản web.
+- Lead nói ở phiên Tech Lead cùng ngày: "Oke dựng greybox cho các đủ các map luôn nhé". Greybox web làm đủ ba mốc, gồm cả ghép map theo seed. Hết câu hỏi có dựng mốc 3 trên web không.
+- Lead cho commit ảnh art của map vào repo công khai này (GDM hỏi "Cho commit ảnh art của map vào repo công khai này không?", Lead: "Cho commit"). Áp cho hình do nhóm làm, để ở `greybox-web/anh/`. Board ref của họa sĩ khác vẫn không đưa vào repo. Push vẫn chờ Lead bảo.
+
+### 2026-12-23 - Rìa map ngoài không gian là khoảng mở, thử trên greybox
+
+- Lead: "đối với các Map có bối cảnh là ngoài không gian thì điều gì giới hạn phạm vi di chuyển ? vì nếu giới hạn bao quanh nhân vật như hiện tại thì ko khác gì nhân vật trong bên trong 1 không gian nào cả". GDM đề xuất bỏ tường tàng hình ở rìa, thay bằng khoảng trống rồi dòng mảnh vỡ đẩy ngược về. Lead: "Duyệt, thử ngay".
+- Mới duyệt để thử. Luật trong `map.md` 2.1 điểm 7 (REFERENCE) và 6.4 giữ nguyên tới khi Lead bay thử và chốt.
+- Giữ Rạn vụn phía đông (chặn dải chương 2) và tường trong Station Cinder.
+- Oxy không dùng làm giới hạn: 330 Oxy ở 6 u/s bay được khoảng 1.980 u, map chỉ 160 x 72 u.
+- Việc: GD-095, `briefs/dot18-ria-map-mo.md`.
+
+### 2026-12-23 - Art làm nhân vật trước, map sau
+
+- Lead nói ở phiên Art Lead: "Bạn hãy định hình Style Art, sản xuất cho tôi nhân vật trước đã". Art làm Việt và Niamh trước. Map chỉ làm ba hình thử (ART-17), danh sách object GD-093 xếp lịch sau khi Lead duyệt nhân vật.
+
+### 2026-12-23 - Greybox web chơi một mình được trọn chương 1
+
+- Lead nói ở phiên Tech Lead: "Oke tôi cần Greybox này có thể có được các tính năng cơ bản, đủ đề chơi 1 mình đã. giúp tôi thêm tính năng trước". Tech Lead báo thêm lời Lead: "Thêm tính năng camera để có thể setup được góc quan sát".
+- Thay giới hạn "không làm combat, AI, kinh tế, cảng, lưu game" của đợt 16. Vẫn không làm co-op, âm thanh, nội dung ngoài chương 1.
+- Cách chia đợt A, B, C là của Tech Lead, Lead chưa duyệt từng mục. Góc camera của game vẫn (45, 45, 0) LOCKED, chỉnh góc chỉ là công cụ xem.
+- GDM duyệt chỗ đơn giản hóa: trạm dạng menu, ba dịch vụ tàu gộp một thao tác nhưng giữ quyền từ chối và luật đồng hồ G35, G36, đi đêm tạm dùng bảng ban ngày. Không dùng bản web để kết luận về đi lại trong trạm và Night Expedition.
+- Lead chốt làm liền ba đợt A, B, C (GDM đề nghị dừng chơi thử sau đợt A, Lead: "Làm liền ba đợt"). gd-qa chấm từng đợt song song, Dev không chờ.
+
+### 2026-12-23 - Duyệt hướng hình của map
+
+- Lead xem ba hình thử ART-17 trong greybox web, duyệt hướng này cho map, yêu cầu sửa: "Được, xác tàu vỡ hơn". Thiên thạch giữ nguyên. Hai tấm xác tàu ENV-03 vẽ thêm vết rách, tấm bong, mảng thủng, rồi Lead xem lại.
+- Chỉ duyệt hướng hình của map. Nhân vật và các điểm của ART-15 chưa duyệt. Thứ tự nhân vật trước, map sau không đổi.
+
+### 2026-12-23 - Rìa map: cảnh rộng hơn vùng chơi một chút, tới viền thì bị cuốn vào
+
+- Lead: "map thì nên rộng hơn vùng chơi chút khi người đi tới viền thì bị cuốn vào chứ ko đi ra được". Thay số thử trước (12 u bay tự do rồi 18 u dòng đẩy). Dòng cuốn bắt đầu ngay ở viền vùng chơi và đưa người vào hẳn trong map. Cảnh vẽ kéo dài ra ngoài viền để không thấy mép.
+- Số do gd-world ra, nhãn PROPOSED. GDM nhắm: ra xa nhất 6 đến 8 u, bị đưa về dưới 2 giây, người chơi vẫn điều khiển được, không trừ Oxy. Đông giữ Rạn vụn, Station Cinder giữ tường. Lead bay thử rồi mới sửa `map.md`.
+
+### 2026-12-23 - Duyệt 5 điểm của UX V2
+
+Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-chieu-ux-v2.md`. UX V2 là hướng bố cục, `ux-ui.md` vẫn là nguồn luật.
+
+1. Không có mũi tên mép màn chỉ về Ember và Beacon, chỉ dùng minimap. Thử greybox thấy người chơi hay lạc thì xét lại.
+2. Boss không có bảng phase và số neo đã phá. Tiến độ đọc trên con boss (D-EXP-30).
+3. D-UX-01: Ready ở cửa khí, xong thì thu gọn lên HUD, người chưa Ready vẫn đi lại chuẩn bị, đổi trang bị hoặc rời khu thì hủy Ready. Host có nút Mời ra (D-GDD-06). Cả nhóm Ready mới đi (D-EXP-65).
+4. Thêm màn tổng kết chuyến cho cả nhóm khi chơi từ 2 người, mã màn mới. Chơi một mình giữ UI-36.
+5. Người chơi luôn đi với màu và hình slot, kể cả tên và Oxy đồng đội. Cyan chỉ cho thanh Oxy của mình. Amber cho hành động chính kèm khung đặc. Vật hiếm có thêm sao hoặc hình riêng.
+
+### 2026-12-23 - Nhân vật dựng 3D từ hình 2D, asset khác vẫn 2D
+
+- Lead nói ở phiên Tech Lead: "À về phần Asset khác thì chúng là 2D art còn về nhân vật thì khi có Assets 2D nhân vật thì sản xuất 3D bằng three.js nhé". Là ngoại lệ của luật 2026-11-23 "mọi asset là 2D".
+- Thứ tự: Lead chốt hình 2D, Art vẽ ba góc thẳng, rồi mới dựng 3D. Cách làm: `greybox-web/NHAN-VAT-3D.md`.
+- Tech Lead hiểu "nhân vật" là các nhân vật người chơi (Việt, Niamh, sau MVP có Jonas, Mei). Driftlife, Scrapmaw, tàu, chân dung, tranh thoại vẫn 2D. Lead chưa nói riêng phần này.
+- Lúc ghi chưa rõ áp cho đâu, đã trả lời ở dòng dưới. Không sửa `ky-thuat.md`, `nguoi-choi.md`, khung game, CLAUDE.md.
+- Lead trả lời câu "Nhân vật 3D áp cho đâu?": "Thử web trước" (2026-12-23). 3D chỉ dựng ở bản greybox web. Unity vẫn theo luật mọi asset 2D cho tới khi Lead xem thử và chốt. Art tạm dừng sprite nhân vật nhiều hướng, chưa bỏ khỏi danh sách.
+
+### 2026-12-23 - Dựng UX/UI lên bản greybox web
+
+- Lead: "Đưa TechLead dựng UX/UI luôn". GDM hiểu là cho bản web chơi một mình, chưa phải Unity. Luật theo `ux-ui.md`, bố cục theo UX V2. Brief: `briefs/dot20-ui-greybox-web.md` (GD-100).
+
+### 2026-12-23 - Mặt, dáng, tỷ lệ nhân vật theo tranh của artist
+
+- Lead chốt ở phiên Art Lead: "Trước hết hãy follow artstyle theo hướng file thơ gửi, Giữ chuẩn về tỉ lệ cơ thể, dáng người và khuôn mặt. Tôi cần giữ toàn bộ các điểm đó, chỉ thay đổi về trang phục và thêm chút yếu tố còn thiếu về đồ hoạ thôi".
+- Thay luật "khoảng 5,5 đầu, không dài ngoằng" (2026-11-26) cho Việt và Niamh. Jonas và Mei chưa được nói tới. Màu slot, ký hiệu và va chạm không đổi.
+- Lead nói rõ thêm: "Ý tôi là dùng GPT để gen ảnh ý", rồi "Không đi theo định hướng Art cũ nữa bỏ hết cũ đi". GPT mặc đồ vũ trụ cho Niamh và Việt từ chính tranh của Thơ (ART-27). Hai ảnh ART-25 và các hình nhân vật phòng Art làm trước đó không dùng làm mẫu, file vẫn giữ.
+- GDM và Art Lead hiểu "định hướng cũ" là phần nhân vật. Hướng hình map Lead duyệt cùng ngày vẫn giữ. Chờ Lead nói nếu khác.
+- Lead: "mấy cái ảnh ref về UX/UI toàn là bản cũ rồi nên hãy dựng theo tài liệu md chứ đừng theo ảnh". Bỏ mọi ảnh UX/UI làm mẫu. Nguồn dựng là `ux-ui.md`, rồi phần chữ của `The-Novent-UX-V2.md`. Lệch nhau thì theo `ux-ui.md`, vì đã gồm 5 điểm Lead duyệt.
+
+### 2026-12-23 - Đưa greybox web lên Artifact
+
+- Lead: "giao nó đưa greybox lên Artifact để tôi có thể liên tục được cập nhật". Tech Lead đăng và cập nhật (GD-102). Một link cố định, để riêng tư, chỉ đăng bản test đạt.
+
+### 2026-12-23 - Nới khoảng ngoài viền map
+
+- Lead xem bản có rìa cuốn vào (ra xa nhất 2,39 u) rồi nói: "Cho map rộng ra thêm". GDM hiểu là nới khoảng bay được ngoài vùng có nội dung, không phải tăng vùng chơi 166 x 72 u.
+- Tech Lead hỏi rộng ra theo kiểu nào, Lead chọn "Thêm chỗ bay", không chọn "Thêm vùng có đồ". Bố cục chunk, nơi rải đồ, sinh vật, Recovery Corridor và Oxy giữ nguyên.
+- Số thử GDM giao: bay tự do thêm khoảng 8 u (gần nửa bề ngang màn), rồi mới bị cuốn vào. PROPOSED, chờ Lead bay thử.
+
+### 2026-12-23 - Đổi Style Art theo hướng Citizen Sleeper
+
+- Lead gửi 3 ảnh nhân vật của Citizen Sleeper: "Đây là thay đổi quan trọng này về Style Art luôn muốn game có thể follow theo game này [link Epic Store] không phải là làm theo tất nhưng phong cách tổng thể tôi muốn có giống được với 3 nhân vật này. Giữ nguyên của thơ chỉ là ốp phong cách và trong phục vào. Đồng thời gen ảnh các map cho tôi dạnh ảnh để nhìn tổng thể."
+- Mặt, dáng, tỷ lệ Việt và Niamh vẫn theo tranh của artist. Đổi nét, màu, ánh sáng, trang phục.
+- Thay hướng hình map duyệt sáng cùng ngày khi Lead chọn xong ảnh mới. Trong lúc chờ, tạm dừng vẽ thêm asset map, hình trên greybox web giữ nguyên.
+- Luật cũ sẽ phải sửa sau khi Lead chọn: đồ sạch không vá, nét mảnh, ánh sáng hai màu chỉ cho chân dung. Lấy cách vẽ, không chép nhân vật hay asset. Ảnh ref không vào repo.
+- Lead xem 7 ảnh map lượt đầu (ART-29) và góp ý ở phiên Art Lead: "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật của các vật thể cấu trúc trong game." Art làm lại, khu Giữa trước. Hình xác tàu ENV-03 trên web sẽ thay sau khi Lead duyệt mức giảm.
+- Ảnh nhân vật lượt đầu (ART-28): Lead trả lời "Cần sửa thêm" và gửi nhận xét của Artist cho Art Lead làm vòng 2. Map và poster: "Đợi khi chốt được nhân vật rồi làm tiếp".
+- Nhận xét của Artist mà Lead chuyển (2026-12-23), áp cho vòng 2 của Việt và Niamh: cách điệu mạnh hơn ở tỷ lệ và bóng dáng, nét góc cạnh, gấp khúc. Mảng màu phẳng và nét vẽ là nền tảng, ít tông trên mỗi bộ phận, ranh giới sáng tối rõ. Hạn chế gradient, bóng mềm và ánh sáng kiểu render 3D. Form trang phục tạm giữ.
+- Ảnh hưởng tới việc thử nhân vật 3D trên web: Artist muốn chất minh họa 2D, không phải 3D xử lý cho giống 2D. Lead so hai bản trên web rồi quyết.
+
+### 2026-12-23 - Làm lại UI từ đầu (UI Clean Slate)
+
+- Lead gửi `The-Novent-UI-Clean-Slate-Brief.md`, không kèm lời. Chép ở `ban-giao/ui-clean-slate/`. GDM làm theo quy trình của tài liệu: một concept HUD Expedition từ mô tả chữ, Lead duyệt, rồi mới mở sang Inventory, Station, Trade, Co-op, menu.
+- Bảng màu và phong cách ở `ux-ui.md` 2.14, giao diện đang có trên greybox web thành bản tạm để chơi được. Bố cục và chức năng vẫn dùng.
+- D-UX-01: tài liệu ghi vẫn là đề xuất, nhưng Lead đã "Duyệt cả 5 đề xuất UX V2" cùng ngày. GDM giữ là đã duyệt, đã báo Lead chỗ lệch này.
+- Luật cyan và amber (điểm 5 của UX V2): giữ ý "Oxy của mình có màu riêng, người chơi có màu và hình slot". Mã màu và sắc độ mở lại theo concept mới.
+
+### 2026-12-23 - Lead làm việc thẳng với Art Lead, đổi cách sản xuất hình
+
+- Lead: "Tôi sẽ trực tiếp trao đổi với Art Lead bạn cứ lo về thiết kế game thôi. Giao Art vẽ bằng PhotoCraft hoặc VectorCraft trước chứ ko gen thẳng rồi giao lại cho Tech Lead gắn vào game".
+- GDM không giao, không duyệt việc art. Art Lead giao hình thẳng cho Tech Lead. GDM chỉ sửa GDD khi thiết kế nhân vật, màu hay kích thước đổi, và trả lời câu hỏi luật chơi.
+- Hình trong game vẽ bằng PhotoCraft hoặc VectorCraft, không dùng ảnh gen thẳng.
+
+### 2026-12-23 - Duyệt hướng HUD "khí cụ cứu hộ" (D-UI-01)
+
+- Lead: "Duyệt hướng này", sau khi xem concept `ban-giao/ui-clean-slate/hud-expedition/index.html` (GD-104). Hướng này là nền cho mọi màn khác.
+- Đã nêu với Lead và làm kèm: hạ cột Oxy khoảng một phần ba, bỏ cột Oxy của mình ở giữa màn lúc chia Oxy, làm mỏng khung sọc ở Oxy 10%.
+- Thứ tự: sửa ba chỗ, đưa HUD vào bản web để bay thử, rồi Inventory, Station, Trade, Co-op, menu.
+- Mã màu, cỡ, phông cụ thể vẫn PROPOSED tới khi Lead bay thử. Phông đang dùng (Bahnschrift) là phông Windows, cần phông OFL đủ dấu tiếng Việt trước khi vào Unity.
+
+### 2026-12-23 - Chốt logo game
+
+- Lead: "thôi ko cần vẽ lại logo chốt cái của tôi đi". Logo là ảnh Lead gửi, giữ nguyên chữ, màu và vệt rỉ: `ban-giao/logo/the-novent-logo-lead.png`. Không vẽ lại, không làm phương án khác.
+- Chỉ còn việc tách nền để dùng trên màn mở đầu.
+
+### 2026-12-23 - Dựng UX/UI trong FigCraft
+
+- Lead: "Dựng UX/UI vào figCrat". Bản UI sửa được nằm ở FigCraft, theo hướng D-UI-01. Không dùng file Figma cũ.
+- Đợt 1: component, HUD, màn mở đầu, Cargo. Đợt 2 sau khi Lead xem: trạm, cửa khí, Fabricator, cảng và giờ giao thương, co-op, các menu còn lại.
+
+### 2026-12-23 - Output art phải là file sửa được
+
+- Lead: "tôi cần triển khi xong nhân vật thật sớm, chốt được style như thế rồi gen các Assets Map, Background, Poster tôi cần các Output là các file có thể chỉnh sửa được bằng PhotoCraft hay VectorCraft và FigCraft".
+- Thứ tự: chốt cặp Việt, Niamh, rút style thành file mẫu, rồi asset map, background, poster.
+- Mỗi món giao file gốc tách lớp của PhotoCraft, VectorCraft hoặc FigCraft, kèm PNG nền trong. Ảnh phẳng không tính là xong.
+
+### 2026-12-23 - Chốt màu Niamh, dáng Việt
+
+- Lead ở phiên Art Lead: "Chốt màu Niamh", "Dáng được rồi" (Việt), "Đai, túi, balo dùng màu đen đi" (cả hai). Hình và mã màu: `art/C/05-nhan-vat/art-31/`. Màu Việt chờ Lead xem.

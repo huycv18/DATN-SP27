@@ -9,6 +9,7 @@ export const SO_TAM = {
   fastDeliveryRatio: 0.5,  // TẠM (TBD-26): "giao nhanh" là còn từ nửa kiên nhẫn
   tutorialShip: 'TA01',
   tutorialProduct: 'CGO-101',
+  tutorialStay: 1,         // log-gdm-tu-quyet 145: giây tàu hướng dẫn đậu thêm sau khi giao, chỉ ở phiên hướng dẫn
   firstShipRatio: 0.3,     // TẠM (TBD-24): tàu đầu tới trong 30% khoảng chia đầu
 };
 

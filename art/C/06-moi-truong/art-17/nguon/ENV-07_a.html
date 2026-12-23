@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><body><script src=da.js></script><script>
+const R=rng(77),W=928,H=972,AN=332;
+// thiên thạch ngả tím xám nhẹ để tách với thép xác tàu ngả lam
+const ramp=["#262850","#2D315E","#373C6B","#434878","#4F5484","#5B608F","#676C9B"];
+const parts=[
+ // đế: phủ kín chân đế, mép vát, thấp để không thành cái đĩa
+ {pts:[...ring(R,0,0,2.155,0,10,.35,.02,0),...ring(R,0,0,2.03,.3,9,.15,.05,.1),...ring(R,0,0,1.8,.62,7,.1,.1,.12)]},
+ // khối chính, chân loe hơn vai nên không lơ lửng
+ {pts:[...ring(R,.16,.2,1.80,.1,8,.1,.05,0),...ring(R,.2,.24,1.66,1.4,7,.1,.08,.26,.05,-.03),...ring(R,.26,.32,1.2,2.1,6,.35,.14,.03,.05,-.06)]},
+ // bậc trái
+ {pts:[...ring(R,-.96,.42,.98,.05,6,.2,.05,0),...ring(R,-.96,.42,.9,.92,6,.2,.08,.14),...ring(R,-.94,.42,.66,1.2,5,.6,.1,.03,.04,-.06)]},
+ // bậc trước phải
+ {pts:[...ring(R,.35,-1.04,.98,.05,6,.45,.05,0),...ring(R,.35,-1.04,.80,.86,6,.45,.08,.06),...ring(R,.37,-1.02,.58,1.1,5,.45,.06,.03,-.04,.06)]},
+ // mảnh nhỏ phía trước
+ {pts:[...ring(R,-1.0,-.98,.56,.05,5,.3,.06,0),...ring(R,-1.0,-.98,.48,.62,5,.4,.08,.06),...ring(R,-.98,-.96,.3,.8,4,.2,.1,.02)]}
+];
+const r=render(parts,ramp,{w:W,h:H,anchor:AN,seed:5,min:420,edge:1.6,edgeGain:1.12});
+const g=r.out.getContext('2d');
+// vết nứt: đa giác thon, tối hơn mặt chứa nó, chỉ 3 vết
+g.globalCompositeOperation='source-atop';
+const crack=(p,w,c)=>{g.fillStyle=c;g.beginPath();const n=p.length;const o=[];
+ p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=w*Math.sin(Math.PI*(i+.15)/(n-.7)),nx=-(b[1]-a[1])/l*t,ny=(b[0]-a[0])/l*t;o.push([[q[0]+nx,q[1]+ny],[q[0]-nx,q[1]-ny]])});
+ o.forEach((q,i)=>i?g.lineTo(...q[0]):g.moveTo(...q[0]));o.reverse().forEach(q=>g.lineTo(...q[1]));g.fill()};
+crack([[560,102],[534,150],[552,186],[508,236],[516,268],[486,300]],5,'#474C7C');
+crack([[534,150],[498,166],[470,160]],3.5,'#474C7C');
+// vết mẻ: hai mặt phẳng nhỏ
+const poly=(p,c)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill()};
+document.body.append(r.out);
+</script>

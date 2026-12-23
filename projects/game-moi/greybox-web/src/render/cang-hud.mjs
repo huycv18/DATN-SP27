@@ -2,13 +2,13 @@
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
 import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
-import { MAU, PHONG } from '../ui/mau.mjs';
+import * as thoai from '../data/thoai.mjs';
+import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
 
 const NGUY = MAU.nguy;
 const CANH = MAU.canhBao; // sắp kẹt mà chưa kẹt
 const CAO_CHU = 28;
 const HANG_DOI = 4;        // HCH-13: hàng đợi tối đa 4 ô nhìn thấy
-const GAN_DAY = 0.8;       // TẠM: "Gần đầy" khi khay qua 80%, GDD chưa có ngưỡng
 export const TAU = { TA01: 'Loose Bolt', TA02: 'Tàu vội' };
 const PHIM_NHAN = 'E';
 export const PHIM_TU_CHOI = 'R'; // ux-ui.md 2.9, input.mjs gửi ctx.input.decline
@@ -19,18 +19,18 @@ const vong = (n, r = 1, lech = 0) => Array.from({ length: n }, (_, i) => {
   return [Math.cos(a) * r, Math.sin(a) * r];
 });
 export const HINH = {
-  'CGO-101': { mau: '#C9A78A', ve: [[-0.9, -0.5], [0.2, -0.9], [0.9, -0.1], [0.5, 0.8], [-0.7, 0.7]] },
-  'CGO-102': { mau: '#E08AB8', ve: vong(16), lo: vong(16, 0.45) },
-  'CGO-103': { mau: '#F08A5A', ve: vong(6) },
-  'CGO-104': { mau: '#A9D4F5', ve: vong(4) },
-  'CGO-109': { mau: '#7FC48A', ve: vong(20) },
-  'CGO-113': { mau: '#7F9BF0', ve: [[0, -1], [0.65, 0.05], [0.6, 0.6], [0, 0.95], [-0.6, 0.6], [-0.65, 0.05]] },
-  'CGO-151': { mau: '#C9A0F0', ve: [[0, -0.2], [1, -0.9], [0.8, 0.5], [0, 0.3], [-0.8, 0.5], [-1, -0.9]] },
-  'CGO-152': { mau: '#D8D070', ve: [[0, -0.9], [1, 0], [0.15, 0.3], [0, 1], [-0.15, 0.3], [-1, 0]] },
-  'CGO-153': { mau: '#F0A0A0', ve: [[-0.9, -0.6], [0.4, -0.8], [1, 0], [0.4, 0.8], [-0.2, 0.6], [0.2, 0], [-0.2, -0.3]] },
-  'CGO-154': { mau: '#E8E8F0', ve: [[-0.3, -1], [0.7, -1], [0.15, -0.2], [0.7, -0.2], [-0.4, 1], [-0.05, 0.1], [-0.6, 0.1]] },
+  'CGO-101': { mau: '#C9A78A', ve: [[-0.9, -0.5], [0.2, -0.9], [0.9, -0.1], [0.5, 0.8], [-0.7, 0.7]] }, // vật cảnh
+  'CGO-102': { mau: '#E08AB8', ve: vong(16), lo: vong(16, 0.45) }, // vật cảnh
+  'CGO-103': { mau: '#F08A5A', ve: vong(6) }, // vật cảnh
+  'CGO-104': { mau: '#A9D4F5', ve: vong(4) }, // vật cảnh
+  'CGO-109': { mau: '#7FC48A', ve: vong(20) }, // vật cảnh
+  'CGO-113': { mau: '#7F9BF0', ve: [[0, -1], [0.65, 0.05], [0.6, 0.6], [0, 0.95], [-0.6, 0.6], [-0.65, 0.05]] }, // vật cảnh
+  'CGO-151': { mau: '#C9A0F0', ve: [[0, -0.2], [1, -0.9], [0.8, 0.5], [0, 0.3], [-0.8, 0.5], [-1, -0.9]] }, // vật cảnh
+  'CGO-152': { mau: '#D8D070', ve: [[0, -0.9], [1, 0], [0.15, 0.3], [0, 1], [-0.15, 0.3], [-1, 0]] }, // vật cảnh
+  'CGO-153': { mau: '#F0A0A0', ve: [[-0.9, -0.6], [0.4, -0.8], [1, 0], [0.4, 0.8], [-0.2, 0.6], [0.2, 0], [-0.2, -0.3]] }, // vật cảnh
+  'CGO-154': { mau: '#E8E8F0', ve: [[-0.3, -1], [0.7, -1], [0.15, -0.2], [0.7, -0.2], [-0.4, 1], [-0.05, 0.1], [-0.6, 0.1]] }, // vật cảnh
 };
-const HINH_LA = { mau: '#E6E6F0', ve: vong(4, 1, Math.PI / 4) };
+const HINH_LA = { mau: '#E6E6F0', ve: vong(4, 1, Math.PI / 4) }; // vật cảnh
 export const hinhMon = (key) => HINH[parseKey(key).productId] ?? HINH_LA;
 
 // ---- Mô hình ----
@@ -66,6 +66,13 @@ function chuMay(ctx, coBaoTri) {
   if (nong && t.overheated) return { chu: ['Quá nhiệt'], xau: true };
   if (nong) return { chu: [job ? 'Máy nóng, chạy chậm' : 'Máy nóng'], xau: false, canh: true };
   return { chu: [job ? 'Đang chế' : 'Chờ đơn'], xau: false };
+}
+
+// Lời của Tikko lúc giao xong đơn hướng dẫn (VO_TIK_C18_0, cot-truyen.md mục 2.5). Hiện tới khi tàu rời hẳn, phiên không dừng.
+function loiTikko(t) {
+  const cau = thoai.BONG_BONG?.['C1.8'];
+  const i = t.docks.findIndex((d) => d.ship?.type === SO_TAM.tutorialShip && ['done', 'undocking'].includes(d.ship.state));
+  return cau && t.stage === 'tutorial' && t.stats.delivered && i >= 0 ? { i, ten: cau.ten, cau: cau.cau } : null;
 }
 
 export function moHinhVat(ctx) {
@@ -110,8 +117,8 @@ export function moHinhVat(ctx) {
     chu: t.overheated ? 'Quá nhiệt' : t.heat >= nguongNong ? 'Máy nóng' : null, nguy: t.overheated,
   } : null;
   const thai = coBaoTri ? {
-    ti: t.waste / sucChua, vach: GAN_DAY, so: `${Math.round(t.waste)}/${sucChua}`,
-    chu: thaiDay ? 'Máy kẹt, cần nén' : t.waste >= sucChua * GAN_DAY ? 'Gần đầy' : null, nguy: thaiDay,
+    ti: t.waste / sucChua, vach: so(ctx, 'Waste', 'WarningThreshold'), so: `${Math.round(t.waste)}/${sucChua}`,
+    chu: thaiDay ? 'Máy kẹt, cần nén' : t.waste >= sucChua * so(ctx, 'Waste', 'WarningThreshold') ? 'Gần đầy' : null, nguy: thaiDay,
   } : null;
 
   // Bấm E: lời nhắc trên đầu người (HCH-11). Giữ E: thẻ cạnh thiết bị (UI-46).
@@ -130,7 +137,7 @@ export function moHinhVat(ctx) {
       : p?.type === 'reset' ? { cho: 'dock', i: p.i, ten: 'Mở khóa neo', ti: tienDo, ghi: 'Thả ra là làm lại', dang: !!t.hold } : null;
 
   return {
-    tau: tauCua, dock, may, nhiet, thai, nhac, the,
+    tau: tauCua, dock, may, nhiet, thai, nhac, the, loi: loiTikko(t),
     quay: t.counter.map((k) => (k ? mon(ctx, k) : null)),
     oCat: Object.values(t.stash).reduce((a, b) => a + b, 0),
     tay: t.hand ? mon(ctx, t.hand) : null,
@@ -147,7 +154,7 @@ const LE_Y = 54;
 
 // Chữ có viền tối, trả về bề rộng. canh: left, center, right.
 function chu(g, s, x, y, { co = 20, dam = 600, mau = MAU.chu, canh = 'left', vien = true } = {}) {
-  g.font = `${dam} ${co}px ${PHONG}`;
+  g.font = phongCanvas(co, dam);
   g.textAlign = canh;
   g.textBaseline = 'middle';
   if (vien) {
@@ -166,7 +173,7 @@ function chu(g, s, x, y, { co = 20, dam = 600, mau = MAU.chu, canh = 'left', vie
 function nen(g, x, y, w, h, vien = MAU.vien) {
   g.fillStyle = MAU.nenHud;
   g.strokeStyle = vien;
-  g.lineWidth = 2;
+  g.lineWidth = CO.vien;
   g.beginPath();
   g.rect(x, y, w, h);
   g.fill();
@@ -237,7 +244,7 @@ function thanhDoc(g, x, y, cao, m, ten) {
 function phim(g, x, y, k) {
   g.fillStyle = MAU.nen;
   g.strokeStyle = MAU.chu;
-  g.lineWidth = 2;
+  g.lineWidth = CO.vien;
   g.beginPath();
   g.rect(x, y - 14, 28, 28);
   g.fill();
@@ -290,10 +297,28 @@ function theViec(g, x, y, v) {
 }
 
 const DAY_THE_DOCK_1 = 268;
+// Ngắt dòng theo từ, đo bằng canvas.
+function ngatDong(g, s, rong, co) {
+  g.font = phongCanvas(co);
+  const dong = [];
+  for (const tu of s.split(' ')) {
+    const thu = dong.length ? `${dong.at(-1)} ${tu}` : tu;
+    if (dong.length && rongChu(g, thu, co) <= rong) dong[dong.length - 1] = thu; else dong.push(tu);
+  }
+  return dong;
+}
+
+function bongBong(g, x, y, m) {
+  const dong = ngatDong(g, m.cau, THE_DON - 32, 20);
+  nen(g, x, y, THE_DON, 48 + dong.length * CAO_CHU);
+  chu(g, m.ten, x + 16, y + 22, { mau: MAU.amber, dam: 700 });
+  dong.forEach((s, i) => chu(g, s, x + 16, y + 52 + i * CAO_CHU));
+}
+
 const trongMan = (x, w) => kep(x, LE_X, 1920 - LE_X - w);
 const trongCao = (y, h) => kep(y, LE_Y, 1080 - LE_Y - h);
 
-/** tauO: chỗ tàu { x, z } theo thứ tự dock (cang.mjs tính, vì tàu trượt vào ra). */
+/** tauO: chỗ tàu đậu { x, z } theo thứ tự dock, do cang.mjs tính. */
 export function veChuCang(g, cam, ctx, tauO) {
   const t = ctx.trade;
   const m = moHinhVat(ctx);
@@ -376,6 +401,13 @@ export function veChuCang(g, cam, ctx, tauO) {
     }
   });
 
+  // Lời thoại nằm đúng chỗ thẻ đơn vừa giao xong.
+  if (m.loi) {
+    const s = at(tauO[m.loi.i]);
+    if (m.loi.i === 1) bongBong(g, trongMan(s.x - THE_DON / 2, THE_DON), trongCao(s.y - 1.2 * k * 0.7071 - 1.1 * k * 0.7071 - 144, 132), m.loi);
+    else bongBong(g, trongMan(s.x - 1.2 * k - 16 - THE_DON, THE_DON), trongCao(s.y - 96, 132), m.loi);
+  }
+
   if (m.the) {
     const o = m.the.cho === 'dock' ? at(layout.docks[m.the.i]) : at(layout[m.the.cho]);
     const x = m.the.cho === 'dock' ? o.x - k - 16 - THE_VIEC : m.the.cho === 'cooling' ? o.x - 0.6 * k - 16 - THE_VIEC : o.x - THE_VIEC / 2;
@@ -394,7 +426,7 @@ export function veChuCang(g, cam, ctx, tauO) {
     y -= 34;
   }
   if (m.nhac) {
-    g.font = `700 24px ${PHONG}`;
+    g.font = phongCanvas('vua', 'rat');
     const w = rongChu(g, m.nhac.chu, 24) + (m.nhac.phim ? 44 : 8) + 24;
     // Ở dock 1 và 2 thẻ đơn nằm ngay trên đầu người, nên lời nhắc sang bên trái.
     const o2 = [0, 1].some((i) => Math.hypot(t.player.x - layout.docks[i].x, t.player.z - layout.docks[i].z) < 1.5);

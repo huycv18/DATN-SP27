@@ -3,6 +3,9 @@
 //   { loai, man, mo }   man là module màn, mo là mô hình thuần
 // hanhDong(ctx, ui, viec) là mọi thao tác bấm được, test gọi thẳng không cần DOM.
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
+import * as manCaiDat from '../ui/man/cai-dat.mjs';
+import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
+import { coGiaoDien, giamChuyenDong, datCaiDat } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
@@ -456,6 +459,10 @@ export function hanhDong(ctx, ui, viec) {
     boQua: () => lam(() => game.boQua(ctx)),
     // Tạm dừng
     tiepTucChoi: () => doi({ tamDung: false, hoiBo: false }),
+    caiDat: () => doi({ caiDat: true }),
+    dongCaiDat: () => doi({ caiDat: false }),
+    chonCo(he) { datCaiDat({ coGiaoDien: he }); apCoGiaoDien(he); ve(); },
+    chonGiam(bat) { datCaiDat({ giamChuyenDong: bat }); ve(); },
     veMoDau() {
       if (ctx.game && ctx.game.where !== 'station' && !ui.hoiBo) { ui.hoiBo = true; return ve(); } // ngoài trạm hay giữa phiên: về là mất
       return viec.veMoDau();
@@ -484,8 +491,9 @@ export function lamCho(man, tat) {
 export function moHinhTram(ctx, ui, viec) {
   const ra = (loai, man, mo) => ({ loai, man, mo });
   const g = ctx.game;
+  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong() });
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
-  if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false] });
+  if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'].map(({ ten, cau }) => ({ ten, cau })) });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));
   if (ui.tamDung) return ra('tamdung', manTamDung, moTamDung(ctx, ui));
   if (g.pendingKeep) return ra('giu', manKetChuyen, moGiu(ctx, ui));
@@ -507,20 +515,3 @@ export function moHinhTram(ctx, ui, viec) {
   if (phong.startsWith('khoang:') && !g.rooms[phong.slice(7)]) return ra('khoang', manKhoang, moKhoang(ctx, phong.slice(7)));
   return ra('tram', manTramChinh, moTram(ctx));
 }
-
-const KIEU = `
-#tram{position:fixed;inset:0;z-index:40;overflow:auto;background:rgba(8,11,20,.94);color:#eef1f8;font:15px/1.45 system-ui,"Segoe UI",sans-serif}
-#tram[hidden]{display:none}
-#tram .khung{max-width:980px;margin:0 auto;padding:22px 18px 40px}
-#tram.cargo{background:rgba(8,11,20,.82)}
-#tram h1{font-size:26px;margin:0 0 6px}
-#tram h2{font-size:16px;margin:0 0 6px;color:#ffd27a}
-#tram p{margin:2px 0}
-#tram section{margin-top:14px;padding:10px 12px;border:1px solid #2c3450;border-radius:8px;background:#111729}
-#tram .hang{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:5px 0;border-top:1px solid #1e263f}
-#tram .hang span{flex:1 1 320px}
-#tram button{font:inherit;margin:2px;padding:6px 12px;border-radius:6px;border:1px solid #48557f;background:#1b2441;color:#eef1f8;cursor:pointer}
-#tram button.chinh{background:#f26b1d;border-color:#f26b1d;color:#10131c;font-weight:700}
-#tram button:disabled{opacity:.45;cursor:default}
-#tram small{color:#9aa6c8}
-`;

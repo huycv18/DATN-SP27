@@ -4,6 +4,15 @@ import { laFocus } from './chung.mjs';
 
 export const id = 'mo-dau';
 
+// Logo Lead chốt, gốc 1292 px. Rộng 640 px thiết kế nên ở màn 4K vẫn không phóng quá cỡ gốc.
+// Không tải được hình thì trình duyệt hiện chữ alt theo kiểu của tên màn.
+function logo() {
+  const e = el('img');
+  Object.assign(e, { src: 'anh/the-novent-logo.png', alt: 'The Novent', draggable: false });
+  Object.assign(e.style, { display: 'block', width: '640px', height: 'auto' });
+  return e;
+}
+
 export function dung(mo, lam = {}) {
   const co = mo.luu === 'co';
   const moi = nut({
@@ -14,10 +23,10 @@ export function dung(mo, lam = {}) {
     co && laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep, khoa: 'tiep' })),
     moi,
     nut({ chu: 'Bay thử', lam: lam.bayThu }),
+    nut({ chu: 'Cài đặt', lam: lam.caiDat }),
   ];
   const e = man({
-    ten: 'The Novent',
-    phu: 'greybox chơi một mình',
+    ten: logo(),
     than: [panel({ rong: 560, ten: mo.ghiChu, con: [mo.canhBao && el('div', 'ui-ly-do', mo.canhBao), ...nuts, el('div', 'ui-phu', 'Bay thử là bản đo đường bay: không kho, không lưu')] })],
     chan: [{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }],
   });

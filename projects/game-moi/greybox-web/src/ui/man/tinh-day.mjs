@@ -1,5 +1,5 @@
 // UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt. Bấm một lần là bỏ qua.
-// Hình là khối chờ Art. Dòng radio tự động của trạm chưa có câu chữ nên chưa hiện.
+// Hình là khối chờ Art. Hai dòng radio tự động của trạm hiện cùng cảnh.
 import { el, nut } from '../bo.mjs';
 import { laFocus } from './chung.mjs';
 
@@ -16,7 +16,8 @@ export function dung(mo, lam = {}) {
   }));
   Object.assign(buong.style, { display: 'flex', gap: '64px' });
   const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
-  const e = el('div', null, [buong, boQua]);
+  const radio = el('div', 'ui-phu', (mo.radio ?? []).map((d) => el('div', null, `${d.ten}: ${d.cau}`)));
+  const e = el('div', null, [buong, radio, boQua]);
   Object.assign(e.style, {
     position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
     gap: '96px', background: 'var(--ui-nen)', pointerEvents: 'auto',
@@ -27,6 +28,6 @@ export function dung(mo, lam = {}) {
 }
 
 export const mau = {
-  'Một người': { buong: [true, false, false, false] },
-  'Bốn người': { buong: [true, true, true, true] },
+  'Một người': { buong: [true, false, false, false], radio: [{ ten: 'Trạm Ember', cau: 'Station Ember. Trạm đang trôi, chưa neo.' }, { ten: 'Trạm Ember', cau: 'Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng.' }] },
+  'Bốn người': { buong: [true, true, true, true], radio: [] },
 };

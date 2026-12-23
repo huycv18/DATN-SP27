@@ -94,7 +94,7 @@ Ví dụ: "Mình về với 14 phế liệu và 2 con Driftmoth còn sống. Đ�
 20. **Cargo lớn dần (LOCKED D-EXP-42).** Cấp càng cao thì mỗi lần nâng cộng càng nhiều kg. Không có nâng cấp số ô hiển thị, và Toolbelt luôn là 4 ô.
 21. **Không ép mua (LOCKED D-C1-19, PROPOSED I-C1-14).** Không nâng cấp nào là điều kiện của boss, van hay qua chương. Vùng đã mở thì vào được dù trang bị yếu, đổi lại rủi ro cao hơn. Node cứng vẫn cần đúng bậc dụng cụ, luật ở [vat-pham.md](vat-pham.md).
 
-Ví dụ: "Jonas nâng Mining Drill của mình thì Drill của Mei không đổi. Còn khi cả nhóm mua Oxy 450 thì chuyến sau ai cũng có 450."
+Ví dụ: "Việt nâng Mining Drill của mình thì Drill của Niamh không đổi. Còn khi cả nhóm mua Oxy 450 thì chuyến sau ai cũng có 450."
 
 ### 2.4 Tiến trình và qua chương
 

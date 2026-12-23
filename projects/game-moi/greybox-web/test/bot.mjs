@@ -110,3 +110,158 @@ export function banHang(w, { giayToiDa = 320 } = {}) {
   }
   return { giay: buocDaChay / 50 };
 }
+
+// Việc của một người chơi trên bot: nhặt đồ, kéo buồng, đánh Scrapmaw, chọn menu. Chạy được cả trong trình duyệt.
+export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, products }) {
+  const chac = (dung, lyDo) => { if (!dung) throw new Error(lyDo); };
+
+  const dangBay = () => ctx.trip.state === 'flying' || ctx.trip.state === 'ready';
+  const can = (id) => (Array.isArray(id) ? id : game.congThuc(ctx, id).inputs);
+  // Còn thiếu gì cho công thức đang nhắm, tính cả đồ đang nằm trong Cargo.
+  const thieuGi = (id) => new Map(can(id)
+    .map((i) => [i.itemId, i.qty - game.coTrongKho(ctx, i.itemId) - (ctx.cargo?.stacks.find((s) => s.itemId === i.itemId)?.qty ?? 0)])
+    .filter(([, n]) => n > 0));
+
+  const phaiVe = () => {
+    const c = ctx.map.corridor;
+    if (!c) return ctx.player.oxygen < 70; // trong Cinder: chừa đủ để ra cửa và bay về
+    const xa = Math.hypot((c.minX + c.maxX) / 2 - ctx.player.x, (c.minZ + c.maxZ) / 2 - ctx.player.z);
+    return ctx.player.oxygen < (xa / 6) * 1.6 + 60;
+  };
+  const veTram = () => {
+    if (ctx.map.scene === 'cinder') {
+      const ra = ctx.map.portals.find((c) => c.to === 'wake');
+      toi((ra.minX + ra.maxX) / 2, (ra.minZ + ra.maxZ) / 2, { r: 0.6, han: 90 });
+      giuE(() => ctx.map.scene !== 'cinder');
+    }
+    const c = ctx.map.corridor;
+    // Chuyến chưa ra khỏi Corridor lần nào thì chưa có nút về: bước ra rồi quay lại.
+    if (ctx.player.x <= c.maxX) toi(c.maxX + 3, (c.minZ + c.maxZ) / 2, { r: 1, han: 30 });
+    toi((c.minX + c.maxX) / 2, (c.minZ + c.maxZ) / 2, { r: 1.2, han: 150 });
+    for (let n = 0; n < 100 && dangBay(); n++) buoc({ interact: n % 10 === 5, brake: true });
+  };
+
+  const nhatDoRoi = (chiLay) => {
+    for (const d of (ctx.drops ?? []).filter((x) => x.scene === (ctx.map.scene ?? 'wake') && x.stack && chiLay.has(x.stack.itemId))) {
+      if (!toi(d.x, d.z, { r: 0.8, han: 20 })) continue;
+      buoc({ brake: true });
+      buoc({ interact: true, brake: true });
+    }
+  };
+
+  // Một node: nhặt tay, giữ E mở hòm, hay khoan.
+  const lam = (n) => {
+    if (!toi(n.x, n.z, { r: n.kind === 'Node' ? 1.4 : 0.8, han: 60 })) return false;
+    if (n.kind === 'Loose') {
+      buoc({ brake: true });
+      buoc({ interact: true, brake: true });
+    } else if (n.kind === 'Container') {
+      giuE(() => n.done, 5);
+    } else {
+      for (let k = 0; k < 600 && !n.done && dangBay(); k++) {
+        buoc({ brake: true, slot: 2, aimX: n.x, aimZ: n.z, aimActive: true, fireHeld: true, fire: k === 0 });
+      }
+    }
+    return n.done;
+  };
+
+  const lay = (congThuc) => {
+    const boQua = new Set();
+    while (dangBay() && !phaiVe()) {
+      const t = thieuGi(congThuc);
+      if (!t.size) break;
+      const p = ctx.player;
+      const ung = ctx.map.nodes
+        .filter((n) => !n.done && !boQua.has(n.id) && (n.kind !== 'Node' || n.toolTag === 'Mineral') && n.loot?.some((l) => t.has(l.itemId)))
+        .sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
+      if (!ung.length) break;
+      if (!lam(ung[0])) boQua.add(ung[0].id);
+      nhatDoRoi(t);
+    }
+  };
+
+  // Vào Cinder, móc buồng, đưa về B1, ra ngoài.
+  const cuu = (podId) => {
+    const vao = ctx.map.portals.find((c) => c.to === 'cinder');
+    toi((vao.minX + vao.maxX) / 2, (vao.minZ + vao.maxZ) / 2, { r: 0.6, han: 90 });
+    chac(giuE(() => ctx.map.scene === 'cinder'), `không vào được Cinder, còn ${ctx.player.oxygen.toFixed(0)} Oxy`);
+    const pod = ctx.tow.pods.find((x) => x.id === podId);
+    chac(pod && !pod.delivered, `không có ${podId}`);
+    chac(toi(pod.x, pod.z, { r: 1.5, han: 90 }), `không tới được ${podId}`);
+    chac(giuE(() => ctx.tow.attachedId === podId), `không móc được ${podId}`);
+    const b1 = ctx.map.beacons.find((b) => b.id === 'B1');
+    toi(b1.x - 2.5, b1.z - 1.5, { r: 0.6, han: 90, xong: () => pod.delivered });
+    chac(pod.delivered, `${podId} chưa về tới B1`);
+    const ra = ctx.map.portals.find((c) => c.to === 'wake');
+    toi((ra.minX + ra.maxX) / 2, (ra.minZ + ra.maxZ) / 2, { r: 0.6, han: 60 });
+    giuE(() => ctx.map.scene !== 'cinder');
+  };
+
+  const cong = (dich) => ctx.map.portals.find((c) => c.to === dich);
+  const quaCua = (dich) => {
+    const c = cong(dich);
+    toi((c.minX + c.maxX) / 2, (c.minZ + c.maxZ) / 2, { r: 0.6, han: 90 });
+    return giuE(() => ctx.map.scene === dich);
+  };
+
+  // Một phát Tether vào đích, mỗi lần nhấn một phát.
+  let nhip = 0;
+  const ban = (dich, di = {}) => { const nhan = nhip++ % 2 === 0; buoc({ slot: 1, aimX: dich.x, aimZ: dich.z, aimActive: true, fire: nhan, fireHeld: nhan, ...di }); };
+
+  // Đánh Scrapmaw trong C6: phá ba neo, rồi nhử lõi vào chỗ lõi phòng phóng điện.
+  const phan = (id) => ctx.creatures.find((c) => c.id === id);
+  const danhBoss = () => {
+    chac(quaCua('cinder'), 'không vào được Cinder');
+    if (!toi(44, 6, { r: 1, han: 90 })) return;
+    for (const id of ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E']) {
+      // Đổi chỗ đứng quanh neo tới khi neo vỡ: thân boss có thể che đường ngắm.
+      for (let k = 0; k < 8 && phan(id) && dangBay() && !phaiVe(); k++) {
+        const neo = phan(id);
+        const tam = { x: 48, z: 6 };
+        const goc = Math.atan2(tam.z - neo.z, tam.x - neo.x) + ((k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 6;
+        toi(neo.x + Math.cos(goc) * 4, neo.z + Math.sin(goc) * 4, { r: 0.6, han: 8 });
+        for (let n = 0; n < 250 && phan(id) && dangBay(); n++) ban(phan(id), { brake: true });
+      }
+    }
+    for (let n = 0; n < 50 * 200 && !ctx.game.flags.bossDown && dangBay() && !phaiVe(); n++) {
+      const than = phan('BS-1');
+      if (!than) break;
+      const p = ctx.player;
+      const don = than.attack;
+      let dich = { x: 43.2, z: 6 };
+      if (don?.name === 'scrapmaw_charge' && don.phase !== 'recover') dich = { x: p.x, z: than.z > 6 ? than.z - 4 : than.z + 4 };
+      else if (ctx.boss.exposed) dich = Math.hypot(than.x - p.x, than.z - p.z) > 5 ? { x: than.x, z: than.z } : p;
+      const xa = Math.hypot(dich.x - p.x, dich.z - p.z);
+      ban(than, xa > 0.4 ? { moveX: (dich.x - p.x) / xa, moveZ: (dich.z - p.z) / xa } : { brake: true });
+    }
+  };
+
+  // Mỗi chuyến nhặt hết đồ nhặt tay và hòm còn mang nổi, để có hàng bán.
+  const vet = () => {
+    const boQua = new Set();
+    while (dangBay() && !phaiVe()) {
+      const p = ctx.player;
+      const n = ctx.map.nodes
+        .filter((x) => !x.done && !boQua.has(x.id) && x.kind !== 'Node' && x.loot?.length)
+        .sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];
+      if (!n) break;
+      lam(n);
+      boQua.add(n.id);
+      nhatDoRoi(new Set((ctx.drops ?? []).map((d) => d.stack?.itemId)));
+    }
+  };
+
+  // Menu kiếm nhiều nhất từ kho hiện có: tối đa 4 loại, mỗi loại tối đa 30 suất.
+  const menuTot = () => {
+    const menu = [];
+    for (const m of products(ctx).sort((a, b) => b.price - a.price)) {
+      if (menu.length === 4 || menu.some((x) => x.key.split(':')[0] === m.productId)) continue;
+      for (let qty = Math.min(m.max, 30); qty > 0; qty--) {
+        if (planMenu(ctx, [...menu, { key: m.key, qty }]).ok) { menu.push({ key: m.key, qty }); break; }
+      }
+    }
+    return menu;
+  };
+
+  return { dangBay, thieuGi, phaiVe, veTram, lam, lay, vet, cuu, quaCua, danhBoss, menuTot, nhatDoRoi };
+}

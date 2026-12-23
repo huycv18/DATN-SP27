@@ -1,6 +1,8 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
+import { napCaiDat, coGiaoDien } from '../data/cai-dat.mjs';
+import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
@@ -16,6 +18,9 @@ import { soDaDoi, datSo } from '../params/index.mjs';
 const KHOA_LUU = 'novent.greybox';
 const DT = 1 / 50;
 const DO_PHAN_GIAI = 8; // px mỗi u của ảnh vật cản trên bản đồ
+
+// localStorage bị trình duyệt chặn thì cài đặt chỉ giữ trong phiên.
+const luuMay = (cua) => { try { return cua.localStorage ?? null; } catch { return null; } };
 
 export function step() {}
 
@@ -34,7 +39,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     suong: null, suongCanh: {}, anh: null, anhVat: null, doPhanGiai: DO_PHAN_GIAI, mapCu: null,
     mapChon: { layout: 'fallback', seed: null }, mapNhap: { layout: 'fallback', seed: 1 },
     // Chế độ Chơi: màn mở đầu, màn trạm.
-    man: null, moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0,
+    man: null, moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0, caiDat: false,
     // Màn con ở trạm và các lựa chọn trên đó.
     phong: null, oChon: null, giuChon: null, khoUi: {}, xuong: {}, shopChon: null, soTay: {},
     nhan: null, lucNhan: -99, lucCham: -99, daTai: new Set(), soChuyen: 0,
@@ -198,7 +203,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     }
   } catch { console.warn('Trình duyệt chặn localStorage: chơi được nhưng không lưu qua lần tải lại'); }
   const veTrang = () => Object.assign(trang, {
-    moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0,
+    moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0, caiDat: false,
     phong: null, oChon: null, giuChon: null, khoUi: {}, xuong: {}, shopChon: null, soTay: {},
   });
   const vaoChoi = (r) => {
@@ -350,6 +355,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.render.addOverlay((g) => {
     if (!ctx.map || !ctx.player) return;
     capNhatSuong();
+    ctx.debug.measuring = !!(trang.bang || trang.banKinh || trang.thuoc); // phần vẽ: đang đo thì hiện mã đồ
     if (ctx.metrics && ctx.metrics.done.length !== trang.soChuyen) { trang.soChuyen = ctx.metrics.done.length; luu(); bang.ve(); }
     if (trang.che) {
       g.save();
@@ -371,6 +377,9 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     // Màn đầy đang mở thì HUD ẩn. World Map và Cargo vẫn bay nên giữ HUD.
     if (!trang.man || ['bando', 'cargo'].includes(trang.man.loai)) veHud(g, ctx, trang, giay());
   });
+
+  napCaiDat(luuMay(cua));
+  apCoGiaoDien(coGiaoDien(), cua.document);
 
   // ?map=cinder hay ?map=seed:7: nạp ngay, trước bước đầu tiên.
   const tuDiaChi = docMapChon(cua.location?.search ?? '');

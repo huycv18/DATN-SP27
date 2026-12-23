@@ -252,6 +252,7 @@ export function sua(ctx, id) {
   const g = ctx.game;
   g.storage.items = k.kho;
   g.rooms[id] = true;
+  if (id === 'KH05') xepCanh(g, 'sua-KH05');
   if (id === 'KH04') datMoc(ctx, 'C1.2');
   if (id === 'KH05') datMoc(ctx, 'C1.5');
   if (g.rooms.KH06 && g.rooms.KH07) datMoc(ctx, 'C1.7');

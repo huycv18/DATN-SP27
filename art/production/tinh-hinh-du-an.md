@@ -2,6 +2,8 @@
 
 Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài liệu repo. File dùng chung cho cả phòng: brief giao vai trỏ tới đây thay cho việc mỗi vai tự đọc lại cả repo. Scope và kế hoạch chính vẫn là `ke-hoach-concept-art.md`. Khi hai file lệch nhau thì theo file đó, và sửa file này.
 
+**File này là ảnh chụp ngày 2026-12-02.** Tình hình từ 2026-12-23 xem `production/BACKLOG.md`. Ở dưới đã cũ: camera (Lead chốt isometric 2026-12-20), thứ tự đợt, danh sách dụng cụ, mặt bằng trạm.
+
 **Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (15 mục, 35,7 ngày công cộng turnaround chưa ước). Đã duyệt một phần K02, K03, K08, K09, K14, K16 và mặt bằng K18. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style, rồi mở gen concept đợt 1 song song bằng 7 phiên, trừ SF1 đến SF3 vì còn chờ chốt camera (`ke-hoach-concept-art.md` mục 8d). Còn phải chốt PO và camera. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
 
 ## 1. Game trong 5 dòng

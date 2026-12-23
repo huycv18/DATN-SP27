@@ -284,7 +284,7 @@ test('bản đồ: chỉ vẽ vật cản dài từ 3 u, không vẽ tường t�
 test('bản đồ: cỡ, chỗ đặt, tỷ lệ, độ đục và màu lấy từ MapDisplay, MapDisplayElement', () => {
   const g = gia();
   assert.deepEqual(khungBanDo(g.ctx, 'minimap'), { x: 1524, y: 54, w: 300, h: 212, tiLe: [5.3, 3.75], doDuc: 1, coNhoNhat: 3 });
-  assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 90, w: 1280, h: 900, tiLe: [5.1, 3.6], doDuc: 0.85, coNhoNhat: 3 });
+  assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 151, w: 1280, h: 900, tiLe: [5.1, 3.6], doDuc: 0.97, coNhoNhat: 3 });
   assert.equal(mauBanDo(g.ctx, 'Obstacle'), '#8A8A9A');
   assert.equal(mauBanDo(g.ctx, 'CinderEntrance'), '#B478FF');
   // Cả vùng bản đồ nằm lọt trong khung World Map.
@@ -367,7 +367,7 @@ test('params: từng bảng trong JSON được nạp, mỗi bảng một số',
     'GreyboxShape.Player.Radius': 0.4,
     'CreatureToken.DL-G05.DetectionRadius': 7,
     'MapDisplay.minimap.ViewRadius': 20,
-    'MapDisplay.world_map.BackgroundOpacity': 0.85,
+    'MapDisplay.world_map.BackgroundOpacity': 0.97,
     'OxygenConsumable.RestoreAmount': 40,
     'CargoStats.CapacityKg': 30,
     'InventoryRules.PickupInteractionRadius': 1.5,
@@ -383,7 +383,7 @@ test('params: từng bảng trong JSON được nạp, mỗi bảng một số',
 
 test('params: SO_THEM không lặp số JSON đã có, bảng lạ thì bỏ qua', () => {
   const chiJson = dungBang({ ...data, BangLaCuaGdWorld: [{ X: 1 }] }).so;
-  for (const k of Object.keys(params.SO_THEM)) assert.ok(k.startsWith('Playtest.'), k);
+  for (const k of Object.keys(params.SO_THEM)) assert.match(k, /^(Playtest|Night)\./, k);
   assert.equal(chiJson['BangLaCuaGdWorld.X'], undefined);
 });
 

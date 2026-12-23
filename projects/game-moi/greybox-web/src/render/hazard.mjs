@@ -39,16 +39,16 @@ export function stripPoly(h, width) {
 const flicker = (time, rate) => Math.floor(time * rate) % 2 === 0;
 
 // Phần nằm trên sàn, vẽ trước mọi vật đứng.
-export function drawHazardFloor(g, cam, h, time) {
+export function drawHazardFloor(g, cam, h, time, calm = false) {
   const kind = hazardKind(h);
   if (kind === 'H02') {
     const poly = stripPoly(h, h.width ?? 0.5);
     if (h.phase === 'active') {
       flat(g, cam, poly, MAU.H02, '#FFFFFF', 3);
     } else if (h.phase === 'warning') {
-      flat(g, cam, poly, flicker(time, 12) ? 'rgba(255,230,90,0.45)' : 'rgba(255,230,90,0.15)', MAU.H02, 2);
+      flat(g, cam, poly, calm || flicker(time, 12) ? 'rgba(255,230,90,0.45)' : 'rgba(255,230,90,0.15)', MAU.H02, 2);
       for (let i = 0; i < 6; i++) {
-        const t = ((i * 0.618 + Math.floor(time * 10) * 0.37) % 1);
+        const t = ((i * 0.618 + (calm ? 0 : Math.floor(time * 10)) * 0.37) % 1);
         const p = cam.toScreen(h.startX + (h.endX - h.startX) * t, h.startZ + (h.endZ - h.startZ) * t, 0.2 + (i % 3) * 0.15);
         g.fillStyle = '#FFFFFF';
         g.fillRect(p.x - 3, p.y - 3, 6, 6);

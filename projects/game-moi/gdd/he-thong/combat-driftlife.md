@@ -302,14 +302,14 @@ stateDiagram-v2
 
 Ví dụ: người chơi vào phòng, thấy ba xúc tu căng từ thân Scrapmaw tới vách. Bắn vào thân chỉ nảy tia. Bắn vào gốc xúc tu thì nó rạn. Lần lượt cả ba đứt, con vật rơi khỏi tổ và lao tới. Người chơi Dash sang bên, nó đâm vào vách, lớp vỏ trước ngực bật ra và một lõi sáng đập bên trong. Vài phát trúng, vỏ khép lại. Lặp thêm vài lần, lõi vỡ, hạch rơi ra giữa phòng.
 
-Đòn của trận cũ giữ làm ý tưởng, chưa phải bộ đòn cuối (REFERENCE, TBD-15):
+Đòn của trận cũ giữ làm ý tưởng, chưa phải bộ đòn cuối (REFERENCE, TBD-15). Riêng nhịp của quét, lao, phóng điện và báo trước 1,3 giây của quét là số thử (PROPOSED). Nhịp tính từ đầu lần này tới đầu lần sau:
 
-| Pha | Đòn | Hình, tầm | Oxy | Báo trước (giây) | Hồi chiêu (giây) | Ghi chú |
+| Pha | Đòn | Hình, tầm | Oxy | Báo trước (giây) | Nhịp (giây) | Ghi chú |
 |---|---|---|---|---|---|---|
-| 1 | Quét xúc tu | Nón 120 độ, tầm 4 u quanh tổ | 8 | 0,8 cũ, phải nâng theo luật 10 | 4 | Đứng ngoài 4 u vẫn bắn tới neo |
+| 1 | Quét xúc tu | Nón 120 độ, tầm 4 u quanh tổ | 8 | 1,3 | 4 | Đứng ngoài 4 u vẫn bắn tới neo |
 | 1 | Gọi 2 Sting Krill | Tối đa 3 con sống | | | 20 | Dạy quản lý đàn khi có việc khác. Có thể bỏ |
-| 2 | Lao húc | Thẳng 5 u, 10 u/s | 10 | 1,0 | 5 | Trượt thì mở cửa sổ A |
-| 2 | Lõi năng lượng phòng phóng điện | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 10 | Trúng Scrapmaw thì mở cửa sổ B, khựng 6 giây |
+| 2 | Lao húc | Thẳng 5 u, 10 u/s | 10 | 1,0 | 6 | Trượt thì mở cửa sổ A |
+| 2 | Lõi năng lượng phòng phóng điện | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 18 | Trúng Scrapmaw thì mở cửa sổ B, khựng 6 giây |
 
 Số thử của trận (PROPOSED): mỗi neo 24, lõi 75, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một neo vỡ sau 8 phát trúng và lõi vỡ sau 25 phát trúng. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1 đến 2 phút (REFERENCE), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi. Nhịp trong sim: quét mỗi 4 giây, lao mỗi 6 giây.
 
@@ -729,6 +729,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-23 | Mục 2.12, bảng đòn Scrapmaw: nhịp lao 5 thành 6 giây, nhịp phóng điện 10 thành 18 giây, báo trước quét xúc tu 0,8 thành 1,3 giây. Cột Hồi chiêu đổi tên thành Nhịp | GD-097. Bảng đòn lệch với luật 69 và số sim, báo trước cũ dưới mức tối thiểu của luật 10. GDM duyệt dùng thử | gd-combat |
 | 2026-12-23 | Đợt 14, viết lại toàn bộ theo gói bàn giao 22/12. Bắt sống chuyển từ lưới, choáng, mê sang Plasma Tether, Grace Period, 4 cấp mẫu. Thêm Stasis Gun, Plasma Rifle. Bỏ vé tấn công, Kết nhanh, sinh thiết là luật hiện hành (giữ REFERENCE), cách kết xua boss, số sim cũ. Scrapmaw còn một đường thắng: 3 neo rồi lõi, không thanh HP. Boss và loài Sau MVP giữ ý tưởng, nhãn REFERENCE | GD-SRC-01, D-EXP-15 đến 37, D-C1-06 đến 16, D-MAP-01 | gd-combat |
 | 2026-11-20 | Tạo bản đủ đầu tiên | GD-024 | gd-combat |
 | 2026-11-20 | Mục 7 hàng "Bắt được" thành MVP khớp luật 19 đến 21. Mục 5 câu khóa choáng ghi kết quả S3 đã đo thay cho "chưa đo" | Soát khi viết GDD con bản đọc GD-036 | gd-combat |

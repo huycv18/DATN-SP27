@@ -53,10 +53,11 @@ ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(
 ghi('du-lieu/greybox-map.json', doc(GAME, 'ban-giao/greybox-web/greybox-map.json'));
 for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-1/${b}.csv`));
 
-// Hình: chỉ file có trong bảng
+// Hình: chỉ file có trong bảng, thêm logo
 const bangAnh = doc(WEB, 'anh/bang-anh.json');
 ghi('anh/bang-anh.json', bangAnh);
-for (const ten of new Set(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])) {
+const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
+for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   if (!existsSync(join(WEB, 'anh', ten))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
   mkdirSync(dirname(join(ra, 'anh', ten)), { recursive: true });

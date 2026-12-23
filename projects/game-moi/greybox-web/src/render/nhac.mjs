@@ -3,11 +3,12 @@
 import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { moHinhHud } from '../tools/logic.mjs';
-import { words, holdRing, WHITE, AMBER, MUTED } from './bat.mjs';
+import { words, holdRing, tam, WHITE, AMBER, MUTED } from './bat.mjs';
 import { FLY, creatureHeight } from './song.mjs';
+import { MAU_CANVAS, MAU_HUD as H, phongHud } from '../ui/mau.mjs';
 
-const INK = '#0A1321';
-const SHELL = '#3A3350';
+const INK = MAU_CANVAS.muc;
+const SHELL = '#3A3350'; // vật cảnh
 const SAFE = { x: 96, y: 54 }; // lề an toàn 5%
 const TURN = Math.PI * 2;
 const CANCEL = 'Thả phím để hủy';
@@ -47,30 +48,31 @@ export function moHinhNhac(ctx) {
   return { nhac: { ...nhac, ...(object ?? { x: p.x, z: p.z, h: 1.8 }), onObject: !!object } };
 }
 
-// Phím vẽ thành ô, động từ đứng cạnh, cả khối kẹp trong lề an toàn.
+// Tấm lời nhắc: phím thành ô, động từ đứng cạnh, cả khối kẹp trong lề an toàn. Không có phím là lời báo lý do.
 function drawPrompt(g, x, y, item) {
-  if (!item.key) { words(g, item.text, x, y, AMBER, 24); return; }
-  g.font = '600 24px Segoe UI, system-ui, sans-serif';
-  const width = (text) => g.measureText?.(text)?.width ?? text.length * 13;
-  const lead = item.hold ? width('Giữ') + 10 : 0;
-  const total = lead + 36 + 10 + width(item.text) + 24;
+  g.font = phongHud(28);
+  const width = (text) => g.measureText?.(text)?.width ?? text.length * 15;
+  const lead = item.key && item.hold ? width('Giữ') + 12 : 0;
+  const keyW = item.key ? 36 + 12 : 0;
+  const total = lead + keyW + width(item.text) + 44;
   const left = clamp(x - total / 2, SAFE.x, SCREEN_W - SAFE.x - total);
-  const top = clamp(y - 30, SAFE.y, SCREEN_H - SAFE.y - 48);
-  g.fillStyle = 'rgba(10,19,33,0.82)';
-  g.fillRect(left, top, total, 48);
-  let at = left + 12;
+  const top = clamp(y - 32, SAFE.y, SCREEN_H - SAFE.y - 54);
+  tam(g, left, top, total, 54, item.key ? { ray: H.chu, vat: 14 } : { vien: H.chuY, vat: 14 });
+  let at = left + 24;
   g.textAlign = 'left';
-  g.fillStyle = WHITE;
-  if (item.hold) { g.fillText('Giữ', at, top + 32); at += lead; }
-  g.strokeStyle = AMBER;
-  g.lineWidth = 2;
-  g.strokeRect(at, top + 6, 36, 36);
-  g.textAlign = 'center';
-  g.fillStyle = AMBER;
-  g.fillText(item.key, at + 18, top + 32);
-  g.textAlign = 'left';
-  g.fillStyle = WHITE;
-  g.fillText(item.text, at + 46, top + 32);
+  g.fillStyle = item.key ? H.chu : H.chuY;
+  if (item.hold) { g.fillText('Giữ', at, top + 37); at += lead; }
+  if (item.key) {
+    g.fillStyle = H.chu;
+    g.fillRect(at, top + 9, 36, 36);
+    g.textAlign = 'center';
+    g.fillStyle = H.lot;
+    g.fillText(item.key, at + 18, top + 37);
+    g.textAlign = 'left';
+    at += keyW;
+    g.fillStyle = H.chu;
+  }
+  g.fillText(item.text, at, top + 37);
 }
 
 // ---------- Phản hồi trên Scrapmaw ----------
@@ -173,7 +175,7 @@ function groundRing(g, cam, x, z, r, color, width, alpha) {
 }
 
 const EFFECT = {
-  flash(g, cam, f, k) { g.globalAlpha = 1 - f.age; disc(g, cam.toScreen(f.x, f.z, f.h), 108 * f.radius * k, '#FFFFFF'); g.globalAlpha = 1; },
+  flash(g, cam, f, k) { g.globalAlpha = 1 - f.age; disc(g, cam.toScreen(f.x, f.z, f.h), 108 * f.radius * k, '#FFFFFF'); g.globalAlpha = 1; }, // vật cảnh
   // Mảnh văng từ neo vỡ.
   shards(g, cam, f, k) {
     g.globalAlpha = 1 - f.age;
@@ -181,7 +183,7 @@ const EFFECT = {
       const a = (i * TURN) / 9;
       const out = 0.3 + f.age * 1.8;
       const p = cam.toScreen(f.x + Math.cos(a) * out, f.z + Math.sin(a) * out, Math.max(0, f.h + 1.6 * f.age - 2.6 * f.age * f.age));
-      g.fillStyle = i % 2 ? '#B8B8C8' : AMBER;
+      g.fillStyle = i % 2 ? '#B8B8C8' : AMBER; // vật cảnh
       g.fillRect(p.x - 7 * k, p.y - 7 * k, 14 * k, 14 * k);
     }
     g.globalAlpha = 1;
@@ -227,7 +229,7 @@ function drawBoss(g, cam, view) {
     // Cáp đứt buông: một đoạn còn lủng lẳng ở thân, một đoạn nằm ở gốc neo.
     const sway = Math.sin(now * 3 + a.x) * 0.12;
     const at = (t, h) => cam.toScreen(boss.x + (a.x - boss.x) * t + sway, boss.z + (a.z - boss.z) * t - sway, h);
-    for (const [color, width] of [[INK, 7], ['#B8B8C8', 3]]) {
+    for (const [color, width] of [[INK, 7], ['#B8B8C8', 3]]) { // vật cảnh
       line(g, [at(0.15, 0.9), at(0.28, 0.6), at(0.36, 0.15)], color, width);
       line(g, [at(1, 0.2), at(0.85, 0.05), at(0.7, 0.02)], color, width);
     }
@@ -245,7 +247,7 @@ function drawBoss(g, cam, view) {
     const { open, stage } = view.core;
     const size = 108 * boss.radius * k * 0.55;
     const gap = open ? size * 0.6 : 0;
-    if (open) disc(g, top, size * 0.6 + 3 * Math.sin(now * 12) * k, '#FFF08A');
+    if (open) disc(g, top, size * 0.6 + 3 * Math.sin(now * 12) * k, '#FFF08A'); // vật cảnh
     for (let n = 0; n < 4; n++) {
       const mid = (n + 0.5) * (TURN / 4);
       const at = (angle, r) => ({ x: top.x + Math.cos(mid) * gap + Math.cos(angle) * r, y: top.y + (Math.sin(mid) * gap + Math.sin(angle) * r) * 0.62 });
@@ -274,8 +276,8 @@ export function createNhac() {
     if (view?.giu) {
       const p = cam.toScreen(view.giu.x, view.giu.z, 0.5);
       const r = 62 * cam.scale();
-      holdRing(g, p.x, p.y, r, view.giu.progress);
-      words(g, `${view.giu.text}. ${CANCEL}`, p.x, p.y + r + 30, WHITE, 20);
+      holdRing(g, p.x, p.y, r, view.giu.progress, { nen: H.net, day: H.chu, lot: H.lot, rong: 12 });
+      words(g, `${view.giu.text}. ${CANCEL}`, p.x, p.y + r + 34, H.chu, 24);
     } else if (view?.nhac) {
       const p = cam.toScreen(view.nhac.x, view.nhac.z, view.nhac.h);
       drawPrompt(g, p.x, p.y, view.nhac);

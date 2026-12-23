@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><body><script src=../tex.js></script><script src=../vo.js></script><script>
+const W=864,[cv,g]=mk(W,W),[lv,l]=mk(W,W),[hv,h]=mk(W,W);const w=(c,f)=>wrap(c,W,W,true,f);
+const TONE=['#6583B0','#6280AC','#6886B3','#607EAA'],SEAM='#48618F',WALL='#4A6494',DEEP='#25335F',RIB='#3A4F80',RIB2='#2C3D69',LT='#7F9CC6';
+const R=prng(12),ly=chia(8,8,true,1,[[4,3],[3,4],[3,3],[3,2],[2,3],[4,2],[2,4],[2,2],[1,2],[2,1],[3,1],[1,3]],[6,6]),T=tam(ly.L,8,8,true,5,10);
+// 7 chỗ hỏng cỡ gần nhau, ba chỗ vắt qua mép ô
+const H=choHong(T,W,W,true,4,7,262,0,W).map((q,k)=>manh(q,k,[142,132,150,168][k%4],[96,104,92,86][k%4],[6,-14,98,24,-82,12,170][k],R));
+// 1 lòng tàu: đáy tối, khung xiên hai lớp
+RC(g,0,0,W,W,DEEP);for(let i=0;i<12;i++)RC(g,i*72+10,0,14,W,RIB2);for(let i=0;i<9;i++){RC(g,0,i*96+30,W,20,RIB);RC(g,0,i*96+44,W,6,RIB2)}
+for(let i=0;i<4;i++)RC(g,i*216+60,0,22,W,RIB);
+// 2 vỏ
+RC(l,0,0,W,W,SEAM);
+const X=T.map(p=>toac(co(p,3),R,.3,17));
+w(l,c=>T.forEach((p,i)=>{P(c,co(p,3),'#33477A');P(c,X[i],TONE[(i*3+ly.L[i].w)%4])}));
+// hai tấm bong lệch: hở khe tối một phía, mép kia đè lên tấm bên
+const bong=[...T.keys()].filter(i=>ly.L[i].w*ly.L[i].h<=6).slice(0,3);
+w(l,c=>bong.forEach((i,k)=>{const p=T[i],m=tamCuc(p),a=[.045,-.05,.04][k],q=co(p,4).map(v=>{const x=v[0]-m[0],y=v[1]-m[1];return[m[0]+x*Math.cos(a)-y*Math.sin(a)+[5,-5,4][k],m[1]+x*Math.sin(a)+y*Math.cos(a)-4]});
+ P(c,co(p,2),RIB2);P(c,doi(q,-5,6),SEAM);P(c,q,LT);P(c,doi(co(q,2),-1.5,1.5),TONE[(i+1)%4])}));
+w(l,c=>T.forEach((p,i)=>{if(!bong.includes(i))dinh(c,p,prng(i+9),.55,'#50699A')}));
+w(l,c=>{for(const[x,y,a,b]of[[420,330,90,-26],[700,80,70,30],[60,560,64,-34],[360,600,78,22],[690,800,84,-20]])scratch(c,x,y,a,b,1.8,'#7391BD')});
+// mép tôn quanh chỗ hỏng: vành sáng mảnh, gãy khúc
+w(l,c=>H.forEach(p=>P(c,co(p,-3),'#6D8AB6')));
+l.globalCompositeOperation='destination-out';w(l,c=>H.forEach(p=>P(c,p,'#000')));
+// 3 bề dày vỏ ở phía xa camera (phải và trên trong ảnh)
+w(h,c=>H.forEach(p=>P(c,p,WALL)));h.globalCompositeOperation='destination-out';w(h,c=>H.forEach(p=>P(c,doi(p,-9,9),'#000')));
+g.drawImage(hv,0,0);g.drawImage(lv,0,0);document.body.append(cv);document.title="n"+H.length;
+</script>

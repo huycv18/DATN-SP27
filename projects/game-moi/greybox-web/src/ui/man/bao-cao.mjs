@@ -49,11 +49,10 @@ export function moHinh(ctx) {
 export const thaoTac = ({ doi }) => ({ xongBaoCao: () => doi({ xemBaoCao: false }) });
 
 export function dung(mo, lam = {}) {
-  const kieu = (e, s) => { e.style.cssText = s; return e; };
-  const ds = (ten, muc, m) => [kieu(el('div', null, ten), `font-weight:700;margin-top:8px${m ? ';color:var(--ui-nguy)' : ''}`),
-    muc.length ? muc.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: m })) : kieu(el('div', null, 'Không có'), 'color:var(--ui-chu-phu)')];
+  const ds = (ten, muc, m) => [el('div', `ui-muc${m ? ' ui-chu-nguy' : ''}`, ten),
+    muc.length ? muc.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: m })) : el('div', 'ui-phu', 'Không có')];
   const tong = hang({ nhan: 'Tổng Tally', giaTri: mo.tong });
-  tong.style.cssText = 'font-size:var(--ui-co-panel);border-color:var(--ui-amber)';
+  tong.classList.add('tong');
   const so = panel({
     ten: 'Kết quả', khoa: 'bao-cao',
     con: [
@@ -62,10 +61,10 @@ export function dung(mo, lam = {}) {
       mo.lyDo && hang({ nhan: 'Chậm nhất ở', giaTri: mo.lyDo }),
       mo.tien.map((d) => hang({ nhan: d.ten, giaTri: d.so })),
       tong,
-      kieu(el('div', null, mo.vi), 'color:var(--ui-chu-phu);text-align:right'),
+      el('div', 'ui-phu ui-canh-phai', mo.vi),
       hang({ nhan: 'Uy tín', giaTri: mo.uyTin }),
       hang({ nhan: 'Cảng', giaTri: mo.hang }),
-      mo.giuQuyen && kieu(el('div', null, mo.giuQuyen), 'color:var(--ui-chu-phu)'),
+      mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen),
     ],
   });
   // Thứ mất nằm cột riêng để thấy ngay, không phải cuộn.

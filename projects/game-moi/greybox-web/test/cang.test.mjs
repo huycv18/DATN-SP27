@@ -1,6 +1,7 @@
 // Cảng trên màn (Dev 5): cảnh, HUD, màn buổi tối, chuẩn bị bán, báo cáo. Mô hình đọc từ phiên thật, không dựng DOM.
 // Chữ tràn và đè nhau kiểm ở xem-ui.html, window.kiemUi().
-import { test, assert, busGia } from './khung.mjs';
+import { test, assert, busGia, cho as choPhep } from './khung.mjs';
+import * as thoai from '../src/data/thoai.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { planMenu, stageOf } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
@@ -156,7 +157,9 @@ test('mô hình cảnh: nhiệt và chất thải báo sắp kẹt rồi mới b
   let m = moHinhVat(ctx);
   assert.equal(m.nhiet.chu, null);
   assert.equal(m.thai.chu, null);
-  Object.assign(t, { heat: 75, waste: 85 });
+  t.waste = 69;
+  assert.equal(moHinhVat(ctx).thai.chu, null);
+  Object.assign(t, { heat: 75, waste: 70 }); // Waste.WarningThreshold 0,7
   m = moHinhVat(ctx);
   assert.deepEqual([m.nhiet.chu, m.nhiet.nguy, m.may.canh, m.thai.chu, m.thai.nguy], ['Máy nóng', false, true, 'Gần đầy', false]);
   Object.assign(t, { heat: 95, overheated: true, waste: 100 });
@@ -273,4 +276,36 @@ test('màn mẫu của cảng: ít nhất hai trạng thái, không lộ mã', (
     assert.ok(Object.keys(s.mau).length >= 2, s.id);
     assert.equal(JSON.stringify(s.mau).match(MA), null, s.id);
   }
+});
+
+const TEN_LOI = 'bong bóng Tikko: hiện từ lúc giao xong đơn hướng dẫn tới khi tàu rời, phiên vẫn chạy, phiên thường không có';
+if (!thoai.BONG_BONG?.['C1.8']) choPhep(TEN_LOI, 'chờ Dev 4 thêm BONG_BONG vào src/data/thoai.mjs');
+else test(TEN_LOI, () => {
+  assert.equal(thoai.BONG_BONG['C1.8'].cau, 'Tikko biết chỗ có lõi to. Xong phiên Tikko kể!');
+  const giao = (ctx) => {
+    const t = ctx.trade;
+    cho(ctx, () => t.orders.length > 0);
+    const { key, dock } = t.orders[0];
+    assert.equal(moHinhVat(ctx).loi, null, 'chưa giao thì chưa nói');
+    t.hand = key;
+    dungO(ctx, t.layout.docks[dock]);
+    chay(ctx, 1, { interact: true, interactHeld: true });
+    assert.equal(t.stats.done, 1);
+    return dock;
+  };
+  const ctx = tao({ huongDan: true });
+  const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
+  const dock = giao(ctx);
+  assert.deepEqual(moHinhVat(ctx).loi, { i: dock, ten: 'Tikko', cau: thoai.BONG_BONG['C1.8'].cau });
+  const luc = t.time;
+  const x = t.player.x;
+  chay(ctx, 25, { moveX: -1 });
+  assert.ok(t.time > luc + 0.4, 'đồng hồ phiên vẫn chạy');
+  assert.notEqual(t.player.x, x, 'vẫn đi được');
+  assert.ok(moHinhVat(ctx).loi);
+  cho(ctx, () => t.state === 'report');
+  const thuong = tao();
+  mo(thuong, THUONG);
+  giao(thuong);
+  assert.equal(moHinhVat(thuong).loi, null);
 });

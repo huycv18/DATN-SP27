@@ -2,6 +2,7 @@
 // LOCKED (D-EXP-49, D-EXP-05): bản đồ không hiện node, Driftlife, đường đi; không chỗ nào hiện "Oxy cần để về".
 // Bản đồ chỉ vẽ từ vatTrenBanDo(), HUD chỉ vẽ từ moHinhHud(): muốn thêm thứ gì lên màn thì phải qua hai hàm này.
 
+import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { nhiemVu, TEN_PHA, TRANG_BI } from '../game/index.mjs';
 
 // Vùng bản đồ phủ: từ Corridor tới hết Shatterline, theo MapBounds.
@@ -86,8 +87,9 @@ function cachHop(v, x, z) {
 
 // Chỗ và cỡ khung bản đồ trên màn 1920 x 1080, theo bảng MapDisplay. id: 'minimap' hay 'world_map'.
 // World Map: mép trái theo ux-ui.md 2.14 UI-33 (x 12%) để chú giải nằm ngoài khung bên phải. Cỡ vẫn theo
-// MapDisplay: khung y 18-92% của UI-33 chỉ cao 800 px, cả bản đồ ở tỷ lệ đó cần 886 px.
+// UI-33 (ux-ui.md 2.14): khung x 12-79, y 14-97, giữ 900 px vì cả bản đồ cần 886. Đỉnh nằm dưới thẻ Oxy.
 const WORLD_MAP_X = 230;
+const WORLD_MAP_Y = 151;
 
 export function khungBanDo(ctx, id) {
   const d = ctx.data.MapDisplay.find((m) => m.MapDisplayID === id);
@@ -99,7 +101,7 @@ export function khungBanDo(ctx, id) {
     w, h, tiLe: d.PixelPerU,
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
-    ...(id === 'world_map' && { x: WORLD_MAP_X }),
+    ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
   };
 }
 
@@ -146,7 +148,7 @@ export function mucOxy(oxy, max, P) {
 
 // Độ sáng của nháy cảnh báo (0 đến 1). Thay cho tiếng: 50% một lần khi vừa chạm, 25% và 10% lặp.
 export function doNhay(muc, giayTuLucCham, P) {
-  if (!muc || giayTuLucCham < 0) return 0;
+  if (!muc || giayTuLucCham < 0 || giamChuyenDong()) return 0; // giảm chuyển động: bỏ nháy, chữ cảnh báo vẫn hiện
   if (muc === 50) return giayTuLucCham < 0.6 ? 1 - giayTuLucCham / 0.6 : 0;
   const nhip = muc === 25 ? P['GreyboxRules.OxyCriticalBeepSeconds'] : P['GreyboxRules.OxyEmergencyBeepSeconds'];
   const pha = giayTuLucCham % nhip;

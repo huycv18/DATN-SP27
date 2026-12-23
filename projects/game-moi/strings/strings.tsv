@@ -25,6 +25,7 @@ hud.capture.grace	Giữ lại!	10	HUD-20
 hud.capture.slipping	Sắp thoát	12	HUD-20
 hud.capture.escaped	Thoát	8	HUD-20
 hud.capture.done	{name} {n} sao	24	HUD-20
+hud.capture.kg	+{kg} kg	12	HUD-20
 hud.capture.dead	Mẫu chết: {name}	28	HUD-20
 hud.capture.immune	Chỉ gây sát thương	22	HUD-20
 hud.choke.guide	Tới đồng đội hoặc vùng thoát	32	UI-34
@@ -87,6 +88,24 @@ btn.decline	Từ chối	10	UI-46
 btn.sleep	Ngủ	8	UI-44
 btn.keep	Giữ món này	14	UI-35
 btn.continue	Tiếp tục	12	UI-43
+title.trip_summary	Tổng kết chuyến	20	UI-39
+lbl.sum.out	Thoát	10	UI-39
+lbl.sum.fail	Thất bại	10	UI-39
+lbl.sum.kept	Mang về	10	UI-39
+lbl.sum.lost	Mất	8	UI-39
+lbl.sum.storing	Đang nhập kho	16	UI-39
+lbl.sum.stored	Đã vào kho chung	20	UI-39
+lbl.ready_count	Sẵn sàng {a}/{b}	18	HTR-05
+lbl.ready_hint	Rời khu là hủy Sẵn sàng	28	HTR-05
+lbl.res.rank_keep	Quyền đã mở không bị thu hồi	32	UI-43
+tab.note.goal	Mục tiêu	10	UI-19
+tab.note.life	Driftlife	10	UI-19
+tab.note.item	Vật phẩm	10	UI-19
+tab.note.map	Bản đồ	10	UI-19
+tab.note.recipe	Công thức	12	UI-19
+tab.note.clue	Manh mối	10	UI-19
+set.ui_scale	Cỡ giao diện	16	UI-51
+set.reduce_motion	Giảm chuyển động	20	UI-51
 btn.invite	Mời bạn	12	UI-50
 btn.back	Quay lại	12	UI-54
 btn.confirm	Xác nhận	12	UI-54
@@ -292,3 +311,16 @@ tut.t33	{ping} để ping cho đồng đội	40	T33
 tut.t20	Bay tới bạn hoặc vùng thoát	40	T20
 tut.t52	Giữ {share} chia Oxy cho bạn	40	T52
 tut.t57	{move} đổi người đang theo dõi	40	T57
+VO_EMB_01	Station Ember. Trạm đang trôi, chưa neo.	60	UI-05
+VO_EMB_02	Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng.	60	UI-05
+VO_ING_01	Đừng cảm ơn. Đưa tôi cái cờ lê.	80	UI-53
+VO_ING_06	Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây.	80	UI-53
+VO_ING_07	Bo mạch này cháy quá nửa. Thôi, đưa hết đây.	80	UI-53
+VO_LIN_04	Cảm ơn đã kéo tôi về. Tôi vừa dậy là nói nhiều, xin lỗi trước.	80	UI-53
+VO_LIN_05	Giúp tôi sửa liên lạc và cảng. Không gọi được thì chẳng ai ghé.	80	UI-53
+VO_LIN_06	Đây là Station Ember. Chúng tôi còn sống, cảng đang mở.	60	UI-53
+VO_LIN_07	Ai nghe được, mời ghé. Chúng tôi tiếp khách tử tế.	60	UI-53
+VO_BRA_01	Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không?	80	UI-53
+VO_LIN_08	Lantern, đây là Ember. Có người. Chúng tôi nghe rõ.	80	UI-53
+VO_BRA_04	Ối trời, có thật! Lantern ở Vành đai trong. Toạ độ đây, ghi lẹ, lưng tôi đau.	80	UI-53
+VO_LIN_09	Ý ông ấy là mừng lắm. Trong sóng có một khe đi qua Rạn vụn.	80	UI-53

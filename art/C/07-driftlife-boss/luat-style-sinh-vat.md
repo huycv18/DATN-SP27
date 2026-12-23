@@ -1,5 +1,7 @@
 # Luật style chung cho sinh vật (Driftlife, boss) - bản v6
 
+**Cập nhật 2026-12-23:** cách vẽ theo `projects/the-novent/style-guide.md`. Luật 1 ở mục 2 đổi: nét theo màu tối của vùng, thay nét nâu đen chung. 3 ảnh mốc dưới đây hết hiệu lực. Hình loài, màu loài, mức chi tiết, luật báo đòn vẫn dùng.
+
 Gốc: người dùng góp ý 2026-12-02: "Nhóm 4 cần chỉnh lại style cho đồng nhất hơn với game, màu sắc cũng vậy". Soi 3 ảnh mốc style game so với `k09-to-bo-v4`, `k09-dang-bao-don-v1`, `scrapmaw-v2`.
 
 3 ảnh mốc: `C/05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png` (nhân vật), `C/11-vu-khi-trang-bi/v6-k16/to1-v4-1.png` (dụng cụ), `C/06-moi-truong/v6-k02-k03/k02-v3-1.png` (trạm).

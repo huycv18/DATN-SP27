@@ -155,3 +155,17 @@ export function baoDong(chu, muc, song = 3000) {
   if (song) setTimeout(() => e.remove(), song);
   return e;
 }
+
+// Hình dụng cụ của HUD (nét đơn, ăn màu chữ).
+const NET = {
+  tether: 'M-26 22l12-12M-14 10c14-2 0-20 16-22s4 20 20-16M14-28h14v14',
+  drill: 'M-30-14h22v28h-22ZM-8-12l36 12-36 12M2-9v18M13-5v10',
+  stasis: 'M-28-12h34v14h-18l-4 18h-12ZM14-16q12 11 0 22M24-22q18 17 0 34',
+  binh: 'M-12-14h8v-10h8v10h8l4 8v32h-32v-32ZM-8 6h16M0-2v16',
+  trong: 'M-18 0h36',
+};
+export function hinhDungCu(loai) {
+  const e = el('span', 'ui-hud-icon');
+  if (NET[loai]) e.innerHTML = `<svg viewBox="-36 -32 72 64"><path d="${NET[loai]}"${loai === 'trong' ? ' stroke-dasharray="8 6"' : ''}/></svg>`;
+  return e;
+}

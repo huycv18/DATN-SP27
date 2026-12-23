@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#d6d6d6;font-family:"Segoe UI",sans-serif;color:#161616;width:1920px;height:1080px;position:relative;overflow:hidden}.a{position:absolute}.b{font-size:22px;font-weight:600;text-align:center;width:290px}.n{font-size:18px;line-height:1.25;width:130px}</style>
+<div class=a style="left:0;top:940px;width:1920px;height:140px;background:#1a1a1a"></div><canvas class=a id=c width=1920 height=1080></canvas><div id=t></div>
+<script src="iso-khoi.js"></script><script src="chung.js"></script><script>
+const g=c.getContext('2d'),D=[['tetherA','Plasma Tether'],['stasis','Stasis Gun'],['rifle','Plasma Rifle'],['drill','Mining Drill'],['thermal','Thermal Cutter'],['salvage','Salvage Cutter']];
+let h=`<div class=a style="left:30px;top:16px;font-size:30px;font-weight:700">ART-01 - bóng đen 6 món trên tay Việt, camera (45, 45, 0)</div>`;
+[[220,'108 px, phóng 2 lần'],[400,'108 px, xuống phải'],[545,'108 px, ngang phải'],[690,'108 px, lên phải'],[805,'72 px, xuống phải'],[895,'72 px, lên phải'],[1000,'108 px, mảng xám trên nền tối']].forEach(([y,s],i)=>h+=`<div class="a n" style="left:24px;top:${y-14}px;${i==6?'color:#eee':''}">${s}</div>`);
+D.forEach(([m,n],i)=>{const x=260+i*292;h+=`<div class="a b" style="left:${x-90}px;top:66px">${n}</div>`;
+dan(g,anh(m,38,108,1),x,225,2);dan(g,anh(m,38,108,1),x,412);dan(g,anh(m,3,108,1),x,552);dan(g,anh(m,-35,108,1),x,692);dan(g,anh(m,38,72,1),x,806);dan(g,anh(m,-35,72,1),x,892);dan(g,anh(m,38,108,0),x-50,1010);dan(g,anh(m,-35,108,0),x+85,1010);});
+t.innerHTML=h;</script>
