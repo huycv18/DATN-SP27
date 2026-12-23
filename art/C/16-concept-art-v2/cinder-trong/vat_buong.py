@@ -1,4 +1,4 @@
-"""Hai buồng ngủ đông của C5, dựng lại từ hình đã duyệt ở C3 (gen/c3-buong-v2-a-1.png): buồng chạy đổi đèn sang hổ phách và thấy Linh mờ sau sương, buồng tắt giữ nguyên.
+"""Hai buồng ngủ đông của C5, dựng lại từ hình đã duyệt ở C3 (gen/c3-buong-v2-a-1.png): buồng chạy giữ đèn xanh ngọc và thấy Linh mờ sau sương, buồng tắt giữ nguyên.
 Hình Linh nằm lấy ở ../nguoi/nam-buong-ingrid-linh.png (GDM duyệt). python -X utf8 vat_buong.py ra.png để xem thử"""
 import sys
 from pathlib import Path
@@ -23,11 +23,6 @@ def linh(im):
     # sương: chỗ sáng của kính cũ đè lên người
     L = a.mean(2); suong = np.clip((L - gaussian_filter(L, 30) - 4) / 26, 0, 1); lop = .74 * (1 - .85 * suong) * m
     a = a * (1 - lop[..., None]) + w * lop[..., None]
-    # đèn, nhịp tim, ánh xanh ngọc trên kính sang hổ phách
-    r, g, b = np.moveaxis(a, 2, 0); t = np.clip((g - r - 18) / 30, 0, 1) * np.clip((g - b + 14) / 16, 0, 1); sang = np.maximum(g, b)
-    o = np.zeros_like(t); o[176:262, 520:645] = 1; t = np.maximum(t, o * np.clip((g - r - 4) / 14, 0, 1))          # vành tối quanh đèn đầu buồng
-    ho = np.stack([np.minimum(255, sang * 1.04), sang * .78, sang * .42], 2); a = a * (1 - t[..., None]) + ho * t[..., None]
-    am = gaussian_filter(m, 6) * .16; a = a * (1 - am[..., None]) + np.array([255, 190, 96]) * am[..., None]                # ánh ấm trong lòng buồng
     return Image.fromarray(a.clip(0, 255).astype("uint8"))
 
 

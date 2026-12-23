@@ -97,29 +97,29 @@ def bo_sao(to, *vung):
     for o in vung: p = to.crop(o); m = p.filter(ImageFilter.MedianFilter(15)); to.paste(ImageChops.darker(p, m.point(lambda v: v + 10)), o)
 
 
-def khe_ho(to):
-    """Ánh lọt khe nứt C4 từ xanh ngọc sang hổ phách, cùng màu đèn buồng Linh ở C5."""
-    o = (1215, 215, 1305, 385); a = np.asarray(to.crop(o)).astype(float); r, g, b = np.moveaxis(a, 2, 0); s = np.maximum(g, b); t = np.clip((np.minimum(g, b) - r + 14) / 22, 0, 1)
-    t = gaussian_filter(t, 1) * (gaussian_filter((t > .5).astype(float), 8) > .03); a += (np.stack([np.minimum(255, s * 1.12), s * .8, s * .42], 2) - a) * t[..., None]; to.paste(Image.fromarray(a.clip(0, 255).astype("uint8")), o[:2])
-
-
 def nen_c3(anh, ban=2):
     """Phòng C3 có sổ STY-101 trên bệ máy ở (4, 8), quầng xanh ngọc quanh buồng Ingrid."""
     to = Image.open(anh).convert("RGB").resize((1920, 1080), Image.LANCZOS); sua_do(to, ban == 2); x, y = map(round, ch6(4, 7.8, .85)); so = vat("gp_sty101_nhat_ky", rong=32)
     to.paste(so, (x - so.width // 2, y - so.height // 2), so)
-    if ban == 3: khe_ho(to)
     if ban == 3:                                                                  # hòm trắng xanh của bộ vật phẩm GDM duyệt, dài 1,1 u
         h = vat("ic_slv111_hom_seed", rong=66); u, v = ch6(14, 9.5); quang(to, u, v, 36, 25, (18, 16, 40), 150, 4); u, v = ch6(13.8, 9.3); to.paste(h, (round(u - h.width / 2), round(v - h.height)), h)
     return to
 
 
+def viet_c3(to, x, y):
+    """Việt nhìn xiên 45 độ, cao 1 u, thay bóng đen ở bản 3."""
+    from ghep_c57 import viet
+    v = viet(); v = v.resize((round(v.width * 60 / v.height), 60), Image.LANCZOS); u, w = ch6(x, y); quang(to, u, w, 17, 12, (18, 16, 40), 150, 3)
+    u, w = ch6(x, y, .25); to.paste(v, (round(u - v.width / 2), round(w - 60)), v); return u, w - 30
+
+
 def c3(anh, ban=2):
-    to = nen_c3(anh, ban); ng = bong_den(to, *ch6(5.9, 3.5)); bo_sao(to, (20, 12, 900, 104), (1520, 12, 1910, 70)); d = ImageDraw.Draw(to)
-    dau(d, f"C3. Khoang ngủ đông trái, bản {ban}", "Phòng 16 x 12 u. Buồng của Ingrid còn chạy, đường sang C5 bị vách sập C4 chặn", DUYET if ban == 2 else "Ảnh AI, concept, chưa duyệt")
+    to = nen_c3(anh, ban); ng = bong_den(to, *ch6(5.9, 3.5)) if ban == 2 else viet_c3(to, 5.9, 3.5); bo_sao(to, (20, 12, 900, 104), (1520, 12, 1910, 70)); d = ImageDraw.Draw(to)
+    dau(d, f"C3. Khoang ngủ đông trái, bản {ban}", "Phòng 16 x 12 u. Buồng của Ingrid còn chạy, đường sang C5 bị vách sập C4 chặn", DUYET)
     nhan(d, 40, 200, "Hòm kỹ thuật SLV-111", "Luôn có thêm bản vẽ Stasis Gun", [ch6(13.7, 9.5, .6)])
     nhan(d, 40, 420, "Nhật ký trạm", "Quyển sổ STY-101, khe manh mối M4", [ch6(3.42, 7.9, .4)], (175, 150, 225))
-    nhan(d, 40, 940, "Bóng đen cao 1 u", "Để so cỡ, buồng dài 2 u", [ng])
-    nhan(d, 1560, 170, "C4 vách sập", "Chặn kín, khe nứt lọt đèn của Linh", [ch6(15.6, 6.4, 1.2)], LAM if ban == 2 else HO)
+    nhan(d, 40, 940, "Bóng đen cao 1 u" if ban == 2 else "Việt cao 1 u", "Để so cỡ, buồng dài 2 u", [ng])
+    nhan(d, 1560, 170, "C4 vách sập", "Chặn kín, khe nứt lọt đèn của Linh", [ch6(15.6, 6.4, 1.2)], LAM)
     nhan(d, 1450, 600, "Buồng đã tắt", "Tấm che kín, thẻ tên STY-601 nhặt được, khe M1", [ch6(12.2, 2.8, .7)])
     nhan(d, 1540, 740, "Buồng của Ingrid", "Còn chạy, chỉ thấy bóng mờ sau sương", [ch6(8.3, 2.8, .7)], LAM)
     nhan(d, 1560, 900, "Lối xuống hành lang C2", "Khung cửa còn nguyên, rộng 3 u", [ch6(4.2, -.9)])

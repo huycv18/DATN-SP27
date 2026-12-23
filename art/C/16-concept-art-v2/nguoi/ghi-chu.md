@@ -88,7 +88,7 @@ Ghép: `ghep_bieu_cam.py <tên>`, `ghep_buong.py`. Khung đưa vào máy vẽ: `
 - Linh: ô "Bối rối" áp tay vào tai nghe để nghe rõ. Chấm lấm tấm trên áo lọc bằng code. Ô "Bình thường" miệng ngang, còn turnaround giữ mặt cười nhẹ vì GDM đã duyệt mặt đó, không ghép về.
 - Daskel: bình thản là đầu thẳng, vòng tròn đều. Khinh miệt là ngửa đầu, vòng nghiêng theo, phẩy tay. Cuồng tín là vòng to có tia, mặt nạ nứt sáng lục, hai tay giơ. Giận lạnh là cúi đầu, vai dựng, vòng tụt xuống và tối, nắm tay. Chỉ ô cuồng tín có vết nứt. Giữ nền xám để thấy vầng sáng. Huy hiệu đặt bằng code, ô giận lạnh bị nắm tay che.
 - Maro: lượt 1 ô "Vồn vã" vẽ hai tay chụm đầu ngón, mắt híp, đọc ra khuôn mẫu chế giễu con buôn có thật nên bỏ. Lượt 2 vẽ lại riêng ô đó: hai tay mở rộng, mắt mở. Bốn ô kia lấy ở lượt 1.
-- Dáng nằm: ngửa, chân duỗi, hai tay đặt trên bụng, ba dây đai. Bỏ găng, đai công cụ và máy bảng khi ngủ, giữ kính và tai nghe để nhận ra người. Buồng là bản "Đang mở" đã duyệt ở `../tram/02-buong-ngu-dong-v1.png`.
+- Dáng nằm: ngửa, chân duỗi, hai tay đặt trên bụng, ba dây đai. Bỏ găng, đai công cụ và máy bảng khi ngủ, giữ kính và tai nghe để nhận ra người. Buồng là bản "Đang mở" đã duyệt ở `../tram/02-buong-ngu-dong-v1.png`. Đèn trong lòng buồng đổi từ hổ phách sang xanh ngọc bằng code (`den_ngoc` trong `ghep_buong.py`, GDM 2026-12-24).
 
 ## Lỗi còn lại của ba người
 
