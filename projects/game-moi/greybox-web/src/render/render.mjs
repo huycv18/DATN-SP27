@@ -22,6 +22,7 @@ import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
+import { veNguoi, coModel } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -311,6 +312,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1 })) return;
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
     const r = pl.radius;
@@ -322,8 +324,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const fx = pl.faceX ?? 1;
     const fz = pl.faceZ ?? 0;
     const len = Math.hypot(fx, fz) || 1;
-    const a = cam.toScreen(pl.x, pl.z, 1);
-    const b = cam.toScreen(pl.x + (fx / len) * 0.9, pl.z + (fz / len) * 0.9, 1);
+    // Có model thì vạch đi từ trước ngực, vẽ trụ thì đi từ mặt trên.
+    const [h, r0] = coModel(ctx) ? [0.55, 0.4] : [1, 0];
+    const a = cam.toScreen(pl.x + (fx / len) * r0, pl.z + (fz / len) * r0, h);
+    const b = cam.toScreen(pl.x + (fx / len) * 0.9, pl.z + (fz / len) * 0.9, h);
     g.lineCap = 'round';
     for (const [color, width] of [[MAU.ink, 9], ['#F26B1D', 5]]) {
       g.strokeStyle = color;

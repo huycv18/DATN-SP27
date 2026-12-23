@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xem nhân vật 3D</title>
+<style>
+  body { margin: 0; background: #E6E6E6; font: 16px "Segoe UI", Arial, sans-serif; color: #1F2238; }
+  .hang { display: flex; align-items: flex-end; } figure { margin: 0; text-align: center; }
+</style>
+</head>
+<body>
+<script type="module">
+// Soi model: mỗi hàng một người một bộ đồ, ba góc thẳng rồi góc camera của game. ?px= cỡ ô.
+import { taoNhanVat, NGUOI, TEN } from './src/nhan-vat/index.mjs';
+const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const px = Number(new URLSearchParams(location.search).get('px') ?? 420);
+const nv = window.nv = await taoNhanVat({ makeCanvas });
+for (const id of Object.keys(NGUOI)) for (const bo of ['ngoai', 'tram']) {
+  const hang = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'hang' }));
+  // Yaw 0 của camera nhìn về +Z của game, tức mặt trước của model.
+  for (const [ten, goc, pitchDeg] of [['Trước', 0, 0], ['Nghiêng', Math.PI / 2, 0], ['Sau', Math.PI, 0], ['Trong game, trước', Math.PI / 5, 45], ['Trong game, sau', Math.PI * 0.8, 45]]) {
+    const hinh = nv.chup(id, bo, { ...nv.DANG_THANG, goc }, { yawDeg: 0, pitchDeg, px: px * 2, vien: px / 160 });
+    const c = makeCanvas(px, px);
+    c.getContext('2d').drawImage(hinh, 0, 0, px, px);
+    const f = hang.appendChild(document.createElement('figure'));
+    f.append(c, Object.assign(document.createElement('figcaption'), { textContent: `${TEN[id]}, ${ten}` }));
+  }
+}
+window.xong = true;
+</script>
+</body>
+</html>

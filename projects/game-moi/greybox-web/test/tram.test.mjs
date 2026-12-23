@@ -761,10 +761,10 @@ test('UI-51: mở từ menu chính và menu tạm dừng, lưu khóa riêng, đ�
   const doc = () => moHinhTram(ctx, ui, {});
   assert.equal(doNhay(25, 0, ctx.params), 1);
   lam.caiDat();
-  assert.deepEqual([doc().loai, doc().mo], ['caidat', { coGiaoDien: 1, giamChuyenDong: false }]);
+  assert.deepEqual([doc().loai, doc().mo], ['caidat', { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet' }]);
   lam.chonCo(1.25);
   lam.chonGiam(true);
-  assert.deepEqual(doc().mo, { coGiaoDien: 1.25, giamChuyenDong: true });
+  assert.deepEqual(doc().mo, { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'viet' });
   assert.deepEqual([...o.keys()], [KHOA_CAI_DAT]);
   assert.equal(doNhay(25, 0, ctx.params), 0, 'giảm chuyển động thì không nháy');
   lam.dongCaiDat();

@@ -47,6 +47,8 @@ for (const p of code) {
   if (/ban-giao\/|\.\.\/config\/|location\??\.search/.test(chu.replace(/^\s*\/\/.*$/gm, ''))) throw new Error(`${p} còn đường dẫn ra ngoài bản gom`);
   ghi(p, chu);
 }
+// three.js nguyên bản, giấy phép MIT ghi ở đầu mỗi file
+for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, doc(WEB, 'thu-vien', p));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
 
 // Dữ liệu

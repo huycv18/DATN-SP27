@@ -50,7 +50,7 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Động tác | Lơ lửng, bay nghiêng theo hướng, Dash, ngắm, giữ thao tác, ngạt. Chỉ đọc `ctx`, không đổi mô phỏng |
 | Máy không có WebGL | Vẽ trụ như hiện nay |
 
-Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 KB) và `three.core.js` (1,5 MB), đặt trong `greybox-web/thu-vien/`. Lead cho tải 2026-12-23, đã đặt sẵn, tải từ npm, mã băm khớp. Không sửa hai file này. Bộ gom Artifact (`artifact/gom.mjs`) chưa lấy thư mục này, phải thêm khi dựng model.
+Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 KB) và `three.core.js` (1,5 MB), đặt trong `greybox-web/thu-vien/`. Lead cho tải 2026-12-23, đã đặt sẵn, tải từ npm, mã băm khớp. Không sửa hai file này. Bộ gom Artifact (`artifact/gom.mjs`) đã lấy thư mục này (2026-12-24).
 
 ## Khi Lead xem trong game
 
@@ -69,3 +69,21 @@ Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 
 
 - three.js xuất được model ra GLB để đưa vào Unity. Hai mức sáng tối và viền phải làm lại bằng shader Unity.
 - Luật Lead chốt 2026-11-23 ghi mọi asset là 2D. Nhân vật 3D là ngoại lệ mới, Nhân vật 3D hiện chỉ là bản thử trên web. Lead chốt cho Unity rồi mới sửa `ky-thuat.md` 2.6 và `nguoi-choi.md` 7c (số hướng vẽ của nhân vật).
+
+## Ghi chú người dựng (2026-12-24)
+
+Đã dựng Việt và Niamh, mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model: `xem-nhan-vat.html`. Trong game: phím N hoặc Cài đặt để đổi người, F9 chọn chế độ khối để về hình trụ.
+
+Thời gian: AI viết code cả hai người và hai bộ đồ trong một lượt, ghép vào game, chỉnh theo hình hai vòng. Hai người chung khớp và đồ nghề nên không tách được giờ riêng từng người. Đây không phải số giờ của người làm model.
+
+Chỗ tự chọn vì hình chưa có:
+
+| Thiếu | Cách làm tạm |
+|---|---|
+| Bộ đẩy, bình Oxy, túi Cargo vẽ rời | Ba lô là một khối như hình, đèn và ăng ten là khối riêng. Có hình rời thì tách |
+| Ảnh mặt PNG riêng | Mắt, lông mày, mũi, miệng là khối nhỏ. Chỉ có mặt bình thường |
+| Dáng bay, ngắm, ngạt | Tự đặt bằng góc khớp trong `dang.mjs` |
+
+Chỗ lệch so với hình: tay và chân tròn đều hơn, bàn tay liền ngón, không có đường may, nếp vải và chi tiết nhỏ ở hộp ngực. Mặt đơn giản hơn. Tóc đuôi ngựa của Niamh không gợn sóng. Nhìn nghiêng, chân đứng thẳng chứ không cong theo dáng.
+
+Phải làm lại khi sang Unity: shader hai mức sáng tối và viền ngoài. Khớp là nhóm lồng nhau, không có xương và skin, nên cử động bằng code phải viết lại hoặc gắn rig. Hình khối thì xuất GLB được, chưa thử.

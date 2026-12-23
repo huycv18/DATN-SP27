@@ -1,12 +1,13 @@
 {
   "them": [
+    "Việt và Niamh là nhân vật 3D, bấm N để đổi người (có trong Cài đặt)",
     "Phiên bán đầu tiên: tàu của Tikko đậu thêm 1 giây để kịp đọc lời thoại",
     "Chơi được trọn chương 1, từ tỉnh dậy tới lắp xong động cơ",
     "HUD mới lúc bay"
   ],
   "chuaXong": [
     "Màn trạm, cảng và menu còn là giao diện tạm",
-    "Nhân vật và Driftlife còn là hình khối",
+    "Driftlife và khách ở cảng còn là hình khối",
     "Số liệu chương 1 còn là số thử"
   ]
 }

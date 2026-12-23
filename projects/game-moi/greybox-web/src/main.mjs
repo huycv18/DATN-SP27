@@ -6,6 +6,8 @@ import { createInput } from './core/input.mjs';
 import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
+import { taoNhanVat } from './nhan-vat/index.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
 const IMAGE_WAIT_MS = 3000;
@@ -61,8 +63,11 @@ async function main() {
     .then((table) => images.load(table))
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
   await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
+  const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  // Việt và Niamh 3D. Chưa nạp xong hay máy không có WebGL thì vẽ trụ.
+  taoNhanVat({ makeCanvas }).then((nv) => { ctx.render.nhanVat = nv; });
   const renderer = createRenderer(canvas, ctx, {
-    makeCanvas: (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }),
+    makeCanvas,
     images,
   });
 
@@ -71,6 +76,13 @@ async function main() {
   try { storage = window.localStorage; } catch { /* trình duyệt chặn thì không lưu */ }
   const viewControl = createViewControl(ctx.camera, { storage, baseSize: () => ctx.params?.['Camera.Size'] ?? 5 });
   mountViewPanel(viewControl, ctx.camera, { win: window, canvas, hasImages: () => images.size > 0 && ctx.render.imageMode !== 'khoi' });
+
+  // N: đổi người điều khiển giữa Việt và Niamh, chỉ đổi hình.
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) return;
+    const i = NHAN_VAT.findIndex(([id]) => id === nhanVat());
+    datCaiDat({ nhanVat: NHAN_VAT[(i + 1) % NHAN_VAT.length][0] });
+  });
 
   // F9: khối, ảnh có viền, ảnh không viền, ảnh kèm viền va chạm.
   ctx.render.imageMode = 'anh';

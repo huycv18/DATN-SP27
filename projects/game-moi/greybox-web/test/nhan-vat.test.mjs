@@ -1,0 +1,110 @@
+// Nhân vật 3D: dựng được bằng three.js không cần trình duyệt, đúng cỡ, không đụng mô phỏng, hỏng thì vẽ trụ.
+import { test, assert, gan, docJson } from './khung.mjs';
+import * as T from '../thu-vien/three.module.js';
+import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
+import { dungModel, taoNhanVat, NGUOI, TEN } from '../src/nhan-vat/index.mjs';
+import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
+import { veNguoi } from '../src/render/nguoi.mjs';
+import { createCamera } from '../src/core/camera.mjs';
+import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
+
+const k = taoDoNghe(T);
+const PL = () => ({ x: 1, z: 2, vx: 3, vz: -4, faceX: 0.6, faceZ: 0.8, radius: 0.4, mode: 'flying', hold: null, stunTime: 0 });
+
+test('hai người, hai bộ đồ: đúng chiều cao, chân ở sàn, không số hỏng', () => {
+  for (const id of Object.keys(NGUOI)) for (const bo of ['ngoai', 'tram']) {
+    const m = dungModel(k, id, bo);
+    datDang(m, DANG_THANG);
+    m.khop.goc.updateMatrixWorld(true);
+    const h = new T.Box3().setFromObject(m.khop.goc, true);
+    const ten = `${id} ${bo}`;
+    assert.ok([...h.min.toArray(), ...h.max.toArray()].every(Number.isFinite), ten);
+    gan(h.min.y, 0, 0.02 * m.cao, `${ten} chân`);
+    gan(h.max.y, m.cao, 0.04 * m.cao, `${ten} đỉnh`);
+  }
+  assert.equal(NGUOI.viet.cao, 1);
+  assert.equal(NGUOI.niamh.cao, 0.8);
+  assert.deepEqual(NHAN_VAT.map(([id, ten]) => [id, ten]), Object.entries(TEN));
+});
+
+test('mặt model quay đúng hướng nhìn, khi trục Z của game ngược với three.js', () => {
+  const m = dungModel(k, 'viet', 'ngoai');
+  for (const [fx, fz] of [[1, 0], [0, 1], [-1, 0], [0, -1], [0.6, 0.8]]) {
+    datDang(m, { ...DANG_THANG, goc: gocMat(fx, fz) });
+    m.khop.goc.updateMatrixWorld(true);
+    const v = new T.Vector3(0, 0, 1).applyQuaternion(m.khop.xoay.getWorldQuaternion(new T.Quaternion()));
+    gan(v.x, fx, 1e-6);
+    gan(-v.z, fz, 1e-6);
+  }
+});
+
+test('ngả người về phía đang bay dù mặt quay hướng nào', () => {
+  const m = dungModel(k, 'niamh', 'ngoai');
+  for (const [fx, fz] of [[1, 0], [-0.6, 0.8]]) {
+    const d = dangCua({ ...PL(), vx: 5, vz: 0, faceX: fx, faceZ: fz }, 0, { yen: true });
+    datDang(m, d);
+    m.khop.goc.updateMatrixWorld(true);
+    const len = new T.Vector3(0, 1, 0).applyQuaternion(m.khop.nga.getWorldQuaternion(new T.Quaternion()));
+    assert.ok(len.x > 0.2 && Math.abs(len.z) < 1e-6, `${len.x} ${len.z}`);
+  }
+});
+
+test('dáng chỉ đọc người chơi, góc mặt đi đường ngắn', () => {
+  for (const them of [{}, { dashing: true }, { mode: 'suffocating' }, { stunTime: 1 }, { hold: { progress: 0.5 } }]) {
+    const pl = Object.freeze({ ...PL(), ...them });
+    assert.ok(Object.values(dangCua(pl, 1.3)).every(Number.isFinite));
+    assert.ok(Object.values(dangCua(pl, 1.3, { dung: true, tay: 1 })).every(Number.isFinite));
+  }
+  const a = tronDang({ ...DANG_THANG, goc: 3 }, { ...DANG_THANG, goc: -3 }, 0.02);
+  assert.ok(a.goc > 3 && a.goc < 3.3);
+  const yen = (t) => dangCua(PL(), t, { yen: true });
+  assert.deepEqual(yen(1), yen(2), 'Giảm chuyển động thì không nhấp nhô');
+});
+
+test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết quả', async () => {
+  const { createRenderer } = await import('../src/render/render.mjs');
+  const { loadModules, createWorld } = await import('../src/core/index.mjs');
+  const but = () => new Proxy({ globalAlpha: 1 }, { get: (o, ten) => (ten in o ? o[ten] : () => ({ width: 10, addColorStop() {}, setTransform() {}, data: [] })), set: (o, ten, v) => { o[ten] = v; return true; } });
+  const vai = (width, height) => { const c = but(); return { width, height, addEventListener() {}, getContext: () => c }; };
+  let lan = 0;
+  class May { constructor({ canvas }) { this.domElement = canvas; } setClearColor() {} setSize(w, h) { Object.assign(this.domElement, { width: w, height: h }); } render() { lan++; } }
+  const bay = async (bat) => {
+    const w = await createWorld(docJson('../ban-giao/greybox-web/greybox-map.json'), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
+    if (bat) w.ctx.render.nhanVat = await taoNhanVat({ makeCanvas: vai, thuVien: async () => ({ ...T, WebGLRenderer: May }) });
+    const r = createRenderer(vai(1920, 1080), w.ctx, { makeCanvas: vai, images: null });
+    for (let i = 0; i < 150; i++) {
+      w.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40, brake: i > 130 });
+      r.draw({ camera: w.ctx.camera, player: { ...w.ctx.player }, hazards: w.ctx.hazards, time: i / 50, dt: 1 / 50 });
+    }
+    return JSON.stringify([w.ctx.player, w.ctx.trip, w.ctx.tick, w.ctx.rng.next()]);
+  };
+  const tat = await bay(false);
+  assert.equal(lan, 0);
+  assert.equal(await bay(true), tat);
+  assert.equal(lan, 150, 'mỗi khung dựng một lần');
+});
+
+test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {
+  const canhBao = console.warn;
+  console.warn = () => {};
+  try {
+    const nv = await taoNhanVat({ makeCanvas: () => ({ addEventListener() {}, getContext: () => null }), thuVien: async () => ({ WebGLRenderer: class { constructor() { throw new Error('không WebGL'); } } }) });
+    assert.equal(nv, null);
+  } finally { console.warn = canhBao; }
+  assert.equal(veNguoi({ render: { nhanVat: null } }, {}, createCamera(), PL(), 0), false);
+  assert.equal(veNguoi({ render: { imageMode: 'khoi', nhanVat: { ve: () => true } } }, {}, createCamera(), PL(), 0), false);
+});
+
+test('chọn nhân vật được lưu, giá trị lạ thì về Việt', () => {
+  const o = {};
+  const kho = { getItem: (i) => o[i] ?? null, setItem: (i, v) => { o[i] = v; } };
+  napCaiDat(kho);
+  assert.equal(nhanVat(), 'viet');
+  datCaiDat({ nhanVat: 'niamh' });
+  napCaiDat(kho);
+  assert.equal(nhanVat(), 'niamh');
+  o['novent.caidat'] = '{"nhanVat":"jonas"}';
+  napCaiDat(kho);
+  assert.equal(nhanVat(), 'viet');
+  napCaiDat(null);
+});

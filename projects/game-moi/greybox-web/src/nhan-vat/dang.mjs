@@ -1,0 +1,65 @@
+// Dáng theo trạng thái người chơi. Chỉ đọc, không đổi mô phỏng. Góc tính bằng radian.
+const gioi = (v, a, b) => Math.min(b, Math.max(a, v));
+
+// Hướng trên map (x, z) sang góc quay của model: trục Z của game ngược với three.js.
+export const gocMat = (fx, fz) => Math.atan2(fx, -fz);
+
+// pl: ctx.player hoặc người ở cảng. dung: đứng trên sàn (cảng), không lơ lửng. yen: bật Giảm chuyển động.
+export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
+  const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
+  const goc = gocMat(pl.faceX ?? 1, pl.faceZ ?? 0);
+  const nhip = yen ? 0 : Math.sin(time * 1.9);
+  const nhip2 = yen ? 0 : Math.sin(time * 1.3 + 1);
+  if (dung) {
+    const buoc = yen || v < 0.2 ? 0 : Math.sin(time * 11) * 0.45;
+    return { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -buoc * 0.7 - tay * 1.1, vaiT: buoc * 0.7 - tay * 1.1, khuyu: -0.15 - tay * 0.5, hongP: buoc, hongT: -buoc, goiP: Math.max(0, -buoc) * 1.2, goiT: Math.max(0, buoc) * 1.2, dang: 0, run: 0 };
+  }
+  const nhanh = pl.dashing ? 1 : gioi(v / 6, 0, 1);
+  const lamViec = pl.hold ? 1 : 0;
+  const ngat = pl.mode === 'suffocating';
+  const choang = pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0;
+  // Nghiêng về phía đang bay, tính theo hướng mặt để bay lùi thì ngả lưng.
+  const huongNga = v > 0.05 ? gocMat(pl.vx, pl.vz) - goc : 0;
+  const nga = choang ? 0.25 : nhanh * (pl.dashing ? 0.75 : 0.42);
+  const toi = Math.cos(huongNga) * nhanh;
+  return {
+    goc, nga, huongNga, nang: nhip * 0.018,
+    vaiP: ngat ? -2.2 : -0.25 - lamViec * 1.15 + toi * 0.5 + nhip2 * 0.06,
+    vaiT: ngat ? -2.2 : -0.1 - lamViec * 1.15 + toi * 0.6 - nhip2 * 0.06,
+    khuyu: ngat ? -1.5 : -0.35 - lamViec * 0.35,
+    hongP: -0.22 + toi * 0.45 + nhip * 0.05, hongT: 0.08 + toi * 0.4 - nhip * 0.05,
+    goiP: 0.5 - toi * 0.15, goiT: 0.3 + toi * 0.1,
+    dang: choang ? 0.7 : 0.12, run: ngat && !yen ? Math.sin(time * 26) * 0.04 : 0,
+  };
+}
+
+// Kéo dáng cũ về dáng mới cho mượt. Góc mặt đi đường ngắn nhất.
+export function tronDang(cu, moi, dt) {
+  if (!cu) return { ...moi };
+  const ra = {};
+  const k = 1 - Math.exp(-10 * dt);
+  const kMat = 1 - Math.exp(-22 * dt);
+  for (const [ten, v] of Object.entries(moi)) {
+    if (ten === 'goc' || ten === 'huongNga') {
+      const d = Math.atan2(Math.sin(v - cu[ten]), Math.cos(v - cu[ten]));
+      ra[ten] = cu[ten] + d * (ten === 'goc' ? kMat : k);
+    } else ra[ten] = cu[ten] + (v - cu[ten]) * k;
+  }
+  return ra;
+}
+
+export function datDang({ khop, tayNghi }, d) {
+  khop.xoay.rotation.y = d.goc;
+  khop.xoay.position.y = d.nang;
+  khop.xoay.rotation.z = d.run;
+  // Ngả quanh trục nằm ngang vuông góc với hướng ngả.
+  const s2 = Math.sin(d.nga / 2);
+  khop.nga.quaternion.set(s2 * Math.cos(d.huongNga), 0, -s2 * Math.sin(d.huongNga), Math.cos(d.nga / 2));
+  for (const [ten, s] of [['T', 1], ['P', -1]]) {
+    khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * (tayNghi + d.dang));
+    khop[`khuyu${ten}`].rotation.x = d.khuyu;
+    khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, s * d.dang * 0.35);
+    khop[`goi${ten}`].rotation.x = d[`goi${ten}`];
+  }
+}
+export const DANG_THANG = { goc: 0, nga: 0, huongNga: 0, nang: 0, vaiP: 0, vaiT: 0, khuyu: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, run: 0 };

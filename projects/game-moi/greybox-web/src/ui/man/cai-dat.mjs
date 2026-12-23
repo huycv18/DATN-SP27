@@ -1,7 +1,7 @@
-// UI-51 Cài đặt. Bản web chưa có âm và chưa đổi phím, nên chỉ có cỡ giao diện và giảm chuyển động.
+// UI-51 Cài đặt. Bản web chưa có âm và chưa đổi phím, nên chỉ có cỡ giao diện, giảm chuyển động và chọn nhân vật để xem (N đổi nhanh).
 import { el, nut } from '../bo.mjs';
 import { bienCss } from '../mau.mjs';
-import { CO_GIAO_DIEN } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, NHAN_VAT } from '../../data/cai-dat.mjs';
 import { hop, hangSo, laFocus, nutDong } from './chung.mjs';
 
 export const id = 'cai-dat';
@@ -41,12 +41,13 @@ export function dung(mo, lam = {}) {
         chon('Tắt', !mo.giamChuyenDong, () => lam.chonGiam?.(false), 'giam-tat'),
         chon('Bật', mo.giamChuyenDong, () => lam.chonGiam?.(true), 'giam-bat'),
       ])),
+      hangSo('Nhân vật (phím N)', nhom(NHAN_VAT.map(([ma, ten]) => chon(ten, mo.nhanVat === ma, () => lam.chonNguoi?.(ma), `nguoi-${ma}`)))),
     ],
     chan: [nutDong(lam.dongCaiDat, 'Quay lại', true)],
   });
 }
 
 export const mau = {
-  'Mặc định': { coGiaoDien: 1, giamChuyenDong: false },
-  'Chữ to, giảm chuyển động': { coGiaoDien: 1.25, giamChuyenDong: true },
+  'Mặc định': { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet' },
+  'Chữ to, giảm chuyển động': { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'niamh' },
 };

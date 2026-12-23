@@ -13,7 +13,7 @@ Cập nhật 2026-12-23 08:55. Muốn mở lại toàn bộ phiên thì dùng pr
 |---|---|---|
 | Greybox web | Máy chơi đi hết chương 1, HUD mới đã vào, 404 test đạt theo báo cáo của Tech Lead | Lead chơi thử, đếm số Driftlife bắt được mỗi chuyến, báo số khoảng bay F8 |
 | UI FigCraft | Đợt 1 xong: `projects/game-moi/ban-giao/figcraft/` | Lead duyệt, rồi làm trạm, cửa khí, Fabricator, cảng, co-op, menu |
-| Nhân vật | Từ 2026-12-24 theo cặp mới trên main: `art/C/05-nhan-vat/style-citizen-sleeper/`, cách vẽ `art/C/15-style-citizen-sleeper/style-chung.md`. Cặp 2026-12-23 (`art-35`) là bản cũ | Tech Lead đang dựng 3D cho bản web. Art sửa Concept Art v2 theo `projects/game-moi/ban-giao/art/sua-concept-art-v2-dot-1.md` |
+| Nhân vật | Từ 2026-12-24 theo cặp mới trên main: `art/C/05-nhan-vat/style-citizen-sleeper/`, cách vẽ `art/C/15-style-citizen-sleeper/style-chung.md`. Cặp 2026-12-23 (`art-35`) là bản cũ | Bản 3D đã vào greybox web 2026-12-24 (phím N đổi người). Art sửa Concept Art v2 theo `projects/game-moi/ban-giao/art/sua-concept-art-v2-dot-1.md` |
 | Asset map, background, poster | Có khung thử `art/C/06-moi-truong/art-34/ghep-thu.png` | Lead duyệt khung thử, rồi làm hàng loạt. File giao phải tách lớp, sửa được |
 | Logo | Lead chốt: `projects/game-moi/ban-giao/logo/the-novent-logo-lead.png` | Tách nền, gắn màn mở đầu |
 | Thoại 5 cảnh chương 1 | 11 câu PROPOSED trong `cot-truyen.md` | Lead đọc |

@@ -1,0 +1,104 @@
+// Vẽ Việt và Niamh bằng three.js ra canvas riêng rồi đặt vào cảnh 2D như một hình sprite. Đặc tả: NHAN-VAT-3D.md.
+// Không có WebGL thì taoNhanVat trả null, chỗ gọi vẽ trụ như cũ.
+import { taoDoNghe } from './khoi.mjs';
+import { VIEN } from './mau.mjs';
+import { dangCua, tronDang, datDang, DANG_THANG } from './dang.mjs';
+import * as viet from './viet.mjs';
+import * as niamh from './niamh.mjs';
+import { PX_U } from '../core/camera.mjs';
+
+export const NGUOI = { viet, niamh };
+export const TEN = { viet: 'Việt', niamh: 'Niamh' };
+const NUA = 0.85; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
+const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
+const RAD = Math.PI / 180;
+
+export function dungModel(k, id, bo) {
+  const m = NGUOI[id].dung(k, bo);
+  m.khop.goc.scale.setScalar(m.cao);
+  return m;
+}
+
+export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js') }) {
+  let T;
+  let gl;
+  let mat = false;
+  try {
+    T = await thuVien();
+    const canvas = makeCanvas(2, 2);
+    gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mat = true; });
+    canvas.addEventListener('webglcontextrestored', () => { mat = false; });
+  } catch (err) {
+    console.warn(`Không dựng được nhân vật 3D, vẽ trụ: ${err.message}`);
+    return null;
+  }
+  gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
+  gl.setClearColor(0, 0);
+  const k = taoDoNghe(T);
+  const canh = new T.Scene();
+  const ong = new T.OrthographicCamera(-NUA, NUA, NUA, -NUA, 0.1, 20);
+  const kho = new Map();
+  const goc2d = makeCanvas(2, 2);
+  const bong = makeCanvas(2, 2);
+  const ra = makeCanvas(2, 2);
+  let dangCu = null;
+  let lucCu = null;
+
+  const lay = (id, bo) => {
+    const khoa = `${id}|${bo}`;
+    if (!kho.has(khoa)) { kho.set(khoa, dungModel(k, id, bo)); canh.add(kho.get(khoa).khop.goc); }
+    for (const [ten, m] of kho) m.khop.goc.visible = ten === khoa;
+    return kho.get(khoa);
+  };
+
+  // Chụp model ở góc camera của game, thêm viền ngoài. Trả canvas vuông cạnh px, tâm là điểm cao 0,5 u trên đầu trục.
+  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0 }) {
+    const m = lay(id, bo);
+    datDang(m, dang);
+    k.datNgat(ngat);
+    const [a, b] = [yawDeg * RAD, pitchDeg * RAD];
+    // Trục Z của game ngược với three.js.
+    ong.position.set(-Math.sin(a) * Math.cos(b) * 8, 0.5 + Math.sin(b) * 8, Math.cos(a) * Math.cos(b) * 8);
+    ong.up.set(Math.sin(b) * Math.sin(a), Math.cos(b), -Math.sin(b) * Math.cos(a));
+    ong.lookAt(0, 0.5, 0);
+    for (const c of [goc2d, bong, ra]) if (c.width !== px) c.width = c.height = px;
+    if (gl.domElement.width !== px) gl.setSize(px, px, false);
+    gl.render(canh, ong);
+    const g = goc2d.getContext('2d');
+    g.clearRect(0, 0, px, px);
+    g.drawImage(gl.domElement, 0, 0);
+    const s = bong.getContext('2d');
+    s.globalCompositeOperation = 'source-over';
+    s.clearRect(0, 0, px, px);
+    for (let i = 0; i < 12; i++) s.drawImage(goc2d, Math.cos((i * Math.PI) / 6) * vien, Math.sin((i * Math.PI) / 6) * vien);
+    s.globalCompositeOperation = 'source-in';
+    s.fillStyle = VIEN;
+    s.fillRect(0, 0, px, px);
+    const r = ra.getContext('2d');
+    r.clearRect(0, 0, px, px);
+    r.drawImage(bong, 0, 0);
+    r.drawImage(goc2d, 0, 0);
+    return ra;
+  }
+
+  return {
+    chup, DANG_THANG,
+    // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0 } = {}) {
+      if (mat) return false;
+      const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
+      lucCu = time;
+      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay }), dt);
+      const canhMan = NUA * 2 * PX_U * cam.scale();
+      const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
+      const hinh = chup(id, bo, dangCu, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
+      const p = cam.toScreen(pl.x, pl.z, 0.5);
+      const cu = g.globalAlpha;
+      g.globalAlpha = cu * alpha;
+      g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
+      g.globalAlpha = cu;
+      return true;
+    },
+  };
+}
