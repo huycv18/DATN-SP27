@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageFilter
 import khung_c6_v2 as k
 import khung_c1_v2 as k1
 from khung_c6_v2 import C, ch
-from ghep_c6_v2 import HO, MO, NAVY, TRANG, font, nen_phong
+from ghep_c6_v2 import HO, MO, NAVY, TRANG, font
+from ghep_c6_v3 import KHO, nen_phong
 from ghep_c1_v2 import LAM, ch6, nen_c1, nen_c3, vat
 import ghep_c2 as g2
 import ghep_c57 as g5
@@ -69,13 +70,14 @@ def tram():
     dan(to, canh, g2.U, g2.P(0, 0), mat_na(bao(8, 0, 40, 12)))
     dan(to, nen_c3(C / "gen/c3-v2-a-1.png", 3), 60, ch6(-8, -12), mat_na(bao(8, 12, 24, 24)))
     s = g5.phong_c5(False); dan(to, s.im, g5.U, s.p(0, 0), mat_na(bao(26, 12, 40, 24), *(h for h in g5.THEM["c5"] if h[0][1] >= 10.7 or h[0][0] < 26)))
-    c6 = nen_phong(C / "gen/c6-v2-a-1.png"); dan(to, c6, 60, ch6(-40, 0), mat_na(bao(40, 0, 56, 12), *C6))
+    c6 = nen_phong(); dan(to, c6, 60, ch6(-40, 0), mat_na(bao(40, 0, 56, 12), *C6))
+    to.paste(Image.merge("RGB", [c.point(lambda v, h=h: round(v * h)) for c, h in zip(to.split(), (.42, .44, .64))]), mask=mat_na(*D2))      # D2 là cửa thép sẫm như ở tờ C2
     s = g5.phong_c7(False); dan(to, s.im, g5.U, s.p(0, 0), mat_na(bao(56, 0, 64, 24), *g5.THEM["c7"][1:]))
-    dan(to, c6, 60, ch6(-40, 0), mat_na(HOM112)); beacon(to, 34, 4); return to
+    h = vat("ic_slv112_kho_gia_co", rong=round(1.7 * S)); u, v = O(40 + KHO[0], KHO[1]); to.paste(h, (round(u - h.width / 2), round(v - h.height * .56)), h); beacon(to, 34, 4); return to      # kho đứng trước tường thấp của C7
 
 
 C6 = [hop(39.3, .6, 40, 2.6, 1.1), hop(39.3, 9.4, 40, 11.4, 1.1), hop(39.3, 2.6, 40, 3, 1.5), hop(39.3, 9, 40, 9.4, 1.5)]
-HOM112 = hop(53.75, .6, 55.6, 2.1, 1.5)                                     # hòm SLV-112 đứng trước tường thấp của C7
+D2 = [hop(39.37, .6, 39.5, 2.6, 1.1), hop(39.37, 9.4, 39.5, 11.4, 1.1), hop(39.3, 2.6, 40.1, 3, 1.5), hop(39.3, 9, 40.1, 9.4, 1.5)]
 
 # mã, tên, dòng phụ, khu, chỗ nhãn, điểm chỉ
 PH = (("C1", "Cửa khí hỏng", "8 x 12 u, Beacon B1", 1, (60, 1288), (.9, 3, 0)), ("C2", "Hành lang trục", "32 x 12 u, Beacon B3", 1, (1500, 1010), (24, 1.2, 0)),
@@ -99,7 +101,7 @@ def nhan_lon(d, x, y, ten, phu, diem, mau, n=0):
 
 def chu(to):
     d = ImageDraw.Draw(to); d.text((44, 26), "Station Cinder, cả trạm", font=font(44), fill=TRANG); d.text((44, 90), "64 x 24 u, bảy khu và hai khối sập. Tờ bố cục: cửa nào cũng vẽ lúc đã mở, không phải một thời điểm trong game", font=font(23, False), fill=MO)
-    d.text((2516, 40), "Ảnh AI, concept, chưa duyệt", font=font(23, False), fill=MO, anchor="ra")
+    d.text((2516, 40), "Ảnh AI, concept, GDM duyệt 2026-12-24", font=font(23, False), fill=MO, anchor="ra")
     for ma, ten, phu, n, (x, y), p in PH: nhan_lon(d, x, y, f"{ma}. {ten}", phu, O(*p), KHU[n][2], n)
     nhan_lon(d, 60, 980, "Khối sập tây", "8 x 12 u, đặc, không vào được", O(3, 19, 2.4), MO); nhan_lon(d, 960, 230, "Khối sập đông", "16 x 12 u, đặc, không vào được", O(47, 22, 2.4), MO)
     for t, p in CUA:

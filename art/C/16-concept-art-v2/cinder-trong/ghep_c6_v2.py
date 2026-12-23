@@ -97,7 +97,9 @@ def phong(anh):
     to.save(C / "c6-khoang-may-v2.png")
 
 
-def bo_cuc():
+def bo_cuc(tia_=None, KHO=KHO, C7=C7):
+    """tia_: các cặp đầu cáp (a, b) của bản 2, bỏ trống là bản 1 với hai điểm cáp."""
+    dau_cap = [c for t in tia_ for c in t] if tia_ else CAP
     X0, Y0, U, S = 130, 218, 60, 2
     q = lambda x, y: ((X0 + x * U) * S, (Y0 + (12 - y) * U) * S)
     r_ = lambda c, r: (*[a - r * U * S for a in q(*c)], *[a + r * U * S for a in q(*c)])
@@ -133,13 +135,16 @@ def bo_cuc():
             k = i / n; r = (.42 - .22 * k); d.ellipse(r_((LOI[0] + (c[0] - LOI[0]) * k, LOI[1] + (c[1] - LOI[1]) * k), r), fill=TIM)
     d.ellipse(r_(LOI, THAN), fill=TIM, outline=NAVY, width=5); d.ellipse(r_(LOI, .8), fill=HO, outline=NAVY, width=5)
     for c in NEO.values(): d.ellipse(r_(c, .5), fill=(150, 84, 88), outline=NAVY, width=4); d.ellipse(r_(c, .34), outline=BANG, width=12)
-    for c in CAP:
+    for a, b in tia_ or ():
+        d.line((*q(*a), *q(*b)), fill=(92, 118, 176), width=int(.5 * U * S)); d.line((*q(*a), *q(*b)), fill=BANG, width=14); d.line((*q(*a), *q(*b)), fill=(255, 255, 255), width=6)
+        for c in (a, b): d.ellipse(r_(c, .4), fill=(150, 142, 172), outline=NAVY, width=4); d.ellipse(r_(c, .14), fill=(255, 255, 255))
+    for c in () if tia_ else CAP:
         x, y = q(*c); d.line([(x - 10, y - 34), (x + 6, y - 6), (x - 8, y + 4), (x + 12, y + 34)], fill=HO, width=9, joint="curve"); d.ellipse(r_(c, .5), outline=HO, width=4)
     x, y = KHO; d.rectangle((*q(x - .85, y + .65), *q(x + .85, y - .65)), fill=(158, 134, 126), outline=NAVY, width=5)
     # đường bắn từ chỗ đứng
     ban = {k: [n for n, c in NEO.items() if hypot(p[0] - c[0], p[1] - c[1]) <= TETHER] for k, p in DUNG.items()}
     for k, p in DUNG.items():
-        assert hypot(p[0] - 8, p[1] - 6) > QUET and ban[k] and min(hypot(p[0] - c[0], p[1] - c[1]) for c in CAP) > 1.4
+        assert hypot(p[0] - 8, p[1] - 6) > QUET and ban[k] and min(hypot(p[0] - c[0], p[1] - c[1]) for c in dau_cap) > 1.4 and all(abs(p[1] - a[1]) > 1.4 for a, b in tia_ or () if a[0] <= p[0] <= b[0])
         for n in ban[k]:
             c = NEO[n]; L = hypot(c[0] - p[0], c[1] - p[1])
             # đường bắn không được cắt qua thân
@@ -147,14 +152,15 @@ def bo_cuc():
             for i in range(0, 30, 2): d.line([q(*(p[j] + (c[j] - p[j]) * (i + e) / 30 for j in (0, 1))) for e in (0, 1)], fill=TRANG, width=5)
     to = to.resize((1920, 1080), Image.LANCZOS); d = ImageDraw.Draw(to); g = lambda x, y: (X0 + x * U, Y0 + (12 - y) * U)
     chu = lambda x, y, s, co=18, mau=TRANG, anchor="mm", dam=True: d.text(g(x, y), s, font=font(co, dam), fill=mau, anchor=anchor, stroke_width=3, stroke_fill=NAVY)
-    dau(d, "C6. Bố cục trận Scrapmaw, pha 1", "Mặt bằng nhìn thẳng từ trên, bắc ở trên. Một ô lưới là 1 u", "Dựng bằng code, concept, duyệt 2026-12-24")
+    dau(d, "C6. Bố cục trận Scrapmaw, pha 1" + (", bản 2" if tia_ else ""), "Mặt bằng nhìn thẳng từ trên, bắc ở trên. Một ô lưới là 1 u", "Dựng bằng code, concept, GDM duyệt 2026-12-24" if tia_ else "Dựng bằng code, concept, duyệt 2026-12-24")
     for k, p in DUNG.items():
         u, v = g(*p); d.ellipse((u - 19, v - 19, u + 19, v + 19), fill=(242, 107, 29), outline=TRANG, width=3); d.text((u, v), k, font=font(20), fill=TRANG, anchor="mm")
     chu(8, 6, "Lõi", 18); chu(8, 4.6, "thân 2,5 u", 18, MO)
     chu(4.76, 6.25, "Quét", 18); chu(4.76, 5.8, "120 độ", 18); chu(4.76, 5.35, "4 u", 18)
     chu(8.75, 11.35, "Neo bắc (8, 12)", 18, BANG, "lm"); chu(8.75, .6, "Neo nam (8, 0)", 18, BANG, "lm"); chu(15.3, 6.75, "Neo đông (16, 6)", 18, BANG, "rm")
-    chu(3.35, 10.45, "Cáp chập (4, 10)", 18, HO, "rm"); chu(12.7, 2.35, "Cáp chập (12, 2)", 18, HO, "lm")
-    chu(14.7, .38, "SLV-112", 18, MO)
+    if tia_: chu(4, 10.75, "Cáp chập (2, 10) đến (6, 10)", 18, BANG); chu(12, 1.3, "Cáp chập (10, 2) đến (14, 2)", 18, BANG)
+    else: chu(3.35, 10.45, "Cáp chập (4, 10)", 18, HO, "rm"); chu(12.7, 2.35, "Cáp chập (12, 2)", 18, HO, "lm")
+    chu(14.7, .38, "SLV-112", 18, MO) if not tia_ else chu(14.9, 3.9, "SLV-112", 18)
     # số đo
     def do(a, b, s, dx=0, dy=0):
         (x0, y0), (x1, y1) = g(*a), g(*b); x0 += dx; x1 += dx; y0 += dy; y1 += dy; d.line((x0, y0, x1, y1), fill=MO, width=2)
@@ -176,9 +182,9 @@ def bo_cuc():
     dong("Màu trên mặt bằng", 22, dam=True, cach=38)
     for m, s in (((106, 142, 190), f"Bắn được từ hai neo trở lên: {phan(hai):.0f}% sàn"), ((84, 98, 146), f"Bắn được một neo: {phan(mot) - phan(hai):.0f}% sàn"), ((70, 66, 102), f"Ngoài tầm mọi neo: {phan(trong) - phan(mot):.0f}% sàn"), (DO, f"Trong vòng quét 4 u: {100 - phan(trong):.0f}% sàn"), (BANG, "Nét lam đứt: tầm Tether cấp 1, 7 u từ mỗi neo")):
         d.rounded_rectangle((X, y + 2, X + 34, y + 22), 4, fill=m, outline=TRANG, width=1); dong(s, x=X + 48, cach=32)
-    y += 16; dong("Chỗ GDD chưa ghi", 22, dam=True, cach=36)
-    for s in ("Vị trí cửa C7 trên tường đông. Hình đặt Y 8,7 đến 11,3,", "  neo đông giữ ở Y 6 nên không đè cửa", "Chỗ đặt kho SLV-112. Hình đặt (14,7, 1,35)", "Hướng và độ dài tia của hai cáp chập trong phòng này", "Xúc tu căng có chặn người bay qua không. Khe giữa vòng", "  quét và tường ở phía bắc, phía nam chỉ rộng 2 u"): dong(s)
-    print("cột phải kết ở y", y); to.save(C / "c6-bo-cuc-tran.png")
+    if not tia_: y += 16; dong("Chỗ GDD chưa ghi", 22, dam=True, cach=36)
+    for s in () if tia_ else ("Vị trí cửa C7 trên tường đông. Hình đặt Y 8,7 đến 11,3,", "  neo đông giữ ở Y 6 nên không đè cửa", "Chỗ đặt kho SLV-112. Hình đặt (14,7, 1,35)", "Hướng và độ dài tia của hai cáp chập trong phòng này", "Xúc tu căng có chặn người bay qua không. Khe giữa vòng", "  quét và tường ở phía bắc, phía nam chỉ rộng 2 u"): dong(s)
+    print("cột phải kết ở y", y); to.save(C / f"c6-bo-cuc-tran{'-v2' if tia_ else ''}.png")
 
 
 if __name__ == "__main__":

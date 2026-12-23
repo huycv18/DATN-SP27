@@ -44,7 +44,7 @@ Trạng thái: Lead duyệt 2026-12-24, đã sửa hai lỗi Lead nêu: vá đ�
 - Vành neo trên ảnh lệch khung 0,18 u (bắc), 0,22 u (đông), 0,38 u (nam). Ngưỡng 0,5 u.
 - Chạy lại, chỉ cần Pillow: `khung_c6_v2.py` dựng khung, prompt ở `prompt/p-c6-v2.txt`, ref là `khung/c6-v2.png`, `khung/c6-v2-ref-quai.png`, `gen/c6-a-1.png`. `do_c6_v2.py gen/c6-v2-a-1.png` đo neo, `ghep_c6_v2.py gen/c6-v2-a-1.png` ghép hai tờ.
 - Còn sai: bóng người vẽ ngang tầm mắt, chờ dáng xiên 45 độ.
-- GDD chưa ghi, hình tự đặt: vị trí cửa C7 (Y 8,7 đến 11,3), chỗ đặt SLV-112 (14,7, 1,35). Chưa có số: hướng và độ dài tia hai cáp chập, xúc tu căng có chặn người không.
+- Bản 2 vẽ trước khi GDD có số cho cửa C7, kho SLV-112, tia cáp chập và luật xúc tu. Số đúng ở mục C6 bản 3.
 
 ## C1 bản 2 và tờ ba khu (ART-39 chặng 2, 2026-12-24)
 
@@ -94,24 +94,48 @@ Trạng thái: GDM duyệt 2026-12-24, giữ trụ cắm nguồn cạnh D1.
 
 ## C5, C7, C3 bản 3 và tờ cả trạm (ART-45, 2026-12-24)
 
-Trạng thái: chưa duyệt, chờ Art Lead soi.
+Trạng thái: GDM duyệt 2026-12-24, đã sửa theo ba điều GDM quyết ở mục dưới.
 
 | Tờ | Gồm | Lượt sinh |
 |---|---|---|
 | `c5-ngu-dong-phai.png` | Phòng 14 x 12 u, D1 mở nhìn từ trong, buồng của Linh, buồng tắt (M2), hòm BPR-112, vách sập C4, Việt 1 u, ô cỡ thật | 1/4, ảnh AI |
 | `c7-khoang-lai.png` | Phòng 8 x 24 u, cửa từ C6 mở, bàn lái, hai ghế (một đổ), cửa sổ mũi, khe M3, khe V1, B2, hòm SLV-111, Việt 1 u, ô cỡ thật | 2/4, ảnh AI |
-| `c3-ngu-dong-v3.png` | C3 bản 2 thay hòm nâu bằng `ic_slv111_hom_seed.png`, dài 1,1 u, ánh lọt khe nứt C4 đổi sang hổ phách | 0, bằng code |
+| `c3-ngu-dong-v3.png` | C3 bản 2 thay hòm nâu bằng `ic_slv111_hom_seed.png`, dài 1,1 u, ánh lọt khe nứt C4 xanh ngọc, Việt nhìn xiên 45 độ thay bóng đen | 0, bằng code |
 | `cinder-bay-khu.png` | Cả trạm 64 x 24 u, 2560x1440, 28,5 px mỗi u, hai khối sập, tên khu, tên cửa, thứ tự ba khu | 0, ghép bằng code |
 
 - C7 lượt 1 vẽ ghế như khối hộp, lượt 2 vẽ lại riêng hai ghế. Hai trụ cửa C7 hạ về màu thép sẫm bằng code cho khớp cửa ở C6.
-- Buồng của Linh (`vat_buong.py`): lấy buồng chạy đã duyệt ở C3, đổi đèn sang hổ phách, ghép hình Linh đã duyệt ở `../nguoi/nam-buong-ingrid-linh.png` vào sau kính. Không sinh ảnh.
-- Màu đèn đã chốt (Art Lead báo 2026-12-24): đèn trong xác tàu hổ phách, thưa, có cái tắt. Đèn trắng sáng đều chỉ cho trạm Ember. Đã áp: khe nứt C4, buồng Linh, đèn tường C7 (Y 20,5 sáng, Y 3 tắt, vẽ bằng code). C5 không thêm đèn tường để buồng Linh là chỗ sáng chính.
+- Buồng của Linh (`vat_buong.py`): lấy buồng chạy đã duyệt ở C3, giữ đèn xanh ngọc, ghép hình Linh đã duyệt ở `../nguoi/nam-buong-ingrid-linh.png` vào sau kính. Không sinh ảnh.
+- Màu đèn đã chốt (Art Lead báo 2026-12-24): đèn trong xác tàu hổ phách, thưa, có cái tắt. Đèn trắng sáng đều chỉ cho trạm Ember. Đã áp: trụ nguồn D1, đèn tường C7 (Y 20,5 sáng, Y 3 tắt, vẽ bằng code). C5 không thêm đèn tường để buồng Linh là chỗ sáng chính.
 - Đo lại bằng máy (`do()` trong `ghep_c57.py`, ngưỡng 0,3 u): C5 lệch tối đa 0,15 u, C7 0,08 u. Độ khớp nét 0,28 tới 0,70, thấp nhất ở trụ trái D1, chỗ đó đã soi thêm bằng nét khung chồng. Vật ghép bằng code đúng tọa độ khung 05.
 - Tờ cả trạm vẽ mọi cửa lúc đã mở nên không phải một thời điểm trong game: Scrapmaw còn sống mà cửa C7 đã mở. Tường thấp của phòng sau che tường cao của phòng trước, nên chân bám trên tường đông C6 và cửa C7 đóng không thấy ở tờ này.
 - Chạy lại: `khung_c57.py` dựng khung, prompt ở `prompt/p-c5.txt`, `prompt/p-c7.txt`, `prompt/p-c7-ghe.txt`, `gen45.sh` sinh ảnh, `ghep_c57.py` ghép C5 và C7, `ghep_bay_khu.py` ghép cả trạm. C3 bản 3: gọi `c3(gen/c3-v2-a-1.png, 3)` trong `ghep_c1_v2.py`.
 - GDD chưa ghi, hình tự đặt: cửa sổ mũi ở tường đông C7, bàn lái ở (62,9, 13), hình máy liên lạc ở M3, đế tròn ở V1, chỗ ba tấm sập nhô vào C5.
 
-Cần GDM trả lời:
+GDM quyết 2026-12-24 (luật trong GDD ở commit `cc98713`), đã sửa bằng code, không sinh ảnh:
 
-1. Buồng của Ingrid ở C3 (đã duyệt) vẫn sáng xanh ngọc. Luật đèn hổ phách có áp cho đèn buồng ngủ đông không? Đang giữ nguyên.
-2. V1 ở (58, 10) nằm đúng giữa lối vào cửa C6, cách cửa 2 u. Đế vẽ rộng 1 u nên còn lối hai bên. Có dời lệch khỏi trục cửa không?
+1. Buồng còn chạy luôn đèn xanh ngọc. Đổi ở C5, khe C4 của C3 bản 3, tờ cả trạm, `../nguoi/nam-buong-ingrid-linh.png` (cả hai buồng).
+2. Khe V1 dời từ (58, 10) sang (58, 13). Cách ghế đổ 1,3 u trên màn, không phải dời ghế.
+3. Tia Cáp chập trắng lam, mỗi cáp đủ hai đầu. Làm ở C6 bản 3 dưới đây.
+4. Cánh và trụ D2 ở tờ cả trạm đổi sang thép sẫm cho khớp tờ C2.
+
+## C6 bản 3 (2026-12-24)
+
+Trạng thái: GDM duyệt 2026-12-24, đã dời kho theo điều kiện duyệt (luật ở commit `e6bda4e`). Bản 2 giữ nguyên.
+
+| Tờ | Gồm | Lượt sinh |
+|---|---|---|
+| `c6-khoang-may-v3.png` | Hai Cáp chập đủ hai đầu và tia (42, 10) đến (46, 10), (50, 2) đến (54, 2). Kho theo hình `ic_slv112_kho_gia_co.png`, tâm (54,9, 3,9), dài 1,7 u. Bỏ hai đoạn cáp đen và tia vàng | 0, bằng code |
+| `c6-bo-cuc-tran-v2.png` | Mặt bằng trận với hai tia và kho theo số trên, cửa C7 Y 8,5 đến 11,5 | 0, bằng code |
+
+Khoảng hở quanh kho, đo bằng `do_de()`, đè là script dừng:
+
+| Kho với | Trên hình | Trên mặt sàn |
+|---|---|---|
+| Đầu cáp (54, 2) | 0,45 u | 0,85 u |
+| Neo đông | 0,50 u | 0,57 u |
+| Xúc tu đông | 1,49 u | 1,03 u |
+
+- GDM quyết: tia và đầu cáp không chặn Tether hay đạn, chỉ gây hại cho người và Driftlife trong tia. Xúc tu căng không chặn người bay qua, không chặn Tether.
+- GDM quyết: đèn xanh ngọc chỉ cho buồng còn chạy có người bên trong. Buồng đang mở ở Ember giữ đèn kem.
+- Cửa C7 trong hình phòng vẫn vẽ 2,6 u, GDD và tờ mặt bằng là 3 u.
+- `ghep_c6_v3.py` ghép và đo, `va_anh.py` lấp chỗ bỏ vật cũ bằng mảng tường, sàn bên cạnh.
