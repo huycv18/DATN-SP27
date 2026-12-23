@@ -1,11 +1,11 @@
 # Bàn giao các đợt còn lại của bộ Concept Art v2 (2026-12-24)
 
-**Đợt 1 và 2 đã duyệt và có trên `main`. Còn ba đợt chưa ai nhận.** File này đủ để người hoặc phiên khác làm tiếp mà không cần lịch sử chat.
+**Đợt 1 và 2 artist đã duyệt và có trên `main`. Lead duyệt đợt 1 kèm danh sách sửa, đợt 2 chờ Lead xem. Còn ba đợt chưa ai nhận.** File này đủ để người hoặc phiên khác làm tiếp mà không cần lịch sử chat.
 
 | Đợt | Việc | Vẽ mới | Chờ gì |
 |---|---|---|---|
-| 3 | Trang web tổng hợp | Không | Không chờ, làm được ngay |
-| 4 | Cảng và buồng ngủ đông, Scrapmaw, dáng Niamh và dáng cầm trang bị, UI và poster | Có | Riêng logo và nền poster chờ artist chọn |
+| 3 | Sửa đợt 1 theo Lead (làm trước), trang web tổng hợp | Ít | Mặt thường của Niamh chờ artist đồng ý |
+| 4 | Scrapmaw và trạng thái Driftlife, Cảng và buồng ngủ đông, dáng nhân vật, UI và poster | Có | Riêng logo và nền poster chờ artist chọn |
 | 5 | Sửa lỗi nhỏ trước khi làm asset | Ít | Vài chỗ chờ Lead chốt GDD |
 
 Chia đợt như trên là đề xuất của phiên điều hành, artist đổi được.
@@ -15,7 +15,8 @@ Chia đợt như trên là đề xuất của phiên điều hành, artist đổ
 1. `ke-hoach.md` cùng thư mục: nguồn nào quyết việc gì, luật chung, danh sách đợt 1 và 2.
 2. `../15-style-citizen-sleeper/style-chung.md`: cách vẽ đã chốt.
 3. Bốn hình nhân vật trong `../05-nhan-vat/style-citizen-sleeper/`: `viet-ngoai-d5-mau.png`, `niamh-ngoai-d10.png`, `viet-trong-d5-mau.png`, `niamh-trong-d6-mau.png`. Không đổi mặt, dáng, trang phục, màu.
-4. `ghi-chu.md` trong thư mục của phần mình: prompt, cách dựng lại, lỗi còn lại.
+4. `projects/game-moi/ban-giao/art/sua-concept-art-v2-dot-1.md` (gốc repo): danh sách sửa của Lead. File này thắng bản bàn giao khi hai bên khác nhau.
+5. `ghi-chu.md` trong thư mục của phần mình: prompt, cách dựng lại, lỗi còn lại.
 
 ## Đã xong, dùng làm mốc
 
@@ -30,7 +31,24 @@ Chia đợt như trên là đề xuất của phiên điều hành, artist đổ
 | `cinder-trong/` | `cinder-ba-khu.png`, `c1-cua-khi.png`, `c3-ngu-dong.png`, `c6-khoang-may.png` |
 | `icon-vat-pham/` | `to-k19-icon-1920x1080.png`, `to-k19-quy-tac-1920x1080.png`, `to-k04-vat-ke-chuyen-1920x1080.png` |
 
-## Đợt 3: trang web tổng hợp
+## Đợt 3A: sửa đợt 1 theo danh sách của Lead
+
+| Tờ | Sửa gì | Mức |
+|---|---|---|
+| `tram/04-cat-mai-v2.png` | Tắt đèn ba buồng ngủ đông đóng, chỉ buồng mở còn sáng. Soát cả `ember-canh/` vì vẽ theo tờ này | **Trước khi sản xuất** |
+| `tram/04-cat-mai-v2.png` | Xưởng, Khoang neo, Liên lạc hỏng rõ hơn mà vẫn chừa lối đi. Cảng: Van làm mát, Fabricator, Máy nén ba dáng khác hẳn, quầy ba chỗ. Liên lạc thêm quầy Shop | Nên |
+| `driftlife/to-3-scrapmaw.png` | Pha 2 đổi thân đỏ về tím xám như pha 1. Thêm tờ bố cục phòng 16 x 12 u, vị trí neo theo danh sách của Lead | Nên |
+| `driftlife/to-1-bon-driftlife.png`, `to-2-dang-bao-don.png` | Lúc bình thường: bỏ đèn vàng, càng đỏ của Sting Krill và mắt đỏ của Arc Eel. Skitter Ray có đầu và mắt rõ ở một phía | Nên |
+| `nhan-vat/bieu-cam-hai-nguoi.png` | Mặt thường của Niamh: mày hơi nhíu. **Artist đã chốt mày ngang, phải hỏi artist trước khi sửa** | Nên |
+| `tram/01-dang-vo-v1.png` | Đèn xác Cinder từ xanh lục sang hổ phách hoặc trắng | Nhỏ |
+| `nhan-vat/turnaround-viet.png`, `turnaround-niamh.png` | Ghi "Việt 1,0 u" và "Niamh 0,80 u" lên tờ | Nhỏ |
+| `trang-bi/gp_plasma_tether.png` | GDM đề xuất bỏ bình kính trên lưng súng, artist chọn | Nhỏ |
+
+Ưu tiên sửa bằng code. Đổi màu, tắt đèn, thêm chữ không cần lượt sinh ảnh. Sửa Skitter Ray thì sửa luôn bản sáng `vanh-dai/skitter-ray-sang.png`, đây là bản đang dùng.
+
+## Đợt 3B: trang web tổng hợp
+
+Dựng khung trang được ngay, tờ nào ở 3A sửa xong thì thay ảnh.
 
 | Mục | Nội dung |
 |---|---|
@@ -53,15 +71,21 @@ Chia đợt như trên là đề xuất của phiên điều hành, artist đổ
 
 Hình khối vách và ánh sáng lấy theo `ember-canh/sf3-ember-da-sua-v1.png`. Luật ở `projects/game-moi/gdd/he-thong/tram-va-cang.md`. Kích thước phòng GDD chưa chốt (TBD-20, TBD-24), ghi là đề xuất.
 
-### 4B. Scrapmaw (ghi vào `driftlife/`)
+### 4B. Scrapmaw và Driftlife (ghi vào `driftlife/`), làm trước trong đợt 4
 
 | Dáng | Phải có |
 |---|---|
+| Pha 1, neo rạn và neo đứt | Nhìn là biết neo nào còn, neo nào sắp vỡ. Boss không có thanh HP nên đây là cách duy nhất để đọc trận |
+| Pha 1, quét xúc tu | Nón 120 độ, tầm 4 u quanh tổ |
+| Chuyển pha | Neo thứ ba vỡ, con vật rời tổ |
 | Pha 2, vỏ ngực đóng | Lớp vỏ che kín lõi yếu. Đặt cạnh dáng mở ngực đã có thì thấy ngay lúc nào bắn được |
 | Pha 2, báo trước lao húc | Thu mình lấy đà 1 giây, màu báo đòn theo `combat-driftlife.md` mục 7 |
 | Pha 2, đang lao | Lao thẳng 5 u, ngực vẫn đóng |
+| Lõi vỡ | Con vật bị hạ |
 
-Cả ba phải cùng một con với `scrapmaw-pha2-v1-1.png`: 4 xúc tu móc, 2 vòng răng, lõi lam băng. Lõi của phòng là vật khác, không nối dây vào nó (LOCKED D-GDD-07). Luật trận ở `projects/game-moi/gdd/he-thong/combat-driftlife.md`, luật 66 tới 72.
+Các dáng pha 2 phải cùng một con với `scrapmaw-pha2-v1-1.png`: 4 xúc tu móc, 2 vòng răng, lõi lam băng, nhưng thân tím xám theo 3A. Lõi của phòng là vật khác, không nối dây vào nó (LOCKED D-GDD-07). Luật trận ở `projects/game-moi/gdd/he-thong/combat-driftlife.md`, luật 66 tới 72.
+
+Sau Scrapmaw, Lead cần trạng thái của cả bốn loài Driftlife: cảnh giác, tê liệt, bị bắt, chết, ba mức thương tích.
 
 Nếu còn lượt: tờ tô đen pha 1 đang là một khối, cho xúc tu neo dài và căng hơn.
 
@@ -71,6 +95,8 @@ Nếu còn lượt: tờ tô đen pha 1 đang là một khối, cho xúc tu neo 
 |---|---|
 | Niamh bước đi | Đồ trong trạm, giữ eo, hông, tóc đuôi ngựa như hình chốt |
 | Việt và Niamh cầm trang bị | Nắm thật trong tay, đồ ngoài không gian. Rifle cầm hai tay. Tờ trang bị đang ghép món vào bàn tay mở |
+| Biểu cảm đau, sợ và ngạt, mệt, ngạc nhiên | Cả hai người, nối vào `nhan-vat/bieu-cam-hai-nguoi.png`. Lead cần cho MVP |
+| Biến thể bộ đồ bậc 0 và 1, trang bị cấp 2 | Làm cuối, theo `ho-so-nhan-vat.md` và `vat-pham.md` |
 
 Dáng bay đã có ở `vanh-dai/bay-v1-1.png`, dùng lại, không vẽ mới.
 
@@ -105,6 +131,8 @@ Danh sách đủ nằm ở mục lỗi trong từng `ghi-chu.md`.
 
 | Việc | Ai | Đề xuất |
 |---|---|---|
+| Mặt thường của Niamh: artist chốt mày ngang, Lead và GDD theo mày hơi nhíu | Artist, rồi báo Lead | Mày hơi nhíu, vì khớp bốn hình đã chốt |
+| Đợt 2 dùng làm chuẩn được chưa | Lead xem | Duyệt |
 | Logo pop art: mẫu 1, 2 hay 3, và cỡ chấm (`../12-nhan-dien/logo/popart/to-popart-cham-nho.png`) | Artist | Chưa có |
 | Nền poster tím hay ấm | Artist | Chưa có |
 | Tranh Vành đai ngoài nhiều đổ nát hơn luật map mới | Lead xem | Giữ, vì là tranh minh họa, không phải map chơi |
