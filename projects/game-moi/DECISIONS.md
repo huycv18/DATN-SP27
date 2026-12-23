@@ -732,3 +732,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ### 2026-12-23 - Chốt màu Niamh, dáng Việt
 
 - Lead ở phiên Art Lead: "Chốt màu Niamh", "Dáng được rồi" (Việt), "Đai, túi, balo dùng màu đen đi" (cả hai). Hình và mã màu: `art/C/05-nhan-vat/art-31/`. Màu Việt chờ Lead xem.
+
+### 2026-12-23 - Chốt cặp Việt và Niamh
+
+- Lead ở phiên Art Lead: "Chốt cặp này", gồm màu và nét manga. Style nhân vật đã xong, dùng làm mẫu cho asset map, background, poster. Luật nét: `art/projects/the-novent/luat-di-net.md`.
+- Hình ở `art/C/05-nhan-vat/art-35/`, chỉ có trên laptop G15.

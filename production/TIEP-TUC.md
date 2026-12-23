@@ -13,8 +13,8 @@ Cập nhật 2026-12-23 08:55. Muốn mở lại toàn bộ phiên thì dùng pr
 |---|---|---|
 | Greybox web | Máy chơi đi hết chương 1, HUD mới đã vào, 404 test đạt theo báo cáo của Tech Lead | Lead chơi thử, đếm số Driftlife bắt được mỗi chuyến, báo số khoảng bay F8 |
 | UI FigCraft | Đợt 1 xong: `projects/game-moi/ban-giao/figcraft/` | Lead duyệt, rồi làm trạm, cửa khí, Fabricator, cảng, co-op, menu |
-| Nhân vật | Niamh chốt màu, Việt chốt dáng. Phiên tô màu Việt bị dừng giữa chừng | Tô xong Việt, Lead chốt cặp |
-| Asset map, background, poster | Bản thử bị dừng giữa chừng | Làm sau khi chốt cặp. File giao phải tách lớp, sửa được |
+| Nhân vật | Lead chốt cặp Việt, Niamh cả màu và nét. Hình: `art/C/05-nhan-vat/art-35/`, chỉ có trên laptop G15 | Bản EVA, đội mũ và hình dựng 3D |
+| Asset map, background, poster | Có khung thử `art/C/06-moi-truong/art-34/ghep-thu.png` | Lead duyệt khung thử, rồi làm hàng loạt. File giao phải tách lớp, sửa được |
 | Logo | Lead chốt: `projects/game-moi/ban-giao/logo/the-novent-logo-lead.png` | Tách nền, gắn màn mở đầu |
 | Thoại 5 cảnh chương 1 | 11 câu PROPOSED trong `cot-truyen.md` | Lead đọc |
 | Google Sheet | Chưa dán các sửa đổi ngày 23/12 | Gom một lượt, xin Lead trước |

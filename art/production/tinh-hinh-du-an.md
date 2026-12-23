@@ -6,6 +6,27 @@ Cập nhật 2026-12-02, Art Leader soạn từ lịch sử commit và tài li�
 
 **Kết luận:** Phòng đã chốt scope Concept Art đợt 1 (15 mục, 35,7 ngày công cộng turnaround chưa ước). Đã duyệt một phần K02, K03, K08, K09, K14, K16 và mặt bằng K18. Ngày 2026-12-02 người dùng chốt bản v6 làm mẫu style, rồi mở gen concept đợt 1 song song bằng 7 phiên, trừ SF1 đến SF3 vì còn chờ chốt camera (`ke-hoach-concept-art.md` mục 8d). Còn phải chốt PO và camera. Hướng người dùng đang theo (isometric, nhân vật 3D, khoảng 7 đầu) khác các điều Lead đã chốt.
 
+
+## 0. Trạng thái 2026-12-23, đọc mục này trước khi nhận việc
+
+Ghi để đổi tài khoản không mất việc. Chi tiết quyết định ở `DECISIONS.md`, bảng việc ở `BACKLOG.md` (ART-26 đến ART-35). Chưa commit gì. Nhiều ảnh nằm trong `.gitignore`, chỉ có trên laptop G15.
+
+| Việc | Trạng thái | File | Bước tiếp |
+|---|---|---|---|
+| Niamh, màu | Lead chốt ("Chốt màu Niamh") | `C/05-nhan-vat/art-31/niamh.png`, `.psd`, `.pcraft` | Gom file nguồn cuối theo `quy-cach-file-giao.md`, xóa một chấm đen dưới nét ở lọn tóc trái |
+| Niamh, nét manga | Lead duyệt lượt 2 ("Đủ") | `C/05-nhan-vat/art-35/niamh/niamh-manga-2.png`, `net-manga-2.vectorcraft` | Dùng làm chuẩn |
+| Việt, màu | Lead chốt ("Chốt cặp này") | `C/05-nhan-vat/art-33/viet.png`, `.psd`, `.vectorcraft`, `cap.png` | Gom file nguồn cuối |
+| Việt, nét manga | Lead chốt ("Chốt cặp này") | `C/05-nhan-vat/art-35/viet/`, `art-35/cap-manga.png` | Khi gom file nguồn thì bỏ các vạch ngắn cũ không có điểm neo ở đùi, ống quần, mũi ủng |
+| Map thử (ART-34) | Có khung thử, đang dừng, chờ Lead duyệt | `C/06-moi-truong/art-34/ghep-thu.png`, `giao/`, `nguon/` | Kiểm mở lại file gốc ENV-03, ENV-07. Nền trời dùng bản b |
+| Map hàng loạt | Chưa mở | `projects/game-moi/ban-giao/art/object-nen-va-map.md` | Sau khi Lead duyệt map thử. Mỗi lúc một phiên |
+| Poster (ART-30) | Dừng ở ba phác | `C/12-poster/` | Sau map. Dùng logo của Lead, cần file logo lớn hơn |
+| Logo | Lead chốt bản của Lead | `C/08-ui-art/logo/lead/the-novent-logo.png` | Đã giao Tech Lead |
+| Hình ba góc để dựng 3D (ART-26) | Chưa vẽ | `projects/the-novent/yeu-cau-art-26-hinh-dung-3d.md` | Mở được, làm Việt trước, có bản đội mũ |
+
+**Luật đang dùng:** `projects/the-novent/luat-di-net.md` (nét), `brief-art-28-vong-2.md` (tô), `huong-style-moi.md` mục Vật thể cấu trúc (map), `quy-cach-file-giao.md` (file giao).
+
+**Cách làm Lead đã nói:** Art Lead không tự vẽ, chỉ giao và soi. Vẽ bằng VectorCraft, PhotoCraft, không gen thẳng làm hình giao. Có ảnh là gửi Lead xem. Tiết kiệm token: một phiên vẽ một lúc, mỗi bản tự soi một lần.
+
 ## 1. Game trong 5 dòng
 
 | | |

@@ -1,5 +1,7 @@
 # Brief ART-35 - Thử thêm nét manga cho Niamh và Việt (slug: the-novent)
 
+> **2026-12-23:** Lead trả bản đầu ("đi nét không có nguyên lý gì vậy"). Bảng chỗ đi nét và phần gạch bóng dưới đây hết hiệu lực, dùng `luat-di-net.md`.
+
 Người giao: Art Leader, 2026-12-23. Niamh: phiên `art-canh-mau`. Việt: phiên `art-viet`.
 Lead: "thêm một số line managa vào xem". Đây là bản thử. Bản đã chốt giữ nguyên, nét mới nằm ở lớp riêng `net-manga`, bật tắt được.
 

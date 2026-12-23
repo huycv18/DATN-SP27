@@ -106,14 +106,14 @@ Nhân dạng để art dựng (khớp `cot-truyen.md` khối GD-079, GD-079 Lead
 
 | Mã | Tên, quốc gia | Giới tính, tuổi | Da | Tóc | Nét mặt khi bình thường |
 |---|---|---|---|---|---|
-| PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Sáng ngả vàng nhạt | Đen, dài ngang vai, búi gọn dưới mũ | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
+| PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Ngăm nhẹ (`#D9B096`) | Đen ánh xanh (`#1F2B63`), dài ngang vai, búi gọn dưới mũ | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
 | PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Sáng | Nâu rối, râu lún phún | Mắt hiền sau kính, hơi gù khi nghe, gật chậm |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Sáng | Đen ngắn bồng | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác |
 | PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng có tàn nhang | Cam (`#C0451C`), sprite đuôi thấp gọn trong mũ, chân dung tóc rất dài | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
 
 Cả bốn dùng chung rig, chung chỉ số, chung kỹ năng. Ngoại hình ở bảng trên chỉ là hình, không chi tiết nào gợi vai gameplay.
 
-Trong trạm: nhân vật không mặc bộ đồ ngoài, mặc đồ trạm lấy màu slot làm màu chính, phần còn lại là tông tối cùng họ màu (Niamh áo hồng quần mận, Việt họ cam). Không mặc trắng, để nhìn là biết đang ở trong hay ngoài (Lead 2026-12-23). Mặt thấy rõ nên cần biểu cảm đầy đủ. Lead chốt màu Niamh và dáng Việt 2026-12-23: cả hai mặc áo khoác lửng và ủng màu slot, ký hiệu slot rỗng trên ngực, đồ trong tối cùng họ màu, găng tối. Đai, túi, balo của cả hai màu đen (`#2B2D3A`). Việt xắn tay áo, tóc xanh đen túm sau gáy, màu còn chờ Lead xem. Bảng mã: `art/C/05-nhan-vat/art-31/ghi-chu.md`.
+Trong trạm: nhân vật không mặc bộ đồ ngoài, mặc đồ trạm lấy màu slot làm màu chính, phần còn lại là tông tối cùng họ màu (Niamh áo hồng quần mận, Việt họ cam). Không mặc trắng, để nhìn là biết đang ở trong hay ngoài (Lead 2026-12-23). Mặt thấy rõ nên cần biểu cảm đầy đủ. Lead chốt màu Niamh và dáng Việt 2026-12-23: cả hai mặc áo khoác lửng và ủng màu slot, ký hiệu slot rỗng trên ngực, đồ trong tối cùng họ màu, găng tối. Đai, túi, balo của cả hai màu đen (`#2B2D3A`). Việt xắn tay áo, tóc xanh đen túm sau gáy, đồ trong xám xanh. Lead chốt cặp cả màu và nét manga 2026-12-23. Bảng mã: `art-31/ghi-chu.md`, `art-33/ghi-chu.md` trong `art/C/05-nhan-vat/` (chỉ có trên laptop G15).
 
 Biểu cảm cần có (8, mặt thấy trong trạm và qua tấm kính mũ ngoài không gian): bình thường, vui, lo, đau (trúng đòn), sợ và ngạt, mệt, quyết tâm, ngạc nhiên. Cảm xúc phụ cho emote: vẫy, ngón cái (hai emote MVP).
 
