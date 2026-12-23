@@ -2,9 +2,11 @@
 import { test, assert, gan, docJson } from './khung.mjs';
 import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
-import { dungModel, taoNhanVat, NGUOI, TEN } from '../src/nhan-vat/index.mjs';
+import { existsSync } from 'node:fs';
+import DO from '../src/nhan-vat/so-do.mjs';
+import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
-import { veNguoi } from '../src/render/nguoi.mjs';
+import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
 
@@ -25,6 +27,14 @@ test('hai người, hai bộ đồ: đúng chiều cao, chân ở sàn, không s
   assert.equal(NGUOI.viet.cao, 1);
   assert.equal(NGUOI.niamh.cao, 0.8);
   assert.deepEqual(NHAN_VAT.map(([id, ten]) => [id, ten]), Object.entries(TEN));
+});
+
+test('hình phủ có đủ file, mọi mảnh nằm trong hình', () => {
+  for (const id of Object.keys(NGUOI)) for (const bo of ['ngoai', 'tram']) {
+    const ten = HINH(id, bo);
+    assert.ok(existsSync(new URL(`../anh/nhan-vat/${ten}.webp`, import.meta.url)), ten);
+    for (const b of [...DO[ten].boPhan, ...(DO[ten].khan ? [DO[ten].khan] : [])]) for (const o of Object.values(b.uv)) assert.ok(o.length === 4 && o.every((v) => v >= 0 && v <= 1) && o[0] <= o[2] && o[1] <= o[3], `${ten} ${b.ten}`);
+  }
 });
 
 test('mặt model quay đúng hướng nhìn, khi trục Z của game ngược với three.js', () => {
@@ -70,7 +80,7 @@ test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết qu�
   class May { constructor({ canvas }) { this.domElement = canvas; } setClearColor() {} setSize(w, h) { Object.assign(this.domElement, { width: w, height: h }); } render() { lan++; } }
   const bay = async (bat) => {
     const w = await createWorld(docJson('../ban-giao/greybox-web/greybox-map.json'), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
-    if (bat) w.ctx.render.nhanVat = await taoNhanVat({ makeCanvas: vai, thuVien: async () => ({ ...T, WebGLRenderer: May }) });
+    if (bat) w.ctx.render.nhanVat = await taoNhanVat({ makeCanvas: vai, thuVien: async () => ({ ...T, WebGLRenderer: May }), napAnh: async () => null });
     const r = createRenderer(vai(1920, 1080), w.ctx, { makeCanvas: vai, images: null });
     for (let i = 0; i < 150; i++) {
       w.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40, brake: i > 130 });
@@ -90,6 +100,8 @@ test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {
   try {
     const nv = await taoNhanVat({ makeCanvas: () => ({ addEventListener() {}, getContext: () => null }), thuVien: async () => ({ WebGLRenderer: class { constructor() { throw new Error('không WebGL'); } } }) });
     assert.equal(nv, null);
+    const thieu = await taoNhanVat({ makeCanvas: () => ({ addEventListener() {} }), thuVien: async () => ({ WebGLRenderer: class {} }), napAnh: async () => { throw new Error('thiếu hình'); } });
+    assert.equal(thieu, null, 'thiếu hình phủ cũng vẽ trụ');
   } finally { console.warn = canhBao; }
   assert.equal(veNguoi({ render: { nhanVat: null } }, {}, createCamera(), PL(), 0), false);
   assert.equal(veNguoi({ render: { imageMode: 'khoi', nhanVat: { ve: () => true } } }, {}, createCamera(), PL(), 0), false);
@@ -103,8 +115,10 @@ test('chọn nhân vật được lưu, giá trị lạ thì về Việt', () =>
   datCaiDat({ nhanVat: 'niamh' });
   napCaiDat(kho);
   assert.equal(nhanVat(), 'niamh');
+  assert.equal(mauNguoi(), '#D6309B', 'vòng chân và vạch ngắm theo màu Niamh');
   o['novent.caidat'] = '{"nhanVat":"jonas"}';
   napCaiDat(kho);
   assert.equal(nhanVat(), 'viet');
+  assert.equal(mauNguoi(), '#F26B1D');
   napCaiDat(null);
 });

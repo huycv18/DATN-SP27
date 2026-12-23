@@ -48,7 +48,7 @@ export function tronDang(cu, moi, dt) {
   return ra;
 }
 
-export function datDang({ khop, tayNghi }, d) {
+export function datDang({ khop }, d) {
   khop.xoay.rotation.y = d.goc;
   khop.xoay.position.y = d.nang;
   khop.xoay.rotation.z = d.run;
@@ -56,7 +56,7 @@ export function datDang({ khop, tayNghi }, d) {
   const s2 = Math.sin(d.nga / 2);
   khop.nga.quaternion.set(s2 * Math.cos(d.huongNga), 0, -s2 * Math.sin(d.huongNga), Math.cos(d.nga / 2));
   for (const [ten, s] of [['T', 1], ['P', -1]]) {
-    khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * (tayNghi + d.dang));
+    khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * d.dang);
     khop[`khuyu${ten}`].rotation.x = d.khuyu;
     khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, s * d.dang * 0.35);
     khop[`goi${ten}`].rotation.x = d[`goi${ten}`];

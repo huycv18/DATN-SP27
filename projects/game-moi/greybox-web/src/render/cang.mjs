@@ -8,7 +8,7 @@ import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
-import { veNguoi, coModel } from './nguoi.mjs';
+import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 
 const PORT_SIZE = 7.5; // cỡ khung cố định, không theo Camera.Size hay cỡ người chơi chỉnh: đủ ba tàu và thẻ đơn cạnh tàu
 const FLOOR = '#2A3454';
@@ -129,7 +129,7 @@ export function drawPort(g, baseCam, ctx, time) {
     if (quayLung) hang();
     if (!veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, tay: t.hand ? 1 : 0 })) cylinder(g, cam, me.x, me.z, 0.4, 1, MAU.player);
     const [a, b] = [truoc(model ? 0.4 : 0), truoc(0.8)].map((p) => cam.toScreen(p.x, p.z, model ? 0.05 : 1));
-    g.strokeStyle = '#F26B1D';
+    g.strokeStyle = mauNguoi();
     g.lineWidth = 5;
     g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
     if (!quayLung) hang();
