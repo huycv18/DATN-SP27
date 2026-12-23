@@ -114,3 +114,25 @@ Vị trí Y của hai cửa GDD chưa ghi, đặt quanh Y = 6 và ghi ra. Ít m�
 | `cinder-ba-khu-v2.png` | Ghép bằng code từ C1 v2, C3 cũ, C6 v2. Ba phòng cùng một tỉ lệ u, nên C1 hẹp bằng nửa. Câu "Ba khu mở lần lượt theo truyện" đổi thành "Ba trong bảy phòng" |
 
 C3 giữ hình cũ, hướng cửa và vách sập đang đúng. C3 còn người cỡ cũ và dáng bát giác, ghi vào mục lỗi còn lại.
+
+## Chặng 2b: vẽ lại C3
+
+Lead 2026-12-24: "Duyệt, vẽ lại C3". C1 bản 2 và tờ ba khu bản 2 đã duyệt. C3 vẽ lại cho cùng kiểu với C1 và C6. Cách làm và giới hạn như chặng 1, kế thừa script đã có.
+
+Trước hết sửa nhỏ C1 bằng code: kéo màu mép tường bớt vàng cho khớp C6. Đổi nhãn C1 thành "Ảnh AI, concept, duyệt 2026-12-24".
+
+**C3, gốc tọa độ ở góc tây nam của phòng** (tính từ `map.md` dòng 785, trừ đi góc phòng (8, 12)):
+
+| Thứ | Vị trí | Ghi chú |
+|---|---|---|
+| Phòng | 16 x 12 | Chữ nhật, cùng tường với C6 |
+| Buồng Ingrid, còn chạy | (8, 3) | Nằm ngang, dài 2 u, rộng 0,9, cao 0,8 (`object-nen-va-map.md` ENV-51). Thiết kế "Còn chạy" ở `tram/02-buong-ngu-dong-v1.png`, người trong kính chỉ là bóng mờ sau sương |
+| Buồng đã tắt, khe M1 | (12, 3) | Cùng cỡ. Thiết kế "Hòm" ở tờ trên: tấm che kín, không đèn, có thẻ tên STY-601 để trống chữ |
+| Nhật ký trạm, khe M4 | (4, 8) | Bệ máy có sổ STY-101, lấy PNG như tờ cũ |
+| Lối xuống hành lang C2 | tường nam, X từ 2 đến 5 | Mép dưới phải. Có khung cửa rõ, cùng kiểu khung ở C1 |
+| Vách sập C4 | tường đông, mép trên phải | Khối rắn chặn kín, không đi qua được, có một khe nứt lọt ánh đèn xanh ngọc từ buồng của Linh |
+| Hòm SLV-111 | GDD chưa đặt chỗ | Sát tường bắc, không chắn đường. Ghi ra để báo GDM |
+
+Phòng rộng và ít đồ là đúng ý. Nơi sáng nhất là buồng của Ingrid, rồi tới khe nứt ở C4. Vách sập gọn một khối, không rải mảnh ra sàn. Không vẽ người, chỉ một bóng đen 1 u đứng cạnh buồng để so cỡ.
+
+**Giao, ghi vào `cinder-trong/`:** `c3-ngu-dong-v2.png` (tối đa 4 lượt sinh), rồi ghép lại `cinder-ba-khu-v2.png` với C3 mới, bỏ câu "hình cũ, đồ vật còn to quá tỉ lệ".
