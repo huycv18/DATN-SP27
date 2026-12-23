@@ -40,7 +40,7 @@ Người dùng: "đẩy xong thì mở luôn đợt 2 nhé".
 
 Người dùng duyệt đợt 2 ngày 2026-12-24.
 
-Việc còn lại: trang web tổng hợp, Scrapmaw đóng vỏ ngực và lao húc, dáng bước của Niamh, vẽ lại phòng Cảng chữ U và buồng ngủ đông nằm, đổi nhân vật cũ trong UI và poster.
+Việc còn lại chia ba đợt, bàn giao ở `ban-giao-dot-con-lai.md`.
 
 ## Cách làm
 
