@@ -1,14 +1,14 @@
 // Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3). Chỗ gắn vào game: NOI.md.
-// Trạm có mặt phẳng XZ riêng, gốc ở giữa tranh. Tranh vẽ đúng phép chiếu 45, 45 của game ở cỡ khung 6,5.
+// Trạm có mặt phẳng XZ riêng, gốc ở giữa tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
 import { O, NX, NY, SAN_HONG, SAN_DA_SUA, VONG } from './du-lieu.mjs';
 
-export const CO_TRANH = 6.5; // cỡ khung lúc Art vẽ: 83 px cho 1 u
-const TAM = 1; // u, đứng cách chỗ E chừng này thì hiện lời nhắc
-const VE_CANG = 1190; // px tranh: đi trong hành lang qua khỏi chỗ này là vào cảng
-const DAY_HANH_LANG = 650; // px tranh: dưới mức này là khoang liên lạc, không phải hành lang
+export const PX_U_TRANH = 55;
+export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung thấy vừa hết tranh
+const TAM = 83 / PX_U_TRANH; // u, đứng cách chỗ E chừng này (83 px tranh, U1.3) thì hiện lời nhắc
+const CHUA_HUD = 100; // px màn: khung được lên quá mép trên của tranh chừng này, để phòng trên cùng không nằm dưới HUD
 const tranh = createCamera({ size: CO_TRANH });
 export const sangTranh = (p) => tranh.toScreen(p.x, p.z);
 export const tuTranh = (x, y) => tranh.toWorld(x, y);
@@ -22,7 +22,7 @@ export const PHONG = {
   KH06: { kh: 'KH06', e: [1200, 665], bang: [1165, 610], chu: 'Mua hàng', sua: 'Sửa Liên lạc' },
   KH04: { kh: 'KH04', e: [965, 870], bang: [955, 700], sua: 'Sửa Khoang neo' },
   ENG1: { kh: 'KH13', e: [450, 830], bang: [455, 664], sua: 'Sửa Động cơ' },
-  KH07: { kh: 'KH07', e: [1190, 555], bang: [1540, 390], sua: 'Sửa Cảng' },
+  KH07: { kh: 'KH07', e: [1190, 555], bang: [1540, 390], chu: 'Vào cảng', sua: 'Sửa Cảng' },
 };
 // Chỗ đứng là PROPOSED, GDD chỉ ghi tên phòng.
 export const NPC = {
@@ -131,22 +131,21 @@ const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, duo
 function keoKhung(t, ctx) {
   const { cam } = t;
   cam.size = param(ctx, 'Camera.Size', 5.7);
-  // Tâm khung không ra xa hơn mép tranh. Tranh nhỏ hơn màn thì đứng giữa.
+  // Tâm khung không ra xa hơn mép tranh, trừ phần chừa cho HUD ở trên. Tranh nhỏ hơn màn thì đứng giữa.
   const nua = (co) => Math.max(0, (co / 2) * (1 - cam.size / CO_TRANH));
   const p = sangTranh(cam);
-  const giu = (v, co) => Math.max(co / 2 - nua(co), Math.min(co / 2 + nua(co), v));
-  Object.assign(cam, tuTranh(giu(p.x, SCREEN_W), giu(p.y, SCREEN_H)));
+  const giu = (v, co, them = 0) => Math.max(co / 2 - nua(co) - them, Math.min(co / 2 + nua(co), v));
+  Object.assign(cam, tuTranh(giu(p.x, SCREEN_W), giu(p.y, SCREEN_H, (CHUA_HUD * cam.size) / CO_TRANH)));
 }
 
 function vaoTram(ctx, st) {
   // Ván mới hay vừa nạp bản lưu thì dậy ở Buồng ngủ đông.
   const cho = PHONG[(st.game === ctx.game && st.tu) || 'ngu'].e;
-  const t = { x: 0, z: 0, faceX: Math.SQRT1_2, faceZ: -Math.SQRT1_2, cam: createCamera(), phong: null, tro: null, prompt: null, trongCang: false };
+  const t = { x: 0, z: 0, faceX: Math.SQRT1_2, faceZ: -Math.SQRT1_2, cam: createCamera(), phong: null, tro: null, prompt: null };
   st.game = ctx.game;
   st.tu = null;
   capNhatSan(ctx, st);
-  // Từ cảng về thì đứng trong hành lang, lùi khỏi vạch để không bị đưa ra cảng lại.
-  dat(t, ganNhat(st.san, cho[0] - (cho === PHONG.KH07.e ? 40 : 0), cho[1]));
+  dat(t, ganNhat(st.san, ...cho));
   st.keo = createFollow(t.cam);
   st.keo.snap(t.x, t.z);
   keoKhung(t, ctx);
@@ -213,9 +212,7 @@ export function toiPhong(ctx, id) {
   const t = ctx.tram;
   if (!t || !PHONG[id]) return false;
   const p = sangTranh(t);
-  const [ex, ey] = PHONG[id].e;
-  // Cảng đã sửa thì đi hẳn qua vạch để sang cảng.
-  const duong = timDuong(st.san, [p.x, p.y], ganNhat(st.san, id === 'KH07' ? VE_CANG + 6 : ex, ey));
+  const duong = timDuong(st.san, [p.x, p.y], ganNhat(st.san, ...PHONG[id].e));
   if (!duong) return false;
   Object.assign(t, { duong, dich: id });
   return true;
@@ -223,16 +220,15 @@ export function toiPhong(ctx, id) {
 
 export const coNguoi = (g, ma) => !!g.milestones[NPC[ma].moc];
 
-// Lời nhắc: chỗ E của phòng, hoặc người đứng gần hơn.
+// Lời nhắc ở chỗ E gần nhất. "Nói chuyện" chưa có câu thoại nên chưa hiện (GDM 2026-12-25).
 function loiNhac(g, p) {
   let tot = null;
   let d = TAM;
-  const xet = (loai, id, [x, y], chu) => {
-    const v = xa(p.x, p.y, x, y);
-    if (chu && v <= d) { d = v; tot = { loai, id, chu }; }
-  };
-  for (const id of MA) xet('phong', id, PHONG[id].e, chay(g, id) ? PHONG[id].chu : PHONG[id].sua);
-  for (const ma of Object.keys(NPC)) if (coNguoi(g, ma)) xet('noi', ma, NPC[ma].cho, 'Nói chuyện');
+  for (const id of MA) {
+    const chu = chay(g, id) ? PHONG[id].chu : PHONG[id].sua;
+    const v = xa(p.x, p.y, ...PHONG[id].e);
+    if (chu && v <= d) { d = v; tot = { id, chu }; }
+  }
   return tot;
 }
 
@@ -289,11 +285,7 @@ export function step(ctx, dt) {
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
   t.prompt = loiNhac(g, p);
-  // Cảng đã sửa: bước qua vạch thì báo một lần, quay lại hành lang rồi mới báo tiếp.
-  const trongCang = p.x >= VE_CANG && p.y < DAY_HANH_LANG;
-  if (trongCang && !t.trongCang && chay(g, 'KH07')) ctx.events.emit('tram:mo', { id: 'KH07' });
-  t.trongCang = trongCang;
-  if (input.interact && t.prompt) ctx.events.emit(t.prompt.loai === 'noi' ? 'tram:noi' : 'tram:mo', { id: t.prompt.id });
+  if (input.interact && t.prompt) ctx.events.emit('tram:mo', { id: t.prompt.id });
 
   st.keo.update(t.x, t.z, dt);
   keoKhung(t, ctx);
