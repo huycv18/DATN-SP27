@@ -852,7 +852,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-24: UX và UI theo Concept Art
 
 - Lead: "Dựa trên Concept Art, hãy triển khai thiết kế UX và UI game". Brief: `briefs/dot25-ux-ui-theo-concept-art.md`.
-- GDM chọn hướng (PROPOSED): bố cục theo D-UI-01 "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ đồ của Việt và Niamh: khung trắng ngà, viền mực, đường may, nút cam. Thay khung navy phẳng trên bản web.
+- **Lead: "Duyệt hướng này"** sau khi xem HUD, bộ khung nút, ba mức Oxy và tranh màn trạm ở `art/C/18-ui/`. Hướng LOCKED, tọa độ và cỡ PROPOSED.
+- Hướng: bố cục theo D-UI-01 "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ đồ của Việt và Niamh: khung trắng ngà, viền mực, đường may, nút cam. Thay khung navy phẳng trên bản web.
 - Màn trạm dùng tranh mặt cắt Station Ember thay lưới thẻ. World Map dựng trên tranh map.
 - Năm màn mẫu trước, rồi mọi màn MVP. Màn mở đầu và kết chương căn trái theo đề nghị của Art Lead.
 
