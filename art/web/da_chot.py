@@ -26,7 +26,7 @@ NHOM = [
     ]),
     ("phan-dien", "Phản diện", [
         ("cao", "Daskel, dáng chính", "Trùm phản diện, cao 2,00 u. Mặt nạ nhẵn nửa lục nửa đen, giáp vai lưỡi dao, áo choàng loang từ tối xuống trắng. Áo dài cài chéo cùng kiểu Maro, cấp cao hơn: viền lục, đai tấm, tà nhiều mũi.", G + "gen/daskel-chot-1.png"),
-        ("cao", "Maro lộ mặt, dáng chính", "Gián điệp của Daskel, cao 1,80 u. Áo dài cài chéo trơn, lục chỉ ở cổ và huy hiệu, tay cầm áo cải trang vừa cởi.", G + "gen/maro-lm-nhe-3.png"),
+        ("cao", "Maro lộ mặt, dáng chính", "Gián điệp của Daskel, cao 1,80 u. Áo dài cài chéo trơn, lục chỉ ở cổ và huy hiệu, tay cầm áo cải trang vừa cởi.", G + "gen/maro-lm-nhe-4.png"),
         ("", "Daskel, bốn góc", "", G + "turnaround-daskel-v5.png"),
         ("", "Daskel, năm biểu cảm", "Mặt nạ chỉ nứt khi cuồng tín.", G + "bieu-cam-daskel-v5.png"),
         ("cao", "Maro cải trang, dáng chính", "Giả làm thương nhân, cao 1,70 u. Lưng gù, đầu nhỏ, khúm núm, áo mận chín, cổ quạt xám ngọc.", G + "gen/maro-mau-c-1.png"),
