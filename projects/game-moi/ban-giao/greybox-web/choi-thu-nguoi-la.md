@@ -48,7 +48,7 @@ Không hỏi "bạn có thích không". Câu đó ai cũng trả lời có.
 
 ## Hai con số cần người thật trả lời
 
-Bản để mời: commit `83b90da`. Máy chơi đi hết chương không lỗi, không kẹt, nhưng có hai chỗ lệch với tài liệu:
+Bản để mời: commit `88b06d4`, máy chơi chạy trọn chương ở `83b90da`, sau đó chỉ đổi màu vùng đòn. Máy chơi đi hết chương không lỗi, không kẹt, nhưng có hai chỗ lệch với tài liệu:
 
 | Chỗ | Máy chơi | Tài liệu | Ghi gì |
 |---|---|---|---|
