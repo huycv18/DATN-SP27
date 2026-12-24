@@ -17,6 +17,8 @@
 
 ## Việc của nhánh `feature/artist`
 
+**2026-12-24: Huy, qua người dùng, giao thêm Việt và Niamh.** Cách chia phần, thứ tự và đề bài: `de-bai-chinh-nguoi-va-quai.md`. Thư mục `nhan-vat/` chỉ sửa sau khi Huy xác nhận ngừng sửa bên `main`.
+
 Hình đang có đã duyệt ở mức concept, chỉnh trên nền đó, không vẽ lại từ đầu.
 
 | Hình | Chỗ cần chỉnh |
