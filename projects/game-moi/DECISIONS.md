@@ -897,3 +897,11 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead xem hình so hai hướng, chốt: **"Xoay chéo đi nhé"** (LOCKED). Thay "Ngang màn như UI-40" ngày 2026-12-20. Sửa G54, `ky-thuat.md` luật 43, P-GDM-04, tab Customer.
 - Vì sao: cùng góc nhìn với các phòng khác và ngoài map, nhân vật 3D đứng không bị lệch góc. Đổi lại đường từ máy ra dock đi chéo, phải chơi thử lúc đông khách.
 - Sàn cảng 15 x 10 u xoay chéo cao khoảng 1.120 px, quá một màn. Thu còn 13 x 8 u (PROPOSED), giữ camera 6,5. Quãng đi ngắn lại thì xem lại nhịp tàu đến.
+
+## 2026-12-24: Góp ý của Lead sau khi chơi Demo, đợt 26
+
+- Lead muốn: mọi vật dập dềnh nhờ một lớp môi trường chung rồi chỉnh riêng từng vật, nhân vật có thêm dáng khi bay, đứng, tấn công, sinh vật chậm lại, đông sinh vật và tài nguyên hơn. Lead hỏi sinh vật bị bắn, bị kéo có chậm lại không.
+- Trả lời từ code: bị kéo có chậm (một mức cố định), bị bắn và yếu máu thì không. GDM thêm cả hai để thử.
+- Số thử và chia việc: `briefs/dot26-song-dong.md`. Mọi số PROPOSED, Lead chơi rồi mới sửa GDD.
+- GDM hiểu "các đối tác" là thương nhân, nên tàu ở dock cũng dập dềnh.
+- Mở khóa Demo cho đợt này. Bản mời người lạ chơi thử lùi tới khi đợt 26 xong.
