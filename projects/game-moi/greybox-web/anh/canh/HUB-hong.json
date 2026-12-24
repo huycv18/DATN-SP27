@@ -1,6 +1,162 @@
 {
  "images": {
-  "HUB-hong|sang|000|Đèn ngoài vách": {
+  "HUB-hong|sang|000|Máng sàn chập chờn 1 (chớp 3)": {
+   "type": "room",
+   "file": "canh/HUB-hong/83d0c4bd8de9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    705.21,
+    -346
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 1
+  },
+  "HUB-hong|sang|001|Máng sàn chập chờn 2 (chớp 5)": {
+   "type": "room",
+   "file": "canh/HUB-hong/efa4ff61ada4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    590.21,
+    -240
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 2
+  },
+  "HUB-hong|sang|002|Sơ đồ trạm lập lòe (chớp 4)": {
+   "type": "room",
+   "file": "canh/HUB-hong/afc93ed15a30.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    508.21,
+    452
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 3
+  },
+  "HUB-hong|sang|003|Hơi rò (chạy 2)": {
+   "type": "room",
+   "file": "canh/HUB-hong/118379717507.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    643.21,
+    319
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "nhip": [
+    4,
+    5,
+    2
+   ],
+   "mon": 4
+  },
+  "HUB-hong|sang|004|Hơi rò (chạy 2)": {
+   "type": "room",
+   "file": "canh/HUB-hong/236b3afeed89.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    645.21,
+    323
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "nhip": [
+    3,
+    5,
+    2
+   ],
+   "mon": 4
+  },
+  "HUB-hong|sang|005|Hơi rò (chạy 2)": {
+   "type": "room",
+   "file": "canh/HUB-hong/ffc1b129f033.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    641.21,
+    325
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "nhip": [
+    2,
+    5,
+    2
+   ],
+   "mon": 4
+  },
+  "HUB-hong|sang|006|Hơi rò (chạy 2)": {
+   "type": "room",
+   "file": "canh/HUB-hong/87e7d9dc59c2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    646.21,
+    324
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "nhip": [
+    1,
+    5,
+    2
+   ],
+   "mon": 4
+  },
+  "HUB-hong|sang|007|Hơi rò (chạy 2)": {
+   "type": "room",
+   "file": "canh/HUB-hong/06952ae58761.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    645.21,
+    322
+   ],
+   "room": "HUB-hong",
+   "lop": "sang",
+   "nhip": [
+    0,
+    5,
+    2
+   ],
+   "mon": 4
+  },
+  "HUB-hong|sang|008|Đèn ngoài vách": {
    "type": "room",
    "file": "canh/HUB-hong/4a4a3a59346c.webp",
    "pxPerU": 108,
@@ -14,11 +170,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 1
+   "mon": 5
   },
-  "HUB-hong|sang|001|Đèn sàn và vách": {
+  "HUB-hong|sang|009|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/HUB-hong/cb0f83e52d53.webp",
+   "file": "canh/HUB-hong/22aea789f1a3.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -30,9 +186,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 2
+   "mon": 6
   },
-  "HUB-hong|sang|002|Đèn bảng khóa cửa đông": {
+  "HUB-hong|sang|010|Đèn bảng khóa cửa đông": {
    "type": "room",
    "file": "canh/HUB-hong/b5b48770c3e3.webp",
    "pxPerU": 108,
@@ -46,11 +202,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 3
+   "mon": 7
   },
-  "HUB-hong|sang|003|Đèn máy thở của trạm": {
+  "HUB-hong|sang|011|Đèn máy thở của trạm": {
    "type": "room",
-   "file": "canh/HUB-hong/5a0ee0621a29.webp",
+   "file": "canh/HUB-hong/d6cb86a401dc.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -62,9 +218,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 4
+   "mon": 8
   },
-  "HUB-hong|sang|004|Đèn vách trạng thái": {
+  "HUB-hong|sang|012|Đèn vách trạng thái": {
    "type": "room",
    "file": "canh/HUB-hong/420c7781b6b2.webp",
    "pxPerU": 108,
@@ -78,9 +234,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 5
+   "mon": 9
   },
-  "HUB-hong|sang|005|Đèn ống vòng trên cửa KH01": {
+  "HUB-hong|sang|013|Đèn ống vòng trên cửa KH01": {
    "type": "room",
    "file": "canh/HUB-hong/c53a209f4d78.webp",
    "pxPerU": 108,
@@ -94,11 +250,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 6
+   "mon": 10
   },
-  "HUB-hong|sang|006|Đèn bàn holo": {
+  "HUB-hong|sang|014|Đèn bàn holo": {
    "type": "room",
-   "file": "canh/HUB-hong/bd39bad560bb.webp",
+   "file": "canh/HUB-hong/df8c96d995ba.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -110,9 +266,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 7
+   "mon": 11
   },
-  "HUB-hong|sang|007|Đèn ghế 2": {
+  "HUB-hong|sang|015|Đèn ghế 2": {
    "type": "room",
    "file": "canh/HUB-hong/b782c4e629c8.webp",
    "pxPerU": 108,
@@ -126,9 +282,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 8
+   "mon": 12
   },
-  "HUB-hong|sang|008|Đèn ghế 1": {
+  "HUB-hong|sang|016|Đèn ghế 1": {
    "type": "room",
    "file": "canh/HUB-hong/bb61857ed290.webp",
    "pxPerU": 108,
@@ -142,11 +298,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 9
+   "mon": 13
   },
-  "HUB-hong|sang|009|Đèn trạm drone": {
+  "HUB-hong|sang|017|Đèn trạm drone": {
    "type": "room",
-   "file": "canh/HUB-hong/8ddf7bc0e119.webp",
+   "file": "canh/HUB-hong/5eecd9516f29.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -158,9 +314,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 10
+   "mon": 14
   },
-  "HUB-hong|sang|010|Đèn máy chủ": {
+  "HUB-hong|sang|018|Đèn máy chủ": {
    "type": "room",
    "file": "canh/HUB-hong/379276b69584.webp",
    "pxPerU": 108,
@@ -174,25 +330,25 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 11
+   "mon": 15
   },
-  "HUB-hong|sang|011|Đèn bàn điều phối": {
+  "HUB-hong|sang|019|Đèn bàn điều phối": {
    "type": "room",
-   "file": "canh/HUB-hong/ca4bb56c18f1.webp",
+   "file": "canh/HUB-hong/ef43768c8850.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    208.21,
+    211.21,
     -157
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 12
+   "mon": 16
   },
-  "HUB-hong|sang|012|Đèn trụ bắc lối sang Cảng": {
+  "HUB-hong|sang|020|Đèn trụ bắc lối sang Cảng": {
    "type": "room",
    "file": "canh/HUB-hong/884d6f482467.webp",
    "pxPerU": 108,
@@ -206,9 +362,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 13
+   "mon": 17
   },
-  "HUB-hong|sang|013|Đèn vách nam lối sang Cảng": {
+  "HUB-hong|sang|021|Đèn vách nam lối sang Cảng": {
    "type": "room",
    "file": "canh/HUB-hong/ddb89d008e13.webp",
    "pxPerU": 108,
@@ -222,9 +378,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 14
+   "mon": 18
   },
-  "HUB-hong|sang|014|Đèn vách tây": {
+  "HUB-hong|sang|022|Đèn vách tây": {
    "type": "room",
    "file": "canh/HUB-hong/ff868d65a41b.webp",
    "pxPerU": 108,
@@ -238,9 +394,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 15
+   "mon": 19
   },
-  "HUB-hong|sang|015|Đèn vách thấp tây nam": {
+  "HUB-hong|sang|023|Đèn vách thấp tây nam": {
    "type": "room",
    "file": "canh/HUB-hong/ac02d1acb7dc.webp",
    "pxPerU": 108,
@@ -254,9 +410,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 16
+   "mon": 20
   },
-  "HUB-hong|sang|016|Đèn trụ cửa phía đông": {
+  "HUB-hong|sang|024|Đèn trụ cửa phía đông": {
    "type": "room",
    "file": "canh/HUB-hong/a92929549ac7.webp",
    "pxPerU": 108,
@@ -270,9 +426,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 17
+   "mon": 21
   },
-  "HUB-hong|sang|017|Đèn trụ cửa Liên lạc": {
+  "HUB-hong|sang|025|Đèn trụ cửa Liên lạc": {
    "type": "room",
    "file": "canh/HUB-hong/033e00fe0476.webp",
    "pxPerU": 108,
@@ -286,9 +442,9 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 18
+   "mon": 22
   },
-  "HUB-hong|sang|018|Đèn trụ cửa Khoang neo": {
+  "HUB-hong|sang|026|Đèn trụ cửa Khoang neo": {
    "type": "room",
    "file": "canh/HUB-hong/cc3be3c307eb.webp",
    "pxPerU": 108,
@@ -302,11 +458,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 19
+   "mon": 23
   },
-  "HUB-hong|sang|019|Đèn vách nam": {
+  "HUB-hong|sang|027|Đèn vách nam": {
    "type": "room",
-   "file": "canh/HUB-hong/899719784ec7.webp",
+   "file": "canh/HUB-hong/005c43fa60f9.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -318,11 +474,11 @@
    ],
    "room": "HUB-hong",
    "lop": "sang",
-   "mon": 20
+   "mon": 24
   },
-  "HUB-hong|L1|020|Vách nam [4,6x0,4 cao 0,9]": {
+  "HUB-hong|L1|028|Vách nam [4,6x0,4 cao 0,9]": {
    "type": "room",
-   "file": "canh/HUB-hong/ae6cd49a2124.webp",
+   "file": "canh/HUB-hong/8ac0beb4662e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -334,7 +490,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 21,
+   "mon": 25,
    "foot": [
     [
      -9.37,
@@ -355,7 +511,7 @@
    ],
    "h": 0.9
   },
-  "HUB-hong|L1|021|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]": {
+  "HUB-hong|L1|029|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]": {
    "type": "room",
    "file": "canh/HUB-hong/2cea3c4f8e6c.webp",
    "pxPerU": 108,
@@ -369,7 +525,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 22,
+   "mon": 26,
    "foot": [
     [
      -9.48,
@@ -390,7 +546,7 @@
    ],
    "h": 1.4
   },
-  "HUB-hong|L1|022|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]": {
+  "HUB-hong|L1|030|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]": {
    "type": "room",
    "file": "canh/HUB-hong/ddf710765537.webp",
    "pxPerU": 108,
@@ -404,7 +560,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 23,
+   "mon": 27,
    "foot": [
     [
      -4.44,
@@ -425,7 +581,7 @@
    ],
    "h": 1.4
   },
-  "HUB-hong|L1|023|Trụ cửa phía đông [0,5x0,4 cao 1,1]": {
+  "HUB-hong|L1|031|Trụ cửa phía đông [0,5x0,4 cao 1,1]": {
    "type": "room",
    "file": "canh/HUB-hong/dff636c2748a.webp",
    "pxPerU": 108,
@@ -439,7 +595,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 24,
+   "mon": 28,
    "foot": [
     [
      -1.75,
@@ -460,7 +616,7 @@
    ],
    "h": 1.1
   },
-  "HUB-hong|L1|024|Vách thấp tây nam [0,3x1,9 cao 0,5]": {
+  "HUB-hong|L1|032|Vách thấp tây nam [0,3x1,9 cao 0,5]": {
    "type": "room",
    "file": "canh/HUB-hong/f03930fa1102.webp",
    "pxPerU": 108,
@@ -474,7 +630,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 25,
+   "mon": 29,
    "foot": [
     [
      -8.24,
@@ -495,7 +651,7 @@
    ],
    "h": 0.5
   },
-  "HUB-hong|L1|025|Vách tây [0,3x1,9 cao 1,6]": {
+  "HUB-hong|L1|033|Vách tây [0,3x1,9 cao 1,6]": {
    "type": "room",
    "file": "canh/HUB-hong/1224c864fd3d.webp",
    "pxPerU": 108,
@@ -509,7 +665,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 26,
+   "mon": 30,
    "foot": [
     [
      -7.23,
@@ -530,7 +686,7 @@
    ],
    "h": 1.6
   },
-  "HUB-hong|L1|026|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]": {
+  "HUB-hong|L1|034|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]": {
    "type": "room",
    "file": "canh/HUB-hong/8ab6b7e592ac.webp",
    "pxPerU": 108,
@@ -544,7 +700,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 27,
+   "mon": 31,
    "foot": [
     [
      0.26,
@@ -565,7 +721,7 @@
    ],
    "h": 0.5
   },
-  "HUB-hong|L1|027|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]": {
+  "HUB-hong|L1|035|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]": {
    "type": "room",
    "file": "canh/HUB-hong/2f50d0ba39c3.webp",
    "pxPerU": 108,
@@ -579,7 +735,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 28,
+   "mon": 32,
    "foot": [
     [
      0.96,
@@ -600,9 +756,9 @@
    ],
    "h": 1.3
   },
-  "HUB-hong|L1|028|Bàn điều phối [2,6x0,75 cao 0,9]": {
+  "HUB-hong|L1|036|Bàn điều phối [2,6x0,75 cao 0,9]": {
    "type": "room",
-   "file": "canh/HUB-hong/ca71620e7c96.webp",
+   "file": "canh/HUB-hong/676ae0f7faa6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -614,7 +770,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 29,
+   "mon": 33,
    "foot": [
     [
      -4.67,
@@ -635,9 +791,9 @@
    ],
    "h": 0.9
   },
-  "HUB-hong|L1|029|Máy chủ [0,95x2,2 cao 1]": {
+  "HUB-hong|L1|037|Máy chủ [0,95x2,2 cao 1]": {
    "type": "room",
-   "file": "canh/HUB-hong/d3d053bce064.webp",
+   "file": "canh/HUB-hong/ac701c4902c0.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -649,7 +805,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 30,
+   "mon": 34,
    "foot": [
     [
      -8.31,
@@ -670,9 +826,9 @@
    ],
    "h": 1
   },
-  "HUB-hong|L1|030|Trạm drone [1x1,3 cao 1,5]": {
+  "HUB-hong|L1|038|Trạm drone [1x1,3 cao 1,5]": {
    "type": "room",
-   "file": "canh/HUB-hong/53a88817fd9b.webp",
+   "file": "canh/HUB-hong/fb2a9e2da3dd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -684,7 +840,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 31,
+   "mon": 35,
    "foot": [
     [
      -7.78,
@@ -705,7 +861,7 @@
    ],
    "h": 1.5
   },
-  "HUB-hong|L1|031|Ghế 1 [0,36x0,36 cao 0,5]": {
+  "HUB-hong|L1|039|Ghế 1 [0,36x0,36 cao 0,5]": {
    "type": "room",
    "file": "canh/HUB-hong/d5ad239fd993.webp",
    "pxPerU": 108,
@@ -719,7 +875,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 32,
+   "mon": 36,
    "foot": [
     [
      -5.2,
@@ -740,9 +896,9 @@
    ],
    "h": 0.5
   },
-  "HUB-hong|L1|032|Ghế 2 [0,36x0,36 cao 0,5]": {
+  "HUB-hong|L1|040|Ghế 2 [0,36x0,36 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-hong/0f726ee2a625.webp",
+   "file": "canh/HUB-hong/4d19fb18b85d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -754,7 +910,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 33,
+   "mon": 37,
    "foot": [
     [
      -3.19,
@@ -775,9 +931,9 @@
    ],
    "h": 0.5
   },
-  "HUB-hong|L1|033|Bàn holo [2,1x1,35 cao 0,55]": {
+  "HUB-hong|L1|041|Bàn holo [2,1x1,35 cao 0,55]": {
    "type": "room",
-   "file": "canh/HUB-hong/e353b67bc697.webp",
+   "file": "canh/HUB-hong/b4132a26f4e6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -789,7 +945,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 34,
+   "mon": 38,
    "foot": [
     [
      -4.45,
@@ -810,7 +966,7 @@
    ],
    "h": 0.55
   },
-  "HUB-hong|L1|034|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]": {
+  "HUB-hong|L1|042|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]": {
    "type": "room",
    "file": "canh/HUB-hong/c2a56141e2ce.webp",
    "pxPerU": 108,
@@ -824,7 +980,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 35,
+   "mon": 39,
    "foot": [
     [
      -5.46,
@@ -845,7 +1001,7 @@
    ],
    "h": 2.3
   },
-  "HUB-hong|L1|035|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]": {
+  "HUB-hong|L1|043|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]": {
    "type": "room",
    "file": "canh/HUB-hong/28b485f56cee.webp",
    "pxPerU": 108,
@@ -859,7 +1015,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 36,
+   "mon": 40,
    "foot": [
     [
      -1.33,
@@ -880,7 +1036,7 @@
    ],
    "h": 2.5
   },
-  "HUB-hong|L1|036|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]": {
+  "HUB-hong|L1|044|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]": {
    "type": "room",
    "file": "canh/HUB-hong/4c930152239c.webp",
    "pxPerU": 108,
@@ -894,7 +1050,7 @@
    ],
    "room": "HUB-hong",
    "lop": "L1",
-   "mon": 37,
+   "mon": 41,
    "foot": [
     [
      2.57,
@@ -915,9 +1071,9 @@
    ],
    "h": 2.5
   },
-  "HUB-hong|san|037|Vách trạng thái": {
+  "HUB-hong|san|045|Vách trạng thái": {
    "type": "room",
-   "file": "canh/HUB-hong/f57b807186e5.webp",
+   "file": "canh/HUB-hong/b22f8a540e6e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -929,11 +1085,11 @@
    ],
    "room": "HUB-hong",
    "lop": "san",
-   "mon": 38
+   "mon": 42
   },
-  "HUB-hong|san|038|Máy thở của trạm": {
+  "HUB-hong|san|046|Máy thở của trạm": {
    "type": "room",
-   "file": "canh/HUB-hong/22d625be7cb1.webp",
+   "file": "canh/HUB-hong/0e8194b4a82d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -945,9 +1101,9 @@
    ],
    "room": "HUB-hong",
    "lop": "san",
-   "mon": 39
+   "mon": 43
   },
-  "HUB-hong|san|039|Bảng khóa cửa đông": {
+  "HUB-hong|san|047|Bảng khóa cửa đông": {
    "type": "room",
    "file": "canh/HUB-hong/c31dfeedc0b2.webp",
    "pxPerU": 108,
@@ -961,11 +1117,11 @@
    ],
    "room": "HUB-hong",
    "lop": "san",
-   "mon": 40
+   "mon": 44
   },
-  "HUB-hong|san|040|HUB nền": {
+  "HUB-hong|san|048|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-hong/c98a901fe67a.webp",
+   "file": "canh/HUB-hong/9f8c9b97b727.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -977,9 +1133,9 @@
    ],
    "room": "HUB-hong",
    "lop": "san",
-   "mon": 41
+   "mon": 45
   },
-  "HUB-hong|ngoai|041|Vỏ, nóc và bờ xác tàu": {
+  "HUB-hong|ngoai|049|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
    "file": "canh/HUB-hong/4a981b72184b.webp",
    "pxPerU": 108,
@@ -993,53 +1149,61 @@
    ],
    "room": "HUB-hong",
    "lop": "ngoai",
-   "mon": 42
+   "mon": 46
   }
  },
  "use": {
   "tram:HUB-hong": [
-   "HUB-hong|ngoai|041|Vỏ, nóc và bờ xác tàu",
-   "HUB-hong|san|040|HUB nền",
-   "HUB-hong|san|039|Bảng khóa cửa đông",
-   "HUB-hong|san|038|Máy thở của trạm",
-   "HUB-hong|san|037|Vách trạng thái",
-   "HUB-hong|L1|036|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]",
-   "HUB-hong|L1|035|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]",
-   "HUB-hong|L1|034|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]",
-   "HUB-hong|L1|033|Bàn holo [2,1x1,35 cao 0,55]",
-   "HUB-hong|L1|032|Ghế 2 [0,36x0,36 cao 0,5]",
-   "HUB-hong|L1|031|Ghế 1 [0,36x0,36 cao 0,5]",
-   "HUB-hong|L1|030|Trạm drone [1x1,3 cao 1,5]",
-   "HUB-hong|L1|029|Máy chủ [0,95x2,2 cao 1]",
-   "HUB-hong|L1|028|Bàn điều phối [2,6x0,75 cao 0,9]",
-   "HUB-hong|L1|027|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]",
-   "HUB-hong|L1|026|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]",
-   "HUB-hong|L1|025|Vách tây [0,3x1,9 cao 1,6]",
-   "HUB-hong|L1|024|Vách thấp tây nam [0,3x1,9 cao 0,5]",
-   "HUB-hong|L1|023|Trụ cửa phía đông [0,5x0,4 cao 1,1]",
-   "HUB-hong|L1|022|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]",
-   "HUB-hong|L1|021|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]",
-   "HUB-hong|L1|020|Vách nam [4,6x0,4 cao 0,9]",
-   "HUB-hong|sang|019|Đèn vách nam",
-   "HUB-hong|sang|018|Đèn trụ cửa Khoang neo",
-   "HUB-hong|sang|017|Đèn trụ cửa Liên lạc",
-   "HUB-hong|sang|016|Đèn trụ cửa phía đông",
-   "HUB-hong|sang|015|Đèn vách thấp tây nam",
-   "HUB-hong|sang|014|Đèn vách tây",
-   "HUB-hong|sang|013|Đèn vách nam lối sang Cảng",
-   "HUB-hong|sang|012|Đèn trụ bắc lối sang Cảng",
-   "HUB-hong|sang|011|Đèn bàn điều phối",
-   "HUB-hong|sang|010|Đèn máy chủ",
-   "HUB-hong|sang|009|Đèn trạm drone",
-   "HUB-hong|sang|008|Đèn ghế 1",
-   "HUB-hong|sang|007|Đèn ghế 2",
-   "HUB-hong|sang|006|Đèn bàn holo",
-   "HUB-hong|sang|005|Đèn ống vòng trên cửa KH01",
-   "HUB-hong|sang|004|Đèn vách trạng thái",
-   "HUB-hong|sang|003|Đèn máy thở của trạm",
-   "HUB-hong|sang|002|Đèn bảng khóa cửa đông",
-   "HUB-hong|sang|001|Đèn sàn và vách",
-   "HUB-hong|sang|000|Đèn ngoài vách"
+   "HUB-hong|ngoai|049|Vỏ, nóc và bờ xác tàu",
+   "HUB-hong|san|048|HUB nền",
+   "HUB-hong|san|047|Bảng khóa cửa đông",
+   "HUB-hong|san|046|Máy thở của trạm",
+   "HUB-hong|san|045|Vách trạng thái",
+   "HUB-hong|L1|044|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]",
+   "HUB-hong|L1|043|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]",
+   "HUB-hong|L1|042|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]",
+   "HUB-hong|L1|041|Bàn holo [2,1x1,35 cao 0,55]",
+   "HUB-hong|L1|040|Ghế 2 [0,36x0,36 cao 0,5]",
+   "HUB-hong|L1|039|Ghế 1 [0,36x0,36 cao 0,5]",
+   "HUB-hong|L1|038|Trạm drone [1x1,3 cao 1,5]",
+   "HUB-hong|L1|037|Máy chủ [0,95x2,2 cao 1]",
+   "HUB-hong|L1|036|Bàn điều phối [2,6x0,75 cao 0,9]",
+   "HUB-hong|L1|035|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]",
+   "HUB-hong|L1|034|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]",
+   "HUB-hong|L1|033|Vách tây [0,3x1,9 cao 1,6]",
+   "HUB-hong|L1|032|Vách thấp tây nam [0,3x1,9 cao 0,5]",
+   "HUB-hong|L1|031|Trụ cửa phía đông [0,5x0,4 cao 1,1]",
+   "HUB-hong|L1|030|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]",
+   "HUB-hong|L1|029|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]",
+   "HUB-hong|L1|028|Vách nam [4,6x0,4 cao 0,9]",
+   "HUB-hong|sang|027|Đèn vách nam",
+   "HUB-hong|sang|026|Đèn trụ cửa Khoang neo",
+   "HUB-hong|sang|025|Đèn trụ cửa Liên lạc",
+   "HUB-hong|sang|024|Đèn trụ cửa phía đông",
+   "HUB-hong|sang|023|Đèn vách thấp tây nam",
+   "HUB-hong|sang|022|Đèn vách tây",
+   "HUB-hong|sang|021|Đèn vách nam lối sang Cảng",
+   "HUB-hong|sang|020|Đèn trụ bắc lối sang Cảng",
+   "HUB-hong|sang|019|Đèn bàn điều phối",
+   "HUB-hong|sang|018|Đèn máy chủ",
+   "HUB-hong|sang|017|Đèn trạm drone",
+   "HUB-hong|sang|016|Đèn ghế 1",
+   "HUB-hong|sang|015|Đèn ghế 2",
+   "HUB-hong|sang|014|Đèn bàn holo",
+   "HUB-hong|sang|013|Đèn ống vòng trên cửa KH01",
+   "HUB-hong|sang|012|Đèn vách trạng thái",
+   "HUB-hong|sang|011|Đèn máy thở của trạm",
+   "HUB-hong|sang|010|Đèn bảng khóa cửa đông",
+   "HUB-hong|sang|009|Đèn sàn và vách",
+   "HUB-hong|sang|008|Đèn ngoài vách",
+   "HUB-hong|sang|007|Hơi rò (chạy 2)",
+   "HUB-hong|sang|006|Hơi rò (chạy 2)",
+   "HUB-hong|sang|005|Hơi rò (chạy 2)",
+   "HUB-hong|sang|004|Hơi rò (chạy 2)",
+   "HUB-hong|sang|003|Hơi rò (chạy 2)",
+   "HUB-hong|sang|002|Sơ đồ trạm lập lòe (chớp 4)",
+   "HUB-hong|sang|001|Máng sàn chập chờn 2 (chớp 5)",
+   "HUB-hong|sang|000|Máng sàn chập chờn 1 (chớp 3)"
   ]
  }
 }
