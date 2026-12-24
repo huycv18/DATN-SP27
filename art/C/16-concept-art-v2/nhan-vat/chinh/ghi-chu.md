@@ -91,3 +91,9 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Bốn góc: `turnaround-viet-ngoai-v1.png`, `turnaround-niamh-ngoai-v1.png` (2 lượt mỗi người, nguồn `gen/*-ngoai-xoay2-1.png`, script `ghep_bon_ngoai.py`, máy thiếu nhớ thì đặt OPENBLAS_NUM_THREADS=1). Hồng của Niamh kéo lại bằng code về #D6309B.
 - Quy ước bốn góc: đèn tròn bên phải người, ăng-ten bên trái, túi đùi hông phải.
 - Còn lệch: góc trước của Việt đầu vẫn hơi quay 3/4. Hai hình dáng v2 có đèn và ăng-ten cùng một bên, khác bốn góc.
+
+## ART-54 vòng 3, chỉ Niamh, 2026-12-24 (chưa duyệt)
+- Ra: `gen/niamh-ngoai-v3.png`, `turnaround-niamh-ngoai-v2.png`, `so-niamh-trong-ngoai.png` (script `ghep_niamh_v3.py`).
+- Bốn góc mặc đồ lên đúng `gen/niamh-xoay3-1.png`. Lệch: eo 0,8%, gối 0,4% chiều cao. Hồng và than lấy mẫu từ đồ trong trạm bằng code.
+- Dáng bay: lượt một bị công cụ sinh ảnh từ chối, lượt hai dùng prompt trung tính. Đèn chuyển sang bên phải người bằng code (ló sau vai).
+- Còn lệch: dáng bay hông hẹp hơn dáng chính trong trạm (một phần do thế đứng của dáng trong trạm).
