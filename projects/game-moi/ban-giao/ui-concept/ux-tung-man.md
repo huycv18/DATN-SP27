@@ -476,7 +476,7 @@ Vào để chọn Việt hay Niamh rồi bắt đầu. Nền là tranh Home ph�
 | Nút "Bắt đầu" | 760-1160 | 864-936 |
 | Thanh đáy: "← → Chọn", "Enter Bắt đầu", phải "Esc Quay lại" | 120-1800 | 996-1080 |
 
-Focus: thẻ Việt, lần sau là thẻ đã chọn lần trước. Thẻ đang chọn viền cam 4 px và dấu ✓ góc trên. ← → đổi thẻ, Enter bắt đầu. Chuột bấm thẻ chỉ chọn, bấm "Bắt đầu" mới vào. Tay cầm: D-pad, A bắt đầu, B quay lại.
+Focus: thẻ Việt, lần sau là thẻ đã chọn lần trước. Thẻ đang chọn viền cam 4 px và dấu ✓ góc trên. ← → đổi thẻ, Enter bắt đầu. Chuột bấm thẻ chỉ chọn, rê qua không đổi thẻ, bấm "Bắt đầu" mới vào. Tay cầm: D-pad, A bắt đầu, B quay lại.
 
 Đang có bản lưu (kể cả bản hỏng): "Bắt đầu" mở UI-54 "Ghi đè bản lưu cũ?", focus "Quay lại", nút kia "Ghi đè". Quay lại thì ở lại màn này.
 
@@ -535,14 +535,14 @@ Mục của demo (số PROPOSED):
 | Nhóm, tiêu đề phụ | Mục | Kiểu | Giá trị | Mặc định | Câu giải thích | Xem trước |
 |---|---|---|---|---|---|---|
 | Hiển thị, Màn hình | Toàn màn hình | Công tắc | Tắt, Bật | Web Tắt, Unity Bật | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | Không |
-| Hiển thị, Màn hình | Độ sáng | Thanh kéo kèm số | 0-100%, bước 10 | 60% | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | Có: ảnh khu Xa, đổi sáng theo thanh |
+| Hiển thị, Màn hình | Độ sáng | Thanh kéo kèm số | 40-100%, bước 10 | 60% | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | Có: ảnh khu Xa, đổi sáng theo thanh, cùng hệ số với cảnh |
 | Hiển thị, Giao diện | Cỡ giao diện | Dãy ô | 90, 100, 110, 125% | 100% | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | Không, cả màn đổi ngay |
-| Hiển thị, Giao diện | Hiện số khung hình | Công tắc | Tắt, Bật | Tắt | Hiện số khung hình mỗi giây ở góc trên phải. | Không, số hiện ngay |
+| Hiển thị, Giao diện | Hiện số khung hình | Công tắc | Tắt, Bật | Tắt | Hiện số khung hình mỗi giây ở góc trên phải. | Không, số hiện khi vào game (mở từ Home thì chưa thấy) |
 | Điều khiển | Bảng phím | Bảng chỉ xem | - | - | Các phím đang dùng. Bản này chưa đổi phím được. | Không |
 | Trò chơi | Gợi ý cho người mới | Công tắc | Tắt, Bật | Bật | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | Có: một dòng gợi ý mẫu, mờ đi khi Tắt |
 | Trợ năng | Giảm chuyển động | Công tắc | Tắt, Bật | Theo máy | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | Không |
 
-Độ sáng chỉ đổi cảnh, không đổi giao diện: 60% là đúng màu Art vẽ, 0% nhân 0,7, 100% nhân 1,3, giữa các mốc nội suy thẳng. Cỡ giao diện 90% không kéo chữ xuống dưới 20 px.
+Độ sáng chỉ đổi cảnh, không đổi giao diện: 60% là đúng màu Art vẽ, hệ số sáng là giá trị chia 60 (40% nhân 0,67, 100% nhân 1,67). Sàn 40% vì thấp hơn thì khu Xa không còn thấy gì. Cỡ giao diện 90% không kéo chữ xuống dưới 20 px.
 
 Mục thêm ở bản Unity (PROPOSED):
 
@@ -639,5 +639,6 @@ flowchart TD
 | Chỗ | Đang làm | Cần |
 |---|---|---|
 | UI-12 bỏ ô tìm | 7 cột | Thêm lại khi số món vượt 40 |
+| Ảnh xem trước Độ sáng | Web tạm dùng tranh đi đêm | Art đưa ảnh khu Xa |
 | Nhiều thế giới, xóa thế giới (UI-01) | Mẫu đã duyệt chỉ có một bản lưu, "Thế giới mới" ghi đè | Bản Unity nhiều thế giới cần thêm màn chọn, chưa vẽ |
 | Tên thế giới, số người (UI-02) | Demo chỉ chọn nhân vật | Vẽ thêm khi làm co-op |
