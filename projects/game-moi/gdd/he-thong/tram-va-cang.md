@@ -413,7 +413,7 @@ Ca quầy bị nghẽn: 3 tàu bỏ đi sau khi hàng đã chế xong thì 3 ch�
 
 - G35 (LOCKED D-TRADE-05, 18, MVP): mỗi đơn có một đồng hồ kiên nhẫn, chạy từ lúc đặt tới lúc nhận hàng. Dịch vụ trước giao không làm đồng hồ dừng.
 - G36 (LOCKED D-TRADE-18, MVP): giao hàng xong thì đồng hồ đơn tắt. Nếu tàu nhờ dịch vụ sau giao thì dịch vụ có đồng hồ riêng. Dịch vụ sau giao hỏng không lấy lại tiền hàng.
-- G37 (REFERENCE R05, MVP): thanh kiên nhẫn có ba mức nhìn là thường, cảnh báo, nguy cấp. Thử 45 giây cho mọi tàu, lệch 15% giữa các tàu (PROPOSED). Hai ngưỡng đổi mức nhìn: TBD-23. Mốc cũ 60, 45, 30 giây theo từng loại tàu không dùng ở chương 1.
+- G37 (REFERENCE R05, MVP): thanh kiên nhẫn có ba mức nhìn là thường, cảnh báo, nguy cấp. Thử 45 giây cho mọi tàu, lệch 15% giữa các tàu (PROPOSED). Hai ngưỡng đổi mức nhìn: còn 50% là cảnh báo, còn 25% là nguy cấp (PROPOSED, TBD-23), cùng mốc với Oxy để người chơi chỉ học một lần. Mốc cũ 60, 45, 30 giây theo từng loại tàu không dùng ở chương 1.
 - G38 (LOCKED D-TRADE-31, MVP): hết kiên nhẫn trước khi nhận hàng thì đơn thất bại. Tàu rời, suất được trả lại, RP giảm lúc kết toán. Không mất Tally, không mất thành phẩm.
 
 ### B9. Bảy hoạt động
