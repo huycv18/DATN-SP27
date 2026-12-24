@@ -102,6 +102,68 @@ Người chơi phải biết mình đang ở xa hay gần nhà mà không cần 
 7. Mọi màu, mật độ và mốc khoảng cách để trong một bảng `config/chuong-1/SpaceMood.csv`, GD chỉnh không cần code. Số trên đây là PROPOSED.
 8. Các dải sau chương 1 đi tiếp chuỗi này bằng một họ màu mới hẳn (Sau MVP).
 
+## Lớp công nghệ, bắt buộc ở mọi nơi có người từng ở
+
+Lead 2026-12-25: "Bối cảnh không gian đang thiếu đi nhiều yếu tố công nghệ vũ trụ quá nó toàn là các căn phòng trống mà thiếu đi máy móc, màn hình, đèn leb,...".
+
+Bộ món ở `boi-canh-tung-noi.md` nghiêng về đồ sinh hoạt và đống đổ. Khung bến Ember bản đầu có bàn gỗ, xe gỗ, thùng phuy, đèn bàn, nên giống công trường. Đây là trạm của tàu di cư liên hành tinh: **nhìn đâu cũng phải thấy máy đang chạy hoặc máy đã chết.**
+
+**Mức tối thiểu, đếm được:**
+
+| Trong mỗi phòng | Số |
+|---|---|
+| Màn hình | 3 trở lên, một cái lớn thấy ngay từ cửa |
+| Cụm máy đứng hoặc gắn vách | 2 trở lên |
+| Dải đèn LED | Chạy dọc chân vách hoặc mép trần, ít nhất nửa chu vi phòng |
+| Đèn báo nhỏ | 12 trở lên, gom trên mặt máy |
+| Cáp, ống nối các máy với nhau | Có, thấy được đường đi |
+| Vách trơn | Không đoạn nào dài quá 2 u, thay mức 4 u cũ |
+
+**Món thêm vào bảng dùng chung:**
+
+| Mã | Tên | Nhìn thấy gì |
+|---|---|---|
+| DEC-100 | Dải LED | Thanh sáng mảnh ghép nối được, bản sáng, bản nhấp nháy, bản đứt đoạn |
+| DEC-101 | Bảng điều khiển vách | Nút, cần gạt, đồng hồ số, hai màn nhỏ |
+| DEC-102 | Cụm ba màn hình | Khung tay đỡ, ba màn lệch cỡ: biểu đồ, sơ đồ trạm, dòng chữ chạy |
+| DEC-103 | Bảng holo | Hình chiếu nổi trên đế, thấy xuyên |
+| DEC-104 | Tủ máy chủ | Nhiều ngăn, đèn nhỏ nháy lệch nhịp, quạt quay |
+| DEC-105 | Máy tuần hoàn khí | Lồng quạt, bình lọc, ống to nối lên trần |
+| DEC-106 | Hộp điện hở | Cầu dao, bó cáp màu, tia lửa nhỏ ở bản hỏng |
+| DEC-107 | Tay máy trên ray trần | Ray chạy ngang phòng, tay gập, đầu kẹp |
+| DEC-108 | Drone bảo trì | Đậu trên đế sạc, một mắt sáng. Bản rơi, bản đang bay |
+| DEC-109 | Cửa trượt tự động | Bảng khóa LED bên cạnh, đèn xanh hoặc đỏ sẫm theo mở hay khóa |
+| DEC-110 | Bình áp suất | Vỏ composite, màn số, van. Thay thùng phuy |
+| DEC-111 | Cảm biến, camera | Mắt nhỏ ở góc trần, có chấm sáng |
+| DEC-112 | Xe tự hành chở hàng | Bệ thấp có đèn viền, thay xe đẩy gỗ |
+| DEC-113 | Cột tín hiệu LED | Ngoài trời, vòng sáng chạy từ dưới lên |
+| DEC-114 | Vòng đèn dẫn đáp | LED chìm trong sàn bến, sáng đuổi theo hướng vào |
+| DEC-115 | Radar quay | Chảo nhỏ quay chậm trên trụ, ngoài trạm |
+| DEC-116 | Biển holo | Mũi tên và ký hiệu chiếu nổi, thay biển gỗ |
+
+**Phòng nào có máy gì:**
+
+| Phòng | Máy và màn hình nói lên chức năng |
+|---|---|
+| Trung tâm | **Bàn holo**: bản đồ bãi vỡ chiếu nổi trên mặt bàn DEC-092, thay bản đồ giấy. Màn sơ đồ trạm báo phòng nào hỏng, phòng nào chạy |
+| KH01 Ngủ đông | Màn nhịp tim từng buồng, máy làm lạnh, ống dẫn dịch |
+| KH02 Cửa khí | Màn áp suất, vòng LED quanh cửa đổi màu, trụ nạp Oxy có vạch sáng |
+| KH03 Kho | Tay máy trên ray lấy thùng, màn tồn kho, đèn LED theo từng ngăn kệ |
+| KH04 Khoang neo | Tời điện có màn lực kéo, tủ điện, đèn cảnh báo xoay |
+| KH05 Xưởng | Tay máy, máy in vật liệu, màn bản vẽ 3D, lò tinh chế phát sáng |
+| KH06 Liên lạc | Cả một vách màn hình, sóng tín hiệu chạy, tủ máy chủ |
+| KH07 Cảng | Fabricator, màn đơn hàng, LED dẫn ra từng dock |
+| KH13 Động cơ | Lõi phát sáng, vòng từ, màn nhiệt độ |
+| Phòng Cinder | Cùng loại máy nhưng đã chết: màn vỡ hoặc nhiễu, LED đứt đoạn, một hai đèn còn chớp. **Hỏng không có nghĩa là trống** |
+
+**Ngoài không gian cũng vậy:** vỏ tàu có tấm pin, ăng ten, cảm biến, ống dẫn, cửa bảo trì có đèn, vài vệt LED còn sống. Xác tàu xẻ đôi lộ khoang máy, tủ máy chủ, cáp quang.
+
+**Vật liệu:** hợp kim, composite, nhựa kỹ thuật, kính. **Không dùng gỗ**, trừ đồ kỷ niệm Trái Đất. Không thùng phuy, không đèn bàn kiểu gia đình.
+
+**Chuyển động nhẹ:** màn hình 2 đến 3 khung hình, LED nháy, quạt và radar quay, holo rung nhẹ. Mỗi khung hình tối đa sáu chỗ động, không chớp nhanh hơn 1 lần mỗi giây.
+
+**Màu ánh sáng (PROPOSED):** màn hình và LED chính lam nhạt `#8FB4FF` hoặc trắng lạnh, máy chạy tốt chấm lục trầm, cảnh báo hổ phách. Xanh ngọc giữ riêng cho Oxy và Recall Beacon. Đỏ sáng và vàng sáng giữ riêng cho báo đòn. Màn hình bối cảnh tối hơn màn bấm được một bậc, không có viền tương tác.
+
 ## Độ chi tiết phải đạt
 
 Lead 2026-12-25, kèm ảnh sáu cụm cảnh: "độ chi tiết của map gần tương đối như này". Ảnh ở `file-craft/PhotoCraft/tham-chieu/lead-do-chi-tiet-map.webp`, chỉ trên laptop này, không đưa lên GitHub vì là ảnh tham chiếu.
