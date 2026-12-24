@@ -17,7 +17,7 @@ def tach(p):
     im.putalpha(alpha)
     return im.crop(alpha.getbbox()), tuple(int(v) for v in nen)
 
-(viet, nen), (niamh, _) = tach("gen/viet-ngoai-v1.png"), tach("gen/niamh-ngoai-v1.png")
+(viet, nen), (niamh, _) = tach("gen/viet-ngoai-v2.png"), tach("gen/niamh-ngoai-v2.png")
 def cao(im, h):
     return im.resize((round(im.width * h / im.height), round(h)), Image.LANCZOS)
 # shortcut: dang bay nen bbox khong bang chieu cao that, 0.90 uoc theo truc than de ra 1.00 / 0.94 u
@@ -35,4 +35,4 @@ x = (dai - a.width - b.width - 40) // 2
 toi.alpha_composite(a, (x, 486))
 toi.alpha_composite(b, (x + a.width + 40, 486 + (108 - b.height) // 2))
 to.alpha_composite(toi, (1920 - dai, 0))
-to.convert("RGB").save("do-ngoai-hai-nguoi.png")
+to.convert("RGB").save("do-ngoai-hai-nguoi-v2.png")
