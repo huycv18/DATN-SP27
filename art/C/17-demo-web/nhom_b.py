@@ -37,13 +37,16 @@ def ghi(im, ten, nguon, **them):
     return im
 
 
-def icon(p, ten):
+def o128(im):
     """128 x 128, cạnh dài 116 px, tâm hình giữa ô. Lề nhỏ hơn master để còn đọc được ở 48 px."""
-    im = mo(p)
     m = ImageOps.contain(im.crop(im.getbbox(alpha_only=True)), (116, 116), Image.LANCZOS)
     o = Image.new("RGBA", (128, 128))
     o.paste(m, ((128 - m.width) // 2, (128 - m.height) // 2))
-    ghi(o, ten, p, type="icon")
+    return o
+
+
+def icon(p, ten):
+    ghi(o128(mo(p)), ten, p, type="icon")
 
 
 # ---- 46 icon. Bảy SLV thêm đuôi _icon vì tên trần dành cho hình trên map
@@ -135,6 +138,48 @@ for ma, ten, u, (tx, ty) in DUNG:
     ghi(o, ma, p, type="sprite", pxPerU=PX, anchorUp=round(C - y - (ty - b[1]) * k), huong="trai")
     icon(p, f"{ma}_icon")
 
+# ---- mười icon nâng cấp chương 1 (vat-pham.md, bảng UPG)
+MANH = CC / "trang-bi-mac" / "manh"
+
+
+def dau_nang_cap(co=52):
+    """Mũi tên lên có thân, trên bảng lục giác. Không dùng vạch chevron vì đó là độ hiếm, không dùng tròn, vuông, tam giác, thoi vì đó là slot người chơi."""
+    S = co * 8
+    o = Image.new("RGBA", (S, S))
+    d = ImageDraw.Draw(o)
+    luc = lambda r: [(S / 2 + r * S * np.cos(g), S / 2 + r * S * np.sin(g)) for g in np.radians(np.arange(6) * 60 + 30)]
+    for ban_kinh, mau in ((.5, "#141B30"), (.45, "#F3EFE6"), (.385, "#1F7F70")):
+        d.polygon(luc(ban_kinh), fill=mau)
+    d.polygon([(x * S, y * S) for x, y in ((.5, .2), (.73, .47), (.585, .47), (.585, .77), (.415, .77), (.415, .47), (.27, .47))], fill="#F3EFE6")
+    return o.resize((co, co), Image.LANCZOS)
+
+
+def lap(cao, *ds):
+    """Ghép mảnh trang bị mặc: (tên, tỉ lệ, tâm x, đỉnh y, lật)."""
+    o = Image.new("RGBA", (700, cao))
+    for ten, k, cx, y, lat in ds:
+        m = mo(MANH / f"{ten}.png")
+        m = m.resize((round(m.width * k), round(m.height * k)), Image.LANCZOS)
+        o.alpha_composite(ImageOps.mirror(m) if lat else m, (round(cx - m.width / 2), y))
+    return o
+
+
+NANG = {
+    "UPG-OXY-1": lap(400, ("binh-b1-sau", 1, 350, 10, 0)),
+    "UPG-BAG-1": lap(420, ("tui-b1", 1, 350, 10, 0)),
+    "UPG-THR-1": lap(620, ("phut-b1", 1.05, 350, 262, 0), ("voi-b1", 1, 350, 10, 0)),  # kèm lửa, vì riêng cái vòi trông như chụp đèn
+    "UPG-ENV-1": lap(620, ("giap-dui-b1", .6, 262, 330, 0), ("giap-dui-b1", .6, 438, 330, 1), ("giap-nguc-b1", 1, 350, 10, 0), ("giap-vai-b1", .72, 178, 0, 0), ("giap-vai-b1", .72, 522, 0, 1)),
+}
+CAP2 = {"UPG-TET-2": "TOL-601", "UPG-DRL-2": "TOL-604", "UPG-THC-2": "TOL-605", "UPG-SVC-2": "TOL-606", "UPG-STA-2": "TOL-602", "UPG-RIF-2": "TOL-603"}
+NANG |= {ma: mo(TB / f"gp_{next(t for m, t, *_ in DUNG if m == tol)}.png") for ma, tol in CAP2.items()}
+DAU, thuong = dau_nang_cap(), {}
+for ma, im in NANG.items():
+    thuong[ma] = o128(im)
+    o = thuong[ma].copy()
+    o.alpha_composite(DAU, (128 - 2 - DAU.width, 128 - 2 - DAU.height))
+    ghi(o, ma, TB / f"gp_{next(t for m, t, *_ in DUNG if m == CAP2[ma])}.png" if ma in CAP2 else MANH, type="icon")
+assert len(NANG) == 10
+
 (RA / "khai-bao-B.json").write_text(json.dumps({"images": khai}, ensure_ascii=False, indent=1) + "\n", "utf8")
 
 # ---- tự kiểm: đọc lại file đã ghi
@@ -193,9 +238,35 @@ for y, cao, pxu, nen, muc in ((42, 344, 108, game, "#F3EFE6"), (390, 272, 83, ga
             d.text((x + w // 2, y + (h + 1) * cao // 2 - 19), t[4:] if t.startswith("SLV") else t, font=f(13, True), fill=muc, anchor="ma", **vien)
             x += w + (12 if not h else 2)
         assert x < 1900, x
-ic = [t for t in khai if khai[t]["type"] == "icon"]
+ic = [t for t in khai if khai[t]["type"] == "icon" and t not in NANG]
 d.rounded_rectangle((24, 944, 1896, 1074), 12, fill="#24304F")
 for i, t in enumerate(ic):  # icon ở cỡ nhỏ nhất là 48 px
     to.alpha_composite(doc[t].resize((48, 48), Image.LANCZOS), (40 + i % 27 * 69, 956 + i // 27 * 58))
 to.convert("RGB").save(T / "to-kiem-B.png", optimize=True)
 print("xong", len(ic), "icon")
+
+# ---- tờ kiểm icon nâng cấp
+to = Image.new("RGBA", (1920, 860), "#24304F")
+d = ImageDraw.Draw(to)
+d.text((32, 12), "Mười icon nâng cấp chương 1", font=f(26, True), fill="#F3EFE6")
+d.text((1888, 20), "Ảnh AI, concept, chỉ cho Demo web, chưa duyệt", font=f(16), fill="#AEB6CC", anchor="ra")
+xam = lambda im: Image.merge("RGBA", [*[im.convert("L")] * 3, im.getchannel("A")])
+for y, chu in ((60, "Chưa có dấu, 128 px"), (250, "Nâng cấp, 128 px"), (474, "48 px: chưa có dấu, nâng cấp, nâng cấp đen trắng"), (610, "Xếp lẫn với icon thường, 48 px"), (724, "Dấu ở cỡ 128, 64, 48, 32 px")):
+    d.text((32, y), chu, font=f(16, True), fill="#AEB6CC")
+nho = lambda im, co=48: im.resize((co, co), Image.LANCZOS)
+for i, ma in enumerate(NANG):
+    x, moi = 40 + i * 187, mo(RA / f"{ma}.webp")
+    to.alpha_composite(thuong[ma], (x + 18, 88))
+    to.alpha_composite(moi, (x + 18, 278))
+    d.text((x + 82, 414), ma, font=f(17, True), fill="#F3EFE6", anchor="ma")
+    d.text((x + 82, 438), CAP2.get(ma, "mảnh bậc 1"), font=f(14), fill="#AEB6CC", anchor="ma")
+    for j, im in enumerate((thuong[ma], moi, xam(moi))):
+        to.alpha_composite(nho(im), (x + 6 + j * 54, 504))
+xen = [t for c in zip(NANG, ("RES-101", "COM-104", "SLV-102_icon", "TOL-601_icon", "TOL-604_icon", "CGO-113", "TOL-606_icon", "SMP-191", "ENG-101", "BPR-112")) for t in c]
+for i, t in enumerate(xen):
+    to.alpha_composite(nho(mo(RA / f"{t}.webp")), (40 + i * 92, 642))
+x = 40
+for co in (128, 64, 48, 32):
+    to.alpha_composite(nho(mo(RA / "UPG-SVC-2.webp"), co), (x, 748 + (96 - min(co, 96)) // 2) if co < 128 else (x, 728 + 4))
+    x += co + 24
+to.convert("RGB").save(T / "to-kiem-B-nang-cap.png", optimize=True)

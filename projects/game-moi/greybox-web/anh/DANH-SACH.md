@@ -61,7 +61,7 @@ Mảnh `dead` của hai loài nhỏ khó thấy trên vỏ tím. Không vẽ l�
 
 ## Nhóm B: icon, dụng cụ, điểm khai thác (tạm, từ concept AI)
 
-ART-53, 2026-12-24. 76 hình, 639 KB. File ở `tam-concept/B/`, khai báo ở `tam-concept/B/khai-bao-B.json`. Nguồn ở `art/C/16-concept-art-v2/`. Chạy lại: `python -I -X utf8 art/C/17-demo-web/nhom_b.py`.
+ART-53, 2026-12-24. 86 hình, 693 KB. File ở `tam-concept/B/`, khai báo ở `tam-concept/B/khai-bao-B.json`. Nguồn ở `art/C/16-concept-art-v2/`. Chạy lại: `python -I -X utf8 art/C/17-demo-web/nhom_b.py`.
 
 - Hình trên map và dụng cụ cầm tay: 216 px mỗi u, tâm ngang ảnh là điểm neo. Bốn trạng thái của một điểm khai thác chung khung và chung điểm neo.
 - Icon: 128 x 128. Tên trần `SLV-`, `TOL-` là hình trong màn chơi, icon của chúng có đuôi `_icon`.
@@ -145,6 +145,16 @@ ART-53, 2026-12-24. 76 hình, 639 KB. File ở `tam-concept/B/`, khai báo ở `
 | TOL-606 | icon | `TOL-606_icon.webp` | `trang-bi/gp_salvage_cutter.png` | tạm, từ concept AI |
 | TOL-401 | dụng cụ cầm tay | `TOL-401.webp` | `trang-bi/gp_bo_kich_nguon.png` | tạm, từ concept AI |
 | TOL-401 | icon | `TOL-401_icon.webp` | `trang-bi/gp_bo_kich_nguon.png` | tạm, từ concept AI |
+| UPG-OXY-1 | icon nâng cấp | `UPG-OXY-1.webp` | `trang-bi-mac/manh` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-BAG-1 | icon nâng cấp | `UPG-BAG-1.webp` | `trang-bi-mac/manh` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-THR-1 | icon nâng cấp | `UPG-THR-1.webp` | `trang-bi-mac/manh` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-ENV-1 | icon nâng cấp | `UPG-ENV-1.webp` | `trang-bi-mac/manh` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-TET-2 | icon nâng cấp | `UPG-TET-2.webp` | `trang-bi/gp_plasma_tether.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-DRL-2 | icon nâng cấp | `UPG-DRL-2.webp` | `trang-bi/gp_mining_drill.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-THC-2 | icon nâng cấp | `UPG-THC-2.webp` | `trang-bi/gp_thermal_cutter.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-SVC-2 | icon nâng cấp | `UPG-SVC-2.webp` | `trang-bi/gp_salvage_cutter.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-STA-2 | icon nâng cấp | `UPG-STA-2.webp` | `trang-bi/gp_stasis_gun.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
+| UPG-RIF-2 | icon nâng cấp | `UPG-RIF-2.webp` | `trang-bi/gp_plasma_rifle.png` | tạm, từ concept AI, dấu nâng cấp vẽ bằng code |
 
 Không có hình:
 
@@ -258,15 +268,44 @@ Cỡ khung ở 1920x1080, Tech Lead chốt 2026-12-24: màn trạm mỗi khoang 
 
 | Khoang | Hình | `pxPerU` | Ghi chú |
 |---|---|---|---|
-| KH01 Ngủ đông, hồi sức | `broken`, `repaired` | 42 | `repaired` có hai buồng mở của Ingrid và Linh. `broken` là lúc đầu game, hiện khi chưa cứu ai |
+| KH01 Ngủ đông, hồi sức | `broken`, `repaired` | 42 | `repaired` có hai buồng mở của Ingrid và Linh. `broken` là lúc đầu game, chỗ hai buồng đó để trống, cái giường trong tranh gốc đã xóa bằng code |
 | KH02 Cửa khí | Một hình | 42 | Vách đã vá kín. Khoang chạy từ đầu game |
 | KH03 Kho | Một hình | 42 | |
 | KH04 Khoang neo | `broken`, `repaired` | 64 | |
 | KH05 Xưởng | `broken`, `repaired` | 132 | Nét nhất |
-| KH06 Liên lạc, Shop | `broken`, `repaired` | 64 | Góc trái bị khoang neo che trong tranh gốc nên thiếu vách tây |
+| KH06 Liên lạc, Shop | `broken`, `repaired` | 64 | Vách tây, tây nam và góc bắc bị khoang bên cạnh che trong tranh gốc, dựng lại bằng vách của KH04 |
 | KH07 Cảng | `broken`, `repaired` | 64, 94 | Hai tranh khác cỡ và khác hình: lúc hỏng dock 2 và 3 còn vẽ vòm |
 | KH13 Động cơ chính (`ENG1` trong code) | `broken`, `repaired` | 42 | `repaired` là xong giai đoạn 1, sáng 1 trong 5 phần |
+
+Chỗ khoang bên cạnh đè lên ở KH02, KH03, KH05, KH06, KH07 lúc hỏng đã dựng nốt bằng code, không sinh ảnh: vách mượn của KH04 (Cảng soi gương vách của chính nó), sàn lát tiếp theo màu và đường ô có sẵn. Khoang nào cũng đủ vách, chỉ hở ở cửa.
 
 Khoang ở 42 px mỗi u (KH01, KH02, KH03, KH13) chỉ rộng 260 đến 440 px, phóng quá 1,5 lần sẽ mờ rõ. Muốn nét hơn thì phải vẽ lại.
 
 Chưa có hình: KH01 lúc mới có Ingrid mà chưa có Linh, Fabricator ba màu và kẹp dock ba trạng thái dưới dạng hình rời (đang nằm trong tờ 06).
+
+## Nhóm E: màn Cảng (vẽ bằng code, chưa duyệt)
+
+ART-55, 2026-12-24. File ở `tam-concept/E/`, khai báo ở `tam-concept/E/khai-bao-E.json`. Chạy lại: `python -B -X utf8 art/C/17-demo-web/cang_roi.py`. Tờ kiểm: `art/C/17-demo-web/to-kiem-E.png`, xếp theo `BO_CUC` của `src/trade/so-tam.mjs`.
+
+Đổi hướng phòng thì chạy lại với `--xoay ĐỘ`: 0 là cạnh ngang và dọc theo màn (đang dùng), 45 là chéo theo trục map. Sàn và vách là vật liệu phẳng, không cần chạy lại.
+
+| Mã | Món | Trạng thái | Cỡ, ngang x sâu (u) | Ghi chú |
+|---|---|---|---|---|
+| PORT-FAB | Máy chế Fabricator, trắng ngà | thường, `hot` | 1,2 x 1,2 | `hot` là quá nhiệt, thân đỏ. Khói do code vẽ |
+| PORT-COUNTER | Ô quầy, xanh ngọc | - | 0,8 x 0,8 | Mặt đặt hàng cao 0,5 u, vành tròn sáng là chỗ trống |
+| PORT-STASH | Ô cất, nâu | - | 1 x 0,8 | |
+| PORT-COOL | Bình làm mát, xanh lam | - | tròn, bán kính 0,45 | |
+| PORT-WASTE | Khay chất thải, màu than viền sọc cam | thường, `full` | 0,9 x 0,9 | |
+| PORT-TA01 | Tàu Loose Bolt của Tikko | thường là ngang, `doc` | 2,4 x 1,2 | **Tạm, chưa có concept** |
+| PORT-TA02 | Tàu vội | thường là ngang, `doc` | 2,4 x 1,2 | **Tạm, chưa có concept** |
+| PORT-DOCK | Càng neo mở | `len`, `phai`, `phai_truoc`, `xuong` | rộng 3,5, vươn ra 1,85 | Neo ở giữa cửa, đúng mép sàn |
+| PORT-FLOOR | Vật liệu sàn, `floor` | - | ô lát 4 x 4 | |
+| PORT-WALL | Vật liệu vách, `block` | - | lát 4 u ngang, vách cao tối đa 2 u | |
+| tikko_tau | Thay mặt Tikko ở khung thoại, 512 x 512 | khóa `tikko:binh_thuong` | - | **Tạm**, dùng tới khi có chân dung |
+
+Cách đặt:
+
+- `base` ghi theo ngang x sâu của màn, không theo trục x, z của map. Hình không có viền ngoài, tờ kiểm có thêm viền 2 px.
+- Vách dày 0,35 u, nằm ngoài mép sàn. Vách sau cao 1,4 u, ba vách kia cao 0,4 u. Vách dọc khai cạnh dài là `w` rồi xoay 90 độ, để đường nối trên nóc đúng chiều.
+- Chừa cửa 3,4 u ở mỗi dock, tâm ở (2,6, 5), (7,5, 0), (2,6, -5) theo u, v. Không chừa thì vách sau che gần hết tàu ở dock 1.
+- Vẽ dock trước tàu. Riêng dock phải có hai lớp: `phai` vẽ trước tàu, `phai_truoc` vẽ sau tàu, cùng một điểm neo.
