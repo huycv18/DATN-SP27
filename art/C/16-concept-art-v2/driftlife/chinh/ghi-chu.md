@@ -179,3 +179,10 @@ Toàn bộ bằng code, không sinh ảnh.
 - Ray v3 (chưa duyệt): viền sáng 1 px và vạch trắng rõ hơn ở các dáng còn sống. Tương phản mép trên trời tối 3,8 lên 14,6, cả thân 6,3 lên 6,5 (`so-ray-truoc-sau.png`). Đuôi ô Bị bắt nối lại, phóng 3 lần còn một gợn nhỏ.
 - `muc-thuong-tich-v3.png` (chưa duyệt, `thuong_tich_v3.py`): rách cánh, gãy càng và vỡ mai, vết dao. Đã soi tô đen. Vết cắt của Arc Eel đọc trên tô đen kém hơn ba con kia. Ở cỡ thật vết của Krill rất nhỏ.
 - Còn lỗi: mép rách vẽ răng cưa đều, hơi giống cắt giấy. SMP-112 vẫn là dáng cũ.
+
+## Mức thương tích bản 3, vết thương bằng ảnh sinh - 2026-12-24
+
+Ảnh AI, concept, chưa duyệt. Thay đoạn mô tả vết thương bằng code ở mục trên.
+
+- Khung: hai dáng rũ Rạn, Nặng từ `khung_tt.py`. Ảnh: `tt-{moth,ray,eel}-v1-1.png` (1 lượt mỗi con), `tt-krill-v2-1.png` (2 lượt, lượt 1 vỡ nhầm ở cánh và có nét như tia chớp). `thuong_tich_v3.py` cắt, làm xỉn và ghép, thêm hàng tô đen.
+- Còn lỗi: ở cỡ thật lỗ thủng của Ray, Driftmoth và mảng mai vỡ của Krill rất nhỏ. Càng gãy lủng lẳng mức Rạn của Krill đọc hơi giống càng duỗi xuống.
