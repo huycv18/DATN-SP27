@@ -104,9 +104,14 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     },
     /** Cảnh ngoài không gian đang có (khóa canh:wake), đã chia lớp. Null khi chưa có file cảnh nào. */
     ngoai(images, P) {
-      const ds = images?.all?.('canh:wake') ?? [];
+      return this.cua('canh:wake', images, P);
+    },
+    /** Phần nằm ngoài vách của Station Cinder: vỏ tàu tối quanh các phòng, để không chỗ nào là khoảng đen. */
+    quanhCinder(images, P) { return this.cua('canh:cinder', images, P)?.nen ?? []; },
+    cua(ten, images, P) {
+      const ds = images?.all?.(ten) ?? [];
       if (!ds.length) return null;
-      const khoa = `${images.version}|${P.yawDeg}|${P.pitchDeg}`;
+      const khoa = `${ten}|${images.version}|${P.yawDeg}|${P.pitchDeg}`;
       if (nho?.khoa !== khoa) nho = { khoa, thay: new Set(ds.flatMap((e) => e.room.thay ?? [])), ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };
       return nho;
     },

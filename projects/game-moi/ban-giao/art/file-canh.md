@@ -42,6 +42,8 @@ Vùng rộng tới 157 u không vừa một file ở 108 px mỗi u. Nên file `
 | Ranh màu trong Hướng dẫn | Trắng là ranh vùng ở mặt chơi. Vàng cho `L2 Gần`, cam cho `L3 Giữa`, hồng cho `L4 Xa`. Lớp sâu trôi chậm nên phải đặt trong ranh của lớp mình thì người chơi mới thấy khi đang ở trong vùng |
 | Vật cản đỏ | Chụp ở seed 267. Trong cụm mốc thì seed nào cũng vậy, chỗ khác đổi theo seed |
 
+**Cảnh kín:** đường trắng `Phải vẽ kín tới đây` trong nhóm Hướng dẫn là chỗ xa nhất màn hình nhìn tới khi người đi khắp phòng (camera dừng ở đường vàng `Biên camera`). Trong đường trắng không được còn chỗ trống. Phần ngoài vách phòng vẽ vào nhóm `Ngoài vách`, luôn nằm dưới sàn và vách. Chưa vẽ thì game tạm lấp bằng vỏ tàu tối.
+
 **Không được bỏ:** lớp `Mốc x;z` trong nhóm Hướng dẫn. Cắt hay nới khổ giấy đều được, vị trí tính theo mốc này.
 
 **Va chạm không đi theo món.** Dời một dãy tủ có va chạm thì khung va chạm vẫn ở chỗ cũ (màu đỏ trong Hướng dẫn). Cần đổi thì báo gd-world và Tech Lead.

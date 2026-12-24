@@ -2,15 +2,15 @@
  "images": {
   "HUB-da-sua|san|000|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-da-sua/10a4027ccf23.webp",
+   "file": "canh/HUB-da-sua/709ef610a8ef.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    747.47,
-    374
+    1086.21,
+    523
    ],
    "room": "HUB-da-sua",
    "lop": "san",

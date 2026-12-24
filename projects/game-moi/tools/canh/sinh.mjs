@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url';
 import { createWorld } from '../../greybox-web/src/core/world.mjs';
 import { buildCinder } from '../../greybox-web/src/map/build.mjs';
 import { loadMapData } from '../../greybox-web/src/map/load.mjs';
-import { BASE_SIZE, SCREEN_H, SCREEN_W } from '../../greybox-web/src/core/camera.mjs';
+import { BASE_SIZE, bienCamera, SCREEN_H, SCREEN_W } from '../../greybox-web/src/core/camera.mjs';
 import { basePoint, PX_PER_U } from '../../greybox-web/src/render/anh.mjs';
-import { footprint } from '../../greybox-web/src/render/hinh.mjs';
+import { footprint, hull } from '../../greybox-web/src/render/hinh.mjs';
 
 const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.meta.url))));
 export const CANH = join(GAME, '../../file-craft/PhotoCraft/canh');
@@ -31,6 +31,15 @@ const VONG_HUB = [[448, 480], [690, 315], [845, 315], [1055, 450], [1055, 600], 
 
 const vuong = (o) => [[o.minX, o.minZ], [o.maxX, o.minZ], [o.maxX, o.maxZ], [o.minX, o.maxZ]];
 
+// Màn hình nhìn tới đâu khi người đi khắp vùng v, camera dừng ở biên. Ngoài đường này thì không ai thấy.
+const CO_CAMERA = 5.7;
+function tamNhin(v, bien) {
+  const kep = (a, lo = -Infinity, hi = Infinity) => Math.max(lo, Math.min(hi, a));
+  const tam = vuong({ minX: kep(v.minX, bien?.minX, bien?.maxX), maxX: kep(v.maxX, bien?.minX, bien?.maxX), minZ: kep(v.minZ, bien?.minZ, bien?.maxZ), maxZ: kep(v.maxZ, bien?.minZ, bien?.maxZ) }).map((p) => basePoint(...p));
+  const [rx, ry] = [SCREEN_W, SCREEN_H].map((d) => (d / 2) * (CO_CAMERA / BASE_SIZE));
+  return { tam, kin: hull(tam.flatMap(([x, y]) => [[x - rx, y - ry], [x + rx, y - ry], [x + rx, y + ry], [x - rx, y + ry]])) };
+}
+
 function phongCinder(ma, map) {
   const v = map.zones.find((z) => z.id === ma);
   if (!v) throw new Error(`Không có phòng ${ma} trong Station Cinder`);
@@ -47,10 +56,13 @@ function phongCinder(ma, map) {
     return { ten: t, file: join(GAME, 'greybox-web/anh', e.file), k, x: x - e.anchor[0] * k, y: y - e.anchor[1] * k };
   };
   const diem = (ten, x, z) => ({ ten, p: basePoint(x, z) });
+  const nhin = tamNhin(v, bienCamera(map));
   return {
-    khung: vuong(v).map((p) => basePoint(...p)),
+    khung: nhin.kin, khit: true,
     nhom: { 'L1 Đồ': che.map(lop), 'Sàn': nen.map(lop) },
     huong: [
+      { ten: 'Phải vẽ kín tới đây', mau: '#FFFFFF', vien: true, hinh: [nhin.kin] },
+      { ten: 'Biên camera', mau: '#FFD27F', vien: true, hinh: [nhin.tam] },
       { ten: 'Điểm đặt', mau: '#7CF5C8', diem: [...map.beacons, ...map.props].filter((p) => trong(p.x, p.z)).map((p) => diem(p.id, p.x, p.z)) },
       { ten: 'Cửa và lối ra', mau: '#C08CFF', hinh: [...map.portals.map(vuong), ...map.doors.map((d) => footprint(d))].filter((h) => h.some((p) => trong(...p))).map((h) => h.map((p) => basePoint(...p))) },
       { ten: 'Va chạm', mau: '#FF4060', hinh: map.solids.filter((s) => s.kind !== 'Invisible').map((s) => footprint(s)).filter((h) => h.some((p) => trong(...p))).map((h) => h.map((p) => basePoint(...p))) },
@@ -60,10 +72,12 @@ function phongCinder(ma, map) {
   };
 }
 
-// Phòng Ember cắt từ tranh trạm. Tâm tranh là (0; 0), tranh vẽ ở cỡ khung 6,5.
+// Phòng Ember cắt từ tranh trạm. Tâm tranh là (0; 0). 1 u bằng 55 px trên tranh (GDM 2026-12-25, DECISIONS "Trạm Ember to gấp 1,5 lần so với người"),
+// src/tram còn dùng 83 px, đổi khi nhập phần đi bộ.
+const PX_U_TRANH = 55;
 function phongEmber(ma) {
   const [, kh, ban] = /^(HUB|KH\d\d)-(hong|da-sua)$/.exec(ma);
-  const k = 6.5 / BASE_SIZE;
+  const k = PX_PER_U / PX_U_TRANH;
   const { khoang } = doc('greybox-web/anh/ui/tranh/khoang.json');
   const vong = kh === 'HUB' ? VONG_HUB : khoang[kh]?.vong;
   if (!vong) throw new Error(`Không có phòng ${kh} trong tranh trạm`);

@@ -14,7 +14,7 @@ import { CANH, GOC, hinhGoc, NGOAI, PY, veSan } from './sinh.mjs';
 const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.meta.url))));
 const RA = join(GAME, 'greybox-web/anh/canh');
 const CLI = join(process.env.LOCALAPPDATA ?? '', 'Programs/ArtCraft/PhotoCraft/photocraft-cli.exe');
-const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
+const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['ngoai', /^Ngoài vách/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
 const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)(?: \((\d+) px mỗi u\))?/;
 // Phòng Ember chưa có chỗ vẽ trong game (chờ phần đi bộ trong trạm), nên xuất hình mà chưa đưa vào bảng.
 const khoaDung = (ma) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? null : 'canh:wake');

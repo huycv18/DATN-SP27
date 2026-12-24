@@ -1046,7 +1046,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (coMau) khongGian.suong(name);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
-          for (const m of phongNay?.nen ?? []) if (visible(m.box)) canh.mon(cam, m, P, time);
+          if (phongNay) for (const m of canh.quanhCinder(images, P)) if (visible(m.box)) painter.sprite(cam, m.entry.img, m.box);
+          for (const m of [...(phongNay?.khac ?? []).filter((v) => v.entry.room.lop === 'ngoai'), ...(phongNay?.nen ?? [])]) if (visible(m.box)) canh.mon(cam, m, P, time);
         }
         for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
       }

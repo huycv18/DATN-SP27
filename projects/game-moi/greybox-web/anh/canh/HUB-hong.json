@@ -2,15 +2,15 @@
  "images": {
   "HUB-hong|san|000|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-hong/73f14f5d51f7.webp",
+   "file": "canh/HUB-hong/9cabb07d6207.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    747.47,
-    374
+    1086.21,
+    523
    ],
    "room": "HUB-hong",
    "lop": "san",

@@ -2,15 +2,15 @@
  "images": {
   "KH05-da-sua|san|000|KH05 nền": {
    "type": "room",
-   "file": "canh/KH05-da-sua/668d986793bd.webp",
+   "file": "canh/KH05-da-sua/13adb29bd1fc.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    825.57,
-    637
+    1206.04,
+    920
    ],
    "room": "KH05-da-sua",
    "lop": "san",

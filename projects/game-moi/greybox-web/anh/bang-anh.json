@@ -4883,7 +4883,7 @@
     0
    ],
    "anchor": [
-    44,
+    43.74,
     477
    ],
    "room": "C1",
@@ -4918,7 +4918,7 @@
     0
    ],
    "anchor": [
-    292,
+    291.74,
     216
    ],
    "room": "C1",
@@ -4953,7 +4953,7 @@
     0
    ],
    "anchor": [
-    380,
+    379.74,
     332
    ],
    "room": "C1",
@@ -4988,7 +4988,7 @@
     0
    ],
    "anchor": [
-    734,
+    733.74,
     650
    ],
    "room": "C1",
@@ -5023,7 +5023,7 @@
     0
    ],
    "anchor": [
-    -278,
+    -278.26,
     872
    ],
    "room": "C1",
@@ -5060,7 +5060,7 @@
     0
    ],
    "anchor": [
-    964,
+    963.74,
     694
    ],
    "room": "C1",
@@ -5095,7 +5095,7 @@
     0
    ],
    "anchor": [
-    32,
+    31.74,
     1095
    ],
    "room": "C1",
@@ -5132,7 +5132,7 @@
     0
    ],
    "anchor": [
-    829,
+    828.74,
     1013
    ],
    "room": "C1",
@@ -5167,7 +5167,7 @@
     0
    ],
    "anchor": [
-    313,
+    312.74,
     1301
    ],
    "room": "C1",
@@ -5204,7 +5204,7 @@
     0
    ],
    "anchor": [
-    1000,
+    999.74,
     1324
    ],
    "room": "C1",
@@ -5220,7 +5220,7 @@
     0
    ],
    "anchor": [
-    873,
+    872.74,
     400
    ],
    "room": "C1",
@@ -5871,6 +5871,291 @@
    "room": "C2",
    "lop": "san",
    "mon": 18
+  },
+  "CINDER-NGOAI|san|000|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    71.63,
+    42.37
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|001|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    85.26,
+    28.74
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|002|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    35.07,
+    46.68
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|003|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    48.69,
+    33.05
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|004|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    62.32,
+    19.43
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|005|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    75.94,
+    5.8
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|006|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    89.57,
+    -7.83
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|007|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    12.12,
+    37.36
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|008|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    25.75,
+    23.73
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|009|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    39.38,
+    10.11
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|010|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    53,
+    -3.52
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|011|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    66.63,
+    -17.14
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|012|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    -10.82,
+    28.04
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|013|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    2.81,
+    14.42
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|014|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    16.43,
+    0.79
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|015|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    30.06,
+    -12.83
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|016|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    -20.13,
+    5.1
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|017|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/b4272aa3df73.webp",
+   "pxPerU": 54,
+   "at": [
+    -6.51,
+    -8.52
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
+  },
+  "CINDER-NGOAI|san|018|vỏ": {
+   "type": "room",
+   "file": "canh/CINDER-NGOAI/316c97687875.webp",
+   "pxPerU": 54,
+   "at": [
+    7.12,
+    -22.15
+   ],
+   "anchor": [
+    667,
+    573
+   ],
+   "room": "CINDER-NGOAI",
+   "lop": "san"
   }
  },
  "use": {
@@ -6389,6 +6674,27 @@
    "BEN-EMBER|L0|002|Dầm giàn phía trạm 3",
    "BEN-EMBER|L0|001|Dầm giàn phía trạm 2",
    "BEN-EMBER|L0|000|Dầm giàn phía trạm 1"
+  ],
+  "canh:cinder": [
+   "CINDER-NGOAI|san|000|vỏ",
+   "CINDER-NGOAI|san|001|vỏ",
+   "CINDER-NGOAI|san|002|vỏ",
+   "CINDER-NGOAI|san|003|vỏ",
+   "CINDER-NGOAI|san|004|vỏ",
+   "CINDER-NGOAI|san|005|vỏ",
+   "CINDER-NGOAI|san|006|vỏ",
+   "CINDER-NGOAI|san|007|vỏ",
+   "CINDER-NGOAI|san|008|vỏ",
+   "CINDER-NGOAI|san|009|vỏ",
+   "CINDER-NGOAI|san|010|vỏ",
+   "CINDER-NGOAI|san|011|vỏ",
+   "CINDER-NGOAI|san|012|vỏ",
+   "CINDER-NGOAI|san|013|vỏ",
+   "CINDER-NGOAI|san|014|vỏ",
+   "CINDER-NGOAI|san|015|vỏ",
+   "CINDER-NGOAI|san|016|vỏ",
+   "CINDER-NGOAI|san|017|vỏ",
+   "CINDER-NGOAI|san|018|vỏ"
   ],
   "SLV-101": [
    "SLV-101"
