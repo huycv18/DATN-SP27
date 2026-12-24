@@ -77,7 +77,25 @@ Nghĩa trong game: mắt đỏ và đèn vàng chỉ bật khi con vật sắp �
 - Giao `driftlife/chinh/dang-bon-loai-v2.png`: hàng bình thường của bốn loài, hàng tấn công của Arc Eel và Sting Krill, tô đen, cỡ thật 108 px mỗi u trên trời tối và trên xác tàu.
 - Ưu tiên ghép và đổi màu bằng code từ hình đã duyệt. Không cần sinh ảnh mới thì không sinh.
 - Kèm ảnh tách nền từng dáng, dùng cho bước 2.
-- **Bước 2, sau khi duyệt:** vẽ lại cảnh giác, bỏ chạy, tê liệt, bị bắt, chết và mức thương tích theo dáng này, thay cho dáng ở `driftlife/trang-thai/`. Vết nứt không che mắt.
+
+**Người dùng duyệt `driftlife/chinh/dang-bon-loai-v2.png` ngày 2026-12-24.** Màu chốt: lao đỏ `#F75A46`, phóng điện tím `#B066FF`.
+
+## Phần D, bước 2: các trạng thái còn lại
+
+Gốc dáng và màu là ảnh tách nền trong `driftlife/chinh/v2/`. Nội dung từng trạng thái lấy ở `combat-driftlife.md` và bốn tờ `driftlife/trang-thai/`, nhưng **không lấy dáng của bốn tờ đó**.
+
+| Loài | Trạng thái cần vẽ | Đã có, đưa vào tờ |
+|---|---|---|
+| Driftmoth | Cảnh giác, bị đánh bay đi, tê liệt, bị bắt, chết | Bình thường |
+| Skitter Ray | Cảnh giác, lướt chạy, tê liệt, bị bắt, chết | Bình thường |
+| Sting Krill | Cảnh giác, tê liệt, bị bắt, chết | Bình thường, báo và lao chích, hồi |
+| Arc Eel | Cảnh giác, tê liệt, bị bắt, chết | Bình thường, báo và lao cắn, báo và phóng điện, hồi |
+
+- Giao `driftlife/chinh/trang-thai-<loai>.png` cho từng loài và `driftlife/chinh/muc-thuong-tich.png`. Mỗi tờ có tô đen và cỡ thật trên trời tối, trên xác tàu.
+- Cảnh giác chỉ đổi tư thế, chưa bật màu đòn. Màu đòn chỉ có khi sắp đánh.
+- Vết nứt không che mắt.
+- Sửa kèm: vòng và tia phóng điện thêm lõi trắng, mép tối để không chìm trên ống tím. Sting Krill lúc báo đòn thêm dấu hướng lao và viền sáng để thấy được ở 50 px.
+- Vòng tê liệt tím nhạt nay gần màu phóng điện. Phân biệt bằng nét: tê liệt là vòng mảnh cạn dần, phóng điện là vùng đặc có tia. Đặt hai thứ cạnh nhau ở cỡ thật, còn lẫn thì báo điều hành.
 
 ## Luật chung
 
