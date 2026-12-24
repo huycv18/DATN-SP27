@@ -133,17 +133,18 @@ def hieu(loai):
 for t, l in (("huy-hieu-khoa", "khoa"), ("huy-hieu-can-sua", "sua"), ("huy-hieu-canh-bao", "canh"), ("huy-hieu-du", "du"), ("huy-hieu-thieu", "thieu"), ("huy-hieu-thieu-navy", "thieu-navy")): mon(t, hop=[32, 32])(lambda l=l: hieu(l))
 
 def tp(a, b): L = lambda c: float(np.dot(np.where(rgb(c) / 255 <= .04045, rgb(c) / 255 / 12.92, ((rgb(c) / 255 + .055) / 1.055) ** 2.4), (.2126, .7152, .0722))); x, y = sorted((L(a), L(b))); return (y + .05) / (x + .05)
-def ghi():
+def ghi(bang="khai-bao-ui-2.json"):
     for a, b in ((MUC, CAM), (MUC, CAM_SANG), (MUC, CAM_NHAN), (MUC, XAM), (MUC, XAM_BONG), (MUC, NGA), (MUC, "#DDD8DF"), (CHU, NAVY), (CHU, NAVY_SANG), (DO, NGA), (NGUY, NAVY), ("#FFFFFF", XANH)): assert tp(a, b) >= 4.5, (a, b, tp(a, b))
     kb = {}; n = 0
     for t, (f, k) in B.BO.items(): im = f(); p = RA / f"{t}.webp"; im.save(p, lossless=True, method=6, exact=True); kb[t] = dict(file=f"ui/{t}.webp", w=im.width, h=im.height, **k); n += p.stat().st_size
-    (RA / "khai-bao-ui-2.json").write_text(json.dumps(dict(ghiChu="px ở 1080p. slice: trên, phải, dưới, trái. outset: phần hình tràn ra ngoài hộp nội dung. hop: cỡ hộp nội dung. chu: màu chữ. dich: dời cả hộp hoặc chữ (x, y). kem: hình đặt chồng. CSS: border-image-repeat round, có fill", images=kb), ensure_ascii=False, indent=1), "utf8"); print(len(kb), "hình", round(n / 1024), "KB"); assert n < 1.5 * 2 ** 20
+    (RA / bang).write_text(json.dumps(dict(ghiChu="px ở 1080p. slice: trên, phải, dưới, trái. outset: phần hình tràn ra ngoài hộp nội dung. hop: cỡ hộp nội dung. chu: màu chữ. dich: dời cả hộp hoặc chữ (x, y). kem: hình đặt chồng. CSS: border-image-repeat round, có fill", images=kb), ensure_ascii=False, indent=1), "utf8"); print(len(kb), "hình", round(n / 1024), "KB"); assert n < 1.5 * 2 ** 20
 def kiem_doc():
-    """Như bo.kiem nhưng theo chiều dọc, và cho hai dải lát repeat-x."""
+    """Như bo.kiem nhưng theo chiều dọc, và cho các dải lát repeat-x, repeat-y."""
     for t, (_, k) in B.BO.items():
         im = np.asarray(Image.open(RA / f"{t}.webp").convert("RGBA")).astype(float); T, _, D, _ = k.get("slice", (0,) * 4)
         if "slice" in k and k.get("lat") != "ngang": o = im[T:im.shape[0] - D].transpose(1, 0, 2)
         elif "repeat-x" in k.get("lat", ""): o = im
+        elif "repeat-y" in k.get("lat", ""): o = im.transpose(1, 0, 2)
         else: continue
         j = np.abs(o[:, 0] - o[:, -1]).mean(); n = np.abs(np.diff(o, axis=1)).mean((0, 2)); assert j <= n.max() * 1.15 + 1e-9, (t, j, n.max())
 if __name__ == "__main__": ghi(); B.kiem(); kiem_doc()

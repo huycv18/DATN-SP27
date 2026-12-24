@@ -66,3 +66,18 @@ Mỗi màn chỉ một thứ ở cỡ 56 hoặc 40. Số trong bảng dùng `fon
 1. Mạch lặp ở cạnh và lòng khung, cỡ 1600 x 900 và cỡ nhỏ nhất.
 2. Khung trắng có chói trên nền trời tối không. Chói thì hạ sáng nền sau, không hạ khung.
 3. Nét viền ở 1280 x 720 còn liền.
+
+## Thêm cho các màn U2
+
+| Thứ | Khai báo, trong `greybox-web/anh/ui/` | Hình mẫu |
+|---|---|---|
+| Dòng danh sách, thẻ, nút 56, chấm cấp, sao, ghim, cảnh báo, thanh cuộn, đồ HUD cảng, miếng nền HUD | `khai-bao-ui-3.json` | `to-thanh-phan-u2.png` |
+| Ba tranh buổi tối, Việt và Niamh đứng, kệ trống, khoang, icon nhóm, động cơ sáng | `tranh/khai-bao-tranh.json` | `to-kiem-tranh-u2.png` |
+
+- **Miếng nền HUD** `nen-so`: x 184 đến 440, y 866 đến 1030, vẽ trước cột Oxy.
+- **Dòng danh sách** chỉ đặt trên khung navy.
+- **Dòng, thẻ đang chọn:** tam giác là hình rời `dau-chon`, đặt giữa cạnh trái.
+- **Việt và Niamh** đều cao 620. Đứng cạnh nhau thì thu Niamh còn 0,8.
+- **Kết chương:** `tram-da-sua` hạ tối 55%, đắp `dong-co-sang` lên.
+- **Thanh nhiệt:** cảnh báo từ 60, dừng máy ở 100. **Chất thải:** cảnh báo từ 70%. Số ở `config/chuong-1/ThamSoDon.csv`, đọc từ đó.
+- **Thanh kiên nhẫn** đổi hình ở 50% và 25% là số tạm, chờ TBD-23.

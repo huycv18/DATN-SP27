@@ -5,7 +5,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 from ve import *
 import bo as B
-ANH = B.RA.parent; PH = ANH.parents[1] / "tools/prototype/wireframe/assets"; K = {k: v for f in ("khai-bao-ui.json", "khai-bao-ui-2.json") for k, v in json.loads((B.RA / f).read_text("utf8"))["images"].items()}
+ANH = B.RA.parent; PH = ANH.parents[1] / "tools/prototype/wireframe/assets"; K = {k: v for f in sorted(B.RA.glob("khai-bao-ui*.json")) for k, v in json.loads(f.read_text("utf8"))["images"].items()}
 hinh = lru_cache(None)(lambda f: Image.open(ANH / f).convert("RGBA"))
 phong = lru_cache(None)(lambda bo, n, dam: ImageFont.truetype(str(PH / f"be-vietnam-pro-{bo}-{dam}-normal.woff2"), n))
 def bo_chu(c): o = ord(c); return "vietnamese" if o in (0x102, 0x103, 0x110, 0x111, 0x128, 0x129, 0x168, 0x169, 0x1A0, 0x1A1, 0x1AF, 0x1B0) or 0x1EA0 <= o <= 0x1EF9 else "latin"
@@ -31,7 +31,7 @@ def oxy(to, x, y, pt):
     vo, khi = "du" if pt > 25 else "thap" if pt > 10 else "nguy", "du" if pt > 50 else "thap" if pt > 10 else "nguy"; dat(to, f"oxy-vo-{vo}", x, y); a, b, w, h = K["oxy-kinh"]["ong"]; n = min(h, -(-pt * 20 // 100) * 16); im = hinh(K[f"oxy-khi-{khi}"]["file"]); to.alpha_composite(im.crop((0, h - n, w, h)), (x + a, y + b + h - n)); dat(to, "oxy-kinh", x + a, y + b)
 def hud(nen, pt):
     """HUD theo ux-tung-man.md U1.1."""
-    to = nen.copy(); d = ImageDraw.Draw(to); oxy(to, 96, 660, pt); n = round(330 * pt / 100); c = 56 if pt > 10 else 67
+    to = nen.copy(); d = ImageDraw.Draw(to); dat(to, "nen-so", 184, 866, 256, 164); oxy(to, 96, 660, pt); n = round(330 * pt / 100); c = 56 if pt > 10 else 67      # nen-so là miếng nền từ bo3.py, để số không lẫn vào vật phía sau
     viet(d, 200, 992, str(n), c, "#FFFFFF" if pt <= 10 else OXY, 700, bao=KHOI); viet(d, 212 + rong(str(n), c, 700), 1002, "/330", 22, CHU, 500, bao=KHOI)
     if pt <= 50: dat(to, "huy-hieu-canh-bao", 192, 664)
     if pt <= 25: w = 268; dat(to, "khung-phu-nho", 96, 582, w, 80 - 14); dat(to, "huy-hieu-canh-bao", 116, 599); viet(d, 164, 615, "Oxy thấp" if pt > 10 else "Sắp hết Oxy", 24, "#FFFFFF", 700)
