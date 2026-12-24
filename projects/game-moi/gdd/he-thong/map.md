@@ -982,6 +982,19 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 13), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
 
+Đồ đạc trong phòng (PROPOSED, chân đế lấy theo hình phòng):
+
+| Vật | Khu | x (u) | y (u) | Va chạm |
+|---|---|---|---|---|
+| Dãy tủ đồ | C1 | 1,3 đến 5,3 | 11,05 đến 11,8 | Có |
+| Trụ cắm nguồn cạnh D1 | C2 | 33,5 đến 34,7 | 11,15 đến 11,9 | Có |
+| Bệ nhật ký trạm M4 | C3 | 11,3 đến 12,5 | 19,5 đến 20,3 | Có |
+| Bệ bản tin M3 | C7 | 59,4 đến 60,3 | 17,3 đến 18,5 | Có |
+| Bàn lái | C7 | 62,2 đến 63,4 | 11,4 đến 14,5 | Có |
+| Hai ghế, ô đựng V1 | C7 | Cạnh bàn lái, (58, 13) | | Không. Ghế cách bàn chỉ 1,2 u, cho va chạm thì thành khe hẹp dưới 3 u |
+
+Vật có va chạm đứng sát vách hoặc cách vật khác ít nhất 3 u, không chắn đường kéo buồng và đường Mảnh trôi. Phòng boss C6 không thêm vật cản nào ngoài lõi.
+
 Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy khi kéo 1,25 mỗi giây ([nguoi-choi.md](nguoi-choi.md) mục 2.5):
 
 | Buồng | Đường | Quãng (u) | Giây | Oxy |
@@ -1289,3 +1302,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Luật ghép theo bộ ghép của Tech Lead: bỏ khớp cổng, chunk đặt nghiêng, kiểm bằng bay thử trên lưới (2.9, 3.1, 3.4, 3.7, 4, 6.3). Khoang Kẹt là ngõ cụt, mốc lách tắt 40 u (2.14). Mục 6.4 chỉ còn để tra và cho cổng kiểm. Thêm số đo trên map ghép thật (8.2) | GDM duyệt, commit `4ebc9d4` | gd-world |
 | 2026-12-24 | Camera size 6,5 (3.1, 3.5, 10), số rìa mới (2.14 ý 8), đo lại quãng trống và lách tắt (8.2) | Lead bay thử và chốt | gd-world |
 | 2026-12-24 | Bớt đá khu Gần, khu Gần không quá 0,6 viên mỗi 1000 u² (2.14, 3.1, 8.2). Luật chunk trùng chỗ đã có cổng kiểm (3.1, 6.3) | Số của Tech Lead, commit `f257e33` | gd-world |
+| 2026-12-24 | Thêm va chạm cho năm đồ đạc trong Station Cinder (6.5) | Art và Tech Lead hỏi, hiện bay xuyên qua được | gd-world |
