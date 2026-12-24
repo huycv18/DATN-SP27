@@ -1,0 +1,131 @@
+{
+ "images": {
+  "KH01-hong|sang|000|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH01-hong/3ad88ef56dfb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1485.88,
+    506.3
+   ],
+   "room": "KH01-hong",
+   "lop": "sang",
+   "mon": 1
+  },
+  "KH01-hong|L1|001|Vách nam [0,4x0,4 cao 0,5]": {
+   "type": "room",
+   "file": "canh/KH01-hong/a650913ef921.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1523.88,
+    109.3
+   ],
+   "room": "KH01-hong",
+   "lop": "L1",
+   "mon": 2,
+   "foot": [
+    [
+     -10.16,
+     9.39
+    ],
+    [
+     -9.76,
+     9.39
+    ],
+    [
+     -9.76,
+     9.79
+    ],
+    [
+     -10.16,
+     9.79
+    ]
+   ],
+   "h": 0.5
+  },
+  "KH01-hong|L1|002|Chồng chăn [0,5x0,5 cao 0,4]": {
+   "type": "room",
+   "file": "canh/KH01-hong/06a3f7d0d3a1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1410.88,
+    106.3
+   ],
+   "room": "KH01-hong",
+   "lop": "L1",
+   "mon": 3,
+   "foot": [
+    [
+     -8.79,
+     9.18
+    ],
+    [
+     -8.29,
+     9.18
+    ],
+    [
+     -8.29,
+     9.68
+    ],
+    [
+     -8.79,
+     9.68
+    ]
+   ],
+   "h": 0.4
+  },
+  "KH01-hong|san|003|KH01 nền": {
+   "type": "room",
+   "file": "canh/KH01-hong/4093d0c2066e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1526.88,
+    595.3
+   ],
+   "room": "KH01-hong",
+   "lop": "san",
+   "mon": 4
+  },
+  "KH01-hong|ngoai|004|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/f583114879aa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2578.88,
+    1055.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 5
+  }
+ },
+ "use": {
+  "tram:KH01-hong": [
+   "KH01-hong|ngoai|004|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|san|003|KH01 nền",
+   "KH01-hong|L1|002|Chồng chăn [0,5x0,5 cao 0,4]",
+   "KH01-hong|L1|001|Vách nam [0,4x0,4 cao 0,5]",
+   "KH01-hong|sang|000|Đèn sàn và vách"
+  ]
+ }
+}
