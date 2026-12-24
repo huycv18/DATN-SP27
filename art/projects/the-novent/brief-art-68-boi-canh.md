@@ -1,0 +1,40 @@
+# ART-68: bối cảnh cho map và phòng, mẫu 30.1
+
+Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `projects/game-moi/briefs/dot30-boi-canh.md`, đọc hết trước. Lời Lead: "Map chưa có bối cảnh và chưa có các chi tiết bối cảnh. Các phòng cũng trống và chả có bối cảnh gì hết", "Đưa Map vào PhotoCraft rồi dựng ấy". File này chỉ ghi phần Art thêm.
+
+**Tối đa hai phiên.** `art-bai-vo` ngoài không gian, `art-viet` trong phòng. ART-67 tạm dừng.
+
+## Bước 1: tranh khung, GDM duyệt rồi mới tách món
+
+| Tranh | Phiên | Cỡ | Nền để vẽ lên |
+|---|---|---|---|
+| Mooring Basin quanh cửa khí | `art-bai-vo` | 1920 x 1080, camera 5,7, tức 94,7 px mỗi u | Bến Ember đúng chỗ trong `map.md`, sàn và trụ cửa khí hình đang dùng |
+| C1 cùng đầu C2 | `art-viet` | như trên | Hình phòng `anh/tam-concept/D/PH-C1_nen.webp`, `PH-C2_nen.webp` |
+| Trung tâm và Xưởng của Ember, bản hỏng và đã sửa | `art-viet`, sau C1 | 1920 x 1080, 83 px mỗi u, camera trạm đứng yên | `anh/ui/tranh/tram-hong.webp`, `tram-da-sua.webp` |
+
+- Việt cao 1 u đứng trong mọi tranh, hình xiên `map-ngoai/gen/nguoi-xien-v2.png` (ngoài trời), `nguoi_tram` (trong Ember).
+- Góc nhìn, sàn, vách, vật cản, vật nhặt và máy có chức năng giữ nguyên vị trí. Chỉ thêm đồ.
+- **Chọn món theo câu chuyện của nơi đó** ở bảng "Mỗi nơi một câu chuyện", không rải đồ chung chung. Mỗi khung: một hình lớn, ba vật vừa, tám chi tiết nhỏ trở lên, dồn thành cụm, có chỗ nghỉ mắt.
+- Được sinh ảnh bằng GPT, tối đa 4 lượt mỗi tranh. Ảnh mẫu đưa vào chỉ lấy hình đã duyệt trong `art/C/16-concept-art-v2/`. Prompt không ghi tên game, tên người, tên họa sĩ. Sinh ra lệch nét hoặc lệch góc thì chỉ lấy từng món rồi ghép bằng code lên nền thật.
+- Vẽ món theo cách tách được: mỗi món trọn vẹn, không dính món khác.
+
+## Tự kiểm trước khi gửi
+
+1. Thu về 480 px, chuyển xám: người thấy trước, vật nhặt thứ hai, bối cảnh sau cùng.
+2. Đặt cạnh ba hòm SLV-104, 111, 112: không món nào nhìn nhầm thành hòm nhặt được.
+3. Không món nào nằm trên đường bay, đường kéo buồng, lối cửa, trước đồ dùng cần bấm E. Món có va chạm chỉ đứng sát vách.
+4. Không vách nào trơn quá 4 u.
+5. Đặt cạnh tranh đã duyệt cùng nơi: cùng nét, cùng màu.
+
+Gửi Art Lead: tranh khung, bản xám 480 px, và danh sách món kèm cỡ theo u, lớp (`Sàn`, `L1 Đồ`, `L0`, `L2`, `L3`, `L4`, `Ánh sáng`), có va chạm không, món nào dùng lại được ở nơi khác.
+
+## Bước 2: tách món, sau khi duyệt
+
+- Cách làm như `do_vat.py` và chuẩn hòm SLV-111: đường viền kín, vẽ trọn, màu phẳng, bóng và sáng riêng. Món nhỏ gom nhiều món một file.
+- Mỗi nơi một file cảnh `.pcraft` đúng nhóm lớp ở mục "Dựng trong PhotoCraft" của đề bài, 108 px mỗi u. Chờ file khởi đầu của Tech Lead, có sớm thì đặt món vào đó.
+- Bảng món `DEC-###` do gd-world viết ở `ban-giao/art/boi-canh-tung-noi.md`. Chưa có thì đặt mã tạm, đổi sau.
+- Trong Station Ember, đồ thêm vào phải chừa mặt nạ sàn `tram-san-*.png`. Món che người thì thêm mảnh vào `tram-che.json` bằng `tram_di.py`.
+
+Lời Lead 2026-12-23 vẫn giữ cho vật cản: gọn, ít đổ nát. Phần giàu lên là đồ quanh nó.
+
+Máy thiếu bộ nhớ: mỗi phiên một tiến trình Python. Không commit, không mở trình duyệt.
