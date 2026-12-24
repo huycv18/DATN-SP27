@@ -200,3 +200,15 @@ Việc dở các phiên khác để lại:
 - Tới 9:20, việc không cần GPT: đưa Trung tâm, Xưởng vào Demo, rồi tách lớp KH01, KH02, KH03, KH04, KH06, KH07, KH13 từng phòng một.
 - 9:20: thân tàu và đá (ba tờ), rồi `loat-cinder-a.tsv`.
 - Cửa Cinder nhìn từ ngoài (VG2-3) còn hình cũ, vẽ cùng loạt Cinder.
+
+## Bản hỏng của trạm Ember đứng đầu hàng (GDM 2026-12-25, thay thứ tự ở trên)
+
+Người chơi mới thấy trạm hỏng suốt 30 phút đầu, mà tranh đẹp đều là bản đã sửa.
+
+1. Trung tâm hỏng, rồi Xưởng hỏng, dựng từ bản đã sửa, không cần GPT: tắt đèn, màn tắt hoặc nhiễu, bàn holo tối và nứt, sàn bật tấm, dây thõng, vụn dồn góc, băng ở góc, vài đèn khẩn hổ phách. Phần ngoài vách giữ nguyên.
+2. Khoang neo, Khoang liên lạc, Cảng, Động cơ theo cùng cách.
+3. 9:20: vẽ lại chỗ tắt đèn chưa ra đồ hỏng (sáu bản hỏng trong `gpt/loat-ember-9.tsv`), rồi thân tàu và đá, rồi C3, C2.
+
+- Tắt đèn mà vẫn phải biết phòng để làm gì: máy chính của phòng còn một nguồn sáng yếu chiếu vào, bóng dáng đọc được ở 480 px xám.
+- Người và vật bấm được phải sáng hơn nền. Không tối tới mức thành mảng đen.
+- Bản hỏng và bản đã sửa chung mốc, chung vị trí máy, để lúc sửa xong chỉ đổi lớp.
