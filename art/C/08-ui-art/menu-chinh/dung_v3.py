@@ -1,5 +1,5 @@
 """Menu ban 3: canh Kho giu Driftlife, toi trai sang phai, net phan (ART-85).
-python -X utf8 -I dung_v3.py gen/menu-kho-1.png -> nen-kho.png, menu-v3.png"""
+python -X utf8 -I dung_v3.py gen/menu-kho-bo-xe-1.png -> nen-kho.png, menu-v4.png"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -21,7 +21,20 @@ def nap(ten, duong):
 M = nap("menu_v2", O / "dung.py")
 P = nap("phan", O.parent / "cai-dat/dung_v3.py")
 W, H, NGA, CAM, VIEN, font, son, quet = M.W, M.H, M.NGA, M.CAM, M.VIEN, M.font, P.son, P.quet
+THU = .86  # co canh so voi khung
 LOGO = (150, 300, 690)  # x, y, rong
+
+
+def thu_nho(nen):
+    """Thu canh lai, neo mep phai, ria tren duoi trai tan vao nen dem."""
+    w, h = round(W * THU), round(H * THU)
+    a = np.asarray(nen.resize((w, h), Image.LANCZOS)).astype(float)
+    y, x = np.mgrid[0:h, 0:w]
+    k = np.clip(np.minimum.reduce([x, y, h - 1 - y]) / 110, 0, 1)[..., None]
+    to = np.full((H, W, 3), VIEN, float)
+    t = (H - h) // 2
+    to[t:t + h, W - w:] = np.array(VIEN) * (1 - k) + a * k
+    return Image.fromarray(to.astype(np.uint8))
 
 
 def toi_dan(nen):
@@ -78,7 +91,7 @@ def menu(nen, chon=0):
 
 if __name__ == "__main__":
     goc = P.mo_nen(sys.argv[1])
-    nen = toi_dan(goc)
+    nen = toi_dan(thu_nho(goc))
     ra = Path(sys.argv[2]) if len(sys.argv) > 2 else O
     nen.save(ra / "nen-kho.png")
-    menu(nen).save(ra / "menu-v3.png")
+    menu(nen).save(ra / "menu-v4.png")
