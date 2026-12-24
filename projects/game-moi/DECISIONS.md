@@ -822,3 +822,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-24: Chốt cỡ map cho concept, vẽ bốn tờ ngay
 
 - Lead: "tập trung để hoàn thành sớm concept Art". GDM chốt cỡ 480 x 192 u và bố cục map dự phòng LayoutVersion 13 cho bốn tờ concept map, không chờ sửa nền trên bản web vì nền không đổi vị trí vật nào.
+
+## 2026-12-24: Map Vành đai ngoài phải có hình dáng, bỏ khung chữ nhật
+
+- Lead: "Map cần hình dáng và bố cục có ý đồ, hiện tại hình dáng map đang là hình chữ nhật khá đơn thuần. Tôi muốn Map tạo được giảm giác rộng lớn, đa dạng hình dáng có các ngõ ngách mở ra để khám phá".
+- Rút lại việc chốt bố cục LayoutVersion 13 cho bốn tờ concept map. Diện tích gấp bốn giữ nguyên, hình dáng và bố cục thiết kế lại.
+- Hướng GDM (PROPOSED): hình dáng lớn dựng tay và cố định, mỗi chuyến đổi phần ruột và ngách nào đang mở. gd-world vẽ phương án trước, duyệt rồi mới sửa luật, bản web và tranh.
