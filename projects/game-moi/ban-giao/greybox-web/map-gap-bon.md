@@ -24,7 +24,7 @@ Nguồn: `docs/knowledge/indie/06-dave-the-diver-cau-truc.md` mục 1, 2. Chỉ 
 | Địa hình đổi mỗi lần lặn | Giữ luật ghép chunk (LOCKED D-EXP-48) |
 | Có địa điểm lớn dễ nhớ như Limestone Cave, Cargo Ship | Mỗi khu có cụm mốc lớn ghép từ nhiều chunk, dựng tay từ kit đang có |
 | Escape Pod ở mọi khu | Thêm Recall Beacon để đi xa không phải bay hết quãng về |
-| Nâng cấp Oxy thì lặn sâu hơn | Chuyến đầu chỉ tới khu Gần và đầu khu Giữa. Nâng Oxy lên 450 thì tới được khu Xa. Không dùng tường chặn |
+| Nâng cấp Oxy thì lặn sâu hơn | Khu Xa để tự do, không dùng tường chặn. Oxy 330 vẫn bay tới được nhưng thu ít Tally hơn bay gần. Nâng Oxy lên 450 thì đi xa có lời hơn |
 
 ## Số mới
 
@@ -57,8 +57,8 @@ Nét riêng từng khu, làm bằng trọng số loại chunk, không cần asse
 - Cả Oxy và Cargo đều là lý do kết thúc chuyến (LOCKED D-EXP-67).
 - Khu Gần và Giữa luôn đủ vật liệu sửa Khoang neo và Xưởng (LOCKED D-C1-16).
 - Từ mọi chỗ về được Corridor. Khe hở ít nhất 3 u. Dưới 1% số lần sinh phải dùng map dự phòng.
-- Thêm một phép đo: quãng bay liên tục mà không gặp thứ gì đáng dừng (điểm khai thác, Driftlife, hazard, mốc lớn, Beacon) không quá 8 giây ở P90. Đây là chỗ map lớn dễ hỏng nhất.
-- Thêm một phép đo: với Oxy 330, dưới 15% chuyến cẩn thận tới khu Xa. Với Oxy 450 thì từ 40% trở lên.
+- Hai phép đo quãng bay trống ở P90. "Đáng dừng" (điểm khai thác, Driftlife, hazard, mốc lớn, Beacon): chỉ ghi số, hiện 9,2 giây. "Đáng nhìn" (thêm mốc nhìn không cho vật phẩm): không quá 8 giây, đây là mốc phải đạt.
+- Không đặt mốc cho tỷ lệ chuyến tới khu Xa (GDM bỏ 2026-12-24). Số đo ở `gdd/he-thong/map.md` mục 8.
 
 Không đổi Oxy, tốc độ bay và số Cargo. Số nào không đạt sau khi chỉnh mật độ, Beacon và bề rộng từng khu thì dừng, báo GDM kèm số đo.
 

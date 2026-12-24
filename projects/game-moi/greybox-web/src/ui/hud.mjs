@@ -7,6 +7,7 @@ import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { lopChung } from './lop.mjs';
 import { moHinhHud, doNhay, khungBanDo } from '../tools/logic.mjs';
 import { tenVat } from '../game/index.mjs';
+import { khuTai } from '../map/vien.mjs';
 
 export const id = 'hud';
 export const hud = true;
@@ -23,7 +24,7 @@ const loaiDungCu = (ten) => (!ten ? 'trong' : /Tether/.test(ten) ? 'tether' : /D
 
 function tenKhu(ctx) {
   const p = ctx.player;
-  const z = (ctx.map?.zones ?? []).find((o) => p.x >= o.minX && p.x < o.maxX && p.z >= (o.minZ ?? -Infinity) && p.z < (o.maxZ ?? Infinity));
+  const z = khuTai(ctx.map, p.x, p.z);
   return z ? KHU[z.id] ?? z.name ?? null : null;
 }
 

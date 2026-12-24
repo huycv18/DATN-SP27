@@ -8,6 +8,7 @@ D = Path(__file__).resolve().parent; V2 = D.parent
 sys.path[:0] = [str(D), str(V2 / "driftlife/trang-thai")]
 from dung import tach, cat
 import vo_ember_v2 as VO
+from dang import PHAO_Y, RAN_X, RAN_Y
 from khung import vat, hop, xoay, iso, V4_DE, RAN_DE
 KIT = json.loads((D / "kit/kit.json").read_text("utf8"))
 MUC, GIAY, MO, CAM, HONG = "#1E2345", "#E8E6E1", "#5C6078", (242, 107, 29), (214, 48, 155)
@@ -66,15 +67,17 @@ def vong(m, x, y, mau):
 
 def quang(m, X, Y, r, mau, dam):
     """Quầng sáng mềm, vẽ dưới đèn."""
-    q = Image.new("RGBA", m.co, mau + (0,)); a = Image.new("L", m.co); ImageDraw.Draw(a).ellipse((X - r, Y - r * .75, X + r, Y + r * .75), fill=dam)
-    q.putalpha(a.filter(ImageFilter.GaussianBlur(r * .45))); m.to.alpha_composite(q)
+    k = int(r * 3) + 4; x, y, x1, y1 = max(0, int(X) - k), max(0, int(Y) - k), min(m.co[0], int(X) + k), min(m.co[1], int(Y) + k)      # chỉ làm trên ô quanh đèn cho nhanh
+    if x >= x1 or y >= y1: return
+    a = Image.new("L", (x1 - x, y1 - y)); ImageDraw.Draw(a).ellipse((X - x - r, Y - y - r * .75, X - x + r, Y - y + r * .75), fill=dam)
+    q = Image.new("RGBA", a.size, mau + (0,)); q.putalpha(a.filter(ImageFilter.GaussianBlur(r * .45))); m.to.alpha_composite(q, (x, y))
 
-def phao(y0=0, y1=96, cua=True):
-    """Chỗ đặt phao, GDM chốt 2026-12-24: cách nhau 4 u, mỗi hàng 24, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38), tổng 46."""
+def phao(y0=PHAO_Y[0], y1=PHAO_Y[1], cua=True):
+    """Chỗ đặt phao, GDM chốt 2026-12-24: cách nhau 4 u, chạy hết đoạn y của Recovery Corridor, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38)."""
     return [(x, y) for y in range(y1 - 2, y0, -4) for x in (0, -6) if not (cua and x == 0 and y in (34, 38))]
-assert len(phao()) == 46
+assert len(phao()) == (PHAO_Y[1] - PHAO_Y[0]) // 4 * 2 - 2
 
-def corridor(m, y0=0, y1=96, dai=30, cua=True):
+def corridor(m, y0=PHAO_Y[0], y1=PHAO_Y[1], dai=30, cua=True):
     """Recovery Corridor: hai hàng phao đèn trắng cách đều 4 u ở x = -6 và x = 0, đoạn 24 u nối đuôi được. Phao thấp hơn tầm bay 0,5 u nên không che người."""
     l = Image.new("RGBA", m.co); ImageDraw.Draw(l).polygon([m.p(*q) for q in ((-6, y0), (0, y0), (0, y1), (-6, y1))], fill=(170, 190, 235, dai)); m.to.alpha_composite(l)
     for x, y in phao(y0, y1, cua):
@@ -102,10 +105,11 @@ MOTH = (27, 36.5)                                                             # 
 VAT = {"ember-coc-neo-v1": (11, 41.5), "ember-coc-neo-v2": (11, 30.5), "ember-da-v3": (29, 41.5), "ember-da-v4": (31, 30.5)}
 CO_VAT = {"ember-coc-neo-v1": (3, 1.4), "ember-coc-neo-v2": (3, 1.4), "ember-da-v3": (2.8, 2.8), "ember-da-v4": (2.4, 2.4)}
 
-def canh_ember(m, vo=True, ng=()):
+def canh_ember(m, vo=True, ng=(), nho=True, dai=PHAO_Y):
+    """nho=False bỏ mảnh vỡ và Driftmoth, cho tờ mà chúng chỉ còn vài px."""
     troi(m)
     san = m.cum("ember-san", 0, 36, sau_l2)
-    corridor(m)
+    corridor(m, *dai)
     if vo:   # vỏ dáng C đã duyệt, bản rút tay cập. Tỉ lệ và tâm trạm đo trên ảnh, dời x -25,4 y +33,4 theo khung-map
         o = Image.open(V2 / "tram/01-ember-v2.png").convert("RGB"); a = np.asarray(o).astype(int)
         from scipy.ndimage import label
@@ -114,9 +118,9 @@ def canh_ember(m, vo=True, ng=()):
         f = m.U / VO.U; o = o.resize((round(o.width * f), round(o.height * f)), Image.LANCZOS); X, Y = m.p(-25.4, 33.4); m.dan(diu(o, k=.72), X - VO.OX * f, Y - VO.OY * f)
     moth = sat(V2.parent / "15-style-citizen-sleeper/quai/driftmoth.png"); slv = sat(V2 / "icon-vat-pham/ic_slv101_manh_vo_troi.png")
     viec = [((x, y), lambda t=t, x=x, y=y: m.cum(t, x, y, diu)) for t, (x, y) in VAT.items()]
-    viec += [(p, lambda p=p: hinh(m, slv, *p, dai=.7)) for p in SLV] + [(MOTH, lambda: hinh(m, moth, *MOTH, dai=.5, h=.3)), ((.4, 36), lambda: m.cum("ember-cua-khi", 0, 36, diu))]
+    viec += [(p, lambda p=p: hinh(m, slv, *p, dai=.7)) for p in SLV * nho] + [(MOTH, lambda: hinh(m, moth, *MOTH, dai=.5, h=.3))] * nho + [((.4, 36), lambda: m.cum("ember-cua-khi", 0, 36, diu))]
     viec += [((x, y), lambda a=a, c=c, x=x, y=y: (vong(m, x, y, CAM if a == "viet" else HONG), hinh(m, nguoi(a), x, y, cao=c, h=.05, chan=True))) for a, x, y, c in ng]
-    for x, y, w, s in [(*VAT[t], *CO_VAT[t]) for t in list(VAT)[:2]] + [(*p, .6, .6) for p in SLV[:3]] + [(x, y, .8, .8) for _, x, y, _ in ng]: bong(m, san, x, y, w, s)
+    for x, y, w, s in [(*VAT[t], *CO_VAT[t]) for t in list(VAT)[:2]] + [(*p, .6, .6) for p in SLV[:3] * nho] + [(x, y, .8, .8) for _, x, y, _ in ng]: bong(m, san, x, y, w, s)
     for _, f in sorted(viec, key=lambda v: -sum(v[0])): f()
 
 class Bang:
@@ -163,7 +167,7 @@ def bong_cinder(U):
     return m.to
 
 def ember():
-    m = May(24, (0, 36), (627, 674), (1920, 1080)); hai = [("viet", 3.2, 36.6, 1.0), ("niamh", 1.6, 34.4, .8)]; canh_ember(m, ng=hai); c = bong_cinder(24); m.dan(c, 1232, 100); to = m.to.convert("RGB"); d = ImageDraw.Draw(to)
+    m = May(24, (0, 36), (627, 674), (1920, 1080)); hai = [("viet", 3.2, 36.6, 1.0), ("niamh", 1.6, 34.4, .8)]; canh_ember(m, ng=hai, dai=(0, 96)); c = bong_cinder(24); m.dan(c, 1232, 100); to = m.to.convert("RGB"); d = ImageDraw.Draw(to)
     chu(d, 30, 18, "Ember Mooring", 32, True); chu(d, 30, 62, "Tranh ở 24 px mỗi u. Trong game 108 px mỗi u.", 17, mau="#B9B7D6")
     chu(d, 1892, 24, "Ảnh AI, concept. GDM duyệt 2026-12-24", 18, True, "#FFB98A", "ra")
     khung_o(to, bang_ember(520, 300), 24, 126, "Mặt bằng, đơn vị u")
@@ -171,7 +175,7 @@ def ember():
                           (21.7, 33, -1.2, "SLV-101", "ma"), MOTH + (.9, "Driftmoth", "ms"), (2.5, 22, 0, "Recovery Corridor, 6 u", "lm"), (12, 31, -3.6, "Sàn bến, lớp L2", "la")):
         X, Y = m.p(x, y, h); chu(d, X, Y, t, 16, True, "#DCD9F2", n)
     chu(d, 1232 + c.width / 2, 196, "Bóng Cinder, lớp L4", 16, True, "#DCD9F2", "ma")
-    o = May(108, (0, 36), (285, 238), (600, 540)); canh_ember(o, False, [("viet", 1.1, 36.3, 1.0), ("niamh", -1.5, 35.6, .8)])
+    o = May(108, (0, 36), (285, 238), (600, 540)); canh_ember(o, False, [("viet", 1.1, 36.3, 1.0), ("niamh", -1.5, 35.6, .8)], dai=(0, 96))
     khung_o(to, o.to, 1296, 520, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
     # màn 1920x1080, người chơi ở (0, 36) giữa màn, ô cắt từ px (1130, 0). Tâm bóng ở px (1350, 165), chừa góc trên phải cho Minimap (HUD-19)
     g = May(108, (0, 36), (960 - 1130, 540), (510, 350)); troi(g); c = bong_cinder(108); g.dan(c, 220 - c.width / 2, 165 - c.height / 2); q = ImageDraw.Draw(g.to)
@@ -237,18 +241,19 @@ def moc_doan(m, d, x, y0, y1, t, dau_="rm"):
     c = m.p(x + (-.7 if dau_ == "rm" else .7), (y0 + y1) / 2); chu(d, *c, t, 17, True, "#DCD9F2", dau_)
 
 def bang_corridor(w, h):
-    """Cả dải 96 u với đủ 46 phao."""
-    b = Bang(w, h, 7.4, -17, 102); b.hop(-6, 0, 0, 96, "#D5DDEA", "#8FA3C4", 3); b.vach(0, 34, 0, 38, "#E0701A", 9)
-    for x, y in phao(): b.tron(x, y, 1.1, "#FFFFFF")
-    b.t(-8, 95, "y 96", 28, c=MO, a="rm"); b.t(-8, 1, "y 0", 28, c=MO, a="rm")
-    for y, t, dam in ((90, "Dài 96 u, rộng 6 u (tạm)", 1), (82, "Mỗi hàng 24 phao, cách 4 u", 0), (74, "Phao đầu cách mép 2 u", 0), (42, "Cửa khí ở (0, 36)", 1), (34, "Bỏ 2 phao sát trụ:", 0), (26, "(0, 34) và (0, 38)", 0), (12, "Tổng 46 phao", 1)): b.t(3.5, y, t, 32, bool(dam), MUC if dam else "#4A4F6E", "lm")
+    """Cả dải Recovery Corridor với đủ phao, số lấy từ map-dang-a.json. Vẽ lệch lên 12 u cho cân giữa ô."""
+    y0, y1 = PHAO_Y; n, L = len(phao()), y1 - y0; b = Bang(w, h, 7.4, -17, 102); b.hop(-6, y0 + 12, 0, y1 + 12, "#D5DDEA", "#8FA3C4", 3); b.vach(0, 46, 0, 50, "#E0701A", 9)
+    for x, y in phao(): b.tron(x, y + 12, 1.1, "#FFFFFF")
+    b.t(-8, y1 + 11, f"y {y1}", 28, c=MO, a="rm"); b.t(-8, y0 + 13, f"y {y0}", 28, c=MO, a="rm")
+    for y, t, dam in ((82, f"Dài {L} u, rộng 6 u (tạm)", 1), (74, f"Mỗi hàng {L // 4} phao, cách 4 u", 0), (66, "Phao đầu cách mép 2 u", 0), (52, "Cửa khí ở (0, 36)", 1), (44, "Bỏ 2 phao sát trụ:", 0), (36, "(0, 34) và (0, 38)", 0), (22, f"Tổng {n} phao", 1)): b.t(3.5, y, t, 32, bool(dam), MUC if dam else "#4A4F6E", "lm")
     return b.xong()
 
 def recovery():
-    m = May(40, (-3, 64), (1230, 540), (1920, 1080)); troi(m); corridor(m, dai=34); nhom_nguoi(m, [("viet", -2.2, 65), ("niamh", -3.8, 63)]); to = m.to.convert("RGB")
+    # tranh đã duyệt minh họa đoạn lặp 24 u, dải trong tranh vẽ dài hơn dải thật để lấp khung
+    m = May(40, (-3, 64), (1230, 540), (1920, 1080)); troi(m); corridor(m, 0, 96, 34); nhom_nguoi(m, [("viet", -2.2, 65), ("niamh", -3.8, 63)]); to = m.to.convert("RGB")
     d = dau(to, "Recovery Corridor", "Tranh ở 40 px mỗi u. Trong game 108 px mỗi u.", 440); moc_doan(m, d, 1.6, 52, 76, "Một đoạn 24 u", "lm")
     khung_o(to, bang_corridor(380, 400), 1516, 110, "Mặt bằng, đơn vị u")
-    o = May(108, (-3, 64), (310, 262), (620, 480)); troi(o); corridor(o, dai=34); nhom_nguoi(o, [("viet", -2.2, 64.7), ("niamh", -3.9, 63.6)]); khung_o(to, o.to, 24, 576, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
+    o = May(108, (-3, 64), (310, 262), (620, 480)); troi(o); corridor(o, 0, 96, 34); nhom_nguoi(o, [("viet", -2.2, 64.7), ("niamh", -3.9, 63.6)]); khung_o(to, o.to, 24, 576, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
     s = May(120, (0, 0), (0, 0), (330, 356)); q = ImageDraw.Draw(s.to)
     for ten, X, Y, mau, dam, k in (("corridor-phao", 84, 150, (226, 236, 255), 150, .75), ("cinder-den-sang", 236, 140, (240, 172, 84), 130, 1.1), ("cinder-den-tat", 236, 292, None, 0, 1.1)):
         if mau: quang(s, X, Y - 30, 92, mau, dam)
@@ -262,26 +267,26 @@ def recovery():
     s = np.abs(np.asarray(a.to).astype(int) - np.asarray(b.to)).max(); print("corridor dời 24 u: lệch lớn nhất", s, "mức màu"); assert s <= 2
 
 # ---------------------------------------------------------------- Rạn vụn
-def ran_vun(m, y0, y1, bo=(), giua=None):
+def ran_vun(m, y0, y1, bo=(), giua=None, x=RAN_X[0]):
     """Tường gồm hai cụm 12 u thay nhau, chu kỳ 24 u. bo: khoảng y để trống làm khe chương 2, cụm hai bên lùi ra."""
     mieng = [(y, "ran-a" if y % 24 == 0 else "ran-b") for y in range(y0, y1, 12)]
     for y, k in sorted(mieng, reverse=True):
         if giua and y == 0: giua()
-        m.cum(k, 240, y if not bo else (y + bo[1] - 12 if y >= 12 else y + bo[0]), lambda i, U: diu(i, k=.82))
+        m.cum(k, x, y if not bo else (y + bo[1] - 12 if y >= 12 else y + bo[0]), lambda i, U: diu(i, k=.82))
 
 def bang_ran(w, h):
     b = Bang(w, h, w * 2 / 34, 222, 38.2); b.hop(240, 12, 248, 36, "#6F7AA3", MUC, 3); b.vach(240, 24, 248, 24, "#C9D0E6", 3)
-    b.t(244, 37, "8 u", 32, True); b.t(249, 24, "24 u", 32, True, a="lm"); b.t(244, 30, "cụm b", 30, c="#F3EFE6"); b.t(244, 18, "cụm a", 30, c="#F3EFE6"); b.t(231, 25, "Vùng chơi", 30, c="#4A4F6E"); b.t(231, 22.6, "x tới 240", 30, c="#4A4F6E"); b.t(239, 9.4, "x 240 đến 248, y 0 đến 96", 30, c="#4A4F6E"); b.t(239, 7, "Bốn đoạn 24 u, chặn cứng", 30, c="#4A4F6E"); return b.xong()
+    b.t(244, 37, "8 u", 32, True); b.t(249, 24, "24 u", 32, True, a="lm"); b.t(244, 30, "cụm b", 30, c="#F3EFE6"); b.t(244, 18, "cụm a", 30, c="#F3EFE6"); b.t(231, 25, "Vùng chơi", 30, c="#4A4F6E"); b.t(231, 22.6, f"x tới {RAN_X[0]}", 30, c="#4A4F6E"); b.t(239, 9.4, f"x {RAN_X[0]} đến {RAN_X[1]}, y {RAN_Y[0]} đến {RAN_Y[1]}", 30, c="#4A4F6E"); b.t(239, 7, f"{(RAN_Y[1] - RAN_Y[0]) // 24} đoạn 24 u, dài {RAN_Y[1] - RAN_Y[0]} u, chặn cứng", 30, c="#4A4F6E"); return b.xong()
 
 def ran():
-    m = May(30, (244, 24), (1150, 500), (1920, 1080)); troi(m); ran_vun(m, -24, 84); nhom_nguoi(m, [("viet", 236, 31), ("niamh", 234, 32)]); to = m.to.convert("RGB")
+    m = May(30, (244, 24), (1150, 500), (1920, 1080)); troi(m); ran_vun(m, -24, 84, x=240); nhom_nguoi(m, [("viet", 236, 31), ("niamh", 234, 32)]); to = m.to.convert("RGB")
     d = dau(to, "Rạn vụn", "Tranh ở 30 px mỗi u. Trong game 108 px mỗi u."); moc_doan(m, d, 238.6, 12, 36, "24 u, nối đuôi lặp lại")
     khung_o(to, bang_ran(380, 400), 1516, 110, "Mặt bằng, đơn vị u")
-    o = May(108, (240, 18), (250, 290), (620, 480)); troi(o); ran_vun(o, 0, 48); nhom_nguoi(o, [("viet", 238.4, 17.4), ("niamh", 239, 16)]); khung_o(to, o.to, 24, 576, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
+    o = May(108, (240, 18), (250, 290), (620, 480)); troi(o); ran_vun(o, 0, 48, x=240); nhom_nguoi(o, [("viet", 238.4, 17.4), ("niamh", 239, 16)]); khung_o(to, o.to, 24, 576, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
     s = May(24, (244, 12), (240, 190), (480, 380)); troi(s)
     def sang():      # sáng nhẹ từ phía dải mới, vẽ giữa hai cụm để tường gần che bớt
         for i in range(5): X, Y = s.p(247 + 2.2 * i, 12); quang(s, X, Y, (3.2 + .5 * i) * s.U, (176, 204, 255), 62)
-    ran_vun(s, -24, 48, (-3, 15), sang); nhom_nguoi(s, [("viet", 238, 12)])
+    ran_vun(s, -24, 48, (-3, 15), sang, 240); nhom_nguoi(s, [("viet", 238, 12)])
     q = ImageDraw.Draw(s.to); chu(q, 14, 350, "Khe rộng 6 u là số tạm, ánh sáng do code vẽ", 15); khung_o(to, s.to, 676, 676, "Khe mở khi sang chương 2")
     to.save(D / "ran-vun.png"); n = May(30, (244, 12), (960, 540), (1920, 1080)); [n.cum(k, 240, y) for k, y in (("ran-b", 12), ("ran-a", 0))]
     do_lai(n, {k: [(240 + x, y + z) for x, z in RAN_DE] for k, y in (("ran-a", 0), ("ran-b", 12))}, nga=.7)

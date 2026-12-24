@@ -1,6 +1,6 @@
 # Greybox web: mô tả cho Dev
 
-GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 12). Cổng kiểm: `tools/kiem-greybox.mjs`.
+GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 13). Cổng kiểm: `tools/kiem-greybox.mjs`.
 
 ## 1. Tóm tắt
 
@@ -12,7 +12,7 @@ Dựng một bản bay thử trên trình duyệt bằng khối thô. Người c
 
 | Mốc | Dựng gì | Xong khi |
 |---|---|---|
-| 1 | Vành đai ngoài theo map dự phòng dựng tay, 6 x 4 chunk | Bay hết một chuyến, về được, xuất được số đo |
+| 1 | Vành đai ngoài theo map dự phòng, 12 x 8 chunk | Bay hết một chuyến, về được, xuất được số đo |
 | 2 | Nội thất Station Cinder, 64 x 24 u | Đi từ C1 tới C7, mở D1, D2, D3 bằng phím giả lập |
 | 3 | Map ghép theo seed từ kho 16 chunk | Cùng seed ra cùng map, 5 seed mẫu trong JSON khớp từng ô |
 
@@ -85,8 +85,8 @@ Camera bám người chơi bằng SmoothDamp 0,25 giây, vùng chết 1 u (PROPO
 |---|---|---|---|---|---|---|
 | L0 | 2,5 đến 4 | 1,25 | 0% | 35% | 0 | 0 đến 2 mảnh mỗi màn, che tối đa 15% màn |
 | L1 | 0 | 1 | 0% | 100% | 0 | Toàn bộ gameplay |
-| L2 | -2,5 đến -1,5 | 0,85 | 15% | 60% | 0,3 | Phủ 25% màn, riêng Ember Mooring 40% |
-| L3 | -5 đến -4 | 0,65 | 45% | 40% | 0,2 | Phủ 20% màn |
+| L2 | -2,5 đến -1,5 | 0,85 | 15% | 60% | 0,3 | Phủ 4, 8, 12% theo khu Gần, Giữa, Xa. Ember Mooring 25% tính cả sàn bến |
+| L3 | -5 đến -4 | 0,65 | 45% | 40% | 0,2 | Phủ 6, 12, 14% theo khu. Ember Mooring 6% |
 | L4 | -12 đến -8 | 0,4 | 75% | 25% | 0,1 | 1 đến 2 khối lớn mỗi màn |
 | Sky | xa vô cùng | 0,05 | - | - | - | Chấm sao |
 
@@ -104,14 +104,24 @@ Mảnh nền không có trong JSON. Dev tự rải theo seed từ `LayerCoverage
 
 Cửa khí có hai trụ ở L1, là vật cản, khai ở `Obstacles` của mốc `LM-AIRLOCK`, `Center` tính từ `Position` của mốc (PROPOSED, `map.md` 2.11). Mỗi trụ 0,8 x 0,7 u, cao 0,75 u, tâm ở (0,4, 33,65) và (0,4, 38,35), lòng 4 u. Tâm lệch 0,4 u về phía đông để mặt tây trụ nằm đúng mép Corridor: đặt ở x = 0 thì Corridor chỗ đó còn 5,6 u, dưới 6 u. Trụ không nằm trong chunk nên luật cổng chunk rộng 8 u không áp cho nó, nhưng phép đo map ghép (K9) có tính nó.
 
-**Rải L2 để không thành sàn nhà** (PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
+**Nền theo khu** (PROPOSED, `do-sau-thi-giac.md` mục 5, số ở `VisualDepth.csv`). `LayerCoverage` có một dòng cho mỗi khu: `outer_belt_near`, `outer_belt_mid`, `outer_belt_far`. Khu tính theo cột ở `ColumnDepthTags`, ô ngoài map lấy khu của cột gần nhất.
 
-1. Sàn bến giữ nguyên, nhưng **tính vào** 40% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
+| Khu | Cạnh dài mảnh L2 | Cạnh ngắn so với cạnh dài | Số mảnh một cụm |
+|---|---|---|---|
+| Gần | 2 đến 5 u | 0,4 đến 0,8 | 1 |
+| Giữa | 4 đến 12 u | 0,2 đến 0,35, ra dáng thân tàu dài | 1 |
+| Xa | 2 đến 8 u | 0,6 đến 0,9 | 3 đến 6 |
+
+Mảnh là đá thì vẽ khối nhiều cạnh, không vẽ hộp. Chừa trống 1,5 u quanh mốc nhìn (mục 8.3).
+
+**Rải L2 để không thành sàn nhà** (cỡ mảnh ở luật 3 giờ chỉ dùng cho Ember Mooring, PROPOSED, GD-095, bảng `LayerScatter`). Bản đầu rải đủ mức phủ (lúc đó 40%) rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
+
+1. Sàn bến giữ nguyên, nhưng **tính vào** 25% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
 2. Các mảnh không chồng nhau, không chồng sàn bến, cách nhau ít nhất 0,4 u tính từ mép tới mép. Khe đó nhìn xuống L3, L4 hoặc vực.
 3. Cạnh dài mỗi mảnh: 60% từ 1 đến 1,6 u, 30% từ 1,6 đến 2,4 u, 10% từ 2,4 đến 3 u. Cạnh ngắn bằng 0,5 đến 0,9 cạnh dài, không dưới 0,8 u. Xoay tự do.
 4. Đặt hỏng 200 lần liên tiếp thì dừng, chấp nhận thiếu vài phần trăm.
 
-Thử 50 lần mỗi khu: Vành đai ngoài đạt trung bình 25,0% trên mức 25%, thấp nhất 23,4%. Ember Mooring đạt 40,1% trên mức 40%, thấp nhất 39,6%. Số đo lúc mảnh đứng yên. L2 trôi tối đa 0,3 u/s nên khe có lúc hẹp lại, muốn giữ khe thì cho các mảnh gần nhau trôi cùng hướng và cùng nhịp. Luật bóng không đổi: bóng rơi vào khe thì lấy mặt L3 nếu còn trong 5 u, không có thì bỏ bóng.
+Thử 50 lần mỗi khu với mức phủ cũ 25% và 40%: Vành đai ngoài đạt trung bình 25,0% trên mức 25%, thấp nhất 23,4%. Ember Mooring đạt 40,1% trên mức 40%, thấp nhất 39,6%. Số đo lúc mảnh đứng yên. L2 trôi tối đa 0,3 u/s nên khe có lúc hẹp lại, muốn giữ khe thì cho các mảnh gần nhau trôi cùng hướng và cùng nhịp. Luật bóng không đổi: bóng rơi vào khe thì lấy mặt L3 nếu còn trong 5 u, không có thì bỏ bóng.
 
 ### 2.4 Bóng
 
@@ -377,12 +387,12 @@ Lố tính từ mép vùng bay. Vậy ra xa nhất khoảng 11,3 u so với vùn
 
 | Khoảng cách tới vùng gốc | Phủ L2 | Phủ L3 |
 |---|---|---|
-| Trong map, để so | 25% | 20% |
-| 0 đến 8 u | 14% | 16% |
+| Trong map, để so | 4, 8, 12% theo khu | 6, 12, 14% theo khu |
+| 0 đến 8 u | 12% | 14% |
 | 8 đến 16 u | 8% | 12% |
 | 16 đến 48 u | 4% | 8% |
 
-- Mảnh vỡ thưa dần từ mép map, để người chơi nhìn ra là đang ở ngoài.
+- Mảnh vỡ thưa dần từ mép map, để người chơi nhìn ra là đang ở ngoài. Khu cạnh đó thưa hơn số trong bảng thì lấy số của khu.
 - Camera thấy xa 11,4 u từ tâm. Lớp có Parallax f cần rải tới 16 + 11,4 / f tính từ vùng gốc: L2 29,4 u, L3 33,5 u, L4 44,5 u. `DecorMargin` 48 u đủ cho cả ba.
 - Nền trời cần tối đa 3044 x 1876 px (Tech Lead tính). Bản 3176 x 1968 đang đặt vẫn đủ.
 - L4 và nền trời giữ như trong map.
@@ -591,34 +601,35 @@ trả ((t ^ (t >>> 14)) >>> 0) / 4294967296
 
 2. Lần thử thứ n, đếm từ 0, khởi tạo `a = (seed + imul(n, 0x9E3779B9)) >>> 0`.
 3. Đặt trước hai chunk neo theo `MapAnchorInstance`: Ember Mooring ở `[0, 1]`, Lối vào Cinder ở `[2, 2]`.
-4. Điền 22 ô còn lại theo `GeneratorSettings.CellOrder`, từ gần ra xa.
-5. Ở mỗi ô, lọc `ChunkDefinition` theo đúng thứ tự trong JSON, mọi bản gốc trước rồi tới mọi bản lật. Bỏ chunk neo và chunk đã dùng. Chunk được giữ khi đạt đủ:
-   - `DepthTags` có khu của cột đó, theo `ColumnDepthTags`.
+4. Đặt 5 cụm mốc lớn theo thứ tự `Clusters`. Chỗ đặt được là mọi ô gốc trong `CellOrder` mà cả cụm nằm đúng khu, còn trống và không chạm cạnh chunk neo hay cụm khác. Gọi RNG một lần cho mỗi cụm, lấy phần tử `floor(r * số chỗ)`. Không còn chỗ thì hỏng lần thử.
+5. Điền các ô còn lại theo `CellOrder`. Ở mỗi ô, lọc `ChunkDefinition` theo đúng thứ tự sau khi thêm bản lật (bản gốc, `-L`, `-D` và `-LD`, rồi lượt dùng thứ hai `-2`). Chunk được giữ khi đạt đủ:
+   - `DepthTags` có khu của cột đó, chưa dùng, không phải chunk neo hay ô của cụm.
    - Ở cột 0 thì phải mở phía W.
-   - Không ô kề nào là bản gốc hay bản lật của chính nó.
+   - Không ô kề nào là bản khác của cùng một chunk gốc.
    - Với mọi ô kề đã đặt, hai bên cùng mở hoặc cùng đóng.
    - Nối được ít nhất một ô kề đã đặt bằng cổng mở. Cột 0 coi như đã nối với Corridor.
    - Không để hai chunk `RiskTag: High` nối thẳng nhau.
-6. Không còn chunk nào thì hỏng lần thử. Còn thì gọi RNG một lần, nhân tổng `Weight`, trừ dần theo thứ tự, chunk đầu tiên làm số âm là chunk được chọn.
-7. Đủ ô thì kiểm: cả 24 chunk về được Corridor, có ít nhất một vòng khép kín không tính Corridor.
-8. Chọn Beacon: gom marker Beacon ở khu Xa (`BeaconDepthTags`) theo thứ tự `SpawnMarker`, không có marker nào thì hỏng lần thử. Có thì gọi RNG một lần, lấy phần tử `floor(r * số lượng)`.
-9. Quá 40 lần thử thì dùng map dự phòng.
+6. Trọng số của chunk là `ZoneTypeWeights` của khu và loại, chia đều cho mọi chunk cùng loại trong kho của khu đó. Gọi RNG một lần, nhân tổng trọng số, trừ dần theo thứ tự, chunk đầu tiên làm số âm là chunk được chọn.
+7. Ô nào hết chunk thì lùi một ô: gỡ chunk vừa đặt, bốc tiếp trong các chunk còn lại của ô đó, không lọc lại. Lùi quá `MaxBacktracks` lần thì hỏng lần thử.
+8. Đủ ô thì kiểm: cả 96 chunk về được Corridor, có ít nhất một vòng khép kín không tính Corridor.
+9. Chọn 3 Beacon, mỗi dải cột trong `BeaconColumns` một cái: làm theo thứ tự dải, gom marker Beacon trong dải theo thứ tự `SpawnMarker`, bỏ marker cách một Beacon đã chọn dưới `BeaconMinColumnGap` (2) cột. Không còn marker thì hỏng lần thử, có thì gọi RNG một lần.
+10. Quá 40 lần thử thì dùng map dự phòng.
 
 ### 8.1 Rải nội dung
 
-Luật và số dùng chung cho web và Unity. Tất cả là số thử, chờ chốt ở TBD-08. Rải sau bước 8, bằng một RNG riêng để không làm lệch bố cục: cùng thuật toán, khởi tạo `a = (seed + SpawnRules.RngSalt) >>> 0`.
+Luật và số dùng chung cho web và Unity. Tất cả là số thử, chờ chốt ở TBD-08. Rải sau bước 9, bằng một RNG riêng để không làm lệch bố cục: cùng thuật toán, khởi tạo `a = (seed + SpawnRules.RngSalt) >>> 0`.
 
 | Thứ tự | Nhóm | Luật |
 |---|---|---|
 | 1 | Ember Mooring | Luôn có 6 SLV-101 và 1 nhóm Driftmoth, theo `MinCount`. Không thêm gì khác |
-| 2 | Hazard | Bỏ trước mọi phương án cách Beacon dưới 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chỉ bốc trong các chunk động còn ít nhất một phương án. G-O02 không có marker hazard nên không bao giờ được bốc. Chọn 7 chunk khác nhau: chunk Thưởng trước, còn thiếu thì bốc ngẫu nhiên. Trong chunk được chọn, mỗi marker còn phương án thì bật đúng một phương án |
-| 3 | Oxygen Cache | Hai cái mỗi chuyến, một ở khu Giữa, một ở khu Xa. Mỗi khu bốc một chunk động, đặt tại `OxygenCachePoint` của chunk đó |
+| 2 | Hazard | Bỏ trước mọi phương án cách một Beacon dưới 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Cụm mốc còn phương án thì luôn bật. Sau đó làm từng khu: số chunk bật là `HazardChunkRatioNear`, `Mid`, `Far` nhân số chunk động của khu, làm tròn. Chunk Thưởng được chọn trước, còn thiếu thì bốc ngẫu nhiên trong chunk còn phương án. Trong chunk được chọn, mỗi marker còn phương án thì bật đúng một phương án |
+| 3 | Oxygen Cache | Mỗi mục của `CacheDepthTags` một hộp: hai ở khu Giữa, hai ở khu Xa. Mỗi hộp bốc một chunk động khác nhau, đặt tại `OxygenCachePoint` của chunk đó |
 | 4 | Tài nguyên | Mỗi chunk dùng 25% marker, nhân hệ số của khu. Bỏ marker cách Cache dưới 2,5 u. Node thứ hai trở đi ưu tiên marker trong 4 u quanh node đầu, để thành cụm 2 đến 3 |
 | 5 | Driftlife | Mỗi khu dùng 35% marker của khu, nhân hệ số của khu. Bốc loài theo trọng số của khu trước, rồi mới bốc marker có tag hợp. Loài hết marker hợp thì bốc lại trong các loài còn lại |
 
-- Vật liệu bắt buộc, chạy sau hàng 5: khu Gần và Giữa, không tính Ember Mooring, có ít nhất 2 SLV-102 và 2 SLV-104 (`SpawnRules.RequiredNodes`). Thiếu thì đổi một node khác trong hai khu, ở chunk ra được loại đó. Không có node nào đổi được thì dời một node dư sang chunk còn trống ra được loại đó. Tổng số node giữ nguyên. Đo 5000 seed: 592 map phải đổi, 5 map phải dời, không map nào thiếu.
-- Hệ số khu nằm ở `SpawnProfile`: `DensityMultiplierNear` 0,6, `DensityMultiplierMid` 0,8, `DensityMultiplierFar` 1,4. Ember Mooring không nhân.
-- Số lẻ khi nhân tỷ lệ: lấy phần nguyên, phần lẻ là xác suất thêm một. Ví dụ 3 marker ở khu Giữa x 25% x 0,8 = 0,6, tức 60% có một node.
+- Vật liệu bắt buộc, chạy sau hàng 5: khu Gần và Giữa, không tính Ember Mooring, có ít nhất 2 SLV-102 và 2 SLV-104 (`SpawnRules.RequiredNodes`). Thiếu thì đổi một node khác trong hai khu, ở chunk ra được loại đó. Không có node nào đổi được thì dời một node dư sang chunk còn trống ra được loại đó. Tổng số node giữ nguyên. Đo 1000 seed: không map nào thiếu.
+- Hệ số khu nằm ở `SpawnProfile`: `DensityMultiplierNear` 0,3, `DensityMultiplierMid` 0,3, `DensityMultiplierFar` 1. Ember Mooring không nhân. Năm cụm mốc có nội dung cố định theo `SpawnEntryScope.ClusterID`, không rải thêm.
+- Số lẻ khi nhân tỷ lệ: lấy phần nguyên, phần lẻ là xác suất thêm một. Ví dụ 4 marker ở khu Giữa x 25% x 0,3 = 0,3, tức 30% có một node.
 - Node bốc theo trọng số của loại chunk. SLV-101 chiếm tối đa 25% số marker của chunk, làm tròn xuống, ít nhất cho phép một.
 - Số con mỗi nhóm lấy đều từ `GroupMin` đến `GroupMax` trong `CreatureToken`.
 - Đừng bốc marker trước rồi mới bốc loài. Đã đo: làm vậy thì khu Giữa có 24% nhóm là Arc Eel, trong khi trọng số là 8.
@@ -639,21 +650,21 @@ Trọng số trong `SpawnEntry`. Phạm vi loại chunk nằm ở `SpawnEntrySco
 | Giữa | 32 | 32 | 28 | 8 |
 | Xa | 15 | 15 | 40 | 30 |
 
-Đo trên 1000 seed, không tính Ember Mooring:
+Đo trên 1000 seed, tính cả cụm mốc, không tính Ember Mooring:
 
 | Số đo | p10 | p50 | p90 |
 |---|---|---|---|
-| Số node | 32 | 35 | 39 |
-| Tổng kg nếu lấy hết | 57,7 | 64,9 | 72,3 |
-| Số nhóm Driftlife | 13 | 15 | 16 |
+| Số node | 102 | 107 | 113 |
+| Tổng kg nếu lấy hết | 187,0 | 199,4 | 211,2 |
+| Số nhóm Driftlife | 37 | 39 | 41 |
 
 | Trung bình mỗi map | Gần | Giữa | Xa |
 |---|---|---|---|
-| Số node | 7,1 | 9,4 | 18,6 |
-| Tổng kg | 13,0 | 17,2 | 34,7 |
-| Số nhóm Driftlife | 2,7 | 4,0 | 8,1 |
+| Số node | 11,8 | 27,0 | 68,4 |
+| Tổng kg | 21,3 | 48,7 | 129,0 |
+| Số nhóm Driftlife | 3,9 | 8,2 | 26,8 |
 
-Mọi seed đều đủ 7 chunk có hazard, và chunk Thưởng nào cũng có hazard. Arc Eel ở khu Gần chỉ ra 2,2%, vì ít chunk khu Gần có marker `PoweredWreck`.
+Mỗi map có 30 chunk bật hazard, tính cả cụm mốc. Arc Eel ở khu Gần chỉ ra 1,3%, vì ít chunk khu Gần có marker `PoweredWreck`.
 
 Bảng ban đêm (PROPOSED, GD-098) nằm chung bảng `SpawnEntry`, hàng SE-N1 đến SE-N12. `AllowedPhaseIDs` cho biết hàng dùng ở pha nào, trống là mọi pha: ngày là `Morning`, `Afternoon`, đêm là `NightExpedition`. Node, hazard, mật độ và số con mỗi nhóm giữ như ban ngày. Trọng số gốc ở `config/chuong-1/SpawnEntry.csv`.
 
@@ -661,9 +672,34 @@ Chưa có trong dữ liệu: tỷ lệ độ hiếm, số lượng tối thiểu
 
 ### 8.2 Kết quả ghép
 
-Kết quả chạy bản tham chiếu 5000 seed: đạt ngay lần đầu 15%, trung bình 6,4 lần thử, 4 seed (0,08%) phải dùng map dự phòng. Đo hình học 24 map đầu: khe hẹp nhất 3,06 u, quãng tới cửa Cinder p10, p50, p90 là 104, 104, 105 u.
+Bản tham chiếu chạy 1000 seed: đạt ngay lần đầu 33%, trung bình 2,9 lần thử, không seed nào phải dùng map dự phòng. Đo hình học 24 map đầu: khe hẹp nhất 3,06 u, ít nhất 29 vòng khép kín, quãng tới cửa Cinder p10, p50, p90 là 104, 104, 105 u.
 
-Bay bằng phím từ cửa khí tới sát Rạn vụn rồi về, seed 1 đến 3, mỗi seed ba đích nam, giữa, bắc (`test/bay-het-map.test.mjs`): đi 39,4 đến 42,2 giây, về 39,6 đến 42,2 giây, còn 234 đến 251 trên 330 Oxy, không kẹt chỗ nào. Bay thẳng, không nhặt đồ, không Dash.
+Bay bằng phím từ cửa khí tới sát Rạn vụn (`test/bay-het-map.test.mjs`): khoảng 80 giây mỗi chiều, về tới nơi còn khoảng 153 trên 330 Oxy. Bay thẳng, không nhặt đồ, không Dash.
+
+### 8.3 Mốc nhìn và quãng bay trống
+
+`SightMark` là thứ chỉ để ngắm ở chỗ trống (PROPOSED, `map.md` 2.11). Mỗi chunk trong kho có một mốc, tọa độ theo chunk nên bản lật tự đi theo. Chỉ hiện ở khu Gần và Giữa.
+
+- `LitWreck`: tấm vỏ ở L2 kèm đèn hổ phách nháy. `Silhouette`: bóng sáng hơn nền một chút của loài ghi ở `ContentID`, nhòe theo L2, lượn chậm.
+- Đặt ở chỗ khối L1 không che quá nửa hình, xét cả tám bản lật. Khối cao đứng phía camera (tây nam) che được mốc nằm sau nó.
+- Không va chạm, không tên, không lên bản đồ. Khi mốc ở giữa màn thì nằm đúng tọa độ của nó, lệch dần theo Parallax của L2.
+- Cổng K13 mô phỏng đường bay trên 24 map và đo quãng không có gì trong khung hình. Thứ đáng nhìn, tính cả mốc nhìn lộ ra ít nhất nửa hình trong khung: P90 5,0 giây, phải không quá 8. Thứ đáng dừng (node, Driftlife, hazard, cụm mốc, Beacon): P90 9,2 giây, chỉ ghi số.
+
+### 8.4 Map có hình dáng, chặng 1
+
+Từ 2026-12-24 bản web bay trên map dáng A (`map.md` 2.14, 3.11), nạp thẳng map ví dụ. Mục 8 tới 8.3 ở trên là map chữ nhật, giữ lại cho phần ghép theo seed ở chặng 2.
+
+File `map-dang-a.json` sinh bằng `node tools/dung-map-dang-a.mjs`, gồm viền, khoảng đặc, khu, tên vùng, mười ngách, lòng Bụng Tàu, vật cố định và phần nội dung ví dụ (`Example`). Ba thứ thêm so với hình của gd-world:
+
+| Thêm | Vì sao |
+|---|---|
+| Khối chèn dọc bốn khoảng đặc | Các khối bờ trong hình còn hở, người chơi chui được vào trong |
+| Đá chắn trên đường cách đều giữa hai nhánh gần nhau | Không có thì bay vòng ngoài viền, lách tắt tới 173 u ở ngách 9 |
+| Thân Sống Tàu xẻ thành lát dày 2 u | Để khoét được lòng mà va chạm vẫn là hộp |
+
+Đo trên lưới 0,5 u: không lọt vào khoảng đặc, mọi ngách có lối rộng 3 u, chỗ xa nhất cách cửa khí 572 u. Bay ra ngoài viền lách tắt được nhiều nhất 23 u, cổng chặn ở 25 u.
+
+Số tạm của chặng 1: 39 nhóm Driftlife rải vào chỗ trống theo số nhóm mỗi khu của map cũ, vì map ví dụ chưa có. Cả mười ngách đều mở. Chưa có mốc nhìn.
 
 ## 9. Định dạng JSON
 
@@ -690,6 +726,7 @@ File gốc là một object, có `Meta` ghi quy ước đơn vị, trục và g�
 | `OxygenConsumable`, `CargoStats`, `InventoryRules` | Bình Oxy, sức chứa kg, tầm nhặt |
 | `OxygenProfile`, `OxyWarningProfile`, `OxygenCache`, `ExtractionProfile`, `TowProfile`, `NodeInteraction` | Oxy, đường về, kéo buồng, giữ phím ở node |
 | `LayerVisualProfile`, `LayerCoverage`, `LandmarkDecor`, `ShadowVisualProfile` | Lớp sâu và bóng |
+| `SightMark` | Mốc nhìn, mục 8.3 |
 | `Camera`, `GreyboxShape`, `CreatureToken` | Camera, cỡ và màu khối, Driftlife |
 | `MapDisplay`, `MapDisplayElement` | Minimap và World Map |
 | `PlaytestThresholds` | Ngưỡng đạt và cách đo |

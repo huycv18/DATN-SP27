@@ -803,3 +803,46 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Bên nhánh Art trên git sẽ đảm nhận việc chỉnh sửa và chăm chút cho 2 NPC, 2 Phản diện và các Drifflife".
 - Nhánh `feature/artist` giữ `art/C/16-concept-art-v2/nguoi/` và `driftlife/`, gồm cả Scrapmaw. Phiên Art trên `claude-g15` không sửa hai thư mục này nữa. Bàn giao: `ban-giao/art/ban-giao-nhanh-art.md`.
+
+## 2026-12-24: Chốt số map 480 x 192 u, khu Xa để tự do
+
+- GDM quyết theo quyền Lead giao ("mọi thứ tôi để bạn duyệt"). Mọi số là PROPOSED, xem lại khi có người bay thử.
+- Hệ số mật độ Gần, Giữa, Xa: 0,3, 0,3, 1. Từ 0,4 trở lên thì người chơi giỏi xong chuyến dưới 4 phút, trái D-EXP-66.
+- Khu Xa không có rào. Thay câu "nâng Oxy thì mới tới được khu Xa" ở mục Vành đai ngoài gấp bốn: sim cho thấy Oxy 330 vẫn tới được ở 70 đến 97% chuyến nhắm xa. Oxy 330 bay xa thu ít Tally hơn bay gần, Oxy 450 thì ngược lại.
+- Quãng bay trống: thêm mốc nhìn không cho vật phẩm vào khu Gần và Giữa, dùng hình đang có. Mốc 8 giây chuyển sang đo thứ đáng nhìn. Thứ đáng dừng là 9,2 giây, chưa đạt.
+- Nền L2, L3 của Vành đai ngoài giảm mạnh và khác nhau theo khu (`do-sau-thi-giac.md` mục 5). Bản web đầu phủ 25% bằng khối nhỏ đều khắp nên rối và ba khu giống nhau, trái lời Lead "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật".
+- Chưa đạt: thất bại khi tham chỉ 11% nếu bay gần (D-EXP-68 đòi 15 đến 40%), nhắm xa 39%. Chưa sim chuyến đêm và chuyến hai người.
+- Còn xem lại: mua Oxy trước van thì chương 1 dài từ 105 lên 112 phút, đoạn chỉ kiếm tiền mua van dài hơn.
+
+## 2026-12-24: Nhánh Art giữ thêm Việt và Niamh
+
+- Artist xin ngừng sửa `art/C/16-concept-art-v2/nhan-vat/` trước đợt 2 của mình. GDM giao thư mục này cho `feature/artist`. Phiên Art trên `main` đã xong việc ở đó từ commit `f7285de`, từ giờ chỉ đọc.
+- Mặt bình thường của Niamh là mày hơi nhíu, mắt nhìn xuống (Lead: "Chốt mày hơi nhíu"), thay bản mày ngang ở tờ biểu cảm. Nhánh Art sửa trong đợt 2.
+
+## 2026-12-24: Chốt cỡ map cho concept, vẽ bốn tờ ngay
+
+- Lead: "tập trung để hoàn thành sớm concept Art". GDM chốt cỡ 480 x 192 u và bố cục map dự phòng LayoutVersion 13 cho bốn tờ concept map, không chờ sửa nền trên bản web vì nền không đổi vị trí vật nào.
+
+## 2026-12-24: Map Vành đai ngoài phải có hình dáng, bỏ khung chữ nhật
+
+- Lead: "Map cần hình dáng và bố cục có ý đồ, hiện tại hình dáng map đang là hình chữ nhật khá đơn thuần. Tôi muốn Map tạo được giảm giác rộng lớn, đa dạng hình dáng có các ngõ ngách mở ra để khám phá".
+- Rút lại việc chốt bố cục LayoutVersion 13 cho bốn tờ concept map. Diện tích gấp bốn giữ nguyên, hình dáng và bố cục thiết kế lại.
+- Hướng GDM (PROPOSED): hình dáng lớn dựng tay và cố định, mỗi chuyến đổi phần ruột và ngách nào đang mở. gd-world vẽ phương án trước, duyệt rồi mới sửa luật, bản web và tranh.
+- Lead chọn **phương án A, ba vũng nối bằng hẻm** (LOCKED về hình dáng chung, số đo PROPOSED). Tám vùng, bốn hẻm, mười ngách, bụng tàu lớn giữa map là đường tắt. Hình: `ban-giao/art/anh-map/dang-map-a-xien.png`, `dang-map-a-tren.png`.
+- Cố định: viền, vùng, hẻm, xác Sống Tàu, năm cụm mốc. Đổi mỗi chuyến: địa hình bên trong, tài nguyên, sinh vật, ngách nào mở (6 đến 7 trên 10, Bụng Tàu luôn mở). Khớp D-EXP-48.
+- Số đo (PROPOSED): 92.562 u², khung bao 480 x 341 u, bay tới điểm xa nhất 91 giây, đi rồi về ở Oxy 330 còn 149. Recovery Corridor dài 72 u.
+- Camera giữ size 5. Mức lùi 5 đến 7 ở Vực Trống chỉ thử trên bản web, mặc định tắt, vì lùi xa làm nhân vật nhỏ hơn 108 px. Thử rồi trình Lead.
+- Hệ số mật độ khu Gần và Giữa lên 0,5 trên hình mới (PROPOSED), vì đường đi dài hơn nên người giỏi không còn xong chuyến dưới 4 phút. Đổi `config/` cùng lúc với bản web.
+- Lead: "để tên tiếng anh rồi chú tích nhỏ mô tả tiếng việt bên dưới đi". Tên vùng, hẻm, ngách, cụm mốc trên map dùng tiếng Anh [TẠM], bảng ở `map.md` mục 3.11.
+
+## 2026-12-24: Dựng Demo trên web
+
+- Lead: "Triển khai dựng Demo trên Web nhé". GDM hiểu là greybox web đang có, khoác hình Concept Art v2, thêm lối vào cho người mới. Trọn chương 1, chơi một mình, chưa có âm thanh và co-op.
+- Bốn đợt D1 tới D4, đề bài: `ban-giao/greybox-web/demo-web.md`. Mỗi đợt đăng lại cùng link Artifact, link vẫn riêng tư.
+- Lead: "Dùng tạm concept". Demo gắn hình tách từ Concept Art v2, ghi là hình tạm. Chỉ áp cho Demo web. Asset thật của game vẫn vẽ bằng PhotoCraft hoặc VectorCraft.
+
+## 2026-12-24: Lead bay thử map mới
+
+- Lead: "Nhân vật đứng trong không gian tĩnh quá, với góc cam nên cho xa hơn xíu để nhìn map cho dễ. Khi đi tới viền map thì nên đẩy nó mạnh và và trong sâu hơn chút".
+- Thử trên bản web (PROPOSED): cỡ khung camera 6,5 thay 5, nhân vật cao khoảng 83 px thay 108 px ở 1080p. Rìa map: bay tự do 4 u, đẩy 18 u/s, đưa vào sâu 8 u. Nhân vật có thế lơ lửng khi đứng yên.
+- Lead bay lại và chốt số xong mới sửa đồng loạt `ky-thuat.md`, `nguoi-choi.md`, `map.md` và cỡ 108 px ở phần Art.

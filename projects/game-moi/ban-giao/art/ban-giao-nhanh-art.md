@@ -8,8 +8,10 @@ Hình nằm ở `art/C/16-concept-art-v2/`. Mỗi thư mục chỉ một nhánh 
 
 | Nhánh | Giữ |
 |---|---|
-| `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
-| `main` (Laptop G15) | Mọi thư mục còn lại: `nhan-vat/`, `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+| `feature/artist` | `nhan-vat/` (Việt, Niamh, giao thêm 2026-12-24), `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
+| `main` (Laptop G15) | Mọi thư mục còn lại: `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+
+Việt và Niamh đã gắn xong vòi đẩy nhỏ ở commit `f7285de`, có trên `main`. Sửa hình ở `nhan-vat/` xong thì báo GDM, vì trang bị mặc, tranh Vành đai ngoài, các tờ map và `concept-art.html` đang ghép hình từ đó.
 
 Scrapmaw tính vào Driftlife vì GDD xếp nó là Driftlife và hình nằm chung thư mục.
 
@@ -30,6 +32,7 @@ Bản đang có đều đã duyệt ở mức concept, dùng làm nền để ch
 
 | Hình | Chỗ yếu |
 |---|---|
+| Niamh, ô "Bình thường" ở `nhan-vat/bieu-cam-hai-nguoi.png` | Lead chốt 2026-12-24: **mày hơi nhíu, mắt nhìn xuống**, theo mặt ở `nhan-vat/ref/dau-niamh-tram.png`. Chỉ sửa ô này, bảy biểu cảm khác giữ nguyên. Sửa luôn hai dòng "mày ngang" ở `nhan-vat/ghi-chu.md` và dòng cùng việc ở `art/production/DECISIONS.md` |
 | Skitter Ray | Khó thấy nhất trên nền trời tối, đang nhờ vạch trắng |
 | Driftmoth, Sting Krill | Ở cỡ trong game chỉ rộng 40 đến 55 px, không đọc được mắt và râu |
 | Skitter Ray, Sting Krill lúc nứt vỡ | Vết nứt che một phần mắt |

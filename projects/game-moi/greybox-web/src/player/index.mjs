@@ -9,6 +9,7 @@ import { updateInteract, checkHoldRange, cancelHold, inRect } from './interact.m
 import { stripDistance } from '../hazard/phase.mjs'; // cùng phép xét dải với Dev 3
 import { resetTow, syncPods, dragPod } from './tow.mjs';
 import { lucRia, xoaRia } from '../map/ria.mjs';
+import { khuTai } from '../map/vien.mjs';
 
 const states = new WeakMap();
 const ZERO = () => ({ x: 0, z: 0 });
@@ -247,9 +248,7 @@ function announce(ctx, state, p) {
     ctx.trip.beaconsFound.push(b.id);
     ctx.events.emit('beacon:found', { beaconId: b.id });
   }
-  // Map ngoài chia dải theo x, Cinder chia khu theo cả x và z.
-  const zone = (ctx.map.zones || []).find((o) => me.x >= o.minX && me.x < o.maxX
-    && me.z >= (o.minZ ?? -Infinity) && me.z < (o.maxZ ?? Infinity))?.id ?? null;
+  const zone = khuTai(ctx.map, me.x, me.z)?.id ?? null;
   if (zone !== state.zone) {
     state.zone = zone;
     if (zone) ctx.events.emit('zone:enter', { id: zone });

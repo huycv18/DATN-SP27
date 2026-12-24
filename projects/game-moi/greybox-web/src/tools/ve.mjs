@@ -152,6 +152,13 @@ function veBanDo(g, ctx, trang, id, tam) {
       if (id !== 'world_map' && !v.dut) continue;
       g.strokeStyle = mau;
       g.lineWidth = 2;
+      if (v.vien) {
+        g.setLineDash([9, 7]);
+        duong(g, v.vien.map(([x, z]) => chuyen(x, z)), true);
+        g.stroke();
+        g.setLineDash([]);
+        continue;
+      }
       const goc4 = khung(v); // [tây nam, đông nam, đông bắc, tây bắc]
       if (v.dut) {
         g.setLineDash([9, 7]);
@@ -164,6 +171,11 @@ function veBanDo(g, ctx, trang, id, tam) {
       if (id !== 'world_map') continue;
       const t = chuyen((v.minX + v.maxX) / 2, (v.minZ + v.maxZ) / 2);
       chu(g, v.ten, t.x, k.y + 70, { co: 24, dam: 700, canh: 'center', mau });
+    } else if (v.loai === 'AreaLabel') {
+      if (id !== 'world_map') continue;
+      const t = chuyen(v.x, v.z);
+      chu(g, v.ten, t.x, t.y, { co: 20, dam: 700, canh: 'center' });
+      chu(g, v.chuThich, t.x, t.y + 20, { co: 15, canh: 'center', mau: MAU.chuPhu });
     } else if (v.loai === 'EmberMooring') {
       // Dấu mỏ neo.
       const t = chuyen(v.x, v.z);
@@ -224,7 +236,7 @@ export function veMinimap(g, ctx, trang) {
 
 export function veWorldMap(g, ctx, trang) {
   const su = trang.suong;
-  const k = veBanDo(g, ctx, trang, 'world_map', su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
+  const k = veBanDo(g, ctx, trang, 'world_map', (ctx.map?.rim?.vien && khungBanDo(ctx, 'world_map').tam) ?? su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
   // Tiêu đề ở góc dưới phải: góc trên trái để HUD Oxy đọc được khi bản đồ đang mở.
   chu(g, 'WORLD MAP   M hoặc Esc để đóng. Thời gian không dừng', k.x + k.w - 16, k.y + k.h - 24, { co: 24, dam: 700, canh: 'right' });
 }

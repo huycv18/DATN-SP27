@@ -403,7 +403,7 @@ flowchart TD
   G -->|Lệch| I[Ở lại trạm, ghi lỗi, không mất pha]
 ```
 
-- Bản greybox đầu dùng 6 x 4 chunk (PROPOSED I-C1-01). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
+- Bản greybox dùng 12 x 8 chunk (PROPOSED I-C1-01). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
 - Map nhánh dựng tay, không dùng bộ sinh. Chỉ tài nguyên thường trong đó sinh theo seed.
 
 ## 3. Tham số
@@ -567,3 +567,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-23 | Đợt 14, viết lại theo gói bàn giao 2026-12-22: bỏ schema viết riêng (chuyển sang `master-config.md`), bỏ khung giờ giao thương kiểu Dave và Sơ cứu, thêm giao dịch nguyên tử, chia Oxy liên tục, khai thác chung, xem đồng đội, kết toán một lần, đồng bộ Fabricator, sinh map theo seed. Hạn chuyến đổi từ số chuyến sang pha. Phần lớp sâu rút gọn, số chuyển sang `do-sau-thi-giac.md`. Event Tracking viết lại còn 84 sự kiện. Bỏ mục Điểm tự quyết và Phản biện khung. Sim cũ hết hiệu lực | `briefs/dot14-theo-goi-2212.md`, GD-SRC-01 | gd-tech |
 | 2026-12-23 | GD-092: mục Slot, người vào sau lấy nhân vật trống theo thứ tự Việt, Niamh, Jonas, Mei thay cho slot trống thấp nhất | DECISIONS 2026-12-23 | Tech Lead |
 | 2026-12-24 | Sinh map thử tối đa 40 lần, greybox dùng 6 x 4 chunk | `map.md` mục 3.1, 3.8 | gd-world |
+| 2026-12-24 | Greybox dùng 12 x 8 chunk | `map.md` mục 3.1 | gd-world |

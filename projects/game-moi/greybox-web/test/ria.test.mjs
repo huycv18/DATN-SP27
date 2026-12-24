@@ -1,11 +1,11 @@
 // Rìa map mở (GD-095) của Dev 3: lucRia, biên cứng theo chế độ, rim:set. Mọi mốc so với trường trong JSON.
-import { test, assert, gan, docJson, busGia, khoaNgauNhien } from './khung.mjs';
+import { test, assert, gan, docJson, duLieu6x4, busGia, khoaNgauNhien } from './khung.mjs';
 import * as map from '../src/map/index.mjs';
 import { lucRia, xoaRia } from '../src/map/ria.mjs';
 import { penetration, sweep } from '../src/player/collision.mjs';
 
 const DT = 0.02;
-const data = docJson('../ban-giao/greybox-web/greybox-map.json');
+const data = duLieu6x4();
 const O = data.MapBounds.OpenRim;
 const [bx0, bz0] = O.BaseArea.Min;
 const [bx1, bz1] = O.BaseArea.Max;

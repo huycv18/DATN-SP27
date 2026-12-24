@@ -8,7 +8,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 
 - File này giữ mọi giá bằng Tally, dòng vào ra của vật liệu và Tally, chi phí để qua chương, lộ trình nâng cấp và mục tiêu thời lượng năm chương.
 - Ý chính: vật liệu mang về có ba chỗ dùng là sửa, chế và bán. Tally có hai hướng dùng là mua van để qua chương và mua nâng cấp để các chuyến sau hiệu quả hơn. Người chơi tự chọn thứ tự, game không bắt cày theo ngày hay theo số phiên bán.
-- Số chương 1 nằm ở [bộ số chương 1](../../config/chuong-1/README.md), nhãn PROPOSED. Mục 3.4 có phép ước lượng của gói và kết quả sim ngày 23/12/2026. Chưa có playtest.
+- Số chương 1 nằm ở [bộ số chương 1](../../config/chuong-1/README.md), nhãn PROPOSED. Mục 3.4 có phép ước lượng của gói và kết quả sim ngày 24/12/2026. Chưa có playtest.
 - Luật phiên bán, RP và dịch vụ nằm ở [tram-va-cang.md](tram-va-cang.md). Danh sách vật phẩm, công thức và sản phẩm nằm ở [vat-pham.md](vat-pham.md). Chuỗi mốc chương 1 nằm ở [chuong-1.md](chuong-1.md).
 
 ## Hiện hành
@@ -27,7 +27,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 | Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
 | Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
-| Kết quả sim | Chương 1, một người: 95 phút khi chỉ mua van, 116 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
+| Kết quả sim | Chương 1, một người: 93 phút khi chỉ mua van, 116 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
 
 ## 1. Mục đích
 
@@ -302,39 +302,39 @@ Con số 65 và 16 phút chỉ là đầu vào của phép tính. Game không đ
 
 Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm từ đồ của hai chuyến trong ngày, mỗi chuyến 30 kg đầy túi, thì trung bình mỗi sản phẩm tốn tối đa 60 / 18 = 3,3 kg nguyên liệu. Với Cargo 40 kg là 80 / 18 = 4,4 kg. Đó là khi không giữ lại gì để sửa trạm, nên số thật phải thấp hơn.
 
-**Kết quả sim chương 1 (24/12/2026, trên map 6 x 4 chunk).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 400 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
+**Kết quả sim chương 1 (24/12/2026, trên map 12 x 8 chunk).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 400 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
 
 | Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Ngày | Chuyến | Phiên bán thường |
 |---|---|---|---|---|---|---|
-| Trung bình | Chỉ van | 95 | 90 đến 103 | 7 | 11 | 2 |
-| Trung bình | Tether cấp 2, rồi van | 97 | 92 đến 106 | 7 | 12 | 2 |
-| Trung bình | Oxy, rồi van | 105 | 94 đến 118 | 8 | 12 | 2 |
-| Trung bình | Oxy, Cargo, rồi van | 116 | 111 đến 126 | 8 | 13 | 3 |
-| Trung bình | Van, rồi Oxy, Cargo, Thruster | 131 | 116 đến 138 | 9 | 15 | 4 |
-| Trung bình | Mua hết | 171 | 154 đến 181 | 11 | 19 | 6 |
-| Mới chơi | Chỉ van | 112 | 103 đến 126 | 8 | 13 | 2 |
-| Mới chơi | Oxy, rồi van | 131 | 121 đến 146 | 9 | 14 | 3 |
-| Giỏi | Chỉ van | 84 | 79 đến 89 | 7 | 11 | 2 |
+| Trung bình | Chỉ van | 93 | 88 đến 98 | 7 | 11 | 2 |
+| Trung bình | Tether cấp 2, rồi van | 94 | 88 đến 102 | 7 | 11 | 2 |
+| Trung bình | Oxy, rồi van | 112 | 103 đến 120 | 8 | 13 | 3 |
+| Trung bình | Oxy, Cargo, rồi van | 116 | 109 đến 134 | 8 | 13 | 3 |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 132 | 126 đến 138 | 9 | 15 | 4 |
+| Trung bình | Mua hết | 176 | 170 đến 183 | 11 | 19 | 6 |
+| Mới chơi | Chỉ van | 106 | 101 đến 115 | 7 | 12 | 2 |
+| Mới chơi | Oxy, rồi van | 128 | 122 đến 144 | 9 | 14 | 3 |
+| Giỏi | Chỉ van | 83 | 79 đến 89 | 7 | 10 | 2 |
 
 | Chỉ số | Mục tiêu | Sim | Đạt |
 |---|---|---|---|
-| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 95 đến 116 | Đạt |
-| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 84 và 131 | Chưa đạt |
-| Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | 4,0 và 4,4 | Đạt, người mới sát mốc dưới |
-| Một chuyến khi đủ dụng cụ | 4 đến 6 phút | 4,1, người giỏi 4,0, người tham 5,5, có Oxy và Cargo 5,7 | Đạt, người giỏi sát mốc dưới |
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 93 đến 116 | Đạt |
+| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 83 khi chỉ mua van và 128 | Chưa đạt |
+| Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,0 và 4,1. Bay thẳng tới khu Xa 4,3 và 4,5 | Đạt, sát mốc dưới khi bay gần |
+| Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 4,1, người giỏi 4,2, người tham 5,0, có Oxy và Cargo 5,9 | Đạt |
 | Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
-| Thất bại, chơi tham | 15 đến 40% | 22% ở hồ sơ tham của sim (chừa 8 Oxy). 44% khi không chừa Oxy, 77% khi về muộn | Đạt ở hồ sơ tham |
+| Thất bại, chơi tham | 15 đến 40% | Hồ sơ tham của sim (chừa 8 Oxy): 11% khi bay gần, 39% khi bay thẳng tới khu Xa. Không chừa Oxy: 28% và 59%. Về muộn: 73% và 89% | Chưa đạt khi bay gần, đạt khi bay xa |
 | Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.374, người mới 1.180, người giỏi 1.494 | Đạt |
 | Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
-| Thời gian ở ngoài trời | Khoảng 60% | 46 đến 51%, riêng hồ sơ tham 62% | Chưa đạt |
+| Thời gian ở ngoài trời | Khoảng 60% | 45 đến 51%, riêng hồ sơ tham 55% | Chưa đạt |
 | Mọi lần chạy đều xong chương | 100% | 100% | Đạt |
 
 Đọc kết quả:
 
 - Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
 - Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
-- Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 68 đến 98% số chuyến của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 13% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
-- Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút.
+- Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 56 đến 92% số chuyến bay gần của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 12% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
+- Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
 - Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và trận Scrapmaw. Chưa sim cả chương. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.
 
 ### 3.5 RP và Hạng cảng
@@ -571,7 +571,7 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 
 | # | Vấn đề | Phương án | Đề xuất | Ai quyết |
 |---|---|---|---|---|
-| 1 | Mua đủ van, Oxy, Cargo và Thruster ra 131 phút theo sim (gói ước lượng 129), quá mục tiêu 120 | A: chấp nhận, vì mục tiêu dành cho người chơi đi truyện. B: hạ giá Oxy và Cargo. C: tăng thu mỗi phiên | GDM chọn A, xem lại sau playtest | GDM |
+| 1 | Mua đủ van, Oxy, Cargo và Thruster ra 132 phút theo sim (gói ước lượng 129), quá mục tiêu 120 | A: chấp nhận, vì mục tiêu dành cho người chơi đi truyện. B: hạ giá Oxy và Cargo. C: tăng thu mỗi phiên | GDM chọn A, xem lại sau playtest | GDM |
 | 2 | Hai giả định của gói về tiền thưởng lệch nhau. Mục C1-07 dùng thưởng bằng 15% giá hàng. Nghiên cứu Giờ giao thương đặt hàng 65%, tip 15%, dịch vụ 20% tổng thu. Theo tỷ lệ sau thì một phiên là 1.800 Tally, không phải 1.346, và ca van với Oxy còn 2 phiên | A: dùng 15% cho phiên đầu khi chưa mở dịch vụ, 65/15/20 cho phiên đủ hoạt động. B: chọn một số chung | A | gd-quan, gd-economy sau khi có số dịch vụ (TBD-26) |
 | 3 | 18 đơn trên 25 tàu là 72%, thấp hơn mục tiêu đơn hoàn thành 85% | Định nghĩa 85% tính trên đơn đã nhận, còn 18 trên 25 tính trên số tàu tiềm năng | Ghi rõ mẫu số trong sim và event | gd-tech |
 | 4 | Đồ riêng tốn gấp đôi khi chơi 2 người, còn giá không được đổi theo số người | A: để vậy, nhóm tự chia vai. B: giảm giá mọi nâng cấp vũ khí và dụng cụ cho cả Solo | A, đo tiền chi cho đồ riêng trong sim | GDM sau sim |
@@ -610,3 +610,4 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 | 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. Bỏ giá theo thùng, kiện và 5 bậc giá, độ gọi, tip theo món mê, đơn đặt trước, bơm khí, hệ số ngân sách 0,54, sàn số ngày, cổng Hạng cảng cho ENG-101 đến 104, UPG-RACK, UPG-HAR, UPG-MIN, UPG-NET, chế qua đêm, giá chương 2 đến 5, mọi bảng số của sim cũ. Thêm mô hình ba chỗ dùng vật liệu và hai hướng dùng Tally, bảng chi phí bắt buộc và tùy chọn của chương 1, van 1.850 thành 2.000 (PROTOTYPE), Suit có mốc ở chương 1, giá theo họ và phẩm cấp (TBD-C1-04), phép ước lượng của gói đã tính lại, RP lên xuống với Current và Highest, yêu cầu cho sim mới. Lịch sử đổi từng số ở tab Balance Sheet | GD-SRC-01, D-ECO-01 đến 04, D-C1-17, D-C1-19, D-TRADE-30 đến 32 | gd-economy |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | Chép lại số sim chương 1 theo map 6 x 4 chunk và mật độ theo khu (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | GDM duyệt mật độ theo khu, `map.md` mục 8 | gd-world |
+| 2026-12-24 | Chép lại số sim chương 1 theo map 12 x 8 chunk (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | `map.md` mục 8 | gd-world |

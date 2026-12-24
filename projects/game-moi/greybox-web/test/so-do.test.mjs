@@ -1,12 +1,12 @@
 // Test của params và metrics trên đường bay giả tính tay được. Không cần module của Dev khác.
-import { test, assert, gan, docJson, busGia } from './khung.mjs';
+import { test, assert, gan, docJson, duLieu6x4, busGia } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import * as metrics from '../src/metrics/index.mjs';
 import { themBanLat } from '../src/map/lat.mjs';
 import { taoLuoi, truongKhoangCach, quangTai } from '../src/metrics/duong.mjs';
 
 const { datSo, traMacDinh, soDaDoi, dungBang } = params;
-const data = docJson('../ban-giao/greybox-web/greybox-map.json');
+const data = duLieu6x4();
 const DT = 1 / 50;
 
 test('params: khóa Bảng.Trường, null lấy ở TempValues, không còn null', () => {

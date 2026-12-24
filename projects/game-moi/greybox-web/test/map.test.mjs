@@ -1,12 +1,12 @@
 // Map và hazard của Dev 3, chạy trên greybox-map.json thật.
-import { test, assert, gan, docJson, busGia, khoaNgauNhien } from './khung.mjs';
+import { test, assert, gan, docJson, duLieu6x4, busGia, khoaNgauNhien } from './khung.mjs';
 import * as map from '../src/map/index.mjs';
 import * as hazard from '../src/hazard/index.mjs';
 import { loadMapData } from '../src/map/load.mjs';
 import { createWorld } from '../src/core/index.mjs';
 
 const DT = 0.02;
-const data = docJson('../ban-giao/greybox-web/greybox-map.json');
+const data = duLieu6x4();
 
 function world(extra = {}) {
   const ctx = { data, events: busGia(), player: null, trip: null, ...extra };
@@ -37,7 +37,21 @@ test('nạp: thiếu trường thì báo đúng tên, null thì lấy TempValues
   broken((d) => { delete d.ChunkDefinition[0].Obstacles[0].Center; }, '.Center');
 });
 
-test('map dự phòng: 24 chunk đúng ô và các bộ đếm', () => {
+test('map dự phòng thật: đủ lưới, đúng ô, đủ Beacon và Cache, năm cụm mốc', () => {
+  const that = docJson('../ban-giao/greybox-web/greybox-map.json');
+  const m = world({ data: that }).map;
+  const { GridColumns: cot, GridRows: hang } = that.MapLayout.find((l) => l.GenerationMode === 'AnchoredProcedural');
+  assert.equal(new Set(m.chunks.map((c) => `${c.col},${c.row}`)).size, cot * hang);
+  for (const c of that.FallbackLayout.Cells) {
+    const k = m.chunks.find((o) => o.id === c.ChunkID);
+    assert.deepEqual([k.x, k.z], [c.GridPosition[0] * 40, c.GridPosition[1] * 24], c.ChunkID);
+  }
+  assert.equal(m.beacons.length, that.ExtractionProfile[0].BeaconCount);
+  assert.equal(m.caches.length, that.SpawnRules[0].CacheCountPerTrip);
+  for (const { ClusterID } of that.GeneratorSettings.Clusters) assert.ok(m.chunks.some((c) => c.id.startsWith(ClusterID)), ClusterID);
+});
+
+test('map 24 chunk: đúng ô và các bộ đếm', () => {
   const ctx = world();
   const m = ctx.map;
   const table = [
@@ -554,4 +568,20 @@ test('C2: bay giữa hành lang (tâm z 3,5 đến 8,5) không trúng H01', () =
   goTo(edge, 'cinder');
   run(edge, 1500);
   assert.ok(hits(edge).length > 0, 'z = 3,2 còn chạm mép mảnh trôi');
+});
+
+test('mốc nhìn: chỉ ở khu Gần và Giữa, không va chạm, theo đúng chỗ của bản lật', async () => {
+  const { sightAt } = await import('../src/render/moc-nhin.mjs');
+  const that = docJson('../ban-giao/greybox-web/greybox-map.json');
+  const m = world({ data: that }).map;
+  const oCua = new Map(m.chunks.map((c) => [c.id, c]));
+  assert.ok(m.sights.length > 0);
+  assert.deepEqual(new Set(m.sights.map((s) => s.kind)), new Set(['LitWreck', 'Silhouette']));
+  for (const s of m.sights) {
+    const c = oCua.get(s.id.split(':')[0]);
+    assert.notEqual(c.depth, 'Far', s.id);
+    assert.ok(s.x >= c.x && s.x <= c.x + c.w && s.z >= c.z && s.z <= c.z + c.d, s.id);
+    assert.ok(![...m.solids, ...m.nodes, ...m.markers].some((v) => v.id === s.id), s.id);
+    assert.deepEqual(sightAt({ ...s, kind: 'LitWreck' }, 0.85, s.x, s.z), [s.x, s.z]);
+  }
 });

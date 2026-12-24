@@ -10,14 +10,16 @@ import { kiem, maDaGo, TU_DA_BO } from './validate-gdd.mjs';
 import { trichNhanVat, trichDriftlife, rutGonWiki, dung as dungWiki, choArtifact } from './xuat-wiki.mjs';
 
 // kiem-greybox chạy lâu nên tách thành bốn tiến trình riêng, song song với các phép kiểm dưới, đợi kết quả ở cuối file.
-const chayGreybox = (...co) => new Promise((xong) => {
-  const p = spawn(process.execPath, [fileURLToPath(new URL('./kiem-greybox.mjs', import.meta.url)), ...co]);
+const chayTep = (tep, ...co) => new Promise((xong) => {
+  const p = spawn(process.execPath, [fileURLToPath(new URL(tep, import.meta.url)), ...co], { cwd: fileURLToPath(new URL('..', import.meta.url)) });
   let ra = '';
   p.stdout.on('data', (d) => { ra += d; });
   p.stderr.on('data', (d) => { ra += d; });
   p.on('error', (e) => xong({ ma: -1, ra: e.message }));
   p.on('close', (ma) => xong({ ma, ra }));
 });
+const chayGreybox = (...co) => chayTep('./kiem-greybox.mjs', ...co);
+const hinhDangA = chayTep('./dung-map-dang-a.mjs', '--kiem');
 const greybox = Promise.all([chayGreybox(), ...[1, 2, 3].map((i) => chayGreybox('--tu-thu', '--phan', `${i}/3`))]);
 
 let ok = 0;
@@ -330,6 +332,8 @@ t('xuat-wiki: bản Artifact bỏ thẻ khung, body thành div, ảnh về anh/'
 });
 
 const [greyboxThat, ...greyboxHong] = await greybox;
+const dangA = await hinhDangA;
+t('map dáng A: file của web khớp nguồn của gd-world, bờ kín, mọi ngách tới được', () => assert.equal(dangA.ma, 0, dangA.ra));
 t('kiem-greybox: dữ liệu map đang dùng 0 lỗi', () => assert.equal(greyboxThat.ma, 0, greyboxThat.ra));
 t('kiem-greybox: bắt đủ các ca làm hỏng cố ý', () => greyboxHong.forEach((r) => assert.equal(r.ma, 0, r.ra)));
 

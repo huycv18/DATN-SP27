@@ -19,6 +19,8 @@ import {
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { createSights } from './moc-nhin.mjs';
+import { createNgach } from './ngach.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
@@ -116,6 +118,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
+  const ngach = createNgach({ calm: giamChuyenDong });
+  const sights = createSights({ makeCanvas, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
   // Dựng lại khi map đổi.
@@ -688,17 +692,21 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return { ...s, hit, draws };
       }) : [];
 
+      const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
       drawPieces(cam, layers.L4 ?? []);
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
+        if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H);
         if (ground && name === 'L2') drawFloor(g, cam, ground);
         for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
       }
 
       // Đêm: phủ nền trước, dải hành lang và mọi thứ vẽ sau giữ nguyên độ sáng.
       if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
+      if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
+      ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       for (const h of hazards) {
         const kind = hazardKind(h);
@@ -746,11 +754,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
+      ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H);
       if (!isCinder(c.map)) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
 
-      const maxPct = param(ctx, 'LayerCoverage.outer_belt.L0MaxScreenCoveragePercent', 15);
+      const maxPct = param(ctx, 'LayerCoverage.outer_belt_near.L0MaxScreenCoveragePercent', 15);
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
       // Mảnh L0 che người thì mờ đi.

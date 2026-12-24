@@ -1,6 +1,7 @@
 // Chủ của ctx.map. Giữ cả hai cảnh của chuyến: map ngoài (wake) và Station Cinder.
 import { loadMapData, hasCinder, requireCinder, requireSeed } from './load.mjs';
 import { buildMap, buildCinder, fallbackLayout, withRim } from './build.mjs';
+import { buildShape } from './dang.mjs';
 import { CALM_KEY, rimData, syncEdge, xoaRia } from './ria.mjs';
 import { ghepBoCuc, raiNoiDung } from './ghep.mjs';
 import { readParam } from './params.mjs';
@@ -15,7 +16,7 @@ function outerLayout(db, { layout, seed, phase }) {
   if (!plan) return { ...fallbackLayout(db), id: 'seed', seed, usedFallback: true };
   return {
     id: 'seed', seed, mapLayoutId: fallbackLayout(db).mapLayoutId,
-    cells: plan.cells, beaconMarkerId: plan.beaconMarkerId, ...raiNoiDung(db, plan, seed, phase),
+    cells: plan.cells, beaconMarkerIds: plan.beaconMarkerIds, ...raiNoiDung(db, plan, seed, phase),
   };
 }
 
@@ -24,11 +25,14 @@ const DAY_PHASE = { morning: 'Morning', afternoon: 'Afternoon', evening: 'NightE
 
 function buildOuter(ctx, db, selected, rimMode) {
   const profile = db.ExtractionProfile[0];
-  return buildMap(db, outerLayout(db, selected), {
+  const options = {
     rimMode,
     corridorWidth: readParam(ctx, 'ExtractionProfile', 'CorridorWidth', profile.ExtractionProfileID, profile.CorridorWidth),
     cacheValue: (cache, field) => readParam(ctx, 'OxygenCache', field, cache.OxygenCacheID, cache[field]),
-  });
+  };
+  // Có hình dáng thì mọi lựa chọn đều bay trên map ví dụ, seed chỉ đổi chỗ Driftlife và đồ trong hòm.
+  if (db.MapShape) return buildShape(db, { id: selected.layout, seed: selected.seed, phase: selected.phase }, options);
+  return buildMap(db, outerLayout(db, selected), options);
 }
 
 // Beacon trong Cinder bật theo cửa. Map ngoài luôn bật.
@@ -148,7 +152,7 @@ export function init(ctx) {
   });
   // Đổi rìa lúc đang chơi. Người ở ngoài map khi về 'wall' do module player đưa vào.
   ctx.events.on('rim:set', ({ mode } = {}) => {
-    if (mode !== 'open' && mode !== 'wall') return;
+    if ((mode !== 'open' && mode !== 'wall') || db.MapShape) return; // map có hình dáng chỉ có rìa mở
     const here = ctx.map === scenes.wake;
     rimMode = mode;
     scenes.wake = withRim(db, scenes.wake, mode);

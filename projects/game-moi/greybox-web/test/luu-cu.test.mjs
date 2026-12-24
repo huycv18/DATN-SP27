@@ -6,7 +6,7 @@ import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
 import { banHang } from './bot.mjs';
 
-const DATA = docJson('../ban-giao/greybox-web/greybox-map.json');
+const DATA = { ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') };
 const THU_MUC = new URL('./du-lieu/luu/', import.meta.url);
 const FILE = readdirSync(THU_MUC).filter((f) => f.endsWith('.json')).sort();
 const doc = (f) => readFileSync(new URL(f, THU_MUC), 'utf8');

@@ -108,7 +108,7 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 ### 4.4 Chống rối mắt
 
 - L2 đến L4 có mật độ cạnh tối đa 20% và tương phản cục bộ tối đa 22% so với L1 (PROTOTYPE).
-- Sinh vật cảnh là sprite Driftlife tô bóng đen và làm nhòe. Không viền, không mắt sáng, không dùng màu báo tương tác.
+- Sinh vật cảnh là sprite Driftlife tô một màu và làm nhòe. Ở L2 của Vành đai ngoài màu này sáng hơn nền một chút để nhìn ra được (PROPOSED), ở lớp khác là bóng đen. Không viền, không mắt sáng, không dùng màu báo tương tác.
 - Sinh vật cảnh ở L0 cách nhau ít nhất 20 giây và chỉ lướt qua mép màn (PROTOTYPE).
 - Cần đo ở nhiều độ phân giải, ban ngày và ban đêm, solo và co-op (TBD-MAP-02).
 
@@ -123,12 +123,26 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 | Tham số | Vành đai ngoài | Ember Mooring | Vành đai trong | Vùng trung tâm |
 |---|---|---|---|---|
 | Phạm vi | MVP | MVP | Sau MVP | Sau MVP |
-| L2 phủ | 25% | 40% | 40% | 30% |
-| L3 phủ | 20% | 20% | 35% | 30% |
+| L2 phủ | Theo khu, bảng dưới | 25%, tính cả sàn bến (PROPOSED) | 40% | 30% |
+| L3 phủ | Theo khu, bảng dưới | 6%, bằng khu Gần (PROPOSED) | 35% | 30% |
 | Sương L2, L3, L4 | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% |
-| Tỷ lệ xác tàu, còn lại là thiên thạch | 60% | 60% | 45% | 70% |
+| Tỷ lệ xác tàu, còn lại là thiên thạch | Theo khu, bảng dưới | 60% | 45% | 70% |
 | Hệ số trôi | 1 | 1 | 1 | 1 |
 | Cảm giác | Thoáng, nhiều vực | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
+
+Vành đai ngoài chia theo khu, để nền thoáng và nhìn nền là biết đang ở khu nào (PROPOSED, thay mức chung 25%, 20%, 60%). Ít mảnh nhưng mảnh to, không rải khối nhỏ đều khắp màn hình.
+
+| Khu | L2 phủ | L3 phủ | Tỷ lệ xác tàu | Cỡ mảnh L2 | Nhìn thấy gì |
+|---|---|---|---|---|---|
+| Gần | 4% | 6% | 60% | 2 đến 5 u | Trời trống, vài mảnh lẻ |
+| Giữa | 8% | 12% | 90% | 4 đến 12 u | Bóng thân tàu dài nằm bên dưới |
+| Xa | 12% | 14% | 15% | 2 đến 8 u | Đá trôi thành cụm, chừa khoảng trống |
+
+Ba mức đi kèm (PROPOSED):
+
+- Khu Giữa: cạnh ngắn của mảnh L2 bằng 0,2 đến 0,35 cạnh dài, để ra dáng thân tàu. Khu Gần 0,4 đến 0,8, khu Xa 0,6 đến 0,9.
+- Khu Xa: mỗi cụm 3 đến 6 mảnh.
+- Dải 8 u ngay ngoài mép map: L2 tối đa 12%, L3 tối đa 14%, không dày hơn khu bên cạnh, rồi thưa dần khi ra xa.
 
 Nhãn: PROTOTYPE. Nguồn đầy đủ: [config/VisualDepth.csv](../../config/VisualDepth.csv).
 

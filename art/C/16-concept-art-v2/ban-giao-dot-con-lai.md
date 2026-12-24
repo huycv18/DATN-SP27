@@ -12,7 +12,7 @@
 
 | Nhánh | Thư mục được sửa |
 |---|---|
-| `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (bốn loài và Scrapmaw) |
+| `feature/artist` | `nhan-vat/` (Việt, Niamh), `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (bốn loài và Scrapmaw) |
 | `main`, phiên của Lead | Mọi thư mục còn lại của bộ này. Muốn sửa thì báo Lead trước |
 
 ## Việc của nhánh `feature/artist`
@@ -23,6 +23,7 @@ Hình đang có đã duyệt ở mức concept, chỉnh trên nền đó, không
 
 | Hình | Chỗ cần chỉnh |
 |---|---|
+| Niamh, ô "Bình thường" ở `nhan-vat/bieu-cam-hai-nguoi.png` | Mày hơi nhíu, mắt nhìn xuống, theo `nhan-vat/ref/dau-niamh-tram.png` (Lead chốt 2026-12-24) |
 | Skitter Ray | Khó thấy nhất trên nền trời tối |
 | Driftmoth, Sting Krill | Ở cỡ trong game không đọc được mắt và râu |
 | Skitter Ray, Sting Krill lúc nứt vỡ | Vết nứt che một phần mắt |
@@ -42,7 +43,6 @@ Chiều cao, màu và luật phải giữ nằm trong tờ bàn giao của nhán
 
 | Việc | Ai |
 |---|---|
-| Mặt thường của Niamh: artist giữ mày ngang (`nhan-vat/bieu-cam-hai-nguoi.png`), còn GDD và danh sách sửa ghi mày hơi nhíu | Lead |
 | Logo pop art: mẫu 1, 2 hay 3, và cỡ chấm (`../12-nhan-dien/logo/popart/to-popart-cham-nho.png`) | Artist |
 | Nền poster tím hay ấm | Artist |
 

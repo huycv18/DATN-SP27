@@ -40,11 +40,11 @@ MUC = [
   ('driftlife/trang-thai/muc-thuong-tich', 'Ba mức thương tích', 'Nhìn vết nứt để đoán chất lượng mẫu bắt được.', 1),
   ('driftlife/trang-thai/scrapmaw-pha-1', 'Scrapmaw, pha 1', 'Phá ba điểm neo.', 0),
   ('driftlife/trang-thai/scrapmaw-pha-2', 'Scrapmaw, pha 2', 'Đánh lõi khi ngực mở.', 0)]),
- ('map', 'Map', 'Vành đai ngoài', 'Bốn tờ đầu vẽ ở cỡ map 240 x 96 u. Map đang mở rộng lên 480 x 192 u nên bốn tờ này sẽ được dựng lại, nét vẽ giữ nguyên.', [
-  ('map-ngoai/tong-the-chuong-1', 'Toàn cảnh chương 1', 'Từ trạm Ember ra tới Rạn vụn. Cỡ map cũ.', 1),
-  ('map-ngoai/khu-gan', 'Khu Gần', 'Cỡ map cũ.', 1),
-  ('map-ngoai/khu-giua', 'Khu Giữa', 'Cỡ map cũ.', 0),
-  ('map-ngoai/khu-xa', 'Khu Xa', 'Cỡ map cũ.', 0),
+ ('map', 'Map', 'Vành đai ngoài', 'Ba vũng nối nhau bằng hẻm, xác The Keel nằm chéo ở giữa, mười ngách để tìm. Đồ và hazard đổi mỗi chuyến.', [
+  ('map-ngoai/tong-the-chuong-1', 'Toàn cảnh chương 1', 'Từ trạm Ember ra tới Rạn vụn, có tên tám vùng.', 1),
+  ('map-ngoai/khu-gan', 'Khu Gần', 'Mooring Basin thoáng, ít đá. Mốc: Twin Spires.', 1),
+  ('map-ngoai/khu-giua', 'Khu Giữa', 'Vòng quanh The Keel, nhiều thân tàu nằm chéo.', 0),
+  ('map-ngoai/khu-xa', 'Khu Xa', 'Đá gom thành cụm, chừa The Great Hollow ở giữa.', 0),
   ('map-ngoai/ember-mooring', 'Ember Mooring', 'Bến đậu trước cửa khí, nơi mọi chuyến bắt đầu.', 0),
   ('map-ngoai/recovery-corridor', 'Recovery Corridor', 'Hành lang đèn dẫn đường về trạm.', 0),
   ('map-ngoai/loi-vao-cinder', 'Lối vào Cinder', '', 0),

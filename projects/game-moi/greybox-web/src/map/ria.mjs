@@ -4,10 +4,12 @@
 //   bounds: khung map (như biên của rìa cũ). base: vùng gốc. edge: viền cuốn = base nới calm ở tây, nam, bắc.
 //   calm: số trong dữ liệu. Số đang dùng là ctx.params['OpenRim.CalmWidth'], edge theo số đó.
 //   inputFactor: hệ số phím bay lúc đang bị cuốn, module bay áp.
+// Map có hình dáng thêm rim.vien: đường gấp khúc của vùng gốc. Khi đó base và edge chỉ còn là khung bao, trong ngoài tính theo vien.
 // ctx.rimFlow = { active, x, z, speed }: trạng thái cuốn, người khác chỉ đọc.
 
+import { ganVien, trongVien } from './vien.mjs';
+
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-const inside = (a, p) => p.x >= a.minX && p.x <= a.maxX && p.z >= a.minZ && p.z <= a.maxZ;
 
 /** Số của rìa trong dữ liệu, hoặc null khi JSON không có. */
 export function rimData(db) {
@@ -70,10 +72,52 @@ export function xoaRia(ctx) {
   ctx.rimFlow = { active: false, x: 0, z: 0, speed: 0 };
 }
 
+const calmOf = (rim) => rim.base.minX - (rim.edge ?? rim.base).minX;
+const toBox = (a, x, z) => {
+  const dx = clamp(x, a.minX, a.maxX) - x;
+  const dz = clamp(z, a.minZ, a.maxZ) - z;
+  return { dx, dz, d: Math.hypot(dx, dz) };
+};
+
+/** Đoạn ngắn nhất từ (x, z) vào vùng gốc: { dx, dz, d }, d = 0 là đang ở trong. */
+export function veGoc(rim, x, z) {
+  if (!rim.vien) return toBox(rim.base, x, z);
+  if (trongVien(rim.vien, x, z)) return { dx: 0, dz: 0, d: 0 };
+  const q = ganVien(rim.vien, x, z);
+  return { dx: q.x - x, dz: q.z - z, d: q.d };
+}
+
+/** Như veGoc nhưng tới viền cuốn, tức vùng gốc nới thêm dải bay tự do. */
+export function veVien(rim, x, z) {
+  if (!rim.vien) return toBox(rim.edge ?? rim.base, x, z);
+  const g = veGoc(rim, x, z);
+  const d = g.d - calmOf(rim);
+  return d > 0 ? { dx: (g.dx * d) / g.d, dz: (g.dz * d) / g.d, d } : { dx: 0, dz: 0, d: 0 };
+}
+
+/** Độ sâu trong vùng gốc, âm khi ở ngoài. */
+export function sauTrongGoc(rim, x, z) {
+  if (rim.vien) return ganVien(rim.vien, x, z).d * (trongVien(rim.vien, x, z) ? 1 : -1);
+  const { base } = rim;
+  return Math.min(x - base.minX, base.maxX - x, z - base.minZ, base.maxZ - z);
+}
+
+// Độ sâu tính từ viền cuốn. Khung chữ nhật chỉ tính ba phía mở, phía đông là Rạn vụn.
+const sauTrongVien = (rim, p) => (rim.vien ? sauTrongGoc(rim, p.x, p.z) + calmOf(rim)
+  : Math.min(p.x - rim.edge.minX, p.z - rim.edge.minZ, rim.edge.maxZ - p.z));
+
+// Đích của dòng cuốn: từ b đi sâu thêm target vào trong.
+function dichCuon(rim, b) {
+  const { edge, target } = rim;
+  if (!rim.vien) return { x: clamp(b.x, edge.minX + target, edge.maxX), z: clamp(b.z, edge.minZ + target, edge.maxZ - target) };
+  const q = ganVien(rim.vien, b.x, b.z);
+  const k = (trongVien(rim.vien, b.x, b.z) ? -target : target) / (q.d || 1);
+  return { x: b.x + (q.x - b.x) * k, z: b.z + (q.z - b.z) * k };
+}
+
 // Hướng cuốn: về chỗ b vừa bước ra (đẩy sâu thêm target), kéo ngang về đúng khe đó.
 function aim(rim, b, p) {
-  const { edge, target } = rim;
-  const to = { x: clamp(b.x, edge.minX + target, edge.maxX), z: clamp(b.z, edge.minZ + target, edge.maxZ - target) };
+  const to = dichCuon(rim, b);
   let nx = to.x - b.x;
   let nz = to.z - b.z;
   if (Math.hypot(nx, nz) < 1e-9) { nx = to.x - p.x; nz = to.z - p.z; }
@@ -103,9 +147,8 @@ export function lucRia(ctx, dt) {
   }
   let s = states.get(ctx);
   if (!s) states.set(ctx, s = { b: null, t: 0, v0: 0, active: false, x: 0, z: 0, speed: 0 });
-  const { edge } = rim;
-  const into = (a) => ({ x: clamp(a.x, edge.minX, edge.maxX), z: clamp(a.z, edge.minZ, edge.maxZ) });
-  if (inside(edge, p)) s.b = { x: p.x, z: p.z };
+  const into = (a) => { const v = veVien(rim, a.x, a.z); return { x: a.x + v.dx, z: a.z + v.dz }; };
+  if (!veVien(rim, p.x, p.z).d) s.b = { x: p.x, z: p.z };
   else {
     if (s.b) s.b = into(s.b); // viền vừa thu lại thì chỗ vừa ra lui theo
     if (!s.active) {
@@ -113,8 +156,7 @@ export function lucRia(ctx, dt) {
       s.b ??= into(p);
     }
   }
-  // Độ sâu tính từ ba viền mở. Phía đông là Rạn vụn.
-  if (s.active && Math.min(p.x - edge.minX, p.z - edge.minZ, edge.maxZ - p.z) >= rim.release) s.active = false;
+  if (s.active && sauTrongVien(rim, p) >= rim.release) s.active = false;
   if (s.active) {
     s.t += dt;
     const dir = aim(rim, s.b, p);

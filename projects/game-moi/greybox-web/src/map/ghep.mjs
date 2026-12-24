@@ -30,13 +30,12 @@ function weighted(r, list) {
 const pick = (r, list) => list[Math.floor(r() * list.length)];
 
 // Cả map về được Corridor, cột Tây mở hết và đủ số vòng khép kín (không tính Corridor).
-function graphOk(cells, open, columns, rows, minLoops) {
-  const at = (x, y) => cells.get(`${x},${y}`);
+function graphOk(cells, open, minLoops) {
   const next = (key) => {
     const [x, y] = key.split(',').map(Number);
     const out = [];
     for (const [side, [dx, dy, back]] of Object.entries(SIDES)) {
-      const other = at(x + dx, y + dy);
+      const other = cells.get(`${x + dx},${y + dy}`);
       if (other && open.get(cells.get(key)).has(side) && open.get(other).has(back)) out.push(`${x + dx},${y + dy}`);
     }
     return out;
@@ -48,11 +47,11 @@ function graphOk(cells, open, columns, rows, minLoops) {
       for (const m of next(stack.pop())) if (!seen.has(m)) { seen.add(m); stack.push(m); }
     }
   };
-  const west = Array.from({ length: rows }, (_, y) => `0,${y}`);
-  if (!west.every((k) => open.get(cells.get(k))?.has('W'))) return false;
+  const west = [...cells.keys()].filter((k) => k.startsWith('0,'));
+  if (!west.every((k) => open.get(cells.get(k)).has('W'))) return false;
   const reached = new Set();
   flood(west, reached);
-  if (reached.size !== columns * rows) return false;
+  if (reached.size !== cells.size) return false;
   let edges = 0;
   for (const k of reached) edges += next(k).length;
   const seen = new Set();
@@ -61,59 +60,104 @@ function graphOk(cells, open, columns, rows, minLoops) {
   return edges / 2 - reached.size + parts >= minLoops;
 }
 
-/** Bố cục của một seed: { cells, attempts, beaconMarkerId }, hoặc null nếu quá số lần thử. */
+// Đặt cụm mốc lớn trước, mỗi cụm một chỗ ngẫu nhiên trong khu. Ô của cụm không chạm cạnh chunk neo hay cụm khác.
+function placeClusters(r, clusters, cells, order, depthTags) {
+  const free = new Set(order.map((c) => c.join(',')));
+  for (const cluster of clusters) {
+    const spots = order.filter(([x, y]) => cluster.Cells.every(({ Offset: [dx, dy] }) => {
+      const [cx, cy] = [x + dx, y + dy];
+      return free.has(`${cx},${cy}`) && !cells.has(`${cx},${cy}`) && depthTags[cx] === cluster.DepthTag
+        && Object.values(SIDES).every(([sx, sy]) => !cells.has(`${cx + sx},${cy + sy}`));
+    }));
+    if (!spots.length) return false;
+    const [x, y] = pick(r, spots);
+    for (const { Offset: [dx, dy], ChunkID } of cluster.Cells) cells.set(`${x + dx},${y + dy}`, ChunkID);
+  }
+  return true;
+}
+
+/** Bố cục của một seed: { cells, attempts, beaconMarkerIds }, hoặc null nếu quá số lần thử. */
 export function ghepBoCuc(tho, seed) {
   const data = themBanLat(tho);
   const layout = anchoredLayout(data);
   const open = openSides(data);
   const risk = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.RiskTag]));
   const goc = new Map(data.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.MirrorOf ?? c.ChunkDefinitionID]));
-  const pool = data.ChunkDefinition.filter((c) => !c.IsAnchor);
+  const pool = data.ChunkDefinition.filter((c) => !c.IsAnchor && !c.ClusterID);
   const anchors = data.MapAnchorInstance.filter((a) => a.LayoutID === layout.MapLayoutID && a.ChunkID);
-  const { CellOrder, ColumnDepthTags, BeaconDepthTags, RequireMatchingConnectors } = data.GeneratorSettings;
+  const { CellOrder, ColumnDepthTags, BeaconColumns, BeaconMinColumnGap, RequireMatchingConnectors, MaxBacktracks, Clusters, ZoneTypeWeights } = data.GeneratorSettings;
+  // Kho của từng khu. Nét khu nằm ở tỷ lệ loại chunk: mọi chunk cùng loại chia đều phần của loại đó.
+  const poolOf = Object.fromEntries([...new Set(ColumnDepthTags)].map((tag) => {
+    const list = pool.filter((c) => c.DepthTags.includes(tag));
+    return [tag, list.map((c) => ({ ...c, Weight: ZoneTypeWeights[tag][c.ChunkType] / list.filter((o) => o.ChunkType === c.ChunkType).length })).filter((c) => c.Weight > 0)];
+  }));
 
   for (let attempt = 0; attempt < layout.MaxGenerationAttempts; attempt++) {
     const r = createRng((seed + Math.imul(attempt, 0x9E3779B9)) >>> 0);
     const cells = new Map(anchors.map((a) => [a.GridPosition.join(','), a.ChunkID]));
+    if (!placeClusters(r, Clusters, cells, CellOrder, ColumnDepthTags)) continue;
+    const order = CellOrder.filter((c) => !cells.has(c.join(',')));
     const used = new Set();
-    let ok = true;
-    for (const [x, y] of CellOrder) {
-      const fit = pool.filter((c) => {
+    const candidates = ([x, y]) => {
+      const around = Object.entries(SIDES).map(([side, [dx, dy, back]]) => [side, cells.get(`${x + dx},${y + dy}`), back]).filter(([, other]) => other)
+        .map(([side, other, back]) => ({ side, goc: goc.get(other), theirs: open.get(other).has(back), high: risk.get(other) === 'High' }));
+      return poolOf[ColumnDepthTags[x]].filter((c) => {
         const id = c.ChunkDefinitionID;
         const mine = open.get(id);
-        if (used.has(id) || !c.DepthTags.includes(ColumnDepthTags[x])) return false;
-        if (x === 0 && !mine.has('W')) return false;
+        if (used.has(id) || (x === 0 && !mine.has('W'))) return false;
         let linked = x === 0; // cột 0 coi như đã nối với Corridor
-        for (const [side, [dx, dy, back]] of Object.entries(SIDES)) {
-          const other = cells.get(`${x + dx},${y + dy}`);
-          if (!other) continue;
-          if (goc.get(other) === goc.get(id)) return false; // bản gốc và bản lật không đứng kề nhau
-          const theirs = open.get(other).has(back);
+        const root = goc.get(id);
+        for (const { side, goc: other, theirs, high } of around) {
+          if (other === root) return false; // hai bản cùng gốc không đứng kề nhau
           if (RequireMatchingConnectors && mine.has(side) !== theirs) return false;
           if (mine.has(side) && theirs) {
-            if (c.RiskTag === 'High' && risk.get(other) === 'High') return false;
+            if (c.RiskTag === 'High' && high) return false;
             linked = true;
           }
         }
         return linked;
       });
-      if (!fit.length) { ok = false; break; }
-      const id = weighted(r, fit).ChunkDefinitionID;
-      cells.set(`${x},${y}`, id);
-      used.add(id);
+    };
+    // Điền từng ô theo thứ tự. Ô nào hết chunk hợp thì lùi về ô trước, bỏ chunk vừa đặt ở đó và bốc chunk khác.
+    const left = []; // left[i]: chunk còn thử được ở ô i
+    let backtracks = 0;
+    let i = 0;
+    while (i >= 0 && i < order.length && backtracks <= MaxBacktracks) {
+      left[i] ??= candidates(order[i]);
+      if (left[i].length) {
+        const chunk = weighted(r, left[i]);
+        left[i].splice(left[i].indexOf(chunk), 1);
+        cells.set(order[i].join(','), chunk.ChunkDefinitionID);
+        used.add(chunk.ChunkDefinitionID);
+        i++;
+      } else {
+        left[i] = undefined;
+        i--;
+        backtracks++;
+        if (i >= 0) { const key = order[i].join(','); used.delete(cells.get(key)); cells.delete(key); }
+      }
     }
-    if (!ok || !graphOk(cells, open, layout.GridColumns, layout.GridRows, layout.MinimumAlternateRoutes)) continue;
+    if (i < order.length || !graphOk(cells, open, layout.MinimumAlternateRoutes)) continue;
 
     const column = new Map([...cells].map(([k, id]) => [id, Number(k.split(',')[0])]));
-    const beacons = data.SpawnMarker.filter((m) => m.MarkerType === 'Beacon' && BeaconDepthTags.includes(ColumnDepthTags[column.get(m.ChunkID)]));
-    if (!beacons.length) continue;
+    // Mỗi dải cột một Beacon, từ gần ra xa. Cách Beacon đã chọn ít nhất BeaconMinColumnGap cột.
+    const beacons = [];
+    for (const [from, to] of BeaconColumns) {
+      const list = data.SpawnMarker.filter((m) => {
+        const x = column.get(m.ChunkID);
+        return m.MarkerType === 'Beacon' && x >= from && x <= to && beacons.every((b) => Math.abs(column.get(b.ChunkID) - x) >= BeaconMinColumnGap);
+      });
+      if (!list.length) break;
+      beacons.push(pick(r, list));
+    }
+    if (beacons.length < BeaconColumns.length) continue;
     return {
       cells: [...cells].map(([k, chunkId]) => {
         const [col, row] = k.split(',').map(Number);
         return { col, row, chunkId };
       }),
       attempts: attempt + 1,
-      beaconMarkerId: pick(r, beacons).SpawnMarkerID,
+      beaconMarkerIds: beacons.map((m) => m.SpawnMarkerID),
     };
   }
   return null;
@@ -151,9 +195,10 @@ export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
   const cellAt = new Map(boCuc.cells.map((c) => [`${c.col},${c.row}`, c]));
   const cellOf = new Map(boCuc.cells.map((c) => [c.chunkId, c]));
   // Chunk động theo CellOrder. Thứ tự này là một phần của kết quả, Unity phải giữ đúng.
-  const chunks = CellOrder.map(([x, y]) => cellAt.get(`${x},${y}`)).filter(Boolean).map((c) => ({
-    id: c.chunkId, type: defs.get(c.chunkId).ChunkType, depth: ColumnDepthTags[c.col],
+  const placed = CellOrder.map(([x, y]) => cellAt.get(`${x},${y}`)).filter(Boolean).map((c) => ({
+    id: c.chunkId, type: defs.get(c.chunkId).ChunkType, depth: ColumnDepthTags[c.col], cluster: defs.get(c.chunkId).ClusterID,
   }));
+  const chunks = placed.filter((c) => !c.cluster); // cụm mốc có nội dung và hazard cố định, không rải thêm
   const pos = (chunkId, local) => {
     const cell = cellOf.get(chunkId);
     return [cell.col * layout.ChunkWidth + local[0], cell.row * layout.ChunkHeight + local[1]];
@@ -169,44 +214,56 @@ export function raiNoiDung(tho, boCuc, seed, phase = 'Morning') {
   const samples = [];
   const sample = (marker, type, contentId, count) => samples.push({ SpawnMarkerID: marker.SpawnMarkerID, ContentType: type, ContentID: contentId, Count: count });
 
-  // 1. Nội dung bắt buộc của chunk neo (Ember Mooring) theo MinCount.
+  // 1. Nội dung cố định của chunk neo (Ember Mooring) và của năm cụm mốc theo MinCount.
+  const taken = new Set();
   for (const scope of data.SpawnEntryScope) {
-    if (!scope.ChunkID || !cellOf.has(scope.ChunkID)) continue;
+    const home = scope.ClusterID ? placed.filter((c) => c.cluster === scope.ClusterID).map((c) => c.id) : [scope.ChunkID].filter((id) => cellOf.has(id));
+    if (!home.length) continue;
     const entry = data.SpawnEntry.find((e) => e.SpawnEntryID === scope.SpawnEntryID);
     const creature = entry.ContentType === 'CreatureDefinition';
     if (creature && !inPhase(entry)) continue;
-    const free = markers(scope.ChunkID, creature ? 'Creature' : 'Resource').filter((m) => hasTags(m, entry));
-    for (const m of free.slice(0, entry.MinCount)) sample(m, entry.ContentType, entry.ContentID, creature ? groupSize(entry.ContentID) : 1);
+    const free = home.flatMap((id) => markers(id, creature ? 'Creature' : 'Resource')).filter((m) => hasTags(m, entry) && !taken.has(m));
+    for (let i = 0; i < entry.MinCount && free.length; i++) {
+      const marker = pick(r, free);
+      free.splice(free.indexOf(marker), 1);
+      taken.add(marker);
+      sample(marker, entry.ContentType, entry.ContentID, creature ? groupSize(entry.ContentID) : 1);
+    }
   }
 
-  // 2. Hazard. Bỏ trước mọi phương án quá gần Beacon.
-  const beaconMarker = data.SpawnMarker.find((m) => m.SpawnMarkerID === boCuc.beaconMarkerId);
-  const beacon = beaconMarker ? pos(beaconMarker.ChunkID, beaconMarker.LocalPosition) : null;
-  const allowed = (chunkId, p) => !beacon || zoneDistance(
+  // 2. Hazard. Bỏ trước mọi phương án quá gần một Beacon. Mỗi khu một tỷ lệ, chunk Thưởng được chọn trước, cụm mốc luôn bật.
+  const beacons = boCuc.beaconMarkerIds.map((id) => data.SpawnMarker.find((m) => m.SpawnMarkerID === id)).map((m) => pos(m.ChunkID, m.LocalPosition));
+  const allowed = (chunkId, p) => beacons.every((beacon) => zoneDistance(
     data.HazardProfile.find((h) => h.HazardProfileID === p.HazardProfileID),
     pos(chunkId, p.Start), pos(chunkId, p.End), beacon,
-  ) >= rules.HazardBeaconMinDistance;
-  const eligible = [];
-  for (const chunk of chunks) {
-    const options = markers(chunk.id, 'Hazard')
+  ) >= rules.HazardBeaconMinDistance);
+  const withOptions = (list) => list.map((chunk) => ({
+    ...chunk,
+    options: markers(chunk.id, 'Hazard')
       .map((m) => data.HazardPlacement.filter((p) => p.SpawnMarkerID === m.SpawnMarkerID && allowed(chunk.id, p)))
-      .filter((list) => list.length);
-    if (options.length) eligible.push({ ...chunk, options });
+      .filter((o) => o.length),
+  })).filter((c) => c.options.length);
+  const chosen = withOptions(placed.filter((c) => c.cluster));
+  for (const depth of ['Near', 'Mid', 'Far']) {
+    const here = chunks.filter((c) => c.depth === depth);
+    const eligible = withOptions(here);
+    const want = Math.round(spawn[`HazardChunkRatio${depth}`] * here.length);
+    const mine = eligible.filter((c) => c.type === rules.HazardFirstChunkType).slice(0, want);
+    const rest = eligible.filter((c) => !mine.includes(c));
+    while (mine.length < want && rest.length) mine.push(...rest.splice(Math.floor(r() * rest.length), 1));
+    chosen.push(...mine);
   }
-  const want = Math.round(spawn.HazardChunkRatio * chunks.length);
-  const chosen = eligible.filter((c) => c.type === rules.HazardFirstChunkType).slice(0, want);
-  const rest = eligible.filter((c) => !chosen.includes(c));
-  while (chosen.length < want && rest.length) chosen.push(...rest.splice(Math.floor(r() * rest.length), 1));
   const hazardIds = [];
   for (const chunk of chosen) for (const list of chunk.options) hazardIds.push(pick(r, list).HazardPlacementID);
 
-  // 3. Oxygen Cache: mỗi khu trong CacheDepthTags một hộp.
+  // 3. Oxygen Cache: mỗi mục trong CacheDepthTags một hộp, mỗi hộp một chunk.
   const cacheDef = data.OxygenCache.find((c) => c.SpawnProfileID === spawn.SpawnProfileID) ?? data.OxygenCache[0];
-  const caches = rules.CacheDepthTags.map((tag) => {
-    const { id } = pick(r, chunks.filter((c) => c.depth === tag));
+  const caches = [];
+  for (const tag of rules.CacheDepthTags) {
+    const { id } = pick(r, chunks.filter((c) => c.depth === tag && !caches.some((k) => k.ChunkID === c.id)));
     const point = data.OxygenCachePoint.find((p) => p.ChunkID === id);
-    return { OxygenCacheID: cacheDef.OxygenCacheID, ChunkID: id, LocalPosition: [...point.LocalPosition] };
-  });
+    caches.push({ OxygenCacheID: cacheDef.OxygenCacheID, ChunkID: id, LocalPosition: [...point.LocalPosition] });
+  }
   const cacheAt = caches.map((c) => pos(c.ChunkID, c.LocalPosition));
 
   // 4. Tài nguyên theo từng chunk.

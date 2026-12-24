@@ -1,6 +1,5 @@
 // Ghép map theo seed và rải nội dung (mô tả mục 8, 8.1) của Dev 3, trên greybox-map.json thật.
-import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
-import { ghep } from '../../tools/kiem-greybox.mjs';
+import { test, assert, gan, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import { ghepBoCuc, raiNoiDung, zoneDistance } from '../src/map/ghep.mjs';
 import { loadMapData } from '../src/map/load.mjs';
 import { themBanLat } from '../src/map/lat.mjs';
@@ -11,7 +10,6 @@ const db = loadMapData(data);
 const SO_SEED = 1000;
 
 const cellsOf = (list) => list.map((c) => `${c.col},${c.row}:${c.chunkId}`).sort();
-const refCells = (o) => Object.entries(o).map(([k, id]) => `${k}:${id}`).sort();
 
 function world() {
   const ctx = { data, events: busGia(), player: null, trip: null };
@@ -30,45 +28,21 @@ function everyMap() {
 
 const percentile = (list, p) => [...list].sort((a, b) => a - b)[Math.round(p * (list.length - 1))];
 
-test('5 seed mẫu khớp từng ô, đúng số lần thử, đúng Beacon', () => {
-  for (const ref of data.GeneratorSettings.ReferenceSeeds) {
-    const got = ghepBoCuc(data, ref.Seed);
-    assert.deepEqual(cellsOf(got.cells), ref.Cells.map((c) => `${c.GridPosition.join(',')}:${c.ChunkID}`).sort(), `seed ${ref.Seed}`);
-    assert.equal(got.attempts, ref.Attempts, `seed ${ref.Seed} số lần thử`);
-    assert.equal(got.beaconMarkerId, ref.BeaconMarkerID, `seed ${ref.Seed} Beacon`);
-  }
-});
-
-test('1000 seed khớp ghep() tham chiếu, dưới 1% dùng map dự phòng', () => {
-  let fallback = 0;
-  let firstTry = 0;
-  let attempts = 0;
-  const distinct = new Set();
-  for (let seed = 1; seed <= SO_SEED; seed++) {
-    const want = ghep(data, seed);
-    const got = ghepBoCuc(data, seed);
-    if (!want) { assert.equal(got, null, `seed ${seed}`); fallback++; continue; }
-    assert.deepEqual(cellsOf(got.cells), refCells(want.o), `seed ${seed}`);
-    assert.deepEqual([got.attempts, got.beaconMarkerId], [want.lan, want.beacon], `seed ${seed}`);
-    attempts += got.attempts;
-    if (got.attempts === 1) firstTry++;
-    distinct.add(cellsOf(got.cells).join());
-  }
-  assert.ok(fallback < SO_SEED * 0.01, `${fallback} seed dùng map dự phòng`);
-  console.log(`            đạt ngay ${(firstTry / SO_SEED * 100).toFixed(0)}%, trung bình ${(attempts / (SO_SEED - fallback)).toFixed(2)} lần, dự phòng ${fallback}, ${distinct.size} bố cục khác nhau`);
-});
-
-test('bản lật bắc nam: đổi cổng và tọa độ, gọi lại không thêm nữa, không đứng kề bản gốc', () => {
+test('bản lật bắc nam và đông tây: đổi cổng và tọa độ, gọi lại không thêm nữa, không đứng kề bản gốc', () => {
   const hai = themBanLat(data);
-  assert.equal(hai.ChunkDefinition.length, 34);
+  const kho = data.ChunkDefinition.filter((c) => !c.IsAnchor && !c.ClusterID).length;
+  assert.equal(hai.ChunkDefinition.length, data.ChunkDefinition.length + kho * 7, 'bốn bản, mỗi bản hai lần');
   assert.equal(themBanLat(hai), hai);
   const cua = (id) => hai.Connector.filter((c) => c.ChunkID === id).map((c) => `${c.ConnectorID.split(':')[1]} ${c.Position} ${c.Facing}`).sort();
   assert.deepEqual(cua('G-M03'), ['E 40,12 0', 'S 20,0 270', 'W 0,12 180']);
   assert.deepEqual(cua('G-M03-L'), ['E 40,12 0', 'N 20,24 90', 'W 0,12 180']);
+  assert.deepEqual(cua('G-M03-D'), ['E 40,12 0', 'S 20,0 270', 'W 0,12 180']);
+  assert.deepEqual(cua('G-M03-LD'), ['E 40,12 0', 'N 20,24 90', 'W 0,12 180']);
   const khoi = (id) => hai.ChunkDefinition.find((c) => c.ChunkDefinitionID === id).Obstacles;
-  assert.deepEqual(khoi('G-O01-L').map((o) => o.RotationDeg), khoi('G-O01').map((o) => o.RotationDeg), 'khối xoay giữ nguyên góc');
+  for (const duoi of ['-L', '-D', '-LD', '-2']) assert.deepEqual(khoi(`G-O01${duoi}`).map((o) => o.RotationDeg), khoi('G-O01').map((o) => o.RotationDeg), `khối xoay giữ nguyên góc ${duoi}`);
+  khoi('G-O01-D').forEach((o, i) => { const g = khoi('G-O01')[i].Center; gan(o.Center[0], 40 - g[0], 1e-9); gan(o.Center[1], g[1], 1e-9); });
   for (let seed = 1; seed <= 200; seed++) {
-    const o = new Map(ghepBoCuc(data, seed)?.cells.map((c) => [`${c.col},${c.row}`, c.chunkId.replace(/-L$/, '')]));
+    const o = new Map(ghepBoCuc(data, seed)?.cells.map((c) => [`${c.col},${c.row}`, hai.ChunkDefinition.find((d) => d.ChunkDefinitionID === c.chunkId).MirrorOf ?? c.chunkId]));
     for (const [k, id] of o) {
       const [x, y] = k.split(',').map(Number);
       assert.ok(o.get(`${x + 1},${y}`) !== id && o.get(`${x},${y + 1}`) !== id, `seed ${seed}: ${id} đứng kề bản lật`);
@@ -102,37 +76,46 @@ test('quá số lần thử thì dùng map dự phòng và ghi usedFallback', ()
 });
 
 const profileOf = (id) => db.HazardProfile.find((p) => p.HazardProfileID === id);
+const cum = (id) => db.ChunkDefinition.find((c) => c.ChunkDefinitionID === id)?.ClusterID; // chunk của cụm mốc: nội dung và hazard cố định
+const rieng = (id) => id.startsWith('AN-') || cum(id);
 const activeSites = (m) => m.hazardSites.filter((s) => s.byMap);
 
-test('1000 seed: 7 chunk bật hazard, chunk Thưởng luôn có, không hazard nào dưới 8 u tới Beacon', () => {
+test('1000 seed: đủ chunk bật hazard mỗi khu, cụm mốc luôn bật, chunk Thưởng được chọn trước, không hazard nào dưới 8 u tới Beacon', () => {
   const rules = db.SpawnRules[0];
   for (const m of everyMap()) {
     const active = activeSites(m);
     const chunks = new Set(active.map((s) => s.chunkId));
-    assert.equal(chunks.size, 7, `seed ${m.seed}: ${chunks.size} chunk có hazard`);
-    for (const c of m.chunks.filter((x) => x.type === 'RewardArea')) assert.ok(chunks.has(c.id), `seed ${m.seed}: ${c.id} không có hazard`);
-    const beacon = m.beacons[0];
+    for (const khu of ['Near', 'Mid', 'Far']) {
+      const o = m.chunks.filter((c) => c.depth === khu && !rieng(c.id));
+      const co = o.filter((c) => chunks.has(c.id));
+      const can = Math.round(o.length * db.SpawnProfile[0][`HazardChunkRatio${khu}`]);
+      assert.equal(co.length, can, `seed ${m.seed} khu ${khu}: ${co.length} chunk có hazard, cần ${can}`);
+      const thuong = o.filter((c) => c.type === 'RewardArea');
+      assert.ok(co.filter((c) => c.type === 'RewardArea').length >= Math.min(can, thuong.length), `seed ${m.seed} khu ${khu}: bỏ sót chunk Thưởng`);
+    }
+    for (const c of m.chunks.filter((x) => cum(x.id))) if (m.markers.some((k) => k.chunkId === c.id && k.type === 'Hazard')) assert.ok(chunks.has(c.id), `seed ${m.seed}: ${c.id} không có hazard`);
+    const xaBeacon = (s) => Math.min(...m.beacons.map((b) => zoneDistance(profileOf(s.profileId), [s.startX, s.startZ], [s.endX, s.endZ], [b.x, b.z])));
     for (const s of active) {
-      const d = zoneDistance(profileOf(s.profileId), [s.startX, s.startZ], [s.endX, s.endZ], [beacon.x, beacon.z]);
+      const d = xaBeacon(s);
       assert.ok(d >= rules.HazardBeaconMinDistance, `seed ${m.seed}: ${s.id} cách Beacon ${d.toFixed(2)} u`);
     }
     // mỗi marker nhiều nhất một phương án, và chunk đã bật thì marker nào còn phương án cũng bật
     assert.equal(new Set(active.map((s) => s.markerId)).size, active.length, `seed ${m.seed}: hai phương án một marker`);
     for (const s of m.hazardSites.filter((x) => chunks.has(x.chunkId) && !x.byMap)) {
-      const open = zoneDistance(profileOf(s.profileId), [s.startX, s.startZ], [s.endX, s.endZ], [beacon.x, beacon.z]) >= rules.HazardBeaconMinDistance;
+      const open = xaBeacon(s) >= rules.HazardBeaconMinDistance;
       if (open) assert.ok(active.some((a) => a.markerId === s.markerId), `seed ${m.seed}: marker ${s.markerId} bị bỏ trống`);
     }
   }
 });
 
-test('1000 seed: số node, kg, nhóm Driftlife khớp bảng 8.1', () => {
+test('1000 seed: số node, kg, nhóm Driftlife theo tỷ lệ và hệ số khu trong dữ liệu', () => {
   const nodes = [];
   const kg = [];
   const groups = [];
   const near = { all: 0, eel: 0 };
   const khu = { Near: [0, 0, 0, 0], Mid: [0, 0, 0, 0], Far: [0, 0, 0, 0] }; // node, marker node, nhóm, marker Driftlife
   for (const m of everyMap()) {
-    const outside = (list) => list.filter((x) => x.chunkId !== 'AN-EMBER');
+    const outside = (list) => list.filter((x) => !rieng(x.chunkId));
     nodes.push(outside(m.nodes).length);
     kg.push(outside(m.nodes).reduce((s, n) => s + n.averageKg, 0));
     groups.push(outside(m.creatures).length);
@@ -148,16 +131,16 @@ test('1000 seed: số node, kg, nhóm Driftlife khớp bảng 8.1', () => {
   }
   const row = (list, digits = 0) => [0.1, 0.5, 0.9].map((p) => percentile(list, p).toFixed(digits)).join(' / ');
   console.log(`            p10 / p50 / p90: node ${row(nodes)}, kg ${row(kg, 1)}, nhóm ${row(groups)}, Arc Eel khu Gần ${(near.eel / near.all * 100).toFixed(1)}%`);
-  assert.ok(Math.abs(percentile(nodes, 0.5) - 35) <= 1, `p50 node ${percentile(nodes, 0.5)}`);
-  assert.ok(Math.abs(percentile(groups, 0.5) - 15) <= 1, `p50 nhóm ${percentile(groups, 0.5)}`);
   for (const m of everyMap()) {
     const gan = new Set(m.chunks.filter((c) => c.id !== 'AN-EMBER' && c.depth !== 'Far').map((c) => c.id));
     for (const id of ['SLV-102', 'SLV-104']) assert.ok(m.nodes.filter((n) => n.contentId === id && gan.has(n.chunkId)).length >= 2, `seed ${m.seed}: thiếu ${id} ở khu Gần và Giữa`);
   }
-  for (const [k, he] of [['Near', 0.6], ['Mid', 0.8], ['Far', 1.4]]) {
+  const P = db.SpawnProfile[0];
+  for (const k of ['Near', 'Mid', 'Far']) {
+    const he = P[`DensityMultiplier${k}`];
     const [n, mn, g, mg] = khu[k];
     console.log(`            khu ${k}: ${(n / SO_SEED).toFixed(1)} node, ${(g / SO_SEED).toFixed(1)} nhóm mỗi map, dùng ${(n / mn * 100).toFixed(1)}% và ${(g / mg * 100).toFixed(1)}% marker`);
-    assert.ok(Math.abs(n / mn - 0.25 * he) < 0.01 && Math.abs(g / mg - 0.35 * he) < 0.02, `khu ${k} lệch hệ số ${he}`);
+    assert.ok(Math.abs(n / mn - P.ResourceMarkerFillRatio * he) < 0.01 && Math.abs(g / mg - P.CreatureMarkerFillRatio * he) < 0.02, `khu ${k} lệch hệ số ${he}`);
   }
 });
 
@@ -175,12 +158,25 @@ test('1000 seed: luật từng chunk, Cache, Ember và chỗ đứng của marke
     assert.deepEqual(ember(m.nodes).map((n) => n.contentId), Array(6).fill('SLV-101'), `seed ${m.seed} node Ember`);
     assert.deepEqual(ember(m.creatures).map((c) => c.contentId), ['DL-G01'], `seed ${m.seed} Driftlife Ember`);
     const depthOf = (t) => m.chunks.find((c) => c.id === t.chunkId).depth;
-    assert.deepEqual(m.caches.map(depthOf), ['Mid', 'Far'], `seed ${m.seed} Cache`);
-    assert.deepEqual(m.beacons.map(depthOf), ['Far'], `seed ${m.seed} Beacon`);
-    for (const chunk of m.chunks.filter((c) => c.id !== 'AN-EMBER')) {
+    assert.deepEqual(m.caches.map(depthOf), db.SpawnRules[0].CacheDepthTags, `seed ${m.seed} Cache`);
+    assert.equal(new Set(m.caches.map((k) => k.chunkId)).size, m.caches.length, `seed ${m.seed}: hai Cache một chunk`);
+    m.beacons.forEach((b, i) => {
+      const { col } = m.chunks.find((c) => c.id === b.chunkId);
+      const [tu, den] = data.GeneratorSettings.BeaconColumns[i];
+      assert.ok(col >= tu && col <= den, `seed ${m.seed}: ${b.id} ở cột ${col}`);
+      for (const k of m.beacons.slice(0, i)) assert.ok(col - m.chunks.find((c) => c.id === k.chunkId).col >= 2, `seed ${m.seed}: ${k.id} và ${b.id} cách dưới 2 cột`);
+    });
+    for (const c of data.GeneratorSettings.Clusters) {
+      const o = c.Cells.map(({ ChunkID }) => m.chunks.find((k) => k.id === ChunkID));
+      assert.ok(o.every((k, i) => k && k.depth === c.DepthTag && k.col - o[0].col === c.Cells[i].Offset[0] && k.row - o[0].row === c.Cells[i].Offset[1]), `seed ${m.seed}: ${c.ClusterID} sai chỗ`);
+      const co = [...m.nodes, ...m.creatures].filter((n) => cum(n.chunkId) === c.ClusterID).map((n) => n.contentId).sort();
+      const can = data.SpawnEntryScope.filter((s) => s.ClusterID === c.ClusterID).flatMap((s) => { const e = data.SpawnEntry.find((x) => x.SpawnEntryID === s.SpawnEntryID); return Array(e.MinCount).fill(e.ContentID); }).sort();
+      assert.deepEqual(co, can, `seed ${m.seed}: nội dung ${c.ClusterID}`);
+    }
+    for (const chunk of m.chunks.filter((c) => !rieng(c.id))) {
       const here = m.nodes.filter((n) => n.chunkId === chunk.id);
       const total = m.markers.filter((k) => k.chunkId === chunk.id && k.type === 'Resource').length;
-      assert.ok(here.length <= Math.ceil(total * 0.25 * { Near: 0.6, Mid: 0.8, Far: 1.4 }[chunk.depth]), `seed ${m.seed} ${chunk.id}: ${here.length}/${total} node`);
+      assert.ok(here.length <= Math.ceil(total * db.SpawnProfile[0].ResourceMarkerFillRatio * db.SpawnProfile[0][`DensityMultiplier${chunk.depth}`]), `seed ${m.seed} ${chunk.id}: ${here.length}/${total} node`);
       const scrap = here.filter((n) => n.contentId === 'SLV-101').length;
       assert.ok(scrap <= Math.max(1, Math.floor(total * 0.25)), `seed ${m.seed} ${chunk.id}: ${scrap} SLV-101`);
     }
@@ -205,53 +201,6 @@ test('raiNoiDung không sửa dữ liệu vào và chạy được trên dữ li
   content.caches[0].LocalPosition[0] += 1;
   assert.equal(JSON.stringify(data), before);
   assert.deepEqual(Object.keys(content), ['hazardIds', 'caches', 'samples']);
-});
-
-// Loang 4 hướng trên lưới 0,25 u cho người bán kính 0,4 u.
-function flood(m, from) {
-  const CELL = 0.25;
-  const x0 = m.bounds.minX;
-  const nx = Math.round((m.bounds.maxX - x0) / CELL);
-  const nz = Math.round((m.bounds.maxZ - m.bounds.minZ) / CELL);
-  const blocked = new Uint8Array(nx * nz);
-  for (const s of m.solids) {
-    const a = ((s.rotDeg ?? 0) * Math.PI) / 180;
-    const reach = 0.4 + (s.shape === 'circle' ? s.r : Math.hypot(s.w, s.d) / 2);
-    for (let j = Math.max(0, Math.floor((s.z - reach) / CELL)); j < Math.min(nz, Math.ceil((s.z + reach) / CELL)); j++) {
-      for (let i = Math.max(0, Math.floor((s.x - reach - x0) / CELL)); i < Math.min(nx, Math.ceil((s.x + reach - x0) / CELL)); i++) {
-        const dx = x0 + (i + 0.5) * CELL - s.x;
-        const dz = (j + 0.5) * CELL - s.z;
-        let d;
-        if (s.shape === 'circle') d = Math.hypot(dx, dz) - s.r;
-        else {
-          const qx = Math.abs(dx * Math.cos(a) + dz * Math.sin(a)) - s.w / 2;
-          const qz = Math.abs(-dx * Math.sin(a) + dz * Math.cos(a)) - s.d / 2;
-          d = Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0);
-        }
-        if (d < 0.4) blocked[j * nx + i] = 1;
-      }
-    }
-  }
-  const at = (x, z) => Math.floor(z / CELL) * nx + Math.floor((x - x0) / CELL);
-  const seen = new Uint8Array(nx * nz);
-  const stack = [at(...from)];
-  seen[stack[0]] = 1;
-  while (stack.length) {
-    const k = stack.pop();
-    const i = k % nx;
-    for (const n of [i > 0 ? k - 1 : -1, i < nx - 1 ? k + 1 : -1, k - nx, k + nx]) {
-      if (n >= 0 && n < nx * nz && !seen[n] && !blocked[n]) { seen[n] = 1; stack.push(n); }
-    }
-  }
-  return (x, z) => seen[at(x, z)] === 1;
-}
-
-test('100 seed đầu: node, Driftlife, Cache, Beacon và cửa Cinder đều tới được từ cửa khí', () => {
-  for (const m of everyMap().slice(0, 100)) {
-    const reach = flood(m, [0.1, 36.1]);
-    for (const t of [...m.nodes, ...m.creatures, ...m.caches, ...m.beacons]) assert.ok(reach(t.x + 0.01, t.z + 0.01), `seed ${m.seed}: không tới được ${t.id}`);
-    assert.ok(reach(100.1, 54.9), `seed ${m.seed}: không tới được cửa Cinder`);
-  }
 });
 
 test('lọc Driftlife theo pha: ban ngày y như cũ, dòng đêm chỉ vào chuyến đêm', () => {

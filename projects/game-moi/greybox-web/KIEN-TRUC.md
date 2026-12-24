@@ -9,7 +9,7 @@ Bản bay thử trên trình duyệt để trả lời: map có dễ lạc khôn
 
 | Mốc | Dựng gì | Xong khi |
 |---|---|---|
-| 1 | Vành đai ngoài theo map dự phòng 6 x 4 chunk | Bay hết một chuyến, xuất được số đo |
+| 1 | Vành đai ngoài theo map dự phòng 12 x 8 chunk | Bay hết một chuyến, xuất được số đo |
 | 2 | Station Cinder | Đi hết C1 đến C7, mở D1, D2 bằng nút giả lập |
 | 3 | Ghép map theo seed từ 16 chunk | Cùng seed ra cùng map, map đạt luật kiểm |
 
@@ -285,7 +285,7 @@ Dev 3 giữ cả hai cảnh trong bộ nhớ. Ra ngoài thì node đã lấy, Ca
 
 ### Ghép theo seed
 
-- `src/map/ghep.mjs`, hàm thuần, không đọc file, không đụng `ctx`: `ghepBoCuc(data, seed)` trả `{ cells, attempts, beaconMarkerId }` hoặc null, `raiNoiDung(data, boCuc, seed)` trả `{ hazardIds, cache, samples }`. Kết quả cùng dạng với `fallbackLayout`, đưa vào `buildMap` đang có.
+- `src/map/ghep.mjs`, hàm thuần, không đọc file, không đụng `ctx`: `ghepBoCuc(data, seed)` trả `{ cells, attempts, beaconMarkerIds }` hoặc null, `raiNoiDung(data, boCuc, seed)` trả `{ hazardIds, caches, samples }`. Kết quả cùng dạng với `fallbackLayout`, đưa vào `buildMap` đang có.
 - Không import từ `tools/`. Test thì được: so từng ô với `ghep()` trong `../tools/kiem-greybox.mjs` trên 1000 seed.
 - RNG là mulberry32 của mô tả mục 8, không dùng `ctx.rng`, để Unity ra cùng map với cùng seed.
 - Khoảng cách 8 u từ hazard tới Beacon đo tới mép vùng gây hại hoặc đẩy, không đo tới tâm.
@@ -323,6 +323,14 @@ Lead: "Duyệt, thử ngay". Luật và số: `../briefs/dot18-ria-map-mo.md` v�
 | Minimap, World Map | Dev 4 | Theo mô tả của gd-world |
 | Hình | Dev 1 | Vệt mảnh vụn chảy về map quanh viền theo `FlowStreak`, lúc `ctx.rimFlow.active` thì chảy theo hướng của nó và dày theo `speed`. Mảnh nền thưa dần theo `DebrisCoverage`. Rải L0, L2, L3, L4 ra ngoài rìa đủ để camera mặc định không thấy mép |
 | Mảnh L2 nhỏ và rời | Dev 1 | `object-nen-va-map.md` mục 4.6. Áp cho cả bản khối. Độ phủ giữ nguyên |
+
+### Map có hình dáng (map.md 2.14, 2026-12-24)
+
+- `tools/dung-map-dang-a.mjs` đọc hình của gd-world (`ban-giao/art/map-dang-a.json`, `sim/dang-a.json`) rồi sinh `ban-giao/greybox-web/map-dang-a.json`. Nó khoét Bụng Tàu, chèn khối cho bờ đặc kín, đặt đá chắn giữa hai nhánh gần nhau, rồi đo. Nguồn đổi thì chạy lại, không sửa tay file sinh ra.
+- Web nạp file đó vào `ctx.data.MapShape`. Có `MapShape` thì `src/map/dang.mjs` dựng map, không có thì vẫn là map chữ nhật (bản đóng băng trong test).
+- `map.rim.vien` là đường gấp khúc của vùng gốc. Khi có nó, `base` và `edge` chỉ còn là khung bao. Cần biết trong hay ngoài, cách viền bao xa thì gọi `veGoc`, `veVien`, `sauTrongGoc` ở `ria.mjs`, đừng so với `base` hay `edge`.
+- Khu tại một điểm: `khuTai(map, x, z)` ở `vien.mjs`, dùng chung cho cả ba loại map.
+- Phím F4 không đổi rìa được trên map này, vì không có bản rìa tường.
 
 ### Khoảng bay tự do ngoài viền
 

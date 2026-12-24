@@ -370,11 +370,11 @@ Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,
 <!--B:NODE-->
 | SLV ID | Tên | Dải | Cách lấy | Dụng cụ | Độ cứng | Độ bền | Số lần quay | Bảng rơi (ID, trọng số, số lượng) | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
-| SLV-101 | Mảnh vỡ trôi | Vành đai ngoài | Bấm nhặt | Tay | - | - | 1 | RES-101 w60 x2, RES-102 w40 x2 | MVP |
-| SLV-102 | Mạch quặng sắt | Vành đai ngoài | Đánh node | Mining Drill | 1 | 90 | 1 | RES-103 w100 x2 | MVP |
-| SLV-103 | Tảng băng trôi | Vành đai ngoài | Đánh node | Thermal Cutter | 1 | 90 | 1 | RES-105 w100 x2 | MVP |
-| SLV-104 | Hòm kỹ thuật vỡ | Vành đai ngoài | Giữ để mở (Salvage Container) | Tay | - | giữ 3 giây | 2 | RES-104 w35 x1, RES-102 w25 x2-3, RES-101 w25 x2-3, RES-106 w15 x1 | MVP |
-| SLV-105 | Tấm vỏ lớn | Vành đai ngoài | Đánh node | Salvage Cutter | 1 | 120 | 1 | RES-101 w100 x4 | MVP |
+| SLV-101 | Mảnh vỡ trôi / Loose Scrap | Vành đai ngoài | Bấm nhặt | Tay | - | - | 1 | RES-101 w60 x2, RES-102 w40 x2 | MVP |
+| SLV-102 | Mạch quặng sắt / Iron Vein | Vành đai ngoài | Đánh node | Mining Drill | 1 | 90 | 1 | RES-103 w100 x2 | MVP |
+| SLV-103 | Tảng băng trôi / Ice Chunk | Vành đai ngoài | Đánh node | Thermal Cutter | 1 | 90 | 1 | RES-105 w100 x2 | MVP |
+| SLV-104 | Hòm kỹ thuật vỡ / Broken Tech Crate | Vành đai ngoài | Giữ để mở (Salvage Container) | Tay | - | giữ 3 giây | 2 | RES-104 w35 x1, RES-102 w25 x2-3, RES-101 w25 x2-3, RES-106 w15 x1 | MVP |
+| SLV-105 | Tấm vỏ lớn / Hull Plate | Vành đai ngoài | Đánh node | Salvage Cutter | 1 | 120 | 1 | RES-101 w100 x4 | MVP |
 | SLV-111 | Hòm kỹ thuật Seed | Vành đai ngoài | Giữ để mở (Salvage Container) | Tay | - | giữ 3 giây | 3 | RES-104 w35 x1-2, RES-102 w25 x2-3, RES-101 w25 x2-3, RES-106 w15 x1-2 | MVP |
 | SLV-112 | Kho hàng Seed gia cố | Vành đai ngoài | Giữ để mở (Salvage Container) | Salvage Cutter | 2 | giữ 3 giây | 3 | RES-104 w35 x2, RES-103 w35 x2, RES-106 w30 x2 | MVP |
 | SLV-201 | Mạch quặng cobalt | Vành đai trong | Đánh node | Mining Drill | 2 | TBD | 1 | RES-202 w100 x2 | Sau MVP |

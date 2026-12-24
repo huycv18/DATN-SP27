@@ -89,3 +89,8 @@ export async function khoaNgauNhien(fn) {
     Date.now = n;
   }
 }
+
+// Dữ liệu thật với bố cục 24 chunk giữ riêng cho test: tạo lại map dự phòng không làm đổi tọa độ trong test.
+export function duLieu6x4() {
+  return { ...docJson('../ban-giao/greybox-web/greybox-map.json'), ...docJson('test/du-lieu/map-6x4.json') };
+}
