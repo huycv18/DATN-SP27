@@ -1,6 +1,6 @@
 # UX từng màn theo Concept Art v2
 
-gd-ux viết 2026-12-24 theo `briefs/dot25-ux-ui-theo-concept-art.md`. Bố cục và thứ tự đọc ở đây là PROPOSED, thay `ux-ui.md` 2.14 khi U1 chốt. Luật, chữ và phím vẫn theo `ux-ui.md`. Màu, phông, khung do Art Lead quyết.
+gd-ux viết 2026-12-24 theo `briefs/dot25-ux-ui-theo-concept-art.md`. Lead duyệt hướng này ngày 2026-12-24, đây là bản chính của bố cục từng màn (`ux-ui.md` 2.14 dẫn sang). Tọa độ đổi được sau khi chơi thử. Luật, chữ, phím, màu và phông theo `ux-ui.md`.
 
 ## Chung cho mọi màn
 
@@ -36,6 +36,9 @@ gd-ux viết 2026-12-24 theo `briefs/dot25-ux-ui-theo-concept-art.md`. Bố cụ
 | Mục tiêu một dòng | 1344-1824 | 310-350 | 6 giây khi đổi hoặc nhặt đúng đồ, sau đó còn biểu tượng cờ 40 px |
 | Tên khu | 720-1200 | 54-102 | 2 giây khi qua ranh |
 | Thông báo nhặt, tối đa 3 dòng | 1500-1824 | 720-880 | 2 giây |
+| Bình Oxy mang theo | 188-428 | 820-862 | Có bình hoặc đã dùng bình |
+| Đồng đội (co-op): hình slot, tên, thanh Oxy | 58-420 | 200-420 | Từ 2 người |
+| Số ping (co-op) | 1700-1824 | 990-1026 | Đang có ping |
 | Vùng trống | 480-1440 | 270-810 | Chỉ có thứ bám theo vật (lời nhắc, vòng giữ, vòng bắt) |
 
 Phần cố định phủ khoảng 9% màn.
@@ -226,7 +229,7 @@ Phím chung: mũi tên đi trong cột, trái phải đổi cột, Enter làm, E
 | Cột | Nội dung |
 |---|---|
 | Trái x 58-300 | Nhóm: Tất cả, Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư. Nhóm trống thì ẩn |
-| Giữa x 324-1420 | Lưới thẻ 150 x 170, 7 cột, cuộn. Thẻ: icon 96, số lượng, sao. Tên chỉ hiện ở chi tiết và khi trỏ |
+| Giữa x 324-1420 | Lưới thẻ 150 x 170, 7 cột, cuộn. Thẻ: icon 96, tên món, số lượng, sao (`ux-ui.md` mục 7: ô kho luôn kèm tên) |
 | Phải | Tên, số lượng, kg, "Dùng cho" tối đa 4 dòng |
 
 Trống: hình kệ rỗng, "Kho chưa có gì. Ra ngoài nhặt về." Focus: thẻ đầu. Đóng bằng Esc hoặc Tab.
@@ -398,12 +401,9 @@ Focus: "Chơi tiếp", chưa có bản lưu thì "Thế giới mới". Esc khôn
 
 **Ngủ.** "Ngày {n}" sang "Ngày {n+1}" cỡ 56, một dòng nhắc pha chưa dùng. Đang lưu thì nút tắt kèm "Đang lưu". Focus: Ngủ.
 
-## Chỗ lệch với `ux-ui.md` hiện hành
+## Còn mở
 
-| Chỗ | Đổi ở đây | Đề xuất |
+| Chỗ | Đang làm | Cần |
 |---|---|---|
-| 2.14 UI-31: lưới 6 x 4 và dải trang bị | Danh sách xếp theo nên thả gì, bỏ dải trang bị | Thử ở Demo, ổn thì sửa 2.14 |
-| 2.14 UI-10: lưới 3 x 3 | Tranh mặt cắt | Sửa 2.14 sau khi U1 chốt |
-| 2.14 UI-12: ô tìm, 6 cột | Bỏ ô tìm, 7 cột | Thêm ô tìm khi số món vượt 40 |
-| 2.14 UI-01: cảnh bên phải từ 45% | Tranh từ x 760, logo rộng 640 | Như trên |
-| Map: câu tả dưới mọi tên (Lead 2026-12-24) | Vùng giữ câu tả, hẻm, ngách, cụm mốc chỉ hiện khi trỏ | Cần GDM xác nhận, chưa thì Art vẽ đủ câu |
+| World Map: Lead 2026-12-24 muốn mỗi tên có một câu tả bên dưới | Vùng giữ câu tả, hẻm, ngách, cụm mốc chỉ hiện khi trỏ | GDM xác nhận |
+| UI-12 bỏ ô tìm | 7 cột | Thêm lại khi số món vượt 40 |

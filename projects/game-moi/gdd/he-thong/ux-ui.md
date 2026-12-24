@@ -42,7 +42,7 @@ Giao diện gồm màn trong trạm, HUD ngoài không gian, bốn màn của Gi
 5. Không có thời gian chờ ép buộc trong co-op: xác nhận cả nhóm hiện tick từng người, không tự đếm ngược quyết định thay ai. LOCKED D-EXP-65 cho việc xuất phát, PROPOSED cho các xác nhận khác.
 6. Giá trị chưa có (TBD) không hiện số 0 hay số giả. Ô đó ẩn cho tới khi config có giá trị.
 7. Text không lộ mã nội bộ và tên biến. Tên gọi và lời thoại do gd-story giữ.
-8. Màu (LOCKED, Lead duyệt 2026-12-23). Người chơi luôn đi cùng màu và hình slot, kể cả tên và thanh Oxy của đồng đội. Trên HUD, cyan chỉ dùng cho thanh Oxy của mình. Luật này không áp cho vật trong cảnh: Beacon và tia Tether giữ cyan, trên Minimap Beacon dùng cyan được nhưng phải có biểu tượng riêng, khác dấu người chơi (PROPOSED, GDM quyết 2026-12-23). Amber dùng cho hành động chính và luôn kèm khung đặc. Vật hiếm có thêm sao hoặc hình riêng, không chỉ đổi màu. Màu slot ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md).
+8. Màu (LOCKED, Lead duyệt 2026-12-23). Người chơi luôn đi cùng màu và hình slot, kể cả tên và thanh Oxy của đồng đội. Trên HUD, cyan chỉ dùng cho thanh Oxy của mình. Luật này không áp cho vật trong cảnh: Beacon và tia Tether giữ cyan, trên Minimap Beacon dùng cyan được nhưng phải có biểu tượng riêng, khác dấu người chơi (PROPOSED, GDM quyết 2026-12-23). Hành động chính dùng nút cam Ember, luôn kèm khung đặc (thay Amber theo giao diện mới, Lead duyệt 2026-12-24). Vật hiếm có thêm sao hoặc hình riêng, không chỉ đổi màu. Màu slot ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md).
 
 ### 2.2 Bản đồ màn
 
@@ -382,7 +382,7 @@ flowchart LR
 
 ### 2.8 Wireframe
 
-Không dùng ảnh nào làm mẫu: 20 ảnh UX V2, khung Figma cũ, `ux/wireframe-png` và ảnh trên Sheet đều là bản cũ (Lead 2026-12-23: "hãy dựng theo tài liệu md chứ đừng theo ảnh"). Nguồn dựng màn là bản chữ trong file này: luật ở 2.4 đến 2.7, bố cục ở 2.14. Các mục lấy từ phần chữ của UX V2 vẫn giữ.
+Không dùng ảnh nào làm mẫu: 20 ảnh UX V2, khung Figma cũ, `ux/wireframe-png` và ảnh trên Sheet đều là bản cũ (Lead 2026-12-23: "hãy dựng theo tài liệu md chứ đừng theo ảnh"). Nguồn dựng màn là bản chữ trong file này: luật ở 2.4 đến 2.7, bố cục ở 2.14 và `ban-giao/ui-concept/ux-tung-man.md`. Các mục lấy từ phần chữ của UX V2 vẫn giữ.
 
 Trạm (UI-10) theo D-C1-18: trung tâm kết nối ở giữa, quanh nó là Buồng ngủ đông, Kho, Xưởng, Cửa khí, Khoang neo, Khoang liên lạc và Shop, Động cơ chính. Cảng là khu riêng nối vào trung tâm. Tên tám chức năng và trạng thái hỏng, hoạt động đọc được từ cảnh và từ HCH-10. Camera và mặt bằng cuối theo concept Art, chưa chốt.
 
@@ -461,6 +461,10 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T38 | Container cần giữ để mở | Lần đầu cạnh container thường | Một container có vật liệu sửa neo | Giữ Tương tác | Mở xong | D-EXP-10 |
 | T09 | Về ở hành lang thu hồi | Đủ vật liệu sửa neo hoặc Oxy chạm 50% | Recovery Corridor sáng trên Minimap | Bay vào vùng thoát, xác nhận | Về tới trạm | D-EXP-08, D-EXP-49 |
 | T12 | Mang vật liệu về làm trạm sống lại | Đứng ở Khoang neo đủ vật liệu | Vật liệu đủ hoặc thiếu từng loại | Xác nhận sửa, xem cảnh sửa | Sửa xong | K11 |
+| T60 | Ra khỏi rìa thì bị đẩy vào | Bị dòng cuốn đẩy lần đầu | Không dựng riêng | Chỉ nhìn dòng "Xa quá bị dòng cuốn đẩy vào đấy." | Sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
+| T61 | Hốc có dấu hiệu là vào được | Thấy miệng ngách đang mở lần đầu | Không dựng riêng | Chỉ nhìn dòng "Hốc có đèn là bên trong có đồ." | Vào ngách hoặc sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
+| T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Tính đường về đi." | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
+| T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
 | T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
@@ -888,6 +892,10 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t47 | Chọn module đang bất thường | 40 | T47 |
 | tut.t49 | Stasis Gun làm tê liệt, không sát thương | 40 | T49 |
 | tut.t59 | Giữ {interact} bắt con đang tê liệt | 40 | T59 |
+| tut.t60 | Xa quá bị dòng cuốn đẩy vào đấy. | 40 | T60 |
+| tut.t61 | Hốc có đèn là bên trong có đồ. | 40 | T61 |
+| tut.t62 | Oxy còn nửa. Tính đường về đi. | 40 | T62 |
+| tut.t63 | Oxy sắp hết. Về ngay! | 40 | T63 |
 | tut.t35 | Giữ {interact} để trao đồ cho bạn | 40 | T35 |
 | tut.t50 | Đạn đầy lại mỗi chuyến | 40 | T50 |
 | tut.t53 | Chọn 1 món giữ, còn lại mất | 40 | T53 |
@@ -896,35 +904,44 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t52 | Giữ {share} chia Oxy cho bạn | 40 | T52 |
 | tut.t57 | {move} đổi người đang theo dõi | 40 | T57 |
 
-### 2.14 Bố cục màn (PROPOSED)
+### 2.14 Bố cục màn và hình giao diện
 
-**Bản tạm cho greybox web:** bảng màu, cỡ và phong cách trong mục này sẽ được thay sau khi Lead duyệt concept HUD mới (GD-104). Bố cục và luật chức năng vẫn dùng.
+Lead duyệt hướng giao diện theo Concept Art v2 ngày 2026-12-24 ("Duyệt hướng này"). **Tọa độ, thứ tự đọc, trạng thái và phím của từng màn nằm ở [ux-tung-man.md](../../ban-giao/ui-concept/ux-tung-man.md), không chép lại ở đây.** Mục này giữ phần luật chung. Số đo và màu vẫn đổi được sau khi chơi thử. Luật màn ở 2.4 đến 2.7. Khung, hình và cách ghép ở `art/C/18-ui/ban-giao-d5.md`. Bản navy cũ đã bỏ.
 
-Đo trên khung 1920 x 1080, thu về 1280 x 720 theo cùng tỉ lệ. Toạ độ ghi phần trăm chiều ngang (x) và chiều dọc (y), gốc ở góc trên trái. Lề an toàn hai mức: HUD và thứ bám theo vật 5%, màn đầy và hộp 3%. Bố cục là đề xuất để dựng, đổi được sau khi chơi thử, luật màn vẫn ở 2.4 đến 2.7.
+#### Luật chung
+
+- Khung thiết kế 1920 x 1080, thu theo cùng tỉ lệ. Lề an toàn: HUD và thứ bám theo vật 5%, màn đầy và hộp 3%.
+- Giao diện là đồ nghề cứu hộ: khung chính trắng ngà cho thứ đọc kỹ (lời thoại, chi tiết món, đơn, hộp xác nhận), khung phụ navy cho HUD và danh sách. Mỗi màn tối đa một khung trắng lớn.
+- Chuột: trỏ để xem, bấm để làm, con lăn để cuộn. Không thao tác nào bắt buộc kéo thả hay nhấp đúp.
+- Bàn phím: mũi tên đi trong vùng, Tab và Shift Tab nhảy vùng, Enter bấm, Esc lùi một lớp. Màn nào gán phím riêng cho Tab (Cargo, Kho) thì theo màn đó. Mở màn thì focus ở thứ cần chọn đầu tiên, không có gì để chọn thì ở nút chính.
+- Mỗi màn một nút chính. Nút tắt luôn kèm lý do bằng chữ.
+- Lúc đang bay (Cargo, World Map): mô phỏng vẫn chạy, E, Space, Shift không kích hoạt nút.
+- Trạng thái không bao giờ chỉ dựa vào màu. Chữ nhỏ nhất 20 px ở 1080p, chữ tương phản từ 4,5.
 
 #### Bảng màu giao diện
 
-Art chưa có bảng màu UI, nên mọi mã dưới đây là PROPOSED. Nền lấy từ chàm và xanh xám của `art/projects/the-novent/style-guide.md` mục 3. Màu slot giữ nguyên theo `ho-so-nhan-vat.md` (cam `#F26B1D`, lam ngọc `#1FB5D6`, vàng chanh `#D8E21F`, hồng tím `#D6309B`). Tương phản đo theo WCAG, ghi theo thứ tự trên nền, panel, ô.
+Màu lấy từ `art/C/18-ui/ban-giao-d5.md`. Tương phản đo lại theo WCAG ngày 2026-12-24.
 
-| Tên | Mã | Dùng cho | Không dùng cho | Tương phản |
-|---|---|---|---|---|
-| nen | `#121236` | Nền màn, chữ trên nút Amber | | |
-| panel | `#1B2350` | Panel, hộp | | |
-| o | `#252F63` | Ô, hàng, thẻ | | |
-| vien | `#4E5A8A` | Đường chia và viền trang trí | Viền nút, viền ô bấm được | 2,7, 2,3, 1,9 |
-| vienNut | `#7C8AC4` | Viền nút phụ, ô bấm được | Chữ | 5,4, 4,5, 3,8 |
-| chu | `#EAF1FF` | Chữ chính, tên người chơi, vòng bắt Đang giữ | | 15,9, 13,2, 11,1 |
-| chuPhu | `#AAB6DC` | Chữ phụ, chú thích, gợi ý phím | Số cần đọc nhanh | 9,0, 7,4, 6,3 |
-| amber | `#FFC857` | Nút chính (nền đặc, chữ màu nen), thứ đang chọn, mục tiêu, vòng bắt Lệch và Sắp thoát | Màu người chơi, cảnh báo Oxy | 11,7, 9,7, 8,2. Chữ nen trên Amber 11,7 |
-| oxy | `#8AEBFF` | Chỉ thanh và số Oxy của mình trên HUD | Mọi chỗ khác trên HUD và trong menu | 13,2, 11,0, 9,3 |
-| canhBao | `#FFF08A` | Oxy 50% và 25%, gần đầy, gần kẹt. Luôn kèm biểu tượng tam giác | Nút, chữ thường | 15,5, 12,9, 10,9 |
-| nguy | `#FF6B6B` | Oxy 10%, thiếu, mất, thao tác không lấy lại được | Người chơi | 6,5, 5,4, 4,5 |
-| dat | `#6FDDA0` | Đủ, xong, đã mở. Luôn kèm chữ hoặc dấu | Lục acid của The Wardens | 10,8, 8,9, 7,5 |
-| khoa | `#7F89AD` | Tên mục khóa, nút tắt, kèm biểu tượng khóa. Lý do khóa viết bằng chu | Chữ thông tin | 5,2, 4,3, 3,7 |
+| Dùng cho | Mã | Nền | Tương phản |
+|---|---|---|---|
+| Chữ trên khung chính | `#1D2045` | `#F3EFE6` | 13,6 |
+| Chữ phụ trên khung chính | `#565A80` | `#F3EFE6` | 5,8 |
+| Chữ trên khung phụ | `#EAF1FF` | `#1B2050` | 13,5 |
+| Chữ phụ, tên mục khóa (kèm ổ khóa) | `#AAB6DC` | `#1B2050` | 7,6 |
+| Nút chính cam Ember, chữ navy | `#1D2045` | `#F26B1D` | 5,1 |
+| Oxy, chỉ dùng cho Oxy | `#62DDEB` | `#1B2050` | 9,5 |
+| Oxy thấp, gần đầy, gần kẹt | `#FFF08A` | `#1B2050` | 13,2 |
+| Oxy nguy, mất | `#FF6B6B` | `#1B2050` | 5,5 |
+| Đủ, xong (kèm dấu) | `#6FDDA0` | `#1B2050` | 9,1 |
+| Thiếu trên khung trắng (kèm dấu) | `#B3261E` | `#F3EFE6` | 5,7 |
 
-- Amber cách cam của Việt ΔE 28,3 (CIEDE2000) nhưng tương phản giữa hai màu chỉ 2,0. Vì vậy màu người chơi không bao giờ tô đặc một nút, và Amber không dùng để vẽ người hay tên.
-- Tên người chơi viết bằng chu, màu slot đi vào hình slot, thanh Oxy đồng đội và viền. Lý do: chữ màu hồng tím trên ô chỉ đạt 2,9.
-- canhBao gần Amber (ΔE 13,1) và vàng chanh slot 3 (ΔE 10,4), nên cảnh báo không bao giờ chỉ dựa vào màu.
+- Không viết chữ trắng trên nút cam (3,0).
+- Slot: Việt ▽ `#F26B1D`, Niamh ◇ `#D6309B`, luôn kèm hình. Màu slot chỉ tô hình và viền, không dùng làm màu chữ (cam trên trắng 2,7, hồng tím trên navy 3,5). Trên khung trắng thì hình slot có viền navy.
+- Cam Ember vừa là nút chính vừa là màu của Việt. Phân biệt bằng hình: nút có khung và chữ, Việt có ▽.
+
+#### Phông
+
+Be Vietnam Pro (OFL, đủ dấu tiếng Việt). Số chính 56, tên màn 40, câu nói 32, tiêu đề khối và nút 26, nội dung 22, nhỏ nhất 20. Mỗi màn chỉ một thứ cỡ 56 hoặc 40. Số trong bảng dùng chữ số cùng bề ngang.
 
 #### HUD-20 đang bắt
 
@@ -932,7 +949,7 @@ Bám theo con vật, không nằm ở mép màn. Đọc theo thứ tự: hình v
 
 | Thành phần | Vị trí và cỡ |
 |---|---|
-| Vòng | Màu theo bảng màu. Tâm là tâm con vật trên màn. Đường kính bằng bề ngang con vật cộng 32 px, tối thiểu 96 px, tối đa 220 px. Nét trắng 10 px có viền tối 2 px mỗi bên, trên một rãnh tối mờ |
+| Vòng | Màu theo bảng dưới. Tâm là tâm con vật trên màn. Đường kính bằng bề ngang con vật cộng 32 px, tối thiểu 96 px, tối đa 220 px. Nét trắng 10 px có viền tối 2 px mỗi bên, trên một rãnh tối mờ |
 | Chữ trạng thái | Ngay trên vòng, cách 16 px, căn giữa, 28 px đậm, nền tối. Con vật sát mép trên thì chữ xuống dưới vòng. Chữ luôn đứng thẳng và kéo vào trong lề an toàn |
 | Thẻ kết quả | 280 x 112 px, đáy thẻ cách tâm con vật 64 px phía trên, đứng yên tại chỗ con vật lúc kết thúc, không bám theo người |
 
@@ -947,9 +964,9 @@ Bám theo con vật, không nằm ở mép màn. Đọc theo thứ tự: hình v
 
 | Trạng thái | Hình | Chữ | Âm | Hiện bao lâu |
 |---|---|---|---|---|
-| Đang giữ | Cung màu chu nét liền, đầy theo tiến độ, từ đỉnh theo chiều kim đồng hồ | "Đang bắt" | Tiếng kéo cao dần theo tiến độ | Suốt lúc giữ hợp lệ |
-| Lệch | Cung tiến độ đứng yên, đổi sang nét đứt màu amber, rung ngang 6 px | "Giữ lại!" | Tiếng đứt quãng, đổi cao độ | Tới khi chỉnh lại, hoặc sang Sắp thoát |
-| Sắp thoát | Nét đứt amber, vòng co còn 80%, nháy 3 lần mỗi giây | Dấu chấm than tam giác và "Sắp thoát" | Bíp nhanh | Phần cuối Grace Period, khi còn dưới 40% (số tạm) |
+| Đang giữ | Cung màu chữ sáng, nét liền, đầy theo tiến độ, từ đỉnh theo chiều kim đồng hồ | "Đang bắt" | Tiếng kéo cao dần theo tiến độ | Suốt lúc giữ hợp lệ |
+| Lệch | Cung tiến độ đứng yên, đổi sang nét đứt màu cam Ember, rung ngang 6 px | "Giữ lại!" | Tiếng đứt quãng, đổi cao độ | Tới khi chỉnh lại, hoặc sang Sắp thoát |
+| Sắp thoát | Nét đứt cam, vòng co còn 80%, nháy 3 lần mỗi giây | Dấu chấm than tam giác và "Sắp thoát" | Bíp nhanh | Phần cuối Grace Period, khi còn dưới 40% (số tạm) |
 | Bắt được | Vòng khép kín, lóe một lần, con vật thu về phía người trong 0,4 giây, rồi hiện thẻ | Thẻ: tên loài, 1 đến 3 sao đặc trên ba ô sao, "+{kg} kg" | Hợp âm, mỗi sao một nốt | Thẻ 2 giây |
 | Mẫu chết | Vòng tắt ngay, thẻ có dấu gạch chéo, không có ô sao | "Mẫu chết: {name}" | Tiếng trầm, khác hẳn tiếng bắt được | Thẻ 2 giây, mẫu rơi ra để nhặt tay |
 
@@ -961,183 +978,15 @@ Hai trạng thái phụ: Thoát là vòng vỡ thành bốn mảnh kèm chữ "T
 - Không cần chuột hay phím riêng: người chơi vẫn giữ chuột trái và ngắm.
 - Bật giảm chuyển động thì bỏ rung và nháy, giữ nét đứt, co vòng và chữ.
 
-#### Khung chung cho màn đầy
+#### Luật thao tác theo màn
 
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Đầu | 3-97, 3-11 | Tên màn bên trái. Ngày, pha, Tally bên phải |
-| Thân | 3-97, 13-86 | Một đến ba panel |
-| Chân | 3-97, 89-96 | Phím dùng được bên trái. Nút phụ rồi nút chính ở góc phải |
-
-- Hộp nhỏ (ngủ, menu, xác nhận) nằm giữa, rộng 35 đến 45%, nền phía sau tối đi.
-- Chuột: rê để xem chi tiết, bấm để chọn, bấm nút để làm, con lăn để cuộn. Không thao tác nào bắt buộc kéo thả hay nhấp đúp.
-- Bàn phím: mũi tên đi trong vùng, Tab và Shift Tab nhảy giữa các vùng, Enter bấm, Esc lùi một lớp. Mở màn thì focus ở mục đầu cần chọn, không cần chọn gì thì focus ở nút chính. Mỗi màn một nút chính, Amber khung đặc. Nút tắt luôn kèm lý do bằng chữ.
-- Lúc đang bay (Cargo, World Map): mô phỏng vẫn chạy, E, Space, Shift không kích hoạt nút.
-
-#### Đợt A
-
-**UI-30 HUD.** Đọc theo thứ tự: Oxy, Cargo, Toolbelt, Minimap, mục tiêu. Không có nút, không nhận chuột. Vùng giữa x 25-75, y 25-75 để trống, trừ thứ bám theo vật.
-
-| Phần tử | x, y (%) | Ghi chú |
-|---|---|---|
-| HUD-21 cảnh báo Oxy | 5-30, 5-8 | Chữ và biểu tượng ngay trên thanh, viền màn theo ngưỡng |
-| HUD-01 thanh Oxy | 5-28, 9-12 | Số "{n}/{m}" trong hoặc cạnh thanh |
-| HUD-15 bình Oxy | 29-36, 9-12 | Chỉ khi có bình |
-| HUD-03 Cargo | 5-22, 13-16 | Thanh kg mảnh hơn thanh Oxy |
-| HUD-19 Minimap | 79-95, 5-33 | Vuông |
-| HUD-13 mục tiêu | 70-95, 35-40 | Một dòng, căn phải |
-| HUD-11 tên khu | 35-65, 5-9 | 2 giây khi qua ranh |
-| HUD-09 nhặt | 78-95, 55-72 | Tối đa 3 dòng, mới nhất ở dưới |
-| HUD-05 Toolbelt | 31-69, 85-95 | 4 ô, ô đang cầm to hơn, phím 1-4 ở góc ô, đạn ở đáy ô |
-| HUD-08 ping | 85-95, 91-95 | Chỉ co-op |
-| HUD-10 lời nhắc, HUD-14 vòng giữ | Bám nhân vật | Lời nhắc trên đầu, vòng quanh người, chữ hủy dưới vòng |
-
-**UI-01 menu chính.** Đọc: tên game, nút chơi, phần còn lại.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Tên | 8-45, 12-28 | The Novent |
-| Nút | 8-32, 40-82 | Cột nút: Chơi tiếp (chính, kèm "Lần lưu: Ngày {n}"), Thế giới mới, Cài đặt, Thoát. Chỉ hiện nút đã chạy được |
-| Cảnh | 45-100, 0-100 | Nền cảnh hoặc ô màu chờ Art |
-
-Chưa có bản lưu thì Thế giới mới là nút chính và nằm trên cùng. Xóa thế giới là nút chữ nhỏ dưới Chơi tiếp, qua UI-54. Phím: lên xuống, Enter. Esc không làm gì.
-
-**UI-10 trạm dạng menu.** Đọc: mục tiêu, phòng sáng theo mục tiêu, pha trong ngày.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Đầu | 3-97, 3-11 | "Station Ember", Ngày và Sáng, Chiều, Tối (pha đã qua gạch đi), Tally |
-| Mục tiêu | 3-24, 14-86 | Mục tiêu hiện tại, vật liệu còn thiếu "{a}/{b}" |
-| Cụm phòng | 27-97, 14-86 | Lưới 3 x 3, trung tâm kết nối ở giữa (không bấm). Hàng trên: Khoang liên lạc và Shop, Buồng ngủ đông, Cảng. Hàng giữa: Kho, trung tâm, Xưởng. Hàng dưới: Khoang neo, Cửa khí, Động cơ chính |
-| Chân | 3-97, 89-96 | J Sổ tay, Tab xem Kho và công thức, M bản đồ, Esc menu |
-
-Mỗi ô phòng: tên, trạng thái bằng chữ và biểu tượng (Hỏng, Hoạt động, Chưa mở ở chương này). Phòng của mục tiêu có khung Amber đặc và nhận focus khi mở màn, đó là hành động chính. Chuột bấm ô, bàn phím đi bốn hướng rồi Enter.
-
-**UI-11 cửa khí.** Đọc: đang mang gì, còn thiếu gì, nút đi.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Kho trang bị | 3-40, 14-86 | Vũ khí và dụng cụ đang sở hữu, mỗi món một thẻ, món đã đeo có dấu tick |
-| Toolbelt | 43-72, 14-55 | 4 ô theo thứ tự 1-4, ô 1 Plasma Tether có khóa, ba ô kia bấm để bỏ ra |
-| Bộ đồ | 43-72, 58-86 | Oxy đầy, kg tối đa, nút phụ "World Map" |
-| Thông tin | 75-97, 14-86 | Mô tả món đang focus |
-| Chân | 3-97, 89-96 | Quay lại, Sẵn sàng (chính) |
-
-Bấm thẻ ở kho là đeo vào ô trống đầu tiên, hoặc bấm ô rồi bấm thẻ để thay. Bàn phím: Enter trên thẻ cũng vậy, phím 1-4 chọn ô. Một mình thì Sẵn sàng là đi luôn. Co-op theo D-UX-01 và HTR-05.
-
-**UI-12 Kho.** Đọc: nhóm, món, chi tiết.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Nhóm | 3-18, 14-86 | Tất cả, Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư, ô tìm ở trên |
-| Lưới | 20-70, 14-86 | Thẻ vật 6 cột, cuộn. Mỗi thẻ: ô màu, tên, số lượng, sao nếu là mẫu sống |
-| Chi tiết | 72-97, 14-86 | Tên, số lượng, kg mỗi đơn vị, dùng cho công thức nào |
-| Chân | 3-97, 89-96 | Đóng (chính) |
-
-**UI-13 Xưởng.** Đọc: công thức, đủ hay thiếu, nút chế.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Thẻ màn | 3-97, 12-17 | Tinh chế và Chế, Nâng cấp (đợt B) |
-| Công thức | 3-32, 19-86 | Danh sách, mỗi dòng có chữ Đủ, Thiếu hoặc Chưa mở ở chương này |
-| Vật liệu | 35-72, 19-86 | Thành phẩm, từng vật liệu "có {a} trên cần {b}", thiếu thì chữ đỏ kèm dấu |
-| Làm | 75-97, 19-86 | Bộ - số +, Chế (chính), Chế phần thiếu (phụ, chỉ khi thiếu bán thành phẩm) |
-
-Chế phần thiếu mở UI-54 liệt kê cả chuỗi. Phím trái phải chỉnh số khi focus ở bộ số. Chế xong ngay, hiện dòng "{item} đã chế xong", không hàng đợi.
-
-**UI-17 sửa khoang.** Hộp giữa x 30-70, y 20-80. Đọc từ trên xuống: tên khoang, sửa xong mở được gì, vật liệu "{a}/{b}" từng dòng, hai nút ở đáy: Quay lại, Sửa (chính). Thiếu thì Sửa tắt kèm "Không đủ vật liệu".
-
-**UI-19 Sổ tay.**
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Mục | 3-20, 14-86 | Mục tiêu, Driftlife, Vật phẩm, Bản đồ, Công thức, Manh mối, Cách chơi |
-| Danh sách | 22-48, 14-86 | Các dòng của mục đang chọn, mốc xong có dấu tick |
-| Nội dung | 50-97, 14-86 | Chữ của dòng đang chọn |
-
-Nút chính: Đóng. J hoặc Esc đóng. Mục chưa có nội dung thì ẩn.
-
-**UI-31 Cargo.** Panel bên phải x 56-95, y 8-92, người chơi ở giữa màn vẫn thấy. Đọc: kg, món, nút thả.
-
-| Vùng (trong panel) | Thành phần |
+| Màn | Luật |
 |---|---|
-| Trên cùng | Thanh "x / 30 kg", đầy thì chữ Đầy |
-| Dải trang bị | 4 ô Equipment, chỉ xem |
-| Lưới | 6 x 4, cuộn khi quá, mỗi ô: màu, số lượng, sao |
-| Đáy | Tên món, kg, bộ - số +, Thả (chính) |
-
-Bấm ô để chọn, R hoặc nút Thả để thả số đang chọn. Tab hoặc Esc đóng.
-
-**UI-33 World Map.** Khung x 12-79, y 14-97 (1280 x 900 px theo bảng MapDisplay, cả bản đồ cần cao ít nhất 886 px, đáy sát lề 3%, đỉnh nằm dưới thẻ Oxy), chú giải x 80-95, y 18-60 (hình từng loại dấu: mình, Recovery Corridor, Beacon, POI, Landmark). Oxy vẫn hiện ở góc trên trái. Đọc: mình ở đâu, lối về, chỗ đã biết. Không nút chính, M hoặc Esc đóng, không bấm được vào bản đồ.
-
-**UI-35 thất bại.**
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Tiêu đề | 20-80, 8-18 | Chuyến thất bại, chọn 1 món giữ lại |
-| Loot | 10-62, 22-80 | Thẻ từng món, món giá trị nhất chọn sẵn |
-| Kết quả | 65-90, 22-80 | Giữ: 1 đơn vị. Mất: danh sách. Dòng "Vật nhiệm vụ không mất" khi có |
-| Chân | 10-90, 85-93 | Giữ món này (chính), bên phải |
-
-Không đồng hồ đếm ngược. Esc không đóng. Không có loot thì chỉ một dòng "Không có gì để mất" và Tiếp tục.
-
-**UI-36 về tới nơi.** Tiêu đề x 20-80, y 8-18. Lưới loot x 15-85, y 22-78 kèm tổng kg. Tiếp tục (chính) giữa đáy, y 85-93. Chuyến không có gì thì chữ "Chuyến trống". Enter hoặc bấm.
-
-**UI-44 ngủ.** Hộp x 32-68, y 30-70: "Ngày {n}" sang "Ngày {n+1}", một dòng nhắc pha chưa dùng nếu còn, nút Quay lại và Ngủ (chính). Đang lưu thì nút tắt kèm "Đang lưu".
-
-**UI-50 menu tạm dừng.** Cột giữa x 38-62, y 18-82: Tiếp tục (chính), Sổ tay, Cài đặt, Về menu chính. Chỉ hiện nút đã chạy được. Một mình thì game đứng lại. Về menu chính giữa chuyến hay giữa phiên bán đi qua UI-54. Esc đóng.
-
-**UI-54 xác nhận.** Hộp x 30-70, y 32-68 trên mọi màn: câu hỏi, hệ quả nêu bằng số, Quay lại bên trái có sẵn focus, nút làm việc đó bên phải. Ở hộp này Quay lại là nút chính Amber, nút bên phải viền đỏ kèm chữ nêu đúng việc (Xóa thế giới, Thoát chuyến). Esc là Quay lại.
-
-#### Đợt B
-
-**UI-38 buổi tối.** Ba thẻ ngang x 12-88, y 28-72: Giờ giao thương, Night Expedition, Bỏ qua và đi ngủ. Mỗi thẻ: tên, một dòng việc sẽ làm, lý do nếu khóa. Thẻ có mục tiêu chương được focus. Cả ba thẻ ngang hàng, thẻ đang focus là Amber. Trái phải để chọn, Enter, Esc quay lại trạm.
-
-**UI-14 chuẩn bị bán.** Đọc: bán gì, tốn gì, cái gì sẽ mất.
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Sản phẩm | 3-38, 14-86 | Nhóm theo họ: tên, phẩm cấp, giá, làm được bao nhiêu |
-| Menu | 41-70, 14-86 | "{n}/4 loại", mỗi dòng bộ - số + và Bỏ |
-| Nạp | 73-97, 14-86 | Nguyên liệu sẽ nạp, "Dùng {n} có sẵn", cảnh báo tam giác "Nguyên liệu nạp mà không dùng sẽ mất" luôn hiện |
-| Chân | 3-97, 89-96 | Quay lại, Mở bán (chính) |
-
-Enter trên sản phẩm là thêm vào Menu. Mở bán qua UI-54, hệ quả nêu số suất.
-
-**UI-40 HUD cảng.** Thế giới chạy, HUD bám mép và bám vật. Đọc: thời gian, tàu nào đang cần gì, máy có ổn không.
-
-| Phần tử | x, y (%) | Ghi chú |
-|---|---|---|
-| HCH-04 Menu còn lại | 3-18, 14-45 | Mỗi loại một dòng |
-| HCH-01 thời gian | 40-60, 5-10 | |
-| HCH-02 Tally phiên | 82-97, 5-10 | Không hiện uy tín trong phiên |
-| HCH-06 đơn, HCH-18 dịch vụ | Trên từng tàu | Đơn bên trái, dịch vụ bên phải, thanh kiên nhẫn dưới đơn |
-| HCH-17 dock | Dưới từng dock | |
-| HCH-13 Fabricator, HCH-14 thành phẩm | Trên máy, cạnh quầy | Hàng đợi tối đa 4 ô nhìn thấy, dư ghi "+{n}" |
-| HCH-15 chất thải, HCH-16 nhiệt | Cạnh khu bảo trì và máy | Thanh dọc kèm chữ khi gần ngưỡng |
-| HCH-05 đang cầm | Trên đầu nhân vật | |
-
-Dock ở ngoài khung hình thì có thẻ nhỏ ở mép màn cùng phía, mang biểu tượng đơn và thanh kiên nhẫn.
-
-**UI-46 tại chỗ.** Thẻ nhỏ rộng 280 px, cạnh thiết bị hoặc tàu, không che dock khác và Fabricator. Trên xuống: tên việc, thanh hoặc vùng mục tiêu, dòng phím "Giữ E". Ba dịch vụ trả phí thêm hàng Nhận (E, chính) và Từ chối (R) kèm tiền dịch vụ. Chẩn đoán là lưới module trong thẻ, chọn bằng chuột hoặc mũi tên rồi Enter. Đi ra xa thì thẻ đóng.
-
-**UI-43 báo cáo phiên.** Cột giữa x 25-75, y 12-86, thứ tự từ trên: Đơn giao được và tàu rời, Doanh thu, Tip, Dịch vụ, Tổng Tally (chữ lớn), Uy tín và Hạng hiện tại, cao nhất, dòng "Quyền đã mở không bị thu hồi", Thành phẩm về kho, Nguyên liệu đã mất (đỏ, biểu tượng cảnh báo). Tiếp tục (chính) giữa đáy. Cuộn nếu dài.
-
-**UI-15 Shop.**
-
-| Vùng | x, y (%) | Thành phần |
-|---|---|---|
-| Hàng | 3-55, 14-86 | Mỗi dòng: tên, giá, "còn {n}" hôm nay, hàng tiến trình có dấu riêng và nằm trên cùng |
-| Chi tiết | 58-97, 14-86 | Công dụng, giá, Tally đang có và còn lại sau khi mua |
-| Chân | 3-97, 89-96 | Đóng, Mua (chính) |
-
-Hết hàng ghi "Hết hàng hôm nay", thiếu tiền ghi "Không đủ Tally".
-
-**UI-16 nâng cấp.** Cùng khung với UI-13. Trái x 3-32: các track (Oxy, Cargo, Thruster, Suit, từng vũ khí và dụng cụ) kèm cấp "{n}/{m}". Giữa x 35-72: chỉ số trước, mũi tên, chỉ số sau. Phải x 75-97: vật liệu "{a}/{b}", Tally, Nâng cấp (chính). Đã hết cấp ghi "Tối đa". Track đồ chung ghi "Chung cả nhóm", track riêng ghi "Của bạn".
-
-#### Đợt C
-
-**UI-18 động cơ chính.** Giữa x 20-80: tên giai đoạn ở y 12-22, ba ô điều kiện ngang hàng ở y 30-70 (Van tiết lưu, loot boss, vật liệu), mỗi ô có dấu đủ hoặc thiếu và nơi kiếm. Chân: Quay lại, Lắp giai đoạn (chính). Thiếu điều kiện nào thì nút tắt kèm tên điều kiện đó.
+| UI-01 | Xóa thế giới là nút chữ nhỏ dưới Chơi tiếp, qua UI-54 |
+| UI-11 | Bấm món ở kho là đeo vào ô trống đầu tiên, hoặc bấm ô rồi bấm món để thay. Một mình thì Sẵn sàng là đi luôn, co-op theo D-UX-01 và HTR-05 |
+| UI-13 | Chế phần thiếu mở UI-54 liệt kê cả chuỗi. Chế xong ngay, không hàng đợi |
+| UI-46 | Đi ra xa thì thẻ đóng. Dịch vụ trả phí có Nhận (E) và Từ chối (R) kèm tiền. Chẩn đoán là lưới module, chọn bằng chuột hoặc mũi tên rồi Enter |
+| UI-54 | Quay lại có sẵn focus và là nút chính. Esc là Quay lại |
 
 **Phản hồi trận Scrapmaw.** Không thêm gì lên HUD: không thanh HP, không bảng phase, không số neo (LOCKED D-EXP-30). Mọi phản hồi nằm trên con boss và quanh nó, mỗi mốc có một dấu hình và một dấu tiếng.
 
@@ -1321,3 +1170,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-23 | GD-099: 5 điểm UX V2 (không mũi tên mép màn, không bảng phase boss, D-UX-01 Ready ở Cửa khí và HTR-05, màn mới UI-39 tổng kết cả nhóm, luật màu người chơi và UI). Thêm 10 mục rõ hơn từ UX V2, nhãn PROPOSED | Lead duyệt 2026-12-23, `qa/GD-099-doi-chieu-ux-v2.md` |
 | 2026-12-23 | GD-100: thêm mục 2.14 bố cục màn (PROPOSED) cho HUD-20, đợt A, B, C. 2.8: không dùng ảnh làm mẫu. Thêm key hud.capture.kg | Lead 2026-12-23, `briefs/dot20-ui-greybox-web.md` |
 | 2026-12-24 | Thêm luật hiện icon hàng bán: kèm tên món, bong bóng đơn vẽ món thay vì thùng (mục 7) | GDM duyệt concept vật phẩm 24/12 |
+| 2026-12-24 | 2.14 viết lại theo giao diện mới: bố cục sang `ux-tung-man.md`, bảng màu và phông của D5. 2.1 quy tắc 8: nút chính cam Ember thay Amber. 2.10 thêm T60 đến T63 (PROPOSED) | Lead 2026-12-24, "Duyệt hướng này" |
