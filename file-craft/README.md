@@ -20,13 +20,13 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | [vat-pham](PhotoCraft/vat-pham/SLV-111-hom-seed.pcraft) | Hòm kỹ thuật Seed, tách lớp: nắp, quai, hai khóa, ba góc bọc, lòng hòm, thân | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-111-hom-seed.pcraft` |
 | [moi-truong](PhotoCraft/moi-truong/VL-xac-tau-a.pcraft) | Một thân xác tàu, tách lớp: nóc, gờ vát, vách, hai đầu gãy, boong thấp, lòng thân, vạch sơn, vết nứt. Kèm nhóm Ô lát để sửa texture | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/moi-truong/VL-xac-tau-a.pcraft` |
 | [driftlife](PhotoCraft/driftlife/DL-G02-skitter-ray.pcraft) | Skitter Ray, sáu dáng, mỗi dáng một nhóm, mỗi bộ phận có Nét, Chi tiết, Sáng, Bóng, Màu phẳng | Mẫu ART-66, chờ Lead mở thử | `art/C/19-file-ve/driftlife/DL-G02-skitter-ray.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-601-plasma-tether.pcraft) | Plasma Tether, 21 bộ phận: vòng phát, nòng, mắt phát, giá đỡ, nắp pin, bảng đèn, thân, cò, tay cầm | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-601-plasma-tether.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-604-mining-drill.pcraft) | Mining Drill, 17 bộ phận: mũi khoan, vòng cổ, tay xách, bảng đèn, thân, cò, hai tay cầm | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-604-mining-drill.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-401-bo-kich-nguon.pcraft) | Bộ kích nguồn, 48 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-401-bo-kich-nguon.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-602-stasis-gun.pcraft) | Stasis Gun, 30 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-602-stasis-gun.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-603-plasma-rifle.pcraft) | Plasma Rifle, 29 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-603-plasma-rifle.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-605-thermal-cutter.pcraft) | Thermal Cutter, 17 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-605-thermal-cutter.pcraft` |
-| [vat-pham](PhotoCraft/vat-pham/TOL-606-salvage-cutter.pcraft) | Salvage Cutter, 23 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-606-salvage-cutter.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-601-plasma-tether.pcraft) | Plasma Tether, 21 bộ phận: vòng phát, nòng, mắt phát, giá đỡ, nắp pin, bảng đèn, thân, cò, tay cầm | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-601-plasma-tether.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-604-mining-drill.pcraft) | Mining Drill, 17 bộ phận: mũi khoan, vòng cổ, tay xách, bảng đèn, thân, cò, hai tay cầm | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-604-mining-drill.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-401-bo-kich-nguon.pcraft) | Bộ kích nguồn, 48 bộ phận | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-401-bo-kich-nguon.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-602-stasis-gun.pcraft) | Stasis Gun, 30 bộ phận | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-602-stasis-gun.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-603-plasma-rifle.pcraft) | Plasma Rifle, 29 bộ phận | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-603-plasma-rifle.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-605-thermal-cutter.pcraft) | Thermal Cutter, 17 bộ phận | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-605-thermal-cutter.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-606-salvage-cutter.pcraft) | Salvage Cutter, 23 bộ phận | Rút duyệt, đang vẽ lại | `art/C/19-file-ve/vat-pham/TOL-606-salvage-cutter.pcraft` |
 | [vat-pham](PhotoCraft/vat-pham/SLV-101-manh-vo-troi.pcraft) | Mảnh vỏ trôi, 12 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-101-manh-vo-troi.pcraft` |
 | [vat-pham](PhotoCraft/vat-pham/SLV-102-mach-quang.pcraft) | Mạch quặng, bốn trạng thái Nguyên, Nứt 1, Nứt 2, Vỡ | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-102-mach-quang.pcraft` |
 | [vat-pham](PhotoCraft/vat-pham/SLV-103-tang-bang.pcraft) | Tảng băng, bốn trạng thái Nguyên, Nứt 1, Nứt 2, Vỡ | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-103-tang-bang.pcraft` |

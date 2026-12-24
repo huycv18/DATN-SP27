@@ -21,7 +21,7 @@ Bảy hình TOL đang dùng và file nhiều lớp của chúng bị rút duyệ
 - Nét, độ dày viền, cách tô bóng theo hai nhân vật mới, đặt cạnh không lạc.
 - Điểm cầm và hướng nòng giữ như hình đang dùng.
 - Không cảm giác súng quân sự, không mảng lớn cam, hồng, xanh, vàng của màu slot, không vàng và đỏ báo đòn.
-- Tối đa 4 lượt sinh ảnh mỗi hướng. Prompt không ghi tên game, tên người, tên họa sĩ. Không đưa ảnh tham chiếu bên ngoài vào máy sinh ảnh.
+- GPT vẽ chính, tối đa 6 lượt mỗi hướng, cách làm ở `art/production/cach-lam-voi-gpt.md` (Lead 2026-12-25). Prompt không ghi tên game, tên người, tên họa sĩ. Không đưa ảnh tham chiếu bên ngoài vào máy sinh ảnh.
 
 ## Tự kiểm
 
