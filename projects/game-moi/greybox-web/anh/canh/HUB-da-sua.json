@@ -1050,5 +1050,51 @@
    "mon": 43
   }
  },
- "use": {}
+ "use": {
+  "tram:HUB-da-sua": [
+   "HUB-da-sua|ngoai|042|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|san|041|HUB nền",
+   "HUB-da-sua|san|040|Bảng khóa cửa đông",
+   "HUB-da-sua|san|039|Máy thở của trạm",
+   "HUB-da-sua|san|038|Vách trạng thái",
+   "HUB-da-sua|L1|037|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]",
+   "HUB-da-sua|L1|036|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]",
+   "HUB-da-sua|L1|035|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]",
+   "HUB-da-sua|L1|034|Ghế 4 [0,36x0,36 cao 0,5]",
+   "HUB-da-sua|L1|033|Ghế 3 [0,36x0,36 cao 0,5]",
+   "HUB-da-sua|L1|032|Bàn holo [2,1x1,35 cao 0,55]",
+   "HUB-da-sua|L1|031|Ghế 2 [0,36x0,36 cao 0,5]",
+   "HUB-da-sua|L1|030|Ghế 1 [0,36x0,36 cao 0,5]",
+   "HUB-da-sua|L1|029|Trạm drone [1x1,3 cao 1,5]",
+   "HUB-da-sua|L1|028|Máy chủ [0,95x2,2 cao 1]",
+   "HUB-da-sua|L1|027|Bàn điều phối [2,6x0,75 cao 0,9]",
+   "HUB-da-sua|L1|026|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]",
+   "HUB-da-sua|L1|025|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]",
+   "HUB-da-sua|L1|024|Vách tây [0,3x1,9 cao 1,6]",
+   "HUB-da-sua|L1|023|Vách thấp tây nam [0,3x1,9 cao 0,5]",
+   "HUB-da-sua|L1|022|Trụ cửa phía đông [0,5x0,4 cao 1,1]",
+   "HUB-da-sua|L1|021|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]",
+   "HUB-da-sua|L1|020|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]",
+   "HUB-da-sua|L1|019|Vách nam [4,6x0,4 cao 0,9]",
+   "HUB-da-sua|sang|018|Đèn vách nam",
+   "HUB-da-sua|sang|017|Đèn trụ cửa Khoang neo",
+   "HUB-da-sua|sang|016|Đèn trụ cửa Liên lạc",
+   "HUB-da-sua|sang|015|Đèn vách thấp tây nam",
+   "HUB-da-sua|sang|014|Đèn vách tây",
+   "HUB-da-sua|sang|013|Đèn vách nam lối sang Cảng",
+   "HUB-da-sua|sang|012|Đèn bàn điều phối",
+   "HUB-da-sua|sang|011|Đèn máy chủ",
+   "HUB-da-sua|sang|010|Đèn trạm drone",
+   "HUB-da-sua|sang|009|Đèn bàn holo",
+   "HUB-da-sua|sang|008|Đèn ghế 4",
+   "HUB-da-sua|sang|007|Đèn ống vòng trên cửa KH01",
+   "HUB-da-sua|sang|006|Đèn ống vòng trên cửa KH02",
+   "HUB-da-sua|sang|005|Đèn vách trạng thái",
+   "HUB-da-sua|sang|004|Đèn máy thở của trạm",
+   "HUB-da-sua|sang|003|Đèn bảng khóa cửa đông",
+   "HUB-da-sua|sang|002|Đèn holo bãi vỡ",
+   "HUB-da-sua|sang|001|Đèn sàn và vách",
+   "HUB-da-sua|sang|000|Đèn ngoài vách"
+  ]
+ }
 }

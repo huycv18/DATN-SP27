@@ -77,6 +77,10 @@ function nen({ nx, ny, o }) {
   return ra;
 }
 
+// Máy và bàn trong Trung tâm bản đã sửa, đọc từ file cảnh đã xuất: [x0, z0, x1, z1] theo u của trạm. Vách và cửa đã nằm trong mặt nạ, ghế thì đi qua được.
+const vatHub = Object.entries(JSON.parse(readFileSync(new URL('../../anh/canh/HUB-da-sua.json', import.meta.url), 'utf8')).images)
+  .filter(([k, e]) => e.foot && !/Vách|Trụ|[Cc]ửa|Vòm|Ghế/.test(k)).map(([, e]) => [...e.foot[0], ...e.foot[2]]);
+
 const [hong, daSua] = ['tram-san-hong.png', 'tram-san-da-sua.png'].map(taoLuoi);
 const dong = (ds) => `[\n${ds.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n]`;
 writeFileSync(new URL('./du-lieu.mjs', import.meta.url), `// Sinh bằng sinh-du-lieu.mjs từ anh/ui/tranh/, đừng sửa tay.
@@ -87,6 +91,8 @@ export const GOC = [${goc}]; // điểm trên tranh là gốc tọa độ của 
 // Mỗi dòng: [y, x đầu, x cuối, ...] tính bằng ô.
 export const SAN_HONG = ${JSON.stringify(nen(hong))};
 export const SAN_DA_SUA = ${JSON.stringify(nen(daSua))};
+// Máy và bàn trong Trung tâm bản đã sửa: [x0, z0, x1, z1], u của trạm.
+export const VAT_HUB = ${JSON.stringify(vatHub)};
 // Vòng tường từng khoang, px tranh.
 export const VONG = {
 ${Object.entries(khoang).map(([k, v]) => `  ${k}: ${JSON.stringify(v.vong)},`).join('\n')}

@@ -6,9 +6,10 @@ import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
+import { chonDong, dangLuc, khungHinh } from '../render/canh.mjs';
 import { CO, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
@@ -52,6 +53,15 @@ function tranhNen(g) {
   nen = { khoa, canvas: c };
   return c;
 }
+
+// Cảnh tách lớp của một phòng (GD-113): cả khung hình là phòng đang đứng, phòng bên chỉ thấy nóc.
+/** Món ở L1 che người đứng ở p (px màn cơ sở) khi chân người nằm sau đường nối hai góc trái phải của chân món. */
+export function cheNguoi(foot, chieu, p) {
+  const d = foot.map((q) => chieu(...q)).sort((a, b) => a[0] - b[0]);
+  return p[1] < yChan([d[0], d[3]], p[0]);
+}
+let doi = { nay: null, truoc: null, luc: 0 }; // phòng đang vẽ và phòng vừa rời, để mờ dần sang
+const MO = 0.3; // giây
 
 function duongVong(g, vong) {
   g.beginPath();
@@ -115,7 +125,7 @@ function nhacE(g, x, day, chu) {
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
  * dat(cam, khóa, { x, z }, trạng thái): đặt hình NPC, như dat của drawPort. sauCanh: gọi khi xong cảnh, trước chữ và dấu.
  */
-export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null } = {}) {
+export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null, canh = () => [] } = {}) {
   const t = ctx.tram;
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
@@ -127,22 +137,65 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   g.save();
   g.fillStyle = MAU.nenTram;
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+  const maNay = maCanh(ctx.game, t.phong);
+  if (doi.nay !== maNay) doi = { nay: maNay, truoc: doi.nay && time >= doi.luc && time - doi.luc < 3600 ? doi.nay : null, luc: time };
+  const P0 = cam.proj();
+  const chieu = (x, z) => [P0.X(x, z), P0.Y(x, z)];
+  const dungYen = giamChuyenDong();
+  const ds = canh(maNay).map((entry) => ({ entry, box: khungHinh(entry, P0) }));
+  const duoc = dungYen ? new Set() : chonDong(ds, chieu(cam.x, cam.z), () => true);
+  const [ox0, oy0] = chieu(cam.x, cam.z);
+  const kz = cam.scale();
+  const veLop = (cac) => {
+    for (const { entry, box } of cac) {
+      const r = giamNhapNhay() ? { ...entry.room, chop: null } : entry.room;
+      if (!dangLuc(r, time, duoc.has(`${r.id}|${r.mon}`)).hien) continue;
+      const [x, y, w, h] = [(box.x0 - ox0) * kz + SCREEN_W / 2, (box.y0 - oy0) * kz + SCREEN_H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
+      if (x < SCREEN_W && y < SCREEN_H && x + w > 0 && y + h > 0) g.drawImage(entry.img, x, y, w, h);
+    }
+  };
+  const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));
+  const cong = () => { if (!mucDen()) return; g.globalCompositeOperation = 'lighter'; veLop(lop('sang')); g.globalCompositeOperation = 'source-over'; };
+  const tachLop = ds.length > 0;
   const nenTram = tranhNen(ctx.game);
-  if (nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
+  if (!tachLop && nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
+  if (tachLop) { veLop(lop('ngoai')); veLop(lop('san')); }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
-  const nguoi = [{ p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
+  const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
   for (const [ma, { cho }] of Object.entries(NPC)) {
+    if (tachLop && phongTai(...cho) !== t.phong) continue; // phòng bên chỉ thấy nóc
     if (coNguoi(ctx.game, ma)) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => dat(cam, ma, tuTranh(...cho)) });
   }
   nguoi.sort((a, b) => a.p.y - b.p.y);
+  const mon = lop('L1');
+  let daVe = new Set();
   for (const n of nguoi) {
+    // Món nằm sau người thì vẽ trước người, món nằm trước thì để lại cho lượt sau.
+    const [a, b] = [n.p.x, n.p.y];
+    const q = tuTranh(a, b);
+    const sau = mon.filter((d) => !daVe.has(d) && !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z))));
+    veLop(sau);
+    daVe = new Set([...daVe, ...sau]);
     n.ve();
-    for (const m of manhChe(ctx.game, n.p)) {
+    if (!tachLop) for (const m of manhChe(ctx.game, n.p)) {
       const [ox, oy, w, h] = m.o;
       const manhAnh = anhMan(m.ban === 'hong' ? 'tram:che-hong' : 'tram:che-da-sua');
       if (manhAnh) g.drawImage(manhAnh, ox, oy, w, h, ...tren(m.x, m.y), w * s, h * s);
     }
+  }
+
+  veLop(mon.filter((d) => !daVe.has(d)));
+  if (tachLop) { veLop(lop('L0')); cong(); }
+  // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới.
+  const conMo = doi.truoc && !dungYen ? 1 - (time - doi.luc) / MO : 0;
+  if (conMo > 0) {
+    const cu = canh(doi.truoc).map((entry) => ({ entry, box: khungHinh(entry, P0) }));
+    g.globalAlpha = conMo;
+    if (cu.length) for (const ten of ['ngoai', 'san', 'L1']) veLop(cu.filter((d) => d.entry.room.lop === ten));
+    else if (nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
+    g.globalAlpha = 1;
+    nguoi.find((n) => n.toi)?.ve(); // người không mờ theo phòng cũ
   }
 
   sauCanh?.();

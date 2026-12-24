@@ -1,7 +1,7 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { manhChe, yChan, tranhHud } from '../src/tram/ve.mjs';
+import { cheNguoi, manhChe, yChan, tranhHud } from '../src/tram/ve.mjs';
 import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
@@ -210,11 +210,21 @@ test('bảng tên không nằm dưới dải nút và thẻ mục tiêu, mép X�
   }
 });
 
+test('Trung tâm bản đã sửa: bàn holo và máy chặn người, cảnh theo phòng đang đứng, món che đúng theo chân', () => {
+  const [hong, sua] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
+  const ban = sangTranh({ x: -3.4, z: 2.3 }); // giữa bàn holo
+  assert.deepEqual([tram.diDuoc(hong, ban.x, ban.y), tram.diDuoc(sua, ban.x, ban.y)], [true, false]);
+  assert.deepEqual([tram.maCanh(game(), null), tram.maCanh(game(['KH05']), null), tram.maCanh(game(['KH05']), 'KH05'), tram.maCanh(game(), 'ngu')], ['HUB-hong', 'HUB-da-sua', 'KH05-da-sua', 'KH01-hong']);
+  const chieu = (x, z) => [x - z, -(x + z)]; // như màn: xa hơn thì cao hơn
+  const chanBan = [[0, 0], [2, 0], [2, 2], [0, 2]];
+  assert.deepEqual([[3, 3], [-1, -1]].map((p) => cheNguoi(chanBan, chieu, chieu(...p))), [true, false]);
+});
+
 test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và mảnh che của phòng khác', () => {
   const [a, b] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
   const phong = new Set();
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O));
-  assert.deepEqual([...phong], ['KH05']);
+  assert.deepEqual([...phong].sort(), ['KH05', null], 'ngoài Xưởng chỉ có Trung tâm đổi, vì Trung tâm sáng đèn cùng lúc');
   const mot = game(['KH05']);
   for (const m of manhChe(mot, { x: 660 + LX, y: 330 + LY })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
   // Buồng ngủ đông vừa mở ra ngay chỗ đang đứng thì người được đưa sang ô trống gần nhất.

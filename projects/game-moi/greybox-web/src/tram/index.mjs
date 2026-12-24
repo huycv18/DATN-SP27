@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG } from './du-lieu.mjs';
+import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT_HUB } from './du-lieu.mjs';
 
 export const PX_U_TRANH = 55;
 export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung mà 1 px tranh bằng 1 px màn
@@ -37,6 +37,10 @@ const MA = Object.keys(PHONG);
 /** Phòng đang chạy. Buồng ngủ đông chỉ đổi tranh khi đã cứu cả hai người, như khoangDaSua ở tools/tram.mjs. */
 export const chay = (g, id) => (id === 'ngu' || id === 'kho' || id === 'cuakhi' ? true : !!g.rooms[id]);
 export const tranhDaSua = (g, id) => (id === 'ngu' ? !!(g.milestones['C1.4'] && g.milestones['C1.6']) : chay(g, id));
+/** Trung tâm chưa có việc sửa riêng: sáng đèn từ lúc Xưởng chạy lại. Chờ GDM chốt mốc. */
+export const hubDaSua = (g) => tranhDaSua(g, 'KH05');
+/** Cảnh tách lớp của chỗ người đang đứng, ví dụ HUB-da-sua. Ngoài mọi vòng tường thì là Trung tâm. */
+export const maCanh = (g, phong) => (phong ? `${PHONG[phong].kh}-${tranhDaSua(g, phong) ? 'da-sua' : 'hong'}` : `HUB-${hubDaSua(g) ? 'da-sua' : 'hong'}`);
 export const khoaTranh = (g) => MA.filter((id) => tranhDaSua(g, id)).join();
 
 const trongVong = (vong, x, y) => {
@@ -58,6 +62,7 @@ const moSan = (dong) => {
 const [HONG, DA_SUA] = [moSan(SAN_HONG), moSan(SAN_DA_SUA)];
 const tamO = (i) => [((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O];
 
+const HO = 0.15; // u, chừa quanh máy cho thân người
 /** Sàn theo trạng thái từng phòng: phòng nào xong thì lấy bản đã sửa trong vòng tường của phòng đó. */
 export function taoSan(g) {
   const o = HONG.slice();
@@ -65,6 +70,13 @@ export function taoSan(g) {
     if (HONG[i] === DA_SUA[i]) continue;
     const id = phongTai(...tamO(i));
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
+  }
+  if (hubDaSua(g)) {
+    for (let i = 0; i < o.length; i++) {
+      if (!o[i]) continue;
+      const p = tuTranh(...tamO(i));
+      if (VAT_HUB.some(([x0, z0, x1, z1]) => p.x > x0 - HO && p.x < x1 + HO && p.z > z0 - HO && p.z < z1 + HO)) o[i] = 0;
+    }
   }
   return o;
 }

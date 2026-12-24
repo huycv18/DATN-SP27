@@ -999,7 +999,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
-        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang });
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []) });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;

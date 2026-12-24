@@ -298,5 +298,23 @@
    "mon": 15
   }
  },
- "use": {}
+ "use": {
+  "tram:KH05-da-sua": [
+   "KH05-da-sua|ngoai|014|Vỏ, nóc và bờ xác tàu",
+   "KH05-da-sua|san|013|KH05 nền",
+   "KH05-da-sua|san|012|Kệ thành phẩm",
+   "KH05-da-sua|san|011|Máy in vật liệu",
+   "KH05-da-sua|san|010|Bàn chế tạo",
+   "KH05-da-sua|san|009|Lò tinh chế",
+   "KH05-da-sua|L1|008|Phễu [0,7x1,4 cao 1,2]",
+   "KH05-da-sua|L1|007|Cửa sang Trung tâm [1,6x0,3 cao 1]",
+   "KH05-da-sua|L1|006|Vách nam và tây [3,9x0,5 cao 0,55]",
+   "KH05-da-sua|sang|005|Đèn phễu",
+   "KH05-da-sua|sang|004|Đèn lò tinh chế",
+   "KH05-da-sua|sang|003|Đèn bàn chế tạo",
+   "KH05-da-sua|sang|002|Đèn máy in vật liệu",
+   "KH05-da-sua|sang|001|Đèn kệ thành phẩm",
+   "KH05-da-sua|sang|000|Đèn sàn và vách"
+  ]
+ }
 }

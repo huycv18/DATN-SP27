@@ -16,8 +16,8 @@ const RA = join(GAME, 'greybox-web/anh/canh');
 const CLI = join(process.env.LOCALAPPDATA ?? '', 'Programs/ArtCraft/PhotoCraft/photocraft-cli.exe');
 const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['ngoai', /^Ngoài vách/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
 const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)(?: \((\d+) px mỗi u\))?/;
-// Phòng Ember chưa có chỗ vẽ trong game (chờ phần đi bộ trong trạm), nên xuất hình mà chưa đưa vào bảng.
-const khoaDung = (ma) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? null : 'canh:wake');
+// Phòng Ember: file còn là một tấm tranh phẳng phóng lên thì chưa đưa vào bảng, game dùng tranh trạm.
+const khoaDung = (ma, soMon = 2) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? (soMon > 1 ? `tram:${ma}` : null) : 'canh:wake');
 const tron = (v) => Math.round(v * 100) / 100;
 
 /** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
@@ -249,7 +249,7 @@ export async function xuat(ma) {
     }
     if (NGOAI[ma]?.thay) images[ds[0]].thay = NGOAI[ma].thay;
     ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
-    writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma) ? { [khoaDung(ma)]: ds } : {} }, null, 1)}\n`);
+    writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma, ds.length) ? { [khoaDung(ma, ds.length)]: ds } : {} }, null, 1)}\n`);
     for (const t of readdirSync(thu)) if (/^[0-9a-f]{12}\.webp$/.test(t) && !dung.has(t)) rmSync(join(thu, t));
     return { mon: new Set(Object.values(images).map((e) => e.mon)).size, file: dung.size };
   } finally {
