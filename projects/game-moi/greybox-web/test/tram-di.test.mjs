@@ -1,0 +1,243 @@
+// Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
+import { test, assert, gan, busGia } from './khung.mjs';
+import * as tram from '../src/tram/index.mjs';
+import { manhChe, yChan } from '../src/tram/ve.mjs';
+import { CHE, VONG } from '../src/tram/du-lieu.mjs';
+import { createCamera } from '../src/core/camera.mjs';
+import { emptyInput } from '../src/core/world.mjs';
+import { napC1 } from '../src/data/chuong-1.mjs';
+
+const DT = 1 / 50;
+const C1 = await napC1();
+const PHONG = Object.keys(tram.PHONG);
+const { sangTranh, tuTranh } = tram;
+
+const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
+const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
+function tao(g = game(), coKhung = 5.7) {
+  const ctx = { c1: C1, events: busGia(), input: emptyInput(), camera: createCamera(), params: { 'Camera.Size': coKhung }, game: g, tick: 0 };
+  ctx.mo = [];
+  ctx.events.on('tram:mo', (e) => ctx.mo.push(e.id));
+  ctx.events.on('tram:noi', (e) => ctx.mo.push(e.id));
+  tram.init(ctx);
+  buoc(ctx);
+  return ctx;
+}
+function buoc(ctx, them = {}, n = 1) {
+  for (let i = 0; i < n; i++) { ctx.input = { ...emptyInput(), ...them }; ctx.tick++; tram.step(ctx, DT); }
+}
+const chan = (ctx) => sangTranh(ctx.tram);
+// Đứng ở cửa khí như vừa về trạm.
+const veTram = (ctx) => { ctx.events.emit('trip:end', {}); buoc(ctx); };
+function diToi(ctx, id) {
+  assert.ok(tram.toiPhong(ctx, id), `không có đường tới ${id}`);
+  const san = tram.taoSan(ctx.game);
+  let n = 0;
+  while (ctx.tram.duong.length && n < 1000) {
+    buoc(ctx);
+    n++;
+    const p = chan(ctx);
+    assert.ok(tram.diDuoc(san, p.x, p.y), `${id}: ra ngoài sàn ở ${p.x.toFixed(1)}, ${p.y.toFixed(1)}`);
+  }
+  assert.ok(n < 1000, `${id}: kẹt`);
+  return n * DT;
+}
+const CAC_BAN = [['hỏng hết', () => game()], ['sửa hết', DU], ['chỉ Xưởng xong', () => game(['KH05'], { 'C1.4': 1 })], ['chỉ Buồng ngủ đông mở', () => game([], { 'C1.4': 1, 'C1.6': 1 })]];
+
+test('từ chỗ về trạm tự đi tới cả tám phòng dưới 3 giây, không ra khỏi sàn, tới nơi có đúng lời nhắc', () => {
+  for (const [ten, g] of CAC_BAN) {
+    const ghi = [];
+    for (const id of PHONG) {
+      const ctx = tao(g());
+      veTram(ctx);
+      const giay = diToi(ctx, id);
+      ghi.push(`${id} ${giay.toFixed(2)}`);
+      assert.ok(giay < 3, `${ten}, ${id}: ${giay} giây`);
+      const { chu, sua } = tram.PHONG[id];
+      const viec = tram.chay(ctx.game, id) ? chu : sua;
+      if (viec) assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [id, viec], `${ten}, ${id}`);
+      else assert.equal(ctx.tram.prompt, null, `${ten}, ${id}: phòng xong không còn việc`);
+    }
+    console.log(`    ${ten}: ${ghi.join(', ')} giây`);
+  }
+});
+
+test('đi giữa mọi cặp phòng: không kẹt, không quá 4 giây', () => {
+  let lau = 0;
+  for (const [, g] of CAC_BAN.slice(0, 2)) {
+    for (const tu of PHONG) for (const den of PHONG) {
+      if (tu === den) continue;
+      const ctx = tao(g());
+      diToi(ctx, tu);
+      lau = Math.max(lau, diToi(ctx, den));
+    }
+  }
+  console.log(`    lâu nhất ${lau.toFixed(2)} giây`);
+  assert.ok(lau < 4);
+});
+
+// Bot chỉ có phím: tám hướng W A S D, mỗi 0,04 giây chọn hướng gần nhất với điểm kế trên đường.
+test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng phòng', () => {
+  const HUONG = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)]);
+  const ghi = [];
+  for (const id of PHONG) {
+    const ctx = tao();
+    veTram(ctx);
+    tram.toiPhong(ctx, id);
+    const diem = ctx.tram.duong.map(([x, y]) => tuTranh(x, y));
+    let n = 0;
+    while (ctx.tram.prompt?.id !== id && n < 500) {
+      while (diem.length > 1 && Math.hypot(diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z) < 0.3) diem.shift();
+      const [dx, dz] = [diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z];
+      const [mx, mz] = HUONG.reduce((a, b) => (b[0] * dx + b[1] * dz > a[0] * dx + a[1] * dz ? b : a));
+      buoc(ctx, { moveX: mx, moveZ: mz }, 2);
+      n += 2;
+    }
+    ghi.push(`${id} ${(n * DT).toFixed(1)}`);
+    assert.ok(n < 500, `${id}: bot kẹt ở ${JSON.stringify(chan(ctx))}`);
+    buoc(ctx, { interact: true, interactHeld: true });
+    assert.deepEqual(ctx.mo, [id]);
+    buoc(ctx, { interactHeld: true }, 10);
+    assert.equal(ctx.mo.length, 1, 'giữ E không mở lại');
+  }
+  console.log(`    ${ghi.join(', ')} giây`);
+});
+
+test('đi bằng tay: 5,5 u/s, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
+  const ctx = tao();
+  Object.assign(ctx.tram, tuTranh(760, 580));
+  const x0 = ctx.tram.x;
+  buoc(ctx, { moveX: 1 }, 25);
+  gan(ctx.tram.x - x0, 2.75, 1e-6, 'nửa giây');
+  gan(ctx.tram.vx, 5.5, 1e-6);
+  // Vách tây bắc của trung tâm nằm chéo: giữ lên thì trượt theo vách, không dính.
+  Object.assign(ctx.tram, tuTranh(560, 560));
+  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 40);
+  const p = chan(ctx);
+  assert.ok(p.y < 440 && p.x > 600, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
+  // Vách bắc nằm ngang.
+  Object.assign(ctx.tram, tuTranh(760, 500));
+  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 50);
+  const a = chan(ctx);
+  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 50);
+  gan(chan(ctx).x, a.x, 1, 'không trôi ngang');
+  assert.ok(a.y < 405, `sát vách, y ${a.y}`);
+});
+
+test('xoay góc camera ngoài map không đổi hướng phím trong trạm', () => {
+  const ctx = tao();
+  Object.assign(ctx.tram, tuTranh(760, 580));
+  ctx.camera.yawDeg = 90;
+  const p = chan(ctx);
+  buoc(ctx, { moveX: 1, moveZ: 0 }, 10); // ở góc 90, phím W ra (1, 0)
+  gan(chan(ctx).x, p.x, 1e-6);
+  assert.ok(chan(ctx).y < p.y - 20);
+});
+
+test('bấm chuột vào phòng thì tự đi, bấm W A S D thì bỏ đường, bấm ra ngoài thì thôi', () => {
+  const ctx = tao(game(), 5.7);
+  const bam = (x, y) => {
+    const w = tuTranh(x, y);
+    const s = Object.assign(createCamera(), ctx.tram.cam).toScreen(w.x, w.z);
+    const a = ctx.camera.toWorld(s.x, s.y);
+    return { aimActive: true, aimX: a.x, aimZ: a.z };
+  };
+  buoc(ctx, bam(1136, 380));
+  assert.equal(ctx.tram.tro, 'kho');
+  assert.equal(ctx.tram.duong.length, 0, 'mới trỏ thì chưa đi');
+  buoc(ctx, { ...bam(1136, 380), fire: true });
+  assert.equal(ctx.tram.dich, 'kho');
+  buoc(ctx, { moveX: 1 });
+  assert.deepEqual([ctx.tram.dich, ctx.tram.duong.length], [null, 0]);
+  buoc(ctx, { ...bam(1700, 950), fire: true });
+  assert.equal(ctx.tram.dich, null);
+});
+
+test('cảng đã sửa: bước qua vạch báo một lần, quay lại rồi mới báo tiếp. Từ cảng về đứng trong hành lang', () => {
+  const ctx = tao(DU());
+  diToi(ctx, 'KH07');
+  buoc(ctx, {}, 20);
+  assert.deepEqual(ctx.mo, ['KH07']);
+  buoc(ctx, { moveX: -Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 20);
+  diToi(ctx, 'KH07');
+  assert.deepEqual(ctx.mo, ['KH07', 'KH07']);
+  ctx.events.emit('trade:start', {});
+  buoc(ctx, {}, 20);
+  assert.ok(chan(ctx).x > 1050 && chan(ctx).x < 1190);
+  assert.equal(ctx.mo.length, 2, 'về tới hành lang không tự ra cảng lại');
+});
+
+test('Ingrid và Linh chỉ có mặt sau khi được cứu, đứng trên sàn, tới gần thì nói chuyện được', () => {
+  const chua = tao();
+  for (const ma of Object.keys(tram.NPC)) assert.equal(tram.coNguoi(chua.game, ma), false);
+  for (const g of [game([], { 'C1.4': 1, 'C1.6': 1 }), DU()]) {
+    const ctx = tao(g);
+    const san = tram.taoSan(g);
+    for (const [ma, { cho }] of Object.entries(tram.NPC)) {
+      assert.ok(tram.diDuoc(san, ...cho), `${ma} đứng ngoài sàn`);
+      Object.assign(ctx.tram, tuTranh(...cho));
+      ctx.mo.length = 0;
+      buoc(ctx, { interact: true });
+      assert.deepEqual(ctx.mo, [ma]);
+    }
+  }
+});
+
+test('che: chân sau đường chân thì bị che, chân trước thì không, mảnh theo đúng bản của phòng', () => {
+  assert.deepEqual([-5, 5, 99].map((x) => yChan([[0, 0], [10, 20]], x)), [0, 10, 20]);
+  const idCua = Object.fromEntries(PHONG.map((id) => [tram.PHONG[id].kh, id]));
+  for (const g of [game(), DU()]) {
+    const cuaBan = CHE.filter((m) => m.ban === (idCua[m.k] && tram.tranhDaSua(g, idCua[m.k]) ? 'da_sua' : 'hong'));
+    for (const m of cuaBan) {
+      const x = (m.chan[0][0] + m.chan[1][0]) / 2;
+      const y = yChan(m.chan, x);
+      assert.ok(manhChe(g, { x, y: y - 3 }).includes(m), `${m.k} ${m.ban} tại ${x}, ${y}: đứng sau mà không che`);
+      assert.ok(!manhChe(g, { x, y: y + 3 }).includes(m), `${m.k} ${m.ban}: đứng trước mà vẫn che`);
+    }
+    assert.ok(manhChe(g, { x: 1168, y: 700 }).every((m) => cuaBan.includes(m)));
+  }
+});
+
+test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và mảnh che của phòng khác', () => {
+  const [a, b] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
+  const phong = new Set();
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % 960) + 0.5) * 2, (Math.floor(i / 960) + 0.5) * 2));
+  assert.deepEqual([...phong], ['KH05']);
+  const mot = game(['KH05']);
+  for (const m of manhChe(mot, { x: 660, y: 330 })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
+  // Buồng ngủ đông vừa mở ra ngay chỗ đang đứng thì người được đưa sang ô trống gần nhất.
+  const ctx = tao(game());
+  Object.assign(ctx.tram, tuTranh(330, 490));
+  Object.assign(ctx.game.milestones, { 'C1.4': 1, 'C1.6': 1 });
+  buoc(ctx);
+  const p = chan(ctx);
+  assert.ok(tram.diDuoc(tram.taoSan(ctx.game), p.x, p.y));
+});
+
+test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ khung là một số', () => {
+  for (const co of [5.7, 6.5, 4.5]) {
+    const ctx = tao(game(), co);
+    for (const id of PHONG) {
+      diToi(ctx, id);
+      buoc(ctx, {}, 60);
+      const c = sangTranh(ctx.tram.cam);
+      const [nx, ny] = [(960 * co) / 6.5, (540 * co) / 6.5];
+      assert.ok(c.x - nx > -1e-6 && c.x + nx < 1920 + 1e-6 && c.y - ny > -1e-6 && c.y + ny < 1080 + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
+      const p = chan(ctx);
+      assert.ok(Math.abs(p.x - c.x) < nx && Math.abs(p.y - c.y) < ny, `${co}, ${id}: người ra ngoài khung`);
+    }
+  }
+});
+
+test('không ở trạm thì đứng yên, ván khác thì dậy lại ở Buồng ngủ đông', () => {
+  const ctx = tao();
+  diToi(ctx, 'kho');
+  ctx.game.where = 'trip';
+  const x = ctx.tram.x;
+  buoc(ctx, { moveX: 1 }, 5);
+  assert.equal(ctx.tram.x, x);
+  ctx.game = game();
+  buoc(ctx);
+  assert.equal(ctx.tram.phong, 'ngu');
+  assert.ok(Object.keys(VONG).length === 8);
+});
