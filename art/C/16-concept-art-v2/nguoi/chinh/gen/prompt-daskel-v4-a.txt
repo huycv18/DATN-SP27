@@ -1,0 +1,4 @@
+Edit image 1. Keep exactly: spiked halo, dark shoulder plates, the gradient cape (dark at top fading to white hem), cape lining, clawed hand, legs, pose, outer silhouette, size, framing, flat light grey background. Flat line style, hard cel shadows, paper grain, not glossy.
+1. MASK: split vertically into two halves exactly along the existing slit line. The half that is now white becomes flat acid green #7CFC3A with a slightly deeper green hard shadow, no glow; the other half becomes near-black #14172B. Smooth, no eyes, no mouth, crisp dividing line.
+2. INNER GARMENT: the chest plate, the centre skirt panels AND both sleeves change from bone white to dark blue-violet #262A44 with shadow #171A2E. Keep the green lines down the garment and the three vertical bar emblem bright. Add a thin pale rim line on the edges of the chest plate and skirt panels.
+No text.
