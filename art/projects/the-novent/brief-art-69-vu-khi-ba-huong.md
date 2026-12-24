@@ -95,3 +95,9 @@ Mục này thay bảng dáng ở mục trên. Style, màu, cách kiểm giữ ng
 - Plasma Rifle theo ý Lead là giống súng bắn tỉa, nên luật "không cảm giác súng quân sự" chỉ còn nghĩa: vẫn bo tròn, sáng, không màu rằn ri, không chép mẫu súng thật.
 - Lượt bị bộ lọc chặn thì không gửi lại, dựng tay từ khối và mẫu style.
 - Lượt GPT nhường bối cảnh.
+
+GDM thêm (2026-12-25, GD-114):
+
+- **Stasis Gun bắn kim, không phải tia.** Kim cắm vào con vật rồi tỏa quầng tím làm nó khựng lại. Vẽ kim rời thành một hình riêng để làm hiệu ứng.
+- **Lưỡi cưa của Salvage Cutter là lớp riêng** để quay được, phần lưỡi bị tấm chắn che vẫn phải vẽ đủ.
+- **Mỗi hình ghi rõ hai điểm cầm**, tay trước và tay sau, theo phần trăm rộng và cao của hình. Bộ kích nguồn xách một tay, một điểm.
