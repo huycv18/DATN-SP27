@@ -97,3 +97,8 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Bốn góc mặc đồ lên đúng `gen/niamh-xoay3-1.png`. Lệch: eo 0,8%, gối 0,4% chiều cao. Hồng và than lấy mẫu từ đồ trong trạm bằng code.
 - Dáng bay: lượt một bị công cụ sinh ảnh từ chối, lượt hai dùng prompt trung tính. Đèn chuyển sang bên phải người bằng code (ló sau vai).
 - Còn lệch: dáng bay hông hẹp hơn dáng chính trong trạm (một phần do thế đứng của dáng trong trạm).
+
+## ART-54 vòng 4: Việt theo người trong trạm, Niamh xóa đèn cũ, 2026-12-24 (chưa duyệt)
+- Ra: `gen/viet-ngoai-v3.png`, `gen/niamh-ngoai-v4.png`, `turnaround-viet-ngoai-v2.png`, `so-viet-trong-ngoai.png`, `do-ngoai-hai-nguoi-v3.png` (script `ghep_viet_v3.py`).
+- Việt: 1 lượt sinh mỗi hình, màu cam, tối, trắng lấy mẫu từ đồ trong trạm bằng code. Niamh chỉ sửa bằng code.
+- Lệch ở góc trước: eo (thắt lưng so với nút thắt áo) khoảng 0,7%, gối dưới 1% chiều cao (bản trong trạm không có mốc gối rõ).
