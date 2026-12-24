@@ -1,0 +1,16 @@
+The first image is a colour block-in of seven hand tools for one astronaut salvage worker. Paint over it: turn every block into a finished game item illustration. Keep each tool's outer silhouette, position, size, tilt, colours and parts as in the block-in. Do not add, remove, mirror or merge tools. Plain flat light grey background #ECECEC, no labels, no letters, no people, no hands, no shadows on the background, no beams.
+
+The second image shows seven earlier items from the same set. Match its drawing style exactly: warm ivory rounded cast shell with soft stitched seam lines and small rivets, blue-grey metal joints, one saturated accent colour per tool on its grip and trim, thin dark navy outline, soft cel shading with gentle blue-grey shadows, small round indicator lights in the accent colour, a little of the top face visible so bodies have volume. Match only the style, never copy the shapes of those items.
+
+Each tool says one thing at a glance: its working end is oversized, about half of the tool, and the body is short and chubby. Clean, friendly, sturdy, well-built equipment. Smooth all block corners into natural rounded forms, give joints real hinge pins, and make cables and hoses start and end in fittings. Few details, big clear shapes that stay readable when tiny.
+
+Top row, left to right:
+1. Long plasma tool, brown accents: a long thick glass tube full of pale cyan plasma forms the whole front, held by three metal collars, short rounded ivory body, brown grip, brown front handle, brown curved shoulder pad.
+2. Capture tool, blue accents: two big curved padded fingers cupped like a gentle hand around a floating pale cyan plasma ball, blue wire coils wound on the fingers, egg-shaped ivory body, blue grip.
+3. Portable jump-start pack, red accents: rounded ivory box with a gauge and a small charge display, red base and red carry handle, two cables hanging on the left ending in two big toothed spring clamps with red handles.
+Middle row, left to right:
+4. Field projector that makes animals freeze, purple accents: a big flared horn with concentric ivory and purple rings inside its mouth and a glowing cyan emitter knob standing out in front on a short stem, six small purple cells in a row on top, purple curved grip.
+5. Thermal ice cutter, teal accents: a very wide flat heating blade glowing orange with a bright pale edge along the bottom, dark steel spine, metal heat shield curving up in front of the hand, straight teal grip with a teal hand guard bar, rounded ivory battery pod at the end.
+Bottom row, left to right:
+6. Mining drill, green accents: an enormous spiral steel drill cone, short chubby ivory motor, green loop handle at the back, green side handle below.
+7. Salvage cutter, olive accents: two huge steel jaws with bright ground edges on one big pivot, two hydraulic pistons visibly pinned to the rear ends of the jaws, small round ivory body, olive grip and olive top handle.

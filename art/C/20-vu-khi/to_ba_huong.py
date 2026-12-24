@@ -29,7 +29,7 @@ def f(n, dam=500):
     return p
 
 
-def tach(ten):
+def tach(ten, cho=khoi.CHO, bong_mon=None, K=khoi.K):
     """Ba món nền trong kèm điểm nắm (tỉ lệ trong hộp cắt), khổ gốc, và độ trùng bóng với bản khối."""
     im = Image.open(H / "gen" / f"{ten}.png").convert("RGB")
     k = im.width / 1536
@@ -38,19 +38,19 @@ def tach(ten):
     tam = nd.center_of_mass(p[..., 3] > 60, n, range(1, sl + 1))
     co = np.bincount(n.ravel(), minlength=sl + 1)
     ra = {}
-    for m, (cx, cy) in khoi.CHO.items():
-        gan = [i + 1 for i, (y, x) in enumerate(tam) if co[i + 1] > 800 and min(khoi.CHO, key=lambda t: np.hypot(khoi.CHO[t][0] * k - x, khoi.CHO[t][1] * k - y)) == m]
+    for m, (cx, cy) in cho.items():
+        gan = [i + 1 for i, (y, x) in enumerate(tam) if co[i + 1] > 800 and min(cho, key=lambda t: np.hypot(cho[t][0] * k - x, cho[t][1] * k - y)) == m]
         q = p.copy()
         q[..., 3][~np.isin(n, gan)] = 0
         q = Image.fromarray(q)
         b = q.getchannel("A").point(lambda v: 255 * (v > 60)).getbbox()
-        bong, (gx, gy) = khoi.ve(khoi.MON[ten[0], m], khoi.K * k, den=True)
+        bong, (gx, gy) = bong_mon(m, K * k, den=True) if bong_mon else khoi.ve(khoi.MON[ten[0], m], K * k, den=True)
         nam = (cx * k - bong.width // 2 + gx, cy * k - bong.height // 2 + gy)
         mau = Image.new("L", im.size)
         mau.paste(bong.getchannel("A"), (round(cx * k - bong.width // 2), round(cy * k - bong.height // 2)))
         x, y = np.asarray(mau) > 128, np.asarray(q)[..., 3] > 128
         # máy vẽ dày thêm viền nên hình dài hơn bóng vài phần trăm: quy lại theo bề ngang của bóng, vốn đúng tờ ART-01
-        u = khoi.K * k * (b[2] - b[0]) / (lambda c: c[2] - c[0])(bong.getbbox())
+        u = K * k * (b[2] - b[0]) / (lambda c: c[2] - c[0])(bong.getbbox())
         ra[m] = (q.crop(b), (nam[0] - b[0], nam[1] - b[1]), u, (x & y).sum() / (x | y).sum())
     return ra
 

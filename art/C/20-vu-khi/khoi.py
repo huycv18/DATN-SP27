@@ -153,7 +153,7 @@ def ve(ops, k, le=20, goc=NGHIENG, den=False):
         p = [(x - x0, y - y0) for x, y in q(o[1])]
         lo = o[2] == GIAY
         for m, them in ((30, vien / 2), (o[2], -vien / 2)):
-            mau = (0, 0, 0, 0) if lo and them < 0 else (0, 0, 0, 255) if den else (m, m, m, 255)
+            mau = (0, 0, 0, 0) if lo and them < 0 else (0, 0, 0, 255) if den else (*m, 255) if isinstance(m, tuple) else (m, m, m, 255)
             if o[0] == "o":
                 w = o[3] * z + 2 * them
                 d.line(p, fill=mau, width=round(w), joint="curve")
