@@ -23,7 +23,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 ## 1. Mục đích với người chơi
 
-- Người chơi nhận ra đồng đội trong co-op ở cỡ 108 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera thấy 17,8 u ngang) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
+- Người chơi nhận ra đồng đội trong co-op ở cỡ 83 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera size 6,5 thấy 23,1 u ngang, asset vẫn vẽ 108 điểm ảnh) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
 - Người vớt và thương nhân là chỗ đặt giọng hài nhẹ (B9). Hình dáng phải gợi được tính cách.
 - Phục vụ pillar CP1 (khám phá) và CP5 (vũ trụ kể chuyện qua thứ bạn vớt được): màu và chi tiết ngoại hình mang manh mối, ví dụ kẻ cải trang sạch hơn thương nhân thật.
 - 30 giây đầu: người chơi thấy 1 đến 4 buồng và màu cùng hình slot trên bộ đồ của mình. Ingrid và Linh chưa xuất hiện, họ lần đầu hiện ở mốc C1.4 và C1.6 của `cot-truyen.md` (khi vớt từ Station Cinder).
@@ -98,7 +98,7 @@ Tỉ lệ tạo hình (theo `art/C/05-nhan-vat/style-citizen-sleeper/ghi-chu.md`
 
 Đo trên hình đứng cạnh nhau, Niamh cao bằng 0,80 lần Việt trong trạm và 0,84 lần khi đội mũ ngoài không gian. GDD dùng 0,80 u. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
 
-Chưa thử tô đen hình mới ở 108 px và 72 px. Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có sprite cùng clip.
+Chưa thử tô đen hình mới ở cỡ hiện trên màn 83 px (1080p) và 55 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có sprite cùng clip.
 
 Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Mei 0,9, Niamh 0,80. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo nhỏ, Niamh hông rộng tay chân mảnh. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
 
@@ -196,7 +196,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 
 | Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
 |---|---|---|---|---|---|---|
-| Điểm ảnh mỗi u (1080p) | 108 | 72 (720p) đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | ước (1920 chia 17,8 u, 720p là 72 điểm ảnh một u) |
+| Điểm ảnh mỗi u khi vẽ asset | 108 | 72 đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | quy cách vẽ, không đổi theo camera. Trên màn camera size 6,5 hiện 83 (1080p), 55 (720p) |
 | Chiều cao nhân loại | 0,8 đến 1,2 u | 0,8 đến 1,3 | Nhân vật lớn | Nhỏ | Silhouette | ước |
 | Màu chính mỗi nhân vật | 6 | 4 đến 8 | Mịn hơn | Dễ đọc hơn | Art | ước |
 | Màu nhấn nhỏ mỗi nhân vật | 2 | 1 đến 3 | Chi tiết | Gọn | Art | ước |
