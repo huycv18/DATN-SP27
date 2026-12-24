@@ -27,13 +27,20 @@ export function tomTat(ghiChu, canhBao) {
   return { luu: g ? `Ngày ${g[1]}, buổi ${g[2]}. Chương 1` : ghiChu, canh: pha ? `Chuyến dở sẽ mất đồ và mất pha ${pha[1]}` : canhBao };
 }
 
-/** Nút của Home và Tạm dừng: rê chuột tới đâu focus tới đó. */
+/** Chọn một nút trong cột, mỗi lúc chỉ một nút tô cam. Không dựa vào :focus vì trang nhúng lúc mới mở chưa có focus. */
+export function chonNut(b) {
+  for (const k of b.closest('.cot-giua')?.querySelectorAll('.dang-chon') ?? []) k.classList.remove('dang-chon');
+  b.classList.add('dang-chon');
+}
+
+/** Nút của Home và Tạm dừng: rê chuột hay phím tới đâu thì chọn ở đó. */
 export const nutGoc = (lop, con, khoa, lam) => {
   const b = el('button', lop, con);
   b.type = 'button';
   b.dataset.khoa = khoa;
   if (lam) b.addEventListener('click', () => lam());
-  b.addEventListener('mouseenter', () => b.focus({ preventScroll: true }));
+  b.addEventListener('focus', () => chonNut(b));
+  b.addEventListener('mouseenter', () => { if (b.disabled) return; b.focus({ preventScroll: true }); chonNut(b); });
   return b;
 };
 
@@ -76,7 +83,7 @@ function home(mo, lam, sang) {
   const ben = benHome(hang.map((h) => h.map((b) => b.dataset.khoa)));
   const dau = hang.flat();
   for (const b of dau) b.dataset.ben = JSON.stringify(ben[b.dataset.khoa]);
-  laFocus(dau.find((b) => b.dataset.khoa === nho) ?? dau[0]);
+  chonNut(laFocus(dau.find((b) => b.dataset.khoa === nho) ?? dau[0]));
   nho = null;
   return [
     tranhHome(),

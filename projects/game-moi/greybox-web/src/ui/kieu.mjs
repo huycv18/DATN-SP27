@@ -346,9 +346,6 @@ export const KIEU = `${NAP_PHONG}
 .ui-tam-dung .cot-giua{position:absolute;left:680px;top:387px;width:560px;display:flex;flex-direction:column;gap:14px}
 .ui-tam-dung .the-tiep{min-height:92px;padding:8px 20px;font-size:calc(var(--ui-co-panel) + 6px)}
 .ui-tam-dung .nut-home{min-height:68px;font-size:28px}
-.ui-tam-dung .the-tiep:not(:focus){color:var(--ui-chu);background:var(--ui-panel)}
-.ui-goc .ui-tam-dung .nut-home:focus{color:var(--ui-muc);background:var(--ui-amber);border-color:var(--ui-amber)}
-.ui-goc .ui-tam-dung .the-tiep:focus::after{content:none}
 .ui-tam-dung .ui-thanh-day,.ui-cai-dat .ui-thanh-day{justify-content:center;height:80px;border:0;background:linear-gradient(transparent,var(--ui-hud-lot) 45%)}
 .ui-tam-dung .ui-thanh-day>div,.ui-cai-dat .ui-thanh-day>div{gap:48px}
 /* Khung K4 toàn màn hình có thanh đáy: Home, Thế giới mới, Cách chơi, Cài đặt. */
@@ -376,7 +373,7 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-mo-dau.tinh .nguoi-home{animation:none}
 @keyframes ui-dap-denh{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
 .ui-mo-dau .cot-giua{position:absolute;left:680px;top:622px;width:560px;display:flex;flex-direction:column;gap:13px}
-.the-tiep{position:relative;display:flex;align-items:center;gap:22px;width:100%;min-height:128px;padding:16px 20px;font:inherit;text-align:left;color:var(--ui-muc);background:var(--ui-amber);border:4px solid var(--ui-amber);border-radius:16px}
+.the-tiep{position:relative;display:flex;align-items:center;gap:22px;width:100%;min-height:128px;padding:16px 20px;font:inherit;text-align:left;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-amber);border-radius:16px}
 button.the-tiep{cursor:pointer}
 .the-tiep.trong{justify-content:center;text-align:center}
 .the-tiep:disabled{color:var(--ui-chu);background:var(--ui-panel);border-color:var(--ui-khoa);cursor:default}
@@ -392,10 +389,11 @@ button.the-tiep{cursor:pointer}
 .cot-giua>.nut-home{flex:none}
 .nut-home small{font-size:var(--ui-co-phu);font-weight:500;color:var(--ui-chu-phu)}
 .nut-home:disabled{color:var(--ui-khoa);cursor:default}
-.nut-home:focus{background:var(--ui-o);border-color:var(--ui-chu)}
-.ui-goc .nut-home:focus,.ui-goc .the-tiep:focus{outline:4px solid var(--ui-chu);outline-offset:4px}
-.ui-goc .nut-home:focus::after{content:none}
-.ui-goc .the-tiep:focus::after{content:'▶';position:absolute;left:-44px;top:50%;transform:translateY(-50%);border:0;border-image:none;inset:auto auto auto -44px;font-size:26px;color:var(--ui-chu)}
+/* Nút đang chọn ở Home và Tạm dừng: tô cam, viền sáng, quầng cam như mẫu. */
+.cot-giua .dang-chon{color:var(--ui-muc);background:var(--ui-amber);border-color:color-mix(in srgb,var(--ui-amber) 50%,var(--ui-trang));box-shadow:0 0 0 5px var(--ui-muc),0 0 44px color-mix(in srgb,var(--ui-amber) 45%,transparent)}
+.cot-giua .dang-chon small{color:var(--ui-muc)}
+.ui-goc .nut-home:focus,.ui-goc .the-tiep:focus{outline:0}
+.ui-goc .nut-home:focus::after,.ui-goc .the-tiep:focus::after{content:none}
 .ui-mo-dau .hai-the{position:absolute;left:520px;top:200px;width:880px;height:580px;display:flex;gap:40px}
 .the-nguoi{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px;font:inherit;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-vien);border-radius:20px;cursor:pointer}
 .the-nguoi .nguoi{flex:1;min-height:0;width:100%;object-fit:contain}

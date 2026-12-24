@@ -2,7 +2,7 @@
 import { el, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { laFocus } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
-import { nutGoc } from './mo-dau.mjs';
+import { nutGoc, chonNut } from './mo-dau.mjs';
 
 export const id = 'tam-dung';
 let vuaCaiDat = false; // đóng Cài đặt thì focus về đúng mục đó
@@ -14,7 +14,7 @@ export function dung(mo, lam = {}) {
   const tiep = nutGoc('the-tiep trong', el('b', null, 'Tiếp tục'), 'tiep', lam.tiepTuc);
   tiep.dataset.lui = '1';
   const caiDat = nutGoc('nut-home', 'Cài đặt', 'caidat', () => { vuaCaiDat = true; moCaiDat(false); lam.caiDat?.(); });
-  laFocus(vuaCaiDat ? caiDat : tiep);
+  chonNut(laFocus(vuaCaiDat ? caiDat : tiep));
   vuaCaiDat = false;
   return el('div', 'ui-k4 ui-tam-dung', [
     el('h1', null, 'Tạm dừng'),
