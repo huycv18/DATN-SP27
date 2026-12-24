@@ -9,13 +9,13 @@ Hình nằm ở `art/C/16-concept-art-v2/`. Mỗi thư mục chỉ một nhánh 
 | Nhánh | Giữ |
 |---|---|
 | `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
-| `claude-g15` | Mọi thư mục còn lại: `nhan-vat/`, `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+| `main` (Laptop G15) | Mọi thư mục còn lại: `nhan-vat/`, `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
 
 Scrapmaw tính vào Driftlife vì GDD xếp nó là Driftlife và hình nằm chung thư mục.
 
 ## Bắt đầu
 
-Nhánh `feature/artist` chưa có các hình mới. Gộp `origin/claude-g15` vào trước khi sửa. Lúc viết tờ này `feature/artist` không có commit riêng nào nên gộp không xung đột.
+Nhánh `feature/artist` chưa có các hình mới. Gộp `origin/main` vào trước khi sửa. Lúc viết tờ này `feature/artist` không có commit riêng nào nên gộp không xung đột.
 
 Bản đang có đều đã duyệt ở mức concept, dùng làm nền để chỉnh, không phải vẽ lại từ đầu.
 
