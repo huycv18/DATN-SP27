@@ -155,4 +155,7 @@ Mỗi vùng trước khi báo:
 
 8. Bốn chỗ hở nhất map (Tech Lead quét, seed 267): (172; 160) hở 19% khung, (109; -8) 18%, (130; -71) 8%, (361; -71) 7%. Chỗ nào nằm trong vùng của mình thì đặt hình lớn vào đó trước.
 
+9. Soi và trình bằng ảnh thật của `kiem-vung.mjs`, không bằng khung dựng thử. Trong game hình khác hẳn khung dựng.
+10. Thứ tự loạt GPT sáng 25/12 (mở lại 9:18): ba tờ thân tàu và đá, hai lát cắt VG3 sửa mép, vg7-nen-da, chín cụm giữa phòng Cinder, rồi các phòng Ember còn thiếu, tinh vân.
+
 Máy còn khoảng 2,4 GB RAM trống: mỗi phiên một tiến trình Python, không giữ tranh lớn trong bộ nhớ.
