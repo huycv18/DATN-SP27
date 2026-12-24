@@ -15,7 +15,7 @@ const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.
 const RA = join(GAME, 'greybox-web/anh/canh');
 const CLI = join(process.env.LOCALAPPDATA ?? '', 'Programs/ArtCraft/PhotoCraft/photocraft-cli.exe');
 const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
-const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)/;
+const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)(?: \((\d+) px mỗi u\))?/;
 // Phòng Ember chưa có chỗ vẽ trong game (chờ phần đi bộ trong trạm), nên xuất hình mà chưa đưa vào bảng.
 const khoaDung = (ma) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? null : 'canh:wake');
 const tron = (v) => Math.round(v * 100) / 100;
@@ -61,6 +61,33 @@ async function moCli(ghiVao) {
   return { goi, lenh: (command, params) => goi('engine.execute', { command, params }), dong: () => new Promise((ok) => { p.once('exit', ok); if (p.exitCode !== null || !p.kill()) ok(); }) };
 }
 
+/** Hình gốc 108 px mỗi u của một món, theo chữ đầu tên lớp: "DEC-002-a copy 3" lấy canh/mon/DEC-002-a.pcraft. */
+function monCua() {
+  const thu = join(RA, 'mon');
+  const so = join(thu, 'kich-co.json');
+  const co = existsSync(so) ? JSON.parse(readFileSync(so, 'utf8')) : {};
+  return async (tenLop) => {
+    const ma = /^[\w-]+/.exec(tenLop)?.[0];
+    const f = join(CANH, 'mon', `${ma}.pcraft`);
+    if (!ma || !existsSync(f)) return null;
+    const bam = createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 12);
+    const file = `${ma}-${bam}.webp`;
+    if (co[ma]?.file === file && existsSync(join(thu, file))) return co[ma];
+    mkdirSync(thu, { recursive: true });
+    const png = join(tmpdir(), `${file}.png`);
+    const r = spawnSync(CLI, ['convert', f, png], { encoding: 'utf8', windowsHide: true });
+    if (r.status) throw new Error(`mon/${ma}: ${r.stderr}`);
+    const py = spawnSync(PY, ['-X', 'utf8', '-c', "import sys\nfrom PIL import Image\na = Image.open(sys.argv[1]).convert('RGBA'); a = a.crop(a.getchannel('A').getbbox()); a.save(sys.argv[2], 'WEBP', quality=82, method=4); print(a.width, a.height)", png, join(thu, file)], { encoding: 'utf8', windowsHide: true });
+    rmSync(png, { force: true });
+    if (py.status) throw new Error(`mon/${ma}: ${py.stderr || py.error}`);
+    const [w, h] = py.stdout.trim().split(' ').map(Number);
+    if (co[ma]) rmSync(join(thu, co[ma].file), { force: true });
+    co[ma] = { file, w, h };
+    writeFileSync(so, `${JSON.stringify(co, null, 1)}\n`);
+    return co[ma];
+  };
+}
+
 export async function xuat(ma) {
   const tam = mkdtempSync(join(realpathSync.native(tmpdir()), 'canh-'));
   const cli = await moCli(tam);
@@ -71,12 +98,15 @@ export async function xuat(ma) {
     const cay = await xem();
     const moc = mocCua(cay);
     if (!moc?.bounds) throw new Error(`${ma}: thiếu lớp "Mốc x;z" trong nhóm Hướng dẫn`);
-    const [bx, by] = basePoint(...MOC.exec(moc.name).slice(1).map((v) => Number(v.replace(',', '.'))));
+    const [, gx, gz, tiLe] = MOC.exec(moc.name);
+    const pxu = Number(tiLe ?? PX_PER_U); // file vùng thu nhỏ, chỉ để đặt vị trí
+    const s = pxu / PX_PER_U;
+    const [bx, by] = basePoint(...[gx, gz].map((v) => Number(v.replace(',', '.')))).map((v) => v * s);
     const m = moc.bounds;
     if (Math.abs(m[2] - 25) > 2 || Math.abs(m[3] - 25) > 2) throw new Error(`${ma}: lớp "${moc.name}" bị cắt hoặc bị vẽ thêm, không tính được vị trí`); // dấu cộng 25 px
     const [mx, my] = [m[0] + (m[2] - 1) / 2 - bx, m[1] + (m[3] - 1) / 2 - by]; // chỗ của điểm (0; 0) trên khổ giấy
     const { width, height } = await cli.goi('doc.inspect');
-    const tam0 = veSan(width / 2 - mx, height / 2 - my).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh
+    const tam0 = veSan((width / 2 - mx) / s, (height / 2 - my) / s).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh
     const mon = [];
     for (const g of cay) {
       const lop = NHOM.find(([, r]) => r.test(g.name))?.[0];
@@ -102,6 +132,7 @@ export async function xuat(ma) {
     const khungCu = existsSync(join(GOC, `${ma}.json`)) ? JSON.parse(readFileSync(join(GOC, `${ma}.json`), 'utf8')) : {};
     const thu = join(RA, ma);
     mkdirSync(thu, { recursive: true });
+    const kho = s < 1 ? monCua() : null;
     const images = {};
     const ds = [];
     const dung = new Set();
@@ -109,18 +140,28 @@ export async function xuat(ma) {
     for (const o of mon) {
       const f = files.find((t) => t.includes(o.hieu));
       if (!f || !o.khung?.[2]) { console.warn(`${ma}: món "${o.ten}" trống, bỏ qua`); continue; }
-      const b = readFileSync(join(tam, f));
-      const ten = `${createHash('sha256').update(b).digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
-      if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten)]);
-      dung.add(ten);
       const [x, y, w, h] = o.khung;
-      const e = { type: 'room', file: `canh/${ma}/${ten}`, pxPerU: PX_PER_U, at: [0, 0], anchor: [tron(mx - x), tron(my - y)], room: ma, lop: o.lop };
+      const goc108 = kho && await kho(o.ten);
+      const b = goc108 ? null : readFileSync(join(tam, f));
+      if (s < 1 && !goc108) console.warn(`${ma}: chưa có canh/mon/ cho "${o.ten}", tạm dùng hình thu nhỏ`);
+      const ten = goc108?.file ?? `${createHash('sha256').update(b).digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
+      if (!goc108) {
+        if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten)]);
+        dung.add(ten);
+      }
+      const e = { type: 'room', file: `canh/${ma}/${ten}`, pxPerU: pxu, at: [0, 0], anchor: [tron(mx - x), tron(my - y)], room: ma, lop: o.lop };
+      if (goc108) {
+        // Đặt hình gốc đúng tâm và đúng bề ngang của hình thu nhỏ, nên phóng to thu nhỏ trong file vùng vẫn ăn.
+        const phong = w / (goc108.w * s);
+        if (Math.abs((h / w) / (goc108.h / goc108.w) - 1) > 0.1) console.warn(`${ma}: "${o.ten}" bị xoay hoặc bóp méo, game vẽ thẳng như hình gốc`);
+        Object.assign(e, { file: `canh/mon/${ten}`, pxPerU: tron(PX_PER_U / phong), anchor: [tron(goc108.w / 2 + (mx - x - w / 2) / (s * phong)), tron(goc108.h / 2 + (my - y - h / 2) / (s * phong))] });
+      }
       if (/^L[0234]$/.test(o.lop)) e.tam = tam0;
       const chop = /\(chớp(?:\s+([\d.,]+))?\)/i.exec(o.ten);
       if (chop) e.chop = Math.max(1, Number((chop[1] ?? '2').replace(',', '.'))); // số giây một chu kỳ, dưới 1 thì nháy quá nhanh
       const tenCu = /PH-\w+?_[\w-]+/.exec(o.ten)?.[0];
       const cu = goc[tenCu];
-      const khung = [x - mx, y - my, w, h];
+      const khung = [x - mx, y - my, w, h].map((v) => v / s);
       if (o.lop === 'L1') {
         if (cu?.foot && khungCu[tenCu]) {
           Object.assign(e, chanDaDoi(cu, khungCu[tenCu], khung));
@@ -135,6 +176,11 @@ export async function xuat(ma) {
     if (nen.length) {
       const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfor a, b in json.load(sys.stdin): Image.open(a).save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 60000 });
       if (py.status) throw new Error(`${ma}: nén hình hỏng: ${py.stderr || py.error}`);
+    }
+    if (!ds.length) { // chưa có món nào: không để lại bảng rỗng
+      rmSync(join(RA, `${ma}.json`), { force: true });
+      rmSync(thu, { recursive: true, force: true });
+      return { mon: 0, file: 0 };
     }
     ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
     writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma) ? { [khoaDung(ma)]: ds } : {} }, null, 1)}\n`);

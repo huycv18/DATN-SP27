@@ -22,6 +22,21 @@ Máy chủ Demo (mục "greybox" trong `.claude/launch.json`) phải đang chạ
 | Lớp tắt | Không xuất |
 | Tên `PH-C1_...` | Vách và trụ có sẵn. Giữ nguyên tên để vách chung hai phòng và cửa đóng mở còn chạy đúng |
 
+## Vùng, hẻm, cụm mốc: file thu nhỏ và kho món
+
+Vùng rộng tới 157 u không vừa một file ở 108 px mỗi u. Nên file `VG1` đến `VG8` (18 px mỗi u), `HM1` đến `HM4`, `LM-...` (12 đến 54 px mỗi u, ghi ở tên lớp Mốc) chỉ để **đặt vị trí**.
+
+1. Vẽ món ở 108 px mỗi u, lưu thành `file-craft/PhotoCraft/canh/mon/<mã>.pcraft`, ví dụ `mon/DEC-002-a.pcraft`. Mỗi file một món, để nền trong suốt.
+2. Trong file vùng, thả hình của món đó vào đúng nhóm, thu nhỏ theo tỉ lệ file, đặt tên lớp bắt đầu bằng mã: `DEC-002-a`. Nhân bản thì PhotoCraft tự thêm "copy", vẫn chạy.
+3. Lưu. Game lấy hình gốc trong kho, đặt đúng tâm và đúng bề ngang của hình thu nhỏ. Sửa file trong kho thì mọi vùng dùng món đó đổi theo.
+
+| Điều cần biết | |
+|---|---|
+| Phóng to, thu nhỏ | Được. Xoay và bóp méo thì chưa, lệnh xuất sẽ báo |
+| Chưa có trong kho | Game tạm dùng hình thu nhỏ, sẽ mờ |
+| Ranh màu trong Hướng dẫn | Trắng là ranh vùng ở mặt chơi. Vàng cho `L2 Gần`, cam cho `L3 Giữa`, hồng cho `L4 Xa`. Lớp sâu trôi chậm nên phải đặt trong ranh của lớp mình thì người chơi mới thấy khi đang ở trong vùng |
+| Vật cản đỏ | Chụp ở seed 267. Trong cụm mốc thì seed nào cũng vậy, chỗ khác đổi theo seed |
+
 **Không được bỏ:** lớp `Mốc x;z` trong nhóm Hướng dẫn. Cắt hay nới khổ giấy đều được, vị trí tính theo mốc này.
 
 **Va chạm không đi theo món.** Dời một dãy tủ có va chạm thì khung va chạm vẫn ở chỗ cũ (màu đỏ trong Hướng dẫn). Cần đổi thì báo gd-world và Tech Lead.

@@ -46,7 +46,7 @@ export function createCanh({ g, painter, ctx, calm }) {
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       let img = entry.img;
       if (SAU.includes(lop) && prof[lop]) {
-        if (!nuong.has(entry)) nuong.set(entry, painter.bake(entry.img, { ...prof[lop], Fog: 0 }, 1, 1));
+        if (!nuong.has(entry)) nuong.set(entry, painter.bake(entry.img, { ...prof[lop], Fog: 0 }, lop === 'L2' ? 1 : 0.5, lop === 'L2' ? 1 : 0.5));
         img = nuong.get(entry);
       }
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1);

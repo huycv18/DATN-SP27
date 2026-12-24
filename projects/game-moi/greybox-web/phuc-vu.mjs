@@ -39,7 +39,7 @@ export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
     dangChay = true;
     const ma = [...doi];
     doi.clear();
-    const p = spawn(process.execPath, [...lenh, ...ma], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
+    const p = spawn(process.execPath, [...lenh, ...(ma.includes('mọi cảnh') ? [] : ma)], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
     p.on('error', (e) => console.error(e.message));
     p.on('close', (m) => {
       dangChay = false;
@@ -48,10 +48,10 @@ export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
       chay();
     });
   };
-  return watch(thu, (_, ten) => {
-    const ma = /^([\w-]+)\.pcraft$/.exec(ten ?? '')?.[1];
-    if (!ma || !existsSync(join(thu, ten))) return;
-    doi.add(ma);
+  return watch(thu, { recursive: true }, (_, ten) => {
+    const m = /^(mon[\\/])?([\w-]+)\.pcraft$/.exec(ten ?? '');
+    if (!m || !existsSync(join(thu, ten))) return;
+    doi.add(m[1] ? 'mọi cảnh' : m[2]); // món trong kho nằm ở nhiều file vùng nên xuất lại hết
     clearTimeout(hen);
     hen = setTimeout(chay, 400); // PhotoCraft ghi file làm nhiều nhịp
   });

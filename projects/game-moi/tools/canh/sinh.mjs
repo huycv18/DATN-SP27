@@ -1,7 +1,8 @@
 // Sinh file cảnh .pcraft khởi đầu từ map và hình đang có (GD-113). Có file rồi thì dừng, không đè lên bản sửa tay.
 //   cd projects/game-moi && node tools/canh/sinh.mjs C1 C2 HUB-hong KH05-da-sua
-//   node tools/canh/sinh.mjs BEN-EMBER=<ảnh chụp game 1920x1080, camera đứng ở (0; 36), cỡ khung 10>
-// Mã: C1 đến C7 là phòng Cinder. KHxx-hong, KHxx-da-sua, HUB-hong, HUB-da-sua là phòng Ember theo tranh trạm. Còn lại là chỗ ngoài không gian.
+//   node tools/canh/sinh.mjs BEN-EMBER=<ảnh chụp game 1920x1080 không HUD, tâm và cỡ khung như lệnh --cho-chup in ra>
+//   node tools/canh/sinh.mjs --cho-chup      in tâm và cỡ khung cần chụp của mọi chỗ ngoài không gian, map seed 267
+// Mã: C1 đến C7 là phòng Cinder. KHxx-hong, KHxx-da-sua, HUB-hong, HUB-da-sua là phòng Ember theo tranh trạm. VG1 đến VG8 là vùng, file thu nhỏ chỉ để đặt vị trí. Còn lại là chỗ ngoài không gian.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
@@ -78,22 +79,54 @@ function phongEmber(ma) {
 }
 
 // Chỗ ngoài không gian: ảnh chụp game làm nền so vị trí, vật cản và điểm khai thác nằm trong nhóm Hướng dẫn.
-const NGOAI = { 'BEN-EMBER': { tam: [0, 36], co: 10 } };
+// co: cỡ khung camera của ảnh chụp. pxu: px mỗi u trong file, vùng rộng nên thu còn một phần sáu.
+const SEED = 267;
+const VUNG = doc('greybox-web/anh/ui/tranh/map-vung.json').vung;
+const PXU_VUNG = PX_PER_U / 6;
+const NGOAI = {
+  'BEN-EMBER': { tam: [0, 36], co: 10, pxu: PX_PER_U },
+  ...Object.fromEntries(VUNG.map((v, i) => {
+    const p = v.vong_u.flat().map((q) => basePoint(...q));
+    const [x0, x1, y0, y1] = [0, 1].flatMap((j) => [Math.min(...p.map((q) => q[j])), Math.max(...p.map((q) => q[j]))]);
+    const rong = Math.max(x1 - x0, ((y1 - y0) * SCREEN_W) / SCREEN_H) + 4 * PX_PER_U;
+    return [`VG${i + 1}`, { tam: veSan((x0 + x1) / 2, (y0 + y1) / 2).map(Math.round), co: Math.ceil((rong / SCREEN_W) * BASE_SIZE), pxu: PXU_VUNG, vong: v.vong_u }];
+  })),
+};
+// Bốn hẻm, cụm mốc và The Keel lấy chỗ từ map, vẽ thu nhỏ vừa đủ. Chỗ của chúng cố định ở mọi seed.
+const HEM = { 'PS-KEELPASS': 'HM1', 'PS-BROKENNECK': 'HM2', 'PS-STERNGAP': 'HM3', 'PS-TWINHULL': 'HM4' };
+function themCho(map) {
+  for (const { id, path, r } of map.places) {
+    const p = path.flatMap(([x, z]) => vuong({ minX: x - r, maxX: x + r, minZ: z - r, maxZ: z + r })).map((q) => basePoint(...q));
+    const [x0, x1, y0, y1] = [0, 1].flatMap((j) => [Math.min(...p.map((q) => q[j])), Math.max(...p.map((q) => q[j]))]);
+    const rong = Math.max(x1 - x0, ((y1 - y0) * SCREEN_W) / SCREEN_H) + 6 * PX_PER_U;
+    NGOAI[HEM[id] ?? id] = { tam: veSan((x0 + x1) / 2, (y0 + y1) / 2).map(Math.round), co: Math.ceil((rong / SCREEN_W) * BASE_SIZE), pxu: PX_PER_U / ([2, 4, 6].find((n) => rong / n < 4300) ?? 9) }; // PhotoCraft mở nhẹ khi khổ dưới 4300 px
+  }
+}
+async function mapNgoai(data) {
+  data.MapShape = doc('ban-giao/greybox-web/map-dang-a.json');
+  const { ctx } = await createWorld(data, { seed: 0 });
+  themCho(ctx.map);
+  return ctx;
+}
+// Lớp sâu trôi chậm hơn mặt chơi, nên một món ở lớp có parallax f nằm dưới người chơi khi người đi xa tâm gấp 1/f lần. Ranh vùng của từng lớp vẽ co lại theo f.
+const PARALLAX = [['L2 Gần', 0.85, '#FFD27F'], ['L3 Giữa', 0.65, '#FF9F6B'], ['L4 Xa', 0.4, '#FF6B9F']];
 function noiNgoai(ma, map, chup) {
-  const { tam, co } = NGOAI[ma] ?? {};
+  const { tam, co, pxu, vong } = NGOAI[ma] ?? {};
   if (!tam || !chup) throw new Error(`${ma}: chưa có trong bảng NGOAI hoặc thiếu ảnh chụp`);
   const k = co / BASE_SIZE;
   const [cx, cy] = basePoint(...tam);
   const [x0, y0] = [cx - (SCREEN_W / 2) * k, cy - (SCREEN_H / 2) * k];
   const trong = ([x, y]) => x > x0 && x < x0 + SCREEN_W * k && y > y0 && y < y0 + SCREEN_H * k;
   const hinh = (ds) => ds.map((h) => h.map((q) => basePoint(...q))).filter((h) => h.some(trong));
+  const quanh = (f) => vong.map((w) => w.map(([x, z]) => basePoint(tam[0] + (x - tam[0]) * f, tam[1] + (z - tam[1]) * f)));
   return {
-    khung: [[x0 + LE, y0 + LE], [x0 + SCREEN_W * k - LE, y0 + SCREEN_H * k - LE]], moc: tam, nguoi: [cx, cy], nhom: {},
+    khung: [[x0 + LE, y0 + LE], [x0 + SCREEN_W * k - LE, y0 + SCREEN_H * k - LE]], moc: tam, pxu, nguoi: [cx, cy], nhom: {},
     nen: { ten: 'Ảnh game lúc sinh file', file: resolve(chup), k, x: x0, y: y0 },
     huong: [
+      ...(vong ? [{ ten: 'Ranh vùng ở mặt chơi', mau: '#FFFFFF', vien: true, hinh: quanh(1) }, ...PARALLAX.map(([ten, f, mau]) => ({ ten: `Ranh vùng cho nhóm ${ten}`, mau, vien: true, hinh: quanh(f) }))] : []),
       { ten: 'Điểm khai thác và Beacon, chừa tròn 1,2 u', mau: '#7CF5C8', diem: [...map.nodes, ...map.beacons].map((n) => ({ ten: n.contentId ?? n.id, p: basePoint(n.x, n.z) })).filter((d) => trong(d.p)) },
       { ten: 'Recovery Corridor', mau: '#C08CFF', vien: true, hinh: hinh([vuong(map.corridor)]) },
-      { ten: 'Va chạm', mau: '#FF4060', hinh: hinh(map.solids.filter((s) => s.kind !== 'Invisible').map((s) => footprint(s))) },
+      { ten: ma === 'BEN-EMBER' ? 'Va chạm' : `Va chạm của map seed ${SEED}, ngoài cụm mốc thì đổi theo seed`, mau: '#FF4060', hinh: hinh(map.solids.filter((s) => s.kind !== 'Invisible').map((s) => footprint(s))) },
     ],
   };
 }
@@ -107,8 +140,8 @@ async function sinh(doi) {
   if (/^(HUB|KH\d\d)-/.test(ma)) canh = phongEmber(ma);
   else {
     const cinder = /^C\d$/.test(ma);
-    if (!cinder) data.MapShape = doc('ban-giao/greybox-web/map-dang-a.json');
-    const { ctx } = await createWorld(data, { seed: 0 });
+    const ctx = cinder ? (await createWorld(data, { seed: 0 })).ctx : await mapNgoai(data);
+    if (!cinder && ma !== 'BEN-EMBER') ctx.events.emit('map:request', { layout: 'seed', seed: SEED });
     canh = cinder ? phongCinder(ma, buildCinder(loadMapData(data), ctx.map)) : noiNgoai(ma, ctx.map, chup);
   }
   const py = spawnSync(PY, ['-B', '-X', 'utf8', join(GAME, 'tools/canh/ghi_canh.py'), '--xem'], { input: JSON.stringify({ ...canh, le: LE, ra, goc: join(GOC, `${ma}.json`) }), encoding: 'utf8', timeout: 120000 });
@@ -116,4 +149,8 @@ async function sinh(doi) {
   console.log(py.stdout.trim());
 }
 
-if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) for (const ma of process.argv.slice(2)) await sinh(ma);
+if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
+  if (process.argv[2] === '--cho-chup') await mapNgoai(doc('ban-giao/greybox-web/greybox-map.json'));
+  if (process.argv[2] === '--cho-chup') console.log(JSON.stringify(Object.fromEntries(Object.entries(NGOAI).map(([k, { tam, co }]) => [k, [...tam, co]]))));
+  else for (const ma of process.argv.slice(2)) await sinh(ma);
+}
