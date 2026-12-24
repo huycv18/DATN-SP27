@@ -1,5 +1,5 @@
 """Khung tro chuyen ban 3: net phan nhu man Cai dat, nen toi khi dang noi (ART-86).
-python -X utf8 -I dung_v3.py gen/<nen>.png gen/<mieng>.png -> thoai-v3.png, thoai-trang-thai-v3.png, thoai-v4.png (them vet phan len nguoi)"""
+python -X utf8 -I dung_v3.py gen/<nen>.png gen/<mieng>.png -> thoai-v3.png, thoai-v4.png, thoai-trang-thai-v4.png (them vet phan len nguoi)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -98,5 +98,5 @@ if __name__ == "__main__":
     d = ImageDraw.Draw(to)
     for i, (ma, ten) in enumerate((("VO_ING_01", "Nút Tiếp"), ("VO_ING_07", "Mặt Bực, nút Xong"))):
         d.text((12 + i * 954, 30), f"{ma}: {ten}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
-        to.paste(man(nen, ma, mieng).resize((942, 530), Image.LANCZOS), (12 + i * 954, 56))
-    to.save(O / "thoai-trang-thai-v3.png")
+        to.paste(man(nen, ma, mieng, phan=True).resize((942, 530), Image.LANCZOS), (12 + i * 954, 56))
+    to.save(O / "thoai-trang-thai-v4.png")

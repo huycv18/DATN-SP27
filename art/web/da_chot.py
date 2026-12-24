@@ -5,8 +5,14 @@ from PIL import Image
 
 O = Path(__file__).parent
 C = O.parent / "C/16-concept-art-v2"
-N, G, D = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/"
+N, G, D, U = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/", "../08-ui-art/"
 NHOM = [
+    ("giao-dien", "Giao diện", [
+        ("rong", "Chốt 01: Màn Cài đặt", "Khung nét phấn, nền Khoang liên lạc phóng to và làm tối.", U + "cai-dat/cai-dat-v5.png"),
+        ("rong", "Chốt 02: Khung trò chuyện, Ingrid ở Xưởng", "Nền tối đi khi đang nói. Viền và vệt phấn trên người, mặt giữ sạch.", U + "hop-thoai/thoai-v4.png"),
+        ("", "Cài đặt, năm thẻ", "", U + "cai-dat/cai-dat-cac-the-v5.png"),
+        ("", "Khung trò chuyện, hai câu khác", "", U + "hop-thoai/thoai-trang-thai-v4.png"),
+    ]),
     ("ca-dan", "Cả dàn", [("rong", "So cỡ chung", "Người và quái cùng một tỉ lệ.", "so-co-chung.png")]),
     ("nhan-vat-chinh", "Nhân vật chính", [
         ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),
@@ -48,6 +54,7 @@ NHOM = [
     ]),
 ]
 CHUA = [
+    ("Cài đặt: thẻ Hình ảnh, mục Ngôn ngữ", "GDD: chưa có. Đã vẽ: có"),
     ("Màu phe The Wardens", "GDD: trắng xương. Đã vẽ: tông tối xanh tím, nhấn lục"),
     ("Áo Maro lúc cải trang", "GDD: xám. Đã vẽ: mận chín"),
     ("Chiều cao Maro lộ mặt", "GDD: 2,00 u. Đã vẽ: 1,80 u"),
@@ -75,7 +82,7 @@ bang = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CHUA)
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Novent - Hình đã chốt</title>{css}</head><body><main>
 <h1>The Novent - Hình đã chốt</h1>
-<p class="mute">Cập nhật 2026-12-24. Concept vẽ bằng AI, chưa phải hình cuối trong game.</p>
+<p class="mute">Cập nhật 2026-12-25. Concept vẽ bằng AI, chưa phải hình cuối trong game.</p>
 <nav>{nav}</nav>{than}
 <h2 id="con-lai">Chờ Huy duyệt, vì khác GDD</h2><div class="scroll"><table><tr><th>Phần</th><th>Khác ở đâu</th></tr>{bang}</table></div>
 </main></body></html>''', encoding="utf-8")

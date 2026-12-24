@@ -107,12 +107,15 @@ def main():
             time.sleep(30)
     for lan in range(3):  # giờ mở lại chỉ là ước chừng, còn báo hết lượt thì đợi 10 phút thử lại
         het_luot.clear(); xong[str(T1)].clear()
-        with ThreadPoolExecutor(4) as ex:  # việc chờ T1 xếp sau T1 nên không kẹt
+        with ThreadPoolExecutor(2) as ex:  # việc chờ T1 xếp sau T1 nên không kẹt
             kq = list(ex.map(ve, VIEC))
         noi(str(kq))
-        if not het_luot.is_set():
+        if het_luot.is_set():
+            time.sleep(600)
+        elif any(k == "hỏng" for _, k in kq):
+            time.sleep(20)
+        else:
             break
-        time.sleep(600)
     sys.exit(any(k not in ("xong", "đã có") for _, k in kq))
 
 
