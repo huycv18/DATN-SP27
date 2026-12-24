@@ -163,3 +163,10 @@ Chỉ bằng code trong `thuong_tich_v2.py`, không sinh ảnh.
 - Arc Eel: mào ép về chân mào (còn 55% rồi 24%), đầu gục 20 rồi 40 độ quanh cổ, độ cong thân còn 84% rồi 66% (uốn theo đường giữa thân, giữ nguyên bề dày). Vây là lớp cứng, không uốn. Trong tờ có thêm bản tô đen cạnh mỗi mức.
 - Vết nứt: mảnh đi khoảng một nửa, thuôn hai đầu, chạy song song mép thân, gặp chỗ quẹo gắt thì dừng.
 - Còn lỗi: ở mức Nặng, mào ép mỏng nên đường khâu và dấu chữ thập trên mào mất nét. Phóng to thấy mép thân Arc Eel đã uốn hơi gợn ở vài chỗ. Cỡ thật vết nứt gần như không thấy, mức thương tích đọc nhờ dáng và màu. Đây là biến dạng ảnh để chốt ý, asset cuối nên rig xương.
+
+## Bản 3: Skitter Ray và Driftmoth chết - 2026-12-24
+
+Ảnh AI, concept, chưa duyệt. Tờ: `trang-thai-{skitter-ray,driftmoth}-v3.png`, dáng ở `v2/*-b3.png`. Bản 2 giữ nguyên. Nhãn tờ Sting Krill và Arc Eel đổi thành duyệt 2026-12-24.
+
+- Khung Ray uốn từ `v2/skitter-ray-thuong.png` (`khung_b3.py`). Sinh: Ray 2 lượt (`v1` tê liệt và chết, `v2` bị bắt), Driftmoth 1 lượt. Gốc đuôi ô bị bắt nối bằng code (`noi_duoi.py`), phóng to còn thấy một mấu nhỏ ở chỗ nối.
+- Icon SMP-111, 112 vẫn là dáng cũ. Mức thương tích bản 3 chưa làm.

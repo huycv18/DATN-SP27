@@ -28,6 +28,11 @@ Người dùng đã chốt tư thế. Hình sửa chưa duyệt. Dáng mẫu c�
 - Đầu Niamh khoảng 1/8,5, chưa tới 1/10. Không thu bằng code.
 - Khối tóc khá phẳng và cứng ở đoạn dưới.
 
+## Sửa tiếp sau đợt 13:20 (bản đang trình)
+
+- Việt: `gen/viet-vac-v6.png`, bỏ túi và găng trên đùi (`viet-botui-1`, chỉ vùng đùi). Khác hình đã chốt: dáng cũ vẫn còn túi.
+- Niamh: `gen/niamh-v7-1.png`, một lượt từ `v6b-1`: khối giáp ngực và hông đầy hơn, đầu nhỏ hơn chút. Tóc dưới vai vẫn còn phẳng.
+
 ## Bốn dáng phác (đã thôi dùng)
 
 | Tờ | Nội dung | Nghiêng về |

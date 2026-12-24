@@ -11,11 +11,11 @@ O = Path(__file__).resolve().parent
 sys.path.insert(0, str(O))
 import ghep_dang_chinh as g  # noqa: E402
 
-NIAMH = "niamh-v6b-1"
+NIAMH = "niamh-v7-1"
 
 viet, _, _, linh = g.nguoi_cu()
 ingrid = g.v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A")
-moi = g.moi("viet", "viet-vac-v5", .87)  # .87: đỉnh tóc tới đế giày so với hình chốt
+moi = g.moi("viet", "viet-vac-v6", .87)  # .87: đỉnh tóc tới đế giày so với hình chốt
 niamh = g.moi("niamh", NIAMH, 1.0)
 gx, v2 = g.gx, g.v2
 cam = (242, 107, 29)
