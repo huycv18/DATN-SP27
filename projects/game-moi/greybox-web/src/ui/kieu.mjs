@@ -50,6 +50,10 @@ export const KIEU = `
   background:var(--ui-o);border:var(--ui-co-vien) solid var(--ui-vien);border-radius:var(--ui-co-bo)}
 .ui-the .hinh,.ui-the-nut .hinh{min-height:104px;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;
   border-radius:8px;background:var(--ui-vien);overflow-wrap:anywhere}
+.ui-the .hinh,.ui-the-nut .hinh{flex-direction:column;gap:4px;background:var(--ui-panel)}
+.ui-icon{width:40px;height:40px;object-fit:contain;flex:none}
+.ui-icon-to{width:88px;height:88px;object-fit:contain}
+.ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}
 .ui-the .phu,.ui-the-nut .phu{color:var(--ui-chu-phu);font-size:var(--ui-co-phu)}
@@ -129,6 +133,8 @@ export const KIEU = `
 .ui-hud-so .so span{font-size:34px;color:var(--ui-hud-phu)}
 .ui-hud-binh{width:320px;display:flex;gap:14px;align-items:center}
 .ui-hud-icon{display:inline-flex;width:44px;height:40px;flex:none}
+.ui-hud-slot img.ui-hud-icon{width:76px;height:60px;object-fit:contain}
+.ui-o-tb .ui-icon{width:56px;height:48px}
 .ui-hud-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:5}
 .ui-hud-canh{font-size:30px}
 .ui-hud-canh.muc25,.ui-hud-canh.muc10{font-size:36px;font-weight:700;text-transform:uppercase}
@@ -197,6 +203,7 @@ export const KIEU = `
 .ui-cargo .ui-luoi{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .ui-cargo .ui-the-nut{padding:2px;gap:4px}
 .ui-cargo .ui-the-nut .hinh{padding:2px;line-height:1.2}
+.ui-cargo .ui-icon-to{width:64px;height:64px}
 .ui-cargo .ui-the-nut .duoi{justify-content:center;gap:0 6px}
 .ui-cargo-day{display:flex;align-items:center;gap:16px;border-top:var(--ui-co-vien) solid var(--ui-vien);padding-top:16px}
 .ui-cargo-day .mon{flex:1;min-width:0}

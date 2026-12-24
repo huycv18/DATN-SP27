@@ -8,6 +8,9 @@ import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
+import { napHinhVat } from './ui/hinh-vat.mjs';
+import { nameOf } from './render/nhan.mjs';
+import { LOAI } from './game/so-tam.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
@@ -65,7 +68,10 @@ async function main() {
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
   const loading = getJson('anh/bang-anh.json')
-    .then((table) => images.load(table))
+    .then((table) => {
+      napHinhVat(table.icons, (ma) => nameOf(ctx, ma), LOAI);
+      return images.load(table);
+    })
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
   await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });

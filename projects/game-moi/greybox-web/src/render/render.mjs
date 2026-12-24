@@ -23,6 +23,7 @@ import { createSights } from './moc-nhin.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
+import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
@@ -175,7 +176,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return out;
   }
 
-  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false }) {
+  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
     if (!entry && !trims.length) return { box: block, draw: () => { draw(); extras?.(); } };
@@ -192,7 +193,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     } else if (entry) {
       const picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
-      body = () => painter.sprite(cam, entry.img, picture, alpha, imageMode() !== 'tron');
+      body = () => painter.sprite(cam, entry.img, picture, alpha, imageMode() !== 'tron', song ?? undefined);
     }
     for (const t of trims) box = union(box, t.box);
     return {
@@ -217,6 +218,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let cache = null;
   const arrows = createArrows();
   const streaks = createStreaks();
+  const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
+  let giat = 0; // độ giật của dụng cụ khung này
+  const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
+  const huongCu = new Map(); // id con vật -> đang lật hay không
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
@@ -419,7 +424,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1 })) return;
+    const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
+    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
+    const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
+    if (quayLung) cam_();
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0 })) { if (!quayLung) cam_(); return; }
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
     const r = pl.radius;
@@ -429,7 +438,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   // Chỉ hiện khi đang dùng trang bị, bình thường đã có dấu ngắm ở con trỏ.
   function aimLine(cam, pl) {
-    if (!pl.aiming) return;
+    if (!pl.aiming || (ctx.game && findImage([`hold:${dungCuCam(ctx)}`]))) return; // cầm dụng cụ thì chính nó chỉ hướng
     const fx = pl.faceX ?? 1;
     const fz = pl.faceZ ?? 0;
     const len = Math.hypot(fx, fz) || 1;
@@ -524,12 +533,24 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (cr.attack.shape !== 'circle') return 'attack';
       return findImage(keys, { state: 'attack2' })?.state === 'attack2' ? 'attack2' : 'alert';
     };
+    // Lật theo hướng nhìn trên màn (hình gốc quay sang trái), có khoảng lì để không lật qua lật lại.
+    const songOf = (cr) => {
+      const a = (cr.faceDeg * Math.PI) / 180;
+      const phai = P.side(Math.cos(a), Math.sin(a));
+      if (Math.abs(phai) > 0.25) huongCu.set(cr.id, phai > 0);
+      const cu = mauCu.get(cr.id);
+      if (!cu || cr.hp > cu.hp) mauCu.set(cr.id, { hp: cr.hp, luc: -1 });
+      else if (cr.hp < cu.hp) mauCu.set(cr.id, { hp: cr.hp, luc: time });
+      const t = time - (mauCu.get(cr.id).luc);
+      return { nhip: nhipLoai(cr, time, giamChuyenDong()), lat: !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
+    };
     const addCreature = (cr) => {
       const keys = [cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
       const h = creatureHeight(cr) + FLY;
       const look = dress(cam, keys, {
         x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: poseOf(cr, keys),
+        song: cr.part ? null : songOf(cr),
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       add(poly, h, look.image ? () => { look.draw(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
@@ -621,7 +642,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (cr.part !== 'anchor') casters.push({ id: cr.id, x: cr.x, z: cr.z, width: cr.radius * 2 });
         addCreature(cr);
       }
-      for (const drop of dropsHere()) add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop));
+      for (const drop of dropsHere()) add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, time));
     }
     for (const prop of map.props ?? []) {
       if (prop.collides) continue; // đã vẽ cùng vật rắn
@@ -803,6 +824,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         ctx.render.stats.drawMs = performance.now() - started;
         return;
       }
+      giat = dungCu.nhip(time);
       const c = mapCache();
       followAngle(c, cam.dragging);
       sky(cam, time);
@@ -909,7 +931,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       if (ctx.game && c.map) {
         drawAttackOutline(g, cam, attacks);
-        drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, pl, ctx.gear?.mining?.nodeId);
+        drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
+        dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
         else drawNames(cam, c.map, pl);
         drawCreatureMarks(g, cam, ctx.creatures ?? [], ctx.boss);

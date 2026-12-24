@@ -12,7 +12,7 @@ export const isNear = (player, o) => !!player && Math.hypot(o.x - player.x, o.z 
 const NODE_NAMES = {
   'SLV-101': 'Mảnh vỡ trôi',
   'SLV-102': 'Mạch quặng sắt',
-  'SLV-103': 'Khối băng trôi',
+  'SLV-103': 'Tảng băng trôi',
   'SLV-104': 'Hòm kỹ thuật vỡ',
   'SLV-105': 'Tấm vỏ lớn',
 };

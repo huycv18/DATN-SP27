@@ -4,6 +4,9 @@ import { MAU, shade } from './mau.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
+import { glow } from './dem.mjs';
+import { dauDungCu } from './dung-cu.mjs';
+import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 export const SPECIES = {
   'DL-G01': { name: 'Driftmoth', color: '#C9A0F0', height: 0.35 },
@@ -100,11 +103,10 @@ export function drawCreature(g, cam, c, time) {
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
 }
 
-// Con vật vẽ bằng ảnh: viền đỏ lúc ra đòn và dấu chỉ hướng vẫn đè lên như khối. Ảnh không lật theo hướng (sáng sẽ sai phía).
+// Con vật vẽ bằng ảnh: thêm viền đỏ lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
 export function drawCreatureCue(g, cam, c) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
   if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
-  if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + creatureHeight(c));
 }
 
 function drawFacing(g, cam, c, top) {
@@ -181,7 +183,7 @@ export function drawBeam(g, cam, player, beam, creatures, time) {
   const c = creatures.find((o) => o.id === beam.targetId);
   if (!c || !player) return;
   const slip = beam.state === 'slipping';
-  const a = cam.toScreen(player.x, player.z, 0.6);
+  const a = dauDungCu(cam, player);
   const b = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
   g.lineCap = 'round';
   g.setLineDash(slip ? [8, 10] : [22, 6]);
@@ -200,8 +202,16 @@ export const dropLabel = (drop) => (drop.specimen
   ? `${(SPECIES[drop.specimen.speciesId] ?? UNKNOWN).name}${drop.specimen.live ? '' : ' (chết)'}`
   : `${drop.stack.itemId} x${drop.stack.qty}`);
 
-// Đồ rơi: phế liệu là khối vuông nhỏ, mẫu vật là khối tròn màu loài, mẫu chết thì tối.
-export function drawDrop(g, cam, drop) {
+// Đồ rơi: icon của món, dập dềnh trên quầng sáng nhỏ. Chưa có icon thì phế liệu là khối vuông, mẫu vật là khối tròn màu loài.
+export function drawDrop(g, cam, drop, time = 0) {
+  const img = anhVat(drop.specimen ? maMau(drop.specimen.speciesId, drop.specimen.live) : drop.stack.itemId);
+  if (img) {
+    const p = cam.toScreen(drop.x, drop.z, 0.3 + Math.sin(time * 2.4 + drop.x) * 0.05);
+    const s = 0.62 * 108 * cam.scale();
+    glow(g, cam, drop.x, drop.z, 0.32, '#D8E070', 0.1);
+    g.drawImage(img, p.x - s / 2, p.y - s / 2, s, s);
+    return;
+  }
   if (drop.specimen) {
     const color = (SPECIES[drop.specimen.speciesId] ?? UNKNOWN).color;
     cylinder(g, cam, drop.x, drop.z, 0.22, 0.2, drop.specimen.live ? color : shade(color, 0.5));
@@ -215,20 +225,11 @@ export function drawDropLabel(g, cam, drop, text = dropLabel(drop)) {
   tag(g, text, p.x, p.y - 18, '#D8E070', 13);
 }
 
-// Độ bền node: chỉ hiện khi đã mẻ. Đang khoan thì thêm tia từ người tới node.
-export function drawNodeWear(g, cam, nodes, height, player, miningId) {
+// Độ bền node: chỉ hiện khi đã mẻ hoặc đang khoan. Tia và tia lửa ở dung-cu.mjs.
+export function drawNodeWear(g, cam, nodes, height, miningId) {
   for (const n of nodes) {
     if (n.done) continue;
     const mining = n.id === miningId;
-    if (mining && player) {
-      const a = cam.toScreen(player.x, player.z, 0.6);
-      const b = cam.toScreen(n.x, n.z, height / 2);
-      for (const [color, width] of [[MAU.ink, 6], ['#FFE65A', 2.5]]) {
-        g.strokeStyle = color;
-        g.lineWidth = width;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-      }
-    }
     if (n.maxDurability > 0 && (mining || n.durability < n.maxDurability)) {
       const top = cam.toScreen(n.x, n.z, height);
       // Cao hơn mặt trên của khối node, màu cam để không lẫn với khối vàng.

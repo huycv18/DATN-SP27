@@ -1,0 +1,49 @@
+// Icon vật phẩm cho mọi màn và cho đồ rơi trong cảnh. Bảng file lấy từ anh/bang-anh.json (icons), nạp một lần lúc mở trang.
+// shortcut: màn chỉ có tên hiển thị nên tra icon theo tên. Hai món trùng tên thì lẫn icon, lúc đó cho mô hình mang mã vật.
+const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
+const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
+let file = {}; // mã -> đường dẫn
+let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
+const anh = new Map();
+
+/** icons: { mã: file }. tenCua(mã): tên hiển thị hoặc null. loai: { mã loài: tên }. */
+export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
+  file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, `anh/${f}`]));
+  theoTen = new Map();
+  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten) theoTen.set(ten, ma); }
+  for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
+  for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
+}
+
+/** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
+export function maTheoTen(ten, chet = false) {
+  if (typeof ten !== 'string' || !theoTen.size) return null;
+  const mat = chet || /✕|chết/.test(ten);
+  let t = ten.replace(/^(?:[◆+]\s*)?(?:\d+\s+)?/, '').trim();
+  for (;;) {
+    const ma = (mat && theoTen.get(`✕${t}`)) || theoTen.get(t);
+    if (ma) return ma;
+    const gon = t.replace(/\s*(?:x\d+|\([^)]*\)|\d?[★☆✕][^ ]*|\d sao|sống|chết|Chết)$/, '').trim();
+    if (gon === t || !gon) return null;
+    t = gon;
+  }
+}
+
+export const maMau = (loai, song) => (song ? MAU_SONG : MAU_CHET)[loai] ?? null;
+
+/** Phần tử <img> của món, null khi chưa có hình (chỗ gọi giữ chữ như cũ). Tên đứng cạnh nên hình không cần đọc lại. */
+export function hinhVat(ten, lop = 'ui-icon', chet = false) {
+  const f = file[maTheoTen(ten, chet)];
+  if (!f) return null;
+  const e = document.createElement('img');
+  Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
+  return e;
+}
+
+/** Hình để vẽ lên canvas. Chưa tải xong thì trả null, chỗ gọi vẽ khối. */
+export function anhVat(ma) {
+  if (!file[ma] || typeof Image === 'undefined') return null;
+  let i = anh.get(ma);
+  if (!i) { anh.set(ma, i = new Image()); i.src = file[ma]; }
+  return i.complete && i.naturalWidth ? i : null;
+}

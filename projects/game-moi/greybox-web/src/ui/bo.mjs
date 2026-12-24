@@ -1,6 +1,7 @@
 // Bộ khung chung (GIAO-DIEN.md). Mỗi hàm trả một phần tử DOM. Màn chỉ dùng các hàm này,
 // thiếu gì thì thêm ở đây, không chép riêng.
 import { MAU } from './mau.mjs';
+import { hinhVat } from './hinh-vat.mjs';
 
 /** el('div', 'lop', 'chữ' | phần tử | mảng). Con null hay false thì bỏ. */
 export function el(the, lop, con) {
@@ -34,9 +35,10 @@ export function man({ ten, phu, phai, than, chan }) {
 
 /** rong: bề rộng cố định tính bằng px thiết kế, bỏ trống thì giãn đều. */
 export function panel({ ten, phu, con, rong, khoa }) {
+  const hinh = hinhVat(ten, 'ui-icon-to'); // bảng chi tiết của một món thì có hình to cạnh tên
   const than = el('div', 'ui-panel-than', con);
   than.dataset.cuon = khoa ?? ten ?? 'panel';
-  const e = el('section', 'ui-panel', [ten && el('h2', null, ten), phu && el('div', 'ui-phu', phu), than]);
+  const e = el('section', 'ui-panel', [ten && (hinh ? el('h2', 'ui-kem-icon', [hinh, ten]) : el('h2', null, ten)), phu && el('div', 'ui-phu', phu), than]);
   if (rong) e.style.flex = `0 0 ${rong}px`;
   return e;
 }
@@ -55,7 +57,10 @@ export function nut({ chu, phim: p, phimTat, chinh, nguy, chon, tat, lyDo, lam, 
 const DAU = { dat: '✓ ', thieu: '✕ ' }; // đủ, thiếu: không chỉ dựa vào màu
 
 export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
-  const con = [el('span', null, nhan), giaTri !== undefined && el('span', 'gia-tri', [DAU[muc], giaTri])];
+  // Tên món ở bên nào thì hình đứng cạnh tên bên đó.
+  const icon = hinhVat(nhan);
+  const iconPhai = icon ? null : hinhVat(giaTri);
+  const con = [icon ? el('span', 'ui-kem-icon', [icon, nhan]) : el('span', null, nhan), iconPhai ? el('span', 'gia-tri ui-kem-icon', [iconPhai, DAU[muc], giaTri]) : giaTri !== undefined && el('span', 'gia-tri', [DAU[muc], giaTri])];
   const lop = `${muc ? ` ${muc}` : ''}${chon ? ' dang-chon' : ''}`;
   if (!lam) return el('div', `ui-hang${lop}`, con);
   const b = nutBam(`ui-hang-nut${lop}`, con, khoa ?? String(nhan));
@@ -68,11 +73,11 @@ export const trong = (chu) => el('div', 'ui-trong', chu);
 
 export const saoChu = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
 
-/** Thẻ vật phẩm. Chỗ hình là ô màu kèm tên, chờ Art. sao: 1 đến 3. */
+/** Thẻ vật phẩm: icon kèm tên, chưa có icon thì chỉ có tên. sao: 1 đến 3. */
 export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa }) {
   const lop = `${hiem ? ' hiem' : ''}${chet ? ' chet' : ''}${chon ? ' dang-chon' : ''}`;
   const con = [
-    el('span', 'hinh', ten),
+    el('span', 'hinh', [hinhVat(ten, 'ui-icon-to', chet), ten]),
     el('span', 'duoi', [
       el('span', 'so', soLuong),
       sao ? el('span', null, saoChu(sao)) : null,
@@ -109,7 +114,7 @@ export function thanh({ nhan, giaTri, toiDa, mau = 'chu', chu }) {
 export function oTrangBi({ phim: p, ten, dan, dangCam }) {
   const het = dan === 0;
   return el('div', `ui-o-tb${dangCam ? ' cam' : ''}${het ? ' het' : ''}`, [
-    phim(p), el('span', 'ten', ten ?? 'Trống'),
+    phim(p), hinhVat(ten), el('span', 'ten', ten ?? 'Trống'),
     dan === null || dan === undefined ? null : el('span', 'dan', het ? 'Hết đạn' : `Đạn ${dan}`),
   ]);
 }

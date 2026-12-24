@@ -8,6 +8,7 @@ import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
+import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 
 const PORT_SIZE = 7.5; // cỡ khung cố định, không theo Camera.Size hay cỡ người chơi chỉnh: đủ ba tàu và thẻ đơn cạnh tàu
@@ -63,6 +64,15 @@ function floor(g, cam, half) {
 
 // Một món hàng: khối nhỏ cùng màu với hình món ở thẻ đơn, mẫu chết thì tối.
 function goods(g, cam, p, key, lift) {
+  const img = anhVat(parseKey(key).productId);
+  if (img) {
+    const q = cam.toScreen(p.x, p.z, lift + 0.2);
+    const s = 0.75 * 108 * cam.scale();
+    g.globalAlpha = parseKey(key).star === 0 ? 0.6 : 1;
+    g.drawImage(img, q.x - s / 2, q.y - s / 2, s, s);
+    g.globalAlpha = 1;
+    return;
+  }
   const color = hinhMon(key).mau;
   prism(g, cam, box(p.x, p.z, 0.4, 0.4), 0.3, parseKey(key).star === 0 ? shade(color, 0.45) : color, { y0: lift });
 }

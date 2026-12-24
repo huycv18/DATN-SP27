@@ -223,6 +223,8 @@ Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `Ci
 | `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
 | `L2:outer_belt_near`, `_mid`, `_far` | Bộ nền của từng khu, L3 và L0 dùng chung. Hình có `asIs` không qua bộ lọc màu của lớp |
 | Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
+| `icons` (ngoài `images`) | Icon theo mã món, nạp ở `src/ui/hinh-vat.mjs`. Màn tra theo tên hiển thị, đồ rơi và thẻ đơn ở cảng tra theo mã |
+| `hold:TOL-601` tới `hold:TOL-606` | Dụng cụ trên tay, hình gốc quay sang trái. Tia, tia lửa, mảnh văng ở `src/render/dung-cu.mjs` |
 | Driftlife, `state` `attack`, `attack2` | Chỉ hiện lúc báo trước. `attack2` là đòn vùng (Arc Eel phóng điện), chưa có hình thì dùng `alert` |
 
 `formula` trong bảng lấy từ `anh/cong-thuc-than.json`. Có `formula.hull` thì hộp loại `Wreck`, `cluster`, `bank`, `keel` vẽ thành thân tàu vỡ (`src/render/than.mjs`): gờ vát, viền mực, đường ghép tấm, đầu gãy. Vật va chạm vẫn là hộp cũ. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.

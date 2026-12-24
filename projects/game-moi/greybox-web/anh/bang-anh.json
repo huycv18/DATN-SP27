@@ -847,6 +847,55 @@
     "d": 0.8
    }
   },
+  "TOL-601": {
+   "file": "tam-concept/B/TOL-601.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai"
+  },
+  "TOL-602": {
+   "file": "tam-concept/B/TOL-602.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 29,
+   "huong": "trai"
+  },
+  "TOL-603": {
+   "file": "tam-concept/B/TOL-603.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 39,
+   "huong": "trai"
+  },
+  "TOL-604": {
+   "file": "tam-concept/B/TOL-604.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 22,
+   "huong": "trai"
+  },
+  "TOL-605": {
+   "file": "tam-concept/B/TOL-605.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai"
+  },
+  "TOL-606": {
+   "file": "tam-concept/B/TOL-606.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 19,
+   "huong": "trai"
+  },
+  "TOL-401": {
+   "file": "tam-concept/B/TOL-401.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 79,
+   "huong": "trai"
+  },
   "DL-G01_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G01_drift.webp",
@@ -1353,7 +1402,83 @@
   ],
   "SLV-112": [
    "SLV-112"
+  ],
+  "hold:TOL-601": [
+   "TOL-601"
+  ],
+  "hold:TOL-602": [
+   "TOL-602"
+  ],
+  "hold:TOL-603": [
+   "TOL-603"
+  ],
+  "hold:TOL-604": [
+   "TOL-604"
+  ],
+  "hold:TOL-605": [
+   "TOL-605"
+  ],
+  "hold:TOL-606": [
+   "TOL-606"
+  ],
+  "hold:TOL-401": [
+   "TOL-401"
   ]
+ },
+ "icons": {
+  "BNG-101": "tam-concept/B/BNG-101.webp",
+  "BPR-111": "tam-concept/B/BPR-111.webp",
+  "BPR-112": "tam-concept/B/BPR-112.webp",
+  "CGO-101": "tam-concept/B/CGO-101.webp",
+  "CGO-102": "tam-concept/B/CGO-102.webp",
+  "CGO-103": "tam-concept/B/CGO-103.webp",
+  "CGO-104": "tam-concept/B/CGO-104.webp",
+  "CGO-109": "tam-concept/B/CGO-109.webp",
+  "CGO-113": "tam-concept/B/CGO-113.webp",
+  "CGO-151": "tam-concept/B/CGO-151.webp",
+  "CGO-152": "tam-concept/B/CGO-152.webp",
+  "CGO-153": "tam-concept/B/CGO-153.webp",
+  "CGO-154": "tam-concept/B/CGO-154.webp",
+  "COM-101": "tam-concept/B/COM-101.webp",
+  "COM-102": "tam-concept/B/COM-102.webp",
+  "COM-103": "tam-concept/B/COM-103.webp",
+  "COM-104": "tam-concept/B/COM-104.webp",
+  "COM-105": "tam-concept/B/COM-105.webp",
+  "CON-101": "tam-concept/B/CON-101.webp",
+  "ENG-101": "tam-concept/B/ENG-101.webp",
+  "LIV-111": "tam-concept/B/LIV-111.webp",
+  "LIV-112": "tam-concept/B/LIV-112.webp",
+  "LIV-113": "tam-concept/B/LIV-113.webp",
+  "LIV-114": "tam-concept/B/LIV-114.webp",
+  "RES-101": "tam-concept/B/RES-101.webp",
+  "RES-102": "tam-concept/B/RES-102.webp",
+  "RES-103": "tam-concept/B/RES-103.webp",
+  "RES-104": "tam-concept/B/RES-104.webp",
+  "RES-105": "tam-concept/B/RES-105.webp",
+  "RES-106": "tam-concept/B/RES-106.webp",
+  "SLV-101": "tam-concept/B/SLV-101_icon.webp",
+  "SLV-102": "tam-concept/B/SLV-102_icon.webp",
+  "SLV-103": "tam-concept/B/SLV-103_icon.webp",
+  "SLV-104": "tam-concept/B/SLV-104_icon.webp",
+  "SLV-105": "tam-concept/B/SLV-105_icon.webp",
+  "SLV-111": "tam-concept/B/SLV-111_icon.webp",
+  "SLV-112": "tam-concept/B/SLV-112_icon.webp",
+  "SMP-111": "tam-concept/B/SMP-111.webp",
+  "SMP-112": "tam-concept/B/SMP-112.webp",
+  "SMP-113": "tam-concept/B/SMP-113.webp",
+  "SMP-114": "tam-concept/B/SMP-114.webp",
+  "SMP-191": "tam-concept/B/SMP-191.webp",
+  "STY-101": "tam-concept/B/STY-101.webp",
+  "STY-102": "tam-concept/B/STY-102.webp",
+  "STY-111": "tam-concept/B/STY-111.webp",
+  "STY-601": "tam-concept/B/STY-601.webp",
+  "TOL-601": "tam-concept/B/TOL-601_icon.webp",
+  "TOL-602": "tam-concept/B/TOL-602_icon.webp",
+  "TOL-603": "tam-concept/B/TOL-603_icon.webp",
+  "TOL-604": "tam-concept/B/TOL-604_icon.webp",
+  "TOL-605": "tam-concept/B/TOL-605_icon.webp",
+  "TOL-606": "tam-concept/B/TOL-606_icon.webp",
+  "TOL-401": "tam-concept/B/TOL-401_icon.webp"
  },
  "trimSpacing": 3,
  "formula": {

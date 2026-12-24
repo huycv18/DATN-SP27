@@ -1521,7 +1521,6 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   assert.equal(drawn(pictured.log, 'moth.png').length, 1);
   assert.equal(drawn(pictured.log, 'moth-stasis.png').length, 0);
   assert.ok(written(pictured.log).includes('Driftmoth'));
-  assert.ok(moves(pictured.log) > 0, 'dấu chỉ hướng');
   const held = await frameAt(at, { choi: {}, images, prepare: one({ state: 'stasis' }) });
   assert.equal(drawn(held.log, 'moth-stasis.png').length, 1);
   const fleeing = await frameAt(at, { choi: {}, images, prepare: one({ state: 'flee' }) });

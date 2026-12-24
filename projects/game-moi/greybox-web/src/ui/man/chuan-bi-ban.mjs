@@ -2,6 +2,7 @@
 //   moHinh(ctx, ui) -> mô hình | dung(mo, lam) | thaoTac({ ctx, ui, doi, lam }) -> lam cho dung
 //   ui = { menu: { key: số suất }, hoiMo, loi } do chỗ gọi giữ. menuDau(ctx) là menu lúc mới vào màn.
 import { el, man, panel, nut, hang, chinhSo, trong, xacNhan } from '../bo.mjs';
+import { hinhVat } from '../hinh-vat.mjs';
 import { chanNut } from './chung.mjs';
 import * as game from '../../game/index.mjs';
 import { products, planMenu, price, productName, parseKey, stageOf } from '../../trade/menu.mjs';
@@ -95,7 +96,7 @@ export function dung(mo, lam = {}) {
       panel({
         ten: 'Sản phẩm', khoa: 'san-pham',
         con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : mo.ho.map((h) => [
-          el('div', 'ui-muc', h.ten),
+          el('div', 'ui-muc ui-kem-icon', [hinhVat(h.ten), h.ten]),
           h.hang.map((s) => hang({ nhan: s.ten, giaTri: s.gia, chon: s.chon, khoa: `sp:${s.key}`, lam: s.khoa ? undefined : () => lam.themMon?.(s.key) })),
         ]),
       }),
@@ -105,7 +106,7 @@ export function dung(mo, lam = {}) {
           mo.day && el('div', 'ui-phu', mo.day),
           !mo.menu.length && trong('Chọn một sản phẩm bên trái'),
           mo.menu.map((m) => el('div', 'ui-mon', [
-            el('div', 'ten', [m.ten, ' ', m.cap === 'Thường' ? null : m.cap]),
+            el('div', 'ten ui-kem-icon', [hinhVat(m.ten), m.ten, ' ', m.cap === 'Thường' ? null : m.cap]),
             m.coDinh ? el('div', null, 'Số lượng 1') : el('div', 'nut-mon', [
               chinhSo({ giaTri: m.n, min: 1, max: m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` }),
               nut({ chu: `Lấy cả ${m.max}`, khoa: `het:${m.key}`, lam: () => lam.datSuat?.(m.key, m.max) }),

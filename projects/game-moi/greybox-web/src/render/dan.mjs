@@ -127,15 +127,16 @@ export function createPainter(g, makeCanvas) {
 
   // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
   const rings = new Map();
-  function ringOf(img, pad) {
+  function ringOf(img, pad, mau = MAU.ink) {
     const byPad = rings.get(img) ?? rings.set(img, new Map()).get(img);
-    let canvas = byPad.get(pad);
+    const khoa = `${pad}|${mau}`;
+    let canvas = byPad.get(khoa);
     if (!canvas) {
-      byPad.set(pad, canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2));
+      byPad.set(khoa, canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2));
       const c = canvas.getContext('2d');
       for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
       c.globalCompositeOperation = 'source-in';
-      c.fillStyle = MAU.ink;
+      c.fillStyle = mau;
       c.fillRect(0, 0, canvas.width, canvas.height);
     }
     return canvas;
@@ -148,10 +149,35 @@ export function createPainter(g, makeCanvas) {
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
-    sprite(cam, img, box, alpha = 1, ringed = false) {
+    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn.
+    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0 } = {}) {
       const { k, X, Y } = place(cam);
       g.save();
       g.globalAlpha *= alpha;
+      if (nhip || lat || loe) {
+        const unit = (box.x1 - box.x0) / img.width;
+        const u = 108 * k;
+        const n = nhip ?? { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0 };
+        g.translate((X(box.x0) + X(box.x1)) / 2 + n.dx * u, (Y(box.y0) + Y(box.y1)) / 2 - n.dy * u);
+        g.rotate(n.xoay);
+        g.scale(n.sx * (lat ? -1 : 1), n.sy);
+        const dat = (anh, pad) => {
+          const [w, h] = [anh.width * unit * k, anh.height * unit * k];
+          if (!n.uon) { g.drawImage(anh, -w / 2, -h / 2, w, h); return; }
+          const lat_ = 14; // chẻ dọc thân, mỗi lát nhấp nhô lệch pha
+          for (let i = 0; i < lat_; i++) {
+            const [a, b] = [Math.floor((i * anh.width) / lat_), Math.floor(((i + 1) * anh.width) / lat_)];
+            const y = Math.sin(n.pha + ((a - pad) / img.width) * 6) * n.uon * u;
+            g.drawImage(anh, a, 0, b - a, anh.height, -w / 2 + a * unit * k, -h / 2 + y, (b - a) * unit * k + 0.6, h);
+          }
+        };
+        const pad = Math.max(1, Math.round(2 / unit));
+        if (ringed) dat(ringOf(img, pad), pad);
+        dat(tinted(img, night), 0);
+        if (loe) { g.globalAlpha *= loe; dat(ringOf(img, 0, '#FFFFFF'), 0); }
+        g.restore();
+        return;
+      }
       if (ringed) {
         const unit = (box.x1 - box.x0) / img.width; // đơn vị màn cơ sở cho 1 px ảnh
         const pad = Math.max(1, Math.round(2 / unit));

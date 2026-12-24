@@ -3,6 +3,7 @@
 //   moHinhHudUi(ctx, trang, giay, nho) -> mô hình | null   (null: không phải lúc bay)
 //   capNhatHud(ctx, trang, giay)        gọi mỗi khung hình từ src/tools/ve.mjs
 import { el, hinhDungCu } from './bo.mjs';
+import { hinhVat } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { lopChung } from './lop.mjs';
 import { moHinhHud, doNhay, khungBanDo } from '../tools/logic.mjs';
@@ -237,13 +238,13 @@ export function taoHud() {
       o.replaceChildren(...(mo.o ?? []).map((s) => {
         const het = s.dan === 0;
         return el('div', `ui-hud-slot ui-tam${s.dung ? ' cam' : ''}${het ? ' het' : ''}`, [
-          el('kbd', null, s.so), hinhDungCu(loaiDungCu(s.ten)), el('span', 'ten', s.ten ?? 'Trống'),
+          el('kbd', null, s.so), hinhVat(s.ten, 'ui-hud-icon') ?? hinhDungCu(loaiDungCu(s.ten)), el('span', 'ten', s.ten ?? 'Trống'),
           s.dan === null || s.dan === undefined ? null : el('span', null, het ? 'Hết đạn' : `Đạn ${s.dan}`),
         ]);
       }));
     }
     const n = mo.nhat.join('\n');
-    if (n !== nhatCu) { nhatCu = n; nhat.replaceChildren(...mo.nhat.map((s) => el('div', 'ui-hud-the ui-tam tl ray-r', s))); }
+    if (n !== nhatCu) { nhatCu = n; nhat.replaceChildren(...mo.nhat.map((s) => el('div', 'ui-hud-the ui-tam tl ray-r ui-kem-icon', [hinhVat(s), s]))); }
     nhat.hidden = mo.banDo;
     ket.hidden = !mo.ketThuc;
     if (mo.ketThuc && ket.dataset.chu !== mo.ketThuc) {

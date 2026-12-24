@@ -4,6 +4,7 @@ import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import * as thoai from '../data/thoai.mjs';
 import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
+import { anhVat } from '../ui/hinh-vat.mjs';
 
 const NGUY = MAU.nguy;
 const CANH = MAU.canhBao; // sắp kẹt mà chưa kẹt
@@ -181,6 +182,14 @@ function nen(g, x, y, w, h, vien = MAU.vien) {
 }
 
 export function veMon(g, x, y, r, key, chet = parseKey(key).star === 0) {
+  const img = anhVat(parseKey(key).productId);
+  if (img) {
+    g.globalAlpha = chet ? 0.55 : 1;
+    g.drawImage(img, x - r * 1.35, y - r * 1.35, r * 2.7, r * 2.7);
+    g.globalAlpha = 1;
+    if (chet) gachChet(g, x, y, r);
+    return;
+  }
   const h = hinhMon(key);
   const duong = (ds) => ds.forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r)));
   g.beginPath();
@@ -194,7 +203,9 @@ export function veMon(g, x, y, r, key, chet = parseKey(key).star === 0) {
   g.strokeStyle = MAU.nen;
   g.lineWidth = 2;
   g.stroke();
-  if (!chet) return;
+  if (chet) gachChet(g, x, y, r);
+}
+function gachChet(g, x, y, r) {
   g.strokeStyle = NGUY;
   g.lineWidth = 4;
   g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke();

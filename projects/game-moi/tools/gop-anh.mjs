@@ -28,6 +28,8 @@ for (const ten of Object.keys(images)) {
   const ma = /^(SLV-\d+)(_\w+)?$/.exec(ten)?.[1];
   if (ma) (use[ma] ??= []).includes(ten) || use[ma].push(ten);
 }
+// Dụng cụ trên tay.
+for (const ten of Object.keys(images)) if (/^TOL-\d+$/.test(ten)) use[`hold:${ten}`] = [ten];
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
 for (const lop of ['L0', 'L2', 'L3']) delete use[lop];
 // Hình chưa khóa nào trỏ tới thì để ngoài bảng, trang khỏi phải tải.
@@ -35,8 +37,7 @@ const dung = new Set(Object.values(use).flat());
 const cho = Object.keys(images).filter((t) => !dung.has(t));
 for (const t of cho) delete images[t];
 const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.json') : null;
-// icons chưa vào bảng: màn UI chưa đọc (đợt D2), đưa vào là bản Artifact phải tải thừa 53 file.
-const bang = { images, use, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
+const bang = { images, use, icons, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
 
 const loi = [];
 const file = new Set(Object.values(icons));

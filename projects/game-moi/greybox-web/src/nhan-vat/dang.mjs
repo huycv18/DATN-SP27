@@ -15,7 +15,7 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
     return { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -buoc * 0.7 - tay * 1.1, vaiT: buoc * 0.7 - tay * 1.1, khuyu: -0.15 - tay * 0.5, hongP: buoc, hongT: -buoc, goiP: Math.max(0, -buoc) * 1.2, goiT: Math.max(0, buoc) * 1.2, dang: 0, run: 0 };
   }
   const nhanh = pl.dashing ? 1 : gioi(v / 6, 0, 1);
-  const lamViec = pl.hold ? 1 : 0;
+  const lamViec = pl.hold || pl.aiming ? 1 : tay * 0.55; // tay: đang cầm dụng cụ
   const ngat = pl.mode === 'suffocating';
   const choang = pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0;
   // Đứng yên trong không gian thì thả lơ lửng: người trôi lên xuống, ngả chậm quanh, tay dang, chân co lệch nhau (Lead 2026-12-24).

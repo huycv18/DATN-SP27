@@ -9,7 +9,7 @@ export const MAU = {
 
   Wreck: '#8A8A9A', Asteroid: '#96877A', Hull: '#4A5A6A', Shatterline: '#5A4A3A',
   Door: '#B478FF', CinderWall: '#A0A8BA', CinderProp: '#C8873C', unknown: '#FF00FF',
-  player: '#FFFFFF', corridorLight: '170, 214, 255', buoy: '#FFD9A0',
+  player: '#FFFFFF', nodeShard: '#C9C2DC', corridorLight: '170, 214, 255', buoy: '#FFD9A0',
   node: '#F0D23C', creature: '#E65A5A', beacon: '#50DCFF', cache: '#5AE68C', cinder: '#B478FF',
   H01: '#FF8C28', H02: '#FFE65A', H03: '#3C96B4',
 };
