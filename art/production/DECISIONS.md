@@ -157,3 +157,4 @@
 | 2026-12-24 | Chiều cao, thay dòng trên (người dùng): "Thế cao hơn vai việt đi" | Niamh 0,94 u, Linh 0,97 u (điều hành chọn số). Việt 1,00, Ingrid 0,70 |
 | 2026-12-24 | **Tạm chốt phần quái** (người dùng: "tạm chốt vậy đã") | `C/16-concept-art-v2/driftlife/chinh/trang-thai-skitter-ray-v3.png`. Mức thương tích tạm chốt ý, hình đang vẽ lại. Mở đợt 2: Daskel, Maro |
 | 2026-12-24 | **Chốt mức thương tích của quái** (người dùng: "mức thương tích bản 3 ok chốt dc rui nè") | `C/16-concept-art-v2/driftlife/chinh/muc-thuong-tich-v3.png` |
+| 2026-12-24 | **Chốt tóc Niamh**, thay tóc của `niamh-v7-1` (người dùng: "ừa chốt tóc niamh bản này nhé") | `C/16-concept-art-v2/nhan-vat/chinh/gen/niamh-v10-1.png`: tóc dài qua gối đung đưa nhẹ, ôm lưng, đưa ra ở đùi rồi lượn vào lại, đuôi tỏa lọn mềm. Thay lời dặn cũ "thẳng đều tới cuối". Mặt, dáng, trang phục như bản đã chốt |

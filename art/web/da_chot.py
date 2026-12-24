@@ -9,7 +9,7 @@ N, G, D = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/"
 NHOM = [
     ("nhan-vat-chinh", "Nhân vật chính", [
         ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),
-        ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc thẳng dài qua gối.", N + "gen/niamh-v7-1.png"),
+        ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc dài qua gối, đung đưa nhẹ.", N + "gen/niamh-v10-1.png"),
     ]),
     ("npc", "NPC", [
         ("rong", "Ingrid, dáng chính", "Lùn nhất nhóm, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
@@ -27,7 +27,7 @@ NHOM = [
         ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]
-CHUA = [("Bốn góc, biểu cảm của Việt và Niamh", "Đã vẽ, chờ duyệt. Tóc Niamh đang chọn kiểu mới"), ("Daskel, Maro", "Đã vẽ dáng chính, chờ duyệt"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+CHUA = [("Bốn góc, biểu cảm của Việt và Niamh", "Đã vẽ, chờ duyệt. Hai tờ của Niamh đang đổi sang tóc mới"), ("Daskel, Maro", "Đã vẽ dáng chính, chờ duyệt"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
 
 
 def anh(f):
