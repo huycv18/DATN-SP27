@@ -1,0 +1,15 @@
+Reference image 1 is one screen of a 2.5D isometric space salvage game: one small room of a home space station, seen from above. Neighbour rooms are closed under dark roofs.
+KEEP exactly in place: the room shape, its floor size, the pale chunky walls, the doorway gap, the dark roofs, the dark pipes and the wreckage outside.
+REPAINT: all grey and white blocks are rough placeholders of machines. Turn each into finished art, same place, same footprint, same height. If older furniture is half hidden behind a grey block, remove the old one and paint only the new one.
+CLEAN THE RIM: around the room there are leftover cut pieces of other rooms and flat plain blue or purple areas. Paint them as dark hull plates, dark deck and pipes. The flat plain dark purple side faces of neighbour rooms get hull plates, seams and thin pipes in the same dark tones. The doorway is a short level floor plate between two pale wall ends, then a closed sliding door in the edge of the big neighbour roof. No steps.
+Reference image 2 is a finished room of the same station: match its walls, line, paint, level of machine detail, light, and make the outside even one step darker and calmer than there.
+The room is REPAIRED, cared for and running. The near walls stay LOW so the inside is fully visible.
+
+THIS ROOM:
+The main engine room. Hero: the three big engines at the left with their nozzles, keep place and size, with visible magnetic rings, valves and dark metal, still switched off and dark. The row of five upright blocks: keep place and size, make them engine stage units with a common base, the first one glows warm amber, the other four are dark, each with a small unlit light rim. Five thin fuel pipes in floor channels run from the five units to the engines. On the back left wall a flat fuel pump, two gas bottles set in the wall, a slanted panel and one temperature screen. One folding stool and a mug near the glowing unit. The broken wall is patched with new plates.
+
+CONNECT: machines are linked by dark pipes and cable trays along the walls and a thin pale blue light strip at the wall foot.
+LIGHT: screens and light strips pale blue or cold white, soft warm amber wall lamps, tiny status dots. The outside is two steps darker than the room, low contrast.
+CAMERA LOCK: same orthographic isometric camera, same crop, same scale, no zoom, no shift, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no bodies, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no barrels, no bright red, no bright yellow, no empty background.

@@ -1,0 +1,17 @@
+Reference image 1 is one screen of a 2.5D isometric space salvage game: a small workshop room of a home space station, seen from above. Neighbour rooms are closed under dark roofs.
+KEEP exactly in place: the eight sided room, its floor size, the pale chunky walls, the doorway at the bottom right with its floor plate, the dark roofs, pipes and wreckage outside.
+REPAINT: all grey and white blocks are rough placeholders of machines, the orange lines are placeholders of a ceiling rail and light strips. Turn each into finished art, same place, same footprint, same height. Flat plain dark purple faces are the outer sides of neighbour rooms: give them hull plates, seams and thin pipes in the same dark tones. The flat round shape at the far left is a dark solar panel with a cell grid, very dark. Leftover cut pieces at the rim of the room become plain pale wall. The two near walls stay LOW, so the inside is fully visible.
+Reference image 2 is another finished station of the same game: match its line, paint, level of machine detail and darkness of the outside. But this workshop is REPAIRED and in daily use, tidy and running.
+
+MACHINES, one continuous production line in an L along the two back walls, left to right:
+1. A low material hopper with sloped sides holding metal scrap, at the left wall.
+2. A refining furnace behind it, with a round glowing orange window, a temperature screen and a chimney pipe.
+3. A short conveyor to the workbench. The workbench is the hero: metal top, vise, drawers, and one tall jointed robot arm standing on it, the tallest thing in the room. Behind it a wall board with hanging tools sorted by size, and a small pale blue hologram of a part above the bench. A light bar shines on the bench top: the brightest spot in the room.
+4. At the right wall a material printer with a frame and a half printed metal part, then a shelf with finished parts and closed cases.
+Above, a ceiling rail carries a small gripper along the line. A thin pale blue light strip on the floor runs along the front of the line without gaps.
+Floor: worn path, a painted outline where one stands, a few metal shavings under the vise, one mug and a notebook on the bench edge.
+
+LIGHT: warm soft orange from the furnace, cold white light bar over the bench, pale blue screens. The outside is two steps darker than the room.
+CAMERA LOCK: same orthographic isometric camera, same crop, same scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no barrels, no bright red, yellow or teal, no empty background.

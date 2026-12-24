@@ -1,0 +1,11 @@
+Reference image 1 shows three separate rough grey block models on a flat pure green background. Reference image 2 is a finished screen of a 2.5D isometric space game, a dead derelict station: match its machines exactly, same line, paint, colors and level of detail.
+Paint each block model as a finished machine in the same place, same size, same proportions, same height, standing on the same footprint. Do not enlarge anything beyond the block model.
+
+LEFT: a flat electric rail cart that has slipped off its rails: heavy low deck with four empty clamps and two rubber rails to hold a pod, steel wheels, a control hump with a small cracked screen and one amber lamp at the front.
+MIDDLE: an improvised power station on a base plate: two electric boxes with cable plugs, a low machine with two round fans, a coil of thick cable, a small slanted panel with one single pale blue lamp still lit.
+RIGHT: a barricade made of dismantled machines: a big pump lying on its side, stacked metal crates and boxes, all tied together with straps, long claw scratches in bare metal on the right side.
+
+BACKGROUND: keep it one flat pure green, exactly the same green, no floor, no shadow, no glow on it, no green on the machines. Leave clear green space between the three.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, closed outer outline, flat matte colors with two or three tones, bone, warm grey, plum and dark steel, scuffed, old high technology. Light from the upper left.
+No people, no bodies, no blood, no text, no letters, no numbers, no logos, no wood, no barrels, no bright red or yellow, no extra objects.

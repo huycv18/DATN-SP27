@@ -1,0 +1,11 @@
+Reference image 1 shows three separate rough grey block models on a flat pure green background. Reference image 2 is a finished screen of a 2.5D isometric space game, a dead derelict station: match its machines exactly, same line, paint, colors and level of detail.
+Paint each block model as a finished machine in the same place, same size, same proportions, same height, standing on the same footprint. Do not enlarge anything beyond the block model.
+
+LEFT: an empty hospital table for people waking from cryo sleep: padded top with raised head part, three loose straps hanging, a broken lamp arm folded over it, a small instrument tray on a stand, a dead pulse monitor at the foot end. Clean, no blood.
+MIDDLE: a watch desk: long low console with buttons, two small slanted screens, one cracked and one with faint static, a mug, and an office chair fallen on its side in front.
+RIGHT: a medical rescue trolley: low cart with drawers, one drawer open, a defibrillator box on top, two small oxygen bottles strapped at one end, a push handle, wheels stuck in ice, frost on the lower edge.
+
+BACKGROUND: keep it one flat pure green, exactly the same green, no floor, no shadow, no glow on it, no green on the machines. Leave clear green space between the three.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, closed outer outline, flat matte colors with two or three tones, bone, warm grey, plum and dark steel, scuffed, old high technology. Light from the upper left.
+No people, no bodies, no blood, no text, no letters, no numbers, no logos, no wood, no barrels, no bright red or yellow, no extra objects.

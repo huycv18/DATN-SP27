@@ -1,0 +1,18 @@
+Reference image 1 is one screen of a 2.5D isometric space salvage game: one room of a derelict space station, seen from above, surrounded by the dark outside of the station.
+ALREADY FINISHED, keep pixel for pixel, same place, size, color and light: everything outside the room walls (dark roofs, pipes, hull, wreckage), the pale wall tops, the plum walls, the doors and door frames, the purple floor.
+ROUGH PLACEHOLDER, repaint: every flat grey, light grey or white block standing along the walls, and every flat grey shape on the floor. Turn each one into finished art in exactly the same place with the same footprint and the same height. Leave no grey block.
+Reference image 2 is a finished room of the same station. Match it exactly: same line, same colors, same level of detail on machines, same light.
+
+CAMERA LOCK: same orthographic isometric camera looking down at 45 degrees, same crop, same scale. No zoom, no shift, no rotation, no perspective. Output is a wide 16:9 landscape with the same framing. Parts cut by the picture edge stay cut.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, dashed floor seams. Machines are pale bone, warm grey and plum metal with dark steel pipes, panel seams, screws, valves, vents, labels as plain marks. Old, scuffed, dead for years, but clearly high technology.
+CONNECT: machines along one wall are linked by dark pipes and cable trays that run behind or above them, and by a thin pale blue light strip at the foot of the wall, mostly dead and broken into short lit dashes.
+LIGHT: screens and light strips are pale blue or cold white. Small warning lamps are muted amber. Many tiny status dots. No other light color. The floor stays calm and readable, clearly lighter than the outside.
+RULES: no people, no bodies, no creatures, no cryo pods, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no barrels, no household lamps, no bright red, no bright yellow, no new object standing on the open floor, no new door, no window unless it is already there. Low machines along the two near walls stay low.
+
+THIS ROOM:
+The flight deck, where the station was steered. It is a long narrow room.
+Long back right wall, from the far corner to the near end: a slanted radio panel and two monitors, tall radio cabinets with a small antenna, the machine is still waiting for an answer with one lit pale blue screen; then the wide dark window with a thin metal frame (keep the window, outside is only dark wreckage); in front of the window the helm: the existing control desk with buttons, three small monitors on thin stands behind it, one still lit, small side consoles, one metal mug on the desk; then a navigation station with a slanted panel and three monitors, tall cabinets, a pipe along the wall, two more low cabinets.
+Short far left wall: two tall server cabinets with rows of tiny status dots, a round low holo projector on the floor against the wall with a faint broken pale blue star map cone above it, a slanted panel, one cabinet.
+Near left wall, low: a watch station of low boxes with pipes and a unit with two round fans on top; after the doorway a row of low cabinets.
+Near right end wall, low: an air unit with two fans on top, two bottles, pipes.
+Floor: keep the overturned chair, the other chair, the small round floor socket and the single seat like stand. Two covered cable channels with grated lids along the long wall, short light strips, one worn pale guide stripe from the doorway to the helm, a few repaired plates.

@@ -1,0 +1,6 @@
+Edit reference image 1, one screen of a 2.5D isometric space game, a small room of a home station. Keep camera, crop, scale, room, walls, machines, floor, light, everything outside and the line quality exactly as they are. A person in this scene is only as tall as 95 pixels of a 1920 pixel wide picture. Change ONLY these points:
+
+1. The mug on the floor is far too big: redraw it about 6 pixels wide on the stool. The folding stool becomes one third smaller.
+2. The five thin fuel pipes lie in flat floor channels with grated lids, flush with the floor.
+
+No people, no text, no letters, no numbers, no logos, no new object. Clean dark navy ink outlines, flat matte colors, subtle paper grain. Wide 16:9 landscape, same framing.

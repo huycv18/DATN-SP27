@@ -1,0 +1,13 @@
+Edit reference image 1. Keep everything pixel for pixel: camera, framing, walls, doorway, floor, rail, trench, guide stripes, patch plates, ice, beds, crates, drone, pipes, line quality and colors. Change only the power bank on the far left wall, the machines between the crate rack and the open fuse box. Keep its position, size and silhouette.
+
+It must read at a glance as the main power distribution bank of the station and be the richest, clearest thing in the picture:
+- The metal of the cabinets and breaker panels one step lighter than the wall behind, with crisp ink outlines.
+- The open cabinet shows neat rows of cable bundles and breakers inside.
+- The breaker wall: clear rows of chunky switches with a small round status light above each, about twelve lights, nine dead and dark, two dim pale blue, one muted amber.
+- One wide wall monitor above the breaker rows, cracked, showing a faint pale blue schematic of plain lines and boxes, flickering.
+- Thicker torn cables hanging from the ceiling slab, clearly plugged into the cabinets.
+- A short lit pale blue LED strip along the foot of the bank, broken into segments.
+- The spark at the open fuse box stays tiny.
+Remove the small loose stones on the floor in front of the open cabinet door, keep only a few right under the fallen slab.
+
+No people, no text, no letters, no numbers, no bright red, no bright yellow, no teal, no new objects on the floor.

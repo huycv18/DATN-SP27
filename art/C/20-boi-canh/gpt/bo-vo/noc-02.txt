@@ -1,0 +1,12 @@
+Reference image 1 is a rough grey block layout of the roof of a derelict space station in a 2.5D isometric game. Reference image 2 is a finished screen of the same game: match the look of its dark station roof in the top left exactly, same line, same paint, same darkness.
+
+Paint reference image 1 as finished art, edge to edge, in all four corners.
+CAMERA LOCK: same orthographic isometric camera looking down at 45 degrees, same crop, same scale. Everything stands where the grey blocks show it, same size.
+
+ONE BIG SHAPE: the raised roof block near the top center, a closed upper housing with a thick rim, a big service hatch and three small vents on top, louvers and thin pipes on its two visible sides.
+THREE CLUSTERS joined to it by the clamped pipes: two large cooling fans on one base plate, a group of three joined machine boxes with valves and cables, a square armored hatch with a hand wheel and a small box beside it.
+EVERYTHING ELSE IS CALM: large riveted hull plates of varied size with thin seams, a few scuffs, two or three flush patches. No loose boxes, no scattered small vents, no repeated small elements on the plates.
+
+VALUE: very dark, low contrast, cool navy and slate violet. No lights, no glow, at most two tiny dull amber dots.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No holes, no rooms, no empty background, no people, no text, no letters, no numbers, no logos, no frame. Wide 16:9 landscape.

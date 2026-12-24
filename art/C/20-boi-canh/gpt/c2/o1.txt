@@ -1,0 +1,17 @@
+Reference image 1 is one screen of a 2.5D isometric space salvage game: one room of a derelict space station, seen from above, surrounded by the dark outside of the station.
+ALREADY FINISHED, keep pixel for pixel, same place, size, color and light: everything outside the room walls (dark roofs, pipes, hull, wreckage), the pale wall tops, the plum walls, the doors and door frames, the purple floor.
+ROUGH PLACEHOLDER, repaint: every flat grey, light grey or white block standing along the walls, and every flat grey shape on the floor. Turn each one into finished art in exactly the same place with the same footprint and the same height. Leave no grey block.
+Reference image 2 is a finished room of the same station. Match it exactly: same line, same colors, same level of detail on machines, same light.
+
+CAMERA LOCK: same orthographic isometric camera looking down at 45 degrees, same crop, same scale. No zoom, no shift, no rotation, no perspective. Output is a wide 16:9 landscape with the same framing. Parts cut by the picture edge stay cut.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, dashed floor seams. Machines are pale bone, warm grey and plum metal with dark steel pipes, panel seams, screws, valves, vents, labels as plain marks. Old, scuffed, dead for years, but clearly high technology.
+CONNECT: machines along one wall are linked by dark pipes and cable trays that run behind or above them, and by a thin pale blue light strip at the foot of the wall, mostly dead and broken into short lit dashes.
+LIGHT: screens and light strips are pale blue or cold white. Small warning lamps are muted amber. Many tiny status dots. No other light color. The floor stays calm and readable, clearly lighter than the outside.
+RULES: no people, no bodies, no creatures, no cryo pods, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no barrels, no household lamps, no bright red, no bright yellow, no new object standing on the open floor, no new door, no window unless it is already there. Low machines along the two near walls stay low.
+
+THIS ROOM:
+The second half of a long central corridor. The lower left part is finished art, continue its floor rail, grated trench and pale guide stripes in the same line up to the big closed gate at the top right.
+Back wall from left to right: a tall cabinet and a slanted console with three small cracked monitors, then the wide closed pale double sliding door (keep it), a loose power cable hanging from a wall socket beside it, a tall cabinet, then a main valve station with three thick pipes, two hand wheels and a wall ventilation unit with one round fan.
+Right end wall: two cabinets, a thick pipe running above the big dark closed gate, the gate itself (keep it, it is dead, one dull red lock dot allowed), then a slanted control panel. Long scratch marks of claws in bare metal on the gate edge.
+Near wall, all low: machine boxes with pipes behind them, a low unit with two round fans on top, two bottles, an overturned folding bed frame and two stacked metal crates used as a barricade, a low distribution cabinet row, a low unit with two fans, two bottles, a pipe to the corner.
+Floor: long faint drag scratches toward the gate, repaired plates, a thin sheet of frost where the pale shape lies.

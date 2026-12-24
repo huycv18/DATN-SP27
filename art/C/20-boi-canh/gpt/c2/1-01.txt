@@ -1,0 +1,27 @@
+Paint over reference image 1. Reference image 1 is a layout guide of a corridor in a 2.5D isometric space salvage game: the plum-grey walls, pillars and floor are the final game art, the flat grey blocks, white marks and flat orange tubes are placeholders to be replaced by finished art.
+
+LAYOUT LOCK, most important: keep the exact same camera, crop, scale and position of everything in reference image 1. Every wall, wall top, pillar, corner, doorway and grey block stays at the same pixel place and the same size. Do not move, add, remove, widen or rotate walls or doors. Do not zoom. Output is a wide 16:9 landscape image with the same framing.
+
+Reference image 2 is the finished painting of the neighbouring room. Match its line quality, metal colors, pipes, screens, lights and level of detail exactly, so both look like one station by one artist. Do not copy its layout.
+
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, soft painted glow around lights, dashed panel seams. Plum-grey and warm off-white metal. Not photorealistic, not 3D render, not glossy.
+
+THE PLACE is the main corridor of a dead station: it carries power, air and cargo to every room. Replace the placeholders, same place, same silhouette, same height:
+FLOOR, all flat, nothing standing in the middle:
+1. The long dark ladder-like strip is a sunken cargo rail: two worn steel rails with cross ties, running the whole length.
+2. The narrower dark strip with small slats is a cable trench with a grated cover, one cover plate has popped up and shows bundled cables.
+3. The long pale lines with arrows are painted guide stripes, faded and worn: two run along the corridor, one turns into the open doorway on the far wall. Same muted off-white, only slightly different in tone.
+4. The short bright dashes are floor LED strips broken into segments, pale blue, three of them lit, the rest dead.
+5. Grey squares are riveted patch plates. The large pale jagged shape at the near wall is a thin sheet of frozen coolant, icy pale blue, half transparent.
+FAR LEFT WALL, left to right:
+6. Beside the open doorway: a large holographic direction sign, dim and flickering, showing only a plain arrow, and under it a wall control panel with two broken screens. The doorway has a heavy sliding door frame, jammed open, dark inside. Right of it two vertical air pipes with valve wheels.
+7. A makeshift barricade: a folding metal bed tipped on its side against the wall with thin mattress and pillow slipping off, a rack of square composite crates tied with straps, a big metal patch plate bolted on the wall behind them, two small broken monitors above.
+8. At the top edge: a tall power cabinet.
+NEAR RIGHT WALL, low machines behind the low wall: a pair of upright composite pressure bottles, a low air filter machine with two round fans on its top, a thick pipe running along the wall in an open service channel, a tipped folding bed leaning on it, one channel lid knocked open.
+The orange tubes are the real connections: paint them as steel pipes and cable trays with bundled dark cables running along the wall tops, and thin LED strips along the foot of the wall broken into segments. Metal colors with only thin orange clamp rings.
+
+Everything is broken but still full of machines. Cool dim light, two muted amber emergency lights on the far wall, one glowing and one dead, darker between them.
+The room at the lower left is the neighbouring airlock: keep its floor and lockers as in reference image 1, dim, add nothing.
+
+LIGHT COLORS: pale blue #8FB4FF or cold white for screens and LEDs, muted amber for warnings, orange only as a thin accent. No bright red, no bright yellow, no teal.
+RULES: no people, no creatures, no bodies, no cryo pods, no sleeping chambers, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no oil barrels. Outside the walls: plain dark navy space with a few tiny stars.

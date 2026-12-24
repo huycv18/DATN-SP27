@@ -1,0 +1,17 @@
+Reference image 1 is one finished screen of a 2.5D isometric space game: a dead derelict station room seen from above. On top of the finished art lie ROUGH FLAT PLACEHOLDERS on the floor. Reference image 2 shows the density of floor detail to reach.
+KEEP pixel for pixel: camera, crop, scale, walls, wall tops, doors, every machine along the walls, everything outside the room, the light, line quality and colors.
+TASK: make the FLOOR rich. Turn every placeholder on the floor into finished art lying FLAT in the floor, same place, same size:
+- blue strips with dark lines: open trench under thick glass with frosted pipes and one thin pale blue light line, metal rim, cross bars.
+- dark strips with cross lines: walkable metal grate over cables.
+- black hole with a tilted grey plate: a lifted floor plate, cables and pipes visible in the hole.
+- grey rectangles with a pale rim: flat metal pads with a thin light ring, bolts and clamps, EMPTY on top.
+- dark thin bands: thick power cable lying on the floor. Pale thick bands: flat hose or a worn painted guide stripe.
+- small brown grey scraps: a pile of thin metal shreds, plate bits, broken glass and cable ends, low, swept into the corner.
+- thin parallel lines: long drag scratches.
+If a placeholder runs into a machine, it disappears behind or below that machine.
+Between them add calm small floor detail: plate seams, screws, stains, thin frost edges, worn paint. No plain empty floor area wider than a doorway, but the walking floor stays readable and everything stays FLAT.
+RULES: no people, no bodies, no blood, no creatures, no cryo pods, no new standing object, no text, no letters, no numbers, no logos, no frame, no wood, no barrels, no bright red or yellow. Lights only pale blue or cold white, few and dim: the station is dead.
+CAMERA LOCK: orthographic isometric, no zoom, no shift, no perspective. Wide 16:9 landscape, same framing. STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+
+THIS SCREEN:
+The left cryo sleep room. Two empty flat pads are where the sleeping pods stand, each with a full thin light ring. Two glass trenches carry frozen pipes from the cooling machines to the pads. The big pile of grey plates, bent beams and teal slits is a COLLAPSED CEILING AND WALL made of METAL. Paint it as torn hull skin with ragged bent edges, curved ribs, twisted trusses, a snapped cable tray with hanging wires, cracked insulation between the layers. Teal light leaks through several narrow slits from the room behind it. No stone, no concrete, no smooth blocks. Its outline is jagged.

@@ -1,0 +1,8 @@
+Edit reference image 1, one screen of a 2.5D isometric space game: a dead cryo sleep room of a derelict station. Keep camera, crop, scale, walls, all machines, frost, the doorway, everything outside the room, light and line quality exactly as they are. Change ONLY the floor:
+
+1. Remove the LEFT framed rectangular pad, the one just inside the pale L shaped guide stripe, with its two light strips. Plain purple floor with thin dashed seams instead.
+2. Remove the dark pipe with clamps that runs over the open floor from that pad along the guide stripe toward the doorway, up to the machines at the right wall. No pipe on the open floor. Plain purple floor instead. The low machines at the right wall stay.
+3. The pad further right, with four thin light strips, stays exactly as it is, empty. Under the pale round frost a second identical flat pad with four thin light strips is half visible, empty.
+4. The pale L shaped guide stripe stays.
+
+STYLE: clean dark navy ink outlines, flat matte colors, subtle paper grain, calm readable floor. No people, no cryo pods, no text, no letters, no numbers, no new object. Wide 16:9 landscape, same framing.

@@ -1,0 +1,7 @@
+Edit reference image 1, one screen of a 2.5D isometric space game, a room of a home station. Keep camera, crop, scale, room, walls, machines, floor, light, everything outside and the line quality exactly as they are. A person in this scene is only as tall as 95 pixels of a 1920 pixel wide picture. Change ONLY these points:
+
+1. The room has no exit. Open a doorway in the low wall at the LOWER RIGHT, where the room touches the big dark neighbour roof: a gap in the wall about as wide as one and a half cryo pods, a short level floor corridor going down to the right between two short low pale side walls, ending at a closed sliding door in the edge of the big roof. Reference image 2 shows exactly this kind of doorway at the lower right of its room: same shape.
+2. The mug and the plant beside the open pod are too big: mug about 6 pixels wide, plant pot about 10 pixels.
+3. The flat plain side faces of the dark neighbour rooms get hull plates, seams and thin pipes, very low contrast.
+
+No people, no text, no letters, no numbers, no logos. Clean dark navy ink outlines, flat matte colors, subtle paper grain. Wide 16:9 landscape, same framing.

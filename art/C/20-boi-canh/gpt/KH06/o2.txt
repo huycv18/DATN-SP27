@@ -1,0 +1,7 @@
+Edit reference image 1, one screen of a 2.5D isometric space game, a small room of a home station. Keep camera, crop, scale, room, walls, machines, floor, light, everything outside and the line quality exactly as they are. A person in this scene is only as tall as 95 pixels of a 1920 pixel wide picture. Change ONLY these points:
+
+1. The headphones, the two mugs, the radio box and the paper notes on the desk are far too big. Redraw them at true size next to that person: a mug is about 6 pixels wide, headphones about 12 pixels, the radio box about 40 pixels. The desk top becomes mostly free.
+2. The goods on the shop counter get smaller in the same way, six to eight small closed packages and little devices in a tidy row.
+3. The back wall at the top still shows two bands with orange hazard stripes of a removed corridor. Repaint it as one plain pale plum wall with panel seams, one pipe and one warm wall lamp, with the same thick pale wall top as the other walls of the room, running without a gap to the screen wall.
+
+No people, no text, no letters, no numbers, no logos, no new object. Clean dark navy ink outlines, flat matte colors, subtle paper grain. Wide 16:9 landscape, same framing.

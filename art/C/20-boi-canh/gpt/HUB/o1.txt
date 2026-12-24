@@ -1,0 +1,15 @@
+Reference image 1 is one screen of a 2.5D isometric space salvage game: the central hub room of a small home space station, seen from above. Neighbour rooms are closed under dark roofs.
+KEEP exactly in place: the eight sided room, its floor size, the pale chunky wall segments, the doorway gaps with their floor plates and hazard stripes, the dark roofs and the dark pipes outside.
+REPAINT: all grey and white blocks are rough placeholders of machines, all orange lines are rough placeholders of cable channels or pipes. Turn each into finished art, same place, same footprint, same height. Flat plain dark purple faces around the room are the outer sides of the neighbour rooms: give them hull plates, seams and thin pipes, in the same dark tones. Leftover cut pieces of other rooms at the outer rim become plain pale wall or dark hull.
+Reference image 2 is another finished station of the same game: match its line, paint, level of machine detail and darkness of the outside. But this hub is a REPAIRED, cared for home, clean and running.
+
+MACHINES:
+Centre: the hero object, a low wide holo table, bone and dark metal, with a pale blue light rim. A transparent pale blue hologram of a debris field, small floating shards, stands above it. It is the brightest thing in the room. Its size stays as shown.
+Top, facing us: a large status wall: one big display with a grid of simple room pictograms, most lit pale blue, two dim, two small side screens, a slanted console below, metal frame with cable trays.
+Upper left: wall mounted air machine with a round fan, a slim cabinet and pipes. Left: a low drone charging dock with a small round drone and small screens. Lower left: two low server cabinets with many status dots. Right: a door control panel. Lower right: a low slanted coordination console.
+Floor: eight straight flat cable channels with a thin pale blue light line run from the table toward the doorways, exactly along the orange lines, flush with the floor. Four small folding stools near the table, a worn path. Orange lines above the doorways are pipes and cable trays over the door.
+
+LIGHT: pale blue from table and screens, thin light strips along the wall foot, soft warm amber spilling in through the doorways of running rooms. The outside is two steps darker than the room.
+CAMERA LOCK: same orthographic isometric camera, same crop, same scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no barrels, no bright red, yellow or teal, no empty background.

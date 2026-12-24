@@ -1,0 +1,5 @@
+Reference image 1 shows five separate rough grey block models on a flat pure green background. Reference image 2 is a finished screen of a 2.5D isometric space game, a dead derelict station: match its line, paint and colors.
+These are things hanging from a broken ceiling. Paint each as finished art, same place, same size, same proportions: TOP LEFT a long overhead crane rail with brackets, a trolley and a small hook on a cable. TOP RIGHT a snapped rail end, bent down, with a loose cable. BOTTOM LEFT and BOTTOM MIDDLE sagging bundles of dark cables between two metal brackets, some strands torn. BOTTOM RIGHT a torn ceiling panel of thin sheet metal, bent, with a light frame underneath, screw holes and hanging wires.
+Dark steel and plum tones, a little darker than the machines in reference image 2, no lights.
+BACKGROUND: one flat pure green, exactly the same green, no shadow, no green on the objects.
+CAMERA LOCK: orthographic isometric, same crop. Wide 16:9 landscape. STYLE: clean dark navy ink outlines, closed outer outline, flat matte colors, subtle paper grain. No people, no text, no letters, no numbers, no extra objects.

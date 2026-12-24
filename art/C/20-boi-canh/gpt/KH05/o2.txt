@@ -1,0 +1,9 @@
+Edit reference image 1, one screen of a 2.5D isometric space game: a small repaired workshop room of a home station. Keep camera, crop, scale, room size, pale walls, every machine, the floor, the light and the line quality of the room exactly as they are. Change ONLY these points:
+
+1. The doorway at the lower right of the room: a clean opening in the wall with a short level corridor plate, same height as the room floor, two short pale side walls, ending at a closed sliding door in the edge of the big neighbour roof. No steps. Repair the ragged edge of that roof there.
+2. The flat plain purple side faces of the closed neighbour rooms get dark hull plates, seams, small vents and thin pipes, low contrast, same dark tones.
+3. The smudged dark patch at the upper right outside the room becomes the same dark deck plates and pipes as around it.
+4. The outside is a little too light: make everything outside the room walls one step darker, cool navy, low contrast. The room stays as bright as it is.
+5. Add a cold white light bar under the tool board so the bench top is the brightest place of the room, and a small folded blueprint hologram stays as it is.
+
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain. No people, no text, no letters, no numbers, no logos, no frame, no wood. Wide 16:9 landscape, same framing.

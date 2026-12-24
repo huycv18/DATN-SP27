@@ -170,3 +170,10 @@ Loạt GPT sáng 25/12 chỉ ba tờ thân tàu và đá, xong mới tới C3, C
 
 Việc dở các phiên khác để lại:
 
+**art-viet, phòng** (đường dẫn tính từ `art/C/20-boi-canh/`, 03:20 ngày 25/12):
+
+- **Trung tâm, Xưởng:** đã tách lớp vào `canh/HUB-da-sua.pcraft`, `KH05-da-sua.pcraft`. Còn chạy `xuat.mjs` từng mã rồi nhắn Tech Lead. Dựng lại bằng `tach_phong.py`, `kiem-vung.mjs` chưa nhận hai mã này.
+- **Ember còn lại:** KH01 đến KH04, KH06, KH07, KH13 có tranh `<mã>-kin.png`, chưa tách lớp. KH01 thiếu cánh cửa, KH07 còn hai mẩu thừa che tạm.
+- **Cinder:** C1 xong. C2, C3, C5, C6, C7 có tranh bản đầu trên máy (chưa commit vì sẽ sửa), hình dẫn bản dày dựng bằng `cinder2.py`. Chưa viết bước ghép ô sàn: chỉ lấy sàn và vách sập, giữ máy sát vách.
+- **Loạt GPT soạn sẵn trong `gpt/`:** `loat-cinder-a.tsv` 10 lượt, ghép xong mới chạy `loat-cinder-b.tsv` 4 lượt. Riêng C3: dòng 1, 2 của a, rồi dòng 1 của b. `loat-ember-9.tsv` 9 lượt (nóc mới `noc-02`, sửa KH01, KH07, sáu bản lúc hỏng), chạy `LUOT=1`.
+- **Điều phải giữ khi làm Cinder:** chín cụm giữa phòng CUM-99 đến 107 (`boi-canh-tung-noi.md` 3.2, 6) vẽ rời, chân đúng khung va chạm. CUM-106 không ghi Solace, CUM-103 không người, không máu. Đặt sẵn buồng ngủ đông khi soi. Sàn dày chi tiết phẳng, có lớp trên đầu mờ được. C4 là kim loại đổ, không phải bê tông. C2 không dải trơn quá 5 u. Vạch dẫn C5 đi theo x = 31,5 rồi rẽ đông ở y = 17,6. C6 chỉ có sàn phẳng, để tối.

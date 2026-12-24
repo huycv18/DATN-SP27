@@ -1,0 +1,7 @@
+Reference image 1 shows, on one side, FINISHED ART of a dark bank of ship wreckage floating in haze, seen from an orthographic isometric camera looking down at 45 degrees. The rest is flat empty dark blue. Reference image 2 is a finished screen of the same game, the same wreckage is at its bottom right.
+
+Extend the wreckage over the whole picture, edge to edge, in all four corners, as one continuous debris bank. Keep the finished part as it is, same scale.
+CONTENT: broken hull ribs, torn plates, bent trusses, snapped pipes, cable loops, crushed containers, one broken antenna dish, one half engine nozzle, scattered shards, all lying at different angles, thin haze between them. Every wreck piece is different. No more than one big arched rib shell in the new part, and it must look different from the finished one.
+VALUE: very dark, low contrast, cool navy and slate violet, same as the finished part, haze a little lighter. No lights, no glow.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No horizon, no perspective, no stars, no planets, no people, no bodies, no text, no letters, no numbers, no logos, no frame. Wide 16:9 landscape.

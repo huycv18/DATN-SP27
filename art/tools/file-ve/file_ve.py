@@ -111,7 +111,7 @@ def ghi(ten, co, cay):
         if p.exists() and bam(p) != so.get(p.relative_to(RA).as_posix()): raise SystemExit(f"{p.name} đã sửa tay sau lần ghi trước, không ghi đè. Muốn dựng lại thì đổi tên file đó trước.")
     f.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:      # dựng xong ở thư mục tạm mới chép sang, để không bao giờ để lại file dở
-        a, b = Path(t) / "a.psd", Path(t) / "a.pcraft"; psd(a, co, cay); psd(a, co, cay, gop(a)); cli("convert", a, b)
+        a, b = Path(t) / f.name, Path(t) / g.name; psd(a, co, cay); psd(a, co, cay, gop(a)); cli("convert", a, b)
         so = json.loads(SO.read_text("utf8")) if SO.exists() else {}      # đọc lại vì phiên khác có thể vừa ghi
         for s, d in ((a, f), (b, g)): d.write_bytes(s.read_bytes()); so[d.relative_to(RA).as_posix()] = bam(d)
         SO.write_text(json.dumps(so, indent=1, ensure_ascii=False, sort_keys=True), "utf8")

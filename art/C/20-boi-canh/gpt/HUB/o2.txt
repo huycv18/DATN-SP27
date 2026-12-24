@@ -1,0 +1,10 @@
+Edit reference image 1, one screen of a 2.5D isometric space game: the repaired central hub of a small home station. Keep camera, crop, scale, room size, walls, doorways, all machines, the table and its hologram, the floor, the light and the line quality exactly as they are. Change ONLY these points:
+
+1. Behind the table there is a leftover thin wire box with a pale drum and a white cylinder. Remove all of it, show plain floor there. In its place keep four small folding stools around the table, nothing else.
+2. The hologram above the table: make it a little taller and clearer, a cloud of small pale blue transparent debris shards floating above the table top. No crystal gem shape: flat broken hull pieces.
+3. The right side: a short corridor with hazard stripes leads to the right into a closed room. Finish it: straight clean corridor with pale side walls and a closed sliding door at its end. The flat unpainted purple faces around it become dark outer walls with hull plates, seams and thin pipes, like the other neighbour rooms. Remove the piece of teal screen there.
+4. Doorways at the lower left and lower right: the dark roofs cut into the walls with ragged edges. Give each doorway a clean short floor plate between two pale wall ends, then the closed dark roof begins with its own clean rim.
+5. The floor light channels on the right side of the table cross each other. Redraw them as separate clean parallel channels, each going from the table to one doorway without crossing.
+6. Pictograms on the big wall display: simple plain shapes only, no letters, no numbers.
+
+The outside stays two steps darker than the room and low contrast. STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain. No people, no text, no letters, no numbers, no logos, no frame. Wide 16:9 landscape, same framing.

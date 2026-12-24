@@ -1,0 +1,19 @@
+Paint over reference image 1. Reference image 1 is a layout guide of the next part of the same corridor in a 2.5D isometric space salvage game: the plum-grey walls and floor are the final game art, the flat grey blocks, white marks and flat orange tubes are placeholders to be replaced by finished art.
+
+LAYOUT LOCK, most important: keep the exact same camera, crop, scale and position of everything in reference image 1. Every wall, wall top, doorway and grey block stays at the same pixel place and the same size. Do not move, add, remove, widen or rotate walls or doors. Do not zoom. Output is a wide 16:9 landscape image with the same framing.
+
+Reference image 2 is the finished painting of the same corridor, camera shifted. The left part of reference image 1 repeats the right part of reference image 2: the open sliding doorway, valves, barricade, guide stripes, cargo rail, grated cable trench, patch plates, floor LED dashes. Paint them the same way. Match line quality, colors, lights and detail exactly.
+
+THE PLACE is the main corridor of a dead station, carrying power, air and cargo to every room. Replace the placeholders, same place, same silhouette, same height:
+FAR LEFT WALL, after the doorway:
+1. A makeshift barricade: a folding metal bed tipped on its long side and leaning on the wall, clearly a bed: tube frame, four legs sticking out toward the viewer, a thin mattress and a pillow sliding off. Next to it an open metal rack holding square composite crates, tied with two crossed straps. Behind them a big riveted patch plate on the wall and two small broken monitors.
+2. HERO, tallest and richest thing: the main power distribution bank under a collapsed ceiling section. A tall power cabinet with its door hanging open, a long wall of breaker panels with rows of small switches and tiny status lights, most of them dead, a fallen ceiling slab leaning over it from the floor to the wall top, a broken overhead robot arm rail snapped and hanging down with a limp gripper arm, torn cable tray with thick cables spilling down, an open fuse box at its right end with one tiny spark.
+3. On the floor right next to the bank: a small round four-rotor maintenance drone that has fallen, lying beside its little charging dock.
+FLOOR, all flat: the sunken cargo rail, the grated cable trench with one popped cover plate, faded off-white guide stripes with arrows, broken floor LED dashes, a few lit pale blue, riveted patch plates, a thin sheet of frozen coolant near the near wall, matte and dim greyish blue, not glowing.
+NEAR RIGHT WALL, low, behind the low wall: a thick pipe in an open service channel, a tipped folding bed leaning on it, a knocked open channel lid, a small pump cabinet, then pipes and cable tray continuing to the right.
+The orange tubes are the real connections: paint them as steel pipes and cable trays with bundled dark cables, metal colors with only thin orange clamp rings. Thin LED strips along the foot of the far wall, broken into segments.
+The rest of the corridor to the upper right stays plain floor and plain wall.
+
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, soft painted glow, dashed panel seams. Plum-grey and warm off-white metal. Not photorealistic, not 3D render, not glossy. Cool dim light, one muted amber emergency light on the far wall near the power bank.
+LIGHT COLORS: pale blue #8FB4FF or cold white for screens and LEDs, muted amber for warnings, orange only as a thin accent. No bright red, no bright yellow, no teal.
+RULES: no people, no creatures, no bodies, no cryo pods, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no oil barrels. Outside the walls: plain dark navy space with a few tiny stars.

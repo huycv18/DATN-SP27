@@ -1,0 +1,8 @@
+Reference image 1 is a top part of a derelict space station in a 2.5D isometric game. The small dark navy and plum piece with fine detail (vents, hatch, pipes) is FINISHED ART, keep it exactly. The flat grey blocks are a rough placeholder of the rest of the same roof. Reference image 2 is a finished screen of the same game: match the look of its dark station roof in the top left.
+
+Paint the whole picture as one continuous intact metal station roof, edge to edge, in all four corners, continuing the finished piece.
+CAMERA LOCK: same orthographic isometric camera, same crop, same scale. Panel seams, hatches, boxes and pipes stand where the grey blocks show them.
+DETAIL: large riveted hull plates of varied size with thin seams, a few repaired patches, small vent grilles, closed access hatches, junction boxes, thin pipes with a few muted clamp rings, cable bundles, one low cooling fan housing, scuffs. Calm areas of plain plates between detail groups. Do not repeat the same element in a row.
+VALUE: very dark, low contrast, cool navy and slate violet, same as the finished piece. No bright lights, no glow, at most three tiny dull amber dots.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No holes, no walls, no rooms, no empty background, no people, no text, no letters, no numbers, no logos, no frame. Wide 16:9 landscape.

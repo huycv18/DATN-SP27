@@ -1,0 +1,9 @@
+Edit reference image 1, one screen of a 2.5D isometric space game, a room of a home station. Keep camera, crop, scale, room, walls, machines, floor, light, everything outside and the line quality exactly as they are. A person in this scene is only as tall as 95 pixels of a 1920 pixel wide picture. Change ONLY these points:
+
+1. At the lower left, just under the hazard striped corridor, there is a cut leftover piece of a big teal screen. Remove it: continue the low pale wall and the dark roof there.
+2. At the upper left, above the corridor, there is a cut leftover piece of a shelf with an orange box. Remove it: continue the dark side wall of the closed neighbour room there.
+3. The far left end of the corridor gets a closed sliding door. The plant pot stands small beside the wall, not on the hazard stripe.
+4. The teal rings on the floor and on the counter become pale blue.
+5. All pipes above the room outside get darker, same dark tones as the hull around.
+
+No people, no text, no letters, no numbers, no logos. Clean dark navy ink outlines, flat matte colors, subtle paper grain. Wide 16:9 landscape, same framing.

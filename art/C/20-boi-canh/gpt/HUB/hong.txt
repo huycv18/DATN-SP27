@@ -1,0 +1,10 @@
+Reference image 1 is one screen of a 2.5D isometric space game: a room of a small home space station, REPAIRED and running. Paint the SAME room BEFORE the repair: broken, cold, dark and messy, nobody has touched it since the accident.
+KEEP exactly: camera, crop, scale, room shape, walls, doorways, place and size of every big machine and piece of furniture, the floor, everything outside the room, line quality and style. Reference image 2 shows how a dead station looks in this game: cracked screens, dead machines, short lit remains of light strips.
+Do not add new big objects. Do not move anything big. The walking floor stays readable.
+
+BROKEN STATE OF THIS ROOM:
+The holo table is off, a dark dead glass top, no hologram at all. One fallen ceiling panel of torn metal lies across one corner of the table, loose cables hang over it. The big status wall flickers: only two pictograms are dimly lit, the other tiles are black, one cracked. The light channels in the floor are dead except two short pieces near the lower left. A flat puddle of frost with cracks near the table. Two stools are knocked over, one stool stands with a small mug on the floor beside it: one spot somebody has cleaned. The drone on its dock is dead, the server cabinets show very few dots. A thin wisp of steam from a pipe at the air machine. Warm light only from three doorways at the top left, top right and right.
+
+LIGHT: most screens black or cracked, light strips broken into a few short dim pale blue dashes, one single muted amber emergency lamp, about a quarter of the status dots still lit. The room is clearly darker and colder than the repaired one but still lighter than the outside.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no bodies, no blood, no bullet holes, no text, no letters, no numbers, no logos, no frame, no wood, no bright red or yellow, no empty background. Wide 16:9 landscape, same framing.

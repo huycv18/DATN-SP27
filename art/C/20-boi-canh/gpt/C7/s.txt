@@ -1,0 +1,17 @@
+Reference image 1 is one finished screen of a 2.5D isometric space game: a dead derelict station room seen from above. On top of the finished art lie ROUGH FLAT PLACEHOLDERS on the floor. Reference image 2 shows the density of floor detail to reach.
+KEEP pixel for pixel: camera, crop, scale, walls, wall tops, doors, every machine along the walls, everything outside the room, the light, line quality and colors.
+TASK: make the FLOOR rich. Turn every placeholder on the floor into finished art lying FLAT in the floor, same place, same size:
+- blue strips with dark lines: open trench under thick glass with frosted pipes and one thin pale blue light line, metal rim, cross bars.
+- dark strips with cross lines: walkable metal grate over cables.
+- black hole with a tilted grey plate: a lifted floor plate, cables and pipes visible in the hole.
+- grey rectangles with a pale rim: flat metal pads with a thin light ring, bolts and clamps, EMPTY on top.
+- dark thin bands: thick power cable lying on the floor. Pale thick bands: flat hose or a worn painted guide stripe.
+- small brown grey scraps: a pile of thin metal shreds, plate bits, broken glass and cable ends, low, swept into the corner.
+- thin parallel lines: long drag scratches.
+If a placeholder runs into a machine, it disappears behind or below that machine.
+Between them add calm small floor detail: plate seams, screws, stains, thin frost edges, worn paint. No plain empty floor area wider than a doorway, but the walking floor stays readable and everything stays FLAT.
+RULES: no people, no bodies, no blood, no creatures, no cryo pods, no new standing object, no text, no letters, no numbers, no logos, no frame, no wood, no barrels, no bright red or yellow. Lights only pale blue or cold white, few and dim: the station is dead.
+CAMERA LOCK: orthographic isometric, no zoom, no shift, no perspective. Wide 16:9 landscape, same framing. STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+
+THIS SCREEN:
+The flight deck. A large thin ring with a broken light rim is set into the floor in the middle. The two chairs, the round floor socket and the seat like stand stay exactly as they are, on top of the floor detail. A grate runs along the helm under the window, small flat glass bits lie on it.
