@@ -924,3 +924,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Update full UI/UX qua FigCart nha". Dựng file mới `ui-concept-v2.figcraft` đủ mọi màn MVP theo giao diện đang chạy trên Demo. Brief: `briefs/dot28-figcraft-toan-bo-ui.md`.
 - Chỗ lưu: thư mục FigCraft được phép ghi, rồi chép về `file-craft/FigCraft/`. Không mở thêm quyền. GDM chọn cách này vì không phải đổi cài đặt máy.
+
+## 2026-12-24: Camera gần lại cho nhân vật to hơn
+
+- Lead: "chỉnh lại góc cam game cho phù hợp vì tôi thấy nhân vật giờ lại hơi nhỏ". Thử cỡ khung 5,7 thay 6,5: Việt cao 95 px thay 83 px ở 1080p, to hơn 14%. Góc 45 độ giữ nguyên (LOCKED).
+- Nằm giữa hai mức Lead đã chơi: 5 (108 px, Lead thấy gần quá) và 6,5 (83 px, Lead thấy người nhỏ). Lead gật rồi mới sửa đồng loạt GDD.
+- Cảng giữ 6,5 vì cả ba tàu phải vừa một màn. Trạm phóng theo 5,7, camera trượt nhẹ theo người.
