@@ -1,0 +1,10 @@
+"""Cắt 16:9 và xuất 1920 x 1080 các cảnh vẽ theo hai nền đã chốt. python -X utf8 -I xuat.py"""
+from pathlib import Path
+from PIL import Image, ImageOps
+
+O = Path(__file__).resolve().parent
+for a, b in {"n1": "n1-bai-xe", "n2": "n2-vuong-mien-da", "n3": "n3-kho-lanh", "t1": "t1-ngu-dong", "t3": "t3-cang"}.items():
+    nguon, ra = O / f"gen/{a}-khop-1.png", O / f"{b}-v3.png"
+    if nguon.exists() and not ra.exists():
+        ImageOps.fit(Image.open(nguon).convert("RGB"), (1920, 1080), Image.LANCZOS).save(ra)
+        print(ra.name)
