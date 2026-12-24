@@ -27,3 +27,25 @@ Thu còn 300 px cao vẫn đọc được tên game và nhận ra ý. Mặt đú
 
 ## Ra
 `C/12-nhan-dien/poster/ba-ban-mat-moi/`: `a-ca-doi.png`, `b-vong-tron-khuyet.png`, `c-mot-binh.png` cỡ 1200 x 1800, `gen/`, `dung.py`, `ghi-chu.md`. Thứ tự A, B, C. **Xong bản nào nhắn quản lý bản đó.** Không commit, không chạy lệnh Photoshop. Bản in 40 x 60 cm làm sau khi người dùng chọn.
+
+# Phần 2 - Tám phác bố cục để chọn, 2026-12-25
+
+Người làm: phiên `viet-niamh-cs`. Lời người dùng sau khi xem lại 20 bản: "t chưa ưng bố cục nào cả m tìm thêm cho t nhé".
+Chẩn đoán: 20 bản cũ đều là một vật ở giữa, nền một màu, chữ xếp dưới. Tám bản này phải có cảnh, lớp trước sau, cỡ hình chênh nhau mạnh.
+
+**Đây là phác, không phải bản vẽ xong.** Chỉ ghép bằng code từ hình có sẵn, KHÔNG sinh ảnh. Chỗ chưa có hình thì vẽ khối phẳng đúng màu. Người chọn phải thấy ngay: ai ở đâu, to cỡ nào, chữ nằm đâu, mắt đi đường nào.
+
+| Mã | Bố cục | Hình dùng |
+|---|---|---|
+| **1. Sáu đảo nổi** | Sáu tiểu cảnh thành sáu hòn đảo trôi, xếp ngoằn ngoèo từ dưới lên, dưới to trên nhỏ dần. Đáy là Việt và Niamh, đỉnh là Daskel. Logo chen giữa hai đảo, bị một đảo che một góc | `boi-canh-roi/*-ti-le-v2.png` |
+| **2. Mặt cắt trạm** | Trạm cắt đôi như nhà búp bê, choán ba phần tư dưới. Mỗi khoang một người đang làm việc của mình. Trên nóc là không gian tối, Việt bay về với thùng hàng. Logo là biển trên nóc trạm | Khoang vẽ khối, người lấy từ `than-mat-moi-*` |
+| **3. Lá bài** | Chia chéo hai nửa, nửa dưới xoay 180 độ như lá bài. Nửa trên Việt ngoài không gian, nền tối. Nửa dưới Niamh trong trạm, nền sáng ấm. Logo nằm trên đường chéo | `do-ngoai-hai-nguoi-chot-10`, `than-mat-moi-niamh` |
+| **4. Chữ khổng lồ** | THE, NO, VENT xếp ba tầng cao hết poster như công trình. Người đứng trên, dựa vào, thò ra sau con chữ. Chữ O là cửa tròn, Daskel nhìn qua đó | Sáu người |
+| **5. Lao tới** | Việt rất to, cắt mép, tay chìa về phía người xem. Niamh ngay sau vai. Trạm Ember tí hon ở góc dưới xa. Đường chéo mạnh, logo nghiêng theo | `do-ngoai-hai-nguoi-chot-10`, phóng to và xoay |
+| **6. Trang truyện** | Năm ô chéo không đều, mỗi ô một cảnh cận: mắt Việt, tay Daskel, Ingrid vác cờ lê, Linh trước màn hình, Niamh. Một người bước ra khỏi ô. Logo cắt ngang khe giữa các ô | Cảnh và biểu cảm |
+| **7. Dòng chữ S** | Cả đội nối thành đường chữ S từ xa tới gần: Daskel xa mờ trên cùng rất to, Maro cải trang, Linh, Ingrid, rồi Việt và Niamh ở tiền cảnh. Logo nằm trong bụng chữ S | Sáu người |
+| **8. Bìa truyện phiêu lưu** | Kiểu bìa sách phiêu lưu cũ: logo to trên cùng, bán thân Việt và Niamh choán giữa, đầu đè lên logo. Sau lưng hành tinh và cổng vòm. Dải đáy có ba ô tròn nhỏ: Driftlife, trạm, khách | Bán thân từ `bieu-cam-*`, vòm từ `boi-canh-roi/1-cong-vom-hanh-tinh.png` |
+
+- Mỗi phác 800 x 1200, có logo thật, khẩu hiệu và khối thông tin đúng chỗ. Bốn nền tối, bốn nền sáng. Không hai bản cùng vị trí logo.
+- Maro chỉ dùng bản cải trang. Không lấy hình, chữ hay bố cục nguyên xi của poster game khác.
+- Ra `C/12-nhan-dien/poster/phac-bo-cuc/`: `1-...png` tới `8-...png`, `tam-phac.png` (4 x 2, số to dưới mỗi bản), `phac.py`. Báo một lần khi xong cả tờ. Không commit.
