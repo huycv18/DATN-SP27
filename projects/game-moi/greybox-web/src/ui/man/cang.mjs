@@ -84,7 +84,7 @@ export function taoHudCang() {
   const tally = el('div', 'ui-to');
   const cong = el('div', 'ui-dam ui-chu-dat');
   const cho = el('div', 'cho');
-  const phai = el('div', 'ui-tam ui-cang-tally', [tally, cong, cho]);
+  const phai = el('div', 'ui-tam ui-cang-tally', [cong, cho, tally]);
 
   const ds = el('div', 'ds');
   const menu = el('div', 'ui-tam ui-cang-menu', ds);
@@ -100,7 +100,7 @@ export function taoHudCang() {
     chu(ngung, mo.ngung);
     chu(tally, mo.tally);
     chu(cong, mo.cong);
-    chu(cho, mo.cho);
+    chu(cho, mo.cong ? null : mo.cho); // một hàng: vừa cộng tiền thì chữ tàu chờ nhường chỗ
     chu(goi, mo.goiY);
     const s = JSON.stringify(mo.menu);
     if (s === menuCu) return;

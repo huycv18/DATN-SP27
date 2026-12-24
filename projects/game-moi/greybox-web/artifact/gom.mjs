@@ -46,7 +46,7 @@ const nhung = (f) => {
 const bang = JSON.parse(doc(WEB, 'anh/bang-anh.json'));
 const khungCss = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => !k.startsWith('dau:')).map(([k, f]) => [k, nhung(f)]));
 // Hình canvas cần: dấu trên bản đồ, thanh kiên nhẫn, thanh dọc ở cảng.
-bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => /^(dau:|kien-nhan-|doc-|huy-hieu-canh-bao$)/.test(k)).map(([k, f]) => [k, nhung(f)]));
+bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => /^(dau:|kien-nhan-|doc-|huy-hieu-canh-bao$|khung-phu-nho$)/.test(k)).map(([k, f]) => [k, nhung(f)]));
 for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
 const TOI_DA_FILE = 512;
 

@@ -425,7 +425,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-cang-menu .mon b{margin-left:auto;font-size:26px}
 .ui-cang-menu .mon.het{opacity:.5}
 .ui-cang-gio{position:absolute;left:96px;top:54px}
-.ui-cang-tally{position:absolute;right:96px;top:54px;text-align:right}
+.ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
 .ui-cang-goi{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
 `;

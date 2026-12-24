@@ -63,7 +63,11 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   const ra = chuTrenCanh(ctx);
   const chu = ra.map((r) => r.s);
   for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0', 'Dock 2: trống']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
-  assert.ok(chu.some((s) => /^Chất thải \d+\/100$/.test(s)));
+  // Chữ về máy gom vào một bảng ngoài sàn, lý do kẹt chỉ ghi một lần.
+  Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];
+  const kq = chuTrenCanh(ctx);
+  assert.equal(kq.filter((r) => /Máy kẹt/.test(r.s)).length, 1);
+  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 880 && r.y < 1026, s); }
   assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
   assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
   assert.deepEqual(chu.filter((s) => MA.test(s)), []);
@@ -81,7 +85,7 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
     t.prompt = { type: 'accept', i: dock };
     const the = [];
     chuTrenCanh(ctx, the);
-    assert.equal(the.length, 6);
+    assert.equal(the.length, 7); // sáu thẻ và bảng máy
     the.forEach((a, i) => the.slice(i + 1).forEach((b) => {
       const de = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
       assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
