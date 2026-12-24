@@ -63,7 +63,14 @@ Bản 1 (`driftlife/chinh/dang-bon-loai.png`) bị bỏ. Người dùng chốt 2
 | Hồi sau đòn | Tư thế ở `to-2`, màu về bản bình thường, đèn tắt |
 | Driftmoth, Skitter Ray | GDD không cho hai loài này đòn nào, nên không có dáng tấn công. Lúc bỏ chạy vẫn dùng màu bình thường |
 
-Nghĩa trong game: mắt đỏ và đèn vàng chỉ bật khi con vật sắp đánh. Màu thân lúc báo đòn giữ đúng GDD: đòn hẹp vàng, đòn vùng đỏ.
+Nghĩa trong game: mắt đỏ và đèn vàng chỉ bật khi con vật sắp đánh. Màu đòn người dùng đổi 2026-12-24 ("lao ra nên là đỏ. và phóng điện màu tím hoặc xanh tím"):
+
+| Đòn | Màu mới | GDD đang ghi |
+|---|---|---|
+| Arc Eel lao cắn, Sting Krill lao chích | Đỏ | Vàng |
+| Arc Eel phóng điện | Xanh tím sáng, tia lõi trắng | Đỏ |
+
+Đây là hướng của artist, trình Huy sửa `combat-driftlife.md`. Màu phóng điện phải khác vòng tê liệt (tím nhạt), luồng bắt (xanh coban) và ống nền tím.
 
 - Giao `driftlife/chinh/dang-bon-loai-v2.png`: hàng bình thường của bốn loài, hàng tấn công của Arc Eel và Sting Krill, tô đen, cỡ thật 108 px mỗi u trên trời tối và trên xác tàu.
 - Ưu tiên ghép và đổi màu bằng code từ hình đã duyệt. Không cần sinh ảnh mới thì không sinh.
@@ -73,7 +80,7 @@ Nghĩa trong game: mắt đỏ và đèn vàng chỉ bật khi con vật sắp �
 ## Luật chung
 
 - Style: `../15-style-citizen-sleeper/style-chung.md` và bốn hình chuẩn ở `../05-nhan-vat/style-citizen-sleeper/`. Cách làm: mục "Cách làm" ở `ke-hoach.md`.
-- Chiều cao, màu, tính cách theo GDD. Vàng và đỏ ở quái chỉ dùng khi báo đòn. Thấy cần đổi các thứ này thì ghi ra và hỏi điều hành, không tự đổi.
+- Chiều cao, màu, tính cách theo GDD. Màu đòn chỉ hiện khi quái sắp đánh. Thấy cần đổi các thứ này thì ghi ra và hỏi điều hành, không tự đổi.
 - **Không ghi đè hình đã duyệt.** Bản mới nằm trong thư mục `chinh/`, duyệt xong mới thay.
 - Sửa từng nấc nhỏ từ bản đang có. Tối đa 4 lượt sinh mỗi tờ, mỗi phiên một lượt một lúc. Hết quota thì dừng và báo.
 - Nhãn trên tờ: "Ảnh AI, concept, chưa duyệt". Chữ và số đặt bằng code.
