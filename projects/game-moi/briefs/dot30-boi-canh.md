@@ -164,6 +164,29 @@ Bộ món ở `boi-canh-tung-noi.md` nghiêng về đồ sinh hoạt và đống
 
 **Màu ánh sáng (PROPOSED):** màn hình và LED chính lam nhạt `#8FB4FF` hoặc trắng lạnh, máy chạy tốt chấm lục trầm, cảnh báo hổ phách. Xanh ngọc giữ riêng cho Oxy và Recall Beacon. Đỏ sáng và vàng sáng giữ riêng cho báo đòn. Màn hình bối cảnh tối hơn màn bấm được một bậc, không có viền tương tác.
 
+## Dựng theo cụm máy nối nhau, không rải đồ lẻ
+
+Lead 2026-12-25, sau khi xem khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá".
+
+**Đơn vị dựng là cụm, không phải món.** Một cụm là một tổ máy rộng 3 đến 6 u, các bộ phận gắn chung khung hoặc chung bệ, cùng làm một việc. Món lẻ chỉ được đặt khi nó thuộc về một cụm.
+
+1. **Mỗi nơi kể một dây chuyền công việc.** Nhìn là thấy việc bắt đầu ở đâu, chạy qua đâu, kết thúc ở đâu. Các cụm xếp theo đúng thứ tự đó.
+2. **Hai cụm cạnh nhau phải nối bằng ít nhất hai thứ thật:** băng chuyền, ray, ống, máng cáp, sàn nâng, dải LED chạy liền từ cụm này sang cụm kia.
+3. **Lấp mép, chừa giữa.** Cụm máy chiếm ít nhất 60% chu vi, dính liền vào vách, lan can hoặc vỏ tàu. Khoảng giữa để trống cho người đi và đánh nhau, nhưng sàn có ray, vạch, LED nối các cụm.
+4. **Ba bậc chiều cao:** cụm chính cao 2,5 đến 3,5 u, cụm phụ 1 đến 1,8 u, chi tiết dưới 0,6 u. Các bậc chồng lên nhau, che nhau một phần, không đứng rời từng cái.
+5. **Không món nào đứng một mình** cách cụm gần nhất quá 1 u, trừ đèn dẫn đường và vật nhặt được.
+6. **Lặp để ra hệ thống:** cùng kiểu khung, cùng kiểu đèn, cùng ống nối trong cả nơi đó, để đọc ra một trạm do một nhà máy làm.
+
+**Dây chuyền ba nơi mẫu:**
+
+| Nơi | Dây chuyền | Cụm |
+|---|---|---|
+| Bến Ember | Hàng về, dỡ, quét, đưa vào trạm | Vòng đáp có LED. Cần cẩu lớn gắn liền bệ và tủ điều khiển. Băng chuyền chạy dọc mép. Cổng quét hàng có màn hình. Thang nâng đưa thùng xuống trạm Ember. Cụm nạp Oxy và drone sát cửa khí |
+| C1 và đầu C2 | Mặc đồ, kiểm áp, ra ngoài | Dãy tủ đồ liền vách có đèn. Cụm máy áp suất nối ống vào vòng cửa. Trạm kiểm đồ ngoài có màn hình. Ống và máng cáp chạy suốt trần sang C2. Tất cả đã chết, vài đèn còn chớp |
+| Trung tâm và Xưởng | Trung tâm: mọi phòng báo về bàn holo. Xưởng: vật liệu vào, tinh chế, chế, ra đồ | Bàn holo có cáp sàn tỏa ra từng cửa phòng, vách màn hình trạng thái. Xưởng: phễu vật liệu, lò tinh chế, băng ngắn, bàn chế tạo có tay máy trên ray, kệ thành phẩm, xếp thành chữ L liền nhau |
+
+**Duyệt bố cục trước, vẽ chi tiết sau.** Mỗi nơi nộp một bản khối xám có đủ cụm và đường nối, đúng camera, có người mẫu. GDM duyệt xong mới vẽ nét.
+
 ## Độ chi tiết phải đạt
 
 Lead 2026-12-25, kèm ảnh sáu cụm cảnh: "độ chi tiết của map gần tương đối như này". Ảnh ở `file-craft/PhotoCraft/tham-chieu/lead-do-chi-tiet-map.webp`, chỉ trên laptop này, không đưa lên GitHub vì là ảnh tham chiếu.

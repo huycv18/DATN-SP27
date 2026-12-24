@@ -948,6 +948,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Các Vùng map cũng cần có sự thay đổi khác nhau để biết được là tôi đang đi xa hơn", theo kiểu nước tối dần khi lặn sâu của Dave the Diver, và thêm bụi không gian (LOCKED ý). Nền, sao, bụi, nguồn sáng, cảnh đổi liên tục theo khoảng cách tới Ember. Chỉ đổi hình, không đổi tầm nhìn hay độ khó. Lead xem hình minh họa ba khu (`art/C/17-demo-web/minh-hoa-ba-khu.png`): **"Đúng rồi"**, chốt ba mức sáng tối. Mã màu và mật độ chính xác vẫn PROPOSED, chỉnh trên bản chạy. Đốm sáng khu Xa dùng lam xám, xanh ngọc để riêng cho Beacon.
 - Lead gửi ảnh sáu cụm cảnh: "độ chi tiết của map gần tương đối như này" (LOCKED mức chi tiết). Quy ra số tầng và số món ở brief. Góc 45 độ và style giữ nguyên.
 - Lead: "Bối cảnh không gian đang thiếu đi nhiều yếu tố công nghệ vũ trụ quá... thiếu đi máy móc, màn hình, đèn leb" (LOCKED). Mọi phòng và bến có lớp công nghệ bắt buộc, không dùng gỗ và thùng phuy. Số lượng tối thiểu, món DEC-100 đến 116 và màu sáng ở brief là PROPOSED. Bàn bản đồ ở Trung tâm thành bàn holo.
+- Lead xem khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá" (LOCKED). Dựng theo cụm máy lớn nối thành dây chuyền, không rải món lẻ. Duyệt bố cục khối xám trước khi vẽ. Số đo ở brief là PROPOSED.
 - Rêu chân không bám trên vỏ tàu: ý của GDM, chỉ là hình (PROPOSED).
 - Đợt 29 tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.
 
