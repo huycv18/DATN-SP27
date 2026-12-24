@@ -8,14 +8,14 @@
 |---|---|---|---|---|---|---|---|
 | ENV-26_a, ENV-26_on_a, Recall Beacon | Vành đai ngoài, Cinder | theo map | 1,28 x 1,94 | 1,05 x 1,61 | 101 | 84 | Tròn r 0,4, không va chạm. Đề nghị `Height` 2 thành 1,6 |
 | ENV-27_a, ENV-27_used_a, Oxygen Cache | Vành đai ngoài | theo map | 0,81 x 1,11 | 0,58 x 0,81 | 64 | 47 | Tròn r 0,4, không va chạm. Đề nghị `Height` 1 thành 0,8 |
-| ENV-13_bac, trụ bắc kèm ngưỡng (EMBER-005) | Bến Ember | 0,4, 38,35 | trụ cao 2,49 | trụ cao 1,49 | 421,4 | 417,4 | Hộp 0,8 x 0,7, cao 0,75. Giữ nguyên |
-| ENV-13_nam, trụ nam (EMBER-006) | Bến Ember | 0,4, 33,65 | 0,93 x 2,49 | 0,94 x 1,49 | 193 | 193 | Hộp 0,8 x 0,7, cao 0,75. Giữ nguyên |
+| ENV-13_bac, trụ bắc kèm ngưỡng (EMBER-005) | Bến Ember | 0,4, 38,35 | trụ cao 2,49 | trụ cao 1,49 | 421,4 | 309,4 | Hộp 0,8 x 0,7, cao 0,75. Giữ nguyên |
+| ENV-13_nam, trụ nam (EMBER-006) | Bến Ember | 0,4, 33,65 | 0,93 x 2,49 | 0,94 x 1,49 | 193 | 85 | Hộp 0,8 x 0,7, cao 0,75. Giữ nguyên |
 | ENV-16_a, phao Recovery Corridor và đèn ngách | Hành lang, miệng ngách | theo map | 0,54 x 0,89 | 0,37 x 0,61 | 45 | 32 | Không va chạm |
 | ENV-15_a, ENV-15_b, cọc neo (EMBER-001, 002) | Bến Ember | 11, 41,5 và 11, 30,5 | 2,80 x 2,64 | 1,95 x 1,86 | 114,4 | 114,8 (px mỗi u 154) | **Hộp 3 x 1,4 x 1,2 đổi thành 2,1 x 1,0 x 0,85**, tâm giữ nguyên |
 
 - **`base` trong khai báo phải luôn bằng số trong `GreyboxShape`.** Code phóng hình theo tỉ số hai số đó. Nếu gd-world đổi `Radius` của Beacon hay Cache thì đổi `base.r` cho bằng, không thì hình lại to nhỏ sai.
 - **Cọc neo chỉ nhỏ lại sau khi đổi khối va chạm** trong `map-dang-a.json`, do `dung-map-dang-a.mjs` sinh ra (gd-world). `base` mới đã khai là 2,1 x 1, nên trước lúc đó code vẫn phóng hình cho vừa khối cũ. Hình và va chạm vì thế không lệch nhau lúc nào.
-- **Trụ cửa khí: chân và ngưỡng đứng yên trên sàn bến** (Art Lead chốt), đỉnh hạ xuống 1 u trên màn. Khối va chạm vẫn ở mặt phẳng bay (cao 0 đến 0,75 u), còn đỉnh trụ giờ ở khoảng -0,66 u, tức nằm ngay dưới khối đó.
+- **Trụ cửa khí: đỉnh giữ chỗ ở mặt phẳng bay** (GDM chốt), chân và ngưỡng nhích lên 1 u trên màn. Khối va chạm cao 0 đến 0,75 u nằm đúng trên phần đầu trụ người chơi nhìn thấy.
 
 ## Cảng: đo rồi, giữ nguyên
 

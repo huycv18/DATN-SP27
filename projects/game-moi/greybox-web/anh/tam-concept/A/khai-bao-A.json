@@ -15,7 +15,7 @@
    "type": "sprite",
    "file": "tam-concept/A/ENV-13_bac.webp",
    "pxPerU": 108.0,
-   "anchorUp": 417.4,
+   "anchorUp": 309.4,
    "base": {
     "w": 0.8,
     "d": 0.7
@@ -26,7 +26,7 @@
    "type": "sprite",
    "file": "tam-concept/A/ENV-13_nam.webp",
    "pxPerU": 108.0,
-   "anchorUp": 193.0,
+   "anchorUp": 85.0,
    "base": {
     "w": 0.8,
     "d": 0.7
