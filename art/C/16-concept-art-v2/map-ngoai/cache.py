@@ -98,10 +98,10 @@ def kit():
     for t, dung in (("con", False), ("da-dung", True)): im, neo = ve(dung); im.save(D / f"kit/{TEN[t]}.png"); j[TEN[t]] = {"U": U, "neo": neo, "lech_u": 0.0}
     f.write_text(json.dumps(j, ensure_ascii=False, indent=1), "utf8")
 
-def dat(m, t, x, y, den=True):
+def dat(m, t, x, y, den=True, k=1):
     """Đặt Oxygen Cache lên cảnh. Còn khí thì có quầng lam sau dải đèn."""
-    if t == "con" and den: G.quang(m, *m.p(x + .12, y - .12, .4), .95 * m.U, OXY, 120)
-    m.cum(TEN[t], x, y)
+    if t == "con" and den: G.quang(m, *m.p(x + .12, y - .12, .4), .95 * m.U * k, OXY, 120)
+    m.cum(TEN[t], x, y, k=k)
 def den_kit(im, mau=(24, 26, 48)): o = Image.new("RGBA", im.size, mau + (255,)); o.putalpha(im.getchannel("A").point(lambda v: 255 * (v > 127))); return o
 def to():
     sys.dont_write_bytecode = True; sys.path.insert(0, str(V2 / "cinder-trong")); from vat_buong import buong

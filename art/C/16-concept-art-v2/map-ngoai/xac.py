@@ -90,17 +90,30 @@ def lui(p, a=.15): return [(x + c, y + d) for (x, y), (c, d) in zip(p, thut(p, [
 
 def bat_giac(x, y, w, d, v): return [(x - w / 2 + v, y - d / 2), (x + w / 2 - v, y - d / 2), (x + w / 2, y - d / 2 + v), (x + w / 2, y + d / 2 - v), (x + w / 2 - v, y + d / 2), (x - w / 2 + v, y + d / 2), (x - w / 2, y + d / 2 - v), (x - w / 2, y - d / 2 + v)]
 
+def thang(v):
+    """Khối xoay đưa về góc trong khoảng -45 tới 45 độ, đổi rộng và sâu khi cần. Xoay 90 độ thành khối thẳng, 70 độ thành -20 độ."""
+    k = round((v.get("do") or 0) / 90); g = round((v.get("do") or 0) - 90 * k, 6)
+    return v if not k else v | dict(do=g) | (dict(w=v["d"], d=v["w"]) if k % 2 else {})
 def dung(ds):
-    """Danh sách khối (x, y, w, d, do, h) thành danh sách lăng trụ {p, g, h, vat, ha, loai, sang}. Khối chạm nhau, cùng cao thì liền một thân.
-    Dãy ngang dài qua nhiều mảnh ghép 40 u thì gãy ở chỗ giáp mảnh, boong thấp vẫn liền nên không hở."""
-    hopb = [(v["x"] - v["w"] / 2, v["y"] - v["d"] / 2, v["x"] + v["w"] / 2, v["y"] + v["d"] / 2) for v in ds]; ra, moc = [], []; dem = 0
-    trong = lambda x, y, bo=(): any(j not in bo and b[0] < x < b[2] and b[1] < y < b[3] for j, b in enumerate(hopb) if not ds[j].get("do"))
+    """Danh sách khối (x, y, w, d, do, h) thành danh sách lăng trụ {p, g, h, vat, ha, loai, sang, do}. do: độ, dương quay từ +x sang +y (RotationDeg).
+    Khối chạm nhau, cùng cao, cùng góc thì liền một thân. Mỗi thân dựng trong hệ trục của chính nó rồi mới xoay về map, nên góc nào cũng cùng một kiểu vát, gãy.
+    Dãy ngang dài qua nhiều mảnh ghép 40 u thì gãy ở chỗ giáp mảnh, boong thấp vẫn liền nên không hở. Luật này chỉ cho thân không xoay."""
+    ds = [v if v.get("ria") else thang(v) for v in ds]; goc_ = [v.get("do") or 0 for v in ds]
+    tam_ = [xoay([(v["x"], v["y"])], 0, 0, -g)[0] if g else (v["x"], v["y"]) for v, g in zip(ds, goc_)]      # tâm khối trong hệ trục của nó
+    hopb = [(x - v["w"] / 2, y - v["d"] / 2, x + v["w"] / 2, y + v["d"] / 2) for v, (x, y) in zip(ds, tam_)]; ra, moc = [], []; dem = 0
+    def trong(x, y):      # điểm của map có nằm trong khối nào không
+        for b, g, v in zip(hopb, goc_, ds):
+            if v.get("ria"): continue
+            X, Y = xoay([(x, y)], 0, 0, -g)[0] if g else (x, y)
+            if b[0] < X < b[2] and b[1] < Y < b[3]: return True
+        return False
     def giap(i, j):
         a, b = hopb[i], hopb[j]; e = 1e-6
-        if (ds[i].get("do") or ds[j].get("do")) or ds[i]["h"] != ds[j]["h"]: return False, False
+        if ds[i].get("ria") or ds[j].get("ria") or goc_[i] != goc_[j] or ds[i]["h"] != ds[j]["h"]: return False, False
         gx, gy = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
         if gx < -e or gy < -e or max(gx, gy) < .3: return False, False
-        m = max(a[0], b[0]); cat = abs(gx) < e and abs(m / 40 - round(m / 40)) < e and all(ds[k]["w"] > ds[k]["d"] for k in (i, j))
+        m = max(a[0], b[0]); sai = .21 if ("noi" in ds[i]) != ("noi" in ds[j]) else e / 40      # cụm mốc lấn tối đa 0,2 u mỗi bên qua ranh 40 u, vẫn gãy ở đó
+        cat = not goc_[i] and abs(gx) < 2 * sai + e and abs(m - 40 * round(m / 40)) < sai + e and all(ds[k]["w"] > ds[k]["d"] for k in (i, j))
         return True, not cat
     def nhom(tap, k):
         tap, r = set(tap), []
@@ -111,40 +124,40 @@ def dung(ds):
         return r
     for tap in nhom(range(len(ds)), 0):
         v = ds[tap[0]]; h, cao = v["h"], v["h"] > 2; sang = 1 if cao else .76
-        if v.get("do"):      # khối xoay luôn đứng một mình
-            w, d = v["w"], v["d"]; ngang = w >= d; p = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]; dau = {}
-            if max(w, d) >= 6 and not v.get("ria"): dau = {(3 if ngang else 0): (dem % 2, min(1, min(w, d) / 2.2))}; dem += 1
-            q, g = nan(p, dau, min(.5, .28 * min(w, d))); f = lambda q: xoay(q, v["x"], v["y"], v["do"])
-            if dau: i, (_, co) = next(iter(dau.items())); ra.append(dict(p=f(lui(nan(p, {}, lambda b: min(.3, .5 * co) if b in (p[i], p[(i + 1) % 4]) else min(.5, .28 * min(w, d)))[0])), h=h * BOONG, loai="boong", sang=sang))
-            ra.append(dict(p=f(q), g=g, h=h, vat=.3 if not v.get("ria") else .16, ha=.24 if not v.get("ria") else .12, loai="than", sang=sang, do=v["do"])); continue
+        if v.get("ria"):      # mảnh vỡ nhỏ ngoài rìa: một khối vát góc, không gãy
+            w, d = v["w"], v["d"]; q, g = nan([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], {}, min(.5, .28 * min(w, d)))
+            ra.append(dict(p=xoay(q, v["x"], v["y"], v["do"]), g=g, h=h, vat=.16, ha=.12, loai="than", sang=sang, do=v["do"])); continue
+        do = goc_[tap[0]]; dem_, moc_ = dem, sum(not m[2] for m in moc); f = (lambda q: xoay(q, 0, 0, do)) if do else (lambda q: q)      # từ hệ trục của thân về map
         chung = hop_nhat([hopb[i] for i in tap]); dau_, coi = [], []
         for than in nhom(tap, 1):
+            sang = (1 if cao else .76) * max(ds[i].get("noi", 1) for i in than)      # noi: cụm mốc sáng hơn một chút
             p = hop_nhat([hopb[i] for i in than]); n = len(p); ung = []; X, Y = zip(*p); L = max(max(X) - min(X), max(Y) - min(Y))
             for i in range(n):
                 a, b, c, e = p[i - 1], p[i], p[(i + 1) % n], p[(i + 2) % n]; l = dai(b, c); canh = min(dai(a, b), dai(c, e))
                 if cheo(a, b, c) <= 0 or cheo(b, c, e) <= 0 or l > 11 or canh < max(2, .5 * l) or l > .8 * L: continue
-                nx, ny = (c[1] - b[1]) / l, -(c[0] - b[0]) / l; x, y = (b[0] + c[0]) / 2 + nx * .4, (b[1] + c[1]) / 2 + ny * .4; ho = not trong(x, y)
-                cat = abs(nx) > .5 and abs(b[0] / 40 - round(b[0] / 40)) < 1e-6 and not ho
-                if ho or cat: ung.append((not cat, nx + ny, i, min(1, l / 2.6, canh / 5)))      # mặt quay về camera được ưu tiên
+                nx, ny = (c[1] - b[1]) / l, -(c[0] - b[0]) / l; (x, y), (nx_, ny_) = f([((b[0] + c[0]) / 2 + nx * .4, (b[1] + c[1]) / 2 + ny * .4), (nx, ny)]); ho = not trong(x, y)
+                cat = not do and abs(nx) > .5 and abs(b[0] - 40 * round(b[0] / 40)) < .21 and not ho
+                if ho or cat: ung.append((not cat, round(nx_ + ny_, 6), i, min(1, l / 2.6, canh / 5)))      # mặt quay về camera được ưu tiên
             ung.sort(); so_dau = 2 if L >= 8 else 1 if L >= 5 else 0; dau = {}
             for k, (tu_do, _, i, co) in enumerate(ung):
                 if (k < so_dau or not tu_do) and all((i - j) % n not in (1, n - 1) for j in dau): dau[i] = (dem % 2, co); dem += 1
-            dau_ += [(p[i], p[(i + 1) % n]) for i in dau]; coi += [c for _, c in dau.values()]; hep_ = min([1] + [c for _, c in dau.values()]); q, g = nan(p, dau, min(.54 if cao else .45, .5 * hep_ + .08)); ra.append(dict(p=q, g=g, h=h, vat=.36 if cao else .26, ha=.3 if cao else .2, loai="than", sang=sang, dai=L, so_dau=len(dau)))
+            dau_ += [(p[i], p[(i + 1) % n]) for i in dau]; coi += [c for _, c in dau.values()]; hep_ = min([1] + [c for _, c in dau.values()]); q, g = nan(p, dau, min(.54 if cao else .45, .5 * hep_ + .08)); ra.append(dict(p=f(q), g=g, h=h, do=do, vat=.36 if cao else .26, ha=.3 if cao else .2, loai="than", sang=sang, dai=L, so_dau=len(dau)))
             # một điểm nhận diện mỗi thân, đặt ở khối rộng nhất, cách cái khác ít nhất 9 u
             if L < 6 or (not cao and L < 10): continue
             con = 2 if L > 45 else 1
             for i in sorted(than, key=lambda i: -min(ds[i]["w"], ds[i]["d"])):
-                o = ds[i]; hep, x, y = min(o["w"], o["d"]), o["x"], o["y"]; ngang = o["w"] >= o["d"]
-                if any(hypot(x - a, y - b) < 9 for a, b in moc) or max(o["w"], o["d"]) < 5: continue
-                moc.append((x, y)); t = dict(loai="moc", sang=sang, vat=.12, ha=.1)
-                if hep >= 5: w, d = (min(6, .5 * o["w"]), min(4, .52 * o["d"])) if ngang else (min(4, .52 * o["w"]), min(6, .5 * o["d"])); ra.append(t | dict(p=bat_giac(x, y, w, d, .3 * min(w, d)), h=h + .3, day=h))
-                elif hep >= 2.6 and len(moc) % 2: r = min(1.9, .56 * hep); ra.append(t | dict(p=bat_giac(x, y, r, r, .29 * r), h=h + .22, day=h)); ra.append(t | dict(p=bat_giac(x, y, r * .5, r * .5, .145 * r), h=h + .34, vat=.06, day=h + .22))
+                o = ds[i]; hep = min(o["w"], o["d"]); x, y = tam_[i]; ngang = o["w"] >= o["d"]
+                if any(hypot(o["x"] - a, o["y"] - b) < 9 for a, b, _ in moc) or max(o["w"], o["d"]) < 5: continue
+                moc.append((o["x"], o["y"], do)); moc_ += 1; t = dict(loai="moc", sang=sang, vat=.12, ha=.1)
+                if hep >= 5: w, d = (min(6, .5 * o["w"]), min(4, .52 * o["d"])) if ngang else (min(4, .52 * o["w"]), min(6, .5 * o["d"])); ra.append(t | dict(p=f(bat_giac(x, y, w, d, .3 * min(w, d))), h=h + .3, day=h))
+                elif hep >= 2.6 and moc_ % 2: r = min(1.9, .56 * hep); ra.append(t | dict(p=f(bat_giac(x, y, r, r, .29 * r)), h=h + .22, day=h)); ra.append(t | dict(p=f(bat_giac(x, y, r * .5, r * .5, .145 * r)), h=h + .34, vat=.06, day=h + .22))
                 else:
-                    for e in (-.62, .62): ra.append(t | dict(p=bat_giac(x + e, y, .5, o["d"] - .1, .06) if ngang else bat_giac(x, y + e, o["w"] - .1, .5, .06), h=h + .24, vat=.09, day=h))
+                    for e in (-.62, .62): ra.append(t | dict(p=f(bat_giac(x + e, y, .5, o["d"] - .1, .06) if ngang else bat_giac(x, y + e, o["w"] - .1, .5, .06)), h=h + .24, vat=.09, day=h))
                 con -= 1
                 if not con: break
-        hep_ = min([1] + coi); goc = {b for c in dau_ for b in c}      # góc boong ở đầu gãy vát ít để đỡ mép gãy, góc khác vát như thân nên khuất hẳn bên trong
-        ra.append(dict(p=lui(nan(chung, {}, lambda b: min(.3, .5 * hep_) if b in goc else .55)[0]), h=h * BOONG, loai="boong", sang=sang))
+        sang = 1 if cao else .76; hep_ = min([1] + coi); goc = {b for c in dau_ for b in c}      # góc boong ở đầu gãy vát ít để đỡ mép gãy, góc khác vát như thân nên khuất hẳn bên trong
+        ra.append(dict(p=f(lui(nan(chung, {}, lambda b: min(.3, .5 * hep_) if b in goc else .55)[0])), h=h * BOONG, loai="boong", sang=sang))
+        if do: dem = dem_ + (max(v["w"], v["d"]) >= 6)      # thân xoay không làm đổi dáng mép gãy của thân thẳng dựng sau nó
     return sorted(ra, key=lambda t: t["h"])
 
 # ---------------------------------------------------------------- vẽ
@@ -185,10 +198,11 @@ def ve(m, ts, mo=None, S=2, dut=True):
     mau = mau * (sang * (1 + np.where(tuong | (loai != 0), HAT["vach"] + (HAT["vach phai"] - HAT["vach"]) * phai[:, 0], HAT["noc"]) * np.kron(hat(m.U, m.co, (m.x0, m.y0)), np.ones((S, S), np.float32))[Y, X]))[:, None]
     # đường ghép tấm vỏ: nét đứt tối, chạy ngang nóc rồi xuống vách
     tm = np.array(tam, np.float32)[than.astype(int)].T; u, v = x * tm[0] + y * tm[1], y * tm[0] - x * tm[1]; ghep = np.zeros(len(x), bool); than_ = np.array([t["loai"] == "than" for t in ts])[than.astype(int)] & (loai < 2)
-    for q, o, a0, buoc, n_ in ((u, v, tm[2], tm[3], nx * tm[0] + ny * tm[1]), (v, u, tm[4], tm[5], ny * tm[0] - nx * tm[1])):
-        c = np.round((q - a0) / np.maximum(buoc, .01)); xa = np.abs(q - a0 - c * buoc); doc = np.where(tuong, z, o); ghep |= than_ & (buoc > 0) & (c > 0) & (np.abs(n_) < .5) & (xa < NET_GHEP / 2 / np.where(tuong, .707, .816)) & (doc % sum(DUT) < DUT[0])
+    manh = lambda a, b: (np.hypot(R, .5) / np.hypot((a - b) * R, (a + b) * .5), np.maximum(np.abs(b + a), .05))      # camera ép nét khác nhau theo hướng (a, b) của nét: trên nóc, trên vách
+    for q, o, a0, buoc, n_, (day_n, day_v) in ((u, v, tm[2], tm[3], nx * tm[0] + ny * tm[1], manh(-tm[1], tm[0])), (v, u, tm[4], tm[5], ny * tm[0] - nx * tm[1], manh(tm[0], tm[1]))):
+        c = np.round((q - a0) / np.maximum(buoc, .01)); xa = np.abs(q - a0 - c * buoc); doc = np.where(tuong, z, o); ghep |= than_ & (buoc > 0) & (c > 0) & (np.abs(n_) < .5) & (xa < NET_GHEP / 2 / np.where(tuong, .707 * day_v, .816 * day_n)) & (doc % sum(DUT) < DUT[0])
     # dấu nhỏ trên nóc như Cinder: chữ thập hoặc ba đinh tán, thưa, khoảng 40% ô 6 u
-    cx, cy = np.floor(x / 6), np.floor(y / 6); ng = lambda k: np.modf(np.abs(np.sin(cx * 12.9898 + cy * 78.233 + k) * 43758.5453))[0]; dx, dy = (x - (cx + .25 + .5 * ng(1)) * 6), (y - (cy + .25 + .5 * ng(2)) * 6); r_ = lambda e: np.hypot(dx - e, dy)
+    cx, cy = np.floor(u / 6), np.floor(v / 6); ng = lambda k: np.modf(np.abs(np.sin(cx * 12.9898 + cy * 78.233 + k) * 43758.5453))[0]; dx, dy = (u - (cx + .25 + .5 * ng(1)) * 6), (v - (cy + .25 + .5 * ng(2)) * 6); r_ = lambda e: np.hypot(dx - e, dy)
     thap = (np.minimum(np.abs(dx), np.abs(dy)) < .024) & (np.maximum(np.abs(dx), np.abs(dy)) < .16); dinh = np.any([np.abs(r_(e) - .055) < .022 for e in (-.24, 0, .24)], 0); ghep |= (loai == 0) & than_ & ((thap & (ng(3) < .2)) | (dinh & (ng(3) > .8)))
     mau = f(ghep & dut, MUC_NET * 1.15); o = np.zeros((H, W, 4), np.float32); o[Y, X, :3] = mau; o[Y, X, 3] = 255; sd = np.full((H, W), 1e6, np.float32); sd[Y, X] = B
     # nét mực theo cạnh khối: lấy mẫu dọc cạnh, chỗ bị che thì bỏ
@@ -206,4 +220,8 @@ def ve(m, ts, mo=None, S=2, dut=True):
 if __name__ == "__main__":      # tự kiểm: hợp khối đúng diện tích, mọi hình nằm trong chân va chạm
     p = hop_nhat([(0, 0, 4, 2), (4, .5, 9, 3)]); assert abs(dt(p) - 20.5) < 1e-6
     for t in dung([dict(x=5, y=1, w=10, d=4, do=0, h=2.4), dict(x=15, y=1, w=10, d=3, do=0, h=2.4)]): assert all(-1e-6 <= x <= 20 + 1e-6 and -1 - 1e-6 <= y <= 3 + 1e-6 for x, y in t["p"]), t
+    khoi = ((5, 1, 10, 4), (5, 4, 4, 2)); goc0 = dung([dict(x=x, y=y, w=w, d=d, do=0, h=2.4) for x, y, w, d in khoi])
+    for do in (25, 45, 70, 90, -160):      # xoay cả cụm khối: vẫn liền một thân, đủ phần, nằm trọn trong chân đã xoay
+        b = dung([dict(zip("xy", xoay([(x, y)], 0, 0, do)[0]), w=w, d=d, do=do, h=2.4) for x, y, w, d in khoi]); assert [t["loai"] for t in goc0] == [t["loai"] for t in b], do
+        for t in b: assert all(any(abs(X - x) < w / 2 + 1e-4 and abs(Y - y) < d / 2 + 1e-4 for x, y, w, d in khoi) for X, Y in xoay(t["p"], 0, 0, -do)), do
     print("ổn")
