@@ -1,4 +1,4 @@
-"""Tờ so tóc Niamh: A, B, C (C cỡ lớn nhất), kèm tô đen.
+"""Tờ so tóc Niamh: C và C đảo chiều, cùng cỡ, kèm tô đen.
 Mặt và thân ảnh sinh khớp bản chốt nên không ghép đè.  Chạy: python -X utf8 -I ghep_so_toc.py
 """
 import sys
@@ -35,16 +35,16 @@ def cat(im):
     return mm
 
 
-v8 = Image.open(O / "gen/niamh-v8-1.png").convert("RGB").resize(goc.size, Image.LANCZOS)
-hinh = [("A: đung đưa nhẹ", lay("a")), ("B: bay rõ", lay("b")), ("C: kiểu B, đung đưa như A", v8)]
+mo = lambda t: Image.open(O / f"gen/{t}.png").convert("RGB").resize(goc.size, Image.LANCZOS)
+hinh = [("C", mo("niamh-v8-1")), ("C đảo chiều", mo("niamh-v9-1"))]
 mat_na = [cat(im) for _, im in hinh]
 ys, xs = np.nonzero(np.any(mat_na, axis=0))
 khung = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)  # cùng một khung nên cùng tỉ lệ
 to = Image.new("RGB", (1920, 1080), NEN)
 d = ImageDraw.Draw(to)
 d.text((40, 24), "NIAMH, so tóc", font=font(40), fill=HONG)
-# C to nhất: (tâm x, đỉnh, cao hình, đỉnh tô đen, cao tô đen)
-CHO = ((240, 240, 500, 790, 250), (690, 240, 500, 790, 250), (1420, 30, 960, 440, 420))
+# hai hình cùng cỡ: (tâm x, đỉnh, cao hình, đỉnh tô đen, cao tô đen)
+CHO = ((420, 90, 900, 450, 540), (1350, 90, 900, 450, 540))
 for (ten, im), mn, (x, y, cao, yd, caod) in zip(hinh, mat_na, CHO):
     rgba = im.convert("RGBA")
     rgba.putalpha(Image.fromarray((mn * 255).astype("uint8")))
@@ -53,7 +53,6 @@ for (ten, im), mn, (x, y, cao, yd, caod) in zip(hinh, mat_na, CHO):
     lon, nho = co(cao), co(caod)
     to.paste(lon, (x - lon.width // 2, y), lon)
     d.text((x, y + cao + 8), ten, font=font(24), fill=CHU, anchor="ma")
-    xd = 1800 - nho.width // 2 if cao > 600 else x - nho.width // 2
-    to.paste(Image.new("RGB", nho.size, (30, 34, 66)), (xd, yd), nho.getchannel("A"))
+    to.paste(Image.new("RGB", nho.size, (30, 34, 66)), (x + 270, yd), nho.getchannel("A"))
 d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=font(14, False), fill=XAM, anchor="ra")
 to.save(O / "so-toc-niamh.png")
