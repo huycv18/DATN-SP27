@@ -240,6 +240,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const phong = createPhong();
   const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong, itNhay });
   const khongGian = createKhongGian({ g, makeCanvas, ctx, calm: giamChuyenDong, vung: cacVung });
+  let raiNay = 1; // mảnh tự rải ở lớp sâu còn hiện bao nhiêu, vùng có tranh thật thì tắt
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
@@ -370,7 +371,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (layer.khoaNho !== khoa || layer.nhoTu !== layer.sprites) Object.assign(layer, { khoaNho: khoa, nhoTu: layer.sprites, nho: new Map() });
     for (const piece of layer.pieces) {
       if (night && !piece.landmark && sparseOut(piece.id)) continue;
-      if (piece.landmark && canhNay?.thay?.has(piece.landmark)) continue;
+      if (piece.landmark ? canhNay?.thay?.has(piece.landmark) : raiNay <= 0.01) continue;
       const [x, z] = pieceAt(piece, f, cam.x, cam.z, time);
       const p = cam.toScreen(x, z, piece.h);
       let s = layer.nho.get(piece);
@@ -1032,6 +1033,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       phongNay = isCinder(c.map) && imageMode() !== 'khoi' ? phong.hien(images, c.map, pl, P) : null;
       canhNay = phongNay ?? (c.map && !isCinder(c.map) && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null);
+      raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       nhipBoss(time);
       const { items, casters, self, duoiTranh } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null, duoiTranh: [] };
@@ -1057,12 +1059,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
-      drawPieces(cam, layers.L4 ?? []);
+      const rai = (v) => (v.piece.landmark ? 1 : raiNay);
+      drawPieces(cam, layers.L4 ?? [], rai);
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
       if (coMau) khongGian.suong('L4');
       for (const name of ['L3', 'L2']) {
-        drawPieces(cam, layers[name] ?? []);
+        drawPieces(cam, layers[name] ?? [], rai);
         canhSau(name);
         if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
@@ -1149,7 +1152,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (canhNay) canh.truoc(cam, canhNay.khac, P, chest, time);
       if (coMau) khongGian.truoc(cam, time, chest);
       // Mảnh L0 che người thì mờ đi.
-      drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
+      drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v) * raiNay, night);
 
       nhanSang();
 

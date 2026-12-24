@@ -3,7 +3,7 @@ import { test, assert } from './khung.mjs';
 import { chanTuKhung, chanDaDoi } from '../../tools/canh/xuat.mjs';
 import { veSan } from '../../tools/canh/sinh.mjs';
 import { basePoint, readImage } from '../src/render/anh.mjs';
-import { chiaLop, doanTroi } from '../src/render/canh.mjs';
+import { chiaLop, doanTroi, theoVung } from '../src/render/canh.mjs';
 import { DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
 
 const gan = (a, b, lech = 0.02) => assert.ok(Math.abs(a - b) <= lech, `${a} khác ${b}`);
@@ -94,6 +94,17 @@ test('nạp hình: hình phòng về sau phần cần ngay, nạp lại lúc đa
   cho.shift()();
   await lai;
   assert.equal(store.size, 3);
+});
+
+test('tranh theo vùng: trong vùng có tranh thì tắt mảnh tự rải, tranh vùng xa không lấn sang', () => {
+  const o = (x) => ({ vong: [[[x, 0], [x + 100, 0], [x + 100, 100], [x, 100]]] });
+  const vung = [o(0), o(100), o(300)];
+  const ds = ['VG1', 'VG3', 'BEN-EMBER'].map((id) => ({ entry: { room: { id } } }));
+  const xem = (x) => { const { tranh, rai } = theoVung(ds, vung, x, 50); return [tranh.get('VG1'), tranh.get('VG3'), rai]; };
+  assert.deepEqual(xem(50), [1, 0, 0]);
+  assert.deepEqual(xem(100), [1, 0, 0.5]);
+  assert.deepEqual(xem(150), [0, 0, 1], 'vùng chưa có tranh thì vẫn rải');
+  assert.equal(theoVung(ds, vung, 50, 50).tranh.has('BEN-EMBER'), false);
 });
 
 test('một hình đặt nhiều chỗ: chỉ tải một lần, lớp sâu chỉ làm mờ một lần', async () => {

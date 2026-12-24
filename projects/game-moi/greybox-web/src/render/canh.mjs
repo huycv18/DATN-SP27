@@ -1,11 +1,30 @@
 // Lớp bối cảnh xuất từ file cảnh PhotoCraft (tools/canh/xuat.mjs, GD-113), phần không xếp cùng vật đứng: tiền cảnh, ánh sáng, lớp sâu.
 // Sàn và L1 đi chung đường với hình phòng cũ. Chỉ là hình.
-import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf } from './lop.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
+import { vaoTrong } from './khong-gian.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
+// Tranh thật ở lớp sâu giữ nét và màu, chỉ tối dần theo lớp (GDM 2026-12-25). L2 phải tối hơn thân tàu ở mặt bay, không thì tưởng là vật chặn. Tối theo khoảng cách ở khong-gian.mjs. Blur: px trên màn.
+const TRANH_SAU = { L2: { BrightnessCap: 62, Saturation: 95, Blur: 0 }, L3: { BrightnessCap: 50, Saturation: 85, Blur: 0 }, L4: { BrightnessCap: 38, Saturation: 70, Blur: 2 } };
+
+const kep01 = (v) => Math.max(0, Math.min(1, v));
+/** Camera ở (x, z) thì tranh vùng nào hiện, và mảnh game tự rải còn hiện bao nhiêu. ds: mọi hình của cảnh, vung: ranh tám vùng theo thứ tự VG1 tới VG8.
+ *  Tranh vùng khác tắt dần từ 4 tới 14 u ngoài ranh. Mảnh tự rải tắt dần quanh ranh vùng đã có tranh. */
+export function theoVung(ds, vung, x, z) {
+  const tranh = new Map();
+  let rai = 1;
+  for (const id of new Set(ds.map((d) => d.entry.room.id))) {
+    const v = vung[Number(/^VG(\d)$/.exec(id)?.[1]) - 1];
+    if (!v) continue;
+    const sau = Math.max(...v.vong.map((w) => vaoTrong(w, x, z)));
+    tranh.set(id, kep01((sau + 14) / 10));
+    rai = Math.min(rai, 1 - kep01(0.5 + sau / 16));
+  }
+  return { tranh, rai };
+}
 
 /** Khung của một hình khai kiểu room trên màn cơ sở. */
 export const khungHinh = (e, P) => {
@@ -53,9 +72,10 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   // Hình lớp sâu đã làm mờ, một bản cho mỗi hình ở mỗi lớp. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs).
   // shortcut: giữ 32 bản dùng gần nhất, một màn thấy nhiều hình sâu khác nhau hơn số đó thì tăng lên.
   const nuong = { L2: new Map(), L3: new Map(), L4: new Map() };
-  const banMo = (img, lop, p) => {
+  const banMo = (img, lop, p, pxPerU) => {
     const kho = nuong[lop];
-    const ra = kho.get(img) ?? painter.bake(img, { ...p, Fog: 0 }, lop === 'L2' ? 1 : 0.5, lop === 'L2' ? 1 : 0.5);
+    const thu = lop === 'L4' ? 0.5 : 1;
+    const ra = kho.get(img) ?? painter.bake(img, p, thu, (thu * pxPerU) / PX_U);
     kho.delete(img);
     kho.set(img, ra); // vừa dùng thì về cuối hàng
     if (kho.size > 32) kho.delete(kho.keys().next().value);
@@ -63,12 +83,15 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   };
   let banCu = null;
   let nho = null;
+  let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
   const ve = (cam, ds, P, { time = 0, che = null } = {}) => {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     const prof = profilesOf(ctx.data, ctx.params);
     for (const { entry, box } of ds) {
-      const { lop, tam } = entry.room;
+      const { lop, tam, id } = entry.room;
+      const mo = tranhVung.get(id) ?? 1;
+      if (!mo) continue;
       const { hien, goc } = dang(entry, time);
       if (!hien) continue;
       const [tx, ty] = tam ? doanTroi(prof[lop]?.Parallax ?? 1, tam, cam, P) : [0, 0];
@@ -78,8 +101,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       let img = entry.img;
-      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, prof[lop]);
-      g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1);
+      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, TRANH_SAU[lop], entry.pxPerU);
+      g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
       else g.drawImage(img, x, y, w, h);
     }
@@ -99,6 +122,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
+    /** Gọi đầu khung ngoài trời. Trả phần còn hiện của mảnh game tự rải ở lớp sâu, 0 tới 1. */
+    vung(cam, ds, ranh) { const { tranh, rai } = theoVung(ds, ranh, cam.x, cam.z); tranhVung = tranh; return rai; },
     /** Gọi đầu khung: chọn món nào được động. ds: mọi lớp của cảnh đang vẽ. */
     chon(cam, ds, P, thay) { duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay); },
     /** Một món ở Sàn hay L1. */
