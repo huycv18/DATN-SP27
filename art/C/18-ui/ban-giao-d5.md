@@ -10,7 +10,18 @@ Art Lead viết 2026-12-24. **Chưa xem trên trình duyệt.** Khung đã kiể
 | Tranh trạm và vùng bấm | `tranh/tram-hong`, `tranh/tram-da-sua`, `tranh/khoang.json` |
 | World Map và ranh vùng | `tranh/map-khong-chu`, `tranh/map-vung.json` |
 
-Tới sau: nút, focus, tab, ô, thanh, cột Oxy, nhãn phím, thẻ tên (`khai-bao-ui-2.json`), huy hiệu, dấu map, sương (`dau/khai-bao-dau.json`). Mẫu CSS của khung ở `thu-co-gian.html`.
+| Nút, focus, tab, ô, thanh Cargo, cột Oxy, nhãn phím, thẻ tên, huy hiệu nhỏ | `khai-bao-ui-2.json` |
+| Huy hiệu trên tranh trạm, dấu World Map, sương | `dau/khai-bao-dau.json` |
+
+Mẫu CSS của khung ở `thu-co-gian.html`. Hình mẫu để so: `to-thanh-phan.png`, `to-kiem-dau.png`.
+
+**Cách ghép, dễ sai nhất:**
+
+- Cột Oxy xếp vỏ, khí, kính. Khí cắt từ dưới lên, làm tròn lên bội 16 px, mỗi vạch 5%. Khí đổi hình ở 50% và 10%, vỏ đổi ở 25% và 10%.
+- Nút trỏ: dời cả nút lên 4 px. Nút bấm: chỉ dời chữ xuống 3 px. Số ở trường `dich`.
+- Dấu mình trên World Map có hai lớp cùng tâm: ▽ hoặc ◇ đứng yên, chỉ mũi hướng xoay.
+- Sương phủ cả khung tranh, chừa vùng đã mở và một vòng quanh Station Ember. Năm bước ghép ở `khai-bao-dau.json`.
+- Lối vào Cinder ở (100, 56), Station Ember tính theo cửa khí (0, 36), đổi sang px bằng công thức trong `map-vung.json`.
 
 ## Màn nào dùng khung nào
 
