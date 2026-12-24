@@ -8,7 +8,7 @@ D = Path(__file__).resolve().parent; GOC = D.parents[2]; ANH = GOC / "projects/g
 U, W, H, MUC_ = 1080 / 11.4, 1920, 1080, (18, 20, 52); AM, HO_PHACH, LANH = (255, 190, 116), (240, 168, 78), (196, 214, 255); BANG = json.loads((ANH / "bang-anh.json").read_text("utf8"))["images"]
 hx6 = lambda t: np.array([int(t[i:i + 2], 16) for i in (1, 3, 5)], float); u8_ = lambda a: np.uint8(np.clip(a, 0, 255)); noi = lambda a, b, t: a + (b - a) * t
 MOC = (60, 250, 435); MOOD = {"tren": ("#3A4A9C", "#232A63", "#0B1030"), "duoi": ("#27336F", "#171B47", "#05071B"), "sao": (1, .35, .08), "van": (.8, .45, .3), "mau_van": ((122, 92, 190), (84, 62, 128), (30, 74, 92)), "bui": ((.08, .05, 0), (.16, .10, .05), (.28, .14, .08)), "mep": (0, .15, .35)}
-VUNG = {"VG1": ("#C9793F", .10), "VG3": ("#8C5A72", .15), "VG8": ("#4B3F7A", .20)}
+VUNG = {"VG1": ("#C9793F", .10), "VG3": ("#8C5A72", .15), "VG8": ("#4B3F7A", .20), "VG5": ("#2A2F7A", .15), "VG6": ("#5B4A4A", .20)}
 def mood(k, kc):
     """Giá trị nội suy theo khoảng cách tới cửa khí."""
     v = [hx6(x) if isinstance(x, str) else np.array(x, float) for x in MOOD[k]]; i = 0 if kc < MOC[1] else 1; return noi(v[i], v[i + 1], min(1, max(0, (kc - MOC[i]) / (MOC[i + 1] - MOC[i]))))

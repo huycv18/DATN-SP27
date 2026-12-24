@@ -68,3 +68,18 @@ Tờ: `dang-moi-1-v1.png`, `dang-moi-2-v1.png`, dựng bằng `python -B -X utf8
 | Giống vũ khí | Rifle 2 rõ là nỏ, Rifle 1 mức nhẹ |
 
 `gen/khoi-d-1.png`, `gen/khoi-d-2.png` là khối của lượt 1, năm dáng thay nằm ở `gen/khoi-d-3.png`.
+
+## Đồ hai tay (2026-12-25)
+
+Khối: `khoi_e.py`, tờ xem nội bộ `khoi-hai-tay.png`. Lớp Việt cầm hai tay: `tay.py`, tách từ hai dáng đã duyệt. Dựng tờ: `python -B -X utf8 to_hai_tay.py e1-v1-1 e2-v1-1 hai-tay-v1.png`, in luôn hai điểm cầm theo phần trăm. Vẽ: `bash gen/ve-e.sh 1 v1` và `bash gen/ve-e.sh 2 v1`, prompt `gen/p-e1.txt`, `gen/p-e2.txt`.
+
+Một lượt `e1-v1` đã gọi rồi tự dừng sau khoảng một phút khi có tin nhường C1, C2: không có ảnh.
+
+| Đọc mù khối (subagent, không phải người thật) | Đúng ý | Còn sai |
+|---|---|---|
+| Lần 1 | Cưa đĩa, cưa xích, sào gắp, Rifle (súng bắn tỉa), Tether A | Stasis, hai Thermal |
+| Lần 2 | Như trên, Rifle chắc vừa | Stasis (súng bắn đinh), Thermal A (xẻng), Thermal B (cây lau). Rifle và Stasis dễ nhầm ở 40 px |
+
+Sau lần 2 đã sửa, chưa đọc mù lại: ống ngắm Rifle cao hơn, bình khí Stasis thành khối tròn lớn, lưỡi Thermal A cong nhọn, đầu Thermal B hình mũi giáo.
+
+Lưỡi cưa của Salvage Cutter: khối đã có đĩa và xích đủ hình dưới tấm chắn, tách thành lớp riêng sau khi Lead chọn dáng.

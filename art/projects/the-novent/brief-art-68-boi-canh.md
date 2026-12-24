@@ -177,3 +177,26 @@ Việc dở các phiên khác để lại:
 - **Cinder:** C1 xong. C2, C3, C5, C6, C7 có tranh bản đầu trên máy (chưa commit vì sẽ sửa), hình dẫn bản dày dựng bằng `cinder2.py`. Chưa viết bước ghép ô sàn: chỉ lấy sàn và vách sập, giữ máy sát vách.
 - **Loạt GPT soạn sẵn trong `gpt/`:** `loat-cinder-a.tsv` 10 lượt, ghép xong mới chạy `loat-cinder-b.tsv` 4 lượt. Riêng C3: dòng 1, 2 của a, rồi dòng 1 của b. `loat-ember-9.tsv` 9 lượt (nóc mới `noc-02`, sửa KH01, KH07, sáu bản lúc hỏng), chạy `LUOT=1`.
 - **Điều phải giữ khi làm Cinder:** chín cụm giữa phòng CUM-99 đến 107 (`boi-canh-tung-noi.md` 3.2, 6) vẽ rời, chân đúng khung va chạm. CUM-106 không ghi Solace, CUM-103 không người, không máu. Đặt sẵn buồng ngủ đông khi soi. Sàn dày chi tiết phẳng, có lớp trên đầu mờ được. C4 là kim loại đổ, không phải bê tông. C2 không dải trơn quá 5 u. Vạch dẫn C5 đi theo x = 31,5 rồi rẽ đông ở y = 17,6. C6 chỉ có sàn phẳng, để tối.
+
+**art-trang-bi, vùng ngoài trời và vũ khí** (đường dẫn tính từ `art/C/20-boi-canh/`, 03:45 ngày 25/12):
+
+- **C1:** xong, trong git (a3c70ad, 6f7ed24), dựng lại bằng `tach_c1.py`, bản dự phòng `file-craft/PhotoCraft/canh-khoi/C1-tach.pcraft`.
+- **VG2:** đã vào game (d6c090f). Còn một bản vá chưa xuất: một tấm nền lộ điểm chụm vệt cào sai chỗ gần (160; 12), đã sửa trong `dat_vg2.py`. Chạy `python -B -X utf8 dua_vao_game.py VG2` (tự chờ khóa, ghép, kiểm, commit, trả khóa). Kiểm báo hở nhiều ở (94; 30) có thể do ảnh chưa nạp xong lúc quét, đo lại khi máy rảnh.
+- **VG4:** đã vào game (d6c090f), 0,64 MB, hở 1 trong 122 khung ở (222; -103). Bảng đặt `dat_vg4.py`. Khung thật ở `vung/khung-that/VG4-1..3.jpg`, chưa ai duyệt.
+- **VG7:** thiếu đúng một tranh `vg7-nen-da`, loạt sẵn `gpt/vung/loat-vg7-nen-da.tsv`. Có tranh thì chạy `cat_xanh.py vung/vg7-nen-da.png`, `dat_vg7.py`, rồi `dua_vao_game.py VG7`. Bảng đặt chưa thử lần nào.
+- **VG8:** đủ tranh, cụm máy lạnh đã vào kho `canh/mon/vg8-cum-dinh.pcraft`. art-canh-mau ghép.
+- **Vũ khí ART-69:** khối tám dáng hai tay, kim rời, điểm cầm và prompt đã xong, xem `art/C/20-vu-khi/khoi-hai-tay.png` và `ghi-chu.md` cùng thư mục. Chưa vẽ tranh nào, cần 2 đến 4 lượt GPT. Lead chưa duyệt khối.
+
+**art-canh-mau, VG3, VG5, VG8** (đường dẫn tính từ `art/C/20-boi-canh/`, 25/12). Cả ba đã vào game trước khi có lệnh dừng, art-bai-vo nhận tiếp. Bảng đặt là `dat-vung-358.json`, sửa trong `dat_358.py` rồi chạy `dat_358.py VGx` và `dat_358.py ghep VGx` (giữ khóa trước). Khung thật ở `that/`.
+
+- **VG3** (8f4953c): sáu cụm đọc rõ. Còn phải chỉnh: dời tấm nền L2 sát ranh VG6 (thấy khi đứng ở (357; 107)), thay hai lát cắt khi có bản sửa mép răng tem, thả lớp xa `vung/cat/xa-cradle.png`. Hai chỗ (172; 160), (271; 85) chưa soi bằng khung thật.
+- **VG5** (568db0b): lòng hố để trống, hai cụm mép rách, hai bờ đá. Còn phải chỉnh: dời tấm nền L2 sát ranh VG6 (thấy khi đứng ở (415; 129) và (357; 107)), chưa có lớp xa. Đá xa game tự rải hiện thành khối xanh ở (372; 10), Tech Lead đã nhận tin.
+- **VG8** (52dfc13): máy lạnh ở (376; -32), hai búi rễ cáp, hai cụm cột băng. Còn phải chỉnh: hình VG4, VG5 trôi lấn vào vùng, chưa có lớp xa. Cả ba vùng rải tấm nền ở L2, khác luật mới của gd-world (tối đa một cụm L2 mỗi khung, dài không quá 9 u), cần Art Lead chốt giữ hay bỏ.
+
+## Art Lead chốt lúc 04:00 ngày 25/12
+
+- Tấm nền ở L2: giữ tới khi game bỏ nhòe và sương xám ở L3. Lúc đó dời nền về L3, L2 chỉ còn một cụm mỗi khung theo luật gd-world.
+- Dung lượng: VG3, VG5 được tới 1,7 MB, vì trần cả game đã là 40 MB và hình dùng chung với vùng khác.
+- Tới 9:20, việc không cần GPT: đưa Trung tâm, Xưởng vào Demo, rồi tách lớp KH01, KH02, KH03, KH04, KH06, KH07, KH13 từng phòng một.
+- 9:20: thân tàu và đá (ba tờ), rồi `loat-cinder-a.tsv`.
+- Cửa Cinder nhìn từ ngoài (VG2-3) còn hình cũ, vẽ cùng loạt Cinder.
