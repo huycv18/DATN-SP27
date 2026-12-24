@@ -522,80 +522,46 @@ Bảng phím là một khối dùng chung với Cài đặt, nhóm Điều khi�
 
 **Tạm dừng.** Vào để quay lại chơi hoặc rời đi. Lead chốt ngày 2026-12-25: cột nút ở giữa màn, không để sang trái. Mẫu `mau-tam-dung-v2.jpg`. Cảnh đang chơi phủ tối, ẩn hết HUD, không có dòng nhiệm vụ (HUD đã có). Tiêu đề "Tạm dừng" giữa màn, tâm y 307. Nút cùng kiểu và cùng bề ngang Home (560, x 680-1240): Tiếp tục cao 92 (y 387-479, focus, cam), Sổ tay, Cài đặt, Về màn mở đầu cao 68, cách nhau 14. Thanh đáy giữa: Lên, Xuống "Chọn", Enter "Vào", Esc "Tiếp tục". Esc hoặc Start đóng. Chơi từ 2 người: thêm "Mời bạn" sau Sổ tay và dòng "Thời gian vẫn chạy" dưới nút cuối, cùng ở giữa.
 
-**Cài đặt.** K4. Lead duyệt mẫu `mau-cai-dat-v2.jpg` ngày 2026-12-25. Mở từ Home nền là tranh Home, mở từ Tạm dừng nền là cảnh đang chơi, đều phủ tối 80%. Tọa độ đo từ mẫu.
+**Cài đặt.** K4. Lead duyệt bản 3 ngày 2026-12-25 ("Làm theo mẫu"), mẫu `mau-cai-dat-v3-hinh-anh.jpg`, `-dieu-khien.jpg`, `-ho-tro.jpg`, thay bản 2. Một cột ở giữa màn, ba trang. Mở từ Home nền là tranh Home, mở từ Tạm dừng nền là cảnh đang chơi, đều phủ tối 80%. Tọa độ đo từ mẫu.
 
 | Phần | x | y |
 |---|---|---|
-| Icon bánh răng và "Cài đặt" cỡ 46 | 120-355 | 56-112 |
-| Vạch trang trí | 376-1586 | 84 |
-| "Tự lưu trên máy này" cỡ 20, canh phải | 1606-1800 | 70-96 |
-| Thẻ nhóm 340 x 96: icon, tên cỡ 26, dòng phụ cỡ 18 (tối đa hai dòng) | 120-460 | 152, 260, 368, 476 |
-| Khung danh sách trắng ngà | 494-1371 | 152-984 |
-| Dòng Mức nhanh, luôn ở đầu nhóm Hiển thị | 528-1336 | 172-228 |
-| Tiêu đề phụ kèm vạch đứt | 528-1336 | cao 36 |
-| Dòng mục cao 76: icon 30, tên cỡ 22, dòng phụ cỡ 18, điều khiển canh phải | 528-1336 | xếp tiếp |
-| Khung navy | 1406-1800 | 152-984 |
-| Khung navy: tên mục cỡ 30 | 1432-1773 | 184-220 |
-| Hình trước sau 340 x 268, vạch chia giữa, nhãn hai góc dưới | 1432-1773 | 232-500 |
-| Câu giải thích cỡ 22, tối đa bốn dòng | 1432-1773 | 518-640 |
-| Bảng "Đang đặt", "Mặc định", "Khoảng chỉnh", "Tốn máy" (ba vạch) | 1432-1773 | 660-850 |
-| Thanh đáy: "Q E Đổi nhóm", "↑ ↓ Chọn mục", "← → Chỉnh", "R Về mặc định", phải "Esc Quay lại" | 120-1800 | 996-1080 |
+| Tiêu đề "Cài đặt" cỡ 60, giữa màn | tâm 960 | tâm 182 |
+| Ba thẻ trang cỡ 26: Hình ảnh, Điều khiển, Hỗ trợ. Trang đang mở chữ sáng, gạch cam 5 ở y 285 | tâm 787, 980, 1153 | tâm 258 |
+| Khung navy, viền 2, bo 16, cao theo số dòng | 461-1459 | từ 307, đáy cách dòng cuối 15 |
+| Dòng mục cao 84, bước 88. Dòng focus tô cam đặc, chữ navy | 476-1444 | dòng đầu 321-405 |
+| Tên mục cỡ 28 | từ 507 | giữa dòng |
+| Mũi tên ‹ › và giá trị cỡ 28 | ‹ 1047, giá trị tâm 1224, › 1401 | giữa dòng |
+| Thanh kéo dày 12, nút tròn 40, số phần trăm | thanh 1040-1327, số 1350-1414 | giữa dòng |
+| Bảng phím (trang Điều khiển), hai cột, năm dòng, dưới vạch chia y 417 | cột 506 và 977 | 465, 527, 589, 651, 713 |
+| Một câu giải thích cỡ 22 cho mục đang chọn | tâm 960 | dưới khung 34 |
+| Thanh đáy giữa: Q E "Đổi trang", ← → "Chỉnh", R "Về mặc định", Esc "Quay lại" | 547-1372 | tâm 1039 |
 
-Cỡ 18 chỉ dùng cho dòng phụ của màn này (theo mẫu), cao hơn thì tốt, không nhỏ hơn.
+| Trang | Mục | Kiểu | Giá trị | Mặc định | Câu giải thích |
+|---|---|---|---|---|---|
+| Hình ảnh | Toàn màn hình | Mũi tên | Tắt, Bật | Web Tắt, Unity Bật | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. |
+| Hình ảnh | Độ sáng | Thanh kéo kèm số | 40-100%, bước 10 | 60% | Kéo tới khi vừa đủ nhìn thấy cảnh phía sau. |
+| Hình ảnh | Chất lượng hình | Mũi tên | Nhẹ máy, Cân bằng, Đẹp nhất | Cân bằng | Đặt nhanh bụi và đèn theo sức máy. |
+| Hình ảnh | Cỡ chữ và nút | Mũi tên | 90, 100, 110, 125% | 100% | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. |
+| Điều khiển | Khi khoan, bắt, mở | Mũi tên | Giữ phím, Bấm phím | Giữ phím | Đổi sang Bấm phím: bấm một lần để làm, bấm lần nữa để dừng. |
+| Điều khiển | Bảng phím | Chỉ đọc | - | - | - |
+| Hỗ trợ | Gợi ý cho người mới | Mũi tên | Tắt, Bật | Bật | Hiện một dòng chỉ cách làm khi gặp việc mới. |
+| Hỗ trợ | Giảm rung và chuyển động | Mũi tên | Tắt, Bật | Theo máy | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. |
+| Hỗ trợ | Giảm nhấp nháy | Mũi tên | Tắt, Bật | Tắt | Đèn và cảnh báo đang chớp chuyển sang sáng đều. |
 
-**Khung co theo nội dung** (2026-12-25, GDM). Khung trắng ngà cao theo số mục của nhóm: lề dưới dòng cuối bằng lề trên dòng đầu (17), tối đa 152-984, dài hơn thì cuộn. Nhóm ba mục cao 264 (y 152-416). Phần còn lại để lộ tranh nền. Khung navy co theo nội dung của nó, đáy cách dòng cuối của bảng 17, không buộc bằng khung trắng. Mục không có hình thì bảng nằm ngay dưới câu giải thích, cách 40.
+Chất lượng hình gộp bụi và đèn: Nhẹ máy là bụi Ít, đèn và quầng Tắt. Cân bằng là Vừa, Bật. Đẹp nhất là Dày, Bật.
 
-**Hình xem trước riêng từng mục.** Gợi ý cho người mới: hai dải 340 x 133 xếp trên dưới, cùng một cảnh, trên "Tắt" không có gì, dưới "Bật" có Thanh chỉ dẫn. Viền vật nhặt đậm: trái "Tắt" vật không viền, phải "Bật" vật có viền trắng, cùng một cảnh. Giảm chuyển động không cần hình. Không dùng lại hình Độ sáng cho mục khác.
-
-**Cuộn.** Danh sách dài hơn khung thì khung giữa cuộn: thanh cuộn rộng 6 ở x 1354-1360, mép còn nội dung thì mờ dần và có ▲ hoặc ▼. Focus đi tới đâu danh sách tự cuộn tới đó, lăn chuột và kéo thanh cũng được. Mức nhanh cuộn cùng danh sách. Không có nội dung thừa thì không hiện thanh. Hai khung bên đứng yên.
+Bỏ hẳn: Khung nhìn (khóa 5,7), Hiện số khung hình (chỉ còn trong chế độ thử), Hiện tên vật nhặt, Viền vật nhặt đậm, Tự tạm dừng (chơi một mình thì luôn bật), hai mục Bụi không gian và Đèn chỉnh riêng.
 
 | Thao tác | Bàn phím | Tay cầm | Chuột |
 |---|---|---|---|
-| Đổi nhóm | Q, E | LB, RB | Bấm thẻ nhóm |
-| Chọn mục | ↑ ↓ (qua luôn tiêu đề phụ) | D-pad, cần trái | Trỏ |
-| Chỉnh | ← →, Enter lật công tắc | D-pad, A | Bấm công tắc, ô, kéo thanh |
+| Đổi trang | Q, E | LB, RB | Bấm thẻ trang |
+| Chọn mục | ↑ ↓ | D-pad, cần trái | Trỏ |
+| Chỉnh | ← → | D-pad | Bấm mũi tên, kéo thanh |
 | Về mặc định mục đang chọn | R | X | Bấm "Về mặc định" |
 | Quay lại | Esc | B | Bấm "Quay lại" |
 
-Focus khi mở: dòng Mức nhanh. Đổi nhóm thì focus dòng đầu. Esc trả về đúng màn và mục đã mở. Đổi là thấy ngay và tự lưu theo máy. Trình duyệt chặn lưu thì giữ trong phiên. Chỉ hiện mục đã chạy được, nhóm không còn mục nào thì ẩn. Công tắc luôn kèm chữ "Bật" hoặc "Tắt". Bảng phím chỉ xem, không có focus.
-
-Mọi giá trị là PROPOSED. Mục mới ghi (mới). "Tốn máy" 1 thấp, 2 vừa, 3 cao, mục không tốn máy thì ẩn dòng đó. Hình: trái là mức thấp nhất hoặc Tắt, phải là đang đặt. Chưa có hình thì ẩn khung hình.
-
-| Nhóm, phần | Mục | Kiểu | Giá trị | Mặc định | Dòng phụ | Câu giải thích | Hình | Tốn máy |
-|---|---|---|---|---|---|---|---|---|
-| Hiển thị, đầu | Mức nhanh (mới) | Dãy ô | Nhẹ máy, Cân bằng, Đẹp nhất | Cân bằng | - | Đặt nhanh bụi và đèn theo sức máy. Chỉnh tay từng mục vẫn được. | Có | 1, 2, 3 theo ô |
-| Hiển thị, Màn hình | Toàn màn hình | Công tắc | Tắt, Bật | Web Tắt, Unity Bật | Phủ kín, ẩn thanh trình duyệt (Unity: "Phủ kín màn hình") | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | Không | 1 |
-| Hiển thị, Màn hình | Độ sáng | Thanh kéo kèm số | 40-100%, bước 10 | 60% | Chỉ đổi cảnh, không đổi giao diện | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | Có | 1 |
-| Hiển thị, Màn hình | Khung nhìn (mới) | Dãy ô | Gần (5,0), Vừa (5,7), Xa (6,5) | Vừa | Gần thì người to, xa thì thấy rộng | Đổi độ rộng khung hình khi bay. Ở cảng khung giữ nguyên. | Có | 1, 2, 2 |
-| Hiển thị, Cảnh | Bụi không gian (mới) | Dãy ô | Ít, Vừa, Dày | Vừa | Ba tầng bụi trôi trước và sau người | Bụi cho thấy mình đang trôi nhanh chậm. Giảm nếu máy yếu. | Có | 1, 2, 3 |
-| Hiển thị, Cảnh | Đèn và quầng sáng (mới) | Công tắc | Tắt, Bật | Bật | Đèn LED, màn hình, quặng phát sáng | Quầng sáng quanh đèn, màn hình và quặng. Tắt để nhẹ máy. | Có | 2 |
-| Hiển thị, Giao diện | Cỡ giao diện | Dãy ô | 90, 100, 110, 125% | 100% | Phóng chữ và nút | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | Không | - |
-| Hiển thị, Giao diện | Hiện số khung hình | Công tắc | Tắt, Bật | Tắt | Góc trên phải khi vào game | Hiện số khung hình mỗi giây ở góc trên phải. | Không | - |
-| Điều khiển | Giữ hay bấm (mới) | Dãy ô | Giữ, Bấm | Giữ | Cho khoan, mở, bắt, về trạm | Chọn Bấm thì bấm một lần để làm, bấm lần nữa để dừng. Thời gian làm không đổi. | Không | - |
-| Điều khiển | Bảng phím | Bảng chỉ xem | - | - | - | Các phím đang dùng. Bản này chưa đổi phím được. | Không | - |
-| Trò chơi | Gợi ý cho người mới | Công tắc | Tắt, Bật | Bật | Một dòng chỉ cách làm | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | Có | - |
-| Trò chơi | Hiện tên vật nhặt (mới) | Công tắc | Tắt, Bật | Bật | Tên trên vật ở gần | Hiện tên vật trong tầm nhặt. Tắt thì chỉ còn nhắc phím. | Có | - |
-| Trò chơi | Tự tạm dừng khi rời cửa sổ (mới) | Công tắc | Tắt, Bật | Bật | Chỉ khi chơi một mình | Chuyển sang cửa sổ khác thì game tạm dừng. Chơi cùng bạn thì thời gian vẫn chạy. | Không | - |
-| Trợ năng | Giảm chuyển động | Công tắc | Tắt, Bật | Theo máy | Bớt rung và trôi | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | Không | - |
-| Trợ năng | Giảm nhấp nháy (mới) | Công tắc | Tắt, Bật | Tắt | Đèn và cảnh báo sáng đều | Đèn và cảnh báo đang chớp chuyển sang sáng đều. | Không | - |
-| Trợ năng | Viền vật nhặt đậm (mới) | Công tắc | Tắt, Bật | Tắt | Dễ thấy đồ trong chỗ tối | Vẽ viền dày quanh vật nhặt được. | Có | 1 |
-
-| Mức nhanh | Bụi không gian | Đèn và quầng sáng |
-|---|---|---|
-| Nhẹ máy | Ít | Tắt |
-| Cân bằng | Vừa | Bật |
-| Đẹp nhất | Dày | Bật |
-
-Mức nhanh chỉ đặt hai mục trên. Chỉnh tay ra bộ khác thì không ô nào sáng. R ở dòng Mức nhanh về Cân bằng. Một trong hai mục chưa làm được thì ẩn cả Mức nhanh.
-
-| Thẻ nhóm | Dòng phụ |
-|---|---|
-| Hiển thị | Màn hình, cảnh, giao diện |
-| Điều khiển | Phím, chuột, giữ hay bấm |
-| Trò chơi | Gợi ý, nhãn, tạm dừng |
-| Trợ năng | Chuyển động, nhấp nháy, màu |
-
-Độ sáng: 60% là đúng màu Art vẽ, hệ số sáng là giá trị chia 60 (40% nhân 0,67, 100% nhân 1,67). Cỡ giao diện 90% không kéo chữ xuống dưới cỡ đã ghi ở trên.
+Focus khi mở và khi đổi trang: dòng đầu. Esc trả về đúng màn và mục đã mở. Đổi là thấy ngay và tự lưu theo máy. Trình duyệt chặn lưu thì giữ trong phiên. Bảng phím chỉ xem, không có focus. Mọi giá trị là PROPOSED. Độ sáng: 60% là đúng màu Art vẽ, hệ số sáng là giá trị chia 60.
 
 Mục thêm ở bản Unity (PROPOSED), cùng kiểu dòng:
 

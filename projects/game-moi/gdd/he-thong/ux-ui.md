@@ -156,7 +156,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-46 | Ở: UI nhỏ cạnh thiết bị hoặc tàu. Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ. Về: xong hoặc rời ra. | Làm thao tác |
 | UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Về: Tiếp tục. | Tiếp tục |
 | UI-50 | Ở: menu. Làm: tiếp tục, mời bạn, Sổ tay, cài đặt, về menu chính. Về: Esc. | Tiếp tục |
-| UI-51 | Ở: cài đặt. Làm: chỉnh bốn nhóm Hiển thị, Điều khiển, Trò chơi, Trợ năng, bản Unity thêm Âm thanh và đổi phím. Về: Esc. | Chỉnh một mục |
+| UI-51 | Ở: cài đặt. Làm: chỉnh ba trang Hình ảnh, Điều khiển, Hỗ trợ, bản Unity thêm âm thanh và đổi phím. Về: Esc. | Chỉnh một mục |
 | UI-52 | Ở: đổi phím. Làm: chọn hành động, bấm phím mới. Về: Esc. | Gán phím |
 | UI-53 | Ở: thoại truyện. Làm: đọc, bấm một lần bỏ qua cả cảnh. Trong phiên bán chỉ là bong bóng. Về: màn trước. | Tiếp |
 | UI-54 | Ở: hộp xác nhận. Làm: đọc hệ quả bằng số, chọn. Về: Esc là Quay lại. | Quay lại |
@@ -698,8 +698,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tab.note.map | Bản đồ | 10 | UI-19 |
 | tab.note.recipe | Công thức | 12 | UI-19 |
 | tab.note.clue | Manh mối | 10 | UI-19 |
-| set.ui_scale | Cỡ giao diện | 16 | UI-51 |
-| set.reduce_motion | Giảm chuyển động | 20 | UI-51 |
+| set.ui_scale | Cỡ chữ và nút | 16 | UI-51 |
+| set.reduce_motion | Giảm rung và chuyển động | 28 | UI-51 |
 | btn.invite | Mời bạn | 12 | UI-50 |
 | btn.back | Quay lại | 12 | UI-54 |
 | btn.confirm | Xác nhận | 12 | UI-54 |
@@ -838,9 +838,9 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.text_size | Cỡ chữ | 12 | UI-51 |
 | set.reduce_flash | Giảm nhấp nháy | 28 | UI-51 |
 | set.aim_assist | Hỗ trợ ngắm | 16 | UI-51 |
-| set.hints | Gợi ý hướng dẫn | 20 | UI-51 |
+| set.hints | Gợi ý cho người mới | 22 | UI-51 |
 | set.rumble | Rung tay cầm | 16 | UI-51 |
-| set.hold_toggle | Giữ hay bấm | 16 | UI-51 |
+| set.hold_toggle | Khi khoan, bắt, mở | 22 | UI-51 |
 | set.vol_master | Âm lượng tổng | 20 | UI-51 |
 | set.vol_music | Nhạc | 12 | UI-51 |
 | set.vol_sfx | Hiệu ứng | 14 | UI-51 |
@@ -858,28 +858,21 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.need_kbm | Cần bàn phím và chuột. | 28 | UI-55 |
 | hint.select | Chọn | 8 | UI-01 |
 | hint.enter | Vào | 8 | UI-01 |
-| hint.tab_group | Đổi nhóm | 10 | UI-51 |
+| hint.tab_group | Đổi trang | 10 | UI-51 |
 | hint.adjust | Chỉnh | 8 | UI-51 |
 | hint.default | Về mặc định | 14 | UI-51 |
-| set.group_display | Hiển thị | 12 | UI-51 |
+| set.group_display | Hình ảnh | 12 | UI-51 |
 | set.group_controls | Điều khiển | 12 | UI-51 |
-| set.group_game | Trò chơi | 12 | UI-51 |
-| set.group_access | Trợ năng | 12 | UI-51 |
+| set.group_access | Hỗ trợ | 12 | UI-51 |
 | set.group_audio | Âm thanh | 12 | UI-51 |
-| set.sub_screen | Màn hình | 12 | UI-51 |
-| set.sub_ui | Giao diện | 12 | UI-51 |
 | set.fullscreen | Toàn màn hình | 16 | UI-51 |
 | set.brightness | Độ sáng | 12 | UI-51 |
-| set.show_fps | Hiện số khung hình | 20 | UI-51 |
 | set.on | Bật | 6 | UI-51 |
 | set.off | Tắt | 6 | UI-51 |
-| set.default_value | Mặc định: {v} | 24 | UI-51 |
 | set.desc.fullscreen | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | 120 | UI-51 |
-| set.desc.brightness | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | 120 | UI-51 |
+| set.desc.brightness | Kéo tới khi vừa đủ nhìn thấy cảnh phía sau. | 120 | UI-51 |
 | set.desc.ui_scale | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | 120 | UI-51 |
-| set.desc.show_fps | Hiện số khung hình mỗi giây ở góc trên phải. | 120 | UI-51 |
-| set.desc.keys | Các phím đang dùng. Bản này chưa đổi phím được. | 120 | UI-51 |
-| set.desc.hints | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | 120 | UI-51 |
+| set.desc.hints | Hiện một dòng chỉ cách làm khi gặp việc mới. | 120 | UI-51 |
 | set.desc.reduce_motion | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | 120 | UI-51 |
 | set.desc.vol_master | Chỉnh mọi âm trong game. | 120 | UI-51 |
 | set.desc.vol_music | Chỉ chỉnh nhạc nền. | 120 | UI-51 |
@@ -890,58 +883,14 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.desc.rumble | Tay cầm rung khi va chạm và báo nguy. | 120 | UI-51 |
 | set.desc.reduce_flash | Đèn và cảnh báo đang chớp chuyển sang sáng đều. | 120 | UI-51 |
 | set.desc.aim_assist | Tia dụng cụ tự hút nhẹ vào mục tiêu gần. | 120 | UI-51 |
-| set.desc.hold_toggle | Chọn Bấm thì bấm một lần để làm, bấm lần nữa để dừng. Thời gian làm không đổi. | 120 | UI-51 |
-| lbl.autosave | Tự lưu trên máy này | 24 | UI-51 |
-| hint.pick | Chọn mục | 10 | UI-51 |
-| set.current | Đang đặt | 10 | UI-51 |
-| set.default | Mặc định | 10 | UI-51 |
-| set.range | Khoảng chỉnh | 14 | UI-51 |
-| set.cost | Tốn máy | 10 | UI-51 |
-| set.range_value | {a} đến {b} | 20 | UI-51 |
-| set.group_display_sub | Màn hình, cảnh, giao diện | 32 | UI-51 |
-| set.group_controls_sub | Phím, chuột, giữ hay bấm | 32 | UI-51 |
-| set.group_game_sub | Gợi ý, nhãn, tạm dừng | 32 | UI-51 |
-| set.group_access_sub | Chuyển động, nhấp nháy, màu | 32 | UI-51 |
-| set.sub_scene | Cảnh | 12 | UI-51 |
-| set.preset | Mức nhanh | 12 | UI-51 |
+| set.desc.hold_toggle | Đổi sang Bấm phím: bấm một lần để làm, bấm lần nữa để dừng. | 120 | UI-51 |
+| set.quality | Chất lượng hình | 20 | UI-51 |
 | set.preset_low | Nhẹ máy | 10 | UI-51 |
 | set.preset_mid | Cân bằng | 10 | UI-51 |
 | set.preset_high | Đẹp nhất | 10 | UI-51 |
-| set.view | Khung nhìn | 12 | UI-51 |
-| set.view_near | Gần | 6 | UI-51 |
-| set.view_mid | Vừa | 6 | UI-51 |
-| set.view_far | Xa | 6 | UI-51 |
-| set.dust | Bụi không gian | 16 | UI-51 |
-| set.dust_low | Ít | 6 | UI-51 |
-| set.dust_mid | Vừa | 6 | UI-51 |
-| set.dust_high | Dày | 6 | UI-51 |
-| set.glow | Đèn và quầng sáng | 22 | UI-51 |
-| set.hold | Giữ | 6 | UI-51 |
-| set.press | Bấm | 6 | UI-51 |
-| set.item_names | Hiện tên vật nhặt | 22 | UI-51 |
-| set.auto_pause | Tự tạm dừng khi rời cửa sổ | 32 | UI-51 |
-| set.outline | Viền vật nhặt đậm | 22 | UI-51 |
-| set.short.fullscreen | Phủ kín, ẩn thanh trình duyệt | 40 | UI-51 |
-| set.short.brightness | Chỉ đổi cảnh, không đổi giao diện | 40 | UI-51 |
-| set.short.view | Gần thì người to, xa thì thấy rộng | 40 | UI-51 |
-| set.short.dust | Ba tầng bụi trôi trước và sau người | 40 | UI-51 |
-| set.short.glow | Đèn LED, màn hình, quặng phát sáng | 40 | UI-51 |
-| set.short.ui_scale | Phóng chữ và nút | 40 | UI-51 |
-| set.short.show_fps | Góc trên phải khi vào game | 40 | UI-51 |
-| set.short.hold_toggle | Cho khoan, mở, bắt, về trạm | 40 | UI-51 |
-| set.short.hints | Một dòng chỉ cách làm | 40 | UI-51 |
-| set.short.item_names | Tên trên vật ở gần | 40 | UI-51 |
-| set.short.auto_pause | Chỉ khi chơi một mình | 40 | UI-51 |
-| set.short.reduce_motion | Bớt rung và trôi | 40 | UI-51 |
-| set.short.reduce_flash | Đèn và cảnh báo sáng đều | 40 | UI-51 |
-| set.short.outline | Dễ thấy đồ trong chỗ tối | 40 | UI-51 |
-| set.desc.preset | Đặt nhanh bụi và đèn theo sức máy. Chỉnh tay từng mục vẫn được. | 120 | UI-51 |
-| set.desc.view | Đổi độ rộng khung hình khi bay. Ở cảng khung giữ nguyên. | 120 | UI-51 |
-| set.desc.dust | Bụi cho thấy mình đang trôi nhanh chậm. Giảm nếu máy yếu. | 120 | UI-51 |
-| set.desc.glow | Quầng sáng quanh đèn, màn hình và quặng. Tắt để nhẹ máy. | 120 | UI-51 |
-| set.desc.item_names | Hiện tên vật trong tầm nhặt. Tắt thì chỉ còn nhắc phím. | 120 | UI-51 |
-| set.desc.auto_pause | Chuyển sang cửa sổ khác thì game tạm dừng. Chơi cùng bạn thì thời gian vẫn chạy. | 120 | UI-51 |
-| set.desc.outline | Vẽ viền dày quanh vật nhặt được. | 120 | UI-51 |
+| set.hold | Giữ phím | 10 | UI-51 |
+| set.press | Bấm phím | 10 | UI-51 |
+| set.desc.quality | Đặt nhanh bụi và đèn theo sức máy. | 120 | UI-51 |
 | cap.oxy_low | Bíp: Oxy thấp | 20 | HUD-21 |
 | cap.dock | Tàu vào dock {n} | 24 | UI-40 |
 | cap.big_attack | Sắp có đòn lớn | 24 | UI-30 |
