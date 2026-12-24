@@ -13,7 +13,7 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
   const nhip2 = yen ? 0 : Math.sin(time * 1.3 + 1);
   if (dung) {
     const buoc = yen || v < 0.2 ? 0 : Math.sin(time * 11) * 0.45;
-    return { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -buoc * 0.7 - tay * 1.1, vaiT: buoc * 0.7 - tay * 1.1, khuyu: -0.15 - tay * 0.5, hongP: buoc, hongT: -buoc, goiP: Math.max(0, -buoc) * 1.2, goiT: Math.max(0, buoc) * 1.2, dang: 0, run: 0, toc: 0.04 + gioi(v / 5, 0, 1) * 0.34 + buoc * 0.05, gocToc: goc };
+    return { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -buoc * 0.7 - tay * 1.1, vaiT: buoc * 0.7 - tay * 1.1, khuyu: -0.15 - tay * 0.5, hongP: buoc, hongT: -buoc, goiP: Math.max(0, -buoc) * 1.2, goiT: Math.max(0, buoc) * 1.2, dang: 0, run: 0, toc: gioi((v - 1.5) / 4, 0, 1) * 0.2 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
   }
   const nhanh = pl.dashing ? 1 : gioi(v / 6, 0, 1);
   const lamViec = pl.hold || pl.aiming ? 1 : tay * 0.55; // tay: đang cầm dụng cụ
@@ -71,11 +71,11 @@ export function datDang({ khop }, d) {
     khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, s * d.dang * 0.35);
     khop[`goi${ten}`].rotation.x = d[`goi${ten}`];
   }
-  // Tóc chỉ hất ra sau (góc x không âm) và văng ngang phía sau lưng lúc quay người, nên không cắt vào thân.
+  // Đứng và đi chậm thì tóc ôm lưng, chạy thì đuôi lệch khỏi thân tối đa khoảng 20 độ. Tóc chỉ hất ra sau (góc x không âm) và văng ngang phía sau lưng lúc quay người, nên không cắt vào thân.
   if (khop.toc1) {
-    const van = 0.35 * Math.sin((d.gocToc ?? d.goc) - d.goc);
+    const van = 0.12 * Math.sin((d.gocToc ?? d.goc) - d.goc);
     khop.toc1.rotation.set(Math.max(0, d.toc ?? 0), 0, van);
-    khop.toc2.rotation.set(Math.max(0, d.toc ?? 0) * 0.8, 0, van * 1.2);
+    khop.toc2.rotation.set(Math.max(0, d.toc ?? 0) * 0.6, 0, van);
   }
 }
 export const DANG_THANG = { goc: 0, nga: 0, huongNga: 0, nang: 0, vaiP: 0, vaiT: 0, khuyu: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, run: 0 };

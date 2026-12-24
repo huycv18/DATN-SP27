@@ -94,12 +94,12 @@ Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model:
 | Nét vẽ | `tools/nhan-vat-3d/cat_hinh.py` cắt góc trước, nghiêng, sau thành hình phủ `anh/nhan-vat/*.webp`, shader chọn góc theo hướng bề mặt |
 | Chỗ bị che trong tranh | Lấp bằng màu cạnh đó hoặc màu nền của bộ phận. Sọc cam, hồng ở tay và đùi được kéo thẳng cho ba góc khớp nhau |
 | Nét mực | Mỗi bộ phận có viền riêng, thêm viền ngoài quanh cả người |
-| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic. Tóc thả của Niamh ở đồ trạm: ba đốt sau lưng, hai đốt dưới có khớp, trễ hơn người (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
+| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, hai lọn trước vai, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
 
 Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.
 
 Chỗ còn lệch so với hình: bàn tay liền ngón, mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt, cổ tay và khuỷu có vòng màu đều thay cho chi tiết nhỏ. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn nằm trong ba lô. Chỉ có một biểu cảm mặt.
 
-Đồ trạm vẫn cắt từ tranh xoay cũ, chỉ bỏ túi đùi của Việt và đuôi ngựa của Niamh, vì thân và nét áo ở bản v2 gần như không đổi. Hai lọn tóc trước vai của Niamh chưa dựng.
+Đồ trạm vẫn cắt từ tranh xoay cũ, chỉ bỏ túi đùi của Việt và đuôi ngựa của Niamh, vì thân và nét áo ở bản v2 gần như không đổi.
 
 Phải làm lại khi sang Unity: shader phủ ba góc, viền mực, và khớp (đang là nhóm lồng nhau, không có xương và skin). Hình phủ và số đo dùng lại được.

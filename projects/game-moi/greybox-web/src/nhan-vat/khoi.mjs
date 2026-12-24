@@ -98,12 +98,12 @@ export function taoDoNghe(T) {
   };
 
   // Khối ống theo từng hàng đo được, mặt cắt từ bầu dục (mu 2) tới gần vuông (mu 5 trở lên), hai đầu bo tròn.
-  const ongDo = ({ hang, mu, uv, quay, tai, mau }) => {
+  const ongDo = ({ hang, mu, uv, quay, tai, mau, bo: boRieng }) => {
     const vt = [];
     const uvDs = [];
     const e = 2 / mu;
     const ep = (v) => Math.sign(v) * Math.abs(v) ** e;
-    const bo = mau ? 0.03 : mu > 3.4 ? 0.18 : 0.42; // vòng cổ màu trơn thì đỉnh phẳng
+    const bo = boRieng ?? (mau ? 0.03 : mu > 3.4 ? 0.18 : 0.42); // vòng cổ màu trơn thì đỉnh phẳng
     const vongDs = [];
     const them = (y, h, tl, v) => vongDs.push([y, h, tl, v]);
     const [d0, d1] = [hang[0], hang[hang.length - 1]];

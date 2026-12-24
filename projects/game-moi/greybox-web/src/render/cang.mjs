@@ -154,7 +154,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const model = coModel(ctx);
     const truoc = (d) => ({ x: me.x + me.faceX * d, z: me.z + me.faceZ * d });
     // Có model thì ôm hàng trước ngực, quay lưng lại camera thì thân che hàng. Vẽ trụ thì hàng nằm trên đầu.
-    const hang = () => { if (t.hand) goods(g, cam, model ? truoc(0.42) : me, t.hand, model ? 0.38 : 1.05); };
+    const hang = () => { if (t.hand) goods(g, cam, model ? truoc(0.36) : me, t.hand, model ? 0.3 : 1.05); };
     const quayLung = model && P.depth(me.faceX, me.faceZ) > 0;
     // Quay lưng thì vạch hướng cũng nằm sau thân, không đè lên lưng.
     const vach = () => {
