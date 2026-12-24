@@ -1,0 +1,12 @@
+Reference image 1 is a finished screen of a 2.5D isometric space station game. Match its look exactly: same line, same paint, same camera.
+
+Paint TWO separate roof machines, side by side, well apart, on one flat plain mid grey background with no shadow and no floor.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same as the reference.
+
+LEFT, the roof of an engine room: a short armored exhaust stack. One low square base plate, three thick round exhaust mouths in a row, each cut at an angle and scorched dark inside, one heavy pipe joining them at the back.
+RIGHT, the roof of a cargo store: a freight lift hatch. One low square frame with two thick sliding doors half open over a dark shaft, a small gantry with a single hook above it, one control post at the corner.
+
+Each machine is one clear shape that reads at a glance. Same size, each about a third of the picture width.
+VALUE: slate violet and cool navy metal, medium dark. At most two tiny dull amber lamps.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no text, no letters, no numbers, no logos, no frame. Wide 16:9 landscape.

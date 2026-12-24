@@ -1,0 +1,10 @@
+Reference image 1 is a rough flat block of a wrecked space station part on a flat pure green background. Reference images 2 and 3 are finished art of the same 2.5D isometric game: match their line, paint, colors and level of detail.
+Paint the block as finished art: same place, same outer shape, same size, same height, same camera.
+
+THE PART: the long rear hull of a dead station that crashed here, seen from above. The top is an armored roof: large riveted plates of varied size, three raised machine housings of different shape, one row of torn cooling fins, a few clamped pipes running along the hull, two flush service hatches, one long crack with ribs visible in it. The sides show plate seams and a row of thin dark window slits. No door, no light.
+
+BACKGROUND: one flat pure green, exactly the same green, no floor, no shadow, no glow on it, no green on the hull.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+VALUE: medium dark plum and slate, one step brighter than the wreck in reference image 2 so it stands in front of it.
+STYLE: clean dark navy ink outlines, closed outer outline, flat matte colors with two or three tones, subtle paper grain. Light from the upper left.
+No people, no creatures, no text, no letters, no numbers, no logos, no frame, no big empty plain area.
