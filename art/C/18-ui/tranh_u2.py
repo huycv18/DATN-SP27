@@ -1,11 +1,10 @@
 """ART-57 nhóm B: tranh cho các màn U2. Không sinh ảnh, chỉ cắt và ghép tranh đã duyệt, phần thiếu vẽ bằng code.
 python -B -X utf8 tranh_u2.py [toi nguoi ke dong_co icon khai] -> greybox-web/anh/ui/tranh/, khai-bao-tranh.json, to-kiem-tranh-u2.png. Bỏ trống là làm hết."""
-import io, json, sys
+import json, sys
 from pathlib import Path
-from types import ModuleType
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy.ndimage import binary_propagation, gaussian_filter, label
+from scipy.ndimage import gaussian_filter, label
 sys.dont_write_bytecode = True
 C = Path(__file__).resolve().parent; V2 = C.parent / "16-concept-art-v2"; ANH = C.parents[2] / "projects/game-moi/greybox-web/anh"; TC = ANH / "tam-concept"; RA = ANH / "ui/tranh"
 K = 2; MUC = (29, 32, 69)      # tranh nhỏ xuất gấp đôi cỡ hiện ở 1080p
@@ -32,17 +31,17 @@ def giao_thuong():
 def di_dem():
     """Bãi vỡ hạ tối, Việt và Niamh bay, chỉ chỗ đèn đeo vai chiếu tới là thấy rõ."""
     sys.path[:0] = [str(V2 / "map-ngoai"), str(V2 / "nhan-vat")]; import bai, dang, voi
-    [dang.J.__setitem__(k, []) for k in ("oxygen_cache", "beacon", "hazard")]; m = bai.Khu(U_DEM, TAM_DEM, (CO[0] / 2, CO[1] / 2), CO); bai.canh(m, None, dut=False); sang = m.to.convert("RGBA")
+    [dang.J.__setitem__(k, []) for k in ("oxygen_cache", "beacon", "hazard")]
+    v = next(v for v in dang.J["vat"] if v["ma"] == "XAC-LE-015"); i = dang.J["vat"].index(v); dang.VAT[i] = dang.khoi(v | {"x": v["x"] + 24, "y": v["y"] - 24})      # mảnh này vốn nằm ngay sau chân Việt, dời sang phải tranh
+    m = bai.Khu(U_DEM, TAM_DEM, (CO[0] / 2, CO[1] / 2), CO); bai.canh(m, None, dut=False); sang = m.to.convert("RGBA")
     im = nhan(sang, np.ones(CO[::-1]), (.36, .4, .62)); ng = {}
-    X0 = 214; a, b = (mo(V2 / f"nhan-vat/dang/{ai}-bay-3.png") for ai in ("viet", "niamh")); w = 250 * CAO_NIAMH * b.width / a.width * cao_dung("viet") / cao_dung("niamh"); ng["viet"] = (rong(a, 250), X0, 300)
-    b = rong(b, w); tay = (X0 + 58, 357); ng["niamh"] = (b, tay[0] - .987 * b.width, tay[1] - .237 * b.height)      # đầu ngón tay Niamh chạm đúng chỗ cũ sau ba lô Việt
-    vx, vy = X0 + 250 * .345, 300 + 250 * .19; Y, X = np.mgrid[:CO[1], :CO[0]]; dx, dy = X - vx, Y - vy; r = np.hypot(dx, dy) + 1e-6; goc = np.degrees(np.arctan2(-dy, dx)) - 24
+    sys.path.insert(0, str(C.parent / "17-demo-web")); import nguoi_eva
+    U = 200; (a, den), (b, vai) = (nguoi_eva.bay(ai, U) for ai in ("viet", "niamh")); vx, vy = 300, 347; ng["viet"] = (a, vx - den[0], vy - den[1]); ng["niamh"] = (b, 129 - vai[0], 364 - vai[1])      # đồ ngoài bản mới (ART-64). Đèn vai Việt đặt đúng gốc chùm sáng
+    Y, X = np.mgrid[:CO[1], :CO[0]]; dx, dy = X - vx, Y - vy; r = np.hypot(dx, dy) + 1e-6; goc = np.degrees(np.arctan2(-dy, dx)) - 24
     chum = gaussian_filter(np.clip((19 - np.abs(goc)) / 3, 0, 1) * np.clip(1.25 - r / 640, 0, 1) * (r > 10), 3)
     im = Image.fromarray((np.asarray(im.convert("RGB"), float) * (1 - chum[..., None]) + np.minimum(np.asarray(sang.convert("RGB"), float) * (1.5, 1.38, 1.12) + (34, 28, 14), 255) * chum[..., None]).clip(0, 255).astype("uint8")).convert("RGBA")
     for ai in ("niamh", "viet"): dan(im, *ng[ai])
     q = 150 * quang(CO, vx, vy, 34, 34); l = Image.new("RGBA", CO, (255, 232, 170, 255)); l.putalpha(Image.fromarray(q.astype("uint8"))); im.alpha_composite(l); return im.convert("RGB")
-CAO_NIAMH = .94      # u, Việt là 1 (ART-61)
-def cao_dung(ai): return Image.open(V2 / f"nhan-vat/dang/{ai}-bay-1.png").height      # px của dáng đứng thẳng, cùng bộ với dáng bay-3
 U_DEM, TAM_DEM = 12, (161, 11)      # mũi gãy của Sống Tàu nằm trong luồng đèn
 
 
@@ -61,26 +60,13 @@ def toi():
     for t, f in (("toi-giao-thuong", giao_thuong), ("toi-di-dem", di_dem), ("toi-ngu", ngu)): luu(f(), t, 82)
 
 
-# ---------------------------------------------------------------- Việt và Niamh đứng, cao 620
-def bo_vun(a):
-    """Nền xám nhạt còn kẹt giữa hai chân: xóa điểm trung tính sáng, từ mảng to rồi lan ra mép dính liền."""
-    v = np.asarray(a).copy(); c = v[..., :3].astype(int); lech = c.max(2) - c.min(2); duoi = np.arange(v.shape[0])[:, None] > v.shape[0] / 2
-    n, k = label((v[..., 3] > 0) & (c.min(2) > 205) & (lech < 7) & duoi); to = np.isin(n, [i for i in range(1, k + 1) if (n == i).sum() > 12])
-    xoa = binary_propagation(to | (v[..., 3] == 0), mask=(v[..., 3] == 0) | ((c.min(2) > 140) & (lech < 13) & duoi), structure=np.ones((3, 3))) & (v[..., 3] > 0); print("xóa vụn nền", xoa.sum(), "px"); assert xoa.sum() < 900, "ăn vào vải"
-    v[xoa, 3] = 0; return Image.fromarray(v)
-
-
+# ---------------------------------------------------------------- Việt và Niamh đứng, khung cao 620
 def nguoi():
-    def loang(m, ra, g, *_):      # máy không có cv2: loang từ một góc, lệch tối đa 14 so với màu ở góc
-        n, _ = label((np.abs(m.astype(int) - m[g[1], g[0]]).max(2) <= 14)); ra[1:-1, 1:-1][n == n[g[1], g[0]]] = 255
-    cv = ModuleType("cv2"); cv.floodFill = loang; cv.FLOODFILL_MASK_ONLY = cv.FLOODFILL_FIXED_RANGE = 0; sys.modules["cv2"] = cv
-    sys.path.insert(0, str(V2 / "nhan-vat")); import ghep_xoay as X; from ghep_to import cat_nen
-    for ai, (vx, vw, vh) in {"viet": (812, 32, 46), "niamh": (832, 24, 34)}.items():      # vòi theo cho_gan.py, góc ba-phan-tu, tờ turnaround cao 455 từ y 62, tâm x 850
-        _, f, khung, _, vung, chua, _ = X.HANG[ai][2][0]; im = X.dong(X.ve_nen(Image.open(V2 / "nhan-vat" / f).convert("RGB"), vung), ai, chua); x0, x1 = khung[1]; b = io.BytesIO(); im.crop((x0, 0, x1, im.height)).save(b, "PNG"); a = cat_nen(b); assert a.height > 620, "nguồn nhỏ hơn cỡ cần, phải phóng to"; a = bo_vun(a)
-        a = a.resize((round(a.width * 620 / a.height), 620), Image.LANCZOS); s = 620 / 455; v = Image.open(V2 / "trang-bi-mac/manh/voi-b0.png").convert("RGBA").resize((round(vw * s), round(vh * s)), Image.LANCZOS)
-        o = Image.new("RGBA", a.size); dan(o, v, (vx - 850) * s + a.width / 2 - v.width / 2, ((227 if ai == "viet" else 199) - 62) * s); o.alpha_composite(a)
-        if ai == "niamh": n = o.resize((round(o.width * CAO_NIAMH), round(620 * CAO_NIAMH)), Image.LANCZOS); o = Image.new("RGBA", o.size); dan(o, n, (o.width - n.width) / 2, 620 - n.height)      # khung giữ 620 như Việt, người thấp hơn, chân cùng mép dưới
-        luu(o, f"dung-{ai}", 90)
+    """Góc 3/4 của đồ ngoài bản mới (ART-64). Khung giữ cỡ cũ, Việt cao 620, Niamh 0,94 của Việt, chân cùng mép dưới."""
+    sys.path.insert(0, str(C.parent / "17-demo-web")); import nguoi_eva
+    for ai, w in (("viet", 310), ("niamh", 195)):
+        a = nguoi_eva.dung(ai); h = round(620 * nguoi_eva.CAO[ai]); assert a.height >= h, "nguồn nhỏ hơn cỡ cần, phải phóng to"; a = a.convert("RGBa").resize((round(a.width * h / a.height), h), Image.LANCZOS).convert("RGBA"); assert a.width <= w, (ai, "rộng hơn khung", a.width)
+        o = Image.new("RGBA", (w, 620)); dan(o, a, (w - a.width) / 2, 620 - h); luu(o, f"dung-{ai}", 90)
 
 
 # ---------------------------------------------------------------- kệ kho trống, 480 x 320, nền trong

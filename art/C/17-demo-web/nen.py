@@ -24,7 +24,7 @@ def quang(im, diem, mau, dam):
 
 CAO = {"viet": 1, "niamh": .94}      # u, Lead chốt 2026-12-24 (ART-61), trước đó Niamh 0,80
 VIET_U = 130      # px cho 1 u, tức Việt đứng thẳng. Tranh minh họa, không theo cỡ trạm
-NGUOI = (("niamh", 733, 812), ("viet", 888, 728))      # tâm hình
+NGUOI = (("niamh", 724, 820), ("viet", 906, 722))      # tâm hình
 def mo_dau():
     im = doc(V2 / "vanh-dai/canh-v1-1.png"); a = np.asarray(im).astype(int)
     den, _ = nd.label((a[..., 0] > 235) & (a[..., 1] > 190) & (a[..., 2] < 185) & (a[..., 0] - a[..., 2] > 60) & (YY > 130) & (YY < 700) & (XX > 780)); diem = []      # ô kính tròn đang sáng của trạm
@@ -33,25 +33,26 @@ def mo_dau():
         if n > 60 and max(c) < 40: diem.append(((o[1].start + o[1].stop) / 2, (o[0].start + o[0].stop) / 2, 30))
     print("đèn trạm:", len(diem)); im = quang(im, diem, (255, 176, 84), .85); im = quang(im, [(1230, 350, 330)], (255, 170, 96), .16)
     im = toi(im, .55 * (1 - bac(XX, 420, 900)) + .28 * bac(YY, 700, 1080) * bac(XX, 500, 1100) + .30 * bac(XX, 1690, 1920))      # yên bên trái, hạ khung vỡ tiền cảnh để trạm sáng nhất
-    if "cv2" not in sys.modules and not find_spec("cv2"): sys.modules["cv2"] = ModuleType("cv2")
-    voi = nap("voi", V2 / "nhan-vat/voi.py"); san = nap("vanh_dai_dung", V2 / "vanh-dai/dung.py").an_sang; im = im.convert("RGBA")
-    for ai, x, y in NGUOI:
-        cao = Image.open(V2 / f"nhan-vat/dang/{ai}-bay-1.png").height; dg = cao / {"viet": 1, "niamh": .8}[ai]      # px mỗi u của hình rời theo ghep_bay.py. voi.py đo vòi theo số này nên giữ, phóng cả người lẫn vòi ở bước sau
-        p = Image.open(V2 / f"nhan-vat/dang/{ai}-bay-3.png").convert("RGBA"); r = Image.new("RGBA", (p.width + 200, p.height + 200)); r.paste(p, (100, 100)); cx, cy, g, t = voi.CHO[f"{ai}-bay-3"]; voi.CHO["rong-" + ai] = (cx + 100, cy + 100, g, t); voi.VOI_U["rong"] = voi.VOI_U[ai]      # nới khung để lửa không bị cắt
-        r = voi.gan(r, "rong-" + ai, dg, lua=True); f = VIET_U * CAO[ai] / cao; r = r.convert("RGBa").resize((round(r.width * f), round(r.height * f)), Image.LANCZOS).convert("RGBA").rotate(14, Image.BICUBIC, expand=True); r = san(r)
-        lua = np.asarray(r).astype(int); m = (lua[..., 2] > 225) & (lua[..., 2] > lua[..., 0] + 14) & (lua[..., 3] > 120); yy, xx = np.nonzero(m); g = (x - r.width // 2, y - r.height // 2)
+    import nguoi_eva; san = nap("vanh_dai_dung", V2 / "vanh-dai/dung.py").an_sang; im = im.convert("RGBA")
+    for ai, x, y in NGUOI:      # đồ ngoài bản mới (ART-64), dáng lao về phía trạm. x, y là tâm hình kể cả khí
+        r = san(nguoi_eva.bay(ai, 3 * VIET_U)[0]); r = r.convert("RGBa").resize((r.width // 3, r.height // 3), Image.LANCZOS).convert("RGBA")      # viền ấm tô ở cỡ gấp ba, nếu không thì phủ kín giày và găng
+        lua = np.asarray(r).astype(int); m = (lua[..., 2] > 200) & (lua[..., 2] > lua[..., 0] + 14) & (lua[..., 3] > 90); yy, xx = np.nonzero(m); g = (x - r.width // 2, y - r.height // 2)
         im = quang(im.convert("RGB"), [(g[0] + xx.mean(), g[1] + yy.mean(), 26)], (120, 200, 255), .28).convert("RGBA"); im.alpha_composite(r, g)
     return im.convert("RGB")
+
+def tach_xam(a, seed=3, lon=3, giu_ruot=False):
+    """Bỏ nền xám phẳng của tờ turnaround. a: mảng RGB float. Mảng nền kín bên trong chỉ nhận khi lệch nền tối đa `seed` và to hơn `lon` px. giu_ruot: vải sáng nằm ngay sau nét mực mảnh thì để đục, dùng cho người mặc áo gần trùng màu nền."""
+    nen = np.median(a[:4].reshape(-1, 3), 0); lech = np.abs(a - nen).max(2); n, k = nd.label(lech <= seed); to = np.bincount(n.ravel()); to[0] = 0; ngoai = nd.binary_propagation(np.isin(n, np.flatnonzero(to > lon)), np.ones((3, 3)), mask=(lech <= 15) | (a.min(2) > 212) & (np.ptp(a, axis=2) <= 7))      # nền xám phẳng, kể cả khe giữa tay và thân, giữa các lọn tóc, rồi lan ra chỗ pha nhạt và viền trắng do ảnh nguồn làm nét. Vải kem ngả ấm nên không bị ăn
+    # điểm ảnh kề nền là nét mực hoặc tóc pha với nền: suy độ đục từ màu ruột gần nhất rồi trả lại màu đó
+    trong = ~nd.binary_dilation(ngoai, np.ones((3, 3)), iterations=2); _, (iy, ix) = nd.distance_transform_edt(~trong, return_indices=True); ria = ~ngoai & ~trong; muc = np.minimum(a[iy, ix], nd.minimum_filter(a, (7, 7, 1)))
+    al = np.where(ngoai, 0., 1.); q = ((nen - a) * (nen - muc)).sum(2) / np.maximum(((nen - muc) ** 2).sum(2), 1); al[ria] = np.clip(q, 0, 1)[ria]; L = a.mean(2); vong1 = ria & nd.binary_dilation(ngoai, np.ones((3, 3))); sau = ria & ~vong1 & (L > nd.minimum_filter(np.where(vong1, L, 255), 3) + 10) & giu_ruot; al[sau] = 1; mau = a.copy(); s = al[..., None]; mau = np.where((ria & ~sau & (al > .05))[..., None], np.clip((a - nen * (1 - s)) / np.maximum(s, .05), 0, 255), np.where(ngoai[..., None], muc, a))
+    return Image.fromarray(np.dstack([mau, al * 255]).round().astype("uint8"))
 
 def nguoi_tram(i, cao):
     """Việt (0), Niamh (1) mặc đồ trong trạm bản 2, góc 3/4, cắt từ turnaround. Tâm bề ngang của ảnh trả về là giữa hai bàn chân, vì tóc Niamh lệch hẳn về sau lưng."""
     ai, x0, x1 = (("viet", 640, 940), ("niamh", 690, 900))[i]
     a = np.asarray(Image.open(V2 / f"nhan-vat/chinh/turnaround-{ai}-v2.png").convert("RGB").crop((x0, 181, x1, 740)), float)      # giữa hai đường kẻ đỉnh đầu và đường chân
-    nen = np.median(a[:4].reshape(-1, 3), 0); lech = np.abs(a - nen).max(2); n, k = nd.label(lech <= 3); to = np.bincount(n.ravel()); to[0] = 0; ngoai = nd.binary_propagation(np.isin(n, np.flatnonzero(to > 3)), np.ones((3, 3)), mask=(lech <= 15) | (a.min(2) > 212) & (np.ptp(a, axis=2) <= 7))      # nền xám phẳng, kể cả khe giữa tay và thân, giữa các lọn tóc, rồi lan ra chỗ pha nhạt và viền trắng do ảnh nguồn làm nét. Vải kem ngả ấm nên không bị ăn
-    # điểm ảnh kề nền là nét mực hoặc tóc pha với nền: suy độ đục từ màu ruột gần nhất rồi trả lại màu đó
-    trong = ~nd.binary_dilation(ngoai, np.ones((3, 3)), iterations=2); _, (iy, ix) = nd.distance_transform_edt(~trong, return_indices=True); ria = ~ngoai & ~trong; muc = np.minimum(a[iy, ix], nd.minimum_filter(a, (7, 7, 1)))
-    al = np.where(ngoai, 0., 1.); q = ((nen - a) * (nen - muc)).sum(2) / np.maximum(((nen - muc) ** 2).sum(2), 1); al[ria] = np.clip(q, 0, 1)[ria]; mau = a.copy(); s = al[..., None]; mau = np.where((ria & (al > .05))[..., None], np.clip((a - nen * (1 - s)) / np.maximum(s, .05), 0, 255), np.where(ngoai[..., None], muc, a))
-    p = Image.fromarray(np.dstack([mau, al * 255]).round().astype("uint8")); y = np.asarray(p)[-40:, :, 3] > 128; chan = np.flatnonzero(y.any(0)); tam = (chan[0] + chan[-1]) / 2; r = int(max(tam, p.width - tam)) + 1; o = Image.new("RGBA", (2 * r, p.height)); o.paste(p, (round(r - tam), 0)); b = o.getbbox(alpha_only=True); o = o.crop((0, b[1], o.width, b[3]))
+    p = tach_xam(a); y = np.asarray(p)[-40:, :, 3] > 128; chan = np.flatnonzero(y.any(0)); tam = (chan[0] + chan[-1]) / 2; r = int(max(tam, p.width - tam)) + 1; o = Image.new("RGBA", (2 * r, p.height)); o.paste(p, (round(r - tam), 0)); b = o.getbbox(alpha_only=True); o = o.crop((0, b[1], o.width, b[3]))
     f = cao / o.height; return o.convert("RGBa").resize((round(o.width * f), cao), Image.LANCZOS).convert("RGBA")
 
 def ket_chuong():
@@ -90,7 +91,7 @@ if __name__ == "__main__":
             im.save(f, quality=q, method=6)
             if f.stat().st_size < 400_000: break
         im = Image.open(f).convert("RGB"); tp = tuong_phan(im, vung); print(ten, "chất lượng", q, f.stat().st_size, "byte, tương phản chữ trắng", round(tp, 1)); assert f.stat().st_size < 400_000 and tp >= 7
-        bang[ten] = {"type": "background", "file": f"tam-concept/nen/{ten}.webp", "objectPosition": f"{VT[ten]}% 50%", "vungChu": vung, "nguon": ("vanh-dai/canh-v1-1.png, nhan-vat/dang/*-bay-3.png, nhan-vat/voi.py", "ember-canh/ghep_v2.py (sf3 bản 2), nhan-vat/chinh/turnaround-*-v2.png")[i]}
+        bang[ten] = {"type": "background", "file": f"tam-concept/nen/{ten}.webp", "objectPosition": f"{VT[ten]}% 50%", "vungChu": vung, "nguon": ("vanh-dai/canh-v1-1.png, nhan-vat/dang/*-lao-ngoai-v2.png, khí đẩy từ nhan-vat/chinh/gen/", "ember-canh/ghep_v2.py (sf3 bản 2), nhan-vat/chinh/turnaround-*-v2.png")[i]}
         y = 60 + i * 860; to.paste(giao_dien(ten, cat(im, 1280, 720, VT[ten])).convert("RGB"), (0, y + 28)); to.paste(cat(im, 632, 356, VT[ten]).convert("RGB"), (1288, y + 28)); to.paste(giao_dien(ten, cat(im, 1024, 768, VT[ten])).resize((600, 450), Image.LANCZOS).convert("RGB"), (1288, y + 412))
         for x, yy, t in ((8, y + 3, f"{ten}, khung 1280 x 720"), (1296, y + 3, "Hình gốc, không chữ"), (1296, y + 387, "Khung 4:3, 1024 x 768")): d.text((x, yy), t, font=F(17, True), fill="#FFFFFF")
     (RA / "khai-bao-nen.json").write_text(json.dumps({"images": bang}, ensure_ascii=False, indent=1), "utf8"); to.save(D / "to-kiem-nen.png")
