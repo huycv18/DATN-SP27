@@ -1,14 +1,12 @@
 // Lớp môi trường (đợt 26): mọi vật trôi lơ lửng theo một làn sóng chung, mỗi loại một hồ sơ ở FloatProfile.csv, luật chung ở FloatRule.csv.
 // Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt và bóng đứng nguyên.
 import { khuTai } from '../map/vien.mjs';
+import { createRng, hashSeed } from '../core/rng.mjs';
 
 const VONG = Math.PI * 2;
 const DO = Math.PI / 180;
-const lech = (id) => {
-  let h = 0;
-  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 997;
-  return h / 997;
-};
+/** Số cố định từ 0 đến 1 của một mã, để mỗi con lệch nhau mà lần nào cũng như nhau. Mã chỉ khác một chữ cuối vẫn ra số khác hẳn. */
+export const lech = (id) => createRng(hashSeed(0, String(id)))();
 
 export function createDapDenh(ctx, { calm }) {
   let nho = new Map(); // mã vật -> nhịp riêng đang chạy
@@ -33,7 +31,7 @@ export function createDapDenh(ctx, { calm }) {
       const h = hoSo.get(ho);
       if (!h) return { dy: 0, xoay: 0, t: time };
       let s = nho.get(id);
-      if (!s) nho.set(id, s = { t: time, luc: time, khu: 1, xet: -1, bien: 1, quay: 0, re: 0, mat });
+      if (!s) nho.set(id, s = { lech: lech(id), t: time, luc: time, khu: 1, xet: -1, bien: 1, quay: 0, re: 0, mat });
       const dt = Math.max(0, Math.min(0.1, time - s.luc));
       s.luc = time;
       s.t += (dt * nhanh) / (te ? luat.StasisPeriod : 1);
@@ -48,7 +46,7 @@ export function createDapDenh(ctx, { calm }) {
         s.mat = mat;
       }
       const giam = calm() ? luat.ReducedMotion : 1;
-      const pha = (x + z * 0.6) / luat.WaveLength + lech(id) * h.PhaseJitter;
+      const pha = (x + z * 0.6) / luat.WaveLength + s.lech * h.PhaseJitter;
       const cao = Math.min(luat.MaxBob, h.BobHeight * s.khu * s.bien);
       return {
         dy: giam * cao * Math.sin(VONG * (s.t / h.Period + pha)),

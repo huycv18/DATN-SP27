@@ -94,6 +94,49 @@ test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết qu�
   assert.equal(lan, 150, 'mỗi khung dựng một lần');
 });
 
+test('mỗi việc một dáng khác nhau, việc đọc đúng từ ctx, không đổi ctx', async () => {
+  const { createViec } = await import('../src/nhan-vat/viec.mjs');
+  const { congXung } = await import('../src/nhan-vat/dang.mjs');
+  const nghe = {};
+  const ctx = { events: { on: (ten, f) => { nghe[ten] = f; } }, player: { invulnerable: false }, cargo: { kg: 0 }, gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605'], active: 0, cooldown: 0, beam: { state: 'idle', progress: 0 }, mining: { nodeId: null } }, tow: { attachedId: null } };
+  const viec = createViec(ctx);
+  let gio = 0;
+  const chay = (giay, pl = {}) => { let v; for (let i = 0; i < Math.round(giay * 50); i++) v = viec({ ...PL(), vx: 0, vz: 0, ...pl }, gio += 0.02); return v; };
+  const dang = (v, pl = {}) => { const p = { ...PL(), vx: 0, vz: 0, ...pl }; return congXung(dangCua(p, 1, { tay: 1, haiTay: false, viec: v, id: 'viet' }), p, v, 1); };
+  const ds = { lo: dang(chay(1)) };
+  assert.ok(chay(5).dung > 5);
+  ds.cuChi = dang({ ...chay(0.02), dung: 5.8 });
+  const da = chay(0.2, { vx: 0 }); assert.equal(da.keo, false);
+  for (let v = 0; v <= 6; v += 0.4) chay(0.02, { vx: v });
+  const lay = viec({ ...PL(), vx: 6.4, vz: 0 }, gio += 0.02);
+  assert.ok(lay.gia.x > 5 && lay.dung < 0.1);
+  ds.layDa = dang(lay, { vx: 6 });
+  ds.bay = dang(chay(1, { vx: 6 }), { vx: 6 });
+  ds.phanh = dang(chay(0.1, { vx: 4 }), { vx: 4, mode: 'braking' });
+  ds.dash = dang(chay(0.1, { vx: 12 }), { vx: 12, dashing: true });
+  Object.assign(ctx.gear, { beam: { state: 'holding', progress: 0.9 } }); const tia = chay(0.1); assert.equal(tia.tia, 0.9); ds.tia = dang(tia); ctx.gear.beam.state = 'idle';
+  Object.assign(ctx.gear, { active: 1, mining: { nodeId: 'n' } }); assert.equal(chay(0.02).khoan, 'khoan'); ds.khoan = dang(chay(0.02));
+  ctx.gear.active = 2; assert.equal(chay(0.02).khoan, 'cat'); ds.cat = dang(chay(0.02)); ctx.gear.mining.nodeId = null;
+  ctx.cargo.kg = 2; ds.nhat = dang(chay(0.02));
+  ctx.tow.attachedId = 'POD'; ds.keo = dang(chay(0.5, { vx: 2 }), { vx: 2 }); ctx.tow.attachedId = null;
+  ds.recall = dang(chay(0.5, { hold: { type: 'recall' } }));
+  ds.hom = dang(chay(0.5, { hold: { type: 'node' } }));
+  ctx.gear.slots[2] = 'TOL-602'; ctx.gear.cooldown = 1; ds.stasis = dang(chay(0.02));
+  nghe['creature:hit']({ oxyLoss: 0 }); assert.ok(chay(0.02).dau > 1, 'đòn không mất Oxy thì không gập người');
+  nghe['creature:hit']({ oxyLoss: 8, pushX: -5, pushZ: 0 }); ds.dau = dang(chay(0.06)); assert.ok(ds.dau.doiX < -0.02, 'bật theo hướng bị đẩy');
+  const khop = ['nga', 'vaiP', 'vaiT', 'khuyuT', 'hongP', 'hongT', 'goiT', 'dang'];
+  const ten = Object.keys(ds);
+  for (const t of ten) assert.ok(Object.values(ds[t]).every(Number.isFinite), t);
+  for (let i = 0; i < ten.length; i++) for (let j = i + 1; j < ten.length; j++) {
+    const xa = Math.hypot(...khop.map((o) => ds[ten[i]][o] - ds[ten[j]][o]));
+    assert.ok(xa > 0.25, `${ten[i]} và ${ten[j]} giống nhau quá: ${xa.toFixed(2)}`);
+  }
+  const cang = { ...ctx, trade: { hand: null, hold: null } };
+  const vc = createViec(cang);
+  vc(PL(), 1, true); cang.trade.hand = 'CGO-101';
+  assert.ok(vc(PL(), 1.02, true).nhat > 0.9, 'ở cảng: cầm hay giao hàng thì với tay');
+});
+
 test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {
   const canhBao = console.warn;
   console.warn = () => {};

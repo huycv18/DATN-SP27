@@ -26,7 +26,7 @@ import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
-import { createDapDenh } from './dap-denh.mjs';
+import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
@@ -236,6 +236,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let giat = 0; // độ giật của dụng cụ khung này
   const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
   const dangCu = new Map(); // id -> { dang, luc } lần đổi dáng gần nhất
+  const riengCu = new Map(); // mã -> số lệch riêng, khỏi băm lại mỗi khung
+  const rieng = (ma) => riengCu.get(ma) ?? (riengCu.set(ma, lech(ma)), riengCu.get(ma));
   const huongCu = new Map(); // id con vật -> đang lật hay không
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
@@ -443,6 +445,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
+    troi.phut(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
     const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
@@ -589,7 +592,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const nhipCon = (cr, tuTrung) => {
       const troi = dapDenh.cua(cr.speciesId, cr.id, cr.x, cr.z, time, { te: cr.state === 'stasis', nhanh: 0.5 + (0.5 * cr.hp) / cr.maxHp, mat: cr.faceDeg });
       const n = nhipLoai(cr, troi.t, giamChuyenDong(), dapDenh.hoSo(cr.speciesId)?.WingSquash);
-      const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay };
+      const co = 0.88 + 0.24 * rieng(cr.id); // đàn có con to con nhỏ, va chạm giữ nguyên
+      const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay, sx: n.sx * co, sy: n.sy * co };
       if (giamChuyenDong()) return ra;
       if (tuTrung >= 0 && tuTrung < 0.2) { const k = 1 - tuTrung / 0.2; ra.sx *= 1 - 0.18 * k; ra.sy *= 1 + 0.12 * k; ra.dx += Math.sin(time * 90) * 0.05 * k; }
       if (cr.state === 'held' && pl) {
@@ -622,7 +626,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
       const doi = time - dangCu.get(cr.id).luc;
       if (nhip && !cr.part && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
-      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
+      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
     };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
@@ -989,6 +993,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       drawPieces(cam, layers.L4 ?? []);
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
+        if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);

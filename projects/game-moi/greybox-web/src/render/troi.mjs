@@ -44,6 +44,31 @@ export function createTroi({ calm }) {
       }
       g.globalAlpha = 1;
     },
+    // Luồng phụt sau lưng, ngược hướng bay: Dash dài, bay thường ngắn và tắt hẳn khi hãm.
+    phut(g, cam, pl, time, color) {
+      const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
+      const dai = pl.dashing ? 1.5 : pl.mode === 'flying' ? Math.min(1, v / 6) * 0.45 : 0;
+      if (dai < 0.1) return;
+      const [ux, uz] = [pl.vx / v, pl.vz / v];
+      const a = cam.toScreen(pl.x - ux * 0.25, pl.z - uz * 0.25, 0.55);
+      const b = cam.toScreen(pl.x - ux * (0.25 + dai), pl.z - uz * (0.25 + dai), 0.55);
+      const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const [nx, ny] = [-(b.y - a.y) / L, (b.x - a.x) / L];
+      const rung = calm() ? 1 : 0.9 + 0.1 * Math.sin(time * 70);
+      const k = cam.scale() * 108;
+      g.fillStyle = color;
+      for (const [rong, xa, alpha] of [[0.13, 1, 0.22], [0.08, 0.75, 0.35], [0.04, 0.5, 0.8]]) {
+        const w = rong * k * (pl.dashing ? 1.25 : 0.8);
+        g.globalAlpha = alpha;
+        g.beginPath();
+        g.moveTo(a.x + nx * w, a.y + ny * w);
+        g.lineTo(a.x + (b.x - a.x) * xa * rung, a.y + (b.y - a.y) * xa * rung);
+        g.lineTo(a.x - nx * w, a.y - ny * w);
+        g.closePath();
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    },
     xi(g, cam, pl, time, color) {
       if (calm() || pl.dashing || pl.hold || Math.hypot(pl.vx ?? 0, pl.vz ?? 0) > 0.6) return;
       const x = xiCua(time);

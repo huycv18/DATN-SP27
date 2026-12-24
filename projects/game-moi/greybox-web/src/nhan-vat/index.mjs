@@ -2,7 +2,7 @@
 // Không có WebGL thì taoNhanVat trả null, chỗ gọi vẽ trụ như cũ.
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
-import { dangCua, tronDang, datDang, DANG_THANG } from './dang.mjs';
+import { dangCua, tronDang, congXung, datDang, DANG_THANG } from './dang.mjs';
 import { NGUOI, HINH, dungModel } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 
@@ -99,14 +99,15 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   return {
     chup, DANG_THANG, banTay: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
-    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true } = {}) {
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {} } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
       lucCu = time;
-      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay }), dt);
+      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay, viec, id }), dt);
+      const dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      const hinh = chup(id, bo, dangCu, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
+      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
       const p = cam.toScreen(pl.x, pl.z, 0.5);
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;

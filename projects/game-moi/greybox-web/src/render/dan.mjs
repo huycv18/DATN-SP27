@@ -149,12 +149,12 @@ export function createPainter(g, makeCanvas) {
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
-    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn.
-    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0 } = {}) {
+    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, sam: 0 đến 1 tối đi.
+    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0 } = {}) {
       const { k, X, Y } = place(cam);
       g.save();
       g.globalAlpha *= alpha;
-      if (nhip || lat || loe) {
+      if (nhip || lat || loe || sam) {
         const unit = (box.x1 - box.x0) / img.width;
         const u = 108 * k;
         const n = nhip ?? { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0 };
@@ -174,6 +174,7 @@ export function createPainter(g, makeCanvas) {
         const pad = Math.max(1, Math.round(2 / unit));
         if (ringed) dat(ringOf(img, pad), pad);
         dat(tinted(img, night), 0);
+        if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
         if (loe) { g.globalAlpha *= loe; dat(ringOf(img, 0, '#FFFFFF'), 0); }
         g.restore();
         return;
