@@ -2,7 +2,23 @@
 
 **Ảnh AI (GPT), concept, chưa duyệt.** Phải khai báo nếu dùng trong game.
 
-## Đang chờ chọn
+## Bản đang trình (mới nhất, thay bốn dáng phác)
+
+| Tờ | Dáng | Nguồn và lượt |
+|---|---|---|
+| `dang-niamh.png` | Cúi từ hông, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thả | 3 lượt nối nhau: `niamh-cui-v1-1` (dáng, khung `khung_cui.py`), `v2-1` (đổi tay, khung `khung/niamh-cui-tay.png`), `v3-1` (mặt, khung `khung/niamh-cui-mat.png`) |
+| `dang-viet.png` | Vác thùng vai trái, chân phải gác thùng, tay phải chỉ vào mình | 1 lượt: `viet-vac-v1-1`, khung `khung_vac.py` |
+
+Cả hai chưa duyệt. Dáng mẫu của Niamh là ảnh người khác, chỉ xem, không chép, không đưa vào lượt sinh.
+
+- Đầu thu bằng code: Niamh 0,82 (khoảng 1/10), Việt 0,91. Đo tay, sai số vài %. Ảnh đã thu ở `chinh-dau/`.
+- Thân Niamh gần như không nâng thêm, vẫn khoảng 40 độ.
+- Tay Việt chìa cả ngón cái lẫn ngón trỏ, chưa thuần một ngón cái.
+- Chưa tách ảnh nền riêng thùng trên vai: thùng bị bàn tay đè, cắt bằng code sẽ dính ngón.
+- Duyệt thì tóc thả và cỡ đầu mới của Niamh phải sửa theo ở tờ bốn góc, biểu cảm, bay. Các tờ đó còn buộc đuôi ngựa.
+- `dang-niamh-bo-truoc.png` là tờ của bộ dáng đã thôi dùng.
+
+## Bốn dáng phác (đã thôi dùng)
 
 | Tờ | Nội dung | Nghiêng về |
 |---|---|---|
@@ -31,4 +47,4 @@ Prompt ở `prompt/`. Khung dựng bằng `khung_phac.py`, tờ ghép bằng `gh
 
 ## Bộ dáng trước, đã thôi dùng
 
-Người dùng: "các dáng dựa theo tính cách chưa hợp lý lắm, thử thêm pose khác xem". `khung-dang.png`, `dang-niamh.png`, `gen/viet-a*`, `viet-b*`, `niamh-a*`, `niamh-b*` và hai script `khung_dang_chinh.py`, `ghep_dang_chinh.py` giữ để tra (`khung_phac.py` còn dùng hàm trong `khung_dang_chinh.py`). Bộ đó sinh 5 lượt: Việt 3, Niamh 2. Không có `dang-viet.png` vì dừng trước khi ghép.
+Người dùng: "các dáng dựa theo tính cách chưa hợp lý lắm, thử thêm pose khác xem". `khung-dang.png`, `dang-niamh-bo-truoc.png`, `gen/viet-a*`, `viet-b*`, `niamh-a*`, `niamh-b*` và hai script `khung_dang_chinh.py`, `ghep_dang_chinh.py` giữ để tra (`khung_phac.py` còn dùng hàm trong `khung_dang_chinh.py`). Bộ đó sinh 5 lượt: Việt 3, Niamh 2. Không có `dang-viet.png` vì dừng trước khi ghép.
