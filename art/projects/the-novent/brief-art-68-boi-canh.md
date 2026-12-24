@@ -153,4 +153,6 @@ Mỗi vùng trước khi báo:
 6. Mỗi vùng, món lớn chỉ dùng một lần. Lần hai thì lật, cắt đôi hoặc giấu một phần sau tấm vỏ.
 7. Chừa chỗ quanh vật cản cố định, quặng và phế liệu, đừng để chúng đè lên cụm.
 
+8. Bốn chỗ hở nhất map (Tech Lead quét, seed 267): (172; 160) hở 19% khung, (109; -8) 18%, (130; -71) 8%, (361; -71) 7%. Chỗ nào nằm trong vùng của mình thì đặt hình lớn vào đó trước.
+
 Máy còn khoảng 2,4 GB RAM trống: mỗi phiên một tiến trình Python, không giữ tranh lớn trong bộ nhớ.
