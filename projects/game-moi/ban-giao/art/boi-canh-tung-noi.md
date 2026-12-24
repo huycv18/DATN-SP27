@@ -652,7 +652,7 @@ Hẻm, ngách, cụm mốc: mỗi nơi là một cụm duy nhất gồm hình l�
 - **Chi tiết nhỏ:** DEC-020. DEC-023 chỉ có từ 60 u trở ra.
 - **Dòng chảy:** không có dòng lớn. Chỉ vụn trôi chậm.
 - **Ánh sáng:** một DEC-032 hoặc DEC-033 mỗi khung hình. Càng gần trạm càng ấm.
-- **Chỗ để trống:** thoáng nhất map. L2 không quá một mảng dài hơn 5 u trong mỗi khung.
+- **Chỗ để trống:** thoáng nhất map. Mỗi khung tối đa một cụm L2, dài không quá 9 u, và L2 với L3 che không quá 60% khung tính trung bình.
 - **Hướng nhận ra:** vách phẳng có cửa sổ, ánh cam về phía tây.
 
 ### VG2 Cinder Bay
@@ -680,7 +680,7 @@ Hẻm, ngách, cụm mốc: mỗi nơi là một cụm duy nhất gồm hình l�
 - **Chi tiết nhỏ:** đồ nhà DEC-024 trôi thành vệt ra từ lát cắt, biển DEC-116, màn nhỏ DEC-102, DEC-020, DEC-023 trên mép tường.
 - **Dòng chảy:** đồ nhà trôi cùng một hướng, chậm.
 - **Ánh sáng:** hai đến ba DEC-032 trong lát cắt, như có phòng chưa tắt đèn.
-- **Chỗ để trống:** giữa hai lát cắt chừa khoảng 10 u chỉ có L4.
+- **Chỗ để trống:** mỗi khung chỉ một lát cắt lớn ở L2. Nền L3 được chạy liền phía sau, để khung kín cảnh.
 - **Hướng nhận ra:** tường nhiều màu trầm và đồ nhà. Không vùng nào khác có.
 
 ### VG4 Long Channel
@@ -708,7 +708,7 @@ Hẻm, ngách, cụm mốc: mỗi nơi là một cụm duy nhất gồm hình l�
 - **Chi tiết nhỏ:** DEC-020, DEC-022 trôi thưa, dày dần ra rìa. DEC-023 trên đá.
 - **Dòng chảy:** DEC-030 dài nhất map, xoáy chậm quanh vết rách.
 - **Ánh sáng:** ánh lam xám rất yếu từ dưới vết rách. DEC-034 ở rìa.
-- **Chỗ để trống:** tròn 35 u quanh (372, 10): không L2, không vật vừa.
+- **Chỗ để trống:** tròn đường kính 35 u quanh (372, 10): không L2, không vật vừa, L3 che không quá 10% khung.
 - **Hướng nhận ra:** hố tối và dòng xoáy.
 
 ### VG6 North Spur
@@ -1211,6 +1211,8 @@ Thay các số ở `do-sau-thi-giac.md` 4.4 và 5. Tất cả PROPOSED. **Độ 
 Luật dễ kiểm hơn phần trăm: **không điểm nào trong lòng map cách mép một hình lớn quá 7 u**, trừ lòng The Great Hollow. Người chơi luôn thấy 8,06 u quanh mình.
 
 **Độ rõ:** sương và độ tối theo khoảng cách đã chạy, số ở mục 4.1. Không còn một trần tương phản chung cho L2, vì xác tàu là bóng tối ở khu Gần, Giữa và sáng hơn nền ở khu Xa. Trần sáng, nhòe và mật độ cạnh giữ số cũ ở `do-sau-thi-giac.md`.
+
+**Vùng có bảng đặt hình cố định** (`dat-hinh-ngoai-troi.md`) không theo độ phủ L3 ở bảng trên, được che tới 70% khung vì cần kín cảnh. Bù lại phải giữ đúng sương của khu ở mục 4.1, để lớp sâu không bị nhầm là vật chặn đường.
 
 Chưa làm: tách lòng The Great Hollow (tròn 35 u, L2 0%, L3 10%), và dải ngoài mép map vẫn 12% và 14%.
 
