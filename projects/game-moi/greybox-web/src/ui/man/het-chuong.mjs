@@ -2,6 +2,7 @@
 import { el, nut, soLon } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
+import { KET } from '../../data/chi-dan.mjs';
 
 export const id = 'het-chuong';
 
@@ -18,7 +19,7 @@ export function dung(mo, lam = {}) {
   ]);
 }
 
-const GOC = { mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc', dong: ['Hết bản chơi thử. Cảm ơn bạn đã chơi!', 'Bạn bí ở đâu? Thích đoạn nào?'] };
+const GOC = { mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc', dong: KET };
 export const mau = {
   'Lần đầu': { ...GOC, so: [['14', 'ngày'], ['22', 'chuyến ra ngoài'], ['6', 'phiên giao thương']] },
   'Số lớn': { ...GOC, so: [['140', 'ngày'], ['290', 'chuyến ra ngoài, 112 lần thất bại'], ['130', 'phiên giao thương, hạng 5']] },

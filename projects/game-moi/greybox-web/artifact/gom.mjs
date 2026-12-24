@@ -45,7 +45,8 @@ const nhung = (f) => {
 };
 const bang = JSON.parse(doc(WEB, 'anh/bang-anh.json'));
 const khungCss = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => !k.startsWith('dau:')).map(([k, f]) => [k, nhung(f)]));
-bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => k.startsWith('dau:')));
+// Hình canvas cần: dấu trên bản đồ, thanh kiên nhẫn, thanh dọc ở cảng.
+bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => /^(dau:|kien-nhan-|doc-|huy-hieu-canh-bao$)/.test(k)).map(([k, f]) => [k, nhung(f)]));
 for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
 const TOI_DA_FILE = 512;
 
@@ -57,6 +58,7 @@ for (const p of code) {
   if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
   if (p === 'src/ui/kieu.mjs') {
     chu = thay(chu, 'const hinhUi = (ten) => `anh/ui/${ten}.webp`;', `const HINH_UI = ${JSON.stringify(khungCss)};\nconst hinhUi = (ten) => HINH_UI[ten];`);
+    chu = chu.replace(/url\((anh\/ui\/dau\/[\w-]+\.webp)\)/g, (_, f) => `url(${nhung(f.slice(4))})`);
     chu = chu.replace(/url\(anh\/ui\/([\w-]+)\.webp\)/g, (_, k) => { if (!khungCss[k]) throw new Error(`CSS gọi hình không có trong bảng: ${k}`); return `url(\${hinhUi('${k}')})`; });
   }
   // Artifact không cho đọc ?..., vo.mjs đặt sẵn NOVENT_DIA_CHI.
@@ -115,6 +117,7 @@ ghi('index.html', html);
 for (const p of file) {
   // Hình bị chép đúng lúc Art đang ghi thì cụt đuôi: độ dài ghi ở đầu file webp phải khớp file.
   if (p.endsWith('.webp')) { const b = readFileSync(join(ra, p)); if (b.length < 12 || b.toString('latin1', 0, 4) !== 'RIFF' || b.readUInt32LE(4) + 8 !== b.length) throw new Error(`Hình hỏng hoặc chép dở: ${p}, gom lại`); }
+  if (p.endsWith('.mjs')) for (const [, f] of doc(ra, p).matchAll(/url\((anh\/[^)$]+)\)/g)) if (!file.includes(f)) throw new Error(`${p} gọi ${f} nhưng gói không có`);
   if (/\.(md|psd|tsv)$/i.test(p) || p.startsWith('test/')) throw new Error(`File không được đăng: ${p}`);
   if (/\.(mjs|json|csv|html)$/.test(p) && /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i.test(doc(ra, p))) throw new Error(`${p} có email`);
 }

@@ -1,6 +1,7 @@
 // UI-43 Báo cáo phiên bán (ux-ui.md 2.7 "Đóng phiên và báo cáo", 2.14). Đọc ctx.game.lastTrade.
 //   moHinh(ctx) -> mô hình | null | dung(mo, lam) | thaoTac({ doi }) -> lam cho dung
 import { el, man, panel, nut, hang } from '../bo.mjs';
+import { laFocus } from './chung.mjs';
 import * as game from '../../game/index.mjs';
 import { productName, parseKey } from '../../trade/menu.mjs';
 
@@ -75,7 +76,7 @@ export function dung(mo, lam = {}) {
         ],
       }),
     ],
-    chan: nut({ chu: 'Tiếp tục', phim: 'Esc', chinh: true, lui: true, lam: lam.xongBaoCao }),
+    chan: laFocus(nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lui: true, lam: lam.xongBaoCao })),
   });
 }
 

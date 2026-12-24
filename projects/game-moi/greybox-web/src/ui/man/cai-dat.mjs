@@ -1,8 +1,8 @@
 // UI-51 Cài đặt. Bản web chưa có âm và chưa đổi phím, nên chỉ có cỡ giao diện, giảm chuyển động và chọn nhân vật để xem (N đổi nhanh).
-import { el, nut } from '../bo.mjs';
+import { el, doiGiaTri } from '../bo.mjs';
 import { bienCss } from '../mau.mjs';
 import { CO_GIAO_DIEN, NHAN_VAT } from '../../data/cai-dat.mjs';
-import { hop, hangSo, laFocus, nutDong } from './chung.mjs';
+import { hop, laFocus, nutDong } from './chung.mjs';
 
 export const id = 'cai-dat';
 
@@ -25,29 +25,17 @@ export function apCoGiaoDien(he, doc = globalThis.document) {
 }
 
 export function dung(mo, lam = {}) {
-  const chon = (chu, dang, lamGi, khoa) => nut({ chu, chon: dang, lam: lamGi, khoa });
-  const nhom = (con) => {
-    const e = el('div', null, con);
-    Object.assign(e.style, { display: 'flex', gap: '16px' });
-    return e;
-  };
-  const cacCo = CO_GIAO_DIEN.map((he) => chon(`${Math.round(he * 100)}%`, mo.coGiaoDien === he, () => lam.chonCo?.(he), `co-${he}`));
-  laFocus(cacCo[Math.max(0, CO_GIAO_DIEN.indexOf(mo.coGiaoDien))]);
+  const hang = (nhan, ds, dang, doi, khoa) => doiGiaTri({ nhan, ds, i: ds.findIndex(([v]) => v === dang), doi, khoa });
+  const TAT_BAT = [[false, 'Tắt'], [true, 'Bật']];
   return hop({
     ten: 'Cài đặt',
-    than: [
-      hangSo('Cỡ giao diện', nhom(cacCo)),
-      hangSo('Giảm chuyển động', nhom([
-        chon('Tắt', !mo.giamChuyenDong, () => lam.chonGiam?.(false), 'giam-tat'),
-        chon('Bật', mo.giamChuyenDong, () => lam.chonGiam?.(true), 'giam-bat'),
-      ])),
-      hangSo('Gợi ý cho người mới', nhom([
-        chon('Tắt', !mo.goiY, () => lam.chonGoiY?.(false), 'goi-y-tat'),
-        chon('Bật', mo.goiY, () => lam.chonGoiY?.(true), 'goi-y-bat'),
-      ])),
-      hangSo('Nhân vật (phím N)', nhom(NHAN_VAT.map(([ma, ten]) => chon(ten, mo.nhanVat === ma, () => lam.chonNguoi?.(ma), `nguoi-${ma}`)))),
-    ],
-    chan: [nutDong(lam.dongCaiDat, 'Quay lại', true)],
+    than: el('div', 'ui-ds-doi', [
+      laFocus(hang('Cỡ giao diện', CO_GIAO_DIEN.map((he) => [he, `${Math.round(he * 100)}%`]), mo.coGiaoDien, lam.chonCo, 'co')),
+      hang('Giảm chuyển động', TAT_BAT, mo.giamChuyenDong, lam.chonGiam, 'giam'),
+      hang('Gợi ý cho người mới', TAT_BAT, mo.goiY, lam.chonGoiY, 'goi-y'),
+      hang('Nhân vật (phím N)', NHAN_VAT, mo.nhanVat, lam.chonNguoi, 'nguoi'),
+    ]),
+    chan: [nutDong(lam.dongCaiDat, 'Quay lại')],
   });
 }
 

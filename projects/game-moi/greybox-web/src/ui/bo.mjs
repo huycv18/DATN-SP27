@@ -127,6 +127,15 @@ export function oDeo({ so, ten, coDinh, chon, lam }) {
   return b;
 }
 
+/** Dòng cài đặt: tên bên trái, giá trị bên phải giữa hai mũi tên. ds: [[giá trị, chữ]]. Phím trái phải do lop.mjs gọi doiSo, bấm thì sang giá trị kế tiếp. */
+export function doiGiaTri({ nhan, ds, i, doi, khoa }) {
+  const b = nutBam('ui-doi', [el('span', null, nhan), el('span', 'gia', [el('i', 'trai'), el('b', null, ds[i]?.[1]), el('i', 'phai')])], khoa);
+  b.setAttribute('aria-label', `${nhan}: ${ds[i]?.[1]}`);
+  b.doiSo = (buoc) => doi?.(ds[(i + buoc + ds.length) % ds.length][0]);
+  b.addEventListener('click', (e) => b.doiSo(e.target.closest?.('.trai') ? -1 : 1));
+  return b;
+}
+
 /** Một số lớn kèm nhãn nhỏ, cho màn kết quả. */
 export const soLon = (so, nhan) => el('div', 'ui-so-lon', [el('b', null, so), el('span', null, nhan)]);
 

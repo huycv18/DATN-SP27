@@ -19,11 +19,4 @@ export function cot(con, rong) {
   return e;
 }
 
-/** Hàng nhãn và bộ - số +. Không cho co lại: dòng lý do dưới nút tắt cần chỗ. */
-export function hangSo(nhan, boSo) {
-  const e = el('div', 'ui-hang', [el('span', null, nhan), boSo]);
-  e.style.flexShrink = '0';
-  return e;
-}
-
-export const nutDong = (lam, chu = 'Đóng', chinh = false) => nut({ chu, phim: 'Esc', lui: true, chinh, lam });
+export const nutDong = (lam, chu = 'Đóng') => nut({ chu, phim: 'Esc', lui: true, lam });

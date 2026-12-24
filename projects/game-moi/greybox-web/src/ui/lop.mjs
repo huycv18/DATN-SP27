@@ -130,6 +130,8 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
       if (dich) cacNut().find((n) => n.dataset.khoa === dich)?.focus();
       return;
     }
+    const doi = /Left|Right/.test(e.code) && doc.activeElement?.doiSo;
+    if (doi) { doi(buoc); return; } // dòng cài đặt: trái phải đổi giá trị
     ke(cacNut(), buoc);
   }
 

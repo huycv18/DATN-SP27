@@ -15,6 +15,7 @@ export const MAU = {
   khoa: '#7F89AD',          // nút tắt, mục khóa
   hiem: '#B083F0',          // TẠM: bảng 2.14 chưa có màu cho đồ Hiếm, luôn kèm dấu và chữ
   nenMo: 'rgba(18,18,54,0.86)',  // nền che sau màn và hộp
+  toi: 'rgba(18,18,54,0.6)',     // cảnh sau màn Tạm dừng
   sang: 'rgba(234,241,255,0.1)', // khoang đang trỏ trên tranh trạm
   nenTram: '#21204A',       // nền trời của tranh trạm, lót chỗ tranh dịch xuống
   nenHud: 'rgba(18,18,54,0.76)', // nền thẻ HUD trên cảnh

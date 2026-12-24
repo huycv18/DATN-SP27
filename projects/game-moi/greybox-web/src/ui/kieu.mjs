@@ -349,14 +349,26 @@ export const KIEU = `${NAP_PHONG}
 .ui-nguoi-deo .nguoi{position:absolute;left:50%;bottom:24px;height:620px;transform:translateX(-50%)}
 .ui-o-deo{position:absolute;width:112px;height:112px;padding:0;font:inherit;color:var(--ui-chu);background:url(anh/ui/o-dung-cu-thuong.webp) center/140px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ui-o-deo.trong{background-image:url(anh/ui/o-dung-cu-trong.webp)}
-.ui-o-deo.cam{background-image:url(anh/ui/o-dung-cu-cam.webp)}
+/* Ô đang chọn để đổi đồ: bốn góc, không dùng nền trắng vì đó là dấu món đang cầm */
+.ui-o-deo.cam::after{content:'';position:absolute;inset:-14px;pointer-events:none;border:2px solid transparent;border-image:url(anh/ui/focus.webp) 40/40px/0 stretch}
 .ui-o-deo:disabled{cursor:default}
 .ui-o-deo.so-1{left:40px;top:120px}.ui-o-deo.so-2{right:40px;top:120px}.ui-o-deo.so-3{left:40px;top:440px}.ui-o-deo.so-4{right:40px;top:440px}
 .ui-o-deo .ui-hud-icon{width:72px;height:72px;object-fit:contain}
-.ui-goc .ui-o-deo kbd{position:absolute;left:-14px;top:-14px}
+.ui-goc .ui-o-deo kbd{position:absolute;left:-14px;top:-14px;z-index:1}
 .ui-o-deo .ten{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);width:200px;line-height:1.2;font-weight:600}
 .ui-o-deo .ten small{display:block;font-size:var(--ui-co-phu);font-weight:500;color:var(--ui-chu-phu)}
 /* Động cơ: ba điều kiện ngang hàng */
+/* UI-50 Tạm dừng, UI-51 Cài đặt */
+.ui-tam-dung{position:absolute;inset:0;background:var(--ui-toi)}
+.ui-tam-dung .ui-panel{position:absolute;left:96px;top:260px;width:420px;min-height:500px;padding:36px;gap:16px}
+.ui-tam-dung .cot{display:flex;flex-direction:column;gap:16px;margin-top:auto}
+.ui-ds-doi{display:flex;flex-direction:column}
+.ui-doi{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;padding:0 12px;font:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:2px dashed var(--ui-chu-phu);cursor:pointer}
+.ui-doi .gia{display:flex;align-items:center;gap:8px}
+.ui-doi .gia b{min-width:110px;text-align:center}
+.ui-doi i{width:48px;height:48px;background:center/64px no-repeat}
+.ui-doi .trai{background-image:url(anh/ui/nut-trai-thuong.webp)}.ui-doi .trai:hover{background-image:url(anh/ui/nut-trai-tro.webp)}
+.ui-doi .phai{background-image:url(anh/ui/nut-phai-thuong.webp)}.ui-doi .phai:hover{background-image:url(anh/ui/nut-phai-tro.webp)}
 .ui-hop.rong{width:1344px}
 .ui-ba-o{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .ui-ba-o .o{display:flex;flex-direction:column;gap:12px;min-height:320px;padding:20px;border:2px dashed var(--ui-chu-phu);border-radius:14px}

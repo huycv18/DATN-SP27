@@ -13,7 +13,7 @@ export function moHinh(ctx) {
   const ds = [
     the('ban', 'Giờ giao thương', [g.milestones['C1.8'] ? 'Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally' : 'Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', game.kiemMoPhien(ctx)),
     // Phải ghi rõ là số thử (GD-098, CHOI-MOT-MINH.md).
-    the('dem', 'Night Expedition', ['Ra bãi vỡ ban đêm', 'Số thử, còn có thể đổi'], 'Đi đêm', game.kiemXuatPhat(ctx)),
+    the('dem', 'Đi đêm', ['Ra bãi vỡ ban đêm', 'Số thử, còn có thể đổi'], 'Đi đêm', game.kiemXuatPhat(ctx)),
     the('ngu', 'Bỏ qua và đi ngủ', [`Bỏ tối nay, sang Ngày ${g.day + 1}`], 'Đi ngủ', game.kiemNgu(ctx)),
   ];
   // Thẻ có mục tiêu chương được chọn sẵn: đơn hướng dẫn trước, sau đó là bán hàng. Khóa thì lấy thẻ mở đầu tiên.
@@ -50,11 +50,11 @@ const DEM = ['Ra bãi vỡ ban đêm', 'Số thử, còn có thể đổi'];
 export const mau = {
   'Tối hướng dẫn': { phu: 'Ngày 4, Tối. Tally 0', the: [
     T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', null, true),
-    T('dem', 'Night Expedition', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 5'], 'Đi ngủ')] },
+    T('dem', 'Đi đêm', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 5'], 'Đi ngủ')] },
   'Đủ ba lựa chọn': { phu: 'Ngày 6, Tối. Tally 420', the: [
     T('ban', 'Giờ giao thương', ['Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally'], 'Chuẩn bị bán', null, true),
-    T('dem', 'Night Expedition', DEM, 'Đi đêm'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 7'], 'Đi ngủ')] },
+    T('dem', 'Đi đêm', DEM, 'Đi đêm'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 7'], 'Đi ngủ')] },
   'Cảng chưa sửa': { phu: 'Ngày 2, Tối. Tally 0', the: [
     T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', 'Cần sửa Khoang liên lạc và Cảng'),
-    T('dem', 'Night Expedition', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 3'], 'Đi ngủ', null, true)] },
+    T('dem', 'Đi đêm', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 3'], 'Đi ngủ', null, true)] },
 };

@@ -147,7 +147,7 @@ test('mô hình cảnh: cầm đúng món thì mời giao, cầm sai thì nói t
 test('mô hình cảnh: hàng đợi máy bỏ đơn đã có hàng, thanh kiên nhẫn ba nấc', () => {
   const t = { stash: { a: 1 }, counter: [null, 'b', null], hand: null, fab: { job: { key: 'c' }, loaded: { a: 3, b: 3, c: 3 } }, orders: ['a', 'a', 'b', 'c', 'c', 'd'].map((key) => ({ key })) };
   assert.deepEqual(hangDoiMay(t), ['a', 'c'], 'món không còn suất nạp thì máy không chế được');
-  assert.deepEqual([1, 0.67, 0.5, 0.33, 0].map(nac), [3, 3, 2, 1, 1]);
+  assert.deepEqual([1, 0.51, 0.5, 0.26, 0.25, 0].map(nac), [3, 3, 2, 2, 1, 1]);
 });
 
 test('mô hình cảnh: nhiệt và chất thải báo sắp kẹt rồi mới báo kẹt, phiên hướng dẫn thì ẩn', () => {

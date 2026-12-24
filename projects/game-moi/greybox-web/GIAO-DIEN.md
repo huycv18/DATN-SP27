@@ -77,6 +77,7 @@ Mỗi hàm trả một phần tử DOM.
 | `nut({ chu, phim, chinh, tat, lyDo, lam })` | Nút. `chinh` là Amber khung đặc, mỗi màn một nút. Nút tắt luôn hiện `lyDo` bằng chữ |
 | `hang({ nhan, phu, ma, giaTri, muc, chon, lam })` | Một hàng nhãn và giá trị, `ma` để lấy icon. `muc`: `dat`, `thieu`, trống |
 | `theLon`, `tab`, `oDeo`, `soLon` | Thẻ tranh lớn, tab, ô dụng cụ ở Cửa khí, số lớn |
+| `doiGiaTri({ nhan, ds, i, doi })` | Dòng cài đặt, trái phải đổi giá trị |
 | `theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam })` | Thẻ vật phẩm. Có icon theo mã, thiếu icon thì là ô màu kèm tên |
 | `thanh({ nhan, giaTri, toiDa, mau, chu })` | Thanh Oxy, kg, kiên nhẫn, nhiệt |
 | `oTrangBi({ phim, ten, dan, dangCam })` | Ô Toolbelt |

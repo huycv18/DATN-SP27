@@ -64,11 +64,11 @@ function floor(g, cam, half, lot) {
 }
 
 // Một món hàng: khối nhỏ cùng màu với hình món ở thẻ đơn, mẫu chết thì tối.
-function goods(g, cam, p, key, lift) {
+function goods(g, cam, p, key, lift, co = 0.6) {
   const img = anhVat(parseKey(key).productId);
   if (img) {
     const q = cam.toScreen(p.x, p.z, lift + 0.2);
-    const s = 0.75 * 108 * cam.scale();
+    const s = co * 108 * cam.scale();
     g.globalAlpha = parseKey(key).star === 0 ? 0.6 : 1;
     g.drawImage(img, q.x - s / 2, q.y - s / 2, s, s);
     g.globalAlpha = 1;
@@ -154,7 +154,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const model = coModel(ctx);
     const truoc = (d) => ({ x: me.x + me.faceX * d, z: me.z + me.faceZ * d });
     // Có model thì ôm hàng trước ngực, quay lưng lại camera thì thân che hàng. Vẽ trụ thì hàng nằm trên đầu.
-    const hang = () => { if (t.hand) goods(g, cam, model ? truoc(0.42) : me, t.hand, model ? 0.38 : 1.05); };
+    const hang = () => { if (t.hand) goods(g, cam, model ? truoc(0.42) : me, t.hand, model ? 0.38 : 1.05, 0.45); };
     const quayLung = model && P.depth(me.faceX, me.faceZ) > 0;
     // Quay lưng thì vạch hướng cũng nằm sau thân, không đè lên lưng.
     const vach = () => {

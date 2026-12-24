@@ -1,5 +1,8 @@
 {
   "them": [
+    "Đồ vật trong Station Cinder và ngoài bãi vỡ đúng cỡ so với người: ghế, bàn lái, hòm, kho, buồng ngủ",
+    "Cảng: thanh kiên nhẫn đổi hình ở nửa và ở phần tư cuối, thanh nhiệt và chất thải có vạch ngưỡng",
+    "Màn Tạm dừng và Cài đặt có bố cục mới, Cài đặt đổi bằng mũi tên trái phải",
     "World Map: viền map nét đứt trên lớp mây, tới gần ngách, hẻm hay mốc lớn thì có tên. Mũi tên hoặc trỏ chuột để đọc câu tả, tên không đè nhau",
     "Việt và Niamh đúng chiều cao, dụng cụ nằm đúng trong tay ở mọi hướng. Bảng Cargo không che ô dụng cụ",
     "Bố cục mới cho Kho, Xưởng, Shop, cửa khí, sổ tay, sửa khoang, buổi tối, chuẩn bị bán, báo cáo, kết chương và màn mở đầu",
@@ -46,7 +49,6 @@
     "HUD mới lúc bay"
   ],
   "chuaXong": [
-    "Cảng còn là phòng chữ nhật, sẽ đổi sang hình thoi",
     "Driftlife và khách ở cảng còn là hình khối",
     "Số liệu chương 1 còn là số thử"
   ]

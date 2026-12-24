@@ -61,7 +61,7 @@ if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntr
 if (existsSync(join(ANH, 'ui/tranh/map-vung.json'))) bang.vung = doc('ui/tranh/map-vung.json').vung.map((v) => ({ ten: v.ten_en, vong: v.vong_u }));
 // Bộ hình giao diện: CSS trong kieu.mjs gọi thẳng theo tên, bảng này để đóng gói và cho phần vẽ trên canvas.
 // CHUA_DUNG: hình cho các màn U2 chưa dựng, để ngoài gói. Dựng tới nhóm nào thì bỏ nhóm đó khỏi đây.
-const CHUA_DUNG = /^(map-cache|nut-(trai|phai)-|cap-|kien-nhan|doc-|ic-|the-vat|khung-canh-bao|gach-mat|mui-ten-so|cuon-|o-vat-pham-(khoa|trong)|o-dung-cu-khoa|dong-khoa|huy-hieu-can-sua|phim-ngan)/;
+const CHUA_DUNG = /^(map-cache|nut-(trai|phai)-(bam|khoa)|cap-|ic-|the-vat|khung-canh-bao|gach-mat|mui-ten-so|cuon-|o-vat-pham-(khoa|trong)|o-dung-cu-khoa|dong-khoa|huy-hieu-can-sua|phim-ngan)/;
 bang.giaoDien = {};
 for (const p of ['ui/khai-bao-ui.json', 'ui/khai-bao-ui-2.json', 'ui/khai-bao-ui-3.json', 'ui/dau/khai-bao-dau.json']) {
   if (existsSync(join(ANH, p))) for (const [k, o] of Object.entries(doc(p).images)) if (!CHUA_DUNG.test(k)) bang.giaoDien[/\/dau\//.test(o.file) ? `dau:${k}` : k] = o.file;
