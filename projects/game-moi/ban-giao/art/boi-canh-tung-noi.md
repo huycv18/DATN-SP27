@@ -451,10 +451,37 @@ Hẻm lấy màu hai đầu rồi chuyển dần ở giữa, nên bay qua hẻm 
 |---|---|---|
 | 60 u | Đồ bến DEC-040 đến 044, phao trắng, vỏ trạm DEC-006 | Rêu DEC-023, vỏ xước |
 | 140 u | Mảnh vỏ sạch nguyên tấm | Băng vụn DEC-022, đồ nhà DEC-024, container DEC-014 |
-| 330 u | Mọi đèn người thắp: DEC-032, DEC-033. Đồ nhà, container, biển DEC-025 | Nền đá DEC-005, đốm khoáng DEC-034, đèn mũ của chính mình thành nguồn sáng rõ nhất |
+| 330 u | Mọi đèn người thắp: DEC-032, DEC-033, DEC-113, LED. Mỗi vùng chỉ còn một điểm hấp hối, bảng ở mục 4.2. Đồ nhà, container, biển DEC-116 | Nền đá DEC-005, đốm khoáng DEC-034, đèn mũ của chính mình thành nguồn sáng rõ nhất |
 | 400 u | Mạn Cradle DEC-001 | Cột băng DEC-016, búi cáp DEC-017 |
 
-Ba ngoại lệ có chủ ý: vạch bến mờ ở Twin Spires (63 u) và HM4 (133 u), đèn trạng thái hổ phách ở Cold Vault (407 u).
+Ba ngoại lệ có chủ ý: vạch bến mờ ở Twin Spires (63 u) và HM4 (133 u), đèn máy làm lạnh ở Cold Vault (407 u).
+
+### 4.2 Công nghệ trên vỏ và xác tàu, càng xa càng tắt
+
+Xác tàu chỗ nào cũng phải thấy đây từng là máy. Máy chết vẫn vẽ đủ, chỉ số chỗ còn sáng giảm dần. "Chỗ sáng" gồm LED, màn, đèn máy, cửa sổ và đèn cứu hộ, không tính Beacon, hazard, quặng, sinh vật.
+
+| Khoảng cách tới cửa khí | Chỗ sáng mỗi khung hình | Kiểu sáng |
+|---|---|---|
+| 0 đến 60 u | 6 đến 10 | Sáng đều, máy chạy |
+| 60 đến 140 u | 3 đến 4 | Sáng đều hoặc chớp chậm |
+| 140 đến 250 u | 2 | Chớp, màn nhiễu |
+| 250 đến 330 u | 1 | Chập chờn, hổ phách |
+| Quá 330 u | 0 | Không có. Cả vùng chỉ một điểm hấp hối, chớp 1 lần mỗi 6 giây, đặt lệch đường bay chính |
+
+| Nơi | Trên vỏ tàu, xác tàu có gì | Còn sáng |
+|---|---|---|
+| VG1 | Tấm pin, cảm biến DEC-111, cửa bảo trì, hộp điện DEC-106 trên mảnh vỏ trôi | Vệt LED ngắn trên mạn Cradle |
+| VG2 | Vỏ Seed Station rách lộ tủ máy chủ DEC-104 và cáp quang, drone DEC-108 rơi, cảm biến gãy | Đèn máy trong chỗ rách, chớp |
+| VG3 | Giữa hai tầng khu ở lộ ống khí, tủ máy chủ, cáp quang. Mỗi buồng một màn nhỏ DEC-102, bảng khóa DEC-109 | Một màn nhiễu, một biển DEC-116 chập chờn |
+| VG4 | Ray hàng có động cơ kéo, cột tín hiệu DEC-113 dọc ray, drone hàng DEC-108 kẹt trên ray, hộp điện mỗi 20 u | Hàng cột DEC-113, mỗi khung còn một cột sống |
+| VG5 | Mép vết rách lòi bó cáp quang và ống to, một dãy tủ máy chủ trôi ngang | Đầu một bó cáp quang, ở mép tây |
+| VG6 | Cụm cảm biến và radar DEC-115 bản chết kẹt trong đá, đá đã mọc đè lên | Một chấm trên cảm biến, dưới khe đá |
+| VG7 | Mặt Shatterline ép phẳng máy, tấm pin, ăng ten thành lớp | Một đoạn LED kẹt giữa hai tấm vỏ |
+| VG8 | Máy làm lạnh lớn, bình áp suất DEC-110 vỡ, tủ điện phủ băng, cáp to như rễ | Đèn của máy làm lạnh ở Cold Vault, không thêm chỗ nào khác |
+| HM1 | Cột DEC-113 và biển DEC-116 bản tắt dọc hành lang cũ, camera DEC-111 | Hai biển chập chờn |
+| HM2 | Mặt cắt thân tàu: cáp quang, ống khí, khay dây đứt cùng một chỗ ở hai bờ | Một vệt LED đứt giữa hai bờ |
+| HM3 | Loa phụt, vòng từ, van lớn, bình DEC-110 | Đáy loa phụt |
+| HM4 | Vòng dẫn đáp DEC-114 bản chết, cửa khí tàu con, cảm biến | Một phần tư vòng DEC-114 |
 
 ### VG1 Mooring Basin, phần ngoài bến
 
@@ -477,7 +504,7 @@ Ba ngoại lệ có chủ ý: vạch bến mờ ở Twin Spires (63 u) và HM4 (
 - **Chỉ có ở đây:** vệt cào dài và mảnh vỏ Seed Station.
 - **Câu chuyện:** Station Cinder rơi xuống đây như con tàu mắc cạn, kéo theo một vệt cào dài trên mạn Cradle.
 - **Hình lớn:** vệt cào trên DEC-001 ở L3, hướng thẳng về Cinder. Sườn cong DEC-003 vây quanh bờ như lòng chảo.
-- **Vật vừa:** mảnh vỏ Seed Station (ENV-42 tô tông Cinder), DEC-013, biển DEC-025 gãy.
+- **Vật vừa:** mảnh vỏ Seed Station (ENV-42 tô tông Cinder), DEC-013, biển DEC-116 bản tắt, tủ máy chủ DEC-104 lộ ra ở chỗ rách.
 - **Chi tiết nhỏ:** DEC-020 dày dần khi tới gần Cinder, DEC-021, DEC-022, DEC-023.
 - **Dòng chảy:** DEC-030 rò từ thân Cinder, uốn một vòng theo bờ vịnh.
 - **Ánh sáng:** đèn nháy trên nóc Cinder là mốc chính. DEC-033 xếp thưa dọc vệt cào, dẫn mắt về cửa.
@@ -492,7 +519,7 @@ Ba ngoại lệ có chủ ý: vạch bến mờ ở Twin Spires (63 u) và HM4 (
 - **Câu chuyện:** Khu ở của phi hành đoàn thức bị xẻ đôi, bữa cơm và giường vẫn như lúc bỏ dở.
 - **Hình lớn:** DEC-002 ở L3 và L2, ba lát cắt khác hướng, thấy tầng, giường, bàn ăn.
 - **Vật vừa:** container DEC-014, sườn DEC-003, cần cẩu DEC-012.
-- **Chi tiết nhỏ:** đồ nhà DEC-024 trôi thành vệt ra từ lát cắt, biển DEC-025, DEC-020, DEC-023 trên mép tường.
+- **Chi tiết nhỏ:** đồ nhà DEC-024 trôi thành vệt ra từ lát cắt, biển DEC-116, màn nhỏ DEC-102, DEC-020, DEC-023 trên mép tường.
 - **Dòng chảy:** đồ nhà trôi cùng một hướng, chậm.
 - **Ánh sáng:** hai đến ba DEC-032 trong lát cắt, như có phòng chưa tắt đèn.
 - **Chỗ để trống:** giữa hai lát cắt chừa khoảng 10 u chỉ có L4.
@@ -508,7 +535,7 @@ Ba ngoại lệ có chủ ý: vạch bến mờ ở Twin Spires (63 u) và HM4 (
 - **Vật vừa:** container DEC-014 kẹt trên ray, cần cẩu DEC-012, ống DEC-013, cột DEC-010.
 - **Chi tiết nhỏ:** DEC-021, DEC-020, DEC-022, DEC-023.
 - **Dòng chảy:** DEC-030 chảy dọc lạch, từ tây sang đông.
-- **Ánh sáng:** DEC-033 cách đều dọc ray, chớp nối tiếp như đèn đường băng.
+- **Ánh sáng:** cột tín hiệu DEC-113 cách đều dọc ray. Phần lớn đã chết, mỗi khung còn một cột chạy sáng về phía đông, như đèn đường băng hỏng.
 - **Chỗ để trống:** phía đối diện bức tường để vực L4.
 - **Hướng nhận ra:** đường ray và hàng đèn cách đều.
 
@@ -576,16 +603,16 @@ Trong hẻm người chơi nhìn vách nhiều hơn nhìn nền. Đồ gắn tr�
 
 | Nơi | Để làm gì | Màu phụ | Nguồn sáng riêng | Chỉ có ở đây |
 |---|---|---|---|---|
-| HM1 Keel Pass | Đường bắc, từ Cinder Bay sang Wrecker's Reach | Đỏ gỉ sang hồng đất | Ba đèn nối đuôi về phía đông | Biển chỉ đường còn nguyên |
+| HM1 Keel Pass | Đường bắc, từ Cinder Bay sang Wrecker's Reach | Đỏ gỉ sang hồng đất | Hai biển holo chập chờn, chỉ về phía đông | Biển chỉ đường còn nguyên |
 | HM2 Broken Neck | Đường bắc, cửa vào khu Xa | Hồng đất sang chàm | Hai ô cửa cuối cùng còn sáng, mỗi bờ một ô | Hai mép gãy khớp nhau |
 | HM3 Stern Gap | Đường nam, cửa vào khu Xa | Lam thép sang chàm | Đáy loa phụt hồng rất yếu | Loa phụt lớn |
 | HM4 Twin Hull Alley | Đường tắt từ sân nhà xuống Long Channel | Cam ấm sang lam thép | Hai đèn lệch nhịp | Hai mạn tàu con song song |
 
-Sau HM2 và HM3 không còn đèn nào do người thắp. Đây là chỗ người chơi phải cảm thấy mình vừa rời vùng quen.
+Sau HM2 và HM3 không còn đèn nào do người thắp, trừ một điểm hấp hối mỗi vùng. Đây là chỗ người chơi phải cảm thấy mình vừa rời vùng quen.
 
 | Nơi | Câu chuyện | Hình lớn | Vật vừa | Chi tiết nhỏ | Dòng chảy | Ánh sáng | Chỗ để trống |
 |---|---|---|---|---|---|---|---|
-| HM1 Keel Pass | Hành lang cũ của khu ở, còn biển chỉ sang buồng ngủ đông | DEC-001 ở L3 sát đáy hẻm | DEC-014 kẹt ngang phía dưới, DEC-003, DEC-013 | DEC-025, DEC-024, DEC-020, DEC-023 | Đồ nhà trôi dọc hẻm | Ba DEC-033 nối đuôi về phía đông | Lòng hẻm ở L1 và L0 |
+| HM1 Keel Pass | Hành lang cũ của khu ở, còn biển chỉ sang buồng ngủ đông | DEC-001 ở L3 sát đáy hẻm | DEC-014 kẹt ngang phía dưới, DEC-003, DEC-013 | DEC-116, DEC-024, DEC-020, DEC-023 | Đồ nhà trôi dọc hẻm | Hai DEC-116 chập chờn | Lòng hẻm ở L1 và L0 |
 | HM2 Broken Neck | Chỗ thân tàu gãy lìa. Hai mép khớp nhau như hai mảnh bánh | DEC-004 cắt ngang ở L4, hai mép gãy đối nhau ở L3 | DEC-003, ENV-11, DEC-013 gãy đúng chỗ | DEC-021 hai đầu cùng một sợi ở hai bờ, DEC-020 | Vụn trôi từ bờ này sang bờ kia | Một DEC-032 ở mỗi bờ | Khoảng giữa hai mép chỉ có vực |
 | HM3 Stern Gap | Phía sau động cơ The Keel. Kim loại từng chảy ra rồi đông lại | Vòng loa phụt lớn ở L3, dùng ENV-08 cắt lại | DEC-017, DEC-013, ENV-42 cháy sém | DEC-020 tròn giọt, DEC-021, DEC-022 | DEC-030 thổi ra từ loa phụt | Đáy loa phụt còn hồng rất yếu | Miệng loa phụt |
 | HM4 Twin Hull Alley | Hai tàu con đậu cạnh nhau lúc rời tàu mẹ, không chiếc nào kịp đi | Hai mạn song song ở L3 | DEC-011, ENV-42, DEC-041 bản lớn | DEC-024, DEC-021, DEC-020, vạch bến DEC-044 mờ | Hơi rò DEC-031 | Hai DEC-033 lệch nhịp | Lòng hẻm |
@@ -598,14 +625,31 @@ Dấu hiệu khi mở lấy theo `map.md` 3.11 và luôn là thứ sáng nhất 
 |---|---|---|---|---|---|---|
 | NG-1 Buoy Pocket | Phao dẫn đường cũ vẫn làm việc, dù không còn tàu nào | DEC-001 mảng rách ở L3 | Hai phao chết cùng dáng, DEC-010, ENV-09 | DEC-021 buộc phao, DEC-020, DEC-023 | Phao lắc nhẹ | Phao vàng chớp chậm |
 | NG-2 Snapped Wing | Cánh tàu gãy che thành mái, quặng mọc dưới bóng | Cánh sơn cam ENV-37, bóng cánh ở L2 | DEC-011, DEC-015 bản nhỏ, ENV-42 | Mảnh sơn cam trong DEC-020, DEC-021 | Vụn sơn rơi chậm | Vệt cam phản từ cánh |
-| NG-3 Jammed Bay | Cửa khoang kẹt nửa chừng, đèn trong chưa ai tắt | Cửa khoang hé, DEC-002 bản một tầng | DEC-014, DEC-013, DEC-012 | DEC-025, DEC-020, DEC-022 | Hơi rò DEC-031 ở khe cửa | Ánh hổ phách hắt ra khe |
+| NG-3 Jammed Bay | Cửa khoang kẹt nửa chừng, đèn trong chưa ai tắt | Cửa khoang hé, DEC-002 bản một tầng | DEC-014, DEC-013, DEC-012 | DEC-116, DEC-109 bản kẹt, DEC-020, DEC-022 | Hơi rò DEC-031 ở khe cửa | Ánh hổ phách hắt ra khe |
 | NG-4 Keel Belly | Bụng tàu rỗng như bụng cá voi | DEC-003 xếp liên tiếp, đi giữa các xương sườn | DEC-017, DEC-013, container DEC-014 | DEC-021, DEC-020, DEC-023 dày | Bụi trôi từ lỗ này sang lỗ kia | Đèn viền hai lỗ thủng, giữa tối |
-| NG-5 Lower Deck | Boong sinh hoạt. Đèn trang trí ai đó tự mắc vẫn treo | DEC-002 nằm ngang, sàn boong ở L2 | DEC-014, ENV-11, bàn ghế dính sàn | DEC-024, DEC-021, DEC-020 | Dây đèn đu đưa | Dây đèn boong đứt, vài bóng còn sáng |
-| NG-6 Leaning Mast | Tháp phát tín hiệu gãy đúng lúc đang gọi | Tháp ăng ten nghiêng, vắt qua miệng hốc | DEC-010, chảo ENV-40 bản gãy, DEC-013 | DEC-021, DEC-020, DEC-023 | Cáp giằng rung nhẹ | Một đèn đỉnh tháp hổ phách |
+| NG-5 Lower Deck | Boong sinh hoạt. Dải đèn trần đứt vẫn treo | DEC-002 nằm ngang, sàn boong ở L2 | DEC-014, ENV-11, bàn ghế dính sàn | DEC-024, DEC-021, DEC-020 | Dải đèn đứt đu đưa | Dải LED DEC-100 đứt, thõng từ trần boong, một đoạn còn sáng |
+| NG-6 Leaning Mast | Tháp phát tín hiệu gãy đúng lúc đang gọi | Tháp ăng ten nghiêng, vắt qua miệng hốc | DEC-010, radar DEC-115 bản kẹt, DEC-104 bản chết | DEC-021, DEC-020, DEC-023 | Cáp giằng rung nhẹ | Một đèn đỉnh tháp hổ phách |
 | NG-7 Stone Eye | Hang tròn, nhìn từ xa như con mắt mở | DEC-005 khoét tròn ở L3 | DEC-015, ENV-07 to | DEC-034, DEC-022 | Bụi băng quay chậm trong hang | Quặng trong khe |
 | NG-8 Glow Cavern | Bầy Arc Eel làm ổ, cáp tha về lót thành vòng | DEC-005 dạng hang | DEC-017 cuộn thành ổ, DEC-015 | DEC-021, DEC-023, vảy lột trong DEC-020 | Ánh sáng thở chậm | Lam của Arc Eel, chỉ hắt lên vách |
-| NG-9 Hook's Tail | Hộp điện của khoang lạnh, chưa ai ngắt cầu dao | DEC-017 lớn, vách tủ điện ở L3 | Hai tủ DEC-063 bản tắt, DEC-016 | DEC-022, DEC-020 | Sương lạnh mờ | Tia Cáp chập |
+| NG-9 Hook's Tail | Hộp điện của khoang lạnh, chưa ai ngắt cầu dao | DEC-017 lớn, vách tủ điện ở L3 | Hai tủ DEC-104 bản chết, DEC-106, DEC-016 | DEC-022, DEC-020 | Sương lạnh mờ | Tia Cáp chập |
 | NG-10 Shatter Gap | Nhìn được sang bên kia bức tường, dù chỉ một vệt | Mặt sau Shatterline | ENV-09, DEC-013, DEC-015 | DEC-020, DEC-021, DEC-022 | Vụn trôi qua khe | Vệt sáng lam nhạt chéo qua ngách |
+
+**Máy trong từng ngách:**
+
+| Ngách | Thêm lớp công nghệ |
+|---|---|
+| NG-1 | Phao có màn số, tấm pin nhỏ, cáp nối ba phao |
+| NG-2 | Trong cánh gãy lộ động cơ nhỏ, khay dây, cảm biến DEC-111 |
+| NG-3 | Bảng khóa DEC-109 báo đỏ sẫm, màn hàng DEC-102 nhiễu, hộp điện DEC-106 |
+| NG-4 | Tủ máy chủ DEC-104 xếp dọc sườn tàu, bó cáp quang to, đa số chết |
+| NG-5 | Màn boong DEC-102 vỡ, bảng khóa từng buồng, máy khí DEC-105 lật |
+| NG-6 | Tủ phát sóng DEC-104, bảng DEC-101, radar DEC-115 giật từng nhịp |
+| NG-7 | Máy khoan đá bỏ lại, chết hẳn, đá đã ôm nửa thân |
+| NG-8 | Lõi pin và cáp to Arc Eel tha về, không món nào còn chạy |
+| NG-9 | Dãy tủ điện, cầu dao lớn, đồng hồ số vỡ |
+| NG-10 | Một cụm cảm biến DEC-111 quay về phía khe, như đang nhìn sang bên kia |
+
+NG-7 đến NG-10 nằm ngoài 330 u, nên không máy nào còn sáng.
 
 ### 5.3 Năm cụm mốc và The Keel
 
@@ -613,12 +657,12 @@ Giữ hình khối đã duyệt. Bối cảnh chỉ thêm trên mặt khối, �
 
 | Nơi | Câu chuyện | Thêm trên mặt khối | Vật vừa quanh cụm | Chi tiết nhỏ | Dòng chảy | Ánh sáng | Chỗ để trống |
 |---|---|---|---|---|---|---|---|
-| LM-TWINSPIRE Twin Spires | Hai chân tháp đỡ bến cũ của Cradle, giờ thành cổng ra khỏi nhà | Vạch bến DEC-044, số 02 mờ | DEC-012 gãy, DEC-041, DEC-010 | DEC-020, DEC-021, DEC-023 | Không | Mỗi tháp một DEC-033, chớp cùng nhịp như đèn cổng | Lối giữa hai tháp 24 u |
-| LM-LONGHULL Long Hull | Tàu hàng nằm nghiêng, tên sơn đã bong, chỉ còn đọc được số hiệu. Không vẽ chữ tên | Hàng DEC-032 tối, một ô sáng, số hiệu dài | DEC-014 xếp dọc thân, DEC-012, DEC-013 | DEC-020, DEC-021, DEC-023 | Hơi rò DEC-031 | Một ô sáng ở giữa thân | Mặt nam, chỗ bay dọc thân |
-| LM-BROKENYARD Broken Yard | Khoang xưởng của phi hành đoàn. Đồ nghề và hòm văng thành vòng | DEC-002 lộ ra một góc | DEC-012, DEC-014, DEC-003 | DEC-024 ít, DEC-020 dày, DEC-021 | Vụn quay chậm quanh thân tàu | Hai DEC-033 đối diện nhau | Vòng bay 8 u quanh thân |
-| LM-STONECROWN Stone Crown | Mũi tàu cắm vào chùm đá, đá giữ nó lại như gọng kìm | Mặt đá có băng DEC-022, mũi tàu có số hiệu | DEC-015, ENV-07, ENV-09 | DEC-034, DEC-020, DEC-022 | Bụi băng rơi khỏi mũi | DEC-034 ở kẽ đá. Mũi tàu tối hẳn | Vòng bay quanh cụm |
-| LM-COLDVAULT Cold Vault | Hai tàu chở hàng lạnh. Hàng hỏng từ lâu, máy lạnh vẫn cố chạy | Băng DEC-079 bám mép khối | DEC-016, DEC-013, DEC-017 ở phía ngoài hẻm | DEC-022 dày, DEC-020, DEC-021 cách đầu cáp 2 u | DEC-030 tràn ra hai đầu hẻm | Tia Cáp chập, hai đèn trạng thái hổ phách | Hẻm giữa hai thân 10 u |
-| KEEL The Keel | Xương sống của Cradle. Nhìn vào mới hiểu tàu mẹ từng lớn cỡ nào | DEC-032 ba hàng, hai ô sáng, số hiệu cỡ lớn cao 4 u | DEC-003, DEC-013, DEC-010 dựng trên lưng | DEC-023 nhiều nhất khu Giữa, DEC-020, DEC-021 | DEC-030 rò dưới bụng | Đèn viền hai lỗ thủng NG-4, ba DEC-033 dọc lưng | Hai lỗ vào NG-4 |
+| LM-TWINSPIRE Twin Spires | Hai chân tháp đỡ bến cũ của Cradle, giờ thành cổng ra khỏi nhà | Vạch bến DEC-044, số 02 mờ, cột DEC-113 trên đỉnh mỗi tháp, hộp điện DEC-106, tấm pin | DEC-012 gãy, DEC-041, DEC-010 | DEC-020, DEC-021, DEC-023 | Không | Hai cột DEC-113 chạy sáng cùng nhịp như đèn cổng | Lối giữa hai tháp 24 u |
+| LM-LONGHULL Long Hull | Tàu hàng nằm nghiêng, tên sơn đã bong, chỉ còn đọc được số hiệu. Không vẽ chữ tên | Hàng DEC-032 tối, một ô sáng, số hiệu dài, cảm biến DEC-111, cửa bảo trì, vệt LED tắt dọc thân | DEC-014 xếp dọc thân, DEC-012, DEC-013 | DEC-020, DEC-021, DEC-023 | Hơi rò DEC-031 | Một ô sáng ở giữa thân | Mặt nam, chỗ bay dọc thân |
+| LM-BROKENYARD Broken Yard | Khoang xưởng của phi hành đoàn. Đồ nghề và hòm văng thành vòng | DEC-002 lộ ra một góc, dãy DEC-104 và tay máy xưởng gãy | DEC-012, DEC-014, DEC-003 | DEC-024 ít, DEC-020 dày, DEC-021 | Vụn quay chậm quanh thân tàu | Hai DEC-033 đối diện nhau | Vòng bay 8 u quanh thân |
+| LM-STONECROWN Stone Crown | Mũi tàu cắm vào chùm đá, đá giữ nó lại như gọng kìm | Mặt đá có băng DEC-022, mũi tàu có số hiệu, cụm cảm biến và ăng ten mũi đã chết | DEC-015, ENV-07, ENV-09 | DEC-034, DEC-020, DEC-022 | Bụi băng rơi khỏi mũi | DEC-034 ở kẽ đá. Mũi tàu tối hẳn | Vòng bay quanh cụm |
+| LM-COLDVAULT Cold Vault | Hai tàu chở hàng lạnh. Hàng hỏng từ lâu, máy lạnh vẫn cố chạy | Băng DEC-079 bám mép khối, máy làm lạnh, bình DEC-110, bảng DEC-101 đóng băng | DEC-016, DEC-013, DEC-017 ở phía ngoài hẻm | DEC-022 dày, DEC-020, DEC-021 cách đầu cáp 2 u | DEC-030 tràn ra hai đầu hẻm | Tia Cáp chập, một đèn máy làm lạnh hổ phách, là điểm hấp hối của VG8 | Hẻm giữa hai thân 10 u |
+| KEEL The Keel | Xương sống của Cradle. Nhìn vào mới hiểu tàu mẹ từng lớn cỡ nào | DEC-032 ba hàng, hai ô sáng, số hiệu cỡ lớn cao 4 u, tấm pin, ống to, cửa bảo trì, radar DEC-115 bản chết | DEC-003, DEC-013, DEC-010 dựng trên lưng | DEC-023 nhiều nhất khu Giữa, DEC-020, DEC-021 | DEC-030 rò dưới bụng | Đèn viền hai lỗ thủng NG-4, ba DEC-033 dọc lưng | Hai lỗ vào NG-4 |
 
 Trên The Keel hay có Driftmoth ở gần, nên rêu DEC-023 dày ở đây để người chơi tự nối hai việc với nhau.
 
@@ -626,15 +670,27 @@ Trên The Keel hay có Driftmoth ở gần, nên rêu DEC-023 dày ở đây đ�
 
 Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc hoặc nam, sâu tối đa 0,7 u. Bản tọa độ cuối do gd-world ghi vào dữ liệu map sau khi Art chốt bố trí. Món nhặt được và Beacon giữ tròn 1,2 u trống.
 
+Mức công nghệ của từng phòng. "Còn sáng" là số màn, đoạn LED và đèn báo chưa chết hẳn:
+
+| Phòng | Màn hình | Cụm máy | LED DEC-100, đặt ở | LED dài, cần (u) | Đèn báo nhỏ | Cáp, ống nối | Còn sáng |
+|---|---|---|---|---|---|---|---|
+| C2 nửa sau | 5: cụm ba màn cạnh D1, hai màn của bảng DEC-101 cạnh D2 | 2: DEC-104 vách nam, DEC-105 gắn vách bắc | Chân vách nam và bắc | 24, 22 | 14 | Từ trụ nguồn tới D1, từ DEC-104 dọc vách nam tới D2 | Trụ nguồn, một đoạn LED, hai đèn |
+| C3 | 4: màn nhịp tim mỗi buồng một, màn nhiệt độ, màn ở bệ nhật ký | 3: máy giữ lạnh, DEC-105, đồ hồi sức DEC-094 | Mép trần bắc và tây, viền hai buồng | 30, 28 | 20 | Từ máy giữ lạnh thả xuống hai buồng | Màn và viền của buồng Ingrid, bốn đèn |
+| C5 | 4: màn nhịp tim mỗi buồng một, cụm màn vách bắc hai cái | 3: máy giữ lạnh, DEC-104, DEC-094 | Mép trần bắc và đông, viền hai buồng | 28, 26 | 16 | Mọi cáp đổ về buồng Linh | Màn và viền của buồng Linh, hai đèn |
+| C6 | 5: cụm ba màn vách bắc, hai màn của bàn máy | 4: lõi, tua bin DEC-097, bàn máy, tủ DEC-104 vẽ phẳng trong vách | Mép trần bắc và đông, chân vách nam | 40, 28 | 24 | Từ tua bin dọc vách về lõi, vẽ phẳng | Lõi, một màn nhiễu, ba đèn |
+| C7 | 7: bàn lái ba màn, cụm ba màn vách bắc, máy liên lạc | 3: bàn lái, DEC-104, máy liên lạc | Mép trần đông và bắc, viền bàn lái | 34, 32 | 30 | Từ DEC-104 dọc vách đông tới bàn lái | Máy liên lạc, một màn chờ, năm đèn |
+
+C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và ống khí đứt trong khối vách sập.
+
 ### C2 Hành lang trục, nửa sau, x từ 24 đến 40
 
 - **Chức năng:** hành lang, đoạn dẫn tới phòng ngủ đông C5 và khoang máy C6.
-- **Vật chính:** hai cửa lớn với biển DEC-090: giọt lạnh trên D1, bánh răng trên D2. Vạch dẫn DEC-053 chạy tới tận chân cửa.
+- **Vật chính:** hai cửa trượt lớn DEC-109 với biển DEC-116: giọt lạnh trên D1, bánh răng trên D2. Bảng khóa D1 tối vì mất nguồn, bảng khóa D2 đỏ sẫm. Vạch dẫn DEC-053 chạy tới tận chân cửa.
 - **Đồ nghề đi kèm:** trụ cắm nguồn, ống DEC-060 to dần về phía khoang máy, tay vịn.
 - **Câu chuyện:** Người trực chắn cửa khoang máy từ ngoài khi khoang cháy. Vết cào mới ở mép cửa là của thứ đến làm tổ sau này. Vẽ vết móng con vật, còn sáng kim loại, không giống tay người.
 - **Hình lớn:** cửa D2 ở vách đông với DEC-080 quanh mép. Cửa khóa nguồn D1 ở vách bắc, x từ 27 đến 33.
-- **Vật vừa:** chồng thùng DEC-040 và giường DEC-065 ở vách nam, x từ 26 đến 31. Ống DEC-060 vách bắc, x từ 34,5 đến 39,5. Màn hình DEC-082 cạnh D1.
-- **Chi tiết nhỏ:** hai DEC-072, ghế đổ DEC-067, dây kéo từ trụ nguồn tới D1 (DEC-021), DEC-050, DEC-051, DEC-052 thành vệt kéo lê về phía D2, DEC-053, DEC-054.
+- **Vật vừa:** ở vách nam có chồng thùng DEC-040 và giường DEC-065, x từ 26 đến 31, rồi tủ DEC-104 và bảng DEC-101, x từ 32 đến 37. Ở vách bắc có cụm màn DEC-102, x từ 24,5 đến 26,3, máy DEC-105 gắn vách, x từ 34,8 đến 36,2, ống DEC-060 tới hết.
+- **Chi tiết nhỏ:** hai DEC-072, ghế đổ DEC-067, dây kéo từ trụ nguồn tới D1 (DEC-021), camera DEC-111 trên D2, DEC-050, DEC-052 thành vệt kéo lê về phía D2, DEC-053, DEC-054.
 - **Dòng chảy:** hơi rò DEC-031 dưới khe D2, theo nhịp thở chậm.
 - **Ánh sáng:** trụ nguồn D1 sáng nhất. Đèn khẩn DEC-085 trên D2.
 - **Chỗ để trống:** y từ 3 đến 9, trước D1 sâu 3 u, trước D2 sâu 3 u, quanh Beacon (34, 4) và hòm (37, 9,5).
@@ -643,11 +699,11 @@ Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc ho
 
 - **Chức năng:** phòng ngủ đông.
 - **Vật chính:** hai buồng ngủ đông đặt cạnh nhau, buồng của Ingrid còn sáng, buồng kia đã tắt. Từ lối nối nhìn lên là thấy cả đôi.
-- **Đồ nghề đi kèm:** ống và cáp từ vách chạy tới từng buồng, đồ hồi sức DEC-094 bản tắt, vali có tên, bệ nhật ký, biển DEC-090 giọt lạnh.
+- **Đồ nghề đi kèm:** ống và cáp từ vách chạy tới từng buồng, đồ hồi sức DEC-094 bản tắt, màn nhịp tim từng buồng, vali có tên, bệ nhật ký có màn nhỏ, biển DEC-116 giọt lạnh.
 - **Câu chuyện:** Phòng của hai người ngủ. Một buồng còn chạy, một buồng đã tắt.
-- **Hình lớn:** máy giữ lạnh chạy dọc vách bắc: ống DEC-060 to, van, đồng hồ, hai nhánh thả xuống hai buồng. Vẽ phẳng và nhô không quá 0,3 u. Cả trạm chỉ có bốn buồng, không vẽ bệ buồng trống.
-- **Vật vừa:** giá kệ DEC-062 đựng vali ở vách tây, giường gấp DEC-065 của người trực cạnh bệ nhật ký, ống DEC-060.
-- **Chi tiết nhỏ:** ba vali DEC-073, ảnh DEC-075, một DEC-072, cốc DEC-074 trên bệ nhật ký, DEC-050, DEC-051, DEC-053, DEC-079 quanh buồng tắt (20, 15).
+- **Hình lớn:** máy giữ lạnh chạy dọc vách bắc: ống DEC-060 to, van, đồng hồ số, màn nhiệt độ, bảng DEC-101, hai nhánh thả xuống hai buồng. Vẽ phẳng và nhô không quá 0,3 u. Cả trạm chỉ có bốn buồng, không vẽ bệ buồng trống.
+- **Vật vừa:** giá kệ DEC-062 đựng vali ở vách tây, giường gấp DEC-065 của người trực cạnh bệ nhật ký, máy DEC-105 gắn vách tây.
+- **Chi tiết nhỏ:** ba vali DEC-073, ảnh DEC-075, một DEC-072, cốc DEC-074 trên bệ nhật ký, camera DEC-111, DEC-050, DEC-053, DEC-079 quanh buồng tắt (20, 15).
 - **Dòng chảy:** hơi lạnh là là từ buồng Ingrid.
 - **Ánh sáng:** xanh ngọc của buồng Ingrid là nguồn chính. Buồng tắt nằm trong tối. Ánh lam lọt qua khe C4.
 - **Chỗ để trống:** đường kéo từ (16, 15) tới lối nối x từ 10 đến 13, rộng 3 u.
@@ -656,7 +712,7 @@ Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc ho
 
 - **Chức năng:** không còn. Trước đây là lối giữa hai phòng ngủ đông, giờ là chỗ chặn.
 - **Vật chính:** khe nứt sáng đèn trên khối vách sập.
-- **Đồ nghề đi kèm:** không.
+- **Đồ nghề đi kèm:** khay dây, ống khí và LED DEC-100 đứt lòi ra khỏi khối sập.
 - **Câu chuyện:** Trần đổ xuống giữa hai phòng, chia đôi những người ngủ cạnh nhau.
 - **Hình lớn:** khối vách sập có khe nứt đã duyệt ở tờ `c3-ngu-dong-v3`.
 - **Vật vừa:** tấm trần DEC-077, DEC-078 dính khối, thanh dầm ENV-11 thò ra không quá 0,3 u.
@@ -669,11 +725,11 @@ Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc ho
 
 - **Chức năng:** phòng ngủ đông thứ hai.
 - **Vật chính:** buồng của Linh còn sáng (36, 19), thấy ngay khi D1 mở. Mọi cáp trong phòng đổ về nó.
-- **Đồ nghề đi kèm:** máy giữ lạnh phủ băng trên vách bắc như C3, đồ hồi sức DEC-094 bản tắt, tủ máy, vali có tên.
+- **Đồ nghề đi kèm:** máy giữ lạnh phủ băng trên vách bắc như C3, đồ hồi sức DEC-094 bản tắt, tủ máy chủ DEC-104, màn nhịp tim từng buồng, vali có tên.
 - **Câu chuyện:** Phòng lạnh nhất trạm. Máy dồn hết điện còn lại cho một buồng.
 - **Hình lớn:** DEC-079 phủ gần hết vách bắc và góc đông bắc, lộ ống của máy giữ lạnh bên dưới. Buồng đã tắt (30, 21) bị băng ôm một nửa.
-- **Vật vừa:** cột băng DEC-016 bản thấp ở góc tây bắc, tủ máy DEC-063 tắt ở vách bắc, bó cáp to chạy trên sàn tới buồng Linh (DEC-021).
-- **Chi tiết nhỏ:** hai vali DEC-073, DEC-075, DEC-054, DEC-050, DEC-051, DEC-053, DEC-022.
+- **Vật vừa:** cột băng DEC-016 bản thấp ở góc tây bắc, tủ máy chủ DEC-104 đóng băng ở vách bắc, cụm hai màn DEC-102, bó cáp to chạy trên sàn tới buồng Linh (DEC-021).
+- **Chi tiết nhỏ:** hai vali DEC-073, DEC-075, DEC-106, DEC-054, DEC-050, DEC-053, DEC-022.
 - **Dòng chảy:** sương lạnh sát sàn.
 - **Ánh sáng:** xanh ngọc quanh buồng Linh (36, 19). Phần còn lại lam tối.
 - **Chỗ để trống:** đường kéo từ (36, 19) tới D1, rộng 3 u. Hòm (38, 14,5).
@@ -685,55 +741,67 @@ Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc ho
 - **Đồ nghề đi kèm:** tua bin DEC-097 âm trong vách bắc, ống to từ tua bin chạy sát vách về phía lõi, đồng hồ áp, bàn máy đã có. Tất cả phẳng hoặc nhô không quá 0,3 u.
 - **Câu chuyện:** Scrapmaw lôi mọi thứ kim loại trong phòng về làm tổ quanh cái lõi.
 - **Hình lớn:** Scrapmaw và lõi (48, 6). Sau trận còn lõi và vành tổ.
-- **Vật vừa:** không thêm vật có va chạm. Ống DEC-060, tủ máy vẽ liền trong vách bắc, DEC-080 ba chỗ dọc vách.
-- **Chi tiết nhỏ:** vụn DEC-020 và DEC-021 xếp vòng trên sàn, vẽ phẳng, DEC-052 thành vệt kéo về tổ, DEC-050, DEC-051, DEC-053 mòn.
+- **Vật vừa:** không thêm vật có va chạm. Ống DEC-060, tủ DEC-104 và cụm màn DEC-102 vẽ phẳng trong vách bắc, cặp bình DEC-110 âm vách đông, DEC-080 ba chỗ dọc vách.
+- **Chi tiết nhỏ:** vụn DEC-020 và DEC-021 xếp vòng trên sàn, vẽ phẳng, mảnh tủ máy và màn vỡ lẫn trong tổ, DEC-052 thành vệt kéo về tổ, DEC-106, DEC-050, DEC-053 mòn.
 - **Dòng chảy:** hơi rò DEC-031 ở vách nam, ngoài tầm quét.
 - **Ánh sáng:** hổ phách từ lõi, tia Cáp chập, một DEC-085 trên cửa sang C7.
-- **Chỗ để trống:** cả lòng phòng. Chi tiết sàn trong tròn 4 u quanh lõi phải mờ hơn vùng báo đòn. Ba điểm neo không bị ống hay cáp che.
+- **Chỗ để trống:** cả lòng phòng. LED và màn trong phòng này không dùng đỏ, vàng, và mờ hơn mọi vùng báo đòn. Chi tiết sàn trong tròn 4 u quanh lõi phải mờ hơn vùng báo đòn. Ba điểm neo không bị ống hay cáp che.
 
 ### C7 Khoang lái
 
 - **Chức năng:** khoang lái, nơi điều khiển trạm.
 - **Vật chính:** bàn lái và cửa kính DEC-099 phía sau, ở vách đông, thẳng hàng với cửa từ C6. Bước qua cửa là thấy ngay.
-- **Đồ nghề đi kèm:** hai ghế lái, màn hình DEC-082, bản đồ sao DEC-081, máy liên lạc.
+- **Đồ nghề đi kèm:** hai ghế lái, cụm màn DEC-102, bản đồ sao holo DEC-103, máy liên lạc.
 - **Câu chuyện:** Người trực ngồi ở đây tới phút cuối. Cốc vẫn trên bàn, máy vẫn chờ trả lời.
-- **Hình lớn:** cửa kính DEC-099 ở vách đông nhìn ra bãi vỡ, bản đồ sao DEC-081 trên vách bắc.
-- **Vật vừa:** bàn lái và hai ghế đã có, hai màn hình DEC-082 (một vỡ, một chờ), tủ máy DEC-063 ở vách bắc.
-- **Chi tiết nhỏ:** DEC-074 trên bàn lái, DEC-075, một áo khoác vắt ghế, DEC-050, DEC-051, DEC-053, DEC-061.
+- **Hình lớn:** cửa kính DEC-099 ở vách đông nhìn ra bãi vỡ, đế holo DEC-103 cạnh vách bắc còn chiếu bản đồ sao nhiễu.
+- **Vật vừa:** bàn lái và hai ghế đã có, cụm màn DEC-102 ở vách bắc (hai vỡ, một chờ), tủ máy chủ DEC-104, bảng DEC-101 ở vách tây.
+- **Chi tiết nhỏ:** DEC-074 trên bàn lái, DEC-075, một áo khoác vắt ghế, camera DEC-111, DEC-106, DEC-050, DEC-053, DEC-061.
 - **Dòng chảy:** đèn chờ trên máy liên lạc nhấp nháy đều.
-- **Ánh sáng:** vệt DEC-086 từ cửa sổ, chéo qua bàn lái. Màn hình chờ sáng yếu.
+- **Ánh sáng:** vệt DEC-086 từ cửa sổ, chéo qua bàn lái. Màn hình chờ và holo sáng yếu.
 - **Chỗ để trống:** quanh khe V1 (58, 13), M3 (60, 18), hòm (62, 21), Beacon (60, 4). Cửa sang C6, y từ 8,5 đến 11,5.
 
-Bản đồ sao DEC-081 không vẽ đích Solace rõ tên, và không đánh dấu chỗ phục kích.
+Bản đồ sao holo không vẽ đích Solace rõ tên, và không đánh dấu chỗ phục kích.
 
 ## 7. Station Ember, các phòng còn lại
 
 Luật chung: phòng 6 x 6 u thì lối từ cửa tới vật chức năng rộng 2 u. Đồ có va chạm sát vách, sâu tối đa 0,8 u. Hỏng thì lạnh và lộn xộn, đã sửa thì ấm và có chủ.
 
+Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn đủ từng ấy món, nhưng màn vỡ hoặc nhiễu, LED đứt đoạn, còn khoảng một phần tư đèn báo sáng. KH01, KH02, KH03 chạy từ đầu game nên đủ sáng từ đầu, chỉ có một màn nhiễu mỗi phòng.
+
+| Phòng | Màn hình | Cụm máy | LED DEC-100, đặt ở | LED dài, cần (u) | Đèn báo nhỏ | Cáp, ống nối |
+|---|---|---|---|---|---|---|
+| KH01 | 5: màn nhịp tim mỗi buồng một, một màn lớn tổng | 3: máy làm lạnh, DEC-105, trụ truyền DEC-094 | Mép trần bắc và tây, viền bốn buồng | 20, 12 | 24 | Ống dịch và cáp từ máy làm lạnh tới từng buồng |
+| KH02 | 4: màn áp suất lớn trên vòng cửa, hai màn DEC-101, màn trụ nạp | 3: trụ nạp DEC-095, DEC-105, cặp bình DEC-110 | Vòng cửa, mép trần bắc và nam | 16, 10 | 18 | Ống từ DEC-110 tới trụ nạp, cáp tới vòng cửa |
+| KH03 | 3: màn tồn kho lớn, hai màn DEC-101 | 3: tay máy DEC-107, xe DEC-112 ở trụ sạc, DEC-104 | Mỗi ngăn kệ một vạch, mép trần bắc và đông | 18, 10 | 40 | Cáp từ DEC-104 lên ray DEC-107 |
+| KH04 | 3: màn lực kéo lớn, hai màn DEC-101 | 3: tời điện, DEC-104, DEC-106 | Mép trần bắc và đông, chân vách tây | 15, 12 | 18 | Cáp điện to từ DEC-106 tới tời |
+| KH06 | 9: vách màn hình tám cái, màn quầy Shop | 3: hai DEC-104, bàn điều khiển | Mép trần, viền mái quầy Shop | 18, 12 | 36 | Bó cáp ăng ten từ vách màn lên trần, xuống DEC-104 |
+| KH07 | 6: màn đơn hàng lớn, màn Fabricator, màn máy nén, ba màn dock | 4: Fabricator, van làm mát, máy nén, DEC-104 âm vách | Vạch sàn dẫn ra ba dock, mép trần | 30, 20 | 36 | Ống từ khu bảo trì tới Fabricator |
+| KH13 | 4: màn nhiệt độ lớn, cụm ba màn | 5: ba động cơ có vòng từ, DEC-104, cặp bình DEC-110 | Quanh năm khối giai đoạn, mép trần bắc và đông | 20, 14 | 30 | Ống nhiên liệu từ DEC-110 tới từng động cơ |
+
 ### KH01 Buồng ngủ đông và hồi sức
 
 - **Chức năng:** ngủ sang ngày, và là nơi người được cứu tỉnh lại.
 - **Vật chính:** hàng bốn buồng ngủ đông theo tờ `tram/04`. Buồng của người chơi mở nắp, sáng bên trong. Buồng còn lại đóng và tắt, vì theo truyện chúng hỏng hẳn.
-- **Đồ nghề đi kèm:** giường hồi sức DEC-065, đồ hồi sức DEC-094, chăn.
+- **Đồ nghề đi kèm:** màn nhịp tim từng buồng, máy làm lạnh, ống dẫn dịch, giường hồi sức DEC-065, đồ hồi sức DEC-094.
 - **Câu chuyện:** Chỗ mọi người tỉnh dậy, và là chỗ duy nhất ai cũng ngủ lại được.
 - **Hình lớn:** hàng bốn buồng ngủ đông theo tờ `tram/04`.
-- **Vật vừa:** giường DEC-065 khu hồi sức, móc áo DEC-070, thảm DEC-055 (có sau C1.6).
-- **Chi tiết nhỏ:** vali DEC-073 của từng người, DEC-074, DEC-075, DEC-068 nhỏ, DEC-050, DEC-051, DEC-053.
+- **Vật vừa:** máy làm lạnh ở vách bắc, máy DEC-105, giường DEC-065 khu hồi sức, đồ treo DEC-071.
+- **Chi tiết nhỏ:** vali DEC-073 của từng người, DEC-074, DEC-075, DEC-068 nhỏ, DEC-106, DEC-111, DEC-050, DEC-053.
 - **Đầu game:** mỗi người chơi một vali, và một chăn chung. Buồng tắt có biển tên trống. **Cuối chương 1:** mỗi người đã tỉnh có một góc riêng: từng người chơi, Ingrid, Linh. Chơi một người thì một hồ sơ nằm trong buồng tắt, nên góc của người chơi là món rời, bật theo số người.
-- **Dòng chảy:** hơi lạnh từ buồng vừa mở. Dải vải DEC-088.
-- **Ánh sáng:** ánh cam vách, vệt cửa sổ DEC-086.
+- **Dòng chảy:** hơi lạnh từ buồng vừa mở. Quạt DEC-105 quay, vạch nhịp tim chạy trên màn.
+- **Ánh sáng:** viền LED và màn nhịp tim lam nhạt quanh các buồng là chỗ sáng nhất. Ánh cam vách, vệt cửa sổ DEC-086.
 - **Chỗ để trống:** trước bốn buồng 1,5 u, chỗ đặt buồng vừa kéo về.
 
 ### KH02 Cửa khí
 
 - **Chức năng:** xuất phát và về. Nạp đầy Oxy.
-- **Vật chính:** vòng cửa khí ở vách đông, viền đèn báo: trắng là sẵn sàng, cam là đang chạy.
-- **Đồ nghề đi kèm:** giá treo hai bộ đồ ngoài DEC-071, mũ, trụ nạp DEC-095, sọc cảnh báo DEC-053 trước vòng cửa.
+- **Vật chính:** vòng cửa khí ở vách đông, viền LED đổi màu: trắng là sẵn sàng, cam là đang chạy. Màn áp suất lớn ngay trên vòng cửa.
+- **Đồ nghề đi kèm:** giá treo hai bộ đồ ngoài DEC-071, mũ, trụ nạp DEC-095 có vạch sáng dâng theo mức nạp, cặp bình DEC-110, sọc cảnh báo DEC-053 trước vòng cửa.
 - **Câu chuyện:** Chỗ mặc đồ, đếm người, rồi mở cửa.
 - **Hình lớn:** vòng cửa khí ở vách đông.
-- **Vật vừa:** băng ghế đã có, bộ đồ DEC-071 treo, móc DEC-070, bảng DEC-069.
-- **Chi tiết nhỏ:** găng và mũ trên ghế, DEC-074, dải băng cảnh báo trên sàn (DEC-053), DEC-050, DEC-051, DEC-052 trước cửa, DEC-075.
-- **Đầu game:** bảng phân ca thưa, vách nứt. **Cuối chương 1:** bảng kín hơn, vách vá kín. Vạch tên không đọc được, không vẽ cứng số tên.
+- **Vật vừa:** băng ghế đã có, đồ DEC-071 treo, bảng DEC-101, máy DEC-105 gắn vách.
+- **Chi tiết nhỏ:** găng và mũ trên ghế, DEC-074, dải băng cảnh báo trên sàn (DEC-053), DEC-106, DEC-111, DEC-050, DEC-052 trước cửa.
+- **Đầu game:** màn phân ca thưa, vách nứt, một màn nhiễu. **Cuối chương 1:** màn phân ca kín hơn, vách vá kín, mọi màn rõ. Vạch tên không đọc được, không vẽ cứng số tên.
 - **Dòng chảy:** hơi phụt DEC-031 khi cửa vừa chạy.
 - **Ánh sáng:** vòng cửa sáng trắng là chỗ sáng nhất, đèn vách cam yếu hơn.
 - **Chỗ để trống:** lối thẳng rộng 2 u từ cửa trong tới vòng cửa.
@@ -741,68 +809,68 @@ Luật chung: phòng 6 x 6 u thì lối từ cửa tới vật chức năng rộ
 ### KH03 Kho
 
 - **Chức năng:** chỗ chứa chung.
-- **Vật chính:** giá kệ cao DEC-062 chạy kín vách bắc và đông, đèn rọi từ trên xuống.
-- **Đồ nghề đi kèm:** thùng DEC-040, xe đẩy, nhãn dán, cân, thang ngắn.
+- **Vật chính:** giá kệ cao DEC-062 chạy kín vách bắc và đông, mỗi ngăn một vạch LED, tay máy DEC-107 trượt trên ray phía trước kệ.
+- **Đồ nghề đi kèm:** thùng DEC-040, màn tồn kho lớn, xe tự hành DEC-112, cân điện tử.
 - **Câu chuyện:** Kho gần trống lúc đầu. Đầy lên theo từng chuyến đi.
 - **Hình lớn:** giá kệ chạy hết vách bắc và đông.
-- **Vật vừa:** DEC-062, chồng DEC-040, xe đẩy DEC-042.
-- **Chi tiết nhỏ:** nhãn viết tay, dây buộc, DEC-076, DEC-050, DEC-051, DEC-052 theo vệt xe đẩy, sổ kiểm kê.
-- **Đầu game:** kệ thưa, thấy vách sau. **Cuối chương 1:** kệ đầy, có ngăn riêng dán tên. Số đồ trên kệ chỉ là hình, không đếm theo kho thật.
-- **Dòng chảy:** không.
-- **Ánh sáng:** đèn kệ cam, thấp.
+- **Vật vừa:** DEC-062, DEC-107, chồng DEC-040, xe DEC-112 đậu ở trụ sạc, tủ DEC-104.
+- **Chi tiết nhỏ:** nhãn số trên thùng, chấm LED từng ngăn, DEC-101, DEC-106, DEC-111, DEC-050, DEC-052 theo vệt xe, vạch đường xe trên sàn.
+- **Đầu game:** kệ thưa, thấy vách sau. **Cuối chương 1:** kệ đầy, có ngăn riêng, đèn mỗi ngăn một màu theo loại đồ. Số đồ trên kệ chỉ là hình, không đếm theo kho thật.
+- **Dòng chảy:** tay máy DEC-107 chạy ngang chậm, thỉnh thoảng dừng ở một ngăn.
+- **Ánh sáng:** LED từng ngăn kệ là chỗ sáng nhất, màn tồn kho lam nhạt.
 - **Chỗ để trống:** trước kệ 1,5 u.
 
 ### KH04 Khoang neo
 
 - **Chức năng:** hãm trôi và neo trạm.
-- **Vật chính:** tời lớn quấn cáp ở giữa vách bắc.
-- **Đồ nghề đi kèm:** móc neo, cần gạt, cáp chạy từ tời ra một ô kính tròn nhìn thấy dây neo bên ngoài, vệt dầu mỡ.
+- **Vật chính:** tời điện lớn quấn cáp ở giữa vách bắc, màn lực kéo gắn ngay trên tời, đèn cảnh báo xoay.
+- **Đồ nghề đi kèm:** móc neo, bảng DEC-101 có cần gạt, tủ điện DEC-106, cáp chạy từ tời ra một ô kính tròn nhìn thấy dây neo bên ngoài, vệt dầu mỡ.
 - **Câu chuyện:** Neo chạy thì Ember đứng yên. Việc sửa đầu tiên, nên là phòng đầu tiên có dấu tay của người chơi.
 - **Hình lớn:** tời dây neo ở giữa vách bắc.
-- **Vật vừa:** DEC-041, DEC-060, tủ điều khiển DEC-063.
-- **Chi tiết nhỏ:** DEC-076, xích ngắn, DEC-050, DEC-051, DEC-052, bao tay.
+- **Vật vừa:** tủ DEC-104, tời phụ DEC-041, ống DEC-060.
+- **Chi tiết nhỏ:** DEC-096, xích ngắn, DEC-111, DEC-050, DEC-052, bao tay.
 - **Lúc hỏng:** dây neo tuột rối trên sàn, vách nứt, DEC-078. **Đã sửa:** dây quấn gọn, vết hàn mới, vạch đánh dấu tay ghi ngày neo xong.
 - **Dòng chảy:** lúc hỏng cả phòng rung nhẹ. Đã sửa thì tời thỉnh thoảng nhích một nấc.
-- **Ánh sáng:** DEC-085 lúc hỏng, đèn cam rọi tời khi đã sửa.
+- **Ánh sáng:** DEC-085 lúc hỏng. Đã sửa thì màn lực kéo và LED quanh tời là chỗ sáng nhất.
 - **Chỗ để trống:** trước tời 1,5 u.
 
 ### KH06 Khoang liên lạc và Shop
 
 - **Chức năng:** liên lạc gọi tàu, và là Shop.
-- **Vật chính:** bàn điều khiển nhiều màn hình ở vách đông, sóng tín hiệu chạy trên màn lớn. Quầy Shop sáng thứ hai, có đèn và mái che riêng, để thấy đây là hai việc trong một phòng.
+- **Vật chính:** cả vách đông là màn hình, sóng tín hiệu chạy qua nhiều màn, bàn điều khiển ở dưới. Quầy Shop sáng thứ hai, có đèn và mái che riêng, để thấy đây là hai việc trong một phòng.
 - **Đồ nghề đi kèm:** tai nghe, ghế xoay, bó cáp ăng ten chạy lên trần, kệ hàng sau quầy.
-- **Câu chuyện:** Linh gọi bằng ba thứ tiếng, và ghi lại câu trả lời lên tường.
-- **Hình lớn:** bàn máy liên lạc màn lớn ở vách đông.
-- **Vật vừa:** quầy Shop đã có, bàn DEC-066, tủ máy DEC-063.
-- **Chi tiết nhỏ:** giấy ghi chú DEC-075 kín một mảng vách, tai nghe, DEC-074, DEC-068, DEC-067, DEC-050, DEC-051, DEC-055.
-- **Lúc hỏng:** màn nứt, quầy đóng cửa cuốn, giấy trắng vương sàn, DEC-061 thõng. **Đã sửa:** màn chờ sáng, đèn dây DEC-084, kệ quầy có vài món đồ lạ của khách làm quà. Đồ lạ để xa quầy, không giống hàng bán.
+- **Câu chuyện:** Linh gọi bằng ba thứ tiếng, và ghi lại câu trả lời quanh mép màn hình.
+- **Hình lớn:** vách tám màn hình ở vách đông, cao thấp lệch nhau.
+- **Vật vừa:** quầy Shop đã có, hai tủ máy chủ DEC-104, đế holo DEC-103 chiếu tàu sắp ghé.
+- **Chi tiết nhỏ:** một cụm ghi chú DEC-075 ở mép màn, tai nghe, DEC-074, DEC-068, DEC-067, DEC-101, DEC-106, DEC-111, DEC-050.
+- **Lúc hỏng:** màn nứt, quầy đóng cửa cuốn, giấy trắng vương sàn, DEC-061 thõng. **Đã sửa:** màn chờ sáng, LED mái quầy sáng, kệ quầy có vài món đồ lạ của khách làm quà. Đồ lạ để xa quầy, không giống hàng bán.
 - **Dòng chảy:** vạch sóng chạy trên màn.
-- **Ánh sáng:** màn hình lam nhạt đối với đèn bàn ấm.
+- **Ánh sáng:** vách màn lam nhạt đối với LED cam ấm của quầy Shop.
 - **Chỗ để trống:** trước màn và trước quầy 1,5 u.
 
 ### KH07 Cảng chữ U
 
 - **Chức năng:** chuẩn bị hàng và bán hàng cho tàu ghé.
 - **Vật chính:** Fabricator và quầy bán ở giữa, ba cửa dock mở quanh như chữ U.
-- **Đồ nghề đi kèm:** khu bảo trì (van làm mát, máy nén), bảng DEC-098, đèn hiệu số trên từng dock, khay hàng, khay chất thải.
+- **Đồ nghề đi kèm:** khu bảo trì (van làm mát, máy nén), màn đơn hàng lớn DEC-102, vạch LED sàn dẫn ra từng dock, đèn hiệu số trên từng dock, khay hàng, khay chất thải.
 - **Câu chuyện:** Phòng khách của trạm với bên ngoài. Khách tới từ nơi khác, nên phòng này phải đáng ghé.
 - **Hình lớn:** Fabricator và quầy đã có. Ba cửa neo theo tờ `tram/06`.
-- **Vật vừa:** chồng DEC-040 sát vách, xe đẩy DEC-042, cuộn dây DEC-041 cạnh mỗi cửa neo.
-- **Chi tiết nhỏ:** vạch bến DEC-044, đèn sàn DEC-043, DEC-053, DEC-050, DEC-051, DEC-052, biển số 1, 2, 3.
-- **Lúc hỏng:** vách nứt, DEC-077, máy tắt, thùng đổ. **Đã sửa:** đèn dây DEC-084 trên quầy, chậu cây ở lối vào, vải chào khách Linh treo.
+- **Vật vừa:** chồng DEC-040, xe tự hành DEC-112 đậu trong hốc, tời DEC-041 cạnh mỗi cửa neo, cặp bình DEC-110.
+- **Chi tiết nhỏ:** vạch bến DEC-044, vòng đèn DEC-114 bản nhỏ trước mỗi dock, bảng khóa DEC-109, biển DEC-116 số 1, 2, 3, DEC-101, DEC-111, DEC-053, DEC-050, DEC-052.
+- **Lúc hỏng:** vách nứt, DEC-077, máy tắt, thùng đổ. **Đã sửa:** LED viền quầy, chậu cây DEC-068 trong hốc ở lối vào, vải chào khách Linh treo.
 - **Dòng chảy:** hơi rò ở cửa neo khi có tàu.
-- **Ánh sáng:** đèn cam, thêm ánh màu của tàu đang đậu.
+- **Ánh sáng:** màn đơn hàng và LED quầy là chỗ sáng nhất, đèn vách cam, thêm ánh màu của tàu đang đậu.
 - **Chỗ để trống:** toàn bộ đường người đi trong Giờ giao thương: quanh máy, quầy và ba cửa neo. Phòng này không thêm vật có va chạm. Các món trên đặt phẳng hoặc nằm ngoài sàn đi được, trong hốc vách.
 
 ### KH13 Động cơ chính
 
 - **Chức năng:** lắp động cơ để rời bãi vỡ.
-- **Vật chính:** ba động cơ đẩy lớn. Lúc hỏng tối hẳn, mỗi giai đoạn xong thì sáng thêm một phần.
-- **Đồ nghề đi kèm:** năm khối giai đoạn, ống to, van, đồng hồ áp, vết cháy, đồ nghề DEC-096.
+- **Vật chính:** ba động cơ đẩy lớn, lõi và vòng từ lộ ra ở đuôi. Lúc hỏng tối hẳn, mỗi giai đoạn xong thì sáng thêm một phần.
+- **Đồ nghề đi kèm:** năm khối giai đoạn, màn nhiệt độ lớn, ống nhiên liệu, van, bình DEC-110, vết cháy, đồ nghề DEC-096.
 - **Câu chuyện:** Phòng để dành cho ngày đi. Mỗi giai đoạn sửa xong thêm một thứ sáng lên.
 - **Hình lớn:** ba động cơ đã có.
-- **Vật vừa:** năm khối giai đoạn, ống DEC-060 lớn, tủ máy DEC-063.
-- **Chi tiết nhỏ:** DEC-076, bản vẽ dán vách DEC-075, DEC-050, DEC-051, DEC-054, DEC-020, dây đo.
+- **Vật vừa:** năm khối giai đoạn, ống DEC-060 lớn, tủ máy chủ DEC-104, cặp bình DEC-110.
+- **Chi tiết nhỏ:** bảng DEC-101, DEC-106, DEC-111, ghi chú DEC-075, DEC-050, DEC-054, DEC-020, dây đo.
 - **Lúc hỏng:** băng DEC-079 bám vách thủng, năm khối tối. **Xong giai đoạn 1:** một khối sáng cam, băng quanh nó tan, có ghế của Ingrid và một cốc.
 - **Dòng chảy:** hơi lạnh ở vách thủng lúc hỏng. Hơi ấm quanh khối đã chạy.
 - **Ánh sáng:** tối, chỉ động cơ và khối đã xong phát sáng. Càng về cuối game càng sáng.
