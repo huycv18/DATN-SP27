@@ -434,6 +434,7 @@ function fakeCanvas(w, h, log) {
     get: (t, k) => (k in t ? t[k] : (t[k] = (...args) => {
       log?.push([k, ...args.map((a) => (typeof a === 'number' ? Math.round(a * 10) / 10 : typeof a === 'string' ? a : a?.tag ?? 0))]);
       if (k === 'createPattern') return { tag: args[0].tag, setTransform: (m) => log?.push(['pattern', args[0].tag, m.a, m.b, m.c, m.d, m.e, m.f]) };
+      if (/Gradient$/.test(k)) return { tag: 'gradient', addColorStop() {} };
       return undefined;
     })),
     set: (t, k, v) => { t[k] = v; if (k === 'fillStyle') log?.push(['fillStyle', v?.tag ?? v]); return true; },

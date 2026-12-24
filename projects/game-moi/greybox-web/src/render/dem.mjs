@@ -3,7 +3,7 @@
 // Không phủ lớp tối lên cả khung: nền được phủ trước khi vẽ vật chơi, vật rắn thì pha màu riêng.
 import { param } from '../core/params.mjs';
 import { hexToRgb, mix } from './mau.mjs';
-import { ring } from './khoi.mjs';
+import { PX_U } from '../core/camera.mjs';
 
 export const NIGHT_COLOR = '#00122A';
 export const NIGHT_KEEP = 0.65; // phần mảnh lớp nền còn lại ban đêm
@@ -29,6 +29,14 @@ export function sparseOut(id) {
 }
 
 export function glow(g, cam, x, z, r, color, h = 0) {
-  ring(g, cam, x, z, r, { fill: rgba(color, 0.12), h });
-  ring(g, cam, x, z, r * 0.6, { fill: rgba(color, 0.2), h });
+  const p = cam.toScreen(x, z, h);
+  const R = r * 1.9 * PX_U * cam.scale();
+  const nen = g.createRadialGradient(0, 0, 0, 0, 0, R);
+  for (const [at, a] of [[0, 0.42], [0.35, 0.18], [0.7, 0.05], [1, 0]]) nen.addColorStop(at, rgba(color, a));
+  g.save();
+  g.translate(p.x, p.y);
+  g.scale(1, cam.proj().squash);
+  g.fillStyle = nen;
+  g.fillRect(-R, -R, R * 2, R * 2);
+  g.restore();
 }

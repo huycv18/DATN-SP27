@@ -45,7 +45,7 @@ export function moHinhNhac(ctx) {
   const nhac = tachPhim(hud.nhac);
   if (!nhac) return null;
   const object = ON_OBJECT.has(p.prompt?.type) ? targetOf(ctx, p.prompt.targetId) : null;
-  return { nhac: { ...nhac, ...(object ?? { x: p.x, z: p.z, h: 1.8 }), onObject: !!object } };
+  return { nhac: { ...nhac, ...(object ?? { x: p.x, z: p.z, h: 0 }), onObject: !!object } };
 }
 
 // Tấm lời nhắc: phím thành ô, động từ đứng cạnh, cả khối kẹp trong lề an toàn. Không có phím là lời báo lý do.
@@ -280,7 +280,9 @@ export function createNhac() {
       words(g, `${view.giu.text}. ${CANCEL}`, p.x, p.y + r + 34, H.chu, 24);
     } else if (view?.nhac) {
       const p = cam.toScreen(view.nhac.x, view.nhac.z, view.nhac.h);
-      drawPrompt(g, p.x, p.y, view.nhac);
+      // Nhắc của người nằm dưới chân, sát đáy màn thì lên trên đầu, để không bao giờ che người.
+      const y = view.nhac.onObject ? p.y : p.y + (p.y > SCREEN_H - 230 ? -200 : 120) * cam.scale();
+      drawPrompt(g, p.x, y, view.nhac);
     }
   };
 }

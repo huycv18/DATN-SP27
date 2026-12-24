@@ -28,7 +28,7 @@ export function createNgach({ calm }) {
       for (const d of nho.den) {
         if (!trongKhung(cam, d.x, d.z, W, H)) continue;
         glow(g, cam, d.x, d.z, 1, d.color, 0.2);
-        ring(g, cam, d.x, d.z, 0.18, { fill: d.color, h: 0.2 });
+        ring(g, cam, d.x, d.z, 0.09, { fill: d.color, h: 0.2 });
       }
     },
     // Sàn lòng tàu, nằm dưới mọi vật.

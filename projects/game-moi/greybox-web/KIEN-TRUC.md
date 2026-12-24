@@ -221,11 +221,11 @@ Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `Ci
 | `corridor:buoy`, `pocket:NG-1` tới `NG-10` | Phao hai mép hành lang, dấu hiệu cạnh miệng ngách đang mở |
 | `H02:end`, `H03:0` tới `H03:315` | Hai đầu cáp, miệng ống theo hướng thổi, bước 45 độ |
 | `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
-| `L0:rock`, `L0:wreck`, tương tự `L2`, `L3` | Lớp sâu tách đá và xác, tìm trước khóa `L0`, `L2`, `L3` |
+| `L2:outer_belt_near`, `_mid`, `_far` | Bộ nền của từng khu, L3 và L0 dùng chung. Hình có `asIs` không qua bộ lọc màu của lớp |
 | Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
 | Driftlife, `state` `attack`, `attack2` | Chỉ hiện lúc báo trước. `attack2` là đòn vùng (Arc Eel phóng điện), chưa có hình thì dùng `alert` |
 
-`formula` trong bảng là nét và độ sáng vách của khối, lấy từ `anh/cong-thuc-than.json`. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.
+`formula` trong bảng lấy từ `anh/cong-thuc-than.json`. Có `formula.hull` thì hộp loại `Wreck`, `cluster`, `bank`, `keel` vẽ thành thân tàu vỡ (`src/render/than.mjs`): gờ vát, viền mực, đường ghép tấm, đầu gãy. Vật va chạm vẫn là hộp cũ. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.
 
 Driftlife lúc chơi (Dev 1, 2026-12-23), chỉ nhận `sprite`:
 

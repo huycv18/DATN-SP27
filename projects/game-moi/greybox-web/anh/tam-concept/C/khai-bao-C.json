@@ -237,6 +237,17 @@
       },
       "state": "dead",
       "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+    },
+    "DL-G05_attack2": {
+      "type": "sprite",
+      "file": "tam-concept/C/DL-G05_attack2.webp",
+      "pxPerU": 216,
+      "anchorUp": 138,
+      "base": {
+        "r": 0.7
+      },
+      "state": "attack2",
+      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
     }
   },
   "use": {
@@ -268,7 +279,8 @@
       "DL-G05_flee",
       "DL-G05_attack",
       "DL-G05_stasis",
-      "DL-G05_dead"
+      "DL-G05_dead",
+      "DL-G05_attack2"
     ]
   }
 }

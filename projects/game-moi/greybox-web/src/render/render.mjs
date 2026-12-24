@@ -22,6 +22,7 @@ import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach } from './ngach.mjs';
+import { createHulls } from './than.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
@@ -30,7 +31,11 @@ import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
+const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
 const DEFAULT_H = { Hull: 2.4, Shatterline: 1.2 };
+
+// Bộ nền L2 của Art đã tối và mềm sẵn: L2 giữ nguyên, L3 chìm hơn vào trời, L0 thành bóng tối gần camera.
+const DEEP_AS_IS = { L2: {}, L3: { Fog: 45, Blur: 2 }, L0: { BrightnessCap: 60, Blur: 4 } };
 
 // Shatterline là một dải 8 u nằm dọc x: xếp các cụm 12 u nối đuôi.
 function shatterline(s, deco) {
@@ -44,14 +49,21 @@ const crackState = (n) => {
   return con <= 0.34 ? 'n2' : con <= 0.67 ? 'n1' : null;
 };
 
+// Phao hai mép Recovery Corridor, chừa lối ra cửa khí ở mép ngoài.
+function buoysOf(map) {
+  const c = map.corridor;
+  const out = [];
+  for (let z = c.minZ + 3; z < c.maxZ; z += 6) {
+    out.push({ id: `phao:t${z}`, x: c.minX + 0.4, z });
+    if (Math.abs(z - map.spawn.z) > 4) out.push({ id: `phao:d${z}`, x: c.maxX - 0.4, z });
+  }
+  return out;
+}
+
 // Chỗ đặt các vật trang trí của map có hình dáng.
 function decoOf(map, hazards, deco) {
   if (map.corridor && map.rim?.vien) {
-    const c = map.corridor;
-    for (let z = c.minZ + 3; z < c.maxZ; z += 6) {
-      deco('corridor:buoy', `phao:t${z}`, c.minX + 0.4, z);
-      if (Math.abs(z - map.spawn.z) > 4) deco('corridor:buoy', `phao:d${z}`, c.maxX - 0.4, z);
-    }
+    for (const b of buoysOf(map)) deco('corridor:buoy', b.id, b.x, b.z);
   }
   for (const p of map.pockets ?? []) {
     if (!p.open) continue;
@@ -126,7 +138,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // lift: vật trôi trên mặt tầng chơi (Driftlife) thì ảnh nhấc lên cùng độ cao với khối.
   // Chi tiết dán trên nóc thân tàu (tấm vá, lưới thông gió, vết nứt...): chọn và đặt theo băm mã khối, nhớ lại.
   const decalMemo = new Map();
-  function decalsOf(keys, o, h) {
+  // Thân tàu có vát, viền, đầu gãy. Bảng ảnh không kèm công thức của Art thì vẽ hộp như cũ.
+  let thanCache = null;
+  function thanTau() {
+    const F = images?.formula?.hull;
+    if (!F || !ctx.map) return null;
+    if (thanCache?.map !== ctx.map || thanCache.F !== F) thanCache = { map: ctx.map, F, bo: createHulls(g, makeCanvas, ctx.map.solids, F, ctx.map.belly?.hull) };
+    return thanCache.bo;
+  }
+  function decalsOf(keys, o, h, trong = null) {
     const list = images?.all?.('roof:decal') ?? [];
     if (!list.length || h < 1 || o.whole || !keys.some((k) => k === 'Wreck' || k === 'cluster' || k === 'bank')) return [];
     let out = decalMemo.get(keys[0]);
@@ -144,25 +164,29 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ru < 0 || rv < 0) continue;
       const [u, v] = [r.range(-ru, ru), r.range(-rv, rv)];
       if (dat.some((q) => Math.abs(q[0] - u) < 3 && Math.abs(q[1] - v) < 2.4)) continue;
-      dat.push([u, v]);
       const at = (i, j) => [o.x + (u + (i * w) / 2) * ux[0] + (v + (j * d) / 2) * uz[0], o.z + (u + (i * w) / 2) * ux[1] + (v + (j * d) / 2) * uz[1]];
-      out.push({ img: e.img, pxPerU: e.pxPerU, poly: [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)], origin: at(-1, 1), along: ux });
+      const poly = [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
+      if (trong && !poly.every(([x, z]) => trong(x, z))) continue; // rơi vào chỗ gãy
+      dat.push([u, v]);
+      out.push({ img: e.img, pxPerU: e.pxPerU, poly, origin: at(-1, 1), along: ux });
     }
     if (decalMemo.size > 3000) decalMemo.clear();
     decalMemo.set(keys[0], out);
     return out;
   }
 
-  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0 }) {
+  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
     if (!entry && !trims.length) return { box: block, draw: () => { draw(); extras?.(); } };
     let box = block;
     let body = draw;
     if (entry?.type === 'block') {
-      const dan = decalsOf(keys, shape, h);
+      const than = hull ? thanTau()?.of(shape, P, entry) : null;
+      const dan = decalsOf(keys, shape, h, than?.trong);
       body = () => {
-        painter.block(cam, entry, shape, poly, h, keys[0], imageMode() !== 'tron');
+        if (than) thanTau().draw(cam, than.ops, painter.night, painter.tinted);
+        else painter.block(cam, entry, shape, poly, h, keys[0], imageMode() !== 'tron');
         for (const d of dan) painter.floor(cam, d.img, d.pxPerU, d.poly, h, d.origin, d.along);
       };
     } else if (entry) {
@@ -264,12 +288,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Sprite của một mảnh lớp sâu: ảnh nếu có khai cho lớp, không thì khối nướng sẵn.
   // Mảnh đặt tay (sàn bến) không lấy ảnh chung của lớp. L2, L3, L4 lật ngang theo mã mảnh, L0 thì không.
   function layerSprite(name, layer, piece) {
-    const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name], { id: piece.id, types: ['sprite'] });
+    const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name, ...(name === 'L4' ? [] : [`L2:${piece.area}`, 'L2:outer_belt_near'])], { id: piece.id, types: ['sprite'] });
     if (!entry) return layer.sprites.get(piece.variant);
     layer.baked ??= new Map();
     let baked = layer.baked.get(entry);
     if (!baked) {
-      const canvas = painter.bake(entry.img, layer.profile, (layer.res * PX_PER_U) / entry.pxPerU, layer.res);
+      const canvas = painter.bake(entry.img, entry.asIs ? DEEP_AS_IS[name] : layer.profile, (layer.res * PX_PER_U) / entry.pxPerU, layer.res);
       layer.baked.set(entry, baked = { canvas, fill: painter.opaqueShare(entry.img), faces: [] });
     }
     const side = name !== 'L0' && mirrored(piece.id) ? 1 : 0;
@@ -277,7 +301,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     let sprite = face.sprites.get(piece.variant);
     if (!sprite) {
       // Tâm chân đế của mảnh lớp sâu là tâm mặt trên.
-      const box = spriteBox(entry, 0, 0, fitScale(entry.base, piece.variant.ext));
+      const box = spriteBox(entry, 0, 0, fitScale(entry.base, name === 'L0' ? { w: piece.variant.ext.w, d: piece.variant.ext.w } : piece.variant.ext)); // L0 khai rất dẹt, lấy theo bề dài
       sprite = { canvas: face.canvas, fill: baked.fill, ox: -box.x0, oy: -box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0 };
       face.sprites.set(piece.variant, sprite);
     }
@@ -451,7 +475,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const poly = [[c.minX, c.minZ], [c.maxX, c.minZ], [c.maxX, c.maxZ], [c.minX, c.maxZ]];
       const entry = findImage(['corridor'], { types: ['floor'] });
       if (entry) painter.floor(cam, entry.img, entry.pxPerU, poly, 0, [c.minX, c.maxZ]);
-      else flat(g, cam, poly, MAU.corridor);
+      else {
+        // Dải sáng xanh nhạt, sáng hơn ở hai mép phao. Phải là chỗ sáng nhất gần trạm.
+        const [a, b] = [cam.toScreen(c.minX, c.minZ), cam.toScreen(c.maxX, c.minZ)];
+        const doc = cam.toScreen(c.minX, c.maxZ);
+        const n = [doc.y - a.y, a.x - doc.x]; // vuông góc với mép trên màn
+        const L = Math.hypot(...n) || 1;
+        const w = ((b.x - a.x) * n[0] + (b.y - a.y) * n[1]) / L;
+        const sang = g.createLinearGradient(a.x, a.y, a.x + (n[0] / L) * w, a.y + (n[1] / L) * w);
+        for (const [t, k] of [[0, 0.34], [0.25, 0.2], [0.5, 0.15], [0.75, 0.2], [1, 0.34]]) sang.addColorStop(t, `rgba(${MAU.corridorLight}, ${k})`);
+        flat(g, cam, poly, sang);
+        if (map.rim?.vien) for (const p of buoysOf(map)) glow(g, cam, p.x, p.z, 1.3, MAU.buoy, 0.5);
+      }
       if (entry && imageMode() === 'vien') flat(g, cam, poly, null, '#FF00FF', 2);
     }
   }
@@ -514,7 +549,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const before = items.length;
       const o = s.solid;
       const round = o.shape === 'circle';
-      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, draw: () => solid(g, cam, o, nightColor(s.color, night), s.h) });
+      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, night), s.h) });
       add(s.poly, s.h, dim(look.draw), { box: look.box, id: s.id, solid: true });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
@@ -747,6 +782,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
   }
 
+  // Tiền cảnh L0 không đè lên hai trạm: mất hẳn trong 24 u quanh trạm, hiện dần tới 32 u.
+  const xaTram = (map, v) => {
+    const tram = [map?.spawn, ...(map?.landmarks ?? []).filter((m) => m.id === 'LM-CINDER')].filter(Boolean);
+    return Math.max(0, Math.min(1, (Math.min(...tram.map((t) => Math.hypot(t.x - v.x, t.z - v.z))) - 24) / 8));
+  };
+
   const covers = (v, p) => p.x > v.left && p.x < v.left + v.w && p.y > v.top && p.y < v.top + v.h;
 
   return {
@@ -864,7 +905,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
       // Mảnh L0 che người thì mờ đi.
-      drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1), night);
+      drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 
       if (ctx.game && c.map) {
         drawAttackOutline(g, cam, attacks);

@@ -148,8 +148,27 @@ test('hình Demo: bảng ảnh thật đủ khóa cho map có hình dáng, vật
     assert.ok(store.find([s.id, s.group, s.kind], { box: s.shape !== 'circle' }), `${s.id} (${s.group ?? s.kind}) chưa có hình`);
   }
   for (const p of ctx.map.pockets) assert.ok(store.find([`pocket:${p.id}`]), p.id);
-  for (const k of ['Shatterline:cluster', 'corridor:buoy', 'H02:end', 'beacon', 'cache', 'H01', 'L0:rock', 'L2:rock', 'L3:wreck']) assert.ok(store.find([k]), k);
+  for (const k of ['Shatterline:cluster', 'corridor:buoy', 'H02:end', 'beacon', 'cache', 'H01', 'L2:outer_belt_near', 'L2:outer_belt_mid', 'L2:outer_belt_far']) assert.ok(store.find([k]), k);
   for (let g = 0; g < 360; g += 45) assert.ok(store.find([`H03:${g}`]), `H03:${g}`);
   for (const n of ctx.map.nodes) assert.ok(store.find([n.contentId]), n.contentId);
   for (const id of ['DL-G01', 'DL-G02', 'DL-G04', 'DL-G05']) assert.ok(store.find([id], { state: 'alert' }), id);
+});
+
+test('thân tàu: vát và gãy nằm trong hộp va chạm, boong phủ chỗ gãy, The Keel chia lát không mất diện tích', async () => {
+  const { duongBao, dungThan, chiaLat } = await import('../src/render/than.mjs');
+  const F = docJson('anh/bang-anh.json').formula.hull;
+  const dt = (p) => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - a[1] * b[0]; }, 0) / 2;
+  assert.ok(Math.abs(dt(duongBao([[0, 0, 4, 2], [4, 0.5, 13, 3.5]])[0]) - 35) < 1e-9);
+  const vong = duongBao([[0, 0, 9, 2], [0, 2, 2, 7], [7, 2, 9, 7], [0, 7, 9, 9]]); // khung có lỗ giữa
+  assert.deepEqual(vong.map(dt).sort((a, b) => a - b), [-25, 81]);
+  const hop = [-6, -2, 6, 2];
+  const geo = dungThan([hop], 2.4, F, { id: 'thu' });
+  assert.deepEqual(geo.lang.map((l) => l.loai), ['boong', 'than']);
+  assert.equal(geo.lang[1].vong[0].g.some(Boolean), true, 'thân 12 u phải gãy đầu');
+  for (const l of geo.lang) for (const v of l.vong) for (const [x, z] of [...v.p, ...v.q]) assert.ok(Math.abs(x) <= 6 + 1e-6 && Math.abs(z) <= 2 + 1e-6, `${l.loai} thò ra ngoài hộp`);
+  assert.equal(dungThan([hop], 2.4, F, { id: 'thu', ho: () => null }).lang.length, 1, 'đầu bị vật khác bịt thì không gãy');
+  const lat = [[-6, -2, 0.01, 2], [0, -2, 6, 1]];
+  const lon = dungThan(lat, 3, F, { lon: true, id: 'keel' });
+  const noc = chiaLat(lon, [[-6, -2, 0, 2], [0, -2, 6, 1]]).flatMap((o) => o.lang.at(-1).noc);
+  assert.ok(Math.abs(noc.reduce((s, p) => s + dt(p), 0) - lon.lang.at(-1).vong.reduce((s, v) => s + dt(v.q), 0)) < 0.05);
 });

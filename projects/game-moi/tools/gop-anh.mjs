@@ -12,12 +12,13 @@ const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim']);
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
 const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
 const icons = {};
-for (const p of ['khai-bao-D1.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json']) {
+for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json']) {
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
     if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;
-    else if (LOAI_VE.has(o.type)) images[ten] = o;
+    // Nền L2 mới đã tối và mềm sẵn, không qua bộ lọc của lớp.
+    else if (LOAI_VE.has(o.type)) images[ten] = p === 'khai-bao-L2.json' ? { ...o, asIs: true } : o;
     else throw new Error(`${p}: ${ten} loại lạ ${o.type}`);
   }
   Object.assign(use, d.use ?? {});
@@ -27,20 +28,15 @@ for (const ten of Object.keys(images)) {
   const ma = /^(SLV-\d+)(_\w+)?$/.exec(ten)?.[1];
   if (ma) (use[ma] ??= []).includes(ten) || use[ma].push(ten);
 }
-// Nền sâu: xác và đá tách khóa, để khu Xa chỉ hiện đá.
-for (const lop of ['L0', 'L2', 'L3']) {
-  const list = Object.keys(images).filter((t) => /^ENV-(09|11)_/.test(t));
-  use[`${lop}:rock`] = list.filter((t) => t.includes('_da_'));
-  use[`${lop}:wreck`] = list.filter((t) => !t.includes('_da_'));
-  delete use[lop];
-}
+// Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
+for (const lop of ['L0', 'L2', 'L3']) delete use[lop];
 // Hình chưa khóa nào trỏ tới thì để ngoài bảng, trang khỏi phải tải.
 const dung = new Set(Object.values(use).flat());
 const cho = Object.keys(images).filter((t) => !dung.has(t));
 for (const t of cho) delete images[t];
 const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.json') : null;
 // icons chưa vào bảng: màn UI chưa đọc (đợt D2), đưa vào là bản Artifact phải tải thừa 53 file.
-const bang = { images, use, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai } }) };
+const bang = { images, use, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
 
 const loi = [];
 const file = new Set(Object.values(icons));

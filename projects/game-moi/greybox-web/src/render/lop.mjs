@@ -275,7 +275,7 @@ export function buildDecor(data, map, rng, params) {
       const speed = r() * drift;
       const amp = speed > 0 ? (scatter ? L2_DRIFT_AMP : r.range(0.5, 2)) : 0;
       pieces.push({
-        id: `${layer}:${tile.key}:${pieces.length}`, variant, ax, az,
+        id: `${layer}:${tile.key}:${pieces.length}`, area: areaOf(tile).Area, variant, ax, az,
         x: ax + f * (qx - ax), z: az + f * (qz - az), h: r.range(h0, h1),
         amp, freq: amp ? speed / amp : 0, phase: r() * Math.PI * 2, dir: r() * Math.PI * 2,
       });
@@ -350,7 +350,7 @@ export function buildDecor(data, map, rng, params) {
     } else {
       for (const tile of tiles) {
         const tr = base.fork(`${layer}:${tile.key}`);
-        const perScreen = layer === 'L4' ? 1.5 : 1; // PiecesPerScreen 1..2 và 0..2
+        const perScreen = layer === 'L4' ? 1.5 : 0.5; // PiecesPerScreen 1..2 và 0..2, L0 thưa hơn theo GDM 2026-12-24
         const expected = (perScreen * f * f * tile.w * tile.d) / 251; // 251 u2 là mặt phẳng thấy ở size 5
         const n = Math.floor(expected) + (tr() < expected % 1 ? 1 : 0);
         for (let i = 0; i < n; i++) place(tr, tile, pickIn(tr, areaOf(tile)), tile.x + tr() * tile.w, tile.z + tr() * tile.d);

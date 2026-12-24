@@ -144,6 +144,7 @@ export function createPainter(g, makeCanvas) {
   return {
     fill,
     tinted,
+    get night() { return night; },
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.

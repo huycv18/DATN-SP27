@@ -32,6 +32,7 @@ export function readImage(raw) {
     base: { r: positive(base.r), w: positive(base.w), d: positive(base.d), len: positive(base.len) },
     edge: raw.edge ?? null,
     state: raw.state ?? null,
+    asIs: raw.asIs === true, // lớp sâu không lọc màu thêm
   };
   if (cells.length) row.cells = cells;
   if (row.type === 'trim' && (!EDGES.includes(row.edge) || (row.edge !== 'corner' && !row.base.len))) return null;
