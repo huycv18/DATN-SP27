@@ -41,7 +41,7 @@ Cargo, trạm Ember (tranh mặt cắt, trỏ khoang nào khoang đó sáng), Wo
 - Chữ nhỏ nhất 20 px ở 1080p, tương phản từ 4,5. Vẫn đọc được ở 1280x720.
 - Không trạng thái nào chỉ dựa vào màu. HUD không che quá 15% màn, giữa màn trống.
 - Ba giây biết: đang ở đâu, việc chính là gì, bấm gì.
-- Chữ lấy đúng từ `ux-ui.md` 2.13, phông Montserrat (OFL). Không tự viết lời thoại.
+- Chữ lấy đúng từ `ux-ui.md` 2.13, phông Be Vietnam Pro (GDM chốt, OFL, file ở `../projects/game-moi/tools/prototype/wireframe/assets/`), không dùng Montserrat. Không tự viết lời thoại.
 - Logo giữ nguyên bản Lead đã chốt.
 
 ## Giao
