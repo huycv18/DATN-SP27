@@ -21,7 +21,7 @@ def khung(chu):
     d.text((40, 28), "MARO", font=gx.font(46), fill=MAU)
     for i, t in enumerate(chu):
         d.text((40, 92 + 34 * i), t, font=gx.font(24), fill=gx.CHU)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     return to, d
 
 

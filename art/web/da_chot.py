@@ -10,24 +10,32 @@ NHOM = [
     ("nhan-vat-chinh", "Nhân vật chính", [
         ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),
         ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc dài qua gối, đung đưa nhẹ.", N + "gen/niamh-v10-1.png"),
+        ("", "Việt, bốn góc", "Dáng đứng này là dáng chuẩn, vác thùng là dáng thêm.", N + "turnaround-viet-v2.png"),
+        ("", "Niamh, bốn góc", "", N + "turnaround-niamh-v2.png"),
+        ("", "Việt, biểu cảm", "", N + "bieu-cam-viet-v2.png"),
+        ("", "Niamh, biểu cảm", "", N + "bieu-cam-niamh-v2.png"),
     ]),
     ("npc", "NPC", [
         ("rong", "Ingrid, dáng chính", "Cao 0,95 u, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
         ("", "Ingrid, bốn góc", "", G + "turnaround-ingrid-v6.png"),
         ("", "Ingrid, năm biểu cảm", "", G + "bieu-cam-ingrid-v6.png"),
-        ("rong", "Linh, dáng chính", "Thông dịch viên, cao 1,05 u. Đang đổi sang đồ của trạm. Tai nghe, máy dịch bên hông, khăn dệt họa tiết sóng âm.", G + "dang-linh-v5.png"),
-        ("", "Linh, bốn góc", "", G + "turnaround-linh-v4.png"),
-        ("", "Linh, năm biểu cảm", "", G + "bieu-cam-linh-v4.png"),
+        ("rong", "Linh, dáng chính", "Thông dịch viên, cao 1,05 u. Mặc đồ của trạm viền tím, tai nghe, máy bảng, khăn dệt họa tiết sóng âm.", G + "dang-linh-v6.png"),
+    ]),
+    ("phan-dien", "Phản diện", [
+        ("rong", "Maro, cải trang và lộ mặt", "Gián điệp của Daskel. Giả làm thương nhân cao 1,70 u, lộ mặt thì duỗi thẳng 2,00 u.", G + "dang-maro-v1.png"),
+        ("", "Maro cải trang, bốn góc", "", G + "turnaround-maro-cai-trang-v2.png"),
+        ("", "Maro lộ mặt, bốn góc", "", G + "turnaround-maro-lo-mat-v2.png"),
+        ("rong", "Maro, tám biểu cảm", "", G + "bieu-cam-maro-v2.png"),
     ]),
     ("quai", "Quái", [
         ("rong", "Driftmoth", "Lúc chết hai cánh chập vào nhau, nằm nghiêng, không vỡ vụn.", D + "trang-thai-driftmoth-v3.png"),
         ("rong", "Sting Krill", "Lao ra màu vàng. Lúc chết thân cong ôm nhẹ.", D + "trang-thai-sting-krill-v3.png"),
-        ("rong", "Skitter Ray (tạm chốt)", "Không ra đòn. Viền sáng mảnh để nổi trên trời tối.", D + "trang-thai-skitter-ray-v3.png"),
+        ("rong", "Skitter Ray", "Không ra đòn. Viền sáng mảnh để nổi trên trời tối.", D + "trang-thai-skitter-ray-v3.png"),
         ("rong", "Arc Eel", "Phóng điện màu đỏ, lao cắn màu vàng, quấn từng vòng như lò xo. Lúc tê liệt thân uốn sóng.", D + "trang-thai-arc-eel-v3.png"),
         ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]
-CHUA = [("Bốn góc, biểu cảm của Việt và Niamh", "Đã vẽ, chờ duyệt. Hai tờ của Niamh đang đổi sang tóc mới"), ("Daskel, Maro", "Đã vẽ dáng chính, chờ duyệt"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+CHUA = [("Daskel", "Đã chốt hướng chung, còn chờ chốt khuôn mặt"), ("Linh, bốn góc và biểu cảm", "Đang vẽ lại với đồ của trạm"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
 
 
 def anh(f):

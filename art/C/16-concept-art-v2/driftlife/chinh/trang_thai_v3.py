@@ -108,8 +108,8 @@ for t in sys.argv[1:]:
     if t == "driftmoth":
         hop_buom()
     B.main(t)
-    if t == "driftmoth":  # đã duyệt
-        p = "trang-thai-driftmoth-v3.png"
+    if t in ("driftmoth", "skitter-ray"):  # đã duyệt
+        p = f"trang-thai-{t}-v3.png"
         im = Image.open(p).convert("RGB")
         d = ImageDraw.Draw(im)
         d.rectangle((1500, 20, 1920, 56), fill=im.getpixel((10, 10)))

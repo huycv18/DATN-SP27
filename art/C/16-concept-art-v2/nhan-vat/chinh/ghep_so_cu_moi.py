@@ -16,7 +16,7 @@ truoc = v2.cat(xoay.crop((0, 0, xoay.width // 4 + 20, xoay.height)))
 CAM, HONG = (242, 107, 29), (214, 45, 150)
 DS = [  # nhãn, lời tả, hình, màu
     ("Việt cũ, 1,00 u", "Bản bên main đang dùng", cu_viet[0], 1.0, CAM),
-    ("Việt mới, đứng chuẩn, 1,00 u", "Bỏ túi đùi và găng. Chưa chốt", truoc[0], 1.0, CAM),
+    ("Việt mới, đứng chuẩn, 1,00 u", "Bỏ túi đùi và găng. Đã chốt", truoc[0], 1.0, CAM),
     ("Việt mới, dáng thêm", "Vác thùng, gác chân. Đã chốt", *[g.moi("viet", "viet-vac-v6", .87)[i] for i in (0, 2)], CAM),
     ("Niamh cũ, 0,80 u", "Tóc đuôi ngựa", cu_niamh[0], .80, HONG),
     ("Niamh mới, 0,94 u", "Tóc thả, hông ngực đầy hơn. Đã chốt", *[g.moi("niamh", "niamh-v10-1", .80 / .94)[i] for i in (0, 2)], HONG),

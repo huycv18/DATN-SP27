@@ -8,19 +8,17 @@ sys.dont_write_bytecode = True
 O = Path(__file__).resolve().parent
 sys.path[:0] = [str(O / "nhan-vat/chinh")]
 import ghep_nhom as n  # noqa: E402  (nạp là ghép lại bốn tờ dáng)
-import ghep_linh_do_tram as l  # noqa: E402
 
 gx, v2 = n.gx, n.v2
 xoay = Image.open(O / "nhan-vat/chinh/gen/viet-xoay2-1.png").convert("RGB")
 dung = (*v2.cat(xoay.crop((0, 0, xoay.width // 4 + 20, xoay.height))), 1.0)
-linh = (*l.linh("gen/linh-v6-1.png", ((482, 574), (526, 574), (482, 597))), 1.05)
 N = n.NGUOI
 DS = [  # tên, việc theo Huy, tình trạng, hình, màu
-    ("Việt đứng, 1,00 u", "Dáng chuẩn", "Chờ bạn chốt", dung, N["Việt"][2]),
+    ("Việt đứng, 1,00 u", "Dáng chuẩn", "Đã chốt", dung, N["Việt"][2]),
     ("Việt vác thùng", "Dáng thêm", "Đã chốt", N["Việt"][0], N["Việt"][2]),
     ("Niamh, 0,94 u", "Cao thêm, chờ Huy xem", "Đã chốt", N["Niamh"][0], N["Niamh"][2]),
     ("Ingrid, 0,95 u", "Nâng từ 0,70 u", "Đã chốt dáng", N["Ingrid"][0], N["Ingrid"][2]),
-    ("Linh, 1,05 u", "Đồ của trạm, máy bảng, số 05-A", "Chờ bạn chốt", linh, N["Linh"][2]),
+    ("Linh, 1,05 u", "Đồ của trạm, máy bảng, số 05-A", "Đã chốt", N["Linh"][0], N["Linh"][2]),
 ]
 to, d = v2.to_moi("NHÂN VẬT, THEO YÊU CẦU CỦA HUY", "Hai nhân vật chính và hai NPC, cùng tỉ lệ", gx.CHU)
 d.rectangle((0, v2.DAT - 2, 1920, v2.DAT + 2), fill=gx.NEN)
@@ -37,7 +35,7 @@ to.save(O / "tong-hop-nhan-vat.png")
 
 QUAI = [  # tên, tình trạng, tờ trạng thái, đáy phần cần lấy
     ("DRIFTMOTH", "Đã chốt. Không có đòn. Chết còn nguyên thân", "driftmoth", 420),
-    ("SKITTER RAY", "Tạm chốt. Không có đòn. Chết còn nguyên thân", "skitter-ray", 420),
+    ("SKITTER RAY", "Đã chốt. Không có đòn. Chết còn nguyên thân", "skitter-ray", 420),
     ("STING KRILL", "Đã chốt. Đòn lao hẹp màu vàng. Chết còn nguyên thân", "sting-krill", 540),
     ("ARC EEL", "Đã chốt. Đòn vùng màu đỏ, đòn hẹp màu vàng. Tím chỉ cho tê liệt", "arc-eel", 540),
 ]

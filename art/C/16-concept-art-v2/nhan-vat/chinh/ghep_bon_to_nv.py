@@ -16,7 +16,7 @@ from ghep_to import CHU, NEN, font  # noqa: E402
 XAM, VACH = (110, 112, 125), (196, 198, 206)
 MAU = {"viet": (242, 107, 29), "niamh": (214, 48, 155)}
 TEN = {"viet": "VIỆT", "niamh": "NIAMH"}
-NHAN = "Ảnh AI, concept, chưa duyệt"
+NHAN = "Ảnh AI, concept, duyệt 2026-12-24"
 
 
 def bon_hinh(tep):

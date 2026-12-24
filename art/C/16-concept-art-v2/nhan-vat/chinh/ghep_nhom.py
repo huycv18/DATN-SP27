@@ -13,18 +13,17 @@ sys.path.insert(0, str(O))
 import ghep_dang_chinh as g  # noqa: E402
 
 sys.path.insert(0, str(g.NGUOI))
-import thu_dau_linh_v4 as thu  # noqa: E402
+import ghep_linh_do_tram as linh  # noqa: E402
 
-gx, v2, v3, v4 = g.gx, g.v2, g.v4.v3, g.v4
-s, k = thu.he_so(thu.MUC["m2"])
-v3.NGUON["m2-hoa"] = ("khung/linh-v4-m2-hoa.png", tuple((x, thu.ra_y(y, s, k)) for x, y in ((464, 615), (519, 614), (465, 644))))
+gx, v2, v4 = g.gx, g.v2, g.v4
 ingrid = v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A")  # cat_dang tính theo 0,70 u
 NGUOI = {  # tên: (hình, số buồng, u), chiều cao ghi trên tờ, màu, lời tả, file ra
     "Việt": (g.moi("viet", "viet-vac-v6", .87), "1,00 u", (242, 107, 29), "Vác thùng, gác chân, ngón cái chỉ vào mình", O / "dang-viet.png"),
     "Niamh": (g.moi("niamh", "niamh-v10-1", .80 / .94), "0,94 u", (214, 45, 150), "Cúi nhẹ vén tóc, tay trong chống đùi, tóc dài qua gối đung đưa nhẹ", O / "dang-niamh.png"),
     "Ingrid": ((*ingrid[:2], ingrid[2] * .95 / .70), "0,95 u", gx.HANG["ingrid"][3],
                "Cờ lê khổng lồ, hai túi hộp ở vai, túi nhỏ cạnh túi búa", g.NGUOI / "dang-ingrid-v6.png"),
-    "Linh": (v3.moi("m2-hoa", "05-A", 1.05), "1,05 u", gx.HANG["linh"][3], "Khăn dệt họa tiết sóng âm, tai nghe, máy dịch bên hông", g.NGUOI / "dang-linh-v5.png"),
+    "Linh": ((*linh.linh("gen/linh-v6-1.png", ((482, 574), (526, 574), (482, 597))), 1.05), "1,05 u", gx.HANG["linh"][3],
+             "Đồ của trạm viền tím, khăn dệt họa tiết sóng âm, tai nghe, máy bảng", g.NGUOI / "dang-linh-v6.png"),
 }
 
 

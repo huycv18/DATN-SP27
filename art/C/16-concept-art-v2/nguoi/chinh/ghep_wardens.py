@@ -1,4 +1,4 @@
-"""Hai tờ dáng 1920x1080: dang-daskel-v1.png và dang-maro-v1.png (cải trang cạnh lộ mặt). python -X utf8 -I ghep_wardens.py"""
+"""Hai tờ dáng 1920x1080: dang-daskel-v3.png (hướng A) và dang-maro-v1.png (cải trang cạnh lộ mặt). python -X utf8 -I ghep_wardens.py"""
 import sys
 from pathlib import Path
 
@@ -19,8 +19,8 @@ def moi(ten, u, v="v1"):
 
 
 TO = {
-    "daskel": ("DASKEL", "First Warden: đứng cao, nhìn xuống, chìa tay như ban ơn", [("Daskel, 2,00 u", moi("daskel", 2.0, "v2"))]),
-    "maro": ("MARO", "Cải trang: khom, chìa hàng mời chào. Lộ mặt: buông mũ trùm cũ, soi mói",
+    "daskel-v3": ("DASKEL", "First Warden: tay vuốt chìa xuống như sắp bóp, giáp vai lưỡi dao, mặt nạ nhẵn", [("Daskel, 2,00 u", moi("daskel-a", 2.0, "v2"))]),
+    "maro-v1": ("MARO", "Cải trang: khom, chìa hàng mời chào. Lộ mặt: buông mũ trùm cũ, soi mói",
              [("Maro cải trang, 1,70 u", moi("maro-cai-trang", 1.7, "v2")), ("Maro lộ mặt, 2,00 u", moi("maro-lo-mat", 2.0))]),
 }
 for file, (ten, ta, chinh) in TO.items():
@@ -35,6 +35,6 @@ for file, (ten, ta, chinh) in TO.items():
     d.rectangle((1080, 790, 1880, 1046), fill=(92, 88, 122))
     hang(to, 125, 40, 1040, ds, 1040, True)
     hang(to, 108, 1120, 1840, ds, 1036)
-    d.text((1880, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
-    to.save(O / f"dang-{file}-v1.png")
+    d.text((1880, 1056), "Ảnh AI, concept, " + ("chưa duyệt" if "daskel" in file else "duyệt 2026-12-24"), font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    to.save(O / f"dang-{file}.png")
 print("xong")
