@@ -945,6 +945,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Thêm loại nội dung mới: đồ bối cảnh, không chức năng, không va chạm trừ vật sát vách. Khung va chạm, điểm sinh, lối đi vẫn ở dữ liệu map.
 - Độ phủ L2, L3 và trần tương phản ở `do-sau-thi-giac.md` là nguyên nhân làm map trống, được nới ở đợt này (PROPOSED, chờ số từ bản chạy). Lời Lead 2026-12-23 về giảm đổ nát vẫn giữ cho vật cản.
 - Lead: "Bố cảnh là khi đi vào căn phòng là biết được chức năng căn phòng đó là gì" (LOCKED). Mỗi phòng một vật chính nói lên chức năng, đồ đi kèm đúng việc đó. Danh sách vật ở brief là PROPOSED.
+- Lead: "Các Vùng map cũng cần có sự thay đổi khác nhau để biết được là tôi đang đi xa hơn", theo kiểu nước tối dần khi lặn sâu của Dave the Diver, và thêm bụi không gian (LOCKED ý). Nền, sao, bụi, nguồn sáng, cảnh đổi liên tục theo khoảng cách tới Ember. Chỉ đổi hình, không đổi tầm nhìn hay độ khó. Màu và số ở brief là PROPOSED.
 - Rêu chân không bám trên vỏ tàu: ý của GDM, chỉ là hình (PROPOSED).
 - Đợt 29 tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.
 

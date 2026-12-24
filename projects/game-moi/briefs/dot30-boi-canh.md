@@ -77,6 +77,31 @@ Lúc còn hỏng, vật chính vẫn đứng đó nhưng tối và gãy. Sửa x
 
 Vùng ngoài không gian cũng theo cách này: nhìn là biết chỗ này để làm gì, bãi quặng, bãi hòm, chỗ săn hay lối về.
 
+## Càng xa trạm càng tối, càng dày bụi, cảnh càng khác
+
+Lead 2026-12-25: "Bổ sung các chi tiết cho bối cảnh không gian vũ trụ, tôi đề xuất là nó có thêm bụi không gian hay gì đó. Và các Vùng map cũng cần có sự thay đổi khác nhau để biết được là tôi đang đi xa hơn. Trong Dave the Diver Khi lặn xuống sâu thì nước nó càn xanh đậm và càng tối, bối cảnh bên dưới lại khác với bối cảnh tươi sáng bên trên cùng".
+
+Người chơi phải biết mình đang ở xa hay gần nhà mà không cần mở bản đồ. Khoảng cách tới cửa khí Ember đóng vai độ sâu của nước. Hình minh họa của GDM, chỉ để lấy ý về màu và bụi: `art/C/17-demo-web/minh-hoa-ba-khu.png`.
+
+| | Gần nhà | Khu Giữa | Khu Xa |
+|---|---|---|---|
+| Màu nền, từ trên xuống dưới màn | `#3A4A9C` tới `#27336F` | `#232A63` tới `#171B47` | `#0B1030` tới `#05071B` |
+| Tinh vân | Tím sáng, mảng lớn | Tím sẫm, mỏng | Xanh lục lam rất tối |
+| Sao | Nhiều, sáng | Khoảng một phần ba | Gần như không còn |
+| Bụi | Hạt lấp lánh, thưa | Xám lam, dày hơn, kéo vệt ngắn | Dày thành màn, trôi thành lớp trước và sau người |
+| Nguồn sáng | Đèn trạm ấm, hai hàng phao | Đèn cứu hộ hổ phách, ô cửa xác tàu | Đèn mũ của mình, quặng và sinh vật phát sáng |
+| Cảnh | Nhà, bến, mảnh vỏ còn sạch | Xác tàu lớn, khu ở bị xẻ, cáp | Đá khổng lồ, băng, hang, rêu chân không |
+| Mép màn | Sáng đều | Hơi tối | Tối rõ, như ở trong hang |
+
+1. **Đổi liên tục theo khoảng cách**, không đổi đột ngột ở ranh khu. Bay về thì sáng dần lên lại, để lúc về có cảm giác về nhà.
+2. **Tám vùng còn có sắc riêng** trên nền đó, để hai vùng cùng khoảng cách vẫn khác nhau. gd-world đề xuất mỗi vùng một câu và một màu phụ.
+3. **Bụi không gian là lớp hình riêng, ba tầng:** sau vật, ngang người, trước người. Trôi chậm, dạt ra khi người bay qua, tạo cảm giác tốc độ. Vẽ thành ô ảnh lặp được trong PhotoCraft, không rải hàng nghìn hạt bằng code.
+4. **Không đổi độ khó.** Tối chỉ ở nền và cảnh. Người, vật nhặt, sinh vật, hazard, báo đòn, giao diện giữ độ sáng như cũ ở mọi khu. Tầm nhìn không ngắn lại.
+5. **Bụi không được giống vệt bụi báo trước Mảnh trôi (H01)** và dòng bụi ở viền map. Bụi nền là hạt và màn mỏng, không gom thành vệt đậm có đầu có đuôi.
+6. **Ban đêm** chồng lên bảng này nhưng có sàn: khu Xa ban đêm không tối hơn ban ngày quá 15%, vì đã gần đen.
+7. Mọi màu, mật độ và mốc khoảng cách để trong một bảng `config/chuong-1/SpaceMood.csv`, GD chỉnh không cần code. Số trên đây là PROPOSED.
+8. Các dải sau chương 1 đi tiếp chuỗi này bằng một họ màu mới hẳn (Sau MVP).
+
 ## Luật để cảnh giàu mà vẫn chơi được
 
 1. **Ba tầng trong mỗi khung hình:** một hình lớn làm nền, vài vật vừa tạo dáng, nhiều chi tiết nhỏ. Dồn thành cụm có chỗ nghỉ mắt, không rải đều.
@@ -129,6 +154,7 @@ Hai món cùng hình thì dùng chung một ảnh. Lớp tắt thì không xuấ
 | Đợt | Làm gì |
 |---|---|
 | 30.0 Thử đường ống | Một phòng C1 đi hết vòng: sinh file, kéo một cái tủ trong PhotoCraft, lưu, thấy trong Demo. Chưa cần hình mới |
+| 30.0b Màu và bụi theo khoảng cách | Làm ngay bằng hình đang có, song song với 30.0. Lead bay thử được sớm nhất |
 | 30.1 Mẫu | Ba nơi làm trọn: **Mooring Basin quanh cửa khí**, **C1 cùng nửa đầu C2**, **Trung tâm và Xưởng của Ember**. Lead xem ngay trên Demo |
 | 30.2 | Các vùng khu Gần và Giữa, Cinder còn lại, các phòng Ember còn lại |
 | 30.3 | Khu Xa, mười ngách, chi tiết động: đèn chớp, hơi rò, bụi trôi, rêu rung |
@@ -142,4 +168,5 @@ Art vẽ món cho 30.1 và gd-world viết kịch bản ngay, dùng bảng ở t
 3. Che tên phòng, người chưa làm map nhìn ảnh 3 giây nói đúng việc của ít nhất 8 trên 9 phòng Ember, và 5 trên 6 phòng Cinder không tính C4. Không vách nào dài quá 4 u mà trơn.
 4. Bài thử 480 px chuyển xám ở luật 4 đạt trên mọi khung mẫu.
 5. Thêm, dời, xóa một món bối cảnh chỉ bằng PhotoCraft, không sửa dòng code nào. Lưu xong dưới 10 giây thấy trong Demo.
-6. Seed 267 và bot 10 thế giới chạy như cũ. Khung hình không tụt quá 10% so với bản trước, đo cùng máy.
+6. Chụp năm khung ở 0, 25, 50, 75, 100% quãng xa nhất, tắt giao diện, xáo trộn: người chưa chơi xếp đúng thứ tự gần tới xa.
+7. Seed 267 và bot 10 thế giới chạy như cũ. Khung hình không tụt quá 10% so với bản trước, đo cùng máy.
