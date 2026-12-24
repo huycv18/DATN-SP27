@@ -57,3 +57,55 @@ Thử ba hướng trên **Việt, Niamh, Maro lộ mặt**. Mỗi hướng một
 - Phần cổ áo giữ cách vẽ quần áo hiện tại, để thấy mặt có hợp với thân không.
 
 **Ra:** `nguoi/chinh/mat-ba-huong.png`, bốn hàng: hiện tại, A, B, C, cùng ba cột người, đầu cao bằng nhau. Hình gốc `gen/mat-huong-a-1.png`, `-b-1`, `-c-1`. Mỗi hướng tối đa một lượt bù, chỉ khi sai nhận dạng hoặc méo. Dừng ở đó, chờ người dùng chọn. Không commit, báo dưới 5 dòng, nêu hướng bạn thấy đẹp nhất và vì sao.
+
+# Vòng 3 - Người dùng chọn C, bản 2D phẳng, mỗi người một gương mặt, 2026-12-25
+
+Lời người dùng: "khối mạnh nhưng là 2d ... có gương mặt sắc xảo, có gương mặt tây có gương mặt mũi cao,.... nhưng cùng 1 cách thể hiện phù hợp nhất với art style chung hiện tại".
+
+## Cách thể hiện chung, cả sáu mặt giống hệt nhau
+- Khối tách bằng **mảng màu phẳng, mép sắc**. Mỗi mặt đúng ba bậc: sáng, nền, tối. Mảng tối lớn, gọn, hướng sáng từ trên bên trái.
+- Phẳng như tranh in: không chuyển màu, không bóng loáng, không vát nhiều mặt nhỏ như tượng đẽo 3D (lỗi của C vòng 2 ở cổ và má).
+- Viền ngoài tím than, dày bằng viền quần áo của `viet-vac-v6.png`, đậm nhạt theo tay. Nét trong mặt mảnh hơn, chỉ ở mắt, mũi, miệng.
+- Bỏ viền sáng phát quang cam, hồng, lục của C vòng 2. Hình đã chốt không có viền này.
+- Vân giấy rất nhẹ, đều trên cả hình, không làm xám da. Màu da, tóc, áo lấy từ hình đã chốt.
+- Mắt: tròng có màu phẳng, một đốm sáng, mi trên là một mảng tối.
+
+## Nét riêng từng người, phải thấy ngay khi che tên và tô đen
+
+| Người | Gương mặt | Mắt, mũi, miệng |
+|---|---|---|
+| Việt, Việt Nam, 29 | Hàm vuông rộng, cằm chắc, gò má đầy | Mày rậm thẳng, mũi thẳng cánh vừa, cười nửa miệng |
+| Niamh, Ireland, 36 | Mặt tây, dài thon, gò má cao, cằm nhỏ | Mũi cao thanh, sống mũi rõ, hốc mắt sâu hơn, mày ngang, vẻ mềm và thông minh. Da sáng ấm, có thể vài tàn nhang mờ. Phải xinh |
+| Ingrid, Na Uy, 45 tới 50 | Mặt tây, bè vuông, má đầy, cổ to | Mũi to hơi hếch, mắt nhỏ, mày xếch, nếp nhăn khóe mắt và miệng, nhếch mép |
+| Linh, gốc Việt, 30 | Trái xoan, má mềm, cằm tròn | Mắt một mí hơi dài, mũi nhỏ thấp, cười lịch sự |
+| Maro lộ mặt, Sennari | Dài, hóp, cằm nhọn, rất sắc sảo | Mắt hẹp xếch, mũi phẳng thẳng, môi mỏng mím. Da xám nhợt. Lạnh |
+| Maro cải trang | Cùng khung xương với Maro lộ mặt, đầu cúi | Mắt mở to, mày nhướn, cười quá rộng, giả lả. Nhìn là không tin được |
+
+Mặt Niamh và Ingrid giờ rõ nét tây hơn bản đã chốt: người dùng yêu cầu, làm theo.
+
+## Làm
+1. Hai hình, mỗi hình ba đầu cao từ 450 px: hình 1 Việt, Niamh, Maro lộ mặt. Hình 2 Ingrid, Linh, Maro cải trang, **gửi kèm hình 1 làm mẫu cách vẽ** để ra cùng một tay. Tối đa một lượt bù mỗi hình. Trang phục ở cổ vai đúng như hình đã chốt.
+2. `nguoi/chinh/mat-khoi-2d-v1.png`: sáu mặt cùng cỡ, có tên, thêm hàng nhỏ 60 px và hàng tô đen.
+3. `nguoi/chinh/mat-khoi-2d-thu-than.png`: thử gắn mặt mới của Việt và Niamh vào hình toàn thân đã chốt, đúng cỡ đầu, cạnh bản cũ, để xem có hợp với thân không. Ghép bằng code, không sinh thêm.
+Dừng ở đó, chờ duyệt. Không commit. Báo dưới 5 dòng.
+
+# Vòng 4 - Sáu gương mặt đã duyệt, chỉnh nét cho khớp thân, 2026-12-25
+
+Lời người dùng: "6 khuôn mặt ok nhưng độ line nét làm đồng nhất lại với nhân vật và tổng thể chung của game đang có hiện nay nhé".
+**Khóa:** gương mặt, biểu cảm, kiểu tóc, mảng bóng của `mat-khoi-2d-v1.png`. **Chỉ đổi nét, màu mực, vân và chỗ nối.**
+
+| | Mặt vòng 3 đang lệch | Phải thành |
+|---|---|---|
+| Viền ngoài | Đều tăm tắp, gần đen | Đậm nhạt theo tay, màu mực và độ dày bằng viền áo ngay cạnh cổ của chính hình thân đó |
+| Nét trong mặt, tóc | Dày gần bằng viền ngoài | Mảnh khoảng nửa viền ngoài, đầu nét thuôn |
+| Bề mặt | Trơn như vector | Vân giấy và vài gạch nét ở mảng tối, bằng mức trên áo |
+| Màu | Tóc Niamh và Việt ngả cam | Màu tóc, da lấy đúng hình đã chốt. Tóc Niamh nâu lạnh, liền màu với phần tóc dài |
+| Chỗ nối | Lộ ở cổ Việt, tóc và cổ tay Niamh | Không thấy ở 200% |
+
+**Cách làm:** mỗi người một lượt, sáu lượt chạy song song. Gửi hai ảnh: ảnh 1 là phần đầu tới ngực cắt từ hình thân đã chốt, phóng to (mốc nét, màu, vị trí). Ảnh 2 là mặt mới (mốc gương mặt). Vẽ lại đầu theo ảnh 2 bằng nét của ảnh 1. Thu về đúng cỡ, chỉ dán vùng đầu và cổ qua mặt nạ mềm, thân giữ điểm ảnh gốc. Tối đa một lượt bù mỗi người.
+
+Hình thân: Việt `viet-vac-v6`, Niamh `niamh-v10-1`, Ingrid, Linh, Maro hai dạng theo đường dẫn trong `web/da_chot.py`.
+
+**Kiểm bằng số:** độ dày viền ngoài của đầu và màu mực lệch viền áo dưới 15%. Thân ngoài mặt nạ không đổi điểm ảnh nào.
+**Ra:** sáu hình thân mới tên tăng số bản, tờ `nguoi/chinh/sau-nguoi-mat-moi.png` (hàng trên toàn thân cùng thước u, hàng dưới cận mặt tới ngực), và sáu lớp đầu nền trong suốt cùng khung với hình thân, đặt ở `nguoi/chinh/gen/dau-moi-<tên>.png`, để thay vào PSD.
+Bốn góc, biểu cảm, bản ngoài trạm CHƯA làm. Không commit, không chạy lệnh Photoshop. Báo dưới 5 dòng.

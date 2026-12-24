@@ -80,3 +80,49 @@ Ra `C/16-concept-art-v2/boi-canh-roi/psd/<tên cảnh>.psd` cùng cỡ hình ngu
 - Vẫn phải đạt: bật hết lớp ra đúng hình gốc, không viền trắng, vật sáng màu không bị thủng.
 - Không cần chờ soi mẫu. Làm một mạch cả sáu cảnh, cảnh 3 trước. Cùng mặt nạ đó xuất lại sáu bản `-trong.png`.
 - Ảnh soi: một tờ `soi-lop.png` cho cả sáu, mỗi cảnh bốn ô: hình gộp, các vật tách rời, chỉ Nét, chỉ Màu, trên nền tối.
+
+# Phần 3 - Sửa theo bản người dùng đang chỉnh, 2026-12-25
+
+Lời người dùng: "t đang bỏ bớt 1 số chi tiết nhưng có phần bị mất chi tiết và có những phần t cần sửa chi tiết. m chỉnh lại cho t nhé".
+**Bản họ sửa, chép lúc 01:30:** `boi-canh-roi/psd/ban-nguoi-dung-sua.psd` và `.png` (khung 4500 x 2880, cùng tọa độ `sau-canh.psd`). Họ xóa lớp và quét cọ màu nền lên trên (các lớp `Layer 1` tới `Layer 5`).
+
+**Luật:** cái họ đã bỏ thì bỏ hẳn, không đưa về. Cái họ giữ thì phải nguyên vẹn, mép sạch, đủ nét.
+
+| Cảnh | Giữ | Bỏ hẳn | Chỗ hỏng phải dựng lại |
+|---|---|---|---|
+| 1 | Đống đá trái, hai cây, đá phải, vạt sàn trái | Vòm, mũi nhọn, vành phải, trời, hành tinh, tháp, phần sàn giữa | Đỉnh đống đá chỗ vòm bị cắt cụt, vẽ thành đỉnh đá tự nhiên. Mép trái bị cắt thẳng. Chấm trắng trong đá (sao sót lại). Đầu nhọn của vạt sàn |
+| 2 | Bốn màn hình | Mọi thứ khác | Viền dưới màn trái trên bị rách, nét thừa quanh viền, hai màn dưới có vệt chia màu do cột phía sau: màu phải đều. Đốm cam |
+| 3 | Cánh tay máy, bệ máy, bảng dụng cụ, bàn, thùng cam nhỏ dưới bàn | Mặt trời, tháp, các cột, thùng ba phía, sàn | Đáy bệ máy và bàn bị lượn sóng: vẽ đáy thẳng đủ chân. Góc trái bệ máy bị khuyết. Bỏ mẩu thùng cam cụt ở góc trái dưới, vẽ bù thân bệ. Mép phải bảng và bàn |
+| 4 | Mọi thùng, cây, sàn | Cần cẩu, vòng cung, hành tinh, sàn lửng, lan can, cột phải, tháp | Thùng trắng sau bị khuyết góc phải. Bốn thùng phải bị khuyết đỉnh và cạnh. Mép phải của sàn. Vệt xanh sót bên trái, đốm lơ lửng |
+| 5 | Các phiến đá, đá bay, bệ tròn, ánh lục trên mặt bệ | Tháp, vòng sáng trên không, tia sáng, cây, lớp đá lát dưới cùng | Chân các phiến đá chỗ giáp bệ. Đáy bệ bị cắt lượn sóng. Đáy viên đá bay trên cùng bị khuyết. Mẩu cây tím sót. Bỏ khúc tia cụt, chỉ để quầng sáng ở tâm |
+| 6 | Trụ, vòng tròn, thác, bậc thềm, đá, hai cây, nền | Dãy tháp mờ | Mép ngoài hai trụ, chân thác bên trái, ngọn cây phải, cây trái |
+
+**Cách làm:**
+1. Vật còn nguyên ở `psd/<cảnh>.psd` thì lấy lại đúng điểm ảnh gốc, không sinh ảnh. Kiểm từng vật họ giữ có đủ như gốc chưa.
+2. Chỉ chỗ từng bị vật khác che hoặc bị cụt mới vẽ bù: sinh từ hình đang có, rồi **chỉ dán vùng vẽ bù** qua mặt nạ mềm, phần còn lại giữ điểm ảnh gốc. Mỗi cảnh một lượt sinh, tối đa một lượt bù.
+3. Tách lại nét và màu cho vùng vẽ bù, như phần 2.
+
+**KHÔNG đụng** `sau-canh.psd` hay bất kỳ file nào đang mở trong Photoshop, người dùng đang vẽ trên đó. Không ghi đè sáu PSD cũ.
+
+**Ra:** `psd/sau-canh-sua.psd` (một file, sáu nhóm cảnh, cùng khung và tọa độ, mỗi vật một nhóm Nét và Màu, nền trong suốt, có lớp nền ngà để tắt mở), sáu PNG `<cảnh>-gon.png` nền trong suốt, và `soi-gon.png`: mỗi cảnh ba ô gồm bản người dùng sửa, bản mới trên nền ngà, bản mới trên nền tối. Soi mép ở 200%.
+Không commit. Không tự mở file trong Photoshop.
+
+# Phần 4 - Đưa nhân vật vào sáu cảnh, làm ngay sau phần 3, 2026-12-25
+
+Lời người dùng: "chỉnh trang lại cho t các nét thừa thiếu bị mất và các phần bị cut. rồi m đưa nhân vật ở bản bên cạnh vào từng tiểu cảnh đó cho t nhé". Bản bên cạnh là `C/16-concept-art-v2/psd/the-novent-nhan-vat.psd` (họ đã lưu, chỉ đọc).
+
+Ghép cặp do người dùng chốt, cùng thước 1 u = 420 px cho cả sáu cảnh:
+
+| Cảnh | Người | Cao | Đứng ở |
+|---|---|---|---|
+| 1 Đá | Niamh | 0,94 u = 395 px | Vạt sàn trái, trước đống đá (người dùng chọn cặp) |
+| 2 Màn hình | Linh | 1,05 u = 441 px | Giữa, dưới bốn màn hình, tay chìa về màn bên phải, không che màn nào quá một phần ba |
+| 3 Tay máy | Ingrid | 0,95 u = 399 px | Trước bàn thợ, bên phải bệ máy, không che thùng cam |
+| 4 Kho | Việt | 1,0 u = 420 px | Sàn trống trước các thùng phải |
+| 5 Bệ đá | Daskel | 2,0 u = 840 px | Giữa bệ, áo choàng phủ mặt bệ, quầng lục ở chân |
+| 6 Thác | Maro lộ mặt | 1,8 u = 756 px | Giữa bậc thềm, trước thác |
+
+- Chiều cao đo từ đỉnh đầu tới gót, không tính thùng của Việt, cờ lê của Ingrid. Chân phải đứng trên mặt sàn, đúng mặt phẳng. Cảnh 2 không còn sàn thì để bóng đổ phẳng nhỏ dưới chân.
+- Giữ nguyên các lớp của nhân vật (bỏ nền xám hoặc trắng), đặt thành một nhóm tên người nằm giữa `2 Giữa` và `1 Nền trước`. Thu nhỏ một lần từ gốc, lọc nét tốt. Thêm lớp `Bóng đổ` riêng, phẳng, mép sắc, màu tím than theo cảnh.
+- Mặt đang được vẽ lại ở ART-82, nên giữ nhóm đầu tách rời nếu file gốc có, để thay sau.
+- Ra: `psd/sau-canh-nhan-vat.psd` (sáu cảnh như phần 3, thêm nhân vật), sáu PNG `<cảnh>-nhan-vat.png`, tờ `sau-canh-nhan-vat.png` xếp 3 x 2 trên nền ngà.
