@@ -74,3 +74,8 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Biểu cảm Việt dùng lại hình cũ, không sinh. Niamh sinh lại hai bộ để đổi tóc thả, ô Bình thường mày nhíu, mắt nhìn xuống.
 - Chưa đo số đùi và ống chân trên tờ bốn góc, chỉ soi bằng mắt.
 - Tờ cũ ở `nhan-vat/` giữ nguyên.
+
+## Tóc đã chốt (v10) áp sang bốn góc và biểu cảm, 2026-12-24 (hai tờ chưa duyệt)
+
+- Người dùng chốt tóc `gen/niamh-v10-1.png` (qua phiên điều hành). Khung đường cong: `khung_toc_nguoc.py`. Tờ so: `ghep_so_toc.py`.
+- Bốn góc lấy từ `gen/niamh-xoay3-1.png`, biểu cảm từ `gen/niamh-mat4a-1.png` và `niamh-mat4b-1.png`, mỗi ảnh 1 lượt sinh. Chỉnh chất tóc bằng code đã thử, ra mảng lốm đốm nên bỏ.

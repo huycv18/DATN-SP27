@@ -23,7 +23,12 @@ def bon_hinh(tep):
     """Tách 4 hình lớn nhất theo mảng liền, trả (ảnh RGBA đã bỏ nền) từ trái sang."""
     a = np.asarray(Image.open(tep).convert("RGB"), int)
     nen = np.median(a[:20], (0, 1))
-    m = ndimage.binary_fill_holes(ndimage.binary_opening(np.abs(a - nen).sum(2) > 24))
+    lech = np.abs(a - nen).sum(2)
+    m = lech > 16  # không dùng opening: nó làm sợi tóc mảnh đứt thành chấm
+    lo, so = ndimage.label(ndimage.binary_fill_holes(m) & ~m)
+    for i, giua in enumerate(ndimage.median(lech, lo, range(1, so + 1)), 1):
+        if giua > 6:  # lỗ là vải trắng thì lấp, lỗ đúng màu nền là khe hở thì giữ
+            m |= lo == i
     nhan, n = ndimage.label(m)
     co = ndimage.sum(m, nhan, range(1, n + 1))
     lon = sorted(np.argsort(co)[-4:] + 1, key=lambda i: ndimage.find_objects((nhan == i).astype(int))[0][1].start)
@@ -80,6 +85,6 @@ def mat(ai, teps):
 
 if __name__ == "__main__":
     xoay("viet", O / "gen/viet-xoay2-1.png", "1,00")
-    xoay("niamh", O / "gen/niamh-xoay2b-1.png", "0,94")
+    xoay("niamh", O / "gen/niamh-xoay3-1.png", "0,94")
     mat("viet", [O.parent / f"gen/bieu-cam-viet-{x}-1.png" for x in "ab"])
-    mat("niamh", [O / f"gen/niamh-mat2{x}-1.png" for x in "ab"])
+    mat("niamh", [O / f"gen/niamh-mat4{x}-1.png" for x in "ab"])
