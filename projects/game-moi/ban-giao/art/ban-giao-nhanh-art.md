@@ -34,6 +34,7 @@ Bản đang có đều đã duyệt ở mức concept, dùng làm nền để ch
 |---|---|
 | Niamh, ô "Bình thường" ở `nhan-vat/bieu-cam-hai-nguoi.png` | Lead chốt 2026-12-24: **mày hơi nhíu, mắt nhìn xuống**, theo mặt ở `nhan-vat/ref/dau-niamh-tram.png`. Chỉ sửa ô này, bảy biểu cảm khác giữ nguyên. Sửa luôn hai dòng "mày ngang" ở `nhan-vat/ghi-chu.md` và dòng cùng việc ở `art/production/DECISIONS.md` |
 | Việt, tám biểu cảm | Tranh cắt ngay trên áo nên nhìn như cởi trần. Bản mới vẽ xuống tới ngực để thấy áo ba lỗ. Chân dung trong Demo đang phải thu khung quanh mặt |
+| Biểu cảm của Việt, Niamh, Ingrid, Linh và Tikko | Vẽ nửa người, cao từ 660 px, nền trong hoặc nền phẳng, cùng cỡ đầu và cùng góc giữa các biểu cảm. Hộp thoại mới dùng chân dung lớn, hình hiện có chỉ tới vai |
 | Skitter Ray | Khó thấy nhất trên nền trời tối, đang nhờ vạch trắng |
 | Driftmoth, Sting Krill | Ở cỡ trong game chỉ rộng 40 đến 55 px, không đọc được mắt và râu |
 | Skitter Ray, Sting Krill lúc nứt vỡ | Vết nứt che một phần mắt |
