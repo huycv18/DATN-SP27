@@ -18,6 +18,16 @@ Người dùng đã chốt tư thế. Hình sửa chưa duyệt. Dáng mẫu c�
 - Duyệt thì tóc mới của Niamh phải sửa theo ở tờ bốn góc, biểu cảm, bay. Các tờ đó còn buộc đuôi ngựa.
 - `dang-niamh-bo-truoc.png` là tờ của bộ dáng đã thôi dùng.
 
+## Đợt sửa sau 13:20 (bản đang trình, thay bảng và các dòng trên)
+
+| Tờ | Hình đang dùng | Sửa gì |
+|---|---|---|
+| `dang-viet.png` | `gen/viet-vac-v5.png`: thân trên và hai thùng từ `v4-ghep`, từ hông xuống từ `viet-chan-1` | Khung chân đo bằng số: trụ đùi 270, ống 270 px. Gác đùi 266, ống 229 (rút ngắn phối cảnh). Túi ở đùi gác, xa bẹn hơn |
+| `dang-niamh.png` | `gen/niamh-v6b-1.png`: khung `khung_v6.py`, 2 lượt (cả người, rồi riêng tóc) | Eo nhỏ, hông đùi lớn, thuôn xuống cổ chân, giày nhỏ, tóc thả cắt ngang |
+
+- Đầu Niamh khoảng 1/8,5, chưa tới 1/10. Không thu bằng code.
+- Khối tóc khá phẳng và cứng ở đoạn dưới.
+
 ## Bốn dáng phác (đã thôi dùng)
 
 | Tờ | Nội dung | Nghiêng về |

@@ -16,8 +16,8 @@ g.DAU["niamh-cui-v3-1"] = (235, 275, .82, 130, 240)
 
 viet, niamh, _, linh = g.nguoi_cu()
 ingrid = g.v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A")
-truoc = g.moi("niamh", "niamh-cui-v4-1", 1.0)
-moi = g.moi("niamh", "niamh-cui-v5", 1.0)
+truoc = g.moi("niamh", "niamh-cui-v5", 1.0)
+moi = g.moi("niamh", "niamh-v6b-1", 1.0)
 gx, v2 = g.gx, g.v2
 hong = (214, 48, 155)
 to, d = v2.to_moi("NIAMH", "Cúi nhẹ từ hông, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thẳng dài qua gối. Chưa duyệt", hong)
