@@ -1173,3 +1173,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-23 | GD-100: thêm mục 2.14 bố cục màn (PROPOSED) cho HUD-20, đợt A, B, C. 2.8: không dùng ảnh làm mẫu. Thêm key hud.capture.kg | Lead 2026-12-23, `briefs/dot20-ui-greybox-web.md` |
 | 2026-12-24 | Thêm luật hiện icon hàng bán: kèm tên món, bong bóng đơn vẽ món thay vì thùng (mục 7) | GDM duyệt concept vật phẩm 24/12 |
 | 2026-12-24 | 2.14 viết lại theo giao diện mới: bố cục sang `ux-tung-man.md`, bảng màu và phông của D5. 2.1 quy tắc 8: nút chính cam Ember thay Amber. 2.10 thêm T60 đến T63 (PROPOSED) | Lead 2026-12-24, "Duyệt hướng này" |
+| 2026-12-24 | Cảng xoay chéo theo G54 mới, thay hàng máy tới dock ngang màn 1515 px. HCH-06 đổi hình ở 50% và 25% | Lead 2026-12-24 | GDM |

@@ -343,9 +343,9 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 42. **Khi đội quá xa:** hộp bao vượt Δu 24 u hoặc Δv 17,5 u thì camera đứng ở Zmax và giữ người của máy đó trong 60% giữa màn. Đồng đội ngoài màn có mũi tên ở mép, kèm biểu tượng Ngạt nếu đang ngạt. Không chia màn, không kéo người lại gần, không giới hạn khoảng cách.
 42b. **Khi xem đồng đội:** máy của người đã thoát hoặc đã chết dùng khung của người đang được xem, tính theo luật 41 và 42 với người đó là người của máy (LOCKED D-EXP-57 về việc xem theo camera đồng đội, cách tính là PROPOSED).
 43. **Trạm và cảng:** cùng góc camera, Zmin, bám người của máy đó, kẹp trong biên mặt bằng. Giờ giao thương dùng camera cố định ở tâm cảng.
-   - Cảng chữ U, ba dock đối diện Fabricator và khu bảo trì, lối đi chung ở giữa (LOCKED D-TRADE-22). Trục từ Fabricator tới ba dock nằm ngang màn, tức đường chéo (+X, -Z) (LOCKED P-GDM-04, giữ lời Lead 2026-12-20).
-   - Điều kiện vừa một màn ở Zmin: bề ngang cảng không quá 23,11 u, bề sâu không quá 18,38 u, tính cả chỗ tàu cập. Mặt bằng thật là TBD-20, TBD-C1-06.
-   - Sàn cảng chạy chéo lưới thế giới, nên đặt dưới một GameObject xoay Y 45 độ, bên trong vẫn là Tilemap ô vuông 1 u. Mỗi ô hiện thành chữ nhật 83 x 59 px thẳng với màn. Vật đứng vẫn sắp theo luật 37 bằng tọa độ thế giới.
+   - Cảng chữ U, ba dock đối diện Fabricator và khu bảo trì, lối đi chung ở giữa (LOCKED D-TRADE-22). Phòng đặt theo trục X và Z như mọi phòng khác, trục từ Fabricator tới dock chính chạy theo +X, chéo lên phải trên màn (LOCKED P-GDM-04, Lead 2026-12-24).
+   - Điều kiện vừa một màn ở Zmin: phòng dài L, sâu D hiện cao (L + D) x 41,5 px cộng vách 1,4 u là 82 px, rộng (L + D) x 58,7 px. Chừa chỗ cho tàu và HUD thì L + D không quá 21 u (PROPOSED), đang dùng 13 x 8 u, ra 954 px cao và 1.234 px ngang. Mặt bằng thật là TBD-20, TBD-C1-06.
+   - Sàn cảng nằm đúng lưới thế giới, dùng Tilemap như luật 38, không cần GameObject xoay riêng. Vật đứng sắp theo luật 37.
 44. **Vì sao orthographic:** khoảng cách trên màn đều mọi chỗ nên người chơi đo tầm đòn bằng mắt được, sprite không đổi cỡ theo xa gần, tile ghép khít, zoom co-op chỉ là một số. Cái mất là phối cảnh, bù bằng hệ lớp sâu.
 
 | Tham số camera | Khởi điểm | Khoảng an toàn | Nhãn, ghi chú |
@@ -589,3 +589,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Lead chốt camera size 6,5 thay 5 sau khi bay thử bản web: luật 35, 36, 38, 43, bảng Zmin và tầm nhìn, yêu cầu Artist tính lại theo 83 px mỗi u trên màn. Quy cách vẽ asset 108 px mỗi u không đổi. Luật 41, 42 và Zmax 9 giữ nguyên | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D, asset khác 2D: luật 34, 36, 37, 40, 40b, mục 2.7 sửa, thêm luật 36c (ghép model qua RenderTexture, cỡ trên màn, ca thử che) nhãn PROPOSED. Không đổi va chạm | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Niamh cao 0,94 u, ra 78 px trên màn 1080p | Lead lấy bản hình mới, `ho-so-nhan-vat.md` | GDM |
+| 2026-12-24 | Luật 43: cảng đặt theo trục X, Z, bỏ GameObject xoay Y 45 độ, điều kiện vừa một màn là dài cộng sâu không quá 21 u | Lead chốt xoay chéo cảng | GDM |

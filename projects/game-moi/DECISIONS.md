@@ -860,7 +860,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-24: Chốt nhỏ khi dựng Demo web
 
 - Màu Recovery Corridor trên Minimap và World Map đổi `#5AC878` sang `#AAD6FF` cho khớp dải sáng ngoài map. D-EXP-49 chỉ khóa thứ gì được hiện, không khóa màu, nên luật không đổi.
-- Xoay phòng cảng trên bản web sang góc xiên: **chưa chốt, chờ Lead**. GDM ghi nhầm là đã chốt và dẫn sai D-C1-18. Luật đang khóa là G54, P-GDM-04: trục từ máy chế tới dock nằm ngang màn, theo lời Lead 2026-12-20 "Ngang màn như UI-40".
+- Phòng cảng xoay chéo: xem mục "Cảng xoay chéo" bên dưới. Dòng này lúc đầu GDM ghi nhầm là đã chốt khi chưa hỏi Lead.
 - Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
 - Phông giao diện: **Montserrat** (Lead chọn ở phiên Tech Lead: "Tải Montserrat"). File và giấy phép OFL ở `greybox-web/phong/`. Thay Be Vietnam Pro mà GDM chốt trước đó cùng ngày, và thay Bahnschrift, Segoe UI.
 
@@ -891,3 +891,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Hai người cao gần bằng nhau, nên phân biệt bằng dáng vai và hông, màu slot, ký hiệu trên ngực. Cần thử lại ở cỡ trong game.
 - GDM hiểu "các bản art mới" gồm cả Daskel và Maro vừa xong ở nhánh Art (`9561c6e`), Lead chưa xem riêng hai người này. The Wardens đổi từ trắng xương sang tông tối xanh tím nhấn lục acid, Maro lộ mặt 1,8 u thay 2,0 u, áo cải trang mận chín thay xám. Cả hai là Sau MVP, đổi lại chưa tốn gì.
 - Lấy từng file bản cuối, chưa gộp nhánh `feature/artist`.
+
+## 2026-12-24: Cảng xoay chéo
+
+- Lead xem hình so hai hướng, chốt: **"Xoay chéo đi nhé"** (LOCKED). Thay "Ngang màn như UI-40" ngày 2026-12-20. Sửa G54, `ky-thuat.md` luật 43, P-GDM-04, tab Customer.
+- Vì sao: cùng góc nhìn với các phòng khác và ngoài map, nhân vật 3D đứng không bị lệch góc. Đổi lại đường từ máy ra dock đi chéo, phải chơi thử lúc đông khách.
+- Sàn cảng 15 x 10 u xoay chéo cao khoảng 1.120 px, quá một màn. Thu còn 13 x 8 u (PROPOSED), giữ camera 6,5. Quãng đi ngắn lại thì xem lại nhịp tàu đến.
