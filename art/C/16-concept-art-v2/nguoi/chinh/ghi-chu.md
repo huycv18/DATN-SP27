@@ -107,3 +107,28 @@ Khác GDD theo ý người dùng: **Ingrid cao 0,70 u** tới đỉnh búi (GDD 
 - Nét tuổi ít, ở cỡ thật không thấy, chỉ đọc được khi phóng to. Tóc bạc rõ ở lọn hai bên, ít ở búi.
 - Dáng B người gần như đứng thẳng, ngả vào cán rất ít. A và B cùng một thân, khác tay và cờ lê.
 - Cờ lê to làm bề ngang cả cụm lớn, B cần chỗ rộng gần gấp đôi thân, ảnh hưởng ô va chạm và bố cục trong game.
+
+**Người dùng duyệt dáng A ngày 2026-12-24** ("ingrid A ok đó"). Dáng B không dùng.
+
+## Linh bản 4 (2026-12-24)
+
+Người dùng: "chỉnh tiếp cho linh đầu nhỏ theo đúng tỉ lệ cách điệu".
+
+`dang-linh-v4.png`: bản 3, mức 1 (đầu 1/11), mức 2 (đầu 1/12,5). Không sinh ảnh. `thu_dau_linh_v4.py` warp `khung/linh-v3b.png` thành `khung/linh-v4-m1.png`, `-m2.png`: thu cả khối đầu (0,83 và 0,73), giãn phần dưới cổ áo 3 đến 5% để vẫn 0,85 u, tô lại nét viền đầu. Ghép bằng `ghep_linh_v4.py`.
+
+- Khối đầu tính cả tai nghe: mức 1 0,112 u, vẫn rộng nhất nhóm (Niamh 0,091, Ingrid 0,101, Việt 0,083). Mức 2 0,099 u.
+- Lỗi còn lại: phóng to thì viền tai nghe mức 2 hơi răng cưa. Ở cỡ thật mặt mức 2 chỉ còn vài px.
+
+## Ingrid dáng A: bốn góc và biểu cảm (2026-12-24)
+
+`turnaround-ingrid-v4.png` và `bieu-cam-ingrid-v4.png`. Tờ bốn góc bản cũ `turnaround-ingrid.png` bỏ.
+
+Sinh ảnh: bốn góc 4/4 lượt (`v4-xoay-a`, `v4-xoay-b`, `v4-batu-a` thân góc 3/4, `v4-batu-dau` đầu góc 3/4), biểu cảm 1/3 lượt (`v4-bieu-cam-a`). Khung: `khung_xoay_v4.py`, `khung_ba_tu_v4.py`, `khung_bieu_cam_v4.py`.
+
+Sửa bằng code:
+- Góc trước: đầu lấy từ dáng A đã duyệt, xoay thẳng và thu nhỏ (`sua_dau_xoay_v4.py`). Nghiêng, sau: nhuộm tóc xám về vàng rơm.
+- Góc 3/4: xoay khoảng 45 độ, vẽ riêng rồi ghép đầu (`sua_ba_tu.py`).
+- Cờ lê khổng lồ: cắt từ hình B (`tach_co_le.py`), đổi về thép xám như tờ duyệt, xóa chỉ may và mũi tên, vẽ lại vết xước (`sua_co_le.py`).
+- Số 03-A đặt bằng code.
+
+Lỗi còn lại: mặt góc 3/4 trông trẻ hơn mặt góc trước một chút và ít tóc bạc hơn. Thân cờ lê phẳng hơn đầu cờ lê (vết xước vẽ bằng code).

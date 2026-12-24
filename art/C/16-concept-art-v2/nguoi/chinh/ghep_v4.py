@@ -41,8 +41,8 @@ def main():
     goc = v2.Image.open(HERE / TEP).convert("RGB")
     a, b = cat_dang(goc, "A"), cat_dang(goc, "B")
     xanh = gx.HANG["ingrid"][3]
-    to, d = v2.to_moi("INGRID", "Dáng bản 4: 0,70 u, gần 50 tuổi, cờ lê quá khổ. Chọn A hoặc B", xanh)
-    for nhan, (c, so, u), x, mau in (("A. Vác trên vai", a, 230, xanh), ("B. Cắm đất, khoác tay", b, 640, xanh),
+    to, d = v2.to_moi("INGRID", "Dáng bản 4: 0,70 u, gần 50 tuổi, cờ lê quá khổ. Người dùng duyệt A ngày 2026-12-24, B không dùng", xanh)
+    for nhan, (c, so, u), x, mau in (("A. Vác trên vai: đã duyệt", a, 230, xanh), ("B. Cắm đất: không dùng", b, 640, xanh),
                                      ("Việt, 1,00 u", viet, 1000, gx.CHU), ("Niamh, 0,80 u", niamh, 1270, gx.CHU),
                                      ("Linh, 0,85 u", linh, 1480, gx.CHU)):
         x0, y0, k = v2.dat(to, c, u * U, x, DAT)
@@ -78,7 +78,7 @@ def main():
         for x, t in zip(cot, o):
             d.text((x, y), t, font=gx.font(17, False), fill=gx.CHU)
     d.text((1370, 1010), "Đo tay, sai số vài px. Đầu không tính búi, chụp tai. Che: bị vạt áo.", font=gx.font(13, False), fill=gx.XAM)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept. Dáng A duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "dang-ingrid-v4.png")
 
 
