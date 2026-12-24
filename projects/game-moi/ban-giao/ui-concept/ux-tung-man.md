@@ -323,7 +323,7 @@ Ba thẻ 420 x 520 ở x 306-726, 750-1170, 1194-1614, y 240-760: Giờ giao th�
 |---|---|
 | Trái | Món làm được, theo họ: icon, tên, giá, "tối đa {n}". Enter thêm vào Menu |
 | Giữa | Menu 4 ô cố định, ô trống nét đứt, mỗi ô bộ - số + và Bỏ |
-| Phải | Nguyên liệu sẽ nạp, dải cảnh báo tam giác "Nạp mà không bán là mất" luôn hiện |
+| Phải | Nguyên liệu sẽ nạp, dải cảnh báo tam giác "Nguyên liệu nạp mà không dùng sẽ mất" (`lbl.loss_warning`) luôn hiện |
 | Đáy | Quay lại (trái x 58-300), "Mở bán" (phải) |
 
 Trống: "Không đủ nguyên liệu cho món nào". Menu rỗng: Mở bán tắt, "Chọn ít nhất một món". Mở bán qua hộp xác nhận. Đơn hướng dẫn: Menu chọn sẵn, không bỏ được.
@@ -407,4 +407,3 @@ Focus: "Chơi tiếp", chưa có bản lưu thì "Thế giới mới". Esc khôn
 | 2.14 UI-12: ô tìm, 6 cột | Bỏ ô tìm, 7 cột | Thêm ô tìm khi số món vượt 40 |
 | 2.14 UI-01: cảnh bên phải từ 45% | Tranh từ x 760, logo rộng 640 | Như trên |
 | Map: câu tả dưới mọi tên (Lead 2026-12-24) | Vùng giữ câu tả, hẻm, ngách, cụm mốc chỉ hiện khi trỏ | Cần GDM xác nhận, chưa thì Art vẽ đủ câu |
-| Demo có chuỗi "Thả" và "Nạp mà không bán là mất" | Chữ ngắn hơn chuỗi hiện có | Art dùng chuỗi trong `strings.tsv`, đổi chữ để đợt sau |
