@@ -1,0 +1,10 @@
+Edit image 1 (the supreme commander). Image 2 is ONLY a reference for the CUT of his subordinate's coat: standing collar, front flap crossing diagonally from the collar over the chest down into the coat tail, narrow waist, long fitted coat. Do not copy image 2's colours, held cloth, gloves, boots or face.
+Keep EXACTLY from image 1: pose, silhouette, size and framing, smooth two-colour mask, spiked green ring halo, dark blade shoulder plates, gradient cape and dark lining, clawed reaching hand, three-bar acid green chest emblem, legs thin, flat light grey background. Coat brightness like image 1's inner clothes: lit #6A719A, shadow #424870.
+REPLACE the inner clothing with the SUPREME version of that wrap coat:
+- The diagonal overlap edge has a bright acid green piping running continuously from collar to the tip of the coat tail.
+- Tall two-layer standing collar, outer layer opening into points. Two stacked lapels following the diagonal overlap.
+- Broad wrap-around waist panel with a tonal inlaid three-bar shape.
+- Coat reaches mid-calf, split into four pointed tails in front and back layers, fading to bone white #EDEBE0 at the tips, matching the cape hem, with the thin legs still visible.
+- Large tonal inlaid bands along the overlap edge and hem, big enough to read when small.
+- Two-layer sleeves with flaring pointed cuffs, the same design on both arms.
+No buttons, no leather straps, no chains, nothing resembling a real military uniform. Flat line art, hard cel shadows, paper grain, NOT 3D shading.
