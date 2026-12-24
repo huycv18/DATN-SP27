@@ -34,7 +34,7 @@ Gửi Art Lead: tranh khung, bản xám 480 px, và danh sách món kèm cỡ th
 ## Bước 2: tách món, sau khi duyệt
 
 - Cách làm như `do_vat.py` và chuẩn hòm SLV-111: đường viền kín, vẽ trọn, màu phẳng, bóng và sáng riêng. Món nhỏ gom nhiều món một file.
-- Mỗi nơi một file cảnh `.pcraft` đúng nhóm lớp ở mục "Dựng trong PhotoCraft" của đề bài, 108 px mỗi u. Chờ file khởi đầu của Tech Lead, có sớm thì đặt món vào đó.
+- Mỗi nơi một file cảnh `.pcraft` đúng nhóm lớp ở mục "Dựng trong PhotoCraft" của đề bài, 108 px mỗi u. File khởi đầu của Tech Lead ở `file-craft/PhotoCraft/canh/`, luật ở `projects/game-moi/ban-giao/art/file-canh.md`. Bóng đổ của món là lớp riêng đi theo món, không vẽ liền vào sàn.
 - Bảng món `DEC-###` do gd-world viết ở `ban-giao/art/boi-canh-tung-noi.md`. Chưa có thì đặt mã tạm, đổi sau.
 - Trong Station Ember, đồ thêm vào phải chừa mặt nạ sàn `tram-san-*.png`. Món che người thì thêm mảnh vào `tram-che.json` bằng `tram_di.py`.
 
