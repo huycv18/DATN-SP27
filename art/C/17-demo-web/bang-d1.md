@@ -1,15 +1,15 @@
 # Hình D1 cho Demo web (ART-52)
 
-Tổng 64 file, 2.39 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự động bằng `xuat.py`.
+Tổng 66 file, 2.43 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự động bằng `xuat.py`.
 
 | File | Dùng cho | Cỡ px | px mỗi u | anchorUp | Chân (u) | Hở / thò (u) | KB |
 |---|---|---|---|---|---|---|---|
-| ENV-07_a.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1004 x 928 | 162 | 331 | 3 | 0.23 / 0.07 | 40 |
-| ENV-07_b.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1004 x 884 | 162 | 340 | 3 | 0.12 / 0.06 | 42 |
-| ENV-07_c.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1016 x 856 | 162 | 337 | 3 | 0.08 / 0.1 | 39 |
-| ENV-07_d.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1044 x 932 | 162 | 337 | 3 | 0.12 / 0.19 | 45 |
-| ENV-07_e.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1024 x 888 | 162 | 340 | 3 | 0.11 / 0.12 | 41 |
-| ENV-07_f.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1020 x 916 | 162 | 343 | 3 | 0.06 / 0.11 | 42 |
+| ENV-07_a.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1004 x 928 | 162 | 331 | 3 | 0.23 / 0.07 | 44 |
+| ENV-07_b.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1004 x 884 | 162 | 340 | 3 | 0.12 / 0.06 | 44 |
+| ENV-07_c.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1016 x 856 | 162 | 337 | 3 | 0.08 / 0.1 | 42 |
+| ENV-07_d.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1044 x 932 | 162 | 337 | 3 | 0.12 / 0.19 | 47 |
+| ENV-07_e.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1024 x 888 | 162 | 340 | 3 | 0.11 / 0.12 | 44 |
+| ENV-07_f.webp | Đá lẻ, đá bờ, đá viền, mọi bán kính | 1020 x 916 | 162 | 343 | 3 | 0.06 / 0.11 | 45 |
 | ENV-09_da_a.webp | Mảnh nền L2, L3 khu Xa | 344 x 320 | 108 | 114 | 1.5 | 0.11 / 0.04 | 6 |
 | ENV-09_da_b.webp | Mảnh nền L2, L3 khu Xa | 348 x 292 | 108 | 116 | 1.5 | 0.05 / 0.05 | 6 |
 | ENV-09_da_c.webp | Mảnh nền L2, L3 khu Xa | 356 x 320 | 108 | 116 | 1.5 | 0.06 / 0.09 | 6 |
@@ -42,6 +42,8 @@ Tổng 64 file, 2.39 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự 
 | ngach-10.webp | Khe Rạn: khe nứt có vệt sáng rò | 552 x 320 | 108 | 63 | - | - / - | 15 |
 | plug_a.webp | Vật bịt miệng ngách đóng, không đèn | 324 x 288 | 108 | 111 | 1.5 | 0.15 / 0.0 | 12 |
 | plug_b.webp | Vật bịt miệng ngách đóng, không đèn | 324 x 288 | 108 | 112 | 1.5 | 0.19 / 0.0 | 11 |
+| plug_c.webp | Vật bịt miệng ngách đóng, không đèn | 320 x 284 | 108 | 113 | 1.5 | 0.13 / 0.01 | 10 |
+| plug_d.webp | Vật bịt miệng ngách đóng, không đèn | 324 x 264 | 108 | 111 | 1.5 | 0.14 / 0.03 | 10 |
 | ENV-09_a.webp | Mảnh nền L2, L3 khu Gần và Giữa | 248 x 160 | 108 | 93 | 2.2 x 1.6 | - / - | 4 |
 | ENV-09_b.webp | Mảnh nền L2, L3 khu Gần và Giữa | 368 x 144 | 108 | 86 | 3.3 x 1.44 | - / - | 5 |
 | ENV-09_c.webp | Mảnh nền L2, L3 khu Gần và Giữa | 228 x 184 | 108 | 104 | 2.0 x 2.0 | - / - | 4 |

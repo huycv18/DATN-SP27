@@ -320,6 +320,24 @@
     "r": 1.5
    }
   },
+  "plug_c": {
+   "type": "sprite",
+   "file": "plug_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 113,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_d": {
+   "type": "sprite",
+   "file": "plug_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
   "ENV-09_a": {
    "type": "sprite",
    "file": "ENV-09_a.webp",
@@ -713,6 +731,24 @@
    ],
    "ho": 0.19,
    "tho": 0.0
+  },
+  "plug_c": {
+   "dung": "Vật bịt miệng ngách đóng, không đèn",
+   "co": [
+    320,
+    284
+   ],
+   "ho": 0.13,
+   "tho": 0.01
+  },
+  "plug_d": {
+   "dung": "Vật bịt miệng ngách đóng, không đèn",
+   "co": [
+    324,
+    264
+   ],
+   "ho": 0.14,
+   "tho": 0.03
   },
   "ENV-09_a": {
    "dung": "Mảnh nền L2, L3 khu Gần và Giữa",

@@ -358,6 +358,26 @@
    },
    "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
   },
+  "plug_c": {
+   "type": "sprite",
+   "file": "plug_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 113,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "plug_d": {
+   "type": "sprite",
+   "file": "plug_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
   "ENV-09_a": {
    "type": "sprite",
    "file": "ENV-09_a.webp",
@@ -534,7 +554,9 @@
   ],
   "plug": [
    "plug_a",
-   "plug_b"
+   "plug_b",
+   "plug_c",
+   "plug_d"
   ],
   "keel": [
    "VL-keel"

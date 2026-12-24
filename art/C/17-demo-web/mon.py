@@ -16,7 +16,7 @@ def mon(ten, **k):
 DANG = (dict(h=1.08, mam=3), dict(h=1.04, mam=14), dict(h=.84, mam=117, lech=(-.05, .06)), dict(h=1.1, mam=37), dict(h=.94, mam=114, lech=(.08, .06)), dict(h=1.02, mam=62))
 def tong_da(H, m, r, cao, mau, pha=0.):
     """Ba tông của đá: nóc trái sáng, chân phải tối, ranh tông uốn lượn chứ không theo mặt phẳng."""
-    x, y, z = (H.p[m] / r).T; s = H.sang[m] + .55 * (z * r / cao - .42) + .075 * (np.sin(x * 6 + 2 * np.sin(y * 4 + pha) + pha) + np.sin(y * 7 + 3 * z + 2 * pha) + .5 * np.sin(z * 13 + x * 9)); H.bac[m] = np.where(s > .74, 0, np.where(s > -.02, 1, 2)); H.mau[m] = np.array(mau, float)[H.bac[m]]
+    x, y, z = (H.p[m] / r).T; s = H.sang[m] + .55 * (z * r / cao - .42) + .075 * (np.sin(x * 6 + 2 * np.sin(y * 4 + pha) + pha) + np.sin(y * 7 + 3 * z + 2 * pha) + .5 * np.sin(z * 13 + x * 9)); H.bac[m] = np.where(s > .74, 0, np.where(s > -.02, 1, 2)); H.mau[m] = np.array(mau, float)[H.bac[m]]; x = np.flatnonzero(m)[s > 1.08]; H.mau[x] = np.array(mau[0], float) * (1.2, 1.2, 1.16)      # mảng sáng ở vai trái trên, cho đá bớt phẳng
 def da(i, r, chi_tiet, mau=DA):
     """Khối đặc gồ ghề, chân gần tròn lấp kín bán kính r. chi_tiet: hố, vết nứt và gạch bóng, chỉ có ở bộ to."""
     c = DANG[i]; g = np.random.default_rng(c["mam"]); H_ = c["h"] * r; lx, ly = c.get("lech", (0, 0)); song = g.normal(size=(20, 3)); song /= np.linalg.norm(song, axis=1)[:, None]; bien = g.uniform(.05, .12, 20) * g.choice([-.6, 1], 20); T0 = H_ * .3
@@ -261,18 +261,20 @@ mon("ngach-10", U=108, dung="Khe Rạn: khe nứt có vệt sáng rò", net=.026
 
 # ---------------------------------------------------------------- vật bịt miệng ngách đóng: cụm mảnh vỡ, không đèn
 def plug(k):
-    """Cụm mảnh vỡ chèn chặt, chân tròn 1,5 u, cao khoảng 1,6 u: nền vụn, hai tảng đá, ba tấm vỏ cắm nghiêng, một dầm gãy. k: 0 hoặc 1, hai cách xếp."""
-    g = np.random.default_rng(5 + k); e = -1 if k else 1; nen = [(1.46 * cos(rad(a)) * q, 1.46 * sin(rad(a)) * q) for a, q in zip(range(0, 360, 15), np.where(np.arange(24) % 2, g.uniform(.97, 1.02, 24), g.uniform(.84, .95, 24)))]; d0, d1 = da(1 + k, .66, False)[0], da(3 - k, .5, False)[0]; c0, c1 = v3(-.76 * e, .3, .1), v3(.8 * e, .66, .1)
-    P = [(-.62, 0), (.6, 0), (.66, .8), (.3, 1.02), (.12, .84), (-.2, 1.34), (-.56, 1.2)]; V = [(v3(.5 * e, -.5, .18), xoay(24 * e) @ xoay(-14, RA), 1.12, .2), (v3(-.5 * e, -.62, .2), xoay(-30 * e) @ xoay(16, RA), .92, .17), (v3(-.1 * e, .98, .1), xoay(16 * e) @ xoay(38, RA), .84, .16)]; U = np.stack([RA, Z, v3(0, -1, 0)]); D = (v3(-1.0 * e, .82, .36), v3(.52 * e, .2, 1.12)); T = he(D[1] - D[0], Z)
+    """Cụm mảnh vỡ chèn chặt, chân tròn 1,5 u, cao khoảng 1,6 u: nền vụn, hai tảng đá, ba tấm vỏ cắm nghiêng, một dầm gãy. k: 0 đến 3, bốn cách xếp, 2 và 3 không có dầm để một dãy dài không lặp vạch chéo."""
+    dam, k0, k = k < 2, k, k % 2; g = np.random.default_rng(5 + k0); e = -1 if k else 1; nen = [(1.46 * cos(rad(a)) * q, 1.46 * sin(rad(a)) * q) for a, q in zip(range(0, 360, 15), np.where(np.arange(24) % 2, g.uniform(.97, 1.02, 24), g.uniform(.84, .95, 24)))]; i0, i1, r0, r1 = (1 + k, 3 - k, .66, .5) if dam else (5 - k, 4 * k, .84, .6); d0, d1 = da(i0, r0, False)[0], da(i1, r1, False)[0]; c0, c1 = (v3(-.76 * e, .3, .1), v3(.8 * e, .66, .1)) if dam else (v3(.42 * e, .5, .1), v3(-.72 * e, .72, .1))
+    P = [(-.62, 0), (.6, 0), (.66, .8), (.3, 1.02), (.12, .84), (-.2, 1.34), (-.56, 1.2)]; V = [(v3(.5 * e, -.5, .18), xoay(24 * e) @ xoay(-14, RA), 1.12, .2), (v3(-.5 * e, -.62, .2), xoay(-30 * e) @ xoay(16, RA), .92, .17), (v3(-.1 * e, .98, .1), xoay(16 * e) @ xoay(38, RA), .84, .16)]
+    if not dam: V = [(v3(-.62 * e, -.3, .16), xoay(-14 * e) @ xoay(-10, RA), 1.05, .2), (v3(.75 * e, -.6, .2), xoay(34 * e) @ xoay(12, RA), .78, .17), (v3(-.12 * e, 1.16, .08), xoay(-12 * e) @ xoay(40, RA), .5, .14)]
+    U = np.stack([RA, Z, v3(0, -1, 0)]); D = (v3(-1.0 * e, .82, .36), v3(.52 * e, .2, 1.12)); T = he(D[1] - D[0], Z)
     def canh(p):
         o = [("nen", "loi", lang(p, nen, 0, .2, bo=.03)), ("da0", "da", d0(p - c0)[0][2]), ("da1", "da", d1(p - c1)[0][2])]
         for i, (c, X, f, day) in enumerate(V): o.append((f"tam{i}", "vo" if i else "sang", lang(p, [(x * f, y * f) for x, y in P], -day / 2, day / 2, c, U @ X.T, .015)))
-        q = (p - (D[0] + D[1]) / 2) @ T.T; L = np.linalg.norm(D[1] - D[0]) / 2; I = np.minimum(np.minimum(hop(q, v3(0, .13, 0), (.13, .028, L)), hop(q, v3(0, -.13, 0), (.13, .028, L))), hop(q, v3(0, 0, 0), (.026, .13, L))); return o + [("dam", "thep", I)]
+        q = (p - (D[0] + D[1]) / 2) @ T.T; L = np.linalg.norm(D[1] - D[0]) / 2; I = np.minimum(np.minimum(hop(q, v3(0, .13, 0), (.13, .028, L)), hop(q, v3(0, -.13, 0), (.13, .028, L))), hop(q, v3(0, 0, 0), (.026, .13, L))); return o + [("dam", "thep", I)] * dam
     def son(H):
-        for t, c, r, i in (("da0", c0, .66, 1 + k), ("da1", c1, .5, 3 - k)): x = H.p.copy(); H.p = x - c; tong_da(H, H.la(t), r, DANG[i]["h"] * r, DA, i); H.p = x
+        for t, c, r, i in (("da0", c0, r0, i0), ("da1", c1, r1, i1)): x = H.p.copy(); H.p = x - c; tong_da(H, H.la(t), r, DANG[i]["h"] * r, DA, i); H.p = x
         for i, (c, X, f, day) in enumerate(V): q = (H.p - c) @ (U @ X.T).T; m = H.la(f"tam{i}"); mat = m & (np.abs(H.N @ (U @ X.T)[2]) > .7); dut(H, mat, q[:, 1] - .45 * f, q[:, 0], .007, .16, .04)
     return canh, {"loi": ((56, 57, 90), (46, 47, 78), (36, 37, 66)), "da": DA, "vo": VO_L, "sang": VO, "thep": ((134, 130, 158), (102, 99, 132), (68, 67, 102))}, (-1.8, 1.8, -1.3, 1.6), son
-for k, t in enumerate("ab"): mon(f"plug_{t}", U=108, base=dict(r=1.5), dung="Vật bịt miệng ngách đóng, không đèn", net=.022, nguong=(.56, -.05))(lambda k=k: plug(k))
+for k, t in enumerate("abcd"): mon(f"plug_{t}", U=108, base=dict(r=1.5), dung="Vật bịt miệng ngách đóng, không đèn", net=.022, nguong=(.56, -.05))(lambda k=k: plug(k))
 
 # ---------------------------------------------------------------- mảnh vụn nền L2, L3, neo ở tâm mặt trên. Ít chi tiết vì code làm mờ
 def tam_nen(P, day, do=0, gap=0):

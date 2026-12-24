@@ -297,6 +297,24 @@
     "r": 1.5
    }
   },
+  "plug_c": {
+   "type": "sprite",
+   "file": "plug_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 113,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_d": {
+   "type": "sprite",
+   "file": "plug_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
   "VL-xac": {
    "type": "block",
    "pxPerU": 108,
@@ -4009,7 +4027,9 @@
   ],
   "plug": [
    "plug_a",
-   "plug_b"
+   "plug_b",
+   "plug_c",
+   "plug_d"
   ],
   "keel": [
    "VL-keel"

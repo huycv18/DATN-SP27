@@ -10,7 +10,7 @@ DINH_DANG, CHAT_LUONG, HE_SO = "webp", 88, 1      # HE_SO nhân px mỗi u của
 CO_LAI = {"ENV-26_a": .825, "ENV-26_on_a": .825, "ENV-27_a": .72, "ENV-27_used_a": .72, "ENV-16_a": .67}      # ART-58: thu vật về đúng tỉ lệ với người, mon.py giữ nguyên. Nét chia lại cho hệ số để dày bằng vật khác. base của Beacon, Cache giữ bằng Radius trong GreyboxShape, vì code phóng hình theo tỉ số hai số đó. Phao là vật trang trí, base thu theo hình
 DA_ = [f"ENV-07_{t}" for t in "abcdef"]
 # khóa trong use. Dòng đầu là khóa Tech Lead đã chốt (đầu greybox-web/anh/DANH-SACH.md và KIEN-TRUC.md), dòng "đề xuất" là khóa code chưa có
-USE = {"Wreck": ["VL-xac"], "Asteroid": DA_, "cluster": ["VL-moc"] + DA_, "bank": ["VL-bo"] + DA_, "rim": DA_, "plug": ["plug_a", "plug_b"], "keel": ["VL-keel"], "keel:floor": ["VL-keel_floor"], "keel:roof": ["VL-keel_roof"], "beacon": ["ENV-26_a", "ENV-26_on_a"], "cache": ["ENV-27_a", "ENV-27_used_a"], "H01": ["ENV-28_a"],
+USE = {"Wreck": ["VL-xac"], "Asteroid": DA_, "cluster": ["VL-moc"] + DA_, "bank": ["VL-bo"] + DA_, "rim": DA_, "plug": [f"plug_{t}" for t in "abcd"], "keel": ["VL-keel"], "keel:floor": ["VL-keel_floor"], "keel:roof": ["VL-keel_roof"], "beacon": ["ENV-26_a", "ENV-26_on_a"], "cache": ["ENV-27_a", "ENV-27_used_a"], "H01": ["ENV-28_a"],
        "L2": ["ENV-09_a", "ENV-09_b", "ENV-09_c", "ENV-11_a", "ENV-11_b"], "L3": ["ENV-09_a", "ENV-09_b", "ENV-09_da_a", "ENV-09_da_b", "ENV-09_da_c"]} | {f"pocket:NG-{i}": [f"ngach-{i:02d}"] for i in range(1, 11)}
 HUONG = ("x", "xz", "z", "nxz", "nx", "nxnz", "nz", "xnz")      # ống xì theo hướng thổi, mỗi nấc 45 độ
 USE |= {"corridor:buoy": ["ENV-16_a"], "H02:end": ["ENV-29_a"]} | {f"H03:{45 * i}": [f"ENV-31_{t}_a"] for i, t in enumerate(HUONG)} | {"Shatterline:cluster": ["ENV-33_a", "ENV-33_b"], "roof:decal": [f"VL-dan_{t}" for t in ("tam-va", "luoi-thong-gio", "vet-nut", "thung", "vach-son")]}      # đề xuất
@@ -28,7 +28,7 @@ def lam(ten):
     t0 = time.time(); f, k = MON[ten]; canh, chat, khung, son = f(); U = round(k["U"] * HE_SO); co = CO_LAI.get(ten, 1); k = k | {"base": {"r": round(k["base"]["r"] * co, 2)}} if ten == "ENV-16_a" else k; im, neo = ve(canh, chat, khung, round(U * co), son, **{a: k[a] / co if a == "net" else k[a] for a in ("net", "hat", "nguong", "sau", "dam") if a in k}); ghi(im, ten)
     if k.get("lop"): neo = round(neo)      # mảnh nền: gốc khối đã đặt ở tâm mặt trên
     ho, tho = do_khop(im, neo, U, k["base"]) if "base" in k and not k.get("lop") else ("-", "-"); print(ten, im.size, neo, "hở", ho, "thò", tho, round(time.time() - t0), "s", flush=True)
-    return ten, dict(type="sprite", file=f"{ten}.{DINH_DANG}", pxPerU=U, anchorUp=neo, **({"base": k["base"]} if "base" in k else {}), **({"state": k["state"]} if "state" in k else {}), **({"banKinh": [1.6, 4.7] if "_to_" in ten else [0, 1.6]} if ten.startswith("ENV-07") else {})), dict(dung=k["dung"], co=im.size, ho=ho, tho=tho)
+    return ten, dict(type="sprite", file=f"{ten}.{DINH_DANG}", pxPerU=U, anchorUp=neo, **({"base": k["base"]} if "base" in k else {}), **({"state": k["state"]} if "state" in k else {})), dict(dung=k["dung"], co=im.size, ho=ho, tho=tho)
 
 # ---------------------------------------------------------------- phần B: vật liệu lát của thân tàu, 108 px mỗi u
 NEN = np.array((118, 110, 137), float); TONG = {"xac": NEN, "moc": NEN * 1.1, "bo": NEN * (.54, .564, .672), "keel": NEN * 1.02}      # xác thường, cụm mốc và The Keel, bờ đặc
