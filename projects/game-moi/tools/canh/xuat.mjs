@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { basePoint, PX_PER_U } from '../../greybox-web/src/render/anh.mjs';
-import { CANH, GOC, hinhGoc, PY, veSan } from './sinh.mjs';
+import { CANH, GOC, hinhGoc, NGOAI, PY, veSan } from './sinh.mjs';
 
 const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.meta.url))));
 const RA = join(GAME, 'greybox-web/anh/canh');
@@ -152,17 +152,12 @@ export async function xuat(ma) {
         if (l.children) await cli.lenh('layer.mergeGroup', { layer: l.id });
         rieng.push(`${hieu}-${rieng.length}`);
       }
-      const theoTen = async () => { const ra = new Map(); const d = (v) => { for (const l of v) { ra.set(l.name, l.id); d(l.children ?? []); } }; d(await xem()); return ra; };
+      // Chọn theo tên, khỏi hỏi lại cây lớp sau mỗi lần gộp: cảnh trăm lớp thì hỏi lại rất chậm.
       if (rieng.length > 1) {
-        const co = await theoTen();
-        await cli.lenh('layer.select', { layers: rieng.map((k) => co.get(k)) });
+        for (const [i, name] of rieng.entries()) await cli.lenh('layer.select', { name, mode: i ? 'add' : 'replace' });
         await cli.lenh('layer.mergeLayers', {});
       }
-      const co = await theoTen();
-      const id = rieng.map((k) => co.get(k)).find((v) => v !== undefined);
-      if (id === undefined) throw new Error(`${ma}: gộp món ${ds[0].name} hỏng`);
-      await cli.lenh('layer.setProps', { layer: id, name: hieu });
-      return hieu;
+      return rieng[0]; // gộp xong lớp mang tên lớp trên cùng
     };
     let soLop = 0;
     for (const g of cay) {
@@ -243,6 +238,7 @@ export async function xuat(ma) {
       rmSync(thu, { recursive: true, force: true });
       return { mon: 0, file: 0 };
     }
+    if (NGOAI[ma]?.thay) images[ds[0]].thay = NGOAI[ma].thay;
     ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
     writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma) ? { [khoaDung(ma)]: ds } : {} }, null, 1)}\n`);
     for (const t of readdirSync(thu)) if (/^[0-9a-f]{12}\.webp$/.test(t) && !dung.has(t)) rmSync(join(thu, t));

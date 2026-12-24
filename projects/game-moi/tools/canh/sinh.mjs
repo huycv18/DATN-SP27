@@ -83,8 +83,9 @@ function phongEmber(ma) {
 const SEED = 267;
 const VUNG = doc('greybox-web/anh/ui/tranh/map-vung.json').vung;
 const PXU_VUNG = PX_PER_U / 6;
-const NGOAI = {
-  'BEN-EMBER': { tam: [0, 36], co: 10, pxu: PX_PER_U },
+export const NGOAI = {
+  // thay: vật của map mà cảnh đã vẽ sẵn, game không vẽ nữa, va chạm vẫn còn.
+  'BEN-EMBER': { tam: [0, 36], co: 10, pxu: PX_PER_U, thay: ['LM-AIRLOCK', 'station-hull', 'EMBER-001', 'EMBER-002', 'EMBER-005', 'EMBER-006', 'EMBER-007', 'EMBER-008'] },
   ...Object.fromEntries(VUNG.map((v, i) => {
     const p = v.vong_u.flat().map((q) => basePoint(...q));
     const [x0, x1, y0, y1] = [0, 1].flatMap((j) => [Math.min(...p.map((q) => q[j])), Math.max(...p.map((q) => q[j]))]);

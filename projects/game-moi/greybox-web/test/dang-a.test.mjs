@@ -143,8 +143,10 @@ test('hình Demo: bảng ảnh thật đủ khóa cho map có hình dáng, vật
   assert.deepEqual(bao, []);
   const { ctx } = await the();
   ctx.events.emit('map:request', { layout: 'seed', seed: 7 });
+  const daVe = new Set(store.all('canh:wake').flatMap((e) => e.room.thay ?? []));
   for (const s of ctx.map.solids) {
     if (s.id === 'shatterline') continue; // vẽ bằng cụm
+    if (daVe.has(s.id)) continue; // cảnh PhotoCraft đã vẽ sẵn vật này
     assert.ok(store.find([s.id, s.group, s.kind], { box: s.shape !== 'circle' }), `${s.id} (${s.group ?? s.kind}) chưa có hình`);
   }
   for (const p of ctx.map.pockets) assert.ok(store.find([`pocket:${p.id}`]), p.id);
