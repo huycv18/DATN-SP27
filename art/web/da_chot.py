@@ -10,6 +10,9 @@ NHOM = [
     ("giao-dien", "Giao diện", [
         ("rong", "Chốt 01: Màn Cài đặt", "Khung nét phấn, nền Khoang liên lạc phóng to và làm tối.", U + "cai-dat/cai-dat-v5.png"),
         ("rong", "Chốt 02: Khung trò chuyện, Ingrid ở Xưởng", "Nền tối đi khi đang nói. Viền và vệt phấn trên người, mặt giữ sạch.", U + "hop-thoai/thoai-v4.png"),
+        ("rong", "Chốt 03: Menu chính", "Kho giữ Driftlife, tối dần từ trái, lồng ngang tên game. Font Space Grotesk.", U + "menu-chinh/menu-v6.png"),
+        ("", "Cài đặt, font Space Grotesk", "Cùng bản chốt 01, đổi font.", U + "cai-dat/cai-dat-v6.png"),
+        ("", "Khung trò chuyện, font Space Grotesk", "Cùng bản chốt 02, đổi font.", U + "hop-thoai/thoai-v5.png"),
         ("", "Cài đặt, năm thẻ", "", U + "cai-dat/cai-dat-cac-the-v5.png"),
         ("", "Khung trò chuyện, hai câu khác", "", U + "hop-thoai/thoai-trang-thai-v4.png"),
     ]),
@@ -54,6 +57,7 @@ NHOM = [
     ]),
 ]
 CHUA = [
+    ("Font giao diện", "Huy chốt: Montserrat. Đã vẽ: Space Grotesk"),
     ("Cài đặt: thẻ Hình ảnh, mục Ngôn ngữ", "GDD: chưa có. Đã vẽ: có"),
     ("Màu phe The Wardens", "GDD: trắng xương. Đã vẽ: tông tối xanh tím, nhấn lục"),
     ("Áo Maro lúc cải trang", "GDD: xám. Đã vẽ: mận chín"),
