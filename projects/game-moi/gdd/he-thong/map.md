@@ -701,38 +701,38 @@ Thứ tự ghi đè khi một số có nhiều nguồn: gốc, chương, khu, ph
 
 ### 3.11 Vùng, hẻm và ngách của Vành đai ngoài
 
-Tên tiếng Anh là tên hiện trên map, chú thích tiếng Việt nằm nhỏ bên dưới (Lead 2026-12-24). Mọi tên là [TẠM].
+Tên tiếng Anh là tên hiện trên map, bên dưới là một câu tiếng Việt nhỏ tả nơi đó trông thế nào, không ghi công dụng hay đường đi (Lead 2026-12-24). Mọi tên là [TẠM].
 
 | Loại | Tên trong tài liệu | Tên tiếng Anh | Chú thích |
 |---|---|---|---|
-| Vùng | Vũng Neo | Mooring Basin | Khu đầu tiên sau khi rời trạm |
-| Vùng | Vịnh Cinder | Cinder Bay | Từ đây rẽ bắc hoặc nam |
-| Vùng | Bãi Xẻ | Wrecker's Reach | Bãi xác tàu phía bắc |
-| Vùng | Lạch Dài | Long Channel | Đường vòng phía nam |
-| Vùng | Vực Trống | The Great Hollow | Khoảng trống lớn nhất map |
-| Vùng | Ngón Bắc | North Spur | Ngõ cụt nhiều đá |
-| Vùng | Mũi Đông | East Point | Cuối map, sát Shatterline |
-| Vùng | Móc Nam | South Hook | Ngõ cụt nguy hiểm |
-| Hẻm | Hẻm Sống Tàu | Keel Pass | Lối hẹp lên Wrecker's Reach |
-| Hẻm | Cổ Gãy | Broken Neck | Lối bắc sang khu Xa |
-| Hẻm | Khe Đuôi | Stern Gap | Lối nam sang khu Xa |
-| Hẻm | Hẻm Đôi Thân | Twin Hull Alley | Đường tắt xuống phía nam |
-| Ngách | Túi Phao | Buoy Pocket | Có hòm kỹ thuật |
-| Ngách | Hốc Cánh Gãy | Snapped Wing | Có quặng sắt |
-| Ngách | Khoang Kẹt | Jammed Bay | Có Oxygen Cache |
-| Ngách | Bụng Tàu | Keel Belly | Đường tắt xuyên bụng tàu |
-| Ngách | Boong Dưới | Lower Deck | Có hòm kỹ thuật và tấm vỏ |
-| Ngách | Tháp Nghiêng | Leaning Mast | Có Oxygen Cache |
-| Ngách | Mắt Đá | Stone Eye | Có băng |
-| Ngách | Hang Sáng | Glow Cavern | Ổ Arc Eel |
-| Ngách | Đuôi Móc | Hook's Tail | Có tấm vỏ lớn, coi chừng điện |
-| Ngách | Khe Rạn | Shatter Gap | Có Oxygen Cache |
-| Cụm mốc | Tháp Đôi | Twin Spires | Hai tháp cụt, bay lọt ở giữa |
-| Cụm mốc | Thân Tàu Dài | Long Hull | Thân tàu dài 80 u |
-| Cụm mốc | Bãi Tàu Vỡ | Broken Yard | Cụm nhiều hòm nhất |
-| Cụm mốc | Vương Miện Đá | Stone Crown | Mỏ quặng lớn nhất |
-| Cụm mốc | Kho Lạnh | Cold Vault | Khe giữa hai thân tàu, có điện |
-| Xác lớn | Sống Tàu | The Keel | Xác tàu lớn nhất map |
+| Vùng | Vũng Neo | Mooring Basin | Vùng trời rộng quanh trạm Ember, chỉ có vài mảnh vỏ tàu trôi chậm. |
+| Vùng | Vịnh Cinder | Cinder Bay | Vịnh tròn kẹp giữa các bờ xác tàu, nơi trạm Cinder mắc lại. |
+| Vùng | Bãi Xẻ | Wrecker's Reach | Bãi xác tàu rộng, thân tàu gãy nằm nghiêng ngả quanh một vỏ tàu lớn. |
+| Vùng | Lạch Dài | Long Channel | Lạch dài uốn cong, một bên là thân tàu dựng như bức tường. |
+| Vùng | Vực Trống | The Great Hollow | Khoảng không mênh mông, đứng giữa không thấy bờ, quanh rìa là những cụm đá lớn. |
+| Vùng | Ngón Bắc | North Spur | Nhánh cụt ăn sâu về phía bắc, đá trôi dày thành từng cụm. |
+| Vùng | Mũi Đông | East Point | Mũi cuối cùng của bãi vỡ, đối diện bức tường mảnh vỡ Shatterline. |
+| Vùng | Móc Nam | South Hook | Vùng cong như lưỡi câu, tối và lạnh, cáp đứt còn phóng tia điện. |
+| Hẻm | Hẻm Sống Tàu | Keel Pass | Khe hẹp len giữa mạn The Keel và bờ xác tàu. |
+| Hẻm | Cổ Gãy | Broken Neck | Khe giữa hai đoạn thân tàu gãy rời. |
+| Hẻm | Khe Đuôi | Stern Gap | Khe hở phía sau đuôi The Keel. |
+| Hẻm | Hẻm Đôi Thân | Twin Hull Alley | Lối hẹp chạy giữa hai thân tàu nằm sát nhau. |
+| Ngách | Túi Phao | Buoy Pocket | Hốc nhỏ có chiếc phao cũ, đèn vàng vẫn chớp chậm. |
+| Ngách | Hốc Cánh Gãy | Snapped Wing | Hốc nằm sau một mảnh cánh tàu gãy sơn cam. |
+| Ngách | Khoang Kẹt | Jammed Bay | Khoang tàu kẹt cửa, ánh đèn bên trong hắt ra qua khe hở. |
+| Ngách | Bụng Tàu | Keel Belly | Lòng rỗng của The Keel, tối và chật, hai đầu thủng thông ra ngoài. |
+| Ngách | Boong Dưới | Lower Deck | Boong dưới của một con tàu vỡ, dây đèn đứt treo lơ lửng. |
+| Ngách | Tháp Nghiêng | Leaning Mast | Tháp ăng ten đổ nghiêng, vắt ngang một hốc xác tàu. |
+| Ngách | Mắt Đá | Stone Eye | Hang tròn như con mắt, trong khe đá có quặng phát sáng. |
+| Ngách | Hang Sáng | Glow Cavern | Hang tối sáng lên ánh xanh của bầy Arc Eel trú bên trong. |
+| Ngách | Đuôi Móc | Hook's Tail | Hốc ở cuối South Hook, cáp chập điện lóe sáng liên tục. |
+| Ngách | Khe Rạn | Shatter Gap | Khe nứt sát Shatterline, có vệt sáng rò qua từ phía bên kia. |
+| Cụm mốc | Tháp Đôi | Twin Spires | Hai tháp tàu cụt đứng đối nhau như một cái cổng. |
+| Cụm mốc | Thân Tàu Dài | Long Hull | Thân tàu hẹp và dài, nằm thẳng như một bức vách. |
+| Cụm mốc | Bãi Tàu Vỡ | Broken Yard | Vỏ tàu lớn vỡ toang, hòm kỹ thuật văng khắp xung quanh. |
+| Cụm mốc | Vương Miện Đá | Stone Crown | Mũi tàu cắm giữa chùm đá lớn, nhìn như chiếc vương miện. |
+| Cụm mốc | Kho Lạnh | Cold Vault | Hai thân tàu đóng băng nằm song song, cáp điện chập chờn ở khe giữa. |
+| Xác lớn | Sống Tàu | The Keel | Xác tàu lớn nhất ở đây, nằm chéo và đã rỗng ruột. |
 
 Mọi số trong mục này là PROPOSED, đo bằng script trên `ban-giao/art/map-dang-a.json`.
 
