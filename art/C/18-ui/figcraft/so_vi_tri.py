@@ -21,8 +21,8 @@ KHOI = {("hud-dang-bay", "UI-30-HUD-bình-thường"): {"Cột Oxy, nắp trên"
         ("tram-bam-chon", "UI-10-Trạm-hết-việc-trong-ngày"): {"Tên trạm": (60, 36, 330, 60), "Nút Sổ tay": (1110, 34, 170, 62), "Nút Menu": (1674, 34, 194, 62), "Thẻ mục tiêu, góc phải trên": (1810, 110, 60, 50)},
         ("cang-gio-ban", "UI-40-HUD-cảng-máy-kẹt-cuối-phiên"): {"Tàu dock 2": (1260, 170, 170, 130), "Tàu dock 3": (1290, 500, 170, 140)},
         ("cang-gio-ban", "UI-40-HUD-cảng-đang-bán"): {"Vách góc trên": (1100, 0, 160, 200), "Vách trái": (300, 540, 160, 120), "Tàu dock 1": (790, 160, 180, 140), "Bình làm mát": (430, 540, 90, 116), "Chữ Quầy": (680, 534, 70, 30), "Ô cất": (866, 700, 104, 104)}}
-# HUD cảng: ux-tung-man.md U2.11, (trái, trên, phải, dưới). None là cạnh co theo nội dung. Phiên hướng dẫn ẩn hai dòng của bảng máy nên bảng thấp hơn
-U211 = {"Menu còn lại": (96, None, 262, 1026), "Giờ còn lại": (840, 54, 1080, 110), "Tally phiên": (None, 54, 1824, 110), "Dòng gợi ý": (None, 970, None, 1026), "Bảng máy": (286, 880, 600, 1026)}
+# HUD cảng: ux-tung-man.md U2.11, (trái, trên, phải, dưới). None là cạnh co theo nội dung. Phiên hướng dẫn ẩn hai dòng của bảng máy nên bảng thấp hơn, ô giờ thường chỉ một hàng, ô Tally nới trái tới 1380
+U211 = {"Menu còn lại": (96, None, 262, 1026), "Giờ còn lại": (96, 54, 340, 150), "Tally phiên": (None, 54, 1824, 110), "Dòng gợi ý": (None, 970, None, 1026), "Bảng máy": (286, 880, 600, 1026)}
 def cang():
     """So các ô HUD cảng trong file FigCraft với tọa độ U2.11."""
     from soat import lenh
@@ -31,7 +31,7 @@ def cang():
         if not t.startswith(("UI-40", "UI-46")): continue
         print("##", t)
         for o in next(c for c in lenh(v, ("page.select", dict(id=p)), ("node.get", dict(id=i, depth=2)))[1]["children"] if c["name"] == "HUD")["children"]:
-            that = o["x"], o["y"], o["x"] + o["width"], o["y"] + o["height"]; lech = [round(a - b) for a, b in zip(that, U211[o["name"]]) if b is not None and not (o["name"] == "Bảng máy" and b == 880 and o["height"] < 100)]; dat = max(map(abs, lech)) <= 8; xau += not dat; n += 1; print(f"  {'ĐẠT' if dat else 'LỆCH'} {o['name']}: {[round(a) for a in that]}, lệch {lech}")
+            that = o["x"], o["y"], o["x"] + o["width"], o["y"] + o["height"]; lech = [round(a - b) for a, b in zip(that, U211[o["name"]]) if b is not None and not (o["name"] in ("Bảng máy", "Giờ còn lại") and o["height"] < 90 and b in (880, 340, 150))]; dat = max(map(abs, lech)) <= 8 and (o["name"] != "Tally phiên" or that[0] >= 1380); xau += not dat; n += 1; print(f"  {'ĐẠT' if dat else 'LỆCH'} {o['name']}: {[round(a) for a in that]}, lệch {lech}")
     print(n, "ô,", xau, "ô cần xem")
 def net(im): a = np.asarray(im.convert("L"), float); return np.hypot(sobel(a, 0), sobel(a, 1))
 def do(mau, vung):

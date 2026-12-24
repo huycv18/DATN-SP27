@@ -144,22 +144,15 @@ def file():
         x, y, w, h = cho[d["file"]]; goc, sua, con = dung(d); assert goc.size == (w, h); goc_.paste(goc, (x, y)); sua_.paste(sua, (x, y)); A = np.asarray(sua.getchannel("A")) > 128; yy, xx = np.nonzero(A); cx, cy = x + int(xx.mean()), y + int(yy.mean())
         o = Image.new("RGBA", (29, 29)); q = ImageDraw.Draw(o); q.line((0, 14, 28, 14), "#FF8A00", 3); q.line((14, 0, 14, 28), "#FF8A00", 3); e = Image.new("RGBA", (200, 34)); ImageDraw.Draw(e).text((0, 0), d["ten"], "#F2EEFF", chu(24, 700))
         neo += [{"ten": f"Điểm neo {d['ten']}", "anh": o, "x": cx - 14, "y": cy - 14}, {"ten": f"Tên dáng {d['ten']}", "anh": e, "x": x, "y": y - 32}]
-        dat = lambda v: {**v, "con": [dat(q) for q in v["con"]], **({"noi": f"{d['ten']}/{v['noi']}"} if "noi" in v else {})} if "con" in v else {**v, "x": x, "y": y}
+        dat = lambda v: {**v, "con": [dat(q) for q in v["con"]], **({"noi": f"{d['ten']}/{v['noi']}"} if "noi" in v else {})} if "con" in v else {**v, "x": x + v.get("x", 0), "y": y + v.get("y", 0)}
         r = 1.2 * X; q = Image.new("L", (w + 20, h + 20)); q.paste(sua.getchannel("A"), (10, 10)); al = np.clip(r + .5 - nd.distance_transform_edt(np.asarray(q) < 128), 0, 1); vien = {"ten": "Hiệu ứng", "hien": False, "con": [{"ten": "Viền sáng trong game", "anh": F.lop(np.array(VIEN), al), "x": x - 10, "y": y - 10}]}
         cay.append({"ten": d["ten"], "con": [*[dat(v) for v in con], vien, dat({"ten": "Hình gốc", "anh": goc, "khoa": True, "hien": False})]}); print("  tách xong", d["ten"])
     return co, [{"ten": "Ghi chú", "hien": False, "con": [{"ten": "Mã, cỡ, màu", "anh": ghi}, *neo]}, *cay], goc_, sua_, cho
 
 
 def lo_thung(cay, co, cho):
-    """Dời từng bộ phận (kèm phần khuất của nó) 12 px theo tám hướng, đếm điểm trong suốt bị thủng giữa hình."""
-    goc0 = lambda v: {**v, "con": [goc0(q) for q in v["con"]]} if "con" in v else {**v, "x": 0, "y": 0}; xau = []
-    for d, nhom in zip(DANG, cay[1:]):
-        x, y, w, h = cho[d["file"]]; bp = {}
-        for c in nhom["con"]:
-            if "noi" in c: bp[c["noi"]] = bp.get(c["noi"], np.zeros((h, w), bool)) | (np.asarray(F.ghep([{**c, "con": [goc0(v) for v in c["con"]]}], (w, h)).getchannel("A")) > 128)
-        gop = lambda k=None, dx=0, dy=0: np.any([nd.shift(q, (dy, dx), order=0) if t == k else q for t, q in bp.items()], 0); ruot = F.xa(gop()) > 18      # cách mép hình hơn quãng dời thì dời bộ phận nào cũng phải còn hình phía sau
-        xau += [(max(int((ruot & ~gop(k, i, j)).sum()) for i, j in ((12, 0), (-12, 0), (0, 12), (0, -12), (8, 8), (8, -8), (-8, 8), (-8, -8))), k) for k in bp]
-    return sorted(xau, reverse=True)
+    """Dời từng bộ phận 12 px theo tám hướng, đếm điểm thủng giữa hình của từng dáng."""
+    return sorted((v for d, nhom in zip(DANG, cay[1:]) for x, y, w, h in [cho[d["file"]]] for v in F.thung([F.doi_goc(c, -x, -y) for c in nhom["con"] if "noi" in c], (w, h))), reverse=True)
 
 
 def soi(co, cay, cho, goc):

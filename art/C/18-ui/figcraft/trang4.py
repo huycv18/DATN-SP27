@@ -74,17 +74,15 @@ def khoi(S):
         # HUD mép màn: .ui-tam
         h = khung(K, f, "HUD", 0, 0, 1920, 1080)
         def tam(ten, w, hh, x=None, phai=None, y=None, duoi=None): x = x if x is not None else phai - w; y = y if y is not None else duoi - hh; g = khung(K, h, ten, x, y, w, hh); S.ban("Khung phụ nhỏ", g, 0, 0, w, hh, "Khung"); return g
-        def dong_so(ten, chinh, mau, them, w0, phai):
-            """Một hàng cao 56: số chính nằm bên phải, chữ thêm nối sang trái nên ô nới sang trái."""
-            so_ = rong(chinh, "Tên khung", 700) + 6; w = max(w0, so_ + sum(rong(c, k) + 30 for c, _, k in them) + 54); g = tam(ten, w, 56, phai=phai, y=54); x = w - 26 - so_ if them or w > w0 else (w - so_) / 2; S.chu(g, chinh, "Tên khung", mau, x=x, y=7, w=so_, can="right" if them else "center", fontWeight=700, lineHeight="140%")
-            for c, m, k in them: x -= rong(c, k) + 30; S.chu(g, c, k, m, x=x + 6, y=12.6)
-        dong_so("Giờ còn lại", gio, "Nguy" if gap else "Chữ sáng", [("Ngừng nhận tàu", "Chữ sáng", "Chữ")] if gap else [], 240, 1080); dong_so("Tally phiên", f"Tally {tally}", "Chữ sáng", [(c, m, k) for c, m, k in ((cong, "Đủ", "Chữ đậm"), (cho, "Cảnh báo", "Chữ vừa")) if c], 0, 1824)
+        w = 244 if gap else 194; g = tam("Giờ còn lại", w, 96 if gap else 56, x=96, y=54); S.chu(g, gio, "Tên khung", "Nguy" if gap else "Chữ sáng", x=26, y=7, w=w - 40, fontWeight=700, lineHeight="140%"); gap and S.chu(g, "Ngừng nhận tàu", x=26, y=49, w=w - 40)
+        them = [(c, m, k) for c, m, k in ((cong, "Đủ", "Chữ đậm"), (cho, "Cảnh báo", "Chữ vừa")) if c]; so_ = rong(f"Tally {tally}", "Tên khung", 700) + 6; w = so_ + sum(rong(c, k) + 30 for c, _, k in them) + 54; g = tam("Tally phiên", w, 56, phai=1824, y=54); x = w - 26 - so_ if them else (w - so_) / 2; S.chu(g, f"Tally {tally}", "Tên khung", x=x, y=7, w=so_, can="right" if them else "center", fontWeight=700, lineHeight="140%")      # chữ thêm nối sang trái, cùng hàng
+        for c, m, k in them: x -= rong(c, k) + 30; S.chu(g, c, k, m, x=x + 6, y=12.6)
         # bảng máy, ngoài sàn
         ds = [None] + ([] if huong_dan else [("Nhiệt", nhiet[1], 60), ("Chất thải", thai[1], 70)]) + ["cho"]; hb = 28 + 29.5 * len(ds); g = tam("Bảng máy", 314, hb, x=286, duoi=1026); mt = "Nguy" if xau else "Cảnh báo" if "nóng" in may else "Chữ sáng"
         for i, d in enumerate(ds):
             y = 14 + 29.5 * (i + .5)
             if d is None: c20(g, "Fabricator", 14, y, dam=700); c20(g, may, 112, y, mt, 500, w=188, can="right")
-            elif d == "cho": c20(g, "Chờ chế", 14, y, "Chữ sáng phụ"); [S.ban(f"Icon/{q}", g, 118 + 34 * j, y - 15, 30, 30, f"Chờ chế: {q}") for j, q in enumerate(hang_)] or c20(g, "Không có", 128, y, "Chữ sáng phụ", w=172, can="right")
+            elif d == "cho": c20(g, "Chờ chế", 14, y, "Chữ sáng phụ"); [S.ban(f"Icon/{q}", g, 118 + 34 * j, y - 15, 30, 30, f"Chờ chế: {q}") for j, q in enumerate(hang_)]
             else: t, v, ng = d; m = "Nguy" if v >= 100 else "Cảnh báo" if v >= ng else "Chữ sáng"; c20(g, t, 14, y, "Chữ sáng phụ"); [K("node.create", type="rectangle", x=118, y=y - 6, width=max(1, w), height=12, parent=g, name=f"{n} {t.lower()}", select=False, props=dict(fill={"$var": c}, cornerRadius=3)) for n, w, c in (("Rãnh", 84, "Viền"), ("Mức", .84 * v, m))]; c20(g, f"{v}/100", 206, y, m, w=94, can="right")
         w = 166; g = tam("Menu còn lại", w, 32 + 56 * len(menu), x=96, duoi=1026)
         for i, (t, n, het) in enumerate(menu): q = khung(K, g, f"Còn lại: {t}", 16, 16 + 56 * i, w - 34, 56, opacity=.5 if het else 1); S.ban(f"Icon/{t}", q, 0, 7, 42, 42, "Icon"); S.chu(q, n, "Tiêu đề khối", x=0, y=12, w=w - 34, can="right", fontWeight=700)
