@@ -798,7 +798,7 @@ Trên The Keel hay có Driftmoth ở gần, nên rêu DEC-023 dày ở đây đ�
 
 ## 6. Station Cinder, phần còn lại
 
-Kích thước ở `map.md` 6.5. Đồ có va chạm đứng sát vách bắc hoặc nam, sâu tối đa 0,7 u. Bản tọa độ cuối do gd-world ghi vào dữ liệu map sau khi Art chốt bố trí. Món nhặt được và Beacon giữ tròn 1,2 u trống.
+Kích thước ở `map.md` 6.5. Trong Cinder, cửa ra ở vách tây trông ra Cinder Bay, tức hướng nam của map ngoài. Vậy vách nam trông về phía The Keel, vách bắc về phía Mooring Basin, vách đông về phía Jammed Bay. Đồ có va chạm đứng sát vách bắc hoặc nam, sâu tối đa 0,7 u. Bản tọa độ cuối do gd-world ghi vào dữ liệu map sau khi Art chốt bố trí. Món nhặt được và Beacon giữ tròn 1,2 u trống.
 
 Mức công nghệ của từng phòng. "Còn sáng" là số màn, đoạn LED và đèn báo chưa chết hẳn:
 
@@ -823,6 +823,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** hơi rò DEC-031 dưới khe D2, theo nhịp thở chậm.
 - **Ánh sáng:** trụ nguồn D1 sáng nhất. Đèn khẩn DEC-085 trên D2.
 - **Chỗ để trống:** y từ 3 đến 9, trước D1 sâu 3 u, trước D2 sâu 3 u, quanh Beacon (34, 4) và hòm (37, 9,5).
+- **Ngoài vách:** Bắc: nóc phòng ngủ đông C5, x từ 26 đến 40, qua khe cửa D1 hắt ra ánh yếu. Trên đoạn x từ 24 đến 26 là khối vách sập C4. Đông: vách khoang máy C6 sau cửa D2, ống to của CUM-31 xuyên qua. Chỉ thấy nóc, không thấy Scrapmaw. Nam: vỏ ngoài Cinder dày 1,5 u, rồi bờ xác tàu phía The Keel. Tây: hành lang chạy tiếp, nửa đầu C2.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -842,6 +843,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** hơi lạnh là là từ buồng Ingrid.
 - **Ánh sáng:** xanh ngọc của buồng Ingrid là nguồn chính. Buồng tắt nằm trong tối. Ánh lam lọt qua khe C4.
 - **Chỗ để trống:** đường kéo từ (16, 15) tới lối nối x từ 10 đến 13, rộng 3 u.
+- **Ngoài vách:** Bắc: vỏ ngoài Cinder, dàn tản nhiệt của máy giữ lạnh CUM-35 bám băng, rồi mạn Cradle và khoảng trời phía Mooring Basin. Đông: khối vách sập C4, qua khe nứt lọt ánh buồng của Linh, sau đó là nóc C5. Nam: hành lang C2 qua lối nối, hai bên lối là nóc hành lang và máng cáp trần. Tây: khoang chứa đồ đã sập cạnh cửa khí (phần đặc, x từ 0 đến 8), rồi vỏ ngoài.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -861,6 +863,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** bụi rơi mỗi 8 giây.
 - **Ánh sáng:** khe nứt sáng xanh ngọc từ buồng Linh.
 - **Chỗ để trống:** khe nứt phải nhìn thông.
+- **Ngoài vách:** Bắc: vỏ ngoài Cinder lõm vào, mảnh trần thò ra ngoài. Đông: phòng C5, chỉ lọt ánh qua khe nứt. Nam: nóc hành lang C2. Tây: phòng C3.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -878,6 +881,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** sương lạnh sát sàn.
 - **Ánh sáng:** xanh ngọc quanh buồng Linh (36, 19). Phần còn lại lam tối.
 - **Chỗ để trống:** đường kéo từ (36, 19) tới D1, rộng 3 u. Hòm (38, 14,5).
+- **Ngoài vách:** Bắc: vỏ ngoài Cinder, dàn tản nhiệt đóng băng của CUM-41, rồi mạn Cradle và khoảng trời phía Mooring Basin. Đông: khoang máy phụ đã sập (phần đặc, x từ 40 đến 56): bình làm mát, mặt sau của tua bin, ống bám băng. Nam: hành lang C2 qua cửa D1, hai bên là nóc hành lang. Tây: khối vách sập C4, rồi nóc C3.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -897,6 +901,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** hơi rò DEC-031 ở vách nam, ngoài tầm quét.
 - **Ánh sáng:** hổ phách từ lõi, tia Cáp chập, một DEC-085 trên cửa sang C7.
 - **Chỗ để trống:** cả lòng phòng. LED và màn trong phòng này không dùng đỏ, vàng, và mờ hơn mọi vùng báo đòn. Chi tiết sàn trong tròn 4 u quanh lõi phải mờ hơn vùng báo đòn. Ba điểm neo không bị ống hay cáp che.
+- **Ngoài vách:** Bắc: khoang máy phụ đã sập (phần đặc, y từ 12 đến 24): thân sau của tua bin, bình làm mát, ống to chạy xuống phòng. Đông: khoang lái C7, chỉ thấy nóc tới khi hạ Scrapmaw. Ống làm mát của CUM-47 xuyên qua vách. Nam: vỏ ngoài Cinder dày 1,5 u, cửa xả nhiệt, rồi bờ xác tàu phía The Keel. Tây: hành lang C2 qua cửa D2, hai bên cửa là khoang kỹ thuật.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -918,6 +923,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Dòng chảy:** đèn chờ trên máy liên lạc nhấp nháy đều.
 - **Ánh sáng:** vệt DEC-086 từ cửa sổ, chéo qua bàn lái. Màn hình chờ và holo sáng yếu.
 - **Chỗ để trống:** quanh khe V1 (58, 13), M3 (60, 18), hòm (62, 21), Beacon (60, 4). Cửa sang C6, y từ 8,5 đến 11,5.
+- **Ngoài vách:** Bắc: vỏ ngoài mũi trạm, ăng ten gãy, rồi mạn Cradle. Đông: cửa kính DEC-099, ngoài kính là bờ xác tàu phía Jammed Bay, xa hơn là lưng The Keel. Nam: vỏ ngoài mũi trạm, đèn hiệu chết, rồi vực L4. Tây: nửa dưới là khoang máy C6, nửa trên là khoang máy phụ đã sập.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -971,6 +977,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** hơi lạnh từ buồng vừa mở. Quạt DEC-105 quay, vạch nhịp tim chạy trên màn.
 - **Ánh sáng:** viền LED và màn nhịp tim lam nhạt quanh các buồng là chỗ sáng nhất. Ánh cam vách, vệt cửa sổ DEC-086.
 - **Chỗ để trống:** phần sàn trước hàng buồng, x từ -6,35 đến -4,4, y từ 7,7 đến 9,05. Chỗ đặt hai buồng kéo về theo tranh bản đã sửa.
+- **Ngoài vách:** Bắc: vỏ ngoài, tấm pin bên trái trên giàn đỡ, bên dưới là mạn Cradle. Đông: nóc KH05, khe giữa hai phòng chạy ống dịch và máng cáp. Nam: nóc Trung tâm, bên trái cửa là khoang kỹ thuật. Tây: vỏ ngoài có cửa bảo trì, giàn đỡ dốc xuống KH13, bên dưới là mạn Cradle. Đây là mép tranh phải nới thêm.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -989,6 +996,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** hơi phụt DEC-031 khi cửa vừa chạy.
 - **Ánh sáng:** vòng cửa sáng trắng là chỗ sáng nhất, đèn vách cam yếu hơn.
 - **Chỗ để trống:** lối thẳng rộng 1,4 u từ cửa trong tới vòng cửa, y từ 3,15 đến 5.
+- **Ngoài vách:** Bắc: vỏ ngoài, nóc KH05 ở góc tây bắc, bên dưới là mạn Cradle. Đông: qua vòng cửa là bến: vạch LED, đèn trắng của Corridor. Nam: nóc KH03, khe giữa hai phòng chạy ống nạp Oxy. Tây: nóc Trung tâm.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -1008,6 +1016,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** tay máy DEC-107 chạy ngang chậm, thỉnh thoảng dừng ở một ngăn.
 - **Ánh sáng:** LED từng ngăn kệ là chỗ sáng nhất, màn tồn kho lam nhạt.
 - **Chỗ để trống:** trước kệ 1,5 u, từ cửa vào tới kệ.
+- **Ngoài vách:** Bắc: nóc KH02, khe giữa hai phòng chạy ống nạp Oxy. Đông: vỏ ngoài, xa hơn là bến và cẩu dỡ hàng, máng kín từ thang nâng CUM-05 chui vào vách kho. Nam: nóc Cảng, cửa dock 1 và càng neo, xa hơn là tàu đang đậu nếu có. Tây: nóc Trung tâm.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -1026,6 +1035,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** lúc hỏng cả phòng rung nhẹ. Đã sửa thì tời thỉnh thoảng nhích một nấc.
 - **Ánh sáng:** DEC-085 lúc hỏng. Đã sửa thì màn lực kéo và LED quanh tời là chỗ sáng nhất.
 - **Chỗ để trống:** vòng đi quanh tời theo tranh, chỗ hẹp nhất 0,9 u.
+- **Ngoài vách:** Bắc: nóc Trung tâm. Đông: nóc KH06, khe giữa hai phòng chạy cáp điện. Nam: vỏ ngoài, ô kính tròn, dây neo căng xuống mạn Cradle bên dưới. Đây là mép tranh phải nới thêm. Tây: giàn đỡ, loa phụt của KH13 ở góc tây bắc, bên dưới là mạn Cradle.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -1044,6 +1054,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** vạch sóng chạy trên màn.
 - **Ánh sáng:** vách màn lam nhạt đối với LED cam ấm của quầy Shop.
 - **Chỗ để trống:** lối giữa quầy và bàn máy, rộng ít nhất 1,5 u.
+- **Ngoài vách:** Bắc: nóc Trung tâm, cổ nối sang Cảng ở góc đông bắc. Đông: nóc Cảng và khoang máy của Cảng. Nam: chảo ăng ten có bó cáp nối về CUM-71, tấm pin thứ ba, bên dưới là mạn Cradle. Tây: nóc KH04, khe giữa hai phòng chạy cáp điện.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -1064,6 +1075,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Ánh sáng:** màn đơn hàng và LED quầy là chỗ sáng nhất, đèn vách cam, thêm ánh màu của tàu đang đậu.
 - **Lưu ý:** phòng xoay 45 độ nên cụm ghi theo dock, không ghi tọa độ. Vị trí máy và dock giữ đúng tranh trạm. Sàn dài 7,1 u, rộng 2,9 u.
 - **Chỗ để trống:** toàn bộ đường người đi trong Giờ giao thương: quanh máy, quầy và ba cửa neo. Phòng này không thêm vật có va chạm. Các món trên đặt phẳng hoặc nằm ngoài sàn đi được, trong hốc vách.
+- **Ngoài vách:** (phòng xoay 45 độ nên tính theo màn: bắc là trên, đông là phải, nam là dưới, tây là trái) Bắc: cửa dock 1 và tàu đang đậu, bên trái là nóc KH03. Không có tàu thì thấy càng neo mở và đèn hiệu. Đông: cửa dock 2, càng neo, khoảng trời có đèn dẫn tàu. Nam: cửa dock 3 và tàu đang đậu, xa hơn là tấm pin. Tây: hành lang nối về Trung tâm, bên trái là nóc KH06.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -1086,6 +1098,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Dòng chảy:** hơi lạnh ở vách thủng lúc hỏng. Hơi ấm quanh khối đã chạy.
 - **Ánh sáng:** tối, chỉ động cơ và khối đã xong phát sáng. Càng về cuối game càng sáng.
 - **Chỗ để trống:** trước năm khối 1,5 u, theo phần sàn đi được của tranh.
+- **Ngoài vách:** Bắc: vỏ ngoài vách thủng, thấy mạn Cradle qua lỗ, nóc KH01 ở góc đông bắc. Đã sửa thì lỗ được vá. Đông: nóc Trung tâm. Nam: vỏ ngoài, giàn đỡ, nóc KH04 ở góc đông nam. Tây: ba loa phụt chĩa ra ngoài, bên dưới là vực L4 và mạn Cradle. Đây là mép tranh phải nới thêm.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
