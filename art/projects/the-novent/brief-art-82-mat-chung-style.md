@@ -126,3 +126,5 @@ Làm theo thứ tự, **xong tờ nào nhắn quản lý tờ đó**:
 - Thân, trang phục, nhãn chữ, bố cục tờ giữ nguyên điểm ảnh. Tên file tăng số bản, không ghi đè.
 - Daskel không có mặt, bỏ qua. Không sửa trang web, quản lý đổi đường dẫn sau.
 - Không commit, không chạy lệnh Photoshop.
+
+**Đợt 4, sau đợt 3:** các hình khác trên trang Concept Art có mặt: `nguoi/chinh/dang-ingrid-v6`, `dang-linh-v6` (ghép lại từ hình thân mới, không sinh), `nguoi/nam-buong-ingrid-linh`, `nhan-vat/dang-cam-do-hai-nguoi`, `nhan-vat/thao-tac-co-op`, `trang-bi-mac/viet-bac-0-1`, `trang-bi-mac/niamh-bac-0-1`. Mặt nhỏ dưới 60 px hoặc bị mũ che thì chỉ sửa màu tóc và nét nếu thấy lệch.

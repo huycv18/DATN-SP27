@@ -56,3 +56,9 @@ psd/sau-canh-nhan-vat.psd, <cảnh>-nhan-vat.png, tờ sau-canh-nhan-vat.png. Ch
 - python -X utf8 -I psd/gon/tile.py. Ra psd/sau-canh-ti-le.psd, <cảnh>-ti-le.png (ô 1900 x 1900), sau-canh-ti-le.png.
 - 1 u = 560 px, hệ số cảnh đúng bảng 5b, đầu mới. Vạt sàn cảnh 1 được nối dài sang phải.
 - Còn lại: cảnh 1 giữa chân đá và vạt sàn vẫn có khe trắng mảnh. Chưa mở bằng Photoshop.
+
+## Phần 5c: bộ theo-keo
+
+- python -X utf8 -I psd/gon/keo.py. Ra psd/sau-canh-theo-keo.psd, sau-canh-theo-keo.png, sáu <cảnh>-theo-keo.png.
+- Khung 6548 x 4928, chiều cao người và chỗ đứng lấy đúng khung bao trong bản người dùng kéo, bối cảnh giữ cỡ gốc.
+- Cảnh 1: vạt sàn nối dài và lót thêm mảng sàn phẳng dưới chân đá (lớp Vá sàn), nhẵn hơn phần vẽ tay. Chưa mở bằng Photoshop.
