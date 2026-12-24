@@ -20,6 +20,8 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 | `CreatureDefinition.csv` | Nối một loài với các hồ sơ bên dưới. `AttackSetID` trống là loài không có đòn | |
 | `CreatureMovement.csv` | Tốc độ, gia tốc, xoay của 4 loài và Scrapmaw pha 2 | |
 | `AIProfile.csv` | Phát hiện, đuổi, bỏ đuổi, chạy trốn | `AggroTrigger`: `None`, `OnSight`, `OnDamaged`. `DisengageFrom`: `Target` (cách người chơi), `Anchor` (cách điểm neo). `PatrolRadius` |
+| `CreatureSlow.csv` | Hệ số tốc độ khi trúng đòn, yếu máu, bị kéo. Các hệ số nhân nhau, có sàn. Đổi mô phỏng | bảng mới (đợt 26), chưa vào registry |
+| `FloatProfile.csv`, `FloatRule.csv` | Trôi và dập dềnh của từng loại vật, luật chung. Chỉ là hình, trừ `DropSpeed` và `DropDriftTime` | bảng mới (đợt 26), chưa vào registry |
 | `PopulationProfile.csv` | Đàn và báo động đàn. Số con ở `CreatureStats.csv` | |
 | `AttackPattern.csv`, `AttackSet.csv` | Đòn của 4 loài và Scrapmaw, và bộ đòn | |
 | `HitReaction.csv` | Người chơi trúng đòn: đẩy lùi, mất điều khiển, miễn sát thương, thao tác bị ngắt | |

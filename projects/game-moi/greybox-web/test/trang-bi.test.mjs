@@ -352,6 +352,19 @@ test('phế liệu rời bấm E là vào Cargo, đầy kg thì nằm nguyên', 
   assert.deepEqual(motPhan.drops[0].stack, { itemId: 'RES-101', qty: 1 });
 });
 
+test('đồ rơi văng ra rồi đứng hẳn sau một giây, không vào vật cản', () => {
+  const ctx = tao({ creatures: [con('moth')], map: { solids: [{ id: 't', shape: 'box', kind: 'Wreck', x: 103, z: 101.3, w: 6, d: 2, rotDeg: 0, h: 1 }] } });
+  ctx.c1 = { ...C1, FloatRule: [{ FloatRuleID: 'DropSpeed', Value: 1.2 }, { FloatRuleID: 'DropDriftTime', Value: 1 }] };
+  ctx.events.emit('creature:died', { id: 'moth', speciesId: 'DL-G01', kg: 1, x: 103, z: 100 });
+  const [d] = ctx.drops;
+  chay(ctx, 60);
+  const xa = Math.hypot(d.x - 103, d.z - 100);
+  assert.ok(xa > 0.2 && xa <= 0.63 && d.z <= 100.09, `${d.x} ${d.z}`);
+  const { x, z } = d;
+  chay(ctx);
+  assert.deepEqual([d.x, d.z, d.troi], [x, z, 0]);
+});
+
 test('bắt lúc đầy kg thì mẫu sống trôi tại chỗ; thả món ra rồi nhặt được', () => {
   const ctx = tao({ so: { 'CargoStats.CapacityKg': 2 }, creatures: [con('moth')], map: { nodes: [roi({ x: 99 })] } });
   chay(ctx, 1, { interact: true });

@@ -31,14 +31,28 @@ export function sees(ctx, a) {
   return off <= a.stats.angle / 2 && lineOfSight(ctx.map, v.x, v.z, p.x, p.z);
 }
 
-// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Bị chặn thì lách sang một bên trong chốc lát.
+// Hệ số tốc độ của một con (CreatureSlow.csv): trúng đòn, yếu máu, đang bị kéo. Nhân nhau, có sàn. Không áp cho cú lao.
+export function heSoCham(ctx, a) {
+  const c = a.cham;
+  const mau = a.view.hp / a.view.maxHp;
+  let k = 1 - (1 - c.HitFactor) * (a.hitLeft / c.HitRecoverTime);
+  k *= mau < c.HpLowRatio ? c.HpLowFactor : mau < c.HpMidRatio ? c.HpMidFactor : 1;
+  if (a.held) {
+    const beam = ctx.gear?.beam;
+    const day = beam?.targetId === a.view.id ? beam.progress : 0;
+    k *= a.capture.speedMultiplier + (c.HeldEndFactor - a.capture.speedMultiplier) * day;
+  }
+  return Math.max(c.MinFactor, k);
+}
+
+// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Hệ số chậm nhân sau cùng nên trúng đòn là khựng ngay. Bị chặn thì lách sang một bên trong chốc lát.
 function move(ctx, a, dirX, dirZ, top, dt) {
   const v = a.view;
   const len = Math.hypot(dirX, dirZ);
   if (!len || !top) { v.vx = 0; v.vz = 0; return; }
-  const now = Math.hypot(v.vx, v.vz);
+  const now = Math.hypot(v.vx, v.vz) / a.slowCu;
   const rate = top > now ? a.spec.accel : a.spec.decel;
-  const speed = !rate ? top : top > now ? Math.min(top, now + rate * dt) : Math.max(top, now - rate * dt);
+  const speed = a.slow * (!rate ? top : top > now ? Math.min(top, now + rate * dt) : Math.max(top, now - rate * dt));
   let ux = dirX / len;
   let uz = dirZ / len;
   if (a.detour > 0) {
@@ -246,7 +260,7 @@ export function think(ctx, a, group, dt) {
     if (d > TUNE.standOff || !clear) moveTo(ctx, a, p, spec.chaseSpeed, dt);
     else {
       face(a, p.x - v.x, p.z - v.z, dt);
-      const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * dt, ((p.x - v.x) / d) * a.side * dt, v.radius);
+      const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * a.slow * dt, ((p.x - v.x) / d) * a.side * a.slow * dt, v.radius);
       v.vx = (around.x - v.x) / dt;
       v.vz = (around.z - v.z) / dt;
       Object.assign(v, around);
@@ -291,10 +305,10 @@ export function struggle(ctx, a, dt) {
   const v = a.view;
   const spec = a.spec;
   const p = ctx.player;
-  const speed = (spec.fleeSpeed ?? spec.chaseSpeed) * a.capture.speedMultiplier;
+  const speed = spec.fleeSpeed ?? spec.chaseSpeed; // hệ số bị kéo nằm trong heSoCham
   if (!p) { v.vx = 0; v.vz = 0; return; }
   if (spec.kind === 'passive') {
-    if (distTo(v, p) > 1) moveTo(ctx, a, p, spec.wanderSpeed * a.capture.speedMultiplier, dt);
+    if (distTo(v, p) > 1) moveTo(ctx, a, p, spec.wanderSpeed, dt);
     else { v.vx = 0; v.vz = 0; }
     return;
   }

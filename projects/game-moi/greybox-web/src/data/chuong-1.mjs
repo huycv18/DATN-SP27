@@ -11,6 +11,8 @@ export const BANG = [
   'MiningToolStats', 'ResourceNode', 'ShopEntry', 'SpawnEntry', 'StasisProfile', 'ThamSoDon', 'TradeProduct', 'UpgradeLevel',
   // Driftlife và Scrapmaw (GD-097)
   'CreatureDefinition', 'CreatureMovement', 'AIProfile', 'PopulationProfile', 'AttackPattern', 'AttackSet', 'HitReaction',
+  // Lớp môi trường trôi và hệ số chậm khi trúng đòn, yếu máu, bị kéo (đợt 26)
+  'FloatProfile', 'FloatRule', 'CreatureSlow',
 ];
 
 const doiKieu = (s) => {

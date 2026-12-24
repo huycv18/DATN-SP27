@@ -138,25 +138,23 @@ export function createDungCu(ctx, { calm }) {
   };
 }
 
-// ---- Chuyển động của Driftlife: hình tĩnh, code lo phần sống động. Trả { dx, dy, xoay, sx, sy, uon } tính theo u và radian. ----
+// ---- Chuyển động riêng của từng loài: hình tĩnh, code lo phần sống động. Trôi lên xuống nằm ở dap-denh.mjs.
+// time là giờ riêng của con vật, canh là phần co ngang lúc vỗ cánh. Trả { dx, dy, xoay, sx, sy, uon } tính theo u và radian. ----
 const DUNG_YEN = { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0, pha: 0 };
-export function nhipLoai(c, time, calm = false) {
+export function nhipLoai(c, time, calm = false, canh = 0.12) {
   if (calm || c.state === 'stasis') return DUNG_YEN;
   let h = 0;
   for (const ch of String(c.id)) h = (h * 31 + ch.charCodeAt(0)) % 997;
   const t = time + h * 0.13; // mỗi con lệch nhịp
   const nhanh = c.state === 'flee' || c.state === 'attack' ? 1.7 : 1;
-  const ra = { ...DUNG_YEN, dy: Math.sin(t * 2.1) * 0.05 };
+  const ra = { ...DUNG_YEN };
   if (c.speciesId === 'DL-G01') { // Driftmoth đập cánh
-    ra.sx = 1 - 0.28 * Math.abs(Math.sin(t * 7 * nhanh));
-    ra.dy += Math.abs(Math.sin(t * 7 * nhanh)) * 0.04;
+    ra.sx = 1 - canh * Math.abs(Math.sin(t * 7 * nhanh));
   } else if (c.speciesId === 'DL-G02') { // Skitter Ray lượn
-    ra.xoay = Math.sin(t * 2.2 * nhanh) * 0.14;
     ra.sy = 1 + Math.sin(t * 4.4 * nhanh) * 0.07;
   } else if (c.speciesId === 'DL-G04') { // Sting Krill giật từng cú
     const nhip = (t * 1.6 * nhanh) % 1;
     const giat = nhip < 0.18 ? Math.sin((nhip / 0.18) * Math.PI) : 0;
-    ra.dy += giat * 0.12;
     ra.xoay = giat * 0.16;
     ra.sx = 1 - giat * 0.1;
   } else if (c.speciesId === 'DL-G05') { // Arc Eel uốn dọc thân

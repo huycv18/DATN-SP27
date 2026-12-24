@@ -2,7 +2,7 @@
 // Chạy trước creature và player trong một bước, nên dùng vị trí người ở cuối bước trước.
 import { SO_TAM, TETHER, STASIS, RIFLE, BOSS_SPECIES, TOOL_NAMES } from './so-tam.mjs';
 import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } from './c1.mjs';
-import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, recount } from './cargo.mjs';
+import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
 import { rayCircle, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
 
@@ -344,5 +344,6 @@ export function step(ctx, dt) {
   if (!reeling) use(ctx, state, ctx.gear.slots[ctx.gear.active], dt);
   else state.mine = { nodeId: null, ticks: 0 };
   updateBeam(ctx, state, dt, stunned);
+  troiDrops(ctx, dt);
   publish(ctx, state);
 }

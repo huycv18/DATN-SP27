@@ -143,7 +143,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const color = SHIPS[dock.ship.type] ?? SHIPS.TA02;
     const along = i === 1 ? 90 : 0; // thân tàu nằm song song mép sàn
     add(p, () => {
-      if (dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null)) return;
+      if (dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null, 'ship')) return;
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);
       prism(g, cam, box(p.x, p.z, 0.9, 0.6, along), 0.4, shade(color, 1.25), { y0: 0.7 });
     });

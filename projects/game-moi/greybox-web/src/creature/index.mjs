@@ -3,7 +3,7 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { TUNE } from './so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
 import { isFree, slide } from './geometry.mjs';
-import { attackStep, endAttack, provoke, separate, setMode, struggle, think } from './behavior.mjs';
+import { attackStep, endAttack, heSoCham, provoke, separate, setMode, struggle, think } from './behavior.mjs';
 import { createBoss } from './boss.mjs';
 
 const states = new WeakMap();
@@ -42,6 +42,7 @@ function profileOf(tables, speciesId) {
   const capture = rowOf(tables, 'CaptureProfile', 'CaptureProfileID', def.CaptureProfileID);
   const stasis = rowOf(tables, 'StasisProfile', 'StasisProfileID', def.StasisProfileID);
   return {
+    cham: rowOf(tables, 'CreatureSlow', 'CreatureSlowID', speciesId),
     stats: {
       hp: Number(stats.MaxHP), minKg: Number(stats.MinWeight), maxKg: Number(stats.MaxWeight),
       radius: Number(stats.DetectionRadius), angle: Number(stats.DetectionAngle),
@@ -85,6 +86,7 @@ function spawnGroup(ctx, st, root, point) {
         spec, ...profile, rng, home: { ...at }, anchor: { x: point.x, z: point.z },
         mode: 'idle', time: 0, wanderTime: 0, goal: null, ready: {}, serial: 0, attack: null,
         seen: 0, far: 0, unseen: 0, side: rng() < 0.5 ? -1 : 1, detour: 0, jerk: 0, twist: 0, stasisLeft: 0, wakeLeft: 0, held: false,
+        hitLeft: 0, slow: 1, // giây còn khựng vì trúng đòn, hệ số tốc độ của bước này
         view: {
           id: `${point.id}:${i}`, groupId: point.id, speciesId: point.contentId, x: at.x, z: at.z, vx: 0, vz: 0,
           faceDeg: rng() * 360 - 180, radius, hitRadius: profile.stats.hitbox, hp, maxHp: hp,
@@ -203,6 +205,7 @@ export function init(ctx) {
       ctx.events.emit('creature:died', { id, speciesId, kg, x, z });
       return;
     }
+      a.hitLeft = a.cham.HitRecoverTime; // trúng liên tục thì tính lại từ đầu, không cộng dồn
       provoke(ctx, a, neighbours(list, a));
       a.view.state = stateName(a);
     });
@@ -239,6 +242,9 @@ export function step(ctx, dt) {
   st.time += dt;
   for (const a of list) {
     const v = a.view;
+    a.hitLeft = Math.max(0, a.hitLeft - dt);
+    a.slowCu = a.slow;
+    a.slow = heSoCham(ctx, a);
     for (const name of Object.keys(a.ready)) a.ready[name] = Math.max(0, a.ready[name] - dt);
     if (a.stasisLeft > 0) {
       a.stasisLeft = Math.max(0, a.stasisLeft - dt);

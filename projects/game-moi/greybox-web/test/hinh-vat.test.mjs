@@ -29,11 +29,37 @@ test('Driftlife: bốn loài nhúc nhích khác nhau, tê liệt hay Giảm chuy
   const con = (speciesId, them = {}) => ({ id: 'a:0', speciesId, state: 'drift', attack: null, ...them });
   const day = (id) => Array.from({ length: 40 }, (_, i) => nhipLoai(con(id), i / 20));
   const bien = (ds, k) => Math.max(...ds.map((n) => n[k])) - Math.min(...ds.map((n) => n[k]));
-  assert.ok(bien(day('DL-G01'), 'sx') > 0.2);
-  assert.ok(bien(day('DL-G02'), 'xoay') > 0.2);
-  assert.ok(bien(day('DL-G04'), 'dy') > 0.1);
+  assert.ok(bien(day('DL-G01'), 'sx') > 0.1);
+  assert.ok(bien(day('DL-G02'), 'sy') > 0.1);
+  assert.ok(bien(day('DL-G04'), 'xoay') > 0.1);
   assert.ok(day('DL-G05').every((n) => n.uon > 0));
   assert.deepEqual(nhipLoai(con('DL-G05', { state: 'stasis' }), 3), nhipLoai(con('DL-G01'), 7, true));
+});
+
+test('lớp môi trường: vật gần nhau lệch nhịp, không quá trần, theo khu, Giảm chuyển động còn ba phần mười, tê liệt thì trôi mạnh và chậm', async () => {
+  const { createDapDenh } = await import('../src/render/dap-denh.mjs');
+  const { napC1 } = await import('../src/data/chuong-1.mjs');
+  const c1 = await napC1();
+  const vong = (x) => [[x, 0], [x + 100, 0], [x + 100, 100], [x, 100]];
+  const map = { areas: [{ id: 'Near', rings: [vong(0)] }, { id: 'Far', rings: [vong(100)] }] };
+  let calm = false;
+  const lop = createDapDenh({ c1, map }, { calm: () => calm });
+  // Dò cả 20 giây, trả biên độ lên xuống và số lần đổi chiều qua 0.
+  const do_ = (ho, id, x, z, them) => {
+    let max = 0; let qua = 0; let cu = 0;
+    for (let i = 0; i < 1000; i++) { const { dy } = lop.cua(ho, id, x, z, i * 0.02, them); max = Math.max(max, Math.abs(dy)); if (dy * cu < 0) qua++; cu = dy; }
+    return { max, qua };
+  };
+  const gan = do_('container', 'a', 10, 10);
+  assert.ok(Math.abs(gan.max - 0.05) < 0.002);
+  assert.ok(Math.abs(do_('container', 'b', 150, 10).max - 0.065) < 0.002, 'khu Xa mạnh hơn 1,3 lần');
+  assert.notEqual(lop.cua('rock', 'c', 10, 10, 3).dy, lop.cua('rock', 'd', 13, 10, 3).dy, 'hai cục quặng cạnh nhau lệch nhịp');
+  for (const r of c1.FloatProfile) assert.ok(do_(r.FloatProfileID, `t:${r.FloatProfileID}`, 150, 50, { te: true }).max <= 0.2, r.FloatProfileID);
+  const [thuong, te] = [do_('DL-G05', 'e', 10, 10), do_('DL-G05', 'f', 10, 10, { te: true })];
+  assert.ok(te.max > thuong.max * 1.4 && te.qua < thuong.qua * 0.7);
+  calm = true;
+  assert.ok(Math.abs(do_('container', 'g', 10, 10).max - 0.015) < 0.001);
+  assert.deepEqual(lop.cua('khong-co', 'x', 0, 0, 1), { dy: 0, xoay: 0, t: 1 }, 'không có hồ sơ thì đứng yên hẳn');
 });
 
 test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau cửa đóng thì ẩn', async () => {
