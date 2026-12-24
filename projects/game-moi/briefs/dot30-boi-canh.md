@@ -164,6 +164,21 @@ Bộ món ở `boi-canh-tung-noi.md` nghiêng về đồ sinh hoạt và đống
 
 **Màu ánh sáng (PROPOSED):** màn hình và LED chính lam nhạt `#8FB4FF` hoặc trắng lạnh, máy chạy tốt chấm lục trầm, cảnh báo hổ phách. Xanh ngọc giữ riêng cho Oxy và Recall Beacon. Đỏ sáng và vàng sáng giữ riêng cho báo đòn. Màn hình bối cảnh tối hơn màn bấm được một bậc, không có viền tương tác.
 
+## Mỗi khung hình là một cảnh kín, không có góc trống
+
+Lead 2026-12-25, khoanh góc nền trống ngoài mép bến: "khi mình di chuyển nhân vật trong màn game, ví dụ là trong trạm đúng ko thì ko thể có những khoảng trống như này ở góc được, nó nên là một scene game ấy". Luật này đứng trên mọi luật bố cục khác.
+
+**Đạt khi:** người chơi đứng ở bất kỳ chỗ nào đi tới được, cả 1920 x 1080 đều có hình vẽ. Không góc nào là một màu phẳng.
+
+1. **Phòng không nổi giữa khoảng đen.** Ngoài vách phòng là phần còn lại của trạm: bề dày vách bị cắt, khoang kỹ thuật chạy ống và cáp, nóc và vách phòng bên cạnh, giàn đỡ, vỏ ngoài, tấm pin. Tối hơn trong phòng hai bậc để mắt vẫn vào phòng.
+2. **Ra tới vỏ ngoài** thì bên dưới là mạn tàu Cradle, xác tàu, tinh vân, bụi. Không có mảng xanh trơn nào rộng quá 3 u.
+3. **Camera dừng ở biên cảnh.** Mỗi nơi có khung biên. Người đi sát mép thì camera đứng lại, người lệch khỏi giữa màn, tối đa một phần tư bề ngang.
+4. **Khổ cảnh** bằng vùng đi được cộng phần camera nhìn tới. Một màn hình là 20,2 u ngang, 11,4 u dọc trên màn. Phòng nhỏ hơn một màn thì vẽ đủ một màn trở lên.
+5. **Tiền cảnh:** vài ống, giàn, mép vỏ tối chạy ở mép dưới và hai góc, để cảnh có chiều sâu. Không che người.
+6. Ngoài không gian, chỗ bay tự do được thoáng nhưng vẫn phải có nền lớn, lớp sâu và bụi.
+
+**Cách làm:** không trình khối xám cho Lead nữa. Khối chỉ dùng nội bộ để giữ tọa độ. Hình trình Lead là cảnh đã vẽ kín khung, hoặc bản chơi được. Bốn ảnh ở `art/C/20-boi-canh/anh-map/` đúng độ kín cần có.
+
 ## Dựng theo cụm máy nối nhau, không rải đồ lẻ
 
 Lead 2026-12-25, sau khi xem khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá".
@@ -185,7 +200,7 @@ Lead 2026-12-25, sau khi xem khung bến Ember bản đầu: "Các đồ vẫn �
 | C1 và đầu C2 | Mặc đồ, kiểm áp, ra ngoài | Dãy tủ đồ liền vách có đèn. Cụm máy áp suất nối ống vào vòng cửa. Trạm kiểm đồ ngoài có màn hình. Ống và máng cáp chạy suốt trần sang C2. Tất cả đã chết, vài đèn còn chớp |
 | Trung tâm và Xưởng | Trung tâm: mọi phòng báo về bàn holo. Xưởng: vật liệu vào, tinh chế, chế, ra đồ | Bàn holo có cáp sàn tỏa ra từng cửa phòng, vách màn hình trạng thái. Xưởng: phễu vật liệu, lò tinh chế, băng ngắn, bàn chế tạo có tay máy trên ray, kệ thành phẩm, xếp thành chữ L liền nhau |
 
-**Duyệt bố cục trước, vẽ chi tiết sau.** Mỗi nơi nộp một bản khối xám có đủ cụm và đường nối, đúng camera, có người mẫu. GDM duyệt xong mới vẽ nét.
+**Bố cục duyệt nội bộ trên khối xám**, GDM xem, không gửi Lead. Duyệt xong mới vẽ nét.
 
 ## Độ chi tiết phải đạt
 

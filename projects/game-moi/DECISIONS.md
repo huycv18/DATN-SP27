@@ -949,6 +949,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead gửi ảnh sáu cụm cảnh: "độ chi tiết của map gần tương đối như này" (LOCKED mức chi tiết). Quy ra số tầng và số món ở brief. Góc 45 độ và style giữ nguyên.
 - Lead: "Bối cảnh không gian đang thiếu đi nhiều yếu tố công nghệ vũ trụ quá... thiếu đi máy móc, màn hình, đèn leb" (LOCKED). Mọi phòng và bến có lớp công nghệ bắt buộc, không dùng gỗ và thùng phuy. Số lượng tối thiểu, món DEC-100 đến 116 và màu sáng ở brief là PROPOSED. Bàn bản đồ ở Trung tâm thành bàn holo.
 - Lead xem khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá" (LOCKED). Dựng theo cụm máy lớn nối thành dây chuyền, không rải món lẻ. Duyệt bố cục khối xám trước khi vẽ. Số đo ở brief là PROPOSED.
+- Lead: "khi mình di chuyển nhân vật trong màn game... ko thể có những khoảng trống như này ở góc được, nó nên là một scene game" (LOCKED). Mọi vị trí camera đều kín hình, camera dừng ở biên cảnh. Không gửi Lead ảnh khối xám nữa ("đừng gen ảnh như này nữa").
 - Rêu chân không bám trên vỏ tàu: ý của GDM, chỉ là hình (PROPOSED).
 - Đợt 29 tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.
 
