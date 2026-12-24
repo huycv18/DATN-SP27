@@ -1,0 +1,491 @@
+{
+ "images": {
+  "VG2|L2|000|vg2-vo-rach L2-23": {
+   "type": "room",
+   "file": "canh/mon/vg2-vo-rach-c679e5e725e5.webp",
+   "pxPerU": 73.33,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -4152.1,
+    6848.96
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 1
+  },
+  "VG2|L2|001|vg2-tru-gay L2-22": {
+   "type": "room",
+   "file": "canh/mon/vg2-tru-gay-0c6e749f625b.webp",
+   "pxPerU": 68.75,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -4732.87,
+    4687.06
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 2
+  },
+  "VG2|L2|002|vg2-nen-cao-2-l L2-21": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1040.49,
+    2001.11
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 3
+  },
+  "VG2|L2|003|vg2-nen-cao-bac L2-20": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1030.77,
+    2415.08
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 4
+  },
+  "VG2|L2|004|vg2-nen-cao-bac L2-19": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1652.99,
+    2637.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 5
+  },
+  "VG2|L2|005|vg2-nen-cao-2-l L2-18": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1702.99,
+    1852.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 6
+  },
+  "VG2|L2|006|vg2-nen-cao-2-l L2-17": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2377.99,
+    2202.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 7
+  },
+  "VG2|L2|007|vg2-tru-gay L2-16": {
+   "type": "room",
+   "file": "canh/mon/vg2-tru-gay-0c6e749f625b.webp",
+   "pxPerU": 68.75,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -6256.83,
+    5767.97
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 8
+  },
+  "VG2|L2|008|vg2-nen-cao-bac L2-15": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2377.99,
+    2862.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 9
+  },
+  "VG2|L2|009|vg2-nen-cao-bac L2-14": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1002.99,
+    3062.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 10
+  },
+  "VG2|L2|010|vg2-vo-rach L2-13": {
+   "type": "room",
+   "file": "canh/mon/vg2-vo-rach-c679e5e725e5.webp",
+   "pxPerU": 73.33,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -4946.55,
+    8971.56
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 11
+  },
+  "VG2|L2|011|vg2-nen-cao-bac L2-12": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1677.99,
+    3112.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 12
+  },
+  "VG2|L2|012|vg2-nen-cao-2-l L2-11": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2377.99,
+    1752.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 13
+  },
+  "VG2|L2|013|vg2-nen-cao-bac L2-10": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2377.99,
+    3312.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 14
+  },
+  "VG2|L2|014|vg2-nen-cao-2-l L2-9": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1780.77,
+    1452.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 15
+  },
+  "VG2|L2|015|vg2-nen-cao-bac L2-8": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1727.99,
+    3563.69
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 16
+  },
+  "VG2|L2|016|vg2-nen-cao-bac L2-7": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-17f399512c21.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -929.38,
+    3513.69
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 17
+  },
+  "VG2|L2|017|vg2-nen-cao-2-l L2-6": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-l-973ce3c857e7.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -977.99,
+    1402.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 18
+  },
+  "VG2|L2|018|vg2-nen-cao-bac-l L2-5": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-l-7ac358ac885a.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -154.38,
+    2487.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 19
+  },
+  "VG2|L2|019|vg2-nen-cao-2 L2-4": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -129.38,
+    1877.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 20
+  },
+  "VG2|L2|020|vg2-nen-cao-bac-l L2-3": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-l-7ac358ac885a.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -179.38,
+    3087.31
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 21
+  },
+  "VG2|L2|021|vg2-nen-cao-bac-l L2-2": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-bac-l-7ac358ac885a.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -129.38,
+    3513.69
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 22
+  },
+  "VG2|L2|022|vg2-nen-cao-2 L2-1": {
+   "type": "room",
+   "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -179.38,
+    1452.5
+   ],
+   "room": "VG2",
+   "lop": "L2",
+   "tam": [
+    140,
+    45
+   ],
+   "mon": 23
+  }
+ },
+ "use": {
+  "canh:wake": [
+   "VG2|L2|022|vg2-nen-cao-2 L2-1",
+   "VG2|L2|021|vg2-nen-cao-bac-l L2-2",
+   "VG2|L2|020|vg2-nen-cao-bac-l L2-3",
+   "VG2|L2|019|vg2-nen-cao-2 L2-4",
+   "VG2|L2|018|vg2-nen-cao-bac-l L2-5",
+   "VG2|L2|017|vg2-nen-cao-2-l L2-6",
+   "VG2|L2|016|vg2-nen-cao-bac L2-7",
+   "VG2|L2|015|vg2-nen-cao-bac L2-8",
+   "VG2|L2|014|vg2-nen-cao-2-l L2-9",
+   "VG2|L2|013|vg2-nen-cao-bac L2-10",
+   "VG2|L2|012|vg2-nen-cao-2-l L2-11",
+   "VG2|L2|011|vg2-nen-cao-bac L2-12",
+   "VG2|L2|010|vg2-vo-rach L2-13",
+   "VG2|L2|009|vg2-nen-cao-bac L2-14",
+   "VG2|L2|008|vg2-nen-cao-bac L2-15",
+   "VG2|L2|007|vg2-tru-gay L2-16",
+   "VG2|L2|006|vg2-nen-cao-2-l L2-17",
+   "VG2|L2|005|vg2-nen-cao-2-l L2-18",
+   "VG2|L2|004|vg2-nen-cao-bac L2-19",
+   "VG2|L2|003|vg2-nen-cao-bac L2-20",
+   "VG2|L2|002|vg2-nen-cao-2-l L2-21",
+   "VG2|L2|001|vg2-tru-gay L2-22",
+   "VG2|L2|000|vg2-vo-rach L2-23"
+  ]
+ }
+}
