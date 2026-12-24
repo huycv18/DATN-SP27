@@ -151,3 +151,4 @@
 | 2026-12-24 | Bốn tờ map ngoài theo hình dáng phương án A, GDM duyệt | Bờ che 44% viền ngoài, còn lại hở ra trời sao. Tên tiếng Anh, chú thích Việt hai dòng, đọc từ `projects/game-moi/ban-giao/art/map-dang-a-ten.json`. Đổi chữ chỉ sửa file đó rồi chạy lại |
 | 2026-12-24 | Lead nhận bộ Concept Art v2, chuyển sang dựng Demo web chương 1 (GDM chuyển) | Đợt D1 chỉ dùng hình vẽ bằng code. Hình từ ảnh AI chưa đưa vào Demo, chờ Lead quyết. Thân tàu đề xuất ghép bằng vật liệu, không nướng từng món (367 triệu điểm ảnh) |
 | 2026-12-24 | Lead chốt "Dùng tạm concept" (nói ở phiên GDM, đã đọc) | Hình concept AI đã duyệt được tách nền, gắn vào Demo web. Chỉ cho Demo web. Asset thật của game vẫn vẽ bằng PhotoCraft, VectorCraft |
+| 2026-12-24 | **Chốt Niamh** (người dùng: "dáng mới niamh đầu nhỏ ok rồi. chốt nhé") | `C/16-concept-art-v2/nhan-vat/chinh/dang-niamh.png`, hình lớn `gen/niamh-v7-1.png`: cúi nhẹ vén tóc, tóc thẳng dài qua gối. Trình Huy: tóc khác GDD |

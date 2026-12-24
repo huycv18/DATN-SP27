@@ -7,7 +7,7 @@ Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` /
 
 **Nhắc người dùng khi bắt đầu làm bối cảnh** (người dùng 2026-12-24: "thôi sting để sau nhé nhớ nhắc lại khi vào bối cảnh"): Sting Krill chìm trên ống tím của trạm, không đổi màu thân. Các cách đã bàn: viền sáng 2 px, bóng đổ phẳng xuống ống, vệt chuyển động, hoặc làm ống tím trầm hơn.
 
-**Đang dở 2026-12-24**, đề bài ở mục cuối `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`, làm khi hạn mức hồi (13:20), theo thứ tự: (1) Niamh thu đầu về 1/10. (2) Skitter Ray, mức thương tích bản 3, đổi nhãn duyệt cho Việt và Driftmoth. (3) Bốn góc và biểu cảm của Việt, Niamh theo hình mới. (4) Mở Daskel, Maro. (5) Tờ so cỡ chung.
+**Đang dở 2026-12-24**, đề bài ở mục cuối `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`, làm khi hạn mức hồi (13:20), theo thứ tự: (1) Đổi nhãn duyệt cho Việt, Niamh, Driftmoth. (2) Skitter Ray, mức thương tích bản 3. (3) Bốn góc và biểu cảm của Việt, Niamh theo hình mới. (4) Mở Daskel, Maro. (5) Tờ so cỡ chung.
 
 **Yêu cầu bên main cho nhánh art, đợt 2** (người dùng chuyển tin 2026-12-24, đã gộp main ở `3131650`). Không đổi tên file cũ, chỉ sửa `nhan-vat/`, `nguoi/`, `driftlife/`:
 

@@ -271,5 +271,5 @@ Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng r
 
 **Người dùng trả lời 2026-12-24:** "ok niamh cho đầu nhỏ lại nữa là dc. việt chốt, drift chốt ray chiều sửa".
 - **Việt chốt:** `nhan-vat/chinh/dang-viet.png`, hình lớn `gen/viet-vac-v6.png`. **Driftmoth chốt:** `driftlife/chinh/trang-thai-driftmoth-v3.png`. Đổi nhãn sang "duyệt 2026-12-24". Hình nhỏ trong hộp mẫu Driftmoth vẽ lại theo dáng cánh chập.
-- **Niamh** chỉ còn thu đầu, từ `gen/niamh-v7-1.png` về 1/10. Thân, pose, tóc giữ nguyên. Cổ phải tự nhiên, không giãn. Tay vén tóc đặt lại cho khớp đầu mới.
+- **Niamh chốt** (người dùng: "dáng mới niamh đầu nhỏ ok rồi. chốt nhé"): `nhan-vat/chinh/dang-niamh.png`, hình lớn `gen/niamh-v7-1.png`. Không thu đầu thêm. Đổi nhãn sang "duyệt 2026-12-24". Bốn góc và biểu cảm lấy tỉ lệ từ hình này.
 - **Skitter Ray** sửa buổi chiều. Chỗ đã thấy: mấu nối ở đuôi ô Bị bắt.
