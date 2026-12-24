@@ -126,3 +126,49 @@ Ghép cặp do người dùng chốt, cùng thước 1 u = 420 px cho cả sáu 
 - Giữ nguyên các lớp của nhân vật (bỏ nền xám hoặc trắng), đặt thành một nhóm tên người nằm giữa `2 Giữa` và `1 Nền trước`. Thu nhỏ một lần từ gốc, lọc nét tốt. Thêm lớp `Bóng đổ` riêng, phẳng, mép sắc, màu tím than theo cảnh.
 - Mặt đang được vẽ lại ở ART-82, nên giữ nhóm đầu tách rời nếu file gốc có, để thay sau.
 - Ra: `psd/sau-canh-nhan-vat.psd` (sáu cảnh như phần 3, thêm nhân vật), sáu PNG `<cảnh>-nhan-vat.png`, tờ `sau-canh-nhan-vat.png` xếp 3 x 2 trên nền ngà.
+
+# Phần 5 - Tỉ lệ người với bối cảnh, 2026-12-25
+
+Lời người dùng: "giờ m chỉnh lại tỉ lệ phù hợp giúp t so với bối cảnh và chiều cao các nhân vật là ok".
+**Người giữ nguyên:** 1 u = 420 px cho cả sáu cảnh, đúng chiều cao ở Phần 4. **Chỉ co bối cảnh** quanh điểm đặt chân, cả cảnh một hệ số, thu một lần từ gốc.
+
+| Cảnh | Hệ số bối cảnh | Mốc phải đạt | Chỗ đứng |
+|---|---|---|---|
+| 1 Niamh | 0,72 | Đống đá trái cao khoảng 1,5 u | Trên vạt sàn trái, tách khỏi đá để thấy trọn mái tóc |
+| 2 Linh | 0,80 | Màn lớn rộng khoảng 0,65 u | Đỉnh đầu cách mép dưới màn hình ít nhất 0,1 u, tay chìa về màn phải |
+| 3 Ingrid | 0,90 | Mặt bàn cao khoảng 0,5 u, ngang thắt lưng | Dời sang phải, cạnh bàn, che bàn tối đa một phần năm, thấy đủ bảng dụng cụ và thùng cam |
+| 4 Việt | 0,78 | Thùng trắng lớn khoảng 0,63 u, ngang ngực. Cả chồng cao hơn đầu một chút | Sàn trống bên phải, thấy trọn thùng dưới chân |
+| 5 Daskel | 1,00 | Bệ rộng khoảng 2,7 u | Giữ |
+| 6 Maro | 1,00 | Bậc thềm cao khoảng 0,1 u | Giữ, cả hai chân trên cùng một bậc |
+
+- Hệ số là số khởi điểm, được chỉnh trong 10% để đạt mốc. Bóng đổ co theo người, không theo cảnh.
+- Chân đứng đúng mặt sàn, không lơ lửng, không lọt mép sàn.
+- Tờ `sau-canh-mat-moi.png`: sáu cảnh đặt cùng một thước, không phóng riêng từng cảnh.
+
+# Phần 5b - Theo bố cục người dùng tự kéo lúc 01:47, thắng bảng ở Phần 5
+
+Người dùng đã tự phóng to và dời người trong `sau-canh-nhan-vat.psd`. Bản chép: `psd/ban-nguoi-dung-0147.psd` và `.png`. Ý họ: **người to, nổi hẳn lên, cảnh là nền phụ**. Bố cục của họ là đích, mình chỉnh cho chiều cao thống nhất, chân chạm đất, mặt mới.
+
+Dùng **1 u = 560 px** cho cả sáu cảnh: Niamh 526, Linh 588, Ingrid 532, Việt 560, Daskel 1120, Maro 1008 px.
+
+| Cảnh | Hệ số bối cảnh so với `-gon.png` | Chỗ đứng theo bản họ kéo | Phải sửa |
+|---|---|---|---|
+| 1 Niamh | 0,60 | Giữa hai đống đá, mái tóc thoáng, cao gần bằng đỉnh đá | Họ để chân ngoài mép sàn: kéo vạt sàn dài sang phải cho đủ chỗ đứng |
+| 2 Linh | 0,95, bốn màn xếp khít như bản họ | Đứng TRƯỚC màn hình, đầu ngang giữa màn lớn, tay chìa sang màn phải | Màn phía sau vẫn đọc được là màn hình |
+| 3 Ingrid | 1,00 | Trước chỗ giáp bệ máy và bàn, thấy trọn cờ lê | Bóng đổ của họ bị lệch sang phải, đưa về dưới chân |
+| 4 Việt | 0,65 | Giữa sàn, trước các thùng, cao hơn chồng thùng | Bóng đổ về dưới chân |
+| 5 Daskel | 1,15 | Giữ | Không |
+| 6 Maro | 1,15 | Giữ | Không |
+
+- Hệ số được chỉnh trong 10%. Cảnh phóng 1,15 phải còn nét.
+- Đầu dùng bộ `dau-moi-*`. Người nằm trên mọi lớp cảnh, trừ cây hay đá thấp ở mép trước.
+- Ra: `psd/sau-canh-ti-le.psd`, `<cảnh>-ti-le.png`, `sau-canh-ti-le.png` (sáu cảnh cùng một thước). Không ghi đè file nào có sẵn. Chỉnh từng người khác biểu cảm hay trang phục: không.
+
+# Phần 5c - Khớp tỉ lệ người dùng kéo, 2026-12-25 (thắng thước u chung ở 5b)
+
+Lời người dùng: "t áng áng tỉ lệ thì t kéo ra tầm t muốn, h m áng cho t theo gần đúng với cái tỉ lệ t đang kéo đó".
+Đo trong `psd/ban-nguoi-dung-0147.psd`, khung bao cao người chia rộng cảnh: Niamh 899/1170, Linh 792/678, Ingrid 547/752, Việt 940/1271, Daskel 880/1155, Maro 715/1203.
+- Giữ bố cục, bóng, sàn, mặt mới của bộ `ti-le`. Chỉnh cỡ người trong từng cảnh cho tỉ số trên lệch dưới 5%, đo cùng cách.
+- Sáu cảnh đặt đúng cỡ và vị trí như khung 6548 x 4928 của họ, không dùng thước u chung giữa các cảnh.
+- Vá khe trắng giữa chân đá và sàn cảnh 1.
+- Ra `psd/sau-canh-theo-keo.psd`, `sau-canh-theo-keo.png`, sáu PNG `<cảnh>-theo-keo.png`. Không ghi đè file cũ.

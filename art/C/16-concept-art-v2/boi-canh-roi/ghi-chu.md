@@ -38,3 +38,21 @@ psd/sau-canh-nhan-vat.psd, <cảnh>-nhan-vat.png, tờ sau-canh-nhan-vat.png. Ch
 - Niamh, Linh, Ingrid, Việt, Daskel, Maro theo cảnh 1 tới 6, 1 u = 420 px. Mỗi người một nhóm giữ nguyên nhóm bộ phận và lớp Màu, Nét, thêm lớp Bóng đổ.
 - Đống đá cảnh 1 và các lớp sàn chuyển xuống dưới người để chân không bị che.
 - Chưa mở trong Photoshop.
+
+## Thay đầu mới (ART-82)
+
+- File: psd/sau-canh-mat-moi.psd, <cảnh>-mat-moi.png, sau-canh-mat-moi.png. Bản -nhan-vat (đầu cũ) giữ nguyên. Chạy lại: python -X utf8 -I psd/gon/nhanvat.py
+- Đầu lấy từ nguoi/chinh/than-mat-moi-<tên>.png theo mặt nạ của mat4_gan.py (cảnh 6 dùng maro-lo-mat). Cỡ, chỗ đứng, cảnh không đổi. Daskel không đổi.
+- Hạn chế: quanh búi tóc Việt còn vài điểm sáng giữa các sợi tóc rời, chỉ thấy khi phóng to. Chưa mở thử bằng Photoshop.
+
+## Phần 5: tỉ lệ (cùng bộ mat-moi)
+
+- Hệ số bối cảnh cảnh 1-4: 0,78 0,80 0,90 0,78 (cảnh 1 chỉnh từ 0,72 để đống đá cả cây đạt khoảng 1,5 u). Cảnh 5, 6 giữ. Người giữ nguyên cỡ.
+- Cảnh 2: bốn màn hình dời thêm lên 150 px, vì chỉ co thì đỉnh đầu Linh chạm màn.
+- Tờ 3x2 dùng một thước, đáy sáu cảnh cùng một đường.
+
+## Phần 5b: bộ ti-le
+
+- python -X utf8 -I psd/gon/tile.py. Ra psd/sau-canh-ti-le.psd, <cảnh>-ti-le.png (ô 1900 x 1900), sau-canh-ti-le.png.
+- 1 u = 560 px, hệ số cảnh đúng bảng 5b, đầu mới. Vạt sàn cảnh 1 được nối dài sang phải.
+- Còn lại: cảnh 1 giữa chân đá và vạt sàn vẫn có khe trắng mảnh. Chưa mở bằng Photoshop.

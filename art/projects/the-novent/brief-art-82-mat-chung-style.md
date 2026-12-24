@@ -109,3 +109,20 @@ Hình thân: Việt `viet-vac-v6`, Niamh `niamh-v10-1`, Ingrid, Linh, Maro hai d
 **Kiểm bằng số:** độ dày viền ngoài của đầu và màu mực lệch viền áo dưới 15%. Thân ngoài mặt nạ không đổi điểm ảnh nào.
 **Ra:** sáu hình thân mới tên tăng số bản, tờ `nguoi/chinh/sau-nguoi-mat-moi.png` (hàng trên toàn thân cùng thước u, hàng dưới cận mặt tới ngực), và sáu lớp đầu nền trong suốt cùng khung với hình thân, đặt ở `nguoi/chinh/gen/dau-moi-<tên>.png`, để thay vào PSD.
 Bốn góc, biểu cảm, bản ngoài trạm CHƯA làm. Không commit, không chạy lệnh Photoshop. Báo dưới 5 dòng.
+
+# Vòng 5 - Thay mặt mới vào mọi hình concept, 2026-12-25
+
+Lời người dùng: "mặt mới nhất ok rồi chỉnh sửa lại tất mặt trong concept art đi nhé". Mặt mốc là sáu hình `nguoi/chinh/than-mat-moi-*.png`.
+Làm theo thứ tự, **xong tờ nào nhắn quản lý tờ đó**:
+
+| Đợt | Tờ (bản đang dùng trong `web/da_chot.py`) |
+|---|---|
+| 1. Bốn góc trong trạm | Việt v2, Niamh v2, Ingrid v6, Linh v6, Maro lộ mặt v4, Maro cải trang v3 |
+| 2. Biểu cảm | Việt v2, Niamh v2, Ingrid v6, Linh v6, Maro v5 |
+| 3. Ngoài trạm | `do-ngoai-hai-nguoi-chot-9.png`, bốn góc Việt ngoài v2, Niamh ngoài v3-3 |
+
+- Cách làm như vòng 4: gửi hình đang có làm mốc nét và vị trí, mặt mới làm mốc gương mặt, vẽ lại đầu, chỉ dán vùng đầu. Mỗi tờ một lượt sinh cho cả hàng đầu, tối đa một lượt bù. Góc lưng không thấy mặt thì chỉ đổi nét và màu tóc nếu lệch.
+- Biểu cảm: giữ đúng tên và cảm xúc từng ô, cùng một người ở mọi ô. Niamh "bình thường" mày ngang.
+- Thân, trang phục, nhãn chữ, bố cục tờ giữ nguyên điểm ảnh. Tên file tăng số bản, không ghi đè.
+- Daskel không có mặt, bỏ qua. Không sửa trang web, quản lý đổi đường dẫn sau.
+- Không commit, không chạy lệnh Photoshop.
