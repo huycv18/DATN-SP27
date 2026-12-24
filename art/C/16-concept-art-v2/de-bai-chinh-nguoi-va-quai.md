@@ -49,16 +49,18 @@ Người dùng 2026-12-24: "2 NPC đã có dáng khá đẹp nhưng NVC thì ch�
 | Tay có việc | Mỗi tay một việc khác nhau, bàn tay tách khỏi thân để đọc được khi tô đen |
 | Đồ và tóc động theo | Áo khoác, tay áo buộc hông, dây đèn, đuôi tóc lệch theo hướng người |
 
-| | Việt: hăng, lạc quan lì, làm trước nghĩ sau | Niamh: cẩn thận, hay lo, luôn tính trước |
+Bộ dáng đầu (đấm tay, giơ đèn, gác thùng, lật hộp, gãi gáy, ngoái lại) bị bỏ 2026-12-24: "các dáng dựa theo tính cách chưa hợp lý lắm, thử thêm pose khác xem. ở việt thì nổi bật với sự tự tin còn niamh thì sự duyên dáng kín đáo".
+
+| | Việt: tự tin, thoải mái, không gồng | Niamh: duyên dáng kín đáo, cử chỉ nhỏ và khép |
 |---|---|---|
-| 1 | Đấm nắm tay vào lòng bàn tay, người đổ về trước, một chân bước lên, cười nửa miệng | Lưng hơi co, một tay lật hộp danh sách kiểm, tay kia cầm bút chạm cằm, mắt liếc sang bên |
-| 2 | Giơ cao đèn soi đường, tay kia vẫy ra sau rủ đi cùng, áo khoác bay | Gãi gáy, một vai nhô lên, mắt nhìn xuống, tay kia ôm hộp danh sách kiểm vào người |
-| 3 | Vươn vai xoay khớp trước khi vào việc, một chân gác lên thùng hàng, ngẩng nhìn xa | Đang bước thì khựng lại, ngoái đầu kiểm lại phía sau, đuôi tóc văng theo |
+| 1 | Ngả nhẹ ra sau, một tay kéo ve áo, tay kia đút túi, cằm hếch, cười nửa miệng | Vén tóc sau tai, mắt nhìn xuống, tay kia giữ hờ khuỷu, chân bắt chéo |
+| 2 | Ngón cái chỉ vào ngực kiểu "để đó cho tôi", vai xoay chéo | Xoay lưng ba phần tư, ngoái nhìn qua vai, tay đặt nhẹ trên hộp ở đai |
+| 3 | Sải bước thẳng tới, áo khoác mở bay về sau | Hai tay đan sau lưng, đầu nghiêng, một mũi chân chạm đất, khẽ cười |
+| 4 | Ngồi ghé lên thùng hàng, một chân duỗi dài, tay xoay đèn | Bước chậm, một tay chạm cổ áo, tay kia buông mềm, mắt liếc sang bên |
 
-Nguồn cử chỉ: `cot-truyen.md` dòng PC-1, PC-4. Dáng 1 và 2 của Niamh vẫn phải giữ hông tròn, eo nhỏ khi tô đen.
-
-- Giao `nhan-vat/chinh/khung-dang.png`: sáu khung dáng phẳng và tô đen, cạnh dáng cũ, chưa sinh ảnh.
-- Chọn hai dáng mạnh nhất mỗi người theo tô đen, vẽ thật rồi giao `nhan-vat/chinh/dang-viet.png` và `nhan-vat/chinh/dang-niamh.png`. Mỗi tờ có dáng cũ, dáng A, dáng B, đứng cạnh Ingrid dáng A và Linh mức 2 đúng tỉ lệ u, có tô đen và cỡ thật.
+- Niamh duyên ở đường cong, cổ tay và cách nghiêng đầu, không tạo dáng gợi cảm.
+- Không dùng dáng khoanh tay đứng yên: đó là dáng của Jonas (`cot-truyen.md` dòng 572).
+- Vòng này chỉ phác: `nhan-vat/chinh/phac-dang-viet.png` và `phac-dang-niamh.png`, mỗi tờ bốn dáng có mặt và đồ thật. Người dùng chọn rồi mới vẽ hoàn chỉnh `dang-viet.png`, `dang-niamh.png`.
 - Tờ bốn góc của hai người vẫn dùng dáng đứng thẳng, đó là hình để dựng, không phải dáng chính.
 
 ## Phần B, bước 1: Ingrid và Linh, bản 2
