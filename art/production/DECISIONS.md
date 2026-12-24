@@ -127,3 +127,4 @@
 | 2026-12-24 | Lead: "Dựa trên Concept Art, hãy triển khai thiết kế UX và UI game" (GDM chuyển) | Bố cục theo "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ khung trắng ngà ở `C/15-style-citizen-sleeper/ui/`. Duyệt hướng trên hai màn đầu rồi mới nhân ra. Màn mở đầu Demo căn trái, logo tối đa 540 px |
 | 2026-12-24 | Phiên vẽ không tự mở trang xem thử trong trình duyệt | Hai phiên đã đứng chờ hộp xin quyền. Kiểm bằng tờ ảnh và script, phần xem trong game nhờ Tech Lead chụp |
 | 2026-12-24 | Phông giao diện là Be Vietnam Pro, không dùng Montserrat (GDM chốt) | Có sẵn trong repo, giấy phép OFL, vẽ cho tiếng Việt. File ở `projects/game-moi/tools/prototype/wireframe/assets/` |
+| 2026-12-24 | Lead duyệt hướng giao diện: "Duyệt hướng này" (GDM chuyển) | `C/18-ui/` là chuẩn cho mọi màn. `C/15-style-citizen-sleeper/ui/` là bản cũ, không lấy hình từ đó. Dựng lại trong FigCraft phải khớp hình đang dùng trên web |
