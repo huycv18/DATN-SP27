@@ -79,8 +79,10 @@ for (const [k, l] of Object.entries(use)) for (const t of l) if (!images[t]) loi
 if (tong > TRAN_MB * 1e6) loi.push(`tổng ${(tong / 1e6).toFixed(1)} MB, quá ${TRAN_MB} MB`);
 const chu = `${JSON.stringify(bang, null, 1)}\n`;
 const dich = join(ANH, 'bang-anh.json');
+// Hai phiên xuất cảnh lệch lượt thì thứ tự cảnh khác nhau, không phải lỗi. Thứ tự lớp trong một cảnh thì vẫn so.
+const xep = (chuoi) => { const d = JSON.parse(chuoi); d.images = Object.entries(d.images).sort(([m], [n]) => { const [x, y] = [m.split('|')[0], n.split('|')[0]]; return x < y ? -1 : x > y ? 1 : 0; }); return JSON.stringify(d); };
 if (!process.argv.includes('--kiem')) writeFileSync(dich, chu);
-else if (readFileSync(dich, 'utf8').replace(/\r/g, '') !== chu) loi.push('bang-anh.json không khớp khai báo của Art, chạy lại tools/gop-anh.mjs');
+else if (xep(readFileSync(dich, 'utf8')) !== xep(chu)) loi.push('bang-anh.json không khớp khai báo của Art, chạy lại tools/gop-anh.mjs');
 if (cho.length) console.log(`Chưa dùng: ${cho.join(', ')}`);
 console.log(`${Object.keys(images).length} hình, ${Object.keys(icons).length} icon, ${Object.keys(pictures).length} hình màn, ${file.size} file, ${(tong / 1e6).toFixed(1)} MB`);
 for (const l of loi) console.log(`LỖI ${l}`);
