@@ -221,3 +221,8 @@ Người dùng 2026-12-24: "khi tê liệt thì dáng hình sóng. phóng điệ
 - Nhãn trên tờ: "Ảnh AI, concept, chưa duyệt". Chữ và số đặt bằng code.
 - Mở từng tờ ở cỡ gốc để soi trước khi báo. Ghi `chinh/ghi-chu.md`: ảnh nguồn, số lượt, lỗi còn lại.
 - Không commit, push, sửa GDD, xóa file người khác, mở thêm phiên hay subagent.
+
+## Phần D, sửa sau khi xem 5 tờ (2026-12-24, chưa giao)
+
+- **Driftmoth chết** (người dùng: "lúc drift chết thì cánh gấp đôi vào nhau"): hai cánh chập vào nhau, mặt trong áp mặt trong như bướm khép cánh, thân nằm nghiêng trên mặt xác tàu. Không gập riêng từng cánh. Sửa cả tờ trạng thái và ảnh tách nền.
+- **Sting Krill chìm trên ống tím, không đổi màu thân.** Viền sáng 1 px đang có chưa đủ. Đề xuất, chờ người dùng chọn: viền sáng 2 px kèm bóng đổ phẳng in xuống ống. Không dùng quầng sáng, trái luật style sinh vật số 2 và 5. So ở cỡ thật trên ống tím, đá hồng và trời tối.
