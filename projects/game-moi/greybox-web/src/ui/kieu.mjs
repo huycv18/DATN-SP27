@@ -58,6 +58,7 @@ export const KIEU = `
 .ui-khoang-to{display:block;max-width:100%;height:300px;margin:0 auto;object-fit:contain}
 .ui-chan-dung{width:220px;height:220px;object-fit:cover;object-position:top;border-radius:var(--ui-co-bo);border:var(--ui-co-vien) solid var(--ui-vien-nut);background:var(--ui-o);flex:none}
 .ui-loi-noi{display:flex;gap:28px;align-items:center}
+.co-tranh>.ui-dau{flex-direction:column;align-items:flex-start;gap:6px}
 .ui-nen-tranh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .co-tranh{isolation:isolate;background:none}
 .ui-hop-nen.ben-phai{justify-content:flex-end;padding-right:64px}

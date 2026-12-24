@@ -80,7 +80,7 @@
   "src/render/nhac.mjs": "2675c43019ae1139",
   "src/render/nhan.mjs": "96a1df2f37d05c37",
   "src/render/phong.mjs": "739147c7f7ebe567",
-  "src/render/render.mjs": "812ec57e70015d0a",
+  "src/render/render.mjs": "6147164b5c9737c8",
   "src/render/song.mjs": "3f78b7fe81309069",
   "src/render/than.mjs": "821d1818b8977176",
   "src/render/troi.mjs": "70bd16a89da57519",
@@ -99,7 +99,7 @@
   "src/ui/hinh-vat.mjs": "5f945bcbafa9fc61",
   "src/ui/hud.mjs": "636140b40b8644b0",
   "src/ui/kiem.mjs": "ff472e0d79c71d03",
-  "src/ui/kieu.mjs": "7bcc136acdab185c",
+  "src/ui/kieu.mjs": "a37dcf18d3cdeabe",
   "src/ui/lop.mjs": "7c74701af225d164",
   "src/ui/mau.mjs": "a787d32ef6c69709",
   "src/ui/man/ban-do.mjs": "f1315c09a4af14cb",
@@ -127,7 +127,7 @@
   "thu-vien/three.core.js": "4a9c0b0804d4d268",
   "thu-vien/three.module.js": "78be4fe8dfe09f95",
   "modules.json": "49bd25f11b0d5cb1",
-  "du-lieu/greybox-map.json": "74a7b6fe6b0671d5",
+  "du-lieu/greybox-map.json": "19d7281a28e66ac1",
   "du-lieu/map-dang-a.json": "a4043bdff1da6243",
   "du-lieu/chuong-1/CaptureProfile.csv": "b66b83864e3e7492",
   "du-lieu/chuong-1/CreatureStats.csv": "42aa4175c8383dad",
@@ -492,7 +492,7 @@
   "anh/nhan-vat/viet-ngoai.webp": "1c33fe2b8ac0f873",
   "anh/nhan-vat/viet-tram.webp": "7411f4eda206c21e",
   "vo/vo.mjs": "bc6954c0a7346704",
-  "vo/ban-tin.json": "705ee94b62d0dc07",
+  "vo/ban-tin.json": "359da08cdbbef6d5",
   "index.html": "3bb032a884eaed6d"
  }
 }

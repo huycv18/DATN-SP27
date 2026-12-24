@@ -527,7 +527,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (ctx.map?.landmarks?.some((l) => l.id === 'LM-CINDER')) for (const [x, z, h, sang] of DEN_VACH) datDen(cam, 'cinder:den', x, z, h, sang);
     for (const mark of ctx.data?.LandmarkDecor ?? []) {
       if (mark.LayerID !== 'L1') continue;
-      const sang = giamChuyenDong() || Math.floor(time * 1.5) % 2 === 0;
+      const sang = giamChuyenDong() || Math.floor(time) % 2 === 0; // đổi tối đa một lần mỗi giây (Art 2026-12-24)
       if (mark.LandmarkID === 'LM-CINDER' && datDen(cam, 'cinder:hieu', mark.Center[0], mark.Center[1], 2.4, sang)) continue;
       if (!sang) continue;
       if (night) glow(g, cam, mark.Center[0], mark.Center[1], 1.8, MAU.cinder, mark.Height);
