@@ -17,7 +17,7 @@ GOC = (("Trước", CHUNG, 40, 400, (198, 31)),
        ("3/4", CHUNG, 440, 720, (538, 31)),
        ("Nghiêng", CHUNG, 860, 1060, None),
        ("Sau", CHUNG, 1170, 1490, None))
-CAO, Y0 = 650, 170  # 0,85 u
+CAO, Y0 = 650, 170  # 0,90 u
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
     tim = gx.HANG["linh"][3]
     d.text((40, 28), "LINH", font=gx.font(46), fill=tim)
     d.text((40, 92), "Thông dịch viên", font=gx.font(24), fill=gx.CHU)
-    d.text((40, 126), "Cao 0,85 u", font=gx.font(24), fill=gx.CHU)
+    d.text((40, 126), "Cao 0,90 u", font=gx.font(24), fill=gx.CHU)
     for t, y in (("Đỉnh đầu", Y0), ("Đường chân", Y0 + CAO)):
         d.line((150, y, 1890, y), fill=(196, 198, 206))
         d.text((40, y - 11), t, font=gx.font(15, False), fill=gx.XAM)
