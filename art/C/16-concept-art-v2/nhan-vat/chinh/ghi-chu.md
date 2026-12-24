@@ -6,7 +6,7 @@
 
 | Tờ | Dáng | Hình đang dùng |
 |---|---|---|
-| `dang-niamh.png` | Cúi nhẹ khoảng 25 độ, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thẳng dài qua gối | `gen/niamh-cui-v4-1.png`, khung `khung/niamh-cui-thang.png`, không thu đầu bằng code |
+| `dang-niamh.png` | Cúi nhẹ khoảng 25 độ, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thẳng dài qua gối | `gen/niamh-cui-v5.png`: từ `v4-1` (khung `khung/niamh-cui-thang.png`), `sua_niamh_v5.py` rút chân xa 36 px và cắt đuôi tóc đều, không sinh thêm |
 | `dang-viet.png` | Vác thùng vai trái, chân phải gác thùng, tay phải chỉ ngón cái vào mình | `gen/viet-vac-v4-ghep.png`: gốc `viet-vac-v3-1` (khung `khung_vac2.py`), ghép thêm bàn tay (`viet-tay-1`) và túi đùi (`viet-tui-1`) |
 
 Người dùng đã chốt tư thế. Hình sửa chưa duyệt. Dáng mẫu của Niamh là ảnh người khác, chỉ xem, không chép, không đưa vào lượt sinh.

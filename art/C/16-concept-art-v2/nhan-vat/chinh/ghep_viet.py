@@ -11,7 +11,7 @@ O = Path(__file__).resolve().parent
 sys.path.insert(0, str(O))
 import ghep_dang_chinh as g  # noqa: E402
 
-NIAMH = "niamh-cui-v4-1"
+NIAMH = "niamh-cui-v5"
 
 viet, _, _, linh = g.nguoi_cu()
 ingrid = g.v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A")
