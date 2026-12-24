@@ -376,7 +376,7 @@ Vật có va chạm:
 | Món | x (u) | y (u) | Ghi chú |
 |---|---|---|---|
 | CUM-19, bàn holo DEC-092 | -2,9 đến -1,5 | 1,05 đến 1,95 | Giữa phòng, ngoại lệ của luật sát vách, GDM duyệt 2026-12-25. Bàn thu từ 2,4 x 1,4 còn 1,4 x 0,9 cho vừa phòng. Bàn là món rời, không vẽ dính vào sàn |
-| CUM-21, máy thở | -2,6 đến -1,6 | 3,7 đến 4,1 | Vách bắc |
+| CUM-21, máy thở | -2,5 đến -1,7 | 3,7 đến 4,1 | Vách bắc |
 | CUM-23, máy chủ | -5,3 đến -4,9 | 1,4 đến 2,8 | Vách tây |
 | CUM-24, khóa cửa | 0,55 đến 0,85 | 0,95 đến 1,6 | Vách đông |
 | CUM-25, điều phối | -2,6 đến -1,6 | -1,5 đến -1,1 | Vách nam |
