@@ -65,6 +65,19 @@ GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây l
 
 Cờ lê nhỏ ở hông phải, búa ở hông trái, cuộn đồ sau lưng, số 03-A ở ngực trái: đúng ở cả bốn góc. Tờ bốn góc bản cũ (`turnaround-ingrid.png`) bỏ.
 
+### Ingrid thêm đồ nghề
+
+Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho ingrid: 2 cái túi hộp ở vai với 1 cái túi nhỏ ở phía bên phải sát cạnh túi đang đựng búa".
+
+| Thêm | Chỗ đặt | Đồ bên trong |
+|---|---|---|
+| Hai túi hộp | Mỗi vai một cái, đai quấn quanh bắp tay trên, mặt ngoài vai | Một bên tua vít và bút thử điện ló đầu, một bên có nắp đóng |
+| Một túi nhỏ | Trên đai, sát túi búa, phía ngoài. Nhìn thẳng là bên phải hình, tức hông trái của cô | Kìm hoặc cuộn băng dính ló ra |
+
+- Cùng da sẫm và chỉ may với hai túi đang có. Túi nhỏ bằng khoảng nửa túi búa.
+- Túi vai không che số 03-A, không vướng cờ lê khổng lồ vác trên vai phải ở dáng A.
+- Đúng bên ở cả bốn góc. Các túi và đồ cũ giữ nguyên chỗ.
+
 ## Phần D, bước 1: bốn con quái, bản 2
 
 Bản 1 (`driftlife/chinh/dang-bon-loai.png`) bị bỏ. Người dùng chốt 2026-12-24: "bản lúc bình thường là bản 2 còn khi tấn công sẽ là bản 1 nhưng là thêm tư thế của quái đang vào thế tấn công".
