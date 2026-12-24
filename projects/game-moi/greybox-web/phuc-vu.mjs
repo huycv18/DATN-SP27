@@ -2,7 +2,7 @@
 // Chạy: mục "greybox" trong .claude/launch.json.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { existsSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve, sep, extname, join } from 'node:path';
@@ -29,6 +29,11 @@ const TYPES = {
 // File cảnh PhotoCraft vừa lưu thì xuất hình rồi báo các trang đang mở nạp lại (GD-113).
 const CANH = join(ROOT, '../../file-craft/PhotoCraft/canh');
 const trang = new Set();
+/** Cảnh nào đang đặt món mon trong kho canh/mon/: chỉ xuất lại các cảnh đó. Khóa hình có dạng "VG1|L3|004|<mon>...". */
+export function canhDungMon(mon, thu = join(ROOT, 'greybox-web/anh/canh')) {
+  const co = new RegExp(`\\|${mon}(?![\\w-])`);
+  return readdirSync(thu).filter((t) => t.endsWith('.json') && Object.keys(JSON.parse(readFileSync(join(thu, t), 'utf8')).images).some((k) => co.test(k))).map((t) => t.slice(0, -5));
+}
 export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
   if (!existsSync(thu)) return null;
   const doi = new Set();
@@ -39,7 +44,7 @@ export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
     dangChay = true;
     const ma = [...doi];
     doi.clear();
-    const p = spawn(process.execPath, [...lenh, ...(ma.includes('mọi cảnh') ? [] : ma)], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
+    const p = spawn(process.execPath, [...lenh, ...ma], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
     p.on('error', (e) => console.error(e.message));
     p.on('close', (m) => {
       dangChay = false;
@@ -51,7 +56,8 @@ export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
   return watch(thu, { recursive: true }, (_, ten) => {
     const m = /^(mon[\\/])?([\w-]+)\.pcraft$/.exec(ten ?? '');
     if (!m || !existsSync(join(thu, ten))) return;
-    doi.add(m[1] ? 'mọi cảnh' : m[2]); // món trong kho nằm ở nhiều file vùng nên xuất lại hết
+    for (const c of m[1] ? canhDungMon(m[2]) : [m[2]]) doi.add(c);
+    if (!doi.size) return; // món mới, chưa cảnh nào đặt
     clearTimeout(hen);
     hen = setTimeout(chay, 400); // PhotoCraft ghi file làm nhiều nhịp
   });

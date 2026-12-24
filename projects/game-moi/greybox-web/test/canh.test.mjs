@@ -96,6 +96,19 @@ test('nạp hình: hình phòng về sau phần cần ngay, nạp lại lúc đa
   assert.equal(store.size, 3);
 });
 
+test('sửa một món trong kho thì chỉ xuất lại cảnh đang đặt món đó', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { canhDungMon } = await import('../phuc-vu.mjs');
+  const thu = mkdtempSync(join(tmpdir(), 'mon-'));
+  const ghi = (ma, ten) => writeFileSync(join(thu, `${ma}.json`), JSON.stringify({ images: { [`${ma}|L3|000|${ten}`]: {} } }));
+  ghi('VG1', 'vg1-nen copy 3');
+  ghi('VG2', 'vg1-nen-man');
+  assert.deepEqual([canhDungMon('vg1-nen', thu), canhDungMon('vg1-nen-man', thu), canhDungMon('la', thu)], [['VG1'], ['VG2'], []]);
+  rmSync(thu, { recursive: true });
+});
+
 test('hình chạm mép khổ giấy: đúng cạnh bị cắt, hình nằm trong thì không cạnh nào', async () => {
   const { canhCat } = await import('../../tools/canh/xuat.mjs');
   assert.deepEqual(canhCat([0, 40, 100, 160], 400, 200), [true, false, false, true]);
