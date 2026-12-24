@@ -124,3 +124,4 @@
 | 2026-12-24 | Người dùng: "duyệt tờ quái, làm tiếp các trạng thái còn lại" | Duyệt `C/16-concept-art-v2/driftlife/chinh/dang-bon-loai-v2.png`. Lao đỏ `#F75A46`, phóng điện tím `#B066FF`. Mở phần D bước 2 |
 | 2026-12-24 | Chiều cao Linh (người dùng): "linh chỉ cao hơn niamh 1 chút thôi nhé" | Lấy 0,85 u (điều hành chọn số, Niamh 0,80 u). GDD ghi 1,05 u, trình Huy sửa `ho-so-nhan-vat.md` mục 2b.2 và tờ so cỡ |
 | 2026-12-24 | Trả lại Ingrid bản 3 (người dùng): "vẫn cao quá, cho lùn thôi và độ tuổi u50. phần cơ thể rút ngắn lại" | Bản 4 cao 0,80 u (điều hành chọn số), giữ bề ngang, mặt gần 50 tuổi. GDD ghi 0,95 u, trình Huy sửa cùng chiều cao Linh |
+| 2026-12-24 | Ingrid (người dùng): "dáng lùn nhất team lùn rõ luôn", "tự tin bá đạo hơn với cây cờ lê to" | Cao 0,70 u thay cho 0,80 u (điều hành chọn số). Cờ lê dài gần bằng người. Vẽ hai dáng để chọn |
