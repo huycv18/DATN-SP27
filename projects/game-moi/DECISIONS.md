@@ -846,3 +846,5 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Nhân vật đứng trong không gian tĩnh quá, với góc cam nên cho xa hơn xíu để nhìn map cho dễ. Khi đi tới viền map thì nên đẩy nó mạnh và và trong sâu hơn chút".
 - Thử trên bản web (PROPOSED): cỡ khung camera 6,5 thay 5, nhân vật cao khoảng 83 px thay 108 px ở 1080p. Rìa map: bay tự do 4 u, đẩy 18 u/s, đưa vào sâu 8 u. Nhân vật có thế lơ lửng khi đứng yên.
 - Lead bay lại và chốt số xong mới sửa đồng loạt `ky-thuat.md`, `nguoi-choi.md`, `map.md` và cỡ 108 px ở phần Art.
+- Lead bay lại: "Oke rồi". Chốt camera cỡ khung 6,5 và rìa map: tự do 4 u, đẩy 18 u/s, vào sâu 8 u, nhả ở 6 u, không tính vào trần lực ngoài 12 u/s.
+- Lead: "không để nhân vật quay theo hướng đặt chuột được ko". Thân quay theo hướng bay, chỉ quay về con trỏ khi dùng trang bị và giữ thêm 0,4 giây (PROPOSED). Chuột vẫn quyết hướng bắn, khớp D-EXP-01.
