@@ -80,7 +80,7 @@ function tilesOf(chunks, area) {
   for (let col = col0; col <= col1; col++) {
     for (let row = row0; row <= row1; row++) {
       const c = byCell.get(`${col},${row}`);
-      out.push({ key: `${col},${row}`, id: c?.id ?? null, x: minX + col * w, z: minZ + row * d, w, d });
+      out.push({ key: `${col},${row}`, col, id: c?.id ?? null, x: minX + col * w, z: minZ + row * d, w, d });
     }
   }
   return out;
@@ -108,29 +108,39 @@ const outside = (base, x, z) => Math.hypot(
   Math.max(base.minZ - z, 0, z - base.maxZ),
 );
 
-// Mảnh L2 theo LayerScatter: cạnh dài theo ba cỡ, cạnh ngắn theo tỷ lệ, viền gãy, xoay tự do.
+// Hình mẫu L2: cạnh dài theo cỡ, cạnh ngắn theo tỷ lệ, xoay tự do. sizes: [{ Min, Max, count }].
+// Xác tàu là hộp viền gãy, đá là khối nhiều cạnh.
 const MIN_SIDE = 0.8;
-function scatterVariants(scatter, rng, thick) {
-  const perBucket = scatter.PieceSizes.map((size) => ({ size, count: Math.max(4, Math.round(size.WeightPercent / 4)) }));
+function scatterVariants(sizes, widthRatio, rng, thick) {
   const out = [];
   for (const wreck of [true, false]) {
-    perBucket.forEach(({ size, count }, bucket) => {
-      for (let i = 0; i < count; i++) {
+    sizes.forEach((size, bucket) => {
+      for (let i = 0; i < size.count; i++) {
         const w = rng.range(size.Min, size.Max);
-        const d = Math.min(w, Math.max(MIN_SIDE, w * rng.range(scatter.WidthRatio[0], scatter.WidthRatio[1])));
+        // Đá tròn hơn xác: cạnh ngắn không dưới 0,6 cạnh dài.
+        const ratio = wreck ? widthRatio : [Math.max(0.6, widthRatio[0]), Math.max(0.9, widthRatio[1])];
+        const d = Math.min(w, Math.max(MIN_SIDE, w * rng.range(ratio[0], ratio[1])));
         const angle = rng.range(0, 180);
-        // Đỉnh chỉ kéo vào trong hộp, nên hộp w x d vẫn bao trọn mảnh khi xét khe.
-        const box = footprint({ shape: 'box', x: 0, z: 0, w, d, rotDeg: angle });
-        const ring = [];
-        box.forEach((a, k) => {
-          const b = box[(k + 1) % box.length];
-          ring.push(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
-        });
-        const poly = ring.map(([x, z]) => {
-          const t = wreck ? rng.range(0.93, 1) : rng.range(0.88, 1);
-          return [x * t, z * t];
-        });
         const rad = (angle * Math.PI) / 180;
+        // Đỉnh luôn nằm trong hộp w x d, nên hộp vẫn bao trọn mảnh khi xét khe.
+        let poly;
+        if (wreck) {
+          const box = footprint({ shape: 'box', x: 0, z: 0, w, d, rotDeg: angle });
+          poly = box.flatMap((a, k) => {
+            const b = box[(k + 1) % box.length];
+            return [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]];
+          }).map(([x, z]) => {
+            const t = rng.range(0.93, 1);
+            return [x * t, z * t];
+          });
+        } else {
+          poly = Array.from({ length: 8 }, (_, k) => {
+            const a = ((k + rng.range(-0.3, 0.3)) / 8) * Math.PI * 2;
+            const t = rng.range(0.82, 1);
+            const [u, v] = [(Math.cos(a) * w * t) / 2, (Math.sin(a) * d * t) / 2];
+            return [u * Math.cos(rad) - v * Math.sin(rad), u * Math.sin(rad) + v * Math.cos(rad)];
+          });
+        }
         out.push({ wreck, bucket, poly, thick: wreck ? thick : thick * 1.3, ext: { w, d }, half: [w / 2, d / 2], axis: [Math.cos(rad), Math.sin(rad)] });
       }
     });
@@ -153,7 +163,7 @@ export function apart(a, b, gap) {
   return false;
 }
 
-// Lưới băm để xét khe, ô 4 u lớn hơn tầm chạm của hai mảnh lớn nhất.
+// Lưới băm để xét khe. Mảnh to để riêng một danh sách, mảnh nhỏ theo ô 4 u.
 function spatial(gap) {
   const SIZE = 4;
   const map = new Map();
@@ -167,8 +177,9 @@ function spatial(gap) {
     fits(o) {
       const i = Math.floor(o.x / SIZE);
       const j = Math.floor(o.z / SIZE);
-      for (let a = i - 1; a <= i + 1; a++) {
-        for (let b = j - 1; b <= j + 1; b++) {
+      const n = Math.ceil((Math.hypot(o.half[0], o.half[1]) + SIZE / 2 + gap) / SIZE);
+      for (let a = i - n; a <= i + n; a++) {
+        for (let b = j - n; b <= j + n; b++) {
           if ((map.get(`${a},${b}`) ?? []).some((q) => !apart(o, q, gap))) return false;
         }
       }
@@ -177,7 +188,8 @@ function spatial(gap) {
   };
 }
 
-const CARRY = 6; // u2, phần thiếu tối đa được dồn sang ô kế
+const CARRY = 6; // u2, hết chỗ thì chỉ dồn chừng này sang ô kế
+const SIGHT_CLEAR = 1.5; // u, khoảng trống quanh mốc nhìn để nó không lẫn vào mảnh nền
 
 // Trôi của L2 rải thưa: biên độ nhỏ hơn nửa khe nên không bao giờ chạm nhau.
 const L2_DRIFT_AMP = 0.15;
@@ -204,7 +216,11 @@ export function buildDecor(data, map, rng, params) {
     }
     return [c.Area, out];
   }));
-  const outer = coverage.outer_belt ?? { L2CoveragePercent: 25, L3CoveragePercent: 20, WreckRatioPercent: 60 };
+  // Vành đai ngoài chia theo khu của cột. Ô ảo ngoài map lấy khu của cột gần nhất.
+  const depthOf = data?.GeneratorSettings?.ColumnDepthTags ?? ['Near'];
+  const areaOf = (tile) => (tile.id === 'AN-EMBER' && coverage.ember_mooring)
+    || coverage[`outer_belt_${depthOf[Math.min(depthOf.length - 1, Math.max(0, tile.col))].toLowerCase()}`]
+    || { Area: 'default', L2CoveragePercent: 8, L3CoveragePercent: 12, WreckRatioPercent: 60 };
   const base = rng.fork(`decor:${map?.seed ?? 0}`);
   // Rìa mở: rải ra tới DecorMargin ngoài vùng gốc, độ phủ theo khoảng cách (số ở map.rim.decor).
   const rim = map?.rim?.mode === 'open' && map.rim.base && map.rim.decor ? { base: map.rim.base, ...map.rim.decor } : null;
@@ -216,15 +232,15 @@ export function buildDecor(data, map, rng, params) {
     if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id]);
   }
   const percentAt = (cell, layer) => {
+    const inside = areaOf(cell.tile)[`${layer}CoveragePercent`] ?? 0;
     const d = rim ? outside(rim.base, cell.x + cell.w / 2, cell.z + cell.d / 2) : 0;
     if (d > 0) {
       if (d > far[layer]) return 0;
       // Ngoài dải cuối (chỉ L3 tới đó) thì giữ độ phủ của dải cuối.
       const band = rim.coverage.find((r) => d > r.from && d <= r.to) ?? rim.coverage.at(-1);
-      return band?.[layer.toLowerCase()] ?? 0;
+      return Math.min(inside, band?.[layer.toLowerCase()] ?? 0); // ngoài map không dày hơn khu bên cạnh
     }
-    const area = cell.tile.id === 'AN-EMBER' ? coverage.ember_mooring ?? outer : outer;
-    return area[`${layer}CoveragePercent`] ?? 20;
+    return inside;
   };
   const ember = map?.chunks?.find((c) => c.id === 'AN-EMBER');
   const marks = ember ? data?.LandmarkDecor ?? [] : [];
@@ -235,11 +251,17 @@ export function buildDecor(data, map, rng, params) {
     const tiles = tilesOf(map?.chunks, grown(far[layer] ?? rim?.margin));
     const cells = cellsOf(tiles);
     const scatter = data?.LayerScatter?.find((o) => o.LayerID === layer && o.AllowOverlap === false);
-    const variants = scatter
-      ? scatterVariants(scatter, base.fork(`mau:${layer}`), KITS[layer].thick)
-      : makeVariants(layer, base.fork(`mau:${layer}`));
-    const wrecks = variants.filter((v) => v.wreck);
-    const rocks = variants.filter((v) => !v.wreck);
+    // Bộ hình của một khu: khu có khai cỡ riêng thì dùng cỡ đó, không thì ba cỡ của LayerScatter.
+    const kits = {};
+    const variants = scatter ? [] : makeVariants(layer, base.fork(`mau:${layer}`));
+    const kitOf = (area) => (kits[area.Area] ??= (() => {
+      const size = area[`${layer}PieceSize`];
+      const sizes = size ? [{ Min: size[0], Max: size[1], count: 8, WeightPercent: 100 }]
+        : scatter?.PieceSizes.map((o) => ({ ...o, count: Math.max(4, Math.round(o.WeightPercent / 4)) })) ?? [];
+      const own = scatter ? scatterVariants(sizes, area[`${layer}WidthRatio`] ?? scatter.WidthRatio, base.fork(`mau:${layer}:${area.Area}`), KITS[layer].thick) : variants;
+      if (scatter) variants.push(...own);
+      return { sizes, wreck: own.filter((v) => v.wreck), rock: own.filter((v) => !v.wreck) };
+    })());
     const f = profile.Parallax;
     const [h0, h1] = profile.HeightRange;
     const drift = profile.MaxDriftSpeed ?? 0;
@@ -256,64 +278,71 @@ export function buildDecor(data, map, rng, params) {
         amp, freq: amp ? speed / amp : 0, phase: r() * Math.PI * 2, dir: r() * Math.PI * 2,
       });
     };
-    const kindOf = (r, tile) => {
-      const area = tile.id === 'AN-EMBER' ? coverage.ember_mooring ?? outer : outer;
-      return r() < (area.WreckRatioPercent ?? 60) / 100 ? wrecks : rocks;
+    const pickIn = (r, area) => {
+      const kit = kitOf(area);
+      const list = r() < (area.WreckRatioPercent ?? 60) / 100 ? kit.wreck : kit.rock;
+      if (kit.sizes.length < 2) return r.pick(list);
+      let roll = r() * kit.sizes.reduce((sum, o) => sum + o.WeightPercent, 0);
+      const bucket = Math.max(0, kit.sizes.findIndex((o) => (roll -= o.WeightPercent) < 0));
+      return r.pick(list.filter((v) => v.bucket === bucket));
     };
     const r = base.fork(layer);
-    if (scatter) {
-      const space = spatial(scatter.MinGap);
+    if (layer === 'L2' || layer === 'L3') {
+      const space = scatter && spatial(scatter.MinGap);
+      const inLayer = (chunk, x, z) => ({ x: x - (1 - f) * (chunk.x + chunk.w / 2), z: z - (1 - f) * (chunk.z + chunk.d / 2) });
       // Sàn bến đặt trước và tính vào độ phủ của Ember Mooring.
       let taken = 0;
-      for (const mark of marks) {
+      for (const mark of space ? marks : []) {
         if (mark.LayerID !== layer) continue;
         const rad = ((mark.RotationDeg ?? 0) * Math.PI) / 180;
-        space.add({
-          x: mark.Center[0] - (1 - f) * (ember.x + ember.w / 2), z: mark.Center[1] - (1 - f) * (ember.z + ember.d / 2),
-          half: [mark.Size[0] / 2, mark.Size[1] / 2], axis: [Math.cos(rad), Math.sin(rad)],
-        });
+        space.add({ ...inLayer(ember, mark.Center[0], mark.Center[1]), half: [mark.Size[0] / 2, mark.Size[1] / 2], axis: [Math.cos(rad), Math.sin(rad)] });
         if (scatter.CountLandmarkDecorInCoverage) taken += mark.Size[0] * mark.Size[1];
+      }
+      // Chừa chỗ cho mốc nhìn.
+      for (const s of space ? map?.sights ?? [] : []) {
+        const rad = (s.rotDeg * Math.PI) / 180;
+        space.add({ x: f * s.x, z: f * s.z, half: [s.w / 2 + SIGHT_CLEAR, s.d / 2 + SIGHT_CLEAR], axis: [Math.cos(rad), Math.sin(rad)] });
       }
       const want = (cell) => (percentAt(cell, layer) / 100) * f * f * cell.w * cell.d;
       const emberWant = cells.reduce((sum, c) => sum + (c.tile.id === 'AN-EMBER' ? want(c) : 0), 0);
       const emberShare = emberWant > 0 ? Math.max(0, emberWant - taken) / emberWant : 1;
-      const weights = scatter.PieceSizes.map((o) => o.WeightPercent);
-      const total = weights.reduce((a, b) => a + b, 0);
-      // Diện tích còn phải rải, dồn sang ô sau. Mỗi mức phủ một sổ, để phần lẻ không chảy sang vùng khác.
-      const debt = {};
+      // Mỗi khu và mức phủ một sổ: diện tích còn phải rải dồn sang ô sau, đủ cho cụm kế tiếp thì đặt.
+      // Cụm bốc trước rồi mới đợi đủ, để mảnh to không bị bốc hụt.
+      const books = {};
       for (const cell of cells) {
-        const inEmber = cell.tile.id === 'AN-EMBER';
-        const key = inEmber ? 'ember' : percentAt(cell, layer);
+        const area = areaOf(cell.tile);
         const share = want(cell);
         if (!share) continue;
-        debt[key] = (debt[key] ?? 0) + (inEmber ? share * emberShare : share);
-        for (let fails = 0; debt[key] > 0.5 && fails < scatter.MaxPlacementFailures;) {
-          let roll = r() * total;
-          const bucket = Math.max(0, weights.findIndex((w) => (roll -= w) < 0));
-          const variant = r.pick(kindOf(r, cell.tile).filter((v) => v.bucket === bucket));
-          const qx = cell.x + r() * cell.w;
-          const qz = cell.z + r() * cell.d;
-          const box = { x: f * qx, z: f * qz, half: variant.half, axis: variant.axis };
-          if (!space.fits(box)) { fails++; continue; }
-          space.add(box);
-          place(r, cell.tile, variant, qx, qz);
-          debt[key] -= variant.area;
-          fails = 0;
-          if (debt[key] <= 0.5) break;
-        }
-        debt[key] = Math.min(debt[key], CARRY); // hết chỗ thì chỉ dồn một ít sang ô sau
-      }
-    } else if (layer === 'L2' || layer === 'L3') {
-      const debt = {};
-      for (const cell of cells) {
-        const key = percentAt(cell, layer);
-        if (!key) continue;
-        debt[key] = (debt[key] ?? 0) + (key / 100) * f * f * cell.w * cell.d;
+        const book = (books[`${area.Area}:${percentAt(cell, layer)}`] ??= { debt: 0, group: null });
+        book.debt += cell.tile.id === 'AN-EMBER' ? share * emberShare : share;
         for (;;) {
-          const variant = r.pick(kindOf(r, cell.tile));
-          if (debt[key] < variant.area / 2) break; // phần lẻ dồn sang ô sau
-          place(r, cell.tile, variant, cell.x + r() * cell.w, cell.z + r() * cell.d);
-          debt[key] -= variant.area;
+          const [least, most] = area[`${layer}ClusterPieces`] ?? [1, 1];
+          book.group ??= Array.from({ length: least + r.int(most - least + 1) }, () => pickIn(r, area));
+          if (book.debt < book.group.reduce((sum, v) => sum + v.area, 0) / 2) break;
+          const cx = cell.x + r() * cell.w;
+          const cz = cell.z + r() * cell.d;
+          let full = false;
+          for (const variant of book.group) {
+            // Mảnh đầu ở tâm cụm, mảnh sau tìm chỗ quanh đó, càng hụt càng ra xa.
+            for (let fails = 0; ; fails++) {
+              const out = variant === book.group[0] && !fails ? 0 : 2 + fails * 0.1;
+              const lone = book.group.length === 1;
+              const qx = lone ? cell.x + r() * cell.w : cx + r.range(-out, out);
+              const qz = lone ? cell.z + r() * cell.d : cz + r.range(-out, out);
+              const box = { x: f * qx, z: f * qz, half: variant.half, axis: variant.axis };
+              if (space && !space.fits(box)) {
+                if (fails < scatter.MaxPlacementFailures) continue;
+                full = true;
+                break;
+              }
+              space?.add(box);
+              place(r, cell.tile, variant, qx, qz);
+              book.debt -= variant.area;
+              break;
+            }
+          }
+          book.group = null;
+          if (full) { book.debt = Math.min(book.debt, CARRY); break; }
         }
       }
     } else {
@@ -322,7 +351,7 @@ export function buildDecor(data, map, rng, params) {
         const perScreen = layer === 'L4' ? 1.5 : 1; // PiecesPerScreen 1..2 và 0..2
         const expected = (perScreen * f * f * tile.w * tile.d) / 251; // 251 u2 là mặt phẳng thấy ở size 5
         const n = Math.floor(expected) + (tr() < expected % 1 ? 1 : 0);
-        for (let i = 0; i < n; i++) place(tr, tile, tr.pick(kindOf(tr, tile)), tile.x + tr() * tile.w, tile.z + tr() * tile.d);
+        for (let i = 0; i < n; i++) place(tr, tile, pickIn(tr, areaOf(tile)), tile.x + tr() * tile.w, tile.z + tr() * tile.d);
       }
     }
     layers[layer] = { profile, variants, pieces, res: KITS[layer].res };

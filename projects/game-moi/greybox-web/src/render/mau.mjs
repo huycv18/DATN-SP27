@@ -2,7 +2,7 @@
 export const MAU = {
   // Nền và khối lớp sâu theo họ chàm (art/projects/the-novent/style-guide.md mục 3).
   sky: '#121236', star: '#565A80', ink: '#18181C', deepWreck: '#4E5A8A', deepRock: '#364272',
-  silhouette: '#050507', wreckLamp: '#D98A2B', // mốc nhìn: hổ phách tối, không trùng màu node hay viền tương tác
+  silhouette: '#A9BDF0', wreckLamp: '#D98A2B', // mốc nhìn: hổ phách tối, không trùng màu node hay viền tương tác
 
   Wreck: '#8A8A9A', Asteroid: '#96877A', Hull: '#4A5A6A', Shatterline: '#5A4A3A',
   Door: '#B478FF', CinderWall: '#A0A8BA', CinderProp: '#C8873C', unknown: '#FF00FF',

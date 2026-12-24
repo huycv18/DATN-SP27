@@ -755,7 +755,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
 
-      const maxPct = param(ctx, 'LayerCoverage.outer_belt.L0MaxScreenCoveragePercent', 15);
+      const maxPct = param(ctx, 'LayerCoverage.outer_belt_near.L0MaxScreenCoveragePercent', 15);
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
       // Mảnh L0 che người thì mờ đi.

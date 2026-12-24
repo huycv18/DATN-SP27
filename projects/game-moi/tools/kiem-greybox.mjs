@@ -37,6 +37,18 @@ export function sdf(o, x, y) {
   const qx = Math.abs(dx * c + dy * s) - o.Size[0] / 2, qy = Math.abs(-dx * s + dy * c) - o.Size[1] / 2;
   return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0);
 }
+// Phần hình của mốc nhìn thấy được khi camera ở cam (0 đến 1): lưới điểm trên hình, trong khung và không bị khối L1 che.
+// Mốc nằm ở L2 nên hiện lệch theo Parallax f, và nằm thấp nên khối đứng phía camera che được nó.
+export function phanLo(v, tam, cam, vat, { f, cot, ngang, doc }) {
+  const xoay = rad(v.Kind === 'Silhouette' ? -45 : v.RotationDeg), c = Math.cos(xoay), s = Math.sin(xoay), q = Math.SQRT1_2; let lo = 0;
+  const gan = vat.filter((o) => Math.hypot(o.Center[0] - tam[0], o.Center[1] - tam[1]) < 14 + (o.Radius ?? Math.hypot(...o.Size) / 2));
+  for (const a of [-0.4, -0.2, 0, 0.2, 0.4]) for (const b of [-0.35, 0, 0.35]) {
+    const x = cam[0] + f * (tam[0] - cam[0]) + a * v.Size[0] * c - b * v.Size[1] * s, y = cam[1] + f * (tam[1] - cam[1]) + a * v.Size[0] * s + b * v.Size[1] * c, dx = x - cam[0], dy = y - cam[1];
+    if (Math.abs(dx - dy) * q > ngang || Math.abs((dx + dy) * q + v.Height * cot) > doc) continue;
+    if (!gan.some((o) => { for (let h = 0; h <= o.Height; h += 0.4) { const k = (h - v.Height) * cot * q; if (sdf(o, x - k, y - k) < 0) return true; } return false; })) lo++;
+  }
+  return lo / 15;
+}
 const hop = (x0, y0, x1, y1) => ({ Shape: 'Box', Center: [(x0 + x1) / 2, (y0 + y1) / 2], Size: [x1 - x0, y1 - y0], RotationDeg: 0, Radius: null });
 const tron = (x, y, r) => ({ Shape: 'Circle', Center: [x, y], Radius: r, RotationDeg: 0, Size: null });
 const thanh = (a, b, w) => ({ Shape: 'Box', Center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], Size: [Math.hypot(b[0] - a[0], b[1] - a[1]), w], RotationDeg: (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, Radius: null });
@@ -317,7 +329,8 @@ export function kiem(tho, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = f
   // số so với config
   const so = (t, dong, tr) => { const r = G.tsd.find((x) => x[0] === t && x[1] === dong && x[2] === tr); return r ? +r[3] : NaN; };
   for (const [t, dong, tr] of [['OxygenProfile', 'oxy_lv0', 'OxygenCapacity'], ['OxygenProfile', 'oxy_lv0', 'BaseConsumption'], ['PlayerMovement', 'thruster_lv0', 'MaxMoveSpeed']]) if (J[t][0][tr] !== so(t, dong, tr)) sai('K2', `${t}.${tr} = ${J[t][0][tr]}, config ghi ${so(t, dong, tr)}`);
-  for (const t of ['PlayerMovement', 'DashProfile', 'ExtractionProfile', 'OxyWarningProfile', 'MapLayout']) for (const [k, d] of Object.entries(G.bang[t])) if (/^(decimal|int)$/.test(d.kieu) && d.macDinh !== '' && d.macDinh !== 'null' && J[t][0][k] !== +d.macDinh) sai('K2', `${t}.${k} = ${J[t][0][k]}, FieldRegistry ghi ${d.macDinh}`);
+  for (const [z, w] of Object.entries(J.GeneratorSettings.ZoneTypeWeights)) for (const k of Object.keys(w)) if (!G.bang.ChunkTypeWeight?.[k]) sai('K2', `Trọng số ${z}.${k}: FieldRegistry không có trường ChunkTypeWeight.${k}`);
+  for (const t of ['PlayerMovement', 'DashProfile', 'ExtractionProfile', 'OxyWarningProfile', 'MapLayout', 'SpawnProfile']) for (const [k, d] of Object.entries(G.bang[t])) if (/^(decimal|int)$/.test(d.kieu) && d.macDinh !== '' && d.macDinh !== 'null' && !(t === 'SpawnProfile' && d.trangThai === 'REFERENCE') && J[t][0][k] !== +d.macDinh) sai('K2', `${t}.${k} = ${J[t][0][k]}, FieldRegistry ghi ${d.macDinh}`);
   for (const l of J.LayerVisualProfile) for (const [k, v] of [['Parallax', l.Parallax], ['Fog', l.Fog], ['BrightnessCap', l.BrightnessCap]]) { const r = G.vd.find((x) => x[0] === 'LayerVisualProfile' && x[1] === l.LayerID && x[2] === k); if (r && +r[3] !== v) sai('K2', `${l.LayerID}.${k} = ${v}, VisualDepth.csv ghi ${r[3]}`); }
   if (!Number.isInteger(J.LayoutVersion) || J.LayoutVersion < 1) sai('K2', 'LayoutVersion phải là số nguyên từ 1');
   if (maBoCuc(tho) !== J.LayoutHash) sai('K0', `Bố cục đã đổi mà LayoutHash chưa đổi. Tăng LayoutVersion rồi ghi LayoutHash = "${maBoCuc(tho)}"`);
@@ -538,7 +551,8 @@ export function kiem(tho, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = f
   // hazard đang bật, Beacon, Cinder hay cụm mốc trong tầm nhìn. Tầm nhìn là đúng khung hình camera chiếu xuống mặt bay.
   const [CR, CC] = J.Camera[0].ReferenceResolution, NUA_NGANG = J.Camera[0].Size * CR / CC, NUA_DOC = J.Camera[0].Size / Math.sin(J.Camera[0].EulerAngles[0] * Math.PI / 180), TOC = J.PlayerMovement[0].MaxMoveSpeed, trong = [], trongKhu = { Near: [], Mid: [], Far: [] }, trongNhin = [];
   // Mốc nhìn nằm ở L2: lệch theo Parallax và thấp hơn mặt bay, nên tính đúng chỗ hiện trên màn.
-  const F2 = J.LayerVisualProfile.find((l) => l.LayerID === 'L2').Parallax, COT = 1 / Math.tan(J.Camera[0].EulerAngles[0] * Math.PI / 180);
+  const F2 = J.LayerVisualProfile.find((l) => l.LayerID === 'L2').Parallax, COT = 1 / Math.tan(J.Camera[0].EulerAngles[0] * Math.PI / 180), KHUNG = { f: F2, cot: COT, ngang: NUA_NGANG, doc: NUA_DOC };
+  for (const v of J.SightMark ?? []) if (theo[v.ChunkID] && phanLo(v, v.LocalPosition, v.LocalPosition, theo[v.ChunkID].Obstacles, KHUNG) < 0.5) sai('K13', `${v.SightMarkID}: khối của chunk che quá nửa, không lộ ra khi bay ngang`);
   const doTrong = (r, xa, s) => {
     const o = r.o, oCua = Object.fromEntries(Object.entries(o).map(([k, id]) => [id, k.split(',').map(Number)])), dat = (id, p) => [oCua[id][0] * 40 + p[0], oCua[id][1] * 24 + p[1]];
     const nd = raiNoiDung(J, { cells: Object.entries(oCua).map(([chunkId, [col, row]]) => ({ col, row, chunkId })), beaconMarkerIds: r.beacon }, s);
@@ -547,8 +561,14 @@ export function kiem(tho, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = f
     const L = do1({ ...xa.L, c: new Float32Array(xa.L.c.length).fill(NUA_DOC + 1) }, vat, NUA_DOC + 1), q = rngTu(s);
     // khối lớn tính theo cạnh hẹp của khung hình, điểm nhỏ tính đúng khung hình xoay 45 độ
     const thay = ([x, y]) => L.c[L.at(x, y)] <= NUA_DOC || diem.some(([a, b]) => Math.abs(a - x - b + y) * Math.SQRT1_2 <= NUA_NGANG && Math.abs(a - x + b - y) * Math.SQRT1_2 <= NUA_DOC);
-    const mocNhin = (J.SightMark ?? []).filter((v) => oCua[v.ChunkID] && J.GeneratorSettings.ColumnDepthTags[oCua[v.ChunkID][0]] !== 'Far').map((v) => [...dat(v.ChunkID, v.LocalPosition), v.Height * COT]);
-    const ngam = ([x, y]) => mocNhin.some(([a, b, lech]) => F2 * Math.abs(a - x - b + y) * Math.SQRT1_2 <= NUA_NGANG && Math.abs(F2 * (a - x + b - y) * Math.SQRT1_2 + lech) <= NUA_DOC);
+    // Chỉ tính mốc lộ ra ít nhất một nửa hình. Nhớ theo ô 1 u cho nhanh.
+    const mocNhin = (J.SightMark ?? []).filter((v) => oCua[v.ChunkID] && J.GeneratorSettings.ColumnDepthTags[oCua[v.ChunkID][0]] !== 'Far').map((v) => ({ v, tam: dat(v.ChunkID, v.LocalPosition), nho: new Map() }));
+    const khoi = Object.keys(oCua).flatMap((id) => theo[id].Obstacles.map((k) => doi(k, oCua[id][0] * 40, oCua[id][1] * 24)));
+    const ngam = ([x, y]) => mocNhin.some(({ v, tam, nho }) => {
+      if (Math.hypot(tam[0] - x, tam[1] - y) > 16) return false;
+      const k = `${Math.round(x)},${Math.round(y)}`; if (!nho.has(k)) nho.set(k, phanLo(v, tam, [Math.round(x), Math.round(y)], khoi, KHUNG) >= 0.5);
+      return nho.get(k);
+    });
     const ghi = (dai, x) => { trong.push(dai / TOC); trongKhu[J.GeneratorSettings.ColumnDepthTags[Math.min(LM.GridColumns - 1, Math.floor(x / 40))]].push(dai / TOC); };
     for (const kv of ['Near', 'Mid', 'Far']) { const ds = Object.entries(o).filter(([k]) => J.GeneratorSettings.ColumnDepthTags[+k.split(',')[0]] === kv); for (let i = 0; i < 4; i++) {
       const [k, id] = ds[q.int(ds.length)], c = k.split(',').map(Number), p = cong[id][0], [x, y] = TRONG[p]; let dai = 0, daiNhin = 0, truoc = null;
@@ -614,6 +634,10 @@ export function caHong() {
     ['Bỏ cửa D1, khu Linh mở sẵn', 'K10', (J) => { J.CinderScene.Doors.find((d) => d.DoorID === 'D1').Collider.Center = [32, 30]; }],
     ...caHongSo().map(([ten, sua]) => [ten, 'K12', sua]),
     ['Bóp lối C2 sang C3 còn 2,8 u', 'K10', (J) => { const p = J.CinderScene.Openings.find((o) => o.OpeningID === 'C2-C3'); J.CinderScene.Walls.push(vat(p.From[0] + 0.1, p.From[1], 0.2, 0.4)); }, 'C2-C3'],
+    ['Mật độ khu Gần lệch mặc định FieldRegistry', 'K2', (J) => { J.SpawnProfile[0].DensityMultiplierNear = 0.6; }, 'FieldRegistry'],
+    ['Trọng số cho loại chunk không có trong FieldRegistry', 'K2', (J) => { J.GeneratorSettings.ZoneTypeWeights.Near.EmptyArea = 5; }, 'ChunkTypeWeight'],
+    ['Cho hai Beacon ở cột kề nhau', 'K9', (J) => { J.GeneratorSettings.BeaconMinColumnGap = 1; }, 'cách ít nhất 2 cột'],
+    ['Kê khối lớn che mốc nhìn', 'K13', (J) => { const v = J.SightMark[0]; ch(J, v.ChunkID).Obstacles.push(vat(v.LocalPosition[0] - 3.2, v.LocalPosition[1] - 3.2, 5, 5)); }, 'lộ'],
     ['Khu Gần và Giữa trống trơn', 'K13', (J) => { J.SightMark = []; J.SpawnProfile[0].DensityMultiplierNear = 0; J.SpawnProfile[0].DensityMultiplierMid = 0; }],
     ['Sửa một ô của seed mẫu', 'K11', (J) => { const c = J.GeneratorSettings.ReferenceSeeds[0].Cells.find((q) => !q.ChunkID.startsWith('AN')); c.ChunkID = c.ChunkID === 'G-M01' ? 'G-M02' : 'G-M01'; }],
   ];

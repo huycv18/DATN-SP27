@@ -24,7 +24,7 @@ export function createSights({ makeCanvas, findImage, calm }) {
     return bakeVariant({ wreck: true, poly, thick: THICK }, profile, 1, makeCanvas, proj);
   }
 
-  // Bóng đen, nhòe, không viền: hình của loài đó, chưa có hình thì một thân dài uốn lượn.
+  // Bóng sáng hơn nền một chút, nhòe, không viền: hình của loài đó, chưa có hình thì một thân dài uốn lượn.
   function silhouette(s, profile) {
     const entry = findImage([s.contentId], { types: ['sprite'] });
     const w = s.w * PX_U;

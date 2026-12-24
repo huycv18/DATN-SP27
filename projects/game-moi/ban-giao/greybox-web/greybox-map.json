@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "LayoutVersion": 13,
-  "LayoutHash": "1b194e0c",
+  "LayoutHash": "dd1c8424",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -1403,7 +1403,7 @@
       "Shatterline": {"Min": [480,-96], "Max": [488,192]},
       "DecorMargin": 48,
       "DebrisCoverage": [
-        {"FromDistance": 0, "ToDistance": 8, "L2CoveragePercent": 14, "L3CoveragePercent": 16},
+        {"FromDistance": 0, "ToDistance": 8, "L2CoveragePercent": 12, "L3CoveragePercent": 14},
         {"FromDistance": 8, "ToDistance": 16, "L2CoveragePercent": 8, "L3CoveragePercent": 12},
         {"FromDistance": 16, "ToDistance": 48, "L2CoveragePercent": 4, "L3CoveragePercent": 8}
       ],
@@ -1568,26 +1568,28 @@
     {"LayerID": "Sky", "HeightRange": null, "Parallax": 0.05, "Fog": null, "BrightnessCap": null, "Blur": null, "Saturation": null, "Outline": null, "MaxDriftSpeed": null, "PiecesPerScreen": null, "ReceivesShadow": false, "HasGameplay": false}
   ],
   "LayerCoverage": [
-    {"Area": "outer_belt", "L2CoveragePercent": 25, "L3CoveragePercent": 20, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15},
+    {"Area": "outer_belt_near", "L2CoveragePercent": 4, "L3CoveragePercent": 6, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [2,5], "L2WidthRatio": [0.4,0.8], "L2ClusterPieces": [1,1]},
+    {"Area": "outer_belt_mid", "L2CoveragePercent": 8, "L3CoveragePercent": 12, "WreckRatioPercent": 90, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [4,12], "L2WidthRatio": [0.2,0.35], "L2ClusterPieces": [1,1]},
+    {"Area": "outer_belt_far", "L2CoveragePercent": 12, "L3CoveragePercent": 14, "WreckRatioPercent": 15, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [2,8], "L2WidthRatio": [0.6,0.9], "L2ClusterPieces": [3,6]},
     {"Area": "ember_mooring", "L2CoveragePercent": 40, "L3CoveragePercent": 20, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15}
   ],
   "SightMark": [
-    {"SightMarkID": "G-M01:MN", "ChunkID": "G-M01", "LocalPosition": [26,5], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 25, "Height": -2},
-    {"SightMarkID": "G-M02:MN", "ChunkID": "G-M02", "LocalPosition": [13,5], "Kind": "Silhouette", "ContentID": "DL-G02", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-M03:MN", "ChunkID": "G-M03", "LocalPosition": [17,5], "Kind": "LitWreck", "ContentID": null, "Size": [6,2], "RotationDeg": -20, "Height": -2},
-    {"SightMarkID": "G-M04:MN", "ChunkID": "G-M04", "LocalPosition": [34,6], "Kind": "Silhouette", "ContentID": "DL-G01", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-M05:MN", "ChunkID": "G-M05", "LocalPosition": [20,19], "Kind": "LitWreck", "ContentID": null, "Size": [5.5,2.2], "RotationDeg": 40, "Height": -2},
-    {"SightMarkID": "G-H01:MN", "ChunkID": "G-H01", "LocalPosition": [6,16], "Kind": "LitWreck", "ContentID": null, "Size": [4.5,1.8], "RotationDeg": 70, "Height": -2},
-    {"SightMarkID": "G-H02:MN", "ChunkID": "G-H02", "LocalPosition": [22,19], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-H03:MN", "ChunkID": "G-H03", "LocalPosition": [15,14], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 80, "Height": -2},
-    {"SightMarkID": "G-O01:MN", "ChunkID": "G-O01", "LocalPosition": [34,19], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": -35, "Height": -2},
-    {"SightMarkID": "G-O02:MN", "ChunkID": "G-O02", "LocalPosition": [6,19], "Kind": "LitWreck", "ContentID": null, "Size": [6,2.4], "RotationDeg": 15, "Height": -2},
-    {"SightMarkID": "G-O03:MN", "ChunkID": "G-O03", "LocalPosition": [6,5], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 50, "Height": -2},
-    {"SightMarkID": "G-X01:MN", "ChunkID": "G-X01", "LocalPosition": [14,11], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-X02:MN", "ChunkID": "G-X02", "LocalPosition": [23,19], "Kind": "Silhouette", "ContentID": "DL-G04", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-X03:MN", "ChunkID": "G-X03", "LocalPosition": [34,5], "Kind": "Silhouette", "ContentID": "DL-G02", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
-    {"SightMarkID": "G-T01:MN", "ChunkID": "G-T01", "LocalPosition": [6,19], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 30, "Height": -2},
-    {"SightMarkID": "G-T02:MN", "ChunkID": "G-T02", "LocalPosition": [34,19], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2}
+    {"SightMarkID": "G-M01:MN", "ChunkID": "G-M01", "LocalPosition": [21,6], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 45, "Height": -2},
+    {"SightMarkID": "G-M02:MN", "ChunkID": "G-M02", "LocalPosition": [34,8], "Kind": "Silhouette", "ContentID": "DL-G02", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-M03:MN", "ChunkID": "G-M03", "LocalPosition": [34,8], "Kind": "LitWreck", "ContentID": null, "Size": [6,2], "RotationDeg": -20, "Height": -2},
+    {"SightMarkID": "G-M04:MN", "ChunkID": "G-M04", "LocalPosition": [34,10], "Kind": "Silhouette", "ContentID": "DL-G01", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-M05:MN", "ChunkID": "G-M05", "LocalPosition": [20,18], "Kind": "LitWreck", "ContentID": null, "Size": [5.5,2.2], "RotationDeg": 40, "Height": -2},
+    {"SightMarkID": "G-H01:MN", "ChunkID": "G-H01", "LocalPosition": [6,12], "Kind": "LitWreck", "ContentID": null, "Size": [4.5,1.8], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-H02:MN", "ChunkID": "G-H02", "LocalPosition": [22,18], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-H03:MN", "ChunkID": "G-H03", "LocalPosition": [18,13], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 80, "Height": -2},
+    {"SightMarkID": "G-O01:MN", "ChunkID": "G-O01", "LocalPosition": [34,16], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": -35, "Height": -2},
+    {"SightMarkID": "G-O02:MN", "ChunkID": "G-O02", "LocalPosition": [12,15], "Kind": "LitWreck", "ContentID": null, "Size": [6,2.4], "RotationDeg": 15, "Height": -2},
+    {"SightMarkID": "G-O03:MN", "ChunkID": "G-O03", "LocalPosition": [6,10], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 50, "Height": -2},
+    {"SightMarkID": "G-X01:MN", "ChunkID": "G-X01", "LocalPosition": [13,12], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-X02:MN", "ChunkID": "G-X02", "LocalPosition": [6,12], "Kind": "Silhouette", "ContentID": "DL-G04", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-X03:MN", "ChunkID": "G-X03", "LocalPosition": [34,7], "Kind": "Silhouette", "ContentID": "DL-G02", "Size": [3,1.5], "RotationDeg": 0, "Height": -2},
+    {"SightMarkID": "G-T01:MN", "ChunkID": "G-T01", "LocalPosition": [10,16], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 30, "Height": -2},
+    {"SightMarkID": "G-T02:MN", "ChunkID": "G-T02", "LocalPosition": [33,17], "Kind": "Silhouette", "ContentID": "DL-G05", "Size": [3,1.5], "RotationDeg": 0, "Height": -2}
   ],
   "LayerScatter": [
     {
@@ -2837,6 +2839,7 @@
     {"Table": "LayerVisualProfile", "Fields": ["HeightRange", "Parallax", "Fog", "BrightnessCap", "Blur", "Saturation", "Outline", "MaxDriftSpeed", "PiecesPerScreen", "ReceivesShadow"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv"},
     {"Table": "LayerVisualProfile", "Fields": ["HasGameplay"], "Status": "LOCKED", "Source": "D-MAP-01"},
     {"Table": "LayerCoverage", "Fields": ["L2CoveragePercent", "L3CoveragePercent", "WreckRatioPercent", "L0MaxScreenCoveragePercent"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv"},
+    {"Table": "LayerCoverage", "Fields": ["L2PieceSize", "L2WidthRatio", "L2ClusterPieces"], "Status": "PROPOSED", "Source": "do-sau-thi-giac.md 5"},
     {"Table": "NodeInteraction", "Fields": ["HoldSeconds", "AverageKg"], "Status": "PROPOSED", "Source": "config/chuong-1/ResourceNode.csv, LootEntry.csv, ItemDefinition.csv"},
     {"Table": "MapBounds", "Fields": ["PlayArea", "Shatterline", "DepthColumns"], "Status": "PROTOTYPE", "Source": "map.md 3.1, 6.4"},
     {"Table": "MapBounds", "Fields": ["OpenRim"], "Status": "PROPOSED", "Source": "gd-world, GD-095. Lead duyệt thử 2026-12-23, chưa chốt số"},

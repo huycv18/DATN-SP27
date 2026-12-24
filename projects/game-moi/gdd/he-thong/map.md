@@ -358,7 +358,7 @@ Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md
 4. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
 5. Chỗ trống ở khu Gần và Giữa có mốc nhìn, để người chơi bay qua luôn có thứ đáng ngó dù không có gì để nhặt (PROPOSED). Mốc nhìn không cho vật phẩm, không va chạm, không có điểm sinh, không hiện trên bản đồ và không tính vào số node hay Driftlife. Có hai loại, dùng hình đã có:
    - Xác trôi có đèn: tấm vỏ, dầm hoặc khung sườn ở L2, L3, kèm đèn hỏng nháy màu hổ phách như đèn xác tàu.
-   - Sinh vật cảnh: bóng đen của Driftlife theo luật ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.4.
+   - Sinh vật cảnh: bóng một màu của Driftlife, sáng hơn nền một chút, theo luật ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.4.
 
    Mốc nhìn gắn sẵn trong prefab chunk, đặt ở phần chunk không có marker nào trong khung hình. Mỗi chunk có một mốc, đặt ở chỗ xa các marker nhất (PROPOSED).
 

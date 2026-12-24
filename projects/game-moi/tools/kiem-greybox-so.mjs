@@ -70,11 +70,13 @@ export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, the
   for (const l of J.LayerVisualProfile) {
     if (l.HasGameplay !== (l.LayerID === 'L1')) sai(`${l.LayerID}: HasGameplay = ${l.HasGameplay}, chỉ L1 có gameplay (LOCKED D-MAP-01)`);
   }
-  const cap = (khu, f) => { const r = vd.find((x) => x[0] === 'GD_VisualDepth' && x[1] === khu && x[2] === f); return r ? r[3].split('/').map((s) => +s) : null; };
+  const cap = (khu, f) => { const r = vd.find((x) => x[0] === 'GD_VisualDepth' && x[1] === khu && x[2] === f); return r ? r[3].split('/').map((s) => (s.includes('..') ? s.split('..').map(Number) : +s)) : null; };
   for (const c of J.LayerCoverage) {
     const p = cap(c.Area, 'NearCoverage / FarCoverage'), w = cap(c.Area, 'WreckRatio / DriftMultiplier'), o = vd.find((x) => x[0] === 'OcclusionVisualProfile' && x[2] === 'MaxScreenCoverage');
     if (!p || !w) { sai(`LayerCoverage ${c.Area}: không có trong VisualDepth.csv`); continue; }
     for (const [k, v] of [['L2CoveragePercent', p[0]], ['L3CoveragePercent', p[1]], ['WreckRatioPercent', w[0]], ['L0MaxScreenCoveragePercent', o ? +o[3] : NaN]]) if (c[k] !== v) sai(`LayerCoverage ${c.Area}: ${k} = ${c[k]}, VisualDepth.csv ghi ${v}`);
+    const m = cap(c.Area, 'NearPieceSize / NearWidthRatio / NearClusterPieces') ?? [];
+    ['L2PieceSize', 'L2WidthRatio', 'L2ClusterPieces'].forEach((k, i) => { if (String(c[k]) !== String(m[i])) sai(`LayerCoverage ${c.Area}: ${k} = ${c[k]}, VisualDepth.csv ghi ${m[i]}`); });
   }
 
   // Nhãn LOCKED phải có một trong ba căn cứ: FieldRegistry đã LOCKED trường đó, mã quyết định LOCKED,
@@ -197,7 +199,7 @@ export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, the
     if (SH.Min[0] > A.Min[0] - O.CalmWidth - O.HardLimitDistance) sai('OpenRim: vòng được ra sau vỏ trạm');
     const d = O.DebrisCoverage;
     if (d[0].FromDistance !== 0 || d.at(-1).ToDistance !== O.DecorMargin || d.some((v, i) => i && v.FromDistance !== d[i - 1].ToDistance)) sai('OpenRim.DebrisCoverage: các khoảng phải nối liền từ 0 tới DecorMargin');
-    for (const k of ['L2CoveragePercent', 'L3CoveragePercent']) if (d.some((v, i) => v[k] < 0 || v[k] > (i ? d[i - 1] : J.LayerCoverage[0])[k])) sai(`OpenRim.DebrisCoverage: ${k} phải thưa dần khi ra xa`);
+    for (const k of ['L2CoveragePercent', 'L3CoveragePercent']) if (d.some((v, i) => v[k] < 0 || v[k] > (i ? d[i - 1][k] : Math.max(...J.LayerCoverage.filter((c) => c.Area !== 'ember_mooring').map((c) => c[k]))))) sai(`OpenRim.DebrisCoverage: ${k} phải thưa dần khi ra xa`);
   }
   for (const s of J.LayerScatter || []) {
     if (s.AllowOverlap || !(s.MinGap > 0)) sai(`LayerScatter ${s.LayerID}: mảnh phải rời nhau`);
@@ -282,6 +284,8 @@ export function caHongSo() {
     ['Ngưỡng thất bại 50%', (J) => { J.PlaytestThresholds.find((t) => t.Metric === 'FailRateCareful').Value = 0.5; }],
     ['Mật độ khu Xa gấp 3', (J) => { J.SpawnProfile[0].DensityMultiplierFar = 3; }],
     ['L2 phủ 90%', (J) => { J.LayerCoverage[0].L2CoveragePercent = 90; }],
+    ['Khu Giữa rải mảnh vụn', (J) => { J.LayerCoverage.find((c) => c.Area === 'outer_belt_mid').L2PieceSize = [1, 3]; }],
+    ['Mất dòng nền khu Xa', (J) => { J.LayerCoverage = J.LayerCoverage.filter((c) => c.Area !== 'outer_belt_far'); }],
     ['HazardMotion tự ghi LOCKED', (J) => { J.FieldStatus.find((f) => f.Table === 'HazardMotion').Status = 'LOCKED'; }],
     ['L0 có gameplay', (J) => { J.LayerVisualProfile.find((l) => l.LayerID === 'L0').HasGameplay = true; }],
     ['PlayerStart trong vỏ trạm', (J) => { J.MapBounds.PlayerStart = [-20, 36]; }],

@@ -312,11 +312,40 @@ test('lớp sâu: cùng seed cùng mảnh, không tiêu luồng rng của mô ph
     };
     return decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * (x1 - x0) * (z1 - z0));
   };
-  for (const [layer, box, want] of [['L2', [40, 160, 0, 72], 0.25], ['L2', [0, 40, 24, 48], 0.4], ['L3', [0, 160, 0, 72], 0.2]]) {
-    const cover = coverIn(layer, ...box);
-    assert.ok(cover > want - 0.025 && cover < want + 0.025, `${layer} [${box}] phủ ${cover}`);
-  }
+  // Ember Mooring 40 %, còn lại theo khu của cột.
+  assert.ok(Math.abs(coverIn('L2', 0, 40, 24, 48) - 0.4) < 0.025, 'Ember Mooring');
   assert.ok(decor.L2.pieces.every((p) => p.h >= -2.5 && p.h <= -1.5));
+});
+
+test('nền theo khu: độ phủ, cỡ mảnh và loại mảnh đúng bảng, đá khu Xa thành cụm, chừa chỗ cho mốc nhìn', async () => {
+  const data = docJson('../ban-giao/greybox-web/greybox-map.json');
+  const { ctx } = await createWorld(data, { seed: 3, modules: await loadModules(['map']) });
+  const decor = buildDecor(data, ctx.map, createRng(3), {});
+  const f = Object.fromEntries(['L2', 'L3'].map((l) => [l, decor[l].profile.Parallax]));
+  const at = (l, p) => [(p.x - (1 - f[l]) * p.ax) / f[l], (p.z - (1 - f[l]) * p.az) / f[l]];
+  for (const depth of ['Near', 'Mid', 'Far']) {
+    const want = data.LayerCoverage.find((c) => c.Area === `outer_belt_${depth.toLowerCase()}`);
+    const cells = ctx.map.chunks.filter((c) => c.depth === depth && c.id !== 'AN-EMBER');
+    for (const l of ['L2', 'L3']) {
+      const list = decor[l].pieces.filter((p) => !p.landmark && cells.some((c) => { const [x, z] = at(l, p); return x >= c.x && x < c.x + c.w && z >= c.z && z < c.z + c.d; }));
+      const cover = list.reduce((s, p) => s + p.variant.area, 0) / (f[l] ** 2 * cells.reduce((s, c) => s + c.w * c.d, 0)) * 100;
+      assert.ok(Math.abs(cover - want[`${l}CoveragePercent`]) < 2, `${l} ${depth} phủ ${cover.toFixed(1)}, cần ${want[`${l}CoveragePercent`]}`);
+      if (l === 'L3') continue;
+      const wreck = list.filter((p) => p.variant.wreck).length / list.length * 100;
+      assert.ok(Math.abs(wreck - want.WreckRatioPercent) < 20, `${depth} xác tàu ${wreck.toFixed(0)}%`);
+      const own = list.filter((p) => p.variant.ext.w >= want.L2PieceSize[0] - 1e-9 && p.variant.ext.w <= want.L2PieceSize[1] + 1e-9);
+      assert.ok(own.length > list.length * 0.9, `${depth}: ${list.length - own.length}/${list.length} mảnh sai cỡ`); // cụm sát ranh có thể lấn sang khu bên
+      const near = list.filter((p) => list.some((q) => q !== p && Math.hypot(p.x - q.x, p.z - q.z) < 8)).length / list.length;
+      if (depth === 'Far') assert.ok(near > 0.8, `khu Xa chỉ ${(near * 100).toFixed(0)}% mảnh nằm trong cụm`);
+    }
+  }
+  assert.ok(ctx.map.sights.length > 0);
+  for (const s of ctx.map.sights) {
+    for (const p of decor.L2.pieces) {
+      const [x, z] = at('L2', p);
+      assert.ok(p.landmark || Math.hypot(x - s.x, z - s.z) > 1, `mảnh ${p.id} đè mốc ${s.id}`);
+    }
+  }
 });
 
 test('hazard: phân loại theo type, không theo mã chunk', () => {
@@ -1083,11 +1112,12 @@ test('rìa mở: mảnh nền phủ ra ngoài vùng gốc, thưa dần theo kho�
     };
     return decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * 132 * (to - from) * 2);
   };
+  // Khu cạnh đó thưa hơn dải thì theo khu: trong khoảng dải này phủ không quá số của dải, và có mảnh.
   for (const layer of ['L2', 'L3']) {
     for (const r of bands) {
       const got = coverIn(layer, r.from, r.to) * 100;
       const want = r[layer.toLowerCase()];
-      assert.ok(Math.abs(got - want) < 5, `${layer} cách ${r.from} đến ${r.to} u: phủ ${got.toFixed(1)}, cần ${want}`);
+      assert.ok(got > 0.5 && got < want + 3, `${layer} cách ${r.from} đến ${r.to} u: phủ ${got.toFixed(1)}, cần ${want}`);
     }
   }
   assert.ok(coverIn('L2', margin + 1, margin + 24) < 0.01, 'L2 ngoài DecorMargin');
@@ -1133,7 +1163,7 @@ test('mảnh L2: cạnh theo LayerScatter, không chồng nhau, cách nhau ít n
     x: p.x - (1 - f) * p.ax, z: p.z - (1 - f) * p.az,
     half: p.variant.half ?? [8, 5], axis: p.variant.axis ?? [1, 0], landmark: p.landmark, ext: p.variant.ext, amp: p.amp,
   }));
-  const longest = Math.max(...scatter.PieceSizes.map((s) => s.Max));
+  const longest = Math.max(...scatter.PieceSizes.map((s) => s.Max), ...map.LayerCoverage.map((c) => c.L2PieceSize?.[1] ?? 0));
   for (const b of boxes.filter((o) => !o.landmark)) {
     assert.ok(b.ext.w <= longest + 1e-9 && b.ext.d >= 0.8 - 1e-9 && b.ext.d <= b.ext.w + 1e-9, `${b.ext.w} x ${b.ext.d}`);
     assert.ok(2 * b.amp < scatter.MinGap, 'trôi không lấp hết khe');
@@ -1143,9 +1173,8 @@ test('mảnh L2: cạnh theo LayerScatter, không chồng nhau, cách nhau ít n
     for (let j = i + 1; j < boxes.length; j++) {
       const a = boxes[i];
       const b = boxes[j];
-      const reach = a.landmark || b.landmark ? 14 : 4;
-      if (b.x - a.x > 14) break;
-      if (b.x - a.x < reach) assert.ok(apart(a, b, scatter.MinGap - 1e-9), `mảnh ${i} và ${j} sát nhau`);
+      if (b.x - a.x > 16) break;
+      assert.ok(apart(a, b, scatter.MinGap - 1e-9), `mảnh ${i} và ${j} sát nhau`);
     }
   }
 });

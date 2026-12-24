@@ -108,7 +108,7 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 ### 4.4 Chống rối mắt
 
 - L2 đến L4 có mật độ cạnh tối đa 20% và tương phản cục bộ tối đa 22% so với L1 (PROTOTYPE).
-- Sinh vật cảnh là sprite Driftlife tô bóng đen và làm nhòe. Không viền, không mắt sáng, không dùng màu báo tương tác.
+- Sinh vật cảnh là sprite Driftlife tô một màu và làm nhòe. Ở L2 của Vành đai ngoài màu này sáng hơn nền một chút để nhìn ra được (PROPOSED), ở lớp khác là bóng đen. Không viền, không mắt sáng, không dùng màu báo tương tác.
 - Sinh vật cảnh ở L0 cách nhau ít nhất 20 giây và chỉ lướt qua mép màn (PROTOTYPE).
 - Cần đo ở nhiều độ phân giải, ban ngày và ban đêm, solo và co-op (TBD-MAP-02).
 

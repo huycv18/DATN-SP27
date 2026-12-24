@@ -104,7 +104,17 @@ Mảnh nền không có trong JSON. Dev tự rải theo seed từ `LayerCoverage
 
 Cửa khí có hai trụ ở L1, là vật cản, khai ở `Obstacles` của mốc `LM-AIRLOCK`, `Center` tính từ `Position` của mốc (PROPOSED, `map.md` 2.11). Mỗi trụ 0,8 x 0,7 u, cao 0,75 u, tâm ở (0,4, 33,65) và (0,4, 38,35), lòng 4 u. Tâm lệch 0,4 u về phía đông để mặt tây trụ nằm đúng mép Corridor: đặt ở x = 0 thì Corridor chỗ đó còn 5,6 u, dưới 6 u. Trụ không nằm trong chunk nên luật cổng chunk rộng 8 u không áp cho nó, nhưng phép đo map ghép (K9) có tính nó.
 
-**Rải L2 để không thành sàn nhà** (PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
+**Nền theo khu** (PROPOSED, `do-sau-thi-giac.md` mục 5, số ở `VisualDepth.csv`). `LayerCoverage` có một dòng cho mỗi khu: `outer_belt_near`, `outer_belt_mid`, `outer_belt_far`. Khu tính theo cột ở `ColumnDepthTags`, ô ngoài map lấy khu của cột gần nhất.
+
+| Khu | Cạnh dài mảnh L2 | Cạnh ngắn so với cạnh dài | Số mảnh một cụm |
+|---|---|---|---|
+| Gần | 2 đến 5 u | 0,4 đến 0,8 | 1 |
+| Giữa | 4 đến 12 u | 0,2 đến 0,35, ra dáng thân tàu dài | 1 |
+| Xa | 2 đến 8 u | 0,6 đến 0,9 | 3 đến 6 |
+
+Mảnh là đá thì vẽ khối nhiều cạnh, không vẽ hộp. Chừa trống 1,5 u quanh mốc nhìn (mục 8.3).
+
+**Rải L2 để không thành sàn nhà** (cỡ mảnh ở luật 3 giờ chỉ dùng cho Ember Mooring, PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
 
 1. Sàn bến giữ nguyên, nhưng **tính vào** 40% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
 2. Các mảnh không chồng nhau, không chồng sàn bến, cách nhau ít nhất 0,4 u tính từ mép tới mép. Khe đó nhìn xuống L3, L4 hoặc vực.
@@ -377,12 +387,12 @@ Lố tính từ mép vùng bay. Vậy ra xa nhất khoảng 11,3 u so với vùn
 
 | Khoảng cách tới vùng gốc | Phủ L2 | Phủ L3 |
 |---|---|---|
-| Trong map, để so | 25% | 20% |
-| 0 đến 8 u | 14% | 16% |
+| Trong map, để so | 4, 8, 12% theo khu | 6, 12, 14% theo khu |
+| 0 đến 8 u | 12% | 14% |
 | 8 đến 16 u | 8% | 12% |
 | 16 đến 48 u | 4% | 8% |
 
-- Mảnh vỡ thưa dần từ mép map, để người chơi nhìn ra là đang ở ngoài.
+- Mảnh vỡ thưa dần từ mép map, để người chơi nhìn ra là đang ở ngoài. Khu cạnh đó thưa hơn số trong bảng thì lấy số của khu.
 - Camera thấy xa 11,4 u từ tâm. Lớp có Parallax f cần rải tới 16 + 11,4 / f tính từ vùng gốc: L2 29,4 u, L3 33,5 u, L4 44,5 u. `DecorMargin` 48 u đủ cho cả ba.
 - Nền trời cần tối đa 3044 x 1876 px (Tech Lead tính). Bản 3176 x 1968 đang đặt vẫn đủ.
 - L4 và nền trời giữ như trong map.
@@ -670,9 +680,10 @@ Bay bằng phím từ cửa khí tới sát Rạn vụn (`test/bay-het-map.test.
 
 `SightMark` là thứ chỉ để ngắm ở chỗ trống (PROPOSED, `map.md` 2.11). Mỗi chunk trong kho có một mốc, tọa độ theo chunk nên bản lật tự đi theo. Chỉ hiện ở khu Gần và Giữa.
 
-- `LitWreck`: tấm vỏ ở L2 kèm đèn hổ phách nháy. `Silhouette`: bóng đen của loài ghi ở `ContentID`, nhòe theo L2, lượn chậm.
+- `LitWreck`: tấm vỏ ở L2 kèm đèn hổ phách nháy. `Silhouette`: bóng sáng hơn nền một chút của loài ghi ở `ContentID`, nhòe theo L2, lượn chậm.
+- Đặt ở chỗ khối L1 không che quá nửa hình, xét cả tám bản lật. Khối cao đứng phía camera (tây nam) che được mốc nằm sau nó.
 - Không va chạm, không tên, không lên bản đồ. Khi mốc ở giữa màn thì nằm đúng tọa độ của nó, lệch dần theo Parallax của L2.
-- Cổng K13 mô phỏng đường bay trên 24 map và đo quãng không có gì trong khung hình. Thứ đáng nhìn, tính cả mốc nhìn: P90 5,0 giây, phải không quá 8. Thứ đáng dừng (node, Driftlife, hazard, cụm mốc, Beacon): P90 9,2 giây, chỉ ghi số.
+- Cổng K13 mô phỏng đường bay trên 24 map và đo quãng không có gì trong khung hình. Thứ đáng nhìn, tính cả mốc nhìn lộ ra ít nhất nửa hình trong khung: P90 5,0 giây, phải không quá 8. Thứ đáng dừng (node, Driftlife, hazard, cụm mốc, Beacon): P90 9,2 giây, chỉ ghi số.
 
 ## 9. Định dạng JSON
 
