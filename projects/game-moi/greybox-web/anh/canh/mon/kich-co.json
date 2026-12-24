@@ -188,5 +188,45 @@
   "file": "vg6-mui-tau-3dca908cf5ec.webp",
   "w": 1100,
   "h": 731
+ },
+ "vg5-mep-rach": {
+  "file": "vg5-mep-rach-370cb9b5ad29.webp",
+  "w": 1000,
+  "h": 659
+ },
+ "vg5-nen-phang": {
+  "file": "vg5-nen-phang-c437a14738db.webp",
+  "w": 900,
+  "h": 406
+ },
+ "vg5-mep-rach-l": {
+  "file": "vg5-mep-rach-l-937cb9468d70.webp",
+  "w": 1000,
+  "h": 659
+ },
+ "vg5-vet-rach-l": {
+  "file": "vg5-vet-rach-l-6852ec471bb5.webp",
+  "w": 900,
+  "h": 488
+ },
+ "vg5-bo-da": {
+  "file": "vg5-bo-da-d114369c6ecb.webp",
+  "w": 1400,
+  "h": 677
+ },
+ "vg5-nen-cao": {
+  "file": "vg5-nen-cao-986d2f254e08.webp",
+  "w": 900,
+  "h": 501
+ },
+ "vg5-bo-da-l": {
+  "file": "vg5-bo-da-l-1a286eff192f.webp",
+  "w": 1000,
+  "h": 483
+ },
+ "vg5-vet-rach": {
+  "file": "vg5-vet-rach-4aa3f668bd6e.webp",
+  "w": 1200,
+  "h": 651
  }
 }
