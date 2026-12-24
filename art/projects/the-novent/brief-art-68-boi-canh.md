@@ -113,3 +113,21 @@ Bảng đầy đủ ở `projects/game-moi/ban-giao/art/file-canh.md`. Thay dòn
 - Ngoài vách mọi phòng Cinder dùng chung một bộ vỏ, ống, giàn, lấy từ tranh C1.
 - Mỗi vùng ngoài không gian: hai đến ba tấm nền lớn và một cụm đinh, còn lại ghép từ kho món `canh/mon/`. Không làm khối xám, dùng file vùng làm hình dẫn.
 - Tiền cảnh không được là mảng đặc một màu, nhìn thành góc trống. Tranh đã kín hình thì khỏi thêm.
+
+## Dồn sang ngoài không gian (Lead 2026-12-25, thay mục Dây chuyền ba phiên)
+
+Lead: "Phần bối cảnh còn phải làm cả phần bên ngoài không gian nữa đấy ko phải mỗi cái phòng đâu nhé".
+
+| Phiên | Việc | Hàng đợi |
+|---|---|---|
+| art-bai-vo | VG1 ngoài bến, VG3, VG5, VG6 | `LUOT=2` |
+| art-trang-bi | Tách nốt C1, song song VG2, VG4, VG8, VG7 | `LUOT=2` |
+| art-viet | C2, C3, C5, C6, C7, rồi phòng Ember | `LUOT=1` |
+
+- Phiên nào vẽ phiên đó tách lớp.
+- Mỗi vùng ba tranh: một nền lớn L3 theo dòng "Hình lớn", rộng hơn khung hình để ghép và trôi chậm. Hai cụm CUM ở L2 theo mục 4.3, tách nền trong, để ở `canh/mon/`. Hướng nhận ra theo từng vùng trong `boi-canh-tung-noi.md`.
+- Chuẩn nét và độ chi tiết: bến Ember `art/C/20-boi-canh/canh-ben/`. Vẽ sáng ở mức gốc, game tự nhuộm tối theo khoảng cách.
+- Hẻm và ngách dùng lại món của hai vùng hai đầu.
+- Soi: khung 5,7 ở ba điểm bất kỳ trong vùng, không góc trống, trừ lòng hố của The Great Hollow. Che tên vùng vẫn nhận ra vùng.
+- VG1, VG2 gửi Art Lead soi và báo GDM kèm khung hình thật. Sáu vùng sau Art Lead tự duyệt.
+- Xong vùng nào giao vùng đó, kèm bảng tọa độ đặt hình L3, L2: `projects/game-moi/ban-giao/art/dat-hinh-ngoai-troi.md`.

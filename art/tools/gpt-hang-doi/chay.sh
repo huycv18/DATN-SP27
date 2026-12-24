@@ -2,6 +2,7 @@
 # Hàng đợi vẽ ảnh GPT, tối đa 4 lượt cùng lúc trên cả máy, mọi phiên dùng chung.
 # Dùng (chạy nền): bash art/tools/gpt-hang-doi/chay.sh <loạt.tsv>
 # Mỗi dòng: ảnh đích <TAB> file prompt <TAB> ảnh mẫu 1,ảnh mẫu 2 . Đường dẫn tính từ gốc repo.
+# LUOT=1 ở đầu lệnh để loạt này chỉ chạy một lượt một lúc (mặc định 4), dùng để nhường loạt khác.
 # Đích đã có ảnh thì bỏ qua, muốn vẽ lại thì đổi tên đích. Hết tín dụng thì cả hàng đợi dừng.
 # shortcut: chỗ giữ quá 15 phút coi như bỏ hoang, tăng số này khi một ảnh mất lâu hơn.
 set -uo pipefail
@@ -31,4 +32,4 @@ mot() {
   return $ma
 }
 export -f mot
-tr -d '\r' <"$1" | grep -v '^\s*$' | tr '\n' '\0' | xargs -0 -P 4 -I{} bash -c 'mot "$1"' _ {}
+tr -d '\r' <"$1" | grep -v '^\s*$' | tr '\n' '\0' | xargs -0 -P "${LUOT:-4}" -I{} bash -c 'mot "$1"' _ {}
