@@ -350,7 +350,7 @@ Phòng boss. Cơ chế trận do [combat-driftlife.md](combat-driftlife.md) gi�
 
 ### 2.11 Lớp sâu và map
 
-Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Map chỉ giữ năm yêu cầu nội dung:
+Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Độ phủ L2 và L3 đang dùng: Gần 12 và 30%, Giữa 16 và 35%, Xa 16 và 30%, Ember Mooring 28 và 30% (PROPOSED). Nội dung bối cảnh từng nơi ở `ban-giao/art/boi-canh-tung-noi.md`. Map chỉ giữ năm yêu cầu nội dung:
 
 1. Mọi luật trong file này áp cho L1, lớp chơi duy nhất (LOCKED D-MAP-01). Đổi trang trí L0, L2, L3, L4 không được làm đổi kết quả sinh map.
 2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Mooring có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE). Cửa khí là hai trụ thấp ở L1, lòng 4 u, không có vòm để không che người vừa ra. Hai trụ là vật cản 0,8 x 0,7 u, tâm (0,4, 33,65) và (0,4, 38,35), mặt tây nằm đúng mép Recovery Corridor để Corridor vẫn rộng đủ 6 u (PROPOSED).
@@ -1326,3 +1326,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Đợt 26: mật độ 0,8, 0,8, 1,05, tỷ lệ loài (3.6, 3.9), số sim mới (8.1), tầm nhìn theo camera 5,7 | gd-world tăng mật độ (`2755999`), Lead chơi bản web | gd-tech |
 | 2026-12-24 | Đo lại ở camera 5,7 và mật độ đợt 26 (8.2, Hiện hành). Tầm nhìn 8,06 u ở 2.12, 3.1, 3.5. Ghi rõ khi nào phải tạo lại bảng map dự phòng (6.4). Không đổi số của map | GDM giao, camera đổi ở đợt 26 | gd-world |
 | 2026-12-24 | Ban đêm khu Giữa gắt trở lại: Sting Krill và Arc Eel cộng lại 50%, ban ngày 36% (3.9). Dấu ngách hiện khi cách miệng 8 u thay 9 u (2.12) | GDM duyệt | gd-world |
+| 2026-12-25 | Ghi độ phủ L2, L3 mới (2.11) | GD-113, commit `86f875e` | gd-world |

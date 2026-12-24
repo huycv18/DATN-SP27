@@ -148,20 +148,20 @@ Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong
 | Tham số | Vành đai ngoài | Ember Mooring | Vành đai trong | Vùng trung tâm |
 |---|---|---|---|---|
 | Phạm vi | MVP | MVP | Sau MVP | Sau MVP |
-| L2 phủ | Theo khu, bảng dưới | 25%, tính cả sàn bến (PROPOSED) | 40% | 30% |
-| L3 phủ | Theo khu, bảng dưới | 6%, bằng khu Gần (PROPOSED) | 35% | 30% |
+| L2 phủ | Theo khu, bảng dưới | 28%, tính cả sàn bến 17% (PROPOSED) | 40% | 30% |
+| L3 phủ | Theo khu, bảng dưới | 30%, bằng khu Gần (PROPOSED) | 35% | 30% |
 | Sương L2, L3, L4 | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% |
 | Tỷ lệ xác tàu, còn lại là thiên thạch | Theo khu, bảng dưới | 60% | 45% | 70% |
 | Hệ số trôi | 1 | 1 | 1 | 1 |
-| Cảm giác | Thoáng, nhiều vực | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
+| Cảm giác | Xác tàu khổng lồ trôi ngay bên dưới | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
 
-Vành đai ngoài chia theo khu, để nền thoáng và nhìn nền là biết đang ở khu nào (PROPOSED, thay mức chung 25%, 20%, 60%). Ít mảnh nhưng mảnh to, không rải khối nhỏ đều khắp màn hình.
+Vành đai ngoài chia theo khu, để nhìn nền là biết đang ở khu nào (PROPOSED). Số mới đã chạy trên bản web, thay bản thoáng 4 và 6, 8 và 12, 12 và 14% vì Lead thấy map trống. Mảng L3 to, dài 9 đến 15 u, để gần như khung hình nào cũng có ít nhất một hình lớn. Không rải khối nhỏ đều khắp màn hình.
 
 | Khu | L2 phủ | L3 phủ | Tỷ lệ xác tàu | Cỡ mảnh L2 | Nhìn thấy gì |
 |---|---|---|---|---|---|
-| Gần | 4% | 6% | 60% | 2 đến 5 u | Trời trống, vài mảnh lẻ |
-| Giữa | 8% | 12% | 90% | 4 đến 12 u | Bóng thân tàu dài nằm bên dưới |
-| Xa | 12% | 14% | 15% | 2 đến 8 u | Đá trôi thành cụm, chừa khoảng trống |
+| Gần | 12% | 30% | 60% | 2 đến 5 u | Mặt vỏ tàu lớn trôi bên dưới, mảnh lẻ thưa |
+| Giữa | 16% | 35% | 90% | 4 đến 12 u | Bóng thân tàu dài nằm bên dưới |
+| Xa | 16% | 30% | 15% | 2 đến 8 u | Đá trôi thành cụm, chừa khoảng trống |
 
 Ba mức đi kèm (PROPOSED):
 
@@ -233,3 +233,4 @@ GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, 
 | 2026-12-20 | Lead chốt hệ thống lớp sâu, luật nằm rải ở map, combat, kỹ thuật | `demo-gameplay/de-xuat-he-thong-lop-sau.md` |
 | 2026-12-23 | Gom thành một GDD. Thêm bảo vệ hazard, cứu đồng đội, objective khi bị L0 che. Thêm nhãn và tham số từ Master Config | D-MAP-01 |
 | 2026-12-24 | Đợt 26: vật trôi và dập dềnh, danh sách vật đứng yên, bóng đàn ở L2 và L3 (4.4b) | `briefs/dot26-song-dong.md`, số ở `config/chuong-1` |
+| 2026-12-25 | Độ phủ L2, L3 mới theo khu và ở bến (5), vì map đang trống. Sương, trần sáng, tương phản giữ số cũ, đề xuất đổi nằm ở `ban-giao/art/boi-canh-tung-noi.md` mục 8 | GD-113, Tech Lead chạy trên bản web `86f875e` |
