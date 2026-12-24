@@ -33,6 +33,26 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | [vat-pham](PhotoCraft/vat-pham/SLV-104-hom-vo.pcraft) | Hòm vỡ, 11 bộ phận, nhấc nắp thấy lòng hộp | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-104-hom-vo.pcraft` |
 | [vat-pham](PhotoCraft/vat-pham/SLV-105-tam-vo.pcraft) | Tấm vỏ gắn cứng, bốn trạng thái Nguyên, Nứt 1, Nứt 2, Vỡ | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-105-tam-vo.pcraft` |
 | [vat-pham](PhotoCraft/vat-pham/SLV-112-kho-gia-co.pcraft) | Kho gia cố, 13 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-112-kho-gia-co.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-101-manh-vo.pcraft) | Mảnh vỏ Cradle, 6 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-101-manh-vo.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-102-day-cap.pcraft) | Dây cáp, 13 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-102-day-cap.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-103-quang-sat.pcraft) | Quặng sắt, 6 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-103-quang-sat.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-104-bo-mach.pcraft) | Bo mạch hỏng, 12 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-104-bo-mach.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-105-bang-duc.pcraft) | Băng đục, 4 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-105-bang-duc.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/RES-106-do-trai-dat.pcraft) | Đồ Trái Đất, 11 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/RES-106-do-trai-dat.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/COM-101-tam-thep.pcraft) | Tấm thép nén, 4 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/COM-101-tam-thep.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/COM-102-day-dan.pcraft) | Dây dẫn bện, 8 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/COM-102-day-dan.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/COM-103-thoi-sat.pcraft) | Thỏi sắt, 2 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/COM-103-thoi-sat.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/COM-104-mach-phuc-hoi.pcraft) | Mạch phục hồi, 16 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/COM-104-mach-phuc-hoi.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/COM-105-nuoc.pcraft) | Nước, 7 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/COM-105-nuoc.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/CON-101-binh-oxy.pcraft) | Bình Oxy nhỏ, 8 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/CON-101-binh-oxy.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/ENG-101-van-tiet-luu.pcraft) | Van tiết lưu, 15 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/ENG-101-van-tiet-luu.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/BPR-111-blueprint-stasis.pcraft) | Blueprint Stasis Gun, 4 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/BPR-111-blueprint-stasis.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/BPR-112-blueprint-rifle.pcraft) | Blueprint Plasma Rifle, 4 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/BPR-112-blueprint-rifle.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/SMP-191-hach.pcraft) | Hạch Scrapmaw, 7 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/SMP-191-hach.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/STY-101-nhat-ky.pcraft) | Nhật ký, 12 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/STY-101-nhat-ky.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/STY-102-loi-dan-duong.pcraft) | Lõi dẫn đường, 4 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/STY-102-loi-dan-duong.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/STY-111-ban-tin.pcraft) | Bản tin, 9 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/STY-111-ban-tin.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/STY-601-the-ten.pcraft) | Thẻ tên, 5 bộ phận | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/STY-601-the-ten.pcraft` |
 
 ### VectorCraft
 

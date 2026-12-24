@@ -11,11 +11,11 @@ Bảy hình TOL đang dùng và file nhiều lớp của chúng bị rút duyệ
 | Hướng | Ý |
 |---|---|
 | A. Đồ nghề giàn khoan | Thân xám ấm, thép tán đinh, dây quấn, pin rời. Chất của K16 |
-| B. Đồ chuẩn Seed Station | Vỏ trắng ngà và cam như đồ ngoài mới, đúc liền, có số hiệu |
+| B. Đồ chuẩn Seed Station | Vỏ trắng ngà là chính, cam chỉ ở viền và số hiệu, đúc liền |
 | C. Chế từ xác Cradle | Khung lộ, mảnh vỏ tàu còn chữ, lõi plasma lộ sáng ở giữa |
 
 - Xem trước ba nguồn trong đề bài: K16 (chỉ lấy chất), tờ bóng dáng ART-01 (tỉ lệ), `ngon-ngu-thiet-ke.md`.
-- **Mỗi món phải tự nói ra việc của nó.** Tether là thứ phóng dây và giữ con vật: thấy cuộn dây, đầu phóng, chỗ dây chạy ra. Rifle dài và mạnh nhất, thấy nguồn plasma. Salvage Cutter là hàm cắt thép, thấy chỗ tạo lực (pít tông, bánh răng).
+- **Mỗi món phải tự nói ra việc của nó.** Tether phóng luồng plasma và giữ con vật, GDD ghi rõ không phải dây hay mũi lao vật lý: thấy cuộn cảm, ngàm phóng, chỗ luồng đi ra. Không vẽ cuộn cáp. Rifle dài và mạnh nhất, thấy nguồn plasma. Salvage Cutter là hàm cắt thép, thấy chỗ tạo lực (pít tông, bánh răng).
 - **Ba món trong một hướng phải ra một bộ, nhưng mỗi món một dáng riêng.** Cấm dùng chung một thân rồi đổi đầu. Che phần đầu đi vẫn phân biệt được.
 - Có dấu dùng lâu: chỗ tay cầm mòn, xước ở mép, dây quấn lại. Không lấm lem quá mức.
 - Nét, độ dày viền, cách tô bóng theo hai nhân vật mới, đặt cạnh không lạc.

@@ -252,7 +252,7 @@ def cay(m, ds, goc, ma):
     d = ImageDraw.Draw(g)
     mau = ", ".join(f"{p['ten'].lower()} #{''.join(f'{int(v):02X}' for v in dv.phang(p))}" for p in m["bo"])
     dong, co = [], 20 if kho[0] > 1100 else 15
-    for cau in (*m.get("chu", (f"{ma}, {m['ten']}. Cạnh dài {str(m['u']).replace('.', ',')} u. Dấu cộng đỏ là chỗ nắm, cũng là điểm đặt. Icon 128 px và hình cầm tay xuất từ file này.",)), m["nang"] + ". Đổi màu: đổ xô vào lớp Màu phẳng của nhóm.", "Màu: " + mau):
+    for cau in (*m.get("chu", (f"{ma}, {m['ten']}. Cạnh dài {str(m.get('u', 0)).replace('.', ',')} u. Dấu cộng đỏ là chỗ nắm, cũng là điểm đặt. Icon 128 px và hình cầm tay xuất từ file này.",)), m["nang"] + ". Đổi màu: đổ xô vào lớp Màu phẳng của nhóm.", "Màu: " + mau):
         dai = ""
         for w in cau.split(" "):
             if d.textlength(dai + w, font=F(co)) > kho[0] - 40:
@@ -262,9 +262,10 @@ def cay(m, ds, goc, ma):
         dong.append(dai)
     for i, t in enumerate(dong):
         d.text((16, 6 + i * (co + 5)), t, font=F(co), fill="#C8506E")
-    x, y = LE + m["nam"][0] * goc.width, LE + m["nam"][1] * goc.height
-    d.line((x - 18, y, x + 18, y), fill="#E0483C", width=4)
-    d.line((x, y - 18, x, y + 18), fill="#E0483C", width=4)
+    if m["nam"]:
+        x, y = LE + m["nam"][0] * goc.width, LE + m["nam"][1] * goc.height
+        d.line((x - 18, y, x + 18, y), fill="#E0483C", width=4)
+        d.line((x, y - 18, x, y + 18), fill="#E0483C", width=4)
     b, h = g.getbbox(alpha_only=True), goc.getbbox(alpha_only=True)
     bo = [dv.nhom(p, LE) for p in m["bo"]]
     if "trang_thai" in m:
@@ -317,7 +318,7 @@ def lam_file(ma, m=None):
     ten = f"vat-pham/{ma}-{m['file'].replace('_', '-')}"
     f = fv.ghi(ten, kho, c)
     khung = Image.new("RGBA", kho)
-    khung.paste(goc, (LE, LE))
+    khung.paste(m.get("so_voi", goc), (LE, LE))
     g = fv.kiem(ten, khung)
     # dời từng bộ phận rồi đối chiếu với hình bộ phận: chỗ nào phải đục mà lại trong là lỗ thủng
     ro = fv.thu(f, *[("doi", g_ + t, *d) for t, d in m["doi"].items()])
@@ -333,7 +334,7 @@ def lam_file(ma, m=None):
         y, x = np.argwhere(nd.binary_erosion(p["day_"], iterations=5))[0]
         diem.append(("mau", f"{g_}{t}/Màu phẳng", (int(x) + LE, int(y) + LE), mau))
     o = (LE, LE, LE + w, LE + h)
-    m["hinh"] = [goc, g.crop(o), ro, fv.thu(f, *diem).crop(o)]
+    m["hinh"] = [m.get("so_voi", goc), g.crop(o), ro, fv.thu(f, *diem).crop(o)]
     m["lech"] = fv.lech(g, khung).mean()
     m["xuat"] = m.get("xuat_", xuat)(m["hinh"][1], m, ma) if "trang_thai" not in m else m["xuat_"](f, o, m, ma)
     print(ma, "bộ phận", len(m["ds"]), "| lệch TB", round(m["lech"], 2), "| thủng", m["thung"], "px | xuất lệch TB", [round(float(v[2]), 2) for v in m["xuat"]])
@@ -368,7 +369,7 @@ def thu_code(ma, D, m=None):
     m = lam(ma, m)
     c, kho = cay(m, m["ds"], m["goc"], ma)
     g = fv.ghep([dict(q, hoa_tron="Normal") if "con" in q else q for q in phang_nhom(c[1:-1])], kho).crop((LE, LE, LE + m["goc"].width, LE + m["goc"].height))
-    e = fv.lech(g, m["goc"])
+    e = fv.lech(g, m.get("so_voi", m["goc"]))
     print(ma, len(ds_ := m["ds"]), "bộ phận, lệch TB", round(e.mean(), 2), "quá 40:", f"{(e > 40).mean():.2%}")
     b = m["goc"].getbbox()
     a, z = tren_nen(g).crop(b), tren_nen(m["goc"]).crop(b)

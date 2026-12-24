@@ -2,9 +2,11 @@
 
 Bộ phận là dict, xếp từ TRÊN xuống:
     ten, P: đường viền đi giữa nét mực, chấm tay lệch vài px cũng được, máy kéo vào giữa nét. Chỗ khuất vẽ tiếp theo hình thật
-    lo: viền lỗ thủng thật (lòng vòng phát)          con: bộ phận nhỏ nằm trên nó, vào cùng nhóm (ốc, đèn)
+    lo: viền lỗ thủng thật (lòng vòng phát), hoặc danh sách nhiều lỗ          con: bộ phận nhỏ nằm trên nó, vào cùng nhóm (ốc, đèn)
     tron=k: ép viền thành đường cong trơn k họa âm, 1 là bầu dục đúng (ốc, đèn, vành)     mien=[đa giác]: chia mảng màu khi vẽ bù, mỗi mảng chỉ lấy màu của mình
-    chon=hàm(rgb): mảng sơn không có viền (vạch cắt), lấy theo màu trong vùng P. Kèm net_=[(đầu, cuối, bề dày)] và son=rgb thì vẽ lại bằng các nét đó
+    chon=hàm(rgb): mảng sơn không có viền (vạch cắt), lấy theo màu trong vùng P. Kèm net_=[(đầu, cuối, bề dày)] và son=rgb thì vẽ lại bằng các nét đó, hoặc hinh_=hàm(khổ) trả độ phủ mới
+    lang=[đa giác]: trong vùng này viền kéo theo đường may nhưng không vẽ nét
+    nhon=True: cạnh dài nối vào góc gấp thì giữ thẳng, không phồng     ke=px: bề rộng dải sát thứ nằm trên không lấy màu (5), hạ xuống khi khe hẹp
     goc=True: hình răng cưa góc nhọn, dùng thẳng các điểm đã chấm     dung=[đa giác]: trong vùng này viền là mép mềm không có nét, giữ đúng điểm đã chấm     yen=[đa giác]: cũng giữ đúng điểm đã chấm nhưng vẫn có nét
     mep=[đa giác]: mép tan không có nét mực (miệng loa nóng), giữ nguyên độ trong của tranh gốc     nong=True: nét ngả màu nóng, giữ sắc của nét gốc
     gach=True: nét gạch nằm trong vùng bóng đổ cũng đi theo nó
@@ -19,9 +21,17 @@ MAU_BONG = np.array((.2, .27, .46))  # một màu bóng đổ cho mọi món, đ
 gan = lambda m, n: nd.binary_dilation(m, iterations=n) if n else m
 
 
-def cong(P, n=10):
+def cong(P, n=10, nhon=False):
     """Đường kín trơn qua các điểm (Catmull-Rom hướng tâm, không thắt nút ở góc gấp)."""
     P = np.array(P, float)
+    if nhon:
+        v = np.roll(P, -1, 0) - P
+        dai, q = np.hypot(*v.T) + 1e-6, []
+        gap = (v * np.roll(v, 1, 0)).sum(1) / dai / np.roll(dai, 1) < .8  # góc gấp quá 37 độ ở đỉnh i
+        for i in range(len(P)):
+            j = (i + 1) % len(P)
+            q += [P[i]] + ([P[i] + v[i] * .2] if gap[i] and dai[i] > 24 else []) + ([P[i] + v[i] * .8] if gap[j] and dai[i] > 24 else [])
+        P = np.array(q)
     ra = []
     for i in range(len(P)):
         a, b, c, d = P[i - 1], P[i], P[(i + 1) % len(P)], P[(i + 2) % len(P)]
@@ -177,6 +187,10 @@ def tach_vat(goc, bo):
     ds = list(trai(bo))
     che = np.zeros(al.shape, bool)
     vien_moi = np.zeros(al.shape, "f4")
+    # lỗ nhìn xuyên nằm kín trong hình: mọi bộ phận đi qua đó đều phải thủng theo
+    l, n = nd.label(al < .3)
+    ngoai = np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))
+    lo = gan((l > 0) & ~np.isin(l, ngoai) & (np.bincount(l.ravel())[l] > 6), 2)
     for p in ds:
         khuat = gan(che, 5) | np.any([ve(co, q) > .5 for q in p["dung"]] or [che], 0)
         if "chon" in p:
@@ -184,28 +198,41 @@ def tach_vat(goc, bo):
             k = nd.binary_fill_holes(nd.binary_opening(p["chon"](G) & (ve(co, p["P"]) > .5)))
             p["phu"], p["net"] = nd.gaussian_filter(nd.binary_dilation(k).astype(float), .7), np.zeros(al.shape)
             p["xoa"] = k
+            if "hinh_" in p:
+                p["phu"] = p["hinh_"](co)
             if "net_" in p:
                 p["phu"] = np.max([ve(co, [(np.array(a) + b) / 2 + u * np.array((np.subtract(b, a) / 2)) + v * d / 2 * np.array((-(b[1] - a[1]), b[0] - a[0])) / np.hypot(*np.subtract(b, a)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]) for a, b, d in p["net_"]], 0)
         elif p.get("goc"):
             p["vien"], p["day"] = np.array(p["P"], float), np.full(len(p["P"]), 3.2)
         else:
-            p["vien"], p["day"] = hut_net(cong(p["P"]), toi, khuat, p.get("tron", 0), np.max([ve(co, q) for q in [*p["yen"], *p["dung"]]], 0) if p["yen"] or p["dung"] else None)
+            p["vien"], p["day"] = hut_net(cong(p["P"], nhon=p.get("nhon", False)), toi, khuat, p.get("tron", 0), np.max([ve(co, q) for q in [*p["yen"], *p["dung"]]], 0) if p["yen"] or p["dung"] else None)
+        cv = [c["vien"] for c in p.get("con", ()) if "chon" not in c and not c.get("tron")]
+        if cv and p.get("nhon"):  # mép cha chạy trùng mép con thì theo đúng mép con, không thò ra ngoài
+            q = np.concatenate(cv)
+            d = np.hypot(*(p["vien"][:, None] - q[None]).transpose(2, 0, 1))
+            k = (d.min(1) < 9) & (nd.map_coordinates(gan(che, 5).astype(float), p["vien"].T[::-1], order=1) > .5)
+            p["vien"] = p["vien"] + nd.gaussian_filter1d((q[d.argmin(1)] - p["vien"]) * k[:, None], 5, axis=0, mode="wrap")
         if p["dung"]:
             x, y = p["vien"].T
             k = nd.map_coordinates(np.max([ve(co, q) for q in p["dung"]], 0), [y, x], order=1) > .5
             p["day"] = p["day"] * nd.gaussian_filter1d(1. - k, 2, mode="wrap")
         if "chon" not in p:
             p["phu"], p["net"] = ve(co, p["vien"]), ve(co, p["vien"], p["day"])
-        if "lo" in p:
-            v, d = hut_net(cong(p["lo"]), toi, khuat, p.get("tron", 0))
+        for q in [] if "lo" not in p else p["lo"] if isinstance(p["lo"][0], list) else [p["lo"]]:
+            v, d = hut_net(cong(q), toi, khuat, p.get("tron", 0))
             p["phu"], p["net"] = p["phu"] - ve(co, v), np.maximum(p["net"], ve(co, v, d))
+        if "lang" in p:
+            p["net"] = p["net"] * (1 - np.max([ve(co, q) for q in p["lang"]], 0))
+        k = lo & (p["phu"] > .3)
+        if k.any() and p.get("nhon"):
+            p["phu"], p["net"] = np.where(k, al, p["phu"]), np.where(k, np.minimum(p["net"], al), p["net"])
         x, y = np.clip(p["vien"].round().astype(int), 0, np.array(co) - 1).T
         k = (toi[y, x] > .5) & ~khuat[y, x]
         p["muc"] = np.median(G[y, x][k], 0) if k.sum() > 8 else None
         p["vung"] = p["phu"] > .5
         p["thay"] = p["vung"] & ~che & (al > .9)
         vien_moi = np.maximum(vien_moi, p["net"] * ~che)  # chỉ nét thấy được, nét khuất không được cắt vào hình nằm trên
-        che |= p["vung"] | gan(p.get("xoa", ~al.astype(bool) & False), 1)
+        che |= p["vung"] | gan(p.get("xoa", ~al.astype(bool) & False), p.get("no_", 1))
         p["bong_a"], p["bong_rgb"], p["gach_a"] = np.zeros(al.shape), np.zeros_like(G), np.zeros(al.shape)
     chung = np.median([p["muc"] for p in ds if p["muc"] is not None], 0)
     sat = gan(vien_moi > .02, 2)
@@ -216,7 +243,7 @@ def tach_vat(goc, bo):
         yy, xx = np.nonzero(p["phu"] > 0)
         o = np.s_[max(yy.min() - 24, 0):yy.max() + 25, max(xx.min() - 24, 0):xx.max() + 25]
         g, thay, vung, t = G[o], p["thay"][o], p["vung"][o], toi[o]
-        ke = gan(p["vung"] & ~p["thay"] & (al > .9), 5)[o]  # sát mép thứ nằm trên: tranh gốc có vành sáng quanh nét, giữ lại thì nhấc ra còn in hình
+        ke = gan(p["vung"] & ~p["thay"] & (al > .9), p.get("ke", 5))[o]  # sát mép thứ nằm trên: tranh gốc có vành sáng quanh nét, giữ lại thì nhấc ra còn in hình
         biet = thay & ~muc_goc[o] & ~ke
         lan = p.get("lan", (10, 10, 0))
         # vùng bóng do bộ phận nằm trên đổ xuống: coi như chưa biết màu
@@ -337,7 +364,7 @@ def bong_sang(mau, F):
     """Tách màu thật thành lớp Bóng (nhân) và Sáng (screen) đặt trên màu phẳng F."""
     mau = np.round(mau)
     bong = np.clip(mau / np.maximum(F, 1), 0, 1)
-    bong = np.round(np.maximum(bong, .7 * bong.max(2, keepdims=True)) * 255)  # bóng gần trung tính, để đổi màu bộ phận thì mặt tối theo màu mới
+    bong = np.round(np.maximum(bong, .7 * np.clip((120 - F) / 120, 0, 1) * bong.max(2, keepdims=True)) * 255)  # kênh màu vốn tối thì không cho bóng ép về 0, để đổi màu bộ phận mặt tối theo màu mới
     d = np.round(F * bong / 255)
     return bong, 255 * np.clip(1 - (255 - mau) / np.maximum(255 - d, 1), 0, 1)
 
