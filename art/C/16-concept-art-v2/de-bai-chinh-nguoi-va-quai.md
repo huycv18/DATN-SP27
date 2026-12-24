@@ -78,6 +78,20 @@ Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho in
 - Túi vai không che số 03-A, không vướng cờ lê khổng lồ vác trên vai phải ở dáng A.
 - Đúng bên ở cả bốn góc. Các túi và đồ cũ giữ nguyên chỗ.
 
+**Người dùng chốt Linh bản 4, mức 2 (2026-12-24: "ừa linh ở mức 2").** Gốc: `nguoi/chinh/dang-linh-v4.png`, hình mức 2, đầu 1/12,5, cao 0,85 u.
+
+## Phần B, bước 2: Linh
+
+| Giao trong `nguoi/chinh/` | Nội dung |
+|---|---|
+| `turnaround-linh-v4.png` | Trước, 3/4 (xoay hẳn khoảng 45 độ), nghiêng, sau. Đứng thẳng, hai tay buông mở nhẹ. Cỡ đầu đúng mức 2 ở cả bốn góc. Có hàng tô đen |
+| `bieu-cam-linh-v4.png` | Năm mặt theo GDD: bình thường, lịch sự, bối rối trước thương nhân, lo, cười ngượng. Có tai nghe, cần micro và khăn |
+
+- Đúng bên theo hình đã chốt, nhìn thẳng: máy dịch ở bên trái hình, đầu khăn có hai thẻ màu và số 05-A ở bên phải hình.
+- Góc sau phải thấy khăn quấn và quai tai nghe.
+- Làm mịn viền tai nghe đang răng cưa.
+- `bieu-cam-linh.png` ở thư mục cha đã duyệt: lấy mặt và cách diễn, thay trang phục mới. Không ghi đè.
+
 ## Phần D, bước 1: bốn con quái, bản 2
 
 Bản 1 (`driftlife/chinh/dang-bon-loai.png`) bị bỏ. Người dùng chốt 2026-12-24: "bản lúc bình thường là bản 2 còn khi tấn công sẽ là bản 1 nhưng là thêm tư thế của quái đang vào thế tấn công".
