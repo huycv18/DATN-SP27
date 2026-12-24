@@ -985,3 +985,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM chia: hai phiên Art và ba trong bốn lượt GPT cho ngoài trời. Thứ tự theo đường bay: VG1, VG2, VG3, VG4, VG5, VG8, VG6, VG7. Mỗi vùng một nền lớn và hai cụm máy.
 - Lead: "UI thì chuyển vào FigCraft cho tôi chưa?". Home và Cài đặt bản 2 dựng vào file mới `ui-concept-v3.figcraft`, chép từ v2 để giữ chỗ Lead đã sửa tay. Không ghi vào v2.
 - Mở khóa hình map cho đúng hai khung va chạm ở bến Ember: thân cẩu và dãy tủ cao (EMBER-007, EMBER-008).
+
+## 2026-12-25: Tạm dừng vào giữa, Cài đặt làm lại
+
+- Lead: "UI Pause cũng đưa vào giữa chứ không để sang trái". LOCKED. Mẫu `ban-giao/ui-concept/mau-tam-dung-v2.jpg`: nút cùng kiểu Home, ẩn HUD khi dừng.
+- Lead: "Màn Setting đang xấu tham khảo các game khác và một số cái đang hơi thừa trong phần setting". GDM trình mẫu bản 3, ba trang, 8 mục thay cho 15 (PROPOSED, chờ Lead duyệt): `mau-cai-dat-v3-*.jpg`. Bản 2 (GD-115) hết hiệu lực khi bản 3 được duyệt.
+- Tham chiếu: Dave the Diver chỉ có vài mục đồ họa, Hades II một nút chất lượng chung.
