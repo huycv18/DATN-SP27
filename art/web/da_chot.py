@@ -18,6 +18,7 @@ NHOM = [
     ]),
     ("map", "Map", [
         ("rong", "Vương miện đá", "Bản bớt chi tiết, chưa có người.", "boi-canh-moi/n2-vuong-mien-da-v4.png"),
+        ("rong", "Bãi xác tàu (tạm lấy)", "Đồ đạc vỡ, lối bay ở giữa để trống.", "boi-canh-moi/n1-bai-xe-v7.png"),
         ("", "Cảng", "Phủ kín màn.", "boi-canh-moi/t3-cang-v4.png"),
         ("", "Xưởng", "Bản phủ kín màn của nền Xưởng đã ok.", "boi-canh-moi/t2-xuong-v4.png"),
     ]),
