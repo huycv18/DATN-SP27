@@ -863,3 +863,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Phòng cảng trên bản web sẽ xoay góc xiên như Cinder và ngoài map (D-C1-18), làm sau giao diện mới.
 - Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
 - Phông giao diện: **Montserrat** (Lead chọn ở phiên Tech Lead: "Tải Montserrat"). File và giấy phép OFL ở `greybox-web/phong/`. Thay Be Vietnam Pro mà GDM chốt trước đó cùng ngày, và thay Bahnschrift, Segoe UI.
+
+## 2026-12-24: Đồ vật phải đúng tỉ lệ với người
+
+- Lead: "tỉ lệ kích thước đồ vật và người đang lệch nhau [...] cái ghế to khổng lồ còn to hơn cả người".
+- Đồ đạc trong tranh phòng bị vẽ to gấp khoảng hai lần. Người và camera giữ nguyên, thu đồ đạc lại theo bảng `ban-giao/art/ti-le-do-vat.md` (PROPOSED). Hòm Seed, kho Seed, hòm kỹ thuật cũng nhỏ lại.
