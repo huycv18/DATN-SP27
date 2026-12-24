@@ -14,7 +14,7 @@ C = Path(__file__).resolve().parent
 GM = C.parents[2] / "projects" / "game-moi"
 TRANH = GM / "greybox-web" / "anh" / "ui" / "tranh"
 RA = GM / "greybox-web" / "anh" / "ui" / "dau"
-PHONG = GM / "tools" / "prototype" / "wireframe" / "assets" / "be-vietnam-pro-latin-700-normal.woff2"
+PHONG = GM / "greybox-web" / "phong" / "montserrat-wght.ttf"
 MUC, KEM, XANH, BAC_HA, TRO = "#121430", "#F3EFE6", "#1F7F70", "#8CE8D2", "#C3C9E6"
 K = 2  # file gấp đôi cỡ hiện ở 1080p
 DAU = {}
@@ -156,7 +156,7 @@ def _(s):
 
 
 def so(s, chu, mau, x, y, co):
-    f = ImageFont.truetype(str(PHONG), co * K * S)
+    f = ImageFont.truetype(str(PHONG), co * K * S); f.set_variation_by_axes([700])
     m = Image.new("L", (s.w * S, s.h * S))
     ImageDraw.Draw(m).text((x * K * S, y * K * S), chu, font=f, fill=255, anchor="mm")
     s.phu(np.asarray(m) / 255., mau)

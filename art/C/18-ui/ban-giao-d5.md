@@ -48,7 +48,7 @@ Cách gắn: `border-image` với `slice` trong khai báo, `border-image-repeat:
 
 ## Chữ
 
-Be Vietnam Pro, file ở `projects/game-moi/tools/prototype/wireframe/assets/`.
+Montserrat (Lead chọn 2026-12-24), file `projects/game-moi/greybox-web/phong/montserrat-wght.ttf`, một file đủ mọi độ đậm.
 
 | Cấp | Cỡ ở 1080p | Độ đậm |
 |---|---|---|

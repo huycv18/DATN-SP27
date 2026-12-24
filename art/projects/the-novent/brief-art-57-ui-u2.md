@@ -2,7 +2,7 @@
 
 Art Lead giao 2026-12-24. Lead đã duyệt hướng giao diện. **Chuẩn là `C/18-ui/`,** đọc `ghi-chu.md` và `ban-giao-d5.md` ở đó trước. Bố cục: `../projects/game-moi/ban-giao/ui-concept/ux-tung-man.md` mục U2.
 
-Luật chung: vẽ bằng code hoặc cắt từ tranh đã duyệt, không sinh ảnh. Không mở trình duyệt. Không trạng thái nào chỉ dựa vào màu. Phông Be Vietnam Pro. Cả thư mục `greybox-web/anh/ui/` dưới 2 MB, giờ khoảng 1,5 MB. Mỗi nhóm một file khai báo và một tờ kiểm. Không commit.
+Luật chung: vẽ bằng code hoặc cắt từ tranh đã duyệt, không sinh ảnh. Không mở trình duyệt. Không trạng thái nào chỉ dựa vào màu. Phông Montserrat (Lead chọn 2026-12-24). Cả thư mục `greybox-web/anh/ui/` dưới 2 MB, giờ khoảng 1,5 MB. Mỗi nhóm một file khai báo và một tờ kiểm. Không commit.
 
 ## Nhóm A: thành phần thêm cho U2, `art-viet`
 

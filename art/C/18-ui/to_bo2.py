@@ -1,19 +1,19 @@
-"""Tờ kiểm bộ thành phần UI (ART-56): to-thanh-phan.png, có chữ thử Be Vietnam Pro và một HUD ghép lên ảnh chụp Demo.
+"""Tờ kiểm bộ thành phần UI (ART-56): to-thanh-phan.png, có chữ thử Montserrat và một HUD ghép lên ảnh chụp Demo.
 python -B -X utf8 to_bo2.py <ảnh chụp 1920x1080>. Mọi món lấy từ file đã xuất và hai bảng khai, nên soi luôn slice và outset."""
 import json, sys
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 from ve import *
 import bo as B
-ANH = B.RA.parent; PH = ANH.parents[1] / "tools/prototype/wireframe/assets"; K = {k: v for f in sorted(B.RA.glob("khai-bao-ui*.json")) for k, v in json.loads(f.read_text("utf8"))["images"].items()}
+ANH = B.RA.parent; PH = ANH.parent / "phong/montserrat-wght.ttf"; K = {k: v for f in sorted(B.RA.glob("khai-bao-ui*.json")) for k, v in json.loads(f.read_text("utf8"))["images"].items()}
 hinh = lru_cache(None)(lambda f: Image.open(ANH / f).convert("RGBA"))
-phong = lru_cache(None)(lambda bo, n, dam: ImageFont.truetype(str(PH / f"be-vietnam-pro-{bo}-{dam}-normal.woff2"), n))
-def bo_chu(c): o = ord(c); return "vietnamese" if o in (0x102, 0x103, 0x110, 0x111, 0x128, 0x129, 0x168, 0x169, 0x1A0, 0x1A1, 0x1AF, 0x1B0) or 0x1EA0 <= o <= 0x1EF9 else "latin"
-def rong(t, n, dam=500): return sum(phong(bo_chu(c), n, dam).getlength(c) for c in t)
+@lru_cache(None)
+def phong(n, dam): f = ImageFont.truetype(str(PH), n); f.set_variation_by_axes([dam]); return f
+def rong(t, n, dam=500): return sum(phong(n, dam).getlength(c) for c in t)
 def viet(d, x, y, t, n=22, mau=CHU, dam=500, neo="l", bao=None):
     """y là giữa chữ hoa. neo: l, m, r."""
     assert n >= 20; x -= {"l": 0, "m": .5, "r": 1}[neo] * rong(t, n, dam)
-    for c in t: f = phong(bo_chu(c), n, dam); d.text((x, y + .36 * n), c, font=f, fill=mau, anchor="ls", **(dict(stroke_width=3, stroke_fill=bao) if bao else {})); x += f.getlength(c)
+    for c in t: f = phong(n, dam); d.text((x, y + .36 * n), c, font=f, fill=mau, anchor="ls", **(dict(stroke_width=3, stroke_fill=bao) if bao else {})); x += f.getlength(c)
 def dat(to, ten, x, y, w=None, h=None, mo=1.):
     """Đặt một món, x y w h là hộp nội dung như CSS."""
     v = K[ten]; im = hinh(v["file"]); o = v.get("outset", 0); o = [o] * 4 if isinstance(o, int) else o
