@@ -1,0 +1,107 @@
+// Map Vành đai ngoài có hình dáng (map.md 2.14, 3.11): dựng được, chơi được, dòng cuốn đúng trên viền cong.
+import { test, assert, docJson } from './khung.mjs';
+import { createWorld, loadModules, DT } from '../src/core/index.mjs';
+import { trongVien, ganVien } from '../src/map/vien.mjs';
+import { veVien } from '../src/map/ria.mjs';
+import { penetration } from '../src/player/collision.mjs';
+import { denNgach } from '../src/render/ngach.mjs';
+
+const data = () => ({ ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') });
+const modules = await loadModules(['params', 'map', 'hazard', 'player', 'metrics']);
+const the = async () => (await createWorld(data(), { seed: 1, modules }));
+const phim = (them = {}) => ({ moveX: 0, moveZ: 0, brake: false, dash: false, interact: false, interactHeld: false, recallHeld: false, useOxygenHeld: false, ...them });
+
+test('dựng map: mọi thứ nằm trong viền, không nằm trong khối, đủ mười ngách và ba khu có Driftlife', async () => {
+  const { ctx: { map } } = await the();
+  assert.equal(map.pockets.length, 10);
+  assert.equal(denNgach(map).length, 22); // chín ngách một miệng, Bụng Tàu hai miệng
+  for (const [ten, list] of Object.entries({ nodes: map.nodes, beacons: map.beacons, caches: map.caches, creatures: map.creatures })) {
+    assert.ok(list.length, ten);
+    for (const o of list) {
+      assert.ok(trongVien(map.rim.vien, o.x, o.z), `${o.id} ngoài viền`);
+      assert.ok(!map.holes.some((h) => trongVien(h, o.x, o.z)), `${o.id} trong khoảng đặc`);
+      assert.ok(penetration(map, o.x, o.z, 0.1) <= 0, `${o.id} nằm trong khối`);
+    }
+  }
+  for (const khu of ['Near', 'Mid', 'Far']) assert.ok(map.creatures.filter((c) => map.areas.find((a) => a.id === khu).rings.some((r) => trongVien(r, c.x, c.z))).length >= 4, khu);
+  const again = (await the()).ctx.map;
+  assert.deepEqual(again.creatures, map.creatures, 'cùng seed cùng chỗ');
+});
+
+// Bay thẳng ra từ các điểm trên viền mở, giữ phím suốt: phải bị đưa vào lại, không vượt quá dải bay lố.
+test('dòng cuốn: ra ở mọi đoạn viền đều bị đưa về gần chỗ vừa ra, kể cả góc lõm và mũi nhô', async () => {
+  const world = await the();
+  const { ctx } = world;
+  const { vien } = ctx.map.rim;
+  let thu = 0;
+  let xaNhat = 0;
+  for (let i = 0; i < vien.length; i += 2) {
+    const [a, b] = [vien[i], vien[(i + 1) % vien.length]];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = [(b[1] - a[1]) / len, -(b[0] - a[0]) / len];
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const ra = trongVien(vien, m[0] + n[0] * 0.3, m[1] + n[1] * 0.3) ? [-n[0], -n[1]] : n;
+    const from = [m[0] - ra[0] * 2, m[1] - ra[1] * 2];
+    if (penetration(ctx.map, ...from, 0.4) > 0 || !trongVien(vien, ...from)) continue;
+    if ([...Array(24)].some((_, k) => penetration(ctx.map, m[0] + ra[0] * k * 0.5, m[1] + ra[1] * k * 0.5, 0.4) > 0)) continue; // có khối chặn
+    ctx.events.emit('player:teleport', { x: from[0], z: from[1] });
+    ctx.player.oxygen = 300;
+    let cuon = false;
+    let ngoai = 0;
+    for (let k = 0; k < 8 / DT; k++) {
+      world.step(phim({ moveX: ra[0], moveZ: ra[1] }));
+      ngoai = Math.max(ngoai, veVien(ctx.map.rim, ctx.player.x, ctx.player.z).d);
+      cuon ||= ctx.rimFlow.active;
+    }
+    thu++;
+    xaNhat = Math.max(xaNhat, ngoai);
+    // Vẫn đè phím ra ngoài nên người lượn quanh viền cuốn: không được đi xa hơn quãng bay lố.
+    if (cuon) assert.ok(ngoai <= 3.6, `đỉnh ${i} (${m.map((v) => v.toFixed(0))}): lố ${ngoai.toFixed(1)} u`);
+    for (let k = 0; k < 4 / DT && ctx.rimFlow.active; k++) world.step(phim());
+    assert.ok(!ctx.rimFlow.active && veVien(ctx.map.rim, ctx.player.x, ctx.player.z).d === 0, `đỉnh ${i}: thả phím vẫn chưa vào lại`);
+  }
+  assert.ok(thu >= 25, `chỉ thử được ${thu} chỗ`);
+  assert.ok(xaNhat > 0.5, 'có chỗ thật sự ra ngoài');
+});
+
+test('Bụng Tàu: bay xuyên từ miệng này sang miệng kia theo lòng, không kẹt', async () => {
+  const { ctx: { map } } = await the();
+  const [m1, m2] = map.pockets.find((p) => p.id === 'NG-4').mouths;
+  // Loang trong lòng tàu bằng bước 1 u, người bán kính 0,4.
+  const seen = new Set();
+  const queue = [[Math.round(m1.x), Math.round(m1.z)]];
+  let toi = false;
+  while (queue.length) {
+    const [x, z] = queue.pop();
+    const k = `${x},${z}`;
+    if (seen.has(k) || !trongVien(map.belly.interior, x, z) || penetration(map, x, z, 0.4) > 0) continue;
+    seen.add(k);
+    toi ||= Math.hypot(x - m2.x, z - m2.z) < 2;
+    queue.push([x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]);
+  }
+  assert.ok(toi, 'không thông');
+  assert.ok(ganVien(map.belly.interior, map.belly.hull.x, map.belly.hull.z).d > 5, 'giữa thân là khoang rỗng');
+});
+
+test('về trạm: hành lang chỉ dài hết rìa gần, bay ra rồi vào lại thì về được', async () => {
+  const world = await the();
+  const { ctx } = world;
+  assert.deepEqual([ctx.map.corridor.minZ, ctx.map.corridor.maxZ], [0, 72]);
+  for (let k = 0; k < 3 / DT; k++) world.step(phim({ moveX: 1 }));
+  assert.ok(ctx.player.x > 6);
+  ctx.events.emit('player:teleport', { x: -3, z: 50 });
+  world.step(phim());
+  assert.equal(ctx.player.prompt?.type, 'return');
+});
+
+test('lưới ngoài viền: khớp phép đo từng điểm, ô xa quá dải tự do thì chặn', async () => {
+  const { luoiNgoaiVien } = await import('../src/map/vien.mjs');
+  const { vien } = (await the()).ctx.map.rim;
+  const luoi = { minX: -20, minZ: -140, nx: 270, nz: 190, o: 2 };
+  const g = luoiNgoaiVien(vien, luoi, 8);
+  for (let q = 0; q < g.length; q += 7) {
+    const [x, z] = [luoi.minX + ((q % luoi.nx) + 0.5) * 2, luoi.minZ + (Math.floor(q / luoi.nx) + 0.5) * 2];
+    const d = trongVien(vien, x, z) ? 0 : ganVien(vien, x, z).d;
+    if (Math.abs(d - 8) > 3) assert.equal(g[q], d > 8 ? 1 : 0, `${x}, ${z}: cách ${d.toFixed(1)}`);
+  }
+});

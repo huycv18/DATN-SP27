@@ -1,6 +1,8 @@
 // Quãng ngắn nhất trên lưới, chỉ dùng cho số đo trong file xuất.
 // LOCKED: không bao giờ hiện quãng này hay đường này lên màn (không "Oxy cần để về", không chỉ đường).
 
+import { luoiNgoaiVien } from '../map/vien.mjs';
+
 const BUOC = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1],
   [1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 
@@ -18,10 +20,11 @@ export function cachVat(v, x, z) {
   return Math.sqrt(Math.max(ox, 0) ** 2 + Math.max(oz, 0) ** 2);
 }
 
-export function taoLuoi({ solids, minX, maxX, minZ, maxZ, o = 0.5, banKinh = 0.4 }) {
+// vien, xaVien: map có hình dáng, ô cách viền ra ngoài quá xaVien coi như chặn, vì dòng cuốn không cho bay tiếp.
+export function taoLuoi({ solids, minX, maxX, minZ, maxZ, o = 0.5, banKinh = 0.4, vien = null, xaVien = 0 }) {
   const nx = Math.round((maxX - minX) / o);
   const nz = Math.round((maxZ - minZ) / o);
-  const chan = new Uint8Array(nx * nz);
+  const chan = vien ? luoiNgoaiVien(vien, { minX, minZ, nx, nz, o }, xaVien) : new Uint8Array(nx * nz);
   const tamX = (i) => minX + (i + 0.5) * o;
   const tamZ = (j) => minZ + (j + 0.5) * o;
   for (const v of solids) {

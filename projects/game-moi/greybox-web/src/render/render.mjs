@@ -20,6 +20,7 @@ import {
 import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
+import { createNgach } from './ngach.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
@@ -117,6 +118,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
+  const ngach = createNgach({ calm: giamChuyenDong });
   const sights = createSights({ makeCanvas, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
@@ -704,6 +706,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
+      ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       for (const h of hazards) {
         const kind = hazardKind(h);
@@ -751,6 +754,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
+      ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H);
       if (!isCinder(c.map)) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);

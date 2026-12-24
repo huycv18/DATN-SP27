@@ -10,6 +10,7 @@ import { taoNhanVat } from './nhan-vat/index.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
+const SHAPE_URL = '../ban-giao/greybox-web/map-dang-a.json';
 const IMAGE_WAIT_MS = 3000;
 
 const banner = (text) => {
@@ -27,7 +28,8 @@ async function getJson(url) {
 async function main() {
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('man');
-  const data = await getJson(DATA_URL);
+  const [data, shape] = await Promise.all([getJson(DATA_URL), getJson(SHAPE_URL)]);
+  data.MapShape = shape; // hình dáng Vành đai ngoài, map.md 2.14
   // Máy chủ cho biết phần nào đã có, để không gọi file chưa viết.
   const have = await getJson('modules.json').catch(() => [...MODULE_ORDER]);
   const modules = {};

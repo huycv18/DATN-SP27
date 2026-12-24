@@ -3,6 +3,8 @@
 import { SCREEN_W, SCREEN_H, PX_U, DEFAULT_PROJECTION } from '../core/camera.mjs';
 import { footprint, screenBox } from './hinh.mjs';
 import { MAU, layerColor, shade } from './mau.mjs';
+import { veGoc } from '../map/ria.mjs';
+import { khuTai } from '../map/vien.mjs';
 
 // Mỗi hình mẫu: cỡ (u), dày (u). k là parallax, res là độ phân giải sprite.
 const KITS = {
@@ -80,7 +82,7 @@ function tilesOf(chunks, area) {
   for (let col = col0; col <= col1; col++) {
     for (let row = row0; row <= row1; row++) {
       const c = byCell.get(`${col},${row}`);
-      out.push({ key: `${col},${row}`, col, id: c?.id ?? null, x: minX + col * w, z: minZ + row * d, w, d });
+      out.push({ key: `${col},${row}`, col, depth: c?.depth, id: c?.id ?? null, x: minX + col * w, z: minZ + row * d, w, d });
     }
   }
   return out;
@@ -103,10 +105,7 @@ function cellsOf(tiles) {
 }
 
 // Khoảng cách từ một điểm tới vùng gốc của rìa, 0 là ở trong.
-const outside = (base, x, z) => Math.hypot(
-  Math.max(base.minX - x, 0, x - base.maxX),
-  Math.max(base.minZ - z, 0, z - base.maxZ),
-);
+const outside = (rim, x, z) => veGoc(rim, x, z).d;
 
 // Hình mẫu L2: cạnh dài theo cỡ, cạnh ngắn theo tỷ lệ, xoay tự do. sizes: [{ Min, Max, count }].
 // Xác tàu là hộp viền gãy, đá là khối nhiều cạnh.
@@ -218,12 +217,15 @@ export function buildDecor(data, map, rng, params) {
   }));
   // Vành đai ngoài chia theo khu của cột. Ô ảo ngoài map lấy khu của cột gần nhất.
   const depthOf = data?.GeneratorSettings?.ColumnDepthTags ?? ['Near'];
+  // Map có hình dáng: khu của ô đã dùng, ô trống thì theo tâm ô, rồi theo cột.
+  const depthTile = (tile) => (map?.areas && (tile.depth ?? khuTai(map, tile.x + tile.w / 2, tile.z + tile.d / 2)?.id))
+    || depthOf[Math.min(depthOf.length - 1, Math.max(0, tile.col))];
   const areaOf = (tile) => (tile.id === 'AN-EMBER' && coverage.ember_mooring)
-    || coverage[`outer_belt_${depthOf[Math.min(depthOf.length - 1, Math.max(0, tile.col))].toLowerCase()}`]
+    || coverage[`outer_belt_${depthTile(tile).toLowerCase()}`]
     || { Area: 'default', L2CoveragePercent: 8, L3CoveragePercent: 12, WreckRatioPercent: 60 };
   const base = rng.fork(`decor:${map?.seed ?? 0}`);
   // Rìa mở: rải ra tới DecorMargin ngoài vùng gốc, độ phủ theo khoảng cách (số ở map.rim.decor).
-  const rim = map?.rim?.mode === 'open' && map.rim.base && map.rim.decor ? { base: map.rim.base, ...map.rim.decor } : null;
+  const rim = map?.rim?.mode === 'open' && map.rim.base && map.rim.decor ? { base: map.rim.base, vien: map.rim.vien, ...map.rim.decor } : null;
   const grown = (by) => (rim ? {
     minX: rim.base.minX - by, maxX: rim.base.maxX + by, minZ: rim.base.minZ - by, maxZ: rim.base.maxZ + by,
   } : null);
@@ -233,7 +235,7 @@ export function buildDecor(data, map, rng, params) {
   }
   const percentAt = (cell, layer) => {
     const inside = areaOf(cell.tile)[`${layer}CoveragePercent`] ?? 0;
-    const d = rim ? outside(rim.base, cell.x + cell.w / 2, cell.z + cell.d / 2) : 0;
+    const d = rim ? outside(rim, cell.x + cell.w / 2, cell.z + cell.d / 2) : 0;
     if (d > 0) {
       if (d > far[layer]) return 0;
       // Ngoài dải cuối (chỉ L3 tới đó) thì giữ độ phủ của dải cuối.

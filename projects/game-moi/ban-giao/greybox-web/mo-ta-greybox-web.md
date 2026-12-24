@@ -685,6 +685,22 @@ Bay bằng phím từ cửa khí tới sát Rạn vụn (`test/bay-het-map.test.
 - Không va chạm, không tên, không lên bản đồ. Khi mốc ở giữa màn thì nằm đúng tọa độ của nó, lệch dần theo Parallax của L2.
 - Cổng K13 mô phỏng đường bay trên 24 map và đo quãng không có gì trong khung hình. Thứ đáng nhìn, tính cả mốc nhìn lộ ra ít nhất nửa hình trong khung: P90 5,0 giây, phải không quá 8. Thứ đáng dừng (node, Driftlife, hazard, cụm mốc, Beacon): P90 9,2 giây, chỉ ghi số.
 
+### 8.4 Map có hình dáng, chặng 1
+
+Từ 2026-12-24 bản web bay trên map dáng A (`map.md` 2.14, 3.11), nạp thẳng map ví dụ. Mục 8 tới 8.3 ở trên là map chữ nhật, giữ lại cho phần ghép theo seed ở chặng 2.
+
+File `map-dang-a.json` sinh bằng `node tools/dung-map-dang-a.mjs`, gồm viền, khoảng đặc, khu, tên vùng, mười ngách, lòng Bụng Tàu, vật cố định và phần nội dung ví dụ (`Example`). Ba thứ thêm so với hình của gd-world:
+
+| Thêm | Vì sao |
+|---|---|
+| Khối chèn dọc bốn khoảng đặc | Các khối bờ trong hình còn hở, người chơi chui được vào trong |
+| Đá chắn trên đường cách đều giữa hai nhánh gần nhau | Không có thì bay vòng ngoài viền, lách tắt tới 173 u ở ngách 9 |
+| Thân Sống Tàu xẻ thành lát dày 2 u | Để khoét được lòng mà va chạm vẫn là hộp |
+
+Đo trên lưới 0,5 u: không lọt vào khoảng đặc, mọi ngách có lối rộng 3 u, chỗ xa nhất cách cửa khí 572 u. Bay ra ngoài viền lách tắt được nhiều nhất 23 u, cổng chặn ở 25 u.
+
+Số tạm của chặng 1: 39 nhóm Driftlife rải vào chỗ trống theo số nhóm mỗi khu của map cũ, vì map ví dụ chưa có. Cả mười ngách đều mở. Chưa có mốc nhìn.
+
 ## 9. Định dạng JSON
 
 File gốc là một object, có `Meta` ghi quy ước đơn vị, trục và góc. Tên bảng, tên trường và enum theo `config/FieldRegistry.csv`. Khóa mở rộng chưa có trong FieldRegistry được liệt kê ở `Meta.ExtensionKeys`, nhãn PROPOSED.

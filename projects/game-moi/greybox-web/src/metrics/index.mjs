@@ -2,6 +2,8 @@
 // Chạy sau cùng trong mỗi bước. ctx.metrics.done là các chuyến đã xong, mỗi phần tử là đúng nội dung file xuất.
 import { taoLuoi, truongKhoangCach, quangTai } from './duong.mjs';
 import { isoX, isoY } from '../core/camera.mjs';
+import { veVien } from '../map/ria.mjs';
+import { khuTai } from '../map/vien.mjs';
 
 const DT = 1 / 50;
 // Thứ tự là vị trí bit trong bản ghi: chỉ thêm vào cuối, để file cũ vẫn đọc được.
@@ -194,7 +196,7 @@ export function step(ctx) {
   const trongCinder = ctx.map?.scene === 'cinder';
   // Ngoài viền cuốn hay đang bị cuốn vào: tính riêng vào Rim, không phải Corridor, dải nào hay quãng trống.
   // Bay trong dải tự do thì vẫn tính như trong map.
-  const xaRia = c.ria && !trongCinder ? ngoaiRia(vienRia(ctx), p.x, p.z) : 0;
+  const xaRia = c.ria && !trongCinder ? (ctx.map?.rim?.vien ? veVien(ctx.map.rim, p.x, p.z).d : ngoaiRia(vienRia(ctx), p.x, p.z)) : 0;
   const ngoai = xaRia > 0 || (!!c.ria && !trongCinder && !!ctx.rimFlow?.active);
   if (c.ria) {
     c.ria.max = Math.max(c.ria.max, xaRia);
@@ -204,10 +206,14 @@ export function step(ctx) {
     c.ria.cuon = cuon;
     if (ngoai) c.zoneSteps.Rim += 1;
   }
-  const trongHanhLang = !trongCinder && !ngoai && p.x <= mepTram;
+  const hl = ctx.map?.rim?.vien && ctx.map.corridor; // map có hình dáng: Corridor chỉ dài một đoạn
+  const trongHanhLang = !trongCinder && !ngoai && p.x <= mepTram && (!hl || (p.z >= hl.minZ && p.z <= hl.maxZ));
   if (!trongHanhLang && c.leftTick === null) c.leftTick = ctx.tick - 1;
 
-  if (!trongHanhLang && !trongCinder && !ngoai) {
+  if (!trongHanhLang && !trongCinder && !ngoai && ctx.map?.areas) {
+    const khu = khuTai(ctx.map, p.x, p.z)?.id;
+    if (khu) c.zoneSteps[khu] += 1;
+  } else if (!trongHanhLang && !trongCinder && !ngoai) {
     for (const k of ctx.data.MapBounds.DepthColumns) {
       if (p.x >= k.MinX && (p.x < k.MaxX || (k.MaxX === ctx.data.MapBounds.PlayArea.Max[0] && p.x <= k.MaxX))) c.zoneSteps[k.DepthTag] += 1;
     }
@@ -338,9 +344,11 @@ function luoiCua(ctx) {
     solids,
     ...(mo || { minX: ctx.map?.bounds?.minX ?? b.RecoveryCorridor.Min[0], maxX: b.PlayArea.Max[0], minZ: b.PlayArea.Min[1], maxZ: b.PlayArea.Max[1] }),
     banKinh: ctx.params['PlayerExtra.BodyRadius'],
+    ...(ctx.map?.rim?.vien && { vien: ctx.map.rim.vien, xaVien: ctx.map.rim.base.minX - ctx.map.rim.edge.minX }),
   });
   let truong = null;
-  const hl = b.RecoveryCorridor;
+  const hl = ctx.map?.rim?.vien && ctx.map.corridor
+    ? { Min: [ctx.map.corridor.minX, ctx.map.corridor.minZ], Max: [ctx.map.corridor.maxX, ctx.map.corridor.maxZ] } : b.RecoveryCorridor;
   const trongHl = (x, z) => x <= hl.Max[0] && z >= hl.Min[1] && z <= hl.Max[1];
   const l = { solids, n: solids.length, luoi, hanhLang: () => (truong ??= truongKhoangCach(luoi, trongHl)) };
   nho.set(ctx, l);

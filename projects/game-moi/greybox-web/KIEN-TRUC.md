@@ -324,6 +324,14 @@ Lead: "Duyệt, thử ngay". Luật và số: `../briefs/dot18-ria-map-mo.md` v�
 | Hình | Dev 1 | Vệt mảnh vụn chảy về map quanh viền theo `FlowStreak`, lúc `ctx.rimFlow.active` thì chảy theo hướng của nó và dày theo `speed`. Mảnh nền thưa dần theo `DebrisCoverage`. Rải L0, L2, L3, L4 ra ngoài rìa đủ để camera mặc định không thấy mép |
 | Mảnh L2 nhỏ và rời | Dev 1 | `object-nen-va-map.md` mục 4.6. Áp cho cả bản khối. Độ phủ giữ nguyên |
 
+### Map có hình dáng (map.md 2.14, 2026-12-24)
+
+- `tools/dung-map-dang-a.mjs` đọc hình của gd-world (`ban-giao/art/map-dang-a.json`, `sim/dang-a.json`) rồi sinh `ban-giao/greybox-web/map-dang-a.json`. Nó khoét Bụng Tàu, chèn khối cho bờ đặc kín, đặt đá chắn giữa hai nhánh gần nhau, rồi đo. Nguồn đổi thì chạy lại, không sửa tay file sinh ra.
+- Web nạp file đó vào `ctx.data.MapShape`. Có `MapShape` thì `src/map/dang.mjs` dựng map, không có thì vẫn là map chữ nhật (bản đóng băng trong test).
+- `map.rim.vien` là đường gấp khúc của vùng gốc. Khi có nó, `base` và `edge` chỉ còn là khung bao. Cần biết trong hay ngoài, cách viền bao xa thì gọi `veGoc`, `veVien`, `sauTrongGoc` ở `ria.mjs`, đừng so với `base` hay `edge`.
+- Khu tại một điểm: `khuTai(map, x, z)` ở `vien.mjs`, dùng chung cho cả ba loại map.
+- Phím F4 không đổi rìa được trên map này, vì không có bản rìa tường.
+
 ### Khoảng bay tự do ngoài viền
 
 Lead, 2026-12-23: "Cho map rộng ra thêm". Ngoài `BaseArea` có một dải bay bình thường, hết dải mới bị cuốn. Kiểu cuốn giữ nguyên.

@@ -3,19 +3,13 @@
 // Dải bay tự do (từ map.rim.base tới map.rim.edge) có vệt thưa rồi dày dần, từ edge trở ra dày nhất.
 // edge đổi được lúc đang bay, chưa có thì coi như trùng base (dải rộng 0).
 import { createRng, hashSeed } from '../core/rng.mjs';
+import { sauTrongGoc, veGoc, veVien } from '../map/ria.mjs';
 
 const mix = ([a, b], t) => a + (b - a) * t;
 
 export const MAX_ALPHA = 0.4; // mo-ta-greybox-web.md mục 3 và 5.1, để không nhầm với vật rắn hay H01
 export const BAND = [0.15, 0.7]; // phần ô có vệt ở mép trong và ngay trước viền (số tạm)
 const INTO_MAP = 1; // vệt trôi lấn vào vùng gốc thì mờ hết trong 1 u
-
-// Khoảng hở từ (x, z) tới hộp: { dx, dz, d } trỏ về phía hộp, d = 0 là đang ở trong.
-function gap(box, x, z) {
-  const dx = Math.max(box.minX, Math.min(box.maxX, x)) - x;
-  const dz = Math.max(box.minZ, Math.min(box.maxZ, z)) - z;
-  return { dx, dz, d: Math.hypot(dx, dz) };
-}
 
 // Các vệt trong một khung nhìn: { x, z, tx, tz, width (u), alpha }. Cùng ô và cùng giờ thì ra như nhau.
 // flow là ctx.rimFlow. flow.run: quãng dòng cuốn đã đi (u), để tốc độ đổi mà vệt không nhảy.
@@ -41,11 +35,11 @@ export function streaksIn(map, area, time, flow = null, cache = new Map()) {
         cache.set(key, s = { x: (i + r()) * size, z: (j + r()) * size, keep: r(), phase: r(), length: r(), speed: r() });
       }
       if (n === 1 && s.keep > force) continue;
-      let { dx, dz, d } = gap(edge, s.x, s.z);
+      let { dx, dz, d } = veVien(rim, s.x, s.z);
       if (d) {
         if (d < def.from || d > def.to) continue; // ngoài viền: ô nào cũng có vệt
       } else {
-        ({ dx, dz, d } = gap(base, s.x, s.z));
+        ({ dx, dz, d } = veGoc(rim, s.x, s.z));
         if (!d || n === 1) continue; // trong vùng gốc không có vệt, vệt thứ hai chỉ ở ngoài viền
         if (s.keep > mix(BAND, Math.min(1, d / calm))) continue;
       }
@@ -59,7 +53,7 @@ export function streaksIn(map, area, time, flow = null, cache = new Map()) {
       const len = mix(def.length, s.length);
       const x = s.x + ux * along;
       const z = s.z + uz * along;
-      const deep = Math.min(x - base.minX, base.maxX - x, z - base.minZ, base.maxZ - z);
+      const deep = sauTrongGoc(rim, x, z);
       const fade = Math.min(1, 3 * Math.sin(Math.PI * t)) * Math.min(1, 1 - deep / INTO_MAP);
       if (fade <= 0) continue;
       out.push({

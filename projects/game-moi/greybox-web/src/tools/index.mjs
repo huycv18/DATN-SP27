@@ -3,6 +3,7 @@
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
 import { napCaiDat, coGiaoDien } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
+import { trongVien } from '../map/vien.mjs';
 import { taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
@@ -81,7 +82,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const o = su.vung;
     const x = su.minX + i + 0.5;
     const z = su.minZ + j + 0.5;
-    if (!o || (x >= o.Min[0] && x <= o.Max[0] && z >= o.Min[1] && z <= o.Max[1])) {
+    if (su.vien ? trongVien(su.vien, x, z) : !o || (x >= o.Min[0] && x <= o.Max[0] && z >= o.Min[1] && z <= o.Max[1])) {
       g.fillStyle = 'rgba(255,255,255,0.12)';
       g.fillRect(i, j, 1, 1);
     }
@@ -121,7 +122,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     // World Map vẫn đặt tâm theo vùng của cảnh, sương thì phủ rộng hơn khi có rìa mở.
     return Object.assign(taoSuong(bienSuong(ctx)), {
       rongU: b.maxX - b.minX, sauU: b.maxZ - b.minZ, tam: { x: (b.minX + b.maxX) / 2, z: (b.minZ + b.maxZ) / 2 },
-      vung: ctx.map.scene === 'cinder' ? null : ctx.data.MapBounds.OpenRim?.BaseArea ?? null,
+      vung: ctx.map.scene === 'cinder' || ctx.map.rim?.vien ? null : ctx.data.MapBounds.OpenRim?.BaseArea ?? null,
+      vien: ctx.map.rim?.vien ?? null,
     });
   }
 
@@ -251,7 +253,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     F4: () => {
       if (trang.man) return;
       if (ctx.map?.scene === 'cinder') { nhac('Rìa chỉ đổi ở map ngoài'); return; }
-      if (!ctx.map?.rim || !ctx.data.MapBounds.OpenRim) { nhac('Map này không có rìa mở'); return; }
+      if (!ctx.map?.rim || !ctx.data.MapBounds.OpenRim || ctx.map.rim.vien) { nhac('Map này không có rìa mở'); return; }
       const mode = ctx.map.rim.mode === 'open' ? 'wall' : 'open';
       ctx.events.emit('rim:set', { mode });
       nhac(mode === 'open' ? 'Đổi sang rìa mở' : 'Đổi sang rìa cũ');

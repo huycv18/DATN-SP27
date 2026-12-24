@@ -4,6 +4,7 @@
 
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { nhiemVu, TEN_PHA, TRANG_BI } from '../game/index.mjs';
+import { khungVien } from '../map/vien.mjs';
 
 // Vùng bản đồ phủ: từ Corridor tới hết Shatterline, theo MapBounds.
 export const bienBanDo = (B) => ({ minX: B.RecoveryCorridor.Min[0], maxX: B.Shatterline.Max[0], minZ: B.PlayArea.Min[1], maxZ: B.PlayArea.Max[1] });
@@ -15,6 +16,7 @@ export function bienSuong(ctx) {
   const o = ctx.data.MapBounds.OpenRim;
   if (!o || trongCinder(ctx.map)) return b;
   const ra = Math.max(CALM_TOI_DA, o.CalmWidth ?? 0) + o.HardLimitDistance;
+  if (ctx.map?.rim?.vien) return { minX: b.minX - ra, maxX: b.maxX + ra, minZ: b.minZ - ra, maxZ: b.maxZ + ra };
   return {
     minX: Math.min(b.minX, o.BaseArea.Min[0] - ra), maxX: Math.max(b.maxX, o.Shatterline.Max[0]),
     minZ: Math.min(o.BaseArea.Min[1] - ra, o.Shatterline.Min[1]), maxZ: Math.max(o.BaseArea.Max[1] + ra, o.Shatterline.Max[1]),
@@ -50,7 +52,7 @@ export const trongCinder = (map) => map?.scene === 'cinder';
 
 // Vùng bản đồ của cảnh đang đứng. Cinder chừa 1 u để vách ngoài không bị cắt.
 export function bienCanh(ctx) {
-  if (!trongCinder(ctx.map)) return bienBanDo(ctx.data.MapBounds);
+  if (!trongCinder(ctx.map)) return ctx.map?.rim?.vien ? khungVien(ctx.map.rim.vien) : bienBanDo(ctx.data.MapBounds);
   const b = ctx.map.bounds;
   return { minX: b.minX - 1, maxX: b.maxX + 1, minZ: b.minZ - 1, maxZ: b.maxZ + 1 };
 }
@@ -91,6 +93,14 @@ function cachHop(v, x, z) {
 const WORLD_MAP_X = 230;
 const WORLD_MAP_Y = 151;
 
+// World Map của map có hình dáng: thu tỷ lệ và đặt tâm cho cả viền vừa khung, chừa lề cho tiêu đề. Tính ở góc nhìn 45 độ.
+function vuaKhung(vien, [w, h], [a, b]) {
+  const u = khungVien(vien.map(([x, z]) => [x - z, x + z]));
+  const k = Math.min(1, (w - 60) / ((u.maxX - u.minX) * a), (h - 110) / ((u.maxZ - u.minZ) * b));
+  const [mu, mv] = [(u.minX + u.maxX) / 2, (u.minZ + u.maxZ) / 2];
+  return { tiLe: [a * k, b * k], tam: { x: (mu + mv) / 2, z: (mv - mu) / 2 } };
+}
+
 export function khungBanDo(ctx, id) {
   const d = ctx.data.MapDisplay.find((m) => m.MapDisplayID === id);
   const [w, h] = d.PanelSize;
@@ -102,6 +112,7 @@ export function khungBanDo(ctx, id) {
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
     ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
+    ...(id === 'world_map' && ctx.map?.rim?.vien && vuaKhung(ctx.map.rim.vien, d.PanelSize, d.PixelPerU)),
   };
 }
 
@@ -119,7 +130,8 @@ export function vatTrenBanDo(ctx) {
     const mo = map.rim?.mode === 'open';
     const choi = ctx.data.MapBounds.PlayArea;
     const vien = mo ? map.rim.edge ?? map.rim.base : { minX: choi.Min[0], maxX: choi.Max[0], minZ: choi.Min[1], maxZ: choi.Max[1] };
-    ra.push({ loai: 'ZoneBounds', ten: 'Ember Anchorage', minX: vien.minX, maxX: vien.maxX, minZ: vien.minZ, maxZ: vien.maxZ, ...(mo && { dut: true }) });
+    ra.push({ loai: 'ZoneBounds', ten: 'Ember Anchorage', minX: vien.minX, maxX: vien.maxX, minZ: vien.minZ, maxZ: vien.maxZ, ...(mo && { dut: true }), ...(map.rim?.vien && { vien: map.rim.vien }) });
+    for (const n of map.labels ?? []) ra.push({ loai: 'AreaLabel', ten: n.name, chuThich: n.note, x: n.x, z: n.z });
     for (const [id, loai] of [['LM-MOORING', 'EmberMooring'], ['LM-CINDER', 'CinderEntrance']]) {
       const l = map.landmarks?.find((v) => v.id === id);
       if (l) ra.push({ loai, x: l.x, z: l.z });
@@ -230,7 +242,7 @@ export function moHinhRia(ctx) {
   const rim = ctx.map.rim;
   const mo = rim.mode === 'open';
   return {
-    chu: ctx.game ? null : mo ? 'Rìa: mở (F4)' : 'Rìa: cũ (F4)', // chữ cho người làm, chế độ Chơi không hiện
+    chu: ctx.game || rim.vien ? null : mo ? 'Rìa: mở (F4)' : 'Rìa: cũ (F4)', // chữ cho người làm, chế độ Chơi không hiện
     canhBao: mo && ctx.params['PlayerMovement.MaxMoveSpeed'] >= rim.maxSpeed - 1 ? 'Bay nhanh: có thể vượt rìa' : null,
     ...(mo && ctx.rimFlow?.active && { cuon: 'Tới rìa: đang bị cuốn vào' }),
   };

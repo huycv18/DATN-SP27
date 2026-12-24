@@ -1,5 +1,6 @@
 // Hình học cho sinh vật: tầm nhìn bị vật cản L1 chặn (2.8) và không lọt vào vật cản.
 import { contactWith } from '../player/collision.mjs';
+import { ganVien, trongVien } from '../map/vien.mjs';
 
 // Vật chặn: vật cản và cửa đang đóng.
 const blockers = (map) => [map.solids ?? [], (map.doors ?? []).filter((d) => !d.open)];
@@ -75,6 +76,14 @@ function area(map) {
 }
 
 const clampToMap = (map, p, r) => {
+  if (map.rim?.vien) {
+    if (trongVien(map.rim.vien, p.x, p.z)) return;
+    const q = ganVien(map.rim.vien, p.x, p.z);
+    const k = (q.d + r) / (q.d || 1); // vào trong viền đúng một thân
+    p.x += (q.x - p.x) * k;
+    p.z += (q.z - p.z) * k;
+    return;
+  }
   const b = area(map);
   if (!b) return;
   p.x = Math.max(b.minX + r, Math.min(b.maxX - r, p.x));

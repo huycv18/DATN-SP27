@@ -4,11 +4,11 @@ import { taoLuoi, truongKhoangCach } from '../src/metrics/duong.mjs';
 // Tìm đường là hàm thuần của vật cản, khung map và đích, nên nhớ lại được. Khóa gồm đủ các đầu vào đó.
 const NHO_TOI_DA = 300; // khoảng 0,4 MB một trường
 const nho = new Map();
-function duongToi(b, solids, x, z, r) {
-  const khoa = JSON.stringify([b.minX, b.maxX, b.minZ, b.maxZ, x, z, r, solids.map((v) => [v.shape, v.x, v.z, v.r, v.w, v.d, v.rotDeg])]);
+function duongToi(b, solids, x, z, r, vien) {
+  const khoa = JSON.stringify([!!vien, b.minX, b.maxX, b.minZ, b.maxZ, x, z, r, solids.map((v) => [v.shape, v.x, v.z, v.r, v.w, v.d, v.rotDeg])]);
   let co = nho.get(khoa);
   if (!co) {
-    const luoi = taoLuoi({ solids, ...b, banKinh: 0.65 });
+    const luoi = taoLuoi({ solids, ...b, banKinh: 0.65, vien });
     // Nhỏ hơn 0,36 thì không ô nào lọt vào đích.
     const truong = truongKhoangCach(luoi, (a, c) => Math.hypot(a - x, c - z) <= Math.max(r * 0.7, 0.45));
     if (nho.size >= NHO_TOI_DA) nho.clear();
@@ -30,7 +30,7 @@ export function taoBot(w) {
     if (doiCanh) { do_.nhay += d; doiCanh = false; } else do_.quang += d;
   };
   const toi = (x, z, { r = 0.5, han = 90, xong = () => false } = {}) => {
-    const { luoi, truong } = duongToi(ctx.map.bounds, [...ctx.map.solids, ...ctx.map.doors.filter((d) => !d.open)], x, z, r);
+    const { luoi, truong } = duongToi(ctx.map.bounds, [...ctx.map.solids, ...ctx.map.doors.filter((d) => !d.open)], x, z, r, ctx.map.rim?.vien);
     // Đi xuống dốc trên lưới vài ô rồi nhắm vào đó, để theo đúng đường vòng qua vật cản.
     const nham = (px, pz) => {
       const i0 = Math.floor((px - luoi.minX) / luoi.o);
