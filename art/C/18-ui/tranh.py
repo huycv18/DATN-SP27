@@ -51,66 +51,14 @@ def tram():
 O, X0, X1, Y0, Y1 = .5, 0, 480, -123, 218; W, H = round((X1 - X0) / O), round((Y1 - Y0) / O)      # lưới tính vùng, u
 
 
-def vong_cua(m, sai):
-    """Các vòng biên của mặt nạ, tọa độ ô, bỏ bớt đỉnh lệch dưới `sai` ô."""
-    p = np.pad(m, 1); di = {}
-    for y, x in np.argwhere(p):
-        for (a, b), (c, e), k in (((x, y), (x + 1, y), p[y - 1, x]), ((x + 1, y), (x + 1, y + 1), p[y, x + 1]), ((x + 1, y + 1), (x, y + 1), p[y + 1, x]), ((x, y + 1), (x, y), p[y, x - 1])):
-            if not k: di.setdefault((a, b), []).append((c, e))
-    ra = []
-    while di:
-        a = q = next(iter(di)); v = [a]
-        while True:
-            b = di[q].pop(); di[q] or di.pop(q); q = b
-            if q == a: break
-            v.append(q)
-        ra.append(np.array(v, float) - 1)
-    def bot(v):      # Douglas-Peucker
-        if len(v) < 3: return v
-        a, b = v[0], v[-1]; n = b - a; L = np.hypot(*n); d = np.abs((v - a) @ np.array((-n[1], n[0]))) / L if L else np.hypot(*(v - a).T); i = int(d.argmax()); return np.vstack([bot(v[:i + 1])[:-1], bot(v[i:])]) if d[i] > sai else np.array([a, b])
-    ra = [np.vstack([bot(v[:(k := int(np.hypot(*(v - v[0]).T).argmax())) + 1])[:-1], bot(np.vstack([v[k:], v[:1]]))[:-1]]) for v in ra if len(v) > 8]; dt = lambda v: abs(np.dot(v[:, 0], np.roll(v[:, 1], 1)) - np.dot(v[:, 1], np.roll(v[:, 0], 1))) / 2
-    return sorted((v for v in ra if len(v) > 2 and dt(v) > 120), key=dt, reverse=True)
-
-
-def chia(dang):
-    """Tám vùng và mười ngách trên lưới. Dữ liệu map chỉ có điểm tên và diện tích vùng, không có ranh: lan từ các vật đã gắn tên vùng, chỉ đi trong vùng bay, không qua ranh khu. Hẻm chia cho vùng gần nhất."""
-    J = dang.J; X, Y = np.meshgrid(X0 + (np.arange(W) + .5) * O, Y0 + (np.arange(H) + .5) * O); choi = dang.Vien(J["vien"]["ngoai"], J["vien"]["lo"]).cach_nhanh(X, Y) < 0; ten = [v["ten"] for v in J["vung"]]
-    def da(p): m = Image.new("1", (W, H)); ImageDraw.Draw(m).polygon([((a - X0) / O, (b - Y0) / O) for a, b in p], fill=1); return np.asarray(m)
-    def ngach(g, no=2.5):
-        if "long" in g: return da(g["long"][0]) & choi
-        m = np.zeros_like(choi)
-        for p in g["phong"]: c, s = np.cos(np.radians(p["goc"])), np.sin(np.radians(p["goc"])); u, v = X - p["x"], Y - p["y"]; m |= ((u * c + v * s) / (p["ban_kinh_dai"] + no)) ** 2 + ((v * c - u * s) / (p["ban_kinh_ngan"] + no)) ** 2 < 1
-        q = [(k["x"], k["y"]) for k in (*g["mieng"], g["phong"][0])]
-        for (a, b), (c, d) in zip(q, q[1:]): L = np.hypot(c - a, d - b); t = ((X - a) * (c - a) + (Y - b) * (d - b)) / L; m |= (t > 0) & (t < L + 1) & (np.abs((X - a) * (d - b) - (Y - b) * (c - a)) / L < g["mieng"][0]["rong"] / 2 + no)
-        return m & choi
-    ng = {g["so"]: ngach(g) for g in J["ngach"]}; con = choi & ~np.logical_or.reduce(list(ng.values())); l, n = label(con); s = np.bincount(l.ravel()); s[0] = 0
-    for k in range(1, n + 1):      # mẩu vụn ở góc phòng thì về ngách sát nó
-        if k != s.argmax(): v = l == k; so = min(ng, key=lambda t: distance_transform_edt(~ng[t])[v].min()); ng[so] |= v; con &= ~v
-    gan = np.logical_or.reduce([da(p) for p in J["ranh_khu"]["vien_khu"]["Gan"]]); gan_ = [v["khu"] == "Gan" for v in J["vung"]]
-    q, D, G = [], np.full((H, W), np.inf), np.full((H, W), -1); xa, (I, K_) = distance_transform_edt(~con, return_indices=True)
-    for x, y, t in [(v["x"], v["y"], v["vung"]) for v in J["vat"] if v.get("vung") in ten] + [(*v["nhan"], v["ten"]) for v in J["vung"]]:
-        i, j, k = int((y - Y0) / O), int((x - X0) / O), ten.index(t)
-        if 0 <= i < H and 0 <= j < W and xa[i, j] < 12 and gan[I[i, j], K_[i, j]] == gan_[k]: i, j = I[i, j], K_[i, j]; D[i, j] = 0; G[i, j] = k; q.append((0, i, j))
-    heapq.heapify(q)
-    while q:
-        d, i, j = heapq.heappop(q)
-        if d > D[i, j]: continue
-        for a, b, c in ((0, 1, 1), (0, -1, 1), (1, 0, 1), (-1, 0, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
-            u, v = i + a, j + b
-            if 0 <= u < H and 0 <= v < W and con[u, v] and gan[u, v] == gan[i, j] and d + c < D[u, v]: D[u, v] = d + c; G[u, v] = G[i, j]; heapq.heappush(q, (d + c, u, v))
-    mem = np.stack([gaussian_filter((G == k).astype(np.float32), 7) for k in range(8)]); mem[:, gan] *= np.array(gan_)[:, None]; mem[:, ~gan] *= ~np.array(gan_)[:, None]; G = np.where(con, mem.argmax(0), -1)      # ranh cong mềm
-    for v, k in zip(J["vung"], range(8)):
-        l, n = label(G == k); s = np.bincount(l.ravel())[1:]; assert s.max() / s.sum() > .97, (v["ten"], "vỡ mảnh", s); print(f"  {v['ten']}: {s.sum() * O * O:.0f} u2, dữ liệu map ghi {v['dien_tich']}, chưa kể hẻm")
-    return [G == k for k in range(8)], ng
-
-
 def map_():
     sys.path.insert(0, str(V2 / "map-ngoai")); import bai, dang
     U, co = 4.4, (2928, 1820); m = bai.Khu(U, ((X0 + X1) / 2, (Y0 + Y1) / 2), (co[0] / 2, co[1] / 2), co); [dang.J.__setitem__(k, []) for k in ("oxygen_cache", "beacon", "hazard")]      # đồ đổi mỗi chuyến thì không vẽ sẵn, giao diện tự đặt
     goc = np.array([m.p(x, y) for x in (X0, X1) for y in (Y0, Y1)]); assert goc.min() >= 0 and (goc <= co).all(); bai.canh(m, None, dut=False, gon=True); im = m.to.convert("RGB"); im.save(RA / "map-khong-chu.webp", quality=90, method=6)
-    vung, ng = chia(dang); px = lambda v: [[round(c, 1) for c in m.p(X0 + x * O, Y0 + y * O)] for x, y in v]; vong = lambda g: [px(v) for v in vong_cua(g, 1.2)]; o, ox, oy = (np.array(m.p(*q)) for q in ((0, 0), (1, 0), (0, 1))); a, b = ox - o, oy - o
-    dv = [{"ten": v["ten"], "ten_en": dang.TEN[v["ten"]][0], "tam": [round(c) for c in m.p(*v["nhan"])], "vong": vong(g)} for v, g in zip(dang.J["vung"], vung)]
-    dn = [{"ma": f"NG-{g['so']}", "ten": g["ten"], "ten_en": dang.TEN[g["ten"]][0], "tam": [round(c) for c in m.p(*(lambda p: (p["x"], p["y"]))(g.get("phong", [{"x": 230, "y": 32}])[0]))], "vong": vong(ng[g["so"]])} for g in dang.NGACH]
+    R = json.loads((C / "map-vung-gd-world.json").read_text("utf8")); R = {v["ten"]: {k: v[k] for k in ("vong", "vong_u")} for v in R["vung"] + R["ngach"]}      # ranh gốc do gd-world xuất, vong là px theo u_sang_px dưới đây
+    o, ox, oy = (np.array(m.p(*q)) for q in ((0, 0), (1, 0), (0, 1))); a, b = ox - o, oy - o
+    dv = [{"ten": v["ten"], "ten_en": dang.TEN[v["ten"]][0], "tam": [round(c) for c in m.p(*v["nhan"])], **R[v["ten"]]} for v in dang.J["vung"]]
+    dn = [{"ma": f"NG-{g['so']}", "ten": g["ten"], "ten_en": dang.TEN[g["ten"]][0], "tam": [round(c) for c in m.p(*(lambda p: (p["x"], p["y"]))(g.get("phong", [{"x": 230, "y": 32}])[0]))], **R[g["ten"]]} for g in dang.NGACH]
     ghi("map-vung.json", {"anh": "map-khong-chu.webp", "co": co, "man": [58, 112, co[0] / 2, co[1] / 2], "u_sang_px": {"a": round(a[0], 5), "b": round(a[1], 5), "c": round(b[0], 5), "d": round(b[1], 5), "e": round(o[0], 3), "f": round(o[1], 3), "cong_thuc": "px = a*x + c*z + e, py = b*x + d*z + f, x và z là tọa độ map của game"}, "vung": dv, "ngach": dn})
     phu = np.zeros((co[1], co[0]))      # tự kiểm: mọi đa giác nằm trong ảnh và gần như không đè nhau
     for v in dv + dn: l = Image.new("L", co); d = ImageDraw.Draw(l); [d.polygon([tuple(p) for p in q], fill=0 if i else 1) for i, q in enumerate(v["vong"])]; phu += np.asarray(l); assert v["vong"] and np.min(v["vong"][0]) >= 0
