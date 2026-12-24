@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 17,
-  "LayoutHash": "431611a5",
+  "LayoutVersion": 18,
+  "LayoutHash": "fcea6453",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -2668,11 +2668,12 @@
       {"ObstacleID": "W15", "Shape": "Box", "Center": [40,10.5], "Size": [0.4,3], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W16", "Shape": "Box", "Center": [56,4.25], "Size": [0.4,8.5], "Radius": null, "RotationDeg": 0},
       {"ObstacleID": "W17", "Shape": "Box", "Center": [56,11.75], "Size": [0.4,0.5], "Radius": null, "RotationDeg": 0},
-      {"ObstacleID": "LOCKER-C1", "Shape": "Box", "Center": [3.3, 11.425], "Size": [4, 0.75], "Radius": null, "RotationDeg": 0, "Note": "Dãy tủ đồ C1, đồ đạc. map.md 6.5"},
-      {"ObstacleID": "SOCKET-D1", "Shape": "Box", "Center": [34.1, 11.525], "Size": [1.2, 0.75], "Radius": null, "RotationDeg": 0, "Note": "Trụ cắm nguồn cạnh D1, đồ đạc. map.md 6.5"},
-      {"ObstacleID": "STAND-M4", "Shape": "Box", "Center": [11.915, 19.925], "Size": [1.19, 0.81], "Radius": null, "RotationDeg": 0, "Note": "Bệ nhật ký CLUE-M4, đồ đạc. map.md 6.5"},
-      {"ObstacleID": "STAND-M3", "Shape": "Box", "Center": [59.875, 17.885], "Size": [0.89, 1.21], "Radius": null, "RotationDeg": 0, "Note": "Bệ bản tin CLUE-M3, đồ đạc. map.md 6.5"},
-      {"ObstacleID": "CONSOLE-C7", "Shape": "Box", "Center": [62.82, 12.91], "Size": [1.2, 3.08], "Radius": null, "RotationDeg": 0, "Note": "Bàn lái C7, đồ đạc. map.md 6.5"}
+      {"ObstacleID": "LOCKER-C1", "Shape": "Box", "Center": [2.81, 11.59], "Size": [3.26, 0.74], "Radius": null, "RotationDeg": 0, "Note": "Dãy tủ đồ C1, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "SOCKET-D1", "Shape": "Box", "Center": [33.89, 11.43], "Size": [0.84, 0.53], "Radius": null, "RotationDeg": 0, "Note": "Trụ cắm nguồn cạnh D1, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "STAND-M4", "Shape": "Box", "Center": [11.91, 19.93], "Size": [0.71, 0.49], "Radius": null, "RotationDeg": 0, "Note": "Bệ nhật ký CLUE-M4, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "STAND-M3", "Shape": "Box", "Center": [59.98, 17.99], "Size": [0.58, 0.78], "Radius": null, "RotationDeg": 0, "Note": "Bệ bản tin CLUE-M3, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "CONSOLE-C7", "Shape": "Box", "Center": [63.32, 12.91], "Size": [0.96, 2.46], "Radius": null, "RotationDeg": 0, "Note": "Bàn lái C7, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "DESK-C6", "Shape": "Box", "Center": [42.28, 11.47], "Size": [2.2, 0.61], "Radius": null, "RotationDeg": 0, "Note": "Bàn máy C6, đồ đạc. map.md 6.5"}
     ],
     "Doors": [
       {"DoorID": "D1", "DoorName": "Cửa khóa nguồn", "Collider": {"Shape": "Box", "Center": [30,12], "Size": [6,0.4], "Radius": null, "RotationDeg": 0}, "OpensBy": "Bộ kích nguồn TOL-401, sau mốc C1.5", "TestKey": "1"},

@@ -995,14 +995,15 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 
 | Vật | Khu | x (u) | y (u) | Va chạm |
 |---|---|---|---|---|
-| Dãy tủ đồ | C1 | 1,3 đến 5,3 | 11,05 đến 11,8 | Có |
-| Trụ cắm nguồn cạnh D1 | C2 | 33,5 đến 34,7 | 11,15 đến 11,9 | Có |
-| Bệ nhật ký trạm M4 | C3 | 11,3 đến 12,5 | 19,5 đến 20,3 | Có |
-| Bệ bản tin M3 | C7 | 59,4 đến 60,3 | 17,3 đến 18,5 | Có |
-| Bàn lái | C7 | 62,2 đến 63,4 | 11,4 đến 14,5 | Có |
-| Hai ghế, ô đựng V1 | C7 | Cạnh bàn lái, (58, 13) | | Không. Ghế cách bàn chỉ 1,2 u, cho va chạm thì thành khe hẹp dưới 3 u |
+| Dãy tủ đồ | C1 | 1,2 đến 4,4 | 11,2 đến 12 | Có |
+| Trụ cắm nguồn cạnh D1 | C2 | 33,5 đến 34,3 | 11,2 đến 11,7 | Có |
+| Bệ nhật ký trạm M4 | C3 | 11,6 đến 12,3 | 19,7 đến 20,2 | Có |
+| Bàn máy | C6 | 41,2 đến 43,4 | 11,2 đến 11,8 | Có |
+| Bệ bản tin M3 | C7 | 59,7 đến 60,3 | 17,6 đến 18,4 | Có |
+| Bàn lái | C7 | 62,8 đến 63,8 | 11,7 đến 14,1 | Có |
+| Hai ghế, ô đựng V1 | C7 | Ghế ở (61,8, 13,4) và (61,1, 11,6), ô V1 ở (58, 13) | | Không. Ghế cách bàn chỉ 0,9 u, cho va chạm thì thành khe hẹp dưới 3 u |
 
-Vật có va chạm đứng sát vách hoặc cách vật khác ít nhất 3 u, không chắn đường kéo buồng và đường Mảnh trôi. Phòng boss C6 không thêm vật cản nào ngoài lõi.
+Vật có va chạm đứng sát vách hoặc cách vật khác ít nhất 3 u, không chắn đường kéo buồng và đường Mảnh trôi. Trong phòng boss C6, ngoài lõi chỉ có bàn máy sát vách bắc, nhô ra 0,6 u.
 
 Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy khi kéo 1,25 mỗi giây ([nguoi-choi.md](nguoi-choi.md) mục 2.5):
 
@@ -1314,3 +1315,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Thêm va chạm cho năm đồ đạc trong Station Cinder (6.5) | Art và Tech Lead hỏi, hiện bay xuyên qua được | gd-world |
 | 2026-12-24 | Thêm ngách, hẻm, cụm mốc và The Keel vào bản đồ sau khi phát hiện (2.12) | GDM giao cho Demo web | gd-world |
 | 2026-12-24 | Hai cọc neo ở Ember Mooring nhỏ lại còn 2,1 x 1 x 0,85 u, tâm giữ nguyên. Luật và số khác không đổi | Khớp tỉ lệ với người theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
+| 2026-12-24 | Đồ đạc trong Cinder thu nhỏ theo tỉ lệ với người, thêm va chạm cho bàn máy C6 (6.5) | Chân đế Art gửi, theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
