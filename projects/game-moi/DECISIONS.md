@@ -855,3 +855,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM chọn hướng (PROPOSED): bố cục theo D-UI-01 "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ đồ của Việt và Niamh: khung trắng ngà, viền mực, đường may, nút cam. Thay khung navy phẳng trên bản web.
 - Màn trạm dùng tranh mặt cắt Station Ember thay lưới thẻ. World Map dựng trên tranh map.
 - Năm màn mẫu trước, rồi mọi màn MVP. Màn mở đầu và kết chương căn trái theo đề nghị của Art Lead.
+
+## 2026-12-24: Chốt nhỏ khi dựng Demo web
+
+- Màu Recovery Corridor trên Minimap và World Map đổi `#5AC878` sang `#AAD6FF` cho khớp dải sáng ngoài map. D-EXP-49 chỉ khóa thứ gì được hiện, không khóa màu, nên luật không đổi.
+- Phòng cảng trên bản web sẽ xoay góc xiên như Cinder và ngoài map (D-C1-18), làm sau giao diện mới.
+- Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
