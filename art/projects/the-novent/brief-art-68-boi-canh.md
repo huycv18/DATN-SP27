@@ -4,6 +4,18 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 
 **Tối đa hai phiên.** `art-bai-vo` ngoài không gian, `art-viet` trong phòng. ART-67 tạm dừng.
 
+## Luật đứng trên hết: cảnh kín, không góc trống
+
+Lead 2026-12-25: "thôi đừng gen ảnh như này nữa, ý tôi là khi mình di chuyển nhân vật trong màn game, ví dụ là trong trạm, thì ko thể có những khoảng trống như này ở góc được, nó nên là một scene game ấy". Đề bài gốc, mục "Mỗi khung hình là một cảnh kín, không có góc trống".
+
+- Người đi tới đâu trong vùng đi được thì khung hình cũng phải kín hình. Khổ vẽ là vùng đi được cộng một màn hình (20,2 x 11,4 u).
+- C1, C2: ngoài vách là khoang kỹ thuật của Cinder: vách cắt dày, ống, cáp, giàn, nóc phòng bên sập, vỏ rách nhìn ra xác tàu. Tối hơn trong phòng hai bậc.
+- Bến Ember: góc trên trái là vỏ trạm và giàn ăng ten, góc dưới phải là mạn Cradle và giàn đỡ bến. Không nền xanh trơn.
+- Trạm Ember: giữa các phòng và quanh rìa là vỏ, ống, giàn, tấm pin.
+- Có lớp tiền cảnh tối ở mép dưới và hai góc, thuộc nhóm `L0 Tiền cảnh`.
+- GPT ra 1672 x 941, cảnh lớn vẽ nhiều ô chồng mép 15% rồi ghép.
+- **Không gửi Lead khối xám nữa.** Khối là đồ nội bộ. Hình trình Lead là cảnh đã vẽ kín 1920 x 1080.
+
 ## Bước 0: bản khối xám, duyệt trước khi vẽ nét
 
 Lead 2026-12-25, sau khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá". Từ giờ mỗi nơi nộp bản khối xám trước, đúng camera, có người mẫu, có đủ cụm và đường nối. Bến Ember nộp hai phương án. Luật ở đề bài gốc, mục "Dựng theo cụm máy nối nhau, không rải đồ lẻ": cụm rộng 3 đến 6 u chung khung, hai cụm cạnh nhau nối bằng ít nhất hai thứ thật, cụm lấp ít nhất 60% chu vi, giữa để trống, không món nào đứng một mình. Khung bến Ember bản đầu chỉ giữ ánh sáng, nền Cradle, góc nhìn, cách vẽ.
