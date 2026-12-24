@@ -26,7 +26,7 @@ export const nutDong = (lam, chu = 'Đóng') => nut({ chu, phim: 'Esc', lui: tru
 export const bangPhim = () => el('div', 'ui-ds-phim', MO_DAU.phim.map(([p, viec]) => el('div', 'ui-bang-phim', [el('span', null, p.split(', ').map((k) => phim(k))), el('span', null, viec)])));
 
 /** Bảng phím tách từng phím, hai cột (Cài đặt, trang Điều khiển). Cùng nguồn với bảng trên. */
-export const phimTach = () => MO_DAU.phim.flatMap(([p, viec]) => {
+export const phimTach = () => [...MO_DAU.phim, ...MO_DAU.phimThem].flatMap(([p, viec]) => {
   const [ds, v] = [p.split(', '), viec.split(', ')];
   return ds.length === 1 ? [[p, viec]] : ds.map((k, i) => [k, v[i][0].toUpperCase() + v[i].slice(1)]);
 });

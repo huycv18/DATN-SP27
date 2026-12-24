@@ -202,13 +202,15 @@ test('Bảng phím ở Cài đặt khớp phím mà game đang đọc', async ()
   const { createInput } = await import('../src/core/input.mjs');
   const { createCamera } = await import('../src/core/camera.mjs');
   const ds = Object.fromEntries(phimTach());
-  assert.equal(Object.keys(ds).length, 10);
+  assert.equal(Object.keys(ds).length, 12);
   assert.equal(ds.Tab, 'Túi đồ');
   assert.equal(ds.M, 'Bản đồ');
   const cua = new EventTarget();
   const vao = createInput(cua);
   const doc = (loai, them) => { cua.dispatchEvent(Object.assign(new Event(loai), them)); return vao.read(createCamera()); };
-  const MA = { Shift: ['ShiftLeft', 'dash'], Space: ['Space', 'brake'], E: ['KeyE', 'interactHeld'], F: ['KeyF', 'recallHeld'], G: ['KeyG', 'useOxygenHeld'] };
+  assert.ok(ds['1 đến 4']);
+  for (const n of [1, 2, 3, 4]) { assert.equal(doc('keydown', { code: `Digit${n}` }).slot, n); doc('keyup', { code: `Digit${n}` }); }
+  const MA = { R: ['KeyR', 'decline'], Shift: ['ShiftLeft', 'dash'], Space: ['Space', 'brake'], E: ['KeyE', 'interactHeld'], F: ['KeyF', 'recallHeld'], G: ['KeyG', 'useOxygenHeld'] };
   for (const [phim, [code, viec]] of Object.entries(MA)) {
     assert.ok(ds[phim], phim);
     assert.equal(doc('keydown', { code })[viec], true, phim);

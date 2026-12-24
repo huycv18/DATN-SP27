@@ -34,6 +34,7 @@ export const PHIM = { skip: 'Esc', notebook: 'J', move: 'W A S D', brake: 'Space
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',
   chan: 'Cần bàn phím và chuột.',
+  phimThem: [['1 đến 4', 'Đổi đồ đang cầm'], ['R', 'Từ chối ở cảng']], // chỉ ở bảng của Cài đặt, bảng Cách chơi giữ tám dòng
   phim: [['W A S D', 'Bay'], ['Chuột trái', 'Dùng đồ đang cầm'], ['E', 'Nhặt, mở, về ở hành lang'], ['Shift, Space', 'Lướt nhanh, phanh'], ['F', 'Giữ: về ở Recall Beacon'], ['G', 'Giữ: dùng bình Oxy'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
 };
 export const THUA = { chon: 'Chọn 1 món giữ, còn lại mất', ve: 'Không sao, chuyến sau đi tiếp.' }; // tut.t53, demo.fail

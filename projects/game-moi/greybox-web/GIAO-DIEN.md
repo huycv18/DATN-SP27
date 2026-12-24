@@ -128,6 +128,11 @@ Hình, chữ, cỡ và thời gian hiện của từng trạng thái theo `ux-ui
 
 `test/ui.test.mjs` kiểm phần không cần trình duyệt: model đủ trạng thái, mã màu chỉ có trong `mau.mjs`, `oxy` chỉ dùng ở thanh Oxy của HUD.
 
+## Để sau (GDM 2026-12-25)
+
+- Chữ 125%: dòng báo giữa màn đè lên khung ở Kho, Shop, Xưởng, Sổ tay, Báo cáo, Kết chuyến, Buổi tối, Chuẩn bị bán. Đo lại bằng `apCoGiaoDien(1.25)` rồi `kiemUi()`.
+- Tay cầm mới dùng được ở các màn giao diện (`src/ui/tay-cam.mjs`). Lúc bay, đi trong trạm và ở cảng chưa lái được, chỉ có Start mở Tạm dừng.
+
 ## Xong khi
 
 - `kiemUi()` trả danh sách rỗng và cả bộ test đạt.

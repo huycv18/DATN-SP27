@@ -80,7 +80,7 @@ export function dung(mo, lam = {}) {
     };
     b.chon = chon;
     b.addEventListener('focus', chon);
-    b.addEventListener('mouseenter', () => b.focus({ preventScroll: true }));
+    b.addEventListener('mouseenter', () => { b.focus({ preventScroll: true }); chon(); }); // cửa sổ mất focus thì sự kiện focus không tới
     return b;
   });
   hang[0].chon();
