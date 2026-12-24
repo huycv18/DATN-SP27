@@ -4,6 +4,26 @@ GDM viết 2026-12-25. Lead: "Vũ khí chưa đạt và sẽ phải làm lại".
 
 Bảy hình đang dùng (TOL-601 đến 606, TOL-401) và file nhiều lớp của chúng bị rút duyệt. Giữ trong Demo tới khi có hình mới. GDM trước đó chỉ soi cách tách lớp, không soi thiết kế, nên cho đạt sai.
 
+## Hiệu lực hiện hành: giữ style, đổi hình dáng
+
+Lead 2026-12-25 ở phiên Art Lead, chỉ vào bảy món đang dùng trong Demo: "là style này này nhưng thử làm với hình dáng khác xem tham khảo Dave the Diver ấy", và trước đó: "chỉnh sửa về hình dáng để nhìn vào biết được công dụng của vũ khí đó". **Thay lựa chọn hướng B.**
+
+- **Giữ:** chất vỏ bo tròn, sáng sạch, nét và cách tô của bảy hình đang dùng, mỗi món một màu nhận diện.
+- **Đổi:** hình dáng. Nhìn bóng đen là biết món đó làm gì.
+- **Phần chẩn đoán "nhựa, màu kẹo, đồ chơi" ở bảng dưới là GDM đọc sai ý Lead, bỏ.** Các dòng về dáng (chung một thân, Tether, Cutter, Rifle) vẫn đúng.
+
+| Món | Công dụng phải đọc ra từ dáng |
+|---|---|
+| Plasma Tether | Phóng luồng năng lượng giữ con vật và kéo về |
+| Stasis Gun | Làm con vật khựng lại |
+| Plasma Rifle | Bắn xa, sát thương mạnh |
+| Mining Drill | Khoan đá |
+| Thermal Cutter | Nung chảy, cắt băng |
+| Salvage Cutter | Kẹp và cắt vỏ tàu, cạy hòm |
+| Bộ kích nguồn | Kẹp vào cửa, truyền điện |
+
+Mỗi món hai dáng, Lead chọn từng món. Bảy món không được chung thân. Từ Dave the Diver chỉ lấy cách nghĩ: dáng cường điệu, đầu dụng cụ to, một món một ý. Không chép hình.
+
 ## Chỗ hỏng (GDM soi, Lead chưa nêu chi tiết)
 
 | Chỗ | Đang thấy | Cần |
@@ -34,7 +54,7 @@ Mỗi hướng vẽ ba món: Plasma Tether, Plasma Rifle, Salvage Cutter. Kèm m
 
 Một tờ, ba hàng, cùng tỉ lệ, cùng nền. Tối đa 4 lượt sinh ảnh mỗi hướng.
 
-**Lead chọn hướng B (2026-12-25).**
+**Lead từng chọn hướng B, đã thay cùng ngày.** Xem mục "Hiệu lực hiện hành".
 
 ## Bước 2, sau khi Lead chọn
 

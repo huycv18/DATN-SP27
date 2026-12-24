@@ -956,7 +956,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-25: Làm lại vũ khí
 
 - Lead: "Vũ khí chưa đạt và sẽ phải làm lại". Rút duyệt bảy hình dụng cụ và file nhiều lớp của chúng, trước đó GDM đã duyệt nhầm. Tên, chức năng, chỉ số không đổi. Brief: `briefs/dot31-vu-khi-lam-lai.md` (GD-114).
-- Art vẽ ba hướng trên ba món. Lead chọn **"Hướng B"** (đồ chuẩn Seed Station: trắng ngà, cam ở viền), trả lời ở phiên Art Lead 2026-12-25. Bước tiếp: tờ đủ bảy món bậc 1 cho Lead duyệt. Hình cũ ở lại trong Demo tới lúc đó.
+- Art vẽ ba hướng trên ba món. Lead chọn **"Hướng B"** (đồ chuẩn Seed Station: trắng ngà, cam ở viền), trả lời ở phiên Art Lead 2026-12-25. Hình cũ ở lại trong Demo.
+- **Thay hướng B, cùng ngày:** Lead chỉ vào bảy hình đang dùng: "là style này này nhưng thử làm với hình dáng khác xem tham khảo Dave the Diver ấy", "chỉnh sửa về hình dáng để nhìn vào biết được công dụng của vũ khí đó" (LOCKED, nói ở phiên Art Lead). Giữ style và màu riêng từng món, đổi hình dáng. Mỗi món hai dáng cho Lead chọn.
 - Lead chốt bến Ember **"Phương án 2"** (dây chuyền mép nam), trả lời ở phiên Art Lead 2026-12-25.
 
 ## 2026-12-25: Google Sheet cập nhật theo gói 22/12, gói tài nguyên cho Unity
