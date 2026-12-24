@@ -937,3 +937,12 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Mọi file Asset đề cần có thể vẽ và sửa lại trong PhotoCraft nên hãy tách và vẽ ra file giúp tôi. chỉnh chu từng Assets". Brief: `briefs/dot29-file-ve-photocraft.md`.
 - Giao `.psd` nhiều lớp mở được cả PhotoCraft và Photoshop, kèm `.pcraft`. Để ở `file-craft/PhotoCraft/`, không lên GitHub.
 - Ba mẫu trước, Lead mở thử rồi mới làm loạt. Lead 2026-12-24: **"Được, làm loạt"**. Chuẩn là mẫu hòm SLV-111.
+
+## 2026-12-25: Bối cảnh cho map và phòng, ưu tiên cao nhất
+
+- Lead: "Map chưa có bối cảnh và chưa có các chi tiết bối cảnh. Các phòng cũng trống và chả có bối cảnh gì hết... Đây là phần Ưu tiên làm cao nhất". Brief: `briefs/dot30-boi-canh.md` (GD-113).
+- Lead: "Đưa Map vào PhotoCraft rồi dựng ấy cho nhanh đỡ phải mỗi lần lại sửa code như vậy" (LOCKED cách làm). Mỗi nơi một file cảnh, game đọc bảng xuất ra.
+- Thêm loại nội dung mới: đồ bối cảnh, không chức năng, không va chạm trừ vật sát vách. Khung va chạm, điểm sinh, lối đi vẫn ở dữ liệu map.
+- Độ phủ L2, L3 và trần tương phản ở `do-sau-thi-giac.md` là nguyên nhân làm map trống, được nới ở đợt này (PROPOSED, chờ số từ bản chạy). Lời Lead 2026-12-23 về giảm đổ nát vẫn giữ cho vật cản.
+- Rêu chân không bám trên vỏ tàu: ý của GDM, chỉ là hình (PROPOSED).
+- Đợt 29 tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.

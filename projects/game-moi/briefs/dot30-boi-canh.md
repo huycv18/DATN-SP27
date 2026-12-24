@@ -1,0 +1,121 @@
+# Đợt 30: bối cảnh cho map và các phòng (GD-113, ưu tiên cao nhất)
+
+GDM viết 2026-12-25. Lead: "Map chưa có bối cảnh và chưa có các chi tiết bối cảnh. Các phòng cũng trống và chả có bối cảnh gì hết. Ví dụ lấy bối cảnh về một khu rừng thì nó sẽ có cây cối, cỏ, nền đấy, đá, suối, .... nhưng hiện tại của mình chưa có gì cho những cái đó cả. Đây là phần Ưu tiên làm cao nhất".
+
+## Mục tiêu
+
+Dừng ở bất kỳ đâu, tắt HUD, nhìn một khung hình là biết đang ở chỗ nào và ở đó từng có chuyện gì. Không còn chỗ nào chỉ có nền xanh trống hoặc sàn trơn.
+
+## Vì sao đang trống (GDM bay thử 2026-12-25)
+
+| Chỗ | Đang thấy | Nguyên nhân |
+|---|---|---|
+| Ngoài cửa khí Ember | Một tấm sàn phẳng to, không thấy trạm đâu | Vỏ trạm nằm ngoài khung, sàn không có đồ |
+| Khu Gần | Nền xanh, vài mảnh SLV-101 | Luật cũ chỉ cho lớp L2 phủ 4%, L3 6%, tương phản tối đa 22% |
+| Lớp sâu L2, L3 | Có vẽ nhưng gần trùng màu nền, nhìn không ra | Như trên |
+| Station Cinder | Sàn trơn. C1 chỉ có dãy tủ và Beacon, C2 dài 32 u gần như không có gì | GDD chỉ ghi vật có chức năng, không ghi đồ bối cảnh |
+| Station Ember | Trung tâm là sàn lát trống. Phòng có một, hai món | Như trên |
+
+Thiếu cả một loại nội dung: **đồ bối cảnh**, thứ không có chức năng nhưng làm ra nơi chốn. Trước giờ danh sách hình chỉ gồm vật cản, vật nhặt và vật có chức năng.
+
+## Bộ bối cảnh, đối chiếu với ví dụ khu rừng
+
+| Khu rừng | Bãi vỡ của Cradle, ngoài không gian | Trong trạm |
+|---|---|---|
+| Nền đất | Mặt vỏ tàu khổng lồ trôi ngay bên dưới, thấy ô cửa sổ, khe ghép, số hiệu, vết cháy. Khu Xa là nền đá và băng | Sàn có tấm vá, lưới thoát, vết kéo lê, vạch dẫn, chỗ mòn trước cửa |
+| Cây cối | Cột ăng ten, sườn tàu cong, giàn pin gãy, cần cẩu, ống to dựng nghiêng | Cột, ống dọc vách, giá kệ, tủ máy, dây cáp treo |
+| Cỏ, bụi cây | Vụn vỏ, bu lông, băng vụn, cáp đứt lơ lửng, mảng rêu chân không bám trên vỏ tàu | Hộp, bình, dụng cụ, giấy tờ, dây điện, băng dán, chậu cây |
+| Đá | Cụm thiên thạch, băng, khối vỏ ép | Đống đổ, tấm trần rơi, thùng chồng |
+| Suối | Dòng bụi băng sáng mờ rò ra từ xác tàu, chảy thành dải uốn qua vùng | Vũng nước làm mát đóng băng, hơi rò từ ống |
+| Dấu vết người | Khoang dân cư xẻ đôi còn giường và bàn, container ghi tên, ghế trôi, biển chỉ đường | Áo treo, cốc, ảnh, giường gấp, bảng phân ca, vali của người ngủ đông |
+| Ánh sáng | Ô cửa sổ còn sáng, đèn cứu hộ chớp chậm, quặng phát sáng | Đèn bàn, màn hình chờ, đèn khẩn, vệt sáng qua cửa sổ |
+
+Rêu chân không là ý mới của GDM (PROPOSED): thứ bám trên vỏ tàu, là lý do Driftlife kéo tới kiếm ăn. Hợp với câu "mảnh vỡ là chỗ bám và chỗ kiếm ăn mới" ở `cot-truyen.md` 2.4. Chỉ là hình, không nhặt được. gd-story soát lại.
+
+## Mỗi nơi một câu chuyện
+
+Tên và chú thích lấy ở `map.md` 3.11. gd-world viết đủ tám vùng, bốn hẻm, mười ngách. Bốn nơi GDM định sẵn để làm chuẩn:
+
+| Nơi | Nhìn vào phải thấy |
+|---|---|
+| Mooring Basin | Nhà. Cả trạm Ember sáng đèn hiện ngay cạnh cửa khí. Sàn bến có thùng, cuộn dây, xe đẩy, vạch neo, đèn. Bên dưới là mạn Cradle với hàng cửa sổ tối |
+| Wrecker's Reach | Khu ở của Cradle bị xẻ đôi: thấy tầng, giường, bàn ăn trong lát cắt |
+| The Great Hollow | Vẫn trống ở giữa, đúng ý đồ. Bên dưới là vết rách lớn và dòng bụi băng, rìa có đá |
+| South Hook | Tối, lạnh, cáp như rễ cây, băng đóng thành cột |
+
+| Phòng Cinder | Chuyện đã xảy ra |
+|---|---|
+| C1 Cửa khí hỏng | Mọi người chạy ra vội: mũ, găng, túi rơi, một bộ đồ ngoài còn treo |
+| C2 Hành lang trục | Rào chắn dựng tạm bằng giường và thùng dạt hai bên, trần sập một đoạn, đèn khẩn |
+| C3, C5 Ngủ đông | Hàng buồng, vali có tên, băng đóng quanh buồng tắt |
+| C6 Khoang máy | Ống, máy và vết cào dọc vách. Giữa phòng để trống cho trận boss |
+| C7 Khoang lái | Màn hình vỡ, bản đồ sao, cốc còn trên bàn |
+
+Phòng trong Station Ember: trạng thái hỏng và đã sửa phải khác nhau bằng đồ. Sửa xong thì phòng có người ở hơn, ấm hơn, có đồ của Việt, Niamh, sau đó của Ingrid và Linh. Trung tâm là phòng khách chung: bàn, ghế, chậu cây, dây treo, thùng.
+
+## Luật để cảnh giàu mà vẫn chơi được
+
+1. **Ba tầng trong mỗi khung hình:** một hình lớn làm nền, vài vật vừa tạo dáng, nhiều chi tiết nhỏ. Dồn thành cụm có chỗ nghỉ mắt, không rải đều.
+2. **Không va chạm, trừ vật đứng sát vách.** Vật có va chạm phải sát vách hoặc sát xác tàu, không lấn đường bay, đường kéo buồng, đường Mảnh trôi. C6 không thêm vật có va chạm. Nhờ vậy sim và luật map không đổi.
+3. **Không nhầm với đồ nhặt được.** Đồ bối cảnh trầm hơn vật nhặt một bậc sáng, không viền sáng, không dùng màu báo tương tác. Không vẽ hòm nhìn giống SLV-104, 111, 112.
+4. **Người nổi trước, vật nhặt nổi sau, bối cảnh sau cùng.** Thử bằng khung thu về 480 px, chuyển xám.
+5. **Nới số cũ:** độ phủ L2, L3 và trần tương phản ở `do-sau-thi-giac.md` 4.4 và 5 đều là PROTOTYPE hoặc PROPOSED, là thứ làm map trống. gd-world đặt số mới, Tech Lead chỉnh trên bản chạy.
+6. **Lời Lead 2026-12-23** "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật của các vật thể cấu trúc" vẫn giữ cho **vật cản**: khối vẫn gọn, ít vỡ. Phần giàu lên là lớp bối cảnh quanh nó.
+7. Style, góc 45 độ, nét và bảng màu giữ như đã chốt.
+
+## Dựng trong PhotoCraft, không dựng bằng code
+
+Lead 2026-12-25: "Đưa Map vào PhotoCraft rồi dựng ấy cho nhanh đỡ phải mỗi lần lại sửa code như vậy".
+
+**Mỗi nơi là một file cảnh.** Mở file, kéo thả, vẽ thêm, lưu lại. Một lệnh đọc file cảnh ra hình và vị trí, game tự nạp. Sau khi có lệnh này, thêm hay dời đồ không cần sửa code.
+
+| Loại nơi | File |
+|---|---|
+| Chỗ cố định: bến Ember, hẻm, ngách, cụm mốc, The Keel, từng phòng Cinder, từng phòng Ember | Mỗi nơi một file |
+| Lòng các vùng, chỗ đổi theo seed | Mỗi mẫu chunk 40 x 24 u một file. Seed chỉ chọn ghép mẫu nào, như luật cũ |
+| Toàn map | Một file nhỏ để xem tổng thể, chỉ xem, không xuất |
+
+Để ở `file-craft/PhotoCraft/canh/<mã>.pcraft`, không lên GitHub. Tỉ lệ 108 px mỗi u, để một chunk vừa bộ nhớ máy 16 GB. Hình và bảng vị trí xuất ra thì commit như hình Demo hiện nay.
+
+**Nhóm lớp trong file cảnh, từ trên xuống:**
+
+| Nhóm | Game làm gì |
+|---|---|
+| `Hướng dẫn (không xuất)`, khóa | Khung va chạm, đường bay, điểm sinh, người mẫu cao 1 u để so cỡ. Máy sinh từ dữ liệu map |
+| `L0 Tiền cảnh` | Che trước người, mờ đi theo luật 4.2 |
+| `Ánh sáng` | Cộng sáng. Tên có `(chớp)` thì nháy |
+| `L1 Đồ` | Mỗi lớp hoặc nhóm con là một món. Che trước hay sau người tính theo chân món |
+| `Sàn` | Luôn dưới chân người |
+| `L2 Gần`, `L3 Giữa`, `L4 Xa` | Lớp sâu, trôi theo parallax và sương đã có |
+
+Hai món cùng hình thì dùng chung một ảnh. Lớp tắt thì không xuất.
+
+**Giới hạn nói trước:** kéo đồ bối cảnh thì tự do. Khung va chạm, điểm sinh và lối đi vẫn nằm ở dữ liệu map, vì đổi chúng là đổi đường bay và độ khó, phải chạy lại bot. Trong file chúng hiện ra nhưng khóa.
+
+## Ai làm gì
+
+| Việc | Ai | Ra gì |
+|---|---|---|
+| A. Kịch bản bối cảnh từng nơi | gd-world, gd-story soát chuyện | `ban-giao/art/boi-canh-tung-noi.md`: mỗi nơi có hình lớn, vật vừa, chi tiết nhỏ, dòng chảy, ánh sáng, câu chuyện. Bảng món dùng chung `DEC-###`, cỡ theo u, lớp, có va chạm không, xuất hiện ở đâu |
+| B. Hình và dựng cảnh | Art Lead | Bộ món theo bảng trên, mỗi món một nhóm lớp sửa được. Dựng file cảnh trong PhotoCraft từ các món đó |
+| C. Đường ống | Tech Lead | C1: sinh file cảnh khởi đầu từ map đang có, đủ nhóm lớp ở trên. C2: lệnh đọc `.pcraft` ra ảnh và bảng vị trí. Bên Art đã có code đọc `.pcraft` ở `art/C/19-file-ve/`. C3: máy chủ Demo thấy file cảnh vừa lưu thì tự xuất và nạp lại trang. C4: game vẽ cảnh theo bảng. Không chạm mô phỏng |
+
+## Thứ tự
+
+| Đợt | Làm gì |
+|---|---|
+| 30.0 Thử đường ống | Một phòng C1 đi hết vòng: sinh file, kéo một cái tủ trong PhotoCraft, lưu, thấy trong Demo. Chưa cần hình mới |
+| 30.1 Mẫu | Ba nơi làm trọn: **Mooring Basin quanh cửa khí**, **C1 cùng nửa đầu C2**, **Trung tâm và Xưởng của Ember**. Lead xem ngay trên Demo |
+| 30.2 | Các vùng khu Gần và Giữa, Cinder còn lại, các phòng Ember còn lại |
+| 30.3 | Khu Xa, mười ngách, chi tiết động: đèn chớp, hơi rò, bụi trôi, rêu rung |
+
+Art vẽ món cho 30.1 và gd-world viết kịch bản ngay, dùng bảng ở trên, không chờ 30.0 và không chờ nhau. Đợt 29 (file vẽ nhiều lớp) tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.
+
+## Đạt khi
+
+1. Chụp 30 khung ở chỗ ngẫu nhiên trên map: khung nào cũng có ít nhất một hình lớn, ba vật vừa, tám chi tiết nhỏ. Lòng The Great Hollow được miễn vật vừa.
+2. Che tên vùng, người chưa làm map nhìn ảnh ghép đúng ít nhất 6 trên 8 vùng.
+3. Mỗi phòng có ít nhất ba vật kể được chuyện của phòng đó, không vách nào dài quá 4 u mà trơn.
+4. Bài thử 480 px chuyển xám ở luật 4 đạt trên mọi khung mẫu.
+5. Thêm, dời, xóa một món bối cảnh chỉ bằng PhotoCraft, không sửa dòng code nào. Lưu xong dưới 10 giây thấy trong Demo.
+6. Seed 267 và bot 10 thế giới chạy như cũ. Khung hình không tụt quá 10% so với bản trước, đo cùng máy.

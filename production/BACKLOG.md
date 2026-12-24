@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-112
+Mã lớn nhất đã cấp: GD-113
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -118,3 +118,4 @@ Mã lớn nhất đã cấp: GD-112
 | GD-110 | game-moi | Dựng Việt và Niamh bằng three.js, đưa vào greybox web làm hình mặc định | Tech Lead, 1 Dev | ART-38 được Lead gật, ART-26 giao ba góc thẳng. three.js đã tải | todo | Hai nhân vật 3D bay trong greybox, phân biệt được ở cỡ thật, test mô phỏng cho cùng kết quả |
 | GD-111 | game-moi | UI đợt 2 trong FigCraft: trạm, cảng, chuyến và menu, mọi màn MVP còn lại | gd-ux | GD-107 | doing (2a trạm 12 khung, 2b cảng 10 khung xong, GDM đã góp ý, 2c chuyến và menu 21 khung xong, đang sửa gộp góp ý cả ba chặng. Brief `projects/game-moi/briefs/dot23-ui-figcraft-dot-2.md`) | Mỗi màn MVP một khung sửa được, cùng ngôn ngữ với HUD, chữ khớp `ux-ui.md` 2.13 |
 | GD-112 | game-moi | Poster The Novent: ba phác bố cục, Lead chọn một, Art vẽ bản in | GDM phác, Art Lead vẽ | ART-30, ART-38 | chờ Lead chọn phác (`art/C/12-poster/art-30/vong-3/`) | Lead chọn một phác, bản in 40 x 60 cm có file gốc nhiều lớp |
+| GD-113 | game-moi | **Ưu tiên cao nhất.** Bối cảnh cho map và mọi phòng, dựng bằng file cảnh PhotoCraft, game tự đọc. Brief `projects/game-moi/briefs/dot30-boi-canh.md` | gd-world, Art Lead, Tech Lead | - | doing (30.0 và 30.1) |  |
