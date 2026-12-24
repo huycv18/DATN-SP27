@@ -1,0 +1,9 @@
+Edit the FIRST picture: five head-and-shoulder portraits of the same woman with five expressions. SECOND picture = her NEW outfit and new headphones.
+
+KEEP all five faces EXACTLY: same features, same eyes, mouth, eyebrows, same angle, same expression, same age, same place and size. Keep the hair and the hand touching the headphone in the third portrait.
+
+CHANGE ONLY:
+- Clothes: replace the pale grey jacket and dark top with the outfit of the second picture: white high-collar shirt, dark violet waistcoat with pale dashed stitching, and the lilac scarf wrapped thickly over both shoulders.
+- Headphones: the lilac padded headphones of the second picture, clearly SMALLER than now (ear cups about the height of her nose-to-chin plus a little, not covering half the head), with a thin microphone boom ending near her mouth. Remove the old hanging cable. Smooth clean anti-aliased headphone outlines.
+
+Same line weight and rendering. Each portrait stays in its own place, cut at the same straight bottom line. Plain flat light grey #E6E6E6 background, no frames, no text, no letters, no numbers.

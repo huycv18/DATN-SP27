@@ -34,7 +34,7 @@ def main():
         v2.dat(to, c, u * 235, x, 1030, True)
         d.text((x, 1036), ten, font=gx.font(15, False), fill=gx.XAM, anchor="ma")
         v2.dat(to, c, u * 108, (1150, 1270, 1400, 1500, 1610)[n], 1010)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "dang-ingrid-v6.png")
 
 

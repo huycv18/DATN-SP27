@@ -28,7 +28,7 @@ def main():
         c = rgba.crop(o)
         to.paste(c, (x - c.width // 2, y), c)
         d.text((x, y + c.height + 8), ten, font=gx.font(24), fill=xanh, anchor="ma")
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "bieu-cam-ingrid-v6.png")
 
 

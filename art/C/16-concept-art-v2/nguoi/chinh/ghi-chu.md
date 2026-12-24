@@ -165,4 +165,15 @@ Lỗi còn lại:
 
 Không sinh ảnh. `ghep_tui_v6.py` cắt túi đóng đang có, lật hoặc dán sang vai kia, bỏ túi hở cùng tua vít và bút thử điện, xóa nét vụn mép tay áo (ra `gen/v6-*.png`). Ghép tờ: `ghep_xoay_v6.py`, `ghep_dang_v6.py`, `ghep_bieu_cam_v6.py`. Túi kìm trên đai không đổi.
 
-Lỗi còn lại: ở dáng A một đoạn đai ngắn sát túi phải hình được vẽ nối bằng code, phẳng hơn phần đai cũ (chỉ thấy khi phóng to).
+Đã dọn vết ghép quanh túi vai và mép tay áo bằng code. Ba tờ đổi nhãn "duyệt 2026-12-24" (chốt theo lời người dùng).
+
+## Linh bản 5: tay áo, chân, họa tiết khăn, màu (2026-12-24)
+
+`turnaround-linh-v4.png` và `bieu-cam-linh-v4.png` lưu đè (chưa duyệt), thêm `dang-linh-v5.png` (đặt cạnh bản 4 đã duyệt, không ghi đè v4).
+
+- Tay áo: thêm một lượt sinh `v4-linh-tay-a` (khung `khung_linh_tay_v4.py`), bốn góc dùng 3/4 lượt. Đuôi khăn rủ trước ngực, tay áo trắng nằm ngoài.
+- Chân: `thon_chan.py` vuốt thuôn, cổ chân về 2,3% chiều cao, giày nhỏ lại (chỉ tờ bốn góc).
+- Họa tiết: `hoa_tiet.py` bỏ hai thẻ, dệt hai dải sóng âm vàng và xanh ngọc ở đuôi khăn, một đường sóng mảnh ở mép khăn vai. Số 05-A giữ nguyên, vẽ lại miếng bằng code.
+- Màu da, tóc tờ biểu cảm: `mau_linh.py`. Tờ dáng mới: `ghep_linh_v5.py`.
+
+Lỗi còn lại: ở cỡ 108 px một u hai dải còn thấy là hai vệt màu, không đọc được sóng và vạch. Đường sóng ở mép khăn vẽ bằng code, chưa uốn đều theo mọi nếp.

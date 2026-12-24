@@ -44,8 +44,11 @@ def tra(anh, goc, cac, no=1):
 def lat_tui(anh, goc, co_tui, o_dong, o_vai, truc):
     """Góc trước và sau: trả hai vai về hình chưa có túi, rồi dán đúng túi đóng và đai ở cả hai bên."""
     mn = ghep(goc, co_tui, (o_dong,))[1]
+    toi = np.asarray(co_tui.convert("L")) < 170  # túi và đai tối, tay áo sáng giữ theo hình gốc
+    mn = ndimage.binary_opening(mn & toi, np.ones((3, 3)))
     nhan, so = ndimage.label(mn)
     mn = nhan == 1 + np.argmax(ndimage.sum(mn, nhan, range(1, so + 1)))  # bỏ nét lẻ
+    mn = ndimage.binary_fill_holes(ndimage.binary_closing(mn, np.ones((5, 5))))
     for x0, y0, x1, y1 in o_vai:
         anh = tra(anh, goc, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0)
     ys, xs = np.nonzero(mn)
@@ -76,10 +79,13 @@ def bon_goc(tui):
     im = tra(im, goc, [(931, 560), (938, 552), (938, 520), (982, 520), (982, 552), (988, 558), (988, 612), (931, 612)])
     noi_dai((920, 576, 931, 603), 920, 30)
     noi_dai((988, 578, 998, 603), 968, 30)
+    im = tra(im, goc, [(948, 600), (978, 600), (978, 607), (948, 607)], 0)
     dan(im, tui, 60, 959, 598, 14)
     im = tra(im, goc, [(663, 548), (668, 542), (668, 510), (712, 510), (714, 540), (752, 540), (752, 600), (668, 600), (663, 590)])
     noi_dai((654, 564, 663, 591), 654, 28)
     dan(im, tui, 60, 693, 594, 20)
+    im = tra(im, goc, [(377, 556), (394, 556), (394, 574), (377, 574)], 0)
+    ImageDraw.Draw(im).rectangle((967, 599, 977, 602), fill=im.getpixel((972, 608)))
     return im
 
 
@@ -90,7 +96,7 @@ def dang_a(tui):
     k, dx = 1024 / 1254, 112  # ảnh 1254 về khung vuông 1024, rồi bỏ lề 112 px
     mau, vien = ab.getpixel((546, 462)), (38, 34, 64)
     # giữ đai v5 tới sát hộp hở cũ, chỉ trả hộp và đồ về hình chưa có túi
-    ab = tra(ab, goc, [(672, 338), (672, 392), (690, 440), (690, 484), (598, 484), (590, 462), (586, 446), (578, 420), (572, 420), (569, 396), (556, 384), (496, 384), (496, 340)], 0)
+    ab = tra(ab, goc, [(672, 338), (672, 392), (690, 440), (692, 498), (664, 498), (656, 484), (598, 484), (590, 462), (586, 446), (578, 420), (572, 420), (569, 396), (556, 384), (496, 384), (496, 340)], 0)
     lop = ab.resize((ab.width * 4, ab.height * 4), Image.LANCZOS)
     d = ImageDraw.Draw(lop)
     p = lambda *q: [(x * 4, y * 4) for x, y in q]
@@ -100,7 +106,34 @@ def dang_a(tui):
     d.line(p(doan[3], doan[2]), fill=vien, width=12)
     ab.paste(lop.resize(ab.size, Image.LANCZOS), (0, 0), Image.fromarray((mat_na(doan, ab.size) * 255).astype("uint8")))
     dan(ab, ImageOps.mirror(tui), round(105 * k), 900 * k - dx, round(581 * k), -6)
-    return ab
+    # mối ghép ngang ở y 516 làm hai nửa nét lệch nhau vài px: kéo dần nửa dưới cho khớp
+    ab = khop_moi(ab, 180, 244, 516, 546, 6)
+    return ve_mep(ab)
+
+
+def ve_mep(anh):
+    """Vẽ lại mép khuỷu tay chỗ hai mối ghép làm gãy nét."""
+    mep = [(678, 479), (677, 489), (674, 498), (676, 507), (680, 516), (683, 525), (685, 534)]
+    lop = anh.resize((anh.width * 4, anh.height * 4), Image.LANCZOS)
+    d = ImageDraw.Draw(lop)
+    p = [(x * 4, y * 4) for x, y in mep]
+    da = anh.getpixel((666, 538))
+    d.polygon(p + [((x - 7) * 4, y * 4) for x, y in reversed(mep)], fill=da)
+    d.polygon(p + [(696 * 4, 534 * 4), (696 * 4, 479 * 4)], fill=anh.getpixel((5, 5)))
+    d.line(p, fill=(38, 34, 64), width=14, joint="curve")
+    m = mat_na([(668, 479), (697, 479), (697, 534), (678, 534), (667, 505)], anh.size)
+    return Image.composite(lop.resize(anh.size, Image.LANCZOS), anh, Image.fromarray((m * 255).astype("uint8")))
+
+
+def khop_moi(anh, x0, x1, y0, y1, lech):
+    a = np.asarray(anh, float)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(float)
+    bien = np.clip(np.minimum(xx - x0, x1 - 1 - xx) / 10, 0, 1)  # tắt dần ở hai mép cửa sổ
+    nguon = xx + lech * (y1 - yy) / (y1 - y0) * bien
+    ra = a.copy()
+    for k in range(3):
+        ra[y0:y1, x0:x1, k] = ndimage.map_coordinates(a[..., k], [yy, nguon], order=1)
+    return Image.fromarray(ra.round().astype("uint8"))
 
 
 def bieu_cam():

@@ -57,7 +57,7 @@ def main():
     d.text((x, Y0 + CAO + 8), "Cờ lê, 0,80 u", font=gx.font(24), fill=xanh, anchor="ma")
     n = cl.getchannel("A").resize((round(cl.width * .38), round(cao_cl * .38)), v2.Image.LANCZOS)
     to.paste(gx.CHU, (x - n.width // 2, 810 + round(CAO * .38) - n.height), n)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "turnaround-ingrid-v6.png")
 
 

@@ -1,0 +1,16 @@
+The FIRST picture is a four-view turnaround of ONE woman (front, three-quarter, side, back) with a rough paint-over: the scarf tail and the arm next to it were cut and moved, leaving flat rectangles and hard patches. Redraw it as ONE clean finished illustration. Keep everything else EXACTLY as it is: every figure's place, size, height, head, face, hair, headphones, pose direction, legs, shoes and the whole back view. SECOND picture = the APPROVED drawing of her: see how the scarf tail hangs.
+
+THE ONE THING TO FIX, on the front, three-quarter and side views:
+- The scarf tail (lilac strip with two cloth cards, tan above teal below) comes off the scarf at the shoulder and hangs IN FRONT of her chest and waist, lying flat against the body. It is a flat narrow scarf end, NOT a sleeve, and it ends at hip height.
+- Her arm is a SEPARATE white shirt sleeve, clearly visible next to the tail from under the scarf wrap down to the wrist, with the bare hand below, the same as her other arm. A thin gap of background may show between arm and waist. Never wrap the arm in violet.
+- On the three-quarter view the near arm is the white sleeve on the right, outside the tail. On the side view the white arm hangs in the middle of the body and the tail hangs in front of the chest, to the left of the arm.
+- Front view: the small blank cloth name patch sits beside the tail, translator box stays on the hip at the left side of the picture.
+- Remove every flat rectangle, doubled edge and leftover patch: clean coat, clean background.
+
+HEAD SIZE IS FIXED AND VERY SMALL: do not enlarge the head. Keep both faces as they are. Both arms relaxed, hands slightly open and empty. Smooth anti-aliased outlines on the headphones.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+FRAMING: identical to the first picture, four figures, plain flat light grey #E6E6E6 background, no shadows on the ground, no text, no letters, no numbers.
