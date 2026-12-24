@@ -81,9 +81,11 @@ export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   const noi = ctx.map.places?.find((p) => p.id === cho);
   const phong = ctx.map.zones?.find((p) => p.id === ma);
   const diem = vong?.flat() ?? noi?.path.flatMap(([x, z]) => [[x - noi.r, z - noi.r], [x + noi.r, z + noi.r]]);
-  const khung = ben ?? phong ?? (diem && { minX: Math.min(...diem.map((p) => p[0])), maxX: Math.max(...diem.map((p) => p[0])), minZ: Math.min(...diem.map((p) => p[1])), maxZ: Math.max(...diem.map((p) => p[1])) });
+  const khung = ben ?? (ma === 'MAP' ? ctx.map.bounds : phong) ?? (diem && { minX: Math.min(...diem.map((p) => p[0])), maxX: Math.max(...diem.map((p) => p[0])), minZ: Math.min(...diem.map((p) => p[1])), maxZ: Math.max(...diem.map((p) => p[1])) });
   if (!khung) throw new Error(`không thấy ${ma} trên map`);
   const buoc = Math.max(2, Math.sqrt(((khung.maxX - khung.minX) * (khung.maxZ - khung.minZ)) / 250)); // khoảng 250 chỗ đứng
+  // Cả map: bỏ bụi và sao trước khi đo, để khung chỉ có trời không lọt qua nhờ vệt bụi.
+  if (ma === 'MAP') for (const m of ctx.c1.SpaceMood) for (const k of Object.keys(m)) if (/^(Dust(Back|Mid|Front)|Star)Percent$/.test(k)) m[k] = 0;
   const kq = await quet(gx, { buoc, vung: khung, trong: vong ? (x, z) => vong.some((v) => trongVong(v, x, z)) : undefined });
   if (!kq.khung) throw new Error(`${ma}: không có chỗ nào đứng được`);
   // Ba khung: chỗ trống nhất, rồi hai chỗ xa nó và xa nhau nhất.
@@ -110,5 +112,5 @@ export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   }
   ctx.render.overlays.push(...lop);
   const tron = (v) => Math.round(v * 10) / 10;
-  return { ho: kq.ho, khung: kq.khung, phanTram: kq.phanTram, teNhat: kq.teNhat, ms: tron(ms.sort((a, b) => a - b)[1]), msMax: tron(ms[2]), cho: ba.map((r) => `${r.x}; ${r.z}`) };
+  return { nuaTrong: kq.moi.filter((r) => r.trong > 0.5).length, ho: kq.ho, khung: kq.khung, phanTram: kq.phanTram, teNhat: kq.teNhat, ms: tron(ms.sort((a, b) => a - b)[1]), msMax: tron(ms[2]), cho: ba.map((r) => `${r.x}; ${r.z}`) };
 }

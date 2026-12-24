@@ -530,14 +530,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const entry = findImage(['corridor'], { types: ['floor'] });
       if (entry) painter.floor(cam, entry.img, entry.pxPerU, poly, 0, [c.minX, c.maxZ]);
       else {
-        // Dải sáng xanh nhạt, sáng hơn ở hai mép phao. Phải là chỗ sáng nhất gần trạm.
+        // Vệt sáng mờ dọc giữa hai hàng phao, tan hết ở hai mép.
         const [a, b] = [cam.toScreen(c.minX, c.minZ), cam.toScreen(c.maxX, c.minZ)];
         const doc = cam.toScreen(c.minX, c.maxZ);
         const n = [doc.y - a.y, a.x - doc.x]; // vuông góc với mép trên màn
         const L = Math.hypot(...n) || 1;
         const w = ((b.x - a.x) * n[0] + (b.y - a.y) * n[1]) / L;
         const sang = g.createLinearGradient(a.x, a.y, a.x + (n[0] / L) * w, a.y + (n[1] / L) * w);
-        for (const [t, k] of [[0, 0.34], [0.25, 0.2], [0.5, 0.15], [0.75, 0.2], [1, 0.34]]) sang.addColorStop(t, `rgba(${MAU.corridorLight}, ${k})`);
+        for (const [t, k] of [[0, 0], [0.5, 0.1], [1, 0]]) sang.addColorStop(t, `rgba(${MAU.corridorLight}, ${k})`);
         flat(g, cam, poly, sang);
         if (map.rim?.vien) for (const p of buoysOf(map)) glow(g, cam, p.x, p.z, 1.3, MAU.buoy, 0.5);
       }

@@ -77,6 +77,7 @@ function nen({ nx, ny, o }) {
   return ra;
 }
 
+// Trung tâm bản hỏng bày máy đúng chỗ như bản đã sửa nên dùng chung.
 // Máy và bàn trong phòng bản đã sửa, đọc từ file cảnh đã xuất: [x0, z0, x1, z1] theo u của trạm. Vách và cửa đã nằm trong mặt nạ, ghế và khăn thì đi qua được.
 const vatCua = (kh) => {
   const f = new URL(`../../anh/canh/${kh}-da-sua.json`, import.meta.url);

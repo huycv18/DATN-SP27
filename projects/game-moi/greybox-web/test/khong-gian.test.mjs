@@ -31,7 +31,7 @@ test('lớp sâu tối dần: L2 tối một lần, L3, L4 và nền trời tố
   const kg = createKhongGian({ g, makeCanvas: () => null, ctx: { c1: { SpaceMood: MOOD } }, calm: () => true, vung: () => [] });
   const map = { scene: 'wake', spawn: { x: 0, z: 0 } };
   const dem = (x) => { to.length = 0; kg.dat({ x, z: 0 }, map); for (const l of ['L4', 'L3', 'L2']) kg.suong(l); return [...to]; };
-  assert.deepEqual([dem(0), dem(435)], [[], ['rgba(0,0,0,0.38)', 'rgba(0,0,0,0.38)']]);
+  assert.deepEqual([dem(0), dem(435)], [[], ['rgba(0,0,0,0.3)', 'rgba(0,0,0,0.3)']]);
 });
 
 test('màu vùng: đủ tám vùng, đậm dần quanh ranh, ngoài vùng không pha', () => {

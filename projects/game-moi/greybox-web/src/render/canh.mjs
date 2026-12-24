@@ -7,23 +7,23 @@ import { mucDen } from '../data/cai-dat.mjs';
 import { vaoTrong } from './khong-gian.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
-// Tranh thật ở lớp sâu giữ nét và màu, chỉ tối dần theo lớp (GDM 2026-12-25). L2 phải tối hơn thân tàu ở mặt bay, không thì tưởng là vật chặn. Tối theo khoảng cách ở khong-gian.mjs. Blur: px trên màn.
-const TRANH_SAU = { L2: { BrightnessCap: 62, Saturation: 95, Blur: 0 }, L3: { BrightnessCap: 50, Saturation: 85, Blur: 0 }, L4: { BrightnessCap: 38, Saturation: 70, Blur: 2 } };
 
 const kep01 = (v) => Math.max(0, Math.min(1, v));
 /** Camera ở (x, z) thì tranh vùng nào hiện, và mảnh game tự rải còn hiện bao nhiêu. ds: mọi hình của cảnh, vung: ranh tám vùng theo thứ tự VG1 tới VG8.
- *  Tranh vùng khác tắt dần từ 4 tới 14 u ngoài ranh. Mảnh tự rải tắt dần quanh ranh vùng đã có tranh. */
+ *  Tranh vùng khác tắt dần từ 4 tới 14 u ngoài ranh. Mảnh tự rải chỉ còn trong vùng chưa có tranh, và ở chỗ cách mọi tranh từ 10 u trở ra (khoảng 14% chỗ bay được), để không trống trơn. */
 export function theoVung(ds, vung, x, z) {
   const tranh = new Map();
-  let rai = 1;
-  for (const id of new Set(ds.map((d) => d.entry.room.id))) {
-    const v = vung[Number(/^VG(\d)$/.exec(id)?.[1]) - 1];
-    if (!v) continue;
+  let rai = 0;
+  let gan = -Infinity;
+  const co = new Set(ds.map((d) => d.entry.room.id));
+  for (const [i, v] of vung.entries()) {
     const sau = Math.max(...v.vong.map((w) => vaoTrong(w, x, z)));
-    tranh.set(id, kep01((sau + 14) / 10));
-    rai = Math.min(rai, 1 - kep01(0.5 + sau / 16));
+    if (co.has(`VG${i + 1}`)) {
+      tranh.set(`VG${i + 1}`, kep01((sau + 14) / 10));
+      gan = Math.max(gan, sau);
+    } else rai = Math.max(rai, kep01(0.5 + sau / 16));
   }
-  return { tranh, rai };
+  return { tranh, rai: Math.max(rai, kep01((-gan - 10) / 12)) };
 }
 
 /** Khung của một hình khai kiểu room trên màn cơ sở. */
@@ -101,7 +101,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       let img = entry.img;
-      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, TRANH_SAU[lop], entry.pxPerU);
+      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, { ...prof[lop], Fog: 0 }, entry.pxPerU);
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
       else g.drawImage(img, x, y, w, h);

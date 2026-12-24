@@ -107,7 +107,7 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
 
 test('đi bằng tay: 5,5 u/s, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
   const ctx = tao();
-  Object.assign(ctx.tram, tuTranh(760, 580));
+  Object.assign(ctx.tram, tuTranh(820, 640)); // sàn trống phía nam bàn holo
   const x0 = ctx.tram.x;
   buoc(ctx, { moveX: 1 }, 25);
   gan(ctx.tram.x - x0, 2.75, 1e-6, 'nửa giây');
@@ -128,7 +128,7 @@ test('đi bằng tay: 5,5 u/s, trượt dọc vách chéo, đâm thẳng vào v�
 
 test('xoay góc camera ngoài map không đổi hướng phím trong trạm', () => {
   const ctx = tao();
-  Object.assign(ctx.tram, tuTranh(760, 580));
+  Object.assign(ctx.tram, tuTranh(820, 640)); // sàn trống phía nam bàn holo
   ctx.camera.yawDeg = 90;
   const p = chan(ctx);
   buoc(ctx, { moveX: 1, moveZ: 0 }, 10); // ở góc 90, phím W ra (1, 0)
@@ -210,10 +210,10 @@ test('bảng tên không nằm dưới dải nút và thẻ mục tiêu, mép X�
   }
 });
 
-test('Trung tâm bản đã sửa: bàn holo và máy chặn người, cảnh theo phòng đang đứng, món che đúng theo chân', () => {
+test('Trung tâm: bàn holo và máy chặn người ở cả hai bản, cảnh theo phòng đang đứng, món che đúng theo chân', () => {
   const [hong, sua] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
   const ban = sangTranh({ x: -3.4, z: 2.3 }); // giữa bàn holo
-  assert.deepEqual([tram.diDuoc(hong, ban.x, ban.y), tram.diDuoc(sua, ban.x, ban.y)], [true, false]);
+  assert.deepEqual([tram.diDuoc(hong, ban.x, ban.y), tram.diDuoc(sua, ban.x, ban.y)], [false, false]);
   assert.deepEqual([tram.maCanh(game(), null), tram.maCanh(game(['KH05']), null), tram.maCanh(game(['KH05']), 'KH05'), tram.maCanh(game(), 'ngu')], ['HUB-hong', 'HUB-da-sua', 'KH05-da-sua', 'KH01-hong']);
   const chieu = (x, z) => [x - z, -(x + z)]; // như màn: xa hơn thì cao hơn
   const chanBan = [[0, 0], [2, 0], [2, 2], [0, 2]];
@@ -224,7 +224,7 @@ test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và m�
   const [a, b] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
   const phong = new Set();
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O));
-  assert.deepEqual([...phong].sort(), ['KH05', null], 'ngoài Xưởng chỉ có Trung tâm đổi, vì Trung tâm sáng đèn cùng lúc');
+  assert.deepEqual([...phong], ['KH05']);
   const mot = game(['KH05']);
   for (const m of manhChe(mot, { x: 660 + LX, y: 330 + LY })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
   // Buồng ngủ đông vừa mở ra ngay chỗ đang đứng thì người được đưa sang ô trống gần nhất.

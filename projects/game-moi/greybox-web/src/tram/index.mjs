@@ -80,7 +80,7 @@ export function taoSan(g) {
     const id = phongTai(...tamO(i));
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
-  const vat = [...(hubDaSua(g) ? VAT.HUB ?? [] : []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
+  const vat = [...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
   if (vat.length) {
     for (let i = 0; i < o.length; i++) {
       if (!o[i]) continue;

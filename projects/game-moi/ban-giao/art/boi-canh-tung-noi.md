@@ -564,8 +564,8 @@ Vùng ghi quãng bay tới giữa vùng. Theo khu, nửa số chỗ nằm trong:
 | Sương L4, số trong config | 45% | 45% | 50% |
 | Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 24% | 37% |
 | Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 58% | 68% |
-| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 22% | 38% |
-| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 39% | 62% |
+| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 22% | 30% |
+| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 39% | 51% |
 | Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 20% | 40% |
 
 - Đêm ở khu Xa giữ 85%, đúng sàn "không tối hơn 15%" của brief.

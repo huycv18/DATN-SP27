@@ -1,5 +1,6 @@
 // Một lệnh để Art tự kiểm một cảnh trước khi báo (GD-113): xuất, quét chỗ trống, chụp ba khung, đo thời gian vẽ và dung lượng.
 //   cd projects/game-moi && node tools/canh/kiem-vung.mjs VG1            thêm --khong-xuat nếu vừa xuất rồi
+//   node tools/canh/kiem-vung.mjs MAP            cả map ngoài, chỗ đứng cách nhau khoảng 20 u, không xuất, không cân dung lượng
 // Chạy Demo thật trong Edge ẩn, ở cổng riêng nên không đụng bản lưu của ai. Đang giữ khóa xuất thì mới chạy lệnh có xuất.
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -17,15 +18,15 @@ const EDGE = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles].map((p
 const [ma, ...co] = process.argv.slice(2);
 const bang = join(GAME, `greybox-web/anh/canh/${ma}.json`);
 const thoat = (chu) => { console.log(`HỎNG: ${chu}`); process.exit(1); };
-if (!ma || !(NGOAI[ma] || /^C\d$|^(HM|LM-)/.test(ma))) thoat('ghi mã cảnh, ví dụ VG1, HM2, LM-KEEL, BEN-EMBER, C1');
+if (ma !== 'MAP' && !(NGOAI[ma] || /^C\d$|^(HM|LM-)/.test(ma))) thoat('ghi mã cảnh, ví dụ VG1, HM2, LM-KEEL, BEN-EMBER, C1, MAP');
 if (!EDGE) thoat('máy không có Edge');
-if (!co.includes('--khong-xuat')) {
+if (ma !== 'MAP' && !co.includes('--khong-xuat')) {
   const r = spawnSync(process.execPath, ['tools/canh/xuat.mjs', ma], { cwd: GAME, stdio: 'inherit' });
   if (r.status) thoat('xuất không xong');
 }
-if (!existsSync(bang)) thoat(`${ma} chưa xuất được món nào`);
+if (ma !== 'MAP' && !existsSync(bang)) thoat(`${ma} chưa xuất được món nào`);
 
-const file = new Set(Object.values(JSON.parse(readFileSync(bang, 'utf8')).images).map((e) => e.file));
+const file = new Set(ma === 'MAP' ? [] : Object.values(JSON.parse(readFileSync(bang, 'utf8')).images).map((e) => e.file));
 const mb = [...file].reduce((t, f) => t + statSync(join(GAME, 'greybox-web/anh', f)).size, 0) / 1e6;
 
 const ra = join(realpathSync.native(tmpdir()), 'novent-kiem');
@@ -60,7 +61,7 @@ try { rmSync(hoSo, { recursive: true, force: true, maxRetries: 10, retryDelay: 2
 if (k.loi) thoat(k.loi);
 
 const dong = [
-  [k.ho === 0, `Chỗ trống rộng quá 3 u: ${k.ho} trong ${k.khung} khung (${k.phanTram}%)${k.teNhat.length ? `. Tệ nhất: ${k.teNhat.slice(0, 5).join(', ')}` : ''}`],
+  ma === 'MAP' ? [k.nuaTrong === 0, `Khung trống quá nửa, không tính bụi và sao: ${k.nuaTrong} trong ${k.khung}. Có ô trống 3 u: ${k.phanTram}%. Tệ nhất: ${k.teNhat.join(', ')}`] : [k.ho === 0, `Chỗ trống rộng quá 3 u: ${k.ho} trong ${k.khung} khung (${k.phanTram}%)${k.teNhat.length ? `. Tệ nhất: ${k.teNhat.slice(0, 5).join(', ')}` : ''}`],
   [k.ms <= TRAN.ms, `Vẽ một khung: ${k.ms} ms, chậm nhất ${k.msMax} ms (trần ${TRAN.ms})`],
   [mb <= TRAN.mb || ma === 'BEN-EMBER', `Dung lượng: ${mb.toFixed(2)} MB, ${file.size} hình (trần ${TRAN.mb})`],
 ];

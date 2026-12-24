@@ -20,9 +20,9 @@ LayerVisualProfile,L1,HasGameplay,TRUE,,LOCKED,D-MAP-01
 LayerVisualProfile,L2,HeightRange,-2.5..-1.5,u,PROTOTYPE,Xác gần
 LayerVisualProfile,L2,Parallax,0.85,x,PROTOTYPE,
 LayerVisualProfile,L2,Fog,15,%,PROTOTYPE,
-LayerVisualProfile,L2,BrightnessCap,60,%,PROTOTYPE,
-LayerVisualProfile,L2,Blur,1.5,px 1080p,PROTOTYPE,
-LayerVisualProfile,L2,Saturation,55,%,PROTOTYPE,
+LayerVisualProfile,L2,BrightnessCap,62,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
+LayerVisualProfile,L2,Blur,0,px 1080p,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
+LayerVisualProfile,L2,Saturation,95,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
 LayerVisualProfile,L2,MaxDriftSpeed,0.3,u/s,PROTOTYPE,
 LayerVisualProfile,L2,EdgeDensityCap,20,%,PROTOTYPE,
 LayerVisualProfile,L2,LocalContrastCap,22,%,PROTOTYPE,
@@ -31,9 +31,9 @@ LayerVisualProfile,L2,HasGameplay,FALSE,,LOCKED,D-MAP-01
 LayerVisualProfile,L3,HeightRange,-5..-4,u,PROTOTYPE,Xác xa
 LayerVisualProfile,L3,Parallax,0.65,x,PROTOTYPE,
 LayerVisualProfile,L3,Fog,45,%,PROTOTYPE,
-LayerVisualProfile,L3,BrightnessCap,40,%,PROTOTYPE,
-LayerVisualProfile,L3,Blur,3,px 1080p,PROTOTYPE,
-LayerVisualProfile,L3,Saturation,35,%,PROTOTYPE,
+LayerVisualProfile,L3,BrightnessCap,50,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
+LayerVisualProfile,L3,Blur,0,px 1080p,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
+LayerVisualProfile,L3,Saturation,85,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
 LayerVisualProfile,L3,MaxDriftSpeed,0.2,u/s,PROTOTYPE,
 LayerVisualProfile,L3,EdgeDensityCap,20,%,PROTOTYPE,
 LayerVisualProfile,L3,LocalContrastCap,22,%,PROTOTYPE,
@@ -42,10 +42,10 @@ LayerVisualProfile,L3,HasGameplay,FALSE,,LOCKED,D-MAP-01
 LayerVisualProfile,L4,HeightRange,-12..-8,u,PROTOTYPE,Vực
 LayerVisualProfile,L4,Parallax,0.4,x,PROTOTYPE,
 LayerVisualProfile,L4,Fog,75,%,PROTOTYPE,
-LayerVisualProfile,L4,BrightnessCap,25,%,PROTOTYPE,
+LayerVisualProfile,L4,BrightnessCap,38,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
 LayerVisualProfile,L4,PiecesPerScreen,1..2,khối,PROTOTYPE,
-LayerVisualProfile,L4,Blur,6,px 1080p,PROTOTYPE,
-LayerVisualProfile,L4,Saturation,20,%,PROTOTYPE,
+LayerVisualProfile,L4,Blur,2,px 1080p,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
+LayerVisualProfile,L4,Saturation,70,%,PROTOTYPE,GDM duyệt 2026-12-25 theo ảnh trong game
 LayerVisualProfile,L4,MaxDriftSpeed,0.1,u/s,PROTOTYPE,
 LayerVisualProfile,L4,EdgeDensityCap,20,%,PROTOTYPE,
 LayerVisualProfile,L4,LocalContrastCap,22,%,PROTOTYPE,
