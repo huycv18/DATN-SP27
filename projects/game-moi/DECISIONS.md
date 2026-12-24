@@ -818,3 +818,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Artist xin ngừng sửa `art/C/16-concept-art-v2/nhan-vat/` trước đợt 2 của mình. GDM giao thư mục này cho `feature/artist`. Phiên Art trên `main` đã xong việc ở đó từ commit `f7285de`, từ giờ chỉ đọc.
 - Mặt bình thường của Niamh là mày hơi nhíu, mắt nhìn xuống (Lead: "Chốt mày hơi nhíu"), thay bản mày ngang ở tờ biểu cảm. Nhánh Art sửa trong đợt 2.
+
+## 2026-12-24: Chốt cỡ map cho concept, vẽ bốn tờ ngay
+
+- Lead: "tập trung để hoàn thành sớm concept Art". GDM chốt cỡ 480 x 192 u và bố cục map dự phòng LayoutVersion 13 cho bốn tờ concept map, không chờ sửa nền trên bản web vì nền không đổi vị trí vật nào.

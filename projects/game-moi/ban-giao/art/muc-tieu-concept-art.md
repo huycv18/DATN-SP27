@@ -24,7 +24,7 @@ Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM
 
 | Việc còn lại | Cách làm |
 |---|---|
-| Dựng lại bốn tờ map ngoài theo cỡ 480 x 192 u | Chờ GDM chốt cỡ sau khi bản web đạt phép đo (`ban-giao/greybox-web/map-gap-bon.md`). Bốn tờ đang có giữ làm chuẩn nét vẽ |
+| Dựng lại bốn tờ map ngoài theo cỡ 480 x 192 u | **GDM chốt cỡ 2026-12-24, làm ngay.** Bố cục là map dự phòng LayoutVersion 13, mã `1b194e0c`, commit `46989d8`. Ranh khu theo x: Gần 0 đến 80, Giữa 80 đến 280, Xa 280 đến 480, y từ -48 đến 144. Ember Mooring và lối vào Cinder đứng nguyên tọa độ cũ. Mỗi tờ phải nhìn ra cụm mốc lớn của khu (`map.md` mục cụm mốc). Bốn tờ cũ là chuẩn nét vẽ và độ thoáng của nền |
 
 Hình mẫu cho xác tàu và thiên thạch lớp chơi là `map-ngoai/kit/` (tím xám). Mảnh vỡ xanh lam ở `vanh-dai/to-k20-cac-lop.png` và `ghep-thu-gameplay.png` là bản cũ, chỉ dùng để xem cách tách lớp.
 
