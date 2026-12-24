@@ -828,4 +828,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Map cần hình dáng và bố cục có ý đồ, hiện tại hình dáng map đang là hình chữ nhật khá đơn thuần. Tôi muốn Map tạo được giảm giác rộng lớn, đa dạng hình dáng có các ngõ ngách mở ra để khám phá".
 - Rút lại việc chốt bố cục LayoutVersion 13 cho bốn tờ concept map. Diện tích gấp bốn giữ nguyên, hình dáng và bố cục thiết kế lại.
 - Hướng GDM (PROPOSED): hình dáng lớn dựng tay và cố định, mỗi chuyến đổi phần ruột và ngách nào đang mở. gd-world vẽ phương án trước, duyệt rồi mới sửa luật, bản web và tranh.
-- Lead chọn **phương án A, ba vũng nối bằng hẻm** (LOCKED về hình dáng chung, số đo PROPOSED). Tám vùng, bốn hẻm, mười ngách, bụng tàu lớn giữa map là đường tắt. Hình nháp: `ban-giao/art/anh-map/dang-map-a-nhap.png`.
+- Lead chọn **phương án A, ba vũng nối bằng hẻm** (LOCKED về hình dáng chung, số đo PROPOSED). Tám vùng, bốn hẻm, mười ngách, bụng tàu lớn giữa map là đường tắt. Hình: `ban-giao/art/anh-map/dang-map-a-xien.png`, `dang-map-a-tren.png`.
+- Cố định: viền, vùng, hẻm, xác Sống Tàu, năm cụm mốc. Đổi mỗi chuyến: địa hình bên trong, tài nguyên, sinh vật, ngách nào mở (6 đến 7 trên 10, Bụng Tàu luôn mở). Khớp D-EXP-48.
+- Số đo (PROPOSED): 92.562 u², khung bao 480 x 341 u, bay tới điểm xa nhất 91 giây, đi rồi về ở Oxy 330 còn 149. Recovery Corridor dài 72 u.
+- Camera giữ size 5. Mức lùi 5 đến 7 ở Vực Trống chỉ thử trên bản web, mặc định tắt, vì lùi xa làm nhân vật nhỏ hơn 108 px. Thử rồi trình Lead.
