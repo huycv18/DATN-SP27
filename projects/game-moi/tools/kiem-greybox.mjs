@@ -535,7 +535,7 @@ export function kiem(tho, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = f
       for (const it of [...C.Beacons, ...C.Props]) { const [x, y] = it.Position; let t = false; const R = 2 + (it.Collider?.Radius || 0); for (let a = -R; a <= R; a += O) for (let b = -R; b <= R; b += O) if (Math.hypot(a, b) <= R) { const q = K.at(x + a, y + b); if (q >= 0 && v[q]) t = true; } if (!t) sai('K10', `Cinder ${it.BeaconID || it.PropID}: không tới được trong 2 u`); }
       for (const h of C.HazardPlacement) { const d = daiHz(h); if (h.HazardProfileID === 'H02' && (d < 4 || d > 8)) sai('K10', `${h.HazardPlacementID}: tia dài ${vn(d, 2)}`); for (const p of latH01(h, 0.25)) if (h.HazardProfileID === 'H01' && Math.min(...w.map((o) => sdf(o, ...p))) < 0.75) { sai('K10', `${h.HazardPlacementID}: cắt vách`); break; } }
       const h1 = C.HazardPlacement.filter((h) => h.HazardProfileID === 'H01'), Q = do1(chep(K), [...h1.map((h) => thanh(h.Start, h.End, 2)), ...h1.flatMap((h) => [tron(...h.Start, 1), tron(...h.End, 1)]), ...C.HazardPlacement.filter(dangTia).map((h) => vungHz(h, P))]);
-      const n = loiRong(Q, [[0.4, 6.1], [22.1, 6.1], [39.1, 6.1], [54.1, 6.1], Zc.C7.Probe]); if (n < 2 * R3U) sai('K10', `Cinder: lối né khi mọi hazard bật chỉ ${vn(n, 2)} u`); ket.soDo.cinderNe = n;
+      const n = loiRong(Q, [[0.4, 6.1], [22.1, 7.2], [39.1, 6.1], [54.1, 6.1], Zc.C7.Probe]); if (n < 2 * R3U) sai('K10', `Cinder: lối né khi mọi hazard bật chỉ ${vn(n, 2)} u`); ket.soDo.cinderNe = n;
     }
   }
   if (nhanh) return { loi, canh, ket };

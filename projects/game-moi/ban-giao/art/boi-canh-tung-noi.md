@@ -331,7 +331,7 @@ Máy ở Cinder cùng loại với máy ở Ember, nhưng đã chết: màn vỡ
 - **Chi tiết nhỏ:** drone DEC-108 bản rơi, camera DEC-111 ở mép trần, hai vali DEC-073, ghế đổ DEC-067, hai món DEC-072, vết kéo lê DEC-052 chạy dọc giữa phòng, năm tấm sàn DEC-050, băng đóng và vũng băng DEC-079 ở góc nam.
 - **Dòng chảy:** hơi rò DEC-031 ở chỗ trần sập, mỗi 5 giây. Tàn lửa nhỏ ở hộp điện DEC-106, tối đa 1 lần mỗi 4 giây, nhỏ hơn hẳn tia Cáp chập.
 - **Ánh sáng:** LED chân vách còn sáng ba đoạn ngắn, hai đèn khẩn DEC-085 ở x = 9 và x = 18, chớp lệch nhịp. Giữa hai đèn tối hơn, để cửa D1 ở xa là chỗ sáng tiếp theo.
-- **Chỗ để trống:** y từ 3 đến 9 suốt hành lang. Hai vệt Mảnh trôi: y từ 1 đến 3 (x từ 13 đến 25) và y từ 9 đến 11 (x từ 14 đến 25). Lối sang C3 ở vách bắc, x từ 10 đến 13.
+- **Chỗ để trống:** lối y từ 5,4 đến 9 suốt hành lang, và đường kéo buồng Linh rộng 3 u từ D1 chéo về cửa khí. Hai vệt Mảnh trôi: y từ 1 đến 3 (x từ 13 đến 25) và y từ 9 đến 11 (x từ 14 đến 25). Lối sang C3 ở vách bắc, x từ 10 đến 13.
 - **Ngoài vách:** Bắc: nóc phòng ngủ đông C3, x từ 8 đến 24. Khoang kỹ thuật giữa hai phòng chạy máng cáp trần từ CUM-16 về C1. Đông: hành lang chạy tiếp, nửa sau C2. Nam: vỏ ngoài Cinder dày 1,5 u có cửa bảo trì và vệt LED chết, rồi bờ xác tàu phía The Keel. Tây: vách cửa khí C1, vòng cửa DEC-091 nhìn từ phía trong.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
@@ -341,6 +341,13 @@ Máy ở Cinder cùng loại với máy ở Ember, nhưng đã chết: màn vỡ
 | CUM-16 Tủ phân phối | Chia nguồn cho cả trạm | Bắc x 17,9 đến 22,8 | 2,8, cụm chính | Tủ DEC-104 bật cánh, hộp DEC-106 có tàn lửa, máng DEC-120 đứt, tấm trần DEC-077, ray DEC-107 gãy | Nửa sau C2: máng cáp trần, ống đôi |
 | CUM-17 Máy lọc khí | Lọc khí hành lang | Nam x 10 đến 14 | 1,1 | Máy DEC-105 bản thấp, cặp bình DEC-110, ống DEC-060 | CUM-18: ống, LED chân vách |
 | CUM-18 Bơm hồi | Đẩy khí về cửa khí | Nam x 15 đến 21 | 1,1 | Ống DEC-060 to, DEC-101 bản thấp, giường lật DEC-065, đống đổ DEC-077 | CUM-17: ống, LED chân vách. Nửa sau C2: ống, máng cáp sàn |
+
+**Cụm giữa phòng, có va chạm:**
+
+| Cụm | Việc | Tâm (x, y) | Cỡ (u) | Cao (u) | Gồm | Nối với |
+|---|---|---|---|---|---|---|
+| CUM-99 Xe chở buồng trật ray | Đưa buồng ngủ đông từ C3 ra cửa khí | (16, 4,7) | 3 x 1,4 | 0,75 | Xe đẩy điện chạy ray, mặt xe có bốn kẹp giữ buồng, để trống. Hai bánh còn sát ray nam, xe nằm ngay sau đoạn ray gãy. Màn nhỏ vỡ, đèn hổ phách nháy ở đầu xe | CUM-18: dây sạc bung trên sàn. CUM-100: hai ray |
+| CUM-100 Trạm chia nguồn tạm | Người trực kéo điện từ tủ phân phối sang buồng còn sống | (22,3, 4,7) | 2,2 x 1,4 | 0,75 | Hai hộp điện DEC-106, máy DEC-105 bản thấp, cuộn cáp, bảng DEC-101 bản thấp còn một đèn | CUM-16: cáp to nằm trên sàn. CUM-101: cáp trên sàn |
 
 Vật có va chạm, đều sát vách. Năm khung C1 đo trên tranh đã vẽ (2026-12-25), chờ Tech Lead ghi vào bản web. Máy áp suất hụt 0,5 u và bảng van hụt 0,7 u so với hình, để chừa đường kéo buồng y từ 3 đến 9. Khung C2 là số dự kiến, đo lại khi có tranh:
 
@@ -819,7 +826,7 @@ Trên The Keel hay có Driftmoth ở gần, nên rêu DEC-023 dày ở đây đ�
 
 ## 6. Station Cinder, phần còn lại
 
-Kích thước ở `map.md` 6.5. Trong Cinder, cửa ra ở vách tây trông ra Cinder Bay, tức hướng nam của map ngoài. Vậy vách nam trông về phía The Keel, vách bắc về phía Mooring Basin, vách đông về phía Jammed Bay. Đồ có va chạm đứng sát vách bắc hoặc nam, sâu tối đa 0,7 u. Bản tọa độ cuối do gd-world ghi vào dữ liệu map sau khi Art chốt bố trí. Món nhặt được và Beacon giữ tròn 1,2 u trống.
+Kích thước ở `map.md` 6.5. Trong Cinder, cửa ra ở vách tây trông ra Cinder Bay, tức hướng nam của map ngoài. Vậy vách nam trông về phía The Keel, vách bắc về phía Mooring Basin, vách đông về phía Jammed Bay. Đồ có va chạm đứng sát vách bắc hoặc nam, sâu tối đa 0,7 u, hoặc thuộc bảng "Cụm giữa phòng". Bản tọa độ cuối do gd-world ghi vào dữ liệu map sau khi Art chốt bố trí. Món nhặt được và Beacon giữ tròn 1,2 u trống.
 
 Mức công nghệ của từng phòng. "Còn sáng" là số màn, đoạn LED và đèn báo chưa chết hẳn:
 
@@ -843,7 +850,7 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 - **Chi tiết nhỏ:** hai DEC-072, ghế đổ DEC-067, dây kéo từ trụ nguồn tới D1 (DEC-120), camera DEC-111 trên D2, DEC-050, DEC-052 thành vệt kéo lê về phía D2, DEC-053, DEC-079.
 - **Dòng chảy:** hơi rò DEC-031 dưới khe D2, theo nhịp thở chậm.
 - **Ánh sáng:** trụ nguồn D1 sáng nhất. Đèn khẩn DEC-085 trên D2.
-- **Chỗ để trống:** y từ 3 đến 9, trước D1 sâu 3 u, trước D2 sâu 3 u, quanh Beacon (34, 4) và hòm (37, 9,5).
+- **Chỗ để trống:** lối y từ 5,4 đến 7 thẳng tới D2, trước D1 sâu 3 u, trước D2 sâu 3 u, quanh Beacon (34, 4) và hòm (37, 9,5).
 - **Ngoài vách:** Bắc: nóc phòng ngủ đông C5, x từ 26 đến 40, qua khe cửa D1 hắt ra ánh yếu. Trên đoạn x từ 24 đến 26 là khối vách sập C4. Đông: vách khoang máy C6 sau cửa D2, ống to của CUM-31 xuyên qua. Chỉ thấy nóc, không thấy Scrapmaw. Nam: vỏ ngoài Cinder dày 1,5 u, rồi bờ xác tàu phía The Keel. Tây: hành lang chạy tiếp, nửa đầu C2.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
@@ -852,6 +859,13 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 | CUM-32 Cửa nguồn D1 | Cấp nguồn cho phòng ngủ đông | Bắc x 24,4 đến 26,9 và 33,1 đến 35,5, ôm hai bên cửa | 2,5 | Cửa DEC-109, trụ cắm nguồn có sẵn, cụm màn DEC-102, dây DEC-120 | CUM-16: máng cáp trần, ống đôi |
 | CUM-33 Rào chắn cũ | Người trực dựng để chắn khoang máy | Nam x 26 đến 31 | 1,1 | Giường lật DEC-065, chồng thùng DEC-040, DEC-106, ống DEC-060 chạy phía sau | CUM-34: máng cáp chân vách, LED chân vách. CUM-18: ống, máng cáp sàn |
 | CUM-34 Tủ điện nam | Phân tải | Nam x 31,2 đến 37 | 1,1 | Tủ DEC-104 bản thấp, bảng DEC-101 bản thấp, bình DEC-110 | CUM-33: máng cáp chân vách, LED chân vách |
+
+**Cụm giữa phòng, có va chạm:**
+
+| Cụm | Việc | Tâm (x, y) | Cỡ (u) | Cao (u) | Gồm | Nối với |
+|---|---|---|---|---|---|---|
+| CUM-101 Chốt chắn giữa | Lớp chắn thứ hai của người trực, dựng bằng máy tháo dở | (28,6, 4,7) | 2,4 x 1,4 | 0,75 | Máy bơm lật nằm, thùng DEC-040, dây chằng. Vết cào ở mặt đông | CUM-100: cáp trên sàn. CUM-33: ống và dây chằng trên sàn |
+| CUM-102 Trụ van chính | Chia khí từ khoang máy sang hai cửa | (34,1, 7,55) | 1,4 x 1,1 | 1,1 | Trụ van hai tay quay, đồng hồ số, đèn lam yếu, đứng sát ray bắc | CUM-31: ống dưới nắp lưới sàn. CUM-32: ống dưới nắp lưới sàn |
 
 ### C3 Khoang ngủ đông trái
 
@@ -872,6 +886,13 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 | CUM-36 Tủ hồi sức | Đồ cứu người lúc mở buồng | Bắc x 15,2 đến 20,6 | 1,8 | Đồ hồi sức DEC-094, giá kệ DEC-062 xếp vali, DEC-106 | CUM-39: máng cáp trần đứt, ống đứt |
 | CUM-37 Trạm trực | Theo dõi nhịp tim | Tây y 14 đến 20 | 1,2 | Bệ nhật ký có sẵn đứng trước cụm, màn nhịp tim, giường DEC-065, máy DEC-105 bản thấp | CUM-38: máng cáp chân vách, LED chân vách |
 | CUM-38 Hút hơi lạnh | Gom hơi thừa | Nam x 14 đến 20 | 1 | Ống DEC-060, bảng DEC-101 bản thấp, vali DEC-073 xếp trên bệ | CUM-37: máng cáp chân vách, LED chân vách |
+
+**Cụm giữa phòng, có va chạm:**
+
+| Cụm | Việc | Tâm (x, y) | Cỡ (u) | Cao (u) | Gồm | Nối với |
+|---|---|---|---|---|---|---|
+| CUM-103 Bàn hồi sức | Đỡ người vừa ra khỏi buồng | (18, 19,4) | 2,4 x 1,2 | 0,8, tay đèn tới 1,5 | Bàn mổ trống có dây đai, tay đèn gãy gập, khay dụng cụ, màn nhịp tim tắt. Không vẽ người, không vẽ máu | Hai máng cáp sàn ở x = 15,5 và 20,4: mỗi bên một nhánh. CUM-36: ống treo |
+| CUM-104 Bàn trực | Chỗ người trực ngồi canh hai buồng | (9,3, 15,95) | 2,2 x 1,1 | 0,75 | Bàn máy nhô từ trạm trực ra, hai màn thấp quay về hai buồng, ghế đổ DEC-067 | CUM-37: liền khối. Buồng Ingrid: cáp trên sàn |
 
 ### C4 Vách sập
 
@@ -911,6 +932,14 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 | CUM-43 Nhánh buồng Linh | Nuôi buồng còn sống | Đông y 16,2 đến 22 | 1,8 | Bảng DEC-101 còn sáng, đồ hồi sức DEC-094, ba máng DEC-120 trên sàn đổ về buồng Linh | CUM-44: ống, máng cáp chân vách |
 | CUM-44 Hút hơi lạnh | Gom hơi thừa | Nam x 34 đến 39,6 | 1 | Máy DEC-105 bản thấp, ống DEC-060, vali DEC-073 | CUM-43: ống, máng cáp chân vách |
 
+**Cụm giữa phòng, có va chạm:**
+
+| Cụm | Việc | Tâm (x, y) | Cỡ (u) | Cao (u) | Gồm | Nối với |
+|---|---|---|---|---|---|---|
+| CUM-105 Xe hồi sức bỏ dở | Người trực đẩy tới buồng tắt rồi quay sang giữ buồng Linh | (30,1, 16,55) | 1,8 x 1,1 | 0,75 | Xe đẩy có bình Oxy y tế, máy sốc tim, ngăn kéo mở, bánh đóng băng | Buồng tắt (30, 21): ống phủ băng trên sàn. Buồng Linh: cáp trên sàn |
+
+Vạch dẫn trên sàn C5 phải dời để không chui dưới CUM-105: đi thẳng ở x = 31,5 từ D1 lên y = 17,6, rồi rẽ đông tới bệ buồng Linh.
+
 ### C6 Khoang máy
 
 - **Chức năng:** khoang máy, nơi giữ nguồn của trạm.
@@ -932,6 +961,12 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 | CUM-48 Bơm làm mát nam | Làm mát lõi | Nam x 49,6 đến 55,4 | 0,8 | Ống DEC-060, đồng hồ số, LED | CUM-50: ống dưới điểm neo nam, LED chân vách |
 | CUM-49 Bình nhiên liệu | Chứa nhiên liệu | Tây y 0,4 đến 2,7 và 9,3 đến 11,7 | 1,2 | Bình DEC-110 âm vách, van, ống ôm hai bên cửa D2 | CUM-50: ống, máng cáp chân vách |
 | CUM-50 Ống hồi nam | Đưa nhiên liệu thừa về | Nam x 40,6 đến 46,4 | 0,8 | Ống DEC-060, DEC-106, LED | CUM-49: ống, máng cáp chân vách |
+
+**Lòng phòng C6 không có cụm đứng.** Chỉ thêm chi tiết sàn vẽ phẳng, không va chạm, mờ hơn vùng báo đòn:
+
+- Bốn rãnh cáp có nắp lưới từ lõi tỏa ra bốn vách, dừng cách ba điểm neo 1,5 u.
+- Hai vòng ray bảo trì quanh lõi, bán kính 4,2 và 5,4 u, đứt vài đoạn.
+- Hai cửa thăm sàn ở (43, 3) và (53, 8,5), vệt dầu khô và vết cào kéo về tổ.
 
 ### C7 Khoang lái
 
@@ -956,7 +991,29 @@ C4 không phải phòng, không tính mức. Vẫn phải thấy khay dây và �
 | CUM-56 Máy khí nam | Lọc khí | Góc nam: nam x 58 đến 62, tây y 0,6 đến 2,6 | 1,1 | Máy DEC-105 bản thấp, bình DEC-110, ống DEC-060 | CUM-57: ống, LED chân vách |
 | CUM-57 Tủ kỹ thuật tây | Phân tải | Tây y 2,8 đến 8 | 1,1 | Tủ DEC-104 bản thấp, DEC-106, ống DEC-060 | CUM-55: ống vòng trên cửa C6, máng cáp trần |
 
+**Cụm giữa phòng, có va chạm:**
+
+| Cụm | Việc | Tâm (x, y) | Cỡ (u) | Cao (u) | Gồm | Nối với |
+|---|---|---|---|---|---|---|
+| CUM-106 Bàn hải đồ | Đối chiếu bản tin với bản đồ sao | (60, 18,95) | 1,2 x 1,3 | 0,8 | Bàn chiếu phẳng còn nhiễu, liền sau bệ bản tin M3, không che màn của bệ. Không đánh dấu Solace | CUM-54: máng cáp sàn từ đế holo. Bệ M3: liền khối |
+| CUM-107 Trụ la bàn quán tính | Giữ hướng cho trạm | (60, 6,9) | 1,2 x 1 | 0,75 | Con quay trong lồng tròn, nghiêng lệch, vành LED đứt, đứng trên đế bắt vít | CUM-53: máng cáp sàn về phía đông. CUM-57: ống dưới nắp lưới sàn |
+
 Bản đồ sao holo không vẽ đích Solace rõ tên, và không đánh dấu chỗ phục kích.
+
+### Cụm giữa phòng, luật và số đo
+
+Khung có va chạm trùng với chân cụm. Cụm ở nửa gần camera cao tối đa 0,75 u để không che người. Mọi khe giữa cụm và vật có va chạm khác từ 3 u trở lên, trừ cụm chủ ý đứng liền bệ hay vách. Máy sát vách của C7 không được thêm va chạm, vì phòng chỉ rộng 8 u: thêm vào là khe hai bên cụm tụt còn 2,5 u.
+
+"Trống" là đường kính vòng tròn lớn nhất không chạm vách, máy, buồng, hòm, ghế, Beacon, cụm, đường kéo buồng rộng 3 u và khoảng chừa trước cửa. Mức cần là 5 u trở xuống.
+
+| Khu | Trống trước (u) | Trống sau (u) | Quãng đi chậm thêm nhiều nhất |
+|---|---|---|---|
+| C2 nửa đầu | 7,3 | 4,1 | 0% |
+| C2 nửa sau | 8,1 | 4,5 | 0% |
+| C3 | 7,5 | 4,9 | 0% |
+| C5 | 5,7 | 4,3 | 6,6% |
+| C7 | 5,2 | 4,5 | 0% |
+| C6 | Giữ trống, sàn đánh Scrapmaw | | 0% |
 
 ### Cụm chiếm bao nhiêu vách, mục 6
 

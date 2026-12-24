@@ -980,7 +980,7 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | Khu | x (u) | y (u) | Ghi chú dựng |
 |---|---|---|---|
 | C1 Cửa khí hỏng | 0 đến 8 | 0 đến 12 | Cửa ra The Wake ở x = 0 và lối sang C2 ở x = 8, đều y từ 4 đến 8 (PROPOSED). Beacon B1 tại (4, 4) |
-| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Khoảng giữa y từ 3 đến 9 luôn trống để né. Beacon B3 tại (34, 4). Hòm SLV-111 (37, 9,5) (PROPOSED) |
+| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Lối y từ 5,4 đến 9 luôn trống để né (PROPOSED). Beacon B3 tại (34, 4). Hòm SLV-111 (37, 9,5) (PROPOSED) |
 | C3 Khoang ngủ đông trái | 8 đến 24 | 12 đến 24 | Buồng Ingrid (16, 15), buồng tắt M1 (20, 15), khe M4 (12, 20). Hòm SLV-111 (22, 21,5) (PROPOSED) |
 | C4 Vách sập | 24 đến 26 | 12 đến 24 | Rắn, có khe nứt nhìn xuyên qua |
 | D1 Cửa khóa nguồn | 27 đến 33 | y = 12 | Rộng 6 u. Mở bằng TOL-401, giữ mở mãi |
@@ -1001,6 +1001,15 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | Bàn máy | C6 | 41,2 đến 43,4 | 11,2 đến 11,8 | Có |
 | Bệ bản tin M3 | C7 | 59,7 đến 60,3 | 17,6 đến 18,4 | Có |
 | Bàn lái | C7 | 62,8 đến 63,8 | 11,7 đến 14,1 | Có |
+| Xe chở buồng trật ray | C2 | 14,5 đến 17,5 | 4 đến 5,4 | Có |
+| Trạm chia nguồn tạm | C2 | 21,2 đến 23,4 | 4 đến 5,4 | Có |
+| Chốt chắn giữa | C2 | 27,4 đến 29,8 | 4 đến 5,4 | Có |
+| Trụ van chính | C2 | 33,4 đến 34,8 | 7 đến 8,1 | Có |
+| Bàn hồi sức | C3 | 16,8 đến 19,2 | 18,8 đến 20 | Có |
+| Bàn trực | C3 | 8,2 đến 10,4 | 15,4 đến 16,5 | Có |
+| Xe hồi sức bỏ dở | C5 | 29,2 đến 31 | 16 đến 17,1 | Có |
+| Bàn hải đồ, liền bệ M3 | C7 | 59,4 đến 60,6 | 18,3 đến 19,6 | Có |
+| Trụ la bàn quán tính | C7 | 59,4 đến 60,6 | 6,4 đến 7,4 | Có |
 | Hai ghế, ô đựng V1 | C7 | Ghế ở (61,8, 13,4) và (61,1, 11,6), ô V1 ở (58, 13) | | Không. Ghế cách bàn chỉ 0,9 u, cho va chạm thì thành khe hẹp dưới 3 u |
 
 Vật có va chạm đứng sát vách hoặc cách vật khác ít nhất 3 u, không chắn đường kéo buồng và đường Mảnh trôi. Trong phòng boss C6, ngoài lõi chỉ có bàn máy sát vách bắc, nhô ra 0,6 u.
@@ -1328,3 +1337,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Ban đêm khu Giữa gắt trở lại: Sting Krill và Arc Eel cộng lại 50%, ban ngày 36% (3.9). Dấu ngách hiện khi cách miệng 8 u thay 9 u (2.12) | GDM duyệt | gd-world |
 | 2026-12-25 | Ghi độ phủ L2, L3 mới (2.11) | GD-113, commit `86f875e` | gd-world |
 | 2026-12-25 | Thêm hai khung va chạm ở bến Ember, thân cẩu và dãy tủ cao (6.4). Hình map còn lại không đổi | Bến có tranh thật, GDM duyệt, Lead cho triển khai (GD-113) | gd-world |
+| 2026-12-25 | Station Cinder thêm chín cụm có va chạm giữa phòng ở C2, C3, C5, C7 (6.5). Lối né ở C2 từ y 3 đến 9 còn y 5,4 đến 9. Đường kéo buồng không đổi | Lead chê phòng trống, GDM giao (GD-113) | gd-world |
