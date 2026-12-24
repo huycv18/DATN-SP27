@@ -136,7 +136,7 @@ def nen_tam():
 
 def phim(d, x, y, phim_, chu):
     """The phim kieu HUD, canh phai tai x, tra ve mep trai."""
-    f, fk = font(20), font(18, "Bold")
+    f, fk = font(20), font(20, "Bold")
     x -= d.textlength(chu, font=f)
     d.text((x, y), chu, font=f, fill=NGA, anchor="lm")
     for k in reversed(phim_):

@@ -1,4 +1,4 @@
-"""Man Cai dat tieng Viet, UI-51 (ART-87). python -X utf8 -I dung.py -> cai-dat-v1.png, cai-dat-cac-the.png"""
+"""Man Cai dat tieng Viet, UI-51 (ART-87). python -X utf8 -I dung.py -> cai-dat-v2.png, cai-dat-cac-the-v2.png"""
 import sys
 from pathlib import Path
 
@@ -30,7 +30,15 @@ def tam_giac(d, x, y, huong, mau, c=13):
     d.polygon([(x - huong * c * .6, y - c), (x + huong * c * .8, y), (x - huong * c * .6, y + c)], fill=mau)
 
 
+def lot(nen):
+    """Lop xanh dem dac 88% trong khung de canh phia sau khong de vao chu."""
+    to = nen.copy()
+    to.paste(Image.blend(nen.crop(KHUNG), Image.new("RGB", nen.crop(KHUNG).size, DEM), .88), KHUNG[:2])
+    return to
+
+
 def man(nen, the, chon=0):
+    nen = lot(nen)
     to = nen.copy()
     d = ImageDraw.Draw(to)
     x0, y0, x1, y1 = KHUNG
@@ -43,7 +51,9 @@ def man(nen, the, chon=0):
             d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(196, 190, 178), outline=VIEN, width=3)
     f = font(52, "Bold")
     w = d.textlength("CÀI ĐẶT", font=f)
-    d.rectangle((960 - w / 2 - 36, y0 - 30, 960 + w / 2 + 36, y0 + 30), fill=nen.getpixel((960, y0)))
+    o = (round(960 - w / 2 - 36), y0 - 30, round(960 + w / 2 + 36), y0 + 30)
+    to.paste(nen.crop(o), o[:2])  # ngat vien cho tieu de
+    d = ImageDraw.Draw(to)
     d.text((960, y0), "CÀI ĐẶT", font=f, fill=NGA, anchor="mm")
     for i, t in enumerate(THE):
         x, dang = 440 + i * 260, t == the
@@ -69,10 +79,16 @@ def man(nen, the, chon=0):
             d.rounded_rectangle((1170, y + 17, 1170 + 2 * muc, y + 25), 4, fill=mau)
     d.text((330, 876), "Quay lại", font=font(30, "SemiBold"), fill=NGA, anchor="lm")
     d.text((1590, 876), "Mặc định", font=font(30, "SemiBold"), fill=NGA, anchor="rm")
-    x = 1420
+    rong = 1420 - hang_phim(ImageDraw.Draw(Image.new("RGB", (W, H))), 1420)  # ve nhap de do
+    hang_phim(d, 960 + rong / 2)
+    return to
+
+
+def hang_phim(d, x):
+    """Ca hang goi y, canh phai tai x, tra ve mep trai."""
     for ds, chu in ((["Esc"], "quay lại"), (["◄", "►"], "đổi giá trị"), (["▲", "▼"], "chọn dòng"), (["Q", "E"], "đổi thẻ")):
         x = the_phim(d, x, 1010, ds, chu) - 40
-    return to
+    return x + 40
 
 
 def the_phim(d, x, y, ds, chu):
@@ -91,15 +107,15 @@ def the_phim(d, x, y, ds, chu):
 if __name__ == "__main__":
     goc = np.asarray(nen_tam(), float)
     nen = Image.fromarray((goc * .25 + np.array(VIEN) * .75).astype(np.uint8))  # toi 75%
-    man(nen, "Hình ảnh").save(O / "cai-dat-v1.png")
+    man(nen, "Hình ảnh").save(O / "cai-dat-v2.png")
     to = Image.new("RGB", (1920, 1704), (58, 60, 82))
     d = ImageDraw.Draw(to)
     for i, t in enumerate(THE):
         x, y = 12 + i % 2 * 954, i // 2 * 568
         d.text((x, y + 20), f"Thẻ {t}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
         to.paste(man(nen, t).resize((942, 530), Image.LANCZOS), (x, y + 38))
-    to.save(O / "cai-dat-cac-the.png")
-    sang_nhat = max(np.asarray(nen)[150:920, 300:1620].reshape(-1, 3), key=lambda c: int(c.sum()))
+    to.save(O / "cai-dat-cac-the-v2.png")
+    sang_nhat = max(np.asarray(lot(nen))[150:920, 300:1620].reshape(-1, 3), key=lambda c: int(c.sum()))
     tp = [round(float(tuong_phan(c, n)), 1) for c, n in ((MO, sang_nhat), (CAM, (36, 38, 82)), (NGA, sang_nhat))]
     print("tuong phan chu mo, dong chon, chu nga:", tp)
     assert min(tp) >= 4.5

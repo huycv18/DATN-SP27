@@ -136,7 +136,7 @@ def man(nen, ma, nguoi=None):
     assert d.textlength(cau, font=f) <= 1200, cau
     d.text((580, 878), cau, font=f, fill=MUC_CHU, anchor="lm")
     d.rounded_rectangle((1380, 966, 1434, 998), 7, fill=MUC_CHU)
-    d.text((1407, 982), "Esc", font=font(17, "Bold"), fill=NGA, anchor="mm")
+    d.text((1407, 982), "Esc", font=font(20, "Bold"), fill=NGA, anchor="mm")
     d.text((1448, 982), "Bỏ qua", font=font(22), fill=MUC_CHU, anchor="lm")
     d.rounded_rectangle((1620, 952, 1832, 1012), 12, fill=CAM, outline=VIEN, width=4)
     d.text((1726, 982), nut, font=font(28, "SemiBold"), fill=DEM, anchor="mm")
