@@ -56,7 +56,8 @@ export function hangDoiMay(t) {
   return ra;
 }
 
-const DUNG = { 'quầy đầy': 'Dừng: quầy đầy', 'khay chất thải đầy': 'Máy kẹt, cần nén', 'quá nhiệt': 'Quá nhiệt, chờ nguội' };
+// Ngắn để vừa bảng máy, cách gỡ nằm ở dòng gợi ý (ux-tung-man.md U2.11).
+const DUNG = { 'quầy đầy': 'Quầy đầy', 'khay chất thải đầy': 'Khay đầy', 'quá nhiệt': 'Quá nhiệt' };
 
 function chuMay(ctx, coBaoTri) {
   const t = ctx.trade;
@@ -65,7 +66,7 @@ function chuMay(ctx, coBaoTri) {
   const nong = coBaoTri && t.heat >= so(ctx, 'Cooling', 'HeatWarningThreshold');
   if (lyDo.length) return { chu: lyDo, xau: true };
   if (nong && t.overheated) return { chu: ['Quá nhiệt'], xau: true };
-  if (nong) return { chu: [job ? 'Máy nóng, chạy chậm' : 'Máy nóng'], xau: false, canh: true };
+  if (nong) return { chu: ['Máy nóng'], xau: false, canh: true };
   return { chu: [job ? 'Đang chế' : 'Chờ đơn'], xau: false };
 }
 
@@ -295,15 +296,13 @@ function tamGiac(g, x, y, co = 40) {
   else chu(g, '▲', x, y, { co, canh: 'center', mau: CANH });
 }
 
-// Bảng máy ở mép dưới, ngoài sàn (ux-tung-man.md U2.11): mọi chữ về máy nằm một chỗ. Lý do kẹt dài thì bảng nới sang phải.
+// Bảng máy ở mép dưới, ngoài sàn (ux-tung-man.md U2.11): mọi chữ về máy nằm một chỗ.
 const BANG = { x: 286, day: 1026, rong: 314, dong: 32 };
 function bangMay(g, m) {
   const { may } = m;
   const mau = may.xau ? NGUY : may.canh ? CANH : MAU.chu;
-  g.font = phongCanvas(20, 700);
-  const w = Math.max(BANG.rong, Math.ceil(rongChu(g, 'Fabricator', 20) + rongChu(g, may.chu[0], 20)) + 56);
   const h = (m.nhiet ? 4 : 2) * BANG.dong + 18;
-  const { x } = BANG;
+  const { x, rong: w } = BANG;
   let y = BANG.day - h + 25;
   nen(g, x, BANG.day - h, w, h);
   const phai = x + w - 20;
