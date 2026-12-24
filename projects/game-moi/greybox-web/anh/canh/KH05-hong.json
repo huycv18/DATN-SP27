@@ -165,7 +165,7 @@
   },
   "KH05-hong|L1|010|Vách nam và tây [3,9x0,5 cao 0,55]": {
    "type": "room",
-   "file": "canh/KH05-hong/0c13d84ba78c.webp",
+   "file": "canh/KH05-hong/84f8b18019bd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -235,7 +235,7 @@
   },
   "KH05-hong|L1|012|Phễu [0,7x1,4 cao 1,2]": {
    "type": "room",
-   "file": "canh/KH05-hong/28b73a4c5db7.webp",
+   "file": "canh/KH05-hong/cbe240f3aa92.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -334,7 +334,7 @@
   },
   "KH05-hong|san|017|KH05 nền": {
    "type": "room",
-   "file": "canh/KH05-hong/d78d94ba7e78.webp",
+   "file": "canh/KH05-hong/27b4758ab88c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -350,7 +350,7 @@
   },
   "KH05-hong|ngoai|018|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH05-hong/51f5993d8f0e.webp",
+   "file": "canh/KH05-hong/7827103f978c.webp",
    "pxPerU": 108,
    "at": [
     0,

@@ -2,7 +2,7 @@
  "images": {
   "HUB-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/HUB-da-sua/8bd5daaa295c.webp",
+   "file": "canh/HUB-da-sua/6446d22d9b57.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10,7 +10,7 @@
    ],
    "anchor": [
     1494.21,
-    529
+    796
    ],
    "room": "HUB-da-sua",
    "lop": "sang",
@@ -1019,7 +1019,7 @@
   },
   "HUB-da-sua|san|041|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-da-sua/531f58f90406.webp",
+   "file": "canh/HUB-da-sua/b74a09b9dd62.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1035,7 +1035,7 @@
   },
   "HUB-da-sua|ngoai|042|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-da-sua/343249f323bc.webp",
+   "file": "canh/HUB-da-sua/c4f2c9c81cb3.webp",
    "pxPerU": 108,
    "at": [
     0,

@@ -158,7 +158,7 @@
   },
   "HUB-hong|sang|008|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/HUB-hong/78039b6b1920.webp",
+   "file": "canh/HUB-hong/7f3656c3d56c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -166,7 +166,7 @@
    ],
    "anchor": [
     1494.21,
-    529
+    796
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -1121,7 +1121,7 @@
   },
   "HUB-hong|san|048|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-hong/82116c5c730b.webp",
+   "file": "canh/HUB-hong/293ee123944c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1137,7 +1137,7 @@
   },
   "HUB-hong|ngoai|049|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/4ab2afb6ef19.webp",
+   "file": "canh/HUB-hong/947eff0ba8ea.webp",
    "pxPerU": 108,
    "at": [
     0,

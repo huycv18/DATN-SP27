@@ -2,7 +2,7 @@
  "images": {
   "KH05-da-sua|sang|000|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/KH05-da-sua/5be99948b056.webp",
+   "file": "canh/KH05-da-sua/60890ddd634b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -50,7 +50,7 @@
   },
   "KH05-da-sua|sang|003|Đèn bàn chế tạo": {
    "type": "room",
-   "file": "canh/KH05-da-sua/d112557786c4.webp",
+   "file": "canh/KH05-da-sua/9d2c8a2bebd6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -98,7 +98,7 @@
   },
   "KH05-da-sua|L1|006|Vách nam và tây [3,9x0,5 cao 0,55]": {
    "type": "room",
-   "file": "canh/KH05-da-sua/60f0cb2a4a60.webp",
+   "file": "canh/KH05-da-sua/449e7ea58a02.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -168,7 +168,7 @@
   },
   "KH05-da-sua|L1|008|Phễu [0,7x1,4 cao 1,2]": {
    "type": "room",
-   "file": "canh/KH05-da-sua/70b67979ee0a.webp",
+   "file": "canh/KH05-da-sua/dd5bc518f006.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -267,7 +267,7 @@
   },
   "KH05-da-sua|san|013|KH05 nền": {
    "type": "room",
-   "file": "canh/KH05-da-sua/ed0033f7ff88.webp",
+   "file": "canh/KH05-da-sua/fa2b8646701c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -283,7 +283,7 @@
   },
   "KH05-da-sua|ngoai|014|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH05-da-sua/fec028c1d9a4.webp",
+   "file": "canh/KH05-da-sua/6f16414c656b.webp",
    "pxPerU": 108,
    "at": [
     0,

@@ -53,7 +53,7 @@
   },
   "KH04-hong|sang|003|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH04-hong/e54be0dc56d4.webp",
+   "file": "canh/KH04-hong/baf97d04ed86.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -61,7 +61,7 @@
    ],
    "anchor": [
     890,
-    -147.2
+    -260.2
    ],
    "room": "KH04-hong",
    "lop": "sang",
@@ -254,7 +254,7 @@
   },
   "KH04-hong|ngoai|012|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH04-hong/a726fe35039b.webp",
+   "file": "canh/KH04-hong/856641c7875c.webp",
    "pxPerU": 108,
    "at": [
     0,

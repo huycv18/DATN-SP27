@@ -53,15 +53,15 @@
   },
   "KH06-hong|sang|003|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH06-hong/96199c6a9be9.webp",
+   "file": "canh/KH06-hong/8a7874c6c7de.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    635.07,
-    184.8
+    854.07,
+    687.8
    ],
    "room": "KH06-hong",
    "lop": "sang",
@@ -133,7 +133,7 @@
   },
   "KH06-hong|L1|008|Vách nam và tây [0,4x0,4 cao 0,7]": {
    "type": "room",
-   "file": "canh/KH06-hong/de44098a2907.webp",
+   "file": "canh/KH06-hong/247918720384.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -308,7 +308,7 @@
   },
   "KH06-hong|san|013|KH06 nền": {
    "type": "room",
-   "file": "canh/KH06-hong/cf5deeab1726.webp",
+   "file": "canh/KH06-hong/c3c26248606e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -324,7 +324,7 @@
   },
   "KH06-hong|ngoai|014|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH06-hong/0882185210b4.webp",
+   "file": "canh/KH06-hong/62155a57e43f.webp",
    "pxPerU": 108,
    "at": [
     0,

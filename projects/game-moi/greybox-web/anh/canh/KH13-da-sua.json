@@ -2,7 +2,7 @@
  "images": {
   "KH13-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH13-da-sua/eaf951b1b085.webp",
+   "file": "canh/KH13-da-sua/4df8870d3d32.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -499,7 +499,7 @@
   },
   "KH13-da-sua|ngoai|018|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH13-da-sua/4af94903440d.webp",
+   "file": "canh/KH13-da-sua/007416c77dc4.webp",
    "pxPerU": 108,
    "at": [
     0,

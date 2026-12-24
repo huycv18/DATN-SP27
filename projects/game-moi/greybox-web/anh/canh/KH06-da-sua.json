@@ -2,15 +2,15 @@
  "images": {
   "KH06-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH06-da-sua/844e7bed9460.webp",
+   "file": "canh/KH06-da-sua/820f3e803574.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    635.07,
-    184.8
+    854.07,
+    687.8
    ],
    "room": "KH06-da-sua",
    "lop": "sang",
@@ -66,7 +66,7 @@
   },
   "KH06-da-sua|sang|004|Đèn vách nam và tây": {
    "type": "room",
-   "file": "canh/KH06-da-sua/e04ce7683644.webp",
+   "file": "canh/KH06-da-sua/9bb214cb992e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -82,7 +82,7 @@
   },
   "KH06-da-sua|L1|005|Vách nam và tây [0,4x0,4 cao 0,7]": {
    "type": "room",
-   "file": "canh/KH06-da-sua/44444ecca563.webp",
+   "file": "canh/KH06-da-sua/3edd0976f6cd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -257,7 +257,7 @@
   },
   "KH06-da-sua|san|010|KH06 nền": {
    "type": "room",
-   "file": "canh/KH06-da-sua/d118544a3b09.webp",
+   "file": "canh/KH06-da-sua/93b187f17a96.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -273,7 +273,7 @@
   },
   "KH06-da-sua|ngoai|011|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH06-da-sua/5dc178710bba.webp",
+   "file": "canh/KH06-da-sua/f552898072f4.webp",
    "pxPerU": 108,
    "at": [
     0,
