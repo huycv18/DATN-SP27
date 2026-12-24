@@ -159,3 +159,14 @@ Mỗi vùng trước khi báo:
 10. Thứ tự loạt GPT sáng 25/12 (mở lại 9:18): ba tờ thân tàu và đá, hai lát cắt VG3 sửa mép, vg7-nen-da, chín cụm giữa phòng Cinder, rồi các phòng Ember còn thiếu, tinh vân.
 
 Máy còn khoảng 2,4 GB RAM trống: mỗi phiên một tiến trình Python, không giữ tranh lớn trong bộ nhớ.
+
+## Mỗi lúc một phiên (Lead 2026-12-25, thay các mục chia phiên ở trên)
+
+Lead: "giờ thì bước vào giai đoạn làm việc bình thường để tránh việc tiêu thụ quá nhiều ram". Chỉ `art-bai-vo` chạy, các phiên khác nghỉ. GPT tối đa hai lượt cùng lúc, `chay.sh` đã đặt sẵn. Lệnh nặng chạy từng cái một.
+
+Thứ tự: (1) thân tàu và đá ở mặt bay, (2) VG1, VG2, VG3 đẹp trong game thật, (3) C3, C2, (4) Trung tâm, Xưởng, (5) VG4 đến VG8, (6) C5, C6, C7, các phòng Ember còn lại, (7) tinh vân, hẻm, ngách, (8) vũ khí ART-69, hình UI ART-70.
+
+Loạt GPT sáng 25/12 chỉ ba tờ thân tàu và đá, xong mới tới C3, C2.
+
+Việc dở các phiên khác để lại:
+

@@ -25,9 +25,9 @@ Lead 2026-12-25: **"Hãy để GPT tham gia vào sản xuất Art"**. Từ giờ
 
 Bốn ảnh ở `art/C/20-boi-canh/anh-map/` (GDM sinh 2026-12-25, prompt ở file `.txt` cùng tên) là mẫu mức chi tiết, cách gom cụm máy, đường nối, ánh sáng. Khi GPT vẽ lên bản khối thì đính kèm ảnh cùng loại nơi. Chỉ lấy không khí, vị trí theo bản khối. Ảnh trong trạm Cinder sai GDD hai chỗ: hai cửa ra ngoài, hai buồng ngủ có bóng người.
 
-## Hàng đợi bốn lượt (2026-12-25, thay mức hai lượt cùng lúc)
+## Hàng đợi chung, hai lượt cùng lúc (2026-12-25)
 
-Lead: "Đẩy nhanh việc sản xuất Art Map và UI hơn nữa". Mọi lượt GPT đi qua `art/tools/gpt-hang-doi/chay.sh <loạt.tsv>`, chạy nền. Mỗi dòng: ảnh đích, file prompt, các ảnh mẫu. Script tự giữ tối đa bốn lượt cùng lúc giữa mọi phiên, bỏ qua ảnh đã có, dừng khi hết tín dụng.
+Lead: "Đẩy nhanh việc sản xuất Art Map và UI hơn nữa". Mọi lượt GPT đi qua `art/tools/gpt-hang-doi/chay.sh <loạt.tsv>`, chạy nền. Mỗi dòng: ảnh đích, file prompt, các ảnh mẫu. Script tự giữ tối đa hai lượt cùng lúc giữa mọi phiên (Lead muốn nhẹ máy), bỏ qua ảnh đã có, dừng khi hết tín dụng.
 
 - Soạn đề bài cả loạt trước, chạy một lần, xong cả loạt mới soi. Không ngồi chờ từng ảnh.
 - Không gọi `codex-img.sh` trực tiếp nữa.
