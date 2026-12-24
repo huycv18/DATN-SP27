@@ -1,0 +1,206 @@
+{
+ "images": {
+  "KH04-da-sua|sang|000|Đèn ngoài vách": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/79c75fed8a62.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    890,
+    -147.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "sang",
+   "mon": 1
+  },
+  "KH04-da-sua|sang|001|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/81a186a01f0c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    251,
+    -350.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "sang",
+   "mon": 2
+  },
+  "KH04-da-sua|sang|002|Đèn tời": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/1208b5eab5e0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    118,
+    -474.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "sang",
+   "mon": 3
+  },
+  "KH04-da-sua|sang|003|Đèn ròng rọc": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/f33962bf36ed.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -99,
+    -638.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "sang",
+   "mon": 4
+  },
+  "KH04-da-sua|L1|004|Vách nam [0,4x0,4 cao 0,6]": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/bfeca96b2c0e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    302,
+    -647.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "L1",
+   "mon": 5,
+   "foot": [
+    [
+     -9.93,
+     -6.37
+    ],
+    [
+     -9.53,
+     -6.37
+    ],
+    [
+     -9.53,
+     -5.97
+    ],
+    [
+     -9.93,
+     -5.97
+    ]
+   ],
+   "h": 0.6
+  },
+  "KH04-da-sua|L1|005|Ròng rọc [0,8x0,8 cao 1,2]": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/fd8a9fbc1b32.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -76,
+    -630.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "L1",
+   "mon": 6,
+   "foot": [
+    [
+     -6.43,
+     -8.22
+    ],
+    [
+     -5.63,
+     -8.22
+    ],
+    [
+     -5.63,
+     -7.42
+    ],
+    [
+     -6.43,
+     -7.42
+    ]
+   ],
+   "h": 1.2
+  },
+  "KH04-da-sua|L1|006|Tời [1,7x1,5 cao 1,7]": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/6169dee6c6b3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    122,
+    -470.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "L1",
+   "mon": 7,
+   "foot": [
+    [
+     -7.08,
+     -6.98
+    ],
+    [
+     -5.38,
+     -6.98
+    ],
+    [
+     -5.38,
+     -5.48
+    ],
+    [
+     -7.08,
+     -5.48
+    ]
+   ],
+   "h": 1.7
+  },
+  "KH04-da-sua|san|007|KH04 nền": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/b9a830e830d6.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    305,
+    -259.2
+   ],
+   "room": "KH04-da-sua",
+   "lop": "san",
+   "mon": 8
+  },
+  "KH04-da-sua|ngoai|008|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH04-da-sua/88a748bfc795.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1406,
+    210.8
+   ],
+   "room": "KH04-da-sua",
+   "lop": "ngoai",
+   "mon": 9
+  }
+ },
+ "use": {}
+}

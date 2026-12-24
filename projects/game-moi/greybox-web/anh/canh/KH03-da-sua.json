@@ -1,0 +1,155 @@
+{
+ "images": {
+  "KH03-da-sua|sang|000|Đèn ngoài vách": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/2d99504f3869.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    96.35,
+    377
+   ],
+   "room": "KH03-da-sua",
+   "lop": "sang",
+   "mon": 1
+  },
+  "KH03-da-sua|sang|001|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/2c30b0a0a3fe.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -114.65,
+    475
+   ],
+   "room": "KH03-da-sua",
+   "lop": "sang",
+   "mon": 2
+  },
+  "KH03-da-sua|sang|002|Đèn bàn băng chuyền": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/425b7396fb6c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -418.65,
+    222
+   ],
+   "room": "KH03-da-sua",
+   "lop": "sang",
+   "mon": 3
+  },
+  "KH03-da-sua|L1|003|Trụ và vách nam [0,4x0,4 cao 0,6]": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/1b20985a8c17.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -170.65,
+    199
+   ],
+   "room": "KH03-da-sua",
+   "lop": "L1",
+   "mon": 4,
+   "foot": [
+    [
+     1.11,
+     -1.52
+    ],
+    [
+     1.51,
+     -1.52
+    ],
+    [
+     1.51,
+     -1.12
+    ],
+    [
+     1.11,
+     -1.12
+    ]
+   ],
+   "h": 0.6
+  },
+  "KH03-da-sua|L1|004|Bàn băng chuyền [2x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/af89215e21fc.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -337.65,
+    241
+   ],
+   "room": "KH03-da-sua",
+   "lop": "L1",
+   "mon": 5,
+   "foot": [
+    [
+     2.94,
+     -2.08
+    ],
+    [
+     4.94,
+     -2.08
+    ],
+    [
+     4.94,
+     -1.48
+    ],
+    [
+     2.94,
+     -1.48
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH03-da-sua|san|005|KH03 nền": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/895babc59d64.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -42.65,
+    594
+   ],
+   "room": "KH03-da-sua",
+   "lop": "san",
+   "mon": 6
+  },
+  "KH03-da-sua|ngoai|006|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH03-da-sua/a87d3140da54.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1058.35,
+    1094
+   ],
+   "room": "KH03-da-sua",
+   "lop": "ngoai",
+   "mon": 7
+  }
+ },
+ "use": {}
+}
