@@ -28,5 +28,50 @@
   "file": "vg2-nen-cao-2-051bedbb0d36.webp",
   "w": 900,
   "h": 480
+ },
+ "vg1-nen-phang": {
+  "file": "vg1-nen-phang-38166edfa6be.webp",
+  "w": 900,
+  "h": 407
+ },
+ "vg3-nen-vo": {
+  "file": "vg3-nen-vo-7f937293a3fd.webp",
+  "w": 1200,
+  "h": 650
+ },
+ "vg3-lat-cat-a": {
+  "file": "vg3-lat-cat-a-dc13f554415a.webp",
+  "w": 900,
+  "h": 784
+ },
+ "xac-lat": {
+  "file": "xac-lat-5b7f386f3d5d.webp",
+  "w": 1000,
+  "h": 556
+ },
+ "xac": {
+  "file": "xac-1f7abe30746c.webp",
+  "w": 1000,
+  "h": 556
+ },
+ "vg3-cum-dinh": {
+  "file": "vg3-cum-dinh-be219eaddc84.webp",
+  "w": 1100,
+  "h": 665
+ },
+ "vg3-nen-vo-l": {
+  "file": "vg3-nen-vo-l-dca539c968ab.webp",
+  "w": 1000,
+  "h": 542
+ },
+ "vg3-lat-cat-b": {
+  "file": "vg3-lat-cat-b-6477c4331689.webp",
+  "w": 900,
+  "h": 823
+ },
+ "vg1-nen-phang-l": {
+  "file": "vg1-nen-phang-l-33f3cbd3723c.webp",
+  "w": 900,
+  "h": 407
  }
 }
