@@ -961,3 +961,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Update GDD mới nhất vào Sheet cho tôi", "GDD mới là cái file zip The-Novent-Full-Handover-2026-12-22 tôi gửi trước ấy". Repo đã viết theo gói đó cộng các chốt sau của Lead. Dán 13 tab lệch, đối chiếu lại 23/23 tab khớp. Không ô nào bị sửa tay trước khi dán. Recipe trên Sheet trước đó vẫn là công thức đóng kiện cũ, đã thay cả bảng và bỏ 140 hàng thừa.
 - Hào cần toàn bộ tài nguyên để dựng game trong Unity. Gom bằng `tools/goi_unity.py` ra `goi-unity/TheNovent_Resources/` (không lên GitHub), tên file theo mã GDD và tên tiếng Anh, bảng kê `AssetManifest.csv`. Chạy lại script là có bản mới, tên giữ nguyên.
+
+## 2026-12-25: Bố cục lại Home và Cài đặt
+
+- Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, chờ Lead duyệt (GD-115). Brief: `briefs/dot32-home-cai-dat.md`.
