@@ -9,7 +9,7 @@ D = Path(__file__).resolve().parent
 GOC = D.parents[2]
 ANH, CU = "projects/game-moi/greybox-web/anh/", "7b81098"
 F = lambda n, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if b else "segoeui.ttf"), n)
-MUC = (("tam-concept/nen/nen-mo-dau.webp", (640, 630, 1020, 890)), ("ui/tranh/toi-di-dem.webp", (20, 280, 480, 594)))
+MUC = (("tam-concept/nen/nen-mo-dau.webp", (640, 590, 1260, 890)), ("ui/tranh/toi-di-dem.webp", (20, 280, 480, 594)))
 
 
 def mo(f, cu):
