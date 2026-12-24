@@ -60,6 +60,8 @@ Bộ dáng đầu (đấm tay, giơ đèn, gác thùng, lật hộp, gãi gáy, 
 
 **Niamh, người dùng chọn dáng riêng 2026-12-24** (gửi ảnh mẫu dáng): cúi người từ hông, tay trong chống đùi, tay ngoài vén tóc, **tóc thả không buộc**, đầu nhỏ hơn một chút (khoảng 1/10), thêm nét dịu dàng. Bốn dáng Niamh ở bảng trên không dùng. Ảnh mẫu là của người khác, chỉ học dáng, không đưa vào repo.
 
+**Việt, người dùng tả dáng riêng 2026-12-24:** "1 tay trái ôm thùng đồ to trên vai 1 chân đối diện chống lên 1 thùng đồ xem. tay còn lại tự chỉ vào người kiểu tự tin t làm được tất ấy". Bốn dáng Việt ở bảng trên không dùng. Thùng không che mặt và ký hiệu tam giác, vai rộng đúng hình đã chốt.
+
 - Niamh duyên ở đường cong, cổ tay và cách nghiêng đầu, không tạo dáng gợi cảm.
 - Không dùng dáng khoanh tay đứng yên: đó là dáng của Jonas (`cot-truyen.md` dòng 572).
 - Vòng này chỉ phác: `nhan-vat/chinh/phac-dang-viet.png` và `phac-dang-niamh.png`, mỗi tờ bốn dáng có mặt và đồ thật. Người dùng chọn rồi mới vẽ hoàn chỉnh `dang-viet.png`, `dang-niamh.png`.
