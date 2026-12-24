@@ -1,0 +1,56 @@
+"""Gom hình đã chốt thành một file da-chot.html, ảnh nhúng sẵn. Chốt thêm hình nào thì thêm dòng vào NHOM rồi chạy lại."""
+import base64, io, re
+from pathlib import Path
+from PIL import Image
+
+O = Path(__file__).parent
+C = O.parent / "C/16-concept-art-v2"
+N, G, D = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/"
+NHOM = [
+    ("nhan-vat-chinh", "Nhân vật chính", [
+        ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),
+        ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc thẳng dài qua gối.", N + "gen/niamh-v7-1.png"),
+    ]),
+    ("npc", "NPC", [
+        ("rong", "Ingrid, dáng chính", "Lùn nhất nhóm, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
+        ("", "Ingrid, bốn góc", "", G + "turnaround-ingrid-v6.png"),
+        ("", "Ingrid, năm biểu cảm", "", G + "bieu-cam-ingrid-v6.png"),
+        ("rong", "Linh, dáng chính", "Thông dịch viên, cao hơn Niamh một chút. Tai nghe, máy dịch bên hông, khăn dệt họa tiết sóng âm.", G + "dang-linh-v5.png"),
+        ("", "Linh, bốn góc", "", G + "turnaround-linh-v4.png"),
+        ("", "Linh, năm biểu cảm", "", G + "bieu-cam-linh-v4.png"),
+    ]),
+    ("quai", "Quái", [
+        ("rong", "Driftmoth", "Lúc chết hai cánh chập vào nhau, nằm nghiêng, không vỡ vụn.", D + "trang-thai-driftmoth-v3.png"),
+        ("rong", "Sting Krill", "Lao ra màu đỏ. Lúc chết thân cong ôm nhẹ.", D + "trang-thai-sting-krill-v2.png"),
+        ("rong", "Arc Eel", "Phóng điện màu tím, quấn từng vòng như lò xo. Lúc tê liệt thân uốn sóng.", D + "trang-thai-arc-eel-v2.png"),
+    ]),
+]
+CHUA = [("Skitter Ray", "Đang sửa ba trạng thái"), ("Mức thương tích của quái", "Làm lại: rách cánh, gãy càng, vết dao cắt"),
+        ("Bốn góc, biểu cảm của Việt và Niamh", "Làm theo dáng mới"), ("Daskel, Maro", "Chưa vẽ"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+
+
+def anh(f):
+    im = Image.open(C / f).convert("RGB")
+    im.thumbnail((1600, 1400), 3)
+    b = io.BytesIO()
+    im.save(b, "WEBP", quality=84)
+    return f'src="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}" width="{im.width}" height="{im.height}"'
+
+
+css = re.search(r"<style>.*?</style>", (O / "tong-hop.html").read_text(encoding="utf-8"), re.S)[0]
+css = css.replace("</style>", ".grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.rong{grid-column:1/-1}h2{scroll-margin-top:48px}</style>")
+than = "".join(
+    f'<h2 id="{i}">{t}</h2><div class="grid">' + "".join(
+        f'<figure class="{k}"><img alt="{ten}" loading="lazy" {anh(f)}><figcaption><h3>{ten}</h3>{f"<p>{mo}</p>" if mo else ""}</figcaption></figure>'
+        for k, ten, mo, f in ds) + "</div>" for i, t, ds in NHOM)
+nav = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in NHOM) + '<a href="#con-lai">Còn lại</a>'
+bang = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CHUA)
+(O / "da-chot.html").write_text(f'''<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Novent - Hình đã chốt</title>{css}</head><body><main>
+<h1>The Novent - Hình đã chốt</h1>
+<p class="mute">Cập nhật 2026-12-24. Concept vẽ bằng AI, chưa phải hình cuối trong game.</p>
+<nav>{nav}</nav>{than}
+<h2 id="con-lai">Còn lại, chưa chốt</h2><div class="scroll"><table><tr><th>Phần</th><th>Tình trạng</th></tr>{bang}</table></div>
+</main></body></html>''', encoding="utf-8")
+print(round((O / "da-chot.html").stat().st_size / 1e6, 2), "MB")
