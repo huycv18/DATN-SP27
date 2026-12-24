@@ -183,3 +183,9 @@ Lỗi còn lại: ở cỡ 108 px một u hai dải còn thấy là hai vệt m�
 "ingrid chốt a mới còn linh chốt 5": Ingrid dáng A mới (thêm đồ nghề, tờ v6) và Linh bản 5 (`dang-linh-v5.png`, kèm `turnaround-linh-v4.png`, `bieu-cam-linh-v4.png` đã mang họa tiết bản 5). Cả sáu tờ gắn nhãn duyệt.
 
 **2026-12-24:** các tờ dáng Việt, Niamh, Ingrid v6, Linh v5 giờ ghép chung bằng `nhan-vat/chinh/ghep_nhom.py`, bỏ cột bản cũ (người dùng: "mấy cái này không dùng nữa thì bỏ đi"). Code ghép riêng từng tờ đã xóa, tra ở lịch sử git.
+
+## Linh đồ trạm (2026-12-24, chưa duyệt)
+
+- Sửa theo lời Lead (RS-2): áo dài xám nhạt chần chỉ của trạm, viền tím, máy bảng cầm tay thay máy dịch. Giữ khăn, tai nghe, tóc, dáng đứng.
+- `gen/linh-v6-1.png` (1 lượt, prompt `gen/p-linh-v6.txt`), tờ so `so-linh-do-tram.png` (`ghep_linh_do_tram.py`).
+- Chưa làm bốn góc và biểu cảm. Tô đen: máy bảng lấp một phần khe giữa tay và eo.
