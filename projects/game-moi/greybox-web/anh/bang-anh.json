@@ -3077,6 +3077,29 @@
    },
    "state": "noi"
   },
+  "BEN-TRANH|san|000|tranh": {
+   "type": "room",
+   "file": "canh/BEN-TRANH/795b7e0b95e1.webp",
+   "pxPerU": 94.7368,
+   "at": [
+    4.02,
+    35.98
+   ],
+   "anchor": [
+    1836,
+    1156
+   ],
+   "room": "BEN-TRANH",
+   "lop": "san",
+   "thay": [
+    "LM-AIRLOCK",
+    "station-hull",
+    "EMBER-001",
+    "EMBER-002",
+    "EMBER-005",
+    "EMBER-006"
+   ]
+  },
   "C1|L1|000|PH-C1_nam": {
    "type": "room",
    "file": "canh/C1/9034606db43d.webp",
@@ -4496,6 +4519,9 @@
   "NPC-LINH": [
    "NPC-LINH_tho",
    "NPC-LINH_noi"
+  ],
+  "canh:wake": [
+   "BEN-TRANH|san|000|tranh"
   ],
   "SLV-101": [
    "SLV-101"
