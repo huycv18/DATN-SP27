@@ -26,9 +26,9 @@ Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "T�
 | Luật | Việt | Niamh | Ingrid | Linh |
 |---|---|---|---|---|
 | Đầu so với chiều cao | 1/13 | 1/9 | Khoảng 1/12, chưa tính búi tóc | Khoảng 1/11, tai nghe to so với đầu |
-| Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | To béo, lùn: khối tròn liền từ vai xuống hông, rộng nhất ở bụng, bụng hơi phệ | Dáng cao mảnh, cổ dài, khối lớn nằm ở vạt áo xòe |
+| Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | To béo, lùn: khối tròn liền từ vai xuống hông, rộng nhất ở bụng, bụng hơi phệ | Mảnh, cao 0,85 u, chỉ nhỉnh hơn Niamh một chút. Khối lớn nằm ở khăn vai và vạt áo xòe |
 | Eo | Nhỏ, ở 45% chiều cao | Khoảng 1/3 hông | Không thắt eo, đai nằm dưới bụng | Rất nhỏ, đặt cao để chân dài |
-| Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Đùi đầy, thuôn đều xuống cổ chân nhỏ. Chân ngắn | Rất dài, thuôn một mạch |
+| Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Đùi đầy, thuôn đều xuống cổ chân nhỏ. Chân ngắn | Thuôn một mạch, không kéo dài quá |
 | Bàn chân | Nhỏ | Nhỏ | Nhỏ, không dùng bốt to bè | Nhỏ, không dùng bốt to bè |
 
 Cột Ingrid theo người dùng 2026-12-24: "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Cột Linh là đề xuất của điều hành, chờ duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
@@ -47,7 +47,7 @@ Bản 1 (`nguoi/chinh/dang-*.png`) bị người dùng trả lại 2026-12-24: h
 | 2 | Áo khoác ngắn ngang eo, cổ đứng, tay xắn. Loa dịch gắn ở vai, dây tai nghe nối xuống máy ở đai |
 | 3 | Bộ đồ gọn kiểu sứ giả: áo gi-lê dài ôm eo, khăn quàng vai có dải thẻ màu, mỗi màu một thứ tiếng |
 
-**Người dùng chọn hướng 3 (2026-12-24).** Bản 3 sửa cổ ngắn lại, tối đa ba thẻ màu, máy dịch rõ loa và màn sóng âm.
+**Người dùng chọn hướng 3 (2026-12-24).** Bản 3 sửa cổ ngắn lại, tối đa ba thẻ màu, máy dịch rõ loa và màn sóng âm. Chiều cao 0,85 u (người dùng: "linh chỉ cao hơn niamh 1 chút thôi nhé"), GDD đang ghi 1,05 u.
 
 GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây là hướng của artist, chọn xong thì trình Huy sửa GDD.
 
@@ -100,7 +100,7 @@ Gốc dáng và màu là ảnh tách nền trong `driftlife/chinh/v2/`. Nội du
 ## Luật chung
 
 - Style: `../15-style-citizen-sleeper/style-chung.md` và bốn hình chuẩn ở `../05-nhan-vat/style-citizen-sleeper/`. Cách làm: mục "Cách làm" ở `ke-hoach.md`.
-- Chiều cao, màu, tính cách theo GDD. Màu đòn chỉ hiện khi quái sắp đánh. Thấy cần đổi các thứ này thì ghi ra và hỏi điều hành, không tự đổi.
+- Chiều cao, màu, tính cách theo GDD, trừ các chỗ người dùng đã đổi ở trên. Màu đòn chỉ hiện khi quái sắp đánh. Thấy cần đổi các thứ này thì ghi ra và hỏi điều hành, không tự đổi.
 - **Không ghi đè hình đã duyệt.** Bản mới nằm trong thư mục `chinh/`, duyệt xong mới thay.
 - Sửa từng nấc nhỏ từ bản đang có. Tối đa 4 lượt sinh mỗi tờ, mỗi phiên một lượt một lúc. Hết quota thì dừng và báo.
 - Nhãn trên tờ: "Ảnh AI, concept, chưa duyệt". Chữ và số đặt bằng code.

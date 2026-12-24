@@ -122,3 +122,4 @@
 | 2026-12-24 | Dáng Ingrid (người dùng): "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình" | Bỏ dáng eo siết của bản 2. Thân tròn liền, bụng hơi phệ, chân ngắn thuôn. Vẫn cao 0,95 u |
 | 2026-12-24 | Trang phục Linh (người dùng): "t nghĩ là linh nên là 3" | Hướng 3: gi-lê dài ôm eo, khăn quàng vai có dải thẻ màu, tai nghe có micro, máy dịch ở hông. Khác GDD (áo khoác dài xám nhạt, máy bảng), trình Huy sửa `ho-so-nhan-vat.md` mục 2b.2 |
 | 2026-12-24 | Người dùng: "duyệt tờ quái, làm tiếp các trạng thái còn lại" | Duyệt `C/16-concept-art-v2/driftlife/chinh/dang-bon-loai-v2.png`. Lao đỏ `#F75A46`, phóng điện tím `#B066FF`. Mở phần D bước 2 |
+| 2026-12-24 | Chiều cao Linh (người dùng): "linh chỉ cao hơn niamh 1 chút thôi nhé" | Lấy 0,85 u (điều hành chọn số, Niamh 0,80 u). GDD ghi 1,05 u, trình Huy sửa `ho-so-nhan-vat.md` mục 2b.2 và tờ so cỡ |
