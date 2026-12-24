@@ -21,6 +21,10 @@ Lead 2026-12-25: **"Hãy để GPT tham gia vào sản xuất Art"**. Từ giờ
 - Prompt vẽ viết tiếng Anh, câu hỏi góp ý viết tiếng Việt. Lưu prompt cạnh ảnh.
 - Mức lượt: 8 lượt vẽ mỗi cảnh, 4 lượt mỗi cụm. Quá thì dừng báo Art Lead. Tối đa hai lượt chạy cùng lúc trên cả máy.
 
+## Mẫu không khí cho bối cảnh
+
+Bốn ảnh ở `art/C/20-boi-canh/anh-map/` (GDM sinh 2026-12-25, prompt ở file `.txt` cùng tên) là mẫu mức chi tiết, cách gom cụm máy, đường nối, ánh sáng. Khi GPT vẽ lên bản khối thì đính kèm ảnh cùng loại nơi. Chỉ lấy không khí, vị trí theo bản khối. Ảnh trong trạm Cinder sai GDD hai chỗ: hai cửa ra ngoài, hai buồng ngủ có bóng người.
+
 ## Phải giữ
 
 1. Chỉ đưa cho GPT hình của mình đã duyệt trong `art/C/16-concept-art-v2/`, bản khối của mình, hình đang dùng trong Demo. Không đưa ảnh tham chiếu bên ngoài, kể cả `file-craft/PhotoCraft/tham-chieu/`, khi Lead chưa nói là tranh của mình.
