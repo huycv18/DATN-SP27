@@ -3,6 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
+import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 
 export const PX_U_TRANH = 55;
@@ -154,9 +155,16 @@ export function timDuong(san, a, b) {
 // ---- Người ----
 const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, duong: [], dich: null }); t.cu = { x: t.x, z: t.z }; };
 
-function keoKhung(t, ctx) {
+/** Cỡ khung ở chỗ đang đứng: phòng nhỏ thì lại gần, Trung tâm và Cảng giữ khung khi bay. */
+export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
+
+function keoKhung(t, ctx, dt = Infinity) {
   const { cam } = t;
-  cam.size = param(ctx, 'Camera.Size', 5.7);
+  const den = coKhung(ctx, t.phong);
+  if (t.zoom?.den !== den) t.zoom = { tu: cam.size, den, giay: 0 };
+  t.zoom.giay += dt;
+  const phan = giamChuyenDong() ? 1 : Math.min(1, t.zoom.giay / so(ctx, 'StationMovement', 'RoomCameraSeconds'));
+  cam.size = t.zoom.tu + (den - t.zoom.tu) * phan * phan * (3 - 2 * phan);
   // Khung không ra ngoài mép tranh, trừ phần chừa cho HUD ở trên. Tranh nhỏ hơn màn thì đứng giữa.
   const p = sangTranh(cam);
   const k = cam.size / CO_TRANH; // px tranh cho 1 px màn
@@ -172,10 +180,12 @@ function vaoTram(ctx, st) {
   st.tu = null;
   capNhatSan(ctx, st);
   dat(t, ganNhat(st.san, ...cho));
+  const p0 = sangTranh(t);
+  t.phong = phongTai(p0.x, p0.y);
   st.keo = createFollow(t.cam);
   st.keo.snap(t.x, t.z);
   keoKhung(t, ctx);
-  t.camCu = { x: t.cam.x, z: t.cam.z };
+  t.camCu = { x: t.cam.x, z: t.cam.z, size: t.cam.size };
   ctx.tram = t;
 }
 
@@ -281,7 +291,7 @@ export function step(ctx, dt) {
   const t = ctx.tram;
   const { input } = ctx;
   t.cu = { x: t.x, z: t.z };
-  t.camCu = { x: t.cam.x, z: t.cam.z };
+  t.camCu = { x: t.cam.x, z: t.cam.z, size: t.cam.size };
 
   // Chuột: ctx.camera đã đổi điểm trỏ sang tọa độ map, đổi ngược ra điểm trên màn rồi lấy điểm trên tranh.
   t.tro = null;
@@ -318,5 +328,5 @@ export function step(ctx, dt) {
   if (input.interact && t.prompt) ctx.events.emit('tram:mo', { id: t.prompt.id });
 
   st.keo.update(t.x, t.z, dt);
-  keoKhung(t, ctx);
+  keoKhung(t, ctx, dt);
 }

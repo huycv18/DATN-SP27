@@ -1,7 +1,8 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { cheNguoi, manhChe, yChan, tranhHud } from '../src/tram/ve.mjs';
+import { cheNguoi, manhChe, yChan, tranhHud, tranhBang } from '../src/tram/ve.mjs';
+import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
@@ -237,12 +238,14 @@ test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và m�
 });
 
 test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ khung là một số', () => {
-  for (const co of [5.7, 6.5, 4.5]) {
-    const ctx = tao(game(), co);
+  for (const khung of [5.7, 6.5, 4.5]) {
+    const ctx = tao(game(), khung);
     for (const id of PHONG) {
       diToi(ctx, id);
       buoc(ctx, {}, 60);
       const c = sangTranh(ctx.tram.cam);
+      const co = ctx.tram.cam.size;
+      gan(co, ctx.tram.phong && ctx.tram.phong !== 'KH07' ? 4.2 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần`);
       const [nx, ny] = [(960 * co) / tram.CO_TRANH, (540 * co) / tram.CO_TRANH];
       const chua = (100 * co) / tram.CO_TRANH; // chỗ cho HUD ở mép trên
       assert.ok(c.x - nx > -1e-6 && c.x + nx < CO[0] + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < CO[1] + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
@@ -250,6 +253,32 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       assert.ok(Math.abs(p.x - c.x) < nx && Math.abs(p.y - c.y) < ny, `${co}, ${id}: người ra ngoài khung`);
     }
   }
+});
+
+test('hai bảng tên không chồng nhau: bảng sau xuống dưới bảng trước, chừa chỗ mũi tên', () => {
+  const cu = [{ x0: 100, x1: 400, y0: 80, y1: 150 }];
+  assert.equal(tranhBang(cu, 300, 500, 120, 40, 64), 150 + 8 + 64 + 20);
+  assert.equal(tranhBang(cu, 420, 500, 120, 40, 64), 120, 'khác cột thì đứng yên');
+  assert.equal(tranhBang(cu, 300, 500, 400, 40, 64), 400);
+});
+
+test('qua cửa thì cỡ khung đổi êm trong 0,4 giây, giảm chuyển động thì đổi ngay', () => {
+  const ctx = tao();
+  diToi(ctx, 'kho');
+  buoc(ctx, {}, 60);
+  assert.equal(ctx.tram.cam.size, 4.2);
+  Object.assign(ctx.tram, tuTranh(820, 640), { duong: [] });
+  const co = [];
+  for (let i = 0; i < 21; i++) { buoc(ctx); co.push(ctx.tram.cam.size); }
+  assert.ok(co[0] < 4.3 && co[9] > 4.7 && co[9] < 5.2, co.join(' '));
+  gan(co[20], 5.7, 1e-9);
+  assert.ok(co.every((v, i) => !i || v >= co[i - 1]));
+  try {
+    datCaiDat({ giamChuyenDong: true });
+    diToi(ctx, 'kho');
+    buoc(ctx);
+    assert.equal(ctx.tram.cam.size, 4.2);
+  } finally { datCaiDat({ giamChuyenDong: null }); }
 });
 
 test('không ở trạm thì đứng yên, ván khác thì dậy lại ở Buồng ngủ đông', () => {

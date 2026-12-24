@@ -52,7 +52,8 @@ const may = createServer(async (req, res) => {
 });
 await new Promise((ok) => { may.listen(0, '127.0.0.1', ok); });
 const hoSo = mkdtempSync(join(realpathSync.native(tmpdir()), 'edge-'));
-const edge = spawn(EDGE, ['--headless=new', '--no-first-run', '--mute-audio', '--window-size=1920,1080', '--force-device-scale-factor=1', `--user-data-dir=${hoSo}`, `http://127.0.0.1:${may.address().port}/greybox-web/?map=${/^C\d$/.test(ma) ? 'cinder' : 'seed:267'}`], { stdio: 'ignore', windowsHide: true });
+// Windows hay coi cửa sổ ẩn là bị che rồi hãm đồng hồ của trang, quét sẽ quá giờ: bốn cờ giữa để tắt việc đó.
+const edge = spawn(EDGE, ['--headless=new', '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--no-first-run', '--mute-audio', '--window-size=1920,1080', '--force-device-scale-factor=1', `--user-data-dir=${hoSo}`, `http://127.0.0.1:${may.address().port}/greybox-web/?map=${/^C\d$/.test(ma) ? 'cinder' : 'seed:267'}`], { stdio: 'ignore', windowsHide: true });
 const k = await Promise.race([doi, new Promise((ok) => { setTimeout(ok, TRAN.giay * 1000, { loi: `quá ${TRAN.giay} giây` }).unref(); })]);
 spawnSync('taskkill', ['/T', '/F', '/PID', String(edge.pid)], { windowsHide: true, stdio: 'ignore' });
 may.closeAllConnections();

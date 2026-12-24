@@ -81,6 +81,8 @@ Menu,c1,UnusedMaterialLossRatio,1,LOCKED,
 Fabricator,c1,OutputCapacity,3,REFERENCE,
 PortLayout,c1,DockCount,3,LOCKED,
 StationMovement,c1,MoveSpeed,5.5,REFERENCE,
+StationMovement,c1,RoomCameraSize,4.2,PROPOSED,Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. GDM 2026-12-25
+StationMovement,c1,RoomCameraSeconds,0.4,PROPOSED,Giây đổi cỡ khung khi qua cửa. Bật Giảm chuyển động thì đổi ngay
 RewardProfile,c1,MaxTipRatio,0.25,PROPOSED,Trần tip theo giá hàng. Nhân phần kiên nhẫn còn lại
 RewardProfile,c1,ServiceBaseReward,20,PROPOSED,
 ServiceProfile,c1,PreDeliveryRequestChance,0.15,PROPOSED,
