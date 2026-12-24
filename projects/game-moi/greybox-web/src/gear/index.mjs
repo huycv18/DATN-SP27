@@ -125,8 +125,15 @@ function captureReason(ctx, c, stats) {
   return Number(stats.CapturePower) + 1e-9 >= resistance ? null : 'chưa đủ yếu';
 }
 
+// Báo một phát vừa bắn cho phần giật lùi (player) và phần hình. hitId null là bắn trượt.
+function baoBan(ctx, id, hit) {
+  const u = aim(ctx);
+  ctx.events.emit('gear:shot', { id, dirX: u.x, dirZ: u.z, hitId: hit?.id ?? null });
+}
+
 function fireTether(ctx, state, stats) {
   const hit = firstHit(ctx, Number(stats.EffectiveRange));
+  if (!state.beam) baoBan(ctx, TETHER, hit); // đang giữ luồng thì không giật theo nhịp 0,8 giây
   if (state.beam && state.beam.id !== hit?.id) escape(ctx, state);
   if (!hit) return;
   const c = damage(ctx, state, hit.id, Number(stats.DamagePerHit), TETHER);
@@ -234,6 +241,7 @@ function use(ctx, state, id, dt) {
   state.cooldown[id] = Math.round(Number(stats.FireInterval) / dt);
   if (id === TETHER) { fireTether(ctx, state, stats); return; }
   const hit = firstHit(ctx, Number(stats.EffectiveRange));
+  baoBan(ctx, id, hit);
   if (!hit) return;
   if (id === RIFLE) { damage(ctx, state, hit.id, Number(stats.DamagePerHit), RIFLE); return; }
   if (id === STASIS) {

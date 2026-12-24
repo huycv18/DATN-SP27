@@ -600,6 +600,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const [m0, m1] = [cam.toScreen(cr.x, cr.z, 0), cam.toScreen(cr.x + Math.cos(mat), cr.z + Math.sin(mat), 0)];
       const chuc = Math.max(-0.7, Math.min(0.7, Math.atan2(m1.y - m0.y, Math.abs(m1.x - m0.x)))) * (dapDenh.hoSo(cr.speciesId)?.HeadingTilt ?? 0) * (huongCu.get(cr.id) ? 1 : -1);
       const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay + (cr.state === 'stasis' ? 0 : chuc), sx: n.sx * co, sy: n.sy * co };
+      const xe = dungCu.xe(cr.id, dapDenh.luat('HitShiftTime') ?? 0.15); // trúng đạn thì xê theo hướng bắn, chỉ là hình
+      if (xe) {
+        const q = cam.toScreen(cr.x + xe.x, cr.z + xe.z, 0);
+        const xaXe = (dapDenh.hoSo(cr.speciesId)?.HitShift ?? 0) / (108 * cam.scale());
+        ra.dx += (q.x - m0.x) * xaXe;
+        ra.dy -= (q.y - m0.y) * xaXe;
+      }
       if (giamChuyenDong()) return ra;
       if (tuTrung >= 0 && tuTrung < 0.2) { const k = 1 - tuTrung / 0.2; ra.sx *= 1 - 0.18 * k; ra.sy *= 1 + 0.12 * k; ra.dx += Math.sin(time * 90) * 0.05 * k; }
       if (cr.state === 'held' && pl) {
@@ -815,7 +822,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (nay !== bossCu.state) bossCu = { state: nay, luc: ['p1', 'transition', 'p2'].includes(bossCu.state) ? time : -9, thay: ['p1', 'transition', 'p2'].includes(bossCu.state) };
     const t = time - bossCu.luc;
     const rung = (nay === 'transition' || nay === 'p2') && t >= 0 && t < 0.5 && !giamChuyenDong() ? 9 * (1 - t / 0.5) : 0;
-    if (canvas.style) canvas.style.transform = rung ? `translate(${(Math.sin(time * 71) * rung).toFixed(1)}px, ${(Math.cos(time * 83) * rung).toFixed(1)}px)` : '';
+    const manh = Math.max(rung, dungCu.rung());
+    if (canvas.style) canvas.style.transform = manh ? `translate(${(Math.sin(time * 71) * manh).toFixed(1)}px, ${(Math.cos(time * 83) * manh).toFixed(1)}px)` : '';
   }
 
   const dropsHere = () => (ctx.drops ?? []).filter((d) => d.scene === (ctx.map?.scene ?? 'wake'));

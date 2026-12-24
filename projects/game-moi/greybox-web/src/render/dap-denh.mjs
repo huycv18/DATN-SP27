@@ -21,6 +21,7 @@ export function createDapDenh(ctx, { calm }) {
   };
   return {
     hoSo: (ho) => hoSo.get(ho),
+    luat: (ma) => luat[ma],
     /**
      * Độ dời của một vật lúc này: { dy (u), xoay (radian), t (giờ riêng của vật) }.
      * nhanh: nhân nhịp. te: đang Tê liệt. mat: hướng mặt (độ) để nghiêng theo cú rẽ.

@@ -352,6 +352,47 @@ test('phế liệu rời bấm E là vào Cargo, đầy kg thì nằm nguyên', 
   assert.deepEqual(motPhan.drops[0].stack, { itemId: 'RES-101', qty: 1 });
 });
 
+test('giật lùi: mỗi súng một quãng, Rifle 3 giây không quá 0,9 u, giữ luồng thì không giật, chặn ở vách và sát hazard', () => {
+  const RecoilProfile = csv('RecoilProfile').map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v !== null && !Number.isNaN(Number(v)) ? Number(v) : v])));
+  const moi = (them = {}) => { const ctx = tao({ game: { equipment: { 'TOL-602': 1, 'TOL-603': 1 } }, ...them }); ctx.c1 = { ...C1, RecoilProfile }; return ctx; };
+  const lui = (o, them, giay = 1, nhan = {}) => {
+    const ctx = moi(them);
+    cam(ctx, o);
+    const { x, z } = ctx.player;
+    const mat = [];
+    for (let i = 0; i < giay * 50; i++) { chay(ctx, 1, { fire: i === 0, fireHeld: giay > 1, ...nhan }); mat.push(ctx.input.aimX); }
+    return { xa: x - ctx.player.x, z: ctx.player.z - z, ctx };
+  };
+  gan(lui(1).xa, 0.06, 0.02);
+  gan(lui(2).xa, 0.28, 0.03);
+  gan(lui(3).xa, 0.10, 0.02);
+  const lien = lui(3, {}, 3);
+  assert.ok(lien.xa > 0.5 && lien.xa <= 0.9, `Rifle 3 giây lùi ${lien.xa}`);
+  assert.ok(Math.abs(lien.z) < 1e-6);
+  // Đang giữ phím bay thì đẩy còn một nửa: so vận tốc ngay sau phát bắn.
+  const v = (moveX) => { const ctx = moi(); cam(ctx, 2); chay(ctx, 60, { moveX }); const truoc = ctx.player.vx; chay(ctx, 1, { moveX, fire: true }); return truoc - ctx.player.vx; };
+  assert.ok(v(1) < v(0) * 0.65 && v(1) > 0.5, `${v(1)} ${v(0)}`);
+  // Vách sau lưng.
+  const vach = lui(2, { map: { solids: [{ id: 't', shape: 'box', kind: 'Wreck', x: 98.55, z: 100, w: 2, d: 6, rotDeg: 0, h: 1 }] } });
+  assert.ok(vach.xa <= 0.06, `xuyên vách ${vach.xa}`);
+  // Dải hazard sát sau lưng: bỏ phần lùi. Ở xa thì vẫn lùi.
+  const dai = (x) => { const ctx = moi(); ctx.hazards = [{ id: 'h', startX: x, startZ: 90, endX: x, endZ: 110, width: 2 }]; cam(ctx, 2); chay(ctx, 50, { fire: true }); return 100 - ctx.player.x; };
+  gan(dai(98.2), 0, 1e-6);
+  assert.ok(dai(90) > 0.2);
+  // Giữ luồng: phát bám đầu giật một lần, các nhịp sau đứng yên.
+  const ctx = moi({ creatures: [con('eel', 103.5)] });
+  ctx.game.equipment['TOL-601'] = 2;
+  ctx.creatures[0].hp = 40;
+  cam(ctx, 1);
+  chay(ctx, 1, ban);
+  assert.equal(ctx.gear.beam.state, 'holding');
+  chay(ctx, 30, giu);
+  const { x } = ctx.player;
+  for (let i = 0; i < 3; i++) chay(ctx, 45, ban);
+  gan(ctx.player.x, x, 1e-6);
+  assert.equal(su(ctx, 'gear:shot').length, 1);
+});
+
 test('đồ rơi văng ra rồi đứng hẳn sau một giây, không vào vật cản', () => {
   const ctx = tao({ creatures: [con('moth')], map: { solids: [{ id: 't', shape: 'box', kind: 'Wreck', x: 103, z: 101.3, w: 6, d: 2, rotDeg: 0, h: 1 }] } });
   ctx.c1 = { ...C1, FloatRule: [{ FloatRuleID: 'DropSpeed', Value: 1.2 }, { FloatRuleID: 'DropDriftTime', Value: 1 }] };

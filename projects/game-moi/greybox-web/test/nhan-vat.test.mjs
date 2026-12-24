@@ -121,7 +121,7 @@ test('mỗi việc một dáng khác nhau, việc đọc đúng từ ctx, không
   ctx.tow.attachedId = 'POD'; ds.keo = dang(chay(0.5, { vx: 2 }), { vx: 2 }); ctx.tow.attachedId = null;
   ds.recall = dang(chay(0.5, { hold: { type: 'recall' } }));
   ds.hom = dang(chay(0.5, { hold: { type: 'node' } }));
-  ctx.gear.slots[2] = 'TOL-602'; ctx.gear.cooldown = 1; ds.stasis = dang(chay(0.02));
+  ctx.c1 = { RecoilProfile: [{ RecoilProfileID: 'TOL-602', BodyTiltDeg: 16, BodyTime: 0.4 }] }; nghe['gear:shot']({ id: 'TOL-602' }); ds.stasis = dang(chay(0.02));
   nghe['creature:hit']({ oxyLoss: 0 }); assert.ok(chay(0.02).dau > 1, 'đòn không mất Oxy thì không gập người');
   nghe['creature:hit']({ oxyLoss: 8, pushX: -5, pushZ: 0 }); ds.dau = dang(chay(0.06)); assert.ok(ds.dau.doiX < -0.02, 'bật theo hướng bị đẩy');
   const khop = ['nga', 'vaiP', 'vaiT', 'khuyuT', 'hongP', 'hongT', 'goiT', 'dang'];

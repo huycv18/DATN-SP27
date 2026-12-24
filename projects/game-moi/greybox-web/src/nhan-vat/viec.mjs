@@ -6,9 +6,10 @@ export function createViec(ctx) {
   const luc = { ban: -9, dau: -9, nhat: -9, dung: 0 }; // giờ vẽ của lần gần nhất
   let gio = 0;
   let day = { x: 0, z: 0 }; // hướng bị đẩy của đòn vừa trúng
-  let sung = null;
-  let cu = { hoi: 0, kg: 0, tay: null, choang: 0, vx: 0, vz: 0, time: null };
+  let sung = null; // dòng RecoilProfile của súng vừa bắn
+  let cu = { kg: 0, tay: null, choang: 0, vx: 0, vz: 0, time: null };
   const gia = { x: 0, z: 0 };
+  ctx.events?.on('gear:shot', ({ id } = {}) => { luc.ban = gio; sung = ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? null; });
   ctx.events?.on('creature:hit', (h = {}) => {
     if (!(h.oxyLoss > 0) || ctx.player?.invulnerable) return;
     luc.dau = gio;
@@ -21,8 +22,6 @@ export function createViec(ctx) {
     if (dt < 0) for (const k of Object.keys(luc)) luc[k] = k === 'dung' ? time : -9; // giờ quay về 0: chuyến mới
     const gear = cang ? null : ctx.gear;
     const ma = gear?.slots?.[gear.active] ?? null;
-    const hoi = gear?.cooldown ?? 0;
-    if (hoi > cu.hoi + 1e-6) { luc.ban = time; sung = ma; }
     const kg = cang ? 0 : ctx.cargo?.kg ?? 0;
     const tay = cang ? ctx.trade?.hand ?? null : null;
     if (kg > cu.kg + 1e-6 || (cang && tay !== cu.tay)) luc.nhat = time;
@@ -38,7 +37,7 @@ export function createViec(ctx) {
     const khoan = gear?.mining?.nodeId ? (CAT.has(ma) ? 'cat' : 'khoan') : null;
     const ranh = !giu && keoTia === null && !khoan && !pl.aiming && Math.hypot(pl.vx ?? 0, pl.vz ?? 0) < 0.3 && time - luc.ban > 1 && time - luc.dau > 1;
     if (!ranh) luc.dung = time;
-    cu = { hoi, kg, tay, choang, vx: pl.vx ?? 0, vz: pl.vz ?? 0, time };
+    cu = { kg, tay, choang, vx: pl.vx ?? 0, vz: pl.vz ?? 0, time };
     return {
       gia, giu, khoan, sung, day,
       tia: keoTia, // 0 đến 1 theo thanh bắt, null là không giữ con nào

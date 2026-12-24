@@ -20,6 +20,7 @@ function freshState() {
     self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(),
     pushTicks: 0, dashTicks: 0, cooldownTicks: 0, invulnTicks: 0, stunTicks: 0, hitStunTicks: 0, stuckTicks: 0, aimTicks: 0,
     hold: null, bottleLock: false, eLock: false, bottleHealed: 0, cargo: 0,
+    shot: null, // phát vừa bắn trong bước này, gear chạy trước player
     hits: [], touching: new Set(), zone: null, inCorridor: false, leftCorridor: false, warned: new Set(), started: false,
   };
 }
@@ -106,6 +107,7 @@ export function init(ctx) {
   ctx.events.on('creature:hit', (hit) => {
     if (ctx.game && ctx.trip.state === 'flying') states.get(ctx).hits.push({ ...hit, creature: true });
   });
+  ctx.events.on('gear:shot', (shot) => { states.get(ctx).shot = shot; });
   ctx.events.on('trip:reset', () => restart(ctx));
   ctx.events.on('map:loaded', () => restart(ctx));
   ctx.events.on('player:teleport', ({ x, z }) => {
@@ -148,6 +150,24 @@ function turnFace(me, want, turnSpeed, dt) {
   me.faceZ = Math.sin(a);
 }
 
+// Bắn thì bị đẩy ngược lại (đợt 26, phần E, RecoilProfile.csv): cộng vào vận tốc của người, độ hãm đang có tự kéo về.
+// Đang giữ phím bay thì đẩy nhẹ hơn. Đứng sát hazard mà lùi vào thì bỏ.
+function giatLui(ctx, state, p, moving) {
+  const { shot } = state;
+  state.shot = null;
+  const so = shot && ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === shot.id);
+  if (!so || state.dashTicks) return;
+  const v = so.PushSpeed * (moving ? so.MovingFactor : 1);
+  const xa = (v * v) / (2 * p.decel);
+  const me = ctx.player;
+  for (const h of hazardList(ctx)) {
+    if (h.startX === undefined) continue;
+    const sau = stripDistance(h, me.x - shot.dirX * xa, me.z - shot.dirZ * xa) - p.radius;
+    if (sau < so.HazardMargin && sau < stripDistance(h, me.x, me.z) - p.radius) return;
+  }
+  state.self = { x: state.self.x - shot.dirX * v, z: state.self.z - shot.dirZ * v };
+}
+
 // Bước 3: vận tốc, di chuyển, va chạm.
 function move(ctx, state, p, dt, stunned) {
   const me = ctx.player;
@@ -163,6 +183,8 @@ function move(ctx, state, p, dt, stunned) {
   const aim = state.aimTicks ? aimDirection(ctx) : null;
   me.aiming = !!aim;
   turnFace(me, aim || (moving ? clampLength(keys, 1) : null), p.turnSpeed, dt);
+
+  giatLui(ctx, state, p, moving);
 
   // Dash: Oxy phải lớn hơn chi phí, hồi tính từ đầu cú Dash.
   let dashCost = 0;

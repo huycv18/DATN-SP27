@@ -10,3 +10,4 @@ StasisPeriod,2,PROPOSED,Tê liệt: nhân chu kỳ
 StasisSpin,10,PROPOSED,Tê liệt: độ mỗi giây
 DropSpeed,1.2,PROPOSED,Đồ vừa rơi văng ra (u/s). Đổi mô phỏng
 DropDriftTime,1,PROPOSED,Giây tới khi đồ rơi dừng hẳn. Đổi mô phỏng
+HitShiftTime,0.15,PROPOSED,Con trúng đạn xê theo hướng bắn (HitShift ở FloatProfile) rồi trả lại trong chừng này giây

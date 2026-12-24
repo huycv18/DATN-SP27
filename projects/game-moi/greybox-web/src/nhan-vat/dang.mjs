@@ -109,8 +109,13 @@ export function congXung(goc, pl, viec, time) {
   const lui = (xa) => { d.doiX -= Math.sin(d.goc) * xa; d.doiZ -= Math.cos(d.goc) * xa; };
   if (viec.khoan === 'khoan') { d.run += Math.sin(time * 60) * 0.02; lui(Math.sin(time * 47) * 0.008); }
   if (viec.tia > 0) d.run += Math.sin(time * 40) * 0.03 * viec.tia;
-  if (viec.sung === 'TOL-603' && viec.ban < 0.12) { const e = 1 - viec.ban / 0.12; lui(0.05 * e); d.vaiP -= 0.15 * e; ngaThem(d, Math.PI, 0.06 * e); }
-  if (viec.sung === 'TOL-602' && viec.ban < 0.45) { const e = (1 - viec.ban / 0.45) ** 2; lui(0.14 * e); d.vaiP -= 0.6 * e; d.khuyuP -= 0.3 * e; ngaThem(d, Math.PI, 0.5 * e); }
+  if (viec.sung && viec.ban < viec.sung.BodyTime) { // thân ngả ra sau, tay co lại theo súng. Người lùi thật nằm ở mô phỏng
+    const e = 1 - viec.ban / viec.sung.BodyTime;
+    const nga = ((viec.sung.BodyTiltDeg * Math.PI) / 180) * e;
+    ngaThem(d, Math.PI, nga);
+    d.vaiP -= nga * 1.2;
+    d.khuyuP -= nga * 1.6;
+  }
   if (viec.dau >= 0 && viec.dau < 0.25) { // gập bụng, bật theo hướng đòn đẩy
     const e = Math.sin(Math.PI * Math.min(1, 0.25 + (0.75 * viec.dau) / 0.25));
     for (const s of ['P', 'T']) { d[`hong${s}`] -= 1.1 * e; d[`goi${s}`] += 0.7 * e; d[`vai${s}`] -= 0.6 * e; }
