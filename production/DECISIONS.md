@@ -62,3 +62,10 @@ Lead: "Đưa Phiên GPT lên Art Lead quản lý" (nói ở phiên Tech Lead).
 ## 2026-12-24 - Skill nằm trong repo
 
 Lead: "tổng hợp các skill dùng trong dự án này vào dự án này". Chép `gpt-bridge`, `tach-nen-icon`, `vietnamese-hmr`, `iartgame` từ plugin vào `.claude/skills/`, để đổi máy hoặc tài khoản vẫn dùng được. Bảng nguồn: `.claude/skills/README.md`.
+
+## 2026-12-25: Về nhịp làm việc bình thường
+
+- Lead: "Oke giờ thì bước vào giai đoạn làm việc bình thường để tránh việc tiêu thụ quá nhiều ram". Thay cách chạy dồn đêm 24 rạng 25/12.
+- Cùng lúc chỉ một phiên Art và một phiên Dev, cộng GDM. Vai gd-* gọi khi có việc, xong thì nghỉ. GPT tối đa hai lượt cùng lúc. Test và lệnh nặng chạy lần lượt.
+- Lý do: đo lúc 03:05 ngày 25/12, mỗi phiên mở tốn khoảng 1 GB, máy 16 GB. Bộ test từng rớt vì hết RAM.
+- Báo Lead theo mốc: xong một vùng, một phòng, hoặc đăng một bản.
