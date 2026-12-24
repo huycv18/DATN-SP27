@@ -1,5 +1,5 @@
 """Cai dat ban 3, khung net phan (ART-87). python -X utf8 -I dung_v3.py        -> cai-dat-v3-khung-phan.png (nen tam)
-                                           python -X utf8 -I dung_v3.py gen/x.png -> nen-lien-lac-iso.png, cai-dat-v4.png, cai-dat-cac-the-v4.png"""
+                                           python -X utf8 -I dung_v3.py gen/x.png -> nen-lien-lac-iso.png, cai-dat-v5.png, cai-dat-cac-the-v5.png"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ CAM, DEM, KHUNG, MO, NGA, TAT, THE, H, W = cd.CAM, cd.DEM, cd.KHUNG, cd.MO, cd.N
 font, hang_phim, tam_giac, tuong_phan = cd.font, cd.hang_phim, cd.tam_giac, cd.tuong_phan
 
 TAM = O.parents[1] / "16-concept-art-v2/tram/05-cat-mai-da-sua.png"
-PHONG = 1.35  # phong to do dac trong nen
+PHONG = 1.5  # phong to do dac trong nen
 rng = np.random.default_rng(1)
 
 
@@ -156,14 +156,14 @@ if __name__ == "__main__":
         rong, cao = round(W / PHONG), round(H / PHONG)
         goc = goc.crop(((W - rong) // 2, (H - cao) // 2, (W + rong) // 2, (H + cao) // 2)).resize((W, H), Image.LANCZOS)
         nen = toi(goc, .55)
-        man(nen, "Hình ảnh").save(O / "cai-dat-v4.png")
+        man(nen, "Hình ảnh").save(O / "cai-dat-v5.png")
         to = Image.new("RGB", (1920, 1704), (58, 60, 82))
         d = ImageDraw.Draw(to)
         for i, t in enumerate(THE):
             x, y = 12 + i % 2 * 954, i // 2 * 568
             d.text((x, y + 20), f"Thẻ {t}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
             to.paste(man(nen, t).resize((942, 530), Image.LANCZOS), (x, y + 38))
-        to.save(O / "cai-dat-cac-the-v4.png")
+        to.save(O / "cai-dat-cac-the-v5.png")
     else:
         a = Image.open(TAM).convert("RGB")
         s = a.width / 750

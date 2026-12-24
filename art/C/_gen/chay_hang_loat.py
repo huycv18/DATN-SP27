@@ -30,6 +30,7 @@ VIEC = [
     ("n1", B, B / "n1.txt", [GOC, STYLE, T1], False, T1),
     ("n2", B, B / "n2.txt", [GOC, STYLE, T1], False, T1),
     ("n3", B, B / "n3.txt", [GOC, STYLE, T1], False, T1),
+    ("menu-kho", U / "menu-chinh/gen", U / "menu-chinh/gen/prompt-kho.txt", [B.parent / "ref/style.webp", U / "menu-chinh/gen/ref-driftmoth.png"], False, None),
     ("t3-sua", B, B / "t3-sua.txt", [B / "t3-1.png"], True, None),
     ("n1-sua", B, B / "n1-sua.txt", [B / "n1-1.png"], True, None),
     poster(2, "ref-linh.png"), poster(4, "ref-eel.png"), poster(6, "ref-daskel.png"),
