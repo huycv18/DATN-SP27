@@ -21,9 +21,9 @@ NHOM = [
     ]),
     ("quai", "Quái", [
         ("rong", "Driftmoth", "Lúc chết hai cánh chập vào nhau, nằm nghiêng, không vỡ vụn.", D + "trang-thai-driftmoth-v3.png"),
-        ("rong", "Sting Krill", "Lao ra màu đỏ. Lúc chết thân cong ôm nhẹ.", D + "trang-thai-sting-krill-v2.png"),
+        ("rong", "Sting Krill", "Lao ra màu vàng. Lúc chết thân cong ôm nhẹ.", D + "trang-thai-sting-krill-v3.png"),
         ("rong", "Skitter Ray (tạm chốt)", "Không ra đòn. Viền sáng mảnh để nổi trên trời tối.", D + "trang-thai-skitter-ray-v3.png"),
-        ("rong", "Arc Eel", "Phóng điện màu tím, quấn từng vòng như lò xo. Lúc tê liệt thân uốn sóng.", D + "trang-thai-arc-eel-v2.png"),
+        ("rong", "Arc Eel", "Phóng điện màu đỏ, lao cắn màu vàng, quấn từng vòng như lò xo. Lúc tê liệt thân uốn sóng.", D + "trang-thai-arc-eel-v3.png"),
         ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]

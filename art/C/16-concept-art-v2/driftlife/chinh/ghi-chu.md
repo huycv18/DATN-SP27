@@ -186,3 +186,12 @@ Toàn bộ bằng code, không sinh ảnh.
 
 - Khung: hai dáng rũ Rạn, Nặng từ `khung_tt.py`. Ảnh: `tt-{moth,ray,eel}-v1-1.png` (1 lượt mỗi con), `tt-krill-v2-1.png` (2 lượt, lượt 1 vỡ nhầm ở cánh và có nét như tia chớp). `thuong_tich_v3.py` cắt, làm xỉn và ghép, thêm hàng tô đen.
 - Còn lỗi: ở cỡ thật lỗ thủng của Ray, Driftmoth và mảng mai vỡ của Krill rất nhỏ. Càng gãy lủng lẳng mức Rạn của Krill đọc hơi giống càng duỗi xuống.
+
+## Đổi màu đòn theo bên main - 2026-12-24
+
+`trang-thai-{sting-krill,arc-eel}-v3.png`, bản v2 giữ nguyên. Chỉ tô lại bằng code (`mau_don_v3.py`). Vàng `#E5A62E`, đỏ `#E0483C` (`luat-style-sinh-vat.md`).
+
+- Sting Krill lao chích sang vàng. Arc Eel phóng điện sang đỏ.
+- Cần xem: Arc Eel Lao cắn (thẳng 5 u, đòn hẹp) đã đổi sang vàng. Hai tờ v3 duyệt 2026-12-24.
+- Driftmoth, Skitter Ray không có ô nào dùng màu đòn.
+- `luat-style-sinh-vat.md` dòng 54, 75 còn ghi Sting Krill chuyển đỏ khi tấn công.
