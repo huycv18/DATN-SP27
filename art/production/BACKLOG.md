@@ -9,6 +9,18 @@ Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` /
 
 **Đang dở 2026-12-24**, đề bài ở mục cuối `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`, làm khi hạn mức hồi (13:20), theo thứ tự: (1) Niamh thu đầu về 1/10. (2) Skitter Ray, mức thương tích bản 3, đổi nhãn duyệt cho Việt và Driftmoth. (3) Bốn góc và biểu cảm của Việt, Niamh theo hình mới. (4) Mở Daskel, Maro. (5) Tờ so cỡ chung.
 
+**Yêu cầu bên main cho nhánh art, đợt 2** (người dùng chuyển tin 2026-12-24, đã gộp main ở `3131650`). Không đổi tên file cũ, chỉ sửa `nhan-vat/`, `nguoi/`, `driftlife/`:
+
+| Việc | Tình trạng |
+|---|---|
+| Niamh, ô "Bình thường" mày hơi nhíu, mắt nhìn xuống, theo `nhan-vat/ref/dau-niamh-tram.png` | Chưa làm. Thay chốt "Giữ mày ngang" cũ |
+| Skitter Ray nổi hơn trên trời tối, giữ `#6B9AD4` | Chưa làm, gộp vào lượt sửa buổi chiều |
+| Driftmoth, Sting Krill đọc được mắt và râu ở 40 đến 55 px | Chưa làm |
+| Vết nứt che mắt ở Skitter Ray, Sting Krill | Bỏ vết nứt, thay bằng thương tích bản 3 |
+| Scrapmaw: neo rạn khác neo nguyên, miệng pha 2 không nhỏ đi | Chưa làm |
+| Ingrid: đai công cụ, kính che trán. Linh: đủ "05-A" ở góc 3/4 | Đã có ở bản chốt mới, chờ bên main duyệt |
+| Thử nhân vật và Driftlife trên map mới `map-ngoai/` | Chưa làm. Sting Krill chìm nền xử lý ở bước này |
+
 **Kết luận:** GDD đổi theo gói bàn giao 22/12 làm 2 nhóm concept đã duyệt phải vẽ lại (dụng cụ, mặt bằng Ember) và 2 nhóm phải sửa một phần (vỏ Ember, Scrapmaw). Camera isometric đã được Lead chốt 2026-12-20, nên SF1 đến SF3 hết vướng camera. Chưa có asset sản xuất nào trên 101 dòng MVP.
 
 ## 1. Concept đã duyệt 2026-12-02, soi lại với GDD ngày 2026-12-23
