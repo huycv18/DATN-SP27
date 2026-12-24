@@ -5,7 +5,12 @@ P_ = lambda x, y, z=0.: B.P_(x, y, z)
 TUONG = {"dat": ((150, 104, 104), (118, 80, 92), (80, 56, 78)), "xam": ((120, 128, 132), (92, 100, 116), (62, 68, 94)), "tim": ((132, 110, 146), (102, 84, 124), (70, 58, 96)), "lam": ((104, 118, 152), (80, 92, 130), (54, 62, 98)), "hong": ((158, 122, 128), (126, 94, 112), (86, 64, 90)), "nau": ((132, 116, 112), (104, 90, 98), (70, 60, 80))}
 VAI_G = ((186, 176, 178), (150, 140, 160), (104, 98, 134)); GO_ = ((136, 98, 84), (108, 76, 76), (74, 52, 68)); BANG_ = ((176, 192, 216), (128, 146, 186), (84, 98, 146)); DA_L = ((74, 78, 108), (56, 58, 90), (38, 40, 70)); CAP_ = ((78, 76, 110), (58, 56, 90), (40, 38, 68))
 
-@mon("DEC-002_khoang-xe-doi", U=108, base=dict(w=10, d=6.4), dung="Khoang dân cư xẻ đôi, hai tầng sáu buồng", net=.026, sau=11, hat=(.03, .018))
+def gop(p, x0, x1, y0, y1, z0, z1, f):
+    """Chỉ tính các khối trong một buồng cho những điểm ở gần buồng đó, chỗ khác dùng khoảng cách tới hộp bao."""
+    d = np.maximum(hx(p, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, .0), 0); g = np.flatnonzero(d < .25); o = []
+    for t, c, v in f(p[g] if len(g) else p[:1]): a = d + .1; a[g] = v[:len(g)]; o.append((t, c, a))
+    return o
+@mon("DEC-002_khoang-xe-doi", U=84, base=dict(w=10, d=6.4), dung="Khoang dân cư xẻ đôi, hai tầng sáu buồng", net=.026, sau=11, hat=(.03, .018))
 def khoang_xe_doi():
     XV, H1 = (-4.9, -1.6, 1.8, 4.9), 2.3; TB = (("dat", "xam", "tim"), ("lam", "nau", "hong"))
     def rang(x, y, b): return .16 * np.sin(x * 5.1 + b) + .1 * np.sin(x * 11.3 + y * 7 + 2 * b)
@@ -15,35 +20,33 @@ def khoang_xe_doi():
         x, y, z = p @ X_, p @ Y_, p[:, 2]; o = []
         o.append(("san0", "san", np.maximum(hx(p, 0, 0, .1, 10, 6.4, .22, .02), -(y + 3.0 + rang(x, 0, 1.)) * .8))); o.append(("san1", "san", np.maximum(hx(p, 0, 1.7, H1 + .1, 10, 3.2, .2, .02), -(y - .32 + rang(x, 0, 3.)) * .8)))
         cao = lambda b: 4.75 - .2 * np.sin(x * 2.3 + b) - .16 * np.sin(x * 6.7 + y * 5)
-        o.append(("t_bac", "tuong", np.maximum(hx(p, 0, 3.2, 2.4, 10, .14, 5, .01), (z - cao(0)) * .8))); o.append(("t_dong", "tuong", np.maximum(np.maximum(hx(p, 4.95, 0, 2.4, .14, 6.4, 5, .01), (z - cao(2)) * .8), np.maximum(z - H1 - .15, -(y - .5)) * .6 - 0 if False else (np.minimum(z - (1.7 + .1 * np.sin(y * 7)), -(y - .5)) * .7))))
+        o.append(("t_bac", "tuong", np.maximum(hx(p, 0, 3.2, 2.4, 10, .14, 5, .01), (z - cao(0)) * .8))); o.append(("t_dong", "tuong", np.maximum(np.maximum(hx(p, 4.95, 0, 2.4, .14, 6.4, 5, .01), (z - cao(2)) * .8), np.minimum(z - (1.7 + .1 * np.sin(y * 7)), -(y - .5)) * .7)))
         for i, a in enumerate(XV[1:3]): o.append((f"v{i}", "tuong", np.minimum(np.maximum(hx(p, a, .1, 1.2, .1, 6.0, 2.2, .01), (z - (2.2 - np.clip(-.3 - y, 0, 3) * .62 - .09 * np.sin(y * 9))) * .75), np.maximum(hx(p, a, 1.8, 3.6, .1, 2.8, 2.4, .01), (z - (4.5 - np.clip(1.6 - y, 0, 3) * .8 - .1 * np.sin(y * 8 + 1))) * .75))))
         o.append(("t_tay", "tuong", np.minimum(np.maximum(hx(p, -4.95, .4, .8, .14, 5.6, 1.4, .01), (z - (.75 + .1 * np.sin(y * 6))) * .8), np.maximum(hx(p, -4.95, 1.9, 3.1, .14, 2.6, 1.6, .01), (z - (3.05 + .1 * np.sin(y * 7))) * .8))))
-        # tầng dưới: bàn ăn, bếp, giường tầng
-        o += [("ban", "go", nhieu_([hx(p, -3.3, -1.5, .78, 1.5, .84, .07)] + [oz(p, -3.3 + a, -1.5 + b, .2, .78, .035) for a in (-.6, .6) for b in (-.3, .3)])), ("dia", "goi", nhieu_([oz(p, -3.3 + a, -1.5 + b, .81, .84, .13) for a, b in ((-.42, -.18), (.0, .2), (.45, -.16))] + [oz(p, -3.0, -1.5, .81, .98, .05), oz(p, -3.55, -1.36, .81, .94, .045)])), ("ghe", "khung_", nhieu_([gh(p, -4.3, -1.5, .2, -1), gh(p, -3.3, -2.4, .2), gh(p, -2.3, -1.5, .2), gh(p, -3.4, -.5, .2)])), ("tham", "chan", hx(p, -3.3, -1.5, .22, 2.2, 1.7, .03))]
-        o += [("bep", "khung_", nhieu_([hx(p, .1, .55, .62, 2.6, .6, .84), hx(p, 1.3, -.6, .62, .6, 1.6, .84)])), ("matbep", "goi", nhieu_([hx(p, .1, .55, 1.06, 2.7, .66, .06), hx(p, 1.3, -.6, 1.06, .66, 1.66, .06)])), ("noi", "sat", nhieu_([oz(p, -.6, .5, 1.09, 1.3, .16), oz(p, -.1, .55, 1.09, 1.2, .13), oz(p, 1.3, -.9, 1.09, 1.36, .1)])), ("tulanh", "goi", hx(p, -1.2, .6, 1.0, .6, .62, 1.6, .04)), ("thung", "go", nhieu_([hx(p, -.5, -1.6, .42, .5, .5, .44), hx(p, .1, -2.0, .34, .4, .4, .28)]))]
-        o += giuong(p, 4.3, -.1, .2) + [("ban2", "go", nhieu_([hx(p, 2.4, .1, .72, .7, 1.1, .06), hx(p, 2.4, .1, .46, .6, 1.0, .5)])), ("vali", "chan", hx(p, 3.1, -1.9, .42, .56, .24, .42, .05)), ("tham2", "tham", hx(p, 3.2, -1.3, .22, 1.8, 1.4, .03))]
-        # tầng trên: buồng ngủ, kho áo, buồng trẻ
-        k = H1 + .2; o += [("giuong2", "go", hx(p, -4.0, 2.2, k + .2, 1.5, 1.7, .26)), ("nem2", "vai", hx(p, -4.0, 2.2, k + .4, 1.4, 1.6, .18, .06)), ("chan2", "chan", hx(p, -4.0, 1.9, k + .44, 1.46, 1.0, .18, .06)), ("goi2", "goi", nhieu_([hx(p, -4.35, 2.8, k + .54, .5, .3, .13, .05), hx(p, -3.65, 2.8, k + .54, .5, .3, .13, .05)])), ("ke", "go", np.maximum(hx(p, -2.1, 2.86, k + .8, .8, .4, 1.6), -nhieu_([hx(p, -2.1, 2.7, k + .32 + .5 * i, .7, .5, .4) for i in range(3)]))), ("sach", "chan", nhieu_([hx(p, -2.36 + .1 * j, 2.86, k + .26 + .5 * i, .07, .22, .26 - .05 * (j % 3)) for i in range(3) for j in range(5)]))]
-        o += [("tu", "khung_", nhieu_([hx(p, -1.0 + .62 * i, 2.8, k + .8, .58, .56, 1.6) for i in range(4)])), ("ao", "tham", nhieu_([hx(p, .1, 1.7, k + .12, .5, .34, .16, .06), hx(p, -.7, 1.5, k + .1, .4, .3, .12, .05)]))]
-        o += [(t + "3", c, d) for t, c, d in giuong(p, 4.25, 2.1, k, 1)] + [("banhoc", "go", nhieu_([hx(p, 2.5, 2.7, k + .55, 1.0, .5, .06)] + [oz(p, 2.5 + a, 2.7 + b, k, k + .55, .03) for a in (-.44, .44) for b in (-.2, .2)])), ("ghe3", "khung_", gh(p, 2.5, 2.05, k)), ("bong", "chan", cau(p, P_(3.3, 1.3, k + .16), .16))]
-        o += [("day", "sat", nhieu_([oz(p, -3.3, -1.5, 1.9, 2.35, .012) + 9 * (y > 0), oz(p, -3.0, 2.0, k + 1.5, k + 2.1, .012)])), ("chup", "khung_", loe(p, P_(-3.3, -1.5, 1.72), P_(-3.3, -1.5, 1.94), .24, .07)), ("den", "den", cau(p, P_(-3.3, -1.5, 1.72), .1)), ("den2", "den", nhieu_([cau(p, P_(-3.05, 2.86, k + .9), .1), cau(p, P_(2.2, 2.75, k + .74), .09)])), ("cotden", "sat", nhieu_([oz(p, -3.05, 2.86, k, k + .84, .025), oz(p, 2.2, 2.75, k + .56, k + .7, .02)]))]
+        k = H1 + .2
+        o += gop(p, -4.9, -1.7, -3.0, .1, .2, 2.4, lambda p: [("ban", "go", nhieu_([hx(p, -3.3, -1.5, .78, 1.5, .84, .07)] + [oz(p, -3.3 + a, -1.5 + b, .2, .78, .035) for a in (-.6, .6) for b in (-.3, .3)])), ("dia", "goi", nhieu_([oz(p, -3.3 + a, -1.5 + b, .81, .84, .13) for a, b in ((-.42, -.18), (.0, .2), (.45, -.16))] + [oz(p, -3.0, -1.5, .81, .98, .05), oz(p, -3.55, -1.36, .81, .94, .045)])), ("ghe", "khung_", nhieu_([gh(p, -4.3, -1.5, .2, -1), gh(p, -3.3, -2.4, .2), gh(p, -2.3, -1.5, .2), gh(p, -3.4, -.5, .2)])), ("tham", "chan", hx(p, -3.3, -1.5, .22, 2.2, 1.7, .03)), ("day", "sat", oz(p, -3.3, -1.5, 1.9, 2.35, .012)), ("chup", "khung_", loe(p, P_(-3.3, -1.5, 1.72), P_(-3.3, -1.5, 1.94), .24, .07)), ("den", "den", cau(p, P_(-3.3, -1.5, 1.72), .1))])
+        o += gop(p, -1.6, 1.8, -2.4, 1.0, .2, 1.9, lambda p: [("bep", "khung_", nhieu_([hx(p, .1, .55, .62, 2.6, .6, .84), hx(p, 1.3, -.6, .62, .6, 1.6, .84)])), ("matbep", "goi", nhieu_([hx(p, .1, .55, 1.06, 2.7, .66, .06), hx(p, 1.3, -.6, 1.06, .66, 1.66, .06)])), ("noi", "sat", nhieu_([oz(p, -.6, .5, 1.09, 1.3, .16), oz(p, -.1, .55, 1.09, 1.2, .13), oz(p, 1.3, -.9, 1.09, 1.36, .1)])), ("tulanh", "goi", hx(p, -1.2, .6, 1.0, .6, .62, 1.6, .04)), ("thung", "go", nhieu_([hx(p, -.5, -1.6, .42, .5, .5, .44), hx(p, .1, -2.0, .34, .4, .4, .28)]))])
+        o += gop(p, 1.9, 4.9, -2.1, .8, .2, 1.7, lambda p: giuong(p, 4.3, -.1, .2) + [("ban2", "go", nhieu_([hx(p, 2.4, .1, .72, .7, 1.1, .06), hx(p, 2.4, .1, .46, .6, 1.0, .5)])), ("vali", "chan", hx(p, 3.1, -1.9, .42, .56, .24, .42, .05)), ("tham2", "tham", hx(p, 3.2, -1.3, .22, 1.8, 1.4, .03))])
+        o += gop(p, -4.8, -1.6, 1.3, 3.1, k, k + 1.7, lambda p: [("giuong2", "go", hx(p, -4.0, 2.2, k + .2, 1.5, 1.7, .26)), ("nem2", "vai", hx(p, -4.0, 2.2, k + .4, 1.4, 1.6, .18, .06)), ("chan2", "chan", hx(p, -4.0, 1.9, k + .44, 1.46, 1.0, .18, .06)), ("goi2", "goi", nhieu_([hx(p, -4.35, 2.8, k + .54, .5, .3, .13, .05), hx(p, -3.65, 2.8, k + .54, .5, .3, .13, .05)])), ("ke", "go", np.maximum(hx(p, -2.1, 2.86, k + .8, .8, .4, 1.6), -nhieu_([hx(p, -2.1, 2.7, k + .32 + .5 * i, .7, .5, .4) for i in range(3)]))), ("sach", "chan", nhieu_([hx(p, -2.36 + .1 * j, 2.86, k + .26 + .5 * i, .07, .22, .26 - .05 * (j % 3)) for i in range(3) for j in range(5)])), ("cotden", "sat", oz(p, -3.05, 2.86, k, k + .84, .025)), ("den2", "den", cau(p, P_(-3.05, 2.86, k + .9), .1))])
+        o += gop(p, -1.4, 1.2, 1.2, 3.1, k, k + 1.6, lambda p: [("tu", "khung_", nhieu_([hx(p, -1.0 + .62 * i, 2.8, k + .8, .58, .56, 1.6) for i in range(4)])), ("ao", "tham", nhieu_([hx(p, .1, 1.7, k + .12, .5, .34, .16, .06), hx(p, -.7, 1.5, k + .1, .4, .3, .12, .05)]))])
+        o += gop(p, 1.9, 4.9, 1.1, 3.1, k, k + 1.0, lambda p: [(t + "3", c, d) for t, c, d in giuong(p, 4.25, 2.1, k, 1)] + [("banhoc", "go", nhieu_([hx(p, 2.5, 2.7, k + .55, 1.0, .5, .06)] + [oz(p, 2.5 + a, 2.7 + b, k, k + .55, .03) for a in (-.44, .44) for b in (-.2, .2)])), ("ghe3", "khung_", gh(p, 2.5, 2.05, k)), ("bong", "chan", cau(p, P_(3.3, 1.3, k + .16), .16)), ("den3", "den", cau(p, P_(2.2, 2.75, k + .74), .09))])
         return o + [("thep", "sat", nhieu_([thanh(p, P_(a, -3.05, .1), P_(a + .1, -3.5, .02), .035) for a in (-4, -2.7, -1.1, .6, 2.2, 3.9)] + [thanh(p, P_(a, .4, H1 + .1), P_(a + .06, -.05, H1 - .02), .03) for a in (-4.3, -2.4, -.4, 1.2, 3.1, 4.5)]))]
     def son(H):
-        x, y, z = toa(H); den(H, "den", "den2"); m = H.la("t_bac", "t_dong", "v0", "v1", "t_tay"); cot = np.where(x + np.where(np.abs(H.N @ X_) > .7, -.1 * np.sign(H.N @ X_) * -1, 0) < XV[1], 0, np.where(x + np.where(np.abs(H.N @ X_) > .7, .1 * np.sign(H.N @ X_), 0) < XV[2], 1, 2))
+        x, y, z = toa(H); den(H, "den", "den2", "den3"); m = H.la("t_bac", "t_dong", "v0", "v1", "t_tay"); cot = np.where(x + np.where(np.abs(H.N @ X_) > .7, -.1 * np.sign(H.N @ X_) * -1, 0) < XV[1], 0, np.where(x + np.where(np.abs(H.N @ X_) > .7, .1 * np.sign(H.N @ X_), 0) < XV[2], 1, 2))
         for t in (0, 1):
             for c in (0, 1, 2): q = m & ((z > H1 + .1) == bool(t)) & (cot == c) & (H.N[:, 2] < .6); H.mau[q] = np.array(TUONG[TB[t][c]], float)[H.bac[q]]
         H.mau[m & (H.N[:, 2] > .6)] = (160, 150, 170); s = H.la("san0", "san1") & len_(H); H.ve(s, np.abs(np.mod(y, .4) - .2), .005); H.ve(m & (H.N[:, 2] < .6), np.abs(np.mod(z - .2, 2.4) - .16), .007)      # ván sàn, chân tường
         w = H.la("t_bac")
         for a, b, r_, h in ((-3.6, 1.55, .3, .22), (.2, 1.7, .34, .2), (3.0, 1.6, .22, .28), (-3.9, 3.85, .26, .2), (3.6, 3.8, .3, .22)): k = np.maximum(np.abs(x - a) - r_, np.abs(z - b) - h); H.mau[w & (k < 0)] = np.array((168, 158, 172)) if a > 0 else np.array((96, 104, 146)); H.ve(w, np.abs(k), .014)      # khung tranh, ô cửa
         H.ve(H.la("tu") & phai_(H), np.abs(np.mod(x + 1.29, .62)), .012); H.ve(H.la("bep") & phai_(H), np.abs(np.mod(x, .65)), .008); H.ve(H.la("chan", "chan2", "tham"), np.abs(np.mod(x + y, .34) - .17), .004); H.ve(H.la("tulanh") & (H.N[:, 2] < .5), np.abs(z - 1.25), .01)
-    return canh, {"san": SAT, "tuong": TUONG["xam"], "go": GO_, "vai": VAI_G, "chan": TUONG["dat"], "goi": ((206, 198, 200), (168, 160, 176), (118, 112, 146)), "khung_": TUONG["nau"], "sat": SAT, "tham": TUONG["lam"], "den": DEN_}, (-6.6, 6.6, -3.6, 6.6), son
+    return canh, {"san": SAT, "tuong": TUONG["xam"], "go": GO_, "vai": VAI_G, "chan": TUONG["dat"], "goi": ((206, 198, 200), (168, 160, 176), (118, 112, 146)), "khung_": TUONG["nau"], "sat": SAT, "tham": TUONG["lam"], "den": DEN_}, (-7.0, 7.0, -4.4, 7.3), son
 
 @mon("DEC-003_suon-cong", U=108, base=dict(w=8, d=4), dung="Bốn xương sườn cong chung một sống", net=.03, sau=9)
 def suon_cong():
     def cung(p, x, r, g0, g1): q = p - P_(x, 0, .3); a, b = q @ Y_, q[:, 2]; g = np.arctan2(b, a); d = np.maximum(np.abs(np.hypot(a, b) - r) - .16, np.abs(q @ X_) - .2); t = np.clip(g, g0, g1); return np.maximum(d, np.where((g > g0) & (g < g1), -9, np.minimum(np.abs(g - g0), np.abs(g - g1)) * r))
-    def canh(p): return [("song", "sat", nhieu_([hx(p, 0, -2.0, .3, 8, .5, .4, .05), hx(p, 0, -2.0, .56, 8, .74, .1, .03)]))] + [(f"s{i}", "vo", cung(p, x, 2.0, -3.1 if False else .5 + .22 * (i % 2), 3.14) * .9) for i, x in enumerate((-3.1, -1.05, 1.0, 3.05))] + [("giang", "sat", nhieu_([thanh(p, P_(-3.1, 2 * cos(g), .3 + 2 * sin(g)), P_(3.05 if g > 1.8 else 1.0, 2 * cos(g), .3 + 2 * sin(g)), .06) for g in (1.4, 2.3)]))]
+    def canh(p): return [("song", "sat", nhieu_([hx(p, 0, -2.0, .3, 8, .5, .4, .05), hx(p, 0, -2.0, .56, 8, .74, .1, .03)]))] + [(f"s{i}", "vo", cung(p, x, 2.0, .5 + .22 * (i % 2), 3.14) * .9) for i, x in enumerate((-3.1, -1.05, 1.0, 3.05))] + [("giang", "sat", nhieu_([thanh(p, P_(-3.1, 2 * cos(g), .3 + 2 * sin(g)), P_(3.05 if g > 1.8 else 1.0, 2 * cos(g), .3 + 2 * sin(g)), .06) for g in (1.4, 2.3)]))]
     def son(H): x, y, z = toa(H); g = np.arctan2(z - .3, y); m = np.zeros(len(x), bool); [m.__ior__(H.la(f"s{i}")) for i in range(4)]; H.ve(m, np.abs(np.mod(g, .3) - .15) * 2, .01); H.ve(H.la("song"), np.abs(np.mod(x, 1.) - .5), .01)
-    return canh, {"sat": SAT, "vo": VO_L}, (-5.2, 5.2, -2.6, 4.6), son
+    return canh, {"sat": SAT, "vo": VO_L}, (-5.4, 5.4, -3.6, 4.6), son
 
 @mon("DEC-010_ang-ten", U=108, base=dict(r=.4), dung="Cột ăng ten giàn ba chân, đầu gãy gập", net=.022, sau=6)
 def ang_ten():
@@ -62,7 +65,7 @@ def gian_pin():
 def ong_lon(bang=False):
     def canh(p):
         x, y, z = p @ X_, p @ Y_, p[:, 2]; g = np.arctan2(z - .5, y); d = ox(p, 0, 0, .5, .46, 4.2); o = [("ong", "vo", np.maximum(np.maximum(d, -(np.hypot(y, z - .5) - .38)), -(x + 1.75 + .16 * np.sin(g * 3) + .1 * np.sin(g * 7 + 1)) * .8)), ("dai", "gach", nhieu_([np.maximum(ox(p, a, 0, .5, .53, .2), -(np.hypot(y, z - .5) - .44)) for a in (-.9, .5, 1.7)])), ("long", "toi", ox(p, 1.9, 0, .5, .4, .1)), ("bich", "sat", nhieu_([hx(p, a, -.5, .5, .16, .1, .16) for a in (-.9, .5, 1.7)]))]
-        return o + ([("bang", "bang", nhieu_([np.linalg.norm((p - P_(a, b, c)) * (1, 1, k), axis=1) - r for a, b, c, r, k in ((-1.3, -.2, .86, .34, 1.6), (-.3, -.3, .84, .4, 1.8), (1.0, -.2, .9, .36, 1.7), (.2, -.5, .3, .2, .5), (-1.2, -.5, .3, .18, .45), (1.3, -.5, .28, .16, .4))]))] if bang else [])
+        return o + ([("bang", "bang", nhieu_([elip(p @ T_.T, v3(a, b, c), r, (.55, 1, 1.5)) for a, b, c, r in ((-1.2, -.16, .84, .34), (.1, -.2, .8, .4), (1.2, -.12, .86, .3), (.5, .1, .9, .3))] + [elip(p, P_(a, -.46, .34), .1, (1, 1, .32)) for a, h in ((-1.4, .5), (-.9, .7), (-.2, .6), (.3, .8), (1.1, .5), (1.5, .6))]))] if bang else [])
     def son(H): x, y, z = toa(H); dut(H, H.la("ong"), y + .16, x, .007, .4, .1); H.ve(H.la("ong"), np.hypot(x - 1.1, z - .9) - .02, .01)
     return canh, {"vo": VO_L, "gach": GACH, "toi": TOI_, "sat": SAT, "bang": BANG_}, (-2.6, 2.6, -1.9, 2.1), son
 mon("DEC-013b_ong-bang", U=108, base=dict(w=4, d=1), dung="Ống lớn phủ băng", net=.024)(lambda: ong_lon(True))
@@ -73,6 +76,7 @@ def container():
     def son(H): x, y, z = toa(H); m = H.la("than"); H.ve(m & (phai_(H) | len_(H)), np.abs(np.mod(x, .25) - .125), .007); k = np.abs(z - 1.0) < .13; q = m & phai_(H) & k & (np.sin(x * 9) + np.sin(x * 23) > -.9); H.mau[q] = np.array(KEM, float)[H.bac[q]] * .86; [H.ve(m & phai_(H), np.abs(z - .55 - .03 * np.sin(x * 17 + a)) + 9 * (np.abs(x - .05 - a * .1) > .3), .009) for a in (0, 1)]      # hai dòng tên viết tay, chỉ là nét nguệch ngoạc
     return canh, {"son": TUONG["lam"], "son2": TUONG["lam"], "sat": SAT, "toi": TOI_, "chan": TUONG["dat"], "kem": KEM}, (-2.4, 2.4, -1.8, 2.2), son
 
+def elip(p, c, r, k): return (np.linalg.norm((p - c) * k, axis=1) - r) / max(k)      # khối bầu, k là hệ số nén từng trục
 def da_goc(p, c, r, h, mam, n=9):
     """Tảng đá góc cạnh: cắt khối tròn bằng vài mặt phẳng."""
     g = np.random.default_rng(mam); q = (p - c) / np.array((r, r, h)); d = np.linalg.norm(q, axis=1) - 1.12; a = g.normal(size=(n, 3)); a[:, 2] = np.abs(a[:, 2]) * .8; a /= np.linalg.norm(a, axis=1)[:, None]
@@ -84,13 +88,13 @@ def nhon(p, c, r, h, ngh=(0, 0), n=6):
 @mon("DEC-015_da-bang", U=108, base=dict(w=3, d=2.5), dung="Cụm đá băng, gốc phủ băng", net=.024)
 def da_bang():
     K = [(v3(-.7, .1, .55), 1.0, .95, 3), (v3(.75, .2, .45), .85, .75, 8), (v3(.1, -.75, .8), .9, 1.25, 11), (v3(1.35, -.35, .3), .5, .5, 21), (v3(-1.45, .5, .25), .42, .42, 25)]
-    def canh(p): return [(f"d{i}", "da", da_goc(p, *k)) for i, k in enumerate(K)] + [("bang", "bang", nhieu_([np.linalg.norm((p - v3(a, b, .1)) * (1, 1, 2.6), axis=1) - r for a, b, r in ((-.6, .9, .6), (.5, 1.0, .6), (1.3, .5, .5), (-1.4, .8, .4), (0, 1.1, .5))] + [nhon(p, v3(a, b, 0), r, h, (n_, 0)) for a, b, r, h, n_ in ((.05, .95, .13, .8, .1), (-.95, .95, .1, .55, -.25), (1.05, .85, .1, .6, .3))]))]
+    def canh(p): return [(f"d{i}", "da", da_goc(p, *k)) for i, k in enumerate(K)] + [("bang", "bang", nhieu_([elip(p, v3(a, b, .1), r, (1, 1, 2.6)) for a, b, r in ((-.6, .9, .6), (.5, 1.0, .6), (1.3, .5, .5), (-1.4, .8, .4), (0, 1.1, .5))] + [nhon(p, v3(a, b, 0), r, h, (n_, 0)) for a, b, r, h, n_ in ((.05, .95, .13, .8, .1), (-.95, .95, .1, .55, -.25), (1.05, .85, .1, .6, .3))]))]
     def son(H): x, y, z = H.p.T; m = ~H.la("bang"); H.ve(m, np.abs(x * .7 + z - 1.0 - .12 * np.sin(y * 6)) + 9 * (x < -.2), .012); q = m & (np.abs(x * .5 - z + .35 + .1 * np.sin(x * 9)) < .05); H.mau[q] = BANG_[1]
     return canh, {"da": DA_L, "bang": BANG_}, (-2.4, 2.4, -1.6, 2.4), son
 @mon("DEC-016_cot-bang", U=108, base=dict(r=.6), dung="Cột băng mọc thành trụ nhọn, đục ở gốc", net=.022, sau=5)
 def cot_bang():
     K = [(0, 0, .36, 2.6, (.04, 0)), (-.44, .16, .24, 1.7, (-.12, .02)), (.42, .2, .22, 1.35, (.16, .0)), (.14, .44, .19, .95, (.1, .1)), (-.2, -.34, .24, 2.0, (-.05, -.08)), (-.7, .34, .13, .8, (-.25, .1)), (.72, .42, .12, .62, (.3, .1))]
-    def canh(p): return [(f"c{i}", "bang", nhon(p, v3(a, b, 0), r, h, n)) for i, (a, b, r, h, n) in enumerate(K)] + [("goc", "duc", nhieu_([np.linalg.norm((p - v3(a, b, 0)) * (1, 1, 2.2), axis=1) - r for a, b, r in ((0, .2, .75), (-.5, .4, .42), (.55, .45, .4))]))]
+    def canh(p): return [(f"c{i}", "bang", nhon(p, v3(a, b, 0), r, h, n)) for i, (a, b, r, h, n) in enumerate(K)] + [("goc", "duc", nhieu_([elip(p, v3(a, b, 0), r, (1, 1, 2.2)) for a, b, r in ((0, .2, .75), (-.5, .4, .42), (.55, .45, .4))]))]
     def son(H): x, y, z = H.p.T; m = ~H.la("goc"); t = np.clip(1 - z / .9, 0, 1)[:, None] * .5; H.mau[m] = (H.mau * (1 - t) + np.array((196, 204, 226)) * t)[m]; [H.ve(m, np.abs(x + a - .05 * z) + 9 * ((z < b) | (z > b + .5)), .006) for a, b in ((.06, .9), (-.42, .5), (.48, .6))]
     return canh, {"bang": BANG_, "duc": ((184, 194, 216), (144, 154, 188), (100, 110, 154))}, (-1.4, 1.4, -.9, 2.3), son
 
@@ -106,7 +110,7 @@ def bui_cap():
 @mon("DEC-005_nen-da-bang", U=108, base=dict(w=12, d=9), dung="Mảng đá liền có mạch băng, mặt vát lớn", net=.03, sau=14, hat=(.03, .02))
 def nen_da():
     g = np.random.default_rng(15); K = [(v3(a, b, g.uniform(-.4, .2)), g.uniform(1.9, 3.0), g.uniform(1.4, 2.6), 40 + i) for i, (a, b) in enumerate(((-4.4, .6), (-1.8, -.9), (1.0, .3), (3.9, -.7), (-2.6, 2.4), (.4, 2.8), (3.2, 2.2), (5.6, 1.2), (-5.9, 2.2)))]
-    def canh(p): return [(f"d{i}", "da", da_goc(p, *k, n=11)) for i, k in enumerate(K)] + [("bang", "bang", nhieu_([np.linalg.norm((p - v3(a, b, .0)) * (1, 1, 3), axis=1) - r for a, b, r in ((-3.2, 1.2, 1.0), (-.6, 1.6, 1.1), (2.2, 1.4, 1.0), (4.6, 1.2, .9), (-.4, 3.6, .9), (-4.4, 3.0, .8))]))]
+    def canh(p): return [(f"d{i}", "da", da_goc(p, *k, n=11)) for i, k in enumerate(K)] + [("bang", "bang", nhieu_([elip(p, v3(a, b, .0), r, (1, 1, 3)) for a, b, r in ((-3.2, 1.2, 1.0), (-.6, 1.6, 1.1), (2.2, 1.4, 1.0), (4.6, 1.2, .9), (-.4, 3.6, .9), (-4.4, 3.0, .8))]))]
     def son(H):
         x, y, z = H.p.T; m = ~H.la("bang")
         for a, b, c in ((.5, .8, .6), (-.6, .7, 1.2), (.2, 1, -.8)): v = np.abs(np.mod(x * a + z * b + y * .2 + c + .16 * np.sin(x * 3.1 + y * 2), 2.6) - 1.3); q = m & (v < .06); H.mau[q] = np.array(BANG_[1]) * .8; H.ve(m, np.abs(v - .06), .008)
@@ -155,7 +159,7 @@ def _gau():
 for t, f, b in (("ghe", _ghe, .3), ("vali", _vali, .35), ("goi-chan", _goi, .4), ("den-ban", _den, .2), ("gau-vai", _gau, .2)): do_nha(t, f, base=b)
 @mon("DEC-025_bien", U=108, base=dict(w=1.2, d=.1), dung="Biển hành lang, mũi tên và ký hiệu buồng ngủ", net=.02)
 def bien_hl():
-    T = np.stack([X_, Z, np.cross(X_, Z)]); T = T @ xoay(16, X_); P = [(-.6, -.2), (.6, -.2), (.6, .2), (-.6, .2)]
+    e = v3(.96, .28, 0); T = np.stack([e, Z, np.cross(e, Z)]); T = T @ xoay(-14, np.cross(e, Z)); P = [(-.6, -.2), (.6, -.2), (.6, .2), (-.6, .2)]
     def canh(p): return [("bang", "lam", lang(p, P, -.035, .035, v3(0, 0, .5), T, .01)), ("dai", "sat", nhieu_([thanh(p, v3(0, 0, .5) + T[0] * a + T[1] * .2, v3(0, 0, .5) + T[0] * a + T[1] * .46, .02) for a in (-.45, .45)]))]
     def son(H):
         q = (H.p - v3(0, 0, .5)) @ T.T; x, y = q[:, 0], q[:, 1]; m = H.la("bang") & (np.abs(H.N @ T[2]) > .7); k = np.minimum(np.maximum(np.abs(y) - .03, np.abs(x + .3) - .15), np.maximum(np.abs(np.abs(y) - (x + .47)) * R - .024, np.abs(x + .41) - .07)); k = np.minimum(k, np.minimum(np.maximum(np.abs(y + .04) - .028, np.abs(x - .26) - .2), np.hypot(x - .14, y - .05) - .05)); H.mau[m & (k < 0)] = KEM[0]

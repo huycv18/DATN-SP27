@@ -139,6 +139,35 @@ def ban_dk():
     def son(H): x, y, z = toa(H); m = H.la("mat") & (H.N @ N_ > .8); v = (H.p - P_(0, -.06, .78)) @ np.cross(N_, X_); k = np.maximum(np.abs(x + .12) - .2, np.abs(v) - .13); H.mau[m & (k < 0)] = (110, 122, 168); H.tron |= m & (k < 0); H.ve(m, np.abs(k), .008); [H.ve(m, np.abs(v - a) + 9 * (np.abs(x + .12) > .15), .006) for a in (-.06, 0, .06)]; m = H.la("than") & phai_(H); [H.ve(m, np.abs(z - a) + 9 * (np.abs(x) > .2), .008) for a in (.2, .27, .34)]
     return canh, {"vai": SAT, "kem": KEM, "gach": GACH}, (-.8, .8, -.5, 1.1), son
 
+def tam_giac8(p, r0, r1, z0, z1, c=(0, 0)):
+    """Khối tám cạnh thon dần từ bán kính r0 (đáy) tới r1 (đỉnh)."""
+    x, y, z = p @ X_ - c[0], p @ Y_ - c[1], p[:, 2]; w = np.abs(np.stack([x * cos(g) + y * sin(g) for g in np.arange(4) * pi / 4], 1)).max(1); r = r0 + (r1 - r0) * np.clip((z - z0) / (z1 - z0), 0, 1); k = cos(np.arctan2(abs(r0 - r1), z1 - z0)); return np.maximum((w - r) * k, np.abs(z - (z0 + z1) / 2) - (z1 - z0) / 2)
+VO_E = ((222, 214, 206), (178, 170, 188), (124, 119, 156))
+def cua_tron(H, m, u, v, r):
+    """Ô cửa tròn sáng cam ấm, có vành."""
+    d = np.hypot(u, v); H.mau[m & (d < r)] = (255, 206, 142); H.tron |= m & (d < r); H.mau[m & (d >= r) & (d < r * 1.28)] = VO_E[1]; H.ve(m, np.abs(d - r), .013); H.ve(m, np.abs(d - r * 1.28), .01); H.ve(m & (d < r), np.minimum(np.abs(u), np.abs(v)), .011)
+def module(r, cao, cua, mai):
+    """DEC-006: module vỏ trạm Ember nhìn từ ngoài, cùng ngôn ngữ hình với ENV-12: tám cạnh, vai vát, đai cam, ô cửa sáng."""
+    z1, z2 = cao * .52, cao; rv = r * .62
+    def canh(p): return [("than", "vo", tam_giac8(p, r, r, 0, z1)), ("vai", "vo", tam_giac8(p, r, rv, z1, z2)), ("dai", "cam", np.maximum(tam_giac8(p, r + .035, r + .035, z1 - .34, z1 - .14), -tam_giac8(p, r - .1, r - .1, z1 - .5, z1)))] + mai(p, z2, rv)
+    def son(H):
+        den(H, "den"); x, y, z = toa(H); m = H.la("than", "vai") & (H.N[:, 2] < .95); g = np.arctan2(y, x); goc = np.abs(np.mod(g + pi / 8, pi / 4) - pi / 8); w = np.hypot(x, y); dut(H, m, (pi / 8 - goc) * w, z, .012, .34, .08); H.ve(m, np.abs(z - z1), .013); t = H.la("vai") & len_(H); dut(H, t, w * np.cos(goc) - rv * .74, g * w, .009, .3, .08); dut(H, t, (pi / 8 - goc) * w + 9 * (w < rv * .8), w, .009, .3, .08)
+        k_ = np.sqrt(1 + ((r - rv) / (z2 - z1)) ** 2); xien = (z - (z1 + z2) / 2) * k_      # ô cửa trên vai vát, nhìn thấy từ trên
+        for n, u in ((-X_, y), (-Y_, x)):
+            q = H.la("vai") & (H.N @ n > .35) & (H.N[:, 2] < .95)
+            for a in ((-r * .2, r * .2) if r > 2.6 else (0,)): cua_tron(H, q, u - a, xien, r * .1)
+        cua_tron(H, H.la("vai") & len_(H), x + r * .08, y + r * .3, r * .105)
+        for ten, a, b, c_ in cua:      # mặt trái nhìn từ -x, mặt phải nhìn từ -y
+            n, u = (trai(H), y - a) if ten == "trai" else (phai_(H), x - a)
+            if c_ > 0: cua_tron(H, H.la("than") & n, u, z - b, c_)
+            else: k = np.maximum(np.abs(u) - .62, np.abs(z - b) - .17); q = H.la("than") & n; H.mau[q & (k < 0)] = (255, 200, 134); H.tron |= q & (k < 0); H.ve(q, np.abs(k), .013); H.ve(q & (k < 0), np.abs(np.mod(u + .62, .31) - .155) * 1. + 0, .012)
+        q = H.la("than") & phai_(H); k = np.maximum(np.abs(x - r * .24) - .24, np.abs(z - .42) - .26); H.ve(q, np.abs(k), .01); [H.ve(q, np.hypot(np.abs(x - r * .24) - .18, np.abs(z - .42) - .2) - .018, .008)]
+    return canh, {"vo": VO_E, "cam": ((214, 118, 62), (178, 92, 56), (126, 66, 66)), "sat": SAT, "toi": TOI2, "kem": VO_E, "den": DEN_, "gach": GACH}, (-r * 1.5, r * 1.5, -r * .95, r + cao * .75 + 2.2), son
+def mai_a(p, z, r): return [("hop", "sat", nhieu_([hx(p, -.5, .5, z + .16, .9, .7, .34, .04), hx(p, .75, -.4, z + .1, .5, .5, .22, .04)])), ("ong", "kem", nhieu_([thanh(p, P_(-.1, .5, z + .2), P_(.75, -.2, z + .2), .06), oz(p, .2, 1.1, z, z + 1.5, .035), oz(p, .5, 1.0, z, z + 1.05, .03)])), ("den", "den", cau(p, P_(.2, 1.1, z + 1.56), .07)), ("quat", "toi", oz(p, -.5, .5, z + .33, z + .36, .24)), ("tay", "gach", nhieu_([ox(p, 0, -r * .82, z + .26, .024, r * 1.1), oz(p, -r * .5, -r * .82, z, z + .26, .02), oz(p, 0, -r * .82, z, z + .26, .02), oz(p, r * .5, -r * .82, z, z + .26, .02)]))]
+def mai_b(p, z, r): c = P_(0, 0, z + .9); n = -Y_ * .5 - X_ * .25 + Z * .7; n /= np.linalg.norm(n); q = np.linalg.norm(p - c - n * 1.15, axis=1); return [("cot", "sat", oz(p, 0, 0, z, z + .9, .07)), ("chao", "kem", np.maximum(np.abs(q - 1.2) - .03, (p - c) @ n - .24)), ("kim", "sat", thanh(p, c, c + n * .72, .022)), ("dau", "gach", cau(p, c + n * .72, .07)), ("hop", "sat", hx(p, .5, .6, z + .12, .6, .4, .26, .04))]
+mon("DEC-006a_module", U=108, base=dict(r=3), dung="Module trạm Ember to, cửa sổ sáng cam", net=.026, sau=10)(lambda: module(3.0, 3.5, [("trai", -.55, 1.0, .34), ("trai", .6, 1.0, .34), ("phai", -.65, 1.12, 0)], mai_a))
+mon("DEC-006b_module", U=108, base=dict(r=2.4), dung="Module trạm Ember vừa, có chảo liên lạc", net=.026, sau=9)(lambda: module(2.4, 2.7, [("trai", 0, .82, .32), ("phai", -.3, .84, .3)], mai_b))
+
 def lam_hinh(t):
     """Dựng một món, trả (ảnh, neo). xoay: quay món quanh trục đứng, độ, mà nguồn sáng giữ nguyên."""
     global X_, Y_, T_
