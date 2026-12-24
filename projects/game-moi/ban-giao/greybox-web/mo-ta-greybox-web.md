@@ -158,7 +158,7 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 | H01 Mảnh trôi | Tròn bán kính 1 u | Cam `#FF8C28` | Trigger |
 | H02 Cáp chập | Dải rộng 0,5 u từ `Start` tới `End` | Vàng chanh `#FFE65A` | Trigger khi phóng |
 | H03 Ống xì | Dải 12 x 3 u từ `Start` tới `End` | Xanh lơ `#3C96B4`, trong 50% | Trigger khi thổi |
-| Recall Beacon | Cột bán kính 0,4 u, cao 2 u | Xanh lam `#50DCFF` | Không |
+| Recall Beacon | Cột bán kính 0,4 u, cao 1,6 u | Xanh lam `#50DCFF` | Không |
 | Oxygen Cache | Trụ bán kính 0,4 u | Xanh lá `#5AE68C` | Không |
 | Cửa vào Cinder | Dải 4 x 0,6 u sát cạnh nam vỏ xác, tại `[100, 56]`. Chỉ để nhìn, vùng bấm ở mục 6.3 | Tím `#B478FF` | Trigger |
 | Cửa D1, D2, D3 | Hộp theo `Collider` | Tím, mở rồi thì mất | Rắn khi đóng |
