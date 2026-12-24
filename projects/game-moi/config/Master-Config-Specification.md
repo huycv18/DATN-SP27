@@ -1824,6 +1824,8 @@ Movement station, không Oxy/weapon. **PK:** `StationMovementID` · **Nguồn:**
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | StationMovementID | PK | id | — | Yes | — | ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$ | SCHEMA | Yes / NONE | Định danh ổn định của hàng. Không tái sử dụng ID đã xóa. [D-ST-08; CFG-06] |
 | MoveSpeed | — | decimal | u/s | Yes | 5.5 | >0 | REFERENCE | Yes / NONE | Tốc độ. [D-ST-08; CFG-06] |
+| RoomCameraSize | — | decimal | u | Yes | 4.2 | >0 | PROPOSED | Yes / NONE | Cỡ khung camera khi đứng trong phòng nhỏ. Chưa dán lên Sheet. [GDM 2026-12-25] |
+| RoomCameraSeconds | — | decimal | s | Yes | 0.4 | >0 | PROPOSED | Yes / NONE | Thời gian đổi cỡ khung khi qua cửa. Chưa dán lên Sheet. [GDM 2026-12-25] |
 | Acceleration | — | decimal | u/s² | Yes | — | >0 | TBD | Yes / NONE | Tăng tốc. [D-ST-08; CFG-06] |
 | Deceleration | — | decimal | u/s² | Yes | — | >0 | TBD | Yes / NONE | Giảm tốc. [D-ST-08; CFG-06] |
 | TurnSpeed | — | decimal | deg/s | Yes | — | >=0 | TBD | Yes / NONE | Xoay. [D-ST-08; CFG-06] |
@@ -3059,7 +3061,7 @@ Handover gốc không bị chỉnh sửa. SourceManifest.csv liệt kê file và
 - PASS | Unique validation and TBD IDs
 
 
-**Quy mô:** 129 bảng, 1347 fields, 145 bản ghi decision/directive/proposal, 175 giá trị/target tham chiếu, 42 validation rules, 33 nhóm TBD.
+**Quy mô:** 129 bảng, 1349 fields, 145 bản ghi decision/directive/proposal, 175 giá trị/target tham chiếu, 42 validation rules, 33 nhóm TBD.
 
 
 ### Giới hạn của bản bàn giao

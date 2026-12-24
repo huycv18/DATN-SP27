@@ -917,6 +917,8 @@ CFG-06,StationLayout,NavigationProfileID,,string,—,True,,valid profile,—,TBD
 CFG-06,StationLayout,LightingProfileID,,string,—,True,,valid profile,—,TBD,True,NONE,NONE,,D-ST-08/09; CFG-06,Ánh sáng.,,,False
 CFG-06,StationMovement,StationMovementID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-ST-08; CFG-06,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-06,StationMovement,MoveSpeed,,decimal,u/s,True,5.5,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-ST-08; CFG-06,Tốc độ.,,5.5,True
+CFG-06,StationMovement,RoomCameraSize,,decimal,u,True,4.2,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. Chưa dán lên Sheet.",,4.2,True
+CFG-06,StationMovement,RoomCameraSeconds,,decimal,s,True,0.4,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Thời gian đổi cỡ khung khi qua cửa. Bật Giảm chuyển động thì đổi ngay. Chưa dán lên Sheet.",,0.4,True
 CFG-06,StationMovement,Acceleration,,decimal,u/s²,True,,>0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-ST-08; CFG-06,Tăng tốc.,,,False
 CFG-06,StationMovement,Deceleration,,decimal,u/s²,True,,>0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-ST-08; CFG-06,Giảm tốc.,,,False
 CFG-06,StationMovement,TurnSpeed,,decimal,deg/s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-ST-08; CFG-06,Xoay.,,,False

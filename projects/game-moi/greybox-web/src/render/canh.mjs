@@ -10,20 +10,17 @@ const SAU = ['L4', 'L3', 'L2'];
 
 const kep01 = (v) => Math.max(0, Math.min(1, v));
 /** Camera ở (x, z) thì tranh vùng nào hiện, và mảnh game tự rải còn hiện bao nhiêu. ds: mọi hình của cảnh, vung: ranh tám vùng theo thứ tự VG1 tới VG8.
- *  Tranh vùng khác tắt dần từ 4 tới 14 u ngoài ranh. Mảnh tự rải chỉ còn trong vùng chưa có tranh, và ở chỗ cách mọi tranh từ 10 u trở ra (khoảng 14% chỗ bay được), để không trống trơn. */
+ *  Tranh vùng khác tắt nhanh từ 4 tới 8 u ngoài ranh, để hai tranh ít lồng vào nhau. Hẻm giữa các vùng có nền riêng ở cảnh LM-KEEL, nên mảnh tự rải chỉ còn trong vùng chưa có tranh. */
 export function theoVung(ds, vung, x, z) {
   const tranh = new Map();
   let rai = 0;
-  let gan = -Infinity;
   const co = new Set(ds.map((d) => d.entry.room.id));
   for (const [i, v] of vung.entries()) {
     const sau = Math.max(...v.vong.map((w) => vaoTrong(w, x, z)));
-    if (co.has(`VG${i + 1}`)) {
-      tranh.set(`VG${i + 1}`, kep01((sau + 14) / 10));
-      gan = Math.max(gan, sau);
-    } else rai = Math.max(rai, kep01(0.5 + sau / 16));
+    if (co.has(`VG${i + 1}`)) tranh.set(`VG${i + 1}`, kep01((sau + 8) / 4));
+    else rai = Math.max(rai, kep01(0.5 + sau / 16));
   }
-  return { tranh, rai: Math.max(rai, kep01((-gan - 10) / 12)) };
+  return { tranh, rai };
 }
 
 /** Khung của một hình khai kiểu room trên màn cơ sở. */

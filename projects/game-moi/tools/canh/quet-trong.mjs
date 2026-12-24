@@ -86,7 +86,7 @@ export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   const buoc = Math.max(2, Math.sqrt(((khung.maxX - khung.minX) * (khung.maxZ - khung.minZ)) / 250)); // khoảng 250 chỗ đứng
   // Cả map: bỏ bụi và sao trước khi đo, để khung chỉ có trời không lọt qua nhờ vệt bụi.
   if (ma === 'MAP') for (const m of ctx.c1.SpaceMood) for (const k of Object.keys(m)) if (/^(Dust(Back|Mid|Front)|Star)Percent$/.test(k)) m[k] = 0;
-  const kq = await quet(gx, { buoc, vung: khung, trong: vong ? (x, z) => vong.some((v) => trongVong(v, x, z)) : undefined });
+  const kq = await quet(gx, { buoc, vung: khung, trong: vong ? (x, z) => vong.some((v) => trongVong(v, x, z)) : ma === 'MAP' ? (x, z) => trongVong(ctx.map.rim.vien, x, z) : undefined }); // MAP: chỉ chỗ trong ranh, ngoài đó người chơi không tới được
   if (!kq.khung) throw new Error(`${ma}: không có chỗ nào đứng được`);
   // Ba khung: chỗ trống nhất, rồi hai chỗ xa nó và xa nhau nhất.
   const xa = (ds) => kq.moi.reduce((a, r) => { const d = Math.min(...ds.map((o) => Math.hypot(o.x - r.x, o.z - r.z))); return d > a.d ? { d, r } : a; }, { d: -1 }).r;

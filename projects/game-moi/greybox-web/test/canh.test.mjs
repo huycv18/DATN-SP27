@@ -104,8 +104,8 @@ test('tranh theo vùng: trong vùng có tranh thì tắt mảnh tự rải, tran
   assert.deepEqual(xem(50), [1, 0, 0]);
   assert.deepEqual(xem(100), [1, 0, 0.5]);
   assert.deepEqual(xem(150), [0, 0, 1], 'vùng chưa có tranh thì vẫn rải');
-  assert.deepEqual(xem(290), [0, 0.4, 0], 'sát ranh vùng có tranh thì không rải');
-  assert.deepEqual(xem(250), [0, 0, 1], 'xa mọi tranh thì vẫn rải');
+  assert.deepEqual(xem(294), [0, 0.5, 0], 'ngoài ranh 6 u thì tranh còn một nửa');
+  assert.deepEqual(xem(250), [0, 0, 0], 'hẻm có nền riêng nên không rải');
   assert.equal(theoVung(ds, vung, 50, 50).tranh.has('BEN-EMBER'), false);
 });
 
