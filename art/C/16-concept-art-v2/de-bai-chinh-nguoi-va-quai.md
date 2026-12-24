@@ -274,4 +274,4 @@ Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng r
 - **Niamh chốt** (người dùng: "dáng mới niamh đầu nhỏ ok rồi. chốt nhé"): `nhan-vat/chinh/dang-niamh.png`, hình lớn `gen/niamh-v7-1.png`. Không thu đầu thêm. Đổi nhãn sang "duyệt 2026-12-24". Bốn góc và biểu cảm lấy tỉ lệ từ hình này.
 - **Skitter Ray** sửa buổi chiều. Chỗ đã thấy: mấu nối ở đuôi ô Bị bắt.
 
-**Chiều cao mới 2026-12-24, thay mọi số cũ ở trên:** Việt 1,00 u, Linh 0,90 u, Niamh 0,85 u, Ingrid 0,70 u. Mei (Sau MVP) thấp hơn Niamh. Số đặt ở `nhan-vat/chinh/ghep_nhom.py`.
+**Chiều cao mới 2026-12-24, thay mọi số cũ ở trên:** Việt 1,00 u, Linh 0,95 u, Niamh 0,90 u (đỉnh đầu ngang vai Việt), Ingrid 0,70 u. Mei (Sau MVP) thấp hơn Niamh. Số đặt ở `nhan-vat/chinh/ghep_nhom.py`.
