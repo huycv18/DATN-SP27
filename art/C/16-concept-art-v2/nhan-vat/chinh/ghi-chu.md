@@ -113,3 +113,14 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Sửa bằng code: thu mũ và đầu 0,87 quanh cổ, lấy màu hồng và than từ v10, đậm nét, thêm móc ở đuôi dây.
 - Đo trên ảnh nguồn: hông 0,23, đường kính mũ 0,135 chiều dài người. Niamh bằng 0,94 Việt theo chiều dài thân (ước bằng mắt).
 - Còn lệch: đèn ba lô nằm trên vai chứ không trên nắp ba lô. Ở tờ hai người Việt v3 trước đây bị tính khung sai do nền lốm đốm, tờ này đã sửa nên Việt to hơn tờ v4.
+
+## ART-54 vòng 7: hai bản theo đúng dáng v4, đầu nhỏ, 2026-12-24 (chưa duyệt)
+- Ra: `gen/niamh-ngoai-v7a.png` (chỉ code: cụm đầu 80%, đèn gắn lên góc nắp ba lô ló sau vai), `gen/niamh-ngoai-v7b.png` (A cộng vùng tóc và hông từ `gen/niamh-ngoai-v7gen2-1.png`, 2 lượt sinh), tờ `chon-niamh-ngoai-v7.png`.
+- Script `ghep_niamh_v7.py`, `ghep_chon_v7.py`. Chiều dài thân Niamh ước bằng mắt.
+- Còn lỗi khi phóng to: bản A quanh đèn bên trái và chỗ nối vai còn răng cưa nhẹ. Bản B hông chưa đo bằng máy.
+
+## ART-54 vòng 7 làm lại theo đề mới: khóa dáng v4, hai đầu, 2026-12-24 (chưa duyệt)
+- Ra: `gen/niamh-ngoai-v7a-2.png` (đầu cúi, mắt mở), `gen/niamh-ngoai-v7b-2.png` (đầu v6 nhìn người xem), tờ `do-ngoai-hai-nguoi-v6.png`. Đuôi `-2` để không đè bản v7a, v7b làm trước đó.
+- Script `ghep_v7c.py`, `ghep_chon_v8.py`. 1 lượt sinh (`gen/niamh-ngoai-v7gen3-1.png`, chỉ lấy đầu và vùng vai, đèn).
+- Đo: đường kính mũ khoảng 0,115 (A) và 0,118 (B), hông từ 0,195 lên 0,223 chiều dài người (ước 1390 px). Chồng lên v4 từ y=380 xuống, trừ hông: 0 điểm đổi.
+- Còn lỗi: đầu quai đeo sát vai còn vài vệt tối khi phóng to. B vòng cổ to hơn A.
