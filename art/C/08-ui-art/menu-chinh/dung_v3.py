@@ -86,7 +86,6 @@ def menu(nen, chon=0):
         d.text((x, y), m, font=font(co(m), "Bold" if m == "Chơi tiếp" or dang else "Medium"), fill=CAM if dang else NGA, anchor="lm")
         if m == "Chơi tiếp":
             d.text((x, y + 48), "Ember, ngày 3", font=font(CO_PHU, "Light"), fill=(176, 176, 204), anchor="lm")
-    d.text((40, H - 40), "Bản dựng 0.1.0", font=font(18), fill=(150, 150, 184), anchor="lm")
     x = M.phim(d, W - 40, H - 40, ["Enter"], "để vào")
     M.phim(d, x - 34, H - 40, ["▲", "▼"], "để chọn")
     tp = [float(M.tuong_phan(c, n)) for c, n in xau]

@@ -173,7 +173,6 @@ def menu(nen, chon=0, co_the_gioi=True, hoi_thoat=False):
             d.text((x, y + 36), "Ember, ngày 3", font=font(22), fill=(176, 176, 204), anchor="lm")
             y += 30
         y += 58
-    d.text((40, H - 40), "Bản dựng 0.1.0", font=font(18), fill=(150, 150, 184), anchor="lm")
     x = phim(d, W - 40, H - 40, ["Enter"], "để vào")
     phim(d, x - 34, H - 40, ["▲", "▼"], "để chọn")
     if hoi_thoat:
