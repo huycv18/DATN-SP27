@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-115
+Mã lớn nhất đã cấp: GD-116
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -121,3 +121,4 @@ Mã lớn nhất đã cấp: GD-115
 | GD-113 | game-moi | **Ưu tiên cao nhất.** Bối cảnh cho map và mọi phòng, dựng bằng file cảnh PhotoCraft, game tự đọc. Brief `projects/game-moi/briefs/dot30-boi-canh.md` | gd-world, Art Lead, Tech Lead | - | doing (30.0 và 30.1) |  |
 | GD-114 | game-moi | Làm lại hình bảy vũ khí, dụng cụ. Bước 1: ba hướng cho Lead chọn. Brief `projects/game-moi/briefs/dot31-vu-khi-lam-lai.md` | Art Lead | - | doing (bước 1) |  |
 | GD-115 | game-moi | Bố cục lại Home và Cài đặt. Brief `projects/game-moi/briefs/dot32-home-cai-dat.md` | gd-ux, Tech Lead | - | doing |  |
+| GD-116 | game-moi | GDD theo dáng vũ khí mới: Plasma Rifle bắn tỉa (xa, chậm, mạnh, ít đạn, giữ tổng sát thương mỗi chuyến), Stasis Gun bắn kim, Salvage Cutter là máy cưa, dáng cầm hai tay (`ho-so-nhan-vat.md` dòng 283), config, sim, hiệu ứng | gd-combat, gd-items, Tech Lead | Lead duyệt dáng vũ khí | chờ |  |
