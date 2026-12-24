@@ -75,8 +75,8 @@
     {"ten": "Đường nam", "diem": [[141.4, 41.9], [166.7, -9.2], [168.5, -15.5], [168.9, -26.9], [169.7, -31.2], [173.3, -39.5], [177.5, -46.3], [181.0, -49.7], [189.6, -55.7], [196.4, -61.6], [199.8, -63.8], [202.6, -64.8], [211.4, -66.4], [228.3, -73.8], [231.8, -74.9], [235.7, -75.5], [248.3, -75.7], [254.4, -74.6], [261.4, -71.6], [275.2, -64.7], [280.7, -61.8], [285.2, -58.7], [289.7, -54.7], [293.7, -50.3], [303.0, -35.8], [308.3, -29.8], [350.4, 12.2], [356.1, 16.7], [363.9, 21.1]]}
   ],
   "vat": [
-    {"ma": "EMBER-001", "nhom": "ember", "loai": "coc_neo", "hinh": "hop", "x": 11.0, "y": 41.5, "dai": 3.0, "rong": 1.4, "cao": 1.2, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
-    {"ma": "EMBER-002", "nhom": "ember", "loai": "coc_neo", "hinh": "hop", "x": 11.0, "y": 30.5, "dai": 3.0, "rong": 1.4, "cao": 1.2, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
+    {"ma": "EMBER-001", "nhom": "ember", "loai": "coc_neo", "hinh": "hop", "x": 11.0, "y": 41.5, "dai": 2.1, "rong": 1.0, "cao": 0.85, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
+    {"ma": "EMBER-002", "nhom": "ember", "loai": "coc_neo", "hinh": "hop", "x": 11.0, "y": 30.5, "dai": 2.1, "rong": 1.0, "cao": 0.85, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "EMBER-003", "nhom": "ember", "loai": "da", "hinh": "tron", "x": 29.0, "y": 41.5, "ban_kinh": 1.4, "cao": 1.54, "goc": 0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "EMBER-004", "nhom": "ember", "loai": "da", "hinh": "tron", "x": 31.0, "y": 30.5, "ban_kinh": 1.2, "cao": 1.32, "goc": 0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "EMBER-005", "nhom": "ember", "loai": "tru_cua_khi", "hinh": "hop", "x": 0.4, "y": 38.35, "dai": 0.8, "rong": 0.7, "cao": 0.75, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},

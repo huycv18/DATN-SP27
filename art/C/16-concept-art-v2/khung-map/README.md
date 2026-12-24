@@ -62,8 +62,8 @@ Vành đai ngoài, khu Gần. 1 u = 11 px. Đổi sang px: X = 1920 + 11 x 0,707
 | Vật cản, đá | EMBER-003 | 29 | 41,5 | 1929 | 1073 | tròn, bán kính 1,4, cao 1,54 u |
 | Vật cản, đá | EMBER-004 | 31 | 30,5 | 2030 | 1122 | tròn, bán kính 1,2, cao 1,32 u |
 | Vật cản, xác | XAC-LE-006 | 47,63 | 9,68 | 2322 | 1145 | 5,4 x 1,77 u, xoay 8,4 độ, cao 1,6 u |
-| Vật cản, xác | EMBER-001 | 11 | 41,5 | 1789 | 1172 | 3 x 1,4 u, cao 1,2 u |
-| Vật cản, xác | EMBER-002 | 11 | 30,5 | 1875 | 1232 | 3 x 1,4 u, cao 1,2 u |
+| Vật cản, xác | EMBER-001 | 11 | 41,5 | 1789 | 1172 | 2,1 x 1 u, cao 0,85 u |
+| Vật cản, xác | EMBER-002 | 11 | 30,5 | 1875 | 1232 | 2,1 x 1 u, cao 0,85 u |
 | Vật cản, xác | EMBER-005 | 0,4 | 38,35 | 1731 | 1247 | 0,8 x 0,7 u, cao 0,75 u |
 | Vật cản, xác | EMBER-006 | 0,4 | 33,65 | 1768 | 1273 | 0,8 x 0,7 u, cao 0,75 u |
 | Vật cản, đá | CUM-DA-256 | 34,02 | -22,22 | 2464 | 1396 | tròn, bán kính 1,35, cao 1,49 u |

@@ -1313,3 +1313,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Bớt đá khu Gần, khu Gần không quá 0,6 viên mỗi 1000 u² (2.14, 3.1, 8.2). Luật chunk trùng chỗ đã có cổng kiểm (3.1, 6.3) | Số của Tech Lead, commit `f257e33` | gd-world |
 | 2026-12-24 | Thêm va chạm cho năm đồ đạc trong Station Cinder (6.5) | Art và Tech Lead hỏi, hiện bay xuyên qua được | gd-world |
 | 2026-12-24 | Thêm ngách, hẻm, cụm mốc và The Keel vào bản đồ sau khi phát hiện (2.12) | GDM giao cho Demo web | gd-world |
+| 2026-12-24 | Hai cọc neo ở Ember Mooring nhỏ lại còn 2,1 x 1 x 0,85 u, tâm giữ nguyên. Luật và số khác không đổi | Khớp tỉ lệ với người theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
