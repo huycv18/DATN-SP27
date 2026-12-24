@@ -140,7 +140,8 @@ test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, th�
   const lam = cargo.thaoTac(ctx, ui, { ve: () => {}, dong: () => {} });
   lam.chon('u1');
   mo = cargo.moHinh(ctx, ui);
-  assert.ok(mo.chon.phu.endsWith('mẫu chết'));
+  assert.match(mo.chon.phu, /^Mẫu chết\. Thả xong còn 29 kg trống$/);
+  assert.deepEqual(mo.mon.map((m) => m.khoa), ['u1', 'x'], 'mẫu chết nên thả trước nên đứng đầu');
   lam.tha(mo.chon.tha);
   assert.deepEqual(phat, [['cargo:drop', { uid: 'u1' }]]);
 

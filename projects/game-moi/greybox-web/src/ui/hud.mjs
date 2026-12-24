@@ -24,7 +24,7 @@ const GIAY_TEN = 2;    // đổi ô thì hiện tên trang bị
 const GIAY_NGHI = 4;   // lâu không đổi ô, không bắn thì dải ô mờ đi
 const DONG_NHAT = 3;   // HUD-09: tối đa 3 dòng, gộp loại
 const GAN_DAY = 0.9;   // Cargo từ mức này thì gắn nhãn "Gần đầy"
-const SO_DOT = 20;     // cột Oxy, mỗi đốt 5%
+const SO_DOT = 20;     // cột Oxy, mỗi vạch 5%, cao 16 px
 const loaiDungCu = (ten) => (!ten ? 'trong' : /Tether/.test(ten) ? 'tether' : /Drill/.test(ten) ? 'drill' : /Stasis/.test(ten) ? 'stasis' : null);
 
 function tenKhu(ctx) {
@@ -125,10 +125,10 @@ export function taoHud() {
   const vien = el('div', 'ui-hud-vien');
   const goc4 = el('div', 'ui-hud-goc nhip', [el('i'), el('i'), el('i'), el('i')]);
 
-  const dot = Array.from({ length: SO_DOT }, () => el('i'));
-  const cot = el('div', 'ui-hud-cot ui-tam', dot.map((i) => el('div', 'ui-hud-dot', i)));
+  const khi = el('i');
+  const cot = el('div', 'ui-hud-cot', [khi, el('i')]);
 
-  const dauBao = el('span', null, '▲ ');
+  const dauBao = el('i');
   const chuBao = el('span');
   const canhBao = el('div', 'ui-hud-the ui-hud-canh ui-tam', [dauBao, chuBao]);
   const dash = el('div', 'ui-hud-the ui-tam thieu', '✕ Không đủ Oxy để Dash');
@@ -138,8 +138,7 @@ export function taoHud() {
   const hao = el('span', 'hao', '›› Hao nhanh');
   const soOxy = el('b');
   const toiDa = el('span');
-  const khoiSo = el('div', 'ui-hud-the ui-hud-so ui-tam ray-b', [el('span', 'nhan-muc', 'OXY'), soOxy, toiDa]);
-  khoiSo.style.setProperty('--ray', 'var(--ui-hud-oxy)');
+  const khoiSo = el('div', 'ui-hud-so', [soOxy, toiDa]);
   const dong = el('div', 'ui-hud-dong');
 
   const soKg = el('b');
@@ -147,8 +146,8 @@ export function taoHud() {
   const thuoc = el('i');
   const nhanDay = el('b');
   const thanhKg = el('div', 'ui-hud-thuoc', thuoc);
-  const theCargo = el('div', 'ui-hud-the ui-hud-cargo ui-tam', [
-    el('div', 'dau', [hinhDungCu('tui'), el('span', 'kg', [soKg, kgToiDa]), nhanDay]), thanhKg,
+  const theCargo = el('div', 'ui-hud-cargo', [
+    el('div', 'dau-cargo', [hinhDungCu('tui'), el('span', 'kg', [soKg, kgToiDa]), nhanDay]), thanhKg,
   ]);
   const nhat = el('div', 'ui-hud-nhat');
   const tren = el('div', 'ui-hud-bao-oxy', [canhBao, hao, dash, theBinh]);
@@ -189,7 +188,7 @@ export function taoHud() {
     chu(chuBao, mo.canhBao);
     // Chỉ viền và tam giác nháy, chữ đứng yên.
     dauBao.className = muc10 ? 'nhip nhanh' : mo.muc === 25 ? 'nhip' : '';
-    canhBao.className = `ui-hud-the ui-hud-canh ui-tam${muc10 ? ' mat muc10' : mo.muc === 25 ? ' chu-y muc25' : ' ray-l'}`;
+    canhBao.className = `ui-hud-the ui-hud-canh ui-tam${muc10 ? ' muc10' : mo.muc === 25 ? ' muc25' : ' tron'}`;
     vien.hidden = !(mo.muc && mo.nhay > 0) && !muc10;
     vien.style.opacity = String(muc10 ? Math.max(0.5, mo.nhay) : mo.nhay);
     vien.classList.toggle('gap', muc10);
@@ -198,10 +197,8 @@ export function taoHud() {
     goc4.hidden = mo.muc !== 25;
 
     const day = mo.oxyMax > 0 ? Math.max(0, Math.min(1, mo.oxy / mo.oxyMax)) * SO_DOT : 0;
-    dot.forEach((e, i) => {
-      const h = `${Math.round(Math.max(0, Math.min(1, day - i)) * 100)}%`;
-      if (e.style.height !== h) e.style.height = h;
-    });
+    const catKhi = `inset(${320 - Math.ceil(day - 1e-6) * 16}px 0 0)`;
+    if (khi.style.clipPath !== catKhi) khi.style.clipPath = catKhi;
     cot.classList.toggle('muc50', mo.muc === 50);
     cot.classList.toggle('muc25', mo.muc === 25);
     cot.classList.toggle('muc10', muc10);
@@ -254,7 +251,7 @@ export function taoHud() {
       oCu = chuoiO;
       o.replaceChildren(...(mo.o ?? []).map((s) => {
         const het = s.dan === 0;
-        return el('div', `ui-hud-slot ui-tam${s.dung ? ' cam' : ''}${het ? ' het' : ''}${s.ten ? '' : ' trong'}`, [
+        return el('div', `ui-hud-slot${s.dung ? ' cam' : ''}${het ? ' het' : ''}${s.ten ? '' : ' trong'}`, [
           el('kbd', null, s.so), hinhVat(s.ten, 'ui-hud-icon') ?? hinhDungCu(loaiDungCu(s.ten)), s.dan === null || s.dan === undefined ? null : el('span', 'dan', s.dan),
         ]);
       }));

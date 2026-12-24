@@ -54,10 +54,20 @@ const bang = { images, use, icons, pictures, trimSpacing: 3, ...(ct && { formula
 
 // Tranh trạm và tranh map (ART-56): không qua khai báo, tên cố định. Vùng bấm của trạm đi cùng bảng.
 for (const [k, f] of [['tram:hong', 'tram-hong'], ['tram:da-sua', 'tram-da-sua'], ['map:nen', 'map-khong-chu']]) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[k] = `ui/tranh/${f}.webp`;
-if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntries(Object.entries(doc('ui/tranh/khoang.json').khoang).map(([k, { tam, vong }]) => [k, { tam, vong }]));
+if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntries(Object.entries(doc('ui/tranh/khoang.json').khoang).map(([k, { tam, vong, huy_hieu }]) => [k, { tam, vong, dau: huy_hieu ?? tam }]));
+
+// Ranh tám vùng, tọa độ map, để biết người chơi đã vào vùng nào.
+if (existsSync(join(ANH, 'ui/tranh/map-vung.json'))) bang.vung = doc('ui/tranh/map-vung.json').vung.map((v) => ({ ten: v.ten_en, vong: v.vong_u }));
+// Bộ hình giao diện: CSS trong kieu.mjs gọi thẳng theo tên, bảng này để đóng gói và cho phần vẽ trên canvas.
+// CHUA_DUNG: hình cho các màn U2 chưa dựng, để ngoài gói. Dựng tới nhóm nào thì bỏ nhóm đó khỏi đây.
+const CHUA_DUNG = /^(map-ngach|map-cache|nut-(tru|cong|trai|phai)-|cap-|sao-|kien-nhan|doc-|ic-|tab-|the-lon|the-vat|khung-canh-bao|gach-mat|mui-ten-so|cuon-|o-vat-pham-(khoa|trong)|o-dung-cu-khoa|dong-(khoa|het)|huy-hieu-can-sua|phim-ngan)/;
+bang.giaoDien = {};
+for (const p of ['ui/khai-bao-ui.json', 'ui/khai-bao-ui-2.json', 'ui/khai-bao-ui-3.json', 'ui/dau/khai-bao-dau.json']) {
+  if (existsSync(join(ANH, p))) for (const [k, o] of Object.entries(doc(p).images)) if (!CHUA_DUNG.test(k)) bang.giaoDien[/\/dau\//.test(o.file) ? `dau:${k}` : k] = o.file;
+}
 
 const loi = [];
-const file = new Set([...Object.values(icons), ...Object.values(pictures)]);
+const file = new Set([...Object.values(icons), ...Object.values(pictures), ...Object.values(bang.giaoDien)]);
 for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);
 let tong = 0;
 for (const f of file) { const p = join(ANH, f); if (existsSync(p)) tong += statSync(p).size; else loi.push(`thiếu file ${f}`); }

@@ -13,7 +13,7 @@ export function dung(mo, lam = {}) {
         khoa: 'danh-sach', rong: 500,
         con: mo.ds.map((d) => nut({ chu: d.xong ? `✓ ${d.ten}` : d.ten, chon: d.chon, khoa: `dong:${d.id}`, lam: () => lam.chonDong?.(d.id) })),
       }),
-      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', con: mo.noiDung.map((c) => el('div', null, c)) }),
+      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', trang: true, con: mo.noiDung.map((c) => el('div', null, c)) }),
     ],
     chan: chanNut([{ phim: 'J', chu: 'Đóng' }, { phim: 'Esc', chu: 'Đóng' }], [laFocus(nutDong(lam.dong, 'Đóng', true))]),
   });

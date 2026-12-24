@@ -1,23 +1,35 @@
-// UI-31 Cargo (ux-ui.md 2.14): panel bên phải, mô phỏng vẫn chạy. Chủ file: Dev 2.
+// UI-31 Cargo (ban-giao/ui-concept/ux-tung-man.md U1.2): panel bên phải, mô phỏng vẫn chạy. Chủ file: Dev 2.
 //   moHinh(ctx, ui)          ui = { chon, n } do chỗ gọi giữ
 //   dung(mo, lam)            lam = thaoTac(ctx, ui, { ve, dong })
 // Đóng bằng Tab (công cụ xử lý) hoặc Esc (lop.mjs bấm nút có lui).
-import { el, panel, nut, luoi, theVat, thanh, oTrangBi, chinhSo, trong } from '../bo.mjs';
-import { tenVat, LOAI, TRANG_BI } from '../../game/index.mjs';
+import { el, nut, thanh, chinhSo, trong, dongMon } from '../bo.mjs';
+import { tenVat, LOAI, KHOANG, kiemSua, coTrongKho } from '../../game/index.mjs';
+import { phongMucTieu } from '../../tools/tram.mjs';
 
 export const id = 'cargo';
 
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 
+// Vật liệu mà mục tiêu hiện tại còn cần: mã -> số cần.
+function canChoMucTieu(ctx) {
+  const dich = ctx.game && phongMucTieu(ctx);
+  if (!dich || !KHOANG[dich] || ctx.game.rooms[dich]) return {};
+  return Object.fromEntries(kiemSua(ctx, dich).inputs.map((i) => [i.itemId, i.qty]));
+}
+
+// Xếp theo thứ nên thả trước: mẫu chết, đồ ngoài mục tiêu (chồng nặng trước), cuối cùng là đồ mục tiêu đang cần.
 function cacMon(ctx) {
   const c = ctx.cargo ?? { stacks: [], specimens: [] };
+  const can = canChoMucTieu(ctx);
   const vat = c.stacks.filter((s) => s.qty > 0).map((s) => ({
     khoa: s.itemId, ten: tenVat(ctx, s.itemId), max: s.qty, kgMot: s.unitKg, sao: 0, chet: false,
+    can: can[s.itemId] ? { co: s.qty + coTrongKho(ctx, s.itemId), can: can[s.itemId] } : null,
   }));
   const mau = c.specimens.map((m) => ({
-    khoa: m.uid, uid: m.uid, ten: LOAI[m.speciesId] ?? 'Driftlife', max: 1, kgMot: m.kg, sao: m.live ? m.star : 0, chet: !m.live,
+    khoa: m.uid, uid: m.uid, ten: LOAI[m.speciesId] ?? 'Driftlife', max: 1, kgMot: m.kg, sao: m.live ? m.star : 0, chet: !m.live, can: null,
   }));
-  return [...vat, ...mau];
+  const nhom = (m) => (m.chet ? 0 : m.can ? 2 : 1);
+  return [...mau, ...vat].sort((a, b) => nhom(a) - nhom(b) || b.max * b.kgMot - a.max * a.kgMot);
 }
 
 export function moHinh(ctx, ui = {}) {
@@ -25,24 +37,22 @@ export function moHinh(ctx, ui = {}) {
   const mon = cacMon(ctx);
   const chon = mon.find((m) => m.khoa === ui.chon) ?? mon[0] ?? null;
   const n = chon ? Math.max(1, Math.min(chon.max, ui.n ?? 1)) : 0;
-  const slots = ctx.gear?.slots ?? ctx.game?.loadout ?? [];
   const bay = !ctx.trip || ctx.trip.state === 'flying';
+  const con = Math.max(0, c.capKg - c.kg);
   return {
     kg: c.kg,
     capKg: c.capKg,
+    con: so(con),
     day: c.capKg > 0 && c.kg >= c.capKg - 1e-6,
-    trangBi: slots.map((t, i) => ({
-      so: i + 1,
-      ten: t ? TRANG_BI[t]?.ten ?? t : null,
-      dan: t ? ctx.gear?.ammo?.[t] ?? null : null,
-      dung: i === (ctx.gear?.active ?? 0),
+    mon: mon.map((m) => ({
+      khoa: m.khoa, ten: m.ten, soLuong: m.can ? `${m.can.co}/${m.can.can}` : `x${m.max}`, kg: `${so(m.max * m.kgMot)} kg`,
+      sao: m.sao, chet: m.chet, can: !!m.can, chon: m.khoa === chon?.khoa,
     })),
-    mon: mon.map((m) => ({ khoa: m.khoa, ten: m.ten, soLuong: `x${m.max}`, sao: m.sao, chet: m.chet, chon: m.khoa === chon?.khoa })),
     chon: chon && {
       ten: chon.ten,
       n,
       max: chon.max,
-      phu: `${so(n * chon.kgMot)} kg${chon.uid ? (chon.chet ? ', mẫu chết' : `, sống ${chon.sao} sao`) : ''}`,
+      phu: `${chon.uid ? (chon.chet ? 'Mẫu chết. ' : `Sống ${chon.sao} sao. `) : ''}Thả xong còn ${so(con + n * chon.kgMot)} kg trống`,
       tha: chon.uid ? { uid: chon.uid } : { itemId: chon.khoa, qty: n },
     },
     lyDo: bay ? null : (ctx.player?.oxygen ?? 0) <= 0 ? 'Đang ngạt' : 'Chuyến đã kết thúc',
@@ -57,48 +67,44 @@ export const thaoTac = (ctx, ui, { ve, dong }) => ({
 });
 
 export function dung(mo, lam = {}) {
-  const the = mo.mon.map((m) => {
-    const e = theVat({ ten: m.ten, soLuong: m.soLuong, sao: m.sao, chet: m.chet, chon: m.chon, khoa: m.khoa, lam: () => lam.chon?.(m.khoa) });
+  const ds = mo.mon.map((m) => {
+    const e = dongMon({ ...m, phu: m.can ? 'Đang cần' : null, lam: () => lam.chon?.(m.khoa) });
     if (m.chon) e.dataset.focus = '1';
     return e;
   });
-  const dau = el('div', 'ui-cargo-dau', [el('h2', null, 'Cargo'), nut({ chu: 'Đóng', phim: 'Tab', lui: true, lam: lam.dong })]);
-  const kg = thanh({ nhan: mo.day ? 'Đầy' : 'Khối lượng', giaTri: mo.kg, toiDa: mo.capKg, chu: `${so(mo.kg)} / ${so(mo.capKg)} kg` });
-  const tb = el('div', 'ui-cargo-tb', mo.trangBi.map((s) => oTrangBi({ phim: s.so, ten: s.ten, dan: s.dan, dangCam: s.dung })));
-  const p = panel({ khoa: 'cargo', con: [the.length ? luoi(the) : trong('Túi trống')] });
-  p.prepend(dau, kg, tb);
   const c = mo.chon;
-  if (c) {
-    p.append(el('div', 'ui-cargo-day', [
+  const kg = thanh({ nhan: '', giaTri: mo.kg, toiDa: mo.capKg, chu: `${so(mo.kg)}/${so(mo.capKg)} kg` });
+  kg.classList.toggle('day-kg', mo.day);
+  const e = el('div', 'ui-cargo', el('section', 'ui-panel', [
+    el('div', 'ui-cargo-dau', [el('h2', null, 'Cargo'), nut({ chu: 'Đóng', phim: 'Tab', lui: true, lam: lam.dong })]),
+    el('div', 'ui-cargo-so', mo.day ? '▲ Đầy' : `Còn ${mo.con} kg`),
+    kg,
+    (() => { const o = el('div', 'ui-panel-than', ds.length ? ds : trong('Túi trống')); o.dataset.cuon = 'cargo'; return o; })(),
+    c && el('div', 'ui-cargo-day', [
       el('div', 'mon', [el('b', null, c.ten), el('div', 'ui-phu', c.phu)]),
       c.max > 1 ? chinhSo({ giaTri: c.n, min: 1, max: c.max, doi: (n) => lam.datSo?.(n) }) : null,
       nut({ chu: 'Thả', phim: 'R', phimTat: true, chinh: true, khoa: 'tha', tat: !!mo.lyDo, lyDo: mo.lyDo, lam: () => lam.tha?.(c.tha) }),
-    ]));
-  }
-  const goc = el('div', 'ui-cargo', p);
-  goc.dataset.bay = '1';
-  return goc;
+    ]),
+  ]));
+  e.dataset.bay = '1';
+  return e;
 }
 
 // Dữ liệu giả cho xem-ui.html.
-const TB = [
-  { so: 1, ten: 'Plasma Tether', dan: null, dung: true }, { so: 2, ten: 'Mining Drill', dan: null, dung: false },
-  { so: 3, ten: 'Plasma Rifle', dan: 24, dung: false }, { so: 4, ten: null, dan: null, dung: false },
-];
-const MON = ['Mảnh vỏ Cradle', 'Quặng sắt thiên thạch', 'Dây cáp', 'Bo mạch', 'Đồ Trái Đất vụn', 'Băng nước', 'Tấm thép nén', 'Van tiết lưu']
-  .map((ten, i) => ({ khoa: `v${i}`, ten, soLuong: `x${i + 1}`, sao: 0, chet: false, chon: i === 1 }));
-const GOC = { kg: 18.4, capKg: 30, day: false, trangBi: TB, mon: MON, lyDo: null,
-  chon: { ten: 'Quặng sắt thiên thạch', n: 1, max: 2, phu: '1,2 kg', tha: {} } };
+const MON = ['Mảnh vỏ Cradle', 'Quặng sắt thiên thạch', 'Dây cáp đứt', 'Bo mạch cháy', 'Đồ Trái Đất vụn', 'Băng nước', 'Tấm thép nén', 'Van tiết lưu']
+  .map((ten, i) => ({ khoa: `v${i}`, ten, soLuong: i > 5 ? `${i}/14` : `x${i + 1}`, kg: `${i + 1},4 kg`, sao: 0, chet: false, can: i > 5, chon: i === 1 }));
+const GOC = { kg: 18.4, capKg: 30, con: '11,6', day: false, mon: MON, lyDo: null,
+  chon: { ten: 'Quặng sắt thiên thạch', n: 1, max: 2, phu: 'Thả xong còn 12,8 kg trống', tha: {} } };
 export const mau = {
-  'Túi trống': { ...GOC, kg: 0, mon: [], chon: null },
+  'Túi trống': { ...GOC, kg: 0, con: '30', mon: [], chon: null },
   'Có đồ': GOC,
   'Đầy, nhiều món': {
-    ...GOC, kg: 30, day: true,
-    mon: Array.from({ length: 30 }, (_, i) => (i % 7 === 3
-      ? { khoa: `s${i}`, ten: 'Skitter Ray', soLuong: 'x1', sao: 0, chet: true, chon: false }
-      : i % 5 === 2 ? { khoa: `s${i}`, ten: 'Driftmoth', soLuong: 'x1', sao: 3, chet: false, chon: i === 2 }
+    ...GOC, kg: 30, con: '0', day: true,
+    mon: Array.from({ length: 30 }, (_, i) => (i < 3
+      ? { khoa: `s${i}`, ten: 'Skitter Ray', soLuong: 'x1', kg: '1,2 kg', sao: 0, chet: true, can: false, chon: false }
+      : i < 8 ? { khoa: `s${i}`, ten: 'Driftmoth', soLuong: 'x1', kg: '0,8 kg', sao: 3, chet: false, can: false, chon: i === 4 }
         : { ...MON[i % MON.length], khoa: `m${i}`, soLuong: 'x118', chon: false })),
-    chon: { ten: 'Driftmoth', n: 1, max: 1, phu: '1,2 kg, sống 3 sao', tha: {} },
+    chon: { ten: 'Driftmoth', n: 1, max: 1, phu: 'Sống 3 sao. Thả xong còn 0,8 kg trống', tha: {} },
   },
   'Đang ngạt': { ...GOC, lyDo: 'Đang ngạt' },
 };

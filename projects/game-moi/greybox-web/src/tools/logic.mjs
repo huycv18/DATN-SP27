@@ -135,7 +135,7 @@ export function vatTrenBanDo(ctx) {
       if (l) ra.push({ loai, x: l.x, z: l.z });
     }
   }
-  for (const b of map.beacons ?? []) if (b.known || ctx.trip?.beaconsFound?.includes(b.id)) ra.push({ loai: 'RecallBeacon', id: b.id, x: b.x, z: b.z });
+  for (const b of map.beacons ?? []) if (b.known || ctx.trip?.beaconsFound?.includes(b.id)) ra.push({ loai: 'RecallBeacon', id: b.id, x: b.x, z: b.z, ...(b.active === false && { bat: false }) });
   if (ctx.player) ra.push({ loai: 'Player', x: ctx.player.x, z: ctx.player.z, faceX: ctx.player.faceX, faceZ: ctx.player.faceZ });
   return ra;
 }

@@ -4,8 +4,9 @@
 import { napCaiDat, coGiaoDien, giamChuyenDong, goiY } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
+import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -141,7 +142,11 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (trang.mapCu !== ctx.map) { trang.mapCu = ctx.map; lamAnh(); }
     const p = ctx.player;
     const moi = moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius']);
-    if (moi.length) trang.suong.lan = (trang.suong.lan ?? 0) + 1;
+    if (moi.length) {
+      trang.suong.lan = (trang.suong.lan ?? 0) + 1;
+      const v = cacVung().find((o) => o.vong.some((vong) => trongVien(vong, p.x, p.z)));
+      if (v && !trongCinder(ctx.map)) (trang.suong.vung ??= new Set()).add(v.ten);
+    }
     for (const k of moi) moO(k);
   }
 

@@ -1,8 +1,10 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
 import { MAU, MAU_CANVAS } from '../ui/mau.mjs';
-import { vatTrenBanDo, xoayBanDo, khungBanDo, mauBanDo, thuocDo } from './logic.mjs';
+import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
-import { duongHinh } from '../ui/hinh-vat.mjs';
+import { anhMan, cacVung } from '../ui/hinh-vat.mjs';
+import { nhanVat } from '../data/cai-dat.mjs';
+import { createRng, hashSeed } from '../core/rng.mjs';
 
 const RONG = 1920;
 const CAO = 1080;
@@ -119,33 +121,92 @@ export function veCongCu(g, ctx, trang) {
   g.restore();
 }
 
-// Tranh map, nạp khi mở World Map lần đầu. Chưa có thì bản đồ vẽ nền trơn và viền như cũ.
-let tranh = null;
-function tranhMap() {
-  const f = duongHinh('map:nen');
-  if (!f || typeof Image === 'undefined') return null;
-  tranh ??= Object.assign(new Image(), { src: f });
-  return tranh.complete && tranh.naturalWidth ? tranh : null;
-}
+// Sương trên World Map ghép theo art/C/18-ui/dau.py (dau/khai-bao-dau.json): cụm mây rải lưới so le, chừa chỗ đã mở.
+// Xa chỗ đã mở thì mây đặc kín, nên chỉ rải cụm ở mép, phần còn lại tô thẳng.
+const MAY = { cach: 34, lech: 7, chua: 50, vien: 3, mep: 26, nha: [341, 760, 75] };
+const O_MO = 6; // u, gom các ô đã mở thành điểm thưa để đo khoảng cách
+const GIAY_SUONG = 0.5;
 
-// Sương phủ chỗ chưa tới, mép mềm. Chỉ dựng lại khi vừa mở thêm ô, vì làm nhòe cả tấm thì tốn.
-function tamSuong(trang, k, goc, ex, ez, vien) {
+function tamSuong(trang, k, chuyen) {
+  const su = trang.suong;
   const cu = trang.tamSuong;
-  if (cu?.su === trang.suong && cu.lan === trang.suong.lan) return cu.canvas;
-  const canvas = trang.canvasMoi(k.w, k.h);
+  const gio = performance.now() / 1000;
+  if (cu?.su === su && (cu.lan === su.lan || gio - cu.luc < GIAY_SUONG)) return cu.canvas;
+  const [nen, cum, mep] = ['dau:suong-nen', 'dau:suong-cum', 'dau:suong-mep'].map(anhMan);
+  if (!nen || !cum || !mep) return null;
+  // Điểm đã mở, px trong khung. Station Ember luôn có một vòng trống.
+  const mo = [[...MAY.nha]];
+  const co = new Set();
+  for (let n = 0; n < su.da.length; n++) {
+    if (!su.da[n]) continue;
+    const [i, j] = [Math.floor((n % su.nx) / O_MO), Math.floor(Math.floor(n / su.nx) / O_MO)];
+    if (co.has(j * 10000 + i)) continue;
+    co.add(j * 10000 + i);
+    const p = chuyen(su.minX + (i + 0.5) * O_MO, su.minZ + (j + 0.5) * O_MO);
+    mo.push([p.x - k.x, p.y - k.y, 0]);
+  }
+  const r = createRng(hashSeed(56, 'suong'));
+  const cumMep = [];
+  for (let y = -MAY.cach, hang = 0; y < k.h + 80; y += MAY.cach * 0.87, hang++) {
+    for (let x = -MAY.cach + (hang % 2) * MAY.cach / 2; x < k.w + 80; x += MAY.cach) {
+      const [px, py, goc] = [x + (r() - 0.5) * 2 * MAY.lech, y + (r() - 0.5) * 2 * MAY.lech, r() * Math.PI * 2];
+      let gan = null;
+      for (const m of mo) { const d = Math.hypot(px - m[0], py - m[1]) - m[2]; if (!gan || d < gan.d) gan = { d, m }; }
+      if (gan.d > MAY.chua && gan.d < MAY.chua + 110) cumMep.push({ px, py, goc, ...gan });
+    }
+  }
+  const lop = (bot, to) => {
+    const canvas = trang.canvasMoi(k.w, k.h);
+    const c = canvas.getContext('2d');
+    c.fillRect(0, 0, k.w, k.h);
+    c.globalCompositeOperation = 'destination-out';
+    for (const [x, y, rong] of mo) { c.beginPath(); c.arc(x, y, rong + MAY.chua + 56, 0, Math.PI * 2); c.fill(); }
+    c.globalCompositeOperation = 'source-over';
+    const co2 = cum.width / 2 - bot;
+    for (const q of cumMep) { c.save(); c.translate(q.px, q.py); c.rotate(q.goc); c.drawImage(cum, -co2, -co2, co2 * 2, co2 * 2); c.restore(); }
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = to(c);
+    c.fillRect(0, 0, k.w, k.h);
+    return canvas;
+  };
+  const canvas = lop(0, () => MAU_CANVAS.muc);
   const c = canvas.getContext('2d');
-  c.fillStyle = MAU_CANVAS.suong;
-  // Chỉ phủ trong viền: ngoài viền để tranh tối tự nhiên, nên lòng map vẫn sáng hơn một bậc (GDM 2026-12-24).
-  c.filter = 'blur(5px)';
-  duong(c, vien.map((p) => ({ x: p.x - k.x, y: p.y - k.y })), true);
-  c.fill();
-  c.globalCompositeOperation = 'destination-out';
-  c.filter = 'blur(4px)';
-  c.transform(ex.x, ex.y, ez.x, ez.y, goc.x - k.x, goc.y - k.y);
-  c.drawImage(trang.daMo, 0, 0);
-  trang.tamSuong = { su: trang.suong, lan: trang.suong.lan, canvas };
+  c.globalCompositeOperation = 'source-over';
+  c.drawImage(lop(MAY.vien, (g) => g.createPattern(nen, 'repeat')), 0, 0);
+  c.globalAlpha = 0.55;
+  for (const q of cumMep) {
+    if (q.d > MAY.chua + MAY.mep) continue;
+    c.save(); c.translate(q.px, q.py); c.rotate(Math.atan2(q.m[1] - q.py, q.m[0] - q.px)); c.drawImage(mep, -28, -28, 56, 56); c.restore();
+  }
+  trang.tamSuong = { su, lan: su.lan, luc: gio, canvas };
   return canvas;
 }
+
+// Tranh map làm nền Minimap, đặt đúng chỗ người đang đứng, rồi phủ chỗ chưa tới (D-EXP-49).
+function nenMinimap(g, trang, k, tam, tranh, goc, ex, ez) {
+  const K = KHUNG_TRANH;
+  const r = k.tiLe[0] / K.tiLe[0];
+  const px = K.w / 2 + (tam.x - tam.z - (K.tam.x - K.tam.z)) * K.tiLe[0];
+  const py = K.h / 2 - (tam.x + tam.z - (K.tam.x + K.tam.z)) * K.tiLe[1];
+  g.drawImage(tranh, k.x + k.w / 2 - px * r, k.y + k.h / 2 - py * r, K.w * r, K.h * r);
+  const canvas = (trang.suongNho ??= trang.canvasMoi(k.w, k.h));
+  const c = canvas.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'copy';
+  c.fillStyle = MAU_CANVAS.suong;
+  c.fillRect(0, 0, canvas.width, canvas.height);
+  c.globalCompositeOperation = 'destination-out';
+  c.setTransform(ex.x, ex.y, ez.x, ez.y, goc.x - k.x, goc.y - k.y);
+  c.drawImage(trang.daMo, 0, 0);
+  return canvas;
+}
+
+const dat = (g, khoa, p, co, goc = 0) => {
+  const h = anhMan(khoa);
+  if (!h) return false;
+  g.save(); g.translate(p.x, p.y); g.rotate(goc); g.drawImage(h, -co / 2, -co / 2, co, co); g.restore();
+  return true;
+};
 
 function veBanDo(g, ctx, trang, id, tam) {
   const k = khungBanDo(ctx, id);
@@ -166,8 +227,8 @@ function veBanDo(g, ctx, trang, id, tam) {
   g.globalAlpha = 1;
   g.clip();
   // Lòng map sáng hơn ngoài viền một bậc, để thấy hình dáng map cả khi chưa khám phá (GDM 2026-12-24).
-  const nen = id === 'world_map' && ctx.map.rim?.vien && yaw === 45 && trang.daMo ? tranhMap() : null;
-  if (nen) g.drawImage(nen, k.x, k.y, k.w, k.h);
+  const nen = ctx.map.rim?.vien && yaw === 45 && trang.daMo ? anhMan('map:nen') : null;
+  if (nen && id === 'world_map') g.drawImage(nen, k.x, k.y, k.w, k.h);
   else if (id === 'world_map' && ctx.map.rim?.vien) {
     duong(g, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z)), true);
     g.fillStyle = MAU.panel;
@@ -178,6 +239,7 @@ function veBanDo(g, ctx, trang, id, tam) {
   const goc = chuyen(su.minX, su.minZ);
   const ex = xoayBanDo(1, 0, k.tiLe, yaw);
   const ez = xoayBanDo(0, 1, k.tiLe, yaw);
+  const phuNho = nen && id === 'minimap' ? nenMinimap(g, trang, k, tam, nen, goc, ex, ez) : null;
   g.imageSmoothingEnabled = false;
   for (const [anh, doPhanGiai] of [[trang.anh, 1], [trang.anhVat[id].mo, trang.doPhanGiai]]) {
     g.save();
@@ -186,7 +248,9 @@ function veBanDo(g, ctx, trang, id, tam) {
     g.drawImage(anh, 0, 0);
     g.restore();
   }
-  if (nen) g.drawImage(tamSuong(trang, k, goc, ex, ez, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z))), k.x, k.y);
+  g.imageSmoothingEnabled = true;
+  const suong = phuNho ?? (nen ? tamSuong(trang, k, chuyen) : null);
+  if (suong) g.drawImage(suong, k.x, k.y);
   for (const v of vatTrenBanDo(ctx)) {
     const mau = mauBanDo(ctx, v.loai);
     if (v.loai === 'RecoveryCorridor') {
@@ -197,7 +261,7 @@ function veBanDo(g, ctx, trang, id, tam) {
       g.globalAlpha = 1;
     } else if (v.loai === 'ZoneBounds') {
       // Rìa cũ: chỉ World Map. Rìa mở: thêm Minimap, không kèm tên, cạnh đông (Rạn vụn, vật rắn) vẽ liền.
-      if (id !== 'world_map' && !v.dut) continue;
+      if (nen || (id !== 'world_map' && !v.dut)) continue; // trên tranh thì mép map đã có hình, chỗ chưa tới có sương
       g.strokeStyle = mau;
       g.lineWidth = 2;
       if (v.vien) {
@@ -220,12 +284,13 @@ function veBanDo(g, ctx, trang, id, tam) {
       const t = chuyen((v.minX + v.maxX) / 2, (v.minZ + v.maxZ) / 2);
       chu(g, v.ten, t.x, k.y + 70, { co: 24, dam: 700, canh: 'center', mau });
     } else if (v.loai === 'AreaLabel') {
-      if (id !== 'world_map') continue;
+      if (id !== 'world_map' || (nen && cacVung().length && !trang.suong.vung?.has(v.ten))) continue; // chưa vào vùng thì chưa có tên
       const t = chuyen(v.x, v.z);
-      chu(g, v.ten, t.x, t.y, { co: 20, dam: 700, canh: 'center' });
-      xuongDong(v.chuThich, Math.max(30, Math.ceil(v.chuThich.length / 2) + 6)).forEach((d, i) => chu(g, d, t.x, t.y + 19 + i * 16, { co: 13, canh: 'center', mau: MAU.chuPhu }));
+      chu(g, v.ten, t.x, t.y, { co: 24, dam: 700, canh: 'center' });
+      xuongDong(v.chuThich, 25).forEach((d, i) => chu(g, d, t.x, t.y + 23 + i * 22, { co: 20, canh: 'center', mau: MAU.chuPhu }));
     } else if (v.loai === 'EmberMooring') {
-      // Dấu mỏ neo.
+      // Có hình thì dấu nhà ở đúng Station Ember, không thì mỏ neo ở Ember Mooring.
+      if (nen && dat(g, 'dau:map-nha', chuyen(ctx.map.spawn?.x ?? 0, ctx.map.spawn?.z ?? 36), id === 'minimap' ? 36 : 48)) continue;
       const t = chuyen(v.x, v.z);
       g.strokeStyle = mau;
       g.lineWidth = 2.5;
@@ -240,10 +305,12 @@ function veBanDo(g, ctx, trang, id, tam) {
       g.stroke();
     } else if (v.loai === 'CinderEntrance') {
       const t = chuyen(v.x, v.z);
+      if (dat(g, 'dau:map-cua', t, id === 'minimap' ? 36 : 48)) continue;
       g.fillStyle = mau;
       g.fillRect(t.x - 6, t.y - 6, 12, 12);
     } else if (v.loai === 'RecallBeacon') {
       const t = chuyen(v.x, v.z);
+      if (dat(g, v.bat === false ? 'dau:map-beacon-tat' : 'dau:map-beacon-bat', t, id === 'minimap' ? 40 : 56)) continue;
       // Vòng rỗng có chấm giữa, khác hẳn mũi tên người chơi.
       g.strokeStyle = mau;
       g.fillStyle = mau;
@@ -265,6 +332,8 @@ function veBanDo(g, ctx, trang, id, tam) {
       }
       const d = xoayBanDo(v.faceX ?? 1, v.faceZ ?? 0, k.tiLe, yaw);
       const goc = Math.atan2(d.y, d.x);
+      const coMinh = id === 'minimap' ? 44 : 64;
+      if (dat(g, `dau:map-minh-${nhanVat()}`, t, coMinh) && dat(g, 'dau:map-huong', t, coMinh, goc + Math.PI / 2)) continue;
       const diem = (r, lech) => ({ x: t.x + r * Math.cos(goc + lech), y: t.y + r * Math.sin(goc + lech) });
       g.fillStyle = mau;
       duong(g, [diem(11, 0), diem(8, 2.5), diem(2, Math.PI), diem(8, -2.5)], true);
@@ -272,9 +341,6 @@ function veBanDo(g, ctx, trang, id, tam) {
     }
   }
   g.restore();
-  g.strokeStyle = 'rgba(255,255,255,0.6)';
-  g.lineWidth = 2;
-  g.strokeRect(k.x, k.y, k.w, k.h);
   return k;
 }
 

@@ -19,7 +19,7 @@ export function dung(mo, lam = {}) {
         })) : trong('Shop chưa có hàng'),
       }),
       panel({
-        ten: ct?.ten, rong: 640,
+        ten: ct?.ten, rong: 640, trang: !!ct,
         con: ct ? [
           hang({ nhan: 'Giá', giaTri: `${ct.gia} Tally` }),
           hang({ nhan: 'Trong kho đang có', giaTri: ct.coSan }),

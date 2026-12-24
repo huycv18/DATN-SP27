@@ -15,7 +15,7 @@ function phanChe(mo, lam) {
       con: mo.ds.length ? mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.trangThai, muc: d.muc, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) }))
         : trong('Chưa có công thức mở'),
     }),
-    panel({ ten: ct?.ten, phu: ct && `Trong kho đang có ${ct.coSan}`, khoa: 'vat-lieu', con: ct ? vatLieu(ct.vatLieu) : null }),
+    panel({ ten: ct?.ten, phu: ct && `Trong kho đang có ${ct.coSan}`, khoa: 'vat-lieu', trang: !!ct, con: ct ? vatLieu(ct.vatLieu) : null }),
     panel({
       ten: 'Làm', rong: 420,
       con: ct ? [
@@ -35,7 +35,7 @@ function phanNang(mo, lam) {
       ten: 'Nâng cấp', rong: 560, khoa: 'nang-cap',
       con: mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.trangThai, muc: d.muc, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) })),
     }),
-    panel({ ten: ct?.ten, phu: ct?.hieuUng, khoa: 'nang-vat-lieu', con: ct ? vatLieu(ct.vatLieu) : null }),
+    panel({ ten: ct?.ten, phu: ct?.hieuUng, khoa: 'nang-vat-lieu', trang: !!ct, con: ct ? vatLieu(ct.vatLieu) : null }),
     panel({
       ten: 'Giá', rong: 420,
       con: ct ? [

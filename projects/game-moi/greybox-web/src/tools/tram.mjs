@@ -29,7 +29,7 @@ import * as manCargo from '../ui/man/cargo.mjs';
 import * as manBuoiToi from '../ui/man/buoi-toi.mjs';
 import * as manChuanBi from '../ui/man/chuan-bi-ban.mjs';
 import * as manBaoCaoPhien from '../ui/man/bao-cao.mjs';
-import { mauBanDo, vatTrenBanDo } from './logic.mjs';
+import { mauBanDo, vatTrenBanDo, khungBanDo } from './logic.mjs';
 
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 const { KHOANG, MOC, LOAI, TRANG_BI, TEN_PHA } = game;
@@ -338,8 +338,9 @@ function moTamDung(ctx, ui) {
   return { nhiemVu: '', hoi: { ten: 'Thoát chuyến?', heQua: [`Cargo ${so(c.kg)} kg (${n} món) sẽ mất`, 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } };
 }
 
-const CHU_GIAI = [['▲', 'Bạn', 'Player'], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Beacon', 'RecallBeacon'], ['■', 'Lối vào Cinder', 'CinderEntrance'], ['⚓', 'Ember Mooring', 'EmberMooring']];
-export const moBanDo = (ctx) => ({ dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx).some((v) => v.loai === id)).map(([ky, ten, id]) => ({ ky, ten, mau: mauBanDo(ctx, id) })) });
+const CHU_GIAI = [['▲', 'Bạn', 'Player', () => `map-minh-${nhanVat()}`], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Recall Beacon', 'RecallBeacon', () => 'map-beacon-bat'],
+  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⚓', 'Station Ember', 'EmberMooring', () => 'map-nha']];
+export const moBanDo = (ctx) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))(khungBanDo(ctx, 'world_map')), dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx).some((v) => v.loai === id)).map(([ky, ten, id, hinh]) => ({ ky, ten, mau: mauBanDo(ctx, id), hinh: hinh?.() ?? null })) });
 
 function moHetChuong(ctx) {
   const g = ctx.game;

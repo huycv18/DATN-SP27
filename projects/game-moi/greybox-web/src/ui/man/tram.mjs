@@ -32,7 +32,7 @@ export function dung(mo, lam = {}) {
   const e = el('div', 'ui-tram', [
     tranh,
     phong.map((p) => {
-      const b = phongTranh({ ...p, ...vungKhoang(p.id), ben: benCua(p.id), lam: () => lam.moPhong?.(p.id) });
+      const b = phongTranh({ ...p, vong: vungKhoang(p.id).vong, cho: vungKhoang(p.id).dau, ben: benCua(p.id), lam: () => lam.moPhong?.(p.id) });
       return p.mucTieu ? laFocus(b) : b;
     }),
     el('header', 'ui-dau', [

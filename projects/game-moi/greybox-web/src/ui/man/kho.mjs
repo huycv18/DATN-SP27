@@ -99,7 +99,7 @@ export function dung(mo, lam = {}) {
         ]),
       }),
       panel({
-        ten: mo.chiTiet?.ten, rong: 460, khoa: 'chi-tiet',
+        ten: mo.chiTiet?.ten, rong: 460, khoa: 'chi-tiet', trang: !!mo.chiTiet,
         con: mo.chiTiet ? [
           hang({ nhan: 'Số lượng', giaTri: mo.chiTiet.soLuong }),
           mo.chiTiet.kgMoi && hang({ nhan: 'Mỗi đơn vị', giaTri: mo.chiTiet.kgMoi }),

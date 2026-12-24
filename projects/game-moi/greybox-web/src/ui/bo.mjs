@@ -33,12 +33,12 @@ export function man({ ten, phu, phai, than, chan }) {
   ]);
 }
 
-/** rong: bề rộng cố định tính bằng px thiết kế, bỏ trống thì giãn đều. */
-export function panel({ ten, phu, con, rong, khoa }) {
+/** rong: bề rộng cố định tính bằng px thiết kế, bỏ trống thì giãn đều. trang: khung trắng ngà, cho thứ đang đọc kỹ, mỗi màn tối đa một. */
+export function panel({ ten, phu, con, rong, khoa, trang }) {
   const hinh = hinhVat(ten, 'ui-icon-to'); // bảng chi tiết của một món thì có hình to cạnh tên
   const than = el('div', 'ui-panel-than', con);
   than.dataset.cuon = khoa ?? ten ?? 'panel';
-  const e = el('section', 'ui-panel', [ten && (hinh ? el('h2', 'ui-kem-icon', [hinh, ten]) : el('h2', null, ten)), phu && el('div', 'ui-phu', phu), than]);
+  const e = el('section', `ui-panel${trang ? ' trang' : ''}`, [ten && (hinh ? el('h2', 'ui-kem-icon', [hinh, ten]) : el('h2', null, ten)), phu && el('div', 'ui-phu', phu), than]);
   if (rong) e.style.flex = `0 0 ${rong}px`;
   return e;
 }
@@ -54,13 +54,20 @@ export function nut({ chu, phim: p, phimTat, chinh, nguy, chon, tat, lyDo, lam, 
   return el('span', 'ui-nut-bao', [b, el('small', 'ui-ly-do', lyDo)]);
 }
 
-const DAU = { dat: '✓ ', thieu: '✕ ' }; // đủ, thiếu: không chỉ dựa vào màu
+// Đủ, thiếu: dấu có hình riêng, không chỉ dựa vào màu.
+const DAU = (muc) => {
+  if (muc !== 'dat' && muc !== 'thieu') return null;
+  const e = el('i', `dau ${muc}`);
+  e.setAttribute('role', 'img');
+  e.setAttribute('aria-label', muc === 'dat' ? 'đủ' : 'thiếu');
+  return e;
+};
 
 export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
   // Tên món ở bên nào thì hình đứng cạnh tên bên đó.
   const icon = hinhVat(nhan);
   const iconPhai = icon ? null : hinhVat(giaTri);
-  const con = [icon ? el('span', 'ui-kem-icon', [icon, nhan]) : el('span', null, nhan), iconPhai ? el('span', 'gia-tri ui-kem-icon', [iconPhai, DAU[muc], giaTri]) : giaTri !== undefined && el('span', 'gia-tri', [DAU[muc], giaTri])];
+  const con = [icon ? el('span', 'ui-kem-icon', [icon, nhan]) : el('span', null, nhan), iconPhai ? el('span', 'gia-tri ui-kem-icon', [iconPhai, DAU(muc), giaTri]) : giaTri !== undefined && el('span', 'gia-tri', [DAU(muc), giaTri])];
   const lop = `${muc ? ` ${muc}` : ''}${chon ? ' dang-chon' : ''}`;
   if (!lam) return el('div', `ui-hang${lop}`, con);
   const b = nutBam(`ui-hang-nut${lop}`, con, khoa ?? String(nhan));
@@ -68,24 +75,30 @@ export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
   return b;
 }
 
-const HUY_HIEU = {
-  hong: 'M20 5a9 9 0 0 0-9 12L3 25l4 4 8-8a9 9 0 0 0 12-9l-5 4-5-1-1-5z', // cờ lê
-  duoc: 'M5 17l7 8L28 7', khoa: 'M9 15v-4a7 7 0 0 1 14 0v4M6 15h20v13H6z',
-};
 /** Một khoang bấm được trên tranh trạm. Chỉ vùng trong vong nhận chuột. dau: hong, duoc (đủ đồ để sửa), khoa hoặc bỏ trống. */
-export function phongTranh({ id, ten, ghiChu, trangThai, mucTieu, dau, tam: [x, y], vong, ben, lam }) {
+export function phongTranh({ id, ten, ghiChu, trangThai, mucTieu, dau, cho: [x, y], vong, ben, lam }) {
   const b = nutBam(`ui-phong${mucTieu ? ' muc-tieu' : ''}`, null, id);
   b.dataset.ben = JSON.stringify(ben);
   b.setAttribute('aria-label', [ten, trangThai.replace(/^[✓✕] /, ''), ghiChu].filter(Boolean).join('. '));
   b.innerHTML = `<svg viewBox="0 0 1920 1080"><polygon points="${vong.map((p) => p.join(',')).join(' ')}"/></svg>`;
   const o = el('span', 'o', [
-    mucTieu && el('span', 'mui', '▼'),
+    mucTieu && el('span', 'mui'),
     dau && el('span', `huy-hieu ${dau}`),
-    el('span', 'the', [el('b', null, ten), ghiChu && el('small', null, ghiChu)]),
+    el('span', `the${y > 780 ? ' tren' : ''}`, [el('b', null, ten), ghiChu && el('small', null, ghiChu)]),
   ]);
-  if (dau) o.querySelector('.huy-hieu').innerHTML = `<svg viewBox="0 0 32 32"><path d="${HUY_HIEU[dau]}"/></svg>`;
   Object.assign(o.style, { left: `${x}px`, top: `${y}px` });
   b.append(o);
+  bam(b, lam);
+  return b;
+}
+
+/** Dòng món trong danh sách trên khung navy: hình, tên kèm một dòng nhỏ, số lượng, cân nặng. can: đồ mục tiêu, có ghim. */
+export function dongMon({ ten, phu, soLuong, kg, sao, chet, can, chon, lam, khoa }) {
+  const b = nutBam(`ui-hang-nut ui-dong${chon ? ' dang-chon' : ''}`, [
+    hinhVat(ten, 'ui-icon', chet) ?? el('span', 'ui-icon'),
+    el('span', 'ten', [el('span', null, ten), (phu || chet || sao > 0) && el('small', null, chet ? '✕ Chết' : phu ?? saoChu(sao))]),
+    can && el('i', 'ghim'), el('span', 'so', soLuong), el('span', 'kg', kg),
+  ], khoa ?? ten);
   bam(b, lam);
   return b;
 }
@@ -177,7 +190,7 @@ export function xacNhan({ ten, heQua, dongY, quayLai }) {
 
 /** Dòng báo, tự ẩn sau 3 giây. */
 export function baoDong(chu, muc, song = 3000) {
-  const e = el('div', `ui-bao${muc ? ` ${muc}` : ''}`, [DAU[muc], chu]);
+  const e = el('div', `ui-bao${muc ? ` ${muc}` : ''}`, [DAU(muc), chu]);
   e.setAttribute('role', 'status');
   if (song) setTimeout(() => e.remove(), song);
   return e;

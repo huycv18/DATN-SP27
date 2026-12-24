@@ -535,6 +535,19 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
   }
 
+  // Hình Scrapmaw và vùng báo đòn to hơn phòng: cắt theo lòng phòng của con vật, để không thò ra ngoài vách.
+  // cao: phần dựng đứng được giữ lại phía trên sàn, 0 là chỉ mặt sàn.
+  function trongPhong(cam, o, cao, draw) {
+    const z = isCinder(ctx.map) && o ? ctx.map.zones?.find((v) => o.x >= v.minX && o.x <= v.maxX && o.z >= v.minZ && o.z <= v.maxZ) : null;
+    if (!z) { draw(); return; }
+    const at = (x, y, h) => { const p = cam.toScreen(x, y, h); return [p.x, p.y]; };
+    g.save();
+    path(g, [at(z.minX, z.minZ, 0), at(z.maxX, z.minZ, 0), at(z.maxX, z.minZ, cao), at(z.maxX, z.maxZ, cao), at(z.minX, z.maxZ, cao), at(z.minX, z.maxZ, 0)]);
+    g.clip();
+    draw();
+    g.restore();
+  }
+
   function sceneItems(view, c, visible) {
     const { camera: cam, player: pl, hazards, time } = view;
     const map = c.map;
@@ -578,18 +591,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const boss = { dx: 0, dy: 0, xoay: 0, sx: 1 + 0.286 * moi, sy: 1 + 0.286 * moi + tho, uon: 0, pha: 0 };
       return { nhip: cr.part === 'body' ? boss : cr.part ? null : nhipLoai(cr, time, giamChuyenDong()), lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
     };
-    // Hình Scrapmaw to hơn vòng va chạm: sát vách thì cắt theo lòng phòng, để chân không thò ra ngoài.
-    const trongPhong = (cr, draw) => {
-      const z = map.zones?.find((v) => cr.x >= v.minX && cr.x <= v.maxX && cr.z >= v.minZ && cr.z <= v.maxZ);
-      if (!z) { draw(); return; }
-      const CAO = 8; // u, quá đầu con vật
-      const at = (x, y, h) => { const p = cam.toScreen(x, y, h); return [p.x, p.y]; };
-      g.save();
-      path(g, [at(z.minX, z.minZ, 0), at(z.maxX, z.minZ, 0), at(z.maxX, z.minZ, CAO), at(z.maxX, z.maxZ, CAO), at(z.minX, z.maxZ, CAO), at(z.minX, z.maxZ, 0)]);
-      g.clip();
-      draw();
-      g.restore();
-    };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
@@ -599,7 +600,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         song: songOf(cr),
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
-      const than = cr.part === 'body' && look.image ? () => trongPhong(cr, look.draw) : look.draw;
+      const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, look.draw) : look.draw;
       add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
     };
 
@@ -994,7 +995,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const attacks = ctx.game ? attacksOf(ctx) : [];
       if (ctx.game) {
-        drawAttackFill(g, cam, attacks, giamChuyenDong() ? 0 : time); // 0: đậm đều, không nhịp
+        trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, giamChuyenDong() ? 0 : time)); // 0: đậm đều, không nhịp
         drawCoreRange(g, cam, ctx.boss);
         if (!ctx.boss || !findImage(['BS-1'], { state: 'p1' })) drawAnchorChains(g, cam, ctx.boss);
       }
@@ -1020,7 +1021,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 
       if (ctx.game && c.map) {
-        drawAttackOutline(g, cam, attacks);
+        trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
         drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
         dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);

@@ -49,6 +49,7 @@ export function kiemPhanTu(goc) {
   }
   for (const e of tren.querySelectorAll('*')) {
     if (!hienRa(e) || !e.textContent.trim()) continue;
+    if (e.matches('.ui-hud-o, .ui-hud-slot')) continue; // hình ô dụng cụ chủ ý tràn ra ngoài hộp 14 px
     const s = getComputedStyle(e);
     const cuonDoc = !!e.dataset.cuon;
     if (e.clientWidth && e.scrollWidth - e.clientWidth > 1) loi.push(`tràn ngang (${e.className || e.tagName}): "${e.textContent.trim().slice(0, 40)}"`);

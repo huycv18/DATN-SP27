@@ -1,19 +1,23 @@
 // UI-33 World Map: bản đồ vẽ trên canvas (src/tools/ve.mjs), đây là tên màn và chú giải.
 // Không nút, không focus: đang bay thì phím vẫn lái người.
 import { el, panel, phim } from '../bo.mjs';
+import { hinhMan } from '../hinh-vat.mjs';
 
 export const id = 'ban-do';
 
 export function dung(mo) {
+  const khung = el('div', 'khung');
+  for (const [k, v] of Object.entries({ left: mo.khung?.x ?? 58, top: mo.khung?.y ?? 112, width: mo.khung?.w ?? 1464, height: mo.khung?.h ?? 910 })) khung.style[k] = `${v}px`;
   return el('div', 'ui-ban-do', [
+    khung,
     el('h1', null, 'Bản đồ'),
     el('div', 'ui-phu dong', [phim('M'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
     panel({
       ten: 'Chú giải',
       con: mo.chuGiai.map((c) => {
-        const dau = el('span', null, c.ky);
+        const dau = (c.hinh && hinhMan(`dau:${c.hinh}`, 'dau-map')) || el('span', 'dau-map', c.ky);
         dau.style.color = c.mau;
-        return el('div', null, [dau, ` ${c.ten}`]);
+        return el('div', 'dong-giai', [dau, el('span', null, c.ten)]);
       }),
     }),
   ]);

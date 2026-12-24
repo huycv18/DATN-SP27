@@ -2,7 +2,9 @@
   "them": [
     "Demo đợt 4: có chỉ dẫn từng bước cho người mới ở đáy màn, làm được rồi thì không nhắc lại. Tắt được trong Cài đặt",
     "Màn mở đầu có bảng phím. Chuyến đầu luôn là một map chọn sẵn, đủ quặng, hòm và Driftmoth gần trạm",
-    "Giao diện mới, phần đầu: trạm là tranh mặt cắt bấm thẳng vào khoang, World Map nằm trên tranh map có sương",
+    "Giao diện mới: khung trắng ngà và navy có đường may, nút cam, cột Oxy và ô dụng cụ theo bộ hình của Art, áp cho mọi màn",
+    "Cargo là danh sách, món nên thả đứng đầu, đồ mục tiêu đang cần có ghim. World Map có sương mây, vào vùng nào mới hiện tên vùng đó",
+    "Trạm là tranh mặt cắt bấm thẳng vào khoang, World Map nằm trên tranh map có sương",
     "Hộp thoại nằm ở đáy màn với chân dung lớn. HUD gọn lại, chỉ mở to khi có thay đổi. Phông chữ mới",
     "Trong Station Cinder: tủ, trụ nguồn, bệ và bàn lái đã chắn đường",
     "Nền xa là bóng xác tàu, không còn khối cạnh thẳng. Đèn vách và đèn hiệu trên Station Cinder. Ống xì thổi thành vệt khí",

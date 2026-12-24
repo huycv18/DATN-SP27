@@ -1,12 +1,14 @@
 // Bảng màu, cỡ và phông của giao diện. Mã và tên theo ux-ui.md 2.14 "Bảng màu giao diện".
 // Thay giao diện thì sửa ba file: mau.mjs, kieu.mjs, bo.mjs. File khác không viết mã màu hay tên phông (test/giao-dien-nguon.test.mjs).
 export const MAU = {
-  nen: '#121236', panel: '#1B2350', o: '#252F63',
+  nen: '#121236', panel: '#1B2050', o: '#252F63',
+  trang: '#F3EFE6', muc: '#1D2045', mucPhu: '#565A80', // khung trắng ngà: nền, chữ, chữ phụ (art/C/18-ui/ban-giao-d5.md)
+  thieuTrang: '#B3261E', datTrang: '#176B58',          // thiếu, đủ trên khung trắng, luôn kèm dấu
   vien: '#4E5A8A',          // đường chia, viền trang trí
   vienNut: '#7C8AC4',       // viền nút phụ, ô bấm được
   chu: '#EAF1FF', chuPhu: '#AAB6DC',
-  amber: '#FFC857',         // nút chính (chữ màu nen), thứ đang chọn, mục tiêu
-  oxy: '#8AEBFF',           // chỉ thanh Oxy và số Oxy của mình trên HUD
+  amber: '#F26B1D',         // cam Ember: nút chính (chữ màu muc), thứ đang chọn, mục tiêu
+  oxy: '#62DDEB',           // chỉ thanh Oxy và số Oxy của mình trên HUD
   canhBao: '#FFF08A',       // Oxy 50% và 25%, gần đầy. Luôn kèm biểu tượng tam giác
   nguy: '#FF6B6B',          // Oxy 10%, thiếu, mất
   dat: '#6FDDA0',
@@ -41,11 +43,11 @@ export const MAU_CANVAS = {
 
 // HUD lúc bay (ban-giao/ui-clean-slate/hud-expedition). Màn trạm, cảng, menu vẫn dùng MAU. CSS: --ui-hud-<tên>.
 export const MAU_HUD = {
-  tam: '#0D1116', lot: '#05070A', net: '#66727E',
-  chu: '#EEF1E8', phu: '#AEB8C0',
-  oxy: '#3FE3F0',    // chỉ Oxy của mình
-  chuY: '#FFD23F',   // cần chú ý: hazard, lệch, đầy
-  mat: '#FF6A5C',    // mất ngay: Oxy 10%, sắp thoát, mẫu chết
+  tam: '#1B2050', lot: '#0C0F2C', net: '#565A80',
+  chu: '#EAF1FF', phu: '#AAB6DC',
+  oxy: '#62DDEB',    // chỉ Oxy của mình
+  chuY: '#FFF08A',   // cần chú ý: hazard, lệch, đầy
+  mat: '#FF6B6B',    // mất ngay: Oxy 10%, sắp thoát, mẫu chết
 };
 export const PHONG_HUD = PHONG;
 export const phongHud = (co = 'chu', dam = 'dam') => `${DAM[dam] ?? dam} ${CO_CANVAS[co] ?? co}px ${PHONG_HUD}`;
