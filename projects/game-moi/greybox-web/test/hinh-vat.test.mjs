@@ -36,6 +36,20 @@ test('Driftlife: bốn loài nhúc nhích khác nhau, tê liệt hay Giảm chuy
   assert.deepEqual(nhipLoai(con('DL-G05', { state: 'stasis' }), 3), nhipLoai(con('DL-G01'), 7, true));
 });
 
+test('tên sinh vật: chỉ con đang ngắm, đang bắt, và con đầu của loài mới gặp trong chuyến', async () => {
+  const { createTenLoai } = await import('../src/render/song.mjs');
+  const con = (id, speciesId, x, z = 0) => ({ id, speciesId, x, z, radius: 0.4 });
+  const ds = [con('m1', 'DL-G01', 3), con('m2', 'DL-G01', 5), con('k1', 'DL-G04', 0, 5), con('xa', 'DL-G05', 50)];
+  const ten = createTenLoai();
+  const luc = (time, them = {}) => [...ten.cua(ds, { pl: { x: 0, z: 0, faceX: -1, faceZ: 0 }, input: { aimActive: false }, giu: null, time, trongMan: (c) => c.x < 10, ...them })].sort();
+  assert.deepEqual(luc(1), ['k1', 'm1'], 'loài mới gặp hiện một con, con ngoài màn chưa tính');
+  assert.deepEqual(luc(6), []);
+  assert.deepEqual(luc(6, { input: { aimActive: true, aimX: 9, aimZ: 0 } }), ['m1'], 'ngắm thì hiện con gần nhất trên đường ngắm');
+  assert.deepEqual(luc(6, { giu: 'm2' }), ['m2']);
+  ten.quen();
+  assert.deepEqual(luc(7), ['k1', 'm1'], 'chuyến mới thì tính lại');
+});
+
 test('số lệch riêng: mã chỉ khác chữ cuối vẫn khác hẳn, đàn xa tản ra và mỗi màn có một đến hai đàn', async () => {
   const { lech } = await import('../src/render/dap-denh.mjs');
   const { danXa } = await import('../src/render/moc-nhin.mjs');

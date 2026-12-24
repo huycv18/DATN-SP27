@@ -13,7 +13,7 @@ import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
 import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows } from './hazard.mjs';
 import {
-  attacksOf, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks,
+  attacksOf, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
   drawAnchorChains, drawBeam, drawDrop, drawDropLabel, drawNodeWear,
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
@@ -236,6 +236,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let giat = 0; // độ giật của dụng cụ khung này
   const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
   const dangCu = new Map(); // id -> { dang, luc } lần đổi dáng gần nhất
+  const tenLoai = createTenLoai();
+  ctx.events.on('game:launch', () => tenLoai.quen());
   const riengCu = new Map(); // mã -> số lệch riêng, khỏi băm lại mỗi khung
   const rieng = (ma) => riengCu.get(ma) ?? (riengCu.set(ma, lech(ma)), riengCu.get(ma));
   const huongCu = new Map(); // id con vật -> đang lật hay không
@@ -593,7 +595,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const troi = dapDenh.cua(cr.speciesId, cr.id, cr.x, cr.z, time, { te: cr.state === 'stasis', nhanh: 0.5 + (0.5 * cr.hp) / cr.maxHp, mat: cr.faceDeg });
       const n = nhipLoai(cr, troi.t, giamChuyenDong(), dapDenh.hoSo(cr.speciesId)?.WingSquash);
       const co = 0.88 + 0.24 * rieng(cr.id); // đàn có con to con nhỏ, va chạm giữ nguyên
-      const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay, sx: n.sx * co, sy: n.sy * co };
+      // Chúc đầu theo hướng đang bơi trên màn. Hình gốc quay trái, lật rồi thì quay phải nên góc đổi dấu.
+      const mat = (cr.faceDeg * Math.PI) / 180;
+      const [m0, m1] = [cam.toScreen(cr.x, cr.z, 0), cam.toScreen(cr.x + Math.cos(mat), cr.z + Math.sin(mat), 0)];
+      const chuc = Math.max(-0.7, Math.min(0.7, Math.atan2(m1.y - m0.y, Math.abs(m1.x - m0.x)))) * (dapDenh.hoSo(cr.speciesId)?.HeadingTilt ?? 0) * (huongCu.get(cr.id) ? 1 : -1);
+      const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay + (cr.state === 'stasis' ? 0 : chuc), sx: n.sx * co, sy: n.sy * co };
       if (giamChuyenDong()) return ra;
       if (tuTrung >= 0 && tuTrung < 0.2) { const k = 1 - tuTrung / 0.2; ra.sx *= 1 - 0.18 * k; ra.sy *= 1 + 0.12 * k; ra.dx += Math.sin(time * 90) * 0.05 * k; }
       if (cr.state === 'held' && pl) {
@@ -895,6 +901,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
     for (const drop of dropsHere()) {
       if (!isNear(pl, drop)) continue;
+      if (drop.troi > 0 && drop.specimen && !drop.specimen.live) continue; // mẫu vừa rơi đang có dòng "Mẫu chết" của HUD-20
       // Mẫu vật mang tên loài, đồ xếp chồng mang tên đồ.
       const text = drop.specimen ? undefined : dropName(ctx, drop);
       if (text !== null) drawDropLabel(g, cam, drop, text);
@@ -1074,7 +1081,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
         else drawNames(cam, c.map, pl);
-        drawCreatureMarks(g, cam, ctx.creatures ?? [], ctx.gear?.beam?.targetId);
+        const giu = ctx.gear?.beam?.targetId;
+        const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
+        drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
         drawBeam(g, cam, pl, ctx.gear?.beam, ctx.creatures ?? [], time);
         captureHud(g, cam, ctx, pl, time);
       }

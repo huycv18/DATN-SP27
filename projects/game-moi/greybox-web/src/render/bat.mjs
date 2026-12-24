@@ -18,7 +18,7 @@ const INK = UI.nen;
 const SAFE = { x: 96, y: 54 }; // lề an toàn 5%
 
 export const LEAVING_AT = 0.4; // phần Grace còn lại thì báo "Sắp thoát" (số tạm)
-const SHOW = { escaped: 1, captured: 2, dead: 2, immune: 1 }; // giây
+const SHOW = { escaped: 1, captured: 2, dead: 1, immune: 1 }; // giây
 const PULL = 0.4; // giây con vật thu về phía người trước khi hiện thẻ
 const RING_PAD = 32;
 const RING_MIN = 96;
@@ -266,20 +266,8 @@ function card(g, x, y, item, taken) {
     top = up;
   }
   taken.push({ left, top });
-  const dead = item.kind === 'dead';
-  tam(g, left, top, CARD.w, CARD.h, { vien: dead ? H.mat : H.net, ray: dead ? H.mat : H.chu, vat: 22 });
+  tam(g, left, top, CARD.w, CARD.h, { vien: H.net, ray: H.chu, vat: 22 });
   const mid = left + CARD.w / 2;
-  if (dead) {
-    // Dấu gạch chéo lớn, không có ô sao.
-    g.strokeStyle = H.mat;
-    g.lineWidth = 8;
-    g.beginPath();
-    g.moveTo(mid - 18, top + 16); g.lineTo(mid + 18, top + 52);
-    g.moveTo(mid + 18, top + 16); g.lineTo(mid - 18, top + 52);
-    g.stroke();
-    words(g, item.label, mid, top + 90, H.mat, 28);
-    return;
-  }
   words(g, item.label, mid, top + 34, H.chu, 30);
   words(g, stars(item.star), mid, top + 70, H.chu, 30);
   words(g, kgText(item.kg), mid, top + 101, H.chu, 24);
@@ -324,7 +312,12 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
         card(g, p.x, p.y, item, cards);
         continue;
       }
-      if (item.kind === 'dead') { card(g, p.x, p.y, item, cards); continue; }
+      if (item.kind === 'dead') { // dòng nhỏ cạnh mẫu rơi, mờ dần ở phần ba cuối (GDM 2026-12-24)
+        g.globalAlpha = Math.min(1, (SHOW.dead - item.age) * 3);
+        words(g, item.label, p.x, p.y - 30, H.phu, 20);
+        g.globalAlpha = 1;
+        continue;
+      }
       RING[item.kind](g, p.x, p.y, r, item, time, still);
       stateLabel(g, item.label, p.x, p.y, r, item.kind);
     }

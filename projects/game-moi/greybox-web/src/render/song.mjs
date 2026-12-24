@@ -7,6 +7,7 @@ import { footprint } from './hinh.mjs';
 import { glow } from './dem.mjs';
 import { dauDungCu } from './dung-cu.mjs';
 import { dinhKhungBat } from './bat.mjs';
+import { rayCircle } from '../gear/geometry.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 export const SPECIES = {
@@ -142,19 +143,46 @@ function bar(g, x, y, width, ratio, color) {
 
 const MARK = { alert: ['!', '#FFE65A'], flee: ['>>', '#A8E8FF'] }; // tê liệt do bat.mjs vẽ
 
-// Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên loài ở con đầu đàn.
+// Tên sinh vật chỉ hiện cho con đang ngắm, con đang bắt, và con đầu tiên của mỗi loài gặp trong chuyến (4 giây).
+const TAM_NGAM = 8; // u
+const GIAY_GAP = 4;
+
+/** Con gần nhất trên đường ngắm, null khi không ngắm trúng con nào. */
+export function conNgam(creatures, pl, input) {
+  const [dx, dz] = input?.aimActive ? [input.aimX - pl.x, input.aimZ - pl.z] : [pl.faceX, pl.faceZ];
+  const L = Math.hypot(dx, dz);
+  let best = null;
+  let gan = TAM_NGAM;
+  for (const c of L ? creatures : []) {
+    const t = rayCircle(pl.x, pl.z, dx / L, dz / L, c.x, c.z, c.hitRadius ?? c.radius);
+    if (t !== null && t <= gan) { best = c; gan = t; }
+  }
+  return best;
+}
+
+/** Nhớ loài đã gặp trong chuyến. Trả tập mã các con được hiện tên lúc này. trongMan(c): con đó có trên màn không. */
+export function createTenLoai() {
+  const gap = new Map(); // loài -> { id, luc }
+  return {
+    quen: () => gap.clear(),
+    cua(creatures, { pl, input, giu, time, trongMan }) {
+      const hien = new Set([giu, conNgam(creatures, pl, input)?.id].filter(Boolean));
+      for (const c of creatures) if (!gap.has(c.speciesId) && trongMan(c)) gap.set(c.speciesId, { id: c.id, luc: time });
+      for (const { id, luc } of gap.values()) if (time - luc < GIAY_GAP && time >= luc) hien.add(id);
+      return hien;
+    },
+  };
+}
+
+// Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên của các con trong tập hienTen.
 // giu: id con đang bị Tether giữ. Con có khung bắt hay vòng tê liệt thì tên và máu dời lên trên khung.
-export function drawCreatureMarks(g, cam, creatures, giu = null) {
-  const named = new Set();
+export function drawCreatureMarks(g, cam, creatures, giu = null, hienTen = new Set()) {
   for (const c of creatures) {
     if (c.speciesId === 'BS-1') continue;
     const top = cam.toScreen(c.x, c.z, FLY + creatureHeight(c));
     const k = cam.scale();
     const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
-    if (!named.has(c.groupId)) {
-      named.add(c.groupId);
-      tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 13);
-    }
+    if (hienTen.has(c.id)) tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 13);
     if (c.hp < c.maxHp) bar(g, top.x, y - 8, 46, c.hp / c.maxHp, '#FF5A5A');
     const mark = MARK[c.state];
     if (mark) tag(g, mark[0], top.x + 34, y, mark[1], 18);

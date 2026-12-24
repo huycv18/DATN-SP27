@@ -235,6 +235,29 @@ test('chậm lại: trúng đòn thì khựng rồi hồi, trúng liên tục kh
   gan(keo(1, 290), 0.25, 0.03);
 });
 
+test('Sting Krill đi thành đàn: tụ lại, cùng hướng, không chồng nhau', async () => {
+  const w = await full();
+  const tb = (ds, f) => ds.reduce((s, c) => s + f(c), 0) / ds.length;
+  const do_ = { rong: 0, huong: 0, gan: 0, n: 0 };
+  w.run(8);
+  for (let k = 0; k < 20; k++) {
+    w.run(1);
+    for (const p of w.ctx.map.creatures.filter((o) => o.contentId === 'DL-G04')) {
+      const ds = w.ctx.creatures.filter((c) => c.groupId === p.id);
+      if (ds.length < 3) continue;
+      const [cx, cz] = [tb(ds, (c) => c.x), tb(ds, (c) => c.z)];
+      do_.n++;
+      do_.rong += tb(ds, (c) => Math.hypot(c.x - cx, c.z - cz));
+      do_.huong += Math.hypot(tb(ds, (c) => Math.cos((c.faceDeg * Math.PI) / 180)), tb(ds, (c) => Math.sin((c.faceDeg * Math.PI) / 180)));
+      do_.gan += tb(ds, (c) => Math.min(...ds.filter((o) => o !== c).map((o) => dist(o, c))));
+    }
+  }
+  for (const t of ['rong', 'huong', 'gan']) do_[t] /= do_.n;
+  assert.ok(do_.rong < 1.2, `đàn rộng ${do_.rong}`);
+  assert.ok(do_.huong > 0.6, `cùng hướng ${do_.huong}`);
+  assert.ok(do_.gan > 0.6, `chồng nhau ${do_.gan}`);
+});
+
 test('vật cản L1 chặn tầm nhìn', () => {
   const m = { solids: [{ id: 's', shape: 'box', x: 5, z: 0, w: 1, d: 4, rotDeg: 0 }], doors: [] };
   assert.equal(lineOfSight(m, 0, 0, 10, 0), false);

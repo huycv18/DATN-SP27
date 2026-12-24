@@ -33,6 +33,7 @@ function specOf(tables, speciesId) {
     memory: ai.MemoryDuration ?? Infinity, fleeTime: ai.FleeDuration ?? 0, restTime: ai.FleeRestDuration ?? 0,
     groupFlee: !!stats.GroupFleeEnabled, groupAggro: !!pop.GroupAggroEnabled,
     alertRadius: pop.GroupAlertRadius ?? 0, alertStep: pop.GroupAlertDelay ?? 0, spacing: pop.SeparationDistance ?? 0,
+    cohesion: pop.CohesionWeight ?? 0, align: pop.AlignmentWeight ?? 0, groupRadius: pop.GroupRadius ?? 0,
   };
 }
 
@@ -93,6 +94,7 @@ function spawnGroup(ctx, st, root, point) {
           kg: Math.round((minKg + rng() * (maxKg - minKg)) * 100) / 100,
           state: 'drift', stasisTime: 0, attack: null,
         },
+        slot: { x: rng() - 0.5, z: rng() - 0.5 }, // chỗ riêng trong đàn, để đàn không xếp hàng đều
       });
     }
   return agents;
@@ -235,11 +237,24 @@ export function init(ctx) {
   ctx.events.on('creature:captured', ({ id }) => withAgent(id, remove));
 }
 
+// Con còn bơi thong thả đứng đầu danh sách đàn thì dẫn, các con sau nhận thứ tự bám theo.
+function xepDan(list) {
+  const dan = new Map();
+  for (const a of list) {
+    a.dan = null;
+    if (a.mode !== 'idle' || a.held || a.stasisLeft > 0 || a.wakeLeft > 0 || a.attack) continue;
+    const d = dan.get(a.view.groupId);
+    if (!d) dan.set(a.view.groupId, { dau: a, so: 0 });
+    else a.dan = { dau: d.dau, hang: ++d.so };
+  }
+}
+
 export function step(ctx, dt) {
   const st = states.get(ctx);
   const list = current(ctx, st);
   if (!ctx.game) return;
   st.time += dt;
+  xepDan(list);
   for (const a of list) {
     const v = a.view;
     a.hitLeft = Math.max(0, a.hitLeft - dt);
