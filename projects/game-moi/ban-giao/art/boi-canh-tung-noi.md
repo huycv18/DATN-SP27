@@ -527,7 +527,7 @@ Lead 2026-12-25: đi xa phải thấy tối hơn, bụi dày hơn, cảnh khác 
 
 Vùng ghi quãng bay tới giữa vùng. Theo khu, nửa số chỗ nằm trong: Gần 77 u, Giữa 246 u, Xa 434 u.
 
-**Số đề xuất cho `config/chuong-1/SpaceMood.csv`** (PROPOSED). Giữa hai mốc thì nội suy thẳng, ngoài hai đầu thì giữ nguyên. Ba mốc màu lấy từ brief, đặt đúng giữa mỗi khu:
+**Số đang chạy, ở `config/chuong-1/SpaceMood.csv` và `SpaceZoneTint.csv`** (PROPOSED, commit `9107068`). Giữa hai mốc thì nội suy thẳng, ngoài hai đầu thì giữ nguyên. Ba mốc màu lấy từ brief, đặt đúng giữa mỗi khu:
 
 | Khoảng cách (u) | 60 | 250 | 435 |
 |---|---|---|---|
@@ -538,10 +538,17 @@ Vùng ghi quãng bay tới giữa vùng. Theo khu, nửa số chỗ nằm trong:
 | Bụi DEC-035, độ đậm sau vật, ngang người, trước người | 8, 5, 0% | 16, 10, 5% | 28, 14, 8% |
 | Tối mép màn | 0% | 15% | 35% |
 | Đêm, nhân độ sáng nền | 0,6 | 0,75 | 0,85 |
+| Sương L2, số trong config | 15% | 25% | 40% |
+| Sương L3, số trong config | 35% | 40% | 45% |
+| Sương L4, số trong config | 45% | 45% | 50% |
+| Sương thật trên L3, vì sương L2 phủ chồng lên | 45% | 55% | 67% |
+| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 70% | 75% | 84% |
+| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 10% | 30% |
 
 - Đêm ở khu Xa giữ 85%, đúng sàn "không tối hơn 15%" của brief.
 - Bụi trước người ở khu Xa không vượt 8%, và mờ hẳn trong 1,5 u quanh người chơi, để không che đòn đánh.
-- Sương của L2, L3, L4 (mục 8) pha về màu nền tại chỗ đó. Nền tối đi thì lớp sâu tự chìm theo.
+- Sương của L2, L3, L4 pha về màu nền tại chỗ đó. Nền tối đi thì lớp sâu tự chìm theo.
+- **Khu Gần và Giữa: xác tàu ở lớp sâu là bóng tối trên nền sáng. Khu Xa: xác tàu sáng hơn nền.** Vẽ món L2, L3 đủ hai mảng sáng và tối để cả hai kiểu đều đọc ra dáng.
 
 **Màu phụ của vùng**, trộn vào màu nền và sương, đậm dần trong 40 u quanh ranh vùng:
 
@@ -1108,7 +1115,7 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 
 ## 8. Số mới cho lớp sâu
 
-Thay các số ở `do-sau-thi-giac.md` 4.4 và 5. Tất cả PROPOSED. **Độ phủ đã chạy trên bản web** (`86f875e`) và đã vào GDD, trừ lòng The Great Hollow. Bảng độ rõ chưa thử.
+Thay các số ở `do-sau-thi-giac.md` 4.4 và 5. Tất cả PROPOSED. **Độ phủ đã chạy trên bản web** (`86f875e`) và đã vào GDD, trừ lòng The Great Hollow.
 
 **Vì sao đang trống.** Tính trên khung 20,3 x 16,1 u của camera 5,7, rải mảng ngẫu nhiên có giãn cách, 3000 khung mỗi mức:
 
@@ -1132,23 +1139,15 @@ Thay các số ở `do-sau-thi-giac.md` 4.4 và 5. Tất cả PROPOSED. **Độ 
 
 Luật dễ kiểm hơn phần trăm: **không điểm nào trong lòng map cách mép một hình lớn quá 7 u**, trừ lòng The Great Hollow. Người chơi luôn thấy 8,06 u quanh mình.
 
-**Độ rõ mới:**
+**Độ rõ:** sương và độ tối theo khoảng cách đã chạy, số ở mục 4.1. Không còn một trần tương phản chung cho L2, vì xác tàu là bóng tối ở khu Gần, Giữa và sáng hơn nền ở khu Xa. Trần sáng, nhòe và mật độ cạnh giữ số cũ ở `do-sau-thi-giac.md`.
 
-| | L2 cũ | L2 mới | L3 cũ | L3 mới | L4 cũ | L4 mới |
-|---|---|---|---|---|---|---|
-| Trần tương phản so với L1 | 22% | 35% | 22% | 28% | 22% | 15% |
-| Trần mật độ cạnh | 20% | 25% | 20% | 20% | 20% | 10% |
-| Sương | 15% | 15% | 45% | 35% | 75% | 65% |
-| Trần sáng | 60% | 60% | 40% | 50% | 25% | 30% |
-| Nhòe (px, 1080p) | 1,5 | 1 | 3 | 2 | 6 | 5 |
-
-Sau sương và trần sáng, L3 cũ chỉ còn khoảng 22% độ sáng gốc, L3 mới còn khoảng 32%. Thứ tự L2 rõ hơn L3, L3 rõ hơn L4 vẫn giữ. Parallax, độ cao, bóng và tốc độ trôi không đổi.
+Chưa làm: tách lòng The Great Hollow (tròn 35 u, L2 0%, L3 10%), và dải ngoài mép map vẫn 12% và 14%.
 
 **Kiểm khi thử:**
 
 1. Khung thu về 480 px, chuyển xám: thấy người trước, vật nhặt sau, bối cảnh sau cùng.
 2. Người chơi mới nhìn 10 ảnh vẫn trả lời đúng vật nào chạm được.
-3. Hình L2 bị tưởng là vật cản thì hạ trần tương phản L2 trước, không hạ độ phủ.
+3. Hình L2 bị tưởng là vật cản thì tăng sương L2 ở khoảng cách đó trước, không hạ độ phủ.
 
 ## 9. Truyện đã soát
 

@@ -107,7 +107,7 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 
 ### 4.4 Chống rối mắt
 
-- L2 đến L4 có mật độ cạnh tối đa 20% và tương phản cục bộ tối đa 22% so với L1 (PROTOTYPE).
+- L2 đến L4 có mật độ cạnh tối đa 20% và tương phản cục bộ tối đa 22% so với L1 (PROTOTYPE). Vành đai ngoài không dùng một trần tương phản: ở khu Gần và Giữa xác tàu là bóng tối trên nền sáng, ở khu Xa thì sáng hơn nền, độ rõ do sương quyết định (5.1, PROPOSED).
 - Sinh vật cảnh là sprite Driftlife tô một màu và làm nhòe. Ở L2 của Vành đai ngoài màu này sáng hơn nền một chút để nhìn ra được (PROPOSED), ở lớp khác là bóng đen. Không viền, không mắt sáng, không dùng màu báo tương tác.
 - Sinh vật cảnh ở L0 cách nhau ít nhất 20 giây và chỉ lướt qua mép màn (PROTOTYPE).
 - Cần đo ở nhiều độ phân giải, ban ngày và ban đêm, solo và co-op (TBD-MAP-02).
@@ -150,7 +150,7 @@ Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong
 | Phạm vi | MVP | MVP | Sau MVP | Sau MVP |
 | L2 phủ | Theo khu, bảng dưới | 28%, tính cả sàn bến 17% (PROPOSED) | 40% | 30% |
 | L3 phủ | Theo khu, bảng dưới | 30%, bằng khu Gần (PROPOSED) | 35% | 30% |
-| Sương L2, L3, L4 | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% |
+| Sương L2, L3, L4 | Theo khoảng cách, mục 5.1 | Theo khoảng cách, mục 5.1 | 15, 45, 75% | 15, 45, 75% |
 | Tỷ lệ xác tàu, còn lại là thiên thạch | Theo khu, bảng dưới | 60% | 45% | 70% |
 | Hệ số trôi | 1 | 1 | 1 | 1 |
 | Cảm giác | Xác tàu khổng lồ trôi ngay bên dưới | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
@@ -169,7 +169,32 @@ Ba mức đi kèm (PROPOSED):
 - Khu Xa: mỗi cụm 3 đến 6 mảnh.
 - Dải 8 u ngay ngoài mép map: L2 tối đa 12%, L3 tối đa 14%, không dày hơn khu bên cạnh, rồi thưa dần khi ra xa.
 
-Nhãn: PROTOTYPE. Nguồn đầy đủ: [config/VisualDepth.csv](../../config/VisualDepth.csv).
+### 5.1 Càng xa trạm càng tối
+
+Lead 2026-12-25: đi xa phải thấy tối hơn, bụi dày hơn, như lặn sâu. Số ở `config/chuong-1/SpaceMood.csv` và `SpaceZoneTint.csv` (PROPOSED, đã chạy trên bản web). Thang đo là khoảng cách thẳng tới cửa khí Ember. Giữa hai mốc nội suy thẳng, ngoài hai đầu giữ nguyên.
+
+| Khoảng cách (u) | 60 | 250 | 435 |
+|---|---|---|---|
+| Nền, trên màn | `#3A4A9C` | `#232A63` | `#0B1030` |
+| Nền, dưới màn | `#27336F` | `#171B47` | `#05071B` |
+| Sao | 100% | 35% | 8% |
+| Tinh vân | 80% | 45% | 30% |
+| Bụi sau vật, ngang người, trước người | 8, 5, 0% | 16, 10, 5% | 28, 14, 8% |
+| Tối mép màn | 0% | 15% | 35% |
+| Đêm, nhân độ sáng nền | 0,6 | 0,75 | 0,85 |
+| Sương L2, số trong config | 15% | 25% | 40% |
+| Sương L3, số trong config | 35% | 40% | 45% |
+| Sương L4, số trong config | 45% | 45% | 50% |
+| Sương thật trên L3, vì sương L2 phủ chồng lên | 45% | 55% | 67% |
+| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 70% | 75% | 84% |
+| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 10% | 30% |
+
+- Chỉ nền và cảnh tối đi. Người, vật nhặt, sinh vật, hazard, báo đòn và giao diện giữ độ sáng. Tầm nhìn và độ khó không đổi.
+- Bụi trước người chừa tròn 1,5 u quanh người chơi.
+- Tám vùng có màu phụ trộn 10 đến 20% vào nền, bảng ở `ban-giao/art/boi-canh-tung-noi.md` mục 4.1.
+- Station Cinder không dùng bảng này, giữ sương 15, 45, 75%.
+
+Nhãn: PROTOTYPE. Nguồn đầy đủ của độ phủ và lớp: [config/VisualDepth.csv](../../config/VisualDepth.csv).
 
 GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, sương, tỷ lệ xác tàu, trôi, trần che L0, cường độ bóng, cự ly nhận bóng. Các bảng `LayerVisualProfile`, `ShadowVisualProfile`, `OcclusionVisualProfile`, `MapVisualDepthProfile` nằm ở phần Advanced.
 
@@ -233,4 +258,5 @@ GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, 
 | 2026-12-20 | Lead chốt hệ thống lớp sâu, luật nằm rải ở map, combat, kỹ thuật | `demo-gameplay/de-xuat-he-thong-lop-sau.md` |
 | 2026-12-23 | Gom thành một GDD. Thêm bảo vệ hazard, cứu đồng đội, objective khi bị L0 che. Thêm nhãn và tham số từ Master Config | D-MAP-01 |
 | 2026-12-24 | Đợt 26: vật trôi và dập dềnh, danh sách vật đứng yên, bóng đàn ở L2 và L3 (4.4b) | `briefs/dot26-song-dong.md`, số ở `config/chuong-1` |
-| 2026-12-25 | Độ phủ L2, L3 mới theo khu và ở bến (5), vì map đang trống. Sương, trần sáng, tương phản giữ số cũ, đề xuất đổi nằm ở `ban-giao/art/boi-canh-tung-noi.md` mục 8 | GD-113, Tech Lead chạy trên bản web `86f875e` |
+| 2026-12-25 | Độ phủ L2, L3 mới theo khu và ở bến (5), vì map đang trống. Trần sáng, nhòe giữ số cũ | GD-113, Tech Lead chạy trên bản web `86f875e` |
+| 2026-12-25 | Thêm 5.1: nền, bụi, sương, độ tối theo khoảng cách. Vành đai ngoài bỏ trần tương phản chung (4.4) | GD-113, Tech Lead chạy trên bản web `9107068` |
