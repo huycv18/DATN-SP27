@@ -154,5 +154,12 @@ Chưa vẽ lại icon.
 - Arc Eel phóng điện duỗi thẳng nên trong ô đầu nhỏ hơn các trạng thái khác.
 - Hồi giống hệt bình thường, người chơi khó biết lúc nên đánh. Cần tín hiệu ở khâu hiệu ứng nếu muốn.
 - Sting Krill cỡ thật vẫn khó đọc trên ống tím. Dáng chết nhạt nên càng chìm.
-- Mức thương tích của Arc Eel chỉ rũ nhẹ (thân chữ S biến dạng mạnh thì gãy khúc), đọc chủ yếu nhờ màu.
 - Chưa thử động, chưa đo tương phản cho các dáng mới.
+
+## Tờ mức thương tích sửa lần 2 - 2026-12-24
+
+Chỉ bằng code trong `thuong_tich_v2.py`, không sinh ảnh.
+
+- Arc Eel: mào ép về chân mào (còn 55% rồi 24%), đầu gục 20 rồi 40 độ quanh cổ, độ cong thân còn 84% rồi 66% (uốn theo đường giữa thân, giữ nguyên bề dày). Vây là lớp cứng, không uốn. Trong tờ có thêm bản tô đen cạnh mỗi mức.
+- Vết nứt: mảnh đi khoảng một nửa, thuôn hai đầu, chạy song song mép thân, gặp chỗ quẹo gắt thì dừng.
+- Còn lỗi: ở mức Nặng, mào ép mỏng nên đường khâu và dấu chữ thập trên mào mất nét. Phóng to thấy mép thân Arc Eel đã uốn hơi gợn ở vài chỗ. Cỡ thật vết nứt gần như không thấy, mức thương tích đọc nhờ dáng và màu. Đây là biến dạng ảnh để chốt ý, asset cuối nên rig xương.
