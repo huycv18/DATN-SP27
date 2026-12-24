@@ -259,16 +259,30 @@ Sàn bến ENV-14 ở L2 rộng 16 x 10 u, x từ -4 đến 12, y từ 31 đến
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-01 Vòng đáp | Hàng về | Giữa sàn, tâm (3, 36), bán kính 2 | Phẳng | DEC-114, DEC-044, vạch LED DEC-100 | CUM-02: vạch LED sàn, máng cáp sàn |
-| CUM-02 Cẩu dỡ hàng | Nhấc hàng lên băng | Bắc x 3,4 đến 8 | 3,2, cụm chính | Cẩu DEC-012, tủ DEC-104, bảng DEC-101 quay về cửa khí, bình DEC-110, bệ DEC-120 | CUM-03: băng chuyền, LED mép sàn. CUM-04: máng cáp, bệ chung |
-| CUM-03 Băng và cổng quét | Quét hàng | Bắc x -1 đến 3,3 | 1,8 | Băng DEC-117, cổng DEC-118, màn DEC-102, hai thùng DEC-040 trên băng | CUM-05: băng chuyền, LED mép sàn |
-| CUM-04 Hàng chờ và tời bắc | Xếp hàng, giữ dây neo | Bắc x 8,1 đến 11,8 | 1,6 | Chồng thùng DEC-040, tời DEC-041 kéo về cọc neo (11, 41,5), hộp điện DEC-106 | CUM-02: máng cáp, bệ chung |
-| CUM-05 Thang nâng | Đưa hàng vào trạm | Góc tây bắc: bắc x -4 đến -1,1, tây y 38,2 đến 41 | 2,6 | Thang DEC-119, máng kín chui dưới Corridor vào vỏ trạm, cột DEC-113 | CUM-03: băng chuyền, LED mép sàn. CUM-06: ống vỏ trạm, máng cáp mép tây |
-| CUM-06 Nạp Oxy và drone | Nạp trước khi bay | Góc tây nam: tây y 31 đến 33,2, nam x -4 đến -0,2 | 1,6 | Trụ nạp hai bình DEC-110, đế sạc DEC-108, màn DEC-102, hộp điện DEC-106, cột DEC-113 | CUM-30: ống, máng cáp, LED mép sàn |
-| CUM-07 Điện và tời nam | Cấp điện cho bến | Nam x 4,9 đến 10,8 | 1,2 | Hai tủ DEC-104 bản thấp, DEC-101 bản thấp, tời DEC-041 kéo về cọc neo (11, 30,5), DEC-106 | CUM-30: ống, máng cáp, LED mép sàn |
-| CUM-30 Trụ sạc xe | Sạc xe chở hàng | Nam x 1,2 đến 4,4 | 1 | Xe DEC-112, trụ sạc, bảng DEC-101 bản thấp, bệ DEC-120 | CUM-06 và CUM-07: ống, máng cáp, LED mép sàn |
+| CUM-01 Vòng đáp | Hàng về | Giữa sàn, tâm (3, 36), bán kính 2 | Phẳng | DEC-114, DEC-044, vạch LED DEC-100 | CUM-02 và CUM-06: vạch LED sàn, máng cáp sàn |
+| CUM-02 Cẩu dỡ hàng | Nhấc hàng lên băng | Nam x 3 đến 8,6 | 4,7 tính từ sàn, cụm chính | Cẩu DEC-012 trên bệ xoay, thùng chờ, tủ, bình DEC-110 | CUM-03: băng chuyền, LED mép sàn. CUM-04: băng chuyền, ống |
+| CUM-03 Băng và cổng quét | Quét hàng | Nam x -2,4 đến 4 | 1,9 | Băng DEC-117, cổng DEC-118, thùng DEC-040, bàn xoay ở góc | CUM-05: bàn xoay, LED mép sàn |
+| CUM-04 Hàng chờ | Xếp hàng | Nam x 8,7 đến 11,7 | 1,9 | Thùng DEC-040 trên con lăn, giá đèn neo ở góc | CUM-02: băng chuyền, ống |
+| CUM-05 Thang nâng | Đưa hàng vào trạm | Tây y 31,1 đến 36,2 | 2,9 | Khung nâng DEC-119, tủ DEC-104, ống nối sang trạm | CUM-03: bàn xoay, LED mép sàn. CUM-30: ống, LED mép sàn |
+| CUM-06 Nạp Oxy | Nạp trước khi bay | Bắc x -1,1 đến 3,2 | 2 | Ba bình DEC-110, trụ nạp, ống dọc lan can | CUM-30 và CUM-07: ống dọc lan can, LED mép sàn |
+| CUM-07 Điều khiển bến | Theo dõi cả bến | Bắc x 3,3 đến 7,5 | 2,7 | Dãy tủ cao DEC-104, bàn ba màn DEC-102 | CUM-06 và CUM-98: ống dọc lan can, LED mép sàn |
+| CUM-30 Drone | Sạc drone | Góc tây bắc: bắc x -4 đến -1, tây y 38,2 đến 41 | 1,9 | Tủ có hai màn, hai drone DEC-108 trên đế sạc | CUM-06: ống dọc lan can, LED mép sàn |
+| CUM-98 Tời neo bắc | Giữ dây neo | Bắc x 7,5 đến 11,7 | 2,4 | Tời DEC-041 lớn, giá đèn neo ở góc | CUM-07: ống dọc lan can, LED mép sàn |
 
-Cụm ở mép nam sâu tối đa 1,6 u, ở mép bắc sâu tối đa 2 u, để không chạm vòng trống quanh phế liệu.
+**Bảng trên theo tranh bến đã vẽ và đang chạy trong Demo** (Artifact bản 80). Chiều cao tính từ mặt sàn bến, sàn thấp hơn mặt bay 2 u.
+
+**Khung va chạm đề xuất ở bến, chờ GDM mở khóa hình map.** Chỉ chặn phần nhô lên mặt bay hơn 0,5 u:
+
+| Mã | Món | Hình | Tâm (x, y) | Cỡ (u) | Nhô lên mặt bay |
+|---|---|---|---|---|---|
+| EMBER-007 | Thân cẩu | Tròn | (6,1, 31,9) | Bán kính 0,6 | 2,65. Tay cẩu ở trên đầu người, không chặn |
+| EMBER-008 | Dãy tủ cao | Hộp | (5,225, 40,45) | 3,35 x 0,9 | 0,75. Ngắn hơn hình 0,65 u để hở đủ 3 u tới cọc neo và trụ cửa khí |
+
+| Không chặn | Vì sao |
+|---|---|
+| Khung nâng hàng | Đứng giữa Recovery Corridor, ngay cạnh cửa khí. Hành lang phải về được từ mọi chỗ (D-EXP-45) |
+| Năm tháp ăng ten | Đỉnh chỉ nhô 0 đến 0,35 u, và đứng giữa vùng bay phía bắc bến |
+| Tời, bình Oxy, tủ góc tây bắc, cổng quét, hàng chờ | Đỉnh dưới hoặc ngang mặt bay |
 
 Mép đông để ngỏ làm lối tàu vào, chỉ có LED chìm. Đồ ở phần sàn x nhỏ hơn 0 nằm dưới Recovery Corridor, nên đèn ở đó chỉ dùng trắng.
 
@@ -486,7 +500,7 @@ Ngoài trời ở bến không tính theo mức phòng. Bến có: 4 màn, 7 c�
 
 | Nơi | Cụm | Chu vi (u) | Cửa, lối ngỏ (u) | Cụm dài (u) | % cả chu vi | % phần không phải cửa | Khoảng trống giữ được |
 |---|---|---|---|---|---|---|---|
-| Bến Ember, mép sàn 16 x 10 | 7 | 52 | 10 | 33,4 | 64% | 80% | Lòng sàn y từ 32,6 đến 39, hết chiều dài |
+| Bến Ember, mép sàn 16 x 10 | 8 | 52 | 10 | 39,3 | 76% | 94% | Lòng sàn y từ 32,6 đến 39, hết chiều dài |
 | C1 | 6 | 40 | 8 | 26,2 | 66% | 82% | Vuông x từ 0 đến 7,1, y từ 0,9 đến 11,1. Đường kéo buồng y từ 3 đến 9 trống hẳn |
 | C2 nửa đầu, vách bắc và nam | 5 | 32 | 3 | 21,3 | 67% | 73% | Lòng y từ 0,9 đến 11,1. Hai vệt Mảnh trôi và đường kéo buồng không bị chạm |
 | HUB | 6, chưa tính bàn | 31,7 | 11 | 15,1 | 48% | 73% | 2,5 u quanh bàn, lối 1,4 u tới tám cửa |
