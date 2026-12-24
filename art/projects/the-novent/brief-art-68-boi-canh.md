@@ -131,3 +131,23 @@ Lead: "Phần bối cảnh còn phải làm cả phần bên ngoài không gian 
 - Soi: khung 5,7 ở ba điểm bất kỳ trong vùng, không góc trống, trừ lòng hố của The Great Hollow. Che tên vùng vẫn nhận ra vùng.
 - VG1, VG2 gửi Art Lead soi và báo GDM kèm khung hình thật. Sáu vùng sau Art Lead tự duyệt.
 - Xong vùng nào giao vùng đó, kèm bảng tọa độ đặt hình L3, L2: `projects/game-moi/ban-giao/art/dat-hinh-ngoai-troi.md`.
+
+## Art tự ghép vùng ngoài trời vào game (Lead muốn tăng tốc, GDM 2026-12-25)
+
+Không chờ Tech Lead. Cách đặt món: `projects/game-moi/ban-giao/art/file-canh.md`, mục "Vùng, hẻm, cụm mốc". Lưu file vùng rồi chạy `node tools/canh/xuat.mjs VGx`.
+
+| Phiên | Ghép | Vẽ nốt chạy nền |
+|---|---|---|
+| art-bai-vo | VG1, rồi VG6 | |
+| art-trang-bi | VG2, rồi VG4, VG7 | VG4, VG7, cụm máy lạnh VG8 |
+| art-canh-mau | VG3, rồi VG5, VG8 | |
+
+Mỗi vùng trước khi báo:
+
+1. Chạy công cụ quét chỗ trống của Tech Lead (commit 18bc3b8), chụp ba khung thật ở 5,7. Soi viền xanh lá sót, xem khung vẽ còn dưới 16,6 ms.
+2. Dưới khoảng 1,2 MB sau nén. Trần cả game 24 MB. Món lặp dùng chung, lớp L3 giảm cỡ vì lớp này mờ sương.
+3. **Xuất và commit phải giữ khóa,** vì ba phiên cùng ghi `anh/bang-anh.json`: `mkdir C:/Users/Public/gpt-hang-doi/khoa-xuat` được thì mới xuất, commit xong thì `rmdir`. Không được thì chờ, đừng xóa khóa của phiên khác. Quá 10 phút thì hỏi Art Lead.
+4. Chỉ commit hình xuất và khai báo của đúng vùng đó, không push. Không sửa `greybox-web/src/` hay `tools/`. Cần luật code mới thì bỏ qua hiệu ứng đó, ghi lại, đi tiếp.
+5. Nhắn Tech Lead một dòng "VGx sẵn sàng đăng", nhắn Art Lead kèm đường dẫn ba khung. Mỗi vùng một tin. Art Lead soi rồi báo GDM.
+
+Máy còn khoảng 2,4 GB RAM trống: mỗi phiên một tiến trình Python, không giữ tranh lớn trong bộ nhớ.
