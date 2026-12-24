@@ -27,7 +27,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả đo | 3,9 đến 6,0 phút một chuyến ở chương 1, một người, ban ngày. Chưa đạt: quãng không gặp thứ đáng dừng dài 9,8 giây ở P90 so với mốc 8, và người tham bay gần chỉ thất bại 6% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs --dang-a` và `tools/kiem-map-dang-a.mjs` |
+| Kết quả đo | 3,9 đến 6,0 phút một chuyến ở chương 1, một người, ban ngày. Chưa đạt: quãng không gặp thứ đáng dừng dài 8,1 giây ở P90, sát mốc 8, và người tham bay gần chỉ thất bại 6% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs --dang-a` và `tools/kiem-map-dang-a.mjs` |
 
 ## Danh mục
 
@@ -444,7 +444,7 @@ Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn.
 **Rìa map**
 
 7. Bờ đặc: chỗ hai nhánh gần nhau, dưới 23 u, thì khoảng giữa lấp kín bằng xác và đá. Người chơi chạm vào thì dừng. Mốc lách tắt: bay ngoài viền tới một ngách, vùng hay cụm mốc chỉ được nhanh hơn đường trong nhiều nhất 40 u, là phần cắt góc mũi đất. Quá mốc thì thêm đá chắn ở chỗ đó.
-8. Viền mở: phía ngoài không có gì chặn. Bay quá viền 8 u thì bị dòng cuốn đưa vào lại chỗ vừa ra. Con số 23 u là hai dải bay tự do 8 u cộng hai lần bay lố 3,3 u, hẹp hơn thì lách tắt qua được.
+8. Viền mở: phía ngoài không có gì chặn. Bay quá viền 4 u thì bị dòng cuốn đẩy 18 u/s, đạt đủ lực sau 0,3 giây, đưa vào sâu 8 u và nhả khi đã vào được 6 u. Độ sâu tính từ mép dải bay tự do. Lực này không tính vào trần lực ngoài 12 u/s. Lead bay thử và chốt cỡ này ngày 2026-12-24 (PROTOTYPE). Mốc 23 u ở ý 7 tính theo số rìa cũ (tự do 8 u, lố 3,3 u mỗi bên). Rìa mới chỉ cần khoảng 9 u, nhưng giữ 23 u vì bờ đã dựng theo mốc đó.
 9. Phía đông là Rạn vụn, va chạm cứng.
 10. Recovery Corridor chạy hết rìa gần (LOCKED D-EXP-45). Rìa gần của hình này dài 72 u.
 
@@ -500,11 +500,11 @@ Ranh các dải (PROPOSED cho Vành đai ngoài. Hai dải sau giữ số cột 
 | Vành đai trong | 6 | 480 | 720 | 120 | 156 |
 | Vùng trung tâm | 8 | 720 | 1040 | 173 | 225 |
 
-Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất cho vùng nhìn 17,8 x 14,1 u, xoay 45 độ so với trục X, Z. Vòng tròn lớn nhất nằm trọn trong đó có bán kính 7,07 u.
+Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất, size 6,5, cho vùng nhìn 23,1 x 18,4 u, xoay 45 độ so với trục X, Z (PROTOTYPE, Lead chốt 2026-12-24). Từ người chơi tới mép trên, dưới là 9,19 u, tới mép trái, phải 11,56 u, dọc theo trục X hoặc Z 13 u.
 
 | Dải | Bán kính cần thấy | Vì sao | Kết quả | Nhãn |
 |---|---|---|---|---|
-| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Vừa đủ, 7,07 u | REFERENCE |
+| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Đủ, thấy được 9,19 u | REFERENCE |
 | Vành đai trong, Vùng trung tâm | 10 u | Loài lớn phát hiện ở 10 u | Chưa đủ | TBD-MAP-03 |
 
 Cách dựng camera ở [ky-thuat.md](ky-thuat.md) mục 2.6.
@@ -589,7 +589,7 @@ Cú hất của H01 giảm tốc như thường ở 12 u/s2, nên người chơi
 
 Vì sao H03 thử 4 u/s: 6 u/s bằng đúng tốc độ tối đa bậc 0, nên bay ngược luồng thì đứng yên, trái ý "đẩy ngược thì đi chậm". Ở 4 u/s, bay ngược còn 2 u/s, bay xuôi được 10 u/s. Greybox đổi qua lại được giữa hai mức, chốt ở TBD-09.
 
-Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 7,07 u tới người chơi chỉ còn 0,42 giây, ngắn hơn báo trước tối thiểu 1 giây.
+Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 9,19 u tới người chơi chỉ còn 0,54 giây, ngắn hơn báo trước tối thiểu 1 giây.
 
 ### 3.6 Mật độ và độ khó theo dải
 
@@ -1175,12 +1175,12 @@ Chưa đo bằng sim: chuyến đêm, chuyến hai người.
 
 ### 8.2 Đo trên map ghép thật có hình dáng
 
-Đo bằng `tools/kiem-map-dang-a.mjs`, 500 seed, ở khung camera size 5 và số rìa ghi trong mục 2.14. Khung hay rìa đổi thì phải đo lại, nhất là quãng trống và lách tắt (PROPOSED).
+Đo bằng `tools/kiem-map-dang-a.mjs`, ngày 2026-12-24. Phần ghép và nội dung chạy 500 seed, không phụ thuộc camera. Quãng trống và lách tắt đo ở camera size 6,5 và số rìa ở mục 2.14, hai thứ này đổi thì phải đo lại (PROPOSED).
 
 | Phép kiểm | Kết quả | Đạt khi |
 |---|---|---|
 | Ghép được | 500 trên 500 seed, đạt ngay lần thử đầu | Dưới 1% phải dùng map dự phòng |
-| Lách tắt ngoài viền | Nhiều nhất khoảng 35 u | Không quá 40 u |
+| Lách tắt ngoài viền, 24 map | Nhiều nhất 30 u | Không quá 40 u |
 
 | Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
 |---|---|---|---|---|
@@ -1190,11 +1190,13 @@ Chưa đo bằng sim: chuyến đêm, chuyến hai người.
 
 Số trung bình mỗi map ở hệ số 0,5. Khu Xa có số đá gấp 4 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
-| Quãng bay trống P90, 60 map | Hệ số 0,3 | Hệ số 0,5 đang dùng | Mốc |
+| Quãng bay trống P90, hệ số 0,5 | Size 5, 60 map | Size 6,5 đang dùng | Mốc |
 |---|---|---|---|
-| Thứ đáng dừng, cả map | 11,8 giây | 9,8 giây | 8 giây, chưa đạt |
-| Thứ đáng dừng ở Gần, Giữa, Xa | 11,8, 13,6, 5,5 giây | 10,8, 9,7, 5,1 giây | |
-| Thứ đáng nhìn, cả map | 7,3 giây | 7,0 giây | 8 giây, đạt |
+| Thứ đáng dừng, cả map | 9,8 giây | 8,0 giây ở 24 map, 8,1 giây ở 40 map | 8 giây, sát mốc |
+| Thứ đáng dừng ở Gần, Giữa, Xa | 10,8, 9,7, 5,1 giây | 8,7, 8,0, 4,4 giây ở 24 map | |
+| Thứ đáng nhìn, cả map | 7,0 giây | 5,5 giây ở 24 map, 5,4 giây ở 40 map | 8 giây, đạt |
+
+Khung rộng hơn nên quãng trống ngắn lại, không phải do thêm đồ trên map. Sim ở mục 8.1 không đọc cỡ khung camera, chỉ giả định tầm nhìn 9 u, gần khớp 9,19 u, nên không phải chạy lại.
 
 ## 9. Lệch tham chiếu (Dave the Diver)
 
@@ -1211,7 +1213,7 @@ Số trung bình mỗi map ở hệ số 0,5. Khu Xa có số đá gấp 4 lần
 
 | Câu hỏi | Phương án | Ai quyết |
 |---|---|---|
-| Camera có lùi ra ở vùng trống không | Giữ size 5. Khung hình lúc bay 17,8 x 14,1 u, Vực Trống rộng 157 u nên người chơi không thấy bờ. Bản web thử lùi size 5 tới 7 ở Vực Trống, mặc định tắt | Lead, sau khi bay thử |
+| Camera có lùi thêm ở vùng trống không | Nền đã là size 6,5 (23,1 x 18,4 u). Vực Trống rộng 157 u nên vẫn không thấy bờ. Bản web có công tắc lùi thêm 2 ở Vực Trống, mặc định tắt. Đề xuất để tắt: Lead đã ưng cỡ 6,5, lùi nữa thì nhân vật nhỏ hơn 83 px | Lead, khi thấy Vực Trống còn chật |
 | Bay thử có thấy trống không, nhất là lượt về | Đã chọn thêm mốc nhìn không vào túi (2.11, PROPOSED). Còn hỏi cảm giác của người bay thử | Lead, sau khi bay thử |
 | Người mới bay thẳng tới khu Xa có thấy bị phạt không | Để tự do, không thêm rào (PROPOSED). Oxy 330 vẫn tới được, nhưng thu 656 Tally so với 730 khi bay gần. Oxy 450 thì ngược lại, 889 so với 792 | Lead, sau khi bay thử |
 | Hai dải sau cách trạm thêm 240 u | Tới Vành đai trong mất 80 giây bay thẳng qua Vành đai ngoài. Cần đường tắt hoặc điểm xuất phát mới khi mở chương 2 | GDM, Sau MVP |
@@ -1283,3 +1285,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Giữ hệ số 0,3, 0,3, 1. Thêm mốc nhìn không vào túi ở khu Gần và Giữa (2.11). Tách quãng trống thành hai phép đo, ghi số đo trên map ghép (8). Khu Xa để tự do, bỏ điều kiện 15% và 40% chuyến tới khu Xa (8, 10). Tỷ lệ loài ban đêm chép theo config (3.6, 3.9) | GDM quyết 2026-12-24 | gd-world |
 | 2026-12-24 | Thêm hình dáng Vành đai ngoài: mục 2.14 (thứ đứng yên và thứ đổi, rìa, ngách), 3.11 (vùng, hẻm, ngách), 8.1 (sim). Sửa 2.1 ý 5 và 7, 6.6 ý 1 cho khớp. Mục 6.4 và bảng map dự phòng giữ lưới 12 x 8 tới khi bản web dựng xong | Lead chọn phương án ba vũng nối bằng hẻm | gd-world |
 | 2026-12-24 | Luật ghép theo bộ ghép của Tech Lead: bỏ khớp cổng, chunk đặt nghiêng, kiểm bằng bay thử trên lưới (2.9, 3.1, 3.4, 3.7, 4, 6.3). Khoang Kẹt là ngõ cụt, mốc lách tắt 40 u (2.14). Mục 6.4 chỉ còn để tra và cho cổng kiểm. Thêm số đo trên map ghép thật (8.2) | GDM duyệt, commit `4ebc9d4` | gd-world |
+| 2026-12-24 | Camera size 6,5 (3.1, 3.5, 10), số rìa mới (2.14 ý 8), đo lại quãng trống và lách tắt (8.2) | Lead bay thử và chốt | gd-world |
