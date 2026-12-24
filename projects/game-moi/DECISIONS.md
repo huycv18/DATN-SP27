@@ -790,3 +790,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Giường trong KH01 ở tờ Ember lúc hỏng không dựng thành asset. Chỗ đó để trống cho buồng của Ingrid và Linh (`tram-va-cang.md` T43).
 - Chia Oxy vẽ bằng ống mềm trắng xám nối hai bộ đồ, dài tối đa 1,5 u (PROPOSED).
 - Các hình là concept sinh bằng AI. Asset vào game vẽ lại bằng PhotoCraft hoặc VectorCraft.
+- Lead: "Thêm vòi nhỏ". Việt và Niamh có vòi đẩy nhỏ dưới đáy ba lô ngay từ cấp 0 (LOCKED). Thruster cấp 1 thay bằng vòi lớn.

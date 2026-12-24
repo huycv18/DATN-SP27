@@ -8,7 +8,7 @@ Lead 2026-12-24: "hoàn thiện cho tôi concept Art và tự động duyệt m�
 
 | # | Nhóm | Phải có | Nguồn luật | Đã có |
 |---|---|---|---|---|
-| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Đủ, thêm tờ thao tác co-op. Vòi Thruster bậc 0 chờ Lead |
+| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Đủ, đang gắn vòi đẩy nhỏ vào các dáng ngoài không gian |
 | 2 | Phản diện: Daskel (WD-P1), Maro (WD-P2) | Mỗi người turnaround và 4 biểu cảm. Maro đủ hai dạng: cải trang và lộ mặt. Một tờ so cỡ với Việt | `ho-so-nhan-vat.md` 2b.4 | Đủ |
 | 3 | NPC: Ingrid (RS-1), Linh (RS-2) | Mỗi người turnaround và 5 biểu cảm theo hồ sơ, dáng nằm trong buồng ngủ đông dùng chung | `ho-so-nhan-vat.md` 2b.2 | Đủ |
 | 4 | Driftlife: Driftmoth, Skitter Ray, Sting Krill, Arc Eel | Mỗi loài một tờ: bình thường, cảnh giác, báo đòn, tê liệt, bị bắt, chết | `combat-driftlife.md` | Đủ |
@@ -16,13 +16,13 @@ Lead 2026-12-24: "hoàn thiện cho tôi concept Art và tự động duyệt m�
 | 6 | Map | Vành đai ngoài ba khu Gần, Giữa, Xa kèm tường Rạn vụn, vật khai thác và ba hazard đặt đúng chỗ. Cinder đủ bảy khu. Ember lúc hỏng và đã sửa, phòng Cảng, buồng ngủ đông. Một tờ nhìn tổng thể cả map chương 1 | `map.md`, `do-sau-thi-giac.md`, `tram-va-cang.md` | Đủ |
 | 7 | Vật phẩm | Đủ icon MVP, danh sách ở dưới | `vat-pham.md` | Đủ 46 |
 | 8 | Vũ khí và dụng cụ | Plasma Tether (bỏ bình kính), Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter, Bộ kích nguồn | `vat-pham.md` TOL | Đủ bảy |
-| 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Đủ, trừ vòi Thruster bậc 0 chờ Lead |
+| 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Đủ |
 
 Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM đối chiếu lại 2026-12-24, chỉ còn các việc dưới đây.
 
 | Việc còn lại | Cách làm |
 |---|---|
-| Vòi Thruster bậc 0 sau lưng Việt, Niamh | Chờ Lead |
+| Gắn vòi đẩy nhỏ `trang-bi-mac/manh/voi-b0.png` vào turnaround đồ ngoài, dáng bay, dáng cầm dụng cụ, thao tác co-op, hai tranh Vành đai ngoài | Lead chọn thêm vòi 2026-12-24. Ghép bằng code, không sinh lại hình người |
 
 Hình mẫu cho xác tàu và thiên thạch lớp chơi là `map-ngoai/kit/` (tím xám). Mảnh vỡ xanh lam ở `vanh-dai/to-k20-cac-lop.png` và `ghep-thu-gameplay.png` là bản cũ, chỉ dùng để xem cách tách lớp.
 
