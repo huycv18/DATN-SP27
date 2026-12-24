@@ -80,3 +80,23 @@ Lời người dùng khi xem 12 bìa thật: "t chọn citizen sleeper". Phần 
 
 **Cách làm:** một lượt sinh khung dọc 2:3 không chữ, chừa 24% trên cho logo, kèm ref nhân vật đã chốt. Tối đa hai lượt bù. Soi: đúng mặt hai người, đủ ngón, ống nối đúng hai đầu, đồ vật đúng thiết kế. Logo và chữ đặt bằng code. Lưu luôn bản không chữ.
 **Ra:** `C/12-nhan-dien/poster/chung-mot-hoi/v1.png` 2400 x 3600, `v1-khong-chu.png`, `gen/`, `dung.py`. Không đưa tên game khác vào prompt. Không commit, không chạy lệnh Photoshop.
+
+# Phần 5 - Thêm sáu poster cùng hướng, 2026-12-25
+
+Lời người dùng sau khi xem "Chung một hơi" v1: "thêm t nhiều poster nữa". Cùng năm nguyên tắc ở phần 4, cùng nét với v1, cùng logo gốc. **Mỗi bản một màu nền tối phẳng khác nhau** để logo vàng cam vẫn nổi. Không bản nào lặp bố cục v1.
+
+| Mã | Hình | Nền | Khẩu hiệu |
+|---|---|---|---|
+| **2. Kéo về nhà** | Việt cỡ lớn bay chéo lên góc phải, vai choàng cáp, kéo buồng ngủ đông to nằm chéo ngược ở nửa dưới, qua kính thấy Linh ngủ. Cáp căng là đường chéo chính | Xanh cổ vịt đậm | Còn người, còn trạm. |
+| **3. Giờ nghỉ** | Việt và Niamh ngồi cạnh nhau, thòng chân ở mép một tấm vỏ tàu đâm chéo từ góc dưới trái. Mũ tháo để bên cạnh trong khoang kính nhỏ, đồ trong trạm, hai cốc và hộp đồ ăn, Driftmoth xúm quanh đèn. Xác tàu cùng sắc nền phía sau | Mận sẫm | Tận thế thì cũng phải ăn. |
+| **4. Vòng lươn** | Arc Eel khổng lồ uốn chữ S hết khung, thân chui ra khỏi mép rồi vòng lại. Niamh nhào lộn ngược ở vòng giữa, tay cầm Stasis Gun, đồ rơi khỏi túi | Đỏ rượu | Ngoài kia, bạn là khách. |
+| **5. Kỹ sư trưởng** | Ingrid nằm ngửa trôi chéo, ôm cờ lê khổng lồ như ôm gối, mắt lim dim, quanh người là cả xưởng: ốc, bánh răng, kìm, cuộn dây, cánh tay máy bé, cốc | Xanh rêu đậm | Hỏng thì sửa. |
+| **6. Trong lòng bàn tay** | Bàn tay móng dài của Daskel từ góc trên thò xuống choán nửa khung, giữa các ngón là trạm Ember nhỏ sáng đèn, Việt và Niamh bé xíu bay ra khỏi kẽ tay | Xanh đen ngả lục | Trạm này không bán. |
+| **7. Ngày về** | Nhìn từ trên xuống: cửa khí tròn mở ở góc dưới phải, Niamh thò người ra với tay, Việt đang bay ngược về, tay hai người sắp chạm nhau ở giữa khung, lưới đầy phế liệu kéo lê sau lưng Việt tràn mép | Nâu cà phê đậm | Về trước khi hết hơi. |
+
+- Bản 3 không vẽ người hít thở ngoài chân không: hai người ngồi sau một vòm kính trong, mép vòm thấy rõ.
+- Mặt đúng `than-mat-moi-*`, `bieu-cam-*` bản mới. Quái theo `driftlife/chinh/`. Dáng tự nhiên, không nhấn hông hay ngực.
+- Chữ: **bỏ hết chữ "(tạm)"**. Ba dòng đáy cùng cỡ, cùng màu, cách đều. Khoảng trống trên logo chỉ còn khoảng 6% chiều cao. Vị trí logo có thể đặt đáy ở hai bản để cả bộ không giống nhau.
+- Mỗi bản một lượt sinh, tối đa hai lượt bù cho cả bộ. **Xong bản nào nhắn quản lý bản đó**, thứ tự 2, 4, 6, 3, 7, 5.
+- Làm trước tiên, chỉ bằng code: sửa chữ và đẩy logo của v1, lưu `v2.png`.
+- Ra `C/12-nhan-dien/poster/chung-mot-hoi/`: `v2.png`, `2-keo-ve-nha.png`, `3-gio-nghi.png`, `4-vong-luon.png`, `5-ky-su-truong.png`, `6-long-ban-tay.png`, `7-ngay-ve.png`, kèm bản không chữ trong `gen/`.
