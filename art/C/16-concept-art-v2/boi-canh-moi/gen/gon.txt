@@ -1,0 +1,8 @@
+Image 1 is a game background with slightly too much small detail. Images 2 and 3 are the approved backgrounds of the same game: they set how rich, how dark and how worn it may look. Redraw image 1 with a LITTLE less detail, as one human illustrator with an ink brush would, still clearly the same picture: same composition, camera, objects, places, colours, and the same darkness as image 1. This is a light clean-up, not a simplification into flat icons.
+Take away about a quarter:
+- roughly half of the cracks, scratches and chips; leave them in a few chosen spots near edges, and let the rest of each surface rest as a quiet, slightly uneven painted area
+- the smallest things: bolts, rivets, tiny boxes, little vents, thin spare wires, half of the smallest floating stones
+- small rust specks join into fewer, larger, irregular patches
+Keep the worn material, the muted violet-grey and burnt orange, the layered plates, the shelves, crates, pipes and cables that tell the story, and the hard-edged shadows with a little short hatching.
+Hand feeling: outline weight varies along each stroke, thicker outside, thin inside; straight edges a little wobbly; corners a little off; repeated things never identical or evenly spaced; a few lines left open.
+No bright flat vector look, no thick even outlines, no gradients, no glow. Wide 16:9, filled edge to edge. No people, no creatures, no text, no letters, no numbers.
