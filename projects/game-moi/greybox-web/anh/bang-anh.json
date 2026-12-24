@@ -9391,258 +9391,6 @@
    "lop": "ngoai",
    "mon": 16
   },
-  "KH07-da-sua|sang|000|Đèn sàn và vách": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/0e58a38416fd.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -191.06,
-    427.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "sang",
-   "mon": 1
-  },
-  "KH07-da-sua|sang|001|Đèn cửa sang Trung tâm": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/1059169d2c44.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -511.06,
-    58.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "sang",
-   "mon": 2
-  },
-  "KH07-da-sua|sang|002|Đèn bảng đơn và khay": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/eb4eac8b4ffe.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -927.06,
-    123.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "sang",
-   "mon": 3
-  },
-  "KH07-da-sua|sang|003|Đèn máy phân loại hàng": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/59a5017baa11.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -694.06,
-    195.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "sang",
-   "mon": 4
-  },
-  "KH07-da-sua|sang|004|Đèn vách nam": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/1bc8e82c9463.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -562.06,
-    -84.2
-   ],
-   "room": "KH07-da-sua",
-   "lop": "sang",
-   "mon": 5
-  },
-  "KH07-da-sua|L1|005|Vách nam [0,4x0,4 cao 0,6]": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/222691f9c44a.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -504.06,
-    -65.2
-   ],
-   "room": "KH07-da-sua",
-   "lop": "L1",
-   "mon": 6,
-   "foot": [
-    [
-     0.06,
-     -6.94
-    ],
-    [
-     0.46,
-     -6.94
-    ],
-    [
-     0.46,
-     -6.54
-    ],
-    [
-     0.06,
-     -6.54
-    ]
-   ],
-   "h": 0.6
-  },
-  "KH07-da-sua|L1|006|Máy phân loại hàng [2,3x2,6 cao 2]": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/d82620dbe2fe.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -671.06,
-    205.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "L1",
-   "mon": 7,
-   "foot": [
-    [
-     3.17,
-     -8.21
-    ],
-    [
-     5.47,
-     -8.21
-    ],
-    [
-     5.47,
-     -5.61
-    ],
-    [
-     3.17,
-     -5.61
-    ]
-   ],
-   "h": 2
-  },
-  "KH07-da-sua|L1|007|Bảng đơn và khay [0,8x2 cao 1,1]": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/91e8ccccc994.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -921.06,
-    124.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "L1",
-   "mon": 8,
-   "foot": [
-    [
-     4.97,
-     -9.09
-    ],
-    [
-     5.77,
-     -9.09
-    ],
-    [
-     5.77,
-     -7.09
-    ],
-    [
-     4.97,
-     -7.09
-    ]
-   ],
-   "h": 1.1
-  },
-  "KH07-da-sua|L1|008|Cửa sang Trung tâm [0,3x1,6 cao 1,3]": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/31102dcde001.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -492.06,
-    64.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "L1",
-   "mon": 9,
-   "foot": [
-    [
-     3.22,
-     -4.82
-    ],
-    [
-     3.52,
-     -4.82
-    ],
-    [
-     3.52,
-     -3.22
-    ],
-    [
-     3.22,
-     -3.22
-    ]
-   ],
-   "h": 1.3
-  },
-  "KH07-da-sua|san|009|KH07 nền": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/2962148adc2c.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -144.06,
-    473.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "san",
-   "mon": 10
-  },
-  "KH07-da-sua|ngoai|010|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/KH07-da-sua/a85bd21fe2e3.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    822.94,
-    1002.8
-   ],
-   "room": "KH07-da-sua",
-   "lop": "ngoai",
-   "mon": 11
-  },
   "KH13-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
    "file": "canh/KH13-da-sua/eaf951b1b085.webp",
@@ -16548,6 +16296,258 @@
    "room": "KH06-da-sua",
    "lop": "ngoai",
    "mon": 12
+  },
+  "KH07-da-sua|sang|000|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/0e58a38416fd.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -191.06,
+    427.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "sang",
+   "mon": 1
+  },
+  "KH07-da-sua|sang|001|Đèn cửa sang Trung tâm": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/1059169d2c44.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -511.06,
+    58.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "sang",
+   "mon": 2
+  },
+  "KH07-da-sua|sang|002|Đèn bảng đơn và khay": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/eb4eac8b4ffe.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -927.06,
+    123.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "sang",
+   "mon": 3
+  },
+  "KH07-da-sua|sang|003|Đèn máy phân loại hàng": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/59a5017baa11.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -694.06,
+    195.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "sang",
+   "mon": 4
+  },
+  "KH07-da-sua|sang|004|Đèn vách nam": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/1bc8e82c9463.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -562.06,
+    -84.2
+   ],
+   "room": "KH07-da-sua",
+   "lop": "sang",
+   "mon": 5
+  },
+  "KH07-da-sua|L1|005|Vách nam [0,4x0,4 cao 0,6]": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/222691f9c44a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -504.06,
+    -65.2
+   ],
+   "room": "KH07-da-sua",
+   "lop": "L1",
+   "mon": 6,
+   "foot": [
+    [
+     0.06,
+     -6.94
+    ],
+    [
+     0.46,
+     -6.94
+    ],
+    [
+     0.46,
+     -6.54
+    ],
+    [
+     0.06,
+     -6.54
+    ]
+   ],
+   "h": 0.6
+  },
+  "KH07-da-sua|L1|006|Máy phân loại hàng [2,3x2,6 cao 2]": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/d82620dbe2fe.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -671.06,
+    205.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "L1",
+   "mon": 7,
+   "foot": [
+    [
+     3.17,
+     -8.21
+    ],
+    [
+     5.47,
+     -8.21
+    ],
+    [
+     5.47,
+     -5.61
+    ],
+    [
+     3.17,
+     -5.61
+    ]
+   ],
+   "h": 2
+  },
+  "KH07-da-sua|L1|007|Bảng đơn và khay [0,8x2 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/91e8ccccc994.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -921.06,
+    124.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "L1",
+   "mon": 8,
+   "foot": [
+    [
+     4.97,
+     -9.09
+    ],
+    [
+     5.77,
+     -9.09
+    ],
+    [
+     5.77,
+     -7.09
+    ],
+    [
+     4.97,
+     -7.09
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH07-da-sua|L1|008|Cửa sang Trung tâm [0,3x1,6 cao 1,3]": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/31102dcde001.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -492.06,
+    64.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "L1",
+   "mon": 9,
+   "foot": [
+    [
+     3.22,
+     -4.82
+    ],
+    [
+     3.52,
+     -4.82
+    ],
+    [
+     3.52,
+     -3.22
+    ],
+    [
+     3.22,
+     -3.22
+    ]
+   ],
+   "h": 1.3
+  },
+  "KH07-da-sua|san|009|KH07 nền": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/2962148adc2c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -144.06,
+    473.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "san",
+   "mon": 10
+  },
+  "KH07-da-sua|ngoai|010|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH07-da-sua/a85bd21fe2e3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    822.94,
+    1002.8
+   ],
+   "room": "KH07-da-sua",
+   "lop": "ngoai",
+   "mon": 11
   }
  },
  "use": {
