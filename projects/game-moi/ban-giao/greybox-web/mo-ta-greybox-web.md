@@ -728,6 +728,19 @@ Bay ra ngoài viền thì tới ngách, vùng hay cụm mốc nhanh hơn đượ
 
 Công tắc "Camera lùi ở Vực Trống" nằm trong F8, mặc định tắt: trong 40 u quanh giữa vùng thì khung lớn thêm 2, ra tới 75 u thì về cỡ thường.
 
+**Số đang thử sau khi Lead bay lần đầu** (PROPOSED, `DECISIONS.md` 2026-12-24). Các mục 2, 4 và 5.1 ở trên cùng GDD vẫn ghi số cũ, đợi Lead chốt rồi sửa một lượt.
+
+| Thứ | Trước | Đang thử |
+|---|---|---|
+| `Camera.Size` | 5 | 6,5 |
+| `CalmWidth`, bay tự do ngoài viền | 8 u | 4 u |
+| `PushSpeed` | 12 u/s | 18 u/s, đi ngoài trần `ExternalForceSpeedCap` |
+| `TargetDepth`, `ReleaseDepth` | 3 và 2 u | 8 và 6 u, trôi thêm khoảng 2 u khi dòng tắt |
+
+Đích sâu hơn thì có thể nằm sau một khối. Người chơi đã qua viền cuốn mà gần như không nhích quá 0,2 giây thì dòng nhả. Hai bảng quãng trống và lách tắt ở trên đo ở số cũ. Đo lại ở khung 6,5, 40 map: "đáng dừng" P90 8,1 giây, "đáng nhìn" P90 5,4 giây.
+
+Đứng yên ngoài không gian thì nhân vật thả lơ lửng: trôi lên xuống, ngả chậm quanh, tay dang, chân co lệch nhau. Bật Giảm chuyển động thì giữ thế mà không động.
+
 ## 9. Định dạng JSON
 
 File gốc là một object, có `Meta` ghi quy ước đơn vị, trục và góc. Tên bảng, tên trường và enum theo `config/FieldRegistry.csv`. Khóa mở rộng chưa có trong FieldRegistry được liệt kê ở `Meta.ExtensionKeys`, nhãn PROPOSED.

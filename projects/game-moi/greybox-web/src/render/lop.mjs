@@ -198,11 +198,11 @@ export const RIM_CAM_OUT = 28;
 
 // Lớp ở xa trôi chậm hơn camera (Parallax), nên phải rải xa hơn DecorMargin mới kín màn ở biên cứng.
 // Trả quãng tính từ vùng gốc, theo góc camera mặc định và đáy sâu nhất của lớp.
-export function layerReach(margin, profile) {
+export function layerReach(margin, profile, size = 5) {
   const p = DEFAULT_PROJECTION;
   const low = Math.max(...profile.HeightRange.map(Math.abs));
   const view = Math.hypot(SCREEN_W / 2 / PX_U, (SCREEN_H / 2 / PX_U + p.cb * low) / p.sb);
-  return Math.max(margin, RIM_CAM_OUT + view / profile.Parallax);
+  return Math.max(margin, RIM_CAM_OUT + (view * size) / 5 / profile.Parallax);
 }
 
 export function buildDecor(data, map, rng, params) {
@@ -231,7 +231,7 @@ export function buildDecor(data, map, rng, params) {
   } : null);
   const far = {}; // lớp nào phải rải tới đâu
   for (const id of ['L2', 'L3', 'L4']) {
-    if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id]);
+    if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id], data?.Camera?.[0]?.Size);
   }
   const percentAt = (cell, layer) => {
     const inside = areaOf(cell.tile)[`${layer}CoveragePercent`] ?? 0;

@@ -213,7 +213,7 @@ function move(ctx, state, p, dt, stunned) {
   }
   // Rìa map mở: phần riêng, tự lên và tự tắt trong lucRia. Không trừ Oxy, không tính trúng đòn, Dash không chặn.
   state.rim = lucRia(ctx, dt); // đúng một lần mỗi bước, trước khi dời người
-  const forceAvg = clampLength({ x: flowAvg.x + pushAvg.x + state.rim.x, z: flowAvg.z + pushAvg.z + state.rim.z }, p.forceCap);
+  const forceAvg = tongLuc(flowAvg, pushAvg, state.rim, p.forceCap);
 
   const disp = { x: (selfAvg.x + forceAvg.x) * dt, z: (selfAvg.z + forceAvg.z) * dt };
   const pos = { x: me.x, z: me.z };
@@ -320,9 +320,15 @@ function warn(ctx, state, p) {
   }
 }
 
+// Trần lực ngoài chỉ áp cho luồng và cú đẩy. Lực rìa đi riêng: đang ở rìa thì nó phải thắng (Lead 2026-12-24: đẩy mạnh vào trong).
+function tongLuc(flow, push, rim, cap) {
+  const f = clampLength({ x: flow.x + push.x, z: flow.z + push.z }, cap);
+  return { x: f.x + rim.x, z: f.z + rim.z };
+}
+
 function publish(ctx, state, p, dt, reeling) {
   const me = ctx.player;
-  const force = clampLength({ x: state.flow.x + state.push.x + state.rim.x, z: state.flow.z + state.push.z + state.rim.z }, p.forceCap);
+  const force = tongLuc(state.flow, state.push, state.rim, p.forceCap);
   const self = state.dashTicks ? state.dash : state.self;
   Object.assign(me, {
     vx: self.x + force.x,

@@ -92,5 +92,7 @@ export async function khoaNgauNhien(fn) {
 
 // Dữ liệu thật với bố cục 24 chunk giữ riêng cho test: tạo lại map dự phòng không làm đổi tọa độ trong test.
 export function duLieu6x4() {
-  return { ...docJson('../ban-giao/greybox-web/greybox-map.json'), ...docJson('test/du-lieu/map-6x4.json') };
+  const that = docJson('../ban-giao/greybox-web/greybox-map.json');
+  // Cỡ khung giữ 5: test phần vẽ đo theo px ở cỡ đó, đổi cỡ khung trong game không làm đổi chỗ đo.
+  return { ...that, ...docJson('test/du-lieu/map-6x4.json'), Camera: that.Camera.map((c) => ({ ...c, Size: 5 })) };
 }

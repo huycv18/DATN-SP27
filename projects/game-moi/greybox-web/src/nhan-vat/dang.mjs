@@ -18,18 +18,20 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
   const lamViec = pl.hold ? 1 : 0;
   const ngat = pl.mode === 'suffocating';
   const choang = pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0;
+  // Đứng yên trong không gian thì thả lơ lửng: người trôi lên xuống, ngả chậm quanh, tay dang, chân co lệch nhau (Lead 2026-12-24).
+  const tha = (1 - nhanh) * (1 - lamViec * 0.6) * (choang || ngat ? 0 : 1);
   // Nghiêng về phía đang bay, tính theo hướng mặt để bay lùi thì ngả lưng.
-  const huongNga = v > 0.05 ? gocMat(pl.vx, pl.vz) - goc : 0;
-  const nga = choang ? 0.25 : nhanh * (pl.dashing ? 0.75 : 0.42);
+  const huongNga = v > 0.3 ? gocMat(pl.vx, pl.vz) - goc : 0.5 + (yen ? 0 : Math.sin(time * 0.45) * 1.3);
+  const nga = choang ? 0.25 : nhanh * (pl.dashing ? 0.75 : 0.42) + tha * (0.2 + nhip2 * 0.06);
   const toi = Math.cos(huongNga) * nhanh;
   return {
-    goc, nga, huongNga, nang: nhip * 0.018,
-    vaiP: ngat ? -2.2 : -0.25 - lamViec * 1.15 + toi * 0.5 + nhip2 * 0.06,
-    vaiT: ngat ? -2.2 : -0.1 - lamViec * 1.15 + toi * 0.6 - nhip2 * 0.06,
-    khuyu: ngat ? -1.5 : -0.35 - lamViec * 0.35,
-    hongP: -0.22 + toi * 0.45 + nhip * 0.05, hongT: 0.08 + toi * 0.4 - nhip * 0.05,
-    goiP: 0.5 - toi * 0.15, goiT: 0.3 + toi * 0.1,
-    dang: choang ? 0.7 : 0.12, run: ngat && !yen ? Math.sin(time * 26) * 0.04 : 0,
+    goc, nga, huongNga, nang: nhip * (0.018 + tha * 0.05),
+    vaiP: ngat ? -2.2 : -0.25 - lamViec * 1.15 + toi * 0.5 + nhip2 * 0.06 + tha * (-0.4 + nhip * 0.14),
+    vaiT: ngat ? -2.2 : -0.1 - lamViec * 1.15 + toi * 0.6 - nhip2 * 0.06 + tha * (-0.15 - nhip * 0.14),
+    khuyu: ngat ? -1.5 : -0.35 - lamViec * 0.35 - tha * 0.3,
+    hongP: -0.22 + toi * 0.45 + nhip * 0.05 + tha * (-0.35 + nhip2 * 0.12), hongT: 0.08 + toi * 0.4 - nhip * 0.05 + tha * (0.2 - nhip2 * 0.12),
+    goiP: 0.5 - toi * 0.15 + tha * 0.55, goiT: 0.3 + toi * 0.1 + tha * 0.35,
+    dang: choang ? 0.7 : 0.12 + tha * 0.4, run: ngat && !yen ? Math.sin(time * 26) * 0.04 : 0,
   };
 }
 

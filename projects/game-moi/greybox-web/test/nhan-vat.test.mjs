@@ -122,3 +122,14 @@ test('chọn nhân vật được lưu, giá trị lạ thì về Việt', () =>
   assert.equal(mauNguoi(), '#F26B1D');
   napCaiDat(null);
 });
+
+test('đứng yên ngoài không gian thì lơ lửng: ngả và co chân, đổi theo giờ. Giảm chuyển động thì giữ thế mà không động', async () => {
+  const yenLang = { vx: 0, vz: 0, faceX: 1, faceZ: 0 };
+  const [a, b] = [dangCua(yenLang, 1), dangCua(yenLang, 2.2)];
+  assert.ok(a.nga > 0.1 && a.goiP > 0.8 && a.dang > 0.4);
+  assert.ok(Math.abs(a.nang - b.nang) > 0.02 && Math.abs(a.huongNga - b.huongNga) > 0.1);
+  const [c, d] = [1, 2.2].map((t) => dangCua(yenLang, t, { yen: true }));
+  assert.deepEqual(c, d);
+  assert.ok(c.goiP > 0.8);
+  assert.equal(dangCua(yenLang, 1, { dung: true }).nga, 0, 'ở cảng thì đứng trên sàn');
+});

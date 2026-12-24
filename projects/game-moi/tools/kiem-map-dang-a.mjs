@@ -12,7 +12,8 @@ import { createRng } from '../greybox-web/src/core/rng.mjs';
 const doc = (p) => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 const KHU = ['Near', 'Mid', 'Far'];
 const TOC = 6; // u/s
-const [NGANG, DOC] = [8.89, 7.08]; // nửa khung hình trên mặt bay, camera size 5 góc 45
+const SIZE = doc('ban-giao/greybox-web/greybox-map.json').Camera[0].Size;
+const [NGANG, DOC] = [SIZE * 1.778, SIZE * Math.SQRT2]; // nửa khung hình trên mặt bay, góc 45
 const BAY_LO = 11.3;
 // Tech Lead đặt. Cắt góc ở mũi đất trong dải bay tự do lợi khoảng 30 tới 35 u, tức 5 đến 6 giây. Lách qua bờ thì từ 70 u trở lên.
 const LACH_TOI_DA = 40;
