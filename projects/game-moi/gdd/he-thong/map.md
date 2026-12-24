@@ -727,11 +727,11 @@ Tên tiếng Anh là tên hiện trên map, bên dưới là một câu tiếng 
 | Ngách | Hang Sáng | Glow Cavern | Hang tối sáng lên ánh xanh của bầy Arc Eel trú bên trong. |
 | Ngách | Đuôi Móc | Hook's Tail | Hốc ở cuối South Hook, cáp chập điện lóe sáng liên tục. |
 | Ngách | Khe Rạn | Shatter Gap | Khe nứt sát Shatterline, có vệt sáng rò qua từ phía bên kia. |
-| Cụm mốc | Tháp Đôi | Twin Spires | Hai tháp tàu cụt đứng đối nhau như một cái cổng. |
+| Cụm mốc | Tháp Đôi | Twin Spires | Hai chân tháp cụt còn sót lại, nằm đối nhau như hai trụ cổng. |
 | Cụm mốc | Thân Tàu Dài | Long Hull | Thân tàu hẹp và dài, nằm thẳng như một bức vách. |
-| Cụm mốc | Bãi Tàu Vỡ | Broken Yard | Vỏ tàu lớn vỡ toang, hòm kỹ thuật văng khắp xung quanh. |
+| Cụm mốc | Bãi Tàu Vỡ | Broken Yard | Vỏ tàu lớn trơ trọi giữa bãi, hòm kỹ thuật văng khắp xung quanh. |
 | Cụm mốc | Vương Miện Đá | Stone Crown | Mũi tàu cắm giữa chùm đá lớn, nhìn như chiếc vương miện. |
-| Cụm mốc | Kho Lạnh | Cold Vault | Hai thân tàu đóng băng nằm song song, cáp điện chập chờn ở khe giữa. |
+| Cụm mốc | Kho Lạnh | Cold Vault | Hai thân tàu chở hàng lạnh nằm song song, cáp điện chập chờn ở khe giữa. |
 | Xác lớn | Sống Tàu | The Keel | Xác tàu lớn nhất ở đây, nằm chéo và đã rỗng ruột. |
 
 Mọi số trong mục này là PROPOSED, đo bằng script trên `ban-giao/art/map-dang-a.json`.

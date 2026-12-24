@@ -21,11 +21,11 @@
   {"ten": "Hang Sáng", "ten_en": "Glow Cavern", "mo_ta": "Hang tối sáng lên ánh xanh của bầy Arc Eel trú bên trong."},
   {"ten": "Đuôi Móc", "ten_en": "Hook's Tail", "mo_ta": "Hốc ở cuối South Hook, cáp chập điện lóe sáng liên tục."},
   {"ten": "Khe Rạn", "ten_en": "Shatter Gap", "mo_ta": "Khe nứt sát Shatterline, có vệt sáng rò qua từ phía bên kia."},
-  {"ten": "Tháp Đôi", "ten_en": "Twin Spires", "mo_ta": "Hai tháp tàu cụt đứng đối nhau như một cái cổng."},
+  {"ten": "Tháp Đôi", "ten_en": "Twin Spires", "mo_ta": "Hai chân tháp cụt còn sót lại, nằm đối nhau như hai trụ cổng."},
   {"ten": "Thân Tàu Dài", "ten_en": "Long Hull", "mo_ta": "Thân tàu hẹp và dài, nằm thẳng như một bức vách."},
-  {"ten": "Bãi Tàu Vỡ", "ten_en": "Broken Yard", "mo_ta": "Vỏ tàu lớn vỡ toang, hòm kỹ thuật văng khắp xung quanh."},
+  {"ten": "Bãi Tàu Vỡ", "ten_en": "Broken Yard", "mo_ta": "Vỏ tàu lớn trơ trọi giữa bãi, hòm kỹ thuật văng khắp xung quanh."},
   {"ten": "Vương Miện Đá", "ten_en": "Stone Crown", "mo_ta": "Mũi tàu cắm giữa chùm đá lớn, nhìn như chiếc vương miện."},
-  {"ten": "Kho Lạnh", "ten_en": "Cold Vault", "mo_ta": "Hai thân tàu đóng băng nằm song song, cáp điện chập chờn ở khe giữa."},
+  {"ten": "Kho Lạnh", "ten_en": "Cold Vault", "mo_ta": "Hai thân tàu chở hàng lạnh nằm song song, cáp điện chập chờn ở khe giữa."},
   {"ten": "", "ten_en": "Station Ember", "mo_ta": "Trạm con văng ra từ tàu mẹ Cradle, giờ là nhà của người chơi."},
   {"ten": "", "ten_en": "Recovery Corridor", "mo_ta": "Hai hàng phao sáng dẫn về cửa trạm."},
   {"ten": "", "ten_en": "Ember Mooring", "mo_ta": "Bến neo ngay trước cửa khí của trạm Ember."},
@@ -36,5 +36,10 @@
   {"ten": "", "ten_en": "Oxygen Cache", "mo_ta": "Bình Oxy dự phòng còn sót lại, nạp được một lần."},
   {"ten": "", "ten_en": "Drifting Debris", "mo_ta": "Khối đá hoặc xác tàu trôi thẳng qua lối đi."},
   {"ten": "", "ten_en": "Live Cable", "mo_ta": "Hai đầu cáp đứt, tia điện lóe giữa chúng theo nhịp."},
-  {"ten": "", "ten_en": "Vent Jet", "mo_ta": "Ống vỡ phun luồng khí mạnh, đẩy người bay lệch hướng."}
+  {"ten": "", "ten_en": "Vent Jet", "mo_ta": "Ống vỡ phun luồng khí mạnh, đẩy người bay lệch hướng."},
+  {"ten": "Mảnh vỡ trôi", "ten_en": "Loose Scrap", "mo_ta": "Mảnh vỡ trôi"},
+  {"ten": "Mạch quặng sắt", "ten_en": "Iron Vein", "mo_ta": "Mạch quặng sắt"},
+  {"ten": "Tảng băng trôi", "ten_en": "Ice Chunk", "mo_ta": "Tảng băng trôi"},
+  {"ten": "Hòm kỹ thuật vỡ", "ten_en": "Broken Tech Crate", "mo_ta": "Hòm kỹ thuật vỡ"},
+  {"ten": "Tấm vỏ lớn", "ten_en": "Hull Plate", "mo_ta": "Tấm vỏ lớn"}
 ]
