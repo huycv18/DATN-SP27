@@ -159,7 +159,12 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const tachLop = ds.length > 0;
   const nenTram = tranhNen(ctx.game);
   if (!tachLop && nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
-  if (tachLop) { veLop(lop('ngoai')); veLop(lop('san')); }
+  if (tachLop) {
+    // Tranh phòng chưa phủ hết khung hình thì lót phần ngoài vách của Trung tâm ở dưới, cùng mốc tọa độ.
+    if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
+    veLop(lop('ngoai'));
+    veLop(lop('san'));
+  }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
