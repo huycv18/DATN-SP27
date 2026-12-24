@@ -34,6 +34,8 @@ Mỗi hướng vẽ ba món: Plasma Tether, Plasma Rifle, Salvage Cutter. Kèm m
 
 Một tờ, ba hàng, cùng tỉ lệ, cùng nền. Tối đa 4 lượt sinh ảnh mỗi hướng.
 
+**Lead chọn hướng B (2026-12-25).**
+
 ## Bước 2, sau khi Lead chọn
 
 Vẽ đủ bảy món, bậc 1 và bậc 2, dạng file nhiều lớp ngay từ đầu. Icon và hình cầm tay lấy từ cùng file.
