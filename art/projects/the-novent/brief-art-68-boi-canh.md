@@ -150,4 +150,7 @@ Mỗi vùng trước khi báo:
 4. Chỉ commit hình xuất và khai báo của đúng vùng đó, không push. Không sửa `greybox-web/src/` hay `tools/`. Cần luật code mới thì bỏ qua hiệu ứng đó, ghi lại, đi tiếp.
 5. Nhắn Tech Lead một dòng "VGx sẵn sàng đăng", nhắn Art Lead kèm đường dẫn ba khung. Mỗi vùng một tin. Art Lead soi rồi báo GDM.
 
+6. Mỗi vùng, món lớn chỉ dùng một lần. Lần hai thì lật, cắt đôi hoặc giấu một phần sau tấm vỏ.
+7. Chừa chỗ quanh vật cản cố định, quặng và phế liệu, đừng để chúng đè lên cụm.
+
 Máy còn khoảng 2,4 GB RAM trống: mỗi phiên một tiến trình Python, không giữ tranh lớn trong bộ nhớ.
