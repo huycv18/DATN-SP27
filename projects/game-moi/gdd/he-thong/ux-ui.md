@@ -970,7 +970,7 @@ Bám theo con vật, không nằm ở mép màn. Đọc theo thứ tự: hình v
 | Lệch | Cung tiến độ đứng yên, đổi sang nét đứt màu cam Ember, rung ngang 6 px | "Giữ lại!" | Tiếng đứt quãng, đổi cao độ | Tới khi chỉnh lại, hoặc sang Sắp thoát |
 | Sắp thoát | Nét đứt cam, vòng co còn 80%, nháy 3 lần mỗi giây | Dấu chấm than tam giác và "Sắp thoát" | Bíp nhanh | Phần cuối Grace Period, khi còn dưới 40% (số tạm) |
 | Bắt được | Vòng khép kín, lóe một lần, con vật thu về phía người trong 0,4 giây, rồi hiện thẻ | Thẻ: tên loài, 1 đến 3 sao đặc trên ba ô sao, "+{kg} kg" | Hợp âm, mỗi sao một nốt | Thẻ 2 giây |
-| Mẫu chết | Vòng tắt ngay, thẻ có dấu gạch chéo, không có ô sao | "Mẫu chết: {name}" | Tiếng trầm, khác hẳn tiếng bắt được | Thẻ 2 giây, mẫu rơi ra để nhặt tay |
+| Mẫu chết | Vòng tắt ngay, một dòng chữ nhỏ trên mẫu rơi, không có thẻ hay ô sao | "Mẫu chết: {name}" | Tiếng trầm, khác hẳn tiếng bắt được | Chữ 1 giây rồi mờ, mẫu rơi ra để nhặt tay |
 
 Hai trạng thái phụ: Thoát là vòng vỡ thành bốn mảnh kèm chữ "Thoát", ẩn sau 1 giây. Không bắt được là vòng nét mảnh có gạch chéo kèm chữ "Chỉ gây sát thương", ẩn sau khi ngừng bắn 1 giây.
 
