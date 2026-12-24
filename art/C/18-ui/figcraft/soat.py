@@ -4,7 +4,7 @@ from fig import *
 def lenh(vao, *ds):
     f = TAM / "soat.json"; f.write_text(json.dumps([dict(command=c, params=p) for c, p in ds]), "utf8"); r = subprocess.run([str(CLI), "--no-system-fonts", "run", "--in", str(vao), "--out", str(TAM / "soat.figcraft"), str(f)], capture_output=True, text=True, encoding="utf8", timeout=300); assert not r.returncode, r.stdout[:600] + r.stderr[-400:]; return [json.loads(x)["result"] for x in r.stdout.splitlines()]
 if __name__ == "__main__":
-    v = Path(sys.argv[1]) if sys.argv[1:] else TAM / "v2-t4.figcraft"; ds = lenh(v, ("page.list", {}))[0]
+    v = Path(sys.argv[1]) if sys.argv[1:] else TAM / "v2-t1.figcraft"; ds = lenh(v, ("page.list", {}))[0]
     for p in ds if isinstance(ds, list) else ds["pages"]:
         a = lenh(v, ("page.select", dict(id=p["id"])), ("design.audit", dict(scope="page")))[1]; print("##", p["name"], "điểm", a["score"], a["counts"], a["byRule"], a["nodes"], "lớp")
         for muc in ("high", "medium"):

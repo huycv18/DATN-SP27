@@ -13,7 +13,7 @@ def cao(c, kieu, w):
     for t in c.split(): moi = f"{d} {t}".strip(); n, d = (n + 1, t) if d and rong(moi, kieu) > w else (n, moi)
     return n * KIEU[kieu][0] * KIEU[kieu][2]
 class Man:
-    def __init__(s, K, M): s.K, s.M, s.ds = K, M, []
+    def __init__(s, K, M, cot=3): s.K, s.M, s.ds, s.ten, s.cot = K, M, [], None, cot
     icon = lambda s, t: s.M[f"Icon/{t}"]
     def ban(s, ten, cha, x, y, w=None, h=None, lop=None, **p): return ban(s.K, s.M[ten], cha, x, y, w, h, lop, **p)
     def chu(s, cha, c, kieu="Chữ", mau="Chữ sáng", x=0, y=0, w=None, can="left", ten=None, **p): return chu(s.K, cha, c, kieu, mau, ten, x, y, w, can, **p)
@@ -21,8 +21,8 @@ class Man:
     def giua(s, cha, ten, x, y, w=700, h=60, phu="center", chinh="center"): return hang(s.K, khung(s.K, cha, ten, x - w / 2, y, w, h), gap=12, chinh=chinh, phu=phu, sizingH="fixed", sizingV="fixed")
     def man(s, ma, ten, canh, mo=False):
         """Khung 1920x1080. canh: ảnh cảnh khóa. mo: phủ nền màn 86% như .ui-man."""
-        K = s.K; i = len(s.ds); x, y = i % 3 * 2080, i // 3 * 1260; f = khung(K, None, f"{ma} {ten}", x, y, 1920, 1080, ma=f"man{i}", clip=True, fill={"$var": "Nền màn"}); s.ds.append(f"{ma} {ten}"); K("node.create", type="text", text=f"{ma} {ten}", x=x, y=y - 64, name=f"Nhãn {ma}", select=False, props=dict(fontFamily="Montserrat", fontWeight=600, fontSize=32, fill="#EAF1FF"))
-        if canh: anh(K, f, NEN / f"{canh}.webp", "Cảnh", 0, 0, 1920, 1080, "fill", locked=True)
+        K = s.K; ma, ten, s.ten = *(s.ten or (ma, ten)), None; i = len(s.ds); x, y = i % s.cot * 2080, i // s.cot * 1260; f = khung(K, None, f"{ma} {ten}", x, y, 1920, 1080, ma=f"man{i}", clip=True, fill={"$var": "Nền màn"}); s.ds.append(f"{ma} {ten}"); K("node.create", type="text", text=f"{ma} {ten}", x=x, y=y - 64, name=f"Nhãn {ma}", select=False, props=dict(fontFamily="Montserrat", fontWeight=600, fontSize=32, fill="#EAF1FF"))
+        if canh: anh(K, f, canh if isinstance(canh, Path) else NEN / f"{canh}.webp", "Cảnh", 0, 0, 1920, 1080, "fill", locked=True)
         if mo: K("node.create", type="rectangle", x=0, y=0, width=1920, height=1080, parent=f, name="Nền che", select=False, props=dict(fill={"$var": "Nền màn"}, opacity=.86, locked=True))
         return f
     def rong_nut(s, c, phim=None): return round(rong(c, "Chữ vừa") + 52 + (max(36, rong(phim, "Chữ nhỏ đậm") + 22) + 12 if phim else 0))

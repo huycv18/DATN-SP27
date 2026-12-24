@@ -2,6 +2,7 @@
 from chung import *
 from trang0 import ve
 from ve import keo
+from types import SimpleNamespace
 TEN = "3. Trạm"
 CHE = json.loads((TRANH / "tram-che.json").read_text("utf8"))["manh"]; KH = json.loads((TRANH / "khoang.json").read_text("utf8"))["khoang"]
 PHONG = {"KH01": ("Buồng ngủ đông", (335, 450), (346, 262)), "KH05": ("Xưởng", (485, 270), (540, 132)), "KH02": ("Cửa khí", (1020, 260), (985, 156)), "KH03": ("Kho", (1180, 390), (1135, 276)), "KH06": ("Khoang liên lạc và Shop", (1200, 665), (1165, 610)), "KH04": ("Khoang neo", (965, 870), (955, 700)), "KH13": ("Động cơ chính", (450, 830), (455, 664)), "KH07": ("Cảng", (1190, 555), (1540, 390))}      # src/tram/index.mjs
@@ -17,9 +18,10 @@ def di_duoc(canh, x, y):
     k = next((k for k, v in KH.items() if k in PHONG and trong(v["vong"], x, y)), None); return np.asarray(Image.open(TRANH / f"tram-san-{'da-sua' if k in SUA[canh] else 'hong'}.png").convert("L"))[y, x] > 0
 def trong(v, x, y): m = Image.new("1", (1920, 1080)); ImageDraw.Draw(m).polygon([tuple(p) for p in v], fill=1); return bool(m.getpixel((x, y)))
 
-def dung(vao, ra):
-    K = Kich(); M = json.loads((TAM / "ma.json").read_text("utf8")); K("page.add", "p3", name=TEN); K("page.select", id={"$ref": "p3"}); K("page.setBackground", color="#2B2A44"); S = Man(K, M)
-    # ---------------------------------------------------------------- UI-10
+HONG, DUOC, KHOA = "hỏng", "sửa được", "khóa"
+def khoi(S):
+    """Màn trạm đi lại, Cửa khí, Sửa khoang, dùng lại ở trang 6."""
+    K = S.K
     def tram(ten, canh, pha, tally, cau, thieu, nguoi, dau_={}, dich=None, nhac=None, ghi=None, san_sang=False):
         """nguoi: [(ai, x, y)], người đầu tiên là mình. dau_: {phòng: hong | duoc | khoa}. dich: phòng mục tiêu. nhac: chữ sau phím E."""
         f = S.man("UI-10", ten, canh); K("node.set", ids=[f], fill="#21204A"); tm = {}; minh = nguoi[0]
@@ -43,21 +45,28 @@ def dung(vao, ra):
         for t, co, can in thieu: du = co >= can; g = hang(K, khung(K, p, f"Vật liệu {t}", 26, y, 466, 46), gap=12, pad=[2, 6], sizingH="fixed", sizingV="fixed"); S.net(g, "M0 0 L466 0", "Đường may", dut=[6, 6], absolute=True); S.ban(f"Icon/{t}", g, 0, 0, 40, 40, "Icon"); S.chu(g, t, sizingH="fill"); S.ban("Dấu/Đủ" if du else "Dấu/Thiếu, khung navy", g, 0, 0, 32, 32); S.chu(g, f"{co}/{can}", "Chữ vừa", "Đủ" if du else "Nguy"); y += 54
         if san_sang:      # HTR-05, web chưa có vì chưa có co-op
             p = khung(K, h, "Sẵn sàng cả nhóm", 1480, 800, 382, 160); S.ban("Khung phụ nhỏ", p, 0, 0, 382, 160, "Khung"); S.chu(p, "Sẵn sàng 1/2", "Tiêu đề khối", x=26, y=20)
-            for i, (t, ok) in enumerate((("Niamh", 1), ("Việt", 0))): S.ban(f"Slot/{t}", p, 26, 62 + 40 * i, 32, 32); S.chu(p, t, x=70, y=63 + 40 * i); S.ban("Dấu/Đủ", p, 324, 62 + 40 * i, 32, 32) if ok else S.chu(p, "Đang chuẩn bị", "Chữ nhỏ", "Chữ sáng phụ", x=176, y=65 + 40 * i, w=180, can="right")
+            for i, (t, ok) in enumerate((("Niamh", 1), ("Việt", 0))): S.ban(f"Slot/{t}", p, 26, 62 + 40 * i, 32, 32); S.chu(p, t, x=70, y=63 + 40 * i); S.ban("Dấu/Đủ", p, 324, 62 + 40 * i, 32, 32) if ok else S.chu(p, "Chưa sẵn sàng", "Chữ nhỏ", "Chữ sáng phụ", x=176, y=65 + 40 * i, w=180, can="right")
         return f
-    HONG, DUOC, KHOA = "hỏng", "sửa được", "khóa"
-    tram("Trạm, ngày đầu", "tram-dau", "Ngày 1, pha Sáng", 0, "Ra Cửa khí kiếm đồ sửa Khoang neo", [("Mảnh vỏ Cradle", 0, 14), ("Dây cáp đứt", 0, 6), ("Bo mạch cháy", 0, 1)], [("viet", 760, 560)], {"KH04": HONG, "KH05": KHOA, "KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH02")
-    tram("Trạm, đủ đồ sửa Khoang neo", "tram-dau", "Ngày 2, pha Chiều", 0, "Đủ đồ rồi. Đi sửa Khoang neo", [("Mảnh vỏ Cradle", 14, 14), ("Dây cáp đứt", 6, 6), ("Bo mạch cháy", 1, 1)], [("viet", 911, 912)], {"KH04": DUOC, "KH05": KHOA, "KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH04", "Sửa Khoang neo")
-    tram("Trạm, co-op 2 người", "tram-giua", "Ngày 4, pha Sáng", 85, "Vào Cinder, kéo buồng Linh về", [], [("viet", 545, 330), ("niamh", 985, 320), ("NPC-INGRID", 600, 318)], {"KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH02", "Nói chuyện", san_sang=True)
-    tram("Trạm, hết việc trong ngày", "tram-xong", "Ngày 8, pha Tối", 640, "Về buồng ngủ đông để qua ngày", [], [("viet", 378, 462), ("NPC-INGRID", 600, 318), ("NPC-LINH", 1207, 738)], {"KH13": HONG}, "KH01", "Ngủ")
-    # ---------------------------------------------------------------- UI-11
     def cua_khi(ten, phu, kho, o, bo_do, nut_, ly=None, ai="viet"):
         f = S.man("UI-11", ten, "tram-giua", True); S.dau(f, "Cửa khí", phu, [("Bản đồ", "M"), ("Quay lại", "Esc")]); p, y = S.panel(f, "Trang bị", 58, 542, tieu="Trang bị"); S.luoi(p, y, 490, [(t, "✓ Đang đeo" if d else "Chưa đeo", 0, "Thường") for t, d in kho]) if kho else S.chu(p, "Chưa có món nào ngoài Plasma Tether", x=26, y=y, w=490)
         n = TRANH / f"dung-{ai}.webp"; w, h = Image.open(n).size; w = 620 * w / h; S.tranh(f, n, "Việt đứng" if ai == "viet" else "Niamh đứng", 1022 - w / 2, 292, w, 620)
         for i, (t, tt) in enumerate(o): x, y_ = (672, 1260)[i % 2], (248, 568)[i // 2]; S.ban("Ô đeo", f, x, y_, lop=f"Ô {i + 1}", **{"Trạng thái": tt, "Phím": str(i + 1)} | ({"Icon": S.icon(t)} if t else {})); S.chu(f, t or "Trống", "Chữ vừa", x=x - 44, y=y_ + 124, w=200, can="center"); i or S.chu(f, "cố định", "Chữ nhỏ", "Chữ sáng phụ", x=x - 44, y=y_ + 152, w=200, can="center")
         p, y = S.panel(f, "Bộ đồ", 1444, 418, tieu="Bộ đồ"); [y := S.dong(p, y, 366, a, b) for a, b in bo_do[:3]]
         if len(bo_do) > 3: S.chu(p, f"Bình Oxy, kho còn {bo_do[3][1]}", x=26, y=y); S.chinh_so(p, 26, y + 41, bo_do[3][0])
-        S.chan(f, nut_, ly_do=ly)
+        S.chan(f, nut_, ly_do=ly); return f
+    def sua_khoang(ten, vl, ly=None):
+        f = S.man("UI-17", ten, "tram-dau", True); h_ = ANH / "tam-concept/D/KH04_repaired.webp"; w, h = Image.open(h_).size; w = min(668, 300 * w / h)
+        S.hop(f, "Khoang neo", 760, [(300, lambda p, y: S.tranh(p, h_, "Khoang neo đã sửa", 380 - w / 2, y, w, 300)), (42, lambda p, y: S.chu(p, "Mở: Lối vào Station Cinder", "Tên khung", "Chữ mực", x=46, y=y, fontWeight=700)), *((54, lambda p, y, t=t, a=a, b=b: S.vat_lieu(p, y, 668, [(t, a, b)], 46)) for t, a, b in zip(("Mảnh vỏ Cradle", "Dây cáp đứt", "Bo mạch cháy"), vl, (14, 6, 1)))], [("Quay lại", "Esc", "Nút phụ", None), ("Sửa", None, "Nút chính", ly)])
+        return f
+    return SimpleNamespace(tram=tram, cua_khi=cua_khi, sua_khoang=sua_khoang)
+def dung(vao, ra):
+    K = Kich(); M = json.loads((TAM / "ma.json").read_text("utf8")); K("page.add", "p3", name=TEN); K("page.select", id={"$ref": "p3"}); K("page.setBackground", color="#2B2A44"); S = Man(K, M); q = khoi(S); tram, cua_khi, sua_khoang = q.tram, q.cua_khi, q.sua_khoang
+    # ---------------------------------------------------------------- UI-10
+    tram("Trạm, ngày đầu", "tram-dau", "Ngày 1, pha Sáng", 0, "Ra Cửa khí kiếm đồ sửa Khoang neo", [("Mảnh vỏ Cradle", 0, 14), ("Dây cáp đứt", 0, 6), ("Bo mạch cháy", 0, 1)], [("viet", 760, 560)], {"KH04": HONG, "KH05": KHOA, "KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH02")
+    tram("Trạm, đủ đồ sửa Khoang neo", "tram-dau", "Ngày 2, pha Chiều", 0, "Đủ đồ rồi. Đi sửa Khoang neo", [("Mảnh vỏ Cradle", 14, 14), ("Dây cáp đứt", 6, 6), ("Bo mạch cháy", 1, 1)], [("viet", 911, 912)], {"KH04": DUOC, "KH05": KHOA, "KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH04", "Sửa Khoang neo")
+    tram("Trạm, co-op 2 người", "tram-giua", "Ngày 4, pha Sáng", 85, "Vào Cinder, kéo buồng Linh về", [], [("viet", 545, 330), ("niamh", 985, 320), ("NPC-INGRID", 600, 318)], {"KH06": KHOA, "KH07": KHOA, "KH13": KHOA}, "KH02", "Nói chuyện", san_sang=True)
+    tram("Trạm, hết việc trong ngày", "tram-xong", "Ngày 8, pha Tối", 640, "Về buồng ngủ đông để qua ngày", [], [("viet", 378, 462), ("NPC-INGRID", 600, 318), ("NPC-LINH", 1207, 738)], {"KH13": HONG}, "KH01", "Ngủ")
+    # ---------------------------------------------------------------- UI-11
     cua_khi("Cửa khí, đủ đồ", "Chuẩn bị chuyến ngoài bãi vỡ", [("Mining Drill", 1), ("Stasis Gun", 1), ("Plasma Rifle", 1), ("Thermal Cutter", 0), ("Salvage Cutter", 0)], [("Plasma Tether", "Thường"), ("Mining Drill", "Thường"), ("Stasis Gun", "Thường"), ("Plasma Rifle", "Thường")], [("Oxy", "450"), ("Cargo", "40 kg"), ("Tốc độ", "6,5 u/s"), (1, 5)], "Sẵn sàng")
     cua_khi("Cửa khí, đi đêm còn khóa", "Chuyến đêm", [("Mining Drill", 1)], [("Plasma Tether", "Thường"), ("Mining Drill", "Thường"), (None, "Đang chọn"), (None, "Trống")], [("Oxy", "330"), ("Cargo", "30 kg"), ("Tốc độ", "6 u/s")], "Đi đêm", "Đi đêm mở sau đơn hướng dẫn", "niamh")
     # ---------------------------------------------------------------- UI-12
@@ -88,9 +97,7 @@ def dung(vao, ra):
         for t, g, tt, phu in (("Van tiết lưu", "2000 Tally", "Chọn", "Cần cho động cơ"), ("Mảnh vỏ Cradle", "15 Tally, còn 8", "Thường", None), ("Dây cáp đứt", "15 Tally, còn 8", "Thường", None), ("Quặng sắt thiên thạch", "40 Tally, còn 4", "Thường", None), ("Băng nước đục", "40 Tally, còn 4", "Thường", None), ("Bo mạch cháy", "60 Tally, còn 2", "Thường", None), ("Bình Oxy nhỏ", "Hết hàng hôm nay", "Hết", None)): y = S.dong(p, y, 790, t, g, tt, t, phu)
         p, y = S.panel(f, "Chi tiết", 932, 930, trang=True); S.ban("Icon/Van tiết lưu", p, 365, y, 200, 200, "Hình món"); S.chu(p, "Van tiết lưu x1", "Tên khung", "Chữ mực", x=26, y=y + 210); y = S.dong_trang(p, y + 259, 878, "Giá", "2000 Tally", tt="Thường" if ok else "Thiếu"); y = S.dong_trang(p, y, 878, "Trong kho đang có", "0"); S.chu(p, f"Có {co}, mua xong còn {co - 2000} Tally" if ok else f"Còn thiếu {2000 - co} Tally", "Chữ", "Chữ mực", x=26, y=y); S.chan(f, "Mua", ly_do=None if ok else "Không đủ Tally")
     # ---------------------------------------------------------------- UI-17, UI-18, UI-44: hộp giữa màn
-    for ten, vl, ly in (("Sửa khoang, đủ đồ", (14, 6, 1), None), ("Sửa khoang, thiếu đồ", (8, 6, 0), "Không đủ vật liệu")):
-        f = S.man("UI-17", ten, "tram-dau", True); h_ = ANH / "tam-concept/D/KH04_repaired.webp"; w, h = Image.open(h_).size; w = min(668, 300 * w / h)
-        S.hop(f, "Khoang neo", 760, [(300, lambda p, y: S.tranh(p, h_, "Khoang neo đã sửa", 380 - w / 2, y, w, 300)), (42, lambda p, y: S.chu(p, "Mở: Lối vào Station Cinder", "Tên khung", "Chữ mực", x=46, y=y, fontWeight=700)), *((54, lambda p, y, t=t, a=a, b=b: S.vat_lieu(p, y, 668, [(t, a, b)], 46)) for t, a, b in zip(("Mảnh vỏ Cradle", "Dây cáp đứt", "Bo mạch cháy"), vl, (14, 6, 1)))], [("Quay lại", "Esc", "Nút phụ", None), ("Sửa", None, "Nút chính", ly)])
+    sua_khoang("Sửa khoang, đủ đồ", (14, 6, 1)); sua_khoang("Sửa khoang, thiếu đồ", (8, 6, 0), "Không đủ vật liệu")
     for ten, vl, ly in (("Động cơ, còn thiếu", (0, 0, 3, 8), "Không đủ vật liệu"), ("Động cơ, đủ đồ", (1, 1, 8, 8), None)):
         def ba_o(p, y):
             for i, (t, ds, noi) in enumerate((("Van tiết lưu", [("Van tiết lưu", vl[0], 1)], "Mua ở Shop"), ("Lõi của Scrapmaw", [("Hạch thủ lĩnh Scrapmaw", vl[1], 1)], "Hạ Scrapmaw"), ("Vật liệu", [("Tấm thép nén", vl[2], 8), ("Thỏi sắt", vl[3], 8)], "Nhặt ngoài bãi vỡ"))):

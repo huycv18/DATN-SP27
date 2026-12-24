@@ -17,6 +17,9 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | [map-env-01-nen-troi-a.pcraft](PhotoCraft/map-env-01-nen-troi-a.pcraft) | Nền trời, hình a | Bản thử | `art/C/06-moi-truong/art-34/nguon/ENV-01_a.pcraft` |
 | [map-env-01-nen-troi-b.pcraft](PhotoCraft/map-env-01-nen-troi-b.pcraft) | Nền trời, hình b | Bản thử, khung chuẩn dùng hình này | `art/C/06-moi-truong/art-34/nguon/ENV-01_b.pcraft` |
 | [logo-the-novent.png](PhotoCraft/logo-the-novent.png) | Logo Lead gửi, đã tách nền. Ảnh phẳng, chưa có lớp | Đã chốt | `art/C/08-ui-art/logo/lead/the-novent-logo.png` |
+| [vat-pham](PhotoCraft/vat-pham/SLV-111-hom-seed.pcraft) | Hòm kỹ thuật Seed, tách lớp: nắp, quai, hai khóa, ba góc bọc, lòng hòm, thân | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-111-hom-seed.pcraft` |
+| [moi-truong](PhotoCraft/moi-truong/VL-xac-tau-a.pcraft) | Một thân xác tàu, tách lớp: nóc, gờ vát, vách, hai đầu gãy, boong thấp, lòng thân, vạch sơn, vết nứt. Kèm nhóm Ô lát để sửa texture | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/moi-truong/VL-xac-tau-a.pcraft` |
+| [driftlife](PhotoCraft/driftlife/DL-G02-skitter-ray.pcraft) | Skitter Ray, sáu dáng, mỗi dáng một nhóm, mỗi bộ phận có Nét, Chi tiết, Sáng, Bóng, Màu phẳng | Mẫu ART-66, chờ Lead mở thử | `art/C/19-file-ve/driftlife/DL-G02-skitter-ray.pcraft` |
 
 ### VectorCraft
 
@@ -37,7 +40,7 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | File | Là gì | Tình trạng | File gốc |
 |---|---|---|---|
 | [ui-the-novent.figcraft](FigCraft/ui-the-novent.figcraft) | UI đợt 1: component, HUD, màn mở đầu, Cargo | Chờ Lead duyệt | `projects/game-moi/ban-giao/figcraft/the-novent-ui.figcraft` |
-| [ui-concept-v2.figcraft](FigCraft/ui-concept-v2.figcraft) | UI bản mới theo Demo web: component và các màn ngoài không gian. Các trang khác làm dần | Đang làm, ART-65 | `art/C/18-ui/figcraft/ui-concept-v2.figcraft` |
+| [ui-concept-v2.figcraft](FigCraft/ui-concept-v2.figcraft) | UI bản mới theo Demo web, bảy trang: nền tảng, luồng, ngoài không gian, trạm, cảng, menu và truyện, chuyến đầu | Chờ Lead duyệt, ART-65 | `art/C/18-ui/figcraft/ui-concept-v2.figcraft` |
 
 <!-- het bang -->
 

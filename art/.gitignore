@@ -30,3 +30,5 @@ C/18-ui/figcraft/khung/
 # File vẽ nhiều lớp: nặng, repo công khai. Bản cho Lead mở ở file-craft/
 C/19-file-ve/**/*.psd
 C/19-file-ve/**/*.pcraft
+
+C/19-file-ve/.da-ghi.json
