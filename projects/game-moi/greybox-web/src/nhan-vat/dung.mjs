@@ -3,7 +3,7 @@ import DO from './so-do.mjs';
 
 // cao: u, chiều cao đo trên màn lúc đứng thẳng (ho-so-nhan-vat.md, ti-le-do-vat.md). bu: camera chúc 45 độ làm người ngắn đi,
 // Việt còn 0,905 và Niamh 0,684, nên dựng model cao hơn bấy nhiêu.
-export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.8, bu: 0.8 / 0.684 } };
+export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.94, bu: 0.8 / 0.684 } };
 export const coModelCua = (id) => NGUOI[id].cao * NGUOI[id].bu;
 export const HINH = (id, bo) => `${id}-${bo}`;
 
@@ -46,6 +46,30 @@ function khungKhop(k, so) {
   return { khop, cho };
 }
 
+// Tóc thả của Niamh lúc ở trong trạm (chinh/turnaround-niamh-v2.png): ba đốt nối sau lưng, đốt đầu dính đầu, hai đốt dưới có khớp để trễ theo người.
+// Hàng: [cao, giữa ngang, nửa ngang, giữa dày, nửa dày], đơn vị là chiều cao cả người. Đi sát sau lưng và hông, không cắt vào thân.
+const TOC = [
+  [[0.992, 0, 0.034, -0.006, 0.034], [0.965, 0, 0.053, -0.014, 0.047], [0.91, 0, 0.061, -0.032, 0.042], [0.86, 0, 0.066, -0.052, 0.038], [0.8, 0, 0.07, -0.068, 0.034]],
+  [[0.83, 0, 0.068, -0.064, 0.034], [0.76, 0, 0.075, -0.08, 0.034], [0.68, 0, 0.081, -0.09, 0.035], [0.6, 0, 0.086, -0.106, 0.035], [0.55, 0, 0.087, -0.118, 0.034]],
+  [[0.58, 0, 0.086, -0.112, 0.034], [0.5, 0, 0.085, -0.13, 0.032], [0.42, 0, 0.078, -0.128, 0.029], [0.34, 0, 0.062, -0.12, 0.024], [0.28, 0, 0.04, -0.112, 0.016], [0.24, 0, 0.014, -0.106, 0.007]],
+];
+const SOI_TOC = [1, 1.1, 0.96, 0.78]; // sáng tối theo cột cho ra sợi
+
+function tocDai(k, khop, cho, them) {
+  let [cha, goc] = [khop.dau, cho.dau];
+  TOC.forEach((hang, i) => {
+    const ten = i ? `toc${i}` : 'dau';
+    if (i) {
+      cho[ten] = [0, hang[0][0] - 0.015, hang[0][3]];
+      khop[ten] = k.nhom(cha, cho[ten].map((v, j) => v - goc[j]), ten);
+      [cha, goc] = [khop[ten], cho[ten]];
+    }
+    const m = k.ongDo({ hang, mu: 2.4, uv: {}, mau: 'toc' });
+    m.toi = (q) => SOI_TOC[q % SOI_TOC.length];
+    them(ten, m);
+  });
+}
+
 export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
   const so = DO[HINH(id, bo)];
   const r = RIENG[id];
@@ -69,6 +93,7 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
     for (const s of [1, -1]) them('dau', k.cau([0.008, 0.013, 0.012], [s * r.tai, my + 0.026, 0.012], 'navy'));
     them('dau', k.ong([[-r.tai, my + 0.02, 0.018], [-r.tai * 0.94, my + 0.004, mz * 0.6], [mx, my, mz]], 0.0022, 'navy'));
   }
+  if (id === 'niamh' && bo === 'tram') tocDai(k, khop, cho, them);
   for (const [ten, manh] of Object.entries(theoKhop)) k.gan(khop[ten], manh, cho[ten], chat(HINH(id, bo)));
   khop.goc.scale.setScalar(coModelCua(id));
   return { khop, cao: coModelCua(id) };

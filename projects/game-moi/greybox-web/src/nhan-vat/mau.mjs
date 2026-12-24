@@ -6,6 +6,7 @@ export const MAU = {
   ongTho: '#B8B2AE', // vật cảnh
   xam: '#CFC9C1', // vật cảnh
   longMu: '#5D6C93', // vật cảnh
+  toc: '#8A6557', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh

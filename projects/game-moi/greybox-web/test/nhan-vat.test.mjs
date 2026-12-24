@@ -25,7 +25,7 @@ test('hai người, hai bộ đồ: đúng chiều cao, chân ở sàn, không s
     gan(h.max.y, m.cao, 0.04 * m.cao, `${ten} đỉnh`);
   }
   assert.equal(NGUOI.viet.cao, 1);
-  assert.equal(NGUOI.niamh.cao, 0.8);
+  assert.equal(NGUOI.niamh.cao, 0.94);
   assert.deepEqual(NHAN_VAT.map(([id, ten]) => [id, ten]), Object.entries(TEN));
 });
 
@@ -132,4 +132,21 @@ test('đứng yên ngoài không gian thì lơ lửng: ngả và co chân, đổ
   assert.deepEqual(c, d);
   assert.ok(c.goiP > 0.8);
   assert.equal(dangCua(yenLang, 1, { dung: true }).nga, 0, 'ở cảng thì đứng trên sàn');
+});
+
+test('tóc dài của Niamh chỉ có ở đồ trạm, hất ra sau chứ không cắt vào thân, trễ hơn người khi quay', () => {
+  assert.ok(!dungModel(k, 'niamh', 'ngoai').khop.toc1 && !dungModel(k, 'viet', 'tram').khop.toc1);
+  const m = dungModel(k, 'niamh', 'tram');
+  for (const [toc, gocToc] of [[-1, 0], [0, 0], [0.4, 0], [0.4, 1.5], [0.2, -3]]) {
+    datDang(m, { ...DANG_THANG, toc, gocToc });
+    m.khop.goc.updateMatrixWorld(true);
+    for (const ten of ['toc1', 'toc2']) {
+      const h = new T.Box3().setFromObject(m.khop[ten], true);
+      assert.ok(h.max.z < -0.02 * m.cao, `${ten} ${toc} ${gocToc}: ${h.max.z}`);
+    }
+  }
+  const dt = 1 / 60;
+  let d = tronDang(null, dangCua({ vx: 0, vz: 0, faceX: 1, faceZ: 0 }, 0, { dung: true }), dt);
+  for (let i = 0; i < 6; i++) d = tronDang(d, dangCua({ vx: 0, vz: 0, faceX: 0, faceZ: 1 }, 0, { dung: true }), dt);
+  assert.ok(Math.abs(d.gocToc - d.goc) > 0.3, 'tóc còn ở phía sau lúc người đã quay');
 });
