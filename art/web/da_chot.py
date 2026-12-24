@@ -7,6 +7,7 @@ O = Path(__file__).parent
 C = O.parent / "C/16-concept-art-v2"
 N, G, D = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/"
 NHOM = [
+    ("ca-dan", "Cả dàn", [("rong", "So cỡ chung", "Người và quái cùng một tỉ lệ.", "so-co-chung.png")]),
     ("nhan-vat-chinh", "Nhân vật chính", [
         ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),
         ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc dài qua gối, đung đưa nhẹ.", N + "gen/niamh-v10-1.png"),
@@ -24,8 +25,14 @@ NHOM = [
         ("", "Linh, năm biểu cảm", "", G + "bieu-cam-linh-v6.png"),
     ]),
     ("phan-dien", "Phản diện", [
-        ("cao", "Daskel, dáng chính", "Trùm phản diện, cao 2,00 u. Mặt nạ nhẵn nửa lục nửa đen, giáp vai lưỡi dao tối, áo choàng loang từ tối xuống trắng, áo trong xanh tím.", G + "gen/daskel-v6-1.png"),
-        ("cao", "Maro cải trang, dáng chính", "Gián điệp của Daskel giả làm thương nhân, cao 1,70 u. Lưng gù, đầu nhỏ, khúm núm, áo mận chín, cổ quạt xám ngọc.", G + "gen/maro-mau-c-1.png"),
+        ("cao", "Daskel, dáng chính", "Trùm phản diện, cao 2,00 u. Mặt nạ nhẵn nửa lục nửa đen, giáp vai lưỡi dao, áo choàng loang từ tối xuống trắng. Áo dài cài chéo cùng kiểu Maro, cấp cao hơn: viền lục, đai tấm, tà nhiều mũi.", G + "gen/daskel-chot-1.png"),
+        ("cao", "Maro lộ mặt, dáng chính", "Gián điệp của Daskel, cao 1,80 u. Áo dài cài chéo trơn, lục chỉ ở cổ và huy hiệu, tay cầm áo cải trang vừa cởi.", G + "gen/maro-lm-nhe-3.png"),
+        ("", "Daskel, bốn góc", "", G + "turnaround-daskel-v5.png"),
+        ("", "Daskel, năm biểu cảm", "Mặt nạ chỉ nứt khi cuồng tín.", G + "bieu-cam-daskel-v5.png"),
+        ("cao", "Maro cải trang, dáng chính", "Giả làm thương nhân, cao 1,70 u. Lưng gù, đầu nhỏ, khúm núm, áo mận chín, cổ quạt xám ngọc.", G + "gen/maro-mau-c-1.png"),
+        ("", "Maro cải trang, bốn góc", "", G + "turnaround-maro-cai-trang-v3.png"),
+        ("", "Maro lộ mặt, bốn góc", "", G + "turnaround-maro-lo-mat-v4.png"),
+        ("", "Maro, tám biểu cảm", "Hàng trên cải trang, hàng dưới lộ mặt.", G + "bieu-cam-maro-v5.png"),
     ]),
     ("quai", "Quái", [
         ("rong", "Driftmoth", "Lúc chết hai cánh chập vào nhau, nằm nghiêng, không vỡ vụn.", D + "trang-thai-driftmoth-v3.png"),
@@ -36,10 +43,9 @@ NHOM = [
     ]),
 ]
 CHUA = [
-    ("Daskel, trang phục bên trong, bốn góc và năm biểu cảm", "Dáng và màu giữ. Đang làm trang phục bên trong đẹp hơn, xong mới vẽ lại bốn góc và biểu cảm"),
-    ("Maro cải trang, bốn góc và bốn biểu cảm", "Đã vẽ áo mận chín, chờ duyệt"),
-    ("Maro lộ mặt, cả bộ", "Mặt và tóc giữ. Đang làm lại trang phục và thu nhỏ đầu, xong mới vẽ bốn góc và biểu cảm"),
-    ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật"),
+    ("Màu phe The Wardens", "GDD: trắng xương. Đã vẽ: tông tối xanh tím, nhấn lục"),
+    ("Áo Maro lúc cải trang", "GDD: xám. Đã vẽ: mận chín"),
+    ("Chiều cao Maro lộ mặt", "GDD: 2,00 u. Đã vẽ: 1,80 u"),
 ]
 
 
@@ -57,7 +63,7 @@ than = "".join(
     f'<h2 id="{i}">{t}</h2><div class="grid">' + "".join(
         f'<figure class="{k}"><img alt="{ten}" loading="lazy" {anh(f)}><figcaption><h3>{ten}</h3>{f"<p>{mo}</p>" if mo else ""}</figcaption></figure>'
         for k, ten, mo, f in ds) + "</div>" for i, t, ds in NHOM)
-nav = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in NHOM) + '<a href="#con-lai">Còn lại</a>'
+nav = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in NHOM) + '<a href="#con-lai">Chờ Huy duyệt</a>'
 bang = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CHUA)
 (O / "da-chot.html").write_text(f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -65,6 +71,6 @@ bang = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CHUA)
 <h1>The Novent - Hình đã chốt</h1>
 <p class="mute">Cập nhật 2026-12-24. Concept vẽ bằng AI, chưa phải hình cuối trong game.</p>
 <nav>{nav}</nav>{than}
-<h2 id="con-lai">Còn lại, chưa chốt</h2><div class="scroll"><table><tr><th>Phần</th><th>Tình trạng</th></tr>{bang}</table></div>
+<h2 id="con-lai">Chờ Huy duyệt, vì khác GDD</h2><div class="scroll"><table><tr><th>Phần</th><th>Khác ở đâu</th></tr>{bang}</table></div>
 </main></body></html>''', encoding="utf-8")
 print(round((O / "da-chot.html").stat().st_size / 1e6, 2), "MB")

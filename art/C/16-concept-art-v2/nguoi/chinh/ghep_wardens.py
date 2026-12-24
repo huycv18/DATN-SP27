@@ -1,4 +1,4 @@
-"""Hai tờ dáng 1920x1080: dang-daskel-v4.png và dang-maro-v3.png (cải trang cạnh lộ mặt). python -X utf8 -I ghep_wardens.py"""
+"""Hai tờ dáng 1920x1080: dang-daskel-v5.png và dang-maro-v4.png (cải trang cạnh lộ mặt). python -X utf8 -I ghep_wardens.py"""
 import sys
 from pathlib import Path
 
@@ -21,9 +21,9 @@ def moi(f, u):
 
 
 TO = {
-    "daskel-v4": ("DASKEL", "First Warden: tay vuốt chìa xuống như sắp bóp, giáp vai lưỡi dao, mặt nạ nhẵn", [("Daskel, 2,00 u", moi("daskel-v6-1", 2.0))]),
-    "maro-v3": ("MARO", "Cải trang: khom, chìa hàng mời chào, lưng gù. Lộ mặt: buông mũ trùm cũ, soi mói",
-             [("Maro cải trang, 1,70 u", moi("maro-mau-c-1", 1.7)), ("Maro lộ mặt, 2,00 u", moi("maro-lo-mat-toi-1", 2.0))]),
+    "daskel-v5": ("DASKEL", "First Warden: tay vuốt chìa xuống như sắp bóp, giáp vai lưỡi dao, mặt nạ nhẵn", [("Daskel, 2,00 u", moi("daskel-chot-1", 2.0))]),
+    "maro-v4": ("MARO", "Cải trang: khom, chìa hàng mời chào, lưng gù. Lộ mặt: áo dài cài chéo, chống hông, soi mói",
+             [("Maro cải trang, 1,70 u", moi("maro-mau-c-1", 1.7)), ("Maro lộ mặt, 1,80 u", moi("maro-lm-nhe-4", 1.8))]),
 }
 for file, (ten, ta, chinh) in TO.items():
     to, d = v2.to_moi(ten, ta, MAU)
@@ -37,6 +37,6 @@ for file, (ten, ta, chinh) in TO.items():
     d.rectangle((1080, 790, 1880, 1046), fill=(92, 88, 122))
     hang(to, 125, 40, 1040, ds, 1040, True)
     hang(to, 108, 1120, 1840, ds, 1036)
-    d.text((1880, 1056), "Ảnh AI, concept, " + ("chưa duyệt"), font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1880, 1056), "Ảnh AI, concept", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(O / f"dang-{file}.png")
 print("xong")
