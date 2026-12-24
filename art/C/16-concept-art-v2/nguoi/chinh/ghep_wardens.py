@@ -14,14 +14,14 @@ gx, v2, hang, NGUOI = g["gx"], g["v2"], g["hang"], g["NGUOI"]
 MAU = (70, 150, 40)
 
 
-def moi(ten, u):
-    return kw.tach(Image.open(O / "gen" / f"{ten}-v1-1.png")), "", u
+def moi(ten, u, v="v1"):
+    return kw.tach(Image.open(O / "gen" / f"{ten}-{v}-1.png")), "", u
 
 
 TO = {
-    "daskel": ("DASKEL", "First Warden: đứng cao, nhìn xuống, chìa tay như ban ơn", [("Daskel, 2,00 u", moi("daskel", 2.0))]),
-    "maro": ("MARO", "Cải trang: khom, xoa tay chào mời. Lộ mặt: buông mũ trùm cũ, soi mói",
-             [("Maro cải trang, 1,70 u", moi("maro-cai-trang", 1.7)), ("Maro lộ mặt, 2,00 u", moi("maro-lo-mat", 2.0))]),
+    "daskel": ("DASKEL", "First Warden: đứng cao, nhìn xuống, chìa tay như ban ơn", [("Daskel, 2,00 u", moi("daskel", 2.0, "v2"))]),
+    "maro": ("MARO", "Cải trang: khom, chìa hàng mời chào. Lộ mặt: buông mũ trùm cũ, soi mói",
+             [("Maro cải trang, 1,70 u", moi("maro-cai-trang", 1.7, "v2")), ("Maro lộ mặt, 2,00 u", moi("maro-lo-mat", 2.0))]),
 }
 for file, (ten, ta, chinh) in TO.items():
     to, d = v2.to_moi(ten, ta, MAU)

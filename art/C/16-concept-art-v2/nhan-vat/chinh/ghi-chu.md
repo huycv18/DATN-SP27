@@ -65,3 +65,12 @@ Prompt ở `prompt/`. Khung dựng bằng `khung_phac.py`, tờ ghép bằng `gh
 Người dùng: "các dáng dựa theo tính cách chưa hợp lý lắm, thử thêm pose khác xem". `khung-dang.png`, `dang-niamh-bo-truoc.png`, `gen/viet-a*`, `viet-b*`, `niamh-a*`, `niamh-b*` và hai script `khung_dang_chinh.py`, `ghep_dang_chinh.py` giữ để tra (`khung_phac.py` còn dùng hàm trong `khung_dang_chinh.py`). Bộ đó sinh 5 lượt: Việt 3, Niamh 2. Không có `dang-viet.png` vì dừng trước khi ghép.
 
 **2026-12-24:** các tờ dáng Việt, Niamh, Ingrid v6, Linh v5 giờ ghép chung bằng `nhan-vat/chinh/ghep_nhom.py`, bỏ cột bản cũ (người dùng: "mấy cái này không dùng nữa thì bỏ đi"). Code ghép riêng từng tờ đã xóa, tra ở lịch sử git.
+
+## Bốn góc và biểu cảm theo dáng chốt 2026-12-24 (chưa duyệt)
+
+Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png`, `bieu-cam-viet-v2.png`, `bieu-cam-niamh-v2.png`.
+
+- Bốn góc: `gen/viet-xoay2-1.png`, `gen/niamh-xoay2b-1.png` (thêm một lượt sửa tóc mềm).
+- Biểu cảm Việt dùng lại hình cũ, không sinh. Niamh sinh lại hai bộ để đổi tóc thả, ô Bình thường mày nhíu, mắt nhìn xuống.
+- Chưa đo số đùi và ống chân trên tờ bốn góc, chỉ soi bằng mắt.
+- Tờ cũ ở `nhan-vat/` giữ nguyên.

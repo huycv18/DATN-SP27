@@ -7,7 +7,7 @@ Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` /
 
 **Nhắc người dùng khi bắt đầu làm bối cảnh** (người dùng 2026-12-24: "thôi sting để sau nhé nhớ nhắc lại khi vào bối cảnh"): Sting Krill chìm trên ống tím của trạm, không đổi màu thân. Các cách đã bàn: viền sáng 2 px, bóng đổ phẳng xuống ống, vệt chuyển động, hoặc làm ống tím trầm hơn.
 
-**Đang dở 2026-12-24**, theo bảng chia việc đã thống nhất với người dùng. Đề bài ở `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`. **Đợt 1** (B, D): Ingrid, Linh, Driftmoth, Sting Krill, Arc Eel đã chốt, Skitter Ray v3 và ý mức thương tích tạm chốt, hình thương tích đang vẽ lại. **Đợt 2** (C, A), đang làm: Daskel, Maro dáng chính (ca2-trang-bi), rồi bốn góc và biểu cảm của Việt, Niamh theo dáng đã chốt. Sau đó: yêu cầu bên main ở bảng dưới, tờ so cỡ chung cho cả 10.
+**Đang dở 2026-12-24**, theo bảng chia việc đã thống nhất với người dùng. Đề bài ở `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`. **Đợt 1** (B, D): Ingrid, Linh, Driftmoth, Sting Krill, Arc Eel đã chốt, Skitter Ray v3 và ý mức thương tích tạm chốt, hình thương tích đang vẽ lại. **Đợt 2** (C, A), đã vẽ xong, chờ duyệt: `nguoi/chinh/dang-daskel-v1.png`, `dang-maro-v1.png`, `nhan-vat/chinh/turnaround-viet-v2.png`, `turnaround-niamh-v2.png`, `bieu-cam-viet-v2.png`, `bieu-cam-niamh-v2.png`, cùng `driftlife/chinh/muc-thuong-tich-v3.png`. Duyệt xong thì làm bốn góc và biểu cảm của Daskel, Maro. Sau đó: yêu cầu bên main ở bảng dưới, tờ so cỡ chung cho cả 10.
 
 **Yêu cầu bên main cho nhánh art** (bên main gọi là đợt 2, không phải đợt 2 của mình) (người dùng chuyển tin 2026-12-24, đã gộp main ở `3131650`). Không đổi tên file cũ, chỉ sửa `nhan-vat/`, `nguoi/`, `driftlife/`:
 
