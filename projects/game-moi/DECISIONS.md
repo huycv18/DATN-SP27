@@ -959,6 +959,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Vũ khí chưa đạt và sẽ phải làm lại". Rút duyệt bảy hình dụng cụ và file nhiều lớp của chúng, trước đó GDM đã duyệt nhầm. Tên, chức năng, chỉ số không đổi. Brief: `briefs/dot31-vu-khi-lam-lai.md` (GD-114).
 - Art vẽ ba hướng trên ba món. Lead chọn **"Hướng B"** (đồ chuẩn Seed Station: trắng ngà, cam ở viền), trả lời ở phiên Art Lead 2026-12-25. Hình cũ ở lại trong Demo.
 - **Thay hướng B, cùng ngày:** Lead chỉ vào bảy hình đang dùng: "là style này này nhưng thử làm với hình dáng khác xem tham khảo Dave the Diver ấy", "chỉnh sửa về hình dáng để nhìn vào biết được công dụng của vũ khí đó" (LOCKED, nói ở phiên Art Lead). Giữ style và màu riêng từng món, đổi hình dáng. Mỗi món hai dáng cho Lead chọn.
+- Lead xem tờ 14 dáng: "Làm lại đi giữ dáng cho vài cái tôi thấy ok". Theo lời Lead ở phiên Art Lead: giữ dáng 1 của Mining Drill và Bộ kích nguồn. Vẽ lại Plasma Rifle theo súng bắn tỉa, Stasis Gun theo súng gây mê, Salvage Cutter theo máy cưa. Tether và Thermal Cutter vẽ thêm hai dáng. Rifle dáng bắn tỉa kéo theo đổi cách bắn (xa, chậm, mạnh từng phát), chỉ sửa GDD và số khi Lead duyệt dáng.
 - Lead chốt bến Ember **"Phương án 2"** (dây chuyền mép nam), trả lời ở phiên Art Lead 2026-12-25.
 
 ## 2026-12-25: Google Sheet cập nhật theo gói 22/12, gói tài nguyên cho Unity
