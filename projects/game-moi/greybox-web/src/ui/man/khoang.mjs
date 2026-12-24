@@ -1,5 +1,6 @@
 // UI-17 sửa khoang, UI-18 động cơ chính: hộp giữa màn.
 import { el, nut, hang } from '../bo.mjs';
+import { hinhKhoang } from '../hinh-vat.mjs';
 import { hop, laFocus, nutDong } from './chung.mjs';
 
 export const id = 'khoang';
@@ -9,6 +10,7 @@ export function dung(mo, lam = {}) {
   return hop({
     ten: mo.ten,
     than: [
+      hinhKhoang(mo.id, true, 'ui-khoang-to'),
       el('div', 'ui-phu', `Sửa xong mở: ${mo.moKhiXong}`),
       mo.nhom.map((g) => [
         g.ten && el('div', null, g.ten),

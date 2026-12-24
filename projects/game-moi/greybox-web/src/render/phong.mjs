@@ -1,0 +1,59 @@
+// Phòng trong Station Cinder bằng hình của Art (khai-bao-D.json): ảnh nền nằm dưới, vách và trụ là lớp che xếp cùng vật đứng.
+// Hình chụp ở góc camera mặc định 45, 45. Vách chung của hai phòng có hai bản, hiện bản nào tùy người đang ở phòng nào.
+import { PX_PER_U, basePoint } from './anh.mjs';
+
+const SAU_CUA = { D1: ['C5'], D2: ['C6', 'C7'], D3: ['C7'] }; // cửa còn đóng thì chưa thấy các phòng này
+
+/** Các phòng chưa thấy được vì cửa còn đóng. */
+export const phongAn = (dong) => new Set(dong.flatMap((d) => SAU_CUA[d] ?? []));
+
+/** Các lớp đang hiện. lop: mọi ảnh phòng, o: phòng người đang đứng, dong: id các cửa còn đóng. */
+export function lopHien(lop, o, dong) {
+  const an = phongAn(dong);
+  return lop.filter(({ room: r }) => !an.has(r.id) && (!r.door || dong.includes(r.door))
+    && (!r.show || (r.show === 'own' ? r.id === o || an.has(r.shared) : r.shared !== o)));
+}
+
+const khung = (e, P) => {
+  const k = PX_PER_U / e.pxPerU;
+  const [x, y] = basePoint(e.room.at[0], e.room.at[1], 0, P);
+  const [x0, y0] = [x - e.room.anchor[0] * k, y - e.room.anchor[1] * k];
+  return { x0, y0, x1: x0 + e.img.width * k, y1: y0 + e.img.height * k };
+};
+
+export function createPhong() {
+  let nho = null; // { map, version, khoa, nen, che }
+  let o = null;
+  return {
+    /** Trả { nen, che } mỗi phần tử { entry, box }, an(x, z) là chỗ chưa thấy được, hoặc null khi chưa có hình phòng. */
+    hien(images, map, pl, P) {
+      const lop = map.zones.flatMap((z) => images?.all?.(`room:${z.id}`) ?? []);
+      if (!lop.length) return null;
+      const dong = map.doors.filter((d) => !d.open).map((d) => d.id);
+      if (pl) o = map.zones.find((z) => pl.x >= z.minX && pl.x < z.maxX && pl.z >= z.minZ && pl.z < z.maxZ)?.id ?? o ?? map.zones[0].id;
+      const khoa = `${images.version}|${o}|${dong}|${P.yawDeg}|${P.pitchDeg}`;
+      if (nho?.map !== map || nho.khoa !== khoa) {
+        const ds = lopHien(lop, o, dong).map((entry) => ({ entry, box: khung(entry, P) }));
+        const xa = ({ entry: { room: r } }) => r.at[0] + r.at[1];
+        const kin = map.zones.filter((z) => phongAn(dong).has(z.id));
+        nho = { map, khoa, an: (x, z) => kin.some((v) => x > v.minX && x < v.maxX && z > v.minZ && z < v.maxZ), nen: ds.filter((d) => !d.entry.room.foot).sort((a, b) => xa(b) - xa(a)), che: ds.filter((d) => d.entry.room.foot) };
+      }
+      return nho;
+    },
+  };
+}
+
+/** Hình của thân Scrapmaw theo pha: khóa state trong khai-bao-D-scrapmaw.json. */
+export function dangBoss(boss, cr, P) {
+  const a = cr?.attack;
+  if (boss.state === 'dead') return 'dead';
+  if (boss.state === 'transition') return 'transition';
+  if (boss.state !== 'p2') return a && a.phase !== 'recover' ? 'p1_attack' : 'p1';
+  if (boss.staggered) return 'p2_stagger';
+  if (boss.exposed) return 'p2_open';
+  if (!a) return 'p2';
+  const goc = (a.dirDeg * Math.PI) / 180;
+  return P.side(Math.cos(goc), Math.sin(goc)) < 0 ? 'p2_attack_trai' : 'p2_attack';
+}
+
+export const nutNeo = (hp, max) => (hp <= 0 ? 'broken' : hp <= max / 2 ? 'cracked' : null);

@@ -90,6 +90,8 @@ ghi('index.html', html);
 
 // Rà lần cuối
 for (const p of file) {
+  // Hình bị chép đúng lúc Art đang ghi thì cụt đuôi: độ dài ghi ở đầu file webp phải khớp file.
+  if (p.endsWith('.webp')) { const b = readFileSync(join(ra, p)); if (b.length < 12 || b.toString('latin1', 0, 4) !== 'RIFF' || b.readUInt32LE(4) + 8 !== b.length) throw new Error(`Hình hỏng hoặc chép dở: ${p}, gom lại`); }
   if (/\.(md|psd|tsv)$/i.test(p) || p.startsWith('test/')) throw new Error(`File không được đăng: ${p}`);
   if (/\.(mjs|json|csv|html)$/.test(p) && /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i.test(doc(ra, p))) throw new Error(`${p} có email`);
 }

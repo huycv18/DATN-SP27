@@ -7,7 +7,7 @@ export const PX_PER_U = 108;
 // Thứ tự F9. 'anh' là mặc định (VisualDepth.csv: L1 có viền 2 px).
 export const IMAGE_MODES = ['khoi', 'anh', 'tron', 'vien'];
 export const MODE_NAMES = { khoi: 'khối', anh: 'ảnh có viền', tron: 'ảnh không viền', vien: 'ảnh kèm viền va chạm' };
-const TYPES = ['sprite', 'block', 'floor', 'trim'];
+const TYPES = ['sprite', 'block', 'floor', 'trim', 'room'];
 const EDGES = ['left', 'right', 'corner'];
 
 export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) && !f.split('/').some((p) => !p || p === '..');
@@ -34,6 +34,11 @@ export function readImage(raw) {
     state: raw.state ?? null,
     asIs: raw.asIs === true, // lớp sâu không lọc màu thêm
   };
+  const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  if (row.type === 'room') {
+    if (!diem(raw.at) || !diem(raw.anchor) || !raw.room || (raw.foot && !raw.foot.every(diem))) return null;
+    row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null };
+  }
   if (cells.length) row.cells = cells;
   if (row.type === 'trim' && (!EDGES.includes(row.edge) || (row.edge !== 'corner' && !row.base.len))) return null;
   return row;

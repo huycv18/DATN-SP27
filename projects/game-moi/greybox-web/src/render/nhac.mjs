@@ -213,11 +213,12 @@ const EFFECT = {
   },
 };
 
-function drawBoss(g, cam, view) {
+// coHinh: thân và neo đã có hình của Art thì chỉ vẽ hiệu ứng, không vẽ nứt, cáp và vỏ lõi bằng khối.
+function drawBoss(g, cam, view, coHinh) {
   const k = cam.scale();
   const { boss, now } = view;
   const anchorTop = creatureHeight({ part: 'anchor' });
-  for (const a of view.anchors) {
+  for (const a of coHinh ? [] : view.anchors) {
     const top = cam.toScreen(a.x, a.z, a.broken ? 0.2 : anchorTop);
     if (!a.broken) {
       cracks(g, top, 34 * k, a.stage);
@@ -241,7 +242,7 @@ function drawBoss(g, cam, view) {
       groundRing(g, cam, boss.x, boss.z, boss.radius * (1 + t * 2), AMBER, 5, 1 - t);
     }
   }
-  if (view.core) {
+  if (view.core && !coHinh) {
     // Vỏ lõi là bốn góc phần tư: khép kín thành một nắp, mở thì tách bốn phía để lộ lõi sáng.
     const top = cam.toScreen(boss.x, boss.z, FLY + creatureHeight({ part: 'body' }));
     const { open, stage } = view.core;
@@ -269,9 +270,9 @@ function drawBoss(g, cam, view) {
 // Phần vẽ gọi một lần mỗi khung, sau cảnh, cả ở Bay thử lẫn chế độ Chơi.
 export function createNhac() {
   const bossFeedback = createBossFeedback();
-  return (g, cam, ctx) => {
+  return (g, cam, ctx, coHinh = false) => {
     const boss = bossFeedback(ctx);
-    if (boss) drawBoss(g, cam, boss);
+    if (boss) drawBoss(g, cam, boss, coHinh);
     const view = moHinhNhac(ctx);
     if (view?.giu) {
       const p = cam.toScreen(view.giu.x, view.giu.z, 0.5);

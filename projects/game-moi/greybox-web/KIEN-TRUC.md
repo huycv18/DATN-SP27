@@ -223,6 +223,9 @@ Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `Ci
 | `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
 | `L2:outer_belt_near`, `_mid`, `_far` | Bộ nền của từng khu, L3 và L0 dùng chung. Hình có `asIs` không qua bộ lọc màu của lớp |
 | Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
+| `room:C1` tới `room:C7`, loại `room` | Ảnh nền và lớp che của phòng Cinder. `at` là điểm trên map, `anchor` là px của điểm đó, `foot` và `h` để xếp trước sau, `shared` và `show` chọn bản vách chung, `door` là cánh cửa lúc đóng. Luật ở `src/render/phong.mjs` |
+| `BS-1`, `BS-1:NEO-N`, `-S`, `-E`, `CINDER:CORE` | Scrapmaw theo pha, neo còn, rạn, vỡ, lõi phòng. Có hình `BS-1` thì bỏ nứt, cáp, vỏ lõi vẽ bằng khối |
+| `pictures` (ngoài `images`) | Tranh khoang `KH05:broken`, chân dung `ingrid:vui`, cho các màn giao diện |
 | `icons` (ngoài `images`) | Icon theo mã món, nạp ở `src/ui/hinh-vat.mjs`. Màn tra theo tên hiển thị, đồ rơi và thẻ đơn ở cảng tra theo mã |
 | `hold:TOL-601` tới `hold:TOL-606` | Dụng cụ trên tay, hình gốc quay sang trái. Tia, tia lửa, mảnh văng ở `src/render/dung-cu.mjs` |
 | Driftlife, `state` `attack`, `attack2` | Chỉ hiện lúc báo trước. `attack2` là đòn vùng (Arc Eel phóng điện), chưa có hình thì dùng `alert` |

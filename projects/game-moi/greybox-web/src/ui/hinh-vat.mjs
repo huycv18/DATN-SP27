@@ -3,6 +3,7 @@
 const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
 const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
 let file = {}; // mã -> đường dẫn
+let man = {}; // 'KH05:broken', 'ingrid:vui' -> đường dẫn
 let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
 const anh = new Map();
 
@@ -14,6 +15,24 @@ export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
   for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
   for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
 }
+
+/** Tranh khoang và chân dung cho các màn. */
+export function napHinhMan(pictures = {}) {
+  man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, `anh/${f}`]));
+}
+/** khoa thử lần lượt, null khi không có hình nào. */
+export function hinhMan(khoa, lop) {
+  const f = [khoa].flat().map((k) => man[k]).find(Boolean);
+  if (!f) return null;
+  const e = document.createElement('img');
+  Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
+  return e;
+}
+const KHOANG = { ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
+export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
+const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh' };
+/** Chân dung người nói. Người chưa có hình (Tikko, Bram, trạm) thì null. */
+export const chanDung = (ten, mat = 'binh_thuong') => hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung');
 
 /** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
 export function maTheoTen(ten, chet = false) {

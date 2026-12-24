@@ -7,27 +7,36 @@ import { join } from 'node:path';
 const ANH = 'greybox-web/anh';
 const TRAN_MB = 12; // đề bài Demo web
 const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
-const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim']);
+const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim', 'room']);
+const NOI = new Set(['ingrid', 'linh']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
+const pictures = {}; // hình cho màn giao diện: 'KH05:broken', 'ingrid:vui'
 // Giữ từ bảng cũ: trời sao và hai khối Ember không gắn mảnh rách.
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
 const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
 const icons = {};
-for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json']) {
+for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
+  'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json']) {
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
-    if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;
+    if (o.type === 'portrait' && !NOI.has(o.nguoi)) continue;
+    if (o.type === 'picture' || o.type === 'portrait') pictures[[o.room ?? o.nguoi, o.state].filter(Boolean).join(':')] = o.file;
+    else if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;
     // Nền L2 mới đã tối và mềm sẵn, không qua bộ lọc của lớp.
     else if (LOAI_VE.has(o.type)) images[ten] = p === 'khai-bao-L2.json' ? { ...o, asIs: true } : o;
     else throw new Error(`${p}: ${ten} loại lạ ${o.type}`);
   }
-  Object.assign(use, d.use ?? {});
+  Object.assign(use, Object.fromEntries(Object.entries(d.use ?? {}).filter(([, l]) => l.every((t) => images[t]))));
 }
 // Điểm khai thác: khóa là mã nội dung, các trạng thái cùng một khóa.
 for (const ten of Object.keys(images)) {
   const ma = /^(SLV-\d+)(_\w+)?$/.exec(ten)?.[1];
   if (ma) (use[ma] ??= []).includes(ten) || use[ma].push(ten);
 }
+// Hai hướng lao của Scrapmaw tách trạng thái, code chọn theo hướng đòn.
+if (images['BS-1_p2_attack_trai']) images['BS-1_p2_attack_trai'].state = 'p2_attack_trai';
+// Hòm trong Cinder dùng hình thùng của nhóm B.
+if (images['SLV-111']) use.Container = ['SLV-111'];
 // Dụng cụ trên tay.
 for (const ten of Object.keys(images)) if (/^TOL-\d+$/.test(ten)) use[`hold:${ten}`] = [ten];
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
@@ -37,10 +46,10 @@ const dung = new Set(Object.values(use).flat());
 const cho = Object.keys(images).filter((t) => !dung.has(t));
 for (const t of cho) delete images[t];
 const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.json') : null;
-const bang = { images, use, icons, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
+const bang = { images, use, icons, pictures, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
 
 const loi = [];
-const file = new Set(Object.values(icons));
+const file = new Set([...Object.values(icons), ...Object.values(pictures)]);
 for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);
 let tong = 0;
 for (const f of file) { const p = join(ANH, f); if (existsSync(p)) tong += statSync(p).size; else loi.push(`thiếu file ${f}`); }
@@ -51,7 +60,7 @@ const dich = join(ANH, 'bang-anh.json');
 if (!process.argv.includes('--kiem')) writeFileSync(dich, chu);
 else if (readFileSync(dich, 'utf8').replace(/\r/g, '') !== chu) loi.push('bang-anh.json không khớp khai báo của Art, chạy lại tools/gop-anh.mjs');
 if (cho.length) console.log(`Chưa dùng: ${cho.join(', ')}`);
-console.log(`${Object.keys(images).length} hình, ${Object.keys(icons).length} icon, ${file.size} file, ${(tong / 1e6).toFixed(1)} MB`);
+console.log(`${Object.keys(images).length} hình, ${Object.keys(icons).length} icon, ${Object.keys(pictures).length} hình màn, ${file.size} file, ${(tong / 1e6).toFixed(1)} MB`);
 for (const l of loi) console.log(`LỖI ${l}`);
 console.log(loi.length ? 'HỎNG' : 'ĐẠT');
 process.exit(loi.length ? 1 : 0);

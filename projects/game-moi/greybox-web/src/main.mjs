@@ -8,7 +8,7 @@ import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
-import { napHinhVat } from './ui/hinh-vat.mjs';
+import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
@@ -70,6 +70,7 @@ async function main() {
   const loading = getJson('anh/bang-anh.json')
     .then((table) => {
       napHinhVat(table.icons, (ma) => nameOf(ctx, ma), LOAI);
+      napHinhMan(table.pictures);
       return images.load(table);
     })
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));

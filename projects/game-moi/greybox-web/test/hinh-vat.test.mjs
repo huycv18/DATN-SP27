@@ -35,3 +35,23 @@ test('Driftlife: bốn loài nhúc nhích khác nhau, tê liệt hay Giảm chuy
   assert.ok(day('DL-G05').every((n) => n.uon > 0));
   assert.deepEqual(nhipLoai(con('DL-G05', { state: 'stasis' }), 3), nhipLoai(con('DL-G01'), 7, true));
 });
+
+test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau cửa đóng thì ẩn', async () => {
+  const { lopHien, phongAn, dangBoss } = await import('../src/render/phong.mjs');
+  const { readImage } = await import('../src/render/anh.mjs');
+  const { DEFAULT_PROJECTION } = await import('../src/core/camera.mjs');
+  const bang = docJson('anh/bang-anh.json');
+  const lop = Object.entries(bang.images).filter(([, v]) => v.type === 'room').map(([name, v]) => { const r = readImage(v); assert.ok(r, name); return { name, ...r }; });
+  const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name);
+  const c2 = ten('C2', ['D1', 'D2', 'D3']);
+  assert.ok(c2.includes('PH-C2_D1_dong') && c2.includes('PH-C3_nen') && !c2.some((t) => /^PH-C[567]_/.test(t)));
+  assert.ok(!c2.includes('PH-C1_ngang-cua') && c2.includes('PH-C2_ngang-D1'), 'vách chung chỉ hiện bản của phòng đang đứng');
+  const c6 = ten('C6', ['D3']);
+  assert.ok(c6.includes('PH-C5_nen') && !c6.includes('PH-C2_D2_dong') && !c6.includes('PH-C7_nen'));
+  assert.deepEqual([...phongAn(['D2'])], ['C6', 'C7']);
+  const dang = (b, attack = null) => dangBoss(b, { attack }, DEFAULT_PROJECTION);
+  const co = new Set(bang.use['BS-1'].map((t) => bang.images[t].state));
+  const don = (dirDeg) => ({ phase: 'telegraph', dirDeg });
+  for (const d of [dang({ state: 'idle' }), dang({ state: 'p1' }, don(0)), dang({ state: 'transition' }), dang({ state: 'p2' }), dang({ state: 'p2' }, don(0)), dang({ state: 'p2' }, don(90)),
+    dang({ state: 'p2', exposed: true }), dang({ state: 'p2', staggered: true }), dang({ state: 'dead' })]) assert.ok(co.has(d), d);
+});

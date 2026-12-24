@@ -202,16 +202,21 @@ export const dropLabel = (drop) => (drop.specimen
   ? `${(SPECIES[drop.specimen.speciesId] ?? UNKNOWN).name}${drop.specimen.live ? '' : ' (chết)'}`
   : `${drop.stack.itemId} x${drop.stack.qty}`);
 
+// Icon của món dập dềnh trên quầng sáng nhỏ. Trả false khi chưa có hình.
+export function drawIcon(g, cam, ma, x, z, time, co = 0.62) {
+  const img = anhVat(ma);
+  if (!img) return false;
+  const p = cam.toScreen(x, z, 0.3 + Math.sin(time * 2.4 + x) * 0.05);
+  const s = co * 108 * cam.scale();
+  glow(g, cam, x, z, 0.32, '#D8E070', 0.1);
+  g.drawImage(img, p.x - s / 2, p.y - s / 2, s, s);
+  return true;
+}
+
 // Đồ rơi: icon của món, dập dềnh trên quầng sáng nhỏ. Chưa có icon thì phế liệu là khối vuông, mẫu vật là khối tròn màu loài.
 export function drawDrop(g, cam, drop, time = 0) {
-  const img = anhVat(drop.specimen ? maMau(drop.specimen.speciesId, drop.specimen.live) : drop.stack.itemId);
-  if (img) {
-    const p = cam.toScreen(drop.x, drop.z, 0.3 + Math.sin(time * 2.4 + drop.x) * 0.05);
-    const s = 0.62 * 108 * cam.scale();
-    glow(g, cam, drop.x, drop.z, 0.32, '#D8E070', 0.1);
-    g.drawImage(img, p.x - s / 2, p.y - s / 2, s, s);
-    return;
-  }
+  const ma = drop.specimen ? maMau(drop.specimen.speciesId, drop.specimen.live) : drop.stack.itemId;
+  if (drawIcon(g, cam, ma, drop.x, drop.z, time)) return;
   if (drop.specimen) {
     const color = (SPECIES[drop.specimen.speciesId] ?? UNKNOWN).color;
     cylinder(g, cam, drop.x, drop.z, 0.22, 0.2, drop.specimen.live ? color : shade(color, 0.5));

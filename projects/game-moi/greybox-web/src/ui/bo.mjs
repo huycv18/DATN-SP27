@@ -73,11 +73,11 @@ export const trong = (chu) => el('div', 'ui-trong', chu);
 
 export const saoChu = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
 
-/** Thẻ vật phẩm: icon kèm tên, chưa có icon thì chỉ có tên. sao: 1 đến 3. */
-export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa }) {
+/** Thẻ vật phẩm: icon kèm tên, chưa có icon thì chỉ có tên. hinh: hình riêng thay icon. sao: 1 đến 3. */
+export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa, hinh }) {
   const lop = `${hiem ? ' hiem' : ''}${chet ? ' chet' : ''}${chon ? ' dang-chon' : ''}`;
   const con = [
-    el('span', 'hinh', [hinhVat(ten, 'ui-icon-to', chet), ten]),
+    el('span', 'hinh', [hinh ?? hinhVat(ten, 'ui-icon-to', chet), ten]),
     el('span', 'duoi', [
       el('span', 'so', soLuong),
       sao ? el('span', null, saoChu(sao)) : null,

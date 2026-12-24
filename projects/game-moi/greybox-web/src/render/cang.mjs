@@ -42,12 +42,13 @@ export function promptSpot(layout, prompt) {
   return layout.docks[i] ?? null;
 }
 
-function floor(g, cam, half) {
+function floor(g, cam, half, lot) {
   const at = (u, v) => toWorld(u, v);
   const corners = [[-half.u, -half.v], [half.u, -half.v], [half.u, half.v], [-half.u, half.v]].map(([u, v]) => { const p = at(u, v); return [p.x, p.z]; });
   path(g, screenPoly(cam, corners, 0));
   g.fillStyle = FLOOR;
   g.fill();
+  if (lot) { lot(cam, corners); path(g, screenPoly(cam, corners, 0)); }
   g.strokeStyle = GRID;
   g.lineWidth = 2;
   g.stroke();
@@ -80,12 +81,13 @@ function goods(g, cam, p, key, lift) {
 const wide = createCamera();
 export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
-export function drawPort(g, baseCam, ctx, time) {
+// lot(cam, poly): lát sàn bằng texture, không có thì sàn phẳng.
+export function drawPort(g, baseCam, ctx, time, lot = null) {
   const t = ctx.trade;
   const { layout } = t;
   const cam = portCamera(baseCam);
   const P = cam.proj();
-  floor(g, cam, layout.half);
+  floor(g, cam, layout.half, lot);
 
   // Ô đậu trên sàn trước mỗi tàu. Kẹt khóa neo thì gạch chéo đỏ.
   layout.docks.forEach((d, i) => {

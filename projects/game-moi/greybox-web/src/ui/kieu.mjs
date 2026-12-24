@@ -53,6 +53,10 @@ export const KIEU = `
 .ui-the .hinh,.ui-the-nut .hinh{flex-direction:column;gap:4px;background:var(--ui-panel)}
 .ui-icon{width:40px;height:40px;object-fit:contain;flex:none}
 .ui-icon-to{width:88px;height:88px;object-fit:contain}
+.ui-khoang{width:100%;height:104px;object-fit:contain}
+.ui-khoang-to{display:block;max-width:100%;height:300px;margin:0 auto;object-fit:contain}
+.ui-chan-dung{width:220px;height:220px;object-fit:cover;object-position:top;border-radius:var(--ui-co-bo);border:var(--ui-co-vien) solid var(--ui-vien-nut);background:var(--ui-o);flex:none}
+.ui-loi-noi{display:flex;gap:28px;align-items:center}
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}

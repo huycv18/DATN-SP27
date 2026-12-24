@@ -1,12 +1,13 @@
 // UI-10 Trạm dạng menu: mục tiêu bên trái, cụm phòng 3 x 3.
 import { el, man, panel, nut, hang, luoi, theVat } from '../bo.mjs';
+import { hinhKhoang } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 
 export const id = 'tram';
 
 export function dung(mo, lam = {}) {
   const o = mo.o.map((p) => {
-    const e = theVat({ ten: p.ten, soLuong: p.trangThai, phu: p.ghiChu, chon: p.mucTieu, khoa: p.id, lam: p.bam ? () => lam.moPhong?.(p.id) : null });
+    const e = theVat({ ten: p.ten, soLuong: p.trangThai, phu: p.ghiChu, chon: p.mucTieu, khoa: p.id, hinh: hinhKhoang(p.id, /^✕/.test(p.trangThai), 'ui-khoang'), lam: p.bam ? () => lam.moPhong?.(p.id) : null });
     return p.mucTieu ? laFocus(e) : e;
   });
   const cum = luoi(o);
