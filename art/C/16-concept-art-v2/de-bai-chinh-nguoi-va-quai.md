@@ -99,7 +99,7 @@ Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho in
 
 | Thêm | Chỗ đặt | Đồ bên trong |
 |---|---|---|
-| Hai túi hộp | Mỗi vai một cái, đai quấn quanh bắp tay trên, mặt ngoài vai | Một bên tua vít và bút thử điện ló đầu, một bên có nắp đóng |
+| Hai túi hộp | Mỗi vai một cái, đai quấn quanh bắp tay trên, mặt ngoài vai | Đóng nắp cả hai, giống hệt nhau, không ló đồ (người dùng 2026-12-24: "túi hộp ở vai đều đóng vào như nhau") |
 | Một túi nhỏ | Trên đai, sát túi búa, phía ngoài. Nhìn thẳng là bên phải hình, tức hông trái của cô | Kìm hoặc cuộn băng dính ló ra |
 
 - Cùng da sẫm và chỉ may với hai túi đang có. Túi nhỏ bằng khoảng nửa túi búa.

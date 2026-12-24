@@ -132,3 +132,4 @@
 | 2026-12-24 | Ingrid (người dùng): thêm nhiều đồ nghề | Hai túi hộp ở vai, mỗi vai một cái, và một túi nhỏ trên đai sát túi búa. Áp cho dáng A, tờ bốn góc và biểu cảm |
 | 2026-12-24 | Người dùng: "ừa linh ở mức 2" | Duyệt Linh bản 4 mức 2, đầu 1/12,5, cao 0,85 u (`C/16-concept-art-v2/nguoi/chinh/dang-linh-v4.png`). Làm tiếp tờ bốn góc và biểu cảm. GDD còn ghi clip "Bấm bảng", Linh nay không cầm máy bảng mà dùng máy dịch bên hông, trình Huy |
 | 2026-12-24 | Việt, Niamh (người dùng): "dáng của nó đang trông cứng và đơ quá" | Mở phần A bước 1: ba dáng mỗi người theo tính cách, vẽ thật hai dáng để chọn. Mặt, đồ, tỉ lệ giữ nguyên, bốn hình gốc đã chốt không ghi đè |
+| 2026-12-24 | Ingrid (người dùng): "chỉ sửa thêm 1 cái nữa là chốt" | Hai túi hộp ở vai đều đóng nắp, giống nhau. Bản 6 làm đúng chỗ này thì chốt Ingrid: dáng A, bốn góc, năm biểu cảm |
