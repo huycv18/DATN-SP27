@@ -41,4 +41,4 @@ File mới `../file-craft/FigCraft/ui-concept-v2.figcraft`. **Không ghi đè `u
 
 Lead sẽ sửa tay trong file này, nên tên lớp rõ nghĩa, chữ là chữ sửa được.
 
-**World Map, GDM chốt 2026-12-24:** tám vùng và The Keel luôn hiện câu tả. Hẻm, ngách, cụm mốc chỉ hiện tên, thêm một trạng thái đang trỏ có câu tả.
+**World Map, GDM chốt 2026-12-24:** mọi địa danh đã biết chỉ hiện tên. Câu tả chỉ hiện ở vùng đang đứng và chỗ đang trỏ hoặc chọn bằng phím, làm thành variant.
