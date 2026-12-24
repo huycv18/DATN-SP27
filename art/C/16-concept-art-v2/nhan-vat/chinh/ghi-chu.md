@@ -102,3 +102,8 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Ra: `gen/viet-ngoai-v3.png`, `gen/niamh-ngoai-v4.png`, `turnaround-viet-ngoai-v2.png`, `so-viet-trong-ngoai.png`, `do-ngoai-hai-nguoi-v3.png` (script `ghep_viet_v3.py`).
 - Việt: 1 lượt sinh mỗi hình, màu cam, tối, trắng lấy mẫu từ đồ trong trạm bằng code. Niamh chỉ sửa bằng code.
 - Lệch ở góc trước: eo (thắt lưng so với nút thắt áo) khoảng 0,7%, gối dưới 1% chiều cao (bản trong trạm không có mốc gối rõ).
+
+## ART-54 vòng 5: dáng chính ngoài trạm của Niamh sửa thẳng từ v10, 2026-12-24 (chưa duyệt)
+- Ra: `gen/niamh-ngoai-v5.png` (bản v5c), `so-niamh-dang-chinh.png`, `do-ngoai-hai-nguoi-v4.png` (script `ghep_niamh_v5.py`). 3 lượt sinh.
+- Đo bằng mắt trên ảnh nguồn: hông 316/1370 = 0,23 chiều cao (v10: 0,23), mũ 181/1370 = 0,13.
+- Còn yếu: dáng lơ lửng ít, gần như đứng kiễng. Bốn góc chưa sửa theo bản này (đầu, mũ, hông).
