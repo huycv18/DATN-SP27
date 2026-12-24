@@ -15,10 +15,10 @@ Hai file cùng một hình. Ô (cột, hàng) trong `sim/dang-a.json` đếm hà
 
 | Phần | Việc | Cỡ việc |
 |---|---|---|
-| `ghep.mjs`, danh sách ô | `CellOrder` chỉ gồm 75 ô ghép chunk. 53 ô dựng tay, 14 ô cụm mốc và 2 ô neo đặt trước | Nhỏ |
-| `ghep.mjs`, khu | Đọc khu theo ô, thay `ColumnDepthTags` theo cột | Nhỏ |
+| `ghep.mjs`, danh sách ô | `CellOrder` chỉ gồm 67 ô ghép chunk. 61 ô dựng tay, gồm mọi ô có phòng ngách, 14 ô cụm mốc và 2 ô neo đặt trước | Nhỏ |
+| `ghep.mjs`, khu | Đọc khu theo ô, thay `ColumnDepthTags` theo cột. Trường `khu` trong `sim/dang-a.json`, tính theo vùng chứ không theo x | Nhỏ |
 | `ghep.mjs`, cụm mốc | Vị trí cố định, bỏ bước bốc chỗ trong `placeClusters` | Nhỏ |
-| `ghep.mjs`, khớp cổng | Cạnh chung có lỗ mở phủ đúng cổng giữa ô thì giữ luật khớp cổng. Lỗ mở lệch khỏi cổng giữa thì không xét khớp cổng. Ô dựng tay chỉ có tối đa 3 cạnh mở thì ô ghép bên cạnh phải mở về phía nó | Vừa |
+| `ghep.mjs`, khớp cổng | Cạnh chung có lỗ mở phủ đúng cổng giữa ô thì giữ luật khớp cổng. Lỗ mở lệch khỏi cổng giữa thì không xét khớp cổng. Ô dựng tay chỉ có tối đa 3 cạnh mở thì ô ghép bên cạnh phải mở về phía nó. Ô (5, 7) theo số hàng của `greybox-map.json` phải mở phía nam, không thì cả nhánh ngách 6 bị cắt rời | Vừa |
 | `ghep.mjs`, thứ tự điền | Điền ô còn ít chunk hợp nhất trước. Điền theo thứ tự cố định gần như không ghép nổi hình này | Vừa |
 | `ghep.mjs`, cột sát hành lang | Chỉ ba ô cột 0, hàng 0 tới 2 phải mở phía tây | Nhỏ |
 | Beacon | Một ở khu Giữa từ cột 6 trở đi, một ở khu Xa tới cột 10, một ở khu Xa cột 11 và 12. Luật cách 2 cột giữ nguyên | Nhỏ |
@@ -33,7 +33,7 @@ Hai file cùng một hình. Ô (cột, hàng) trong `sim/dang-a.json` đếm hà
 
 ## Đã thử tới đâu
 
-Tôi vá một bản sao của `ghep.mjs` theo sáu dòng đầu của bảng, chưa có Beacon và nội dung, rồi chạy 300 seed: 288 ghép được. Số lần thử P50 là 8, P90 là 21. Chỗ hỏng nằm ở ô nối vào ngách 6 và ngách 8. Bản vá nằm ở thư mục ghi chú chung của các phiên, `gd-world-kiem/thu-ghep-a.mjs`, chỉ để tham khảo.
+Tôi vá một bản sao của `ghep.mjs` theo sáu dòng đầu của bảng, chưa có Beacon và nội dung, rồi chạy 3000 seed: cả 3000 ghép được, P50 thử 1 lần, nhiều nhất 6 lần. Bản vá nằm ở thư mục ghi chú chung của các phiên, `gd-world-kiem/thu-ghep-a.mjs`, chỉ để tham khảo.
 
 Phép ghép đó chỉ xét cổng nối. Khe 3 u giữa vật cản của chunk và viền chưa kiểm.
 
@@ -44,4 +44,4 @@ Phép ghép đó chỉ xét cổng nối. Khe 3 u giữa vật cản của chunk
 - Không lách tắt được qua bờ đặc hay viền mở. Bay thử dòng cuốn ở góc lõm và ở mũi nhô.
 - Trước lối vào Cinder trống 24 u.
 - Đo lại quãng bay trống ở hệ số 0,3 và 0,5 cho khu Gần và Giữa, gửi gd-world. Sim ở `map.md` 8.1 cho thấy 0,5 hợp hơn trên hình này.
-- Thử camera lùi size 5 tới 7 ở Vực Trống, mặc định tắt.
+- Thêm mức camera lùi size 5 tới 7 ở Vực Trống vào bảng F8, mặc định tắt.

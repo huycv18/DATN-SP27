@@ -436,8 +436,8 @@ Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn.
 | Ember Mooring, Recovery Corridor, lối vào Cinder, Rạn vụn | POI |
 
 1. Viền cố định để người chơi nhớ được chỗ. Trong lòng vẫn ghép chunk theo seed, nên địa hình quanh các mốc vẫn đổi như D-EXP-48.
-2. Mỗi khu một bóng viền: Gần là vũng ba thùy, Giữa là vòng khuyên lệch quanh Sống Tàu, Xa là bàn tay ba ngón. Nhìn World Map là phân biệt được ba khu.
-3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm và chừa vùng trống ở giữa. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần.
+2. Mỗi khu một bóng viền: Gần là vũng ba thùy, Giữa là vòng khuyên lệch quanh Sống Tàu, Xa là bàn tay ba ngón. Nhìn World Map là phân biệt được ba khu. Khu tính theo vùng, hẻm và ngách như bảng ở mục 3.11, không cắt theo x. Hệ số mật độ, tỷ lệ loại chunk và tỷ lệ hazard đều lấy theo khu của ô.
+3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm lớn ở Ngón Bắc, quanh Vương Miện Đá và Móc Nam. Giữa Vực Trống để trống thật. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần.
 4. Thân tàu nằm nhiều hướng. Không xếp nhiều thân song song cạnh nhau, trừ Kho Lạnh.
 5. Trước lối vào Cinder luôn chừa khoảng trống rộng 24 u. Từ đường bay chính phải thấy cửa trong khung hình.
 6. Hai đường chính không đâm qua thân tàu. Dọc đường luôn có lối rộng ít nhất 5 u.
@@ -739,45 +739,45 @@ Mọi số trong mục này là PROPOSED, đo bằng script trên `ban-giao/art/
 | Tên | Giá trị |
 |---|---|
 | Diện tích trong viền | 93.100 u², gồm vật cản |
-| Khu Gần, Giữa, Xa | 18.100, 35.700, 39.300 u² |
+| Khu Gần, Giữa, Xa | 18.000, 35.600, 39.500 u² |
 | Phạm vi | x từ 0 tới 480, y từ -123 tới 218 |
-| Lưới ô 40 x 24 u | 12 cột x 14 hàng, hàng dưới cùng bắt đầu ở y = -120. Dùng 144 ô: 75 ô ghép chunk, 53 ô dựng tay ở mép, hẻm và ngách, 14 ô cụm mốc, 2 ô cố định |
+| Lưới ô 40 x 24 u | 12 cột x 14 hàng, hàng dưới cùng bắt đầu ở y = -120. Dùng 144 ô: 67 ô ghép chunk, 61 ô dựng tay ở mép, hẻm và ngách, 14 ô cụm mốc, 2 ô cố định |
 | Cạnh viền thẳng dài nhất | 72 u, là mép hành lang. Mức tối đa 80 u |
-| Cửa khí tới điểm xa nhất | 553 u, 92 giây |
-| Oxy 330 còn lại sau khi tới đó rồi về hành lang | 146 |
+| Cửa khí tới điểm xa nhất | 560 u, 93 giây |
+| Oxy 330 còn lại sau khi tới đó rồi về hành lang | 143 |
 | Khe nhỏ nhất trong lòng map | 3 u |
-| Ranh Gần và Giữa | x = 93 |
-| Ranh Giữa và Xa | x từ 290 tới 314 tùy y, qua Cổ Gãy và Khe Đuôi |
+| Ranh Gần và Giữa | Cổng Tháp Đôi và đầu tây Hẻm Đôi Thân |
+| Ranh Giữa và Xa | Đầu đông Cổ Gãy và đầu đông Khe Đuôi |
 
 | Vùng | Khu | Dáng, cỡ | Diện tích (u²) | Cảm giác | Ngách | Mốc trong vùng |
 |---|---|---|---|---|---|---|
-| Vũng Neo | Gần | Vũng ba thùy, 122 x 210 u | 16.500 | Dễ thở, ngoái lại là thấy trạm | 1, 2 | Ember Mooring, Tháp Đôi đứng làm cổng ra |
-| Vịnh Cinder | Giữa | Vịnh tròn, 86 x 95 u | 5.700 | Chỗ dừng, chọn đường bắc hay nam | 3 | Lối vào Cinder |
-| Bãi Xẻ | Giữa | Lòng chảo, 149 x 110 u | 11.800 | Ra khỏi hẻm là mở ra | 6 | Bãi Tàu Vỡ |
-| Lạch Dài | Giữa | Lạch cong, 190 x 115 u | 10.800 | Trôi dọc vách tàu dài | 5 | Thân Tàu Dài |
-| Vực Trống | Xa | Lòng chảo, 157 x 157 u | 18.000 | Rộng nhất map | | Vương Miện Đá |
-| Ngón Bắc | Xa | Ngón cong, 116 x 112 u | 7.000 | Đi sâu vào ngõ cụt lớn | 7 | |
-| Mũi Đông | Xa | Mũi thẳng ra Rạn vụn | 3.000 | Chạm tường của dải sau | 8, 10 | Rạn vụn |
-| Móc Nam | Xa | Móc câu quặp về tây, 93 x 102 u | 6.500 | Nguy hiểm, quay đầu mới ra được | 9 | Kho Lạnh |
+| Vũng Neo | Gần | Vũng ba thùy, 122 x 210 u | 16.000 | Dễ thở, ngoái lại là thấy trạm | 1, 2 | Ember Mooring, Tháp Đôi đứng làm cổng ra |
+| Vịnh Cinder | Giữa | Vịnh tròn, 86 x 95 u | 6.000 | Chỗ dừng, chọn đường bắc hay nam | 3 | Lối vào Cinder |
+| Bãi Xẻ | Giữa | Lòng chảo, 149 x 110 u | 11.700 | Ra khỏi hẻm là mở ra | 6 | Bãi Tàu Vỡ |
+| Lạch Dài | Giữa | Lạch cong, 190 x 115 u | 10.500 | Trôi dọc vách tàu dài | 5 | Thân Tàu Dài |
+| Vực Trống | Xa | Lòng chảo, 157 x 157 u | 17.700 | Rộng nhất map | | Vương Miện Đá |
+| Ngón Bắc | Xa | Ngón cong, 116 x 112 u | 7.200 | Đi sâu vào ngõ cụt lớn | 7 | |
+| Mũi Đông | Xa | Mũi thẳng ra Rạn vụn | 3.200 | Chạm tường của dải sau | 8, 10 | Rạn vụn |
+| Móc Nam | Xa | Móc câu quặp về tây, 93 x 102 u | 6.700 | Nguy hiểm, quay đầu mới ra được | 9 | Kho Lạnh |
 
 Diện tích vùng làm tròn, chưa tính ngách và hẻm. Sống Tàu dài 136 u, rộng 44 u, nằm chéo 30 độ, lòng rỗng khoảng 2.200 u².
 
-| Hẻm | Nối | Rộng nhỏ nhất (u) |
-|---|---|---|
-| Hẻm Sống Tàu | Vịnh Cinder và Bãi Xẻ | 10 |
-| Cổ Gãy | Bãi Xẻ và Vực Trống | 12 |
-| Khe Đuôi | Lạch Dài và Vực Trống | 12 |
-| Hẻm Đôi Thân | Vũng Neo và Lạch Dài | 10 |
+| Hẻm | Khu | Nối | Rộng nhỏ nhất (u) |
+|---|---|---|---|
+| Hẻm Sống Tàu | Giữa | Vịnh Cinder và Bãi Xẻ | 10 |
+| Cổ Gãy | Giữa | Bãi Xẻ và Vực Trống | 12 |
+| Khe Đuôi | Giữa | Lạch Dài và Vực Trống | 12 |
+| Hẻm Đôi Thân | Giữa | Vũng Neo và Lạch Dài | 10 |
 
 | Số | Ngách | Khu | Giây bay từ cửa khí | Dấu hiệu khi mở | Thưởng |
 |---|---|---|---|---|---|
-| 1 | Túi Phao | Gần | 19 | Phao đèn vàng chớp chậm | 1 SLV-104 |
-| 2 | Hốc Cánh Gãy | Gần | 22 | Mảnh cánh sơn cam | 3 SLV-102 |
+| 1 | Túi Phao | Gần | 18 | Phao đèn vàng chớp chậm | 1 SLV-104 |
+| 2 | Hốc Cánh Gãy | Gần | 21 | Mảnh cánh sơn cam | 3 SLV-102 |
 | 3 | Khoang Kẹt | Giữa | 22 | Cửa khoang hé, sáng bên trong | Oxygen Cache |
-| 4 | Bụng Tàu | Giữa | 48 | Hai lỗ thủng có đèn viền | 2 SLV-105, đường tắt giữa Bãi Xẻ và Lạch Dài |
-| 5 | Boong Dưới | Giữa | 42 | Dây đèn boong đứt | 1 SLV-104, 1 SLV-105 |
+| 4 | Bụng Tàu | Giữa | 47 | Hai lỗ thủng có đèn viền | 2 SLV-105, đường tắt giữa Bãi Xẻ và Lạch Dài |
+| 5 | Boong Dưới | Giữa | 41 | Dây đèn boong đứt | 1 SLV-104, 1 SLV-105 |
 | 6 | Tháp Nghiêng | Giữa | 52 | Tháp ăng ten nghiêng ra ngoài | Oxygen Cache |
-| 7 | Mắt Đá | Xa | 73 | Quặng sáng trong khe đá | 3 SLV-103 |
+| 7 | Mắt Đá | Xa | 72 | Quặng sáng trong khe đá | 3 SLV-103 |
 | 8 | Hang Sáng | Xa | 85 | Ánh xanh của Driftlife | 1 nhóm Arc Eel |
 | 9 | Đuôi Móc | Xa | 78 | Tia chập của Cáp chập | 2 SLV-105, có Cáp chập |
 | 10 | Khe Rạn | Xa | 84 | Vệt sáng rò qua Rạn vụn | Oxygen Cache |
@@ -786,7 +786,7 @@ Miệng ngách rộng 8 đến 10 u.
 
 | Đá trong lòng map | Gần | Giữa | Xa |
 |---|---|---|---|
-| Viên trên 1000 u² ở map ví dụ | 0,55 | 0,78 | 4,1 |
+| Viên trên 1000 u² ở map ví dụ | 0,67 | 0,95 | 5,7 |
 | Thân tàu lẻ, đổi mỗi chuyến | 8 | 22 | 17 |
 
 ## 4. Trường hợp biên
@@ -1142,25 +1142,26 @@ Chạy `node sim/chuong-1.mjs --dang-a --lan 800`, seed 2212. Quãng bay tính t
 
 | Hồ sơ | Trang bị | Phút P50, hệ số 0,3 đang dùng | Phút P50, hệ số 0,5 | Đầy túi, hệ số 0,3 | Đầy túi, hệ số 0,5 | Tally, hệ số 0,3 | Tally, hệ số 0,5 |
 |---|---|---|---|---|---|---|---|
-| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 4,1 và 3,9 | 3% và 0% | 11% và 0% | 548 và 306 | 628 và 357 |
-| Trung bình cẩn thận | Đầu game | 4,3 và 4,0 | 4,2 và 4,1 | 14% và 1% | 33% và 2% | 638 và 448 | 720 và 505 |
-| Trung bình cẩn thận | Đủ dụng cụ | 4,3 và 4,0 | 4,2 và 4,1 | 23% và 4% | 45% và 3% | 662 và 467 | 741 và 507 |
-| Giỏi | Đủ dụng cụ | 4,8 và 4,5 | 4,3 và 4,6 | 62% và 38% | 89% và 38% | 757 và 758 | 809 và 757 |
-| Tham | Đủ dụng cụ | 5,1 và 4,8 | 5,1 và 4,8 | 23% và 10% | 35% và 8% | 669 và 416 | 737 và 434 |
-| Trung bình cẩn thận | Oxy 450 | 5,8 và 5,5 | 4,9 và 5,5 | 76% và 53% | 96% và 58% | 770 và 813 | 806 và 828 |
-| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 6,3 và 5,7 | 6,0 và 5,7 | 18% và 11% | 54% và 13% | 898 và 900 | 1026 và 922 |
+| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 4,1 và 3,9 | 3% và 0% | 11% và 0% | 543 và 328 | 629 và 367 |
+| Trung bình cẩn thận | Đầu game | 4,2 và 4,1 | 4,2 và 4,1 | 12% và 3% | 35% và 2% | 634 và 504 | 734 và 508 |
+| Trung bình cẩn thận | Đủ dụng cụ | 4,3 và 4,1 | 4,2 và 4,1 | 22% và 5% | 53% và 4% | 661 và 511 | 745 và 516 |
+| Giỏi | Đủ dụng cụ | 4,7 và 4,5 | 4,3 và 4,6 | 61% và 45% | 93% và 43% | 758 và 773 | 801 và 783 |
+| Tham | Đủ dụng cụ | 5,2 và 4,9 | 5,1 và 4,8 | 23% và 12% | 35% và 13% | 672 và 434 | 740 và 450 |
+| Người mới cẩn thận | Oxy 450 | 5,9 và 5,5 | 5,5 và 5,5 | 47% và 18% | 81% và 21% | 723 và 646 | 779 và 654 |
+| Trung bình cẩn thận | Oxy 450 | 5,8 và 5,5 | 4,8 và 5,4 | 76% và 60% | 95% và 60% | 775 và 831 | 801 và 828 |
+| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 6,3 và 5,8 | 6,0 và 5,7 | 17% và 16% | 57% và 17% | 898 và 930 | 1024 và 937 |
 
 | Mốc | Hệ số 0,3 | Hệ số 0,5 |
 |---|---|---|
 | Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,9 tới 6,3 | Gần đạt, từ 3,9 tới 6,0. Chỉ người mới nhắm xa là dưới 4 |
-| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 1% | Đạt, cao nhất 2% |
-| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, 9% và 42% | Chưa đạt, 7% và 41% |
+| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 2% | Đạt, cao nhất 1% |
+| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, 8% và 42% | Bay gần chưa đạt, 6%. Nhắm xa đạt, 39% |
 | Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 99% và 99% | 100% và 100% |
-| Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 114 phút | 95 và 109 phút |
+| Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 113 phút | 96 và 109 phút |
 
 Hệ số ở đây là của khu Gần và Giữa, khu Xa giữ 1. Map cũ phải giữ 0,3 vì mức cao hơn làm người giỏi xong chuyến dưới 4 phút. Trên hình mới đường đi dài hơn nên lý do đó không còn. Đề xuất nâng lên 0,5: số Tally gần bằng map chữ nhật. Trên map chữ nhật, 0,5 cũng làm quãng trống P90 ngắn từ 9,2 còn 7,8 giây. Chưa đổi `config/`. Quãng trống phải đo lại trên bản web. Phương án ghi ở mục 10.
 
-Map ví dụ ghép thử bằng bản vá của bộ ghép: 288 trên 300 seed ghép được, chưa đạt mốc dưới 1% phải dùng map dự phòng. Chỗ hỏng nằm ở ô nối vào ngách 6 và ngách 8.
+Ghép thử bằng bản vá của bộ ghép: 3000 trên 3000 seed ghép được, nhiều nhất 6 lần thử, đạt mốc dưới 1% phải dùng map dự phòng. Phép thử chỉ xét cổng nối và số lần dùng chunk, chưa đặt Beacon và nội dung.
 
 Chưa đo trên hình này: quãng bay trống, chuyến đêm, chuyến hai người, dòng cuốn trên viền cong.
 
