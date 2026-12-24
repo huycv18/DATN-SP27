@@ -429,7 +429,7 @@ CUM-29 của bản trước đã bỏ, cùng CUM-60, 65, 68 ở các phòng nh�
 | Bệ thùng, KH03 | Cao 0,85 | 0,6 | **Vẽ lại,** giờ là băng chuyền có cân |
 | Băng ghế, KH02 | Mặt ghế cao 0,6 | 0,4 | **Vẽ lại thấp hơn** |
 | Bàn thợ và tủ, KH05 | Cao 0,65 và 1,7 | | Thay bằng tổ máy xưởng DEC-093 |
-| Buồng ngủ đông, KH01 | Dài 1,6, rộng 0,7 | Dài tới 2 | Giữ |
+| Buồng ngủ đông, KH01 | Dài 2,05 (113 px, Art đo) | Dài 1,4, rộng 0,65 | **Vẽ lại nhỏ còn khoảng 2/3,** chờ GDM duyệt. Buồng kéo từ Cinder về dài 1,4 u, hai chỗ phải cùng cỡ |
 | Vòng cửa khí, KH02 | Cao 2, lọt lòng 1,5 | | Giữ |
 | Kệ, KH03 | Cao 1,5 | 1,5 đến 2 | Giữ, nối cao thêm một tầng cho thành cụm chính |
 | Tời, KH04 | Cao 1,4, bệ dài 1,7 | | Giữ, thêm khung và đèn cho cao 2,2 |
