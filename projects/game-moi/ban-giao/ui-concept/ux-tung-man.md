@@ -185,8 +185,8 @@ Tranh lấy từ `map-ngoai/tong-the-chuong-1.png`, **bản không chữ**, cắ
 | Lối vào Cinder | Cửa vuông | Đã biết |
 | Recall Beacon | Cột sáng, chưa bật thì viền rỗng | Đã thấy trong chuyến |
 | Ngách | Vòng tròn số, ngách đóng có ✕ | Đã thấy miệng trong chuyến |
-| Vùng và The Keel | Tên tiếng Anh. Câu tả tiếng Việt chỉ ở vùng đang đứng và chỗ đang trỏ, chọn | Đã vào |
-| Hẻm, ngách, cụm mốc | Chỉ tên. Câu tả khi trỏ | Đã biết |
+| Vùng | Tên tiếng Anh. Câu tả tiếng Việt chỉ ở vùng đang đứng và chỗ đang trỏ, chọn | Đã vào |
+| Hẻm, ngách, cụm mốc, The Keel | Chỉ tên. Câu tả khi trỏ hoặc chọn | Đã biết. Cụm mốc lớn và The Keel: đã tới gần 8 u |
 | Sương | Lớp mây giấy đục, có gạch nét, mép mềm | Chưa tới |
 | Viền map | Nét đứt mờ, vẽ trên sương | Luôn |
 

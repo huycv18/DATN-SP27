@@ -4,7 +4,7 @@ Làm: chơi tiếp, chọn hay xóa thế giới, tạo mới, tham gia bạn, c
 Về: thoát game.
 Nút chính: Chơi tiếp thế giới gần nhất.
 Vào từ: Mở game. Ra tới: Tạo thế giới, Tham gia thế giới, Cài đặt, Hộp xác nhận, thoát game.
-Bố cục: ux-tung-man.md mục U2.16."	MVP
+Bố cục: ux-tung-man.md, phần màn Menu chính."	MVP
 2	Tạo thế giới	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-02.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: tạo thế giới mới.
 Làm: đặt tên, chọn số người tỉnh dậy (MVP 1 hoặc 2, ô 3 và 4 khóa).
 Về: Esc về menu chính, chưa tạo gì.
@@ -30,7 +30,7 @@ Không có đồng hồ.
 Nút chính: Đi tới mục tiêu hiện tại.
 Vào từ: Cảnh tỉnh dậy, Về tới nơi thoát, Báo cáo phiên bán, Ngủ và lưu. Ra tới: các màn trong trạm, Chọn hoạt động buổi tối.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U1.3."	MVP
+Bố cục: ux-tung-man.md, phần màn Trạm Station Ember."	MVP
 6	Chuẩn bị chuyến ở Cửa khí	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-11.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Cửa khí trước chuyến.
 Làm: chọn 3 món cho Toolbelt, xem Oxy, kg túi và World Map, bấm Sẵn sàng thì bảng thu gọn lên HUD.
 Về: Esc đóng bảng khi chưa Ready. Đã Ready thì bấm Bỏ sẵn sàng, đổi trang bị hoặc rời khu Cửa khí cũng hủy Ready.
@@ -39,13 +39,13 @@ Mọi người online bấm Sẵn sàng mới xuất phát. Người chưa Ready
 Nút chính: Ready.
 Vào từ: Trạm Station Ember, Chọn hoạt động buổi tối. Ra tới: HUD ngoài không gian, Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.5."	MVP
+Bố cục: ux-tung-man.md, phần màn Chuẩn bị chuyến ở Cửa khí."	MVP
 7	Kho	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-12.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Kho chung không giới hạn.
 Làm: xem số lượng, kg, sao của mẫu sống, lọc theo nhóm.
 Về: Esc.
 Nút chính: Đóng.
 Vào từ: Trạm Station Ember. Ra tới: Trạm Station Ember.
-Bố cục: ux-tung-man.md mục U2.1."	MVP
+Bố cục: ux-tung-man.md, phần màn Kho."	MVP
 8	Xưởng: tinh chế và chế	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-13.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Xưởng.
 Làm: tinh chế, chế hàng loạt, Craft Missing có xem trước cả chuỗi, chế xong ngay.
 Về: Esc.
@@ -54,41 +54,41 @@ Craft Missing cho xem trước cả chuỗi và chọn vật liệu thay thế r
 Nút chính: Chế.
 Vào từ: Trạm Station Ember. Ra tới: Trạm Station Ember, Xưởng: nâng cấp.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.2."	MVP
+Bố cục: ux-tung-man.md, phần màn Xưởng: tinh chế và chế."	MVP
 9	Xưởng: nâng cấp	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-16.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: thẻ Nâng cấp của Xưởng.
 Làm: xem chỉ số trước và sau, vật liệu và Tally, nâng cấp có hiệu lực ngay.
 Về: Esc hoặc đổi thẻ.
 Nút chính: Nâng cấp.
 Vào từ: Xưởng: tinh chế và chế. Ra tới: Xưởng: tinh chế và chế, Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.3."	MVP
+Bố cục: ux-tung-man.md, phần màn Xưởng: nâng cấp."	MVP
 10	Shop	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-15.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Shop ở Khoang liên lạc.
 Làm: mua linh kiện và vật tư có hạn theo ngày, giá cố định, không bán ngược.
 Về: Esc.
 Nút chính: Mua.
 Vào từ: Trạm Station Ember (Khoang liên lạc). Ra tới: Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.4."	MVP
+Bố cục: ux-tung-man.md, phần màn Shop."	MVP
 11	Sửa khoang	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-17.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: phòng đang hỏng.
 Làm: xem vật liệu cần, bấm xác nhận một lần, xem cảnh sửa ngắn.
 Về: Esc hoặc bước ra.
 Nút chính: Sửa.
 Vào từ: Trạm Station Ember (khoang hỏng). Ra tới: Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.6."	MVP
+Bố cục: ux-tung-man.md, phần màn Sửa khoang."	MVP
 12	Động cơ chính	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-17.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: khoang động cơ.
 Làm: xem giai đoạn, ba thứ còn thiếu (van, loot boss, vật liệu), lắp.
 Về: Esc.
 Nút chính: Lắp giai đoạn.
 Vào từ: Trạm Station Ember (khoang động cơ). Ra tới: Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.7."	MVP một phần
+Bố cục: ux-tung-man.md, phần màn Động cơ chính."	MVP một phần
 13	Sổ tay	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-19.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Sổ tay chung của nhóm.
 Làm: đọc theo mục Mục tiêu, Driftlife, Vật phẩm, Bản đồ, Công thức, Manh mối, Cách chơi.
 Về: Esc.
 Nút chính: Đọc mục tiêu.
 Vào từ: Trạm Station Ember, Menu. Ra tới: Màn đã mở nó.
-Bố cục: ux-tung-man.md mục U2.8."	MVP
+Bố cục: ux-tung-man.md, phần màn Sổ tay."	MVP
 14	Chọn hoạt động buổi tối		ux-ui.md mục 2.4 và 2.5	"Ở: cuối buổi chiều.
 Làm: chọn Giờ giao thương, Night Expedition (sau tutorial) hoặc bỏ qua.
 Về: Esc quay lại trạm, chưa chọn gì.
@@ -96,14 +96,14 @@ Về: Esc quay lại trạm, chưa chọn gì.
 Nút chính: Chọn một hoạt động.
 Vào từ: Trạm Station Ember ở pha Tối. Ra tới: Chuẩn bị phiên bán, Chuẩn bị chuyến ở Cửa khí, Ngủ và lưu.
 Chưa có khung Figma.
-Bố cục: ux-tung-man.md mục U2.9."	MVP
+Bố cục: ux-tung-man.md, phần màn Chọn hoạt động buổi tối."	MVP
 15	Ngủ và lưu	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-44.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Buồng ngủ đông.
 Làm: Ready, lưu và sang ngày mới.
 Về: Esc bỏ Ready.
 Nút chính: Ngủ.
 Vào từ: Trạm Station Ember, Chọn hoạt động buổi tối. Ra tới: Trạm Station Ember (ngày mới).
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.18."	MVP
+Bố cục: ux-tung-man.md, phần màn Ngủ và lưu."	MVP
 16	Nghiên cứu		ux-ui.md mục 2.4 và 2.5	"Ở: phòng nghiên cứu.
 Làm: đổi mẫu lấy bản thiết kế.
 Về: Esc.
@@ -127,7 +127,7 @@ Oxy của mình là cột khí cụ màu cyan. Đồng đội đi cùng màu và
 Nút chính: Bay.
 Vào từ: Chuẩn bị chuyến ở Cửa khí. Ra tới: Cargo, World Map, Ngạt (co-op), Thất bại: chọn 1 món giữ lại, Về tới nơi thoát.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U1.1."	MVP
+Bố cục: ux-tung-man.md, phần màn HUD ngoài không gian."	MVP
 19	Cargo	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-31.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: túi đang mở, thời gian vẫn chạy.
 Làm: xem kg, thả một món hay một phần chồng.
 Về: Tab hoặc Esc.
@@ -137,7 +137,7 @@ Thời gian vẫn chạy.
 Nút chính: Thả món.
 Vào từ: HUD ngoài không gian. Ra tới: HUD ngoài không gian.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U1.2."	MVP
+Bố cục: ux-tung-man.md, phần màn Cargo."	MVP
 20	World Map	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-33.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.6c. Figma Wireframe MVP	"Ở: bản đồ có Fog of War.
 Làm: xem phần đã khám phá, Recovery Corridor, đồng đội.
 Về: M hoặc Esc.
@@ -146,7 +146,7 @@ Không đánh dấu tài nguyên, không chỉ đường.
 Nút chính: Xem vị trí.
 Vào từ: HUD ngoài không gian, Chuẩn bị chuyến ở Cửa khí. Ra tới: Màn đã mở nó.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U1.5."	MVP
+Bố cục: ux-tung-man.md, phần màn World Map."	MVP
 21	Ngạt (co-op)	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-34.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.6. Figma Wireframe MVP	"Ở: hết Oxy, còn đồng hồ ngạt.
 Làm: bay tới vùng thoát hoặc tới đồng đội để được chia Oxy.
 Về: tự đóng khi được cứu, thoát hoặc hết giờ.
@@ -163,14 +163,14 @@ Trang bị, nâng cấp, kho, Tally và vật nhiệm vụ không mất.
 Nút chính: Giữ món này.
 Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Tổng kết chuyến cả nhóm, Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.13."	MVP
+Bố cục: ux-tung-man.md, phần màn Thất bại: chọn 1 món giữ lại."	MVP
 23	Về tới nơi thoát	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-35.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: đã thoát an toàn.
 Làm: xem loot mang về.
 Về: Tiếp tục.
 Nút chính: Tiếp tục.
 Vào từ: HUD ngoài không gian, Ngạt (co-op). Ra tới: Chờ và theo dõi đồng đội, Tổng kết chuyến cả nhóm, Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.14."	MVP
+Bố cục: ux-tung-man.md, phần màn Về tới nơi thoát."	MVP
 24	Chờ và theo dõi đồng đội		ux-ui.md mục 2.4 và 2.5	"Ở: đã xong chuyến, nhóm còn người ngoài.
 Làm: theo dõi đồng đội, đổi người đang xem, không tương tác.
 Về: sang Tổng kết chuyến khi cả nhóm xong.
@@ -191,7 +191,7 @@ Không dự báo số tàu.
 Nút chính: Mở bán.
 Vào từ: Chọn hoạt động buổi tối, Trạm Station Ember (cảng). Ra tới: HUD cảng, Chọn hoạt động buổi tối.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.10."	MVP
+Bố cục: ux-tung-man.md, phần màn Chuẩn bị phiên bán."	MVP
 26	HUD cảng	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-40.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.7. Figma Wireframe MVP	"Ở: cảng đang bán, thời gian chạy.
 Làm: lấy thành phẩm, giao đúng loại, bảo trì, phục vụ dịch vụ.
 Về: hết giờ thì sang báo cáo.
@@ -201,7 +201,7 @@ Fabricator, quầy thành phẩm, vạch nhiệt, vạch chất thải và trạ
 Nút chính: Giao hàng.
 Vào từ: Chuẩn bị phiên bán. Ra tới: Báo cáo phiên bán.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.11."	MVP
+Bố cục: ux-tung-man.md, phần màn HUD cảng."	MVP
 27	Tương tác tại chỗ ở cảng		ux-ui.md mục 2.4 và 2.5, mục 2.7	"Ở: UI nhỏ cạnh thiết bị hoặc tàu.
 Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ.
 Về: xong hoặc rời ra.
@@ -211,7 +211,7 @@ Thời gian cảng vẫn chạy.
 Nút chính: Làm thao tác.
 Vào từ: HUD cảng. Ra tới: HUD cảng.
 Chưa có khung Figma.
-Bố cục: ux-tung-man.md mục U2.11."	MVP
+Bố cục: ux-tung-man.md, phần màn Tương tác tại chỗ ở cảng."	MVP
 28	Báo cáo phiên bán	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-43.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.7. Figma Wireframe MVP	"Ở: phiên bán vừa đóng.
 Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất.
 Về: Tiếp tục.
@@ -220,19 +220,19 @@ Hạng cao nhất kèm dòng Quyền đã mở không bị thu hồi.
 Nút chính: Tiếp tục.
 Vào từ: HUD cảng. Ra tới: Trạm Station Ember.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
-Bố cục: ux-tung-man.md mục U2.12."	MVP
+Bố cục: ux-tung-man.md, phần màn Báo cáo phiên bán."	MVP
 29	Menu	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-50.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: menu.
 Làm: tiếp tục, mời bạn, Sổ tay, cài đặt, về menu chính.
 Về: Esc.
 Nút chính: Tiếp tục.
 Vào từ: Esc hoặc Start. Ra tới: Màn trước, Sổ tay, Cài đặt, Hộp xác nhận.
-Bố cục: ux-tung-man.md mục U2.17."	MVP
+Bố cục: ux-tung-man.md, phần màn Menu."	MVP
 30	Cài đặt	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-51.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: cài đặt.
 Làm: chỉnh hình, âm, điều khiển, trợ năng, gợi ý, cỡ giao diện, giảm chuyển động.
 Về: Esc.
 Nút chính: Chỉnh một mục.
 Vào từ: Menu chính, Menu. Ra tới: Màn trước, Đổi phím.
-Bố cục: ux-tung-man.md mục U2.17."	MVP
+Bố cục: ux-tung-man.md, phần màn Cài đặt."	MVP
 31	Đổi phím	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-52.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: đổi phím.
 Làm: chọn hành động, bấm phím mới.
 Về: Esc.
@@ -243,13 +243,13 @@ Làm: đọc, bấm một lần bỏ qua cả cảnh. Trong phiên bán chỉ l�
 Về: màn trước.
 Nút chính: Tiếp.
 Vào từ: Mốc truyện, người sống sót, thương nhân. Ra tới: Màn trước.
-Bố cục: ux-tung-man.md mục U1.4."	MVP
+Bố cục: ux-tung-man.md, phần màn Hộp thoại truyện."	MVP
 33	Hộp xác nhận	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-54.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: hộp xác nhận.
 Làm: đọc hệ quả bằng số, chọn.
 Về: Esc là Quay lại.
 Nút chính: Quay lại.
 Vào từ: Menu chính, Chuẩn bị phiên bán, Menu. Ra tới: Màn đã mở nó, Menu chính, HUD cảng.
-Bố cục: ux-tung-man.md mục U2.18."	MVP
+Bố cục: ux-tung-man.md, phần màn Hộp xác nhận."	MVP
 34	Tổng kết chuyến cả nhóm		ux-ui.md mục 2.4 và 2.5. Chưa có khung Figma	"Ở: cả nhóm vừa xong chuyến, chỉ khi chơi từ 2 người.
 Làm: xem từng người Thoát hay Thất bại, mang về và mất gì.
 Về: Tiếp tục.
