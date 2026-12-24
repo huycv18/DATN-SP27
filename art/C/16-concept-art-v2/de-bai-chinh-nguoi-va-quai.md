@@ -117,12 +117,29 @@ Người dùng 2026-12-24: "tất cả chết không phải bị vỡ vụn ra. 
 | Driftmoth | Giữ | Giữ | Hai cánh gấp đôi lại, nằm bẹp trên mặt xác tàu |
 | Skitter Ray | Co cong người về phía dưới | Cuộn tròn | Gần giống dáng bình thường nhưng đã chết: cánh rũ, đuôi thõng, mắt tắt |
 | Sting Krill | Giữ | Giữ | Thân hơi cong, càng và chân ôm nhẹ vào bụng, râu rũ, yếu ớt, không còn sức sống |
-| Arc Eel | Giữ | Giữ | Người dùng chưa tả. Điều hành đề xuất: thân buông lỏng, mào cụp, mắt tắt |
+| Arc Eel | Thân hình sóng | Giữ | Không vỡ. Người dùng chưa tả dáng, điều hành đề xuất: thân buông lỏng, mào cụp, mắt tắt |
 
 - Chết: không mảnh rời, không mép răng cưa. Màu nhạt và xỉn đi, vẫn nhận ra loài. Tô đen phải khác tê liệt: chết thì mềm và rũ, tê liệt thì gồng cứng.
 - Ngoài không gian không có mặt đất. Dáng chết vẽ nằm trên mặt xác tàu, ở chỗ trống thì trôi với đúng dáng đó.
 - Mức thương tích: càng yếu thân càng rũ, màu càng xỉn, nhịp chuyển động càng chậm. Vết nứt chỉ còn vài vết mảnh, không phủ kín thân, để không gợi là sắp vỡ.
 - Nhịp chuyển động đề xuất, chưa thử: lành 100%, rạn 80%, nặng 55%. Đây là nhịp animation. Tốc độ bơi thật (u/s) là số cân bằng của GDD, chờ Huy quyết.
+
+### Arc Eel, các lúc ra đòn
+
+Người dùng 2026-12-24: "khi tê liệt thì dáng hình sóng. phóng điện tròn quấn quanh người theo từng vòng như lò xo rồi trên từng vòng có thêm các tia điện lan ra ngoài. khi báo trước lao cắn phần đuôi cuộn tròn ra sau phần đầu để nguyên. hồi là về trạng thái bình thường".
+
+| Lúc | Dáng |
+|---|---|
+| Tê liệt | Thân hình sóng, gồng cứng. Dùng lại được dáng sóng của `v2/arc-eel-hoi.png` vì lúc hồi không còn dùng dáng này |
+| Báo trước phóng điện | Vòng điện bắt đầu hiện quanh thân, ít vòng, tia ngắn |
+| Phóng điện | Các vòng điện quấn quanh thân nối nhau như lò xo, vòng trước đè lên thân, vòng sau khuất sau thân. Từ mỗi vòng có tia điện lan ra ngoài |
+| Báo trước lao cắn | Đuôi cuộn tròn về phía sau, đầu giữ nguyên dáng đang có |
+| Lao cắn | Giữ |
+| Hồi | Đúng dáng và màu lúc bình thường |
+
+- Màu đòn giữ: lao đỏ `#F75A46`, phóng điện tím `#B066FF`, lõi tia trắng, mép tối.
+- Vẫn giữ đường mép mảnh cho vùng trúng đòn 2,5 u, để người chơi biết đứng đâu là an toàn. Bỏ nền đặc nếu nó che mất vòng lò xo.
+- Hồi giống hệt bình thường thì người chơi khó biết lúc nào nên đánh (`combat-driftlife.md` dòng 524: "đánh lúc nó hồi"). Dáng theo người dùng, tín hiệu thêm nếu cần thì làm ở khâu hiệu ứng.
 
 ## Luật chung
 
