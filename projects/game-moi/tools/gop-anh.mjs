@@ -1,0 +1,60 @@
+// Gộp các khai báo hình của Art vào greybox-web/anh/bang-anh.json và kiểm: đủ file, tổng dung lượng, khóa trỏ đúng hình.
+//   cd projects/game-moi && node tools/gop-anh.mjs [--kiem]
+// Art sửa khai-bao-*.json, không sửa bang-anh.json. Quy cách ở greybox-web/anh/DANH-SACH.md.
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ANH = 'greybox-web/anh';
+const TRAN_MB = 12; // đề bài Demo web
+const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
+const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim']);
+// Giữ từ bảng cũ: trời sao và hai khối Ember không gắn mảnh rách.
+const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
+const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
+const icons = {};
+for (const p of ['khai-bao-D1.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json']) {
+  if (!existsSync(join(ANH, p))) continue;
+  const d = doc(p);
+  for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
+    if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;
+    else if (LOAI_VE.has(o.type)) images[ten] = o;
+    else throw new Error(`${p}: ${ten} loại lạ ${o.type}`);
+  }
+  Object.assign(use, d.use ?? {});
+}
+// Điểm khai thác: khóa là mã nội dung, các trạng thái cùng một khóa.
+for (const ten of Object.keys(images)) {
+  const ma = /^(SLV-\d+)(_\w+)?$/.exec(ten)?.[1];
+  if (ma) (use[ma] ??= []).includes(ten) || use[ma].push(ten);
+}
+// Nền sâu: xác và đá tách khóa, để khu Xa chỉ hiện đá.
+for (const lop of ['L0', 'L2', 'L3']) {
+  const list = Object.keys(images).filter((t) => /^ENV-(09|11)_/.test(t));
+  use[`${lop}:rock`] = list.filter((t) => t.includes('_da_'));
+  use[`${lop}:wreck`] = list.filter((t) => !t.includes('_da_'));
+  delete use[lop];
+}
+// Hình chưa khóa nào trỏ tới thì để ngoài bảng, trang khỏi phải tải.
+const dung = new Set(Object.values(use).flat());
+const cho = Object.keys(images).filter((t) => !dung.has(t));
+for (const t of cho) delete images[t];
+const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.json') : null;
+// icons chưa vào bảng: màn UI chưa đọc (đợt D2), đưa vào là bản Artifact phải tải thừa 53 file.
+const bang = { images, use, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai } }) };
+
+const loi = [];
+const file = new Set(Object.values(icons));
+for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);
+let tong = 0;
+for (const f of file) { const p = join(ANH, f); if (existsSync(p)) tong += statSync(p).size; else loi.push(`thiếu file ${f}`); }
+for (const [k, l] of Object.entries(use)) for (const t of l) if (!images[t]) loi.push(`use ${k} trỏ hình không có: ${t}`);
+if (tong > TRAN_MB * 1e6) loi.push(`tổng ${(tong / 1e6).toFixed(1)} MB, quá ${TRAN_MB} MB`);
+const chu = `${JSON.stringify(bang, null, 1)}\n`;
+const dich = join(ANH, 'bang-anh.json');
+if (!process.argv.includes('--kiem')) writeFileSync(dich, chu);
+else if (readFileSync(dich, 'utf8').replace(/\r/g, '') !== chu) loi.push('bang-anh.json không khớp khai báo của Art, chạy lại tools/gop-anh.mjs');
+if (cho.length) console.log(`Chưa dùng: ${cho.join(', ')}`);
+console.log(`${Object.keys(images).length} hình, ${Object.keys(icons).length} icon, ${file.size} file, ${(tong / 1e6).toFixed(1)} MB`);
+for (const l of loi) console.log(`LỖI ${l}`);
+console.log(loi.length ? 'HỎNG' : 'ĐẠT');
+process.exit(loi.length ? 1 : 0);

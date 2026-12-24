@@ -1,15 +1,1249 @@
 {
-  "images": {
-    "ENV-01_b": { "type": "sprite", "file": "ENV-01_b.png" },
-    "ENV-07_a": { "type": "sprite", "file": "ENV-07_a.png", "pxPerU": 216, "anchorUp": 320, "base": { "r": 2 } },
-    "ENV-03_a": { "type": "block", "top": "ENV-03_top_a.png", "side": "ENV-03_side_a.png", "pxPerU": 216 }
+ "images": {
+  "ENV-01_b": {
+   "type": "sprite",
+   "file": "ENV-01_b.png"
   },
-  "use": {
-    "sky": ["ENV-01_b"],
-    "Asteroid": ["ENV-07_a"],
-    "Wreck": ["ENV-03_a"],
-    "AN-EMBER:V1:trim": [],
-    "AN-EMBER:V2:trim": []
+  "ENV-07_a": {
+   "type": "sprite",
+   "file": "ENV-07_a.webp",
+   "pxPerU": 162,
+   "anchorUp": 331,
+   "base": {
+    "r": 3
+   }
   },
-  "trimSpacing": 3
+  "ENV-07_b": {
+   "type": "sprite",
+   "file": "ENV-07_b.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_c": {
+   "type": "sprite",
+   "file": "ENV-07_c.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_d": {
+   "type": "sprite",
+   "file": "ENV-07_d.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_e": {
+   "type": "sprite",
+   "file": "ENV-07_e.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_f": {
+   "type": "sprite",
+   "file": "ENV-07_f.webp",
+   "pxPerU": 162,
+   "anchorUp": 343,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-09_da_a": {
+   "type": "sprite",
+   "file": "ENV-09_da_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_da_b": {
+   "type": "sprite",
+   "file": "ENV-09_da_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_da_c": {
+   "type": "sprite",
+   "file": "ENV-09_da_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-16_a": {
+   "type": "sprite",
+   "file": "ENV-16_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 45,
+   "base": {
+    "r": 0.27
+   }
+  },
+  "ENV-26_a": {
+   "type": "sprite",
+   "file": "ENV-26_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 101,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-26_on_a": {
+   "type": "sprite",
+   "file": "ENV-26_on_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 101,
+   "base": {
+    "r": 0.4
+   },
+   "state": "on"
+  },
+  "ENV-27_a": {
+   "type": "sprite",
+   "file": "ENV-27_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-27_used_a": {
+   "type": "sprite",
+   "file": "ENV-27_used_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "used"
+  },
+  "ENV-29_a": {
+   "type": "sprite",
+   "file": "ENV-29_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 55,
+   "base": {
+    "r": 0.35
+   }
+  },
+  "ENV-31_x_a": {
+   "type": "sprite",
+   "file": "ENV-31_x_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_xz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_z_a": {
+   "type": "sprite",
+   "file": "ENV-31_z_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_nxz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nx_a": {
+   "type": "sprite",
+   "file": "ENV-31_nx_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_nxnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 112,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_xnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-28_a": {
+   "type": "sprite",
+   "file": "ENV-28_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 137,
+   "base": {
+    "r": 1
+   }
+  },
+  "ENV-33_a": {
+   "type": "sprite",
+   "file": "ENV-33_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ENV-33_b": {
+   "type": "sprite",
+   "file": "ENV-33_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ngach-01": {
+   "type": "sprite",
+   "file": "ngach-01.webp",
+   "pxPerU": 216,
+   "anchorUp": 48
+  },
+  "ngach-02": {
+   "type": "sprite",
+   "file": "ngach-02.webp",
+   "pxPerU": 108,
+   "anchorUp": 54
+  },
+  "ngach-03": {
+   "type": "sprite",
+   "file": "ngach-03.webp",
+   "pxPerU": 108,
+   "anchorUp": 50
+  },
+  "ngach-04": {
+   "type": "sprite",
+   "file": "ngach-04.webp",
+   "pxPerU": 108,
+   "anchorUp": 4
+  },
+  "ngach-05": {
+   "type": "sprite",
+   "file": "ngach-05.webp",
+   "pxPerU": 108,
+   "anchorUp": 32
+  },
+  "ngach-06": {
+   "type": "sprite",
+   "file": "ngach-06.webp",
+   "pxPerU": 108,
+   "anchorUp": 46
+  },
+  "ngach-07": {
+   "type": "sprite",
+   "file": "ngach-07.webp",
+   "pxPerU": 216,
+   "anchorUp": 177
+  },
+  "ngach-08": {
+   "type": "sprite",
+   "file": "ngach-08.webp",
+   "pxPerU": 216,
+   "anchorUp": 167
+  },
+  "ngach-09": {
+   "type": "sprite",
+   "file": "ngach-09.webp",
+   "pxPerU": 216,
+   "anchorUp": 91
+  },
+  "ngach-10": {
+   "type": "sprite",
+   "file": "ngach-10.webp",
+   "pxPerU": 108,
+   "anchorUp": 63
+  },
+  "plug_a": {
+   "type": "sprite",
+   "file": "plug_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_b": {
+   "type": "sprite",
+   "file": "plug_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 112,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_a": {
+   "type": "sprite",
+   "file": "ENV-09_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 93,
+   "base": {
+    "w": 2.2,
+    "d": 1.6
+   }
+  },
+  "ENV-09_b": {
+   "type": "sprite",
+   "file": "ENV-09_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 86,
+   "base": {
+    "w": 3.3,
+    "d": 1.44
+   }
+  },
+  "ENV-09_c": {
+   "type": "sprite",
+   "file": "ENV-09_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 104,
+   "base": {
+    "w": 2,
+    "d": 2
+   }
+  },
+  "ENV-11_a": {
+   "type": "sprite",
+   "file": "ENV-11_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 133,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  },
+  "ENV-11_b": {
+   "type": "sprite",
+   "file": "ENV-11_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 122,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  },
+  "VL-xac": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-xac_top_a.webp",
+   "side": "VL-xac_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-xac_top_b.webp",
+     "side": "VL-xac_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-moc": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-moc_top_a.webp",
+   "side": "VL-moc_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-moc_top_b.webp",
+     "side": "VL-moc_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-bo": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-bo_top_a.webp",
+   "side": "VL-bo_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-bo_top_b.webp",
+     "side": "VL-bo_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-keel": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-keel_top_a.webp",
+   "side": "VL-keel_side_a.webp"
+  },
+  "VL-keel_floor": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_floor.webp"
+  },
+  "VL-keel_roof": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_roof.webp"
+  },
+  "VL-dan_tam-va": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_tam-va.webp"
+  },
+  "VL-dan_luoi-thong-gio": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_luoi-thong-gio.webp"
+  },
+  "VL-dan_vet-nut": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vet-nut.webp"
+  },
+  "VL-dan_thung": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_thung.webp"
+  },
+  "VL-dan_vach-son": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vach-son.webp"
+  },
+  "ENV-12_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-12_a.webp",
+   "pxPerU": 33.2,
+   "anchorUp": 385.7,
+   "base": {
+    "w": 34,
+    "d": 33
+   }
+  },
+  "ENV-13_bac": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_bac.webp",
+   "pxPerU": 108,
+   "anchorUp": 421.4,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   }
+  },
+  "ENV-13_nam": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_nam.webp",
+   "pxPerU": 108,
+   "anchorUp": 193,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   }
+  },
+  "ENV-15_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 114.4,
+   "base": {
+    "w": 3,
+    "d": 1.4
+   }
+  },
+  "ENV-15_b": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 114.4,
+   "base": {
+    "w": 3,
+    "d": 1.4
+   }
+  },
+  "ENV-14_floor_a": {
+   "type": "floor",
+   "file": "tam-concept/A/ENV-14_floor_a.webp",
+   "pxPerU": 48
+  },
+  "ENV-18_v1": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v1.webp",
+   "pxPerU": 33,
+   "anchorUp": 72.2,
+   "base": {
+    "w": 4,
+    "d": 5
+   }
+  },
+  "ENV-18_v2": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v2.webp",
+   "pxPerU": 33,
+   "anchorUp": 319.4,
+   "base": {
+    "w": 32,
+    "d": 8.5
+   }
+  },
+  "ENV-18_v3": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v3.webp",
+   "pxPerU": 33,
+   "anchorUp": 42.5,
+   "base": {
+    "w": 4,
+    "d": 4
+   }
+  },
+  "ENV-18_v5": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v5.webp",
+   "pxPerU": 33,
+   "anchorUp": 82,
+   "base": {
+    "w": 6,
+    "d": 3
+   }
+  },
+  "ENV-18_v6": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v6.webp",
+   "pxPerU": 33,
+   "anchorUp": 59,
+   "base": {
+    "w": 6,
+    "d": 3
+   }
+  },
+  "ENV-18_v4": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v4.webp",
+   "pxPerU": 66,
+   "anchorUp": 352.5,
+   "base": {
+    "w": 14,
+    "d": 9
+   }
+  },
+  "ENV-19_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-19_a.webp",
+   "pxPerU": 66,
+   "anchorUp": 98,
+   "base": {
+    "w": 4,
+    "d": 0.6
+   }
+  },
+  "SLV-101": {
+   "file": "tam-concept/B/SLV-101.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 60,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-102": {
+   "file": "tam-concept/B/SLV-102.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-102_n1": {
+   "file": "tam-concept/B/SLV-102_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-102_n2": {
+   "file": "tam-concept/B/SLV-102_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-102_vo": {
+   "file": "tam-concept/B/SLV-102_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-103": {
+   "file": "tam-concept/B/SLV-103.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-103_n1": {
+   "file": "tam-concept/B/SLV-103_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-103_n2": {
+   "file": "tam-concept/B/SLV-103_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-103_vo": {
+   "file": "tam-concept/B/SLV-103_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-104": {
+   "file": "tam-concept/B/SLV-104.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 83,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-105": {
+   "file": "tam-concept/B/SLV-105.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-105_n1": {
+   "file": "tam-concept/B/SLV-105_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-105_n2": {
+   "file": "tam-concept/B/SLV-105_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-105_vo": {
+   "file": "tam-concept/B/SLV-105_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-111": {
+   "file": "tam-concept/B/SLV-111.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-112": {
+   "file": "tam-concept/B/SLV-112.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 135,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "DL-G01_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "DL-G01_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "alert"
+  },
+  "DL-G01_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_flee.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "flee"
+  },
+  "DL-G01_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "stasis"
+  },
+  "DL-G01_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "dead"
+  },
+  "DL-G02_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.5
+   }
+  },
+  "DL-G02_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.5
+   },
+   "state": "alert"
+  },
+  "DL-G02_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_flee.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.5
+   },
+   "state": "flee"
+  },
+  "DL-G02_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.5
+   },
+   "state": "stasis"
+  },
+  "DL-G02_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.5
+   },
+   "state": "dead"
+  },
+  "DL-G04_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   }
+  },
+  "DL-G04_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "alert"
+  },
+  "DL-G04_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "flee"
+  },
+  "DL-G04_attack": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_attack.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "attack"
+  },
+  "DL-G04_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "stasis"
+  },
+  "DL-G04_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "dead"
+  },
+  "DL-G05_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "DL-G05_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   },
+   "state": "alert"
+  },
+  "DL-G05_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   },
+   "state": "flee"
+  },
+  "DL-G05_attack": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_attack.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   },
+   "state": "attack"
+  },
+  "DL-G05_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   },
+   "state": "stasis"
+  },
+  "DL-G05_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 138,
+   "base": {
+    "r": 0.7
+   },
+   "state": "dead"
+  }
+ },
+ "use": {
+  "sky": [
+   "ENV-01_b"
+  ],
+  "AN-EMBER:V1:trim": [],
+  "AN-EMBER:V2:trim": [],
+  "Wreck": [
+   "VL-xac"
+  ],
+  "Asteroid": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "cluster": [
+   "VL-moc",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "bank": [
+   "VL-bo",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "rim": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "plug": [
+   "plug_a",
+   "plug_b"
+  ],
+  "keel": [
+   "VL-keel"
+  ],
+  "keel:floor": [
+   "VL-keel_floor"
+  ],
+  "keel:roof": [
+   "VL-keel_roof"
+  ],
+  "beacon": [
+   "ENV-26_a",
+   "ENV-26_on_a"
+  ],
+  "cache": [
+   "ENV-27_a",
+   "ENV-27_used_a"
+  ],
+  "H01": [
+   "ENV-28_a"
+  ],
+  "pocket:NG-1": [
+   "ngach-01"
+  ],
+  "pocket:NG-2": [
+   "ngach-02"
+  ],
+  "pocket:NG-3": [
+   "ngach-03"
+  ],
+  "pocket:NG-4": [
+   "ngach-04"
+  ],
+  "pocket:NG-5": [
+   "ngach-05"
+  ],
+  "pocket:NG-6": [
+   "ngach-06"
+  ],
+  "pocket:NG-7": [
+   "ngach-07"
+  ],
+  "pocket:NG-8": [
+   "ngach-08"
+  ],
+  "pocket:NG-9": [
+   "ngach-09"
+  ],
+  "pocket:NG-10": [
+   "ngach-10"
+  ],
+  "corridor:buoy": [
+   "ENV-16_a"
+  ],
+  "H02:end": [
+   "ENV-29_a"
+  ],
+  "H03:0": [
+   "ENV-31_x_a"
+  ],
+  "H03:45": [
+   "ENV-31_xz_a"
+  ],
+  "H03:90": [
+   "ENV-31_z_a"
+  ],
+  "H03:135": [
+   "ENV-31_nxz_a"
+  ],
+  "H03:180": [
+   "ENV-31_nx_a"
+  ],
+  "H03:225": [
+   "ENV-31_nxnz_a"
+  ],
+  "H03:270": [
+   "ENV-31_nz_a"
+  ],
+  "H03:315": [
+   "ENV-31_xnz_a"
+  ],
+  "Shatterline:cluster": [
+   "ENV-33_a",
+   "ENV-33_b"
+  ],
+  "roof:decal": [
+   "VL-dan_tam-va",
+   "VL-dan_luoi-thong-gio",
+   "VL-dan_vet-nut",
+   "VL-dan_thung",
+   "VL-dan_vach-son"
+  ],
+  "station-hull": [
+   "ENV-12_a"
+  ],
+  "EMBER-005": [
+   "ENV-13_bac"
+  ],
+  "EMBER-006": [
+   "ENV-13_nam"
+  ],
+  "EMBER-001": [
+   "ENV-15_a"
+  ],
+  "EMBER-002": [
+   "ENV-15_b"
+  ],
+  "LM-AIRLOCK": [
+   "ENV-14_floor_a"
+  ],
+  "CINDER-001": [
+   "ENV-18_v1"
+  ],
+  "CINDER-002": [
+   "ENV-18_v2"
+  ],
+  "CINDER-003": [
+   "ENV-18_v3"
+  ],
+  "CINDER-005": [
+   "ENV-18_v5"
+  ],
+  "CINDER-006": [
+   "ENV-18_v6"
+  ],
+  "CINDER-004": [
+   "ENV-18_v4"
+  ],
+  "LM-CINDER": [
+   "ENV-19_a"
+  ],
+  "DL-G01": [
+   "DL-G01_drift",
+   "DL-G01_alert",
+   "DL-G01_flee",
+   "DL-G01_stasis",
+   "DL-G01_dead"
+  ],
+  "DL-G02": [
+   "DL-G02_drift",
+   "DL-G02_alert",
+   "DL-G02_flee",
+   "DL-G02_stasis",
+   "DL-G02_dead"
+  ],
+  "DL-G04": [
+   "DL-G04_drift",
+   "DL-G04_alert",
+   "DL-G04_flee",
+   "DL-G04_attack",
+   "DL-G04_stasis",
+   "DL-G04_dead"
+  ],
+  "DL-G05": [
+   "DL-G05_drift",
+   "DL-G05_alert",
+   "DL-G05_flee",
+   "DL-G05_attack",
+   "DL-G05_stasis",
+   "DL-G05_dead"
+  ],
+  "SLV-101": [
+   "SLV-101"
+  ],
+  "SLV-102": [
+   "SLV-102",
+   "SLV-102_n1",
+   "SLV-102_n2",
+   "SLV-102_vo"
+  ],
+  "SLV-103": [
+   "SLV-103",
+   "SLV-103_n1",
+   "SLV-103_n2",
+   "SLV-103_vo"
+  ],
+  "SLV-104": [
+   "SLV-104"
+  ],
+  "SLV-105": [
+   "SLV-105",
+   "SLV-105_n1",
+   "SLV-105_n2",
+   "SLV-105_vo"
+  ],
+  "SLV-111": [
+   "SLV-111"
+  ],
+  "SLV-112": [
+   "SLV-112"
+  ],
+  "L0:rock": [
+   "ENV-09_da_a",
+   "ENV-09_da_b",
+   "ENV-09_da_c"
+  ],
+  "L0:wreck": [
+   "ENV-09_a",
+   "ENV-09_b",
+   "ENV-09_c",
+   "ENV-11_a",
+   "ENV-11_b"
+  ],
+  "L2:rock": [
+   "ENV-09_da_a",
+   "ENV-09_da_b",
+   "ENV-09_da_c"
+  ],
+  "L2:wreck": [
+   "ENV-09_a",
+   "ENV-09_b",
+   "ENV-09_c",
+   "ENV-11_a",
+   "ENV-11_b"
+  ],
+  "L3:rock": [
+   "ENV-09_da_a",
+   "ENV-09_da_b",
+   "ENV-09_da_c"
+  ],
+  "L3:wreck": [
+   "ENV-09_a",
+   "ENV-09_b",
+   "ENV-09_c",
+   "ENV-11_a",
+   "ENV-11_b"
+  ]
+ },
+ "trimSpacing": 3,
+ "formula": {
+  "line": "#121430",
+  "lineWidth": 0.055,
+  "left": 0.82,
+  "right": 0.56
+ }
 }

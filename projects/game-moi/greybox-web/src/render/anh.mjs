@@ -43,6 +43,7 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
   let images = new Map();
   let use = {};
   let spacing = 3;
+  let formula = null;
   let version = 0;
   const listOf = (key) => (use[key] ?? []).map((name) => images.get(name)).filter(Boolean);
   // Có hình đúng trạng thái thì lấy, không thì lấy hình thường.
@@ -90,6 +91,7 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
       images = next;
       use = table?.use ?? {};
       spacing = table?.trimSpacing > 0 ? table.trimSpacing : 3;
+      formula = table?.formula ?? null;
       version++;
       if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`);
     },
@@ -116,6 +118,10 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
       return [];
     },
     get spacing() { return spacing; },
+    /** Nét và độ sáng vách của khối (anh/cong-thuc-than.json): { line, lineWidth (u), left, right }. */
+    get formula() { return formula; },
+    /** Mọi hình khai cho một khóa, để rải chi tiết. */
+    all: (key) => listOf(key),
     get size() { return images.size; },
     get version() { return version; },
   };

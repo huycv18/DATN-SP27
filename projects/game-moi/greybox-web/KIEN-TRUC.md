@@ -211,6 +211,21 @@ Lead: "Cứ dựng trên web đi, sau tôi sẽ gen ảnh và thử nhìn". Dev 
 
 Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `CinderWall`, `CinderProp` là khối, `LM-AIRLOCK` là sàn bến. `state`: Cache dùng `used`, node đã lấy dùng `done`, Beacon đã biết dùng `on`. `sky`: 1 px file là 1 px màn, bỏ qua `pxPerU`. H02, H03: texture nằm dưới, hình trạng thái vẫn vẽ đè.
 
+**Hình Demo web (2026-12-24).** Art khai ở `anh/khai-bao-D1.json` và `anh/tam-concept/<nhóm>/khai-bao-<nhóm>.json`. `tools/gop-anh.mjs` gộp thành `anh/bang-anh.json`, đừng sửa tay file này. Khóa thêm cho map có hình dáng:
+
+| Khóa | Dùng cho |
+|---|---|
+| `keel`, `cluster`, `bank`, `rim`, `plug` | Nhóm vật của gd-world: The Keel, cụm mốc, bờ đặc, đá viền, vật bịt ngách. Tìm sau mã riêng, trước `Wreck` và `Asteroid` |
+| `keel:floor`, `keel:roof` | Sàn lòng tàu và nóc che, loại `floor`. Nóc mờ đi khi người ở trong |
+| `roof:decal` | Chi tiết dán trên nóc thân tàu, loại `floor`, rải theo băm mã khối |
+| `corridor:buoy`, `pocket:NG-1` tới `NG-10` | Phao hai mép hành lang, dấu hiệu cạnh miệng ngách đang mở |
+| `H02:end`, `H03:0` tới `H03:315` | Hai đầu cáp, miệng ống theo hướng thổi, bước 45 độ |
+| `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
+| `L0:rock`, `L0:wreck`, tương tự `L2`, `L3` | Lớp sâu tách đá và xác, tìm trước khóa `L0`, `L2`, `L3` |
+| Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
+
+`formula` trong bảng là nét và độ sáng vách của khối, lấy từ `anh/cong-thuc-than.json`. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.
+
 Driftlife lúc chơi (Dev 1, 2026-12-23), chỉ nhận `sprite`:
 
 | Khóa | Dùng cho |

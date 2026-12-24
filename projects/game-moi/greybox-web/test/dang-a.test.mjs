@@ -134,3 +134,22 @@ test('camera lùi ở Vực Trống: mặc định tắt, bật thì khung lớn
   assert.equal(o(wide.x, wide.z), thuong + 2);
   assert.equal(o(20, 36), thuong);
 });
+
+test('hình Demo: bảng ảnh thật đủ khóa cho map có hình dáng, vật rắn nào cũng tìm được hình', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const bao = [];
+  const store = createImageStore({ load: async () => ({ width: 100, height: 100 }), warn: (s) => bao.push(s) });
+  await store.load(docJson('anh/bang-anh.json'));
+  assert.deepEqual(bao, []);
+  const { ctx } = await the();
+  ctx.events.emit('map:request', { layout: 'seed', seed: 7 });
+  for (const s of ctx.map.solids) {
+    if (s.id === 'shatterline') continue; // vẽ bằng cụm
+    assert.ok(store.find([s.id, s.group, s.kind], { box: s.shape !== 'circle' }), `${s.id} (${s.group ?? s.kind}) chưa có hình`);
+  }
+  for (const p of ctx.map.pockets) assert.ok(store.find([`pocket:${p.id}`]), p.id);
+  for (const k of ['Shatterline:cluster', 'corridor:buoy', 'H02:end', 'beacon', 'cache', 'H01', 'L0:rock', 'L2:rock', 'L3:wreck']) assert.ok(store.find([k]), k);
+  for (let g = 0; g < 360; g += 45) assert.ok(store.find([`H03:${g}`]), `H03:${g}`);
+  for (const n of ctx.map.nodes) assert.ok(store.find([n.contentId]), n.contentId);
+  for (const id of ['DL-G01', 'DL-G02', 'DL-G04', 'DL-G05']) assert.ok(store.find([id], { state: 'alert' }), id);
+});

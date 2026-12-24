@@ -31,7 +31,14 @@ export function createNgach({ calm }) {
         ring(g, cam, d.x, d.z, 0.18, { fill: d.color, h: 0.2 });
       }
     },
-    noc(g, cam, map, pl, dt, W, H) {
+    // Sàn lòng tàu, nằm dưới mọi vật.
+    san(cam, map, painter, entry, W, H) {
+      const b = map?.belly;
+      if (!b || !entry || Math.hypot(cam.x - b.hull.x, cam.z - b.hull.z) > b.hull.w) return;
+      b.noc ??= catThan(b);
+      toSan(painter, cam, entry, b, 0);
+    },
+    noc(g, cam, map, pl, dt, W, H, painter, entry) {
       const b = map?.belly;
       if (!b) return;
       const vao = pl && (trongVien(b.interior, pl.x, pl.z) || ganVien(b.interior, pl.x, pl.z).d < 1.5);
@@ -43,6 +50,7 @@ export function createNgach({ calm }) {
       if (Math.max(...day.map((p) => p.x)) < 0 || Math.min(...day.map((p) => p.x)) > W || Math.max(...day.map((p) => p.y)) < 0 || Math.min(...day.map((p) => p.y)) > H) return;
       g.save();
       g.globalAlpha = mo;
+      if (entry) { toSan(painter, cam, entry, b, b.hull.h); g.restore(); return; }
       g.beginPath();
       day.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
       g.closePath();
@@ -54,6 +62,12 @@ export function createNgach({ calm }) {
       g.restore();
     },
   };
+}
+
+// Tô lòng tàu bằng texture sàn, vân chạy theo trục thân.
+function toSan(painter, cam, entry, b, h) {
+  const a = (b.hull.rotDeg * Math.PI) / 180;
+  painter.floor(cam, entry.img, entry.pxPerU, b.noc, h, [b.hull.x, b.hull.z], [Math.cos(a), Math.sin(a)]);
 }
 
 // Phần lòng nằm trong thân tàu: cắt đa giác lòng theo bốn cạnh thân (thân là hình lồi).

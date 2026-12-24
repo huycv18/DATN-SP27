@@ -6,7 +6,11 @@ import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
-const darkness = (proj, nx, nz) => 0.31 + 0.13 * Math.SQRT2 * (proj.side(nx, nz) / Math.hypot(nx, nz));
+// formula: độ sáng hai mặt do Art đặt.
+const darkness = (proj, nx, nz, formula) => {
+  const [trai, phai] = formula ? [1 - formula.left, 1 - formula.right] : [0.18, 0.44];
+  return (trai + phai) / 2 + ((phai - trai) / 2) * Math.SQRT2 * (proj.side(nx, nz) / Math.hypot(nx, nz));
+};
 
 // Bao lồi của các điểm màn, để kẻ viền ngoài của một khối hộp.
 export function hull(points) {
@@ -107,10 +111,16 @@ export function createPainter(g, makeCanvas) {
     g.restore();
   }
 
-  const outline = (pts) => {
+  let formula = null;
+  const net = (cam) => {
+    g.strokeStyle = formula?.line ?? MAU.ink;
+    g.lineWidth = formula ? Math.max(2, formula.lineWidth * 108 * cam.scale()) : 2;
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+  };
+  const outline = (cam, pts) => {
     path(g, pts);
-    g.strokeStyle = MAU.ink;
-    g.lineWidth = 2;
+    net(cam);
     g.lineJoin = 'round';
     g.stroke();
   };
@@ -135,6 +145,7 @@ export function createPainter(g, makeCanvas) {
     fill,
     tinted,
     set night(level) { night = level; },
+    set formula(f) { formula = f; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
     sprite(cam, img, box, alpha = 1, ringed = false) {
       const { k, X, Y } = place(cam);
@@ -151,10 +162,11 @@ export function createPainter(g, makeCanvas) {
     },
     // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.
     // Không kẻ cạnh bên trong, ringed thì kẻ một viền bao ngoài.
+    // o.whole: khối là một lát của thân lớn hơn { id, x, z, w, d, rotDeg }: vân liền qua các lát, chỉ kẻ mép dọc theo thân.
     block(cam, entry, o, poly, h, id = o.id, ringed = true) {
       const points = [];
       const period = (img) => ({ u: img.width / entry.pxPerU, v: img.height / entry.pxPerU });
-      const off = textureOffset(id, period(entry.top), period(entry.side));
+      const off = textureOffset(o.whole?.id ?? id, period(entry.top), period(entry.side));
       const proj = cam.proj();
       for (let i = 0; i < poly.length; i++) {
         let p = poly[i];
@@ -172,20 +184,25 @@ export function createPainter(g, makeCanvas) {
         const face = [low[0], low[1], top[1], top[0]];
         // Mặt gắn theo khối (cạnh thứ i), nên xoay camera không đổi hình.
         const cells = entry.cells && cellsOn(entry, 'side', id, i, [du * entry.pxPerU, (len + du) * entry.pxPerU], [0, h * entry.pxPerU]);
-        fill(cam, face, entry.side, m, darkness(proj, nx, nz), cells || []);
+        fill(cam, face, entry.side, m, darkness(proj, nx, nz, formula), cells || []);
+        if (o.whole && ringed && i % 2 === 0) { net(cam); path(g, face); g.stroke(); } // cạnh 0 và 2 chạy dọc thân
         points.push(...face);
       }
       const rot = ((o.rotDeg ?? 0) * Math.PI) / 180;
       const ux = [Math.cos(rot), Math.sin(rot)];
       const uz = [-Math.sin(rot), Math.cos(rot)];
-      const corner = [o.x - (o.w / 2) * ux[0] + (o.d / 2) * uz[0], o.z - (o.w / 2) * ux[1] + (o.d / 2) * uz[1], h];
+      const t = o.whole ?? o;
+      const corner = [t.x - (t.w / 2) * ux[0] + (t.d / 2) * uz[0], t.z - (t.w / 2) * ux[1] + (t.d / 2) * uz[1], h];
       const top = screenPoly(cam, poly, h);
       const tu = cellOffset(off.u, o.w, entry.top.width / entry.pxPerU, entry.cells);
       const tv = cellOffset(off.v, o.d, entry.top.height / entry.pxPerU, entry.cells);
       const cells = entry.cells && cellsOn(entry, 'top', id, 'top', [tu * entry.pxPerU, (o.w + tu) * entry.pxPerU], [tv * entry.pxPerU, (o.d + tv) * entry.pxPerU]);
       fill(cam, top, entry.top, shiftMatrix(textureMatrix(entry.pxPerU, corner, [ux[0], ux[1], 0], [-uz[0], -uz[1], 0], proj), entry.pxPerU, tu, tv), 0, cells || []);
       points.push(...top);
-      if (ringed) outline(hull(points));
+      if (o.whole && ringed) {
+        net(cam);
+        for (const [a, b] of [[top[0], top[1]], [top[2], top[3]]]) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      } else if (ringed) outline(cam, hull(points));
     },
     // Sàn phẳng ở độ cao h. along là hướng [x, z] của trục ngang ảnh, origin là một góc trên trái.
     floor(cam, img, pxPerU, poly, h, origin, along = [1, 0]) {

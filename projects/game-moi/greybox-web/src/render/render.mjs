@@ -20,6 +20,7 @@ import {
 import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
+import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach } from './ngach.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
@@ -30,6 +31,47 @@ import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
 const DEFAULT_H = { Hull: 2.4, Shatterline: 1.2 };
+
+// Shatterline là một dải 8 u nằm dọc x: xếp các cụm 12 u nối đuôi.
+function shatterline(s, deco) {
+  const { x, z, d } = s.solid;
+  for (let k = 0; k < Math.round(d / 12); k++) deco('Shatterline:cluster', `ran:${k}`, x, z - d / 2 + 6 + k * 12, 5, s.h);
+}
+
+// Điểm khai thác nứt dần theo độ bền còn lại.
+const crackState = (n) => {
+  const con = n.maxDurability ? n.durability / n.maxDurability : 1;
+  return con <= 0.34 ? 'n2' : con <= 0.67 ? 'n1' : null;
+};
+
+// Chỗ đặt các vật trang trí của map có hình dáng.
+function decoOf(map, hazards, deco) {
+  if (map.corridor && map.rim?.vien) {
+    const c = map.corridor;
+    for (let z = c.minZ + 3; z < c.maxZ; z += 6) {
+      deco('corridor:buoy', `phao:t${z}`, c.minX + 0.4, z);
+      if (Math.abs(z - map.spawn.z) > 4) deco('corridor:buoy', `phao:d${z}`, c.maxX - 0.4, z);
+    }
+  }
+  for (const p of map.pockets ?? []) {
+    if (!p.open) continue;
+    p.mouths.forEach((m, i) => {
+      const xa = m.width / 2 + 1.8;
+      deco(`pocket:${p.id}`, `${p.id}:${i}`, m.x - m.dir[1] * xa - m.dir[0], m.z + m.dir[0] * xa - m.dir[1], 1.2, 1.5);
+    });
+  }
+  for (const h of hazards ?? []) {
+    if (h.startX === undefined) continue;
+    const kind = hazardKind(h);
+    if (kind === 'H02') {
+      deco('H02:end', `${h.id}:a`, h.startX, h.startZ);
+      deco('H02:end', `${h.id}:b`, h.endX, h.endZ);
+    } else if (kind === 'H03') {
+      const goc = Math.round((Math.atan2(h.endZ - h.startZ, h.endX - h.startX) * 180) / Math.PI / 45) * 45;
+      deco(`H03:${(goc + 360) % 360}`, h.id, h.startX, h.startZ, 0.7);
+    }
+  }
+}
 
 export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const g = canvas.getContext('2d', { alpha: false });
@@ -82,6 +124,35 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // shape là hộp { x, z, w, d, rotDeg } (vật tròn thì bỏ trống), extent là chân đế để phóng sprite,
   // block là khung bao của khối, extras là phần luôn vẽ thêm (vạch ngắm, vòng choáng).
   // lift: vật trôi trên mặt tầng chơi (Driftlife) thì ảnh nhấc lên cùng độ cao với khối.
+  // Chi tiết dán trên nóc thân tàu (tấm vá, lưới thông gió, vết nứt...): chọn và đặt theo băm mã khối, nhớ lại.
+  const decalMemo = new Map();
+  function decalsOf(keys, o, h) {
+    const list = images?.all?.('roof:decal') ?? [];
+    if (!list.length || h < 1 || o.whole || !keys.some((k) => k === 'Wreck' || k === 'cluster' || k === 'bank')) return [];
+    let out = decalMemo.get(keys[0]);
+    if (out?.version === images.version) return out;
+    const r = createRng(hashSeed(0, `dan:${keys[0]}`));
+    out = [];
+    out.version = images.version;
+    const a = ((o.rotDeg ?? 0) * Math.PI) / 180;
+    const [ux, uz] = [[Math.cos(a), Math.sin(a)], [-Math.sin(a), Math.cos(a)]];
+    const dat = [];
+    for (let n = Math.min(7, Math.floor((o.w * o.d) / 34 + r())); n > 0; n--) {
+      const e = list[r.int(list.length)];
+      const [w, d] = [e.img.width / e.pxPerU, e.img.height / e.pxPerU];
+      const [ru, rv] = [(o.w - w) / 2 - 0.4, (o.d - d) / 2 - 0.4];
+      if (ru < 0 || rv < 0) continue;
+      const [u, v] = [r.range(-ru, ru), r.range(-rv, rv)];
+      if (dat.some((q) => Math.abs(q[0] - u) < 3 && Math.abs(q[1] - v) < 2.4)) continue;
+      dat.push([u, v]);
+      const at = (i, j) => [o.x + (u + (i * w) / 2) * ux[0] + (v + (j * d) / 2) * uz[0], o.z + (u + (i * w) / 2) * ux[1] + (v + (j * d) / 2) * uz[1]];
+      out.push({ img: e.img, pxPerU: e.pxPerU, poly: [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)], origin: at(-1, 1), along: ux });
+    }
+    if (decalMemo.size > 3000) decalMemo.clear();
+    decalMemo.set(keys[0], out);
+    return out;
+  }
+
   function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0 }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
@@ -89,7 +160,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     let box = block;
     let body = draw;
     if (entry?.type === 'block') {
-      body = () => painter.block(cam, entry, shape, poly, h, keys[0], imageMode() !== 'tron');
+      const dan = decalsOf(keys, shape, h);
+      body = () => {
+        painter.block(cam, entry, shape, poly, h, keys[0], imageMode() !== 'tron');
+        for (const d of dan) painter.floor(cam, d.img, d.pxPerU, d.poly, h, d.origin, d.along);
+      };
     } else if (entry) {
       const picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
@@ -121,7 +196,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
-  const sights = createSights({ makeCanvas, findImage, calm: giamChuyenDong });
+  const sights = createSights({ makeCanvas, findImage, bake: painter.bake, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
   // Dựng lại khi map đổi.
@@ -137,7 +212,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const h = s.h ?? DEFAULT_H[s.kind] ?? 1.2;
       // Vật đặt sẵn có va chạm: nhận hình theo mã và loại của nó, rồi mới tới loại vật cản.
       const prop = s.kind === 'CinderProp' ? props.get(s.id.replace(/^CINDER:/, '')) : null;
-      const keys = prop ? [prop.id, prop.type, s.kind] : [s.id, s.kind];
+      const keys = prop ? [prop.id, prop.type, s.kind] : [s.id, s.group, s.kind];
+      if (s.group === 'keel' && map.belly) s.whole = { id: 'keel', ...map.belly.hull };
       statics.push({ id: s.id, keys, solid: s, poly, h, box: boxOf(poly, h), color: SOLID_PROP_COLOR[prop?.type] ?? MAU[s.kind] ?? MAU.unknown });
     }
     // Trong Cinder không có lớp sâu tự sinh, chỉ có sàn phẳng ở L2.
@@ -188,7 +264,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Sprite của một mảnh lớp sâu: ảnh nếu có khai cho lớp, không thì khối nướng sẵn.
   // Mảnh đặt tay (sàn bến) không lấy ảnh chung của lớp. L2, L3, L4 lật ngang theo mã mảnh, L0 thì không.
   function layerSprite(name, layer, piece) {
-    const entry = piece.landmark ? null : findImage([name], { id: piece.id, types: ['sprite'] });
+    const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name], { id: piece.id, types: ['sprite'] });
     if (!entry) return layer.sprites.get(piece.variant);
     layer.baked ??= new Map();
     let baked = layer.baked.get(entry);
@@ -415,7 +491,17 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       add(poly, h, look.image ? () => { look.draw(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
     };
 
+    // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
+    const deco = (key, id, x, z, r = 0.4, h = 1, extra = {}) => {
+      const entry = findImage([key], { id });
+      if (!entry) return;
+      const picture = spriteBox(entry, ...basePoint(x, z, 0, P), 1);
+      add(around(x, z, r), h, () => painter.sprite(cam, entry.img, picture, 1, false), { box: picture, ...extra });
+    };
+    decoOf(map, hazards, deco);
+
     for (const s of c.statics) {
+      if (s.id === 'shatterline' && findImage(['Shatterline:cluster'], { id: s.id })) { shatterline(s, deco); continue; }
       const before = items.length;
       const o = s.solid;
       const round = o.shape === 'circle';
@@ -462,7 +548,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         g.strokeText(n.contentId ?? '', p.x + 30, p.y + 6);
         g.fillText(n.contentId ?? '', p.x + 30, p.y + 6);
       };
-      thing([n.id, n.contentId], node, n.x, n.z, () => block(node, n.x, n.z), { extras: n.done || !showCodes(ctx) ? undefined : label, state: n.done ? 'done' : null });
+      thing([n.id, n.contentId], node, n.x, n.z, () => block(node, n.x, n.z), { extras: n.done || !showCodes(ctx) ? undefined : label, state: n.done ? 'done' : crackState(n) });
     }
     const creature = shapeOf(ctx, 'Creature');
     for (const cr of creature && !ctx.game ? map.creatures ?? [] : []) {
@@ -679,6 +765,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const { items, casters, self } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null };
 
+      painter.formula = images?.formula ?? null;
       const night = nightLevel(ctx);
       const layers = {};
       for (const [name, layer] of Object.entries(c.decor)) {
@@ -709,6 +796,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
+      ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
       if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust);
       if (c.ground) drawPortals(g, cam, c.map.portals);
@@ -758,7 +846,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
-      ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H);
+      ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (!isCinder(c.map)) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);

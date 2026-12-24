@@ -6,8 +6,10 @@ import { khungVien, khuTai, trongVien, ganVien } from './vien.mjs';
 import { ghepDang } from './ghep-dang.mjs';
 import { openBounds, rimData, rimFields } from './ria.mjs';
 
+// Nhóm vật của gd-world sang khóa hình trong anh/bang-anh.json.
+const NHOM_HINH = { song_tau: 'keel', cum_moc: 'cluster', bo_dac: 'bank', bo_lon: 'bank', vien_mo: 'rim' };
 const solidOf = (o) => ({
-  id: o.ObstacleID, x: o.Center[0], z: o.Center[1], h: o.Height, kind: o.Kind,
+  id: o.ObstacleID, x: o.Center[0], z: o.Center[1], h: o.Height, kind: o.Kind, ...(NHOM_HINH[o.Group] && { group: NHOM_HINH[o.Group] }),
   ...(o.Shape === 'Circle' ? { shape: 'circle', r: o.Radius } : { shape: 'box', w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg }),
 });
 const boxOf = (id, a, h, kind) => ({

@@ -6,6 +6,7 @@ import { bakeVariant } from './lop.mjs';
 import { glow } from './dem.mjs';
 import { layerColor, MAU } from './mau.mjs';
 import { PX_U } from '../core/camera.mjs';
+import { fitScale } from './anh.mjs';
 
 const THICK = 0.5; // u, chiều dày tấm vỏ
 
@@ -15,11 +16,17 @@ export function sightAt(s, f, cx, cz, time = 0) {
   return [s.x + (1 - f) * (cx - s.x) + sway, s.z + (1 - f) * (cz - s.z)];
 }
 
-export function createSights({ makeCanvas, findImage, calm }) {
+export function createSights({ makeCanvas, findImage, bake, calm }) {
   const baked = new Map();
   let bakedAngle = null;
 
   function wreck(s, profile, proj) {
+    const entry = findImage(['L2:wreck'], { id: s.id, types: ['sprite'] });
+    if (entry && bake) {
+      const k = (PX_U / entry.pxPerU) * fitScale(entry.base, s);
+      const canvas = bake(entry.img, profile, k, 1);
+      return { canvas, ox: canvas.width / 2, oy: canvas.height - entry.anchorUp * k, w: canvas.width, h: canvas.height };
+    }
     const poly = footprint({ shape: 'box', x: 0, z: 0, w: s.w, d: s.d, rotDeg: s.rotDeg });
     return bakeVariant({ wreck: true, poly, thick: THICK }, profile, 1, makeCanvas, proj);
   }
@@ -65,7 +72,7 @@ export function createSights({ makeCanvas, findImage, calm }) {
         const [x, z] = sightAt(s, profile.Parallax, cam.x, cam.z, timeOf(time));
         const p = cam.toScreen(x, z, s.h);
         if (p.x < -400 * k || p.y < -400 * k || p.x > screenW + 400 * k || p.y > screenH + 400 * k) continue;
-        const key = s.kind === 'Silhouette' ? `${s.contentId}|${s.w}|${Boolean(findImage([s.contentId], { types: ['sprite'] }))}` : `${s.w}|${s.d}|${s.rotDeg}`;
+        const key = s.kind === 'Silhouette' ? `${s.contentId}|${s.w}|${Boolean(findImage([s.contentId], { types: ['sprite'] }))}` : `${s.id}|${Boolean(findImage(['L2:wreck'], { id: s.id, types: ['sprite'] }))}`;
         let b = baked.get(key);
         if (!b) baked.set(key, b = s.kind === 'Silhouette' ? silhouette(s, profile) : wreck(s, profile, proj));
         g.drawImage(b.canvas, p.x - b.ox * k, p.y - b.oy * k, b.w * k, b.h * k);

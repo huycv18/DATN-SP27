@@ -55,7 +55,7 @@ const doan = (id, ax, az, bx, bz, d) => ({
 
 /** Vật bịt ngách đang đóng: đá và mảnh vỏ xen nhau ở cổ ngách và hai bên. */
 const bitNgach = (p) => p.Neck.Plugs.map(([x, z], i) => ({
-  id: `BIT-${p.PocketID}-${i + 1}`, x, z, h: 1.6,
+  id: `BIT-${p.PocketID}-${i + 1}`, x, z, h: 1.6, group: 'plug',
   ...(i % 3 === 1 ? { shape: 'box', w: 3, d: 2.8, rotDeg: i * 37, kind: 'Wreck' } : { shape: 'circle', r: 1.5, kind: 'Asteroid' }),
 }));
 
