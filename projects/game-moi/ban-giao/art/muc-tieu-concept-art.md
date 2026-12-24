@@ -20,11 +20,11 @@ Lead nhắc lại 2026-12-24: "mọi thứ tôi để bạn duyệt". GDM chốt
 | 8 | Vũ khí và dụng cụ | Plasma Tether (bỏ bình kính), Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter, Bộ kích nguồn | `vat-pham.md` TOL | Đủ bảy |
 | 9 | Trang bị mặc trên người | Bộ đồ cấp 0 và cấp 1, Bình Oxy lớn, Thruster, túi Cargo, mỗi món vẽ rời và khi mặc | `vat-pham.md` mục nâng cấp | Đủ |
 
-Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM đối chiếu lại 2026-12-24, chỉ còn các việc dưới đây.
+Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM đối chiếu lại 2026-12-24, các việc dưới đây đã xong hết.
 
 | Việc còn lại | Cách làm |
 |---|---|
-| Dựng lại bốn tờ map ngoài theo cỡ 480 x 192 u | **Tạm dừng 2026-12-24:** Lead chê khung chữ nhật, gd-world đang thiết kế lại hình dáng. Phần sau của dòng này là bố cục cũ, chờ bảng tọa độ mới. Ranh khu theo x: Gần 0 đến 80, Giữa 80 đến 280, Xa 280 đến 480, y từ -48 đến 144. Ember Mooring và lối vào Cinder đứng nguyên tọa độ cũ. Mỗi tờ phải nhìn ra cụm mốc lớn của khu (`map.md` mục cụm mốc). Bốn tờ cũ là chuẩn nét vẽ và độ thoáng của nền |
+| Bốn tờ map ngoài | **Xong 2026-12-24**, commit `9470977`, theo dáng map phương án A (`map.md` mục 2.14 và 3.11). Bộ Concept Art v2 đủ chín nhóm |
 
 Hình mẫu cho xác tàu và thiên thạch lớp chơi là `map-ngoai/kit/` (tím xám). Mảnh vỡ xanh lam ở `vanh-dai/to-k20-cac-lop.png` và `ghep-thu-gameplay.png` là bản cũ, chỉ dùng để xem cách tách lớp.
 
