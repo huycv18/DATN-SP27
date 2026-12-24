@@ -1551,3 +1551,10 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   assert.equal(drawn(anchor.log, 'neo.png').length, 1);
   assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
 });
+
+test('màu báo đòn: đòn lao, cắn và nón ngắn vàng, đòn vùng và nón tầm trên 3 u đỏ, hai pha cùng màu', async () => {
+  const { mauDon } = await import('../src/render/song.mjs');
+  const mau = (shape, range) => ['telegraph', 'active'].map((phase) => mauDon({ shape, range, phase }));
+  assert.deepEqual([mau('line', 5), mau('cone', 3)].flat(), Array(4).fill('#FFB020'));
+  assert.deepEqual([mau('circle', 2.5), mau('cone', 4)].flat(), Array(4).fill('#FF3B30'));
+});

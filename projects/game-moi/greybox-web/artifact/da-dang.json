@@ -81,7 +81,7 @@
   "src/render/nhan.mjs": "96a1df2f37d05c37",
   "src/render/phong.mjs": "739147c7f7ebe567",
   "src/render/render.mjs": "e2ac311d8073d8ec",
-  "src/render/song.mjs": "3f78b7fe81309069",
+  "src/render/song.mjs": "4aaf9e7854efa865",
   "src/render/than.mjs": "821d1818b8977176",
   "src/render/troi.mjs": "70bd16a89da57519",
   "src/tools/bang.mjs": "665a92fa2266cbec",
@@ -445,7 +445,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "bc6954c0a7346704",
-  "vo/ban-tin.json": "6c69d0004f907720",
+  "vo/ban-tin.json": "dfb019c529d1dfe5",
   "index.html": "3bb032a884eaed6d"
  }
 }

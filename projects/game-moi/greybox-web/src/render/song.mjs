@@ -1,6 +1,6 @@
 // Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, tia Tether và vòng bắt, đồ rơi, độ bền node.
 // Chỉ đọc ctx. Màu và cỡ ở file này là PROPOSED, chỉ để nhìn ra loài và trạng thái trên khối.
-import { MAU, shade } from './mau.mjs';
+import { MAU, hexToRgb, shade } from './mau.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
@@ -54,23 +54,26 @@ export function attacksOf(ctx) {
   return list.filter((a) => a && a.phase !== 'recover');
 }
 
-// Nền vùng báo: vẽ trước vật đứng.
+// Màu báo đòn (combat-driftlife.md, dòng Báo trước đòn), dùng chung cho thân và vùng: đòn hẹp vàng, đòn vùng và nón tầm trên 3 u đỏ.
+export const mauDon = (at) => (at.shape === 'circle' || (at.shape === 'cone' && at.range > 3) ? '#FF3B30' : '#FFB020'); // vật cảnh
+
+// Nền vùng báo: vẽ trước vật đứng. Báo trước thì nhạt, đang gây đòn thì đậm.
 export function drawAttackFill(g, cam, attacks, time) {
   for (const at of attacks) {
     const pulse = 0.5 + 0.5 * Math.sin(time * 14);
     path(g, screenPoly(cam, attackPoly(at), 0));
-    g.fillStyle = at.phase === 'active' ? 'rgba(255, 70, 70, 0.55)' : `rgba(255, 140, 40, ${(0.18 + 0.14 * pulse).toFixed(3)})`;
+    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${at.phase === 'active' ? 0.6 : (0.18 + 0.14 * pulse).toFixed(3)})`;
     g.fill();
   }
 }
 
-// Viền vùng báo: vẽ đè lên cảnh để vật cản không giấu mất.
+// Viền vùng báo: vẽ đè lên cảnh để vật cản không giấu mất. Báo trước nét đứt, đang gây đòn nét liền và dày.
 export function drawAttackOutline(g, cam, attacks) {
   for (const at of attacks) {
     path(g, screenPoly(cam, attackPoly(at), 0));
     g.setLineDash(at.phase === 'active' ? [] : [12, 8]);
-    g.strokeStyle = at.phase === 'active' ? '#FF4646' : '#FF8C28';
-    g.lineWidth = 3;
+    g.strokeStyle = mauDon(at);
+    g.lineWidth = at.phase === 'active' ? 5 : 3;
     g.stroke();
   }
   g.setLineDash([]);
@@ -100,14 +103,14 @@ function creatureColor(c) {
 export function drawCreature(g, cam, c, time) {
   const h = creatureHeight(c);
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.attack ? '#FF4646' : MAU.ink, width: c.attack ? 4 : 2 });
+  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.attack ? mauDon(c.attack) : MAU.ink, width: c.attack ? 4 : 2 });
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
 }
 
-// Con vật vẽ bằng ảnh: thêm viền đỏ lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
+// Con vật vẽ bằng ảnh: thêm viền màu đòn lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
 export function drawCreatureCue(g, cam, c) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
+  if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: mauDon(c.attack), width: 4, h: y0 });
 }
 
 function drawFacing(g, cam, c, top) {
