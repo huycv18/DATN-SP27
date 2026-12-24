@@ -97,7 +97,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    chup, DANG_THANG, banTay: null,
+    chup, DANG_THANG, banTay: null, voi: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {} } = {}) {
       if (mat) return false;
@@ -116,6 +116,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const m = kho.get(`${id}|${bo}`);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
       this.banTay = v && { x: v.x * NUA, y: -v.y * NUA };
+      // Đáy vòi xả và điểm cách nó 1 đơn vị theo hướng phụt (-y của lưng), để khí đẩy ra đúng chỗ dù thân nghiêng.
+      const day = m.voi;
+      this.voi = day ? [0, 1].map((xa) => { const q = m.khop.lung.localToWorld(new T.Vector3(day[0], day[1] - xa, day[2])).project(ong); return { x: q.x * NUA, y: -q.y * NUA }; }) : null;
       return true;
     },
   };

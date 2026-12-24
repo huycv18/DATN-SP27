@@ -193,3 +193,16 @@ test('tóc dài của Niamh chỉ có ở đồ trạm, hất ra sau chứ khôn
   for (let i = 0; i < 6; i++) d = tronDang(d, dangCua({ vx: 0, vz: 0, faceX: 0, faceZ: 1 }, 0, { dung: true }), dt);
   assert.ok(Math.abs(d.gocToc - d.goc) > 0.3, 'tóc còn ở phía sau lúc người đã quay');
 });
+
+test('đáy vòi xả: đồ ngoài có, nằm sau lưng dưới bình, đồ trạm không có', () => {
+  for (const id of Object.keys(NGUOI)) {
+    const m = dungModel(k, id, 'ngoai');
+    datDang(m, DANG_THANG);
+    m.khop.goc.updateMatrixWorld(true);
+    const v = m.khop.lung.localToWorld(new T.Vector3(...m.voi)).divideScalar(m.cao);
+    assert.ok(v.y > 0.5 && v.y < 0.72, `${id} cao ${v.y}`);
+    gan(v.x, 0, 0.01, `${id} giữa lưng`);
+    assert.ok(Math.abs(v.z) > 0.05, `${id} lệch ra sau ${v.z}`);
+    assert.equal(dungModel(k, id, 'tram').voi, null);
+  }
+});

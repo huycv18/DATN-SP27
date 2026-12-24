@@ -1,4 +1,4 @@
-// Ráp Việt và Niamh từ số đo và nét vẽ của Art (so-do.mjs, anh/nhan-vat/), thêm mũ kính, khăn vai, ống thở.
+// Ráp Việt và Niamh từ số đo và nét vẽ của Art (so-do.mjs, anh/nhan-vat/), thêm mũ kính, khăn vai, ống thở, quai.
 import DO from './so-do.mjs';
 
 // cao: u, chiều cao đo trên màn lúc đứng thẳng (ho-so-nhan-vat.md, ti-le-do-vat.md). bu: camera chúc 45 độ làm người ngắn đi,
@@ -7,23 +7,32 @@ export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.94, bu: 
 export const coModelCua = (id) => NGUOI[id].cao * NGUOI[id].bu;
 export const HINH = (id, bo) => `${id}-${bo}`;
 
-// Khuôn khăn vai và mũ theo tranh góc trước và góc nghiêng.
+// Món dựng riêng cho đồ ngoài không gian. Điểm ghi bằng px của tranh xoay mới (chinh/gen/): [x góc trước, y, x góc nghiêng].
+// goc: trục người ở góc trước, đỉnh đầu, trục người ở góc nghiêng, chiều cao, đúng bằng KHUNG trong tools/nhan-vat-3d/so_do.py.
+// Ống, quai ghi bên phải nhân vật, bên trái lấy đối xứng.
 const RIENG = {
   viet: {
-    nhan: 'cam', dau: { tiLe: 1, doi: [0.002, -0.043, 0.01] },
-    khan: { co: [0.066, 0.056, 0.846, 0.012], vai: [0.183, 0.812], mui: [0.156, 0.698], gay: [-0.112, 0.756] },
-    ongTho: [[-0.042, 0.65, 0.134], [-0.058, 0.63, 0.128], [-0.088, 0.622, 0.112], [-0.114, 0.64, 0.086], [-0.122, 0.67, 0.05]], rOng: 0.0105,
-    angTen: [[0.118, 0.8, -0.103], [0.118, 0.862, -0.103], [0.135, 0.882, -0.103], [0.135, 0.945, -0.103]],
-    quai: [[-0.232, 0.868, -0.2], [-0.226, 0.893, -0.2], [-0.178, 0.895, -0.2], [-0.17, 0.87, -0.2]],
-    tai: 0.038, mieng: [-0.018, 0.884, 0.076],
+    nhan: 'cam', long: 'longMu', goc: [223, 56, 1075, 766], tam: [223, 300, 1100],
+    khan: { co: [0.064, 0.066, 0.848, 0.018], vai: [0.118, 0.832], mui: [0.166, 0.731], gay: [-0.09, 0.783] },
+    ongTho: { mau: 'ongKem', r: 8.5, gan: 15, diem: [[204, 298, 1196], [188, 302, 1193], [173, 293, 1185], [165, 276, 1176], [163, 254, 1171], [165, 232, 1166], [170, 212, 1156], [174, 194, 1140]] },
+    quai: { mau: 'navy', rong: 13, day: 6, tam: [180, 255, 1082], diem: [[152, 196, 1040], [151, 184, 1082], [150, 196, 1130], [149, 225, 1156], [149, 262, 1160], [149, 300, 1142], [150, 326, 1105]] },
+    dayTui: { mau: 'navy', rong: 17, day: 6, diem: [[209, 396, 1159], [192, 412, 1158], [172, 434, 1148]] },
+    can: { r: 4.5, diem: [[269, 122, 993], [269, 140, 993], [269, 168, 993]] },
+    den: { tam: [153, 188, 990], r: 22, vanh: 'cam' },
+    xach: { r: 3.5, diem: [[155, 174, 979], [155, 162, 981], [155, 159, 990], [155, 162, 999], [155, 174, 1001]] },
+    san: { tam: [223, 156, 1090], co: [41, 2, 46] },
+    bui: [[223, 112, 1057], [15, 15, 11], 'tocViet'],
   },
   niamh: {
-    nhan: 'hong', dau: { tiLe: 0.87, doi: [0, 0.111, 0.008] },
-    khan: { co: [0.046, 0.04, 0.862, 0.01], vai: [0.095, 0.806], mui: [0.083, 0.757], gay: [-0.055, 0.79] },
-    ongTho: [[-0.034, 0.716, 0.076], [-0.046, 0.7, 0.066], [-0.064, 0.7, 0.036], [-0.074, 0.718, 0.004]], rOng: 0.0082,
-    angTen: [[0.063, 0.82, -0.08], [0.063, 0.88, -0.08], [0.08, 0.9, -0.08], [0.08, 0.955, -0.08]],
-    quai: [[-0.142, 0.832, -0.11], [-0.139, 0.848, -0.11], [-0.115, 0.849, -0.11], [-0.11, 0.832, -0.11]],
-    tai: 0.04, mieng: [-0.014, 0.893, 0.054],
+    nhan: 'hong', long: 'longMuTim', goc: [186, 65, 930, 912], tam: [186, 280, 936],
+    ongTho: { mau: 'ongXam', r: 7, gan: 13, diem: [[177, 297, 990], [174, 312, 990], [163, 323, 985], [149, 326, 976], [138, 317, 966], [132, 301, 958], [131, 284, 952]] },
+    quai: { mau: 'thanChi', rong: 15, day: 6, tam: [165, 262, 930], diem: [[143, 212, 893], [144, 199, 908], [144, 196, 930], [141, 206, 953], [137, 226, 969], [131, 252, 968], [128, 276, 958], [127, 300, 938], [130, 320, 914], [140, 328, 896], [150, 326, 880]] },
+    dayTui: { mau: 'thanChi', rong: 16, day: 6, diem: [[172, 384, 989], [155, 410, 993], [132, 440, 987]] },
+    can: { r: 4.2, diem: [[241, 142, 840], [241, 170, 840], [241, 206, 840]] },
+    den: { tam: [122, 235, 856], r: 19, vanh: 'xamNhat' },
+    san: { tam: [184, 183, 932], co: [24, 2, 27] },
+    canDay: { r: 6, diem: [[241, 186, 840], [241, 210, 840], [241, 236, 840]] },
+    bui: [[160, 150, 921], [13, 14, 13], 'bui'],
   },
 };
 
@@ -83,25 +92,28 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
   const { khop, cho } = khungKhop(k, so.khop);
   const theoKhop = {};
   const them = (ten, ...m) => (theoKhop[ten] ??= []).push(...m);
-  for (const b of so.boPhan) them(b.khop, b.cau ? k.voCau(b) : k.ongDo(b));
+  for (const b of so.boPhan) them(b.khop, b.cau ? k.voCau(b) : b.dia ? k.diaGoi(b) : k.ongDo(b));
 
   if (bo === 'ngoai') {
+    const [gx, gy, gz, cao] = r.goc;
+    const diem = ([x, y, z]) => [(x - gx) / cao, 1 - (y - gy) / cao, (z - gz) / cao];
+    const quai = (q, s = 1) => k.quai(q.diem.map(diem).map(([x, y, z]) => [x * s, y, z]), q.rong / cao, q.day / cao, diem(q.tam ?? r.tam).map((v, i) => (i ? v : v * s)), q.mau);
     const mu = so.boPhan.find((b) => b.cau);
     const [x, y, z, R] = mu.cau;
-    them('dau', k.vanhMu(R * 0.985, mu.ho, R * 0.075, [x, y, z], r.nhan), k.longMu(R * 0.95, mu.ho, [x, y, z]));
-    k.kinhMu(khop.dau, R * 0.985, mu.ho, [x - cho.dau[0], y - cho.dau[1], z - cho.dau[2]]);
-    them('than', k.khanVai(so.khan, r.khan), k.ong(r.ongTho, r.rOng, 'ongTho', 13));
-    them('lung', k.ong(r.angTen, 0.0068, 'navy'), k.ong(r.quai, 0.005, 'navy'));
-    // Đầu trong mũ lấy từ bộ đồ trạm, thêm tai nghe và cần mic.
-    const dau = k.ongDo(DO[HINH(id, 'tram')].boPhan.find((b) => b.ten === 'dau'));
-    dau.g.scale(r.dau.tiLe, r.dau.tiLe, r.dau.tiLe).translate(...r.dau.doi);
-    k.gan(khop.dau, [dau], cho.dau, chat(HINH(id, 'tram')));
-    const [mx, my, mz] = r.mieng;
-    for (const s of [1, -1]) them('dau', k.cau([0.008, 0.013, 0.012], [s * r.tai, my + 0.026, 0.012], 'navy'));
-    them('dau', k.ong([[-r.tai, my + 0.02, 0.018], [-r.tai * 0.94, my + 0.004, mz * 0.6], [mx, my, mz]], 0.0022, 'navy'));
+    them('dau', k.vanhMu(R * 0.985, mu.ho, R * 0.06, [x, y, z], r.nhan, mu.sau), k.longMu(R * 0.95, mu.ho, [x, y, z], r.long, mu.sau));
+    k.kinhMu(khop.dau, R * 0.985, mu.ho, [x - cho.dau[0], y - cho.dau[1], z - cho.dau[2]], mu.sau, r.long);
+    them('dau', k.cau(r.san.co.map((v) => v / cao), diem(r.san.tam), r.long)); // đáy lòng mũ, che miệng vòng cổ
+    k.den(khop.lung, r.den.r / cao, diem(r.den.tam).map((v, i) => v - cho.lung[i]), r.den.vanh);
+    const [buiTam, buiCo, buiMau] = r.bui; // búi tóc sau gáy, nằm trọn trong mũ
+    them('dau', k.cau(buiCo.map((v) => v / cao), diem(buiTam), buiMau));
+    for (const s of [1, -1]) them('than', k.ong(r.ongTho.diem.map(diem).map((d) => [d[0] * s, d[1], d[2]]), r.ongTho.r / cao, r.ongTho.mau, r.ongTho.gan), quai(r.quai, s));
+    if (so.khan) them('than', k.khanVai(so.khan, r.khan));
+    them('than', quai(r.dayTui));
+    for (const o of [r.can, r.canDay, r.xach]) if (o) them('lung', k.ong(o.diem.map(diem), o.r / cao, id === 'viet' ? 'navy' : 'thanChi'));
   }
   if (id === 'niamh' && bo === 'tram') tocDai(k, khop, cho, them);
   for (const [ten, manh] of Object.entries(theoKhop)) k.gan(khop[ten], manh, cho[ten], chat(HINH(id, bo)));
   khop.goc.scale.setScalar(coModelCua(id));
-  return { khop, cao: coModelCua(id) };
+  const day = so.boPhan.find((b) => b.ten === 'voi')?.hang.at(-1); // hàng cuối là đáy vòi xả, chỗ khí đẩy ra
+  return { khop, cao: coModelCua(id), voi: day ? [day[1] - cho.lung[0], day[0] - cho.lung[1], day[3] - cho.lung[2]] : null };
 }

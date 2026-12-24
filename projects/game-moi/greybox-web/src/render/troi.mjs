@@ -45,20 +45,22 @@ export function createTroi({ calm }) {
       g.globalAlpha = 1;
     },
     // Khí đẩy phụt từ đáy bình sau lưng (Lead 2026-12-24): xanh lam nhạt, lõi trắng, dài theo tốc độ, Dash dài gấp đôi, tắt khi hãm.
-    phut(g, cam, pl, time) {
+    phut(g, cam, pl, time, voi = null) {
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const dai = pl.dashing ? 1.3 : pl.mode === 'flying' ? Math.min(1, v / 6) * 0.65 : 0;
       if (dai < 0.1) return;
       const [ux, uz] = [pl.vx / v, pl.vz / v];
-      const a = cam.toScreen(pl.x - ux * 0.25, pl.z - uz * 0.25, 0.55);
-      const b = cam.toScreen(pl.x - ux * (0.25 + dai), pl.z - uz * (0.25 + dai), 0.55);
+      // Có model thì khí ra từ đáy vòi sau lưng theo hướng vòi, chưa có thì ngược hướng bay.
+      const a = voi ?? cam.toScreen(pl.x - ux * 0.25, pl.z - uz * 0.25, 0.55);
+      const vuon = dai * 1.5; // vòi ở ngang hông, khí phải qua khỏi bàn chân mới thấy được
+      const b = voi ? { x: voi.x + voi.dx * vuon, y: voi.y + voi.dy * vuon } : cam.toScreen(pl.x - ux * (0.25 + dai), pl.z - uz * (0.25 + dai), 0.55);
       const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       const [nx, ny] = [-(b.y - a.y) / L, (b.x - a.x) / L];
       const rung = calm() ? 1 : 0.9 + 0.1 * Math.sin(time * 70);
       const k = cam.scale() * 108;
       for (const [rong, xa, alpha, mau] of [[0.14, 1, 0.35, '#8FD8FF'], [0.09, 0.8, 0.55, '#BFEAFF'], [0.045, 0.55, 0.95, '#FFFFFF']]) { // vật cảnh
         g.fillStyle = mau;
-        const w = rong * k * (pl.dashing ? 1.25 : 0.8);
+        const w = rong * k * (pl.dashing ? 1.25 : 0.8) * (voi ? 0.6 : 1);
         g.globalAlpha = alpha;
         g.beginPath();
         g.moveTo(a.x + nx * w, a.y + ny * w);

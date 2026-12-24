@@ -94,11 +94,20 @@ Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model:
 | Nét vẽ | `tools/nhan-vat-3d/cat_hinh.py` cắt góc trước, nghiêng, sau thành hình phủ `anh/nhan-vat/*.webp`, shader chọn góc theo hướng bề mặt |
 | Chỗ bị che trong tranh | Lấp bằng màu cạnh đó hoặc màu nền của bộ phận. Sọc cam, hồng ở tay và đùi được kéo thẳng cho ba góc khớp nhau |
 | Nét mực | Mỗi bộ phận có viền riêng, thêm viền ngoài quanh cả người |
-| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, chừa trán và mặt, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
+| Dựng riêng | Kính và vành mũ, khăn vai của Việt, ống thở, quai đeo, dây túi, đèn, cần ăng ten, búi tóc trong mũ. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, chừa trán và mặt, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
+
+Đồ ngoài không gian dựng lại 2026-12-24 theo tranh mới ở `chinh/gen/` (`viet-ngoai-xoay3-1.png`, `niamh-ngoai-xoay-v3-3.png`). Khác với lần trước:
+
+- `KHUNG` trong `so_do.py` ghi file tranh riêng cho từng bộ. Đồ ngoài đo đúng px của ảnh gốc, đồ trạm giữ nguyên tranh, số đo và hình phủ cũ.
+- Vòng màu (sọc tay, sọc đùi, đai của Niamh, cổ găng, cổ bốt, đế) là vòng màu trơn có nét mực hai mép (`tron`, `net`), không cắt từ tranh, nên nhìn góc nào cũng liền.
+- Đầu trong mũ cắt từ chính tranh đồ ngoài, không mượn đồ trạm nữa.
+- Điểm của ống, quai, đèn trong `RIENG` (`dung.mjs`) ghi bằng px của tranh, code tự đổi ra đơn vị model.
+- Đèn sau lưng luôn quay mặt sáng về phía người xem, vì tranh vẽ mặt đèn ở cả ba góc.
+- Đáy vòi xả, đơn vị model, trong khớp `lung`: Việt (0, -0,108, 0,035), Niamh (0,001, -0,025, 0,078). Lấy từ hàng cuối của bộ phận `voi` trong `so-do.mjs`.
 
 Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.
 
-Chỗ còn lệch so với hình: bàn tay liền ngón, mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt, cổ tay và khuỷu có vòng màu đều thay cho chi tiết nhỏ. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn nằm trong ba lô. Chỉ có một biểu cảm mặt.
+Chỗ còn lệch so với hình: bốn ngón tay liền nhau (đồ ngoài có ngón cái rời), mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt. Ở đồ ngoài, sọc màu chạy ngang chứ không cong, và nhìn thẳng từ trước thì đèn cùng cần ăng ten bị vai, mũ che gần hết vì ba góc trong tranh đặt chúng ở ba chỗ khác nhau. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn gộp trong bình của Việt và ba lô của Niamh. Chỉ có một biểu cảm mặt.
 
 Đồ trạm vẫn cắt từ tranh xoay cũ, chỉ bỏ túi đùi của Việt và đuôi ngựa của Niamh, vì thân và nét áo ở bản v2 gần như không đổi.
 

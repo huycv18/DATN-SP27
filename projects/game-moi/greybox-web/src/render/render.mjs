@@ -30,7 +30,7 @@ import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
-import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
+import { veNguoi, coModel, mauNguoi, voiXa } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -447,12 +447,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
-    troi.phut(g, cam, pl, time);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
     const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
-    if (quayLung) cam_();
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604' })) { if (!quayLung) cam_(); return; }
+    const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
+    if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604' })) { if (quayLung) khi(); else cam_(); return; }
+    if (quayLung) khi();
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
     const r = pl.radius;
