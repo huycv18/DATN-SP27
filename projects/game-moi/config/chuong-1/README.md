@@ -22,6 +22,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 | `AIProfile.csv` | Phát hiện, đuổi, bỏ đuổi, chạy trốn | `AggroTrigger`: `None`, `OnSight`, `OnDamaged`. `DisengageFrom`: `Target` (cách người chơi), `Anchor` (cách điểm neo). `PatrolRadius` |
 | `CreatureSlow.csv` | Hệ số tốc độ khi trúng đòn, yếu máu, bị kéo. Các hệ số nhân nhau, có sàn. Đổi mô phỏng | bảng mới (đợt 26), chưa vào registry |
 | `FloatProfile.csv`, `FloatRule.csv` | Trôi và dập dềnh của từng loại vật, luật chung. Chỉ là hình, trừ `DropSpeed` và `DropDriftTime` | bảng mới (đợt 26), chưa vào registry |
+| `SpaceMood.csv`, `SpaceZoneTint.csv` | Màu nền, sao, tinh vân, bụi, sương lớp sâu, tối mép màn theo khoảng cách thẳng tới cửa khí Ember (u), và màu phụ của tám vùng. Giữa hai mốc nội suy thẳng. Chỉ là hình. Nạp lại trang là thấy | bảng mới (GD-113), chưa vào registry |
 | `RecoilProfile.csv` | Giật lùi khi bắn, mỗi trang bị một dòng. `PushSpeed`, `MovingFactor`, `HazardMargin` đổi mô phỏng, còn lại chỉ là hình. Lùi được `PushSpeed² / (2 x độ hãm 12)` u | bảng mới (đợt 26), chưa vào registry |
 | `PopulationProfile.csv` | Đàn và báo động đàn. Số con ở `CreatureStats.csv` | |
 | `AttackPattern.csv`, `AttackSet.csv` | Đòn của 4 loài và Scrapmaw, và bộ đòn | |

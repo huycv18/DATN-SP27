@@ -25,6 +25,9 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
+import { createKhongGian } from './khong-gian.mjs';
+import { cacVung } from '../ui/hinh-vat.mjs';
+import * as caiDat from '../data/cai-dat.mjs';
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
@@ -39,8 +42,10 @@ const ICON_VAT = { 'CLUE-M4': 'STY-101', 'CLUE-M3': 'STY-111', 'QUEST-V1': 'STY-
 const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
 const DEFAULT_H = { Hull: 2.4, Shatterline: 1.2 };
 
-// Bộ nền L2 của Art vẽ quá tối, gần trùng màu trời: nâng sáng cho đủ thấy (GD-113). L3 rồi L4 chìm hơn vào trời, L0 thành bóng tối gần camera.
-const DEEP_AS_IS = { L2: { BrightnessCap: 132, Saturation: 85 }, L3: { BrightnessCap: 145, Saturation: 80, Fog: 35, Blur: 2 }, L4: { BrightnessCap: 145, Saturation: 80, Fog: 65, Blur: 5 }, L0: { BrightnessCap: 60, Blur: 4 } };
+// Bộ nền L2 của Art vẽ quá tối, gần trùng màu trời: nâng sáng cho đủ thấy (GD-113). Sương của L3, L4 phủ sau theo màu nền tại chỗ (khong-gian.mjs), L0 thành bóng tối gần camera.
+const DEEP_AS_IS = { L2: { BrightnessCap: 132, Saturation: 85 }, L3: { BrightnessCap: 145, Saturation: 80, Blur: 2 }, L4: { BrightnessCap: 145, Saturation: 80, Blur: 5 }, L0: { BrightnessCap: 60, Blur: 4 } };
+// Gần nhà nền sáng thì xác tàu là bóng tối, khu Xa nền gần đen thì xác tàu sáng hơn nền. Không vậy thì chìm mất ở khu Giữa.
+const SANG_KHU = { ember_mooring: 0.6, outer_belt_near: 0.6, outer_belt_mid: 0.35 };
 
 // Shatterline là một dải 8 u nằm dọc x: xếp các cụm 12 u nối đuôi.
 function shatterline(s, deco) {
@@ -232,6 +237,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const streaks = createStreaks();
   const phong = createPhong();
   const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong });
+  const khongGian = createKhongGian({ g, makeCanvas, ctx, calm: giamChuyenDong, vung: cacVung });
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
@@ -322,10 +328,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name, `L2:${piece.area}`, 'L2:outer_belt_near'], { id: piece.id, types: ['sprite'] });
     if (!entry) return layer.sprites.get(piece.variant);
     layer.baked ??= new Map();
-    let baked = layer.baked.get(entry);
+    const khu = `${entry.name}|${SANG_KHU[piece.area] ?? 1}`;
+    let baked = layer.baked.get(khu);
     if (!baked) {
-      const canvas = painter.bake(entry.img, entry.asIs ? DEEP_AS_IS[name] : layer.profile, (layer.res * PX_PER_U) / entry.pxPerU, layer.res);
-      layer.baked.set(entry, baked = { canvas, fill: painter.opaqueShare(entry.img), faces: [] });
+      const goc = entry.asIs ? DEEP_AS_IS[name] : layer.profile;
+      const canvas = painter.bake(entry.img, name === 'L0' ? goc : { ...goc, BrightnessCap: goc.BrightnessCap * (SANG_KHU[piece.area] ?? 1) }, (layer.res * PX_PER_U) / entry.pxPerU, layer.res);
+      layer.baked.set(khu, baked = { canvas, fill: painter.opaqueShare(entry.img), faces: [] });
     }
     const side = name !== 'L0' && mirrored(piece.id) ? 1 : 0;
     const face = (baked.faces[side] ??= { canvas: side ? painter.mirror(baked.canvas) : baked.canvas, sprites: new Map() });
@@ -385,6 +393,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.fillStyle = MAU.sky;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     if (isCinder(ctx.map)) return;
+    if (khongGian.dat(cam, ctx.map)) { khongGian.troi(cam, time); return; }
     const f = param(ctx, 'LayerVisualProfile.Sky.Parallax', 0.05);
     const ox = P.X(cam.x, cam.z) * f + (giamChuyenDong() ? 0 : time * SAO_TROI);
     const oy = P.Y(cam.x, cam.z) * f;
@@ -586,7 +595,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const troiCua = (ho, id, x, z) => ({ dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, id, x, z, time) });
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
-    const dim = (draw) => (night ? () => { painter.night = night; draw(); painter.night = 0; } : draw);
+    const dim = (draw, muc = night) => (muc ? () => { painter.night = muc; draw(); painter.night = 0; } : draw);
+    // Vật rắn ở xa trạm tối sẵn, đêm tối thêm trên nền đó.
+    const mucToi = (x, z) => { const t = khongGian.toi(map, x, z); return t ? Math.round((1 - (1 - night) * (1 - t)) * 20) / 20 : night; };
     // Driftlife lúc chơi: tìm hình theo mã con rồi loài, thiếu thì vẽ khối. Neo Scrapmaw có khóa riêng để không lấy hình thân.
     // Dáng đòn giữ từ lúc báo trước tới hết lúc còn gây đòn, hồi sức mới về dáng cảnh giác. Đòn vùng (Arc Eel phóng điện) có hình đỏ riêng, khóa attack2, chưa có hình thì dùng alert.
     const coBoss = ctx.boss && findImage(['BS-1'], { state: 'p1' });
@@ -691,8 +702,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const before = items.length;
       const o = s.solid;
       const round = o.shape === 'circle';
-      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, night), s.h) });
-      add(s.poly, s.h, dim(look.draw), { box: look.box, id: s.id, solid: true });
+      const toi = mucToi(o.x, o.z);
+      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
+      add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
       }
@@ -1018,11 +1030,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop); };
       drawPieces(cam, layers.L4 ?? []);
       canhSau('L4');
+      const coMau = !!khongGian.nay && !isCinder(c.map);
+      if (coMau) khongGian.suong('L4');
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
         canhSau(name);
         if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
+        if (coMau) khongGian.suong(name);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
           for (const { entry, box } of phongNay?.nen ?? []) if (visible(box)) painter.sprite(cam, entry.img, box);
@@ -1031,7 +1046,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
 
       // Đêm: phủ nền trước, dải hành lang và mọi thứ vẽ sau giữ nguyên độ sáng.
-      if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
+      if (coMau) khongGian.phu(cam, time, night);
+      else if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
       if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
       if (!phongNay && canhNay) {
@@ -1042,7 +1058,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
-      if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust);
+      if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust, coMau ? 0.4 + khongGian.nay.DustMidPercent / 10 : 1, pl);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       for (const h of hazards) {
         const kind = hazardKind(h);
@@ -1100,8 +1116,20 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
       if (canhNay) canh.truoc(cam, canhNay.khac, P, chest);
+      if (coMau) khongGian.truoc(cam, time, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
+
+      // Độ sáng ở Cài đặt chỉ nhân cảnh, chữ và dấu vẽ sau giữ nguyên. 60 là như gốc.
+      const sang = (caiDat.doSang?.() ?? 60) / 60;
+      if (sang !== 1) {
+        g.save();
+        const xam = Math.round(255 * (sang > 1 ? 1 - 1 / sang : sang));
+        g.globalCompositeOperation = sang > 1 ? 'color-dodge' : 'multiply';
+        g.fillStyle = `rgb(${xam}, ${xam}, ${xam})`; // vật cảnh
+        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+        g.restore();
+      }
 
       if (ctx.game && c.map) {
         trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));

@@ -4,6 +4,10 @@ Người viết: Tech Lead, 2026-12-25. Người đọc: Art Lead, gd-world. D�
 
 **Cách làm:** mở `file-craft/PhotoCraft/canh/<mã>.pcraft`, dựng, bấm lưu. Demo đang mở tự đổi hình sau khoảng 1 giây, người chơi đứng nguyên chỗ. Không sửa code.
 
+**Cho Lead, trên máy này:**
+- Mở Demo ở `http://127.0.0.1:8797/greybox-web/` (thẳng vào Station Cinder: thêm `?map=cinder`). Để tab đó mở là thấy đổi ngay.
+- Lưu đè đúng file đang mở trong `file-craft/PhotoCraft/canh/`, bằng Ctrl+S. Đổi tên hay lưu chỗ khác thì Demo không thấy.
+
 Máy chủ Demo (mục "greybox" trong `.claude/launch.json`) phải đang chạy thì mới tự nạp. Không chạy thì gõ `node tools/canh/xuat.mjs C1` trong `projects/game-moi`.
 
 | Việc | Luật |

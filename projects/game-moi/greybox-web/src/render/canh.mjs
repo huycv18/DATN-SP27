@@ -28,7 +28,7 @@ export function chiaLop(ds) {
 export const doanTroi = (f, tam, cam, P) => [(1 - f) * P.X(cam.x - tam[0], cam.z - tam[1]), (1 - f) * P.Y(cam.x - tam[0], cam.z - tam[1])];
 
 export function createCanh({ g, painter, ctx, calm }) {
-  const nuong = new Map(); // hình lớp sâu đã phủ sương
+  const nuong = new Map(); // hình lớp sâu đã làm mờ. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs)
   let banCu = null;
   let nho = null;
   const ve = (cam, ds, P, { time = 0, che = null } = {}) => {
@@ -46,7 +46,7 @@ export function createCanh({ g, painter, ctx, calm }) {
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       let img = entry.img;
       if (SAU.includes(lop) && prof[lop]) {
-        if (!nuong.has(entry)) nuong.set(entry, painter.bake(entry.img, prof[lop], 1, 1));
+        if (!nuong.has(entry)) nuong.set(entry, painter.bake(entry.img, { ...prof[lop], Fog: 0 }, 1, 1));
         img = nuong.get(entry);
       }
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1);

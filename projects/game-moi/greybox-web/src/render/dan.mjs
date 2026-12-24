@@ -36,21 +36,22 @@ export function createPainter(g, makeCanvas) {
   };
   // Ảnh pha màu đêm, làm một lần cho mỗi mức tối. painter.night > 0 thì sprite và khối lấy ảnh này.
   let night = 0;
-  const tintedBy = new WeakMap(); // img -> { level, canvas }
+  const tintedBy = new WeakMap(); // img -> Map mức tối -> canvas. Vật ở xa trạm tối hơn, nên một hình có thể cần vài mức cùng lúc
   function tinted(img, level) {
     if (!level) return img;
-    let made = tintedBy.get(img);
-    if (made?.level !== level) {
-      if (made) patterns.delete(made.canvas);
+    let cua = tintedBy.get(img);
+    if (!cua) tintedBy.set(img, cua = new Map());
+    if (!cua.has(level)) {
+      if (cua.size > 3) for (const [l, c] of cua) { patterns.delete(c); cua.delete(l); } // đổi ngày đêm thì bỏ bộ cũ
       const canvas = makeCanvas(img.width, img.height);
       const c = canvas.getContext('2d');
       c.drawImage(img, 0, 0);
       c.globalCompositeOperation = 'source-atop';
       c.fillStyle = nightFill(level);
       c.fillRect(0, 0, img.width, img.height);
-      tintedBy.set(img, made = { level, canvas });
+      cua.set(level, canvas);
     }
-    return made.canvas;
+    return cua.get(level);
   }
   const place = (cam) => {
     const k = cam.scale();

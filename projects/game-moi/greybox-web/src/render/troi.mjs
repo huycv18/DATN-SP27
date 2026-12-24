@@ -2,7 +2,8 @@
 // Chỉ là hình, tính từ giờ vẽ. Bật giảm chuyển động thì bụi đứng yên và không xì.
 import { createRng, hashSeed } from '../core/rng.mjs';
 
-const O = 7; // u, mỗi ô một hạt bụi
+const O = 3.5; // u, mỗi ô một hạt bụi
+const DAT = 1.8; // u, bụi trong tầm này dạt ra khi người bay qua
 export const SAO_TROI = 2.5; // px mỗi giây
 
 /** Lần xì đang diễn ra: { t: 0 đến 1, goc } hoặc null. Cứ 3 giây một lần, xê dịch để cách nhau 2 đến 4 giây, mỗi lần 0,4 giây. */
@@ -26,7 +27,8 @@ export function createTroi({ calm }) {
     return h;
   };
   return {
-    bui(g, cam, time, W, H, color) {
+    /** day: độ dày so với mức gốc. nguoi: bụi quanh người dạt ra khi bay qua. */
+    bui(g, cam, time, W, H, color, day = 1, nguoi = null) {
       const goc = [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => cam.toWorld(x, y));
       const t = calm() ? 0 : time;
       const k = cam.scale();
@@ -34,9 +36,12 @@ export function createTroi({ calm }) {
       for (let i = Math.floor(Math.min(...goc.map((p) => p.x)) / O); i <= Math.max(...goc.map((p) => p.x)) / O; i++) {
         for (let j = Math.floor(Math.min(...goc.map((p) => p.z)) / O); j <= Math.max(...goc.map((p) => p.z)) / O; j++) {
           const h = hat(i, j);
-          const p = cam.toScreen(h.x + Math.sin(t * h.v + h.p) * 1.5, h.z + Math.cos(t * h.v * 0.8 + h.p) * 1.5, h.h);
+          let [x, z] = [h.x + Math.sin(t * h.v + h.p) * 1.5, h.z + Math.cos(t * h.v * 0.8 + h.p) * 1.5];
+          const xa = nguoi ? Math.hypot(x - nguoi.x, z - nguoi.z) : DAT;
+          if (xa < DAT) { const day2 = ((1 - xa / DAT) * 0.9) / (xa || 1); x += (x - nguoi.x) * day2; z += (z - nguoi.z) * day2; }
+          const p = cam.toScreen(x, z, h.h);
           if (p.x < -4 || p.y < -4 || p.x > W + 4 || p.y > H + 4) continue;
-          g.globalAlpha = 0.28 + 0.14 * Math.sin(t * 0.6 + h.p);
+          g.globalAlpha = Math.min(0.8, (0.28 + 0.14 * Math.sin(t * 0.6 + h.p)) * day);
           g.beginPath();
           g.arc(p.x, p.y, Math.max(1, h.r * k), 0, Math.PI * 2);
           g.fill();
