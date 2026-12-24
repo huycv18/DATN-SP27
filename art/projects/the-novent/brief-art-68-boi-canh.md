@@ -10,12 +10,13 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 |---|---|---|---|
 | Mooring Basin quanh cửa khí | `art-bai-vo` | 1920 x 1080, camera 5,7, tức 94,7 px mỗi u | Bến Ember đúng chỗ trong `map.md`, sàn và trụ cửa khí hình đang dùng |
 | C1 cùng đầu C2 | `art-viet` | như trên | Hình phòng `anh/tam-concept/D/PH-C1_nen.webp`, `PH-C2_nen.webp` |
-| Trung tâm và Xưởng của Ember, bản hỏng và đã sửa | `art-viet`, sau C1 | 1920 x 1080, 83 px mỗi u, camera trạm đứng yên | `anh/ui/tranh/tram-hong.webp`, `tram-da-sua.webp` |
+| Trung tâm và Xưởng của Ember, bản hỏng và đã sửa | `art-viet`, sau C1 | 1920 x 1080, 95 px mỗi u, camera 5,7 trượt nhẹ theo người | `anh/ui/tranh/tram-hong.webp`, `tram-da-sua.webp` |
 
 - Việt cao 1 u đứng trong mọi tranh, hình xiên `map-ngoai/gen/nguoi-xien-v2.png` (ngoài trời), `nguoi_tram` (trong Ember).
 - Góc nhìn, sàn, vách, vật cản, vật nhặt và máy có chức năng giữ nguyên vị trí. Chỉ thêm đồ.
 - **Chọn món theo câu chuyện của nơi đó** ở bảng "Mỗi nơi một câu chuyện", không rải đồ chung chung. Mỗi khung: một hình lớn, ba vật vừa, tám chi tiết nhỏ trở lên, dồn thành cụm, có chỗ nghỉ mắt.
 - Được sinh ảnh bằng GPT, tối đa 4 lượt mỗi tranh. Ảnh mẫu đưa vào chỉ lấy hình đã duyệt trong `art/C/16-concept-art-v2/`. Prompt không ghi tên game, tên người, tên họa sĩ. Sinh ra lệch nét hoặc lệch góc thì chỉ lấy từng món rồi ghép bằng code lên nền thật.
+- Station Ember: tranh gốc 83 px mỗi u, game phóng lên 95. Món mới và phần sàn vẽ thêm làm ở 166 px mỗi u trở lên để phóng không mờ. Khung gửi duyệt cắt đúng 95 px mỗi u (GDM 2026-12-25).
 - Vẽ món theo cách tách được: mỗi món trọn vẹn, không dính món khác.
 
 ## Tự kiểm trước khi gửi
