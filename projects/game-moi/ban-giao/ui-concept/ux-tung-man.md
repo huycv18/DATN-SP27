@@ -91,47 +91,93 @@ Panel bên phải x 1152-1824, y 96-984. Game vẫn chạy, Toolbelt và ngườ
 
 **Phím và chuột:** mở bằng Tab, focus vào dòng đầu. Lên xuống đổi dòng, trái phải chỉnh số, R hoặc Enter trên nút để thả. Bấm chuột chọn dòng. Tab hoặc Esc đóng. Thả xong focus ở lại dòng đó, hết món thì xuống dòng kế.
 
-## U1.3 Trạm Station Ember (UI-10)
+## U1.3 Trạm Station Ember (UI-10), đi lại được
 
-**Vào để:** thấy trạm đang hỏng gì và đi vào khoang cần làm tiếp.
+PROPOSED, theo `briefs/dot27-di-trong-tram.md`. Đi bộ W A S D, camera đứng yên, cả trạm một màn. Thay bản bấm chọn khoang.
 
-**Đọc:** 1 khoang có dấu mục tiêu trên tranh, 2 thẻ mục tiêu, 3 ngày và Tally. **Bỏ được:** lưới chín thẻ, câu mô tả dưới từng khoang, chữ "Hoạt động", ô Trung tâm, nhãn "Chương 1", dòng phím ở đáy.
+**Vào để:** thấy trạm đang hỏng gì và đi tới phòng cần làm tiếp.
 
-Tranh: `tram/04-cat-mai-v3.png` phủ 1:1 cả màn, **bản không nhãn**. Khoang đã sửa thì đắp mảng cùng chỗ cắt từ `tram/05-cat-mai-da-sua.png` (hai tờ lệch 0,00 u).
+**Đọc:** 1 mũi tên mục tiêu trên phòng, 2 thẻ mục tiêu, 3 ngày và Tally. Sơ đồ trạm thu nhỏ (HCH-10) không vẽ vì cả trạm đã trên màn.
 
-| Phần | x | y |
-|---|---|---|
-| "Station Ember", "Ngày 1, Sáng" | 58-520 | 32-96 |
-| Tally | 900-1090 | 40-88 |
-| Nút J Sổ tay, Tab Kho, M Bản đồ, Esc Menu | 1110-1862 | 40-88 |
-| Thẻ mục tiêu: một câu tối đa 2 dòng, tối đa 3 dòng vật liệu | 1344-1862 | 112-352 |
+Tranh: `greybox-web/anh/ui/tranh/tram-hong.webp` và `tram-da-sua.webp` phủ 1:1, từng phòng lấy theo trạng thái. Vùng phòng theo `khoang.json`.
 
-| Khoang | Khung ước lượng x | y | Mũi tên trái, phải, lên, xuống |
+### HUD, không che phòng nào
+
+| Phần | x | y | Hiện khi |
 |---|---|---|---|
-| KH01 Buồng ngủ đông | 198-498 | 258-540 | -, KH02, KH05, KH13 |
-| KH05 Xưởng | 390-690 | 114-360 | KH01, KH02, -, KH01 |
-| KH02 Cửa khí | 864-1110 | 154-396 | KH05, KH03, -, KH06 |
-| KH03 Kho | 1020-1258 | 262-510 | KH02, KH07, KH02, KH06 |
-| KH07 Cảng | 1218-1878 | 372-756 | KH03, -, KH03, KH06 |
-| KH06 Liên lạc, Shop | 1020-1302 | 594-840 | KH04, KH07, KH03, KH04 |
-| KH04 Khoang neo | 806-1110 | 696-960 | KH13, KH06, KH02, - |
-| KH13 Động cơ chính | 234-658 | 666-1020 | -, KH04, KH01, - |
+| "Station Ember", "Ngày 1, Sáng" | 58-370 | 32-96 | Luôn |
+| Tally | 58-370 | 112-156 | Luôn |
+| Lỗi lưu "Chưa lưu được" | 58-370 | 176-216 | Khi lỗi |
+| Thanh chỉ dẫn (`demo-d4.md`) | 400-1100 | 40-96 | Khi có câu |
+| Nút J Sổ tay, Tab Kho, M Bản đồ, Esc Menu | 1130-1862 | 40-88 | Luôn |
+| Thẻ mục tiêu: một câu, tối đa 3 dòng vật liệu | 1344-1862 | 112-344 | Luôn |
+| Ready cả nhóm (HTR-05, co-op) | 1480-1862 | 800-960 | Có người Ready |
+| "Đã lưu" | 1640-1862 | 976-1026 | 2 giây sau khi lưu |
 
-Khung chữ nhật chỉ để chỉ chỗ, vùng bấm thật đi theo viền tường trên tranh (Art xuất mask hoặc đa giác). Trung tâm không bấm.
+Trong trạm không có Toolbelt, Oxy, Cargo.
 
-| Trạng thái khoang | Trên tranh | Chữ |
+### Phòng
+
+"Chỗ E" là điểm trên đồ dùng. Đứng cách điểm đó 1 u (83 px) thì hiện lời nhắc ngay trên đầu người, không che mặt. Phòng hỏng dùng cùng điểm. Bảng tên căn giữa tại điểm ghi, cao 40 px.
+
+| Phòng | Chỗ E | Lời nhắc khi chạy | Lời nhắc khi hỏng | Bảng tên |
+|---|---|---|---|---|
+| Buồng ngủ đông | 335, 450 | "E Ngủ" | Không hỏng | 346, 262 |
+| Xưởng | 485, 270 | "E Chế đồ" | "E Sửa Xưởng" | 540, 132 |
+| Cửa khí | 1020, 260 | "E Chuẩn bị ra ngoài" | Không hỏng | 985, 156 |
+| Kho | 1180, 390 | "E Mở Kho" | Không hỏng | 1135, 276 |
+| Liên lạc, Shop | 1200, 665 | "E Mua hàng" | "E Sửa Liên lạc" | 1165, 610 |
+| Khoang neo | 965, 870 | Không có | "E Sửa Khoang neo" | 955, 700 |
+| Động cơ chính | 450, 830 | Không có | "E Sửa Động cơ" | 455, 664 |
+| Cảng | 1190, 555 (đầu hành lang) | Không có, đi qua là sang màn cảng | "E Sửa Cảng" | 1540, 390 |
+
+Ingrid đứng ở Xưởng, Linh ở khoang liên lạc: tới gần hiện "E Nói chuyện". Cạnh cả người và đồ thì lấy cái gần hơn.
+
+| Tên phòng hiện khi | Ghi gì |
+|---|---|
+| Người đang ở trong phòng | Tên |
+| Phòng là mục tiêu | Tên, dù đứng đâu |
+| Chuột trỏ vào phòng | Tên và một dòng: chạy thì làm được gì, hỏng thì thiếu gì, khóa thì vì sao. Viền tường sáng 4 px |
+
+Bấm chuột vào phòng: người tự đi tới chỗ E, tới nơi vẫn phải bấm E. Bấm W A S D thì bỏ đường đang đi.
+
+| Trạng thái | Trên tranh | Chữ |
 |---|---|---|
 | Chạy | Sáng đèn ấm | Không |
-| Hỏng | Tối, huy hiệu cờ lê 48 px | Không, trỏ vào mới hiện |
-| Đủ vật liệu để sửa | Huy hiệu cờ lê đổi thành dấu ✓ tròn | "Sửa được" |
-| Khóa (chưa cứu người) | Huy hiệu ổ khóa | Lý do khi trỏ vào |
-| Mục tiêu | Mũi tên ▼ 56 px nhún trên khoang, viền tường sáng nét đứt | Tên khoang luôn hiện |
-| Trỏ, focus | Viền tường 4 px liền, khoang sáng hơn, thẻ tên bật lên | Tên và một dòng: mở được gì hoặc thiếu gì |
-| Lỗi lưu | Dải chữ dưới tiêu đề x 58-700, y 104-148 | "Chưa lưu được" |
+| Hỏng | Phần tranh hỏng, huy hiệu cờ lê 48 px tại `huy_hieu` | Khi trỏ hoặc đứng trong |
+| Sửa được | Huy hiệu đổi thành dấu ✓ tròn | "Sửa được" dưới tên |
+| Khóa | Huy hiệu ổ khóa | Lý do khi trỏ hoặc đứng trong |
+| Mục tiêu | ▼ 56 px nhún trên bảng tên, viền tường sáng nét đứt. Đã vào phòng thì ▼ chuyển lên chỗ E, hiện lời nhắc thì ẩn | Tên |
+| Trống: không còn việc | ▼ ở Buồng ngủ đông | Thẻ ghi về ngủ |
 
-Trạng thái trống và chọn không có: bấm là vào ngay.
+Từ xa chỉ xem (D-ST-08): J Sổ tay, Tab Kho, M bản đồ mở ở chế độ đọc, nút làm việc tắt kèm "Tới {phòng} để làm". Esc menu. Đóng màn thì người đứng nguyên chỗ cũ.
 
-**Phím và chuột:** mở màn focus ở khoang mục tiêu. Mũi tên theo bảng, Enter hoặc bấm để vào. Tab Kho, J Sổ tay, M bản đồ, Esc menu. Đóng màn khoang thì focus về đúng khoang đó.
+Tranh hỏng không tải được thì dùng màn bấm chọn cũ.
+
+### Mục tiêu theo lúc trong ngày
+
+Xét từ trên xuống, lấy dòng đầu đúng. Thay cho các câu dài trong `nhiemVu`. Dòng vật liệu thiếu vẫn nằm dưới câu.
+
+| Khi | Câu trên thẻ | ▼ ở |
+|---|---|---|
+| Hết pha trong ngày | "Về buồng ngủ đông để qua ngày" | Buồng ngủ đông |
+| Phòng đang cần đã đủ vật liệu | "Đủ đồ rồi. Đi sửa {phòng}" | Phòng đó |
+| Tối, sửa xong cảng, chưa giao đơn đầu | "Ra cảng, giao đơn đầu cho Tikko" | Cảng |
+| Tối, chưa giao đơn đầu, không còn việc | "Về buồng ngủ đông để qua ngày" | Buồng ngủ đông |
+| Tối, đã giao đơn đầu | "Tối: bán hàng, đi đêm hoặc đi ngủ" | Cảng |
+| Chiều, chỉ còn chờ tối để giao đơn đầu | "Ngủ một giấc ngắn chờ cảng mở" | Buồng ngủ đông |
+| Thiếu đồ sửa Khoang neo | "Ra Cửa khí kiếm đồ sửa Khoang neo" | Cửa khí |
+| Chưa cứu Ingrid | "Vào Cinder, kéo buồng Ingrid về" | Cửa khí |
+| Thiếu đồ sửa Xưởng | "Ra ngoài kiếm đồ sửa Xưởng" | Cửa khí |
+| Chưa có Bộ kích nguồn, đủ đồ chế | "Chế Bộ kích nguồn ở Xưởng" | Xưởng |
+| Chưa có Bộ kích nguồn, thiếu đồ chế | "Ra ngoài kiếm đồ chế Bộ kích nguồn" | Cửa khí |
+| Chưa cứu Linh | "Vào Cinder, kéo buồng Linh về" | Cửa khí |
+| Thiếu đồ sửa Liên lạc hoặc Cảng | "Ra ngoài kiếm đồ sửa {phòng}" | Cửa khí |
+| Đủ Tally, chưa có Van tiết lưu | "Mua Van tiết lưu ở Shop" | Liên lạc, Shop |
+| Thiếu Tally cho Van tiết lưu | "Kiếm Tally để mua Van tiết lưu" | Cửa khí |
+| Chưa có lõi Scrapmaw | "Hạ Scrapmaw, lấy lõi cho Động cơ" | Cửa khí |
+| Còn thiếu vật liệu Động cơ | "Kiếm vật liệu lắp Động cơ" | Cửa khí |
+| Đã lắp Động cơ | "Hết chương 1" | Không có |
 
 ## U1.4 Hộp thoại truyện (UI-53)
 
@@ -378,7 +424,18 @@ Tiêu đề "Đã về trạm, {kg} kg". Lưới icon lớn hiện lần lượt
 
 ## U2.16 Màn mở đầu (UI-01), căn trái
 
-GDM đã đổi sang căn trái. Nội dung theo `demo-d4.md` mục 1.
+GDM đã đổi sang căn trái. Nội dung theo `demo-d4.md` mục 1, riêng bảng phím lấy bảng dưới (hai cột, 4 dòng mỗi cột, PROPOSED).
+
+| Phím | Việc |
+|---|---|
+| W A S D | Bay, trong trạm thì đi |
+| Chuột trái | Dùng đồ đang cầm |
+| E | Nhặt, mở, dùng, về ở hành lang |
+| Shift, Space | Lướt nhanh, phanh |
+| F (giữ) | Về trạm ở Recall Beacon |
+| G (giữ) | Dùng bình Oxy |
+| Tab, M | Túi đồ, bản đồ |
+| Esc | Tạm dừng |
 
 | Phần | x | y |
 |---|---|---|
@@ -401,6 +458,75 @@ Focus: "Chơi tiếp", chưa có bản lưu thì "Thế giới mới". Esc khôn
 **Xác nhận.** Câu hỏi cỡ 30, tối đa hai dòng hệ quả có số. Quay lại bên trái, nhận focus, là nút chính. Nút làm việc đó bên phải, viền cảnh báo, ghi đúng việc ("Ghi đè", "Thả"). Esc là Quay lại.
 
 **Ngủ.** "Ngày {n}" sang "Ngày {n+1}" cỡ 56, một dòng nhắc pha chưa dùng. Đang lưu thì nút tắt kèm "Đang lưu". Focus: Ngủ.
+
+## Sơ đồ luồng
+
+PROPOSED. Nguồn cho trang 1 của FigCraft. Mã màn theo `ux-ui.md` 2.2, chỉ màn MVP.
+
+### Một ngày
+
+```mermaid
+flowchart LR
+  T["UI-10 Trạm, Sáng"] -->|"E ở Cửa khí"| C["UI-11 Cửa khí"]
+  C -->|"Sẵn sàng"| CH["Một chuyến"]
+  CH -->|"về trạm, sang Chiều"| T2["UI-10 Trạm, Chiều"]
+  T2 -->|"E ở Cửa khí"| C
+  T2 -->|"hết chuyến Chiều"| T3["UI-10 Trạm, Tối"]
+  T3 -->|"chọn việc buổi tối"| H["UI-38 Chọn buổi tối"]
+  H -->|"Giờ giao thương"| S["Phiên bán"]
+  H -->|"Đi đêm"| C
+  H -->|"Bỏ qua"| N["UI-44 Ngủ và lưu"]
+  S -->|"về trạm"| T3
+  T3 -->|"E ở Buồng ngủ đông"| N
+  N -->|"ngày mới"| T
+```
+
+### Một chuyến
+
+```mermaid
+flowchart TD
+  C["UI-11 Cửa khí"] -->|"Sẵn sàng"| O["UI-30 HUD ngoài không gian"]
+  O <-->|"Tab"| CG["UI-31 Cargo"]
+  O <-->|"M"| MAP["UI-33 World Map"]
+  O -->|"E ở hành lang hoặc giữ F ở Beacon"| V["UI-36 Về tới nơi thoát"]
+  O -->|"Oxy về 0, chơi một mình"| F["UI-35 Chọn 1 món giữ"]
+  V --> T["UI-10 Trạm"]
+  F --> T
+```
+
+### Một phiên bán
+
+```mermaid
+flowchart TD
+  T["UI-10 Trạm, Tối"] -->|"đi qua hành lang cảng"| P["UI-14 Chuẩn bị bán"]
+  P -->|"Mở bán"| X["UI-54 Xác nhận"]
+  X -->|"Quay lại"| P
+  X -->|"Mở bán"| H["UI-40 HUD cảng"]
+  H <-->|"E tại máy"| I["UI-46 Tương tác tại chỗ"]
+  H -->|"hết tàu"| R["UI-43 Báo cáo phiên"]
+  R -->|"Tiếp tục"| T2["UI-10 Trạm"]
+```
+
+### Co-op 2 người
+
+```mermaid
+flowchart TD
+  M["UI-01 Menu chính"] -->|"chủ phòng"| A["UI-02 Tạo thế giới"]
+  M -->|"khách"| B["UI-04 Tham gia"]
+  A --> T["UI-10 Trạm, hai người đi lại"]
+  B --> T
+  T -->|"một người E ở Cửa khí"| C["UI-11, chờ đủ 2 Sẵn sàng"]
+  C --> O["UI-30 HUD"]
+  O -->|"Oxy về 0"| N["UI-34 Ngạt"]
+  N -->|"được cứu"| O
+  N -->|"hết giờ"| F["UI-35 Chọn 1 món giữ"]
+  O -->|"thoát hợp lệ"| V["UI-36 Về tới nơi thoát"]
+  N -->|"tự tới vùng thoát"| V
+  F --> W["UI-37 Chờ đồng đội"]
+  V --> W
+  W -->|"cả hai xong"| S["UI-39 Tổng kết"]
+  S -->|"Tiếp tục"| T
+```
 
 ## Còn mở
 
