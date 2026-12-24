@@ -1,0 +1,13 @@
+Wide 16:9 landscape game environment illustration for a 2.5D isometric space salvage game.
+CAMERA: orthographic isometric view looking down at 45 degrees, exactly like the reference images. No horizon, no eye-level perspective, no vanishing point.
+STYLE: match the reference images: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, soft painted glow around lights, dashed panel seams on metal. Not photorealistic, not 3D render, not glossy.
+DETAIL LEVEL: rich and layered. Large hero structure, several medium machines of different heights grouped into connected assemblies, many small details clustered on the machines. Machines are physically linked by pipes, cable trays, rails and continuous LED strips. Nothing floats alone as a random prop. Keep large surfaces calm, put cracks and wear on edges.
+SPACE TECHNOLOGY: consoles, multi-screen displays, server cabinets with tiny status lights, LED strips, robotic arms, antennas, sensors, conduits, pressure tanks, holographic projections. Materials are alloy, composite, glass. No wood, no oil barrels, no household lamps.
+LIGHT COLORS: screens and LEDs are pale blue #8FB4FF or cold white, warnings are muted amber, orange is a thin accent only.
+RULES: no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame or border. Leave a calm open area near the center where a small astronaut could stand.
+
+Reference image 1 shows the exact camera, drawing style and color mood. Keep that camera and style but redesign the contents.
+SCENE: the arrival dock outside a small octagonal space station, close to home, the brightest and warmest place of the map. An open metal deck floats in space above the hull of a gigantic wrecked mothership whose rows of dark windows are visible far below.
+On the deck a cargo process is readable as one connected line along the edges: a round landing pad with a ring of chasing LED lights set into the floor, a heavy cargo crane built onto a big base with its own control cabinet, a conveyor belt running along the deck edge, a scanning gate with screens, a freight lift going down toward the station, and beside the round airlock an oxygen charging station and small maintenance drones docked on chargers. A cluster of three monitors on a console. Rotating radar dish and signal masts with LED rings.
+Beside the dock, large and partly cropped, the white and orange octagonal station modules with solar panels, antennas, lit portholes.
+BACKGROUND: indigo violet space, gradient #3A4A9C to #27336F, bright violet nebula bands, many stars, fine sparkling space dust.

@@ -1,0 +1,16 @@
+Use your image generation tool to create ONE image as described below, and copy the generated file AS-IS (no cropping, no resizing, no padding) to:
+C:\Users\AHy\OneDrive\Tài liệu\GitHub\DATN-SP27\art\C\20-boi-canh\anh-map\4-trong-tram-cinder.png
+Do not write any other files and do not post-process the image. Use only the built-in image tool, never the OpenAI API, curl or python.
+
+Wide 16:9 landscape game environment illustration for a 2.5D isometric space salvage game.
+CAMERA: orthographic isometric view looking down at 45 degrees, exactly like the reference images. No horizon, no eye-level perspective, no vanishing point.
+STYLE: match the reference images: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, soft painted glow around lights, dashed panel seams on metal. Not photorealistic, not 3D render, not glossy.
+DETAIL LEVEL: rich and layered. Large hero structure, several medium machines of different heights grouped into connected assemblies, many small details clustered on the machines. Machines are physically linked by pipes, cable trays, rails and continuous LED strips. Nothing floats alone as a random prop. Keep large surfaces calm, put cracks and wear on edges.
+SPACE TECHNOLOGY: consoles, multi-screen displays, server cabinets with tiny status lights, LED strips, robotic arms, antennas, sensors, conduits, pressure tanks, holographic projections. Materials are alloy, composite, glass. No wood, no oil barrels, no household lamps.
+LIGHT COLORS: screens and LEDs are pale blue #8FB4FF or cold white, warnings are muted amber, orange is a thin accent only.
+RULES: no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame or border. Leave a calm open area near the center where a small astronaut could stand.
+
+Reference image 1 shows the exact isometric cutaway camera and wall style of the interior: low walls on the near side, taller walls on the far side. Reference image 2 shows line and light quality.
+SCENE: inside a dead sister station, the damaged airlock and main corridor. The room function is obvious at a glance: a large round airlock door frame with rotating warning beacons, jammed half open to space; next to it a wall of suit lockers, one old grey space suit hanging, a pressure machine with gauges connected by pipes into the door ring, a suit checking station with screens. The corridor continues to the upper right with ceiling cable trays, a wall of server cabinets, control panels, two cryo sleep pods with frost creeping over them, a collapsed ceiling panel, and a makeshift barricade of beds and crates pushed aside.
+Everything is broken but still full of machines: cracked monitors showing static, LED strips broken into segments with a few still lit, sparks from an open electrical box, two amber emergency lights. Floor with patched panels, drain grilles, worn guide stripes, a thin sheet of frozen coolant.
+BACKGROUND: dark navy space with sparse stars outside the walls.

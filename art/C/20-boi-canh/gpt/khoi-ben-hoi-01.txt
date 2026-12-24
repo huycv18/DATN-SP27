@@ -1,0 +1,12 @@
+Chỉ nhìn hai ảnh đính kèm, không đọc file, không chạy lệnh. Trả lời tiếng Việt, ngắn, không quá 350 từ.
+
+Đây là hai bản khối xám của một bến hàng ngoài không gian, nhìn xiên 45 độ từ trên, khung 1920 x 1080. Người cao 1 đơn vị (u). Người bay phía trên sàn, sàn thấp hơn người 2 u. Màu cam là đường nối thật giữa các cụm máy: băng chuyền, ống, máng cáp, dải LED. Mỗi cụm một sắc xám.
+Dây chuyền phải đọc ra: hàng về vòng đáp, cẩu dỡ, băng chuyền, cổng quét, thang nâng đưa xuống trạm ở góc dưới trái. Cạnh cửa khí (hai trụ) là chỗ nạp Oxy và drone.
+Lời chê của bản trước: "đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau".
+Không đổi được: vòng mảnh và khoảng giữa hai trụ phải trống, mép trên phải để ngỏ cho tàu vào, cụm mép dưới phải sâu tối đa 1,6 u, cụm mép trên trái sâu tối đa 2 u, trạm giữ nguyên.
+
+Với từng ảnh:
+1. Ba chỗ yếu nhất về bố cục, nói rõ ở cụm nào.
+2. Chỗ nào đồ còn rời rạc, món nào trông như đặt lẻ.
+3. Sửa gì cho từng chỗ, bằng khối và đường nối, không nói về màu hay chất liệu.
+Cuối cùng: ảnh nào đọc ra dây chuyền rõ hơn, một câu.
