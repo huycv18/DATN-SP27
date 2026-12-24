@@ -942,7 +942,7 @@ Màu lấy từ `art/C/18-ui/ban-giao-d5.md`. Tương phản đo lại theo WCAG
 
 #### Phông
 
-Be Vietnam Pro (OFL, đủ dấu tiếng Việt). Số chính 56, tên màn 40, câu nói 32, tiêu đề khối và nút 26, nội dung 22, nhỏ nhất 20. Mỗi màn chỉ một thứ cỡ 56 hoặc 40. Số trong bảng dùng chữ số cùng bề ngang.
+Montserrat (OFL, đủ dấu tiếng Việt, file ở `greybox-web/phong/`, Lead chọn 2026-12-24). Số chính 56, tên màn 40, câu nói 32, tiêu đề khối và nút 26, nội dung 22, nhỏ nhất 20. Mỗi màn chỉ một thứ cỡ 56 hoặc 40. Số trong bảng dùng chữ số cùng bề ngang.
 
 #### HUD-20 đang bắt
 

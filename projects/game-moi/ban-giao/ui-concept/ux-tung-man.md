@@ -32,8 +32,8 @@ gd-ux viết 2026-12-24 theo `briefs/dot25-ux-ui-theo-concept-art.md`. Lead duy�
 | Cảnh báo Oxy | 96-480 | 600-648 | 50% trở xuống |
 | Toolbelt 4 ô 96 x 96, cách 8 | 756-1164 | 930-1026 | Luôn |
 | Thanh chỉ dẫn (`demo-d4.md`) | 560-1360 | 862-910 | Khi có câu |
-| Minimap vuông | 1584-1824 | 54-294 | Luôn |
-| Mục tiêu một dòng | 1344-1824 | 310-350 | 6 giây khi đổi hoặc nhặt đúng đồ, sau đó còn biểu tượng cờ 40 px |
+| Minimap 300 x 212 (bảng `MapDisplay`) | 1524-1824 | 54-266 | Luôn |
+| Mục tiêu, tối đa 2 dòng, căn phải | 1344-1824 | 282-346 | 6 giây khi đổi hoặc nhặt đúng đồ, sau đó còn biểu tượng cờ 40 px |
 | Tên khu | 720-1200 | 54-102 | 2 giây khi qua ranh |
 | Thông báo nhặt, tối đa 3 dòng | 1500-1824 | 720-880 | 2 giây |
 | Bình Oxy mang theo | 188-428 | 820-862 | Có bình hoặc đã dùng bình |
@@ -52,7 +52,7 @@ Phần cố định phủ khoảng 9% màn.
 
 | Trạng thái | Đổi hình |
 |---|---|
-| Ô đang cầm | 112 x 112, nhô lên 8 px |
+| Ô đang cầm | 112 x 112, nhô lên 8 px. Tên trang bị hiện trên dải, căn giữa, không nhét trong ô |
 | Ô không cầm | Mờ 50%. Cả dải mờ 60% sau 4 giây không đổi, không bắn |
 | Ô trống | Khung nét đứt |
 | Hết đạn | Số 0 kèm dấu gạch chéo trên icon |
@@ -71,7 +71,7 @@ Panel bên phải x 1152-1824, y 96-984. Game vẫn chạy, Toolbelt và ngườ
 | Phần | x | y | Nội dung |
 |---|---|---|---|
 | Đầu | 1184-1792 | 120-160 | "Cargo", nút Đóng (Tab) bên phải |
-| Số chính | 1184-1500 | 176-240 | "Còn 12 kg" cỡ 56 |
+| Số chính | 1184-1560 | 176-240 | "Còn 12 kg" cỡ 56 |
 | Thanh | 1184-1792 | 250-278 | Thanh kg, chữ "18/30 kg" |
 | Danh sách | 1184-1792 | 300-820 | Dòng cao 72, cách 2: icon 56, tên, "x6", tổng kg của chồng căn phải. 7 dòng, cuộn |
 | Đáy | 1184-1792 | 840-960 | Tên món đang chọn, bộ - số +, "Thả xong còn {x} kg trống", nút Thả (R) |
@@ -102,9 +102,9 @@ Tranh: `tram/04-cat-mai-v3.png` phủ 1:1 cả màn, **bản không nhãn**. Kho
 | Phần | x | y |
 |---|---|---|
 | "Station Ember", "Ngày 1, Sáng" | 58-520 | 32-96 |
-| Tally | 1150-1330 | 40-88 |
-| Nút J Sổ tay, Tab Kho, M Bản đồ, Esc | 1350-1862 | 40-88 |
-| Thẻ mục tiêu: một câu, tối đa 3 dòng vật liệu | 1344-1862 | 112-352 |
+| Tally | 900-1090 | 40-88 |
+| Nút J Sổ tay, Tab Kho, M Bản đồ, Esc Menu | 1110-1862 | 40-88 |
+| Thẻ mục tiêu: một câu tối đa 2 dòng, tối đa 3 dòng vật liệu | 1344-1862 | 112-352 |
 
 | Khoang | Khung ước lượng x | y | Mũi tên trái, phải, lên, xuống |
 |---|---|---|---|
@@ -326,7 +326,7 @@ Ba thẻ 420 x 520 ở x 306-726, 750-1170, 1194-1614, y 240-760: Giờ giao th�
 |---|---|
 | Trái | Món làm được, theo họ: icon, tên, giá, "tối đa {n}". Enter thêm vào Menu |
 | Giữa | Menu 4 ô cố định, ô trống nét đứt, mỗi ô bộ - số + và Bỏ |
-| Phải | Nguyên liệu sẽ nạp, dải cảnh báo tam giác "Nguyên liệu nạp mà không dùng sẽ mất" (`lbl.loss_warning`) luôn hiện |
+| Phải | Nguyên liệu sẽ nạp, dải cảnh báo tam giác "Nguyên liệu nạp mà không dùng sẽ mất" (`lbl.loss_warning`, 2 dòng) luôn hiện |
 | Đáy | Quay lại (trái x 58-300), "Mở bán" (phải) |
 
 Trống: "Không đủ nguyên liệu cho món nào". Menu rỗng: Mở bán tắt, "Chọn ít nhất một món". Mở bán qua hộp xác nhận. Đơn hướng dẫn: Menu chọn sẵn, không bỏ được.
