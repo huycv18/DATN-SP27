@@ -158,5 +158,35 @@
   "file": "vg4-nen-tuong-8edf1a93eb52.webp",
   "w": 900,
   "h": 441
+ },
+ "vg6-suon-da": {
+  "file": "vg6-suon-da-016c4220857f.webp",
+  "w": 1200,
+  "h": 568
+ },
+ "vg6-suon-da-l": {
+  "file": "vg6-suon-da-l-b1c159e4d496.webp",
+  "w": 1200,
+  "h": 568
+ },
+ "vg6-o-bang-2-l": {
+  "file": "vg6-o-bang-2-l-927a3320a3a1.webp",
+  "w": 1100,
+  "h": 562
+ },
+ "vg6-mui-tau-l": {
+  "file": "vg6-mui-tau-l-0ee676f70dc8.webp",
+  "w": 1100,
+  "h": 731
+ },
+ "vg6-o-bang-2": {
+  "file": "vg6-o-bang-2-73ff6121d484.webp",
+  "w": 1100,
+  "h": 562
+ },
+ "vg6-mui-tau": {
+  "file": "vg6-mui-tau-3dca908cf5ec.webp",
+  "w": 1100,
+  "h": 731
  }
 }
