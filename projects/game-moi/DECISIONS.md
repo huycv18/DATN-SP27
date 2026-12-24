@@ -877,3 +877,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Art bỏ hẳn sprite nhân vật nhiều hướng. Tranh 2D của nhân vật vẫn cần để dựng model, làm chân dung và tranh thoại.
 - Còn mở: cách xếp thứ tự che giữa model 3D và hình 2D, ai dựng, rig và làm hoạt ảnh cho Unity (gd-tech, nhóm Dev).
 - Tab OVERVIEW, Player và Assets trên Google Sheet chưa dán theo quyết định này.
+
+## 2026-12-24: Lấy Ingrid, Linh và bốn Driftlife từ nhánh Art
+
+- Lead: "Lấy Ingrid, Linh và bốn con quái về main luôn đi". Lấy từng file bản cuối của `feature/artist` (`9561c6e`), không gộp cả nhánh. Việt, Niamh mới chờ Lead chọn, Daskel, Maro chưa duyệt.
+- Driftlife chết còn nguyên thân, không vỡ ra. Mức thương tích đọc bằng cánh rách, càng gãy, vết cắt, không dùng vết nứt. Luật bắt, HP và ngưỡng 70%, 30% không đổi.
+- Hình cũ ở `driftlife/trang-thai/` và `nguoi/` còn trong repo vì nhiều script đọc, nhưng không dùng làm mẫu nữa.

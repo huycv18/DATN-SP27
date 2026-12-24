@@ -37,7 +37,7 @@ Người chơi chỉ có một thanh Oxy và luôn mang theo Plasma Tether. Mộ
 - Cảm giác: tôi là người sống sót khéo tay. Tôi đọc con vật, chọn đúng lúc dừng bắn, và lấy được thứ mình cần với ít Oxy nhất.
 - Quyết định mỗi lần gặp Driftlife: bắt sống (đáng giá hơn, phải đứng gần và giữ ngắm), hạ (chắc ăn, được mẫu chết), hay né (giữ Oxy cho việc khác). Hai hoạt động Driftlife Capture và Driftlife Hunting đều tùy chọn (LOCKED R03-ACTIVITIES).
 - Pillar phục vụ: CP2 (mỗi đòn trúng là mất giây thở, mỗi phát bắn thêm là rủi ro mất mẫu sống), CP4 (nâng cấp Tether mở thêm loài bắt được), CP1 (mỗi loài một hành vi phải đọc), CP5 (mỗi boss một cơ chế).
-- 30 giây đầu: một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó vỡ ra thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
+- 30 giây đầu: một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó chết, thân còn nguyên, thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
 
 ## 2. Luật
 
@@ -124,7 +124,7 @@ Ví dụ: người chơi bám được một con Skitter Ray. Nó ngoặt gấp 
 | Kết quả | Khi nào | Người chơi nhận | Sau đó |
 |---|---|---|---|
 | Bắt được | Giữ ngắm đủ thời gian, hoặc bắt tay xong | Mẫu sống của loài, 1 đến 3 sao | Con vật rời map |
-| Chết | HP về 0 do bất kỳ nguồn nào | Mẫu chết của đúng loài, rơi ra thành vật nhặt tay | Con vật vỡ ra |
+| Chết | HP về 0 do bất kỳ nguồn nào | Mẫu chết của đúng loài, rơi ra thành vật nhặt tay | Thân còn nguyên, buông lơi, màu xỉn |
 | Thoát | Hết Grace Period | Không gì | Con vật còn đó với HP hiện có |
 
 26. **Sao chốt lúc bắt xong** theo HP còn lại chia HP tối đa (LOCKED D-EXP-17). Ngưỡng tính cả mốc dưới: từ 70% là 3 sao, từ 30% là 2 sao, thấp hơn là 1 sao (REFERENCE).
@@ -656,7 +656,7 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 | Chao đảo | Luồng mảnh và chớp, vòng chuyển nét đứt và co lại theo Grace Period | Âm rung, đứt quãng | MVP |
 | Bắt được | Con vật thu vào thiết bị, hiện 1 đến 3 sao | Hợp âm ngắn theo số sao | MVP |
 | Thoát | Luồng đứt, con vật giật ra | Tiếng đứt trầm | MVP |
-| Chết | Con vật vỡ, mẫu chết trôi ra có viền nhặt | Vỡ trầm | MVP |
+| Chết | Thân còn nguyên, buông lơi, màu xỉn, trôi chậm và có viền nhặt | Trầm, tắt dần | MVP |
 | Mức thương tích | Ba mức vết thương đổi đúng ở ngưỡng 70% và 30%, để người chơi đoán số sao | Không | MVP, PROPOSED |
 | Tê liệt | Thân co cứng, vòng sáng tím nhạt cạn dần theo thời gian | Ù nhẹ, tắt khi tỉnh | MVP |
 | Miễn nhiễm Tê liệt | Tia nảy ra, dấu miễn nhiễm | Tiếng dội | MVP |
@@ -793,3 +793,4 @@ Kết quả S5 lần đầu cho BS-1 (sim của gd-tech) và các thay đổi sa
 | Phun Krill ở pha 1 | 3 con mỗi lần, hồi chiêu 15, tối đa 6 sống | Pha 2 bắn được mọi lúc: thời lượng đạt (người trung bình một mình 1,3 phút P50, Oxy P90 229). Người tệ một mình vẫn tốn Oxy P90 456, phần lớn do quét và Krill | 2 con mỗi lần, hồi chiêu 20, tối đa 3 sống |
 | Húc ở pha 2 | 12 Oxy | Sau khi giảm Krill: người tệ một mình Oxy P50 344, vẫn trên 330. Tách nguồn: Krill 97, húc 92, phóng điện 33, quét 20. Thử húc 10 ra 329 | 10 Oxy. Thời lượng người trung bình một mình 1,2 phút, Oxy P90 210. Xua đi một mình xong trong 10 phút: người tệ 80%, trung bình 90%, phần còn lại vẫn hạ được |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-24 | Driftlife chết còn nguyên thân, thay con vật vỡ ra. Chỉ đổi hình và âm, luật bắt giữ nguyên | Hình chốt của nhánh Art, DECISIONS 2026-12-24 | GDM |

@@ -29,7 +29,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 28	VFX Tê liệt của Stasis Gun: đạn choáng, thân co cứng, vòng sáng cạn dần theo thời gian	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Vòng dùng lại hình vòng bắt
 29	VFX miễn nhiễm Tê liệt: tia nảy ra và dấu miễn nhiễm	MVP	Medium		Nguồn: combat-driftlife.md mục 7. Một dấu dùng chung, loài nào miễn nhiễm chưa quyết
 30	VFX Plasma Rifle: chớp nòng, đạn, tia trúng, dấu hết đạn	MVP	High		Nguồn: combat-driftlife.md mục 2.7. Dùng lại tia trúng của Tether, đổi màu
-31	VFX hạ Driftlife: con vật vỡ, mẫu chết trôi ra có viền nhặt	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Mảnh vỡ dùng chung, đổi màu theo loài
+31	VFX hạ Driftlife: thân còn nguyên, buông lơi, màu xỉn, có viền nhặt	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Không có mảnh vỡ. Dáng chết từng loài đã có hình
 32	VFX Scrapmaw: neo rạn lan và đứt văng, thân chớp xám khi bắn vô hiệu, vỏ bật ra khi lộ lõi, nhịp đập trước khi khép	MVP	Medium		Nguồn: combat-driftlife.md mục 7
 33	VFX bộ đẩy: phụt ngược hướng đẩy khi Bay, phụt ngược hướng trôi kèm bụi băng khi Hãm, vệt mờ 3 khung và phụt lớn khi Lướt, phụt lớn hơn khi túi nặng	MVP	Highest		Nguồn: nguoi-choi.md mục 7. Một cụm hạt khí, đổi hướng và cỡ cho Bay, Phanh, Dash. Thân nghiêng 10 độ bằng code
 34	VFX Ngạt: viền màn hình tối, đồng hồ vòng quanh đầu, nhân vật co, túi mở	MVP	Highest		Nguồn: nguoi-choi.md mục 7, ux-ui.md mục 2.6. Chỉ co-op. Đồng đội thấy chỉ báo vị trí người ngạt
