@@ -112,6 +112,31 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 - Sinh vật cảnh ở L0 cách nhau ít nhất 20 giây và chỉ lướt qua mép màn (PROTOTYPE).
 - Cần đo ở nhiều độ phân giải, ban ngày và ban đêm, solo và co-op (TBD-MAP-02).
 
+### 4.4b Vật trôi và dập dềnh
+
+Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong-1/FloatProfile.csv`, luật chung ở `FloatRule.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt, ngắm và bóng đứng yên.
+
+| Hồ sơ | Lên xuống (u) | Chu kỳ (giây) | Lắc hoặc xoay | Nét riêng |
+|---|---|---|---|---|
+| Vật nhỏ rơi ra, vật nhặt | 0,10 | 2,6 | Lắc 12 độ | |
+| Mẫu chết | 0,08 | 3,4 | Xoay 8 độ mỗi giây | |
+| Hòm, buồng ngủ đông | 0,05 | 4,5 | Lắc 4 độ | |
+| Quặng, băng, mảnh lớn | 0,03 | 6 | Lắc 1,5 độ | |
+| Driftmoth | 0,14 | 1,8 | Lắc 8 độ | Co ngang 12% khi vỗ cánh |
+| Skitter Ray | 0,08 | 2,4 | Nghiêng tới 14 độ khi rẽ | |
+| Sting Krill | 0,06 | 1,2 | Lắc 6 độ | Mỗi con một pha |
+| Arc Eel | 0,07 | 3,0 | Lắc 3 độ | |
+| Tàu ở dock | 0,04 | 5 | Lắc 1 độ | |
+| Phao | 0,05 | 4 | Lắc 5 độ | |
+
+- Một làn sóng chung dài 14 u, pha theo vị trí trên map, nên các vật gần nhau nhấp nhô nối tiếp.
+- Mạnh theo khu: Gần 1, Giữa 1,1, Xa 1,3. Lên xuống không quá 0,2 u.
+- Con đang Tê liệt: lên xuống nhân 1,5, chu kỳ nhân 2, xoay 10 độ mỗi giây.
+- Bật Giảm chuyển động: còn 0,3.
+- Ngoại lệ có đổi mô phỏng: đồ vừa rơi ra văng 1,2 u/s rồi chậm dần, dừng hẳn sau 1 giây.
+- Đứng yên hẳn: xác tàu, vách, cọc neo, trụ cửa khí, miệng ống và dấu hiệu của Recovery Corridor, Recall Beacon, Oxygen Cache, mọi thứ trong trạm. Phải có thứ đứng yên thì mới thấy vật khác đang trôi.
+- Lớp L2 và L3 có bóng đàn sinh vật bơi ngang, dùng lại hình Driftlife, chỉ sáng hơn nền một chút, mờ hẳn khi ở gần con thật.
+
 ### 4.5 Phạm vi áp dụng
 
 - Áp cho The Wake và map nhánh. Trạm và cảng không có lớp sâu (`UseDeepLayersInActiveStation = FALSE`, PROTOTYPE).
@@ -207,3 +232,4 @@ GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, 
 |---|---|---|
 | 2026-12-20 | Lead chốt hệ thống lớp sâu, luật nằm rải ở map, combat, kỹ thuật | `demo-gameplay/de-xuat-he-thong-lop-sau.md` |
 | 2026-12-23 | Gom thành một GDD. Thêm bảo vệ hazard, cứu đồng đội, objective khi bị L0 che. Thêm nhãn và tham số từ Master Config | D-MAP-01 |
+| 2026-12-24 | Đợt 26: vật trôi và dập dềnh, danh sách vật đứng yên, bóng đàn ở L2 và L3 (4.4b) | `briefs/dot26-song-dong.md`, số ở `config/chuong-1` |

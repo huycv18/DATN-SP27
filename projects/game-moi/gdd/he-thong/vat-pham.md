@@ -155,6 +155,23 @@ Stasis dùng lại được không giới hạn số lần (D-EXP-28). Hành vi 
 
 **E6. Chìa.** Bộ kích nguồn (TOL-401) mở cửa khóa nguồn trong Station Cinder. Máy cắt thân tàu (TOL-402, Sau MVP) mở vách vào Cradle Interior. Chìa là mở khóa chung, không chiếm ô Toolbelt, không cần mang theo (REFERENCE).
 
+#### Giật lùi khi bắn
+
+Ngoài không gian không có chỗ tựa chân, bắn là bị đẩy ngược lại. Mỗi súng một lực. Nguồn số: `config/chuong-1/RecoilProfile.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh).
+
+| Mỗi phát | Plasma Tether | Stasis Gun | Plasma Rifle |
+|---|---|---|---|
+| Người lùi ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,10 u (1,55 u/s) |
+| Súng thụt về rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,10 u trong 0,10 giây |
+| Thân ngả ra sau | 6 độ trong 0,2 giây | 16 độ trong 0,4 giây | 9 độ trong 0,16 giây |
+| Rung màn hình | Không | 5 px trong 0,12 giây | 2 px trong 0,06 giây |
+
+- Người lùi là thật, có trong mô phỏng. Đang giữ phím bay thì lực đẩy còn một nửa. Đang Dash thì không lùi.
+- Chặn ở vách như mọi chuyển động khác. Lùi sẽ đưa người vào sát hazard dưới 0,3 u thì bỏ phần lùi, giữ các lớp còn lại.
+- Không làm lệch hướng ngắm, không ngắt thao tác, không tốn Oxy.
+- Plasma Tether đang giữ luồng thì không giật theo nhịp. Khoan và cắt không lùi, chỉ rung tay.
+- Bật Giảm chuyển động: tắt rung màn hình, giữ người lùi và súng thụt.
+
 ### 2.5 Công thức và Xưởng
 
 **C1. Chế tức thời (K35, D-ST-03. LOCKED).** Tinh chế, chế trang bị và nâng cấp ở Xưởng xong ngay khi xác nhận, làm hàng loạt được (trừ trang bị, nâng cấp, sửa khoang). Không có hàng đợi và không chờ qua ngày. Giao dịch nguyên tử: host trừ đủ nguyên liệu rồi trả kết quả đúng một lần, thiếu một món thì không trừ gì.
@@ -675,3 +692,4 @@ Nghiệm thu (đạt hoặc không):
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | Ghi cỡ hình bảy điểm khai thác chương 1 | GDM duyệt concept vật phẩm 24/12, đo chồng hình trên chunk Xác lớn | GDM |
 | 2026-12-24 | Ba hòm SLV-104, 111, 112 nhỏ lại còn 0,8, 0,75 và 1,1 u | Đồ vật phải đúng tỉ lệ với người (Lead), bảng `ban-giao/art/ti-le-do-vat.md` | GDM |
+| 2026-12-24 | Đợt 26: giật lùi khi bắn, mỗi súng một lực (2.4). Số PROTOTYPE | Lead chơi bản web | gd-tech |
