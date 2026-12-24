@@ -520,7 +520,7 @@ Bảng phím là một khối dùng chung với Cài đặt, nhóm Điều khi�
 
 ## U2.17 Tạm dừng (UI-50), Cài đặt (UI-51)
 
-**Tạm dừng.** Vào để quay lại chơi hoặc rời đi. Cột trái x 120-540, y 260-760, cảnh sau tối 60%: Tiếp tục (focus), Sổ tay, Cài đặt, Về màn mở đầu. Mục đang chọn tô như Home. Esc hoặc Start đóng.
+**Tạm dừng.** Vào để quay lại chơi hoặc rời đi. Lead chốt ngày 2026-12-25: cột nút ở giữa màn, không để sang trái. Mẫu `mau-tam-dung-v2.jpg`. Cảnh đang chơi phủ tối, ẩn hết HUD, không có dòng nhiệm vụ (HUD đã có). Tiêu đề "Tạm dừng" giữa màn, tâm y 307. Nút cùng kiểu và cùng bề ngang Home (560, x 680-1240): Tiếp tục cao 92 (y 387-479, focus, cam), Sổ tay, Cài đặt, Về màn mở đầu cao 68, cách nhau 14. Thanh đáy giữa: Lên, Xuống "Chọn", Enter "Vào", Esc "Tiếp tục". Esc hoặc Start đóng. Chơi từ 2 người: thêm "Mời bạn" sau Sổ tay và dòng "Thời gian vẫn chạy" dưới nút cuối, cùng ở giữa.
 
 **Cài đặt.** K4. Lead duyệt mẫu `mau-cai-dat-v2.jpg` ngày 2026-12-25. Mở từ Home nền là tranh Home, mở từ Tạm dừng nền là cảnh đang chơi, đều phủ tối 80%. Tọa độ đo từ mẫu.
 
