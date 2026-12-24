@@ -1,17 +1,13 @@
 """Ghép hai tờ Scrapmaw, 1920x1080. python -X utf8 dung_scrapmaw.py [pha_1 pha_2]  ->  scrapmaw-pha-1.png, scrapmaw-pha-2.png
 Vệt hướng, tia điện, chớp xám, tia nảy, viền nhặt vẽ bằng code."""
 import sys
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from dung import ART, DO, LAM, MO, MUC, NEN, PX, T, co, cung, f, loang, tach, ve3, vet_huong, vien
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from nguoi_moi import ngoai                                                                              # noqa: E402
 HO = (255, 184, 64)      # hổ phách của lõi phòng
-
-
-def viet():
-    """Như viet() ở ../dung.py: bỏ nền và khe tay chống hông."""
-    im = Image.open(ART / "C/05-nhan-vat/style-citizen-sleeper/viet-ngoai-d5-mau.png").convert("RGBA")
-    for p in ((0, 0), (350, 610)): ImageDraw.floodfill(im, p, (0, 0, 0, 0), thresh=16)
-    a = im.getchannel("A").filter(ImageFilter.MinFilter(3)); im.putalpha(a); return im.crop(a.getbbox())
 
 
 def o_cat(im, hop, nho=60):
@@ -93,7 +89,7 @@ def to_boss(tep, ten, phu, cot, cd, so, kin, ghi):
         if i: d.line((x0, 116, x0, 564), fill="#CFCCC6", width=2)
     for x, t in ((40, f"So cỡ với Việt, {so[2]} px mỗi u" + (", cỡ thật trong game" if so[2] == PX else "")), (890, kin[2]), (1330, "Tô đen, cùng tỉ lệ")): d.text((x, 580), t, font=f(18, True), fill=MUC)
     # ô so cỡ, mặt Việt phóng to trong vòng tròn
-    o = san(820, 424, so[2]); v = viet(); u = so[2]; p = vien(co(so[0], cd * u), 1, (216, 226, 245)); x, y = round(560 - so[3][0] * p.width), round(212 - so[3][1] * p.height); o.alpha_composite(p.crop((max(0, -x), max(0, -y), p.width, p.height)), (max(0, x), max(0, y))); q = vien(co(v, u / v.height), 1, (216, 226, 245)); o.alpha_composite(q, (150 - q.width // 2, 352 - u))
+    o = san(820, 424, so[2]); v = ngoai("viet"); u = so[2]; p = vien(co(so[0], cd * u), 1, (216, 226, 245)); x, y = round(560 - so[3][0] * p.width), round(212 - so[3][1] * p.height); o.alpha_composite(p.crop((max(0, -x), max(0, -y), p.width, p.height)), (max(0, x), max(0, y))); q = vien(co(v, u / v.height), 1, (216, 226, 245)); o.alpha_composite(q, (150 - q.width // 2, 352 - u))
     m = co(v, 470 / v.height); g = Image.new("RGBA", (190, 190), (44, 42, 78)); g.alpha_composite(m.crop((m.width // 2 - 95, 0, m.width // 2 + 95, 190)).copy(), (0, 14)); mk = Image.new("L", (570, 570)); ImageDraw.Draw(mk).ellipse((6, 6, 564, 564), fill=255); mk = mk.resize((190, 190), Image.LANCZOS)
     e = ImageDraw.Draw(o); e.line((150, 348 - u, 135, 206), fill="#F3EFE6", width=2); o.paste(g, (30, 18), mk); e.ellipse((30, 18, 220, 208), outline="#F3EFE6", width=3); e.text((150, 362), "Việt, 1 u", font=f(17, True), fill="#F3EFE6", anchor="ma"); e.text((804, 392), so[1], font=f(17, True), fill="#F3EFE6", anchor="ra", stroke_width=3, stroke_fill="#1E2345"); to.alpha_composite(o, (40, 610))
     # ô bắn không ăn

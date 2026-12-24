@@ -13,7 +13,7 @@ Trạng thái: GDM duyệt 2026-12-24. Bản 1 giữ nguyên bên dưới để 
 | `so-sanh-v2.png` | Hai cảnh cạnh nhau | 0 |
 
 - Khung cắt vào khoảng 12% so với bản 1 để đúng cỡ trong game, 108 px mỗi u. Tường và lối đi lệch bản 1 0,00 u.
-- Việt 108 px, Niamh 86 px, mặc đồ trong trạm, nhìn xiên 45 độ. Cắt từ `../tram/gen/nguoi-tram-a-1.png`, cùng chỗ đứng ở hai cảnh, bóng mềm dưới chân, không còn viền sáng quanh đầu.
+- Việt 108 px, Niamh 102 px, mặc đồ trong trạm bản 2, góc 3/4 (ART-64). Lấy qua `../nguoi_moi.py`, cùng chỗ đứng ở hai cảnh, bóng mềm dưới chân, không còn viền sáng quanh đầu.
 - Đỉnh tường và buồng tắt hạ sáng bằng code để người sáng hơn cấu trúc.
 - Ở SF3, bản 1 vẽ cốc, chăn, chậu cây, thùng và xe đồ quá to so với người. Bản 2 bỏ cốc và chăn, thu nhỏ các món còn lại.
 - Hai buồng tắt và mép một buồng mở trong khung khớp cả lúc chơi một người và hai người.

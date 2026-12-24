@@ -7,11 +7,11 @@ from PIL import Image
 
 from lap import CAO, GOC, HERE, RONG, TRUC, Y0, lap, than
 
-GIU = {"viet": {"truoc": {"mặt": (400, 72, 460, 128), "ký hiệu": (411, 148, 451, 178)},
-                "ba-phan-tu": {"mặt": (850, 72, 905, 128), "ký hiệu": (868, 148, 908, 178)}},
-       "niamh": {"truoc": {"mặt": (410, 74, 455, 120), "ký hiệu": (422, 141, 445, 162)},
-                 "ba-phan-tu": {"mặt": (848, 74, 885, 120), "ký hiệu": (860, 139, 883, 161)}}}
-CAO_GAME = {"viet": 108, "niamh": 86}
+GIU = {"viet": {"truoc": {"mặt": (412, 72, 450, 118), "ký hiệu": (420, 140, 452, 166)},
+                "ba-phan-tu": {"mặt": (855, 74, 902, 118), "ký hiệu": (885, 140, 914, 166)}},
+       "niamh": {"truoc": {"mặt": (410, 72, 450, 118), "ký hiệu": (421, 131, 441, 150)},
+                 "ba-phan-tu": {"mặt": (835, 72, 875, 118), "ký hiệu": (853, 131, 871, 150)}}}
+CAO_GAME = {"viet": 108, "niamh": 102}  # Niamh 0,94 u
 
 
 def a(im):
@@ -19,15 +19,9 @@ def a(im):
 
 
 def main(ai):
-    to = np.asarray(Image.open(HERE.parent / "nhan-vat/ref" / f"turnaround-{ai}-chua-voi.png").convert("RGB"), int)
-    for g, x in GOC.items():  # đặt lại lên nền xám rồi so với chính tờ đã duyệt, trừ ba dòng kẻ phụ của tờ
-        r = lap(ai, g, voi0=False)
-        nen = Image.new("RGBA", r.size, (230, 230, 230, 255))
-        o = to[Y0:Y0 + CAO, x:x + RONG]
-        ke = np.abs(o - (196, 198, 206)).max(2) < 1.5
-        lech = np.abs(a(Image.alpha_composite(nen, r))[..., :3] - o).max(2)
-        lech[ke] = 0
-        print(f"bậc 0 tắt vòi, {g:11} lệch tối đa {lech.max()} trên 255, {(lech > 2).sum()} điểm ảnh lệch quá 2")
+    for g in GOC:  # cùng chiều cao, cùng đường chân ở bốn góc
+        y = np.flatnonzero((a(than(ai)[g])[..., 3] > 128).any(1))
+        assert abs(y[0] + Y0 - 62) <= 1 and abs(y[-1] + 1 + Y0 - 517) <= 1, (g, y[0] + Y0, y[-1] + 1 + Y0)
     for g, o in GIU[ai].items():
         goc = a(than(ai)[g])
         for r in range(5):

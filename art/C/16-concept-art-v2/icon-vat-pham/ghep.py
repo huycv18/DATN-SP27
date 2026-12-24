@@ -4,13 +4,13 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from asset_gate import bleed  # noqa: E402
 
 H = Path(__file__).resolve().parent
-VIET = H.parents[1] / "05-nhan-vat" / "style-citizen-sleeper" / "viet-ngoai-d5-mau.png"
+sys.path.insert(0, str(H.parent))
+from nguoi_moi import ngoai  # noqa: E402
 NEN, KEM, MUC, MO, NAVY = "#E4E2DE", "#F3EFE6", "#24304F", "#5E6786", "#24304F"
 # bậc -> (tên, màu phụ, số chevron, 0 là vương miện). Sao để dành cho phẩm cấp mẫu sống
 HIEM = {1: ("Thường", "#AEB6CC", 1), 2: ("Ít gặp", "#4FA8E0", 2), 3: ("Hiếm", "#9A62DC", 3), 4: ("Đặc biệt", "#3FCFB0", 0)}
@@ -191,13 +191,7 @@ luu(to, "to-k19-quy-tac-1920x1080.png")
 
 # Tờ 3: vật kể chuyện và Recall Beacon
 def viet(cao):
-    a = np.array(Image.open(VIET).convert("RGBA"))
-    nhan, n = ndimage.label(np.abs(a[..., :3].astype(int) - a[4, 4, :3].astype(int)).max(-1) <= 7)
-    co = np.bincount(nhan.ravel())
-    mep = set(np.unique(np.r_[nhan[0], nhan[-1], nhan[:, 0], nhan[:, -1]]))
-    a[..., 3][np.isin(nhan, [i for i in range(1, n + 1) if i in mep or co[i] > 600])] = 0
-    im = Image.fromarray(a)
-    im = im.crop(im.getbbox(alpha_only=True))
+    im = ngoai("viet")
     return im.resize((round(im.width * cao / im.height), cao), Image.LANCZOS)
 
 
@@ -222,9 +216,9 @@ d.text((x + 20, 100), "Recall Beacon", font=chu(22, True), fill=MUC)
 d.text((x + 20, 132), "Lối về từ khu Giữa và Xa. Ngoài vành đai đổi chỗ mỗi chuyến, trong Cinder đứng cố định", font=chu(16), fill=MO)
 v = viet(420)
 b = vua(mo("gp_recall_beacon"), 480, 630)
-to.alpha_composite(v, (x + 40, 830 - v.height))
+to.alpha_composite(v, (x + 160 - v.width // 2, 830 - v.height))
 to.alpha_composite(b, (x + 730 - b.width, 840 - b.height))
-d.text((x + 40 + v.width // 2, 836), "Việt, mốc so cỡ", font=chu(16), fill=MO, anchor="ma")
+d.text((x + 160, 836), "Việt, mốc so cỡ", font=chu(16), fill=MO, anchor="ma")
 
 d.rounded_rectangle((24, 878, 1896, 1056), 16, fill=KEM)
 d.text((48, 894), "Dấu manh mối", font=chu(24, True), fill=MUC)
@@ -359,9 +353,9 @@ to.alpha_composite(canh_game.crop((24, 560, 1896, 860)), (24, 80))
 x = 60
 for ten, nhan, u, dung in KT:
     if ten == "slv101_manh_vo_troi":
-        to.alpha_composite(v, (x, 230 - 54))
-        d.text((x + v.width // 2, 352), "Việt", font=chu(16, True), fill=KEM, anchor="ma", stroke_width=4, stroke_fill="#141B30")
-        x += v.width + 60
+        to.alpha_composite(v, (x + 31 - v.width // 2, 230 - 54))
+        d.text((x + 31, 352), "Việt", font=chu(16, True), fill=KEM, anchor="ma", stroke_width=4, stroke_fill="#141B30")
+        x += 62 + 60  # 62 là bề ngang Việt bản trước, giữ để bảy vật không xê dịch
     m = that(ten, u)
     w = round(u * 108)
     to.alpha_composite(m, (x + w // 2 - m.width // 2, 230 - m.height // 2))

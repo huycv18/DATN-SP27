@@ -1,33 +1,67 @@
 """Tờ thao tác co-op 1920x1080 (ART-49) và PNG nền trong từng dáng ở dang/. Chạy: python -X utf8 ghep_op.py"""
+import importlib.util
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-from ghep_bay import CAM, DA, HONG, cam, da_sang, font, hong, keo, mat_xam, nap
-from voi import gan
+from ghep_bay import font
 from ve_co_op import GOC, VONG, buong_troi, cong, day_keo, huong, ong
 
-sys.path.insert(0, str(GOC / "driftlife/trang-thai"))
+sys.path[:0] = [str(GOC / "driftlife/trang-thai"), str(GOC / "map-ngoai")]
 from dung import luong  # noqa: E402  luồng Tether của tờ sinh vật, dùng nguyên
+from nguoi_xien import keo_nhan  # noqa: E402
 
 NEN, CHU, MO, KE = (24, 28, 72), (240, 238, 232), (168, 172, 200), (72, 78, 128)
 TEN = ("keo", "chia", "ngat")
 DAY, TAM, ONG = 3, 1.5, 1.45  # u: dây kéo, tầm chia Oxy, chiều dài ống (luôn dưới tầm)
-# px ảnh nguồn của mỗi người ứng với 1 u, đo ở dáng lơ lửng đã duyệt (Việt 480 px là 1,0 u, Niamh 494 px là 0,80 u)
-PXU = {"viet": 480, "niamh": 494 / .8}
-# mỗi dáng: tỉ lệ mũ so với dáng cùng kiểu đã duyệt, điểm nối (nắm tay, hộp ngực, hông ba lô), ô mặt; nap: mảng nắp ba lô AI để trắng
-NGUON = {
-    "viet": dict(ti=(.658, .7625, .72), noi=((112, 434), (1246, 352), (1664, 300)),
-                 kinh=(1913, 221, 62, 68), mat=[(470, 165, 610, 300), (1125, 105, 1240, 215), (1850, 150, 1980, 250)], trong=[],
-                 nap=[[(413, 89), (447, 77), (472, 69), (495, 65), (512, 66), (532, 75), (547, 86), (558, 101), (526, 112), (490, 127), (459, 140), (451, 122), (437, 104), (425, 95)],
-                      [(1075, 47), (1105, 36), (1122, 30), (1140, 29), (1160, 34), (1177, 44), (1190, 54), (1197, 64), (1167, 75), (1142, 86), (1114, 97), (1109, 84), (1097, 65), (1085, 54)],
-                      [(1772, 85), (1795, 76), (1820, 67), (1842, 63), (1862, 65), (1880, 71), (1897, 87), (1908, 104), (1882, 113), (1852, 125), (1821, 140), (1815, 122), (1802, 105), (1787, 91)]]),
-    "niamh": dict(ti=(.71, .71, .71), noi=((222, 400), (1206, 286), (1692, 268)),
-                  kinh=(1900, 177, 62, 65), mat=[(545, 115, 665, 240), (1100, 75, 1212, 185), (1845, 120, 1955, 235)], nap=[],
-                  trong=[(602, 187, 620, 198), (634, 179, 645, 189), (1148, 133, 1167, 146), (1180, 122, 1192, 135), (1884, 170, 1902, 184), (1918, 165, 1932, 178)]),
-}
+# px ảnh nguồn ứng với 1 u, đo ở dáng đưa tay (Việt 733 px là 1,0 u, Niamh 740 px là 0,94 u)
+PXU = {"viet": 733, "niamh": 740 / .94}
+# điểm nối của ba dáng (nắm tay, hộp ngực, hông ba lô), mặt kính dáng Ngạt, gốc và góc khí đẩy của dáng kéo
+NGUON = {"viet": dict(noi=((76, 506), (1004, 414), (1351, 300)), kinh=(1549, 217, 64, 69), khi=(196, 306, 62)),
+         "niamh": dict(noi=((134, 482), (1062, 386), (1384, 332)), kinh=(1588, 236, 70, 76), khi=(272, 352, 62))}
+
+
+def khi_day():
+    """Luồng khí đẩy của dáng bay chính thức (vanh-dai/dung.py)."""
+    q = importlib.util.spec_from_file_location("vanh_dai", GOC / "vanh-dai/dung.py")
+    m = importlib.util.module_from_spec(q)
+    q.loader.exec_module(m)
+    return m.khi_day()
+
+
+# mặt kính trên gen/lao-ngoai-v2-1.png: tâm, bán trục, góc nghiêng
+KINH_LAO = {"viet": (491, 244, 80, 90, -14), "niamh": (1477, 238, 80, 90, -14)}
+
+
+def mat_lao(im, ai):
+    """Dáng lao tới: thay phần trong kính bằng lượt đã sửa cho nhìn theo hướng bay, lưu hình rời chưa có dây và khí đẩy."""
+    x0, y0 = 20 + 890 * (ai == "niamh"), 118  # chỗ đặt trên khung-lao-ngoai.png
+    moi = Image.open("gen/lao-ngoai-v2-1.png").convert("RGB")
+    cx, cy, rx, ry, goc = KINH_LAO[ai]
+    m = Image.new("L", moi.size)
+    ImageDraw.Draw(m).ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=255)
+    o = (x0, y0, x0 + im.width, y0 + im.height)
+    m = np.asarray(m.rotate(goc, center=(cx, cy)).filter(ImageFilter.GaussianBlur(1.5)).crop(o), float)[..., None] / 255
+    a, b = np.asarray(im, float).copy(), np.asarray(moi.crop(o), float).copy()
+    vien = (m[..., 0] > .02) & (m[..., 0] < .6)
+    print(ai, "lệch ở viền kính", np.abs(a[..., :3] - b)[vien].mean().round(1))
+    a[..., :3] = a[..., :3] * (1 - m) + b * m
+    im = Image.fromarray(a.round().astype("uint8"))
+    im.crop(im.getchannel("A").point(lambda v: 255 * (v > 20)).getbbox()).save(f"dang/{ai}-lao-ngoai-v2.png")
+    return im
+
+
+def them_khi(im, khi, x, y, goc, pxu):
+    """Đặt khí đẩy sau thân, miệng vòi ở (x, y), nghiêng `goc` độ sang trái. Cỡ theo dáng bay: dài 0,32 u."""
+    k = khi.resize((round(khi.width * .32 * pxu / khi.height), round(.32 * pxu)), Image.LANCZOS)
+    t = Image.new("RGBA", (im.width * 2, im.height * 2))
+    t.alpha_composite(k, (im.width - k.width // 2, im.height))
+    t = t.rotate(-goc, Image.BICUBIC, center=(im.width, im.height))
+    ra = Image.new("RGBA", im.size)
+    ra.paste(t, (round(x) - im.width, round(y) - im.height))
+    return Image.alpha_composite(ra, im)
 
 
 def suong(a, kinh):
@@ -36,35 +70,34 @@ def suong(a, kinh):
     y, x = np.mgrid[:a.shape[0], :a.shape[1]]
     r = np.hypot((x - cx) / rx, (y - cy) / ry)
     muot = lambda v: (t := np.clip(v, 0, 1)) * t * (3 - 2 * t)
-    w = np.maximum(.66 * muot(((y - cy) / ry + .2) / .75), .6 * muot((r - .62) / .38) * muot(((y - cy) / ry + .75) / .5))
+    w = np.maximum(.5 * muot(((y - cy) / ry + .2) / .75), .6 * muot((r - .62) / .38) * muot(((y - cy) / ry + .75) / .5))
     w = (w * np.clip((.97 - r) / .03, 0, 1))[..., None]
     a[..., :3] = a[..., :3] * (1 - w) + np.array((190, 208, 232)) * w
 
 
-def tach(ai):
+def tach(ai, khi):
     """{tên dáng: (ảnh RGBA, điểm nối trong ảnh, px mỗi u)}, trái sang phải trong ảnh nguồn."""
     g = NGUON[ai]
-    a = np.asarray(Image.open(f"gen/op-{ai}-a-1.png").convert("RGBA"), float).copy()
-    mau, loc = (CAM, cam) if ai == "viet" else (HONG, hong)
-    nap(a, g["nap"], mau)
-    mat_xam(a, g["trong"])
-    a[..., :3] = keo(a[..., :3], loc(a[..., :3]) & (a[..., 3] > 200), mau)
-    da_sang(a, g["mat"], DA[ai])
+    a = np.asarray(Image.open(f"gen/op-{ai}-v2a-1.png").convert("RGBA"), float).copy()
+    keo_nhan(a, ai)
     suong(a, g["kinh"])
-    nhan, n = ndimage.label(a[..., 3] > 60)
+    nhan, n = ndimage.label(a[..., 3] > 128)
     hop = ndimage.find_objects(nhan)
     to = np.argsort(ndimage.sum_labels(np.ones_like(nhan), nhan, range(1, n + 1)))[::-1][:3] + 1
     ra = {}
-    for ten, i, ti, (nx, ny) in zip(TEN, sorted(to, key=lambda i: hop[i - 1][1].start), g["ti"], g["noi"]):
+    for ten, i, (nx, ny) in zip(TEN, sorted(to, key=lambda i: hop[i - 1][1].start), g["noi"]):
         b = a.copy()
-        b[..., 3] *= ndimage.binary_dilation(nhan == i)
+        b[..., 3] *= ndimage.binary_dilation(nhan == i, iterations=2)
         y, x = hop[i - 1]
-        o = (x.start - 2, y.start - 2)
-        im = Image.fromarray(b.round().astype("uint8")).crop((*o, x.stop + 2, y.stop + 2))
-        dang = f"{ai}-op-{ten}"
-        gan(im, dang, PXU[ai] / ti).save(f"dang/{dang}.png")
-        im = gan(im, dang, PXU[ai] / ti, lua=ten == "keo")  # đang đẩy để kéo
-        ra[ten] = im, np.array((nx - o[0], ny - o[1]), float), PXU[ai] / ti
+        o = (x.start - (130 if ten == "keo" else 3), y.start - 3)  # dáng kéo chừa chỗ cho khí đẩy
+        im = Image.fromarray(b.round().astype("uint8")).crop((*o, x.stop + 3, y.stop + 3))
+        if ten == "keo":
+            im = mat_lao(im, ai)
+        im.save(f"dang/{ai}-op-{ten}.png")
+        if ten == "keo":
+            kx, ky, goc = g["khi"]
+            im = them_khi(im, khi, kx - o[0], ky - o[1], goc, PXU[ai])
+        ra[ten] = im, np.array((nx - o[0], ny - o[1]), float), PXU[ai]
     return ra
 
 
@@ -93,9 +126,9 @@ def keo_buong(to, goc, U, nguoi):
 def chia(to, cho, nhan, x, y, U, cach=TAM):
     """Người cho bên trái có tâm thân ở (x, y), người Ngạt bên phải cách `cach` u, ống dài ONG u. Trả hai hoành độ tâm thân."""
     x2 = x + cach * U
-    # đo trên ảnh: hộp ngực người cho lệch phải tâm thân 0,127 u, hông ba lô người Ngạt lệch trái 0,124 u
-    p, _ = dat(to, cho, U, noi=(x + .127 * U, y))
-    q, _ = dat(to, nhan, U, noi=(x2 - .124 * U, y - .02 * U))
+    # đo trên ảnh: hộp ngực người cho lệch phải tâm thân 0,10 u, hông ba lô người Ngạt lệch trái 0,18 u
+    p, _ = dat(to, cho, U, noi=(x + .10 * U, y))
+    q, _ = dat(to, nhan, U, noi=(x2 - .18 * U, y - .02 * U))
     dai = ong(to, cong(p, q, ONG * U), U)
     assert dai <= TAM, dai
     return x, x2
@@ -109,7 +142,8 @@ def vach(d, x0, x1, y, chu):
 
 
 def main():
-    v, n = tach("viet"), tach("niamh")
+    khi = khi_day()
+    v, n = tach("viet", khi), tach("niamh", khi)
     to = Image.new("RGBA", (1920, 1080), (*NEN, 255))
     troi = Image.open("../vanh-dai/canh-v1-1.png").convert("RGB").crop((0, 330, 690, 592))
     for x in range(0, 1920, 690):
@@ -117,7 +151,7 @@ def main():
             to.paste(troi.crop((0, 0, 690, 170)), (x, y))
     d = ImageDraw.Draw(to)
     d.text((32, 20), "Thao tác co-op", font=font(36), fill=CHU)
-    d.text((1888, 32), "Ảnh AI, concept, GDM duyệt 2026-12-24", font=font(16, False), fill=MO, anchor="ra")
+    d.text((1888, 32), "Ảnh AI, concept, chưa duyệt", font=font(16, False), fill=MO, anchor="ra")
 
     U = 136
     keo_buong(to, (20, 362), U, [(v["keo"], "giua", 45)])
@@ -129,15 +163,12 @@ def main():
 
     d.line((1350, 80, 1350, 618), fill=KE, width=2)
     chu(1374, 72, "Ngạt", "Còn tỉnh, còn bơi được, còn cứu được")
-    dat(to, n["ngat"], 225, tam=(1455, 232))
-    dat(to, v["ngat"], 225, tam=(1640, 232))
-    im = Image.open("dang/niamh-bay-5.png")
-    dat(to, (im, np.zeros(2), PXU["niamh"]), 160, tam=(1822, 222))
-    d.text((1822, 300), "Ngất, để so", font=font(17, False), fill=MO, anchor="ma")
+    dat(to, n["ngat"], 225, tam=(1500, 236))
+    dat(to, v["ngat"], 225, tam=(1735, 236))
     d.line((1374, 342, 1890, 342), fill=KE, width=2)
     chu(1374, 350, "Chia Oxy", "Ống mềm nối hai bộ đồ, vệt sáng chạy về người nhận (đề xuất)")
-    a, b = chia(to, v["chia"], n["ngat"], 1475, 506, 185)
-    vach(d, a, b, 604, "1,5 u")
+    a, b = chia(to, v["chia"], n["ngat"], 1475, 500, 185)
+    vach(d, a, b, 611, "1,5 u")
 
     T = 108
     d.text((32, 654), "Cỡ thật trong game: 108 px mỗi u", font=font(20), fill=CHU)
@@ -161,7 +192,7 @@ def main():
             luong(to, p, q, .5)
         nho(1610 + TAM * T / 2, y + 26, ten)
     d.text((32, 1054), "Ai cũng làm được mọi thao tác", font=font(17), fill=CHU)
-    d.text((1888, 1057), "Buồng, dây, ống, vòi đẩy bậc 0, lửa đẩy và luồng Tether ghép bằng code. Lửa chỉ có khi đang kéo.", font=font(14, False), fill=MO, anchor="ra")
+    d.text((1888, 1057), "Buồng, dây, ống, khí đẩy và luồng Tether ghép bằng code. Khí đẩy chỉ có khi đang kéo.", font=font(14, False), fill=MO, anchor="ra")
     to.convert("RGB").save("thao-tac-co-op.png")
 
 

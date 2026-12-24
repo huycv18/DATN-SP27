@@ -1,4 +1,4 @@
-"""Bốn góc đồ ngoài đã duyệt thành RGBA, cắt thẳng từ tờ turnaround (nền phẳng #E6E6E6, ba dòng kẻ phụ) nên giữ đúng từng điểm ảnh."""
+"""Bốn góc đồ ngoài bản mới (ART-64) thành RGBA, cắt từ nhan-vat/chinh/gen (chỉ đọc), đưa về hệ tọa độ của tờ turnaround cũ: cao 455 px, đường chân y 517."""
 import sys
 from pathlib import Path
 
@@ -12,24 +12,29 @@ GOC = {"truoc": 300, "ba-phan-tu": 720, "nghieng": 1140, "sau": 1560}  # x trái
 Y0, RONG, CAO = 55, 260, 465
 
 
+# ảnh nguồn, khung cắt từng góc, và x của trục thân (giữa hai bàn chân) trên tờ. Nguồn 1774 x 887 và 1536 x 1024
+NGUON = {
+    "viet": ("viet-ngoai-xoay3-1.png", {"truoc": (10, 440, 431), "ba-phan-tu": (455, 855, 874), "nghieng": (925, 1230, 1300), "sau": (1300, 1750, 1692)}),
+    "niamh": ("niamh-ngoai-xoay-v3-3.png", {"truoc": (30, 340, 433), "ba-phan-tu": (420, 700, 866), "nghieng": (805, 1030, 1290), "sau": (1150, 1460, 1691)}),
+}
+
+
 def bon_goc(ai):
-    to = np.asarray(Image.open(HERE.parent / "nhan-vat/ref" / f"turnaround-{ai}-chua-voi.png").convert("RGB"), float)
+    sys.path.insert(0, str(HERE.parents[1] / "17-demo-web"))
+    import nguoi_eva
+    ten, goc = NGUON[ai]
     ra = {}
-    for ten, x in GOC.items():
-        a = to[Y0:Y0 + CAO, x:x + RONG]
-        ke = np.abs(a - (196, 198, 206)).max(2) < 1.5  # dòng kẻ phụ
-        ke &= ke[:, :3].all(1)[:, None]
-        nen = (np.abs(a - NEN).max(2) < 2) | ke
-        n, k = ndimage.label(nen)
-        lon = np.bincount(n.ravel(), minlength=k + 1) > 12  # bỏ hạt giấy trùng màu nền trong thân
-        lon[0] = False
-        nen = lon[n]
-        duc = np.ones(nen.shape)
-        mep = ~nen & ndimage.binary_dilation(nen, iterations=2)
-        duc[mep] = np.clip(np.abs(a - NEN).max(2)[mep] / 150, .05, 1)
-        duc[nen] = 0
-        mau = np.clip((a - NEN * (1 - duc[..., None])) / np.maximum(duc, .05)[..., None], 0, 255)
-        ra[ten] = Image.fromarray(np.dstack([mau, duc * 255]).round().astype("uint8"), "RGBA")
+    for g, (x0, x1, truc) in goc.items():
+        im = Image.open(nguoi_eva.GEN / ten)
+        p = Image.fromarray(nguoi_eva._tach(ten, (x0, 20, x1, im.height - 15))[1])
+        o = p.getchannel("A").point(lambda v: 255 * (v > 100)).getbbox()
+        d = np.flatnonzero((np.asarray(p)[round(o[3] - .06 * (o[3] - o[1])):o[3], :, 3] > 100).any(0))
+        k = 455 / (o[3] - o[1])
+        tam = (d[0] + d[-1]) / 2
+        to = Image.new("RGBa", (p.width + 2000, p.height + 2000))
+        to.paste(p.convert("RGBa"), (1000, 1000))
+        x, y = 1000 + tam - (truc - GOC[g]) / k, 1000 + o[1] - (62 - Y0) / k
+        ra[g] = to.resize((RONG, CAO), Image.LANCZOS, box=(x, y, x + RONG / k, y + CAO / k)).convert("RGBA")
     return ra
 
 

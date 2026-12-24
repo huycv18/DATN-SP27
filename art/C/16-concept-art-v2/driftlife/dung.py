@@ -6,9 +6,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 D = Path(__file__).resolve().parent
 ART = D.parents[2]
-sys.path[:0] = [str(ART / "C/15-style-citizen-sleeper/quai"), str(D)]
+sys.path[:0] = [str(ART / "C/15-style-citizen-sleeper/quai"), str(D), str(D.parent)]
 from dung import CON, co, dan, den, lech_hue, sach, vua  # noqa: E402
 from mau_krill import sang  # noqa: E402
+from nguoi_moi import ngoai  # noqa: E402
 
 # Arc Eel 138 px của tờ cũ cho thân dài khoảng 2,5 u. Brief ghi 2,0 u nên thu còn 112 px
 CON["arc-eel"] = (*CON["arc-eel"][:2], 112)
@@ -21,12 +22,7 @@ def f(n, b=False):
 
 
 def viet():
-    im = Image.open(ART / "C/05-nhan-vat/style-citizen-sleeper/viet-ngoai-d5-mau.png").convert("RGBA")
-    for p in ((0, 0), (350, 610)):  # nền ngoài và khe tay chống hông
-        ImageDraw.floodfill(im, p, (0, 0, 0, 0), thresh=16)
-    a = im.getchannel("A").filter(ImageFilter.MinFilter(3))
-    im.putalpha(a)
-    return im.crop(a.getbbox())
+    return ngoai("viet")
 
 
 def vien_sang(im, n=3):

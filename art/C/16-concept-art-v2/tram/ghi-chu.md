@@ -61,7 +61,7 @@ Trạng thái: tờ 04 bản 3 và tờ 06 GDM duyệt 2026-12-24. Tờ 05 chưa
 | `06-cang.png` | KH07 sau khi sửa, 2560x1600, mọi hình ở 108 px mỗi u. Ba dock chữ U, kẹp mở, đóng, kẹt, Fabricator nguội, nóng, quá nhiệt, ba máy tô đen | 2/4 (`gen/06-cang-a-1.png`, `gen/06-o-a-1.png`) |
 | `05-cat-mai-da-sua.png` | Ember cuối chương 1, sửa từ tờ 04 bản 3. KH04, KH05, KH06, KH07 chạy, đèn ấm. Cảng dùng đúng ba máy, quầy và ba dock của tờ 06. KH13 sáng 1 trong 5 phần. Ba buồng ngủ đông vẫn tắt. Khu hồi sức có hai buồng riêng của Ingrid và Linh, đang mở, không người, đèn kem. Vách KH02 vá kín | 4/4 (`gen/05-a-1.png` Xưởng, `gen/05-b-1.png` ba phòng kia, `gen/05-c-1.png` lấy lòng và nắp buồng mở, `gen/05-d-1.png` dock 2 và dock 3) |
 
-- Hai người mặc đồ trong trạm nhìn xiên 45 độ: `gen/nguoi-tram-a-1.png`, 1 lượt. Túi đùi của Việt vẽ đóng nắp, không có găng nhét dở như tờ đồ trong trạm.
+- Hai người mặc đồ trong trạm bản 2, góc 3/4, cắt từ tờ bốn góc qua `../nguoi_moi.py` (ART-64). Bản nhìn xiên 45 độ cũ ở `gen/nguoi-tram-a-1.png`, không dùng nữa.
 - Buồng tắt lấy từ `../cinder-trong/vat_buong.py`, lật gương. Buồng mở giữ đèn kem như tờ 2.
 - Đo bằng máy, ngưỡng 0,3 u: tờ 6 lệch khung tối đa 0,04 u (tám vật), tờ 4 bản 3 lệch bản 2 tối đa 0,03 u (bốn phòng).
 - Tờ 05 đo lệch tờ 04 bản 3: 0,00 u ở năm phòng (`ghep_05.py`). Ảnh sinh dựng vách bịt lối trung tâm sang Khoang neo, đã trả lại lối đi bằng code (`LOI_NEO`). Phần sáng của KH13 và ánh ấm hắt ra miệng cửa cũng làm bằng code.

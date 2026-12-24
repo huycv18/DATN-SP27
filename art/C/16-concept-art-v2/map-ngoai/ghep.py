@@ -89,8 +89,8 @@ def diu(im, U=0, k=.8):
     a = im.getchannel("A"); o = ImageChops.multiply(im.convert("RGB"), Image.new("RGB", im.size, tuple(round(255 * k * f) for f in (.96, .97, 1.06)))).convert("RGBA"); o.putalpha(a); return o
 
 def nguoi(ai):
-    """Dáng thử nhìn xiên 45 độ, chưa phải dáng chốt của đợt 4C."""
-    im = tach(D / "gen/nguoi-xien-v1-1.png", khe=60); g = im.width // 2
+    """Hai người đồ ngoài mới, nhìn xiên 45 độ (ART-64)."""
+    im = tach(D / "gen/nguoi-xien-v2.png", khe=60); g = im.width // 2
     return cat(im, (0, 0, g, im.height) if ai == "viet" else (g, 0, im.width, im.height))
 
 def chu(d, x, y, t, n=17, b=False, mau="#F3EFE6", neo="la", nen=TROI): d.text((x, y), t, font=F(n, b), fill=mau, anchor=neo, stroke_width=3 if nen else 0, stroke_fill=nen)
@@ -167,7 +167,7 @@ def bong_cinder(U):
     return m.to
 
 def ember():
-    m = May(24, (0, 36), (627, 674), (1920, 1080)); hai = [("viet", 3.2, 36.6, 1.0), ("niamh", 1.6, 34.4, .8)]; canh_ember(m, ng=hai, dai=(0, 96)); c = bong_cinder(24); m.dan(c, 1232, 100); to = m.to.convert("RGB"); d = ImageDraw.Draw(to)
+    m = May(24, (0, 36), (627, 674), (1920, 1080)); hai = [("viet", 3.2, 36.6, 1.0), ("niamh", 1.6, 34.4, .94)]; canh_ember(m, ng=hai, dai=(0, 96)); c = bong_cinder(24); m.dan(c, 1232, 100); to = m.to.convert("RGB"); d = ImageDraw.Draw(to)
     chu(d, 30, 18, "Ember Mooring", 32, True); chu(d, 30, 62, "Tranh ở 24 px mỗi u. Trong game 108 px mỗi u.", 17, mau="#B9B7D6")
     chu(d, 1892, 24, "Ảnh AI, concept. GDM duyệt 2026-12-24", 18, True, "#FFB98A", "ra")
     khung_o(to, bang_ember(520, 300), 24, 126, "Mặt bằng, đơn vị u")
@@ -175,7 +175,7 @@ def ember():
                           (21.7, 33, -1.2, "SLV-101", "ma"), MOTH + (.9, "Driftmoth", "ms"), (2.5, 22, 0, "Recovery Corridor, 6 u", "lm"), (12, 31, -3.6, "Sàn bến, lớp L2", "la")):
         X, Y = m.p(x, y, h); chu(d, X, Y, t, 16, True, "#DCD9F2", n)
     chu(d, 1232 + c.width / 2, 196, "Bóng Cinder, lớp L4", 16, True, "#DCD9F2", "ma")
-    o = May(108, (0, 36), (285, 238), (600, 540)); canh_ember(o, False, [("viet", 1.1, 36.3, 1.0), ("niamh", -1.5, 35.6, .8)], dai=(0, 96))
+    o = May(108, (0, 36), (285, 238), (600, 540)); canh_ember(o, False, [("viet", 1.1, 36.3, 1.0), ("niamh", -1.5, 35.6, .94)], dai=(0, 96))
     khung_o(to, o.to, 1296, 520, "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u")
     # màn 1920x1080, người chơi ở (0, 36) giữa màn, ô cắt từ px (1130, 0). Tâm bóng ở px (1350, 165), chừa góc trên phải cho Minimap (HUD-19)
     g = May(108, (0, 36), (960 - 1130, 540), (510, 350)); troi(g); c = bong_cinder(108); g.dan(c, 220 - c.width / 2, 165 - c.height / 2); q = ImageDraw.Draw(g.to)
@@ -188,7 +188,7 @@ def dau(to, ten, phu, y=18, nhan=NHAN):
     d = ImageDraw.Draw(to); chu(d, 30, y, ten, 32, True); chu(d, 30, y + 44, phu, 17, mau="#B9B7D6"); chu(d, 1892, 24, nhan, 18, True, "#FFB98A", "ra"); return d
 
 def nhom_nguoi(m, ng):
-    for a, x, y in sorted(ng, key=lambda v: -v[1] - v[2]): vong(m, x, y, CAM if a == "viet" else HONG); hinh(m, nguoi(a), x, y, cao=1 if a == "viet" else .8, h=.05, chan=True)
+    for a, x, y in sorted(ng, key=lambda v: -v[1] - v[2]): vong(m, x, y, CAM if a == "viet" else HONG); hinh(m, nguoi(a), x, y, cao=1 if a == "viet" else .94, h=.05, chan=True)
 
 # ---------------------------------------------------------------- Lối vào Station Cinder
 CV = {"V1": (82, 70.5, 4, 5, 0), "V2": (100, 68.75, 32, 8.5, 0), "V3": (118, 71, 4, 4, 0), "V4": (100, 60.5, 14, 9, 0), "V5": (91.5, 64.2, 6, 3, 25), "V6": (108.5, 64.2, 6, 3, -25)}

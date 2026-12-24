@@ -2,6 +2,14 @@
 
 Ngày 2026-12-24. Ảnh AI, concept, GDM duyệt 2026-12-24. Lead chọn vòi Thruster bậc 0 ngày 2026-12-24 (ART-50). Đủ bốn tờ 1920x1080.
 
+**ART-64, 2026-12-24: đổi sang đồ ngoài mới, chưa duyệt.** Bốn tờ đã dựng lại từ `../nhan-vat/chinh/gen/`, không sinh ảnh. Mục này thắng khi khác các mục dưới.
+
+- Ba lô bậc 0 của Việt nhỏ hơn bản cũ nhiều, nên bình đôi và vòi lớn thu còn khoảng 0,8. Niamh cũng vậy. Giáp, túi lắp lại theo thân mới.
+- Vòi bậc 0 liền đáy ba lô, không còn là lớp riêng. `khong-voi0` chỉ tắt luồng phụt. `manh/voi-b0-lien` là vòi này cắt rời, dùng khi đeo bình mà chưa có vòi lớn. `manh/voi-b0` là vòi đồ cũ, giữ vì `../nhan-vat/voi.py` còn đọc.
+- Màu slot trên mảnh lấy trung vị từ hình mới: Việt (253, 133, 40), Niamh (212, 96, 155).
+- `kiem.py` thôi so với tờ turnaround cũ, thay bằng kiểm bốn góc cùng chiều cao, cùng đường chân.
+- Bảng số ở mục "Đã kiểm" bên dưới là của đồ cũ, chạy lại `kiem.py viet` và `kiem.py niamh` để có số mới.
+
 | File | Lượt sinh | Trạng thái |
 |---|---|---|
 | `to-manh-roi.png` | 1/4 | GDM duyệt |

@@ -52,7 +52,7 @@ def den_tuong(s, y, bat):
 
 
 def viet():
-    v = tach(C.parent / "map-ngoai/gen/nguoi-xien-v1-1.png", khe=60); return co(cat(v, (0, 0, v.width // 2, v.height)), cao=1)
+    v = tach(C.parent / "map-ngoai/gen/nguoi-xien-v2.png", khe=60); return co(cat(v, (0, 0, v.width // 2, v.height)), cao=1)
 
 
 def hom(s, x, y): s.bong(x, y, .6, 150); s.dat(co(vat("ic_slv111_hom_seed", rong=600), dai=1.1), x - .2, y - .2)

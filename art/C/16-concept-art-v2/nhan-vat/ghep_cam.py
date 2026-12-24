@@ -3,29 +3,23 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from ghep_bay import CAM, CHU, DA, HONG, NEN, XAM, cam, da_sang, font, hong, keo, mat_xam
+from ghep_bay import CHU, NEN, XAM, font
 from khung_cam import AI
-from voi import gan
+from nguoi_xien import keo_nhan  # map-ngoai, đường dẫn do khung_cam thêm
+
+CAM, HONG = (253, 134, 40), (207, 90, 149)  # đo trên hai tờ bốn góc mới
 
 TEN = {"plasma_tether": "Plasma Tether", "stasis_gun": "Stasis Gun", "plasma_rifle": "Plasma Rifle", "mining_drill": "Mining Drill",
        "thermal_cutter": "Thermal Cutter", "salvage_cutter": "Salvage Cutter", "bo_kich_nguon": "Bộ kích nguồn"}
-TRONG = [(260, 99, 279, 113), (284, 91, 297, 105), (996, 99, 1016, 113), (1020, 91, 1034, 105), (643, 579, 663, 593), (664, 571, 680, 586)]
-MAT = {"viet": [(310, 65, 400, 155), (950, 65, 1040, 155), (310, 580, 400, 665), (950, 580, 1040, 665)],
-       "niamh": [(225, 50, 318, 145), (965, 50, 1055, 145), (608, 530, 702, 627)]}
-# chiều cao dáng lơ lửng trong ảnh nguồn, ứng với 108 px và 86 px trong game
-CAO = {"viet": (480, 108), "niamh": (505, 86)}
+LUOT = {"viet": "v2a", "niamh": "v2b"}
+# chiều cao dáng lơ lửng trong ảnh nguồn, ứng với 1,0 u và 0,94 u trong game (108 px một u)
+CAO = {"viet": (480, 108), "niamh": (671, 102)}
 
 
 def tach(ai):
-    a = np.asarray(Image.open(f"gen/cam-{ai}-a-1.png").convert("RGBA"), float).copy()
-    mau, loc = (CAM, cam) if ai == "viet" else (HONG, hong)
-    dac = a[..., 3] > 200
-    nhan_mau = loc(a[..., :3]) & dac
-    if ai == "niamh":
-        mat_xam(a, TRONG)
-        a[..., :3] = keo(a[..., :3], nhan_mau, mau)
-    da_sang(a, MAT[ai], DA[ai])
-    nhan, n = ndimage.label(a[..., 3] > 60)
+    a = np.asarray(Image.open(f"gen/cam-{ai}-{LUOT[ai]}-1.png").convert("RGBA"), float).copy()
+    keo_nhan(a, ai)
+    nhan, n = ndimage.label(a[..., 3] > 128)
     ds = AI[ai][2]
     to = np.argsort(ndimage.sum_labels(np.ones_like(nhan), nhan, range(1, n + 1)))[::-1][:len(ds)] + 1
     hop = ndimage.find_objects(nhan)
@@ -33,9 +27,9 @@ def tach(ai):
     ra = []
     for ten, i in zip(ds, to):
         b = a.copy()
-        b[..., 3] *= ndimage.binary_dilation(nhan == i)
+        b[..., 3] *= ndimage.binary_dilation(nhan == i, iterations=2)
         y, x = hop[i - 1]
-        ra.append((ten, Image.fromarray(b.round().astype("uint8")).crop((x.start - 2, y.start - 2, x.stop + 2, y.stop + 2))))
+        ra.append((ten, Image.fromarray(b.round().astype("uint8")).crop((max(x.start - 3, 0), max(y.start - 3, 0), x.stop + 3, y.stop + 3))))
     return ra
 
 
@@ -47,12 +41,11 @@ def main():
         to.paste(troi.crop((0, 0, min(690, 1890 - x), 170)), (x, 880))
     that = []
     for r, (ai, ten_ai, mau) in enumerate((("viet", "VIỆT", CAM), ("niamh", "NIAMH", HONG))):
-        d.text((30, 14 + r * 430), ten_ai, font=font(36), fill=tuple(int(v) for v in mau))
+        d.text((30, 14 + r * 430), ten_ai, font=font(36), fill=mau)
         for k, (ten, im) in enumerate(tach(ai)):
             dang = f"{ai}-cam-{ten.replace('_', '-')}"
-            im = gan(im, dang, CAO[ai][0] / {"viet": 1, "niamh": .8}[ai])
             im.save(f"dang/{dang}.png")
-            t = 380 / 500
+            t = 365 / 108 * CAO[ai][1] / CAO[ai][0]
             v = im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS)
             cx = 340 + k * 430
             to.paste(v, (cx - v.width // 2, 26 + r * 430 + (384 - v.height) // 2), v)
@@ -66,8 +59,8 @@ def main():
         to.paste(den, (x - v.width // 2, y - v.height // 2), v.getchannel("A").point(lambda p: 255 * (p > 127)))
     t = "Tô đen, cỡ thật"
     d.text((1690 - d.textlength(t, font=font(22)) / 2, 842), t, font=font(22), fill=CHU)
-    d.text((30, 1056), "Ảnh AI, concept, GDM duyệt 2026-12-24", font=font(14, False), fill=XAM)
-    t = "Hàng dưới: cỡ thật trong game, Việt 108 px, Niamh 86 px. Cỡ dụng cụ theo tờ trang bị. Ai cũng cầm được mọi món."
+    d.text((30, 1056), "Ảnh AI, concept, chưa duyệt", font=font(14, False), fill=XAM)
+    t = "Hàng dưới: cỡ thật trong game, Việt 108 px, Niamh 102 px. Cỡ dụng cụ theo tờ trang bị. Ai cũng cầm được mọi món."
     d.text((1890 - d.textlength(t, font=font(14, False)), 1056), t, font=font(14, False), fill=XAM)
     to.save("dang-cam-do-hai-nguoi.png")
 

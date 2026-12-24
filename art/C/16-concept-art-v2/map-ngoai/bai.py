@@ -97,7 +97,7 @@ def dut(m, p, mau=(220, 226, 246), kin=True):
         L = max(1, ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5); n = max(1, int(L // 9))
         for i in range(0, n, 2): d.line((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n, a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n), fill=mau, width=2)
 def nguoi_o(m, ng):
-    for a, x, y in ng: vong(m, x, y, CAM if a == "viet" else HONG); m.s0 = None; hinh(m, nguoi(a), x, y, cao=1 if a == "viet" else .8, h=.05, chan=True)
+    for a, x, y in ng: vong(m, x, y, CAM if a == "viet" else HONG); m.s0 = None; hinh(m, nguoi(a), x, y, cao=1 if a == "viet" else .94, h=.05, chan=True)
 
 # ---------------------------------------------------------------- tờ ba hazard
 def nhan(to, x, y, t, n=20, b=True, mau="#F3EFE6", neo="la"): chu(ImageDraw.Draw(to), x, y, t, n, b, mau, neo)

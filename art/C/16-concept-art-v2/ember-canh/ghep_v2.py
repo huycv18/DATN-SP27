@@ -1,4 +1,4 @@
-"""SF2, SF3 bản 2: khung ở đúng cỡ trong game (108 px mỗi u), hai buồng tắt nắp kim loại, người mặc đồ trong trạm nhìn xiên 45 độ.
+"""SF2, SF3 bản 2: khung ở đúng cỡ trong game (108 px mỗi u), hai buồng tắt nắp kim loại, người mặc đồ trong trạm góc 3/4.
 python -X utf8 ghep_v2.py khung -> khung/sf2-v2.png, sf3-v2.png (đã đặt buồng, chờ đồ nét), buong-tat.png.
 python -X utf8 ghep_v2.py -> sf2-ember-hong-v2.png, sf3-ember-da-sua-v2.png, so-sanh-v2.png."""
 import sys
@@ -35,7 +35,7 @@ def khung():
     h, _ = buong("tat", PXU); h = ImageOps.mirror(h); q = Image.new("RGB", (1172, 660), (104, 96, 132)); q.paste(h, (256, 0), h); q.save(C / "khung/buong-tat.png")
 
 
-DUNG = ((0, -.9, 2.75, 108), (1, .35, 3.0, 86))                                                          # Việt, Niamh: s, t, cao px. Cùng chỗ ở hai cảnh
+DUNG = ((0, -.9, 2.75, 108), (1, .35, 3.0, 102))                                                          # Việt, Niamh: s, t, cao px. Cùng chỗ ở hai cảnh
 MAU = {"sf2": (.92, .92, 1.03), "sf3": (1.05, 1.02, .98)}                                                   # nhân màu người theo ánh sáng cảnh
 NHAN = "Ảnh AI, concept, GDM duyệt 2026-12-24"
 GEN = {"sf2": "sf2-v2-1", "sf3": "sf3-v3-1"}
