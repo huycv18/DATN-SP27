@@ -120,4 +120,4 @@ Mã lớn nhất đã cấp: GD-115
 | GD-112 | game-moi | Poster The Novent: ba phác bố cục, Lead chọn một, Art vẽ bản in | GDM phác, Art Lead vẽ | ART-30, ART-38 | chờ Lead chọn phác (`art/C/12-poster/art-30/vong-3/`) | Lead chọn một phác, bản in 40 x 60 cm có file gốc nhiều lớp |
 | GD-113 | game-moi | **Ưu tiên cao nhất.** Bối cảnh cho map và mọi phòng, dựng bằng file cảnh PhotoCraft, game tự đọc. Brief `projects/game-moi/briefs/dot30-boi-canh.md` | gd-world, Art Lead, Tech Lead | - | doing (30.0 và 30.1) |  |
 | GD-114 | game-moi | Làm lại hình bảy vũ khí, dụng cụ. Bước 1: ba hướng cho Lead chọn. Brief `projects/game-moi/briefs/dot31-vu-khi-lam-lai.md` | Art Lead | - | doing (bước 1) |  |
-| GD-115 | game-moi | Bố cục lại Home và Cài đặt. Brief `projects/game-moi/briefs/dot32-home-cai-dat.md` | gd-ux, Tech Lead | Lead duyệt mẫu | chờ Lead |  |
+| GD-115 | game-moi | Bố cục lại Home và Cài đặt. Brief `projects/game-moi/briefs/dot32-home-cai-dat.md` | gd-ux, Tech Lead | - | doing |  |

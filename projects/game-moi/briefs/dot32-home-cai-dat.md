@@ -1,6 +1,6 @@
 # Đợt 32: bố cục lại Home và Cài đặt (GD-115)
 
-GDM viết 2026-12-25. Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". **Chờ Lead duyệt mẫu rồi mới dựng.**
+GDM viết 2026-12-25. Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". Lead đã duyệt mẫu: "Dựng theo mẫu".
 Mẫu: `ban-giao/ui-concept/mau-home.jpg`, `mau-cai-dat.jpg`. Mẫu ghép nhanh, chỉ lấy bố cục. Khung, nút, màu dùng bộ UI đang có.
 
 ## Đang hỏng chỗ nào
@@ -57,7 +57,7 @@ Mẫu: `ban-giao/ui-concept/mau-home.jpg`, `mau-cai-dat.jpg`. Mẫu ghép nhanh,
 5. Nền: mở từ Home thì là tranh Home, mở từ Tạm dừng thì là cảnh đang chơi, đều phủ tối 80%.
 6. Độ sáng là mục mới (PROPOSED), vì khu Xa sắp tối gần đen. Chỉ đổi độ sáng cảnh, không đổi giao diện.
 
-## Ai làm, sau khi Lead duyệt
+## Ai làm
 
 1. gd-ux: sửa U2.16, U2.17 của `ux-tung-man.md`, thêm màn Cách chơi, chữ mới vào `strings.tsv`, `ux-ui.md`.
 2. Tech Lead: dựng vào Demo, sau phần màu và bụi theo khoảng cách.

@@ -964,4 +964,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 ## 2026-12-25: Bố cục lại Home và Cài đặt
 
-- Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, chờ Lead duyệt (GD-115). Brief: `briefs/dot32-home-cai-dat.md`.
+- Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, Lead duyệt: **"Dựng theo mẫu"** (LOCKED bố cục, GD-115). Kèm: thêm Độ sáng, chọn nhân vật dời sang bước Thế giới mới, bảng phím dời vào Cách chơi. Brief: `briefs/dot32-home-cai-dat.md`.
