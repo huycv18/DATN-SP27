@@ -49,3 +49,10 @@ Chẩn đoán: 20 bản cũ đều là một vật ở giữa, nền một màu,
 - Mỗi phác 800 x 1200, có logo thật, khẩu hiệu và khối thông tin đúng chỗ. Bốn nền tối, bốn nền sáng. Không hai bản cùng vị trí logo.
 - Maro chỉ dùng bản cải trang. Không lấy hình, chữ hay bố cục nguyên xi của poster game khác.
 - Ra `C/12-nhan-dien/poster/phac-bo-cuc/`: `1-...png` tới `8-...png`, `tam-phac.png` (4 x 2, số to dưới mỗi bản), `phac.py`. Báo một lần khi xong cả tờ. Không commit.
+
+# Phần 3 - Luật logo, 2026-12-25 (thắng mọi chỗ khác)
+
+Lời người dùng, kèm hình logo: "nhớ làm poster trên kiểu logo này nhé". Hình đó chính là `C/08-ui-art/logo/lead/the-novent-logo.png`.
+- Dùng nguyên logo: vàng `#FBB32A` chuyển cam `#F28C1E`, sờn dày dần xuống chân chữ. Không đổi màu, không tách cụm, không chèn khoảng cách giữa THE và NOVENT, không bẻ cong, không nghiêng.
+- Poster dựng theo chất của logo: vàng cam cháy trên xanh đêm `#161E5A`, chất kim loại sờn, góc vát. Logo phải nằm trên nền đủ tối để nổi.
+- Người dùng chưa ưng bố cục nào trong 28 bản đã xem. Đang chờ họ chỉ mẫu thật.
