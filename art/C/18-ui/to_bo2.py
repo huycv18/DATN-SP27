@@ -5,7 +5,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 from ve import *
 import bo as B
-ANH = B.RA.parent; PH = ANH.parent / "phong/montserrat-wght.ttf"; K = {k: v for f in sorted(B.RA.glob("khai-bao-ui*.json")) for k, v in json.loads(f.read_text("utf8"))["images"].items()}
+ANH = B.RA.parent; PH = ANH.parents[1] / "tools/phong-goc/montserrat-wght.ttf"; K = {k: v for f in sorted(B.RA.glob("khai-bao-ui*.json")) for k, v in json.loads(f.read_text("utf8"))["images"].items()}
 hinh = lru_cache(None)(lambda f: Image.open(ANH / f).convert("RGBA"))
 @lru_cache(None)
 def phong(n, dam): f = ImageFont.truetype(str(PH), n); f.set_variation_by_axes([dam]); return f

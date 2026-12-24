@@ -991,7 +991,7 @@
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_drift.webp",
    "pxPerU": 216,
-   "anchorUp": 100,
+   "anchorUp": 130,
    "base": {
     "r": 0.5
    }
@@ -1000,7 +1000,7 @@
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_alert.webp",
    "pxPerU": 216,
-   "anchorUp": 100,
+   "anchorUp": 130,
    "base": {
     "r": 0.5
    },
@@ -1010,7 +1010,7 @@
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_flee.webp",
    "pxPerU": 216,
-   "anchorUp": 100,
+   "anchorUp": 130,
    "base": {
     "r": 0.5
    },
@@ -1020,7 +1020,7 @@
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_stasis.webp",
    "pxPerU": 216,
-   "anchorUp": 100,
+   "anchorUp": 130,
    "base": {
     "r": 0.5
    },
@@ -1030,7 +1030,7 @@
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_dead.webp",
    "pxPerU": 216,
-   "anchorUp": 100,
+   "anchorUp": 130,
    "base": {
     "r": 0.5
    },

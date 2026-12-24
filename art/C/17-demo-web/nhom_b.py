@@ -9,6 +9,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I không tự thêm thư mục này
+import tach_driftlife
 from scipy import ndimage
 
 sys.dont_write_bytecode = True
@@ -46,10 +49,11 @@ def o128(im):
 
 
 def icon(p, ten):
-    ghi(o128(mo(p)), ten, p, type="icon")
+    ghi(o128(MOI[ten] if ten in MOI else mo(p)), ten, T / "tach_driftlife.py" if ten in MOI else p, type="icon")
 
 
 # ---- 46 icon. Bảy SLV thêm đuôi _icon vì tên trần dành cho hình trên map
+MOI = tach_driftlife.icon()  # LIV và SMP 111 đến 114 vẽ theo con vật bản chốt (ART-61)
 nguon = [p for p in sorted(ICON.glob("ic_*.png")) if not re.search(r"_nut\d$|slv10[235]\w*_(quang|bang|vo)_vo$", p.stem)]
 nguon += sorted(ICON.glob("gp_sty*.png"))
 for p in nguon:

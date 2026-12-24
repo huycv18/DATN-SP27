@@ -5,70 +5,70 @@
    "file": "tam-concept/chan-dung/ingrid_binh_thuong.webp",
    "nguoi": "ingrid",
    "state": "binh_thuong",
-   "nguon": "nguoi/gen/bieu-cam-ingrid-a-1.png"
+   "nguon": "nguoi/chinh/bieu-cam-ingrid-v6.png"
   },
   "ingrid_buc": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/ingrid_buc.webp",
    "nguoi": "ingrid",
    "state": "buc",
-   "nguon": "nguoi/gen/bieu-cam-ingrid-a-1.png"
+   "nguon": "nguoi/chinh/bieu-cam-ingrid-v6.png"
   },
   "ingrid_tap_trung": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/ingrid_tap_trung.webp",
    "nguoi": "ingrid",
    "state": "tap_trung",
-   "nguon": "nguoi/gen/bieu-cam-ingrid-a-1.png"
+   "nguon": "nguoi/chinh/bieu-cam-ingrid-v6.png"
   },
   "ingrid_vui": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/ingrid_vui.webp",
    "nguoi": "ingrid",
    "state": "vui",
-   "nguon": "nguoi/gen/bieu-cam-ingrid-a-1.png"
+   "nguon": "nguoi/chinh/bieu-cam-ingrid-v6.png"
   },
   "ingrid_met": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/ingrid_met.webp",
    "nguoi": "ingrid",
    "state": "met",
-   "nguon": "nguoi/gen/bieu-cam-ingrid-a-1.png"
+   "nguon": "nguoi/chinh/bieu-cam-ingrid-v6.png"
   },
   "linh_binh_thuong": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/linh_binh_thuong.webp",
    "nguoi": "linh",
    "state": "binh_thuong",
-   "nguon": "nguoi/gen/bieu-cam-linh-a-1.png"
+   "nguon": "nguoi/chinh/gen/linh-v6-bc-a-1.png"
   },
   "linh_lich_su": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/linh_lich_su.webp",
    "nguoi": "linh",
    "state": "lich_su",
-   "nguon": "nguoi/gen/bieu-cam-linh-a-1.png"
+   "nguon": "nguoi/chinh/gen/linh-v6-bc-a-1.png"
   },
   "linh_boi_roi": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/linh_boi_roi.webp",
    "nguoi": "linh",
    "state": "boi_roi",
-   "nguon": "nguoi/gen/bieu-cam-linh-a-1.png"
+   "nguon": "nguoi/chinh/gen/linh-v6-bc-a-1.png"
   },
   "linh_lo": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/linh_lo.webp",
    "nguoi": "linh",
    "state": "lo",
-   "nguon": "nguoi/gen/bieu-cam-linh-a-1.png"
+   "nguon": "nguoi/chinh/gen/linh-v6-bc-b-1.png"
   },
   "linh_cuoi_nguong": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/linh_cuoi_nguong.webp",
    "nguoi": "linh",
    "state": "cuoi_nguong",
-   "nguon": "nguoi/gen/bieu-cam-linh-a-1.png"
+   "nguon": "nguoi/chinh/gen/linh-v6-bc-b-1.png"
   },
   "viet_binh_thuong": {
    "type": "portrait",
@@ -131,56 +131,56 @@
    "file": "tam-concept/chan-dung/niamh_binh_thuong.webp",
    "nguoi": "niamh",
    "state": "binh_thuong",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-a-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4a-1.png"
   },
   "niamh_vui": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_vui.webp",
    "nguoi": "niamh",
    "state": "vui",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-a-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4a-1.png"
   },
   "niamh_lo": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_lo.webp",
    "nguoi": "niamh",
    "state": "lo",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-a-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4a-1.png"
   },
   "niamh_quyet_tam": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_quyet_tam.webp",
    "nguoi": "niamh",
    "state": "quyet_tam",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-a-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4a-1.png"
   },
   "niamh_dau": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_dau.webp",
    "nguoi": "niamh",
    "state": "dau",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-b-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4b-1.png"
   },
   "niamh_met": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_met.webp",
    "nguoi": "niamh",
    "state": "met",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-b-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4b-1.png"
   },
   "niamh_so_ngat": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_so_ngat.webp",
    "nguoi": "niamh",
    "state": "so_ngat",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-b-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4b-1.png"
   },
   "niamh_ngac_nhien": {
    "type": "portrait",
    "file": "tam-concept/chan-dung/niamh_ngac_nhien.webp",
    "nguoi": "niamh",
    "state": "ngac_nhien",
-   "nguon": "nhan-vat/gen/bieu-cam-niamh-b-1.png"
+   "nguon": "nhan-vat/chinh/gen/niamh-mat4b-1.png"
   }
  }
 }

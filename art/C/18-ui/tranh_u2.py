@@ -34,13 +34,15 @@ def di_dem():
     sys.path[:0] = [str(V2 / "map-ngoai"), str(V2 / "nhan-vat")]; import bai, dang, voi
     [dang.J.__setitem__(k, []) for k in ("oxygen_cache", "beacon", "hazard")]; m = bai.Khu(U_DEM, TAM_DEM, (CO[0] / 2, CO[1] / 2), CO); bai.canh(m, None, dut=False); sang = m.to.convert("RGBA")
     im = nhan(sang, np.ones(CO[::-1]), (.36, .4, .62)); ng = {}
-    for ai, w, x, y in (("niamh", 150, 60, 330), ("viet", 250, 150, 300)):
-        a = mo(V2 / f"nhan-vat/dang/{ai}-bay-3.png"); ng[ai] = (rong(a, w), x, y)
-    vx, vy = 150 + 250 * .345, 300 + 250 * .19; Y, X = np.mgrid[:CO[1], :CO[0]]; dx, dy = X - vx, Y - vy; r = np.hypot(dx, dy) + 1e-6; goc = np.degrees(np.arctan2(-dy, dx)) - 24
+    X0 = 214; a, b = (mo(V2 / f"nhan-vat/dang/{ai}-bay-3.png") for ai in ("viet", "niamh")); w = 250 * CAO_NIAMH * b.width / a.width * cao_dung("viet") / cao_dung("niamh"); ng["viet"] = (rong(a, 250), X0, 300)
+    b = rong(b, w); tay = (X0 + 58, 357); ng["niamh"] = (b, tay[0] - .987 * b.width, tay[1] - .237 * b.height)      # đầu ngón tay Niamh chạm đúng chỗ cũ sau ba lô Việt
+    vx, vy = X0 + 250 * .345, 300 + 250 * .19; Y, X = np.mgrid[:CO[1], :CO[0]]; dx, dy = X - vx, Y - vy; r = np.hypot(dx, dy) + 1e-6; goc = np.degrees(np.arctan2(-dy, dx)) - 24
     chum = gaussian_filter(np.clip((19 - np.abs(goc)) / 3, 0, 1) * np.clip(1.25 - r / 640, 0, 1) * (r > 10), 3)
     im = Image.fromarray((np.asarray(im.convert("RGB"), float) * (1 - chum[..., None]) + np.minimum(np.asarray(sang.convert("RGB"), float) * (1.5, 1.38, 1.12) + (34, 28, 14), 255) * chum[..., None]).clip(0, 255).astype("uint8")).convert("RGBA")
-    for a, x, y in ng.values(): dan(im, a, x, y)
+    for ai in ("niamh", "viet"): dan(im, *ng[ai])
     q = 150 * quang(CO, vx, vy, 34, 34); l = Image.new("RGBA", CO, (255, 232, 170, 255)); l.putalpha(Image.fromarray(q.astype("uint8"))); im.alpha_composite(l); return im.convert("RGB")
+CAO_NIAMH = .94      # u, Việt là 1 (ART-61)
+def cao_dung(ai): return Image.open(V2 / f"nhan-vat/dang/{ai}-bay-1.png").height      # px của dáng đứng thẳng, cùng bộ với dáng bay-3
 U_DEM, TAM_DEM = 12, (161, 11)      # mũi gãy của Sống Tàu nằm trong luồng đèn
 
 
@@ -76,7 +78,9 @@ def nguoi():
     for ai, (vx, vw, vh) in {"viet": (812, 32, 46), "niamh": (832, 24, 34)}.items():      # vòi theo cho_gan.py, góc ba-phan-tu, tờ turnaround cao 455 từ y 62, tâm x 850
         _, f, khung, _, vung, chua, _ = X.HANG[ai][2][0]; im = X.dong(X.ve_nen(Image.open(V2 / "nhan-vat" / f).convert("RGB"), vung), ai, chua); x0, x1 = khung[1]; b = io.BytesIO(); im.crop((x0, 0, x1, im.height)).save(b, "PNG"); a = cat_nen(b); assert a.height > 620, "nguồn nhỏ hơn cỡ cần, phải phóng to"; a = bo_vun(a)
         a = a.resize((round(a.width * 620 / a.height), 620), Image.LANCZOS); s = 620 / 455; v = Image.open(V2 / "trang-bi-mac/manh/voi-b0.png").convert("RGBA").resize((round(vw * s), round(vh * s)), Image.LANCZOS)
-        o = Image.new("RGBA", a.size); dan(o, v, (vx - 850) * s + a.width / 2 - v.width / 2, ((227 if ai == "viet" else 199) - 62) * s); o.alpha_composite(a); luu(o, f"dung-{ai}", 90)
+        o = Image.new("RGBA", a.size); dan(o, v, (vx - 850) * s + a.width / 2 - v.width / 2, ((227 if ai == "viet" else 199) - 62) * s); o.alpha_composite(a)
+        if ai == "niamh": n = o.resize((round(o.width * CAO_NIAMH), round(620 * CAO_NIAMH)), Image.LANCZOS); o = Image.new("RGBA", o.size); dan(o, n, (o.width - n.width) / 2, 620 - n.height)      # khung giữ 620 như Việt, người thấp hơn, chân cùng mép dưới
+        luu(o, f"dung-{ai}", 90)
 
 
 # ---------------------------------------------------------------- kệ kho trống, 480 x 320, nền trong

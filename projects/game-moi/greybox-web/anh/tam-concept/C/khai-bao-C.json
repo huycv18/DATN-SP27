@@ -8,7 +8,7 @@
       "base": {
         "r": 0.4
       },
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, driftmoth"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/driftmoth-thuong.png"
     },
     "DL-G01_alert": {
       "type": "sprite",
@@ -19,7 +19,7 @@
         "r": 0.4
       },
       "state": "alert",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, driftmoth"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/driftmoth-canh-giac.png"
     },
     "DL-G01_flee": {
       "type": "sprite",
@@ -30,7 +30,7 @@
         "r": 0.4
       },
       "state": "flee",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, driftmoth"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/driftmoth-bi-bat.png"
     },
     "DL-G01_stasis": {
       "type": "sprite",
@@ -41,7 +41,7 @@
         "r": 0.4
       },
       "state": "stasis",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, driftmoth"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/driftmoth-te-liet.png"
     },
     "DL-G01_dead": {
       "type": "sprite",
@@ -52,61 +52,61 @@
         "r": 0.4
       },
       "state": "dead",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, driftmoth"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/driftmoth-chet-b3.png"
     },
     "DL-G02_drift": {
       "type": "sprite",
       "file": "tam-concept/C/DL-G02_drift.webp",
       "pxPerU": 216,
-      "anchorUp": 100,
+      "anchorUp": 130,
       "base": {
         "r": 0.5
       },
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, skitter_ray"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-thuong.png"
     },
     "DL-G02_alert": {
       "type": "sprite",
       "file": "tam-concept/C/DL-G02_alert.webp",
       "pxPerU": 216,
-      "anchorUp": 100,
+      "anchorUp": 130,
       "base": {
         "r": 0.5
       },
       "state": "alert",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, skitter_ray"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-canh-giac.png"
     },
     "DL-G02_flee": {
       "type": "sprite",
       "file": "tam-concept/C/DL-G02_flee.webp",
       "pxPerU": 216,
-      "anchorUp": 100,
+      "anchorUp": 130,
       "base": {
         "r": 0.5
       },
       "state": "flee",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, skitter_ray"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-luot-chay.png"
     },
     "DL-G02_stasis": {
       "type": "sprite",
       "file": "tam-concept/C/DL-G02_stasis.webp",
       "pxPerU": 216,
-      "anchorUp": 100,
+      "anchorUp": 130,
       "base": {
         "r": 0.5
       },
       "state": "stasis",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, skitter_ray"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-te-liet-b3.png"
     },
     "DL-G02_dead": {
       "type": "sprite",
       "file": "tam-concept/C/DL-G02_dead.webp",
       "pxPerU": 216,
-      "anchorUp": 100,
+      "anchorUp": 130,
       "base": {
         "r": 0.5
       },
       "state": "dead",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, skitter_ray"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-chet-b3.png"
     },
     "DL-G04_drift": {
       "type": "sprite",
@@ -116,7 +116,7 @@
       "base": {
         "r": 0.35
       },
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-thuong.png"
     },
     "DL-G04_alert": {
       "type": "sprite",
@@ -127,7 +127,7 @@
         "r": 0.35
       },
       "state": "alert",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-canh-giac.png"
     },
     "DL-G04_flee": {
       "type": "sprite",
@@ -138,7 +138,7 @@
         "r": 0.35
       },
       "state": "flee",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-canh-giac.png"
     },
     "DL-G04_attack": {
       "type": "sprite",
@@ -149,7 +149,7 @@
         "r": 0.35
       },
       "state": "attack",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-bao-lao-chich.png"
     },
     "DL-G04_stasis": {
       "type": "sprite",
@@ -160,7 +160,7 @@
         "r": 0.35
       },
       "state": "stasis",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-te-liet.png"
     },
     "DL-G04_dead": {
       "type": "sprite",
@@ -171,7 +171,7 @@
         "r": 0.35
       },
       "state": "dead",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, sting_krill"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/sting-krill-chet-b2.png"
     },
     "DL-G05_drift": {
       "type": "sprite",
@@ -181,7 +181,7 @@
       "base": {
         "r": 0.7
       },
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-thuong.png"
     },
     "DL-G05_alert": {
       "type": "sprite",
@@ -192,7 +192,7 @@
         "r": 0.7
       },
       "state": "alert",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-canh-giac.png"
     },
     "DL-G05_flee": {
       "type": "sprite",
@@ -203,7 +203,7 @@
         "r": 0.7
       },
       "state": "flee",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-canh-giac.png"
     },
     "DL-G05_attack": {
       "type": "sprite",
@@ -214,7 +214,7 @@
         "r": 0.7
       },
       "state": "attack",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-bao-lao-can-b2.png"
     },
     "DL-G05_stasis": {
       "type": "sprite",
@@ -225,7 +225,7 @@
         "r": 0.7
       },
       "state": "stasis",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-te-liet-b2.png"
     },
     "DL-G05_dead": {
       "type": "sprite",
@@ -236,7 +236,7 @@
         "r": 0.7
       },
       "state": "dead",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-chet-b2.png"
     },
     "DL-G05_attack2": {
       "type": "sprite",
@@ -247,7 +247,7 @@
         "r": 0.7
       },
       "state": "attack2",
-      "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen, arc_eel"
+      "nguon": "art/C/16-concept-art-v2/driftlife/chinh/v2/arc-eel-bao-phong-dien-lo-xo-b2.png"
     }
   },
   "use": {
