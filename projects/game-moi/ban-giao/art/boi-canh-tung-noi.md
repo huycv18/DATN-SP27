@@ -41,6 +41,33 @@ Mở mục của nơi cần dựng, lấy món theo mã `DEC-###` ở mục 2, �
 | Người chết | Không vẽ xác người. Chỉ đồ để lại |
 | Vật cản | Giữ gọn, ít vỡ (lời Lead 2026-12-23). Phần giàu nằm ở L2, L3, sàn và đồ nhỏ quanh nó |
 
+### 1.1 Mỗi khung hình là một cảnh kín (Lead 2026-12-25, LOCKED)
+
+Đứng ở chỗ nào đi tới được, cả màn hình cũng có hình vẽ. Luật này đứng trên mọi luật bố cục khác. Mỗi nơi có một dòng "Ngoài vách" ghi nhìn quá từng vách thì thấy gì, theo mặt bằng thật.
+
+**Từ vách ra ngoài vẽ theo thứ tự:** bề dày vách bị cắt 0,4 u, khoang kỹ thuật rộng 1 đến 2 u, rồi tới phòng bên hoặc vỏ ngoài. Qua vỏ ngoài là mạn Cradle, xác tàu, bụi.
+
+| Phần | Dùng món nào | Ghi chú |
+|---|---|---|
+| Khoang kỹ thuật | DEC-120, DEC-060, DEC-104, DEC-106, LED yếu DEC-100 | Máng cáp và ống của các cụm trong phòng chạy tiếp ra đây |
+| Phòng bên cạnh | Nóc phòng: chất liệu ENV-12, ống DEC-060, cảm biến DEC-111 | **Chỉ vẽ nóc, không vẽ bên trong**, để không lộ phòng chưa vào, nhất là khoang của Scrapmaw và buồng của Linh |
+| Vỏ ngoài | ENV-12, tấm pin ENV-39, chảo ENV-40, vệt LED | |
+| Ngoài vỏ | DEC-001, DEC-003, DEC-020, DEC-035 | Không mảng nền trơn nào rộng quá 3 u |
+| Tiền cảnh | DEC-120, DEC-060, mép vỏ, tô gần đen, lớp L0 | Mép dưới và hai góc dưới. Mờ đi khi che người |
+
+Mọi thứ ngoài vách tối hơn trong phòng hai bậc, không chỗ nào sáng hơn vật chính của phòng, không có va chạm. Không thêm mã DEC mới.
+
+**Khung biên camera.** Một màn là 20,3 u ngang, 11,4 u dọc trên màn. Đo dọc trục x hoặc y thì từ tâm camera nhìn được xa nhất 12,9 u. Tâm camera dừng ở biên, người đi tiếp ra mép, lệch tối đa một phần tư bề ngang, tức 5,1 u.
+
+| Nơi | Tâm camera đi trong khoảng | Phải vẽ kín tới | Người lệch nhiều nhất, ngang và dọc |
+|---|---|---|---|
+| Bến và rìa gần | x từ -2 trở lên. Bắc, nam, đông không chặn | x = -15 | 2,8 và 2 u, khi đứng ở mép tây Corridor |
+| Station Cinder, cả bảy phòng một khung | x từ 3 đến 61, y từ 3 đến 21 | 10 u ngoài vỏ trạm ở cả bốn phía: x từ -10 đến 74, y từ -10 đến 34 | 3,7 và 2,6 u, ở góc C7 |
+| Station Ember, mọi phòng trừ Cảng một khung | Tâm nằm trong tranh trạm sao cho màn không ra ngoài tranh | Hết tranh. **Tranh phải nới thêm 1,5 u, tức 83 px, ở mép trái và mép dưới**, thành 36,4 x 21,2 u | 5 và 2,5 u, sau khi nới |
+| Cảng | Giữ camera riêng của giờ giao thương | Hết một màn | |
+
+Tranh trạm hiện dài 34,9 x 19,6 u. Chưa nới thì người đứng ở KH01 lệch ngang tới 6,5 u và ở KH13 tới 5,3 u, đều quá một phần tư màn.
+
 ## 2. Bảng món dùng chung
 
 Cỡ ghi dài x rộng x cao theo u. "Phẳng" là nằm trên sàn hoặc trên mặt vỏ. Cột Đợt là lúc cần có hình lần đầu.
@@ -225,6 +252,8 @@ Bảng cụm ghi mép đặt cụm bằng tọa độ u: "bắc x" là đoạn t
 - **Dòng chảy:** hơi rò DEC-031 ở khớp vỏ trạm, một luồng nhỏ mỗi 6 giây.
 - **Ánh sáng:** cửa sổ trạm sáng cam, hắt một mảng ấm lên mép tây sàn bến. Vòng DEC-114 sáng lam nhạt, đuổi chậm về phía cửa khí. Một ô DEC-032 lẻ trên mạn Cradle, cách bến hơn 8 u.
 - **Chỗ để trống:** xem bảng dưới.
+- **Ngoài mép sàn bến:** Bắc: khoảng bay của Mooring Basin, bên dưới là mạn Cradle DEC-001 chạy tiếp, một giàn pin gãy ở L2. Đông: cọc neo, rồi khoảng trời mở về phía Twin Spires, bóng Station Cinder ở L4. Nam: mạn Cradle và khe ghép lớn, ống DEC-013 ở L2, bụi. Tây: hai hàng đèn của Recovery Corridor, sau đó là trạm Ember.
+- **Phía tây chia ba đoạn, kín tới x = -15:** y từ 14 đến 47 là trạm: Cửa khí KH02 ngay sau hai trụ, nóc Xưởng KH05 chếch lên bắc, nóc Kho KH03 chếch xuống nam, sau cùng là nóc Trung tâm. Cảng nằm thấp hơn mặt Corridor, vẽ ở L2 với đèn dock mờ. y trên 47 là hai tấm pin và giàn đỡ, bên dưới là mạn Cradle. y dưới 14 là chảo ăng ten, tấm pin thứ ba, giàn đỡ, mạn Cradle.
 
 Sàn bến ENV-14 ở L2 rộng 16 x 10 u, x từ -4 đến 12, y từ 31 đến 41. Đồ trên sàn bến thuộc L2, người bay phía trên nên không vướng.
 
@@ -267,6 +296,7 @@ Máy ở Cinder cùng loại với máy ở Ember, nhưng đã chết: màn vỡ
 - **Dòng chảy:** hơi rò DEC-031 ở ống gãy. Bụi trôi chậm ra phía cửa hỏng.
 - **Ánh sáng:** vòng cửa DEC-091 là chỗ sáng nhất, đèn báo hổ phách còn xoay. Vệt lam nhạt DEC-086 hắt vào từ cửa hỏng. Đèn khẩn DEC-085 ở góc nam, mờ hơn. Beacon vẫn xanh ngọc nhưng quầng chỉ rộng 1 u.
 - **Chỗ để trống:** dải y từ 3 đến 9 suốt phòng (đường kéo buồng), tròn 2,5 u quanh Beacon (4, 4). Đồ rơi DEC-072 không va chạm nên được nằm trong dải, tối đa hai món nhỏ.
+- **Ngoài vách:** Bắc: khoang chứa đồ ngoài đã sập (phần đặc, y từ 12 đến 24), nóc bị ép lõm, giá treo và ống gãy lòi ra. Đông: hành lang C2, thấy qua lòng vòng cửa DEC-091. Trên và dưới lòng cửa là khoang kỹ thuật với hai ống to của máy áp suất. Nam: vỏ ngoài Cinder dày 1,5 u, rồi bờ xác tàu phía The Keel, tối. Tây: cửa ngoài gãy, mép vỏ rách, rồi Cinder Bay: vệt cào trên mạn Cradle, cánh cửa bung đang trôi, bụi.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -288,6 +318,7 @@ Máy ở Cinder cùng loại với máy ở Ember, nhưng đã chết: màn vỡ
 - **Dòng chảy:** hơi rò DEC-031 ở chỗ trần sập, mỗi 5 giây. Tàn lửa nhỏ ở hộp điện DEC-106, tối đa 1 lần mỗi 4 giây, nhỏ hơn hẳn tia Cáp chập.
 - **Ánh sáng:** LED chân vách còn sáng ba đoạn ngắn, hai đèn khẩn DEC-085 ở x = 9 và x = 18, chớp lệch nhịp. Giữa hai đèn tối hơn, để cửa D1 ở xa là chỗ sáng tiếp theo.
 - **Chỗ để trống:** y từ 3 đến 9 suốt hành lang. Hai vệt Mảnh trôi: y từ 1 đến 3 (x từ 13 đến 25) và y từ 9 đến 11 (x từ 14 đến 25). Lối sang C3 ở vách bắc, x từ 10 đến 13.
+- **Ngoài vách:** Bắc: nóc phòng ngủ đông C3, x từ 8 đến 24. Khoang kỹ thuật giữa hai phòng chạy máng cáp trần từ CUM-16 về C1. Đông: hành lang chạy tiếp, nửa sau C2. Nam: vỏ ngoài Cinder dày 1,5 u có cửa bảo trì và vệt LED chết, rồi bờ xác tàu phía The Keel. Tây: vách cửa khí C1, vòng cửa DEC-091 nhìn từ phía trong.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
@@ -350,6 +381,7 @@ Chồng thùng ở đây xếp sâu 0,7 u thay vì 0,8 u để không lấn vệ
 - **Dòng chảy:** lúc hỏng có hơi rò DEC-031 ở vách bắc. Đã sửa thì quạt DEC-105 quay, holo rung nhẹ.
 - **Ánh sáng:** lúc hỏng chỉ có một đèn khẩn DEC-085, một đoạn LED chập chờn và ánh cam hắt ra từ ba phòng còn chạy. Đã sửa thì bàn holo lam nhạt là chỗ sáng nhất, LED mép trần sáng đều, cam ấm hắt ra từ từng cửa phòng đang chạy.
 - **Chỗ để trống:** từ mép bàn tới cụm gần nhất ít nhất 2,5 u, và lối thẳng rộng 1,4 u tới từng cửa trong tám cửa. Quanh bàn chỉ có ghế (không va chạm), vạch dẫn, LED sàn, vết mòn và tấm vá.
+- **Ngoài vách:** Bắc: nóc KH01 bên trái, nóc KH05 bên phải, khe giữa là giàn đỡ và ống. Xa hơn là hai tấm pin. Đông: nóc KH02 và KH03, cổ nối sang Cảng ở góc đông nam. Xa hơn là đèn của bến. Nam: nóc KH04 bên trái, nóc KH06 bên phải, khe giữa là khoang kỹ thuật. Xa hơn là chảo ăng ten. Tây: nóc KH13, năm khối giai đoạn hắt sáng qua khe cửa, loa phụt động cơ.
 
 | Mốc | Thay đổi |
 |---|---|
@@ -396,6 +428,7 @@ Khung va chạm ngắn hơn mép cụm ở bảng trên. Phần cụm nằm ngo�
 - **Chi tiết nhỏ:** đồ nghề DEC-096, bảng treo dụng cụ sau bàn, camera DEC-111, tấm sàn DEC-050, vết mòn DEC-052 dọc dây chuyền, vạch khoanh chỗ đứng.
 - **Dòng chảy:** lúc hỏng có tàn lửa rơi ở hộp điện DEC-106 vỡ, tối đa 1 lần mỗi 4 giây, nhỏ hơn hẳn tia Cáp chập. Đã sửa thì hơi ấm mờ trên lò.
 - **Chỗ để trống:** từ cửa ở vách nam, x từ -1,65 đến 0, thẳng tới bàn chế tạo, rộng 1,6 u.
+- **Ngoài vách:** Bắc: vỏ ngoài, ống khói của lò CUM-26 chui ra, tấm pin bên phải trên giàn đỡ. Đông: vỏ ngoài và khoảng trống nhìn xuống bến, nóc KH02 ở góc đông nam. Nam: nóc Trung tâm, bên trái cửa là khoang kỹ thuật kẹp giữa hai phòng. Tây: nóc KH01, khe giữa hai phòng chạy ống dịch và máng cáp.
 
 | | Lúc hỏng | Đã sửa |
 |---|---|---|
