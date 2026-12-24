@@ -170,3 +170,12 @@ Chỉ bằng code trong `thuong_tich_v2.py`, không sinh ảnh.
 
 - Khung Ray uốn từ `v2/skitter-ray-thuong.png` (`khung_b3.py`). Sinh: Ray 2 lượt (`v1` tê liệt và chết, `v2` bị bắt), Driftmoth 1 lượt. Gốc đuôi ô bị bắt nối bằng code (`noi_duoi.py`), phóng to còn thấy một mấu nhỏ ở chỗ nối.
 - Icon SMP-111, 112 vẫn là dáng cũ. Mức thương tích bản 3 chưa làm.
+
+## Ray viền sáng và mức thương tích bản 3 - 2026-12-24
+
+Toàn bộ bằng code, không sinh ảnh.
+
+- Driftmoth v3 đã duyệt. Hộp mẫu vẽ lại theo dáng cánh chập (`v2/ic_smp111_mau_chet.png`), thư mục icon không đổi.
+- Ray v3 (chưa duyệt): viền sáng 1 px và vạch trắng rõ hơn ở các dáng còn sống. Tương phản mép trên trời tối 3,8 lên 14,6, cả thân 6,3 lên 6,5 (`so-ray-truoc-sau.png`). Đuôi ô Bị bắt nối lại, phóng 3 lần còn một gợn nhỏ.
+- `muc-thuong-tich-v3.png` (chưa duyệt, `thuong_tich_v3.py`): rách cánh, gãy càng và vỡ mai, vết dao. Đã soi tô đen. Vết cắt của Arc Eel đọc trên tô đen kém hơn ba con kia. Ở cỡ thật vết của Krill rất nhỏ.
+- Còn lỗi: mép rách vẽ răng cưa đều, hơi giống cắt giấy. SMP-112 vẫn là dáng cũ.
