@@ -1,7 +1,7 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { cheNguoi, manhChe, yChan, tranhHud, tranhBang } from '../src/tram/ve.mjs';
+import { cheNguoi, manhChe, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -253,6 +253,17 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       assert.ok(Math.abs(p.x - c.x) < nx && Math.abs(p.y - c.y) < ny, `${co}, ${id}: người ra ngoài khung`);
     }
   }
+});
+
+test('nóc phòng bên: tám góc quanh đúng phòng, phòng phía sau cao hơn phòng phía trước', () => {
+  for (const { kh, e } of Object.values(tram.PHONG)) {
+    const { dinh } = nocPhong(kh, 'HUB');
+    assert.equal(dinh.length, 8);
+    const c = tuTranh(...(kh === 'KH07' ? [1515 + LX, 550 + LY] : e));
+    const [x, z] = [0, 1].map((i) => dinh.map((p) => p[i]));
+    assert.ok(c.x > Math.min(...x) && c.x < Math.max(...x) && c.z > Math.min(...z) && c.z < Math.max(...z), kh);
+  }
+  assert.deepEqual([nocPhong('KH05', 'HUB').h, nocPhong('KH04', 'HUB').h, nocPhong('HUB', 'KH04').h], [2, 0.35, 2]);
 });
 
 test('hai bảng tên không chồng nhau: bảng sau xuống dưới bảng trước, chừa chỗ mũi tên', () => {

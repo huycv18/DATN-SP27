@@ -8,7 +8,7 @@ import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh } from '../render/canh.mjs';
-import { CO, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
+import { CO, GOC, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
@@ -62,6 +62,27 @@ export function cheNguoi(foot, chieu, p) {
 }
 let doi = { nay: null, truoc: null, luc: 0 }; // phòng đang vẽ và phòng vừa rời, để mờ dần sang
 const MO = 0.3; // giây
+
+// Nóc phòng bên trong tranh của Art: ô sàn [x0, x1, z0, z1] theo u của trạm, nới 0,55 u, vạt góc 29%. Chép từ art/C/20-boi-canh/khoi_ember.py (SAN, bat_giac, ngoai).
+const O_SAN = { HUB: [-8.15, 1.35, -2.55, 6.95], KH01: [-7.7, -3.8, 7.7, 11.8], KH02: [2.85, 6.35, 2.55, 5.45], KH03: [2.85, 6.2, -1.5, 1.5], KH04: [-7.85, -3.8, -7.85, -4.1], KH05: [-2.85, 0.9, 7.85, 11.95], KH06: [-2.85, 1.2, -7.7, -3.45], KH13: [-14.5, -9.5, -1.8, 3.3] };
+const CANG = [[1315, 690], [1740, 690], [1790, 635], [1790, 470], [1735, 410], [1300, 410], [1240, 470], [1240, 600]]; // Cảng nằm ngang, px của tranh 1920 x 1080
+const NOI = 0.55;
+/** Mép nóc của phòng kh nhìn từ phòng dung: { dinh: [[x, z] x 8], h }. Phòng ở phía sau thì nóc cao 2 u, phòng ở phía trước chỉ 0,35 u. */
+export function nocPhong(kh, dung) {
+  const dinhCua = (k) => {
+    if (k === 'KH07') {
+      const v = CANG.map(([x, y]) => tuTranh(x - 960 + GOC[0], y - 540 + GOC[1]));
+      const [cx, cz] = ['x', 'z'].map((t) => v.reduce((s, p) => s + p[t], 0) / 8);
+      return { tam: cx + cz, dinh: v.map((p) => [cx + (p.x - cx) * (1 + NOI / 4), cz + (p.z - cz) * (1 + NOI / 4)]) };
+    }
+    const [a, b, c, d] = O_SAN[k];
+    const [x0, x1, z0, z1] = [a - NOI, b + NOI, c - NOI, d + NOI];
+    const v = 0.29 * Math.min(x1 - x0, z1 - z0);
+    return { tam: (a + b + c + d) / 2, dinh: [[x0 + v, z0], [x1 - v, z0], [x1, z0 + v], [x1, z1 - v], [x1 - v, z1], [x0 + v, z1], [x0, z1 - v], [x0, z0 + v]] };
+  };
+  const { tam, dinh } = dinhCua(kh);
+  return { dinh, h: tam > dinhCua(dung).tam - 0.7 ? 2 : 0.35 };
+}
 
 function duongVong(g, vong) {
   g.beginPath();
@@ -227,11 +248,13 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     const P = PHONG[o.id];
     if (!P) continue;
     const [trong, tro] = [t.phong === o.id, t.tro === o.id];
-    if (tro || o.mucTieu) {
+    if ((tro || o.mucTieu) && !trong) {
+      const noc = tachLop && nocPhong(P.kh, t.phong ? PHONG[t.phong].kh : 'HUB');
+      const vong = noc && noc.dinh.map(([x, z]) => { const p = cam.toScreen(x, z, noc.h); return [(p.x - goc.x) / s, (p.y - goc.y) / s]; });
       g.save();
       g.translate(goc.x, goc.y);
       g.scale(s, s);
-      duongVong(g, VONG[P.kh]);
+      duongVong(g, vong || VONG[P.kh]);
       g.strokeStyle = MAU.chu;
       g.lineWidth = 4 / s;
       if (!tro) g.setLineDash([16 / s, 10 / s]);
