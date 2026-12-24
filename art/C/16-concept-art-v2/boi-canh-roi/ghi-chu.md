@@ -62,3 +62,8 @@ psd/sau-canh-nhan-vat.psd, <cảnh>-nhan-vat.png, tờ sau-canh-nhan-vat.png. Ch
 - python -X utf8 -I psd/gon/keo.py. Ra psd/sau-canh-theo-keo.psd, sau-canh-theo-keo.png, sáu <cảnh>-theo-keo.png.
 - Khung 6548 x 4928, chiều cao người và chỗ đứng lấy đúng khung bao trong bản người dùng kéo, bối cảnh giữ cỡ gốc.
 - Cảnh 1: vạt sàn nối dài và lót thêm mảng sàn phẳng dưới chân đá (lớp Vá sàn), nhẵn hơn phần vẽ tay. Chưa mở bằng Photoshop.
+
+## Phần 6: nền cảnh 1
+
+- Ra bộ -v2 (tile.py, keo.py): cảnh 1 và 4, hai tờ, hai PSD. Sàn cảnh 1 cắt từ 1-cong-vom-hanh-tinh.png, bỏ dải kéo giãn và lớp Vá sàn. Hai đống đá giữ chỗ cũ.
+- ti-le: chân Niamh dời vào giữa mặt đá. theo-keo: giữ người, dời cảnh. Việt dùng than-mat-moi-viet.png mới. Chưa mở bằng Photoshop.

@@ -3,7 +3,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from PIL import Image, ImageDraw  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image, ImageChops, ImageDraw, ImageFilter  # noqa: E402
+from scipy import ndimage  # noqa: E402
 from psd_tools import PSDImage  # noqa: E402
 
 import nhanvat as nv  # noqa: E402
@@ -12,20 +14,59 @@ U = 560
 O_CANH = 1900  # một ô vuông cho mỗi cảnh, đáy nội dung ở DAY
 DAY = 1820
 # (hệ số bối cảnh, điểm đặt chân sau khi co, theo tọa độ cảnh)
-BO = [(.60, (430, 690)), (.95, (600, 1000)), (1.0, (650, 1115)), (.65, (560, 705)), (1.15, (822, 1150)), (1.15, (707, 1208))]
+BO = [(.60, (414, 675)), (.95, (600, 1000)), (1.0, (650, 1115)), (.65, (560, 705)), (1.15, (822, 1150)), (1.15, (707, 1208))]
 
 
-def keo_san(l, X, Y):
-    """Cảnh 1: kéo vạt sàn trái (x 0..578 của lớp) dài ra 830 px cho đủ chỗ đứng."""
-    a = l.topil().convert("RGBA")
-    ruot = a.crop((440, 125, 460, a.height))  # một lát sàn sạch, đủ viền trên dưới
-    moi = Image.new("RGBA", a.size)
-    moi.paste(ruot.resize((540, ruot.height), Image.LANCZOS), (200, 125))  # lót dưới đá và nối dài
-    moi.alpha_composite(a.crop((470, 125, 578, a.height)), (722, 125))  # đầu bo bên phải
-    cu = a.copy()
-    cu.paste((0, 0, 0, 0), (450, 125, 578, a.height))  # bỏ đầu bo cũ
-    moi.alpha_composite(cu)
-    return nv.Lop(l.name, moi, l.left, l.top)
+# cảnh 1: mặt sàn cắt thẳng từ hình gốc (tọa độ hình gốc); đá và cây vẽ đè lên đúng chỗ cũ
+VIEN_SAN = [(27, 1133), (38, 1143), (70, 1151), (150, 1157), (400, 1161), (700, 1163), (900, 1161), (1060, 1153), (1150, 1145),
+            (1215, 1132), (1244, 1118), (1252, 1104), (1245, 1092), (1220, 1084), (1180, 1078), (1100, 1073), (1040, 1058), (960, 1048),
+            (880, 1040), (800, 1036), (740, 1036), (680, 1036), (640, 1040), (600, 1048), (450, 1062), (250, 1085), (100, 1100), (40, 1112)]
+NET = (62, 44, 102, 255)
+CHAN_1 = (690, 1125)  # điểm đặt chân của Niamh trên sàn, tọa độ hình gốc
+
+
+def san_goc():
+    goc = Image.open(nv.O.parent / "1-cong-vom-hanh-tinh.png").convert("RGBA")
+    k = 4
+    m = Image.new("L", (goc.width * k, goc.height * k))
+    ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in VIEN_SAN], fill=255)
+    net = Image.new("L", m.size)  # viền tím than quanh sàn, dày bằng nét đá
+    ImageDraw.Draw(net).line([(x * k, y * k) for x, y in VIEN_SAN + VIEN_SAN[:2]], fill=255, width=4 * k, joint="curve")
+    net = net.resize(goc.size, Image.LANCZOS)
+    goc.paste(NET, (0, 0), net)
+    goc.putalpha(ImageChops.lighter(m.resize(goc.size, Image.LANCZOS), net))
+    b = goc.getbbox()
+    return nv.Lop("Mặt sàn", goc.crop(b), 151 + b[0], 135 + b[1])  # 151, 135: góc cảnh 1 trong sau-canh-sua.psd
+
+
+DAU_DA = [(645, 974), (643, 988), (638, 1002), (628, 1029), (620, 1037), (611, 1044)]  # cạnh đầu phải đống đá trái
+
+
+def don_da(l, ten):
+    a = np.array(l.topil().convert("RGBA"))
+    xam = a[..., :3].astype(float) @ [.299, .587, .114]
+    giua = ndimage.median_filter(xam, 9)
+    cham = (xam - giua > 16) & (xam > 145) & (a[..., 3] > 200)
+    nhan, so = ndimage.label(cham, np.ones((3, 3)))
+    if so:
+        nho = np.flatnonzero(np.bincount(nhan.ravel()) <= 24)
+        cham = ndimage.binary_dilation(cham & np.isin(nhan, nho[nho > 0])) & (a[..., 3] > 0)
+        for c in range(3):
+            a[..., c][cham] = ndimage.median_filter(a[..., c], 11)[cham]
+    anh = Image.fromarray(a)
+    if ten == "Đống đá trái":
+        k, x0, y0 = 4, l.left - 151, l.top - 135
+        pt = [((x - x0) * k, (y - y0) * k) for x, y in DAU_DA]
+        cat = Image.new("L", (anh.width * k, anh.height * k), 255)
+        ImageDraw.Draw(cat).polygon(pt + [((700 - x0) * k, (1044 - y0) * k), ((700 - x0) * k, (974 - y0) * k)], fill=0)
+        net = Image.new("L", cat.size)
+        ImageDraw.Draw(net).line(pt, fill=255, width=4 * k, joint="curve")
+        net = net.resize(anh.size, Image.LANCZOS)
+        con = ImageChops.multiply(anh.getchannel("A"), cat.resize(anh.size, Image.LANCZOS))
+        net_trong = ImageChops.multiply(net, anh.getchannel("A").filter(ImageFilter.MaxFilter(7)))
+        anh.paste(NET, (0, 0), net_trong)
+        anh.putalpha(ImageChops.lighter(con, net_trong))
+    return nv.Lop(l.name, anh, l.left, l.top)
 
 
 def ve(ds, len_):
@@ -45,13 +86,29 @@ def doi(ds, dx, dy):
             muc["y"] += dy
 
 
+def xep(to, nen, le=95, khe=95):
+    """Bốn cảnh hàng trên, hai cảnh hàng dưới, cỡ 1:1, mỗi hàng chung một đường đáy."""
+    hang = [to[:4], to[4:]]
+    rong = [sum(a.width for a in h) + khe * (len(h) - 1) for h in hang]
+    cao = [max(a.height for a in h) for h in hang]
+    ra = Image.new("RGBA", (max(rong) + 2 * le, sum(cao) + khe + 2 * le), nen)
+    y = le
+    for h, r, c in zip(hang, rong, cao):
+        x = (ra.width - r) // 2
+        for a in h:
+            ra.alpha_composite(a, (x, y + c - a.height))
+            x += a.width + khe
+        y += c + khe
+    return ra.convert("RGB")
+
+
 def main():
     nguon = PSDImage.open(nv.O.parents[1] / "psd/the-novent-nhan-vat.psd")
     canh = PSDImage.open(nv.O / "sau-canh-sua.psd")
     goc_khung = [(151, 135), (1623, 123), (3063, 143), (125, 1539), (1610, 1516), (3083, 1503)]
     W, H = O_CANH * 3, O_CANH * 2
     nen = (249, 247, 250, 255)
-    tat_ca, phang, to = [], Image.new("RGBA", (W, H)), Image.new("RGB", (2400, 1600), nen[:3])
+    tat_ca, phang, to = [], Image.new("RGBA", (W, H)), []
     for n, ten in enumerate(nv.lop.VAT):
         nguoi, cao, dau, giay, _, (rx, ry) = nv.VAI[n]
         k_, (cx, cy) = BO[n]
@@ -75,12 +132,14 @@ def main():
                     con.append(dict(ten=l.name, anh=a, x=cx + x, y=cy + y))
             nhom_nguoi.append(dict(ten=ten_bp, con=con))
 
+        if n == 0:
+            rx, ry = 90, 13
         m = Image.new("L", (rx * 8 + 8, ry * 8 + 8))
         ImageDraw.Draw(m).ellipse((4, 4, rx * 8 + 4, ry * 8 + 4), fill=120)
         m = m.resize((rx * 2 + 2, ry * 2 + 2), Image.LANCZOS)
         bong = Image.new("RGBA", m.size, (58, 40, 96, 0))
         bong.putalpha(m)
-        lop_bong = dict(ten="Bóng đổ", anh=bong, x=cx - rx - 1, y=cy - ry - 2)
+        lop_bong = dict(ten="Bóng đổ", anh=bong, x=cx - rx - 1, y=cy - ry - 2 - (9 if n == 0 else 0))
 
         nhom, san = {}, []
         for k in reversed(list(next(g for g in canh if g.name == ten))):
@@ -89,11 +148,12 @@ def main():
             muc_k = []
             for v in reversed(list(k)):
                 con = []
-                for l in reversed(list(v)):
+                lops = [san_goc()] if n == 0 and v.name == "Bệ" else list(reversed(list(v)))
+                for l in lops:
                     if not l.width:
                         continue
-                    if n == 0 and v.name == "Bệ":
-                        l = keo_san(l, X, Y)
+                    if n == 0 and v.name != "Bệ":
+                        l = don_da(l, v.name)
                     a, x, y = nv.thu_nho(l, k_, X, Y)
                     con.append(dict(ten=l.name, anh=a, x=x, y=y))
                 (san if v.name in nv.SAN else muc_k).append(dict(ten=v.name, con=con))
@@ -124,14 +184,13 @@ def main():
         tat_ca.append(dict(ten=ten, con=con))
         phang.alpha_composite(gop)
         o = gop.crop((X, Y, X + O_CANH, Y + O_CANH))
-        o.save(nv.O.parent / f"{ten}-ti-le.png")
-        a = Image.new("RGBA", o.size, nen)
-        a.alpha_composite(o)
-        to.paste(a.resize((800, 800), Image.LANCZOS).convert("RGB"), (n % 3 * 800, n // 3 * 800))
+        if n in (0, 3):
+            o.save(nv.O.parent / f"{ten}-ti-le-v2.png")
+        to.append(o.crop(o.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()))
         print(f"{ten}: {nguoi} cao {cao * U:.0f} px, cảnh x{k_}", flush=True)
-    to.save(nv.O.parent / "sau-canh-ti-le.png")
-    nv.lop.fv.psd(nv.O / "sau-canh-ti-le.psd", (W, H), tat_ca, phang)
-    print("đã ghi sau-canh-ti-le.psd")
+    xep(to, nen).save(nv.O.parent / "sau-canh-ti-le-v2.png")
+    nv.lop.fv.psd(nv.O / "sau-canh-ti-le-v2.psd", (W, H), tat_ca, phang)
+    print("đã ghi sau-canh-ti-le-v2.psd")
 
 
 if __name__ == "__main__":
