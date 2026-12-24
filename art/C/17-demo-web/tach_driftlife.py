@@ -36,11 +36,12 @@ def tach():
         cot = cac_dang(ham); tim = {p[0]: p for c in cot for p in c}; o = {"drift": [tim["binh-thuong"]], "alert": [tim["canh-giac"]], "stasis": [tim["te-liet"]], "dead": [p for p in cot[5] if p[0] != "khay"]}
         if chay: o["flee"] = [tim[chay]]
         if don: o["attack"] = [tim[don]]
+        if ma == "DL-G05": o["attack2"] = [tim["bao-phong-dien"]]                                             # phóng điện quanh thân, bản đỏ, chỉ Arc Eel có
         o = {t: dat(m) for t, m in o.items()}; s = 2 * U; b = [im.getbbox() for im in o.values()]
         ban = [-(-(max(max(s - q[i], q[i + 2] - s) for q in b) + LE) // 2) * 2 for i in (0, 1)]             # nửa khung chung cả loài, nên đổi trạng thái không giật
         for t, im in o.items():
             im = im.crop((s - ban[0], s - ban[1], s + ban[0], s + ban[1])); ten = f"{ma}_{t}"; im.save(RA / f"{ten}.webp", quality=90, method=6); hinh[ma, t] = im
-        for t in TT:
+        for t in (*TT, "attack2"):
             f = t if t in o else "alert" if t == "flee" else None                                          # thiếu hình bỏ chạy thì dùng tạm hình cảnh giác
             if f: bang[f"{ma}_{t}"] = {"type": "sprite", "file": f"tam-concept/C/{ma}_{f}.webp", "pxPerU": U, "anchorUp": ban[1], "base": {"r": r}, **({} if t == "drift" else {"state": t}), "nguon": f"art/C/16-concept-art-v2/driftlife/trang-thai/gen, {ham}"}
         use[ma] = [n for n in bang if n.startswith(ma)]

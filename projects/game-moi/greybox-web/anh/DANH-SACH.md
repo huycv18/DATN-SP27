@@ -38,6 +38,7 @@ ART-53, 2026-12-24. File ở `tam-concept/C/`, khai báo ở `tam-concept/C/khai
 | DL-G05 Arc Eel | `drift`, trôi, hình mặc định | `DL-G05_drift.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
 | DL-G05 Arc Eel | `alert`, cảnh giác | `DL-G05_alert.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
 | DL-G05 Arc Eel | `attack`, báo đòn lao, vàng | `DL-G05_attack.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `attack2`, báo phóng điện quanh thân, đỏ | `DL-G05_attack2.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
 | DL-G05 Arc Eel | `stasis`, tê liệt | `DL-G05_stasis.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
 | DL-G05 Arc Eel | `dead`, chết | `DL-G05_dead.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
 
@@ -47,7 +48,6 @@ Không có hình:
 |---|---|---|
 | DL-G04, DL-G05 | `flee` | Khai tạm hình `alert`. Theo `AIProfile.csv` hai loài này không bỏ chạy, nên có thể không cần vẽ |
 | DL-G01, DL-G02 | `attack` | Hai loài này không có đòn, không khai |
-| DL-G05 | `attack` lúc phóng điện | Code chỉ có một khóa `attack`, đang dùng hình lao cắn màu vàng. Hình phóng điện màu đỏ đã có trong nguồn, chờ code có khóa riêng |
 
 Đọc hình ở camera xa, 83 px mỗi u (soi bằng mắt trên `art/C/17-demo-web/to-kiem-C.png`, tương phản đo giữa màu thân và màu nền, chưa thử trong game):
 
@@ -156,35 +156,48 @@ Không có hình:
 
 Code cần thêm để dùng đủ: trạng thái `n1`, `n2` theo độ bền còn lại (hình vỡ đã khai `done`, code nhận sẵn), chỗ nạp icon trong màn UI, chỗ gắn dụng cụ vào tay.
 
-## Nhóm D: phòng trong trạm, đợt thử C1 (tạm, từ concept AI)
+## Nhóm D: phòng trong Station Cinder (tạm, từ concept AI)
 
-ART-53, 2026-12-24. 11 hình, 207 KB. File ở `tam-concept/D/`, khai báo ở `tam-concept/D/khai-bao-D.json`. Nguồn: `art/C/16-concept-art-v2/cinder-trong/gen/c1-v2-a-1.png`. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_phong.py`. Tờ kiểm: `art/C/17-demo-web/to-kiem-D.png`.
+ART-53, 2026-12-24. File `tam-concept/D/PH-<phòng>_*.webp`, khai báo `tam-concept/D/khai-bao-D.json`. Nguồn: `art/C/16-concept-art-v2/cinder-trong/gen/`. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_phong.py [C1 C2 ...]`. Tờ kiểm từng phòng: `art/C/17-demo-web/to-kiem-D-<phòng>.png`.
 
-Tranh vẽ cùng phép chiếu và cùng gốc tọa độ với `CinderScene`, nên không phải dời hay kéo. `pxPerU` 66,18 là cỡ thật của tranh.
+Tranh vẽ cùng phép chiếu và cùng gốc tọa độ với `CinderScene`, nên không phải dời hay kéo. `pxPerU` là cỡ thật của tranh.
 
-| Hình `PH-C1_*` | Là gì | Vẽ lúc nào |
-|---|---|---|
-| `nen` | Cả phòng, gồm cả vách. Lòng cửa sang C2 để trong suốt | Dưới mọi vật |
-| `hanh-lang-tam` | Mảng tối thay cho C2 trong lòng cửa | Trước `nen`. Có hình C2 thì bỏ |
-| `canh-cua-troi` | Cánh cửa bung và hai mảnh vỡ ngoài vỏ | Trước `nen` |
-| `tay-bac`, `tru-bac`, `tru-nam`, `tay-nam`, `nam` | Vách thấp và hai trụ cửa khí, phía gần camera | Xếp thứ tự cùng người, theo `foot` |
-| `dong-bac`, `ngang-cua`, `dong-nam` | Vách đông cao, chia ba ở cửa để người đi qua được | Xếp thứ tự cùng người, theo `foot` |
+| Trường | Nghĩa |
+|---|---|
+| `type: "room"` | Hình phòng. Hình không có `foot` là nền, vẽ dưới mọi vật. Hình có `foot` là lớp che, xếp thứ tự cùng người bằng `sortScene` |
+| `at`, `anchor`, `foot`, `h` | Một điểm trên map, px của điểm đó trong ảnh, chân đế hộp lồi, chiều cao u |
+| `room` | Phòng chủ của hình |
+| `shared` | Vách chung với phòng này. Nền không chứa vách chung |
+| `show: "own"` | Vách cao. Hiện khi người ở `room`, hoặc khi phòng `shared` chưa được vẽ |
+| `show: "unless-shared"` | Vách thấp của phòng phía sau. Luôn hiện, trừ khi người ở phòng `shared` |
+| `door`, `state: "closed"` | Cánh cửa đang đóng. Cửa mở thì bỏ hình này, lòng cửa trong suốt nên thấy phòng sau |
 
-- `foot` là hộp lồi, đưa thẳng vào `sortScene` là ra đúng thứ tự ở sáu chỗ đứng thử. `h` là chiều cao vật, tính bằng u.
-- `type: "room"` và khóa `room:C1` là tên đề xuất, code chưa có.
-- C1 không có đèn hay cửa đổi trạng thái. Beacon B1 là vật của game, không nằm trong hình.
+| Phòng | `pxPerU` | Hình | Ghi chú |
+|---|---|---|---|
+| C1 | 66,2 | 10 | Có thêm `canh-cua-troi`, cánh cửa bung trôi ngoài vỏ |
+| C2 | 52,3 | 17 | Cửa D1, D2 lúc đóng là hình riêng |
+| C3 | 52,3 | 9 | Hai buồng, quầng sáng và hòm cũ đã gỡ bằng code. Bệ nhật ký là lớp riêng |
+| C5 | 52,3 | 11 | Ba tảng sập C4, trụ nguồn đang sáng, D1 lúc mở |
+| C7 | 47,9 | 13 | Hai ghế, bàn lái, bệ M3, ổ V1 là lớp riêng. Đèn tường vẽ sẵn: một sáng, một tắt |
+| C6 | 52,3 | 11 | **Phòng trống dựng bằng code**, không sinh ảnh: sàn và mảng vách bị Scrapmaw, neo, cáp, hòm che lấy từ tranh C5 và C2 cùng tọa độ (`phong_c6.py`). Cửa D3 lúc đóng là hình riêng |
+
+Beacon, hòm, buồng ngủ, manh mối, tia cáp chập là vật của game, không nằm trong hình.
+
+`to-kiem-D-tram.png` là cả trạm ghép từ đúng các hình này theo luật trên, lúc người ở C2 và lúc ở C6.
 
 Code cần xử lý khi gắn:
 
 | Việc | Vì sao |
 |---|---|
+| Phòng chưa mở cửa thì không vẽ (C5 chờ D1, C6 chờ D2, C7 chờ D3) | Camera nhìn từ trên xuống, vẽ ra là thấy Scrapmaw và Linh trước lúc tới |
+| Vẽ mọi `nen` từ xa tới gần, rồi mới tới lớp có `foot` | Nền phòng gần chồng lên mép nền phòng xa |
 | Đặt tranh ở mặt phẳng chơi, tắt sàn xám và khối vách của phòng đã có hình | Sàn trong tranh ở h = 0, sàn xám của code ở h = -2 |
-| Vách chung giữa hai phòng: người ở phòng nào thì dùng vách của phòng đó | C1 vẽ vách x = 8 cao 2,4 u, C2 vẽ cùng vách đó thấp 0,55 u. Để vách cao thì che mất dải sát vách của C2 |
-| Tủ đồ X 1,3 đến 5,3, Z 11,1 đến 11,95 cần va chạm | Dữ liệu chưa có, người bay xuyên qua tủ được |
+| Vách chung theo `shared`, `show` | C1 vẽ vách x = 8 cao 2,4 u, C2 vẽ cùng vách đó thấp 0,55 u. Để vách cao thì che mất dải sát vách của C2 |
+| Va chạm cho tủ đồ C1 (X 1,3 đến 5,3, Z 11,1 đến 11,95), trụ nguồn C2 (X 33,6 đến 34,6, Z 11,4 đến 12), bàn máy C6 (X 41,3 đến 45,3, Z 10,8 đến 12, đọc trên tranh), và mọi lớp đồ đạc ở C3, C7 (lấy `foot` trong khai báo) | Dữ liệu chưa có, người bay xuyên qua được |
 
 ### Scrapmaw hai pha, ba neo, lõi phòng (tạm, từ concept AI)
 
-ART-53, 2026-12-24. 16 hình, 381 KB. File `tam-concept/D/BS-1_*.webp`, khai báo `tam-concept/D/khai-bao-D-scrapmaw.json`. Nguồn: `art/C/16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-*`, chỉ đọc. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_scrapmaw.py`. Tờ kiểm: `to-kiem-D-scrapmaw-1.png`, `-2.png` cùng thư mục.
+ART-53, 2026-12-24. 17 hình, 411 KB. File `tam-concept/D/BS-1_*.webp`, khai báo `tam-concept/D/khai-bao-D-scrapmaw.json`. Nguồn: `art/C/16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-*`, chỉ đọc. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_scrapmaw.py`. Tờ kiểm: `to-kiem-D-C6-boss.png`, `to-kiem-D-C6-boss-quet.png`, `to-kiem-D-scrapmaw-2.png` cùng thư mục.
 
 | Khóa | `state` | Hình | `pxPerU` |
 |---|---|---|---|
@@ -192,6 +205,7 @@ ART-53, 2026-12-24. 16 hình, 381 KB. File `tam-concept/D/BS-1_*.webp`, khai bá
 | `BS-1` | `p1_attack` | Quét, càng đỏ | 70,5 |
 | `BS-1` | `transition` | Rời tổ | 70,5 |
 | `BS-1` | `p2`, `p2_attack`, `p2_open`, `p2_stagger` | Ngực đóng, lao húc, ngực mở, khựng vì điện | 99 |
+| `BS-1` | `p2_attack`, `facing: "trai-duoi"` | Lao húc lật ngang, quay xuống trái. Hai hướng quay lên dùng tạm hướng gần nhất | 99 |
 | `BS-1` | `dead` | Lõi vỡ | 99 |
 | `BS-1:NEO-N`, `BS-1:NEO-S`, `BS-1:NEO-E` | không, `broken` | Tấm neo kèm xúc tu tới thân, tấm neo vỡ. Mỗi neo một hình riêng vì ba tường khác góc | 70,5 |
 | `BS-1:NEO-S` | `cracked` | Neo rạn | 45,8 |
@@ -213,27 +227,21 @@ Không có hình hoặc còn lệch:
 | Việc | Ghi chú |
 |---|---|
 | Lao húc màu vàng | Bản đã duyệt không loang vàng thân, chỉ có vệt hướng do code vẽ |
-| Hướng của mọi dáng pha 2 | Mỗi dáng một hướng, lao húc chỉ quay xuống phải. Lao hướng khác thì hình sẽ ngược |
+| Hướng của mọi dáng pha 2 | Mỗi dáng một hướng, riêng lao húc có hai hướng quay xuống. Lao hướng lên thì chưa có hình |
 | Neo bắc, neo đông rạn | Chỉ có neo nam |
 | Gốc xúc tu bắc và đông lúc đứt | Khuất sau thân, chỉ mất xúc tu |
 | Chuyển từ `p1` sang `transition` | Tranh C6 vẽ lõi thấp hơn tâm phòng khoảng 1,3 u, nên lõi nhích lên khi chuyển pha |
 | Từ `transition` sang `p2` | Con vật nhỏ đi rõ: rời tổ rộng 8,6 u, pha 2 dài 6 u. Lệch có sẵn trong bản đã duyệt |
 
-### Các phòng còn lại có gì
+### Khoang Ember còn lại có gì
 
 | Phòng | Tranh gốc không chữ | `pxPerU` | Có sẵn | Thiếu hoặc phải gỡ |
 |---|---|---|---|---|
-| C2 | `c2-tay-a-1`, `c2-dong-a-1`, cửa D2 riêng | 52 | Phòng trống, D1 và D2 lúc đóng | Hình D1, D2 lúc mở nhìn từ C2. Ghép hai nửa ở x = 24 |
-| C3 | `c3-v2-a-1`, hai buồng riêng ở 331 | 52 | Phòng, code gỡ được hai buồng và hòm | Bệ nhật ký dính trong nền, giữ được vì không đổi |
-| C5 | `c5-a-1` | 52 | Phòng trống, D1 lúc mở, trụ nguồn sáng | D1 lúc đóng không cần, vì chỉ vào được khi đã mở |
-| C6 | `c6-v2-a-1` | 52 | D2 mở, C7 đóng | **Scrapmaw, lõi và ba neo vẽ dính trong phòng, không có phòng trống.** Hình rời của chúng đã có ở mục Scrapmaw, chỉ thiếu nền phòng. Cửa C7 mở nhìn từ C6 cũng chưa có |
-| C7 | `c7-a-1`, hai ghế riêng | 48 | Phòng, cửa từ C6 lúc mở | Không thiếu gì lớn |
 | KH01 | `04-cat-v2-va`, `05-c-1` | 37, 127 | Lúc hỏng và lúc đã sửa ở 37. Bản nét 127 còn vẽ hai giường đã bỏ | Bản nét có hai buồng mở của Ingrid và Linh |
 | KH02, KH03, KH13 | `04-cat-v2-va` | 37 | Một bản. KH02 đã vá và KH13 sáng 1 trong 5 phần có ở tờ 05 | Bản nét |
 | KH04, KH06 | `04-b-1`, `05-b-1` | 64 | Lúc hỏng và lúc đã sửa | Lối vào KH04 lúc đã sửa phải lấy từ bản 37 |
 | KH05 | `04-a-1`, `05-a-1` | 132 | Lúc hỏng và lúc đã sửa | Không thiếu |
 | KH07 | `06-cang-a-1`, `04-b-1` | 94, 64 | Đã sửa ở 94, hỏng ở 64. Fabricator ba màu, kẹp dock ba trạng thái | Lúc hỏng, dock 2 và 3 vẫn vẽ vòm |
 
-- C3, C5, C6, C7 vẽ vách phía gần camera thấp, nên mỗi phòng cũng chia lớp che như C1.
 - Ember trên web hiện là các màn bảng, chưa có cảnh đi lại và chưa có tọa độ phòng. Phải chốt cách hiện thì mới biết cần lớp che hay chỉ cần tranh.
 - Không phòng nào của Cinder đạt 83 px mỗi u, nên lên hình sẽ hơi mềm: C1 phóng 1,25 lần, C7 phóng 1,7 lần.

@@ -1,18 +1,17 @@
 """ART-53 nhóm D: Scrapmaw hai pha, ba neo và lõi phòng cho Demo web, tách từ driftlife/trang-thai (chỉ đọc).
 Tranh pha 1 cắt từ C6 nên tính được tọa độ map của từng neo. Mỗi xúc tu kèm tấm neo là một lớp, neo nào vỡ thì chỉ lớp đó đổi.
-python -X utf8 tach_scrapmaw.py -> tam-concept/D/BS-1_*.webp, khai-bao-D-scrapmaw.json, to-kiem-D-scrapmaw-1.png, -2.png"""
+python -X utf8 tach_scrapmaw.py -> tam-concept/D/BS-1_*.webp, khai-bao-D-scrapmaw.json, to-kiem-D-C6-boss.png, -boss-quet.png, to-kiem-D-scrapmaw-2.png"""
 import json, sys
 import numpy as np
 from scipy.ndimage import label
 from PIL import Image, ImageDraw, ImageOps
 import tach_driftlife as td
-from tach_phong import C, RA, che, font
+from tach_phong import C, PHONG, RA, che, font, tach, to_kiem as to_kiem_phong
 sys.dont_write_bytecode = True
 import dung_scrapmaw as ds                                                                                # noqa: E402
 
 G = td.NGUON / "gen"; U6 = 52.25; X6, Y6 = 762.1, 881.3                                                   # tranh C6: px mỗi u, chỗ của góc tây nam phòng
 c6 = lambda x, z, h=0: (X6 + (x - z) * .7071 * U6, Y6 - ((x + z) * .5 + h * .7071) * U6)
-PHONG = 40                                                                                               # C6 bắt đầu ở x = 40 trên map
 quet = lambda q, dx=0: (13 + dx + (q[0] - 575) * 1.35, 79 + (q[1] - 180) * 1.35)                          # điểm trên C6 ra tranh quét và rời tổ
 ran = lambda q: (991 + (q[0] - 575) * 460 / 525, 5 + (q[1] - 190) * 460 / 525)                            # ra tranh neo rạn
 A = lambda *p: [(x / 2, 80 + y / 2) for x, y in p]                                                       # đọc trên hình soi phóng 2 lần, gốc (0, 80)
@@ -50,7 +49,8 @@ def hinh():
     for n, q in NEO.items():
         o[n] = (cat(m2, q), P1, quet(c6(*CHAN_NEO[n])), .6, f"BS-1:{n}", None); o[f"{n}_broken"] = (cat(m2, VO[n]), P1, quet(c6(*CHAN_NEO[n]), 836), .6, f"BS-1:{n}", "broken")
     o["NEO-S_cracked"] = (cat(ds.tach(G / "scrapmaw-pha-1-a-1.png", khe=25), RAN), U6 * 460 / 525, ran(c6(*CHAN_NEO["NEO-S"])), .6, "BS-1:NEO-S", "cracked")
-    ds.to_boss = lambda tep, ten, phu, cot, *_: o.update({t: (c[3], 99, None, 1.4, "BS-1", t) for t, c in zip(("p2", "p2_attack", "p2_open", "p2_stagger", "dead"), cot)}); ds.pha_2(); return o
+    ds.to_boss = lambda tep, ten, phu, cot, *_: o.update({t: (c[3], 99, None, 1.4, "BS-1", t) for t, c in zip(("p2", "p2_attack", "p2_open", "p2_stagger", "dead"), cot)}); ds.pha_2()
+    o["p2_attack_trai"] = (ImageOps.mirror(o["p2_attack"][0]), *o["p2_attack"][1:]); return o
 
 
 def ghi(o):
@@ -60,7 +60,7 @@ def ghi(o):
         if tam is None: y, x = np.mgrid[:im.height, :im.width]; tam = ((w * x).sum() / w.sum(), (w * y).sum() / w.sum())      # pha 2 bơi tự do: lấy trọng tâm thân
         x0, y0, x1, y1 = im.getbbox(); n = int(np.ceil(max(tam[0] - x0, x1 - tam[0]))) + 4; g = (round(tam[0]) - n, min(y0 - 4, round(tam[1]) - 4), round(tam[0]) + n, max(y1 + 4, round(tam[1]) + 4)); im = im.crop(g); ten = f"BS-1_{t}"
         im.save(RA / f"{ten}.webp", quality=90, method=6); ra[t] = im; use.setdefault(khoa, []).append(ten)
-        bang[ten] = {"type": "sprite", "file": f"tam-concept/D/{ten}.webp", "pxPerU": round(u, 2), "anchorUp": round(g[3] - tam[1], 1), "base": {"r": r}, **({"state": tt} if tt else {}), "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"}
+        bang[ten] = {"type": "sprite", "file": f"tam-concept/D/{ten}.webp", "pxPerU": round(u, 2), "anchorUp": round(g[3] - tam[1], 1), "base": {"r": r}, **({"state": tt} if tt else {}), **({"facing": "trai-duoi" if "trai" in t else "phai-duoi"} if "p2_attack" in t else {}), "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"}
     (RA / "khai-bao-D-scrapmaw.json").write_text(json.dumps({"images": bang, "use": use}, ensure_ascii=False, indent=1) + "\n", "utf8"); return ra, bang
 
 
@@ -68,14 +68,8 @@ def to_kiem(ra, bang, S=83):
     viet = Image.open(C.parent / "16-concept-art-v2/nhan-vat/dang/viet-bay-1.png").convert("RGBA"); viet = viet.crop(viet.getbbox()); viet = viet.resize((round(viet.width * S / viet.height), S), Image.LANCZOS); SAN = (92, 85, 116)
     def dan(to, t, x, y): b = bang[f"BS-1_{t}"]; f = S / b["pxPerU"]; q = ra[t].resize((round(ra[t].width * f), round(ra[t].height * f)), Image.LANCZOS); to.paste(q, (round(x - q.width / 2), round(y + b["anchorUp"] * f - q.height)), q)
     def dau(ten): to = Image.new("RGB", (1920, 1080), "#121236"); d = ImageDraw.Draw(to); d.text((36, 18), ten, font=font(26), fill="#F3EFE6"); d.text((1884, 26), "Hình tạm, từ concept AI. Cỡ thật 83 px mỗi u", font=font(17, False), fill="#BEBCD8", anchor="ra"); return to, d
-    def canh(to, d, ox, oy, lop, chu):
-        M = lambda x, z, h=0: (ox + (x - z) * .7071 * S, oy - ((x + z) * .5 + h * .7071) * S); d.polygon([M(3.5, 0), M(16, 0), M(16, 12), M(3.5, 12)], fill=SAN); d.polygon([M(3.5, 12), M(16, 12), M(16, 12, 2.4), M(3.5, 12, 2.4)], fill=(122, 112, 150)); d.polygon([M(16, 0), M(16, 12), M(16, 12, 2.4), M(16, 0, 2.4)], fill=(108, 98, 134))
-        for r, m in ((1.8, (255, 220, 90)), (1, (255, 184, 64))): d.line([M(8 + r * np.cos(i * np.pi / 24), 6 + r * np.sin(i * np.pi / 24)) for i in range(49)], fill=m, width=2)
-        for t in lop: x, z = CHAN_NEO.get(t[:5], (8, 6)); dan(to, t, *M(x, z, .25 if t[:2] == "p1" else 0))
-        for x, z in CHAN_NEO.values(): d.line([M(x + .6 * np.cos(i * np.pi / 24), z + .6 * np.sin(i * np.pi / 24)) for i in range(49)], fill=(255, 70, 210), width=2)
-        x, y = M(5, 2.6, .25); to.paste(viet, (round(x - viet.width / 2), round(y - S)), viet); d.text((475, 968), chu, font=font(18), fill="#F3EFE6", anchor="mm")
-    def khung(ox, *a): im = Image.new("RGB", (950, 1000), "#121236"); canh(im, ImageDraw.Draw(im), 270, 985, *a); to.paste(im, (ox, 68))
-    to, d = dau("Scrapmaw pha 1, ghép từng lớp vào phòng C6"); khung(5, ("NEO-N", "NEO-E", "p1", "NEO-S"), "Ba neo còn, vòng hồng là vùng bắn trúng neo"); khung(965, ("NEO-N_broken", "NEO-E", "p1_attack", "NEO-S_broken"), "Neo bắc và nam đã đứt, đang quét (đỏ)"); to.save(C / "to-kiem-D-scrapmaw-1.png")
+    p = {**PHONG["C6"], "nguoi": {"1": (44.4, 2.6)}, "sau": ()}; h6, b6 = tach("C6", p); dat = lambda *t_: {t: (ra[t], bang[f"BS-1_{t}"], 40 + CHAN_NEO.get(t[:5], (8, 6))[0], CHAN_NEO.get(t[:5], (8, 6))[1], .25 if t[:2] == "p1" else 0) for t in t_}
+    to_kiem_phong("C6", p, h6, b6, vat=dat("NEO-N", "NEO-E", "p1", "NEO-S"), duoi="-boss"); to_kiem_phong("C6", p, h6, b6, vat=dat("NEO-N_broken", "NEO-E", "p1_attack", "NEO-S_broken"), duoi="-boss-quet")
     to, d = dau("Scrapmaw chuyển pha và pha 2"); d.rectangle((0, 64, 1920, 1080), fill=SAN)
     for t, x, y, ten in (("transition", 470, 640, "transition, lõi phòng là hình riêng"), ("p2", 1010, 300, "p2, ngực đóng"), ("p2_attack", 1400, 300, "p2_attack, lao húc"), ("NEO-S_cracked", 1730, 300, "neo nam rạn"), ("p2_open", 960, 830, "p2_open, ngực mở"), ("p2_stagger", 1330, 830, "p2_stagger, khựng"), ("dead", 1660, 830, "dead, lõi vỡ")):
         if t == "transition": dan(to, "loi", x, y)

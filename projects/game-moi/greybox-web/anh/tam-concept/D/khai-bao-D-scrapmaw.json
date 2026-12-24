@@ -137,6 +137,7 @@
     "r": 1.4
    },
    "state": "p2_attack",
+   "facing": "phai-duoi",
    "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
   },
   "BS-1_p2_open": {
@@ -171,6 +172,18 @@
    },
    "state": "dead",
    "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p2_attack_trai": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_attack_trai.webp",
+   "pxPerU": 99,
+   "anchorUp": 151.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_attack",
+   "facing": "trai-duoi",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
   }
  },
  "use": {
@@ -182,7 +195,8 @@
    "BS-1_p2_attack",
    "BS-1_p2_open",
    "BS-1_p2_stagger",
-   "BS-1_dead"
+   "BS-1_dead",
+   "BS-1_p2_attack_trai"
   ],
   "CORE": [
    "BS-1_loi"
