@@ -905,3 +905,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Số thử và chia việc: `briefs/dot26-song-dong.md`. Mọi số PROPOSED, Lead chơi rồi mới sửa GDD.
 - GDM hiểu "các đối tác" là thương nhân, nên tàu ở dock cũng dập dềnh.
 - Mở khóa Demo cho đợt này. Bản mời người lạ chơi thử lùi tới khi đợt 26 xong.
+- Lead chơi bản 2: "Nhân vật khi bắn cho giật lùi nhẹ để cảm giác có lực ấy". Số thử ở mục E của brief (PROPOSED). Người lùi thật trong mô phỏng, khác nhau theo từng súng.

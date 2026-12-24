@@ -95,6 +95,30 @@ Dựng bằng khớp như `dang.mjs` hiện có, hòa giữa hai dáng 0,1 đế
 
 Mô phỏng, tầm, va chạm và thời gian dùng đồ không đổi. Thời điểm bắn không chờ dáng.
 
+## E. Giật lùi khi bắn
+
+Lead 2026-12-24, sau khi chơi bản 2: "Nhân vật khi bắn cho giật lùi nhẹ để cảm giác có lực ấy". Ngoài không gian không có chỗ tựa chân, nên bắn là bị đẩy ngược lại.
+
+Một phát bắn có bốn lớp phản hồi, cùng bắt đầu ở khung bắn:
+
+| Lớp | Plasma Tether | Stasis Gun | Plasma Rifle |
+|---|---|---|---|
+| Người lùi thật, ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,10 u (1,55 u/s) |
+| Súng thụt về, rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,10 u trong 0,10 giây |
+| Thân ngả ra sau, tay co | 6 độ | 16 độ | 9 độ |
+| Rung màn hình | Không | 5 px trong 0,12 giây | 2 px trong 0,06 giây |
+
+- **Người lùi là thật**, có trong mô phỏng: cộng một lực đẩy vào vận tốc, phanh và gia tốc đang có tự kéo về. Đang giữ phím bay thì lực đẩy còn một nửa, để không khó lái.
+- Chặn ở vách như mọi chuyển động khác. Không đẩy người vào vùng hazard khi đang đứng sát mép: còn dưới 0,3 u thì bỏ phần lùi, giữ ba lớp kia.
+- Không làm lệch hướng ngắm, không ngắt thao tác, không tốn Oxy, không tính là di chuyển của người chơi khi đang gọi Recall.
+- Tether: chỉ giật ở phát bắn trượt hoặc phát bám đầu tiên. Đang giữ luồng thì dùng dáng ngả người căng dây đã có, không giật theo nhịp 0,8 giây.
+- Khoan và cắt: không lùi, chỉ rung tay như bản 2.
+- **Đầu bên kia cũng phải thấy lực:** con trúng đạn xê theo hướng bắn 0,12 u rồi trả lại trong 0,15 giây, chỉ là hình. Arc Eel 0,05 u, Scrapmaw không xê, chỉ lóe. Đầu nòng lóe sáng một khung, có vài hạt văng về hướng bắn.
+- Giảm chuyển động: tắt rung màn hình, giữ người lùi và súng thụt.
+- Số để trong một bảng riêng ở `config/chuong-1`, mỗi trang bị một dòng.
+
+**Phải đạt:** bắn liên tục Plasma Rifle 3 giây khi đứng yên thì trôi lùi không quá 0,9 u. Tay ngắm trung bình bắt mỗi loài không giảm quá 3 điểm phần trăm so với bản 2. Lead bắn thử thấy ba món khác lực nhau.
+
 ## Chia việc
 
 | Ai | Làm | Sau khi |
