@@ -24,7 +24,7 @@ Nhãn trạng thái dùng trong mọi tài liệu:
 - Fantasy: tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
 - Thể loại (LOCKED): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC. Thời gian phát triển 6 tháng, nhóm 1 GD, 4 Dev, 1 Artist 2D.
 - Hai vòng chơi (LOCKED D-R01-01): Expedition khoảng 60%, trạm và Giờ giao thương khoảng 40%. Đây là tỷ trọng định hướng cho cả game, không phải hạn mức từng ngày.
-- Góc nhìn (LOCKED): không gian 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic). Unity dựng cảnh 3D, mọi asset là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng, không có trục độ cao. Chiều sâu là hình ảnh, chỉ lớp L1 có luật chơi (D-MAP-01, xem [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md)).
+- Góc nhìn (LOCKED): không gian 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic). Unity dựng cảnh 3D, nhân vật người chơi là model 3D, mọi asset khác là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng, không có trục độ cao. Chiều sâu là hình ảnh, chỉ lớp L1 có luật chơi (D-MAP-01, xem [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md)).
 
 ## 2. Core Pillars (LOCKED D-R01-02)
 
@@ -288,7 +288,7 @@ Sau MVP, giữ thiết kế: thuyền viên thuê, khoang sinh quyển, Containm
 
 ## 13. Art Direction (L phong cách, G phần còn lại)
 
-- Phong cách (L, 2026-11-23, đổi camera 2026-12-20): không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian có hệ thống lớp sâu. Unity dựng cảnh 3D, mọi asset do artist 2D làm (sprite nhân vật, Driftlife, vật phẩm, nền, tile, hiệu ứng), không có model 3D
+- Phong cách (L, 2026-11-23, đổi camera 2026-12-20, nhân vật 3D 2026-12-24): không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian có hệ thống lớp sâu. Unity dựng cảnh 3D, nhân vật người chơi là model 3D dựng từ hình 2D đã duyệt. Mọi asset khác do artist 2D làm (Driftlife, công trình, xác tàu, vật phẩm, nền, tile, hiệu ứng), không có model 3D
 - Ảnh mẫu cảnh bay Lead duyệt (2026-11-23, nhánh codex-cty): [Thu hồi cạnh xác tàu](../art/gameplay-dai-gan-thu-hoi.png) và [Bay giữa bãi vỡ](../art/gameplay-dai-gan-bai-vo.png). Dùng làm mẫu bố cục, chiều sâu và độ đọc vật cản, Driftlife, tương tác ngoài không gian
 - Không khí: khoa học viễn tưởng sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần lên theo từng khoang sửa xong (thấy được tiến trình bằng mắt)
 - Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Giáp chế độ The Wardens trắng xương EDEBE0 và lục acid 7CFC3A, không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ▽, lam ngọc ○, vàng chanh □, hồng tím ◇

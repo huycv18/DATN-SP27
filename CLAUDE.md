@@ -11,7 +11,7 @@ Một câu: tỉnh dậy trên trạm hỏng giữa bãi vỡ của tàu mẹ, m
 |---|---|
 | Engine / nền tảng | Unity, PC (có thể mở rộng đa nền tảng) |
 | Multiplayer | Chơi đơn hoặc co-op online 2 đến 4 người, đều là cách chơi chính (chốt 2026-11-20). MVP có co-op 2 người (Lead chốt 2026-11-23) |
-| Art | Không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian nhân vật bay lơ lửng: Unity dựng cảnh 3D, mọi asset là 2D (Lead chốt 2026-11-23, đổi camera 2026-12-20) |
+| Art | Không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian nhân vật bay lơ lửng: Unity dựng cảnh 3D, nhân vật người chơi là model 3D, mọi asset khác là 2D (Lead chốt 2026-11-23, đổi camera 2026-12-20, nhân vật 3D 2026-12-24) |
 | Kinh doanh | Bán đứt, không gói bán |
 | Thể loại | Hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý (khá giống Dave the Diver) |
 | Nhóm | 1 Game Designer, 4 Game Developer, 1 Artist 2D |

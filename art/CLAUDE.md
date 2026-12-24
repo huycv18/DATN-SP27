@@ -23,7 +23,7 @@ Sản phẩm duy nhất: The Novent, slug `the-novent`, game PC ngang, kiểm �
 | GDD hiện hành | Gói bàn giao 22/12 (Lead chốt 2026-12-23). Tra `projects/game-moi/config/DecisionRegister.csv` (gốc repo) trước khi viết brief. Trái mã LOCKED thì sửa concept, không giữ vì đã duyệt |
 | Đang khác GDD | Không còn. GDD nhân vật đã sửa theo các chốt 2026-12-23 (GD-092) |
 | Đội hình | **MVP có hai PC: Nguyễn Việt (nam) và Niamh Doyle (nữ)** (Lead chốt 2026-12-23). Jonas và Mei là Sau MVP, chưa vẽ. Cả đội hình theo GDD: Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle. Ngoại hình ở `projects/game-moi/gdd/he-thong/ho-so-nhan-vat.md` mục 2b.1, tính cách ở `cot-truyen.md` cùng thư mục, mục 2.6 (gốc repo). Noor, Tariq và Jonas bản 22 tuổi là bản cũ, chỉ lưu trữ. File art nào còn ghi các bản đó thì theo GDD |
-| 3D | Lead chốt mọi asset là 2D. Không gọi `art-3d` khi Lead chưa mở lại luật này |
+| 3D | Lead chốt 2026-12-24: chỉ nhân vật người chơi là 3D, mọi asset khác là 2D. `art-3d` chỉ làm nhân vật người chơi |
 | Nơi lưu | Concept tiếp tục ở `C/`. Asset sản xuất mới ở `projects/the-novent/assets/<vai>/`. Không dời file cũ |
 | Ảnh AI | Dùng cho concept và thử ý. Không coi là asset cuối khi Nguyễn Anh Thơ chưa duyệt rõ. Asset dùng AI trong game phải ghi lại để khai báo trên Steam |
 | Pipeline gen | `pipeline/` có luật và cổng duyệt riêng. Không sửa hay chạy khi chưa được giao |

@@ -17,7 +17,7 @@ Cập nhật 2026-12-24. Mở file này trước, nó chỉ tới bản đang d�
 
 **Đã thống nhất với Lead 2026-12-24** (`projects/game-moi/DECISIONS.md` ở gốc repo, mục "Theo hướng art mới trên main"): style và cặp Việt, Niamh ở trên thay cặp `art-35`, `art-36`, `art-38` và luật nét manga. Việt mang ký hiệu ▽, Niamh cao 0,80 u, bỏ luật đồ trạm không mặc trắng. Dòng nào ở `production/BACKLOG.md` còn trỏ cặp cũ thì theo mục này. GDD và hệ thống map theo bản trên `main`.
 
-**Đã chốt với mọi hướng:** Unity dựng cảnh 3D, mọi asset là 2D, camera isometric kiểu Hades 2 (Lead 2026-12-20). File nào còn ghi top-down 45 độ là bản cũ.
+**Đã chốt với mọi hướng:** Unity dựng cảnh 3D, nhân vật người chơi là 3D, mọi asset khác là 2D (Lead 2026-12-24), camera isometric kiểu Hades 2 (Lead 2026-12-20). File nào còn ghi top-down 45 độ là bản cũ.
 
 **Hết hiệu lực về style, chỉ để tra:** `art-style-chung.md`, `dinh-huong-art.md`, `huong-dan-concept-tong-the.md`, `de-xuat-scope-concept-art.md`, `C/05-nhan-vat/style-ref-anime/`, `C/05-nhan-vat/style-5-huong/` và các thư mục `v6-*`.
 

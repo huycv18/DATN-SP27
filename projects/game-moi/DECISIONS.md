@@ -868,3 +868,12 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "tỉ lệ kích thước đồ vật và người đang lệch nhau [...] cái ghế to khổng lồ còn to hơn cả người".
 - Đồ đạc trong tranh phòng bị vẽ to gấp khoảng hai lần. Người và camera giữ nguyên, thu đồ đạc lại theo bảng `ban-giao/art/ti-le-do-vat.md` (PROPOSED). Hòm Seed, kho Seed, hòm kỹ thuật cũng nhỏ lại.
+
+## 2026-12-24: Asset 2D, nhân vật 3D
+
+- Hào đề xuất dựng map bằng khối 3D vì dễ hơn tilemap và xử lý chiều sâu, tường che người chơi tốt hơn. GDM phản biện, đề xuất dựng thử vách và xác tàu bằng khối. Lead: **"Chúng ta dùng assets 2D và nhân vật 3D thôi"** (LOCKED).
+- Áp cho cả Unity. Thay "mọi asset là 2D, không có model 3D" ngày 2026-11-23 và "Thử web trước" ngày 2026-12-23. Công trình, vách, xác tàu, đồ vật vẫn là hình 2D, không dựng thử khối 3D. Khối va chạm vẫn 3D như `ky-thuat.md` luật 39.
+- GDM hiểu "nhân vật" là nhân vật người chơi: Việt, Niamh, sau MVP có Jonas, Mei. Ingrid, Linh, thương nhân, Driftlife, Scrapmaw vẫn 2D. Lead chưa nói riêng từng nhóm.
+- Art bỏ hẳn sprite nhân vật nhiều hướng. Tranh 2D của nhân vật vẫn cần để dựng model, làm chân dung và tranh thoại.
+- Còn mở: cách xếp thứ tự che giữa model 3D và hình 2D, ai dựng, rig và làm hoạt ảnh cho Unity (gd-tech, nhóm Dev).
+- Tab OVERVIEW và Player trên Google Sheet chưa dán theo quyết định này.

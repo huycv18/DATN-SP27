@@ -4,7 +4,7 @@ Người viết: Tech Lead, 2026-12-23. Lead nói ở phiên Tech Lead: "À về
 
 **Chưa làm gì cho tới khi có hình 2D nhân vật đã duyệt.** File này để Art vẽ đúng thứ cần và để Dev bắt tay ngay khi có hình.
 
-**Lead chốt 2026-12-23: "Thử web trước".** Chỉ dựng cho bản web, chưa đổi luật của game Unity.
+**Lead chốt 2026-12-24: "Chúng ta dùng assets 2D và nhân vật 3D thôi".** Áp cho cả Unity, thay mốc "Thử web trước" ngày 2026-12-23.
 
 ## Thứ tự
 
@@ -13,7 +13,7 @@ Lead 2026-12-23, ở phiên GDM: "Nào chốt xong nhân vật thì chuyển nh�
 1. Lead gật mẫu đồ EVA (ART-38).
 2. Art giao ba góc thẳng, bảng màu và ảnh mặt của Việt, rồi của Niamh (ART-26).
 3. Có hình của ai thì dựng người đó và đưa vào greybox ngay. Việt trước, Niamh nối tiếp, không chờ Lead xem xong Việt.
-4. Lead xem trong game rồi góp ý. Có dùng 3D cho Unity hay không thì chốt sau, theo hai số ở mục "Khi Lead xem trong game".
+4. Lead xem trong game rồi góp ý. Unity cũng dùng nhân vật 3D (Lead 2026-12-24).
 
 ## Phạm vi
 
