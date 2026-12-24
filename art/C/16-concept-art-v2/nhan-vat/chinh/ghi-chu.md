@@ -124,3 +124,22 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Script `ghep_v7c.py`, `ghep_chon_v8.py`. 1 lượt sinh (`gen/niamh-ngoai-v7gen3-1.png`, chỉ lấy đầu và vùng vai, đèn).
 - Đo: đường kính mũ khoảng 0,115 (A) và 0,118 (B), hông từ 0,195 lên 0,223 chiều dài người (ước 1390 px). Chồng lên v4 từ y=380 xuống, trừ hông: 0 điểm đổi.
 - Còn lỗi: đầu quai đeo sát vai còn vài vệt tối khi phóng to. B vòng cổ to hơn A.
+
+## ART-54 vòng 8: chốt bản A, 2026-12-24
+- Người dùng chọn A. Ra `gen/niamh-ngoai-a-chot.png` (`don_a.py`), `turnaround-niamh-ngoai-v3.png` và nguồn `gen/niamh-ngoai-xoay-v3.png` (`ghep_bon_v3.py`, 1 lượt sinh tóc và mặt `gen/niamh-ngoai-v8xoay-1.png`, đầu mũ thu 82%), `do-ngoai-hai-nguoi-chot.png`.
+- Còn lệch khi phóng to: A đầu hai quai đeo còn gợn răng cưa nhẹ, góc nghiêng mép kính dưới phải đứt nét và nền vai dưới vòng cổ hơi phẳng.
+
+## ART-54 vòng 8b: mũ rộng thêm, đầu giữ nguyên, 2026-12-24 (chưa duyệt)
+- Ra (đuôi `-2`): `gen/niamh-ngoai-a-chot-2.png`, `gen/niamh-ngoai-xoay-v3-2.png`, `turnaround-niamh-ngoai-v3-2.png`, `do-ngoai-hai-nguoi-chot-2.png`. Script `mu_rong.py`, chỉ code.
+- Dáng bay: mũ khoảng 0,115 lên 0,128 chiều dài người, đầu (đỉnh tóc tới cằm) giữ khoảng 0,085. Bốn góc: mũ 0,12 lên 0,133.
+- Còn lỗi khi phóng to: kính quanh tóc phẳng hơn trước, vài vụn nét ở đáy kính (rõ nhất góc nghiêng).
+
+## ART-54 vòng 8c: vẽ lại riêng vùng đầu, 2026-12-24 (chưa duyệt)
+- Ra (đuôi `-3`): `gen/niamh-ngoai-a-chot-3.png`, `gen/niamh-ngoai-xoay-v3-3.png`, `turnaround-niamh-ngoai-v3-3.png`, `do-ngoai-hai-nguoi-chot-3.png`, `soi-dau-niamh.png`. Script `ghep_dau_v3.py`, `do_mu.py`. 1 lượt sinh dáng bay, 1 lượt bốn góc.
+- Đo so với `-2`: bề ngang mũ dáng bay 169 lên 171 px, bốn góc lệch 0,7 đến 3 phần trăm. Cỡ đầu giữ.
+- Còn lệch: nét và mảng màu vùng đầu phẳng, sạch hơn thân (thân còn vân vải).
+
+## ART-54 vòng 8c bổ sung: đầu to thêm 8%, 2026-12-24 (chưa duyệt)
+- `to_dau.py` phóng đầu trên hai ảnh vùng đầu đã sinh (không sinh lại), rồi `ghep_dau_v3.py` ghi lại các file đuôi `-3` (đè bản `-3` đầu nhỏ cùng vòng).
+- Đầu (đỉnh tóc tới cằm) khoảng 0,085 lên 0,092 chiều dài người. Mũ giữ như bản `-2`.
+- Còn lệch: vệt mờ ngang chân cổ ở góc 3/4 và mép tóc hơi gợn khi phóng rất to.
