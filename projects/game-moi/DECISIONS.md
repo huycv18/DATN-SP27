@@ -910,4 +910,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-24: Demo cho đi lại trong trạm, đợt 27
 
 - Lead: "Sao ko cho bay trong trạm mà đi chọn chức năng nhanh như vậy". Bỏ màn bấm chọn khoang, người chơi đi trong Station Ember và làm việc tại phòng, đúng D-ST-08 và `nguoi-choi.md` 2.8. Thay dòng "trạm dạng menu" GDM duyệt cho greybox web ngày 2026-12-23.
-- Đi bộ như ở cảng, không bay (PROPOSED theo GDD hiện có), chờ Lead xác nhận vì Lead nói "bay". Brief: `briefs/dot27-di-trong-tram.md`.
+- Lead chốt: **"Đi bộ"** (LOCKED), như ở cảng, không bay trong trạm. Khớp `nguoi-choi.md` 2.8. Brief: `briefs/dot27-di-trong-tram.md`.

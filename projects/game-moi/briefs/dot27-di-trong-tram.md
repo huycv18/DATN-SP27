@@ -12,7 +12,7 @@ Lead đúng. GDD vốn ghi người chơi đi lại trong trạm và làm việc
 - Từ xa chỉ được **xem**: Sổ tay, Kho, công thức, bản đồ (D-ST-08). Muốn làm thì phải tới phòng.
 - Cứu Ingrid, Linh xong thì họ đứng ở Xưởng và khoang liên lạc, tới gần nói chuyện được.
 
-**Đi bộ, không bay.** Trong trạm có trọng lực, giống cảng. Ngoài trời thì trôi, về nhà thì chân chạm sàn, hai cảm giác khác nhau làm rõ trạm là chỗ an toàn. Lead muốn bay trong trạm thì chỉ đổi cách di chuyển, phần còn lại dùng nguyên.
+**Đi bộ, không bay.** Trong trạm có trọng lực, giống cảng. Ngoài trời thì trôi, về nhà thì chân chạm sàn, hai cảm giác khác nhau làm rõ trạm là chỗ an toàn. Lead chốt "Đi bộ" ngày 2026-12-24.
 
 ## Bối cảnh
 
