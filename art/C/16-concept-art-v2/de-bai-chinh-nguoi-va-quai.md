@@ -26,12 +26,12 @@ Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "T�
 | Luật | Việt | Niamh | Ingrid | Linh |
 |---|---|---|---|---|
 | Đầu so với chiều cao | 1/13 | 1/9 | Khoảng 1/12, chưa tính búi tóc | Khoảng 1/11, tai nghe to so với đầu |
-| Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | Vai, bắp tay và cẳng tay rất to, thấp và rộng | Dáng cao mảnh, cổ dài, khối lớn nằm ở vạt áo xòe |
-| Eo | Nhỏ, ở 45% chiều cao | Khoảng 1/3 hông | Đai siết lại rõ, hẹp hơn hẳn vai | Rất nhỏ, đặt cao để chân dài |
-| Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Hông rộng rồi thuôn nhanh xuống cổ chân nhỏ | Rất dài, thuôn một mạch |
+| Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | To béo, lùn: khối tròn liền từ vai xuống hông, rộng nhất ở bụng, bụng hơi phệ | Dáng cao mảnh, cổ dài, khối lớn nằm ở vạt áo xòe |
+| Eo | Nhỏ, ở 45% chiều cao | Khoảng 1/3 hông | Không thắt eo, đai nằm dưới bụng | Rất nhỏ, đặt cao để chân dài |
+| Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Đùi đầy, thuôn đều xuống cổ chân nhỏ. Chân ngắn | Rất dài, thuôn một mạch |
 | Bàn chân | Nhỏ | Nhỏ | Nhỏ, không dùng bốt to bè | Nhỏ, không dùng bốt to bè |
 
-Cột Ingrid và Linh là đề xuất của điều hành, chờ người dùng duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
+Cột Ingrid theo người dùng 2026-12-24: "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Cột Linh là đề xuất của điều hành, chờ duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
 
 ## Phần B, bước 1: Ingrid và Linh, bản 2
 
