@@ -155,3 +155,85 @@ Không có hình:
 | TOL-401, TOL-601 đến 606 | Góc nhìn từ sau và từ trước | Chỉ có một góc nghiêng, quay sang trái |
 
 Code cần thêm để dùng đủ: trạng thái `n1`, `n2` theo độ bền còn lại (hình vỡ đã khai `done`, code nhận sẵn), chỗ nạp icon trong màn UI, chỗ gắn dụng cụ vào tay.
+
+## Nhóm D: phòng trong trạm, đợt thử C1 (tạm, từ concept AI)
+
+ART-53, 2026-12-24. 11 hình, 207 KB. File ở `tam-concept/D/`, khai báo ở `tam-concept/D/khai-bao-D.json`. Nguồn: `art/C/16-concept-art-v2/cinder-trong/gen/c1-v2-a-1.png`. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_phong.py`. Tờ kiểm: `art/C/17-demo-web/to-kiem-D.png`.
+
+Tranh vẽ cùng phép chiếu và cùng gốc tọa độ với `CinderScene`, nên không phải dời hay kéo. `pxPerU` 66,18 là cỡ thật của tranh.
+
+| Hình `PH-C1_*` | Là gì | Vẽ lúc nào |
+|---|---|---|
+| `nen` | Cả phòng, gồm cả vách. Lòng cửa sang C2 để trong suốt | Dưới mọi vật |
+| `hanh-lang-tam` | Mảng tối thay cho C2 trong lòng cửa | Trước `nen`. Có hình C2 thì bỏ |
+| `canh-cua-troi` | Cánh cửa bung và hai mảnh vỡ ngoài vỏ | Trước `nen` |
+| `tay-bac`, `tru-bac`, `tru-nam`, `tay-nam`, `nam` | Vách thấp và hai trụ cửa khí, phía gần camera | Xếp thứ tự cùng người, theo `foot` |
+| `dong-bac`, `ngang-cua`, `dong-nam` | Vách đông cao, chia ba ở cửa để người đi qua được | Xếp thứ tự cùng người, theo `foot` |
+
+- `foot` là hộp lồi, đưa thẳng vào `sortScene` là ra đúng thứ tự ở sáu chỗ đứng thử. `h` là chiều cao vật, tính bằng u.
+- `type: "room"` và khóa `room:C1` là tên đề xuất, code chưa có.
+- C1 không có đèn hay cửa đổi trạng thái. Beacon B1 là vật của game, không nằm trong hình.
+
+Code cần xử lý khi gắn:
+
+| Việc | Vì sao |
+|---|---|
+| Đặt tranh ở mặt phẳng chơi, tắt sàn xám và khối vách của phòng đã có hình | Sàn trong tranh ở h = 0, sàn xám của code ở h = -2 |
+| Vách chung giữa hai phòng: người ở phòng nào thì dùng vách của phòng đó | C1 vẽ vách x = 8 cao 2,4 u, C2 vẽ cùng vách đó thấp 0,55 u. Để vách cao thì che mất dải sát vách của C2 |
+| Tủ đồ X 1,3 đến 5,3, Z 11,1 đến 11,95 cần va chạm | Dữ liệu chưa có, người bay xuyên qua tủ được |
+
+### Scrapmaw hai pha, ba neo, lõi phòng (tạm, từ concept AI)
+
+ART-53, 2026-12-24. 16 hình, 381 KB. File `tam-concept/D/BS-1_*.webp`, khai báo `tam-concept/D/khai-bao-D-scrapmaw.json`. Nguồn: `art/C/16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-*`, chỉ đọc. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_scrapmaw.py`. Tờ kiểm: `to-kiem-D-scrapmaw-1.png`, `-2.png` cùng thư mục.
+
+| Khóa | `state` | Hình | `pxPerU` |
+|---|---|---|---|
+| `BS-1` | `p1` | Quấn quanh lõi. Gốc xúc tu nam đã đứt nằm sẵn, neo nam còn thì che kín | 70,5 |
+| `BS-1` | `p1_attack` | Quét, càng đỏ | 70,5 |
+| `BS-1` | `transition` | Rời tổ | 70,5 |
+| `BS-1` | `p2`, `p2_attack`, `p2_open`, `p2_stagger` | Ngực đóng, lao húc, ngực mở, khựng vì điện | 99 |
+| `BS-1` | `dead` | Lõi vỡ | 99 |
+| `BS-1:NEO-N`, `BS-1:NEO-S`, `BS-1:NEO-E` | không, `broken` | Tấm neo kèm xúc tu tới thân, tấm neo vỡ. Mỗi neo một hình riêng vì ba tường khác góc | 70,5 |
+| `BS-1:NEO-S` | `cracked` | Neo rạn | 45,8 |
+| `CORE` | không | Lõi phòng đứng riêng | 70,5 |
+
+Neo vỡ thì đổi hình neo đó, thân giữ nguyên. Vì vậy đủ mọi thứ tự phá neo mà không cần thêm hình thân.
+
+Code cần làm:
+
+| Việc | Vì sao |
+|---|---|
+| Đưa trạng thái trận vào `state` của thân | Thân hiện chỉ trả `alert`, `attack`, `drift` ở cả hai pha. Ghép từ `ctx.boss`: pha, có `attack`, `exposed`, `staggered` |
+| Giữ neo vỡ để vẽ hình `broken` | Neo hết HP thì rời danh sách, code đang vẽ đĩa xám thay chỗ |
+| Giữ thân khi chết | Thân rời danh sách ngay nên hình `dead` không bao giờ hiện |
+| Ẩn `CORE` và dây xích gạch đứt ở pha 1 | Hình thân pha 1 đã có lõi, hình neo đã có xúc tu |
+
+Không có hình hoặc còn lệch:
+
+| Việc | Ghi chú |
+|---|---|
+| Lao húc màu vàng | Bản đã duyệt không loang vàng thân, chỉ có vệt hướng do code vẽ |
+| Hướng của mọi dáng pha 2 | Mỗi dáng một hướng, lao húc chỉ quay xuống phải. Lao hướng khác thì hình sẽ ngược |
+| Neo bắc, neo đông rạn | Chỉ có neo nam |
+| Gốc xúc tu bắc và đông lúc đứt | Khuất sau thân, chỉ mất xúc tu |
+| Chuyển từ `p1` sang `transition` | Tranh C6 vẽ lõi thấp hơn tâm phòng khoảng 1,3 u, nên lõi nhích lên khi chuyển pha |
+| Từ `transition` sang `p2` | Con vật nhỏ đi rõ: rời tổ rộng 8,6 u, pha 2 dài 6 u. Lệch có sẵn trong bản đã duyệt |
+
+### Các phòng còn lại có gì
+
+| Phòng | Tranh gốc không chữ | `pxPerU` | Có sẵn | Thiếu hoặc phải gỡ |
+|---|---|---|---|---|
+| C2 | `c2-tay-a-1`, `c2-dong-a-1`, cửa D2 riêng | 52 | Phòng trống, D1 và D2 lúc đóng | Hình D1, D2 lúc mở nhìn từ C2. Ghép hai nửa ở x = 24 |
+| C3 | `c3-v2-a-1`, hai buồng riêng ở 331 | 52 | Phòng, code gỡ được hai buồng và hòm | Bệ nhật ký dính trong nền, giữ được vì không đổi |
+| C5 | `c5-a-1` | 52 | Phòng trống, D1 lúc mở, trụ nguồn sáng | D1 lúc đóng không cần, vì chỉ vào được khi đã mở |
+| C6 | `c6-v2-a-1` | 52 | D2 mở, C7 đóng | **Scrapmaw, lõi và ba neo vẽ dính trong phòng, không có phòng trống.** Hình rời của chúng đã có ở mục Scrapmaw, chỉ thiếu nền phòng. Cửa C7 mở nhìn từ C6 cũng chưa có |
+| C7 | `c7-a-1`, hai ghế riêng | 48 | Phòng, cửa từ C6 lúc mở | Không thiếu gì lớn |
+| KH01 | `04-cat-v2-va`, `05-c-1` | 37, 127 | Lúc hỏng và lúc đã sửa ở 37. Bản nét 127 còn vẽ hai giường đã bỏ | Bản nét có hai buồng mở của Ingrid và Linh |
+| KH02, KH03, KH13 | `04-cat-v2-va` | 37 | Một bản. KH02 đã vá và KH13 sáng 1 trong 5 phần có ở tờ 05 | Bản nét |
+| KH04, KH06 | `04-b-1`, `05-b-1` | 64 | Lúc hỏng và lúc đã sửa | Lối vào KH04 lúc đã sửa phải lấy từ bản 37 |
+| KH05 | `04-a-1`, `05-a-1` | 132 | Lúc hỏng và lúc đã sửa | Không thiếu |
+| KH07 | `06-cang-a-1`, `04-b-1` | 94, 64 | Đã sửa ở 94, hỏng ở 64. Fabricator ba màu, kẹp dock ba trạng thái | Lúc hỏng, dock 2 và 3 vẫn vẽ vòm |
+
+- C3, C5, C6, C7 vẽ vách phía gần camera thấp, nên mỗi phòng cũng chia lớp che như C1.
+- Ember trên web hiện là các màn bảng, chưa có cảnh đi lại và chưa có tọa độ phòng. Phải chốt cách hiện thì mới biết cần lớp che hay chỉ cần tranh.
+- Không phòng nào của Cinder đạt 83 px mỗi u, nên lên hình sẽ hơi mềm: C1 phóng 1,25 lần, C7 phóng 1,7 lần.

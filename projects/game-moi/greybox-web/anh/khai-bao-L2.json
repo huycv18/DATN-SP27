@@ -1,0 +1,224 @@
+{
+ "images": {
+  "L2-gan_a": {
+   "type": "sprite",
+   "file": "L2-gan_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 132,
+   "base": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-gan_b": {
+   "type": "sprite",
+   "file": "L2-gan_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 129,
+   "base": {
+    "w": 3.2,
+    "d": 2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-gan_c": {
+   "type": "sprite",
+   "file": "L2-gan_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 166,
+   "base": {
+    "w": 3,
+    "d": 2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-gan_d": {
+   "type": "sprite",
+   "file": "L2-gan_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 157,
+   "base": {
+    "w": 3.4,
+    "d": 1.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-gan_e": {
+   "type": "sprite",
+   "file": "L2-gan_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "w": 3.2,
+    "d": 2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-giua_a": {
+   "type": "sprite",
+   "file": "L2-giua_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 150,
+   "base": {
+    "w": 6.4,
+    "d": 2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-giua_b": {
+   "type": "sprite",
+   "file": "L2-giua_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 225,
+   "base": {
+    "w": 6.2,
+    "d": 2.1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-giua_c": {
+   "type": "sprite",
+   "file": "L2-giua_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 217,
+   "base": {
+    "w": 6.4,
+    "d": 2.1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-giua_d": {
+   "type": "sprite",
+   "file": "L2-giua_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 154,
+   "base": {
+    "w": 6.4,
+    "d": 1.9
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-giua_e": {
+   "type": "sprite",
+   "file": "L2-giua_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 165,
+   "base": {
+    "w": 6.4,
+    "d": 2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_a": {
+   "type": "sprite",
+   "file": "L2-xa_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 126,
+   "base": {
+    "w": 4,
+    "d": 2.88
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_b": {
+   "type": "sprite",
+   "file": "L2-xa_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 149,
+   "base": {
+    "w": 3.44,
+    "d": 3.8
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_c": {
+   "type": "sprite",
+   "file": "L2-xa_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 123,
+   "base": {
+    "w": 4,
+    "d": 2.48
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_d": {
+   "type": "sprite",
+   "file": "L2-xa_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 134,
+   "base": {
+    "w": 3.6,
+    "d": 3.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_e": {
+   "type": "sprite",
+   "file": "L2-xa_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 149,
+   "base": {
+    "w": 4,
+    "d": 3.6
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  },
+  "L2-xa_f": {
+   "type": "sprite",
+   "file": "L2-xa_f.webp",
+   "pxPerU": 108,
+   "anchorUp": 108,
+   "base": {
+    "w": 3.8,
+    "d": 2.64
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/nen_l2.py"
+  }
+ },
+ "use": {
+  "L2:wreck": [
+   "L2-gan_a",
+   "L2-gan_b",
+   "L2-gan_c",
+   "L2-gan_d",
+   "L2-gan_e",
+   "L2-giua_a",
+   "L2-giua_b",
+   "L2-giua_c",
+   "L2-giua_d",
+   "L2-giua_e"
+  ],
+  "L2:rock": [
+   "L2-xa_a",
+   "L2-xa_b",
+   "L2-xa_c",
+   "L2-xa_d",
+   "L2-xa_e",
+   "L2-xa_f"
+  ],
+  "L2:outer_belt_near": [
+   "L2-gan_a",
+   "L2-gan_b",
+   "L2-gan_c",
+   "L2-gan_d",
+   "L2-gan_e"
+  ],
+  "L2:outer_belt_mid": [
+   "L2-giua_a",
+   "L2-giua_b",
+   "L2-giua_c",
+   "L2-giua_d",
+   "L2-giua_e"
+  ],
+  "L2:outer_belt_far": [
+   "L2-xa_a",
+   "L2-xa_b",
+   "L2-xa_c",
+   "L2-xa_d",
+   "L2-xa_e",
+   "L2-xa_f"
+  ]
+ }
+}

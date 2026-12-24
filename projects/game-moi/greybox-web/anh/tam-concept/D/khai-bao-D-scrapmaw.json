@@ -1,0 +1,204 @@
+{
+ "images": {
+  "BS-1_p1": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p1.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 147.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "p1",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p1_attack": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p1_attack.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 161.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "p1_attack",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_transition": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_transition.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 67.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "transition",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_loi": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_loi.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 31.0,
+   "base": {
+    "r": 1
+   },
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-N": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 61.0,
+   "base": {
+    "r": 0.6
+   },
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-N_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 15.0,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-S": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 66.0,
+   "base": {
+    "r": 0.6
+   },
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-S_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 68.0,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-E": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 137.5,
+   "base": {
+    "r": 0.6
+   },
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-E_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 17.5,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_NEO-S_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_cracked.webp",
+   "pxPerU": 45.78,
+   "anchorUp": 46.9,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p2": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2.webp",
+   "pxPerU": 99,
+   "anchorUp": 206.9,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p2_attack": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_attack.webp",
+   "pxPerU": 99,
+   "anchorUp": 151.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_attack",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p2_open": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_open.webp",
+   "pxPerU": 99,
+   "anchorUp": 251.7,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_open",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_p2_stagger": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_stagger.webp",
+   "pxPerU": 99,
+   "anchorUp": 181.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_stagger",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  },
+  "BS-1_dead": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_dead.webp",
+   "pxPerU": 99,
+   "anchorUp": 175.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "dead",
+   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+  }
+ },
+ "use": {
+  "BS-1": [
+   "BS-1_p1",
+   "BS-1_p1_attack",
+   "BS-1_transition",
+   "BS-1_p2",
+   "BS-1_p2_attack",
+   "BS-1_p2_open",
+   "BS-1_p2_stagger",
+   "BS-1_dead"
+  ],
+  "CORE": [
+   "BS-1_loi"
+  ],
+  "BS-1:NEO-N": [
+   "BS-1_NEO-N",
+   "BS-1_NEO-N_broken"
+  ],
+  "BS-1:NEO-S": [
+   "BS-1_NEO-S",
+   "BS-1_NEO-S_broken",
+   "BS-1_NEO-S_cracked"
+  ],
+  "BS-1:NEO-E": [
+   "BS-1_NEO-E",
+   "BS-1_NEO-E_broken"
+  ]
+ }
+}
