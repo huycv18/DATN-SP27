@@ -105,10 +105,12 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
     zones: [], areas,
     labels: S.Areas.map((a) => ({ ...tenCua(db, a.Name), x: a.LabelPosition[0], z: a.LabelPosition[1] })),
     pockets: S.Pockets.map((p) => ({
-      id: p.PocketID, name: tenCua(db, p.Name).name, reward: p.Reward, open: plan.openPockets.has(p.PocketID),
+      id: p.PocketID, ...tenCua(db, p.Name), reward: p.Reward, open: plan.openPockets.has(p.PocketID),
       mouths: p.Mouths.map((m) => ({ x: m.Center[0], z: m.Center[1], width: m.Width, dir: m.Direction })),
       rooms: p.Rooms.map((k) => ({ x: k.Center[0], z: k.Center[1] })),
     })),
+    // Hẻm, cụm mốc và The Keel: tới gần thì World Map ghi tên (MapPlace, map.md 2.12). path: một điểm hay một đoạn.
+    places: (db.MapPlace ?? []).filter((p) => p.Path).map((p) => ({ id: p.MapPlaceID, kind: p.MapDisplayElementID, ...tenCua(db, p.Name), path: p.Path, r: p.DiscoveryRadius })),
     belly: { interior: S.Belly.Interior, hull: { x: S.Belly.Hull.Center[0], z: S.Belly.Hull.Center[1], w: S.Belly.Hull.Size[0], d: S.Belly.Hull.Size[1], rotDeg: S.Belly.Hull.RotationDeg, h: S.Belly.Hull.Height } },
     chunks: S.Grid.Cells.map((c) => {
       const [col, row] = c.GridPosition;

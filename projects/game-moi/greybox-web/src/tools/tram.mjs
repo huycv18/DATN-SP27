@@ -348,8 +348,9 @@ function moTamDung(ctx, ui) {
 }
 
 const CHU_GIAI = [['▲', 'Bạn', 'Player', () => `map-minh-${nhanVat()}`], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Recall Beacon', 'RecallBeacon', () => 'map-beacon-bat'],
-  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⚓', 'Station Ember', 'EmberMooring', () => 'map-nha']];
-export const moBanDo = (ctx) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))(khungBanDo(ctx, 'world_map')), dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx).some((v) => v.loai === id)).map(([ky, ten, id, hinh]) => ({ ky, ten, mau: mauBanDo(ctx, id), hinh: hinh?.() ?? null })) });
+  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⚓', 'Station Ember', 'EmberMooring', () => 'map-nha'],
+  ['●', 'Ngách mở', 'PocketOpen', () => 'map-ngach-1'], ['✕', 'Ngách đóng', 'PocketClosed', () => 'map-ngach-1-dong'], ['●', 'Hẻm', 'Passage'], ['●', 'Mốc lớn', 'Landmark']];
+export const moBanDo = (ctx, thay) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))(khungBanDo(ctx, 'world_map')), dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx, thay).some((v) => v.loai === id)).map(([ky, ten, id, hinh]) => ({ ky, ten, mau: mauBanDo(ctx, id), hinh: hinh?.() ?? null })) });
 
 function moHetChuong(ctx) {
   const g = ctx.game;
@@ -521,7 +522,7 @@ export function moHinhTram(ctx, ui, viec) {
   if (g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));
-  if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx));
+  if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx, ui.suong?.thay));
   const phong = ui.phong ?? '';
   if (phong === 'cuakhi') return ra('cuakhi', manCuaKhi, moCuaKhi(ctx, ui));
   if (phong === 'kho') return ra('kho', manKho, manKho.moHinh(ctx, ui.khoUi));

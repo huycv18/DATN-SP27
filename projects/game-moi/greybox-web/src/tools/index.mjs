@@ -6,7 +6,7 @@ import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -148,6 +148,13 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       if (v && !trongCinder(ctx.map)) (trang.suong.vung ??= new Set()).add(v.ten);
     }
     for (const k of moi) moO(k);
+    // Địa danh vừa tới gần. Loại nhớ qua chuyến thì theo bản lưu.
+    const nho = ctx.game?.flags;
+    const thay = (trang.suong.thay ??= new Set(Object.keys(nho?.diaDanh ?? {})));
+    for (const d of diaDanhMoi(ctx, thay)) {
+      thay.add(d.id);
+      if (d.giu && nho) (nho.diaDanh ??= {})[d.id] = 1;
+    }
   }
 
   const viec = {
@@ -187,6 +194,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
     trang.banDoMo = mo;
+    trang.chonMap = null;
     ctx.events.emit(mo ? 'map:open' : 'map:close', {});
     viec.ve?.(); // chú giải và màn trạm đổi theo World Map
   }
@@ -201,7 +209,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const m = trang.man;
     if (!lop) return;
     if (m) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
-    else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx), (mo) => manBanDo.dung(mo));
+    else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));
     else lop.dong();
   };
   viec.ve = () => {
@@ -308,6 +316,18 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     },
   };
 
+  // World Map mở thì mũi tên đi qua các địa danh, không lái người. Bắt trước phần đọc phím của game.
+  cua.addEventListener('keydown', (e) => {
+    const buoc = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code];
+    if (!buoc || !trang.banDoMo || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => v.ten);
+    if (!ds.length) return;
+    const i = ds.indexOf(trang.chonMap);
+    trang.chonMap = ds[i < 0 ? (buoc > 0 ? 0 : ds.length - 1) : (i + buoc + ds.length) % ds.length];
+  }, true);
+
   const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
   cua.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -325,6 +345,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (!e.repeat) { lam(); bang.ve(); }
   });
   cua.addEventListener('mousemove', (e) => {
+    trang.chuotMap = trang.banDoMo ? sangMan(e) : null;
     if (!trang.thuoc || e.target !== man) return;
     const d = sangMan(e);
     trang.chuot = ctx.camera.toWorld(d.x, d.y);

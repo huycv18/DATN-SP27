@@ -24,6 +24,7 @@
   import { taoLop } from './src/ui/lop.mjs';
   import { kiemPhanTu } from './src/ui/kiem.mjs';
   import { baoDong } from './src/ui/bo.mjs';
+  import { taoThanh } from './src/ui/chi-dan.mjs';
   import { MAN } from './src/ui/danh-sach.mjs';
   import { napHinhMan, napHinhVat } from './src/ui/hinh-vat.mjs';
   import { napC1 } from './src/data/chuong-1.mjs';
@@ -59,6 +60,9 @@
     ve(m.id, $('tt').value);
   }
 
+  // Câu chỉ dẫn có thể hiện ở từng màn, theo BUOC trong src/tools/chi-dan.mjs.
+  const THANH = { tinhday: ['tut.t30'], 'tinh-day': ['tut.t30'], tram: ['tut.t12', 'tut.t32', 'tut.t03'], khoang: ['tut.t12'], 'cua-khi': ['tut.t03'],
+    'chuan-bi-ban': ['tut.t21'], 'bao-cao': ['tut.t26'], cang: ['tut.t22'], hud: ['tut.t39', 'demo.rim'] };
   window.kiemUi = async () => {
     await document.fonts.ready;
     const loi = [];
@@ -69,6 +73,13 @@
           ve(m.id, tt);
           // Mỗi trạng thái kèm một dòng báo dài hai dòng, để kiểm lề và chỗ đè.
           lop.bao(baoDong('Chuyến dở đã tính là thất bại, Cargo mang theo đã mất hết', 'thieu', 0));
+          const thanh = taoThanh();
+          lop.goc.append(thanh);
+          for (const ma of THANH[m.id] ?? []) {
+            thanh.capNhat({ ma, phim: {} }, m.id === 'cang' ? 'cang' : m.id === 'hud' ? 'bay' : 'man');
+            loi.push(...kiemPhanTu(lop.goc).filter((l) => l.startsWith('thanh')).map((l) => `${rong} ${m.id} / ${tt} / ${ma}: ${l}`));
+          }
+          thanh.remove();
           loi.push(...kiemPhanTu(lop.goc).map((l) => `${rong} ${m.id} / ${tt}: ${l}`));
         }
       }

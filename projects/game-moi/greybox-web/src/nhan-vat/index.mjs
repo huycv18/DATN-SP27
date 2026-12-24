@@ -8,7 +8,7 @@ import { PX_U } from '../core/camera.mjs';
 
 export { NGUOI, HINH, dungModel };
 export const TEN = { viet: 'Việt', niamh: 'Niamh' };
-const NUA = 0.85; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
+const NUA = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
 const RAD = Math.PI / 180;
 
@@ -52,7 +52,15 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
 
   const lay = (id, bo) => {
     const khoa = `${id}|${bo}`;
-    if (!kho.has(khoa)) { kho.set(khoa, dungModel(k, id, bo, chat)); canh.add(kho.get(khoa).khop.goc); }
+    if (!kho.has(khoa)) {
+      const m = dungModel(k, id, bo, chat);
+      // Bàn tay: đáy của cẳng tay phải, trong hệ của khớp khuỷu.
+      const hop = new T.Box3();
+      m.khop.khuyuP.children.forEach((c) => { if (c.geometry) { c.geometry.computeBoundingBox(); hop.union(c.geometry.boundingBox); } });
+      m.tay = hop.isEmpty() ? null : hop.getCenter(new T.Vector3()).setY(hop.min.y + 0.03);
+      kho.set(khoa, m);
+      canh.add(m.khop.goc);
+    }
     for (const [ten, m] of kho) m.khop.goc.visible = ten === khoa;
     return kho.get(khoa);
   };
@@ -89,7 +97,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    chup, DANG_THANG,
+    chup, DANG_THANG, banTay: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true } = {}) {
       if (mat) return false;
@@ -104,6 +112,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
       g.globalAlpha = cu;
+      const m = kho.get(`${id}|${bo}`);
+      const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
+      this.banTay = v && { x: v.x * NUA, y: -v.y * NUA };
       return true;
     },
   };

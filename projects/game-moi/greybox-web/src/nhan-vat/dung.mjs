@@ -1,7 +1,10 @@
 // Ráp Việt và Niamh từ số đo và nét vẽ của Art (so-do.mjs, anh/nhan-vat/), thêm mũ kính, khăn vai, ống thở.
 import DO from './so-do.mjs';
 
-export const NGUOI = { viet: { cao: 1 }, niamh: { cao: 0.8 } }; // u, ho-so-nhan-vat.md
+// cao: u, chiều cao đo trên màn lúc đứng thẳng (ho-so-nhan-vat.md, ti-le-do-vat.md). bu: camera chúc 45 độ làm người ngắn đi,
+// Việt còn 0,905 và Niamh 0,684, nên dựng model cao hơn bấy nhiêu.
+export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.8, bu: 0.8 / 0.684 } };
+export const coModelCua = (id) => NGUOI[id].cao * NGUOI[id].bu;
 export const HINH = (id, bo) => `${id}-${bo}`;
 
 // Khuôn khăn vai và mũ theo tranh góc trước và góc nghiêng.
@@ -67,6 +70,6 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
     them('dau', k.ong([[-r.tai, my + 0.02, 0.018], [-r.tai * 0.94, my + 0.004, mz * 0.6], [mx, my, mz]], 0.0022, 'navy'));
   }
   for (const [ten, manh] of Object.entries(theoKhop)) k.gan(khop[ten], manh, cho[ten], chat(HINH(id, bo)));
-  khop.goc.scale.setScalar(NGUOI[id].cao);
-  return { khop, cao: NGUOI[id].cao };
+  khop.goc.scale.setScalar(coModelCua(id));
+  return { khop, cao: coModelCua(id) };
 }

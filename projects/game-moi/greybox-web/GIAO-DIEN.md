@@ -122,7 +122,8 @@ Hình, chữ, cỡ và thời gian hiện của từng trạng thái theo `ux-ui
 2. Hai phần tử có chữ đè nhau.
 3. Màn có nhiều hơn một nút chính, hoặc nút tắt không có lý do.
 4. Chữ dưới 20 px ở cỡ thiết kế.
-5. Mã nội bộ lộ ra màn: `RES-`, `SMP-`, `TOL-`, `KH0`, `UI-`, `HUD-`.
+5. Thanh chỉ dẫn đè lên hộp hay chữ khác, thử với mọi câu có thể hiện ở màn đó.
+6. Mã nội bộ lộ ra màn: `RES-`, `SMP-`, `TOL-`, `KH0`, `UI-`, `HUD-`.
 
 `test/ui.test.mjs` kiểm phần không cần trình duyệt: model đủ trạng thái, mã màu chỉ có trong `mau.mjs`, `oxy` chỉ dùng ở thanh Oxy của HUD.
 

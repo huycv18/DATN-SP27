@@ -7,7 +7,17 @@ export const mauNguoi = () => MAU_NGUOI[nhanVat()];
 
 export const coModel = (ctx) => !!ctx.render?.nhanVat && ctx.render.imageMode !== 'khoi';
 
+let tay = null; // bàn tay phải của model ở khung vừa vẽ, u trên màn tính từ giữa người
 export function veNguoi(ctx, g, cam, pl, time, them = {}) {
-  if (!coModel(ctx)) return false;
-  return ctx.render.nhanVat.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), ...them });
+  tay = null;
+  if (!coModel(ctx) || !ctx.render.nhanVat.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), ...them })) return false;
+  tay = ctx.render.nhanVat.banTay;
+  return true;
+}
+/** Bàn tay phải trên màn, null khi không vẽ bằng model. Trễ một khung khi dụng cụ vẽ trước người, mắt không thấy. */
+export function banTay(cam, pl) {
+  if (!tay) return null;
+  const p = cam.toScreen(pl.x, pl.z, 0.5);
+  const k = 108 * cam.scale();
+  return { x: p.x + tay.x * k, y: p.y + tay.y * k };
 }

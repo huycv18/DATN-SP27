@@ -97,6 +97,10 @@ export const KIEU = `${NAP_PHONG}
 .ui-chi-dan{position:absolute;left:50%;bottom:236px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;pointer-events:none;
   padding:10px 40px;font-size:26px;font-weight:600;color:var(--ui-chu);background:var(--ui-panel);background-clip:padding-box;border-radius:14px;z-index:5;${vien('the-ten', '24 34', 8)}}
 .ui-chi-dan[hidden]{display:none}
+.ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-hud-ten{visibility:hidden}
+.ui-sao{display:inline-flex;gap:2px;vertical-align:-3px}
+.ui-sao i{width:22px;height:22px;background:url(anh/ui/sao-dac.webp) center/contain no-repeat}
+.ui-sao i.rong{background-image:url(anh/ui/sao-rong.webp)}
 .ui-chi-dan[data-o=man]{bottom:20px}
 .ui-chi-dan[data-o=cang]{bottom:128px}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
@@ -243,7 +247,9 @@ export const KIEU = `${NAP_PHONG}
 
 /* UI-10 Trạm trên tranh mặt cắt */
 .ui-tram,.ui-thoai,.ui-tranh-tram{position:absolute;inset:0}
-.ui-tram{isolation:isolate}
+.ui-tram{isolation:isolate;background:var(--ui-nen-tram)}
+/* Dịch tranh xuống một chút cho tấm pin không nằm dưới tên trạm */
+.ui-goc .ui-tram>.ui-tranh-tram,.ui-goc .ui-tram>.ui-phong{transform:translateY(24px)}
 .ui-tranh-tram{width:100%;height:100%;pointer-events:none;z-index:-1}
 .ui-tram .ui-dau{position:absolute;left:58px;right:58px;top:32px;height:64px}
 .ui-tram .ui-dau .ui-phai{gap:12px}
@@ -291,7 +297,7 @@ export const KIEU = `${NAP_PHONG}
 
 /* UI-31 Cargo: panel bên phải x 56-95, y 8-92. Phần còn lại của màn vẫn nhận chuột. */
 .ui-man-lop:has([data-bay]){pointer-events:none}
-.ui-cargo{position:absolute;left:1152px;top:96px;width:672px;height:888px;display:flex;pointer-events:auto}
+.ui-cargo{position:absolute;left:1204px;top:96px;width:620px;height:888px;display:flex;pointer-events:auto}
 .ui-cargo .ui-panel{gap:12px;padding:24px 32px}
 .ui-cargo-dau{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .ui-cargo-so{font-size:56px;line-height:1.1;font-weight:700}

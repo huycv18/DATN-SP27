@@ -262,7 +262,7 @@ test('quãng ngắn nhất trên map dự phòng khớp bảng 6.1 của gd-worl
 });
 
 // HUD và bản đồ: phần tính của src/tools.
-import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, mucOxy, doNhay, moHinhHud, thuocDo,
+import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, diaDanhMoi, xepNhan, mucOxy, doNhay, moHinhHud, thuocDo,
   bienCanh, vatBanDo, docMapChon, cuaTheoPhim } from '../src/tools/logic.mjs';
 import { readFileSync } from 'node:fs';
 import { gan as near } from './khung.mjs';
@@ -643,4 +643,29 @@ test('bản ghi phím: decline nằm ở bit cuối, phát lại ra đúng, bả
   // 63: sáu phím cũ cùng giữ, chưa có bit decline.
   const cu = metrics.giaiInput([1, 0, 0, 0, 0, 0, 63]);
   assert.deepEqual([cu.dash, cu.useOxygenHeld, cu.decline], [true, true, false]);
+});
+
+test('địa danh World Map: tới gần mới biết, ngách quên theo chuyến, hẻm và mốc nhớ lại, nhãn không đè nhau', () => {
+  const g = gia({ landmarks: [] });
+  Object.assign(g.ctx.map, {
+    pockets: [{ id: 'P1', name: 'Hốc', note: '', open: false, mouths: [{ x: 50, z: 0 }], rooms: [{ x: 55, z: 0 }] }],
+    places: [{ id: 'L1', kind: 'Landmark', name: 'Mốc', note: '', path: [[0, 0], [40, 0]], r: 12 }],
+  });
+  Object.assign(g.ctx.player, { x: 20, z: 13 });
+  const thay = new Set();
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), []);
+  g.ctx.player.z = 11; // gần giữa đoạn, xa hai đầu
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), [{ id: 'L1', giu: true }]);
+  Object.assign(g.ctx.player, { x: 58, z: 0 });
+  thay.add('L1');
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), [{ id: 'P1', giu: false }]);
+  const co = (s) => vatTrenBanDo(g.ctx, s).filter((v) => ['Landmark', 'PocketClosed'].includes(v.loai)).map((v) => v.loai);
+  assert.deepEqual([co(), co(new Set(['L1', 'P1']))], [[], ['Landmark', 'PocketClosed']]);
+
+  const o = { x: 500, y: 300, w: 200, h: 80, can: true };
+  const [a, b, c] = xepNhan([o, o, { ...o, can: false }], [{ x: 500, y: 300, w: 60, h: 60 }], { x: 0, y: 0, w: 1000, h: 600 });
+  assert.ok(Math.abs(a.x - b.x) >= 200 || Math.abs(a.y - b.y) >= 80);
+  assert.ok(Math.abs(a.y - 300) >= 70 && Math.abs(b.y - 300) >= 70); // tránh cả dấu ở giữa
+  assert.equal(c, null); // hết chỗ thì bỏ, trừ nhãn buộc phải hiện
+  assert.deepEqual(xepNhan([{ ...o, can: false }, o], [], { x: 0, y: 0, w: 100, h: 100 }), [null, { x: 500, y: 300 }]);
 });

@@ -1,9 +1,10 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
 import { MAU, MAU_CANVAS, PHONG } from '../ui/mau.mjs';
-import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo } from './logic.mjs';
+import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo, diaDanhDaBiet, xepNhan } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
 import { anhMan, cacVung } from '../ui/hinh-vat.mjs';
 import { nhanVat } from '../data/cai-dat.mjs';
+import { trongVien } from '../map/vien.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 
 const RONG = 1920;
@@ -251,7 +252,8 @@ function veBanDo(g, ctx, trang, id, tam) {
   g.imageSmoothingEnabled = true;
   const suong = phuNho ?? (nen ? tamSuong(trang, k, chuyen) : null);
   if (suong) g.drawImage(suong, k.x, k.y);
-  for (const v of vatTrenBanDo(ctx)) {
+  const vat = vatTrenBanDo(ctx, su.thay);
+  for (const v of vat) {
     const mau = mauBanDo(ctx, v.loai);
     if (v.loai === 'RecoveryCorridor') {
       duong(g, khung(v), true);
@@ -261,7 +263,18 @@ function veBanDo(g, ctx, trang, id, tam) {
       g.globalAlpha = 1;
     } else if (v.loai === 'ZoneBounds') {
       // Rìa cũ: chỉ World Map. Rìa mở: thêm Minimap, không kèm tên, cạnh đông (Rạn vụn, vật rắn) vẽ liền.
-      if (nen || (id !== 'world_map' && !v.dut)) continue; // trên tranh thì mép map đã có hình, chỗ chưa tới có sương
+      if (nen && id === 'world_map' && v.vien) {
+        // Nét đứt mờ trên sương, để biết còn bao nhiêu chỗ chưa tới.
+        g.globalAlpha = 0.45;
+        g.strokeStyle = mau;
+        g.lineWidth = 2.5;
+        g.setLineDash([12, 9]);
+        duong(g, v.vien.map(([x, z]) => chuyen(x, z)), true);
+        g.stroke();
+        g.setLineDash([]);
+        g.globalAlpha = 1;
+      }
+      if (nen || (id !== 'world_map' && !v.dut)) continue;
       g.strokeStyle = mau;
       g.lineWidth = 2;
       if (v.vien) {
@@ -284,10 +297,20 @@ function veBanDo(g, ctx, trang, id, tam) {
       const t = chuyen((v.minX + v.maxX) / 2, (v.minZ + v.maxZ) / 2);
       chu(g, v.ten, t.x, k.y + 70, { co: 24, dam: 700, canh: 'center', mau });
     } else if (v.loai === 'AreaLabel') {
-      if (id !== 'world_map' || (nen && cacVung().length && !trang.suong.vung?.has(v.ten))) continue; // chưa vào vùng thì chưa có tên
+      if (id !== 'world_map' || nen) continue; // trên tranh thì veNhan lo
       const t = chuyen(v.x, v.z);
       chu(g, v.ten, t.x, t.y, { co: 24, dam: 700, canh: 'center' });
-      xuongDong(v.chuThich, 22).forEach((d, i) => chu(g, d, t.x, t.y + 25 + i * 24, { co: 20, canh: 'center', mau: MAU.chuPhu }));
+    } else if (v.so) {
+      if (id === 'minimap' && v.loai !== 'PocketOpen') continue; // ngách đóng không lên Minimap
+      const t = chuyen(v.x, v.z);
+      if (dat(g, `dau:map-ngach-${v.so}${v.loai === 'PocketOpen' ? '' : '-dong'}`, t, id === 'minimap' ? 28 : 40)) continue;
+      g.fillStyle = mau;
+      g.beginPath(); g.arc(t.x, t.y, 8, 0, Math.PI * 2); g.fill();
+    } else if (v.loai === 'Passage' || v.loai === 'Landmark') {
+      if (id !== 'world_map') continue;
+      const t = chuyen(v.x, v.z);
+      g.fillStyle = mau;
+      g.beginPath(); g.arc(t.x, t.y, 5, 0, Math.PI * 2); g.fill();
     } else if (v.loai === 'EmberMooring') {
       // Có hình thì dấu nhà ở đúng Station Ember, không thì mỏ neo ở Ember Mooring.
       if (nen && dat(g, 'dau:map-nha', chuyen(ctx.map.spawn?.x ?? 0, ctx.map.spawn?.z ?? 36), id === 'minimap' ? 36 : 48)) continue;
@@ -340,8 +363,46 @@ function veBanDo(g, ctx, trang, id, tam) {
       g.fill();
     }
   }
+  if (nen && id === 'world_map') veNhan(g, ctx, trang, k, chuyen, vat);
   g.restore();
   return k;
+}
+
+const CO_DAU = { Player: 60, CinderEntrance: 48, EmberMooring: 48, RecallBeacon: 56, PocketOpen: 40, PocketClosed: 40, Passage: 12, Landmark: 12 };
+
+// Tên địa danh trên tranh map. Câu tả chỉ ở vùng đang đứng và chỗ đang trỏ hay chọn (ux-tung-man.md U1.5). Nhãn tránh dấu và tránh nhau.
+function veNhan(g, ctx, trang, k, chuyen, vat) {
+  const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => ({ ...v, t: chuyen(v.x, v.z) }));
+  const c = trang.chuotMap;
+  const tro = c && ds.map((v) => ({ v, d: Math.hypot(v.t.x - c.x, v.t.y - c.y) })).filter((o) => o.d < 44).sort((a, b) => a.d - b.d)[0]?.v;
+  const chon = tro ?? ds.find((v) => v.ten === trang.chonMap);
+  const { x, z } = ctx.player;
+  const nay = cacVung().find((o) => o.vong.some((vong) => trongVien(vong, x, z)))?.ten;
+  const hang = (v) => (v === chon ? 0 : v.ten === nay ? 1 : ['AreaLabel', 'Landmark', 'Passage'].indexOf(v.loai) + 2);
+  const nhan = ds.filter((v) => !v.so || v === chon).sort((a, b) => hang(a) - hang(b)).map((v) => {
+    const chinh = v.loai === 'AreaLabel' || v === chon;
+    const co = chinh ? 24 : 20;
+    const dong = v === chon || v.ten === nay ? xuongDong(v.chuThich, 22) : [];
+    g.font = CHU(co, 700);
+    const ten = g.measureText(v.ten).width;
+    g.font = CHU(20);
+    return { ...v, co, dong, ten: v.ten, x: v.t.x, y: v.t.y, w: Math.max(ten, ...dong.map((d) => g.measureText(d).width)), h: 28 + dong.length * 24, can: chinh, khe: v.loai === 'Passage' || v.loai === 'Landmark' ? 14 : 34 };
+  });
+  const chan = vat.filter((v) => CO_DAU[v.loai]).map((v) => {
+    const goc = v.loai === 'EmberMooring' ? { x: ctx.map.spawn?.x ?? 0, z: ctx.map.spawn?.z ?? 36 } : v;
+    return { ...chuyen(goc.x, goc.z), w: CO_DAU[v.loai], h: CO_DAU[v.loai] };
+  });
+  xepNhan(nhan, chan, k).forEach((o, i) => {
+    if (!o) return;
+    const n = nhan[i];
+    const y = o.y - n.h / 2 + 14;
+    chu(g, n.ten, o.x, y, { co: n.co, dam: 700, canh: 'center', ...(n.loai !== 'AreaLabel' && { mau: mauBanDo(ctx, n.loai) }) });
+    n.dong.forEach((d, j) => chu(g, d, o.x, y + 25 + j * 24, { co: 20, canh: 'center', mau: MAU.chuPhu }));
+  });
+  if (!chon) return;
+  g.strokeStyle = MAU.amber;
+  g.lineWidth = 3;
+  g.beginPath(); g.arc(chon.t.x, chon.t.y, chon.so ? 26 : 14, 0, Math.PI * 2); g.stroke();
 }
 
 export function veMinimap(g, ctx, trang) {

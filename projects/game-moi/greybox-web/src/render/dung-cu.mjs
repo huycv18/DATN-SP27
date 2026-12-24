@@ -1,6 +1,7 @@
 // Dụng cụ trên tay, tia và tia lửa lúc dùng, mảnh văng khi node vỡ. Chỉ đọc ctx, không đổi mô phỏng.
 import { MAU } from './mau.mjs';
 import { path } from './khoi.mjs';
+import { banTay } from './nguoi.mjs';
 
 const CAO = 0.74; // u, độ cao của bàn tay lúc duỗi ra cầm
 const CO = 1; // thu nhỏ hình dụng cụ cho vừa người cao 1 u
@@ -13,11 +14,13 @@ export const dungCuCam = (ctx) => ctx.gear?.slots?.[ctx.gear.active] ?? null;
 const TAY = 0.17; // u, tay phải lệch sang bên từ giữa người
 const TOI = 0.36; // u, tay duỗi ra trước
 
-// Bàn tay phải và hướng mặt trên màn.
+// Bàn tay phải và hướng mặt trên màn. Có model thì lấy đúng bàn tay của nó, vẽ trụ thì ước theo số đo.
 function huong(cam, pl) {
   const [x, z] = [pl.x + pl.faceZ * TAY + pl.faceX * TOI, pl.z - pl.faceX * TAY + pl.faceZ * TOI];
-  const a = cam.toScreen(x, z, CAO);
-  const b = cam.toScreen(x + pl.faceX, z + pl.faceZ, CAO);
+  const uoc = cam.toScreen(x, z, CAO);
+  const b0 = cam.toScreen(x + pl.faceX, z + pl.faceZ, CAO);
+  const a = banTay(cam, pl) ?? uoc;
+  const b = { x: a.x + b0.x - uoc.x, y: a.y + b0.y - uoc.y };
   const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   return { a, x: (b.x - a.x) / L, y: (b.y - a.y) / L };
 }

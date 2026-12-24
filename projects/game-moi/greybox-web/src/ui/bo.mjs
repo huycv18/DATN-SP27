@@ -96,7 +96,7 @@ export function phongTranh({ id, ten, ghiChu, trangThai, mucTieu, dau, cho: [x, 
 export function dongMon({ ten, phu, soLuong, kg, sao, chet, can, chon, lam, khoa }) {
   const b = nutBam(`ui-hang-nut ui-dong${chon ? ' dang-chon' : ''}`, [
     hinhVat(ten, 'ui-icon', chet) ?? el('span', 'ui-icon'),
-    el('span', 'ten', [el('span', null, ten), (phu || chet || sao > 0) && el('small', null, chet ? '✕ Chết' : phu ?? saoChu(sao))]),
+    el('span', 'ten', [el('span', null, ten), (phu || chet || sao > 0) && el('small', null, chet ? '✕ Chết' : phu ?? saoHinh(sao))]),
     can && el('i', 'ghim'), el('span', 'so', soLuong), el('span', 'kg', kg),
   ], khoa ?? ten);
   bam(b, lam);
@@ -133,7 +133,12 @@ export const soLon = (so, nhan) => el('div', 'ui-so-lon', [el('b', null, so), el
 export const luoi = (con) => el('div', 'ui-luoi', con);
 export const trong = (chu) => el('div', 'ui-trong', chu);
 
-export const saoChu = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
+export function saoHinh(n) {
+  const e = el('span', 'ui-sao', [1, 2, 3].map((i) => el('i', i > n ? 'rong' : null)));
+  e.setAttribute('role', 'img');
+  e.setAttribute('aria-label', `${n} sao`);
+  return e;
+}
 
 /** Thẻ vật phẩm: icon kèm tên, chưa có icon thì chỉ có tên. hinh: hình riêng thay icon. sao: 1 đến 3. */
 export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa, hinh }) {
@@ -142,7 +147,7 @@ export function theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam, khoa, hi
     el('span', 'hinh', [hinh ?? hinhVat(ten, 'ui-icon-to', chet), ten]),
     el('span', 'duoi', [
       el('span', 'so', soLuong),
-      sao ? el('span', null, saoChu(sao)) : null,
+      sao ? saoHinh(sao) : null,
       chet ? el('span', null, '✕ Chết') : null,
       hiem ? el('span', 'dau-hiem', '◆ Hiếm') : null,
     ]),
