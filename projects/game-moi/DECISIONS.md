@@ -798,3 +798,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM hiểu là gấp bốn diện tích: 480 x 192 u, 12 cột x 8 hàng (PROPOSED). Gấp bốn mỗi chiều thì bay thẳng khứ hồi hết 97% Oxy đầu game.
 - Giữ ba khu Gần, Giữa, Xa. Mỗi khu có hình khối và cụm mốc lớn riêng, thêm Recall Beacon ở xa, nâng Oxy thì mới tới được khu Xa. Đề bài: `ban-giao/greybox-web/map-gap-bon.md`.
 - Bốn tờ concept map giữ làm chuẩn nét vẽ. Dựng lại theo cỡ mới sau khi Lead bay thử.
+
+## 2026-12-24: Nhánh Art giữ NPC, phản diện và Driftlife
+
+- Lead: "Bên nhánh Art trên git sẽ đảm nhận việc chỉnh sửa và chăm chút cho 2 NPC, 2 Phản diện và các Drifflife".
+- Nhánh `feature/artist` giữ `art/C/16-concept-art-v2/nguoi/` và `driftlife/`, gồm cả Scrapmaw. Phiên Art trên `claude-g15` không sửa hai thư mục này nữa. Bàn giao: `ban-giao/art/ban-giao-nhanh-art.md`.

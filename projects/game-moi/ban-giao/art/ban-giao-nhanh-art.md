@@ -1,0 +1,50 @@
+# Bàn giao cho nhánh Art: NPC, phản diện, Driftlife
+
+Lead 2026-12-24: "Bên nhánh Art trên git sẽ đảm nhận việc chỉnh sửa và chăm chút cho 2 NPC, 2 Phản diện và các Drifflife". Nhánh Art là `feature/artist`.
+
+## Ai giữ file nào
+
+Hình nằm ở `art/C/16-concept-art-v2/`. Mỗi thư mục chỉ một nhánh sửa.
+
+| Nhánh | Giữ |
+|---|---|
+| `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
+| `claude-g15` | Mọi thư mục còn lại: `nhan-vat/`, `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+
+Scrapmaw tính vào Driftlife vì GDD xếp nó là Driftlife và hình nằm chung thư mục.
+
+## Bắt đầu
+
+Nhánh `feature/artist` chưa có các hình mới. Gộp `origin/claude-g15` vào trước khi sửa. Lúc viết tờ này `feature/artist` không có commit riêng nào nên gộp không xung đột.
+
+Bản đang có đều đã duyệt ở mức concept, dùng làm nền để chỉnh, không phải vẽ lại từ đầu.
+
+| Nhóm | Hình chính |
+|---|---|
+| NPC | `nguoi/turnaround-ingrid.png`, `turnaround-linh.png`, `bieu-cam-ingrid.png`, `bieu-cam-linh.png`, `nam-buong-ingrid-linh.png` |
+| Phản diện | `nguoi/turnaround-daskel.png`, `turnaround-maro-cai-trang.png`, `turnaround-maro-lo-mat.png`, `bieu-cam-daskel.png`, `bieu-cam-maro.png` |
+| So cỡ | `nguoi/so-co.png` |
+| Driftlife | `driftlife/trang-thai/`: mỗi loài một tờ sáu trạng thái, `muc-thuong-tich.png`, hai tờ Scrapmaw |
+
+## Nên chỉnh trước
+
+| Hình | Chỗ yếu |
+|---|---|
+| Skitter Ray | Khó thấy nhất trên nền trời tối, đang nhờ vạch trắng |
+| Driftmoth, Sting Krill | Ở cỡ trong game chỉ rộng 40 đến 55 px, không đọc được mắt và râu |
+| Skitter Ray, Sting Krill lúc nứt vỡ | Vết nứt che một phần mắt |
+| Scrapmaw | Neo rạn tô đen gần giống neo nguyên. Miệng nhỏ đi khi chuyển từ pha 1 sang pha 2 |
+| Ingrid | Nhìn thẳng thì đai công cụ khó nhận ra. Kính bảo hộ che gần hết trán |
+| Linh | Góc 3/4 mất nửa số buồng "05-A" |
+
+## Giữ đúng khi chỉnh
+
+- Chiều cao: Ingrid 0,95 u, Linh 1,05 u, Maro cải trang 1,7 u, Maro lộ mặt và Daskel 2,0 u. Việt 1,0 u làm mốc.
+- Ngoại hình, màu và tính cách: `gdd/he-thong/ho-so-nhan-vat.md` mục 2b.2 và 2b.4.
+- Driftlife và Scrapmaw: `gdd/he-thong/combat-driftlife.md`. Vàng và đỏ chỉ hiện khi báo đòn. Skitter Ray dùng `#6B9AD4`, đầu và đuôi phải phân biệt được vì bắt từ phía sau.
+- Style: `art/C/15-style-citizen-sleeper/style-chung.md` và bốn hình Việt, Niamh chuẩn. Vật trong game nhìn xiên 45 độ.
+- Muốn đổi thứ gì ở mục này thì báo GDM trước, để sửa GDD cùng lúc.
+
+## Khi xong
+
+Đẩy lên `feature/artist` rồi báo GDM. GDM duyệt theo năm câu hỏi ở [muc-tieu-concept-art.md](muc-tieu-concept-art.md) rồi gộp về. Repo công khai: không đưa lên ảnh tham chiếu của bên khác.
