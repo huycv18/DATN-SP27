@@ -26,42 +26,48 @@
   "ranh_khu": {
     "ghi_chu": "Không có tường. Chỉ là đường tính",
     "gan_giua": "x = 93",
-    "giua_xa": [{"tu_y": 90, "x": 314}, {"tu_y": 20, "x": 306}, {"tu_y": -28, "x": 302}, {"tu_y": -80, "x": 308}, {"tu_y": -999, "x": 290}]
+    "giua_xa": [
+      {"tu_y": 90, "x": 314},
+      {"tu_y": 20, "x": 306},
+      {"tu_y": -28, "x": 302},
+      {"tu_y": -80, "x": 308},
+      {"tu_y": -999, "x": 290}
+    ]
   },
   "vung": [
-    {"ten": "Vũng Neo", "khu": "Gan", "nhan": [50, 92]},
-    {"ten": "Vịnh Cinder", "khu": "Giua", "nhan": [140, 12]},
-    {"ten": "Bãi Xẻ", "khu": "Giua", "nhan": [242, 166]},
-    {"ten": "Lạch Dài", "khu": "Giua", "nhan": [226, -86]},
-    {"ten": "Vực Trống", "khu": "Xa", "nhan": [372, 10]},
-    {"ten": "Ngón Bắc", "khu": "Xa", "nhan": [420, 172]},
-    {"ten": "Mũi Đông", "khu": "Xa", "nhan": [452, 14]},
-    {"ten": "Móc Nam", "khu": "Xa", "nhan": [408, -94]}
+    {"ten": "Vũng Neo", "khu": "Gan", "nhan": [50, 92], "ten_en": "Mooring Basin", "mo_ta": "Vùng thoáng, ngoái lại là thấy trạm"},
+    {"ten": "Vịnh Cinder", "khu": "Giua", "nhan": [140, 12], "ten_en": "Cinder Bay", "mo_ta": "Chỗ dừng, chọn đường bắc hay nam"},
+    {"ten": "Bãi Xẻ", "khu": "Giua", "nhan": [242, 166], "ten_en": "Wrecker's Reach", "mo_ta": "Lòng chảo rộng mở ra sau hẻm"},
+    {"ten": "Lạch Dài", "khu": "Giua", "nhan": [226, -86], "ten_en": "Long Channel", "mo_ta": "Lạch cong, bay dọc vách tàu"},
+    {"ten": "Vực Trống", "khu": "Xa", "nhan": [372, 10], "ten_en": "The Great Hollow", "mo_ta": "Vùng trống rộng nhất map"},
+    {"ten": "Ngón Bắc", "khu": "Xa", "nhan": [420, 172], "ten_en": "North Spur", "mo_ta": "Ngõ cụt lớn, nhiều đá"},
+    {"ten": "Mũi Đông", "khu": "Xa", "nhan": [452, 14], "ten_en": "East Point", "mo_ta": "Mũi đất chạm Rạn vụn"},
+    {"ten": "Móc Nam", "khu": "Xa", "nhan": [408, -94], "ten_en": "South Hook", "mo_ta": "Nguy hiểm, quay đầu mới ra được"}
   ],
   "hem": [
-    {"ten": "Hẻm Sống Tàu", "rong_nho_nhat": 10, "duong": [[158, 68], [172, 88], [194, 106]]},
-    {"ten": "Cổ Gãy", "rong_nho_nhat": 12, "duong": [[288, 112], [304, 98], [326, 84]]},
-    {"ten": "Khe Đuôi", "rong_nho_nhat": 12, "duong": [[284, -52], [302, -36], [324, -20]]},
-    {"ten": "Hẻm Đôi Thân", "rong_nho_nhat": 10, "duong": [[80, -40], [112, -48], [152, -44]]}
+    {"ten": "Hẻm Sống Tàu", "rong_nho_nhat": 10, "duong": [[158, 68], [172, 88], [194, 106]], "ten_en": "Keel Pass", "mo_ta": "Hẻm hẹp nhất, lên phía bắc"},
+    {"ten": "Cổ Gãy", "rong_nho_nhat": 12, "duong": [[288, 112], [304, 98], [326, 84]], "ten_en": "Broken Neck", "mo_ta": "Cửa bắc vào khu Xa"},
+    {"ten": "Khe Đuôi", "rong_nho_nhat": 12, "duong": [[284, -52], [302, -36], [324, -20]], "ten_en": "Stern Gap", "mo_ta": "Cửa nam vào khu Xa"},
+    {"ten": "Hẻm Đôi Thân", "rong_nho_nhat": 10, "duong": [[80, -40], [112, -48], [152, -44]], "ten_en": "Twin Hull Alley", "mo_ta": "Lối tắt từ trạm xuống phía nam"}
   ],
   "ngach": [
-    {"so": 1, "ten": "Túi Phao", "khu": "Gan", "dau_hieu": "Phao đèn vàng chớp chậm", "thuong": "1 SLV-104", "giay_bay_tu_cua_khi": 19, "mieng": [{"x": 30, "y": 126, "rong": 10}, {"x": 24, "y": 136, "rong": 8}], "phong": [{"x": 16, "y": 146, "ban_kinh_dai": 14, "ban_kinh_ngan": 11, "goc": 0}, {"x": 32, "y": 152, "ban_kinh_dai": 13, "ban_kinh_ngan": 9, "goc": 20}], "mo_trong_vi_du": true},
-    {"so": 2, "ten": "Hốc Cánh Gãy", "khu": "Gan", "dau_hieu": "Mảnh cánh sơn cam", "thuong": "3 SLV-102", "giay_bay_tu_cua_khi": 22, "mieng": [{"x": 36, "y": -62, "rong": 10}, {"x": 28, "y": -76, "rong": 8}], "phong": [{"x": 20, "y": -90, "ban_kinh_dai": 16, "ban_kinh_ngan": 12, "goc": 0}, {"x": 40, "y": -98, "ban_kinh_dai": 12, "ban_kinh_ngan": 9, "goc": -30}], "mo_trong_vi_du": true},
-    {"so": 3, "ten": "Khoang Kẹt", "khu": "Giua", "dau_hieu": "Cửa khoang hé, sáng bên trong", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 22, "mieng": [{"x": 130, "y": 82, "rong": 10}, {"x": 122, "y": 98, "rong": 8}], "phong": [{"x": 116, "y": 112, "ban_kinh_dai": 18, "ban_kinh_ngan": 13, "goc": 10}, {"x": 132, "y": 124, "ban_kinh_dai": 12, "ban_kinh_ngan": 9, "goc": 40}], "mo_trong_vi_du": true},
-    {"so": 4, "ten": "Bụng Tàu", "khu": "Giua", "dau_hieu": "Hai lỗ thủng có đèn viền", "thuong": "2 SLV-105, đường tắt giữa Bãi Xẻ và Lạch Dài", "giay_bay_tu_cua_khi": 48, "mieng": [{"x": 214, "y": -44, "rong": 8}, {"x": 240, "y": 92, "rong": 8}], "long": [[[212.4, -47.6], [214.0, -48.0], [215.6, -47.6], [217.2, -46.2], [217.9, -44.9], [227.4, 17.6], [228.3, 18.7], [237.7, 23.3], [247.2, 29.8], [256.2, 38.8], [259.9, 46.1], [259.6, 50.6], [258.2, 52.2], [255.7, 53.7], [246.0, 54.0], [242.1, 53.2], [241.1, 54.1], [241.0, 61.0], [242.0, 65.0], [242.0, 73.0], [242.9, 76.1], [243.0, 84.0], [243.9, 87.1], [244.0, 91.0], [243.6, 93.6], [242.2, 95.2], [240.9, 95.9], [238.4, 95.6], [236.8, 94.2], [236.1, 92.9], [235.9, 87.1], [235.0, 84.0], [234.9, 76.1], [234.0, 73.0], [234.0, 65.0], [233.0, 61.0], [232.9, 53.1], [231.5, 49.5], [222.3, 44.7], [212.8, 38.2], [203.8, 29.2], [200.1, 21.9], [200.4, 17.4], [201.8, 15.8], [204.3, 14.3], [214.0, 14.0], [217.9, 14.8], [218.8, 13.9], [217.9, 7.1], [217.1, 4.9], [216.9, 0.1], [216.1, -2.1], [215.9, -5.9], [215.1, -8.1], [213.9, -19.9], [212.1, -28.1], [211.9, -32.9], [210.1, -41.1], [210.4, -45.6]]], "mo_trong_vi_du": true, "ghi_chu": "Khoét xuyên thân SONG-TAU-001. Vỏ phía trên lòng phải nhìn xuyên được khi người chơi ở trong."},
-    {"so": 5, "ten": "Boong Dưới", "khu": "Giua", "dau_hieu": "Dây đèn boong đứt", "thuong": "1 SLV-104, 1 SLV-105", "giay_bay_tu_cua_khi": 42, "mieng": [{"x": 196, "y": -66, "rong": 10}, {"x": 174, "y": -108, "rong": 9.0}], "phong": [{"x": 164, "y": -110, "ban_kinh_dai": 22, "ban_kinh_ngan": 11, "goc": -12}, {"x": 142, "y": -104, "ban_kinh_dai": 11, "ban_kinh_ngan": 10, "goc": 0}], "mo_trong_vi_du": true},
-    {"so": 6, "ten": "Tháp Nghiêng", "khu": "Giua", "dau_hieu": "Tháp ăng ten nghiêng ra ngoài", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 52, "mieng": [{"x": 220, "y": 184, "rong": 10}, {"x": 220, "y": 200, "rong": 10}], "phong": [{"x": 202, "y": 206, "ban_kinh_dai": 24, "ban_kinh_ngan": 10, "goc": 12}], "mo_trong_vi_du": true},
-    {"so": 7, "ten": "Mắt Đá", "khu": "Xa", "dau_hieu": "Quặng sáng trong khe đá", "thuong": "3 SLV-103", "giay_bay_tu_cua_khi": 73, "mieng": [{"x": 376, "y": 152, "rong": 10}, {"x": 358, "y": 158, "rong": 8}], "phong": [{"x": 340, "y": 160, "ban_kinh_dai": 17, "ban_kinh_ngan": 16, "goc": 0}, {"x": 334, "y": 182, "ban_kinh_dai": 11, "ban_kinh_ngan": 12, "goc": 0}], "mo_trong_vi_du": true},
-    {"so": 8, "ten": "Hang Sáng", "khu": "Xa", "dau_hieu": "Ánh xanh của Driftlife", "thuong": "1 nhóm Arc Eel", "giay_bay_tu_cua_khi": 85, "mieng": [{"x": 460, "y": 52, "rong": 10}, {"x": 460, "y": 80, "rong": 10}], "phong": [{"x": 460, "y": 94, "ban_kinh_dai": 15, "ban_kinh_ngan": 18, "goc": 0}, {"x": 461, "y": 115, "ban_kinh_dai": 11, "ban_kinh_ngan": 15, "goc": 0}], "mo_trong_vi_du": true},
-    {"so": 9, "ten": "Đuôi Móc", "khu": "Xa", "dau_hieu": "Tia chập của Cáp chập", "thuong": "2 SLV-105, có Cáp chập", "giay_bay_tu_cua_khi": 78, "mieng": [{"x": 368, "y": -104, "rong": 10}, {"x": 346, "y": -98, "rong": 8}], "phong": [{"x": 326, "y": -90, "ban_kinh_dai": 19, "ban_kinh_ngan": 14, "goc": 15}, {"x": 308, "y": -104, "ban_kinh_dai": 12, "ban_kinh_ngan": 10, "goc": 0}], "mo_trong_vi_du": true},
-    {"so": 10, "ten": "Khe Rạn", "khu": "Xa", "dau_hieu": "Vệt sáng rò qua Rạn vụn", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 84, "mieng": [{"x": 460, "y": -10, "rong": 10}, {"x": 462, "y": -28, "rong": 8}], "phong": [{"x": 464, "y": -46, "ban_kinh_dai": 13, "ban_kinh_ngan": 17, "goc": 0}], "mo_trong_vi_du": true}
+    {"so": 1, "ten": "Túi Phao", "khu": "Gan", "dau_hieu": "Phao đèn vàng chớp chậm", "thuong": "1 SLV-104", "giay_bay_tu_cua_khi": 19, "mieng": [{"x": 30, "y": 126, "rong": 10}, {"x": 24, "y": 136, "rong": 8}], "phong": [{"x": 16, "y": 146, "ban_kinh_dai": 14, "ban_kinh_ngan": 11, "goc": 0}, {"x": 32, "y": 152, "ban_kinh_dai": 13, "ban_kinh_ngan": 9, "goc": 20}], "mo_trong_vi_du": true, "ten_en": "Buoy Pocket", "mo_ta": "Phao vàng chớp, có hòm kỹ thuật"},
+    {"so": 2, "ten": "Hốc Cánh Gãy", "khu": "Gan", "dau_hieu": "Mảnh cánh sơn cam", "thuong": "3 SLV-102", "giay_bay_tu_cua_khi": 22, "mieng": [{"x": 36, "y": -62, "rong": 10}, {"x": 28, "y": -76, "rong": 8}], "phong": [{"x": 20, "y": -90, "ban_kinh_dai": 16, "ban_kinh_ngan": 12, "goc": 0}, {"x": 40, "y": -98, "ban_kinh_dai": 12, "ban_kinh_ngan": 9, "goc": -30}], "mo_trong_vi_du": true, "ten_en": "Snapped Wing", "mo_ta": "Mảnh cánh cam, có quặng sắt"},
+    {"so": 3, "ten": "Khoang Kẹt", "khu": "Giua", "dau_hieu": "Cửa khoang hé, sáng bên trong", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 22, "mieng": [{"x": 130, "y": 82, "rong": 10}, {"x": 122, "y": 98, "rong": 8}], "phong": [{"x": 116, "y": 112, "ban_kinh_dai": 18, "ban_kinh_ngan": 13, "goc": 10}, {"x": 132, "y": 124, "ban_kinh_dai": 12, "ban_kinh_ngan": 9, "goc": 40}], "mo_trong_vi_du": true, "ten_en": "Jammed Bay", "mo_ta": "Cửa hé sáng, có Oxygen Cache"},
+    {"so": 4, "ten": "Bụng Tàu", "khu": "Giua", "dau_hieu": "Hai lỗ thủng có đèn viền", "thuong": "2 SLV-105, đường tắt giữa Bãi Xẻ và Lạch Dài", "giay_bay_tu_cua_khi": 48, "mieng": [{"x": 214, "y": -44, "rong": 8}, {"x": 240, "y": 92, "rong": 8}], "long": [[[212.4, -47.6], [214.0, -48.0], [215.6, -47.6], [217.2, -46.2], [217.9, -44.9], [227.4, 17.6], [228.3, 18.7], [237.7, 23.3], [247.2, 29.8], [256.2, 38.8], [259.9, 46.1], [259.6, 50.6], [258.2, 52.2], [255.7, 53.7], [246.0, 54.0], [242.1, 53.2], [241.1, 54.1], [241.0, 61.0], [242.0, 65.0], [242.0, 73.0], [242.9, 76.1], [243.0, 84.0], [243.9, 87.1], [244.0, 91.0], [243.6, 93.6], [242.2, 95.2], [240.9, 95.9], [238.4, 95.6], [236.8, 94.2], [236.1, 92.9], [235.9, 87.1], [235.0, 84.0], [234.9, 76.1], [234.0, 73.0], [234.0, 65.0], [233.0, 61.0], [232.9, 53.1], [231.5, 49.5], [222.3, 44.7], [212.8, 38.2], [203.8, 29.2], [200.1, 21.9], [200.4, 17.4], [201.8, 15.8], [204.3, 14.3], [214.0, 14.0], [217.9, 14.8], [218.8, 13.9], [217.9, 7.1], [217.1, 4.9], [216.9, 0.1], [216.1, -2.1], [215.9, -5.9], [215.1, -8.1], [213.9, -19.9], [212.1, -28.1], [211.9, -32.9], [210.1, -41.1], [210.4, -45.6]]], "mo_trong_vi_du": true, "ghi_chu": "Khoét xuyên thân SONG-TAU-001. Vỏ phía trên lòng phải nhìn xuyên được khi người chơi ở trong.", "ten_en": "Keel Belly", "mo_ta": "Đường tắt chui qua bụng tàu"},
+    {"so": 5, "ten": "Boong Dưới", "khu": "Giua", "dau_hieu": "Dây đèn boong đứt", "thuong": "1 SLV-104, 1 SLV-105", "giay_bay_tu_cua_khi": 42, "mieng": [{"x": 196, "y": -66, "rong": 10}, {"x": 174, "y": -108, "rong": 9.0}], "phong": [{"x": 164, "y": -110, "ban_kinh_dai": 22, "ban_kinh_ngan": 11, "goc": -12}, {"x": 142, "y": -104, "ban_kinh_dai": 11, "ban_kinh_ngan": 10, "goc": 0}], "mo_trong_vi_du": true, "ten_en": "Lower Deck", "mo_ta": "Dây đèn đứt, có hòm và tấm vỏ"},
+    {"so": 6, "ten": "Tháp Nghiêng", "khu": "Giua", "dau_hieu": "Tháp ăng ten nghiêng ra ngoài", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 52, "mieng": [{"x": 220, "y": 184, "rong": 10}, {"x": 220, "y": 200, "rong": 10}], "phong": [{"x": 202, "y": 206, "ban_kinh_dai": 24, "ban_kinh_ngan": 10, "goc": 12}], "mo_trong_vi_du": true, "ten_en": "Leaning Mast", "mo_ta": "Tháp ăng ten đổ, có Oxygen Cache"},
+    {"so": 7, "ten": "Mắt Đá", "khu": "Xa", "dau_hieu": "Quặng sáng trong khe đá", "thuong": "3 SLV-103", "giay_bay_tu_cua_khi": 73, "mieng": [{"x": 376, "y": 152, "rong": 10}, {"x": 358, "y": 158, "rong": 8}], "phong": [{"x": 340, "y": 160, "ban_kinh_dai": 17, "ban_kinh_ngan": 16, "goc": 0}, {"x": 334, "y": 182, "ban_kinh_dai": 11, "ban_kinh_ngan": 12, "goc": 0}], "mo_trong_vi_du": true, "ten_en": "Stone Eye", "mo_ta": "Khe đá sáng, có băng"},
+    {"so": 8, "ten": "Hang Sáng", "khu": "Xa", "dau_hieu": "Ánh xanh của Driftlife", "thuong": "1 nhóm Arc Eel", "giay_bay_tu_cua_khi": 85, "mieng": [{"x": 460, "y": 52, "rong": 10}, {"x": 460, "y": 80, "rong": 10}], "phong": [{"x": 460, "y": 94, "ban_kinh_dai": 15, "ban_kinh_ngan": 18, "goc": 0}, {"x": 461, "y": 115, "ban_kinh_dai": 11, "ban_kinh_ngan": 15, "goc": 0}], "mo_trong_vi_du": true, "ten_en": "Glow Cavern", "mo_ta": "Ánh xanh, ổ Arc Eel"},
+    {"so": 9, "ten": "Đuôi Móc", "khu": "Xa", "dau_hieu": "Tia chập của Cáp chập", "thuong": "2 SLV-105, có Cáp chập", "giay_bay_tu_cua_khi": 78, "mieng": [{"x": 368, "y": -104, "rong": 10}, {"x": 346, "y": -98, "rong": 8}], "phong": [{"x": 326, "y": -90, "ban_kinh_dai": 19, "ban_kinh_ngan": 14, "goc": 15}, {"x": 308, "y": -104, "ban_kinh_dai": 12, "ban_kinh_ngan": 10, "goc": 0}], "mo_trong_vi_du": true, "ten_en": "Hook's Tail", "mo_ta": "Tia chập, có tấm vỏ lớn"},
+    {"so": 10, "ten": "Khe Rạn", "khu": "Xa", "dau_hieu": "Vệt sáng rò qua Rạn vụn", "thuong": "Oxygen Cache", "giay_bay_tu_cua_khi": 84, "mieng": [{"x": 460, "y": -10, "rong": 10}, {"x": 462, "y": -28, "rong": 8}], "phong": [{"x": 464, "y": -46, "ban_kinh_dai": 13, "ban_kinh_ngan": 17, "goc": 0}], "mo_trong_vi_du": true, "ten_en": "Shatter Gap", "mo_ta": "Vệt sáng rò, có Oxygen Cache"}
   ],
   "cum_moc": [
-    {"ma": "LM-TWINSPIRE", "ten": "Tháp Đôi", "khu": "Gan", "o_luoi": [40, 24, 120, 48], "vat": ["CUM-MOC-001", "CUM-MOC-002", "CUM-MOC-003", "CUM-MOC-004"]},
-    {"ma": "LM-LONGHULL", "ten": "Thân Tàu Dài", "khu": "Giua", "o_luoi": [200, -72, 280, -48], "vat": ["CUM-MOC-005", "CUM-MOC-006"]},
-    {"ma": "LM-BROKENYARD", "ten": "Bãi Tàu Vỡ", "khu": "Giua", "o_luoi": [200, 96, 280, 144], "vat": ["CUM-MOC-007", "CUM-MOC-008", "CUM-MOC-009"]},
-    {"ma": "LM-STONECROWN", "ten": "Vương Miện Đá", "khu": "Xa", "o_luoi": [360, 48, 440, 96], "vat": ["CUM-MOC-010", "CUM-MOC-011", "CUM-MOC-012", "CUM-MOC-013", "CUM-MOC-014", "CUM-MOC-015", "CUM-MOC-016", "CUM-MOC-017", "CUM-MOC-018", "CUM-MOC-019"]},
-    {"ma": "LM-COLDVAULT", "ten": "Kho Lạnh", "khu": "Xa", "o_luoi": [360, -72, 440, -48], "vat": ["CUM-MOC-020", "CUM-MOC-021"]}
+    {"ma": "LM-TWINSPIRE", "ten": "Tháp Đôi", "khu": "Gan", "o_luoi": [40, 24, 120, 48], "vat": ["CUM-MOC-001", "CUM-MOC-002", "CUM-MOC-003", "CUM-MOC-004"], "ten_en": "Twin Spires", "mo_ta": "Cổng ra khỏi vùng trạm"},
+    {"ma": "LM-LONGHULL", "ten": "Thân Tàu Dài", "khu": "Giua", "o_luoi": [200, -72, 280, -48], "vat": ["CUM-MOC-005", "CUM-MOC-006"], "ten_en": "Long Hull", "mo_ta": "Vách tàu liền dài 80 u"},
+    {"ma": "LM-BROKENYARD", "ten": "Bãi Tàu Vỡ", "khu": "Giua", "o_luoi": [200, 96, 280, 144], "vat": ["CUM-MOC-007", "CUM-MOC-008", "CUM-MOC-009"], "ten_en": "Broken Yard", "mo_ta": "Vỏ tàu vỡ, nhiều hòm nhất"},
+    {"ma": "LM-STONECROWN", "ten": "Vương Miện Đá", "khu": "Xa", "o_luoi": [360, 48, 440, 96], "vat": ["CUM-MOC-010", "CUM-MOC-011", "CUM-MOC-012", "CUM-MOC-013", "CUM-MOC-014", "CUM-MOC-015", "CUM-MOC-016", "CUM-MOC-017", "CUM-MOC-018", "CUM-MOC-019"], "ten_en": "Stone Crown", "mo_ta": "Đá mọc quanh mũi tàu, nhiều quặng"},
+    {"ma": "LM-COLDVAULT", "ten": "Kho Lạnh", "khu": "Xa", "o_luoi": [360, -72, 440, -48], "vat": ["CUM-MOC-020", "CUM-MOC-021"], "ten_en": "Cold Vault", "mo_ta": "Hẻm lạnh giữa hai thân tàu"}
   ],
   "moc": {
     "cua_khi": [0, 36],
@@ -965,7 +971,11 @@
   ],
   "kiem": {
     "dien_tich": 93139,
-    "khu": {"Gan": {"dien_tich": 18126, "da": 10, "da_tren_1000u2": 0.55, "dien_tich_da": 44, "than_tau_trong_long": 8}, "Giua": {"dien_tich": 35725, "da": 28, "da_tren_1000u2": 0.78, "dien_tich_da": 264, "than_tau_trong_long": 22}, "Xa": {"dien_tich": 39288, "da": 161, "da_tren_1000u2": 4.1, "dien_tich_da": 2904, "than_tau_trong_long": 17}},
+    "khu": {
+      "Gan": {"dien_tich": 18126, "da": 10, "da_tren_1000u2": 0.55, "dien_tich_da": 44, "than_tau_trong_long": 8},
+      "Giua": {"dien_tich": 35725, "da": 28, "da_tren_1000u2": 0.78, "dien_tich_da": 264, "than_tau_trong_long": 22},
+      "Xa": {"dien_tich": 39288, "da": 161, "da_tren_1000u2": 4.1, "dien_tich_da": 2904, "than_tau_trong_long": 17}
+    },
     "canh_thang_dai_nhat": 72,
     "xa_nhat": [459.0, 128.5, 552.78],
     "oxy_330_con_lai_khi_ve_hanh_lang": 146,
@@ -976,5 +986,18 @@
     "so_khe_hep": 0,
     "so_loi": 0,
     "ghi_chu": "Khe 3 u tính giữa vật trong lòng map. Vật cùng một cụm đá hoặc bờ đặc được kề sát nhau. Chồng có chủ ý chỉ ở các phần của cùng một mốc."
-  }
+  },
+  "ten_khac": [
+    {"ten_en": "Station Ember", "mo_ta": "Trạm của người chơi"},
+    {"ten_en": "Recovery Corridor", "mo_ta": "Dải phao đưa về trạm"},
+    {"ten_en": "Ember Mooring", "mo_ta": "Bến neo, chỗ xuất phát"},
+    {"ten_en": "Station Cinder", "mo_ta": "Lối vào trạm bỏ hoang"},
+    {"ten_en": "The Keel", "mo_ta": "Xác tàu lớn nhất, bụng rỗng chui qua được"},
+    {"ten_en": "Shatterline", "mo_ta": "Rạn vụn, chặn phía đông"},
+    {"ten_en": "Recall Beacon", "mo_ta": "Phao gọi về trạm"},
+    {"ten_en": "Oxygen Cache", "mo_ta": "Chỗ nạp Oxy"},
+    {"ten_en": "Drifting Debris", "mo_ta": "Mảnh trôi, va vào mất Oxy"},
+    {"ten_en": "Live Cable", "mo_ta": "Cáp chập, phóng điện theo nhịp"},
+    {"ten_en": "Vent Jet", "mo_ta": "Ống xì, đẩy lệch hướng bay"}
+  ]
 }

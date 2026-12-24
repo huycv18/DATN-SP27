@@ -701,6 +701,39 @@ Thứ tự ghi đè khi một số có nhiều nguồn: gốc, chương, khu, ph
 
 ### 3.11 Vùng, hẻm và ngách của Vành đai ngoài
 
+Tên tiếng Anh là tên hiện trên map, chú thích tiếng Việt nằm nhỏ bên dưới (Lead 2026-12-24). Mọi tên là [TẠM].
+
+| Loại | Tên trong tài liệu | Tên tiếng Anh | Chú thích |
+|---|---|---|---|
+| Vùng | Vũng Neo | Mooring Basin | Vùng thoáng, ngoái lại là thấy trạm |
+| Vùng | Vịnh Cinder | Cinder Bay | Chỗ dừng, chọn đường bắc hay nam |
+| Vùng | Bãi Xẻ | Wrecker's Reach | Lòng chảo rộng mở ra sau hẻm |
+| Vùng | Lạch Dài | Long Channel | Lạch cong, bay dọc vách tàu |
+| Vùng | Vực Trống | The Great Hollow | Vùng trống rộng nhất map |
+| Vùng | Ngón Bắc | North Spur | Ngõ cụt lớn, nhiều đá |
+| Vùng | Mũi Đông | East Point | Mũi đất chạm Rạn vụn |
+| Vùng | Móc Nam | South Hook | Nguy hiểm, quay đầu mới ra được |
+| Hẻm | Hẻm Sống Tàu | Keel Pass | Hẻm hẹp nhất, lên phía bắc |
+| Hẻm | Cổ Gãy | Broken Neck | Cửa bắc vào khu Xa |
+| Hẻm | Khe Đuôi | Stern Gap | Cửa nam vào khu Xa |
+| Hẻm | Hẻm Đôi Thân | Twin Hull Alley | Lối tắt từ trạm xuống phía nam |
+| Ngách | Túi Phao | Buoy Pocket | Phao vàng chớp, có hòm kỹ thuật |
+| Ngách | Hốc Cánh Gãy | Snapped Wing | Mảnh cánh cam, có quặng sắt |
+| Ngách | Khoang Kẹt | Jammed Bay | Cửa hé sáng, có Oxygen Cache |
+| Ngách | Bụng Tàu | Keel Belly | Đường tắt chui qua bụng tàu |
+| Ngách | Boong Dưới | Lower Deck | Dây đèn đứt, có hòm và tấm vỏ |
+| Ngách | Tháp Nghiêng | Leaning Mast | Tháp ăng ten đổ, có Oxygen Cache |
+| Ngách | Mắt Đá | Stone Eye | Khe đá sáng, có băng |
+| Ngách | Hang Sáng | Glow Cavern | Ánh xanh, ổ Arc Eel |
+| Ngách | Đuôi Móc | Hook's Tail | Tia chập, có tấm vỏ lớn |
+| Ngách | Khe Rạn | Shatter Gap | Vệt sáng rò, có Oxygen Cache |
+| Cụm mốc | Tháp Đôi | Twin Spires | Cổng ra khỏi vùng trạm |
+| Cụm mốc | Thân Tàu Dài | Long Hull | Vách tàu liền dài 80 u |
+| Cụm mốc | Bãi Tàu Vỡ | Broken Yard | Vỏ tàu vỡ, nhiều hòm nhất |
+| Cụm mốc | Vương Miện Đá | Stone Crown | Đá mọc quanh mũi tàu, nhiều quặng |
+| Cụm mốc | Kho Lạnh | Cold Vault | Hẻm lạnh giữa hai thân tàu |
+| Xác lớn | Sống Tàu | The Keel | Xác tàu lớn nhất, bụng rỗng chui qua được |
+
 Mọi số trong mục này là PROPOSED, đo bằng script trên `ban-giao/art/map-dang-a.json`.
 
 | Tên | Giá trị |
