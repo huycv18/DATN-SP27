@@ -275,3 +275,19 @@ Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng r
 - **Skitter Ray** sửa buổi chiều. Chỗ đã thấy: mấu nối ở đuôi ô Bị bắt.
 
 **Chiều cao mới 2026-12-24, thay mọi số cũ ở trên:** Việt 1,00 u, Linh 0,97 u, Niamh 0,94 u (cao hơn vai Việt, thấp hơn đỉnh đầu Việt), Ingrid 0,70 u. Mei (Sau MVP) thấp hơn Niamh. Số đặt ở `nhan-vat/chinh/ghep_nhom.py`.
+
+## Phần C, bước 1: Daskel và Maro, dáng chính (soạn 2026-12-24, giao sau khi xong quái)
+
+Hồ sơ: `ho-so-nhan-vat.md` mục 2b.4. Hình cũ `nguoi/turnaround-daskel.png`, `turnaround-maro-*.png` đứng thẳng, hai người gần cùng một bóng đen. Giữ màu và đồ, làm lại khối và dáng theo quy tắc tạo hình cả dàn (đầu rất nhỏ, một khối lớn phóng đại, thuôn xuống cổ chân nhỏ).
+
+| | Daskel | Maro cải trang | Maro lộ mặt |
+|---|---|---|---|
+| Khối lớn | Vai giáp nhọn vút lên và áo choàng xòe, tam giác ngược | Áo choàng và mũ trùm phình tròn, lưng khom | Thân dài mảnh như lưỡi dao, vai hẹp hơn Daskel |
+| Dáng đề xuất | Đứng cao, hơi ngả đầu nhìn xuống, một tay dài chìa ra như ban ơn, tay kia sau lưng | Khom người, hai tay xoa vào nhau chào mời, cổ vươn tới trước, cười quá tươi | Đứng thẳng người, một tay kéo mũ trùm cũ rơi xuống, đầu nghiêng soi mói |
+| Cảm giác | Lạnh, sạch, tự cho mình là cứu rỗi | Vồn vã tới mức đáng ngờ | Phẳng lặng, nguy hiểm |
+| Phải giữ | Vòng sáng sau gáy, mặt nạ nhẵn không thấy mắt, tay dài quá gối, trắng xương `#EDEBE0`, lục acid `#7CFC3A` | Áo xám sạch `#A3A8A0`, mũ trùm xếp nếp, vạch lục rất mờ ở gáy | Da trắng ngọc, tóc xám đá chải ngược, mũi phẳng, vạch lục sáng |
+| Cao | 2,0 u | 1,7 u | 2,0 u |
+
+- Huy hiệu: ba vạch đứng, vạch giữa dài hơn. Không hình thoi.
+- Ba bóng đen phải khác hẳn nhau và khác bốn người đã chốt. Đứng cạnh Việt trên tờ so.
+- Sau MVP theo GDD, vẽ vì Huy giao nhóm 10 nhân vật.
