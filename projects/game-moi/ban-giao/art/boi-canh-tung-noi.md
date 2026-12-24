@@ -556,17 +556,20 @@ Vùng ghi quãng bay tới giữa vùng. Theo khu, nửa số chỗ nằm trong:
 | Nền, dưới màn | `#27336F` | `#171B47` | `#05071B` |
 | Sao, so với mức gốc | 100% | 35% | 8% |
 | Tinh vân, độ đậm | 80%, tím sáng | 45%, tím sẫm | 30%, lục lam rất tối |
-| Bụi DEC-035, độ đậm sau vật, ngang người, trước người | 8, 5, 0% | 16, 10, 5% | 28, 14, 8% |
-| Tối mép màn | 0% | 15% | 35% |
+| Bụi DEC-035, độ đậm sau vật, ngang người, trước người | 8, 2,5, 0% | 16, 5, 2,5% | 28, 7, 4% |
+| Tối mép màn | 0% | 20% | 45% |
 | Đêm, nhân độ sáng nền | 0,6 | 0,75 | 0,85 |
-| Sương L2, số trong config | 15% | 25% | 40% |
-| Sương L3, số trong config | 35% | 40% | 45% |
+| Sương L2, số trong config | 0% | 5% | 12% |
+| Sương L3, số trong config | 15% | 20% | 28% |
 | Sương L4, số trong config | 45% | 45% | 50% |
-| Sương thật trên L3, vì sương L2 phủ chồng lên | 45% | 55% | 67% |
-| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 70% | 75% | 84% |
-| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 10% | 30% |
+| Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 24% | 37% |
+| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 58% | 68% |
+| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 22% | 38% |
+| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 39% | 62% |
+| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 20% | 40% |
 
 - Đêm ở khu Xa giữ 85%, đúng sàn "không tối hơn 15%" của brief.
+- **Sâu và xa thể hiện bằng tối, không bằng màn xám** (GDM 2026-12-25). Bụi là những vệt mềm nằm xiên, giữa hai vệt nhìn thấy cảnh trong.
 - Bụi trước người ở khu Xa không vượt 8%, và mờ hẳn trong 1,5 u quanh người chơi, để không che đòn đánh.
 - Sương của L2, L3, L4 pha về màu nền tại chỗ đó. Nền tối đi thì lớp sâu tự chìm theo.
 - **Khu Gần và Giữa: xác tàu ở lớp sâu là bóng tối trên nền sáng. Khu Xa: xác tàu sáng hơn nền.** Vẽ món L2, L3 đủ hai mảng sáng và tối để cả hai kiểu đều đọc ra dáng.
@@ -1212,7 +1215,7 @@ Luật dễ kiểm hơn phần trăm: **không điểm nào trong lòng map các
 
 **Độ rõ:** sương và độ tối theo khoảng cách đã chạy, số ở mục 4.1. Không còn một trần tương phản chung cho L2, vì xác tàu là bóng tối ở khu Gần, Giữa và sáng hơn nền ở khu Xa. Trần sáng, nhòe và mật độ cạnh giữ số cũ ở `do-sau-thi-giac.md`.
 
-**Vùng có bảng đặt hình cố định** (`dat-hinh-ngoai-troi.md`) không theo độ phủ L3 ở bảng trên, được che tới 70% khung vì cần kín cảnh. Bù lại phải giữ đúng sương của khu ở mục 4.1, để lớp sâu không bị nhầm là vật chặn đường.
+**Vùng có bảng đặt hình cố định** (`dat-hinh-ngoai-troi.md`) không theo độ phủ L3 ở bảng trên, được che tới 70% khung vì cần kín cảnh. Bù lại phải giữ đúng sương và độ tối của khu ở mục 4.1, để lớp sâu không bị nhầm là vật chặn đường.
 
 Chưa làm: tách lòng The Great Hollow (tròn 35 u, L2 0%, L3 10%), và dải ngoài mép map vẫn 12% và 14%.
 
