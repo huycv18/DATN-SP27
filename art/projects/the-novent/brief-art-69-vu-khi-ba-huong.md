@@ -52,3 +52,36 @@ Giữ: nòng plasma của Rifle, tay đòn pít tông của Salvage Cutter, hai 
 - Tờ gửi: `art/C/20-vu-khi/huong-B-bay-mon-v1.png`, 1920 x 1080. Bảy món cùng tỉ lệ, hình tô đen 40 px, một hàng Việt cầm từng món ở cỡ trong game trên nền tàu xám và nền trời tối. Bộ kích nguồn không phải đồ cầm bắn thì đặt cạnh người.
 - Tự kiểm như bước 1, thêm: che đầu dụng cụ, bảy thân vẫn khác nhau.
 - Chưa vẽ bậc 2, chưa tách lớp, chưa thay hình trong Demo.
+
+## Đổi hướng: style bộ trong Demo, dáng mới theo công dụng (Lead 2026-12-25)
+
+Mục này thay mục "Lead chốt hướng B" ở trên. Lời Lead:
+
+- "tôi muốn style như trước nhưng chỉnh sửa về hình dáng để nhìn vào biết được công dụng của vũ khí đó"
+- "là style này này nhưng thử làm với hình dáng khác xem tham khảo Dave the Diver ấy", kèm ảnh bảy món đang dùng trong Demo.
+
+**Style giữ nguyên bộ trong Demo:** vỏ trắng ngà bo tròn, khớp xám xanh, mỗi món một màu ở tay cầm và quai (Tether xanh dương, Stasis tím, Rifle nâu, Drill lục, Thermal xanh mòng két, Salvage vàng ô liu, Bộ kích nguồn đỏ), nét viền mảnh tối, bóng mềm, đèn nhỏ cùng màu tay cầm. Lead chọn màu này nên bỏ luật "một họ màu" và "không dùng màu slot cho mảng lớn" ở đề bài gốc.
+
+**Dáng làm mới.** Từ Dave the Diver chỉ lấy cách nghĩ, tự vẽ dáng của mình:
+
+1. Mỗi món một ý duy nhất, đọc ra trong một cái nhìn.
+2. Đầu làm việc phóng to quá cỡ thật, chiếm khoảng nửa chiều dài món đồ. Thân ngắn, mập.
+3. Mượn dáng đồ ai cũng biết, rồi ghép công nghệ vũ trụ vào.
+4. Không hai món nào chung thân, chung tay cầm hay chung kiểu quai.
+
+Không đưa hình game khác vào máy sinh ảnh, không ghi tên game trong prompt, không chép dáng món nào. Hình mẫu style đưa cho GPT là bảy món của nhóm mình.
+
+| Món | Dáng 1 | Dáng 2, mượn từ |
+|---|---|---|
+| Plasma Tether | Hai ngàm mở, plasma ở giữa | Tay gắp ba ngón |
+| Stasis Gun | Loa phát rộng có vành đồng tâm | Đèn pha, chụp rộng |
+| Plasma Rifle | Nòng dài, ống plasma lộ | Súng cao áp có bình plasma lớn sau lưng |
+| Mining Drill | Mũi xoắn to, cầm hai tay | Búa khoan đá, cầm dọc |
+| Thermal Cutter | Lưỡi dẹt nung đỏ có chắn nhiệt | Bàn là nung, mặt nóng rộng |
+| Salvage Cutter | Hai hàm cắt, pít tông lộ | Kìm cộng lực, hai cán dài |
+| Bộ kích nguồn | Hộp pin, hai dây kẹp | Bình ắc quy có quai xách, kẹp treo hai bên |
+
+- Tờ gửi: `art/C/20-vu-khi/dang-moi-v1.png`, 1920 x 1080, nền kem, đã vẽ nét và màu, không phải khối. Bảy cột, mỗi cột dáng 1 ở trên, dáng 2 ở dưới, cùng tỉ lệ, có tên món. Hình ở cỡ trong game nằm cạnh mỗi dáng.
+- GPT vẽ mỗi lượt một bộ bảy món, tối đa 3 lượt mỗi bộ. Dáng nào thấy yếu thì thay bằng ý khác, ghi một câu lý do.
+- Kiểm: hình tô đen 40 px, hỏi "món này để làm gì". Sai món nào sửa món đó.
+- Lead chọn dáng từng món xong mới vẽ bậc 2 và tách lớp.
