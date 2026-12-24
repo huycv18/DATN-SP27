@@ -58,3 +58,21 @@ test('phòng Cinder đã xuất từ file cảnh: vách và đồ nằm đúng p
     }
   }
 });
+
+test('món động: đọc từ tên lớp, chu kỳ không dưới 1 giây, mỗi khung hình tối đa sáu chỗ', async () => {
+  const { dongTuTen, tachMon } = await import('../../tools/canh/xuat.mjs');
+  const { dangLuc, chonDong } = await import('../src/render/canh.mjs');
+  assert.deepEqual(dongTuTen('Đèn (chớp 0,2)'), { chop: 1 });
+  assert.deepEqual(dongTuTen('Màn (chạy 3)', 1, 3), { nhip: [1, 3, 3] });
+  assert.deepEqual(dongTuTen('Quạt sàn (quay nằm 8)'), { quay: [8, true] });
+  assert.deepEqual(dongTuTen('Tủ máy'), {});
+  assert.equal(tachMon('Tủ', ['Nét', 'Màu']), null);
+  const p = tachMon('Màn hình (chạy 2)', ['Khung 2', 'Khung 1', 'Nền máy', 'Bóng sàn']);
+  assert.deepEqual(p.map((v) => [v.vai, v.i, v.chi]), [['khung', 1, [0]], ['khung', 0, [1]], ['than', undefined, [2]], ['bong', undefined, [3]]]);
+  const nhip = (i) => ({ nhip: [i, 2, 2] });
+  assert.deepEqual([0.5, 1.5].map((t) => [0, 1].map((i) => dangLuc(nhip(i), t, true).hien)), [[true, false], [false, true]]);
+  assert.deepEqual([0, 1].map((i) => dangLuc(nhip(i), 1.5, false).hien), [true, false], 'đứng yên thì hiện khung đầu');
+  assert.ok(dangLuc({ chop: 3 }, 2, false).hien && !dangLuc({ chop: 3 }, 2, true).hien);
+  const ds = Array.from({ length: 9 }, (_, i) => ({ entry: { room: { id: 'C1', mon: i, chop: 2 } }, box: { x0: i * 100, x1: i * 100 + 10, y0: 0, y1: 10 } }));
+  assert.deepEqual([...chonDong(ds, [0, 0], () => true)], [0, 1, 2, 3, 4, 5].map((i) => `C1|${i}`));
+});

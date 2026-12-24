@@ -27,7 +27,28 @@ export function chiaLop(ds) {
 /** Đoạn trôi của một lớp so với mặt chơi (px màn cơ sở): cảnh đúng chỗ khi camera ở tâm cảnh. */
 export const doanTroi = (f, tam, cam, P) => [(1 - f) * P.X(cam.x - tam[0], cam.z - tam[1]), (1 - f) * P.Y(cam.x - tam[0], cam.z - tam[1])];
 
+/** Trạng thái chuyển động của một hình lúc time: { hien, goc }. dong: món này có được động không (giới hạn mỗi khung, giảm chuyển động). */
+export function dangLuc({ chop, nhip, quay }, time, dong) {
+  const hien = nhip ? nhip[0] === (dong ? Math.floor(((time % nhip[2]) / nhip[2]) * nhip[1]) : 0) : true;
+  return { hien: hien && !(chop && dong && time % chop > Math.min(1, chop / 2)), goc: quay && dong ? ((time % quay[0]) / quay[0]) * Math.PI * 2 : 0 };
+}
+
+const TOI_DA_DONG = 6; // chỗ động mỗi khung hình (GD-113), nhiều hơn thì rối mắt
+/** Mã các món được động: gần tâm màn nhất, trong số món đang thấy. ds: [{ entry, box }], tam: tâm màn cơ sở. */
+export function chonDong(ds, tam, thay) {
+  const xa = new Map();
+  for (const { entry, box } of ds) {
+    const { chop, nhip, quay, mon, id } = entry.room;
+    if (!(chop || nhip || quay) || !thay(box)) continue;
+    const ma = `${id}|${mon}`;
+    xa.set(ma, Math.min(xa.get(ma) ?? Infinity, Math.hypot((box.x0 + box.x1) / 2 - tam[0], (box.y0 + box.y1) / 2 - tam[1])));
+  }
+  return new Set([...xa].sort((a, b) => a[1] - b[1]).slice(0, TOI_DA_DONG).map(([ma]) => ma));
+}
+
 export function createCanh({ g, painter, ctx, calm }) {
+  let duoc = new Set();
+  const dang = (entry, time) => dangLuc(entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
   const nuong = new Map(); // hình lớp sâu đã làm mờ. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs)
   let banCu = null;
   let nho = null;
@@ -36,8 +57,9 @@ export function createCanh({ g, painter, ctx, calm }) {
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     const prof = profilesOf(ctx.data, ctx.params);
     for (const { entry, box } of ds) {
-      const { lop, tam, chop } = entry.room;
-      if (chop && !calm() && time % chop > Math.min(1, chop / 2)) continue; // sáng tối đa 1 giây mỗi chu kỳ, Giảm chuyển động thì sáng đều
+      const { lop, tam } = entry.room;
+      const { hien, goc } = dang(entry, time);
+      if (!hien) continue;
       const [tx, ty] = tam ? doanTroi(prof[lop]?.Parallax ?? 1, tam, cam, P) : [0, 0];
       const x = (box.x0 + tx - ox) * k + SCREEN_W / 2;
       const y = (box.y0 + ty - oy) * k + SCREEN_H / 2;
@@ -50,12 +72,35 @@ export function createCanh({ g, painter, ctx, calm }) {
         img = nuong.get(entry);
       }
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1);
-      g.drawImage(img, x, y, w, h);
+      if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
+      else g.drawImage(img, x, y, w, h);
     }
     g.globalAlpha = 1;
   };
+  // nam: hình nằm trên sàn, quay trong mặt phẳng nghiêng chứ không quay trên màn.
+  function quayQuanh(cx, cy, goc, nam, veHinh) {
+    const s = nam ? Math.SQRT1_2 : 1;
+    g.save();
+    g.translate(cx, cy);
+    g.scale(1, s);
+    g.rotate(goc);
+    g.scale(1, 1 / s);
+    g.translate(-cx, -cy);
+    veHinh();
+    g.restore();
+  }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
+    /** Gọi đầu khung: chọn món nào được động. ds: mọi lớp của cảnh đang vẽ. */
+    chon(cam, ds, P, thay) { duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay); },
+    /** Một món ở Sàn hay L1. */
+    mon(cam, { entry, box }, P, time) {
+      const { hien, goc } = dang(entry, time);
+      if (!hien) return;
+      if (!goc) { painter.sprite(cam, entry.img, box); return; }
+      const k = cam.scale();
+      quayQuanh(((box.x0 + box.x1) / 2 - P.X(cam.x, cam.z)) * k + SCREEN_W / 2, ((box.y0 + box.y1) / 2 - P.Y(cam.x, cam.z)) * k + SCREEN_H / 2, goc, entry.room.quay[1], () => painter.sprite(cam, entry.img, box));
+    },
     /** Cảnh ngoài không gian đang có (khóa canh:wake), đã chia lớp. Null khi chưa có file cảnh nào. */
     ngoai(images, P) {
       const ds = images?.all?.('canh:wake') ?? [];
@@ -65,9 +110,9 @@ export function createCanh({ g, painter, ctx, calm }) {
       return nho;
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
-    sau(cam, ds, P, ban, lop) {
+    sau(cam, ds, P, ban, lop, time) {
       if (ban !== banCu) { nuong.clear(); banCu = ban; }
-      ve(cam, loc(ds, lop), P);
+      ve(cam, loc(ds, lop), P, { time });
     },
     sang(cam, ds, P, time) {
       g.save();
@@ -75,6 +120,6 @@ export function createCanh({ g, painter, ctx, calm }) {
       ve(cam, loc(ds, 'sang'), P, { time });
       g.restore();
     },
-    truoc: (cam, ds, P, che) => ve(cam, loc(ds, 'L0'), P, { che }),
+    truoc: (cam, ds, P, che, time) => ve(cam, loc(ds, 'L0'), P, { che, time }),
   };
 }

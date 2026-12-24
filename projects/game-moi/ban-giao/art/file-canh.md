@@ -17,7 +17,11 @@ Máy chủ Demo (mục "greybox" trong `.claude/launch.json`) phải đang chạ
 | Ảnh | Bóng, sáng của món để trong nhóm con của món đó. Hòa trộn giữa hai món khác nhau không ra game, trừ nhóm Ánh sáng luôn cộng sáng |
 | Thứ tự | Trong `Sàn` và các lớp sâu, lớp trên che lớp dưới. Trong `L1 Đồ`, game tự xếp trước sau theo chân món |
 | Chân món | Tự đoán chân vuông từ khung hình. Món dài hoặc sát vách thì ghi vào tên: `Kệ [3,3x0,7 cao 1,6]`, là dài theo trục X, sâu theo trục Z, cao, tính bằng u |
-| Đèn chớp | Ghi vào tên: `Đèn cứu hộ (chớp 3)` là 3 giây một lần |
+| Đèn chớp | `Đèn cứu hộ (chớp 3)`: 3 giây một lần, mỗi lần sáng tối đa 1 giây |
+| Màn hình, LED đuổi | Nhóm con tên `Màn sơ đồ (chạy 2)`: các lớp trong nhóm hiện lần lượt từ dưới lên, hết một vòng trong 2 giây. Lớp tên bắt đầu bằng `Nền` luôn hiện, dùng cho thân máy |
+| Quạt, radar | `(quay 6)`: quay quanh tâm hình, 6 giây một vòng, mặt hướng về người xem. `(quay nằm 6)`: hình nằm trên sàn. Chỉ để phần quay trong lớp đó, trụ đỡ là món khác |
+| Bóng trên sàn | Đặt lớp tên `Bóng sàn` trong nhóm con của món. Dời món thì bóng đi theo, và luôn nằm dưới chân người. Tô màu tối với độ đục thấp, chế độ hòa trộn không ra game |
+| Giới hạn động | Mỗi khung hình tối đa sáu chỗ động, lấy chỗ gần giữa màn nhất, còn lại đứng yên. Chu kỳ dưới 1 giây tự nâng lên 1 giây. Bật Giảm chuyển động thì mọi thứ đứng yên và đèn sáng đều |
 | Nhân bản | Hai món cùng hình dùng chung một file ảnh |
 | Lớp tắt | Không xuất |
 | Tên `PH-C1_...` | Vách và trụ có sẵn. Giữ nguyên tên để vách chung hai phòng và cửa đóng mở còn chạy đúng |
@@ -33,6 +37,7 @@ Vùng rộng tới 157 u không vừa một file ở 108 px mỗi u. Nên file `
 | Điều cần biết | |
 |---|---|
 | Phóng to, thu nhỏ | Được. Xoay và bóp méo thì chưa, lệnh xuất sẽ báo |
+| Món động trong kho | Chưa được: kho chỉ lấy hình tĩnh. Đèn, màn động thì đặt thẳng trong file vùng |
 | Chưa có trong kho | Game tạm dùng hình thu nhỏ, sẽ mờ |
 | Ranh màu trong Hướng dẫn | Trắng là ranh vùng ở mặt chơi. Vàng cho `L2 Gần`, cam cho `L3 Giữa`, hồng cho `L4 Xa`. Lớp sâu trôi chậm nên phải đặt trong ranh của lớp mình thì người chơi mới thấy khi đang ở trong vùng |
 | Vật cản đỏ | Chụp ở seed 267. Trong cụm mốc thì seed nào cũng vậy, chỗ khác đổi theo seed |
@@ -41,4 +46,4 @@ Vùng rộng tới 157 u không vừa một file ở 108 px mỗi u. Nên file `
 
 **Va chạm không đi theo món.** Dời một dãy tủ có va chạm thì khung va chạm vẫn ở chỗ cũ (màu đỏ trong Hướng dẫn). Cần đổi thì báo gd-world và Tech Lead.
 
-Bóng vẽ liền vào sàn, ví dụ bóng dãy tủ trong `PH-C1_nen`, cũng không đi theo món.
+Bóng đang vẽ liền vào sàn, ví dụ bóng dãy tủ trong `PH-C1_nen`, không đi theo món. Vẽ lại sàn thì tách thành lớp `Bóng sàn`.

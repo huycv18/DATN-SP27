@@ -1,6 +1,6 @@
 // Đọc file cảnh .pcraft ra hình và bảng vị trí cho game (GD-113). Không ghi gì vào file cảnh: gộp nhóm chỉ làm trong bộ nhớ của photocraft-cli.
 //   cd projects/game-moi && node tools/canh/xuat.mjs [C1 ...]     không ghi mã thì xuất mọi cảnh
-// Mỗi mục trong một nhóm là một món. Tên món có thể kèm cỡ chân "[rộng x sâu cao h]" theo u, có "(chớp 3)" thì nháy 3 giây một lần.
+// Mỗi mục trong một nhóm là một món. Tên món có thể kèm cỡ chân "[rộng x sâu cao h]" theo u, đuôi "(chớp 3)", "(chạy 2)", "(quay 6)" thì tự chuyển động, xem dongTuTen.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
@@ -33,6 +33,8 @@ export function chanTuKhung(ten, [x, y, w, h]) {
   return { foot: [[x0, z0], [x0 + rong, z0], [x0 + rong, z0 + sau], [x0, z0 + sau]].map((p) => p.map(tron)), h: tron(cao) };
 }
 
+const khungMon = (ds) => { const [x0, y0] = [0, 1].map((i) => Math.min(...ds.map((d) => d.khung[i]))); return [x0, y0, Math.max(...ds.map((d) => d.khung[0] + d.khung[2])) - x0, Math.max(...ds.map((d) => d.khung[1] + d.khung[3])) - y0]; };
+
 // Mép nào dịch ít hơn là mép thật: vẽ thêm ở một bên thì món không bị coi là đã dời.
 const nho = (a, b) => (Math.abs(a) < Math.abs(b) ? a : b);
 /** Món có sẵn từ map giữ chân Art đã khai, dời theo đúng đoạn kéo trong PhotoCraft. */
@@ -59,6 +61,37 @@ async function moCli(ghiVao) {
   });
   const goi = (method, params = {}) => new Promise((ok, fail) => { cho.set(++so, { ok, fail }); p.stdin.write(`${JSON.stringify({ id: so, method, params })}\n`); });
   return { goi, lenh: (command, params) => goi('engine.execute', { command, params }), dong: () => new Promise((ok) => { p.once('exit', ok); if (p.exitCode !== null || !p.kill()) ok(); }) };
+}
+
+const so = (chu) => Number(chu.replace(',', '.'));
+const duoi = (ten, tu) => { const m = new RegExp(`\\(${tu}(?:\\s+([\\d.,]+))?\\)`, 'i').exec(ten); return m && (m[1] ? so(m[1]) : 0); };
+
+/** Chuyển động đọc từ tên món. Chu kỳ không dưới 1 giây (GD-113, lớp công nghệ). */
+export function dongTuTen(ten, i, n) {
+  const ra = {};
+  const chop = duoi(ten, 'chớp');
+  if (chop !== null) ra.chop = Math.max(1, chop || 2);
+  if (n > 1) ra.nhip = [i, n, Math.max(1, duoi(ten, 'chạy') || n * 0.6)];
+  const [dung, nam] = [duoi(ten, 'quay'), duoi(ten, 'quay nằm')];
+  if (dung !== null || nam !== null) ra.quay = [Math.max(1, (nam ?? dung) || 6), nam !== null];
+  return ra;
+}
+
+/** Nhóm có "(chạy)" hay có lớp "Bóng sàn" thì tách ra: bóng, từng khung hình, phần đứng yên. Trả null khi cả món là một hình.
+ *  Trong nhóm "(chạy)", lớp tên bắt đầu bằng "Nền" luôn hiện, mỗi lớp còn lại là một khung hình, từ dưới lên. */
+export function tachMon(ten, con) {
+  const bong = con.flatMap((t, k) => (/^Bóng sàn/i.test(t) ? [k] : []));
+  const chay = duoi(ten, 'chạy') !== null;
+  if (!bong.length && !chay) return null;
+  const than = con.map((_, k) => k).filter((k) => !bong.includes(k));
+  const khung = chay ? than.filter((k) => !/^Nền/i.test(con[k])).reverse() : [];
+  const yen = than.filter((k) => !khung.includes(k));
+  // Thứ tự như trong file: trên trước.
+  return [
+    ...khung.map((k, i) => ({ vai: 'khung', i, n: khung.length, chi: [k] })).reverse(),
+    ...(yen.length ? [{ vai: 'than', chi: yen }] : []),
+    ...(bong.length ? [{ vai: 'bong', chi: bong }] : []),
+  ];
 }
 
 /** Hình gốc 108 px mỗi u của một món, theo chữ đầu tên lớp: "DEC-002-a copy 3" lấy canh/mon/DEC-002-a.pcraft. */
@@ -108,6 +141,30 @@ export async function xuat(ma) {
     const { width, height } = await cli.goi('doc.inspect');
     const tam0 = veSan((width / 2 - mx) / s, (height / 2 - my) / s).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh
     const mon = [];
+    let soMon = 0;
+    /** Gộp các lớp làm một trong bộ nhớ, trả mã dùng để tìm lại nó. */
+    const gopLop = async (ds) => {
+      const hieu = `m${String(++soLop).padStart(4, '0')}`;
+      const rieng = [];
+      for (const l of ds) {
+        await cli.lenh('layer.setProps', { layer: l.id, name: `${hieu}-${rieng.length}` });
+        await cli.lenh('layer.select', { layer: l.id });
+        if (l.children) await cli.lenh('layer.mergeGroup', { layer: l.id });
+        rieng.push(`${hieu}-${rieng.length}`);
+      }
+      const theoTen = async () => { const ra = new Map(); const d = (v) => { for (const l of v) { ra.set(l.name, l.id); d(l.children ?? []); } }; d(await xem()); return ra; };
+      if (rieng.length > 1) {
+        const co = await theoTen();
+        await cli.lenh('layer.select', { layers: rieng.map((k) => co.get(k)) });
+        await cli.lenh('layer.mergeLayers', {});
+      }
+      const co = await theoTen();
+      const id = rieng.map((k) => co.get(k)).find((v) => v !== undefined);
+      if (id === undefined) throw new Error(`${ma}: gộp món ${ds[0].name} hỏng`);
+      await cli.lenh('layer.setProps', { layer: id, name: hieu });
+      return hieu;
+    };
+    let soLop = 0;
     for (const g of cay) {
       const lop = NHOM.find(([, r]) => r.test(g.name))?.[0];
       if (!lop || !g.children || !g.visible) {
@@ -117,15 +174,18 @@ export async function xuat(ma) {
       }
       for (const l of g.children) {
         if (!l.visible) continue;
-        const o = { id: l.id, ten: l.name, lop, hieu: `m${String(mon.length).padStart(4, '0')}` };
-        if (l.children) { await cli.lenh('layer.select', { layer: l.id }); await cli.lenh('layer.mergeGroup', { layer: l.id }); }
-        mon.push(o);
+        const so = ++soMon;
+        const con = (l.children ?? []).filter((c) => c.visible);
+        const phan = tachMon(l.name, con.map((c) => c.name));
+        if (!phan) { mon.push({ so, ten: l.name, lop, hieu: await gopLop([l]) }); continue; }
+        for (const { vai, i, n, chi } of phan) mon.push({ so, ten: l.name, lop: vai === 'bong' ? 'san' : lop, vai, i, n, hieu: await gopLop(chi.map((k) => con[k])) });
       }
     }
-    // Gộp xong thì số lớp có thể đổi mã: tìm lại theo tên và thứ tự trong nhóm.
-    const sau = (await xem()).filter((g) => g.visible && NHOM.some(([, r]) => r.test(g.name))).flatMap((g) => g.children.filter((l) => l.visible));
-    if (sau.length !== mon.length || sau.some((l, i) => l.name !== mon[i].ten)) throw new Error(`${ma}: gộp nhóm ra ${sau.length} món, cần ${mon.length}`);
-    for (const [i, l] of sau.entries()) { mon[i].khung = l.bounds; await cli.lenh('layer.setProps', { layer: l.id, name: mon[i].hieu }); }
+    // Tìm lại theo mã đã đặt, vì gộp xong thì lớp đổi số.
+    const khungTheoMa = new Map();
+    const duyet = (ds) => { for (const l of ds) { khungTheoMa.set(l.name, l.bounds); duyet(l.children ?? []); } };
+    duyet(await xem());
+    for (const o of mon) o.khung = khungTheoMa.get(o.hieu);
     const { files } = await cli.goi('doc.exportLayers', { dir: 'ra', format: 'webp', trim: true });
 
     const goc = hinhGoc().images;
@@ -157,11 +217,12 @@ export async function xuat(ma) {
         Object.assign(e, { file: `canh/mon/${ten}`, pxPerU: tron(PX_PER_U / phong), anchor: [tron(goc108.w / 2 + (mx - x - w / 2) / (s * phong)), tron(goc108.h / 2 + (my - y - h / 2) / (s * phong))] });
       }
       if (/^L[0234]$/.test(o.lop)) e.tam = tam0;
-      const chop = /\(chớp(?:\s+([\d.,]+))?\)/i.exec(o.ten);
-      if (chop) e.chop = Math.max(1, Number((chop[1] ?? '2').replace(',', '.'))); // số giây một chu kỳ, dưới 1 thì nháy quá nhanh
+      if (o.vai !== 'bong') Object.assign(e, dongTuTen(o.ten, o.i, o.n));
+      if (o.vai === 'than') delete e.chop; // phần đứng yên của món có khung chạy
+      e.mon = o.so;
       const tenCu = /PH-\w+?_[\w-]+/.exec(o.ten)?.[0];
       const cu = goc[tenCu];
-      const khung = [x - mx, y - my, w, h].map((v) => v / s);
+      const khung = khungMon(mon.filter((v) => v.so === o.so && v.vai !== 'bong' && v.khung?.[2])).map((v, i) => (v - [mx, my, 0, 0][i]) / s); // mọi khung hình của một món chung một chân
       if (o.lop === 'L1') {
         if (cu?.foot && khungCu[tenCu]) {
           Object.assign(e, chanDaDoi(cu, khungCu[tenCu], khung));
@@ -185,7 +246,7 @@ export async function xuat(ma) {
     ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
     writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma) ? { [khoaDung(ma)]: ds } : {} }, null, 1)}\n`);
     for (const t of readdirSync(thu)) if (/^[0-9a-f]{12}\.webp$/.test(t) && !dung.has(t)) rmSync(join(thu, t));
-    return { mon: ds.length, file: dung.size };
+    return { mon: new Set(Object.values(images).map((e) => e.mon)).size, file: dung.size };
   } finally {
     await cli.dong(); // còn chạy thì Windows chưa cho xóa thư mục tạm
     rmSync(tam, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
