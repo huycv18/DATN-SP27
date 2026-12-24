@@ -1,5 +1,6 @@
-"""Hình của màn Cảng, Demo web (nhóm E): python -B -X utf8 cang_roi.py [--xoay ĐỘ] [mã ...]. Bỏ trống mã là vẽ hết, "to" là chỉ dựng tờ kiểm.
---xoay: quay mọi hình quanh trục đứng, 0 là cạnh nằm ngang và dọc theo màn (mặc định), 45 là chéo theo trục map. Sàn và vách là vật liệu phẳng, code tự chiếu nên không đổi theo góc.
+"""Hình của màn Cảng, Demo web (nhóm E): python -B -X utf8 cang_roi.py [--xoay ĐỘ] [--ra THƯ_MỤC] [mã ...]. Bỏ trống mã là vẽ hết, "to" là chỉ dựng tờ kiểm.
+--xoay: quay mọi hình quanh trục đứng, ngược chiều kim đồng hồ nhìn từ trên. 0 là cạnh nằm ngang và dọc theo màn (mặc định), 45 là phòng hình thoi theo trục map: mặt trước máy quay xuống phải, dock 1 trên trái, dock 2 trên phải, dock 3 dưới phải (ART-59).
+--ra: thư mục con trong E để xuất thử, ví dụ 45. Bỏ trống là ghi đè bộ đang dùng. Sàn và vách là vật liệu phẳng, code tự chiếu nên không đổi theo góc.
 Vẽ bằng code theo tram/06-cang.png, dùng bộ dò khối của dung.py. Trục a là ngang màn, b là sâu về phía người xem. Hai tàu là hình tạm, chưa có concept."""
 import argparse, json, sys
 from pathlib import Path
@@ -97,19 +98,20 @@ def son_vel(H, q, N):
 def tau(khoi, son, chat): return khoi, chat, (lambda H: (H.mau.__setitem__(H.la("lua"), HOC[2]), son(H, H.p, H.N)))
 CH1 = {"than": HP_T, "va1": VA1, "va2": VA2, "kinh": KINH, "thep": THEP, "lua": phang(HOC[2]), "lam": ((120, 140, 160), (88, 106, 134), (62, 74, 106)), "xam": XAM, "rac": RAC}; CH2 = {"than": LUC, "va": LUC_V, "kinh": KINH, "thep": THEP, "lua": phang(HOC[2]), "va1": VA1, "cam": CAM}
 for t, kh, s, ch in (("PORT-TA01", bolt, son_bolt, CH1), ("PORT-TA02", vel, son_vel, CH2)):
-    mon_(t, dict(w=2.4, d=1.2))(lambda kh=kh, s=s, ch=ch: tau(kh, s, ch)); mon_(f"{t}_doc", dict(w=1.2, d=2.4), 90, state="doc")(lambda kh=kh, s=s, ch=ch: tau(kh, s, ch))      # doc: mũi quay về người xem cho thấy buồng lái
+    mon_(t, dict(w=2.4, d=1.2), 180)(lambda kh=kh, s=s, ch=ch: tau(kh, s, ch)); mon_(f"{t}_doc", dict(w=1.2, d=2.4), 90, state="doc")(lambda kh=kh, s=s, ch=ch: tau(kh, s, ch))      # mũi luôn quay về người xem cho thấy buồng lái, doc là tàu ở dock 2
 
 # ---------------------------------------------------------------- càng neo của dock, vật liệu sàn và vách
-def dock(nua=0):
-    """Càng neo mở. Trục riêng: x hướng ra ngoài phòng, x = 0 là mép sàn, y dọc mép. Hai trụ có đèn ngọc, hai tay vươn ra ôm hai bên tàu, bậc cửa thấp.
-    nua: 0 là cả hai bên, -1 là bên xa kèm bậc cửa, 1 là riêng bên gần, vẽ sau tàu."""
-    hai = (lambda f: f(1.5 * nua)) if nua else lambda f: np.minimum(f(1.5), f(-1.5))
-    def canh(p): return ([] if nua > 0 else [("bac", "tim", hop_(p, .17, 0, 0, .1, .34, 2.7, .02))]) + [ ("tru", "tim", hai(lambda y: hop_(p, .17, y, 0, .72, .42, .38))), ("mu", "nga", hai(lambda y: hop_(p, .17, y, .7, .95, .46, .42))), ("tay", "tim", hai(lambda y: hop_(p, .95, y, .1, .4, 1.3, .24))), ("mong", "tim", hai(lambda y: hop_(p, 1.62, y, .06, .36, .44, .44))), ("mu2", "nga", hai(lambda y: hop_(p, 1.62, y, .34, .56, .46, .46))), ("den", "den", hai(lambda y: np.minimum(hop_(p, .17, y, .9, .97, .2, .18, .01), hop_(p, -.045, y, .36, .58, .03, .16, .008))))]
+def dock(gan):
+    """Càng neo mở. Trục riêng: x hướng ra ngoài phòng, x = 0 là mép sàn, y dọc mép. Mỗi bên một trụ có đèn ngọc và một tay vươn ra ôm tàu, bậc cửa thấp nối hai bên.
+    gan: (phía y, có bậc cửa hay không). Mỗi dock tách hai lớp: bên xa kèm bậc cửa vẽ trước tàu, bên gần vẽ sau tàu."""
+    phia, bac = gan; hai = lambda f: f(1.5 * phia)
+    def canh(p): return ([] if not bac else [("bac", "tim", hop_(p, .17, 0, 0, .1, .34, 2.7, .02))]) + [ ("tru", "tim", hai(lambda y: hop_(p, .17, y, 0, .72, .42, .38))), ("mu", "nga", hai(lambda y: hop_(p, .17, y, .7, .95, .46, .42))), ("tay", "tim", hai(lambda y: hop_(p, .95, y, .1, .4, 1.3, .24))), ("mong", "tim", hai(lambda y: hop_(p, 1.62, y, .06, .36, .44, .44))), ("mu2", "nga", hai(lambda y: hop_(p, 1.62, y, .34, .56, .46, .46))), ("den", "den", hai(lambda y: np.minimum(hop_(p, .17, y, .9, .97, .2, .18, .01), hop_(p, -.045, y, .36, .58, .03, .16, .008))))]
     def son(H):
         x, y, z = H.p.T; w = np.abs(y) - 1.5; n = H.la("mu") & mat(H, Z); dinh(H, n, x - .17, w, .34, .3, .012); n = H.la("mu2") & mat(H, Z); dinh(H, n, x - 1.62, w, .34, .34, .012); n = H.la("tay") & mat(H, Z); dut(H, n, w - .07, x, .006, .16, .04); dut(H, H.la("bac") & mat(H, Z), x - .17, y, .008, .3, .1); H.tron |= H.la("den")
         dut(H, H.la("tru") & (np.abs(H.N[:, 2]) < .3), z - .62, x + y, .006, .12, .03); dut(H, H.la("mong") & (np.abs(H.N[:, 2]) < .3), z - .14, x + y, .006, .12, .03)
     return canh, {"tim": TIM, "nga": NGA_, "den": ((132, 240, 224), (108, 220, 208), (84, 190, 186))}, son
-for t, g, n in (("len", -90, 0), ("phai", 0, -1), ("phai_truoc", 0, 1), ("xuong", 90, 0)): mon_(f"PORT-DOCK_{t}", dict(w=3.5, d=1.85) if g else dict(w=1.85, d=3.5), g, state=t)(lambda n=n: dock(n))
+for t, g, gan in (("len", -90, -1), ("phai", 0, 1), ("xuong", 90, 1)):      # gan: phía y gần camera khi phòng xoay 45 độ
+    for d, v in (("", (-gan, True)), ("_truoc", (gan, False))): mon_(f"PORT-DOCK_{t}{d}", dict(w=3.5, d=1.85) if g else dict(w=1.85, d=3.5), g, state=t + d)(lambda v=v: dock(v))
 U = 108; SAN, VACH, NOC = np.array((106, 91, 126.)), np.array((168, 136, 158.)), np.array((238, 214, 196.)); VL = {"PORT-FLOOR": (4, 4), "PORT-WALL_top": (4, .5), "PORT-WALL_side": (4, 2)}
 def vat_lieu(ten):
     """Lát liền mạch theo trục ngang, sàn liền cả hai trục. Vách tính từ mép trên xuống: vách thấp 0,4 u và vách cao 1,4 u dùng chung một hình."""
@@ -127,18 +129,18 @@ def vat_lieu(ten):
 
 def chieu(ten, xoay_, u=108, net=.02):
     """Dựng một món ở góc riêng của nó cộng góc xoay chung."""
-    f, base, goc, k = E[ten]; canh, chat, son = f(); a = rad(goc + xoay_); T = np.array([[cos(a), sin(a), 0], [-sin(a), cos(a), 0], [0, 0, 1.]]); r = 2.5 if "DOCK" in ten else .55 * np.hypot(base.get("w", .9), base.get("d", .9)) + .2
+    f, base, goc, k = E[ten]; canh, chat, son = f(); a = rad(goc + xoay_); T = np.array([[cos(a), sin(a), 0], [-sin(a), cos(a), 0], [0, 0, 1.]]); r = 2.8 if "DOCK" in ten else .55 * np.hypot(base.get("w", .9), base.get("d", .9)) + .2
     def son2(H): p, N = H.p, H.N; H.p, H.N = p @ T.T, N @ T.T; son(H); H.p, H.N = p, N
     return ve(lambda p: canh(p @ T.T), chat, (-r, r, -r * R - .1, r * R + 1.0), u, son2, S=3, net=net, hat=(.03, .02), nguong=(.5, .0), sau=5)
 def lam(v):
-    ten, xoay_ = v; _, base, goc, k = E[ten]; im, neo = chieu(ten, xoay_); im.save(RA_ / f"{ten}.webp", quality=90, method=6, exact=True); print(ten, im.size, neo, flush=True)
-    return ten, dict(type="sprite", file=f"tam-concept/E/{ten}.webp", pxPerU=108, anchorUp=neo, base=base, **k, nguon="vẽ bằng code, art/C/17-demo-web/cang_roi.py")
+    ten, xoay_, ra = v; _, base, goc, k = E[ten]; im, neo = chieu(ten, -xoay_); f = f"tam-concept/E/{ra}{ten}.webp"; im.save(ANH / f, quality=90, method=6, exact=True); print(ten, im.size, neo, flush=True)
+    return ten, dict(type="sprite", file=f, pxPerU=108, anchorUp=neo, base=base, **k, nguon="vẽ bằng code, art/C/17-demo-web/cang_roi.py")
 def tikko():
     """Ảnh thay mặt Tikko ở khung thoại: tàu Loose Bolt phóng to, mũi chếch về người xem, viền liền trong hình."""
-    im, _ = chieu("PORT-TA01", 38, 205, .013); im = im.crop(im.getchannel("A").getbbox()); im.thumbnail((484, 484), Image.LANCZOS); o = Image.new("RGBA", (512, 512)); o.paste(im, ((512 - im.width) // 2, (512 - im.height) // 2)); a = np.asarray(o.getchannel("A")) > 127
+    im, _ = chieu("PORT-TA01", 38 - 180, 205, .013); im = im.crop(im.getchannel("A").getbbox()); im.thumbnail((484, 484), Image.LANCZOS); o = Image.new("RGBA", (512, 512)); o.paste(im, ((512 - im.width) // 2, (512 - im.height) // 2)); a = np.asarray(o.getchannel("A")) > 127
     v = Image.fromarray((np.clip(6.5 - distance_transform_edt(~a), 0, 1) * 255).astype("uint8")); n = Image.new("RGBA", o.size, tuple(int(c) for c in MUC) + (255,)); n.putalpha(v); n.alpha_composite(o); n.save(RA_ / "tikko_tau.webp", quality=90, method=6)
 def lab(c): c = np.array(c, float) / 255; c = np.where(c > .04045, ((c + .055) / 1.055) ** 2.4, c / 12.92) @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / (.9505, 1, 1.089); f = np.where(c > .008856, np.cbrt(c), 7.787 * c + 16 / 116); return np.array((116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])))
-def do_mau():
+def do_mau(RA_):
     """Cổng màu: màu trung bình của các món người chơi chạy qua lại phải khác nhau và khác sàn ít nhất 15 đơn vị Lab."""
     ds = {"sàn": SAN}
     for t in ("PORT-FAB", "PORT-COUNTER", "PORT-STASH", "PORT-WASTE", "PORT-COOL"): a = np.asarray(Image.open(RA_ / f"{t}.webp").convert("RGBA")).astype(float); ds[t] = a[a[..., 3] > 200][:, :3].mean(0)
@@ -161,18 +163,49 @@ def to():
         nguoi(m, *O(u, v)) if t == "viet" else dat(m, t, *O(u, v))
         if t == "PORT-COUNTER" and v == 0: q = G.sat(ANH / "tam-concept/B/CGO-103.webp"); q.thumbnail((48, 48)); x, y = O(u, v, .5); m.dan(q, x - q.width / 2, y - q.height / 2 - 6)      # món thử trên quầy
     lat("PORT-FLOOR", *O(-7.5, 5), *O(7.5, -5)); g = 1.7; lop = [(5.35, lambda: vach(-7.85, 2.6 - g, 5, 5.35, 1.4)), (5.35, lambda: vach(2.6 + g, 7.85, 5, 5.35, 1.4)), (4.9, lambda: vach(-7.85, -7.5, -5, 5, .4)), (4.9, lambda: vach(7.5, 7.85, g, 5, .4)), (-g, lambda: vach(7.5, 7.85, -5, -g, .4)), (-5.1, lambda: vach(-7.85, 2.6 - g, -5.35, -5, .4)), (-5.1, lambda: vach(2.6 + g, 7.85, -5.35, -5, .4))]
-    for t, u, v, z in (("PORT-DOCK_len", 2.6, 5, 5.3), ("PORT-DOCK_phai", 7.5, 0, 1.6), ("PORT-DOCK_xuong", 2.6, -5, -5.05), ("PORT-DOCK_phai_truoc", 7.5, 0, -1.5), ("PORT-TA01", 2.6, 5.2, 5.2), ("PORT-TA02_doc", 7.6, 0, 0), ("PORT-TA02", 2.6, -5.2, -5.2), ("PORT-FAB", -5.2, 0, 0), *[("PORT-COUNTER", -3.6, v, v) for v in (1.1, 0, -1.1)], ("PORT-STASH", -3.6, -2.4, -2.4), ("PORT-COOL", -5.6, 2.6, 2.6), ("PORT-WASTE", -5.6, -2.6, -2.6), ("viet", -2.3, .3, .3)): lop.append((z, lambda t=t, u=u, v=v: mon(t, u, v)))
+    for t, u, v, z in (("PORT-DOCK_len", 2.6, 5, 5.3), ("PORT-DOCK_len_truoc", 2.6, 5, 5.3), ("PORT-DOCK_phai", 7.5, 0, 1.6), ("PORT-DOCK_xuong", 2.6, -5, -5.05), ("PORT-DOCK_xuong_truoc", 2.6, -5, -5.05), ("PORT-DOCK_phai_truoc", 7.5, 0, -1.5), ("PORT-TA01", 2.6, 5.2, 5.2), ("PORT-TA02_doc", 7.6, 0, 0), ("PORT-TA02", 2.6, -5.2, -5.2), ("PORT-FAB", -5.2, 0, 0), *[("PORT-COUNTER", -3.6, v, v) for v in (1.1, 0, -1.1)], ("PORT-STASH", -3.6, -2.4, -2.4), ("PORT-COOL", -5.6, 2.6, 2.6), ("PORT-WASTE", -5.6, -2.6, -2.6), ("viet", -2.3, .3, .3)): lop.append((z, lambda t=t, u=u, v=v: mon(t, u, v)))
     for _, f in sorted(lop, key=lambda q: -q[0]): f()
     G.khung_o(o, m.to, 40, 150, "Màn Cảng thử, 83 px mỗi u")
     m2 = K.may(u_, 396, C, (0, 0)); m2.to.paste(vl["PORT-FLOOR"].resize((332, 235)), (0, 0)); m2.to.paste(tuple(int(c) for c in SAN), (0, 0, 410, C)); e = ImageDraw.Draw(m2.to)
     for t, x, y, n in (("PORT-FAB", 80, 130, "Máy chế"), ("PORT-FAB_hot", 205, 130, "hot"), ("PORT-COOL", 330, 125, "Bình làm mát"), ("PORT-COUNTER", 80, 265, "Ô quầy"), ("PORT-STASH", 205, 265, "Ô cất"), ("viet", 330, 280, "Việt, 1 u"), ("PORT-WASTE", 80, 385, "Khay"), ("PORT-WASTE_full", 205, 385, "Khay, full"), ("PORT-TA02_doc", 330, 420, "TA02 doc"), ("PORT-TA01", 200, 560, "TA01 Loose Bolt, tạm")): nguoi(m2, x, y) if t == "viet" else dat(m2, t, x, y); G.chu(e, x, y + (75 if t.endswith("_doc") else 38), n, 14, mau="#F3EFE6", neo="ma", nen=(60, 52, 84))
     q = Image.open(RA_ / "tikko_tau.webp").resize((220, 220), Image.LANCZOS); m2.dan(q, 95, 625); G.chu(e, 205, 850, "tikko_tau, cỡ khung thoại 220 px", 14, mau="#F3EFE6", neo="ma", nen=(60, 52, 84)); G.khung_o(o, m2.to, 1494, 150, "Từng món"); o.save(D / "to-kiem-E.png")
+def to_45(tep):
+    """Tờ kiểm phòng hình thoi: chỗ đứng lấy từ BO_CUC của trade/so-tam.mjs, trục u là X, v là Z. Cỡ thật 83 px mỗi u."""
+    sys.modules.pop("dung", None); import to_kiem as K; G = K.G; hinh = json.loads(tep.read_text("utf8"))["images"]; u_ = 83; W, C = 1920, 1330; m = K.may(u_, W, C, (900, 700))
+    vl = {t: np.asarray(Image.open(RA_ / f"{t}.webp").convert("RGB")).astype(float) for t in VL}; YY, XX = np.mgrid[0:C, 0:W] + .5; e = lambda: ImageDraw.Draw(m.to)
+    def lat(t, g, a, b, la, lb, sang=1.):
+        """Lát một mặt phẳng: g góc, a và b là hai bước 1 u (x, z, h), la và lb chiều dài. Dò ngược từng điểm ảnh về texture."""
+        p0 = np.array(m.p(*g)); q = lambda v: np.array(m.p(*np.add(g, v))) - p0; A = np.linalg.inv(np.stack([q(a), q(b)], 1)); s_ = A[0, 0] * (XX - p0[0]) + A[0, 1] * (YY - p0[1]); t_ = A[1, 0] * (XX - p0[0]) + A[1, 1] * (YY - p0[1]); k = (s_ >= 0) & (s_ < la) & (t_ >= 0) & (t_ < lb); v = vl[t]; o = np.asarray(m.to).copy(); o[k, :3] = np.clip(v[(t_[k] * U).astype(int) % v.shape[0], (s_[k] * U).astype(int) % v.shape[1]] * sang, 0, 255); o[k, 3] = 255; m.to = Image.fromarray(o)
+        P = [m.p(*np.add(g, np.multiply(a, i) + np.multiply(b, j))) for i, j in ((0, 0), (la, 0), (la, lb), (0, lb), (0, 0))]; e().line(P, fill=K.MUC, width=2)
+    def vach(x0, z0, x1, z1, h):      # thấy mặt -X (trái) và -Z (phải), rồi tới nóc
+        lat("PORT-WALL_side", (x0, z1, h), (0, -1, 0), (0, 0, -1), z1 - z0, h, .82); lat("PORT-WALL_side", (x0, z0, h), (1, 0, 0), (0, 0, -1), x1 - x0, h, .56); lat("PORT-WALL_top", (x0, z1, h), (1, 0, 0), (0, -1, 0), x1 - x0, z1 - z0) if x1 - x0 > z1 - z0 else lat("PORT-WALL_top", (x1, z1, h), (0, -1, 0), (-1, 0, 0), z1 - z0, x1 - x0)
+    v_ = G.tach(D.parent / "16-concept-art-v2/tram/gen/nguoi-tram-a-1.png", khe=60); v_ = v_.crop((0, 0, v_.width // 2, v_.height)); NG = v_.crop(v_.getchannel("A").point(lambda q: 255 * (q > 128)).getbbox()); NG = NG.resize((round(NG.width * u_ / NG.height), u_), Image.LANCZOS)
+    def dat(t, x, z, vien=False):
+        X, Y = m.p(x, z)
+        if t == "viet": return m.dan(NG, X - NG.width / 2, Y - NG.height + 4)
+        i = hinh[t]; im = Image.open(ANH / i["file"]).convert("RGBA"); f = u_ / i["pxPerU"]; im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS); m.dan(im, X - im.width / 2, Y + i["anchorUp"] * f - im.height)
+        if vien and "w" in i["base"]: a, b = i["base"]["w"] / 2, i["base"]["d"] / 2; e().line([m.p(x + p, z + q) for p, q in ((-a, -b), (a, -b), (a, b), (-a, b), (-a, -b))], fill="#FF00FF", width=1)
+    g, dy = 1.75, .3; tau_ = lambda k, t, x, z: [dat(f"PORT-DOCK_{k}", x, z), dat(t, x, z), dat(f"PORT-DOCK_{k}_truoc", x, z)]
+    tau_("len", "PORT-TA01", 2.6, 5.2); tau_("phai", "PORT-TA02_doc", 7.6, 0); lat("PORT-FLOOR", (-7.5, 5, 0), (1, 0, 0), (0, -1, 0), 15, 10)
+    for w in ((2.6 + g, 5, 7.5 + dy, 5 + dy, 1.4), (-7.5 - dy, 5, 2.6 - g, 5 + dy, 1.4), (7.5, g, 7.5 + dy, 5, 1.4), (7.5, -5, 7.5 + dy, -g, 1.4)): vach(*w)
+    do = [("PORT-FAB", -5.2, 0), *[("PORT-COUNTER", -3.6, z) for z in (1.1, 0, -1.1)], ("PORT-STASH", -3.6, -2.4), ("PORT-COOL", -5.6, 2.6), ("PORT-WASTE", -5.6, -2.6), ("viet", -4.4, -1.2), ("viet", -2.6, .2), ("viet", 5.9, .3), ("viet", 1.2, 3.7)]
+    for t, x, z in sorted(do, key=lambda q: -q[1] - q[2]):
+        dat(t, x, z)
+        if t == "PORT-COUNTER" and z == 0: q = G.sat(ANH / "tam-concept/B/CGO-103.webp"); q.thumbnail((42, 42)); X, Y = m.p(x, z, .5); m.dan(q, X - q.width / 2, Y - q.height / 2 - 6)
+    for w in ((-7.5 - dy, -5, -7.5, 5, .4), (-7.5 - dy, -5 - dy, 2.6 - g, -5, .4), (2.6 + g, -5 - dy, 7.5 + dy, -5, .4)): vach(*w)
+    tau_("xuong", "PORT-TA02", 2.6, -5.2); o = Image.new("RGB", (W, C + 90 + 300), K.TROI); o.paste(m.to.convert("RGB"), (0, 90)); G.dau(o, "Màn Cảng xoay 45 độ, ART-59", "Cỡ thật 83 px mỗi u, chỗ đứng theo so-tam.mjs. Vách +X, +Z cao 1,4 u, hai vách kia 0,4 u. Món trên quầy thử ở 0,5 u.", nhan=K.NHAN)
+    m = K.may(u_, W, 300, (0, 0)); m.to.paste(tuple(int(c) for c in SAN), (0, 0, W, 300)); x = 92
+    for t, n in (("PORT-FAB", "Máy chế"), ("PORT-FAB_hot", "hot"), ("PORT-COUNTER", "Ô quầy"), ("PORT-STASH", "Ô cất"), ("PORT-COOL", "Bình làm mát"), ("PORT-WASTE", "Khay"), ("PORT-WASTE_full", "full"), ("PORT-TA01", "TA01"), ("PORT-TA02", "TA02"), ("PORT-TA01_doc", "TA01 doc"), ("PORT-TA02_doc", "TA02 doc")):
+        i = hinh[t]; im = Image.open(ANH / i["file"]).convert("RGBA"); f = u_ / i["pxPerU"]; im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS); r_ = im.getbbox(); w = (r_[2] - r_[0]) / 2; x += w - 60; m.dan(im, x - im.width / 2, 190 + i["anchorUp"] * f - im.height); m.dan(NG, x + w - 4, 190 - u_ + 16); G.chu(ImageDraw.Draw(m.to), x + 20, 255, n, 15, mau="#F3EFE6", neo="ma", nen=(60, 52, 84)); x += w + 88
+    o.paste(m.to.convert("RGB"), (0, C + 90)); o.save(D / "to-kiem-E-45.png")
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--xoay", type=float, default=0); a.add_argument("ma", nargs="*"); a = a.parse_args(); RA_.mkdir(parents=True, exist_ok=True); cu = json.loads(KB.read_text("utf8"))["images"] if KB.exists() else {}
+    a = argparse.ArgumentParser(); a.add_argument("--xoay", type=float, default=0); a.add_argument("--ra", default=""); a.add_argument("ma", nargs="*"); a = a.parse_args(); ra = a.ra + "/" if a.ra else ""; DEN = RA_ / a.ra; DEN.mkdir(parents=True, exist_ok=True); kb_ = DEN / "khai-bao-E.json"; cu = json.loads(kb_.read_text("utf8"))["images"] if kb_.exists() else {}
     if a.ma != ["to"]:
-        with Pool(6) as p: cu |= dict(p.imap_unordered(lam, [(t, a.xoay) for t in E if not a.ma or t in a.ma]))
-        [vat_lieu(t).save(RA_ / f"{t}.webp", lossless=True, method=6) for t in VL]; tikko(); tep = lambda t: f"tam-concept/E/{t}.webp"; ng = "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+        with Pool(6) as p: cu |= dict(p.imap_unordered(lam, [(t, a.xoay, ra) for t in E if not a.ma or t in a.ma]))
+        if not ra: [vat_lieu(t).save(RA_ / f"{t}.webp", lossless=True, method=6) for t in VL]; tikko()      # sàn, vách, ảnh Tikko không theo góc phòng nên bản thử dùng chung
+        tep = lambda t: f"tam-concept/E/{t}.webp"; ng = "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
         hinh = {t: cu[t] for t in E if t in cu} | {"PORT-FLOOR": dict(type="floor", pxPerU=U, file=tep("PORT-FLOOR"), nguon=ng), "PORT-WALL": dict(type="block", pxPerU=U, top=tep("PORT-WALL_top"), side=tep("PORT-WALL_side"), nguon=ng), "tikko_tau": dict(type="portrait", file=tep("tikko_tau"), nguoi="tikko", state="binh_thuong", nguon=ng)}
-        use = {}; [use.setdefault(t.split("_")[0], []).append(t) for t in hinh if t != "tikko_tau"]; KB.write_text(json.dumps(dict(images=hinh, use=use | {"tikko:binh_thuong": ["tikko_tau"]}), ensure_ascii=False, indent=1), "utf8")
-    kb = sum(p.stat().st_size for p in RA_.glob("*.webp")) / 1024; [print(p.name, round(p.stat().st_size / 1024)) for p in RA_.glob("*.webp") if p.stat().st_size > 15000]; print(f"{kb:.0f} KB"); assert len(E) == 15 and kb < 400 and do_mau() > 15
-    if a.xoay == 0: to()
+        use = {}; [use.setdefault(t.split("_")[0], []).append(t) for t in hinh if t != "tikko_tau"]; kb_.write_text(json.dumps(dict(images=hinh, use=use | {"tikko:binh_thuong": ["tikko_tau"]}), ensure_ascii=False, indent=1), "utf8")
+    kb = sum(p.stat().st_size for p in DEN.glob("*.webp")) / 1024; print(f"{kb:.0f} KB"); assert len(E) == 17 and kb < 400 and do_mau(DEN) > 15
+    if a.xoay == 45: to_45(kb_)
+    elif not ra: to()
