@@ -70,6 +70,13 @@ export function kiemMap(db, map) {
   for (const [ten, list] of [['node', map.nodes], ['Driftlife', map.creatures], ['Beacon', map.beacons], ['Cache', map.caches]]) {
     for (const o of list) if (!trongVien(map.rim.vien, o.x, o.z) || !(rong.tai(o.x, o.z, 1) < Infinity) || map.solids.some((s) => Math.hypot(s.x - o.x, s.z - o.z) < 80 && cachVat(s, o.x, o.z) < 0.3)) sai(`${ten} ${o.id} ngoài viền, trong khối hoặc không tới được`);
   }
+  // Trần đàn cùng loài mỗi ô 40 x 24 u, và khoảng trống sinh vật trước cửa khí Ember. Node đặt tay ở Ember không tính.
+  for (const k of db.SpawnRules[0].MaxGroupsPerChunk) {
+    const o = {};
+    for (const c of map.creatures) if (c.contentId === k.ContentID && khuTai(map, c.x, c.z)?.id === k.DepthTag) { const q = `${Math.floor(c.x / 40)},${Math.floor((c.z + 120) / 24)}`; o[q] = (o[q] ?? 0) + 1; }
+    for (const [q, n] of Object.entries(o)) if (n > k.Count) sai(`ô ${q} khu ${k.DepthTag} có ${n} đàn ${k.ContentID}, quá ${k.Count}`);
+  }
+  for (const o of [...map.nodes.filter((n) => !n.id.startsWith('TN-')), ...map.creatures]) if (Math.hypot(o.x, o.z - 36) < 8) sai(`${o.id} cách cửa khí Ember dưới 8 u`);
   if (map.beacons.length !== 3) sai(`${map.beacons.length} Beacon`);
   const cot = map.beacons.map((b) => Math.floor(b.x / 40));
   if (cot.some((a, i) => cot.some((b, j) => j < i && Math.abs(a - b) < 2))) sai(`Beacon ở cột ${cot.map((c) => c + 1)}, phải cách nhau ít nhất 2 cột`);
@@ -151,6 +158,8 @@ const CA_HONG = [
   ['Đặt node trong khối', 'node', (m) => { const s = m.solids.find((o) => o.id.startsWith('CUM-MOC')); Object.assign(m.nodes[0], { x: s.x, z: s.z }); }],
   ['Hai Beacon ở cột kề nhau', 'Beacon ở cột', (m) => { Object.assign(m.beacons[1], { x: m.beacons[0].x + 40, z: m.beacons[0].z }); }],
   ['Mất một Oxygen Cache', 'Oxygen Cache', (m) => { m.caches.pop(); }],
+  ['Hai đàn Sting Krill một ô khu Gần', 'đàn DL-G04', (m) => { const c = m.creatures.find((o) => khuTai(m, o.x, o.z)?.id === 'Near'); m.creatures.push({ ...c, id: 'THU-1', contentId: 'DL-G04' }, { ...c, id: 'THU-2', contentId: 'DL-G04' }); }],
+  ['Sinh vật sát cửa khí', 'cửa khí Ember', (m) => { Object.assign(m.creatures[0], { x: 5, z: 36 }); }],
   ['Khe 2 u giữa hai khối', 'khe 2.00', (m) => { m.solids.push({ id: '99-1:THU', shape: 'circle', x: 60, z: -20, r: 1 }, { id: '99-2:THU', shape: 'circle', x: 64, z: -20, r: 1 }); }],
 ];
 

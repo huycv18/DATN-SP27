@@ -285,7 +285,10 @@ function thu(db, coDinh, base, r, phase) {
     }
     while (count > 0 && species.length) {
       const e = weighted(r, species);
-      const fit = free.filter((m) => e.RequiredHabitatTags.every((t) => m.tags.includes(t)));
+      // Trần số đàn cùng loài trong một ô, SpawnRules.MaxGroupsPerChunk.
+      const tran = rules.MaxGroupsPerChunk?.find((k) => k.DepthTag === depth && k.ContentID === e.ContentID)?.Count ?? Infinity;
+      const oCua = (id) => id.split(':')[0];
+      const fit = free.filter((m) => e.RequiredHabitatTags.every((t) => m.tags.includes(t)) && creatures.filter((c) => c.contentId === e.ContentID && oCua(c.id) === oCua(m.id)).length < tran);
       if (!fit.length) { species = species.filter((v) => v !== e); continue; }
       const m = pick(r, fit);
       free.splice(free.indexOf(m), 1);
