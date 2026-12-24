@@ -44,7 +44,7 @@ Cách gắn: `border-image` với `slice` trong khai báo, `border-image-repeat:
 | Oxy, chỉ dùng cho Oxy | `#62DDEB` | 9,5 trên navy |
 | Oxy thấp, Oxy nguy | `#FFF08A`, `#FF6B6B`, luôn kèm đổi hình | 13,2 và 5,5 trên navy |
 | Báo thiếu trên khung trắng | `#B3261E`, luôn kèm dấu | 5,7 |
-| Slot | Việt ▽ `#F26B1D`, Niamh ◇ `#D6309B`, luôn kèm hình | |
+| Slot, chỉ dùng cho hình, không làm màu chữ | Việt ▽ `#F26B1D`, Niamh ◇ `#D6309B`, luôn kèm hình. Trên khung trắng ▽ phải có viền navy | Cam trên trắng ngà 2,7. Hồng tím trên navy 3,5 |
 
 ## Chữ
 
