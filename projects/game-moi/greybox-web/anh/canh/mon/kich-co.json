@@ -228,5 +228,40 @@
   "file": "vg5-vet-rach-4aa3f668bd6e.webp",
   "w": 1200,
   "h": 651
+ },
+ "vg8-nen-bang": {
+  "file": "vg8-nen-bang-6f64e0b1f18a.webp",
+  "w": 1200,
+  "h": 513
+ },
+ "vg8-re-cap": {
+  "file": "vg8-re-cap-ae3ab296c545.webp",
+  "w": 900,
+  "h": 809
+ },
+ "vg8-cot-bang": {
+  "file": "vg8-cot-bang-b2c53fa4aa03.webp",
+  "w": 1000,
+  "h": 584
+ },
+ "vg8-cum-dinh": {
+  "file": "vg8-cum-dinh-f90177a900b3.webp",
+  "w": 1100,
+  "h": 715
+ },
+ "vg8-cot-bang-l": {
+  "file": "vg8-cot-bang-l-7abbdf30a208.webp",
+  "w": 1000,
+  "h": 584
+ },
+ "vg8-nen-bang-l": {
+  "file": "vg8-nen-bang-l-bd8744a5bdcc.webp",
+  "w": 1200,
+  "h": 513
+ },
+ "vg8-re-cap-l": {
+  "file": "vg8-re-cap-l-ba578c8db7b4.webp",
+  "w": 900,
+  "h": 809
  }
 }
