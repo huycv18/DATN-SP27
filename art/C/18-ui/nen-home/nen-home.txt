@@ -1,0 +1,8 @@
+Wide 16:9 title screen background for a 2.5D space salvage game. Symmetrical, centered composition.
+Reference image 1 is the current title art: keep exactly the same drawing style (clean navy ink outlines, flat matte colors, subtle paper grain, warm glow around lamps), the same white and orange octagonal space station design, the same wrecked hull ribs. Reference image 2 shows the technology detail level to reach.
+COMPOSITION: the octagonal space station floats in the upper middle, centered horizontally, seen at the same three quarter top view, brightly lit with warm lamps, occupying roughly the middle 46 percent of the width, between 20 and 56 percent of the height. Its solar panels and antennas spread evenly left and right.
+FRAME: broken curved ribs and torn hull plates of a gigantic wrecked mothership rise from the lower left and lower right corners and curve inward along both sides like a natural frame, with exposed machinery, cable bundles, server cabinets with tiny lights, pale blue LED strips and small amber lamps on them. The left and right frame balance each other but are not mirror copies.
+TOP: the top 18 percent is calm dark indigo sky for a logo, with the faint far silhouette of the mothership behind.
+LOWER CENTER: the area under the station, the middle 40 percent of the width from 56 percent of the height down to the bottom, stays dark, calm and empty, only soft violet nebula and fine dust, because menu buttons go there.
+Background space: deep indigo to violet, soft nebula bands radiating from behind the station, stars, drifting dust.
+RULES: no people, no creatures, no text, no letters, no logo, no buttons, no interface, no border.

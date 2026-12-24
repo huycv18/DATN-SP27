@@ -66,3 +66,20 @@ Mẫu: `ban-giao/ui-concept/mau-home.jpg`, `mau-cai-dat.jpg`. Mẫu ghép nhanh,
 ## Đạt khi
 
 Người mới mở game bấm vào chơi trong 3 giây. Tìm ra và đổi cỡ chữ trong 10 giây. Mọi mục dùng được không cần chuột. Cỡ giao diện 125% không tràn khung.
+
+## Bản 2 (Lead 2026-12-25): "Làm UI nó được đẹp hơn, Màn Setting thêm chi tiết hơn. Màn Home đưa bố cục vào chính giữa"
+
+Mẫu: `ban-giao/ui-concept/mau-home-v2.jpg`, `mau-cai-dat-v2.jpg`. **Chờ Lead duyệt.** Thay bố cục Home và phần trang trí Cài đặt ở trên, luật thao tác giữ nguyên.
+
+**Home cân giữa:** logo rộng 820 ở y 58, trạm Ember giữa màn, thẻ Chơi tiếp cam 560 x 128 ở y 622, dưới là Thế giới mới, rồi Cách chơi và Cài đặt cạnh nhau. Việt bên trái, Niamh bên phải, quay vào giữa, ghép từ hình đã chốt. Nền mới: `art/C/18-ui/nen-home/nen-home.png` (ảnh AI, concept).
+
+**Cài đặt:** thẻ nhóm có icon và dòng phụ, mỗi mục có icon và một dòng giải thích ngắn, khung phải có hình so sánh trước sau, đang đặt, mặc định, khoảng chỉnh, mức tốn máy.
+
+| Nhóm | Mục (mục mới in đậm) |
+|---|---|
+| Hiển thị | **Mức nhanh** (Nhẹ máy, Cân bằng, Đẹp nhất), Toàn màn hình, Độ sáng, **Khung nhìn** (Gần 5,0, Vừa 5,7, Xa 6,5), **Bụi không gian** (Ít, Vừa, Dày), **Đèn và quầng sáng**, Cỡ giao diện, Hiện số khung hình |
+| Điều khiển | Bảng phím, **Giữ hay bấm** cho thao tác giữ phím |
+| Trò chơi | Gợi ý, **Hiện tên vật nhặt**, **Tự tạm dừng khi rời cửa sổ** |
+| Trợ năng | Giảm chuyển động, **Giảm nhấp nháy**, **Viền vật nhặt đậm** |
+
+Chỉ hiện mục đã chạy được. Mục nào chưa làm kịp thì ẩn, không để mục giả. Mọi giá trị là PROPOSED.
