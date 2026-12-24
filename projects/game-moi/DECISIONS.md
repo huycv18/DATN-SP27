@@ -791,3 +791,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Chia Oxy vẽ bằng ống mềm trắng xám nối hai bộ đồ, dài tối đa 1,5 u (PROPOSED).
 - Các hình là concept sinh bằng AI. Asset vào game vẽ lại bằng PhotoCraft hoặc VectorCraft.
 - Lead: "Thêm vòi nhỏ". Việt và Niamh có vòi đẩy nhỏ dưới đáy ba lô ngay từ cấp 0 (LOCKED). Thruster cấp 1 thay bằng vòi lớn.
+
+## 2026-12-24: Vành đai ngoài gấp bốn, chia vùng kiểu Dave the Diver
+
+- Lead: "mở rộng lên gấp 4 lần. Bạn thấy Map của Dave the Diver ko?" Thay cỡ 240 x 96 u.
+- GDM hiểu là gấp bốn diện tích: 480 x 192 u, 12 cột x 8 hàng (PROPOSED). Gấp bốn mỗi chiều thì bay thẳng khứ hồi hết 97% Oxy đầu game.
+- Giữ ba khu Gần, Giữa, Xa. Mỗi khu có hình khối và cụm mốc lớn riêng, thêm Recall Beacon ở xa, nâng Oxy thì mới tới được khu Xa. Đề bài: `ban-giao/greybox-web/map-gap-bon.md`.
+- Bốn tờ concept map giữ làm chuẩn nét vẽ. Dựng lại theo cỡ mới sau khi Lead bay thử.

@@ -1,5 +1,7 @@
 # Vành đai ngoài lớn gấp đôi
 
+Đã thay bằng [map-gap-bon.md](map-gap-bon.md) ngày 2026-12-24.
+
 Lead 2026-12-24: "map cần làm lớn hơn nữa". GDM hiểu là vùng chơi có nội dung của map ngoài. Khoảng trống quanh viền đã nới ngày 23/12 và giữ nguyên. Station Cinder và Station Ember giữ cỡ cũ. Mọi số dưới đây là PROPOSED.
 
 ## Số mới
