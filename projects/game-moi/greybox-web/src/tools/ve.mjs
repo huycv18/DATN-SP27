@@ -2,6 +2,7 @@
 import { MAU, MAU_CANVAS } from '../ui/mau.mjs';
 import { vatTrenBanDo, xoayBanDo, khungBanDo, mauBanDo, thuocDo } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
+import { duongHinh } from '../ui/hinh-vat.mjs';
 
 const RONG = 1920;
 const CAO = 1080;
@@ -118,6 +119,34 @@ export function veCongCu(g, ctx, trang) {
   g.restore();
 }
 
+// Tranh map, nạp khi mở World Map lần đầu. Chưa có thì bản đồ vẽ nền trơn và viền như cũ.
+let tranh = null;
+function tranhMap() {
+  const f = duongHinh('map:nen');
+  if (!f || typeof Image === 'undefined') return null;
+  tranh ??= Object.assign(new Image(), { src: f });
+  return tranh.complete && tranh.naturalWidth ? tranh : null;
+}
+
+// Sương phủ chỗ chưa tới, mép mềm. Chỉ dựng lại khi vừa mở thêm ô, vì làm nhòe cả tấm thì tốn.
+function tamSuong(trang, k, goc, ex, ez, vien) {
+  const cu = trang.tamSuong;
+  if (cu?.su === trang.suong && cu.lan === trang.suong.lan) return cu.canvas;
+  const canvas = trang.canvasMoi(k.w, k.h);
+  const c = canvas.getContext('2d');
+  c.fillStyle = MAU_CANVAS.suong;
+  // Chỉ phủ trong viền: ngoài viền để tranh tối tự nhiên, nên lòng map vẫn sáng hơn một bậc (GDM 2026-12-24).
+  c.filter = 'blur(5px)';
+  duong(c, vien.map((p) => ({ x: p.x - k.x, y: p.y - k.y })), true);
+  c.fill();
+  c.globalCompositeOperation = 'destination-out';
+  c.filter = 'blur(4px)';
+  c.transform(ex.x, ex.y, ez.x, ez.y, goc.x - k.x, goc.y - k.y);
+  c.drawImage(trang.daMo, 0, 0);
+  trang.tamSuong = { su: trang.suong, lan: trang.suong.lan, canvas };
+  return canvas;
+}
+
 function veBanDo(g, ctx, trang, id, tam) {
   const k = khungBanDo(ctx, id);
   const tamX = k.x + k.w / 2;
@@ -137,7 +166,9 @@ function veBanDo(g, ctx, trang, id, tam) {
   g.globalAlpha = 1;
   g.clip();
   // Lòng map sáng hơn ngoài viền một bậc, để thấy hình dáng map cả khi chưa khám phá (GDM 2026-12-24).
-  if (id === 'world_map' && ctx.map.rim?.vien) {
+  const nen = id === 'world_map' && ctx.map.rim?.vien && yaw === 45 && trang.daMo ? tranhMap() : null;
+  if (nen) g.drawImage(nen, k.x, k.y, k.w, k.h);
+  else if (id === 'world_map' && ctx.map.rim?.vien) {
     duong(g, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z)), true);
     g.fillStyle = MAU.panel;
     g.fill();
@@ -151,9 +182,11 @@ function veBanDo(g, ctx, trang, id, tam) {
   for (const [anh, doPhanGiai] of [[trang.anh, 1], [trang.anhVat[id].mo, trang.doPhanGiai]]) {
     g.save();
     g.transform(ex.x / doPhanGiai, ex.y / doPhanGiai, ez.x / doPhanGiai, ez.y / doPhanGiai, goc.x, goc.y);
+    if (nen) g.globalAlpha = 0.45; // trên tranh thì vật cản đã thấy chỉ phủ nhạt
     g.drawImage(anh, 0, 0);
     g.restore();
   }
+  if (nen) g.drawImage(tamSuong(trang, k, goc, ex, ez, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z))), k.x, k.y);
   for (const v of vatTrenBanDo(ctx)) {
     const mau = mauBanDo(ctx, v.loai);
     if (v.loai === 'RecoveryCorridor') {
@@ -251,9 +284,7 @@ export function veMinimap(g, ctx, trang) {
 
 export function veWorldMap(g, ctx, trang) {
   const su = trang.suong;
-  const k = veBanDo(g, ctx, trang, 'world_map', (ctx.map?.rim?.vien && khungBanDo(ctx, 'world_map').tam) ?? su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
-  // Tiêu đề ở góc dưới phải: góc trên trái để HUD Oxy đọc được khi bản đồ đang mở.
-  chu(g, 'WORLD MAP   M hoặc Esc để đóng. Thời gian không dừng', k.x + k.w - 16, k.y + k.h - 24, { co: 24, dam: 700, canh: 'right' });
+  veBanDo(g, ctx, trang, 'world_map', (ctx.map?.rim?.vien && khungBanDo(ctx, 'world_map').tam) ?? su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
 }
 
 // Chữ HUD là DOM (src/ui/hud.mjs). Lời nhắc và vòng giữ cạnh người do src/render/nhac.mjs vẽ.

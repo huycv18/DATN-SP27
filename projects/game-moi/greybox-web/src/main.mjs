@@ -72,7 +72,7 @@ async function main() {
     .then((table) => {
       const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
       napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI);
-      napHinhMan(table.pictures);
+      napHinhMan(table.pictures, table.khoang);
       return images.load(table);
     })
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));

@@ -78,6 +78,13 @@ for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|nia
 }
 
 // Vỏ riêng cho Artifact
+// Phông của giao diện, kèm giấy phép OFL.
+for (const p of readdirSync(join(WEB, 'phong'))) {
+  mkdirSync(join(ra, 'phong'), { recursive: true });
+  copyFileSync(join(WEB, 'phong', p), join(ra, 'phong', p));
+  file.push(`phong/${p}`);
+}
+
 const n = new Date();
 const co = process.argv.indexOf('--gio');
 const gio = co > 0 ? process.argv[co + 1] : `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')} ngày ${n.getDate()}/${n.getMonth() + 1}`;

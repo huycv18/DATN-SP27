@@ -25,6 +25,10 @@
   import { kiemPhanTu } from './src/ui/kiem.mjs';
   import { baoDong } from './src/ui/bo.mjs';
   import { MAN } from './src/ui/danh-sach.mjs';
+  import { napHinhMan } from './src/ui/hinh-vat.mjs';
+
+  const bang = await fetch('anh/bang-anh.json').then((r) => r.json());
+  napHinhMan(bang.pictures, bang.khoang);
 
   const $ = (id) => document.getElementById(id);
   const khung = $('khung');

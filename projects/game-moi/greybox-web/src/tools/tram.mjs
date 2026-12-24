@@ -29,7 +29,7 @@ import * as manCargo from '../ui/man/cargo.mjs';
 import * as manBuoiToi from '../ui/man/buoi-toi.mjs';
 import * as manChuanBi from '../ui/man/chuan-bi-ban.mjs';
 import * as manBaoCaoPhien from '../ui/man/bao-cao.mjs';
-import { mauBanDo } from './logic.mjs';
+import { mauBanDo, vatTrenBanDo } from './logic.mjs';
 
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 const { KHOANG, MOC, LOAI, TRANG_BI, TEN_PHA } = game;
@@ -43,8 +43,9 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 // ---- UI-53 ----
 function moThoai(ctx, ui) {
   const ds = CANH[ctx.game.flags.canh[0]];
-  const { ten, cau, mat } = ds[Math.min(ui.cau ?? 0, ds.length - 1)];
-  return { ten, cau, mat };
+  const i = Math.min(ui.cau ?? 0, ds.length - 1);
+  const { ten, cau, mat } = ds[i];
+  return { ten, cau, mat, cuoi: i === ds.length - 1, daSua: khoangDaSua(ctx) };
 }
 
 // ---- UI-01 ----
@@ -63,6 +64,8 @@ function moMoDau(ctx, ui, viec) {
 }
 
 // ---- UI-10 ----
+// Khoang vẽ bằng tranh đã sửa. Bốn chỗ có sẵn thì luôn chạy.
+const khoangDaSua = (ctx) => O_TRAM.filter((id) => !KHOANG[id] || ctx.game.rooms[id]);
 const O_TRAM = ['KH06', 'ngu', 'KH07', 'kho', 'giua', 'KH05', 'KH04', 'cuakhi', 'ENG1'];
 const TEN_O = { ngu: 'Buồng ngủ đông', kho: 'Kho', cuakhi: 'Cửa khí', giua: 'Trung tâm kết nối', ENG1: 'Động cơ chính' };
 const GHI_O = { ngu: 'Sang ngày mới', kho: 'Kho chung', cuakhi: 'Ra ngoài bãi vỡ' };
@@ -94,7 +97,8 @@ function moTram(ctx) {
     if (id === 'giua') return { ...goc, trangThai: '', ghiChu: null };
     if (!k) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: GHI_O[id] };
     if (g.rooms[id]) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: id === 'KH07' ? `Hạng cảng ${game.hangTu(g.rp)} (${g.rp} RP)` : k.moKhiXong };
-    return { ...goc, trangThai: '✕ Hỏng', ghiChu: k.can && !g.milestones[k.can] ? k.thieuMoc : `Sửa xong mở: ${k.moKhiXong}` };
+    const khoa = !!k.can && !g.milestones[k.can];
+    return { ...goc, dau: khoa ? 'khoa' : game.kiemSua(ctx, id).ok ? 'duoc' : 'hong', trangThai: '✕ Hỏng', ghiChu: khoa ? k.thieuMoc : `Sửa xong mở: ${k.moKhiXong}` };
   });
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = KHOANG[dich] && !g.rooms[dich] ? dongVatLieu(ctx, game.kiemSua(ctx, dich).inputs) : [];
@@ -335,7 +339,7 @@ function moTamDung(ctx, ui) {
 }
 
 const CHU_GIAI = [['▲', 'Bạn', 'Player'], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Beacon', 'RecallBeacon'], ['■', 'Lối vào Cinder', 'CinderEntrance'], ['⚓', 'Ember Mooring', 'EmberMooring']];
-export const moBanDo = (ctx) => ({ chuGiai: CHU_GIAI.map(([ky, ten, id]) => ({ ky, ten, mau: mauBanDo(ctx, id) })) });
+export const moBanDo = (ctx) => ({ dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx).some((v) => v.loai === id)).map(([ky, ten, id]) => ({ ky, ten, mau: mauBanDo(ctx, id) })) });
 
 function moHetChuong(ctx) {
   const g = ctx.game;

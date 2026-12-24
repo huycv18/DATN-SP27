@@ -52,6 +52,10 @@ for (const t of cho) delete images[t];
 const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.json') : null;
 const bang = { images, use, icons, pictures, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
 
+// Tranh trạm và tranh map (ART-56): không qua khai báo, tên cố định. Vùng bấm của trạm đi cùng bảng.
+for (const [k, f] of [['tram:hong', 'tram-hong'], ['tram:da-sua', 'tram-da-sua'], ['map:nen', 'map-khong-chu']]) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[k] = `ui/tranh/${f}.webp`;
+if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntries(Object.entries(doc('ui/tranh/khoang.json').khoang).map(([k, { tam, vong }]) => [k, { tam, vong }]));
+
 const loi = [];
 const file = new Set([...Object.values(icons), ...Object.values(pictures)]);
 for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);

@@ -74,6 +74,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   }
 
   const canvasMoi = (w, h) => Object.assign(doc.createElement('canvas'), { width: w, height: h });
+  trang.canvasMoi = canvasMoi;
 
   // Chép một ô 1 u đã mở sương sang ảnh đang hiện.
   function moO(k) {
@@ -89,6 +90,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       g.fillStyle = 'rgba(255,255,255,0.12)';
       g.fillRect(i, j, 1, 1);
     }
+    trang.daMo.getContext('2d').fillRect(i, j, 1, 1);
     const R = DO_PHAN_GIAI;
     for (const v of Object.values(trang.anhVat)) v.mo.getContext('2d').drawImage(v.du, i * R, j * R, R, R, i * R, j * R, R, R);
   }
@@ -98,6 +100,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const su = trang.suong;
     const R = DO_PHAN_GIAI;
     trang.anh = canvasMoi(su.nx, su.nz);
+    trang.daMo = canvasMoi(su.nx, su.nz); // mặt nạ sương của World Map
+    trang.tamSuong = null;
     trang.anhVat = {};
     for (const id of ['minimap', 'world_map']) {
       const du = canvasMoi(su.nx * R, su.nz * R);
@@ -136,7 +140,9 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (trang.suong !== su) { trang.suong = su; trang.mapCu = null; }
     if (trang.mapCu !== ctx.map) { trang.mapCu = ctx.map; lamAnh(); }
     const p = ctx.player;
-    for (const k of moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius'])) moO(k);
+    const moi = moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius']);
+    if (moi.length) trang.suong.lan = (trang.suong.lan ?? 0) + 1;
+    for (const k of moi) moO(k);
   }
 
   const viec = {

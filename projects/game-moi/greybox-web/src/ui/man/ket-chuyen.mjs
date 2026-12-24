@@ -8,7 +8,7 @@ const the = (m) => ({ ten: m.ten, soLuong: m.soLuong, sao: m.sao, chet: m.chet, 
 
 function giu(mo, lam) {
   return man({
-    ten: 'Chuyến thất bại, chọn 1 món giữ lại',
+    ten: 'Chọn 1 món giữ lại',
     phu: mo.phu,
     than: [
       panel({ ten: 'Trong Cargo', khoa: 'loot', con: luoi(mo.loot.map((m) => theVat({ ...the(m), chon: m.chon, khoa: `loot:${m.i}`, lam: () => lam.chonGiu?.(m.i) }))) }),

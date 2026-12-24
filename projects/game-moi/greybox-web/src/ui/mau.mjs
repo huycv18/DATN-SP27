@@ -13,6 +13,7 @@ export const MAU = {
   khoa: '#7F89AD',          // nút tắt, mục khóa
   hiem: '#B083F0',          // TẠM: bảng 2.14 chưa có màu cho đồ Hiếm, luôn kèm dấu và chữ
   nenMo: 'rgba(18,18,54,0.86)',  // nền che sau màn và hộp
+  sang: 'rgba(234,241,255,0.1)', // khoang đang trỏ trên tranh trạm
   nenHud: 'rgba(18,18,54,0.76)', // nền thẻ HUD trên cảnh
 };
 
@@ -25,7 +26,7 @@ export const CO = {
   khe: 16, kheRong: 64, boNho: 8,
 };
 
-export const PHONG = '"Segoe UI", system-ui, sans-serif';
+export const PHONG = 'Montserrat, "Segoe UI", system-ui, sans-serif'; // file ở phong/, nạp trong kieu.mjs
 
 // Chữ và nền vẽ thẳng lên canvas. Giá trị giữ đúng như đang vẽ, giao diện mới gộp dần với MAU.
 export const MAU_CANVAS = {
@@ -35,6 +36,7 @@ export const MAU_CANVAS = {
   nenNhac: 'rgba(10,19,33,0.82)', // nền lời nhắc cạnh người
   muc: '#0A1321',                 // nét đậm của lời nhắc và hiệu ứng (render/nhac.mjs INK)
   nenBanDo: '#0E1030',            // nền World Map, ngoài viền map
+  suong: 'rgba(52,60,116,0.86)',  // sương phủ chỗ chưa tới trong lòng map, sáng hơn nền ngoài viền
 };
 
 // HUD lúc bay (ban-giao/ui-clean-slate/hud-expedition). Màn trạm, cảng, menu vẫn dùng MAU. CSS: --ui-hud-<tên>.
@@ -45,7 +47,7 @@ export const MAU_HUD = {
   chuY: '#FFD23F',   // cần chú ý: hazard, lệch, đầy
   mat: '#FF6A5C',    // mất ngay: Oxy 10%, sắp thoát, mẫu chết
 };
-export const PHONG_HUD = 'Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif';
+export const PHONG_HUD = PHONG;
 export const phongHud = (co = 'chu', dam = 'dam') => `${DAM[dam] ?? dam} ${CO_CANVAS[co] ?? co}px ${PHONG_HUD}`;
 
 // Cỡ chữ và độ đậm cho canvas (px của canvas).

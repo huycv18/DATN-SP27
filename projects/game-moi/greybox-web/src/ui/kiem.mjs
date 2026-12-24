@@ -97,7 +97,7 @@ function kiemBao(goc) {
     || b.top < khung.top + CO.leDoc * tiLe - 1 || b.bottom > khung.bottom - CO.leDoc * tiLe + 1) loi.push('dòng báo ra ngoài lề');
   for (const e of goc.querySelectorAll('.ui-panel, .ui-hop, .ui-cargo, button, input, .ui-hud-the, .ui-o-tb')) {
     if (!hienRa(e)) continue;
-    const k = e.getBoundingClientRect();
+    const k = (e.querySelector('.o') ?? e).getBoundingClientRect(); // khoang trên tranh trạm: nút phủ cả màn, chỉ tính dấu và thẻ tên
     if (Math.min(b.right, k.right) - Math.max(b.left, k.left) > 1 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 1) {
       loi.push(`dòng báo đè lên ${e.className || e.tagName}: "${e.textContent.trim().slice(0, 30)}"`);
     }

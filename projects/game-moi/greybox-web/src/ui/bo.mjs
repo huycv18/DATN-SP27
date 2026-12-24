@@ -68,6 +68,28 @@ export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
   return b;
 }
 
+const HUY_HIEU = {
+  hong: 'M20 5a9 9 0 0 0-9 12L3 25l4 4 8-8a9 9 0 0 0 12-9l-5 4-5-1-1-5z', // cờ lê
+  duoc: 'M5 17l7 8L28 7', khoa: 'M9 15v-4a7 7 0 0 1 14 0v4M6 15h20v13H6z',
+};
+/** Một khoang bấm được trên tranh trạm. Chỉ vùng trong vong nhận chuột. dau: hong, duoc (đủ đồ để sửa), khoa hoặc bỏ trống. */
+export function phongTranh({ id, ten, ghiChu, trangThai, mucTieu, dau, tam: [x, y], vong, ben, lam }) {
+  const b = nutBam(`ui-phong${mucTieu ? ' muc-tieu' : ''}`, null, id);
+  b.dataset.ben = JSON.stringify(ben);
+  b.setAttribute('aria-label', [ten, trangThai.replace(/^[✓✕] /, ''), ghiChu].filter(Boolean).join('. '));
+  b.innerHTML = `<svg viewBox="0 0 1920 1080"><polygon points="${vong.map((p) => p.join(',')).join(' ')}"/></svg>`;
+  const o = el('span', 'o', [
+    mucTieu && el('span', 'mui', '▼'),
+    dau && el('span', `huy-hieu ${dau}`),
+    el('span', 'the', [el('b', null, ten), ghiChu && el('small', null, ghiChu)]),
+  ]);
+  if (dau) o.querySelector('.huy-hieu').innerHTML = `<svg viewBox="0 0 32 32"><path d="${HUY_HIEU[dau]}"/></svg>`;
+  Object.assign(o.style, { left: `${x}px`, top: `${y}px` });
+  b.append(o);
+  bam(b, lam);
+  return b;
+}
+
 export const luoi = (con) => el('div', 'ui-luoi', con);
 export const trong = (chu) => el('div', 'ui-trong', chu);
 
@@ -168,6 +190,7 @@ const NET = {
   stasis: 'M-28-12h34v14h-18l-4 18h-12ZM14-16q12 11 0 22M24-22q18 17 0 34',
   binh: 'M-12-14h8v-10h8v10h8l4 8v32h-32v-32ZM-8 6h16M0-2v16',
   trong: 'M-18 0h36',
+  tui: 'M-20-10h40v32h-40ZM-10-10v-8q0-6 6-6h8q6 0 6 6v8M-20 4h40',
 };
 export function hinhDungCu(loai) {
   const e = el('span', 'ui-hud-icon');

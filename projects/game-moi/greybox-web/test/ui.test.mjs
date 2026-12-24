@@ -83,7 +83,7 @@ test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 g
   assert.equal(moHinhHudUi(ctx, trang, 7, nho), null);
 });
 
-test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm trọn trong lề trái khung bản đồ', async () => {
+test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm ngoài khung bản đồ', async () => {
   const { moHinhHudUi, mau } = await import('../src/ui/hud.mjs');
   const { KIEU } = await import('../src/ui/kieu.mjs');
   const ctx = {
@@ -105,9 +105,19 @@ test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm trọn trong lề t
     if (!OXY.includes(khoa)) assert.ok(v === null || v === false || (Array.isArray(v) && !v.length), `${khoa} còn hiện khi mở bản đồ`);
   }
   assert.ok(mau['Mở bản đồ, Oxy nguy cấp'].banDo, 'xem-ui và kiemUi có trạng thái này');
-  // Khung World Map bắt đầu ở x 230.
+  // Khung World Map hết ở x 1522, lề phải của màn ở 1862.
   const [, trai, rong] = KIEU.match(/\.ui-hud-man\.ban-do \.ui-hud-duoi-trai\{left:(\d+)px;[^}]*?width:(\d+)px/);
-  assert.ok(Number(trai) + Number(rong) <= 230);
+  assert.ok(Number(trai) > 1522 && Number(trai) + Number(rong) <= 1862);
+});
+
+test('Trạm trên tranh: mũi tên chỉ tới khoang có thật, từ khoang nào cũng đi được tới mọi khoang', async () => {
+  const { benCua } = await import('../src/ui/man/tram.mjs');
+  const ds = ['ngu', 'KH05', 'cuakhi', 'kho', 'KH07', 'KH06', 'KH04', 'ENG1'];
+  for (const dau of ds) {
+    const toi = new Set([dau]);
+    for (const k of toi) for (const n of Object.values(benCua(k))) if (n) toi.add(n);
+    assert.deepEqual([...toi].sort(), [...ds].sort());
+  }
 });
 
 test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, thả phát đúng lệnh', async () => {

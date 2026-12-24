@@ -4,6 +4,7 @@ const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113'
 const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
 let file = {}; // mã -> đường dẫn
 let man = {}; // 'KH05:broken', 'ingrid:vui' -> đường dẫn
+let khoangTram = {}; // KH01 -> { tam, vong }: vùng bấm trên tranh trạm, px của khung 1920 x 1080
 let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
 const anh = new Map();
 
@@ -17,7 +18,8 @@ export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
 }
 
 /** Tranh khoang và chân dung cho các màn. */
-export function napHinhMan(pictures = {}) {
+export function napHinhMan(pictures = {}, vung = {}) {
+  khoangTram = vung;
   man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, `anh/${f}`]));
 }
 /** khoa thử lần lượt, null khi không có hình nào. */
@@ -35,6 +37,10 @@ export function nenTranh(khoa, viTri) {
   return e;
 }
 const KHOANG = { giua: 'nen-mo-dau', ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
+/** Vùng của một khoang trên tranh trạm, null khi bảng hình chưa có. */
+export const vungKhoang = (id) => khoangTram[KHOANG[id] ?? id] ?? null;
+/** Đường dẫn hình màn theo khóa, cho chỗ vẽ thẳng lên canvas. */
+export const duongHinh = (khoa) => man[khoa] ?? null;
 export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
 const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko' };
 /** Chân dung người nói. Bram chỉ là giọng qua sóng nên hiện bộ đàm. Người chưa có hình thì null. */

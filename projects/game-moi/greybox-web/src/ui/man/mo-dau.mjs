@@ -44,6 +44,7 @@ export function dung(mo, lam = {}) {
     ] })], 620)],
     chan: [{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }],
   });
+  e.classList.add('dau-doc');
   const nen = nenTranh('nen-mo-dau', '57% 50%');
   if (nen) { e.classList.add('co-tranh'); e.prepend(nen); }
   if (mo.hoi) {

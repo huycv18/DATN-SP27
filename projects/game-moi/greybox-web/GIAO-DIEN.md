@@ -20,7 +20,8 @@ Không dùng làm mẫu: ảnh trong `ban-giao/ux-v2/images/`, file `ux-v2-can-s
 | Thứ bám theo vật trong cảnh: vòng bắt, vòng giữ, lời nhắc cạnh vật | Canvas, trong phần vẽ | Phải đi theo vật từng khung hình và theo góc camera |
 | Minimap, World Map | Canvas như cũ, đặt trong khung DOM | Code đang chạy đúng |
 
-- Không thêm thư viện, không tải font. Font `"Segoe UI", system-ui, sans-serif`.
+- Không thêm thư viện. Phông Montserrat (OFL, Lead chọn 2026-12-24) nằm ở `phong/`, khai trong `kieu.mjs`. Giao diện dùng ba độ đậm 500, 600, 700.
+- Màn trạm là tranh mặt cắt: vùng bấm lấy từ `anh/ui/tranh/khoang.json` qua `bang-anh.json`, mũi tên đi theo bảng láng giềng trong `man/tram.mjs`. Bảng hình hỏng thì về lưới thẻ.
 - Giao diện chỉ đọc `ctx` và phát lệnh qua các hàm đang có. Không đổi mô phỏng, số, bản lưu.
 - Phần tính "màn này có gì" (model) tách khỏi phần dựng hình. Model là hàm thuần, test được không cần trình duyệt. Các hàm `moHinh...` đang có giữ nguyên tên và ý nghĩa, chỉ thêm trường.
 

@@ -262,9 +262,11 @@ test('quãng ngắn nhất trên map dự phòng khớp bảng 6.1 của gd-worl
 });
 
 // HUD và bản đồ: phần tính của src/tools.
-import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, mauBanDo, vatTrenBanDo, xoayBanDo, mucOxy, doNhay, moHinhHud, thuocDo,
+import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, mucOxy, doNhay, moHinhHud, thuocDo,
   bienCanh, vatBanDo, docMapChon, cuaTheoPhim } from '../src/tools/logic.mjs';
-import { veHud, veWorldMap } from '../src/tools/ve.mjs';
+import { readFileSync } from 'node:fs';
+import { gan as near } from './khung.mjs';
+import { veWorldMap } from '../src/tools/ve.mjs';
 
 const BIEN = bienBanDo(data.MapBounds);
 
@@ -455,30 +457,23 @@ test('số đo: đòn phát đúng bước thoát thì không ghi, đòn trướ
   assert.equal(f.hazardHits.length, 1);
 });
 
-test('World Map: tiêu đề nằm trong khung và không đè chữ hay thanh Oxy của HUD', () => {
-  const g = gia();
-  Object.assign(g.ctx.player, { oxygen: 30, oxygenMax: 330, bottles: 2 });
-  g.ctx.map.corridor = { minX: -6, maxX: 0, minZ: 0, maxZ: 72 };
-  g.ctx.metrics.dashThieu = g.ctx.tick;
-  // Canvas giả: ghi lại hộp của từng dòng chữ, bề ngang ước lượng 0,6 lần cỡ chữ mỗi ký tự.
-  const hop = [];
-  const ve = new Proxy({ font: '', textAlign: 'left', fillText(s, x, y) {
-    const co = Number(/(\d+)px/.exec(this.font)[1]);
-    const rong = String(s).length * co * 0.6;
-    const x0 = this.textAlign === 'right' ? x - rong : this.textAlign === 'center' ? x - rong / 2 : x;
-    hop.push({ s: String(s), x0, x1: x0 + rong, y0: y - co / 2, y1: y + co / 2 });
-  } }, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
-  const trang = { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8,
-    lucCham: 0, lucNhan: -9, nhan: '', banDoMo: true };
-  veWorldMap(ve, g.ctx, trang);
-  veHud(ve, g.ctx, trang, 10);
-  const tieuDe = hop.find((h) => h.s.startsWith('WORLD MAP'));
-  const k = khungBanDo(g.ctx, 'world_map');
-  assert.ok(tieuDe.x0 >= k.x && tieuDe.x1 <= k.x + k.w && tieuDe.y0 >= k.y && tieuDe.y1 <= k.y + k.h, 'tiêu đề lọt ngoài khung');
-  const hud = [...hop.filter((h) => h !== tieuDe && h.s !== 'Ember Anchorage'), { s: 'thanh Oxy', x0: 96, x1: 516, y0: 94, y1: 120 }];
-  for (const h of hud) {
-    assert.ok(h.x1 <= tieuDe.x0 || h.x0 >= tieuDe.x1 || h.y1 <= tieuDe.y0 || h.y0 >= tieuDe.y1, `tiêu đề đè lên "${h.s}"`);
+test('World Map: phép chiếu khớp tranh map của Art, vẽ được khi tranh chưa nạp', () => {
+  const v = JSON.parse(readFileSync(new URL('../anh/ui/tranh/map-vung.json', import.meta.url), 'utf8'));
+  const K = KHUNG_TRANH;
+  assert.deepEqual([K.x, K.y, K.w, K.h], v.man);
+  const co = v.co[0] / v.man[2];
+  for (const [x, z] of [[0, 36], [100, 56], [470, -100], [240, 190]]) {
+    const d = xoayBanDo(x - K.tam.x, z - K.tam.z, K.tiLe);
+    const q = v.u_sang_px;
+    near(K.w / 2 + d.x, (q.a * x + q.c * z + q.e) / co, 0.5);
+    near(K.h / 2 + d.y, (q.b * x + q.d * z + q.f) / co, 0.5);
   }
+  const g = gia();
+  g.ctx.map.corridor = { minX: -6, maxX: 0, minZ: 0, maxZ: 72 };
+  const chu = [];
+  const ve = new Proxy({ fillText: (t) => chu.push(t) }, { get: (o, k) => (k in o ? o[k] : () => {}), set: () => true });
+  veWorldMap(ve, g.ctx, { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8 });
+  assert.ok(chu.includes('Ember Anchorage'));
 });
 
 // Mốc 2 và 3: đổi cảnh, chọn map.

@@ -93,13 +93,9 @@ function cachHop(v, x, z) {
 const WORLD_MAP_X = 230;
 const WORLD_MAP_Y = 151;
 
-// World Map của map có hình dáng: thu tỷ lệ và đặt tâm cho cả viền vừa khung, chừa lề cho tiêu đề. Tính ở góc nhìn 45 độ.
-function vuaKhung(vien, [w, h], [a, b]) {
-  const u = khungVien(vien.map(([x, z]) => [x - z, x + z]));
-  const k = Math.min(1, (w - 60) / ((u.maxX - u.minX) * a), (h - 110) / ((u.maxZ - u.minZ) * b));
-  const [mu, mv] = [(u.minX + u.maxX) / 2, (u.minZ + u.maxZ) / 2];
-  return { tiLe: [a * k, b * k], tam: { x: (mu + mv) / 2, z: (mv - mu) / 2 } };
-}
+// World Map của map có hình dáng nằm trên tranh map của Art, nên chỗ, cỡ và phép chiếu lấy đúng theo tranh
+// (anh/ui/tranh/map-vung.json: man và u_sang_px, tranh lớn gấp đôi). Test so hai bên.
+export const KHUNG_TRANH = { x: 58, y: 112, w: 1464, h: 910, tiLe: [1.555635, 1.1], tam: { x: 240, z: 47.5 } };
 
 export function khungBanDo(ctx, id) {
   const d = ctx.data.MapDisplay.find((m) => m.MapDisplayID === id);
@@ -114,7 +110,7 @@ export function khungBanDo(ctx, id) {
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
     ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
-    ...(id === 'world_map' && ctx.map?.rim?.vien && vuaKhung(ctx.map.rim.vien, d.PanelSize, d.PixelPerU)),
+    ...(id === 'world_map' && ctx.map?.rim?.vien && KHUNG_TRANH),
   };
 }
 
