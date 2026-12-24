@@ -1,5 +1,5 @@
 """Tờ dáng bay 1920x1080 và PNG nền trong từng dáng ở dang/. Chạy: python -X utf8 ghep_bay.py [khong-lua]
-Lửa đẩy là lớp rời (dang/lua.png), không có vòi. Hàng dưới là cỡ thật: Việt 108 px, Niamh 86 px ở dáng lơ lửng, các dáng khác cùng tỉ lệ.
+Vòi bậc 0 và lửa ghép bằng voi.py, lửa chỉ có ở dáng bay tới và là lớp rời (dang/lua.png). Hàng dưới là cỡ thật: Việt 108 px, Niamh 86 px ở dáng lơ lửng, các dáng khác cùng tỉ lệ.
 """
 import sys
 from importlib.util import find_spec
@@ -13,18 +13,19 @@ if not find_spec("cv2"):  # chỉ cat_nen() cần cv2, tờ này không gọi t�
     sys.modules["cv2"] = ModuleType("cv2")
 from ghep_xoay import CAM, HONG, XAM, cam, hong, keo
 from ghep_to import CHU, NEN, font
+from voi import gan, phut
 
 TEN = ("Lơ lửng", "Lơ lửng, quay lưng", "Bay tới", "Trúng đòn", "Ngất")
 LUA = "khong-lua" not in sys.argv
-# nguồn; các mảng nắp ba lô AI để trắng, tô lại màu nhấn; điểm lửa ra ở dáng bay tới (theo ảnh nguồn), góc xoay, chiều dài lửa
+# nguồn; các mảng nắp ba lô AI để trắng, tô lại màu nhấn
 NGUON = {
     "viet": ("gen/bay-viet-a-1.png", [
         [(171, 41), (185, 50), (195, 62), (199, 71), (262, 49), (255, 40), (245, 31), (232, 27), (222, 26), (205, 29), (185, 36)],
         [(1205, 68), (1220, 82), (1230, 97), (1233, 104), (1295, 84), (1291, 75), (1282, 64), (1270, 56), (1255, 54), (1242, 56), (1217, 64)],
         [(301, 517), (314, 526), (322, 540), (327, 557), (389, 540), (387, 532), (380, 521), (367, 512), (352, 509), (342, 507), (327, 510)],
         [(905, 508), (917, 517), (930, 530), (936, 538), (942, 530), (955, 520), (970, 514), (985, 513), (1000, 515), (1015, 507), (1007, 497),
-         (997, 489), (985, 483), (974, 481), (962, 483), (935, 495)]], (1112, 178), 52, 200),
-    "niamh": ("gen/bay-niamh-a-1.png", [], (1122, 180), 52, 165),
+         (997, 489), (985, 483), (974, 481), (962, 483), (935, 495)]]),
+    "niamh": ("gen/bay-niamh-a-1.png", []),
 }
 
 
@@ -134,7 +135,7 @@ def da_sang(a, o_mat, dich):
 
 def tach(ai):
     """Năm dáng, trái sang phải, hàng trên rồi hàng dưới: (ảnh RGBA, góc trên trái trong ảnh nguồn)."""
-    f, vung, *_ = NGUON[ai]
+    f, vung = NGUON[ai]
     a = np.asarray(Image.open(f).convert("RGBA"), float).copy()
     mau, loc = (CAM, cam) if ai == "viet" else (HONG, hong)
     nap(a, vung, mau)
@@ -158,24 +159,6 @@ def tach(ai):
     return ra
 
 
-def lua(dai, goc):
-    p = Image.open("../trang-bi-mac/manh/phut-b1.png")
-    return p.resize((round(p.width * dai / p.height * .62), dai), Image.LANCZOS).rotate(-goc, Image.BICUBIC, expand=True)
-
-
-def gan_lua(im, o, ai):
-    """Đặt lửa sau người. Trả ảnh rộng thêm và độ lệch."""
-    _, _, (px, py), goc, dai = NGUON[ai]
-    l, r = lua(dai, goc), np.radians(goc)
-    cx, cy = px - o[0] - np.sin(r) * dai / 2, py - o[1] + np.cos(r) * dai / 2
-    x, y = round(cx - l.width / 2), round(cy - l.height / 2)
-    trai, tren = max(0, -x), max(0, -y)
-    t = Image.new("RGBA", (im.width + trai, max(im.height + tren, y + tren + l.height)))
-    t.alpha_composite(l, (x + trai, y + tren))
-    t.alpha_composite(im, (trai, tren))
-    return t
-
-
 def main():
     to = Image.new("RGB", (1920, 1080), NEN)
     d = ImageDraw.Draw(to)
@@ -188,9 +171,12 @@ def main():
         hinh = tach(ai)
         assert len(hinh) == 5, len(hinh)
         s = px / hinh[0][0].height
+        pxu = hinh[0][0].height / {"viet": 1, "niamh": .8}[ai]
+        ds = []
         for k, (im, _) in enumerate(hinh):
-            im.save(f"dang/{ai}-bay-{k + 1}.png")
-        ds = [gan_lua(im, o, ai) if k == 2 and LUA else im for k, (im, o) in enumerate(hinh)]
+            ten_dang = f"{ai}-bay-{k + 1}"
+            gan(im, ten_dang, pxu).save(f"dang/{ten_dang}.png")
+            ds.append(gan(im, ten_dang, pxu, lua=k == 2 and LUA))
         t = min(1650 / sum(im.width for im in ds), 376 / max(im.height for im in ds))
         x = 150
         for k, im in enumerate(ds):
@@ -202,9 +188,9 @@ def main():
             v = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
             to.paste(v, (130 + k * 170 + r * 910 - v.width // 2, 965 - v.height // 2), v)
     d.text((30, 1056), "Ảnh AI, concept, GDM duyệt 2026-12-24", font=font(14, False), fill=XAM)
-    t = "Hàng dưới: cỡ thật trong game, Việt 108 px, Niamh 86 px. Lửa đẩy là lớp rời, chưa có vòi phụt."
+    t = "Hàng dưới: cỡ thật trong game, Việt 108 px, Niamh 86 px. Có vòi đẩy bậc 0. Lửa đẩy là lớp rời."
     d.text((1890 - d.textlength(t, font=font(14, False)), 1056), t, font=font(14, False), fill=XAM)
-    lua(120, 0).save("dang/lua.png")
+    phut(92).save("dang/lua.png")
     to.save("dang-bay-hai-nguoi.png")
 
 

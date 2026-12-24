@@ -87,7 +87,7 @@ Chạy lại: `bash gen48.sh op-viet-a op-niamh-a`, rồi `python -X utf8 ghep_o
 
 # ART-50: vòi đẩy bậc 0
 
-Ngày 2026-12-24. Lead chọn vòi nhỏ dưới đáy ba lô ngay từ cấp 0. Ghép bằng `voi.py` từ mảnh `../trang-bi-mac/manh/voi-b0.png`, `phut-b0.png`, không sinh ảnh. Hai turnaround: GDM duyệt 2026-12-24. Tờ dáng bay: chờ GDM duyệt vòi.
+Ngày 2026-12-24. Lead chọn vòi nhỏ dưới đáy ba lô ngay từ cấp 0. Ghép bằng `voi.py` từ mảnh `../trang-bi-mac/manh/voi-b0.png`, `phut-b0.png`, không sinh ảnh. Hai turnaround: GDM duyệt 2026-12-24. Tờ dáng bay: GDM duyệt 2026-12-24.
 
 - Cỡ vòi theo tờ `../trang-bi-mac/viet-bac-0-1.png`. Dáng xiên thì vòi ngắn còn 0,85 và không thấy lòng miệng vòi (lấp bằng thép), vì máy quay nhìn từ trên xuống.
 - Turnaround: 3/4, nghiêng, sau có vòi. Góc trước vòi khuất sau hông.
