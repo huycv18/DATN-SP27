@@ -228,3 +228,33 @@ Người dùng 2026-12-24: "khi tê liệt thì dáng hình sóng. phóng điệ
 
 - **Driftmoth chết** (người dùng: "lúc drift chết thì cánh gấp đôi vào nhau"): hai cánh chập vào nhau, mặt trong áp mặt trong như bướm khép cánh, thân nằm nghiêng trên mặt xác tàu. Không gập riêng từng cánh. Sửa cả tờ trạng thái và ảnh tách nền.
 - **Sting Krill chìm trên ống tím, không đổi màu thân.** Viền sáng 1 px đang có chưa đủ. **Người dùng để sau, nhắc lại khi làm bối cảnh.** Đề xuất: viền sáng 2 px kèm bóng đổ phẳng in xuống ống. Không dùng quầng sáng, trái luật style sinh vật số 2 và 5. So ở cỡ thật trên ống tím, đá hồng và trời tối.
+
+## Sửa đợt sau 13:20 ngày 2026-12-24 (người dùng vừa xem, chưa giao)
+
+**Chốt:** Sting Krill và Arc Eel, tờ `trang-thai-*-v2.png` ("sting ok chốt", "Arc ok chốt"). Đổi nhãn hai tờ sang "duyệt 2026-12-24".
+
+**Việt vác thùng** ("phần chân đang sai cấu trúc tỉ và túi quần sai vị trí"):
+- Đùi đang quá to và dài so với ống chân, gối chân trụ nằm quá thấp. Đùi và ống chân dài gần bằng nhau, gối ở giữa hông và cổ chân. Đùi thon lại, thuôn đều xuống cổ chân nhỏ như dáng cũ đã chốt.
+- Chân gác thùng: đùi và ống chân cùng độ dài với chân trụ, có tính rút ngắn do phối cảnh. Gối gập đúng khớp.
+- Túi quần đang nằm trên mặt đùi gác, sát bẹn. Đưa về mặt ngoài đùi phải, dưới hông, như dáng cũ, xoay theo hướng đùi.
+- Thân trên, mặt, tay, hai thùng giữ nguyên. Dựng khung xương chân trước, kiểm độ dài đùi và ống chân bằng số rồi mới vẽ.
+
+**Skitter Ray, tờ trạng thái** ("bị mất hình thái gốc và bị biến dạng nhiều quá"): Tê liệt đang giống con rùa có chân, Bị bắt thành quả bóng, Chết giống tấm da bốn chân. Vẽ lại ba ô này từ hình `v2/skitter-ray-thuong.png`:
+- Dáng nào cũng phải còn: thân dẹt hình thoi, hai cánh nhọn, đuôi mảnh dài có mũi nhọn, hai sừng cong, dải trắng gãy khúc.
+- Tê liệt: hai mũi cánh cụp cong xuống dưới, thân vẫn dẹt, đuôi cong theo.
+- Bị bắt: hai cánh cuốn ôm vào thân, đuôi quấn một vòng bên ngoài. Vẫn thấy mũi cánh, đầu và đuôi, không thành hình cầu.
+- Chết: gần như dáng bình thường, cánh rũ, đuôi buông, mắt tắt, màu xỉn.
+- Tô đen cả ba phải nhận ra là cá đuối khi đặt cạnh hình gốc.
+
+**Mức thương tích, bản 3** (nguyên văn: "drift và ray thì làm theo kiểu bị rách cánh ấy thay vì vỡ vụn. còn sting thì là gãy càng với nặng là cả càng cả mai trên cơ thể. arc thì là vết thương như bị dao cắt vào"):
+
+| Con | Rạn | Nặng |
+|---|---|---|
+| Driftmoth | Mép cánh rách một, hai đường | Cánh rách sâu, thủng lỗ, mép tua |
+| Skitter Ray | Mép cánh rách một, hai đường | Hai cánh rách sâu, mất một mảng mép |
+| Sting Krill | Gãy một càng | Gãy càng và nứt vỡ mai trên thân |
+| Arc Eel | Một, hai vết chém mảnh dứt khoát | Nhiều vết chém dài, sâu, chéo thân |
+
+Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng rũ dần, màu xỉn dần. Vết rách và càng gãy phải thấy được trên tô đen và ở cỡ thật.
+
+**Driftmoth chết:** hai cánh chập vào nhau (mục trên). **Niamh:** dọn đuôi tóc răng cưa, sợi rời bên trái, vết vá ở gót giày.
