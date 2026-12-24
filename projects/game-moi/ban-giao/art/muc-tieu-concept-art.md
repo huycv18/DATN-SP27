@@ -10,7 +10,7 @@ Lead nhắc lại 2026-12-24: "mọi thứ tôi để bạn duyệt". GDM chốt
 
 | # | Nhóm | Phải có | Nguồn luật | Đã có |
 |---|---|---|---|---|
-| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Đủ, đang gắn vòi đẩy nhỏ vào các dáng ngoài không gian |
+| 1 | Nhân vật: Việt, Niamh | Turnaround hai bộ đồ, biểu cảm (bình thường, vui, lo, quyết tâm, đau, mệt), dáng cầm trang bị và dáng bay nhìn xiên 45 độ | `ho-so-nhan-vat.md` 2b.1 | Đủ, đã có vòi đẩy nhỏ bậc 0 |
 | 2 | Phản diện: Daskel (WD-P1), Maro (WD-P2) | Mỗi người turnaround và 4 biểu cảm. Maro đủ hai dạng: cải trang và lộ mặt. Một tờ so cỡ với Việt | `ho-so-nhan-vat.md` 2b.4 | Đủ |
 | 3 | NPC: Ingrid (RS-1), Linh (RS-2) | Mỗi người turnaround và 5 biểu cảm theo hồ sơ, dáng nằm trong buồng ngủ đông dùng chung | `ho-so-nhan-vat.md` 2b.2 | Đủ |
 | 4 | Driftlife: Driftmoth, Skitter Ray, Sting Krill, Arc Eel | Mỗi loài một tờ: bình thường, cảnh giác, báo đòn, tê liệt, bị bắt, chết | `combat-driftlife.md` | Đủ |
@@ -24,7 +24,7 @@ Hai danh sách `sua-concept-art-v2-dot-1.md`, `sua-concept-art-v2-dot-2.md`: GDM
 
 | Việc còn lại | Cách làm |
 |---|---|
-| Gắn vòi đẩy nhỏ `trang-bi-mac/manh/voi-b0.png` vào turnaround đồ ngoài, dáng bay, dáng cầm dụng cụ, thao tác co-op, hai tranh Vành đai ngoài | Lead chọn thêm vòi 2026-12-24. Ghép bằng code, không sinh lại hình người |
+| Dựng lại bốn tờ map ngoài theo cỡ 480 x 192 u | Chờ GDM chốt cỡ sau khi bản web đạt phép đo (`ban-giao/greybox-web/map-gap-bon.md`). Bốn tờ đang có giữ làm chuẩn nét vẽ |
 
 Hình mẫu cho xác tàu và thiên thạch lớp chơi là `map-ngoai/kit/` (tím xám). Mảnh vỡ xanh lam ở `vanh-dai/to-k20-cac-lop.png` và `ghep-thu-gameplay.png` là bản cũ, chỉ dùng để xem cách tách lớp.
 
