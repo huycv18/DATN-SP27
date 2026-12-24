@@ -11,8 +11,9 @@ import { CO, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
-const SAT_TREN = 184; // px màn: bảng tên không lên quá mức này, để mũi tên mục tiêu nằm dưới dải nút của HUD
-const THE = { x: 1220, y: 480 }; // px màn: góc trên phải là thẻ mục tiêu, mũi tên và bảng tên nằm dưới thẻ
+// Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
+const HUD = { duoiNut: 108, theX: 1330, duoiThe: 404 };
+const MUI = 64; // chỗ cho mũi tên mục tiêu ở trên bảng tên
 const NUA = PX_U_TRANH / 2; // nửa bề ngang chỗ người chiếm, px tranh
 const ID_CUA = Object.fromEntries(Object.entries(PHONG).map(([id, p]) => [p.kh, id]));
 
@@ -61,12 +62,19 @@ function duongVong(g, vong) {
 const giua = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k });
 const cam = createCamera();
 
-// Thẻ chữ căn giữa tại (x, y), dòng đầu đậm.
-function theChu(g, x, y, dong) {
+/** y của bảng tên (giữa dòng đầu) sau khi đẩy ra khỏi HUD. phai: mép phải của bảng, tren: chỗ cần chừa phía trên. */
+export function tranhHud(y, phai, tren = 0) {
+  const nen = (phai > HUD.theX ? HUD.duoiThe : HUD.duoiNut) + 20 + tren;
+  return Math.max(nen, y);
+}
+
+// Thẻ chữ căn giữa tại (x, y), dòng đầu đậm, nằm ngoài HUD. Trả y đã đặt.
+function theChu(g, x, y0, dong, tren) {
   const co = [24, 20];
   const rong = Math.max(...dong.map((s, i) => { g.font = phongCanvas(co[i], i ? 'thuong' : 'rat'); return g.measureText(s).width; })) + 40;
   const cao = 40 + (dong.length - 1) * 28;
   const x0 = Math.max(8, Math.min(SCREEN_W - 8 - rong, x - rong / 2));
+  const y = tranhHud(y0, x0 + rong, tren);
   tam(g, x0, y - 20, rong, cao);
   g.textAlign = 'center';
   dong.forEach((s, i) => {
@@ -74,6 +82,7 @@ function theChu(g, x, y, dong) {
     g.fillStyle = i ? MAU.chuPhu : MAU.chu;
     g.fillText(s, x0 + rong / 2, y + 9 + i * 28);
   });
+  return y;
 }
 
 function dau(g, ten, x, y, co, thay) {
@@ -156,20 +165,20 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false } = {}
     }
     if (o.dau && !trong) dau(g, { hong: 'tram-hong', duoc: 'tram-sua-duoc', khoa: 'tram-khoa' }[o.dau], ...tren(...HUY_HIEU[P.kh]), 48, { hong: '✕', duoc: '✓', khoa: '■' }[o.dau]);
     let [bx, by] = tren(...P.bang);
-    by = Math.max(SAT_TREN, by);
     // Phòng mục tiêu ở ngoài khung thì bảng tên và mũi tên nằm ở mép màn phía đó.
-    if (o.mucTieu && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); if (bx > THE.x && by < THE.y) by = THE.y; }
-    // Bảng tên đè lên người hay lời nhắc thì đưa lên trên lời nhắc.
-    if (trong && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76;
+    if (o.mucTieu && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); }
+    // Bảng tên đè lên người hay lời nhắc thì đưa lên trên lời nhắc, trên đó là HUD thì đưa xuống dưới chân.
+    by = Math.max(HUD.duoiNut + 20, by);
+    if (trong && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
     if (trong || tro || o.mucTieu) {
       const them = o.dau === 'duoc' ? 'Sửa được' : tro || (trong && o.dau) ? o.ghiChu : null;
-      theChu(g, bx, by, [o.ten, them].filter(Boolean));
+      by = theChu(g, bx, by, [o.ten, them].filter(Boolean), o.mucTieu && !trong ? MUI : 0);
     }
     if (!o.mucTieu || t.prompt?.id === o.id) continue;
     const [mx, my] = trong ? tren(...P.e) : [bx, by];
     dau(g, 'tram-muc-tieu', mx, my - (trong ? 40 : 56) + nhun, 56, '▼');
   }
 
-  if (t.prompt) nhacE(g, cx, dinh, t.prompt.chu);
+  if (mo && t.prompt) nhacE(g, cx, dinh, t.prompt.chu);
   g.restore();
 }

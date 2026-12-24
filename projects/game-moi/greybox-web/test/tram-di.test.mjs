@@ -1,7 +1,7 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { manhChe, yChan } from '../src/tram/ve.mjs';
+import { manhChe, yChan, tranhHud } from '../src/tram/ve.mjs';
 import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
@@ -196,6 +196,17 @@ test('che: chân sau đường chân thì bị che, chân trước thì không, 
       assert.ok(!manhChe(g, { x, y: y + 3 }).includes(m), `${m.k} ${m.ban}: đứng trước mà vẫn che`);
     }
     assert.ok(manhChe(g, { x: 1168 + LX, y: 700 + LY }).every((m) => cuaBan.includes(m)));
+  }
+});
+
+test('bảng tên không nằm dưới dải nút và thẻ mục tiêu, mép Xưởng không khuất sau vách Buồng ngủ đông', () => {
+  assert.equal(tranhHud(20, 900), 128);
+  assert.equal(tranhHud(20, 900, 64), 192, 'chừa chỗ cho mũi tên');
+  assert.equal(tranhHud(200, 1500), 424, 'bên phải thì xuống dưới thẻ mục tiêu');
+  assert.equal(tranhHud(600, 1500), 600);
+  for (const g of [game(), DU()]) {
+    const san = tram.taoSan(g);
+    assert.ok(!tram.diDuoc(san, 460 + LX, 324 + LY) && tram.diDuoc(san, 470 + LX, 312 + LY));
   }
 });
 

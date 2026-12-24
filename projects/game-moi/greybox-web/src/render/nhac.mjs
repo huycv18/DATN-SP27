@@ -39,7 +39,7 @@ function targetOf(ctx, id) {
 // Màn này có gì: null, { giu } hoặc { nhac }. Chữ lấy từ moHinhHud để chỉ có một nguồn.
 export function moHinhNhac(ctx) {
   const p = ctx.player;
-  if (!p || ctx.trip?.state !== 'flying' || (ctx.game && ctx.game.where !== 'trip')) return null;
+  if (!p || ctx.debug?.paused || ctx.trip?.state !== 'flying' || (ctx.game && ctx.game.where !== 'trip')) return null;
   const hud = moHinhHud(ctx);
   if (hud.giu) return { giu: { text: hud.giu.chu, progress: hud.giu.tienDo, x: p.x, z: p.z } };
   const nhac = tachPhim(hud.nhac);

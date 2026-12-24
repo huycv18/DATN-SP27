@@ -341,9 +341,15 @@ export const KIEU = `${NAP_PHONG}
 .ui-o-deo .ten small{display:block;font-size:var(--ui-co-phu);font-weight:500;color:var(--ui-chu-phu)}
 /* Động cơ: ba điều kiện ngang hàng */
 /* UI-50 Tạm dừng, UI-51 Cài đặt */
-.ui-tam-dung{position:absolute;inset:0;background:var(--ui-toi)}
-.ui-tam-dung .ui-panel{position:absolute;left:96px;top:260px;width:420px;min-height:500px;padding:36px;gap:16px}
-.ui-tam-dung .cot{display:flex;flex-direction:column;gap:16px;margin-top:auto}
+.ui-tam-dung{background:var(--ui-toi)}
+.ui-tam-dung.ui-k4>h1{left:0;right:0;top:275px;text-align:center;font-size:calc(var(--ui-co-ten) + 16px)}
+.ui-tam-dung .cot-giua{position:absolute;left:680px;top:387px;width:560px;display:flex;flex-direction:column;gap:14px}
+.ui-tam-dung .the-tiep{min-height:92px;padding:8px 20px;font-size:calc(var(--ui-co-panel) + 6px)}
+.ui-tam-dung .nut-home{min-height:68px;font-size:28px}
+.ui-tam-dung .the-tiep:not(:focus){color:var(--ui-chu);background:var(--ui-panel)}
+.ui-goc .ui-tam-dung .nut-home:focus{color:var(--ui-muc);background:var(--ui-amber);border-color:var(--ui-amber)}
+.ui-goc .ui-tam-dung .the-tiep:focus::after{content:none}
+.ui-tam-dung .ui-thanh-day{justify-content:center}
 /* Khung K4 toàn màn hình có thanh đáy: Home, Thế giới mới, Cách chơi, Cài đặt. */
 .ui-k4{position:absolute;inset:0;isolation:isolate}
 .ui-k4>h1{position:absolute;left:120px;top:56px;line-height:64px;font-size:var(--ui-co-ten);font-weight:700}

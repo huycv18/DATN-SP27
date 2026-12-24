@@ -1,8 +1,8 @@
-// UI-50 menu tạm dừng, UI-54 xác nhận khi về màn mở đầu giữa chuyến hay giữa phiên.
-import { el, nut, xacNhan } from '../bo.mjs';
+// UI-50 menu tạm dừng ở giữa màn (ux-tung-man.md U2.17), UI-54 xác nhận khi về màn mở đầu giữa chuyến hay giữa phiên.
+import { el, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { laFocus } from './chung.mjs';
-
 import { moCaiDat } from './cai-dat.mjs';
+import { nutGoc } from './mo-dau.mjs';
 
 export const id = 'tam-dung';
 let vuaCaiDat = false; // đóng Cài đặt thì focus về đúng mục đó
@@ -11,23 +11,19 @@ export function dung(mo, lam = {}) {
   if (mo.hoi) {
     return xacNhan({ ten: mo.hoi.ten, heQua: mo.hoi.heQua, dongY: { chu: mo.hoi.dongY, lam: lam.boVeMoDau }, quayLai: { lam: lam.thoiBo } });
   }
-  const tiep = nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lui: true, lam: lam.tiepTuc });
-  const caiDat = nut({ chu: 'Cài đặt', lam: () => { vuaCaiDat = true; moCaiDat(false); lam.caiDat?.(); } });
+  const tiep = nutGoc('the-tiep trong', el('b', null, 'Tiếp tục'), 'tiep', lam.tiepTuc);
+  tiep.dataset.lui = '1';
+  const caiDat = nutGoc('nut-home', 'Cài đặt', 'caidat', () => { vuaCaiDat = true; moCaiDat(false); lam.caiDat?.(); });
   laFocus(vuaCaiDat ? caiDat : tiep);
   vuaCaiDat = false;
-  return el('div', 'ui-tam-dung', el('section', 'ui-panel', [
-    el('h2', null, 'Tạm dừng'),
-    el('div', 'ui-phu', mo.nhiemVu),
-    el('div', 'cot', [
-      tiep,
-      nut({ chu: 'Sổ tay', lam: lam.soTay }),
-      caiDat,
-      nut({ chu: 'Về màn mở đầu', lam: lam.veMoDau }),
-    ]),
-  ]));
+  return el('div', 'ui-k4 ui-tam-dung', [
+    el('h1', null, 'Tạm dừng'),
+    el('div', 'cot-giua', [tiep, nutGoc('nut-home', 'Sổ tay', 'sotay', lam.soTay), caiDat, nutGoc('nut-home', 'Về màn mở đầu', 'vemodau', lam.veMoDau)]),
+    thanhDay([phimDay({ phim: '↑ ↓', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Vào' }), phimDay({ phim: 'Esc', chu: 'Tiếp tục' })]),
+  ]);
 }
 
 export const mau = {
-  'Ở trạm': { nhiemVu: 'Sửa Xưởng', hoi: null },
-  'Hỏi bỏ chuyến': { nhiemVu: '', hoi: { ten: 'Thoát chuyến?', heQua: ['Cargo 12,5 kg sẽ mất', 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } },
+  'Ở trạm': { hoi: null },
+  'Hỏi bỏ chuyến': { hoi: { ten: 'Thoát chuyến?', heQua: ['Cargo 12,5 kg sẽ mất', 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } },
 };

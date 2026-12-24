@@ -6,6 +6,17 @@ import { inflateSync } from 'node:zlib';
 const TRANH = new URL('../../anh/ui/tranh/', import.meta.url);
 const json = (ten) => JSON.parse(readFileSync(new URL(ten, TRANH), 'utf8'));
 const O = 2; // px tranh mỗi ô
+const CAO_VACH = 76; // px tranh từ chân tới nóc vách sau của phòng, cộng 2 px hở
+
+const khoang = json('khoang.json').khoang;
+const { manh, co, goc = [co[0] / 2, co[1] / 2] } = json('tram-che.json');
+// Vách sau của phòng này chắn trước mép sàn phòng kia: đứng sát đó thì chân chìm vào nóc vách, nên chừa ra.
+const vachSau = manh.filter((m) => m.khoang !== 'HUB' && /-(dong|tay)-bac$/.test(m.ma)).map((m) => m.chan);
+const sauVach = (x, y) => vachSau.some(([[ax, ay], [bx, by]]) => {
+  if (x < ax || x > bx) return false;
+  const day = ay + ((by - ay) * (x - ax)) / (bx - ax);
+  return y < day && y > day - CAO_VACH;
+});
 
 // PNG xám 8 bit, không xen dòng: đúng dạng Art xuất, dạng khác thì báo lỗi.
 function docXam(ten) {
@@ -33,12 +44,13 @@ function docXam(ten) {
   return { w, h, px };
 }
 
-// Ô đi được khi cả O x O px đều trắng. Chỉ giữ mảng liền lớn nhất, bỏ các chấm rời.
+// Ô đi được khi cả O x O px đều trắng và không nằm khuất sau vách phòng bên. Chỉ giữ mảng liền lớn nhất, bỏ các chấm rời.
 function taoLuoi(ten) {
   const { w, h, px } = docXam(ten);
   const [nx, ny] = [Math.ceil(w / O), Math.ceil(h / O)];
   const o = new Uint8Array(nx * ny).fill(1);
   for (let i = 0; i < px.length; i++) if (px[i] < 128) o[Math.floor(Math.floor(i / w) / O) * nx + Math.floor((i % w) / O)] = 0;
+  for (let i = 0; i < o.length; i++) if (o[i] && sauVach(((i % nx) + 0.5) * O, (Math.floor(i / nx) + 0.5) * O)) o[i] = 0;
   const mang = new Int32Array(nx * ny);
   const co = [0];
   for (let i = 0; i < o.length; i++) {
@@ -66,8 +78,6 @@ function nen({ nx, ny, o }) {
 }
 
 const [hong, daSua] = ['tram-san-hong.png', 'tram-san-da-sua.png'].map(taoLuoi);
-const khoang = json('khoang.json').khoang;
-const { manh, co, goc = [co[0] / 2, co[1] / 2] } = json('tram-che.json');
 const dong = (ds) => `[\n${ds.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n]`;
 writeFileSync(new URL('./du-lieu.mjs', import.meta.url), `// Sinh bằng sinh-du-lieu.mjs từ anh/ui/tranh/, đừng sửa tay.
 export const O = ${O}; // px tranh mỗi ô

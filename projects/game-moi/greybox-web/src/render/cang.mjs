@@ -175,6 +175,6 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const s = cam.toScreen(me.x, me.z, 0.5);
     holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);
   }
-  // Thẻ và lời thoại bám chỗ tàu đậu, không trôi theo tàu lúc cập và rời.
-  veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))));
+  // Thẻ và lời thoại bám chỗ tàu đậu, không trôi theo tàu lúc cập và rời. Tạm dừng thì ẩn cùng HUD.
+  if (!ctx.debug?.paused) veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))));
 }

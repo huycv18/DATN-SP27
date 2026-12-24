@@ -360,13 +360,13 @@ function moNgu(ctx) {
 }
 
 function moTamDung(ctx, ui) {
-  if (!ui.hoiBo) return { nhiemVu: game.nhiemVu(ctx), hoi: null };
+  if (!ui.hoiBo) return { hoi: null };
   if (ctx.game.where === 'port') {
-    return { nhiemVu: '', hoi: { ten: 'Bỏ phiên?', heQua: ['Mất toàn bộ nguyên liệu đã nạp', 'Phiên này nhận 0 Tally'], dongY: 'Bỏ phiên' } };
+    return { hoi: { ten: 'Bỏ phiên?', heQua: ['Mất toàn bộ nguyên liệu đã nạp', 'Phiên này nhận 0 Tally'], dongY: 'Bỏ phiên' } };
   }
   const c = ctx.cargo ?? { kg: 0, stacks: [], specimens: [] };
   const n = c.stacks.reduce((a, s) => a + s.qty, 0) + c.specimens.length;
-  return { nhiemVu: '', hoi: { ten: 'Thoát chuyến?', heQua: [`Cargo ${so(c.kg)} kg (${n} món) sẽ mất`, 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } };
+  return { hoi: { ten: 'Thoát chuyến?', heQua: [`Cargo ${so(c.kg)} kg (${n} món) sẽ mất`, 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } };
 }
 
 const CHU_GIAI = [['▲', 'Bạn', 'Player', () => `map-minh-${nhanVat()}`], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Recall Beacon', 'RecallBeacon', () => 'map-beacon-bat'],

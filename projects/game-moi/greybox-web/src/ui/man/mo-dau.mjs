@@ -27,7 +27,8 @@ export function tomTat(ghiChu, canhBao) {
   return { luu: g ? `Ngày ${g[1]}, buổi ${g[2]}. Chương 1` : ghiChu, canh: pha ? `Chuyến dở sẽ mất đồ và mất pha ${pha[1]}` : canhBao };
 }
 
-const nutGoc = (lop, con, khoa, lam) => {
+/** Nút của Home và Tạm dừng: rê chuột tới đâu focus tới đó. */
+export const nutGoc = (lop, con, khoa, lam) => {
   const b = el('button', lop, con);
   b.type = 'button';
   b.dataset.khoa = khoa;

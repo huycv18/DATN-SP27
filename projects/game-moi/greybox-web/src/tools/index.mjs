@@ -422,11 +422,11 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       g.restore();
       return;
     }
-    if (ctx.game?.where === 'port') { capNhatCang(ctx, giay()); return; }
+    if (ctx.game?.where === 'port') { if (!trang.man) capNhatCang(ctx, giay()); return; }
     if (ctx.game?.where === 'station' && !trang.banDoMo) { if (trang.man?.loai === 'tram') capNhatTram(ctx, trang.man.mo, lamChung); return; }
     veCongCu(g, ctx, trang);
     if (trang.banDoMo) veWorldMap(g, ctx, trang);
-    else veMinimap(g, ctx, trang);
+    else if (!trang.man || trang.man.loai === 'cargo') veMinimap(g, ctx, trang); // Tạm dừng thì ẩn hết HUD
     // Đồ trong túi đổi lúc Cargo đang mở (bắt được, nhặt). Lớp phủ chỉ vẽ lại khi mô hình đổi.
     if (trang.cargo) viec.ve();
     // Màn đầy đang mở thì HUD ẩn. World Map và Cargo vẫn bay nên giữ HUD.
