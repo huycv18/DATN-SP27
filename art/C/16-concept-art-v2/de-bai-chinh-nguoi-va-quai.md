@@ -225,4 +225,4 @@ Người dùng 2026-12-24: "khi tê liệt thì dáng hình sóng. phóng điệ
 ## Phần D, sửa sau khi xem 5 tờ (2026-12-24, chưa giao)
 
 - **Driftmoth chết** (người dùng: "lúc drift chết thì cánh gấp đôi vào nhau"): hai cánh chập vào nhau, mặt trong áp mặt trong như bướm khép cánh, thân nằm nghiêng trên mặt xác tàu. Không gập riêng từng cánh. Sửa cả tờ trạng thái và ảnh tách nền.
-- **Sting Krill chìm trên ống tím, không đổi màu thân.** Viền sáng 1 px đang có chưa đủ. Đề xuất, chờ người dùng chọn: viền sáng 2 px kèm bóng đổ phẳng in xuống ống. Không dùng quầng sáng, trái luật style sinh vật số 2 và 5. So ở cỡ thật trên ống tím, đá hồng và trời tối.
+- **Sting Krill chìm trên ống tím, không đổi màu thân.** Viền sáng 1 px đang có chưa đủ. **Người dùng để sau, nhắc lại khi làm bối cảnh.** Đề xuất: viền sáng 2 px kèm bóng đổ phẳng in xuống ống. Không dùng quầng sáng, trái luật style sinh vật số 2 và 5. So ở cỡ thật trên ống tím, đá hồng và trời tối.

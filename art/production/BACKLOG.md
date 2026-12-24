@@ -5,6 +5,10 @@ Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` /
 
 **Lead 2026-12-23: nhân vật làm trước.** Đường găng là ART-15, 16, 18, 19, 20, luật ở `projects/the-novent/style-nhan-vat.md`. Duyệt bộ Việt và Niamh xong mới làm sprite, biểu cảm (ART-06). ART-01, 02, 17 làm nốt phần đang dở rồi dừng, ART-03 tạm dừng. Style chung ở `projects/the-novent/style-guide.md`.
 
+**Nhắc người dùng khi bắt đầu làm bối cảnh** (người dùng 2026-12-24: "thôi sting để sau nhé nhớ nhắc lại khi vào bối cảnh"): Sting Krill chìm trên ống tím của trạm, không đổi màu thân. Các cách đã bàn: viền sáng 2 px, bóng đổ phẳng xuống ống, vệt chuyển động, hoặc làm ống tím trầm hơn.
+
+**Đang dở 2026-12-24** (đề bài `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`): Việt, Niamh chờ duyệt hình bản sửa, sau đó sửa tóc Niamh ở tờ bốn góc và biểu cảm. Driftmoth chết phải vẽ lại, hai cánh chập vào nhau. Daskel, Maro chưa mở. Tờ so cỡ chung làm sau cùng.
+
 **Kết luận:** GDD đổi theo gói bàn giao 22/12 làm 2 nhóm concept đã duyệt phải vẽ lại (dụng cụ, mặt bằng Ember) và 2 nhóm phải sửa một phần (vỏ Ember, Scrapmaw). Camera isometric đã được Lead chốt 2026-12-20, nên SF1 đến SF3 hết vướng camera. Chưa có asset sản xuất nào trên 101 dòng MVP.
 
 ## 1. Concept đã duyệt 2026-12-02, soi lại với GDD ngày 2026-12-23
