@@ -603,8 +603,8 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 | Khu | `DensityMultiplier` | SP-R được dùng | SP-D được dùng | `HazardChunkRatio` |
 |---|---|---|---|---|
-| Gần (`Near`) | 0,3 | 7,5% | 10,5% | 10% |
-| Giữa (`Mid`) | 0,3 | 7,5% | 10,5% | 30% |
+| Gần (`Near`) | 0,5 | 12,5% | 17,5% | 10% |
+| Giữa (`Mid`) | 0,5 | 12,5% | 17,5% | 30% |
 | Xa (`Far`) | 1,0 | 25% | 35% | 40% |
 
 Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa để túi không đầy trước khi người chơi có lý do bay tiếp. Khu Xa dày để trả công cho quãng về dài.

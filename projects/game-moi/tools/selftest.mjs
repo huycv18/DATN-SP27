@@ -20,6 +20,7 @@ const chayTep = (tep, ...co) => new Promise((xong) => {
 });
 const chayGreybox = (...co) => chayTep('./kiem-greybox.mjs', ...co);
 const hinhDangA = chayTep('./dung-map-dang-a.mjs', '--kiem');
+const mapDangA = Promise.all([chayTep('./kiem-map-dang-a.mjs', '--tu-thu'), ...[1, 2].map((i) => chayTep('./kiem-map-dang-a.mjs', '--seed', '40', '--do', '12', '--phan', `${i}/2`))]);
 const greybox = Promise.all([chayGreybox(), ...[1, 2, 3].map((i) => chayGreybox('--tu-thu', '--phan', `${i}/3`))]);
 
 let ok = 0;
@@ -334,6 +335,9 @@ t('xuat-wiki: bản Artifact bỏ thẻ khung, body thành div, ảnh về anh/'
 const [greyboxThat, ...greyboxHong] = await greybox;
 const dangA = await hinhDangA;
 t('map dáng A: file của web khớp nguồn của gd-world, bờ kín, mọi ngách tới được', () => assert.equal(dangA.ma, 0, dangA.ra));
+const [thuDangA, ...seedDangA] = await mapDangA;
+t('map dáng A: 40 seed ghép được, ngách, Beacon, Cache, khe 3 u đều đúng luật', () => seedDangA.forEach((r) => assert.equal(r.ma, 0, r.ra)));
+t('map dáng A: cổng bắt đủ các ca làm hỏng cố ý', () => assert.equal(thuDangA.ma, 0, thuDangA.ra));
 t('kiem-greybox: dữ liệu map đang dùng 0 lỗi', () => assert.equal(greyboxThat.ma, 0, greyboxThat.ra));
 t('kiem-greybox: bắt đủ các ca làm hỏng cố ý', () => greyboxHong.forEach((r) => assert.equal(r.ma, 0, r.ra)));
 

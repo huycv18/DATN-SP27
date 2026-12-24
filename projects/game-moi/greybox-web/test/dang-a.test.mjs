@@ -105,3 +105,31 @@ test('lưới ngoài viền: khớp phép đo từng điểm, ô xa quá dải t
     if (Math.abs(d - 8) > 3) assert.equal(g[q], d > 8 ? 1 : 0, `${x}, ${z}: cách ${d.toFixed(1)}`);
   }
 });
+
+test('ghép theo seed: cùng seed cùng map, khác seed khác map, ngách đóng bị bịt và tắt đèn, không lộ trên bản đồ', async () => {
+  const world = await the();
+  const { ctx } = world;
+  const lay = (seed) => { ctx.events.emit('map:request', { layout: 'seed', seed }); return ctx.map; };
+  const gon = (m) => JSON.stringify([m.solids, m.nodes, m.creatures, m.beacons, m.caches, m.hazardSites, m.sights, m.pockets]);
+  const a = lay(7);
+  const b = lay(8);
+  assert.notEqual(gon(a), gon(b));
+  assert.equal(gon(lay(7)), gon(a));
+  assert.equal(a.usedFallback, false);
+  assert.equal(a.pockets.filter((p) => p.open).length, 7);
+  assert.equal(denNgach(a).length, 7 * 2 + 2); // Bụng Tàu có hai miệng
+  for (const p of a.pockets) assert.equal(a.solids.some((s) => s.id.startsWith(`BIT-${p.id}-`)), !p.open, p.id);
+  assert.deepEqual(a.rim.vien, b.rim.vien, 'viền trên bản đồ như nhau ở mọi chuyến');
+  assert.ok(a.sights.length >= 10 && a.sights.every((s) => trongVien(a.rim.vien, s.x, s.z)));
+});
+
+test('camera lùi ở Vực Trống: mặc định tắt, bật thì tới size 7 giữa vùng và về 5 ở ngoài', async () => {
+  const { step, ctx } = await the();
+  const { wide } = ctx.map;
+  const o = (x, z) => { ctx.events.emit('player:teleport', { x, z }); step(phim()); return ctx.camera.size; };
+  assert.equal(o(wide.x, wide.z), 5);
+  ctx.debug ??= {};
+  ctx.debug.wideView = true;
+  assert.equal(o(wide.x, wide.z), 7);
+  assert.equal(o(20, 36), 5);
+});

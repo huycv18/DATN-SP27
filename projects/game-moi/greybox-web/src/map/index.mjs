@@ -30,7 +30,7 @@ function buildOuter(ctx, db, selected, rimMode) {
     corridorWidth: readParam(ctx, 'ExtractionProfile', 'CorridorWidth', profile.ExtractionProfileID, profile.CorridorWidth),
     cacheValue: (cache, field) => readParam(ctx, 'OxygenCache', field, cache.OxygenCacheID, cache[field]),
   };
-  // Có hình dáng thì mọi lựa chọn đều bay trên map ví dụ, seed chỉ đổi chỗ Driftlife và đồ trong hòm.
+  // Có hình dáng: 'fallback' và 'cinder' là map ví dụ, 'seed' là map ghép.
   if (db.MapShape) return buildShape(db, { id: selected.layout, seed: selected.seed, phase: selected.phase }, options);
   return buildMap(db, outerLayout(db, selected), options);
 }

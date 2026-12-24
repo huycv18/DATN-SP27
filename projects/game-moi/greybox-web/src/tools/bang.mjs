@@ -94,7 +94,7 @@ export function taoBang(doc, ctx, trang, viec) {
         tao('div', {}, ...m.done.map((f) => nut(`${f.testerId} chuyến ${f.tripIndex} (${f.endReason})`, () => viec.tai(f))))) : '',
       muc('Map',
         thanhRia(),
-        dong('Bản đồ', chon([['fallback', 'Map dự phòng'], ['cinder', 'Station Cinder'], ['seed', 'Ghép theo seed']], trang.mapNhap.layout,
+        dong('Bản đồ', chon([['fallback', 'Map ví dụ (dự phòng)'], ['cinder', 'Station Cinder'], ['seed', 'Ghép theo seed']], trang.mapNhap.layout,
           (v) => { trang.mapNhap.layout = v; })),
         dong('Seed ghép map', tao('input', {
           type: 'number', min: 0, step: 1, value: trang.mapNhap.seed, style: 'width:110px',
@@ -105,6 +105,7 @@ export function taoBang(doc, ctx, trang, viec) {
       muc('Hiện',
         hop('F1 Ranh chunk', () => trang.chunk, (v) => { trang.chunk = v; }),
         hop('F2 Marker', () => trang.marker, (v) => { trang.marker = v; }),
+        hop('Camera lùi ở Vực Trống (size 5 tới 7)', () => !!ctx.debug.wideView, (v) => { ctx.debug.wideView = v; }),
         hop('Corridor, tường tàng hình', () => trang.corridor, (v) => { trang.corridor = v; }),
         hop('F5 Bán kính Beacon, Driftlife', () => trang.banKinh, (v) => { trang.banKinh = v; }),
         hop('F6 Thước (bấm hai điểm)', () => trang.thuoc, (v) => { trang.thuoc = v; trang.diem = []; }),

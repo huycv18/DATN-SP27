@@ -329,6 +329,7 @@ Lead: "Duyệt, thử ngay". Luật và số: `../briefs/dot18-ria-map-mo.md` v�
 - `tools/dung-map-dang-a.mjs` đọc hình của gd-world (`ban-giao/art/map-dang-a.json`, `sim/dang-a.json`) rồi sinh `ban-giao/greybox-web/map-dang-a.json`. Nó khoét Bụng Tàu, chèn khối cho bờ đặc kín, đặt đá chắn giữa hai nhánh gần nhau, rồi đo. Nguồn đổi thì chạy lại, không sửa tay file sinh ra.
 - Web nạp file đó vào `ctx.data.MapShape`. Có `MapShape` thì `src/map/dang.mjs` dựng map, không có thì vẫn là map chữ nhật (bản đóng băng trong test).
 - `map.rim.vien` là đường gấp khúc của vùng gốc. Khi có nó, `base` và `edge` chỉ còn là khung bao. Cần biết trong hay ngoài, cách viền bao xa thì gọi `veGoc`, `veVien`, `sauTrongGoc` ở `ria.mjs`, đừng so với `base` hay `edge`.
+- Bay thử mặc định và map dự phòng là map ví dụ. `map:request { layout: 'seed', seed }` ghép bằng `src/map/ghep-dang.mjs`, luật ở `mo-ta-greybox-web.md` mục 8.4, cổng là `tools/kiem-map-dang-a.mjs`.
 - Khu tại một điểm: `khuTai(map, x, z)` ở `vien.mjs`, dùng chung cho cả ba loại map.
 - Phím F4 không đổi rìa được trên map này, vì không có bản rìa tường.
 

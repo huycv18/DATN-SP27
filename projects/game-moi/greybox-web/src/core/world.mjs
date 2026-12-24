@@ -44,6 +44,9 @@ export async function loadModules(names = MODULE_ORDER) {
 
 // data: nội dung greybox-map.json. modules: các tên trong MODULE_ORDER, mỗi cái
 // { init(ctx), step(ctx, dt) }, thiếu cái nào cũng chạy được. Bỏ trống modules thì tự nạp.
+// Lùi camera ở Vực Trống (công tắc trong F8, mặc định tắt): càng vào giữa vùng càng lùi, ra khỏi vùng thì về cỡ thường.
+const wideBy = (wide, p) => (wide && p ? wide.extra * Math.max(0, Math.min(1, (wide.outer - Math.hypot(p.x - wide.x, p.z - wide.z)) / (wide.outer - wide.inner))) : 0);
+
 export async function createWorld(data, { seed = 0, modules } = {}) {
   const mods = modules ?? await loadModules();
   const camera = createCamera();
@@ -88,7 +91,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   }
 
   const applyCameraParams = () => {
-    camera.size = camera.userSize ?? param(ctx, 'Camera.Size', 5);
+    camera.size = camera.userSize ?? param(ctx, 'Camera.Size', 5) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
     camera.smoothTime = param(ctx, 'Camera.SmoothTime', 0.25);
     camera.deadZone = param(ctx, 'Camera.DeadZone', 1);
   };
