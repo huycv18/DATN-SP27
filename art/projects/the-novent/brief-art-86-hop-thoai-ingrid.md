@@ -36,3 +36,21 @@ Không thêm câu nào khác, không cho Việt nói (nhân vật người chơi
    - Ra `thoai-v2.png`.
 
 Ra `C/08-ui-art/hop-thoai/`, kèm `dung.py`, `ghi-chu.md`, `gen/` (viết sẵn hai prompt). Không commit, không chạy lệnh Photoshop.
+
+# Đổi hướng, 2026-12-25 (phần này thắng phần trên)
+
+Người dùng, chỉ vào `thoai-trang-thai.png`: "bản 06 nhưng backgorund là góc isometric ở khoang của bà ý nhé. tự phát triển khoang dựa trên ref t gửi vừa nãy".
+
+- **Màn chính là câu VO_ING_06:** "Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây.", nút Xong.
+- **Giữ nguyên Ingrid** của bản 06: dáng vác cờ lê, mặt, đồ. Bỏ hình cầm bo mạch. Chỉ một sửa nhỏ: miệng hé đang nói, vì người dùng đã dặn "ingrid cũng đang nói". Sửa miệng không ra được mặt đúng thì giữ miệng cũ.
+- **Nền: khoang Xưởng của Ingrid, isometric 45 độ, phủ kín khung.** Góc nhìn, tỉ lệ và độ dày đồ đạc theo `boi-canh-moi/ref/goc-nhin-game.webp`, nét và màu theo `boi-canh-moi/ref/style.webp`. Được tự phát triển khoang:
+  - Giữa phòng: cánh tay máy cam lớn đã tắt, gục xuống, trên bệ tròn có vạch sơn cam.
+  - Sát vách sau: bàn chế dài có ê tô và mỏ hàn, bảng treo dụng cụ (cờ lê, búa, kìm cỡ lớn hợp Ingrid), máy tinh chế có ống khói và cửa lò nguội, kệ bánh răng.
+  - Bên phải: tủ điện bung nắp lòi dây, giá để mảnh vỏ tàu, thùng quặng, cuộn cáp, khay bo mạch cháy. Bốn thứ này đúng là bốn món câu thoại nhắc tới, xếp gần như trống để thấy đang thiếu.
+  - Góc riêng của Ingrid: ghế xoay cũ, cốc, thảm cuộn màu vàng như cuộn đeo ở hông.
+  - Hỏng: vách nứt, một tấm sàn bật, vài vết cháy, đèn cam yếu chỉ sáng hai chỗ, màn hình tắt trừ một cái chập chờn xanh lam.
+  - Không người, không giao diện, không chữ.
+- Vùng đáy từ y 760 trở xuống và góc dưới trái bị khung thoại và Ingrid che: đồ quan trọng đặt ở nửa trên và bên phải.
+- Vẫn dời câu nói khỏi khuỷu tay, xóa mảng xám cạnh găng tay.
+
+Ra `nen-xuong-iso.png` (nền sạch, dùng làm bối cảnh riêng được) và `thoai-v2.png`. Một lượt sinh nền, một lượt bù, một lượt sửa miệng.
