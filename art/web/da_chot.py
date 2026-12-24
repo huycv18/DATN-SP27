@@ -16,6 +16,11 @@ NHOM = [
         ("", "Cài đặt, năm thẻ", "", U + "cai-dat/cai-dat-cac-the-v5.png"),
         ("", "Khung trò chuyện, hai câu khác", "", U + "hop-thoai/thoai-trang-thai-v4.png"),
     ]),
+    ("map", "Map", [
+        ("rong", "Vương miện đá", "Bản bớt chi tiết, chưa có người.", "boi-canh-moi/n2-vuong-mien-da-v4.png"),
+        ("", "Cảng", "Phủ kín màn.", "boi-canh-moi/t3-cang-v4.png"),
+        ("", "Xưởng", "Bản phủ kín màn của nền Xưởng đã ok.", "boi-canh-moi/t2-xuong-v4.png"),
+    ]),
     ("ca-dan", "Cả dàn", [("rong", "So cỡ chung", "Người và quái cùng một tỉ lệ.", "so-co-chung.png")]),
     ("nhan-vat-chinh", "Nhân vật chính", [
         ("cao", "Việt", "Vác thùng, gác chân, ngón cái chỉ vào mình: tự tin, việc gì cũng làm được. Không túi quần.", N + "gen/viet-vac-v6.png"),

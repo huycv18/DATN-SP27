@@ -1,0 +1,12 @@
+Edit image 1. This ship was torn apart by an explosion long ago and there is no gravity, but the furniture on the broken deck still stands neat and intact. Make the wreck believable. Change only the things on and around the broken deck at the upper left and middle:
+- control desk: snapped in two, one half still bolted to the wall and bent, the other half tilted and drifting off the deck edge, drawers hanging open and empty
+- monitors: one with a smashed black screen hanging from its cable, one floating away upside down with a cracked frame, only ONE small screen still flickering dim blue; loose keyboard pieces drifting, no mugs
+- office chair: overturned, floating in the open space beyond the deck, one wheel arm missing
+- shelves: ripped half off the wall, bent, nearly empty; crates burst open or dented, lids off, tilted at different angles and floating at different heights, some already drifting into the open space, none stacked neatly
+- cable drum: tipped on its side with its cable unwinding into space in a loose curve
+- wall lamps: one broken and dark, one hanging by its wire with a weak light; torn wires and bent pipes with frayed ends; wall panels missing, scorch marks and one big ragged hole in the back wall showing dark space
+- deck: buckled plates, a crack across it, broken railings bent outward
+- plants: the pots are cracked, the magenta plants have grown wild over the wreck, roots gripping the broken edges
+- crane arm: stays as the clear landmark, its claw hanging crooked, one joint cover missing
+Keep it readable: objects in a few loose groups with calm space between them, no extra small scraps, no more detail than image 1.
+Keep exactly: camera, framing, hull ribs, the engine lower right, the wheel lower left, far wreckage, colours, ink line style, flat hard shadows, darkness. Wide 16:9. No people, no creatures, no text, no letters, no numbers.

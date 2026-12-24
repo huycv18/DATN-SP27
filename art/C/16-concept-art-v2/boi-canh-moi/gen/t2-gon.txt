@@ -1,0 +1,7 @@
+Image 1 is the workshop inside a space station. Images 2 and 3 are finished rooms and places of the same game: match their drawing, colours, amount of detail and their full-frame view.
+Redraw image 1 as a full-screen room:
+- the camera stands INSIDE: floor and walls run past all four edges of the picture. Remove the broken outer rim, the support trusses underneath, the window with the planet, the dark outside and the cables hanging outside. Where they were, continue the same tiled floor at the bottom and the same wall with a few pipes at the top; let two props be cut by the lower frame edges
+- keep the big things and their places: long workbench with tool board and lamp, furnace, gear shelf, the burnt open electrical cabinet, the orange robot arm on its round base in the middle, cable drum, the open floor hatch, the desk with old monitors, magenta plants
+- about a quarter less small detail: fewer cracks, chips and loose stones, no tiny bolts; rust in fewer, larger patches. Keep the worn material, the ink hatching and the hard-edged shadows
+- hand feeling: outlines thicker outside and thin inside, slightly wobbly straight edges, repeated things never identical
+Same 45-degree isometric camera, same darkness as image 2. No gradients, no gloss. Wide 16:9. No people, no creatures, no text, no letters, no numbers.
