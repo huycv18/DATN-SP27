@@ -108,6 +108,8 @@ Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho in
 - Túi vai không che số 03-A, không vướng cờ lê khổng lồ vác trên vai phải ở dáng A.
 - Đúng bên ở cả bốn góc. Các túi và đồ cũ giữ nguyên chỗ.
 
+**Ingrid chốt ở bản 6 ngày 2026-12-24** (người dùng: "chỉ sửa thêm 1 cái nữa là chốt", chỗ đó đã sửa đúng). Hình chuẩn: `nguoi/chinh/dang-ingrid-v6.png`, `turnaround-ingrid-v6.png`, `bieu-cam-ingrid-v6.png`.
+
 **Người dùng chốt Linh bản 4, mức 2 (2026-12-24: "ừa linh ở mức 2").** Gốc: `nguoi/chinh/dang-linh-v4.png`, hình mức 2, đầu 1/12,5, cao 0,85 u.
 
 ## Phần B, bước 2: Linh

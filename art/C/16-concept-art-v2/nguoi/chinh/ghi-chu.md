@@ -147,3 +147,22 @@ Góc 3/4 sửa bằng code (`sua_batu_v5.py`): thêm tóc bạc, nếp nhăn, kh
 
 - Góc sau: túi nhỏ nằm phía trong túi búa (nhìn từ sau, túi lùi về sau hông thì dịch vào giữa). Vẫn bên trái cô.
 - Tờ biểu cảm: khung mặt không tới bắp tay, mép túi được đặt ở hai góc vai, cao hơn chỗ đeo thật.
+
+## Linh bản 4 mức 2: bốn góc và biểu cảm (2026-12-24)
+
+`turnaround-linh-v4.png` và `bieu-cam-linh-v4.png`.
+
+Sinh ảnh: bốn góc 2/4 lượt (`v4-linh-xoay-a` trước, nghiêng, sau; `v4-linh-batu-a` góc 3/4 vẽ riêng), biểu cảm 1/3 lượt (`v4-linh-bieu-cam-a`, sửa từ `bieu-cam-linh.png` đã duyệt: giữ mặt, thay trang phục và tai nghe). Khung: `khung_linh_xoay_v4.py`, `khung_linh_ba_tu_v4.py`. Ghép: `ghep_xoay_linh_v4.py`, `ghep_bieu_cam_linh_v4.py`. Số 05-A đặt bằng code.
+
+Lỗi còn lại:
+- Góc trước, 3/4, nghiêng: đuôi khăn trùm hết tay trái, nhìn như một tay áo tím có hai thẻ.
+- Da và tóc ở tờ biểu cảm ấm và đậm hơn tờ bốn góc.
+- Góc 3/4: mặt gần như nghiêng ở cỡ nhỏ.
+
+## Ingrid bản 6: hai túi vai đóng nắp như nhau (2026-12-24)
+
+`dang-ingrid-v6.png`, `turnaround-ingrid-v6.png`, `bieu-cam-ingrid-v6.png`. Bản 5 giữ nguyên. Người dùng chốt ("ingrid chỉ sửa thêm 1 cái nữa là chốt. sửa phần túi hợp ở vai đều đóng vào như nhau").
+
+Không sinh ảnh. `ghep_tui_v6.py` cắt túi đóng đang có, lật hoặc dán sang vai kia, bỏ túi hở cùng tua vít và bút thử điện, xóa nét vụn mép tay áo (ra `gen/v6-*.png`). Ghép tờ: `ghep_xoay_v6.py`, `ghep_dang_v6.py`, `ghep_bieu_cam_v6.py`. Túi kìm trên đai không đổi.
+
+Lỗi còn lại: ở dáng A một đoạn đai ngắn sát túi phải hình được vẽ nối bằng code, phẳng hơn phần đai cũ (chỉ thấy khi phóng to).
