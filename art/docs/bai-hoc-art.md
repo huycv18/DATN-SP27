@@ -19,3 +19,8 @@ Mỗi lần Nguyễn Anh Thơ trả lại art hoặc art-critic ghi "tái phạm
 - Hiện tượng: mỗi bản vừa đổi style vừa sửa bố cục, GPT vẽ lại cả cảnh, tới v14 mất góc isometric và cấu trúc khối của người dùng.
 - Nguyên nhân gốc: một lượt gen gộp nhiều trục thay đổi, mỗi lượt lấy bản AI trước làm gốc nên lệch dồn.
 - Cách tránh: một lượt chỉ đổi một trục. Đổi style thì prompt "trace-over, cấm dời vật". Luôn quay về bản người dùng đã chọn làm gốc. Chồng nét với bản gốc để kiểm trước khi gửi.
+
+## 2026-12-24 - Nhân vật phụ mang tỉ lệ người thường, quái chỉnh từ bản yếu hơn (đợt 1 chỉnh nhân vật)
+- Hiện tượng: Ingrid, Linh đứng cạnh Việt, Niamh như từ game khác. Linh đọc ra y tá, bác sĩ. Quái bản mới kém bản đã duyệt trước đó.
+- Nguyên nhân gốc: đề bài chỉ dẫn link style, không chép quy tắc tạo hình vào phần việc. Điều hành soi lỗi nhỏ (búa, số buồng) mà không so tỉ lệ. Bộ sáu trạng thái đổi dáng so với bản người dùng duyệt, điều hành lấy luôn làm gốc.
+- Cách tránh: đề bài nhân vật nào cũng có bảng tỉ lệ đầu, eo, hông, cổ chân và tờ trình có số đo cạnh Việt, Niamh. Che tên, hỏi "người này làm nghề gì" trước khi trình. Trước khi chỉnh, đặt mọi bản cũ cạnh nhau và chọn bản người dùng đã duyệt làm gốc.

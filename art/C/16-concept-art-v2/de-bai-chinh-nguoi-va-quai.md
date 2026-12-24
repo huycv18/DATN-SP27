@@ -19,18 +19,38 @@ Scrapmaw không nằm trong đợt này.
 
 **Đợt này chỉ làm bước 1.**
 
-## Phần B, bước 1: Ingrid và Linh
+## Quy tắc tạo hình, áp cho cả sáu người
 
-Mục tiêu: nhìn dáng đứng là thấy tính cách, đặt cạnh Việt và Niamh thì ra cùng một họa sĩ. Mặt, tóc, đồ, màu giữ như tờ đã duyệt.
+Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "Tạo hình cơ thể". Lời người dùng: "đầu nhỏ, ngực và mông to, eo lại rất nhỏ, chân tay thon thuôn". **Tỉ lệ người thường là sai.**
 
-| Người | Dáng cần có | Lỗi phải sửa |
-|---|---|---|
-| Ingrid | Thẳng, khô, làm trước nói sau. Đứng vững, dồn trọng tâm, tay đang có việc | Nhìn thẳng khó nhận ra đai công cụ. Kính bảo hộ che gần hết trán |
-| Linh | Nhanh miệng, khéo. Đầu hơi nghiêng, một tay chen vào câu chuyện, cười lịch sự | Góc 3/4 mất nửa số buồng "05-A" |
+| Luật | Việt | Niamh | Ingrid | Linh |
+|---|---|---|---|---|
+| Đầu so với chiều cao | 1/13 | 1/9 | Khoảng 1/12, chưa tính búi tóc | Khoảng 1/11, tai nghe to so với đầu |
+| Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | Vai, bắp tay và cẳng tay rất to, thấp và rộng | Dáng cao mảnh, cổ dài, khối lớn nằm ở vạt áo xòe |
+| Eo | Nhỏ, ở 45% chiều cao | Khoảng 1/3 hông | Đai siết lại rõ, hẹp hơn hẳn vai | Rất nhỏ, đặt cao để chân dài |
+| Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Hông rộng rồi thuôn nhanh xuống cổ chân nhỏ | Rất dài, thuôn một mạch |
+| Bàn chân | Nhỏ | Nhỏ | Nhỏ, không dùng bốt to bè | Nhỏ, không dùng bốt to bè |
 
-- Giao mỗi người một tờ `nguoi/chinh/dang-<ten>.png`: dáng tính cách cỡ lớn, bản đang có đặt cạnh để so, hàng tô đen, hàng cỡ thật 108 px mỗi u.
-- Sửa ba lỗi trên vào bản mới của turnaround: `nguoi/chinh/turnaround-<ten>.png`. Bốn góc vẫn đứng thẳng để dựng asset, không đổi sang dáng tính cách.
-- Đọc: `ho-so-nhan-vat.md` mục 2b.2 (RS-1, RS-2 và bảng tính cách), `nguoi/ghi-chu.md`.
+Cột Ingrid và Linh là đề xuất của điều hành, chờ người dùng duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
+
+## Phần B, bước 1: Ingrid và Linh, bản 2
+
+Bản 1 (`nguoi/chinh/dang-*.png`) bị người dùng trả lại 2026-12-24: hai người sai quy tắc tạo hình so với nhân vật chính, Linh "giống y tá bác sĩ hơn" thông dịch viên. Hai tờ bốn góc hoãn tới khi chốt dáng mới.
+
+**Ingrid:** giữ mặt, tóc, tạp dề, đai, ý tưởng vác cờ lê. Dựng lại thân theo quy tắc trên.
+
+**Linh:** bỏ áo khoác dài màu xám trắng và máy bảng kẹp tay, vì hai thứ đó đọc ra bác sĩ. Giữ mặt, tóc bob, tai nghe tím lớn, số buồng 05-A, dáng nghiêng đầu và ngửa tay. Phải thấy ngay cô làm nghề nghe và nói: tai nghe có cần micro trước miệng, máy dịch có loa nhỏ và màn sóng âm. Không để AI vẽ chữ. Vẽ ba hướng trang phục cho người dùng chọn:
+
+| Hướng | Trang phục |
+|---|---|
+| 1 | Áo dài tay cổ cao, xẻ tà từ eo, gợi cắt may áo dài Việt Nam, quần ống thuôn. Màu tím chàm là chính. Máy dịch đeo chéo ngang hông |
+| 2 | Áo khoác ngắn ngang eo, cổ đứng, tay xắn. Loa dịch gắn ở vai, dây tai nghe nối xuống máy ở đai |
+| 3 | Bộ đồ gọn kiểu sứ giả: áo gi-lê dài ôm eo, khăn quàng vai có dải thẻ màu, mỗi màu một thứ tiếng |
+
+GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây là hướng của artist, chọn xong thì trình Huy sửa GDD.
+
+- Giao `nguoi/chinh/dang-ingrid-v2.png` và `nguoi/chinh/dang-linh-v2.png` (ba hướng cạnh nhau). Cả hai đặt cạnh Việt và Niamh, có hàng tô đen, hàng cỡ thật và **bảng đo tỉ lệ** đầu, eo, hông, cổ chân so với Việt và Niamh.
+- Tối đa 4 lượt sinh mỗi tờ. Không người nào được giống Niamh.
 
 ## Phần D, bước 1: bốn con quái
 
