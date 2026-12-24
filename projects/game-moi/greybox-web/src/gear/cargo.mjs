@@ -1,5 +1,6 @@
 // Cargo theo kg và đồ rơi. Cộng bằng gam nguyên để không lệch số lẻ.
 // Bình Oxy mang đi nằm ở player.bottles (game tự trả về kho), Cargo chỉ cộng kg của chúng.
+import { slide } from '../creature/geometry.mjs';
 import { unitKg } from './c1.mjs';
 import { BOTTLE_ITEM } from './so-tam.mjs';
 
@@ -65,5 +66,19 @@ export function takeSpecimen(ctx, uid) {
 // content: { stack } hoặc { specimen }.
 export function addDrop(ctx, state, x, z, content) {
   state.dropSeq += 1;
-  ctx.drops.push({ id: 'drop:' + state.dropSeq, scene: ctx.map.scene ?? 'wake', x, z, ...content });
+  const goc = state.dropSeq * 2.4; // mỗi món văng một hướng, không dùng số ngẫu nhiên nên phát lại vẫn y hệt
+  ctx.drops.push({ id: 'drop:' + state.dropSeq, scene: ctx.map.scene ?? 'wake', x, z, dirX: Math.cos(goc), dirZ: Math.sin(goc), troi: luatTroi(ctx, 'DropDriftTime'), ...content });
+}
+
+const luatTroi = (ctx, id) => ctx.c1?.FloatRule?.find((r) => r.FloatRuleID === id)?.Value ?? 0;
+
+// Đồ vừa rơi văng ra rồi chậm dần tới khi đứng hẳn (đợt 26). Đây là trôi thật, không xuyên vật cản.
+export function troiDrops(ctx, dt) {
+  const T = luatTroi(ctx, 'DropDriftTime');
+  for (const d of ctx.drops) {
+    if (!(d.troi > 0) || d.scene !== (ctx.map.scene ?? 'wake')) continue;
+    const xa = luatTroi(ctx, 'DropSpeed') * (d.troi / T) * dt;
+    Object.assign(d, slide(ctx.map, d.x, d.z, d.dirX * xa, d.dirZ * xa, 0.22));
+    d.troi = Math.max(0, d.troi - dt);
+  }
 }

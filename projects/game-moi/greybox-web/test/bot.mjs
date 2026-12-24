@@ -1,4 +1,6 @@
 // Máy chơi của bộ test: chỉ dùng phím. Lưới đường dựng lại theo cảnh đang đứng và cửa đang đóng.
+import { tranhKhoi } from '../src/trade/index.mjs';
+import { toWorld, toScreen } from '../src/trade/menu.mjs';
 import { taoLuoi, truongKhoangCach } from '../src/metrics/duong.mjs';
 
 // Tìm đường là hàm thuần của vật cản, khung map và đích, nên nhớ lại được. Khóa gồm đủ các đầu vào đó.
@@ -87,6 +89,42 @@ export function taoBot(w) {
   return { w, ctx, buoc, toi, giuE, do_ };
 }
 
+// Đi trong cảng: vòng qua đồ đạc bằng các điểm quanh khối chặn, đoạn nào thẳng được thì nối. Vào tầm với là dừng (trả null).
+const VOI = 0.95;
+const NGA = [[-2.3, 2.2], [-4, 2.2], [-2.2, -3.4], [-4.2, -3.4], [-5.8, 1.6]].map(([u, v]) => toWorld(u, v));
+const xaNhau = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
+const thong = (a, b) => {
+  const n = Math.ceil(xaNhau(a, b) / 0.1) || 1;
+  for (let i = 0; i <= n; i++) {
+    const q = toScreen(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n);
+    const r = tranhKhoi(q, 0.38);
+    if (Math.hypot(r.u - q.u, r.v - q.v) > 1e-6) return false;
+  }
+  return true;
+};
+function duongCang(tu0, p) {
+  const dich = Array.from({ length: 24 }, (_, i) => ({ x: p.x + (VOI - 0.1) * Math.cos((i * Math.PI) / 12), z: p.z + (VOI - 0.1) * Math.sin((i * Math.PI) / 12) }))
+    .filter((q) => { const s = toScreen(q.x, q.z); return Math.abs(s.u) < 6.05 && Math.abs(s.v) < 3.55 && thong(q, q); });
+  let tot = null;
+  const thu = (tu, da, xa) => {
+    if (tot && xa >= tot.xa) return;
+    for (const q of dich) { const d = xa + xaNhau(tu, q); if ((!tot || d < tot.xa) && thong(tu, q)) tot = { xa: d, ds: [...da, q] }; }
+    if (da.length < 3) for (const n of NGA) if (!da.includes(n) && thong(tu, n)) thu(n, [...da, n], xa + xaNhau(tu, n));
+  };
+  thu({ ...tu0 }, [], 0);
+  return tot?.ds ?? [p];
+}
+let dangDi = null; // { p, ds }
+export function huongCang(me, p) {
+  if (xaNhau(me, p) <= VOI) { dangDi = null; return null; }
+  if (dangDi?.p !== p) dangDi = { p, ds: duongCang(me, p) };
+  while (dangDi.ds.length > 1 && xaNhau(me, dangDi.ds[0]) < 0.12) dangDi.ds.shift();
+  const q = dangDi.ds[0];
+  const d = xaNhau(me, q);
+  if (d < 0.05) { dangDi = null; return {}; }
+  return { moveX: (q.x - me.x) / d, moveZ: (q.z - me.z) / d };
+}
+
 // Đứng quầy ở cảng tới khi phiên đóng: lấy món có đơn, mang tới bến, bấm E. Chỉ dùng phím.
 export function banHang(w, { giayToiDa = 320 } = {}) {
   const { ctx } = w;
@@ -95,10 +133,9 @@ export function banHang(w, { giayToiDa = 320 } = {}) {
   const buoc = (input = {}) => { w.step(input); buocDaChay++; };
   const toi = (p) => {
     for (let i = 0; i < 1000 && mo(); i++) {
-      const me = ctx.trade.player;
-      const d = Math.hypot(p.x - me.x, p.z - me.z);
-      if (d < 0.3) return;
-      buoc({ moveX: (p.x - me.x) / d, moveZ: (p.z - me.z) / d });
+      const h = huongCang(ctx.trade.player, p);
+      if (!h) return;
+      buoc(h);
     }
   };
   const bam = () => { buoc(); buoc({ interact: true, interactHeld: true }); buoc(); };

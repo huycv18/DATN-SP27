@@ -1,0 +1,28 @@
+{
+ "images": {
+  "nen-mo-dau": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-mo-dau.webp",
+   "objectPosition": "57% 50%",
+   "vungChu": [
+    0,
+    200,
+    640,
+    940
+   ],
+   "nguon": "vanh-dai/canh-v1-1.png, nhan-vat/dang/*-lao-ngoai-v2.png, khí đẩy từ nhan-vat/chinh/gen/"
+  },
+  "nen-ket-chuong": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-ket-chuong.webp",
+   "objectPosition": "75% 50%",
+   "vungChu": [
+    1280,
+    290,
+    1870,
+    780
+   ],
+   "nguon": "ember-canh/ghep_v2.py (sf3 bản 2), nhan-vat/chinh/turnaround-*-v2.png"
+  }
+ }
+}

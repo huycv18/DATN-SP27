@@ -33,12 +33,18 @@ Bản đang có đều đã duyệt ở mức concept, dùng làm nền để ch
 | Hình | Chỗ yếu |
 |---|---|
 | Niamh, ô "Bình thường" ở `nhan-vat/bieu-cam-hai-nguoi.png` | Lead chốt 2026-12-24: **mày hơi nhíu, mắt nhìn xuống**, theo mặt ở `nhan-vat/ref/dau-niamh-tram.png`. Chỉ sửa ô này, bảy biểu cảm khác giữ nguyên. Sửa luôn hai dòng "mày ngang" ở `nhan-vat/ghi-chu.md` và dòng cùng việc ở `art/production/DECISIONS.md` |
+| Việt, tám biểu cảm | Tranh cắt ngay trên áo nên nhìn như cởi trần. Bản mới vẽ xuống tới ngực để thấy áo ba lỗ. Chân dung trong Demo đang phải thu khung quanh mặt |
+| Biểu cảm của Việt, Niamh, Ingrid, Linh và Tikko | Vẽ nửa người, cao từ 660 px, nền trong hoặc nền phẳng, cùng cỡ đầu và cùng góc giữa các biểu cảm. Hộp thoại mới dùng chân dung lớn, hình hiện có chỉ tới vai |
 | Skitter Ray | Khó thấy nhất trên nền trời tối, đang nhờ vạch trắng |
 | Driftmoth, Sting Krill | Ở cỡ trong game chỉ rộng 40 đến 55 px, không đọc được mắt và râu |
 | Skitter Ray, Sting Krill lúc nứt vỡ | Vết nứt che một phần mắt |
 | Scrapmaw | Neo rạn tô đen gần giống neo nguyên. Miệng nhỏ đi khi chuyển từ pha 1 sang pha 2 |
 | Ingrid | Nhìn thẳng thì đai công cụ khó nhận ra. Kính bảo hộ che gần hết trán |
 | Linh | Góc 3/4 mất nửa số buồng "05-A" |
+
+## Làm thêm khi rảnh
+
+Tikko (TR-1), thương nhân đầu tiên của chương 1, chưa có hình nào. Demo web cần một chân dung bình thường, sau đó mới tới turnaround và biểu cảm. Hồ sơ: `gdd/he-thong/ho-so-nhan-vat.md` dòng TR-1. Đây là nhân vật mới nên phác hai, ba hướng rồi trình trước khi vẽ kỹ.
 
 ## Giữ đúng khi chỉnh
 

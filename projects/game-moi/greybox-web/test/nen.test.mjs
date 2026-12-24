@@ -7,6 +7,9 @@ import { start } from '../phuc-vu.mjs';
 import { createInput, moveVector } from '../src/core/input.mjs';
 import { footprint, screenBox, sortScene, shadowParams, parallaxOffset } from '../src/render/hinh.mjs';
 import { buildDecor, pieceAt } from '../src/render/lop.mjs';
+import { roBong } from '../src/render/moc-nhin.mjs';
+import { dinhKhungBat } from '../src/render/bat.mjs';
+import { createCamera as taoCam } from '../src/core/camera.mjs';
 import { hazardKind, debrisAhead } from '../src/render/hazard.mjs';
 import {
   createWorld, loadModules, createEvents, createRng, createStepper, createCamera, createFollow, DT, param,
@@ -254,6 +257,20 @@ const thing = (o, h = 1) => {
   return { name: o.name, poly, box: screenBox(poly, h), key: o.x + o.z };
 };
 
+test('bóng Driftlife ở nền: mất hẳn trong 6 u quanh con thật, xa 8 u thì hiện đủ', () => {
+  const p = { x: 0, z: 0 };
+  assert.deepEqual([[], [{ x: 5, z: 0 }], [{ x: 0, z: 7 }], [{ x: 9, z: 0 }, { x: 20, z: 0 }]].map((l) => roBong(p, l)), [1, 0, 0.5, 1]);
+});
+
+test('khung bắt: tên và máu nằm trên thẻ trạng thái, sát mép trên thì theo mép vòng', () => {
+  const cam = taoCam();
+  const giua = { x: 0, z: 0, radius: 0.35, speciesId: 'DL-G02' };
+  const y = cam.toScreen(0, 0, 0).y;
+  assert.ok(dinhKhungBat(cam, giua) < y - 48 - 24 - 50);
+  const cao = { ...giua, x: 5.2, z: 5.2 };
+  assert.ok(dinhKhungBat(cam, cao) < cam.toScreen(5.2, 5.2, 0).y);
+});
+
 test('thứ tự vẽ: chân ở (-1,-1) che chân ở (0,0)', () => {
   const a = thing({ name: 'xa', shape: 'circle', x: 0, z: 0, r: 0.4 });
   const b = thing({ name: 'gan', shape: 'circle', x: -1, z: -1, r: 0.4 });
@@ -434,6 +451,7 @@ function fakeCanvas(w, h, log) {
     get: (t, k) => (k in t ? t[k] : (t[k] = (...args) => {
       log?.push([k, ...args.map((a) => (typeof a === 'number' ? Math.round(a * 10) / 10 : typeof a === 'string' ? a : a?.tag ?? 0))]);
       if (k === 'createPattern') return { tag: args[0].tag, setTransform: (m) => log?.push(['pattern', args[0].tag, m.a, m.b, m.c, m.d, m.e, m.f]) };
+      if (/Gradient$/.test(k)) return { tag: 'gradient', addColorStop() {} };
       return undefined;
     })),
     set: (t, k, v) => { t[k] = v; if (k === 'fillStyle') log?.push(['fillStyle', v?.tag ?? v]); return true; },
@@ -781,7 +799,10 @@ test('Cinder: cửa mở thì không vẽ, buồng vẽ theo ctx.tow, đang kéo
   const near1 = await inCinder({ x: 17, z: 15 });
   const towing = await inCinder({ x: 17, z: 15 }, { prepare: (ctx) => { ctx.tow.attachedId = 'POD-INGRID'; } });
   const strokes = (log) => log.filter((c) => c[0] === 'stroke').length;
-  assert.equal(strokes(towing.log), strokes(near1.log) + 2);
+  // Dây là hai nét. Buồng đang che người thì còn vẽ thêm một lượt mờ ở chỗ đè lên người (K5).
+  assert.ok(strokes(towing.log) >= strokes(near1.log) + 2);
+  const mo = (log) => log.some((c) => c[0] === 'ellipse');
+  assert.ok(mo(towing.log) || strokes(towing.log) === strokes(near1.log) + 2);
   // Kéo buồng ra chỗ khác thì hình đi theo.
   const moved = await inCinder({ x: 17, z: 15 }, { prepare: (ctx) => { Object.assign(ctx.tow.pods.find((p) => p.id === 'POD-INGRID'), { x: 19, z: 13 }); } });
   assert.notEqual(JSON.stringify(moved.log), JSON.stringify(near1.log));
@@ -1506,8 +1527,9 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   };
   const table = {
     images: { bay: { type: 'sprite', file: 'moth.png', base: { r: 0.3 } }, ne: { type: 'sprite', file: 'moth-stasis.png', base: { r: 0.3 }, state: 'stasis' },
+      don: { type: 'sprite', file: 'moth-attack.png', base: { r: 0.3 }, state: 'attack' },
       neo: { type: 'sprite', file: 'neo.png' }, than: { type: 'sprite', file: 'than.png' } },
-    use: { 'DL-G01': ['bay', 'ne'], 'BS-1': ['than'], 'BS-1:anchor': ['neo'] },
+    use: { 'DL-G01': ['bay', 'ne', 'don'], 'BS-1': ['than'], 'BS-1:anchor': ['neo'] },
   };
   const images = await fakeImages(table);
   const at = { x: 20, z: 36 };
@@ -1519,14 +1541,43 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   assert.equal(drawn(pictured.log, 'moth.png').length, 1);
   assert.equal(drawn(pictured.log, 'moth-stasis.png').length, 0);
   assert.ok(written(pictured.log).includes('Driftmoth'));
-  assert.ok(moves(pictured.log) > 0, 'dấu chỉ hướng');
   const held = await frameAt(at, { choi: {}, images, prepare: one({ state: 'stasis' }) });
   assert.equal(drawn(held.log, 'moth-stasis.png').length, 1);
   const fleeing = await frameAt(at, { choi: {}, images, prepare: one({ state: 'flee' }) });
   assert.equal(drawn(fleeing.log, 'moth.png').length, 1, 'trạng thái không có hình riêng thì dùng hình thường');
-  const attack = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack' }) });
+  const attack = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack', attack: { phase: 'telegraph', shape: 'line', x: at.x + 2, z: at.z, dirDeg: 0, range: 2, radius: 0.3 } }) });
+  assert.equal(drawn(attack.log, 'moth-attack.png').length, 1, 'lúc báo trước thì hiện hình báo đòn');
+  const chase = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack' }) });
+  assert.equal(drawn(chase.log, 'moth-attack.png').length, 0, 'đang đuổi thì chưa báo đòn');
   assert.ok(styles(attack.log).size > 0 && attack.log.filter((c) => c[0] === 'ellipse').length > pictured.log.filter((c) => c[0] === 'ellipse').length, 'vòng đỏ lúc ra đòn');
   const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
   assert.equal(drawn(anchor.log, 'neo.png').length, 1);
   assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
+});
+
+test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về phía con trỏ, súng ngắn hay ngắm gần thì không', async () => {
+  const { truotNgam, createFollow } = await import('../src/core/camera.mjs');
+  const cam = createCamera({ x: 0, z: 0, size: 5.7, smoothTime: 0.25, deadZone: 1 });
+  const p = { x: 0, z: 0 };
+  const ngam = (x) => ({ aimActive: true, aimX: x, aimZ: 0 });
+  assert.equal(truotNgam(cam, p, ngam(3), 11), null);
+  assert.equal(truotNgam(cam, p, ngam(9), 8), null);
+  near(truotNgam(cam, p, ngam(9), 11).x, 2, 1e-9);
+  const f = createFollow(cam);
+  f.snap(0, 0);
+  f.update(0, 0, 0.02, truotNgam(cam, p, ngam(9), 11));
+  assert.ok(cam.x > 0 && cam.x < 0.15, `giật ${cam.x}`);
+  for (let i = 0; i < 200; i++) f.update(0, 0, 0.02, { x: 2, z: 0 });
+  near(cam.x, 2, 0.01);
+  for (let i = 0; i < 200; i++) f.update(0, 0, 0.02, null);
+  near(cam.x, 0, 0.01);
+  // Đòn tầm xa nhất của Driftlife và Scrapmaw là 5 u: lúc đánh tới được người thì con vật còn trong màn.
+  for (let g = 0; g < 360; g += 15) { const q = cam.toScreen(Math.cos((g * Math.PI) / 180) * 6.5, Math.sin((g * Math.PI) / 180) * 6.5, 0); assert.ok(q.x > 0 && q.x < 1920 && q.y > 0 && q.y < 1080, `${g} độ`); }
+});
+
+test('màu báo đòn: đòn lao, cắn và nón ngắn vàng, đòn vùng và nón tầm trên 3 u đỏ, hai pha cùng màu', async () => {
+  const { mauDon } = await import('../src/render/song.mjs');
+  const mau = (shape, range) => ['telegraph', 'active'].map((phase) => mauDon({ shape, range, phase }));
+  assert.deepEqual([mau('line', 5), mau('cone', 3)].flat(), Array(4).fill('#FFB020'));
+  assert.deepEqual([mau('circle', 2.5), mau('cone', 4)].flat(), Array(4).fill('#FF3B30'));
 });

@@ -1,0 +1,93 @@
+// Icon vật phẩm cho mọi màn và cho đồ rơi trong cảnh. Bảng file lấy từ anh/bang-anh.json (icons), nạp một lần lúc mở trang.
+// shortcut: màn chỉ có tên hiển thị nên tra icon theo tên. Hai món trùng tên thì lẫn icon, lúc đó cho mô hình mang mã vật.
+const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
+const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
+let file = {}; // mã -> đường dẫn
+let man = {}; // 'KH05:broken', 'ingrid:vui' -> đường dẫn
+let khoangTram = {}; // KH01 -> { tam, vong }: vùng bấm trên tranh trạm, px của khung 1920 x 1080
+let vungMap = []; // [{ ten, vong: [vòng đỉnh theo u] }]
+let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
+const anh = new Map();
+
+// Bản đóng gói nhúng icon thẳng vào bảng (artifact/gom.mjs), lúc đó f đã là dữ liệu hình.
+const duong = (f) => (f.startsWith('data:') ? f : `anh/${f}`);
+
+/** icons: { mã: file }. tenCua(mã): tên hiển thị hoặc null. loai: { mã loài: tên }. */
+export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
+  file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, duong(f)]));
+  theoTen = new Map();
+  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten && !ma.startsWith('UPG')) theoTen.set(ten, ma); } // nâng cấp trùng tên dụng cụ, gọi thẳng bằng mã
+  for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
+  for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
+}
+
+/** Tranh khoang và chân dung cho các màn. */
+export function napHinhMan(pictures = {}, khoang = {}, vung = []) {
+  khoangTram = khoang;
+  vungMap = vung;
+  man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, duong(f)]));
+}
+/** khoa thử lần lượt, null khi không có hình nào. */
+export function hinhMan(khoa, lop) {
+  const f = [khoa].flat().map((k) => man[k]).find(Boolean);
+  if (!f) return null;
+  const e = document.createElement('img');
+  Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
+  return e;
+}
+/** Tranh nền phủ cả màn, nằm sau mọi panel. viTri: object-position của Art, giữ phần chính khi khung đổi tỷ lệ. */
+export function nenTranh(khoa, viTri) {
+  const e = hinhMan(khoa, 'ui-nen-tranh');
+  if (e) e.style.objectPosition = viTri;
+  return e;
+}
+const KHOANG = { giua: 'nen-mo-dau', ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
+/** Vùng của một khoang trên tranh trạm, null khi bảng hình chưa có. */
+export const vungKhoang = (id) => khoangTram[KHOANG[id] ?? id] ?? null;
+export const cacVung = () => vungMap;
+/** Hình màn để vẽ thẳng lên canvas, nạp ở lần gọi đầu. Chưa tải xong thì null, chỗ gọi vẽ kiểu trơn. */
+export function anhMan(khoa) {
+  const f = man[khoa];
+  if (!f || typeof Image === 'undefined') return null;
+  if (!anh.has(f)) anh.set(f, Object.assign(new Image(), { src: f }));
+  const e = anh.get(f);
+  return e.complete && e.naturalWidth ? e : null;
+}
+export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
+const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko' };
+/** Chân dung người nói. Bram chỉ là giọng qua sóng nên hiện bộ đàm. Người chưa có hình thì null. */
+export const chanDung = (ten, mat = 'binh_thuong') => (ten === 'Bram' ? hinhMa('STY-111', 'ui-chan-dung vat') : hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung'));
+
+/** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
+export function maTheoTen(ten, chet = false) {
+  if (typeof ten !== 'string' || !theoTen.size) return null;
+  const mat = chet || /✕|chết/.test(ten);
+  let t = ten.replace(/^(?:[◆+]\s*)?(?:\d+\s+)?/, '').trim();
+  for (;;) {
+    const ma = (mat && theoTen.get(`✕${t}`)) || theoTen.get(t);
+    if (ma) return ma;
+    const gon = t.replace(/\s*(?:x\d+|\([^)]*\)|\d?[★☆✕][^ ]*|\d sao|sống|chết|Chết)$/, '').trim();
+    if (gon === t || !gon) return null;
+    t = gon;
+  }
+}
+
+export const maMau = (loai, song) => (song ? MAU_SONG : MAU_CHET)[loai] ?? null;
+
+/** Phần tử <img> của món, null khi chưa có hình (chỗ gọi giữ chữ như cũ). Tên đứng cạnh nên hình không cần đọc lại. */
+export const hinhVat = (ten, lop = 'ui-icon', chet = false) => hinhMa(maTheoTen(ten, chet), lop);
+export function hinhMa(ma, lop = 'ui-icon') {
+  const f = file[ma];
+  if (!f) return null;
+  const e = document.createElement('img');
+  Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
+  return e;
+}
+
+/** Hình để vẽ lên canvas. Chưa tải xong thì trả null, chỗ gọi vẽ khối. */
+export function anhVat(ma) {
+  if (!file[ma] || typeof Image === 'undefined') return null;
+  let i = anh.get(ma);
+  if (!i) { anh.set(ma, i = new Image()); i.src = file[ma]; }
+  return i.complete && i.naturalWidth ? i : null;
+}

@@ -111,7 +111,7 @@ def vat_the(to, nguoi=True):
     # B3 chỉ bật khi D2 đã mở (map.md 2.10.1), tờ này D2 đóng nên mắt đèn tắt
     b = vat("gp_recall_beacon", cao=round(1.5 * U)); a = b.getchannel("A"); b = ImageEnhance.Brightness(ImageEnhance.Color(b.convert("RGB")).enhance(.3)).enhance(.72).convert("RGBA"); b.putalpha(a)
     if nguoi: viec.append((sum(B3), lambda: (bong(to, *B3, .55, 160), dat_vat(to, b, B3[0] - .22, B3[1] - .22))))
-    v = tach(C.parent / "map-ngoai/gen/nguoi-xien-v1-1.png", khe=60); v = co(cat(v, (0, 0, v.width // 2, v.height)), cao=1)
+    v = tach(C.parent / "map-ngoai/gen/nguoi-xien-v2.png", khe=60); v = co(cat(v, (0, 0, v.width // 2, v.height)), cao=1)
     if nguoi: viec.append((sum(VIET), lambda: (bong(to, *VIET, .28, 150), dat_vat(to, v, *VIET, .25))))
     for _, w in sorted(viec, key=lambda t: -t[0]): w()
 

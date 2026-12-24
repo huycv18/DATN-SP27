@@ -1,0 +1,239 @@
+{
+ "ghiChu": "w, h là cỡ hiện ở 1080p, file gấp đôi (trừ ba hình sương nền và cụm). Neo ở tâm hình, trừ khi có `neo`",
+ "images": {
+  "tram-hong": {
+   "file": "ui/dau/tram-hong.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Khoang hỏng, chưa đủ vật liệu"
+  },
+  "tram-sua-duoc": {
+   "file": "ui/dau/tram-sua-duoc.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Khoang hỏng, đã đủ vật liệu để sửa"
+  },
+  "tram-khoa": {
+   "file": "ui/dau/tram-khoa.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Khoang chưa mở được"
+  },
+  "tram-muc-tieu": {
+   "file": "ui/dau/tram-muc-tieu.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Khoang mục tiêu, nhún trên khoang",
+   "neo": "giữa cạnh dưới"
+  },
+  "map-minh-viet": {
+   "file": "ui/dau/map-minh-viet.webp",
+   "w": 64,
+   "h": 64,
+   "dung": "Mình, bản Việt. Không xoay"
+  },
+  "map-minh-niamh": {
+   "file": "ui/dau/map-minh-niamh.webp",
+   "w": 64,
+   "h": 64,
+   "dung": "Mình, bản Niamh. Không xoay"
+  },
+  "map-huong": {
+   "file": "ui/dau/map-huong.webp",
+   "w": 64,
+   "h": 64,
+   "dung": "Mũi chỉ hướng bay, đặt trùng tâm với dấu mình rồi xoay. Góc 0 là lên trên"
+  },
+  "map-nha": {
+   "file": "ui/dau/map-nha.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Station Ember"
+  },
+  "map-cua": {
+   "file": "ui/dau/map-cua.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Lối vào Station Cinder"
+  },
+  "map-beacon-bat": {
+   "file": "ui/dau/map-beacon-bat.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Recall Beacon đã bật"
+  },
+  "map-beacon-tat": {
+   "file": "ui/dau/map-beacon-tat.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Recall Beacon chưa bật, ruột rỗng"
+  },
+  "map-cache": {
+   "file": "ui/dau/map-cache.webp",
+   "w": 44,
+   "h": 44,
+   "dung": "Oxygen Cache"
+  },
+  "map-ngach-1": {
+   "file": "ui/dau/map-ngach-1.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 1"
+  },
+  "map-ngach-1-dong": {
+   "file": "ui/dau/map-ngach-1-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 1, đang đóng"
+  },
+  "map-ngach-2": {
+   "file": "ui/dau/map-ngach-2.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 2"
+  },
+  "map-ngach-2-dong": {
+   "file": "ui/dau/map-ngach-2-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 2, đang đóng"
+  },
+  "map-ngach-3": {
+   "file": "ui/dau/map-ngach-3.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 3"
+  },
+  "map-ngach-3-dong": {
+   "file": "ui/dau/map-ngach-3-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 3, đang đóng"
+  },
+  "map-ngach-4": {
+   "file": "ui/dau/map-ngach-4.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 4"
+  },
+  "map-ngach-4-dong": {
+   "file": "ui/dau/map-ngach-4-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 4, đang đóng"
+  },
+  "map-ngach-5": {
+   "file": "ui/dau/map-ngach-5.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 5"
+  },
+  "map-ngach-5-dong": {
+   "file": "ui/dau/map-ngach-5-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 5, đang đóng"
+  },
+  "map-ngach-6": {
+   "file": "ui/dau/map-ngach-6.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 6"
+  },
+  "map-ngach-6-dong": {
+   "file": "ui/dau/map-ngach-6-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 6, đang đóng"
+  },
+  "map-ngach-7": {
+   "file": "ui/dau/map-ngach-7.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 7"
+  },
+  "map-ngach-7-dong": {
+   "file": "ui/dau/map-ngach-7-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 7, đang đóng"
+  },
+  "map-ngach-8": {
+   "file": "ui/dau/map-ngach-8.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 8"
+  },
+  "map-ngach-8-dong": {
+   "file": "ui/dau/map-ngach-8-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 8, đang đóng"
+  },
+  "map-ngach-9": {
+   "file": "ui/dau/map-ngach-9.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 9"
+  },
+  "map-ngach-9-dong": {
+   "file": "ui/dau/map-ngach-9-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 9, đang đóng"
+  },
+  "map-ngach-10": {
+   "file": "ui/dau/map-ngach-10.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 10"
+  },
+  "map-ngach-10-dong": {
+   "file": "ui/dau/map-ngach-10-dong.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Ngách 10, đang đóng"
+  },
+  "suong-nen": {
+   "file": "ui/dau/suong-nen.webp",
+   "w": 1472,
+   "h": 912,
+   "dung": "Nền sương, lát liền bốn phía"
+  },
+  "suong-cum": {
+   "file": "ui/dau/suong-cum.webp",
+   "w": 112,
+   "h": 112,
+   "dung": "Mặt nạ một cụm mây, chỉ lấy alpha"
+  },
+  "suong-mep": {
+   "file": "ui/dau/suong-mep.webp",
+   "w": 56,
+   "h": 56,
+   "dung": "Nét mực ở mép, góc 0 là vùng mở nằm bên phải"
+  }
+ },
+ "suong": {
+  "cach": 34,
+  "lech": 7,
+  "chua": 50,
+  "chua_quanh_ember": {
+   "tam": [
+    682,
+    1520
+   ],
+   "r": 150
+  },
+  "vien": 3,
+  "muc": "#121430",
+  "cach_ghep": [
+   "Đơn vị px ở 1080p, trong khung tranh 1464 x 910. Đa giác ở map-vung.json chia 2",
+   "1. Rải điểm lưới so le: cách ngang `cach`, dọc `cach` x 0,87, lệch ngẫu nhiên tối đa `lech`, hạt cố định",
+   "2. Bỏ điểm nằm trong hoặc gần vùng đã mở hơn `chua` px, tính cả vòng tròn quanh Station Ember (tâm và r là px của ảnh map, chia 2)",
+   "3. Canvas A: vẽ suong-cum ở mọi điểm còn lại, xoay ngẫu nhiên, rồi source-in tô màu `muc`",
+   "4. Canvas B: như A nhưng cụm nhỏ hơn mỗi phía `vien` px, rồi source-in tô bằng pattern suong-nen",
+   "5. Chồng A, B, rồi suong-mep ở các điểm cách vùng mở dưới `chua` + 26 px, xoay về phía vùng mở, alpha 0,55",
+   "Ghép một lần khi mở bản đồ hoặc khi có vùng mới, giữ canvas lại. Hàm mẫu: suong() trong art/C/18-ui/dau.py"
+  ]
+ }
+}

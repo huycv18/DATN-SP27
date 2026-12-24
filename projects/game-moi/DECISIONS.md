@@ -846,3 +846,94 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Nhân vật đứng trong không gian tĩnh quá, với góc cam nên cho xa hơn xíu để nhìn map cho dễ. Khi đi tới viền map thì nên đẩy nó mạnh và và trong sâu hơn chút".
 - Thử trên bản web (PROPOSED): cỡ khung camera 6,5 thay 5, nhân vật cao khoảng 83 px thay 108 px ở 1080p. Rìa map: bay tự do 4 u, đẩy 18 u/s, đưa vào sâu 8 u. Nhân vật có thế lơ lửng khi đứng yên.
 - Lead bay lại và chốt số xong mới sửa đồng loạt `ky-thuat.md`, `nguoi-choi.md`, `map.md` và cỡ 108 px ở phần Art.
+- Lead bay lại: "Oke rồi". Chốt camera cỡ khung 6,5 và rìa map: tự do 4 u, đẩy 18 u/s, vào sâu 8 u, nhả ở 6 u, không tính vào trần lực ngoài 12 u/s.
+- Lead: "không để nhân vật quay theo hướng đặt chuột được ko". Thân quay theo hướng bay, chỉ quay về con trỏ khi dùng trang bị và giữ thêm 0,4 giây (PROPOSED). Chuột vẫn quyết hướng bắn, khớp D-EXP-01.
+
+## 2026-12-24: UX và UI theo Concept Art
+
+- Lead: "Dựa trên Concept Art, hãy triển khai thiết kế UX và UI game". Brief: `briefs/dot25-ux-ui-theo-concept-art.md`.
+- **Lead: "Duyệt hướng này"** sau khi xem HUD, bộ khung nút, ba mức Oxy và tranh màn trạm ở `art/C/18-ui/`. Hướng LOCKED, tọa độ và cỡ PROPOSED.
+- Hướng: bố cục theo D-UI-01 "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ đồ của Việt và Niamh: khung trắng ngà, viền mực, đường may, nút cam. Thay khung navy phẳng trên bản web.
+- Màn trạm dùng tranh mặt cắt Station Ember thay lưới thẻ. World Map dựng trên tranh map.
+- Năm màn mẫu trước, rồi mọi màn MVP. Màn mở đầu và kết chương căn trái theo đề nghị của Art Lead.
+
+## 2026-12-24: Chốt nhỏ khi dựng Demo web
+
+- Màu Recovery Corridor trên Minimap và World Map đổi `#5AC878` sang `#AAD6FF` cho khớp dải sáng ngoài map. D-EXP-49 chỉ khóa thứ gì được hiện, không khóa màu, nên luật không đổi.
+- Phòng cảng xoay chéo: xem mục "Cảng xoay chéo" bên dưới. Dòng này lúc đầu GDM ghi nhầm là đã chốt khi chưa hỏi Lead.
+- Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
+- Phông giao diện: **Montserrat** (Lead chọn ở phiên Tech Lead: "Tải Montserrat"). File và giấy phép OFL ở `greybox-web/phong/`. Thay Be Vietnam Pro mà GDM chốt trước đó cùng ngày, và thay Bahnschrift, Segoe UI.
+
+## 2026-12-24: Đồ vật phải đúng tỉ lệ với người
+
+- Lead: "tỉ lệ kích thước đồ vật và người đang lệch nhau [...] cái ghế to khổng lồ còn to hơn cả người".
+- Đồ đạc trong tranh phòng bị vẽ to gấp khoảng hai lần. Người và camera giữ nguyên, thu đồ đạc lại theo bảng `ban-giao/art/ti-le-do-vat.md` (PROPOSED). Hòm Seed, kho Seed, hòm kỹ thuật cũng nhỏ lại.
+
+## 2026-12-24: Asset 2D, nhân vật 3D
+
+- Hào đề xuất dựng map bằng khối 3D vì dễ hơn tilemap và xử lý chiều sâu, tường che người chơi tốt hơn. GDM phản biện, đề xuất dựng thử vách và xác tàu bằng khối. Lead: **"Chúng ta dùng assets 2D và nhân vật 3D thôi"** (LOCKED).
+- Áp cho cả Unity. Thay "mọi asset là 2D, không có model 3D" ngày 2026-11-23 và "Thử web trước" ngày 2026-12-23. Công trình, vách, xác tàu, đồ vật vẫn là hình 2D, không dựng thử khối 3D. Khối va chạm vẫn 3D như `ky-thuat.md` luật 39.
+- GDM hiểu "nhân vật" là nhân vật người chơi: Việt, Niamh, sau MVP có Jonas, Mei. Ingrid, Linh, thương nhân, Driftlife, Scrapmaw vẫn 2D. Lead chưa nói riêng từng nhóm.
+- Art bỏ hẳn sprite nhân vật nhiều hướng. Tranh 2D của nhân vật vẫn cần để dựng model, làm chân dung và tranh thoại.
+- Còn mở: cách xếp thứ tự che giữa model 3D và hình 2D, ai dựng, rig và làm hoạt ảnh cho Unity (gd-tech, nhóm Dev).
+- Tab OVERVIEW, Player và Assets trên Google Sheet chưa dán theo quyết định này.
+
+## 2026-12-24: Lấy Ingrid, Linh và bốn Driftlife từ nhánh Art
+
+- Lead: "Lấy Ingrid, Linh và bốn con quái về main luôn đi". Lấy từng file bản cuối của `feature/artist` (`9561c6e`), không gộp cả nhánh. Việt, Niamh mới chờ Lead chọn, Daskel, Maro chưa duyệt.
+- Driftlife chết còn nguyên thân, không vỡ ra. Mức thương tích đọc bằng cánh rách, càng gãy, vết cắt, không dùng vết nứt. Luật bắt, HP và ngưỡng 70%, 30% không đổi.
+- Hình cũ ở `driftlife/trang-thai/` và `nguoi/` còn trong repo vì nhiều script đọc, nhưng không dùng làm mẫu nữa.
+
+## 2026-12-24: Lấy bộ hình mới của Việt, Niamh, Daskel, Maro
+
+- Lead xem hình cũ và mới của Việt, Niamh cạnh nhau, GDM đề xuất giữ Niamh cũ. Lead: **"Lấy các bản art mới đi nhé"**. Dùng bản mới cho cả hai.
+- Niamh cao 0,94 u thay 0,80 u, tóc thả dài qua gối thay đuôi ngựa dây hồng. Việt bỏ túi đùi và găng, đứng thẳng là dáng chuẩn, vác thùng là dáng thêm. Đồ ngoài không gian giữ nguyên, tóc vẫn gọn trong mũ. Va chạm không đổi.
+- Hai người cao gần bằng nhau, nên phân biệt bằng dáng vai và hông, màu slot, ký hiệu trên ngực. Cần thử lại ở cỡ trong game.
+- GDM hiểu "các bản art mới" gồm cả Daskel và Maro vừa xong ở nhánh Art (`9561c6e`), Lead chưa xem riêng hai người này. The Wardens đổi từ trắng xương sang tông tối xanh tím nhấn lục acid, Maro lộ mặt 1,8 u thay 2,0 u, áo cải trang mận chín thay xám. Cả hai là Sau MVP, đổi lại chưa tốn gì.
+- Lấy từng file bản cuối, chưa gộp nhánh `feature/artist`.
+
+## 2026-12-24: Cảng xoay chéo
+
+- Lead xem hình so hai hướng, chốt: **"Xoay chéo đi nhé"** (LOCKED). Thay "Ngang màn như UI-40" ngày 2026-12-20. Sửa G54, `ky-thuat.md` luật 43, P-GDM-04, tab Customer.
+- Vì sao: cùng góc nhìn với các phòng khác và ngoài map, nhân vật 3D đứng không bị lệch góc. Đổi lại đường từ máy ra dock đi chéo, phải chơi thử lúc đông khách.
+- Sàn cảng 15 x 10 u xoay chéo cao khoảng 1.120 px, quá một màn. Thu còn 13 x 8 u (PROPOSED), giữ camera 6,5. Quãng đi ngắn lại thì xem lại nhịp tàu đến.
+
+## 2026-12-24: Góp ý của Lead sau khi chơi Demo, đợt 26
+
+- Lead muốn: mọi vật dập dềnh nhờ một lớp môi trường chung rồi chỉnh riêng từng vật, nhân vật có thêm dáng khi bay, đứng, tấn công, sinh vật chậm lại, đông sinh vật và tài nguyên hơn. Lead hỏi sinh vật bị bắn, bị kéo có chậm lại không.
+- Trả lời từ code: bị kéo có chậm (một mức cố định), bị bắn và yếu máu thì không. GDM thêm cả hai để thử.
+- Số thử và chia việc: `briefs/dot26-song-dong.md`. Mọi số PROPOSED, Lead chơi rồi mới sửa GDD.
+- GDM hiểu "các đối tác" là thương nhân, nên tàu ở dock cũng dập dềnh.
+- Mở khóa Demo cho đợt này. Bản mời người lạ chơi thử lùi tới khi đợt 26 xong.
+- Lead chơi bản 2: "Nhân vật khi bắn cho giật lùi nhẹ để cảm giác có lực ấy". Số thử ở mục E của brief (PROPOSED). Người lùi thật trong mô phỏng, khác nhau theo từng súng.
+
+## 2026-12-24: Demo cho đi lại trong trạm, đợt 27
+
+- Lead: "Sao ko cho bay trong trạm mà đi chọn chức năng nhanh như vậy". Bỏ màn bấm chọn khoang, người chơi đi trong Station Ember và làm việc tại phòng, đúng D-ST-08 và `nguoi-choi.md` 2.8. Thay dòng "trạm dạng menu" GDM duyệt cho greybox web ngày 2026-12-23.
+- Lead chốt: **"Đi bộ"** (LOCKED), như ở cảng, không bay trong trạm. Khớp `nguoi-choi.md` 2.8. Brief: `briefs/dot27-di-trong-tram.md`.
+
+## 2026-12-24: Đồ ngoài không gian theo hình mới của nhánh Art
+
+- Lead: **"Oke follow theo Art mới nhé"**, rồi **"sửa lại hết đi cho đồng bộ"** (LOCKED). Lấy nguyên màu trong hình, không giữ navy và hồng gốc như GDM đề xuất. Thay phần màu của đồng phục ngoài chung đã khóa trước đó cùng ngày.
+- Hình ở `art/C/16-concept-art-v2/nhan-vat/chinh/`. Mọi hình còn vẽ hai người bản cũ trong Demo và Concept Art đều phải thay.
+- Màu slot trên giao diện, vòng chân và ký hiệu giữ `#F26B1D`, `#D6309B`, vì đã đo tương phản trên nền tối.
+- Đi trong Station Ember mặc đồ trong trạm (Lead: "dùng bộ đồ trong trạm ấy"), qua Cửa khí mới đổi đồ ngoài.
+- Đối chiếu với gói "hình đã chốt" của nhánh Art (`0d28e7a`): mọi hình chốt đã khớp trên `main`. Bốn chỗ bên đó ghi chờ duyệt (màu The Wardens, áo Maro cải trang, chiều cao Maro lộ mặt, phụ kiện của Niamh) đều theo hình, GDD đã sửa.
+
+## 2026-12-24: Toàn bộ UI/UX vào FigCraft
+
+- Lead: "Update full UI/UX qua FigCart nha". Dựng file mới `ui-concept-v2.figcraft` đủ mọi màn MVP theo giao diện đang chạy trên Demo. Brief: `briefs/dot28-figcraft-toan-bo-ui.md`.
+- Chỗ lưu: thư mục FigCraft được phép ghi, rồi chép về `file-craft/FigCraft/`. Không mở thêm quyền. GDM chọn cách này vì không phải đổi cài đặt máy.
+
+## 2026-12-24: Camera gần lại cho nhân vật to hơn
+
+- Lead: "chỉnh lại góc cam game cho phù hợp vì tôi thấy nhân vật giờ lại hơi nhỏ". Thử cỡ khung 5,7 thay 6,5: Việt cao 95 px thay 83 px ở 1080p, to hơn 14%. Góc 45 độ giữ nguyên (LOCKED).
+- Nằm giữa hai mức Lead đã chơi: 5 (108 px, Lead thấy gần quá) và 6,5 (83 px, Lead thấy người nhỏ). Lead gật rồi mới sửa đồng loạt GDD.
+- Cảng giữ 6,5 vì cả ba tàu phải vừa một màn. Trạm phóng theo 5,7, camera trượt nhẹ theo người.
+- Âm thanh cho Demo: Lead trả lời "Chưa cần" (2026-12-24). Không làm, không đề xuất lại cho tới khi Lead nhắc.
+
+## 2026-12-24: Mọi asset có file vẽ nhiều lớp cho PhotoCraft
+
+- Lead: "Mọi file Asset đề cần có thể vẽ và sửa lại trong PhotoCraft nên hãy tách và vẽ ra file giúp tôi. chỉnh chu từng Assets". Brief: `briefs/dot29-file-ve-photocraft.md`.
+- Giao `.psd` nhiều lớp mở được cả PhotoCraft và Photoshop, kèm `.pcraft`. Để ở `file-craft/PhotoCraft/`, không lên GitHub.
+- Ba mẫu trước, Lead mở thử rồi mới làm loạt.

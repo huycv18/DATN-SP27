@@ -26,7 +26,7 @@ Cột Nguồn: "Đã chốt" là số có trong GDD, không tự đổi. "Đề 
 | Slot 2 △ (Jonas, MVP) | Lam ngọc | `#1FB5D6` | Đã chốt, như trên |
 | Slot 3 □ (Mei, Sau MVP) | Vàng chanh | `#D8E21F` | Đã chốt, như trên |
 | Slot 4 ◇ (Tariq, Sau MVP) | Hồng tím | `#D6309B` | Đã chốt, như trên |
-| The Wardens | Trắng xương, lục acid | `#EDEBE0`, `#7CFC3A` | Đã chốt, `ho-so-nhan-vat.md` |
+| The Wardens | Tím đêm, xanh tím, nhấn lục acid, viền trắng xương | `#3E3E60`, `#7078A0`, `#7CFC3A`, `#EDEBE0` | Đã chốt, đổi 2026-12-24, `ho-so-nhan-vat.md` |
 | Báo trước đòn thường | Vàng hổ phách | `#FFB020` | Đề xuất. GDD chỉ ghi "vàng" |
 | Báo trước đòn lớn | Đỏ | `#FF3B30` | Đề xuất. GDD chỉ ghi "đỏ" |
 | Choáng | Xanh dương | `#3D7BFF` | Đề xuất. GDD chỉ ghi "vòng xanh dương" |

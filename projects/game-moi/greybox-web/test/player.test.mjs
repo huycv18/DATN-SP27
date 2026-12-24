@@ -544,6 +544,23 @@ function taoThat() {
   return ctx;
 }
 
+test('hướng thân: theo hướng bay, chỉ nhìn con trỏ khi dùng trang bị và 0,4 giây sau đó', () => {
+  const ctx = tao();
+  ctx.params['PlayerMovement.TurnSpeed'] = 1200;
+  const me = ctx.player;
+  const troLen = { aimActive: true, aimX: me.x, aimZ: me.z + 500 };
+  chay(ctx, 20, { moveX: 1, ...troLen });
+  assert.ok(me.faceX > 0.99 && !me.aiming, 'bay sang phải thì nhìn phải, con trỏ không kéo thân');
+  chay(ctx, 60, troLen);
+  assert.ok(me.faceX > 0.99, 'đứng yên giữ hướng cũ');
+  chay(ctx, 6, { ...troLen, fireHeld: true });
+  assert.ok(me.faceZ > 0.99 && me.aiming, 'dùng trang bị thì quay về con trỏ trong 0,1 giây');
+  chay(ctx, 19, { moveX: 1, ...troLen });
+  assert.ok(me.faceZ > 0.99, 'còn giữ hướng ngắm');
+  chay(ctx, 12, { moveX: 1, ...troLen });
+  assert.ok(me.faceX > 0.99 && !me.aiming, 'hết 0,4 giây thì về hướng bay');
+});
+
 test('map thật: 1000 cú Dash ngẫu nhiên vào vật rắn, không cú nào lọt', () => {
   const ctx = taoThat();
   const map = ctx.map;
@@ -570,10 +587,11 @@ test('map thật: 1000 cú Dash ngẫu nhiên vào vật rắn, không cú nào 
     ctx.events.log.length = 0;
     ctx.events.emit('trip:reset', {});
     ctx.events.emit('player:teleport', { x, z });
-    const vao = { aimActive: true, aimX: dich.x, aimZ: dich.z };
+    const dai = Math.hypot(dich.x - x, dich.z - z) || 1;
+    Object.assign(ctx.player, { faceX: (dich.x - x) / dai, faceZ: (dich.z - z) / dai }); // đứng yên thì Dash theo hướng thân
     let truoc = { x, z };
     for (let i = 0; i < 16; i++) {
-      const me = chay(ctx, 1, { ...vao, dash: i === 0 });
+      const me = chay(ctx, 1, { dash: i === 0 });
       thuaNho = Math.min(thuaNho, ho(map, me.x, me.z));
       for (let k = 1; k < 8; k++) {
         const giua = ho(map, truoc.x + ((me.x - truoc.x) * k) / 8, truoc.z + ((me.z - truoc.z) * k) / 8);

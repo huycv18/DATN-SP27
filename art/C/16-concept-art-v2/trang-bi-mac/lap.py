@@ -1,4 +1,4 @@
-"""Lắp mảnh lên bốn góc đã duyệt. lap(ai, góc, {"binh","suit","voi","tui"}, voi0=False để tắt vòi bậc 0) -> RGBA. Tọa độ ở cho_gan.py."""
+"""Lắp mảnh lên bốn góc đã duyệt. lap(ai, góc, {"binh","suit","voi","tui"}, voi0=False để tắt luồng phụt bậc 0, vòi nhỏ thì liền với ba lô của đồ mới) -> RGBA. Tọa độ ở cho_gan.py."""
 from functools import lru_cache
 from pathlib import Path
 
@@ -6,12 +6,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
 from cho_gan import CHO, VUNG
-from tach_manh import CAM, doi_slot, got_vien
+from tach_manh import doi_slot, got_vien
 from than import CAO, GOC, RONG, Y0, bon_goc, mat_na
 
 HERE = Path(__file__).resolve().parent
 TRUC = ("binh", "suit", "voi", "tui")
-MAU = {"viet": CAM, "niamh": (214, 48, 155)}
+MAU = {"viet": (253, 133, 40), "niamh": (212, 96, 155)}  # trung vị màu slot trên hình mới (ART-64)
 MUC = (28, 33, 66, 255)
 
 
@@ -63,6 +63,9 @@ def bo_tui(ai, goc):
     a[o & ~ngoai] = vai[np.random.default_rng(1).integers(len(vai), size=(o & ~ngoai).sum())]
     a[o & ngoai] = 0
     im = Image.fromarray(a.astype("uint8"))
+    if "dai" in v:
+        im.alpha_composite(net([(x, y + 2) for x, y in v["dai"]], x0, 4, (*MAU[ai], 255)))
+        im.alpha_composite(net(v["dai"], x0, 1.3))
     if "vien_dui" in v:
         im.alpha_composite(net(v["vien_dui"], x0, 1.9))
     return im
@@ -99,10 +102,12 @@ def lap(ai, goc, deo=(), phut=True, voi0=True, chu=None):
             if phut:
                 dat(c["phut"], dy=-nhac)
             dat(c["voi"], dy=-nhac)
-        elif voi0:
-            if phut:
-                dat(c["phut0"])
+        elif "binh" in deo:
+            if phut and voi0:
+                dat(c["phut0b"])
             dat(c["voi0"])
+        elif voi0 and phut:
+            dat(c["phut0"])
 
     if not sau:
         if "binh" in deo:
@@ -115,13 +120,16 @@ def lap(ai, goc, deo=(), phut=True, voi0=True, chu=None):
     goc_nguoi = bo_tui(ai, goc) if "tui" in deo else nguoi
     if "binh" in deo and "xoa" in v:
         goc_nguoi = cat(goc_nguoi, Image.eval(mat_na(v["xoa"], x0), lambda p: 255 - p))
+    elif "voi" in deo and "voi_lien" in v:
+        goc_nguoi = cat(goc_nguoi, Image.eval(mat_na(v["voi_lien"], x0), lambda p: 255 - p))
     to.alpha_composite(goc_nguoi)
     ghi(goc_nguoi, 0)
     if "suit" in deo:
         if not sau:
             dat(c["nguc"], mat_na(v["than"], x0))
             tren("hop")
-            to.alpha_composite(cat(nguoi, net(v["ong"], x0, 10.5 if ai == "viet" else 8).getchannel("A")))
+            for o in v["ong"]:
+                to.alpha_composite(cat(nguoi, net(o, x0, 11.5 if ai == "viet" else 7.5).getchannel("A")))
             for i, (o, vung) in enumerate(zip(c["dui"], v["dui"])):
                 dat(o, mat_na([vung], x0), dx=c["ne"] if i == 0 and "tui" not in deo else 0)
             if "tui" not in deo:

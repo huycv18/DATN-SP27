@@ -12,7 +12,7 @@ Concept tổng thể (art bible) là bộ tài liệu hình ảnh chốt game tr
 | Mẫu cảnh bay | 2 ảnh Lead duyệt: `projects/game-moi/art/gameplay-dai-gan-thu-hoi.png`, `gameplay-dai-gan-bai-vo.png` | DECISIONS 2026-11-23 |
 | Không khí | Sci-fi sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần theo từng khoang sửa xong | `gdd/00-khung-game.md` mục 13 |
 | Màu chủ | Không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang | mục 13 |
-| Màu cấm dùng chung | Trắng xương `#EDEBE0` và lục acid `#7CFC3A` chỉ dành cho giáp The Wardens | mục 13 |
+| Màu cấm dùng chung | Lục acid `#7CFC3A` chỉ dành cho The Wardens. Giáp của họ là tím đêm `#3E3E60` và xanh tím `#7078A0`, viền trắng xương `#EDEBE0` | mục 13 |
 | Slot người chơi | cam tròn, lam ngọc tam giác, vàng chanh vuông, hồng tím thoi | mục 13 |
 | Nhân vật | Silhouette đọc được ở 72 px mỗi u (720p). Tối đa 6 màu chính + 2 màu nhấn. Người chơi bão hòa từ 70%, NPC tới 45%. Rig xương chung, mảnh bộ đồ thay theo 5 trục nâng cấp | mục 13 |
 | Tham chiếu cảm giác | Dave the Diver: đọc rõ, vui mắt, nhân vật nhiều biểu cảm. Chỉ lấy cảm giác, không lấy asset | mục 13 |

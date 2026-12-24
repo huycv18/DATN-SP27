@@ -20,7 +20,10 @@ Không dùng làm mẫu: ảnh trong `ban-giao/ux-v2/images/`, file `ux-v2-can-s
 | Thứ bám theo vật trong cảnh: vòng bắt, vòng giữ, lời nhắc cạnh vật | Canvas, trong phần vẽ | Phải đi theo vật từng khung hình và theo góc camera |
 | Minimap, World Map | Canvas như cũ, đặt trong khung DOM | Code đang chạy đúng |
 
-- Không thêm thư viện, không tải font. Font `"Segoe UI", system-ui, sans-serif`.
+- Không thêm thư viện. Phông Montserrat (OFL, Lead chọn 2026-12-24) nằm ở `phong/montserrat.woff`, khai trong `kieu.mjs`. File này rút từ `../tools/phong-goc/` bằng `../tools/rut-phong.py` (41 KB, đủ chữ Việt), cần thêm ký tự thì chạy lại script. Giao diện dùng ba độ đậm 500, 600, 700.
+- Khung, nút, dòng, ô là hình của Art (`anh/ui/khai-bao-ui*.json`), gắn bằng `border-image` qua hàm `vien()` trong `kieu.mjs`. Thay hình cùng tên thì không phải sửa code, đổi `slice` hay `outset` thì sửa ở đó.
+- Khung trắng ngà (`panel({ trang: true })`, hộp giữa màn, hộp thoại) dùng cho thứ đang đọc kỹ, mỗi màn tối đa một. Chữ, dấu đủ và thiếu tự đổi màu trong khung trắng.
+- Màn trạm là tranh mặt cắt: vùng bấm lấy từ `anh/ui/tranh/khoang.json` qua `bang-anh.json`, mũi tên đi theo bảng láng giềng trong `man/tram.mjs`. Bảng hình hỏng thì về lưới thẻ.
 - Giao diện chỉ đọc `ctx` và phát lệnh qua các hàm đang có. Không đổi mô phỏng, số, bản lưu.
 - Phần tính "màn này có gì" (model) tách khỏi phần dựng hình. Model là hàm thuần, test được không cần trình duyệt. Các hàm `moHinh...` đang có giữ nguyên tên và ý nghĩa, chỉ thêm trường.
 
@@ -69,11 +72,13 @@ Mỗi hàm trả một phần tử DOM.
 
 | Hàm | Việc |
 |---|---|
-| `man({ ten, phu, phai, than, chan })` | Khung màn: đầu, thân, chân. Chân ghi phím dùng được |
+| `man({ ten, phu, phai, than, chan })` | Khung màn: đầu, thân, chân. Phím ghi ngay trên nút, không có dòng phím riêng |
 | `panel({ ten, phu, con, rong })` | Panel |
 | `nut({ chu, phim, chinh, tat, lyDo, lam })` | Nút. `chinh` là Amber khung đặc, mỗi màn một nút. Nút tắt luôn hiện `lyDo` bằng chữ |
-| `hang({ nhan, giaTri, muc, chon, lam })` | Một hàng nhãn và giá trị. `muc`: `dat`, `thieu`, trống |
-| `theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam })` | Thẻ vật phẩm. Chỗ hình là ô màu kèm tên, chờ Art |
+| `hang({ nhan, phu, ma, giaTri, muc, chon, lam })` | Một hàng nhãn và giá trị, `ma` để lấy icon. `muc`: `dat`, `thieu`, trống |
+| `theLon`, `tab`, `oDeo`, `soLon` | Thẻ tranh lớn, tab, ô dụng cụ ở Cửa khí, số lớn |
+| `doiGiaTri({ nhan, ds, i, doi })` | Dòng cài đặt, trái phải đổi giá trị |
+| `theVat({ ten, phu, soLuong, sao, hiem, chet, chon, lam })` | Thẻ vật phẩm. Có icon theo mã, thiếu icon thì là ô màu kèm tên |
 | `thanh({ nhan, giaTri, toiDa, mau, chu })` | Thanh Oxy, kg, kiên nhẫn, nhiệt |
 | `oTrangBi({ phim, ten, dan, dangCam })` | Ô Toolbelt |
 | `chinhSo({ giaTri, min, max, doi })` | Bộ - số + |
@@ -118,7 +123,8 @@ Hình, chữ, cỡ và thời gian hiện của từng trạng thái theo `ux-ui
 2. Hai phần tử có chữ đè nhau.
 3. Màn có nhiều hơn một nút chính, hoặc nút tắt không có lý do.
 4. Chữ dưới 20 px ở cỡ thiết kế.
-5. Mã nội bộ lộ ra màn: `RES-`, `SMP-`, `TOL-`, `KH0`, `UI-`, `HUD-`.
+5. Thanh chỉ dẫn đè lên hộp hay chữ khác, thử với mọi câu có thể hiện ở màn đó.
+6. Mã nội bộ lộ ra màn: `RES-`, `SMP-`, `TOL-`, `KH0`, `UI-`, `HUD-`.
 
 `test/ui.test.mjs` kiểm phần không cần trình duyệt: model đủ trạng thái, mã màu chỉ có trong `mau.mjs`, `oxy` chỉ dùng ở thanh Oxy của HUD.
 

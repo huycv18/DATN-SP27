@@ -4,7 +4,7 @@
 // Thêm ở đây: khoét Bụng Tàu, khối chèn cho bờ đặc kín, đá chắn giữa hai nhánh gần nhau.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { trongVien, ganVien, khungVien } from '../greybox-web/src/map/vien.mjs';
+import { trongVien, ganVien, khungVien, luoiCachVien } from '../greybox-web/src/map/vien.mjs';
 import { contactWith } from '../greybox-web/src/player/collision.mjs';
 
 const RA = 'ban-giao/greybox-web/map-dang-a.json';
@@ -67,9 +67,21 @@ function chenBo(lo, dac, ma) {
   return ra;
 }
 
+// Khoảng đặc nằm sát viền mà còn hở dưới 5 u thì nối kín. Khe kiểu này là cửa sau ngoài ý muốn, ví dụ sau lưng Khoang Kẹt.
+function noiVien(vien, lo, ma) {
+  let best = { d: 5 };
+  for (const [x, z] of lo) { const q = ganVien(vien, x, z); if (q.d < best.d) best = { d: q.d, x, z, qx: q.x, qz: q.z }; }
+  for (const [x, z] of vien) { const q = ganVien(lo, x, z); if (q.d < best.d) best = { d: q.d, x: q.x, z: q.z, qx: x, qz: z }; }
+  if (best.x === undefined) return [];
+  const { d, x, z, qx, qz } = best;
+  if (d < 0.5) return [];
+  return [{ id: ma, nhom: 'bo_dac', kind: 'Wreck', shape: 'box', x: (x + qx) / 2, z: (z + qz) / 2, w: d + 2, d: 2.4, rotDeg: (Math.atan2(qz - z, qx - x) * 180) / Math.PI, h: 1.6 }];
+}
+
 // Đá chắn giữa hai nhánh gần nhau: nằm trên đường cách đều, nơi dải bay tự do của nhánh này chạm dải của nhánh kia.
-function daChan(vien, dac) {
-  const R = 1.5; const DOC = 30; // đi dọc viền từ DOC u trở lên mới coi là hai nhánh
+function daChan(vien, dac, noi) {
+  // Đi dọc viền từ DOC u trở lên mới coi là hai nhánh. Sát chỗ vừa nối kín thì hai bên đã tách hẳn nhau nên chắn từ gốc.
+  const R = 1.5; const DOC = 30;
   const dai = [0];
   vien.forEach((p, i) => { const q = vien[(i + 1) % vien.length]; dai.push(dai[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); });
   const k = khungVien(vien);
@@ -84,15 +96,44 @@ function daChan(vien, dac) {
   const ra = [];
   for (const [ma, s] of o) {
     const [x, z] = ma.split(',').map(Number);
-    if (![[1, 0], [0, 1], [1, 1], [1, -1]].some(([a, b]) => { const q = o.get(`${x + a},${z + b}`); if (q === undefined) return false; const xa = Math.abs(q - s); return Math.min(xa, dai.at(-1) - xa) > DOC; })) continue;
+    if (![[1, 0], [0, 1], [1, 1], [1, -1]].some(([a, b]) => { const q = o.get(`${x + a},${z + b}`); if (q === undefined) return false; const xa = Math.abs(q - s); return Math.min(xa, dai.at(-1) - xa) > (noi.some((v) => Math.hypot(v.x - x, v.z - z) < 20) ? 3 : DOC); })) continue;
     if (dac(x, z) || ra.some((v) => Math.hypot(v.x - x, v.z - z) < R)) continue;
     ra.push({ id: `DA-CHAN-${ra.length + 1}`, nhom: 'bo_dac', kind: 'Asteroid', shape: 'circle', x, z, r: R, h: 1.6 });
   }
   return ra;
 }
 
-export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-a.json'), T = doc('ban-giao/art/map-dang-a-ten.json')) {
-  const ten = (v) => { const t = T.find((o) => o.ten === v); if (!t) throw new Error(`map-dang-a-ten.json thiếu tên ${v}`); return { NameEn: t.ten_en, Note: t.mo_ta }; };
+// Cổ ngách: chỗ hẹp nhất quanh miệng, và dãy vật bịt khi ngách đóng. Dãy này kéo ra hết dải bay tự do hai bên cổ,
+// không thì người chơi vòng ra ngoài viền rồi luồn vào sau lưng chỗ bịt.
+function coNgach(vien, lo, m, sau) {
+  const trongMap = (x, z) => trongVien(vien, x, z) && !lo.some((l) => trongVien(l, x, z));
+  const BUOC = 0.25;
+  let best = null;
+  const goc = Math.atan2(m.Direction[1], m.Direction[0]);
+  for (let k = 0; k <= sau; k++) for (let lech = -50; lech <= 50; lech += 10) {
+    const a = goc + (lech * Math.PI) / 180;
+    const [x, z, nx, nz] = [m.Center[0] + m.Direction[0] * k, m.Center[1] + m.Direction[1] * k, -Math.sin(a), Math.cos(a)];
+    if (!trongMap(x, z)) continue;
+    const toi = (dau) => { let v = 0; while (v < (best?.rong ?? 18) && trongMap(x + nx * dau * v, z + nz * dau * v)) v += BUOC; return v; };
+    const [p, q] = [toi(1), toi(-1)];
+    if (p + q < (best?.rong ?? 18)) best = { rong: p + q, x: x + (nx * (p - q)) / 2, z: z + (nz * (p - q)) / 2, nx, nz };
+  }
+  if (!best) throw new Error(`Không tìm được cổ ngách ở ${m.Center}`);
+  const { rong, x, z, nx, nz } = best;
+  const bit = [];
+  const dat = (v) => bit.push([tron(x + nx * v), tron(z + nz * v)]);
+  dat(0);
+  for (const dau of [1, -1]) {
+    for (let v = 2; v <= rong / 2 + BAY_LO + 2; v += 2) {
+      const [px, pz] = [x + nx * dau * v, z + nz * dau * v];
+      if (v > rong / 2 + 1 && (trongMap(px, pz) || lo.some((l) => trongVien(l, px, pz)))) break; // chạm nhánh khác hay khoảng đặc
+      dat(dau * v);
+    }
+  }
+  return { Center: [tron(x), tron(z)], Width: tron(rong), Plugs: bit };
+}
+
+export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-a.json')) {
   const vien = D.vien.ngoai.map((p) => [...p]);
   const tay = vien.findIndex((p) => p[0] === 0 && p[1] === D.moc.recovery_corridor.y[1] - 2);
   if (tay < 0) throw new Error('Viền không có đỉnh (0, 70) ở mép Recovery Corridor');
@@ -107,7 +148,8 @@ export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-
   const than = vat.find((v) => v.id === 'SONG-TAU-001');
   vat = vat.filter((v) => v !== than).concat(khoetThan(than, bung));
   const dac = (x, z) => vat.some((s) => contactWith(s, x, z, 0.05));
-  const them = [...D.vien.lo.flatMap((lo, i) => chenBo(lo, dac, `CHEN-${i + 1}`)), ...daChan(vien, dac)].map((v) => ({ ...v, coDinh: true }));
+  const noi = D.vien.lo.flatMap((lo, i) => noiVien(vien, lo, `NOI-${i + 1}`));
+  const them = [...D.vien.lo.flatMap((lo, i) => chenBo(lo, dac, `CHEN-${i + 1}`)), ...noi, ...daChan(vien, dac, noi)].map((v) => ({ ...v, coDinh: true }));
   vat = vat.concat(them);
 
   // Đá đổi mỗi chuyến nằm trong phòng ngách mà chừa khe dưới 3 u với vật khác thì bỏ, để ngách không bị bịt.
@@ -117,19 +159,25 @@ export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-
     if (vat.some((o) => o !== v && contactWith(o, v.x, v.z, v.r + 3))) vat = vat.filter((o) => o !== v);
   }
 
+  // Thuộc cụm mốc, ngách hay Ember Mooring thì đứng yên ở mọi chuyến. null: phần của map ví dụ, đổi mỗi chuyến.
+  const phamVi = (v) => { const n = v.ngach ?? /^ngach-(\d+)$/.exec(v.cum ?? '')?.[1]; return n ? `NG-${n}` : v.cum ?? null; };
   const solid = (v) => ({
     ObstacleID: v.id, Group: v.nhom, Kind: v.kind, Shape: v.shape === 'circle' ? 'Circle' : 'Box', Center: [tron(v.x), tron(v.z)],
     ...(v.shape === 'circle' ? { Radius: v.r } : { Size: [tron(v.w), tron(v.d)], RotationDeg: tron(v.rotDeg) }), Height: v.h,
   });
-  return {
+  const M = {
     Note: 'Sinh bằng tools/dung-map-dang-a.mjs, đừng sửa tay. Hình dáng LOCKED (Lead 2026-12-24), mọi số PROPOSED. Trục như greybox-map.json: [x, z].',
     Outline: vien, Holes: D.vien.lo,
     DepthAreas: Object.fromEntries(Object.entries(D.ranh_khu.vien_khu).map(([k, v]) => [KHU[k], v])),
-    Areas: D.vung.map((v) => ({ Name: v.ten, ...ten(v.ten), DepthTag: KHU[v.khu], LabelPosition: v.nhan })),
+    Areas: D.vung.map((v) => ({ Name: v.ten, DepthTag: KHU[v.khu], LabelPosition: v.nhan })),
     Corridor: { Min: [-HANH_LANG, D.moc.recovery_corridor.y[0]], Max: [0, D.moc.recovery_corridor.y[1]] },
-    Grid: { Columns: L.cot, Rows: L.hang, OriginZ: L.y0, Cells: L.o.map((o) => ({ GridPosition: o.o, DepthTag: o.khu, Kind: o.loai, Pocket: o.ngach ?? null })) },
+    Grid: { Columns: L.cot, Rows: L.hang, OriginZ: L.y0, Cells: L.o.map((o) => ({ GridPosition: o.o, DepthTag: o.khu, Kind: o.loai, Pocket: o.ngach ?? null, ...(o.loai === 'tay' && { Points: o.mau }) })) },
+    // Chỗ luôn để trống: hai đường bay chính và bốn hẻm.
+    MainRoutes: [...D.duong_bay.map((b) => b.diem), ...D.hem.map((h) => h.duong)],
+    ClearZones: [{ Min: [D.moc.loi_vao_cinder.long_thoang.x[0], D.moc.loi_vao_cinder.long_thoang.y[0]], Max: [D.moc.loi_vao_cinder.long_thoang.x[1], D.moc.loi_vao_cinder.long_thoang.y[1]] }],
+    Clusters: D.cum_moc.map((c) => ({ ClusterID: c.ma, Origin: c.o_luoi.slice(0, 2) })),
     Pockets: D.ngach.map((n) => ({
-      PocketID: `NG-${n.so}`, Name: n.ten, ...ten(n.ten), DepthTag: KHU[n.khu], Reward: n.thuong,
+      PocketID: `NG-${n.so}`, Name: n.ten, DepthTag: KHU[n.khu], Reward: n.thuong,
       // Direction: hướng bay vào. Ngách thường có một miệng, Bụng Tàu có hai.
       Mouths: (n.phong ? n.mieng.slice(0, 1) : n.mieng).map((m, i) => {
         const den = n.phong ? n.mieng[1] ?? n.phong[0] : n.mieng[1 - i];
@@ -142,19 +190,28 @@ export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-
     Solids: vat.filter((v) => v.coDinh).map(solid),
     Example: {
       Solids: vat.filter((v) => !v.coDinh).map(solid),
-      Hazards: D.hazard.map((h) => ({ HazardPlacementID: h.ma, HazardProfileID: h.loai, Start: h.tu, End: h.toi })),
-      Nodes: D.tai_nguyen.map((t) => ({ NodeID: t.ma, ContentID: t.loai, Position: [t.x, t.y] })),
+      Hazards: D.hazard.map((h) => ({ HazardPlacementID: h.ma, HazardProfileID: h.loai, Start: h.tu, End: h.toi, Scope: phamVi(h) })),
+      Nodes: D.tai_nguyen.map((t) => ({ NodeID: t.ma, ContentID: t.loai, Position: [t.x, t.y], Scope: phamVi(t) })),
       Beacons: D.beacon.map((b) => ({ BeaconID: b.ma, Position: [b.x, b.y] })),
-      Caches: D.oxygen_cache.map((c) => ({ CacheID: c.ma, Position: [c.x, c.y] })),
+      Caches: D.oxygen_cache.map((c) => ({ CacheID: c.ma, Position: [c.x, c.y], Scope: phamVi(c) })),
     },
   };
+  for (const p of M.Pockets) if (p.Rooms.length) {
+    const n = D.ngach.find((o) => `NG-${o.so}` === p.PocketID);
+    const [m1, m2] = [n.mieng[0], n.mieng[1] ?? n.phong[0]];
+    p.Neck = coNgach(vien, D.vien.lo, p.Mouths[0], Math.hypot(m2.x - m1.x, m2.y - m1.y));
+  }
+  // Lối tới từng ngách, phòng xa và vùng: đường ngắn nhất trên map chỉ có vật cố định. Bộ ghép giữ trống các lối này.
+  const B = doc('ban-giao/greybox-web/greybox-map.json').MapBounds;
+  const duong = doDuong(M, M.Solids.map(vaCham), B, { banKinh: 2, xaNgoai: 0.01 });
+  M.SideRoutes = [...M.Pockets.map((p) => p.Rooms[0]?.Center ?? M.Belly.Hull.Center), ...M.Areas.map((a) => a.LabelPosition)].map((dich) => duong.ve(...dich));
+  return M;
 }
 
 // ---------- đo ----------
 const vaCham = (o) => (o.Shape === 'Circle' ? { id: o.ObstacleID, shape: 'circle', x: o.Center[0], z: o.Center[1], r: o.Radius }
   : { id: o.ObstacleID, shape: 'box', x: o.Center[0], z: o.Center[1], w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg });
 
-const nhoVien = new WeakMap(); // khoảng cách ra ngoài viền của từng ô, dùng lại giữa hai lần đo
 /** Quãng bay từ cửa khí trên lưới 0,5 u: chỉ trong viền, và khi được dùng cả dải ngoài viền. */
 export function doDuong(M, vat, B, { banKinh = 0.4, xaNgoai = BAY_LO } = {}) {
   const G = 0.5;
@@ -162,11 +219,7 @@ export function doDuong(M, vat, B, { banKinh = 0.4, xaNgoai = BAY_LO } = {}) {
   const [x0, z0] = [Math.floor(k.minX) - 16, Math.floor(k.minZ) - 16];
   const nx = Math.ceil((k.maxX + 12 - x0) / G);
   const nz = Math.ceil((k.maxZ + 16 - z0) / G);
-  let xaVien = nhoVien.get(M.Outline);
-  if (!xaVien) {
-    nhoVien.set(M.Outline, xaVien = new Float32Array(nx * nz));
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = x0 + i * G; const z = z0 + j * G; xaVien[j * nx + i] = trongVien(M.Outline, x, z) ? 0 : ganVien(M.Outline, x, z).d; }
-  }
+  const xaVien = luoiCachVien(M.Outline, { minX: x0 - G / 2, minZ: z0 - G / 2, nx, nz, o: G });
   const trong = new Uint8Array(nx * nz).fill(1);
   const hull = { shape: 'box', x: (B.StationHull.Min[0] + B.StationHull.Max[0]) / 2, z: (B.StationHull.Min[1] + B.StationHull.Max[1]) / 2, w: B.StationHull.Max[0] - B.StationHull.Min[0], d: B.StationHull.Max[1] - B.StationHull.Min[1], rotDeg: 0 };
   const ran = { shape: 'box', x: (B.Shatterline.Min[0] + B.Shatterline.Max[0]) / 2, z: (B.Shatterline.Min[1] + B.Shatterline.Max[1]) / 2, w: B.Shatterline.Max[0] - B.Shatterline.Min[0], d: B.Shatterline.Max[1] - B.Shatterline.Min[1], rotDeg: 0 };
@@ -203,7 +256,23 @@ export function doDuong(M, vat, B, { banKinh = 0.4, xaNgoai = BAY_LO } = {}) {
     for (let a = -n; a <= n; a++) for (let c = -n; c <= n; c++) m = Math.min(m, d[(j + c) * nx + i + a] ?? Infinity);
     return m;
   };
-  return { x0, z0, nx, nz, G, xaVien, trong, trongVien: lan(0.01), caNgoai: lan(xaNgoai), tai };
+  const trongMap = lan(0.01);
+  // Đi ngược về cửa khí, lấy một điểm mỗi 4 u.
+  const ve = (x, z) => {
+    let q = null;
+    const [ci, cj] = [Math.round((x - x0) / G), Math.round((z - z0) / G)];
+    for (let r = 0; r <= 12 && q === null; r++) for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) { const p = (cj + c) * nx + ci + a; if (trongMap[p] < (q === null ? Infinity : trongMap[q])) q = p; }
+    if (q === null) throw new Error(`Không có lối rộng ${banKinh * 2} u tới ${x}, ${z}`);
+    const ra = [];
+    for (let k = 0; trongMap[q] > 1; k++) {
+      if (k % 8 === 0) ra.push([x0 + (q % nx) * G, z0 + Math.floor(q / nx) * G]);
+      let b = q;
+      for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) if (trongMap[q + c * nx + a] < trongMap[b]) b = q + c * nx + a;
+      q = b;
+    }
+    return ra;
+  };
+  return { x0, z0, nx, nz, G, xaVien, trong, trongVien: trongMap, caNgoai: lan(xaNgoai), tai, ve };
 }
 
 export function kiemHinh(M, lo, B) {

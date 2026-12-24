@@ -413,7 +413,7 @@ Ca quầy bị nghẽn: 3 tàu bỏ đi sau khi hàng đã chế xong thì 3 ch�
 
 - G35 (LOCKED D-TRADE-05, 18, MVP): mỗi đơn có một đồng hồ kiên nhẫn, chạy từ lúc đặt tới lúc nhận hàng. Dịch vụ trước giao không làm đồng hồ dừng.
 - G36 (LOCKED D-TRADE-18, MVP): giao hàng xong thì đồng hồ đơn tắt. Nếu tàu nhờ dịch vụ sau giao thì dịch vụ có đồng hồ riêng. Dịch vụ sau giao hỏng không lấy lại tiền hàng.
-- G37 (REFERENCE R05, MVP): thanh kiên nhẫn có ba mức nhìn là thường, cảnh báo, nguy cấp. Thử 45 giây cho mọi tàu, lệch 15% giữa các tàu (PROPOSED). Hai ngưỡng đổi mức nhìn: TBD-23. Mốc cũ 60, 45, 30 giây theo từng loại tàu không dùng ở chương 1.
+- G37 (REFERENCE R05, MVP): thanh kiên nhẫn có ba mức nhìn là thường, cảnh báo, nguy cấp. Thử 45 giây cho mọi tàu, lệch 15% giữa các tàu (PROPOSED). Hai ngưỡng đổi mức nhìn: còn 50% là cảnh báo, còn 25% là nguy cấp (PROPOSED, TBD-23), cùng mốc với Oxy để người chơi chỉ học một lần. Mốc cũ 60, 45, 30 giây theo từng loại tàu không dùng ở chương 1.
 - G38 (LOCKED D-TRADE-31, MVP): hết kiên nhẫn trước khi nhận hàng thì đơn thất bại. Tàu rời, suất được trả lại, RP giảm lúc kết toán. Không mất Tally, không mất thành phẩm.
 
 ### B9. Bảy hoạt động
@@ -635,7 +635,8 @@ Các bước người chơi học: đọc cảnh báo mất nguyên liệu, mở
 ### B13. Bố cục cảng
 
 - G53 (LOCKED D-TRADE-22, MVP): 3 dock xếp chữ U, đối diện Fabricator và khu bảo trì, lối đi chung ở giữa.
-- G54 (LOCKED P-GDM-04, MVP): trục từ Fabricator tới dock chạy ngang màn, theo lời Lead 2026-12-20 "Ngang màn như UI-40". Trên camera isometric đó là hướng (+X, -Z).
+- G54 (LOCKED P-GDM-04, MVP): phòng cảng đặt xoay chéo như mọi phòng khác, Lead 2026-12-24 "Xoay chéo đi nhé", thay "Ngang màn như UI-40" ngày 2026-12-20. Trục từ Fabricator tới dock chính chạy theo +X, tức chéo lên phải trên màn. Sàn 13 x 8 u (PROPOSED) để cả cảng vừa một màn, công thức ở `ky-thuat.md` luật 43.
+- G54b (PROPOSED, MVP): Fabricator, ba ô quầy, ô cất, bình làm mát và khay chất thải chặn người. Khối va chạm nhỏ hơn hình 0,1 u mỗi bên, ba ô quầy gộp một khối. Đi chéo vào thì trượt dọc cạnh, không khựng. Lối đi quanh máy và quầy rộng ít nhất bằng bề ngang người (0,8 u) cộng 0,5 u. Người vẫn đi xuyên qua nhau (T5). Bot trên bản web giao 142/143 đơn ở cả hai cách, chưa thử với người thật.
 - G55 (REFERENCE R05 mục 07, MVP): cả cảng nằm trong một khung camera nếu được. Dịch vụ làm ngay tại dock. Thiết bị bảo trì sát Fabricator. Không đặt vật cản chỉ để kéo dài đường đi.
 - G56 (TBD-20, TBD-24, MVP): khoảng cách, bề rộng lối đi, vị trí tương tác chưa có số, đo bằng greybox.
 
@@ -666,7 +667,7 @@ flowchart LR
 
 | Điều greybox phải trả lời | Vì sao |
 |---|---|
-| Cảng có vừa một khung ở mức zoom gần nhất không. Khung nhìn mặt phẳng là 17,8 u ngang màn và 14,1 u dọc màn (REFERENCE, `ky-thuat.md` phần camera) | Người chơi phải thấy cả 3 dock và máy cùng lúc |
+| Cảng có vừa một khung ở mức zoom gần nhất không. Khung nhìn mặt phẳng ở size 6,5 là 23,1 u ngang màn và 18,4 u dọc màn (PROTOTYPE, `ky-thuat.md` phần camera) | Người chơi phải thấy cả 3 dock và máy cùng lúc |
 | Tàu ở dock 3 nằm phía gần camera có che lối đi không | Vật gần camera vẽ đè lên vật xa. Tàu dock 3 cần nằm thấp hơn mép sàn, hạ thân tàu hoặc mờ đi khi che người chơi |
 | Quãng từ quầy tới dock 1, 2, 3 chênh nhau bao nhiêu | Dock 2 xa nhất thì tàu ở đó khó phục vụ hơn, chênh nhiều quá thành bất công |
 | Hai người đi ngược chiều có đọc được nhau không khi không va chạm | Co-op |
@@ -1194,3 +1195,6 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-23 | Đợt 14: viết lại cả file theo gói bàn giao 22/12 (GD-SRC-01). Bỏ kiện, thùng, đóng kiện, danh mục bán, độ gọi, món mê và hệ số giá theo tàu, bảng tàu, đơn đặt trước, bơm khí, chế qua đêm, kho cấp 2, xưởng cấp 2, điều kiện Hạng cảng cho hàng Driftlife và cho linh kiện động cơ, người vớt tỉnh hôm sau. Thêm Fabricator chế theo đơn, cam kết nguyên liệu, 1 đơn 1 sản phẩm, 7 hoạt động mở dần, dịch vụ trước và sau giao, Current Rank và Highest Rank, cảng 3 dock chữ U, trạm cụm module. Thuyền viên thuê, khoang sinh quyển, bến mở rộng, sự cố để ở Phần C. Gỡ HC06, HC07, HC08, HC11 vì sản phẩm Driftlife nay theo loài. Đánh số luật lại: T, G, S. Kết quả sim cũ hết hiệu lực, chưa có sim mới | Brief đợt 14, sổ quyết định D-ST, D-TRADE, D-C1, D-ECO | gd-quan |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | T43: ghi rõ buồng của Ingrid và Linh ở khu hồi sức, tách khỏi luật người chơi vào sau | Concept Ember cuối chương 1, GDM quyết | GDM |
+| 2026-12-24 | Camera size 6,5 (Lead chốt): khung nhìn cảng 23,1 x 18,4 u. Đoạn ô quầy 1 tới cửa neo 3 14,03 u ra 1166 px, lề khoảng 377 px mỗi bên, thay số 1515 px và lề 202 px của hàng lịch sử 2026-12-20 | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | G54: cảng xoay chéo, trục máy tới dock theo +X thay ngang màn. Sàn 13 x 8 u | Lead xem hình so hai hướng, chốt "Xoay chéo đi nhé" | GDM |
+| 2026-12-24 | Thêm G54b: máy và quầy ở cảng chặn người | Bản web đi xuyên đồ đặc nhìn sai, bot đo không đổi số đơn | GDM |

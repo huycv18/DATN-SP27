@@ -1,7 +1,32 @@
 // Đường viền gấp khúc của map có hình dáng (map.md 2.14). vien: mảng [x, z], điểm cuối nối về điểm đầu.
 
+// Viền dài thì chia cạnh theo dải cao 4 u, mỗi lần dò chỉ xét cạnh cùng dải. Kết quả y hệt dò hết. Mảng viền không sửa tại chỗ sau khi dựng.
+const DAI = 4;
+const chiaDai = new WeakMap();
+function canhCungDai(vien, z) {
+  let o = chiaDai.get(vien);
+  if (!o) {
+    o = new Map();
+    for (let i = 0, j = vien.length - 1; i < vien.length; j = i++) {
+      const [a, b] = [vien[i][1], vien[j][1]];
+      for (let k = Math.floor(Math.min(a, b) / DAI); k <= Math.floor(Math.max(a, b) / DAI); k++) { if (!o.has(k)) o.set(k, []); o.get(k).push(vien[i], vien[j]); }
+    }
+    chiaDai.set(vien, o);
+  }
+  return o.get(Math.floor(z / DAI)) ?? [];
+}
+
 export function trongVien(vien, x, z) {
   let trong = false;
+  if (vien.length > 40) {
+    const ds = canhCungDai(vien, z);
+    for (let i = 0; i < ds.length; i += 2) {
+      const [ax, az] = ds[i];
+      const [bx, bz] = ds[i + 1];
+      if ((az > z) !== (bz > z) && x < ((bx - ax) * (z - az)) / (bz - az) + ax) trong = !trong;
+    }
+    return trong;
+  }
   for (let i = 0, j = vien.length - 1; i < vien.length; j = i++) {
     const [ax, az] = vien[i];
     const [bx, bz] = vien[j];
@@ -43,8 +68,8 @@ export function khuTai(map, x, z) {
   return (map?.zones ?? []).find((o) => x >= o.minX && x < o.maxX && z >= (o.minZ ?? -Infinity) && z < (o.maxZ ?? Infinity)) ?? null;
 }
 
-/** Lưới 0/1 cỡ nx x nz, 1 là ô có tâm cách viền ra ngoài quá xa. Dò hàng rồi loang khoảng cách hai lượt, đủ nhanh để dựng lúc đang chơi. */
-export function luoiNgoaiVien(vien, { minX, minZ, nx, nz, o }, xa = 0) {
+/** Lưới nx x nz: tâm mỗi ô cách viền ra ngoài bao xa, 0 khi ở trong. Dò hàng rồi loang hai lượt nên sai vài phần trăm, đổi lại đủ nhanh lúc đang chơi. */
+export function luoiCachVien(vien, { minX, minZ, nx, nz, o }) {
   const d = new Float32Array(nx * nz).fill(Infinity);
   for (let j = 0; j < nz; j++) {
     const z = minZ + (j + 0.5) * o;
@@ -66,5 +91,8 @@ export function luoiNgoaiVien(vien, { minX, minZ, nx, nz, o }, xa = 0) {
   };
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const q = j * nx + i; if (d[q]) { nho(q, i, j, -1, 0); nho(q, i, j, 0, -1); nho(q, i, j, -1, -1); nho(q, i, j, 1, -1); } }
   for (let j = nz - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) { const q = j * nx + i; if (d[q]) { nho(q, i, j, 1, 0); nho(q, i, j, 0, 1); nho(q, i, j, 1, 1); nho(q, i, j, -1, 1); } }
-  return Uint8Array.from(d, (v) => (v > xa ? 1 : 0));
+  return d;
 }
+
+/** Lưới 0/1: 1 là ô cách viền ra ngoài quá xa. */
+export const luoiNgoaiVien = (vien, luoi, xa = 0) => Uint8Array.from(luoiCachVien(vien, luoi), (v) => (v > xa ? 1 : 0));

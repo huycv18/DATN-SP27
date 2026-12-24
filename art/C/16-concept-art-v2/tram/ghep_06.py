@@ -7,8 +7,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 C = Path(__file__).resolve().parent; sys.path.insert(0, str(C.parent / "cinder-trong"))
 import khung_cang as kc                                                              # noqa: E402
 from ember_hinh import DOCK, MAY                                                      # noqa: E402
-from ghep_c2 import tach, them_hat                                                    # noqa: E402
+from ghep_c2 import them_hat                                                          # noqa: E402
 from ghep_c6_v2 import MO, NAVY, TRANG, font                                          # noqa: E402
+sys.path.insert(0, str(C.parent)); from nguoi_moi import CAO, tram as nguoi           # noqa: E402
 
 U, TROI, K = 108, (33, 32, 72), 1920 / 1672
 P = lambda s, t, z=0: (kc.OX + s * U, kc.OY - (t + z) * .7071 * U)
@@ -51,11 +52,6 @@ def do_khoi():
     than = Image.new("L", o.size); ImageDraw.Draw(than).polygon([(p[0] * K, p[1] * K) for p in ((1297, 668), (1320, 643), (1467, 643), (1490, 668), (1490, 882), (1297, 882))], fill=255); than = ImageChops.lighter(than, khoi); ph.paste(o, (dx, dy), than); return ph
 
 
-def nguoi(i, cao):
-    """Việt (0), Niamh (1) mặc đồ trong trạm, nhìn xiên 45 độ."""
-    v = tach(C / "gen/nguoi-tram-a-1.png", khe=60); n = v.width // 2; v = v.crop((i * n, 0, (i + 1) * n, v.height)); v = v.crop(v.getchannel("A").point(lambda q: 255 * (q > 128)).getbbox()); f = cao / v.height; return v.resize((round(v.width * f), cao), Image.LANCZOS)
-
-
 def dang(ten):
     """Bóng đen một máy theo khung khối."""
     q = kc.Ve(nen=(255, 0, 255)); {"Van làm mát": kc.van, "Fabricator": kc.fab, "Máy nén": kc.nen}[ten](q, *MAY[ten][:2]); a = np.any(np.asarray(q.im) != (255, 0, 255), 2); return Image.fromarray((a * 255).astype("uint8")).resize((1920, 1080), Image.LANCZOS)
@@ -71,7 +67,7 @@ def nhan(d, x, y, ten, phu, diem=(), mau=TRANG):
 def ghep():
     to = Image.new("RGB", (2560, 1600), TROI); X0, Y0 = 0, 104; ph = to_lon("06-cang-a")
     for i, (s, t) in enumerate(((21.6, -1.6), (20.7, -2.35))):
-        n = nguoi(i, (108, 86)[i]); u, v = map(round, P(s, t)); m = Image.new("L", ph.size); ImageDraw.Draw(m).ellipse((u - 34, v - 17, u + 34, v + 11), fill=120); ph.paste((40, 34, 76), mask=m.filter(ImageFilter.GaussianBlur(4))); ph.paste(n, (u - n.width // 2, v + 6 - n.height), n)
+        n = nguoi(i, (U, round(U * CAO["niamh"]))[i]); u, v = map(round, P(s, t)); m = Image.new("L", ph.size); ImageDraw.Draw(m).ellipse((u - 34, v - 17, u + 34, v + 11), fill=120); ph.paste((40, 34, 76), mask=m.filter(ImageFilter.GaussianBlur(4))); ph.paste(n, (u - n.width // 2, v + 6 - n.height), n)
     m = Image.new("L", ph.size); ImageDraw.Draw(m).rectangle((10, 0, 1900, 1050), fill=255); to.paste(ph, (X0, Y0), m.filter(ImageFilter.GaussianBlur(8))); d = ImageDraw.Draw(to); q = lambda *p: tuple(a + b for a, b in zip(P(*p), (X0, Y0)))
     d.text((40, 20), "KH07. Phòng Cảng sau khi sửa", font=font(40), fill=TRANG); d.text((680, 36), "13,7 x 8 u. Ba dock chữ U quay về phía máy. Mọi hình ở cỡ thật, 108 px mỗi u, trừ cụm tô đen thu nhỏ", font=font(22, False), fill=MO); d.text((2520, 34), "Ảnh AI, concept, GDM duyệt 2026-12-24", font=font(22, False), fill=MO, anchor="ra")
     s, t = MAY["Van làm mát"][:2]; nhan(d, 40, 140, "Van làm mát", "Ống đứng, tay quay tròn", [q(s - .55, t, 1.5)])
@@ -80,7 +76,7 @@ def ghep():
     s, t = MAY["Quầy"][:2]; nhan(d, 512, 1022, "Quầy ba chỗ", "Mỗi chỗ một món thành phẩm", [q(s + .2, t - 1.5, .4)])
     for n, (s, t) in DOCK.items():
         u, v = q(s - (1.2 if n == 2 else 0), t + (-1.1 if n == 1 else 1.1 if n == 3 else 0)); d.ellipse((u - 24, v - 24, u + 24, v + 24), fill=NAVY, outline=TRANG, width=3); d.text((u, v - 1), str(n), font=font(28), fill=TRANG, anchor="mm")
-    nhan(d, 1420, 980, "Việt 108 px, Niamh 86 px", "Đồ trong trạm, nhìn xiên 45 độ", [q(21.6, -1.75, .3)], CAM)
+    nhan(d, 1420, 980, "Việt 108 px, Niamh 102 px", "Đồ trong trạm, góc 3/4", [q(21.6, -1.75, .3)], CAM)
     # ô nhỏ: cắt 1:1 từ ảnh sáu ô
     o, _ = sau_o()
     def khung(x, y, w, h, t): d.rectangle((x, y, x + w, y + h), outline=(120, 116, 168), width=2); d.text((x + 16, y + 10), t, font=font(24), fill=TRANG)

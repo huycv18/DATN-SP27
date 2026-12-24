@@ -13,11 +13,12 @@ KINH = [(206, 455), (232, 418), (440, 270), (480, 252), (530, 246), (600, 268), 
 BANG = [(486, 262), (530, 226), (612, 278), (612, 292), (578, 320), (488, 270)]            # bảng nhịp tim nằm trên kính
 
 
-def linh(im):
+def linh(im, lech=0):
+    """lech: px ngang trên tờ dáng nằm. 0 là Linh, -817 là Ingrid (cùng một dáng, buồng thứ nhất)."""
     a = np.asarray(im).astype(float); r, g, b = np.moveaxis(a, 2, 0)
     # Linh: ba điểm chân, đầu, vai phải trên tờ dáng nằm về ba điểm tương ứng trong lòng kính
     ng = Image.open(C.parent / "nguoi/nam-buong-ingrid-linh.png").convert("RGB")
-    tu = np.array([(1240, 745), (1452, 440), (1240 + 150, 745 + 40)], float); toi = np.array([(280, 484), (496, 331), (280 + 100, 484 + 71)], float)
+    tu = np.array([(1240, 745), (1452, 440), (1240 + 150, 745 + 40)], float) + (lech, 0); toi = np.array([(280, 484), (496, 331), (280 + 100, 484 + 71)], float)
     A = np.linalg.solve(np.c_[toi, np.ones(3)], tu).T.ravel(); w = np.asarray(ng.transform(im.size, Image.AFFINE, tuple(A), Image.BICUBIC)).astype(float)
     m = Image.new("L", im.size); d = ImageDraw.Draw(m); d.polygon(KINH, fill=255); d.polygon(BANG, fill=0); m = np.asarray(m.filter(ImageFilter.GaussianBlur(2))) / 255
     # sương: chỗ sáng của kính cũ đè lên người
@@ -31,8 +32,8 @@ def buong(ten, U):
     im = Image.open(C / "gen/c3-buong-v2-a-1.png").convert("RGB"); nen = im.copy()
     for p in ((5, 5), (836, 470)): ImageDraw.floodfill(nen, p, (255, 0, 255), thresh=42)
     m = Image.fromarray((np.any(np.asarray(nen) != (255, 0, 255), 2) * 255).astype("uint8")).filter(ImageFilter.MedianFilter(5))
-    if ten == "linh": im = linh(im)
-    x, y = CHAN[ten]; o = (x - 320, 130, x + 340, 780); q = im.crop(o).convert("RGBA"); q.putalpha(m.crop(o)); f = U / PXU
+    if ten != "tat": im = linh(im, -817 if ten == "ingrid" else 0)
+    x, y = CHAN["tat" if ten == "tat" else "linh"]; o = (x - 320, 130, x + 340, 780); q = im.crop(o).convert("RGBA"); q.putalpha(m.crop(o)); f = U / PXU
     return q.resize((round(q.width * f), round(q.height * f)), Image.LANCZOS), ((x - o[0]) * f, (y - o[1]) * f)
 
 

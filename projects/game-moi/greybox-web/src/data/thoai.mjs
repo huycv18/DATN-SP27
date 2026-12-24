@@ -2,7 +2,12 @@
 // Không tự viết thêm. Câu mới của gd-story đang là PROPOSED.
 export const THE_CHUONG_1 = 'Chương 1: Tỉnh dậy'; // hud.chapter.1, hiện sau cảnh tỉnh dậy
 
-const c = (ma, ten, cau) => ({ ma, ten, cau });
+// Nét mặt của chân dung theo câu, tên theo khai-bao-chan-dung.json. Câu không ghi thì để mặt thường.
+const MAT = {
+  VO_ING_01: 'met', VO_ING_06: 'tap_trung', VO_ING_07: 'buc', VO_ING_04: 'vui',
+  VO_LIN_04: 'boi_roi', VO_LIN_05: 'lo', VO_LIN_06: 'lich_su', VO_LIN_07: 'lich_su', VO_LIN_08: 'lich_su',
+};
+const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.
 export const CANH = {
   'UI-05': [

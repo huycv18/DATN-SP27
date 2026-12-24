@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { test, cho, assert, gan, khoaNgauNhien, napNeuCo } from './khung.mjs';
 
+import { napDev } from '../src/data/dev.mjs';
+napDev('?dev=1'); // công cụ thử chỉ hiện ở chế độ thử
+
 const CAN = ['params', 'map', 'hazard', 'player', 'metrics'];
 const thieu = [];
 for (const ten of CAN) if (!await napNeuCo(`src/${ten}/index.mjs`)) thieu.push(ten);
@@ -118,7 +121,7 @@ if (thieu.length) {
     dom.phim('Escape');
     assert.equal(t.trang.bang, false);
     dom.phim('KeyM');
-    assert.match(chu(), /WORLD MAP/);
+    assert.match(chu(), /Ember Anchorage/);
     dom.phim('KeyM');
     dom.phim('KeyH');
     assert.equal(ctx.debug.paused, true);

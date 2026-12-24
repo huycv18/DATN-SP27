@@ -1,4 +1,5 @@
 """Hai tờ 1920x1080: to-trang-bi (món + Việt cầm đúng cỡ) và to-kiem (tô đen, icon 96/48). python -I ghep.py"""
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -6,7 +7,6 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
 
 H = Path(__file__).resolve().parent
-VIET = H.parents[1] / "05-nhan-vat" / "style-citizen-sleeper" / "viet-ngoai-d5-mau.png"
 NEN, KEM, MUC, MO, NAVY = "#E4E2DE", "#F3EFE6", "#24304F", "#5E6786", "#24304F"
 # tên file, tên, công dụng, cạnh dài theo chiều cao Việt (đề xuất), điểm tay cầm trên PNG (x, y)
 MON = [
@@ -33,20 +33,20 @@ def vua(im, n, m=None):
 
 
 def viet():
-    """Tách nền xám phẳng: vùng gần màu nền mà chạm mép hoặc đủ lớn (khe giữa tay và thân). Trả cả lớp găng phải."""
-    a = np.array(Image.open(VIET).convert("RGBA"))
-    gan = np.abs(a[..., :3].astype(int) - a[4, 4, :3].astype(int)).max(-1) <= 7
-    nhan, n = ndimage.label(gan)
-    co = np.bincount(nhan.ravel())
-    mep = set(np.unique(np.r_[nhan[0], nhan[-1], nhan[:, 0], nhan[:, -1]]))
-    bo = [i for i in range(1, n + 1) if i in mep or co[i] > 600]
-    a[..., 3][np.isin(nhan, bo)] = 0
-    gang = np.zeros_like(a)
-    o = a[835:968, 700:795]
-    xanh = (o[..., 2].astype(int) - o[..., 0] > 15) & (o[..., 3] > 0) | (o[..., :3].max(-1) < 90) & (o[..., 3] > 0)
-    gang[835:968, 700:795][ndimage.binary_closing(xanh, iterations=2)] = o[ndimage.binary_closing(xanh, iterations=2)]
-    hop = Image.fromarray(a).getbbox(alpha_only=True)
-    return Image.fromarray(a).crop(hop), Image.fromarray(gang).crop(hop), hop
+    """Việt mặc đồ ngoài không gian bản mới (ART-64), góc 3/4. Trả thân, lớp găng bên phải ảnh để đè lên tay cầm, và điểm nắm."""
+    sys.path.insert(0, str(H.parents[1] / "17-demo-web"))
+    import nguoi_eva
+    than = nguoi_eva.dung("viet")
+    a = np.array(than)
+    # shortcut: hộp găng đo trên viet-ngoai-xoay3-1.png, đổi hình nguồn thì đo lại
+    x0, y0, x1, y1 = 281, 378, 340, 498
+    o = a[y0:y1, x0:x1]
+    toi = ndimage.binary_opening((o[..., 3] > 0) & (o[..., 0] < 120), iterations=1)
+    n, _ = ndimage.label(toi)
+    toi = ndimage.binary_fill_holes(n == np.bincount(n.ravel())[1:].argmax() + 1)
+    g = np.zeros_like(a)
+    g[y0:y1, x0:x1][toi] = o[toi]
+    return than, Image.fromarray(g), (311, 446)
 
 
 def cam(than, gang, ten, co, diem, cao):
@@ -59,7 +59,7 @@ def cam(than, gang, ten, co, diem, cao):
     if ten != "bo_kich_nguon":
         m, x = ImageOps.mirror(m), 1 - x
     m = m.resize((canh, canh), Image.LANCZOS)
-    tay = (round((746 - HOP[0]) * k), round((905 - HOP[1]) * k))
+    tay = (round(NAM[0] * k), round(NAM[1] * k))
     goc = (tay[0] - round(x * canh), tay[1] - round(y * canh))
     o = Image.new("RGBA", (t.width + 500, cao + 200))
     o.alpha_composite(t, (0, 0))
@@ -70,7 +70,7 @@ def cam(than, gang, ten, co, diem, cao):
     return o
 
 
-than, gang, HOP = viet()
+than, gang, NAM = viet()
 def dau_to(to, tieu_de, phu):
     d = ImageDraw.Draw(to)
     d.text((32, 16), tieu_de, font=chu(32, True), fill=MUC)
@@ -80,7 +80,7 @@ def dau_to(to, tieu_de, phu):
 
 
 to = Image.new("RGBA", (1920, 1080), NEN)
-d = dau_to(to, "Trang bị", "6 trang bị MVP và Bộ kích nguồn. GDM duyệt 2026-12-24")
+d = dau_to(to, "Trang bị", "6 trang bị MVP và Bộ kích nguồn, GDM duyệt 2026-12-24. Việt đồ ngoài mới, chưa duyệt")
 RONG, CAO = 464, 492
 for i in range(8):
     x, y = 24 + (i % 4) * (RONG + 8), 82 + (i // 4) * (CAO + 8)

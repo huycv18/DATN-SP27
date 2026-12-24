@@ -1,5 +1,7 @@
 // UI-01 Menu chính.
-import { el, man, panel, nut, xacNhan } from '../bo.mjs';
+import { el, nut, xacNhan, phim } from '../bo.mjs';
+import { MO_DAU } from '../../data/chi-dan.mjs';
+import { nenTranh } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 
 export const id = 'mo-dau';
@@ -19,17 +21,23 @@ export function dung(mo, lam = {}) {
     chu: 'Thế giới mới', chinh: !co, tat: !!mo.lyDoMoi, lyDo: mo.lyDoMoi, khoa: 'moi',
     lam: co || mo.luu === 'hong' ? lam.hoiGhiDe : lam.choiMoi,
   });
-  const nuts = [
-    co && laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep, khoa: 'tiep' })),
-    moi,
-    nut({ chu: 'Bay thử', lam: lam.bayThu }),
-    nut({ chu: 'Cài đặt', lam: lam.caiDat }),
-  ];
-  const e = man({
-    ten: logo(),
-    than: [panel({ rong: 560, ten: mo.ghiChu, con: [mo.canhBao && el('div', 'ui-ly-do', mo.canhBao), ...nuts, el('div', 'ui-phu', 'Bay thử là bản đo đường bay: không kho, không lưu')] })],
-    chan: [{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }],
-  });
+  const e = el('div', 'ui-mo-dau', [
+    nenTranh('nen-mo-dau', '57% 50%'),
+    el('h1', null, logo()),
+    el('p', null, MO_DAU.gioiThieu),
+    el('div', 'nut', [
+      el('div', 'luu', mo.ghiChu),
+      mo.canhBao && el('div', 'ui-ly-do', mo.canhBao),
+      co && laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep, khoa: 'tiep' })),
+      moi,
+      mo.dev && nut({ chu: 'Bay thử', lam: lam.bayThu }),
+      nut({ chu: 'Cài đặt', lam: lam.caiDat }),
+    ]),
+    el('div', 'phim', [
+      MO_DAU.phim.map(([p, viec]) => el('div', 'ui-bang-phim', [el('span', null, p.split(', ').map((k) => phim(k))), el('span', null, viec)])),
+      el('div', 'ui-phu', MO_DAU.chan),
+    ]),
+  ]);
   if (mo.hoi) {
     e.append(xacNhan({
       ten: 'Ghi đè bản lưu cũ?',

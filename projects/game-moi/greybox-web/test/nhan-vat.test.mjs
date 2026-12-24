@@ -25,7 +25,7 @@ test('hai người, hai bộ đồ: đúng chiều cao, chân ở sàn, không s
     gan(h.max.y, m.cao, 0.04 * m.cao, `${ten} đỉnh`);
   }
   assert.equal(NGUOI.viet.cao, 1);
-  assert.equal(NGUOI.niamh.cao, 0.8);
+  assert.equal(NGUOI.niamh.cao, 0.94);
   assert.deepEqual(NHAN_VAT.map(([id, ten]) => [id, ten]), Object.entries(TEN));
 });
 
@@ -94,6 +94,49 @@ test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết qu�
   assert.equal(lan, 150, 'mỗi khung dựng một lần');
 });
 
+test('mỗi việc một dáng khác nhau, việc đọc đúng từ ctx, không đổi ctx', async () => {
+  const { createViec } = await import('../src/nhan-vat/viec.mjs');
+  const { congXung } = await import('../src/nhan-vat/dang.mjs');
+  const nghe = {};
+  const ctx = { events: { on: (ten, f) => { nghe[ten] = f; } }, player: { invulnerable: false }, cargo: { kg: 0 }, gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605'], active: 0, cooldown: 0, beam: { state: 'idle', progress: 0 }, mining: { nodeId: null } }, tow: { attachedId: null } };
+  const viec = createViec(ctx);
+  let gio = 0;
+  const chay = (giay, pl = {}) => { let v; for (let i = 0; i < Math.round(giay * 50); i++) v = viec({ ...PL(), vx: 0, vz: 0, ...pl }, gio += 0.02); return v; };
+  const dang = (v, pl = {}) => { const p = { ...PL(), vx: 0, vz: 0, ...pl }; return congXung(dangCua(p, 1, { tay: 1, haiTay: false, viec: v, id: 'viet' }), p, v, 1); };
+  const ds = { lo: dang(chay(1)) };
+  assert.ok(chay(5).dung > 5);
+  ds.cuChi = dang({ ...chay(0.02), dung: 5.8 });
+  const da = chay(0.2, { vx: 0 }); assert.equal(da.keo, false);
+  for (let v = 0; v <= 6; v += 0.4) chay(0.02, { vx: v });
+  const lay = viec({ ...PL(), vx: 6.4, vz: 0 }, gio += 0.02);
+  assert.ok(lay.gia.x > 5 && lay.dung < 0.1);
+  ds.layDa = dang(lay, { vx: 6 });
+  ds.bay = dang(chay(1, { vx: 6 }), { vx: 6 });
+  ds.phanh = dang(chay(0.1, { vx: 4 }), { vx: 4, mode: 'braking' });
+  ds.dash = dang(chay(0.1, { vx: 12 }), { vx: 12, dashing: true });
+  Object.assign(ctx.gear, { beam: { state: 'holding', progress: 0.9 } }); const tia = chay(0.1); assert.equal(tia.tia, 0.9); ds.tia = dang(tia); ctx.gear.beam.state = 'idle';
+  Object.assign(ctx.gear, { active: 1, mining: { nodeId: 'n' } }); assert.equal(chay(0.02).khoan, 'khoan'); ds.khoan = dang(chay(0.02));
+  ctx.gear.active = 2; assert.equal(chay(0.02).khoan, 'cat'); ds.cat = dang(chay(0.02)); ctx.gear.mining.nodeId = null;
+  ctx.cargo.kg = 2; ds.nhat = dang(chay(0.02));
+  ctx.tow.attachedId = 'POD'; ds.keo = dang(chay(0.5, { vx: 2 }), { vx: 2 }); ctx.tow.attachedId = null;
+  ds.recall = dang(chay(0.5, { hold: { type: 'recall' } }));
+  ds.hom = dang(chay(0.5, { hold: { type: 'node' } }));
+  ctx.c1 = { RecoilProfile: [{ RecoilProfileID: 'TOL-602', BodyTiltDeg: 16, BodyTime: 0.4 }] }; nghe['gear:shot']({ id: 'TOL-602' }); ds.stasis = dang(chay(0.02));
+  nghe['creature:hit']({ oxyLoss: 0 }); assert.ok(chay(0.02).dau > 1, 'đòn không mất Oxy thì không gập người');
+  nghe['creature:hit']({ oxyLoss: 8, pushX: -5, pushZ: 0 }); ds.dau = dang(chay(0.06)); assert.ok(ds.dau.doiX < -0.02, 'bật theo hướng bị đẩy');
+  const khop = ['nga', 'vaiP', 'vaiT', 'khuyuT', 'hongP', 'hongT', 'goiT', 'dang'];
+  const ten = Object.keys(ds);
+  for (const t of ten) assert.ok(Object.values(ds[t]).every(Number.isFinite), t);
+  for (let i = 0; i < ten.length; i++) for (let j = i + 1; j < ten.length; j++) {
+    const xa = Math.hypot(...khop.map((o) => ds[ten[i]][o] - ds[ten[j]][o]));
+    assert.ok(xa > 0.25, `${ten[i]} và ${ten[j]} giống nhau quá: ${xa.toFixed(2)}`);
+  }
+  const cang = { ...ctx, trade: { hand: null, hold: null } };
+  const vc = createViec(cang);
+  vc(PL(), 1, true); cang.trade.hand = 'CGO-101';
+  assert.ok(vc(PL(), 1.02, true).nhat > 0.9, 'ở cảng: cầm hay giao hàng thì với tay');
+});
+
 test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {
   const canhBao = console.warn;
   console.warn = () => {};
@@ -121,4 +164,45 @@ test('chọn nhân vật được lưu, giá trị lạ thì về Việt', () =>
   assert.equal(nhanVat(), 'viet');
   assert.equal(mauNguoi(), '#F26B1D');
   napCaiDat(null);
+});
+
+test('đứng yên ngoài không gian thì lơ lửng: ngả và co chân, đổi theo giờ. Giảm chuyển động thì giữ thế mà không động', async () => {
+  const yenLang = { vx: 0, vz: 0, faceX: 1, faceZ: 0 };
+  const [a, b] = [dangCua(yenLang, 1), dangCua(yenLang, 2.2)];
+  assert.ok(a.nga > 0.1 && a.goiP > 0.8 && a.dang > 0.4);
+  assert.ok(Math.abs(a.nang - b.nang) > 0.02 && Math.abs(a.huongNga - b.huongNga) > 0.1);
+  const [c, d] = [1, 2.2].map((t) => dangCua(yenLang, t, { yen: true }));
+  assert.deepEqual(c, d);
+  assert.ok(c.goiP > 0.8);
+  assert.equal(dangCua(yenLang, 1, { dung: true }).nga, 0, 'ở cảng thì đứng trên sàn');
+});
+
+test('tóc dài của Niamh chỉ có ở đồ trạm, hất ra sau chứ không cắt vào thân, trễ hơn người khi quay', () => {
+  assert.ok(!dungModel(k, 'niamh', 'ngoai').khop.toc1 && !dungModel(k, 'viet', 'tram').khop.toc1);
+  const m = dungModel(k, 'niamh', 'tram');
+  for (const [toc, gocToc] of [[-1, 0], [0, 0], [0.4, 0], [0.4, 1.5], [0.2, -3]]) {
+    datDang(m, { ...DANG_THANG, toc, gocToc });
+    m.khop.goc.updateMatrixWorld(true);
+    for (const ten of ['toc1', 'toc2']) {
+      const h = new T.Box3().setFromObject(m.khop[ten], true);
+      assert.ok(h.max.z < -0.02 * m.cao, `${ten} ${toc} ${gocToc}: ${h.max.z}`);
+    }
+  }
+  const dt = 1 / 60;
+  let d = tronDang(null, dangCua({ vx: 0, vz: 0, faceX: 1, faceZ: 0 }, 0, { dung: true }), dt);
+  for (let i = 0; i < 6; i++) d = tronDang(d, dangCua({ vx: 0, vz: 0, faceX: 0, faceZ: 1 }, 0, { dung: true }), dt);
+  assert.ok(Math.abs(d.gocToc - d.goc) > 0.3, 'tóc còn ở phía sau lúc người đã quay');
+});
+
+test('đáy vòi xả: đồ ngoài có, nằm sau lưng dưới bình, đồ trạm không có', () => {
+  for (const id of Object.keys(NGUOI)) {
+    const m = dungModel(k, id, 'ngoai');
+    datDang(m, DANG_THANG);
+    m.khop.goc.updateMatrixWorld(true);
+    const v = m.khop.lung.localToWorld(new T.Vector3(...m.voi)).divideScalar(m.cao);
+    assert.ok(v.y > 0.5 && v.y < 0.72, `${id} cao ${v.y}`);
+    gan(v.x, 0, 0.01, `${id} giữa lưng`);
+    assert.ok(Math.abs(v.z) > 0.05, `${id} lệch ra sau ${v.z}`);
+    assert.equal(dungModel(k, id, 'tram').voi, null);
+  }
 });

@@ -88,16 +88,17 @@ test('lực rìa tắt theo lucRia chứ không theo Deceleration của luồng'
   assert.equal(ctx.player.forceZ, 0);
 });
 
-test('dòng rìa cộng với luồng H03 rồi mới qua trần ExternalForceSpeedCap', async () => {
+test('trần ExternalForceSpeedCap chỉ áp cho luồng H03, lực rìa cộng thêm ở ngoài trần', async () => {
   const { ctx, step } = await tao();
   const { edge, ramp } = ctx.map.rim;
   const tran = Number(ctx.params['PlayerMovement.ExternalForceSpeedCap']);
   toi(ctx, giua(ctx.map.rim), edge.minZ - 6);
   const x = giua(ctx.map.rim);
-  ctx.hazards = [{ pushMode: 'flow', phase: 'active', startX: x - 5, startZ: edge.minZ - 4, endX: x + 5, endZ: edge.minZ - 4, width: 12, pushX: 0, pushZ: tran }];
+  ctx.hazards = [{ pushMode: 'flow', phase: 'active', startX: x - 5, startZ: edge.minZ - 4, endX: x + 5, endZ: edge.minZ - 4, width: 12, pushX: 0, pushZ: tran * 2 }];
   for (let i = 0; i < Math.ceil(ramp / 2 / DT); i++) step({});
   assert.ok(ctx.rimFlow.speed > 0);
-  gan(Math.hypot(ctx.player.forceX, ctx.player.forceZ), tran, 1e-6);
+  const f = ctx.rimFlow;
+  gan(Math.hypot(ctx.player.forceX - f.x * f.speed, ctx.player.forceZ - f.z * f.speed), tran, 1e-6);
 });
 
 test('dịch chuyển và hết chuyến thì thôi cuốn', async () => {

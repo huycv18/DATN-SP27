@@ -49,6 +49,7 @@ export function kiemPhanTu(goc) {
   }
   for (const e of tren.querySelectorAll('*')) {
     if (!hienRa(e) || !e.textContent.trim()) continue;
+    if (e.matches('.ui-hud-o, .ui-hud-slot, .ui-o-deo, .ui-nguoi-deo')) continue; // hình ô dụng cụ chủ ý tràn ra ngoài hộp 14 px
     const s = getComputedStyle(e);
     const cuonDoc = !!e.dataset.cuon;
     if (e.clientWidth && e.scrollWidth - e.clientWidth > 1) loi.push(`tràn ngang (${e.className || e.tagName}): "${e.textContent.trim().slice(0, 40)}"`);
@@ -57,7 +58,7 @@ export function kiemPhanTu(goc) {
   // Phần tử bị bóp: chữ lòi ra khỏi ô chứa nó.
   for (const d of doan) {
     const o = d.n.parentElement.closest('button, .ui-hang, .ui-the, .ui-panel, .ui-hop, .ui-o-tb');
-    if (!o || coCuon(d.n.parentElement, o)) continue;
+    if (!o || o.matches('.ui-o-deo') || coCuon(d.n.parentElement, o)) continue; // tên dụng cụ ở Cửa khí nằm dưới ô
     const k = o.getBoundingClientRect();
     if (d.c.left < k.left - 1 || d.c.right > k.right + 1 || d.c.top < k.top - 1 || d.c.bottom > k.bottom + 1) loi.push(`chữ lòi khỏi ô: "${d.chu}"`);
   }
@@ -81,8 +82,22 @@ export function kiemPhanTu(goc) {
     const chu = `${i.getAttribute('placeholder') ?? ''} ${i.getAttribute('title') ?? ''}`;
     if (MA_NOI_BO.test(chu)) loi.push(`lộ mã nội bộ: "${chu.trim()}"`);
   }
-  loi.push(...kiemBao(goc));
+  loi.push(...kiemBao(goc), ...kiemThanh(goc));
   return [...new Set(loi)];
+}
+
+// Thanh chỉ dẫn nằm ở lớp riêng, nên phải so riêng với mọi hộp và chữ quanh nó.
+function kiemThanh(goc) {
+  const t = goc.querySelector('.ui-chi-dan');
+  if (!t || !hienRa(t)) return [];
+  const b = t.getBoundingClientRect();
+  const loi = [];
+  for (const e of goc.querySelectorAll('.ui-panel, .ui-hop, .ui-cargo, button, h1, .ui-cang-goi, .ui-phong .the, [class^="ui-hud-"]')) {
+    if (!hienRa(e) || !e.textContent.trim() || e.classList.contains('ui-phong') || e.matches('.ui-hud-man, .ui-hud-duoi, .ui-hud-o')) continue;
+    const k = e.getBoundingClientRect();
+    if (Math.min(b.right, k.right) - Math.max(b.left, k.left) > 1 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 1) loi.push(`thanh chỉ dẫn đè lên ${e.className || e.tagName}: "${e.textContent.trim().slice(0, 30)}"`);
+  }
+  return loi;
 }
 
 // Dòng báo nằm trong lề (màn đầy 3%) và không che panel, nút, ô nhập hay thẻ HUD.
@@ -97,7 +112,7 @@ function kiemBao(goc) {
     || b.top < khung.top + CO.leDoc * tiLe - 1 || b.bottom > khung.bottom - CO.leDoc * tiLe + 1) loi.push('dòng báo ra ngoài lề');
   for (const e of goc.querySelectorAll('.ui-panel, .ui-hop, .ui-cargo, button, input, .ui-hud-the, .ui-o-tb')) {
     if (!hienRa(e)) continue;
-    const k = e.getBoundingClientRect();
+    const k = (e.querySelector('.o') ?? e).getBoundingClientRect(); // khoang trên tranh trạm: nút phủ cả màn, chỉ tính dấu và thẻ tên
     if (Math.min(b.right, k.right) - Math.max(b.left, k.left) > 1 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 1) {
       loi.push(`dòng báo đè lên ${e.className || e.tagName}: "${e.textContent.trim().slice(0, 30)}"`);
     }

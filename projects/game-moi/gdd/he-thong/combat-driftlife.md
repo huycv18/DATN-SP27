@@ -37,7 +37,7 @@ Người chơi chỉ có một thanh Oxy và luôn mang theo Plasma Tether. Mộ
 - Cảm giác: tôi là người sống sót khéo tay. Tôi đọc con vật, chọn đúng lúc dừng bắn, và lấy được thứ mình cần với ít Oxy nhất.
 - Quyết định mỗi lần gặp Driftlife: bắt sống (đáng giá hơn, phải đứng gần và giữ ngắm), hạ (chắc ăn, được mẫu chết), hay né (giữ Oxy cho việc khác). Hai hoạt động Driftlife Capture và Driftlife Hunting đều tùy chọn (LOCKED R03-ACTIVITIES).
 - Pillar phục vụ: CP2 (mỗi đòn trúng là mất giây thở, mỗi phát bắn thêm là rủi ro mất mẫu sống), CP4 (nâng cấp Tether mở thêm loài bắt được), CP1 (mỗi loài một hành vi phải đọc), CP5 (mỗi boss một cơ chế).
-- 30 giây đầu: một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó vỡ ra thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
+- 30 giây đầu: một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó chết, thân còn nguyên, thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
 
 ## 2. Luật
 
@@ -124,7 +124,7 @@ Ví dụ: người chơi bám được một con Skitter Ray. Nó ngoặt gấp 
 | Kết quả | Khi nào | Người chơi nhận | Sau đó |
 |---|---|---|---|
 | Bắt được | Giữ ngắm đủ thời gian, hoặc bắt tay xong | Mẫu sống của loài, 1 đến 3 sao | Con vật rời map |
-| Chết | HP về 0 do bất kỳ nguồn nào | Mẫu chết của đúng loài, rơi ra thành vật nhặt tay | Con vật vỡ ra |
+| Chết | HP về 0 do bất kỳ nguồn nào | Mẫu chết của đúng loài, rơi ra thành vật nhặt tay | Thân còn nguyên, buông lơi, màu xỉn |
 | Thoát | Hết Grace Period | Không gì | Con vật còn đó với HP hiện có |
 
 26. **Sao chốt lúc bắt xong** theo HP còn lại chia HP tối đa (LOCKED D-EXP-17). Ngưỡng tính cả mốc dưới: từ 70% là 3 sao, từ 30% là 2 sao, thấp hơn là 1 sao (REFERENCE).
@@ -444,15 +444,15 @@ Sim với người chơi trung bình: tỉ lệ 3 sao là 89%, 70%, 74% và 90% 
 
 ### 3.4 Chỉ số và di chuyển
 
-HP là số nội bộ. Mọi số ở bảng này là REFERENCE từ bản trước, bốn loài MVP đã chạy sim chương 1 với đúng các số này, các loài khác chờ TBD-11. Tốc độ người chơi 6 u/s ([nguoi-choi.md](nguoi-choi.md)).
+HP là số nội bộ. Số ở bảng này là REFERENCE từ bản trước, riêng tốc độ của bốn loài MVP là PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh (`config/chuong-1/CreatureMovement.csv`). Sim chương 1 chưa tính tốc độ sinh vật. Các loài khác chờ TBD-11. Tốc độ người chơi 6 u/s ([nguoi-choi.md](nguoi-choi.md)).
 
 | Loài | HP | Vùng phát hiện | Tốc độ thường | Tốc độ đuổi hoặc chạy | Bỏ đuổi khi | Số con mỗi điểm sinh |
 |---|---|---|---|---|---|---|
-| DL-G01 Driftmoth | 10 | 4 u | 1,5 | 3,0 khi bị đánh | Không đuổi | 4 đến 6 |
-| DL-G02 Skitter Ray | 20 | 6 u | 2,0 | 7,8 trong 3 giây, nghỉ 2 giây | Không đuổi | 1 đến 2 |
+| DL-G01 Driftmoth | 10 | 4 u | 0,9 | 2,2 khi bị đánh | Không đuổi | 4 đến 6 |
+| DL-G02 Skitter Ray | 20 | 6 u | 1,3 | 5,4 trong 3 giây, nghỉ 2 giây | Không đuổi | 1 đến 2 |
 | DL-G03 Latchjaw | 60 | 2 u | Đứng yên khi bám | Không đuổi | Không đuổi | 1 |
-| DL-G04 Sting Krill | 10 | 5 u | 2,5 | 4,5 | Cách 12 u | 5 đến 8 |
-| DL-G05 Arc Eel | 80 | 7 u | 2,0 | 4,5 | Cách điểm neo 10 u | 1 |
+| DL-G04 Sting Krill | 10 | 5 u | 1,6 | 3,4 | Cách 12 u | 5 đến 8 |
+| DL-G05 Arc Eel | 80 | 7 u | 1,3 | 3,4 | Cách điểm neo 10 u | 1 |
 | DL-M01 Shepherd Whale | Không hạ được | Không | 1,5 | 3,0 | Không đuổi | 1, kèm một đàn Lumen Jelly |
 | DL-M02 Lumen Jelly | 50 | Không | 1,5 | 3,0 | Không đuổi | 3 đến 5 |
 | DL-M03 Orebiter | 120 | 6 u | 2,0 | 4,5 | Cách điểm neo 10 u | 1 |
@@ -466,7 +466,28 @@ HP là số nội bộ. Mọi số ở bảng này là REFERENCE từ bản trư
 
 - Góc nhìn của bốn loài MVP ở bảng 3.3 (PROPOSED). Các loài khác chưa có số (TBD-11). Bản trước ngầm coi là 360 độ, trái với D-EXP-34.
 - Arc Eel phát hiện ở 7 u, đúng bằng tầm Tether cấp 1. Người chơi không bắn trước được từ ngoài tầm nhìn của nó, trừ khi góc nhìn hẹp.
-- Skitter Ray chạy 7,8 u/s, nhanh hơn người chơi. Cách 4 u lúc nó lướt thì nó ra khỏi tầm Tether cấp 1 sau 1,67 giây. Để giữ ngắm được bằng bay thường, tốc độ của nó lúc bị bắt phải nhân hệ số không quá 0,77 (phép tính).
+- Skitter Ray chạy 5,4 u/s, chậm hơn người chơi (6 u/s). Bay thẳng đuổi kịp được, cái khó còn lại là giữ ngắm khi nó đổi hướng.
+- Gia tốc (u/s2): Driftmoth 4, Skitter Ray 12, Sting Krill 8, Arc Eel 6. Tốc độ cú lao, thời gian báo đòn và Scrapmaw giữ nguyên.
+
+#### Chậm lại khi trúng đòn, yếu máu, bị kéo
+
+Nguồn số: `config/chuong-1/CreatureSlow.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Hệ số nhân vào tốc độ, không áp cho cú lao và Scrapmaw.
+
+| Lúc | Hệ số | Ghi chú |
+|---|---|---|
+| Trúng một phát | 0,5, hồi dần về 1 trong 0,6 giây | Arc Eel 0,7. Trúng liên tục thì tính lại từ đầu, không cộng dồn |
+| Máu dưới 70% | 0,9 | |
+| Máu dưới 30% | 0,7 | |
+| Đang bị kéo | Từ hệ số giữ của loài (bảng 3.3) giảm đều tới 0,35 khi thanh bắt đầy | |
+| Nhân các hệ số | Không thấp hơn 0,25 | |
+
+Hình đi kèm: trúng đòn thì thân khựng và xê 0,12 u theo hướng bắn rồi trả lại (Arc Eel 0,05 u, Scrapmaw chỉ lóe), nhịp nhấp nhô chậm theo máu, bị kéo thì thân duỗi về phía luồng và giật nhẹ.
+
+#### Bơi thành đàn và màu vùng đòn
+
+- Sting Krill, Driftmoth và Skitter Ray khi đang bơi thong thả thì một con dẫn đầu, các con sau bám chỗ của mình sau lưng và giữ cùng hướng, lạc xa thì bơi thẳng về. Độ bám theo `CohesionWeight`, `AlignmentWeight` ở `PopulationProfile.csv`, chặt nhất ở Sting Krill. Đầu con vật chúc theo hướng bơi (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh).
+- Mỗi con lệch cỡ trong khoảng 0,88 đến 1,12, chỉ là hình, va chạm giữ nguyên.
+- Vùng báo đòn cùng màu với nháy trên thân: đòn hẹp vàng `#FFB020`, đòn vùng và đòn nón tầm trên 3 u đỏ `#FF3B30`. Báo trước viền nét đứt và nền nhạt, đang gây đòn viền liền và nền đậm.
 
 ### 3.5 Đòn
 
@@ -656,7 +677,7 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 | Chao đảo | Luồng mảnh và chớp, vòng chuyển nét đứt và co lại theo Grace Period | Âm rung, đứt quãng | MVP |
 | Bắt được | Con vật thu vào thiết bị, hiện 1 đến 3 sao | Hợp âm ngắn theo số sao | MVP |
 | Thoát | Luồng đứt, con vật giật ra | Tiếng đứt trầm | MVP |
-| Chết | Con vật vỡ, mẫu chết trôi ra có viền nhặt | Vỡ trầm | MVP |
+| Chết | Thân còn nguyên, buông lơi, màu xỉn, trôi chậm và có viền nhặt | Trầm, tắt dần | MVP |
 | Mức thương tích | Ba mức vết thương đổi đúng ở ngưỡng 70% và 30%, để người chơi đoán số sao | Không | MVP, PROPOSED |
 | Tê liệt | Thân co cứng, vòng sáng tím nhạt cạn dần theo thời gian | Ù nhẹ, tắt khi tỉnh | MVP |
 | Miễn nhiễm Tê liệt | Tia nảy ra, dấu miễn nhiễm | Tiếng dội | MVP |
@@ -793,3 +814,5 @@ Kết quả S5 lần đầu cho BS-1 (sim của gd-tech) và các thay đổi sa
 | Phun Krill ở pha 1 | 3 con mỗi lần, hồi chiêu 15, tối đa 6 sống | Pha 2 bắn được mọi lúc: thời lượng đạt (người trung bình một mình 1,3 phút P50, Oxy P90 229). Người tệ một mình vẫn tốn Oxy P90 456, phần lớn do quét và Krill | 2 con mỗi lần, hồi chiêu 20, tối đa 3 sống |
 | Húc ở pha 2 | 12 Oxy | Sau khi giảm Krill: người tệ một mình Oxy P50 344, vẫn trên 330. Tách nguồn: Krill 97, húc 92, phóng điện 33, quét 20. Thử húc 10 ra 329 | 10 Oxy. Thời lượng người trung bình một mình 1,2 phút, Oxy P90 210. Xua đi một mình xong trong 10 phút: người tệ 80%, trung bình 90%, phần còn lại vẫn hạ được |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-24 | Driftlife chết còn nguyên thân, thay con vật vỡ ra. Chỉ đổi hình và âm, luật bắt giữ nguyên | Hình chốt của nhánh Art, DECISIONS 2026-12-24 | GDM |
+| 2026-12-24 | Đợt 26: tốc độ và gia tốc bốn loài MVP, chậm khi trúng đòn, yếu máu, bị kéo, bơi thành đàn, màu vùng đòn (3.4). Số PROTOTYPE | Lead chơi bản web rồi bảo làm tiếp | gd-tech |

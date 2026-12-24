@@ -256,6 +256,19 @@ function stepFab(ctx, st, dt) {
 
 // ---- Người trong cảng ----
 
+// Đẩy người ra khỏi khối chặn theo đường ngắn nhất, nên đi chéo vào cạnh thì trượt dọc cạnh. Nằm lọt trong khối thì ra phía lối đi.
+export function tranhKhoi(p, r = SO_TAM.playerRadius) {
+  let { u, v } = p;
+  for (let lan = 0; lan < 2; lan++) for (const [cu, cv, hu, hv] of BO_CUC.chan) {
+    const [du, dv] = [u - cu, v - cv];
+    const [xa, ya] = [du - Math.max(-hu, Math.min(hu, du)), dv - Math.max(-hv, Math.min(hv, dv))];
+    const d = Math.hypot(xa, ya);
+    if (d >= r) continue;
+    if (d > 1e-9) { u += (xa / d) * (r - d); v += (ya / d) * (r - d); } else u = cu + hu + r;
+  }
+  return { u, v };
+}
+
 function movePlayer(ctx, dt) {
   const me = ctx.trade.player;
   let { moveX = 0, moveZ = 0 } = ctx.input;
@@ -264,7 +277,8 @@ function movePlayer(ctx, dt) {
   const speed = so(ctx, 'StationMovement', 'MoveSpeed');
   const at = toScreen(me.x + moveX * speed * dt, me.z + moveZ * speed * dt);
   const clampTo = (value, half) => Math.max(-half + SO_TAM.playerRadius, Math.min(half - SO_TAM.playerRadius, value));
-  const to = toWorld(clampTo(at.u, BO_CUC.half.u), clampTo(at.v, BO_CUC.half.v));
+  const ra = tranhKhoi(at);
+  const to = toWorld(clampTo(ra.u, BO_CUC.half.u), clampTo(ra.v, BO_CUC.half.v));
   me.vx = (to.x - me.x) / dt;
   me.vz = (to.z - me.z) / dt;
   Object.assign(me, to);

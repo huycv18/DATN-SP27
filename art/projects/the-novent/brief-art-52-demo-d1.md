@@ -57,3 +57,7 @@ Không sửa code trong `greybox-web/src/`. Không đụng `nhan-vat/`, `nguoi/`
 - **Thân tàu:** vật liệu lát cộng công thức nét, ghép lúc nạp. Tech Lead quyết cách ghép, Art lo hình ra giống tranh.
 - **Hình riêng:** The Keel và vài thân lớn ở cụm mốc được có hình riêng nếu cần nhận diện, tổng không quá năm.
 - **Cách nghiệm thu:** cùng một chỗ trên map, đặt ảnh chụp bản web cạnh ô "Cỡ thật trong game" của tờ concept. Phải ra cùng một thế giới.
+
+**Camera xa hơn, bản thử 2026-12-24:** Lead muốn camera xa hơn một chút. Bản web thử khung 6,5, 1 u còn khoảng 83 px ở 1080p, trước là 108. Cỡ file xuất không đổi. Tờ kiểm thêm một hàng ở 83 px mỗi u và soi độ đọc được ở cỡ đó. Tờ concept giữ nguyên tới khi Lead chốt số.
+
+**Quy cách đã chốt** (Tech Lead, 2026-12-24): đầu file `../projects/game-moi/greybox-web/anh/DANH-SACH.md`. Thay mọi chỗ ghi "tạm" ở trên. Cỡ xuất là 108 px mỗi u cho mọi hình.

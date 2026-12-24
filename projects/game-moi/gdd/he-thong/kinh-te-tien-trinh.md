@@ -27,7 +27,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 | Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
 | Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
-| Kết quả sim | Chương 1, một người: 93 phút khi chỉ mua van, 116 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
+| Kết quả sim | Chương 1, một người: 94 phút khi chỉ mua van, 115 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
 
 ## 1. Mục đích
 
@@ -302,38 +302,38 @@ Con số 65 và 16 phút chỉ là đầu vào của phép tính. Game không đ
 
 Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm từ đồ của hai chuyến trong ngày, mỗi chuyến 30 kg đầy túi, thì trung bình mỗi sản phẩm tốn tối đa 60 / 18 = 3,3 kg nguyên liệu. Với Cargo 40 kg là 80 / 18 = 4,4 kg. Đó là khi không giữ lại gì để sửa trạm, nên số thật phải thấp hơn.
 
-**Kết quả sim chương 1 (24/12/2026, trên map 12 x 8 chunk).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 400 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
+**Kết quả sim chương 1 (24/12/2026, trên map dáng A, mật độ đợt 26).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 200 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
 
 | Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Ngày | Chuyến | Phiên bán thường |
 |---|---|---|---|---|---|---|
-| Trung bình | Chỉ van | 93 | 88 đến 98 | 7 | 11 | 2 |
-| Trung bình | Tether cấp 2, rồi van | 94 | 88 đến 102 | 7 | 11 | 2 |
-| Trung bình | Oxy, rồi van | 112 | 103 đến 120 | 8 | 13 | 3 |
-| Trung bình | Oxy, Cargo, rồi van | 116 | 109 đến 134 | 8 | 13 | 3 |
-| Trung bình | Van, rồi Oxy, Cargo, Thruster | 132 | 126 đến 138 | 9 | 15 | 4 |
-| Trung bình | Mua hết | 176 | 170 đến 183 | 11 | 19 | 6 |
-| Mới chơi | Chỉ van | 106 | 101 đến 115 | 7 | 12 | 2 |
-| Mới chơi | Oxy, rồi van | 128 | 122 đến 144 | 9 | 14 | 3 |
-| Giỏi | Chỉ van | 83 | 79 đến 89 | 7 | 10 | 2 |
+| Trung bình | Chỉ van | 94 | 88 đến 105 | 7 | 11 | 2 |
+| Trung bình | Tether cấp 2, rồi van | 95 | 89 đến 106 | 7 | 12 | 2 |
+| Trung bình | Oxy, rồi van | 109 | 96 đến 120 | 8 | 13 | 3 |
+| Trung bình | Oxy, Cargo, rồi van | 115 | 109 đến 128 | 9 | 14 | 3 |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 132 | 124 đến 139 | 9 | 15 | 4 |
+| Trung bình | Mua hết | 174 | 166 đến 183 | 11 | 19 | 6 |
+| Mới chơi | Chỉ van | 108 | 102 đến 119 | 8 | 12 | 2 |
+| Mới chơi | Oxy, rồi van | 129 | 121 đến 139 | 9 | 14 | 3 |
+| Giỏi | Chỉ van | 83 | 77 đến 89 | 7 | 11 | 2 |
 
 | Chỉ số | Mục tiêu | Sim | Đạt |
 |---|---|---|---|
-| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 93 đến 116 | Đạt |
-| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 83 khi chỉ mua van và 128 | Chưa đạt |
-| Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,0 và 4,1. Bay thẳng tới khu Xa 4,3 và 4,5 | Đạt, sát mốc dưới khi bay gần |
-| Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 4,1, người giỏi 4,2, người tham 5,0, có Oxy và Cargo 5,9 | Đạt |
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 94 đến 115 | Đạt |
+| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 83 khi chỉ mua van và 129 | Chưa đạt |
+| Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,1 và 4,1. Nhắm xa 3,9 và 4,1 | Sát mốc dưới, người mới nhắm xa dưới mốc |
+| Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 3,9, người giỏi 3,6, người tham 5,2, có Oxy và Cargo 5,4 | Chưa đạt hẳn |
 | Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
-| Thất bại, chơi tham | 15 đến 40% | Hồ sơ tham của sim (chừa 8 Oxy): 11% khi bay gần, 39% khi bay thẳng tới khu Xa. Không chừa Oxy: 28% và 59%. Về muộn: 73% và 89% | Chưa đạt khi bay gần, đạt khi bay xa |
-| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.374, người mới 1.180, người giỏi 1.494 | Đạt |
+| Thất bại, chơi tham | 15 đến 40% | Chừa 8 Oxy: 8% bay gần, 46% nhắm xa. Không chừa Oxy: 23% và 66%. Về muộn: 75% và 95% | Chưa đạt |
+| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.334 đến 1.368, người mới 1.179 đến 1.281, người giỏi 1.484 | Đạt |
 | Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
-| Thời gian ở ngoài trời | Khoảng 60% | 45 đến 51%, riêng hồ sơ tham 55% | Chưa đạt |
+| Thời gian ở ngoài trời | Khoảng 60% | 45 đến 50%, riêng hồ sơ tham 55% | Chưa đạt |
 | Mọi lần chạy đều xong chương | 100% | 100% | Đạt |
 
 Đọc kết quả:
 
 - Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
 - Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
-- Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 56 đến 92% số chuyến bay gần của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 12% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
+- Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 74 đến 99% số chuyến bay gần của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 47% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
 - Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
 - Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và trận Scrapmaw. Chưa sim cả chương. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.
 
@@ -611,3 +611,4 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | Chép lại số sim chương 1 theo map 6 x 4 chunk và mật độ theo khu (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | GDM duyệt mật độ theo khu, `map.md` mục 8 | gd-world |
 | 2026-12-24 | Chép lại số sim chương 1 theo map 12 x 8 chunk (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | `map.md` mục 8 | gd-world |
+| 2026-12-24 | Chép lại số sim chương 1 trên map dáng A, mật độ đợt 26 (3.4, Hiện hành). Không đổi giá, không đổi luật | `tools/ket-qua/sim-chuong-1.md` | gd-tech |

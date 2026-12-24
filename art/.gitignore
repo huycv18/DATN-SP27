@@ -22,3 +22,13 @@ C/05-nhan-vat/art-36/
 C/06-moi-truong/art-37/
 C/05-nhan-vat/art-38/
 C/05-nhan-vat/art-26/
+
+# Ảnh từng màn FigCraft, xuất lại được bằng luu.py. Chỉ giữ ảnh cả trang
+C/18-ui/figcraft/trang-*/
+C/18-ui/figcraft/khung/
+
+# File vẽ nhiều lớp: nặng, repo công khai. Bản cho Lead mở ở file-craft/
+C/19-file-ve/**/*.psd
+C/19-file-ve/**/*.pcraft
+
+C/19-file-ve/.da-ghi.json

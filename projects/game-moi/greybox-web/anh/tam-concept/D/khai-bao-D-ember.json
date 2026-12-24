@@ -1,0 +1,146 @@
+{
+ "images": {
+  "KH01_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH01_broken.webp",
+   "pxPerU": 42.0,
+   "room": "KH01",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH01_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH01_repaired.webp",
+   "pxPerU": 42.0,
+   "room": "KH01",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH02": {
+   "type": "picture",
+   "file": "tam-concept/D/KH02.webp",
+   "pxPerU": 42.0,
+   "room": "KH02",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH03": {
+   "type": "picture",
+   "file": "tam-concept/D/KH03.webp",
+   "pxPerU": 42.0,
+   "room": "KH03",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH04_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH04_broken.webp",
+   "pxPerU": 64.4,
+   "room": "KH04",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH04_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH04_repaired.webp",
+   "pxPerU": 64.4,
+   "room": "KH04",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH05_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH05_broken.webp",
+   "pxPerU": 131.9,
+   "room": "KH05",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH05_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH05_repaired.webp",
+   "pxPerU": 131.9,
+   "room": "KH05",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH06_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH06_broken.webp",
+   "pxPerU": 64.4,
+   "room": "KH06",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH06_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH06_repaired.webp",
+   "pxPerU": 64.4,
+   "room": "KH06",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH07_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH07_broken.webp",
+   "pxPerU": 64.4,
+   "room": "KH07",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH07_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH07_repaired.webp",
+   "pxPerU": 94.0,
+   "room": "KH07",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH13_broken": {
+   "type": "picture",
+   "file": "tam-concept/D/KH13_broken.webp",
+   "pxPerU": 42.0,
+   "room": "KH13",
+   "state": "broken",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  },
+  "KH13_repaired": {
+   "type": "picture",
+   "file": "tam-concept/D/KH13_repaired.webp",
+   "pxPerU": 42.0,
+   "room": "KH13",
+   "state": "repaired",
+   "nguon": "art/C/16-concept-art-v2/tram"
+  }
+ },
+ "use": {
+  "KH01": [
+   "KH01_broken",
+   "KH01_repaired"
+  ],
+  "KH02": [
+   "KH02"
+  ],
+  "KH03": [
+   "KH03"
+  ],
+  "KH04": [
+   "KH04_broken",
+   "KH04_repaired"
+  ],
+  "KH05": [
+   "KH05_broken",
+   "KH05_repaired"
+  ],
+  "KH06": [
+   "KH06_broken",
+   "KH06_repaired"
+  ],
+  "KH07": [
+   "KH07_broken",
+   "KH07_repaired"
+  ],
+  "KH13": [
+   "KH13_broken",
+   "KH13_repaired"
+  ]
+ }
+}

@@ -214,7 +214,7 @@ Ba tờ map: ngoài vùng Oxygen Cache và nhãn của nó, 0 điểm ảnh đ�
 
 ## Còn lại
 
-- Việt và Niamh nhìn xiên 45 độ là dáng thử để so cỡ, không phải dáng chốt của đợt 4C.
+- Việt 1 u, Niamh 0,94 u nhìn xiên 45 độ lấy từ `gen/nguoi-xien-v2.png`, đồ ngoài mới Lead chốt 2026-12-24 (ART-64).
 - Data greybox ghi 4 Driftmoth ở `AN-EMBER:D1`, brief yêu cầu 1, tờ vẽ 1.
 - Lòng cửa khí 4 u, cửa Cinder 4 u, sàn và Corridor 6 u đều là số tạm.
 - Ô cỡ thật phóng hình 1,6 đến 1,7 lần (Cinder, Rạn vụn) nên nét hơi nhòe. Asset thật cần vẽ ở 108 px mỗi u.

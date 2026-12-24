@@ -91,7 +91,13 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     const o = e.target;
     const nhap = o?.tagName === 'INPUT';
     // Space là Phanh khi bay: không được bấm nhầm nút đang focus.
-    if (e.code === 'Space' && !nhap && lopMan.contains(o)) { e.preventDefault(); return; }
+    // Riêng hộp thoại nhận Space để sang câu (data-space).
+    if (e.code === 'Space' && !nhap && lopMan.contains(o)) {
+      e.preventDefault();
+      const n = tren().querySelector('[data-space]');
+      if (n && e.type === 'keydown' && !e.repeat) { e.stopPropagation(); n.click(); }
+      return;
+    }
     if (e.type !== 'keydown') return;
     if (e.code === 'Escape') {
       const lui = tren().querySelector('[data-lui]');
@@ -106,7 +112,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
       return;
     }
     if (e.code === 'Tab') {
-      if (bay) return;
+      if (bay || lopMan.querySelector('[data-tab-rieng]')) return; // màn trạm: Tab mở Kho
       e.preventDefault();
       e.stopPropagation();
       nhayVung(e.shiftKey ? -1 : 1);
@@ -117,6 +123,15 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     if (!cacNut().length) return;
     e.preventDefault();
     if (bay) e.stopPropagation();
+    // Nút trên tranh trạm có láng giềng riêng cho từng mũi tên. Không có láng giềng thì đứng yên.
+    const ben = doc.activeElement?.dataset?.ben;
+    if (ben) {
+      const dich = JSON.parse(ben)[e.code];
+      if (dich) cacNut().find((n) => n.dataset.khoa === dich)?.focus();
+      return;
+    }
+    const doi = /Left|Right/.test(e.code) && doc.activeElement?.doiSo;
+    if (doi) { doi(buoc); return; } // dòng cài đặt: trái phải đổi giá trị
     ke(cacNut(), buoc);
   }
 
@@ -139,6 +154,17 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   return {
     goc, hud, mo, dong, canh,
     dangMo: () => cu.khoa,
+    // Che kín màn rồi mới chạy lam (việc nặng), khung mới đã vẽ xong thì mở sáng. Hai lần chờ khung: lần đầu mới chạy trước khi khung che lên màn.
+    async che(chu, lam) {
+      const e = el('div', 'ui-che', chu);
+      e.setAttribute('role', 'status');
+      goc.append(e);
+      const haiKhung = async () => { for (let i = 0; i < 2; i++) await new Promise((r) => { cua.requestAnimationFrame(r); }); };
+      try { await haiKhung(); lam(); await haiKhung(); } finally {
+        e.classList.add('mo');
+        setTimeout(() => e.remove(), 200);
+      }
+    },
     // Dòng báo (bo.baoDong) nổi trên mọi màn, chỉ giữ dòng mới nhất. Dòng đăng cùng lượt với việc đổi màn thì đi theo màn mới.
     bao(e) {
       for (const cuBao of goc.querySelectorAll('.ui-bao')) cuBao.remove();

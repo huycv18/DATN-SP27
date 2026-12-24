@@ -58,13 +58,13 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 ### 2.1 Di chuyển ngoài không gian
 
 1. Bay 8 hướng: bàn phím W A S D cho 8 hướng rời rạc (chéo được chuẩn hóa), tay cầm dùng cần analog. Đi chéo không nhanh hơn. Hướng tính trên mặt phẳng X Z theo trục màn hình của camera isometric (mục 2.7b). Không có trục độ cao (LOCKED D-EXP-45, khung mục 1).
-2. Ngắm độc lập với hướng bay: chuột hoặc cần phải quyết hướng nhìn và hướng bắn, bay lùi vẫn bắn tới trước được. Không ngắm thì quay mặt theo hướng bay (LOCKED D-EXP-01).
+2. Ngắm độc lập với hướng bay: chuột hoặc cần phải quyết hướng bắn, bay lùi vẫn bắn tới trước được (LOCKED D-EXP-01). Thân quay theo hướng bay, rê chuột không làm người xoay (LOCKED, Lead 2026-12-24). Chỉ khi dùng trang bị thì thân quay về phía con trỏ (tay cầm: hướng cần phải) và giữ thêm 0,4 giây sau khi thôi dùng rồi mới quay lại theo hướng bay (0,4 giây PROPOSED). Đứng yên thì giữ hướng quay cuối.
 3. Đẩy là gia tốc ngay, không độ trễ nạp lực. Đẩy ngược hướng đang trôi thì gia tốc nhân 1,5 để đảo chiều gọn (REFERENCE).
 4. Buông phím thì tự giảm tốc 12 u/s2. Từ tốc độ tối đa bậc 0 dừng sau 0,5 giây và đi thêm 1,5 u (REFERENCE, 06 mục 2).
 5. Phanh chủ động (giữ Space hoặc LT): giảm tốc 36 u/s2, dừng sau 0,167 giây và đi thêm 0,5 u. Phanh không tốn Oxy. Đây là cách dừng đúng chỗ để khai thác và nhặt.
-6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng nhìn. Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 6 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
+6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng thân đang quay (luật 2). Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 6 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
 7. Va chạm: nhân vật là hình tròn bán kính 0,4 u. Chạm tường thì mất thành phần vận tốc vuông góc và trượt dọc tường (PROTOTYPE `WallSlide`). Va tường không mất Oxy. Corner correction 0,25 u để không kẹt góc (PROTOTYPE).
-8. Lực ngoài (vent, dòng đẩy của hazard, `map.md`) cộng vào vận tốc, phần do lực ngoài gây ra chặn ở 12 u/s (PROTOTYPE `ExternalForceSpeedCap`). Trần này không áp cho Dash.
+8. Lực ngoài (vent, dòng đẩy của hazard, `map.md`) cộng vào vận tốc, phần do lực ngoài gây ra chặn ở 12 u/s (PROTOTYPE `ExternalForceSpeedCap`). Trần này không áp cho Dash, cũng không áp cho dòng đẩy ở rìa map: bay tự do 4 u ngoài rìa, rồi đẩy vào 18 u/s, lên lực trong 0,3 giây, đưa vào sâu 8 u, nhả lái ở 6 u (LOCKED, Lead 2026-12-24, số đang chạy ở `greybox-map.json` `MapBounds.OpenRim`, luật ở `map.md` 2.14).
 9. Kẹt vào địa hình quá 2 giây thì tự đẩy ra điểm trống gần nhất (REFERENCE).
 10. Tư thế ngoài không gian: lơ lửng, không đứng, không chân chạm sàn. Idle trôi nhấp nhô hình ảnh ±0,2 u, không đổi vòng va chạm. Khi bay thân nghiêng 10 độ theo hướng đẩy.
 11. Nhân vật ở lớp L1 (lớp chơi) của hệ thống lớp sâu và không lặn xuống lớp khác. Độ cao chỉ là hình ảnh (LOCKED D-MAP-01, [do-sau-thi-giac.md](do-sau-thi-giac.md)).
@@ -248,7 +248,7 @@ Vật kéo ở trong điểm tiếp nhận khi người cuối thoát thì tính
 | Hành động | Bàn phím và chuột | Tay cầm (bố cục Xbox) |
 |---|---|---|
 | Bay | W A S D, mũi tên là phím phụ | Cần trái |
-| Ngắm, quay mặt | Con trỏ chuột | Cần phải, hỗ trợ ngắm nhẹ, thử 6 độ mỗi bên (PROPOSED, TBD-12) |
+| Ngắm (quay thân khi dùng trang bị, luật 2) | Con trỏ chuột | Cần phải, hỗ trợ ngắm nhẹ, thử 6 độ mỗi bên (PROPOSED, TBD-12) |
 | Dùng trang bị, bắn | Chuột trái | RT |
 | Đổi ô Toolbelt | 1 đến 4, bánh xe | D-pad trái và phải |
 | Dash | Shift trái | RB |
@@ -282,18 +282,18 @@ Camera Rotation (45, 45, 0), orthographic, cố định, người chơi không x
 
 1. Phím nhấn được đọc theo màn rồi chuẩn hóa thành vector dài 1 trên mặt phẳng, nên mọi số tốc độ, gia tốc, phanh, Dash tính theo u trên mặt phẳng.
 2. Cần trái analog: xoay vector cần 45 độ, giữ độ lớn. Cần phải và chuột ngắm cũng tính hướng trên mặt phẳng.
-3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 76,4 - dy / 54) / 2 và dZ = (-dy / 54 - dx / 76,4) / 2.
-4. Dash không đẩy phím thì theo hướng nhân vật nhìn.
+3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 67 - dy / 47,4) / 2 và dZ = (-dy / 47,4 - dx / 67) / 2 (số của camera size 5,7).
+4. Dash không đẩy phím thì theo hướng thân đang quay (luật 2).
 
-Tốc độ thấy trên màn 1080p (108 px mỗi u chiều cao) ở 6 u/s:
+Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7, PROPOSED) ở 6 u/s:
 
 | Đi theo | Px trên màn mỗi u | Px mỗi giây | So với ngang màn | Dash 3,3 u (px) |
 |---|---|---|---|---|
-| Ngang màn (A, D) | 108,0 | 648 | 1,00 | 356 |
-| Trục X hoặc Z (hai phím) | 93,6 | 561 | 0,87 | 309 |
-| Dọc màn (W, S) | 76,4 | 458 | 0,71 | 252 |
+| Ngang màn (A, D) | 94,7 | 568 | 1,00 | 313 |
+| Trục X hoặc Z (hai phím) | 82,0 | 492 | 0,87 | 271 |
+| Dọc màn (W, S) | 67,0 | 402 | 0,71 | 221 |
 
-Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 162 px ngang và 115 px dọc, quãng phanh 0,5 u ra 54 px và 38 px.
+Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 142 px ngang và 100 px dọc, quãng phanh 0,5 u ra 47 px và 33 px.
 
 ### 2.8 Trong trạm
 
@@ -355,7 +355,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 4 (tổng số điểm mỗi chuyến, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
 | PlayerMovement | MaxMoveSpeed, Acceleration | 6, 18 (bậc 1: 6,5, 20) | REFERENCE |
 | PlayerMovement | Deceleration, BrakeDeceleration | 12, 36 | REFERENCE |
-| PlayerMovement | TurnSpeed | TBD | TBD-03 |
+| PlayerMovement | TurnSpeed | 1200 độ/giây, nửa vòng 0,15 giây (đang chạy trên bản web) | PROPOSED, TBD-03 |
 | PlayerMovement | WallSlide, CornerCorrection, ExternalForceSpeedCap | bật, 0,25 u, 12 u/s | PROTOTYPE |
 | PlayerMovement | CargoSpeedMultiplier | 1 | LOCKED |
 | DashProfile | DashSpeed, DashDuration, DashCooldown, DashOxyCost | 15, 0,22, 1,2, 4 | REFERENCE |
@@ -418,7 +418,7 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 ## 5. Ràng buộc vật lý của luật
 
 - Tốc độ tối đa ở mọi bậc không quá 8 u/s để mảnh bãi vỡ và lối hẹp còn đọc được (REFERENCE).
-- Camera orthographic size 5 thấy 17,8 u theo ngang màn, 14,1 u theo dọc màn, 20 u theo trục X hoặc Z. Số chốt ở `ky-thuat.md`.
+- Camera orthographic size 5,7 (PROPOSED) thấy 20,3 u theo ngang màn, 16,1 u theo dọc màn, 22,8 u theo trục X hoặc Z. Số chốt ở `ky-thuat.md`.
 - Chia Oxy cần từ 2 người. Solo không có Ngạt, chỉ có thất bại.
 - Ngạt luôn kết thúc: tổng thời gian đồng hồ chạy không quá 12 giây, phần dừng do chia Oxy bị giới hạn bởi Oxy của người cho.
 - Mọi đường trên map về được Recovery Corridor không cần dụng cụ đặc biệt (PROPOSED, 06 mục 7, do `map.md` giữ).
@@ -474,20 +474,9 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 
 Phản hồi bật tắt được từng lớp khi thử. Chi tiết art nhân vật ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md) mục 7.
 
-### 7c. Hướng sprite nhân vật (isometric)
+### 7c. Hướng quay nhân vật (model 3D)
 
-Sprite 2D quay mặt về camera, hướng vẽ cố định theo màn. Đề xuất, chưa chốt (artist chọn theo `art/art-style-chung.md` mục 9): 2 hướng vẽ chéo xuống và chéo lên, lật gương ra 4 trục lưới.
-
-| Hướng trên mặt phẳng | Trên màn | Hướng vẽ | Lật gương |
-|---|---|---|---|
-| +X | Chéo lên phải | Chéo lên | Không |
-| +Z | Chéo lên trái | Chéo lên | Có |
-| -Z | Chéo xuống phải | Chéo xuống | Không |
-| -X | Chéo xuống trái | Chéo xuống | Có |
-| W, S | Giữa hai trục | Chéo lên cho W, chéo xuống cho S | Giữ nhánh trái phải của lần trước, mặc định phải |
-| D, A | Giữa hai trục | Phải cho D, trái cho A | Giữ nhánh lên xuống của lần trước, mặc định xuống |
-
-Khoảng 48 bộ hình mỗi skin so với 100 nếu vẽ 4 hướng. Hướng ngắm thật đọc từ vạch ngắm, không từ sprite. Phương án lùi nếu playtest thấy sai: thêm hướng vẽ ngang cho riêng clip Bay.
+Nhân vật người chơi là model 3D (LOCKED, Lead 2026-12-24), nên không có hướng vẽ sprite và không lật gương. Ngoài không gian model quay theo hướng bay, chỉ quay về con trỏ khi dùng trang bị (luật 2). Trong trạm model quay theo hướng đi (mục 2.8). Cách ghép model vào cảnh 2D ở `ky-thuat.md` luật 36c. Hướng ngắm thật vẫn đọc từ vạch ngắm.
 
 ## 7b. Cảm giác (game feel)
 
@@ -557,6 +546,7 @@ Mọi luật đúng với 1 đến 4 người, thêm người là thêm tay (C1,
 
 Số người đổi mật độ, HP, Capture Resistance, boss và số tàu bằng hệ số riêng ở hệ thống khác (LOCKED D-EXP-51, D-EXP-61). Không số nào ở mục 3 đổi theo số người.
 
+
 ## Lịch sử thay đổi
 
 | Ngày | Thay đổi | Lý do | Ai |
@@ -583,3 +573,6 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-23 | Mục 2.4.1: bỏ câu "vật nhiệm vụ quản lý riêng". Vật nhỏ như SMP-191 vào Cargo và tính kg, vật kéo nằm ngoài Cargo, cả hai không mất vĩnh viễn | Log GDM 143 | gd-character |
 | 2026-12-24 | Emergency Oxygen Cache: hai điểm mỗi chuyến, một ở Giữa, một ở Xa, mỗi điểm một lần | `map.md` mục 3.1, 3.8 | gd-world |
 | 2026-12-24 | Emergency Oxygen Cache: bốn điểm mỗi chuyến, hai ở Giữa, hai ở Xa. Recall Beacon: ba điểm | `map.md` mục 3.7, 3.8 | gd-world |
+| 2026-12-24 | Lead chốt sau khi bay thử: camera size 6,5 (2.7b và mục 5 tính lại), thân quay theo hướng bay và chỉ quay về con trỏ khi dùng trang bị (luật 2, 6, bảng phím), dòng đẩy rìa map không tính vào trần lực ngoài 12 u/s (luật 8) | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Lead chốt nhân vật người chơi là model 3D: 7c bỏ số hướng vẽ sprite và lật gương, thay bằng model quay theo hướng | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Camera size 5,7 (PROPOSED): công thức ngắm, tốc độ trên màn (2.7b, mục 5). Dáng đã dựng ghi ở `ho-so-nhan-vat.md` mục 7 | Lead thấy nhân vật nhỏ ở 6,5 | gd-tech |

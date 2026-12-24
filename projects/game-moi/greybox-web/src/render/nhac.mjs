@@ -29,7 +29,7 @@ const ON_OBJECT = new Set(['hand', 'full', 'locked']);
 
 function targetOf(ctx, id) {
   const node = ctx.map?.nodes?.find((n) => n.id === id);
-  if (node) return { x: node.x, z: node.z, h: 1.4 };
+  if (node) return { x: node.x, z: node.z, h: node.kind === 'Container' ? 1.05 : 1.4 };
   const creature = ctx.creatures?.find((c) => c.id === id);
   if (creature) return { x: creature.x, z: creature.z, h: FLY + creatureHeight(creature) + 0.3 };
   const drop = ctx.drops?.find((d) => d.id === id);
@@ -45,7 +45,7 @@ export function moHinhNhac(ctx) {
   const nhac = tachPhim(hud.nhac);
   if (!nhac) return null;
   const object = ON_OBJECT.has(p.prompt?.type) ? targetOf(ctx, p.prompt.targetId) : null;
-  return { nhac: { ...nhac, ...(object ?? { x: p.x, z: p.z, h: 1.8 }), onObject: !!object } };
+  return { nhac: { ...nhac, ...(object ?? { x: p.x, z: p.z, h: 0 }), onObject: !!object } };
 }
 
 // Tấm lời nhắc: phím thành ô, động từ đứng cạnh, cả khối kẹp trong lề an toàn. Không có phím là lời báo lý do.
@@ -213,11 +213,12 @@ const EFFECT = {
   },
 };
 
-function drawBoss(g, cam, view) {
+// coHinh: thân và neo đã có hình của Art thì chỉ vẽ hiệu ứng, không vẽ nứt, cáp và vỏ lõi bằng khối.
+function drawBoss(g, cam, view, coHinh) {
   const k = cam.scale();
   const { boss, now } = view;
   const anchorTop = creatureHeight({ part: 'anchor' });
-  for (const a of view.anchors) {
+  for (const a of coHinh ? [] : view.anchors) {
     const top = cam.toScreen(a.x, a.z, a.broken ? 0.2 : anchorTop);
     if (!a.broken) {
       cracks(g, top, 34 * k, a.stage);
@@ -241,7 +242,7 @@ function drawBoss(g, cam, view) {
       groundRing(g, cam, boss.x, boss.z, boss.radius * (1 + t * 2), AMBER, 5, 1 - t);
     }
   }
-  if (view.core) {
+  if (view.core && !coHinh) {
     // Vỏ lõi là bốn góc phần tư: khép kín thành một nắp, mở thì tách bốn phía để lộ lõi sáng.
     const top = cam.toScreen(boss.x, boss.z, FLY + creatureHeight({ part: 'body' }));
     const { open, stage } = view.core;
@@ -269,9 +270,9 @@ function drawBoss(g, cam, view) {
 // Phần vẽ gọi một lần mỗi khung, sau cảnh, cả ở Bay thử lẫn chế độ Chơi.
 export function createNhac() {
   const bossFeedback = createBossFeedback();
-  return (g, cam, ctx) => {
+  return (g, cam, ctx, coHinh = false) => {
     const boss = bossFeedback(ctx);
-    if (boss) drawBoss(g, cam, boss);
+    if (boss) drawBoss(g, cam, boss, coHinh);
     const view = moHinhNhac(ctx);
     if (view?.giu) {
       const p = cam.toScreen(view.giu.x, view.giu.z, 0.5);
@@ -280,7 +281,9 @@ export function createNhac() {
       words(g, `${view.giu.text}. ${CANCEL}`, p.x, p.y + r + 34, H.chu, 24);
     } else if (view?.nhac) {
       const p = cam.toScreen(view.nhac.x, view.nhac.z, view.nhac.h);
-      drawPrompt(g, p.x, p.y, view.nhac);
+      // Nhắc của người nằm dưới chân, sát đáy màn thì lên trên đầu, để không bao giờ che người.
+      const y = view.nhac.onObject ? p.y : p.y + (p.y > SCREEN_H - 230 ? -200 : 120) * cam.scale();
+      drawPrompt(g, p.x, y, view.nhac);
     }
   };
 }

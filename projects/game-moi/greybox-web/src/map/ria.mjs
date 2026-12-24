@@ -65,6 +65,7 @@ export function syncEdge(ctx, map = ctx.map) {
 }
 
 const states = new WeakMap();
+const KET = 0.2; // giây
 
 /** Xóa trạng thái cuốn và chỗ vừa bước ra: về trạm, dịch chuyển, đổi cảnh, chuyến mới, về rìa cũ. */
 export function xoaRia(ctx) {
@@ -146,17 +147,27 @@ export function lucRia(ctx, dt) {
     return { x: 0, z: 0 };
   }
   let s = states.get(ctx);
-  if (!s) states.set(ctx, s = { b: null, t: 0, v0: 0, active: false, x: 0, z: 0, speed: 0 });
+  if (!s) states.set(ctx, s = { b: null, p: null, t: 0, ket: 0, sau: -Infinity, v0: 0, active: false, x: 0, z: 0, speed: 0 });
   const into = (a) => { const v = veVien(rim, a.x, a.z); return { x: a.x + v.dx, z: a.z + v.dz }; };
   if (!veVien(rim, p.x, p.z).d) s.b = { x: p.x, z: p.z };
   else {
     if (s.b) s.b = into(s.b); // viền vừa thu lại thì chỗ vừa ra lui theo
     if (!s.active) {
-      Object.assign(s, { active: true, t: 0, v0: s.speed });
+      Object.assign(s, { active: true, t: 0, ket: 0, sau: -Infinity, v0: s.speed });
       s.b ??= into(p);
     }
   }
-  if (s.active && sauTrongVien(rim, p) >= rim.release) s.active = false;
+  if (s.active) {
+    // Đích nằm sau một khối thì bị ép vào khối mãi: đã qua viền cuốn mà gần như không nhích quá KET giây thì cũng nhả.
+    const sau = sauTrongVien(rim, p);
+    const nhich = s.p ? Math.hypot(p.x - s.p.x, p.z - s.p.z) : Infinity;
+    s.ket = sau > 0 && s.t > rim.ramp / 2 && nhich < s.speed * dt * 0.3 ? s.ket + dt : 0;
+    // Hẻm hay ngách hẹp: qua đường giữa rồi thì độ sâu giảm lại, dừng ở đó.
+    const quaGiua = rim.vien && sau > calmOf(rim) && sau < s.sau - 1e-6;
+    s.sau = sau;
+    if (sau >= rim.release || s.ket > KET || quaGiua) s.active = false;
+  }
+  s.p = { x: p.x, z: p.z };
   if (s.active) {
     s.t += dt;
     const dir = aim(rim, s.b, p);

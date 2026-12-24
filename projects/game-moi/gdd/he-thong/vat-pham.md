@@ -155,6 +155,23 @@ Stasis dùng lại được không giới hạn số lần (D-EXP-28). Hành vi 
 
 **E6. Chìa.** Bộ kích nguồn (TOL-401) mở cửa khóa nguồn trong Station Cinder. Máy cắt thân tàu (TOL-402, Sau MVP) mở vách vào Cradle Interior. Chìa là mở khóa chung, không chiếm ô Toolbelt, không cần mang theo (REFERENCE).
 
+#### Giật lùi khi bắn
+
+Ngoài không gian không có chỗ tựa chân, bắn là bị đẩy ngược lại. Mỗi súng một lực. Nguồn số: `config/chuong-1/RecoilProfile.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh).
+
+| Mỗi phát | Plasma Tether | Stasis Gun | Plasma Rifle |
+|---|---|---|---|
+| Người lùi ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,10 u (1,55 u/s) |
+| Súng thụt về rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,10 u trong 0,10 giây |
+| Thân ngả ra sau | 6 độ trong 0,2 giây | 16 độ trong 0,4 giây | 9 độ trong 0,16 giây |
+| Rung màn hình | Không | 5 px trong 0,12 giây | 2 px trong 0,06 giây |
+
+- Người lùi là thật, có trong mô phỏng. Đang giữ phím bay thì lực đẩy còn một nửa. Đang Dash thì không lùi.
+- Chặn ở vách như mọi chuyển động khác. Lùi sẽ đưa người vào sát hazard dưới 0,3 u thì bỏ phần lùi, giữ các lớp còn lại.
+- Không làm lệch hướng ngắm, không ngắt thao tác, không tốn Oxy.
+- Plasma Tether đang giữ luồng thì không giật theo nhịp. Khoan và cắt không lùi, chỉ rung tay.
+- Bật Giảm chuyển động: tắt rung màn hình, giữ người lùi và súng thụt.
+
 ### 2.5 Công thức và Xưởng
 
 **C1. Chế tức thời (K35, D-ST-03. LOCKED).** Tinh chế, chế trang bị và nâng cấp ở Xưởng xong ngay khi xác nhận, làm hàng loạt được (trừ trang bị, nâng cấp, sửa khoang). Không có hàng đợi và không chờ qua ngày. Giao dịch nguyên tử: host trừ đủ nguyên liệu rồi trả kết quả đúng một lần, thiếu một món thì không trừ gì.
@@ -365,7 +382,7 @@ stateDiagram-v2
 
 Vật liệu công thức RCP-213 là REFERENCE chuyển từ công thức dụng cụ choáng cũ. SLV-101 là phế liệu rời, SLV-104, 111, 112, 203, 303 là Salvage Container, còn lại là node. Trọng số, số lượng rơi và độ bền của chương 1 là PROPOSED. SLV-104 rút 2 loại khác nhau, xuất phát từ `broken_crate_demo` của ReferenceValues rồi nâng tỉ lệ bo mạch, vì bốn việc sửa đầu chương đều cần nó. Độ cứng là PROTOTYPE. Chương 2 đến 5 vẫn REFERENCE.
 
-Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,4 u, SLV-104 1,0 u, SLV-105 2,2 u, SLV-111 1,1 u, SLV-112 1,7 u. Điểm khai thác không chắn đường bay. SLV-105 không vẽ dài hơn 2,2 u, vì chỗ đặt trong Xác lớn chỉ cách nhau từ 2 u.
+Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,4 u, SLV-104 0,8 u, SLV-105 2,2 u, SLV-111 0,75 u, SLV-112 1,1 u. Điểm khai thác không chắn đường bay. SLV-105 không vẽ dài hơn 2,2 u, vì chỗ đặt trong Xác lớn chỉ cách nhau từ 2 u.
 
 <!--B:NODE-->
 | SLV ID | Tên | Dải | Cách lấy | Dụng cụ | Độ cứng | Độ bền | Số lần quay | Bảng rơi (ID, trọng số, số lượng) | Nhãn |
@@ -674,3 +691,5 @@ Nghiệm thu (đạt hoặc không):
 | 2026-12-23 | Viết lại theo gói bàn giao 22/12. Đổi trang bị sang TOL-601 đến 607, công thức chế trang bị RCP-211 đến 214, Blueprint BPR-111, 112. Sản phẩm một công thức một đơn vị (RCP-6xx, 7xx), họ sinh học theo loài CGO-151 đến 154. Cargo tính kg, bỏ đơn vị Khối và cổng mềm chậm gấp 4 (hard gate). Mô chung SMP-101, 201, 301 và SMP-192, 292 gỡ, mẫu chết theo loài. Gỡ TOL-102, 201, 202, 203, 211, 301, 501, CON-102, 103, 106, BPR-101 đến 103, UPG-MIN, HAR, NET, RACK, CGO-105, 106, 107, 121, 141, 206, 207, 221, 306, 307, 321, RCP đóng kiện và đóng lồng, RCP-201 đến 204, 208, 132, 133, 136. Bỏ mục Kho cấp 2. Đổi tên SLV-103, 202 và COM-105. sim/vat-pham.mjs ngừng dùng | Brief đợt 14, D-EXP-09 đến 44, D-ST-01 đến 04, D-C1-11 đến 17 | gd-items |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | Ghi cỡ hình bảy điểm khai thác chương 1 | GDM duyệt concept vật phẩm 24/12, đo chồng hình trên chunk Xác lớn | GDM |
+| 2026-12-24 | Ba hòm SLV-104, 111, 112 nhỏ lại còn 0,8, 0,75 và 1,1 u | Đồ vật phải đúng tỉ lệ với người (Lead), bảng `ban-giao/art/ti-le-do-vat.md` | GDM |
+| 2026-12-24 | Đợt 26: giật lùi khi bắn, mỗi súng một lực (2.4). Số PROTOTYPE | Lead chơi bản web | gd-tech |

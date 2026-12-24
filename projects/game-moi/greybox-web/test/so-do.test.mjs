@@ -14,7 +14,7 @@ test('params: khóa Bảng.Trường, null lấy ở TempValues, không còn nul
   params.init(ctx);
   const p = ctx.params;
   assert.equal(p['PlayerMovement.MaxMoveSpeed'], 6);
-  assert.equal(p['PlayerMovement.TurnSpeed'], 720);
+  assert.equal(p['PlayerMovement.TurnSpeed'], 1200);
   assert.equal(p['ExtractionProfile.CorridorWidth'], 6);
   assert.equal(p['HazardProfile.H02.HitInterval'], 5);
   assert.equal(p['HazardProfile.H03.SafetyClearance'], 3);
@@ -262,9 +262,11 @@ test('quãng ngắn nhất trên map dự phòng khớp bảng 6.1 của gd-worl
 });
 
 // HUD và bản đồ: phần tính của src/tools.
-import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, mauBanDo, vatTrenBanDo, xoayBanDo, mucOxy, doNhay, moHinhHud, thuocDo,
+import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, diaDanhMoi, xepNhan, mucOxy, doNhay, moHinhHud, thuocDo,
   bienCanh, vatBanDo, docMapChon, cuaTheoPhim } from '../src/tools/logic.mjs';
-import { veHud, veWorldMap } from '../src/tools/ve.mjs';
+import { readFileSync } from 'node:fs';
+import { gan as near } from './khung.mjs';
+import { veWorldMap } from '../src/tools/ve.mjs';
 
 const BIEN = bienBanDo(data.MapBounds);
 
@@ -286,6 +288,8 @@ test('bản đồ: chỉ vẽ vật cản dài từ 3 u, không vẽ tường t�
 test('bản đồ: cỡ, chỗ đặt, tỷ lệ, độ đục và màu lấy từ MapDisplay, MapDisplayElement', () => {
   const g = gia();
   assert.deepEqual(khungBanDo(g.ctx, 'minimap'), { x: 1524, y: 54, w: 300, h: 212, tiLe: [5.3, 3.75], doDuc: 1, coNhoNhat: 3 });
+  // Đang đánh Scrapmaw thì Minimap còn nửa cỡ, vẫn sát lề phải.
+  assert.deepEqual(khungBanDo({ ...g.ctx, boss: { state: 'p2' } }, 'minimap'), { x: 1674, y: 54, w: 150, h: 106, tiLe: [2.65, 1.875], doDuc: 1, coNhoNhat: 3 });
   assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 151, w: 1280, h: 900, tiLe: [3.32, 2.35], doDuc: 0.97, coNhoNhat: 3 });
   assert.equal(mauBanDo(g.ctx, 'Obstacle'), '#8A8A9A');
   assert.equal(mauBanDo(g.ctx, 'CinderEntrance'), '#B478FF');
@@ -453,30 +457,23 @@ test('số đo: đòn phát đúng bước thoát thì không ghi, đòn trướ
   assert.equal(f.hazardHits.length, 1);
 });
 
-test('World Map: tiêu đề nằm trong khung và không đè chữ hay thanh Oxy của HUD', () => {
-  const g = gia();
-  Object.assign(g.ctx.player, { oxygen: 30, oxygenMax: 330, bottles: 2 });
-  g.ctx.map.corridor = { minX: -6, maxX: 0, minZ: 0, maxZ: 72 };
-  g.ctx.metrics.dashThieu = g.ctx.tick;
-  // Canvas giả: ghi lại hộp của từng dòng chữ, bề ngang ước lượng 0,6 lần cỡ chữ mỗi ký tự.
-  const hop = [];
-  const ve = new Proxy({ font: '', textAlign: 'left', fillText(s, x, y) {
-    const co = Number(/(\d+)px/.exec(this.font)[1]);
-    const rong = String(s).length * co * 0.6;
-    const x0 = this.textAlign === 'right' ? x - rong : this.textAlign === 'center' ? x - rong / 2 : x;
-    hop.push({ s: String(s), x0, x1: x0 + rong, y0: y - co / 2, y1: y + co / 2 });
-  } }, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
-  const trang = { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8,
-    lucCham: 0, lucNhan: -9, nhan: '', banDoMo: true };
-  veWorldMap(ve, g.ctx, trang);
-  veHud(ve, g.ctx, trang, 10);
-  const tieuDe = hop.find((h) => h.s.startsWith('WORLD MAP'));
-  const k = khungBanDo(g.ctx, 'world_map');
-  assert.ok(tieuDe.x0 >= k.x && tieuDe.x1 <= k.x + k.w && tieuDe.y0 >= k.y && tieuDe.y1 <= k.y + k.h, 'tiêu đề lọt ngoài khung');
-  const hud = [...hop.filter((h) => h !== tieuDe && h.s !== 'Ember Anchorage'), { s: 'thanh Oxy', x0: 96, x1: 516, y0: 94, y1: 120 }];
-  for (const h of hud) {
-    assert.ok(h.x1 <= tieuDe.x0 || h.x0 >= tieuDe.x1 || h.y1 <= tieuDe.y0 || h.y0 >= tieuDe.y1, `tiêu đề đè lên "${h.s}"`);
+test('World Map: phép chiếu khớp tranh map của Art, vẽ được khi tranh chưa nạp', () => {
+  const v = JSON.parse(readFileSync(new URL('../anh/ui/tranh/map-vung.json', import.meta.url), 'utf8'));
+  const K = KHUNG_TRANH;
+  assert.deepEqual([K.x, K.y, K.w, K.h], v.man);
+  const co = v.co[0] / v.man[2];
+  for (const [x, z] of [[0, 36], [100, 56], [470, -100], [240, 190]]) {
+    const d = xoayBanDo(x - K.tam.x, z - K.tam.z, K.tiLe);
+    const q = v.u_sang_px;
+    near(K.w / 2 + d.x, (q.a * x + q.c * z + q.e) / co, 0.5);
+    near(K.h / 2 + d.y, (q.b * x + q.d * z + q.f) / co, 0.5);
   }
+  const g = gia();
+  g.ctx.map.corridor = { minX: -6, maxX: 0, minZ: 0, maxZ: 72 };
+  const chu = [];
+  const ve = new Proxy({ fillText: (t) => chu.push(t) }, { get: (o, k) => (k in o ? o[k] : () => {}), set: () => true });
+  veWorldMap(ve, g.ctx, { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8 });
+  assert.ok(chu.includes('Ember Anchorage'));
 });
 
 // Mốc 2 và 3: đổi cảnh, chọn map.
@@ -577,7 +574,7 @@ test('HUD: nhắc cổng và buồng, báo Beacon chưa bật, cửa đóng, bu�
   Object.assign(p, { x: 30, z: 11 });
   assert.equal(nhac(null), 'Cửa đóng (bản thử: phím 1)');
   g.ctx.tow = { attachedId: 'POD-LINH', pods: [{ id: 'POD-INGRID', delivered: true }, { id: 'POD-LINH', delivered: false }] };
-  assert.deepEqual(moHinhHud(g.ctx).buong, ['Đang kéo buồng: tốc độ x0,5, Oxy x1,25, không Dash', 'Buồng đã đưa về B1: 1/2']);
+  assert.deepEqual(moHinhHud(g.ctx).buong, ['Đang kéo buồng: tốc độ x0,5, Oxy x1,25, không Dash', 'Buồng đã về Bến kéo: 1/2']);
 });
 
 test('góc trên màn: 0 là thẳng lên, 90 là sang phải, theo đúng phép chiếu của camera', () => {
@@ -646,4 +643,29 @@ test('bản ghi phím: decline nằm ở bit cuối, phát lại ra đúng, bả
   // 63: sáu phím cũ cùng giữ, chưa có bit decline.
   const cu = metrics.giaiInput([1, 0, 0, 0, 0, 0, 63]);
   assert.deepEqual([cu.dash, cu.useOxygenHeld, cu.decline], [true, true, false]);
+});
+
+test('địa danh World Map: tới gần mới biết, ngách quên theo chuyến, hẻm và mốc nhớ lại, nhãn không đè nhau', () => {
+  const g = gia({ landmarks: [] });
+  Object.assign(g.ctx.map, {
+    pockets: [{ id: 'P1', name: 'Hốc', note: '', open: false, mouths: [{ x: 50, z: 0 }], rooms: [{ x: 55, z: 0 }] }],
+    places: [{ id: 'L1', kind: 'Landmark', name: 'Mốc', note: '', path: [[0, 0], [40, 0]], r: 12 }],
+  });
+  Object.assign(g.ctx.player, { x: 20, z: 13 });
+  const thay = new Set();
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), []);
+  g.ctx.player.z = 11; // gần giữa đoạn, xa hai đầu
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), [{ id: 'L1', giu: true }]);
+  Object.assign(g.ctx.player, { x: 58, z: 0 });
+  thay.add('L1');
+  assert.deepEqual(diaDanhMoi(g.ctx, thay), [{ id: 'P1', giu: false }]);
+  const co = (s) => vatTrenBanDo(g.ctx, s).filter((v) => ['Landmark', 'PocketClosed'].includes(v.loai)).map((v) => v.loai);
+  assert.deepEqual([co(), co(new Set(['L1', 'P1']))], [[], ['Landmark', 'PocketClosed']]);
+
+  const o = { x: 500, y: 300, w: 200, h: 80, can: true };
+  const [a, b, c] = xepNhan([o, o, { ...o, can: false }], [{ x: 500, y: 300, w: 60, h: 60 }], { x: 0, y: 0, w: 1000, h: 600 });
+  assert.ok(Math.abs(a.x - b.x) >= 200 || Math.abs(a.y - b.y) >= 80);
+  assert.ok(Math.abs(a.y - 300) >= 70 && Math.abs(b.y - 300) >= 70); // tránh cả dấu ở giữa
+  assert.equal(c, null); // hết chỗ thì bỏ, trừ nhãn buộc phải hiện
+  assert.deepEqual(xepNhan([{ ...o, can: false }, o], [], { x: 0, y: 0, w: 100, h: 100 }), [null, { x: 500, y: 300 }]);
 });

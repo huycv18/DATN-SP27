@@ -4,7 +4,7 @@ Người viết: Tech Lead, 2026-12-23. Lead nói ở phiên Tech Lead: "À về
 
 **Chưa làm gì cho tới khi có hình 2D nhân vật đã duyệt.** File này để Art vẽ đúng thứ cần và để Dev bắt tay ngay khi có hình.
 
-**Lead chốt 2026-12-23: "Thử web trước".** Chỉ dựng cho bản web, chưa đổi luật của game Unity.
+**Lead chốt 2026-12-24: "Chúng ta dùng assets 2D và nhân vật 3D thôi".** Áp cho cả Unity, thay mốc "Thử web trước" ngày 2026-12-23.
 
 ## Thứ tự
 
@@ -13,7 +13,7 @@ Lead 2026-12-23, ở phiên GDM: "Nào chốt xong nhân vật thì chuyển nh�
 1. Lead gật mẫu đồ EVA (ART-38).
 2. Art giao ba góc thẳng, bảng màu và ảnh mặt của Việt, rồi của Niamh (ART-26).
 3. Có hình của ai thì dựng người đó và đưa vào greybox ngay. Việt trước, Niamh nối tiếp, không chờ Lead xem xong Việt.
-4. Lead xem trong game rồi góp ý. Có dùng 3D cho Unity hay không thì chốt sau, theo hai số ở mục "Khi Lead xem trong game".
+4. Lead xem trong game rồi góp ý. Unity cũng dùng nhân vật 3D (Lead 2026-12-24).
 
 ## Phạm vi
 
@@ -44,10 +44,10 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Đồ sau lưng | Bộ đẩy, bình Oxy, túi Cargo là ba khối rời gắn vào điểm neo ở lưng. Nâng cấp là thay khối, không sửa model người |
 | Màu | Hai mức sáng tối, không bóng loáng. Viền ngoài tối, không viền đen bên trong, theo style của map |
 | Mặt | Dán hình 2D của Art |
-| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,80 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
+| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,94 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
 | Ghép vào cảnh 2D | Vẽ nhân vật ra một canvas trong suốt riêng, rồi đặt vào cảnh như một hình sprite. Nhờ vậy thứ tự che nhau, lỗ khoét và bóng giữ nguyên code hiện có |
 | Góc nhìn | Camera trực giao theo đúng `yawDeg`, `pitchDeg` của `ctx.camera`, nên xoay camera thì nhân vật vẫn đúng |
-| Động tác | Lơ lửng, bay nghiêng theo hướng, Dash, ngắm, giữ thao tác, ngạt. Chỉ đọc `ctx`, không đổi mô phỏng |
+| Động tác | `viec.mjs` đọc `ctx` ra việc đang làm, `dang.mjs` ra góc khớp: lơ lửng, cử chỉ riêng khi đứng yên 5 giây, lấy đà, bay, vào cua, hãm, Dash, giữ luồng Tether, giật súng, khoan, cắt, nhặt, mở hòm, kéo buồng, Recall, uống Oxy, trúng đòn, choáng, ngạt, và đứng, đi, bưng, giao ở cảng. Không đổi mô phỏng |
 | Máy không có WebGL | Vẽ trụ như hiện nay |
 
 Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 KB) và `three.core.js` (1,5 MB), đặt trong `greybox-web/thu-vien/`. Lead cho tải 2026-12-23, đã đặt sẵn, tải từ npm, mã băm khớp. Không sửa hai file này. Bộ gom Artifact (`artifact/gom.mjs`) đã lấy thư mục này (2026-12-24).
@@ -67,8 +67,20 @@ Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 
 
 ## Sang Unity
 
-- three.js xuất được model ra GLB để đưa vào Unity. Hai mức sáng tối và viền phải làm lại bằng shader Unity.
-- Luật Lead chốt 2026-11-23 ghi mọi asset là 2D. Nhân vật 3D là ngoại lệ mới, Nhân vật 3D hiện chỉ là bản thử trên web. Lead chốt cho Unity rồi mới sửa `ky-thuat.md` 2.6 và `nguoi-choi.md` 7c (số hướng vẽ của nhân vật).
+Lead chốt nhân vật 3D cho cả Unity (2026-12-24). Cách ghép vào cảnh 2D ở `gdd/he-thong/ky-thuat.md` luật 36c (PROPOSED). Bảng dưới đọc từ code, chưa xuất hay nhập thử lần nào.
+
+| Phần của bản web | Sang Unity |
+|---|---|
+| Hình khối (khối ống dựng từ số đo, `so-do.mjs`, `khoi.mjs`) | Mang được bằng cách xuất GLB. Cần thêm `GLTFExporter` của three.js, chưa có trong `thu-vien/`. Xuất thử: TBD |
+| Hình phủ `anh/nhan-vat/*.webp` và công cụ `cat_hinh.py`, `so_do.py` | Dùng lại ảnh. Uv riêng của ba góc có theo GLB đúng không: TBD |
+| Shader phủ ba góc, màu lúc ngạt, kính mũ | Viết lại bằng shader Unity |
+| Viền mực từng bộ phận và viền ngoài quanh người | Viết lại |
+| Khớp (nhóm lồng nhau, không có xương và skin) | Vị trí khớp dùng làm tham chiếu. Rig xương và skin làm lại nếu cần khớp mềm |
+| Hoạt ảnh (`dang.mjs` tính góc khớp theo trạng thái) | Không xuất ra được clip. Làm clip theo `ho-so-nhan-vat.md` mục 7, hoặc chép công thức sang C#: chọn cách nào TBD |
+| Cỡ model (`bu` 1/0,905 cho Việt, 0,8/0,684 cho Niamh) | Đo lại trong Unity, đạt 83 px và 78 px trên màn |
+| Ghép qua canvas riêng | Cùng ý, làm lại bằng camera phụ và RenderTexture |
+
+Còn TBD: ai dựng, rig và làm hoạt ảnh cho Unity, thời gian dựng một nhân vật (chưa ghi lại nên không đoán).
 
 ## Ghi chú người dựng (2026-12-24, bản 2)
 
@@ -82,10 +94,22 @@ Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model:
 | Nét vẽ | `tools/nhan-vat-3d/cat_hinh.py` cắt góc trước, nghiêng, sau thành hình phủ `anh/nhan-vat/*.webp`, shader chọn góc theo hướng bề mặt |
 | Chỗ bị che trong tranh | Lấp bằng màu cạnh đó hoặc màu nền của bộ phận. Sọc cam, hồng ở tay và đùi được kéo thẳng cho ba góc khớp nhau |
 | Nét mực | Mỗi bộ phận có viền riêng, thêm viền ngoài quanh cả người |
-| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic |
+| Dựng riêng | Kính và vành mũ, khăn vai của Việt, ống thở, quai đeo, dây túi, đèn, cần ăng ten, búi tóc trong mũ. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, chừa trán và mặt, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
+
+Đồ ngoài không gian dựng lại 2026-12-24 theo tranh mới ở `chinh/gen/` (`viet-ngoai-xoay3-1.png`, `niamh-ngoai-xoay-v3-3.png`). Khác với lần trước:
+
+- `KHUNG` trong `so_do.py` ghi file tranh riêng cho từng bộ. Đồ ngoài đo đúng px của ảnh gốc, đồ trạm giữ nguyên tranh, số đo và hình phủ cũ.
+- Vòng màu (sọc tay, sọc đùi, đai của Niamh, cổ găng, cổ bốt, đế) là vòng màu trơn có nét mực hai mép (`tron`, `net`), không cắt từ tranh, nên nhìn góc nào cũng liền.
+- Đầu trong mũ cắt từ chính tranh đồ ngoài, không mượn đồ trạm nữa.
+- Điểm của ống, quai, đèn trong `RIENG` (`dung.mjs`) ghi bằng px của tranh, code tự đổi ra đơn vị model.
+- Đèn sau lưng luôn quay mặt sáng về phía người xem, vì tranh vẽ mặt đèn ở cả ba góc.
+- Mép trên của kính mở quá đỉnh mũ (`moMu` ở `khoi.mjs`), đầu Niamh ngửa 18 độ trong mũ (`ngua` ở `dung.mjs`), để camera chúc 45 độ thấy trọn mặt.
+- Đáy vòi xả, đơn vị model, trong khớp `lung`: Việt (0, -0,108, 0,035), Niamh (0,001, -0,025, 0,078). Lấy từ hàng cuối của bộ phận `voi` trong `so-do.mjs`.
 
 Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.
 
-Chỗ còn lệch so với hình: bàn tay liền ngón, mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt, cổ tay và khuỷu có vòng màu đều thay cho chi tiết nhỏ. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn nằm trong ba lô. Chỉ có một biểu cảm mặt.
+Chỗ còn lệch so với hình: bốn ngón tay liền nhau (đồ ngoài có ngón cái rời), mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt. Ở đồ ngoài, sọc màu chạy ngang chứ không cong, và nhìn thẳng từ trước thì đèn cùng cần ăng ten bị vai, mũ che gần hết vì ba góc trong tranh đặt chúng ở ba chỗ khác nhau. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn gộp trong bình của Việt và ba lô của Niamh. Chỉ có một biểu cảm mặt.
+
+Đồ trạm vẫn cắt từ tranh xoay cũ, chỉ bỏ túi đùi của Việt và đuôi ngựa của Niamh, vì thân và nét áo ở bản v2 gần như không đổi.
 
 Phải làm lại khi sang Unity: shader phủ ba góc, viền mực, và khớp (đang là nhóm lồng nhau, không có xương và skin). Hình phủ và số đo dùng lại được.

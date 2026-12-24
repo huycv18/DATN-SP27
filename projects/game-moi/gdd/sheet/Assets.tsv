@@ -1,11 +1,11 @@
 STT	Asset Name	Phiên bản	Priority	Link	Note
-1	Skin người chơi, rig chung (MVP 2 skin, cả game 4)	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Một rig chung, mỗi skin chỉ đổi hình bộ phận. Hướng vẽ đề xuất, chưa chốt: chéo xuống và chéo lên, lật gương ra 4 hướng
-2	Người vớt Ingrid và Linh (mỗi người 4 clip riêng, 5 biểu cảm)	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7. Chung rig nhân loại với người chơi
+1	Model 3D người chơi, rig chung (MVP 2 skin, cả game 4)	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Dựng từ tranh 2D ba góc đã duyệt, quay mọi hướng nên không vẽ sprite theo hướng. Một rig chung cho người chơi
+2	Người vớt Ingrid và Linh (mỗi người 4 clip riêng, 5 biểu cảm)	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7. Hình 2D. Có chung rig với người chơi hay không: TBD
 3	Thương nhân Tikko, rig Oru (6 clip, 5 biểu cảm) và vài biến thể màu Oru không tên cho Tàu vội	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7, tram-va-cang.md mục 7. Tàu vội dùng lại rig Tikko, chỉ đổi màu
 4	Biểu cảm người chơi (8)	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7. Đổi trong 1 khung hình khi có sự kiện
 5	Mảnh bộ đồ theo nâng cấp (8 biến thể: bình Oxy 2, Suit 2, bộ đẩy 2, Cargo 2)	MVP	High		Nguồn: ho-so-nhan-vat.md mục 7, nguoi-choi.md mục 2.6. Ghép chồng lên rig, không vẽ lại nhân vật. Cả game 18 biến thể
-6	Clip người chơi ngoài không gian (17 clip): Idle trôi, Bay, Phanh, Dash, Nhặt, Khai thác, Bắn vũ khí, Kéo vật, Kích Recall, Chia Oxy, Trao đồ, Trúng đòn, Ngạt, Được cứu, Gục và thất bại, Ping, Bắn Plasma Tether	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. 2 hướng vẽ (đề xuất) thành 34 bộ, dùng chung cho mọi skin. Không clip nào chạm sàn. Clip Khai thác dùng cho cả Drill và hai Cutter, đổi sprite cầm tay
-7	Clip người chơi trong trạm (7 clip): Idle, Đi, Mang thành phẩm, Lấy và giao thành phẩm, Tương tác, Mặc bộ đồ, Thức dậy từ buồng ngủ đông	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. 2 hướng vẽ (đề xuất) thành 14 bộ. Clip Đi lên xuống riêng chỉ cần nếu chọn vẽ thêm hướng. Tương tác dùng cho mọi thao tác ở cảng và sửa khoang
+6	Clip người chơi ngoài không gian (17 clip): Idle trôi, Bay, Phanh, Dash, Nhặt, Khai thác, Bắn vũ khí, Kéo vật, Kích Recall, Chia Oxy, Trao đồ, Trúng đòn, Ngạt, Được cứu, Gục và thất bại, Ping, Bắn Plasma Tether	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Hoạt ảnh trên rig 3D, mỗi clip làm một lần, dùng chung cho mọi skin. Không clip nào chạm sàn. Clip Khai thác dùng cho cả Drill và hai Cutter, đổi sprite cầm tay
+7	Clip người chơi trong trạm (7 clip): Idle, Đi, Mang thành phẩm, Lấy và giao thành phẩm, Tương tác, Mặc bộ đồ, Thức dậy từ buồng ngủ đông	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7. Hoạt ảnh trên rig 3D, mỗi clip làm một lần. Tương tác dùng cho mọi thao tác ở cảng và sửa khoang
 8	Clip riêng NPC (14 clip): Ingrid 4, Linh 4, Tikko 6	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7
 9	Rig nhân loại và rig Oru (cả game 3 rig, rig trẻ em làm Sau MVP)	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7
 10	Clip idle riêng 4 preset người chơi, đứng tại chỗ (MVP 2, cả game 4)	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7, cot-truyen.md mục Tính cách bốn hồ sơ mặc định. Chỉ là nền, không gợi vai
@@ -29,7 +29,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 28	VFX Tê liệt của Stasis Gun: đạn choáng, thân co cứng, vòng sáng cạn dần theo thời gian	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Vòng dùng lại hình vòng bắt
 29	VFX miễn nhiễm Tê liệt: tia nảy ra và dấu miễn nhiễm	MVP	Medium		Nguồn: combat-driftlife.md mục 7. Một dấu dùng chung, loài nào miễn nhiễm chưa quyết
 30	VFX Plasma Rifle: chớp nòng, đạn, tia trúng, dấu hết đạn	MVP	High		Nguồn: combat-driftlife.md mục 2.7. Dùng lại tia trúng của Tether, đổi màu
-31	VFX hạ Driftlife: con vật vỡ, mẫu chết trôi ra có viền nhặt	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Mảnh vỡ dùng chung, đổi màu theo loài
+31	VFX hạ Driftlife: thân còn nguyên, buông lơi, màu xỉn, có viền nhặt	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Không có mảnh vỡ. Dáng chết từng loài đã có hình
 32	VFX Scrapmaw: neo rạn lan và đứt văng, thân chớp xám khi bắn vô hiệu, vỏ bật ra khi lộ lõi, nhịp đập trước khi khép	MVP	Medium		Nguồn: combat-driftlife.md mục 7
 33	VFX bộ đẩy: phụt ngược hướng đẩy khi Bay, phụt ngược hướng trôi kèm bụi băng khi Hãm, vệt mờ 3 khung và phụt lớn khi Lướt, phụt lớn hơn khi túi nặng	MVP	Highest		Nguồn: nguoi-choi.md mục 7. Một cụm hạt khí, đổi hướng và cỡ cho Bay, Phanh, Dash. Thân nghiêng 10 độ bằng code
 34	VFX Ngạt: viền màn hình tối, đồng hồ vòng quanh đầu, nhân vật co, túi mở	MVP	Highest		Nguồn: nguoi-choi.md mục 7, ux-ui.md mục 2.6. Chỉ co-op. Đồng đội thấy chỉ báo vị trí người ngạt

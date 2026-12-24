@@ -1,9 +1,14 @@
 // Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, tia Tether và vòng bắt, đồ rơi, độ bền node.
 // Chỉ đọc ctx. Màu và cỡ ở file này là PROPOSED, chỉ để nhìn ra loài và trạng thái trên khối.
-import { MAU, shade } from './mau.mjs';
+import { MAU, hexToRgb, shade } from './mau.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
+import { glow } from './dem.mjs';
+import { dauDungCu } from './dung-cu.mjs';
+import { dinhKhungBat } from './bat.mjs';
+import { rayCircle } from '../gear/geometry.mjs';
+import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 export const SPECIES = {
   'DL-G01': { name: 'Driftmoth', color: '#C9A0F0', height: 0.35 },
@@ -50,23 +55,26 @@ export function attacksOf(ctx) {
   return list.filter((a) => a && a.phase !== 'recover');
 }
 
-// Nền vùng báo: vẽ trước vật đứng.
+// Màu báo đòn (combat-driftlife.md, dòng Báo trước đòn), dùng chung cho thân và vùng: đòn hẹp vàng, đòn vùng và nón tầm trên 3 u đỏ.
+export const mauDon = (at) => (at.shape === 'circle' || (at.shape === 'cone' && at.range > 3) ? '#FF3B30' : '#FFB020'); // vật cảnh
+
+// Nền vùng báo: vẽ trước vật đứng. Báo trước thì nhạt, đang gây đòn thì đậm.
 export function drawAttackFill(g, cam, attacks, time) {
   for (const at of attacks) {
     const pulse = 0.5 + 0.5 * Math.sin(time * 14);
     path(g, screenPoly(cam, attackPoly(at), 0));
-    g.fillStyle = at.phase === 'active' ? 'rgba(255, 70, 70, 0.55)' : `rgba(255, 140, 40, ${(0.18 + 0.14 * pulse).toFixed(3)})`;
+    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${at.phase === 'active' ? 0.6 : (0.18 + 0.14 * pulse).toFixed(3)})`;
     g.fill();
   }
 }
 
-// Viền vùng báo: vẽ đè lên cảnh để vật cản không giấu mất.
+// Viền vùng báo: vẽ đè lên cảnh để vật cản không giấu mất. Báo trước nét đứt, đang gây đòn nét liền và dày.
 export function drawAttackOutline(g, cam, attacks) {
   for (const at of attacks) {
     path(g, screenPoly(cam, attackPoly(at), 0));
     g.setLineDash(at.phase === 'active' ? [] : [12, 8]);
-    g.strokeStyle = at.phase === 'active' ? '#FF4646' : '#FF8C28';
-    g.lineWidth = 3;
+    g.strokeStyle = mauDon(at);
+    g.lineWidth = at.phase === 'active' ? 5 : 3;
     g.stroke();
   }
   g.setLineDash([]);
@@ -96,15 +104,14 @@ function creatureColor(c) {
 export function drawCreature(g, cam, c, time) {
   const h = creatureHeight(c);
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.state === 'attack' ? '#FF4646' : MAU.ink, width: c.state === 'attack' ? 4 : 2 });
+  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.attack ? mauDon(c.attack) : MAU.ink, width: c.attack ? 4 : 2 });
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
 }
 
-// Con vật vẽ bằng ảnh: viền đỏ lúc ra đòn và dấu chỉ hướng vẫn đè lên như khối. Ảnh không lật theo hướng (sáng sẽ sai phía).
+// Con vật vẽ bằng ảnh: thêm viền màu đòn lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
 export function drawCreatureCue(g, cam, c) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  if (c.state === 'attack') ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
-  if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + creatureHeight(c));
+  if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: mauDon(c.attack), width: 4, h: y0 });
 }
 
 function drawFacing(g, cam, c, top) {
@@ -136,18 +143,46 @@ function bar(g, x, y, width, ratio, color) {
 
 const MARK = { alert: ['!', '#FFE65A'], flee: ['>>', '#A8E8FF'] }; // tê liệt do bat.mjs vẽ
 
-// Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên loài ở con đầu đàn.
-export function drawCreatureMarks(g, cam, creatures, boss) {
-  const named = new Set();
+// Tên sinh vật chỉ hiện cho con đang ngắm, con đang bắt, và con đầu tiên của mỗi loài gặp trong chuyến (4 giây).
+const TAM_NGAM = 8; // u
+const GIAY_GAP = 4;
+
+/** Con gần nhất trên đường ngắm, null khi không ngắm trúng con nào. */
+export function conNgam(creatures, pl, input) {
+  const [dx, dz] = input?.aimActive ? [input.aimX - pl.x, input.aimZ - pl.z] : [pl.faceX, pl.faceZ];
+  const L = Math.hypot(dx, dz);
+  let best = null;
+  let gan = TAM_NGAM;
+  for (const c of L ? creatures : []) {
+    const t = rayCircle(pl.x, pl.z, dx / L, dz / L, c.x, c.z, c.hitRadius ?? c.radius);
+    if (t !== null && t <= gan) { best = c; gan = t; }
+  }
+  return best;
+}
+
+/** Nhớ loài đã gặp trong chuyến. Trả tập mã các con được hiện tên lúc này. trongMan(c): con đó có trên màn không. */
+export function createTenLoai() {
+  const gap = new Map(); // loài -> { id, luc }
+  return {
+    quen: () => gap.clear(),
+    cua(creatures, { pl, input, giu, time, trongMan }) {
+      const hien = new Set([giu, conNgam(creatures, pl, input)?.id].filter(Boolean));
+      for (const c of creatures) if (!gap.has(c.speciesId) && trongMan(c)) gap.set(c.speciesId, { id: c.id, luc: time });
+      for (const { id, luc } of gap.values()) if (time - luc < GIAY_GAP && time >= luc) hien.add(id);
+      return hien;
+    },
+  };
+}
+
+// Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên của các con trong tập hienTen.
+// giu: id con đang bị Tether giữ. Con có khung bắt hay vòng tê liệt thì tên và máu dời lên trên khung.
+export function drawCreatureMarks(g, cam, creatures, giu = null, hienTen = new Set()) {
   for (const c of creatures) {
     if (c.speciesId === 'BS-1') continue;
     const top = cam.toScreen(c.x, c.z, FLY + creatureHeight(c));
     const k = cam.scale();
-    const y = top.y - (108 * cam.proj().squash * c.radius) * k - 8;
-    if (!named.has(c.groupId)) {
-      named.add(c.groupId);
-      tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 13);
-    }
+    const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
+    if (hienTen.has(c.id)) tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 20);
     if (c.hp < c.maxHp) bar(g, top.x, y - 8, 46, c.hp / c.maxHp, '#FF5A5A');
     const mark = MARK[c.state];
     if (mark) tag(g, mark[0], top.x + 34, y, mark[1], 18);
@@ -181,7 +216,7 @@ export function drawBeam(g, cam, player, beam, creatures, time) {
   const c = creatures.find((o) => o.id === beam.targetId);
   if (!c || !player) return;
   const slip = beam.state === 'slipping';
-  const a = cam.toScreen(player.x, player.z, 0.6);
+  const a = dauDungCu(cam, player);
   const b = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
   g.lineCap = 'round';
   g.setLineDash(slip ? [8, 10] : [22, 6]);
@@ -200,8 +235,25 @@ export const dropLabel = (drop) => (drop.specimen
   ? `${(SPECIES[drop.specimen.speciesId] ?? UNKNOWN).name}${drop.specimen.live ? '' : ' (chết)'}`
   : `${drop.stack.itemId} x${drop.stack.qty}`);
 
-// Đồ rơi: phế liệu là khối vuông nhỏ, mẫu vật là khối tròn màu loài, mẫu chết thì tối.
-export function drawDrop(g, cam, drop) {
+// Icon của món trên quầng sáng nhỏ. nhip: độ dời của lớp môi trường, quầng sáng đứng yên. Trả false khi chưa có hình.
+export function drawIcon(g, cam, ma, x, z, nhip = null, co = 0.62) {
+  const img = anhVat(ma);
+  if (!img) return false;
+  const p = cam.toScreen(x, z, 0.3 + (nhip?.dy ?? 0));
+  const s = co * 108 * cam.scale();
+  glow(g, cam, x, z, 0.32, '#D8E070', 0.1);
+  g.save();
+  g.translate(p.x, p.y);
+  g.rotate(nhip?.xoay ?? 0);
+  g.drawImage(img, -s / 2, -s / 2, s, s);
+  g.restore();
+  return true;
+}
+
+// Đồ rơi: icon của món trôi trên quầng sáng nhỏ. Chưa có icon thì phế liệu là khối vuông, mẫu vật là khối tròn màu loài.
+export function drawDrop(g, cam, drop, nhip = null) {
+  const ma = drop.specimen ? maMau(drop.specimen.speciesId, drop.specimen.live) : drop.stack.itemId;
+  if (drawIcon(g, cam, ma, drop.x, drop.z, nhip)) return;
   if (drop.specimen) {
     const color = (SPECIES[drop.specimen.speciesId] ?? UNKNOWN).color;
     cylinder(g, cam, drop.x, drop.z, 0.22, 0.2, drop.specimen.live ? color : shade(color, 0.5));
@@ -212,23 +264,14 @@ export function drawDrop(g, cam, drop) {
 
 export function drawDropLabel(g, cam, drop, text = dropLabel(drop)) {
   const p = cam.toScreen(drop.x, drop.z, 0.3);
-  tag(g, text, p.x, p.y - 18, '#D8E070', 13);
+  tag(g, text, p.x, p.y - 24, '#D8E070', 20);
 }
 
-// Độ bền node: chỉ hiện khi đã mẻ. Đang khoan thì thêm tia từ người tới node.
-export function drawNodeWear(g, cam, nodes, height, player, miningId) {
+// Độ bền node: chỉ hiện khi đã mẻ hoặc đang khoan. Tia và tia lửa ở dung-cu.mjs.
+export function drawNodeWear(g, cam, nodes, height, miningId) {
   for (const n of nodes) {
     if (n.done) continue;
     const mining = n.id === miningId;
-    if (mining && player) {
-      const a = cam.toScreen(player.x, player.z, 0.6);
-      const b = cam.toScreen(n.x, n.z, height / 2);
-      for (const [color, width] of [[MAU.ink, 6], ['#FFE65A', 2.5]]) {
-        g.strokeStyle = color;
-        g.lineWidth = width;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-      }
-    }
     if (n.maxDurability > 0 && (mining || n.durability < n.maxDurability)) {
       const top = cam.toScreen(n.x, n.z, height);
       // Cao hơn mặt trên của khối node, màu cam để không lẫn với khối vàng.

@@ -22,6 +22,7 @@ const TYPES = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
+  '.woff': 'font/woff',
 };
 
 // Đường dẫn URL ra file trong ROOT, hoặc null nếu đi ra ngoài.

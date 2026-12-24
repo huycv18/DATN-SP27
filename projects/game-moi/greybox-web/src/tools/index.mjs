@@ -1,10 +1,12 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
-import { napCaiDat, coGiaoDien } from '../data/cai-dat.mjs';
+import { napCaiDat, coGiaoDien, giamChuyenDong, goiY } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
-import { taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
+import { cacVung } from '../ui/hinh-vat.mjs';
+import { laDev } from '../data/dev.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -12,6 +14,8 @@ import { capNhatCang } from '../ui/man/cang.mjs';
 import * as manBanDo from '../ui/man/ban-do.mjs';
 import { lopChung } from '../ui/lop.mjs';
 import { baoDong } from '../ui/bo.mjs';
+import { createChiDan } from './chi-dan.mjs';
+import { taoThanh, veDich } from '../ui/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import { xuatChuyen, tenFile, ghiHoiHuong } from '../metrics/index.mjs';
 import { soDaDoi, datSo } from '../params/index.mjs';
@@ -71,6 +75,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   }
 
   const canvasMoi = (w, h) => Object.assign(doc.createElement('canvas'), { width: w, height: h });
+  trang.canvasMoi = canvasMoi;
 
   // Chép một ô 1 u đã mở sương sang ảnh đang hiện.
   function moO(k) {
@@ -86,6 +91,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       g.fillStyle = 'rgba(255,255,255,0.12)';
       g.fillRect(i, j, 1, 1);
     }
+    trang.daMo.getContext('2d').fillRect(i, j, 1, 1);
     const R = DO_PHAN_GIAI;
     for (const v of Object.values(trang.anhVat)) v.mo.getContext('2d').drawImage(v.du, i * R, j * R, R, R, i * R, j * R, R, R);
   }
@@ -95,6 +101,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const su = trang.suong;
     const R = DO_PHAN_GIAI;
     trang.anh = canvasMoi(su.nx, su.nz);
+    trang.daMo = canvasMoi(su.nx, su.nz); // mặt nạ sương của World Map
+    trang.tamSuong = null;
     trang.anhVat = {};
     for (const id of ['minimap', 'world_map']) {
       const du = canvasMoi(su.nx * R, su.nz * R);
@@ -133,7 +141,20 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (trang.suong !== su) { trang.suong = su; trang.mapCu = null; }
     if (trang.mapCu !== ctx.map) { trang.mapCu = ctx.map; lamAnh(); }
     const p = ctx.player;
-    for (const k of moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius'])) moO(k);
+    const moi = moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius']);
+    if (moi.length) {
+      trang.suong.lan = (trang.suong.lan ?? 0) + 1;
+      const v = cacVung().find((o) => o.vong.some((vong) => trongVien(vong, p.x, p.z)));
+      if (v && !trongCinder(ctx.map)) (trang.suong.vung ??= new Set()).add(v.ten);
+    }
+    for (const k of moi) moO(k);
+    // Địa danh vừa tới gần. Loại nhớ qua chuyến thì theo bản lưu.
+    const nho = ctx.game?.flags;
+    const thay = (trang.suong.thay ??= new Set(Object.keys(nho?.diaDanh ?? {})));
+    for (const d of diaDanhMoi(ctx, thay)) {
+      thay.add(d.id);
+      if (d.giu && nho) (nho.diaDanh ??= {})[d.id] = 1;
+    }
   }
 
   const viec = {
@@ -173,6 +194,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
     trang.banDoMo = mo;
+    trang.chonMap = null;
     ctx.events.emit(mo ? 'map:open' : 'map:close', {});
     viec.ve?.(); // chú giải và màn trạm đổi theo World Map
   }
@@ -180,14 +202,15 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   // Có module game (ctx.game là null hoặc dữ liệu) thì mới có màn mở đầu và màn trạm.
   const coGame = ctx.game !== undefined;
   // Cargo không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
-  const capNhatDung = () => { ctx.debug.paused = trang.che || (trang.man !== null && trang.man.loai !== 'cargo'); };
+  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.dangMo || (trang.man !== null && trang.man.loai !== 'cargo'); };
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
+  if (lop) viec.cheMo = lop.che;
   const lamChung = hanhDong(ctx, trang, viec);
   const veLop = () => {
     const m = trang.man;
     if (!lop) return;
     if (m) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
-    else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx), (mo) => manBanDo.dung(mo));
+    else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));
     else lop.dong();
   };
   viec.ve = () => {
@@ -294,11 +317,25 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     },
   };
 
+  // World Map mở thì mũi tên đi qua các địa danh, không lái người. Bắt trước phần đọc phím của game.
   cua.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const buoc = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code];
+    if (!buoc || !trang.banDoMo || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => v.ten);
+    if (!ds.length) return;
+    const i = ds.indexOf(trang.chonMap);
+    trang.chonMap = ds[i < 0 ? (buoc > 0 ? 0 : ds.length - 1) : (i + buoc + ds.length) % ds.length];
+  }, true);
+
+  const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
+  cua.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || trang.dangMo) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && e.code !== 'F8' && e.code !== 'Escape') return;
     const lop = trang.chonLop && /^(Digit|Numpad)([0234])$/.exec(e.code);
     if (lop) { const l = `L${lop[2]}`; ctx.debug.layers[l] = !ctx.debug.layers[l]; nhac(`Lớp ${l}: ${ctx.debug.layers[l] ? 'bật' : 'tắt'}`); bang.ve(); return; }
+    if (CHI_DEV.test(e.code) && !laDev()) return;
     const lam = PHIM[e.code];
     if (!lam) return;
     // Trên các màn con thì Tab đi giữa các nút (GIAO-DIEN.md).
@@ -309,6 +346,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (!e.repeat) { lam(); bang.ve(); }
   });
   cua.addEventListener('mousemove', (e) => {
+    trang.chuotMap = trang.banDoMo ? sangMan(e) : null;
     if (!trang.thuoc || e.target !== man) return;
     const d = sangMan(e);
     trang.chuot = ctx.camera.toWorld(d.x, d.y);
@@ -325,6 +363,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   ctx.events.on('oxygen:warning', () => { trang.lucCham = giay(); });
   ctx.events.on('game:changed', () => viec.ve());
+  ctx.events.on('dev:changed', () => { if (!laDev()) bang.bat(false); viec.ve(); });
   ctx.events.on('trade:end', () => {
     if (!ctx.game?.lastTrade) return;
     Object.assign(trang, { xemBaoCao: true, menu: null, tamDung: false, hoiBo: false });
@@ -353,6 +392,16 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       trang.lucCham = -99;
     });
   }
+
+  // Chỉ dẫn người mới: một thanh chữ ở đáy màn, đích có vòng sáng. Không dừng game. Đăng ký trước HUD để vòng sáng nằm dưới minimap.
+  const chiDan = createChiDan(ctx);
+  const thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
+  if (thanh) lopChung(man).goc.append(thanh);
+  ctx.render.addOverlay((g, _, view) => {
+    const mo = goiY() && !trang.che ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
+    thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : 'bay');
+    if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong());
+  });
 
   ctx.render.addOverlay((g) => {
     if (!ctx.map || !ctx.player) return;

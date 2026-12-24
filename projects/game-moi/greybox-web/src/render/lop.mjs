@@ -198,11 +198,11 @@ export const RIM_CAM_OUT = 28;
 
 // Lớp ở xa trôi chậm hơn camera (Parallax), nên phải rải xa hơn DecorMargin mới kín màn ở biên cứng.
 // Trả quãng tính từ vùng gốc, theo góc camera mặc định và đáy sâu nhất của lớp.
-export function layerReach(margin, profile) {
+export function layerReach(margin, profile, size = 5) {
   const p = DEFAULT_PROJECTION;
   const low = Math.max(...profile.HeightRange.map(Math.abs));
   const view = Math.hypot(SCREEN_W / 2 / PX_U, (SCREEN_H / 2 / PX_U + p.cb * low) / p.sb);
-  return Math.max(margin, RIM_CAM_OUT + view / profile.Parallax);
+  return Math.max(margin, RIM_CAM_OUT + (view * size) / 5 / profile.Parallax);
 }
 
 export function buildDecor(data, map, rng, params) {
@@ -231,7 +231,7 @@ export function buildDecor(data, map, rng, params) {
   } : null);
   const far = {}; // lớp nào phải rải tới đâu
   for (const id of ['L2', 'L3', 'L4']) {
-    if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id]);
+    if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id], data?.Camera?.[0]?.Size);
   }
   const percentAt = (cell, layer) => {
     const inside = areaOf(cell.tile)[`${layer}CoveragePercent`] ?? 0;
@@ -275,7 +275,7 @@ export function buildDecor(data, map, rng, params) {
       const speed = r() * drift;
       const amp = speed > 0 ? (scatter ? L2_DRIFT_AMP : r.range(0.5, 2)) : 0;
       pieces.push({
-        id: `${layer}:${tile.key}:${pieces.length}`, variant, ax, az,
+        id: `${layer}:${tile.key}:${pieces.length}`, area: areaOf(tile).Area, variant, ax, az,
         x: ax + f * (qx - ax), z: az + f * (qz - az), h: r.range(h0, h1),
         amp, freq: amp ? speed / amp : 0, phase: r() * Math.PI * 2, dir: r() * Math.PI * 2,
       });
@@ -350,7 +350,7 @@ export function buildDecor(data, map, rng, params) {
     } else {
       for (const tile of tiles) {
         const tr = base.fork(`${layer}:${tile.key}`);
-        const perScreen = layer === 'L4' ? 1.5 : 1; // PiecesPerScreen 1..2 và 0..2
+        const perScreen = layer === 'L4' ? 1.5 : 0.5; // PiecesPerScreen 1..2 và 0..2, L0 thưa hơn theo GDM 2026-12-24
         const expected = (perScreen * f * f * tile.w * tile.d) / 251; // 251 u2 là mặt phẳng thấy ở size 5
         const n = Math.floor(expected) + (tr() < expected % 1 ? 1 : 0);
         for (let i = 0; i < n; i++) place(tr, tile, pickIn(tr, areaOf(tile)), tile.x + tr() * tile.w, tile.z + tr() * tile.d);

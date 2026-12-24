@@ -63,7 +63,11 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   const ra = chuTrenCanh(ctx);
   const chu = ra.map((r) => r.s);
   for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0', 'Dock 2: trống']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
-  assert.ok(chu.some((s) => /^Chất thải \d+\/100$/.test(s)));
+  // Chữ về máy gom vào một bảng ngoài sàn, lý do kẹt chỉ ghi một lần.
+  Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];
+  const kq = chuTrenCanh(ctx);
+  assert.equal(kq.filter((r) => /Máy kẹt/.test(r.s)).length, 1);
+  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 880 && r.y < 1026, s); }
   assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
   assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
   assert.deepEqual(chu.filter((s) => MA.test(s)), []);
@@ -81,7 +85,7 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
     t.prompt = { type: 'accept', i: dock };
     const the = [];
     chuTrenCanh(ctx, the);
-    assert.equal(the.length, 6);
+    assert.equal(the.length, 7); // sáu thẻ và bảng máy
     the.forEach((a, i) => the.slice(i + 1).forEach((b) => {
       const de = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
       assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
@@ -147,7 +151,7 @@ test('mô hình cảnh: cầm đúng món thì mời giao, cầm sai thì nói t
 test('mô hình cảnh: hàng đợi máy bỏ đơn đã có hàng, thanh kiên nhẫn ba nấc', () => {
   const t = { stash: { a: 1 }, counter: [null, 'b', null], hand: null, fab: { job: { key: 'c' }, loaded: { a: 3, b: 3, c: 3 } }, orders: ['a', 'a', 'b', 'c', 'c', 'd'].map((key) => ({ key })) };
   assert.deepEqual(hangDoiMay(t), ['a', 'c'], 'món không còn suất nạp thì máy không chế được');
-  assert.deepEqual([1, 0.67, 0.5, 0.33, 0].map(nac), [3, 3, 2, 1, 1]);
+  assert.deepEqual([1, 0.51, 0.5, 0.26, 0.25, 0].map(nac), [3, 3, 2, 2, 1, 1]);
 });
 
 test('mô hình cảnh: nhiệt và chất thải báo sắp kẹt rồi mới báo kẹt, phiên hướng dẫn thì ẩn', () => {
@@ -229,7 +233,7 @@ test('Buổi tối: thẻ khóa nói lý do, đúng một nút chính, chuẩn b
   const ctx = tao();
   let m = buoiToi.moHinh(ctx);
   assert.equal(m.the.filter((t) => t.chinh).length, 1);
-  assert.ok(m.the.find((t) => t.ma === 'dem').viec.some((s) => s.startsWith('Số thử')));
+  assert.ok(!JSON.stringify(m).toLowerCase().includes('số thử'), 'chữ nội bộ không ra tới người chơi');
   ctx.game.rooms.KH07 = false;
   m = buoiToi.moHinh(ctx);
   assert.ok(m.the[0].lyDo);

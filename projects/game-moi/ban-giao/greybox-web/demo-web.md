@@ -39,5 +39,5 @@ Công cụ F1 đến F8 và Bay thử vẫn giữ, nhưng ẩn sau `?dev=1`. Ng�
 | Mở link tới lúc bay được dưới 10 giây | Đo trên trình duyệt, xóa bộ nhớ đệm |
 | Tổng dung lượng hình dưới 12 MB | Script đếm file |
 | 60 khung hình mỗi giây ở 1920 x 1080 trên laptop G15, không tụt dưới 45 ở chỗ đông nhất | Đo ở Bãi Xẻ và cụm đá khu Xa |
-| Người chưa biết game đi hết chuyến đầu mà không hỏi | gd-qa tổ chức chơi thử, ghi chỗ kẹt |
+| Người chưa biết game đi hết chuyến đầu mà không hỏi | Chơi thử theo `choi-thu-nguoi-la.md`, ghi chỗ kẹt |
 | Toàn bộ test và cổng đang có vẫn đạt | Như mọi lần |

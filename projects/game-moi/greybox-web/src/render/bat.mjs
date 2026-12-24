@@ -18,7 +18,7 @@ const INK = UI.nen;
 const SAFE = { x: 96, y: 54 }; // lề an toàn 5%
 
 export const LEAVING_AT = 0.4; // phần Grace còn lại thì báo "Sắp thoát" (số tạm)
-const SHOW = { escaped: 1, captured: 2, dead: 2, immune: 1 }; // giây
+const SHOW = { escaped: 1, captured: 2, dead: 1, immune: 1 }; // giây
 const PULL = 0.4; // giây con vật thu về phía người trước khi hiện thẻ
 const RING_PAD = 32;
 const RING_MIN = 96;
@@ -266,23 +266,24 @@ function card(g, x, y, item, taken) {
     top = up;
   }
   taken.push({ left, top });
-  const dead = item.kind === 'dead';
-  tam(g, left, top, CARD.w, CARD.h, { vien: dead ? H.mat : H.net, ray: dead ? H.mat : H.chu, vat: 22 });
+  tam(g, left, top, CARD.w, CARD.h, { vien: H.net, ray: H.chu, vat: 22 });
   const mid = left + CARD.w / 2;
-  if (dead) {
-    // Dấu gạch chéo lớn, không có ô sao.
-    g.strokeStyle = H.mat;
-    g.lineWidth = 8;
-    g.beginPath();
-    g.moveTo(mid - 18, top + 16); g.lineTo(mid + 18, top + 52);
-    g.moveTo(mid + 18, top + 16); g.lineTo(mid - 18, top + 52);
-    g.stroke();
-    words(g, item.label, mid, top + 90, H.mat, 28);
-    return;
-  }
   words(g, item.label, mid, top + 34, H.chu, 30);
   words(g, stars(item.star), mid, top + 70, H.chu, 30);
   words(g, kgText(item.kg), mid, top + 101, H.chu, 24);
+}
+
+// Vòng quanh con vật: tâm và bán kính, px màn.
+function vongQuanh(cam, x, z, at) {
+  const p = cam.toScreen(x, z, FLY + (at ? creatureHeight(at) : 0.4) / 2);
+  return { p, r: clamp(2 * 108 * (at?.radius ?? 0.35) * cam.scale() + RING_PAD, RING_MIN, RING_MAX) / 2 };
+}
+
+/** Mép trên của thẻ trạng thái nằm trên vòng. Sát mép màn thì thẻ xuống dưới, lấy mép vòng. */
+export function dinhKhungBat(cam, c) {
+  const { p, r } = vongQuanh(cam, c.x, c.z, c);
+  const the = p.y - r - 24 - 58;
+  return the < SAFE.y ? p.y - r - 8 : the;
 }
 
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {
@@ -293,9 +294,7 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
     const cards = [];
     for (const item of moHinhBat(ctx, memory)) {
       const radius = item.at?.radius ?? 0.35;
-      const height = FLY + (item.at ? creatureHeight(item.at) : 0.4) / 2;
-      const p = cam.toScreen(item.x, item.z, height);
-      const r = clamp(2 * 108 * radius * k + RING_PAD, RING_MIN, RING_MAX) / 2;
+      const { p, r } = vongQuanh(cam, item.x, item.z, item.at);
       if (item.kind === 'captured') {
         if (item.age < PULL && player) {
           // Vòng khép kín lóe một lần, con vật thu về phía người.
@@ -313,7 +312,12 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
         card(g, p.x, p.y, item, cards);
         continue;
       }
-      if (item.kind === 'dead') { card(g, p.x, p.y, item, cards); continue; }
+      if (item.kind === 'dead') { // dòng nhỏ cạnh mẫu rơi, mờ dần ở phần ba cuối (GDM 2026-12-24)
+        g.globalAlpha = Math.min(1, (SHOW.dead - item.age) * 3);
+        words(g, item.label, p.x, p.y - 30, H.phu, 20);
+        g.globalAlpha = 1;
+        continue;
+      }
       RING[item.kind](g, p.x, p.y, r, item, time, still);
       stateLabel(g, item.label, p.x, p.y, r, item.kind);
     }

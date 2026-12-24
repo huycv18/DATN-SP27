@@ -1,5 +1,7 @@
 # UI theo cách vẽ nhân vật Citizen Sleeper (2026-12-23)
 
+> **Bản cũ, không dùng nữa.** Chuẩn giao diện từ 2026-12-24 là `../../18-ui/` (Lead duyệt). Hình, màu, phông, nhân vật trong thư mục này đã lỗi thời. Giữ lại để tra cách làm.
+
 Vai `art-ui`, làm trực tiếp với artist. Trạng thái: **chờ artist chọn**. Chưa duyệt, chưa qua art-critic, chưa commit. Hướng concept của artist, trình Lead sau.
 
 Khung, nút, thanh, nhãn và chữ **dựng bằng code** (`muc.py`, `dung_ui_cs.py`), không sinh ảnh. Nhân vật và nền trong các màn là **ảnh AI** của phiên khác, phải khai báo nếu dùng trong game.

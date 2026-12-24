@@ -31,6 +31,8 @@ Lead: [tên], [vai trò] tại [studio]. [Tài khoản dùng khi commit, công c
 - Cách dẫn dắt Lead không thích.
 - Điều làm Sheet hoặc doc cho team trông rối.
 
+- Tạo lại và gửi file HTML sau mỗi lần sửa (Demo lẫn Concept Art). Chỉ gói khi Lead hỏi, bình thường gửi link và ảnh (Lead 2026-12-24).
+
 ## 4. Điều Lead chấp nhận
 
 - Tiêu chí đạt về số (đúng số Lead chốt, kiểm trong game thật ở viewport nào).

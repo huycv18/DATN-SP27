@@ -16,7 +16,7 @@
 
 4 lượt sinh ảnh: Tether (mẫu) - Stasis và Rifle - Thermal và Salvage - Bộ kích nguồn. Prompt ở `goc/p-*.txt`, sinh bằng `viet_prompt.py`. Mining Drill là hình Khai thác bậc 1 của `15-style-citizen-sleeper/vu-khi/`, ba dụng cụ khai thác chung thân.
 Dựng lại: `python -I viet_prompt.py`, sinh Tether bằng `gen_concept.py` với `--ref` là `../../15-style-citizen-sleeper/vu-khi/goc/khai-thac-b1-v2-1.png --transparent`, rồi `bash gen.sh`, `python -I xu_ly.py`, `python -I ghep.py`. `soi.py` để soi nhanh.
-Việt là `viet-ngoai-d5-mau.png`, không vẽ lại: món được ghép và lật ngang bằng code, găng phải đè lên tay cầm.
+Việt là góc 3/4 của đồ ngoài mới (ART-64, `../nhan-vat/chinh/gen/viet-ngoai-xoay3-1.png`, hàm `dung` ở `17-demo-web/nguoi_eva.py`), không vẽ lại: món được ghép và lật ngang bằng code, găng phải đè lên tay cầm.
 
 ## Tự đề xuất, GDD chưa có hoặc còn PROPOSED
 

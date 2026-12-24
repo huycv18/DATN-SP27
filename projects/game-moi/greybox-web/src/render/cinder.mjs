@@ -8,10 +8,10 @@ export const isCinder = (map) => map?.scene === 'cinder';
 
 // Hình khối của vật đặt sẵn, cùng dạng với bảng GreyboxShape (dữ liệu chưa có dòng cho chúng).
 export const PROP_SHAPES = {
-  TowPod: { Shape: 'Box', Size: [1.6, 0.8], Height: 0.8, Color: '#E8F0FF' },
-  DeadPod: { Shape: 'Box', Size: [1.6, 0.8], Height: 0.8, Color: '#565C6E' },
+  TowPod: { Shape: 'Box', Size: [1.4, 0.7], Height: 0.55, Color: '#E8F0FF' },
+  DeadPod: { Shape: 'Box', Size: [1.4, 0.7], Height: 0.55, Color: '#565C6E' },
   Clue: { Shape: 'Box', Size: [0.5, 0.5], Height: 0.3, Color: '#F29BD0' },
-  Container: { Shape: 'Box', Size: [0.9, 0.7], Height: 0.7, Color: '#C8873C' },
+  Container: { Shape: 'Box', Size: [0.8, 0.8], Height: 0.75, Color: '#C8873C' },
   BossAnchor: { Shape: 'Circle', Radius: 0.5, Height: 0.2, Color: '#C0392B' },
   QuestItem: { Shape: 'Diamond', Size: [0.6, 0.6], Height: 0.9, Color: '#7CF5C8' },
 };

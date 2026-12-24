@@ -22,6 +22,8 @@ Xem `so-sanh-1920x1080.png` trước (hàng trên là ảnh mốc, hàng dưới
 
 ## Đổi gì so với ảnh mốc
 
+Ảnh mốc là hình của chính phòng Art, đợt style1v1 (2026-12-07 tới 12-10): `C/02-style-frame/style1v1/full/` cho khu 02, `C/06-moi-truong/style1v1-10-full/` cho các khu khác, theo `sinh.sh`. Không phải ảnh của bên khác.
+
 | Khu | Giữ | Đổi |
 |---|---|---|
 | Ember Mooring | Mọi mảnh, góc nhìn, khung cắt | Chỉ nét và màu |

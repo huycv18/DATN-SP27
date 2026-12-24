@@ -1,0 +1,69 @@
+{
+ "ghiChu": "px ở 1080p. slice: trên, phải, dưới, trái. outset: phần hình tràn ra ngoài hộp nội dung. CSS: border-image-repeat round",
+ "images": {
+  "khung-chinh": {
+   "file": "ui/khung-chinh.webp",
+   "w": 352,
+   "h": 352,
+   "slice": [
+    48,
+    48,
+    48,
+    48
+   ],
+   "outset": 6,
+   "min": [
+    276,
+    276
+   ]
+  },
+  "khung-phu": {
+   "file": "ui/khung-phu.webp",
+   "w": 352,
+   "h": 352,
+   "slice": [
+    48,
+    48,
+    48,
+    48
+   ],
+   "outset": 6,
+   "min": [
+    276,
+    276
+   ]
+  },
+  "khung-chinh-nho": {
+   "file": "ui/khung-chinh-nho.webp",
+   "w": 120,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 6,
+   "min": [
+    92,
+    92
+   ]
+  },
+  "khung-phu-nho": {
+   "file": "ui/khung-phu-nho.webp",
+   "w": 120,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 6,
+   "min": [
+    92,
+    92
+   ]
+  }
+ }
+}

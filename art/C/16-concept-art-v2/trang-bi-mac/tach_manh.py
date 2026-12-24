@@ -1,10 +1,11 @@
-"""gen/manh-a-1.png -> mười PNG nền trong ở manh/, cộng ba lô và túi bậc 0 cắt từ hình đã duyệt. Chạy: python tach_manh.py"""
+"""gen/manh-a-1.png -> mười PNG nền trong ở manh/, cộng ba lô, vòi và túi bậc 0 cắt từ đồ mới. voi-b0 là vòi rời của đồ cũ, còn giữ vì nhan-vat/voi.py đọc. Chạy: python tach_manh.py"""
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+from cho_gan import VUNG
 from than import GOC, Y0, bon_goc
 
 HERE = Path(__file__).resolve().parent
@@ -36,10 +37,10 @@ def doi_slot(im, mau):
     return Image.fromarray(a)
 
 
-BA_LO = [[(1621.5, 148), (1623, 139), (1628, 131), (1636, 126), (1655, 124), (1655.5, 121), (1674.5, 121), (1675, 124), (1725, 124), (1743, 127), (1755, 135), (1760, 144), (1761.5, 155),
-          (1761.5, 235), (1758, 247), (1750, 255.5), (1738, 260), (1642, 260), (1631, 255.5), (1624.5, 245), (1622, 230)]]
-TUI = [[(381, 305), (401, 304.5), (405, 308), (405.5, 338), (402.5, 344), (398, 345.5), (383, 345), (378, 341), (377, 330), (376, 322), (377.5, 309)],
-       [(387, 307), (410, 280), (421, 281), (400, 307)]]
+# cắt từ đồ mới (ART-64): ba lô kèm đèn, vòi liền ba lô, túi đùi. Đa giác theo hệ tọa độ của than.py
+BA_LO = [[(1652.5, 145.5), (1655.0, 143.5), (1656.5, 138.5), (1664.5, 129.5), (1675.5, 123.0), (1685.5, 120.5), (1694.5, 120.5), (1708.5, 123.5), (1716.5, 128.5), (1719.5, 136.5), (1729.0, 136.5), (1730.5, 143.0), (1735.5, 149.0), (1737.0, 155.5), (1735.0, 163.5), (1731.5, 168.5), (1731.5, 220.0), (1730.0, 228.5), (1724.5, 233.0), (1660.0, 233.0), (1653.5, 228.5), (1652.5, 220.0)]]
+VOI_LIEN = [[(1683.5, 228.5), (1701.5, 228.5), (1705.0, 243.0), (1704.5, 246.5), (1700.0, 248.5), (1684.5, 248.5), (1680.0, 246.5), (1679.5, 243.0)]]
+TUI = VUNG["viet"]["truoc"]["tui_cu"]
 
 
 def khoanh(im, ds, x0):
@@ -103,7 +104,7 @@ def cat():
             im = tui_xam(im)
         im.crop(im.getchannel("A").getbbox()).save(HERE / "manh" / f"{ten}.png")
     v = bon_goc("viet")
-    for ten, g, ds in (("ba-lo-b0", "sau", BA_LO), ("tui-b0", "truoc", TUI)):
+    for ten, g, ds in (("ba-lo-b0", "sau", BA_LO), ("voi-b0-lien", "sau", VOI_LIEN), ("tui-b0", "truoc", TUI)):
         im = khoanh(v[g], ds, GOC[g])
         im.crop(im.getchannel("A").getbbox()).save(HERE / "manh" / f"{ten}.png")
 

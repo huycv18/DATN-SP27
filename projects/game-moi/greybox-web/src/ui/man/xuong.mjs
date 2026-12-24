@@ -1,62 +1,52 @@
 // UI-13 Xưởng: tinh chế và chế. UI-16 nâng cấp là thẻ thứ hai.
-import { man, panel, nut, hang, chinhSo, trong, xacNhan } from '../bo.mjs';
-import { chanNut, hangSo, laFocus, nutDong } from './chung.mjs';
+import { el, man, panel, nut, hang, chinhSo, trong, xacNhan, tab } from '../bo.mjs';
+import { hinhVat, hinhMa } from '../hinh-vat.mjs';
+import { cot, nutDong } from './chung.mjs';
 
 export const id = 'xuong';
 
-const vatLieu = (ds) => ds.map((v) => hang({ nhan: v.ten, giaTri: `có ${v.co} trên cần ${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
+const vatLieu = (ds) => ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
+const dong = (d, lam, ma) => {
+  const e = hang({ nhan: d.ten, ma, muc: d.khoa ? undefined : d.muc, giaTri: d.khoa || /^(Đủ|Thiếu)$/.test(d.trangThai) ? '' : d.trangThai, khoaLai: d.khoa, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) });
+  if (d.chon) e.dataset.focus = '1';
+  return e;
+};
 
 function phanChe(mo, lam) {
   const ct = mo.chiTiet;
-  const che = ct && nut({ chu: 'Chế', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.che, khoa: 'che' });
-  return [
-    panel({
-      ten: 'Công thức', rong: 560, khoa: 'cong-thuc',
-      con: mo.ds.length ? mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.trangThai, muc: d.muc, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) }))
-        : trong('Chưa có công thức mở'),
-    }),
-    panel({ ten: ct?.ten, phu: ct && `Trong kho đang có ${ct.coSan}`, khoa: 'vat-lieu', con: ct ? vatLieu(ct.vatLieu) : null }),
-    panel({
-      ten: 'Làm', rong: 420,
-      con: ct ? [
-        ct.max > 1 && hangSo('Số lượng', chinhSo({ giaTri: ct.n, min: 1, max: ct.max, doi: lam.soLuong })),
-        ct.ok ? laFocus(che) : che,
-        ct.cheThieu && nut({ chu: 'Chế phần thiếu', lam: lam.hoiCheThieu }),
-      ] : null,
-    }),
-  ];
+  return {
+    ds: mo.ds.length ? mo.ds.map((d) => dong(d, lam)) : trong('Chưa có công thức mở'),
+    giua: ct && [hinhVat(ct.ten, 'ui-hinh-lon'), el('h2', null, ct.ten), el('div', 'ui-phu', `Trong kho đang có ${ct.coSan}`), vatLieu(ct.vatLieu)],
+    phai: ct && [
+      ct.max > 1 && el('div', 'ui-chon-so', [el('span', null, 'Số lượng'), chinhSo({ giaTri: ct.n, min: 1, max: ct.max, doi: lam.soLuong })]),
+      ct.cheThieu && nut({ chu: 'Chế phần thiếu', lam: lam.hoiCheThieu }),
+    ],
+    chinh: ct && nut({ chu: 'Chế', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.che, khoa: 'che' }),
+  };
 }
 
 function phanNang(mo, lam) {
   const ct = mo.chiTiet;
-  const nang = ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.nang, khoa: 'nang' });
-  return [
-    panel({
-      ten: 'Nâng cấp', rong: 560, khoa: 'nang-cap',
-      con: mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.trangThai, muc: d.muc, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) })),
-    }),
-    panel({ ten: ct?.ten, phu: ct?.hieuUng, khoa: 'nang-vat-lieu', con: ct ? vatLieu(ct.vatLieu) : null }),
-    panel({
-      ten: 'Giá', rong: 420,
-      con: ct ? [
-        hang({ nhan: 'Tally cần', giaTri: ct.tally, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }),
-        hang({ nhan: 'Đang có', giaTri: ct.coTally }),
-        ct.ok ? laFocus(nang) : nang,
-      ] : null,
-    }),
-  ];
+  return {
+    ds: mo.ds.map((d) => dong(d, lam, d.id)),
+    giua: ct && [hinhMa(ct.id, 'ui-hinh-lon'), el('h2', null, ct.ten), el('div', 'ui-hieu-ung', ct.hieuUng), !ct.xong && vatLieu(ct.vatLieu)],
+    phai: ct && !ct.xong && [hang({ nhan: 'Giá', giaTri: `${ct.tally} Tally`, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }), hang({ nhan: 'Đang có', giaTri: `${ct.coTally} Tally` })],
+    chinh: ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.nang, khoa: 'nang' }),
+  };
 }
 
 export function dung(mo, lam = {}) {
+  const p = mo.the === 'che' ? phanChe(mo, lam) : phanNang(mo, lam);
+  const trai = cot([tab([
+    { ten: 'Chế', chon: mo.the === 'che', lam: () => lam.the?.('che') },
+    { ten: 'Nâng cấp', chon: mo.the === 'nang', lam: () => lam.the?.('nang') },
+  ]), panel({ khoa: `ds-${mo.the}`, con: p.ds })], 542);
+  trai.style.gap = '6px';
   const e = man({
     ten: 'Xưởng',
-    phu: 'Xong ngay khi bấm',
-    phai: [
-      nut({ chu: 'Tinh chế và Chế', chon: mo.the === 'che', lam: () => lam.the?.('che') }),
-      nut({ chu: 'Nâng cấp', chon: mo.the === 'nang', lam: () => lam.the?.('nang') }),
-    ],
-    than: mo.the === 'che' ? phanChe(mo, lam) : phanNang(mo, lam),
-    chan: chanNut([{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Esc', chu: 'Đóng' }], [nutDong(lam.dong)]),
+    phai: nutDong(lam.dong),
+    than: [trai, panel({ khoa: 'vat-lieu', trang: !!p.giua, con: p.giua }), panel({ rong: 418, khoa: 'lam', con: p.phai })],
+    chan: p.chinh,
   });
   if (mo.hoi) {
     e.append(xacNhan({

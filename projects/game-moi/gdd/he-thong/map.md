@@ -17,8 +17,8 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Chunk | Đơn vị kỹ thuật, không lộ thành phòng nối cửa | LOCKED D-EXP-47 |
 | Khu trong Vành đai ngoài | Gần, Giữa, Xa, mỗi khu một phân bố | LOCKED D-C1-06 |
 | Vị trí Cinder | Cố định trong khu Giữa | PROPOSED I-C1-01 |
-| Lưới thử | 12 x 8 chunk, mỗi chunk 40 x 24 u, vùng chơi 480 x 192 u | PROPOSED, I-C1-01 |
-| Hình dáng Vành đai ngoài | Ba vũng nối bằng hẻm, tám vùng, bốn hẻm, mười ngách, viền cố định (mục 2.14, 3.11). Bản web còn chạy lưới chữ nhật ở hàng trên tới khi Tech Lead dựng xong | LOCKED hình dáng chung (Lead 2026-12-24), số đo PROPOSED |
+| Lưới ô | 12 cột x 14 hàng, mỗi ô 40 x 24 u, chỉ dùng 144 ô nằm trong hình (mục 3.4, 3.11) | PROPOSED, I-C1-01 |
+| Hình dáng Vành đai ngoài | Ba vũng nối bằng hẻm, tám vùng, bốn hẻm, mười ngách, viền cố định (mục 2.14, 3.11). | LOCKED hình dáng chung (Lead 2026-12-24), số đo PROPOSED |
 | Cụm mốc lớn | 5 cụm: 1 ở Gần, 2 ở Giữa, 2 ở Xa. Đứng cố định (mục 2.14) | PROPOSED |
 | Lối thoát | Recovery Corridor dọc rìa gần, hoặc Recall Beacon | LOCKED D-EXP-08, D-EXP-45, D-EXP-58 |
 | Bản đồ | Minimap, World Map, Fog of War chỉ trên UI | LOCKED D-EXP-49 |
@@ -27,7 +27,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả đo | 4,0 đến 6,0 phút một chuyến ở chương 1, một người, ban ngày. Chưa đạt: quãng không gặp thứ đáng dừng dài 9,2 giây ở P90 so với mốc 8, và người tham bay gần chỉ thất bại 11% (mục 8) | Phép tính trên mô hình, `tools/ket-qua/sim-chuong-1.md` và `tools/kiem-greybox.mjs` |
+| Kết quả đo | 3,6 đến 5,7 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 7,6 giây ở P90, dưới mốc 8. Chưa đạt: người giỏi bay gần chỉ 3,6 phút, dưới mốc 4, và người tham thất bại 8% khi bay gần, 46% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
 
 ## Danh mục
 
@@ -226,33 +226,32 @@ Host sinh map một lần khi cả nhóm xuất phát. Máy khách dựng lại 
 flowchart TD
   A["Cả nhóm Ready"] --> B["Tạo seed từ thế giới, ngày, thứ tự chuyến"]
   B --> C["Đọc dải đã mở, pha ngày hay đêm, số người lúc xuất phát"]
-  C --> D["Đặt anchor: Corridor, Ember Mooring, lối vào Cinder, Rạn vụn"]
-  D --> D2["Đặt 5 cụm mốc lớn, mỗi cụm trong khu của nó"]
-  D2 --> E["Ghép chunk quanh anchor và cụm mốc"]
-  E --> F{"Đường đi hợp lệ"}
+  C --> D["Đặt phần đứng yên: viền, bờ, mốc cố định, 5 cụm mốc lớn"]
+  D --> D2["Chọn 7 ngách mở, bịt miệng 3 ngách còn lại"]
+  D2 --> E["Bốc chunk cho từng ô, đặt nghiêng, bỏ vật cản sai luật"]
+  E --> E2["Thêm cụm đá lẻ"]
+  E2 --> F{"Bay tới được mọi ngách đang mở"}
   F -->|"không"| R{"Còn lượt thử"}
-  F -->|"có"| G["Đặt nội dung vào spawn marker theo ngân sách từng nhóm"]
-  G --> H["Đặt hazard, POI, Oxygen Cache, Beacon"]
-  H --> I{"Về được Corridor không cần dụng cụ, hazard có lối né, độ phủ đạt"}
-  I -->|"có"| K["Khóa map cho cả chuyến"]
-  I -->|"không"| R
+  F -->|"có"| G["Đặt Beacon, hazard, Oxygen Cache, tài nguyên, Driftlife, mốc nhìn"]
+  G --> H["Bỏ hazard chặn mất lối"]
+  H --> K["Khóa map cho cả chuyến"]
   R -->|"còn"| D2
-  R -->|"hết"| L["Dùng map dự phòng dựng tay, ghi log seed"]
-  L --> G2["Đặt nội dung cho map dự phòng"]
-  G2 --> K
+  R -->|"hết"| L["Dùng map dự phòng, ghi log seed"]
+  L --> K
 ```
 
 1. Seed lấy từ thế giới, số ngày và thứ tự chuyến trong ngày (PROTOTYPE, `SeedStrategy` = WorldDayTrip). Cùng seed luôn ra cùng map. Mỗi lần thử lại dùng một seed con lấy từ seed gốc.
-2. Anchor đặt trước và không bao giờ dời (LOCKED D-EXP-48). Năm cụm mốc lớn đặt ngay sau đó (PROPOSED).
-3. Mỗi chunk mới phải nối được với phần đã ghép. Hai chunk kề nhau phải cùng mở hoặc cùng đóng ở cạnh chung, để không có cổng mở dẫn vào vách (PROPOSED). Map dự phòng cũng theo luật này. Chọn loại chunk theo trọng số của khu (mục 3.3), rồi xét khu cho phép và số lần dùng tối đa. Hai bản của cùng một chunk gốc không đứng kề nhau (PROPOSED).
-4. Phải đạt sau khi ghép: từ mọi chỗ vào được đều quay về Recovery Corridor mà không cần dụng cụ đặc biệt, có ít nhất một đường vòng, tới được lối vào Cinder, có đủ chỗ cho ba Beacon ở ba khoảng cột của mục 3.7 (PROPOSED, `MinimumAlternateRoutes`, V-010).
-5. POI tùy chọn được phép khóa bằng dụng cụ. Đường về thì không (PROPOSED, gói Expedition mục 7).
-6. Marker được chọn theo ngân sách từng nhóm. Số lượng bằng mức gốc nhân hệ số pha, khu và co-op. Phần lẻ làm tròn ngẫu nhiên theo seed, rồi giữ trong khoảng tối thiểu và tối đa.
-7. Hazard không có lối né thì bố cục đó bị loại (LOCKED D-EXP-53, V-011).
-8. Quá số lần thử thì dùng map dự phòng dựng tay (mục 6.4). Người chơi không thấy lỗi, chỉ gặp một map quen hơn.
-9. Trong chuyến, map không đổi. Hết chuyến, map đó bỏ đi.
+2. Anchor đặt trước và không bao giờ dời (LOCKED D-EXP-48). Viền, bờ và năm cụm mốc lớn cũng đứng yên (PROPOSED, mục 2.14).
+3. Mỗi ô ghép bốc một chunk theo trọng số của khu (mục 3.3). Hai ô kề nhau không cùng chunk gốc và không cùng là chunk rủi ro cao. Chunk đặt nghiêng 8 đến 24 độ sang trái hoặc phải để thân tàu không xếp song song. Không xét khớp cổng nữa: chunk đã nghiêng thì cổng không còn thẳng nhau, nên máy kiểm bằng cách bay thử trên lưới (ý 5) (PROPOSED).
+4. Vật cản nào của chunk chạm chỗ phải để trống, đè lên mốc cố định, hoặc để khe dưới 3 u với vật khác thì bỏ riêng vật đó, giữ phần còn lại. Hai vật chạm hẳn vào nhau thì được, vì không tạo khe hẹp. Chỗ phải để trống ở mục 3.1 (PROPOSED).
+5. Phải đạt sau khi ghép: người chơi cần khe 3 u bay được từ cửa khí tới mọi ngách đang mở, không cần dụng cụ đặc biệt. Hai đường chính, bốn hẻm và khoảng trước lối vào Cinder luôn để trống nên khu nào cũng về được Corridor, và luôn có đường vòng bắc hoặc nam. Thiếu chỗ đặt một trong ba Beacon thì thử lại (PROPOSED, V-010).
+6. POI tùy chọn được phép khóa bằng dụng cụ. Đường về thì không (PROPOSED, gói Expedition mục 7).
+7. Marker được chọn theo ngân sách từng nhóm. Chỉ dùng marker nằm trong viền, không bị khối che và bay tới được. Ô dựng tay ở mép và hẻm dùng các điểm trống đặt sẵn, tính như chunk Mở. Số lượng bằng mức gốc nhân hệ số pha, khu và co-op. Phần lẻ làm tròn ngẫu nhiên theo seed, rồi giữ trong khoảng tối thiểu và tối đa.
+8. Hazard luôn phải có lối né (LOCKED D-EXP-53, V-011). Hazard nào bật lên mà chặn mất lối tới ngách đang mở hay Beacon thì bị bỏ, không phải ghép lại cả map (PROPOSED).
+9. Quá số lần thử thì dùng map dự phòng, là map ví dụ dựng sẵn của cùng hình này. Người chơi không thấy lỗi, chỉ gặp một map quen hơn.
+10. Trong chuyến, map không đổi. Hết chuyến, map đó bỏ đi.
 
-Ví dụ: ngày 6, chuyến thứ hai. Lần ghép đầu để một khoảng mở bị xác tàu bịt kín bốn phía nên bị loại. Lần hai đạt. Người chơi chỉ thấy một màn chuyển cảnh.
+Ví dụ: ngày 6, chuyến thứ hai. Lần ghép đầu có một cụm đá bịt lối vào ngách Mắt Đá đang mở nên bị loại. Lần hai đạt. Người chơi chỉ thấy một màn chuyển cảnh.
 
 ### 2.10 Map nhánh từng nơi
 
@@ -386,7 +385,16 @@ Thứ gì hiện lúc nào:
 | Địa hình, xác tàu, lối vòng | Khi bay tới gần | Không, map mới thì sương phủ lại | LOCKED |
 | Recall Beacon | Khi vào bán kính phát hiện | Không, Beacon đổi vị trí | LOCKED |
 | POI đặc biệt | Khi đã phát hiện | Không | LOCKED |
+| Ngách đang mở | Khi đã tới cách miệng ngách 8 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
+| Ngách đang đóng | Như trên, kèm dấu ✕. Chỉ trên World Map | Không | PROPOSED |
+| Hẻm | Khi đã đi qua, tức tới cách chỗ hẹp nhất 6 u. Chỉ trên World Map | Có | PROPOSED |
+| Cụm mốc lớn và The Keel | Khi đã tới cách thân khối 8 u. Chỉ trên World Map | Có | PROPOSED |
 | Trong map nhánh: khu đã vào, cửa, Beacon cố định | Khi đã vào | Có | PROPOSED |
+
+Địa danh trên World Map (PROPOSED):
+- Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào và chỉ hiện sau khi đã phát hiện chỗ đó. Bản đồ không vẽ dấu tài nguyên hay sinh vật, không ghi số lượng hoặc còn hay hết.
+- Ngách đang đóng thì biết từ ngoài miệng, theo mục 2.14 ý 13. Dấu ✕ chỉ ghi lại điều người chơi đã thấy.
+- Các khoảng cách trên đều nhỏ hơn 8,06 u, là khoảng luôn thấy quanh người chơi ở camera size 5,7, nên bản đồ không báo trước thứ chưa vào khung hình. Số ở bảng `MapPlace` trong `greybox-map.json`.
 
 Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và tự nhớ (LOCKED D-EXP-49):
 
@@ -437,21 +445,21 @@ Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn.
 
 1. Viền cố định để người chơi nhớ được chỗ. Trong lòng vẫn ghép chunk theo seed, nên địa hình quanh các mốc vẫn đổi như D-EXP-48.
 2. Mỗi khu một bóng viền: Gần là vũng ba thùy, Giữa là vòng khuyên lệch quanh Sống Tàu, Xa là bàn tay ba ngón. Nhìn World Map là phân biệt được ba khu. Khu tính theo vùng, hẻm và ngách như bảng ở mục 3.11, không cắt theo x. Hệ số mật độ, tỷ lệ loại chunk và tỷ lệ hazard đều lấy theo khu của ô.
-3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm lớn ở Ngón Bắc, quanh Vương Miện Đá và Móc Nam. Giữa Vực Trống để trống thật. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần.
+3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm lớn ở Ngón Bắc, quanh Vương Miện Đá và Móc Nam. Giữa Vực Trống để trống thật. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần, khu Gần không quá 0,6.
 4. Thân tàu nằm nhiều hướng. Không xếp nhiều thân song song cạnh nhau, trừ Kho Lạnh.
 5. Trước lối vào Cinder luôn chừa khoảng trống rộng 24 u. Từ đường bay chính phải thấy cửa trong khung hình.
-6. Hai đường chính không đâm qua thân tàu. Dọc đường luôn có lối rộng ít nhất 5 u.
+6. Hai đường chính và bốn hẻm luôn trống 5,5 u, không vật nào đặt đè lên. Lối tới từng ngách và từng vùng trống 4 u.
 
 **Rìa map**
 
-7. Bờ đặc: chỗ hai nhánh gần nhau, dưới 23 u, thì khoảng giữa lấp kín bằng xác và đá. Người chơi chạm vào thì dừng.
-8. Viền mở: phía ngoài không có gì chặn. Bay quá viền 8 u thì bị dòng cuốn đưa vào lại chỗ vừa ra. Con số 23 u là hai dải bay tự do 8 u cộng hai lần bay lố 3,3 u, hẹp hơn thì lách tắt qua được.
+7. Bờ đặc: chỗ hai nhánh gần nhau, dưới 23 u, thì khoảng giữa lấp kín bằng xác và đá. Người chơi chạm vào thì dừng. Mốc lách tắt: bay ngoài viền tới một ngách, vùng hay cụm mốc chỉ được nhanh hơn đường trong nhiều nhất 40 u, là phần cắt góc mũi đất. Quá mốc thì thêm đá chắn ở chỗ đó.
+8. Viền mở: phía ngoài không có gì chặn. Bay quá viền 4 u thì bị dòng cuốn đẩy 18 u/s, đạt đủ lực sau 0,3 giây, đưa vào sâu 8 u và nhả khi đã vào được 6 u. Độ sâu tính từ mép dải bay tự do. Lực này không tính vào trần lực ngoài 12 u/s. Lead bay thử và chốt cỡ này ngày 2026-12-24 (PROTOTYPE). Mốc 23 u ở ý 7 tính theo số rìa cũ (tự do 8 u, lố 3,3 u mỗi bên). Rìa mới chỉ cần khoảng 9 u, nhưng giữ 23 u vì bờ đã dựng theo mốc đó.
 9. Phía đông là Rạn vụn, va chạm cứng.
 10. Recovery Corridor chạy hết rìa gần (LOCKED D-EXP-45). Rìa gần của hình này dài 72 u.
 
 **Ngách**
 
-11. Ngách là chỗ rẽ vào có miệng hẹp, trong phình ra. Chín ngách là ngõ cụt. Ngách 4 Bụng Tàu thông hai đầu, làm đường tắt giữa Bãi Xẻ và Lạch Dài.
+11. Ngách là chỗ rẽ vào có miệng hẹp, trong phình ra. Chín ngách là ngõ cụt, vào lối nào ra lối đó. Khoang Kẹt từng hở một khe 3,5 u ở lưng sang khu Gần, đã bịt. Ngách 4 Bụng Tàu thông hai đầu, làm đường tắt giữa Bãi Xẻ và Lạch Dài.
 12. Mỗi chuyến mở 7 ngách: Bụng Tàu luôn mở, thêm 1 ở Gần, 2 ở Giữa, 3 ở Xa. Máy chọn theo seed.
 13. Ngách đóng có mảnh vỡ bịt miệng và tắt dấu hiệu. Người chơi biết ngách đóng từ ngoài miệng, không phải bay vào mới biết.
 14. Ngách mở có dấu hiệu riêng thấy được từ trước miệng: đèn, mảnh vỏ khác màu hoặc ánh sáng rò ra. Dấu hiệu nói trước trong đó có loại gì.
@@ -469,17 +477,22 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 
 | Tên | Giá trị | Khoảng thử | Tăng thì | Giảm thì | Nhãn |
 |---|---|---|---|---|---|
-| Lưới Vành đai ngoài | 12 cột x 8 hàng | chưa đặt | Khu Xa thật sự xa, quãng bay trống dài thêm | Ba khu dính vào nhau | PROPOSED, I-C1-01 |
+| Lưới Vành đai ngoài | 12 cột x 14 hàng, dùng 144 ô trong hình | chưa đặt | Ghép được nhiều ô hơn | Ít chỗ đổi giữa các chuyến | PROPOSED, I-C1-01 |
 | Kích thước chunk | 40 x 24 u | rộng 32 đến 48 | Ít mối nối, ít đa dạng | Nhiều mối nối, dễ vụn | PROTOTYPE I-C1-01 |
-| Cổng nối | 8 u | 6 đến 10 | Thoáng | Dễ va ở mối nối | PROTOTYPE |
+| Cổng nối | 8 u | 6 đến 10 | Thoáng | Dễ va ở mối nối | PROTOTYPE. Chỉ còn là số để dựng chunk, bộ ghép không xét |
+| Góc nghiêng của chunk | 8 đến 24 độ, trái hoặc phải | chưa đặt | Bớt cảm giác ô lưới | Thân tàu xếp song song | PROPOSED |
 | Khe hở tối thiểu cho người bay | 3 u | 3 đến 4 | Dễ bay | Hay va | PROTOTYPE |
-| Đường chính rộng tối thiểu | 6 u | 5 đến 8 | Dễ đi | Chật | PROTOTYPE |
-| Số lần thử sinh | 40 | 20 đến 60 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | PROPOSED |
-| Chunk trùng chỗ với chuyến trước, tối đa | 47 trên 94 ô động, tính cả bản lật và cụm mốc | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED, giữ tỷ lệ một nửa |
+| Hai đường chính và bốn hẻm, bề rộng luôn trống | 5,5 u | 5 đến 8 | Dễ đi | Chật | PROPOSED (bản cũ 6 u) |
+| Lối tới từng ngách và từng vùng, bề rộng luôn trống | 4 u | 3 đến 6 | Dễ vào | Dễ bị xác lẻ chắn | PROPOSED |
+| Chỗ khác phải để trống | 20 u quanh cửa khí, 24 u trước lối vào Cinder, miệng và phòng của mười ngách | | | | PROPOSED |
+| Cụm đá lẻ thêm vào mỗi map | 1 ở Gần, 5 ở Giữa, 40 ở Xa, mỗi cụm 4 đến 7 viên | chưa đặt | Dày đá | Khu Xa không khác khu Gần | PROPOSED |
+| Đá của chunk bị bỏ bớt khi chunk nằm ở khu Gần | 80% | chưa đặt | Khu Gần thoáng | Khu Gần nhiều đá hơn khu Giữa | PROPOSED |
+| Số lần thử sinh | 20 | 20 đến 60 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | PROPOSED |
+| Chunk trùng chỗ với chuyến trước, tối đa | Một nửa số ô ghép, tức 33 trên 67 | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED. Bản lật tính là cùng chunk. Đo 499 cặp chuyến: trung vị 9%, nhiều nhất 25% |
 | Bề rộng Recovery Corridor | Chưa chốt. Greybox thử 6 u | | Dễ về | Dễ bay lố | TBD-07 |
 | Rạn vụn | Dày 8 u | | | | REFERENCE |
 
-Chia khu trên lưới 12 cột (PROPOSED):
+Khu tính theo vùng, hẻm và ngách (mục 3.11). Bảng dưới là quãng bay thẳng của map chữ nhật cũ, giữ để tra vì mục 8 còn dùng (PROPOSED):
 
 | Khu | Cột | x (u) | Giây bay thẳng từ cuối khu về hành lang | Giây có đường vòng (nhân 1,3) | Phần bình Oxy 330 |
 |---|---|---|---|---|---|
@@ -497,11 +510,11 @@ Ranh các dải (PROPOSED cho Vành đai ngoài. Hai dải sau giữ số cột 
 | Vành đai trong | 6 | 480 | 720 | 120 | 156 |
 | Vùng trung tâm | 8 | 720 | 1040 | 173 | 225 |
 
-Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất cho vùng nhìn 17,8 x 14,1 u, xoay 45 độ so với trục X, Z. Vòng tròn lớn nhất nằm trọn trong đó có bán kính 7,07 u.
+Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất, size 5,7, cho vùng nhìn 20,3 x 16,1 u, xoay 45 độ so với trục X, Z (PROPOSED, `ky-thuat.md` 2.6). Từ người chơi tới mép trên, dưới là 8,06 u, tới mép trái, phải 10,13 u, dọc theo trục X hoặc Z 11,4 u.
 
 | Dải | Bán kính cần thấy | Vì sao | Kết quả | Nhãn |
 |---|---|---|---|---|
-| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Vừa đủ, 7,07 u | REFERENCE |
+| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Đủ, thấy được 8,06 u | REFERENCE |
 | Vành đai trong, Vùng trung tâm | 10 u | Loài lớn phát hiện ở 10 u | Chưa đủ | TBD-MAP-03 |
 
 Cách dựng camera ở [ky-thuat.md](ky-thuat.md) mục 2.6.
@@ -534,7 +547,7 @@ Loại chunk theo gói Expedition mục 7. Số marker và tỷ lệ chung là R
 | Giữa | 20 | 30 | 15 | 30 | 5 |
 | Xa | 30 | 15 | 18 | 25 | 12 |
 
-Đây là trọng số lúc bốc. Tỷ lệ thật trên map sẽ lệch vì chunk còn phải khớp cổng, chờ số đo của Tech Lead. SP-P, SP-O, SP-E chưa có số (TBD-08, TBD-05, TBD-13).
+Đây là trọng số lúc bốc. Tỷ lệ thật trên map lệch đôi chút vì hai ô kề nhau không được cùng gốc hay cùng rủi ro cao. SP-P, SP-O, SP-E chưa có số (TBD-08, TBD-05, TBD-13).
 
 Node và container theo loại chunk, Vành đai ngoài (MVP). Dụng cụ và độ cứng ở [vat-pham.md](vat-pham.md):
 
@@ -560,11 +573,11 @@ Vành đai trong và Vùng trung tâm (Sau MVP, REFERENCE):
 
 | Dải | Số ô | Anchor trong lưới | Ô động | Kho chunk | Nhãn |
 |---|---|---|---|---|---|
-| Vành đai ngoài | 96 | 2 (Ember Mooring, lối vào Cinder) | 94, trong đó 14 ô của cụm mốc | 64, gồm 16 chunk và 48 bản lật, cộng 14 chunk riêng của cụm mốc | PROPOSED. 16 chunk gốc theo gói Expedition mục 7 |
+| Vành đai ngoài | 144 | 2 (Ember Mooring, lối vào Cinder), cộng 14 ô của cụm mốc và 61 ô dựng tay | 67 | 64, gồm 16 chunk và 48 bản lật, cộng 14 chunk riêng của cụm mốc | PROPOSED. 16 chunk gốc theo gói Expedition mục 7 |
 | Vành đai trong | 18 | 2 (lối vào Wick, Lantern) | 16 | 32 | REFERENCE, Sau MVP |
 | Vùng trung tâm | 24 | 4 (lối vào Waypost, Raft, Flint, Cradle) | 20 | 40 | REFERENCE, Sau MVP |
 
-Mỗi chunk gốc có ba bản lật: bắc nam (đuôi -L), đông tây (đuôi -D), cả hai (đuôi -LD). Mỗi bản xuất hiện tối đa hai lần trong một map, lượt hai thêm đuôi -2. Chunk của cụm mốc không lật và chỉ dùng một lần (PROPOSED). Bản lật đổi chỗ vật cản, cổng, marker và hazard theo trục lật. Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard bám vào khối như vậy phải đặt lại cho chạm khối. Bản lật nào có vật bị vướng thì dời riêng trong bản lật, bản gốc giữ nguyên. Tọa độ dời nằm ở trường `Mirror` trong `greybox-map.json`. Loại chunk, số marker, khu cho phép và rủi ro giữ như bản gốc (PROPOSED).
+Mỗi chunk gốc có ba bản lật: bắc nam (đuôi -L), đông tây (đuôi -D), cả hai (đuôi -LD). Một bản được dùng nhiều lần trong một map, miễn hai ô kề nhau không cùng gốc. Dữ liệu còn đuôi -2 của lưới chữ nhật cũ. Chunk của cụm mốc không lật và chỉ dùng một lần (PROPOSED). Bản lật đổi chỗ vật cản, cổng, marker và hazard theo trục lật. Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard bám vào khối như vậy phải đặt lại cho chạm khối. Bản lật nào có vật bị vướng thì dời riêng trong bản lật, bản gốc giữ nguyên. Tọa độ dời nằm ở trường `Mirror` trong `greybox-map.json`. Loại chunk, số marker, khu cho phép và rủi ro giữ như bản gốc (PROPOSED).
 
 ### 3.5 Hazard
 
@@ -586,14 +599,14 @@ Cú hất của H01 giảm tốc như thường ở 12 u/s2, nên người chơi
 
 Vì sao H03 thử 4 u/s: 6 u/s bằng đúng tốc độ tối đa bậc 0, nên bay ngược luồng thì đứng yên, trái ý "đẩy ngược thì đi chậm". Ở 4 u/s, bay ngược còn 2 u/s, bay xuôi được 10 u/s. Greybox đổi qua lại được giữa hai mức, chốt ở TBD-09.
 
-Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 7,07 u tới người chơi chỉ còn 0,42 giây, ngắn hơn báo trước tối thiểu 1 giây.
+Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 8,06 u tới người chơi chỉ còn 0,47 giây, ngắn hơn báo trước tối thiểu 1 giây.
 
 ### 3.6 Mật độ và độ khó theo dải
 
 | Chỉ số (một người) | Vành đai ngoài | Vành đai trong | Vùng trung tâm | Nhãn |
 |---|---|---|---|---|
 | Marker SP-R được dùng, trước khi nhân theo khu | 25% | 38% | 35% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
-| Marker SP-D được dùng, trước khi nhân theo khu | 35% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
+| Marker SP-D được dùng, trước khi nhân theo khu | 44% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
 | Marker hạng hiếm, nửa gần và nửa xa của dải | 5% và 15% | 10% và 20% | 15% và 30% | REFERENCE, TBD-08 |
 | Chunk có hazard | Theo khu, bảng dưới | 50% | 70% | PROPOSED cho Vành đai ngoài, còn lại REFERENCE, TBD-08 |
 | Marker SP-W được dùng, từ chương 3 | 0% | 0% | 25% | REFERENCE |
@@ -603,11 +616,11 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 | Khu | `DensityMultiplier` | SP-R được dùng | SP-D được dùng | `HazardChunkRatio` |
 |---|---|---|---|---|
-| Gần (`Near`) | 0,3 | 7,5% | 10,5% | 10% |
-| Giữa (`Mid`) | 0,3 | 7,5% | 10,5% | 30% |
-| Xa (`Far`) | 1,0 | 25% | 35% | 40% |
+| Gần (`Near`) | 0,8 | 20% | 35,2% | 10% |
+| Giữa (`Mid`) | 0,8 | 20% | 35,2% | 30% |
+| Xa (`Far`) | 1,05 | 26,25% | 46,2% | 40% |
 
-Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa để túi không đầy trước khi người chơi có lý do bay tiếp. Khu Xa dày để trả công cho quãng về dài.
+Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE).
 
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
@@ -618,13 +631,13 @@ Bốn trục độ khó của một chuyến, trọng số là REFERENCE: quãng
 | Tên | Giá trị | Nhãn |
 |---|---|---|
 | Số Beacon ở Vành đai ngoài | 3 | PROPOSED |
-| Chỗ đặt ba Beacon | Cột 6 hoặc 7 (Giữa), cột 8 hoặc 9 (Xa), cột 11 hoặc 12 (Xa) | PROPOSED |
+| Chỗ đặt ba Beacon | Một ở khu Giữa từ cột 6 trở đi, một ở khu Xa tới cột 10, một ở khu Xa cột 11 hoặc 12 | PROPOSED |
 | Bán kính phát hiện Beacon | 30 u | REFERENCE |
 | Bán kính kích, bán kính hủy | 1,5 u và 2,5 u | REFERENCE |
 | Thời gian giữ | 5 giây, vẫn hao Oxy, trúng đòn hoặc thả phím thì hủy | REFERENCE |
 | Bán kính vật kéo đi cùng | 3 u | REFERENCE |
 | Vùng quanh Beacon không có hazard | 8 u | REFERENCE |
-| Khoảng cách hai Beacon trong cùng dải | Ít nhất 2 cột, nên cột 7 và cột 8 không cùng có Beacon | REFERENCE |
+| Khoảng cách hai Beacon trong cùng dải | Ít nhất 2 cột | REFERENCE |
 | Thời gian chuyển cảnh về trạm | Chưa có | TBD-07 |
 | Cảnh Skiff đi | 8 giây | REFERENCE, Sau MVP |
 
@@ -657,10 +670,10 @@ Tỷ lệ từng loài trong số nhóm Driftlife của khu, chép từ `config/
 
 | Loài | Gần, ngày | Giữa, ngày | Xa, ngày | Gần, đêm | Giữa, đêm | Xa, đêm |
 |---|---|---|---|---|---|---|
-| Driftmoth | 60% | 32% | 15% | 25% | 42% | 35% |
-| Skitter Ray | 30% | 32% | 15% | 45% | 8% | 35% |
-| Sting Krill | 8% | 28% | 40% | 25% | 36% | 10% |
-| Arc Eel | 2% | 8% | 30% | 5% | 14% | 20% |
+| Driftmoth | 65% | 36% | 17% | 28% | 42% | 35% |
+| Skitter Ray | 31% | 28% | 15% | 54% | 8% | 36% |
+| Sting Krill | 3% | 25% | 40% | 16% | 36% | 10% |
+| Arc Eel | 1% | 11% | 28% | 2% | 14% | 19% |
 
 Các nội dung khác mới có ý đồ. Ban đêm chưa có bảng tài nguyên riêng nên đang dùng bảng ban ngày. "Ít" không có nghĩa là không có:
 
@@ -801,7 +814,8 @@ Miệng ngách rộng 8 đến 10 u.
 | Hai người giữ cùng một Beacon | Tính riêng từng người | REFERENCE |
 | Beacon rơi vào Vùng nhiễu | Bố cục bị loại, sinh lại | REFERENCE, Sau MVP |
 | Hết số lần thử sinh ở mục 3.1 mà vẫn hỏng | Dùng map dự phòng, ghi log seed | REFERENCE |
-| Ghép chunk khiến đường tới Cinder bị bịt | Bố cục bị loại. Lối vào Cinder là anchor nên luôn phải tới được | PROPOSED |
+| Vật cản của chunk nằm đè đường tới Cinder | Vật đó bị bỏ. Đường chính và khoảng trước lối vào Cinder luôn để trống | PROPOSED |
+| Chunk bị viền cắt ngang | Chỉ giữ vật cản có tâm trong viền và marker nằm trong viền | PROPOSED |
 | Hazard nằm trùng vùng khai thác | Node cách vùng gây hại ít nhất 2 u. Vẫn được đặt cạnh nhau có chủ ý, trong khoảng 2 đến 4 u | REFERENCE |
 | Thoát game giữa chuyến | Đồ trong chuyến mất, pha đã dùng. Chuyến sau có thứ tự mới nên map khác, không quay lại đúng map cũ được | REFERENCE K23 |
 | Người vào phiên giữa chuyến | Chờ tới khi chuyến kết thúc. Số người của map không đổi | REFERENCE, TBD-06 |
@@ -841,11 +855,13 @@ Bắt đầu chuyến (seed, pha, số người, số lần thử), vào khu, v�
 ### 6.3 Tool cần
 
 1. Map Visualizer: nhập seed, chương, pha, số người. Vẽ sơ đồ chunk, anchor, đường ngắn nhất, đường vòng, bản đồ nhiệt mật độ, so ngày với đêm. Chạy được nhiều seed liền nhau.
-2. Kiểm chunk: khe hở giữa hai vật cản ít nhất 3 u, mọi cặp cổng mở nối nhau bằng lối rộng ít nhất 6 u, node cách vùng gây hại đúng khoảng, mỗi hazard có lối né đo bằng khoảng hở thật.
-3. Kiểm map: về được Corridor từ mọi chỗ, có đường vòng, độ phủ từng nhóm, số chunk trùng với chuyến trước.
+2. Kiểm chunk: khe hở giữa hai vật cản ít nhất 3 u, node cách vùng gây hại đúng khoảng, mỗi hazard có lối né đo bằng khoảng hở thật.
+3. Kiểm map: bay tới được mọi ngách đang mở, Beacon và node từ cửa khí, mức lách tắt ngoài viền, quãng bay trống, số chunk trùng với chuyến trước. Bản web đã có `tools/kiem-map-dang-a.mjs`.
 4. Bật tắt trong Unity: hiện ranh chunk, marker, vùng Corridor, bán kính Beacon.
 
 ### 6.4 Greybox Vành đai ngoài
+
+Mục này là map chữ nhật 12 x 8 trước khi có hình dáng. Bản web không bay trên nó nữa, map đang dùng ở mục 2.9, 2.14 và 3.11. Còn dùng từ mục này: tọa độ Station Ember, Ember Mooring, lối vào Cinder, Rạn vụn, và bảng kho 16 chunk. Riêng cột Cổng chỉ để dựng chunk.
 
 PROTOTYPE I-C1-01, chốt ở TBD-07 và TBD-C1-02. 1 u là 1 đơn vị Unity. Tọa độ (x, y) là mặt bằng: x là trục X, y là trục Z. Gốc x = 0 ở cửa khí. y chạy từ -48 ở rìa nam tới 144 ở rìa bắc. Lưới thêm hai hàng ở phía bắc và hai hàng ở phía nam so với bản trước, nên Ember Mooring, cửa khí và lối vào Cinder giữ nguyên tọa độ.
 
@@ -931,7 +947,7 @@ Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. S
 - Marker SP-D của chunk Mở và Ổ có tag "mảnh vỡ nhỏ" (Driftmoth, Sting Krill, Skitter Ray). Marker SP-D của Xác lớn và chunk có H02 có tag "xác có điện" (Arc Eel).
 - Ba chunk chưa rõ tag (PROPOSED): SP-D của G-O03 mang cả hai tag, vì đây là chunk Ổ và có H02. SP-D của G-H02 và G-H03 mang tag "mảnh vỡ nhỏ", vì là Hành lang không có H02.
 
-Map dự phòng dựng tay. Lưới 12 x 8 (PROPOSED), theo cùng luật khớp cổng, có đủ 5 cụm mốc và 3 Beacon. Đổi `ChunkTypeWeight`, hệ số mật độ hay `SpawnEntry` thì phải tạo lại bảng này. Cột Hàng ghi số hàng, hàng 1 là hàng của Ember Mooring, hàng -2 là hàng cực nam:
+Map dự phòng dựng tay. Lưới 12 x 8 (PROPOSED), theo luật khớp cổng cũ, có đủ 5 cụm mốc và 3 Beacon. Bảng này chỉ còn để cổng `kiem-greybox` kiểm dữ liệu chunk. Trong game, map dự phòng là map ví dụ (`Example`) trong `ban-giao/greybox-web/map-dang-a.json`. Bảng khớp `FallbackLayout.Cells` của `greybox-map.json` bản 19. Đổi `ChunkTypeWeight` thì phải tạo lại bảng này. Đổi hệ số mật độ hay `SpawnEntry` thì bảng giữ nguyên, chỉ sinh lại nội dung mẫu `SpawnSample` và `CachePlacements` trong JSON. Cột Hàng ghi số hàng, hàng 1 là hàng của Ember Mooring, hàng -2 là hàng cực nam:
 
 | Hàng | Cột 1 | Cột 2 | Cột 3 | Cột 4 | Cột 5 | Cột 6 | Cột 7 | Cột 8 | Cột 9 | Cột 10 | Cột 11 | Cột 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -975,6 +991,20 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 | C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 13), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
 
+Đồ đạc trong phòng (PROPOSED, chân đế lấy theo hình phòng):
+
+| Vật | Khu | x (u) | y (u) | Va chạm |
+|---|---|---|---|---|
+| Dãy tủ đồ | C1 | 1,2 đến 4,4 | 11,2 đến 12 | Có |
+| Trụ cắm nguồn cạnh D1 | C2 | 33,5 đến 34,3 | 11,2 đến 11,7 | Có |
+| Bệ nhật ký trạm M4 | C3 | 11,6 đến 12,3 | 19,7 đến 20,2 | Có |
+| Bàn máy | C6 | 41,2 đến 43,4 | 11,2 đến 11,8 | Có |
+| Bệ bản tin M3 | C7 | 59,7 đến 60,3 | 17,6 đến 18,4 | Có |
+| Bàn lái | C7 | 62,8 đến 63,8 | 11,7 đến 14,1 | Có |
+| Hai ghế, ô đựng V1 | C7 | Ghế ở (61,8, 13,4) và (61,1, 11,6), ô V1 ở (58, 13) | | Không. Ghế cách bàn chỉ 0,9 u, cho va chạm thì thành khe hẹp dưới 3 u |
+
+Vật có va chạm đứng sát vách hoặc cách vật khác ít nhất 3 u, không chắn đường kéo buồng và đường Mảnh trôi. Trong phòng boss C6, ngoài lõi chỉ có bàn máy sát vách bắc, nhô ra 0,6 u.
+
 Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy khi kéo 1,25 mỗi giây ([nguoi-choi.md](nguoi-choi.md) mục 2.5):
 
 | Buồng | Đường | Quãng (u) | Giây | Oxy |
@@ -1002,7 +1032,7 @@ Năm cụm mốc lớn ghép từ nhiều chunk dựng tay, dùng hình xác tà
 | LM-STONECROWN Vương miện đá | Xa, 2 x 2 | Chùm đá lớn dính quanh một mũi tàu, bay vòng quanh được | 4 SLV-102, 2 SLV-103, 1 nhóm Sting Krill, 1 nhóm Skitter Ray, 1 Cáp chập | Chỗ duy nhất có đá mọc quanh mũi tàu, mỏ quặng lớn nhất |
 | LM-COLDVAULT Kho lạnh | Xa, 2 x 1 | Hai thân tàu nằm song song, giữa là hẻm rộng hơn 10 u | 2 SLV-104, 2 SLV-105, 1 SLV-103, 1 nhóm Arc Eel, 2 Cáp chập | Hai sợi cáp phóng điện cách nhau 16 u, phải canh nhịp hai lần |
 
-1. Mỗi chuyến có đủ năm cụm. Trên map có hình dáng, chỗ đứng và hướng nằm cố định theo mục 2.14. Bản web lưới chữ nhật còn đổi chỗ trong khu cho tới khi Tech Lead dựng xong.
+1. Mỗi chuyến có đủ năm cụm. Chỗ đứng và hướng nằm cố định theo mục 2.14.
 2. Cụm không có Beacon.
 3. SLV-104 ở Tháp đôi là ngoại lệ có chủ ý. Khu Gần và Giữa đủ thưa thì hòm hiếm đi, người chơi có thể thiếu RES-104 để sửa Khoang neo và Xưởng. Khi cụm này chưa có hòm, sim cả chương 1 có lượt vẫn thiếu RES-104 sau 15 chuyến. Có hai hòm thì 1200 lượt của mỗi hồ sơ không lượt nào kẹt.
 
@@ -1047,6 +1077,8 @@ Art kit của MVP: một bộ chunk Vành đai ngoài (vỏ tàu, thiên thạch
 | Thất bại | Cẩn thận dưới 5%, tham 15 đến 40% | LOCKED D-EXP-68 |
 | Lý do kết thúc chuyến | Cả Oxy và Cargo đều xuất hiện, không cái nào chiếm gần hết | LOCKED D-EXP-67 |
 
+Từ đây tới hết mục 8 là số của map chữ nhật 12 x 8 ở hệ số 0,3, 0,3, 1, giữ để so. Map đang dùng ở mục 8.1 và 8.2.
+
 Bố cục trên lưới 12 x 8, đo bằng `tools/kiem-greybox.mjs` ngày 2026-12-24:
 
 | Chỉ số | Kết quả |
@@ -1089,7 +1121,7 @@ Quãng trống là số giây bay liền mà trong tầm nhìn không có điể
 
 | Hệ số Gần, Giữa, Xa | Quãng trống P90 | Phút P50 của người giỏi |
 |---|---|---|
-| 0,3, 0,3, 1, đang dùng | 9,2 giây | 4,1 |
+| 0,3, 0,3, 1, dùng cho map này | 9,2 giây | 4,1 |
 | 0,4, 0,4, 1 | 8,0 giây | 3,8 |
 | 0,5, 0,5, 1 | 7,8 giây | 3,7 |
 
@@ -1138,32 +1170,65 @@ Chưa đo: chuyến đêm, 2 người, các dải sau.
 
 ### 8.1 Sim trên map có hình dáng
 
-Chạy `node sim/chuong-1.mjs --dang-a --lan 800`, seed 2212. Quãng bay tính theo lối đi thật, không bay xuyên bờ đặc. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED).
+Chạy `node sim/chuong-1.mjs`, seed 2212, 200 lần mỗi dòng, mật độ đợt 26 (0,8 ở khu Gần và Giữa, 1,05 ở khu Xa). Quãng bay tính theo lối đi thật. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED). Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`.
 
-| Hồ sơ | Trang bị | Phút P50, hệ số 0,3 đang dùng | Phút P50, hệ số 0,5 | Đầy túi, hệ số 0,3 | Đầy túi, hệ số 0,5 | Tally, hệ số 0,3 | Tally, hệ số 0,5 |
-|---|---|---|---|---|---|---|---|
-| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 4,1 và 3,9 | 3% và 0% | 11% và 0% | 543 và 328 | 629 và 367 |
-| Trung bình cẩn thận | Đầu game | 4,2 và 4,1 | 4,2 và 4,1 | 12% và 3% | 35% và 2% | 634 và 504 | 734 và 508 |
-| Trung bình cẩn thận | Đủ dụng cụ | 4,3 và 4,1 | 4,2 và 4,1 | 22% và 5% | 53% và 4% | 661 và 511 | 745 và 516 |
-| Giỏi | Đủ dụng cụ | 4,7 và 4,5 | 4,3 và 4,6 | 61% và 45% | 93% và 43% | 758 và 773 | 801 và 783 |
-| Tham | Đủ dụng cụ | 5,2 và 4,9 | 5,1 và 4,8 | 23% và 12% | 35% và 13% | 672 và 434 | 740 và 450 |
-| Người mới cẩn thận | Oxy 450 | 5,9 và 5,5 | 5,5 và 5,5 | 47% và 18% | 81% và 21% | 723 và 646 | 779 và 654 |
-| Trung bình cẩn thận | Oxy 450 | 5,8 và 5,5 | 4,8 và 5,4 | 76% và 60% | 95% và 60% | 775 và 831 | 801 và 828 |
-| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 6,3 và 5,8 | 6,0 và 5,7 | 17% và 16% | 57% và 17% | 898 và 930 | 1024 và 937 |
+| Hồ sơ | Trang bị | Phút P50 | Đầy túi | Thất bại | Tally mang về |
+|---|---|---|---|---|---|
+| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 47% và 0% | 0% và 1% | 738 và 429 |
+| Trung bình cẩn thận | Đầu game | 4,1 và 4,1 | 74% và 4% | 0% và 1% | 803 và 579 |
+| Trung bình cẩn thận | Đủ dụng cụ | 3,9 và 4,0 | 88% và 8% | 0% và 1% | 789 và 576 |
+| Giỏi | Đủ dụng cụ | 3,6 và 4,5 | 99% và 44% | 0% và 5% | 815 và 796 |
+| Tham | Đủ dụng cụ | 5,2 và 4,8 | 40% và 17% | 8% và 46% | 762 và 423 |
+| Người mới cẩn thận | Oxy 450 | 4,6 và 5,5 | 100% và 22% | 0% và 1% | 795 và 686 |
+| Trung bình cẩn thận | Oxy 450 | 4,0 và 5,4 | 100% và 65% | 0% và 0% | 801 và 861 |
+| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 5,4 và 5,7 | 95% và 22% | 0% và 1% | 1075 và 989 |
 
-| Mốc | Hệ số 0,3 | Hệ số 0,5 |
+| Mốc | Kết quả |
+|---|---|
+| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,6 (người giỏi bay gần) tới 5,7 |
+| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 1% |
+| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, bay gần 8%, nhắm xa 46% |
+| Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 100% và 100% |
+| Cả chương 1, chỉ mua van, trung bình và người mới | 94 và 108 phút |
+
+Map một người trong sim có 135 đến 161 node và hòm, 51 đến 69 nhóm Driftlife (P10 đến P90). Chưa đo bằng sim: chuyến đêm, chuyến hai người, tốc độ sinh vật mới và hệ số chậm.
+
+### 8.2 Đo trên map ghép thật có hình dáng
+
+Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-24 (PROPOSED). Điều kiện đo:
+
+| Điều kiện | Giá trị |
+|---|---|
+| Dữ liệu | `greybox-map.json` bản 19, một người, ban ngày |
+| Mật độ | 0,8 ở Gần, 0,8 ở Giữa, 1,05 ở Xa (mục 3.6) |
+| Camera | Size 5,7, đề xuất, Lead có thể chỉnh |
+| Rìa | Số ở mục 2.14 ý 8 |
+| Số map | Ghép và nội dung 500 seed, quãng trống 60 map, lách tắt 20 map |
+
+Đổi camera thì phải đo lại quãng trống. Đổi rìa thì phải đo lại lách tắt.
+
+| Phép kiểm | Kết quả | Đạt khi |
 |---|---|---|
-| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,9 tới 6,3 | Gần đạt, từ 3,9 tới 6,0. Chỉ người mới nhắm xa là dưới 4 |
-| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 2% | Đạt, cao nhất 1% |
-| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, 8% và 42% | Bay gần chưa đạt, 6%. Nhắm xa đạt, 39% |
-| Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 99% và 99% | 100% và 100% |
-| Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 113 phút | 96 và 109 phút |
+| Ghép được | 500 trên 500 seed, đạt ngay lần thử đầu | Dưới 1% phải dùng map dự phòng |
+| Chunk trùng chỗ với chuyến trước, 499 cặp | Trung vị 9%, nhiều nhất 25% | Không quá 50% |
+| Lách tắt ngoài viền, 20 map | Nhiều nhất 30 u | Không quá 40 u |
 
-Hệ số ở đây là của khu Gần và Giữa, khu Xa giữ 1. Map cũ phải giữ 0,3 vì mức cao hơn làm người giỏi xong chuyến dưới 4 phút. Trên hình mới đường đi dài hơn nên lý do đó không còn. Đề xuất nâng lên 0,5: số Tally gần bằng map chữ nhật. Trên map chữ nhật, 0,5 cũng làm quãng trống P90 ngắn từ 9,2 còn 7,8 giây. Chưa đổi `config/`. Quãng trống phải đo lại trên bản web. Phương án ghi ở mục 10.
+| Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
+|---|---|---|---|---|
+| Gần, không tính node đặt tay ở Ember Mooring | 28,5 | 54 | 13,1 | 0,4 |
+| Giữa | 59,2 | 109 | 27,1 | 0,5 |
+| Xa | 77,1 | 147 | 35,0 | 4,4 |
 
-Ghép thử bằng bản vá của bộ ghép: 3000 trên 3000 seed ghép được, nhiều nhất 6 lần thử, đạt mốc dưới 1% phải dùng map dự phòng. Phép thử chỉ xét cổng nối và số lần dùng chunk, chưa đặt Beacon và nội dung.
+Số trung bình mỗi map. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
-Chưa đo trên hình này: quãng bay trống, chuyến đêm, chuyến hai người, dòng cuốn trên viền cong.
+| Quãng bay trống P90, 60 map, mật độ mới | Size 5,7 đang dùng | Size 6,5 để so | Mốc |
+|---|---|---|---|
+| Thứ đáng dừng, cả map | 7,6 giây | 6,5 giây | 8 giây, đạt |
+| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 8,1, 5,9, 4,3 giây | Chưa đặt mốc theo khu |
+| Thứ đáng nhìn, cả map | 6,0 giây | 5,3 giây | 8 giây, đạt |
+| Thứ đáng nhìn ở Gần, Giữa, Xa | 7,5, 4,2, 4,7 giây | 6,2, 3,8, 4,3 giây | Chưa đặt mốc theo khu |
+
+Khung hẹp hơn làm quãng trống dài ra, mật độ mới bù lại được. Riêng khu Gần vẫn thưa nhất. Sim ở mục 8.1 không đọc cỡ khung camera mà giả định tầm nhìn 9 u, rộng hơn 8,06 u của size 5,7. Số của cách bay nhắm xa vì vậy có thể hơi đẹp hơn thật.
 
 ## 9. Lệch tham chiếu (Dave the Diver)
 
@@ -1180,9 +1245,7 @@ Chưa đo trên hình này: quãng bay trống, chuyến đêm, chuyến hai ng�
 
 | Câu hỏi | Phương án | Ai quyết |
 |---|---|---|
-| Cột nào thuộc Gần, Giữa, Xa | Cột 1 và 2, cột 3 đến 7, cột 8 đến 12. Cinder ở cột 3 nên nằm trong Giữa | GDM, TBD-C1-02 |
-| Hệ số mật độ khu Gần và Giữa trên map có hình dáng | GDM duyệt 0,5 ngày 2026-12-24 (PROPOSED). Đổi `config/` cùng lúc bản web dựng xong hình mới | GDM |
-| Camera có lùi ra ở vùng trống không | Giữ size 5. Khung hình lúc bay 17,8 x 14,1 u, Vực Trống rộng 157 u nên người chơi không thấy bờ. Bản web thử lùi size 5 tới 7 ở Vực Trống, mặc định tắt | Lead, sau khi bay thử |
+| Camera có lùi thêm ở vùng trống không | Nền là size 5,7 (20,3 x 16,1 u, đề xuất). Vực Trống rộng 157 u nên vẫn không thấy bờ. Bản web có công tắc lùi thêm 2 ở Vực Trống, mặc định tắt. Đề xuất để tắt: lùi nữa thì nhân vật nhỏ lại | Lead, khi thấy Vực Trống còn chật |
 | Bay thử có thấy trống không, nhất là lượt về | Đã chọn thêm mốc nhìn không vào túi (2.11, PROPOSED). Còn hỏi cảm giác của người bay thử | Lead, sau khi bay thử |
 | Người mới bay thẳng tới khu Xa có thấy bị phạt không | Để tự do, không thêm rào (PROPOSED). Oxy 330 vẫn tới được, nhưng thu 656 Tally so với 730 khi bay gần. Oxy 450 thì ngược lại, 889 so với 792 | Lead, sau khi bay thử |
 | Hai dải sau cách trạm thêm 240 u | Tới Vành đai trong mất 80 giây bay thẳng qua Vành đai ngoài. Cần đường tắt hoặc điểm xuất phát mới khi mở chương 2 | GDM, Sau MVP |
@@ -1253,3 +1316,13 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Vành đai ngoài gấp bốn diện tích: lưới 12 x 8, vùng chơi 480 x 192 u, thêm hai hàng ở mỗi phía bắc và nam. Gần cột 1, 2, Giữa cột 3 đến 7, Xa cột 8 đến 12 (3.1). Trọng số loại chunk theo khu (3.3), kho 64 bản có lật đông tây (3.4), hệ số mật độ 0,3, 0,3, 1,0 và tỷ lệ hazard 10%, 30%, 40% (3.6). Beacon 3, Oxygen Cache 4 (3.7, 3.8). Thêm 5 cụm mốc lớn (6.6). Ranh hai dải sau MVP dời theo. Mục 8 thay hết số đo của lưới cũ, ghi rõ hai điều kiện chưa đạt. Mọi số mới là PROPOSED | Lead 2026-12-24 "mở rộng lên gấp 4 lần", đề bài `ban-giao/greybox-web/map-gap-bon.md` | gd-world |
 | 2026-12-24 | Giữ hệ số 0,3, 0,3, 1. Thêm mốc nhìn không vào túi ở khu Gần và Giữa (2.11). Tách quãng trống thành hai phép đo, ghi số đo trên map ghép (8). Khu Xa để tự do, bỏ điều kiện 15% và 40% chuyến tới khu Xa (8, 10). Tỷ lệ loài ban đêm chép theo config (3.6, 3.9) | GDM quyết 2026-12-24 | gd-world |
 | 2026-12-24 | Thêm hình dáng Vành đai ngoài: mục 2.14 (thứ đứng yên và thứ đổi, rìa, ngách), 3.11 (vùng, hẻm, ngách), 8.1 (sim). Sửa 2.1 ý 5 và 7, 6.6 ý 1 cho khớp. Mục 6.4 và bảng map dự phòng giữ lưới 12 x 8 tới khi bản web dựng xong | Lead chọn phương án ba vũng nối bằng hẻm | gd-world |
+| 2026-12-24 | Luật ghép theo bộ ghép của Tech Lead: bỏ khớp cổng, chunk đặt nghiêng, kiểm bằng bay thử trên lưới (2.9, 3.1, 3.4, 3.7, 4, 6.3). Khoang Kẹt là ngõ cụt, mốc lách tắt 40 u (2.14). Mục 6.4 chỉ còn để tra và cho cổng kiểm. Thêm số đo trên map ghép thật (8.2) | GDM duyệt, commit `4ebc9d4` | gd-world |
+| 2026-12-24 | Camera size 6,5 (3.1, 3.5, 10), số rìa mới (2.14 ý 8), đo lại quãng trống và lách tắt (8.2) | Lead bay thử và chốt | gd-world |
+| 2026-12-24 | Bớt đá khu Gần, khu Gần không quá 0,6 viên mỗi 1000 u² (2.14, 3.1, 8.2). Luật chunk trùng chỗ đã có cổng kiểm (3.1, 6.3) | Số của Tech Lead, commit `f257e33` | gd-world |
+| 2026-12-24 | Thêm va chạm cho năm đồ đạc trong Station Cinder (6.5) | Art và Tech Lead hỏi, hiện bay xuyên qua được | gd-world |
+| 2026-12-24 | Thêm ngách, hẻm, cụm mốc và The Keel vào bản đồ sau khi phát hiện (2.12) | GDM giao cho Demo web | gd-world |
+| 2026-12-24 | Hai cọc neo ở Ember Mooring nhỏ lại còn 2,1 x 1 x 0,85 u, tâm giữ nguyên. Luật và số khác không đổi | Khớp tỉ lệ với người theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
+| 2026-12-24 | Đồ đạc trong Cinder thu nhỏ theo tỉ lệ với người, thêm va chạm cho bàn máy C6 (6.5) | Chân đế Art gửi, theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
+| 2026-12-24 | Đợt 26: mật độ 0,8, 0,8, 1,05, tỷ lệ loài (3.6, 3.9), số sim mới (8.1), tầm nhìn theo camera 5,7 | gd-world tăng mật độ (`2755999`), Lead chơi bản web | gd-tech |
+| 2026-12-24 | Đo lại ở camera 5,7 và mật độ đợt 26 (8.2, Hiện hành). Tầm nhìn 8,06 u ở 2.12, 3.1, 3.5. Ghi rõ khi nào phải tạo lại bảng map dự phòng (6.4). Không đổi số của map | GDM giao, camera đổi ở đợt 26 | gd-world |
+| 2026-12-24 | Ban đêm khu Giữa gắt trở lại: Sting Krill và Arc Eel cộng lại 50%, ban ngày 36% (3.9). Dấu ngách hiện khi cách miệng 8 u thay 9 u (2.12) | GDM duyệt | gd-world |

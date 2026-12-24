@@ -2,7 +2,7 @@
 // Cách chặn: luật LOCKED và số đã có nguồn thì so đúng. Số PROPOSED chỉ chặn khi phá luật hoặc vô lý,
 // vì các số đó sẽ chỉnh khi bay thử. Giới hạn vô lý nằm ở HAN, do Tech Lead đặt cho cổng, không phải luật game.
 import { themBanLat } from '../greybox-web/src/map/lat.mjs';
-const HAN = { oxyMotCu: 0.1, hoiCache: 0.5, giuNode: 10, mepCache: 1.5, vaoRia: 2 };
+const HAN = { oxyMotCu: 0.1, hoiCache: 0.5, giuNode: 10, mepCache: 1.5, vaoRia: 2, dayRia: 24 };
 
 // Mã quyết định sang nhãn. Đọc CSV đủ kiểu vì cột Rule có xuống dòng và dấu phẩy trong ngoặc kép.
 export function nhanQuyetDinh(chu) {
@@ -29,7 +29,7 @@ const LUAT_GREYBOX = {
 };
 const DAY = { MovingDebris: ['Impulse', 'AwayFromHazardCenter'], Vent: ['Flow', 'StartToEnd'] };
 // Thứ được vẽ trên bản đồ. Node, Driftlife và đường về không được có (LOCKED D-EXP-49).
-const TREN_BAN_DO = { Obstacle: 'Revealed', RecoveryCorridor: 'Always', ZoneBounds: 'Always', EmberMooring: 'Always', CinderEntrance: 'Always', RecallBeacon: 'Discovered', Player: 'Always' };
+const TREN_BAN_DO = { Obstacle: 'Revealed', RecoveryCorridor: 'Always', ZoneBounds: 'Always', EmberMooring: 'Always', CinderEntrance: 'Always', RecallBeacon: 'Discovered', Player: 'Always', PocketOpen: 'Discovered', PocketClosed: 'Discovered', Passage: 'Discovered', Landmark: 'Discovered' };
 
 // Người đứng yên cho mảnh trôi đi qua: đếm số lần trúng ở độ lệch tâm `lech`, bước 1/50 giây (log GDM 135, 137).
 export function demTrungH01({ banKinh, nguoi, troi, day, giam, nhip, lech }) {
@@ -188,7 +188,7 @@ export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, the
     if (!(O.SideRatio < 1)) sai('OpenRim: SideRatio phải dưới 1, không thì hết lực đưa vào');
     if (!(O.CalmWidth >= 0 && O.CalmWidth <= 20)) sai('OpenRim: CalmWidth (khoảng bay tự do ngoài viền) phải từ 0 tới 20 u');
     if (!(O.InputFactor <= 1)) sai('OpenRim: InputFactor phải từ trên 0 tới 1');
-    if (O.PushSpeed > mv.ExternalForceSpeedCap) sai(`OpenRim: đẩy ${O.PushSpeed} u/s, bị trần lực ngoài ${mv.ExternalForceSpeedCap} cắt bớt`);
+    if (O.PushSpeed > HAN.dayRia) sai(`OpenRim: đẩy ${O.PushSpeed} u/s, quá ${HAN.dayRia}`); // lực rìa đi ngoài trần lực ngoài
     const { xa, vao } = xaNhatNgoaiRia(O, mv, ds);
     if (!(xa < O.HardLimitDistance)) sai(`OpenRim: Dash liên tục ra tới ${xa.toFixed(1)} u, phải dưới ${O.HardLimitDistance}`);
     if (!(vao <= HAN.vaoRia)) sai(`OpenRim: giữ phím và Dash ra ngoài thì ${Number.isFinite(vao) ? `${vao.toFixed(1)} giây` : 'không bao giờ'} mới bị đưa vào, cần tối đa ${HAN.vaoRia} giây`);
@@ -249,7 +249,7 @@ export function xaNhatNgoaiRia(O, mv, ds) {
     let d = 0, i = 0;
     for (; i < 20 / dt && d > -O.ReleaseDepth; i++) {
       const v = (i + pha) % hoi < dai ? ds.DashSpeed : mv.MaxMoveSpeed * O.InputFactor;
-      d += (v - Math.min(O.PushSpeed * Math.min(1, ((i + 1) * dt) / O.RampTime), mv.ExternalForceSpeedCap)) * dt;
+      d += (v - O.PushSpeed * Math.min(1, ((i + 1) * dt) / O.RampTime)) * dt;
       xa = Math.max(xa, d);
     }
     vao = Math.max(vao, d > -O.ReleaseDepth ? Infinity : i * dt);
@@ -299,7 +299,7 @@ export function caHongSo() {
     ['Rìa mở, bay tự do 25 u', (J) => { J.MapBounds.OpenRim.CalmWidth = 25; }],
     ['Rìa mở, mảnh nền không theo khoảng tự do', (J) => { const O = J.MapBounds.OpenRim; O.CalmWidth = 8; O.DecorMargin = 24; O.DebrisCoverage = O.DebrisCoverage.filter((d) => d.ToDistance <= 24); }],
     ['Rìa mở, 5 giây mới đủ lực', (J) => { J.MapBounds.OpenRim.RampTime = 5; }],
-    ['Rìa mở, thả sâu hơn đích', (J) => { J.MapBounds.OpenRim.ReleaseDepth = 4; }],
+    ['Rìa mở, thả sâu hơn đích', (J) => { J.MapBounds.OpenRim.ReleaseDepth = J.MapBounds.OpenRim.TargetDepth + 1; }],
     ['Rìa mở, trừ Oxy', (J) => { J.MapBounds.OpenRim.OxyDamage = 5; }],
     ['Rìa mở, Rạn vụn không kéo dài', (J) => { J.MapBounds.OpenRim.Shatterline = J.MapBounds.Shatterline; }],
     ['Rìa mở, mảnh nền chỉ rải 12 u', (J) => { const O = J.MapBounds.OpenRim; O.DecorMargin = 12; O.DebrisCoverage = [{ ...O.DebrisCoverage[0], ToDistance: 12 }]; }],

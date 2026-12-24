@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from so_do import BO, KHAN, KHOP, KHUNG
 
 GAME = Path(__file__).resolve().parents[2]
-NGUON = GAME.parents[1] / "art/C/16-concept-art-v2/nhan-vat/gen"
+NGUON = GAME.parents[1] / "art/C/16-concept-art-v2/nhan-vat"
 CHU = "TNS"
 BUOC = 6  # px giữa hai hàng của khối
 
@@ -39,7 +39,7 @@ def noi(bang, f):
 class Anh:
     def __init__(self, ten):
         k = KHUNG[ten]
-        self.k, self.im = k, Image.open(NGUON / f"{ten.replace('-', '-', 1)}-xoay-a-1.png").convert("RGB")
+        self.k, self.im = k, Image.open(NGUON / k.get("tranh", f"gen/{ten}-xoay-a-1.png")).convert("RGB")
         self.p, (self.w, self.h) = self.im.load(), self.im.size
         # Nền: loang từ góc, dừng ở nét mực.
         m = self.im.copy()
@@ -48,7 +48,7 @@ class Anh:
         self.nen = m.load()
 
     def goc(self, v, x, y):
-        return int(round(x + self.k["lech"][v])), int(round(y + 20))
+        return int(round(x + self.k["lech"][v])), int(round(y + self.k.get("tren", 20)))
 
     def la_nen(self, x, y):
         return not (0 <= x < self.w and 0 <= y < self.h) or self.nen[x, y] == (255, 0, 255)
@@ -197,7 +197,7 @@ def nan_soc(luoi, w, h, y0, y1, dich):
             luoi[y][x] = tuple(round(a[k] + (b[k] - a[k]) * (f % 1)) for k in range(3))
 
 
-def nan(anh, v, hang, che, mau, vien, phang=False, soc=None, vanh=0, mau_vanh=None, bo_nen=False):
+def nan(anh, v, hang, che, mau, vien, phang=False, soc=None, vanh=0, mau_vanh=None, bo_nen=False, doi_xung=False):
     """Nắn vùng giữa hai mép thành hình chữ nhật, bỏ nét mực ở mép."""
     w = max(6, round(max(b - a for _, a, b in hang)))
     h = max(6, round(hang[-1][0] - hang[0][0]))
@@ -218,6 +218,8 @@ def nan(anh, v, hang, che, mau, vien, phang=False, soc=None, vanh=0, mau_vanh=No
             c = anh.p[max(0, min(anh.w - 1, X)), max(0, min(anh.h - 1, Y))]
             dong.append(None if xau or bo_nen and max(c) - min(c) < 12 and sac(c) > 205 else c)
         luoi.append(dong)
+    if doi_xung:  # chỗ bị che lấy nét ở nửa bên kia
+        luoi = [[c or d[-1 - i] for i, c in enumerate(d)] for d in luoi]
     if isinstance(mau, list):  # màu nền đổi theo độ cao, ví dụ áo khoác rồi tới quần
         ys = [hang[0][0] + (hang[-1][0] - hang[0][0]) * j / (h - 1) for j in range(h)]
         mau = [next((c for yc, c in mau if y < yc), mau[-1][1]) for y in ys]
@@ -281,6 +283,10 @@ def lam(ten):
     guong = lambda b, g, d: [(y, d + (g - q), d + (g - p)) for y, p, q in b]
     vien = 4 if cao < 800 else 5
     for o in BO[ten]:
+        che = {v: list(ds) for v, ds in o.get("che", {}).items()}
+        if o.get("cheDoi"):  # chỗ che ở tay bên này cũng che ở tay bên kia
+            for v, g in (("T", gT), ("S", gS)):
+                che[v] = che.get(v, []) + [[(2 * g - x, y) for x, y in ds] for ds in che.get(v, [])]
         goc_bang = {v: doc(o[v]) if o.get(v) else None for v in CHU}
         if goc_bang["S"] is None and goc_bang["T"]:
             goc_bang["S"] = guong(goc_bang["T"], gT, gS) if not o.get("quay") else None
@@ -303,7 +309,7 @@ def lam(ten):
                     khoa = f'{o["ten"]}{ben}.{v}'
                     mau = o["mau"][v] if isinstance(o.get("mau"), dict) else o.get("mau")
                     mau = [(y, hexa(c)) for y, c in mau] if isinstance(mau, list) else hexa(mau)
-                    manh[khoa] = nan(anh, i, bao[v], o.get("che", {}).get(v, []), mau, o.get("vien", vien), bool(o.get("phang")), o.get("soc"), o.get("vanh", 0), hexa(o.get("mauVanh")), o["ten"].startswith("ban-tay"))
+                    manh[khoa] = nan(anh, i, bao[v], che.get(v, []), mau, o.get("vien", vien), bool(o.get("phang")), o.get("soc"), o.get("vanh", 0), hexa(o.get("mauVanh")), o["ten"].startswith("ban-tay"), v in o.get("doiXung", ""))
                     uv[v] = khoa
             # Khối: ngang lấy góc trước (hoặc sau), dày lấy góc nghiêng.
             ngang = bao["T"] or [(y, gT + gS - b, gT + gS - a) for y, a, b in bao["S"]]
@@ -316,13 +322,22 @@ def lam(ten):
                     _, c, e = bao["N"][i]
                 else:
                     c, e = gN - o["day"] / 2, gN + o["day"] / 2
-                hang.append([Yy(y), X((a + b) / 2), round(((b - a) / 2 + p) / cao, 5), Z((c + e) / 2), round(((e - c) / 2 + p) / cao, 5)])
+                dx, dy, dz = o.get("dich", (0, 0, 0))  # xê khối khỏi chỗ đo, px
+                hang.append([Yy(y + dy), X((a + b) / 2 + dx), round(((b - a) / 2 + p) / cao, 5), Z((c + e) / 2 + dz), round(((e - c) / 2 + p) / cao, 5)])
             bp = dict(ten=o["ten"] + ben, khop=o["khop"] + (ben if o["khop"] in ("vai", "khuyu", "hong", "goi") else ""), mu=o["mu"], hang=hang, uv=uv)
             if o.get("quay"):
                 bp.update(quay=o["quay"], tai=[X(o["tai"][0]), Z(o["tai"][1])])
             if o.get("cau"):
                 a, b, c, r = o["cau"]
                 bp.update(cau=[X(a), Yy(b), Z(c), round(r / cao, 5)], ho=o["ho"])
+            if o.get("sau"):
+                bp["sau"] = o["sau"]
+            if o.get("dia"):
+                bp["dia"] = o["dia"]
+            if o.get("net"):
+                bp["net"] = round(o["net"] * 2.6 / cao, 5)
+            if "bo" in o:
+                bp["bo"] = o["bo"]
             if o.get("tron"):
                 bp["mau"] = o["tron"]
             bo_phan.append(bp)
@@ -330,10 +345,10 @@ def lam(ten):
     if ten in KHAN:
         q = KHAN[ten]
         manh["khan.T"] = phang(anh, 0, q["T"], q["Tp"], None)
-        manh["khan.N"] = phang(anh, 1, q["N"], q["Np"], None)
-        tb = manh["khan.N"].resize((1, 1), Image.BOX).getpixel((0, 0))
-        manh["khan.S"] = Image.new("RGB", (8, 8), tb)
-        khan = dict(T=[X(q["T"][0]), Yy(q["T"][1]), X(q["T"][2]), Yy(q["T"][3])], N=[Z(q["N"][0]), Yy(q["N"][1]), Z(q["N"][2]), Yy(q["N"][3])])
+        for v in "NS":  # hai góc này trong tranh chỉ hở một dải hẹp, đổ màu trơn
+            manh[f"khan.{v}"] = Image.new("RGB", (8, 8), hexa(q["mau"]))
+        x0, x1 = q["T"][0] - q["lech"], q["T"][2] - q["lech"]
+        khan = dict(T=[X(x0), Yy(q["T"][1]), X(x1), Yy(q["T"][3])])
     to, cho = xep(manh)
     f = lambda kk: [round(v, 5) for v in ((cho[kk][0] + .5) / to.width, (cho[kk][1] + .5) / to.height, (cho[kk][0] + manh[kk].width - .5) / to.width, (cho[kk][1] + manh[kk].height - .5) / to.height)]
     for b in bo_phan:

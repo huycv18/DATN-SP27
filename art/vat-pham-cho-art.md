@@ -95,7 +95,7 @@ Mỗi nhóm có hai phần. Bảng đầu là GDD ghi, chép từ ITEM LIST.tsv,
 | Dây cáp đứt (RES-102) | Đoạn cáp cong chữ S, hai đầu tua lòi dây | Vỏ cáp tối, lõi dây nâu đồng. Không dùng vàng hổ phách của báo đòn | Silhouette dài mảnh để khác hẳn Mảnh vỏ |
 | Đồ Trái Đất vụn (RES-106) | Nhúm 3 vật nhỏ quen thuộc gom lại, các cạnh bo tròn | Tươi hơn phế liệu quanh nó, vài mảng màu đồ vật dùng hằng ngày | Silhouette tròn mềm, phá ngôn ngữ góc cạnh của nhóm. Tàu của người mê đồ Trái Đất hỏi món này |
 
-Sau MVP: Hợp kim nóng chảy là Mảnh vỏ Cradle đổi sang màu nung (nâu đỏ, tránh cam Ember vì là màu slot 1). Hợp kim Warden là Mảnh vỏ đổi sang trắng xương và lục acid, hai màu chỉ dành cho The Wardens (cau-truc-bang-mau.md:29).
+Sau MVP: Hợp kim nóng chảy là Mảnh vỏ Cradle đổi sang màu nung (nâu đỏ, tránh cam Ember vì là màu slot 1). Hợp kim Warden là Mảnh vỏ đổi sang xanh tím nhấn lục acid theo màu The Wardens (cau-truc-bang-mau.md:29).
 
 ### 3.2 Khoáng (tinh thể), 3 món, MVP 1
 
@@ -145,7 +145,7 @@ Sau MVP: Băng tinh cùng khối, trong hơn, cạnh sắc hơn. Băng plasma c�
 |---|---|---|---|
 | Bo mạch cháy (RES-104) | Tấm mạch chữ nhật vát góc, vài chân linh kiện, vết cháy đen loang một góc | Nâu đồng và xám than. Không dùng mạch in xanh lá vì trùng màu viền Ít gặp | Mẫu gốc của nhóm linh kiện |
 
-Sau MVP: Lõi cảm biến là Bo mạch cháy có thêm mắt cảm biến, nguyên vẹn hơn. Lõi năng lượng nguội là lõi tròn, màu lạnh. Linh kiện Warden dùng trắng xương và lục acid. Linh kiện Cradle (Đặc biệt) là hình mới.
+Sau MVP: Lõi cảm biến là Bo mạch cháy có thêm mắt cảm biến, nguyên vẹn hơn. Lõi năng lượng nguội là lõi tròn, màu lạnh. Linh kiện Warden dùng tím đêm và xanh tím, nhấn lục acid. Linh kiện Cradle (Đặc biệt) là hình mới.
 
 ### 3.5 Mẫu (thể sinh học), 45 món, MVP 10
 
@@ -531,7 +531,7 @@ Lưu ý khi vẽ:
 - Không dùng tròn, tam giác, vuông, thoi làm dấu bậc, vì 4 hình này đã là hình slot đồng đội (Assets.tsv:57). Vạch đếm và kiểu viền không đụng slot.
 - Chất lượng 1 đến 3 sao của mẫu và kiện sinh học (vat-pham.md:62) là trục khác với bậc hiếm. Để sao ở chỗ khác với dấu bậc (ví dụ góc trên), vẽ trắng ấm, không dùng vàng hổ phách.
 - Hiếm `#4FA3FF` gần Slot 2 lam ngọc `#1FB5D6` (lệch hue 21 độ, độ sáng gần bằng nhau, số do phiên này tính bằng script) và sát màu choáng `#3D7BFF` (lệch 9 độ). Nếu icon bậc Hiếm đặt cạnh nhân vật Jonas hoặc vòng choáng thì cần thử lại. Vì dấu bậc có thêm vạch và kiểu viền, rủi ro chấp nhận được.
-- Ít gặp `#45C46A` cách lục acid `#7CFC3A` của The Wardens 38 độ hue. Các món Warden Sau MVP (Hợp kim, Linh kiện, Kiện Warden) có thể cần dùng trắng xương làm chủ đạo để không lẫn viền Ít gặp.
+- Ít gặp `#45C46A` cách lục acid `#7CFC3A` của The Wardens 38 độ hue. Các món Warden Sau MVP (Hợp kim, Linh kiện, Kiện Warden) dùng tím đêm và xanh tím làm chủ đạo, lục acid chỉ nhấn nhỏ, để không lẫn viền Ít gặp.
 - Bo mạch cháy (Ít gặp) không nên dùng mạch in xanh lá, vì trùng màu viền Ít gặp. Dùng đồng và xám.
 - Ngoài không gian, vật nhặt được có viền trắng ấm cố định (cau-truc-bang-mau.md:33), còn GDD nói màu theo độ hiếm (vat-pham.md:161). Gợi ý để cả hai cùng đúng: viền trắng ấm giữ nguyên, thêm một chấm hoặc vòng sáng nhỏ mang màu bậc. Cần chốt (mục 7, dòng 3).
 - Dụng cụ không có bậc hiếm. Dùng số vạch bậc dụng cụ (1 đến 3) hoặc không dùng khung.

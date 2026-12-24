@@ -23,7 +23,7 @@ Hades 2 cho **cách** dùng màu, ref của Lead cho **những màu** cụ thể
 |---|---|
 | Màu nền trầm | Khoảng 80 tới 90% diện tích màn hình là màu trầm, độ bão hòa và độ sáng thấp |
 | Neon nhấn | Chỉ khoảng 5 tới 10% diện tích. Chỉ dùng cho thứ có nghĩa với gameplay: Driftlife, vật nhặt được và vật tương tác, đèn trạm, báo trước đòn, tín hiệu UI. Neon dùng để trang trí sẽ làm người chơi không biết nhìn vào đâu |
-| Màu dành riêng | Trắng xương `#EDEBE0` và lục acid `#7CFC3A` chỉ dành cho The Wardens. 4 màu slot người chơi không dùng cho môi trường |
+| Màu dành riêng | Lục acid `#7CFC3A` chỉ dành cho The Wardens. Giáp và cờ của họ là tím đêm `#3E3E60` và xanh tím `#7078A0`, nhấn lục acid, viền trắng xương `#EDEBE0` (đổi 2026-12-24). 4 màu slot người chơi không dùng cho môi trường |
 | Khối | Khối to, mỗi vật 2 tới 3 tông. Một nguồn sáng chính cố định hướng cho cả game |
 | Stroke ngoài | Dày ở viền ngoài silhouette. Tiền cảnh dày hơn hậu cảnh, hậu cảnh xa có thể không có nét |
 | Stroke trong | Chỉ ở chỗ gãy khối lớn. Không gạch bóng |

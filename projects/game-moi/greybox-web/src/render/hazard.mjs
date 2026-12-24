@@ -58,24 +58,40 @@ export function drawHazardFloor(g, cam, h, time, calm = false) {
     }
   } else if (kind === 'H03') {
     const poly = stripPoly(h, h.width ?? 3);
-    const fill = h.phase === 'active' ? 'rgba(60,150,180,0.5)' : 'rgba(60,150,180,0.10)';
-    flat(g, cam, poly, fill, 'rgba(60,150,180,0.9)', h.phase === 'idle' ? 1.5 : 3);
+    const rong = h.width ?? 3;
+    // Khí đặc ở giữa, nhạt ra mép và nhạt dần về cuối luồng. Nét mép mảnh giữ cho vùng bị đẩy luôn đọc được.
+    const [a0, b0] = [cam.toScreen(h.startX, h.startZ), cam.toScreen(h.endX, h.endZ)];
+    const dam = h.phase === 'active' ? 0.2 : 0.05;
+    for (const phan of [1, 0.72, 0.42]) {
+      const mau = g.createLinearGradient(a0.x, a0.y, b0.x, b0.y);
+      mau.addColorStop(0, `rgba(${MAU.gas}, ${dam})`);
+      mau.addColorStop(1, `rgba(${MAU.gas}, ${dam * 0.25})`);
+      flat(g, cam, stripPoly(h, rong * phan), mau);
+    }
+    flat(g, cam, poly, null, `rgba(${MAU.gas}, ${h.phase === 'idle' ? 0.22 : 0.45})`, 1.5);
     const dx = h.endX - h.startX;
     const dz = h.endZ - h.startZ;
     const len = Math.hypot(dx, dz) || 1;
     const ux = dx / len;
     const uz = dz / len;
     if (h.phase === 'active') {
-      // Mũi nhọn chạy theo hướng đẩy.
-      for (let s = (time * 6) % 2; s < len; s += 2) {
-        const at = (back, side) => cam.toScreen(h.startX + ux * (s - back) - uz * side, h.startZ + uz * (s - back) + ux * side);
-        const a = at(0.6, 0.8);
-        const b = at(0, 0);
-        const c = at(0.6, -0.8);
-        g.strokeStyle = 'rgba(220,245,255,0.8)';
-        g.lineWidth = 3;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(c.x, c.y); g.stroke();
+      // Vệt khí thuôn chạy theo hướng thổi, đầu vệt rõ, đuôi tan.
+      const n = Math.round(len * rong * 0.7);
+      const k = 108 * cam.scale();
+      g.lineCap = 'round';
+      for (let i = 0; i < n; i++) {
+        const ben = (((i * 0.618) % 1) - 0.5) * rong * 0.9;
+        const s = ((calm ? 0 : time * 7) + i * 1.37 * (len / n) * 3) % len;
+        const at = (q) => cam.toScreen(h.startX + ux * q - uz * ben, h.startZ + uz * q + ux * ben, 0.2);
+        const ro = Math.min(1, s / 1.5, (len - s) / 2) * (1 - Math.abs(ben) / rong);
+        for (const [dai, rongVet, dam2] of [[1.8, 0.05, 0.3], [0.7, 0.075, 0.55]]) {
+          const [p, q] = [at(Math.max(0, s - dai)), at(s)];
+          g.strokeStyle = `rgba(${MAU.gas}, ${(dam2 * ro).toFixed(2)})`;
+          g.lineWidth = Math.max(1.5, rongVet * k);
+          g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
+        }
       }
+      g.lineCap = 'butt';
     } else if (h.phase === 'warning') {
       for (let i = 0; i < 5; i++) {
         const s = ((time * 1.5 + i * 0.2) % 1) * 3;
@@ -99,7 +115,7 @@ export function drawHazardOutline(g, cam, h) {
   const kind = hazardKind(h);
   if (kind === 'H01') {
     if (h.phase === 'active') ring(g, cam, h.x, h.z, h.radius ?? 1, { stroke: MAU.H01, width: 2 });
-  } else if (h.phase !== 'idle') flat(g, cam, stripPoly(h, h.width ?? (kind === 'H02' ? 0.5 : 3)), null, MAU[kind], 2);
+  } else if (h.phase !== 'idle') flat(g, cam, stripPoly(h, h.width ?? (kind === 'H02' ? 0.5 : 3)), null, kind === 'H03' ? `rgba(${MAU.gas}, 0.45)` : MAU[kind], 2);
 }
 
 // Mũi tên ở mép màn trước khi H01 vào khung 1 giây. Camera bám người nên trên màn, mảnh đi với

@@ -1,33 +1,36 @@
 // UI-15 Shop: hàng bên trái, chi tiết bên phải.
-import { man, panel, nut, hang, trong } from '../bo.mjs';
-import { chanNut, laFocus, nutDong } from './chung.mjs';
+import { el, man, panel, nut, hang, trong } from '../bo.mjs';
+import { hinhVat } from '../hinh-vat.mjs';
+import { nutDong } from './chung.mjs';
 
 export const id = 'shop';
 
 export function dung(mo, lam = {}) {
   const ct = mo.chiTiet;
-  const mua = ct && nut({ chu: 'Mua', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.mua, khoa: 'mua' });
   return man({
     ten: 'Shop',
-    phu: 'Giá cố định, không bán ngược',
-    phai: `Tally ${mo.tally}`,
+    phai: [el('span', 'ui-dam', `${mo.tally} Tally`), nutDong(lam.dong)],
     than: [
       panel({
-        ten: 'Hàng', khoa: 'hang',
-        con: mo.ds.length ? mo.ds.map((d) => hang({
-          nhan: d.tienTrinh ? `◆ ${d.ten}` : d.ten, giaTri: d.phu, muc: d.muc, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id),
-        })) : trong('Shop chưa có hàng'),
+        rong: 842, khoa: 'hang',
+        con: mo.ds.length ? mo.ds.map((d) => {
+          const e = hang({ nhan: d.ten, giaTri: d.phu, phu: d.tienTrinh ? 'Cần cho động cơ' : null, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) });
+          if (/^Hết/.test(d.phu)) e.classList.add('het');
+          if (d.chon) e.dataset.focus = '1';
+          return e;
+        }) : trong('Hôm nay không có hàng'),
       }),
-      panel({
-        ten: ct?.ten, rong: 640,
-        con: ct ? [
-          hang({ nhan: 'Giá', giaTri: `${ct.gia} Tally` }),
+      ct && panel({
+        khoa: 'chi-tiet', trang: true,
+        con: [
+          hinhVat(ct.ten, 'ui-hinh-lon'), el('h2', null, ct.ten),
+          hang({ nhan: 'Giá', giaTri: `${ct.gia} Tally`, muc: ct.sau < 0 ? 'thieu' : undefined }),
           hang({ nhan: 'Trong kho đang có', giaTri: ct.coSan }),
-          hang({ nhan: 'Tally còn lại sau khi mua', giaTri: ct.sau < 0 ? `thiếu ${-ct.sau}` : ct.sau, muc: ct.sau < 0 ? 'thieu' : 'dat' }),
-        ] : null,
+          el('p', null, ct.sau < 0 ? `Còn thiếu ${-ct.sau} Tally` : `Có ${mo.tally}, mua xong còn ${ct.sau} Tally`),
+        ],
       }),
     ],
-    chan: chanNut([{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Esc', chu: 'Đóng' }], [nutDong(lam.dong), ct && (ct.ok ? laFocus(mua) : mua)]),
+    chan: ct && nut({ chu: 'Mua', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.mua, khoa: 'mua' }),
   });
 }
 

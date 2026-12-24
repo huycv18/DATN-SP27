@@ -1,0 +1,166 @@
+{
+ "ghiChu": "w, h là cỡ hiện ở 1080p. Ba tranh buổi tối, kệ và icon xuất gấp đôi. file tính từ anh/",
+ "images": {
+  "toi-giao-thuong": {
+   "file": "ui/tranh/toi-giao-thuong.webp",
+   "w": 420,
+   "h": 300,
+   "dung": "Thẻ Giờ giao thương"
+  },
+  "toi-di-dem": {
+   "file": "ui/tranh/toi-di-dem.webp",
+   "w": 420,
+   "h": 300,
+   "dung": "Thẻ Đi đêm"
+  },
+  "toi-ngu": {
+   "file": "ui/tranh/toi-ngu.webp",
+   "w": 420,
+   "h": 300,
+   "dung": "Thẻ Ngủ"
+  },
+  "dung-viet": {
+   "file": "ui/tranh/dung-viet.webp",
+   "w": 310,
+   "h": 620,
+   "dung": "Cửa khí, bản Việt",
+   "neo": "giữa cạnh dưới"
+  },
+  "dung-niamh": {
+   "file": "ui/tranh/dung-niamh.webp",
+   "w": 195,
+   "h": 620,
+   "dung": "Cửa khí, bản Niamh",
+   "neo": "giữa cạnh dưới"
+  },
+  "ke-trong": {
+   "file": "ui/tranh/ke-trong.webp",
+   "w": 480,
+   "h": 320,
+   "dung": "Kho trống"
+  },
+  "ket-chuong-nen": {
+   "file": "ui/tranh/tram-da-sua.webp",
+   "w": 1920,
+   "h": 1080,
+   "dung": "Nền màn kết chương",
+   "phu": "#0C0F2C",
+   "phuDam": 0.55
+  },
+  "ket-chuong-dong-co": {
+   "file": "ui/tranh/dong-co-sang.webp",
+   "w": 590,
+   "h": 400,
+   "dung": "Đặt trên lớp phủ của ket-chuong-nen",
+   "x": 90,
+   "y": 640
+  }
+ },
+ "nhomKho": {
+  "tat-ca": {
+   "file": "tam-concept/B/SLV-104_icon.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Tất cả"
+  },
+  "vat-lieu": {
+   "file": "tam-concept/B/RES-101.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Vật liệu"
+  },
+  "linh-kien": {
+   "file": "tam-concept/B/COM-104.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Linh kiện"
+  },
+  "mau-song": {
+   "file": "tam-concept/B/LIV-111.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Mẫu sống"
+  },
+  "mau-chet": {
+   "file": "tam-concept/B/SMP-111.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Mẫu chết"
+  },
+  "vat-tu": {
+   "file": "tam-concept/B/CON-101.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Vật tư"
+  }
+ },
+ "mucSoTay": {
+  "muc-tieu": {
+   "file": "ui/dau/tram-muc-tieu.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Mục tiêu"
+  },
+  "driftlife": {
+   "file": "tam-concept/B/LIV-114.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Driftlife"
+  },
+  "vat-pham": {
+   "file": "tam-concept/B/RES-106.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Vật phẩm"
+  },
+  "ban-do": {
+   "file": "ui/tranh/icon-ban-do.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Bản đồ"
+  },
+  "cong-thuc": {
+   "file": "tam-concept/B/BPR-111.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Công thức"
+  },
+  "manh-moi": {
+   "file": "tam-concept/B/STY-101.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Manh mối"
+  },
+  "cach-choi": {
+   "file": "ui/tranh/icon-cach-choi.webp",
+   "w": 48,
+   "h": 48,
+   "dung": "Cách chơi"
+  }
+ },
+ "khoang": {
+  "w": 360,
+  "h": 220,
+  "ghiChu": "object-fit: contain. Còn khóa: hình hong, opacity 45% trên khung navy, đặt ui/dau/tram-khoa.webp ở giữa",
+  "KH04": {
+   "da_sua": "tam-concept/D/KH04_repaired.webp",
+   "hong": "tam-concept/D/KH04_broken.webp"
+  },
+  "KH05": {
+   "da_sua": "tam-concept/D/KH05_repaired.webp",
+   "hong": "tam-concept/D/KH05_broken.webp"
+  },
+  "KH06": {
+   "da_sua": "tam-concept/D/KH06_repaired.webp",
+   "hong": "tam-concept/D/KH06_broken.webp"
+  },
+  "KH07": {
+   "da_sua": "tam-concept/D/KH07_repaired.webp",
+   "hong": "tam-concept/D/KH07_broken.webp"
+  },
+  "KH13": {
+   "da_sua": "tam-concept/D/KH13_repaired.webp",
+   "hong": "tam-concept/D/KH13_broken.webp"
+  }
+ }
+}

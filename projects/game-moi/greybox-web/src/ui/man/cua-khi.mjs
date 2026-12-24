@@ -1,40 +1,36 @@
 // UI-11 Cửa khí: kho trang bị, Toolbelt, bộ đồ.
-import { man, panel, nut, hang, luoi, theVat, chinhSo, trong } from '../bo.mjs';
-import { chanNut, cot, hangSo, laFocus, nutDong, so } from './chung.mjs';
+import { el, man, panel, nut, hang, luoi, theVat, chinhSo, trong, oDeo } from '../bo.mjs';
+import { hinhMan } from '../hinh-vat.mjs';
+import { nhanVat } from '../../data/cai-dat.mjs';
+import { laFocus, nutDong, so } from './chung.mjs';
 
 export const id = 'cua-khi';
 
 export function dung(mo, lam = {}) {
   const di = nut({ chu: mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: lam.xuatPhat, khoa: 'di' });
+  const o = mo.o.map((s) => oDeo({ so: s.so, ten: s.ten === 'Trống' ? null : s.ten, coDinh: s.khoa, chon: s.chon, lam: s.khoa ? null : () => lam.chonO?.(s.so - 1) }));
   return man({
     ten: 'Cửa khí',
     phu: mo.phu,
+    phai: [nut({ chu: 'Bản đồ', phim: 'M', lam: lam.banDo }), nutDong(lam.dong, 'Quay lại')],
     than: [
       panel({
-        ten: 'Kho trang bị', khoa: 'trang-bi',
-        con: mo.kho.length ? luoi(mo.kho.map((k) => theVat({ ten: k.ten, soLuong: k.daDeo ? '✓ Đang đeo' : 'Chưa đeo', chon: k.daDeo, khoa: k.id, lam: () => lam.deo?.(k.id) })))
+        ten: 'Trang bị', rong: 542, khoa: 'trang-bi',
+        con: mo.kho.length ? luoi(mo.kho.map((k) => theVat({ ten: k.ten, soLuong: k.daDeo ? '✓ Đang đeo' : 'Chưa đeo', khoa: k.id, lam: () => lam.deo?.(k.id) })))
           : trong('Chưa có món nào ngoài Plasma Tether'),
       }),
-      cot([
-        panel({
-          ten: 'Toolbelt',
-          con: mo.o.map((s) => hang({
-            nhan: `Ô ${s.so}`, giaTri: s.khoa ? `${s.ten} (cố định)` : s.ten, chon: s.chon, khoa: `o${s.so}`,
-            lam: s.khoa ? null : () => lam.chonO?.(s.so - 1),
-          })),
-        }),
-        panel({
-          ten: 'Bộ đồ',
-          con: [
-            hang({ nhan: 'Oxy, sức chứa, tốc độ', giaTri: `${mo.boDo.oxy}, ${mo.boDo.kg} kg, ${so(mo.boDo.tocDo)} u/s` }),
-            mo.binh.max > 0 ? hangSo(`Bình Oxy (kho còn ${mo.binh.kho})`, chinhSo({ giaTri: mo.binh.n, max: mo.binh.max, doi: (n) => lam.binh?.(n), khoa: 'binh' }))
-              : hang({ nhan: 'Bình Oxy', giaTri: 'Chưa có trong kho' }),
-            nut({ chu: 'World Map', phim: 'M', lam: lam.banDo }),
-          ],
-        }),
-      ], 640),
+      el('div', 'ui-nguoi-deo', [hinhMan(`dung-${nhanVat()}`, 'nguoi'), o]),
+      panel({
+        ten: 'Bộ đồ', rong: 418, khoa: 'bo-do',
+        con: [
+          hang({ nhan: 'Oxy', giaTri: mo.boDo.oxy }),
+          hang({ nhan: 'Cargo', giaTri: `${mo.boDo.kg} kg` }),
+          hang({ nhan: 'Tốc độ', giaTri: `${so(mo.boDo.tocDo)} u/s` }),
+          mo.binh.max > 0 && el('div', 'ui-chon-so', [el('span', null, `Bình Oxy, kho còn ${mo.binh.kho}`), chinhSo({ giaTri: mo.binh.n, max: mo.binh.max, doi: (n) => lam.binh?.(n), khoa: 'binh' })]),
+        ],
+      }),
     ],
-    chan: chanNut([{ phim: '1-4', chu: 'Chọn ô' }, { phim: 'Esc', chu: 'Quay lại' }], [nutDong(lam.dong, 'Quay lại'), mo.xuatPhat.ok ? laFocus(di) : di]),
+    chan: mo.xuatPhat.ok ? laFocus(di) : di,
   });
 }
 
@@ -50,5 +46,5 @@ export const mau = {
     ...DAU, boDo: { oxy: 450, kg: 40, tocDo: 6.5 }, binh: { n: 1, max: 2, kho: 5 },
     kho: ['Mining Drill', 'Stasis Gun', 'Plasma Rifle', 'Thermal Cutter', 'Salvage Cutter'].map((ten, i) => ({ id: ten, ten, daDeo: i < 3 })),
   },
-  'Đêm, bị khóa': { ...DAU, phu: 'Chuyến đêm (số thử)', xuatPhat: { chu: 'Đi đêm', ok: false, lyDo: 'Đi đêm mở sau đơn hướng dẫn' } },
+  'Đêm, bị khóa': { ...DAU, phu: 'Chuyến đêm', xuatPhat: { chu: 'Đi đêm', ok: false, lyDo: 'Đi đêm mở sau đơn hướng dẫn' } },
 };

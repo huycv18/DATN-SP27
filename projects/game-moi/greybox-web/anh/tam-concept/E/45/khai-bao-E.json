@@ -1,0 +1,264 @@
+{
+ "images": {
+  "PORT-FAB": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-FAB.webp",
+   "pxPerU": 108,
+   "anchorUp": 69,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-FAB_hot": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-FAB_hot.webp",
+   "pxPerU": 108,
+   "anchorUp": 69,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   },
+   "state": "hot",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-COUNTER": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-COUNTER.webp",
+   "pxPerU": 108,
+   "anchorUp": 46,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-STASH": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-STASH.webp",
+   "pxPerU": 108,
+   "anchorUp": 49,
+   "base": {
+    "w": 1,
+    "d": 0.8
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-COOL": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-COOL.webp",
+   "pxPerU": 108,
+   "anchorUp": 39,
+   "base": {
+    "r": 0.45
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-WASTE": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-WASTE.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-WASTE_full": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-WASTE_full.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   },
+   "state": "full",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-TA01": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA01.webp",
+   "pxPerU": 108,
+   "anchorUp": 62,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-TA01_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA01_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 62,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-TA02": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA02.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-TA02_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA02_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_len": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_len.webp",
+   "pxPerU": 108,
+   "anchorUp": 77,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_len_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_len_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len_truoc",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_phai": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_phai.webp",
+   "pxPerU": 108,
+   "anchorUp": 77,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_phai_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_phai_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai_truoc",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_xuong": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong.webp",
+   "pxPerU": 108,
+   "anchorUp": 95,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-DOCK_xuong_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 191,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong_truoc",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-FLOOR": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "tam-concept/E/PORT-FLOOR.webp",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-WALL": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "tam-concept/E/PORT-WALL_top.webp",
+   "side": "tam-concept/E/PORT-WALL_side.webp",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "tikko_tau": {
+   "type": "portrait",
+   "file": "tam-concept/E/tikko_tau.webp",
+   "nguoi": "tikko",
+   "state": "binh_thuong",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  }
+ },
+ "use": {
+  "PORT-FAB": [
+   "PORT-FAB",
+   "PORT-FAB_hot"
+  ],
+  "PORT-COUNTER": [
+   "PORT-COUNTER"
+  ],
+  "PORT-STASH": [
+   "PORT-STASH"
+  ],
+  "PORT-COOL": [
+   "PORT-COOL"
+  ],
+  "PORT-WASTE": [
+   "PORT-WASTE",
+   "PORT-WASTE_full"
+  ],
+  "PORT-TA01": [
+   "PORT-TA01",
+   "PORT-TA01_doc"
+  ],
+  "PORT-TA02": [
+   "PORT-TA02",
+   "PORT-TA02_doc"
+  ],
+  "PORT-DOCK": [
+   "PORT-DOCK_len",
+   "PORT-DOCK_len_truoc",
+   "PORT-DOCK_phai",
+   "PORT-DOCK_phai_truoc",
+   "PORT-DOCK_xuong",
+   "PORT-DOCK_xuong_truoc"
+  ],
+  "PORT-FLOOR": [
+   "PORT-FLOOR"
+  ],
+  "PORT-WALL": [
+   "PORT-WALL"
+  ],
+  "tikko:binh_thuong": [
+   "tikko_tau"
+  ]
+ }
+}

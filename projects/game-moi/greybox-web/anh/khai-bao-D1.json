@@ -1,0 +1,667 @@
+{
+ "images": {
+  "ENV-07_a": {
+   "type": "sprite",
+   "file": "ENV-07_a.webp",
+   "pxPerU": 162,
+   "anchorUp": 331,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-07_b": {
+   "type": "sprite",
+   "file": "ENV-07_b.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-07_c": {
+   "type": "sprite",
+   "file": "ENV-07_c.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-07_d": {
+   "type": "sprite",
+   "file": "ENV-07_d.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-07_e": {
+   "type": "sprite",
+   "file": "ENV-07_e.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-07_f": {
+   "type": "sprite",
+   "file": "ENV-07_f.webp",
+   "pxPerU": 162,
+   "anchorUp": 343,
+   "base": {
+    "r": 3
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_da_a": {
+   "type": "sprite",
+   "file": "ENV-09_da_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_da_b": {
+   "type": "sprite",
+   "file": "ENV-09_da_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_da_c": {
+   "type": "sprite",
+   "file": "ENV-09_da_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-16_a": {
+   "type": "sprite",
+   "file": "ENV-16_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 32,
+   "base": {
+    "r": 0.18
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-26_a": {
+   "type": "sprite",
+   "file": "ENV-26_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 84,
+   "base": {
+    "r": 0.4
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-26_on_a": {
+   "type": "sprite",
+   "file": "ENV-26_on_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 84,
+   "base": {
+    "r": 0.4
+   },
+   "state": "on",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-27_a": {
+   "type": "sprite",
+   "file": "ENV-27_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 47,
+   "base": {
+    "r": 0.4
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-27_used_a": {
+   "type": "sprite",
+   "file": "ENV-27_used_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 47,
+   "base": {
+    "r": 0.4
+   },
+   "state": "used",
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-29_a": {
+   "type": "sprite",
+   "file": "ENV-29_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 55,
+   "base": {
+    "r": 0.35
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_x_a": {
+   "type": "sprite",
+   "file": "ENV-31_x_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_xz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.7
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_z_a": {
+   "type": "sprite",
+   "file": "ENV-31_z_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_nxz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_nx_a": {
+   "type": "sprite",
+   "file": "ENV-31_nx_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_nxnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 112,
+   "base": {
+    "r": 0.7
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_nz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-31_xnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-28_a": {
+   "type": "sprite",
+   "file": "ENV-28_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 137,
+   "base": {
+    "r": 1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-33_a": {
+   "type": "sprite",
+   "file": "ENV-33_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-33_b": {
+   "type": "sprite",
+   "file": "ENV-33_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-01": {
+   "type": "sprite",
+   "file": "ngach-01.webp",
+   "pxPerU": 216,
+   "anchorUp": 48,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-02": {
+   "type": "sprite",
+   "file": "ngach-02.webp",
+   "pxPerU": 108,
+   "anchorUp": 54,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-03": {
+   "type": "sprite",
+   "file": "ngach-03.webp",
+   "pxPerU": 108,
+   "anchorUp": 50,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-04": {
+   "type": "sprite",
+   "file": "ngach-04.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-05": {
+   "type": "sprite",
+   "file": "ngach-05.webp",
+   "pxPerU": 108,
+   "anchorUp": 32,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-06": {
+   "type": "sprite",
+   "file": "ngach-06.webp",
+   "pxPerU": 108,
+   "anchorUp": 46,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-07": {
+   "type": "sprite",
+   "file": "ngach-07.webp",
+   "pxPerU": 216,
+   "anchorUp": 177,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-08": {
+   "type": "sprite",
+   "file": "ngach-08.webp",
+   "pxPerU": 216,
+   "anchorUp": 167,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-09": {
+   "type": "sprite",
+   "file": "ngach-09.webp",
+   "pxPerU": 216,
+   "anchorUp": 91,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ngach-10": {
+   "type": "sprite",
+   "file": "ngach-10.webp",
+   "pxPerU": 108,
+   "anchorUp": 63,
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "plug_a": {
+   "type": "sprite",
+   "file": "plug_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "plug_b": {
+   "type": "sprite",
+   "file": "plug_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 112,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "plug_c": {
+   "type": "sprite",
+   "file": "plug_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 113,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "plug_d": {
+   "type": "sprite",
+   "file": "plug_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_a": {
+   "type": "sprite",
+   "file": "ENV-09_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 93,
+   "base": {
+    "w": 2.2,
+    "d": 1.6
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_b": {
+   "type": "sprite",
+   "file": "ENV-09_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 86,
+   "base": {
+    "w": 3.3,
+    "d": 1.44
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-09_c": {
+   "type": "sprite",
+   "file": "ENV-09_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 104,
+   "base": {
+    "w": 2.0,
+    "d": 2.0
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-11_a": {
+   "type": "sprite",
+   "file": "ENV-11_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 133,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "ENV-11_b": {
+   "type": "sprite",
+   "file": "ENV-11_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 122,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
+  },
+  "VL-xac": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-xac_top_a.webp",
+   "side": "VL-xac_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-xac_top_b.webp",
+     "side": "VL-xac_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-moc": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-moc_top_a.webp",
+   "side": "VL-moc_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-moc_top_b.webp",
+     "side": "VL-moc_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-bo": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-bo_top_a.webp",
+   "side": "VL-bo_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-bo_top_b.webp",
+     "side": "VL-bo_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-keel": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-keel_top_a.webp",
+   "side": "VL-keel_side_a.webp"
+  },
+  "VL-keel_floor": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_floor.webp"
+  },
+  "VL-keel_roof": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_roof.webp"
+  },
+  "VL-dan_tam-va": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_tam-va.webp"
+  },
+  "VL-dan_luoi-thong-gio": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_luoi-thong-gio.webp"
+  },
+  "VL-dan_vet-nut": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vet-nut.webp"
+  },
+  "VL-dan_thung": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_thung.webp"
+  },
+  "VL-dan_vach-son": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vach-son.webp"
+  }
+ },
+ "use": {
+  "Wreck": [
+   "VL-xac"
+  ],
+  "Asteroid": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "cluster": [
+   "VL-moc",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "bank": [
+   "VL-bo",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "rim": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "plug": [
+   "plug_a",
+   "plug_b",
+   "plug_c",
+   "plug_d"
+  ],
+  "keel": [
+   "VL-keel"
+  ],
+  "keel:floor": [
+   "VL-keel_floor"
+  ],
+  "keel:roof": [
+   "VL-keel_roof"
+  ],
+  "beacon": [
+   "ENV-26_a",
+   "ENV-26_on_a"
+  ],
+  "cache": [
+   "ENV-27_a",
+   "ENV-27_used_a"
+  ],
+  "H01": [
+   "ENV-28_a"
+  ],
+  "L2": [
+   "ENV-09_a",
+   "ENV-09_b",
+   "ENV-09_c",
+   "ENV-11_a",
+   "ENV-11_b"
+  ],
+  "L3": [
+   "ENV-09_a",
+   "ENV-09_b",
+   "ENV-09_da_a",
+   "ENV-09_da_b",
+   "ENV-09_da_c"
+  ],
+  "pocket:NG-1": [
+   "ngach-01"
+  ],
+  "pocket:NG-2": [
+   "ngach-02"
+  ],
+  "pocket:NG-3": [
+   "ngach-03"
+  ],
+  "pocket:NG-4": [
+   "ngach-04"
+  ],
+  "pocket:NG-5": [
+   "ngach-05"
+  ],
+  "pocket:NG-6": [
+   "ngach-06"
+  ],
+  "pocket:NG-7": [
+   "ngach-07"
+  ],
+  "pocket:NG-8": [
+   "ngach-08"
+  ],
+  "pocket:NG-9": [
+   "ngach-09"
+  ],
+  "pocket:NG-10": [
+   "ngach-10"
+  ],
+  "corridor:buoy": [
+   "ENV-16_a"
+  ],
+  "H02:end": [
+   "ENV-29_a"
+  ],
+  "H03:0": [
+   "ENV-31_x_a"
+  ],
+  "H03:45": [
+   "ENV-31_xz_a"
+  ],
+  "H03:90": [
+   "ENV-31_z_a"
+  ],
+  "H03:135": [
+   "ENV-31_nxz_a"
+  ],
+  "H03:180": [
+   "ENV-31_nx_a"
+  ],
+  "H03:225": [
+   "ENV-31_nxnz_a"
+  ],
+  "H03:270": [
+   "ENV-31_nz_a"
+  ],
+  "H03:315": [
+   "ENV-31_xnz_a"
+  ],
+  "Shatterline:cluster": [
+   "ENV-33_a",
+   "ENV-33_b"
+  ],
+  "roof:decal": [
+   "VL-dan_tam-va",
+   "VL-dan_luoi-thong-gio",
+   "VL-dan_vet-nut",
+   "VL-dan_thung",
+   "VL-dan_vach-son"
+  ]
+ }
+}

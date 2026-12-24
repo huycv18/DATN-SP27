@@ -1,21 +1,31 @@
-// UI-53 Hộp thoại truyện: đọc từng câu, "Bỏ qua" bỏ cả cảnh. Đang mở thì game đứng.
+// UI-53 Hộp thoại truyện (ban-giao/ui-concept/ux-tung-man.md U1.4): chân dung đứng trên cảnh, lời ở đáy màn.
+// Enter, E, Space hay bấm bất kỳ đâu để sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 import { el, nut } from '../bo.mjs';
-import { hop, laFocus } from './chung.mjs';
+import { chanDung } from '../hinh-vat.mjs';
+import { laFocus } from './chung.mjs';
+import { tranhTram } from './tram.mjs';
 
 export const id = 'thoai';
 
 export function dung(mo, lam = {}) {
-  return hop({
-    ten: mo.ten,
-    than: el('p', null, mo.cau),
-    chan: [
-      nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boThoai, khoa: 'bo' }),
-      laFocus(nut({ chu: 'Tiếp', chinh: true, lam: lam.tiepCanh, khoa: 'tiep' })),
-    ],
-  });
+  const tiep = laFocus(nut({ chu: mo.cuoi ? 'Xong' : 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: lam.tiepCanh, khoa: 'tiep' }));
+  tiep.dataset.space = '1';
+  const mat = chanDung(mo.ten, mo.mat) ?? el('div', 'ui-chan-dung thieu');
+  // Việt và Niamh đứng bên phải, người khác bên trái.
+  const e = el('div', `ui-thoai${/^(Việt|Niamh)$/.test(mo.ten) ? ' phai' : ''}`, [
+    tranhTram(mo.daSua), el('div', 'toi'), mat,
+    el('section', 'loi', [
+      el('h2', null, mo.ten),
+      el('p', null, mo.cau),
+      el('div', 'nut-hop', [nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boThoai, khoa: 'bo' }), tiep]),
+    ]),
+  ]);
+  e.addEventListener('click', (v) => { if (!v.target.closest('button')) lam.tiepCanh?.(); });
+  return e;
 }
 
 export const mau = {
-  'Một câu': { ten: 'Ingrid', cau: 'Đừng cảm ơn. Đưa tôi cái cờ lê.' },
+  'Một câu': { ten: 'Ingrid', cau: 'Đừng cảm ơn. Đưa tôi cái cờ lê.', cuoi: true },
   'Câu dài nhất': { ten: 'Tikko', cau: 'Cái lõi đó, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ.' },
+  'Chưa có chân dung': { ten: 'Trạm', cau: 'Khoang neo đã sửa xong.' },
 };

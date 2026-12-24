@@ -9,8 +9,12 @@
   { "app": "VectorCraft", "ten": "map-env-03-vo-tau-mat-ben", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-03_side_a.vectorcraft", "la": "Vỏ tàu, texture mặt bên", "tinhTrang": "Bản thử, ART-37 sẽ vẽ lại" },
   { "app": "VectorCraft", "ten": "map-env-07-thien-thach-a", "nguon": "art/C/06-moi-truong/art-34/nguon/ENV-07_a.vectorcraft", "la": "Thiên thạch, hình a", "tinhTrang": "Bản thử, ART-37 đi lại nét" },
   { "app": "FigCraft", "ten": "ui-the-novent", "nguon": "projects/game-moi/ban-giao/figcraft/the-novent-ui.figcraft", "la": "UI đợt 1: component, HUD, màn mở đầu, Cargo", "tinhTrang": "Chờ Lead duyệt" },
+  { "app": "FigCraft", "ten": "ui-concept-v2", "nguon": "art/C/18-ui/figcraft/ui-concept-v2.figcraft", "la": "UI bản mới theo Demo web, bảy trang: nền tảng, luồng, ngoài không gian, trạm, cảng, menu và truyện, chuyến đầu", "tinhTrang": "Chờ Lead duyệt, ART-65" },
   { "app": "PhotoCraft", "ten": "logo-the-novent", "nguon": "art/C/08-ui-art/logo/lead/the-novent-logo.png", "la": "Logo Lead gửi, đã tách nền. Ảnh phẳng, chưa có lớp", "tinhTrang": "Đã chốt" },
   { "app": "VectorCraft", "ten": "poster-phac-a-binh-oxy", "nguon": "art/C/12-poster/art-30/vong-3/phac-a-binh-oxy.vectorcraft", "la": "Poster, phác A: bình Oxy", "tinhTrang": "Phác, chờ Lead chọn" },
   { "app": "VectorCraft", "ten": "poster-phac-b-ham-tau", "nguon": "art/C/12-poster/art-30/vong-3/phac-b-ham-tau.vectorcraft", "la": "Poster, phác B: hàm tàu", "tinhTrang": "Phác, chờ Lead chọn" },
-  { "app": "VectorCraft", "ten": "poster-phac-c-khe-troi", "nguon": "art/C/12-poster/art-30/vong-3/phac-c-khe-troi.vectorcraft", "la": "Poster, phác C: khe trời", "tinhTrang": "Phác, chờ Lead chọn" }
+  { "app": "VectorCraft", "ten": "poster-phac-c-khe-troi", "nguon": "art/C/12-poster/art-30/vong-3/phac-c-khe-troi.vectorcraft", "la": "Poster, phác C: khe trời", "tinhTrang": "Phác, chờ Lead chọn" },
+  { "app": "PhotoCraft", "ten": "vat-pham/SLV-111-hom-seed", "nguon": "art/C/19-file-ve/vat-pham/SLV-111-hom-seed.pcraft", "la": "Hòm kỹ thuật Seed, tách lớp: nắp, quai, hai khóa, ba góc bọc, lòng hòm, thân", "tinhTrang": "Mẫu ART-66, chờ duyệt" },
+  { "app": "PhotoCraft", "ten": "moi-truong/VL-xac-tau-a", "nguon": "art/C/19-file-ve/moi-truong/VL-xac-tau-a.pcraft", "la": "Một thân xác tàu, tách lớp: nóc, gờ vát, vách, hai đầu gãy, boong thấp, lòng thân, vạch sơn, vết nứt. Kèm nhóm Ô lát để sửa texture", "tinhTrang": "Mẫu ART-66, chờ duyệt" },
+  { "app": "PhotoCraft", "ten": "driftlife/DL-G02-skitter-ray", "nguon": "art/C/19-file-ve/driftlife/DL-G02-skitter-ray.pcraft", "la": "Skitter Ray, sáu dáng, mỗi dáng một nhóm, mỗi bộ phận có Nét, Chi tiết, Sáng, Bóng, Màu phẳng", "tinhTrang": "Mẫu ART-66, chờ Lead mở thử" }
 ]

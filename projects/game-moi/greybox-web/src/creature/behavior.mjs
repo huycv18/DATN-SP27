@@ -31,14 +31,28 @@ export function sees(ctx, a) {
   return off <= a.stats.angle / 2 && lineOfSight(ctx.map, v.x, v.z, p.x, p.z);
 }
 
-// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Bị chặn thì lách sang một bên trong chốc lát.
+// Hệ số tốc độ của một con (CreatureSlow.csv): trúng đòn, yếu máu, đang bị kéo. Nhân nhau, có sàn. Không áp cho cú lao.
+export function heSoCham(ctx, a) {
+  const c = a.cham;
+  const mau = a.view.hp / a.view.maxHp;
+  let k = 1 - (1 - c.HitFactor) * (a.hitLeft / c.HitRecoverTime);
+  k *= mau < c.HpLowRatio ? c.HpLowFactor : mau < c.HpMidRatio ? c.HpMidFactor : 1;
+  if (a.held) {
+    const beam = ctx.gear?.beam;
+    const day = beam?.targetId === a.view.id ? beam.progress : 0;
+    k *= a.capture.speedMultiplier + (c.HeldEndFactor - a.capture.speedMultiplier) * day;
+  }
+  return Math.max(c.MinFactor, k);
+}
+
+// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Hệ số chậm nhân sau cùng nên trúng đòn là khựng ngay. Bị chặn thì lách sang một bên trong chốc lát.
 function move(ctx, a, dirX, dirZ, top, dt) {
   const v = a.view;
   const len = Math.hypot(dirX, dirZ);
   if (!len || !top) { v.vx = 0; v.vz = 0; return; }
-  const now = Math.hypot(v.vx, v.vz);
+  const now = Math.hypot(v.vx, v.vz) / a.slowCu;
   const rate = top > now ? a.spec.accel : a.spec.decel;
-  const speed = !rate ? top : top > now ? Math.min(top, now + rate * dt) : Math.max(top, now - rate * dt);
+  const speed = a.slow * (!rate ? top : top > now ? Math.min(top, now + rate * dt) : Math.max(top, now - rate * dt));
   let ux = dirX / len;
   let uz = dirZ / len;
   if (a.detour > 0) {
@@ -59,12 +73,44 @@ const moveTo = (ctx, a, p, speed, dt) => move(ctx, a, p.x - a.view.x, p.z - a.vi
 function wander(ctx, a, dt) {
   a.wanderTime -= dt;
   if (!a.goal || a.wanderTime <= 0 || Math.hypot(a.goal.x - a.view.x, a.goal.z - a.view.z) < 0.2) {
-    const angle = a.rng() * Math.PI * 2;
-    const d = a.rng() * a.spec.patrol;
-    a.goal = { x: a.home.x + Math.cos(angle) * d, z: a.home.z + Math.sin(angle) * d };
+    // Loài đi đàn thì chọn trong bốn chỗ lấy chỗ ít phải ngoặt nhất, để cả đàn lượn vòng chứ không giật lại.
+    let nhat = -Infinity;
+    for (let n = 0; n < (a.spec.align ? 4 : 1); n++) {
+      const angle = a.rng() * Math.PI * 2;
+      const d = a.rng() * a.spec.patrol;
+      const p = { x: a.home.x + Math.cos(angle) * d, z: a.home.z + Math.sin(angle) * d };
+      const [dx, dz] = [p.x - a.view.x, p.z - a.view.z];
+      const thuan = dx * Math.cos(a.view.faceDeg / DEG) + dz * Math.sin(a.view.faceDeg / DEG);
+      if (thuan > nhat) { nhat = thuan; a.goal = p; }
+    }
     a.wanderTime = 2 + a.rng() * 3;
   }
-  moveTo(ctx, a, a.goal, a.spec.wanderSpeed, dt);
+  if (a.dan && (a.spec.cohesion || a.spec.align)) theoDan(ctx, a, dt);
+  else moveTo(ctx, a, a.goal, a.spec.wanderSpeed, dt);
+}
+
+// Bơi theo con dẫn đầu (2.8 luật 45): CohesionWeight kéo về chỗ của mình sau lưng con đầu, AlignmentWeight giữ cùng hướng với nó,
+// phần còn lại là ý riêng. Con sau tỏa hai bên, tụt lại thì bơi nhanh hơn để bắt kịp. Không chồng nhau do separate().
+function theoDan(ctx, a, dt) {
+  const { spec, view: v, slot } = a;
+  const { dau, hang } = a.dan;
+  const g = dau.view.faceDeg / DEG;
+  const [hx, hz] = [Math.cos(g), Math.sin(g)];
+  const lui = spec.spacing * (0.55 * Math.ceil(hang / 2) + slot.x * 0.6 + 0.35);
+  const ngang = spec.spacing * ((hang % 2 ? 0.7 : -0.7) * Math.sqrt(Math.ceil(hang / 2)) + slot.z * 0.7);
+  const cho = { x: dau.view.x - hx * lui - hz * ngang - v.x, z: dau.view.z - hz * lui + hx * ngang - v.z };
+  const xa = Math.hypot(cho.x, cho.z);
+  const toi = cho.x * hx + cho.z * hz; // dương là đang tụt lại, âm là vượt lên trước
+  const lac = xa > spec.groupRadius * 0.6; // lạc đàn thì bơi thẳng về
+  const keo = (spec.cohesion * Math.min(1, xa / spec.spacing)) / (xa || 1);
+  const rieng = 1 - Math.max(spec.cohesion, spec.align);
+  const L = Math.hypot(a.goal.x - v.x, a.goal.z - v.z) || 1;
+  // Vượt lên trước thì bơi chậm lại chờ, không quay đầu: chỉ nhận phần kéo sang ngang.
+  const [kx, kz] = lac || toi > 0 ? [cho.x, cho.z] : [cho.x - hx * toi, cho.z - hz * toi];
+  const cung = lac ? 0 : spec.align;
+  const x = kx * keo + hx * cung + ((a.goal.x - v.x) / L) * rieng;
+  const z = kz * keo + hz * cung + ((a.goal.z - v.z) / L) * rieng;
+  move(ctx, a, x, z, spec.wanderSpeed * Math.max(0.3, Math.min(1.4, 1 + 0.6 * (lac ? xa : toi))), dt);
 }
 
 export function setMode(a, mode, time = 0) {
@@ -246,7 +292,7 @@ export function think(ctx, a, group, dt) {
     if (d > TUNE.standOff || !clear) moveTo(ctx, a, p, spec.chaseSpeed, dt);
     else {
       face(a, p.x - v.x, p.z - v.z, dt);
-      const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * dt, ((p.x - v.x) / d) * a.side * dt, v.radius);
+      const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * a.slow * dt, ((p.x - v.x) / d) * a.side * a.slow * dt, v.radius);
       v.vx = (around.x - v.x) / dt;
       v.vz = (around.z - v.z) / dt;
       Object.assign(v, around);
@@ -291,10 +337,10 @@ export function struggle(ctx, a, dt) {
   const v = a.view;
   const spec = a.spec;
   const p = ctx.player;
-  const speed = (spec.fleeSpeed ?? spec.chaseSpeed) * a.capture.speedMultiplier;
+  const speed = spec.fleeSpeed ?? spec.chaseSpeed; // hệ số bị kéo nằm trong heSoCham
   if (!p) { v.vx = 0; v.vz = 0; return; }
   if (spec.kind === 'passive') {
-    if (distTo(v, p) > 1) moveTo(ctx, a, p, spec.wanderSpeed * a.capture.speedMultiplier, dt);
+    if (distTo(v, p) > 1) moveTo(ctx, a, p, spec.wanderSpeed, dt);
     else { v.vx = 0; v.vz = 0; }
     return;
   }

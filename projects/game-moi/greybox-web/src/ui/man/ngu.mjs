@@ -7,8 +7,8 @@ export const id = 'ngu';
 export function dung(mo, lam = {}) {
   const ngu = nut({ chu: 'Ngủ', chinh: true, tat: !mo.ok, lyDo: mo.lyDo, lam: lam.ngu, khoa: 'ngu' });
   return hop({
-    ten: `Ngày ${mo.ngay} sang Ngày ${mo.ngay + 1}`,
-    than: [el('div', 'ui-phu', `Đang là pha ${mo.pha}`), mo.nhac && el('div', null, mo.nhac)],
+    ten: 'Đi ngủ',
+    than: [el('div', 'ui-so-chinh', `Ngày ${mo.ngay} → ${mo.ngay + 1}`), el('div', 'ui-phu', `Đang là pha ${mo.pha}`), mo.nhac && el('div', null, mo.nhac)],
     chan: [
       nutDong(lam.dong, 'Quay lại'),
       mo.boQua && nut({ chu: 'Bỏ qua pha', lam: lam.boQua }),

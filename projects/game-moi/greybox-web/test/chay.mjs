@@ -137,7 +137,7 @@ if (process.argv.includes('--tu-thu')) {
   process.exitCode = await tuThu();
 } else {
   const t0 = performance.now();
-  const kq = await chayBo({ thuMuc: thuMucTest, loc: co('--loc', ''), han: Number(co('--han', 30)), tong: Number(co('--tong', 60)) });
+  const kq = await chayBo({ thuMuc: thuMucTest, loc: co('--loc', ''), han: Number(co('--han', 30)), tong: Number(co('--tong', 60)), songSong: Number(co('--song', availableParallelism())) });
   inKetQua(kq, (performance.now() - t0) / 1000);
   process.exitCode = kq.ma;
 }

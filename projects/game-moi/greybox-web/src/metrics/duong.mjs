@@ -40,6 +40,20 @@ export function taoLuoi({ solids, minX, maxX, minZ, maxZ, o = 0.5, banKinh = 0.4
   return { nx, nz, o, minX, minZ, chan, tamX, tamZ };
 }
 
+/** Các ô tới được từ (x, z) khi đi bốn hướng: mảng 0/1. Nhanh hơn trường khoảng cách nhiều lần, dùng khi chỉ cần biết tới được hay không. */
+export function oToiDuoc(luoi, x, z) {
+  const { nx, nz, chan } = luoi;
+  const seen = new Uint8Array(nx * nz);
+  const stack = [Math.floor((z - luoi.minZ) / luoi.o) * nx + Math.floor((x - luoi.minX) / luoi.o)];
+  seen[stack[0]] = 1;
+  while (stack.length) {
+    const q = stack.pop();
+    const i = q % nx;
+    for (const [p, ok] of [[q - 1, i > 0], [q + 1, i < nx - 1], [q - nx, q >= nx], [q + nx, q < nx * (nz - 1)]]) if (ok && !seen[p] && !chan[p]) { seen[p] = 1; stack.push(p); }
+  }
+  return seen;
+}
+
 // Dijkstra nhiều nguồn, 16 hướng (sai dưới 3% so với đường thẳng). laDich(x, z) chọn ô đích.
 export function truongKhoangCach(luoi, laDich) {
   const { nx, nz, o, chan } = luoi;

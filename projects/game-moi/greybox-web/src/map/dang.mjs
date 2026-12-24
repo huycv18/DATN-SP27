@@ -3,10 +3,13 @@
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { contactWith } from '../player/collision.mjs';
 import { khungVien, khuTai, trongVien, ganVien } from './vien.mjs';
+import { ghepDang } from './ghep-dang.mjs';
 import { openBounds, rimData, rimFields } from './ria.mjs';
 
+// Nhóm vật của gd-world sang khóa hình trong anh/bang-anh.json.
+const NHOM_HINH = { song_tau: 'keel', cum_moc: 'cluster', bo_dac: 'bank', bo_lon: 'bank', vien_mo: 'rim' };
 const solidOf = (o) => ({
-  id: o.ObstacleID, x: o.Center[0], z: o.Center[1], h: o.Height, kind: o.Kind,
+  id: o.ObstacleID, x: o.Center[0], z: o.Center[1], h: o.Height, kind: o.Kind, ...(NHOM_HINH[o.Group] && { group: NHOM_HINH[o.Group] }),
   ...(o.Shape === 'Circle' ? { shape: 'circle', r: o.Radius } : { shape: 'box', w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg }),
 });
 const boxOf = (id, a, h, kind) => ({
@@ -14,7 +17,7 @@ const boxOf = (id, a, h, kind) => ({
 });
 
 // Số nhóm Driftlife mỗi khu của map cũ (trung bình 1000 seed, mo-ta-greybox-web.md 8.1).
-// shortcut: rải thẳng vào chỗ trống theo số này, thay bằng marker của chunk khi map ghép theo seed.
+// Chỉ map ví dụ dùng: nguồn không có Driftlife nên rải thẳng vào chỗ trống. Map ghép theo seed dùng marker của chunk.
 const NHOM = { Near: 4, Mid: 8, Far: 27 };
 
 function raiDriftlife(db, map, seed, phase) {
@@ -45,15 +48,38 @@ function raiDriftlife(db, map, seed, phase) {
   return out;
 }
 
+// Map ví dụ của gd-world, cũng là map dự phòng: mở cả mười ngách.
+function viDu(S) {
+  const E = S.Example;
+  return {
+    solids: E.Solids.map(solidOf), openPockets: new Set(S.Pockets.map((p) => p.PocketID)), sights: [], chunks: new Map(),
+    nodes: E.Nodes.map((n) => ({ id: n.NodeID, x: n.Position[0], z: n.Position[1], contentId: n.ContentID })),
+    hazards: E.Hazards.map((h) => ({ id: h.HazardPlacementID, profileId: h.HazardProfileID, start: h.Start, end: h.End })),
+    beacons: E.Beacons.map((b) => ({ id: b.BeaconID, x: b.Position[0], z: b.Position[1] })),
+    caches: E.Caches.map((c) => ({ id: c.CacheID, x: c.Position[0], z: c.Position[1] })),
+  };
+}
+
+// Tên hiện trên map đọc từ map-dang-a-ten.json (db.MapNames). Chưa có thì dùng tên trong tài liệu.
+function tenCua(db, ten) {
+  const t = db.MapNames?.find((o) => o.ten === ten);
+  return { name: t?.ten_en ?? ten, note: t?.mo_ta ?? '' };
+}
+
+// Vực Trống: trong inner u thì camera lùi hết extra, ra tới outer thì thôi. Số PROPOSED, để thử size 5 tới 7.
+function wideOf(S) {
+  const at = S.Areas.find((a) => a.Name === 'Vực Trống')?.LabelPosition;
+  return at ? { x: at[0], z: at[1], inner: 40, outer: 75, extra: 2 } : null;
+}
+
 export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corridorWidth, cacheValue }) {
   const S = db.MapShape;
-  const E = S.Example;
   const bounds = db.MapBounds;
   const grid = db.MapLayout.find((m) => m.MapLayoutID === db.FallbackLayout.MapLayoutID);
   const [W, D] = [grid.ChunkWidth, grid.ChunkHeight];
-  const solids = [...S.Solids, ...E.Solids].map(solidOf);
-  const topHeight = Math.max(...solids.map((s) => s.h));
-  solids.push(boxOf('station-hull', bounds.StationHull, topHeight, 'Hull'), boxOf('shatterline', bounds.Shatterline, topHeight, 'Shatterline'));
+  const fixed = S.Solids.map(solidOf);
+  const topHeight = Math.max(...fixed.map((s) => s.h));
+  fixed.push(boxOf('station-hull', bounds.StationHull, topHeight, 'Hull'), boxOf('shatterline', bounds.Shatterline, topHeight, 'Shatterline'));
 
   // Viền lấy bề rộng Corridor đang dùng.
   const vien = S.Outline.map(([x, z]) => [x === S.Corridor.Min[0] ? -corridorWidth : x, z]);
@@ -63,8 +89,12 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
   const eastLimit = Math.max(bounds.Shatterline.Max[0], base.maxX + rim.calm + rim.hardLimit);
   Object.assign(rim, { eastLimit, bounds: base });
 
+  const areas = Object.entries(S.DepthAreas).map(([k, rings]) => ({ id: k, rings }));
+  const seeded = seed !== null && ghepDang(db, fixed, { vien, holes: S.Holes, areas }, seed, phase);
+  const plan = seeded || viDu(S); // ghép không nổi, hoặc không xin theo seed: map ví dụ
+  const solids = [...fixed, ...plan.solids];
   const map = {
-    scene: 'wake', id, seed, topHeight, usedFallback: false,
+    scene: 'wake', id, seed, topHeight, usedFallback: seed !== null && !seeded, attempts: plan.attempts ?? 0,
     layoutVersion: db.LayoutVersion, layoutHash: db.LayoutHash,
     spawn: { x: bounds.PlayerStart[0], z: bounds.PlayerStart[1], facingDeg: bounds.PlayerFacingDeg },
     rim, bounds: openBounds(rim), solids, holes: S.Holes,
@@ -72,34 +102,37 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
       minX: -corridorWidth, maxX: S.Corridor.Max[0], minZ: S.Corridor.Min[1], maxZ: S.Corridor.Max[1],
       x: -corridorWidth / 2, z: (S.Corridor.Min[1] + S.Corridor.Max[1]) / 2, w: corridorWidth, d: S.Corridor.Max[1] - S.Corridor.Min[1],
     },
-    zones: [], areas: Object.entries(S.DepthAreas).map(([k, rings]) => ({ id: k, rings })),
-    labels: S.Areas.map((a) => ({ name: a.NameEn, note: a.Note, x: a.LabelPosition[0], z: a.LabelPosition[1] })),
+    zones: [], areas,
+    labels: S.Areas.map((a) => ({ ...tenCua(db, a.Name), x: a.LabelPosition[0], z: a.LabelPosition[1] })),
     pockets: S.Pockets.map((p) => ({
-      id: p.PocketID, name: p.NameEn, reward: p.Reward, open: true,
+      id: p.PocketID, ...tenCua(db, p.Name), reward: p.Reward, open: plan.openPockets.has(p.PocketID),
       mouths: p.Mouths.map((m) => ({ x: m.Center[0], z: m.Center[1], width: m.Width, dir: m.Direction })),
       rooms: p.Rooms.map((k) => ({ x: k.Center[0], z: k.Center[1] })),
     })),
+    // Hẻm, cụm mốc và The Keel: tới gần thì World Map ghi tên (MapPlace, map.md 2.12). path: một điểm hay một đoạn.
+    places: (db.MapPlace ?? []).filter((p) => p.Path).map((p) => ({ id: p.MapPlaceID, kind: p.MapDisplayElementID, ...tenCua(db, p.Name), path: p.Path, r: p.DiscoveryRadius })),
     belly: { interior: S.Belly.Interior, hull: { x: S.Belly.Hull.Center[0], z: S.Belly.Hull.Center[1], w: S.Belly.Hull.Size[0], d: S.Belly.Hull.Size[1], rotDeg: S.Belly.Hull.RotationDeg, h: S.Belly.Hull.Height } },
     chunks: S.Grid.Cells.map((c) => {
       const [col, row] = c.GridPosition;
       const x = col * W;
       const z = S.Grid.OriginZ + row * D;
       const anchor = x === 0 && z === 24 ? 'AN-EMBER' : x === 80 && z === 48 ? 'AN-CINDER' : null;
-      return { id: anchor ?? `O-${col}-${row}`, name: c.Kind, type: null, riskTag: null, col, row, depth: c.DepthTag, x, z, w: W, d: D, cx: x + W / 2, cz: z + D / 2 };
+      const def = plan.chunks.get(`${col},${row}`);
+      return { id: anchor ?? `O-${col}-${row}`, name: def?.ChunkDefinitionID ?? c.Kind, type: def?.ChunkType ?? null, riskTag: def?.RiskTag ?? null, col, row, depth: c.DepthTag, x, z, w: W, d: D, cx: x + W / 2, cz: z + D / 2 };
     }),
-    markers: [], sights: [], doors: [], props: [],
-    hazardSites: E.Hazards.map((h, i) => ({
-      id: h.HazardPlacementID, profileId: h.HazardProfileID, markerId: h.HazardPlacementID, chunkId: null,
-      startX: h.Start[0], startZ: h.Start[1], endX: h.End[0], endZ: h.End[1], phaseOffset: (i * 0.37) % 1, byMap: true,
+    wide: wideOf(S), markers: [], sights: plan.sights, doors: [], props: [],
+    hazardSites: plan.hazards.map((h, i) => ({
+      id: h.id, profileId: h.profileId, markerId: h.markerId ?? h.id, chunkId: null,
+      startX: h.start[0], startZ: h.start[1], endX: h.end[0], endZ: h.end[1], phaseOffset: (i * 0.37) % 1, byMap: true,
     })),
-    nodes: E.Nodes.map((n) => {
-      const act = db.NodeInteraction.find((a) => a.ContentID === n.ContentID);
-      if (!act) throw new Error(`greybox-map.json thiếu trường: NodeInteraction[${n.ContentID}]`);
-      return { id: n.NodeID, markerId: n.NodeID, chunkId: null, x: n.Position[0], z: n.Position[1], contentId: n.ContentID, kind: act.Kind, holdSeconds: act.HoldSeconds, averageKg: act.AverageKg, done: false };
+    nodes: plan.nodes.map((n) => {
+      const act = db.NodeInteraction.find((a) => a.ContentID === n.contentId);
+      if (!act) throw new Error(`greybox-map.json thiếu trường: NodeInteraction[${n.contentId}]`);
+      return { id: n.id, markerId: n.id, chunkId: null, x: n.x, z: n.z, contentId: n.contentId, kind: act.Kind, holdSeconds: act.HoldSeconds, averageKg: act.AverageKg, done: false };
     }),
-    beacons: E.Beacons.map((b) => ({ id: b.BeaconID, markerId: b.BeaconID, chunkId: null, x: b.Position[0], z: b.Position[1], known: false, active: true })),
-    caches: E.Caches.map((c) => ({
-      id: c.CacheID, chunkId: null, x: c.Position[0], z: c.Position[1],
+    beacons: plan.beacons.map((b) => ({ id: b.id, markerId: b.id, chunkId: null, x: b.x, z: b.z, known: false, active: true })),
+    caches: plan.caches.map((c) => ({
+      id: c.id, chunkId: null, x: c.x, z: c.z,
       restoreAmount: cacheValue(db.OxygenCache[0], 'RestoreAmount'), useDuration: cacheValue(db.OxygenCache[0], 'UseDuration'), used: false,
     })),
     landmarks: db.Landmark.filter((l) => l.LayoutID === grid.MapLayoutID).map((l) => ({
@@ -112,6 +145,6 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
     const { Min, Max } = enter.EnterTrigger;
     map.portals.push({ id: 'cinder-enter', to: 'cinder', minX: Min[0], maxX: Max[0], minZ: Min[1], maxZ: Max[1], holdSeconds: enter.EnterHoldSeconds });
   }
-  map.creatures = raiDriftlife(db, map, seed, phase);
+  map.creatures = seeded ? plan.creatures.map((c) => ({ ...c, markerId: c.id, chunkId: null })) : raiDriftlife(db, map, seed, phase);
   return map;
 }

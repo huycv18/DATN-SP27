@@ -1,15 +1,8044 @@
 {
-  "images": {
-    "ENV-01_b": { "type": "sprite", "file": "ENV-01_b.png" },
-    "ENV-07_a": { "type": "sprite", "file": "ENV-07_a.png", "pxPerU": 216, "anchorUp": 320, "base": { "r": 2 } },
-    "ENV-03_a": { "type": "block", "top": "ENV-03_top_a.png", "side": "ENV-03_side_a.png", "pxPerU": 216 }
+ "images": {
+  "ENV-01_b": {
+   "type": "sprite",
+   "file": "ENV-01_b.png"
   },
-  "use": {
-    "sky": ["ENV-01_b"],
-    "Asteroid": ["ENV-07_a"],
-    "Wreck": ["ENV-03_a"],
-    "AN-EMBER:V1:trim": [],
-    "AN-EMBER:V2:trim": []
+  "ENV-07_a": {
+   "type": "sprite",
+   "file": "ENV-07_a.webp",
+   "pxPerU": 162,
+   "anchorUp": 331,
+   "base": {
+    "r": 3
+   }
   },
-  "trimSpacing": 3
+  "ENV-07_b": {
+   "type": "sprite",
+   "file": "ENV-07_b.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_c": {
+   "type": "sprite",
+   "file": "ENV-07_c.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_d": {
+   "type": "sprite",
+   "file": "ENV-07_d.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_e": {
+   "type": "sprite",
+   "file": "ENV-07_e.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_f": {
+   "type": "sprite",
+   "file": "ENV-07_f.webp",
+   "pxPerU": 162,
+   "anchorUp": 343,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-16_a": {
+   "type": "sprite",
+   "file": "ENV-16_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 32,
+   "base": {
+    "r": 0.18
+   }
+  },
+  "ENV-26_a": {
+   "type": "sprite",
+   "file": "ENV-26_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 84,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-26_on_a": {
+   "type": "sprite",
+   "file": "ENV-26_on_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 84,
+   "base": {
+    "r": 0.4
+   },
+   "state": "on"
+  },
+  "ENV-27_a": {
+   "type": "sprite",
+   "file": "ENV-27_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 47,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-27_used_a": {
+   "type": "sprite",
+   "file": "ENV-27_used_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 47,
+   "base": {
+    "r": 0.4
+   },
+   "state": "used"
+  },
+  "ENV-29_a": {
+   "type": "sprite",
+   "file": "ENV-29_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 55,
+   "base": {
+    "r": 0.35
+   }
+  },
+  "ENV-31_x_a": {
+   "type": "sprite",
+   "file": "ENV-31_x_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_xz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_z_a": {
+   "type": "sprite",
+   "file": "ENV-31_z_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_nxz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nx_a": {
+   "type": "sprite",
+   "file": "ENV-31_nx_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_nxnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 112,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_xnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-28_a": {
+   "type": "sprite",
+   "file": "ENV-28_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 137,
+   "base": {
+    "r": 1
+   }
+  },
+  "ENV-33_a": {
+   "type": "sprite",
+   "file": "ENV-33_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ENV-33_b": {
+   "type": "sprite",
+   "file": "ENV-33_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ngach-01": {
+   "type": "sprite",
+   "file": "ngach-01.webp",
+   "pxPerU": 216,
+   "anchorUp": 48
+  },
+  "ngach-02": {
+   "type": "sprite",
+   "file": "ngach-02.webp",
+   "pxPerU": 108,
+   "anchorUp": 54
+  },
+  "ngach-03": {
+   "type": "sprite",
+   "file": "ngach-03.webp",
+   "pxPerU": 108,
+   "anchorUp": 50
+  },
+  "ngach-04": {
+   "type": "sprite",
+   "file": "ngach-04.webp",
+   "pxPerU": 108,
+   "anchorUp": 4
+  },
+  "ngach-05": {
+   "type": "sprite",
+   "file": "ngach-05.webp",
+   "pxPerU": 108,
+   "anchorUp": 32
+  },
+  "ngach-06": {
+   "type": "sprite",
+   "file": "ngach-06.webp",
+   "pxPerU": 108,
+   "anchorUp": 46
+  },
+  "ngach-07": {
+   "type": "sprite",
+   "file": "ngach-07.webp",
+   "pxPerU": 216,
+   "anchorUp": 177
+  },
+  "ngach-08": {
+   "type": "sprite",
+   "file": "ngach-08.webp",
+   "pxPerU": 216,
+   "anchorUp": 167
+  },
+  "ngach-09": {
+   "type": "sprite",
+   "file": "ngach-09.webp",
+   "pxPerU": 216,
+   "anchorUp": 91
+  },
+  "ngach-10": {
+   "type": "sprite",
+   "file": "ngach-10.webp",
+   "pxPerU": 108,
+   "anchorUp": 63
+  },
+  "plug_a": {
+   "type": "sprite",
+   "file": "plug_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_b": {
+   "type": "sprite",
+   "file": "plug_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 112,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_c": {
+   "type": "sprite",
+   "file": "plug_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 113,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_d": {
+   "type": "sprite",
+   "file": "plug_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "VL-xac": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-xac_top_a.webp",
+   "side": "VL-xac_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-xac_top_b.webp",
+     "side": "VL-xac_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-moc": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-moc_top_a.webp",
+   "side": "VL-moc_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-moc_top_b.webp",
+     "side": "VL-moc_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-bo": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-bo_top_a.webp",
+   "side": "VL-bo_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-bo_top_b.webp",
+     "side": "VL-bo_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "VL-keel": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "VL-keel_top_a.webp",
+   "side": "VL-keel_side_a.webp"
+  },
+  "VL-keel_floor": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_floor.webp"
+  },
+  "VL-keel_roof": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-keel_roof.webp"
+  },
+  "VL-dan_tam-va": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_tam-va.webp"
+  },
+  "VL-dan_luoi-thong-gio": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_luoi-thong-gio.webp"
+  },
+  "VL-dan_vet-nut": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vet-nut.webp"
+  },
+  "VL-dan_thung": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_thung.webp"
+  },
+  "VL-dan_vach-son": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "VL-dan_vach-son.webp"
+  },
+  "L2-gan_a": {
+   "type": "sprite",
+   "file": "L2-gan_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 132,
+   "base": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "asIs": true
+  },
+  "L2-gan_b": {
+   "type": "sprite",
+   "file": "L2-gan_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 129,
+   "base": {
+    "w": 3.2,
+    "d": 2
+   },
+   "asIs": true
+  },
+  "L2-gan_c": {
+   "type": "sprite",
+   "file": "L2-gan_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 166,
+   "base": {
+    "w": 3,
+    "d": 2
+   },
+   "asIs": true
+  },
+  "L2-gan_d": {
+   "type": "sprite",
+   "file": "L2-gan_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 157,
+   "base": {
+    "w": 3.4,
+    "d": 1.2
+   },
+   "asIs": true
+  },
+  "L2-gan_e": {
+   "type": "sprite",
+   "file": "L2-gan_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "w": 3.2,
+    "d": 2
+   },
+   "asIs": true
+  },
+  "L2-giua_a": {
+   "type": "sprite",
+   "file": "L2-giua_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 150,
+   "base": {
+    "w": 6.4,
+    "d": 2
+   },
+   "asIs": true
+  },
+  "L2-giua_b": {
+   "type": "sprite",
+   "file": "L2-giua_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 225,
+   "base": {
+    "w": 6.2,
+    "d": 2.1
+   },
+   "asIs": true
+  },
+  "L2-giua_c": {
+   "type": "sprite",
+   "file": "L2-giua_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 217,
+   "base": {
+    "w": 6.4,
+    "d": 2.1
+   },
+   "asIs": true
+  },
+  "L2-giua_d": {
+   "type": "sprite",
+   "file": "L2-giua_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 154,
+   "base": {
+    "w": 6.4,
+    "d": 1.9
+   },
+   "asIs": true
+  },
+  "L2-giua_e": {
+   "type": "sprite",
+   "file": "L2-giua_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 165,
+   "base": {
+    "w": 6.4,
+    "d": 2
+   },
+   "asIs": true
+  },
+  "L2-xa_a": {
+   "type": "sprite",
+   "file": "L2-xa_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 126,
+   "base": {
+    "w": 4,
+    "d": 2.88
+   },
+   "asIs": true
+  },
+  "L2-xa_b": {
+   "type": "sprite",
+   "file": "L2-xa_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 149,
+   "base": {
+    "w": 3.44,
+    "d": 3.8
+   },
+   "asIs": true
+  },
+  "L2-xa_c": {
+   "type": "sprite",
+   "file": "L2-xa_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 123,
+   "base": {
+    "w": 4,
+    "d": 2.48
+   },
+   "asIs": true
+  },
+  "L2-xa_d": {
+   "type": "sprite",
+   "file": "L2-xa_d.webp",
+   "pxPerU": 108,
+   "anchorUp": 134,
+   "base": {
+    "w": 3.6,
+    "d": 3.2
+   },
+   "asIs": true
+  },
+  "L2-xa_e": {
+   "type": "sprite",
+   "file": "L2-xa_e.webp",
+   "pxPerU": 108,
+   "anchorUp": 149,
+   "base": {
+    "w": 4,
+    "d": 3.6
+   },
+   "asIs": true
+  },
+  "L2-xa_f": {
+   "type": "sprite",
+   "file": "L2-xa_f.webp",
+   "pxPerU": 108,
+   "anchorUp": 108,
+   "base": {
+    "w": 3.8,
+    "d": 2.64
+   },
+   "asIs": true
+  },
+  "ENV-12_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-12_a.webp",
+   "pxPerU": 33.2,
+   "anchorUp": 385.7,
+   "base": {
+    "w": 34,
+    "d": 33
+   }
+  },
+  "ENV-13_bac": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_bac.webp",
+   "pxPerU": 108,
+   "anchorUp": 309.4,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   }
+  },
+  "ENV-13_nam": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_nam.webp",
+   "pxPerU": 108,
+   "anchorUp": 85,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   }
+  },
+  "ENV-15_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_a.webp",
+   "pxPerU": 154,
+   "anchorUp": 114.8,
+   "base": {
+    "w": 2.1,
+    "d": 1
+   }
+  },
+  "ENV-15_b": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_b.webp",
+   "pxPerU": 154,
+   "anchorUp": 114.8,
+   "base": {
+    "w": 2.1,
+    "d": 1
+   }
+  },
+  "ENV-14_floor_a": {
+   "type": "floor",
+   "file": "tam-concept/A/ENV-14_floor_a.webp",
+   "pxPerU": 48
+  },
+  "ENV-18_v1": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v1.webp",
+   "pxPerU": 33,
+   "anchorUp": 72.2,
+   "base": {
+    "w": 4,
+    "d": 5
+   }
+  },
+  "ENV-18_v2": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v2.webp",
+   "pxPerU": 33,
+   "anchorUp": 320.4,
+   "base": {
+    "w": 32,
+    "d": 8.5
+   }
+  },
+  "ENV-18_v3": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v3.webp",
+   "pxPerU": 33,
+   "anchorUp": 54.5,
+   "base": {
+    "w": 4,
+    "d": 4
+   }
+  },
+  "ENV-18_v5": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v5.webp",
+   "pxPerU": 33,
+   "anchorUp": 82,
+   "base": {
+    "w": 6,
+    "d": 3
+   }
+  },
+  "ENV-18_v6": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v6.webp",
+   "pxPerU": 33,
+   "anchorUp": 59,
+   "base": {
+    "w": 6,
+    "d": 3
+   }
+  },
+  "ENV-18_v4": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v4.webp",
+   "pxPerU": 66,
+   "anchorUp": 352.5,
+   "base": {
+    "w": 14,
+    "d": 9
+   }
+  },
+  "ENV-19_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-19_a.webp",
+   "pxPerU": 66,
+   "anchorUp": 98,
+   "base": {
+    "w": 4,
+    "d": 0.6
+   }
+  },
+  "ENV-20_vach_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_on.webp",
+   "pxPerU": 216,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   },
+   "state": "on"
+  },
+  "ENV-20_vach_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_off.webp",
+   "pxPerU": 216,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   }
+  },
+  "ENV-20_hieu_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_on.webp",
+   "pxPerU": 108,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "state": "on"
+  },
+  "ENV-20_hieu_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_off.webp",
+   "pxPerU": 108,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  },
+  "SLV-101": {
+   "file": "tam-concept/B/SLV-101.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 60,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-102": {
+   "file": "tam-concept/B/SLV-102.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-102_n1": {
+   "file": "tam-concept/B/SLV-102_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-102_n2": {
+   "file": "tam-concept/B/SLV-102_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-102_vo": {
+   "file": "tam-concept/B/SLV-102_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-103": {
+   "file": "tam-concept/B/SLV-103.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-103_n1": {
+   "file": "tam-concept/B/SLV-103_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-103_n2": {
+   "file": "tam-concept/B/SLV-103_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-103_vo": {
+   "file": "tam-concept/B/SLV-103_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-104": {
+   "file": "tam-concept/B/SLV-104.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 66,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-105": {
+   "file": "tam-concept/B/SLV-105.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-105_n1": {
+   "file": "tam-concept/B/SLV-105_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1"
+  },
+  "SLV-105_n2": {
+   "file": "tam-concept/B/SLV-105_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2"
+  },
+  "SLV-105_vo": {
+   "file": "tam-concept/B/SLV-105_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done"
+  },
+  "SLV-111": {
+   "file": "tam-concept/B/SLV-111.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 63,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "SLV-112": {
+   "file": "tam-concept/B/SLV-112.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 91,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "TOL-601": {
+   "file": "tam-concept/B/TOL-601.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai"
+  },
+  "TOL-602": {
+   "file": "tam-concept/B/TOL-602.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 29,
+   "huong": "trai"
+  },
+  "TOL-603": {
+   "file": "tam-concept/B/TOL-603.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 39,
+   "huong": "trai"
+  },
+  "TOL-604": {
+   "file": "tam-concept/B/TOL-604.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 22,
+   "huong": "trai"
+  },
+  "TOL-605": {
+   "file": "tam-concept/B/TOL-605.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai"
+  },
+  "TOL-606": {
+   "file": "tam-concept/B/TOL-606.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 19,
+   "huong": "trai"
+  },
+  "TOL-401": {
+   "file": "tam-concept/B/TOL-401.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 79,
+   "huong": "trai"
+  },
+  "DL-G01_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "DL-G01_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "alert"
+  },
+  "DL-G01_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_flee.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "flee"
+  },
+  "DL-G01_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "stasis"
+  },
+  "DL-G01_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G01_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "dead"
+  },
+  "DL-G02_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "r": 0.5
+   }
+  },
+  "DL-G02_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "r": 0.5
+   },
+   "state": "alert"
+  },
+  "DL-G02_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_flee.webp",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "r": 0.5
+   },
+   "state": "flee"
+  },
+  "DL-G02_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "r": 0.5
+   },
+   "state": "stasis"
+  },
+  "DL-G02_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G02_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "r": 0.5
+   },
+   "state": "dead"
+  },
+  "DL-G04_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   }
+  },
+  "DL-G04_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "alert"
+  },
+  "DL-G04_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "flee"
+  },
+  "DL-G04_attack": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_attack.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "attack"
+  },
+  "DL-G04_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "stasis"
+  },
+  "DL-G04_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G04_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 54,
+   "base": {
+    "r": 0.35
+   },
+   "state": "dead"
+  },
+  "DL-G05_drift": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_drift.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "DL-G05_alert": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "alert"
+  },
+  "DL-G05_flee": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_alert.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "flee"
+  },
+  "DL-G05_attack": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_attack.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "attack"
+  },
+  "DL-G05_stasis": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_stasis.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "stasis"
+  },
+  "DL-G05_dead": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_dead.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "dead"
+  },
+  "DL-G05_attack2": {
+   "type": "sprite",
+   "file": "tam-concept/C/DL-G05_attack2.webp",
+   "pxPerU": 216,
+   "anchorUp": 168,
+   "base": {
+    "r": 0.7
+   },
+   "state": "attack2"
+  },
+  "PH-C1_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_nen.webp",
+   "pxPerU": 66.18,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    614.6,
+    813.1
+   ],
+   "room": "C1"
+  },
+  "PH-C1_nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_nam.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -0.5,
+    -0.5
+   ],
+   "anchor": [
+    28.6,
+    327.1
+   ],
+   "foot": [
+    [
+     -0.5,
+     -0.5
+    ],
+    [
+     8.5,
+     -0.5
+    ],
+    [
+     8.5,
+     0
+    ],
+    [
+     -0.5,
+     0
+    ]
+   ],
+   "h": 0.55,
+   "room": "C1"
+  },
+  "PH-C1_tay-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_tay-nam.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -0.5,
+    0
+   ],
+   "anchor": [
+    157.2,
+    150.6
+   ],
+   "foot": [
+    [
+     -0.5,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3.3
+    ],
+    [
+     -0.5,
+     3.3
+    ]
+   ],
+   "h": 0.55,
+   "room": "C1"
+  },
+  "PH-C1_tru-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_tru-nam.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -0.8,
+    3.3
+   ],
+   "anchor": [
+    42.7,
+    122.3
+   ],
+   "foot": [
+    [
+     -0.8,
+     3.3
+    ],
+    [
+     0.15,
+     3.3
+    ],
+    [
+     0.15,
+     4
+    ],
+    [
+     -0.8,
+     4
+    ]
+   ],
+   "h": 1.5,
+   "room": "C1"
+  },
+  "PH-C1_tru-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_tru-bac.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -0.8,
+    8
+   ],
+   "anchor": [
+    39.8,
+    161.8
+   ],
+   "foot": [
+    [
+     -0.8,
+     8
+    ],
+    [
+     0.15,
+     8
+    ],
+    [
+     0.15,
+     8.7
+    ],
+    [
+     -0.8,
+     8.7
+    ]
+   ],
+   "h": 2.3,
+   "room": "C1"
+  },
+  "PH-C1_tay-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_tay-bac.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -0.5,
+    8.7
+   ],
+   "anchor": [
+    162.1,
+    155.7
+   ],
+   "foot": [
+    [
+     -0.5,
+     8.7
+    ],
+    [
+     0,
+     8.7
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     -0.5,
+     12
+    ]
+   ],
+   "h": 0.55,
+   "room": "C1"
+  },
+  "PH-C1_dong-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_dong-nam.webp",
+   "pxPerU": 66.18,
+   "at": [
+    8,
+    0
+   ],
+   "anchor": [
+    206,
+    271.3
+   ],
+   "foot": [
+    [
+     8,
+     0
+    ],
+    [
+     8.5,
+     0
+    ],
+    [
+     8.5,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "h": 2.4,
+   "room": "C1",
+   "shared": "C2",
+   "show": "own"
+  },
+  "PH-C1_ngang-cua": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_ngang-cua.webp",
+   "pxPerU": 66.18,
+   "at": [
+    8,
+    4
+   ],
+   "anchor": [
+    208.8,
+    276
+   ],
+   "foot": [
+    [
+     8,
+     4
+    ],
+    [
+     8.5,
+     4
+    ],
+    [
+     8.5,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "h": 2.4,
+   "room": "C1",
+   "shared": "C2",
+   "show": "own"
+  },
+  "PH-C1_dong-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_dong-bac.webp",
+   "pxPerU": 66.18,
+   "at": [
+    8,
+    8
+   ],
+   "anchor": [
+    193.6,
+    269.6
+   ],
+   "foot": [
+    [
+     8,
+     8
+    ],
+    [
+     8.5,
+     8
+    ],
+    [
+     8.5,
+     12.5
+    ],
+    [
+     8,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C1",
+   "shared": "C2",
+   "show": "own"
+  },
+  "PH-C1_canh-cua-troi": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_canh-cua-troi.webp",
+   "pxPerU": 66.18,
+   "at": [
+    -4,
+    6
+   ],
+   "anchor": [
+    68.6,
+    180.9
+   ],
+   "room": "C1"
+  },
+  "PH-C1_tu-do": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C1_tu-do.webp",
+   "pxPerU": 82.73,
+   "at": [
+    1.21,
+    11.96
+   ],
+   "anchor": [
+    9.4,
+    233
+   ],
+   "foot": [
+    [
+     1.18,
+     11.22
+    ],
+    [
+     4.44,
+     11.22
+    ],
+    [
+     4.44,
+     11.96
+    ],
+    [
+     1.18,
+     11.96
+    ]
+   ],
+   "h": 1.6,
+   "room": "C1"
+  },
+  "PH-C6_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_nen.webp",
+   "pxPerU": 52.25,
+   "at": [
+    40,
+    0
+   ],
+   "anchor": [
+    486.1,
+    852.3
+   ],
+   "room": "C6"
+  },
+  "PH-C6_nam-tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_nam-tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    39.5,
+    -0.5
+   ],
+   "anchor": [
+    24.1,
+    221.4
+   ],
+   "foot": [
+    [
+     39.5,
+     -0.5
+    ],
+    [
+     46.5,
+     -0.5
+    ],
+    [
+     46.5,
+     0
+    ],
+    [
+     39.5,
+     0
+    ]
+   ],
+   "h": 0.55,
+   "room": "C6"
+  },
+  "PH-C6_nam-dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_nam-dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    49.8,
+    -0.5
+   ],
+   "anchor": [
+    24.6,
+    214.3
+   ],
+   "foot": [
+    [
+     49.8,
+     -0.5
+    ],
+    [
+     56.5,
+     -0.5
+    ],
+    [
+     56.5,
+     0
+    ],
+    [
+     49.8,
+     0
+    ]
+   ],
+   "h": 0.55,
+   "room": "C6"
+  },
+  "PH-C6_tay-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_tay-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    39.4,
+    0
+   ],
+   "anchor": [
+    101.9,
+    117
+   ],
+   "foot": [
+    [
+     39.4,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     40,
+     2.6
+    ],
+    [
+     39.4,
+     2.6
+    ]
+   ],
+   "h": 0.75,
+   "room": "C6",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C6_tru-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_tru-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    39.35,
+    2.6
+   ],
+   "anchor": [
+    21,
+    91.4
+   ],
+   "foot": [
+    [
+     39.35,
+     2.6
+    ],
+    [
+     40.1,
+     2.6
+    ],
+    [
+     40.1,
+     3
+    ],
+    [
+     39.35,
+     3
+    ]
+   ],
+   "h": 1.5,
+   "room": "C6",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C6_tru-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_tru-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    39.35,
+    9
+   ],
+   "anchor": [
+    20.6,
+    91.2
+   ],
+   "foot": [
+    [
+     39.35,
+     9
+    ],
+    [
+     40.1,
+     9
+    ],
+    [
+     40.1,
+     9.4
+    ],
+    [
+     39.35,
+     9.4
+    ]
+   ],
+   "h": 1.5,
+   "room": "C6",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C6_tay-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_tay-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    39.4,
+    9.4
+   ],
+   "anchor": [
+    102.6,
+    117.4
+   ],
+   "foot": [
+    [
+     39.4,
+     9.4
+    ],
+    [
+     40,
+     9.4
+    ],
+    [
+     40,
+     12
+    ],
+    [
+     39.4,
+     12
+    ]
+   ],
+   "h": 0.75,
+   "room": "C6",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C6_dong-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_dong-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    56.15,
+    0
+   ],
+   "anchor": [
+    336.8,
+    325.4
+   ],
+   "foot": [
+    [
+     56.15,
+     0
+    ],
+    [
+     56.5,
+     0
+    ],
+    [
+     56.5,
+     8.5
+    ],
+    [
+     56.15,
+     8.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C6",
+   "shared": "C7",
+   "show": "own"
+  },
+  "PH-C6_ngang-cua": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_ngang-cua.webp",
+   "pxPerU": 52.25,
+   "at": [
+    56.15,
+    8.5
+   ],
+   "anchor": [
+    133.7,
+    182.3
+   ],
+   "foot": [
+    [
+     56.15,
+     8.5
+    ],
+    [
+     56.5,
+     8.5
+    ],
+    [
+     56.5,
+     11.5
+    ],
+    [
+     56.15,
+     11.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C6",
+   "shared": "C7",
+   "show": "own"
+  },
+  "PH-C6_dong-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_dong-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    56.15,
+    11.5
+   ],
+   "anchor": [
+    58.9,
+    129.9
+   ],
+   "foot": [
+    [
+     56.15,
+     11.5
+    ],
+    [
+     56.5,
+     11.5
+    ],
+    [
+     56.5,
+     12
+    ],
+    [
+     56.15,
+     12
+    ]
+   ],
+   "h": 2.4,
+   "room": "C6",
+   "shared": "C7",
+   "show": "own"
+  },
+  "PH-C6_D3_dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_D3_dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    56.12,
+    8.5
+   ],
+   "anchor": [
+    122.6,
+    128.1
+   ],
+   "foot": [
+    [
+     56.12,
+     8.5
+    ],
+    [
+     56.5,
+     8.5
+    ],
+    [
+     56.5,
+     11.5
+    ],
+    [
+     56.12,
+     11.5
+    ]
+   ],
+   "h": 1.9,
+   "room": "C6",
+   "shared": "C7",
+   "door": "D3",
+   "state": "closed",
+   "show": "own"
+  },
+  "PH-C6_ban-may": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C6_ban-may.webp",
+   "pxPerU": 72.57,
+   "at": [
+    41.18,
+    11.78
+   ],
+   "anchor": [
+    6.5,
+    128.5
+   ],
+   "foot": [
+    [
+     41.18,
+     11.17
+    ],
+    [
+     43.38,
+     11.17
+    ],
+    [
+     43.38,
+     11.78
+    ],
+    [
+     41.18,
+     11.78
+    ]
+   ],
+   "h": 0.94,
+   "room": "C6"
+  },
+  "PH-C2_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_nen.webp",
+   "pxPerU": 52.25,
+   "at": [
+    8,
+    0
+   ],
+   "anchor": [
+    450.1,
+    1156.2
+   ],
+   "room": "C2"
+  },
+  "PH-C2_nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.5,
+    -0.5
+   ],
+   "anchor": [
+    24.1,
+    901.3
+   ],
+   "foot": [
+    [
+     7.5,
+     -0.5
+    ],
+    [
+     40.5,
+     -0.5
+    ],
+    [
+     40.5,
+     0
+    ],
+    [
+     7.5,
+     0
+    ]
+   ],
+   "h": 0.55,
+   "room": "C2"
+  },
+  "PH-C2_tay-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_tay-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.5,
+    0
+   ],
+   "anchor": [
+    139.6,
+    133.2
+   ],
+   "foot": [
+    [
+     7.5,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     3.6
+    ],
+    [
+     7.5,
+     3.6
+    ]
+   ],
+   "h": 0.55,
+   "room": "C2",
+   "shared": "C1",
+   "show": "unless-shared"
+  },
+  "PH-C2_tru-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_tru-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.35,
+    3.6
+   ],
+   "anchor": [
+    20.1,
+    91.1
+   ],
+   "foot": [
+    [
+     7.35,
+     3.6
+    ],
+    [
+     8.1,
+     3.6
+    ],
+    [
+     8.1,
+     4
+    ],
+    [
+     7.35,
+     4
+    ]
+   ],
+   "h": 1.5,
+   "room": "C2",
+   "shared": "C1",
+   "show": "unless-shared"
+  },
+  "PH-C2_tru-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_tru-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.35,
+    8
+   ],
+   "anchor": [
+    20.5,
+    91.2
+   ],
+   "foot": [
+    [
+     7.35,
+     8
+    ],
+    [
+     8.1,
+     8
+    ],
+    [
+     8.1,
+     8.4
+    ],
+    [
+     7.35,
+     8.4
+    ]
+   ],
+   "h": 1.5,
+   "room": "C2",
+   "shared": "C1",
+   "show": "unless-shared"
+  },
+  "PH-C2_tay-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_tay-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.5,
+    8.4
+   ],
+   "anchor": [
+    139.3,
+    132.8
+   ],
+   "foot": [
+    [
+     7.5,
+     8.4
+    ],
+    [
+     8,
+     8.4
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     7.5,
+     12
+    ]
+   ],
+   "h": 0.55,
+   "room": "C2",
+   "shared": "C1",
+   "show": "unless-shared"
+  },
+  "PH-C2_dong-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_dong-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    40,
+    0
+   ],
+   "anchor": [
+    131.4,
+    186.2
+   ],
+   "foot": [
+    [
+     40,
+     0
+    ],
+    [
+     40.5,
+     0
+    ],
+    [
+     40.5,
+     3
+    ],
+    [
+     40,
+     3
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C6",
+   "show": "own"
+  },
+  "PH-C2_ngang-D2": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_ngang-D2.webp",
+   "pxPerU": 52.25,
+   "at": [
+    40,
+    3
+   ],
+   "anchor": [
+    242.5,
+    263.8
+   ],
+   "foot": [
+    [
+     40,
+     3
+    ],
+    [
+     40.5,
+     3
+    ],
+    [
+     40.5,
+     9
+    ],
+    [
+     40,
+     9
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C6",
+   "show": "own"
+  },
+  "PH-C2_dong-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_dong-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    40,
+    9
+   ],
+   "anchor": [
+    149.8,
+    199.1
+   ],
+   "foot": [
+    [
+     40,
+     9
+    ],
+    [
+     40.5,
+     9
+    ],
+    [
+     40.5,
+     12
+    ],
+    [
+     40,
+     12
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C6",
+   "show": "own"
+  },
+  "PH-C2_bac-1": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_bac-1.webp",
+   "pxPerU": 52.25,
+   "at": [
+    8,
+    12
+   ],
+   "anchor": [
+    42.7,
+    159.7
+   ],
+   "foot": [
+    [
+     8,
+     12
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     10,
+     12.5
+    ],
+    [
+     8,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C3",
+   "show": "own"
+  },
+  "PH-C2_ngang-C3": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_ngang-C3.webp",
+   "pxPerU": 52.25,
+   "at": [
+    10,
+    12
+   ],
+   "anchor": [
+    24.6,
+    186.4
+   ],
+   "foot": [
+    [
+     10,
+     12
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     12.5
+    ],
+    [
+     10,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C3",
+   "show": "own"
+  },
+  "PH-C2_bac-2": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_bac-2.webp",
+   "pxPerU": 52.25,
+   "at": [
+    13,
+    12
+   ],
+   "anchor": [
+    24.5,
+    421.1
+   ],
+   "foot": [
+    [
+     13,
+     12
+    ],
+    [
+     25,
+     12
+    ],
+    [
+     25,
+     12.5
+    ],
+    [
+     13,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C3",
+   "show": "own"
+  },
+  "PH-C2_bac-3": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_bac-3.webp",
+   "pxPerU": 52.25,
+   "at": [
+    25,
+    12
+   ],
+   "anchor": [
+    24.8,
+    159.6
+   ],
+   "foot": [
+    [
+     25,
+     12
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     27,
+     12.5
+    ],
+    [
+     25,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C5",
+   "show": "own"
+  },
+  "PH-C2_ngang-D1": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_ngang-D1.webp",
+   "pxPerU": 52.25,
+   "at": [
+    27,
+    12
+   ],
+   "anchor": [
+    24.7,
+    264.3
+   ],
+   "foot": [
+    [
+     27,
+     12
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     12.5
+    ],
+    [
+     27,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C5",
+   "show": "own"
+  },
+  "PH-C2_bac-4": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_bac-4.webp",
+   "pxPerU": 52.25,
+   "at": [
+    33,
+    12
+   ],
+   "anchor": [
+    24.4,
+    297.6
+   ],
+   "foot": [
+    [
+     33,
+     12
+    ],
+    [
+     40,
+     12
+    ],
+    [
+     40,
+     12.5
+    ],
+    [
+     33,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "room": "C2",
+   "shared": "C5",
+   "show": "own"
+  },
+  "PH-C2_D1_dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_D1_dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    27,
+    12.02
+   ],
+   "anchor": [
+    5,
+    221.8
+   ],
+   "foot": [
+    [
+     27,
+     12.02
+    ],
+    [
+     33,
+     12.02
+    ],
+    [
+     33,
+     12.4
+    ],
+    [
+     27,
+     12.4
+    ]
+   ],
+   "h": 1.6,
+   "room": "C2",
+   "shared": "C5",
+   "door": "D1",
+   "state": "closed",
+   "show": "own"
+  },
+  "PH-C2_D2_dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_D2_dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    40.02,
+    3
+   ],
+   "anchor": [
+    247.3,
+    213.3
+   ],
+   "foot": [
+    [
+     40.02,
+     3
+    ],
+    [
+     40.4,
+     3
+    ],
+    [
+     40.4,
+     9
+    ],
+    [
+     40.02,
+     9
+    ]
+   ],
+   "h": 2,
+   "room": "C2",
+   "shared": "C6",
+   "door": "D2",
+   "state": "closed",
+   "show": "own"
+  },
+  "PH-C2_tru-nguon": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C2_tru-nguon.webp",
+   "pxPerU": 74.64,
+   "at": [
+    33.46,
+    11.85
+   ],
+   "anchor": [
+    8,
+    94.4
+   ],
+   "foot": [
+    [
+     33.49,
+     11.36
+    ],
+    [
+     34.33,
+     11.36
+    ],
+    [
+     34.33,
+     11.88
+    ],
+    [
+     33.49,
+     11.88
+    ]
+   ],
+   "h": 1.05,
+   "room": "C2",
+   "shared": "C5",
+   "show": "unless-shared"
+  },
+  "PH-C3_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_nen.webp",
+   "pxPerU": 52.25,
+   "at": [
+    8,
+    12
+   ],
+   "anchor": [
+    486.1,
+    850.3
+   ],
+   "room": "C3"
+  },
+  "PH-C3_nam-tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_nam-tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.5,
+    11.5
+   ],
+   "anchor": [
+    25.1,
+    94.4
+   ],
+   "foot": [
+    [
+     7.5,
+     11.5
+    ],
+    [
+     9.6,
+     11.5
+    ],
+    [
+     9.6,
+     12
+    ],
+    [
+     7.5,
+     12
+    ]
+   ],
+   "h": 0.55,
+   "room": "C3",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C3_tru-tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_tru-tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    9.6,
+    11.4
+   ],
+   "anchor": [
+    34.4,
+    105.2
+   ],
+   "foot": [
+    [
+     9.6,
+     11.4
+    ],
+    [
+     10,
+     11.4
+    ],
+    [
+     10,
+     12.1
+    ],
+    [
+     9.6,
+     12.1
+    ]
+   ],
+   "h": 1.6,
+   "room": "C3",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C3_tru-dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_tru-dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    13,
+    11.4
+   ],
+   "anchor": [
+    31,
+    90.3
+   ],
+   "foot": [
+    [
+     13,
+     11.4
+    ],
+    [
+     13.4,
+     11.4
+    ],
+    [
+     13.4,
+     12.1
+    ],
+    [
+     13,
+     12.1
+    ]
+   ],
+   "h": 1.6,
+   "room": "C3",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C3_ngang-C2": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_ngang-C2.webp",
+   "pxPerU": 52.25,
+   "at": [
+    10,
+    11.4
+   ],
+   "anchor": [
+    38.2,
+    186.7
+   ],
+   "foot": [
+    [
+     10,
+     11.4
+    ],
+    [
+     13,
+     11.4
+    ],
+    [
+     13,
+     12.1
+    ],
+    [
+     10,
+     12.1
+    ]
+   ],
+   "h": 2.2,
+   "room": "C3",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C3_nam-dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_nam-dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    13.4,
+    11.5
+   ],
+   "anchor": [
+    -4.9,
+    329.3
+   ],
+   "foot": [
+    [
+     13.4,
+     11.5
+    ],
+    [
+     24.5,
+     11.5
+    ],
+    [
+     24.5,
+     12
+    ],
+    [
+     13.4,
+     12
+    ]
+   ],
+   "h": 0.55,
+   "room": "C3",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C3_tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    7.5,
+    12
+   ],
+   "anchor": [
+    467.6,
+    365.4
+   ],
+   "foot": [
+    [
+     7.5,
+     12
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     24.5
+    ],
+    [
+     7.5,
+     24.5
+    ]
+   ],
+   "h": 0.55,
+   "room": "C3"
+  },
+  "PH-C3_dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    23.95,
+    12
+   ],
+   "anchor": [
+    486.4,
+    433.6
+   ],
+   "foot": [
+    [
+     23.95,
+     12
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     23.95,
+     24
+    ]
+   ],
+   "h": 2.7,
+   "room": "C3",
+   "shared": "C5",
+   "show": "own"
+  },
+  "PH-C3_be-nhat-ky": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C3_be-nhat-ky.webp",
+   "pxPerU": 87.08,
+   "at": [
+    11.92,
+    19.93
+   ],
+   "anchor": [
+    42.9,
+    86.7
+   ],
+   "foot": [
+    [
+     11.56,
+     19.68
+    ],
+    [
+     12.27,
+     19.68
+    ],
+    [
+     12.27,
+     20.17
+    ],
+    [
+     11.56,
+     20.17
+    ]
+   ],
+   "h": 0.72,
+   "room": "C3"
+  },
+  "PH-C5_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_nen.webp",
+   "pxPerU": 52.25,
+   "at": [
+    26,
+    12
+   ],
+   "anchor": [
+    487.1,
+    799.5
+   ],
+   "room": "C5"
+  },
+  "PH-C5_tru-dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_tru-dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    33,
+    11.4
+   ],
+   "anchor": [
+    31.8,
+    90.3
+   ],
+   "foot": [
+    [
+     33,
+     11.4
+    ],
+    [
+     33.4,
+     11.4
+    ],
+    [
+     33.4,
+     12.1
+    ],
+    [
+     33,
+     12.1
+    ]
+   ],
+   "h": 1.5,
+   "room": "C5",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C5_tru-tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_tru-tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    26.6,
+    11.4
+   ],
+   "anchor": [
+    31.4,
+    90.5
+   ],
+   "foot": [
+    [
+     26.6,
+     11.4
+    ],
+    [
+     27,
+     11.4
+    ],
+    [
+     27,
+     12.1
+    ],
+    [
+     26.6,
+     12.1
+    ]
+   ],
+   "h": 1.5,
+   "room": "C5",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C5_nam-tay": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_nam-tay.webp",
+   "pxPerU": 52.25,
+   "at": [
+    25.5,
+    11.2
+   ],
+   "anchor": [
+    36.1,
+    87.5
+   ],
+   "foot": [
+    [
+     25.5,
+     11.2
+    ],
+    [
+     26.6,
+     11.2
+    ],
+    [
+     26.6,
+     12
+    ],
+    [
+     25.5,
+     12
+    ]
+   ],
+   "h": 0.95,
+   "room": "C5",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C5_nam-dong": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_nam-dong.webp",
+   "pxPerU": 52.25,
+   "at": [
+    33.4,
+    11.3
+   ],
+   "anchor": [
+    12.3,
+    240.5
+   ],
+   "foot": [
+    [
+     33.4,
+     11.3
+    ],
+    [
+     40.5,
+     11.3
+    ],
+    [
+     40.5,
+     12
+    ],
+    [
+     33.4,
+     12
+    ]
+   ],
+   "h": 0.85,
+   "room": "C5",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C5_tay-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_tay-nam.webp",
+   "pxPerU": 52.25,
+   "at": [
+    25.5,
+    12
+   ],
+   "anchor": [
+    116.6,
+    117.6
+   ],
+   "foot": [
+    [
+     25.5,
+     12
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     15
+    ],
+    [
+     25.5,
+     15
+    ]
+   ],
+   "h": 0.55,
+   "room": "C5",
+   "shared": "C3",
+   "show": "unless-shared"
+  },
+  "PH-C5_da-1": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_da-1.webp",
+   "pxPerU": 52.25,
+   "at": [
+    23.8,
+    15
+   ],
+   "anchor": [
+    61.9,
+    130.6
+   ],
+   "foot": [
+    [
+     23.8,
+     15
+    ],
+    [
+     25.6,
+     15
+    ],
+    [
+     25.6,
+     16.5
+    ],
+    [
+     23.8,
+     16.5
+    ]
+   ],
+   "h": 1.2,
+   "room": "C5",
+   "shared": "C3",
+   "show": "unless-shared"
+  },
+  "PH-C5_da-2": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_da-2.webp",
+   "pxPerU": 52.25,
+   "at": [
+    23.7,
+    16.7
+   ],
+   "anchor": [
+    72.4,
+    126.8
+   ],
+   "foot": [
+    [
+     23.7,
+     16.7
+    ],
+    [
+     26.6,
+     16.7
+    ],
+    [
+     26.6,
+     18.5
+    ],
+    [
+     23.7,
+     18.5
+    ]
+   ],
+   "h": 1,
+   "room": "C5",
+   "shared": "C3",
+   "show": "unless-shared"
+  },
+  "PH-C5_da-3": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_da-3.webp",
+   "pxPerU": 52.25,
+   "at": [
+    23.6,
+    19
+   ],
+   "anchor": [
+    74.8,
+    160.3
+   ],
+   "foot": [
+    [
+     23.6,
+     19
+    ],
+    [
+     26.2,
+     19
+    ],
+    [
+     26.2,
+     20.9
+    ],
+    [
+     23.6,
+     20.9
+    ]
+   ],
+   "h": 1.25,
+   "room": "C5",
+   "shared": "C3",
+   "show": "unless-shared"
+  },
+  "PH-C5_tay-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_tay-bac.webp",
+   "pxPerU": 52.25,
+   "at": [
+    25.5,
+    20.9
+   ],
+   "anchor": [
+    120.8,
+    120.1
+   ],
+   "foot": [
+    [
+     25.5,
+     20.9
+    ],
+    [
+     26,
+     20.9
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     25.5,
+     24
+    ]
+   ],
+   "h": 0.55,
+   "room": "C5",
+   "shared": "C3",
+   "show": "unless-shared"
+  },
+  "PH-C5_tru-nguon": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C5_tru-nguon.webp",
+   "pxPerU": 74.64,
+   "at": [
+    33.42,
+    11.2
+   ],
+   "anchor": [
+    8.8,
+    94.4
+   ],
+   "foot": [
+    [
+     33.47,
+     11.16
+    ],
+    [
+     34.31,
+     11.16
+    ],
+    [
+     34.31,
+     11.69
+    ],
+    [
+     33.47,
+     11.69
+    ]
+   ],
+   "h": 1.05,
+   "room": "C5",
+   "shared": "C2",
+   "show": "unless-shared"
+  },
+  "PH-C7_nen": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_nen.webp",
+   "pxPerU": 47.9,
+   "at": [
+    56,
+    0
+   ],
+   "anchor": [
+    852.9,
+    877.1
+   ],
+   "room": "C7"
+  },
+  "PH-C7_nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_nam.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.5,
+    -0.5
+   ],
+   "anchor": [
+    22.9,
+    252
+   ],
+   "foot": [
+    [
+     55.5,
+     -0.5
+    ],
+    [
+     64.5,
+     -0.5
+    ],
+    [
+     64.5,
+     0
+    ],
+    [
+     55.5,
+     0
+    ]
+   ],
+   "h": 0.55,
+   "room": "C7"
+  },
+  "PH-C7_tay-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_tay-nam.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.5,
+    0
+   ],
+   "anchor": [
+    233,
+    197
+   ],
+   "foot": [
+    [
+     55.5,
+     0
+    ],
+    [
+     56,
+     0
+    ],
+    [
+     56,
+     6.7
+    ],
+    [
+     55.5,
+     6.7
+    ]
+   ],
+   "h": 0.55,
+   "room": "C7",
+   "shared": "C6",
+   "show": "unless-shared"
+  },
+  "PH-C7_canh-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_canh-nam.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.2,
+    6.7
+   ],
+   "anchor": [
+    53.9,
+    95.8
+   ],
+   "foot": [
+    [
+     55.2,
+     6.7
+    ],
+    [
+     56,
+     6.7
+    ],
+    [
+     56,
+     8.1
+    ],
+    [
+     55.2,
+     8.1
+    ]
+   ],
+   "h": 1.1,
+   "room": "C7",
+   "shared": "C6",
+   "show": "unless-shared"
+  },
+  "PH-C7_tru-nam": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_tru-nam.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.28,
+    8.1
+   ],
+   "anchor": [
+    19.2,
+    88.3
+   ],
+   "foot": [
+    [
+     55.28,
+     8.1
+    ],
+    [
+     56.12,
+     8.1
+    ],
+    [
+     56.12,
+     8.5
+    ],
+    [
+     55.28,
+     8.5
+    ]
+   ],
+   "h": 1.55,
+   "room": "C7",
+   "shared": "C6",
+   "show": "unless-shared"
+  },
+  "PH-C7_tru-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_tru-bac.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.28,
+    11.5
+   ],
+   "anchor": [
+    19.1,
+    87.9
+   ],
+   "foot": [
+    [
+     55.28,
+     11.5
+    ],
+    [
+     56.12,
+     11.5
+    ],
+    [
+     56.12,
+     11.9
+    ],
+    [
+     55.28,
+     11.9
+    ]
+   ],
+   "h": 1.55,
+   "room": "C7",
+   "shared": "C6",
+   "show": "unless-shared"
+  },
+  "PH-C7_canh-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_canh-bac.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.2,
+    11.9
+   ],
+   "anchor": [
+    53.8,
+    96.2
+   ],
+   "foot": [
+    [
+     55.2,
+     11.9
+    ],
+    [
+     56,
+     11.9
+    ],
+    [
+     56,
+     13.3
+    ],
+    [
+     55.2,
+     13.3
+    ]
+   ],
+   "h": 1.1,
+   "room": "C7",
+   "shared": "C6",
+   "show": "unless-shared"
+  },
+  "PH-C7_tay-bac": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_tay-bac.webp",
+   "pxPerU": 47.9,
+   "at": [
+    55.5,
+    13.3
+   ],
+   "anchor": [
+    385.6,
+    304.5
+   ],
+   "foot": [
+    [
+     55.5,
+     13.3
+    ],
+    [
+     56,
+     13.3
+    ],
+    [
+     56,
+     24.5
+    ],
+    [
+     55.5,
+     24.5
+    ]
+   ],
+   "h": 0.55,
+   "room": "C7"
+  },
+  "PH-C7_o-V1": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_o-V1.webp",
+   "pxPerU": 132.8,
+   "at": [
+    58,
+    13
+   ],
+   "anchor": [
+    61.2,
+    68.3
+   ],
+   "foot": [
+    [
+     57.71,
+     12.71
+    ],
+    [
+     58.29,
+     12.71
+    ],
+    [
+     58.29,
+     13.29
+    ],
+    [
+     57.71,
+     13.29
+    ]
+   ],
+   "h": 0.35,
+   "room": "C7"
+  },
+  "PH-C7_ghe-1": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_ghe-1.webp",
+   "pxPerU": 132.8,
+   "at": [
+    61.85,
+    13.4
+   ],
+   "anchor": [
+    51.6,
+    115.6
+   ],
+   "foot": [
+    [
+     61.73,
+     13.28
+    ],
+    [
+     61.94,
+     13.28
+    ],
+    [
+     61.94,
+     13.49
+    ],
+    [
+     61.73,
+     13.49
+    ]
+   ],
+   "h": 0.69,
+   "room": "C7"
+  },
+  "PH-C7_ghe-2": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_ghe-2.webp",
+   "pxPerU": 132.8,
+   "at": [
+    61.2,
+    11.5
+   ],
+   "anchor": [
+    85.5,
+    78.5
+   ],
+   "foot": [
+    [
+     60.71,
+     11.32
+    ],
+    [
+     61.56,
+     11.32
+    ],
+    [
+     61.56,
+     11.83
+    ],
+    [
+     60.71,
+     11.83
+    ]
+   ],
+   "h": 0.48,
+   "room": "C7"
+  },
+  "PH-C7_be-M3": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_be-M3.webp",
+   "pxPerU": 132.8,
+   "at": [
+    60,
+    18
+   ],
+   "anchor": [
+    69.6,
+    146.3
+   ],
+   "foot": [
+    [
+     59.69,
+     17.6
+    ],
+    [
+     60.27,
+     17.6
+    ],
+    [
+     60.27,
+     18.38
+    ],
+    [
+     59.69,
+     18.38
+    ]
+   ],
+   "h": 0.98,
+   "room": "C7"
+  },
+  "PH-C7_ban-lai": {
+   "type": "room",
+   "file": "tam-concept/D/PH-C7_ban-lai.webp",
+   "pxPerU": 132.8,
+   "at": [
+    63.8,
+    12.91
+   ],
+   "anchor": [
+    214.1,
+    161.4
+   ],
+   "foot": [
+    [
+     62.84,
+     11.68
+    ],
+    [
+     63.8,
+     11.68
+    ],
+    [
+     63.8,
+     14.14
+    ],
+    [
+     62.84,
+     14.14
+    ]
+   ],
+   "h": 0.88,
+   "room": "C7"
+  },
+  "BS-1_p1": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p1.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 147.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "p1"
+  },
+  "BS-1_p1_attack": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p1_attack.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 161.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "p1_attack"
+  },
+  "BS-1_transition": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_transition.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 67.5,
+   "base": {
+    "r": 1.8
+   },
+   "state": "transition"
+  },
+  "BS-1_loi": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_loi.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 31,
+   "base": {
+    "r": 1
+   }
+  },
+  "BS-1_NEO-N": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 61,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-N_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 15,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken"
+  },
+  "BS-1_NEO-S": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 66,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-S_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 68,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken"
+  },
+  "BS-1_NEO-E": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 137.5,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-E_broken": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E_broken.webp",
+   "pxPerU": 70.54,
+   "anchorUp": 17.5,
+   "base": {
+    "r": 0.6
+   },
+   "state": "broken"
+  },
+  "BS-1_NEO-S_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_cracked.webp",
+   "pxPerU": 45.78,
+   "anchorUp": 46.9,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
+  "BS-1_p2": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2.webp",
+   "pxPerU": 99,
+   "anchorUp": 206.9,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2"
+  },
+  "BS-1_p2_attack": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_attack.webp",
+   "pxPerU": 99,
+   "anchorUp": 151.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_attack",
+   "facing": "phai-duoi"
+  },
+  "BS-1_p2_open": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_open.webp",
+   "pxPerU": 99,
+   "anchorUp": 251.7,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_open"
+  },
+  "BS-1_p2_stagger": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_stagger.webp",
+   "pxPerU": 99,
+   "anchorUp": 181.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_stagger"
+  },
+  "BS-1_dead": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_dead.webp",
+   "pxPerU": 99,
+   "anchorUp": 175.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "dead"
+  },
+  "BS-1_p2_attack_trai": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_p2_attack_trai.webp",
+   "pxPerU": 99,
+   "anchorUp": 151.3,
+   "base": {
+    "r": 1.4
+   },
+   "state": "p2_attack_trai",
+   "facing": "trai-duoi"
+  },
+  "POD-INGRID": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-INGRID.webp",
+   "pxPerU": 216,
+   "anchorUp": 120.9,
+   "base": {
+    "w": 1.4,
+    "d": 0.7
+   }
+  },
+  "POD-LINH": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-LINH.webp",
+   "pxPerU": 216,
+   "anchorUp": 120.9,
+   "base": {
+    "w": 1.4,
+    "d": 0.7
+   }
+  },
+  "POD-tat": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-tat.webp",
+   "pxPerU": 216,
+   "anchorUp": 120.9,
+   "base": {
+    "w": 1.4,
+    "d": 0.7
+   }
+  },
+  "PORT-FAB": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-FAB.webp",
+   "pxPerU": 108,
+   "anchorUp": 69,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   }
+  },
+  "PORT-FAB_hot": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-FAB_hot.webp",
+   "pxPerU": 108,
+   "anchorUp": 69,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   },
+   "state": "hot"
+  },
+  "PORT-COUNTER": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-COUNTER.webp",
+   "pxPerU": 108,
+   "anchorUp": 46,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "PORT-STASH": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-STASH.webp",
+   "pxPerU": 108,
+   "anchorUp": 49,
+   "base": {
+    "w": 1,
+    "d": 0.8
+   }
+  },
+  "PORT-COOL": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-COOL.webp",
+   "pxPerU": 108,
+   "anchorUp": 39,
+   "base": {
+    "r": 0.45
+   }
+  },
+  "PORT-WASTE": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-WASTE.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   }
+  },
+  "PORT-WASTE_full": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-WASTE_full.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   },
+   "state": "full"
+  },
+  "PORT-TA01": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA01.webp",
+   "pxPerU": 108,
+   "anchorUp": 62,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   }
+  },
+  "PORT-TA01_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA01_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 62,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc"
+  },
+  "PORT-TA02": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA02.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   }
+  },
+  "PORT-TA02_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-TA02_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc"
+  },
+  "PORT-DOCK_len": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_len.webp",
+   "pxPerU": 108,
+   "anchorUp": 77,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len"
+  },
+  "PORT-DOCK_len_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_len_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len_truoc"
+  },
+  "PORT-DOCK_phai": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_phai.webp",
+   "pxPerU": 108,
+   "anchorUp": 77,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai"
+  },
+  "PORT-DOCK_phai_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_phai_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai_truoc"
+  },
+  "PORT-DOCK_xuong": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong.webp",
+   "pxPerU": 108,
+   "anchorUp": 95,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong"
+  },
+  "PORT-DOCK_xuong_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 191,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong_truoc"
+  },
+  "PORT-FLOOR": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "tam-concept/E/PORT-FLOOR.webp"
+  },
+  "PORT-WALL": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "tam-concept/E/PORT-WALL_top.webp",
+   "side": "tam-concept/E/PORT-WALL_side.webp"
+  },
+  "NPC-INGRID_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   }
+  },
+  "NPC-INGRID_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi"
+  },
+  "NPC-LINH_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   }
+  },
+  "NPC-LINH_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi"
+  }
+ },
+ "use": {
+  "sky": [
+   "ENV-01_b"
+  ],
+  "AN-EMBER:V1:trim": [],
+  "AN-EMBER:V2:trim": [],
+  "Wreck": [
+   "VL-xac"
+  ],
+  "Asteroid": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "cluster": [
+   "VL-moc",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "bank": [
+   "VL-bo",
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "rim": [
+   "ENV-07_a",
+   "ENV-07_b",
+   "ENV-07_c",
+   "ENV-07_d",
+   "ENV-07_e",
+   "ENV-07_f"
+  ],
+  "plug": [
+   "plug_a",
+   "plug_b",
+   "plug_c",
+   "plug_d"
+  ],
+  "keel": [
+   "VL-keel"
+  ],
+  "keel:floor": [
+   "VL-keel_floor"
+  ],
+  "keel:roof": [
+   "VL-keel_roof"
+  ],
+  "beacon": [
+   "ENV-26_a",
+   "ENV-26_on_a"
+  ],
+  "cache": [
+   "ENV-27_a",
+   "ENV-27_used_a"
+  ],
+  "H01": [
+   "ENV-28_a"
+  ],
+  "pocket:NG-1": [
+   "ngach-01"
+  ],
+  "pocket:NG-2": [
+   "ngach-02"
+  ],
+  "pocket:NG-3": [
+   "ngach-03"
+  ],
+  "pocket:NG-4": [
+   "ngach-04"
+  ],
+  "pocket:NG-5": [
+   "ngach-05"
+  ],
+  "pocket:NG-6": [
+   "ngach-06"
+  ],
+  "pocket:NG-7": [
+   "ngach-07"
+  ],
+  "pocket:NG-8": [
+   "ngach-08"
+  ],
+  "pocket:NG-9": [
+   "ngach-09"
+  ],
+  "pocket:NG-10": [
+   "ngach-10"
+  ],
+  "corridor:buoy": [
+   "ENV-16_a"
+  ],
+  "H02:end": [
+   "ENV-29_a"
+  ],
+  "H03:0": [
+   "ENV-31_x_a"
+  ],
+  "H03:45": [
+   "ENV-31_xz_a"
+  ],
+  "H03:90": [
+   "ENV-31_z_a"
+  ],
+  "H03:135": [
+   "ENV-31_nxz_a"
+  ],
+  "H03:180": [
+   "ENV-31_nx_a"
+  ],
+  "H03:225": [
+   "ENV-31_nxnz_a"
+  ],
+  "H03:270": [
+   "ENV-31_nz_a"
+  ],
+  "H03:315": [
+   "ENV-31_xnz_a"
+  ],
+  "Shatterline:cluster": [
+   "ENV-33_a",
+   "ENV-33_b"
+  ],
+  "roof:decal": [
+   "VL-dan_tam-va",
+   "VL-dan_luoi-thong-gio",
+   "VL-dan_vet-nut",
+   "VL-dan_thung",
+   "VL-dan_vach-son"
+  ],
+  "L2:wreck": [
+   "L2-gan_a",
+   "L2-gan_b",
+   "L2-gan_c",
+   "L2-gan_d",
+   "L2-gan_e",
+   "L2-giua_a",
+   "L2-giua_b",
+   "L2-giua_c",
+   "L2-giua_d",
+   "L2-giua_e"
+  ],
+  "L2:rock": [
+   "L2-xa_a",
+   "L2-xa_b",
+   "L2-xa_c",
+   "L2-xa_d",
+   "L2-xa_e",
+   "L2-xa_f"
+  ],
+  "L2:outer_belt_near": [
+   "L2-gan_a",
+   "L2-gan_b",
+   "L2-gan_c",
+   "L2-gan_d",
+   "L2-gan_e"
+  ],
+  "L2:outer_belt_mid": [
+   "L2-giua_a",
+   "L2-giua_b",
+   "L2-giua_c",
+   "L2-giua_d",
+   "L2-giua_e"
+  ],
+  "L2:outer_belt_far": [
+   "L2-xa_a",
+   "L2-xa_b",
+   "L2-xa_c",
+   "L2-xa_d",
+   "L2-xa_e",
+   "L2-xa_f"
+  ],
+  "station-hull": [
+   "ENV-12_a"
+  ],
+  "EMBER-005": [
+   "ENV-13_bac"
+  ],
+  "EMBER-006": [
+   "ENV-13_nam"
+  ],
+  "EMBER-001": [
+   "ENV-15_a"
+  ],
+  "EMBER-002": [
+   "ENV-15_b"
+  ],
+  "LM-AIRLOCK": [
+   "ENV-14_floor_a"
+  ],
+  "CINDER-001": [
+   "ENV-18_v1"
+  ],
+  "CINDER-002": [
+   "ENV-18_v2"
+  ],
+  "CINDER-003": [
+   "ENV-18_v3"
+  ],
+  "CINDER-005": [
+   "ENV-18_v5"
+  ],
+  "CINDER-006": [
+   "ENV-18_v6"
+  ],
+  "CINDER-004": [
+   "ENV-18_v4"
+  ],
+  "LM-CINDER": [
+   "ENV-19_a"
+  ],
+  "DL-G01": [
+   "DL-G01_drift",
+   "DL-G01_alert",
+   "DL-G01_flee",
+   "DL-G01_stasis",
+   "DL-G01_dead"
+  ],
+  "DL-G02": [
+   "DL-G02_drift",
+   "DL-G02_alert",
+   "DL-G02_flee",
+   "DL-G02_stasis",
+   "DL-G02_dead"
+  ],
+  "DL-G04": [
+   "DL-G04_drift",
+   "DL-G04_alert",
+   "DL-G04_flee",
+   "DL-G04_attack",
+   "DL-G04_stasis",
+   "DL-G04_dead"
+  ],
+  "DL-G05": [
+   "DL-G05_drift",
+   "DL-G05_alert",
+   "DL-G05_flee",
+   "DL-G05_attack",
+   "DL-G05_stasis",
+   "DL-G05_dead",
+   "DL-G05_attack2"
+  ],
+  "room:C1": [
+   "PH-C1_nen",
+   "PH-C1_nam",
+   "PH-C1_tay-nam",
+   "PH-C1_tru-nam",
+   "PH-C1_tru-bac",
+   "PH-C1_tay-bac",
+   "PH-C1_dong-nam",
+   "PH-C1_ngang-cua",
+   "PH-C1_dong-bac",
+   "PH-C1_canh-cua-troi",
+   "PH-C1_tu-do"
+  ],
+  "room:C6": [
+   "PH-C6_nen",
+   "PH-C6_nam-tay",
+   "PH-C6_nam-dong",
+   "PH-C6_tay-nam",
+   "PH-C6_tru-nam",
+   "PH-C6_tru-bac",
+   "PH-C6_tay-bac",
+   "PH-C6_dong-nam",
+   "PH-C6_ngang-cua",
+   "PH-C6_dong-bac",
+   "PH-C6_D3_dong",
+   "PH-C6_ban-may"
+  ],
+  "room:C2": [
+   "PH-C2_nen",
+   "PH-C2_nam",
+   "PH-C2_tay-nam",
+   "PH-C2_tru-nam",
+   "PH-C2_tru-bac",
+   "PH-C2_tay-bac",
+   "PH-C2_dong-nam",
+   "PH-C2_ngang-D2",
+   "PH-C2_dong-bac",
+   "PH-C2_bac-1",
+   "PH-C2_ngang-C3",
+   "PH-C2_bac-2",
+   "PH-C2_bac-3",
+   "PH-C2_ngang-D1",
+   "PH-C2_bac-4",
+   "PH-C2_D1_dong",
+   "PH-C2_D2_dong",
+   "PH-C2_tru-nguon"
+  ],
+  "room:C3": [
+   "PH-C3_nen",
+   "PH-C3_nam-tay",
+   "PH-C3_tru-tay",
+   "PH-C3_tru-dong",
+   "PH-C3_ngang-C2",
+   "PH-C3_nam-dong",
+   "PH-C3_tay",
+   "PH-C3_dong",
+   "PH-C3_be-nhat-ky"
+  ],
+  "room:C5": [
+   "PH-C5_nen",
+   "PH-C5_tru-dong",
+   "PH-C5_tru-tay",
+   "PH-C5_nam-tay",
+   "PH-C5_nam-dong",
+   "PH-C5_tay-nam",
+   "PH-C5_da-1",
+   "PH-C5_da-2",
+   "PH-C5_da-3",
+   "PH-C5_tay-bac",
+   "PH-C5_tru-nguon"
+  ],
+  "room:C7": [
+   "PH-C7_nen",
+   "PH-C7_nam",
+   "PH-C7_tay-nam",
+   "PH-C7_canh-nam",
+   "PH-C7_tru-nam",
+   "PH-C7_tru-bac",
+   "PH-C7_canh-bac",
+   "PH-C7_tay-bac",
+   "PH-C7_o-V1",
+   "PH-C7_ghe-1",
+   "PH-C7_ghe-2",
+   "PH-C7_be-M3",
+   "PH-C7_ban-lai"
+  ],
+  "BS-1": [
+   "BS-1_p1",
+   "BS-1_p1_attack",
+   "BS-1_transition",
+   "BS-1_p2",
+   "BS-1_p2_attack",
+   "BS-1_p2_open",
+   "BS-1_p2_stagger",
+   "BS-1_dead",
+   "BS-1_p2_attack_trai"
+  ],
+  "CORE": [
+   "BS-1_loi"
+  ],
+  "BS-1:NEO-N": [
+   "BS-1_NEO-N",
+   "BS-1_NEO-N_broken"
+  ],
+  "BS-1:NEO-S": [
+   "BS-1_NEO-S",
+   "BS-1_NEO-S_broken",
+   "BS-1_NEO-S_cracked"
+  ],
+  "BS-1:NEO-E": [
+   "BS-1_NEO-E",
+   "BS-1_NEO-E_broken"
+  ],
+  "POD-INGRID": [
+   "POD-INGRID"
+  ],
+  "POD-LINH": [
+   "POD-LINH"
+  ],
+  "DeadPod": [
+   "POD-tat"
+  ],
+  "PORT-FAB": [
+   "PORT-FAB",
+   "PORT-FAB_hot"
+  ],
+  "PORT-COUNTER": [
+   "PORT-COUNTER"
+  ],
+  "PORT-STASH": [
+   "PORT-STASH"
+  ],
+  "PORT-COOL": [
+   "PORT-COOL"
+  ],
+  "PORT-WASTE": [
+   "PORT-WASTE",
+   "PORT-WASTE_full"
+  ],
+  "PORT-TA01": [
+   "PORT-TA01",
+   "PORT-TA01_doc"
+  ],
+  "PORT-TA02": [
+   "PORT-TA02",
+   "PORT-TA02_doc"
+  ],
+  "PORT-DOCK": [
+   "PORT-DOCK_len",
+   "PORT-DOCK_len_truoc",
+   "PORT-DOCK_phai",
+   "PORT-DOCK_phai_truoc",
+   "PORT-DOCK_xuong",
+   "PORT-DOCK_xuong_truoc"
+  ],
+  "PORT-FLOOR": [
+   "PORT-FLOOR"
+  ],
+  "PORT-WALL": [
+   "PORT-WALL"
+  ],
+  "NPC-INGRID": [
+   "NPC-INGRID_tho",
+   "NPC-INGRID_noi"
+  ],
+  "NPC-LINH": [
+   "NPC-LINH_tho",
+   "NPC-LINH_noi"
+  ],
+  "SLV-101": [
+   "SLV-101"
+  ],
+  "SLV-102": [
+   "SLV-102",
+   "SLV-102_n1",
+   "SLV-102_n2",
+   "SLV-102_vo"
+  ],
+  "SLV-103": [
+   "SLV-103",
+   "SLV-103_n1",
+   "SLV-103_n2",
+   "SLV-103_vo"
+  ],
+  "SLV-104": [
+   "SLV-104"
+  ],
+  "SLV-105": [
+   "SLV-105",
+   "SLV-105_n1",
+   "SLV-105_n2",
+   "SLV-105_vo"
+  ],
+  "SLV-111": [
+   "SLV-111"
+  ],
+  "SLV-112": [
+   "SLV-112"
+  ],
+  "cinder:den": [
+   "ENV-20_vach_off",
+   "ENV-20_vach_on"
+  ],
+  "cinder:hieu": [
+   "ENV-20_hieu_off",
+   "ENV-20_hieu_on"
+  ],
+  "Container": [
+   "SLV-111"
+  ],
+  "BOX-C6": [
+   "SLV-112"
+  ],
+  "hold:TOL-601": [
+   "TOL-601"
+  ],
+  "hold:TOL-602": [
+   "TOL-602"
+  ],
+  "hold:TOL-603": [
+   "TOL-603"
+  ],
+  "hold:TOL-604": [
+   "TOL-604"
+  ],
+  "hold:TOL-605": [
+   "TOL-605"
+  ],
+  "hold:TOL-606": [
+   "TOL-606"
+  ],
+  "hold:TOL-401": [
+   "TOL-401"
+  ]
+ },
+ "icons": {
+  "BNG-101": "tam-concept/B/BNG-101.webp",
+  "BPR-111": "tam-concept/B/BPR-111.webp",
+  "BPR-112": "tam-concept/B/BPR-112.webp",
+  "CGO-101": "tam-concept/B/CGO-101.webp",
+  "CGO-102": "tam-concept/B/CGO-102.webp",
+  "CGO-103": "tam-concept/B/CGO-103.webp",
+  "CGO-104": "tam-concept/B/CGO-104.webp",
+  "CGO-109": "tam-concept/B/CGO-109.webp",
+  "CGO-113": "tam-concept/B/CGO-113.webp",
+  "CGO-151": "tam-concept/B/CGO-151.webp",
+  "CGO-152": "tam-concept/B/CGO-152.webp",
+  "CGO-153": "tam-concept/B/CGO-153.webp",
+  "CGO-154": "tam-concept/B/CGO-154.webp",
+  "COM-101": "tam-concept/B/COM-101.webp",
+  "COM-102": "tam-concept/B/COM-102.webp",
+  "COM-103": "tam-concept/B/COM-103.webp",
+  "COM-104": "tam-concept/B/COM-104.webp",
+  "COM-105": "tam-concept/B/COM-105.webp",
+  "CON-101": "tam-concept/B/CON-101.webp",
+  "ENG-101": "tam-concept/B/ENG-101.webp",
+  "LIV-111": "tam-concept/B/LIV-111.webp",
+  "LIV-112": "tam-concept/B/LIV-112.webp",
+  "LIV-113": "tam-concept/B/LIV-113.webp",
+  "LIV-114": "tam-concept/B/LIV-114.webp",
+  "RES-101": "tam-concept/B/RES-101.webp",
+  "RES-102": "tam-concept/B/RES-102.webp",
+  "RES-103": "tam-concept/B/RES-103.webp",
+  "RES-104": "tam-concept/B/RES-104.webp",
+  "RES-105": "tam-concept/B/RES-105.webp",
+  "RES-106": "tam-concept/B/RES-106.webp",
+  "SLV-101": "tam-concept/B/SLV-101_icon.webp",
+  "SLV-102": "tam-concept/B/SLV-102_icon.webp",
+  "SLV-103": "tam-concept/B/SLV-103_icon.webp",
+  "SLV-104": "tam-concept/B/SLV-104_icon.webp",
+  "SLV-105": "tam-concept/B/SLV-105_icon.webp",
+  "SLV-111": "tam-concept/B/SLV-111_icon.webp",
+  "SLV-112": "tam-concept/B/SLV-112_icon.webp",
+  "SMP-111": "tam-concept/B/SMP-111.webp",
+  "SMP-112": "tam-concept/B/SMP-112.webp",
+  "SMP-113": "tam-concept/B/SMP-113.webp",
+  "SMP-114": "tam-concept/B/SMP-114.webp",
+  "SMP-191": "tam-concept/B/SMP-191.webp",
+  "STY-101": "tam-concept/B/STY-101.webp",
+  "STY-102": "tam-concept/B/STY-102.webp",
+  "STY-111": "tam-concept/B/STY-111.webp",
+  "STY-601": "tam-concept/B/STY-601.webp",
+  "TOL-601": "tam-concept/B/TOL-601_icon.webp",
+  "TOL-602": "tam-concept/B/TOL-602_icon.webp",
+  "TOL-603": "tam-concept/B/TOL-603_icon.webp",
+  "TOL-604": "tam-concept/B/TOL-604_icon.webp",
+  "TOL-605": "tam-concept/B/TOL-605_icon.webp",
+  "TOL-606": "tam-concept/B/TOL-606_icon.webp",
+  "TOL-401": "tam-concept/B/TOL-401_icon.webp",
+  "UPG-OXY-1": "tam-concept/B/UPG-OXY-1.webp",
+  "UPG-BAG-1": "tam-concept/B/UPG-BAG-1.webp",
+  "UPG-THR-1": "tam-concept/B/UPG-THR-1.webp",
+  "UPG-ENV-1": "tam-concept/B/UPG-ENV-1.webp",
+  "UPG-TET-2": "tam-concept/B/UPG-TET-2.webp",
+  "UPG-DRL-2": "tam-concept/B/UPG-DRL-2.webp",
+  "UPG-THC-2": "tam-concept/B/UPG-THC-2.webp",
+  "UPG-SVC-2": "tam-concept/B/UPG-SVC-2.webp",
+  "UPG-STA-2": "tam-concept/B/UPG-STA-2.webp",
+  "UPG-RIF-2": "tam-concept/B/UPG-RIF-2.webp"
+ },
+ "pictures": {
+  "KH01:broken": "tam-concept/D/KH01_broken.webp",
+  "KH01:repaired": "tam-concept/D/KH01_repaired.webp",
+  "KH02": "tam-concept/D/KH02.webp",
+  "KH03": "tam-concept/D/KH03.webp",
+  "KH04:broken": "tam-concept/D/KH04_broken.webp",
+  "KH04:repaired": "tam-concept/D/KH04_repaired.webp",
+  "KH05:broken": "tam-concept/D/KH05_broken.webp",
+  "KH05:repaired": "tam-concept/D/KH05_repaired.webp",
+  "KH06:broken": "tam-concept/D/KH06_broken.webp",
+  "KH06:repaired": "tam-concept/D/KH06_repaired.webp",
+  "KH07:broken": "tam-concept/D/KH07_broken.webp",
+  "KH07:repaired": "tam-concept/D/KH07_repaired.webp",
+  "KH13:broken": "tam-concept/D/KH13_broken.webp",
+  "KH13:repaired": "tam-concept/D/KH13_repaired.webp",
+  "ingrid:binh_thuong": "tam-concept/chan-dung/ingrid_binh_thuong.webp",
+  "ingrid:buc": "tam-concept/chan-dung/ingrid_buc.webp",
+  "ingrid:tap_trung": "tam-concept/chan-dung/ingrid_tap_trung.webp",
+  "ingrid:vui": "tam-concept/chan-dung/ingrid_vui.webp",
+  "ingrid:met": "tam-concept/chan-dung/ingrid_met.webp",
+  "linh:binh_thuong": "tam-concept/chan-dung/linh_binh_thuong.webp",
+  "linh:lich_su": "tam-concept/chan-dung/linh_lich_su.webp",
+  "linh:boi_roi": "tam-concept/chan-dung/linh_boi_roi.webp",
+  "linh:lo": "tam-concept/chan-dung/linh_lo.webp",
+  "linh:cuoi_nguong": "tam-concept/chan-dung/linh_cuoi_nguong.webp",
+  "tikko:binh_thuong": "tam-concept/E/tikko_tau.webp",
+  "nen-mo-dau": "tam-concept/nen/nen-mo-dau.webp",
+  "tram:hong": "ui/tranh/tram-hong.webp",
+  "tram:da-sua": "ui/tranh/tram-da-sua.webp",
+  "map:nen": "ui/tranh/map-khong-chu.webp",
+  "toi-giao-thuong": "ui/tranh/toi-giao-thuong.webp",
+  "toi-di-dem": "ui/tranh/toi-di-dem.webp",
+  "toi-ngu": "ui/tranh/toi-ngu.webp",
+  "dung-viet": "ui/tranh/dung-viet.webp",
+  "dung-niamh": "ui/tranh/dung-niamh.webp",
+  "ke-trong": "ui/tranh/ke-trong.webp",
+  "dong-co-sang": "ui/tranh/dong-co-sang.webp"
+ },
+ "trimSpacing": 3,
+ "formula": {
+  "line": "#121430",
+  "lineWidth": 0.055,
+  "left": 0.82,
+  "right": 0.56,
+  "hull": {
+   "net": {
+    "rgb": [
+     18,
+     20,
+     48
+    ],
+    "vien": 0.055,
+    "ghep": 0.048,
+    "dut": [
+     0.42,
+     0.08
+    ],
+    "lien_o": "cạnh dưới, cạnh đứng, cạnh gãy, mặt quay lưng camera",
+    "dut_o": "hai cạnh của gờ vát quay về camera, đường ghép tấm"
+   },
+   "sang_vach": {
+    "trai": 0.82,
+    "phai": 0.56
+   },
+   "go_vat": {
+    "cao_tu_h": 2,
+    "than_cao": {
+     "rong": 0.36,
+     "cao": 0.3,
+     "vat_goc": 0.54
+    },
+    "than_thap": {
+     "rong": 0.26,
+     "cao": 0.2,
+     "vat_goc": 0.45
+    },
+    "trai": [
+     0.996,
+     0.991,
+     0.986
+    ],
+    "phai": [
+     0.736,
+     0.717,
+     0.822
+    ],
+    "vet_sang": {
+     "tu": 0.1,
+     "den": 0.3,
+     "nhan": 1.16
+    }
+   },
+   "sang": {
+    "cao": 1,
+    "thap": 0.76
+   },
+   "dau_gay": {
+    "dang": [
+     [
+      [
+       0,
+       0.55
+      ],
+      [
+       0.36,
+       0.7
+      ],
+      [
+       0.45,
+       1.25
+      ],
+      [
+       0.66,
+       1.35
+      ],
+      [
+       0.74,
+       1.8
+      ],
+      [
+       1,
+       1.7
+      ]
+     ],
+     [
+      [
+       0,
+       1.6
+      ],
+      [
+       0.24,
+       1.75
+      ],
+      [
+       0.34,
+       0.95
+      ],
+      [
+       0.6,
+       1.05
+      ],
+      [
+       0.7,
+       0.55
+      ],
+      [
+       1,
+       0.65
+      ]
+     ]
+    ],
+    "ghi_chu": "[phần dọc cạnh, độ lùi vào trong]. Cạnh ngắn dưới 11 u, thân dài từ 8 u gãy hai đầu, từ 5 u một đầu, ưu tiên mặt quay về camera",
+    "co": "min(1, dài cạnh / 2.6, cạnh kề / 5)",
+    "mep": {
+     "rong": 0.62,
+     "vo_rgb": [
+      136,
+      131,
+      141
+     ],
+     "loi_rgb": [
+      55,
+      53,
+      70
+     ],
+     "vo_rgb_bo": [
+      76,
+      75,
+      98
+     ],
+     "loi_rgb_bo": [
+      31,
+      30,
+      49
+     ],
+     "vach_ngan": [
+      0.3,
+      0.74
+     ]
+    },
+    "boong": {
+     "cao": 0.45,
+     "lui": 0.15,
+     "rgb": [
+      62,
+      59,
+      78
+     ],
+     "mep_rgb": [
+      117,
+      112,
+      121
+     ]
+    }
+   },
+   "duong_ghep": {
+    "ghi_chu": "cắt ngang trục dài của thân, chạy trên nóc rồi xuống vách. Số khoảng = làm tròn(dài / bước)",
+    "buoc": {
+     "than_duoi_9": 3.4,
+     "than_tu_9": 7,
+     "the_keel": 17
+    }
+   }
+  }
+ },
+ "khoang": {
+  "KH01": {
+   "tam": [
+    341,
+    402
+   ],
+   "vong": [
+    [
+     192.3,
+     352.5
+    ],
+    [
+     201.5,
+     321.5
+    ],
+    [
+     218.2,
+     308.3
+    ],
+    [
+     292.8,
+     269.9
+    ],
+    [
+     310,
+     257.2
+    ],
+    [
+     326.1,
+     256.1
+    ],
+    [
+     372.1,
+     258.9
+    ],
+    [
+     390.4,
+     256.7
+    ],
+    [
+     404.2,
+     271
+    ],
+    [
+     468.5,
+     323.8
+    ],
+    [
+     482.3,
+     325
+    ],
+    [
+     493.8,
+     338.8
+    ],
+    [
+     501.2,
+     346.8
+    ],
+    [
+     501.2,
+     449
+    ],
+    [
+     482.3,
+     466.2
+    ],
+    [
+     469.7,
+     460.5
+    ],
+    [
+     419.1,
+     496.1
+    ],
+    [
+     420.3,
+     527.1
+    ],
+    [
+     389.3,
+     552.3
+    ],
+    [
+     307.8,
+     553.5
+    ],
+    [
+     283.6,
+     542
+    ],
+    [
+     220.5,
+     493.8
+    ],
+    [
+     199.8,
+     480
+    ],
+    [
+     198.7,
+     462.8
+    ],
+    [
+     192.3,
+     455.9
+    ]
+   ],
+   "dau": [
+    427,
+    446
+   ]
+  },
+  "KH02": {
+   "tam": [
+    978,
+    252
+   ],
+   "vong": [
+    [
+     860.7,
+     218.2
+    ],
+    [
+     871.6,
+     201
+    ],
+    [
+     885.4,
+     191.8
+    ],
+    [
+     942.8,
+     149.3
+    ],
+    [
+     956.6,
+     134.4
+    ],
+    [
+     1019.7,
+     134.4
+    ],
+    [
+     1032.3,
+     134.4
+    ],
+    [
+     1043.3,
+     147.6
+    ],
+    [
+     1084,
+     175.1
+    ],
+    [
+     1102.4,
+     188.3
+    ],
+    [
+     1111,
+     198.7
+    ],
+    [
+     1110.4,
+     258.4
+    ],
+    [
+     1090.9,
+     272.2
+    ],
+    [
+     1032.3,
+     315.8
+    ],
+    [
+     1011.7,
+     330.7
+    ],
+    [
+     1008.2,
+     346.8
+    ],
+    [
+     1008.2,
+     397.3
+    ],
+    [
+     960,
+     398.5
+    ],
+    [
+     943.9,
+     389.3
+    ],
+    [
+     942.8,
+     366.3
+    ],
+    [
+     898,
+     334.2
+    ],
+    [
+     884.2,
+     339.9
+    ],
+    [
+     868.1,
+     329.6
+    ],
+    [
+     861.2,
+     318.1
+    ]
+   ],
+   "dau": [
+    975,
+    330
+   ]
+  },
+  "KH03": {
+   "tam": [
+    1136,
+    380
+   ],
+   "vong": [
+    [
+     1010.5,
+     346.8
+    ],
+    [
+     1014,
+     333
+    ],
+    [
+     1033.5,
+     318.7
+    ],
+    [
+     1092.1,
+     274.4
+    ],
+    [
+     1107,
+     258.4
+    ],
+    [
+     1120.8,
+     257.2
+    ],
+    [
+     1162.1,
+     258.9
+    ],
+    [
+     1171.3,
+     256.7
+    ],
+    [
+     1180.5,
+     257.2
+    ],
+    [
+     1196.6,
+     269.9
+    ],
+    [
+     1245.9,
+     308.9
+    ],
+    [
+     1259.7,
+     321.5
+    ],
+    [
+     1256.3,
+     413.4
+    ],
+    [
+     1235.6,
+     427.8
+    ],
+    [
+     1214.4,
+     443.8
+    ],
+    [
+     1214.4,
+     476.6
+    ],
+    [
+     1187.4,
+     496.1
+    ],
+    [
+     1170.1,
+     512.2
+    ],
+    [
+     1104.7,
+     512.7
+    ],
+    [
+     1082.9,
+     500.7
+    ],
+    [
+     1082.9,
+     470.8
+    ],
+    [
+     1034.6,
+     436.9
+    ],
+    [
+     1017.4,
+     443.8
+    ],
+    [
+     1011.7,
+     435.2
+    ]
+   ],
+   "dau": [
+    1098,
+    430
+   ]
+  },
+  "KH04": {
+   "tam": [
+    961,
+    847
+   ],
+   "vong": [
+    [
+     802.7,
+     792.3
+    ],
+    [
+     808.4,
+     779.7
+    ],
+    [
+     821.1,
+     769.4
+    ],
+    [
+     841.1,
+     756.7
+    ],
+    [
+     857.8,
+     769.4
+    ],
+    [
+     857.8,
+     799.2
+    ],
+    [
+     915.2,
+     771.7
+    ],
+    [
+     912.9,
+     723.4
+    ],
+    [
+     910.6,
+     712
+    ],
+    [
+     935.9,
+     692.4
+    ],
+    [
+     947.4,
+     694.7
+    ],
+    [
+     990.4,
+     694.7
+    ],
+    [
+     1001.9,
+     693.6
+    ],
+    [
+     1022,
+     708.5
+    ],
+    [
+     1082.3,
+     771.1
+    ],
+    [
+     1093.8,
+     772.8
+    ],
+    [
+     1112.2,
+     787.2
+    ],
+    [
+     1112.2,
+     891.1
+    ],
+    [
+     1103.5,
+     908.3
+    ],
+    [
+     1095.5,
+     912.9
+    ],
+    [
+     1016.3,
+     976.1
+    ],
+    [
+     1004.8,
+     987.6
+    ],
+    [
+     915.8,
+     988.7
+    ],
+    [
+     894.5,
+     972.6
+    ],
+    [
+     832.5,
+     922.7
+    ],
+    [
+     809.6,
+     909.5
+    ],
+    [
+     808.4,
+     896.8
+    ],
+    [
+     802.7,
+     887.7
+    ]
+   ],
+   "dau": [
+    893,
+    902
+   ]
+  },
+  "KH05": {
+   "tam": [
+    548,
+    246
+   ],
+   "vong": [
+    [
+     387,
+     209
+    ],
+    [
+     398.5,
+     174.5
+    ],
+    [
+     415.7,
+     164.2
+    ],
+    [
+     436.4,
+     171.1
+    ],
+    [
+     492.6,
+     125.2
+    ],
+    [
+     505.3,
+     113.1
+    ],
+    [
+     519,
+     112.5
+    ],
+    [
+     571.9,
+     112.5
+    ],
+    [
+     593.1,
+     128.6
+    ],
+    [
+     664.9,
+     177.4
+    ],
+    [
+     682.7,
+     189.5
+    ],
+    [
+     693.6,
+     203.3
+    ],
+    [
+     693.6,
+     302
+    ],
+    [
+     654.5,
+     337.6
+    ],
+    [
+     644.8,
+     328.4
+    ],
+    [
+     644.8,
+     327.3
+    ],
+    [
+     589.1,
+     362.9
+    ],
+    [
+     590.2,
+     387
+    ],
+    [
+     571.9,
+     400.2
+    ],
+    [
+     511,
+     400.8
+    ],
+    [
+     501.2,
+     391.6
+    ],
+    [
+     501.2,
+     346.8
+    ],
+    [
+     496.1,
+     336.5
+    ],
+    [
+     483.4,
+     322.1
+    ],
+    [
+     470.8,
+     320.4
+    ],
+    [
+     406.5,
+     267.6
+    ],
+    [
+     391.6,
+     253.8
+    ]
+   ],
+   "dau": [
+    544,
+    331
+   ]
+  },
+  "KH06": {
+   "tam": [
+    1181,
+    722
+   ],
+   "vong": [
+    [
+     1035.8,
+     687.8
+    ],
+    [
+     1087.5,
+     647.7
+    ],
+    [
+     1062.2,
+     632.7
+    ],
+    [
+     1056.5,
+     625.8
+    ],
+    [
+     1056.5,
+     594.8
+    ],
+    [
+     1185.1,
+     594.8
+    ],
+    [
+     1189.7,
+     590.2
+    ],
+    [
+     1202.9,
+     587.4
+    ],
+    [
+     1228.7,
+     601.7
+    ],
+    [
+     1237.3,
+     591.4
+    ],
+    [
+     1289.6,
+     625.8
+    ],
+    [
+     1305.6,
+     639.6
+    ],
+    [
+     1305.6,
+     747.6
+    ],
+    [
+     1271.2,
+     782
+    ],
+    [
+     1258.6,
+     776.3
+    ],
+    [
+     1262.6,
+     808.4
+    ],
+    [
+     1258.6,
+     833.7
+    ],
+    [
+     1234.4,
+     862.4
+    ],
+    [
+     1234.4,
+     909.5
+    ],
+    [
+     1235.6,
+     922.1
+    ],
+    [
+     1216.1,
+     938.2
+    ],
+    [
+     1194.3,
+     925.6
+    ],
+    [
+     1194.3,
+     903.7
+    ],
+    [
+     1198.9,
+     873.9
+    ],
+    [
+     1173.6,
+     869.3
+    ],
+    [
+     1147.2,
+     850.9
+    ],
+    [
+     1136.8,
+     834.8
+    ],
+    [
+     1113.9,
+     834.8
+    ],
+    [
+     1111.6,
+     801.5
+    ],
+    [
+     1115,
+     786.6
+    ],
+    [
+     1095.5,
+     770
+    ],
+    [
+     1084.6,
+     767.7
+    ],
+    [
+     1032.3,
+     708.5
+    ],
+    [
+     1036.9,
+     700.5
+    ]
+   ],
+   "dau": [
+    1186,
+    718
+   ]
+  },
+  "KH07": {
+   "tam": [
+    1539,
+    552
+   ],
+   "vong": [
+    [
+     1216.1,
+     445.6
+    ],
+    [
+     1232.2,
+     432.9
+    ],
+    [
+     1276.9,
+     400.8
+    ],
+    [
+     1288.4,
+     392.4
+    ],
+    [
+     1306.8,
+     392.4
+    ],
+    [
+     1311.4,
+     395
+    ],
+    [
+     1481.3,
+     395
+    ],
+    [
+     1477.9,
+     388.1
+    ],
+    [
+     1477.9,
+     361.7
+    ],
+    [
+     1522.7,
+     361.7
+    ],
+    [
+     1522.7,
+     388.1
+    ],
+    [
+     1516.9,
+     395
+    ],
+    [
+     1601.9,
+     395
+    ],
+    [
+     1598.5,
+     388.1
+    ],
+    [
+     1598.5,
+     361.7
+    ],
+    [
+     1643.3,
+     361.7
+    ],
+    [
+     1643.3,
+     388.1
+    ],
+    [
+     1639.8,
+     395
+    ],
+    [
+     1720.2,
+     395
+    ],
+    [
+     1728.2,
+     392.4
+    ],
+    [
+     1745.5,
+     392.7
+    ],
+    [
+     1758.1,
+     408.8
+    ],
+    [
+     1792.5,
+     438.7
+    ],
+    [
+     1806.3,
+     450.1
+    ],
+    [
+     1806.3,
+     505.3
+    ],
+    [
+     1814.4,
+     499.5
+    ],
+    [
+     1884.4,
+     499.5
+    ],
+    [
+     1884.4,
+     556.9
+    ],
+    [
+     1820.1,
+     556.9
+    ],
+    [
+     1820.1,
+     576.5
+    ],
+    [
+     1884.4,
+     576.5
+    ],
+    [
+     1884.4,
+     636.2
+    ],
+    [
+     1802.9,
+     636.2
+    ],
+    [
+     1801.7,
+     655.7
+    ],
+    [
+     1742,
+     708.5
+    ],
+    [
+     1643.3,
+     712
+    ],
+    [
+     1643.3,
+     770.5
+    ],
+    [
+     1595,
+     770.5
+    ],
+    [
+     1595,
+     714.3
+    ],
+    [
+     1523.8,
+     714.3
+    ],
+    [
+     1523.8,
+     770.5
+    ],
+    [
+     1477.9,
+     770.5
+    ],
+    [
+     1477.9,
+     712
+    ],
+    [
+     1317.1,
+     708.5
+    ],
+    [
+     1306.2,
+     698.2
+    ],
+    [
+     1306.2,
+     639
+    ],
+    [
+     1290.1,
+     624.7
+    ],
+    [
+     1237.3,
+     590.2
+    ],
+    [
+     1226.4,
+     601.7
+    ],
+    [
+     1216.1,
+     601.7
+    ],
+    [
+     1212.6,
+     570.7
+    ],
+    [
+     1216.1,
+     508.7
+    ]
+   ],
+   "dau": [
+    1562,
+    589
+   ]
+  },
+  "KH13": {
+   "tam": [
+    456,
+    841
+   ],
+   "vong": [
+    [
+     232,
+     875
+    ],
+    [
+     235.4,
+     863.5
+    ],
+    [
+     283.6,
+     846.3
+    ],
+    [
+     282.5,
+     788.9
+    ],
+    [
+     281.3,
+     774
+    ],
+    [
+     291.7,
+     755.6
+    ],
+    [
+     304.3,
+     749.9
+    ],
+    [
+     344.5,
+     722.3
+    ],
+    [
+     352.5,
+     716.6
+    ],
+    [
+     369.8,
+     708.5
+    ],
+    [
+     364,
+     699.3
+    ],
+    [
+     390.4,
+     693.6
+    ],
+    [
+     418,
+     670.6
+    ],
+    [
+     435.2,
+     660.3
+    ],
+    [
+     447.8,
+     660.3
+    ],
+    [
+     502.4,
+     662
+    ],
+    [
+     528.2,
+     676.4
+    ],
+    [
+     543.7,
+     687.8
+    ],
+    [
+     543.7,
+     757.9
+    ],
+    [
+     593.7,
+     799.2
+    ],
+    [
+     593.7,
+     743
+    ],
+    [
+     608.6,
+     733.2
+    ],
+    [
+     625.8,
+     745.3
+    ],
+    [
+     647.7,
+     769.4
+    ],
+    [
+     660.3,
+     775.1
+    ],
+    [
+     662.6,
+     788.9
+    ],
+    [
+     662.6,
+     884.2
+    ],
+    [
+     654.5,
+     895.7
+    ],
+    [
+     562.7,
+     962.9
+    ],
+    [
+     528.2,
+     987.6
+    ],
+    [
+     505.3,
+     1002.5
+    ],
+    [
+     477.7,
+     1002.5
+    ],
+    [
+     473.1,
+     997.3
+    ],
+    [
+     447.8,
+     986.4
+    ],
+    [
+     416.8,
+     1020.3
+    ],
+    [
+     406.5,
+     1025.5
+    ],
+    [
+     390.4,
+     1014.5
+    ],
+    [
+     367.5,
+     981.8
+    ],
+    [
+     367.5,
+     966.9
+    ],
+    [
+     392.7,
+     954.3
+    ],
+    [
+     378.9,
+     948.5
+    ],
+    [
+     347.9,
+     973.8
+    ],
+    [
+     335.9,
+     978.4
+    ],
+    [
+     318.1,
+     968.6
+    ],
+    [
+     300.3,
+     938.8
+    ],
+    [
+     300.3,
+     919.8
+    ],
+    [
+     327.3,
+     907.2
+    ],
+    [
+     315.8,
+     891.1
+    ],
+    [
+     281.3,
+     925.6
+    ],
+    [
+     271,
+     928.4
+    ],
+    [
+     249.2,
+     911.2
+    ]
+   ],
+   "dau": [
+    573,
+    802
+   ]
+  }
+ },
+ "vung": [
+  {
+   "ten": "Mooring Basin",
+   "vong": [
+    [
+     [
+      60.3,
+      -69.7
+     ],
+     [
+      68,
+      -70
+     ],
+     [
+      73.7,
+      -68.7
+     ],
+     [
+      77.7,
+      -65.7
+     ],
+     [
+      88.8,
+      -53.8
+     ],
+     [
+      94.1,
+      -50.1
+     ],
+     [
+      102.9,
+      -51.1
+     ],
+     [
+      110.1,
+      -52.9
+     ],
+     [
+      116.9,
+      -52.9
+     ],
+     [
+      117.9,
+      -51.9
+     ],
+     [
+      117.2,
+      -49
+     ],
+     [
+      118,
+      -45
+     ],
+     [
+      117.9,
+      -43.1
+     ],
+     [
+      116.9,
+      -42.1
+     ],
+     [
+      112.1,
+      -42.9
+     ],
+     [
+      97.8,
+      -38.2
+     ],
+     [
+      96.3,
+      -36.7
+     ],
+     [
+      93.2,
+      -29.8
+     ],
+     [
+      89.2,
+      -25.8
+     ],
+     [
+      80.8,
+      -19.2
+     ],
+     [
+      73.4,
+      -11.7
+     ],
+     [
+      73.1,
+      -10.1
+     ],
+     [
+      74.3,
+      -8.3
+     ],
+     [
+      82.7,
+      -2.7
+     ],
+     [
+      84.6,
+      -0.7
+     ],
+     [
+      84.6,
+      0.7
+     ],
+     [
+      82.4,
+      3.8
+     ],
+     [
+      88.8,
+      12.2
+     ],
+     [
+      90.7,
+      12.6
+     ],
+     [
+      94,
+      10.2
+     ],
+     [
+      94.9,
+      11.1
+     ],
+     [
+      95,
+      24
+     ],
+     [
+      94,
+      28
+     ],
+     [
+      94,
+      42
+     ],
+     [
+      93,
+      46
+     ],
+     [
+      92.9,
+      56.9
+     ],
+     [
+      84.7,
+      69.7
+     ],
+     [
+      81.3,
+      73.3
+     ],
+     [
+      80.1,
+      76.9
+     ],
+     [
+      81.8,
+      80.2
+     ],
+     [
+      90.7,
+      89.3
+     ],
+     [
+      95.7,
+      98.3
+     ],
+     [
+      96,
+      103
+     ],
+     [
+      95.1,
+      106.1
+     ],
+     [
+      94.9,
+      113.9
+     ],
+     [
+      90.7,
+      124.7
+     ],
+     [
+      88.2,
+      128.2
+     ],
+     [
+      85.7,
+      130.7
+     ],
+     [
+      64.7,
+      139.7
+     ],
+     [
+      58,
+      141
+     ],
+     [
+      48.3,
+      138.7
+     ],
+     [
+      35,
+      133
+     ],
+     [
+      32.7,
+      129.3
+     ],
+     [
+      27.7,
+      125.3
+     ],
+     [
+      24.8,
+      123.5
+     ],
+     [
+      23,
+      124.8
+     ],
+     [
+      21.8,
+      124.2
+     ],
+     [
+      19.3,
+      121.7
+     ],
+     [
+      15.3,
+      114.7
+     ],
+     [
+      14.1,
+      110.9
+     ],
+     [
+      13.4,
+      105.3
+     ],
+     [
+      20.2,
+      100.2
+     ],
+     [
+      21.6,
+      98.2
+     ],
+     [
+      15.4,
+      88.8
+     ],
+     [
+      16,
+      84
+     ],
+     [
+      15.2,
+      81.8
+     ],
+     [
+      12.7,
+      79.3
+     ],
+     [
+      7.8,
+      76.2
+     ],
+     [
+      4.2,
+      72.8
+     ],
+     [
+      1.1,
+      71.9
+     ],
+     [
+      0.1,
+      70.9
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0.4,
+      0.4
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      13.7,
+      -19.3
+     ],
+     [
+      15.8,
+      -24
+     ],
+     [
+      15,
+      -25
+     ],
+     [
+      7.9,
+      -28.9
+     ],
+     [
+      5.8,
+      -28.2
+     ],
+     [
+      3.3,
+      -24.6
+     ],
+     [
+      3.1,
+      -38.9
+     ],
+     [
+      6.8,
+      -44.2
+     ],
+     [
+      14.2,
+      -49.8
+     ],
+     [
+      22.3,
+      -58.7
+     ],
+     [
+      30.5,
+      -61.4
+     ],
+     [
+      29.4,
+      -64.2
+     ],
+     [
+      30.4,
+      -65.7
+     ],
+     [
+      37,
+      -67.8
+     ],
+     [
+      40.8,
+      -65.4
+     ],
+     [
+      49.1,
+      -68.9
+     ],
+     [
+      58,
+      -69
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "Cinder Bay",
+   "vong": [
+    [
+     [
+      130.3,
+      -6.6
+     ],
+     [
+      131.7,
+      -6.6
+     ],
+     [
+      132.7,
+      -5.7
+     ],
+     [
+      134.8,
+      -2.8
+     ],
+     [
+      141.8,
+      4.2
+     ],
+     [
+      147.3,
+      7.7
+     ],
+     [
+      154.1,
+      9.9
+     ],
+     [
+      164.5,
+      10.4
+     ],
+     [
+      160.4,
+      18.2
+     ],
+     [
+      160.8,
+      19.2
+     ],
+     [
+      181,
+      31
+     ],
+     [
+      181.9,
+      32.1
+     ],
+     [
+      183,
+      38
+     ],
+     [
+      182.9,
+      44.9
+     ],
+     [
+      181.9,
+      47.9
+     ],
+     [
+      173.3,
+      60.3
+     ],
+     [
+      168.2,
+      72
+     ],
+     [
+      174.3,
+      82.7
+     ],
+     [
+      178.5,
+      86.3
+     ],
+     [
+      175.2,
+      90.2
+     ],
+     [
+      171.7,
+      92.6
+     ],
+     [
+      170.3,
+      92.6
+     ],
+     [
+      168.4,
+      91.6
+     ],
+     [
+      161.2,
+      81.8
+     ],
+     [
+      159.9,
+      81.1
+     ],
+     [
+      146.3,
+      85.3
+     ],
+     [
+      137.9,
+      88.9
+     ],
+     [
+      134.1,
+      88.9
+     ],
+     [
+      124.4,
+      86.6
+     ],
+     [
+      122.2,
+      83.8
+     ],
+     [
+      116.3,
+      79.7
+     ],
+     [
+      108.8,
+      72.2
+     ],
+     [
+      106.7,
+      69.3
+     ],
+     [
+      93.1,
+      55.9
+     ],
+     [
+      93,
+      46
+     ],
+     [
+      94,
+      42
+     ],
+     [
+      94,
+      28
+     ],
+     [
+      95,
+      24
+     ],
+     [
+      95.4,
+      9.4
+     ],
+     [
+      96.3,
+      8.3
+     ],
+     [
+      98.7,
+      7.7
+     ],
+     [
+      102.3,
+      4.3
+     ],
+     [
+      108.3,
+      0.3
+     ],
+     [
+      112.3,
+      -1.7
+     ],
+     [
+      126.9,
+      -5.1
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "Wrecker's Reach",
+   "vong": [
+    [
+     [
+      245.4,
+      84.4
+     ],
+     [
+      248,
+      84
+     ],
+     [
+      271.9,
+      84.1
+     ],
+     [
+      277.2,
+      86.6
+     ],
+     [
+      279.7,
+      86.4
+     ],
+     [
+      283.7,
+      88.3
+     ],
+     [
+      294,
+      96.8
+     ],
+     [
+      301.3,
+      91.4
+     ],
+     [
+      302.9,
+      91.1
+     ],
+     [
+      304.7,
+      92.3
+     ],
+     [
+      309.2,
+      96.8
+     ],
+     [
+      311.8,
+      101
+     ],
+     [
+      307.8,
+      103.8
+     ],
+     [
+      303.8,
+      107.8
+     ],
+     [
+      303.4,
+      108.8
+     ],
+     [
+      308.7,
+      117.3
+     ],
+     [
+      310.9,
+      124.1
+     ],
+     [
+      312.9,
+      135.1
+     ],
+     [
+      313.1,
+      139.9
+     ],
+     [
+      313.9,
+      142.1
+     ],
+     [
+      313.9,
+      148.9
+     ],
+     [
+      312.2,
+      153.2
+     ],
+     [
+      305,
+      159.8
+     ],
+     [
+      304.5,
+      159.2
+     ],
+     [
+      308.7,
+      153.7
+     ],
+     [
+      309.5,
+      151.3
+     ],
+     [
+      299.8,
+      144.4
+     ],
+     [
+      298.8,
+      144.8
+     ],
+     [
+      275.3,
+      178.3
+     ],
+     [
+      274.4,
+      180.2
+     ],
+     [
+      275.5,
+      181.8
+     ],
+     [
+      272.7,
+      183.7
+     ],
+     [
+      253.3,
+      190.3
+     ],
+     [
+      245.7,
+      193.7
+     ],
+     [
+      239.9,
+      194.9
+     ],
+     [
+      234.1,
+      193.9
+     ],
+     [
+      225.8,
+      191.4
+     ],
+     [
+      223.9,
+      193.9
+     ],
+     [
+      216.1,
+      192.9
+     ],
+     [
+      215.1,
+      191.9
+     ],
+     [
+      214.6,
+      189.4
+     ],
+     [
+      209.3,
+      187.7
+     ],
+     [
+      198.8,
+      182.2
+     ],
+     [
+      198.1,
+      180.9
+     ],
+     [
+      198.4,
+      179.3
+     ],
+     [
+      201.8,
+      175
+     ],
+     [
+      200.2,
+      172.8
+     ],
+     [
+      197.8,
+      171.2
+     ],
+     [
+      170.2,
+      147.8
+     ],
+     [
+      169,
+      147.2
+     ],
+     [
+      167,
+      147.8
+     ],
+     [
+      166.1,
+      146.9
+     ],
+     [
+      164,
+      140
+     ],
+     [
+      164,
+      127
+     ],
+     [
+      165.3,
+      122.3
+     ],
+     [
+      167.3,
+      119.3
+     ],
+     [
+      171.8,
+      114.8
+     ],
+     [
+      174.7,
+      112.7
+     ],
+     [
+      181.2,
+      106.2
+     ],
+     [
+      181.8,
+      105
+     ],
+     [
+      181.2,
+      103.8
+     ],
+     [
+      171.8,
+      94.2
+     ],
+     [
+      171.4,
+      93.2
+     ],
+     [
+      179,
+      87.2
+     ],
+     [
+      191.3,
+      95.7
+     ],
+     [
+      194.9,
+      96.9
+     ],
+     [
+      202.3,
+      93.3
+     ],
+     [
+      213.3,
+      89.3
+     ],
+     [
+      232,
+      85
+     ],
+     [
+      233.6,
+      85.4
+     ],
+     [
+      233.9,
+      86.1
+     ],
+     [
+      235.8,
+      95.2
+     ],
+     [
+      238.1,
+      96.9
+     ],
+     [
+      241.9,
+      96.9
+     ],
+     [
+      243.7,
+      95.7
+     ],
+     [
+      244.9,
+      93.9
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "Long Channel",
+   "vong": [
+    [
+     [
+      218.3,
+      -103.7
+     ],
+     [
+      219.9,
+      -103.9
+     ],
+     [
+      246.1,
+      -97.1
+     ],
+     [
+      247.6,
+      -97.4
+     ],
+     [
+      249.3,
+      -99.6
+     ],
+     [
+      250.7,
+      -99.6
+     ],
+     [
+      255.3,
+      -97.3
+     ],
+     [
+      266.7,
+      -94.7
+     ],
+     [
+      276.7,
+      -90.7
+     ],
+     [
+      288.7,
+      -84.7
+     ],
+     [
+      293.7,
+      -79.7
+     ],
+     [
+      301.7,
+      -66.7
+     ],
+     [
+      303.9,
+      -59.9
+     ],
+     [
+      305,
+      -54
+     ],
+     [
+      304.9,
+      -52.1
+     ],
+     [
+      302.4,
+      -45.7
+     ],
+     [
+      302.4,
+      -44.3
+     ],
+     [
+      305.8,
+      -40.8
+     ],
+     [
+      312.6,
+      -36.6
+     ],
+     [
+      312.6,
+      -35.3
+     ],
+     [
+      309.7,
+      -32.3
+     ],
+     [
+      302.9,
+      -28.1
+     ],
+     [
+      301.3,
+      -28.4
+     ],
+     [
+      297.2,
+      -32.2
+     ],
+     [
+      292.9,
+      -34.9
+     ],
+     [
+      290.3,
+      -34.7
+     ],
+     [
+      280.9,
+      -31.1
+     ],
+     [
+      277.1,
+      -30.9
+     ],
+     [
+      274.9,
+      -30.1
+     ],
+     [
+      270,
+      -30
+     ],
+     [
+      263.1,
+      -31.1
+     ],
+     [
+      259.3,
+      -32.3
+     ],
+     [
+      251.7,
+      -36.7
+     ],
+     [
+      247,
+      -38
+     ],
+     [
+      235.1,
+      -37.9
+     ],
+     [
+      222,
+      -32.2
+     ],
+     [
+      221.1,
+      -33.1
+     ],
+     [
+      220.1,
+      -37.1
+     ],
+     [
+      218.7,
+      -46.7
+     ],
+     [
+      216.7,
+      -48.7
+     ],
+     [
+      212.1,
+      -48.9
+     ],
+     [
+      209.8,
+      -47.2
+     ],
+     [
+      209,
+      -45
+     ],
+     [
+      209.1,
+      -40.1
+     ],
+     [
+      211,
+      -30
+     ],
+     [
+      210.6,
+      -26.4
+     ],
+     [
+      204.7,
+      -23.3
+     ],
+     [
+      196.4,
+      -21.6
+     ],
+     [
+      190.7,
+      -14.4
+     ],
+     [
+      182.8,
+      -18.6
+     ],
+     [
+      181.8,
+      -18.2
+     ],
+     [
+      165.6,
+      9.6
+     ],
+     [
+      154.1,
+      9.9
+     ],
+     [
+      149.3,
+      8.7
+     ],
+     [
+      142.3,
+      4.7
+     ],
+     [
+      134.8,
+      -2.8
+     ],
+     [
+      131.4,
+      -7.2
+     ],
+     [
+      133.9,
+      -12.1
+     ],
+     [
+      136.1,
+      -24.9
+     ],
+     [
+      140.5,
+      -38.6
+     ],
+     [
+      123.1,
+      -41.1
+     ],
+     [
+      118.4,
+      -42.4
+     ],
+     [
+      117.2,
+      -49
+     ],
+     [
+      118.4,
+      -52.6
+     ],
+     [
+      120,
+      -53
+     ],
+     [
+      124,
+      -52
+     ],
+     [
+      140,
+      -52
+     ],
+     [
+      143.1,
+      -51.1
+     ],
+     [
+      146.6,
+      -51.4
+     ],
+     [
+      149.7,
+      -55.3
+     ],
+     [
+      160.4,
+      -74.6
+     ],
+     [
+      163.3,
+      -76.7
+     ],
+     [
+      170.1,
+      -78.9
+     ],
+     [
+      176.9,
+      -79.1
+     ],
+     [
+      182.5,
+      -80.4
+     ],
+     [
+      181.1,
+      -84.1
+     ],
+     [
+      181.4,
+      -85.6
+     ],
+     [
+      187.3,
+      -88.7
+     ],
+     [
+      189.6,
+      -88.6
+     ],
+     [
+      191.4,
+      -85.5
+     ],
+     [
+      192.7,
+      -85.4
+     ],
+     [
+      211.3,
+      -99.7
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "The Great Hollow",
+   "vong": [
+    [
+     [
+      359.2,
+      -45.6
+     ],
+     [
+      361.2,
+      -44.2
+     ],
+     [
+      368.3,
+      -34.3
+     ],
+     [
+      377.8,
+      -24.8
+     ],
+     [
+      382.1,
+      -22.1
+     ],
+     [
+      389.2,
+      -20.4
+     ],
+     [
+      394.9,
+      -21.1
+     ],
+     [
+      406.1,
+      -24.9
+     ],
+     [
+      424,
+      -29
+     ],
+     [
+      425.7,
+      -28.7
+     ],
+     [
+      428.3,
+      -26.3
+     ],
+     [
+      433.7,
+      -23.7
+     ],
+     [
+      443.6,
+      -16.7
+     ],
+     [
+      441.7,
+      -9.3
+     ],
+     [
+      436.7,
+      4.7
+     ],
+     [
+      432.7,
+      13.7
+     ],
+     [
+      424.2,
+      30
+     ],
+     [
+      443.2,
+      44.8
+     ],
+     [
+      451.8,
+      53.2
+     ],
+     [
+      454.7,
+      55.3
+     ],
+     [
+      458.6,
+      59.8
+     ],
+     [
+      455.7,
+      67.4
+     ],
+     [
+      455.1,
+      66.9
+     ],
+     [
+      454.7,
+      62.6
+     ],
+     [
+      453.8,
+      62.8
+     ],
+     [
+      451.3,
+      66.3
+     ],
+     [
+      448.3,
+      72.3
+     ],
+     [
+      446.7,
+      80.7
+     ],
+     [
+      443.2,
+      88.2
+     ],
+     [
+      441.2,
+      89.6
+     ],
+     [
+      431.3,
+      85.5
+     ],
+     [
+      430.3,
+      86.4
+     ],
+     [
+      423.2,
+      102.2
+     ],
+     [
+      412.7,
+      109.6
+     ],
+     [
+      394.3,
+      100.7
+     ],
+     [
+      384.7,
+      94.3
+     ],
+     [
+      378.7,
+      91.3
+     ],
+     [
+      374,
+      91
+     ],
+     [
+      372.3,
+      91.3
+     ],
+     [
+      365.8,
+      94.8
+     ],
+     [
+      349.8,
+      110.7
+     ],
+     [
+      348.2,
+      111.6
+     ],
+     [
+      337.8,
+      104.2
+     ],
+     [
+      335.2,
+      100.8
+     ],
+     [
+      327.7,
+      93.4
+     ],
+     [
+      326.3,
+      93.4
+     ],
+     [
+      322.3,
+      95.3
+     ],
+     [
+      313,
+      100.8
+     ],
+     [
+      311.3,
+      99.7
+     ],
+     [
+      309.2,
+      96.8
+     ],
+     [
+      303.4,
+      90.8
+     ],
+     [
+      304.8,
+      88.8
+     ],
+     [
+      312.5,
+      83.2
+     ],
+     [
+      309.2,
+      78.8
+     ],
+     [
+      302.3,
+      71.7
+     ],
+     [
+      297.3,
+      62.7
+     ],
+     [
+      296.1,
+      58.9
+     ],
+     [
+      296.1,
+      56.1
+     ],
+     [
+      299.5,
+      49.3
+     ],
+     [
+      294.4,
+      45.6
+     ],
+     [
+      294,
+      44
+     ],
+     [
+      294.1,
+      28.1
+     ],
+     [
+      297.9,
+      13.9
+     ],
+     [
+      298.1,
+      9.1
+     ],
+     [
+      300.1,
+      -1.9
+     ],
+     [
+      303.3,
+      -9.7
+     ],
+     [
+      310.8,
+      -19
+     ],
+     [
+      309.7,
+      -20.7
+     ],
+     [
+      302.5,
+      -27.7
+     ],
+     [
+      314,
+      -35.8
+     ],
+     [
+      325.3,
+      -29.4
+     ],
+     [
+      326.7,
+      -29.4
+     ],
+     [
+      340.3,
+      -37.7
+     ],
+     [
+      354.7,
+      -42.3
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "North Spur",
+   "vong": [
+    [
+     [
+      372.3,
+      91.3
+     ],
+     [
+      378.7,
+      91.3
+     ],
+     [
+      384.7,
+      94.3
+     ],
+     [
+      394.3,
+      100.7
+     ],
+     [
+      411.7,
+      109.3
+     ],
+     [
+      412.6,
+      110.3
+     ],
+     [
+      412.1,
+      114.9
+     ],
+     [
+      413.9,
+      121.1
+     ],
+     [
+      413.5,
+      125.7
+     ],
+     [
+      416.7,
+      128.3
+     ],
+     [
+      419.4,
+      133.6
+     ],
+     [
+      427.7,
+      137.3
+     ],
+     [
+      437.3,
+      143.7
+     ],
+     [
+      450.7,
+      150.3
+     ],
+     [
+      457.2,
+      154.8
+     ],
+     [
+      460.2,
+      157.8
+     ],
+     [
+      462.7,
+      161.3
+     ],
+     [
+      465.9,
+      168.1
+     ],
+     [
+      465.9,
+      176.9
+     ],
+     [
+      462.7,
+      186.7
+     ],
+     [
+      458.7,
+      192.7
+     ],
+     [
+      456.2,
+      195.2
+     ],
+     [
+      448.7,
+      200.7
+     ],
+     [
+      444.7,
+      202.7
+     ],
+     [
+      440.9,
+      203.9
+     ],
+     [
+      433.1,
+      203.9
+     ],
+     [
+      428.8,
+      202.2
+     ],
+     [
+      424.8,
+      199.2
+     ],
+     [
+      419.2,
+      193.8
+     ],
+     [
+      415.7,
+      191.3
+     ],
+     [
+      409.7,
+      188.3
+     ],
+     [
+      397.3,
+      184.7
+     ],
+     [
+      383.7,
+      178.3
+     ],
+     [
+      376.3,
+      175.7
+     ],
+     [
+      373.8,
+      174.2
+     ],
+     [
+      370.8,
+      171.2
+     ],
+     [
+      369.1,
+      167.9
+     ],
+     [
+      367.9,
+      160.1
+     ],
+     [
+      365.7,
+      153.3
+     ],
+     [
+      361.3,
+      146.7
+     ],
+     [
+      358.3,
+      138.7
+     ],
+     [
+      355.7,
+      125.3
+     ],
+     [
+      349.2,
+      112
+     ],
+     [
+      350.3,
+      110.3
+     ],
+     [
+      365.8,
+      94.8
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "East Point",
+   "vong": [
+    [
+     [
+      456.3,
+      -17.7
+     ],
+     [
+      463.9,
+      -17.9
+     ],
+     [
+      465.4,
+      -16.4
+     ],
+     [
+      467,
+      -16
+     ],
+     [
+      477,
+      -18
+     ],
+     [
+      478.9,
+      -17.9
+     ],
+     [
+      479.9,
+      -16.9
+     ],
+     [
+      480,
+      55
+     ],
+     [
+      479.6,
+      56.6
+     ],
+     [
+      477.9,
+      57.9
+     ],
+     [
+      472,
+      59
+     ],
+     [
+      467.1,
+      58.9
+     ],
+     [
+      464.9,
+      58.1
+     ],
+     [
+      461,
+      59
+     ],
+     [
+      458.3,
+      58.7
+     ],
+     [
+      451.8,
+      53.2
+     ],
+     [
+      443.2,
+      44.8
+     ],
+     [
+      424.2,
+      30
+     ],
+     [
+      432.7,
+      13.7
+     ],
+     [
+      436.7,
+      4.7
+     ],
+     [
+      443.3,
+      -15.7
+     ],
+     [
+      445.1,
+      -16.9
+     ],
+     [
+      454,
+      -17
+     ]
+    ]
+   ]
+  },
+  {
+   "ten": "South Hook",
+   "vong": [
+    [
+     [
+      370.3,
+      -122.7
+     ],
+     [
+      380,
+      -123
+     ],
+     [
+      385.7,
+      -121.7
+     ],
+     [
+      391.7,
+      -118.7
+     ],
+     [
+      403.3,
+      -110.3
+     ],
+     [
+      407.3,
+      -108.3
+     ],
+     [
+      415.7,
+      -105.7
+     ],
+     [
+      436.7,
+      -95.7
+     ],
+     [
+      443.2,
+      -91.2
+     ],
+     [
+      446.2,
+      -88.2
+     ],
+     [
+      448.7,
+      -84.7
+     ],
+     [
+      450.9,
+      -78.9
+     ],
+     [
+      450.9,
+      -73.1
+     ],
+     [
+      446.7,
+      -60.3
+     ],
+     [
+      439.7,
+      -48.3
+     ],
+     [
+      436.2,
+      -43.8
+     ],
+     [
+      433,
+      -41.2
+     ],
+     [
+      423.7,
+      -45.7
+     ],
+     [
+      421.3,
+      -45.6
+     ],
+     [
+      420.3,
+      -44.7
+     ],
+     [
+      416.4,
+      -36.8
+     ],
+     [
+      417.3,
+      -35.3
+     ],
+     [
+      424.6,
+      -31.6
+     ],
+     [
+      425.5,
+      -29.4
+     ],
+     [
+      406.1,
+      -24.9
+     ],
+     [
+      394.9,
+      -21.1
+     ],
+     [
+      389.8,
+      -20.4
+     ],
+     [
+      385.1,
+      -21.1
+     ],
+     [
+      381.3,
+      -22.3
+     ],
+     [
+      377.3,
+      -25.3
+     ],
+     [
+      367.8,
+      -34.8
+     ],
+     [
+      360.4,
+      -45.3
+     ],
+     [
+      360.4,
+      -46.7
+     ],
+     [
+      365.3,
+      -55.7
+     ],
+     [
+      373.8,
+      -66
+     ],
+     [
+      373.2,
+      -67.2
+     ],
+     [
+      365.3,
+      -73.3
+     ],
+     [
+      360.3,
+      -79.3
+     ],
+     [
+      358.1,
+      -86.1
+     ],
+     [
+      357.9,
+      -93.9
+     ],
+     [
+      356.6,
+      -95.6
+     ],
+     [
+      353.4,
+      -96.4
+     ],
+     [
+      353.1,
+      -101.9
+     ],
+     [
+      354.4,
+      -104.6
+     ],
+     [
+      357.6,
+      -106.4
+     ],
+     [
+      359.3,
+      -111.7
+     ],
+     [
+      362.8,
+      -117.2
+     ],
+     [
+      367.3,
+      -121.7
+     ]
+    ]
+   ]
+  }
+ ],
+ "giaoDien": {
+  "khung-chinh": "ui/khung-chinh.webp",
+  "khung-phu": "ui/khung-phu.webp",
+  "khung-chinh-nho": "ui/khung-chinh-nho.webp",
+  "khung-phu-nho": "ui/khung-phu-nho.webp",
+  "nut-chinh-thuong": "ui/nut-chinh-thuong.webp",
+  "nut-chinh-tro": "ui/nut-chinh-tro.webp",
+  "nut-chinh-bam": "ui/nut-chinh-bam.webp",
+  "nut-chinh-khoa": "ui/nut-chinh-khoa.webp",
+  "nut-phu-thuong": "ui/nut-phu-thuong.webp",
+  "nut-phu-tro": "ui/nut-phu-tro.webp",
+  "nut-phu-bam": "ui/nut-phu-bam.webp",
+  "nut-phu-khoa": "ui/nut-phu-khoa.webp",
+  "focus": "ui/focus.webp",
+  "tab-thuong": "ui/tab-thuong.webp",
+  "tab-chon": "ui/tab-chon.webp",
+  "o-vat-pham-co": "ui/o-vat-pham-co.webp",
+  "o-vat-pham-chon": "ui/o-vat-pham-chon.webp",
+  "o-dung-cu-thuong": "ui/o-dung-cu-thuong.webp",
+  "o-dung-cu-cam": "ui/o-dung-cu-cam.webp",
+  "o-dung-cu-trong": "ui/o-dung-cu-trong.webp",
+  "cargo-vo": "ui/cargo-vo.webp",
+  "cargo-day": "ui/cargo-day.webp",
+  "cargo-qua-tai": "ui/cargo-qua-tai.webp",
+  "oxy-vo-du": "ui/oxy-vo-du.webp",
+  "oxy-khi-du": "ui/oxy-khi-du.webp",
+  "oxy-vo-thap": "ui/oxy-vo-thap.webp",
+  "oxy-khi-thap": "ui/oxy-khi-thap.webp",
+  "oxy-vo-nguy": "ui/oxy-vo-nguy.webp",
+  "oxy-khi-nguy": "ui/oxy-khi-nguy.webp",
+  "oxy-kinh": "ui/oxy-kinh.webp",
+  "phim-dai": "ui/phim-dai.webp",
+  "the-ten": "ui/the-ten.webp",
+  "huy-hieu-khoa": "ui/huy-hieu-khoa.webp",
+  "huy-hieu-canh-bao": "ui/huy-hieu-canh-bao.webp",
+  "huy-hieu-du": "ui/huy-hieu-du.webp",
+  "huy-hieu-thieu": "ui/huy-hieu-thieu.webp",
+  "huy-hieu-thieu-navy": "ui/huy-hieu-thieu-navy.webp",
+  "dong-thuong": "ui/dong-thuong.webp",
+  "dong-tro": "ui/dong-tro.webp",
+  "dong-chon": "ui/dong-chon.webp",
+  "dong-het": "ui/dong-het.webp",
+  "dau-chon": "ui/dau-chon.webp",
+  "the-lon-thuong": "ui/the-lon-thuong.webp",
+  "the-lon-tro": "ui/the-lon-tro.webp",
+  "the-lon-chon": "ui/the-lon-chon.webp",
+  "the-lon-khoa": "ui/the-lon-khoa.webp",
+  "khung-tranh": "ui/khung-tranh.webp",
+  "nut-tru-thuong": "ui/nut-tru-thuong.webp",
+  "nut-tru-tro": "ui/nut-tru-tro.webp",
+  "nut-tru-bam": "ui/nut-tru-bam.webp",
+  "nut-tru-khoa": "ui/nut-tru-khoa.webp",
+  "nut-cong-thuong": "ui/nut-cong-thuong.webp",
+  "nut-cong-tro": "ui/nut-cong-tro.webp",
+  "nut-cong-bam": "ui/nut-cong-bam.webp",
+  "nut-cong-khoa": "ui/nut-cong-khoa.webp",
+  "nut-trai-thuong": "ui/nut-trai-thuong.webp",
+  "nut-trai-tro": "ui/nut-trai-tro.webp",
+  "nut-phai-thuong": "ui/nut-phai-thuong.webp",
+  "nut-phai-tro": "ui/nut-phai-tro.webp",
+  "sao-rong": "ui/sao-rong.webp",
+  "sao-dac": "ui/sao-dac.webp",
+  "ghim": "ui/ghim.webp",
+  "nen-so": "ui/nen-so.webp",
+  "dai-canh-bao": "ui/dai-canh-bao.webp",
+  "nut-canh-bao-thuong": "ui/nut-canh-bao-thuong.webp",
+  "nut-canh-bao-tro": "ui/nut-canh-bao-tro.webp",
+  "nut-canh-bao-bam": "ui/nut-canh-bao-bam.webp",
+  "kien-nhan-vo": "ui/kien-nhan-vo.webp",
+  "kien-nhan-du": "ui/kien-nhan-du.webp",
+  "kien-nhan-thap": "ui/kien-nhan-thap.webp",
+  "kien-nhan-nguy": "ui/kien-nhan-nguy.webp",
+  "doc-vo": "ui/doc-vo.webp",
+  "doc-chat-thai": "ui/doc-chat-thai.webp",
+  "doc-nhiet": "ui/doc-nhiet.webp",
+  "doc-qua": "ui/doc-qua.webp",
+  "doc-nguong": "ui/doc-nguong.webp",
+  "dau:tram-hong": "ui/dau/tram-hong.webp",
+  "dau:tram-sua-duoc": "ui/dau/tram-sua-duoc.webp",
+  "dau:tram-khoa": "ui/dau/tram-khoa.webp",
+  "dau:tram-muc-tieu": "ui/dau/tram-muc-tieu.webp",
+  "dau:map-minh-viet": "ui/dau/map-minh-viet.webp",
+  "dau:map-minh-niamh": "ui/dau/map-minh-niamh.webp",
+  "dau:map-huong": "ui/dau/map-huong.webp",
+  "dau:map-nha": "ui/dau/map-nha.webp",
+  "dau:map-cua": "ui/dau/map-cua.webp",
+  "dau:map-beacon-bat": "ui/dau/map-beacon-bat.webp",
+  "dau:map-beacon-tat": "ui/dau/map-beacon-tat.webp",
+  "dau:map-ngach-1": "ui/dau/map-ngach-1.webp",
+  "dau:map-ngach-1-dong": "ui/dau/map-ngach-1-dong.webp",
+  "dau:map-ngach-2": "ui/dau/map-ngach-2.webp",
+  "dau:map-ngach-2-dong": "ui/dau/map-ngach-2-dong.webp",
+  "dau:map-ngach-3": "ui/dau/map-ngach-3.webp",
+  "dau:map-ngach-3-dong": "ui/dau/map-ngach-3-dong.webp",
+  "dau:map-ngach-4": "ui/dau/map-ngach-4.webp",
+  "dau:map-ngach-4-dong": "ui/dau/map-ngach-4-dong.webp",
+  "dau:map-ngach-5": "ui/dau/map-ngach-5.webp",
+  "dau:map-ngach-5-dong": "ui/dau/map-ngach-5-dong.webp",
+  "dau:map-ngach-6": "ui/dau/map-ngach-6.webp",
+  "dau:map-ngach-6-dong": "ui/dau/map-ngach-6-dong.webp",
+  "dau:map-ngach-7": "ui/dau/map-ngach-7.webp",
+  "dau:map-ngach-7-dong": "ui/dau/map-ngach-7-dong.webp",
+  "dau:map-ngach-8": "ui/dau/map-ngach-8.webp",
+  "dau:map-ngach-8-dong": "ui/dau/map-ngach-8-dong.webp",
+  "dau:map-ngach-9": "ui/dau/map-ngach-9.webp",
+  "dau:map-ngach-9-dong": "ui/dau/map-ngach-9-dong.webp",
+  "dau:map-ngach-10": "ui/dau/map-ngach-10.webp",
+  "dau:map-ngach-10-dong": "ui/dau/map-ngach-10-dong.webp",
+  "dau:suong-nen": "ui/dau/suong-nen.webp",
+  "dau:suong-cum": "ui/dau/suong-cum.webp",
+  "dau:suong-mep": "ui/dau/suong-mep.webp"
+ }
 }

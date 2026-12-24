@@ -145,7 +145,7 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 
 | Thứ | Hình và cỡ | Màu | Va chạm |
 |---|---|---|---|
-| Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm | Trắng `#FFFFFF` | Có |
+| Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm khi đang dùng trang bị | Trắng `#FFFFFF` | Có |
 | Vật cản `Kind: Wreck` | Hộp theo `Size`, `RotationDeg`, cao `Height` | Xám `#8A8A9A` | Rắn |
 | Vật cản `Kind: Asteroid` | Trụ theo `Radius`, cao `Height`. Vài khối là hộp | Nâu xám `#96877A` | Rắn |
 | Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 14 đến 47 | Xanh xám `#4A5A6A` | Rắn |
@@ -158,7 +158,7 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 | H01 Mảnh trôi | Tròn bán kính 1 u | Cam `#FF8C28` | Trigger |
 | H02 Cáp chập | Dải rộng 0,5 u từ `Start` tới `End` | Vàng chanh `#FFE65A` | Trigger khi phóng |
 | H03 Ống xì | Dải 12 x 3 u từ `Start` tới `End` | Xanh lơ `#3C96B4`, trong 50% | Trigger khi thổi |
-| Recall Beacon | Cột bán kính 0,4 u, cao 2 u | Xanh lam `#50DCFF` | Không |
+| Recall Beacon | Cột bán kính 0,4 u, cao 1,6 u | Xanh lam `#50DCFF` | Không |
 | Oxygen Cache | Trụ bán kính 0,4 u | Xanh lá `#5AE68C` | Không |
 | Cửa vào Cinder | Dải 4 x 0,6 u sát cạnh nam vỏ xác, tại `[100, 56]`. Chỉ để nhìn, vùng bấm ở mục 6.3 | Tím `#B478FF` | Trigger |
 | Cửa D1, D2, D3 | Hộp theo `Collider` | Tím, mở rồi thì mất | Rắn khi đóng |
@@ -181,8 +181,8 @@ Số lấy ở bảng `CreatureToken`. Tầm phát hiện chỉ vẽ thành vòn
 | Phím | Việc |
 |---|---|
 | WASD | Bay theo màn hình. W là `(0.707, 0.707)`, S `(-0.707, -0.707)`, D `(0.707, -0.707)`, A `(-0.707, 0.707)` theo (x, z) |
-| Chuột | Hướng ngắm, độc lập với hướng bay |
-| Shift | Dash theo hướng bay, đứng yên thì theo hướng ngắm |
+| Chuột | Hướng ngắm, độc lập với hướng bay. Thân nhân vật quay theo hướng bay, chỉ quay về con trỏ khi đang dùng trang bị và 0,4 giây sau đó |
+| Shift | Dash theo hướng bay, đứng yên thì theo hướng thân đang quay |
 | Space | Phanh |
 | E | Tương tác: lấy node, mở Oxygen Cache, vào Cinder, xác nhận về trạm |
 | F (giữ) | Dùng Recall Beacon |
@@ -685,21 +685,64 @@ Bay bằng phím từ cửa khí tới sát Rạn vụn (`test/bay-het-map.test.
 - Không va chạm, không tên, không lên bản đồ. Khi mốc ở giữa màn thì nằm đúng tọa độ của nó, lệch dần theo Parallax của L2.
 - Cổng K13 mô phỏng đường bay trên 24 map và đo quãng không có gì trong khung hình. Thứ đáng nhìn, tính cả mốc nhìn lộ ra ít nhất nửa hình trong khung: P90 5,0 giây, phải không quá 8. Thứ đáng dừng (node, Driftlife, hazard, cụm mốc, Beacon): P90 9,2 giây, chỉ ghi số.
 
-### 8.4 Map có hình dáng, chặng 1
+### 8.4 Map có hình dáng
 
-Từ 2026-12-24 bản web bay trên map dáng A (`map.md` 2.14, 3.11), nạp thẳng map ví dụ. Mục 8 tới 8.3 ở trên là map chữ nhật, giữ lại cho phần ghép theo seed ở chặng 2.
+Từ 2026-12-24 bản web bay trên map dáng A (`map.md` 2.14, 3.11). Mục 8 tới 8.3 ở trên là map chữ nhật, web không dùng nữa.
 
-File `map-dang-a.json` sinh bằng `node tools/dung-map-dang-a.mjs`, gồm viền, khoảng đặc, khu, tên vùng, mười ngách, lòng Bụng Tàu, vật cố định và phần nội dung ví dụ (`Example`). Ba thứ thêm so với hình của gd-world:
+File `map-dang-a.json` sinh bằng `node tools/dung-map-dang-a.mjs`, gồm viền, khoảng đặc, khu, tên vùng, mười ngách, lòng Bụng Tàu, vật cố định, lối phải để trống và map ví dụ (`Example`). Map ví dụ cũng là map dự phòng. Các thứ thêm so với hình của gd-world:
 
 | Thêm | Vì sao |
 |---|---|
 | Khối chèn dọc bốn khoảng đặc | Các khối bờ trong hình còn hở, người chơi chui được vào trong |
 | Đá chắn trên đường cách đều giữa hai nhánh gần nhau | Không có thì bay vòng ngoài viền, lách tắt tới 173 u ở ngách 9 |
+| Khối nối sau lưng Khoang Kẹt | Chỗ đó hở 3,5 u thông sang khu Gần, trong khi ngách này là ngõ cụt |
 | Thân Sống Tàu xẻ thành lát dày 2 u | Để khoét được lòng mà va chạm vẫn là hộp |
+| `Neck` của từng ngách | Chỗ hẹp nhất của cổ ngách và dãy vật bịt khi ngách đóng |
 
-Đo trên lưới 0,5 u: không lọt vào khoảng đặc, mọi ngách có lối rộng 3 u, chỗ xa nhất cách cửa khí 572 u. Bay ra ngoài viền lách tắt được nhiều nhất 23 u, cổng chặn ở 25 u.
+**Ghép theo seed** (`src/map/ghep-dang.mjs`, PROPOSED). Cùng seed, cùng pha thì ra cùng map. Mỗi lần thử:
 
-Số tạm của chặng 1: 39 nhóm Driftlife rải vào chỗ trống theo số nhóm mỗi khu của map cũ, vì map ví dụ chưa có. Cả mười ngách đều mở. Chưa có mốc nhìn.
+1. Chọn 7 ngách mở: Bụng Tàu, 1 ở Gần, 2 ở Giữa, 3 ở Xa. Ngách đóng thì đặt dãy vật bịt ở cổ, kéo ra hết dải bay tự do hai bên.
+2. Mỗi ô ghép bốc một chunk theo `ZoneTypeWeights`, đặt nghiêng 8 đến 24 độ sang trái hoặc phải. Hai ô kề nhau không cùng gốc.
+3. Vật cản nào chạm vùng phải để trống, đè lên cụm mốc, hay để khe dưới 3 u với vật khác thì bỏ. Vùng để trống: hai đường chính và bốn hẻm rộng 5,5 u, lối 4 u tới từng ngách và từng vùng, 20 u quanh cửa khí, khoảng thoáng trước Cinder, miệng và phòng ngách.
+4. Thêm cụm đá lẻ: 1 ở Gần, 5 ở Giữa, 40 ở Xa.
+5. Loang trên lưới 1 u với người bán kính 1,5 u. Ngách nào đang mở mà không tới được thì thử lại, tối đa 20 lần, hết thì dùng map ví dụ.
+6. Đặt Beacon, hazard, Oxygen Cache, tài nguyên, Driftlife, mốc nhìn. Marker lấy từ chunk, ô dựng tay dùng các điểm trống của ô. Chỉ dùng điểm tới được. Thưởng trong ngách trừ vào phần của khu. Hazard chặn mất lối thì bỏ.
+
+Không dùng luật khớp cổng: chunk đã nằm nghiêng nên cổng không còn thẳng nhau, phép loang ở bước 5 thay cho nó.
+
+Đo bằng `node tools/kiem-map-dang-a.mjs`, 500 seed: không seed nào phải dùng map dự phòng, đạt ngay lần thử đầu.
+
+| Khu | Node, hệ số 0,3 | Node, hệ số 0,5 đang dùng | Kg ở 0,5 | Nhóm Driftlife ở 0,5 | Đá mỗi 1000 u2 |
+|---|---|---|---|---|---|
+| Gần, không tính Ember Mooring | 14,1 | 19,8 | 37 | 6,5 | 1,1 |
+| Giữa | 29,4 | 41,7 | 77 | 13,9 | 0,5 |
+| Xa | 73,9 | 73,7 | 140 | 26,2 | 4,4 |
+
+| Quãng bay trống, 60 map | Hệ số 0,3 | Hệ số 0,5 |
+|---|---|---|
+| "Đáng dừng", P90 cả map | 11,8 giây | 9,8 giây |
+| "Đáng dừng", P90 Gần, Giữa, Xa | 11,8, 13,6, 5,5 | 10,8, 9,7, 5,1 |
+| "Đáng nhìn", P90 cả map, tối đa 8 | 7,3 giây | 7,0 giây |
+
+Bay ra ngoài viền thì tới ngách, vùng hay cụm mốc nhanh hơn được nhiều nhất khoảng 35 u, do cắt góc mũi đất trong dải bay tự do. Cổng chặn ở 40 u.
+
+Công tắc "Camera lùi ở Vực Trống" nằm trong F8, mặc định tắt: trong 40 u quanh giữa vùng thì khung lớn thêm 2, ra tới 75 u thì về cỡ thường.
+
+**Số đang thử sau khi Lead bay lần đầu** (PROPOSED, `DECISIONS.md` 2026-12-24). Các mục 2, 4 và 5.1 ở trên cùng GDD vẫn ghi số cũ, đợi Lead chốt rồi sửa một lượt.
+
+| Thứ | Trước | Đang thử |
+|---|---|---|
+| `Camera.Size` | 5 | 6,5 |
+| `CalmWidth`, bay tự do ngoài viền | 8 u | 4 u |
+| `PushSpeed` | 12 u/s | 18 u/s, đi ngoài trần `ExternalForceSpeedCap` |
+| `RampTime` | 0,5 giây | 0,3 giây |
+| `TargetDepth`, `ReleaseDepth` | 3 và 2 u | 8 và 6 u, trôi thêm khoảng 2 u khi dòng tắt |
+
+Đích sâu hơn thì có thể nằm sau một khối. Người chơi đã qua viền cuốn mà gần như không nhích quá 0,2 giây thì dòng nhả. Trong hẻm hay ngách hẹp, qua đường giữa lối là dừng. Đo ở 41 điểm khắp viền: ra xa nhất 4,3 u, bị đưa vào tới 4,3 u bên trong viền, mất 0,8 giây. Hai bảng quãng trống và lách tắt ở trên đo ở số cũ. Đo lại ở khung 6,5, 40 map: "đáng dừng" P90 8,1 giây, "đáng nhìn" P90 5,4 giây.
+
+Đứng yên ngoài không gian thì nhân vật thả lơ lửng: dập dềnh 0,08 u mỗi 3 giây, nghiêng 4 độ lệch nhịp, tay dang, chân co lệch nhau, 2 đến 4 giây vòi đẩy xì nhẹ một lần. Thả phím thì còn ngả theo đà rồi mới về thế này. Bụi và sao trôi rất chậm. Bật Giảm chuyển động thì giữ thế mà không động.
+
+**Chế độ thử:** Bay thử, F1 tới F9 và hộp tin cập nhật chỉ hiện khi địa chỉ có `?dev=1` hoặc sau khi bấm Ctrl + Alt + D. Máy nhớ lựa chọn này.
 
 ## 9. Định dạng JSON
 

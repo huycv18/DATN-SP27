@@ -211,6 +211,31 @@ Lead: "Cứ dựng trên web đi, sau tôi sẽ gen ảnh và thử nhìn". Dev 
 
 Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `CinderWall`, `CinderProp` là khối, `LM-AIRLOCK` là sàn bến. `state`: Cache dùng `used`, node đã lấy dùng `done`, Beacon đã biết dùng `on`. `sky`: 1 px file là 1 px màn, bỏ qua `pxPerU`. H02, H03: texture nằm dưới, hình trạng thái vẫn vẽ đè.
 
+**Chỉ dẫn người mới (2026-12-24, `demo-d4.md`).** Chữ ở `src/data/chi-dan.mjs`, bước và điều kiện ở `src/tools/chi-dan.mjs` (hàm thuần, đọc ctx), thanh chữ và vòng sáng ở `src/ui/chi-dan.mjs`. Bước đã học lưu ở `ctx.game.flags.daHoc`. Tắt ở Cài đặt, mục Gợi ý cho người mới. Chuyến đầu của mọi lượt chơi mới dùng `SEED_DAU` (`src/game/index.mjs`), đổi bộ ghép map thì chạy `tools/do-seed-dau.mjs` để dò lại.
+
+**Hình Demo web (2026-12-24).** Art khai ở `anh/khai-bao-D1.json` và `anh/tam-concept/<nhóm>/khai-bao-<nhóm>.json`. `tools/gop-anh.mjs` gộp thành `anh/bang-anh.json`, đừng sửa tay file này. Khóa thêm cho map có hình dáng:
+
+| Khóa | Dùng cho |
+|---|---|
+| `keel`, `cluster`, `bank`, `rim`, `plug` | Nhóm vật của gd-world: The Keel, cụm mốc, bờ đặc, đá viền, vật bịt ngách. Tìm sau mã riêng, trước `Wreck` và `Asteroid` |
+| `keel:floor`, `keel:roof` | Sàn lòng tàu và nóc che, loại `floor`. Nóc mờ đi khi người ở trong |
+| `roof:decal` | Chi tiết dán trên nóc thân tàu, loại `floor`, rải theo băm mã khối |
+| `corridor:buoy`, `pocket:NG-1` tới `NG-10` | Phao hai mép hành lang, dấu hiệu cạnh miệng ngách đang mở |
+| `H02:end`, `H03:0` tới `H03:315` | Hai đầu cáp, miệng ống theo hướng thổi, bước 45 độ |
+| `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
+| `L2:outer_belt_near`, `_mid`, `_far` | Bộ nền của từng khu, L3 và L0 dùng chung. Hình có `asIs` không qua bộ lọc màu của lớp |
+| Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
+| `room:C1` tới `room:C7`, loại `room` | Ảnh nền và lớp che của phòng Cinder. `at` là điểm trên map, `anchor` là px của điểm đó, `foot` và `h` để xếp trước sau, `shared` và `show` chọn bản vách chung, `door` là cánh cửa lúc đóng. Luật ở `src/render/phong.mjs` |
+| `BS-1`, `BS-1:NEO-N`, `-S`, `-E`, `CINDER:CORE` | Scrapmaw theo pha, neo còn, rạn, vỡ, lõi phòng. Có hình `BS-1` thì bỏ nứt, cáp, vỏ lõi vẽ bằng khối |
+| `PORT-*` | Màn cảng: máy, quầy, ô cất, làm mát, khay, tàu (`doc` là nằm dọc), khung dock (`len`, `phai`, `phai_truoc`, `xuong`), sàn, vách |
+| `pictures` (ngoài `images`) | Tranh khoang `KH05:broken`, chân dung `ingrid:vui`, tranh `tram:hong`, `tram:da-sua`, `map:nen`, cho các màn giao diện |
+| `khoang` (ngoài `images`) | Vùng bấm của từng khoang trên tranh trạm, px của khung 1920 x 1080 |
+| `icons` (ngoài `images`) | Icon theo mã món, nạp ở `src/ui/hinh-vat.mjs`. Màn tra theo tên hiển thị, đồ rơi và thẻ đơn ở cảng tra theo mã |
+| `hold:TOL-601` tới `hold:TOL-606` | Dụng cụ trên tay, hình gốc quay sang trái. Tia, tia lửa, mảnh văng ở `src/render/dung-cu.mjs` |
+| Driftlife, `state` `attack`, `attack2` | Chỉ hiện lúc báo trước. `attack2` là đòn vùng (Arc Eel phóng điện), chưa có hình thì dùng `alert` |
+
+`formula` trong bảng lấy từ `anh/cong-thuc-than.json`. Có `formula.hull` thì hộp loại `Wreck`, `cluster`, `bank`, `keel` vẽ thành thân tàu vỡ (`src/render/than.mjs`): gờ vát, viền mực, đường ghép tấm, đầu gãy. Vật va chạm vẫn là hộp cũ. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.
+
 Driftlife lúc chơi (Dev 1, 2026-12-23), chỉ nhận `sprite`:
 
 | Khóa | Dùng cho |
@@ -329,6 +354,7 @@ Lead: "Duyệt, thử ngay". Luật và số: `../briefs/dot18-ria-map-mo.md` v�
 - `tools/dung-map-dang-a.mjs` đọc hình của gd-world (`ban-giao/art/map-dang-a.json`, `sim/dang-a.json`) rồi sinh `ban-giao/greybox-web/map-dang-a.json`. Nó khoét Bụng Tàu, chèn khối cho bờ đặc kín, đặt đá chắn giữa hai nhánh gần nhau, rồi đo. Nguồn đổi thì chạy lại, không sửa tay file sinh ra.
 - Web nạp file đó vào `ctx.data.MapShape`. Có `MapShape` thì `src/map/dang.mjs` dựng map, không có thì vẫn là map chữ nhật (bản đóng băng trong test).
 - `map.rim.vien` là đường gấp khúc của vùng gốc. Khi có nó, `base` và `edge` chỉ còn là khung bao. Cần biết trong hay ngoài, cách viền bao xa thì gọi `veGoc`, `veVien`, `sauTrongGoc` ở `ria.mjs`, đừng so với `base` hay `edge`.
+- Bay thử mặc định và map dự phòng là map ví dụ. `map:request { layout: 'seed', seed }` ghép bằng `src/map/ghep-dang.mjs`, luật ở `mo-ta-greybox-web.md` mục 8.4, cổng là `tools/kiem-map-dang-a.mjs`.
 - Khu tại một điểm: `khuTai(map, x, z)` ở `vien.mjs`, dùng chung cho cả ba loại map.
 - Phím F4 không đổi rìa được trên map này, vì không có bản rìa tường.
 
@@ -396,3 +422,16 @@ Lead xem ba hình thử: "Được, xác tàu vỡ hơn". Dev 1 làm cùng mục
 - Ô là một lần lặp của texture (4 u) sau khi đã lệch theo mã khối. Chọn bằng hash của mã khối, mặt và số thứ tự ô, nên lần nào cũng ra như nhau. Mặt gắn theo khối, không theo màn, để xoay camera không đổi hình.
 - Tô cả mặt bằng a trước, rồi tô đè riêng các ô b, c đã cắt theo mặt, phủ tối một lần sau cùng. Làm vậy thì không hở khe giữa các ô.
 - Đo thời gian vẽ trước và sau.
+
+## Khựng lúc vào chuyến (đo 2026-12-24)
+
+Bấm "Sẵn sàng" xong máy tính khoảng 1 giây rồi mới vào bãi vỡ, lần đầu sau khi mở trang khoảng 1,4 giây. Lúc đó khung `che` của `ui/lop.mjs` hiện "Đang mở cửa khí", mô phỏng dừng và bấm lặp không có tác dụng.
+
+| Phần | ms |
+|---|---|
+| Dựng map theo seed (`xuatPhat`) | 350 tới 400 |
+| Khung đầu: rải lớp sâu (`mapCache` trong `render.mjs`) | 275 tới 460 |
+| Khung đầu: hình vật rắn (`sceneItems`) | 135 tới 180 |
+| Khung đầu: nướng ảnh lớp sâu (`visiblePieces`) | 70 tới 250 |
+
+Khung che chỉ giấu thời gian chờ, chưa rút ngắn. Ra khỏi Cinder còn 36 ms (trước 440) vì `render.mjs` nhớ đồ vẽ theo từng map.

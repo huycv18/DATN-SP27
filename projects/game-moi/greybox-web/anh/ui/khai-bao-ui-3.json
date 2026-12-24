@@ -1,0 +1,911 @@
+{
+ "ghiChu": "px ở 1080p. slice: trên, phải, dưới, trái. outset: phần hình tràn ra ngoài hộp nội dung. hop: cỡ hộp nội dung. chu: màu chữ. dich: dời cả hộp hoặc chữ (x, y). kem: hình đặt chồng. CSS: border-image-repeat round, có fill",
+ "images": {
+  "dong-thuong": {
+   "file": "ui/dong-thuong.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 4,
+   "min": [
+    96,
+    60
+   ],
+   "nen": "chỉ đặt trên khung navy",
+   "chu": "#EAF1FF"
+  },
+  "dong-tro": {
+   "file": "ui/dong-tro.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 4,
+   "min": [
+    96,
+    60
+   ],
+   "nen": "chỉ đặt trên khung navy",
+   "chu": "#EAF1FF"
+  },
+  "dong-chon": {
+   "file": "ui/dong-chon.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 4,
+   "min": [
+    96,
+    60
+   ],
+   "nen": "chỉ đặt trên khung navy",
+   "chu": "#1D2045",
+   "kem": "dau-chon",
+   "neoKem": "giữa cạnh trái, lùi ra ngoài 9 px"
+  },
+  "dong-khoa": {
+   "file": "ui/dong-khoa.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 4,
+   "min": [
+    96,
+    60
+   ],
+   "nen": "chỉ đặt trên khung navy",
+   "chu": "#EAF1FF",
+   "kem": "huy-hieu-khoa"
+  },
+  "dong-het": {
+   "file": "ui/dong-het.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 4,
+   "min": [
+    96,
+    60
+   ],
+   "nen": "chỉ đặt trên khung navy",
+   "chu": "#EAF1FF"
+  },
+  "dau-chon": {
+   "file": "ui/dau-chon.webp",
+   "w": 24,
+   "h": 30,
+   "hop": [
+    24,
+    30
+   ]
+  },
+  "the-vat-thuong": {
+   "file": "ui/the-vat-thuong.webp",
+   "w": 170,
+   "h": 190,
+   "outset": 10,
+   "hop": [
+    150,
+    170
+   ],
+   "icon": [
+    27,
+    16,
+    96,
+    96
+   ],
+   "day": [
+    12,
+    130,
+    126,
+    32
+   ],
+   "chu": "#EAF1FF"
+  },
+  "the-vat-tro": {
+   "file": "ui/the-vat-tro.webp",
+   "w": 170,
+   "h": 190,
+   "outset": 10,
+   "hop": [
+    150,
+    170
+   ],
+   "icon": [
+    27,
+    16,
+    96,
+    96
+   ],
+   "day": [
+    12,
+    130,
+    126,
+    32
+   ],
+   "chu": "#EAF1FF"
+  },
+  "the-vat-chon": {
+   "file": "ui/the-vat-chon.webp",
+   "w": 170,
+   "h": 190,
+   "outset": 10,
+   "hop": [
+    150,
+    170
+   ],
+   "icon": [
+    27,
+    16,
+    96,
+    96
+   ],
+   "day": [
+    12,
+    130,
+    126,
+    32
+   ],
+   "chu": "#1D2045",
+   "kem": "dau-chon",
+   "neoKem": "giữa cạnh trái, lùi ra ngoài 9 px"
+  },
+  "the-vat-khoa": {
+   "file": "ui/the-vat-khoa.webp",
+   "w": 170,
+   "h": 190,
+   "outset": 10,
+   "hop": [
+    150,
+    170
+   ],
+   "icon": [
+    27,
+    16,
+    96,
+    96
+   ],
+   "day": [
+    12,
+    130,
+    126,
+    32
+   ],
+   "chu": "#EAF1FF",
+   "kem": "huy-hieu-khoa"
+  },
+  "the-lon-thuong": {
+   "file": "ui/the-lon-thuong.webp",
+   "w": 248,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 10,
+   "min": [
+    160,
+    160
+   ],
+   "tranh": [
+    14,
+    14,
+    392,
+    292
+   ],
+   "chuO": [
+    24,
+    322,
+    372,
+    176
+   ],
+   "chu": "#EAF1FF"
+  },
+  "the-lon-tro": {
+   "file": "ui/the-lon-tro.webp",
+   "w": 248,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 10,
+   "min": [
+    160,
+    160
+   ],
+   "tranh": [
+    14,
+    14,
+    392,
+    292
+   ],
+   "chuO": [
+    24,
+    322,
+    372,
+    176
+   ],
+   "chu": "#EAF1FF"
+  },
+  "the-lon-chon": {
+   "file": "ui/the-lon-chon.webp",
+   "w": 248,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 10,
+   "min": [
+    160,
+    160
+   ],
+   "tranh": [
+    14,
+    14,
+    392,
+    292
+   ],
+   "chuO": [
+    24,
+    322,
+    372,
+    176
+   ],
+   "chu": "#1D2045",
+   "kem": "dau-chon",
+   "neoKem": "giữa cạnh trái, lùi ra ngoài 9 px"
+  },
+  "the-lon-khoa": {
+   "file": "ui/the-lon-khoa.webp",
+   "w": 248,
+   "h": 120,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 10,
+   "min": [
+    160,
+    160
+   ],
+   "tranh": [
+    14,
+    14,
+    392,
+    292
+   ],
+   "chuO": [
+    24,
+    322,
+    372,
+    176
+   ],
+   "chu": "#EAF1FF",
+   "kem": "huy-hieu-khoa"
+  },
+  "khung-tranh": {
+   "file": "ui/khung-tranh.webp",
+   "w": 136,
+   "h": 136,
+   "slice": [
+    36,
+    36,
+    36,
+    36
+   ],
+   "outset": 6,
+   "min": [
+    120,
+    120
+   ]
+  },
+  "gach-mat": {
+   "file": "ui/gach-mat.webp",
+   "w": 150,
+   "h": 170,
+   "hop": [
+    150,
+    170
+   ],
+   "kem": "huy-hieu-thieu-navy"
+  },
+  "nut-tru-thuong": {
+   "file": "ui/nut-tru-thuong.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-tru-tro": {
+   "file": "ui/nut-tru-tro.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    -4
+   ]
+  },
+  "nut-tru-bam": {
+   "file": "ui/nut-tru-bam.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-tru-khoa": {
+   "file": "ui/nut-tru-khoa.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-cong-thuong": {
+   "file": "ui/nut-cong-thuong.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-cong-tro": {
+   "file": "ui/nut-cong-tro.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    -4
+   ]
+  },
+  "nut-cong-bam": {
+   "file": "ui/nut-cong-bam.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-cong-khoa": {
+   "file": "ui/nut-cong-khoa.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-trai-thuong": {
+   "file": "ui/nut-trai-thuong.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-trai-tro": {
+   "file": "ui/nut-trai-tro.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    -4
+   ]
+  },
+  "nut-trai-bam": {
+   "file": "ui/nut-trai-bam.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-trai-khoa": {
+   "file": "ui/nut-trai-khoa.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-phai-thuong": {
+   "file": "ui/nut-phai-thuong.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-phai-tro": {
+   "file": "ui/nut-phai-tro.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    -4
+   ]
+  },
+  "nut-phai-bam": {
+   "file": "ui/nut-phai-bam.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "nut-phai-khoa": {
+   "file": "ui/nut-phai-khoa.webp",
+   "w": 76,
+   "h": 76,
+   "outset": 10,
+   "hop": [
+    56,
+    56
+   ],
+   "dich": [
+    0,
+    0
+   ]
+  },
+  "cap-rong": {
+   "file": "ui/cap-rong.webp",
+   "w": 28,
+   "h": 28,
+   "hop": [
+    28,
+    28
+   ]
+  },
+  "cap-dac": {
+   "file": "ui/cap-dac.webp",
+   "w": 28,
+   "h": 28,
+   "hop": [
+    28,
+    28
+   ]
+  },
+  "sao-rong": {
+   "file": "ui/sao-rong.webp",
+   "w": 28,
+   "h": 28,
+   "hop": [
+    28,
+    28
+   ]
+  },
+  "sao-dac": {
+   "file": "ui/sao-dac.webp",
+   "w": 28,
+   "h": 28,
+   "hop": [
+    28,
+    28
+   ]
+  },
+  "ghim": {
+   "file": "ui/ghim.webp",
+   "w": 32,
+   "h": 32,
+   "hop": [
+    32,
+    32
+   ],
+   "dung": "món đang cần cho mục tiêu, món tiến trình"
+  },
+  "mui-ten-so": {
+   "file": "ui/mui-ten-so.webp",
+   "w": 72,
+   "h": 40,
+   "hop": [
+    72,
+    40
+   ],
+   "dung": "từ số trước sang số sau"
+  },
+  "nen-so": {
+   "file": "ui/nen-so.webp",
+   "w": 72,
+   "h": 72,
+   "slice": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "outset": 16,
+   "min": [
+    48,
+    48
+   ],
+   "dung": "sau số Oxy và Cargo. Một miếng cho cả cụm: x 184 đến 440, y 866 đến 1030, vẽ trước cột Oxy"
+  },
+  "dai-canh-bao": {
+   "file": "ui/dai-canh-bao.webp",
+   "w": 232,
+   "h": 68,
+   "slice": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "outset": 6,
+   "min": [
+    160,
+    56
+   ],
+   "kem": "huy-hieu-canh-bao",
+   "chu": "#EAF1FF",
+   "lat": "ngang"
+  },
+  "khung-canh-bao": {
+   "file": "ui/khung-canh-bao.webp",
+   "w": 216,
+   "h": 216,
+   "slice": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "outset": 6,
+   "min": [
+    150,
+    150
+   ],
+   "chu": "#EAF1FF"
+  },
+  "nut-canh-bao-thuong": {
+   "file": "ui/nut-canh-bao-thuong.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 10,
+   "min": [
+    96,
+    48
+   ],
+   "chu": "#1D2045",
+   "dich": [
+    0,
+    0
+   ],
+   "khoa": "nut-phu-khoa"
+  },
+  "nut-canh-bao-tro": {
+   "file": "ui/nut-canh-bao-tro.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 10,
+   "min": [
+    96,
+    48
+   ],
+   "chu": "#1D2045",
+   "dich": [
+    0,
+    -4
+   ],
+   "khoa": "nut-phu-khoa"
+  },
+  "nut-canh-bao-bam": {
+   "file": "ui/nut-canh-bao-bam.webp",
+   "w": 240,
+   "h": 80,
+   "slice": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "outset": 10,
+   "min": [
+    96,
+    48
+   ],
+   "chu": "#1D2045",
+   "dich": [
+    0,
+    3
+   ],
+   "khoa": "nut-phu-khoa"
+  },
+  "cuon-ranh": {
+   "file": "ui/cuon-ranh.webp",
+   "w": 24,
+   "h": 96,
+   "slice": [
+    16,
+    8,
+    16,
+    8
+   ],
+   "outset": 4,
+   "min": [
+    16,
+    40
+   ],
+   "lat": "dọc"
+  },
+  "cuon-tay": {
+   "file": "ui/cuon-tay.webp",
+   "w": 24,
+   "h": 96,
+   "slice": [
+    16,
+    8,
+    16,
+    8
+   ],
+   "outset": 4,
+   "min": [
+    16,
+    48
+   ],
+   "lat": "dọc"
+  },
+  "kien-nhan-vo": {
+   "file": "ui/kien-nhan-vo.webp",
+   "w": 92,
+   "h": 30,
+   "slice": [
+    15,
+    14,
+    15,
+    14
+   ],
+   "outset": 4,
+   "min": [
+    72,
+    22
+   ],
+   "long": 4,
+   "lat": "ngang"
+  },
+  "kien-nhan-du": {
+   "file": "ui/kien-nhan-du.webp",
+   "w": 64,
+   "h": 14,
+   "w1": [
+    64,
+    14
+   ],
+   "lat": "ngang, repeat-x, cắt theo bội 16 px",
+   "khi": "trên 50% (mốc do gd-quan quyết)"
+  },
+  "kien-nhan-thap": {
+   "file": "ui/kien-nhan-thap.webp",
+   "w": 64,
+   "h": 14,
+   "w1": [
+    64,
+    14
+   ],
+   "lat": "ngang, repeat-x, cắt theo bội 16 px",
+   "khi": "50% trở xuống (mốc do gd-quan quyết)"
+  },
+  "kien-nhan-nguy": {
+   "file": "ui/kien-nhan-nguy.webp",
+   "w": 64,
+   "h": 14,
+   "w1": [
+    64,
+    14
+   ],
+   "lat": "ngang, repeat-x, cắt theo bội 16 px",
+   "khi": "25% trở xuống, thêm huy-hieu-canh-bao (mốc do gd-quan quyết)",
+   "kem": "huy-hieu-canh-bao"
+  },
+  "doc-vo": {
+   "file": "ui/doc-vo.webp",
+   "w": 48,
+   "h": 96,
+   "slice": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "outset": 4,
+   "min": [
+    40,
+    80
+   ],
+   "long": 5,
+   "lat": "dọc"
+  },
+  "doc-chat-thai": {
+   "file": "ui/doc-chat-thai.webp",
+   "w": 30,
+   "h": 64,
+   "h1": [
+    30,
+    64
+   ],
+   "lat": "dọc, repeat-y, cắt từ dưới lên",
+   "khi": "dưới ngưỡng"
+  },
+  "doc-nhiet": {
+   "file": "ui/doc-nhiet.webp",
+   "w": 30,
+   "h": 64,
+   "h1": [
+    30,
+    64
+   ],
+   "lat": "dọc, repeat-y, cắt từ dưới lên",
+   "khi": "dưới ngưỡng"
+  },
+  "doc-qua": {
+   "file": "ui/doc-qua.webp",
+   "w": 30,
+   "h": 64,
+   "h1": [
+    30,
+    64
+   ],
+   "lat": "dọc, repeat-y, cắt từ dưới lên",
+   "khi": "từ ngưỡng trở lên, cả hai thanh, thêm huy-hieu-canh-bao"
+  },
+  "doc-nguong": {
+   "file": "ui/doc-nguong.webp",
+   "w": 64,
+   "h": 16,
+   "hop": [
+    64,
+    16
+   ],
+   "dung": "đặt ngang thanh dọc tại mức ngưỡng, tâm trùng tâm thanh"
+  },
+  "ic-chat-thai": {
+   "file": "ui/ic-chat-thai.webp",
+   "w": 36,
+   "h": 36,
+   "hop": [
+    36,
+    36
+   ]
+  },
+  "ic-nhiet": {
+   "file": "ui/ic-nhiet.webp",
+   "w": 36,
+   "h": 36,
+   "hop": [
+    36,
+    36
+   ]
+  }
+ }
+}

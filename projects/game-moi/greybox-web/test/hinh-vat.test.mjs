@@ -1,0 +1,116 @@
+// Icon tra theo tên trên màn, và chuyển động bằng code của Driftlife.
+import { test, assert, docJson } from './khung.mjs';
+import { existsSync } from 'node:fs';
+import { napHinhVat, maTheoTen } from '../src/ui/hinh-vat.mjs';
+import { nhipLoai } from '../src/render/dung-cu.mjs';
+
+test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng món', () => {
+  const ten = { 'RES-101': 'Mảnh vỏ Cradle', 'TOL-604': 'Mining Drill', 'CGO-151': 'Hàng Driftmoth' };
+  const icons = Object.fromEntries([...Object.keys(ten), 'LIV-111', 'SMP-111'].map((ma) => [ma, `${ma}.webp`]));
+  napHinhVat(icons, (ma) => ten[ma] ?? null, { 'DL-G01': 'Driftmoth' });
+  const dung = {
+    'Mảnh vỏ Cradle': 'RES-101', '+3 Mảnh vỏ Cradle (1,5 kg)': 'RES-101', '1 Mảnh vỏ Cradle': 'RES-101', 'Mảnh vỏ Cradle x8': 'RES-101', '◆ Mảnh vỏ Cradle': 'RES-101',
+    'Mining Drill (cố định)': 'TOL-604', 'Hàng Driftmoth (2 sao)': 'CGO-151', 'Hàng Driftmoth 2★': 'CGO-151',
+    'Driftmoth ★★☆': 'LIV-111', 'Driftmoth sống 3 sao': 'LIV-111', 'Driftmoth ✕ Chết': 'SMP-111', 'Driftmoth (chết)': 'SMP-111',
+  };
+  for (const [chu, ma] of Object.entries(dung)) assert.equal(maTheoTen(chu), ma, chu);
+  for (const chu of ['Tally cần', 'Ô 1', '', null, 12, 'x3']) assert.equal(maTheoTen(chu), null, String(chu));
+  assert.equal(maTheoTen('Driftmoth', true), 'SMP-111');
+  napHinhVat();
+});
+
+test('icon: mọi mã trong bảng ảnh có file, đủ đồ chương 1', () => {
+  const { icons } = docJson('anh/bang-anh.json');
+  for (const [ma, f] of Object.entries(icons)) assert.ok(existsSync(new URL(`../anh/${f}`, import.meta.url)), ma);
+  for (const ma of ['RES-101', 'COM-101', 'CGO-101', 'CON-101', 'TOL-601', 'TOL-604', 'LIV-111', 'SMP-114']) assert.ok(icons[ma], ma);
+});
+
+test('Driftlife: bốn loài nhúc nhích khác nhau, tê liệt hay Giảm chuyển động thì đứng yên', () => {
+  const con = (speciesId, them = {}) => ({ id: 'a:0', speciesId, state: 'drift', attack: null, ...them });
+  const day = (id) => Array.from({ length: 40 }, (_, i) => nhipLoai(con(id), i / 20));
+  const bien = (ds, k) => Math.max(...ds.map((n) => n[k])) - Math.min(...ds.map((n) => n[k]));
+  assert.ok(bien(day('DL-G01'), 'sx') > 0.1);
+  assert.ok(bien(day('DL-G02'), 'sy') > 0.1);
+  assert.ok(bien(day('DL-G04'), 'xoay') > 0.1);
+  assert.ok(day('DL-G05').every((n) => n.uon > 0));
+  assert.deepEqual(nhipLoai(con('DL-G05', { state: 'stasis' }), 3), nhipLoai(con('DL-G01'), 7, true));
+});
+
+test('tên sinh vật: chỉ con đang ngắm, đang bắt, và con đầu của loài mới gặp trong chuyến', async () => {
+  const { createTenLoai } = await import('../src/render/song.mjs');
+  const con = (id, speciesId, x, z = 0) => ({ id, speciesId, x, z, radius: 0.4 });
+  const ds = [con('m1', 'DL-G01', 3), con('m2', 'DL-G01', 5), con('k1', 'DL-G04', 0, 5), con('xa', 'DL-G05', 50)];
+  const ten = createTenLoai();
+  const luc = (time, them = {}) => [...ten.cua(ds, { pl: { x: 0, z: 0, faceX: -1, faceZ: 0 }, input: { aimActive: false }, giu: null, time, trongMan: (c) => c.x < 10, ...them })].sort();
+  assert.deepEqual(luc(1), ['k1', 'm1'], 'loài mới gặp hiện một con, con ngoài màn chưa tính');
+  assert.deepEqual(luc(6), []);
+  assert.deepEqual(luc(6, { input: { aimActive: true, aimX: 9, aimZ: 0 } }), ['m1'], 'ngắm thì hiện con gần nhất trên đường ngắm');
+  assert.deepEqual(luc(6, { giu: 'm2' }), ['m2']);
+  ten.quen();
+  assert.deepEqual(luc(7), ['k1', 'm1'], 'chuyến mới thì tính lại');
+});
+
+test('số lệch riêng: mã chỉ khác chữ cuối vẫn khác hẳn, đàn xa tản ra và mỗi màn có một đến hai đàn', async () => {
+  const { lech } = await import('../src/render/dap-denh.mjs');
+  const { danXa } = await import('../src/render/moc-nhin.mjs');
+  const day = Array.from({ length: 40 }, (_, i) => lech(`TN-1:${i}`));
+  assert.ok(Math.max(...day) - Math.min(...day) > 0.7 && day.every((v) => v >= 0 && v < 1));
+  assert.ok(day.slice(1).filter((v, i) => Math.abs(v - day[i]) < 0.02).length < 5);
+  let dem = 0;
+  for (let i = 0; i < 100; i++) {
+    const [cx, cz] = [i * 7, i * 3 - 100];
+    for (const [lop, f] of [['L2', 0.85], ['L3', 0.65]]) for (const d of danXa(lop, f, cx, cz, i * 3)) {
+      const ngang = (d.x - cx - (d.z - cz)) * Math.SQRT1_2 + d.doi * d.chieu;
+      if (Math.abs(ngang) < 8.9 && Math.abs(d.x - cx + d.z - cz) / 2 < 5 && d.ro > 0.5) dem++;
+      const xs = d.con.map((c) => c[0]);
+      assert.ok(Math.max(...xs) - Math.min(...xs) > 0.4, 'cả đàn chồng một chỗ');
+    }
+  }
+  assert.ok(dem / 100 >= 1 && dem / 100 <= 2.2, `trung bình ${dem / 100} đàn một màn`);
+});
+
+test('lớp môi trường: vật gần nhau lệch nhịp, không quá trần, theo khu, Giảm chuyển động còn ba phần mười, tê liệt thì trôi mạnh và chậm', async () => {
+  const { createDapDenh } = await import('../src/render/dap-denh.mjs');
+  const { napC1 } = await import('../src/data/chuong-1.mjs');
+  const c1 = await napC1();
+  const vong = (x) => [[x, 0], [x + 100, 0], [x + 100, 100], [x, 100]];
+  const map = { areas: [{ id: 'Near', rings: [vong(0)] }, { id: 'Far', rings: [vong(100)] }] };
+  let calm = false;
+  const lop = createDapDenh({ c1, map }, { calm: () => calm });
+  // Dò cả 20 giây, trả biên độ lên xuống và số lần đổi chiều qua 0.
+  const do_ = (ho, id, x, z, them) => {
+    let max = 0; let qua = 0; let cu = 0;
+    for (let i = 0; i < 1000; i++) { const { dy } = lop.cua(ho, id, x, z, i * 0.02, them); max = Math.max(max, Math.abs(dy)); if (dy * cu < 0) qua++; cu = dy; }
+    return { max, qua };
+  };
+  const gan = do_('container', 'a', 10, 10);
+  assert.ok(Math.abs(gan.max - 0.05) < 0.002);
+  assert.ok(Math.abs(do_('container', 'b', 150, 10).max - 0.065) < 0.002, 'khu Xa mạnh hơn 1,3 lần');
+  assert.notEqual(lop.cua('rock', 'c', 10, 10, 3).dy, lop.cua('rock', 'd', 13, 10, 3).dy, 'hai cục quặng cạnh nhau lệch nhịp');
+  for (const r of c1.FloatProfile) assert.ok(do_(r.FloatProfileID, `t:${r.FloatProfileID}`, 150, 50, { te: true }).max <= 0.2, r.FloatProfileID);
+  const [thuong, te] = [do_('DL-G05', 'e', 10, 10), do_('DL-G05', 'f', 10, 10, { te: true })];
+  assert.ok(te.max > thuong.max * 1.4 && te.qua < thuong.qua * 0.7);
+  calm = true;
+  assert.ok(Math.abs(do_('container', 'g', 10, 10).max - 0.015) < 0.001);
+  assert.deepEqual(lop.cua('khong-co', 'x', 0, 0, 1), { dy: 0, xoay: 0, t: 1 }, 'không có hồ sơ thì đứng yên hẳn');
+});
+
+test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau cửa đóng thì ẩn', async () => {
+  const { lopHien, phongAn, dangBoss } = await import('../src/render/phong.mjs');
+  const { readImage } = await import('../src/render/anh.mjs');
+  const { DEFAULT_PROJECTION } = await import('../src/core/camera.mjs');
+  const bang = docJson('anh/bang-anh.json');
+  const lop = Object.entries(bang.images).filter(([, v]) => v.type === 'room').map(([name, v]) => { const r = readImage(v); assert.ok(r, name); return { name, ...r }; });
+  const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name);
+  const c2 = ten('C2', ['D1', 'D2', 'D3']);
+  assert.ok(c2.includes('PH-C2_D1_dong') && c2.includes('PH-C3_nen') && !c2.some((t) => /^PH-C[567]_/.test(t)));
+  assert.ok(!c2.includes('PH-C1_ngang-cua') && c2.includes('PH-C2_ngang-D1'), 'vách chung chỉ hiện bản của phòng đang đứng');
+  const c6 = ten('C6', ['D3']);
+  assert.ok(c6.includes('PH-C5_nen') && !c6.includes('PH-C2_D2_dong') && !c6.includes('PH-C7_nen'));
+  assert.deepEqual([...phongAn(['D2'])], ['C6', 'C7']);
+  const dang = (b, attack = null) => dangBoss(b, { attack }, DEFAULT_PROJECTION);
+  const co = new Set(bang.use['BS-1'].map((t) => bang.images[t].state));
+  const don = (dirDeg) => ({ phase: 'telegraph', dirDeg });
+  for (const d of [dang({ state: 'idle' }), dang({ state: 'p1' }, don(0)), dang({ state: 'transition' }), dang({ state: 'p2' }), dang({ state: 'p2' }, don(0)), dang({ state: 'p2' }, don(90)),
+    dang({ state: 'p2', exposed: true }), dang({ state: 'p2', staggered: true }), dang({ state: 'dead' })]) assert.ok(co.has(d), d);
+});

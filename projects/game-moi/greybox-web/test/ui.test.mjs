@@ -34,20 +34,19 @@ test('mô hình mẫu không lộ mã nội bộ, mỗi màn có ít nhất hai 
   }
 });
 
-test('Kho: gộp mẫu theo loài và sao, lọc theo nhóm, tìm không cần dấu, kho trống', async () => {
+test('Kho: gộp mẫu theo loài và sao, sáu nhóm, lọc theo nhóm, kho trống', async () => {
   const c1 = await napC1();
   const mauVat = (speciesId, star, live = true) => ({ speciesId, star, live, kg: 1.2 });
   const ctx = { c1, game: { storage: { items: { 'RES-101': 4, 'RES-103': 2, 'COM-101': 0 }, specimens: [mauVat('DL-G01', 3), mauVat('DL-G01', 3), mauVat('DL-G01', 0, false)] } } };
   const mo = kho.moHinh(ctx, {});
   assert.equal(mo.rong, null);
-  assert.deepEqual(mo.nhom[0].muc.map((m) => [m.soLuong, m.sao, m.chet]), [['x2', 3, false], ['x1', 0, true]]);
-  assert.equal(mo.nhom[0].muc[0].phu, '2,4 kg');
+  assert.deepEqual(mo.nhom.map((g) => g.ten), ['Vật liệu', 'Mẫu sống', 'Mẫu chết'], 'nhóm trống thì ẩn');
+  assert.deepEqual(mo.nhom.slice(1).flatMap((g) => g.muc).map((m) => [m.soLuong, m.sao, m.chet]), [['x2', 3, false], ['x1', 0, true]]);
+  assert.equal(mo.nhom[1].muc[0].phu, '2,4 kg');
   assert.ok(!mo.nhom.flatMap((g) => g.muc).some((m) => m.khoa === 'COM-101'), 'số 0 thì không hiện');
   assert.ok(!JSON.stringify(mo.nhom.map((g) => g.muc.map((m) => m.ten))).match(/RES-|DL-/));
-  assert.deepEqual(kho.moHinh(ctx, { loc: 'RawMaterial' }).nhom.map((g) => g.ten), ['Phế liệu thô']);
-  assert.deepEqual(kho.moHinh(ctx, { tim: 'quang sat' }).nhom.flatMap((g) => g.muc.map((m) => m.khoa)), ['RES-103']);
-  assert.equal(kho.moHinh(ctx, { tim: 'zzz' }).rong, 'Không có món khớp');
-  assert.equal(kho.moHinh({ c1, game: { storage: { items: {}, specimens: [] } } }, {}).rong, 'Kho trống');
+  assert.deepEqual(kho.moHinh(ctx, { loc: 'vatlieu' }).nhom.map((g) => g.ten), ['Vật liệu']);
+  assert.equal(kho.moHinh({ c1, game: { storage: { items: {}, specimens: [] } } }, {}).rong, 'Kho chưa có gì. Ra ngoài nhặt về.');
 });
 
 test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 giây, tên khu 2 giây', async () => {
@@ -83,7 +82,7 @@ test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 g
   assert.equal(moHinhHudUi(ctx, trang, 7, nho), null);
 });
 
-test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm trọn trong lề trái khung bản đồ', async () => {
+test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm ngoài khung bản đồ', async () => {
   const { moHinhHudUi, mau } = await import('../src/ui/hud.mjs');
   const { KIEU } = await import('../src/ui/kieu.mjs');
   const ctx = {
@@ -105,9 +104,27 @@ test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm trọn trong lề t
     if (!OXY.includes(khoa)) assert.ok(v === null || v === false || (Array.isArray(v) && !v.length), `${khoa} còn hiện khi mở bản đồ`);
   }
   assert.ok(mau['Mở bản đồ, Oxy nguy cấp'].banDo, 'xem-ui và kiemUi có trạng thái này');
-  // Khung World Map bắt đầu ở x 230.
+  // Khung World Map hết ở x 1522, lề phải của màn ở 1862.
   const [, trai, rong] = KIEU.match(/\.ui-hud-man\.ban-do \.ui-hud-duoi-trai\{left:(\d+)px;[^}]*?width:(\d+)px/);
-  assert.ok(Number(trai) + Number(rong) <= 230);
+  assert.ok(Number(trai) > 1522 && Number(trai) + Number(rong) <= 1862);
+});
+
+test('HUD: tối đa ba thông báo một lúc, việc gấp đứng trước', async () => {
+  const { mau } = await import('../src/ui/hud.mjs');
+  const mo = mau['Đầy đủ'];
+  assert.deepEqual([mo.canhBao, mo.thieuDash, mo.baoLoi], ['Oxy thấp', true, 'chưa đủ yếu']);
+  assert.deepEqual([mo.haoNhanh, mo.dong, mo.nhat, mo.nhan, mo.khu, mo.moMucTieu], [false, [], [], null, null, false]);
+  assert.ok(mo.binh, 'bình Oxy là phần cố định, không tính vào ba thông báo');
+});
+
+test('Trạm trên tranh: mũi tên chỉ tới khoang có thật, từ khoang nào cũng đi được tới mọi khoang', async () => {
+  const { benCua } = await import('../src/ui/man/tram.mjs');
+  const ds = ['ngu', 'KH05', 'cuakhi', 'kho', 'KH07', 'KH06', 'KH04', 'ENG1'];
+  for (const dau of ds) {
+    const toi = new Set([dau]);
+    for (const k of toi) for (const n of Object.values(benCua(k))) if (n) toi.add(n);
+    assert.deepEqual([...toi].sort(), [...ds].sort());
+  }
 });
 
 test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, thả phát đúng lệnh', async () => {
@@ -130,7 +147,8 @@ test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, th�
   const lam = cargo.thaoTac(ctx, ui, { ve: () => {}, dong: () => {} });
   lam.chon('u1');
   mo = cargo.moHinh(ctx, ui);
-  assert.ok(mo.chon.phu.endsWith('mẫu chết'));
+  assert.match(mo.chon.phu, /^Mẫu chết\. Thả xong còn 29 kg trống$/);
+  assert.deepEqual(mo.mon.map((m) => m.khoa), ['u1', 'x'], 'mẫu chết nên thả trước nên đứng đầu');
   lam.tha(mo.chon.tha);
   assert.deepEqual(phat, [['cargo:drop', { uid: 'u1' }]]);
 
@@ -145,4 +163,17 @@ test('mọi biến --ui-* dùng trong CSS đều có khai báo (thiếu thì tr�
   const co = new Set([...(bienCss() + KIEU).matchAll(/(--ui-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
   const moCoi = [...KIEU.matchAll(/var\((--ui-[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((v) => !co.has(v));
   assert.deepEqual([...new Set(moCoi)], []);
+});
+
+test('chế độ thử: mặc định tắt, ?dev=1 thì bật, đổi bằng phím thì nhớ trên máy', async () => {
+  const { napDev, laDev, doiDev } = await import('../src/data/dev.mjs');
+  const kho = new Map();
+  const luu = { getItem: (k) => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) };
+  assert.equal(napDev('', luu), false);
+  assert.equal(napDev('?dev=1', luu), true);
+  assert.equal(napDev('', luu), false, 'địa chỉ chỉ có tác dụng lần đó');
+  assert.equal(doiDev(), true);
+  assert.equal(napDev('', luu), true);
+  assert.equal(napDev('?dev=0', luu), false);
+  assert.equal(laDev(), false);
 });

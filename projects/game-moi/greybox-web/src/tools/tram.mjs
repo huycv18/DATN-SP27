@@ -3,12 +3,14 @@
 //   { loai, man, mo }   man là module màn, mo là mô hình thuần
 // hanhDong(ctx, ui, viec) là mọi thao tác bấm được, test gọi thẳng không cần DOM.
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
+import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
-import { coGiaoDien, giamChuyenDong, nhanVat, datCaiDat } from '../data/cai-dat.mjs';
+import { coGiaoDien, giamChuyenDong, nhanVat, goiY, datCaiDat } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { KET, THUA } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
 import * as manTramChinh from '../ui/man/tram.mjs';
@@ -27,7 +29,7 @@ import * as manCargo from '../ui/man/cargo.mjs';
 import * as manBuoiToi from '../ui/man/buoi-toi.mjs';
 import * as manChuanBi from '../ui/man/chuan-bi-ban.mjs';
 import * as manBaoCaoPhien from '../ui/man/bao-cao.mjs';
-import { mauBanDo } from './logic.mjs';
+import { mauBanDo, vatTrenBanDo, khungBanDo } from './logic.mjs';
 
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 const { KHOANG, MOC, LOAI, TRANG_BI, TEN_PHA } = game;
@@ -41,8 +43,9 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 // ---- UI-53 ----
 function moThoai(ctx, ui) {
   const ds = CANH[ctx.game.flags.canh[0]];
-  const { ten, cau } = ds[Math.min(ui.cau ?? 0, ds.length - 1)];
-  return { ten, cau };
+  const i = Math.min(ui.cau ?? 0, ds.length - 1);
+  const { ten, cau, mat } = ds[i];
+  return { ten, cau, mat, cuoi: i === ds.length - 1, daSua: khoangDaSua(ctx) };
 }
 
 // ---- UI-01 ----
@@ -54,17 +57,51 @@ function moMoDau(ctx, ui, viec) {
     luu: tinh.loai,
     ghiChu: tinh.loai === 'co' ? `Lần lưu: Ngày ${tinh.day}, ${TEN_PHA[tinh.phase]}` : tinh.loai === 'hong' ? tinh.lyDo : 'Chương 1, chơi một mình',
     canhBao: tinh.where === 'trip' ? `Chuyến đang dở. Chơi tiếp sẽ về trạm, mất đồ của chuyến này và tính là đã dùng pha ${TEN_PHA[tinh.phase]}` : null,
+    dev: laDev(),
     lyDoMoi: ctx.c1 ? null : 'Chưa đọc được bộ số chương 1',
     hoi: !!ui.hoiGhiDe,
   };
 }
 
 // ---- UI-10 ----
+// Khoang vẽ bằng tranh đã sửa. Bốn chỗ có sẵn thì luôn chạy.
+// Buồng ngủ đông chỉ dùng tranh hai buồng mở khi đã cứu cả Ingrid lẫn Linh (Art 2026-12-24).
+const khoangDaSua = (ctx) => O_TRAM.filter((id) => (id === 'ngu' ? ctx.game.milestones['C1.4'] && ctx.game.milestones['C1.6'] : !KHOANG[id] || ctx.game.rooms[id]));
 const O_TRAM = ['KH06', 'ngu', 'KH07', 'kho', 'giua', 'KH05', 'KH04', 'cuakhi', 'ENG1'];
 const TEN_O = { ngu: 'Buồng ngủ đông', kho: 'Kho', cuakhi: 'Cửa khí', giua: 'Trung tâm kết nối', ENG1: 'Động cơ chính' };
 const GHI_O = { ngu: 'Sang ngày mới', kho: 'Kho chung', cuakhi: 'Ra ngoài bãi vỡ' };
 
-// Phòng cần tới theo dòng nhiệm vụ hiện tại.
+// Mục tiêu lúc đang ở trạm, theo giờ trong ngày (ux-tung-man.md U1.3, xét từ trên xuống): { cau, dich }, dich là phòng cần tới.
+export function mucTieuLuc(ctx) {
+  const g = ctx.game;
+  const m = g.milestones;
+  const ngu = { cau: 'Về buồng ngủ đông để qua ngày', dich: 'ngu' };
+  const ra = (cau) => ({ cau, dich: 'cuakhi' });
+  if (g.phase === 'sleep') return ngu;
+  const sua = !g.rooms.KH04 ? 'KH04' : !m['C1.4'] ? null : !g.rooms.KH05 ? 'KH05' : !m['C1.6'] ? null : ['KH06', 'KH07', 'ENG1'].find((id) => !g.rooms[id]);
+  if (sua && game.kiemSua(ctx, sua).ok) return { cau: `Đủ đồ rồi. Đi sửa ${KHOANG[sua].ten}`, dich: sua };
+  if (g.phase === 'evening') {
+    if (m['C1.8']) return { cau: 'Tối: bán hàng, đi đêm hoặc đi ngủ', dich: 'KH07' };
+    return g.rooms.KH07 ? { cau: 'Ra cảng, giao đơn đầu cho Tikko', dich: 'KH07' } : ngu;
+  }
+  if (g.phase === 'afternoon' && g.rooms.KH07 && !m['C1.8']) return { cau: 'Ngủ một giấc ngắn chờ cảng mở', dich: 'ngu' };
+  if (!g.rooms.KH04) return ra('Ra Cửa khí kiếm đồ sửa Khoang neo');
+  if (!m['C1.4']) return ra('Vào Cinder, kéo buồng Ingrid về');
+  if (!g.rooms.KH05) return ra('Ra ngoài kiếm đồ sửa Xưởng');
+  if (!m['C1.6']) {
+    if (g.equipment['TOL-401']) return ra('Vào Cinder, kéo buồng Linh về');
+    const ct = ctx.c1.Recipe.find((r) => r.OutputID === 'TOL-401');
+    return game.kiemChe(ctx, ct.RecipeID, 1, { cheThieu: true }).ok ? { cau: 'Chế Bộ kích nguồn ở Xưởng', dich: 'KH05' } : ra('Ra ngoài kiếm đồ chế Bộ kích nguồn');
+  }
+  if (sua && sua !== 'ENG1') return ra(`Ra ngoài kiếm đồ sửa ${KHOANG[sua].ten}`);
+  if (g.rooms.ENG1) return { cau: 'Hết chương 1', dich: null };
+  if (!game.coTrongKho(ctx, 'ENG-101')) {
+    return g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount) ? { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' } : ra('Kiếm Tally để mua Van tiết lưu');
+  }
+  return ra(game.coTrongKho(ctx, 'SMP-191') ? 'Kiếm vật liệu lắp Động cơ' : 'Hạ Scrapmaw, lấy lõi cho Động cơ');
+}
+
+// Phòng theo dòng nhiệm vụ hiện tại.
 export function phongMucTieu(ctx) {
   const g = ctx.game;
   const m = g.milestones;
@@ -85,18 +122,20 @@ export function phongMucTieu(ctx) {
 function moTram(ctx) {
   const g = ctx.game;
   const dich = phongMucTieu(ctx);
+  const { cau, dich: toi } = mucTieuLuc(ctx);
   const o = O_TRAM.map((id) => {
     const k = KHOANG[id];
-    const goc = { id, ten: TEN_O[id] ?? k.ten, mucTieu: id === dich, bam: id !== 'giua' };
+    const goc = { id, ten: TEN_O[id] ?? k.ten, mucTieu: id === toi, bam: id !== 'giua' };
     if (id === 'giua') return { ...goc, trangThai: '', ghiChu: null };
     if (!k) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: GHI_O[id] };
     if (g.rooms[id]) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: id === 'KH07' ? `Hạng cảng ${game.hangTu(g.rp)} (${g.rp} RP)` : k.moKhiXong };
-    return { ...goc, trangThai: '✕ Hỏng', ghiChu: k.can && !g.milestones[k.can] ? k.thieuMoc : `Sửa xong mở: ${k.moKhiXong}` };
+    const khoa = !!k.can && !g.milestones[k.can];
+    return { ...goc, dau: khoa ? 'khoa' : game.kiemSua(ctx, id).ok ? 'duoc' : 'hong', trangThai: '✕ Hỏng', ghiChu: khoa ? k.thieuMoc : `Sửa xong mở: ${k.moKhiXong}` };
   });
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = KHOANG[dich] && !g.rooms[dich] ? dongVatLieu(ctx, game.kiemSua(ctx, dich).inputs) : [];
   const pha = `Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`;
-  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, nhiemVu: game.nhiemVu(ctx), baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
+  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
 }
 
 // ---- UI-11 ----
@@ -108,7 +147,7 @@ function moCuaKhi(ctx, ui) {
   const chon = oDangChon(ctx, ui);
   const toiDa = game.binhToiDa(ctx);
   return {
-    phu: g.phase === 'evening' ? 'Chuyến đêm (số thử)' : 'Chuẩn bị chuyến ngoài bãi vỡ',
+    phu: g.phase === 'evening' ? 'Chuyến đêm' : 'Chuẩn bị chuyến ngoài bãi vỡ',
     xuatPhat: { chu: g.phase === 'evening' ? 'Đi đêm' : 'Sẵn sàng', ok: k.ok, lyDo: k.ok ? null : k.lyDo },
     boDo: {
       oxy: ctx.c1.so.OxygenProfile[`oxy_lv${g.suit.oxygen}`].OxygenCapacity,
@@ -124,7 +163,7 @@ function moCuaKhi(ctx, ui) {
 // ---- UI-13, UI-16 ----
 const CONG_THUC_XUONG = (ctx) => ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest', 'Tool'].includes(r.Use));
 const TEN_NANG = { Oxygen: 'Bình Oxy bộ đồ', Cargo: 'Cargo', Thruster: 'Thruster', Suit: 'Vỏ bộ đồ' };
-const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
+export const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
 
 function cheToiDa(ctx, id) {
   let n = 0;
@@ -141,12 +180,12 @@ function moXuong(ctx, ui) {
     return {
       the: 'nang', hoi: null,
       ds: ds.map(({ u, k }) => ({
-        id: u.UpgradeLevelID, ten: tenNang(u), chon: u === dang.u,
+        id: u.UpgradeLevelID, ten: tenNang(u), chon: u === dang.u, xong: !!k.xong,
         trangThai: k.xong ? 'Tối đa' : k.ok ? 'Đủ' : k.lyDo === 'Thiếu vật liệu' || k.lyDo.startsWith('Cần ') ? 'Thiếu' : 'Chưa có',
         muc: k.xong || k.ok ? 'dat' : 'thieu',
       })),
       chiTiet: {
-        id: dang.u.UpgradeLevelID, ten: tenNang(dang.u), hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
+        id: dang.u.UpgradeLevelID, ten: tenNang(dang.u), xong: !!dang.k.xong, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
         tally: dang.u.PriceAmount, coTally: g.tally, ok: dang.k.ok, lyDo: dang.k.ok ? null : dang.k.xong ? 'Tối đa' : lyDoMan(dang.k.lyDo),
       },
     };
@@ -157,7 +196,7 @@ function moXuong(ctx, ui) {
     const coBan = g.equipment[c.OutputID];
     const k = game.kiemChe(ctx, c.RecipeID);
     const trangThai = coBan ? 'Đã có' : k.ok ? 'Đủ' : game.kiemChe(ctx, c.RecipeID, 1, { cheThieu: true }).ok ? 'Đủ nếu tinh chế' : lyDoMan(k.lyDo) === 'Không đủ vật liệu' ? 'Thiếu' : k.lyDo;
-    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), trangThai, muc: coBan || k.ok ? 'dat' : 'thieu', chon: c === r };
+    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), khoa: !coBan && !k.ok && /thiết kế/.test(k.lyDo ?? ''), trangThai, muc: coBan || k.ok ? 'dat' : trangThai === 'Đủ nếu tinh chế' ? 'canh' : 'thieu', chon: c === r };
   });
   if (!r) return { the: 'che', hoi: null, ds: dong, chiTiet: null };
   const max = cheToiDa(ctx, r.RecipeID);
@@ -286,7 +325,7 @@ function moGiu(ctx, ui) {
     const n = soStack(m.itemId) - (m === giu ? 1 : 0);
     if (n > 0) mat.push(`${game.tenVat(ctx, m.itemId)} x${n}`);
   }
-  return { kieu: 'giu', loot, giu: giu.specimen ? tenMau(giu.specimen) : `1 ${game.tenVat(ctx, giu.itemId)}`, mat, nhiemVu: coNhiemVu(ctx, kq) };
+  return { kieu: 'giu', phu: THUA.chon, loot, giu: giu.specimen ? tenMau(giu.specimen) : `1 ${game.tenVat(ctx, giu.itemId)}`, mat, nhiemVu: coNhiemVu(ctx, kq) };
 }
 
 const KET_QUA = { extracted: 'Đã về trạm', failed: 'Hết Oxy, chuyến thất bại', quit: 'Đã bỏ chuyến' };
@@ -307,6 +346,7 @@ function moKetQua(ctx) {
     loot, nhiemVu,
     giuLai: kq.kept ? (kq.kept.specimen ? tenMau(kq.kept.specimen) : `1 ${game.tenVat(ctx, kq.kept.itemId)}`) : null,
     baoMoc: ctx.game.flags.notice ?? null,
+    dongVien: mang ? null : THUA.ve,
   };
 }
 
@@ -330,18 +370,18 @@ function moTamDung(ctx, ui) {
   return { nhiemVu: '', hoi: { ten: 'Thoát chuyến?', heQua: [`Cargo ${so(c.kg)} kg (${n} món) sẽ mất`, 'Vẫn mất một pha'], dongY: 'Thoát chuyến' } };
 }
 
-const CHU_GIAI = [['▲', 'Bạn', 'Player'], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Beacon', 'RecallBeacon'], ['■', 'Lối vào Cinder', 'CinderEntrance'], ['⚓', 'Ember Mooring', 'EmberMooring']];
-export const moBanDo = (ctx) => ({ chuGiai: CHU_GIAI.map(([ky, ten, id]) => ({ ky, ten, mau: mauBanDo(ctx, id) })) });
+const CHU_GIAI = [['▲', 'Bạn', 'Player', () => `map-minh-${nhanVat()}`], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Recall Beacon', 'RecallBeacon', () => 'map-beacon-bat'],
+  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⚓', 'Station Ember', 'EmberMooring', () => 'map-nha'],
+  ['●', 'Ngách mở', 'PocketOpen', () => 'map-ngach-1'], ['✕', 'Ngách đóng', 'PocketClosed', () => 'map-ngach-1-dong'], ['●', 'Hẻm', 'Passage'], ['●', 'Mốc lớn', 'Landmark']];
+export const moBanDo = (ctx, thay) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))(khungBanDo(ctx, 'world_map')), dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx, thay).some((v) => v.loai === id)).map(([ky, ten, id, hinh]) => ({ ky, ten, mau: mauBanDo(ctx, id), hinh: hinh?.() ?? null })) });
 
 function moHetChuong(ctx) {
   const g = ctx.game;
+  const { soHong = 0, soPhien = 0 } = g.flags;
   return {
-    dong: [
-      'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
-      `Ngày ${g.day}, ${g.tripIndex} chuyến ra ngoài (${g.flags.soHong ?? 0} lần thất bại), ${g.flags.soPhien ?? 0} phiên giao thương`,
-      `Ví còn ${g.tally} Tally. Hạng cảng cao nhất ${g.hangCaoNhat}`,
-      'Greybox dừng ở đây: chưa có chương 2',
-    ],
+    mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
+    so: [[String(g.day), 'ngày'], [String(g.tripIndex), `chuyến ra ngoài${soHong ? `, ${soHong} lần thất bại` : ''}`], [String(soPhien), 'phiên giao thương'], [String(g.hangCaoNhat), 'hạng cảng cao nhất']],
+    dong: KET,
   };
 }
 
@@ -413,10 +453,16 @@ export function hanhDong(ctx, ui, viec) {
       return lam(() => (dangO > 0 ? game.datLoadout(ctx, dangO, null) : game.datLoadout(ctx, oDangChon(ctx, ui), id)), () => { ui.oChon = null; });
     },
     binh: (n) => lam(() => game.datBinh(ctx, n)),
-    xuatPhat: () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; }),
+    // Dựng map và khung đầu mất khoảng 1 giây: che màn trước khi tính. Đang che thì bấm nữa không chạy.
+    xuatPhat() {
+      if (ui.dangMo) return null;
+      const di = () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; });
+      if (!viec.cheMo || !game.kiemXuatPhat(ctx).ok) return di();
+      ui.dangMo = true;
+      return viec.cheMo('Đang mở cửa khí', di).finally(() => { ui.dangMo = false; ve(); });
+    },
     // Kho
     datLoc: (loc) => doi({ khoUi: { ...ui.khoUi, loc, chon: null } }),
-    datTim: (tim) => doi({ khoUi: { ...ui.khoUi, tim } }),
     chonKho: (chon) => doi({ khoUi: { ...ui.khoUi, chon } }),
     // Xưởng
     theXuong: (the) => xuong({ the, hoi: false }),
@@ -463,6 +509,7 @@ export function hanhDong(ctx, ui, viec) {
     dongCaiDat: () => doi({ caiDat: false }),
     chonCo(he) { datCaiDat({ coGiaoDien: he }); apCoGiaoDien(he); ve(); },
     chonGiam(bat) { datCaiDat({ giamChuyenDong: bat }); ve(); },
+    chonGoiY(bat) { datCaiDat({ goiY: bat }); ve(); },
     chonNguoi(id) { datCaiDat({ nhanVat: id }); ve(); },
     veMoDau() {
       if (ctx.game && ctx.game.where !== 'station' && !ui.hoiBo) { ui.hoiBo = true; return ve(); } // ngoài trạm hay giữa phiên: về là mất
@@ -481,7 +528,7 @@ export function hanhDong(ctx, ui, viec) {
 // Tên thao tác trong hàm dung của từng màn khác với tên chung ở trên thì đổi ở đây.
 export function lamCho(man, tat) {
   if (man === manCargo) return tat.cargo();
-  if (man === manKho) return { dong: tat.dong, datLoc: tat.datLoc, datTim: tat.datTim, chon: tat.chonKho };
+  if (man === manKho) return { dong: tat.dong, datLoc: tat.datLoc, chon: tat.chonKho };
   if (man === manXuong) return { ...tat, the: tat.theXuong, chon: tat.chonCongThuc };
   if (man === manShop) return { ...tat, chon: tat.chonHang };
   if (man === manTamDung) return { ...tat, tiepTuc: tat.tiepTucChoi };
@@ -492,7 +539,7 @@ export function lamCho(man, tat) {
 export function moHinhTram(ctx, ui, viec) {
   const ra = (loai, man, mo) => ({ loai, man, mo });
   const g = ctx.game;
-  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong(), nhanVat: nhanVat() });
+  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong(), nhanVat: nhanVat(), goiY: goiY() });
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
   if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'].map(({ ten, cau }) => ({ ten, cau })) });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));
@@ -505,7 +552,7 @@ export function moHinhTram(ctx, ui, viec) {
   if (g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));
-  if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx));
+  if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx, ui.suong?.thay));
   const phong = ui.phong ?? '';
   if (phong === 'cuakhi') return ra('cuakhi', manCuaKhi, moCuaKhi(ctx, ui));
   if (phong === 'kho') return ra('kho', manKho, manKho.moHinh(ctx, ui.khoUi));

@@ -1,6 +1,7 @@
 // Giờ giao thương (Dev 2). Số đọc từ config/chuong-1 qua napC1, người chơi giả chỉ bấm phím như thật.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as trade from '../src/trade/index.mjs';
+import { huongCang } from './bot.mjs';
 import { products, planMenu, price, stageOf, toWorld, toScreen } from '../src/trade/menu.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 
@@ -52,10 +53,10 @@ test('menu: dùng hàng tồn trước, trừ nguyên liệu phần thiếu, m�
   gan(price(ctx, 'CGO-151:2'), 40);
 });
 
-test('bố cục: trục máy sang dock chạy ngang màn (+X, -Z)', () => {
+test('bố cục: trục máy sang dock chạy theo +X, phòng thẳng trục map (GDM xoay cảng 2026-12-24)', () => {
   const a = toWorld(-5, 0);
   const b = toWorld(6, 0);
-  assert.ok(b.x > a.x && b.z < a.z);
+  assert.ok(b.x > a.x && b.z === a.z);
   gan(toScreen(b.x, b.z).u, 6);
 });
 
@@ -163,10 +164,9 @@ function mayChoi(ctx) {
     if (o) dich = L.counter[t.counter.indexOf(o.key)];
     else if (ket) { dich = L.docks[ket.index]; giu = true; } else if (dv) { dich = L.docks[dv.index]; giu = dv.ship.service.state === 'accepted'; }
   }
-  const me = t.player;
-  const d = dich ? Math.hypot(dich.x - me.x, dich.z - me.z) : 0;
-  if (dich && d > 0.3) return { moveX: (dich.x - me.x) / d, moveZ: (dich.z - me.z) / d };
   if (!dich) return {};
+  const h = huongCang(t.player, dich);
+  if (h) return h;
   if (giu) return { interactHeld: true };
   const bamLai = ctx.tick % 6 === 0;
   return { interact: bamLai, interactHeld: bamLai };
@@ -278,4 +278,28 @@ test('bấm E rồi giữ: nén, làm mát, làm dịch vụ chạy được. Nh
   assert.equal(ship.service.progress, 0, 'còn giữ từ lúc nhận thì chưa làm');
   bamGiu(ctx, 6.1);
   assert.equal(ship.service.state, 'done');
+});
+
+test('đồ ở cảng chặn người: trượt dọc cạnh, không lọt vào khối, chỗ nào cũng tới được', () => {
+  const ctx = tao();
+  mo(ctx, MENU);
+  const me = ctx.trade.player;
+  const uv = () => toScreen(me.x, me.z);
+  const di = (u, v, mu, mv, n) => {
+    Object.assign(me, toWorld(u, v));
+    const h = toWorld(mu, mv);
+    for (let i = 0; i < n; i++) chay(ctx, 1, { moveX: h.x, moveZ: h.z });
+    return uv();
+  };
+  const thang = di(-1.5, 0.5, -1, 0, 60);
+  gan(thang.u, -3.1 + 0.3 + 0.4, 1e-6, 'đi thẳng vào quầy thì đứng ở mặt quầy');
+  const cheo = di(-1.5, 1, -0.7, -0.7, 25);
+  gan(cheo.u, thang.u, 0.02, 'đi chéo thì vẫn sát mặt quầy');
+  assert.ok(cheo.v < 0, `trượt dọc quầy: ${cheo.v}`);
+  for (const p of [...ctx.trade.layout.counter, ctx.trade.layout.stash, ctx.trade.layout.cooling, ctx.trade.layout.waste, ...ctx.trade.layout.docks]) {
+    Object.assign(me, toWorld(-1.6, 0));
+    let h;
+    for (let i = 0; i < 600 && (h = huongCang(me, p)); i++) chay(ctx, 1, h);
+    assert.equal(h, null, `không tới được ${JSON.stringify(p)}`);
+  }
 });

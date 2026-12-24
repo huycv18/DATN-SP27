@@ -2,13 +2,13 @@
 // Không có WebGL thì taoNhanVat trả null, chỗ gọi vẽ trụ như cũ.
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
-import { dangCua, tronDang, datDang, DANG_THANG } from './dang.mjs';
+import { dangCua, tronDang, congXung, datDang, DANG_THANG } from './dang.mjs';
 import { NGUOI, HINH, dungModel } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 
 export { NGUOI, HINH, dungModel };
 export const TEN = { viet: 'Việt', niamh: 'Niamh' };
-const NUA = 0.85; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
+const NUA = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
 const RAD = Math.PI / 180;
 
@@ -52,7 +52,15 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
 
   const lay = (id, bo) => {
     const khoa = `${id}|${bo}`;
-    if (!kho.has(khoa)) { kho.set(khoa, dungModel(k, id, bo, chat)); canh.add(kho.get(khoa).khop.goc); }
+    if (!kho.has(khoa)) {
+      const m = dungModel(k, id, bo, chat);
+      // Bàn tay: đáy của cẳng tay phải, trong hệ của khớp khuỷu.
+      const hop = new T.Box3();
+      m.khop.khuyuP.children.forEach((c) => { if (c.geometry) { c.geometry.computeBoundingBox(); hop.union(c.geometry.boundingBox); } });
+      m.tay = hop.isEmpty() ? null : hop.getCenter(new T.Vector3()).setY(hop.min.y + 0.03);
+      kho.set(khoa, m);
+      canh.add(m.khop.goc);
+    }
     for (const [ten, m] of kho) m.khop.goc.visible = ten === khoa;
     return kho.get(khoa);
   };
@@ -89,21 +97,28 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    chup, DANG_THANG,
+    chup, DANG_THANG, banTay: null, voi: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
-    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0 } = {}) {
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {} } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
       lucCu = time;
-      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay }), dt);
+      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay, viec, id }), dt);
+      const dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      const hinh = chup(id, bo, dangCu, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
+      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
       const p = cam.toScreen(pl.x, pl.z, 0.5);
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
       g.globalAlpha = cu;
+      const m = kho.get(`${id}|${bo}`);
+      const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
+      this.banTay = v && { x: v.x * NUA, y: -v.y * NUA };
+      // Đáy vòi xả và điểm cách nó 1 đơn vị theo hướng phụt (-y của lưng), để khí đẩy ra đúng chỗ dù thân nghiêng.
+      const day = m.voi;
+      this.voi = day ? [0, 1].map((xa) => { const q = m.khop.lung.localToWorld(new T.Vector3(day[0], day[1] - xa, day[2])).project(ong); return { x: q.x * NUA, y: -q.y * NUA }; }) : null;
       return true;
     },
   };

@@ -89,7 +89,7 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 33 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
 | ENV-13 | Cửa khí Ember | L1 | Sprite | 4 x 4 x 1,2 | 611 x 524 | 1232 x 1056 | 1 | 0 | 1, đề xuất tại [-8, 36], trên nóc cao 2,4 u | Không | 57 | ART-05, mở rộng |
 | ENV-14 | Sàn bến | L2 | Sàn | 4 x 4, phẳng | 611 x 432 | 864 x 864 | 1 | 0 | 1 tấm 16 x 10 u, tức 10 ô, tại [4, 36] | Không | 57 | ART-05, mở rộng |
-| ENV-15 | Cọc neo Mooring | L1 | Sprite | 3 x 1,4 x 1,2 | 336 x 329 | 684 x 668 | 1 | 0 | 2 | Rắn | 57 | ART-05, mở rộng |
+| ENV-15 | Cọc neo Mooring | L1 | Sprite | 2,1 x 1 x 0,85 | 237 x 232 | 488 x 476 | 1 | 0 | 2 | Rắn | 57 | ART-05, mở rộng |
 | ENV-16 | Đèn phao Corridor | L1 | Sprite | tròn r 0,2, cao 0,6 | 43 x 76 | 96 x 164 | 1 | 0 | 46: hai hàng x = -6 và x = 0, z từ 2 đến 94, cách 4 u, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38) | Không | 60 | ART-21 |
 | ENV-17 | Vệt dẫn Corridor | L1, phẳng | Sàn | 6 x 6, phẳng | 917 x 648 | 1296 x 1296 | 1 | 0 | 16 ô, dải 6 x 96 u | Trigger | 60 | ART-21 |
 | ENV-18 | Vỏ Station Cinder | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 0 | 2 | 4 khối ở AN-CINDER | Rắn | 57 | ART-10, mở rộng |

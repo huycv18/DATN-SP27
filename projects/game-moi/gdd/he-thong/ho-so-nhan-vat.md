@@ -23,7 +23,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 ## 1. Mục đích với người chơi
 
-- Người chơi nhận ra đồng đội trong co-op ở cỡ 108 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera thấy 17,8 u ngang) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
+- Người chơi nhận ra đồng đội trong co-op ở cỡ 95 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera size 5,7 thấy 20,3 u ngang, asset vẫn vẽ 108 điểm ảnh) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
 - Người vớt và thương nhân là chỗ đặt giọng hài nhẹ (B9). Hình dáng phải gợi được tính cách.
 - Phục vụ pillar CP1 (khám phá) và CP5 (vũ trụ kể chuyện qua thứ bạn vớt được): màu và chi tiết ngoại hình mang manh mối, ví dụ kẻ cải trang sạch hơn thương nhân thật.
 - 30 giây đầu: người chơi thấy 1 đến 4 buồng và màu cùng hình slot trên bộ đồ của mình. Ingrid và Linh chưa xuất hiện, họ lần đầu hiện ở mốc C1.4 và C1.6 của `cot-truyen.md` (khi vớt từ Station Cinder).
@@ -32,8 +32,8 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 1. Thang tỉ lệ `MVP`: người trưởng thành cao 1 u. Mỗi hồ sơ ghi chiều cao theo u. Cỡ hiển thị mục tiêu 108 điểm ảnh một u trên màn 1080p, nguồn vẽ gấp 4 lần.
 2. Silhouette test `MVP`: tô đen cả nhóm trong cùng cảnh, ở cỡ hiển thị, phải phân biệt từng nhân vật trong 1 giây. Mỗi nhân vật có ít nhất hai đặc điểm ngoại hình nhận ra được khi tô đen (hình mũ, tỉ lệ thân, đồ mang sau lưng, phụ kiện).
-3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở mảng màu slot trên bộ EVA trắng. Vải trắng của đồ trạm và EVA theo hình là `#F5ECE0` (ngả ấm), khác The Wardens ở chỗ không đi cặp với lục acid. Người vớt và thương nhân dùng nhấn tới 45%. Giáp và cờ của chế độ The Wardens dùng cặp trắng xương và lục acid, không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
-4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,8 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ của bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` (Lead 2026-12-24). Tỉ lệ sprite trong game Lead chưa nói, đang tạm dừng, chưa coi là đã đổi. Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
+3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở mảng màu slot trên bộ EVA trắng. Vải trắng của đồ trạm và EVA theo hình là `#F5ECE0` (ngả ấm), khác The Wardens ở chỗ không đi cặp với lục acid. Người vớt và thương nhân dùng nhấn tới 45%. Áo, giáp và cờ của chế độ The Wardens dùng tông tối xanh tím nhấn lục acid, viền trắng xương. Lục acid không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
+4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip (từ 2026-12-24 người chơi là model 3D còn người vớt là 2D, hai bên có còn chung rig hay không: TBD). Chiều cao preset (0,8 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ của hình chốt ở `art/C/16-concept-art-v2/nhan-vat/chinh/` (Lead 2026-12-24). Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
 5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 4 trục (bình Oxy, Suit, bộ đẩy, Cargo) ở `nguoi-choi.md` mục 2.6, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật. Toolbelt cố định 4 ô nên không có biến thể theo số ô (LOCKED D-EXP-40). Cấp vũ khí và dụng cụ là của từng người, hình thiết bị do `vat-pham.md` giữ.
 6. Màu và hình slot `MVP`: slot gán cố định theo slot, không theo người, hiện trên HUD đồng đội và ping kèm hình để không chỉ dựa vào màu: Slot 1 ▽ cam `#F26B1D`, Slot 2 ○ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`. Việt đổi từ ○ sang ▽, Jonas nhận ○ (2026-12-24). Bảng này là nguồn duy nhất, `ux-ui.md` đọc từ đây.
     Màu slot cũng dùng cho viền nét đứt khi người chơi bị lớp 0 che và cho vòng tầm bay (ellipse trên mặt phẳng lớp 1) ngoài không gian (`nguoi-choi.md` mục 7). Hex không đổi, vẫn đọc từ bảng này.
@@ -63,7 +63,7 @@ Màu đo: Việt `#F26B1D`, Niamh `#D6309B` (mảng slot trên EVA và viền, c
 | Ingrid - Tikko | 34,9 | 35,4 | 38,6 | 39,0 | 10,3 |
 | Linh - Tikko | 41,3 | 40,9 | 42,1 | 27,7 | 10,9 |
 
-Kết luận: không dựa vào màu để phân biệt. Cặp Việt và Niamh sát ngưỡng ở tritan và xám, nên phải tách bằng (1) silhouette (chiều cao 1,0 u và 0,80 u, Việt vai rộng, Niamh hông rộng, tóc búi và tóc đuôi ngựa dài), (2) ký hiệu ▽ và ◇ trên ngực, không chỉ trên HUD. Hai người chung một mẫu đồng phục ngoài không gian nên mũ và ba lô không dùng để phân biệt. Các cặp có NPC dưới ngưỡng tách bằng silhouette ở mục 2b.
+Kết luận: không dựa vào màu để phân biệt. Cặp Việt và Niamh sát ngưỡng ở tritan và xám, nên phải tách bằng (1) silhouette (Việt vai rất rộng, Niamh hông rộng và người mảnh. Trong trạm: tóc búi và tóc thả dài qua gối. Chiều cao 1,0 u và 0,94 u gần bằng nhau nên không dùng để phân biệt), (2) ký hiệu ▽ và ◇ trên ngực, không chỉ trên HUD. Hai người chung một mẫu đồng phục ngoài không gian nên mũ và ba lô không dùng để phân biệt. Các cặp có NPC dưới ngưỡng tách bằng silhouette ở mục 2b.
 
 ## 2b. Hồ sơ từng nhân vật
 
@@ -73,32 +73,32 @@ Vai: người sống sót của Ember, kíp vận hành trạm, không ai là ch
 
 | Mã | Slot, màu nhận diện | Tên mặc định | Vai truyện | Vai trong nhóm | Chiều cao | Silhouette (khi tô đen) | Ngoại hình | Nhãn |
 |---|---|---|---|---|---|---|---|---|
-| PC-1 | Slot 1 ▽, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Tam giác ngược, dáng chuẩn làm mốc: đầu rất nhỏ, vai và bắp tay rất to, eo nhỏ, chân thuôn thành chữ V. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Tóc búi gọn sau gáy. Trong trạm: áo khoác chần bông trắng lót và cổ cam mở phanh, ▽ trên ngực áo, áo lót navy không tay, quần liền thân trắng tuột nửa trên buộc tay áo ngang hông, một tay áo đẩy quá khuỷu, dây vải cam ở cổ tay, đèn tròn đeo chéo ngực, túi đùi mở nhét găng, bốt navy đế cam. Ngoài: đồng phục chung (mô tả dưới bảng), mảng cam | MVP |
+| PC-1 | Slot 1 ▽, cam Ember `#F26B1D` | Nguyễn Việt | Kíp vận hành trạm | Người truyền lửa | 1,0 u | Tam giác ngược, dáng chuẩn làm mốc: đầu rất nhỏ, vai và bắp tay rất to, eo nhỏ, chân thuôn thành chữ V. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Tóc búi gọn sau gáy. Trong trạm: áo khoác chần bông trắng lót và cổ cam mở phanh, ▽ trên ngực áo, áo lót navy không tay, quần liền thân trắng tuột nửa trên buộc tay áo ngang hông, một tay áo đẩy quá khuỷu, dây vải cam ở cổ tay, đèn tròn đeo chéo ngực, quần không túi, bốt navy đế cam. Ngoài: đồng phục chung (mô tả dưới bảng), mảng cam | MVP |
 | PC-2 | Slot 2 ○, lam ngọc `#1FB5D6` | Jonas Weber | Kíp vận hành trạm | Chỗ dựa | 1,1 u | Hình vuông: mũ vuông bo góc, vai rộng ngang, tay và bàn tay to, một bình Oxy dài dọc lưng hình ống trụ | Gọng kính trong mũ, bộ EVA trắng có mảng lam ngọc, dây đai vai dày | Sau MVP |
 | PC-3 | Slot 3 □, vàng chanh `#D8E21F` | Mei Tanaka | Kíp vận hành trạm | Cây hài | 0,9 u | Hình tròn phóng đại: mũ trứng có chóp sáng, đầu to hơn chuẩn, tay chân ngắn, balo tròn nhỏ | Tóc ngắn bồng thấy qua tấm kính mũ, bộ EVA trắng có mảng vàng chanh, găng ngón mảnh | Sau MVP |
-| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,80 u | Thấp hơn Việt, đầu nhỏ, eo rất nhỏ, hông rất rộng, tay chân mảnh thuôn. Trong trạm thêm đuôi ngựa dài. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Trong trạm: tóc đuôi ngựa cao dây buộc hồng, bộ liền thân trắng ôm kéo khóa kín, cổ đứng hồng tím, gile bốc hàng navy vai độn viền hồng tím, hai miếng ◇ ở ngực, thẻ tên trơn, túi ngực cài bút, đai navy, hộp danh sách kiểm bên hông, dải hồng tím ở bắp tay và đùi, đệm gối, bốt navy cổ hồng tím. Ngoài: tóc gọn trong mũ, đồng phục chung, mảng hồng tím | MVP |
+| PC-4 | Slot 4 ◇, hồng tím `#D6309B` | Niamh Doyle | Kíp vận hành trạm | Bộ não | 0,94 u | Thấp hơn Việt một chút, đầu nhỏ, eo rất nhỏ, hông rất rộng, tay chân mảnh thuôn. Trong trạm thêm tóc thả dài qua gối. Ngoài không gian: mũ bầu kính, ba lô có đèn tròn và ăng-ten gập | Trong trạm: tóc thả dài qua gối, đuôi tỏa lọn mềm, bộ liền thân trắng ôm kéo khóa kín, cổ đứng hồng tím, gile bốc hàng navy vai độn viền hồng tím, hai miếng ◇ ở ngực, thẻ tên trơn, túi ngực cài bút, đai navy, hộp danh sách kiểm bên hông, dải hồng tím ở bắp tay và đùi, đệm gối, bốt navy cổ hồng tím. Ngoài: tóc gọn trong mũ, đồng phục chung, mảng hồng tím | MVP |
 
-Đồng phục ngoài không gian dùng chung cho Việt và Niamh, may theo vóc, chỉ khác màu slot và ký hiệu: mũ bầu kính vỏ trắng vành màu slot, hai đèn vuông, vòng cổ kim loại, tấm vai ngực màu slot mang ký hiệu, hộp điều khiển có đồng hồ áp nối ống về ba lô, ba lô nắp màu slot có đèn tròn và ăng-ten gập, khớp vải navy ở vai và khuỷu, vòng kim loại ở bắp tay, cổ tay, eo, dải màu slot ở bắp tay và đùi, đai và túi đùi navy, đệm gối, găng navy, bốt navy cổ màu slot. Dưới đáy ba lô có một vòi đẩy nhỏ bằng thép xám ngay từ cấp 0, lửa đẩy ngắn màu xanh lam nhạt. Lên Thruster cấp 1 thì thay bằng vòi lớn (LOCKED, Lead 2026-12-24).
+Đồng phục ngoài không gian dùng chung cho Việt và Niamh, may theo vóc, khác màu slot, ký hiệu và màu phụ kiện: mũ bầu kính vỏ trắng vành màu slot, hai đèn vuông, vòng cổ kim loại, tấm vai ngực màu slot mang ký hiệu, hộp điều khiển có đồng hồ áp nối ống về ba lô, ba lô nắp màu slot có đèn tròn và ăng-ten gập, khớp vải sẫm ở vai và khuỷu, vòng kim loại ở bắp tay, cổ tay, eo, dải màu slot ở bắp tay và đùi, đai, túi đùi, găng và bốt màu sẫm, đệm gối, cổ bốt màu slot. Phụ kiện sẫm của Việt là navy `#4B4B69`, của Niamh là xám than `#50505F`. Màu slot trên vải: Việt `#FF7828`, Niamh hồng trầm `#D25E98`. Màu slot trên giao diện, vòng chân và ký hiệu vẫn là `#F26B1D` và `#D6309B`. Dưới đáy ba lô có một vòi đẩy nhỏ bằng thép xám ngay từ cấp 0, lửa đẩy ngắn màu xanh lam nhạt. Lên Thruster cấp 1 thì thay bằng vòi lớn (LOCKED, Lead 2026-12-24).
 
-Tỉ lệ preset (luật 4). Bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` là chuẩn cho mặt, dáng và tỉ lệ cơ thể của Việt và Niamh (Lead 2026-12-24, thay tranh artist 2026-12-23). Áp cho hình thiết kế, chân dung và hình dựng 3D, chưa áp cho sprite (chờ Lead). Số tạo hình dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
+Tỉ lệ preset (luật 4). Đồ trong trạm, mặt, dáng và tỉ lệ cơ thể của Việt và Niamh theo `turnaround-viet-v2.png`, `turnaround-niamh-v2.png` ở `art/C/16-concept-art-v2/nhan-vat/chinh/` (Lead 2026-12-24, thay bốn hình `style-citizen-sleeper/`). Đồ ngoài không gian theo `turnaround-viet-ngoai-v2.png`, `turnaround-niamh-ngoai-v3-3.png`, dáng bay theo `do-ngoai-hai-nguoi-chot-7.png` cùng thư mục. Áp cho hình thiết kế, chân dung và model 3D. Số tạo hình dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
 
 | Preset | Vai trong nhóm | Hình khối | Chiều cao | Đầu | Bề rộng vai | Hông | Tay, bàn tay | Chân |
 |---|---|---|---|---|---|---|---|---|
 | PC-1 Việt | Người truyền lửa | Theo hình | 1,0 u | theo hình | theo hình | theo hình | theo hình | theo hình |
 | PC-2 Jonas | Chỗ dựa | Vuông | 1,1 u | 1,0 | 1,2 | 1,05 | 1,2 | 1,0 |
 | PC-3 Mei | Cây hài | Tròn | 0,9 u | 1,2 | 0,9 | 1,05 | 0,85 | 0,85 |
-| PC-4 Niamh | Bộ não | Theo hình | 0,80 u | theo hình | theo hình | theo hình | theo hình | theo hình |
+| PC-4 Niamh | Bộ não | Theo hình | 0,94 u | theo hình | theo hình | theo hình | theo hình | theo hình |
 
-Tỉ lệ tạo hình (theo `art/C/05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, là luật dựng dáng, tính trên chiều cao người):
+Tỉ lệ tạo hình (đo trên bộ hình `style-citizen-sleeper/` cũ, bộ mới chưa đo lại, lệch thì theo hình mới. Tính trên chiều cao người):
 
 | Preset | Đầu | Eo | Hông |
 |---|---|---|---|
 | PC-1 Việt | Khoảng 1/13 | Nhỏ, ở 45% chiều cao tính từ đỉnh đầu | Khoảng 22% chiều cao |
 | PC-4 Niamh | Khoảng 1/9 | Khoảng 1/3 bề ngang hông | Trái 12,6%, phải 11,2% chiều cao tính từ giữa eo |
 
-Đo trên hình đứng cạnh nhau, Niamh cao bằng 0,80 lần Việt trong trạm và 0,84 lần khi đội mũ ngoài không gian. GDD dùng 0,80 u. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
+Niamh cao 0,94 u cả trong trạm và ngoài không gian. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
 
-Chưa thử tô đen hình mới ở 108 px và 72 px. Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có sprite cùng clip.
+Chưa thử tô đen hình mới ở cỡ hiện trên màn 95 px (1080p) và 63 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có model trong game cùng clip.
 
 Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Mei 0,9, Niamh 0,80. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo nhỏ, Niamh hông rộng tay chân mảnh. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
 
@@ -109,7 +109,7 @@ Nhân dạng để art dựng (khớp `cot-truyen.md` khối GD-079, GD-079 Lead
 | PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Sáng ấm (`#FDBE97`) | Nâu đen (`#413844`), dài, búi gọn sau gáy, vài lọn xõa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng |
 | PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Sáng | Nâu rối, râu lún phún | Mắt hiền sau kính, hơi gù khi nghe, gật chậm |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Sáng | Đen ngắn bồng | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác |
-| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng | Nâu lạnh (`#654F51`), dài, trong trạm đuôi ngựa cao dây buộc hồng, ngoài trạm gọn trong mũ | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Sáng | Nâu lạnh (`#654F51`), rất dài, trong trạm thả qua gối, ngoài trạm gọn trong mũ | Mặt mềm, mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen |
 
 Cả bốn dùng chung rig, chung chỉ số, chung kỹ năng. Ngoại hình ở bảng trên chỉ là hình, không chi tiết nào gợi vai gameplay.
 
@@ -125,8 +125,8 @@ Người vớt là NPC. Ingrid, Linh, Rafa được kéo từ buồng ngủ đô
 
 | Mã | Tên | Vai | Chiều cao | Silhouette (khi tô đen) | Ngoại hình | Màu nhận diện | Biểu cảm cần có | Nhãn |
 |---|---|---|---|---|---|---|---|---|
-| RS-1 | Ingrid Halvorsen | Kỹ sư, mở xưởng | 0,95 u | Thấp và rộng vai, tóc búi cao, đai công cụ lớn và kính bảo hộ đẩy lên trán | Trạc 45 đến 50 tuổi, tóc vàng rơm. Tay áo xắn tới khuỷu, găng da, tạp dề thợ, vết dầu, số buồng 03-A trước ngực. Chiều cao tính tới đỉnh búi tóc | Xanh cobalt trầm `#6A8DB8` | Bình thường, bực, tập trung, vui khi sửa được, mệt | MVP |
-| RS-2 | Linh Tran | Thông dịch viên, mở khoang liên lạc | 1,05 u | Gầy cao, tai nghe vành lớn, áo khoác dài chạm gối, máy bảng cầm tay | Trạc 30 tuổi. Tóc bob, áo khoác dài xám nhạt, dây tai nghe vắt cổ, số buồng 05-A trước ngực | Tím chàm trầm `#8A7FC9` | Bình thường, lịch sự, bối rối trước thương nhân, lo, cười ngượng | MVP |
+| RS-1 | Ingrid Halvorsen | Kỹ sư, mở xưởng | 0,95 u | Thấp và rộng vai, tóc búi cao, đai công cụ lớn và kính bảo hộ đẩy lên trán | Trạc 45 đến 50 tuổi, tóc vàng rơm. Tay áo xắn tới khuỷu, găng da, tạp dề thợ xanh, vết dầu, mỗi vai một túi hộp, số buồng 03-A trước ngực. Cờ lê khổng lồ dài khoảng 0,8 u, vác vai. Chiều cao tính tới đỉnh búi tóc | Xanh cobalt trầm `#6A8DB8` | Bình thường, bực, tập trung, vui khi sửa được, mệt | MVP |
+| RS-2 | Linh Tran | Thông dịch viên, mở khoang liên lạc | 1,05 u | Gầy cao, tai nghe vành lớn, áo khoác xòe tới gối, khăn choàng, máy bảng cầm tay | Trạc 30 tuổi. Tóc bob, tai nghe tím có micro, áo khoác chần của trạm màu trắng ngà viền tím, khăn choàng tím dệt họa tiết sóng âm, số buồng 05-A trước ngực | Tím chàm trầm `#8A7FC9` | Bình thường, lịch sự, bối rối trước thương nhân, lo, cười ngượng | MVP |
 | RS-3 | Rafael Ortega (Rafa) | Hoa tiêu, mở khoang dẫn đường | 1,1 u | Dáng thẳng, mũ lưỡi trai hoa tiêu, khăn quàng dài buông sau lưng | Ria nhẹ, áo hoa tiêu có dây vai, bản đồ cuộn đeo lưng | Đỏ gạch trầm `#B8665C` | Bình thường, mơ màng nhìn bản đồ, tự tin, hoảng, hài hước | Sau MVP |
 | RS-4 | Amara Okafor | Nhà sinh học, mở nghiên cứu và nuôi | 1,0 u | Áo blouse dài, tóc xù lớn có kẹp, hộp mẫu đeo ngực | Blouse ngả vàng, găng cao su, kính lúp gập trên cổ, sổ ghi mẫu kẹp tay | Lục thẫm trầm `#6FA88A` | Bình thường, tò mò sáng mắt, buồn (cú lật Driftlife), giận, dịu dàng khi nuôi | Sau MVP |
 | RS-5 | Yusuf Demir | Trưởng cảng, thêm bến và tiện ích cảng | 1,15 u | Vai to, mũ cứng có đèn, áo phản quang, bộ đàm trước ngực | Râu rậm, cốc trà hay cầm tay, găng, áo phản quang bạc màu | Olive trầm `#9AA06A` | Bình thường, cau có, quát điều phối, hài lòng khi tàu đi đúng giờ, lo | Sau MVP |
@@ -173,14 +173,14 @@ Yêu cầu art thương nhân: tàu của mỗi chủng cần màu và hình kh�
 
 ### 2b.4 The Wardens: chế độ của Daskel (WD-P1, WD-P2, lính)
 
-Đơn vị chiến đấu (WD-01 đến WD-04) do gd-combat giữ, là lính Sennari mặc giáp của chế độ (không thêm chủng tộc, dùng rig Sennari, mặt che bằng mũ giáp). The Wardens là chế độ và quân của Daskel. File này giữ Daskel và Maro. Ngôn ngữ hình: sạch, nhẵn, đối xứng, kỷ luật, đối lập với thương nhân lấm lem và với mạng lưới cách mạng của Sevra (đồ chắp vá). Màu chung của chế độ: trắng xương `#EDEBE0` và lục acid `#7CFC3A` (đường sáng). Huy hiệu: ba vạch đứng song song, vạch giữa dài hơn, màu lục acid. Không dùng hình thoi vì trùng ký hiệu slot của Niamh.
+Đơn vị chiến đấu (WD-01 đến WD-04) do gd-combat giữ, là lính Sennari mặc giáp của chế độ (không thêm chủng tộc, dùng rig Sennari, mặt che bằng mũ giáp). The Wardens là chế độ và quân của Daskel. File này giữ Daskel và Maro. Ngôn ngữ hình: sạch, nhẵn, đối xứng, kỷ luật, đối lập với thương nhân lấm lem và với mạng lưới cách mạng của Sevra (đồ chắp vá). Màu chung của chế độ: tím đêm `#3E3E60` và xanh tím `#7078A0`, nhấn lục acid `#7CFC3A` (đường sáng), viền và gấu trắng xương `#EDEBE0`. Tông tối dễ chìm vào trời đêm và mặt xác tàu, nên trước khi vẽ lính và boss phải thử ở cỡ 83 px mỗi u trên nền map thật. Huy hiệu: ba vạch đứng song song, vạch giữa dài hơn, màu lục acid. Không dùng hình thoi vì trùng ký hiệu slot của Niamh.
 
 | Mã | Tên | Vai | Chiều cao | Silhouette | Ngoại hình | Màu nhận diện | Biểu cảm cần có | Nhãn |
 |---|---|---|---|---|---|---|---|---|
-| WD-P1 | Daskel, danh xưng tự phong First Warden | Độc tài cầm quyền Sennar, đứng đầu The Wardens, boss BS-5 (chương 3 đến 5, qua lời Maro và tín hiệu, tới Warden Rig ở chương 5). Ghét loài người vì cha là sĩ quan chết trong cuộc chiến vũ trụ đầu tiên giữa các hành tinh (tên cuộc chiến ở `cot-truyen.md` mục Tên mới), cái nhìn phiến diện của hắn | 2,0 u tính tới đỉnh vòng sáng (cao hơn Ilsume nhờ giáp và bục), rất gầy | Cao, tay dài quá gối, vòng sáng tròn sau gáy (halo), mặt nạ nhẵn, vai giáp nhọn đối xứng | Áo giáp choàng trắng xương không một vết bẩn, đường lục acid chạy dọc áo, huy hiệu chế độ trên ngực, không thấy mắt. Sạch vì hắn tin mình đang dọn dẹp | Trắng xương và lục acid | Bình thản, khinh miệt nhẹ, cuồng tín (mặt nạ nứt khi mất bình tĩnh), thương hại giả, giận lạnh khi nhắc tên Sevra hay cha mình | Sau MVP |
-| WD-P2 | Maro | Gián điệp của Daskel săn Sevra, chỉ huy toán bắt cóc. Người Sennari, giả thương nhân của một thương hội Sennari không có thật (tàu TA08), hai lần cập bến khi còn cải trang, lộ mặt ở N4 khi chỉ huy toán bắt cóc (C3.8) | 1,7 u khi cải trang (khom người), 2,0 u sau khi lộ | Cải trang: dáng thương nhân Sennari, áo choàng nghi lễ rút gọn, đội mũ trùm xếp nếp (không vẽ thành khăn trùm đầu của người thật), sạch hơn hẳn thương nhân thật. Lộ mặt: dáng cao gầy cùng kiểu Daskel, ít chi tiết hơn, giáp chế độ | Khi cải trang: áo xám không vết, đường lục acid mờ 10 phần trăm ở gáy, chi tiết thưởng cho người tinh ý, không ai cần nó để hiểu truyện (CP1). Lộ mặt: đường lục 100 phần trăm, bỏ mũ trùm, huy hiệu The Wardens. Da trắng ngọc, tóc xám đá chải ngược, mũi phẳng | Xám nhạt `#A3A8A0`, lục acid mờ khi cải trang, lục acid sáng khi lộ | Vồn vã, hào phóng, hỏi quá nhiều, khi lộ mặt thì phẳng lặng, soi mói | Sau MVP |
+| WD-P1 | Daskel, danh xưng tự phong First Warden | Độc tài cầm quyền Sennar, đứng đầu The Wardens, boss BS-5 (chương 3 đến 5, qua lời Maro và tín hiệu, tới Warden Rig ở chương 5). Ghét loài người vì cha là sĩ quan chết trong cuộc chiến vũ trụ đầu tiên giữa các hành tinh (tên cuộc chiến ở `cot-truyen.md` mục Tên mới), cái nhìn phiến diện của hắn | 2,0 u tính tới đỉnh vòng sáng (cao hơn Ilsume nhờ giáp và bục), rất gầy | Cao, tay dài quá gối, vòng sáng có gai sau gáy (halo), mặt nạ nhẵn nửa lục nửa đen, vai giáp lưỡi dao đối xứng | Áo dài cài chéo xanh tím không một vết bẩn, đường lục acid chạy dọc áo, áo choàng loang từ tím đêm xuống gấu trắng xương, huy hiệu chế độ trên ngực, không thấy mắt. Sạch vì hắn tin mình đang dọn dẹp | Tím đêm, xanh tím và lục acid | Bình thản, khinh miệt nhẹ, cuồng tín (mặt nạ nứt khi mất bình tĩnh), thương hại giả, giận lạnh khi nhắc tên Sevra hay cha mình | Sau MVP |
+| WD-P2 | Maro | Gián điệp của Daskel săn Sevra, chỉ huy toán bắt cóc. Người Sennari, giả thương nhân của một thương hội Sennari không có thật (tàu TA08), hai lần cập bến khi còn cải trang, lộ mặt ở N4 khi chỉ huy toán bắt cóc (C3.8) | 1,7 u khi cải trang (lưng gù, khúm núm), 1,8 u sau khi lộ | Cải trang: dáng thương nhân Sennari, áo mận chín lưng gù, cổ quạt lớn xám ngọc sau đầu, sạch hơn hẳn thương nhân thật. Lộ mặt: dáng cao gầy, áo dài cài chéo trơn cùng kiểu Daskel, cấp thấp hơn | Khi cải trang: áo mận không vết, đường lục acid mờ 10 phần trăm ở gáy, chi tiết thưởng cho người tinh ý, không ai cần nó để hiểu truyện (CP1). Lộ mặt: cởi áo cải trang, áo xanh tím, lục sáng ở cổ và huy hiệu The Wardens. Da trắng ngọc, tóc xám đá chải ngược, mũi phẳng | Mận chín `#5B3A55` và xám ngọc `#9DB0A8`, lục acid mờ khi cải trang. Xanh tím `#7078A0`, lục acid sáng khi lộ | Vồn vã, hào phóng, hỏi quá nhiều, khi lộ mặt thì phẳng lặng, soi mói | Sau MVP |
 
-Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng chung rig Sennari, mũ giáp che mặt, 3 biến thể theo loại đơn vị (gd-combat cấp danh sách). Yêu cầu art: Maro cần hai biến thể (cải trang và lộ mặt) dùng chung rig Sennari, đổi lớp phủ. Tàu của Maro cần sạch bất thường trong cảng (gd-quan lấy làm manh mối). Daskel là boss BS-5 nên ngoài 6 clip hội thoại (Idle, Nói, Chỉ tay, Giận, Rút, Rời) cần danh sách clip chiến đấu và cỡ boss do gd-combat cấp (`combat-driftlife.md`), Sau MVP.
+Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid dùng chung rig Sennari, mũ giáp che mặt, 3 biến thể theo loại đơn vị (gd-combat cấp danh sách). Yêu cầu art: Maro cần hai biến thể (cải trang và lộ mặt) dùng chung rig Sennari, đổi lớp phủ. Tàu của Maro cần sạch bất thường trong cảng (gd-quan lấy làm manh mối). Daskel là boss BS-5 nên ngoài 6 clip hội thoại (Idle, Nói, Chỉ tay, Giận, Rút, Rời) cần danh sách clip chiến đấu và cỡ boss do gd-combat cấp (`combat-driftlife.md`), Sau MVP.
 
 ### 2b.5 Người phụ (NP-1 đến NP-4) và Sevra (NP-5), Sau MVP
 
@@ -190,13 +190,13 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 | NP-2 | Bram Kowalski | Trưởng xuồng tiếp tế Lantern, tàu TA03, chương 1 qua sóng, chương 2 hiện hình | 1,2 u | Vóc to, râu, mũ nồi, thùng hàng sau lưng | Nâu sẫm `#6B5640` | Bình thường, than thở, vui, xin thêm | MVP (chỉ giọng), Sau MVP (hiện hình) |
 | NP-3 | Elias Vance | Thủ lĩnh The Remainers, chương 3 | 1,15 u | Cao gầy, áo bạc màu, băng tay cũ | Xám bạc `#8C95A0` | Bình thường, khắc nghiệt, sợ giấu | Sau MVP |
 | NP-4 | Wren | Đứa trẻ sinh trên The Raft, chương 3 và kết | 0,6 u | Rất nhỏ, đầu tròn, áo thùng thình vá | Xanh lá nhạt `#E4F0D0` | Bình thường, tò mò, ngạc nhiên, vui | Sau MVP |
-| NP-5 | Sevra Ilvane (trạng thái 2 của TR-2 Ilsume) | Người thừa kế hợp pháp của Ilvane (Steward of Sennar, cha của Sevra, bị Daskel lật đổ, chết trong giam cầm). Giả làm Ilsume để trốn Daskel. Người chơi cứu ở cuối chương 3 (C3.8), hộ tống ở chương 5, nhận tọa độ thật | 1,6 u | Bỏ mạng và mũ nhọn, thân thon cùng rig Sennari với Ilsume, khuôn mặt trẻ, tóc buộc gọn, dáng thẳng hơn dáng bà lão giả | Hồng rượu trầm `#A5667A` (cùng Ilsume), thêm nhấn nhỏ là huy hiệu nhà Ilvane ở cổ áo, không dùng trắng xương và lục acid | Bình thường, kiệt sức, sợ, quyết tâm, đau buồn khi nhắc cha, nhẹ nhõm khi được nhận ra | Sau MVP |
+| NP-5 | Sevra Ilvane (trạng thái 2 của TR-2 Ilsume) | Người thừa kế hợp pháp của Ilvane (Steward of Sennar, cha của Sevra, bị Daskel lật đổ, chết trong giam cầm). Giả làm Ilsume để trốn Daskel. Người chơi cứu ở cuối chương 3 (C3.8), hộ tống ở chương 5, nhận tọa độ thật | 1,6 u | Bỏ mạng và mũ nhọn, thân thon cùng rig Sennari với Ilsume, khuôn mặt trẻ, tóc buộc gọn, dáng thẳng hơn dáng bà lão giả | Hồng rượu trầm `#A5667A` (cùng Ilsume), thêm nhấn nhỏ là huy hiệu nhà Ilvane ở cổ áo, không dùng xanh tím và lục acid của The Wardens | Bình thường, kiệt sức, sợ, quyết tâm, đau buồn khi nhắc cha, nhẹ nhõm khi được nhận ra | Sau MVP |
 
 ## 3. Tham số
 
 | Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
 |---|---|---|---|---|---|---|
-| Điểm ảnh mỗi u (1080p) | 108 | 72 (720p) đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | ước (1920 chia 17,8 u, 720p là 72 điểm ảnh một u) |
+| Điểm ảnh mỗi u khi vẽ asset | 108 | 72 đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | quy cách vẽ, không đổi theo camera. Trên màn camera size 5,7 hiện 95 (1080p), 63 (720p) |
 | Chiều cao nhân loại | 0,8 đến 1,2 u | 0,8 đến 1,3 | Nhân vật lớn | Nhỏ | Silhouette | ước |
 | Màu chính mỗi nhân vật | 6 | 4 đến 8 | Mịn hơn | Dễ đọc hơn | Art | ước |
 | Màu nhấn nhỏ mỗi nhân vật | 2 | 1 đến 3 | Chi tiết | Gọn | Art | ước |
@@ -214,7 +214,7 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 | Chơi 1 người, ba buồng tắt | Tên trên buồng lấy từ ba preset chưa dùng, hiện ở cảnh mở |
 | Người vào sau trùng slot với nhân vật đã rời | Nhận lại đúng nhân vật cũ nếu cùng tài khoản, không thì preset trống đầu tiên khác theo thứ tự ở luật 11 |
 | Hai người chơi cùng chọn một màu | Không cho, màu gắn slot, slot gắn nhân vật |
-| Màu nhận diện trùng giữa NPC và Driftlife | Đề xuất gd-combat dùng gam lục lam phát quang và tím sẫm cho Driftlife, tránh cam, vàng chanh, hồng tím và cặp trắng xương lục acid. gd-combat chưa xác nhận, nếu không đổi thì chấp nhận và kiểm ở review art |
+| Màu nhận diện trùng giữa NPC và Driftlife | Đề xuất gd-combat dùng gam lục lam phát quang và tím sẫm cho Driftlife, tránh cam, vàng chanh, hồng tím và lục acid. gd-combat chưa xác nhận, nếu không đổi thì chấp nhận và kiểm ở review art |
 | Vỏ bộ đồ cấp cao đổi màu bộ đồ | Không đổi màu slot, chỉ thêm tấm giáp xám |
 | Maro lộ mặt ở N4 (C3.8) | Hiện biến thể lộ mặt khi chỉ huy toán bắt cóc. Ở cảng Maro chỉ xuất hiện trong dáng cải trang (gd-quan, TA08 hai lần cập bến) |
 | Người chơi đổi tên | Tên đổi được, hồ sơ không đổi (màu, silhouette, nghề không đổi theo tên) |
@@ -245,9 +245,9 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 
 ## 7. Yêu cầu cho art, UI, tutorial, audio (gửi GDM để vào tab Assets)
 
-Yêu cầu chung: 2D vector, rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
+Yêu cầu chung: nhân vật người chơi là model 3D dựng từ tranh 2D (Lead 2026-12-24), NPC và thương nhân là 2D vector. Rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
-Tải art theo hướng (camera isometric, đợt 11): số hướng vẽ chưa chốt, đề xuất cách A của `art/art-style-chung.md` mục 9, tức 2 hướng vẽ (chéo xuống, chéo lên) lật gương ra 4 hướng chéo, bảng quy đổi 8 hướng ở `nguoi-choi.md` 7c. Theo cách A: ngoài không gian 17 clip thành 34 bộ hình, trong trạm 7 clip thành 14 bộ hình (gộp clip 2 và 3 vì đã có hai hướng vẽ), tổng 48 bộ mỗi skin. Cách B là 100 bộ, cách C là 125 bộ, bản 3 hướng cũ là 75 bộ. Số bộ hình ở các bảng dưới tính theo cách chốt cuối. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
+Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c), nên mỗi clip chỉ làm một lần trên rig, không nhân theo hướng vẽ. Ngoài không gian 17 clip, trong trạm 7 clip MVP. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
 
 Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin):
 
@@ -271,13 +271,31 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 16 | Ping chỉ tay | 0,3 | Không | MVP |
 | 17 | Bắn Plasma Tether (giữ, kéo theo mục tiêu) | 0,5 | Không | MVP |
 
-Clip trong trạm (isometric, đi 8 hướng dùng hướng vẽ theo bảng 7c của `nguoi-choi.md`, đề xuất 2 hướng vẽ chéo xuống và chéo lên, lật gương):
+Dáng đã dựng trên bản web (đợt 26, dựng bằng khớp, hòa giữa hai dáng 0,1 đến 0,2 giây, PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Mô phỏng, tầm, va chạm và thời gian dùng đồ không đổi theo dáng:
+
+| Clip | Phải thấy gì |
+|---|---|
+| 1 Idle trôi | Người thả lơ lửng. Sau 5 giây đứng yên có cử chỉ riêng: Việt vươn vai nhìn xa, Niamh liếc đồng hồ Oxy ở cổ tay |
+| 2 Bay | Lấy đà thì gập người đẩy tới, vào cua thì nghiêng vào trong |
+| 3 Hãm | Chân đưa ra trước, tay dang |
+| 4 Lướt | Duỗi thẳng, tay ép sát người, vòi phụt dài |
+| 5 Nhặt | Với tay tới vật |
+| 6 Khai thác | Khoan: hai tay ghì, rung nhỏ. Cắt: một tay cắt, tay kia che mặt |
+| 7 Bắn vũ khí | Thân ngả ra sau, tay co, mạnh theo súng (`vat-pham.md` 2.4) |
+| 8 Kéo vật | Người đổ về trước, tay vòng ra sau giữ dây, chân đạp |
+| 9 Kích Recall | Giơ tay lên cao |
+| 12 Trúng đòn | Gập bụng 0,25 giây, bật theo hướng đòn |
+| 13 Ngạt | Hai tay ôm, người run |
+| 17 Bắn Plasma Tether | Hai chân đạp, người ngả sau, căng dần theo thanh bắt |
+
+Ở cảng: đứng thì có thở, bưng thùng thì ngả lưng và bước ngắn, giao hàng thì đưa hai tay ra. Chưa dựng riêng: 10 Chia Oxy, 11 Trao đồ, 14 Được cứu, 15 Gục, 16 Ping.
+
+Clip trong trạm (isometric, đi 8 hướng, model quay theo hướng đi, `nguoi-choi.md` 7c):
 
 | # | Clip | Thời lượng | Loop | Nhãn |
 |---|---|---|---|---|
 | 1 | Idle | 2,0 | Có | MVP |
-| 2 | Đi (cách A: một clip, hai hướng vẽ chéo xuống và chéo lên, lật gương cho trái, phải) | 0,8 | Có | MVP |
-| 3 | Đi hướng vẽ riêng cho lên hoặc xuống màn hình (chỉ khi artist chọn cách B hoặc C, cách A gộp vào clip 2 và bỏ dòng này) | 0,8 | Có | MVP |
+| 2 | Đi | 0,8 | Có | MVP |
 | 4 | Mang thành phẩm (đi) | 0,8 | Có | MVP |
 | 5 | Lấy và giao thành phẩm | 0,4 | Không | MVP |
 | 6 | Tương tác | 0,5 | Không | MVP |
@@ -409,3 +427,8 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-24 | Bỏ tàn nhang của Niamh, hình chuẩn không có | Lead: "Nghe này cứ theo hình mới nhé" | GDM |
 | 2026-12-24 | Thêm chi tiết ngoại hình theo concept: tuổi, tóc và số buồng của Ingrid, Linh. Maro đội mũ trùm thay khăn, mũi phẳng. Hình huy hiệu The Wardens | GDM duyệt concept 24/12 | GDM |
 | 2026-12-24 | Đồ ngoài không gian có vòi đẩy nhỏ dưới đáy ba lô từ cấp 0 | Lead: "Thêm vòi nhỏ" | GDM |
+| 2026-12-24 | Nhân vật người chơi là model 3D: mục 7 bỏ số hướng vẽ sprite, lật gương và clip đi theo hướng riêng, giữ danh sách clip. Chung rig với người vớt: TBD | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Ingrid thêm cờ lê khổng lồ và túi hộp ở vai. Linh mặc áo khoác của trạm, khăn choàng tím | Hình chốt của nhánh Art, GDM duyệt, Lead cho lấy về main | GDM |
+| 2026-12-24 | Việt, Niamh, Daskel, Maro theo hình mới của nhánh Art: Niamh 0,94 u, tóc thả qua gối. Việt bỏ túi đùi. The Wardens đổi sang tông tối xanh tím nhấn lục. Maro lộ mặt 1,8 u, áo cải trang mận chín | Lead: "Lấy các bản art mới đi nhé" | GDM |
+| 2026-12-24 | Đồ ngoài không gian theo hình mới của nhánh Art: phụ kiện của Niamh xám than, hồng trên vải trầm hơn màu slot giao diện | Lead: "Oke follow theo Art mới nhé", "sửa lại hết đi cho đồng bộ" | GDM |
+| 2026-12-24 | Dáng đã dựng trên bản web khớp danh sách clip (mục 7). Cỡ trên màn theo camera 5,7 | Đợt 26 phần D | gd-tech |

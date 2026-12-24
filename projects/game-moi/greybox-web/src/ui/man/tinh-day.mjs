@@ -1,12 +1,15 @@
 // UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt. Bấm một lần là bỏ qua.
-// Hình là khối chờ Art. Hai dòng radio tự động của trạm hiện cùng cảnh.
+// Hình là khoang ngủ đông lúc hỏng, có một buồng mở. Chưa có hình thì vẽ khối buồng. Hai dòng radio tự động của trạm hiện cùng cảnh.
 import { el, nut } from '../bo.mjs';
+import { hinhKhoang } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 
 export const id = 'tinh-day';
 
 export function dung(mo, lam = {}) {
-  const buong = el('div', null, mo.buong.map((sang) => {
+  const tranh = hinhKhoang('ngu', true);
+  if (tranh) Object.assign(tranh.style, { height: '560px', objectFit: 'contain' });
+  const buong = tranh ?? el('div', null, mo.buong.map((sang) => {
     const o = el('div');
     Object.assign(o.style, {
       width: '220px', height: '420px', borderRadius: '110px', borderStyle: 'solid', borderWidth: '2px',
@@ -14,13 +17,13 @@ export function dung(mo, lam = {}) {
     });
     return o;
   }));
-  Object.assign(buong.style, { display: 'flex', gap: '64px' });
+  if (!tranh) Object.assign(buong.style, { display: 'flex', gap: '64px' });
   const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
   const radio = el('div', 'ui-phu', (mo.radio ?? []).map((d) => el('div', null, `${d.ten}: ${d.cau}`)));
   const e = el('div', null, [buong, radio, boQua]);
   Object.assign(e.style, {
     position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-    gap: '96px', background: 'var(--ui-nen)', pointerEvents: 'auto',
+    gap: tranh ? '40px' : '96px', background: 'var(--ui-nen)', pointerEvents: 'auto',
   });
   // Bấm chỗ nào cũng bỏ qua cả cảnh. Nút tự xử lý lượt bấm của nó.
   e.addEventListener('click', (ev) => { if (!ev.target.closest?.('button')) lam.boCanh?.(); });

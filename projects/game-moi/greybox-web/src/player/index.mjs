@@ -11,14 +11,16 @@ import { resetTow, syncPods, dragPod } from './tow.mjs';
 import { lucRia, xoaRia } from '../map/ria.mjs';
 import { khuTai } from '../map/vien.mjs';
 
+const AIM_HOLD = 0.4; // giây, còn nhìn theo con trỏ sau lần dùng trang bị cuối (Lead 2026-12-24)
 const states = new WeakMap();
 const ZERO = () => ({ x: 0, z: 0 });
 
 function freshState() {
   return {
     self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(),
-    pushTicks: 0, dashTicks: 0, cooldownTicks: 0, invulnTicks: 0, stunTicks: 0, hitStunTicks: 0, stuckTicks: 0,
+    pushTicks: 0, dashTicks: 0, cooldownTicks: 0, invulnTicks: 0, stunTicks: 0, hitStunTicks: 0, stuckTicks: 0, aimTicks: 0,
     hold: null, bottleLock: false, eLock: false, bottleHealed: 0, cargo: 0,
+    shot: null, // phát vừa bắn trong bước này, gear chạy trước player
     hits: [], touching: new Set(), zone: null, inCorridor: false, leftCorridor: false, warned: new Set(), started: false,
   };
 }
@@ -31,7 +33,7 @@ function reset(ctx) {
   ctx.player = Object.assign(ctx.player || {}, {
     x: spawn.x, z: spawn.z, vx: 0, vz: 0, faceX: Math.cos(face), faceZ: Math.sin(face), forceX: 0, forceZ: 0,
     radius: p.radius, oxygen: p.oxyMax, oxygenMax: p.oxyMax, mode: 'flying', dashing: false, dashCooldown: 0,
-    invulnerable: false, stunTime: 0, bottles: Math.max(0, Math.min(p.bottleStart, p.bottleCarry)), hold: null, prompt: null, hitStun: 0,
+    invulnerable: false, stunTime: 0, bottles: Math.max(0, Math.min(p.bottleStart, p.bottleCarry)), hold: null, prompt: null, hitStun: 0, aiming: false,
   });
   ctx.trip = Object.assign(ctx.trip || {}, {
     state: 'ready', steps: 0, time: 0, exitKind: null, beaconsFound: [], cachesUsed: [], nodesDone: [], cargoKg: 0,
@@ -51,7 +53,7 @@ function enterScene(ctx, { x, z, facingDeg }) {
   stopMotion(state);
   // Đòn trúng cùng bước với lúc qua cổng vẫn trừ Oxy, nhưng không đẩy sang cảnh mới.
   state.hits = state.hits.map((h) => ({ ...h, pushX: 0, pushZ: 0 }));
-  Object.assign(state, { touching: new Set(), stuckTicks: 0, zone: null, inCorridor: inRect(ctx.map.corridor, x, z) });
+  Object.assign(state, { touching: new Set(), stuckTicks: 0, aimTicks: 0, zone: null, inCorridor: inRect(ctx.map.corridor, x, z) });
   const face = ((facingDeg || 0) * Math.PI) / 180;
   Object.assign(ctx.player, {
     x, z, vx: 0, vz: 0, forceX: 0, forceZ: 0, faceX: Math.cos(face), faceZ: Math.sin(face), dashing: false, hold: null, prompt: null,
@@ -105,6 +107,7 @@ export function init(ctx) {
   ctx.events.on('creature:hit', (hit) => {
     if (ctx.game && ctx.trip.state === 'flying') states.get(ctx).hits.push({ ...hit, creature: true });
   });
+  ctx.events.on('gear:shot', (shot) => { states.get(ctx).shot = shot; });
   ctx.events.on('trip:reset', () => restart(ctx));
   ctx.events.on('map:loaded', () => restart(ctx));
   ctx.events.on('player:teleport', ({ x, z }) => {
@@ -147,6 +150,24 @@ function turnFace(me, want, turnSpeed, dt) {
   me.faceZ = Math.sin(a);
 }
 
+// Bắn thì bị đẩy ngược lại (đợt 26, phần E, RecoilProfile.csv): cộng vào vận tốc của người, độ hãm đang có tự kéo về.
+// Đang giữ phím bay thì đẩy nhẹ hơn. Đứng sát hazard mà lùi vào thì bỏ.
+function giatLui(ctx, state, p, moving) {
+  const { shot } = state;
+  state.shot = null;
+  const so = shot && ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === shot.id);
+  if (!so || state.dashTicks) return;
+  const v = so.PushSpeed * (moving ? so.MovingFactor : 1);
+  const xa = (v * v) / (2 * p.decel);
+  const me = ctx.player;
+  for (const h of hazardList(ctx)) {
+    if (h.startX === undefined) continue;
+    const sau = stripDistance(h, me.x - shot.dirX * xa, me.z - shot.dirZ * xa) - p.radius;
+    if (sau < so.HazardMargin && sau < stripDistance(h, me.x, me.z) - p.radius) return;
+  }
+  state.self = { x: state.self.x - shot.dirX * v, z: state.self.z - shot.dirZ * v };
+}
+
 // Bước 3: vận tốc, di chuyển, va chạm.
 function move(ctx, state, p, dt, stunned) {
   const me = ctx.player;
@@ -155,16 +176,22 @@ function move(ctx, state, p, dt, stunned) {
   const hamRia = ctx.rimFlow?.active ? ctx.map?.rim?.inputFactor ?? 1 : 1;
   const keys = stunned ? ZERO() : { x: (input.moveX || 0) * hamRia, z: (input.moveZ || 0) * hamRia };
   const moving = Math.hypot(keys.x, keys.z) > 1e-6;
-  const aim = aimDirection(ctx);
+  // Bình thường quay mặt theo hướng bay, đứng yên thì giữ hướng cũ. Đang dùng trang bị mới quay về con trỏ.
+  // Hướng bắn đọc thẳng con trỏ ở gear nên không đổi theo thân.
+  const using = input.fire || input.fireHeld || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle');
+  state.aimTicks = using ? Math.round(AIM_HOLD / dt) : Math.max(0, state.aimTicks - 1);
+  const aim = state.aimTicks ? aimDirection(ctx) : null;
+  me.aiming = !!aim;
   turnFace(me, aim || (moving ? clampLength(keys, 1) : null), p.turnSpeed, dt);
+
+  giatLui(ctx, state, p, moving);
 
   // Dash: Oxy phải lớn hơn chi phí, hồi tính từ đầu cú Dash.
   let dashCost = 0;
   const noDash = !!ctx.tow.attachedId && !p.towDash;
   if (input.dash && !stunned && !noDash && !state.dashTicks && !state.cooldownTicks && me.oxygen > p.dashCost) {
-    const look = aim || { x: me.faceX, z: me.faceZ };
     const len = moving ? Math.hypot(keys.x, keys.z) : 1;
-    const dir = moving ? { x: keys.x / len, z: keys.z / len } : look;
+    const dir = moving ? { x: keys.x / len, z: keys.z / len } : { x: me.faceX, z: me.faceZ };
     state.dash = { x: dir.x * p.dashSpeed, z: dir.z * p.dashSpeed };
     state.dashTicks = Math.max(1, Math.round(p.dashDuration / dt));
     state.cooldownTicks = Math.round(p.dashCooldown / dt);
@@ -213,7 +240,7 @@ function move(ctx, state, p, dt, stunned) {
   }
   // Rìa map mở: phần riêng, tự lên và tự tắt trong lucRia. Không trừ Oxy, không tính trúng đòn, Dash không chặn.
   state.rim = lucRia(ctx, dt); // đúng một lần mỗi bước, trước khi dời người
-  const forceAvg = clampLength({ x: flowAvg.x + pushAvg.x + state.rim.x, z: flowAvg.z + pushAvg.z + state.rim.z }, p.forceCap);
+  const forceAvg = tongLuc(flowAvg, pushAvg, state.rim, p.forceCap);
 
   const disp = { x: (selfAvg.x + forceAvg.x) * dt, z: (selfAvg.z + forceAvg.z) * dt };
   const pos = { x: me.x, z: me.z };
@@ -320,9 +347,15 @@ function warn(ctx, state, p) {
   }
 }
 
+// Trần lực ngoài chỉ áp cho luồng và cú đẩy. Lực rìa đi riêng: đang ở rìa thì nó phải thắng (Lead 2026-12-24: đẩy mạnh vào trong).
+function tongLuc(flow, push, rim, cap) {
+  const f = clampLength({ x: flow.x + push.x, z: flow.z + push.z }, cap);
+  return { x: f.x + rim.x, z: f.z + rim.z };
+}
+
 function publish(ctx, state, p, dt, reeling) {
   const me = ctx.player;
-  const force = clampLength({ x: state.flow.x + state.push.x + state.rim.x, z: state.flow.z + state.push.z + state.rim.z }, p.forceCap);
+  const force = tongLuc(state.flow, state.push, state.rim, p.forceCap);
   const self = state.dashTicks ? state.dash : state.self;
   Object.assign(me, {
     vx: self.x + force.x,

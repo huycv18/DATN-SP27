@@ -3,6 +3,7 @@
 // Dải bay tự do (từ map.rim.base tới map.rim.edge) có vệt thưa rồi dày dần, từ edge trở ra dày nhất.
 // edge đổi được lúc đang bay, chưa có thì coi như trùng base (dải rộng 0).
 import { createRng, hashSeed } from '../core/rng.mjs';
+import { MAU } from './mau.mjs';
 import { sauTrongGoc, veGoc, veVien } from '../map/ria.mjs';
 
 const mix = ([a, b], t) => a + (b - a) * t;
@@ -58,7 +59,7 @@ export function streaksIn(map, area, time, flow = null, cache = new Map()) {
       if (fade <= 0) continue;
       out.push({
         x, z, tx: x - ux * len, tz: z - uz * len,
-        width: def.width * (0.85 + 0.15 * force),
+        width: def.width * (0.85 + 0.15 * force) * (swept ? 1.8 : 1), // đang bị cuốn thì vệt gió rõ hơn
         // Chỉ mờ ở hai đầu quãng, để vệt không hiện ra hay mất đột ngột.
         alpha: MAX_ALPHA * fade,
       });
@@ -82,7 +83,7 @@ export function createStreaks() {
     if (!list.length) return;
     const k = cam.scale();
     g.lineCap = 'round';
-    g.strokeStyle = '#96877A'; // nâu xám, mo-ta-greybox-web.md mục 3
+    g.strokeStyle = MAU.streak;
     for (const s of list) {
       const a = cam.toScreen(s.x, s.z, 0);
       const b = cam.toScreen(s.tx, s.tz, 0);

@@ -11,7 +11,7 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 |---|---|---|
 | Engine, nền tảng | Unity, PC, để mở đa nền tảng | LOCKED |
 | Người chơi | Solo hoặc co-op online 2 đến 4 người. MVP là Solo và 2 người | LOCKED |
-| Hình ảnh | Cảnh 3D, asset 2D, camera isometric (45, 45, 0), orthographic, 5 lớp sâu | LOCKED |
+| Hình ảnh | Cảnh 3D, nhân vật người chơi 3D, asset khác 2D, camera isometric (45, 45, 0), orthographic, 5 lớp sâu | LOCKED |
 | Kinh doanh | Bán đứt | LOCKED |
 | Nhóm | 1 GD, 4 dev, 1 artist 2D. MVP bị giới hạn bởi Art | LOCKED GD-SCOPE-01 |
 | Sheet GDD | https://docs.google.com/spreadsheets/d/1NayaWIuhGD9p3Czlff9sCubY610Ksye4bo97R_QqPdE | Bản trên Sheet chưa cập nhật theo đợt 14 |

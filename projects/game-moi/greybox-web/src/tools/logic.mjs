@@ -93,18 +93,16 @@ function cachHop(v, x, z) {
 const WORLD_MAP_X = 230;
 const WORLD_MAP_Y = 151;
 
-// World Map của map có hình dáng: thu tỷ lệ và đặt tâm cho cả viền vừa khung, chừa lề cho tiêu đề. Tính ở góc nhìn 45 độ.
-function vuaKhung(vien, [w, h], [a, b]) {
-  const u = khungVien(vien.map(([x, z]) => [x - z, x + z]));
-  const k = Math.min(1, (w - 60) / ((u.maxX - u.minX) * a), (h - 110) / ((u.maxZ - u.minZ) * b));
-  const [mu, mv] = [(u.minX + u.maxX) / 2, (u.minZ + u.maxZ) / 2];
-  return { tiLe: [a * k, b * k], tam: { x: (mu + mv) / 2, z: (mv - mu) / 2 } };
-}
+// World Map của map có hình dáng nằm trên tranh map của Art, nên chỗ, cỡ và phép chiếu lấy đúng theo tranh
+// (anh/ui/tranh/map-vung.json: man và u_sang_px, tranh lớn gấp đôi). Test so hai bên.
+export const KHUNG_TRANH = { x: 58, y: 112, w: 1464, h: 910, tiLe: [1.555635, 1.1], tam: { x: 240, z: 47.5 } };
 
 export function khungBanDo(ctx, id) {
   const d = ctx.data.MapDisplay.find((m) => m.MapDisplayID === id);
   const [w, h] = d.PanelSize;
   const giua = d.Anchor !== 'TopRight';
+  // Đang đánh Scrapmaw thì Minimap còn nửa cỡ, để không che neo và dây điện (Art 2026-12-24).
+  if (id === 'minimap' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state)) return { ...khungBanDo({ ...ctx, boss: null }, id), x: 1920 - d.Margin[0] - w / 2, w: w / 2, h: h / 2, tiLe: d.PixelPerU.map((v) => v / 2) };
   return {
     x: giua ? (1920 - w) / 2 : 1920 - d.Margin[0] - w,
     y: giua ? (1080 - h) / 2 : d.Margin[1],
@@ -112,14 +110,53 @@ export function khungBanDo(ctx, id) {
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
     ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
-    ...(id === 'world_map' && ctx.map?.rim?.vien && vuaKhung(ctx.map.rim.vien, d.PanelSize, d.PixelPerU)),
+    ...(id === 'world_map' && ctx.map?.rim?.vien && KHUNG_TRANH),
   };
 }
 
 export const mauBanDo = (ctx, id) => ctx.data.MapDisplayElement.find((e) => e.MapDisplayElementID === id)?.Color ?? '#FFFFFF';
 
+const cachDoan = (p, [[ax, az], [bx, bz] = [ax, az]]) => {
+  const [dx, dz] = [bx - ax, bz - az];
+  const t = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.z - az) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(p.x - ax - dx * t, p.z - az - dz * t);
+};
+
+/** Địa danh vừa tới gần mà chưa biết. giu: nhớ qua các chuyến (Keep World), không thì hết chuyến là quên. */
+export function diaDanhMoi(ctx, thay) {
+  const { map, player: p } = ctx;
+  if (!map || trongCinder(map)) return [];
+  const r = ctx.data.MapPlace?.find((v) => v.MapPlaceID === 'POCKET-MOUTH')?.DiscoveryRadius ?? 0;
+  return [
+    ...(map.pockets ?? []).filter((v) => !thay.has(v.id) && v.mouths.some((m) => Math.hypot(m.x - p.x, m.z - p.z) <= r)).map((v) => ({ id: v.id, giu: false })),
+    ...(map.places ?? []).filter((v) => !thay.has(v.id) && cachDoan(p, v.path) <= v.r).map((v) => ({ id: v.id, giu: true })),
+  ];
+}
+
+/** Địa danh có tên trên World Map, từ tây sang đông: vùng đã vào, hẻm, cụm mốc và ngách đã biết. */
+export const diaDanhDaBiet = (ctx, su) => vatTrenBanDo(ctx, su?.thay)
+  .filter((v) => v.ten && v.loai !== 'ZoneBounds' && (v.loai !== 'AreaLabel' || su?.vung?.has(v.ten)))
+  .sort((a, b) => a.x - b.x);
+
+/** Xếp nhãn không đè nhau. nhan: [{ x, y, w, h, can }] theo thứ tự ưu tiên, x y là chỗ của địa danh. chan: ô đã có hình.
+ *  Trả tâm của từng nhãn, null khi hết chỗ. khe: cách dấu bao xa. can: buộc phải hiện, hết chỗ thì về đúng chỗ của nó. */
+export function xepNhan(nhan, chan, k) {
+  const da = [...chan];
+  const de = (a, b) => Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 6 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + 4;
+  return nhan.map((n) => {
+    const [dx, dy] = [n.w / 2 + (n.khe ?? 34), n.h / 2 + (n.khe ?? 34)];
+    const cho = [[0, 0], [0, -dy], [0, dy], [dx, 0], [-dx, 0], [dx, -dy], [-dx, -dy], [dx, dy], [-dx, dy], [0, -dy * 1.8], [0, dy * 1.8]]
+      .map(([x, y]) => ({ x: n.x + x, y: n.y + y, w: n.w, h: n.h }))
+      .find((o) => o.x - o.w / 2 > k.x + 8 && o.x + o.w / 2 < k.x + k.w - 8 && o.y - o.h / 2 > k.y + 8 && o.y + o.h / 2 < k.y + k.h - 8 && !da.some((d) => de(o, d)));
+    const o = cho ?? (n.can ? { x: n.x, y: n.y, w: n.w, h: n.h } : null);
+    if (o) da.push(o);
+    return o && { x: o.x, y: o.y };
+  });
+}
+
 // Mọi thứ được phép vẽ lên World Map và Minimap, ngoài vật cản đã mở sương. Tên loại theo MapDisplayElement.
-export function vatTrenBanDo(ctx) {
+// thay: mã địa danh đã phát hiện.
+export function vatTrenBanDo(ctx, thay = new Set()) {
   const map = ctx.map;
   if (!map) return [];
   const ra = [];
@@ -136,8 +173,16 @@ export function vatTrenBanDo(ctx) {
       const l = map.landmarks?.find((v) => v.id === id);
       if (l) ra.push({ loai, x: l.x, z: l.z });
     }
+    for (const n of map.places ?? []) {
+      if (!thay.has(n.id)) continue;
+      const cuoi = n.path.at(-1);
+      ra.push({ loai: n.kind, ten: n.name, chuThich: n.note, x: (n.path[0][0] + cuoi[0]) / 2, z: (n.path[0][1] + cuoi[1]) / 2 });
+    }
+    (map.pockets ?? []).forEach((n, i) => {
+      if (thay.has(n.id)) ra.push({ loai: n.open ? 'PocketOpen' : 'PocketClosed', ten: n.name, chuThich: n.note, so: i + 1, x: (n.rooms[0] ?? n.mouths[0]).x, z: (n.rooms[0] ?? n.mouths[0]).z });
+    });
   }
-  for (const b of map.beacons ?? []) if (b.known || ctx.trip?.beaconsFound?.includes(b.id)) ra.push({ loai: 'RecallBeacon', id: b.id, x: b.x, z: b.z });
+  for (const b of map.beacons ?? []) if (b.known || ctx.trip?.beaconsFound?.includes(b.id)) ra.push({ loai: 'RecallBeacon', id: b.id, x: b.x, z: b.z, ...(b.active === false && { bat: false }) });
   if (ctx.player) ra.push({ loai: 'Player', x: ctx.player.x, z: ctx.player.z, faceX: ctx.player.faceX, faceZ: ctx.player.faceZ });
   return ra;
 }
@@ -210,7 +255,7 @@ function dongBuong(ctx) {
   if (tow?.attachedId) {
     ra.push(`Đang kéo buồng: tốc độ x${so(ctx.params['TowProfile.SoloSpeedMultiplier'])}, Oxy x${so(ctx.params['TowProfile.TowOxyMultiplier'])}, không Dash`);
   }
-  if (trongCinder(ctx.map) && tow?.pods?.length) ra.push(`Buồng đã đưa về B1: ${tow.pods.filter((b) => b.delivered).length}/${tow.pods.length}`);
+  if (trongCinder(ctx.map) && tow?.pods?.some((b) => !b.delivered)) ra.push(`Buồng đã về Bến kéo: ${tow.pods.filter((b) => b.delivered).length}/${tow.pods.length}`);
   return ra;
 }
 
@@ -257,7 +302,7 @@ export function moHinhChoi(ctx) {
   const gear = ctx.gear;
   const slots = gear?.slots ?? g.loadout;
   return {
-    ngay: g.flags.night ? `Ngày ${g.day}, đi đêm (số thử)` : `Ngày ${g.day}, ${TEN_PHA[g.phase].toLowerCase()}`,
+    ngay: g.flags.night ? `Ngày ${g.day}, đi đêm` : `Ngày ${g.day}, ${TEN_PHA[g.phase].toLowerCase()}`,
     nhiemVu: nhiemVu(ctx),
     o: slots.map((id, i) => ({
       so: i + 1,

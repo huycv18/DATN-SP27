@@ -99,3 +99,24 @@ Ngày 2026-12-24. Lead chọn vòi nhỏ dưới đáy ba lô ngay từ cấp 0.
 - Tờ co-op: lửa chỉ ở hai cảnh kéo buồng. PNG `dang/*-op-*.png` có vòi, không lửa. Dáng chia Oxy vòi gần như khuất sau tay.
 - `voi.py` còn giữ chỗ đặt vòi cho `../vanh-dai/dung.py` (tranh SF1).
 - Thêm vòi vào dáng mới: thêm một dòng trong bảng `CHO` rồi gọi `gan()`.
+
+# ART-64 phần B: thay đồ ngoài không gian mới
+
+Ngày 2026-12-24. Ảnh AI, concept, chưa duyệt. Mẫu chỉ lấy ở `chinh/`. Hình đồ cũ không dùng làm mẫu.
+
+| Tờ | Lượt sinh | Nguồn |
+|---|---|---|
+| `../map-ngoai/gen/nguoi-xien-v2.png` | 2/4 | `nguoi-xien-v2a-1.png`, ba lô Niamh lấy ở `v2b` (lượt đầu vẽ thành ống tròn như của Việt). Ghép: `../map-ngoai/nguoi_xien.py` |
+| `dang-cam-do-hai-nguoi.png` | 3/4 | `gen/cam-viet-v2a-1.png`, `gen/cam-niamh-v2b-1.png`. Lượt `cam-niamh-v2a` bỏ vì dụng cụ nhỏ hơn khung 10 đến 18 phần trăm |
+| `thao-tac-co-op.png` | 3/4 | `gen/op-viet-v2a-1.png`, `gen/op-niamh-v2a-1.png`, mặt dáng kéo lấy ở `gen/lao-ngoai-v2-1.png` để nhìn theo hướng bay |
+| `../vanh-dai/sf1-vanh-dai-ngoai.png` | 0 | `dang/*-lao-ngoai-v2.png`, khí đẩy và ghép bằng hàm `bay` của `../../17-demo-web/nguoi_eva.py` |
+
+- Màu nhấn kéo về đúng tờ bốn góc mới bằng `keo_nhan`: cam `#FD8628`, mận `#CF5A95`. Việt 1,0 u, Niamh 0,94 u (102 px trong game). Tờ kiểm: `../map-ngoai/to-kiem-nguoi-xien-v2.png`.
+- Vòi đã có sẵn trong hình mới nên không gắn `voi.py` nữa. Khí đẩy lấy từ dáng bay chính thức của Việt.
+- Cỡ dụng cụ của Niamh so với tờ đã duyệt trước: Tether to hơn 8 phần trăm, Stasis Gun 11, Thermal Cutter 4.
+- Hai hình rời dáng lao tới, nền trong, chưa có dây và khí đẩy: `dang/viet-lao-ngoai-v2.png` (733 px là 1 u), `dang/niamh-lao-ngoai-v2.png` (787 px là 1 u). Do `ghep_op.py` xuất ra. Thêm khí đẩy bằng `them_khi` trong file đó.
+- Tờ co-op bỏ hình "Ngất, để so" vì chưa có dáng ngất mặc đồ mới.
+
+Còn đồ cũ, chưa thuộc phần B: `dang-bay-hai-nguoi.png` (năm dáng, có Trúng đòn và Ngất), `../vanh-dai/ghep-thu-gameplay.png`. Người trong buồng ở tờ co-op là Linh bản cũ, lấy từ `../cinder-trong/vat_buong.py`.
+
+Chạy lại: `bash gen48.sh <tên có -v2>`, `python -X utf8 khung_cam.py`, `ghep_cam.py`, `ghep_op.py`.

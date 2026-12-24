@@ -14,12 +14,12 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Boss chung	- Mỗi chương một boss, chỉ ở map nhánh, mỗi boss một cơ chế riêng\n- Không có thanh HP boss. Đọc tiến độ qua bộ phận vỡ, vết thương, động tác, âm thanh\n- Bỏ trận thì boss reset toàn bộ. Tính là bỏ trận khi không còn ai trong phòng quá 10 s (số tham khảo)\n- Cửa phòng boss không khóa\n- Boss đã hạ không quay lại\n- Vật rơi nhặt tay và tính kg. Vật truyện bị mất thì xuất hiện lại ở khu boss\n- Thắng được một mình bằng trang bị cơ bản		MVP
 2	Driftmoth	Type	- Vành đai ngoài, cỡ S, kiểu Hiền, trôi thành đám\n- Nhãn: MVP\n- Hạ cho: Mẫu chết Driftmoth\n- Bắt sống: Plasma Tether cấp 1	combat-driftlife.md mục 2.4, 3.1, 3.3 đến 3.7	MVP
 		Characteristic	- Trôi thành đám quanh mảnh vỡ, không phản ứng\n- Số con mỗi điểm sinh: 4 đến 6\n- Người chơi học: dừng bắn đúng lúc		MVP
-		Attribute	- HP: 10 (nội bộ, số tham khảo)\n- Vùng phát hiện: 4 u\n- Tốc độ thường: 1,5 u/s\n- Bị tấn công thì bơi ra xa 3,0 u/s\n- Không đuổi		MVP
+		Attribute	- HP: 10 (nội bộ, số tham khảo)\n- Vùng phát hiện: 4 u\n- Tốc độ thường: 0,9 u/s\n- Bị tấn công thì bơi ra xa 2,2 u/s\n- Không đuổi\n- Chậm lại: trúng đòn còn 0,5 rồi hồi trong 0,6 giây, máu dưới 70% còn 0,9, dưới 30% còn 0,7, bị kéo giảm dần tới 0,35		MVP
 		Skill 1	- Không có đòn		MVP
 		Capture	- Bắt được bằng Tether cấp 1, là loài dạy luật bắt\n- Gần như không vùng vẫy, bị hút thẳng về\n- Lý do bắt: mẫu sống đầu tiên\n- Lý do hạ: mẫu chết dễ lấy\n- Khắc chế: bất kỳ		MVP
 3	Skitter Ray	Type	- Vành đai ngoài, cỡ S, kiểu Chạy trốn\n- Nhãn: MVP\n- Hạ cho: Mẫu chết Skitter Ray\n- Bắt sống: Plasma Tether cấp 1	combat-driftlife.md mục 2.4, 3.1, 3.3 đến 3.7	MVP
 		Characteristic	- Thấy người thì lướt đi, không bao giờ đánh\n- Số con mỗi điểm sinh: 1 đến 2\n- Người chơi học: giữ ngắm và bay theo		MVP
-		Attribute	- HP: 20 (nội bộ, số tham khảo)\n- Vùng phát hiện: 6 u\n- Tốc độ thường: 2,0 u/s\n- Chạy: 7,8 u/s trong 3 giây, nghỉ 2 giây\n- Không đuổi		MVP
+		Attribute	- HP: 20 (nội bộ, số tham khảo)\n- Vùng phát hiện: 6 u\n- Tốc độ thường: 1,3 u/s\n- Chạy: 5,4 u/s trong 3 giây, nghỉ 2 giây\n- Không đuổi\n- Chậm lại: trúng đòn còn 0,5 rồi hồi trong 0,6 giây, máu dưới 70% còn 0,9, dưới 30% còn 0,7, bị kéo giảm dần tới 0,35		MVP
 		Skill 1	- Không có đòn		MVP
 		Capture	- Bắt được bằng Tether cấp 1\n- Khó vì phải giữ ngắm khi nó ngoặt gấp, không phải vì kháng cao\n- Lý do bắt: mẫu sống khó bắt hơn\n- Lý do hạ: nhanh gọn khi hết kiên nhẫn\n- Khắc chế: tới từ sau lưng, dồn vào góc, Stasis Gun		MVP
 4	Latchjaw	Type	- Vành đai ngoài, cỡ M, kiểu Phục kích, bám mảnh vỡ\n- Nhãn: Sau MVP\n- Hạ cho: Mẫu chết Latchjaw\n- Bắt sống: chưa chốt, theo cấp Plasma Tether hoặc trang bị chuyên dụng	combat-driftlife.md mục 2.4, 3.1, 3.3 đến 3.7	Sau MVP
@@ -29,12 +29,12 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Capture	- Lý do bắt: tuyến keo còn sống\n- Lý do hạ: vỏ khoáng\n- Khắc chế: bắn từ xa trước khi lại gần		Sau MVP
 5	Sting Krill	Type	- Vành đai ngoài, cỡ S, kiểu Đi bầy, phản công\n- Nhãn: MVP\n- Hạ cho: Mẫu chết Sting Krill\n- Bắt sống: Plasma Tether cấp 1	combat-driftlife.md mục 2.4, 3.1, 3.3 đến 3.7	MVP
 		Characteristic	- Bỏ qua người cho tới khi một con bị đánh, rồi cả đàn phản công\n- Số con mỗi điểm sinh: 5 đến 8\n- Người chơi học: đánh một con là đánh cả đàn		MVP
-		Attribute	- HP: 10 (nội bộ, số tham khảo)\n- Vùng phát hiện: 5 u\n- Tốc độ thường: 2,5 u/s\n- Tốc độ đuổi: 4,5 u/s\n- Bỏ đuổi khi cách 12 u		MVP
+		Attribute	- HP: 10 (nội bộ, số tham khảo)\n- Vùng phát hiện: 5 u\n- Tốc độ thường: 1,6 u/s\n- Tốc độ đuổi: 3,4 u/s\n- Bỏ đuổi khi cách 12 u\n- Chậm lại: trúng đòn còn 0,5 rồi hồi trong 0,6 giây, máu dưới 70% còn 0,9, dưới 30% còn 0,7, bị kéo giảm dần tới 0,35		MVP
 		Skill 1	- Lao chích: thẳng 4 u, 10 u/s, mất 4 Oxy\n- Báo trước 0,7 s, đánh 0,4 s, hồi 0,6 s, hồi chiêu 4 s		MVP
 		Capture	- Bắt được bằng Tether cấp 1\n- Khó vì cả đàn lao vào người đang bắt\n- Lý do bắt: bắt từng con trong lúc bị quấy\n- Lý do hạ: dọn đàn lấy nhiều mẫu chết\n- Khắc chế: rút ra ngoài 12 u, Stasis Gun, Plasma Rifle		MVP
 6	Arc Eel	Type	- Vành đai ngoài, cỡ M, kiểu Giữ lãnh thổ\n- Nhãn: MVP\n- Hạ cho: Mẫu chết Arc Eel\n- Bắt sống: Plasma Tether cấp 2	combat-driftlife.md mục 2.4, 3.1, 3.3 đến 3.7	MVP
 		Characteristic	- Tuần quanh xác có điện, đuổi kẻ xâm nhập\n- Số con mỗi điểm sinh: 1\n- Người chơi học: đọc báo trước, biết lúc nào nên bỏ		MVP
-		Attribute	- HP: 80 (nội bộ, số tham khảo)\n- Vùng phát hiện: 7 u\n- Tốc độ thường: 2,0 u/s\n- Tốc độ đuổi: 4,5 u/s\n- Bỏ đuổi khi cách điểm neo 10 u		MVP
+		Attribute	- HP: 80 (nội bộ, số tham khảo)\n- Vùng phát hiện: 7 u\n- Tốc độ thường: 1,3 u/s\n- Tốc độ đuổi: 3,4 u/s\n- Bỏ đuổi khi cách điểm neo 10 u\n- Chậm lại: trúng đòn còn 0,7 rồi hồi trong 0,6 giây, máu dưới 70% còn 0,9, dưới 30% còn 0,7, bị kéo giảm dần tới 0,35		MVP
 		Skill 1	- Lao cắn: thẳng 5 u, 12 u/s, mất 8 Oxy\n- Báo trước 0,7 s, đánh 0,4 s, hồi 0,8 s, hồi chiêu 3 s		MVP
 		Skill 2	- Phóng điện: vòng 2,5 u quanh thân, mất 15 Oxy\n- Báo trước 1,0 s, đánh 0,3 s, hồi 1,2 s, hồi chiêu 8 s		MVP
 		Capture	- Bắt được bằng Tether cấp 2, phải làm yếu trước\n- Lý do hạ: mẫu chết giá trị nhất chương 1 (90 Tally một sản phẩm, đề xuất)\n- Khắc chế: né vòng điện bằng Dash, đánh lúc nó hồi, bỏ chạy 10 u		MVP
