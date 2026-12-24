@@ -16755,6 +16755,274 @@
    "room": "KH05-hong",
    "lop": "ngoai",
    "mon": 19
+  },
+  "KH04-hong|sang|000|Màn lực kéo nhiễu (chớp 5)": {
+   "type": "room",
+   "file": "canh/KH04-hong/a41a3e4b390f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -187,
+    -436.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 1
+  },
+  "KH04-hong|sang|001|Dải LED sót (chớp 3)": {
+   "type": "room",
+   "file": "canh/KH04-hong/4f99fe48b791.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    111,
+    -473.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 2
+  },
+  "KH04-hong|sang|002|Đèn tủ điện (chớp 4)": {
+   "type": "room",
+   "file": "canh/KH04-hong/05a7a7927541.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -190,
+    -512.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 3
+  },
+  "KH04-hong|sang|003|Đèn ngoài vách": {
+   "type": "room",
+   "file": "canh/KH04-hong/e54be0dc56d4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    890,
+    -147.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "mon": 4
+  },
+  "KH04-hong|sang|004|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH04-hong/6b851d3b52f3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    284,
+    -262.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "mon": 5
+  },
+  "KH04-hong|sang|005|Đèn tời": {
+   "type": "room",
+   "file": "canh/KH04-hong/7af86f6a0468.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    109,
+    -493.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "mon": 6
+  },
+  "KH04-hong|sang|006|Đèn ròng rọc": {
+   "type": "room",
+   "file": "canh/KH04-hong/d6001d45a1a4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -102,
+    -637.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "mon": 7
+  },
+  "KH04-hong|sang|007|Đèn vách nam": {
+   "type": "room",
+   "file": "canh/KH04-hong/bf567fa0f38d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    296,
+    -654.2
+   ],
+   "room": "KH04-hong",
+   "lop": "sang",
+   "mon": 8
+  },
+  "KH04-hong|L1|008|Vách nam [0,4x0,4 cao 0,6]": {
+   "type": "room",
+   "file": "canh/KH04-hong/31dcd75c658d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    302,
+    -647.2
+   ],
+   "room": "KH04-hong",
+   "lop": "L1",
+   "mon": 9,
+   "foot": [
+    [
+     -9.93,
+     -6.37
+    ],
+    [
+     -9.53,
+     -6.37
+    ],
+    [
+     -9.53,
+     -5.97
+    ],
+    [
+     -9.93,
+     -5.97
+    ]
+   ],
+   "h": 0.6
+  },
+  "KH04-hong|L1|009|Ròng rọc [0,8x0,8 cao 1,2]": {
+   "type": "room",
+   "file": "canh/KH04-hong/1ee36dc87c61.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -76,
+    -630.2
+   ],
+   "room": "KH04-hong",
+   "lop": "L1",
+   "mon": 10,
+   "foot": [
+    [
+     -6.43,
+     -8.22
+    ],
+    [
+     -5.63,
+     -8.22
+    ],
+    [
+     -5.63,
+     -7.42
+    ],
+    [
+     -6.43,
+     -7.42
+    ]
+   ],
+   "h": 1.2
+  },
+  "KH04-hong|L1|010|Tời [1,7x1,5 cao 1,7]": {
+   "type": "room",
+   "file": "canh/KH04-hong/548d27b9810d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    122,
+    -470.2
+   ],
+   "room": "KH04-hong",
+   "lop": "L1",
+   "mon": 11,
+   "foot": [
+    [
+     -7.08,
+     -6.98
+    ],
+    [
+     -5.38,
+     -6.98
+    ],
+    [
+     -5.38,
+     -5.48
+    ],
+    [
+     -7.08,
+     -5.48
+    ]
+   ],
+   "h": 1.7
+  },
+  "KH04-hong|san|011|KH04 nền": {
+   "type": "room",
+   "file": "canh/KH04-hong/002341ef2c27.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    306,
+    -260.2
+   ],
+   "room": "KH04-hong",
+   "lop": "san",
+   "mon": 12
+  },
+  "KH04-hong|ngoai|012|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH04-hong/a726fe35039b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1680,
+    392.8
+   ],
+   "room": "KH04-hong",
+   "lop": "ngoai",
+   "mon": 13
   }
  },
  "use": {
@@ -17880,6 +18148,21 @@
   ],
   "hold:TOL-401": [
    "TOL-401"
+  ],
+  "tram:KH04-hong": [
+   "KH04-hong|ngoai|012|Vỏ, nóc và bờ xác tàu",
+   "KH04-hong|san|011|KH04 nền",
+   "KH04-hong|L1|010|Tời [1,7x1,5 cao 1,7]",
+   "KH04-hong|L1|009|Ròng rọc [0,8x0,8 cao 1,2]",
+   "KH04-hong|L1|008|Vách nam [0,4x0,4 cao 0,6]",
+   "KH04-hong|sang|007|Đèn vách nam",
+   "KH04-hong|sang|006|Đèn ròng rọc",
+   "KH04-hong|sang|005|Đèn tời",
+   "KH04-hong|sang|004|Đèn sàn và vách",
+   "KH04-hong|sang|003|Đèn ngoài vách",
+   "KH04-hong|sang|002|Đèn tủ điện (chớp 4)",
+   "KH04-hong|sang|001|Dải LED sót (chớp 3)",
+   "KH04-hong|sang|000|Màn lực kéo nhiễu (chớp 5)"
   ]
  },
  "icons": {
