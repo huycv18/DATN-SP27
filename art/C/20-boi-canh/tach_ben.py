@@ -28,7 +28,7 @@ if __name__ == "__main__" and sys.argv[1] == "ban-do":
 
 # ---- Dựng lớp ở 108 px mỗi u và ghi file cảnh ----
 from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter, binary_fill_holes, label as nhan
-CB = D / "canh-ben"; TL = 108 / C.K.U; LE_GIAY = 300; GIAY = (round(RONG * TL) + 2 * LE_GIAY, round(CAO * TL) + 2 * LE_GIAY)
+CB = D / "canh-ben"; TL = 108 / C.K.U; LE_GIAY = 300; THEM_NAM = 1250; GIAY = (round(RONG * TL) + 2 * LE_GIAY, round((CAO + THEM_NAM) * TL) + LE_GIAY)      # mở dưới cho vỏ trạm phía nam
 SAN = ["Mạn Cradle", "Tấm pin và ống lớn", "Giàn đỡ bến", "Nền trạm", "Tháp ăng ten", "Tay đỡ cọc neo bắc", "Sàn bến", "Vòng đáp", "Đường nối", "Cụm H", "Cụm G", "Cụm A", "Cụm F", "Cụm B", "Cụm E", "Cụm C", "Cụm D", "Tay đỡ cọc neo nam", "Ngưỡng cửa khí", "Khoang trạm sau 4", "Khoang trạm sau 3", "Khoang trạm Cửa khí", "Khoang trạm Kho", "Khoang trạm sau 1"]      # dưới lên trên
 TREN = {"Cụm B": [("Cẩu dỡ hàng, thân trên [1,3x1,3 cao 2,7]", lambda x: x >= 5.36), ("Cẩu dỡ hàng, tay cẩu [2,4x0,9 cao 2,1]", lambda x: x < 5.36)], "Cụm D": [("Thang nâng, khung trên [1,9x1,85 cao 0,9]", lambda x: x == x)], "Cụm G": [("Vách điện, khung trên [4x0,9 cao 0,75]", lambda x: x == x)]}
 DUNG = {"Trụ cửa khí bắc": "Trụ cửa khí bắc [0,76x0,76 cao 1,3]", "Trụ cửa khí nam": "Trụ cửa khí nam [0,76x0,76 cao 1,3]", "Cọc neo bắc": "Cọc neo bắc [2,2x0,9 cao 1]", "Cọc neo nam": "Cọc neo nam [2,2x0,9 cao 1]"}
@@ -80,12 +80,12 @@ def dung(thu, ra):
         for ten_, v_ in (("phai", phai), ("tram", phai_tram)):
             giu = np.array([v_[int(y), int(x)] for x, y in hat_]) + (g_.uniform(-.2, .2, len(hat_)) if ten_ == 'phai' else .38) > .5; m_ = giu[o_]; m_ = binary_dilation(binary_erosion(m_, iterations=16), iterations=16); m_ = binary_fill_holes(m_); l_, n_ = nhan(m_); dt_ = np.bincount(l_.ravel()); dt_[0] = 0; m_ = (dt_ > (40000 if ten_ == 'phai' else dt_.max() / 9))[l_]; a_ = gaussian_filter(m_.astype(np.float32), .9)
             if ten_ == "phai": phai = a_
-            else: phai_tram = a_
+            else: phai_tram = np.maximum(a_, ma == so["Khoang trạm Kho"])      # khoang này vẽ liền trong Vỏ trạm phía nam, đèn phải đủ
         # hạ tông nền Cradle quanh bến về màu tấm L3 kề nó (đo trong ảnh thật): cạnh sàn bến giữ màu cũ, ra 7 u hoặc tới mép rách thì khớp hẳn. Bến, tháp, vỏ trạm không đổi (Art Lead 2026-12-25)
         from scipy.ndimage import distance_transform_edt as xa_
         nen_m = np.isin(ma, [0, so["Mạn Cradle"], so["Tấm pin và ống lớn"]]); d_ = xa_(~np.isin(ma, [i for t, i in so.items() if t.startswith("Cụm") or t in ("Sàn bến", "Đường nối", "Vòng đáp")])) / C.K.U; e_ = xa_(phai > .5) / C.K.U; t_ = np.clip(np.maximum(d_ / 7, d_ / (d_ + e_ + 1e-3)), 0, 1); t_ = (t_ * t_ * (3 - 2 * t_) * gaussian_filter(nen_m.astype(np.float32), 1))[..., None]
         he_ = np.where((ma == 0)[..., None], (.5, .8, .74), (1.24, 1.3, .9)); L_ = np.dstack([gaussian_filter(P[..., i], 22) for i in range(3)]); goc_ = goc - P; P = P * (1 - t_) + (L_ + (P - L_) * 1.3) * he_ * t_; goc = P + goc_ * (1 - .4 * t_)
-        trong_ = phai > .5; vien = trong_ & ~binary_erosion(trong_, iterations=4); day_ = binary_erosion(trong_, iterations=4) & ~binary_erosion(trong_, iterations=13); P[day_] = P[day_] * .55 + np.array((150, 108, 96)) * .32; P[vien] = (24, 20, 46)      # nét mực và bề dày tôn rách
+        trong_ = phai > .5; vien = trong_ & ~binary_erosion(trong_, iterations=4) & nen_m; day_ = nen_m & binary_erosion(trong_, iterations=4) & ~binary_erosion(trong_, iterations=13); P[day_] = P[day_] * .55 + np.array((150, 108, 96)) * .32; P[vien] = (24, 20, 46)      # nét mực và bề dày tôn rách
     mem = lambda m, n=3: gaussian_filter(binary_dilation(m, iterations=n).astype(float), .7) if m.any() else m.astype(float); san, dau, con_, bong_, l1, sang = [], None, {}, {}, [], []
     c, _ = T.canh(); s_rgb, tren, day = san_sach(P, ma, cao); ve_ = np.asarray(SB.lop_them([k for t, ks in cac_mon() if t != "Vạch" and t not in ("Vòng đáp", "Đường nối") for k in ks], [SB.san_ve()], []))[..., 3] / 255.; ve_ = np.clip(gaussian_filter(binary_dilation(ve_ > .3, iterations=2).astype(float), .8), 0, 1) * (ma == 1)
     # nền Cradle: chỗ bị máy che thì lấp bằng khối cân màu
@@ -93,6 +93,7 @@ def dung(thu, ra):
     for t in SAN:
         i = tim(t); mt = ma == i
         if t == "Mạn Cradle": san.append(dict(ten="Mạn Cradle và trời", con=[lop108("Hình", nen_, phai)])); continue
+        if t == "Khoang trạm Kho": continue      # vẽ liền trong Vỏ trạm phía nam, vì tranh gốc cắt mất nửa dưới
         if not mt.any(): continue
         t_ = ten[i - 1]; cl = next((v for kk, v in c.items() if t == f"Cụm {kk}"), None); lam = []
         if t in TREN:
@@ -103,6 +104,9 @@ def dung(thu, ra):
         if cl is not None:
             kh = cl.nen; q = Image.new("L", (RONG, CAO)); d = ImageDraw.Draw(q); [d.polygon([tuple(v / C.K.S for v in C.K.sx(x + .14, y - .1, -2)) for x, y in ((a0, c0), (b0, c0), (b0, d0), (a0, d0))], fill=120) for a0, b0, c0, d0 in kh[2 if t == "Cụm E" else 1:] if b0 - a0 > .3 and d0 - c0 > .3]; lam.append(lop108("Bóng sàn", np.zeros_like(P) + (16, 14, 34), gaussian_filter(np.asarray(q) / 255., 6) * tren))
         san.append(dict(ten=t_, con=[v for v in lam if v]))
+        if t == "Tháp ăng ten":
+            import vo_tram_nam as VN
+            v = VN.dung(P.astype(np.float32), ma, ten, goc.astype(np.float32)); C.K.S = 1; b = v.getbbox(); v = v.crop(b); san.append(dict(ten="Vỏ trạm phía nam", con=[dict(ten="Hình", anh=v.resize((round(v.width * TL), round(v.height * TL)), Image.LANCZOS), x=round(b[0] * TL) + LE_GIAY, y=round(b[1] * TL) + LE_GIAY)]))
     for t, nm in DUNG.items(): l1.append(dict(ten=nm, con=[lop108("Hình", P, mem(ma == so[t]))]))
     # ánh sáng cộng: phần đèn đã hạ, thêm quầng mềm
     S_ = (goc - P) + np.dstack([gaussian_filter(goc[..., i] * den, 9) for i in range(3)]) * .16

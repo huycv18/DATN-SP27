@@ -43,7 +43,7 @@ const may = createServer(async (req, res) => {
     const m = []; for await (const c of req) m.push(c); const ten = decodeURIComponent(req.url.slice(7)); const b = Buffer.concat(m);
     if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
     res.end();
-  } else if (req.url === '/greybox-web/?moi') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('<head>', '<head><script>requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);</script>').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
+  } else if (req.url === '/greybox-web/?moi') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('<head>', '<head><script>for (const e of ["blur", "visibilitychange"]) addEventListener(e, (v) => v.stopImmediatePropagation(), true); requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);</script>').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
 });
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 const hoSo = mkdtempSync(join(realpathSync.native(tmpdir()), 'edge-')); const EDGE = `${process.env['ProgramFiles(x86)']}/Microsoft/Edge/Application/msedge.exe`;
