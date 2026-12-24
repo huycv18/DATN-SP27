@@ -27,3 +27,24 @@ Thẻ Lối chơi chỉ có một dòng: để trống phần còn lại, không
 
 ## Ra `C/08-ui-art/cai-dat/`
 `cai-dat-v1.png` (thẻ Hình ảnh như hình mẫu, dòng Độ phân giải đang chọn, 1920 x 1080), `cai-dat-cac-the.png` (đủ năm thẻ trên một tờ), `dung.py`, `ghi-chu.md`. Soi thêm ở 1280 x 720. Không commit.
+
+# Bản 3, 2026-12-25 (phần này thắng phần trên)
+
+Người dùng, xem `cai-dat-v2.png`: "background đang trông kỳ quặc quá, làm 1 bối cảnh mới đi, góc isometric ấy. phần nào trong khoang cũng được thêm nhiều chi tiết lên. cái khung làm cho nó thành các nét như brush phấn dc không kiểu nó bụi bụi ấy."
+
+## Khung nét phấn (làm ngay, bằng code)
+- Viền khung là nét cọ phấn: dày mỏng không đều 4 tới 9 px, mép sần, đứt hạt, hai đầu nét tõe và vượt góc một chút như vạch tay, bụi phấn rơi lấm tấm quanh nét. Bỏ đinh tán tròn và đường chỉ khâu.
+- Gạch chân thẻ đang chọn và vệt nền của dòng đang chọn cũng là vệt phấn quệt ngang, vệt nền mỏng để chữ vẫn rõ. Mũi tên và tam giác là nét phấn đặc.
+- Lòng khung như mặt bảng đã lau: xanh đêm khoảng 85%, có vệt phấn mờ, mép tan bụi thay vì cắt thẳng.
+- **Chữ giữ Montserrat sạch**, không làm sần, tương phản vẫn từ 4,5. Tiêu đề CÀI ĐẶT được sần rất nhẹ.
+- Hạt phấn sinh bằng nhiễu có hạt giống cố định, dựng lại ra y hệt.
+
+## Nền mới (sau 09:27, một lượt sinh, một lượt bù)
+Khoang liên lạc của Ember (KH06), isometric 45 độ, phủ kín khung, hai hình mẫu ở `C/16-concept-art-v2/boi-canh-moi/ref/`: góc nhìn, tỉ lệ theo `goc-nhin-game.webp`, nét và màu theo `style.webp`. Chọn khoang này vì đầy núm, cần gạt, màn hình, hợp với việc chỉnh cài đặt.
+- **Dày chi tiết:** dãy bàn điều khiển nhiều núm và cần gạt, tường màn hình xanh lam cỡ khác nhau, tủ máy có đèn, chân đế ăng ten chảo, quầy đồ của Shop với hộp và lọ, ống và máng cáp chạy dọc vách, cáp cuộn trên sàn, nắp sàn, vạch sơn, ghế xoay, tai nghe treo, chậu cây lá hồng tím, giấy ghi chú, cốc.
+- Khung cài đặt che giữa màn (x 260 tới 1660, y 120 tới 940), nên chi tiết đẹp nhất xếp ở hai bên, dải trên và dải dưới. Giữa phòng là sàn trống.
+- Không người, không giao diện, không chữ hay số đọc được.
+- Ngoài khung hạ sáng khoảng 35%, vẫn nhìn rõ đồ đạc. Trong khung thấy mờ qua lớp phấn, không đè chữ.
+
+## Ra
+Ngay: `cai-dat-v3-khung-phan.png`, nền tạm là phần Khoang liên lạc cắt từ `C/16-concept-art-v2/tram/05-cat-mai-da-sua.png` phóng to, làm mờ. Sau: `nen-lien-lac-iso.png`, `cai-dat-v3.png`, `cai-dat-cac-the-v3.png`.
