@@ -114,7 +114,7 @@
   "thu-vien/three.core.js": "4a9c0b0804d4d268",
   "thu-vien/three.module.js": "78be4fe8dfe09f95",
   "modules.json": "49bd25f11b0d5cb1",
-  "du-lieu/greybox-map.json": "439cf8c7ec2c2971",
+  "du-lieu/greybox-map.json": "ba0862c4f27b422e",
   "du-lieu/chuong-1/CaptureProfile.csv": "b66b83864e3e7492",
   "du-lieu/chuong-1/CreatureStats.csv": "42aa4175c8383dad",
   "du-lieu/chuong-1/EquipmentLevelStats.csv": "41420c42826fe09a",
@@ -148,7 +148,7 @@
   "anh/nhan-vat/viet-ngoai.webp": "1c33fe2b8ac0f873",
   "anh/nhan-vat/viet-tram.webp": "7411f4eda206c21e",
   "vo/vo.mjs": "62a0375303fcc05c",
-  "vo/ban-tin.json": "cda02d1d34dde1fd",
+  "vo/ban-tin.json": "67183b75e80ee7fa",
   "index.html": "2264d479419b3380"
  }
 }

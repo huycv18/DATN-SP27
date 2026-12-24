@@ -1571,7 +1571,7 @@
     {"Area": "outer_belt_near", "L2CoveragePercent": 4, "L3CoveragePercent": 6, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [2,5], "L2WidthRatio": [0.4,0.8], "L2ClusterPieces": [1,1]},
     {"Area": "outer_belt_mid", "L2CoveragePercent": 8, "L3CoveragePercent": 12, "WreckRatioPercent": 90, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [4,12], "L2WidthRatio": [0.2,0.35], "L2ClusterPieces": [1,1]},
     {"Area": "outer_belt_far", "L2CoveragePercent": 12, "L3CoveragePercent": 14, "WreckRatioPercent": 15, "L0MaxScreenCoveragePercent": 15, "L2PieceSize": [2,8], "L2WidthRatio": [0.6,0.9], "L2ClusterPieces": [3,6]},
-    {"Area": "ember_mooring", "L2CoveragePercent": 40, "L3CoveragePercent": 20, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15}
+    {"Area": "ember_mooring", "L2CoveragePercent": 25, "L3CoveragePercent": 6, "WreckRatioPercent": 60, "L0MaxScreenCoveragePercent": 15}
   ],
   "SightMark": [
     {"SightMarkID": "G-M01:MN", "ChunkID": "G-M01", "LocalPosition": [21,6], "Kind": "LitWreck", "ContentID": null, "Size": [5,2], "RotationDeg": 45, "Height": -2},

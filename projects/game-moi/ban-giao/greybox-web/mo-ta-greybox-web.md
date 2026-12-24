@@ -85,8 +85,8 @@ Camera bám người chơi bằng SmoothDamp 0,25 giây, vùng chết 1 u (PROPO
 |---|---|---|---|---|---|---|
 | L0 | 2,5 đến 4 | 1,25 | 0% | 35% | 0 | 0 đến 2 mảnh mỗi màn, che tối đa 15% màn |
 | L1 | 0 | 1 | 0% | 100% | 0 | Toàn bộ gameplay |
-| L2 | -2,5 đến -1,5 | 0,85 | 15% | 60% | 0,3 | Phủ 25% màn, riêng Ember Mooring 40% |
-| L3 | -5 đến -4 | 0,65 | 45% | 40% | 0,2 | Phủ 20% màn |
+| L2 | -2,5 đến -1,5 | 0,85 | 15% | 60% | 0,3 | Phủ 4, 8, 12% theo khu Gần, Giữa, Xa. Ember Mooring 25% tính cả sàn bến |
+| L3 | -5 đến -4 | 0,65 | 45% | 40% | 0,2 | Phủ 6, 12, 14% theo khu. Ember Mooring 6% |
 | L4 | -12 đến -8 | 0,4 | 75% | 25% | 0,1 | 1 đến 2 khối lớn mỗi màn |
 | Sky | xa vô cùng | 0,05 | - | - | - | Chấm sao |
 
@@ -114,14 +114,14 @@ Cửa khí có hai trụ ở L1, là vật cản, khai ở `Obstacles` của m�
 
 Mảnh là đá thì vẽ khối nhiều cạnh, không vẽ hộp. Chừa trống 1,5 u quanh mốc nhìn (mục 8.3).
 
-**Rải L2 để không thành sàn nhà** (cỡ mảnh ở luật 3 giờ chỉ dùng cho Ember Mooring, PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
+**Rải L2 để không thành sàn nhà** (cỡ mảnh ở luật 3 giờ chỉ dùng cho Ember Mooring, PROPOSED, GD-095, bảng `LayerScatter`). Bản đầu rải đủ mức phủ (lúc đó 40%) rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
 
-1. Sàn bến giữ nguyên, nhưng **tính vào** 40% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
+1. Sàn bến giữ nguyên, nhưng **tính vào** 25% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
 2. Các mảnh không chồng nhau, không chồng sàn bến, cách nhau ít nhất 0,4 u tính từ mép tới mép. Khe đó nhìn xuống L3, L4 hoặc vực.
 3. Cạnh dài mỗi mảnh: 60% từ 1 đến 1,6 u, 30% từ 1,6 đến 2,4 u, 10% từ 2,4 đến 3 u. Cạnh ngắn bằng 0,5 đến 0,9 cạnh dài, không dưới 0,8 u. Xoay tự do.
 4. Đặt hỏng 200 lần liên tiếp thì dừng, chấp nhận thiếu vài phần trăm.
 
-Thử 50 lần mỗi khu: Vành đai ngoài đạt trung bình 25,0% trên mức 25%, thấp nhất 23,4%. Ember Mooring đạt 40,1% trên mức 40%, thấp nhất 39,6%. Số đo lúc mảnh đứng yên. L2 trôi tối đa 0,3 u/s nên khe có lúc hẹp lại, muốn giữ khe thì cho các mảnh gần nhau trôi cùng hướng và cùng nhịp. Luật bóng không đổi: bóng rơi vào khe thì lấy mặt L3 nếu còn trong 5 u, không có thì bỏ bóng.
+Thử 50 lần mỗi khu với mức phủ cũ 25% và 40%: Vành đai ngoài đạt trung bình 25,0% trên mức 25%, thấp nhất 23,4%. Ember Mooring đạt 40,1% trên mức 40%, thấp nhất 39,6%. Số đo lúc mảnh đứng yên. L2 trôi tối đa 0,3 u/s nên khe có lúc hẹp lại, muốn giữ khe thì cho các mảnh gần nhau trôi cùng hướng và cùng nhịp. Luật bóng không đổi: bóng rơi vào khe thì lấy mặt L3 nếu còn trong 5 u, không có thì bỏ bóng.
 
 ### 2.4 Bóng
 

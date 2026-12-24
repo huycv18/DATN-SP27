@@ -86,7 +86,7 @@ GD_VisualDepth,outer_belt_far,NearCoverage / FarCoverage,12 / 14,%,PROPOSED,"Và
 GD_VisualDepth,outer_belt_far,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
 GD_VisualDepth,outer_belt_far,WreckRatio / DriftMultiplier,15 / 1,% / x,PROPOSED,Phần còn lại là thiên thạch
 GD_VisualDepth,outer_belt_far,NearPieceSize / NearWidthRatio / NearClusterPieces,2..8 / 0.6..0.9 / 3..6,u / x / mảnh,PROPOSED,"Cạnh dài mảnh L2, cạnh ngắn so với cạnh dài, số mảnh một cụm"
-GD_VisualDepth,ember_mooring,NearCoverage / FarCoverage,40 / 20,%,PROTOTYPE,"Ember Mooring, MVP"
+GD_VisualDepth,ember_mooring,NearCoverage / FarCoverage,25 / 6,%,PROPOSED,"Ember Mooring, MVP. L2 tính cả sàn bến, khoảng 17%"
 GD_VisualDepth,ember_mooring,FogNear / Far / Abyss,15 / 45 / 75,%,PROTOTYPE,
 GD_VisualDepth,ember_mooring,WreckRatio / DriftMultiplier,60 / 1,% / x,PROTOTYPE,
 GD_VisualDepth,inner_belt,NearCoverage / FarCoverage,40 / 35,%,PROTOTYPE,"Vành đai trong, hậu MVP"

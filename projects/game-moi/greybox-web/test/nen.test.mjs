@@ -312,8 +312,8 @@ test('lớp sâu: cùng seed cùng mảnh, không tiêu luồng rng của mô ph
     };
     return decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * (x1 - x0) * (z1 - z0));
   };
-  // Ember Mooring 40 %, còn lại theo khu của cột.
-  assert.ok(Math.abs(coverIn('L2', 0, 40, 24, 48) - 0.4) < 0.025, 'Ember Mooring');
+  // Ember Mooring 25% tính cả sàn bến, còn lại theo khu của cột.
+  assert.ok(Math.abs(coverIn('L2', 0, 40, 24, 48) - 0.25) < 0.025, 'Ember Mooring');
   assert.ok(decor.L2.pieces.every((p) => p.h >= -2.5 && p.h <= -1.5));
 });
 
@@ -1098,11 +1098,12 @@ const openRim = () => ({ mode: 'open', base: rimBase(), maxSpeed: map.MapBounds.
 
 test('rìa mở: mảnh nền phủ ra ngoài vùng gốc, thưa dần theo khoảng cách, hết sau DecorMargin', () => {
   const chunks = map.FallbackLayout.Cells.map((c) => ({ id: c.ChunkID, x: c.GridPosition[0] * 40, z: c.GridPosition[1] * 24, w: 40, d: 24 }));
-  const decor = buildDecor(map, { chunks, seed: 5, rim: openRim() }, createRng(5), {});
+  // Dải hẹp chỉ chứa vài mảnh to, nên lấy trung bình nhiều seed.
+  const decors = Array.from({ length: 12 }, (_, k) => buildDecor(map, { chunks, seed: k, rim: openRim() }, createRng(k), {}));
   // Dải cách vùng gốc from đến to u, gộp phía nam và phía bắc cho đỡ nhiễu.
   const base = rimBase();
   const { margin, coverage: bands } = rimLook();
-  const coverIn = (layer, from, to) => {
+  const coverIn = (layer, from, to) => decors.reduce((sum, decor) => {
     const f = decor[layer].profile.Parallax;
     const inside = (p) => {
       const x = (p.x - (1 - f) * p.ax) / f;
@@ -1110,14 +1111,14 @@ test('rìa mở: mảnh nền phủ ra ngoài vùng gốc, thưa dần theo kho�
       const d = Math.max(base.minZ - z, z - base.maxZ);
       return x >= 12 && x < 144 && d > from && d <= to;
     };
-    return decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * 132 * (to - from) * 2);
-  };
+    return sum + decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * 132 * (to - from) * 2) / decors.length;
+  }, 0);
   // Khu cạnh đó thưa hơn dải thì theo khu: trong khoảng dải này phủ không quá số của dải, và có mảnh.
   for (const layer of ['L2', 'L3']) {
     for (const r of bands) {
       const got = coverIn(layer, r.from, r.to) * 100;
       const want = r[layer.toLowerCase()];
-      assert.ok(got > 0.5 && got < want + 3, `${layer} cách ${r.from} đến ${r.to} u: phủ ${got.toFixed(1)}, cần ${want}`);
+      assert.ok(got > 0.5 && got < want + 1.5, `${layer} cách ${r.from} đến ${r.to} u: phủ ${got.toFixed(1)}, cần ${want}`);
     }
   }
   assert.ok(coverIn('L2', margin + 1, margin + 24) < 0.01, 'L2 ngoài DecorMargin');
