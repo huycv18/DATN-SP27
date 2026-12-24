@@ -17681,6 +17681,724 @@
    "room": "KH07-hong",
    "lop": "ngoai",
    "mon": 15
+  },
+  "KH13-hong|sang|000|Màn bơm nhiễu (chớp 5)": {
+   "type": "room",
+   "file": "canh/KH13-hong/bea4f93743a6.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1028.69,
+    -303.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 1
+  },
+  "KH13-hong|sang|001|Dải LED sót (chớp 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/6f7b478c0b2f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1195.69,
+    -498.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 2
+  },
+  "KH13-hong|sang|002|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/9177cc9ebffa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1115.69,
+    -353.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    5,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|003|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/c4ef502c5584.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1114.69,
+    -349.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    4,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|004|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/6355a12580e5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1115.69,
+    -349.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    3,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|005|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/edbc20a895a0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1114.69,
+    -353.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    2,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|006|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/54be346541d3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1114.69,
+    -349.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    1,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|007|Hơi lạnh từ lỗ rách (chạy 3)": {
+   "type": "room",
+   "file": "canh/KH13-hong/cc68c30495c8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1116.69,
+    -349.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "nhip": [
+    0,
+    6,
+    3
+   ],
+   "mon": 3
+  },
+  "KH13-hong|sang|008|Đèn ngoài vách": {
+   "type": "room",
+   "file": "canh/KH13-hong/58bc966d5462.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1499.69,
+    -76.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 4
+  },
+  "KH13-hong|sang|009|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH13-hong/192c863ef1b1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1330.69,
+    -190.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 5
+  },
+  "KH13-hong|sang|010|Đèn trụ cửa sang Trung tâm": {
+   "type": "room",
+   "file": "canh/KH13-hong/ca3a81b0e4fe.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    702.69,
+    -397.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 6
+  },
+  "KH13-hong|sang|011|Đèn tủ đang chạy": {
+   "type": "room",
+   "file": "canh/KH13-hong/8719169f1c10.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1072.69,
+    -405.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 7
+  },
+  "KH13-hong|sang|012|Đèn tủ làm mát 1": {
+   "type": "room",
+   "file": "canh/KH13-hong/14b506990a27.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    996.69,
+    -443.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 8
+  },
+  "KH13-hong|sang|013|Đèn tủ làm mát 2": {
+   "type": "room",
+   "file": "canh/KH13-hong/4c6b0fbd7f5e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    941.69,
+    -492.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 9
+  },
+  "KH13-hong|sang|014|Đèn tủ làm mát 3": {
+   "type": "room",
+   "file": "canh/KH13-hong/bfa2198f78bc.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    863.69,
+    -541.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 10
+  },
+  "KH13-hong|sang|015|Đèn động cơ xa": {
+   "type": "room",
+   "file": "canh/KH13-hong/b7452973532f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1334.69,
+    -558.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 11
+  },
+  "KH13-hong|sang|016|Đèn động cơ giữa": {
+   "type": "room",
+   "file": "canh/KH13-hong/d0f6bd16c53a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1226.69,
+    -639.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 12
+  },
+  "KH13-hong|sang|017|Đèn động cơ gần": {
+   "type": "room",
+   "file": "canh/KH13-hong/23706ea5b7e9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1083.69,
+    -749.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 13
+  },
+  "KH13-hong|sang|018|Đèn vách nam đông": {
+   "type": "room",
+   "file": "canh/KH13-hong/6b79d3f6f841.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    806.69,
+    -698.5
+   ],
+   "room": "KH13-hong",
+   "lop": "sang",
+   "mon": 14
+  },
+  "KH13-hong|L1|019|Vách nam đông [0,4x0,4 cao 0,6]": {
+   "type": "room",
+   "file": "canh/KH13-hong/2e999e2d7db9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1097.69,
+    -694.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 15,
+   "foot": [
+    [
+     -16.27,
+     -2.3
+    ],
+    [
+     -15.87,
+     -2.3
+    ],
+    [
+     -15.87,
+     -1.9
+    ],
+    [
+     -16.27,
+     -1.9
+    ]
+   ],
+   "h": 0.6
+  },
+  "KH13-hong|L1|020|Động cơ gần [3,2x1,5 cao 1,2]": {
+   "type": "room",
+   "file": "canh/KH13-hong/8b83995f4ce8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1244.69,
+    -698.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 16,
+   "foot": [
+    [
+     -16.81,
+     -2.01
+    ],
+    [
+     -13.61,
+     -2.01
+    ],
+    [
+     -13.61,
+     -0.51
+    ],
+    [
+     -16.81,
+     -0.51
+    ]
+   ],
+   "h": 1.2
+  },
+  "KH13-hong|L1|021|Động cơ giữa [3,2x1,5 cao 1,2]": {
+   "type": "room",
+   "file": "canh/KH13-hong/b8d436094805.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1371.69,
+    -620.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 17,
+   "foot": [
+    [
+     -16.99,
+     -0.53
+    ],
+    [
+     -13.79,
+     -0.53
+    ],
+    [
+     -13.79,
+     0.97
+    ],
+    [
+     -16.99,
+     0.97
+    ]
+   ],
+   "h": 1.2
+  },
+  "KH13-hong|L1|022|Động cơ xa [3,2x1,5 cao 1,2]": {
+   "type": "room",
+   "file": "canh/KH13-hong/17b4f2922bb4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1464.69,
+    -547.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 18,
+   "foot": [
+    [
+     -16.95,
+     0.73
+    ],
+    [
+     -13.75,
+     0.73
+    ],
+    [
+     -13.75,
+     2.23
+    ],
+    [
+     -16.95,
+     2.23
+    ]
+   ],
+   "h": 1.2
+  },
+  "KH13-hong|L1|023|Tủ làm mát 4 [0,6x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH13-hong/7cd95676c796.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    798.69,
+    -585.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 19,
+   "foot": [
+    [
+     -11.93,
+     -2.08
+    ],
+    [
+     -11.33,
+     -2.08
+    ],
+    [
+     -11.33,
+     -1.48
+    ],
+    [
+     -11.93,
+     -1.48
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH13-hong|L1|024|Tủ làm mát 3 [0,6x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH13-hong/9335499d5568.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    871.69,
+    -535.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 20,
+   "foot": [
+    [
+     -11.85,
+     -1.03
+    ],
+    [
+     -11.25,
+     -1.03
+    ],
+    [
+     -11.25,
+     -0.43
+    ],
+    [
+     -11.85,
+     -0.43
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH13-hong|L1|025|Tủ làm mát 2 [0,6x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH13-hong/c613e800096c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    944.69,
+    -487.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 21,
+   "foot": [
+    [
+     -11.9,
+     -0.13
+    ],
+    [
+     -11.3,
+     -0.13
+    ],
+    [
+     -11.3,
+     0.47
+    ],
+    [
+     -11.9,
+     0.47
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH13-hong|L1|026|Tủ làm mát 1 [0,6x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH13-hong/16720d7b0945.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1008.69,
+    -439.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 22,
+   "foot": [
+    [
+     -11.85,
+     0.76
+    ],
+    [
+     -11.25,
+     0.76
+    ],
+    [
+     -11.25,
+     1.36
+    ],
+    [
+     -11.85,
+     1.36
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH13-hong|L1|027|Tủ đang chạy [0,6x0,6 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH13-hong/ba721ea87c4a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1070.69,
+    -393.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 23,
+   "foot": [
+    [
+     -11.84,
+     1.58
+    ],
+    [
+     -11.24,
+     1.58
+    ],
+    [
+     -11.24,
+     2.18
+    ],
+    [
+     -11.84,
+     2.18
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH13-hong|L1|028|Trụ cửa sang Trung tâm [0,4x0,4 cao 1,3]": {
+   "type": "room",
+   "file": "canh/KH13-hong/d21506e3762a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    706.69,
+    -391.5
+   ],
+   "room": "KH13-hong",
+   "lop": "L1",
+   "mon": 24,
+   "foot": [
+    [
+     -9.64,
+     -0.79
+    ],
+    [
+     -9.24,
+     -0.79
+    ],
+    [
+     -9.24,
+     -0.39
+    ],
+    [
+     -9.64,
+     -0.39
+    ]
+   ],
+   "h": 1.3
+  },
+  "KH13-hong|san|029|KH13 nền": {
+   "type": "room",
+   "file": "canh/KH13-hong/5b286a857261.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1467.69,
+    -187.5
+   ],
+   "room": "KH13-hong",
+   "lop": "san",
+   "mon": 25
+  },
+  "KH13-hong|ngoai|030|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/d936aea58df1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2649.69,
+    387.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
   }
  },
  "use": {
@@ -18855,6 +19573,39 @@
    "KH07-hong|sang|002|Dải LED sót 2 (chớp 4)",
    "KH07-hong|sang|001|Dải LED sót 1 (chớp 3)",
    "KH07-hong|sang|000|Màn đơn hàng nhiễu (chớp 5)"
+  ],
+  "tram:KH13-hong": [
+   "KH13-hong|ngoai|030|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|san|029|KH13 nền",
+   "KH13-hong|L1|028|Trụ cửa sang Trung tâm [0,4x0,4 cao 1,3]",
+   "KH13-hong|L1|027|Tủ đang chạy [0,6x0,6 cao 1,1]",
+   "KH13-hong|L1|026|Tủ làm mát 1 [0,6x0,6 cao 1,1]",
+   "KH13-hong|L1|025|Tủ làm mát 2 [0,6x0,6 cao 1,1]",
+   "KH13-hong|L1|024|Tủ làm mát 3 [0,6x0,6 cao 1,1]",
+   "KH13-hong|L1|023|Tủ làm mát 4 [0,6x0,6 cao 1,1]",
+   "KH13-hong|L1|022|Động cơ xa [3,2x1,5 cao 1,2]",
+   "KH13-hong|L1|021|Động cơ giữa [3,2x1,5 cao 1,2]",
+   "KH13-hong|L1|020|Động cơ gần [3,2x1,5 cao 1,2]",
+   "KH13-hong|L1|019|Vách nam đông [0,4x0,4 cao 0,6]",
+   "KH13-hong|sang|018|Đèn vách nam đông",
+   "KH13-hong|sang|017|Đèn động cơ gần",
+   "KH13-hong|sang|016|Đèn động cơ giữa",
+   "KH13-hong|sang|015|Đèn động cơ xa",
+   "KH13-hong|sang|014|Đèn tủ làm mát 3",
+   "KH13-hong|sang|013|Đèn tủ làm mát 2",
+   "KH13-hong|sang|012|Đèn tủ làm mát 1",
+   "KH13-hong|sang|011|Đèn tủ đang chạy",
+   "KH13-hong|sang|010|Đèn trụ cửa sang Trung tâm",
+   "KH13-hong|sang|009|Đèn sàn và vách",
+   "KH13-hong|sang|008|Đèn ngoài vách",
+   "KH13-hong|sang|007|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|006|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|005|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|004|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|003|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|002|Hơi lạnh từ lỗ rách (chạy 3)",
+   "KH13-hong|sang|001|Dải LED sót (chớp 3)",
+   "KH13-hong|sang|000|Màn bơm nhiễu (chớp 5)"
   ]
  },
  "icons": {
