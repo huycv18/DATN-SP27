@@ -69,7 +69,7 @@ Người mới mở game bấm vào chơi trong 3 giây. Tìm ra và đổi cỡ
 
 ## Bản 2 (Lead 2026-12-25): "Làm UI nó được đẹp hơn, Màn Setting thêm chi tiết hơn. Màn Home đưa bố cục vào chính giữa"
 
-Mẫu: `ban-giao/ui-concept/mau-home-v2.jpg`, `mau-cai-dat-v2.jpg`. **Chờ Lead duyệt.** Thay bố cục Home và phần trang trí Cài đặt ở trên, luật thao tác giữ nguyên.
+Mẫu: `ban-giao/ui-concept/mau-home-v2.jpg`, `mau-cai-dat-v2.jpg`. **Lead duyệt: "Dựng theo mẫu" (2026-12-25).** Thay bố cục Home và phần trang trí Cài đặt ở trên, luật thao tác giữ nguyên.
 
 **Home cân giữa:** logo rộng 820 ở y 58, trạm Ember giữa màn, thẻ Chơi tiếp cam 560 x 128 ở y 622, dưới là Thế giới mới, rồi Cách chơi và Cài đặt cạnh nhau. Việt bên trái, Niamh bên phải, quay vào giữa, ghép từ hình đã chốt. Nền mới: `art/C/18-ui/nen-home/nen-home.png` (ảnh AI, concept).
 

@@ -967,7 +967,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 ## 2026-12-25: Bố cục lại Home và Cài đặt
 
-- Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, Lead duyệt: **"Dựng theo mẫu"** (LOCKED bố cục, GD-115). Kèm: thêm Độ sáng, chọn nhân vật dời sang bước Thế giới mới, bảng phím dời vào Cách chơi. Brief: `briefs/dot32-home-cai-dat.md`.
+- Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, Lead duyệt: **"Dựng theo mẫu"** (LOCKED bố cục, GD-115). Kèm: thêm Độ sáng, chọn nhân vật dời sang bước Thế giới mới, bảng phím dời vào Cách chơi.
+- Lead: "Làm UI nó được đẹp hơn, Màn Setting thêm chi tiết hơn. Màn Home đưa bố cục vào chính giữa". Mẫu bản 2 (`mau-home-v2.jpg`, `mau-cai-dat-v2.jpg`) được duyệt: **"Dựng theo mẫu"** (LOCKED bố cục, thay bản 1). Chín mục cài đặt mới, giá trị PROPOSED. Brief: `briefs/dot32-home-cai-dat.md`.
 
 ## 2026-12-25: Trạm Ember to gấp 1,5 lần so với người (PROPOSED, GDM quyết)
 
