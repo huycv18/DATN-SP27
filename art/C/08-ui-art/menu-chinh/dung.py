@@ -214,6 +214,8 @@ if __name__ == "__main__":
         nen = nen.resize((round(nen.width * k), round(nen.height * k)), Image.LANCZOS)
         nen = nen.crop(((nen.width - W) // 2, (nen.height - H) // 2, (nen.width + W) // 2, (nen.height + H) // 2))
         nen.save(O / "nen-khoang.png")
+        k = np.clip((760 - np.arange(W)) / 320, 0, 1)[None, :, None] * .72  # lot toi sau cum chu ben trai
+        nen = Image.fromarray((np.asarray(nen) * (1 - k) + np.array(VIEN) * k).astype(np.uint8))
         menu(nen).save(O / "menu-v2.png")
     else:
         nen = nen_tam()
