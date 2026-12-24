@@ -1,5 +1,5 @@
 """K20 nền map tách lớp, cảnh SF1 và thử nâng sáng Skitter Ray. Chỉ ghép, không sinh ảnh:
-K20 dùng map đã vẽ, SF1 dùng canh-v1-1.png và bay-v1-1.png (GPT, prompt-*-v1.txt).
+K20 dùng map đã vẽ, SF1 dùng canh-v1-1.png và hai hình nhan-vat/dang/*-lao-ngoai-v2.png (ART-64).
 Chạy từ art/: python C/16-concept-art-v2/vanh-dai/dung.py
 """
 import random
@@ -340,38 +340,61 @@ def an_sang(im, vien_am=True):
         lua = ndimage.binary_closing(lua, iterations=2)
         lab, _ = ndimage.label(lua)
         lua &= (np.bincount(lab.ravel()) > 40)[lab]  # bỏ điểm lẻ trên người
+        lua |= (rgb.max(2) > 235) & (rgb[..., 1] >= rgb[..., 0] - 1) & (rgb[..., 2] > rgb[..., 0] + 3)  # đuôi khí mờ dần
     moi = rgb * np.array([.95, .94, 1.0])
     moi = moi * (1 - toi) + np.array(SUONG) * toi
     if vien_am:
         dich = ndimage.shift(al, (6, -6), order=1)
-        m = (np.clip(al - dich, 0, 255) / 255 * .32)[..., None]
+        m = (np.clip(al - dich, 0, 255) / 255 * .32 * rgb.max(2) / 255)[..., None]  # găng, giày tối thì ít ăn sáng
         moi = moi * (1 - m) + np.array((255, 196, 138)) * m
     a[..., :3] = np.where(lua[..., None], rgb, moi)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
-def xoa_dom(im, da_giac):
-    """Xóa đốm trắng thừa do ảnh sinh ra, trong một đa giác. Chừa nét mực."""
-    a = np.array(im)
-    m = Image.new("L", im.size)
-    ImageDraw.Draw(m).polygon(da_giac, fill=255)
-    a[(np.array(m) > 0) & (a[..., :3].min(2) > 150), 3] = 0
-    return Image.fromarray(a)
+# ảnh, khung khí đẩy (x0, y0, x1, y1), khí tắt dần từ y nào
+BAY = {"viet": ("viet-ngoai-v5.png", (120, 635, 325, 945), 800)}
 
 
-def bo_lua(im):
-    """Bỏ lửa vẽ sẵn trong bay-v1-1.png (phụt từ sau đèn), để thay bằng lửa ở miệng vòi."""
+def cat_bay(ai):
+    """Dáng bay có khí đẩy của bộ đồ mới (nhan-vat/chinh), cắt khỏi nền xám nhạt. Trả (ảnh nguyên khung, mặt nạ khí đẩy)."""
+    f_, (x0, y0, x1, y1), tat = BAY[ai]
+    a = np.array(Image.open(V2 / "nhan-vat/chinh/gen" / f_).convert("RGB"), int)
+    nen = np.median(a[:40].reshape(-1, 3), 0)
+    gan_nen = np.abs(a - nen).max(2) < 12
+    lab, n = ndimage.label(gan_nen)
+    ngoai = lab == lab[5, 5]
+    khi = np.zeros(ngoai.shape, bool)
+    khi[y0:y1, x0:x1] = True
+    for i, o in enumerate(ndimage.find_objects(lab), 1):  # khe kín giữa tay và thân
+        m = lab[o] == i
+        if i != lab[5, 5] and m.sum() > 150 and not khi[o][m].any() and np.abs(np.median(a[o][m], 0) - nen).max() < 5:
+            ngoai[o] |= m
+    al = (~ngoai).astype(float)
+    y = np.arange(a.shape[0])[:, None]
+    lua = khi & (a[..., 2] - a[..., 0] > -4) & (a.min(2) > 120)
+    lua = ndimage.binary_closing(lua, iterations=2) & khi & ~ngoai
+    mo_ = np.clip((y1 - 10 - y) / (y1 - 10 - tat), 0, 1)
+    al = np.where(lua, al * mo_, al)
+    a = np.where(lua[..., None], a * mo_[..., None] + np.array((110, 180, 245)) * (1 - mo_[..., None]), a)  # đuôi khí ngả lam, không ra xám trên nền tối
+    lab, n = ndimage.label(al > .05)
+    al[lab != 1 + np.argmax(ndimage.sum_labels(al > .05, lab, range(1, n + 1)))] = 0
+    out = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+    out.putalpha(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)))
+    return out, lua
+
+
+def khi_day():
+    """Riêng luồng khí đẩy, thẳng đứng xuống, miệng vòi ở giữa mép trên."""
+    im, lua = cat_bay("viet")
+    lua[:655] = False
+    lua[:, 321:] = False
+    lua = ndimage.binary_opening(lua, iterations=6)
+    lab, n = ndimage.label(lua)
+    lua = lab == 1 + np.argmax(ndimage.sum_labels(lua, lab, range(1, n + 1)))
     a = np.array(im)
-    m = Image.new("L", im.size)
-    for vung in ([(158, 598), (196, 490), (232, 455), (250, 474), (268, 480), (266, 535), (225, 565)],
-                 [(668, 398), (700, 300), (752, 240), (768, 258), (797, 272), (788, 320), (730, 365)]):
-        ImageDraw.Draw(m).polygon(vung, fill=255)
-    r, _, b, al = np.moveaxis(a.astype(int), 2, 0)
-    lua = (np.array(m) > 0) & (b >= r - 2) & (b > 110)
-    a[lua, 3] = 0
-    lab, _ = ndimage.label(a[..., 3] > 0)
-    a[(np.bincount(lab.ravel()) < 200)[lab] & (np.array(m) > 0), 3] = 0  # vụn còn sót
-    return Image.fromarray(a)
+    a[~lua, 3] = 0
+    im = sat(Image.fromarray(a).rotate(17, Image.BICUBIC, center=(268, 650)))
+    return im
 
 
 def sf1():
@@ -385,16 +408,17 @@ def sf1():
     for x, y, s, goc in ((250, 300, 92, 10), (385, 235, 66, -12), (505, 285, 80, 4), (610, 215, 48, 18), (690, 270, 38, -6)):
         dan(to, an_sang(co(moth, s).rotate(goc, Image.BICUBIC, expand=True), False), x, y)
 
-    from voi import gan  # nhan-vat/voi.py
-    nguoi = Image.open(D / "bay-v1-1.png").convert("RGBA")
-    khung = nguoi.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()  # khung cũ, để người không xê dịch
-    nguoi = bo_lua(xoa_dom(nguoi, [(215, 556), (248, 529), (262, 523), (264, 540), (236, 581), (218, 582)]))
-    for ai in ("viet", "niamh"):
-        nguoi = gan(nguoi, f"{ai}-sf1", 940, lua=True)  # Việt đứng thẳng cao khoảng 940 px trong ảnh này
-    nguoi = nguoi.crop(khung)
-    nguoi = an_sang(co(nguoi, 500))  # Việt cao khoảng 320 px
-    dan(to, nguoi, 500, 630)
-    nhan(to)
+    sys.path.append(str(ART / "C/17-demo-web"))
+    from nguoi_eva import bay
+    # Niamh sau và xa hơn, Việt trước, cùng lao về phía trạm: px mỗi u, xoay thêm, tâm
+    for ai, u, goc, (x, y) in (("niamh", 215, -8, (285, 700)), ("viet", 255, -10, (565, 545))):
+        goc_ = bay(ai, 3 * u, goc)[0]
+        im = an_sang(goc_)  # viền sáng ấm tô ở cỡ gấp ba để không phủ kín giày và găng
+        a = np.array(goc_)[..., :3].astype(int)
+        khi = ndimage.binary_opening((a.min(2) > 185) & (a[..., 2] >= a[..., 0] - 1) & ((a[..., 1] >= a[..., 0] - 1) | (a.min(2) > 225)), iterations=2)
+        im.paste(goc_, mask=Image.fromarray((ndimage.binary_dilation(khi, iterations=3) * 255).astype(np.uint8)))  # khí đẩy tự sáng, không ngả theo cảnh
+        dan(to, im.convert("RGBa").resize((im.width // 3, im.height // 3), Image.LANCZOS).convert("RGBA"), x, y)
+    nhan(to, "Ảnh AI, concept, chưa duyệt")
     to.convert("RGB").save(D / "sf1-vanh-dai-ngoai.png")
 
 
