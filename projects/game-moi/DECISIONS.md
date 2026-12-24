@@ -946,3 +946,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Độ phủ L2, L3 và trần tương phản ở `do-sau-thi-giac.md` là nguyên nhân làm map trống, được nới ở đợt này (PROPOSED, chờ số từ bản chạy). Lời Lead 2026-12-23 về giảm đổ nát vẫn giữ cho vật cản.
 - Rêu chân không bám trên vỏ tàu: ý của GDM, chỉ là hình (PROPOSED).
 - Đợt 29 tạm dừng sau khi xong món đang làm dở, để dồn người cho đợt này.
+
+## 2026-12-25: Làm lại vũ khí
+
+- Lead: "Vũ khí chưa đạt và sẽ phải làm lại". Rút duyệt bảy hình dụng cụ và file nhiều lớp của chúng, trước đó GDM đã duyệt nhầm. Tên, chức năng, chỉ số không đổi. Brief: `briefs/dot31-vu-khi-lam-lai.md` (GD-114).
+- Art vẽ ba hướng trên ba món, Lead chọn một rồi mới vẽ đủ bộ. Hình cũ ở lại trong Demo tới lúc đó.
