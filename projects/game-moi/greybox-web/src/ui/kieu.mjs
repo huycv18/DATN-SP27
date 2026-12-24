@@ -390,7 +390,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-ket-chuong .dong-co{position:absolute;left:90px;top:640px;width:590px;height:400px}
 .ui-ket-chuong section{position:absolute;left:760px;right:96px;top:150px;padding:44px 52px;display:flex;flex-direction:column;gap:18px;font-size:26px;background:var(--ui-panel);background-clip:padding-box;border-radius:20px;${vien('khung-phu', 48, 6)}}
 .ui-ket-chuong h1{font-size:56px;line-height:1.2}
-.ui-ket-chuong .ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:20px 0}
+.ui-ket-chuong .ba-so{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:20px 0}
 .ui-so-lon{display:flex;flex-direction:column}
 .ui-so-lon b{font-size:42px;line-height:1.2;font-weight:700}
 .ui-so-lon span{font-size:22px;line-height:1.3;color:var(--ui-chu-phu)}

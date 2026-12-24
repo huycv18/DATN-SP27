@@ -21,6 +21,7 @@ for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
     if (o.type === 'portrait' && !NOI.has(o.nguoi)) continue;
+    if (ten === 'nen-ket-chuong') continue; // màn kết chương dùng tranh trạm, hình này để dành
     if (o.type === 'background') { pictures[ten] = o.file; continue; }
     if (o.type === 'picture' || o.type === 'portrait') pictures[[o.room ?? o.nguoi, o.state].filter(Boolean).join(':')] = o.file;
     else if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;

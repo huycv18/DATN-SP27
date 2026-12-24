@@ -21,6 +21,6 @@ export function dung(mo, lam = {}) {
 
 const GOC = { mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc', dong: KET };
 export const mau = {
-  'Lần đầu': { ...GOC, so: [['14', 'ngày'], ['22', 'chuyến ra ngoài'], ['6', 'phiên giao thương']] },
-  'Số lớn': { ...GOC, so: [['140', 'ngày'], ['290', 'chuyến ra ngoài, 112 lần thất bại'], ['130', 'phiên giao thương, hạng 5']] },
+  'Lần đầu': { ...GOC, so: [['14', 'ngày'], ['22', 'chuyến ra ngoài'], ['6', 'phiên giao thương'], ['1', 'hạng cảng cao nhất']] },
+  'Số lớn': { ...GOC, so: [['140', 'ngày'], ['290', 'chuyến ra ngoài, 112 lần thất bại'], ['130', 'phiên giao thương'], ['5', 'hạng cảng cao nhất']] },
 };

@@ -357,7 +357,7 @@ function moHetChuong(ctx) {
   const { soHong = 0, soPhien = 0 } = g.flags;
   return {
     mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
-    so: [[String(g.day), 'ngày'], [String(g.tripIndex), `chuyến ra ngoài${soHong ? `, ${soHong} lần thất bại` : ''}`], [String(soPhien), `phiên giao thương, hạng ${g.hangCaoNhat}`]],
+    so: [[String(g.day), 'ngày'], [String(g.tripIndex), `chuyến ra ngoài${soHong ? `, ${soHong} lần thất bại` : ''}`], [String(soPhien), 'phiên giao thương'], [String(g.hangCaoNhat), 'hạng cảng cao nhất']],
     dong: KET,
   };
 }

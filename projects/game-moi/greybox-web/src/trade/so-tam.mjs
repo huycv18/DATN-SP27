@@ -24,4 +24,6 @@ export const BO_CUC = {
   cooling: [-5.2, 3.1],
   waste: [-5.3, -1.7],
   docks: [[2.6, 2.6], [5, 0], [2.6, -2.6]],
+  // Khối chặn người (GDM 2026-12-24, PROPOSED): [u, v, nửa ngang, nửa sâu], nhỏ hơn hình 0,1 u mỗi bên. Ba ô quầy là một khối cho khỏi vấp ở khe.
+  chan: [[-4.6, 0, 0.5, 0.5], [-3.1, 0, 0.3, 1.4], [-3.1, -2.4, 0.4, 0.3], [-5.2, 3.1, 0.35, 0.35], [-5.3, -1.7, 0.35, 0.35]],
 };

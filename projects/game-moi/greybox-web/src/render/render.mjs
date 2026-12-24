@@ -232,6 +232,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
   let giat = 0; // độ giật của dụng cụ khung này
   const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
+  const dangCu = new Map(); // id -> { dang, luc } lần đổi dáng gần nhất
   const huongCu = new Map(); // id con vật -> đang lật hay không
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
@@ -566,18 +567,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
     const dim = (draw) => (night ? () => { painter.night = night; draw(); painter.night = 0; } : draw);
     // Driftlife lúc chơi: tìm hình theo mã con rồi loài, thiếu thì vẽ khối. Neo Scrapmaw có khóa riêng để không lấy hình thân.
-    // Hình báo đòn chỉ hiện lúc báo trước. Đòn vùng (Arc Eel phóng điện) có hình đỏ riêng, khóa attack2, chưa có hình thì dùng alert.
+    // Dáng đòn giữ từ lúc báo trước tới hết lúc còn gây đòn, hồi sức mới về dáng cảnh giác. Đòn vùng (Arc Eel phóng điện) có hình đỏ riêng, khóa attack2, chưa có hình thì dùng alert.
     const coBoss = ctx.boss && findImage(['BS-1'], { state: 'p1' });
     const poseOf = (cr, keys) => {
       if (cr.part === 'body' && ctx.boss) return dangBoss(ctx.boss, cr, P);
       if (cr.part === 'anchor') return nutNeo(cr.hp, cr.maxHp);
       if (cr.state !== 'attack') return cr.state;
-      if (cr.attack?.phase !== 'telegraph') return 'alert';
+      if (!['telegraph', 'active'].includes(cr.attack?.phase)) return 'alert';
       if (cr.attack.shape !== 'circle') return 'attack';
       return findImage(keys, { state: 'attack2' })?.state === 'attack2' ? 'attack2' : 'alert';
     };
     // Lật theo hướng nhìn trên màn (hình gốc quay sang trái), có khoảng lì để không lật qua lật lại.
-    const songOf = (cr) => {
+    const songOf = (cr, dang) => {
       const a = (cr.faceDeg * Math.PI) / 180;
       const phai = P.side(Math.cos(a), Math.sin(a));
       if (Math.abs(phai) > 0.25) huongCu.set(cr.id, phai > 0);
@@ -589,15 +590,22 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const moi = ctx.boss?.state === 'p2' ? Math.max(0, 1 - (time - bossCu.luc) / 0.5) : 0;
       const tho = giamChuyenDong() ? 0 : Math.sin(time * 2) * 0.012;
       const boss = { dx: 0, dy: 0, xoay: 0, sx: 1 + 0.286 * moi, sy: 1 + 0.286 * moi + tho, uon: 0, pha: 0 };
-      return { nhip: cr.part === 'body' ? boss : cr.part ? null : nhipLoai(cr, time, giamChuyenDong()), lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
+      let nhip = cr.part === 'body' ? boss : cr.part ? null : nhipLoai(cr, time, giamChuyenDong());
+      // Đổi dáng thì co còn 0,85 rồi bung ra trong 0,1 giây, cho khỏi giật.
+      const d = dangCu.get(cr.id);
+      if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
+      const doi = time - dangCu.get(cr.id).luc;
+      if (nhip && !cr.part && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
+      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
     };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
       const h = creatureHeight(cr) + FLY;
+      const dang = poseOf(cr, keys);
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: poseOf(cr, keys),
-        song: songOf(cr),
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: dang,
+        song: songOf(cr, dang),
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, look.draw) : look.draw;
