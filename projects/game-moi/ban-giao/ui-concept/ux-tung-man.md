@@ -16,7 +16,7 @@ gd-ux viết 2026-12-24 theo `briefs/dot25-ux-ui-theo-concept-art.md`. Lead duy�
 | Thiếu đồ | Dấu ✕ và "{có}/{cần}". Đủ thì dấu ✓ |
 | Lỗi | Dải chữ có biểu tượng tam giác sát nút vừa bấm, rung khung 0,2 giây |
 | Gợi ý phím | Phím vẽ ngay trong nút. Không có dòng nhắc phím riêng ở đáy màn, trừ khung K4 (có thanh đáy) |
-| Mục chữ đang chọn (Home, Cài đặt, Tạm dừng) | Vạch cam 6 px bên trái, nền cam nhạt, chữ sáng. Dùng thay cho góc ngoặc ở các mục chữ |
+| Nút, thẻ đang chọn (Home, Cài đặt, Tạm dừng) | Nút và thẻ nhóm: tô cam đặc, chữ navy. Dòng trong danh sách Cài đặt: viền cam, nền cam nhạt. Dùng thay cho góc ngoặc |
 
 ## U1.1 HUD ngoài không gian (UI-30)
 
@@ -435,33 +435,45 @@ Tiêu đề "Đã về trạm, {kg} kg". Lưới icon lớn hiện lần lượt
 **Vào để:** biết đã xong chương 1.
 **Đọc:** 1 cảnh động cơ sáng, 2 ba số liệu, 3 lời mời góp ý. Nền là tranh `tram/05`. Ba số liệu cỡ 42 ngang hàng, ba câu cuối theo `demo-d4.md` mục 5. Nút "Chơi tiếp" (chính) và "Về màn mở đầu".
 
-## U2.16 Home (UI-01), K4 không tên màn
+## U2.16 Home (UI-01), K4 không tên màn, cân giữa
 
-Lead duyệt mẫu `mau-home.jpg` ngày 2026-12-25. Vào để chơi tiếp trong một lần bấm. Tranh nền phủ toàn màn, tối dần về bên trái.
+Lead duyệt mẫu `mau-home-v2.jpg` ngày 2026-12-25. Tọa độ đo từ mẫu. Nền `art/C/18-ui/nen-home/nen-home.png` (concept), trạm Ember giữa màn, Việt trái, Niamh phải, quay vào giữa.
 
 | Phần | x | y |
 |---|---|---|
-| Logo rộng 600 | 120-720 | 205-272 |
-| Thẻ Chơi tiếp | 120-720 | 340-488 |
-| Trong thẻ: ảnh trạm 150 x 96 | 134-284 | 366-462 |
-| Trong thẻ: "Chơi tiếp" cỡ 30, dưới là dòng bản lưu, dòng cảnh báo nếu có | 308-704 | 356-476 |
-| Mục chữ, mỗi mục cao 70, chữ cỡ 30 từ x 150: Thế giới mới | 120-720 | 516-586 |
-| Cách chơi | 120-720 | 586-656 |
-| Cài đặt | 120-720 | 656-726 |
-| Thoát (bản web ẩn) | 120-720 | 726-796 |
-| Thanh đáy: "↑ ↓ Chọn", "Enter Vào", phải là "Demo chương 1" | 120-1800 | 996-1080 |
+| Logo rộng 820 | 550-1370 | 58-146 |
+| Trạm Ember | 500-1470 | 153-592 |
+| Việt | 357-567 | 561-768 |
+| Niamh | 1353-1548 | 610-789 |
+| Thẻ Chơi tiếp 560 x 128 | 680-1240 | 622-750 |
+| Trong thẻ: ảnh trạm 140 x 88 | 705-845 | 642-730 |
+| Trong thẻ: "Chơi tiếp" cỡ 36, dưới là dòng bản lưu cỡ 20 | 867-1220 | 646-726 |
+| Thế giới mới, cao 60, chữ giữa | 680-1240 | 763-823 |
+| Cách chơi | 680-953 | 837-897 |
+| Cài đặt | 967-1240 | 837-897 |
+| Thanh đáy: "↑ ↓ Chọn", "Enter Vào", phải "Demo chương 1" | 120-1800 | 996-1080 |
 
-| Trạng thái | Thẻ | Focus khi mở |
+Bản Unity thêm Thoát: hàng dưới chia ba nút bằng nhau (Cách chơi, Cài đặt, Thoát) trong x 680-1240 (PROPOSED, mẫu không có).
+
+| Trạng thái | Thẻ và nút | Focus khi mở |
 |---|---|---|
 | Có bản lưu | "Chơi tiếp", "Ngày {n}, buổi {buổi}. Chương {c}" | Thẻ |
-| Chuyến đang dở | Thêm dòng tam giác "Chuyến dở sẽ mất đồ và mất pha {buổi}" | Thẻ |
-| Chưa có bản lưu | Không ảnh. "Bắt đầu" kèm "Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.". Bấm sang U2.16b. Ẩn mục "Thế giới mới" vì trùng việc | Thẻ |
-| Bản lưu hỏng | Nền navy viền cảnh báo, tam giác, "Không đọc được bản lưu", "Tạo thế giới mới sẽ ghi đè bản này". Không bấm được | Thế giới mới |
-| Đang đọc bản lưu | Vòng quay trong khung thẻ | Chưa đặt |
+| Chuyến đang dở | Thêm dòng thứ ba kèm tam giác "Chuyến dở sẽ mất đồ và mất pha {buổi}", được xuống hai dòng | Thẻ |
+| Chưa có bản lưu | Không ảnh, chữ giữa thẻ: "Bắt đầu" và "Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.". Bấm sang U2.16b. Ẩn "Thế giới mới", hàng Cách chơi và Cài đặt dời lên y 763-823 | Thẻ |
+| Bản lưu hỏng | Thẻ nền navy viền cảnh báo, không ảnh: tam giác, "Không đọc được bản lưu", "Tạo thế giới mới sẽ ghi đè bản này". Không bấm được | Thế giới mới |
+| Đang đọc bản lưu | Vòng quay giữa thẻ | Chưa đặt |
 
-Thẻ đang focus tô cam đặc, chữ navy. Focus sang mục khác thì thẻ còn viền cam, nền navy. Phím: ↑ ↓ đi (không vòng), Enter vào, Esc không làm gì. Tay cầm: cần trái hoặc D-pad, A. Chuột trỏ đâu focus đó. Thoát đóng game ngay, không hỏi.
+Nút đang focus tô cam đặc, chữ navy. Thẻ Chơi tiếp mất focus thì nền navy, viền cam.
 
-Câu "Cần bàn phím và chuột." của bản web và bảng phím chuyển sang Cách chơi. Chơi cùng bạn (Tham gia) thêm sau "Thế giới mới" khi co-op chạy được.
+| Đang ở | ↑ | ↓ | ← → |
+|---|---|---|---|
+| Thẻ | - | Thế giới mới | - |
+| Thế giới mới | Thẻ | Cách chơi | - |
+| Cách chơi, Cài đặt | Thế giới mới | - | Đổi qua lại hai nút |
+
+Nút nào đang ẩn hay không bấm được thì focus bước qua. Enter vào, Esc không làm gì. Tay cầm: D-pad hoặc cần trái, A. Chuột trỏ đâu focus đó.
+
+Câu "Cần bàn phím và chuột." và bảng phím nằm ở Cách chơi. Chơi cùng bạn (Tham gia) thêm cạnh "Thế giới mới" khi co-op chạy được.
 
 ## U2.16b Thế giới mới, chọn nhân vật (UI-02), K4
 
@@ -510,41 +522,78 @@ Bảng phím là một khối dùng chung với Cài đặt, nhóm Điều khi�
 
 **Tạm dừng.** Vào để quay lại chơi hoặc rời đi. Cột trái x 120-540, y 260-760, cảnh sau tối 60%: Tiếp tục (focus), Sổ tay, Cài đặt, Về màn mở đầu. Mục đang chọn tô như Home. Esc hoặc Start đóng.
 
-**Cài đặt.** K4. Lead duyệt mẫu `mau-cai-dat.jpg` ngày 2026-12-25. Mở từ Home nền là tranh Home, mở từ Tạm dừng nền là cảnh đang chơi, đều phủ tối 80%.
+**Cài đặt.** K4. Lead duyệt mẫu `mau-cai-dat-v2.jpg` ngày 2026-12-25. Mở từ Home nền là tranh Home, mở từ Tạm dừng nền là cảnh đang chơi, đều phủ tối 80%. Tọa độ đo từ mẫu.
 
 | Phần | x | y |
 |---|---|---|
-| Tên màn "Cài đặt" | 120 | 56-120 |
-| Cột nhóm, mỗi nhóm cao 74, chữ cỡ 30 | 120-450 | 176-936 |
-| Danh sách, khung trắng ngà, dòng cao 76, tiêu đề phụ cỡ 20 | 490-1340 | 176-936 |
-| Khung navy: tên mục, hình xem trước nếu có, câu giải thích, "Mặc định: {giá trị}" | 1376-1800 | 176-936 |
-| Thanh đáy: "Q E Đổi mục", "← → Chỉnh", "R Về mặc định", phải "Esc Quay lại" | 120-1800 | 996-1080 |
+| Icon bánh răng và "Cài đặt" cỡ 46 | 120-355 | 56-112 |
+| Vạch trang trí | 376-1586 | 84 |
+| "Tự lưu trên máy này" cỡ 20, canh phải | 1606-1800 | 70-96 |
+| Thẻ nhóm 340 x 96: icon, tên cỡ 26, dòng phụ cỡ 18 (tối đa hai dòng) | 120-460 | 152, 260, 368, 476 |
+| Khung danh sách trắng ngà | 494-1371 | 152-984 |
+| Dòng Mức nhanh, luôn ở đầu nhóm Hiển thị | 528-1336 | 172-228 |
+| Tiêu đề phụ kèm vạch đứt | 528-1336 | cao 36 |
+| Dòng mục cao 76: icon 30, tên cỡ 22, dòng phụ cỡ 18, điều khiển canh phải | 528-1336 | xếp tiếp |
+| Khung navy | 1406-1800 | 152-984 |
+| Khung navy: tên mục cỡ 30 | 1432-1773 | 184-220 |
+| Hình trước sau 340 x 268, vạch chia giữa, nhãn hai góc dưới | 1432-1773 | 232-500 |
+| Câu giải thích cỡ 22, tối đa bốn dòng | 1432-1773 | 518-640 |
+| Bảng "Đang đặt", "Mặc định", "Khoảng chỉnh", "Tốn máy" (ba vạch) | 1432-1773 | 660-850 |
+| Thanh đáy: "Q E Đổi nhóm", "↑ ↓ Chọn mục", "← → Chỉnh", "R Về mặc định", phải "Esc Quay lại" | 120-1800 | 996-1080 |
+
+Cỡ 18 chỉ dùng cho dòng phụ của màn này (theo mẫu), cao hơn thì tốt, không nhỏ hơn.
+
+**Cuộn.** Danh sách dài hơn khung thì khung giữa cuộn: thanh cuộn rộng 6 ở x 1354-1360, mép còn nội dung thì mờ dần và có ▲ hoặc ▼. Focus đi tới đâu danh sách tự cuộn tới đó, lăn chuột và kéo thanh cũng được. Mức nhanh cuộn cùng danh sách. Không có nội dung thừa thì không hiện thanh. Hai khung bên đứng yên.
 
 | Thao tác | Bàn phím | Tay cầm | Chuột |
 |---|---|---|---|
-| Đổi nhóm | Q, E | LB, RB | Bấm tên nhóm |
-| Đi trong danh sách | ↑ ↓ (qua luôn tiêu đề phụ) | D-pad, cần trái | Trỏ |
+| Đổi nhóm | Q, E | LB, RB | Bấm thẻ nhóm |
+| Chọn mục | ↑ ↓ (qua luôn tiêu đề phụ) | D-pad, cần trái | Trỏ |
 | Chỉnh | ← →, Enter lật công tắc | D-pad, A | Bấm công tắc, ô, kéo thanh |
 | Về mặc định mục đang chọn | R | X | Bấm "Về mặc định" |
 | Quay lại | Esc | B | Bấm "Quay lại" |
 
-Focus khi mở: dòng đầu của Hiển thị. Đổi nhóm thì focus dòng đầu. Esc trả về đúng màn và mục đã mở. Đổi là thấy ngay và tự lưu theo máy, không có nút Lưu. Trình duyệt chặn lưu thì giữ trong phiên. Nhóm chưa có mục chạy được thì ẩn. Công tắc luôn kèm chữ "Bật" hoặc "Tắt". Ở nhóm Điều khiển khung giữa là bảng phím, không có focus, ← → và R không làm gì.
+Focus khi mở: dòng Mức nhanh. Đổi nhóm thì focus dòng đầu. Esc trả về đúng màn và mục đã mở. Đổi là thấy ngay và tự lưu theo máy. Trình duyệt chặn lưu thì giữ trong phiên. Chỉ hiện mục đã chạy được, nhóm không còn mục nào thì ẩn. Công tắc luôn kèm chữ "Bật" hoặc "Tắt". Bảng phím chỉ xem, không có focus.
 
-Mục của demo (số PROPOSED):
+Mọi giá trị là PROPOSED. Mục mới ghi (mới). "Tốn máy" 1 thấp, 2 vừa, 3 cao, mục không tốn máy thì ẩn dòng đó. Hình: trái là mức thấp nhất hoặc Tắt, phải là đang đặt. Chưa có hình thì ẩn khung hình.
 
-| Nhóm, tiêu đề phụ | Mục | Kiểu | Giá trị | Mặc định | Câu giải thích | Xem trước |
-|---|---|---|---|---|---|---|
-| Hiển thị, Màn hình | Toàn màn hình | Công tắc | Tắt, Bật | Web Tắt, Unity Bật | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | Không |
-| Hiển thị, Màn hình | Độ sáng | Thanh kéo kèm số | 40-100%, bước 10 | 60% | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | Có: ảnh khu Xa, đổi sáng theo thanh, cùng hệ số với cảnh |
-| Hiển thị, Giao diện | Cỡ giao diện | Dãy ô | 90, 100, 110, 125% | 100% | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | Không, cả màn đổi ngay |
-| Hiển thị, Giao diện | Hiện số khung hình | Công tắc | Tắt, Bật | Tắt | Hiện số khung hình mỗi giây ở góc trên phải. | Không, số hiện khi vào game (mở từ Home thì chưa thấy) |
-| Điều khiển | Bảng phím | Bảng chỉ xem | - | - | Các phím đang dùng. Bản này chưa đổi phím được. | Không |
-| Trò chơi | Gợi ý cho người mới | Công tắc | Tắt, Bật | Bật | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | Có: một dòng gợi ý mẫu, mờ đi khi Tắt |
-| Trợ năng | Giảm chuyển động | Công tắc | Tắt, Bật | Theo máy | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | Không |
+| Nhóm, phần | Mục | Kiểu | Giá trị | Mặc định | Dòng phụ | Câu giải thích | Hình | Tốn máy |
+|---|---|---|---|---|---|---|---|---|
+| Hiển thị, đầu | Mức nhanh (mới) | Dãy ô | Nhẹ máy, Cân bằng, Đẹp nhất | Cân bằng | - | Đặt nhanh bụi và đèn theo sức máy. Chỉnh tay từng mục vẫn được. | Có | 1, 2, 3 theo ô |
+| Hiển thị, Màn hình | Toàn màn hình | Công tắc | Tắt, Bật | Web Tắt, Unity Bật | Phủ kín, ẩn thanh trình duyệt (Unity: "Phủ kín màn hình") | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | Không | 1 |
+| Hiển thị, Màn hình | Độ sáng | Thanh kéo kèm số | 40-100%, bước 10 | 60% | Chỉ đổi cảnh, không đổi giao diện | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | Có | 1 |
+| Hiển thị, Màn hình | Khung nhìn (mới) | Dãy ô | Gần (5,0), Vừa (5,7), Xa (6,5) | Vừa | Gần thì người to, xa thì thấy rộng | Đổi độ rộng khung hình khi bay. Ở cảng khung giữ nguyên. | Có | 1, 2, 2 |
+| Hiển thị, Cảnh | Bụi không gian (mới) | Dãy ô | Ít, Vừa, Dày | Vừa | Ba tầng bụi trôi trước và sau người | Bụi cho thấy mình đang trôi nhanh chậm. Giảm nếu máy yếu. | Có | 1, 2, 3 |
+| Hiển thị, Cảnh | Đèn và quầng sáng (mới) | Công tắc | Tắt, Bật | Bật | Đèn LED, màn hình, quặng phát sáng | Quầng sáng quanh đèn, màn hình và quặng. Tắt để nhẹ máy. | Có | 2 |
+| Hiển thị, Giao diện | Cỡ giao diện | Dãy ô | 90, 100, 110, 125% | 100% | Phóng chữ và nút | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | Không | - |
+| Hiển thị, Giao diện | Hiện số khung hình | Công tắc | Tắt, Bật | Tắt | Góc trên phải khi vào game | Hiện số khung hình mỗi giây ở góc trên phải. | Không | - |
+| Điều khiển | Giữ hay bấm (mới) | Dãy ô | Giữ, Bấm | Giữ | Cho khoan, mở, bắt, về trạm | Chọn Bấm thì bấm một lần để làm, bấm lần nữa để dừng. Thời gian làm không đổi. | Không | - |
+| Điều khiển | Bảng phím | Bảng chỉ xem | - | - | - | Các phím đang dùng. Bản này chưa đổi phím được. | Không | - |
+| Trò chơi | Gợi ý cho người mới | Công tắc | Tắt, Bật | Bật | Một dòng chỉ cách làm | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | Có | - |
+| Trò chơi | Hiện tên vật nhặt (mới) | Công tắc | Tắt, Bật | Bật | Tên trên vật ở gần | Hiện tên vật trong tầm nhặt. Tắt thì chỉ còn nhắc phím. | Có | - |
+| Trò chơi | Tự tạm dừng khi rời cửa sổ (mới) | Công tắc | Tắt, Bật | Bật | Chỉ khi chơi một mình | Chuyển sang cửa sổ khác thì game tạm dừng. Chơi cùng bạn thì thời gian vẫn chạy. | Không | - |
+| Trợ năng | Giảm chuyển động | Công tắc | Tắt, Bật | Theo máy | Bớt rung và trôi | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | Không | - |
+| Trợ năng | Giảm nhấp nháy (mới) | Công tắc | Tắt, Bật | Tắt | Đèn và cảnh báo sáng đều | Đèn và cảnh báo đang chớp chuyển sang sáng đều. | Không | - |
+| Trợ năng | Viền vật nhặt đậm (mới) | Công tắc | Tắt, Bật | Tắt | Dễ thấy đồ trong chỗ tối | Vẽ viền dày quanh vật nhặt được. | Có | 1 |
 
-Độ sáng chỉ đổi cảnh, không đổi giao diện: 60% là đúng màu Art vẽ, hệ số sáng là giá trị chia 60 (40% nhân 0,67, 100% nhân 1,67). Sàn 40% vì thấp hơn thì khu Xa không còn thấy gì. Cỡ giao diện 90% không kéo chữ xuống dưới 20 px.
+| Mức nhanh | Bụi không gian | Đèn và quầng sáng |
+|---|---|---|
+| Nhẹ máy | Ít | Tắt |
+| Cân bằng | Vừa | Bật |
+| Đẹp nhất | Dày | Bật |
 
-Mục thêm ở bản Unity (PROPOSED):
+Mức nhanh chỉ đặt hai mục trên. Chỉnh tay ra bộ khác thì không ô nào sáng. R ở dòng Mức nhanh về Cân bằng. Một trong hai mục chưa làm được thì ẩn cả Mức nhanh.
+
+| Thẻ nhóm | Dòng phụ |
+|---|---|
+| Hiển thị | Màn hình, cảnh, giao diện |
+| Điều khiển | Phím, chuột, giữ hay bấm |
+| Trò chơi | Gợi ý, nhãn, tạm dừng |
+| Trợ năng | Chuyển động, nhấp nháy, màu |
+
+Độ sáng: 60% là đúng màu Art vẽ, hệ số sáng là giá trị chia 60 (40% nhân 0,67, 100% nhân 1,67). Cỡ giao diện 90% không kéo chữ xuống dưới cỡ đã ghi ở trên.
+
+Mục thêm ở bản Unity (PROPOSED), cùng kiểu dòng:
 
 | Nhóm | Mục | Kiểu | Giá trị | Mặc định | Câu giải thích | Xem trước |
 |---|---|---|---|---|---|---|
@@ -555,9 +604,7 @@ Mục thêm ở bản Unity (PROPOSED):
 | Âm thanh | Chú thích âm | Công tắc | Tắt, Bật | Tắt | Hiện chữ cho âm quan trọng, kèm hướng phát ra. | Có: một chú thích mẫu |
 | Điều khiển | Đổi phím | Mở UI-52 | - | - | Gán lại phím và nút tay cầm. | Không |
 | Điều khiển | Rung tay cầm | Công tắc | Tắt, Bật | Bật | Tay cầm rung khi va chạm và báo nguy. | Rung thử khi bật |
-| Trợ năng | Giảm nhấp nháy và rung | Công tắc | Tắt, Bật | Tắt | Bỏ chớp sáng và rung khung hình. | Không |
 | Trợ năng | Hỗ trợ ngắm | Công tắc | Tắt, Bật | Tắt | Tia dụng cụ tự hút nhẹ vào mục tiêu gần. | Không |
-| Trợ năng | Giữ thành bật | Công tắc | Tắt, Bật | Tắt | Bấm một lần thay cho giữ nút. Bấm lần nữa để dừng. | Không |
 
 ## U2.18 Xác nhận (UI-54) và ngủ (UI-44), K2 thu gọn x 640-1280, y 340-740
 

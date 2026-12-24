@@ -243,11 +243,11 @@ state.saving	Đang lưu	12	UI-44
 state.unset	Chưa gán	12	UI-52
 state.fixed	Cố định	12	UI-52
 set.text_size	Cỡ chữ	12	UI-51
-set.reduce_flash	Giảm nhấp nháy và rung	28	UI-51
+set.reduce_flash	Giảm nhấp nháy	28	UI-51
 set.aim_assist	Hỗ trợ ngắm	16	UI-51
 set.hints	Gợi ý hướng dẫn	20	UI-51
 set.rumble	Rung tay cầm	16	UI-51
-set.hold_toggle	Giữ thành bật	16	UI-51
+set.hold_toggle	Giữ hay bấm	16	UI-51
 set.vol_master	Âm lượng tổng	20	UI-51
 set.vol_music	Nhạc	12	UI-51
 set.vol_sfx	Hiệu ứng	14	UI-51
@@ -265,7 +265,7 @@ title.howto	Cách chơi	12	UI-55
 lbl.need_kbm	Cần bàn phím và chuột.	28	UI-55
 hint.select	Chọn	8	UI-01
 hint.enter	Vào	8	UI-01
-hint.tab_group	Đổi mục	10	UI-51
+hint.tab_group	Đổi nhóm	10	UI-51
 hint.adjust	Chỉnh	8	UI-51
 hint.default	Về mặc định	14	UI-51
 set.group_display	Hiển thị	12	UI-51
@@ -295,9 +295,60 @@ set.desc.vol_alert	Bíp Oxy thấp và các tiếng báo nguy.	120	UI-51
 set.desc.captions	Hiện chữ cho âm quan trọng, kèm hướng phát ra.	120	UI-51
 set.desc.remap	Gán lại phím và nút tay cầm.	120	UI-51
 set.desc.rumble	Tay cầm rung khi va chạm và báo nguy.	120	UI-51
-set.desc.reduce_flash	Bỏ chớp sáng và rung khung hình.	120	UI-51
+set.desc.reduce_flash	Đèn và cảnh báo đang chớp chuyển sang sáng đều.	120	UI-51
 set.desc.aim_assist	Tia dụng cụ tự hút nhẹ vào mục tiêu gần.	120	UI-51
-set.desc.hold_toggle	Bấm một lần thay cho giữ nút. Bấm lần nữa để dừng.	120	UI-51
+set.desc.hold_toggle	Chọn Bấm thì bấm một lần để làm, bấm lần nữa để dừng. Thời gian làm không đổi.	120	UI-51
+lbl.autosave	Tự lưu trên máy này	24	UI-51
+hint.pick	Chọn mục	10	UI-51
+set.current	Đang đặt	10	UI-51
+set.default	Mặc định	10	UI-51
+set.range	Khoảng chỉnh	14	UI-51
+set.cost	Tốn máy	10	UI-51
+set.range_value	{a} đến {b}	20	UI-51
+set.group_display_sub	Màn hình, cảnh, giao diện	32	UI-51
+set.group_controls_sub	Phím, chuột, giữ hay bấm	32	UI-51
+set.group_game_sub	Gợi ý, nhãn, tạm dừng	32	UI-51
+set.group_access_sub	Chuyển động, nhấp nháy, màu	32	UI-51
+set.sub_scene	Cảnh	12	UI-51
+set.preset	Mức nhanh	12	UI-51
+set.preset_low	Nhẹ máy	10	UI-51
+set.preset_mid	Cân bằng	10	UI-51
+set.preset_high	Đẹp nhất	10	UI-51
+set.view	Khung nhìn	12	UI-51
+set.view_near	Gần	6	UI-51
+set.view_mid	Vừa	6	UI-51
+set.view_far	Xa	6	UI-51
+set.dust	Bụi không gian	16	UI-51
+set.dust_low	Ít	6	UI-51
+set.dust_mid	Vừa	6	UI-51
+set.dust_high	Dày	6	UI-51
+set.glow	Đèn và quầng sáng	22	UI-51
+set.hold	Giữ	6	UI-51
+set.press	Bấm	6	UI-51
+set.item_names	Hiện tên vật nhặt	22	UI-51
+set.auto_pause	Tự tạm dừng khi rời cửa sổ	32	UI-51
+set.outline	Viền vật nhặt đậm	22	UI-51
+set.short.fullscreen	Phủ kín, ẩn thanh trình duyệt	40	UI-51
+set.short.brightness	Chỉ đổi cảnh, không đổi giao diện	40	UI-51
+set.short.view	Gần thì người to, xa thì thấy rộng	40	UI-51
+set.short.dust	Ba tầng bụi trôi trước và sau người	40	UI-51
+set.short.glow	Đèn LED, màn hình, quặng phát sáng	40	UI-51
+set.short.ui_scale	Phóng chữ và nút	40	UI-51
+set.short.show_fps	Góc trên phải khi vào game	40	UI-51
+set.short.hold_toggle	Cho khoan, mở, bắt, về trạm	40	UI-51
+set.short.hints	Một dòng chỉ cách làm	40	UI-51
+set.short.item_names	Tên trên vật ở gần	40	UI-51
+set.short.auto_pause	Chỉ khi chơi một mình	40	UI-51
+set.short.reduce_motion	Bớt rung và trôi	40	UI-51
+set.short.reduce_flash	Đèn và cảnh báo sáng đều	40	UI-51
+set.short.outline	Dễ thấy đồ trong chỗ tối	40	UI-51
+set.desc.preset	Đặt nhanh bụi và đèn theo sức máy. Chỉnh tay từng mục vẫn được.	120	UI-51
+set.desc.view	Đổi độ rộng khung hình khi bay. Ở cảng khung giữ nguyên.	120	UI-51
+set.desc.dust	Bụi cho thấy mình đang trôi nhanh chậm. Giảm nếu máy yếu.	120	UI-51
+set.desc.glow	Quầng sáng quanh đèn, màn hình và quặng. Tắt để nhẹ máy.	120	UI-51
+set.desc.item_names	Hiện tên vật trong tầm nhặt. Tắt thì chỉ còn nhắc phím.	120	UI-51
+set.desc.auto_pause	Chuyển sang cửa sổ khác thì game tạm dừng. Chơi cùng bạn thì thời gian vẫn chạy.	120	UI-51
+set.desc.outline	Vẽ viền dày quanh vật nhặt được.	120	UI-51
 cap.oxy_low	Bíp: Oxy thấp	20	HUD-21
 cap.dock	Tàu vào dock {n}	24	UI-40
 cap.big_attack	Sắp có đòn lớn	24	UI-30

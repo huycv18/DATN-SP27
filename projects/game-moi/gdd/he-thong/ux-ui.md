@@ -836,11 +836,11 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | state.unset | Chưa gán | 12 | UI-52 |
 | state.fixed | Cố định | 12 | UI-52 |
 | set.text_size | Cỡ chữ | 12 | UI-51 |
-| set.reduce_flash | Giảm nhấp nháy và rung | 28 | UI-51 |
+| set.reduce_flash | Giảm nhấp nháy | 28 | UI-51 |
 | set.aim_assist | Hỗ trợ ngắm | 16 | UI-51 |
 | set.hints | Gợi ý hướng dẫn | 20 | UI-51 |
 | set.rumble | Rung tay cầm | 16 | UI-51 |
-| set.hold_toggle | Giữ thành bật | 16 | UI-51 |
+| set.hold_toggle | Giữ hay bấm | 16 | UI-51 |
 | set.vol_master | Âm lượng tổng | 20 | UI-51 |
 | set.vol_music | Nhạc | 12 | UI-51 |
 | set.vol_sfx | Hiệu ứng | 14 | UI-51 |
@@ -858,7 +858,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.need_kbm | Cần bàn phím và chuột. | 28 | UI-55 |
 | hint.select | Chọn | 8 | UI-01 |
 | hint.enter | Vào | 8 | UI-01 |
-| hint.tab_group | Đổi mục | 10 | UI-51 |
+| hint.tab_group | Đổi nhóm | 10 | UI-51 |
 | hint.adjust | Chỉnh | 8 | UI-51 |
 | hint.default | Về mặc định | 14 | UI-51 |
 | set.group_display | Hiển thị | 12 | UI-51 |
@@ -888,9 +888,60 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.desc.captions | Hiện chữ cho âm quan trọng, kèm hướng phát ra. | 120 | UI-51 |
 | set.desc.remap | Gán lại phím và nút tay cầm. | 120 | UI-51 |
 | set.desc.rumble | Tay cầm rung khi va chạm và báo nguy. | 120 | UI-51 |
-| set.desc.reduce_flash | Bỏ chớp sáng và rung khung hình. | 120 | UI-51 |
+| set.desc.reduce_flash | Đèn và cảnh báo đang chớp chuyển sang sáng đều. | 120 | UI-51 |
 | set.desc.aim_assist | Tia dụng cụ tự hút nhẹ vào mục tiêu gần. | 120 | UI-51 |
-| set.desc.hold_toggle | Bấm một lần thay cho giữ nút. Bấm lần nữa để dừng. | 120 | UI-51 |
+| set.desc.hold_toggle | Chọn Bấm thì bấm một lần để làm, bấm lần nữa để dừng. Thời gian làm không đổi. | 120 | UI-51 |
+| lbl.autosave | Tự lưu trên máy này | 24 | UI-51 |
+| hint.pick | Chọn mục | 10 | UI-51 |
+| set.current | Đang đặt | 10 | UI-51 |
+| set.default | Mặc định | 10 | UI-51 |
+| set.range | Khoảng chỉnh | 14 | UI-51 |
+| set.cost | Tốn máy | 10 | UI-51 |
+| set.range_value | {a} đến {b} | 20 | UI-51 |
+| set.group_display_sub | Màn hình, cảnh, giao diện | 32 | UI-51 |
+| set.group_controls_sub | Phím, chuột, giữ hay bấm | 32 | UI-51 |
+| set.group_game_sub | Gợi ý, nhãn, tạm dừng | 32 | UI-51 |
+| set.group_access_sub | Chuyển động, nhấp nháy, màu | 32 | UI-51 |
+| set.sub_scene | Cảnh | 12 | UI-51 |
+| set.preset | Mức nhanh | 12 | UI-51 |
+| set.preset_low | Nhẹ máy | 10 | UI-51 |
+| set.preset_mid | Cân bằng | 10 | UI-51 |
+| set.preset_high | Đẹp nhất | 10 | UI-51 |
+| set.view | Khung nhìn | 12 | UI-51 |
+| set.view_near | Gần | 6 | UI-51 |
+| set.view_mid | Vừa | 6 | UI-51 |
+| set.view_far | Xa | 6 | UI-51 |
+| set.dust | Bụi không gian | 16 | UI-51 |
+| set.dust_low | Ít | 6 | UI-51 |
+| set.dust_mid | Vừa | 6 | UI-51 |
+| set.dust_high | Dày | 6 | UI-51 |
+| set.glow | Đèn và quầng sáng | 22 | UI-51 |
+| set.hold | Giữ | 6 | UI-51 |
+| set.press | Bấm | 6 | UI-51 |
+| set.item_names | Hiện tên vật nhặt | 22 | UI-51 |
+| set.auto_pause | Tự tạm dừng khi rời cửa sổ | 32 | UI-51 |
+| set.outline | Viền vật nhặt đậm | 22 | UI-51 |
+| set.short.fullscreen | Phủ kín, ẩn thanh trình duyệt | 40 | UI-51 |
+| set.short.brightness | Chỉ đổi cảnh, không đổi giao diện | 40 | UI-51 |
+| set.short.view | Gần thì người to, xa thì thấy rộng | 40 | UI-51 |
+| set.short.dust | Ba tầng bụi trôi trước và sau người | 40 | UI-51 |
+| set.short.glow | Đèn LED, màn hình, quặng phát sáng | 40 | UI-51 |
+| set.short.ui_scale | Phóng chữ và nút | 40 | UI-51 |
+| set.short.show_fps | Góc trên phải khi vào game | 40 | UI-51 |
+| set.short.hold_toggle | Cho khoan, mở, bắt, về trạm | 40 | UI-51 |
+| set.short.hints | Một dòng chỉ cách làm | 40 | UI-51 |
+| set.short.item_names | Tên trên vật ở gần | 40 | UI-51 |
+| set.short.auto_pause | Chỉ khi chơi một mình | 40 | UI-51 |
+| set.short.reduce_motion | Bớt rung và trôi | 40 | UI-51 |
+| set.short.reduce_flash | Đèn và cảnh báo sáng đều | 40 | UI-51 |
+| set.short.outline | Dễ thấy đồ trong chỗ tối | 40 | UI-51 |
+| set.desc.preset | Đặt nhanh bụi và đèn theo sức máy. Chỉnh tay từng mục vẫn được. | 120 | UI-51 |
+| set.desc.view | Đổi độ rộng khung hình khi bay. Ở cảng khung giữ nguyên. | 120 | UI-51 |
+| set.desc.dust | Bụi cho thấy mình đang trôi nhanh chậm. Giảm nếu máy yếu. | 120 | UI-51 |
+| set.desc.glow | Quầng sáng quanh đèn, màn hình và quặng. Tắt để nhẹ máy. | 120 | UI-51 |
+| set.desc.item_names | Hiện tên vật trong tầm nhặt. Tắt thì chỉ còn nhắc phím. | 120 | UI-51 |
+| set.desc.auto_pause | Chuyển sang cửa sổ khác thì game tạm dừng. Chơi cùng bạn thì thời gian vẫn chạy. | 120 | UI-51 |
+| set.desc.outline | Vẽ viền dày quanh vật nhặt được. | 120 | UI-51 |
 | cap.oxy_low | Bíp: Oxy thấp | 20 | HUD-21 |
 | cap.dock | Tàu vào dock {n} | 24 | UI-40 |
 | cap.big_attack | Sắp có đòn lớn | 24 | UI-30 |
@@ -1218,6 +1269,7 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): Sơ cứu thay Chia Oxy làm cách cứu người Ngạt. UI-34 chờ đồng đội sơ cứu và đồng hồ vẫn chạy (bỏ "đồng hồ dừng"), khung mẫu bỏ "cần 30 để thoát ngạt", HUD-07 và HUD-14 thêm Sơ cứu, mốc 60 Oxy của người cứu, bảng phím thêm hàng Sơ cứu (F giữ 3 giây, Y), Chia Oxy V chỉ cho đồng đội còn tỉnh, T34 đổi thành Sơ cứu bạn từ 60 Oxy theo `Tutorials.tsv`, game feel Được sơ cứu, strings thêm prompt.first_aid, prompt.first_aid_low, toast.aided, đổi lbl.being_shared thành lbl.being_aided, tut.t34 dùng {first_aid} | Lead chốt 2026-12-20, brief `briefs/dot12-so-cuu.md` | gd-ux |
 | 2026-12-23 | GD-083: bảng 2.12 thêm K25 đến K27, bảng 2.13 thêm 3 key chú thích âm (303 thành 306), T29 bỏ giả định đã được `map.md` chốt, xuất lại `strings.tsv` (bản cũ còn chuỗi Chia Oxy của luật cứu người trước đợt 12). Không đổi luật, số | GD-083 | gd-ux |
 | 2026-12-25 | GD-115: Home và Cài đặt theo mẫu Lead duyệt, thêm UI-55 Cách chơi, chọn nhân vật chuyển sang UI-02, chữ mới cho UI-01, UI-02, UI-51, UI-55. Thay nút "Xóa thế giới" trên menu bằng một bản lưu ghi đè | GD-115 | gd-ux |
+| 2026-12-25 | GD-115 bản 2: Home cân giữa, Cài đặt thêm thẻ nhóm, khung so sánh, cuộn và chín mục mới theo mẫu Lead duyệt | GD-115 | gd-ux |
 | 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. HUD: bỏ vạch đủ về, thời gian còn ước tính, thanh boss, ghim món, hàng ghim, Sơ cứu (thay bằng Chia Oxy), thêm Minimap, phản hồi đang bắt, cảnh báo Oxy theo ngưỡng. Cargo lưới kg thay tải Khối. Đai 3 đến 5 ô thành Toolbelt 4 ô. UI-14 thành Chuẩn bị phiên bán (bỏ bảng tàu, danh mục bán, đơn đặt trước, bơm khí, thùng). Thêm UI-37, UI-38, UI-46. FTUE bỏ T18, T25, T34, T37, thêm T38 đến T59. Bỏ Sơ cứu đợt 12 | GD-SRC-01, D-EXP-05, 06, 07, 30, 41A, 49, D-TRADE-09 đến 19, D-C1-02, 04, 07, D-MAP-01 | gd-ux |
 | 2026-12-23 | GD-099: 5 điểm UX V2 (không mũi tên mép màn, không bảng phase boss, D-UX-01 Ready ở Cửa khí và HTR-05, màn mới UI-39 tổng kết cả nhóm, luật màu người chơi và UI). Thêm 10 mục rõ hơn từ UX V2, nhãn PROPOSED | Lead duyệt 2026-12-23, `qa/GD-099-doi-chieu-ux-v2.md` |
 | 2026-12-23 | GD-100: thêm mục 2.14 bố cục màn (PROPOSED) cho HUD-20, đợt A, B, C. 2.8: không dùng ảnh làm mẫu. Thêm key hud.capture.kg | Lead 2026-12-23, `briefs/dot20-ui-greybox-web.md` |
