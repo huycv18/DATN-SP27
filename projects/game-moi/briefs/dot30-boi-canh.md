@@ -102,6 +102,27 @@ Người chơi phải biết mình đang ở xa hay gần nhà mà không cần 
 7. Mọi màu, mật độ và mốc khoảng cách để trong một bảng `config/chuong-1/SpaceMood.csv`, GD chỉnh không cần code. Số trên đây là PROPOSED.
 8. Các dải sau chương 1 đi tiếp chuỗi này bằng một họ màu mới hẳn (Sau MVP).
 
+## Độ chi tiết phải đạt
+
+Lead 2026-12-25, kèm ảnh sáu cụm cảnh: "độ chi tiết của map gần tương đối như này". Ảnh ở `file-craft/PhotoCraft/tham-chieu/lead-do-chi-tiet-map.webp`, chỉ trên laptop này, không đưa lên GitHub vì là ảnh tham chiếu.
+
+Đọc từ ảnh ra thành mức đo được, cho một cụm rộng khoảng 5 u:
+
+| Tầng | Số lượng | Ví dụ trong ảnh |
+|---|---|---|
+| Vật chính | 1, cao gấp hai đến ba lần người | Cánh tay máy, vòm, cẩu, bàn điều khiển |
+| Vật vừa | 3 đến 5, cao thấp khác nhau | Tủ máy, cột, thùng chồng, bàn nghề |
+| Chi tiết nhỏ | 8 đến 12, gom sát vật vừa | Dụng cụ treo, lan can, cáp, thùng con, bụi cây |
+| Bề mặt | Mảng lớn để yên, nứt và sờn dồn ở mép và góc | Viền thùng, chân cột |
+| Sàn | Hai chất trở lên, có hoa văn hoặc vạch, mép vỡ | Sàn lát lẫn đất, vòng tròn khắc |
+| Phía sau | Hai lớp bóng mờ nhạt dần | Tháp xa |
+| Màu | Một màu chủ trầm, một màu nhấn, một chỗ phát sáng | Vàng ở cánh tay máy, lam ở màn hình, lục ở tinh thể |
+
+**Lấy:** mức chi tiết, cách gom cụm, cao thấp xen kẽ, lớp bóng mờ phía sau.
+**Không lấy:** góc nhìn ngang (của mình là 45 độ từ trên), nhà cao tầng và hành tinh phía sau (của mình là bóng tháp ăng ten, sườn tàu Cradle), nét và cách tô (style đã chốt giữ nguyên). Không chép lại cụm nào trong ảnh.
+
+Gợi ý chỗ dùng: cánh tay máy cho Xưởng, cẩu và thùng cho Kho và Cảng, bàn màn hình cho Khoang liên lạc và Khoang lái, tinh thể phát sáng cho Stone Eye, vòm vỡ nhìn ra ngoài cho cửa khí và khu ở bị xẻ.
+
 ## Luật để cảnh giàu mà vẫn chơi được
 
 1. **Ba tầng trong mỗi khung hình:** một hình lớn làm nền, vài vật vừa tạo dáng, nhiều chi tiết nhỏ. Dồn thành cụm có chỗ nghỉ mắt, không rải đều.
