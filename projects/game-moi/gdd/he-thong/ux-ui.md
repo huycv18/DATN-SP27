@@ -285,7 +285,7 @@ Vị trí mọi HUD không đổi theo lớp sâu. Dấu báo tương tác và v
 - Không hiện: tài nguyên, sinh vật thường, đường đi, ước lượng Oxy.
 - Fog of War chỉ nằm trên bản đồ, không che màn chơi. Cả nhóm chia sẻ phần đã khám phá.
 - Sang chuyến mới: địa hình và nội dung động bị xóa, Landmark cố định đã biết giữ lại.
-- Câu tả tiếng Việt (GDM chốt lại 2026-12-24): chỉ hiện ở vùng đang đứng và ở chỗ đang trỏ chuột hoặc phím chọn tới. Vùng khác đã vào, hẻm, ngách, cụm mốc chỉ hiện tên. The Keel xếp cùng cụm mốc lớn, hiện khi đã tới gần (`map.md`, bảng hiện trên bản đồ).
+- Câu tả tiếng Việt (GDM chốt lại 2026-12-24): chỉ hiện ở vùng đang đứng và ở chỗ đang trỏ chuột hoặc phím chọn tới. Vùng khác đã vào, hẻm, ngách, cụm mốc chỉ hiện tên. The Keel xếp cùng cụm mốc lớn, hiện khi đã tới gần thân khối (ngưỡng ở `map.md`, bảng hiện trên bản đồ).
 - Viền map nét đứt mờ luôn thấy trên sương, để biết còn bao nhiêu chỗ chưa tới.
 - Đánh dấu tay, bán kính mở fog và tỷ lệ Minimap: TBD-10.
 
