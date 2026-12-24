@@ -259,7 +259,7 @@ Vật có va chạm:
 
 | Món | x (u) | y (u) | Ghi chú |
 |---|---|---|---|
-| Bàn bản đồ DEC-092 | -1,2 đến 1,2 | -0,7 đến 0,7 | Giữa phòng, ngoại lệ của luật sát vách, chờ GDM duyệt. Tới cửa gần nhất còn 5 u. Bàn là món rời, không vẽ dính vào sàn |
+| Bàn bản đồ DEC-092 | -1,2 đến 1,2 | -0,7 đến 0,7 | Giữa phòng, ngoại lệ duy nhất của luật sát vách, GDM duyệt 2026-12-25. Tới cửa gần nhất còn 5 u. Bàn là món rời, không vẽ dính vào sàn |
 | Giá kệ DEC-062 | 4,1 đến 6,1 | 3,3 đến 3,8 | Góc đông bắc, ngay trên cửa KH02 |
 | Chồng thùng DEC-040 | -5,8 đến -4,2 | -4,1 đến -3,3 | Góc tây nam |
 
