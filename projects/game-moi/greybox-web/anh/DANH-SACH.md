@@ -1,5 +1,157 @@
 # Ảnh thử
 
+## Quy cách Demo web, Tech Lead chốt 2026-12-24
+
+- **Cỡ:** 108 px mỗi u cho mọi hình, WebP nền trong. File 216 đã xuất vẫn dùng được, code đọc `pxPerU`. Camera mặc định 6,5, tức 83 px mỗi u ở 1080p.
+- **Khai báo:** mỗi nhóm một file `khai-bao-<nhóm>.json` theo các trường của `bang-anh.json`. Tech Lead gộp, Art không sửa `bang-anh.json`.
+- **Thân tàu:** loại `block` với `top` và `side`, code tự xoay theo góc hộp. Chi tiết dán nóc giao rời `VL-dan_*`, code rải theo mã khối. `cong-thuc-than.json`: màu nét, bề dày nét theo u, độ sáng vách trái và phải. Vát mép và đường gãy đầu thân để sau.
+- **Khóa trong `use`:** `keel` (The Keel), `keel:floor` (lòng), `keel:roof` (nóc che lòng, code làm mờ), `cluster` (cụm mốc), `bank` (bờ đặc), `rim` (đá viền), `plug` (vật bịt ngách đóng), `pocket:NG-1` đến `pocket:NG-10` (dấu hiệu ngách, không cần trạng thái). Không khai thì dùng `Wreck` hoặc `Asteroid`.
+- **Trạng thái:** điểm khai thác `n1`, `n2`, `done`. Driftlife `drift`, `alert`, `flee`, `attack`, `stasis`, `dead`. Cache `used`, Beacon `on`.
+- **Phòng trong trạm (D3):** ảnh nền cả phòng kèm lớp che phía trước, đúng góc camera 45 độ. Khai `at` là một điểm [x, z] trên map, `anchor` là px của điểm đó trong ảnh tính từ góc trên trái. Lớp che khai thêm `foot`: các đỉnh chân đế [x, z].
+- **Dung lượng:** cả Demo dưới 12 MB, script của Tech Lead đếm.
+
 Danh sách ảnh cần vẽ, mã ENV, cỡ và điểm neo: [quy-cach-nap-hinh.md](../../ban-giao/art/quy-cach-nap-hinh.md). Thư mục này không giữ danh sách riêng.
 
 Có file PNG rồi thì thả vào đây, khai vào `bang-anh.json` (mẫu ở mục "Gắn ảnh thử" của [KIEN-TRUC.md](../KIEN-TRUC.md)), tải lại trang, bấm F9 để so. Chỉ khai ảnh đã có file.
+
+## Nhóm C: bốn Driftlife (tạm, từ concept AI)
+
+ART-53, 2026-12-24. File ở `tam-concept/C/`, khai báo ở `tam-concept/C/khai-bao-C.json`. Nguồn ở `art/C/16-concept-art-v2/driftlife/trang-thai/gen/`. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_driftlife.py`.
+
+| Mã | Trạng thái | File | Nguồn | Ghi chú |
+|---|---|---|---|---|
+| DL-G01 Driftmoth | `drift`, trôi, hình mặc định | `DL-G01_drift.webp` | `driftmoth-a-1.png` | tạm, từ concept AI |
+| DL-G01 Driftmoth | `alert`, cảnh giác | `DL-G01_alert.webp` | `driftmoth-a-1.png` | tạm, từ concept AI |
+| DL-G01 Driftmoth | `flee`, bỏ chạy | `DL-G01_flee.webp` | `driftmoth-a-1.png` | tạm, từ concept AI |
+| DL-G01 Driftmoth | `stasis`, tê liệt | `DL-G01_stasis.webp` | `driftmoth-a-1.png` | tạm, từ concept AI |
+| DL-G01 Driftmoth | `dead`, chết | `DL-G01_dead.webp` | `driftmoth-a-1.png` | tạm, từ concept AI |
+| DL-G02 Skitter Ray | `drift`, trôi, hình mặc định | `DL-G02_drift.webp` | `skitter-ray-b-1.png` | tạm, từ concept AI |
+| DL-G02 Skitter Ray | `alert`, cảnh giác | `DL-G02_alert.webp` | `skitter-ray-b-1.png` | tạm, từ concept AI |
+| DL-G02 Skitter Ray | `flee`, bỏ chạy | `DL-G02_flee.webp` | `skitter-ray-b-1.png` | tạm, từ concept AI |
+| DL-G02 Skitter Ray | `stasis`, tê liệt | `DL-G02_stasis.webp` | `skitter-ray-b-1.png` | tạm, từ concept AI |
+| DL-G02 Skitter Ray | `dead`, chết | `DL-G02_dead.webp` | `skitter-ray-b-1.png` | tạm, từ concept AI |
+| DL-G04 Sting Krill | `drift`, trôi, hình mặc định | `DL-G04_drift.webp` | `sting-krill-a-1.png` | tạm, từ concept AI |
+| DL-G04 Sting Krill | `alert`, cảnh giác | `DL-G04_alert.webp` | `sting-krill-a-1.png` | tạm, từ concept AI |
+| DL-G04 Sting Krill | `attack`, báo đòn lao, vàng | `DL-G04_attack.webp` | `sting-krill-a-1.png` | tạm, từ concept AI |
+| DL-G04 Sting Krill | `stasis`, tê liệt | `DL-G04_stasis.webp` | `sting-krill-a-1.png` | tạm, từ concept AI |
+| DL-G04 Sting Krill | `dead`, chết | `DL-G04_dead.webp` | `sting-krill-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `drift`, trôi, hình mặc định | `DL-G05_drift.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `alert`, cảnh giác | `DL-G05_alert.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `attack`, báo đòn lao, vàng | `DL-G05_attack.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `stasis`, tê liệt | `DL-G05_stasis.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+| DL-G05 Arc Eel | `dead`, chết | `DL-G05_dead.webp` | `arc-eel-a-1.png` | tạm, từ concept AI |
+
+Không có hình:
+
+| Mã | Trạng thái | Xử lý |
+|---|---|---|
+| DL-G04, DL-G05 | `flee` | Khai tạm hình `alert`. Theo `AIProfile.csv` hai loài này không bỏ chạy, nên có thể không cần vẽ |
+| DL-G01, DL-G02 | `attack` | Hai loài này không có đòn, không khai |
+| DL-G05 | `attack` lúc phóng điện | Code chỉ có một khóa `attack`, đang dùng hình lao cắn màu vàng. Hình phóng điện màu đỏ đã có trong nguồn, chờ code có khóa riêng |
+
+Đọc hình ở camera xa, 83 px mỗi u (soi bằng mắt trên `art/C/17-demo-web/to-kiem-C.png`, tương phản đo giữa màu thân và màu nền, chưa thử trong game):
+
+| Loài | Cỡ trên màn, `drift` và `stasis` | Nhận ra loài | Phân biệt trạng thái | Tương phản trên nền chàm, vỏ tím |
+|---|---|---|---|---|
+| DL-G01 Driftmoth | 39 x 23 px, 25 x 25 px | Được | **Yếu.** `drift`, `flee`, `stasis` cùng màu, chỉ khác dáng cánh. Tê liệt phải nhờ vòng do code vẽ | 12,4 và 3,0 |
+| DL-G04 Sting Krill | 32 x 25 px, 31 x 17 px | Được trên nền chàm. **Yếu trên vỏ tím** vì cùng họ màu | Được. `attack` vàng, `stasis` cuộn tròn, `drift` thân thẳng | 6,9 và 1,7 |
+| DL-G02, DL-G05 | Trên 60 px | Được | Được | Không đo |
+
+Mảnh `dead` của hai loài nhỏ khó thấy trên vỏ tím. Không vẽ lại ở đây, hình gốc do nhánh `feature/artist` giữ.
+
+## Nhóm B: icon, dụng cụ, điểm khai thác (tạm, từ concept AI)
+
+ART-53, 2026-12-24. 76 hình, 639 KB. File ở `tam-concept/B/`, khai báo ở `tam-concept/B/khai-bao-B.json`. Nguồn ở `art/C/16-concept-art-v2/`. Chạy lại: `python -I -X utf8 art/C/17-demo-web/nhom_b.py`.
+
+- Hình trên map và dụng cụ cầm tay: 216 px mỗi u, tâm ngang ảnh là điểm neo. Bốn trạng thái của một điểm khai thác chung khung và chung điểm neo.
+- Icon: 128 x 128. Tên trần `SLV-`, `TOL-` là hình trong màn chơi, icon của chúng có đuôi `_icon`.
+- Dụng cụ cầm tay: điểm neo là chỗ nắm, nòng quay sang trái, quay phải thì lật ngang.
+
+| Mã | Loại | File | Nguồn | Ghi chú |
+|---|---|---|---|---|
+| BNG-101 | icon | `BNG-101.webp` | `icon-vat-pham/ic_bng101_buong_ngu.png` | tạm, từ concept AI |
+| BPR-111 | icon | `BPR-111.webp` | `icon-vat-pham/ic_bpr111_blueprint.png` | tạm, từ concept AI |
+| BPR-112 | icon | `BPR-112.webp` | `icon-vat-pham/ic_bpr112_blueprint_rifle.png` | tạm, từ concept AI |
+| CGO-101 | icon | `CGO-101.webp` | `icon-vat-pham/ic_cgo101_hang_phe_lieu.png` | tạm, từ concept AI |
+| CGO-102 | icon | `CGO-102.webp` | `icon-vat-pham/ic_cgo102_hang_cap.png` | tạm, từ concept AI |
+| CGO-103 | icon | `CGO-103.webp` | `icon-vat-pham/ic_cgo103_hang_quang.png` | tạm, từ concept AI |
+| CGO-104 | icon | `CGO-104.webp` | `icon-vat-pham/ic_cgo104_hang_bang.png` | tạm, từ concept AI |
+| CGO-109 | icon | `CGO-109.webp` | `icon-vat-pham/ic_cgo109_hang_do_trai_dat.png` | tạm, từ concept AI |
+| CGO-113 | icon | `CGO-113.webp` | `icon-vat-pham/ic_cgo113_hang_nuoc.png` | tạm, từ concept AI |
+| CGO-151 | icon | `CGO-151.webp` | `icon-vat-pham/ic_cgo151_hang_driftmoth.png` | tạm, từ concept AI |
+| CGO-152 | icon | `CGO-152.webp` | `icon-vat-pham/ic_cgo152_hang_skitter_ray.png` | tạm, từ concept AI |
+| CGO-153 | icon | `CGO-153.webp` | `icon-vat-pham/ic_cgo153_hang_sting_krill.png` | tạm, từ concept AI |
+| CGO-154 | icon | `CGO-154.webp` | `icon-vat-pham/ic_cgo154_hang_arc_eel.png` | tạm, từ concept AI |
+| COM-101 | icon | `COM-101.webp` | `icon-vat-pham/ic_com101_tam_thep.png` | tạm, từ concept AI |
+| COM-102 | icon | `COM-102.webp` | `icon-vat-pham/ic_com102_day_dan.png` | tạm, từ concept AI |
+| COM-103 | icon | `COM-103.webp` | `icon-vat-pham/ic_com103_thoi_sat.png` | tạm, từ concept AI |
+| COM-104 | icon | `COM-104.webp` | `icon-vat-pham/ic_com104_mach_phuc_hoi.png` | tạm, từ concept AI |
+| COM-105 | icon | `COM-105.webp` | `icon-vat-pham/ic_com105_nuoc.png` | tạm, từ concept AI |
+| CON-101 | icon | `CON-101.webp` | `icon-vat-pham/ic_con101_binh_oxy.png` | tạm, từ concept AI |
+| ENG-101 | icon | `ENG-101.webp` | `icon-vat-pham/ic_eng101_van_tiet_luu.png` | tạm, từ concept AI |
+| LIV-111 | icon | `LIV-111.webp` | `icon-vat-pham/ic_liv111_mau_song.png` | tạm, từ concept AI |
+| LIV-112 | icon | `LIV-112.webp` | `icon-vat-pham/ic_liv112_mau_song_ray.png` | tạm, từ concept AI |
+| LIV-113 | icon | `LIV-113.webp` | `icon-vat-pham/ic_liv113_mau_song_krill.png` | tạm, từ concept AI |
+| LIV-114 | icon | `LIV-114.webp` | `icon-vat-pham/ic_liv114_mau_song_eel.png` | tạm, từ concept AI |
+| RES-101 | icon | `RES-101.webp` | `icon-vat-pham/ic_res101_manh_vo.png` | tạm, từ concept AI |
+| RES-102 | icon | `RES-102.webp` | `icon-vat-pham/ic_res102_day_cap.png` | tạm, từ concept AI |
+| RES-103 | icon | `RES-103.webp` | `icon-vat-pham/ic_res103_quang_sat.png` | tạm, từ concept AI |
+| RES-104 | icon | `RES-104.webp` | `icon-vat-pham/ic_res104_bo_mach.png` | tạm, từ concept AI |
+| RES-105 | icon | `RES-105.webp` | `icon-vat-pham/ic_res105_bang_duc.png` | tạm, từ concept AI |
+| RES-106 | icon | `RES-106.webp` | `icon-vat-pham/ic_res106_do_trai_dat.png` | tạm, từ concept AI |
+| SLV-101 | icon | `SLV-101_icon.webp` | `icon-vat-pham/ic_slv101_manh_vo_troi.png` | tạm, từ concept AI |
+| SLV-102 | icon | `SLV-102_icon.webp` | `icon-vat-pham/ic_slv102_mach_quang.png` | tạm, từ concept AI |
+| SLV-103 | icon | `SLV-103_icon.webp` | `icon-vat-pham/ic_slv103_tang_bang.png` | tạm, từ concept AI |
+| SLV-104 | icon | `SLV-104_icon.webp` | `icon-vat-pham/ic_slv104_hom_vo.png` | tạm, từ concept AI |
+| SLV-105 | icon | `SLV-105_icon.webp` | `icon-vat-pham/ic_slv105_tam_vo.png` | tạm, từ concept AI |
+| SLV-111 | icon | `SLV-111_icon.webp` | `icon-vat-pham/ic_slv111_hom_seed.png` | tạm, từ concept AI |
+| SLV-112 | icon | `SLV-112_icon.webp` | `icon-vat-pham/ic_slv112_kho_gia_co.png` | tạm, từ concept AI |
+| SMP-111 | icon | `SMP-111.webp` | `icon-vat-pham/ic_smp111_mau_chet.png` | tạm, từ concept AI |
+| SMP-112 | icon | `SMP-112.webp` | `icon-vat-pham/ic_smp112_mau_chet_ray.png` | tạm, từ concept AI |
+| SMP-113 | icon | `SMP-113.webp` | `icon-vat-pham/ic_smp113_mau_chet_krill.png` | tạm, từ concept AI |
+| SMP-114 | icon | `SMP-114.webp` | `icon-vat-pham/ic_smp114_mau_chet_eel.png` | tạm, từ concept AI |
+| SMP-191 | icon | `SMP-191.webp` | `icon-vat-pham/ic_smp191_hach.png` | tạm, từ concept AI |
+| STY-101 | icon | `STY-101.webp` | `icon-vat-pham/gp_sty101_nhat_ky.png` | tạm, từ concept AI |
+| STY-102 | icon | `STY-102.webp` | `icon-vat-pham/gp_sty102_loi_dan_duong.png` | tạm, từ concept AI |
+| STY-111 | icon | `STY-111.webp` | `icon-vat-pham/gp_sty111_ban_tin.png` | tạm, từ concept AI |
+| STY-601 | icon | `STY-601.webp` | `icon-vat-pham/gp_sty601_the_ten.png` | tạm, từ concept AI |
+| SLV-101 | trên map, nguyên | `SLV-101.webp` | `icon-vat-pham/ic_slv101_manh_vo_troi.png` | tạm, từ concept AI |
+| SLV-102 | trên map, nguyên | `SLV-102.webp` | `icon-vat-pham/ic_slv102_mach_quang.png` | tạm, từ concept AI |
+| SLV-102 | trên map, nứt 1 | `SLV-102_n1.webp` | `icon-vat-pham/ic_slv102_mach_quang_nut1.png` | tạm, từ concept AI |
+| SLV-102 | trên map, nứt 2 | `SLV-102_n2.webp` | `icon-vat-pham/ic_slv102_mach_quang_nut2.png` | tạm, từ concept AI |
+| SLV-102 | trên map, vỡ | `SLV-102_vo.webp` | `icon-vat-pham/ghep_mon.py` | tạm, từ concept AI |
+| SLV-103 | trên map, nguyên | `SLV-103.webp` | `icon-vat-pham/ic_slv103_tang_bang.png` | tạm, từ concept AI |
+| SLV-103 | trên map, nứt 1 | `SLV-103_n1.webp` | `icon-vat-pham/ic_slv103_tang_bang_nut1.png` | tạm, từ concept AI |
+| SLV-103 | trên map, nứt 2 | `SLV-103_n2.webp` | `icon-vat-pham/ic_slv103_tang_bang_nut2.png` | tạm, từ concept AI |
+| SLV-103 | trên map, vỡ | `SLV-103_vo.webp` | `icon-vat-pham/ghep_mon.py` | tạm, từ concept AI |
+| SLV-104 | trên map, nguyên | `SLV-104.webp` | `icon-vat-pham/ic_slv104_hom_vo.png` | tạm, từ concept AI |
+| SLV-105 | trên map, nguyên | `SLV-105.webp` | `icon-vat-pham/ic_slv105_tam_vo.png` | tạm, từ concept AI |
+| SLV-105 | trên map, nứt 1 | `SLV-105_n1.webp` | `icon-vat-pham/ic_slv105_tam_vo_nut1.png` | tạm, từ concept AI |
+| SLV-105 | trên map, nứt 2 | `SLV-105_n2.webp` | `icon-vat-pham/ic_slv105_tam_vo_nut2.png` | tạm, từ concept AI |
+| SLV-105 | trên map, vỡ | `SLV-105_vo.webp` | `icon-vat-pham/ghep_mon.py` | tạm, từ concept AI |
+| SLV-111 | trên map, nguyên | `SLV-111.webp` | `icon-vat-pham/ic_slv111_hom_seed.png` | tạm, từ concept AI |
+| SLV-112 | trên map, nguyên | `SLV-112.webp` | `icon-vat-pham/ic_slv112_kho_gia_co.png` | tạm, từ concept AI |
+| TOL-601 | dụng cụ cầm tay | `TOL-601.webp` | `trang-bi/gp_plasma_tether.png` | tạm, từ concept AI |
+| TOL-601 | icon | `TOL-601_icon.webp` | `trang-bi/gp_plasma_tether.png` | tạm, từ concept AI |
+| TOL-602 | dụng cụ cầm tay | `TOL-602.webp` | `trang-bi/gp_stasis_gun.png` | tạm, từ concept AI |
+| TOL-602 | icon | `TOL-602_icon.webp` | `trang-bi/gp_stasis_gun.png` | tạm, từ concept AI |
+| TOL-603 | dụng cụ cầm tay | `TOL-603.webp` | `trang-bi/gp_plasma_rifle.png` | tạm, từ concept AI |
+| TOL-603 | icon | `TOL-603_icon.webp` | `trang-bi/gp_plasma_rifle.png` | tạm, từ concept AI |
+| TOL-604 | dụng cụ cầm tay | `TOL-604.webp` | `trang-bi/gp_mining_drill.png` | tạm, từ concept AI |
+| TOL-604 | icon | `TOL-604_icon.webp` | `trang-bi/gp_mining_drill.png` | tạm, từ concept AI |
+| TOL-605 | dụng cụ cầm tay | `TOL-605.webp` | `trang-bi/gp_thermal_cutter.png` | tạm, từ concept AI |
+| TOL-605 | icon | `TOL-605_icon.webp` | `trang-bi/gp_thermal_cutter.png` | tạm, từ concept AI |
+| TOL-606 | dụng cụ cầm tay | `TOL-606.webp` | `trang-bi/gp_salvage_cutter.png` | tạm, từ concept AI |
+| TOL-606 | icon | `TOL-606_icon.webp` | `trang-bi/gp_salvage_cutter.png` | tạm, từ concept AI |
+| TOL-401 | dụng cụ cầm tay | `TOL-401.webp` | `trang-bi/gp_bo_kich_nguon.png` | tạm, từ concept AI |
+| TOL-401 | icon | `TOL-401_icon.webp` | `trang-bi/gp_bo_kich_nguon.png` | tạm, từ concept AI |
+
+Không có hình:
+
+| Mã | Thiếu | Xử lý |
+|---|---|---|
+| SLV-101 | Nứt 1, nứt 2, vỡ | Bấm là nhặt, không đánh node. Lấy xong thì ẩn hình |
+| SLV-104, SLV-111, SLV-112 | Trạng thái đã mở | Giữ phím để mở. Mở xong đang ẩn hình, muốn để lại hòm rỗng thì phải vẽ thêm |
+| TOL-401, TOL-601 đến 606 | Góc nhìn từ sau và từ trước | Chỉ có một góc nghiêng, quay sang trái |
+
+Code cần thêm để dùng đủ: trạng thái `n1`, `n2` theo độ bền còn lại (hình vỡ đã khai `done`, code nhận sẵn), chỗ nạp icon trong màn UI, chỗ gắn dụng cụ vào tay.

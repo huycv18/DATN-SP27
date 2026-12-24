@@ -1,0 +1,763 @@
+{
+ "images": {
+  "ENV-07_a": {
+   "type": "sprite",
+   "file": "ENV-07_a.webp",
+   "pxPerU": 162,
+   "anchorUp": 331,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_b": {
+   "type": "sprite",
+   "file": "ENV-07_b.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_c": {
+   "type": "sprite",
+   "file": "ENV-07_c.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_d": {
+   "type": "sprite",
+   "file": "ENV-07_d.webp",
+   "pxPerU": 162,
+   "anchorUp": 337,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_e": {
+   "type": "sprite",
+   "file": "ENV-07_e.webp",
+   "pxPerU": 162,
+   "anchorUp": 340,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-07_f": {
+   "type": "sprite",
+   "file": "ENV-07_f.webp",
+   "pxPerU": 162,
+   "anchorUp": 343,
+   "base": {
+    "r": 3
+   }
+  },
+  "ENV-09_da_a": {
+   "type": "sprite",
+   "file": "ENV-09_da_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_da_b": {
+   "type": "sprite",
+   "file": "ENV-09_da_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_da_c": {
+   "type": "sprite",
+   "file": "ENV-09_da_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-16_a": {
+   "type": "sprite",
+   "file": "ENV-16_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 45,
+   "base": {
+    "r": 0.27
+   }
+  },
+  "ENV-26_a": {
+   "type": "sprite",
+   "file": "ENV-26_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 101,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-26_on_a": {
+   "type": "sprite",
+   "file": "ENV-26_on_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 101,
+   "base": {
+    "r": 0.4
+   },
+   "state": "on"
+  },
+  "ENV-27_a": {
+   "type": "sprite",
+   "file": "ENV-27_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   }
+  },
+  "ENV-27_used_a": {
+   "type": "sprite",
+   "file": "ENV-27_used_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 64,
+   "base": {
+    "r": 0.4
+   },
+   "state": "used"
+  },
+  "ENV-29_a": {
+   "type": "sprite",
+   "file": "ENV-29_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 55,
+   "base": {
+    "r": 0.35
+   }
+  },
+  "ENV-31_x_a": {
+   "type": "sprite",
+   "file": "ENV-31_x_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_xz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 100,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_z_a": {
+   "type": "sprite",
+   "file": "ENV-31_z_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_nxz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nx_a": {
+   "type": "sprite",
+   "file": "ENV-31_nx_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.4,
+    "d": 1.1
+   }
+  },
+  "ENV-31_nxnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nxnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 112,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-31_nz_a": {
+   "type": "sprite",
+   "file": "ENV-31_nz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 104,
+   "base": {
+    "w": 1.1,
+    "d": 1.4
+   }
+  },
+  "ENV-31_xnz_a": {
+   "type": "sprite",
+   "file": "ENV-31_xnz_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "r": 0.7
+   }
+  },
+  "ENV-28_a": {
+   "type": "sprite",
+   "file": "ENV-28_a.webp",
+   "pxPerU": 216,
+   "anchorUp": 137,
+   "base": {
+    "r": 1
+   }
+  },
+  "ENV-33_a": {
+   "type": "sprite",
+   "file": "ENV-33_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ENV-33_b": {
+   "type": "sprite",
+   "file": "ENV-33_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 501,
+   "base": {
+    "w": 8,
+    "d": 12
+   }
+  },
+  "ngach-01": {
+   "type": "sprite",
+   "file": "ngach-01.webp",
+   "pxPerU": 216,
+   "anchorUp": 48
+  },
+  "ngach-02": {
+   "type": "sprite",
+   "file": "ngach-02.webp",
+   "pxPerU": 108,
+   "anchorUp": 54
+  },
+  "ngach-03": {
+   "type": "sprite",
+   "file": "ngach-03.webp",
+   "pxPerU": 108,
+   "anchorUp": 50
+  },
+  "ngach-04": {
+   "type": "sprite",
+   "file": "ngach-04.webp",
+   "pxPerU": 108,
+   "anchorUp": 4
+  },
+  "ngach-05": {
+   "type": "sprite",
+   "file": "ngach-05.webp",
+   "pxPerU": 108,
+   "anchorUp": 32
+  },
+  "ngach-06": {
+   "type": "sprite",
+   "file": "ngach-06.webp",
+   "pxPerU": 108,
+   "anchorUp": 46
+  },
+  "ngach-07": {
+   "type": "sprite",
+   "file": "ngach-07.webp",
+   "pxPerU": 216,
+   "anchorUp": 177
+  },
+  "ngach-08": {
+   "type": "sprite",
+   "file": "ngach-08.webp",
+   "pxPerU": 216,
+   "anchorUp": 167
+  },
+  "ngach-09": {
+   "type": "sprite",
+   "file": "ngach-09.webp",
+   "pxPerU": 216,
+   "anchorUp": 91
+  },
+  "ngach-10": {
+   "type": "sprite",
+   "file": "ngach-10.webp",
+   "pxPerU": 108,
+   "anchorUp": 63
+  },
+  "plug_a": {
+   "type": "sprite",
+   "file": "plug_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "plug_b": {
+   "type": "sprite",
+   "file": "plug_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 112,
+   "base": {
+    "r": 1.5
+   }
+  },
+  "ENV-09_a": {
+   "type": "sprite",
+   "file": "ENV-09_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 93,
+   "base": {
+    "w": 2.2,
+    "d": 1.6
+   }
+  },
+  "ENV-09_b": {
+   "type": "sprite",
+   "file": "ENV-09_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 86,
+   "base": {
+    "w": 3.3,
+    "d": 1.44
+   }
+  },
+  "ENV-09_c": {
+   "type": "sprite",
+   "file": "ENV-09_c.webp",
+   "pxPerU": 108,
+   "anchorUp": 104,
+   "base": {
+    "w": 2.0,
+    "d": 2.0
+   }
+  },
+  "ENV-11_a": {
+   "type": "sprite",
+   "file": "ENV-11_a.webp",
+   "pxPerU": 108,
+   "anchorUp": 133,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  },
+  "ENV-11_b": {
+   "type": "sprite",
+   "file": "ENV-11_b.webp",
+   "pxPerU": 108,
+   "anchorUp": 122,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  }
+ },
+ "do": {
+  "ENV-07_a": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1004,
+    928
+   ],
+   "ho": 0.23,
+   "tho": 0.07
+  },
+  "ENV-07_b": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1004,
+    884
+   ],
+   "ho": 0.12,
+   "tho": 0.06
+  },
+  "ENV-07_c": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1016,
+    856
+   ],
+   "ho": 0.08,
+   "tho": 0.1
+  },
+  "ENV-07_d": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1044,
+    932
+   ],
+   "ho": 0.12,
+   "tho": 0.19
+  },
+  "ENV-07_e": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1024,
+    888
+   ],
+   "ho": 0.11,
+   "tho": 0.12
+  },
+  "ENV-07_f": {
+   "dung": "Đá lẻ, đá bờ, đá viền, mọi bán kính",
+   "co": [
+    1020,
+    916
+   ],
+   "ho": 0.06,
+   "tho": 0.11
+  },
+  "ENV-09_da_a": {
+   "dung": "Mảnh nền L2, L3 khu Xa",
+   "co": [
+    344,
+    320
+   ],
+   "ho": 0.11,
+   "tho": 0.04
+  },
+  "ENV-09_da_b": {
+   "dung": "Mảnh nền L2, L3 khu Xa",
+   "co": [
+    348,
+    292
+   ],
+   "ho": 0.05,
+   "tho": 0.05
+  },
+  "ENV-09_da_c": {
+   "dung": "Mảnh nền L2, L3 khu Xa",
+   "co": [
+    356,
+    320
+   ],
+   "ho": 0.06,
+   "tho": 0.09
+  },
+  "ENV-16_a": {
+   "dung": "Phao Recovery Corridor",
+   "co": [
+    128,
+    204
+   ],
+   "ho": 0.01,
+   "tho": 0.0
+  },
+  "ENV-26_a": {
+   "dung": "Recall Beacon, chưa thấy",
+   "co": [
+    288,
+    428
+   ],
+   "ho": 0.0,
+   "tho": 0.24
+  },
+  "ENV-26_on_a": {
+   "dung": "Recall Beacon, đã thấy",
+   "co": [
+    288,
+    428
+   ],
+   "ho": 0.0,
+   "tho": 0.24
+  },
+  "ENV-27_a": {
+   "dung": "Oxygen Cache, còn khí",
+   "co": [
+    184,
+    248
+   ],
+   "ho": 0.02,
+   "tho": 0.0
+  },
+  "ENV-27_used_a": {
+   "dung": "Oxygen Cache, đã dùng",
+   "co": [
+    184,
+    256
+   ],
+   "ho": 0.02,
+   "tho": 0.0
+  },
+  "ENV-29_a": {
+   "dung": "Đầu cáp chập H02",
+   "co": [
+    200,
+    220
+   ],
+   "ho": 0.03,
+   "tho": 0.09
+  },
+  "ENV-31_x_a": {
+   "dung": "Miệng ống xì H03 thổi 0 độ",
+   "co": [
+    376,
+    368
+   ],
+   "ho": 0.14,
+   "tho": 0.05
+  },
+  "ENV-31_xz_a": {
+   "dung": "Miệng ống xì H03 thổi 45 độ",
+   "co": [
+    244,
+    364
+   ],
+   "ho": 0.03,
+   "tho": 0.04
+  },
+  "ENV-31_z_a": {
+   "dung": "Miệng ống xì H03 thổi 90 độ",
+   "co": [
+    376,
+    368
+   ],
+   "ho": 0.13,
+   "tho": 0.06
+  },
+  "ENV-31_nxz_a": {
+   "dung": "Miệng ống xì H03 thổi 135 độ",
+   "co": [
+    316,
+    276
+   ],
+   "ho": 0.11,
+   "tho": 0.04
+  },
+  "ENV-31_nx_a": {
+   "dung": "Miệng ống xì H03 thổi 180 độ",
+   "co": [
+    376,
+    324
+   ],
+   "ho": 0.12,
+   "tho": 0.08
+  },
+  "ENV-31_nxnz_a": {
+   "dung": "Miệng ống xì H03 thổi 225 độ",
+   "co": [
+    244,
+    348
+   ],
+   "ho": 0.05,
+   "tho": 0.0
+  },
+  "ENV-31_nz_a": {
+   "dung": "Miệng ống xì H03 thổi 270 độ",
+   "co": [
+    376,
+    324
+   ],
+   "ho": 0.12,
+   "tho": 0.12
+  },
+  "ENV-31_xnz_a": {
+   "dung": "Miệng ống xì H03 thổi 315 độ",
+   "co": [
+    316,
+    276
+   ],
+   "ho": 0.11,
+   "tho": 0.04
+  },
+  "ENV-28_a": {
+   "dung": "Mảnh trôi H01",
+   "co": [
+    468,
+    412
+   ],
+   "ho": 0.24,
+   "tho": 0.06
+  },
+  "ENV-33_a": {
+   "dung": "Shatterline, cụm a: chân 8 x 12 u, đặt xen kẽ theo y, neo ở tâm chân",
+   "co": [
+    1540,
+    1200
+   ],
+   "ho": 0.13,
+   "tho": 0.31
+  },
+  "ENV-33_b": {
+   "dung": "Shatterline, cụm b: chân 8 x 12 u, đặt xen kẽ theo y, neo ở tâm chân",
+   "co": [
+    1540,
+    1244
+   ],
+   "ho": 0.13,
+   "tho": 0.31
+  },
+  "ngach-01": {
+   "dung": "Túi Phao: phao cũ nghiêng, đèn hổ phách",
+   "co": [
+    168,
+    196
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-02": {
+   "dung": "Hốc Cánh Gãy: mảnh cánh sơn cam cũ",
+   "co": [
+    600,
+    180
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-03": {
+   "dung": "Khoang Kẹt: cửa khoang hé, code chiếu sáng qua khe",
+   "co": [
+    448,
+    272
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-04": {
+   "dung": "Bụng Tàu: mép lỗ thủng có đèn viền, đặt ở hai miệng",
+   "co": [
+    488,
+    192
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-05": {
+   "dung": "Boong Dưới: dây đèn đứt",
+   "co": [
+    412,
+    204
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-06": {
+   "dung": "Tháp Nghiêng: tháp ăng ten đổ, neo ở giữa hình, bệ lệch trái",
+   "co": [
+    552,
+    416
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-07": {
+   "dung": "Mắt Đá: quặng phát sáng trong khe đá",
+   "co": [
+    528,
+    460
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-08": {
+   "dung": "Hang Sáng: túi sáng xanh lam của Driftlife",
+   "co": [
+    500,
+    424
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-09": {
+   "dung": "Đuôi Móc: hộp cáp vỡ, code vẽ tia chập",
+   "co": [
+    480,
+    296
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ngach-10": {
+   "dung": "Khe Rạn: khe nứt có vệt sáng rò",
+   "co": [
+    552,
+    320
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "plug_a": {
+   "dung": "Vật bịt miệng ngách đóng, không đèn",
+   "co": [
+    324,
+    288
+   ],
+   "ho": 0.15,
+   "tho": 0.0
+  },
+  "plug_b": {
+   "dung": "Vật bịt miệng ngách đóng, không đèn",
+   "co": [
+    324,
+    288
+   ],
+   "ho": 0.19,
+   "tho": 0.0
+  },
+  "ENV-09_a": {
+   "dung": "Mảnh nền L2, L3 khu Gần và Giữa",
+   "co": [
+    248,
+    160
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ENV-09_b": {
+   "dung": "Mảnh nền L2, L3 khu Gần và Giữa",
+   "co": [
+    368,
+    144
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ENV-09_c": {
+   "dung": "Mảnh nền L2, L3 khu Gần và Giữa",
+   "co": [
+    228,
+    184
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ENV-11_a": {
+   "dung": "Bó dầm nền L2, L3",
+   "co": [
+    340,
+    188
+   ],
+   "ho": "-",
+   "tho": "-"
+  },
+  "ENV-11_b": {
+   "dung": "Bó dầm nền L2, L3",
+   "co": [
+    316,
+    212
+   ],
+   "ho": "-",
+   "tho": "-"
+  }
+ }
+}

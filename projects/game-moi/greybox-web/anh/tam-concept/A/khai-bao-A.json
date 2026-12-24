@@ -1,0 +1,247 @@
+{
+ "images": {
+  "ENV-12_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-12_a.webp",
+   "pxPerU": 33.2,
+   "anchorUp": 385.7,
+   "base": {
+    "w": 34,
+    "d": 33
+   },
+   "nguon": "tram/01-ember-v2.png"
+  },
+  "ENV-13_bac": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_bac.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 421.4,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   },
+   "nguon": "map-ngoai/kit/ember-cua-khi.png"
+  },
+  "ENV-13_nam": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-13_nam.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 193.0,
+   "base": {
+    "w": 0.8,
+    "d": 0.7
+   },
+   "nguon": "map-ngoai/kit/ember-cua-khi.png"
+  },
+  "ENV-15_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_a.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 114.4,
+   "base": {
+    "w": 3,
+    "d": 1.4
+   },
+   "nguon": "map-ngoai/kit/ember-coc-neo-v1.png"
+  },
+  "ENV-15_b": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-15_b.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 114.4,
+   "base": {
+    "w": 3,
+    "d": 1.4
+   },
+   "nguon": "map-ngoai/kit/ember-coc-neo-v2.png"
+  },
+  "ENV-14_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-14_a.webp",
+   "pxPerU": 45,
+   "anchorUp": 429.4,
+   "base": {
+    "w": 16,
+    "d": 10
+   },
+   "nguon": "map-ngoai/kit/ember-san.png"
+  },
+  "ENV-14_floor_a": {
+   "type": "floor",
+   "file": "tam-concept/A/ENV-14_floor_a.webp",
+   "pxPerU": 48,
+   "nguon": "map-ngoai/kit/ember-san.png"
+  },
+  "ENV-18_v1": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v1.webp",
+   "pxPerU": 33,
+   "anchorUp": 72.2,
+   "base": {
+    "w": 4,
+    "d": 5
+   },
+   "nguon": "map-ngoai/kit/cinder-than.png"
+  },
+  "ENV-18_v2": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v2.webp",
+   "pxPerU": 33,
+   "anchorUp": 319.4,
+   "base": {
+    "w": 32,
+    "d": 8.5
+   },
+   "nguon": "map-ngoai/kit/cinder-than.png"
+  },
+  "ENV-18_v3": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v3.webp",
+   "pxPerU": 33,
+   "anchorUp": 42.5,
+   "base": {
+    "w": 4,
+    "d": 4
+   },
+   "nguon": "map-ngoai/kit/cinder-than.png"
+  },
+  "ENV-18_v5": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v5.webp",
+   "pxPerU": 33,
+   "anchorUp": 82.0,
+   "base": {
+    "w": 6,
+    "d": 3
+   },
+   "nguon": "map-ngoai/kit/cinder-v5.png"
+  },
+  "ENV-18_v6": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v6.webp",
+   "pxPerU": 33,
+   "anchorUp": 59.0,
+   "base": {
+    "w": 6,
+    "d": 3
+   },
+   "nguon": "map-ngoai/kit/cinder-v6.png"
+  },
+  "ENV-18_v4": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-18_v4.webp",
+   "pxPerU": 66,
+   "anchorUp": 352.5,
+   "base": {
+    "w": 14,
+    "d": 9
+   },
+   "nguon": "map-ngoai/kit/cinder-v4-cua.png"
+  },
+  "ENV-19_a": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-19_a.webp",
+   "pxPerU": 66,
+   "anchorUp": 98.0,
+   "base": {
+    "w": 4,
+    "d": 0.6
+   },
+   "nguon": "map-ngoai/kit/cinder-v4-cua.png"
+  },
+  "ENV-20_vach_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_on.webp",
+   "pxPerU": 216.0,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   },
+   "state": "on",
+   "nguon": "map-ngoai/kit/cinder-den-sang.png"
+  },
+  "ENV-20_vach_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_off.webp",
+   "pxPerU": 216.0,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   },
+   "nguon": "map-ngoai/kit/cinder-den-tat.png"
+  },
+  "ENV-20_hieu_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_on.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "state": "on",
+   "nguon": "map-ngoai/kit/cinder-den-hieu.png"
+  },
+  "ENV-20_hieu_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_off.webp",
+   "pxPerU": 108.0,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "nguon": "map-ngoai/kit/cinder-den-hieu.png"
+  }
+ },
+ "use": {
+  "station-hull": [
+   "ENV-12_a"
+  ],
+  "EMBER-005": [
+   "ENV-13_bac"
+  ],
+  "EMBER-006": [
+   "ENV-13_nam"
+  ],
+  "EMBER-001": [
+   "ENV-15_a"
+  ],
+  "EMBER-002": [
+   "ENV-15_b"
+  ],
+  "LM-AIRLOCK": [
+   "ENV-14_floor_a"
+  ],
+  "CINDER-001": [
+   "ENV-18_v1"
+  ],
+  "CINDER-002": [
+   "ENV-18_v2"
+  ],
+  "CINDER-003": [
+   "ENV-18_v3"
+  ],
+  "CINDER-005": [
+   "ENV-18_v5"
+  ],
+  "CINDER-006": [
+   "ENV-18_v6"
+  ],
+  "CINDER-004": [
+   "ENV-18_v4"
+  ],
+  "LM-CINDER": [
+   "ENV-19_a"
+  ]
+ },
+ "chua_co_khoa": {
+  "ENV-14_a": "tâm (4, 36), cao -2, lớp L2",
+  "ENV-20_vach_on": "x, z, cao: (87.6, 66.2, 2.4) (113.4, 70.4, 2.4) (95, 58.6, 1.6)",
+  "ENV-20_vach_off": "x, z, cao: (93.4, 71.6, 2.4) (104.8, 66.4, 2.4) (105.4, 62.6, 1.6)",
+  "ENV-20_hieu_on": "(100, 68), cao 2,4",
+  "ENV-20_hieu_off": "(100, 68), cao 2,4"
+ }
+}

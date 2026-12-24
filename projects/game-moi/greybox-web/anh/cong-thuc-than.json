@@ -1,0 +1,239 @@
+{
+ "mau_net": "#121430",
+ "day_net": 0.055,
+ "sang_vach": {
+  "trai": 0.82,
+  "phai": 0.56
+ },
+ "d1": "Ba trường trên đủ cho D1. Các mục dưới là vát mép, đầu gãy, đường ghép, để dành cho lúc làm giống tranh",
+ "ghi_chu": "Đơn vị u. Màu là hệ số nhân lên màu nóc của texture, trừ chỗ ghi rgb. Nguồn: art/C/16-concept-art-v2/map-ngoai/xac.py",
+ "net": {
+  "rgb": [
+   18,
+   20,
+   48
+  ],
+  "vien": 0.055,
+  "ghep": 0.048,
+  "dut": [
+   0.42,
+   0.08
+  ],
+  "lien_o": "cạnh dưới, cạnh đứng, cạnh gãy, mặt quay lưng camera",
+  "dut_o": "hai cạnh của gờ vát quay về camera, đường ghép tấm"
+ },
+ "go_vat": {
+  "cao_tu_h": 2,
+  "than_cao": {
+   "rong": 0.36,
+   "cao": 0.3,
+   "vat_goc": 0.54
+  },
+  "than_thap": {
+   "rong": 0.26,
+   "cao": 0.2,
+   "vat_goc": 0.45
+  },
+  "trai": [
+   0.996,
+   0.991,
+   0.986
+  ],
+  "phai": [
+   0.736,
+   0.717,
+   0.822
+  ],
+  "vet_sang": {
+   "tu": 0.1,
+   "den": 0.3,
+   "nhan": 1.16
+  }
+ },
+ "vach_ghi_chu": "texture side đã ngả màu sẵn, chỉ nhân sang_vach. Màu đích trên tranh so với nóc: trái .795 .771 .85, phải .531 .525 .696",
+ "sang": {
+  "cao": 1,
+  "thap": 0.76
+ },
+ "dau_gay": {
+  "dang": [
+   [
+    [
+     0,
+     0.55
+    ],
+    [
+     0.36,
+     0.7
+    ],
+    [
+     0.45,
+     1.25
+    ],
+    [
+     0.66,
+     1.35
+    ],
+    [
+     0.74,
+     1.8
+    ],
+    [
+     1,
+     1.7
+    ]
+   ],
+   [
+    [
+     0,
+     1.6
+    ],
+    [
+     0.24,
+     1.75
+    ],
+    [
+     0.34,
+     0.95
+    ],
+    [
+     0.6,
+     1.05
+    ],
+    [
+     0.7,
+     0.55
+    ],
+    [
+     1,
+     0.65
+    ]
+   ]
+  ],
+  "ghi_chu": "[phần dọc cạnh, độ lùi vào trong]. Cạnh ngắn dưới 11 u, thân dài từ 8 u gãy hai đầu, từ 5 u một đầu, ưu tiên mặt quay về camera",
+  "co": "min(1, dài cạnh / 2.6, cạnh kề / 5)",
+  "mep": {
+   "rong": 0.62,
+   "vo_rgb": [
+    136,
+    131,
+    141
+   ],
+   "loi_rgb": [
+    55,
+    53,
+    70
+   ],
+   "vo_rgb_bo": [
+    76,
+    75,
+    98
+   ],
+   "loi_rgb_bo": [
+    31,
+    30,
+    49
+   ],
+   "vach_ngan": [
+    0.3,
+    0.74
+   ]
+  },
+  "boong": {
+   "cao": 0.45,
+   "lui": 0.15,
+   "rgb": [
+    62,
+    59,
+    78
+   ],
+   "mep_rgb": [
+    117,
+    112,
+    121
+   ]
+  }
+ },
+ "duong_ghep": {
+  "ghi_chu": "cắt ngang trục dài của thân, chạy trên nóc rồi xuống vách. Số khoảng = làm tròn(dài / bước)",
+  "buoc": {
+   "than_duoi_9": 3.4,
+   "than_tu_9": 7,
+   "the_keel": 17
+  }
+ },
+ "moc_noc": {
+  "cach_nhau": 9,
+  "to": {
+   "hep_tu": 5,
+   "rong": [
+    6,
+    0.5
+   ],
+   "sau": [
+    4,
+    0.52
+   ],
+   "cao": 0.3,
+   "vat_goc": 0.3
+  },
+  "nho": {
+   "hep_tu": 2.6,
+   "canh": [
+    1.9,
+    0.56
+   ],
+   "cao": 0.22,
+   "nap": {
+    "ti_le": 0.5,
+    "cao": 0.34
+   }
+  },
+  "dai": {
+   "cach_tam": 0.62,
+   "rong": 0.5,
+   "cao": 0.24
+  }
+ },
+ "the_keel": {
+  "net_ghep_nhan": 3.2,
+  "net_ghep": "liền, không đứt",
+  "ghi_chu": "55 lát trong dữ liệu phải coi là một thân: không kẻ viền giữa hai lát, texture lấy gốc theo thân chứ không theo từng lát"
+ },
+ "lang_tru": "art/C/17-demo-web/hinh-than-tau.json là kết quả của công thức này trên map bản web, sinh bằng than_tau.py. Mỗi lăng trụ: ngoai là chân, trong là nóc sau gờ vát, h cao nóc, hb cao mép ngoài gờ, day đáy, gay cờ cạnh gãy, do góc thân, tong texture, nhan hệ số sáng, ghep [mốc, bước] theo hai trục",
+ "texture": {
+  "xac": {
+   "top": "VL-xac_top_a.webp",
+   "side": "VL-xac_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-xac_top_b.webp",
+     "side": "VL-xac_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "moc": {
+   "top": "VL-moc_top_a.webp",
+   "side": "VL-moc_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-moc_top_b.webp",
+     "side": "VL-moc_side_b.webp",
+     "weight": 15
+    }
+   ]
+  },
+  "bo": {
+   "top": "VL-bo_top_a.webp",
+   "side": "VL-bo_side_a.webp",
+   "cells": [
+    {
+     "top": "VL-bo_top_b.webp",
+     "side": "VL-bo_side_b.webp",
+     "weight": 15
+    }
+   ]
+  }
+ }
+}

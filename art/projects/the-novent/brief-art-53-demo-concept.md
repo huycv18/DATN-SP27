@@ -35,3 +35,7 @@ Art Lead giao 2026-12-24. Lead chốt "Dùng tạm concept": hình concept đã 
 ## Giao
 
 Hình, file khai báo, script, và một tờ `C/17-demo-web/to-kiem-<nhóm>.png` 1920x1080: mọi hình ở cỡ thật trên nền game, cạnh Việt 1 u. Kèm danh sách thiếu và bảng dung lượng. Không sửa code trong `greybox-web/src/`. Không commit.
+
+**Camera xa hơn, bản thử 2026-12-24:** Lead muốn camera xa hơn một chút. Bản web thử khung 6,5, 1 u còn khoảng 83 px ở 1080p, trước là 108. Cỡ file xuất không đổi. Tờ kiểm thêm một hàng ở 83 px mỗi u và soi độ đọc được ở cỡ đó. Tờ concept giữ nguyên tới khi Lead chốt số.
+
+**Quy cách đã chốt** (Tech Lead, 2026-12-24): đầu file `../projects/game-moi/greybox-web/anh/DANH-SACH.md`. Thay mọi chỗ ghi "tạm" ở trên. Cỡ xuất là 108 px mỗi u cho mọi hình.

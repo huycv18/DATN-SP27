@@ -1,0 +1,510 @@
+{
+ "images": {
+  "BNG-101": {
+   "file": "tam-concept/B/BNG-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_bng101_buong_ngu.png"
+  },
+  "BPR-111": {
+   "file": "tam-concept/B/BPR-111.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_bpr111_blueprint.png"
+  },
+  "BPR-112": {
+   "file": "tam-concept/B/BPR-112.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_bpr112_blueprint_rifle.png"
+  },
+  "CGO-101": {
+   "file": "tam-concept/B/CGO-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo101_hang_phe_lieu.png"
+  },
+  "CGO-102": {
+   "file": "tam-concept/B/CGO-102.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo102_hang_cap.png"
+  },
+  "CGO-103": {
+   "file": "tam-concept/B/CGO-103.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo103_hang_quang.png"
+  },
+  "CGO-104": {
+   "file": "tam-concept/B/CGO-104.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo104_hang_bang.png"
+  },
+  "CGO-109": {
+   "file": "tam-concept/B/CGO-109.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo109_hang_do_trai_dat.png"
+  },
+  "CGO-113": {
+   "file": "tam-concept/B/CGO-113.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo113_hang_nuoc.png"
+  },
+  "CGO-151": {
+   "file": "tam-concept/B/CGO-151.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo151_hang_driftmoth.png"
+  },
+  "CGO-152": {
+   "file": "tam-concept/B/CGO-152.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo152_hang_skitter_ray.png"
+  },
+  "CGO-153": {
+   "file": "tam-concept/B/CGO-153.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo153_hang_sting_krill.png"
+  },
+  "CGO-154": {
+   "file": "tam-concept/B/CGO-154.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo154_hang_arc_eel.png"
+  },
+  "COM-101": {
+   "file": "tam-concept/B/COM-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_com101_tam_thep.png"
+  },
+  "COM-102": {
+   "file": "tam-concept/B/COM-102.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_com102_day_dan.png"
+  },
+  "COM-103": {
+   "file": "tam-concept/B/COM-103.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_com103_thoi_sat.png"
+  },
+  "COM-104": {
+   "file": "tam-concept/B/COM-104.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_com104_mach_phuc_hoi.png"
+  },
+  "COM-105": {
+   "file": "tam-concept/B/COM-105.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_com105_nuoc.png"
+  },
+  "CON-101": {
+   "file": "tam-concept/B/CON-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_con101_binh_oxy.png"
+  },
+  "ENG-101": {
+   "file": "tam-concept/B/ENG-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_eng101_van_tiet_luu.png"
+  },
+  "LIV-111": {
+   "file": "tam-concept/B/LIV-111.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_liv111_mau_song.png"
+  },
+  "LIV-112": {
+   "file": "tam-concept/B/LIV-112.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_liv112_mau_song_ray.png"
+  },
+  "LIV-113": {
+   "file": "tam-concept/B/LIV-113.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_liv113_mau_song_krill.png"
+  },
+  "LIV-114": {
+   "file": "tam-concept/B/LIV-114.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_liv114_mau_song_eel.png"
+  },
+  "RES-101": {
+   "file": "tam-concept/B/RES-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res101_manh_vo.png"
+  },
+  "RES-102": {
+   "file": "tam-concept/B/RES-102.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res102_day_cap.png"
+  },
+  "RES-103": {
+   "file": "tam-concept/B/RES-103.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res103_quang_sat.png"
+  },
+  "RES-104": {
+   "file": "tam-concept/B/RES-104.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res104_bo_mach.png"
+  },
+  "RES-105": {
+   "file": "tam-concept/B/RES-105.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res105_bang_duc.png"
+  },
+  "RES-106": {
+   "file": "tam-concept/B/RES-106.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_res106_do_trai_dat.png"
+  },
+  "SLV-101_icon": {
+   "file": "tam-concept/B/SLV-101_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv101_manh_vo_troi.png"
+  },
+  "SLV-102_icon": {
+   "file": "tam-concept/B/SLV-102_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv102_mach_quang.png"
+  },
+  "SLV-103_icon": {
+   "file": "tam-concept/B/SLV-103_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv103_tang_bang.png"
+  },
+  "SLV-104_icon": {
+   "file": "tam-concept/B/SLV-104_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv104_hom_vo.png"
+  },
+  "SLV-105_icon": {
+   "file": "tam-concept/B/SLV-105_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv105_tam_vo.png"
+  },
+  "SLV-111_icon": {
+   "file": "tam-concept/B/SLV-111_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv111_hom_seed.png"
+  },
+  "SLV-112_icon": {
+   "file": "tam-concept/B/SLV-112_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv112_kho_gia_co.png"
+  },
+  "SMP-111": {
+   "file": "tam-concept/B/SMP-111.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_smp111_mau_chet.png"
+  },
+  "SMP-112": {
+   "file": "tam-concept/B/SMP-112.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_smp112_mau_chet_ray.png"
+  },
+  "SMP-113": {
+   "file": "tam-concept/B/SMP-113.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_smp113_mau_chet_krill.png"
+  },
+  "SMP-114": {
+   "file": "tam-concept/B/SMP-114.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_smp114_mau_chet_eel.png"
+  },
+  "SMP-191": {
+   "file": "tam-concept/B/SMP-191.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_smp191_hach.png"
+  },
+  "STY-101": {
+   "file": "tam-concept/B/STY-101.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/gp_sty101_nhat_ky.png"
+  },
+  "STY-102": {
+   "file": "tam-concept/B/STY-102.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/gp_sty102_loi_dan_duong.png"
+  },
+  "STY-111": {
+   "file": "tam-concept/B/STY-111.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/gp_sty111_ban_tin.png"
+  },
+  "STY-601": {
+   "file": "tam-concept/B/STY-601.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/gp_sty601_the_ten.png"
+  },
+  "SLV-101": {
+   "file": "tam-concept/B/SLV-101.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 60,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv101_manh_vo_troi.png"
+  },
+  "SLV-102": {
+   "file": "tam-concept/B/SLV-102.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv102_mach_quang.png"
+  },
+  "SLV-102_n1": {
+   "file": "tam-concept/B/SLV-102_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv102_mach_quang_nut1.png"
+  },
+  "SLV-102_n2": {
+   "file": "tam-concept/B/SLV-102_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv102_mach_quang_nut2.png"
+  },
+  "SLV-102_vo": {
+   "file": "tam-concept/B/SLV-102_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 120,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ghep_mon.py"
+  },
+  "SLV-103": {
+   "file": "tam-concept/B/SLV-103.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv103_tang_bang.png"
+  },
+  "SLV-103_n1": {
+   "file": "tam-concept/B/SLV-103_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv103_tang_bang_nut1.png"
+  },
+  "SLV-103_n2": {
+   "file": "tam-concept/B/SLV-103_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv103_tang_bang_nut2.png"
+  },
+  "SLV-103_vo": {
+   "file": "tam-concept/B/SLV-103_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 117,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ghep_mon.py"
+  },
+  "SLV-104": {
+   "file": "tam-concept/B/SLV-104.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 83,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv104_hom_vo.png"
+  },
+  "SLV-105": {
+   "file": "tam-concept/B/SLV-105.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv105_tam_vo.png"
+  },
+  "SLV-105_n1": {
+   "file": "tam-concept/B/SLV-105_n1.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n1",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv105_tam_vo_nut1.png"
+  },
+  "SLV-105_n2": {
+   "file": "tam-concept/B/SLV-105_n2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "n2",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv105_tam_vo_nut2.png"
+  },
+  "SLV-105_vo": {
+   "file": "tam-concept/B/SLV-105_vo.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 130,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "state": "done",
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ghep_mon.py"
+  },
+  "SLV-111": {
+   "file": "tam-concept/B/SLV-111.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 88,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv111_hom_seed.png"
+  },
+  "SLV-112": {
+   "file": "tam-concept/B/SLV-112.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 135,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   },
+   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_slv112_kho_gia_co.png"
+  },
+  "TOL-601": {
+   "file": "tam-concept/B/TOL-601.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_tether.png"
+  },
+  "TOL-601_icon": {
+   "file": "tam-concept/B/TOL-601_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_tether.png"
+  },
+  "TOL-602": {
+   "file": "tam-concept/B/TOL-602.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 29,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_stasis_gun.png"
+  },
+  "TOL-602_icon": {
+   "file": "tam-concept/B/TOL-602_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_stasis_gun.png"
+  },
+  "TOL-603": {
+   "file": "tam-concept/B/TOL-603.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 39,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
+  },
+  "TOL-603_icon": {
+   "file": "tam-concept/B/TOL-603_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
+  },
+  "TOL-604": {
+   "file": "tam-concept/B/TOL-604.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 22,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_mining_drill.png"
+  },
+  "TOL-604_icon": {
+   "file": "tam-concept/B/TOL-604_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_mining_drill.png"
+  },
+  "TOL-605": {
+   "file": "tam-concept/B/TOL-605.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 20,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_thermal_cutter.png"
+  },
+  "TOL-605_icon": {
+   "file": "tam-concept/B/TOL-605_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_thermal_cutter.png"
+  },
+  "TOL-606": {
+   "file": "tam-concept/B/TOL-606.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 19,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_salvage_cutter.png"
+  },
+  "TOL-606_icon": {
+   "file": "tam-concept/B/TOL-606_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_salvage_cutter.png"
+  },
+  "TOL-401": {
+   "file": "tam-concept/B/TOL-401.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 79,
+   "huong": "trai",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_bo_kich_nguon.png"
+  },
+  "TOL-401_icon": {
+   "file": "tam-concept/B/TOL-401_icon.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_bo_kich_nguon.png"
+  }
+ }
+}
