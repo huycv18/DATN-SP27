@@ -911,3 +911,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Sao ko cho bay trong trạm mà đi chọn chức năng nhanh như vậy". Bỏ màn bấm chọn khoang, người chơi đi trong Station Ember và làm việc tại phòng, đúng D-ST-08 và `nguoi-choi.md` 2.8. Thay dòng "trạm dạng menu" GDM duyệt cho greybox web ngày 2026-12-23.
 - Lead chốt: **"Đi bộ"** (LOCKED), như ở cảng, không bay trong trạm. Khớp `nguoi-choi.md` 2.8. Brief: `briefs/dot27-di-trong-tram.md`.
+
+## 2026-12-24: Đồ ngoài không gian theo hình mới của nhánh Art
+
+- Lead: **"Oke follow theo Art mới nhé"**, rồi **"sửa lại hết đi cho đồng bộ"** (LOCKED). Lấy nguyên màu trong hình, không giữ navy và hồng gốc như GDM đề xuất. Thay phần màu của đồng phục ngoài chung đã khóa trước đó cùng ngày.
+- Hình ở `art/C/16-concept-art-v2/nhan-vat/chinh/`. Mọi hình còn vẽ hai người bản cũ trong Demo và Concept Art đều phải thay.
+- Màu slot trên giao diện, vòng chân và ký hiệu giữ `#F26B1D`, `#D6309B`, vì đã đo tương phản trên nền tối.
+- Đi trong Station Ember mặc đồ trong trạm (Lead: "dùng bộ đồ trong trạm ấy"), qua Cửa khí mới đổi đồ ngoài.
