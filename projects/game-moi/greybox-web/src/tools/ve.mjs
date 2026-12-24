@@ -20,6 +20,15 @@ function chu(g, s, x, y, { co = 22, dam = 500, mau = '#fff', canh = 'left' } = {
   g.fillText(s, x, y);
 }
 
+// Ngắt câu thành các dòng không quá dai ký tự.
+export function xuongDong(cau, dai) {
+  const ra = [];
+  for (const tu of (cau ?? '').split(' ')) {
+    if (ra.length && `${ra.at(-1)} ${tu}`.length <= dai) ra[ra.length - 1] += ` ${tu}`; else if (tu) ra.push(tu);
+  }
+  return ra;
+}
+
 function duong(g, diem, dong = false) {
   g.beginPath();
   diem.forEach((d, i) => (i ? g.lineTo(d.x, d.y) : g.moveTo(d.x, d.y)));
@@ -175,7 +184,7 @@ function veBanDo(g, ctx, trang, id, tam) {
       if (id !== 'world_map') continue;
       const t = chuyen(v.x, v.z);
       chu(g, v.ten, t.x, t.y, { co: 20, dam: 700, canh: 'center' });
-      chu(g, v.chuThich, t.x, t.y + 20, { co: 15, canh: 'center', mau: MAU.chuPhu });
+      xuongDong(v.chuThich, 30).forEach((d, i) => chu(g, d, t.x, t.y + 19 + i * 16, { co: 13, canh: 'center', mau: MAU.chuPhu }));
     } else if (v.loai === 'EmberMooring') {
       // Dấu mỏ neo.
       const t = chuyen(v.x, v.z);

@@ -58,9 +58,15 @@ function viDu(S) {
   };
 }
 
+// Tên hiện trên map đọc từ map-dang-a-ten.json (db.MapNames). Chưa có thì dùng tên trong tài liệu.
+function tenCua(db, ten) {
+  const t = db.MapNames?.find((o) => o.ten === ten);
+  return { name: t?.ten_en ?? ten, note: t?.mo_ta ?? '' };
+}
+
 // Vực Trống: trong inner u thì camera lùi hết extra, ra tới outer thì thôi. Số PROPOSED, để thử size 5 tới 7.
 function wideOf(S) {
-  const at = S.Areas.find((a) => a.NameEn === 'The Great Hollow')?.LabelPosition;
+  const at = S.Areas.find((a) => a.Name === 'Vực Trống')?.LabelPosition;
   return at ? { x: at[0], z: at[1], inner: 40, outer: 75, extra: 2 } : null;
 }
 
@@ -95,9 +101,9 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
       x: -corridorWidth / 2, z: (S.Corridor.Min[1] + S.Corridor.Max[1]) / 2, w: corridorWidth, d: S.Corridor.Max[1] - S.Corridor.Min[1],
     },
     zones: [], areas,
-    labels: S.Areas.map((a) => ({ name: a.NameEn, note: a.Note, x: a.LabelPosition[0], z: a.LabelPosition[1] })),
+    labels: S.Areas.map((a) => ({ ...tenCua(db, a.Name), x: a.LabelPosition[0], z: a.LabelPosition[1] })),
     pockets: S.Pockets.map((p) => ({
-      id: p.PocketID, name: p.NameEn, reward: p.Reward, open: plan.openPockets.has(p.PocketID),
+      id: p.PocketID, name: tenCua(db, p.Name).name, reward: p.Reward, open: plan.openPockets.has(p.PocketID),
       mouths: p.Mouths.map((m) => ({ x: m.Center[0], z: m.Center[1], width: m.Width, dir: m.Direction })),
       rooms: p.Rooms.map((k) => ({ x: k.Center[0], z: k.Center[1] })),
     })),

@@ -735,11 +735,14 @@ Công tắc "Camera lùi ở Vực Trống" nằm trong F8, mặc định tắt:
 | `Camera.Size` | 5 | 6,5 |
 | `CalmWidth`, bay tự do ngoài viền | 8 u | 4 u |
 | `PushSpeed` | 12 u/s | 18 u/s, đi ngoài trần `ExternalForceSpeedCap` |
+| `RampTime` | 0,5 giây | 0,3 giây |
 | `TargetDepth`, `ReleaseDepth` | 3 và 2 u | 8 và 6 u, trôi thêm khoảng 2 u khi dòng tắt |
 
-Đích sâu hơn thì có thể nằm sau một khối. Người chơi đã qua viền cuốn mà gần như không nhích quá 0,2 giây thì dòng nhả. Hai bảng quãng trống và lách tắt ở trên đo ở số cũ. Đo lại ở khung 6,5, 40 map: "đáng dừng" P90 8,1 giây, "đáng nhìn" P90 5,4 giây.
+Đích sâu hơn thì có thể nằm sau một khối. Người chơi đã qua viền cuốn mà gần như không nhích quá 0,2 giây thì dòng nhả. Trong hẻm hay ngách hẹp, qua đường giữa lối là dừng. Đo ở 41 điểm khắp viền: ra xa nhất 4,3 u, bị đưa vào tới 4,3 u bên trong viền, mất 0,8 giây. Hai bảng quãng trống và lách tắt ở trên đo ở số cũ. Đo lại ở khung 6,5, 40 map: "đáng dừng" P90 8,1 giây, "đáng nhìn" P90 5,4 giây.
 
-Đứng yên ngoài không gian thì nhân vật thả lơ lửng: trôi lên xuống, ngả chậm quanh, tay dang, chân co lệch nhau. Bật Giảm chuyển động thì giữ thế mà không động.
+Đứng yên ngoài không gian thì nhân vật thả lơ lửng: dập dềnh 0,08 u mỗi 3 giây, nghiêng 4 độ lệch nhịp, tay dang, chân co lệch nhau, 2 đến 4 giây vòi đẩy xì nhẹ một lần. Thả phím thì còn ngả theo đà rồi mới về thế này. Bụi và sao trôi rất chậm. Bật Giảm chuyển động thì giữ thế mà không động.
+
+**Chế độ thử:** Bay thử, F1 tới F9 và hộp tin cập nhật chỉ hiện khi địa chỉ có `?dev=1` hoặc sau khi bấm Ctrl + Alt + D. Máy nhớ lựa chọn này.
 
 ## 9. Định dạng JSON
 

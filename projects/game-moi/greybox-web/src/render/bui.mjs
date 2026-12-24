@@ -58,7 +58,7 @@ export function streaksIn(map, area, time, flow = null, cache = new Map()) {
       if (fade <= 0) continue;
       out.push({
         x, z, tx: x - ux * len, tz: z - uz * len,
-        width: def.width * (0.85 + 0.15 * force),
+        width: def.width * (0.85 + 0.15 * force) * (swept ? 1.8 : 1), // đang bị cuốn thì vệt gió rõ hơn
         // Chỉ mờ ở hai đầu quãng, để vệt không hiện ra hay mất đột ngột.
         alpha: MAX_ALPHA * fade,
       });

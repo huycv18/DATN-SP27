@@ -28,6 +28,7 @@ const kieu = tao('style', `
 #vo-hop>div{width:min(640px,90vw);padding:18px;border-radius:10px;border:1px solid #48557f;background:#111729}
 #vo-hop textarea{box-sizing:border-box;width:100%;height:200px;font:13px Consolas,monospace;background:#080b14;color:#eef1f8}
 #vo-phim{position:fixed;right:64px;bottom:8px;z-index:30}
+body:not(.dev) #vo-tin,body:not(.dev) #vo-phim{display:none}
 #vo-phim button{min-height:28px;padding:2px 8px;font-size:13px;opacity:.75}
 `);
 document.head.append(kieu);

@@ -3,6 +3,7 @@
 //   { loai, man, mo }   man là module màn, mo là mô hình thuần
 // hanhDong(ctx, ui, viec) là mọi thao tác bấm được, test gọi thẳng không cần DOM.
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
+import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { coGiaoDien, giamChuyenDong, nhanVat, datCaiDat } from '../data/cai-dat.mjs';
@@ -54,6 +55,7 @@ function moMoDau(ctx, ui, viec) {
     luu: tinh.loai,
     ghiChu: tinh.loai === 'co' ? `Lần lưu: Ngày ${tinh.day}, ${TEN_PHA[tinh.phase]}` : tinh.loai === 'hong' ? tinh.lyDo : 'Chương 1, chơi một mình',
     canhBao: tinh.where === 'trip' ? `Chuyến đang dở. Chơi tiếp sẽ về trạm, mất đồ của chuyến này và tính là đã dùng pha ${TEN_PHA[tinh.phase]}` : null,
+    dev: laDev(),
     lyDoMoi: ctx.c1 ? null : 'Chưa đọc được bộ số chương 1',
     hoi: !!ui.hoiGhiDe,
   };

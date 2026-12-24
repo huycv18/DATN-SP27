@@ -146,3 +146,16 @@ test('mọi biến --ui-* dùng trong CSS đều có khai báo (thiếu thì tr�
   const moCoi = [...KIEU.matchAll(/var\((--ui-[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((v) => !co.has(v));
   assert.deepEqual([...new Set(moCoi)], []);
 });
+
+test('chế độ thử: mặc định tắt, ?dev=1 thì bật, đổi bằng phím thì nhớ trên máy', async () => {
+  const { napDev, laDev, doiDev } = await import('../src/data/dev.mjs');
+  const kho = new Map();
+  const luu = { getItem: (k) => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) };
+  assert.equal(napDev('', luu), false);
+  assert.equal(napDev('?dev=1', luu), true);
+  assert.equal(napDev('', luu), false, 'địa chỉ chỉ có tác dụng lần đó');
+  assert.equal(doiDev(), true);
+  assert.equal(napDev('', luu), true);
+  assert.equal(napDev('?dev=0', luu), false);
+  assert.equal(laDev(), false);
+});

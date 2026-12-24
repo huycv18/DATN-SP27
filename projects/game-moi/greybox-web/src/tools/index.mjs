@@ -4,6 +4,7 @@
 import { napCaiDat, coGiaoDien } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
+import { laDev } from '../data/dev.mjs';
 import { taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
@@ -294,11 +295,13 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     },
   };
 
+  const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
   cua.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && e.code !== 'F8' && e.code !== 'Escape') return;
     const lop = trang.chonLop && /^(Digit|Numpad)([0234])$/.exec(e.code);
     if (lop) { const l = `L${lop[2]}`; ctx.debug.layers[l] = !ctx.debug.layers[l]; nhac(`Lớp ${l}: ${ctx.debug.layers[l] ? 'bật' : 'tắt'}`); bang.ve(); return; }
+    if (CHI_DEV.test(e.code) && !laDev()) return;
     const lam = PHIM[e.code];
     if (!lam) return;
     // Trên các màn con thì Tab đi giữa các nút (GIAO-DIEN.md).
@@ -325,6 +328,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   ctx.events.on('oxygen:warning', () => { trang.lucCham = giay(); });
   ctx.events.on('game:changed', () => viec.ve());
+  ctx.events.on('dev:changed', () => { if (!laDev()) bang.bat(false); viec.ve(); });
   ctx.events.on('trade:end', () => {
     if (!ctx.game?.lastTrade) return;
     Object.assign(trang, { xemBaoCao: true, menu: null, tamDung: false, hoiBo: false });

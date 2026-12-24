@@ -14,6 +14,9 @@ import { xoayBanDo, vatTrenBanDo, moHinhRia, bienSuong, doNhay } from '../src/to
 import { gocManHinh } from '../src/metrics/index.mjs';
 import { createCamera, createProjection } from '../src/core/camera.mjs';
 
+import { napDev } from '../src/data/dev.mjs';
+napDev('?dev=1'); // công cụ thử chỉ hiện ở chế độ thử
+
 const data = docJson('../ban-giao/greybox-web/greybox-map.json');
 const C1 = await napC1();
 

@@ -1,0 +1,64 @@
+// Không gian không đứng im (Lead 2026-12-24): bụi trôi rất chậm, sao gần dời nhẹ, vòi đẩy xì giữ thăng bằng khi đứng yên.
+// Chỉ là hình, tính từ giờ vẽ. Bật giảm chuyển động thì bụi đứng yên và không xì.
+import { createRng, hashSeed } from '../core/rng.mjs';
+
+const O = 7; // u, mỗi ô một hạt bụi
+export const SAO_TROI = 2.5; // px mỗi giây
+
+/** Lần xì đang diễn ra: { t: 0 đến 1, goc } hoặc null. Cứ 3 giây một lần, xê dịch để cách nhau 2 đến 4 giây, mỗi lần 0,4 giây. */
+export function xiCua(time) {
+  const k = Math.floor(time / 3);
+  const r = createRng(hashSeed(0, `xi:${k}`));
+  const dau = k * 3 + r() * 1 + 0.5;
+  const t = (time - dau) / 0.4;
+  return t >= 0 && t <= 1 ? { t, goc: r() * Math.PI * 2 } : null;
+}
+
+export function createTroi({ calm }) {
+  const nho = new Map();
+  const hat = (i, j) => {
+    const key = `${i},${j}`;
+    let h = nho.get(key);
+    if (!h) {
+      const r = createRng(hashSeed(0, `bui-troi:${key}`));
+      nho.set(key, h = { x: (i + r()) * O, z: (j + r()) * O, h: r.range(-0.6, 1.2), r: r.range(1.2, 2.4), p: r() * 6.3, v: r.range(0.08, 0.2) });
+    }
+    return h;
+  };
+  return {
+    bui(g, cam, time, W, H, color) {
+      const goc = [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => cam.toWorld(x, y));
+      const t = calm() ? 0 : time;
+      const k = cam.scale();
+      g.fillStyle = color;
+      for (let i = Math.floor(Math.min(...goc.map((p) => p.x)) / O); i <= Math.max(...goc.map((p) => p.x)) / O; i++) {
+        for (let j = Math.floor(Math.min(...goc.map((p) => p.z)) / O); j <= Math.max(...goc.map((p) => p.z)) / O; j++) {
+          const h = hat(i, j);
+          const p = cam.toScreen(h.x + Math.sin(t * h.v + h.p) * 1.5, h.z + Math.cos(t * h.v * 0.8 + h.p) * 1.5, h.h);
+          if (p.x < -4 || p.y < -4 || p.x > W + 4 || p.y > H + 4) continue;
+          g.globalAlpha = 0.28 + 0.14 * Math.sin(t * 0.6 + h.p);
+          g.beginPath();
+          g.arc(p.x, p.y, Math.max(1, h.r * k), 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+      g.globalAlpha = 1;
+    },
+    xi(g, cam, pl, time, color) {
+      if (calm() || pl.dashing || pl.hold || Math.hypot(pl.vx ?? 0, pl.vz ?? 0) > 0.6) return;
+      const x = xiCua(time);
+      if (!x) return;
+      const k = cam.scale() * 108;
+      const o = cam.toScreen(pl.x, pl.z, 0.55);
+      g.fillStyle = color;
+      for (let n = 0; n < 4; n++) {
+        const xa = (0.22 + x.t * (0.18 + n * 0.09)) * k;
+        g.globalAlpha = 0.5 * (1 - x.t) * (1 - n * 0.18);
+        g.beginPath();
+        g.arc(o.x + Math.cos(x.goc) * xa, o.y + Math.sin(x.goc) * xa * 0.7, (0.025 + x.t * 0.03 * (n + 1)) * k, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    },
+  };
+}

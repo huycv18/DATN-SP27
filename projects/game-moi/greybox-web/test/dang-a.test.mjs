@@ -6,7 +6,7 @@ import { veVien } from '../src/map/ria.mjs';
 import { penetration } from '../src/player/collision.mjs';
 import { denNgach } from '../src/render/ngach.mjs';
 
-const data = () => ({ ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') });
+const data = () => ({ ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json'), MapNames: docJson('../ban-giao/art/map-dang-a-ten.json') });
 const modules = await loadModules(['params', 'map', 'hazard', 'player', 'metrics']);
 const the = async () => (await createWorld(data(), { seed: 1, modules }));
 const phim = (them = {}) => ({ moveX: 0, moveZ: 0, brake: false, dash: false, interact: false, interactHeld: false, recallHeld: false, useOxygenHeld: false, ...them });

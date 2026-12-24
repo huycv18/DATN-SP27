@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 15,
-  "LayoutHash": "dfcba4ff",
+  "LayoutVersion": 16,
+  "LayoutHash": "7da17905",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -1391,7 +1391,7 @@
       "CalmWidth": 4,
       "PushMode": "Flow",
       "PushSpeed": 18,
-      "RampTime": 0.5,
+      "RampTime": 0.3,
       "TargetDepth": 8,
       "ReleaseDepth": 6,
       "ReleaseDeceleration": 72,

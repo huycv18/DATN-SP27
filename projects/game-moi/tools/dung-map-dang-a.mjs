@@ -133,8 +133,7 @@ function coNgach(vien, lo, m, sau) {
   return { Center: [tron(x), tron(z)], Width: tron(rong), Plugs: bit };
 }
 
-export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-a.json'), T = doc('ban-giao/art/map-dang-a-ten.json')) {
-  const ten = (v) => { const t = T.find((o) => o.ten === v); if (!t) throw new Error(`map-dang-a-ten.json thiếu tên ${v}`); return { NameEn: t.ten_en, Note: t.mo_ta }; };
+export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-a.json')) {
   const vien = D.vien.ngoai.map((p) => [...p]);
   const tay = vien.findIndex((p) => p[0] === 0 && p[1] === D.moc.recovery_corridor.y[1] - 2);
   if (tay < 0) throw new Error('Viền không có đỉnh (0, 70) ở mép Recovery Corridor');
@@ -170,7 +169,7 @@ export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-
     Note: 'Sinh bằng tools/dung-map-dang-a.mjs, đừng sửa tay. Hình dáng LOCKED (Lead 2026-12-24), mọi số PROPOSED. Trục như greybox-map.json: [x, z].',
     Outline: vien, Holes: D.vien.lo,
     DepthAreas: Object.fromEntries(Object.entries(D.ranh_khu.vien_khu).map(([k, v]) => [KHU[k], v])),
-    Areas: D.vung.map((v) => ({ Name: v.ten, ...ten(v.ten), DepthTag: KHU[v.khu], LabelPosition: v.nhan })),
+    Areas: D.vung.map((v) => ({ Name: v.ten, DepthTag: KHU[v.khu], LabelPosition: v.nhan })),
     Corridor: { Min: [-HANH_LANG, D.moc.recovery_corridor.y[0]], Max: [0, D.moc.recovery_corridor.y[1]] },
     Grid: { Columns: L.cot, Rows: L.hang, OriginZ: L.y0, Cells: L.o.map((o) => ({ GridPosition: o.o, DepthTag: o.khu, Kind: o.loai, Pocket: o.ngach ?? null, ...(o.loai === 'tay' && { Points: o.mau }) })) },
     // Chỗ luôn để trống: hai đường bay chính và bốn hẻm.
@@ -178,7 +177,7 @@ export function dung(D = doc('ban-giao/art/map-dang-a.json'), L = doc('sim/dang-
     ClearZones: [{ Min: [D.moc.loi_vao_cinder.long_thoang.x[0], D.moc.loi_vao_cinder.long_thoang.y[0]], Max: [D.moc.loi_vao_cinder.long_thoang.x[1], D.moc.loi_vao_cinder.long_thoang.y[1]] }],
     Clusters: D.cum_moc.map((c) => ({ ClusterID: c.ma, Origin: c.o_luoi.slice(0, 2) })),
     Pockets: D.ngach.map((n) => ({
-      PocketID: `NG-${n.so}`, Name: n.ten, ...ten(n.ten), DepthTag: KHU[n.khu], Reward: n.thuong,
+      PocketID: `NG-${n.so}`, Name: n.ten, DepthTag: KHU[n.khu], Reward: n.thuong,
       // Direction: hướng bay vào. Ngách thường có một miệng, Bụng Tàu có hai.
       Mouths: (n.phong ? n.mieng.slice(0, 1) : n.mieng).map((m, i) => {
         const den = n.phong ? n.mieng[1] ?? n.phong[0] : n.mieng[1 - i];

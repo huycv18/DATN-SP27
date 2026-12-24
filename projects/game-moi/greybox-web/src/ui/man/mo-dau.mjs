@@ -22,12 +22,12 @@ export function dung(mo, lam = {}) {
   const nuts = [
     co && laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep, khoa: 'tiep' })),
     moi,
-    nut({ chu: 'Bay thử', lam: lam.bayThu }),
+    mo.dev && nut({ chu: 'Bay thử', lam: lam.bayThu }),
     nut({ chu: 'Cài đặt', lam: lam.caiDat }),
   ];
   const e = man({
     ten: logo(),
-    than: [panel({ rong: 560, ten: mo.ghiChu, con: [mo.canhBao && el('div', 'ui-ly-do', mo.canhBao), ...nuts, el('div', 'ui-phu', 'Bay thử là bản đo đường bay: không kho, không lưu')] })],
+    than: [panel({ rong: 560, ten: mo.ghiChu, con: [mo.canhBao && el('div', 'ui-ly-do', mo.canhBao), ...nuts, mo.dev && el('div', 'ui-phu', 'Bay thử là bản đo đường bay: không kho, không lưu')] })],
     chan: [{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }],
   });
   if (mo.hoi) {

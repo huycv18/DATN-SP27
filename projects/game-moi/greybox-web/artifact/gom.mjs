@@ -41,6 +41,7 @@ const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/
 for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
+  if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
   if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
   // Artifact không cho đọc ?..., vo.mjs đặt sẵn NOVENT_DIA_CHI.
   chu = chu.replace(/(?:cua\.)?\blocation\??\.search(?: \?\? '')?/g, 'globalThis.NOVENT_DIA_CHI');
@@ -54,6 +55,8 @@ ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, doc(GAME, `ban-giao/greybox-web/${t}.json`));
 for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-1/${b}.csv`));
+
+ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json'));
 
 // Hình: chỉ file có trong bảng, thêm logo
 const bangAnh = doc(WEB, 'anh/bang-anh.json');

@@ -8,9 +8,11 @@ import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
+import { doiDev, laDev, napDev } from './data/dev.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
 const SHAPE_URL = '../ban-giao/greybox-web/map-dang-a.json';
+const NAMES_URL = '../ban-giao/art/map-dang-a-ten.json';
 const IMAGE_WAIT_MS = 3000;
 
 const banner = (text) => {
@@ -28,7 +30,8 @@ async function getJson(url) {
 async function main() {
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('man');
-  const [data, shape] = await Promise.all([getJson(DATA_URL), getJson(SHAPE_URL)]);
+  const [data, shape, names] = await Promise.all([getJson(DATA_URL), getJson(SHAPE_URL), getJson(NAMES_URL).catch(() => [])]);
+  data.MapNames = names; // chỉ là chữ trên bản đồ, thiếu thì hiện tên trong tài liệu
   data.MapShape = shape; // hình dáng Vành đai ngoài, map.md 2.14
   // Máy chủ cho biết phần nào đã có, để không gọi file chưa viết.
   const have = await getJson('modules.json').catch(() => [...MODULE_ORDER]);
@@ -86,11 +89,23 @@ async function main() {
     datCaiDat({ nhanVat: NHAN_VAT[(i + 1) % NHAN_VAT.length][0] });
   });
 
+  // Chế độ thử: Ctrl + Alt + D bật tắt. Người chơi thường không thấy công cụ nào.
+  const hienDev = () => document.body.classList.toggle('dev', laDev());
+  napDev(location.search, storage);
+  hienDev();
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyD' || !e.ctrlKey || !e.altKey || e.repeat) return;
+    e.preventDefault();
+    doiDev();
+    hienDev();
+    ctx.events.emit('dev:changed', {});
+  });
+
   // F9: khối, ảnh có viền, ảnh không viền, ảnh kèm viền va chạm.
   ctx.render.imageMode = 'anh';
   let modeShownUntil = 0;
   window.addEventListener('keydown', (e) => {
-    if (e.code !== 'F9') return;
+    if (e.code !== 'F9' || !laDev()) return;
     e.preventDefault();
     if (e.repeat) return;
     ctx.render.imageMode = IMAGE_MODES[(IMAGE_MODES.indexOf(ctx.render.imageMode) + 1) % IMAGE_MODES.length];

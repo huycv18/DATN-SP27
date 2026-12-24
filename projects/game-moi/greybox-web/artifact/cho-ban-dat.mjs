@@ -14,6 +14,8 @@ while (Date.now() - t0 < HAN) {
   if (m !== daThu && Date.now() - m > 8e3) {
     daThu = m; fs.rmSync(ra, { recursive: true, force: true }); fs.mkdirSync(path.join(ra, 'ban-giao'), { recursive: true });
     for (const n of ['greybox-web', 'tools', 'config', 'strings', 'gdd/he-thong', 'ban-giao/greybox-web']) fs.cpSync(path.join(goc, n), path.join(ra, n), { recursive: true });
+    fs.mkdirSync(path.join(ra, 'ban-giao/art'), { recursive: true });
+    fs.copyFileSync(path.join(goc, 'ban-giao/art/map-dang-a-ten.json'), path.join(ra, 'ban-giao/art/map-dang-a-ten.json')); // chữ trên bản đồ
     if (moi() === m) {
       const r = spawnSync(process.execPath, ['greybox-web/test/chay.mjs'], { cwd: ra, encoding: 'utf8', env: process.env });
       cuoi = r.stdout.trim().split('\n').at(-1);

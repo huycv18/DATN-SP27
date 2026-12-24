@@ -21,6 +21,7 @@ import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createNgach } from './ngach.mjs';
+import { createTroi, SAO_TROI } from './troi.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
@@ -118,6 +119,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
+  const troi = createTroi({ calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
   const sights = createSights({ makeCanvas, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
@@ -244,12 +246,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.globalAlpha = 1;
   };
 
-  function sky(cam) {
+  function sky(cam, time) {
     g.fillStyle = MAU.sky;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     if (isCinder(ctx.map)) return;
     const f = param(ctx, 'LayerVisualProfile.Sky.Parallax', 0.05);
-    const ox = P.X(cam.x, cam.z) * f;
+    const ox = P.X(cam.x, cam.z) * f + (giamChuyenDong() ? 0 : time * SAO_TROI);
     const oy = P.Y(cam.x, cam.z) * f;
     const W = SCREEN_W * 1.6;
     const H = SCREEN_H * 1.6;
@@ -316,6 +318,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
+    if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1 })) return;
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
@@ -658,7 +661,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       P = cam.proj();
       // Giờ giao thương: cảnh cảng thay cảnh ngoài trạm, chữ HUD vẫn là các lớp đè.
       if (ctx.game?.where === 'port' && ctx.trade?.layout) {
-        sky(cam);
+        sky(cam, time);
         drawPort(g, cam, ctx, time);
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
@@ -666,7 +669,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       const c = mapCache();
       followAngle(c, cam.dragging);
-      sky(cam);
+      sky(cam, time);
 
       const k = cam.scale();
       const offX = P.X(cam.x, cam.z);
@@ -707,6 +710,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
+      if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       for (const h of hazards) {
         const kind = hazardKind(h);
