@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
-import { VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
+import { CO, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
@@ -37,7 +37,7 @@ function tranhNen(g) {
   if (nen?.khoa === khoa) return nen.canvas;
   const [hong, daSua] = [anhMan('tram:hong'), anhMan('tram:da-sua')];
   if (!hong || !daSua) return null; // chưa tải xong
-  const c = Object.assign(document.createElement('canvas'), { width: SCREEN_W, height: SCREEN_H });
+  const c = Object.assign(document.createElement('canvas'), { width: CO[0], height: CO[1] });
   const v = c.getContext('2d');
   v.drawImage(hong, 0, 0);
   for (const [id, { kh }] of Object.entries(PHONG)) {
@@ -119,7 +119,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false } = {}
   g.fillStyle = MAU.nenTram;
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
   const nenTram = tranhNen(ctx.game);
-  if (nenTram) g.drawImage(nenTram, goc.x, goc.y, SCREEN_W * s, SCREEN_H * s);
+  if (nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];

@@ -36,7 +36,7 @@ function docXam(ten) {
 // Ô đi được khi cả O x O px đều trắng. Chỉ giữ mảng liền lớn nhất, bỏ các chấm rời.
 function taoLuoi(ten) {
   const { w, h, px } = docXam(ten);
-  const [nx, ny] = [w / O, h / O];
+  const [nx, ny] = [Math.ceil(w / O), Math.ceil(h / O)];
   const o = new Uint8Array(nx * ny).fill(1);
   for (let i = 0; i < px.length; i++) if (px[i] < 128) o[Math.floor(Math.floor(i / w) / O) * nx + Math.floor((i % w) / O)] = 0;
   const mang = new Int32Array(nx * ny);
@@ -67,11 +67,13 @@ function nen({ nx, ny, o }) {
 
 const [hong, daSua] = ['tram-san-hong.png', 'tram-san-da-sua.png'].map(taoLuoi);
 const khoang = json('khoang.json').khoang;
-const manh = json('tram-che.json').manh;
+const { manh, co, goc = [co[0] / 2, co[1] / 2] } = json('tram-che.json');
 const dong = (ds) => `[\n${ds.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n]`;
 writeFileSync(new URL('./du-lieu.mjs', import.meta.url), `// Sinh bằng sinh-du-lieu.mjs từ anh/ui/tranh/, đừng sửa tay.
 export const O = ${O}; // px tranh mỗi ô
 export const [NX, NY] = [${hong.nx}, ${hong.ny}];
+export const CO = [${co}]; // cỡ tranh, px
+export const GOC = [${goc}]; // điểm trên tranh là gốc tọa độ của trạm, lấy ở "goc" trong tram-che.json, không khai thì giữa tranh
 // Mỗi dòng: [y, x đầu, x cuối, ...] tính bằng ô.
 export const SAN_HONG = ${JSON.stringify(nen(hong))};
 export const SAN_DA_SUA = ${JSON.stringify(nen(daSua))};

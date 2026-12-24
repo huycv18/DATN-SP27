@@ -1,33 +1,36 @@
 // Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3).
-// Trạm có mặt phẳng XZ riêng, gốc ở giữa tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
+// Trạm có mặt phẳng XZ riêng, gốc ở điểm GOC của tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { O, NX, NY, SAN_HONG, SAN_DA_SUA, VONG } from './du-lieu.mjs';
+import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG } from './du-lieu.mjs';
 
 export const PX_U_TRANH = 55;
-export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung thấy vừa hết tranh
+export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung mà 1 px tranh bằng 1 px màn
 const TAM = 83 / PX_U_TRANH; // u, đứng cách chỗ E chừng này (83 px tranh, U1.3) thì hiện lời nhắc
 const CHUA_HUD = 100; // px màn: khung được lên quá mép trên của tranh chừng này, để phòng trên cùng không nằm dưới HUD
 const tranh = createCamera({ size: CO_TRANH });
-export const sangTranh = (p) => tranh.toScreen(p.x, p.z);
-export const tuTranh = (x, y) => tranh.toWorld(x, y);
+const [LX, LY] = [GOC[0] - SCREEN_W / 2, GOC[1] - SCREEN_H / 2];
+export const sangTranh = (p) => { const s = tranh.toScreen(p.x, p.z); return { x: s.x + LX, y: s.y + LY }; };
+export const tuTranh = (x, y) => tranh.toWorld(x - LX, y - LY);
+// U1.3 ghi điểm theo tranh 1920 x 1080 có gốc ở giữa. Tranh nới mép thì điểm dời theo gốc.
+const diem = (x, y) => [x + LX, y + LY];
 
 // Khóa là mã phòng của moPhong. e: chỗ E, bang: chỗ bảng tên, px tranh, theo U1.3.
 export const PHONG = {
-  ngu: { kh: 'KH01', e: [335, 450], bang: [346, 262], chu: 'Ngủ' },
-  KH05: { kh: 'KH05', e: [485, 270], bang: [540, 132], chu: 'Chế đồ', sua: 'Sửa Xưởng' },
-  cuakhi: { kh: 'KH02', e: [1020, 260], bang: [985, 156], chu: 'Chuẩn bị ra ngoài' },
-  kho: { kh: 'KH03', e: [1180, 390], bang: [1135, 276], chu: 'Mở Kho' },
-  KH06: { kh: 'KH06', e: [1200, 665], bang: [1165, 610], chu: 'Mua hàng', sua: 'Sửa Liên lạc' },
-  KH04: { kh: 'KH04', e: [965, 870], bang: [955, 700], sua: 'Sửa Khoang neo' },
-  ENG1: { kh: 'KH13', e: [450, 830], bang: [455, 664], sua: 'Sửa Động cơ' },
-  KH07: { kh: 'KH07', e: [1190, 555], bang: [1540, 390], chu: 'Vào cảng', sua: 'Sửa Cảng' },
+  ngu: { kh: 'KH01', e: diem(335, 450), bang: diem(346, 262), chu: 'Ngủ' },
+  KH05: { kh: 'KH05', e: diem(485, 270), bang: diem(540, 132), chu: 'Chế đồ', sua: 'Sửa Xưởng' },
+  cuakhi: { kh: 'KH02', e: diem(1020, 260), bang: diem(985, 156), chu: 'Chuẩn bị ra ngoài' },
+  kho: { kh: 'KH03', e: diem(1180, 390), bang: diem(1135, 276), chu: 'Mở Kho' },
+  KH06: { kh: 'KH06', e: diem(1200, 665), bang: diem(1165, 610), chu: 'Mua hàng', sua: 'Sửa Liên lạc' },
+  KH04: { kh: 'KH04', e: diem(965, 870), bang: diem(955, 700), sua: 'Sửa Khoang neo' },
+  ENG1: { kh: 'KH13', e: diem(450, 830), bang: diem(455, 664), sua: 'Sửa Động cơ' },
+  KH07: { kh: 'KH07', e: diem(1190, 555), bang: diem(1540, 390), chu: 'Vào cảng', sua: 'Sửa Cảng' },
 };
 // Chỗ đứng là PROPOSED, GDD chỉ ghi tên phòng.
 export const NPC = {
-  'NPC-INGRID': { moc: 'C1.4', cho: [600, 318] },
-  'NPC-LINH': { moc: 'C1.6', cho: [1207, 738] },
+  'NPC-INGRID': { moc: 'C1.4', cho: diem(600, 318) },
+  'NPC-LINH': { moc: 'C1.6', cho: diem(1207, 738) },
 };
 const MA = Object.keys(PHONG);
 
@@ -131,11 +134,11 @@ const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, duo
 function keoKhung(t, ctx) {
   const { cam } = t;
   cam.size = param(ctx, 'Camera.Size', 5.7);
-  // Tâm khung không ra xa hơn mép tranh, trừ phần chừa cho HUD ở trên. Tranh nhỏ hơn màn thì đứng giữa.
-  const nua = (co) => Math.max(0, (co / 2) * (1 - cam.size / CO_TRANH));
+  // Khung không ra ngoài mép tranh, trừ phần chừa cho HUD ở trên. Tranh nhỏ hơn màn thì đứng giữa.
   const p = sangTranh(cam);
-  const giu = (v, co, them = 0) => Math.max(co / 2 - nua(co) - them, Math.min(co / 2 + nua(co), v));
-  Object.assign(cam, tuTranh(giu(p.x, SCREEN_W), giu(p.y, SCREEN_H, (CHUA_HUD * cam.size) / CO_TRANH)));
+  const k = cam.size / CO_TRANH; // px tranh cho 1 px màn
+  const giu = (v, co, man, them = 0) => (co <= man * k ? co / 2 : Math.max((man / 2) * k - them, Math.min(co - (man / 2) * k, v)));
+  Object.assign(cam, tuTranh(giu(p.x, CO[0], SCREEN_W), giu(p.y, CO[1], SCREEN_H, CHUA_HUD * k)));
 }
 
 function vaoTram(ctx, st) {

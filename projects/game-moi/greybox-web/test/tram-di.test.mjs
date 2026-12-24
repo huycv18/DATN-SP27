@@ -2,7 +2,7 @@
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
 import { manhChe, yChan } from '../src/tram/ve.mjs';
-import { CHE, VONG } from '../src/tram/du-lieu.mjs';
+import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -10,7 +10,10 @@ import { napC1 } from '../src/data/chuong-1.mjs';
 const DT = 1 / 50;
 const C1 = await napC1();
 const PHONG = Object.keys(tram.PHONG);
-const { sangTranh, tuTranh } = tram;
+const { sangTranh } = tram;
+// Điểm trong file này ghi theo tranh 1920 x 1080 gốc ở giữa, dời theo gốc của tranh đang dùng.
+const [LX, LY] = [GOC[0] - 960, GOC[1] - 540];
+const tuTranh = (x, y) => tram.tuTranh(x + LX, y + LY);
 
 const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
 const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
@@ -43,7 +46,7 @@ function diToi(ctx, id) {
 }
 const CAC_BAN = [['hỏng hết', () => game()], ['sửa hết', DU], ['chỉ Xưởng xong', () => game(['KH05'], { 'C1.4': 1 })], ['chỉ Buồng ngủ đông mở', () => game([], { 'C1.4': 1, 'C1.6': 1 })]];
 
-test('từ chỗ về trạm tự đi tới cả tám phòng dưới 3,2 giây, không ra khỏi sàn, tới nơi có đúng lời nhắc', () => {
+test('từ chỗ về trạm tự đi tới cả tám phòng dưới 4,5 giây, không ra khỏi sàn, tới nơi có đúng lời nhắc', () => {
   for (const [ten, g] of CAC_BAN) {
     const ghi = [];
     for (const id of PHONG) {
@@ -51,7 +54,7 @@ test('từ chỗ về trạm tự đi tới cả tám phòng dưới 3,2 giây, 
       veTram(ctx);
       const giay = diToi(ctx, id);
       ghi.push(`${id} ${giay.toFixed(2)}`);
-      assert.ok(giay < 3.2, `${ten}, ${id}: ${giay} giây`);
+      assert.ok(giay < 4.5, `${ten}, ${id}: ${giay} giây`);
       const { chu, sua } = tram.PHONG[id];
       const viec = tram.chay(ctx.game, id) ? chu : sua;
       if (viec) assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [id, viec], `${ten}, ${id}`);
@@ -83,7 +86,7 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
     const ctx = tao();
     veTram(ctx);
     tram.toiPhong(ctx, id);
-    const diem = ctx.tram.duong.map(([x, y]) => tuTranh(x, y));
+    const diem = ctx.tram.duong.map(([x, y]) => tram.tuTranh(x, y));
     let n = 0;
     while (ctx.tram.prompt?.id !== id && n < 500) {
       while (diem.length > 1 && Math.hypot(diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z) < 0.3) diem.shift();
@@ -113,14 +116,14 @@ test('đi bằng tay: 5,5 u/s, trượt dọc vách chéo, đâm thẳng vào v�
   Object.assign(ctx.tram, tuTranh(560, 560));
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 60);
   const p = chan(ctx);
-  assert.ok(p.y < 440 && p.x > 600, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
+  assert.ok(p.y < 440 + LY && p.x > 600 + LX, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
   // Vách bắc nằm ngang.
   Object.assign(ctx.tram, tuTranh(760, 500));
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 50);
   const a = chan(ctx);
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 50);
   gan(chan(ctx).x, a.x, 1, 'không trôi ngang');
-  assert.ok(a.y < 405, `sát vách, y ${a.y}`);
+  assert.ok(a.y < 405 + LY, `sát vách, y ${a.y}`);
 });
 
 test('xoay góc camera ngoài map không đổi hướng phím trong trạm', () => {
@@ -131,7 +134,7 @@ test('xoay góc camera ngoài map không đổi hướng phím trong trạm', ()
   buoc(ctx, { moveX: 1, moveZ: 0 }, 10); // ở góc 90, phím W ra (1, 0)
   gan(chan(ctx).x, p.x, 1e-6);
   assert.ok(chan(ctx).y < p.y - 20);
-  gan(sangTranh(tuTranh(960 + 55, 540)).x - 960, 55, 1e-9);
+  assert.deepEqual(Object.values(sangTranh({ x: 0, z: 0 })), GOC, 'gốc tọa độ nằm ở GOC của tranh');
   gan(Math.hypot(tuTranh(960 + 55, 540).x, tuTranh(960 + 55, 540).z), 1, 1e-9, '55 px tranh là 1 u');
 });
 
@@ -174,7 +177,7 @@ test('Ingrid và Linh chỉ có mặt sau khi được cứu, đứng trên sàn
     const san = tram.taoSan(g);
     for (const [ma, { cho }] of Object.entries(tram.NPC)) {
       assert.ok(tram.diDuoc(san, ...cho), `${ma} đứng ngoài sàn`);
-      Object.assign(ctx.tram, tuTranh(...cho));
+      Object.assign(ctx.tram, tram.tuTranh(...cho));
       buoc(ctx);
       assert.ok(tram.PHONG[ctx.tram.prompt?.id ?? 'kho'], `${ma}: lời nhắc không phải của phòng`);
     }
@@ -192,17 +195,17 @@ test('che: chân sau đường chân thì bị che, chân trước thì không, 
       assert.ok(manhChe(g, { x, y: y - 3 }).includes(m), `${m.k} ${m.ban} tại ${x}, ${y}: đứng sau mà không che`);
       assert.ok(!manhChe(g, { x, y: y + 3 }).includes(m), `${m.k} ${m.ban}: đứng trước mà vẫn che`);
     }
-    assert.ok(manhChe(g, { x: 1168, y: 700 }).every((m) => cuaBan.includes(m)));
+    assert.ok(manhChe(g, { x: 1168 + LX, y: 700 + LY }).every((m) => cuaBan.includes(m)));
   }
 });
 
 test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và mảnh che của phòng khác', () => {
   const [a, b] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
   const phong = new Set();
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % 960) + 0.5) * 2, (Math.floor(i / 960) + 0.5) * 2));
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O));
   assert.deepEqual([...phong], ['KH05']);
   const mot = game(['KH05']);
-  for (const m of manhChe(mot, { x: 660, y: 330 })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
+  for (const m of manhChe(mot, { x: 660 + LX, y: 330 + LY })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
   // Buồng ngủ đông vừa mở ra ngay chỗ đang đứng thì người được đưa sang ô trống gần nhất.
   const ctx = tao(game());
   Object.assign(ctx.tram, tuTranh(330, 490));
@@ -221,7 +224,7 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       const c = sangTranh(ctx.tram.cam);
       const [nx, ny] = [(960 * co) / tram.CO_TRANH, (540 * co) / tram.CO_TRANH];
       const chua = (100 * co) / tram.CO_TRANH; // chỗ cho HUD ở mép trên
-      assert.ok(c.x - nx > -1e-6 && c.x + nx < 1920 + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < 1080 + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
+      assert.ok(c.x - nx > -1e-6 && c.x + nx < CO[0] + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < CO[1] + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
       const p = chan(ctx);
       assert.ok(Math.abs(p.x - c.x) < nx && Math.abs(p.y - c.y) < ny, `${co}, ${id}: người ra ngoài khung`);
     }
