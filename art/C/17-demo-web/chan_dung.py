@@ -1,7 +1,7 @@
 """ART-53 D3: chân dung bốn người cho khung thoại, tách từ ảnh biểu cảm đã duyệt của Concept Art v2. Chỉ đọc concept, không chỉnh mặt.
-python -B -X utf8 chan_dung.py      -> greybox-web/anh/tam-concept/chan-dung/*.webp, khai-bao-chan-dung.json và to-kiem-chan-dung.png
-Có bản mới cùng tên file, cùng cách xếp ô thì chỉ cần chạy lại, rồi soi mắt và răng trên tờ kiểm: vùng GIU đo theo mặt hiện tại. Script và màu của hai thư mục nguồn được gọi thẳng, không chép."""
-import contextlib, io, json, os, sys, zlib
+python -B -X utf8 chan_dung.py [viet|niamh|ingrid|linh]   (không ghi tên thì xuất cả) -> greybox-web/anh/tam-concept/chan-dung/*.webp, khai-bao-chan-dung.json và to-kiem-chan-dung.png
+Ảnh nguồn đổi thì đo lại MAT, rồi soi mắt và răng trên tờ kiểm. Script và màu của hai thư mục nguồn được gọi thẳng, không chép."""
+import io, json, os, subprocess, sys, time, zlib
 from importlib.util import find_spec
 from pathlib import Path
 from types import ModuleType
@@ -16,91 +16,89 @@ TEN["niamh"] = TEN["viet"]
 sys.path.insert(0, str(V2 / "nguoi")); os.chdir(V2 / "nguoi")
 import ghep_bieu_cam as G, ghep_xoay as GX
 
-def ingrid_linh(ai):
-    """Gọi chính hàm dựng tờ đã duyệt, bắt từng ô đã tách nền trước khi dán lên tờ. Khóa lệnh ghi file để không đụng thư mục nguồn."""
-    o, luu, tranh, bang = [], Image.Image.save, G.o_tranh, dict(G.NGUOI)
-    try:
-        Image.Image.save = lambda *a, **k: None; G.o_tranh = lambda to, d, c, x, y, t: o.append(c)
-        if ai in G.NGUOI: v = list(G.NGUOI[ai]); v[2] = (CO, CO); G.NGUOI[ai] = tuple(v)      # tờ duyệt thu còn 434 px, ở đây lấy gần cỡ gốc 500
-        with contextlib.redirect_stdout(io.StringIO()): os.chdir(V2 / "nguoi"); G.ingrid() if ai == "ingrid" else G.nguoi(ai)
-    finally: Image.Image.save, G.o_tranh = luu, tranh; G.NGUOI.update(bang)
-    return o
-
-def viet_niamh(ai):
-    """Ô cắt và cách kéo màu như nhan-vat/ghep_bieu_cam.py. File đó vẽ ngay khi nạp nên không gọi thẳng được."""
-    for m in ("ghep_xoay", "ghep_to", "hang_xoay"): sys.modules.pop(m, None)
+# Ingrid, Linh bản chốt v6, Niamh bộ tóc xõa, Việt cắt rộng cho đủ búi tóc và hai vai (ART-61). Mỗi mặt: (ảnh, x, y của điểm giữa hai mắt trên ảnh đó, số lần phóng). Ingrid tập trung cúi đầu nên để mắt thấp hơn 12 px cho búi tóc không chạm mép. Đo tay, ảnh nguồn đổi thì đo lại rồi ghi CRC.
+NG = "nguoi/chinh/"; TO_I, LA, LB = NG + "bieu-cam-ingrid-v6.png", NG + "gen/linh-v6-bc-a-1.png", NG + "gen/linh-v6-bc-b-1.png"; NA, NB = (f"nhan-vat/chinh/gen/niamh-mat4{l}-1.png" for l in "ab"); VA, VB = (f"nhan-vat/gen/bieu-cam-viet-{l}-1.png" for l in "ab")
+MAT = {"ingrid": ((TO_I, 522, 247, 1.45), (TO_I, 1044, 250, 1.45), (TO_I, 1569, 257, 1.45), (TO_I, 783, 753, 1.45), (TO_I, 1303, 756, 1.45)), "linh": ((LA, 376, 181, 1.2), (LA, 911, 195, 1.2), (LA, 1517, 168, 1.2), (LB, 510, 219, 1.0), (LB, 1184, 211, 1.0)), "niamh": tuple((f, 470 + 768 * (k % 2), 222 + 512 * (k // 2), 1.04) for f in (NA, NB) for k in range(4)), "viet": tuple((f, 400 + 768 * (k % 2), 146 + 512 * (k // 2), 1.15) for f in (VA, VB) for k in range(4))}
+DICH = {"ingrid": (279, 282), "linh": (320, 217), "niamh": (400, 234), "viet": (384, 214)}      # chỗ của điểm giữa hai mắt trên hình 512, giữ đúng cỡ và chỗ của đầu như bộ trước
+CRC = {TO_I: 3231372717, LA: 1378499652, LB: 1656839879, NA: 3361232427, NB: 861518149, VA: 2236367059, VB: 3813163352}
+KHE = {TO_I: ((1401, 770), (1645, 254), (867, 775)), NA: ((514, 221), (1281, 220), (1282, 733))}      # nền kẹt giữa hai lọn tóc, màu lệch hẳn nền chung nên phải chỉ chỗ
+def nap(f):
+    im = Image.open(V2 / f).convert("RGB")
+    if f not in (VA, VB): return im
+    for m in ("ghep_xoay", "ghep_to", "hang_xoay"): sys.modules.pop(m, None)      # cách kéo màu cam như nhan-vat/ghep_bieu_cam.py, file đó vẽ ngay khi nạp nên không gọi thẳng được
     if "cv2" not in sys.modules and not find_spec("cv2"): sys.modules["cv2"] = ModuleType("cv2")
     sys.path.insert(0, str(V2 / "nhan-vat")); import ghep_xoay as N
-    loc, dich = (N.cam, N.CAM) if ai == "viet" else (N.hong, N.HONG); o = []
-    for luot in "ab":
-        a = np.asarray(Image.open(V2 / f"nhan-vat/gen/bieu-cam-{ai}-{luot}-1.png").convert("RGB"), float); im = Image.fromarray(N.keo(a, loc(a), dich).round().astype("uint8"))
-        for k in range(4):
-            px, py = (14, 782)[k % 2], (16, 528)[k // 2]; c = im.crop((px, py - 12, px + 740, py + 480)); c.paste(G.MUC, (0, c.height - 3, c.width, c.height)); o.append(GX.tach(c, 9).crop((0, 0, c.width, c.height - 3)))
-    return o
+    a = np.asarray(im, float); return Image.fromarray(N.keo(a, N.cam(a), N.CAM).round().astype("uint8"))
 
-def lech(a, b):
-    """Độ dời (x, y) đưa b về khớp a, tính trên cả đầu. Sai khác được chặn trần nên mắt, miệng đổi không kéo lệch."""
-    def x(im, k): n = Image.new("RGBA", im.size, (150, 150, 160, 255)); n.alpha_composite(im); return np.asarray(n.convert("L").resize((im.width // k, im.height // k), Image.BOX), float)
-    dx = dy = 0
-    for k, r in ((8, 6), (2, 6), (1, 2)):
-        A, B = x(a, k), x(b, k); A, B = A[: A.shape[0] * 3 // 4], B[: B.shape[0] * 3 // 4]; e = 60 // k + r; l = {}
-        for v in range(round(dy / k) - r, round(dy / k) + r + 1):
-            for u in range(round(dx / k) - r, round(dx / k) + r + 1): l[u, v] = np.minimum(np.abs(np.roll(B, (v, u), (0, 1)) - A)[e:-e or None, e:-e or None], 40).mean()
-        u, v = min(l, key=l.get); dx, dy = u * k, v * k
-    return dx, dy, round(l[u, v], 1)
+def bo_vai(h):
+    """Tranh của Việt bị cắt ngang giữa bắp tay. Bo hai đầu vai và kẻ tiếp nét mực, để trên hộp thoại trắng không lộ đường cắt dọc."""
+    n = 4; m = Image.new("L", (CO * n, CO * n), 0); d = ImageDraw.Draw(m); net = Image.new("L", m.size, 0); e = ImageDraw.Draw(net); q = np.linspace(0, np.pi / 2, 40)
+    trai = [(80 - 77 * np.sin(v), 466 - 90 * np.cos(v)) for v in q[::-1]]; phai = [(448 + 61 * np.sin(v), 484 - 85 * np.cos(v)) for v in q]
+    trai, phai = ([(x * n, y * n) for x, y in p] for p in ([(3, 530)] + trai, phai + [(509, 530)])); d.polygon(trai + phai, fill=255); d.rectangle((0, 0, CO * n, 375 * n), fill=255); d.rectangle((80 * n, 300 * n, 448 * n, CO * n), fill=255)
+    for p in (trai, phai): e.line(p, fill=255, width=7 * n, joint="curve")
+    m, net = (np.asarray(v.resize((CO, CO), Image.BOX), float) / 255 for v in (m, net)); a = np.asarray(h, float).copy(); co = a[..., 3] / 255; a[..., :3] += (np.array(G.MUC) - a[..., :3]) * net[..., None]; a[..., 3] = np.minimum(co, m) * 255; return Image.fromarray(a.round().astype("uint8"), "RGBA")
 
-# chỗ có màu trắng xám thật (mắt, răng, kính, áo), bước dò khe nền không được đụng. Tọa độ trên hình 512 đã xuất
-GIU = {"viet": [[(254, 49), (350, 49), (380, 118), (417, 135), (417, 333), (254, 333)], [(64, 22), (340, 22), (350, 60), (254, 144), (64, 144)]],
-       "niamh": [[(375, 180), (476, 180), (476, 222), (472, 228), (472, 245), (460, 285), (440, 335), (425, 352), (398, 350), (396, 338), (375, 335)], [(240, 30), (480, 30), (480, 120), (240, 130)], [(282, 270), (383, 270), (380, 332), (383, 360), (404, 364), (430, 364), (512, 420), (512, 512), (120, 512), (160, 470), (262, 425), (275, 335)]],
-       "ingrid": [[(235, 130), (435, 130), (435, 262), (235, 262)], [(280, 270), (415, 270), (415, 400), (280, 400)], [(100, 476), (129, 470), (135, 445), (146, 437), (165, 437), (400, 480), (512, 512), (0, 512)]]}      # Linh vẽ trên nền chàm xám, không có khe nào sót nên không cần
+def tach_mat(ai):
+    o = []
+    for f, x, y, k in MAT[ai]:
+        X, Y = DICH[ai]; L = round(CO / k) + 40; x0, y0 = round(x - X / k) - 20, round(y - Y / k) - 20; im = nap(f); W, H = im.size; nen = np.median(np.asarray(im)[2:12, 2:12].reshape(-1, 3), 0); c = Image.new("RGB", (L, L), tuple(int(v) for v in nen)); b = (max(0, x0), max(0, y0), min(W, x0 + L), min(H, y0 + L)); c.paste(im.crop(b), (b[0] - x0, b[1] - y0))
+        a = np.asarray(GX.tach(c, 3) if ai == "linh" else c.convert("RGBA")).copy(); g = np.asarray(c).astype(float); phang, nho, du = {"ingrid": (1, 5, .6), "linh": (6, 40, 2), "niamh": (8, 12, 5), "viet": (8, 12, 5)}[ai]      # tờ Ingrid có nền đúng một màu nên chỉ nhận đúng màu đó, áo trắng chạm mép cắt không bị ăn. Ảnh Linh nền có hạt
+        l, _ = nd.label(np.abs(g - nen).max(2) <= phang)
+        for i, q in enumerate(nd.find_objects(l), 1):
+            m = l[q] == i
+            if m.sum() >= nho and np.abs(g[q][m].mean(0) - nen).max() < du: a[q][..., 3][m] = 0
+        l, _ = nd.label((g.min(2) > 185) & (np.ptp(g, 2) < 30) & (a[..., 3] > 0))
+        for u, v in KHE.get(f, ()):
+            if 0 <= u - x0 < L and 0 <= v - y0 < L and (i := l[v - y0, u - x0]): m = l == i; assert m.sum() < 200; a[m, 3] = 0; a[nd.binary_dilation(m) & ~m & (a[..., 3] > 0)] = (*G.MUC, 255)
+        for _ in range(3 if ai in ("niamh", "viet") else 0):      # bỏ mấy sợi tóc mảnh rời, trên nền tối chúng thành răng cưa. Bỏ nền kẹt xong lại lộ ra sợi mới nên lặp
+            u, v = np.arange(L) + x0 - x, np.arange(L)[:, None] + y0 - y
+            if ai == "viet": a[(u > np.interp(v, (-16, 0, 10, 20, 30, 45, 66), (43, 46.5, 52, 55.5, 57.5, 60, 64))) & (v >= -16) & (v <= 66), 3] = 0      # cắt sợi tóc trước mặt theo đúng viền ngoài của mũi, đo trên cả tám ô
+            if ai == "viet": a[(np.abs(g - nen).max(2) < 110) & (np.ptp(g, 2) < 30) & (u > -215) & (u < -165) & (v > 90) & (v < 150), 3] = 0      # nền kẹt giữa các sợi dưới búi tóc
+            day = a[..., 3] > 0; le = day & ~nd.binary_opening(np.pad(day, 9, "edge"), np.hypot(*np.mgrid[-3:4, -3:4]) < 3.2)[9:-9, 9:-9]; l, _ = nd.label(le, np.ones((3, 3))); n = np.bincount(l.ravel()); a[le & (n[l] >= np.where(u < -150, 6, 40)) & (ai == "niamh"), 3] = 0
+            lo_ = np.abs(g - nen).max(2) < 60; lo_[y - y0 + 262:] = False; a[nd.binary_propagation(a[..., 3] == 0, mask=(a[..., 3] == 0) | lo_), 3] = 0      # nền kẹt giữa các sợi. Dừng trên mép cắt của tranh vì áo trắng ở đó không có viền
+        l, _ = nd.label(a[..., 3] > 0); d = np.bincount(l.ravel()); d[0] = 0; a[..., 3] *= l == d.argmax()      # bỏ người bên cạnh và chữ trên tờ
+        c = sach(Image.fromarray(a), nen).convert("RGBa"); o.append(c.transform((CO, CO), Image.AFFINE, (1 / k, 0, x - x0 - X / k, 0, 1 / k, y - y0 - Y / k), Image.BICUBIC).convert("RGBA"))
+    return [bo_vai(h) for h in o] if ai == "viet" else o
 
-def sach(c, nen, ai):
-    """tach() của tờ duyệt chỉ cần đẹp trên nền xám sáng. Ở đây bỏ nốt nền kẹt giữa các sợi tóc và trả mép ngoài về đúng màu mực, để không còn viền sáng trên nền tối."""
-    a = np.asarray(c, float); al = a[..., 3:] / 255; g = a[..., :3] * al + nen * (1 - al); ngoai = al[..., 0] < .05; lech_ = np.abs(g - nen).max(2)
-    x0, y0, S = KHUNG[ai]; k_giu = Image.new("L", c.size)
-    for q in GIU.get(ai, ()): ImageDraw.Draw(k_giu).polygon([(x * S / CO + x0, y * S / CO + y0) for x, y in q], fill=255)
-    xam = (g.min(2) > 130) & (np.ptp(g, 2) < 24) & (lech_ < 70) & (np.asarray(k_giu) == 0) & (ai in GIU)
-    for _ in range(3):      # khe sau lộ ra khi khe trước đã bỏ
-        l, n = nd.label(xam & ~ngoai); xa = nd.distance_transform_edt(~ngoai)
-        for i, o in enumerate(nd.find_objects(l), 1):
-            if xa[o][l[o] == i].min() <= 14: ngoai[o] |= l[o] == i
+def sach(c, nen):
+    """tach() của tờ duyệt chỉ cần đẹp trên nền xám sáng. Ở đây trả mép ngoài về đúng màu mực, để không còn viền sáng trên nền tối."""
+    a = np.asarray(c, float); al = a[..., 3:] / 255; g = a[..., :3] * al + nen * (1 - al); ngoai = al[..., 0] < .05
     v = nen - np.array(G.MUC, float); k = ((nen - g) @ v) / (v @ v); du = np.abs(g - nen + k[..., None] * v).max(2); k = np.clip(k * 1.08, 0, 1)
     pha = (k < .9) & (du < 34) & (nd.distance_transform_edt(~ngoai) <= 4)      # điểm lẫn giữa nền và nét mực
     pha = nd.binary_propagation(ngoai, mask=ngoai | pha) & ~ngoai; a = a.copy(); a[..., 3][ngoai] = 0; a[pha, :3] = G.MUC; a[..., 3][pha] = 255 * k[pha]
     con = nd.binary_dilation(ngoai | pha) & ~ngoai & ~pha; a[..., 3][con] = 255; a[con, :3] = g[con]
-    kin = (np.asarray(k_giu) > 0) & (nd.distance_transform_edt(al[..., 0] >= .05) > 6); assert (a[..., 3][kin] < 250).mean() < .01 if kin.any() else True, f"{ai}: bước làm sạch ăn vào mắt, răng hoặc áo"
     return Image.fromarray(a.round().clip(0, 255).astype("uint8"), "RGBA")
 
-# khung vuông cắt trên ô nguồn (x, y, cạnh), chung cho mọi mặt của một người. Việt lấy hẹp quanh mặt và cổ: tranh gốc dừng ngay trên áo trong, lấy rộng nhìn như cởi trần
-KHUNG = {"viet": (140, 30, 355), "niamh": (48, 8, 480), "ingrid": (0, 0, 434), "linh": (31, -8, 500)}
-# Linh nghiêng đầu khác nhau ở từng ô nên phép dò tự động không bắt được. Điểm giữa hai mắt, đo tay trên ô 512 px. Ảnh nguồn đổi thì đo lại.
-MAT_LINH = ((344, 204), (338, 224), (316, 188), (344, 220), (338, 211)); CRC_LINH = 3948891644
-NGUON = {"viet": "nhan-vat/gen/bieu-cam-viet-{}-1.png", "niamh": "nhan-vat/gen/bieu-cam-niamh-{}-1.png", "ingrid": "nguoi/gen/bieu-cam-ingrid-a-1.png", "linh": "nguoi/gen/bieu-cam-linh-a-1.png"}
+def ghi(f, h):
+    """OneDrive hay khóa file đang đồng bộ: nén xong mới ghi, bị khóa thì thử lại, ghi xong đọc lại để chắc file không dở dang."""
+    b = io.BytesIO(); h.save(b, "WEBP", quality=74, alpha_quality=100, method=6)
+    for n in range(8):
+        try: f.write_bytes(b.getvalue()); break
+        except OSError:
+            if n == 7: raise
+            time.sleep(1)
+    Image.open(f).load()
 
-def cat(c, dx, dy, x, y, S):
-    """Cắt khung vuông sau khi dời (dx, dy), phóng về CO px trên nền nhân sẵn alpha để mép không ám."""
-    o = Image.new("RGBa", (S, S)); o.paste(c.convert("RGBa"), (dx - x, dy - y)); return o.resize((CO, CO), Image.LANCZOS).convert("RGBA")
-
-def to_kiem(hinh):
-    F = lambda n: ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", n); TROI, SANG = (13, 20, 48), (222, 221, 226); W = 4 * CO + 5 * 16
-    to = Image.new("RGB", (W, 96 + CO + 40 + 4 * 2 * 176 + 8), TROI); d = ImageDraw.Draw(to); d.text((16, 8), "ART-53: chân dung bốn người cho Demo web", font=F(30), fill="#FFFFFF"); d.text((16, 52), "Ảnh AI, concept, dùng tạm cho Demo web. Hàng đầu cỡ 512, dưới là cỡ 160 trên nền tối và nền sáng.", font=F(18), fill="#DCD9F2")
-    for i, (ai, t) in enumerate((("viet", "binh_thuong"), ("niamh", "lo"), ("ingrid", "vui"), ("linh", "boi_roi"))): to.paste(hinh[ai, t], (16 + i * (CO + 16), 88), hinh[ai, t]); d.text((20 + i * (CO + 16), 88), f"{ai}_{t}", font=F(18), fill="#DCD9F2")
-    for r, ai in enumerate(TEN_THU_TU):
-        for n in range(2):
-            y = 96 + CO + 32 + (r * 2 + n) * 176; d.rectangle((0, y - 8, W, y + 168), fill=(TROI, SANG)[n]); d.text((16, y + 60), ai, font=F(22), fill=(SANG, TROI)[n])
-            for k, t in enumerate(TEN[ai]): h = hinh[ai, t].resize((160, 160), Image.LANCZOS); x = 130 + k * 240; to.paste(h, (x, y), h); d.multiline_text((x + 162, y + 100), t.replace("_", "\n"), font=F(15), fill=(SANG, TROI)[n])
-    to.save(D / "to-kiem-chan-dung.png")
-TEN_THU_TU = ("viet", "niamh", "ingrid", "linh")
+CU = "1d6f229"      # commit còn đủ bộ chân dung trước ART-61, để so cỡ đầu
+def to_kiem():
+    """Bốn người cùng hàng trong khung thoại theo ui/kieu.mjs, cỡ thật 1080p, hàng trên hình mới, hàng dưới hình cũ. Phía dưới là đủ 26 mặt."""
+    sys.path.insert(0, str(D.parent / "18-ui")); import to_bo2 as T
+    canh = T.hinh("ui/tranh/tram-da-sua.webp").resize((1920, 1080)); m = np.zeros((1080, 1920)); m[702:] = np.linspace(0, .92, 378)[:, None]; canh = Image.fromarray((np.asarray(canh.convert("RGB")) * (1 - m[..., None]) + np.array((13, 16, 42)) * m[..., None]).astype("uint8")).convert("RGBA")
+    def thoai(ai, im, chu):
+        to = canh.copy(); d = ImageDraw.Draw(to); phai = ai in ("viet", "niamh"); ten = {"viet": "Việt", "niamh": "Niamh", "ingrid": "Ingrid", "linh": "Linh"}[ai]; w = max(170, 88 + T.rong(ten, 28, 700)); x = 1340 - w if phai else 580
+        T.dat(to, "khung-chinh", 58 if phai else 440, 790, 1422, 276); im = im.resize((480, 480), Image.LANCZOS); to.alpha_composite(im, (1382 if phai else 58, 600)); T.dat(to, "the-ten", x, 760, w, 56); T.viet(d, x + w / 2, 788, ten, 28, "#FFFFFF", 700, "m"); T.viet(d, x, 880, chu, 24, "#1D2045", 500); return to.crop((1050, 560, 1890, 1080) if phai else (30, 560, 870, 1080)).convert("RGB")
+    cu = lambda ai: Image.open(io.BytesIO(subprocess.run(["git", "show", f"{CU}:projects/game-moi/greybox-web/anh/tam-concept/chan-dung/{ai}_binh_thuong.webp"], capture_output=True, check=True, cwd=D).stdout)).convert("RGBA"); moi = lambda ai, t: Image.open(RA / f"{ai}_{t}.webp").convert("RGBA")
+    o = Image.new("RGB", (3390, 2760), (13, 20, 48)); d = ImageDraw.Draw(o); T.viet(d, 12, 20, "Ảnh AI, concept, dùng tạm cho Demo web", 26, "#DCD9F2", 500)
+    for i, ai in enumerate(("ingrid", "linh", "niamh", "viet")): o.paste(thoai(ai, moi(ai, "binh_thuong"), "Hình mới"), (i * 850, 40)); o.paste(thoai(ai, cu(ai), "Hình cũ"), (i * 850, 570))
+    for i, (ai, t) in enumerate((a, t) for a in ("ingrid", "linh", "niamh", "viet") for t in TEN[a]): x, y = i % 9 * 376, 1110 + i // 9 * 420; h = moi(ai, t); o.paste(h.resize((370, 370), Image.LANCZOS), (x, y), h.resize((370, 370), Image.LANCZOS)); T.viet(d, x + 10, y + 392, f"{ai}_{t}", 26, "#DCD9F2", 500)
+    o.crop((0, 0, 3390, 2370)).resize((1920, 1342), Image.LANCZOS).save(D / "to-kiem-chan-dung.png")
 
 if __name__ == "__main__":
-    RA.mkdir(parents=True, exist_ok=True); hinh, bang = {}, {}
-    if zlib.crc32((V2 / NGUON["linh"]).read_bytes()) != CRC_LINH: sys.exit("Ảnh nguồn của Linh đã đổi: đo lại MAT_LINH rồi ghi CRC_LINH = %d" % zlib.crc32((V2 / NGUON["linh"]).read_bytes()))
-    for ai in ("ingrid", "linh", "viet", "niamh"):      # hai người đầu dùng module của nguoi/, phải chạy trước
-        o = ingrid_linh(ai) if ai in ("ingrid", "linh") else viet_niamh(ai); assert len(o) == len(TEN[ai])
-        n = np.asarray(Image.open(V2 / NGUON[ai].format('a')).convert('RGB'), float); nen = np.median(n[10:24, 30:110].reshape(-1, 3), 0); o = [sach(c, nen, ai) for c in o]
-        for k, (t, c) in enumerate(zip(TEN[ai], o)):
-            dx, dy, du = (MAT_LINH[0][0] - MAT_LINH[k][0], MAT_LINH[0][1] - MAT_LINH[k][1], 0) if ai == "linh" else lech(o[0], c); assert du < 10, f"{ai}_{t} lệch {du}, đầu không trùng ô bình thường, xem lại"
-            h = hinh[ai, t] = cat(c, dx, dy, *KHUNG[ai]); f = RA / f"{ai}_{t}.webp"; h.save(f, quality=74, alpha_quality=100, method=6)
-            bang[f"{ai}_{t}"] = {"type": "portrait", "file": f"tam-concept/chan-dung/{ai}_{t}.webp", "nguoi": ai, "state": t, "nguon": NGUON[ai].format("ab"[k // 4])}; print(ai, t, "dời", dx, dy, f.stat().st_size)
-    tong = sum(f.stat().st_size for f in RA.glob("*.webp")); print(len(bang), "hình, tổng", tong); assert tong < 1e6
-    (RA / "khai-bao-chan-dung.json").write_text(json.dumps({"images": bang}, ensure_ascii=False, indent=1), "utf8"); to_kiem(hinh)
+    ds = sys.argv[1:] or list(MAT); RA.mkdir(parents=True, exist_ok=True); kb = RA / "khai-bao-chan-dung.json"; bang = json.loads(kb.read_text("utf8"))["images"] if kb.exists() else {}      
+    for f, v in CRC.items():
+        c = zlib.crc32((V2 / f).read_bytes()); assert c == v, f"{f} đã đổi: đo lại MAT rồi ghi CRC {c}"
+    for ai in sorted(ds, key=lambda a: a == "viet"):      # màu của Việt nạp module trùng tên với nguoi/, phải chạy sau cùng
+        o = tach_mat(ai); assert len(o) == len(TEN[ai])
+        for k, (t, h) in enumerate(zip(TEN[ai], o)): f = RA / f"{ai}_{t}.webp"; ghi(f, h); bang[f"{ai}_{t}"] = {"type": "portrait", "file": f"tam-concept/chan-dung/{ai}_{t}.webp", "nguoi": ai, "state": t, "nguon": MAT[ai][k][0]}; print(ai, t, f.stat().st_size)
+    tong = sum(f.stat().st_size for f in RA.glob("*.webp")); print(len(bang), "hình, tổng", tong); assert len(bang) == 26 and tong < 1e6
+    kb.write_text(json.dumps({"images": bang}, ensure_ascii=False, indent=1), "utf8"); to_kiem()

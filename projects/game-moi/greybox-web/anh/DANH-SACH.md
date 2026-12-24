@@ -78,10 +78,10 @@ ART-53, 2026-12-24. 86 hình, 693 KB. File ở `tam-concept/B/`, khai báo ở `
 | CGO-104 | icon | `CGO-104.webp` | `icon-vat-pham/ic_cgo104_hang_bang.png` | tạm, từ concept AI |
 | CGO-109 | icon | `CGO-109.webp` | `icon-vat-pham/ic_cgo109_hang_do_trai_dat.png` | tạm, từ concept AI |
 | CGO-113 | icon | `CGO-113.webp` | `icon-vat-pham/ic_cgo113_hang_nuoc.png` | tạm, từ concept AI |
-| CGO-151 | icon | `CGO-151.webp` | `icon-vat-pham/ic_cgo151_hang_driftmoth.png` | tạm, từ concept AI |
-| CGO-152 | icon | `CGO-152.webp` | `icon-vat-pham/ic_cgo152_hang_skitter_ray.png` | tạm, từ concept AI |
-| CGO-153 | icon | `CGO-153.webp` | `icon-vat-pham/ic_cgo153_hang_sting_krill.png` | tạm, từ concept AI |
-| CGO-154 | icon | `CGO-154.webp` | `icon-vat-pham/ic_cgo154_hang_arc_eel.png` | tạm, từ concept AI |
+| CGO-151 | icon | `CGO-151.webp` | `driftlife/chinh/v2/` | tạm, từ concept AI |
+| CGO-152 | icon | `CGO-152.webp` | `driftlife/chinh/v2/` | tạm, từ concept AI |
+| CGO-153 | icon | `CGO-153.webp` | `driftlife/chinh/v2/` | tạm, từ concept AI |
+| CGO-154 | icon | `CGO-154.webp` | `driftlife/chinh/v2/` | tạm, từ concept AI |
 | COM-101 | icon | `COM-101.webp` | `icon-vat-pham/ic_com101_tam_thep.png` | tạm, từ concept AI |
 | COM-102 | icon | `COM-102.webp` | `icon-vat-pham/ic_com102_day_dan.png` | tạm, từ concept AI |
 | COM-103 | icon | `COM-103.webp` | `icon-vat-pham/ic_com103_thoi_sat.png` | tạm, từ concept AI |

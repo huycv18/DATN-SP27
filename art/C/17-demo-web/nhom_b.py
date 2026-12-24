@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I không tự thêm thư mục này
 import tach_driftlife
@@ -49,11 +49,40 @@ def o128(im):
 
 
 def icon(p, ten):
-    ghi(o128(MOI[ten] if ten in MOI else mo(p)), ten, T / "tach_driftlife.py" if ten in MOI else p, type="icon")
+    ghi(o128(MOI[ten] if ten in MOI else mo(p)), ten, (CHOT if ten.startswith("CGO") else T / "tach_driftlife.py") if ten in MOI else p, type="icon")
+
+
+CHOT = CC / "driftlife" / "chinh" / "v2"
+# mã -> (dáng, cạnh dài, tâm x, đỉnh y) trong thùng, trên khung 512 của ghep_mon.py
+HANG = {"CGO-151": ("driftmoth-canh-giac", 285, 262, 36), "CGO-152": ("skitter-ray-te-liet-b3", 290, 266, 34), "CGO-153": ("sting-krill-canh-giac", 272, 278, 34), "CGO-154": ("arc-eel-thuong", 335, 262, 34)}
+
+
+def hang_driftlife():
+    """Bốn icon hàng Driftlife theo con vật bản chốt. Dùng lại đúng cái thùng và hàm xếp món của ghep_mon.py, chỉ thay con vật."""
+    # shortcut: rút mã bằng ast như hinh_vo, vì import ghep_mon.py là nó ghi đè kho icon
+    giu = {"co", "net", "mat_na", "hang", "KEM", "MUC", "SANG", "thung", "MEP", "MIENG", "VANH", "truoc", "sau", "tren"}
+
+    def can(n):
+        if isinstance(n, ast.FunctionDef):
+            return n.name in giu
+        if isinstance(n, ast.Assign):
+            return {getattr(e, "id", "") for t in n.targets for e in getattr(t, "elts", [t])} <= giu
+        ten = {e.id for e in ast.walk(n) if isinstance(e, ast.Name)} if isinstance(n, ast.Expr) else set()
+        return bool(ten & {"sau", "truoc"})
+
+    cay = ast.parse((ICON / "ghep_mon.py").read_text("utf8"))
+    cay.body = [n for n in cay.body if can(n)]
+    ra = {}
+    moi = {"np": np, "Image": Image, "ImageDraw": ImageDraw, "ImageChops": ImageChops, "H": ICON, "luu": lambda im, ten, *_: ra.__setitem__(ten, im)}
+    exec(compile(cay, "hang", "exec"), moi)
+    for ma, (dang, dai, x, y) in HANG.items():
+        m = moi["co"](mo(CHOT / f"{dang}.png"), dai)
+        moi["hang"](ma, [(tach_driftlife.dung.vien(m, 5, moi["SANG"]), dai, x, y, 0)])
+    return ra
 
 
 # ---- 46 icon. Bảy SLV thêm đuôi _icon vì tên trần dành cho hình trên map
-MOI = tach_driftlife.icon()  # LIV và SMP 111 đến 114 vẽ theo con vật bản chốt (ART-61)
+MOI = tach_driftlife.icon() | hang_driftlife()  # LIV, SMP 111 đến 114 và CGO-151 đến 154 vẽ theo con vật bản chốt (ART-61)
 nguon = [p for p in sorted(ICON.glob("ic_*.png")) if not re.search(r"_nut\d$|slv10[235]\w*_(quang|bang|vo)_vo$", p.stem)]
 nguon += sorted(ICON.glob("gp_sty*.png"))
 for p in nguon:
