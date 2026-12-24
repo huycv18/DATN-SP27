@@ -36,3 +36,24 @@ Tờ thấy lỗi: `C/16-concept-art-v2/nguoi/chinh/so-mat-truoc.png` (tám mặ
 
 ## Bước 2, CHỜ người dùng duyệt bước 1
 Đưa mặt mới vào hình toàn thân, bốn góc, biểu cảm, hình ngoài trạm. Không ghi đè file đã chốt, tăng số bản.
+
+# Vòng 2 - Ba hướng đẹp hơn, 2026-12-25 (thắng phần Mốc và Bước 1 ở trên)
+
+Người dùng xem `mat-chung-style-v1.png`: "chưa đẹp lắm có cách nào đẹp hơn không".
+**Nguyên nhân:** mốc là mặt Việt vốn đơn giản nên kéo Niamh, Maro xuống. Sáu mặt một hình nên mỗi mặt nhỏ, mắt thành chấm. Da bị phủ vân xám.
+
+Thử ba hướng trên **Việt, Niamh, Maro lộ mặt**. Mỗi hướng một hình, một lượt sinh, ba đầu và vai xếp ngang, mỗi đầu cao ít nhất 450 px.
+
+| Hướng | Nét | Mắt | Da và bóng | Tóc |
+|---|---|---|---|---|
+| A. Nét mực tinh | Viền ngoài tím than như quần áo, nét trong mặt mảnh hẳn, màu nâu | Tròng có màu và một đốm sáng, mi trên đậm | Da sạch, hai bậc bóng mép sắc, không gạch trên mặt | Lọn rõ, thêm một dải sáng mép sắc |
+| B. Theo vẻ đẹp Niamh cũ | Mảnh, mềm, đậm nhạt nhẹ | Chi tiết như Niamh cũ, cả Việt và Maro được nâng lên bằng mức đó | Da sáng, chuyển nhẹ ở má và mũi, bóng chính vẫn mép sắc | Sợi mềm, nhiều lớp |
+| C. Khối mạnh | Ít nét, tách mặt bằng mảng sáng tối | Mảng tối quanh mắt, tròng sáng nổi bật | Mảng bóng lớn có góc, viền sáng một bên theo màu người đó (cam, hồng, lục) | Khối lớn, ít sợi |
+
+**Cả ba hướng:**
+- Ảnh mẫu nhận dạng là hình đã chốt, KHÔNG dùng `mat-chung-sau-1.png`.
+- Niamh trẻ, xinh, da sáng ấm, tóc nâu, mày ngang, cười nhẹ. Việt rắn rỏi, tự tin. Maro da xám nhợt, mắt hẹp xếch, lạnh.
+- Ba mặt trong một hình phải như cùng một người vẽ. Không phủ vân xám lên da.
+- Phần cổ áo giữ cách vẽ quần áo hiện tại, để thấy mặt có hợp với thân không.
+
+**Ra:** `nguoi/chinh/mat-ba-huong.png`, bốn hàng: hiện tại, A, B, C, cùng ba cột người, đầu cao bằng nhau. Hình gốc `gen/mat-huong-a-1.png`, `-b-1`, `-c-1`. Mỗi hướng tối đa một lượt bù, chỉ khi sai nhận dạng hoặc méo. Dừng ở đó, chờ người dùng chọn. Không commit, báo dưới 5 dòng, nêu hướng bạn thấy đẹp nhất và vì sao.
