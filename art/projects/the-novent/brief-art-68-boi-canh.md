@@ -80,3 +80,12 @@ Lead xem hai ô đầu của bến Ember: "ảnh được đó chứ cứ vẽ c
 4. Thu 480 px chuyển xám, người và vật nhặt vẫn nổi trước cảnh.
 
 Thứ tự: bến Ember, C1, C2, rồi Trung tâm và Xưởng. Bến xong thì gửi GDM soi và chuyển Tech Lead đưa vào Demo.
+
+## File đặt vị trí cho vùng ngoài trời (Tech Lead 2026-12-25)
+
+Làm sau bến Ember, thứ tự VG3 Wrecker's Reach, VG8 South Hook, rồi các vùng khác, hẻm, cụm mốc. File ở `file-craft/PhotoCraft/canh/`: VG1 đến VG8, HM1 đến HM4, sáu LM-. Cách dùng: mục "Vùng, hẻm, cụm mốc" của `projects/game-moi/ban-giao/art/file-canh.md`.
+
+- Món vẽ thật ở `canh/mon/<mã>.pcraft`, 108 px mỗi u, mỗi file một món. Trong file vùng thả hình thu nhỏ, tên lớp bắt đầu bằng mã đó.
+- Đặt trong ranh màu của đúng lớp: vàng L2, cam L3, hồng L4. Ngoài ranh thì người chơi không thấy.
+- Độ sáng của món chọn theo nền trong file vùng: gần trạm chàm sáng, khu Xa gần đen.
+- Đuôi tên (chạy), (quay) và bóng đi cùng món: chờ Tech Lead báo xong mới dùng.
