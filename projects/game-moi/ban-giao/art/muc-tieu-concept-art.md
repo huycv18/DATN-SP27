@@ -2,6 +2,8 @@
 
 Lead 2026-12-24: "hoàn thiện cho tôi concept Art và tự động duyệt mà không cần tôi", "follow theo GDD mới hiện tại và Style Art mới mà chúng ta đã chốt là được", mục tiêu "2 Nhân vật, 2 Phản Diện, 2 NPC, 4 loại Drifflife, Map, Vật phẩm, vũ khí, trang bị".
 
+Lead nhắc lại 2026-12-24: "mọi thứ tôi để bạn duyệt". GDM chốt luôn cỡ map ngoài sau khi bản web đạt các phép đo, không chờ Lead bay thử.
+
 **GDM duyệt thay Lead cho bộ này.** Art Lead trình GDM, không chờ Lead. Đủ mọi dòng ở bảng dưới là xong bộ.
 
 ## Phải có
