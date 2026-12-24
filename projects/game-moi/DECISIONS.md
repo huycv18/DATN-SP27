@@ -876,4 +876,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM hiểu "nhân vật" là nhân vật người chơi: Việt, Niamh, sau MVP có Jonas, Mei. Ingrid, Linh, thương nhân, Driftlife, Scrapmaw vẫn 2D. Lead chưa nói riêng từng nhóm.
 - Art bỏ hẳn sprite nhân vật nhiều hướng. Tranh 2D của nhân vật vẫn cần để dựng model, làm chân dung và tranh thoại.
 - Còn mở: cách xếp thứ tự che giữa model 3D và hình 2D, ai dựng, rig và làm hoạt ảnh cho Unity (gd-tech, nhóm Dev).
-- Tab OVERVIEW và Player trên Google Sheet chưa dán theo quyết định này.
+- Tab OVERVIEW, Player và Assets trên Google Sheet chưa dán theo quyết định này.
