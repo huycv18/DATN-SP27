@@ -63,3 +63,5 @@ Prompt ở `prompt/`. Khung dựng bằng `khung_phac.py`, tờ ghép bằng `gh
 ## Bộ dáng trước, đã thôi dùng
 
 Người dùng: "các dáng dựa theo tính cách chưa hợp lý lắm, thử thêm pose khác xem". `khung-dang.png`, `dang-niamh-bo-truoc.png`, `gen/viet-a*`, `viet-b*`, `niamh-a*`, `niamh-b*` và hai script `khung_dang_chinh.py`, `ghep_dang_chinh.py` giữ để tra (`khung_phac.py` còn dùng hàm trong `khung_dang_chinh.py`). Bộ đó sinh 5 lượt: Việt 3, Niamh 2. Không có `dang-viet.png` vì dừng trước khi ghép.
+
+**2026-12-24:** các tờ dáng Việt, Niamh, Ingrid v6, Linh v5 giờ ghép chung bằng `nhan-vat/chinh/ghep_nhom.py`, bỏ cột bản cũ (người dùng: "mấy cái này không dùng nữa thì bỏ đi"). Code ghép riêng từng tờ đã xóa, tra ở lịch sử git.

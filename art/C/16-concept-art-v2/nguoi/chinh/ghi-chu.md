@@ -181,3 +181,5 @@ Lỗi còn lại: ở cỡ 108 px một u hai dải còn thấy là hai vệt m�
 ## Người dùng chốt (2026-12-24)
 
 "ingrid chốt a mới còn linh chốt 5": Ingrid dáng A mới (thêm đồ nghề, tờ v6) và Linh bản 5 (`dang-linh-v5.png`, kèm `turnaround-linh-v4.png`, `bieu-cam-linh-v4.png` đã mang họa tiết bản 5). Cả sáu tờ gắn nhãn duyệt.
+
+**2026-12-24:** các tờ dáng Việt, Niamh, Ingrid v6, Linh v5 giờ ghép chung bằng `nhan-vat/chinh/ghep_nhom.py`, bỏ cột bản cũ (người dùng: "mấy cái này không dùng nữa thì bỏ đi"). Code ghép riêng từng tờ đã xóa, tra ở lịch sử git.
