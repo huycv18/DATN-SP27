@@ -6,10 +6,11 @@
 import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
-import { coGiaoDien, giamChuyenDong, nhanVat, datCaiDat } from '../data/cai-dat.mjs';
+import { coGiaoDien, giamChuyenDong, nhanVat, goiY, datCaiDat } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { KET, THUA } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
 import * as manTramChinh from '../ui/man/tram.mjs';
@@ -126,7 +127,7 @@ function moCuaKhi(ctx, ui) {
 // ---- UI-13, UI-16 ----
 const CONG_THUC_XUONG = (ctx) => ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest', 'Tool'].includes(r.Use));
 const TEN_NANG = { Oxygen: 'Bình Oxy bộ đồ', Cargo: 'Cargo', Thruster: 'Thruster', Suit: 'Vỏ bộ đồ' };
-const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
+export const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
 
 function cheToiDa(ctx, id) {
   let n = 0;
@@ -288,7 +289,7 @@ function moGiu(ctx, ui) {
     const n = soStack(m.itemId) - (m === giu ? 1 : 0);
     if (n > 0) mat.push(`${game.tenVat(ctx, m.itemId)} x${n}`);
   }
-  return { kieu: 'giu', loot, giu: giu.specimen ? tenMau(giu.specimen) : `1 ${game.tenVat(ctx, giu.itemId)}`, mat, nhiemVu: coNhiemVu(ctx, kq) };
+  return { kieu: 'giu', phu: THUA.chon, loot, giu: giu.specimen ? tenMau(giu.specimen) : `1 ${game.tenVat(ctx, giu.itemId)}`, mat, nhiemVu: coNhiemVu(ctx, kq) };
 }
 
 const KET_QUA = { extracted: 'Đã về trạm', failed: 'Hết Oxy, chuyến thất bại', quit: 'Đã bỏ chuyến' };
@@ -309,6 +310,7 @@ function moKetQua(ctx) {
     loot, nhiemVu,
     giuLai: kq.kept ? (kq.kept.specimen ? tenMau(kq.kept.specimen) : `1 ${game.tenVat(ctx, kq.kept.itemId)}`) : null,
     baoMoc: ctx.game.flags.notice ?? null,
+    dongVien: mang ? null : THUA.ve,
   };
 }
 
@@ -342,7 +344,7 @@ function moHetChuong(ctx) {
       'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
       `Ngày ${g.day}, ${g.tripIndex} chuyến ra ngoài (${g.flags.soHong ?? 0} lần thất bại), ${g.flags.soPhien ?? 0} phiên giao thương`,
       `Ví còn ${g.tally} Tally. Hạng cảng cao nhất ${g.hangCaoNhat}`,
-      'Greybox dừng ở đây: chưa có chương 2',
+      ...KET,
     ],
   };
 }
@@ -465,6 +467,7 @@ export function hanhDong(ctx, ui, viec) {
     dongCaiDat: () => doi({ caiDat: false }),
     chonCo(he) { datCaiDat({ coGiaoDien: he }); apCoGiaoDien(he); ve(); },
     chonGiam(bat) { datCaiDat({ giamChuyenDong: bat }); ve(); },
+    chonGoiY(bat) { datCaiDat({ goiY: bat }); ve(); },
     chonNguoi(id) { datCaiDat({ nhanVat: id }); ve(); },
     veMoDau() {
       if (ctx.game && ctx.game.where !== 'station' && !ui.hoiBo) { ui.hoiBo = true; return ve(); } // ngoài trạm hay giữa phiên: về là mất
@@ -494,7 +497,7 @@ export function lamCho(man, tat) {
 export function moHinhTram(ctx, ui, viec) {
   const ra = (loai, man, mo) => ({ loai, man, mo });
   const g = ctx.game;
-  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong(), nhanVat: nhanVat() });
+  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong(), nhanVat: nhanVat(), goiY: goiY() });
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
   if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'].map(({ ten, cau }) => ({ ten, cau })) });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));

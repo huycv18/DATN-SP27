@@ -57,6 +57,18 @@ export const KIEU = `
 .ui-khoang-to{display:block;max-width:100%;height:300px;margin:0 auto;object-fit:contain}
 .ui-chan-dung{width:220px;height:220px;object-fit:cover;object-position:top;border-radius:var(--ui-co-bo);border:var(--ui-co-vien) solid var(--ui-vien-nut);background:var(--ui-o);flex:none}
 .ui-loi-noi{display:flex;gap:28px;align-items:center}
+.ui-nen-tranh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.co-tranh{isolation:isolate;background:none}
+.ui-hop-nen.ben-phai{justify-content:flex-end;padding-right:64px}
+.ui-bang-phim{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center;min-height:42px}
+.ui-bang-phim span:first-child{display:flex;gap:8px}
+.ui-chi-dan{position:absolute;left:50%;bottom:236px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;pointer-events:none;
+  padding:12px 28px;font-size:30px;font-weight:600;color:var(--ui-chu);background:var(--ui-nen-mo);border:var(--ui-co-vien) solid var(--ui-amber);border-radius:var(--ui-co-bo);z-index:5}
+.ui-chi-dan[hidden]{display:none}
+.ui-chi-dan[data-o=man]{bottom:20px}
+.ui-chi-dan[data-o=cang]{bottom:36px}
+.ui-chi-dan kbd{font:inherit;padding:0 14px;border:var(--ui-co-vien) solid currentColor;border-radius:8px}
+.ui-chi-dan.canh{border-color:var(--ui-nguy)}
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}

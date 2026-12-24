@@ -177,7 +177,8 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.deepEqual(su('game:launch'), [{ night: false }]);
     assert.deepEqual(su('portal:lock'), [{ id: 'cinder-enter', locked: true, text: 'Cần sửa Khoang neo' }]);
     assert.notEqual(game.seedChuyen(7, 1), game.seedChuyen(7, 2));
-    assert.notEqual(game.seedChuyen(7, 1), game.seedChuyen(8, 1));
+    assert.equal(game.seedChuyen(7, 1), game.seedChuyen(8, 1), 'chuyến đầu của người mới dùng map chọn sẵn');
+    assert.notEqual(game.seedChuyen(7, 2), game.seedChuyen(8, 2));
     assert.equal(game.xuatPhat(ctx).ok, false, 'đang ở ngoài');
     assert.equal(game.sua(ctx, 'KH04').lyDo, 'Đang ở ngoài trạm');
     // Về màn mở đầu: số trở lại như Bay thử.
@@ -765,10 +766,10 @@ test('UI-51: mở từ menu chính và menu tạm dừng, lưu khóa riêng, đ�
   const doc = () => moHinhTram(ctx, ui, {});
   assert.equal(doNhay(25, 0, ctx.params), 1);
   lam.caiDat();
-  assert.deepEqual([doc().loai, doc().mo], ['caidat', { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet' }]);
+  assert.deepEqual([doc().loai, doc().mo], ['caidat', { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet', goiY: true }]);
   lam.chonCo(1.25);
   lam.chonGiam(true);
-  assert.deepEqual(doc().mo, { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'viet' });
+  assert.deepEqual(doc().mo, { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'viet', goiY: true });
   assert.deepEqual([...o.keys()], [KHOA_CAI_DAT]);
   assert.equal(doNhay(25, 0, ctx.params), 0, 'giảm chuyển động thì không nháy');
   lam.dongCaiDat();

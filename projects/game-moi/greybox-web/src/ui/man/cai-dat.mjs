@@ -41,6 +41,10 @@ export function dung(mo, lam = {}) {
         chon('Tắt', !mo.giamChuyenDong, () => lam.chonGiam?.(false), 'giam-tat'),
         chon('Bật', mo.giamChuyenDong, () => lam.chonGiam?.(true), 'giam-bat'),
       ])),
+      hangSo('Gợi ý cho người mới', nhom([
+        chon('Tắt', !mo.goiY, () => lam.chonGoiY?.(false), 'goi-y-tat'),
+        chon('Bật', mo.goiY, () => lam.chonGoiY?.(true), 'goi-y-bat'),
+      ])),
       hangSo('Nhân vật (phím N)', nhom(NHAN_VAT.map(([ma, ten]) => chon(ten, mo.nhanVat === ma, () => lam.chonNguoi?.(ma), `nguoi-${ma}`)))),
     ],
     chan: [nutDong(lam.dongCaiDat, 'Quay lại', true)],
@@ -48,6 +52,6 @@ export function dung(mo, lam = {}) {
 }
 
 export const mau = {
-  'Mặc định': { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet' },
-  'Chữ to, giảm chuyển động': { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'niamh' },
+  'Mặc định': { coGiaoDien: 1, giamChuyenDong: false, nhanVat: 'viet', goiY: true },
+  'Chữ to, giảm chuyển động': { coGiaoDien: 1.25, giamChuyenDong: true, nhanVat: 'niamh', goiY: false },
 };

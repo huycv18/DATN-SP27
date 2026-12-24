@@ -211,6 +211,8 @@ Lead: "Cứ dựng trên web đi, sau tôi sẽ gen ảnh và thử nhìn". Dev 
 
 Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `CinderWall`, `CinderProp` là khối, `LM-AIRLOCK` là sàn bến. `state`: Cache dùng `used`, node đã lấy dùng `done`, Beacon đã biết dùng `on`. `sky`: 1 px file là 1 px màn, bỏ qua `pxPerU`. H02, H03: texture nằm dưới, hình trạng thái vẫn vẽ đè.
 
+**Chỉ dẫn người mới (2026-12-24, `demo-d4.md`).** Chữ ở `src/data/chi-dan.mjs`, bước và điều kiện ở `src/tools/chi-dan.mjs` (hàm thuần, đọc ctx), thanh chữ và vòng sáng ở `src/ui/chi-dan.mjs`. Bước đã học lưu ở `ctx.game.flags.daHoc`. Tắt ở Cài đặt, mục Gợi ý cho người mới. Chuyến đầu của mọi lượt chơi mới dùng `SEED_DAU` (`src/game/index.mjs`), đổi bộ ghép map thì chạy `tools/do-seed-dau.mjs` để dò lại.
+
 **Hình Demo web (2026-12-24).** Art khai ở `anh/khai-bao-D1.json` và `anh/tam-concept/<nhóm>/khai-bao-<nhóm>.json`. `tools/gop-anh.mjs` gộp thành `anh/bang-anh.json`, đừng sửa tay file này. Khóa thêm cho map có hình dáng:
 
 | Khóa | Dùng cho |
@@ -225,6 +227,7 @@ Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `Ci
 | Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
 | `room:C1` tới `room:C7`, loại `room` | Ảnh nền và lớp che của phòng Cinder. `at` là điểm trên map, `anchor` là px của điểm đó, `foot` và `h` để xếp trước sau, `shared` và `show` chọn bản vách chung, `door` là cánh cửa lúc đóng. Luật ở `src/render/phong.mjs` |
 | `BS-1`, `BS-1:NEO-N`, `-S`, `-E`, `CINDER:CORE` | Scrapmaw theo pha, neo còn, rạn, vỡ, lõi phòng. Có hình `BS-1` thì bỏ nứt, cáp, vỏ lõi vẽ bằng khối |
+| `PORT-*` | Màn cảng: máy, quầy, ô cất, làm mát, khay, tàu (`doc` là nằm dọc), khung dock (`len`, `phai`, `phai_truoc`, `xuong`), sàn, vách |
 | `pictures` (ngoài `images`) | Tranh khoang `KH05:broken`, chân dung `ingrid:vui`, cho các màn giao diện |
 | `icons` (ngoài `images`) | Icon theo mã món, nạp ở `src/ui/hinh-vat.mjs`. Màn tra theo tên hiển thị, đồ rơi và thẻ đơn ở cảng tra theo mã |
 | `hold:TOL-601` tới `hold:TOL-606` | Dụng cụ trên tay, hình gốc quay sang trái. Tia, tia lửa, mảnh văng ở `src/render/dung-cu.mjs` |

@@ -11,6 +11,7 @@ import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
+import { tenNang } from './tools/tram.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
@@ -69,7 +70,8 @@ async function main() {
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
   const loading = getJson('anh/bang-anh.json')
     .then((table) => {
-      napHinhVat(table.icons, (ma) => nameOf(ctx, ma), LOAI);
+      const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
+      napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI);
       napHinhMan(table.pictures);
       return images.load(table);
     })

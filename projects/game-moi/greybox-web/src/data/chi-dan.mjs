@@ -1,0 +1,40 @@
+// Chữ chỉ dẫn người mới (ban-giao/greybox-web/demo-d4.md mục 6). Mã tut.* chép nguyên văn từ strings/strings.tsv, test so lại.
+// {tên} là phím, đổi thành ô phím lúc vẽ.
+export const CHU = {
+  'tut.t30': 'Bấm {skip} để bỏ qua cảnh',
+  'tut.t02': 'Mục tiêu ở góc phải, {notebook} Sổ tay',
+  'tut.t03': 'Chọn đồ ở Cửa khí rồi Sẵn sàng',
+  'tut.t04': '{move} để bay tới vòng sáng',
+  'tut.t05': 'Giữ {brake} để dừng gọn',
+  'tut.t07': '{interact} để nhặt phế liệu',
+  'tut.t11': '{bag} mở Cargo, tính bằng kg',
+  'demo.drill': 'Bấm {slot} để cầm khoan',
+  'tut.t08': 'Giữ {tool} để khoan cho tới khi vỡ',
+  'tut.t38': 'Giữ {interact} để mở container',
+  'demo.return': 'Bay về hành lang sáng, bấm {interact}',
+  'tut.t13': 'Giữ {tool} để Tether bám con vật',
+  'tut.t19': 'Giữ bám tới khi đầy vòng để bắt',
+  'tut.t39': 'Vòng rung: ngắm theo trước khi thoát',
+  'tut.t14': 'Thấy báo đòn thì {dash} để né',
+  'tut.t31': 'Mỗi lần Dash tốn Oxy',
+  'tut.t06': 'Oxy vừa là thời gian, vừa là mạng',
+  'demo.oxy50': 'Oxy còn nửa. Tính đường về đi.',
+  'demo.oxy25': 'Oxy sắp hết. Về ngay!',
+  'demo.rim': 'Xa quá bị dòng cuốn đẩy vào đấy.',
+  'demo.nook': 'Hốc có đèn là bên trong có đồ.',
+  'tut.t15': 'Giữ {recall} ở Beacon để về',
+  'tut.t12': 'Đủ vật liệu thì xác nhận sửa',
+  'tut.t32': '{map} mở bản đồ',
+  'tut.t21': 'Nạp mà không dùng sẽ mất',
+  'tut.t22': 'Tàu chờ có hạn, xem thanh trên tàu',
+  'tut.t26': 'Xem phần Mất để biết đã phí gì',
+};
+export const PHIM = { skip: 'Esc', notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
+
+export const MO_DAU = {
+  gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',
+  chan: 'Cần bàn phím và chuột.',
+  phim: [['W A S D', 'Bay'], ['Chuột', 'Ngắm, giữ chuột trái để dùng đồ'], ['E', 'Nhặt, mở, về trạm'], ['Shift, Space', 'Lướt nhanh, phanh'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
+};
+export const THUA = { chon: 'Chọn 1 món giữ, còn lại mất', ve: 'Không sao, chuyến sau đi tiếp.' }; // tut.t53, demo.fail
+export const KET = ['Hết bản chơi thử. Cảm ơn bạn đã chơi!', 'Bạn bí ở đâu? Thích đoạn nào?', 'Kể cho người gửi link này nghe nhé.'];

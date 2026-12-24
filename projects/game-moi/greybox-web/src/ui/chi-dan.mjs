@@ -1,0 +1,59 @@
+// Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
+import { el, phim } from './bo.mjs';
+import { CHU, PHIM } from '../data/chi-dan.mjs';
+import { MAU } from './mau.mjs';
+
+/** Tách '{move} để bay' thành [{ phim }, 'chữ']. */
+export function tachChu(ma, rieng = {}) {
+  return (CHU[ma] ?? '').split(/(\{\w+\})/).filter(Boolean).map((t) => {
+    const k = /^\{(\w+)\}$/.exec(t)?.[1];
+    return k ? { phim: rieng[k] ?? PHIM[k] ?? k } : t;
+  });
+}
+
+export function taoThanh() {
+  const e = el('div', 'ui-chi-dan');
+  e.setAttribute('role', 'status');
+  e.hidden = true;
+  let cu = '';
+  /** o: 'bay', 'cang' hay 'man', để thanh không đè lên thứ khác ở đáy màn. */
+  e.capNhat = (mo, o) => {
+    e.hidden = !mo;
+    if (!mo) { cu = ''; return; }
+    e.dataset.o = o;
+    e.classList.toggle('canh', mo.canh);
+    const s = JSON.stringify([mo.ma, mo.phim]);
+    if (s === cu) return;
+    cu = s;
+    e.replaceChildren(...tachChu(mo.ma, mo.phim).map((t) => (t.phim ? phim(t.phim) : el('span', null, t))));
+  };
+  return e;
+}
+
+/** Vòng sáng ở đích, ở xa thì thêm mũi tên cạnh người. */
+export function veDich(g, cam, pl, dich, nhay, time, yen) {
+  const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
+  const p = cam.toScreen(dich.x, dich.z, 0);
+  const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
+  g.strokeStyle = MAU.amber;
+  g.lineWidth = nhay ? 7 : 5;
+  g.globalAlpha = nhay ? 0.35 + 0.65 * nhip : 0.6 + 0.3 * nhip;
+  g.beginPath();
+  g.ellipse(p.x, p.y, r, r * cam.proj().squash, 0, 0, Math.PI * 2);
+  g.stroke();
+  const a = cam.toScreen(pl.x, pl.z, 0.3);
+  const [dx, dy] = [p.x - a.x, p.y - a.y];
+  const L = Math.hypot(dx, dy);
+  if (L > 330 * cam.scale()) {
+    const [ux, uy] = [dx / L, dy / L];
+    const q = { x: a.x + ux * 130 * cam.scale(), y: a.y + uy * 130 * cam.scale() };
+    g.fillStyle = MAU.amber;
+    g.beginPath();
+    g.moveTo(q.x + ux * 20, q.y + uy * 20);
+    g.lineTo(q.x - ux * 8 - uy * 14, q.y - uy * 8 + ux * 14);
+    g.lineTo(q.x - ux * 8 + uy * 14, q.y - uy * 8 - ux * 14);
+    g.closePath();
+    g.fill();
+  }
+  g.globalAlpha = 1;
+}

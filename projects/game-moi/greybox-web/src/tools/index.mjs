@@ -1,7 +1,7 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
-import { napCaiDat, coGiaoDien } from '../data/cai-dat.mjs';
+import { napCaiDat, coGiaoDien, giamChuyenDong, goiY } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { laDev } from '../data/dev.mjs';
@@ -13,6 +13,8 @@ import { capNhatCang } from '../ui/man/cang.mjs';
 import * as manBanDo from '../ui/man/ban-do.mjs';
 import { lopChung } from '../ui/lop.mjs';
 import { baoDong } from '../ui/bo.mjs';
+import { createChiDan } from './chi-dan.mjs';
+import { taoThanh, veDich } from '../ui/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import { xuatChuyen, tenFile, ghiHoiHuong } from '../metrics/index.mjs';
 import { soDaDoi, datSo } from '../params/index.mjs';
@@ -357,6 +359,16 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       trang.lucCham = -99;
     });
   }
+
+  // Chỉ dẫn người mới: một thanh chữ ở đáy màn, đích có vòng sáng. Không dừng game. Đăng ký trước HUD để vòng sáng nằm dưới minimap.
+  const chiDan = createChiDan(ctx);
+  const thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
+  if (thanh) lopChung(man).goc.append(thanh);
+  ctx.render.addOverlay((g, _, view) => {
+    const mo = goiY() && !trang.che ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
+    thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : 'bay');
+    if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong());
+  });
 
   ctx.render.addOverlay((g) => {
     if (!ctx.map || !ctx.player) return;

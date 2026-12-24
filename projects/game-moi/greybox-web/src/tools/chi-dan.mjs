@@ -1,0 +1,130 @@
+// Chỉ dẫn người mới (demo-d4.md mục 2 đến 4): mỗi lúc một câu, không khóa điều khiển, làm được rồi thì thôi.
+// Chỉ đọc ctx. Bước đã học nằm ở ctx.game.flags.daHoc nên theo bản lưu.
+import * as game from '../game/index.mjs';
+import { penetration } from '../player/collision.mjs';
+import { trongVien } from '../map/vien.mjs';
+
+const GIAY_DOC = 8;    // câu chỉ để đọc
+const GIAY_NHAY = 20;  // chưa làm thì đích nhấp nháy
+const KHOAN = 'TOL-604';
+const xa = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+
+/** Hai vòng sáng của chuyến đầu: 12 u và 19 u từ cửa khí, theo hướng trống đầu tiên. */
+export function vongSang(map) {
+  const { x, z } = map.spawn;
+  for (const do_ of [0, 15, -15, 30, -30, 45, -45, 60, -60]) {
+    const a = (do_ * Math.PI) / 180;
+    const [p, q] = [12, 19].map((r) => ({ x: x + Math.cos(a) * r, z: z + Math.sin(a) * r }));
+    const trong = (v) => penetration(map, v.x, v.z, 1.8) <= 0 && (!map.rim?.vien || trongVien(map.rim.vien, v.x, v.z));
+    if (trong(p) && trong(q)) return [p, q];
+  }
+  return [];
+}
+
+const ganNhat = (p, ds, r, dat = () => true) => ds.filter((v) => dat(v) && xa(p, v) <= r).sort((a, b) => xa(p, a) - xa(p, b))[0] ?? null;
+const node = (kind, r) => (s) => ganNhat(s.p, s.map.nodes ?? [], r, (n) => !n.done && n.kind === kind);
+const duSua = (s) => {
+  const co = { ...s.g.storage.items };
+  for (const m of s.ctx.cargo?.stacks ?? []) co[m.itemId] = (co[m.itemId] ?? 0) + m.qty;
+  return !s.g.rooms.KH04 && game.kiemSua(s.ctx, 'KH04').inputs.every((i) => (co[i.itemId] ?? 0) >= i.qty);
+};
+const oxy = (s) => s.p.oxygen / s.p.oxygenMax;
+const bay = (s) => s.g.where === 'trip' && s.ctx.trip?.state === 'flying' && !s.man;
+const ngoai = (s) => bay(s) && s.map.scene !== 'cinder';
+const man = (...ds) => (s) => ds.includes(s.man);
+
+// Thứ tự là độ ưu tiên. khi: hiện được chưa. xong: học được rồi. giay: đọc đủ chừng này giây thì thôi. dich: chỗ cần nhìn tới.
+// moiChuyen: nhắc lại ở mỗi chuyến, không vào bản lưu.
+export const BUOC = [
+  { id: 'demo.oxy25', canh: true, moiChuyen: true, giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.25 },
+  { id: 'tut.t14', canh: true, khi: (s) => bay(s) && (s.ctx.creatures ?? []).some((c) => c.attack?.phase === 'telegraph' && xa(c, s.p) < 7), xong: (s) => s.dem.ne > 0 },
+  { id: 'tut.t39', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'slipping', xong: (s) => s.dem.giuLai > 0 || s.dem.thoat > 0 },
+  { id: 'tut.t19', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'holding', xong: (s) => s.dem.bat > 0 || s.dem.chet > 0 },
+  { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0, dich: (s) => ({ ...s.vong[0], r: 1.6 }), xong: (s) => ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6 },
+  { id: 'tut.t05', bo: 20, sau: 'tut.t04', khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0, dich: (s) => ({ ...s.vong[1], r: 1.8 }), xong: (s) => ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[1]) < 1.8 && Math.hypot(s.p.vx, s.p.vz) < 0.6 },
+  { id: 'tut.t08', khi: (s) => bay(s) && s.ctx.gear?.slots.includes(KHOAN) && !!s.quang, dich: (s) => s.quang, xong: (s) => s.dem.vo > 0,
+    chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
+  { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },
+  { id: 'tut.t07', khi: (s) => bay(s) && !!node('Loose', 4)(s), dich: node('Loose', 4), xong: (s) => s.dem.nhat > 0 },
+  { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
+  { id: 'tut.t13', khi: (s) => bay(s) && !!s.con, dich: (s) => s.con, xong: (s) => s.dem.giu > 0 },
+  { id: 'demo.oxy50', giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.5 },
+  { id: 'demo.return', khi: (s) => ngoai(s) && !!s.map.corridor && (duSua(s) || oxy(s) <= 0.5), dich: (s) => { const c = s.map.corridor; return { x: (c.minX + c.maxX) / 2, z: Math.max(c.minZ + 2, Math.min(c.maxZ - 2, s.p.z)), r: 2.5 }; }, xong: (s) => s.dem.ve > 0 },
+  { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0 },
+  { id: 'demo.rim', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
+  { id: 'demo.nook', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
+  { id: 'tut.t15', khi: (s) => bay(s) && !!s.beacon, dich: (s) => s.beacon, xong: (s) => s.p.hold?.type === 'recall' },
+  { id: 'tut.t06', giay: GIAY_DOC, khi: (s) => bay(s) && s.ctx.trip.time > 15, xong: (s) => s.dem.nhat > 0 },
+  // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
+  { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
+  { id: 'tut.t30', khi: man('tinhday'), xong: (s) => s.man !== 'tinhday' && s.g.where === 'station' && s.lucBuoc['tut.t30'] > 0 },
+  { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && s.g.tripIndex > 0 && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
+  { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04, xong: (s) => s.man === 'bando' },
+  { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0, xong: (s) => s.g.tripIndex > 0 },
+  { id: 'tut.t21', khi: man('menu'), xong: (s) => s.g.where === 'port' },
+  { id: 'tut.t22', giay: GIAY_DOC, khi: (s) => s.g.where === 'port' && !s.man && (s.ctx.trade?.docks ?? []).some((d) => d.ship?.state === 'waiting') },
+  { id: 'tut.t26', khi: man('baocao'), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
+];
+
+/** Bộ nhớ của một lần mở trang. goi(manDangMo, giay) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
+export function createChiDan(ctx) {
+  let dem = {};
+  let chuyen = new Set(); // bước moiChuyen đã đọc trong chuyến này
+  let luc = {}; // id -> tổng số giây đã hiện
+  let cu = -1;
+  let vong = null; // { map, ds }
+  let beam = 'idle';
+  const them = (k) => { dem[k] = (dem[k] ?? 0) + 1; };
+  const moi = () => { dem = { nhat: 0, vo: 0, thung: 0, bat: 0, chet: 0, giu: 0, giuLai: 0, thoat: 0, dash: 0, ne: 0, ve: 0 }; };
+  moi();
+  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); });
+  ctx.events.on('node:done', ({ nodeId } = {}) => {
+    const k = ctx.map?.nodes?.find((n) => n.id === nodeId)?.kind;
+    them({ Loose: 'nhat', Node: 'vo', Container: 'thung' }[k] ?? 'khac');
+  });
+  ctx.events.on('creature:captured', () => them('bat'));
+  ctx.events.on('creature:died', () => them('chet'));
+  ctx.events.on('creature:held', ({ held } = {}) => { if (held) them('giu'); });
+  ctx.events.on('player:dash', () => {
+    them('dash');
+    if ((ctx.creatures ?? []).some((c) => c.attack?.phase === 'telegraph' && xa(c, ctx.player) < 7)) them('ne');
+  });
+  ctx.events.on('trip:end', ({ state } = {}) => { if (state === 'extracted') them('ve'); });
+
+  return {
+    goi(manMo, giay) {
+      const g = ctx.game;
+      const dt = cu < 0 ? 0 : Math.max(0, Math.min(0.5, giay - cu));
+      cu = giay;
+      if (!g || !ctx.map || !ctx.player) return null;
+      const hoc = (g.flags.daHoc ??= {});
+      if (vong?.map !== ctx.map) vong = { map: ctx.map, ds: ctx.map.scene === 'cinder' ? [] : vongSang(ctx.map) };
+      const nay = ctx.gear?.beam?.state ?? 'idle';
+      if (beam === 'slipping' && nay === 'holding') them('giuLai');
+      if (beam === 'slipping' && nay === 'idle') them('thoat');
+      beam = nay;
+      const p = ctx.player;
+      const s = {
+        ctx, g, p, map: ctx.map, man: manMo, dem, vong: vong.ds, lucBuoc: luc,
+        quang: ganNhat(p, ctx.map.nodes ?? [], 5, (n) => !n.done && n.kind === 'Node' && n.contentId === 'SLV-102'),
+        con: ganNhat(p, ctx.creatures ?? [], 5, (c) => c.hp > 0 && !c.part),
+        beacon: ganNhat(p, ctx.map.beacons ?? [], 7, (b) => b.active !== false),
+        ngach: ganNhat(p, (ctx.map.pockets ?? []).filter((v) => v.open).flatMap((v) => v.mouths), 13),
+      };
+      let chon = null;
+      for (const b of BUOC) {
+        if (hoc[b.id] || chuyen.has(b.id)) continue;
+        if (b.xong?.(s) && (!b.sau || hoc[b.sau])) { hoc[b.id] = 1; continue; }
+        if (!chon && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
+      }
+      if (!chon) return null;
+      luc[chon.id] = (luc[chon.id] ?? 0) + dt;
+      if (luc[chon.id] >= (chon.giay ?? chon.bo ?? Infinity)) {
+        if (chon.moiChuyen) { chuyen.add(chon.id); luc[chon.id] = 0; } else hoc[chon.id] = 1;
+        return null;
+      }
+      const d = chon.dich?.(s);
+      return { ma: chon.chu?.(s) ?? chon.id, phim: chon.phim?.(s) ?? {}, canh: !!chon.canh, dich: d ? { x: d.x, z: d.z, r: d.r ?? 1 } : null, nhay: !chon.giay && luc[chon.id] > GIAY_NHAY };
+    },
+  };
+}

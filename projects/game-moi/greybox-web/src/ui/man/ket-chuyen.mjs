@@ -9,6 +9,7 @@ const the = (m) => ({ ten: m.ten, soLuong: m.soLuong, sao: m.sao, chet: m.chet, 
 function giu(mo, lam) {
   return man({
     ten: 'Chuyến thất bại, chọn 1 món giữ lại',
+    phu: mo.phu,
     than: [
       panel({ ten: 'Trong Cargo', khoa: 'loot', con: luoi(mo.loot.map((m) => theVat({ ...the(m), chon: m.chon, khoa: `loot:${m.i}`, lam: () => lam.chonGiu?.(m.i) }))) }),
       panel({
@@ -36,6 +37,7 @@ function ve(mo, lam) {
         mo.giuLai && el('div', null, `Giữ lại được: ${mo.giuLai}`),
         mo.nhiemVu && el('div', null, '✓ Vật nhiệm vụ không mất'),
         mo.baoMoc && el('div', null, mo.baoMoc),
+        mo.dongVien && el('div', null, mo.dongVien),
       ],
     })],
     chan: chanNut([{ phim: 'Enter', chu: 'Tiếp tục' }], [laFocus(nut({ chu: 'Tiếp tục', chinh: true, lam: lam.tiepTuc }))]),

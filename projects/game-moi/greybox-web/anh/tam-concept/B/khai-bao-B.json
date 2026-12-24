@@ -505,6 +505,56 @@
    "file": "tam-concept/B/TOL-401_icon.webp",
    "type": "icon",
    "nguon": "C/16-concept-art-v2/trang-bi/gp_bo_kich_nguon.png"
+  },
+  "UPG-OXY-1": {
+   "file": "tam-concept/B/UPG-OXY-1.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi-mac/manh"
+  },
+  "UPG-BAG-1": {
+   "file": "tam-concept/B/UPG-BAG-1.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi-mac/manh"
+  },
+  "UPG-THR-1": {
+   "file": "tam-concept/B/UPG-THR-1.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi-mac/manh"
+  },
+  "UPG-ENV-1": {
+   "file": "tam-concept/B/UPG-ENV-1.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi-mac/manh"
+  },
+  "UPG-TET-2": {
+   "file": "tam-concept/B/UPG-TET-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_tether.png"
+  },
+  "UPG-DRL-2": {
+   "file": "tam-concept/B/UPG-DRL-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_mining_drill.png"
+  },
+  "UPG-THC-2": {
+   "file": "tam-concept/B/UPG-THC-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_thermal_cutter.png"
+  },
+  "UPG-SVC-2": {
+   "file": "tam-concept/B/UPG-SVC-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_salvage_cutter.png"
+  },
+  "UPG-STA-2": {
+   "file": "tam-concept/B/UPG-STA-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_stasis_gun.png"
+  },
+  "UPG-RIF-2": {
+   "file": "tam-concept/B/UPG-RIF-2.webp",
+   "type": "icon",
+   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
   }
  }
 }

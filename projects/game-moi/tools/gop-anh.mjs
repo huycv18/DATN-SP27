@@ -8,18 +8,20 @@ const ANH = 'greybox-web/anh';
 const TRAN_MB = 12; // đề bài Demo web
 const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
 const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim', 'room']);
-const NOI = new Set(['ingrid', 'linh']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
+const NOI = new Set(['ingrid', 'linh', 'tikko']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
 const pictures = {}; // hình cho màn giao diện: 'KH05:broken', 'ingrid:vui'
 // Giữ từ bảng cũ: trời sao và hai khối Ember không gắn mảnh rách.
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
 const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
 const icons = {};
 for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
-  'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json']) {
+  'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
+  'tam-concept/E/khai-bao-E.json', 'tam-concept/nen/khai-bao-nen.json']) {
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
     if (o.type === 'portrait' && !NOI.has(o.nguoi)) continue;
+    if (o.type === 'background') { pictures[ten] = o.file; continue; }
     if (o.type === 'picture' || o.type === 'portrait') pictures[[o.room ?? o.nguoi, o.state].filter(Boolean).join(':')] = o.file;
     else if (o.type === 'icon') icons[ten.replace(/_icon$/, '')] = o.file;
     // Nền L2 mới đã tối và mềm sẵn, không qua bộ lọc của lớp.

@@ -856,8 +856,19 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ctx.game?.where === 'port' && ctx.trade?.layout) {
         sky(cam, time);
         painter.formula = null;
-        const san = findImage(['keel:floor'], { types: ['floor'] });
-        drawPort(g, cam, ctx, time, san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [Math.SQRT1_2, -Math.SQRT1_2])));
+        const san = findImage(['PORT-FLOOR', 'keel:floor'], { types: ['floor'] });
+        const vach = findImage(['PORT-WALL'], { box: true, types: ['block'] });
+        drawPort(g, cam, ctx, time, {
+          lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [Math.SQRT1_2, -Math.SQRT1_2])),
+          vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
+          // Đặt hình đúng chỗ, trả false khi chưa có hình.
+          dat: (c2, key, p, state = null) => {
+            const e = findImage([key], { state });
+            if (!e || (state && e.state !== state && key === 'PORT-DOCK')) return false;
+            painter.sprite(c2, e.img, spriteBox(e, ...basePoint(p.x, p.z, 0, P)));
+            return true;
+          },
+        });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;

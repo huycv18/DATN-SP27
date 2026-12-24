@@ -1,10 +1,18 @@
 // Hết chương 1 (greybox dừng ở đây).
 import { el, nut } from '../bo.mjs';
+import { nenTranh } from '../hinh-vat.mjs';
 import { hop, laFocus } from './chung.mjs';
 
 export const id = 'het-chuong';
 
-export const dung = (mo, lam = {}) => hop({
+export function dung(mo, lam = {}) {
+  const e = khung(mo, lam);
+  const nen = nenTranh('nen-ket-chuong', '75% 50%');
+  if (nen) { e.classList.add('co-tranh', 'ben-phai'); e.prepend(nen); }
+  return e;
+}
+
+const khung = (mo, lam) => hop({
   ten: 'Hết chương 1',
   than: mo.dong.map((d) => el('div', null, d)),
   chan: [nut({ chu: 'Về màn mở đầu', lam: lam.veMoDau }), laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep }))],

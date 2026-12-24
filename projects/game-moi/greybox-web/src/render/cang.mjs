@@ -81,13 +81,23 @@ function goods(g, cam, p, key, lift) {
 const wide = createCamera();
 export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
-// lot(cam, poly): lát sàn bằng texture, không có thì sàn phẳng.
-export function drawPort(g, baseCam, ctx, time, lot = null) {
+// hinh: { lot(cam, poly) lát sàn, vach(cam, hộp) vẽ vách, dat(cam, khóa, chỗ, trạng thái) đặt hình }. Thiếu cái nào thì vẽ khối cái đó.
+export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false } = {}) {
   const t = ctx.trade;
   const { layout } = t;
   const cam = portCamera(baseCam);
   const P = cam.proj();
   floor(g, cam, layout.half, lot);
+  // Vách sau cao 1,4 u, ba vách kia 0,4 u cho dễ nhìn, chừa cửa ở ba dock. Vách dưới vẽ sau cùng.
+  const { u: U, v: V } = layout.half;
+  const DAY = 0.3;
+  const CUA = 1.75; // nửa bề rộng cửa dock
+  const tuong = (u0, v0, u1, v1, h) => { const p = toWorld((u0 + u1) / 2, (v0 + v1) / 2); vach?.(cam, { id: `cang:${u0}:${v0}`, x: p.x, z: p.z, w: u1 - u0, d: v1 - v0, rotDeg: -45, h }); };
+  const [[d1], [, d2], [d3]] = layout.docks.map(uvOf);
+  for (const [a, b] of [[-U - DAY, d1 - CUA], [d1 + CUA, U + DAY]]) tuong(a, V, b, V + DAY, 1.4);
+  tuong(-U - DAY, -V, -U, V, 0.4);
+  for (const [a, b] of [[d2 + CUA, V], [-V, d2 - CUA]]) tuong(U, a, U + DAY, b, 0.4);
+  const vachDuoi = () => { for (const [a, b] of [[-U - DAY, d3 - CUA], [d3 + CUA, U + DAY]]) tuong(a, -V - DAY, b, -V, 0.4); };
 
   // Ô đậu trên sàn trước mỗi tàu. Kẹt khóa neo thì gạch chéo đỏ.
   layout.docks.forEach((d, i) => {
@@ -108,24 +118,32 @@ export function drawPort(g, baseCam, ctx, time, lot = null) {
   const add = (p, draw) => items.push({ depth: P.depth(p.x, p.z), draw });
 
   const { fab, stash, cooling: cool, waste } = layout;
-  add(fab, () => prism(g, cam, box(fab.x, fab.z, 1.2, 1.2), 1.2, t.overheated ? '#B0524A' : '#5C6B9A'));
+  add(fab, () => dat(cam, 'PORT-FAB', fab, t.overheated ? 'hot' : null) || prism(g, cam, box(fab.x, fab.z, 1.2, 1.2), 1.2, t.overheated ? '#B0524A' : '#5C6B9A'));
   layout.counter.forEach((p, i) => add(p, () => {
-    prism(g, cam, box(p.x, p.z, 0.8, 0.8), 0.5, '#4B5680');
+    if (!dat(cam, 'PORT-COUNTER', p)) prism(g, cam, box(p.x, p.z, 0.8, 0.8), 0.5, '#4B5680');
     if (t.counter[i]) goods(g, cam, p, t.counter[i], 0.5);
   }));
-  add(stash, () => prism(g, cam, box(stash.x, stash.z, 1, 0.8), 0.5, '#6B5A40'));
-  add(cool, () => cylinder(g, cam, cool.x, cool.z, 0.45, 0.9, '#4FA8C8'));
+  add(stash, () => dat(cam, 'PORT-STASH', stash) || prism(g, cam, box(stash.x, stash.z, 1, 0.8), 0.5, '#6B5A40'));
+  add(cool, () => dat(cam, 'PORT-COOL', cool) || cylinder(g, cam, cool.x, cool.z, 0.45, 0.9, '#4FA8C8'));
   add(waste, () => {
+    if (dat(cam, 'PORT-WASTE', waste, t.waste >= 60 ? 'full' : null)) return;
     prism(g, cam, box(waste.x, waste.z, 0.9, 0.9), 0.3, '#5A5248');
     if (t.waste > 0) prism(g, cam, box(waste.x, waste.z, 0.7, 0.7), (0.7 * t.waste) / 100, '#9A8F4A', { y0: 0.3 });
   });
 
+  // Khung dock ôm chỗ tàu đậu. Dock phải tách phần trước để tàu nằm lọt giữa.
+  layout.docks.forEach((d, i) => {
+    const cho = toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }));
+    items.push({ depth: P.depth(cho.x, cho.z) + 1.3, draw: () => dat(cam, 'PORT-DOCK', cho, ['len', 'phai', 'xuong'][i]) });
+    if (i === 1) items.push({ depth: P.depth(cho.x, cho.z) - 1.3, draw: () => dat(cam, 'PORT-DOCK', cho, 'phai_truoc') });
+  });
   t.docks.forEach((dock, i) => {
     if (!dock.ship) return;
     const p = toWorld(...shipSpot(ctx, uvOf(layout.docks[i]), i, dock.ship));
     const color = SHIPS[dock.ship.type] ?? SHIPS.TA02;
     const along = i === 1 ? 45 : -45; // thân tàu nằm song song mép sàn
     add(p, () => {
+      if (dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null)) return;
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);
       prism(g, cam, box(p.x, p.z, 0.9, 0.6, along), 0.4, shade(color, 1.25), { y0: 0.7 });
     });
@@ -152,6 +170,7 @@ export function drawPort(g, baseCam, ctx, time, lot = null) {
 
   items.sort((a, b) => b.depth - a.depth); // xa vẽ trước
   for (const item of items) item.draw();
+  vachDuoi();
   if (t.hold) {
     const s = cam.toScreen(me.x, me.z, 0.5);
     holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);

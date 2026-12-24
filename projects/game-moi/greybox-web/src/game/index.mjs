@@ -369,7 +369,10 @@ export function ngu(ctx) {
 
 // ---- Chuyến ----
 
+// Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn, đủ chỗ học từng thao tác (demo-d4.md bước 9). Dò lại bằng tools/do-seed-dau.mjs khi đổi bộ ghép.
+export const SEED_DAU = 325;
 export function seedChuyen(saveSeed, tripIndex) {
+  if (tripIndex === 1) return SEED_DAU;
   let h = (saveSeed ^ Math.imul(tripIndex, 0x9e3779b1)) >>> 0;
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
   return (h ^ (h >>> 13)) >>> 0;

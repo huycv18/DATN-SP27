@@ -3629,6 +3629,174 @@
     "w": 1.6,
     "d": 0.8
    }
+  },
+  "PORT-FAB": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-FAB.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   }
+  },
+  "PORT-FAB_hot": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-FAB_hot.webp",
+   "pxPerU": 108,
+   "anchorUp": 51,
+   "base": {
+    "w": 1.2,
+    "d": 1.2
+   },
+   "state": "hot"
+  },
+  "PORT-COUNTER": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-COUNTER.webp",
+   "pxPerU": 108,
+   "anchorUp": 34,
+   "base": {
+    "w": 0.8,
+    "d": 0.8
+   }
+  },
+  "PORT-STASH": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-STASH.webp",
+   "pxPerU": 108,
+   "anchorUp": 33,
+   "base": {
+    "w": 1,
+    "d": 0.8
+   }
+  },
+  "PORT-COOL": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-COOL.webp",
+   "pxPerU": 108,
+   "anchorUp": 39,
+   "base": {
+    "r": 0.45
+   }
+  },
+  "PORT-WASTE": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-WASTE.webp",
+   "pxPerU": 108,
+   "anchorUp": 38,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   }
+  },
+  "PORT-WASTE_full": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-WASTE_full.webp",
+   "pxPerU": 108,
+   "anchorUp": 38,
+   "base": {
+    "w": 0.9,
+    "d": 0.9
+   },
+   "state": "full"
+  },
+  "PORT-TA01": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-TA01.webp",
+   "pxPerU": 108,
+   "anchorUp": 38,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   }
+  },
+  "PORT-TA01_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-TA01_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 71,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc"
+  },
+  "PORT-TA02": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-TA02.webp",
+   "pxPerU": 108,
+   "anchorUp": 34,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   }
+  },
+  "PORT-TA02_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-TA02_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 71,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc"
+  },
+  "PORT-DOCK_len": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-DOCK_len.webp",
+   "pxPerU": 108,
+   "anchorUp": 7,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len"
+  },
+  "PORT-DOCK_phai": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-DOCK_phai.webp",
+   "pxPerU": 108,
+   "anchorUp": 107,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai"
+  },
+  "PORT-DOCK_phai_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-DOCK_phai_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 133,
+   "base": {
+    "w": 1.85,
+    "d": 3.5
+   },
+   "state": "phai_truoc"
+  },
+  "PORT-DOCK_xuong": {
+   "type": "sprite",
+   "file": "tam-concept/E/PORT-DOCK_xuong.webp",
+   "pxPerU": 108,
+   "anchorUp": 140,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong"
+  },
+  "PORT-FLOOR": {
+   "type": "floor",
+   "pxPerU": 108,
+   "file": "tam-concept/E/PORT-FLOOR.webp"
+  },
+  "PORT-WALL": {
+   "type": "block",
+   "pxPerU": 108,
+   "top": "tam-concept/E/PORT-WALL_top.webp",
+   "side": "tam-concept/E/PORT-WALL_side.webp"
   }
  },
  "use": {
@@ -4000,6 +4168,43 @@
   "DeadPod": [
    "POD-tat"
   ],
+  "PORT-FAB": [
+   "PORT-FAB",
+   "PORT-FAB_hot"
+  ],
+  "PORT-COUNTER": [
+   "PORT-COUNTER"
+  ],
+  "PORT-STASH": [
+   "PORT-STASH"
+  ],
+  "PORT-COOL": [
+   "PORT-COOL"
+  ],
+  "PORT-WASTE": [
+   "PORT-WASTE",
+   "PORT-WASTE_full"
+  ],
+  "PORT-TA01": [
+   "PORT-TA01",
+   "PORT-TA01_doc"
+  ],
+  "PORT-TA02": [
+   "PORT-TA02",
+   "PORT-TA02_doc"
+  ],
+  "PORT-DOCK": [
+   "PORT-DOCK_len",
+   "PORT-DOCK_phai",
+   "PORT-DOCK_phai_truoc",
+   "PORT-DOCK_xuong"
+  ],
+  "PORT-FLOOR": [
+   "PORT-FLOOR"
+  ],
+  "PORT-WALL": [
+   "PORT-WALL"
+  ],
   "SLV-101": [
    "SLV-101"
   ],
@@ -4108,7 +4313,17 @@
   "TOL-604": "tam-concept/B/TOL-604_icon.webp",
   "TOL-605": "tam-concept/B/TOL-605_icon.webp",
   "TOL-606": "tam-concept/B/TOL-606_icon.webp",
-  "TOL-401": "tam-concept/B/TOL-401_icon.webp"
+  "TOL-401": "tam-concept/B/TOL-401_icon.webp",
+  "UPG-OXY-1": "tam-concept/B/UPG-OXY-1.webp",
+  "UPG-BAG-1": "tam-concept/B/UPG-BAG-1.webp",
+  "UPG-THR-1": "tam-concept/B/UPG-THR-1.webp",
+  "UPG-ENV-1": "tam-concept/B/UPG-ENV-1.webp",
+  "UPG-TET-2": "tam-concept/B/UPG-TET-2.webp",
+  "UPG-DRL-2": "tam-concept/B/UPG-DRL-2.webp",
+  "UPG-THC-2": "tam-concept/B/UPG-THC-2.webp",
+  "UPG-SVC-2": "tam-concept/B/UPG-SVC-2.webp",
+  "UPG-STA-2": "tam-concept/B/UPG-STA-2.webp",
+  "UPG-RIF-2": "tam-concept/B/UPG-RIF-2.webp"
  },
  "pictures": {
   "KH01:broken": "tam-concept/D/KH01_broken.webp",
@@ -4134,7 +4349,10 @@
   "linh:lich_su": "tam-concept/chan-dung/linh_lich_su.webp",
   "linh:boi_roi": "tam-concept/chan-dung/linh_boi_roi.webp",
   "linh:lo": "tam-concept/chan-dung/linh_lo.webp",
-  "linh:cuoi_nguong": "tam-concept/chan-dung/linh_cuoi_nguong.webp"
+  "linh:cuoi_nguong": "tam-concept/chan-dung/linh_cuoi_nguong.webp",
+  "tikko:binh_thuong": "tam-concept/E/tikko_tau.webp",
+  "nen-mo-dau": "tam-concept/nen/nen-mo-dau.webp",
+  "nen-ket-chuong": "tam-concept/nen/nen-ket-chuong.webp"
  },
  "trimSpacing": 3,
  "formula": {

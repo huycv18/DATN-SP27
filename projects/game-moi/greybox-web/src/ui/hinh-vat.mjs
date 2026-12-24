@@ -28,10 +28,16 @@ export function hinhMan(khoa, lop) {
   Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
   return e;
 }
+/** Tranh nền phủ cả màn, nằm sau mọi panel. viTri: object-position của Art, giữ phần chính khi khung đổi tỷ lệ. */
+export function nenTranh(khoa, viTri) {
+  const e = hinhMan(khoa, 'ui-nen-tranh');
+  if (e) e.style.objectPosition = viTri;
+  return e;
+}
 const KHOANG = { ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
 export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
-const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh' };
-/** Chân dung người nói. Người chưa có hình (Tikko, Bram, trạm) thì null. */
+const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko' };
+/** Chân dung người nói. Người chưa có hình (Bram, trạm) thì null. */
 export const chanDung = (ten, mat = 'binh_thuong') => hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung');
 
 /** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
