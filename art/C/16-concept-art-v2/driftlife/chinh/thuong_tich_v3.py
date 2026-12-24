@@ -61,4 +61,8 @@ if __name__ == "__main__":
         for m in range(3):
             p = T.DL.den(V.hinh(ten, m, khung=(128, 150)))
             to.alpha_composite(p, (236 + 411 * i + 137 * m + (137 - p.width) // 2, 1180 - p.height // 2))
-    to.convert("RGB").save(V.C / "muc-thuong-tich-v3.png")
+    im = to.convert("RGB")  # người dùng chốt 2026-12-24
+    d = ImageDraw.Draw(im)
+    d.rectangle((1500, 20, 1920, 56), fill=im.getpixel((10, 10)))
+    d.text((1880, 26), "Ảnh AI, concept, duyệt 2026-12-24", font=T.TT.f(19, True), fill=(180, 70, 20), anchor="ra")
+    im.save(V.C / "muc-thuong-tich-v3.png")

@@ -24,10 +24,10 @@ NHOM = [
         ("rong", "Sting Krill", "Lao ra màu đỏ. Lúc chết thân cong ôm nhẹ.", D + "trang-thai-sting-krill-v2.png"),
         ("rong", "Skitter Ray (tạm chốt)", "Không ra đòn. Viền sáng mảnh để nổi trên trời tối.", D + "trang-thai-skitter-ray-v3.png"),
         ("rong", "Arc Eel", "Phóng điện màu tím, quấn từng vòng như lò xo. Lúc tê liệt thân uốn sóng.", D + "trang-thai-arc-eel-v2.png"),
+        ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]
-CHUA = [("Mức thương tích của quái", "Tạm chốt ý: rách cánh, gãy càng, vết dao cắt. Đang vẽ lại cho đẹp"),
-        ("Bốn góc, biểu cảm của Việt và Niamh", "Làm theo dáng mới"), ("Daskel, Maro", "Đang làm dáng chính"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+CHUA = [("Bốn góc, biểu cảm của Việt và Niamh", "Đã vẽ, chờ duyệt. Tóc Niamh đang chọn kiểu mới"), ("Daskel, Maro", "Đã vẽ dáng chính, chờ duyệt"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
 
 
 def anh(f):
