@@ -1,4 +1,4 @@
-"""Tờ so tóc Niamh: C và C đảo chiều, cùng cỡ, kèm tô đen.
+"""Tờ so tóc Niamh: v9 và v10, cùng cỡ, kèm tô đen.
 Mặt và thân ảnh sinh khớp bản chốt nên không ghép đè.  Chạy: python -X utf8 -I ghep_so_toc.py
 """
 import sys
@@ -36,7 +36,7 @@ def cat(im):
 
 
 mo = lambda t: Image.open(O / f"gen/{t}.png").convert("RGB").resize(goc.size, Image.LANCZOS)
-hinh = [("C", mo("niamh-v8-1")), ("C đảo chiều", mo("niamh-v9-1"))]
+hinh = [("v9", mo("niamh-v9-1")), ("v10: đuôi lượn vào lại", mo("niamh-v10-1"))]
 mat_na = [cat(im) for _, im in hinh]
 ys, xs = np.nonzero(np.any(mat_na, axis=0))
 khung = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)  # cùng một khung nên cùng tỉ lệ
