@@ -474,20 +474,9 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 
 Phản hồi bật tắt được từng lớp khi thử. Chi tiết art nhân vật ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md) mục 7.
 
-### 7c. Hướng sprite nhân vật (isometric)
+### 7c. Hướng quay nhân vật (model 3D)
 
-Sprite 2D quay mặt về camera, hướng vẽ cố định theo màn. Đề xuất, chưa chốt (artist chọn theo `art/art-style-chung.md` mục 9): 2 hướng vẽ chéo xuống và chéo lên, lật gương ra 4 trục lưới.
-
-| Hướng trên mặt phẳng | Trên màn | Hướng vẽ | Lật gương |
-|---|---|---|---|
-| +X | Chéo lên phải | Chéo lên | Không |
-| +Z | Chéo lên trái | Chéo lên | Có |
-| -Z | Chéo xuống phải | Chéo xuống | Không |
-| -X | Chéo xuống trái | Chéo xuống | Có |
-| W, S | Giữa hai trục | Chéo lên cho W, chéo xuống cho S | Giữ nhánh trái phải của lần trước, mặc định phải |
-| D, A | Giữa hai trục | Phải cho D, trái cho A | Giữ nhánh lên xuống của lần trước, mặc định xuống |
-
-Khoảng 48 bộ hình mỗi skin so với 100 nếu vẽ 4 hướng. Hướng ngắm thật đọc từ vạch ngắm, không từ sprite. Phương án lùi nếu playtest thấy sai: thêm hướng vẽ ngang cho riêng clip Bay.
+Nhân vật người chơi là model 3D (LOCKED, Lead 2026-12-24), nên không có hướng vẽ sprite và không lật gương. Ngoài không gian model quay theo hướng bay, chỉ quay về con trỏ khi dùng trang bị (luật 2). Trong trạm model quay theo hướng đi (mục 2.8). Cách ghép model vào cảnh 2D ở `ky-thuat.md` luật 36c. Hướng ngắm thật vẫn đọc từ vạch ngắm.
 
 ## 7b. Cảm giác (game feel)
 
@@ -584,3 +573,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-24 | Emergency Oxygen Cache: hai điểm mỗi chuyến, một ở Giữa, một ở Xa, mỗi điểm một lần | `map.md` mục 3.1, 3.8 | gd-world |
 | 2026-12-24 | Emergency Oxygen Cache: bốn điểm mỗi chuyến, hai ở Giữa, hai ở Xa. Recall Beacon: ba điểm | `map.md` mục 3.7, 3.8 | gd-world |
 | 2026-12-24 | Lead chốt sau khi bay thử: camera size 6,5 (2.7b và mục 5 tính lại), thân quay theo hướng bay và chỉ quay về con trỏ khi dùng trang bị (luật 2, 6, bảng phím), dòng đẩy rìa map không tính vào trần lực ngoài 12 u/s (luật 8) | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Lead chốt nhân vật người chơi là model 3D: 7c bỏ số hướng vẽ sprite và lật gương, thay bằng model quay theo hướng | DECISIONS 2026-12-24 | gd-tech |

@@ -33,7 +33,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 1. Thang tỉ lệ `MVP`: người trưởng thành cao 1 u. Mỗi hồ sơ ghi chiều cao theo u. Cỡ hiển thị mục tiêu 108 điểm ảnh một u trên màn 1080p, nguồn vẽ gấp 4 lần.
 2. Silhouette test `MVP`: tô đen cả nhóm trong cùng cảnh, ở cỡ hiển thị, phải phân biệt từng nhân vật trong 1 giây. Mỗi nhân vật có ít nhất hai đặc điểm ngoại hình nhận ra được khi tô đen (hình mũ, tỉ lệ thân, đồ mang sau lưng, phụ kiện).
 3. Màu `MVP`: mỗi nhân vật có một màu nhận diện (nhấn lớn) và tối đa 6 màu chính cộng 2 màu nhấn nhỏ. Bão hòa luôn là kênh S của HSV, đo bằng công cụ lấy mẫu màu. Người chơi dùng nhấn từ 70% ở mảng màu slot trên bộ EVA trắng. Vải trắng của đồ trạm và EVA theo hình là `#F5ECE0` (ngả ấm), khác The Wardens ở chỗ không đi cặp với lục acid. Người vớt và thương nhân dùng nhấn tới 45%. Giáp và cờ của chế độ The Wardens dùng cặp trắng xương và lục acid, không ai khác dùng. Sevra khi bỏ mạng không dùng cặp này.
-4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip. Chiều cao preset (0,8 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ của bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` (Lead 2026-12-24). Tỉ lệ sprite trong game Lead chưa nói, đang tạm dừng, chưa coi là đã đổi. Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
+4. Rig `MVP`: một bộ xương chung cho nhân loại, chung mọi clip (từ 2026-12-24 người chơi là model 3D còn người vớt là 2D, hai bên có còn chung rig hay không: TBD). Chiều cao preset (0,8 đến 1,2 u) là scale đều của rig, chênh tối đa 20% quanh 1,0 u. Mỗi preset người chơi được chỉnh riêng tỉ lệ xương đầu, vai, hông, tay, chân trong khoảng 0,8 đến 1,25 lần (bảng Tỉ lệ preset ở 2b.1, Lead duyệt 2026-11-26, `de-xuat-4-pc-vai-tam-ly.md`). Riêng PC-1 Việt và PC-4 Niamh: hình thiết kế, chân dung và hình dựng 3D theo tỉ lệ của bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` (Lead 2026-12-24). Tỉ lệ sprite trong game Lead chưa nói, đang tạm dừng, chưa coi là đã đổi. Phần còn lại phân biệt bằng hoán đổi bộ phận (mũ, bình Oxy, túi, phụ kiện). Trước khi vẽ hết clip, artist chạy thử Mang thành phẩm, Kéo vật, Ngạt trên cả 4 preset để kiểm méo. Chủng tộc The Veyl mỗi chủng một rig riêng, mức độ đơn giản. Ngoại lệ ghi tên: Wren (0,6 u) dùng rig trẻ em riêng đơn giản.
 5. Bộ đồ `MVP bậc 0 và 1`: người chơi lắp mảnh theo 4 trục (bình Oxy, Suit, bộ đẩy, Cargo) ở `nguoi-choi.md` mục 2.6, mỗi bậc là một biến thể mảnh, không vẽ lại cả nhân vật. Toolbelt cố định 4 ô nên không có biến thể theo số ô (LOCKED D-EXP-40). Cấp vũ khí và dụng cụ là của từng người, hình thiết bị do `vat-pham.md` giữ.
 6. Màu và hình slot `MVP`: slot gán cố định theo slot, không theo người, hiện trên HUD đồng đội và ping kèm hình để không chỉ dựa vào màu: Slot 1 ▽ cam `#F26B1D`, Slot 2 ○ lam ngọc `#1FB5D6`, Slot 3 □ vàng chanh `#D8E21F`, Slot 4 ◇ hồng tím `#D6309B`. Việt đổi từ ○ sang ▽, Jonas nhận ○ (2026-12-24). Bảng này là nguồn duy nhất, `ux-ui.md` đọc từ đây.
     Màu slot cũng dùng cho viền nét đứt khi người chơi bị lớp 0 che và cho vòng tầm bay (ellipse trên mặt phẳng lớp 1) ngoài không gian (`nguoi-choi.md` mục 7). Hex không đổi, vẫn đọc từ bảng này.
@@ -80,7 +80,7 @@ Vai: người sống sót của Ember, kíp vận hành trạm, không ai là ch
 
 Đồng phục ngoài không gian dùng chung cho Việt và Niamh, may theo vóc, chỉ khác màu slot và ký hiệu: mũ bầu kính vỏ trắng vành màu slot, hai đèn vuông, vòng cổ kim loại, tấm vai ngực màu slot mang ký hiệu, hộp điều khiển có đồng hồ áp nối ống về ba lô, ba lô nắp màu slot có đèn tròn và ăng-ten gập, khớp vải navy ở vai và khuỷu, vòng kim loại ở bắp tay, cổ tay, eo, dải màu slot ở bắp tay và đùi, đai và túi đùi navy, đệm gối, găng navy, bốt navy cổ màu slot. Dưới đáy ba lô có một vòi đẩy nhỏ bằng thép xám ngay từ cấp 0, lửa đẩy ngắn màu xanh lam nhạt. Lên Thruster cấp 1 thì thay bằng vòi lớn (LOCKED, Lead 2026-12-24).
 
-Tỉ lệ preset (luật 4). Bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` là chuẩn cho mặt, dáng và tỉ lệ cơ thể của Việt và Niamh (Lead 2026-12-24, thay tranh artist 2026-12-23). Áp cho hình thiết kế, chân dung và hình dựng 3D, chưa áp cho sprite (chờ Lead). Số tạo hình dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
+Tỉ lệ preset (luật 4). Bốn hình đã chốt ở `art/C/05-nhan-vat/style-citizen-sleeper/` là chuẩn cho mặt, dáng và tỉ lệ cơ thể của Việt và Niamh (Lead 2026-12-24, thay tranh artist 2026-12-23). Áp cho hình thiết kế, chân dung và model 3D. Số tạo hình dưới bảng. Jonas và Mei giữ hệ số cũ trong 0,8 đến 1,25, chờ Lead, sau MVP:
 
 | Preset | Vai trong nhóm | Hình khối | Chiều cao | Đầu | Bề rộng vai | Hông | Tay, bàn tay | Chân |
 |---|---|---|---|---|---|---|---|---|
@@ -98,7 +98,7 @@ Tỉ lệ tạo hình (theo `art/C/05-nhan-vat/style-citizen-sleeper/ghi-chu.md`
 
 Đo trên hình đứng cạnh nhau, Niamh cao bằng 0,80 lần Việt trong trạm và 0,84 lần khi đội mũ ngoài không gian. GDD dùng 0,80 u. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
 
-Chưa thử tô đen hình mới ở cỡ hiện trên màn 83 px (1080p) và 55 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có sprite cùng clip.
+Chưa thử tô đen hình mới ở cỡ hiện trên màn 83 px (1080p) và 55 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có model trong game cùng clip.
 
 Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Mei 0,9, Niamh 0,80. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo nhỏ, Niamh hông rộng tay chân mảnh. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
 
@@ -245,9 +245,9 @@ Lính The Wardens: một bộ giáp trắng xương đường lục acid dùng c
 
 ## 7. Yêu cầu cho art, UI, tutorial, audio (gửi GDM để vào tab Assets)
 
-Yêu cầu chung: 2D vector, rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
+Yêu cầu chung: nhân vật người chơi là model 3D dựng từ tranh 2D (Lead 2026-12-24), NPC và thương nhân là 2D vector. Rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
-Tải art theo hướng (camera isometric, đợt 11): số hướng vẽ chưa chốt, đề xuất cách A của `art/art-style-chung.md` mục 9, tức 2 hướng vẽ (chéo xuống, chéo lên) lật gương ra 4 hướng chéo, bảng quy đổi 8 hướng ở `nguoi-choi.md` 7c. Theo cách A: ngoài không gian 17 clip thành 34 bộ hình, trong trạm 7 clip thành 14 bộ hình (gộp clip 2 và 3 vì đã có hai hướng vẽ), tổng 48 bộ mỗi skin. Cách B là 100 bộ, cách C là 125 bộ, bản 3 hướng cũ là 75 bộ. Số bộ hình ở các bảng dưới tính theo cách chốt cuối. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
+Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c), nên mỗi clip chỉ làm một lần trên rig, không nhân theo hướng vẽ. Ngoài không gian 17 clip, trong trạm 7 clip MVP. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
 
 Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin):
 
@@ -271,13 +271,12 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 16 | Ping chỉ tay | 0,3 | Không | MVP |
 | 17 | Bắn Plasma Tether (giữ, kéo theo mục tiêu) | 0,5 | Không | MVP |
 
-Clip trong trạm (isometric, đi 8 hướng dùng hướng vẽ theo bảng 7c của `nguoi-choi.md`, đề xuất 2 hướng vẽ chéo xuống và chéo lên, lật gương):
+Clip trong trạm (isometric, đi 8 hướng, model quay theo hướng đi, `nguoi-choi.md` 7c):
 
 | # | Clip | Thời lượng | Loop | Nhãn |
 |---|---|---|---|---|
 | 1 | Idle | 2,0 | Có | MVP |
-| 2 | Đi (cách A: một clip, hai hướng vẽ chéo xuống và chéo lên, lật gương cho trái, phải) | 0,8 | Có | MVP |
-| 3 | Đi hướng vẽ riêng cho lên hoặc xuống màn hình (chỉ khi artist chọn cách B hoặc C, cách A gộp vào clip 2 và bỏ dòng này) | 0,8 | Có | MVP |
+| 2 | Đi | 0,8 | Có | MVP |
 | 4 | Mang thành phẩm (đi) | 0,8 | Có | MVP |
 | 5 | Lấy và giao thành phẩm | 0,4 | Không | MVP |
 | 6 | Tương tác | 0,5 | Không | MVP |
@@ -409,3 +408,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-24 | Bỏ tàn nhang của Niamh, hình chuẩn không có | Lead: "Nghe này cứ theo hình mới nhé" | GDM |
 | 2026-12-24 | Thêm chi tiết ngoại hình theo concept: tuổi, tóc và số buồng của Ingrid, Linh. Maro đội mũ trùm thay khăn, mũi phẳng. Hình huy hiệu The Wardens | GDM duyệt concept 24/12 | GDM |
 | 2026-12-24 | Đồ ngoài không gian có vòi đẩy nhỏ dưới đáy ba lô từ cấp 0 | Lead: "Thêm vòi nhỏ" | GDM |
+| 2026-12-24 | Nhân vật người chơi là model 3D: mục 7 bỏ số hướng vẽ sprite, lật gương và clip đi theo hướng riêng, giữ danh sách clip. Chung rig với người vớt: TBD | DECISIONS 2026-12-24 | gd-tech |

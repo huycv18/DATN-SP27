@@ -288,20 +288,38 @@ sequenceDiagram
 
 Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy camera của mình, camera không gửi qua mạng. Số px: `demo-gameplay/spec-canh-bay-ngoai.md` mục 1.
 
-34. **Dựng cảnh:** cảnh 3D trong Unity, mọi asset là 2D. Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
+34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, sau MVP là Jonas, Mei) là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
 35. **Camera:** Rotation (45, 45, 0) cố định, orthographic, người chơi không xoay được (LOCKED, Lead 2026-12-20).
    - Camera cách tâm nhìn 40 u dọc hướng nhìn, tức lệch (-20, +28,3, -20). Near 0,3, far 120.
    - Ở 1920 x 1080, size 6,5 (PROTOTYPE): 1 đơn vị màn là 83 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 58,7`, `sy = 540 - (dX + dZ) x 41,5 - h x 58,7`.
    - Điều khiển theo trục màn: phím phải đi (+X, -Z), phím lên đi (+X, +Z), đã chuẩn hóa. Chi tiết ở [nguoi-choi.md](nguoi-choi.md) 2.7b.
    - Bay dọc màn trông chậm hơn bay ngang khoảng 0,71 lần vì mặt phẳng nghiêng. Không bù tốc độ, để khoảng cách giữ đúng u.
-36. **Sprite đứng:** nhân vật, Driftlife, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 83 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 59 px trên màn.
+36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 83 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 59 px trên màn.
 36b. **Bóng theo khoảng cách:** công thức ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.3. Cách làm:
    - Mỗi vật ở L1 bắn một tia thẳng xuống mỗi khung, chỉ nhìn layer riêng `MatNhanBong` (trigger của mảnh L2, L3). Mặt đầu tiên trong 5 u là mặt nhận, đặt một quad bóng ở đó.
    - Trong trạm và cảng, sàn là mặt nhận, d = 0: bóng 100% cỡ, đậm 60%, không nhòe.
    - Bóng lệch theo hướng sáng từ trên trái 0,16 x d u theo (+X, -Z) (PROTOTYPE).
    - Bóng của L2 đến L4 vẽ sẵn trong art, không tính lúc chạy.
    - Người chơi có thêm vòng màu slot và vạch đứt nối xuống bóng. Dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
+36c. **Nhân vật người chơi là model 3D, hiện như một sprite (PROPOSED).**
+   - Mỗi model ở layer riêng, camera chính không vẽ. Một camera phụ orthographic cùng Rotation (45, 45, 0) vẽ model ra RenderTexture nền trong suốt. Ảnh đó đặt vào cảnh trên một quad quay cùng góc camera, pivot ở điểm chân, cùng Sorting Layer với sprite đứng.
+   - Lý do: sprite không ghi độ sâu, model có. Vẽ model thẳng vào cảnh thì model đè lên mọi sprite, còn bật kiểm độ sâu với quad thì đầu người đứng sau vách lòi ra trước vách. Đưa model về một ảnh thì luật 37, 40 và bóng dùng chung một đường với sprite. Bản web đã ghép theo cách này.
+   - Cỡ: đứng thẳng, Việt 1,0 u phải ra 83 px và Niamh 0,80 u ra 66 px trên màn 1080p ở size 6,5, lệch không quá 2 px. Camera chúc 45 độ làm model đúng tỉ lệ bị thấp đi, nên phóng đều cả model tới khi số đo trên màn đúng. Đo lại cho từng model trong Unity (bản web đo được hệ số 1,105 cho Việt và 1,17 cho Niamh, chỉ để tham khảo).
+   - RenderTexture đủ rộng cho tư thế nghiêng và Dash (bản web lấy khung vuông cạnh 1,9 u), vẽ gấp đôi cỡ trên màn rồi thu lại. Model không đổ bóng Unity, vẫn dùng quad bóng của luật 36b.
+   - Va chạm không đổi: trụ bán kính 0,4 u ở luật 39.
+
+| Ca thử thứ tự che | Đạt khi |
+|---|---|
+| Người đứng sát trước vách | Vách không che phần nào của người |
+| Người đứng sát sau vách | Vách che người, đầu và tay không lòi ra trước vách. Lỗ khoét luật 40 lộ người |
+| Bay dọc phía sau, rồi phía trước một xác tàu dài cắt lát | Không lát nào vẽ sai thứ tự, không nhấp nháy khi qua mối nối |
+| Hai người chồng nhau | Người chân gần camera che người kia, đổi chỗ thì đổi thứ tự. Cùng k thì không nhấp nháy |
+| Người đứng sau mảnh L0 | Thấy viền nét đứt màu slot đúng theo hình model, đúng tư thế đang diễn |
+| Lỗ khoét quanh người sau vật cao | Lỗ bám theo người, model không bị shader dither làm mờ theo |
+| Chiều cao trên màn | Đo ảnh chụp 1080p: Việt 83 px, Niamh 66 px, lệch không quá 2 px |
+
 37. **Thứ tự vẽ trong một lớp:** vật có X + Z nhỏ hơn (chân gần camera hơn) vẽ sau, che vật có X + Z lớn hơn. Khóa sắp xếp k = -(X + Z) tại điểm chân, k lớn vẽ sau.
+   - Ảnh của nhân vật model 3D (luật 36c) sắp như một sprite chân ở điểm chân của người đó. Hai người cùng k thì slot nhỏ vẽ sau, để không nhấp nháy (PROPOSED).
    - Cài bằng Transparency Sort Mode Custom Axis hướng (1, 0, 1), hoặc gán Sorting Order = làm tròn(-(X + Z) x 100).
    - Ca thử chốt dấu: hai sprite chân ở (0, 0) và (-1, -1), sprite ở (-1, -1) phải che sprite kia.
    - Vật dài nhiều ô thì cắt thành lát 1 u dọc trục X hoặc Z, mỗi lát một pivot ở góc gần camera nhất.
@@ -309,10 +327,10 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 38. **Sàn và nền:** sàn, vùng báo đòn, hazard là tile hoặc quad phẳng trên XZ. Tilemap dùng Cell Swizzle XZY. Ô 1 u hiện thành thoi 117 x 83 px. Artist vẽ texture vuông, Unity tự ra thoi. Vùng tròn bán kính r hiện thành ellipse cao bằng 0,71 lần rộng, artist không vẽ ellipse tay. Nền sao là một quad đi theo camera, UV cuộn 5%.
 39. **Vật lý:** Physics 3D, collider là trụ hoặc hộp đứng trên XZ, khóa y và khóa xoay x, z. Mọi khoảng cách tính phẳng, bỏ y. Mạng chỉ gửi (x, z). L0, L2, L3, L4 không có collider chơi (LOCKED D-MAP-01).
 40. **Che khuất.** Hai kiểu, tách theo lớp:
-   - **L0 (tiền cảnh)** che thật, không trong suốt theo người chơi. Danh sách thứ luôn phải thấy xuyên qua L0 ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.2 (LOCKED D-MAP-01). Dev vẽ viền slot của người chơi và đồng đội thêm một lượt sau L0, chỉ vẽ nét. Dấu nguồn đòn, viền vùng báo đòn, hazard, đồng đội đang ngạt, objective và UI trong cảnh vẽ ở Sorting Layer Overlay. Kẻ địch không tấn công không có viền. Mảnh L0 che một thứ thiết yếu mà lượt vẽ sau không đủ đọc thì mảnh đó mờ đi (PROTOTYPE, thời gian mờ TBD-MAP-01).
+   - **L0 (tiền cảnh)** che thật, không trong suốt theo người chơi. Danh sách thứ luôn phải thấy xuyên qua L0 ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.2 (LOCKED D-MAP-01). Dev vẽ viền slot của người chơi và đồng đội thêm một lượt sau L0, chỉ vẽ nét. Nét lấy từ mép alpha của ảnh model (luật 36c), không vẽ model lần hai (PROPOSED). Dấu nguồn đòn, viền vùng báo đòn, hazard, đồng đội đang ngạt, objective và UI trong cảnh vẽ ở Sorting Layer Overlay. Kẻ địch không tấn công không có viền. Mảnh L0 che một thứ thiết yếu mà lượt vẽ sau không đủ đọc thì mảnh đó mờ đi (PROTOTYPE, thời gian mờ TBD-MAP-01).
    - **Vật cao ở L1** (vách, xác tàu, máy) nằm trên layer Occluder. Mỗi khung, máy bắn tia từ điểm chân người chơi về phía camera. Bị vật nào che thì vật đó cắt một ellipse 5 x 3,5 đơn vị màn quanh người bằng shader dither, alpha 0,35, mờ trong 0,15 giây, trả lại sau 0,25 giây (PROTOTYPE). Cắt một lỗ chứ không mờ cả vật, để vách dài không mất hình.
    - Cả hai chỉ là hình. Không đổi va chạm, đạn, AI hay tầm nhìn của Driftlife.
-40b. **Ngắm chuột vào sprite cao:** sprite đứng che phần mặt phẳng phía sau nó, nên ngắm theo điểm con trỏ chiếu xuống đất sẽ lệch. Mỗi khung bắn tia từ con trỏ vào quad của sprite trên layer Targetable, bỏ qua L0 và sinh vật cảnh.
+40b. **Ngắm chuột vào sprite cao:** sprite đứng che phần mặt phẳng phía sau nó, nên ngắm theo điểm con trỏ chiếu xuống đất sẽ lệch. Mỗi khung bắn tia từ con trỏ vào quad của sprite trên layer Targetable, bỏ qua L0 và sinh vật cảnh. Model người chơi không nằm trên layer Targetable nên luật này không đổi.
    - Trúng Driftlife cỡ L hoặc boss: ngắm vào tâm hitbox trên XZ.
    - Cỡ S và M: giữ ngắm theo điểm con trỏ chiếu xuống XZ.
    - Trúng nhiều con: lấy con có X + Z nhỏ nhất.
@@ -346,8 +364,8 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 
 | Ai | Yêu cầu |
 |---|---|
-| Artist 2D | Hai con số khác nhau: vẽ asset theo 108 px mỗi u (giữ nguyên), game hiện ở 83 px mỗi u trên màn 1080p (camera size 6,5). Sprite nhìn xiên 45 độ từ trên xuống, thấy đỉnh đầu, không vẽ nhìn ngang. Nhân vật cao 1 u vẽ 108 px (hiện trên màn 83 px), pivot ở chân. Số hướng vẽ ở [nguoi-choi.md](nguoi-choi.md) 7c. Vật cứng thấy mặt trên và hai mặt bên. Vùng báo đòn là đĩa tròn trên texture vuông. Sàn là texture vuông 1 u. Không vẽ bóng cho vật ở L1. Bóng của L2 đến L4 vẽ sẵn |
-| Dev | Camera orthographic, script co-op tính hộp bao theo (u, v), sắp thứ tự theo k = -(X + Z), dither cho vật cao ở L1, lượt vẽ viền sau L0, script bóng, script parallax, tint sương theo lớp, Tilemap XZY |
+| Artist 2D | Hai con số khác nhau: vẽ asset theo 108 px mỗi u (giữ nguyên), game hiện ở 83 px mỗi u trên màn 1080p (camera size 6,5). Sprite nhìn xiên 45 độ từ trên xuống, thấy đỉnh đầu, không vẽ nhìn ngang. Nhân vật cao 1 u vẽ 108 px (hiện trên màn 83 px), pivot ở chân. Nhân vật người chơi không vẽ sprite: Art đưa tranh 2D ba góc thẳng và ảnh mặt để dựng model ([nguoi-choi.md](nguoi-choi.md) 7c). Vật cứng thấy mặt trên và hai mặt bên. Vùng báo đòn là đĩa tròn trên texture vuông. Sàn là texture vuông 1 u. Không vẽ bóng cho vật ở L1. Bóng của L2 đến L4 vẽ sẵn |
+| Dev | Camera phụ vẽ từng model người chơi ra ảnh trong suốt (luật 36c), Camera orthographic, script co-op tính hộp bao theo (u, v), sắp thứ tự theo k = -(X + Z), dither cho vật cao ở L1, lượt vẽ viền sau L0, script bóng, script parallax, tint sương theo lớp, Tilemap XZY |
 
 ### 2.8 Vẽ hệ lớp sâu `MVP`
 
@@ -569,3 +587,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Sinh map thử tối đa 40 lần, greybox dùng 6 x 4 chunk | `map.md` mục 3.1, 3.8 | gd-world |
 | 2026-12-24 | Greybox dùng 12 x 8 chunk | `map.md` mục 3.1 | gd-world |
 | 2026-12-24 | Lead chốt camera size 6,5 thay 5 sau khi bay thử bản web: luật 35, 36, 38, 43, bảng Zmin và tầm nhìn, yêu cầu Artist tính lại theo 83 px mỗi u trên màn. Quy cách vẽ asset 108 px mỗi u không đổi. Luật 41, 42 và Zmax 9 giữ nguyên | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Lead chốt nhân vật người chơi là model 3D, asset khác 2D: luật 34, 36, 37, 40, 40b, mục 2.7 sửa, thêm luật 36c (ghép model qua RenderTexture, cỡ trên màn, ca thử che) nhãn PROPOSED. Không đổi va chạm | DECISIONS 2026-12-24 | gd-tech |
