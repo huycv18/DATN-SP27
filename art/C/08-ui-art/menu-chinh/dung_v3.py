@@ -22,6 +22,7 @@ M = nap("menu_v2", O / "dung.py")
 P = nap("phan", O.parent / "cai-dat/dung_v3.py")
 W, H, NGA, CAM, VIEN, font, son, quet = M.W, M.H, M.NGA, M.CAM, M.VIEN, M.font, P.son, P.quet
 THU = .86  # co canh so voi khung
+NAP_LONG = 131  # y mep tren nap long trong nen 1080, dat ngang mep tren logo
 LOGO = (150, 300, 690)  # x, y, rong
 
 
@@ -32,8 +33,8 @@ def thu_nho(nen):
     y, x = np.mgrid[0:h, 0:w]
     k = np.clip(np.minimum.reduce([x, y, h - 1 - y]) / 110, 0, 1)[..., None]
     to = np.full((H, W, 3), VIEN, float)
-    t = (H - h) // 2
-    to[t:t + h, W - w:] = np.array(VIEN) * (1 - k) + a * k
+    t = LOGO[1] - round(NAP_LONG * THU)
+    to[t:t + h, W - w:] = (np.array(VIEN) * (1 - k) + a * k)[:H - t]
     return Image.fromarray(to.astype(np.uint8))
 
 
