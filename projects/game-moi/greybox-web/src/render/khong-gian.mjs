@@ -7,7 +7,7 @@ import { NIGHT_DEFAULT, nightFill } from './dem.mjs';
 import { mucBui } from '../data/cai-dat.mjs';
 
 const O = 1024; // px, cạnh ô ảnh lặp
-const SO = ['StarPercent', 'NebulaPercent', 'DustBackPercent', 'DustMidPercent', 'DustFrontPercent', 'VignettePercent', 'NightFactor', 'FogL2Percent', 'FogL3Percent', 'FogL4Percent', 'SceneryDarkPercent'];
+const SO = ['StarPercent', 'NebulaPercent', 'DustBackPercent', 'DustMidPercent', 'DustFrontPercent', 'VignettePercent', 'NightFactor', 'FogL2Percent', 'FogL3Percent', 'FogL4Percent', 'SceneryDarkPercent', 'DepthDarkPercent'];
 const RANH = 40; // u, quãng màu vùng đậm dần quanh ranh
 
 /** Số của bảng tại khoảng cách d. moc: [mốc trước, mốc sau, phần của mốc sau]. */
@@ -63,9 +63,10 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
   };
   // Vẽ một đốm ở mọi chỗ lặp quanh mép để ô ghép liền.
   const lap = (x, y, r, lam) => { for (const dx of [-O, 0, O]) for (const dy of [-O, 0, O]) if (x + dx > -r && x + dx < O + r && y + dy > -r && y + dy < O + r) lam(x + dx, y + dy); };
-  const dom = (v, x, y, rx, ry, mau, a) => lap(x, y, rx, (cx, cy) => {
+  const dom = (v, x, y, rx, ry, mau, a, goc = 0) => lap(x, y, rx, (cx, cy) => {
     v.save();
     v.translate(cx, cy);
+    v.rotate(goc);
     v.scale(1, ry / rx);
     const n = v.createRadialGradient(0, 0, 0, 0, 0, rx);
     n.addColorStop(0, rgba(mau, a));
@@ -83,9 +84,9 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
     }
   });
   const tinhVan = (mau) => ve(`tinh-van:${mau}`, (v, r) => { for (let i = 0; i < 30; i++) dom(v, r() * O, r() * O, 170 + r() * 260, 20 + r() * 46, mau, 0.35 + r() * 0.3); });
-  // Bụi: hạt rời và màn mỏng, không có vệt đầu đuôi để không giống vệt báo Mảnh trôi.
+  // Bụi: hạt rời và vệt mềm nằm xiên, giữa hai vệt thấy cảnh trong. Vệt to và nhòe để không giống vệt báo Mảnh trôi.
   const bui = (mau) => ve(`bui:${mau}`, (v, r) => {
-    for (let i = 0; i < 9; i++) dom(v, r() * O, r() * O, 170 + r() * 160, 90 + r() * 90, mau, 0.5);
+    for (let i = 0; i < 7; i++) dom(v, r() * O, r() * O, 260 + r() * 200, 34 + r() * 40, mau, 0.6, -0.5 - r() * 0.15);
     for (let i = 0; i < 260; i++) dom(v, r() * O, r() * O, 1.5 + r() * r() * 5, 1.5 + r() * r() * 5, mau, 1);
   });
   const lat = (anh, x, y, a, co = 1) => {
@@ -130,8 +131,13 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
       haiMoc(nay, tinhVan, 'NebulaColor', ...dan(cam, 0.03, time, 1), nay.NebulaPercent / 100, 1.6);
       lat(sao(), ...dan(cam, 0.05, time, 2.5), nay.StarPercent / 100);
     },
-    /** Sương phủ lên một lớp sâu, pha về màu nền tại chỗ. */
-    suong(lop) { const a = nay?.[`Fog${lop}Percent`]; if (a) nen(a / 100); },
+    /** Sương phủ lên một lớp sâu, pha về màu nền tại chỗ. Sau L3 và sau L2 còn nhân tối: L2 tối một lần, L3, L4 và nền trời tối hai lần. */
+    suong(lop) {
+      const a = nay?.[`Fog${lop}Percent`];
+      if (a) nen(a / 100);
+      const toi = lop === 'L4' ? 0 : nay?.DepthDarkPercent;
+      if (toi) { g.fillStyle = rgba('#000000', toi / 100); g.fillRect(0, 0, SCREEN_W, SCREEN_H); } // vật cảnh
+    },
     /** Sau lớp sâu, trước vật chơi: đêm, tối mép màn, bụi sau và ngang người. night: mức đêm của dem.mjs. */
     phu(cam, time, night) {
       if (night) { g.fillStyle = nightFill((1 - nay.NightFactor) * (night / NIGHT_DEFAULT)); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }

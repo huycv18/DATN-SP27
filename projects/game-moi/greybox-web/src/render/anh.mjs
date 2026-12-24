@@ -45,7 +45,7 @@ export function readImage(raw) {
 }
 
 // load(file) trả Promise ra thứ vẽ được bằng drawImage, có width và height.
-export function createImageStore({ load, warn = (text) => console.warn(text) }) {
+export function createImageStore({ load: taiFile, warn = (text) => console.warn(text) }) {
   let images = new Map();
   let use = {};
   let spacing = 3;
@@ -66,6 +66,8 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
       const nay = ++luot;
       const bad = [];
       const next = new Map();
+      const kho = new Map(); // nhiều chỗ đặt cùng một file thì dùng chung một hình
+      const load = (file) => { if (!kho.has(file)) kho.set(file, taiFile(file)); return kho.get(file); };
       const nap = (ds) => Promise.all(ds.map(async ([name, raw]) => {
         const row = readImage(raw);
         if (!row) { bad.push(`${name} (khai sai)`); return; }

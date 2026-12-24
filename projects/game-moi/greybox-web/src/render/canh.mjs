@@ -50,7 +50,17 @@ export function chonDong(ds, tam, thay) {
 export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   let duoc = new Set();
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
-  const nuong = new Map(); // hình lớp sâu đã làm mờ. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs)
+  // Hình lớp sâu đã làm mờ, một bản cho mỗi hình ở mỗi lớp. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs).
+  // shortcut: giữ 32 bản dùng gần nhất, một màn thấy nhiều hình sâu khác nhau hơn số đó thì tăng lên.
+  const nuong = { L2: new Map(), L3: new Map(), L4: new Map() };
+  const banMo = (img, lop, p) => {
+    const kho = nuong[lop];
+    const ra = kho.get(img) ?? painter.bake(img, { ...p, Fog: 0 }, lop === 'L2' ? 1 : 0.5, lop === 'L2' ? 1 : 0.5);
+    kho.delete(img);
+    kho.set(img, ra); // vừa dùng thì về cuối hàng
+    if (kho.size > 32) kho.delete(kho.keys().next().value);
+    return ra;
+  };
   let banCu = null;
   let nho = null;
   const ve = (cam, ds, P, { time = 0, che = null } = {}) => {
@@ -68,10 +78,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       let img = entry.img;
-      if (SAU.includes(lop) && prof[lop]) {
-        if (!nuong.has(entry)) nuong.set(entry, painter.bake(entry.img, { ...prof[lop], Fog: 0 }, lop === 'L2' ? 1 : 0.5, lop === 'L2' ? 1 : 0.5));
-        img = nuong.get(entry);
-      }
+      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, prof[lop]);
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1);
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
       else g.drawImage(img, x, y, w, h);
@@ -117,7 +124,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
     sau(cam, ds, P, ban, lop, time) {
-      if (ban !== banCu) { nuong.clear(); banCu = ban; }
+      if (ban !== banCu) { for (const kho of Object.values(nuong)) kho.clear(); banCu = ban; }
       ve(cam, loc(ds, lop), P, { time });
     },
     sang(cam, ds, P, time) {

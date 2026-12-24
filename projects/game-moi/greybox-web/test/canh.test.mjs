@@ -96,6 +96,21 @@ test('nạp hình: hình phòng về sau phần cần ngay, nạp lại lúc đa
   assert.equal(store.size, 3);
 });
 
+test('một hình đặt nhiều chỗ: chỉ tải một lần, lớp sâu chỉ làm mờ một lần', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const { createCanh } = await import('../src/render/canh.mjs');
+  let tai = 0;
+  const store = createImageStore({ load: async () => { tai++; return { width: 100, height: 100 }; }, warn: () => {} });
+  const dong = (x) => ({ type: 'room', file: 'canh/mon/a.webp', pxPerU: 108, at: [x, 0], anchor: [50, 50], room: 'VG1', lop: 'L2', tam: [0, 0] });
+  await store.load({ images: { 'VG1|a': dong(0), 'VG1|b': dong(1), 'VG1|c': dong(2) }, use: { 'canh:wake': ['VG1|a', 'VG1|b', 'VG1|c'] } });
+  let [mo, ve] = [0, 0];
+  const g = { drawImage() { ve++; } };
+  const canh = createCanh({ g, painter: { bake: (img) => { mo++; return { ...img }; } }, ctx: { data: { LayerVisualProfile: [{ LayerID: 'L2', Parallax: 0.85 }] }, params: {} }, calm: () => true });
+  const cam = { x: 0, z: 0, scale: () => 1 };
+  canh.sau(cam, canh.ngoai(store, P).khac, P, store.version, 'L2', 0);
+  assert.deepEqual([tai, mo, ve], [1, 1, 3]);
+});
+
 test('sửa một món trong kho thì chỉ xuất lại cảnh đang đặt món đó', async () => {
   const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
