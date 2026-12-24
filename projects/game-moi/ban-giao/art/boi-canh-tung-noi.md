@@ -342,15 +342,15 @@ Máy ở Cinder cùng loại với máy ở Ember, nhưng đã chết: màn vỡ
 | CUM-17 Máy lọc khí | Lọc khí hành lang | Nam x 10 đến 14 | 1,1 | Máy DEC-105 bản thấp, cặp bình DEC-110, ống DEC-060 | CUM-18: ống, LED chân vách |
 | CUM-18 Bơm hồi | Đẩy khí về cửa khí | Nam x 15 đến 21 | 1,1 | Ống DEC-060 to, DEC-101 bản thấp, giường lật DEC-065, đống đổ DEC-077 | CUM-17: ống, LED chân vách. Nửa sau C2: ống, máng cáp sàn |
 
-Vật có va chạm, đều sát vách:
+Vật có va chạm, đều sát vách. Năm khung C1 đo trên tranh đã vẽ (2026-12-25), chờ Tech Lead ghi vào bản web. Máy áp suất hụt 0,5 u và bảng van hụt 0,7 u so với hình, để chừa đường kéo buồng y từ 3 đến 9. Khung C2 là số dự kiến, đo lại khi có tranh:
 
 | Phòng | Món | x (u) | y (u) | Vách |
 |---|---|---|---|---|
-| C1 | CUM-09, tủ DEC-104 | 5,6 đến 6,4 | 11,3 đến 11,8 | Bắc |
-| C1 | CUM-10, máy áp suất | 7,1 đến 7,8 | 9,2 đến 11,2 | Đông |
-| C1 | CUM-12, bơm | 3,6 đến 5,2 | 0,2 đến 0,8 | Nam |
-| C1 | CUM-12, đống đổ | 5,9 đến 7,1 | 0,2 đến 0,9 | Nam |
-| C1 | CUM-13, bình khí | 1,2 đến 2,2 | 0,2 đến 0,8 | Nam |
+| C1 | CUM-08, 09: tủ mặc đồ, trạm kiểm đồ | 0,3 đến 7,9 | 11 đến 11,8 | Bắc |
+| C1 | CUM-10: máy áp suất | 6,9 đến 7,8 | 9 đến 11 | Đông |
+| C1 | CUM-11: bảng van | 7,1 đến 7,8 | 0,95 đến 3 | Đông |
+| C1 | CUM-12, 13: bơm, bình khí | 0,2 đến 7,8 | 0,2 đến 0,95 | Nam |
+| C1 | CUM-13: tủ điện | 0,2 đến 0,85 | 0,95 đến 3 | Tây |
 | C2 | CUM-15, giường lật | 14,5 đến 15,9 | 11,2 đến 11,8 | Bắc |
 | C2 | CUM-15, chồng thùng | 16,2 đến 17,7 | 11,1 đến 11,8 | Bắc |
 | C2 | CUM-16, tủ DEC-104 | 18 đến 18,8 | 11,3 đến 11,8 | Bắc |
@@ -501,7 +501,7 @@ Ngoài trời ở bến không tính theo mức phòng. Bến có: 4 màn, 7 c�
 | Nơi | Cụm | Chu vi (u) | Cửa, lối ngỏ (u) | Cụm dài (u) | % cả chu vi | % phần không phải cửa | Khoảng trống giữ được |
 |---|---|---|---|---|---|---|---|
 | Bến Ember, mép sàn 16 x 10 | 8 | 52 | 10 | 39,3 | 76% | 94% | Lòng sàn y từ 32,6 đến 39, hết chiều dài |
-| C1 | 6 | 40 | 8 | 26,2 | 66% | 82% | Vuông x từ 0 đến 7,1, y từ 0,9 đến 11,1. Đường kéo buồng y từ 3 đến 9 trống hẳn |
+| C1 | 6 | 40 | 8 | 26,2 | 66% | 82% | Vuông x từ 0 đến 6,9, y từ 0,95 đến 11. Đường kéo buồng y từ 3 đến 9 trống hẳn |
 | C2 nửa đầu, vách bắc và nam | 5 | 32 | 3 | 21,3 | 67% | 73% | Lòng y từ 0,9 đến 11,1. Hai vệt Mảnh trôi và đường kéo buồng không bị chạm |
 | HUB | 6, chưa tính bàn | 31,7 | 11 | 15,1 | 48% | 73% | 2,5 u quanh bàn, lối 1,4 u tới tám cửa |
 | KH05 | 3 | 13,4 | 1,7 | 6,2 | 46% | 53% | Vuông x từ -2,1 đến 0,25, y từ 8 đến 10,9 |
