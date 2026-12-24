@@ -195,6 +195,21 @@ Code cần xử lý khi gắn:
 | Vách chung theo `shared`, `show` | C1 vẽ vách x = 8 cao 2,4 u, C2 vẽ cùng vách đó thấp 0,55 u. Để vách cao thì che mất dải sát vách của C2 |
 | Va chạm cho tủ đồ C1 (X 1,3 đến 5,3, Z 11,1 đến 11,95), trụ nguồn C2 (X 33,6 đến 34,6, Z 11,4 đến 12), bàn máy C6 (X 41,3 đến 45,3, Z 10,8 đến 12, đọc trên tranh), và mọi lớp đồ đạc ở C3, C7 (lấy `foot` trong khai báo) | Dữ liệu chưa có, người bay xuyên qua được |
 
+### Buồng ngủ đông trên map (tạm, từ concept AI)
+
+ART-53, 2026-12-24. ENV-51, BNG-101. 3 hình, 127 KB, 216 px mỗi u. File `tam-concept/D/POD-*.webp`, khai báo `tam-concept/D/khai-bao-D-buong.json`. Nguồn: `art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png`, `nguoi/nam-buong-ingrid-linh.png`. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_buong.py`. Tờ kiểm: `art/C/17-demo-web/to-kiem-D-buong.png`.
+
+| Khóa trong `use` | Hình | Dùng cho |
+|---|---|---|
+| `POD-INGRID` | `POD-INGRID.webp` | Buồng còn chạy, Ingrid sau kính, đèn xanh ngọc |
+| `POD-LINH` | `POD-LINH.webp` | Buồng còn chạy, Linh sau kính, đèn xanh ngọc |
+| `DeadPod` | `POD-tat.webp` | Hai buồng đã tắt, POD-M1 và POD-M2, không đèn |
+
+- Khóa trùng mã và loại vật mà code đang tìm, `type` là `sprite`, nên gắn được ngay, không cần sửa code vẽ.
+- Hình không có bóng đổ, đứng được cả trên sàn lẫn nền trời lúc bị kéo. Mỗi buồng một hướng, kéo đi hướng nào cũng giữ hướng đó.
+- Buồng vẽ dài 2 u theo ENV-51. Khối tạm trong code dài 1,6 u, `base` khai theo khối đó để hình giữ đúng 2 u.
+- Chưa có hình riêng cho buồng đã đưa về (`done`), code dùng hình thường.
+
 ### Scrapmaw hai pha, ba neo, lõi phòng (tạm, từ concept AI)
 
 ART-53, 2026-12-24. 17 hình, 411 KB. File `tam-concept/D/BS-1_*.webp`, khai báo `tam-concept/D/khai-bao-D-scrapmaw.json`. Nguồn: `art/C/16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-*`, chỉ đọc. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_scrapmaw.py`. Tờ kiểm: `to-kiem-D-C6-boss.png`, `to-kiem-D-C6-boss-quet.png`, `to-kiem-D-scrapmaw-2.png` cùng thư mục.
@@ -233,15 +248,25 @@ Không có hình hoặc còn lệch:
 | Chuyển từ `p1` sang `transition` | Tranh C6 vẽ lõi thấp hơn tâm phòng khoảng 1,3 u, nên lõi nhích lên khi chuyển pha |
 | Từ `transition` sang `p2` | Con vật nhỏ đi rõ: rời tổ rộng 8,6 u, pha 2 dài 6 u. Lệch có sẵn trong bản đã duyệt |
 
-### Khoang Ember còn lại có gì
+### Khoang Station Ember và Cảng (tạm, từ concept AI)
 
-| Phòng | Tranh gốc không chữ | `pxPerU` | Có sẵn | Thiếu hoặc phải gỡ |
-|---|---|---|---|---|
-| KH01 | `04-cat-v2-va`, `05-c-1` | 37, 127 | Lúc hỏng và lúc đã sửa ở 37. Bản nét 127 còn vẽ hai giường đã bỏ | Bản nét có hai buồng mở của Ingrid và Linh |
-| KH02, KH03, KH13 | `04-cat-v2-va` | 37 | Một bản. KH02 đã vá và KH13 sáng 1 trong 5 phần có ở tờ 05 | Bản nét |
-| KH04, KH06 | `04-b-1`, `05-b-1` | 64 | Lúc hỏng và lúc đã sửa | Lối vào KH04 lúc đã sửa phải lấy từ bản 37 |
-| KH05 | `04-a-1`, `05-a-1` | 132 | Lúc hỏng và lúc đã sửa | Không thiếu |
-| KH07 | `06-cang-a-1`, `04-b-1` | 94, 64 | Đã sửa ở 94, hỏng ở 64. Fabricator ba màu, kẹp dock ba trạng thái | Lúc hỏng, dock 2 và 3 vẫn vẽ vòm |
+ART-53, 2026-12-24. 14 hình, 1 MB. File `tam-concept/D/KH*.webp`, khai báo `tam-concept/D/khai-bao-D-ember.json`. Nguồn: `art/C/16-concept-art-v2/tram/gen/` và tờ 04, 05, 06. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_ember.py`. Tờ kiểm: `art/C/17-demo-web/to-kiem-D-ember.png`.
 
-- Ember trên web hiện là các màn bảng, chưa có cảnh đi lại và chưa có tọa độ phòng. Phải chốt cách hiện thì mới biết cần lớp che hay chỉ cần tranh.
-- Không phòng nào của Cinder đạt 83 px mỗi u, nên lên hình sẽ hơi mềm: C1 phóng 1,25 lần, C7 phóng 1,7 lần.
+Ember trên web là các màn bảng nên mỗi khoang là một tranh nền trong, không lớp che, không tọa độ map. `type: "picture"` và khóa `KH01` đến `KH13` là tên đề xuất. Hai trạng thái của một khoang cùng cỡ, cùng chỗ, đổi qua lại không giật, trừ Cảng.
+
+Cỡ khung ở 1920x1080, Tech Lead chốt 2026-12-24: màn trạm mỗi khoang khoảng 380 x 150, màn sửa khoang (UI-17) tối đa khoảng 900 x 560. Code tự thu vừa khung, giữ tỉ lệ, phóng tối đa 1,5 lần. Trong khai báo, `state: "broken"` là lúc hỏng, `state: "repaired"` là lúc đã sửa, không có `state` là khoang chỉ có một hình.
+
+| Khoang | Hình | `pxPerU` | Ghi chú |
+|---|---|---|---|
+| KH01 Ngủ đông, hồi sức | `broken`, `repaired` | 42 | `repaired` có hai buồng mở của Ingrid và Linh. `broken` là lúc đầu game, hiện khi chưa cứu ai |
+| KH02 Cửa khí | Một hình | 42 | Vách đã vá kín. Khoang chạy từ đầu game |
+| KH03 Kho | Một hình | 42 | |
+| KH04 Khoang neo | `broken`, `repaired` | 64 | |
+| KH05 Xưởng | `broken`, `repaired` | 132 | Nét nhất |
+| KH06 Liên lạc, Shop | `broken`, `repaired` | 64 | Góc trái bị khoang neo che trong tranh gốc nên thiếu vách tây |
+| KH07 Cảng | `broken`, `repaired` | 64, 94 | Hai tranh khác cỡ và khác hình: lúc hỏng dock 2 và 3 còn vẽ vòm |
+| KH13 Động cơ chính (`ENG1` trong code) | `broken`, `repaired` | 42 | `repaired` là xong giai đoạn 1, sáng 1 trong 5 phần |
+
+Khoang ở 42 px mỗi u (KH01, KH02, KH03, KH13) chỉ rộng 260 đến 440 px, phóng quá 1,5 lần sẽ mờ rõ. Muốn nét hơn thì phải vẽ lại.
+
+Chưa có hình: KH01 lúc mới có Ingrid mà chưa có Linh, Fabricator ba màu và kẹp dock ba trạng thái dưới dạng hình rời (đang nằm trong tờ 06).

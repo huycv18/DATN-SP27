@@ -1,0 +1,48 @@
+{
+ "images": {
+  "POD-INGRID": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-INGRID.webp",
+   "pxPerU": 216,
+   "anchorUp": 137.4,
+   "base": {
+    "w": 1.6,
+    "d": 0.8
+   },
+   "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png, nguoi/nam-buong-ingrid-linh.png"
+  },
+  "POD-LINH": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-LINH.webp",
+   "pxPerU": 216,
+   "anchorUp": 137.4,
+   "base": {
+    "w": 1.6,
+    "d": 0.8
+   },
+   "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png, nguoi/nam-buong-ingrid-linh.png"
+  },
+  "POD-tat": {
+   "type": "sprite",
+   "file": "tam-concept/D/POD-tat.webp",
+   "pxPerU": 216,
+   "anchorUp": 137.4,
+   "base": {
+    "w": 1.6,
+    "d": 0.8
+   },
+   "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png"
+  }
+ },
+ "use": {
+  "POD-INGRID": [
+   "POD-INGRID"
+  ],
+  "POD-LINH": [
+   "POD-LINH"
+  ],
+  "DeadPod": [
+   "POD-tat"
+  ]
+ }
+}
