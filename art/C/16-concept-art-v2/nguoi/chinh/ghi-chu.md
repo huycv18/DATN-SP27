@@ -132,3 +132,18 @@ Sửa bằng code:
 - Số 03-A đặt bằng code.
 
 Lỗi còn lại: mặt góc 3/4 trông trẻ hơn mặt góc trước một chút và ít tóc bạc hơn. Thân cờ lê phẳng hơn đầu cờ lê (vết xước vẽ bằng code).
+
+Người dùng duyệt **mức 2** ngày 2026-12-24 ("ừa linh ở mức 2"). Mức 1 không dùng.
+
+## Ingrid bản 5: thêm đồ nghề (2026-12-24)
+
+Người dùng: "thêm nhiều đồ nghề, túi đồ nghề cho ingrid: 2 cái túi hộp ở vai với 1 cái túi nhỏ ở phía bên phải sát cạnh túi đang đựng búa".
+
+`dang-ingrid-v5.png`, `turnaround-ingrid-v5.png`, `bieu-cam-ingrid-v5.png`. Bản v4 giữ nguyên.
+
+Sinh ảnh: 3/3 lượt (`v5-tui-xoay`, `v5-tui-a`, `v5-bieu-cam`), đều là sửa hình đang có. Tờ dáng và bốn góc: chỉ phần túi và đai được cắt ra ghép lên hình gốc bằng `ghep_tui.py`. Tờ biểu cảm: dùng nguyên bản sinh sửa (`ghep_bieu_cam_v5.py`), mặt nhìn như cũ nhưng không trùng từng điểm ảnh.
+
+Góc 3/4 sửa bằng code (`sua_batu_v5.py`): thêm tóc bạc, nếp nhăn, khử loang cam trên vải.
+
+- Góc sau: túi nhỏ nằm phía trong túi búa (nhìn từ sau, túi lùi về sau hông thì dịch vào giữa). Vẫn bên trái cô.
+- Tờ biểu cảm: khung mặt không tới bắp tay, mép túi được đặt ở hai góc vai, cao hơn chỗ đeo thật.

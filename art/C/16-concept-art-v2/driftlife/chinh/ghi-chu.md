@@ -110,3 +110,49 @@ Làm bằng code, không sinh: mẫu chết (cắt dáng đã duyệt, làm xám
 - Hàng tô đen của Arc Eel bỏ vòng và tia, chỉ còn thân.
 - Vùng phóng điện vẽ thu nhỏ, trong game bán kính 2,5 u.
 - Chưa thử động, chưa đo tương phản cho các dáng mới.
+
+# Phần D bước 2, bản 2: chết giữ nguyên thân, Arc Eel đổi dáng ra đòn - 2026-12-24
+
+**Ảnh AI (GPT), concept, chưa duyệt. Phải khai báo nếu dùng trong game.** Thắng mục bước 2 ở trên khi khác nhau.
+
+## Giao
+
+| File | Là gì |
+|---|---|
+| `trang-thai-{driftmoth,skitter-ray,sting-krill,arc-eel}-v2.png` | Bốn tờ trạng thái |
+| `muc-thuong-tich-v2.png` | Ba mức: thân rũ, màu xỉn, vết nứt mảnh, nhịp 100%, 80%, 55% (đề xuất, chưa thử) |
+| `v2/*-b2.png` | Dáng mới, nền trong suốt. 34 ảnh có sẵn trong `v2/` không đổi (đã so md5) |
+| `khung_b2.py`, `trang_thai_v2.py`, `thuong_tich_v2.py` | Khung dáng phẳng, ghép tờ trạng thái, ghép tờ thương tích |
+
+## Lượt sinh
+
+| Loài | Lượt | Dùng | Vì sao sửa |
+|---|---|---|---|
+| Driftmoth | 2 | `b2-driftmoth-v2-1` | Lượt 1 râu mất đầu mũi tên |
+| Skitter Ray | 2 | `v1` cho tê liệt và bị bắt, `v2` cho chết | Lượt 1 dáng chết cong như tê liệt, do khung dựng sai |
+| Sting Krill | 2 | `b2-sting-krill-v2-1` | Lượt 1 càng mất khe kẹp, cửa sổ thành hình tròn, do khung dựng sai |
+| Arc Eel | 1 | `b2-arc-eel-v1-1` (chết, thân duỗi phóng điện, đuôi cuộn) | |
+
+Làm bằng code: tê liệt Arc Eel (sóng của dáng hồi cũ, biên độ 1,6 lần), lò xo điện và tia, đường mép vùng trúng đòn, khay mẫu, thân rũ, màu xỉn, vết nứt. Hồi của Arc Eel dùng thẳng `v2/arc-eel-thuong.png`. Ray tê liệt tô bỏ chùm mỏ neo vẽ thừa.
+
+## Icon mẫu chết SMP-111 đến 114 so với dáng chết mới
+
+| Icon | Trong hộp | So dáng mới |
+|---|---|---|
+| SMP-111 Driftmoth | Cánh xòe như thường | **Trái**: dáng mới gấp đôi cánh |
+| SMP-112 Skitter Ray | Cuộn tròn, đuôi quấn | **Trái**: dáng mới trải phẳng, cánh rũ |
+| SMP-113 Sting Krill | Duỗi thẳng, cánh dựng | Lệch nhẹ: dáng mới cong, càng và chân ôm bụng, cánh rũ |
+| SMP-114 Arc Eel | Cuộn, mắt nhắm | Lệch nhẹ: dáng mới duỗi sóng chùng |
+
+Chưa vẽ lại icon.
+
+## Còn lỗi
+
+- Arc Eel báo trước lao cắn: đầu sinh lại theo đầu đã duyệt, cùng nét nhưng không phải đúng từng pixel.
+- Arc Eel tê liệt và chết cùng là dáng sóng. Phân biệt bằng biên độ (tê liệt cao gắt, chết thấp chùng), màu và vòng.
+- Đường mép vùng trúng đòn vẽ răng cưa nhỏ để không lẫn với vòng tê liệt, và vẫn vẽ thu nhỏ (trong game bán kính 2,5 u).
+- Arc Eel phóng điện duỗi thẳng nên trong ô đầu nhỏ hơn các trạng thái khác.
+- Hồi giống hệt bình thường, người chơi khó biết lúc nên đánh. Cần tín hiệu ở khâu hiệu ứng nếu muốn.
+- Sting Krill cỡ thật vẫn khó đọc trên ống tím. Dáng chết nhạt nên càng chìm.
+- Mức thương tích của Arc Eel chỉ rũ nhẹ (thân chữ S biến dạng mạnh thì gãy khúc), đọc chủ yếu nhờ màu.
+- Chưa thử động, chưa đo tương phản cho các dáng mới.

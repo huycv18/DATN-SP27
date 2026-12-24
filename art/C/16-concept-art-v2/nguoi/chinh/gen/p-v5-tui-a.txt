@@ -1,0 +1,14 @@
+Edit this picture of one woman carrying a giant wrench on her shoulder. ADD tool pouches to her. KEEP everything that is already there exactly: same place and size, same face, hair, pose, clothes, giant wrench, belt, the two existing belt pouches, gloves, tool roll. Do not move or resize anything.
+
+ADD, in the same dark leather with the same pale dashed stitching and dark navy outline as the two existing belt pouches:
+1. TWO SHOULDER BOX POUCHES, one on each upper arm, on the OUTER side of the upper arm just below the shoulder, above the rolled sleeve, each held by a leather strap that wraps AROUND the upper arm following its round curve. Chunky box pouches with a top, a front and a side face, not flat stickers.
+   - On the arm on the RIGHT side of the picture: an OPEN box pouch with a red-orange screwdriver handle and a yellow voltage tester pen sticking up.
+   - On the arm on the LEFT side of the picture (the one raised to hold the wrench): a CLOSED box pouch with a flap and metal snap. It sits below the wrench handle and the fist: the wrench must not cross or cover it.
+2. ONE SMALL POUCH on the belt, right next to the hammer pouch on its outer side (picture RIGHT), about HALF the size of the hammer pouch, with small plier handles sticking out.
+Do not cover the blank name patch on the apron.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+FRAMING: identical to the input picture, plain flat light grey #E6E6E6 background, no text, no letters, no numbers.

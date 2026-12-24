@@ -27,9 +27,9 @@ def main():
         DAU_U[f"Mức {len(linh) - 1}"] = 180 * s / 1325
     tim = gx.HANG["linh"][3]
 
-    to, d = v2.to_moi("LINH", "Dáng bản 4: thu khối đầu. Chọn mức 1 (1/11) hoặc mức 2 (1/12,5). Cao 0,85 u", tim)
-    for nhan, (c, so, u), x, mau in (("Bản 3, 1/9", linh[0], 160, gx.CHU), ("Mức 1, 1/11", linh[1], 400, tim),
-                                     ("Mức 2, 1/12,5", linh[2], 640, tim), ("Niamh, 0,80 u", niamh, 870, gx.CHU),
+    to, d = v2.to_moi("LINH", "Dáng bản 4: thu khối đầu. Người dùng duyệt mức 2 ngày 2026-12-24, mức 1 không dùng. Cao 0,85 u", tim)
+    for nhan, (c, so, u), x, mau in (("Bản 3, 1/9", linh[0], 160, gx.CHU), ("Mức 1: không dùng", linh[1], 400, gx.XAM),
+                                     ("Mức 2: đã duyệt", linh[2], 640, tim), ("Niamh, 0,80 u", niamh, 870, gx.CHU),
                                      ("Việt, 1,00 u", viet, 1140, gx.CHU), ("Ingrid A, 0,70 u", ingrid, 1530, gx.CHU)):
         x0, y0, k = v2.dat(to, c, u * U, x, DAT)
         d.text((x, DAT + 10), nhan, font=gx.font(20), fill=mau, anchor="ma")
@@ -64,7 +64,7 @@ def main():
         for x, t in zip(cot, (ten, f"{u:.2f}".replace(".", ","), dau, so_(DAU_U[ten]), eo, chan)):
             d.text((x, y), t, font=gx.font(17, False), fill=gx.CHU)
     d.text((1370, 1022), "Khối đầu: bề ngang tóc hoặc tai nghe, không tính búi, đuôi tóc. Đo tay.", font=gx.font(13, False), fill=gx.XAM)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept. Mức 2 duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "dang-linh-v4.png")
 
 

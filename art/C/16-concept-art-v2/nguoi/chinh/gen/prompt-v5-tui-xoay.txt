@@ -1,0 +1,20 @@
+Edit this picture: a four-view turnaround sheet of one woman (front, three-quarter, side, back). ADD tool pouches to her. KEEP everything that is already there exactly: same figures, same place, same size, same faces, hair, clothes, belt, the two existing belt pouches with their wrench and hammer, gloves, tool roll. Do not move or resize anything.
+
+ADD in every view, in the same dark leather with the same pale dashed stitching and the same dark navy outline as the two existing belt pouches:
+
+1. TWO SHOULDER BOX POUCHES, one on each upper arm, on the OUTER side of the shoulder just below the round of the shoulder, above the rolled sleeve. Each is a chunky little box pouch held by a leather strap that wraps AROUND the upper arm, following the round curve of the shirt. They are not flat stickers: they have a top, a front and a side face.
+   - HER LEFT arm: an OPEN box pouch with a screwdriver handle (red-orange) and a pen-like voltage tester (yellow) sticking up out of it.
+   - HER RIGHT arm: a CLOSED box pouch with a flap and a metal snap.
+2. ONE SMALL POUCH on the belt, on HER LEFT hip, right next to the hammer pouch on its outer side, about HALF the size of the hammer pouch, with the handles of small pliers sticking out. Where her glove hangs in front of it, the pouch is partly hidden behind the glove but clearly visible around and below it.
+
+Which side is HER LEFT in each view:
+- FRONT view (1st figure): her left is the RIGHT side of the picture. Open pouch with tools on the right shoulder, closed pouch on the left shoulder, small pouch on the right hip.
+- THREE-QUARTER view (2nd figure): her left is the near side, RIGHT of the figure. Open pouch with tools on the near (right) shoulder, fully visible, closed pouch partly visible on the far (left) shoulder.
+- SIDE view (3rd figure): we see her LEFT side. The open pouch with tools sits on the middle of the visible upper arm, facing us. Small pouch beside the hammer pouch.
+- BACK view (4th figure): her left is the LEFT side of the picture. Open pouch with tools on the left shoulder, closed pouch on the right shoulder, small pouch on the left hip.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+FRAMING: identical to the input picture, the empty space above stays empty, plain flat light grey #E6E6E6 background, no text, no letters, no numbers.
