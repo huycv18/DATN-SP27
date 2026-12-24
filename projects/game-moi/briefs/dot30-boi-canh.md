@@ -51,7 +51,7 @@ Tên và chú thích lấy ở `map.md` 3.11. gd-world viết đủ tám vùng, 
 | C6 Khoang máy | Ống, máy và vết cào dọc vách. Giữa phòng để trống cho trận boss |
 | C7 Khoang lái | Màn hình vỡ, bản đồ sao, cốc còn trên bàn |
 
-Phòng trong Station Ember: trạng thái hỏng và đã sửa phải khác nhau bằng đồ. Sửa xong thì phòng có người ở hơn, ấm hơn, có đồ của Việt, Niamh, sau đó của Ingrid và Linh. Trung tâm là phòng khách chung: bàn, ghế, chậu cây, dây treo, thùng.
+Phòng trong Station Ember: trạng thái hỏng và đã sửa phải khác nhau bằng đồ. Sửa xong thì phòng có người ở hơn, ấm hơn, có đồ của người chơi đang có mặt, sau đó của Ingrid và Linh. Đồ riêng là món rời, bật theo số người chơi. Trung tâm là phòng khách chung: bàn, ghế, chậu cây, dây treo, thùng.
 
 ## Nhìn vào phòng là biết phòng để làm gì
 
@@ -126,7 +126,7 @@ Gợi ý chỗ dùng: cánh tay máy cho Xưởng, cẩu và thùng cho Kho và 
 ## Luật để cảnh giàu mà vẫn chơi được
 
 1. **Ba tầng trong mỗi khung hình:** một hình lớn làm nền, vài vật vừa tạo dáng, nhiều chi tiết nhỏ. Dồn thành cụm có chỗ nghỉ mắt, không rải đều.
-2. **Không va chạm, trừ vật đứng sát vách.** Vật có va chạm phải sát vách hoặc sát xác tàu, không lấn đường bay, đường kéo buồng, đường Mảnh trôi. C6 không thêm vật có va chạm. Nhờ vậy sim và luật map không đổi.
+2. **Không va chạm, trừ vật đứng sát vách.** Vật có va chạm phải sát vách hoặc sát xác tàu, không lấn đường bay, đường kéo buồng, đường Mảnh trôi. C6 không thêm vật có va chạm. Ngoại lệ duy nhất: bàn bản đồ giữa Trung tâm của Ember, chừa lối 2,5 u quanh bàn (GDM duyệt 2026-12-25, đi vòng chậm thêm khoảng 0,1 giây). Nhờ vậy sim và luật map không đổi.
 3. **Không nhầm với đồ nhặt được.** Đồ bối cảnh trầm hơn vật nhặt một bậc sáng, không viền sáng, không dùng màu báo tương tác. Không vẽ hòm nhìn giống SLV-104, 111, 112.
 4. **Người nổi trước, vật nhặt nổi sau, bối cảnh sau cùng.** Thử bằng khung thu về 480 px, chuyển xám.
 5. **Nới số cũ:** độ phủ L2, L3 và trần tương phản ở `do-sau-thi-giac.md` 4.4 và 5 đều là PROTOTYPE hoặc PROPOSED, là thứ làm map trống. gd-world đặt số mới, Tech Lead chỉnh trên bản chạy.
