@@ -422,3 +422,16 @@ Lead xem ba hình thử: "Được, xác tàu vỡ hơn". Dev 1 làm cùng mục
 - Ô là một lần lặp của texture (4 u) sau khi đã lệch theo mã khối. Chọn bằng hash của mã khối, mặt và số thứ tự ô, nên lần nào cũng ra như nhau. Mặt gắn theo khối, không theo màn, để xoay camera không đổi hình.
 - Tô cả mặt bằng a trước, rồi tô đè riêng các ô b, c đã cắt theo mặt, phủ tối một lần sau cùng. Làm vậy thì không hở khe giữa các ô.
 - Đo thời gian vẽ trước và sau.
+
+## Khựng lúc vào chuyến (đo 2026-12-24, để nguyên)
+
+Bấm "Sẵn sàng" xong màn đứng khoảng 1 giây rồi mới vào bãi vỡ, lần đầu sau khi mở trang khoảng 1,4 giây. Vào Cinder không khựng (14 ms), trở ra bãi vỡ khựng khoảng 440 ms.
+
+| Phần | ms |
+|---|---|
+| Dựng map theo seed (`xuatPhat`) | 350 tới 400 |
+| Khung đầu: rải lớp sâu (`mapCache` trong `render.mjs`) | 275 tới 460 |
+| Khung đầu: hình vật rắn (`sceneItems`) | 135 tới 180 |
+| Khung đầu: nướng ảnh lớp sâu (`visiblePieces`) | 70 tới 250 |
+
+Chưa nạp sẵn được: game không có màn chuyển cảnh nào che lúc này, và map chỉ có sau khi bấm. Có màn chuyển cảnh thì chuyển ba phần của khung đầu vào sau màn đó. Lúc ra khỏi Cinder là do `mapCache` chỉ nhớ một map: nhớ thêm map ngoài thì hết, không cần màn che.

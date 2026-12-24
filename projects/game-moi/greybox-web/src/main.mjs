@@ -120,16 +120,19 @@ async function main() {
     ctx.render.imageMode = IMAGE_MODES[(IMAGE_MODES.indexOf(ctx.render.imageMode) + 1) % IMAGE_MODES.length];
     modeShownUntil = performance.now() + 2000;
   });
-  ctx.render.addOverlay((g) => {
-    if (performance.now() > modeShownUntil) return;
-    const text = `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`;
+  const chuDo = (g, text, y) => {
     g.font = '600 28px Segoe UI, sans-serif'; // công cụ đo
     g.textAlign = 'center';
     g.lineWidth = 6;
     g.strokeStyle = '#18181C'; // công cụ đo
     g.fillStyle = '#FFFFFF'; // công cụ đo
-    g.strokeText(text, SCREEN_W / 2, SCREEN_H - 40);
-    g.fillText(text, SCREEN_W / 2, SCREEN_H - 40);
+    g.strokeText(text, SCREEN_W / 2, y);
+    g.fillText(text, SCREEN_W / 2, y);
+  };
+  ctx.render.addOverlay((g) => {
+    if (performance.now() <= modeShownUntil) chuDo(g, `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`, SCREEN_H - 40);
+    const { fps, fpsMin } = ctx.render.stats;
+    if (laDev() && fps) chuDo(g, `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất)`, 40);
   });
 
   // Công cụ và HUD của Dev 4 khởi động sau phần vẽ.
@@ -187,7 +190,9 @@ async function main() {
       const sorted = [...times].sort((a, b) => a - b);
       ctx.render.stats.frameMs = sorted[sorted.length >> 1];
       ctx.render.stats.frameP95 = sorted[Math.floor(sorted.length * 0.95)];
-      ctx.render.stats.fps = 1000 / (ctx.render.stats.frameMs || 16.7);
+      const tong = times.reduce((a, b) => a + b, 0);
+      ctx.render.stats.fps = tong ? (1000 * times.length) / tong : 0;
+      ctx.render.stats.fpsMin = 1000 / (sorted.at(-1) || 16.7);
     } catch (err) {
       if (!broken) {
         broken = true;

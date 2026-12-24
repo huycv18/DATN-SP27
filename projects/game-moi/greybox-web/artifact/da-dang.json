@@ -1,6 +1,6 @@
 {
  "file": {
-  "src/main.mjs": "1654198ed6c7ebd5",
+  "src/main.mjs": "196c2c8862d00806",
   "src/core/camera.mjs": "35865c4b18be59fd",
   "src/core/events.mjs": "85b948673186226e",
   "src/core/index.mjs": "04c372366111b969",
@@ -445,7 +445,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "bc6954c0a7346704",
-  "vo/ban-tin.json": "dfb019c529d1dfe5",
+  "vo/ban-tin.json": "910821352c782bf5",
   "index.html": "3bb032a884eaed6d"
  }
 }
