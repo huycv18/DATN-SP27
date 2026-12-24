@@ -182,7 +182,7 @@ for n in range(1, 11):
 
 # ---- sương: một lớp giấy phủ cả tranh, chừa vùng đã mở
 LAT, CUM = (1472, 912), 112  # ô lát vừa một khung tranh nên không thấy lặp, và cạnh ảnh cụm mây, px ở 1080p
-SUONG, MAY = "#50578A", "#69719F"
+SUONG, MAY = "#393D70", "#4C5188"
 
 
 def suong_nen():
@@ -329,8 +329,8 @@ def man_tram():
     to = Image.open(TRANH / "tram-hong.webp").convert("RGBA")
     kh = json.loads((TRANH / "khoang.json").read_text("utf8"))["khoang"]
     for ma, ten in {"KH05": "tram-sua-duoc", "KH04": "tram-hong", "KH13": "tram-hong", "KH06": "tram-khoa", "KH07": "tram-khoa"}.items():
-        dat(to, ten, *kh[ma]["tam"])
-    x, y = kh["KH05"]["tam"]
+        dat(to, ten, *kh[ma]["huy_hieu"])
+    x, y = kh["KH05"]["huy_hieu"]
     dat(to, "tram-muc-tieu", x, y - 30, neo_day=True)
     return to
 
@@ -418,7 +418,7 @@ def kiem():
         y = 2170 + i * 160
         d.text((24, y), t + ": hàng trên cỡ 1080p, hàng dưới cỡ 720p. Trái màu, phải đen trắng", font=chu(17, False), fill=KEM)
         to.alpha_composite(dai(n), (0, y + 27))
-    d.text((1890, 1130), "Vẽ bằng code, chưa duyệt", font=chu(17, False), fill=KEM, anchor="ra")
+    d.text((1890, 1130), "Vẽ bằng code, bản sửa 2 chưa duyệt", font=chu(17, False), fill=KEM, anchor="ra")
     to.convert("RGB").save(C / "to-kiem-dau.png", optimize=True)
 
 

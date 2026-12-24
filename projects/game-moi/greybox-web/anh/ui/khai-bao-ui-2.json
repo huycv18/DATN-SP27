@@ -562,6 +562,33 @@
     32,
     32
    ]
+  },
+  "huy-hieu-du": {
+   "file": "ui/huy-hieu-du.webp",
+   "w": 32,
+   "h": 32,
+   "hop": [
+    32,
+    32
+   ]
+  },
+  "huy-hieu-thieu": {
+   "file": "ui/huy-hieu-thieu.webp",
+   "w": 32,
+   "h": 32,
+   "hop": [
+    32,
+    32
+   ]
+  },
+  "huy-hieu-thieu-navy": {
+   "file": "ui/huy-hieu-thieu-navy.webp",
+   "w": 32,
+   "h": 32,
+   "hop": [
+    32,
+    32
+   ]
   }
  }
 }

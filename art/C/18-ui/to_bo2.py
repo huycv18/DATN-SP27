@@ -50,6 +50,8 @@ def bang(nen, sang):
     ten(1140, 26, "Focus"); nut(to, d, "nut-chinh-thuong", 1150, 56, 260, 64, "Thả", "R"); dat(to, "focus", 1150, 56, 260, 64); dat(to, "khung-phu-nho", 1450, 44, 200, 92); dat(to, "focus", 1450, 44, 200, 92); viet(d, 1550, 90, "Kho", 24, "#FFFFFF", 600, "m"); dat(to, "khung-chinh-nho", 1692, 44, 190, 92); dat(to, "focus", 1692, 44, 190, 92); viet(d, 1787, 90, "Xưởng", 24, MUC, 600, "m")
     ten(1140, 176, "Tab"); dat(to, "tab-chon", 1140, 200, 180, 60); viet(d, 1190, 232, "Chế", 24, MUC, 700); dat(to, "tab-thuong", 1330, 200, 220, 60); viet(d, 1380, 234, "Nâng cấp", 24, CHU, 500)
     ten(1600, 176, "Huy hiệu, 32 px"); [dat(to, t, 1600 + i * 50, 206) for i, t in enumerate(("huy-hieu-khoa", "huy-hieu-can-sua", "huy-hieu-canh-bao"))]
+    dat(to, "khung-chinh-nho" if sang else "khung-phu-nho", 1580, 250 - 8, 300, 70 - 8); xm = MUC if sang else "#FFFFFF"; dat(to, "huy-hieu-du", 1600, 257); viet(d, 1640, 273, "6/3", 22, xm, 700); dat(to, "huy-hieu-thieu" if sang else "huy-hieu-thieu-navy", 1700, 257); viet(d, 1740, 273, "1/3", 22, xm, 700)
+    for i, t in enumerate(("huy-hieu-du", "huy-hieu-thieu" if sang else "huy-hieu-thieu-navy")): im = hinh(K[t]["file"]); g = im.convert("L").convert("RGBA"); g.putalpha(im.getchannel("A")); to.alpha_composite(g, (1794 + i * 38, 257))
     ten(40, 306, "Ô vật phẩm")
     for i, (tt, ic, t) in enumerate((("trong", None, "Trống"), ("co", "RES-101", "Có đồ"), ("chon", "RES-103", "Đang chọn"), ("khoa", None, "Khóa"))):
         x = 40 + i * 140; dat(to, f"o-vat-pham-{tt}", x, 334, 112, 128); ten(x, 484, t)

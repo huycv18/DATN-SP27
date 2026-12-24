@@ -23,6 +23,10 @@ def to_mau(im, ds, nhan):
     return to
 
 
+# tâm huy hiệu 48 px của từng khoang: chỗ sàn trống, không đè đồ vật, phía trên còn chỗ cho mũi tên mục tiêu 56 px. Chọn trên tram-hong.webp
+HUY_HIEU = {"KH01": (427, 446), "KH02": (975, 330), "KH03": (1098, 430), "KH04": (893, 902), "KH05": (544, 331), "KH06": (1186, 718), "KH07": (1562, 589), "KH13": (573, 802)}
+
+
 def tram():
     sys.path.insert(0, str(C.parent / "17-demo-web")); import tach_ember as te
     vien = dict(te.VIEN)      # tranh trạm giữ hành lang sang Cảng nên hai khoang này cắt theo hành lang, khác bản tranh rời
@@ -43,7 +47,7 @@ def tram():
         r = (v > .02) & (v < .98); e = np.abs(b - a).mean(2)[r].max(); assert e < 1, (t, "lộ mép", e)
     tam = {t: [round(float(np.average(g, weights=v))) for g in np.mgrid[:1080, :1920][::-1]] for t, v in mat.items()}
     for n, i in (("tram-hong", hong), ("tram-da-sua", sua)): i.save(RA / f"{n}.webp", quality=92, method=6)
-    ghi("khoang.json", {"anh": {"hong": "tram-hong.webp", "da_sua": "tram-da-sua.webp"}, "co": [1920, 1080], "khoang": {t: {"ten": te.TEN[t], "tam": tam[t], "vong": q} for t, q in vong.items()}})
+    ghi("khoang.json", {"anh": {"hong": "tram-hong.webp", "da_sua": "tram-da-sua.webp"}, "co": [1920, 1080], "khoang": {t: {"ten": te.TEN[t], "tam": tam[t], "huy_hieu": HUY_HIEU[t], "vong": q} for t, q in vong.items()}})
     h, s = (Image.open(RA / f"{n}.webp").convert("RGB") for n in ("tram-hong", "tram-da-sua")); dap = h.copy(); [dap.paste(s, mask=te.che(h.size, vong[t])) for t in ("KH04", "KH05", "KH06")]      # đắp như code sẽ làm, từ file đã nén
     to = Image.new("RGB", (1920, 2220), "#121236"); d = ImageDraw.Draw(to); to.paste(to_mau(h, {t: ([q], tam[t]) for t, q in vong.items()}, 26), (0, 40)); to.paste(dap, (0, 1140)); d.text((20, 6), "Đa giác tám khoang trên tram-hong.webp", font=font(22), fill="white"); d.text((20, 1106), "Đắp KH04, KH05, KH06 đã sửa lên tranh hỏng, không vẽ viền", font=font(22), fill="white"); to.save(C / "to-kiem-tranh-tram.png")
 

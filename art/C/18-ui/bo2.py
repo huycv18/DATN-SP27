@@ -3,7 +3,7 @@ Dùng ve.py và bo.py, không sửa hai file đó. Ra WebP và khai-bao-ui-2.jso
 import json
 import ve, bo as B
 from ve import *
-RA, KHOI, CAM_NHAN = B.RA, "#0B0D22", "#E86418"; B.BO.clear(); mon = B.bo
+RA, KHOI, CAM_NHAN, XANH, DO = B.RA, "#0B0D22", "#E86418", "#1F7F70", "#B3261E"; B.BO.clear(); mon = B.bo      # XANH là màu huy hiệu tram-sua-duoc trong dau.py
 XAM, XAM_BONG, NAVY_SANG, VIEN_NAVY = "#ABA8BE", "#9895B0", "#2A3170", "#8C98D0"
 class O(To):
     """To có chu kỳ lát dọc Ly nhỏ hơn chu kỳ ngang L, để nút cao 52 đến 80 px vẫn lát tròn ô."""
@@ -126,12 +126,15 @@ def hieu(loai):
     if loai == "sua":      # cờ lê trên thẻ cam vát góc, cùng kiểu huy hiệu trên tranh trạm
         P = [(8, 1.5), (30.5, 1.5), (30.5, 24), (24, 30.5), (1.5, 30.5), (1.5, 8)]; d = s.da_giac(P); s.phu(s.aa(d), NGA); s.phu(s.aa(d + 2), MUC); s.phu(s.aa(d + 3.6), CAM); q = s.doan([(9.5, 22.5), (18.5, 13.5)]) - 2.5; r = np.maximum(np.hypot(s.X - 20.5, s.Y - 11.5) - 5.6, -(s.doan([(21, 11), (28, 4)]) - 2.3)); s.phu(s.aa(np.minimum(q, r)), MUC)
     if loai == "canh": P = [(16, 3), (30, 28.5), (2, 28.5)]; d = s.da_giac(P); s.phu(s.aa(d - 2), MUC); s.phu(s.aa(d), CANH); s.phu(s.aa(s.doan([(16, 12), (16, 19)]) - 1.8), MUC); s.tron(16, 24, 2, MUC)
+    if loai == "du": s.tron(c, c, 15, NGA); s.tron(c, c, 13, MUC); s.tron(c, c, 11.6, XANH); s.phu(s.aa(s.doan([(9.8, 16.6), (14.3, 21), (22.4, 11.6)]) - 2.1), "#FFFFFF")      # tròn đặc
+    if loai in ("thieu", "thieu-navy"):      # vuông rỗng, khác khối tròn đặc của dấu đủ cả khi đen trắng
+        m, n = (DO, NGA) if loai == "thieu" else (NGUY, NAVY); s.phu(s.aa(s.hop(2.5, 2.5, 29.5, 29.5, 4, 0)), m); s.phu(s.aa(s.hop(5.3, 5.3, 26.7, 26.7, 2, 0)), n); s.phu(s.aa(np.minimum(s.doan([(10.8, 10.8), (21.2, 21.2)]), s.doan([(21.2, 10.8), (10.8, 21.2)])) - 2.1), m)
     return s.xong()
-for t, l in (("huy-hieu-khoa", "khoa"), ("huy-hieu-can-sua", "sua"), ("huy-hieu-canh-bao", "canh")): mon(t, hop=[32, 32])(lambda l=l: hieu(l))
+for t, l in (("huy-hieu-khoa", "khoa"), ("huy-hieu-can-sua", "sua"), ("huy-hieu-canh-bao", "canh"), ("huy-hieu-du", "du"), ("huy-hieu-thieu", "thieu"), ("huy-hieu-thieu-navy", "thieu-navy")): mon(t, hop=[32, 32])(lambda l=l: hieu(l))
 
 def tp(a, b): L = lambda c: float(np.dot(np.where(rgb(c) / 255 <= .04045, rgb(c) / 255 / 12.92, ((rgb(c) / 255 + .055) / 1.055) ** 2.4), (.2126, .7152, .0722))); x, y = sorted((L(a), L(b))); return (y + .05) / (x + .05)
 def ghi():
-    for a, b in ((MUC, CAM), (MUC, CAM_SANG), (MUC, CAM_NHAN), (MUC, XAM), (MUC, XAM_BONG), (MUC, NGA), (MUC, "#DDD8DF"), (CHU, NAVY), (CHU, NAVY_SANG)): assert tp(a, b) >= 4.5, (a, b, tp(a, b))
+    for a, b in ((MUC, CAM), (MUC, CAM_SANG), (MUC, CAM_NHAN), (MUC, XAM), (MUC, XAM_BONG), (MUC, NGA), (MUC, "#DDD8DF"), (CHU, NAVY), (CHU, NAVY_SANG), (DO, NGA), (NGUY, NAVY), ("#FFFFFF", XANH)): assert tp(a, b) >= 4.5, (a, b, tp(a, b))
     kb = {}; n = 0
     for t, (f, k) in B.BO.items(): im = f(); p = RA / f"{t}.webp"; im.save(p, lossless=True, method=6, exact=True); kb[t] = dict(file=f"ui/{t}.webp", w=im.width, h=im.height, **k); n += p.stat().st_size
     (RA / "khai-bao-ui-2.json").write_text(json.dumps(dict(ghiChu="px ở 1080p. slice: trên, phải, dưới, trái. outset: phần hình tràn ra ngoài hộp nội dung. hop: cỡ hộp nội dung. chu: màu chữ. dich: dời cả hộp hoặc chữ (x, y). kem: hình đặt chồng. CSS: border-image-repeat round, có fill", images=kb), ensure_ascii=False, indent=1), "utf8"); print(len(kb), "hình", round(n / 1024), "KB"); assert n < 1.5 * 2 ** 20
