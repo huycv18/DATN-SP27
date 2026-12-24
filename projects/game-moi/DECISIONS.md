@@ -965,3 +965,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-25: Bố cục lại Home và Cài đặt
 
 - Lead: "Cần sửa lại hệ thống bố cục UI ở Home, Setting". GDM đưa mẫu, Lead duyệt: **"Dựng theo mẫu"** (LOCKED bố cục, GD-115). Kèm: thêm Độ sáng, chọn nhân vật dời sang bước Thế giới mới, bảng phím dời vào Cách chơi. Brief: `briefs/dot32-home-cai-dat.md`.
+
+## 2026-12-25: Trạm Ember to gấp 1,5 lần so với người (PROPOSED, GDM quyết)
+
+- Đo lại trên tranh trạm: sàn Xưởng chỉ 2,5 x 2,7 u, sáu phòng khác 2 đến 3,5 u, Trung tâm 6,3 u. Nhỏ như vậy thì không bày được máy móc, màn hình như Lead yêu cầu.
+- Giữ nguyên mặt bằng và tranh trạm, chỉ đổi tỉ lệ: 1 u bằng 55 px trên tranh 1920 px thay cho 83 px. Xưởng thành khoảng 3,8 x 4 u, Trung tâm 9,5 u, cửa phòng 1,4 u. Hợp với ghi nhận trước đó là bàn và tủ trong Xưởng đang thấp mất 1/3 so với người.
+- Phần đi bộ chưa phát hành nên đổi lúc này rẻ nhất. Hình phòng phải vẽ ở độ nét cao hơn, vốn đã nằm trong đợt bối cảnh.
