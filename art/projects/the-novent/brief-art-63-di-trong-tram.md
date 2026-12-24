@@ -58,3 +58,25 @@ Thu các buồng ngủ đông trong cả hai tranh còn khoảng 2/3 (dài 1,4 u
 ## Chung
 
 Không sinh ảnh mới. Không sửa `src/`, GDD, `nguoi/`, `driftlife/`, `nhan-vat/`. Không commit, không chạy `gop-anh.mjs` ghi đè bảng ở cây làm việc (Art Lead làm). Không mở trình duyệt. Script để ở `art/C/17-demo-web/` (`tram_di.py`, `npc_tram.py`), việc chậm chia nhỏ chạy song song. Xong báo Art Lead: file, số tự kiểm, chỗ chưa đạt.
+
+## Đồ đạc lệch so với `ti-le-do-vat.md`, ở cỡ 83 px mỗi u (`art-viet`, 2026-12-24)
+
+Đo tay trên tranh phóng 4 lần, sai số khoảng 2 px. Chiều cao là cạnh đứng trên màn. Bề ngang và chiều dài đo trên mặt sàn: `hypot(dx, dy / 0,707) / 83`.
+
+| Vật | Mốc | Trong tranh | Lệch |
+|---|---|---|---|
+| Quầy ở cảng, cao | 0,55 u | 0,24 u | -56% |
+| Tủ Xưởng, ngang mỗi cánh | 0,5 u | 0,31 u | -38% |
+| Bàn Xưởng, cao | 0,55 u | 0,36 u | -34% |
+| Tủ Xưởng, cao | 1,2 u | 0,80 u | -33% |
+| Fabricator, ngang | 1,4 u | 1,07 u | -24% |
+
+Trong khoảng 15%, không cần sửa:
+
+| Vật | Mốc | Trong tranh | Lệch |
+|---|---|---|---|
+| Buồng ngủ đông, dài | 1,4 u | 1,32 u | -6% |
+| Buồng ngủ đông, rộng | 0,65 u | 0,71 u | +9% |
+| Quầy Shop, cao (lấy mốc quầy cảng) | 0,55 u | 0,51 u | -8% |
+
+**Buồng ngủ đông không to gấp rưỡi ở cỡ 83 px.** Thu còn 2/3 như bước 4 của brief GDM thì buồng chỉ còn 0,88 u, ngắn hơn Việt. Đề nghị giữ nguyên, chờ GDM xác nhận.
