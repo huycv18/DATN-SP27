@@ -107,3 +107,9 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Ra: `gen/niamh-ngoai-v5.png` (bản v5c), `so-niamh-dang-chinh.png`, `do-ngoai-hai-nguoi-v4.png` (script `ghep_niamh_v5.py`). 3 lượt sinh.
 - Đo bằng mắt trên ảnh nguồn: hông 316/1370 = 0,23 chiều cao (v10: 0,23), mũ 181/1370 = 0,13.
 - Còn yếu: dáng lơ lửng ít, gần như đứng kiễng. Bốn góc chưa sửa theo bản này (đầu, mũ, hông).
+
+## ART-54 vòng 6: Niamh về lại dáng bay, giữ người v5, 2026-12-24 (chưa duyệt)
+- Ra: `gen/niamh-ngoai-v6.png`, `so-niamh-dang-chinh-v2.png`, `do-ngoai-hai-nguoi-v5.png` (script `sua_niamh_v6.py`, khung tư thế `khung_bay_niamh.py`). 3 lượt sinh.
+- Sửa bằng code: thu mũ và đầu 0,87 quanh cổ, lấy màu hồng và than từ v10, đậm nét, thêm móc ở đuôi dây.
+- Đo trên ảnh nguồn: hông 0,23, đường kính mũ 0,135 chiều dài người. Niamh bằng 0,94 Việt theo chiều dài thân (ước bằng mắt).
+- Còn lệch: đèn ba lô nằm trên vai chứ không trên nắp ba lô. Ở tờ hai người Việt v3 trước đây bị tính khung sai do nền lốm đốm, tờ này đã sửa nên Việt to hơn tờ v4.
