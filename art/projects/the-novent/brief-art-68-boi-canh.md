@@ -212,3 +212,5 @@ Người chơi mới thấy trạm hỏng suốt 30 phút đầu, mà tranh đ�
 - Tắt đèn mà vẫn phải biết phòng để làm gì: máy chính của phòng còn một nguồn sáng yếu chiếu vào, bóng dáng đọc được ở 480 px xám.
 - Người và vật bấm được phải sáng hơn nền. Không tối tới mức thành mảng đen.
 - Bản hỏng và bản đã sửa chung mốc, chung vị trí máy, để lúc sửa xong chỉ đổi lớp.
+
+**Sau bản hỏng: nóc phòng Ember có dấu hiệu riêng (GDM 2026-12-25).** Nóc đang chung một kiểu hộp rải đều nên lặp dễ thấy. Mỗi nóc một vật lớn nói lên phòng bên dưới: ăng ten trên Khoang liên lạc, ống khói trên Xưởng, tời trên Khoang neo, bình Oxy và đèn trên Cửa khí, miệng xả trên Động cơ, cửa thang nâng hàng trên Kho, giàn lạnh trên Phòng ngủ đông. Bớt hộp nhỏ. Làm cùng lượt `noc-02` trong `gpt/loat-ember-9.tsv`, sửa đề bài trước khi chạy. Trong phòng nhỏ camera sẽ kéo gần 4,2, Trung tâm và Cảng giữ 5,7.
