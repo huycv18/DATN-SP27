@@ -266,3 +266,5 @@ Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng r
 - Đầu khoảng 1/10, vẽ thẳng ở cỡ đó, không thu bằng code vì từng làm giãn cổ. Cổ và vai nối tự nhiên.
 - Chân sau không dài hơn chân trước.
 - Làm chung một lượt với đuôi tóc: rộng đều, cắt ngang gọn, có nét viền, không răng cưa, không sợi rời.
+
+**Vòng sau, 2026-12-24:** Việt bỏ hẳn túi quần ("cái túi ở quần việt bỏ đi"), áp cho mọi tờ của Việt. Niamh tăng khối ngực, hông và mông thêm một nấc khoảng 10 đến 15%, vẫn kín đáo: áo cổ cao đóng kín, không hở da, không đổi góc nhìn để phô ra. Tóc bỏ vân như gỗ, đầu hướng tới 1/10.

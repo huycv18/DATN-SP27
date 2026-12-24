@@ -143,3 +143,4 @@
 | 2026-12-24 | **Chốt tư thế Việt và Niamh** (người dùng: "Chốt, sửa ngón tay Việt") | Việt vác thùng, gác chân, ngón cái chỉ vào ngực. Niamh cúi nhẹ vén tóc, nhìn ra người xem, **tóc thẳng dài qua gối**. Hình còn sửa khớp và quần áo Việt, đầu cổ Niamh nên chưa duyệt. Tóc Niamh khác GDD (đuôi ngựa cao, dây hồng), trình Huy |
 | 2026-12-24 | **Chốt tờ trạng thái Sting Krill và Arc Eel** (người dùng: "sting ok chốt", "Arc ok chốt") | `C/16-concept-art-v2/driftlife/chinh/trang-thai-sting-krill-v2.png`, `trang-thai-arc-eel-v2.png` |
 | 2026-12-24 | Mức thương tích quái đổi theo từng loài (người dùng) | Driftmoth, Skitter Ray rách cánh. Sting Krill gãy càng, nặng thì cả mai. Arc Eel vết chém như dao cắt. Bỏ vết nứt vỡ. Skitter Ray vẽ lại ba trạng thái, giữ hình thái gốc |
+| 2026-12-24 | Việt bỏ túi quần, Niamh khối ngực và hông đầy hơn một nấc (người dùng) | Đôi găng treo ở túi Việt cũng bỏ theo. Sau khi duyệt dáng phải sửa bốn góc của cả hai. Niamh vẫn mặc kín |
