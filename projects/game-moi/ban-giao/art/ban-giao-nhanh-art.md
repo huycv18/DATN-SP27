@@ -41,6 +41,10 @@ Bản đang có đều đã duyệt ở mức concept, dùng làm nền để ch
 | Ingrid | Nhìn thẳng thì đai công cụ khó nhận ra. Kính bảo hộ che gần hết trán |
 | Linh | Góc 3/4 mất nửa số buồng "05-A" |
 
+## Làm thêm khi rảnh
+
+Tikko (TR-1), thương nhân đầu tiên của chương 1, chưa có hình nào. Demo web cần một chân dung bình thường, sau đó mới tới turnaround và biểu cảm. Hồ sơ: `gdd/he-thong/ho-so-nhan-vat.md` dòng TR-1. Đây là nhân vật mới nên phác hai, ba hướng rồi trình trước khi vẽ kỹ.
+
 ## Giữ đúng khi chỉnh
 
 - Chiều cao: Ingrid 0,95 u, Linh 1,05 u, Maro cải trang 1,7 u, Maro lộ mặt và Daskel 2,0 u. Việt 1,0 u làm mốc.
