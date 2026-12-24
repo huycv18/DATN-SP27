@@ -155,9 +155,9 @@
   "h": 721
  },
  "vg4-nen-tuong": {
-  "file": "vg4-nen-tuong-8edf1a93eb52.webp",
-  "w": 900,
-  "h": 441
+  "file": "vg4-nen-tuong-0e6f223dd64b.webp",
+  "w": 1400,
+  "h": 687
  },
  "vg6-suon-da": {
   "file": "vg6-suon-da-016c4220857f.webp",
@@ -263,5 +263,10 @@
   "file": "vg8-re-cap-l-ba578c8db7b4.webp",
   "w": 900,
   "h": 809
+ },
+ "vg4-nen-tuong-l": {
+  "file": "vg4-nen-tuong-l-ff1bd7af4036.webp",
+  "w": 1400,
+  "h": 687
  }
 }
