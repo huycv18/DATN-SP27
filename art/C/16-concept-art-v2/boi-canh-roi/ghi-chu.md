@@ -20,3 +20,21 @@
 - Đa giác khoanh tay: mép giữa hai vật có chỗ lệch vài px hoặc dính mảnh của vật bên.
 - Tháp mờ trên nền tối: đỉnh và chân răng cưa, mất phần sương nhạt dần.
 - Cảnh 5: vòng sáng trên nền tối đứt nét ở vài chỗ, hai chấm đen nhỏ ở chân tia sáng.
+
+`psd/sau-canh.psd`: sáu cảnh trong một file, mỗi cảnh một artboard cùng tên (ghép bằng Photoshop 2020). Trong artboard có thêm một nhóm cùng tên bọc ngoài. Dựng lại sáu file lẻ thì phải ghép lại file này.
+
+## Phần 3, sửa theo bản người dùng (2026-12-25)
+
+psd/sau-canh-sua.psd (sáu nhóm cảnh, cùng khung 4500 x 2880, mỗi vật một nhóm Nét và Màu), <cảnh>-gon.png, psd/soi-gon.png. Chạy lại: python -X utf8 -I psd/gon/lay.py rồi psd/gon/ghep.py. Mỗi cảnh một lượt sinh.
+
+- Giữ điểm ảnh gốc ở ruột vật, lấy hình vẽ bù ở mép và chỗ hỏng. Riêng bốn màn hình cảnh 2 lấy trọn hình vẽ bù.
+- Cảnh 5: đáy bệ là một vành gạch tròn vẽ mới.
+- Không mở trong Photoshop, không đụng sau-canh.psd.
+
+## Phần 4, đưa nhân vật vào cảnh (2026-12-25)
+
+psd/sau-canh-nhan-vat.psd, <cảnh>-nhan-vat.png, tờ sau-canh-nhan-vat.png. Chạy lại: python -X utf8 -I psd/gon/nhanvat.py. Không sinh ảnh, chỉ đọc file nhân vật.
+
+- Niamh, Linh, Ingrid, Việt, Daskel, Maro theo cảnh 1 tới 6, 1 u = 420 px. Mỗi người một nhóm giữ nguyên nhóm bộ phận và lớp Màu, Nét, thêm lớp Bóng đổ.
+- Đống đá cảnh 1 và các lớp sàn chuyển xuống dưới người để chân không bị che.
+- Chưa mở trong Photoshop.
