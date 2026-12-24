@@ -1,5 +1,5 @@
 """Cai dat ban 3, khung net phan (ART-87). python -X utf8 -I dung_v3.py        -> cai-dat-v3-khung-phan.png (nen tam)
-                                           python -X utf8 -I dung_v3.py gen/x.png -> nen-lien-lac-iso.png, cai-dat-v3.png, cai-dat-cac-the-v3.png"""
+                                           python -X utf8 -I dung_v3.py gen/x.png -> nen-lien-lac-iso.png, cai-dat-v4.png, cai-dat-cac-the-v4.png"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -17,6 +17,7 @@ CAM, DEM, KHUNG, MO, NGA, TAT, THE, H, W = cd.CAM, cd.DEM, cd.KHUNG, cd.MO, cd.N
 font, hang_phim, tam_giac, tuong_phan = cd.font, cd.hang_phim, cd.tam_giac, cd.tuong_phan
 
 TAM = O.parents[1] / "16-concept-art-v2/tram/05-cat-mai-da-sua.png"
+PHONG = 1.35  # phong to do dac trong nen
 rng = np.random.default_rng(1)
 
 
@@ -132,7 +133,8 @@ def man(nen, the, chon=0):
     d.text((330, 876), "Quay lại", font=font(30, "SemiBold"), fill=NGA, anchor="lm")
     d.text((1590, 876), "Mặc định", font=font(30, "SemiBold"), fill=NGA, anchor="rm")
     r = 1420 - hang_phim(ImageDraw.Draw(Image.new("RGB", (W, H))), 1420)
-    hang_phim(d, 960 + r / 2)
+    to = son(to, np.clip(quet((960 - r / 2 - 36, 1011), (960 + r / 2 + 36, 1009), (50, 60), 1, .3, 26) * 1.6, 0, 1), DEM, .82)  # lot sau goi y phim
+    hang_phim(ImageDraw.Draw(to), 960 + r / 2)
     return to
 
 
@@ -151,15 +153,17 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         goc = mo_nen(sys.argv[1])
         goc.save(O / "nen-lien-lac-iso.png")
-        nen = toi(goc, .35)
-        man(nen, "Hình ảnh").save(O / "cai-dat-v3.png")
+        rong, cao = round(W / PHONG), round(H / PHONG)
+        goc = goc.crop(((W - rong) // 2, (H - cao) // 2, (W + rong) // 2, (H + cao) // 2)).resize((W, H), Image.LANCZOS)
+        nen = toi(goc, .55)
+        man(nen, "Hình ảnh").save(O / "cai-dat-v4.png")
         to = Image.new("RGB", (1920, 1704), (58, 60, 82))
         d = ImageDraw.Draw(to)
         for i, t in enumerate(THE):
             x, y = 12 + i % 2 * 954, i // 2 * 568
             d.text((x, y + 20), f"Thẻ {t}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
             to.paste(man(nen, t).resize((942, 530), Image.LANCZOS), (x, y + 38))
-        to.save(O / "cai-dat-cac-the-v3.png")
+        to.save(O / "cai-dat-cac-the-v4.png")
     else:
         a = Image.open(TAM).convert("RGB")
         s = a.width / 750
