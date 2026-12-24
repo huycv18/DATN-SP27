@@ -125,3 +125,4 @@
 | 2026-12-24 | Chiều cao Linh (người dùng): "linh chỉ cao hơn niamh 1 chút thôi nhé" | Lấy 0,85 u (điều hành chọn số, Niamh 0,80 u). GDD ghi 1,05 u, trình Huy sửa `ho-so-nhan-vat.md` mục 2b.2 và tờ so cỡ |
 | 2026-12-24 | Trả lại Ingrid bản 3 (người dùng): "vẫn cao quá, cho lùn thôi và độ tuổi u50. phần cơ thể rút ngắn lại" | Bản 4 cao 0,80 u (điều hành chọn số), giữ bề ngang, mặt gần 50 tuổi. GDD ghi 0,95 u, trình Huy sửa cùng chiều cao Linh |
 | 2026-12-24 | Ingrid (người dùng): "dáng lùn nhất team lùn rõ luôn", "tự tin bá đạo hơn với cây cờ lê to" | Cao 0,70 u thay cho 0,80 u (điều hành chọn số). Cờ lê dài gần bằng người. Vẽ hai dáng để chọn |
+| 2026-12-24 | Người dùng: "ingrid A ok đó" | Duyệt Ingrid bản 4 dáng A, 0,70 u, cờ lê khổng lồ vác vai (`C/16-concept-art-v2/nguoi/chinh/dang-ingrid-v4.png`). Làm tiếp tờ bốn góc và biểu cảm |

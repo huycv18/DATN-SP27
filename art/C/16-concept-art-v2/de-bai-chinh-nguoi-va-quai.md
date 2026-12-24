@@ -54,6 +54,17 @@ GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây l
 - Giao `nguoi/chinh/dang-ingrid-v2.png` và `nguoi/chinh/dang-linh-v2.png` (ba hướng cạnh nhau). Cả hai đặt cạnh Việt và Niamh, có hàng tô đen, hàng cỡ thật và **bảng đo tỉ lệ** đầu, eo, hông, cổ chân so với Việt và Niamh.
 - Tối đa 4 lượt sinh mỗi tờ. Không người nào được giống Niamh.
 
+**Người dùng duyệt Ingrid bản 4, dáng A (2026-12-24: "ingrid A ok đó").** Gốc: `nguoi/chinh/dang-ingrid-v4.png`, 0,70 u.
+
+## Phần B, bước 2: Ingrid
+
+| Giao trong `nguoi/chinh/` | Nội dung |
+|---|---|
+| `turnaround-ingrid-v4.png` | Trước, 3/4, nghiêng, sau. Thân, mặt, đồ đúng dáng A, đứng thẳng, hai tay buông mở nhẹ, không cầm cờ lê. Cờ lê khổng lồ vẽ rời bên cạnh, đúng tỉ lệ, để ghép vào tay khi làm chuyển động. Có hàng tô đen |
+| `bieu-cam-ingrid-v4.png` | Năm mặt theo GDD: bình thường, bực, tập trung, vui khi sửa được, mệt. Cùng gương mặt gần 50 tuổi. Mặt ít biểu cảm, đùa chỉ ở mắt |
+
+Cờ lê nhỏ ở hông phải, búa ở hông trái, cuộn đồ sau lưng, số 03-A ở ngực trái: đúng ở cả bốn góc. Tờ bốn góc bản cũ (`turnaround-ingrid.png`) bỏ.
+
 ## Phần D, bước 1: bốn con quái, bản 2
 
 Bản 1 (`driftlife/chinh/dang-bon-loai.png`) bị bỏ. Người dùng chốt 2026-12-24: "bản lúc bình thường là bản 2 còn khi tấn công sẽ là bản 1 nhưng là thêm tư thế của quái đang vào thế tấn công".
