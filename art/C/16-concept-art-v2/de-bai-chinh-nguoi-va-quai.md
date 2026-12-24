@@ -58,7 +58,7 @@ Bộ dáng đầu (đấm tay, giơ đèn, gác thùng, lật hộp, gãi gáy, 
 | 3 | Sải bước thẳng tới, áo khoác mở bay về sau | Hai tay đan sau lưng, đầu nghiêng, một mũi chân chạm đất, khẽ cười |
 | 4 | Ngồi ghé lên thùng hàng, một chân duỗi dài, tay xoay đèn | Bước chậm, một tay chạm cổ áo, tay kia buông mềm, mắt liếc sang bên |
 
-**Niamh, người dùng chọn dáng riêng 2026-12-24** (gửi ảnh mẫu dáng): cúi người từ hông, tay trong chống đùi, tay ngoài vén tóc, **tóc thả không buộc**, đầu nhỏ hơn một chút (khoảng 1/10), thêm nét dịu dàng. Bốn dáng Niamh ở bảng trên không dùng. Ảnh mẫu là của người khác, chỉ học dáng, không đưa vào repo.
+**Niamh, người dùng chọn dáng riêng 2026-12-24** (gửi ảnh mẫu dáng): cúi người từ hông, tay trong chống đùi, tay ngoài vén tóc, **tóc thả không buộc**, đầu nhỏ hơn một chút (khoảng 1/10), thêm nét dịu dàng. **Mặt quay ra nhìn người xem** ("mặt niamh quay ra nhìn t"), tay gần người xem vén tóc, tay phía xa chống đùi. Bốn dáng Niamh ở bảng trên không dùng. Ảnh mẫu là của người khác, chỉ học dáng, không đưa vào repo.
 
 **Việt, người dùng tả dáng riêng 2026-12-24:** "1 tay trái ôm thùng đồ to trên vai 1 chân đối diện chống lên 1 thùng đồ xem. tay còn lại tự chỉ vào người kiểu tự tin t làm được tất ấy". Bốn dáng Việt ở bảng trên không dùng. Thùng không che mặt và ký hiệu tam giác, vai rộng đúng hình đã chốt.
 
