@@ -34,11 +34,11 @@ export function nenTranh(khoa, viTri) {
   if (e) e.style.objectPosition = viTri;
   return e;
 }
-const KHOANG = { ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
+const KHOANG = { giua: 'nen-mo-dau', ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
 export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
 const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko' };
-/** Chân dung người nói. Người chưa có hình (Bram, trạm) thì null. */
-export const chanDung = (ten, mat = 'binh_thuong') => hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung');
+/** Chân dung người nói. Bram chỉ là giọng qua sóng nên hiện bộ đàm. Người chưa có hình thì null. */
+export const chanDung = (ten, mat = 'binh_thuong') => (ten === 'Bram' ? hinhMa('STY-111', 'ui-chan-dung vat') : hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung'));
 
 /** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
 export function maTheoTen(ten, chet = false) {
@@ -57,8 +57,9 @@ export function maTheoTen(ten, chet = false) {
 export const maMau = (loai, song) => (song ? MAU_SONG : MAU_CHET)[loai] ?? null;
 
 /** Phần tử <img> của món, null khi chưa có hình (chỗ gọi giữ chữ như cũ). Tên đứng cạnh nên hình không cần đọc lại. */
-export function hinhVat(ten, lop = 'ui-icon', chet = false) {
-  const f = file[maTheoTen(ten, chet)];
+export const hinhVat = (ten, lop = 'ui-icon', chet = false) => hinhMa(maTheoTen(ten, chet), lop);
+function hinhMa(ma, lop) {
+  const f = file[ma];
   if (!f) return null;
   const e = document.createElement('img');
   Object.assign(e, { src: f, alt: '', className: lop, draggable: false });

@@ -285,6 +285,19 @@ function card(g, x, y, item, taken) {
   words(g, kgText(item.kg), mid, top + 101, H.chu, 24);
 }
 
+// Vòng quanh con vật: tâm và bán kính, px màn.
+function vongQuanh(cam, x, z, at) {
+  const p = cam.toScreen(x, z, FLY + (at ? creatureHeight(at) : 0.4) / 2);
+  return { p, r: clamp(2 * 108 * (at?.radius ?? 0.35) * cam.scale() + RING_PAD, RING_MIN, RING_MAX) / 2 };
+}
+
+/** Mép trên của thẻ trạng thái nằm trên vòng. Sát mép màn thì thẻ xuống dưới, lấy mép vòng. */
+export function dinhKhungBat(cam, c) {
+  const { p, r } = vongQuanh(cam, c.x, c.z, c);
+  const the = p.y - r - 24 - 58;
+  return the < SAFE.y ? p.y - r - 8 : the;
+}
+
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {
   const memory = new Map();
   return (g, cam, ctx, player, time) => {
@@ -293,9 +306,7 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
     const cards = [];
     for (const item of moHinhBat(ctx, memory)) {
       const radius = item.at?.radius ?? 0.35;
-      const height = FLY + (item.at ? creatureHeight(item.at) : 0.4) / 2;
-      const p = cam.toScreen(item.x, item.z, height);
-      const r = clamp(2 * 108 * radius * k + RING_PAD, RING_MIN, RING_MAX) / 2;
+      const { p, r } = vongQuanh(cam, item.x, item.z, item.at);
       if (item.kind === 'captured') {
         if (item.age < PULL && player) {
           // Vòng khép kín lóe một lần, con vật thu về phía người.

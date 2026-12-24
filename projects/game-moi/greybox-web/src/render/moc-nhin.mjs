@@ -16,6 +16,9 @@ export function sightAt(s, f, cx, cz, time = 0) {
   return [s.x + (1 - f) * (cx - s.x) + sway, s.z + (1 - f) * (cz - s.z)];
 }
 
+/** Độ rõ của bóng theo con thật gần nhất, tính ở chỗ mắt nhìn thấy bóng. */
+export const roBong = (p, that) => Math.max(0, Math.min(1, (Math.min(...that.map((c) => Math.hypot(c.x - p.x, c.z - p.z)), Infinity) - 6) / 2));
+
 export function createSights({ makeCanvas, findImage, bake, calm }) {
   const baked = new Map();
   let bakedAngle = null;
@@ -31,22 +34,23 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
     return bakeVariant({ wreck: true, poly, thick: THICK }, profile, 1, makeCanvas, proj);
   }
 
-  // Bóng sáng hơn nền một chút, nhòe, không viền: hình của loài đó, chưa có hình thì một thân dài uốn lượn.
+  // Bóng chỉ sáng hơn nền một chút, nhòe, không viền, để không ai tưởng là con thật: hình của loài đó, chưa có hình thì một thân dài uốn lượn.
   function silhouette(s, profile) {
     const entry = findImage([s.contentId], { types: ['sprite'] });
     const w = s.w * PX_U;
     const h = entry ? (w * entry.img.height) / entry.img.width : w * 0.45;
-    const pad = (profile.Blur ?? 0) * 2 + 4;
+    const blur = Math.max(profile.Blur ?? 0, 5);
+    const pad = blur * 2 + 4;
     const canvas = makeCanvas(Math.ceil(w + pad * 2), Math.ceil(h + pad * 2));
     const g = canvas.getContext('2d');
     const color = layerColor(MAU.silhouette, profile);
-    if (profile.Blur) g.filter = `blur(${profile.Blur}px)`;
+    g.filter = `blur(${blur}px)`;
     g.fillStyle = color;
     if (entry) {
       g.drawImage(entry.img, pad, pad, w, h);
       g.filter = 'none';
       g.globalCompositeOperation = 'source-atop'; // còn hằn vân của con vật, để không lẫn với giao diện
-      g.globalAlpha = 0.7;
+      g.globalAlpha = 0.85;
       g.fillRect(0, 0, canvas.width, canvas.height);
     } else {
       // Đầu to, thân thuôn uốn lượn: nhìn ra con vật, không lẫn với mũi tên giao diện.
@@ -64,7 +68,8 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
   const timeOf = (time) => (calm() ? 0 : time);
 
   return {
-    draw(g, cam, sights, profile, time, screenW, screenH) {
+    // that: Driftlife thật đang có. Bóng tắt dần khi ở gần con thật hơn 8 u, dưới 6 u thì mất hẳn.
+    draw(g, cam, sights, profile, time, screenW, screenH, that = []) {
       const proj = cam.proj();
       const angle = `${proj.ca}|${proj.sb}`;
       if (bakedAngle !== angle) { baked.clear(); bakedAngle = angle; }
@@ -76,7 +81,9 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
         const key = s.kind === 'Silhouette' ? `${s.contentId}|${s.w}|${Boolean(findImage([s.contentId], { types: ['sprite'] }))}` : `${s.id}|${Boolean(findImage(['L2:wreck'], { id: s.id, types: ['sprite'] }))}`;
         let b = baked.get(key);
         if (!b) baked.set(key, b = s.kind === 'Silhouette' ? silhouette(s, profile) : wreck(s, profile, proj));
+        if (s.kind === 'Silhouette') g.globalAlpha = roBong(cam.toWorld(p.x, p.y), that);
         g.drawImage(b.canvas, p.x - b.ox * k, p.y - b.oy * k, b.w * k, b.h * k);
+        g.globalAlpha = 1;
       }
     },
     // Đèn hỏng trên xác trôi: hai nhịp gần nhau rồi tắt. Vẽ sau lớp phủ đêm. Giảm chuyển động thì sáng đều.

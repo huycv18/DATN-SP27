@@ -1514,7 +1514,7 @@
   ],
   "MapDisplayElement": [
     {"MapDisplayElementID": "Obstacle", "ShowWhen": "Revealed", "Color": "#8A8A9A", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Hình thật của vật cản có cạnh dài nhất hoặc đường kính từ MinObstacleSize trở lên, chỉ phần đã mở sương"},
-    {"MapDisplayElementID": "RecoveryCorridor", "ShowWhen": "Always", "Color": "#5AC878", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Dải sáng, kể cả khi còn sương"},
+    {"MapDisplayElementID": "RecoveryCorridor", "ShowWhen": "Always", "Color": "#AAD6FF", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Dải sáng, kể cả khi còn sương"},
     {"MapDisplayElementID": "ZoneBounds", "ShowWhen": "Always", "Color": "#C8D2DC", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Viền ngoài của dải và chữ Ember Anchorage, chỉ trên World Map"},
     {"MapDisplayElementID": "EmberMooring", "ShowWhen": "Always", "Color": "#C8D2DC", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Dấu mỏ neo ở tâm Ember Mooring"},
     {"MapDisplayElementID": "CinderEntrance", "ShowWhen": "Always", "Color": "#B478FF", "Status": "PROPOSED", "Source": "gd-world, GD-088", "Note": "Dấu tím ở cửa Cinder. Greybox coi như truyện đã nhắc tới Cinder"},

@@ -286,6 +286,8 @@ test('bản đồ: chỉ vẽ vật cản dài từ 3 u, không vẽ tường t�
 test('bản đồ: cỡ, chỗ đặt, tỷ lệ, độ đục và màu lấy từ MapDisplay, MapDisplayElement', () => {
   const g = gia();
   assert.deepEqual(khungBanDo(g.ctx, 'minimap'), { x: 1524, y: 54, w: 300, h: 212, tiLe: [5.3, 3.75], doDuc: 1, coNhoNhat: 3 });
+  // Đang đánh Scrapmaw thì Minimap còn nửa cỡ, vẫn sát lề phải.
+  assert.deepEqual(khungBanDo({ ...g.ctx, boss: { state: 'p2' } }, 'minimap'), { x: 1674, y: 54, w: 150, h: 106, tiLe: [2.65, 1.875], doDuc: 1, coNhoNhat: 3 });
   assert.deepEqual(khungBanDo(g.ctx, 'world_map'), { x: 230, y: 151, w: 1280, h: 900, tiLe: [3.32, 2.35], doDuc: 0.97, coNhoNhat: 3 });
   assert.equal(mauBanDo(g.ctx, 'Obstacle'), '#8A8A9A');
   assert.equal(mauBanDo(g.ctx, 'CinderEntrance'), '#B478FF');

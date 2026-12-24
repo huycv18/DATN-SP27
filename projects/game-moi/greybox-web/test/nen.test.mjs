@@ -7,6 +7,9 @@ import { start } from '../phuc-vu.mjs';
 import { createInput, moveVector } from '../src/core/input.mjs';
 import { footprint, screenBox, sortScene, shadowParams, parallaxOffset } from '../src/render/hinh.mjs';
 import { buildDecor, pieceAt } from '../src/render/lop.mjs';
+import { roBong } from '../src/render/moc-nhin.mjs';
+import { dinhKhungBat } from '../src/render/bat.mjs';
+import { createCamera as taoCam } from '../src/core/camera.mjs';
 import { hazardKind, debrisAhead } from '../src/render/hazard.mjs';
 import {
   createWorld, loadModules, createEvents, createRng, createStepper, createCamera, createFollow, DT, param,
@@ -253,6 +256,20 @@ const thing = (o, h = 1) => {
   const poly = footprint(o);
   return { name: o.name, poly, box: screenBox(poly, h), key: o.x + o.z };
 };
+
+test('bóng Driftlife ở nền: mất hẳn trong 6 u quanh con thật, xa 8 u thì hiện đủ', () => {
+  const p = { x: 0, z: 0 };
+  assert.deepEqual([[], [{ x: 5, z: 0 }], [{ x: 0, z: 7 }], [{ x: 9, z: 0 }, { x: 20, z: 0 }]].map((l) => roBong(p, l)), [1, 0, 0.5, 1]);
+});
+
+test('khung bắt: tên và máu nằm trên thẻ trạng thái, sát mép trên thì theo mép vòng', () => {
+  const cam = taoCam();
+  const giua = { x: 0, z: 0, radius: 0.35, speciesId: 'DL-G02' };
+  const y = cam.toScreen(0, 0, 0).y;
+  assert.ok(dinhKhungBat(cam, giua) < y - 48 - 24 - 50);
+  const cao = { ...giua, x: 5.2, z: 5.2 };
+  assert.ok(dinhKhungBat(cam, cao) < cam.toScreen(5.2, 5.2, 0).y);
+});
 
 test('thứ tự vẽ: chân ở (-1,-1) che chân ở (0,0)', () => {
   const a = thing({ name: 'xa', shape: 'circle', x: 0, z: 0, r: 0.4 });

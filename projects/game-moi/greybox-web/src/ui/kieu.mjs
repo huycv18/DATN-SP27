@@ -54,6 +54,7 @@ export const KIEU = `
 .ui-icon{width:40px;height:40px;object-fit:contain;flex:none}
 .ui-icon-to{width:88px;height:88px;object-fit:contain}
 .ui-khoang{width:100%;height:104px;object-fit:contain}
+.ui-chan-dung.vat{object-fit:contain;object-position:center;padding:24px}
 .ui-khoang-to{display:block;max-width:100%;height:300px;margin:0 auto;object-fit:contain}
 .ui-chan-dung{width:220px;height:220px;object-fit:cover;object-position:top;border-radius:var(--ui-co-bo);border:var(--ui-co-vien) solid var(--ui-vien-nut);background:var(--ui-o);flex:none}
 .ui-loi-noi{display:flex;gap:28px;align-items:center}

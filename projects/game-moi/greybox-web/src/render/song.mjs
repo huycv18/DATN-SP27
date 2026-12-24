@@ -6,6 +6,7 @@ import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
 import { glow } from './dem.mjs';
 import { dauDungCu } from './dung-cu.mjs';
+import { dinhKhungBat } from './bat.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 export const SPECIES = {
@@ -139,13 +140,14 @@ function bar(g, x, y, width, ratio, color) {
 const MARK = { alert: ['!', '#FFE65A'], flee: ['>>', '#A8E8FF'] }; // tê liệt do bat.mjs vẽ
 
 // Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên loài ở con đầu đàn.
-export function drawCreatureMarks(g, cam, creatures, boss) {
+// giu: id con đang bị Tether giữ. Con có khung bắt hay vòng tê liệt thì tên và máu dời lên trên khung.
+export function drawCreatureMarks(g, cam, creatures, giu = null) {
   const named = new Set();
   for (const c of creatures) {
     if (c.speciesId === 'BS-1') continue;
     const top = cam.toScreen(c.x, c.z, FLY + creatureHeight(c));
     const k = cam.scale();
-    const y = top.y - (108 * cam.proj().squash * c.radius) * k - 8;
+    const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
     if (!named.has(c.groupId)) {
       named.add(c.groupId);
       tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 13);

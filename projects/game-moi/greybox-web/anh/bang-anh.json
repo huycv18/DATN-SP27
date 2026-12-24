@@ -678,6 +678,48 @@
     "d": 0.6
    }
   },
+  "ENV-20_vach_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_on.webp",
+   "pxPerU": 216,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   },
+   "state": "on"
+  },
+  "ENV-20_vach_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_vach_off.webp",
+   "pxPerU": 216,
+   "anchorUp": 75.8,
+   "base": {
+    "w": 0.77,
+    "d": 0.5
+   }
+  },
+  "ENV-20_hieu_on": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_on.webp",
+   "pxPerU": 108,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   },
+   "state": "on"
+  },
+  "ENV-20_hieu_off": {
+   "type": "sprite",
+   "file": "tam-concept/A/ENV-20_hieu_off.webp",
+   "pxPerU": 108,
+   "anchorUp": 103.1,
+   "base": {
+    "w": 3,
+    "d": 1
+   }
+  },
   "SLV-101": {
    "file": "tam-concept/B/SLV-101.webp",
    "type": "sprite",
@@ -4234,6 +4276,14 @@
   ],
   "SLV-112": [
    "SLV-112"
+  ],
+  "cinder:den": [
+   "ENV-20_vach_off",
+   "ENV-20_vach_on"
+  ],
+  "cinder:hieu": [
+   "ENV-20_hieu_off",
+   "ENV-20_hieu_on"
   ],
   "Container": [
    "SLV-111"

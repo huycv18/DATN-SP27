@@ -91,11 +91,11 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   return {
     chup, DANG_THANG,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
-    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0 } = {}) {
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
       lucCu = time;
-      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay }), dt);
+      dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay }), dt);
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
       const hinh = chup(id, bo, dangCu, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });

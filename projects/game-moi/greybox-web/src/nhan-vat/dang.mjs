@@ -5,7 +5,8 @@ const gioi = (v, a, b) => Math.min(b, Math.max(a, v));
 export const gocMat = (fx, fz) => Math.atan2(fx, -fz);
 
 // pl: ctx.player hoặc người ở cảng. dung: đứng trên sàn (cảng), không lơ lửng. yen: bật Giảm chuyển động.
-export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
+// haiTay: tay trái đưa vào đỡ dụng cụ (khoan). Không thì tay trái chỉ co nhẹ, tay phải cầm.
+export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay = true } = {}) {
   const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
   const goc = gocMat(pl.faceX ?? 1, pl.faceZ ?? 0);
   const nhip = yen ? 0 : Math.sin(time * 1.9);
@@ -16,6 +17,7 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
   }
   const nhanh = pl.dashing ? 1 : gioi(v / 6, 0, 1);
   const lamViec = pl.hold || pl.aiming ? 1 : tay * 0.55; // tay: đang cầm dụng cụ
+  const lamTrai = pl.hold || haiTay || !tay ? lamViec : lamViec * 0.3;
   const ngat = pl.mode === 'suffocating';
   const choang = pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0;
   // Đứng yên trong không gian thì thả lơ lửng: người trôi lên xuống, ngả chậm quanh, tay dang, chân co lệch nhau (Lead 2026-12-24).
@@ -29,10 +31,11 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0 } = {}) {
   return {
     goc, nga, huongNga, tha, nang: nhip * 0.018 * (1 - tha) + nhip3 * 0.08 * tha,
     vaiP: ngat ? -2.2 : -0.25 - lamViec * 1.15 + toi * 0.5 + nhip2 * 0.06 + tha * (-0.4 + nhip * 0.14),
-    vaiT: ngat ? -2.2 : -0.1 - lamViec * 1.15 + toi * 0.6 - nhip2 * 0.06 + tha * (-0.15 - nhip * 0.14),
+    vaiT: ngat ? -2.2 : -0.1 - lamTrai * 1.15 + toi * 0.6 - nhip2 * 0.06 + tha * (-0.15 - nhip * 0.14),
     khuyu: ngat ? -1.5 : -0.35 - lamViec * 0.35 - tha * 0.3,
     hongP: -0.22 + toi * 0.45 + nhip * 0.05 + tha * (-0.35 + nhip2 * 0.12), hongT: 0.08 + toi * 0.4 - nhip * 0.05 + tha * (0.2 - nhip2 * 0.12),
     goiP: 0.5 - toi * 0.15 + tha * 0.55, goiT: 0.3 + toi * 0.1 + tha * 0.35,
+    vao: tay && haiTay && !ngat && !choang ? lamViec * 0.6 : 0,
     dang: choang ? 0.7 : 0.12 + tha * 0.4, run: ngat && !yen ? Math.sin(time * 26) * 0.04 : lac * 0.07 * tha,
   };
 }
@@ -61,7 +64,7 @@ export function datDang({ khop }, d) {
   const s2 = Math.sin(d.nga / 2);
   khop.nga.quaternion.set(s2 * Math.cos(d.huongNga), 0, -s2 * Math.sin(d.huongNga), Math.cos(d.nga / 2));
   for (const [ten, s] of [['T', 1], ['P', -1]]) {
-    khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * d.dang);
+    khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * d.dang - (ten === 'T' ? d.vao ?? 0 : 0));
     khop[`khuyu${ten}`].rotation.x = d.khuyu;
     khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, s * d.dang * 0.35);
     khop[`goi${ten}`].rotation.x = d[`goi${ten}`];

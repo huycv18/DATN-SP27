@@ -37,6 +37,8 @@ for (const ten of Object.keys(images)) {
 }
 // Hai hướng lao của Scrapmaw tách trạng thái, code chọn theo hướng đòn.
 if (images['BS-1_p2_attack_trai']) images['BS-1_p2_attack_trai'].state = 'p2_attack_trai';
+// Đèn trên vỏ Cinder: chỗ đặt ở render.mjs.
+if (images['ENV-20_vach_on']) Object.assign(use, { 'cinder:den': ['ENV-20_vach_off', 'ENV-20_vach_on'], 'cinder:hieu': ['ENV-20_hieu_off', 'ENV-20_hieu_on'] });
 // Hòm trong Cinder dùng hình thùng của nhóm B.
 if (images['SLV-111']) use.Container = ['SLV-111'];
 // Dụng cụ trên tay.

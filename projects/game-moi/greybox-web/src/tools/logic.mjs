@@ -105,6 +105,8 @@ export function khungBanDo(ctx, id) {
   const d = ctx.data.MapDisplay.find((m) => m.MapDisplayID === id);
   const [w, h] = d.PanelSize;
   const giua = d.Anchor !== 'TopRight';
+  // Đang đánh Scrapmaw thì Minimap còn nửa cỡ, để không che neo và dây điện (Art 2026-12-24).
+  if (id === 'minimap' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state)) return { ...khungBanDo({ ...ctx, boss: null }, id), x: 1920 - d.Margin[0] - w / 2, w: w / 2, h: h / 2, tiLe: d.PixelPerU.map((v) => v / 2) };
   return {
     x: giua ? (1920 - w) / 2 : 1920 - d.Margin[0] - w,
     y: giua ? (1080 - h) / 2 : d.Margin[1],

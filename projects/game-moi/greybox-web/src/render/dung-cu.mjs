@@ -2,7 +2,7 @@
 import { MAU } from './mau.mjs';
 import { path } from './khoi.mjs';
 
-const CAO = 0.52; // u, độ cao của tay
+const CAO = 0.74; // u, độ cao của bàn tay lúc duỗi ra cầm
 const CO = 1; // thu nhỏ hình dụng cụ cho vừa người cao 1 u
 const TIA = { 'TOL-601': '#50DCFF', 'TOL-602': '#C79BFF', 'TOL-603': '#FFE65A', 'TOL-604': '#FFD27A', 'TOL-605': '#FF9A3C', 'TOL-606': '#E8F27A' }; // vật cảnh
 const GIAY_BAN = 0.12;
@@ -10,10 +10,14 @@ const GIAY_VO = 0.5;
 
 export const dungCuCam = (ctx) => ctx.gear?.slots?.[ctx.gear.active] ?? null;
 
-// Hướng mặt trên màn.
+const TAY = 0.17; // u, tay phải lệch sang bên từ giữa người
+const TOI = 0.36; // u, tay duỗi ra trước
+
+// Bàn tay phải và hướng mặt trên màn.
 function huong(cam, pl) {
-  const a = cam.toScreen(pl.x, pl.z, CAO);
-  const b = cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, CAO);
+  const [x, z] = [pl.x + pl.faceZ * TAY + pl.faceX * TOI, pl.z - pl.faceX * TAY + pl.faceZ * TOI];
+  const a = cam.toScreen(x, z, CAO);
+  const b = cam.toScreen(x + pl.faceX, z + pl.faceZ, CAO);
   const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   return { a, x: (b.x - a.x) / L, y: (b.y - a.y) / L };
 }
@@ -22,7 +26,7 @@ function huong(cam, pl) {
 export function dauDungCu(cam, pl) {
   const h = huong(cam, pl);
   const k = 108 * cam.scale();
-  return { x: h.a.x + h.x * 0.52 * k, y: h.a.y + h.y * 0.52 * k };
+  return { x: h.a.x + h.x * 0.36 * k, y: h.a.y + h.y * 0.36 * k };
 }
 
 /** Hình dụng cụ xoay theo hướng mặt. Hình gốc quay sang trái. */
@@ -31,7 +35,7 @@ export function veTayCam(g, cam, pl, entry, giat = 0) {
   const k = 108 * cam.scale();
   const s = (k / entry.pxPerU) * CO;
   g.save();
-  g.translate(h.a.x + h.x * (0.26 - giat * 0.06) * k, h.a.y + h.y * (0.26 - giat * 0.06) * k);
+  g.translate(h.a.x + h.x * (0.1 - giat * 0.06) * k, h.a.y + h.y * (0.1 - giat * 0.06) * k);
   g.rotate(Math.atan2(h.y, h.x) + Math.PI);
   if (h.x > 0) g.scale(1, -1); // quay sang phải thì lật để báng vẫn nằm dưới
   g.drawImage(entry.img, (-entry.img.width * s) / 2, (-entry.img.height * s) / 2, entry.img.width * s, entry.img.height * s);

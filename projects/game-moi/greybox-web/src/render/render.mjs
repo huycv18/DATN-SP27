@@ -21,7 +21,7 @@ import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
-import { createNgach } from './ngach.mjs';
+import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
@@ -37,8 +37,8 @@ const ICON_VAT = { 'CLUE-M4': 'STY-101', 'CLUE-M3': 'STY-111', 'QUEST-V1': 'STY-
 const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
 const DEFAULT_H = { Hull: 2.4, Shatterline: 1.2 };
 
-// Bộ nền L2 của Art đã tối và mềm sẵn: L2 giữ nguyên, L3 chìm hơn vào trời, L0 thành bóng tối gần camera.
-const DEEP_AS_IS = { L2: {}, L3: { Fog: 45, Blur: 2 }, L0: { BrightnessCap: 60, Blur: 4 } };
+// Bộ nền L2 của Art đã tối và mềm sẵn: L2 giữ nguyên, L3 rồi L4 chìm hơn vào trời, L0 thành bóng tối gần camera.
+const DEEP_AS_IS = { L2: {}, L3: { Fog: 45, Blur: 2 }, L4: { Fog: 72, Blur: 5 }, L0: { BrightnessCap: 60, Blur: 4 } };
 
 // Shatterline là một dải 8 u nằm dọc x: xếp các cụm 12 u nối đuôi.
 function shatterline(s, deco) {
@@ -68,6 +68,7 @@ function decoOf(map, hazards, deco) {
   if (map.corridor && map.rim?.vien) {
     for (const b of buoysOf(map)) deco('corridor:buoy', b.id, b.x, b.z);
   }
+  denNgach(map).forEach((d, i) => deco('corridor:buoy', `ngach:${i}`, d.x, d.z));
   for (const p of map.pockets ?? []) {
     if (!p.open) continue;
     p.mouths.forEach((m, i) => {
@@ -178,7 +179,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return out;
   }
 
-  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null }) {
+  // Đá bờ và đá viền tối hơn đá lẻ, để không hút mắt hơn đường bay (Art 2026-12-24).
+  const daToiNho = new WeakMap();
+  const daToi = (img) => daToiNho.get(img) ?? (daToiNho.set(img, painter.bake(img, { BrightnessCap: 75 }, 1, 1)), daToiNho.get(img));
+
+  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
     if (!entry && !trims.length) return { box: block, draw: () => { draw(); extras?.(); } };
@@ -195,7 +200,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     } else if (entry) {
       const picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
-      body = () => painter.sprite(cam, entry.img, picture, alpha, imageMode() !== 'tron', song ?? undefined);
+      const hinh = toi ? daToi(entry.img) : entry.img;
+      body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
     }
     for (const t of trims) box = union(box, t.box);
     return {
@@ -298,7 +304,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Sprite của một mảnh lớp sâu: ảnh nếu có khai cho lớp, không thì khối nướng sẵn.
   // Mảnh đặt tay (sàn bến) không lấy ảnh chung của lớp. L2, L3, L4 lật ngang theo mã mảnh, L0 thì không.
   function layerSprite(name, layer, piece) {
-    const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name, ...(name === 'L4' ? [] : [`L2:${piece.area}`, 'L2:outer_belt_near'])], { id: piece.id, types: ['sprite'] });
+    const entry = piece.landmark ? null : findImage([`${name}:${piece.variant.wreck ? 'wreck' : 'rock'}`, name, `L2:${piece.area}`, 'L2:outer_belt_near'], { id: piece.id, types: ['sprite'] });
     if (!entry) return layer.sprites.get(piece.variant);
     layer.baked ??= new Map();
     let baked = layer.baked.get(entry);
@@ -433,7 +439,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     if (quayLung) cam_();
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0 })) { if (!quayLung) cam_(); return; }
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604' })) { if (!quayLung) cam_(); return; }
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
     const r = pl.radius;
@@ -505,10 +511,25 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
   }
 
+  // Đèn trên vỏ Station Cinder: chỗ đặt theo khai-bao-A.json (chua_co_khoa) của Art. Ba đèn vách còn sáng, ba đèn chết.
+  const DEN_VACH = [[87.6, 66.2, 2.4, 'on'], [113.4, 70.4, 2.4, 'on'], [95, 58.6, 1.6, 'on'], [93.4, 71.6, 2.4], [104.8, 66.4, 2.4], [105.4, 62.6, 1.6]];
+  function datDen(cam, khoa, x, z, h, sang) {
+    const entry = findImage([khoa], { state: sang ? 'on' : null });
+    if (!entry) return false;
+    const box = spriteBox(entry, ...basePoint(x, z, h, P), 1);
+    painter.sprite(cam, entry.img, box, 1, false);
+    if (sang) glow(g, cam, x, z, 1.8, MAU.wreckLamp, h + 0.3);
+    return true;
+  }
+
   // Đèn nháy và các mảnh đặt tay ở L1 (không va chạm).
   function lamps(cam, time, night) {
+    if (ctx.map?.landmarks?.some((l) => l.id === 'LM-CINDER')) for (const [x, z, h, sang] of DEN_VACH) datDen(cam, 'cinder:den', x, z, h, sang);
     for (const mark of ctx.data?.LandmarkDecor ?? []) {
-      if (mark.LayerID !== 'L1' || (!giamChuyenDong() && Math.floor(time * 1.5) % 2)) continue;
+      if (mark.LayerID !== 'L1') continue;
+      const sang = giamChuyenDong() || Math.floor(time * 1.5) % 2 === 0;
+      if (mark.LandmarkID === 'LM-CINDER' && datDen(cam, 'cinder:hieu', mark.Center[0], mark.Center[1], 2.4, sang)) continue;
+      if (!sang) continue;
       if (night) glow(g, cam, mark.Center[0], mark.Center[1], 1.8, MAU.cinder, mark.Height);
       prism(g, cam, footprint({ shape: 'box', x: mark.Center[0], z: mark.Center[1], w: mark.Size[0], d: mark.Size[1] }), 0.3, MAU.cinder, { y0: mark.Height });
     }
@@ -557,6 +578,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const boss = { dx: 0, dy: 0, xoay: 0, sx: 1 + 0.286 * moi, sy: 1 + 0.286 * moi + tho, uon: 0, pha: 0 };
       return { nhip: cr.part === 'body' ? boss : cr.part ? null : nhipLoai(cr, time, giamChuyenDong()), lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0 };
     };
+    // Hình Scrapmaw to hơn vòng va chạm: sát vách thì cắt theo lòng phòng, để chân không thò ra ngoài.
+    const trongPhong = (cr, draw) => {
+      const z = map.zones?.find((v) => cr.x >= v.minX && cr.x <= v.maxX && cr.z >= v.minZ && cr.z <= v.maxZ);
+      if (!z) { draw(); return; }
+      const CAO = 8; // u, quá đầu con vật
+      const at = (x, y, h) => { const p = cam.toScreen(x, y, h); return [p.x, p.y]; };
+      g.save();
+      path(g, [at(z.minX, z.minZ, 0), at(z.maxX, z.minZ, 0), at(z.maxX, z.minZ, CAO), at(z.maxX, z.maxZ, CAO), at(z.minX, z.maxZ, CAO), at(z.minX, z.maxZ, 0)]);
+      g.clip();
+      draw();
+      g.restore();
+    };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
@@ -566,7 +599,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         song: songOf(cr),
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
-      add(poly, h, look.image ? () => { look.draw(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
+      const than = cr.part === 'body' && look.image ? () => trongPhong(cr, look.draw) : look.draw;
+      add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -595,7 +629,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const before = items.length;
       const o = s.solid;
       const round = o.shape === 'circle';
-      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, night), s.h) });
+      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, night), s.h) });
       add(s.poly, s.h, dim(look.draw), { box: look.box, id: s.id, solid: true });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
@@ -911,7 +945,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       drawPieces(cam, layers.L4 ?? []);
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
-        if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H);
+        if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
           for (const { entry, box } of phongNay?.nen ?? []) if (visible(box)) painter.sprite(cam, entry.img, box);
@@ -991,7 +1025,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
         else drawNames(cam, c.map, pl);
-        drawCreatureMarks(g, cam, ctx.creatures ?? [], ctx.boss);
+        drawCreatureMarks(g, cam, ctx.creatures ?? [], ctx.gear?.beam?.targetId);
         drawBeam(g, cam, pl, ctx.gear?.beam, ctx.creatures ?? [], time);
         captureHud(g, cam, ctx, pl, time);
       }

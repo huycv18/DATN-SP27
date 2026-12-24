@@ -1,6 +1,5 @@
 // Ngách của map có hình dáng (map.md 2.14): đèn báo hai bên miệng ngách đang mở, nóc Bụng Tàu mờ đi khi người ở trong.
 import { glow } from './dem.mjs';
-import { ring } from './khoi.mjs';
 import { MAU } from './mau.mjs';
 import { trongVien, ganVien } from '../map/vien.mjs';
 
@@ -27,8 +26,7 @@ export function createNgach({ calm }) {
       if (!calm() && time % 1.8 > 1.2) return;
       for (const d of nho.den) {
         if (!trongKhung(cam, d.x, d.z, W, H)) continue;
-        glow(g, cam, d.x, d.z, 1, d.color, 0.2);
-        ring(g, cam, d.x, d.z, 0.09, { fill: d.color, h: 0.2 });
+        glow(g, cam, d.x, d.z, 1, d.color, 0.4); // thân phao: decoOf trong render.mjs
       }
     },
     // Sàn lòng tàu, nằm dưới mọi vật.
