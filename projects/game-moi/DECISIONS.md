@@ -919,3 +919,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Màu slot trên giao diện, vòng chân và ký hiệu giữ `#F26B1D`, `#D6309B`, vì đã đo tương phản trên nền tối.
 - Đi trong Station Ember mặc đồ trong trạm (Lead: "dùng bộ đồ trong trạm ấy"), qua Cửa khí mới đổi đồ ngoài.
 - Đối chiếu với gói "hình đã chốt" của nhánh Art (`0d28e7a`): mọi hình chốt đã khớp trên `main`. Bốn chỗ bên đó ghi chờ duyệt (màu The Wardens, áo Maro cải trang, chiều cao Maro lộ mặt, phụ kiện của Niamh) đều theo hình, GDD đã sửa.
+
+## 2026-12-24: Toàn bộ UI/UX vào FigCraft
+
+- Lead: "Update full UI/UX qua FigCart nha". Dựng file mới `ui-concept-v2.figcraft` đủ mọi màn MVP theo giao diện đang chạy trên Demo. Brief: `briefs/dot28-figcraft-toan-bo-ui.md`.
+- Chỗ lưu: thư mục FigCraft được phép ghi, rồi chép về `file-craft/FigCraft/`. Không mở thêm quyền. GDM chọn cách này vì không phải đổi cài đặt máy.
