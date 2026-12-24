@@ -22,8 +22,14 @@ export function cot(con, rong) {
 
 export const nutDong = (lam, chu = 'Đóng') => nut({ chu, phim: 'Esc', lui: true, lam });
 
-/** Bảng phím dùng chung cho Cách chơi (UI-55) và Cài đặt nhóm Điều khiển. Chỉ xem. */
+/** Bảng phím của Cách chơi (UI-55). Chỉ xem. */
 export const bangPhim = () => el('div', 'ui-ds-phim', MO_DAU.phim.map(([p, viec]) => el('div', 'ui-bang-phim', [el('span', null, p.split(', ').map((k) => phim(k))), el('span', null, viec)])));
+
+/** Bảng phím tách từng phím, hai cột (Cài đặt, trang Điều khiển). Cùng nguồn với bảng trên. */
+export const phimTach = () => MO_DAU.phim.flatMap(([p, viec]) => {
+  const [ds, v] = [p.split(', '), viec.split(', ')];
+  return ds.length === 1 ? [[p, viec]] : ds.map((k, i) => [k, v[i][0].toUpperCase() + v[i].slice(1)]);
+});
 
 /** Màn tự vẽ lại (đổi thứ không nằm trong mô hình). Focus về khoa, không có thì về data-focus. */
 export function veLai(cu, moi, khoa) {

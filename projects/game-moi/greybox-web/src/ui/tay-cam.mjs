@@ -1,0 +1,42 @@
+// Tay cầm cho các màn giao diện: đổi nút thành đúng phím mà lớp màn đang nghe (ux-tung-man.md U2.17).
+// shortcut: lúc bay và đi trong trạm chưa lái được bằng tay cầm, chỉ có Start mở Tạm dừng. Cần thì thêm ở core/input.mjs.
+const NUT = { 0: 'Enter', 1: 'Escape', 2: 'KeyR', 4: 'KeyQ', 5: 'KeyE', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+const START = 9;
+const CAN = 0.6; // cần gạt quá mức này mới tính
+const CHO = 0.4; // giây giữ hướng trước khi lặp
+const LAP = 0.12;
+
+/** Phím vừa phát trong khung này. nho: { mã phím: giờ được phát tiếp }, hàm tự cập nhật. coMan: đang có màn mở. */
+export function docTayCam(pad, nho, giay, coMan) {
+  const dang = new Set();
+  if (coMan) for (const [i, ma] of Object.entries(NUT)) if (pad.buttons[i]?.pressed) dang.add(ma);
+  if (pad.buttons[START]?.pressed) dang.add('Escape');
+  const [x = 0, y = 0] = pad.axes;
+  if (coMan && Math.abs(x) > CAN) dang.add(x > 0 ? 'ArrowRight' : 'ArrowLeft');
+  if (coMan && Math.abs(y) > CAN) dang.add(y > 0 ? 'ArrowDown' : 'ArrowUp');
+  const ra = [];
+  for (const ma of dang) {
+    if (nho[ma] === undefined) { ra.push(ma); nho[ma] = giay + CHO; }
+    else if (ma.startsWith('Arrow') && giay >= nho[ma]) { ra.push(ma); nho[ma] = giay + LAP; }
+  }
+  for (const ma of Object.keys(nho)) if (!dang.has(ma)) delete nho[ma];
+  return ra;
+}
+
+/** Bắt đầu đọc khi cắm tay cầm. coMan(): đang có màn mở. */
+export function noiTayCam(cua, coMan) {
+  const nho = {};
+  let chay = false;
+  const phat = (ma) => {
+    const o = cua.document.activeElement ?? cua.document.body;
+    if (ma === 'Enter' && o.tagName === 'BUTTON') { o.click(); return; } // phím giả không tự bấm nút
+    for (const loai of ['keydown', 'keyup']) o.dispatchEvent(new cua.KeyboardEvent(loai, { code: ma, key: ma, bubbles: true, cancelable: true }));
+  };
+  const khung = (t) => {
+    const pad = [...cua.navigator.getGamepads()].find(Boolean);
+    if (!pad) { chay = false; return; }
+    for (const ma of docTayCam(pad, nho, t / 1000, coMan())) phat(ma);
+    cua.requestAnimationFrame(khung);
+  };
+  cua.addEventListener('gamepadconnected', () => { if (!chay) { chay = true; cua.requestAnimationFrame(khung); } });
+}

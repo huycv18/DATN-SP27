@@ -156,6 +156,8 @@ function vaoTram(ctx, st) {
   ctx.tram = t;
 }
 
+const vaoTramNeuCan = (ctx, st) => { if (!ctx.tram || st.game !== ctx.game || st.tu) vaoTram(ctx, st); };
+
 function capNhatSan(ctx, st) {
   const khoa = khoaTranh(ctx.game);
   if (st.khoa === khoa) return;
@@ -243,13 +245,15 @@ export function init(ctx) {
   ctx.tram = null;
   ctx.events.on('trip:end', () => { st.tu = 'cuakhi'; });
   ctx.events.on('trade:start', () => { st.tu = 'KH07'; });
+  // Tạm dừng hay mở màn trước bước đầu tiên thì phía sau vẫn phải là cảnh trạm.
+  ctx.events.on('game:changed', () => { if (ctx.game?.where === 'station') vaoTramNeuCan(ctx, st); });
 }
 
 export function step(ctx, dt) {
   const st = states.get(ctx);
   const g = ctx.game;
   if (g?.where !== 'station') return;
-  if (!ctx.tram || st.game !== g || st.tu) vaoTram(ctx, st);
+  vaoTramNeuCan(ctx, st);
   capNhatSan(ctx, st);
   const t = ctx.tram;
   const { input } = ctx;

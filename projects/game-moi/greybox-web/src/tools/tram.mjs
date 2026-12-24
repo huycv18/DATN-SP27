@@ -5,8 +5,7 @@
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
 import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
-import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
-import { coGiaoDien, giamChuyenDong, nhanVat, goiY, datCaiDat } from '../data/cai-dat.mjs';
+import { nhanVat } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
@@ -506,10 +505,6 @@ export function hanhDong(ctx, ui, viec) {
     tiepTucChoi: () => doi({ tamDung: false, hoiBo: false }),
     caiDat: () => doi({ caiDat: true }),
     dongCaiDat: () => doi({ caiDat: false }),
-    chonCo(he) { datCaiDat({ coGiaoDien: he }); apCoGiaoDien(he); ve(); },
-    chonGiam(bat) { datCaiDat({ giamChuyenDong: bat }); ve(); },
-    chonGoiY(bat) { datCaiDat({ goiY: bat }); ve(); },
-    chonNguoi(id) { datCaiDat({ nhanVat: id }); ve(); },
     veMoDau() {
       if (ctx.game && ctx.game.where !== 'station' && !ui.hoiBo) { ui.hoiBo = true; return ve(); } // ngoài trạm hay giữa phiên: về là mất
       return viec.veMoDau();
@@ -538,7 +533,7 @@ export function lamCho(man, tat) {
 export function moHinhTram(ctx, ui, viec) {
   const ra = (loai, man, mo) => ({ loai, man, mo });
   const g = ctx.game;
-  if (ui.caiDat) return ra('caidat', manCaiDat, { coGiaoDien: coGiaoDien(), giamChuyenDong: giamChuyenDong(), nhanVat: nhanVat(), goiY: goiY() });
+  if (ui.caiDat) return ra('caidat', manCaiDat, {}); // màn tự đọc và đổi src/data/cai-dat.mjs
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
   if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'].map(({ ten, cau }) => ({ ten, cau })) });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));

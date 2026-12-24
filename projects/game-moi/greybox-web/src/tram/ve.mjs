@@ -113,9 +113,9 @@ function nhacE(g, x, day, chu) {
 
 /**
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
- * dat(cam, khóa, { x, z }, trạng thái): đặt hình NPC, như dat của drawPort.
+ * dat(cam, khóa, { x, z }, trạng thái): đặt hình NPC, như dat của drawPort. sauCanh: gọi khi xong cảnh, trước chữ và dấu.
  */
-export function drawTram(g, ctx, { time }, { mo = null, dat = () => false } = {}) {
+export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null } = {}) {
   const t = ctx.tram;
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
@@ -144,6 +144,8 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false } = {}
       if (manhAnh) g.drawImage(manhAnh, ox, oy, w, h, ...tren(m.x, m.y), w * s, h * s);
     }
   }
+
+  sauCanh?.();
 
   const [cx, cy] = tren(sangTranh(me).x, sangTranh(me).y);
   const dinh = cy - (CAO + 14) * s; // đáy lời nhắc, ngay trên đầu

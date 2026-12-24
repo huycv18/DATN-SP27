@@ -7,7 +7,7 @@ import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, hienFps, giuHayBam } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, giuHayBam } from './data/cai-dat.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { nameOf } from './render/nhan.mjs';
@@ -158,7 +158,6 @@ async function main() {
     const { fps, fpsMin } = ctx.render.stats;
     let so = '';
     if (fps && laDev()) so = `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất). Cỡ khung ${ctx.camera.size.toFixed(1).replace('.', ',')}, đổi bằng - và =`;
-    else if (fps && hienFps()) so = `${Math.round(fps)} khung/giây`;
     lopChung(canvas).fps(so);
   });
 

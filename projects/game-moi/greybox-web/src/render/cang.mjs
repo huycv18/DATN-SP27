@@ -82,7 +82,7 @@ const wide = createCamera();
 export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
 // hinh: { lot(cam, poly) lát sàn, vach(cam, hộp) vẽ vách, dat(cam, khóa, chỗ, trạng thái) đặt hình }. Thiếu cái nào thì vẽ khối cái đó.
-export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false } = {}) {
+export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false, sauCanh = null } = {}) {
   const t = ctx.trade;
   const { layout } = t;
   const cam = portCamera(baseCam);
@@ -171,6 +171,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   items.sort((a, b) => b.depth - a.depth); // xa vẽ trước
   for (const item of items) item.draw();
   vachGan();
+  sauCanh?.();
   if (t.hold) {
     const s = cam.toScreen(me.x, me.z, 0.5);
     holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);

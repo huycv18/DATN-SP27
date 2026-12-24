@@ -433,6 +433,15 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (!trang.man || ['bando', 'cargo'].includes(trang.man.loai)) veHud(g, ctx, trang, giay());
   });
 
+  // Chơi một mình: rời cửa sổ là tạm dừng (Lead 2026-12-25). Bay thử không có màn Tạm dừng nên để yên.
+  const roiCuaSo = () => {
+    if (!ctx.game || ctx.debug.paused) return;
+    Object.assign(trang, { tamDung: true, hoiBo: false });
+    viec.ve();
+  };
+  cua.addEventListener('blur', roiCuaSo);
+  doc.addEventListener?.('visibilitychange', () => { if (doc.hidden) roiCuaSo(); });
+
   napCaiDat(luuMay(cua));
   apCoGiaoDien(coGiaoDien(), cua.document);
 

@@ -1161,9 +1161,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         else if (!ctx.debug?.paused) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
-        drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
+        if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
         drawBeam(g, cam, pl, ctx.gear?.beam, ctx.creatures ?? [], time);
-        captureHud(g, cam, ctx, pl, time);
+        if (!ctx.debug?.paused) captureHud(g, cam, ctx, pl, time);
       }
 
       for (const h of hazards) drawHazardOutline(g, cam, h);

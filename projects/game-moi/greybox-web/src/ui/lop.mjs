@@ -3,6 +3,7 @@
 import { el } from './bo.mjs';
 import { KIEU } from './kieu.mjs';
 import { CO } from './mau.mjs';
+import { noiTayCam } from './tay-cam.mjs';
 
 // data-ngoai: bấm chuột hay phím tắt được nhưng mũi tên không đi tới (thanh đáy, cột nhóm).
 const NHAN_FOCUS = 'button:not([disabled]):not([data-ngoai]), input:not([disabled])';
@@ -153,6 +154,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   }
   cua.addEventListener('keydown', phimXuong, true);
   cua.addEventListener('keyup', phimXuong, true);
+  if (!vao) noiTayCam(cua, () => cu.khoa !== null);
 
   let oFps = null;
   return {

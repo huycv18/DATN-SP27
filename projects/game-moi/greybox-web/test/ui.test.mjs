@@ -168,24 +168,71 @@ test('chế độ thử: mặc định tắt, ?dev=1 thì bật, đổi bằng p
   assert.equal(laDev(), false);
 });
 
-test('GD-115: độ sáng và khung hình lưu được, giá trị lạ về mặc định, cỡ 90% không kéo chữ dưới 20 px', async () => {
+test('Cài đặt: tám mục lưu được, giá trị lạ về mặc định, khóa thừa của bản cũ bị bỏ qua', async () => {
   const cd = await import('../src/data/cai-dat.mjs');
-  const { cssCoGiaoDien, heSoSang } = await import('../src/ui/man/cai-dat.mjs');
+  const { cssCoGiaoDien } = await import('../src/ui/man/cai-dat.mjs');
   const o = new Map();
   const storage = { getItem: (k) => o.get(k) ?? null, setItem: (k, v) => o.set(k, v) };
+  const doc = () => [cd.doSang(), cd.chatLuong(), cd.coGiaoDien(), cd.giuHayBam(), cd.goiY(), cd.giamNhapNhay()];
   cd.napCaiDat(storage);
-  assert.deepEqual([cd.doSang(), cd.hienFps()], [60, false]);
-  cd.datCaiDat({ doSang: 90, hienFps: true, coGiaoDien: 0.9 });
+  assert.deepEqual(doc(), [60, 'vua', 1, 'giu', true, false]);
+  cd.datCaiDat({ doSang: 90, chatLuong: 'dep', coGiaoDien: 0.9, giuBam: 'bam', goiY: false, nhapNhay: true });
   cd.napCaiDat(storage);
-  assert.deepEqual([cd.doSang(), cd.hienFps(), cd.coGiaoDien()], [90, true, 0.9]);
-  o.set(cd.KHOA_CAI_DAT, '{"doSang":10,"hienFps":"co","coGiaoDien":1.25}'); // bản cũ hay giá trị lạ
+  assert.deepEqual(doc(), [90, 'dep', 0.9, 'bam', false, true]);
+  assert.equal(cd.heSoSang(), 1.5);
+  // Bản lưu của bản 2 còn khung nhìn, bụi, đèn, tên vật, số khung hình.
+  o.set(cd.KHOA_CAI_DAT, '{"doSang":80,"khungNhin":6.5,"bui":"it","den":false,"tenVat":false,"hienFps":true,"coGiaoDien":1.25}');
   cd.napCaiDat(storage);
-  assert.deepEqual([cd.doSang(), cd.hienFps(), cd.coGiaoDien()], [60, false, 1.25]);
+  assert.deepEqual(doc(), [80, 'vua', 1.25, 'giu', true, false]);
+  cd.datCaiDat({ goiY: true });
+  assert.deepEqual(Object.keys(JSON.parse(o.get(cd.KHOA_CAI_DAT))).sort(), Object.keys(cd.MAC_DINH).sort(), 'lưu lại thì khóa thừa mất');
+  o.set(cd.KHOA_CAI_DAT, '{"doSang":10,"chatLuong":"toString","giuBam":"x","nhapNhay":1}');
+  cd.napCaiDat(storage);
+  assert.deepEqual(doc(), [60, 'vua', 1, 'giu', true, false]);
+  const muc = Object.keys(cd.CHAT_LUONG).map((chatLuong) => { cd.datCaiDat({ chatLuong }); return [cd.mucBui(), cd.mucDen()]; });
+  assert.deepEqual(muc, [[0.4, 0], [1, 1], [1.6, 1]]);
   cd.napCaiDat(null);
   const css = cssCoGiaoDien(0.9);
   assert.match(css, /--ui-co-phu:20px/);
   assert.match(css, /--ui-co-ten:38px/);
-  assert.deepEqual([heSoSang(60), heSoSang(90)], [1, 1.5]);
+});
+
+test('Bảng phím ở Cài đặt khớp phím mà game đang đọc', async () => {
+  const { phimTach } = await import('../src/ui/man/chung.mjs');
+  const { createInput } = await import('../src/core/input.mjs');
+  const { createCamera } = await import('../src/core/camera.mjs');
+  const ds = Object.fromEntries(phimTach());
+  assert.equal(Object.keys(ds).length, 10);
+  assert.equal(ds.Tab, 'Túi đồ');
+  assert.equal(ds.M, 'Bản đồ');
+  const cua = new EventTarget();
+  const vao = createInput(cua);
+  const doc = (loai, them) => { cua.dispatchEvent(Object.assign(new Event(loai), them)); return vao.read(createCamera()); };
+  const MA = { Shift: ['ShiftLeft', 'dash'], Space: ['Space', 'brake'], E: ['KeyE', 'interactHeld'], F: ['KeyF', 'recallHeld'], G: ['KeyG', 'useOxygenHeld'] };
+  for (const [phim, [code, viec]] of Object.entries(MA)) {
+    assert.ok(ds[phim], phim);
+    assert.equal(doc('keydown', { code })[viec], true, phim);
+    doc('keyup', { code });
+  }
+  assert.ok(ds['W A S D'] && ds['Chuột trái'] && ds.Esc);
+  for (const code of ['KeyW', 'KeyA', 'KeyS', 'KeyD']) { const r = doc('keydown', { code }); assert.ok(r.moveX || r.moveZ, code); doc('keyup', { code }); }
+  assert.equal(doc('mousedown', { button: 0 }).fire, true);
+});
+
+test('Tay cầm: nút thành phím, giữ hướng thì lặp, không có màn thì chỉ Start ăn', async () => {
+  const { docTayCam } = await import('../src/ui/tay-cam.mjs');
+  const pad = (nut = [], axes = [0, 0]) => ({ axes, buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: nut.includes(i) })) });
+  const nho = {};
+  assert.deepEqual(docTayCam(pad([5]), nho, 0, true), ['KeyE']);
+  assert.deepEqual(docTayCam(pad([5]), nho, 1, true), [], 'giữ nút thì không lặp');
+  assert.deepEqual(docTayCam(pad([4, 2, 1]), nho, 1.1, true).sort(), ['Escape', 'KeyQ', 'KeyR']);
+  docTayCam(pad(), nho, 1.2, true);
+  assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2, true), ['ArrowDown']);
+  assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2.2, true), []);
+  assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2.5, true), ['ArrowDown']);
+  docTayCam(pad(), nho, 3, true);
+  assert.deepEqual(docTayCam(pad([0, 5, 14], [1, 1]), nho, 4, false), []);
+  assert.deepEqual(docTayCam(pad([9]), nho, 5, false), ['Escape']);
 });
 
 test('GD-115: chữ trên thẻ Chơi tiếp', async () => {
@@ -193,23 +240,8 @@ test('GD-115: chữ trên thẻ Chơi tiếp', async () => {
   assert.deepEqual(tomTat('Lần lưu: Ngày 3, Tối', 'Chuyến đang dở. ... đã dùng pha Tối'), { luu: 'Ngày 3, buổi Tối. Chương 1', canh: 'Chuyến dở sẽ mất đồ và mất pha Tối' });
 });
 
-test('GD-115 bản 2: mục chạm cảnh lưu được, giá trị lạ về mặc định, Mức nhanh và mũi tên Home', async () => {
-  const cd = await import('../src/data/cai-dat.mjs');
-  const { mucNhanh } = await import('../src/ui/man/cai-dat.mjs');
+test('GD-115: mũi tên ở Home bước qua hàng trống', async () => {
   const { benHome } = await import('../src/ui/man/mo-dau.mjs');
-  const o = new Map();
-  const storage = { getItem: (k) => o.get(k) ?? null, setItem: (k, v) => o.set(k, v) };
-  const doc = () => [cd.khungNhin(), cd.mucBui(), cd.mucDen(), cd.giamNhapNhay(), cd.giuHayBam()];
-  cd.napCaiDat(storage);
-  assert.deepEqual(doc(), [5.7, 1, 1, false, 'giu']);
-  cd.datCaiDat({ khungNhin: 6.5, bui: 'it', den: false, nhapNhay: true, giuBam: 'bam' });
-  cd.napCaiDat(storage);
-  assert.deepEqual(doc(), [6.5, 0.4, 0, true, 'bam']);
-  o.set(cd.KHOA_CAI_DAT, '{"khungNhin":9,"bui":"toString","den":"co","nhapNhay":1,"giuBam":"x"}');
-  cd.napCaiDat(storage);
-  assert.deepEqual(doc(), [5.7, 1, 1, false, 'giu']);
-  cd.napCaiDat(null);
-  assert.deepEqual([mucNhanh('vua', true), mucNhanh('it', false), mucNhanh('it', true)], ['vua', 'nhe', null]);
   const ben = benHome([['tiep'], [], ['cach', 'caidat']]);
   assert.deepEqual([ben.tiep.ArrowDown, ben.caidat.ArrowUp, ben.caidat.ArrowLeft, ben.cach.ArrowLeft], ['cach', 'tiep', 'cach', undefined]);
 });

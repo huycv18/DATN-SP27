@@ -250,6 +250,8 @@ test('không ở trạm thì đứng yên, ván khác thì dậy lại ở Buồ
   buoc(ctx, { moveX: 1 }, 5);
   assert.equal(ctx.tram.x, x);
   ctx.game = game();
+  ctx.events.emit('game:changed', {});
+  gan(ctx.tram.x, tao().tram.x, 1e-9, 'có cảnh trạm ngay cả khi chưa chạy bước nào');
   buoc(ctx);
   assert.equal(ctx.tram.phong, 'ngu');
   assert.ok(Object.keys(VONG).length === 8);
