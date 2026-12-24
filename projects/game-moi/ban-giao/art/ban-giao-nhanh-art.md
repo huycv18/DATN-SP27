@@ -8,8 +8,10 @@ Hình nằm ở `art/C/16-concept-art-v2/`. Mỗi thư mục chỉ một nhánh 
 
 | Nhánh | Giữ |
 |---|---|
-| `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
-| `main` (Laptop G15) | Mọi thư mục còn lại: `nhan-vat/`, `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+| `feature/artist` | `nhan-vat/` (Việt, Niamh, giao thêm 2026-12-24), `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (Driftmoth, Skitter Ray, Sting Krill, Arc Eel, Scrapmaw) |
+| `main` (Laptop G15) | Mọi thư mục còn lại: `trang-bi/`, `trang-bi-mac/`, `icon-vat-pham/`, `map-ngoai/`, `cinder-trong/`, `tram/`, `ember-canh/`, `vanh-dai/`, `khung-map/` |
+
+Việt và Niamh đã gắn xong vòi đẩy nhỏ ở commit `f7285de`, có trên `main`. Sửa hình ở `nhan-vat/` xong thì báo GDM, vì trang bị mặc, tranh Vành đai ngoài, các tờ map và `concept-art.html` đang ghép hình từ đó.
 
 Scrapmaw tính vào Driftlife vì GDD xếp nó là Driftlife và hình nằm chung thư mục.
 

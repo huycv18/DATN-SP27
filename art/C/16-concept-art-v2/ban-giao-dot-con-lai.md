@@ -12,7 +12,7 @@
 
 | Nhánh | Thư mục được sửa |
 |---|---|
-| `feature/artist` | `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (bốn loài và Scrapmaw) |
+| `feature/artist` | `nhan-vat/` (Việt, Niamh), `nguoi/` (Ingrid, Linh, Daskel, Maro) và `driftlife/` (bốn loài và Scrapmaw) |
 | `main`, phiên của Lead | Mọi thư mục còn lại của bộ này. Muốn sửa thì báo Lead trước |
 
 ## Việc của nhánh `feature/artist`
