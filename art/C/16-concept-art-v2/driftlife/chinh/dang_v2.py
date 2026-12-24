@@ -177,7 +177,7 @@ def main():
     d = ImageDraw.Draw(to)
     d.text((40, 12), "BỐN CON QUÁI, BẢN 2: LÚC THƯỜNG VÀ LÚC TẤN CÔNG", font=f(34, True), fill=MUC)
     d.text((40, 58), "Mắt đỏ và màu đòn chỉ bật khi con vật sắp đánh hoặc đang đánh. Đòn lao đỏ, phóng điện tím.", font=f(18), fill=MO)
-    d.text((1880, 24), "Ảnh AI, concept, chưa duyệt", font=f(18, True), fill="#B4471A", anchor="ra")
+    d.text((1880, 24), "Ảnh AI, concept, duyệt 2026-12-24", font=f(18, True), fill="#B4471A", anchor="ra")
     dan, vua, den = DL.dan, DL.vua, DL.den
 
     def muc(y, chu, mau=MUC):

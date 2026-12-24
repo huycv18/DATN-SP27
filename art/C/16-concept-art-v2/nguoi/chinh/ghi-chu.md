@@ -44,3 +44,66 @@ Máy bảng Linh đã soi: tay phải ở cả bốn góc và ở tờ dáng, d�
 ## Chỗ GDD chưa chốt
 
 Tóc, tuổi của Ingrid và tuổi Linh do art tự chọn từ trước (xem `../ghi-chu.md`). Không đổi gì về chiều cao, màu, tính cách.
+
+## Bản 2 (bản 1 bị trả 2026-12-24)
+
+Lý do trả: sai quy tắc tạo hình so với Việt và Niamh, Linh đọc ra y tá, bác sĩ. Hai tờ bốn góc hoãn tới khi chốt dáng.
+
+| Tờ | Ảnh nguồn | Lượt sinh |
+|---|---|---|
+| `dang-ingrid-v2.png` | `gen/v2-ingrid-b.png` | 1/4 |
+| `dang-linh-v2.png` (hướng 1, 2, 3) | `gen/v2-linh-b.png` | 1/4 cho cả ba |
+
+Khung dáng: `khung_v2.py` ra `khung/`. Sinh từ khung, sau đó chỉnh bằng code:
+- `ghep_mat_v2.py`: đặt mặt Ingrid đã duyệt (bản sinh cười), thu đầu còn 0,85.
+- `ghep_dau_linh.py`: thu đầu Linh còn 0,86, nghiêng 7 độ, vẽ lại đoạn cổ, nối dây tai nghe.
+- `ghep_v2.py`: ghép hai tờ, bảng đo.
+
+Linh đã bỏ áo khoác dài và máy bảng. Nghề đọc qua tai nghe có cần micro, máy dịch có loa (hướng 1 thêm màn sóng âm), thẻ màu ngôn ngữ ở hướng 3. Đây là hướng của artist, GDD còn ghi áo khoác dài và máy bảng, chọn xong phải trình Huy sửa.
+
+### Lỗi còn lại của bản 2
+
+- Bảng đo: đầu Việt đo được 1/18, đề bài ghi 1/13 (Việt ngửa mặt nên đo đỉnh tóc tới cằm bị ngắn). Số đo tay, sai số vài px.
+- Ingrid: eo 16% chiều cao, chân rất mảnh so với thân trên, cần người dùng xem có quá không.
+- Linh: cổ dài và dài hơn cổ Niamh, đoạn cổ vẽ lại phẳng, thiếu bóng khi phóng to. Dây tai nghe hướng 2 có chỗ nối hơi gãy. Đầu nghiêng nhẹ.
+- Linh: ba hướng chưa giao mảng sáng tối kỹ như Việt, Niamh (ít nếp, ít bóng hơn).
+- Linh cao 1,05 u, chân mảnh, ở cỡ 108 px chân và cổ mảnh tới mức dễ mất.
+
+## Bản 3 (2026-12-24)
+
+Người dùng: Ingrid "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Linh chọn hướng 3, rồi đổi chiều cao: "chỉ cao hơn niamh 1 chút".
+
+| Tờ | Ảnh nguồn | Lượt sinh |
+|---|---|---|
+| `dang-ingrid-v3.png` | `gen/v3-ingrid-d.png` | 2/3 |
+| `dang-linh-v3.png` | `khung/linh-v3b.png` | 1/3 |
+
+Khác GDD theo ý người dùng: **Linh cao 0,85 u** (GDD và đề bài cũ 1,05 u), tính tới đỉnh tai nghe. Trang phục sứ giả cũng khác GDD (áo khoác dài, máy bảng). Phải trình Huy sửa GDD.
+
+Ingrid: `khung_v3.py` dựng khung, sinh ra `gen/v3-ingrid-a-1.png` (bụng như quả bóng). `bop_bung_v3.py` bóp lại, sinh lượt 2 vẽ lại tạp dề (`gen/v3-ingrid-c-1.png`, bụng gần phẳng), `phinh_bung_v3.py` phình nhẹ lại thành bản chọn.
+
+Linh: `khung_linh_v3.py` hạ đầu cho cổ ngắn, sinh lượt 1 (`gen/v3-linh-a-1.png`, cao kiểu cũ). `khung_linh_v3b.py` rút cổ, thân dưới, chân và phóng đầu 6%. Ảnh sau khi rút đã sạch nên dùng luôn làm bản cuối, không sinh lại.
+
+Ghép tờ: `ghep_v3.py ingrid|linh`.
+
+### Lỗi còn lại của bản 3
+
+- Ingrid: đai gần thẳng, nằm dưới bụng, chưa võng rõ. Cuộn đồ và túi nhô ra làm hông rộng gần bằng bụng.
+- Linh: ba thẻ cũ giảm còn hai thẻ (lục xám, cát). Màng loa máy dịch hơi méo bầu dục do rút bằng code.
+- Linh: ở 108 px một u, Linh cao khoảng 92 px, màn sóng âm trên máy dịch gần như mất, chỉ còn đọc được hộp và loa.
+- Linh: hông bị vạt gi-lê che nên bảng đo ghi "che". Eo 9,1% to hơn Niamh (6,5%).
+
+## Bản 4, Ingrid (2026-12-24)
+
+Người dùng: "trông ingrid người vẫn cao quá, cho lùn thôi và độ tuổi u50", rồi "ingrid dáng lùn nhất team lùn rõ luôn và t cần sửa dáng có phần tự tin bá đạo hơn với cây cờ lê to".
+
+`dang-ingrid-v4.png`: hai dáng để người dùng chọn. A vác cờ lê trên vai, B cờ lê cắm đất, khoác tay. Ảnh nguồn `gen/v4-ingrid-ab-1.png`, khung `khung_v4.py`, ghép `ghep_v4.py`. Sinh 1/3 lượt cho yêu cầu này. Trước đó 1 lượt bản 0,80 u (`nen_v4.py`, `gen/v4-ingrid-a-1.png`), chỉ dùng làm ref mặt và đồ.
+
+Khác GDD theo ý người dùng: **Ingrid cao 0,70 u** tới đỉnh búi (GDD 0,95 u), cờ lê to quá khổ, gần 50 tuổi. Phải trình Huy.
+
+### Lỗi còn lại
+
+- Đầu giữ cỡ bản 3 nên tỉ lệ đầu thành 1/9, không còn 1/12 như đề bài cũ.
+- Nét tuổi ít, ở cỡ thật không thấy, chỉ đọc được khi phóng to. Tóc bạc rõ ở lọn hai bên, ít ở búi.
+- Dáng B người gần như đứng thẳng, ngả vào cán rất ít. A và B cùng một thân, khác tay và cờ lê.
+- Cờ lê to làm bề ngang cả cụm lớn, B cần chỗ rộng gần gấp đôi thân, ảnh hưởng ô va chạm và bố cục trong game.

@@ -1,6 +1,6 @@
 # Phần D bước 1: bốn con quái, bản 2 - 2026-12-24
 
-**Ảnh AI (GPT), concept, chưa duyệt. Phải khai báo nếu dùng trong game.** Bước 2 chưa làm. Chưa đè hình đã duyệt, không sinh ảnh mới.
+**Ảnh AI (GPT), concept. Người dùng duyệt tờ bản 2 ngày 2026-12-24 ("duyệt tờ quái, làm tiếp các trạng thái còn lại"). Phải khai báo nếu dùng trong game.** Bước 1 không sinh ảnh mới, không đè hình đã duyệt.
 
 Người dùng chốt: "bản lúc bình thường là bản 2 còn khi tấn công sẽ là bản 1 nhưng là thêm tư thế của quái đang vào thế tấn công".
 
@@ -69,3 +69,44 @@ Thử hai sắc phóng điện ở cỡ thật. Nền lấy trung vị: trời t
 - Tia là đường gấp khúc đều, mới để định màu và vị trí. Hiệu ứng thật làm ở khâu motion.
 - Chưa đo tương phản cho các dáng còn lại của bản 2.
 - Các dáng cảnh giác, bỏ chạy, tê liệt, bị bắt, chết ở `../trang-thai/` còn theo dáng khác, để bước 2.
+
+# Phần D bước 2: các trạng thái còn lại - 2026-12-24
+
+**Ảnh AI (GPT), concept, chưa duyệt. Phải khai báo nếu dùng trong game.**
+
+## Giao
+
+| File | Là gì |
+|---|---|
+| `trang-thai-arc-eel.png`, `trang-thai-sting-krill.png`, `trang-thai-skitter-ray.png`, `trang-thai-driftmoth.png` | 1920x1080: đủ trạng thái, tô đen, cỡ thật trên trời tối và xác tàu |
+| `muc-thuong-tich.png` | Ba mức thương tích trên dáng đã duyệt |
+| `v2/<loài>-<trạng thái>.png` | Dáng mới, nền trong suốt |
+| `v2/*-loi-trang.png`, `v2/sting-krill-bao-lao-chich-dau-huong.png` | Phóng điện thêm lõi trắng mép tối, Krill báo đòn thêm viền sáng và dấu hướng lao. Bản đã duyệt giữ nguyên |
+| `trang_thai.py`, `thuong_tich.py` | Dựng lại: `python -X utf8 trang_thai.py` rồi `python -X utf8 thuong_tich.py` |
+
+## Lượt sinh và nguồn
+
+Mỗi loài 1 lượt, không lượt nào bỏ. Gốc là ảnh trong `v2/`, không dùng dáng ở `../trang-thai/`.
+
+| Ảnh sinh | Gốc | Lời sinh |
+|---|---|---|
+| `tt-arc-eel-v1-1.png` | `v2/arc-eel-thuong`, `v2/arc-eel-hoi` | `prompt-tt-arc-eel.txt` |
+| `tt-driftmoth-v1-1.png` | `v2/driftmoth-thuong` | `prompt-tt-driftmoth.txt` |
+| `tt-skitter-ray-v1-1.png` | `v2/skitter-ray-thuong` | `prompt-tt-skitter-ray.txt` |
+| `tt-sting-krill-v1-1.png` | `v2/sting-krill-thuong`, `v2/sting-krill-hoi` | `prompt-tt-sting-krill.txt` |
+
+Làm bằng code, không sinh: mẫu chết (cắt dáng đã duyệt, làm xám, kèm icon SMP-111 đến 114 đã duyệt), vòng tê liệt, vòng tiến độ, luồng bắt, vùng phóng điện, viền và dấu hướng của Krill, vết nứt. Màu dáng sinh được kéo về đúng trung vị màu thân của dáng đã duyệt.
+
+## Tê liệt và phóng điện
+
+Đặt cạnh nhau ở cỡ thật trên tờ Arc Eel: không lẫn. Tê liệt là một vòng mảnh không nền, thân giữ màu thường. Phóng điện là vùng đặc có tia, thân tím.
+
+## Còn lỗi
+
+- Sting Krill ở cỡ thật (30 đến 56 px) vẫn khó đọc trên ống tím ở mọi trạng thái trừ lúc báo đòn. Hiệu ứng viền và dấu hướng chỉ giúp lúc báo.
+- Dấu hướng lao của Krill to gần bằng thân. Cố ý để thấy được, cần xem khi cả bầy 8 con cùng báo.
+- Skitter Ray và Driftmoth ở dáng sinh mới co theo mắt và thân, cỡ giữa các dáng ước bằng mắt, sai vài px.
+- Vết nứt trên Krill và Driftmoth vẫn dày khi phóng to. Ở cỡ thật đọc được là thân xỉn nhiều hơn là từng vết.
+- Hàng tô đen của Arc Eel bỏ vòng và tia, chỉ còn thân.
+- Vùng phóng điện vẽ thu nhỏ, trong game bán kính 2,5 u.
+- Chưa thử động, chưa đo tương phản cho các dáng mới.
