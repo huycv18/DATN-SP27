@@ -1,0 +1,56 @@
+{
+ "images": {
+  "NPC-INGRID_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "nguon": "art/C/16-concept-art-v2/nguoi/chinh/turnaround-ingrid-v6.png"
+  },
+  "NPC-INGRID_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi",
+   "nguon": "art/C/16-concept-art-v2/nguoi/chinh/dang-ingrid-v6.png"
+  },
+  "NPC-LINH_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "nguon": "art/C/16-concept-art-v2/nguoi/chinh/turnaround-linh-v6.png"
+  },
+  "NPC-LINH_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi",
+   "nguon": "art/C/16-concept-art-v2/nguoi/chinh/dang-linh-v6.png"
+  }
+ },
+ "use": {
+  "NPC-INGRID": [
+   "NPC-INGRID_tho",
+   "NPC-INGRID_noi"
+  ],
+  "NPC-LINH": [
+   "NPC-LINH_tho",
+   "NPC-LINH_noi"
+  ]
+ }
+}
