@@ -62,6 +62,11 @@ Bộ dáng đầu (đấm tay, giơ đèn, gác thùng, lật hộp, gãi gáy, 
 
 **Việt, người dùng tả dáng riêng 2026-12-24:** "1 tay trái ôm thùng đồ to trên vai 1 chân đối diện chống lên 1 thùng đồ xem. tay còn lại tự chỉ vào người kiểu tự tin t làm được tất ấy". Bốn dáng Việt ở bảng trên không dùng. Thùng không che mặt và ký hiệu tam giác, vai rộng đúng hình đã chốt.
 
+**Chốt tư thế Việt và Niamh 2026-12-24** (người dùng: "Chốt, sửa ngón tay Việt"). Hình còn sửa, chưa duyệt:
+
+- Việt: "Chỉnh lại logic quần áo, cơ thể của việt nhé. đang sai khớp và sai cấu trúc". Tay phải chỉ chìa ngón cái.
+- Niamh: "cho đầu tự nhiên hơn đi giờ trông không đúng giải phẫu cơ thể", "cho đứng lên xíu nữa thui", "tóc thẳng dài qua đầu gối không để xoăn nữa".
+
 - Niamh duyên ở đường cong, cổ tay và cách nghiêng đầu, không tạo dáng gợi cảm.
 - Không dùng dáng khoanh tay đứng yên: đó là dáng của Jonas (`cot-truyen.md` dòng 572).
 - Vòng này chỉ phác: `nhan-vat/chinh/phac-dang-viet.png` và `phac-dang-niamh.png`, mỗi tờ bốn dáng có mặt và đồ thật. Người dùng chọn rồi mới vẽ hoàn chỉnh `dang-viet.png`, `dang-niamh.png`.
