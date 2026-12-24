@@ -5,20 +5,26 @@ import { hop, laFocus, nutDong } from './chung.mjs';
 
 export const id = 'khoang';
 
+const NOI = { 'Van tiết lưu': 'Mua ở Shop', 'Lõi của Scrapmaw': 'Hạ Scrapmaw', 'Vật liệu': 'Nhặt ngoài bãi vỡ' };
+
 export function dung(mo, lam = {}) {
   const sua = nut({ chu: mo.viec, chinh: true, tat: !mo.ok, lyDo: mo.lyDo, lam: lam.sua, khoa: 'sua' });
-  return hop({
+  const chan = [nutDong(lam.dong, 'Quay lại'), mo.ok ? laFocus(sua) : sua];
+  const ds = (g) => g.ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
+  if (mo.nhom.length < 2) {
+    return hop({ ten: mo.ten, than: [hinhKhoang(mo.id, false, 'ui-khoang-to'), el('b', 'ui-to', `Mở: ${mo.moKhiXong}`), ds(mo.nhom[0])], chan });
+  }
+  // Động cơ: ba điều kiện đứng ngang hàng, chưa có thì ghi nơi kiếm.
+  const e = hop({
     ten: mo.ten,
-    than: [
-      hinhKhoang(mo.id, true, 'ui-khoang-to'),
-      el('div', 'ui-phu', `Sửa xong mở: ${mo.moKhiXong}`),
-      mo.nhom.map((g) => [
-        g.ten && el('div', null, g.ten),
-        g.ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' })),
-      ]),
-    ],
-    chan: [nutDong(lam.dong, 'Quay lại'), mo.ok ? laFocus(sua) : sua],
+    than: el('div', 'ui-ba-o', mo.nhom.map((g) => {
+      const du = g.ds.every((v) => v.co >= v.can);
+      return el('div', `o${du ? ' du' : ''}`, [el('h3', null, [el('i', `dau ${du ? 'dat' : 'thieu'}`), g.ten]), ds(g), !du && el('div', 'ui-phu', NOI[g.ten])]);
+    })),
+    chan,
   });
+  e.querySelector('.ui-hop').classList.add('rong');
+  return e;
 }
 
 const vl = (ten, co, can) => ({ ten, co, can });

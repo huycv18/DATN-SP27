@@ -16,7 +16,7 @@ const duong = (f) => (f.startsWith('data:') ? f : `anh/${f}`);
 export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
   file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, duong(f)]));
   theoTen = new Map();
-  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten) theoTen.set(ten, ma); }
+  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten && !ma.startsWith('UPG')) theoTen.set(ten, ma); } // nâng cấp trùng tên dụng cụ, gọi thẳng bằng mã
   for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
   for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
 }
@@ -76,7 +76,7 @@ export const maMau = (loai, song) => (song ? MAU_SONG : MAU_CHET)[loai] ?? null;
 
 /** Phần tử <img> của món, null khi chưa có hình (chỗ gọi giữ chữ như cũ). Tên đứng cạnh nên hình không cần đọc lại. */
 export const hinhVat = (ten, lop = 'ui-icon', chet = false) => hinhMa(maTheoTen(ten, chet), lop);
-function hinhMa(ma, lop) {
+export function hinhMa(ma, lop = 'ui-icon') {
   const f = file[ma];
   if (!f) return null;
   const e = document.createElement('img');

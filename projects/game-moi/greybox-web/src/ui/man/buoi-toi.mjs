@@ -1,6 +1,7 @@
 // UI-38 Buổi tối: bán, đi đêm hoặc ngủ (ux-ui.md 2.14 Đợt B). Mỗi thẻ là một panel có một nút.
 //   moHinh(ctx) -> mô hình | dung(mo, lam) | thaoTac({ ctx, doi }) -> lam cho dung
-import { el, man, panel, nut } from '../bo.mjs';
+import { man, nut, theLon } from '../bo.mjs';
+import { hinhMan } from '../hinh-vat.mjs';
 import { menuDau } from './chuan-bi-ban.mjs';
 import * as game from '../../game/index.mjs';
 
@@ -29,19 +30,18 @@ export const thaoTac = ({ ctx, doi }) => ({
   },
 });
 
+const TRANH = { ban: 'toi-giao-thuong', dem: 'toi-di-dem', ngu: 'toi-ngu' };
+
 export function dung(mo, lam = {}) {
   return man({
     ten: 'Tối nay làm gì?',
     phu: mo.phu,
     phai: nut({ chu: 'Quay lại', phim: 'Esc', lui: true, lam: lam.dong }),
-    than: mo.the.map((t) => panel({
-      ten: t.ten, khoa: t.ma,
-      con: [
-        t.viec.map((d) => el('p', null, d)),
-        nut({ chu: t.nut, chinh: t.chinh, tat: !!t.lyDo, lyDo: t.lyDo, lam: lam.toi?.[t.ma], khoa: t.ma }),
-      ],
-    })),
-    chan: [{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }, { phim: 'Esc', chu: 'Quay lại trạm' }],
+    than: mo.the.map((t) => {
+      const e = theLon({ ten: t.ten, chu: t.viec.join('. '), hinh: hinhMan(TRANH[t.ma]), chon: t.chinh, lyDo: t.lyDo, lam: lam.toi?.[t.ma], khoa: t.ma });
+      if (t.chinh) e.dataset.focus = '1';
+      return e;
+    }),
   });
 }
 

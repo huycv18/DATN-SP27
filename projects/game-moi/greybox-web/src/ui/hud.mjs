@@ -53,6 +53,17 @@ const chiOxy = (mo) => (!mo.banDo ? mo : {
   nhan: null, baoLoi: null, ria: null, ngay: null, mucTieu: null, canh: null, khungMap: null,
 });
 
+// Tối đa ba thông báo một lúc (GDM 2026-12-24), việc gấp đứng trước. Oxy, Cargo, bình, ô dụng cụ là phần cố định, không tính.
+const BAO = [['canhBao', null], ['thieuDash', false], ['baoLoi', null], ['ria', null], ['haoNhanh', false], ['dong', []], ['nhat', []], ['nhan', null], ['khu', null], ['moMucTieu', false]];
+const TOI_DA_BAO = 3;
+function chonBao(mo) {
+  let con = TOI_DA_BAO;
+  const co = (k, v) => (k === 'ria' ? !!(v?.canhBao || v?.cuon) : Array.isArray(v) ? v.length > 0 : !!v);
+  const bo = {};
+  for (const [k, trong] of BAO) if (co(k, mo[k]) && con-- <= 0) bo[k] = trong;
+  return { ...mo, ...bo };
+}
+
 export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
   if (ctx.game && ctx.game.where !== 'trip') return null;
   const h = moHinhHud(ctx);
@@ -84,7 +95,7 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
 
   const binhConHoi = ctx.player.bottleLeft ?? null;
   const k = ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
-  return chiOxy({
+  return chonBao(chiOxy({
     oxy: h.oxy, oxyMax: h.oxyMax,
     muc: h.muc, canhBao: CANH_BAO[h.muc] ?? null,
     nhay: Math.round(doNhay(h.muc, giay - (trang.lucCham ?? -99), ctx.params) * 10) / 10,
@@ -111,7 +122,7 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
     banDo: !!trang.banDoMo,
     canh: k ? { y: Math.round(k.y + k.h) } : null,
     khungMap: k ? { x: Math.round(k.x), y: Math.round(k.y), w: Math.round(k.w), h: Math.round(k.h) } : null,
-  });
+  }));
 }
 
 const chu = (e, v) => {
@@ -308,7 +319,7 @@ const GOC = {
 };
 export const mau = {
   'Đầu chuyến': { ...GOC, khu: KHU.Near },
-  'Đầy đủ': {
+  'Đầy đủ': chonBao({
     ...GOC, oxy: 82, muc: 25, canhBao: CANH_BAO[25], nhay: 0.8, haoNhanh: true, binh: 'Bình x2 (giữ G)', hoi: 'Còn hồi được 110 Oxy',
     kg: 18.4, thieuDash: true, dong: ['Đang kéo buồng: tốc độ x0,6, Oxy x1,5, không Dash', 'Buồng đã đưa về B1: 1/3'],
     mucTieu: 'Lắp động cơ, còn thiếu: Lõi đẩy 0/1, Van tiết lưu 1/2, Tấm thép nén 4/8', baoLoi: 'chưa đủ yếu', nhan: 'Đã đánh dấu: bắt đầu về',
@@ -318,7 +329,7 @@ export const mau = {
       { so: 1, ten: 'Plasma Tether', dung: false, dan: null }, { so: 2, ten: 'Stasis Gun', dung: false, dan: 0 },
       { so: 3, ten: 'Plasma Rifle', dung: true, dan: 24 }, { so: 4, ten: 'Salvage Cutter', dung: false, dan: null },
     ],
-  },
+  }),
   'Đang bay, không có gì mới': { ...GOC, kg: 6.4, moCargo: false, moTen: false, moMucTieu: false, nghi: true },
   'Oxy còn một nửa': { ...GOC, oxy: 160, muc: 50 },
   'Mở bản đồ, Oxy nguy cấp': chiOxy({ ...GOC, banDo: true, muc: 10, canhBao: CANH_BAO[10], nhay: 1, oxy: 40, oxyMax: 450, haoNhanh: true }),

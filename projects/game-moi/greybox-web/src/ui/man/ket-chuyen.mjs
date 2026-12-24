@@ -1,46 +1,47 @@
 // UI-35 thất bại: chọn một món giữ lại. UI-36 về tới nơi.
-import { el, man, panel, nut, hang, luoi, theVat, trong } from '../bo.mjs';
-import { chanNut, laFocus } from './chung.mjs';
+import { el, man, panel, nut, luoi, theVat, trong } from '../bo.mjs';
+import { hinhVat } from '../hinh-vat.mjs';
+import { laFocus } from './chung.mjs';
 
 export const id = 'ket-chuyen';
 
 const the = (m) => ({ ten: m.ten, soLuong: m.soLuong, sao: m.sao, chet: m.chet, phu: m.phu });
 
 function giu(mo, lam) {
+  const chon = mo.loot.find((m) => m.chon);
   return man({
     ten: 'Chọn 1 món giữ lại',
     phu: mo.phu,
     than: [
-      panel({ ten: 'Trong Cargo', khoa: 'loot', con: luoi(mo.loot.map((m) => theVat({ ...the(m), chon: m.chon, khoa: `loot:${m.i}`, lam: () => lam.chonGiu?.(m.i) }))) }),
+      panel({ khoa: 'loot', con: luoi(mo.loot.map((m) => theVat({ ...the(m), chon: m.chon, khoa: `loot:${m.i}`, lam: () => lam.chonGiu?.(m.i) }))) }),
       panel({
-        ten: 'Kết quả', rong: 520, khoa: 'ket-qua',
+        ten: 'Giữ lại', rong: 418, khoa: 'ket-qua', trang: true,
         con: [
-          hang({ nhan: 'Giữ 1 đơn vị', giaTri: mo.giu, muc: 'dat' }),
-          el('div', null, 'Mất:'),
-          mo.mat.length ? mo.mat.map((d) => el('div', 'ui-phu', d)) : el('div', 'ui-phu', 'Không còn gì'),
-          mo.nhiemVu && el('div', null, '✓ Vật nhiệm vụ không mất'),
+          chon && hinhVat(chon.ten, 'ui-hinh-lon', chon.chet), el('b', 'ui-to', mo.giu),
+          el('p', null, mo.mat.length ? 'Các món còn lại sẽ mất' : 'Không mất món nào khác'),
+          mo.nhiemVu && el('div', null, [el('i', 'dau dat'), 'Vật nhiệm vụ không mất']),
         ],
       }),
     ],
-    chan: chanNut([{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Bấm' }], [laFocus(nut({ chu: 'Giữ món này', chinh: true, lam: lam.giu }))]),
+    chan: laFocus(nut({ chu: 'Giữ món này', chinh: true, lam: lam.giu })),
   });
 }
 
 function ve(mo, lam) {
   return man({
     ten: mo.tieuDe,
-    phu: mo.phu,
-    than: [panel({
-      ten: mo.nhan, khoa: 'mang-ve',
+    phu: mo.nhan,
+    than: panel({
+      khoa: 'mang-ve',
       con: [
         mo.loot.length ? luoi(mo.loot.map((m) => theVat(the(m)))) : trong(mo.rong),
         mo.giuLai && el('div', null, `Giữ lại được: ${mo.giuLai}`),
-        mo.nhiemVu && el('div', null, '✓ Vật nhiệm vụ không mất'),
+        mo.nhiemVu && el('div', null, [el('i', 'dau dat'), 'Vật nhiệm vụ không mất']),
         mo.baoMoc && el('div', null, mo.baoMoc),
-        mo.dongVien && el('div', null, mo.dongVien),
+        mo.dongVien && el('div', 'ui-to', mo.dongVien),
       ],
-    })],
-    chan: chanNut([{ phim: 'Enter', chu: 'Tiếp tục' }], [laFocus(nut({ chu: 'Tiếp tục', chinh: true, lam: lam.tiepTuc }))]),
+    }),
+    chan: laFocus(nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lam: lam.tiepTuc })),
   });
 }
 

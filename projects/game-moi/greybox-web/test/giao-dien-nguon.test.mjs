@@ -15,7 +15,7 @@ const CANH = ['cinder', 'hazard', 'lop', 'mau', 'song', 'render', 'cang', 'dan',
 const NO = {
   'src/tools/index.mjs': 4,
   'src/tools/logic.mjs': 1,
-  'src/tools/ve.mjs': 12,
+  'src/tools/ve.mjs': 11,
   'index.html': 2,
 };
 

@@ -388,6 +388,9 @@ test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất 
   assert.equal(xem().loai, 'tram');
   assert.match(xem().mo.tieuDe, /Ngày 1, pha Sáng/);
   assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['KH04']);
+  ctx.game.storage.items['RES-101'] = 3;
+  assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['cuakhi'], 'thiếu vật liệu thì mũi tên chỉ ra Cửa khí, khớp lời chỉ dẫn');
+  ctx.game.storage.items['RES-101'] = 14;
   assert.deepEqual(xem().mo.thieu.map((t) => [t.co, t.can]), [[14, 14], [6, 6], [1, 1]]);
   lam.moPhong('ngu');
   assert.deepEqual([xem().mo.ok, xem().mo.lyDo, xem().mo.boQua], [false, 'Chưa tới tối', false]);

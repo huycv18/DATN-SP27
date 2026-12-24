@@ -1,24 +1,25 @@
 // Hết chương 1 (greybox dừng ở đây).
-import { el, nut } from '../bo.mjs';
-import { nenTranh } from '../hinh-vat.mjs';
-import { hop, laFocus } from './chung.mjs';
+import { el, nut, soLon } from '../bo.mjs';
+import { hinhMan } from '../hinh-vat.mjs';
+import { laFocus } from './chung.mjs';
 
 export const id = 'het-chuong';
 
 export function dung(mo, lam = {}) {
-  const e = khung(mo, lam);
-  const nen = nenTranh('nen-ket-chuong', '75% 50%');
-  if (nen) { e.classList.add('co-tranh', 'ben-phai'); e.prepend(nen); }
-  return e;
+  return el('div', 'ui-ket-chuong', [
+    hinhMan('tram:da-sua', 'ui-tranh-tram'), el('div', 'toi'), hinhMan('dong-co-sang', 'dong-co'),
+    el('section', null, [
+      el('h1', null, 'Hết chương 1'),
+      el('p', null, mo.mo),
+      el('div', 'ba-so', mo.so.map(([so, nhan]) => soLon(so, nhan))),
+      mo.dong.map((d) => el('p', 'ui-phu', d)),
+      el('div', 'nut-hop', [nut({ chu: 'Về màn mở đầu', lam: lam.veMoDau }), laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep }))]),
+    ]),
+  ]);
 }
 
-const khung = (mo, lam) => hop({
-  ten: 'Hết chương 1',
-  than: mo.dong.map((d) => el('div', null, d)),
-  chan: [nut({ chu: 'Về màn mở đầu', lam: lam.veMoDau }), laFocus(nut({ chu: 'Chơi tiếp', chinh: true, lam: lam.choiTiep }))],
-});
-
+const GOC = { mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc', dong: ['Hết bản chơi thử. Cảm ơn bạn đã chơi!', 'Bạn bí ở đâu? Thích đoạn nào?'] };
 export const mau = {
-  'Lần đầu': { dong: ['Đầu đẩy sáng lại một phần', 'Ngày 14, 22 chuyến ra ngoài, 6 phiên giao thương'] },
-  'Số lớn': { dong: ['Đầu đẩy sáng lại một phần', 'Ngày 40, 90 chuyến ra ngoài (12 lần thất bại), 30 phiên giao thương', 'Ví còn 125000 Tally. Hạng cảng cao nhất 5'] },
+  'Lần đầu': { ...GOC, so: [['14', 'ngày'], ['22', 'chuyến ra ngoài'], ['6', 'phiên giao thương']] },
+  'Số lớn': { ...GOC, so: [['140', 'ngày'], ['290', 'chuyến ra ngoài, 112 lần thất bại'], ['130', 'phiên giao thương, hạng 5']] },
 };

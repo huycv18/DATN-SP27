@@ -25,10 +25,14 @@
   import { kiemPhanTu } from './src/ui/kiem.mjs';
   import { baoDong } from './src/ui/bo.mjs';
   import { MAN } from './src/ui/danh-sach.mjs';
-  import { napHinhMan } from './src/ui/hinh-vat.mjs';
+  import { napHinhMan, napHinhVat } from './src/ui/hinh-vat.mjs';
+  import { napC1 } from './src/data/chuong-1.mjs';
+  import { tenVat, LOAI } from './src/game/index.mjs';
 
   const bang = await fetch('anh/bang-anh.json').then((r) => r.json());
-  napHinhMan(bang.pictures, bang.khoang);
+  const c1 = await napC1();
+  napHinhVat(bang.icons, (ma) => { try { return tenVat({ c1 }, ma); } catch { return null; } }, LOAI);
+  napHinhMan({ ...bang.giaoDien, ...bang.pictures }, bang.khoang);
 
   const $ = (id) => document.getElementById(id);
   const khung = $('khung');

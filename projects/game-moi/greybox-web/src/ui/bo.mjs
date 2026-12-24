@@ -1,7 +1,7 @@
 // Bộ khung chung (GIAO-DIEN.md). Mỗi hàm trả một phần tử DOM. Màn chỉ dùng các hàm này,
 // thiếu gì thì thêm ở đây, không chép riêng.
 import { MAU } from './mau.mjs';
-import { hinhVat } from './hinh-vat.mjs';
+import { hinhVat, hinhMa } from './hinh-vat.mjs';
 
 /** el('div', 'lop', 'chữ' | phần tử | mảng). Con null hay false thì bỏ. */
 export function el(the, lop, con) {
@@ -24,12 +24,12 @@ const nutBam = (lop, con, khoa) => {
 
 export const phim = (chu) => el('kbd', null, chu);
 
-/** Khung màn. chan: chữ, hoặc [{ phim, chu }]. */
+/** Khung màn. chan: nút ở đáy, bên phải. Phím nằm trong nút, không có dòng nhắc phím riêng (ux-tung-man.md). */
 export function man({ ten, phu, phai, than, chan }) {
   return el('div', 'ui-man', [
     el('header', 'ui-dau', [el('h1', null, ten), phu && el('div', 'ui-phu', phu), phai && el('div', 'ui-phai', phai)]),
     el('main', 'ui-than', than),
-    el('footer', 'ui-chan', Array.isArray(chan) ? chan.map((c) => el('span', null, [phim(c.phim), ' ', c.chu])) : chan),
+    chan && el('footer', 'ui-chan', chan),
   ]);
 }
 
@@ -63,11 +63,11 @@ const DAU = (muc) => {
   return e;
 };
 
-export function hang({ nhan, giaTri, muc, chon, lam, khoa }) {
+export function hang({ nhan, giaTri, muc, chon, lam, khoa, ma, phu, khoaLai }) {
   // Tên món ở bên nào thì hình đứng cạnh tên bên đó.
-  const icon = hinhVat(nhan);
+  const icon = ma ? hinhMa(ma) : hinhVat(nhan);
   const iconPhai = icon ? null : hinhVat(giaTri);
-  const con = [icon ? el('span', 'ui-kem-icon', [icon, nhan]) : el('span', null, nhan), iconPhai ? el('span', 'gia-tri ui-kem-icon', [iconPhai, DAU(muc), giaTri]) : giaTri !== undefined && el('span', 'gia-tri', [DAU(muc), giaTri])];
+  const con = [icon ? el('span', 'ui-kem-icon', [icon, phu ? el('span', 'hai-dong', [nhan, el('small', null, phu)]) : nhan]) : el('span', null, nhan), khoaLai && el('i', 'dau khoa'), iconPhai ? el('span', 'gia-tri ui-kem-icon', [iconPhai, DAU(muc), giaTri]) : giaTri !== undefined && el('span', 'gia-tri', [DAU(muc), giaTri])];
   const lop = `${muc ? ` ${muc}` : ''}${chon ? ' dang-chon' : ''}`;
   if (!lam) return el('div', `ui-hang${lop}`, con);
   const b = nutBam(`ui-hang-nut${lop}`, con, khoa ?? String(nhan));
@@ -102,6 +102,33 @@ export function dongMon({ ten, phu, soLuong, kg, sao, chet, can, chon, lam, khoa
   bam(b, lam);
   return b;
 }
+
+/** Thẻ lớn bấm được: tranh trên, tên và một dòng dưới. Khóa thì vẫn đọc được lý do nhưng không bấm được. */
+export function theLon({ ten, chu, hinh, chon, lyDo, lam, khoa }) {
+  const b = nutBam(`ui-the-lon${chon ? ' dang-chon' : ''}`, [el('span', 'tranh', hinh), el('b', null, ten), el('span', 'chu', lyDo ?? chu)], khoa ?? ten);
+  b.disabled = !!lyDo;
+  if (!lyDo) bam(b, lam);
+  return b;
+}
+
+/** Dải tab trên đầu một cột. */
+export const tab = (ds) => el('div', 'ui-tab', ds.map((t) => {
+  const b = nutBam(`ui-tab-nut${t.chon ? ' dang-chon' : ''}`, t.ten, `tab:${t.ten}`);
+  b.setAttribute('aria-pressed', String(!!t.chon));
+  bam(b, t.lam);
+  return b;
+}));
+
+/** Ô dụng cụ đeo trên người ở Cửa khí. coDinh: ô 1 không đổi được. */
+export function oDeo({ so, ten, coDinh, chon, lam }) {
+  const b = nutBam(`ui-o-deo so-${so}${chon ? ' cam' : ''}${ten ? '' : ' trong'}`, [phim(so), hinhVat(ten, 'ui-hud-icon'), el('span', 'ten', [ten ?? 'Trống', coDinh && el('small', null, 'cố định')])], `o${so}`);
+  b.disabled = !lam;
+  bam(b, lam);
+  return b;
+}
+
+/** Một số lớn kèm nhãn nhỏ, cho màn kết quả. */
+export const soLon = (so, nhan) => el('div', 'ui-so-lon', [el('b', null, so), el('span', null, nhan)]);
 
 export const luoi = (con) => el('div', 'ui-luoi', con);
 export const trong = (chu) => el('div', 'ui-trong', chu);
@@ -156,23 +183,13 @@ export function oTrangBi({ phim: p, ten, dan, dangCam }) {
 
 export function chinhSo({ giaTri, min = 0, max, doi, khoa = 'so' }) {
   const mot = (chu, buoc, het) => {
-    const b = nutBam('ui-nut', chu, `${khoa}${chu}`);
+    const b = nutBam(`ui-nut-so ${buoc < 0 ? 'tru' : 'cong'}`, null, `${khoa}${chu}`);
+    b.setAttribute('aria-label', buoc < 0 ? 'Bớt một' : 'Thêm một');
     b.disabled = het;
     bam(b, () => doi(giaTri + buoc));
     return het ? el('span', 'ui-nut-bao', [b, el('small', 'ui-ly-do', buoc < 0 ? 'Ít nhất' : 'Tối đa')]) : b;
   };
   return el('span', 'ui-so', [mot('-', -1, giaTri <= min), el('span', 'gia-tri', giaTri), mot('+', 1, giaTri >= max)]);
-}
-
-export function oNhap({ giaTri, goiY, doi, khoa = 'tim' }) {
-  const i = el('input', 'ui-nhap');
-  i.type = 'search';
-  i.value = giaTri ?? '';
-  i.placeholder = goiY ?? '';
-  i.setAttribute('aria-label', goiY ?? '');
-  i.dataset.khoa = khoa;
-  if (doi) i.addEventListener('input', () => doi(i.value));
-  return i;
 }
 
 /** Hộp xác nhận (UI-54). "Quay lại" là nút chính và có sẵn focus, Esc cũng là quay lại. Nút làm việc đó viền đỏ. heQua nêu bằng số. */

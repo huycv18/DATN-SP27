@@ -1,21 +1,23 @@
 // UI-19 Sổ tay: mục, danh sách, nội dung.
-import { el, man, panel, nut } from '../bo.mjs';
-import { chanNut, laFocus, nutDong } from './chung.mjs';
+import { el, man, panel, hang } from '../bo.mjs';
+import { laFocus, nutDong } from './chung.mjs';
 
 export const id = 'so-tay';
+
+const HINH = { muctieu: 'RES-104', driftlife: 'LIV-114', congthuc: 'RES-106', cachchoi: 'TOL-601' };
 
 export function dung(mo, lam = {}) {
   return man({
     ten: 'Sổ tay',
+    phai: laFocus(nutDong(lam.dong)),
     than: [
-      panel({ ten: 'Mục', rong: 340, con: mo.muc.map((m) => nut({ chu: m.ten, chon: m.chon, khoa: `muc:${m.id}`, lam: () => lam.chonMuc?.(m.id) })) }),
+      panel({ rong: 270, khoa: 'muc', con: mo.muc.map((m) => hang({ nhan: m.ten, ma: HINH[m.id], chon: m.chon, khoa: `muc:${m.id}`, lam: () => lam.chonMuc?.(m.id) })) }),
       panel({
-        khoa: 'danh-sach', rong: 500,
-        con: mo.ds.map((d) => nut({ chu: d.xong ? `✓ ${d.ten}` : d.ten, chon: d.chon, khoa: `dong:${d.id}`, lam: () => lam.chonDong?.(d.id) })),
+        khoa: 'danh-sach', rong: 476,
+        con: mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.xong ? '' : undefined, muc: d.xong ? 'dat' : undefined, chon: d.chon, khoa: `dong:${d.id}`, lam: () => lam.chonDong?.(d.id) })),
       }),
-      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', trang: true, con: mo.noiDung.map((c) => el('div', null, c)) }),
+      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', trang: true, con: mo.noiDung.map((c) => el('p', 'ui-doc', c)) }),
     ],
-    chan: chanNut([{ phim: 'J', chu: 'Đóng' }, { phim: 'Esc', chu: 'Đóng' }], [laFocus(nutDong(lam.dong, 'Đóng', true))]),
   });
 }
 

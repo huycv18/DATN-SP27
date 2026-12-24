@@ -1,7 +1,6 @@
 // UI-43 Báo cáo phiên bán (ux-ui.md 2.7 "Đóng phiên và báo cáo", 2.14). Đọc ctx.game.lastTrade.
 //   moHinh(ctx) -> mô hình | null | dung(mo, lam) | thaoTac({ doi }) -> lam cho dung
 import { el, man, panel, nut, hang } from '../bo.mjs';
-import { chanNut } from './chung.mjs';
 import * as game from '../../game/index.mjs';
 import { productName, parseKey } from '../../trade/menu.mjs';
 
@@ -49,36 +48,34 @@ export function moHinh(ctx) {
 export const thaoTac = ({ doi }) => ({ xongBaoCao: () => doi({ xemBaoCao: false }) });
 
 export function dung(mo, lam = {}) {
-  const ds = (ten, muc, m) => [el('div', `ui-muc${m ? ' ui-chu-nguy' : ''}`, ten),
-    muc.length ? muc.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: m })) : el('div', 'ui-phu', 'Không có')];
-  const tong = hang({ nhan: 'Tổng Tally', giaTri: mo.tong });
-  tong.classList.add('tong');
-  const so = panel({
-    ten: 'Kết quả', khoa: 'bao-cao',
-    con: [
-      hang({ nhan: 'Đơn giao được', giaTri: mo.don }),
-      hang({ nhan: 'Tàu rời khi chưa giao', giaTri: mo.roi }),
-      mo.lyDo && hang({ nhan: 'Chậm nhất ở', giaTri: mo.lyDo }),
-      mo.tien.map((d) => hang({ nhan: d.ten, giaTri: d.so })),
-      tong,
-      el('div', 'ui-phu ui-canh-phai', mo.vi),
-      hang({ nhan: 'Uy tín', giaTri: mo.uyTin }),
-      hang({ nhan: 'Cảng', giaTri: mo.hang }),
-      mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen),
-    ],
-  });
-  // Thứ mất nằm cột riêng để thấy ngay, không phải cuộn.
-  const kho = panel({
-    ten: 'Kho sau phiên', khoa: 'kho-sau',
-    con: [
-      ds('Thành phẩm về kho', mo.giu),
-      ds(mo.mat.length ? '▲ Nguyên liệu đã mất' : 'Nguyên liệu đã mất', mo.mat, mo.mat.length ? 'thieu' : undefined),
-    ],
-  });
+  const co = (d) => !/^\+?0( Tally)?$/.test(String(d.so)); // dòng bằng 0 thì bỏ
   return man({
-    ten: 'Báo cáo phiên bán',
-    than: [so, kho],
-    chan: chanNut([{ phim: 'Enter', chu: 'Tiếp tục' }], nut({ chu: 'Tiếp tục', chinh: true, lui: true, lam: lam.xongBaoCao })),
+    ten: 'Báo cáo phiên',
+    than: [
+      panel({
+        ten: 'Kiếm được', khoa: 'bao-cao', trang: true,
+        con: [
+          el('div', 'ui-so-chinh', mo.tong), el('div', 'ui-phu', mo.vi),
+          hang({ nhan: 'Đơn giao được', giaTri: mo.don }),
+          mo.tien.filter(co).map((d) => hang({ nhan: d.ten, giaTri: d.so })),
+          hang({ nhan: 'Uy tín', giaTri: mo.uyTin }),
+          hang({ nhan: 'Cảng', giaTri: mo.hang }),
+          mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen),
+        ],
+      }),
+      panel({
+        ten: 'Mất', khoa: 'mat',
+        con: [
+          !mo.mat.length && !Number(mo.roi) ? el('p', null, 'Không phí gì') : [
+            Number(mo.roi) > 0 && hang({ nhan: 'Tàu bỏ đi', giaTri: mo.roi, muc: 'thieu' }),
+            mo.mat.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: 'thieu' })),
+            mo.lyDo && el('div', 'ui-phu', `Chậm nhất ở: ${mo.lyDo}`),
+          ],
+          mo.giu.length > 0 && [el('b', 'ui-muc', 'Thành phẩm về kho'), mo.giu.map((d) => hang({ nhan: d.ten, giaTri: d.so }))],
+        ],
+      }),
+    ],
+    chan: nut({ chu: 'Tiếp tục', phim: 'Esc', chinh: true, lui: true, lam: lam.xongBaoCao }),
   });
 }
 

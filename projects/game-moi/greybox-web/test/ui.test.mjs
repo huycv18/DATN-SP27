@@ -34,20 +34,19 @@ test('mô hình mẫu không lộ mã nội bộ, mỗi màn có ít nhất hai 
   }
 });
 
-test('Kho: gộp mẫu theo loài và sao, lọc theo nhóm, tìm không cần dấu, kho trống', async () => {
+test('Kho: gộp mẫu theo loài và sao, sáu nhóm, lọc theo nhóm, kho trống', async () => {
   const c1 = await napC1();
   const mauVat = (speciesId, star, live = true) => ({ speciesId, star, live, kg: 1.2 });
   const ctx = { c1, game: { storage: { items: { 'RES-101': 4, 'RES-103': 2, 'COM-101': 0 }, specimens: [mauVat('DL-G01', 3), mauVat('DL-G01', 3), mauVat('DL-G01', 0, false)] } } };
   const mo = kho.moHinh(ctx, {});
   assert.equal(mo.rong, null);
-  assert.deepEqual(mo.nhom[0].muc.map((m) => [m.soLuong, m.sao, m.chet]), [['x2', 3, false], ['x1', 0, true]]);
-  assert.equal(mo.nhom[0].muc[0].phu, '2,4 kg');
+  assert.deepEqual(mo.nhom.map((g) => g.ten), ['Vật liệu', 'Mẫu sống', 'Mẫu chết'], 'nhóm trống thì ẩn');
+  assert.deepEqual(mo.nhom.slice(1).flatMap((g) => g.muc).map((m) => [m.soLuong, m.sao, m.chet]), [['x2', 3, false], ['x1', 0, true]]);
+  assert.equal(mo.nhom[1].muc[0].phu, '2,4 kg');
   assert.ok(!mo.nhom.flatMap((g) => g.muc).some((m) => m.khoa === 'COM-101'), 'số 0 thì không hiện');
   assert.ok(!JSON.stringify(mo.nhom.map((g) => g.muc.map((m) => m.ten))).match(/RES-|DL-/));
-  assert.deepEqual(kho.moHinh(ctx, { loc: 'RawMaterial' }).nhom.map((g) => g.ten), ['Phế liệu thô']);
-  assert.deepEqual(kho.moHinh(ctx, { tim: 'quang sat' }).nhom.flatMap((g) => g.muc.map((m) => m.khoa)), ['RES-103']);
-  assert.equal(kho.moHinh(ctx, { tim: 'zzz' }).rong, 'Không có món khớp');
-  assert.equal(kho.moHinh({ c1, game: { storage: { items: {}, specimens: [] } } }, {}).rong, 'Kho trống');
+  assert.deepEqual(kho.moHinh(ctx, { loc: 'vatlieu' }).nhom.map((g) => g.ten), ['Vật liệu']);
+  assert.equal(kho.moHinh({ c1, game: { storage: { items: {}, specimens: [] } } }, {}).rong, 'Kho chưa có gì. Ra ngoài nhặt về.');
 });
 
 test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 giây, tên khu 2 giây', async () => {
@@ -108,6 +107,14 @@ test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm ngoài khung bản 
   // Khung World Map hết ở x 1522, lề phải của màn ở 1862.
   const [, trai, rong] = KIEU.match(/\.ui-hud-man\.ban-do \.ui-hud-duoi-trai\{left:(\d+)px;[^}]*?width:(\d+)px/);
   assert.ok(Number(trai) > 1522 && Number(trai) + Number(rong) <= 1862);
+});
+
+test('HUD: tối đa ba thông báo một lúc, việc gấp đứng trước', async () => {
+  const { mau } = await import('../src/ui/hud.mjs');
+  const mo = mau['Đầy đủ'];
+  assert.deepEqual([mo.canhBao, mo.thieuDash, mo.baoLoi], ['Oxy thấp', true, 'chưa đủ yếu']);
+  assert.deepEqual([mo.haoNhanh, mo.dong, mo.nhat, mo.nhan, mo.khu, mo.moMucTieu], [false, [], [], null, null, false]);
+  assert.ok(mo.binh, 'bình Oxy là phần cố định, không tính vào ba thông báo');
 });
 
 test('Trạm trên tranh: mũi tên chỉ tới khoang có thật, từ khoang nào cũng đi được tới mọi khoang', async () => {

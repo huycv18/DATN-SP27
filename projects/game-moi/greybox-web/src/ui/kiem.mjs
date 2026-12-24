@@ -49,7 +49,7 @@ export function kiemPhanTu(goc) {
   }
   for (const e of tren.querySelectorAll('*')) {
     if (!hienRa(e) || !e.textContent.trim()) continue;
-    if (e.matches('.ui-hud-o, .ui-hud-slot')) continue; // hình ô dụng cụ chủ ý tràn ra ngoài hộp 14 px
+    if (e.matches('.ui-hud-o, .ui-hud-slot, .ui-o-deo, .ui-nguoi-deo')) continue; // hình ô dụng cụ chủ ý tràn ra ngoài hộp 14 px
     const s = getComputedStyle(e);
     const cuonDoc = !!e.dataset.cuon;
     if (e.clientWidth && e.scrollWidth - e.clientWidth > 1) loi.push(`tràn ngang (${e.className || e.tagName}): "${e.textContent.trim().slice(0, 40)}"`);
@@ -58,7 +58,7 @@ export function kiemPhanTu(goc) {
   // Phần tử bị bóp: chữ lòi ra khỏi ô chứa nó.
   for (const d of doan) {
     const o = d.n.parentElement.closest('button, .ui-hang, .ui-the, .ui-panel, .ui-hop, .ui-o-tb');
-    if (!o || coCuon(d.n.parentElement, o)) continue;
+    if (!o || o.matches('.ui-o-deo') || coCuon(d.n.parentElement, o)) continue; // tên dụng cụ ở Cửa khí nằm dưới ô
     const k = o.getBoundingClientRect();
     if (d.c.left < k.left - 1 || d.c.right > k.right + 1 || d.c.top < k.top - 1 || d.c.bottom > k.bottom + 1) loi.push(`chữ lòi khỏi ô: "${d.chu}"`);
   }

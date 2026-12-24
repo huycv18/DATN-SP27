@@ -1,5 +1,5 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
-import { MAU, MAU_CANVAS } from '../ui/mau.mjs';
+import { MAU, MAU_CANVAS, PHONG } from '../ui/mau.mjs';
 import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
 import { anhMan, cacVung } from '../ui/hinh-vat.mjs';
@@ -10,7 +10,7 @@ const RONG = 1920;
 const CAO = 1080;
 const LE_X = 96; // lề an toàn 64 x 36 của khung 1280 x 720, nhân 1,5
 const LE_Y = 54;
-const CHU = (co, dam = 500) => `${dam} ${co}px system-ui, "Segoe UI", sans-serif`;
+const CHU = (co, dam = 500) => `${dam} ${co}px ${PHONG}`;
 
 function chu(g, s, x, y, { co = 22, dam = 500, mau = '#fff', canh = 'left' } = {}) {
   g.font = CHU(co, dam);
@@ -287,7 +287,7 @@ function veBanDo(g, ctx, trang, id, tam) {
       if (id !== 'world_map' || (nen && cacVung().length && !trang.suong.vung?.has(v.ten))) continue; // chưa vào vùng thì chưa có tên
       const t = chuyen(v.x, v.z);
       chu(g, v.ten, t.x, t.y, { co: 24, dam: 700, canh: 'center' });
-      xuongDong(v.chuThich, 25).forEach((d, i) => chu(g, d, t.x, t.y + 23 + i * 22, { co: 20, canh: 'center', mau: MAU.chuPhu }));
+      xuongDong(v.chuThich, 22).forEach((d, i) => chu(g, d, t.x, t.y + 25 + i * 24, { co: 20, canh: 'center', mau: MAU.chuPhu }));
     } else if (v.loai === 'EmberMooring') {
       // Có hình thì dấu nhà ở đúng Station Ember, không thì mỏ neo ở Ember Mooring.
       if (nen && dat(g, 'dau:map-nha', chuyen(ctx.map.spawn?.x ?? 0, ctx.map.spawn?.z ?? 36), id === 'minimap' ? 36 : 48)) continue;

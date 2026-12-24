@@ -2,7 +2,8 @@
 // Đơn, máy, nhiệt, chất thải, thẻ tại chỗ bám theo vật nên vẽ trên canvas: src/render/cang-hud.mjs.
 //   moHinh(ctx, giay, nho) -> mô hình | null   (null: không trong phiên)
 //   capNhatCang(ctx, giay)   gọi mỗi khung hình lúc ở cảng
-import { el, hang, phim } from '../bo.mjs';
+import { el } from '../bo.mjs';
+import { hinhVat } from '../hinh-vat.mjs';
 import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
 
@@ -62,7 +63,7 @@ export function moHinh(ctx, giay = 0, nho = {}) {
     cho: t.queue.length ? `Tàu chờ ngoài: ${t.queue.length}` : null,
     menu: gonMenu(Object.entries(t.menu).map(([key, tong]) => {
       const con1 = tong - (t.sold[key] ?? 0) - (t.reserved[key] ?? 0);
-      return { ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết suất', het: con1 <= 0 };
+      return { ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết', het: con1 <= 0 };
     })),
     goiY: goiY(ctx),
   };
@@ -77,20 +78,18 @@ const chu = (e, v) => {
 export function taoHudCang() {
   const gio = el('div', 'ui-to');
   const ngung = el('div');
-  const goi = el('div', 'ui-hud-the amber');
-  const giua = el('div', 'ui-cang-gio', el('div', 'ui-hud-the', [gio, ngung]));
+  const goi = el('div', 'ui-tam ui-cang-goi');
+  const giua = el('div', 'ui-cang-gio', el('div', 'ui-tam', [gio, ngung]));
 
   const tally = el('div', 'ui-to');
   const cong = el('div', 'ui-dam ui-chu-dat');
   const cho = el('div', 'cho');
-  const phai = el('div', 'ui-hud-the ui-cang-tally', [tally, cong, cho]);
+  const phai = el('div', 'ui-tam ui-cang-tally', [tally, cong, cho]);
 
   const ds = el('div', 'ds');
-  const menu = el('div', 'ui-hud-the ui-cang-menu', [el('div', 'ui-phu', 'Còn nhận đơn'), ds]);
+  const menu = el('div', 'ui-tam ui-cang-menu', ds);
 
-  const phimDung = el('div', 'ui-cang-phim', [phim('W A S D'), ' Đi   ', phim('E'), ' Lấy, đặt, giao, giữ để làm   ', phim('Esc'), ' Tạm dừng']);
-  const duoi = el('div', 'ui-cang-duoi', [goi, el('div', 'ui-hud-the', phimDung)]);
-  const goc = el('div', 'ui-hud-man', [menu, giua, phai, duoi]);
+  const goc = el('div', 'ui-hud-man', [menu, giua, phai, goi]);
   let menuCu = '';
 
   goc.capNhat = (mo) => {
@@ -107,8 +106,9 @@ export function taoHudCang() {
     if (s === menuCu) return;
     menuCu = s;
     ds.replaceChildren(...mo.menu.map((m) => {
-      const h = hang({ nhan: m.ten, giaTri: m.con });
-      h.classList.toggle('het', !!m.het);
+      const sao = /(\d★|✕ chết)$/.exec(m.ten)?.[0];
+      const h = el('div', `mon${m.het ? ' het' : ''}`, [hinhVat(m.ten) ?? el('span', null, m.ten), sao && el('small', null, sao), el('b', null, m.con)]);
+      h.setAttribute('aria-label', `${m.ten}, ${m.con}`);
       return h;
     }));
   };

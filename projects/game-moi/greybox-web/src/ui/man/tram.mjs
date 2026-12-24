@@ -26,7 +26,7 @@ export function tranhTram(daSua = []) {
 }
 
 export function dung(mo, lam = {}) {
-  const tranh = tranhTram(mo.o.filter((p) => !p.dau).map((p) => p.id));
+  const tranh = tranhTram(mo.daSua ?? mo.o.filter((p) => !p.dau).map((p) => p.id));
   const phong = mo.o.filter((p) => p.bam && vungKhoang(p.id));
   if (!tranh || !phong.length) return luoiThe(mo, lam);
   const e = el('div', 'ui-tram', [
@@ -36,7 +36,7 @@ export function dung(mo, lam = {}) {
       return p.mucTieu ? laFocus(b) : b;
     }),
     el('header', 'ui-dau', [
-      el('h1', null, 'Station Ember'), el('div', 'ui-phu', mo.pha),
+      el('div', 'ten', [el('h1', null, 'Station Ember'), el('div', 'ui-phu', mo.pha)]),
       el('div', 'ui-phai', [
         el('div', 'ui-dam', `${mo.tally} Tally`),
         nut({ chu: 'Sổ tay', phim: 'J', lam: lam.soTay }),

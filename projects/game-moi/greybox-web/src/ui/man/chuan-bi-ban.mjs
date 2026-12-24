@@ -3,7 +3,6 @@
 //   ui = { menu: { key: số suất }, hoiMo, loi } do chỗ gọi giữ. menuDau(ctx) là menu lúc mới vào màn.
 import { el, man, panel, nut, hang, chinhSo, trong, xacNhan } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
-import { chanNut } from './chung.mjs';
 import * as game from '../../game/index.mjs';
 import { products, planMenu, price, productName, parseKey, stageOf } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
@@ -30,7 +29,7 @@ export function moHinh(ctx, ui = {}) {
     let h = ho.find((o) => o.id === s.productId);
     if (!h) ho.push(h = { id: s.productId, ten: productName(ctx, s.productId), hang: [] });
     h.hang.push({
-      key: s.key, ten: phamCap(s.star), gia: `${s.price} Tally, làm được ${s.max}`,
+      key: s.key, ten: phamCap(s.star), gia: `${s.price} Tally, tối đa ${s.max}`,
       chon: (ui.menu?.[s.key] ?? 0) > 0, khoa: day && !coLoai.has(s.productId) && !(ui.menu?.[s.key] > 0),
     });
   }
@@ -89,49 +88,43 @@ export const thaoTac = ({ ctx, ui, doi, lam }) => ({
 });
 
 export function dung(mo, lam = {}) {
+  const mon = (m) => el('div', 'ui-mon', [
+    hinhVat(m.ten, 'ui-icon-to'),
+    el('div', 'giua', [
+      el('div', 'ten', [m.ten, m.cap !== 'Thường' && el('small', null, m.cap)]),
+      m.coDinh ? el('div', null, 'Số lượng 1') : el('div', 'nut-mon', [
+        chinhSo({ giaTri: m.n, min: 1, max: m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` }),
+        nut({ chu: `Hết ${m.max}`, khoa: `het:${m.key}`, lam: () => lam.datSuat?.(m.key, m.max) }),
+        nut({ chu: 'Bỏ', khoa: `bo:${m.key}`, lam: () => lam.boMon?.(m.key) }),
+      ]),
+    ]),
+  ]);
   const khung = man({
-    ten: 'Chuẩn bị phiên bán',
+    ten: 'Chuẩn bị bán',
     phu: mo.phienDai,
+    phai: nut({ chu: 'Quay lại', phim: 'Esc', lui: true, lam: lam.dongMenu }),
     than: [
       panel({
-        ten: 'Sản phẩm', khoa: 'san-pham',
-        con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : mo.ho.map((h) => [
-          el('div', 'ui-muc ui-kem-icon', [hinhVat(h.ten), h.ten]),
-          h.hang.map((s) => hang({ nhan: s.ten, giaTri: s.gia, chon: s.chon, khoa: `sp:${s.key}`, lam: s.khoa ? undefined : () => lam.themMon?.(s.key) })),
-        ]),
+        ten: 'Làm được', khoa: 'san-pham', rong: 542,
+        con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : mo.ho.flatMap((h) => h.hang.map((s) => hang({
+          nhan: h.ten, phu: [s.ten !== 'Thường' && s.ten, s.gia.split(', ')[1]].filter(Boolean).join(', '), giaTri: s.gia.split(', ')[0], chon: s.chon, khoa: `sp:${s.key}`, lam: s.khoa ? undefined : () => lam.themMon?.(s.key),
+        }))),
       }),
       panel({
-        ten: mo.menuTen, khoa: 'menu',
-        con: [
-          mo.day && el('div', 'ui-phu', mo.day),
-          !mo.menu.length && trong('Chọn một sản phẩm bên trái'),
-          mo.menu.map((m) => el('div', 'ui-mon', [
-            el('div', 'ten ui-kem-icon', [hinhVat(m.ten), m.ten, ' ', m.cap === 'Thường' ? null : m.cap]),
-            m.coDinh ? el('div', null, 'Số lượng 1') : el('div', 'nut-mon', [
-              chinhSo({ giaTri: m.n, min: 1, max: m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` }),
-              nut({ chu: `Lấy cả ${m.max}`, khoa: `het:${m.key}`, lam: () => lam.datSuat?.(m.key, m.max) }),
-              nut({ chu: 'Bỏ', khoa: `bo:${m.key}`, lam: () => lam.boMon?.(m.key) }),
-            ]),
-          ])),
-        ],
+        ten: mo.menuTen, khoa: 'menu', phu: mo.day,
+        con: [mo.menu.map(mon), Array.from({ length: Math.max(0, 4 - mo.menu.length) }, () => el('div', 'ui-mon trong', 'Ô trống'))],
       }),
       panel({
-        ten: 'Sẽ nạp', khoa: 'nap', rong: 460,
+        ten: 'Sẽ nạp', khoa: 'nap', rong: 418, trang: true,
         con: [
-          el('p', 'ui-dam ui-chu-nguy', '▲ Nguyên liệu nạp mà không dùng sẽ mất'),
-          mo.suatMoi && el('p', null, mo.suatMoi),
-          mo.coSan && el('p', null, mo.coSan),
+          el('div', 'ui-dai-canh', [el('i', 'dau canh'), 'Nguyên liệu nạp mà không dùng sẽ mất']),
           mo.nap.map((n) => hang({ nhan: n.ten, giaTri: n.so })),
           mo.thieu.map((n) => hang({ nhan: n.ten, giaTri: n.so, muc: 'thieu' })),
-          mo.doanhThu && el('p', null, mo.doanhThu),
-          mo.loi && el('p', null, mo.loi),
+          [mo.suatMoi, mo.coSan, mo.doanhThu, mo.loi].map((c) => c && el('p', 'ui-phu', c)),
         ],
       }),
     ],
-    chan: chanNut([{ phim: 'Mũi tên', chu: 'Chọn' }, { phim: 'Enter', chu: 'Thêm vào Menu' }, { phim: 'Esc', chu: 'Quay lại' }], [
-      nut({ chu: 'Quay lại', lui: true, lam: lam.dongMenu }),
-      nut({ chu: 'Mở bán', khoa: 'hoi-mo', chinh: true, tat: !!mo.lyDo, lyDo: mo.lyDo, lam: lam.hoiMoBan }),
-    ]),
+    chan: nut({ chu: 'Mở bán', khoa: 'hoi-mo', chinh: true, tat: !!mo.lyDo, lyDo: mo.lyDo, lam: lam.hoiMoBan }),
   });
   if (!mo.hoi) return khung;
   return el('div', null, [khung, xacNhan({ ten: 'Mở bán?', heQua: mo.hoi, dongY: { chu: 'Mở bán', lam: lam.moBan }, quayLai: { lam: lam.thoiMoBan } })]);
@@ -140,11 +133,11 @@ export function dung(mo, lam = {}) {
 const GOC = {
   huongDan: null, rong: null, day: null, coSan: null, thieu: [], loi: null, hoi: null, phienDai: 'Phiên dài 300 giây',
   ho: [
-    { id: 'a', ten: 'Hàng phế liệu', hang: [{ key: 'a', ten: 'Thường', gia: '35 Tally, làm được 25', chon: true, khoa: false }] },
+    { id: 'a', ten: 'Hàng phế liệu', hang: [{ key: 'a', ten: 'Thường', gia: '35 Tally, tối đa 25', chon: true, khoa: false }] },
     { id: 'b', ten: 'Hàng Driftmoth', hang: [
-      { key: 'b:0', ten: '✕ Chết', gia: '20 Tally, làm được 3', chon: false, khoa: false },
-      { key: 'b:2', ten: '★★☆', gia: '40 Tally, làm được 2', chon: true, khoa: false }] },
-    { id: 'c', ten: 'Hàng nước tinh khiết', hang: [{ key: 'c', ten: 'Thường', gia: '50 Tally, làm được 12', chon: false, khoa: false }] },
+      { key: 'b:0', ten: '✕ Chết', gia: '20 Tally, tối đa 3', chon: false, khoa: false },
+      { key: 'b:2', ten: '★★☆', gia: '40 Tally, tối đa 2', chon: true, khoa: false }] },
+    { id: 'c', ten: 'Hàng nước tinh khiết', hang: [{ key: 'c', ten: 'Thường', gia: '50 Tally, tối đa 12', chon: false, khoa: false }] },
   ],
   menuTen: 'Menu 2/4 loại',
   menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 8, max: 25 }, { key: 'b:2', ten: 'Hàng Driftmoth', cap: '★★☆', n: 2, max: 2 }],
@@ -157,7 +150,7 @@ export const mau = {
   'Hỏi mở bán': { ...GOC, hoi: 'Nạp 10 suất vào máy. Phần không dùng mất' },
   'Menu đầy, thiếu nguyên liệu': {
     ...GOC, menuTen: 'Menu 4/4 loại', day: 'Menu đầy: bỏ bớt một loại để thêm loại khác',
-    ho: [...GOC.ho, { id: 'd', ten: 'Hàng quặng', hang: [{ key: 'd', ten: 'Thường', gia: '45 Tally, làm được 40', chon: false, khoa: true }] }],
+    ho: [...GOC.ho, { id: 'd', ten: 'Hàng quặng', hang: [{ key: 'd', ten: 'Thường', gia: '45 Tally, tối đa 40', chon: false, khoa: true }] }],
     menu: [...GOC.menu, { key: 'c', ten: 'Hàng nước tinh khiết', cap: 'Thường', n: 12, max: 12 }, { key: 'e', ten: 'Hàng đồ Trái Đất', cap: 'Thường', n: 20, max: 20 }],
     suatMoi: null, nap: [], thieu: [{ ten: 'Quặng sắt thiên thạch', so: 'thiếu 38' }], lyDo: 'Thiếu nguyên liệu',
   },

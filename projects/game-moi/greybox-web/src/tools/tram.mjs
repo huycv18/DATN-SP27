@@ -65,12 +65,20 @@ function moMoDau(ctx, ui, viec) {
 
 // ---- UI-10 ----
 // Khoang vẽ bằng tranh đã sửa. Bốn chỗ có sẵn thì luôn chạy.
-const khoangDaSua = (ctx) => O_TRAM.filter((id) => !KHOANG[id] || ctx.game.rooms[id]);
+// Buồng ngủ đông chỉ dùng tranh hai buồng mở khi đã cứu cả Ingrid lẫn Linh (Art 2026-12-24).
+const khoangDaSua = (ctx) => O_TRAM.filter((id) => (id === 'ngu' ? ctx.game.milestones['C1.4'] && ctx.game.milestones['C1.6'] : !KHOANG[id] || ctx.game.rooms[id]));
 const O_TRAM = ['KH06', 'ngu', 'KH07', 'kho', 'giua', 'KH05', 'KH04', 'cuakhi', 'ENG1'];
 const TEN_O = { ngu: 'Buồng ngủ đông', kho: 'Kho', cuakhi: 'Cửa khí', giua: 'Trung tâm kết nối', ENG1: 'Động cơ chính' };
 const GHI_O = { ngu: 'Sang ngày mới', kho: 'Kho chung', cuakhi: 'Ra ngoài bãi vỡ' };
 
-// Phòng cần tới theo dòng nhiệm vụ hiện tại.
+// Chỗ cần tới ngay: khoang đang nhắm sửa mà chưa đủ vật liệu thì phải ra ngoài nhặt đã (hết giờ ra ngoài thì đi ngủ).
+export function choCanToi(ctx) {
+  const dich = phongMucTieu(ctx);
+  if (!KHOANG[dich] || ctx.game.rooms[dich] || game.kiemSua(ctx, dich).ok) return dich;
+  return game.kiemXuatPhat(ctx).ok ? 'cuakhi' : 'ngu';
+}
+
+// Phòng theo dòng nhiệm vụ hiện tại.
 export function phongMucTieu(ctx) {
   const g = ctx.game;
   const m = g.milestones;
@@ -91,9 +99,10 @@ export function phongMucTieu(ctx) {
 function moTram(ctx) {
   const g = ctx.game;
   const dich = phongMucTieu(ctx);
+  const toi = choCanToi(ctx);
   const o = O_TRAM.map((id) => {
     const k = KHOANG[id];
-    const goc = { id, ten: TEN_O[id] ?? k.ten, mucTieu: id === dich, bam: id !== 'giua' };
+    const goc = { id, ten: TEN_O[id] ?? k.ten, mucTieu: id === toi, bam: id !== 'giua' };
     if (id === 'giua') return { ...goc, trangThai: '', ghiChu: null };
     if (!k) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: GHI_O[id] };
     if (g.rooms[id]) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: id === 'KH07' ? `Hạng cảng ${game.hangTu(g.rp)} (${g.rp} RP)` : k.moKhiXong };
@@ -103,7 +112,7 @@ function moTram(ctx) {
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = KHOANG[dich] && !g.rooms[dich] ? dongVatLieu(ctx, game.kiemSua(ctx, dich).inputs) : [];
   const pha = `Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`;
-  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, nhiemVu: game.nhiemVu(ctx), baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
+  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: game.nhiemVu(ctx), baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
 }
 
 // ---- UI-11 ----
@@ -148,12 +157,12 @@ function moXuong(ctx, ui) {
     return {
       the: 'nang', hoi: null,
       ds: ds.map(({ u, k }) => ({
-        id: u.UpgradeLevelID, ten: tenNang(u), chon: u === dang.u,
+        id: u.UpgradeLevelID, ten: tenNang(u), chon: u === dang.u, xong: !!k.xong,
         trangThai: k.xong ? 'Tối đa' : k.ok ? 'Đủ' : k.lyDo === 'Thiếu vật liệu' || k.lyDo.startsWith('Cần ') ? 'Thiếu' : 'Chưa có',
         muc: k.xong || k.ok ? 'dat' : 'thieu',
       })),
       chiTiet: {
-        id: dang.u.UpgradeLevelID, ten: tenNang(dang.u), hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
+        id: dang.u.UpgradeLevelID, ten: tenNang(dang.u), xong: !!dang.k.xong, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
         tally: dang.u.PriceAmount, coTally: g.tally, ok: dang.k.ok, lyDo: dang.k.ok ? null : dang.k.xong ? 'Tối đa' : lyDoMan(dang.k.lyDo),
       },
     };
@@ -164,7 +173,7 @@ function moXuong(ctx, ui) {
     const coBan = g.equipment[c.OutputID];
     const k = game.kiemChe(ctx, c.RecipeID);
     const trangThai = coBan ? 'Đã có' : k.ok ? 'Đủ' : game.kiemChe(ctx, c.RecipeID, 1, { cheThieu: true }).ok ? 'Đủ nếu tinh chế' : lyDoMan(k.lyDo) === 'Không đủ vật liệu' ? 'Thiếu' : k.lyDo;
-    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), trangThai, muc: coBan || k.ok ? 'dat' : 'thieu', chon: c === r };
+    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), khoa: !coBan && !k.ok && /thiết kế/.test(k.lyDo ?? ''), trangThai, muc: coBan || k.ok ? 'dat' : 'thieu', chon: c === r };
   });
   if (!r) return { the: 'che', hoi: null, ds: dong, chiTiet: null };
   const max = cheToiDa(ctx, r.RecipeID);
@@ -344,13 +353,11 @@ export const moBanDo = (ctx) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))
 
 function moHetChuong(ctx) {
   const g = ctx.game;
+  const { soHong = 0, soPhien = 0 } = g.flags;
   return {
-    dong: [
-      'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
-      `Ngày ${g.day}, ${g.tripIndex} chuyến ra ngoài (${g.flags.soHong ?? 0} lần thất bại), ${g.flags.soPhien ?? 0} phiên giao thương`,
-      `Ví còn ${g.tally} Tally. Hạng cảng cao nhất ${g.hangCaoNhat}`,
-      ...KET,
-    ],
+    mo: 'Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc',
+    so: [[String(g.day), 'ngày'], [String(g.tripIndex), `chuyến ra ngoài${soHong ? `, ${soHong} lần thất bại` : ''}`], [String(soPhien), `phiên giao thương, hạng ${g.hangCaoNhat}`]],
+    dong: KET,
   };
 }
 
@@ -425,7 +432,6 @@ export function hanhDong(ctx, ui, viec) {
     xuatPhat: () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; }),
     // Kho
     datLoc: (loc) => doi({ khoUi: { ...ui.khoUi, loc, chon: null } }),
-    datTim: (tim) => doi({ khoUi: { ...ui.khoUi, tim } }),
     chonKho: (chon) => doi({ khoUi: { ...ui.khoUi, chon } }),
     // Xưởng
     theXuong: (the) => xuong({ the, hoi: false }),
@@ -491,7 +497,7 @@ export function hanhDong(ctx, ui, viec) {
 // Tên thao tác trong hàm dung của từng màn khác với tên chung ở trên thì đổi ở đây.
 export function lamCho(man, tat) {
   if (man === manCargo) return tat.cargo();
-  if (man === manKho) return { dong: tat.dong, datLoc: tat.datLoc, datTim: tat.datTim, chon: tat.chonKho };
+  if (man === manKho) return { dong: tat.dong, datLoc: tat.datLoc, chon: tat.chonKho };
   if (man === manXuong) return { ...tat, the: tat.theXuong, chon: tat.chonCongThuc };
   if (man === manShop) return { ...tat, chon: tat.chonHang };
   if (man === manTamDung) return { ...tat, tiepTuc: tat.tiepTucChoi };

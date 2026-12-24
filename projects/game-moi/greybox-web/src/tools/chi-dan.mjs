@@ -58,9 +58,9 @@ export const BUOC = [
   // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
   { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
   { id: 'tut.t30', khi: man('tinhday'), xong: (s) => s.man !== 'tinhday' && s.g.where === 'station' && s.lucBuoc['tut.t30'] > 0 },
-  { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && s.g.tripIndex > 0 && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
+  { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04, xong: (s) => s.man === 'bando' },
-  { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0, xong: (s) => s.g.tripIndex > 0 },
+  { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0 && !duSua(s), xong: (s) => s.g.tripIndex > 0 },
   { id: 'tut.t21', khi: man('menu'), xong: (s) => s.g.where === 'port' },
   { id: 'tut.t22', giay: GIAY_DOC, khi: (s) => s.g.where === 'port' && !s.man && (s.ctx.trade?.docks ?? []).some((d) => d.ship?.state === 'waiting') },
   { id: 'tut.t26', khi: man('baocao'), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },

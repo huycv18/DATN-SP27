@@ -1,5 +1,8 @@
 {
   "them": [
+    "Bố cục mới cho Kho, Xưởng, Shop, cửa khí, sổ tay, sửa khoang, buổi tối, chuẩn bị bán, báo cáo, kết chương và màn mở đầu",
+    "Cửa khí: thấy nhân vật mặc bộ đồ, bốn ô dụng cụ quanh người. Buổi tối: ba thẻ tranh để chọn. Sửa động cơ: ba cột việc, chỉ rõ còn thiếu gì",
+    "Mũi tên mục tiêu ở trạm chỉ về cửa khí khi còn thiếu vật liệu, đủ rồi mới chỉ vào khoang cần sửa",
     "Demo đợt 4: có chỉ dẫn từng bước cho người mới ở đáy màn, làm được rồi thì không nhắc lại. Tắt được trong Cài đặt",
     "Màn mở đầu có bảng phím. Chuyến đầu luôn là một map chọn sẵn, đủ quặng, hòm và Driftmoth gần trạm",
     "Giao diện mới: khung trắng ngà và navy có đường may, nút cam, cột Oxy và ô dụng cụ theo bộ hình của Art, áp cho mọi màn",
@@ -41,7 +44,7 @@
     "HUD mới lúc bay"
   ],
   "chuaXong": [
-    "Màn trạm, cảng và menu còn là giao diện tạm",
+    "Cảng còn là phòng chữ nhật, sẽ đổi sang hình thoi",
     "Driftlife và khách ở cảng còn là hình khối",
     "Số liệu chương 1 còn là số thử"
   ]

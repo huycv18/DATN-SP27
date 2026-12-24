@@ -34,7 +34,7 @@ export const PHIM = { skip: 'Esc', notebook: 'J', move: 'W A S D', brake: 'Space
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',
   chan: 'Cần bàn phím và chuột.',
-  phim: [['W A S D', 'Bay'], ['Chuột', 'Ngắm, giữ chuột trái để dùng đồ'], ['E', 'Nhặt, mở, về trạm'], ['Shift, Space', 'Lướt nhanh, phanh'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
+  phim: [['W A S D', 'Bay'], ['Chuột trái', 'Dùng đồ đang cầm'], ['E', 'Nhặt, mở, về trạm'], ['Shift, Space', 'Lướt nhanh, phanh'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
 };
 export const THUA = { chon: 'Chọn 1 món giữ, còn lại mất', ve: 'Không sao, chuyến sau đi tiếp.' }; // tut.t53, demo.fail
 export const KET = ['Hết bản chơi thử. Cảm ơn bạn đã chơi!', 'Bạn bí ở đâu? Thích đoạn nào?', 'Kể cho người gửi link này nghe nhé.'];
