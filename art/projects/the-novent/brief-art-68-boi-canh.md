@@ -14,6 +14,7 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 
 - Việt cao 1 u đứng trong mọi tranh, hình xiên `map-ngoai/gen/nguoi-xien-v2.png` (ngoài trời), `nguoi_tram` (trong Ember).
 - Góc nhìn, sàn, vách, vật cản, vật nhặt và máy có chức năng giữ nguyên vị trí. Chỉ thêm đồ.
+- **Tiêu chí số một cho phòng**, Lead 2026-12-25: "Bố cảnh là khi đi vào căn phòng là biết được chức năng căn phòng đó là gì". Mỗi phòng một vật chính to nhất, sáng nhất, thấy ngay từ cửa, quanh nó là đồ đi kèm đúng việc đó. Bảng vật chính từng phòng ở đề bài gốc, mục "Nhìn vào phòng là biết phòng để làm gì". Đồ không liên quan tới việc của phòng thì bỏ. Kể chuyện đứng sau tiêu chí này.
 - **Chọn món theo câu chuyện của nơi đó** ở bảng "Mỗi nơi một câu chuyện", không rải đồ chung chung. Mỗi khung: một hình lớn, ba vật vừa, tám chi tiết nhỏ trở lên, dồn thành cụm, có chỗ nghỉ mắt.
 - Được sinh ảnh bằng GPT, tối đa 4 lượt mỗi tranh. Ảnh mẫu đưa vào chỉ lấy hình đã duyệt trong `art/C/16-concept-art-v2/`. Prompt không ghi tên game, tên người, tên họa sĩ. Sinh ra lệch nét hoặc lệch góc thì chỉ lấy từng món rồi ghép bằng code lên nền thật.
 - Station Ember: tranh gốc 83 px mỗi u, game phóng lên 95. Món mới và phần sàn vẽ thêm làm ở 166 px mỗi u trở lên để phóng không mờ. Khung gửi duyệt cắt đúng 95 px mỗi u (GDM 2026-12-25).
@@ -24,7 +25,7 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 1. Thu về 480 px, chuyển xám: người thấy trước, vật nhặt thứ hai, bối cảnh sau cùng.
 2. Đặt cạnh ba hòm SLV-104, 111, 112: không món nào nhìn nhầm thành hòm nhặt được.
 3. Không món nào nằm trên đường bay, đường kéo buồng, lối cửa, trước đồ dùng cần bấm E. Món có va chạm chỉ đứng sát vách.
-4. Không vách nào trơn quá 4 u.
+4. Không vách nào trơn quá 4 u. Che tên phòng, nhìn 2 giây gọi được phòng để làm gì.
 5. Đặt cạnh tranh đã duyệt cùng nơi: cùng nét, cùng màu.
 
 Gửi Art Lead: tranh khung, bản xám 480 px, và danh sách món kèm cỡ theo u, lớp (`Sàn`, `L1 Đồ`, `L0`, `L2`, `L3`, `L4`, `Ánh sáng`), có va chạm không, món nào dùng lại được ở nơi khác.
