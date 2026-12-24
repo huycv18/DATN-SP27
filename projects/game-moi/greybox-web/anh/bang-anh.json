@@ -3077,359 +3077,6 @@
    },
    "state": "noi"
   },
-  "C1|L1|000|PH-C1_nam": {
-   "type": "room",
-   "file": "canh/C1/9034606db43d.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    43.74,
-    477
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 1,
-   "foot": [
-    [
-     -0.5,
-     -0.5
-    ],
-    [
-     8.5,
-     -0.5
-    ],
-    [
-     8.5,
-     0
-    ],
-    [
-     -0.5,
-     0
-    ]
-   ],
-   "h": 0.55
-  },
-  "C1|L1|001|PH-C1_tay-nam": {
-   "type": "room",
-   "file": "canh/C1/eb17b1b37ebc.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    291.74,
-    216
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 2,
-   "foot": [
-    [
-     -0.5,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     3.3
-    ],
-    [
-     -0.5,
-     3.3
-    ]
-   ],
-   "h": 0.55
-  },
-  "C1|L1|002|PH-C1_tru-nam": {
-   "type": "room",
-   "file": "canh/C1/a89517d3baf2.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    379.74,
-    332
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 3,
-   "foot": [
-    [
-     -0.8,
-     3.3
-    ],
-    [
-     0.15,
-     3.3
-    ],
-    [
-     0.15,
-     4
-    ],
-    [
-     -0.8,
-     4
-    ]
-   ],
-   "h": 1.5
-  },
-  "C1|L1|003|PH-C1_tru-bac": {
-   "type": "room",
-   "file": "canh/C1/3b6b605838b7.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    733.74,
-    650
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 4,
-   "foot": [
-    [
-     -0.8,
-     8
-    ],
-    [
-     0.15,
-     8
-    ],
-    [
-     0.15,
-     8.7
-    ],
-    [
-     -0.8,
-     8.7
-    ]
-   ],
-   "h": 2.3
-  },
-  "C1|L1|004|PH-C1_dong-nam": {
-   "type": "room",
-   "file": "canh/C1/13500158c05d.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -278.26,
-    872
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 5,
-   "foot": [
-    [
-     8,
-     0
-    ],
-    [
-     8.5,
-     0
-    ],
-    [
-     8.5,
-     4
-    ],
-    [
-     8,
-     4
-    ]
-   ],
-   "h": 2.4,
-   "show": "own",
-   "shared": "C2"
-  },
-  "C1|L1|005|PH-C1_tay-bac": {
-   "type": "room",
-   "file": "canh/C1/8d328734bae4.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    963.74,
-    694
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 6,
-   "foot": [
-    [
-     -0.5,
-     8.7
-    ],
-    [
-     0,
-     8.7
-    ],
-    [
-     0,
-     12
-    ],
-    [
-     -0.5,
-     12
-    ]
-   ],
-   "h": 0.55
-  },
-  "C1|L1|006|PH-C1_ngang-cua": {
-   "type": "room",
-   "file": "canh/C1/c6bb9fbd9a28.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    31.74,
-    1095
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 7,
-   "foot": [
-    [
-     8,
-     4
-    ],
-    [
-     8.5,
-     4
-    ],
-    [
-     8.5,
-     8
-    ],
-    [
-     8,
-     8
-    ]
-   ],
-   "h": 2.4,
-   "show": "own",
-   "shared": "C2"
-  },
-  "C1|L1|007|PH-C1_tu-do": {
-   "type": "room",
-   "file": "canh/C1/ba272eb4fd83.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    828.74,
-    1013
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 8,
-   "foot": [
-    [
-     1.18,
-     11.22
-    ],
-    [
-     4.44,
-     11.22
-    ],
-    [
-     4.44,
-     11.96
-    ],
-    [
-     1.18,
-     11.96
-    ]
-   ],
-   "h": 1.6
-  },
-  "C1|L1|008|PH-C1_dong-bac": {
-   "type": "room",
-   "file": "canh/C1/cabbf78a5bd8.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    312.74,
-    1301
-   ],
-   "room": "C1",
-   "lop": "L1",
-   "mon": 9,
-   "foot": [
-    [
-     8,
-     8
-    ],
-    [
-     8.5,
-     8
-    ],
-    [
-     8.5,
-     12.5
-    ],
-    [
-     8,
-     12.5
-    ]
-   ],
-   "h": 2.4,
-   "show": "own",
-   "shared": "C2"
-  },
-  "C1|san|009|PH-C1_nen": {
-   "type": "room",
-   "file": "canh/C1/03f3422274cf.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    999.74,
-    1324
-   ],
-   "room": "C1",
-   "lop": "san",
-   "mon": 10
-  },
-  "C1|san|010|PH-C1_canh-cua-troi": {
-   "type": "room",
-   "file": "canh/C1/53db6ae37812.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    872.74,
-    400
-   ],
-   "room": "C1",
-   "lop": "san",
-   "mon": 11
-  },
   "C2|L1|000|PH-C2_nam": {
    "type": "room",
    "file": "canh/C2/7d085d90ea05.webp",
@@ -13956,9 +13603,984 @@
    "room": "BEN-EMBER",
    "lop": "san",
    "mon": 69
+  },
+  "C1|sang|000|Đèn chân vách và nắng ngoài cửa": {
+   "type": "room",
+   "file": "canh/C1/e34f8321de4d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    994.74,
+    1245
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 1
+  },
+  "C1|sang|001|Đèn và màn tủ mặc đồ": {
+   "type": "room",
+   "file": "canh/C1/69effd9aadb9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    906.74,
+    928
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 2
+  },
+  "C1|sang|002|Đèn và màn trạm kiểm đồ": {
+   "type": "room",
+   "file": "canh/C1/ebb3f614ea62.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    619.74,
+    1148
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 3
+  },
+  "C1|sang|003|Đèn và màn máy áp suất": {
+   "type": "room",
+   "file": "canh/C1/3924459e183b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    334.74,
+    1177
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 4
+  },
+  "C1|sang|004|Đèn và màn ngang-cua": {
+   "type": "room",
+   "file": "canh/C1/2eab1e20fb9e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    78.74,
+    983
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 5
+  },
+  "C1|sang|005|Đèn và màn bảng van": {
+   "type": "room",
+   "file": "canh/C1/3ca9d1250665.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -331.26,
+    734
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 6
+  },
+  "C1|sang|006|Đèn và màn bơm hút khí": {
+   "type": "room",
+   "file": "canh/C1/dcbbf9d5b8c0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -133.26,
+    449
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 7
+  },
+  "C1|sang|007|Đèn và màn tủ điện vách tây": {
+   "type": "room",
+   "file": "canh/C1/1ffac79bab70.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    209.74,
+    209
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 8
+  },
+  "C1|sang|008|Đèn và màn bình khí góc nam": {
+   "type": "room",
+   "file": "canh/C1/d810d7910921.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -26.26,
+    178
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 9
+  },
+  "C1|sang|009|Đèn và màn tru-bac": {
+   "type": "room",
+   "file": "canh/C1/9e46a3f97e34.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    685.74,
+    573
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 10
+  },
+  "C1|sang|010|Đèn và màn tru-nam": {
+   "type": "room",
+   "file": "canh/C1/eeaf720273c2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    355.74,
+    351
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "mon": 11
+  },
+  "C1|sang|011|Tia điện (chớp 2)": {
+   "type": "room",
+   "file": "canh/C1/48959399a99b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    88.74,
+    190
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "chop": 2,
+   "mon": 12
+  },
+  "C1|sang|012|Đèn cứu hộ (chớp 3)": {
+   "type": "room",
+   "file": "canh/C1/4b2e48a83034.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    96.74,
+    1186
+   ],
+   "room": "C1",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 13
+  },
+  "C1|L1|013|PH-C1_nam": {
+   "type": "room",
+   "file": "canh/C1/7ebc81622b63.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    45.74,
+    474
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 14,
+   "foot": [
+    [
+     -0.5,
+     -0.5
+    ],
+    [
+     8.5,
+     -0.5
+    ],
+    [
+     8.5,
+     0
+    ],
+    [
+     -0.5,
+     0
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|014|PH-C1_tay-nam": {
+   "type": "room",
+   "file": "canh/C1/eedd0ba9bb5c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    287.74,
+    212
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 15,
+   "foot": [
+    [
+     -0.46,
+     0.02
+    ],
+    [
+     0.04,
+     0.02
+    ],
+    [
+     0.04,
+     3.32
+    ],
+    [
+     -0.46,
+     3.32
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|015|PH-C1_tru-nam": {
+   "type": "room",
+   "file": "canh/C1/ccb47a935693.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    376.74,
+    361
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 16,
+   "foot": [
+    [
+     -0.8,
+     3.3
+    ],
+    [
+     0.15,
+     3.3
+    ],
+    [
+     0.15,
+     4
+    ],
+    [
+     -0.8,
+     4
+    ]
+   ],
+   "h": 1.5
+  },
+  "C1|L1|016|PH-C1_tay-bac": {
+   "type": "room",
+   "file": "canh/C1/7d686739e53c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    962.74,
+    694
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 17,
+   "foot": [
+    [
+     -0.5,
+     8.7
+    ],
+    [
+     0,
+     8.7
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     -0.5,
+     12
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|017|PH-C1_tru-bac": {
+   "type": "room",
+   "file": "canh/C1/83f77f3c1d51.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    734.74,
+    646
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 18,
+   "foot": [
+    [
+     -0.84,
+     7.97
+    ],
+    [
+     0.11,
+     7.97
+    ],
+    [
+     0.11,
+     8.67
+    ],
+    [
+     -0.84,
+     8.67
+    ]
+   ],
+   "h": 2.3
+  },
+  "C1|L1|018|Bình khí góc nam [1,95x1,35 cao 1]": {
+   "type": "room",
+   "file": "canh/C1/e97234475853.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    97.74,
+    251
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 19,
+   "foot": [
+    [
+     0.36,
+     0.29
+    ],
+    [
+     2.31,
+     0.29
+    ],
+    [
+     2.31,
+     1.64
+    ],
+    [
+     0.36,
+     1.64
+    ]
+   ],
+   "h": 1
+  },
+  "C1|san|019|Bình khí góc nam [1,95x1,35 cao 1]": {
+   "type": "room",
+   "file": "canh/C1/0422d42b0947.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    144.74,
+    225
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 19
+  },
+  "C1|L1|020|Tủ điện vách tây [0,85x1,95 cao 0,8]": {
+   "type": "room",
+   "file": "canh/C1/47d51ba12138.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    250.74,
+    286
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 20,
+   "foot": [
+    [
+     0.28,
+     1.61
+    ],
+    [
+     1.13,
+     1.61
+    ],
+    [
+     1.13,
+     3.56
+    ],
+    [
+     0.28,
+     3.56
+    ]
+   ],
+   "h": 0.8
+  },
+  "C1|san|021|Tủ điện vách tây [0,85x1,95 cao 0,8]": {
+   "type": "room",
+   "file": "canh/C1/295703098311.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    299.74,
+    272
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 20
+  },
+  "C1|L1|022|Bơm hút khí [5,30x1,00 cao 0,9]": {
+   "type": "room",
+   "file": "canh/C1/7d35d3b41e77.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -108.26,
+    497
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 21,
+   "foot": [
+    [
+     2.63,
+     0.21
+    ],
+    [
+     7.93,
+     0.21
+    ],
+    [
+     7.93,
+     1.21
+    ],
+    [
+     2.63,
+     1.21
+    ]
+   ],
+   "h": 0.9
+  },
+  "C1|san|023|Bơm hút khí [5,30x1,00 cao 0,9]": {
+   "type": "room",
+   "file": "canh/C1/1a150f00797d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -47.26,
+    501
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 21
+  },
+  "C1|L1|024|Bảng van [0,75x3,10 cao 2,2]": {
+   "type": "room",
+   "file": "canh/C1/e74a3fa7c79f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -284.26,
+    767
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 22,
+   "foot": [
+    [
+     7.43,
+     0.61
+    ],
+    [
+     8.18,
+     0.61
+    ],
+    [
+     8.18,
+     3.71
+    ],
+    [
+     7.43,
+     3.71
+    ]
+   ],
+   "h": 2.2
+  },
+  "C1|san|025|Bảng van [0,75x3,10 cao 2,2]": {
+   "type": "room",
+   "file": "canh/C1/c63d7c5ef914.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -242.26,
+    653
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 22
+  },
+  "C1|L1|026|Máy áp suất [1,35x2,70 cao 2,1]": {
+   "type": "room",
+   "file": "canh/C1/681b4febae44.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    332.74,
+    1202
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 23,
+   "foot": [
+    [
+     6.85,
+     8.5
+    ],
+    [
+     8.2,
+     8.5
+    ],
+    [
+     8.2,
+     11.2
+    ],
+    [
+     6.85,
+     11.2
+    ]
+   ],
+   "h": 2.1
+  },
+  "C1|san|027|Máy áp suất [1,35x2,70 cao 2,1]": {
+   "type": "room",
+   "file": "canh/C1/aa0af23a655b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    376.74,
+    1048
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 23
+  },
+  "C1|L1|028|Trạm kiểm đồ [3,55x1,15 cao 2,1]": {
+   "type": "room",
+   "file": "canh/C1/2ed040c79b32.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    648.74,
+    1182
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 24,
+   "foot": [
+    [
+     3.25,
+     10.6
+    ],
+    [
+     6.8,
+     10.6
+    ],
+    [
+     6.8,
+     11.75
+    ],
+    [
+     3.25,
+     11.75
+    ]
+   ],
+   "h": 2.1
+  },
+  "C1|san|029|Trạm kiểm đồ [3,55x1,15 cao 2,1]": {
+   "type": "room",
+   "file": "canh/C1/84a3c90c0843.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    722.74,
+    1026
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 24
+  },
+  "C1|L1|030|Tủ mặc đồ [2,77x1,10 cao 1,9]": {
+   "type": "room",
+   "file": "canh/C1/3ee888c1aad3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    926.74,
+    974
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 25,
+   "foot": [
+    [
+     0.13,
+     11.17
+    ],
+    [
+     2.9,
+     11.17
+    ],
+    [
+     2.9,
+     12.27
+    ],
+    [
+     0.13,
+     12.27
+    ]
+   ],
+   "h": 1.9
+  },
+  "C1|san|031|Tủ mặc đồ [2,77x1,10 cao 1,9]": {
+   "type": "room",
+   "file": "canh/C1/13e47aadd346.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    923.74,
+    830
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 25
+  },
+  "C1|L1|032|PH-C1_ngang-cua": {
+   "type": "room",
+   "file": "canh/C1/c7b866d7c06c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    79.74,
+    1061
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 26,
+   "foot": [
+    [
+     7.57,
+     3.8
+    ],
+    [
+     8.07,
+     3.8
+    ],
+    [
+     8.07,
+     7.8
+    ],
+    [
+     7.57,
+     7.8
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|L1|033|PH-C1_dong-nam": {
+   "type": "room",
+   "file": "canh/C1/9f24d53b2cc1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -263.26,
+    902
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 27,
+   "foot": [
+    [
+     8,
+     0.07
+    ],
+    [
+     8.5,
+     0.07
+    ],
+    [
+     8.5,
+     4.07
+    ],
+    [
+     8,
+     4.07
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|L1|034|PH-C1_dong-bac": {
+   "type": "room",
+   "file": "canh/C1/5429d2c115bb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    308.74,
+    1304
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "mon": 28,
+   "foot": [
+    [
+     8.06,
+     8
+    ],
+    [
+     8.56,
+     8
+    ],
+    [
+     8.56,
+     12.5
+    ],
+    [
+     8.06,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|san|035|Găng tay trôi": {
+   "type": "room",
+   "file": "canh/C1/ef1700ddbdb7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    688.74,
+    63
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 29
+  },
+  "C1|san|036|Mũ trôi": {
+   "type": "room",
+   "file": "canh/C1/167777c3a7aa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    943.74,
+    156
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 30
+  },
+  "C1|san|037|PH-C1_canh-cua-troi": {
+   "type": "room",
+   "file": "canh/C1/42b651042e3f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    877.74,
+    293
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 31
+  },
+  "C1|san|038|PH-C1_nen": {
+   "type": "room",
+   "file": "canh/C1/f956ee2503c2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1002.74,
+    1321
+   ],
+   "room": "C1",
+   "lop": "san",
+   "mon": 32
+  },
+  "C1|ngoai|039|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/1a0bf6f2a2bb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1805.74,
+    1720
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
   }
  },
  "use": {
+  "room:C1": [
+   "C1|ngoai|039|Vỏ tàu quanh phòng",
+   "C1|san|038|PH-C1_nen",
+   "C1|san|037|PH-C1_canh-cua-troi",
+   "C1|san|036|Mũ trôi",
+   "C1|san|035|Găng tay trôi",
+   "C1|L1|034|PH-C1_dong-bac",
+   "C1|L1|033|PH-C1_dong-nam",
+   "C1|L1|032|PH-C1_ngang-cua",
+   "C1|san|031|Tủ mặc đồ [2,77x1,10 cao 1,9]",
+   "C1|L1|030|Tủ mặc đồ [2,77x1,10 cao 1,9]",
+   "C1|san|029|Trạm kiểm đồ [3,55x1,15 cao 2,1]",
+   "C1|L1|028|Trạm kiểm đồ [3,55x1,15 cao 2,1]",
+   "C1|san|027|Máy áp suất [1,35x2,70 cao 2,1]",
+   "C1|L1|026|Máy áp suất [1,35x2,70 cao 2,1]",
+   "C1|san|025|Bảng van [0,75x3,10 cao 2,2]",
+   "C1|L1|024|Bảng van [0,75x3,10 cao 2,2]",
+   "C1|san|023|Bơm hút khí [5,30x1,00 cao 0,9]",
+   "C1|L1|022|Bơm hút khí [5,30x1,00 cao 0,9]",
+   "C1|san|021|Tủ điện vách tây [0,85x1,95 cao 0,8]",
+   "C1|L1|020|Tủ điện vách tây [0,85x1,95 cao 0,8]",
+   "C1|san|019|Bình khí góc nam [1,95x1,35 cao 1]",
+   "C1|L1|018|Bình khí góc nam [1,95x1,35 cao 1]",
+   "C1|L1|017|PH-C1_tru-bac",
+   "C1|L1|016|PH-C1_tay-bac",
+   "C1|L1|015|PH-C1_tru-nam",
+   "C1|L1|014|PH-C1_tay-nam",
+   "C1|L1|013|PH-C1_nam",
+   "C1|sang|012|Đèn cứu hộ (chớp 3)",
+   "C1|sang|011|Tia điện (chớp 2)",
+   "C1|sang|010|Đèn và màn tru-nam",
+   "C1|sang|009|Đèn và màn tru-bac",
+   "C1|sang|008|Đèn và màn bình khí góc nam",
+   "C1|sang|007|Đèn và màn tủ điện vách tây",
+   "C1|sang|006|Đèn và màn bơm hút khí",
+   "C1|sang|005|Đèn và màn bảng van",
+   "C1|sang|004|Đèn và màn ngang-cua",
+   "C1|sang|003|Đèn và màn máy áp suất",
+   "C1|sang|002|Đèn và màn trạm kiểm đồ",
+   "C1|sang|001|Đèn và màn tủ mặc đồ",
+   "C1|sang|000|Đèn chân vách và nắng ngoài cửa"
+  ],
   "canh:wake": [
    "VG6|L4|032|vg6-suon-da L4-1",
    "VG6|L4|031|vg6-suon-da-l L4-2",
@@ -14695,19 +15317,6 @@
    "DL-G05_stasis",
    "DL-G05_dead",
    "DL-G05_attack2"
-  ],
-  "room:C1": [
-   "C1|san|010|PH-C1_canh-cua-troi",
-   "C1|san|009|PH-C1_nen",
-   "C1|L1|008|PH-C1_dong-bac",
-   "C1|L1|007|PH-C1_tu-do",
-   "C1|L1|006|PH-C1_ngang-cua",
-   "C1|L1|005|PH-C1_tay-bac",
-   "C1|L1|004|PH-C1_dong-nam",
-   "C1|L1|003|PH-C1_tru-bac",
-   "C1|L1|002|PH-C1_tru-nam",
-   "C1|L1|001|PH-C1_tay-nam",
-   "C1|L1|000|PH-C1_nam"
   ],
   "room:C6": [
    "PH-C6_nen",
