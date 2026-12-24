@@ -930,3 +930,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "chỉnh lại góc cam game cho phù hợp vì tôi thấy nhân vật giờ lại hơi nhỏ". Thử cỡ khung 5,7 thay 6,5: Việt cao 95 px thay 83 px ở 1080p, to hơn 14%. Góc 45 độ giữ nguyên (LOCKED).
 - Nằm giữa hai mức Lead đã chơi: 5 (108 px, Lead thấy gần quá) và 6,5 (83 px, Lead thấy người nhỏ). Lead gật rồi mới sửa đồng loạt GDD.
 - Cảng giữ 6,5 vì cả ba tàu phải vừa một màn. Trạm phóng theo 5,7, camera trượt nhẹ theo người.
+- Âm thanh cho Demo: Lead trả lời "Chưa cần" (2026-12-24). Không làm, không đề xuất lại cho tới khi Lead nhắc.
