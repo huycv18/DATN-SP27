@@ -11,6 +11,7 @@ import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
 import { capNhatCang } from '../ui/man/cang.mjs';
+import { capNhatTram } from '../tram/hud.mjs';
 import * as manBanDo from '../ui/man/ban-do.mjs';
 import { lopChung } from '../ui/lop.mjs';
 import { baoDong } from '../ui/bo.mjs';
@@ -201,20 +202,21 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   // ---- Chế độ Chơi ----
   // Có module game (ctx.game là null hoặc dữ liệu) thì mới có màn mở đầu và màn trạm.
   const coGame = ctx.game !== undefined;
-  // Cargo không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
-  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.dangMo || (trang.man !== null && trang.man.loai !== 'cargo'); };
+  // Cargo và lúc đi trong trạm không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
+  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.dangMo || (trang.man !== null && !['cargo', 'tram'].includes(trang.man.loai)); };
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
   if (lop) viec.cheMo = lop.che;
   const lamChung = hanhDong(ctx, trang, viec);
   const veLop = () => {
     const m = trang.man;
     if (!lop) return;
-    if (m) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
+    if (m?.man) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
     else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));
     else lop.dong();
   };
   viec.ve = () => {
     trang.man = coGame ? moHinhTram(ctx, trang, viec) : null;
+    ctx.render.tramMo = trang.man?.loai === 'tram' ? trang.man.mo : null; // dấu và tên phòng vẽ trên cảnh
     veLop();
     capNhatDung();
   };
@@ -363,6 +365,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   ctx.events.on('oxygen:warning', () => { trang.lucCham = giay(); });
   ctx.events.on('game:changed', () => viec.ve());
+  ctx.events.on('tram:mo', ({ id }) => lamChung.moPhong(id));
   ctx.events.on('dev:changed', () => { if (!laDev()) bang.bat(false); viec.ve(); });
   ctx.events.on('trade:end', () => {
     if (!ctx.game?.lastTrade) return;
@@ -420,6 +423,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       return;
     }
     if (ctx.game?.where === 'port') { capNhatCang(ctx, giay()); return; }
+    if (ctx.game?.where === 'station' && !trang.banDoMo) { if (trang.man?.loai === 'tram') capNhatTram(ctx, trang.man.mo, lamChung); return; }
     veCongCu(g, ctx, trang);
     if (trang.banDoMo) veWorldMap(g, ctx, trang);
     else veMinimap(g, ctx, trang);

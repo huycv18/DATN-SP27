@@ -117,16 +117,6 @@ test('HUD: tối đa ba thông báo một lúc, việc gấp đứng trước', 
   assert.ok(mo.binh, 'bình Oxy là phần cố định, không tính vào ba thông báo');
 });
 
-test('Trạm trên tranh: mũi tên chỉ tới khoang có thật, từ khoang nào cũng đi được tới mọi khoang', async () => {
-  const { benCua } = await import('../src/ui/man/tram.mjs');
-  const ds = ['ngu', 'KH05', 'cuakhi', 'kho', 'KH07', 'KH06', 'KH04', 'ENG1'];
-  for (const dau of ds) {
-    const toi = new Set([dau]);
-    for (const k of toi) for (const n of Object.values(benCua(k))) if (n) toi.add(n);
-    assert.deepEqual([...toi].sort(), [...ds].sort());
-  }
-});
-
 test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, thả phát đúng lệnh', async () => {
   const cargo = await import('../src/ui/man/cargo.mjs');
   const phat = [];

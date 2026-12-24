@@ -1,4 +1,4 @@
-// Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3). Chỗ gắn vào game: NOI.md.
+// Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3).
 // Trạm có mặt phẳng XZ riêng, gốc ở giữa tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';

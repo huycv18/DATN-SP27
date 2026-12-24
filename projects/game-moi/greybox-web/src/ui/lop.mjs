@@ -113,7 +113,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
       return;
     }
     if (e.code === 'Tab') {
-      if (bay || lopMan.querySelector('[data-tab-rieng]')) return; // màn trạm: Tab mở Kho
+      if (bay) return;
       e.preventDefault();
       e.stopPropagation();
       nhayVung(e.shiftKey ? -1 : 1);

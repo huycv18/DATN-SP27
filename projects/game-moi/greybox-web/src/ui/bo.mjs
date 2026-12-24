@@ -75,23 +75,6 @@ export function hang({ nhan, giaTri, muc, chon, lam, khoa, ma, phu, khoaLai }) {
   return b;
 }
 
-/** Một khoang bấm được trên tranh trạm. Chỉ vùng trong vong nhận chuột. dau: hong, duoc (đủ đồ để sửa), khoa hoặc bỏ trống. */
-export function phongTranh({ id, ten, ghiChu, trangThai, mucTieu, dau, cho: [x, y], vong, ben, lam }) {
-  const b = nutBam(`ui-phong${mucTieu ? ' muc-tieu' : ''}`, null, id);
-  b.dataset.ben = JSON.stringify(ben);
-  b.setAttribute('aria-label', [ten, trangThai.replace(/^[✓✕] /, ''), ghiChu].filter(Boolean).join('. '));
-  b.innerHTML = `<svg viewBox="0 0 1920 1080"><polygon points="${vong.map((p) => p.join(',')).join(' ')}"/></svg>`;
-  const o = el('span', 'o', [
-    mucTieu && el('span', 'mui'),
-    dau && el('span', `huy-hieu ${dau}`),
-    el('span', `the${y > 780 ? ' tren' : ''}`, [el('b', null, ten), ghiChu && el('small', null, ghiChu)]),
-  ]);
-  Object.assign(o.style, { left: `${x}px`, top: `${y}px` });
-  b.append(o);
-  bam(b, lam);
-  return b;
-}
-
 /** Dòng món trong danh sách trên khung navy: hình, tên kèm một dòng nhỏ, số lượng, cân nặng. can: đồ mục tiêu, có ghim. */
 export function dongMon({ ten, phu, soLuong, kg, sao, chet, can, chon, lam, khoa }) {
   const b = nutBam(`ui-hang-nut ui-dong${chon ? ' dang-chon' : ''}`, [

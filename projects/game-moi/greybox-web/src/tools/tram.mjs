@@ -1,6 +1,6 @@
 // Mô hình và thao tác của màn mở đầu, màn trạm và các màn con, kết quả chuyến, tạm dừng.
 // Phần dựng nằm ở src/ui/man/ (GIAO-DIEN.md). moHinhTram trả màn đang phải hiện:
-//   { loai, man, mo }   man là module màn, mo là mô hình thuần
+//   { loai, man, mo }   man là module màn (null khi đi trong trạm), mo là mô hình thuần
 // hanhDong(ctx, ui, viec) là mọi thao tác bấm được, test gọi thẳng không cần DOM.
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
 import { laDev } from '../data/dev.mjs';
@@ -13,7 +13,6 @@ import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
 import { KET, THUA } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
-import * as manTramChinh from '../ui/man/tram.mjs';
 import * as manCuaKhi from '../ui/man/cua-khi.mjs';
 import * as manKho from '../ui/man/kho.mjs';
 import * as manXuong from '../ui/man/xuong.mjs';
@@ -561,5 +560,5 @@ export function moHinhTram(ctx, ui, viec) {
   if (phong === 'buoitoi') return ra('buoitoi', manBuoiToi, manBuoiToi.moHinh(ctx));
   if (phong === 'ngu') return ra('ngu', manNgu, moNgu(ctx));
   if (phong.startsWith('khoang:') && !g.rooms[phong.slice(7)]) return ra('khoang', manKhoang, moKhoang(ctx, phong.slice(7)));
-  return ra('tram', manTramChinh, moTram(ctx));
+  return ra('tram', null, moTram(ctx)); // đang đi trong trạm: cảnh ở src/tram/, không có màn che
 }

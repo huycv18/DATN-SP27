@@ -10,13 +10,13 @@ import { giamChuyenDong, khungNhin, MAC_DINH } from '../data/cai-dat.mjs';
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
 // Thứ tự init, cũng là thứ tự step. Input nạp trước, camera chạy sau cùng.
-export const MODULE_ORDER = ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics'];
+export const MODULE_ORDER = ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics', 'tram'];
 
 // Module nào chạy bước ở từng chỗ. Bay thử (ctx.game = null) tính như đang đi chuyến.
 const RUNS = {
-  trip: (name) => name !== 'trade',
+  trip: (name) => name !== 'trade' && name !== 'tram',
   port: (name) => name === 'trade' || name === 'metrics',
-  station: () => false,
+  station: (name) => name === 'tram',
 };
 
 export const emptyInput = () => ({

@@ -35,6 +35,7 @@ import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
+import { drawTram } from '../tram/ve.mjs';
 import { veNguoi, coModel, mauNguoi, voiXa } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
@@ -974,6 +975,22 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const started = performance.now();
       const { camera: cam, player: pl, hazards = [], time, dt } = view;
       P = cam.proj();
+      // Đặt hình đúng chỗ, trả false khi chưa có hình.
+      const dat = (c2, key, p, state = null, ho = null) => {
+        const e = findImage([key], { state });
+        if (!e || (state && e.state !== state && key === 'PORT-DOCK')) return false;
+        const troi = ho && { nhip: { dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, `${key}:${state}`, p.x, p.z, time) } };
+        painter.sprite(c2, e.img, spriteBox(e, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
+        return true;
+      };
+      // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
+      if (ctx.game?.where === 'station' && ctx.tram) {
+        P = ctx.tram.cam.proj();
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat });
+        drawOverlays(view);
+        ctx.render.stats.drawMs = performance.now() - started;
+        return;
+      }
       // Giờ giao thương: cảnh cảng thay cảnh ngoài trạm, chữ HUD vẫn là các lớp đè.
       if (ctx.game?.where === 'port' && ctx.trade?.layout) {
         sky(cam, time);
@@ -983,14 +1000,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         drawPort(g, cam, ctx, time, {
           lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
-          // Đặt hình đúng chỗ, trả false khi chưa có hình.
-          dat: (c2, key, p, state = null, ho = null) => {
-            const e = findImage([key], { state });
-            if (!e || (state && e.state !== state && key === 'PORT-DOCK')) return false;
-            const troi = ho && { nhip: { dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, `${key}:${state}`, p.x, p.z, time) } };
-            painter.sprite(c2, e.img, spriteBox(e, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
-            return true;
-          },
+          dat,
         });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;

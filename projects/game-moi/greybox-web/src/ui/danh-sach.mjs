@@ -4,7 +4,7 @@ import * as kho from './man/kho.mjs';
 import * as hud from './hud.mjs';
 import * as cargo from './man/cargo.mjs';
 import * as manMoDau from './man/mo-dau.mjs';
-import * as manTram from './man/tram.mjs';
+import * as manTram from '../tram/hud.mjs';
 import * as manCuaKhi from './man/cua-khi.mjs';
 import * as manXuong from './man/xuong.mjs';
 import * as manShop from './man/shop.mjs';

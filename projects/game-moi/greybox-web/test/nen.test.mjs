@@ -1034,14 +1034,14 @@ test('input chơi: chuột trái là bắn, 1 đến 4 và con lăn đổi ô, b
   assert.equal(input.read(cam).slotStep, 0, 'lăn lúc bảng mở không dồn lại');
 });
 
-test('thứ tự bước theo ctx.game.where: đi chuyến bỏ trade, ở cảng chỉ trade và metrics, ở trạm không chạy gì', async () => {
+test('thứ tự bước theo ctx.game.where: đi chuyến bỏ trade, ở cảng chỉ trade và metrics, ở trạm chỉ tram', async () => {
   const { MODULE_ORDER, createWorld: make } = await import('../src/core/world.mjs');
-  assert.deepEqual(MODULE_ORDER, ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics']);
+  assert.deepEqual(MODULE_ORDER, ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics', 'tram']);
   const ran = [];
   const modules = Object.fromEntries(MODULE_ORDER.map((n) => [n, { step: () => ran.push(n) }]));
   const world = await make(structuredClone(map), { modules });
-  const trip = MODULE_ORDER.filter((n) => n !== 'trade');
-  for (const [game, want] of [[null, trip], [{ where: 'trip' }, trip], [{ where: 'port' }, ['trade', 'metrics']], [{ where: 'station' }, []]]) {
+  const trip = MODULE_ORDER.filter((n) => n !== 'trade' && n !== 'tram');
+  for (const [game, want] of [[null, trip], [{ where: 'trip' }, trip], [{ where: 'port' }, ['trade', 'metrics']], [{ where: 'station' }, ['tram']]]) {
     world.ctx.game = game;
     ran.length = 0;
     world.step({});

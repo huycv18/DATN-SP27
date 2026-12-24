@@ -20,7 +20,30 @@ export function duModule(ten) {
 
 const du = !thieu.length && !thieuBuoc.length;
 const { DU_LIEU } = du ? await import('./du-lieu/kich-ban.mjs') : {};
-const game = du ? await import('../src/game/index.mjs') : null;
+const goc = du ? await import('../src/game/index.mjs') : null;
+const { toiPhong } = du ? await import('../src/tram/index.mjs') : {};
+// Việc ở trạm phải đi bộ tới đúng phòng rồi bấm E, như người chơi (đợt 27).
+const PHONG_CHE = 'KH05';
+const taoGame = (w) => {
+  const { ctx } = w;
+  let mo = null;
+  ctx.events.on('tram:mo', ({ id }) => { mo = id; });
+  const den = (id) => {
+    if (ctx.game?.where !== 'station') return;
+    w.step({});
+    mo = null;
+    assert.ok(toiPhong(ctx, id), `không có đường tới ${id}`);
+    let n = 0;
+    while (ctx.tram.duong.length && n++ < 400) w.step({});
+    w.step({ interact: true });
+    assert.equal(mo, id, `đi bộ tới ${id} mà E không mở`);
+  };
+  const o = (ten, phong) => (c, ...a) => { den(typeof phong === 'function' ? phong(...a) : phong); return goc[ten](c, ...a); };
+  return {
+    ...goc, sua: o('sua', (id) => id), xuatPhat: o('xuatPhat', 'cuakhi'), ngu: o('ngu', 'ngu'), boQua: o('boQua', 'ngu'),
+    che: o('che', PHONG_CHE), mua: o('mua', 'KH06'), moPhien: o('moPhien', 'KH07'),
+  };
+};
 const { taoBot, banHang, taoNguoiChoi } = du ? await import('./bot.mjs') : {};
 const { planMenu, products } = du ? await import('../src/trade/menu.mjs') : {};
 export const MOC = ['C1.1', 'C1.2', 'C1.3', 'C1.4', 'C1.5', 'C1.6', 'C1.7', 'C1.8', 'C1.9'];
@@ -31,6 +54,7 @@ export const GIUA = 'mua van';
 // Trả { ket, diem }: ket là kết quả cuối (null nếu dừng sớm), diem là trạng thái sau mỗi lần mở lại.
 export async function choiHetChuong(seed, { tu = null, den = null } = {}) {
   let { w, ctx, toi, giuE, buoc } = taoBot(await createWorld(DU_LIEU, { seed: 0 }));
+  let game = taoGame(w);
   const kho = game.khoBoNho(tu?.luu);
   const vao = tu ? game.choiTiep(ctx, { kho }) : game.choiMoi(ctx, { seed, kho });
   assert.equal(vao.ok, true, vao.lyDo);
@@ -50,6 +74,7 @@ export async function choiHetChuong(seed, { tu = null, den = null } = {}) {
     const truoc = sach(g);
     tickCu += ctx.tick;
     ({ w, ctx, toi, giuE, buoc } = taoBot(await createWorld(DU_LIEU, { seed: 0 })));
+    game = taoGame(w);
     const r = game.choiTiep(ctx, { kho });
     assert.equal(r.ok, true, `${nhan}: ${r.lyDo}`);
     g = ctx.game;

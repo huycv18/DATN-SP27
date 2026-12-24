@@ -23,7 +23,7 @@ Không dùng làm mẫu: ảnh trong `ban-giao/ux-v2/images/`, file `ux-v2-can-s
 - Không thêm thư viện. Phông Montserrat (OFL, Lead chọn 2026-12-24) nằm ở `phong/montserrat.woff`, khai trong `kieu.mjs`. File này rút từ `../tools/phong-goc/` bằng `../tools/rut-phong.py` (41 KB, đủ chữ Việt), cần thêm ký tự thì chạy lại script. Giao diện dùng ba độ đậm 500, 600, 700.
 - Khung, nút, dòng, ô là hình của Art (`anh/ui/khai-bao-ui*.json`), gắn bằng `border-image` qua hàm `vien()` trong `kieu.mjs`. Thay hình cùng tên thì không phải sửa code, đổi `slice` hay `outset` thì sửa ở đó.
 - Khung trắng ngà (`panel({ trang: true })`, hộp giữa màn, hộp thoại) dùng cho thứ đang đọc kỹ, mỗi màn tối đa một. Chữ, dấu đủ và thiếu tự đổi màu trong khung trắng.
-- Màn trạm là tranh mặt cắt: vùng bấm lấy từ `anh/ui/tranh/khoang.json` qua `bang-anh.json`, mũi tên đi theo bảng láng giềng trong `man/tram.mjs`. Bảng hình hỏng thì về lưới thẻ.
+- Trạm là cảnh đi lại được, vẽ trên canvas ở `src/tram/`: `index.mjs` đi và tìm đường, `ve.mjs` vẽ, `hud.mjs` là HUD. Art đổi mặt nạ sàn, `khoang.json` hay `tram-che.json` thì chạy lại `src/tram/sinh-du-lieu.mjs`.
 - Giao diện chỉ đọc `ctx` và phát lệnh qua các hàm đang có. Không đổi mô phỏng, số, bản lưu.
 - Phần tính "màn này có gì" (model) tách khỏi phần dựng hình. Model là hàm thuần, test được không cần trình duyệt. Các hàm `moHinh...` đang có giữ nguyên tên và ý nghĩa, chỉ thêm trường.
 

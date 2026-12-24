@@ -1,9 +1,13 @@
-// HUD khi đi trong trạm: đầu trang và thẻ mục tiêu của U1.3. Cùng phần tử và class với màn bấm chọn (ui/man/tram.mjs).
+// UI-10 HUD khi đi trong trạm: đầu trang và thẻ mục tiêu (ban-giao/ui-concept/ux-tung-man.md U1.3).
 import { el, nut, hang } from '../ui/bo.mjs';
 import { lopChung } from '../ui/lop.mjs';
 
-function dung(mo, lam) {
-  const nutDau = (chu, phim, viec) => { const b = nut({ chu, phim, lam: viec }); b.style.pointerEvents = 'auto'; return b; };
+export const id = 'tram';
+export const hud = true;
+
+function con(mo, lam) {
+  // Bấm xong thì nhả focus, để Space hay Enter lúc đang đi không bấm lại nút.
+  const nutDau = (chu, phim, viec) => { const b = nut({ chu, phim, lam: viec }); b.addEventListener('click', () => b.blur()); return b; };
   return [
     el('header', 'ui-dau', [
       el('div', 'ten', [el('h1', null, 'Station Ember'), el('div', 'ui-phu', mo.pha)]),
@@ -20,6 +24,7 @@ function dung(mo, lam) {
     ]),
   ].filter(Boolean);
 }
+export const dung = (mo, lam = {}) => el('div', 'ui-hud-man ui-tram', con(mo, lam));
 
 const noi = new WeakMap();
 
@@ -29,7 +34,6 @@ export function capNhatTram(ctx, mo, lam) {
   let s = noi.get(ctx);
   if (!s) {
     s = { e: el('div', 'ui-hud-man ui-tram'), cu: '', goi: false };
-    Object.assign(s.e.style, { background: 'none', pointerEvents: 'none' });
     noi.set(ctx, s);
     lopChung(ctx.render.canvas).hud.append(s.e);
     ctx.render.addOverlay(() => { if (!s.goi) s.e.hidden = true; s.goi = false; });
@@ -37,6 +41,17 @@ export function capNhatTram(ctx, mo, lam) {
   s.goi = true;
   s.e.hidden = false;
   const khoa = JSON.stringify([mo.pha, mo.tally, mo.loiLuu, mo.nhiemVu, mo.thieu, mo.baoMoc]);
-  if (khoa !== s.cu) { s.cu = khoa; s.e.replaceChildren(...dung(mo, lam)); }
+  if (khoa !== s.cu) { s.cu = khoa; s.e.replaceChildren(...con(mo, lam)); }
   return true;
 }
+
+export const mau = {
+  'Ngày đầu': {
+    pha: 'Ngày 1, pha Sáng', tally: 0, baoMoc: null, loiLuu: null, nhiemVu: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo',
+    thieu: [{ ten: 'Mảnh vỏ Cradle', co: 0, can: 14 }, { ten: 'Dây cáp đứt', co: 6, can: 6 }],
+  },
+  'Đã sửa hết, lỗi lưu': {
+    pha: 'Ngày 9, pha Tối', tally: 12500, baoMoc: 'Đạt mốc: Đơn đầu tiên', loiLuu: 'Chưa lưu được', thieu: [],
+    nhiemVu: 'Lắp động cơ, còn thiếu: Van tiết lưu (mua ở Shop bằng Tally), lõi của Scrapmaw (khu sâu Cinder)',
+  },
+};

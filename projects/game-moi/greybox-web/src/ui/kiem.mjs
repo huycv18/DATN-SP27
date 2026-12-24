@@ -92,8 +92,8 @@ function kiemThanh(goc) {
   if (!t || !hienRa(t)) return [];
   const b = t.getBoundingClientRect();
   const loi = [];
-  for (const e of goc.querySelectorAll('.ui-panel, .ui-hop, .ui-cargo, button, h1, .ui-cang-goi, .ui-phong .the, [class^="ui-hud-"]')) {
-    if (!hienRa(e) || !e.textContent.trim() || e.classList.contains('ui-phong') || e.matches('.ui-hud-man, .ui-hud-duoi, .ui-hud-o')) continue;
+  for (const e of goc.querySelectorAll('.ui-panel, .ui-hop, .ui-cargo, button, h1, .ui-cang-goi, [class^="ui-hud-"]')) {
+    if (!hienRa(e) || !e.textContent.trim() || e.matches('.ui-hud-man, .ui-hud-duoi, .ui-hud-o')) continue;
     const k = e.getBoundingClientRect();
     if (Math.min(b.right, k.right) - Math.max(b.left, k.left) > 1 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 1) loi.push(`thanh chỉ dẫn đè lên ${e.className || e.tagName}: "${e.textContent.trim().slice(0, 30)}"`);
   }

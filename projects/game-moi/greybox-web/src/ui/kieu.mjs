@@ -142,7 +142,7 @@ export const KIEU = `${NAP_PHONG}
 /* Đang bay: hạ xuống dưới tên khu. Mở Cargo: thêm lệch trái, tránh panel. */
 .ui-man-lop:empty~.ui-bao,.ui-man-lop:has([data-bay])~.ui-bao{top:194px}
 .ui-man-lop:has([data-bay])~.ui-bao{right:308px}
-.ui-man-lop:has(.ui-tram)~.ui-bao{top:120px}
+.ui-goc:has(.ui-tram:not([hidden])) .ui-bao{top:120px}
 .ui-trong{color:var(--ui-chu-phu);padding:48px;text-align:center}
 
 .ui-che{position:absolute;inset:0;z-index:50;display:grid;place-items:center;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:600;transition:opacity .2s}
@@ -249,11 +249,10 @@ export const KIEU = `${NAP_PHONG}
 .ui-ban-do .dong{position:absolute;left:300px;top:32px;line-height:64px}
 .ui-ban-do .ui-panel{position:absolute;left:1546px;top:184px;width:316px}
 
-/* UI-10 Trạm trên tranh mặt cắt */
+/* UI-10 HUD khi đi trong trạm */
 .ui-tram,.ui-thoai,.ui-tranh-tram{position:absolute;inset:0}
-.ui-tram{isolation:isolate;background:var(--ui-nen-tram)}
-/* Dịch tranh xuống một chút cho tấm pin không nằm dưới tên trạm */
-.ui-goc .ui-tram>.ui-tranh-tram,.ui-goc .ui-tram>.ui-phong{transform:translateY(24px)}
+.ui-tram{pointer-events:none}
+.ui-tram button{pointer-events:auto}
 .ui-tranh-tram{width:100%;height:100%;pointer-events:none;z-index:-1}
 .ui-tram .ui-dau{position:absolute;left:58px;right:58px;top:32px;height:64px}
 .ui-tram .ui-dau .ui-phai{gap:12px}
@@ -262,27 +261,6 @@ export const KIEU = `${NAP_PHONG}
 .ui-the-muc-tieu{position:absolute;right:58px;top:116px;width:518px;gap:8px;padding:20px 24px;${vien('khung-phu-nho', 28, 6)}}
 .ui-the-muc-tieu h2{font-size:26px;line-height:1.25}
 .ui-the-muc-tieu .ui-hang{min-height:46px;padding:2px 6px;background:none;border:0;border-image:none;border-top:2px dashed var(--ui-vien);border-radius:0}
-.ui-goc .ui-phong{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;outline:0;font:inherit;color:var(--ui-chu);pointer-events:none}
-.ui-phong>svg{position:absolute;inset:0;width:100%;height:100%}
-.ui-phong polygon{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round;pointer-events:all;cursor:pointer}
-.ui-phong.muc-tieu polygon{stroke:var(--ui-chu);stroke-dasharray:16 10}
-.ui-phong:hover,.ui-phong:focus{z-index:2}
-.ui-phong:hover polygon,.ui-phong:focus polygon{stroke:var(--ui-chu);stroke-dasharray:none;fill:var(--ui-sang)}
-.ui-goc .ui-phong:focus::after{content:none}
-.ui-phong .o{position:absolute;width:0;height:0;pointer-events:none}
-.ui-phong .mui,.ui-phong .huy-hieu{position:absolute;left:-24px;top:-24px;width:48px;height:48px;background:center/contain no-repeat}
-.ui-phong .huy-hieu.hong{background-image:url(anh/ui/dau/tram-hong.webp)}
-.ui-phong .huy-hieu.duoc{background-image:url(anh/ui/dau/tram-sua-duoc.webp)}
-.ui-phong .huy-hieu.khoa{background-image:url(anh/ui/dau/tram-khoa.webp)}
-.ui-phong .mui{left:-28px;top:-88px;width:56px;height:56px;background-image:url(anh/ui/dau/tram-muc-tieu.webp);animation:ui-nhun 1.2s ease-in-out infinite}
-@keyframes ui-nhun{50%{transform:translateY(-8px)}}
-.ui-phong .the{position:absolute;left:0;top:30px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;width:max-content;max-width:360px;min-height:56px;padding:10px 26px;text-align:center;
-  color:var(--ui-chu);background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('khung-phu-nho', 28, 6)}}
-.ui-phong .the.tren{top:auto;bottom:92px}
-.ui-phong .the b{font-size:26px;line-height:1.2;font-weight:600;white-space:nowrap}
-.ui-phong .the small{font-size:var(--ui-co-phu);line-height:1.3;color:var(--ui-chu-phu)}
-.ui-phong.muc-tieu .the,.ui-phong:hover .the,.ui-phong:focus .the{display:flex}
-@media (prefers-reduced-motion:reduce){.ui-phong .mui{animation:none}}
 
 /* UI-53 Hộp thoại ở đáy màn */
 .ui-thoai{isolation:isolate;cursor:pointer}

@@ -12,6 +12,7 @@ import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNgu
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 const SAT_TREN = 184; // px màn: bảng tên không lên quá mức này, để mũi tên mục tiêu nằm dưới dải nút của HUD
+const THE = { x: 1220, y: 480 }; // px màn: góc trên phải là thẻ mục tiêu, mũi tên và bảng tên nằm dưới thẻ
 const NUA = PX_U_TRANH / 2; // nửa bề ngang chỗ người chiếm, px tranh
 const ID_CUA = Object.fromEntries(Object.entries(PHONG).map(([id, p]) => [p.kh, id]));
 
@@ -157,7 +158,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false } = {}
     let [bx, by] = tren(...P.bang);
     by = Math.max(SAT_TREN, by);
     // Phòng mục tiêu ở ngoài khung thì bảng tên và mũi tên nằm ở mép màn phía đó.
-    if (o.mucTieu && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); }
+    if (o.mucTieu && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); if (bx > THE.x && by < THE.y) by = THE.y; }
     // Bảng tên đè lên người hay lời nhắc thì đưa lên trên lời nhắc.
     if (trong && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76;
     if (trong || tro || o.mucTieu) {
