@@ -44,10 +44,10 @@ export function createTroi({ calm }) {
       }
       g.globalAlpha = 1;
     },
-    // Luồng phụt sau lưng, ngược hướng bay: Dash dài, bay thường ngắn và tắt hẳn khi hãm.
-    phut(g, cam, pl, time, color) {
+    // Khí đẩy phụt từ đáy bình sau lưng (Lead 2026-12-24): xanh lam nhạt, lõi trắng, dài theo tốc độ, Dash dài gấp đôi, tắt khi hãm.
+    phut(g, cam, pl, time) {
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
-      const dai = pl.dashing ? 1.5 : pl.mode === 'flying' ? Math.min(1, v / 6) * 0.45 : 0;
+      const dai = pl.dashing ? 1.3 : pl.mode === 'flying' ? Math.min(1, v / 6) * 0.65 : 0;
       if (dai < 0.1) return;
       const [ux, uz] = [pl.vx / v, pl.vz / v];
       const a = cam.toScreen(pl.x - ux * 0.25, pl.z - uz * 0.25, 0.55);
@@ -56,8 +56,8 @@ export function createTroi({ calm }) {
       const [nx, ny] = [-(b.y - a.y) / L, (b.x - a.x) / L];
       const rung = calm() ? 1 : 0.9 + 0.1 * Math.sin(time * 70);
       const k = cam.scale() * 108;
-      g.fillStyle = color;
-      for (const [rong, xa, alpha] of [[0.13, 1, 0.22], [0.08, 0.75, 0.35], [0.04, 0.5, 0.8]]) {
+      for (const [rong, xa, alpha, mau] of [[0.14, 1, 0.35, '#8FD8FF'], [0.09, 0.8, 0.55, '#BFEAFF'], [0.045, 0.55, 0.95, '#FFFFFF']]) { // vật cảnh
+        g.fillStyle = mau;
         const w = rong * k * (pl.dashing ? 1.25 : 0.8);
         g.globalAlpha = alpha;
         g.beginPath();

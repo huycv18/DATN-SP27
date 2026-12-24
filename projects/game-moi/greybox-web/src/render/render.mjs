@@ -447,7 +447,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
-    troi.phut(g, cam, pl, time, MAU.dust);
+    troi.phut(g, cam, pl, time);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
     const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;

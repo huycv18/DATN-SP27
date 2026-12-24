@@ -25,7 +25,8 @@ const ganNhat = (p, ds, r, dat = () => true) => ds.filter((v) => dat(v) && xa(p,
 const node = (kind, r) => (s) => ganNhat(s.p, s.map.nodes ?? [], r, (n) => !n.done && n.kind === kind);
 const duSua = (s) => {
   const co = { ...s.g.storage.items };
-  for (const m of s.ctx.cargo?.stacks ?? []) co[m.itemId] = (co[m.itemId] ?? 0) + m.qty;
+  // Về trạm rồi thì đồ đã vào kho, Cargo của chuyến cũ không tính nữa.
+  for (const m of (s.g.where === 'trip' && s.ctx.cargo?.stacks) || []) co[m.itemId] = (co[m.itemId] ?? 0) + m.qty;
   return !s.g.rooms.KH04 && game.kiemSua(s.ctx, 'KH04').inputs.every((i) => (co[i.itemId] ?? 0) >= i.qty);
 };
 const oxy = (s) => s.p.oxygen / s.p.oxygenMax;

@@ -71,11 +71,34 @@ const O_TRAM = ['KH06', 'ngu', 'KH07', 'kho', 'giua', 'KH05', 'KH04', 'cuakhi', 
 const TEN_O = { ngu: 'Buồng ngủ đông', kho: 'Kho', cuakhi: 'Cửa khí', giua: 'Trung tâm kết nối', ENG1: 'Động cơ chính' };
 const GHI_O = { ngu: 'Sang ngày mới', kho: 'Kho chung', cuakhi: 'Ra ngoài bãi vỡ' };
 
-// Chỗ cần tới ngay: khoang đang nhắm sửa mà chưa đủ vật liệu thì phải ra ngoài nhặt đã (hết giờ ra ngoài thì đi ngủ).
-export function choCanToi(ctx) {
-  const dich = phongMucTieu(ctx);
-  if (!KHOANG[dich] || ctx.game.rooms[dich] || game.kiemSua(ctx, dich).ok) return dich;
-  return game.kiemXuatPhat(ctx).ok ? 'cuakhi' : 'ngu';
+// Mục tiêu lúc đang ở trạm, theo giờ trong ngày (ux-tung-man.md U1.3, xét từ trên xuống): { cau, dich }, dich là phòng cần tới.
+export function mucTieuLuc(ctx) {
+  const g = ctx.game;
+  const m = g.milestones;
+  const ngu = { cau: 'Về buồng ngủ đông để qua ngày', dich: 'ngu' };
+  const ra = (cau) => ({ cau, dich: 'cuakhi' });
+  if (g.phase === 'sleep') return ngu;
+  const sua = !g.rooms.KH04 ? 'KH04' : !m['C1.4'] ? null : !g.rooms.KH05 ? 'KH05' : !m['C1.6'] ? null : ['KH06', 'KH07', 'ENG1'].find((id) => !g.rooms[id]);
+  if (sua && game.kiemSua(ctx, sua).ok) return { cau: `Đủ đồ rồi. Đi sửa ${KHOANG[sua].ten}`, dich: sua };
+  if (g.phase === 'evening') {
+    if (m['C1.8']) return { cau: 'Tối: bán hàng, đi đêm hoặc đi ngủ', dich: 'KH07' };
+    return g.rooms.KH07 ? { cau: 'Ra cảng, giao đơn đầu cho Tikko', dich: 'KH07' } : ngu;
+  }
+  if (g.phase === 'afternoon' && g.rooms.KH07 && !m['C1.8']) return { cau: 'Ngủ một giấc ngắn chờ cảng mở', dich: 'ngu' };
+  if (!g.rooms.KH04) return ra('Ra Cửa khí kiếm đồ sửa Khoang neo');
+  if (!m['C1.4']) return ra('Vào Cinder, kéo buồng Ingrid về');
+  if (!g.rooms.KH05) return ra('Ra ngoài kiếm đồ sửa Xưởng');
+  if (!m['C1.6']) {
+    if (g.equipment['TOL-401']) return ra('Vào Cinder, kéo buồng Linh về');
+    const ct = ctx.c1.Recipe.find((r) => r.OutputID === 'TOL-401');
+    return game.kiemChe(ctx, ct.RecipeID, 1, { cheThieu: true }).ok ? { cau: 'Chế Bộ kích nguồn ở Xưởng', dich: 'KH05' } : ra('Ra ngoài kiếm đồ chế Bộ kích nguồn');
+  }
+  if (sua && sua !== 'ENG1') return ra(`Ra ngoài kiếm đồ sửa ${KHOANG[sua].ten}`);
+  if (g.rooms.ENG1) return { cau: 'Hết chương 1', dich: null };
+  if (!game.coTrongKho(ctx, 'ENG-101')) {
+    return g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount) ? { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' } : ra('Kiếm Tally để mua Van tiết lưu');
+  }
+  return ra(game.coTrongKho(ctx, 'SMP-191') ? 'Kiếm vật liệu lắp Động cơ' : 'Hạ Scrapmaw, lấy lõi cho Động cơ');
 }
 
 // Phòng theo dòng nhiệm vụ hiện tại.
@@ -99,7 +122,7 @@ export function phongMucTieu(ctx) {
 function moTram(ctx) {
   const g = ctx.game;
   const dich = phongMucTieu(ctx);
-  const toi = choCanToi(ctx);
+  const { cau, dich: toi } = mucTieuLuc(ctx);
   const o = O_TRAM.map((id) => {
     const k = KHOANG[id];
     const goc = { id, ten: TEN_O[id] ?? k.ten, mucTieu: id === toi, bam: id !== 'giua' };
@@ -112,7 +135,7 @@ function moTram(ctx) {
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = KHOANG[dich] && !g.rooms[dich] ? dongVatLieu(ctx, game.kiemSua(ctx, dich).inputs) : [];
   const pha = `Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`;
-  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: game.nhiemVu(ctx), baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
+  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
 }
 
 // ---- UI-11 ----

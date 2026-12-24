@@ -285,6 +285,56 @@ test('dòng nhiệm vụ đổi theo tiến độ', async () => {
   assert.equal(thay.size, 7);
 });
 
+test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì về ngủ, đủ đồ thì đi sửa', async () => {
+  const { mucTieuLuc } = await import('../src/tools/tram.mjs');
+  const { ctx, g } = await moi();
+  const la = (cau, dich) => assert.deepEqual(mucTieuLuc(ctx), { cau, dich });
+  const du = (id) => { for (const i of game.kiemSua(ctx, id).inputs) g.storage.items[i.itemId] = i.qty; };
+  la('Ra Cửa khí kiếm đồ sửa Khoang neo', 'cuakhi');
+  g.phase = 'evening';
+  la('Về buồng ngủ đông để qua ngày', 'ngu'); // K2: tối, chưa có cảng
+  g.phase = 'sleep';
+  la('Về buồng ngủ đông để qua ngày', 'ngu');
+  g.phase = 'morning';
+  du('KH04');
+  la('Đủ đồ rồi. Đi sửa Khoang neo', 'KH04');
+  g.rooms.KH04 = true; g.storage.items = {};
+  la('Vào Cinder, kéo buồng Ingrid về', 'cuakhi');
+  g.milestones['C1.4'] = 1;
+  la('Ra ngoài kiếm đồ sửa Xưởng', 'cuakhi');
+  g.rooms.KH05 = true;
+  la('Ra ngoài kiếm đồ chế Bộ kích nguồn', 'cuakhi');
+  g.equipment['TOL-401'] = 1;
+  la('Vào Cinder, kéo buồng Linh về', 'cuakhi');
+  Object.assign(g.milestones, { 'C1.6': 1 }); Object.assign(g.rooms, { KH06: true, KH07: true });
+  g.phase = 'afternoon';
+  la('Ngủ một giấc ngắn chờ cảng mở', 'ngu');
+  g.phase = 'evening';
+  la('Ra cảng, giao đơn đầu cho Tikko', 'KH07');
+  g.milestones['C1.8'] = 1;
+  la('Tối: bán hàng, đi đêm hoặc đi ngủ', 'KH07');
+  g.phase = 'morning';
+  la('Kiếm Tally để mua Van tiết lưu', 'cuakhi');
+  g.tally = 99999;
+  la('Mua Van tiết lưu ở Shop', 'KH06');
+  g.storage.items['ENG-101'] = 1;
+  la('Hạ Scrapmaw, lấy lõi cho Động cơ', 'cuakhi');
+  g.storage.items['SMP-191'] = 1;
+  la('Kiếm vật liệu lắp Động cơ', 'cuakhi');
+  g.rooms.ENG1 = true;
+  la('Hết chương 1', null);
+});
+
+test('dụng cụ vừa chế tự vào ô trống của Toolbelt, hết ô thì thôi, không lặp', async () => {
+  const { ctx, g } = await moi();
+  g.rooms.KH05 = true;
+  const r = ctx.c1.Recipe.find((c) => c.OutputID === 'TOL-605') ?? ctx.c1.Recipe.find((c) => /^TOL-60[2-6]$/.test(c.OutputID));
+  if (r.OutputID in g.equipment) delete g.equipment[r.OutputID];
+  const cheThu = (loadout) => { g.loadout = loadout; delete g.equipment[r.OutputID]; for (const i of r.inputs) g.storage.items[i.itemId] = i.qty; for (const id of ctx.c1.ItemDefinition.map((d) => d.ItemID).filter((id) => id?.startsWith('BPR-'))) if (!g.blueprints.includes(id)) g.blueprints.push(id); const k = game.che(ctx, r.RecipeID); assert.equal(k.ok, true, k.lyDo); return g.loadout; };
+  assert.deepEqual(cheThu(['TOL-601', 'TOL-604', null, null]), ['TOL-601', 'TOL-604', r.OutputID, null]);
+  assert.deepEqual(cheThu(['TOL-601', 'TOL-604', 'TOL-602', 'TOL-603']), ['TOL-601', 'TOL-604', 'TOL-602', 'TOL-603']);
+});
+
 test('camera xoay: bản đồ và hướng về trạm xoay theo, góc 45 giữ nguyên số cũ', () => {
   const tiLe = [3, 1.5];
   assert.deepEqual(xoayBanDo(10, 4, tiLe, 45), xoayBanDo(10, 4, tiLe));

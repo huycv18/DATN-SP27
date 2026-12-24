@@ -212,8 +212,13 @@ export function che(ctx, recipeId, n = 1, chon = {}) {
   if (!k.ok) return k;
   const r = congThuc(ctx, recipeId);
   ctx.game.storage.items = k.kho;
-  if (laTrangBi(r.OutputID)) ctx.game.equipment[r.OutputID] = 1;
-  else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
+  if (laTrangBi(r.OutputID)) {
+    ctx.game.equipment[r.OutputID] = 1;
+    // Vừa chế xong thì tự vào ô trống của Toolbelt, hết ô thì để người chơi tự đổi.
+    const l = ctx.game.loadout;
+    const o = [1, 2, 3].find((i) => !l[i]);
+    if (o && !l.includes(r.OutputID) && trangBiChonDuoc(ctx).includes(r.OutputID)) l[o] = r.OutputID;
+  } else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
   return xong(ctx);
 }
 
