@@ -510,7 +510,7 @@ Ranh các dải (PROPOSED cho Vành đai ngoài. Hai dải sau giữ số cột 
 | Vành đai trong | 6 | 480 | 720 | 120 | 156 |
 | Vùng trung tâm | 8 | 720 | 1040 | 173 | 225 |
 
-Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất, size 6,5, cho vùng nhìn 23,1 x 18,4 u, xoay 45 độ so với trục X, Z (PROTOTYPE, Lead chốt 2026-12-24). Từ người chơi tới mép trên, dưới là 9,19 u, tới mép trái, phải 11,56 u, dọc theo trục X hoặc Z 13 u.
+Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất, size 5,7, cho vùng nhìn 20,3 x 16,1 u, xoay 45 độ so với trục X, Z (PROPOSED, `ky-thuat.md` 2.6). Từ người chơi tới mép trên, dưới là 8,06 u, tới mép trái, phải 10,13 u, dọc theo trục X hoặc Z 11,4 u.
 
 | Dải | Bán kính cần thấy | Vì sao | Kết quả | Nhãn |
 |---|---|---|---|---|
@@ -606,7 +606,7 @@ Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mả
 | Chỉ số (một người) | Vành đai ngoài | Vành đai trong | Vùng trung tâm | Nhãn |
 |---|---|---|---|---|
 | Marker SP-R được dùng, trước khi nhân theo khu | 25% | 38% | 35% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
-| Marker SP-D được dùng, trước khi nhân theo khu | 35% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
+| Marker SP-D được dùng, trước khi nhân theo khu | 44% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
 | Marker hạng hiếm, nửa gần và nửa xa của dải | 5% và 15% | 10% và 20% | 15% và 30% | REFERENCE, TBD-08 |
 | Chunk có hazard | Theo khu, bảng dưới | 50% | 70% | PROPOSED cho Vành đai ngoài, còn lại REFERENCE, TBD-08 |
 | Marker SP-W được dùng, từ chương 3 | 0% | 0% | 25% | REFERENCE |
@@ -616,11 +616,11 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 | Khu | `DensityMultiplier` | SP-R được dùng | SP-D được dùng | `HazardChunkRatio` |
 |---|---|---|---|---|
-| Gần (`Near`) | 0,5 | 12,5% | 17,5% | 10% |
-| Giữa (`Mid`) | 0,5 | 12,5% | 17,5% | 30% |
-| Xa (`Far`) | 1,0 | 25% | 35% | 40% |
+| Gần (`Near`) | 0,8 | 20% | 35,2% | 10% |
+| Giữa (`Mid`) | 0,8 | 20% | 35,2% | 30% |
+| Xa (`Far`) | 1,05 | 26,25% | 46,2% | 40% |
 
-Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa để túi không đầy trước khi người chơi có lý do bay tiếp. Khu Xa dày để trả công cho quãng về dài.
+Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE).
 
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
@@ -670,10 +670,10 @@ Tỷ lệ từng loài trong số nhóm Driftlife của khu, chép từ `config/
 
 | Loài | Gần, ngày | Giữa, ngày | Xa, ngày | Gần, đêm | Giữa, đêm | Xa, đêm |
 |---|---|---|---|---|---|---|
-| Driftmoth | 60% | 32% | 15% | 25% | 42% | 35% |
-| Skitter Ray | 30% | 32% | 15% | 45% | 8% | 35% |
-| Sting Krill | 8% | 28% | 40% | 25% | 36% | 10% |
-| Arc Eel | 2% | 8% | 30% | 5% | 14% | 20% |
+| Driftmoth | 65% | 36% | 17% | 28% | 58% | 35% |
+| Skitter Ray | 31% | 28% | 15% | 54% | 10% | 36% |
+| Sting Krill | 3% | 25% | 40% | 16% | 23% | 10% |
+| Arc Eel | 1% | 11% | 28% | 2% | 9% | 19% |
 
 Các nội dung khác mới có ý đồ. Ban đêm chưa có bảng tài nguyên riêng nên đang dùng bảng ban ngày. "Ít" không có nghĩa là không có:
 
@@ -1170,36 +1170,32 @@ Chưa đo: chuyến đêm, 2 người, các dải sau.
 
 ### 8.1 Sim trên map có hình dáng
 
-Chạy `node sim/chuong-1.mjs --dang-a --lan 800`, seed 2212. Quãng bay tính theo lối đi thật, không bay xuyên bờ đặc. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED).
+Chạy `node sim/chuong-1.mjs`, seed 2212, 200 lần mỗi dòng, mật độ đợt 26 (0,8 ở khu Gần và Giữa, 1,05 ở khu Xa). Quãng bay tính theo lối đi thật. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED). Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`.
 
-| Hồ sơ | Trang bị | Phút P50, hệ số 0,3 | Phút P50, hệ số 0,5 đang dùng | Đầy túi, hệ số 0,3 | Đầy túi, hệ số 0,5 | Tally, hệ số 0,3 | Tally, hệ số 0,5 |
-|---|---|---|---|---|---|---|---|
-| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 4,1 và 3,9 | 3% và 0% | 11% và 0% | 543 và 328 | 629 và 367 |
-| Trung bình cẩn thận | Đầu game | 4,2 và 4,1 | 4,2 và 4,1 | 12% và 3% | 35% và 2% | 634 và 504 | 734 và 508 |
-| Trung bình cẩn thận | Đủ dụng cụ | 4,3 và 4,1 | 4,2 và 4,1 | 22% và 5% | 53% và 4% | 661 và 511 | 745 và 516 |
-| Giỏi | Đủ dụng cụ | 4,7 và 4,5 | 4,3 và 4,6 | 61% và 45% | 93% và 43% | 758 và 773 | 801 và 783 |
-| Tham | Đủ dụng cụ | 5,2 và 4,9 | 5,1 và 4,8 | 23% và 12% | 35% và 13% | 672 và 434 | 740 và 450 |
-| Người mới cẩn thận | Oxy 450 | 5,9 và 5,5 | 5,5 và 5,5 | 47% và 18% | 81% và 21% | 723 và 646 | 779 và 654 |
-| Trung bình cẩn thận | Oxy 450 | 5,8 và 5,5 | 4,8 và 5,4 | 76% và 60% | 95% và 60% | 775 và 831 | 801 và 828 |
-| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 6,3 và 5,8 | 6,0 và 5,7 | 17% và 16% | 57% và 17% | 898 và 930 | 1024 và 937 |
+| Hồ sơ | Trang bị | Phút P50 | Đầy túi | Thất bại | Tally mang về |
+|---|---|---|---|---|---|
+| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 47% và 0% | 0% và 1% | 738 và 429 |
+| Trung bình cẩn thận | Đầu game | 4,1 và 4,1 | 74% và 4% | 0% và 1% | 803 và 579 |
+| Trung bình cẩn thận | Đủ dụng cụ | 3,9 và 4,0 | 88% và 8% | 0% và 1% | 789 và 576 |
+| Giỏi | Đủ dụng cụ | 3,6 và 4,5 | 99% và 44% | 0% và 5% | 815 và 796 |
+| Tham | Đủ dụng cụ | 5,2 và 4,8 | 40% và 17% | 8% và 46% | 762 và 423 |
+| Người mới cẩn thận | Oxy 450 | 4,6 và 5,5 | 100% và 22% | 0% và 1% | 795 và 686 |
+| Trung bình cẩn thận | Oxy 450 | 4,0 và 5,4 | 100% và 65% | 0% và 0% | 801 và 861 |
+| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 5,4 và 5,7 | 95% và 22% | 0% và 1% | 1075 và 989 |
 
-| Mốc | Hệ số 0,3 | Hệ số 0,5 |
-|---|---|---|
-| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,9 tới 6,3 | Gần đạt, từ 3,9 tới 6,0. Chỉ người mới nhắm xa là dưới 4 |
-| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 2% | Đạt, cao nhất 1% |
-| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, 8% và 42% | Bay gần chưa đạt, 6%. Nhắm xa đạt, 39% |
-| Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 99% và 99% | 100% và 100% |
-| Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 113 phút | 96 và 109 phút |
+| Mốc | Kết quả |
+|---|---|
+| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,6 (người giỏi bay gần) tới 5,7 |
+| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 1% |
+| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, bay gần 8%, nhắm xa 46% |
+| Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 100% và 100% |
+| Cả chương 1, chỉ mua van, trung bình và người mới | 94 và 108 phút |
 
-Hệ số ở đây là của khu Gần và Giữa, khu Xa giữ 1. GDM duyệt 0,5 ngày 2026-12-24, đã vào `config/`. Map chữ nhật phải giữ 0,3 vì mức cao hơn làm người giỏi xong chuyến dưới 4 phút. Trên hình mới đường đi dài hơn nên lý do đó không còn.
-
-Bảng trên dùng số node của sim: khu Giữa 35, khu Xa 67. Map ghép thật có nhiều hơn (mục 8.2). Chạy lại sim với số node khớp map thật, 400 lần mỗi dòng: chuyến vẫn 3,9 đến 6,0 phút, người giỏi 4,2 phút, cả chương 1 là 94 phút với hồ sơ trung bình và 109 phút với người mới. Kết luận giữ nguyên.
-
-Chưa đo bằng sim: chuyến đêm, chuyến hai người.
+Map một người trong sim có 135 đến 161 node và hòm, 51 đến 69 nhóm Driftlife (P10 đến P90). Chưa đo bằng sim: chuyến đêm, chuyến hai người, tốc độ sinh vật mới và hệ số chậm.
 
 ### 8.2 Đo trên map ghép thật có hình dáng
 
-Đo bằng `tools/kiem-map-dang-a.mjs`, ngày 2026-12-24. Phần ghép và nội dung chạy 500 seed, không phụ thuộc camera. Quãng trống và lách tắt đo ở camera size 6,5 và số rìa ở mục 2.14, hai thứ này đổi thì phải đo lại (PROPOSED).
+Đo bằng `tools/kiem-map-dang-a.mjs`, ngày 2026-12-24, trước khi camera đổi sang 5,7 và trước khi tăng mật độ. Phần ghép và nội dung chạy 500 seed, không phụ thuộc camera. Quãng trống và lách tắt đo ở camera size 6,5 và số rìa ở mục 2.14, hai thứ này đổi thì phải đo lại (PROPOSED).
 
 | Phép kiểm | Kết quả | Đạt khi |
 |---|---|---|
@@ -1316,3 +1312,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Thêm ngách, hẻm, cụm mốc và The Keel vào bản đồ sau khi phát hiện (2.12) | GDM giao cho Demo web | gd-world |
 | 2026-12-24 | Hai cọc neo ở Ember Mooring nhỏ lại còn 2,1 x 1 x 0,85 u, tâm giữ nguyên. Luật và số khác không đổi | Khớp tỉ lệ với người theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
 | 2026-12-24 | Đồ đạc trong Cinder thu nhỏ theo tỉ lệ với người, thêm va chạm cho bàn máy C6 (6.5) | Chân đế Art gửi, theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
+| 2026-12-24 | Đợt 26: mật độ 0,8, 0,8, 1,05, tỷ lệ loài (3.6, 3.9), số sim mới (8.1), tầm nhìn theo camera 5,7 | gd-world tăng mật độ (`2755999`), Lead chơi bản web | gd-tech |
