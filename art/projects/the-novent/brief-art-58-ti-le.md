@@ -9,6 +9,8 @@ Bảng cỡ chuẩn: `../projects/game-moi/ban-giao/art/ti-le-do-vat.md`. Việt
 - Vật đứng có chân nhỏ (ghế, tủ, Beacon, Cache): theo **chiều cao trên màn.**
 - Vật dạng hộp (hòm, kho, buồng, bàn): theo **bề ngang hoặc chiều dài khối.** Trên màn hộp cao hơn số trong bảng vì thấy cả mặt nắp, như vậy là đúng.
 - Thu đều hai chiều, không bóp méo hình.
+- **GDM xác nhận cách hiểu trên.** Ghế trên màn tối đa khoảng 0,8 u, tính cả mặt ngồi. Trụ cửa khí không thấp hơn 1,5 u, phải nhìn ra là cổng.
+- Gặp món ngoài bảng bị lệch thì sửa luôn theo câu hỏi "Việt có dùng được nó không", ghi vào bảng chân đế.
 
 ## Art Lead đã đo, trên màn, đơn vị u
 
