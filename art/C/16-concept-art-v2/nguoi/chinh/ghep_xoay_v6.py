@@ -13,7 +13,7 @@ from ghep_v3 import gx, v2  # noqa: E402
 TEP = "gen/v6-xoay.png"  # ra từ ghep_tui_v6.py
 COT = ((0, 420), (420, 790), (790, 1110), (1110, 1536))  # cắt ảnh nguồn theo góc
 GOC, TAM = ("Trước", "3/4", "Nghiêng", "Sau"), (330, 735, 1095, 1455)
-CAO, Y0 = 560, 180  # px của 0,70 u trên tờ, đỉnh búi
+CAO, Y0 = 560, 180  # px của 0,95 u trên tờ, đỉnh búi
 # miếng số buồng trên ảnh nguồn: góc trên trái, trên phải, dưới trái
 SO = {0: ((238, 554), (286, 554), (239, 570)), 1: ((524, 554), (558, 553), (523, 567))}
 
@@ -31,7 +31,7 @@ def main():
     xanh = gx.HANG["ingrid"][3]
     d.text((40, 28), "INGRID", font=gx.font(46), fill=xanh)
     d.text((40, 92), "Kỹ sư", font=gx.font(24), fill=gx.CHU)
-    d.text((40, 126), "Cao 0,70 u, dáng A", font=gx.font(24), fill=gx.CHU)
+    d.text((40, 126), "Cao 0,95 u, dáng A", font=gx.font(24), fill=gx.CHU)
     for t, y in (("Đỉnh búi tóc", Y0), ("Đường chân", Y0 + CAO)):
         d.line((150, y, 1890, y), fill=(196, 198, 206))
         d.text((40, y - 11), t, font=gx.font(15, False), fill=gx.XAM)

@@ -12,10 +12,10 @@ NHOM = [
         ("cao", "Niamh", "Cúi nhẹ, tay ngoài vén tóc, tay trong chống đùi, nhìn ra người xem. Tóc dài qua gối, đung đưa nhẹ.", N + "gen/niamh-v10-1.png"),
     ]),
     ("npc", "NPC", [
-        ("rong", "Ingrid, dáng chính", "Lùn nhất nhóm, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
+        ("rong", "Ingrid, dáng chính", "Cao 0,95 u, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
         ("", "Ingrid, bốn góc", "", G + "turnaround-ingrid-v6.png"),
         ("", "Ingrid, năm biểu cảm", "", G + "bieu-cam-ingrid-v6.png"),
-        ("rong", "Linh, dáng chính", "Thông dịch viên, cao hơn Niamh một chút. Tai nghe, máy dịch bên hông, khăn dệt họa tiết sóng âm.", G + "dang-linh-v5.png"),
+        ("rong", "Linh, dáng chính", "Thông dịch viên, cao 1,05 u. Đang đổi sang đồ của trạm. Tai nghe, máy dịch bên hông, khăn dệt họa tiết sóng âm.", G + "dang-linh-v5.png"),
         ("", "Linh, bốn góc", "", G + "turnaround-linh-v4.png"),
         ("", "Linh, năm biểu cảm", "", G + "bieu-cam-linh-v4.png"),
     ]),
