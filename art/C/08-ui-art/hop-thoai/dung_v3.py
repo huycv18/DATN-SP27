@@ -1,5 +1,5 @@
 """Khung tro chuyen ban 3: net phan nhu man Cai dat, nen toi khi dang noi (ART-86).
-python -X utf8 -I dung_v3.py gen/<nen>.png gen/<mieng>.png -> thoai-v3.png, thoai-v4.png, thoai-trang-thai-v4.png (them vet phan len nguoi)"""
+python -X utf8 -I dung_v3.py gen/<nen>.png gen/<mieng>.png -> thoai-v3.png, thoai-v5.png, thoai-trang-thai-v5.png (them vet phan len nguoi)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -88,8 +88,7 @@ def man(nen, ma, mieng=None, phan=False):
 if __name__ == "__main__":
     nen, mieng = P.mo_nen(sys.argv[1]), sys.argv[2]
     chinh = man(nen, "VO_ING_06", mieng)
-    chinh.save(O / "thoai-v3.png")
-    man(nen, "VO_ING_06", mieng, phan=True).save(O / "thoai-v4.png")
+    man(nen, "VO_ING_06", mieng, phan=True).save(O / "thoai-v5.png")
     o = np.asarray(chinh)[905:940, 640:1300].reshape(-1, 3)  # long hop ngay duoi dong chu
     tp = [float(max(T.tuong_phan(*c), 1 / T.tuong_phan(*c))) for c in ((NGA, o[o.sum(1).argmax()]), (NGA, T.XANH), (DEM, CAM))]
     print("tuong phan cau, the ten, nut:", [round(v, 1) for v in tp])
@@ -99,4 +98,4 @@ if __name__ == "__main__":
     for i, (ma, ten) in enumerate((("VO_ING_01", "Nút Tiếp"), ("VO_ING_07", "Mặt Bực, nút Xong"))):
         d.text((12 + i * 954, 30), f"{ma}: {ten}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
         to.paste(man(nen, ma, mieng, phan=True).resize((942, 530), Image.LANCZOS), (12 + i * 954, 56))
-    to.save(O / "thoai-trang-thai-v4.png")
+    to.save(O / "thoai-trang-thai-v5.png")

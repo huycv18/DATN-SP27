@@ -16,7 +16,9 @@ NEN_CHU = []  # mau nen sang nhat duoi tung dong chu, de kiem tuong phan
 
 
 def font(co, kieu="Medium"):
-    return ImageFont.truetype(str(Path.home() / f"AppData/Local/Microsoft/Windows/Fonts/Montserrat-{kieu}.otf"), co)
+    f = ImageFont.truetype(str(Path.home() / "AppData/Local/Microsoft/Windows/Fonts/SpaceGrotesk-VariableFont_wght.ttf"), co)  # OFL, du dau tieng Viet
+    f.set_variation_by_axes([{"Medium": 500, "SemiBold": 600, "Bold": 700}[kieu]])
+    return f
 
 
 def sang(to, x, y, rx, ry, mau, luc):
