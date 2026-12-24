@@ -109,7 +109,7 @@ Ngày 2026-12-24. Ảnh AI, concept, chưa duyệt. Mẫu chỉ lấy ở `chinh
 | `../map-ngoai/gen/nguoi-xien-v2.png` | 2/4 | `nguoi-xien-v2a-1.png`, ba lô Niamh lấy ở `v2b` (lượt đầu vẽ thành ống tròn như của Việt). Ghép: `../map-ngoai/nguoi_xien.py` |
 | `dang-cam-do-hai-nguoi.png` | 3/4 | `gen/cam-viet-v2a-1.png`, `gen/cam-niamh-v2b-1.png`. Lượt `cam-niamh-v2a` bỏ vì dụng cụ nhỏ hơn khung 10 đến 18 phần trăm |
 | `thao-tac-co-op.png` | 3/4 | `gen/op-viet-v2a-1.png`, `gen/op-niamh-v2a-1.png`, mặt dáng kéo lấy ở `gen/lao-ngoai-v2-1.png` để nhìn theo hướng bay |
-| `../vanh-dai/sf1-vanh-dai-ngoai.png` | 0 | Dáng bay ở `chinh/gen`, cắt bằng `cat_bay` trong `../vanh-dai/dung.py` |
+| `../vanh-dai/sf1-vanh-dai-ngoai.png` | 0 | `dang/*-lao-ngoai-v2.png`, khí đẩy và ghép bằng hàm `bay` của `../../17-demo-web/nguoi_eva.py` |
 
 - Màu nhấn kéo về đúng tờ bốn góc mới bằng `keo_nhan`: cam `#FD8628`, mận `#CF5A95`. Việt 1,0 u, Niamh 0,94 u (102 px trong game). Tờ kiểm: `../map-ngoai/to-kiem-nguoi-xien-v2.png`.
 - Vòi đã có sẵn trong hình mới nên không gắn `voi.py` nữa. Khí đẩy lấy từ dáng bay chính thức của Việt.

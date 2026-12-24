@@ -415,7 +415,7 @@ def sf1():
         goc_ = bay(ai, 3 * u, goc)[0]
         im = an_sang(goc_)  # viền sáng ấm tô ở cỡ gấp ba để không phủ kín giày và găng
         a = np.array(goc_)[..., :3].astype(int)
-        khi = ndimage.binary_opening((a.min(2) > 185) & (a[..., 2] >= a[..., 0] - 1) & ((a[..., 1] >= a[..., 0] - 1) | (a.min(2) > 225)), iterations=2)
+        khi = ndimage.binary_opening((a.min(2) > 185) & (a[..., 2] >= a[..., 0] - 1) & (a[..., 1] >= a[..., 0] - 1) | (a.min(2) > 238), iterations=2)
         im.paste(goc_, mask=Image.fromarray((ndimage.binary_dilation(khi, iterations=3) * 255).astype(np.uint8)))  # khí đẩy tự sáng, không ngả theo cảnh
         dan(to, im.convert("RGBa").resize((im.width // 3, im.height // 3), Image.LANCZOS).convert("RGBA"), x, y)
     nhan(to, "Ảnh AI, concept, chưa duyệt")

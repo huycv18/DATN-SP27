@@ -37,6 +37,7 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | File | Là gì | Tình trạng | File gốc |
 |---|---|---|---|
 | [ui-the-novent.figcraft](FigCraft/ui-the-novent.figcraft) | UI đợt 1: component, HUD, màn mở đầu, Cargo | Chờ Lead duyệt | `projects/game-moi/ban-giao/figcraft/the-novent-ui.figcraft` |
+| [ui-concept-v2.figcraft](FigCraft/ui-concept-v2.figcraft) | UI bản mới theo Demo web: component và các màn ngoài không gian. Các trang khác làm dần | Đang làm, ART-65 | `art/C/18-ui/figcraft/ui-concept-v2.figcraft` |
 
 <!-- het bang -->
 
