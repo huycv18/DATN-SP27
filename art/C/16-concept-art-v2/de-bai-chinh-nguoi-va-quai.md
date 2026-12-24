@@ -67,6 +67,8 @@ Bộ dáng đầu (đấm tay, giơ đèn, gác thùng, lật hộp, gãi gáy, 
 - Việt: "Chỉnh lại logic quần áo, cơ thể của việt nhé. đang sai khớp và sai cấu trúc". Tay phải chỉ chìa ngón cái.
 - Niamh: "cho đầu tự nhiên hơn đi giờ trông không đúng giải phẫu cơ thể", "cho đứng lên xíu nữa thui", "tóc thẳng dài qua đầu gối không để xoăn nữa".
 
+- Niamh, vòng sau: "dáng mới niamh tốt nhưng sửa chân đằng sau không thể dài hơn chân trước. và tóc đang bị thuôn dần về đuôi thì sửa lại cho nó thẳng đều tới cuối đuôi tóc". Đuôi tóc cắt ngang bằng, áp cho mọi tờ của Niamh.
+
 - Niamh duyên ở đường cong, cổ tay và cách nghiêng đầu, không tạo dáng gợi cảm.
 - Không dùng dáng khoanh tay đứng yên: đó là dáng của Jonas (`cot-truyen.md` dòng 572).
 - Vòng này chỉ phác: `nhan-vat/chinh/phac-dang-viet.png` và `phac-dang-niamh.png`, mỗi tờ bốn dáng có mặt và đồ thật. Người dùng chọn rồi mới vẽ hoàn chỉnh `dang-viet.png`, `dang-niamh.png`.
