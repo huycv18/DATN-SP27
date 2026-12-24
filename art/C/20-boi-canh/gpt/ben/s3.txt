@@ -1,0 +1,5 @@
+Image 1 is a finished game illustration, isometric view at 45 degrees, assembled from several paintings. Repaint image 1 as one continuous painting in exactly the style of image 2. Keep everything at exactly the same position, size, angle, line work and color, same framing. Only heal these faults:
+1. The lattice tower with the big dish: its lower part is still a flat grey placeholder. Finish the four legs and cross braces down to the ground in the same painted metal as its upper part, legs straight and continuous, and continue the dim hull behind and between the legs.
+2. On the dim purple hull around all towers there are soft edged patches with slightly different tone, half erased plates and blurry smudges. Make the hull one clean surface: panel seams, plates, vents and pipes are crisp, complete and logical, even brightness, no smears, no cut off shapes, no straight horizontal or vertical seam lines.
+The mothership stays dim, all its windows dark and unlit.
+RULES: no new objects, no people, no creatures, no text, no letters, no numbers, no frame.

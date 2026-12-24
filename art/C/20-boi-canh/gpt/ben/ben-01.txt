@@ -1,0 +1,23 @@
+Wide 16:9 landscape game environment illustration for a 2.5D isometric space salvage game. Three reference images are attached.
+
+IMAGE 1 is the exact LAYOUT. Repaint it as a finished illustration. Every object must stay at the same position, same size and same 45 degree isometric angle as in image 1. Do not move, add, remove, resize or rotate any large object. Do not change the framing. Grey boxes are placeholders for machines: turn each one into the real machine listed below, inside the same outline.
+IMAGE 2 gives the MOOD: colors, light, richness of machine detail.
+IMAGE 3 gives the DRAWING STYLE: dark navy ink outlines of varied weight, flat matte colors in two or three tones, subtle paper grain, dashed panel seams. Ignore the person and the loose items in image 3.
+
+WHAT THE BOXES ARE, following image 1:
+- Upper left edge of the deck, from left to right: a drone station with a tall cabinet wall, a triple monitor and two small maintenance drones docked in two square charging cradles; an oxygen filling station with three tall white pressure tanks fed by one shared pipe; behind it a tall power wall with server cabinets, status lights and a control console with screens. A long row of low technical lockers with a pipe on their back runs in front of all of them.
+- Two short white and orange pillars joined by a long flat threshold plate: this is the airlock gate, floating above the deck in the middle. Keep both pillars and the plate empty.
+- Right side: a huge heavy cargo crane, the tallest object on the dock, white and orange alloy on a massive round base, with its arm reaching left and a small cargo hook hanging. Next to it a roller table with one square white cargo crate, a control cabinet and two small pressure tanks, and further right a stack of cargo crates.
+- Lower right edge: one continuous conveyor belt with rollers carrying crates from the crane, through a U shaped scanning gate with a screen, down to a round white turntable at the bottom corner, then to a square freight lift with four posts and a hanging motor.
+- A big tube and a thinner pipe go from the lift to the station on the left.
+- Lower left: two large octagonal space station modules, clean white shell with an orange band, round warm lit portholes, dark blue solar panels, a dish antenna, and on the front wall a round airlock door with a bright warm light ring. The station must read clearly as home.
+- Below the deck, lower right: the hull of a gigantic dead mothership with rows of dark windows and one single amber window. Keep it dim, flat and far away exactly as in image 1.
+
+CONNECTIONS must be real objects and continuous: pale blue lines are glowing LED strips set in the deck edge, grey tubes are pipes, dark tubes are cable trays, the two lines from the circle to the crane are a floor rail and an LED line.
+The landing circle on the deck is a ring of pale blue LED lights sunk in the floor.
+
+LIGHT: screens and LEDs pale blue #8FB4FF or cold white. Warm amber light from station portholes and door spills softly on the left edge of the deck. Orange only as a thin accent. No teal, no green, no red.
+MATERIALS: alloy, composite, glass. No wood, no oil barrels, no street lamps, no railings.
+The open middle of the deck stays completely empty and calm: plain metal floor plates with thin seams.
+BACKGROUND: indigo violet space from #3A4A9C to #27336F, violet nebula, many small stars, as in image 1.
+RULES: no people, no creatures, no loose salvage pieces, no text, no letters, no numbers, no arrows, no logos, no interface, no frame.

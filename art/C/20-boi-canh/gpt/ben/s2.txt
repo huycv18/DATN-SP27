@@ -1,0 +1,7 @@
+Image 1 is a finished game illustration, isometric view at 45 degrees, with some new parts still drawn as flat grey placeholders. Repaint image 1 as one finished painting in exactly the style of image 2. Everything that is already painted stays exactly as it is: same position, size, angle, line work, color, framing. Only finish the placeholder parts, at the same position, size and outline:
+1. Five lattice antenna towers of different heights, dim muted violet grey metal, one step darker than the dock. Each has a different head: a big parabolic dish, a mast with three stacked rings, a low rotating radar bar, a round radome dome, three tall flat panel antennas. Each has one small glowing amber warning lamp at the front corner of its platform. Pipes join the towers.
+2. The flat grey and blank areas around the towers are missing ground: continue the dim hull of the dead mothership there, panel seams, pipes and vents running on from the painted surroundings, no visible patch, same brightness as around it. Where violet starry space is next to a blank area, continue the starry space or the hull beam naturally.
+3. Lower right: the thin grey green struts under the floating mooring block with two bollards become a solid white grey alloy support bracket standing on the edge of the deck.
+4. Heal the faint straight vertical and horizontal lines in the hull, if any.
+The mothership stays dim with dark unlit windows.
+RULES: no people, no creatures, no text, no letters, no numbers, no new objects, no frame.

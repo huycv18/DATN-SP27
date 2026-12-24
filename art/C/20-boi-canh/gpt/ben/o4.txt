@@ -1,0 +1,19 @@
+Wide 16:9 landscape game environment illustration for a 2.5D isometric space salvage game. Three reference images: image 1 LAYOUT, image 2 a finished painting of the same scene, use exactly its line work, colors, light and machine design, image 3 MOOD.
+CAMERA: orthographic isometric view looking down at 45 degrees. No horizon, no vanishing point.
+STYLE: identical to image 2: clean dark navy ink outlines of varied weight, flat matte colors in two or three tones, subtle paper grain, dashed panel seams on metal, soft painted glow around lights. Not photorealistic, not 3D render, not glossy.
+LAYOUT RULE: image 1 is a grey block layout. Repaint it as a finished game illustration. Every object keeps the same position, same size, same outline and same angle. Do not move, add, remove, resize or rotate any large object and do not change the framing or crop. Turn every grey box into the real machine listed below, inside the same outline, and add rich small technical detail on it: status lights, vents, cables, handles, panels.
+FULL SCENE RULE: the whole picture is filled with drawn scenery up to every edge and corner. No empty flat color area anywhere.
+DEPTH: the dock is lit and clear. The gigantic wrecked mothership hull far below is dim, low contrast, dark indigo violet, slightly hazy, with panel seams, pipes, vents, rows of dark windows, torn edges, so it reads as distant ground and never competes with the dock. The mothership is dead: all its windows are dark and unlit, no lamps on it. Antenna towers and support trusses are also dim, muted violet grey, one step darker than the dock, without lamps at their feet.
+LIGHT: screens and LEDs pale blue #8FB4FF or cold white. Station portholes and door warm amber. Orange only as a thin accent. No teal, no green, no red.
+MATERIALS: alloy, composite, glass. No wood, no oil barrels, no street lamps.
+CONNECTIONS are real continuous objects: pale blue lines are glowing LED strips set in the deck edge, light tubes are pipes, dark tubes are cable trays.
+The open middle of the deck stays empty and calm: plain metal floor plates with thin seams.
+RULES: no people, no creatures, no loose salvage pieces, no text, no letters, no numbers, no arrows, no logos, no interface, no frame.
+CONTINUATION: part of image 1 is already a finished painting, the rest is still grey blocks. Leave the finished part exactly as it is and paint the rest so lines, colors, brightness and hull panels continue across the border with no visible seam. Match the hull brightness and tone at the border exactly, and let every panel edge, pipe and crack that reaches the border run on into the new part.
+WHAT IS IN THIS PICTURE, nothing else:
+- Left side: large octagonal space station modules cropped by the frame, clean white shell, orange band, round warm lit portholes, dark blue solar panels, a dish antenna, thin masts, small sensors. Ribbed grey connectors join them.
+- On the front wall of the brightest module: a round airlock door inside a bright warm light ring with a small ramp. This is home, warm and inviting.
+- Lower edge of the deck: one continuous roller conveyor belt carrying square crates from the crane through a U shaped scanning gate with a screen to a round white turntable at the bottom corner, then to a square freight lift with four posts, hanging motor and crate. A cabinet stands beside the lift.
+- A big tube and a thinner pipe go from the lift to the station module.
+- Lattice support trusses hold the deck from below.
+- Everywhere below: the dim hull of the wrecked mothership with panel seams, pipe pairs, vents, low blocks with rows of dark windows.
