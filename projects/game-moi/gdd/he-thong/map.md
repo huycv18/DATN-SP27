@@ -385,7 +385,16 @@ Thứ gì hiện lúc nào:
 | Địa hình, xác tàu, lối vòng | Khi bay tới gần | Không, map mới thì sương phủ lại | LOCKED |
 | Recall Beacon | Khi vào bán kính phát hiện | Không, Beacon đổi vị trí | LOCKED |
 | POI đặc biệt | Khi đã phát hiện | Không | LOCKED |
+| Ngách đang mở | Khi đã tới cách miệng ngách 9 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
+| Ngách đang đóng | Như trên, kèm dấu ✕. Chỉ trên World Map | Không | PROPOSED |
+| Hẻm | Khi đã đi qua, tức tới cách chỗ hẹp nhất 6 u. Chỉ trên World Map | Có | PROPOSED |
+| Cụm mốc lớn và The Keel | Khi đã tới cách thân khối 8 u. Chỉ trên World Map | Có | PROPOSED |
 | Trong map nhánh: khu đã vào, cửa, Beacon cố định | Khi đã vào | Có | PROPOSED |
+
+Địa danh trên World Map (PROPOSED):
+- Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào, không nói bên trong có tài nguyên hay sinh vật gì.
+- Ngách đang đóng thì biết từ ngoài miệng, theo mục 2.14 ý 13. Dấu ✕ chỉ ghi lại điều người chơi đã thấy.
+- Các khoảng cách trên đều nhỏ hơn 9,19 u, là khoảng luôn thấy quanh người chơi, nên bản đồ không báo trước thứ chưa vào khung hình. Số ở bảng `MapPlace` trong `greybox-map.json`.
 
 Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và tự nhớ (LOCKED D-EXP-49):
 
@@ -1303,3 +1312,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Camera size 6,5 (3.1, 3.5, 10), số rìa mới (2.14 ý 8), đo lại quãng trống và lách tắt (8.2) | Lead bay thử và chốt | gd-world |
 | 2026-12-24 | Bớt đá khu Gần, khu Gần không quá 0,6 viên mỗi 1000 u² (2.14, 3.1, 8.2). Luật chunk trùng chỗ đã có cổng kiểm (3.1, 6.3) | Số của Tech Lead, commit `f257e33` | gd-world |
 | 2026-12-24 | Thêm va chạm cho năm đồ đạc trong Station Cinder (6.5) | Art và Tech Lead hỏi, hiện bay xuyên qua được | gd-world |
+| 2026-12-24 | Thêm ngách, hẻm, cụm mốc và The Keel vào bản đồ sau khi phát hiện (2.12) | GDM giao cho Demo web | gd-world |

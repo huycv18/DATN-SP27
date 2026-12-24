@@ -29,7 +29,7 @@ const LUAT_GREYBOX = {
 };
 const DAY = { MovingDebris: ['Impulse', 'AwayFromHazardCenter'], Vent: ['Flow', 'StartToEnd'] };
 // Thứ được vẽ trên bản đồ. Node, Driftlife và đường về không được có (LOCKED D-EXP-49).
-const TREN_BAN_DO = { Obstacle: 'Revealed', RecoveryCorridor: 'Always', ZoneBounds: 'Always', EmberMooring: 'Always', CinderEntrance: 'Always', RecallBeacon: 'Discovered', Player: 'Always' };
+const TREN_BAN_DO = { Obstacle: 'Revealed', RecoveryCorridor: 'Always', ZoneBounds: 'Always', EmberMooring: 'Always', CinderEntrance: 'Always', RecallBeacon: 'Discovered', Player: 'Always', PocketOpen: 'Discovered', PocketClosed: 'Discovered', Passage: 'Discovered', Landmark: 'Discovered' };
 
 // Người đứng yên cho mảnh trôi đi qua: đếm số lần trúng ở độ lệch tâm `lech`, bước 1/50 giây (log GDM 135, 137).
 export function demTrungH01({ banKinh, nguoi, troi, day, giam, nhip, lech }) {

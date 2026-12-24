@@ -50,6 +50,7 @@
       "CreatureToken",
       "MapDisplay",
       "MapDisplayElement",
+      "MapPlace",
       "SpawnEntryScope",
       "SpawnRules",
       "OxygenCachePoint",
@@ -1519,7 +1520,24 @@
     {"MapDisplayElementID": "EmberMooring", "ShowWhen": "Always", "Color": "#C8D2DC", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Dấu mỏ neo ở tâm Ember Mooring"},
     {"MapDisplayElementID": "CinderEntrance", "ShowWhen": "Always", "Color": "#B478FF", "Status": "PROPOSED", "Source": "gd-world, GD-088", "Note": "Dấu tím ở cửa Cinder. Greybox coi như truyện đã nhắc tới Cinder"},
     {"MapDisplayElementID": "RecallBeacon", "ShowWhen": "Discovered", "Color": "#50DCFF", "Status": "LOCKED", "Source": "D-EXP-49, map.md 2.12", "Note": "Hiện khi tới trong RecallDiscoveryRadius, giữ tới hết chuyến"},
-    {"MapDisplayElementID": "Player", "ShowWhen": "Always", "Color": "#FFFFFF", "Status": "PROPOSED", "Source": "gd-world, GD-088", "Note": "Mũi tên theo hướng mặt"}
+    {"MapDisplayElementID": "Player", "ShowWhen": "Always", "Color": "#FFFFFF", "Status": "PROPOSED", "Source": "gd-world, GD-088", "Note": "Mũi tên theo hướng mặt"},
+    {"MapDisplayElementID": "PocketOpen", "ShowWhen": "Discovered", "Color": "#FFD66E", "Minimap": true, "Keep": "Trip", "Status": "PROPOSED", "Source": "GDM 2026-12-24, map.md 2.12", "Note": "Ngách đang mở. Hiện khi đã tới gần một miệng của nó, dấu nhỏ trên Minimap"},
+    {"MapDisplayElementID": "PocketClosed", "ShowWhen": "Discovered", "Color": "#8C8678", "Minimap": false, "Keep": "Trip", "Status": "PROPOSED", "Source": "GDM 2026-12-24, map.md 2.12", "Note": "Ngách đang đóng. Như trên, kèm dấu ✕, không lên Minimap"},
+    {"MapDisplayElementID": "Passage", "ShowWhen": "Discovered", "Color": "#C8D2DC", "Minimap": false, "Keep": "World", "Status": "PROPOSED", "Source": "GDM 2026-12-24, map.md 2.12", "Note": "Hẻm đã đi qua. Chỗ và bán kính ở MapPlace"},
+    {"MapDisplayElementID": "Landmark", "ShowWhen": "Discovered", "Color": "#C8A4D6", "Minimap": false, "Keep": "World", "Status": "PROPOSED", "Source": "GDM 2026-12-24, map.md 2.12", "Note": "Năm cụm mốc lớn và The Keel, khi đã tới gần. Chỗ và bán kính ở MapPlace"}
+  ],
+  "MapPlace": [
+    {"MapPlaceID": "POCKET-MOUTH", "MapDisplayElementID": "PocketOpen", "Name": null, "Path": null, "DiscoveryRadius": 9, "Note": "Dùng chung cho mọi ngách, mở hay đóng: khoảng cách tới Mouths[].Center trong map-dang-a.json. Các hàng dưới: khoảng cách tới đường Path"},
+    {"MapPlaceID": "PS-KEELPASS", "MapDisplayElementID": "Passage", "Name": "Hẻm Sống Tàu", "Path": [[172, 88]], "DiscoveryRadius": 6},
+    {"MapPlaceID": "PS-BROKENNECK", "MapDisplayElementID": "Passage", "Name": "Cổ Gãy", "Path": [[304, 98]], "DiscoveryRadius": 6},
+    {"MapPlaceID": "PS-STERNGAP", "MapDisplayElementID": "Passage", "Name": "Khe Đuôi", "Path": [[302, -36]], "DiscoveryRadius": 6},
+    {"MapPlaceID": "PS-TWINHULL", "MapDisplayElementID": "Passage", "Name": "Hẻm Đôi Thân", "Path": [[112, -48]], "DiscoveryRadius": 6},
+    {"MapPlaceID": "LM-TWINSPIRE", "MapDisplayElementID": "Landmark", "Name": "Tháp Đôi", "Path": [[80, 24], [80, 48]], "DiscoveryRadius": 12},
+    {"MapPlaceID": "LM-LONGHULL", "MapDisplayElementID": "Landmark", "Name": "Thân Tàu Dài", "Path": [[201, -57], [281, -54]], "DiscoveryRadius": 12},
+    {"MapPlaceID": "LM-BROKENYARD", "MapDisplayElementID": "Landmark", "Name": "Bãi Tàu Vỡ", "Path": [[221.5, 131.9], [258.5, 112.1]], "DiscoveryRadius": 15},
+    {"MapPlaceID": "LM-STONECROWN", "MapDisplayElementID": "Landmark", "Name": "Vương Miện Đá", "Path": [[391, 70], [413, 78]], "DiscoveryRadius": 17},
+    {"MapPlaceID": "LM-COLDVAULT", "MapDisplayElementID": "Landmark", "Name": "Kho Lạnh", "Path": [[385.4, -72.2], [414.6, -47.8]], "DiscoveryRadius": 20},
+    {"MapPlaceID": "LM-KEEL", "MapDisplayElementID": "Landmark", "Name": "The Keel", "Path": [[171, 0], [289, 68]], "DiscoveryRadius": 30}
   ],
   "ExtractionProfile": [
     {
@@ -2900,6 +2918,7 @@
     {"Table": "CreatureToken", "Fields": ["GroupMin", "GroupMax", "DetectionRadius"], "Status": "PROPOSED", "Source": "config/chuong-1/CreatureStats.csv"},
     {"Table": "CreatureToken", "Fields": ["ScatterRadius"], "Status": "PROPOSED", "Source": "gd-world, GD-088"},
     {"Table": "MapDisplay", "Fields": ["Orientation", "FollowsPlayer", "ViewRadius", "PanelSize", "PixelPerU", "Anchor", "Margin", "BackgroundOpacity", "MinObstacleSize"], "Status": "PROPOSED", "Source": "gd-world, GD-088. Góc trên phải và lề 5% theo ux-ui.md 2.1, HUD-19"},
+    {"Table": "MapPlace", "Fields": ["Path", "DiscoveryRadius"], "Status": "PROPOSED", "Source": "map.md 2.12, 3.11"},
     {"Table": "MapDisplayElement", "Fields": ["Color"], "Status": "PROPOSED", "Source": "gd-world, GD-088. Status trong từng dòng chỉ nói về ShowWhen"},
     {"Table": "MapDisplay", "Fields": ["ToggleKey"], "Status": "REFERENCE", "Source": "ux-ui.md 2.6c"},
     {"Table": "SpawnEntry", "Fields": ["Weight", "MinCount"], "Status": "PROPOSED", "Source": "config/chuong-1/SpawnEntry.csv. Hai dòng Ember Mooring là REFERENCE, map.md 2.4"},
