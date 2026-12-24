@@ -1,7 +1,32 @@
 // Đường viền gấp khúc của map có hình dáng (map.md 2.14). vien: mảng [x, z], điểm cuối nối về điểm đầu.
 
+// Viền dài thì chia cạnh theo dải cao 4 u, mỗi lần dò chỉ xét cạnh cùng dải. Kết quả y hệt dò hết. Mảng viền không sửa tại chỗ sau khi dựng.
+const DAI = 4;
+const chiaDai = new WeakMap();
+function canhCungDai(vien, z) {
+  let o = chiaDai.get(vien);
+  if (!o) {
+    o = new Map();
+    for (let i = 0, j = vien.length - 1; i < vien.length; j = i++) {
+      const [a, b] = [vien[i][1], vien[j][1]];
+      for (let k = Math.floor(Math.min(a, b) / DAI); k <= Math.floor(Math.max(a, b) / DAI); k++) { if (!o.has(k)) o.set(k, []); o.get(k).push(vien[i], vien[j]); }
+    }
+    chiaDai.set(vien, o);
+  }
+  return o.get(Math.floor(z / DAI)) ?? [];
+}
+
 export function trongVien(vien, x, z) {
   let trong = false;
+  if (vien.length > 40) {
+    const ds = canhCungDai(vien, z);
+    for (let i = 0; i < ds.length; i += 2) {
+      const [ax, az] = ds[i];
+      const [bx, bz] = ds[i + 1];
+      if ((az > z) !== (bz > z) && x < ((bx - ax) * (z - az)) / (bz - az) + ax) trong = !trong;
+    }
+    return trong;
+  }
   for (let i = 0, j = vien.length - 1; i < vien.length; j = i++) {
     const [ax, az] = vien[i];
     const [bx, bz] = vien[j];

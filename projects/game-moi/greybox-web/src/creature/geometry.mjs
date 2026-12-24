@@ -49,9 +49,32 @@ export function lineOfSight(map, ax, az, bx, bz) {
   return true;
 }
 
+// Vật cản đứng yên chia theo ô 8 u, mỗi con chỉ xét vật quanh nó. Trong ô giữ thứ tự gốc nên kết quả y hệt dò hết.
+const O = 8;
+const LE = 3; // u, ô nới thêm chừng này nên chỉ dùng cho bán kính tới 3 u
+const chiaO = new WeakMap();
+function vatQuanh(solids, x, z, r) {
+  if (r > LE || solids.length < 40) return solids;
+  let o = chiaO.get(solids);
+  if (o?.n !== solids.length) {
+    o = { n: solids.length, ds: new Map() };
+    for (const s of solids) {
+      const k = LE + (s.shape === 'circle' ? s.r : (s.w + s.d) / 2);
+      for (let i = Math.floor((s.x - k) / O); i <= Math.floor((s.x + k) / O); i++) for (let j = Math.floor((s.z - k) / O); j <= Math.floor((s.z + k) / O); j++) {
+        const khoa = i * 4096 + j;
+        if (!o.ds.has(khoa)) o.ds.set(khoa, []);
+        o.ds.get(khoa).push(s);
+      }
+    }
+    chiaO.set(solids, o);
+  }
+  return o.ds.get(Math.floor(x / O) * 4096 + Math.floor(z / O)) ?? [];
+}
+
 function deepest(map, x, z, r) {
   let best = null;
-  for (const list of blockers(map)) {
+  const [vat, cua] = blockers(map);
+  for (const list of [vatQuanh(vat, x, z, r), cua]) {
     for (const s of list) {
       const reach = r + (s.shape === 'circle' ? s.r : (s.w + s.d) / 2);
       if (Math.abs(x - s.x) > reach || Math.abs(z - s.z) > reach) continue;

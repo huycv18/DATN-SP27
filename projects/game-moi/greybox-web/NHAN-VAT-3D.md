@@ -94,7 +94,7 @@ Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model:
 | Nét vẽ | `tools/nhan-vat-3d/cat_hinh.py` cắt góc trước, nghiêng, sau thành hình phủ `anh/nhan-vat/*.webp`, shader chọn góc theo hướng bề mặt |
 | Chỗ bị che trong tranh | Lấp bằng màu cạnh đó hoặc màu nền của bộ phận. Sọc cam, hồng ở tay và đùi được kéo thẳng cho ba góc khớp nhau |
 | Nét mực | Mỗi bộ phận có viền riêng, thêm viền ngoài quanh cả người |
-| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, hai lọn trước vai, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
+| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic. Tóc thả của Niamh ở đồ trạm: ôm lưng, đuôi ba lọn, chừa trán và mặt, hai đốt dưới có khớp, chạy thì lệch tối đa khoảng 20 độ (`TOC` ở `dung.mjs`, theo `chinh/turnaround-niamh-v2.png`) |
 
 Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.
 

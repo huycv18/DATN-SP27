@@ -172,3 +172,27 @@ test('thân tàu: vát và gãy nằm trong hộp va chạm, boong phủ chỗ g
   const noc = chiaLat(lon, [[-6, -2, 0, 2], [0, -2, 6, 1]]).flatMap((o) => o.lang.at(-1).noc);
   assert.ok(Math.abs(noc.reduce((s, p) => s + dt(p), 0) - lon.lang.at(-1).vong.reduce((s, v) => s + dt(v.q), 0)) < 0.05);
 });
+
+test('dò va chạm theo ô và theo dải cho kết quả y hệt dò hết, trên map Vành đai thật', async () => {
+  const { isFree } = await import('../src/creature/geometry.mjs');
+  const { contactWith } = await import('../src/player/collision.mjs');
+  const { map } = (await the()).ctx;
+  const vien = map.rim.vien;
+  assert.ok(vien.length > 40 && map.solids.length > 40);
+  const dem = [0, 0];
+  for (let i = 0; i < 4000; i++) {
+    const x = -20 + ((i * 7.31) % 520);
+    const z = i % 5 ? -130 + ((i * 3.77) % 360) : vien[i % vien.length][1]; // cả điểm ngang đúng đỉnh viền
+    let trong = false;
+    for (let a = 0, b = vien.length - 1; a < vien.length; b = a++) {
+      const [[ax, az], [bx, bz]] = [vien[a], vien[b]];
+      if ((az > z) !== (bz > z) && x < ((bx - ax) * (z - az)) / (bz - az) + ax) trong = !trong;
+    }
+    assert.equal(trongVien(vien, x, z), trong, `viền ${x} ${z}`);
+    const r = 0.3 + (i % 4) * 0.5;
+    const trongTrai = ![...map.solids, ...(map.doors ?? []).filter((d) => !d.open)].some((s) => contactWith(s, x, z, r));
+    assert.equal(isFree(map, x, z, r), trongTrai, `vật rắn ${x} ${z} ${r}`);
+    dem[0] += trong; dem[1] += !trongTrai;
+  }
+  assert.ok(dem[0] > 100 && dem[1] > 100, `mẫu thử quá lệch: ${dem}`);
+});
