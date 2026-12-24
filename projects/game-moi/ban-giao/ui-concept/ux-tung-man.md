@@ -198,3 +198,213 @@ Không vẽ tài nguyên, sinh vật, đường đi, ước lượng Oxy (D-EXP-
 Chọn, khóa, thiếu đồ không áp dụng.
 
 **Phím và chuột:** M mở, M hoặc Esc đóng. Mũi tên đi qua các địa danh đã biết để đọc. Không đặt đánh dấu (TBD-10). Đang bay thì game vẫn chạy.
+
+## U2 Ba khung dùng lại
+
+Màn U2 dựng trên ba khung dưới. Trạng thái và phím theo mục "Chung cho mọi màn", mỗi màn chỉ ghi phần khác.
+
+| Khung | Phần | x | y |
+|---|---|---|---|
+| K1 ba cột | Đầu: tên màn trái, Tally và nút Đóng phải | 58-1862 | 32-96 |
+| | Cột danh sách | 58-600 | 120-940 |
+| | Cột chi tiết (khung trắng ngà) | 624-1420 | 120-940 |
+| | Cột hành động | 1444-1862 | 120-940 |
+| | Đáy: nút chính bên phải | 1444-1862 | 968-1048 |
+| K2 hộp giữa | Hộp, cảnh sau tối 50% | 560-1360 | 220-860 |
+| | Hàng nút đáy hộp: lui trái, chính phải | 600-1320 | 764-832 |
+| K3 kết quả | Tiêu đề căn giữa | 360-1560 | 90-170 |
+| | Nội dung | 288-1632 | 210-900 |
+| | Nút chính | 800-1120 | 940-1012 |
+
+Phím chung: mũi tên đi trong cột, trái phải đổi cột, Enter làm, Esc lui. Chuột bấm thẳng. Mở màn thì focus ở thứ người chơi cần nhất, ghi ở từng màn.
+
+## U2.1 Kho (UI-12), K1
+
+**Vào để:** xem mình đang có gì và nó dùng vào đâu.
+**Đọc:** 1 lưới món, 2 số lượng, 3 "dùng cho". **Bỏ được:** ô tìm (chưa đủ món để cần), kg mỗi đơn vị trên thẻ (chỉ ở chi tiết).
+
+| Cột | Nội dung |
+|---|---|
+| Trái x 58-300 | Nhóm: Tất cả, Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư. Nhóm trống thì ẩn |
+| Giữa x 324-1420 | Lưới thẻ 150 x 170, 7 cột, cuộn. Thẻ: icon 96, số lượng, sao. Tên chỉ hiện ở chi tiết và khi trỏ |
+| Phải | Tên, số lượng, kg, "Dùng cho" tối đa 4 dòng |
+
+Trống: hình kệ rỗng, "Kho chưa có gì. Ra ngoài nhặt về." Focus: thẻ đầu. Đóng bằng Esc hoặc Tab.
+
+## U2.2 Xưởng (UI-13), K1
+
+**Vào để:** biết chế được gì ngay và còn thiếu gì.
+**Đọc:** 1 dấu đủ, thiếu ở danh sách, 2 vật liệu, 3 nút Chế. **Bỏ được:** chữ "Đủ", "Thiếu" viết đầy trên từng dòng (dùng ✓ và ✕), mô tả dài của thành phẩm.
+
+| Cột | Nội dung |
+|---|---|
+| Trên x 58-600, y 120-176 | Thẻ Chế, Nâng cấp |
+| Trái, y 192-940 | Công thức, dòng cao 72: icon, tên, ✓ hoặc ✕ hoặc ổ khóa |
+| Giữa | Hình thành phẩm 240, rồi từng vật liệu: icon, "{có}/{cần}", ✓ hoặc ✕ |
+| Phải | Bộ - số +, "Chế" (chính), "Chế phần thiếu" khi thiếu bán thành phẩm |
+
+Thiếu: nút Chế tắt, lý do một dòng ngay trên. Xong: dải "{item} đã chế xong" y 956, 2 giây. Focus: công thức đầu tiên đủ vật liệu.
+
+## U2.3 Nâng cấp (UI-16), K1
+
+**Vào để:** chọn một chỉ số để mạnh lên.
+**Đọc:** 1 trước và sau, 2 giá, 3 nút. **Bỏ được:** câu tả hiệu ứng khi đã có hai số.
+
+| Cột | Nội dung |
+|---|---|
+| Trái | Track: icon nâng cấp, tên, chấm cấp (đặc là đã có). Hai nhóm "Của bạn", "Chung cả nhóm" |
+| Giữa | Số trước, mũi tên, số sau, cỡ 56 |
+| Phải | Vật liệu, Tally, "Nâng cấp" |
+
+Hết cấp: chấm đầy, "Tối đa", không có nút. Nâng xong: số sau nhảy vào chỗ số trước, chấm cấp đầy thêm một. Focus: track đầu tiên nâng được.
+
+## U2.4 Shop (UI-15), K1
+
+**Vào để:** mua thứ không nhặt được, nhất là van cho động cơ.
+**Đọc:** 1 món cần cho chương, 2 giá, 3 còn lại sau khi mua. **Bỏ được:** "còn {n} hôm nay" khi còn nhiều hơn 1.
+
+| Cột | Nội dung |
+|---|---|
+| Trái x 58-900 | Dòng cao 88: icon, tên, giá căn phải. Món tiến trình nằm đầu, có ghim |
+| Giữa và phải x 924-1862 | Icon lớn, tên, công dụng một dòng, "Có {a}, mua xong còn {b}", nút "Mua" |
+
+Hết hàng: dòng gạch chéo, "Hết hôm nay". Thiếu tiền: giá kèm ✕, "Còn thiếu {n} Tally". Trống: "Hôm nay không có hàng". Focus: món tiến trình.
+
+## U2.5 Cửa khí (UI-11), K1
+
+**Vào để:** chọn đồ mang theo rồi ra ngoài.
+**Đọc:** 1 bốn ô đang đeo, 2 nút đi, 3 Oxy và kg. **Bỏ được:** mô tả món khi không focus, nút World Map cỡ to (thu thành "M Bản đồ" ở đầu màn).
+
+| Phần | x | y |
+|---|---|---|
+| Trang bị đang có, lưới 2 cột | 58-600 | 120-940 |
+| Nhân vật đứng, bốn ô 1-4 quanh người | 624-1420 | 120-800 |
+| Oxy {n}, Cargo {n} kg | 624-1420 | 830-920 |
+| Món đang focus: tên, một dòng | 1444-1862 | 120-520 |
+| "Sẵn sàng" | 1444-1862 | 968-1048 |
+
+Ô 1 khóa (Tether). Ô trống nét đứt. Món đã đeo có ✓. Đêm chưa mở: nút "Đi đêm" khóa kèm lý do. Focus: nút Sẵn sàng. Phím 1-4 chọn ô.
+
+## U2.6 Sửa khoang (UI-17), K2
+
+**Vào để:** sửa một khoang và biết sửa xong được gì.
+**Đọc:** 1 "Mở: {thứ}", 2 vật liệu, 3 nút Sửa. **Bỏ được:** trạng thái "Hỏng".
+
+Trong hộp từ trên: hình khoang đã sửa (cắt từ tranh 05) 360 x 220, tên khoang, "Mở: {thứ}", vật liệu "{có}/{cần}" từng dòng, Quay lại và Sửa.
+Thiếu: Sửa tắt, "Không đủ vật liệu". Khóa: ổ khóa và tên người cần cứu, không có nút Sửa. Xong: hộp đóng, khoang trên tranh sáng dần trong 1 giây. Focus: Sửa khi đủ, Quay lại khi thiếu.
+
+## U2.7 Động cơ (UI-18), K2 nới rộng x 288-1632
+
+**Vào để:** xem còn thiếu gì để sang chương.
+**Đọc:** 1 ba ô điều kiện, 2 nơi kiếm, 3 nút lắp. **Bỏ được:** đoạn giải thích.
+
+Ba ô 400 x 360 ngang hàng: Van tiết lưu, Lõi Scrapmaw, Vật liệu. Mỗi ô: icon lớn, ✓ hoặc ✕, một dòng "Mua ở Shop", "Hạ Scrapmaw", "Nhặt ngoài bãi vỡ". Bấm ô chưa xong không đi đâu. Đủ ba: nút "Lắp giai đoạn" sáng và nhận focus.
+
+## U2.8 Sổ tay (UI-19), K1
+
+**Vào để:** nhớ lại việc đang làm và điều đã học.
+**Đọc:** 1 mục tiêu hiện tại, 2 danh sách, 3 nội dung. **Bỏ được:** ngày đạt của từng mốc (để trong nội dung).
+
+Cột trái là thẻ mục có icon, x 58-300. Danh sách x 324-800. Nội dung khung trắng ngà x 824-1862, chữ rộng tối đa 720. Mốc xong có ✓. Mục chưa có gì thì ẩn. Focus: "Mục tiêu hiện tại". J hoặc Esc đóng.
+
+## U2.9 Chọn buổi tối (UI-38), K3
+
+**Vào để:** chọn một trong ba việc cho tối nay.
+**Đọc:** 1 ba tranh, 2 tên, 3 một dòng. **Bỏ được:** đoạn mô tả.
+
+Ba thẻ 420 x 520 ở x 306-726, 750-1170, 1194-1614, y 240-760: Giờ giao thương (tranh cảng), Đi đêm (tranh map đêm), Ngủ (tranh buồng). Thẻ khóa: sọc, ổ khóa, lý do. Focus: thẻ đúng mục tiêu chương, không có thì Giờ giao thương. Trái phải, Enter, Esc về trạm. Không có nút chính riêng.
+
+## U2.10 Chuẩn bị bán (UI-14), K1
+
+**Vào để:** chọn bán gì, hiểu nạp thừa là mất.
+**Đọc:** 1 Menu đang chọn, 2 cảnh báo mất, 3 Mở bán. **Bỏ được:** phẩm cấp viết chữ (dùng sao), giá lặp ở cột Menu.
+
+| Cột | Nội dung |
+|---|---|
+| Trái | Món làm được, theo họ: icon, tên, giá, "tối đa {n}". Enter thêm vào Menu |
+| Giữa | Menu 4 ô cố định, ô trống nét đứt, mỗi ô bộ - số + và Bỏ |
+| Phải | Nguyên liệu sẽ nạp, dải cảnh báo tam giác "Nạp mà không bán là mất" luôn hiện |
+| Đáy | Quay lại (trái x 58-300), "Mở bán" (phải) |
+
+Trống: "Không đủ nguyên liệu cho món nào". Menu rỗng: Mở bán tắt, "Chọn ít nhất một món". Mở bán qua hộp xác nhận. Đơn hướng dẫn: Menu chọn sẵn, không bỏ được.
+
+## U2.11 HUD cảng (UI-40)
+
+**Vào để:** biết tàu nào cần gì và máy có kẹt không.
+**Đọc:** 1 đơn trên tàu, 2 thanh kiên nhẫn, 3 giờ còn lại. **Bỏ được:** dòng gợi ý khi không có gì kẹt, tên món dạng chữ trên đơn (dùng icon), Menu còn lại dạng chữ (icon và số).
+
+| Phần | x | y |
+|---|---|---|
+| Menu còn lại: icon và số | 96-260 | 150-480 |
+| Giờ còn lại | 840-1080 | 54-110 |
+| Tally phiên | 1620-1824 | 54-110 |
+| Một dòng gợi ý | 560-1360 | 970-1026 |
+| Đơn, dịch vụ | Trên tàu | Đơn trái, dịch vụ phải, kiên nhẫn dưới đơn |
+| Chất thải, nhiệt | Cạnh máy | Thanh dọc, chữ từ ngưỡng (chất thải 70%) |
+| Đang cầm | Trên đầu người | Icon 56 |
+| Thẻ tại chỗ (UI-46) | Cạnh thiết bị, rộng 280 | Tên việc, thanh, "Giữ E" |
+
+Kiên nhẫn ba mức: vạch đặc, vạch sọc, nhấp nháy kèm tam giác. Máy kẹt: biểu tượng tam giác lớn trên máy và lý do một dòng. Dock ngoài khung: thẻ nhỏ ở mép cùng phía.
+
+## U2.12 Báo cáo phiên (UI-43), K3
+
+**Vào để:** biết lời bao nhiêu và đã phí gì.
+**Đọc:** 1 Tổng Tally, 2 Mất, 3 đơn giao được. **Bỏ được:** dòng doanh thu, tip, dịch vụ bằng 0, câu "Quyền đã mở không bị thu hồi" (chỉ hiện khi Hạng tụt).
+
+Tổng Tally cỡ 56 ở y 230-310. Dưới là hai khung: trái "Kiếm được" (đơn, doanh thu, tip, dịch vụ, uy tín và Hạng), phải "Mất" viền tam giác (nguyên liệu nạp thừa, tàu bỏ đi). Hàng icon thành phẩm về kho dưới cùng. Không mất gì thì khung phải ghi "Không phí gì". Focus: Tiếp tục.
+
+## U2.13 Thua chuyến (UI-35), K3
+
+**Vào để:** chọn một món giữ lại.
+**Đọc:** 1 "Chọn 1 món giữ lại", 2 lưới món, 3 cái sẽ mất. **Bỏ được:** danh sách "Mất" bằng chữ (làm mờ và gạch trên lưới là đủ).
+
+Lưới thẻ x 288-1280, khung kết quả x 1304-1632: món đang chọn cỡ lớn, "Vật nhiệm vụ không mất", "Không sao, chuyến sau đi tiếp." sau khi bấm. Món không chọn mờ 50% có dấu ✕. Không đồng hồ, Esc không đóng. Trống: "Không có gì để mất" và Tiếp tục. Focus: món giá trị nhất, chọn sẵn.
+
+## U2.14 Về tới trạm (UI-36), K3
+
+**Vào để:** thấy mang về được gì.
+**Đọc:** 1 lưới đồ, 2 tổng kg, 3 đồ mục tiêu đã đủ chưa. **Bỏ được:** tên ngày và pha.
+
+Tiêu đề "Đã về trạm, {kg} kg". Lưới icon lớn hiện lần lượt 0,1 giây mỗi món. Nếu có mục tiêu sửa: dải "{khoang}: {có}/{cần}" dưới lưới, đủ thì ✓ và "Sửa được rồi". Trống: "Chuyến trống". Enter tiếp tục.
+
+## U2.15 Kết chương, K3
+
+**Vào để:** biết đã xong chương 1.
+**Đọc:** 1 cảnh động cơ sáng, 2 ba số liệu, 3 lời mời góp ý. Nền là tranh `tram/05`. Ba số liệu cỡ 42 ngang hàng, ba câu cuối theo `demo-d4.md` mục 5. Nút "Chơi tiếp" (chính) và "Về màn mở đầu".
+
+## U2.16 Màn mở đầu (UI-01), căn trái
+
+GDM đã đổi sang căn trái. Nội dung theo `demo-d4.md` mục 1.
+
+| Phần | x | y |
+|---|---|---|
+| Logo | 96-736 | 90-400 |
+| Câu giới thiệu | 96-736 | 420-460 |
+| Nút, rộng 420, cao 72 | 96-516 | 500-760 |
+| Bảng phím | 96-736 | 800-1026 |
+| Tranh nền | 760-1920 | 0-1080 |
+
+Focus: "Chơi tiếp", chưa có bản lưu thì "Thế giới mới". Esc không làm gì.
+
+## U2.17 Tạm dừng (UI-50), cài đặt (UI-51)
+
+**Tạm dừng.** Vào để quay lại chơi hoặc rời đi. Cột trái x 96-516, y 260-760, cảnh sau tối 60%: Tiếp tục (chính, focus), Sổ tay, Cài đặt, Về màn mở đầu. Esc đóng.
+
+**Cài đặt.** Vào để chỉnh cho dễ nhìn. K2: mỗi dòng tên bên trái, giá trị bên phải có hai mũi tên. Trái phải đổi giá trị, thấy ngay. Chỉ hiện mục đã chạy được. Esc đóng.
+
+## U2.18 Xác nhận (UI-54) và ngủ (UI-44), K2 thu gọn x 640-1280, y 340-740
+
+**Xác nhận.** Câu hỏi cỡ 30, tối đa hai dòng hệ quả có số. Quay lại bên trái, nhận focus, là nút chính. Nút làm việc đó bên phải, viền cảnh báo, ghi đúng việc ("Ghi đè", "Thả"). Esc là Quay lại.
+
+**Ngủ.** "Ngày {n}" sang "Ngày {n+1}" cỡ 56, một dòng nhắc pha chưa dùng. Đang lưu thì nút tắt kèm "Đang lưu". Focus: Ngủ.
+
+## Chỗ lệch với `ux-ui.md` hiện hành
+
+| Chỗ | Đổi ở đây | Đề xuất |
+|---|---|---|
+| 2.14 UI-31: lưới 6 x 4 và dải trang bị | Danh sách xếp theo nên thả gì, bỏ dải trang bị | Thử ở Demo, ổn thì sửa 2.14 |
+| 2.14 UI-10: lưới 3 x 3 | Tranh mặt cắt | Sửa 2.14 sau khi U1 chốt |
+| 2.14 UI-12: ô tìm, 6 cột | Bỏ ô tìm, 7 cột | Thêm ô tìm khi số món vượt 40 |
+| 2.14 UI-01: cảnh bên phải từ 45% | Tranh từ x 760, logo rộng 640 | Như trên |
+| Map: câu tả dưới mọi tên (Lead 2026-12-24) | Vùng giữ câu tả, hẻm, ngách, cụm mốc chỉ hiện khi trỏ | Cần GDM xác nhận, chưa thì Art vẽ đủ câu |
+| Demo có chuỗi "Thả" và "Nạp mà không bán là mất" | Chữ ngắn hơn chuỗi hiện có | Art dùng chuỗi trong `strings.tsv`, đổi chữ để đợt sau |
