@@ -1005,7 +1005,7 @@ Nguồn tra:
 | Game | The Novent |
 | Thế giới | United Accord, Cradle, Seed Station, Solace, The Scattering, The Wake, The Lattice, Lodestar Survey, Tally, The Meeting War, Sennar (hành tinh, ngoài map) |
 | Trạm con | Station Ember, Station Lantern, Station Cinder, Station Wick, Station Flint, The Raft |
-| Nơi khác (tên vùng do gd-world giữ) | Ember Anchorage, Shepherd Belt, Glass Nebula, Veyl Waypost, Warden Rig, The Hearth |
+| Nơi khác (tên vùng do gd-world giữ) | Ember Anchorage, Shepherd Belt, Glass Nebula, Veyl Waypost, Warden Rig, The Hearth, The Great Hollow, The Keel |
 | Chủng tộc | The Veyl (tên chung), Oru, Sennari, Brakk, Aelith, Kesh |
 | Sinh vật | Driftlife. Tên loài và boss đã chốt ở combat-driftlife.md |
 | Tổ Ember | Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle |
