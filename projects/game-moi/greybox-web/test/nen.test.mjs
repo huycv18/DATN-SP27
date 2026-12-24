@@ -775,7 +775,7 @@ const near2 = (a, b) => Math.abs(a - b) < 1e-9;
 
 test('đổi cảnh: camera nhảy tới người, Cinder có vách, vật đặt sẵn, không có sao', async () => {
   const shot = await inCinder({ x: 16, z: 15 });
-  near(shot.entered.x, 1.5, 0.01);
+  near(shot.entered.x, 3, 0.01); // người vào ở x = 1,5, tâm camera dừng ở biên x = 3
   near(shot.entered.z, 6, 0.01);
   const { ctx } = shot.world;
   assert.equal(ctx.map.scene, 'cinder');
@@ -1567,6 +1567,22 @@ test('camera: đứng ở cửa khí Ember thì lệch về trạm, bay ra xa th
   assert.ok(q.x > 480 && q.x < 1440 && q.y > 200 && q.y < 880, `người ở ${q.x.toFixed()}, ${q.y.toFixed()}`);
   assert.equal(truotVeTram(map, { x: 14, z: 36 }), null);
   assert.equal(truotVeTram({ ...map, scene: 'cinder' }, { x: 0, z: 36 }), null);
+});
+
+test('camera: tâm dừng ở biên cảnh của bến và Cinder, người đi tiếp ra mép mà vẫn trong màn', async () => {
+  const { bienCamera, createFollow } = await import('../src/core/camera.mjs');
+  const wake = bienCamera({ scene: 'wake', spawn: { x: 0, z: 36 } });
+  const cinder = bienCamera({ scene: 'cinder', spawn: { x: 1.5, z: 6 } });
+  assert.equal(bienCamera(null), null);
+  for (const [bien, [x, z], [cx, cz]] of [[wake, [-5.5, 50], [-2, 50]], [cinder, [0.5, 1], [3, 3]], [cinder, [63, 23], [61, 21]], [cinder, [30, 12], [30, 12]]]) {
+    const cam = createCamera({ x, z, size: 5.7, smoothTime: 0.25, deadZone: 0 });
+    const f = createFollow(cam);
+    f.snap(x, z, bien);
+    for (let i = 0; i < 100; i++) f.update(x, z, 0.02, null, bien);
+    near(cam.x, cx, 0.02); near(cam.z, cz, 0.02);
+    const q = cam.toScreen(x, z, 0.5);
+    assert.ok(Math.abs(q.x - 960) <= 480 && q.y > 60 && q.y < 1020, `người ở ${q.x.toFixed()}, ${q.y.toFixed()}`);
+  }
 });
 
 test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về phía con trỏ, súng ngắn hay ngắm gần thì không', async () => {

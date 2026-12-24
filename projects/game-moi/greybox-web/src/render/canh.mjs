@@ -106,7 +106,7 @@ export function createCanh({ g, painter, ctx, calm }) {
       const ds = images?.all?.('canh:wake') ?? [];
       if (!ds.length) return null;
       const khoa = `${images.version}|${P.yawDeg}|${P.pitchDeg}`;
-      if (nho?.khoa !== khoa) nho = { khoa, ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };
+      if (nho?.khoa !== khoa) nho = { khoa, thay: new Set(ds.flatMap((e) => e.room.thay ?? [])), ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };
       return nho;
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */

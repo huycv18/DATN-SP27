@@ -37,7 +37,7 @@ export function readImage(raw) {
   const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
   if (row.type === 'room') {
     if (!diem(raw.at) || !diem(raw.anchor) || !raw.room || (raw.foot && !raw.foot.every(diem))) return null;
-    row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null, lop: raw.lop ?? null, tam: diem(raw.tam) ? raw.tam : null, chop: positive(raw.chop), mon: raw.mon ?? null, nhip: Array.isArray(raw.nhip) && raw.nhip.length === 3 && raw.nhip[2] > 0 ? raw.nhip : null, quay: Array.isArray(raw.quay) && raw.quay[0] > 0 ? raw.quay : null };
+    row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null, lop: raw.lop ?? null, tam: diem(raw.tam) ? raw.tam : null, chop: positive(raw.chop), thay: Array.isArray(raw.thay) ? raw.thay : null, mon: raw.mon ?? null, nhip: Array.isArray(raw.nhip) && raw.nhip.length === 3 && raw.nhip[2] > 0 ? raw.nhip : null, quay: Array.isArray(raw.quay) && raw.quay[0] > 0 ? raw.quay : null };
   }
   if (cells.length) row.cells = cells;
   if (row.type === 'trim' && (!EDGES.includes(row.edge) || (row.edge !== 'corner' && !row.base.len))) return null;

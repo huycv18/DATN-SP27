@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join } from 'node:path';
 
 const ANH = 'greybox-web/anh';
-const TRAN_MB = 12; // đề bài Demo web
+const TRAN_MB = 24; // GDM nâng 2026-12-25 cho hình bối cảnh, phần chưa cần nạp sau khi mở trang
 const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
 const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim', 'room']);
 const NOI = new Set(['ingrid', 'linh', 'tikko']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói

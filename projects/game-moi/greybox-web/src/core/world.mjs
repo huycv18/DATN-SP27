@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera } from './camera.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
@@ -79,7 +79,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   const follow = createFollow(camera);
   const snapToPlayer = () => {
     const p = ctx.player;
-    if (p) follow.snap(p.x, p.z);
+    if (p) follow.snap(p.x, p.z, bienCamera(ctx.map));
     else {
       const start = data?.MapBounds?.PlayerStart;
       if (start) follow.snap(start[0], start[1]);
@@ -117,7 +117,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     else if (ctx.player && where === 'trip') {
       const sung = ctx.gear?.slots?.[ctx.gear.active];
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
-      follow.update(ctx.player.x, ctx.player.z, DT, truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player));
+      follow.update(ctx.player.x, ctx.player.z, DT, truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player), bienCamera(ctx.map));
     }
     return ctx;
   };

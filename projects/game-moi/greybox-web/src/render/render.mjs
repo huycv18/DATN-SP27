@@ -368,6 +368,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (layer.khoaNho !== khoa || layer.nhoTu !== layer.sprites) Object.assign(layer, { khoaNho: khoa, nhoTu: layer.sprites, nho: new Map() });
     for (const piece of layer.pieces) {
       if (night && !piece.landmark && sparseOut(piece.id)) continue;
+      if (piece.landmark && canhNay?.thay?.has(piece.landmark)) continue;
       const [x, z] = pieceAt(piece, f, cam.x, cam.z, time);
       const p = cam.toScreen(x, z, piece.h);
       let s = layer.nho.get(piece);
@@ -583,6 +584,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const map = c.map;
     const items = [];
     const casters = [];
+    const duoiTranh = [];
     const add = (poly, h, draw, extra = {}) => {
       const box = extra.box ?? boxOf(poly, h);
       if (!visible(box)) return;
@@ -704,6 +706,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const round = o.shape === 'circle';
       const toi = mucToi(o.x, o.z);
       const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
+      // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
+      if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
       add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
@@ -834,7 +838,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       add(poly, height, look.draw, { box: look.box });
       self = items[items.length - 1];
     }
-    return { items, casters: phongNay ? casters.filter((s) => !phongNay.an(s.x, s.z)) : casters, self };
+    return { items, casters: phongNay ? casters.filter((s) => !phongNay.an(s.x, s.z)) : casters, self, duoiTranh };
   }
 
   // Scrapmaw đổi pha: nhớ lúc đổi để thu nhỏ dần, và rung màn nửa giây (tắt khi Giảm chuyển động).
@@ -1006,7 +1010,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       canhNay = phongNay ?? (c.map && !isCinder(c.map) && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null);
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       nhipBoss(time);
-      const { items, casters, self } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null };
+      const { items, casters, self, duoiTranh } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null, duoiTranh: [] };
 
       painter.formula = images?.formula ?? null;
       const night = nightLevel(ctx);
@@ -1050,12 +1054,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (coMau) khongGian.phu(cam, time, night);
       else if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
       if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
-      if (c.map) floor(cam, c.map);
+      for (const ve of duoiTranh) ve();
       if (!phongNay && canhNay) {
         painter.night = night;
         for (const m of canhNay.nen) if (visible(m.box)) canh.mon(cam, m, P, time);
         painter.night = 0;
       }
+      if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);

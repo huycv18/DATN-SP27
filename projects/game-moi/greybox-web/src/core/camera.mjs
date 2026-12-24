@@ -77,13 +77,18 @@ export function truotNgam(camera, p, input, tam) {
   return k ? { x: (dx / d) * TRUOT * k, z: (dz / d) * TRUOT * k } : null;
 }
 
-const VE_TRAM = { x: -5.2, z: -0.2 }; // u, đủ thấy hai khoang Ember ở góc dưới trái mà người còn cách mép màn 2 u
+const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo
 /** Đứng gần cửa khí Ember thì camera lệch về phía trạm (GD-113), bay ra 13 u thì về giữa. null là không lệch. */
 export function truotVeTram(map, p) {
   if (map?.scene !== 'wake' || !map.spawn) return null;
   const k = Math.min(1, Math.max(0, (13 - Math.hypot(p.x - map.spawn.x, p.z - map.spawn.z)) / 8));
   return k ? { x: VE_TRAM.x * k, z: VE_TRAM.z * k } : null;
 }
+
+// Tâm camera dừng ở biên cảnh để màn hình luôn kín hình (Lead 2026-12-25, số ở boi-canh-tung-noi.md 1.1). Người đi tiếp ra mép màn.
+const BIEN = { wake: { minX: -2 }, cinder: { minX: 3, maxX: 61, minZ: 3, maxZ: 21 } };
+export const bienCamera = (map) => (map?.spawn ? BIEN[map.scene] ?? null : null);
+const kep = (v, a = -Infinity, b = Infinity) => Math.max(a, Math.min(b, v));
 
 // Bám người chơi: SmoothDamp như Unity, vùng chết tính bằng u trên mặt phẳng.
 export function createFollow(camera) {
@@ -92,6 +97,7 @@ export function createFollow(camera) {
   let gx = camera.x;
   let gz = camera.z;
   let [ox, oz] = [0, 0]; // phần camera trượt thêm về phía con trỏ
+  let [sx, sz] = [camera.x, camera.z];
   const damp = (cur, goal, vel, t, dt) => {
     const omega = 2 / t;
     const k = omega * dt;
@@ -101,11 +107,11 @@ export function createFollow(camera) {
     return [goal + (change + temp) * decay, (vel - omega * temp) * decay];
   };
   return {
-    snap(x, z) { camera.x = gx = x; camera.z = gz = z; vx = vz = ox = oz = 0; },
-    /** truot: { x, z } u, camera lệch thêm về phía đó, trượt chậm. */
-    update(x, z, dt, truot = null) {
-      camera.x -= ox;
-      camera.z -= oz;
+    snap(x, z, bien = null) { camera.x = gx = kep(x, bien?.minX, bien?.maxX); camera.z = gz = kep(z, bien?.minZ, bien?.maxZ); vx = vz = ox = oz = 0; [sx, sz] = [camera.x, camera.z]; },
+    /** truot: { x, z } u, camera lệch thêm về phía đó, trượt chậm. bien: { minX, maxX, minZ, maxZ } của tâm camera. */
+    update(x, z, dt, truot = null, bien = null) {
+      camera.x = sx;
+      camera.z = sz;
       const dx = x - gx;
       const dz = z - gz;
       const dist = Math.hypot(dx, dz);
@@ -120,8 +126,9 @@ export function createFollow(camera) {
       const k = 1 - Math.exp(-dt / 0.45);
       ox += ((truot?.x ?? 0) - ox) * k;
       oz += ((truot?.z ?? 0) - oz) * k;
-      camera.x += ox;
-      camera.z += oz;
+      [sx, sz] = [camera.x, camera.z]; // chỗ camera khi chưa trượt và chưa kẹp
+      camera.x = kep(sx + ox, bien?.minX, bien?.maxX);
+      camera.z = kep(sz + oz, bien?.minZ, bien?.maxZ);
     },
   };
 }
