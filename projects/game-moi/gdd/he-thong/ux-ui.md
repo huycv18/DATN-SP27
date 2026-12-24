@@ -687,6 +687,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.sum.stored | Đã vào kho chung | 20 | UI-39 |
 | lbl.ready_count | Sẵn sàng {a}/{b} | 18 | HTR-05 |
 | lbl.ready_hint | Rời khu là hủy Sẵn sàng | 28 | HTR-05 |
+| lbl.not_ready | Chưa sẵn sàng | 16 | HTR-05 |
 | lbl.res.rank_keep | Quyền đã mở không bị thu hồi | 32 | UI-43 |
 | tab.note.goal | Mục tiêu | 10 | UI-19 |
 | tab.note.life | Driftlife | 10 | UI-19 |

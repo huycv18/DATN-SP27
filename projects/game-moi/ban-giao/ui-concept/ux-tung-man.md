@@ -111,7 +111,7 @@ Tranh: `greybox-web/anh/ui/tranh/tram-hong.webp` và `tram-da-sua.webp` phủ 1:
 | Thanh chỉ dẫn (`demo-d4.md`) | 400-1100 | 40-96 | Khi có câu |
 | Nút J Sổ tay, Tab Kho, M Bản đồ, Esc Menu | 1130-1862 | 40-88 | Luôn |
 | Thẻ mục tiêu: một câu, tối đa 3 dòng vật liệu | 1344-1862 | 112-344 | Luôn |
-| Ready cả nhóm (HTR-05, co-op) | 1480-1862 | 800-960 | Có người Ready |
+| Ready cả nhóm (HTR-05, co-op): "Sẵn sàng {a}/{b}", mỗi người một dòng, đã sẵn sàng thì ✓, chưa thì "Chưa sẵn sàng" | 1480-1862 | 800-960 | Có người Ready |
 | "Đã lưu" | 1640-1862 | 976-1026 | 2 giây sau khi lưu |
 
 Trong trạm không có Toolbelt, Oxy, Cargo.
@@ -387,7 +387,7 @@ Trống: "Không đủ nguyên liệu cho món nào". Menu rỗng: Mở bán t�
 |---|---|---|
 | Menu còn lại: icon và số | 96-260 | 150-480 |
 | Giờ còn lại | 840-1080 | 54-110 |
-| Tally phiên | 1620-1824 | 54-110 |
+| Tally phiên, kèm "+{n} Tally" hoặc "Tàu chờ ngoài: {n}" trên cùng một hàng, ô nới sang trái | 1400-1824 | 54-110 |
 | Một dòng gợi ý | 560-1360 | 970-1026 |
 | Đơn, dịch vụ | Trên tàu | Đơn trái, dịch vụ phải, kiên nhẫn dưới đơn |
 | Chất thải, nhiệt | Cạnh máy | Thanh dọc, chữ từ ngưỡng (chất thải 70%) |
