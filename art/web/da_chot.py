@@ -24,9 +24,8 @@ NHOM = [
         ("", "Linh, năm biểu cảm", "", G + "bieu-cam-linh-v6.png"),
     ]),
     ("phan-dien", "Phản diện", [
-        ("rong", "Daskel", "Trùm phản diện, cao 2,00 u. Tay vuốt chìa xuống như sắp bóp, giáp vai lưỡi dao, mặt nạ nhẵn không thấy mắt.", G + "dang-daskel-v3.png"),
-        ("rong", "Maro lộ mặt, bốn góc", "Gián điệp của Daskel, cao 2,00 u.", G + "turnaround-maro-lo-mat-v2.png"),
-        ("rong", "Maro, tám biểu cảm", "", G + "bieu-cam-maro-v2.png"),
+        ("cao", "Daskel, dáng chính", "Trùm phản diện, cao 2,00 u. Mặt nạ nhẵn nửa lục nửa đen, giáp vai lưỡi dao tối, áo choàng loang từ tối xuống trắng, áo trong xanh tím.", G + "gen/daskel-v6-1.png"),
+        ("cao", "Maro cải trang, dáng chính", "Gián điệp của Daskel giả làm thương nhân, cao 1,70 u. Lưng gù, đầu nhỏ, khúm núm, áo mận chín, cổ quạt xám ngọc.", G + "gen/maro-mau-c-1.png"),
     ]),
     ("quai", "Quái", [
         ("rong", "Driftmoth", "Lúc chết hai cánh chập vào nhau, nằm nghiêng, không vỡ vụn.", D + "trang-thai-driftmoth-v3.png"),
@@ -36,7 +35,12 @@ NHOM = [
         ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]
-CHUA = [("Maro cải trang", "Đang vẽ lại thân dưới"), ("Daskel, bốn góc và biểu cảm", "Đã vẽ, chờ chốt giáp vai và mức bóng tối"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+CHUA = [
+    ("Daskel, bốn góc và năm biểu cảm", "Đã vẽ theo màu mới, chờ duyệt"),
+    ("Maro cải trang, bốn góc và bốn biểu cảm", "Đã vẽ áo mận chín, chờ duyệt"),
+    ("Maro lộ mặt, cả bộ", "Mặt và tóc giữ. Đang làm lại trang phục và thu nhỏ đầu, xong mới vẽ bốn góc và biểu cảm"),
+    ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật"),
+]
 
 
 def anh(f):
