@@ -155,3 +155,4 @@
 | 2026-12-24 | Chiều cao (người dùng): "cho niamh và linh cao đều thêm xíu nhưng vẫn thấp hơn việt nhé tại sau còn mei thấp hơn lùn hơn" | Niamh 0,80 lên 0,85 u, Linh 0,85 lên 0,90 u (điều hành chọn mức tăng 0,05). Việt 1,00, Ingrid 0,70 giữ. Mei vẽ sau, thấp hơn Niamh. Trình Huy: Linh bàn giao ghi 1,05 u |
 | 2026-12-24 | Chiều cao, thay dòng trên (người dùng): "Cao thêm đi sao cho niamh cao sát tới vai việt ấy" | Niamh 0,90 u, đỉnh đầu ở dáng cúi chạm ngang vai Việt. Linh 0,95 u (điều hành nâng theo để vẫn cao hơn Niamh một chút). Việt 1,00, Ingrid 0,70 |
 | 2026-12-24 | Chiều cao, thay dòng trên (người dùng): "Thế cao hơn vai việt đi" | Niamh 0,94 u, Linh 0,97 u (điều hành chọn số). Việt 1,00, Ingrid 0,70 |
+| 2026-12-24 | **Tạm chốt phần quái** (người dùng: "tạm chốt vậy đã") | `C/16-concept-art-v2/driftlife/chinh/trang-thai-skitter-ray-v3.png`. Mức thương tích tạm chốt ý, hình đang vẽ lại. Mở đợt 2: Daskel, Maro |
