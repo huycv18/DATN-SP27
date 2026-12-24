@@ -840,3 +840,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Triển khai dựng Demo trên Web nhé". GDM hiểu là greybox web đang có, khoác hình Concept Art v2, thêm lối vào cho người mới. Trọn chương 1, chơi một mình, chưa có âm thanh và co-op.
 - Bốn đợt D1 tới D4, đề bài: `ban-giao/greybox-web/demo-web.md`. Mỗi đợt đăng lại cùng link Artifact, link vẫn riêng tư.
 - Lead: "Dùng tạm concept". Demo gắn hình tách từ Concept Art v2, ghi là hình tạm. Chỉ áp cho Demo web. Asset thật của game vẫn vẽ bằng PhotoCraft hoặc VectorCraft.
+
+## 2026-12-24: Lead bay thử map mới
+
+- Lead: "Nhân vật đứng trong không gian tĩnh quá, với góc cam nên cho xa hơn xíu để nhìn map cho dễ. Khi đi tới viền map thì nên đẩy nó mạnh và và trong sâu hơn chút".
+- Thử trên bản web (PROPOSED): cỡ khung camera 6,5 thay 5, nhân vật cao khoảng 83 px thay 108 px ở 1080p. Rìa map: bay tự do 4 u, đẩy 18 u/s, đưa vào sâu 8 u. Nhân vật có thế lơ lửng khi đứng yên.
+- Lead bay lại và chốt số xong mới sửa đồng loạt `ky-thuat.md`, `nguoi-choi.md`, `map.md` và cỡ 108 px ở phần Art.
