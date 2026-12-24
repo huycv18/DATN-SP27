@@ -1,0 +1,6 @@
+Image 2 is an approved place of the same game and sets the amount of detail: a few large readable objects, wide quiet floor, big calm surfaces with only a few short scratches, few lines inside each shape. Bring image 1 to exactly that amount of detail. Same hand-inked dark plum outlines, thick outside and thin inside, slightly wobbly; same dusty violet-grey and burnt orange colours; hard-edged flat shadows; same darkness as image 2. Still a drawn, worn place, NOT flat vector icons. Same 45-degree isometric camera, filled edge to edge, wide 16:9. No people, no creatures, no text, no letters, no numbers.
+CHANGES to image 1, the hibernation room:
+- keep the four sleeping pods with one open, two beds, the desk with one large and one small monitor, the locker, two oxygen tanks, the doorway to the storage room, one lamp
+- remove: the trolley, one of the two bedside cabinets, the crates at the lower right corner except one large one with a blanket, the books, most cups, bottles and towels, half of the wall pipes, two floor grates, most of the dashed floor marks; only two plants stay
+- pods and beds drawn with fewer inner lines; bedding in two or three big folds; the storage room behind the doorway is dark with only three large boxes on one shelf
+- clearly more empty floor in the middle and front
