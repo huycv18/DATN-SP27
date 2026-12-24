@@ -931,3 +931,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Nằm giữa hai mức Lead đã chơi: 5 (108 px, Lead thấy gần quá) và 6,5 (83 px, Lead thấy người nhỏ). Lead gật rồi mới sửa đồng loạt GDD.
 - Cảng giữ 6,5 vì cả ba tàu phải vừa một màn. Trạm phóng theo 5,7, camera trượt nhẹ theo người.
 - Âm thanh cho Demo: Lead trả lời "Chưa cần" (2026-12-24). Không làm, không đề xuất lại cho tới khi Lead nhắc.
+
+## 2026-12-24: Mọi asset có file vẽ nhiều lớp cho PhotoCraft
+
+- Lead: "Mọi file Asset đề cần có thể vẽ và sửa lại trong PhotoCraft nên hãy tách và vẽ ra file giúp tôi. chỉnh chu từng Assets". Brief: `briefs/dot29-file-ve-photocraft.md`.
+- Giao `.psd` nhiều lớp mở được cả PhotoCraft và Photoshop, kèm `.pcraft`. Để ở `file-craft/PhotoCraft/`, không lên GitHub.
+- Ba mẫu trước, Lead mở thử rồi mới làm loạt.
