@@ -1,0 +1,10 @@
+Edit image 1 (Maro revealed, a tall slender humanoid). Image 2 is only a COLOUR reference for the dark uniform of the same faction (dark blue-violet shoulder blades with thin pale rim, acid green lines).
+Keep exactly image 1's face, grey slicked hair, pale skin of the face, pose with one hand on hip and the other holding the hanging cloth, proportions, silhouette, size, framing, flat light grey background.
+Recolour the costume to dark:
+- Shoulder plates #3A3E5C, shadow #1E2038, thin pale rim line on the edges.
+- Inner garment, tunic panels and sleeves one step lighter: #6A719A with shadow #424870.
+- Gloves, neck collar, legs and boots dark.
+- Green lines and the three vertical bar emblem stay bright acid green; no extra lines.
+- The pointed tips of the tunic hem fade softly to bone white #EDEBE0 only at the very points. No cape added.
+- The cloth held in the hand is his discarded disguise coat: ripe plum #5B3A55 outside, greyed celadon #9DB0A8 lining.
+Flat line art, hard cel shadows, subtle paper grain, NOT 3D shading, not glossy. No text.
