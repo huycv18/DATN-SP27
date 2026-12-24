@@ -55,6 +55,7 @@ for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
   if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
+  if (p === 'src/main.mjs') chu = thay(chu, 'const GOI_CANH = false;', 'const GOI_CANH = true;');
   if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
   if (p === 'src/ui/kieu.mjs') {
     chu = thay(chu, 'const hinhUi = (ten) => `anh/ui/${ten}.webp`;', `const HINH_UI = ${JSON.stringify(khungCss)};\nconst hinhUi = (ten) => HINH_UI[ten];`);
@@ -80,13 +81,17 @@ ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json')
 const bangAnh = JSON.stringify(bang);
 ghi('anh/bang-anh.json', bangAnh);
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
+const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
 for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   if (!existsSync(join(WEB, 'anh', ten))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
+  const [, canh, hinh] = /^canh\/([\w-]+)\/(.+)$/.exec(ten) ?? [];
+  if (canh) { (goiCanh[canh] ??= {})[hinh] = nhung(ten); continue; }
   mkdirSync(dirname(join(ra, 'anh', ten)), { recursive: true });
   copyFileSync(join(WEB, 'anh', ten), join(ra, 'anh', ten));
   file.push(`anh/${ten}`);
 }
+for (const [canh, hinh] of Object.entries(goiCanh)) ghi(`anh/canh/${canh}.json`, JSON.stringify(hinh));
 
 // Hình phủ nhân vật 3D, tên cố định theo người và bộ đồ
 for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh)-(ngoai|tram)\.webp$/.test(t))) {

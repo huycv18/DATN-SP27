@@ -59,14 +59,26 @@ async function main() {
   ctx.render.toCanvas = toCanvas;
   const input = createInput(window, { toCanvas, canvas });
   // Ảnh thử trong anh/. Ảnh nạp xong lúc nào thì thay khối lúc đó.
+  // Artifact chỉ chứa 512 file, nên bản đóng gói (artifact/gom.mjs) dồn hình của mỗi cảnh vào một file json. Máy chủ Demo đọc thẳng từng hình.
+  const GOI_CANH = false;
+  const goi = new Map();
+  const noiHinh = async (file) => {
+    const [, canh, ten] = (GOI_CANH && /^canh\/([\w-]+)\/(.+)$/.exec(file)) || [];
+    if (!canh) return `anh/${file.split('/').map(encodeURIComponent).join('/')}`;
+    if (!goi.has(canh)) goi.set(canh, getJson(`anh/canh/${canh}.json`));
+    return (await goi.get(canh))[ten];
+  };
   const images = createImageStore({
     // Chờ sự kiện load, không dùng img.decode(): ở tab nền decode không bao giờ xong.
-    load: (file) => new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error(file));
-      img.src = `anh/${file.split('/').map(encodeURIComponent).join('/')}`;
-    }),
+    load: async (file) => {
+      const src = await noiHinh(file);
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error(file));
+        img.src = src ?? '';
+      });
+    },
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
   const napHinh = () => getJson('anh/bang-anh.json')
