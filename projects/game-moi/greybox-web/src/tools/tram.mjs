@@ -124,7 +124,7 @@ function moCuaKhi(ctx, ui) {
   const chon = oDangChon(ctx, ui);
   const toiDa = game.binhToiDa(ctx);
   return {
-    phu: g.phase === 'evening' ? 'Chuyến đêm (số thử)' : 'Chuẩn bị chuyến ngoài bãi vỡ',
+    phu: g.phase === 'evening' ? 'Chuyến đêm' : 'Chuẩn bị chuyến ngoài bãi vỡ',
     xuatPhat: { chu: g.phase === 'evening' ? 'Đi đêm' : 'Sẵn sàng', ok: k.ok, lyDo: k.ok ? null : k.lyDo },
     boDo: {
       oxy: ctx.c1.so.OxygenProfile[`oxy_lv${g.suit.oxygen}`].OxygenCapacity,
@@ -173,7 +173,7 @@ function moXuong(ctx, ui) {
     const coBan = g.equipment[c.OutputID];
     const k = game.kiemChe(ctx, c.RecipeID);
     const trangThai = coBan ? 'Đã có' : k.ok ? 'Đủ' : game.kiemChe(ctx, c.RecipeID, 1, { cheThieu: true }).ok ? 'Đủ nếu tinh chế' : lyDoMan(k.lyDo) === 'Không đủ vật liệu' ? 'Thiếu' : k.lyDo;
-    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), khoa: !coBan && !k.ok && /thiết kế/.test(k.lyDo ?? ''), trangThai, muc: coBan || k.ok ? 'dat' : 'thieu', chon: c === r };
+    return { id: c.RecipeID, ten: game.tenVat(ctx, c.OutputID), khoa: !coBan && !k.ok && /thiết kế/.test(k.lyDo ?? ''), trangThai, muc: coBan || k.ok ? 'dat' : trangThai === 'Đủ nếu tinh chế' ? 'canh' : 'thieu', chon: c === r };
   });
   if (!r) return { the: 'che', hoi: null, ds: dong, chiTiet: null };
   const max = cheToiDa(ctx, r.RecipeID);

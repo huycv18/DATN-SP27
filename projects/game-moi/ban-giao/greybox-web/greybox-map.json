@@ -1628,7 +1628,7 @@
     {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.4, "SizeDistanceDivisor": 8, "OpacityFloor": 0.12, "OpacityBase": 0.6, "OpacityDistanceDivisor": 6, "BlurPerUnit": 1.5, "StrengthMultiplier": 1, "PlayerRingRadius": 0.4, "ReceiverTransition": null, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
   ],
   "Camera": [
-    {"CameraID": "iso_default", "Size": 6.5, "SmoothTime": 0.25, "DeadZone": 1, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
+    {"CameraID": "iso_default", "Size": 5.7, "SmoothTime": 0.25, "DeadZone": 1, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
   ],
   "GreyboxShape": [
     {"GreyboxShapeID": "Player", "Shape": "Circle", "Radius": 0.4, "Size": null, "Height": 1, "Color": "#FFFFFF", "Collides": true},

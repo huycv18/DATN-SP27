@@ -113,6 +113,13 @@ async function main() {
   // F9: khối, ảnh có viền, ảnh không viền, ảnh kèm viền va chạm.
   ctx.render.imageMode = 'anh';
   let modeShownUntil = 0;
+  // Phím - và = (chế độ thử): đổi cỡ khung từng 0,1 để Lead chọn. Số lớn là nhìn xa, người nhỏ.
+  window.addEventListener('keydown', (e) => {
+    const them = { Minus: -0.1, Equal: 0.1 }[e.code];
+    if (!them || !laDev() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) return;
+    e.preventDefault();
+    viewControl.set({ size: Math.round((ctx.camera.size + them) * 10) / 10 });
+  });
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'F9' || !laDev()) return;
     e.preventDefault();
@@ -132,7 +139,7 @@ async function main() {
   ctx.render.addOverlay((g) => {
     if (performance.now() <= modeShownUntil) chuDo(g, `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`, SCREEN_H - 40);
     const { fps, fpsMin } = ctx.render.stats;
-    if (laDev() && fps) chuDo(g, `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất)`, 40);
+    if (laDev() && fps) chuDo(g, `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất). Cỡ khung ${ctx.camera.size.toFixed(1).replace('.', ',')}, đổi bằng - và =`, 40);
   });
 
   // Công cụ và HUD của Dev 4 khởi động sau phần vẽ.

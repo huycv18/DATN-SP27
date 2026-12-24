@@ -16,7 +16,7 @@ const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] 
 const icons = {};
 for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
-  'tam-concept/E/45/khai-bao-E.json', 'tam-concept/nen/khai-bao-nen.json']) {
+  'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json']) {
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {

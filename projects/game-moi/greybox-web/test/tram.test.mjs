@@ -644,6 +644,15 @@ test('lắp động cơ: dòng nhiệm vụ kể thứ còn thiếu, xong thì C
   assert.equal(game.kiemSua(ctx, 'ENG1').lyDo, 'Thiếu vật liệu');
   for (const i of game.congThuc(ctx, 'RPR-ENG1').inputs) g.storage.items[i.itemId] = i.qty;
   assert.equal(game.nhiemVu(ctx), 'Sửa Động cơ giai đoạn 1');
+  // Lõi vừa nhặt còn trong Cargo: không báo thiếu nữa, bảo mang về.
+  ctx.game.where = 'trip';
+  delete ctx.game.storage.items['SMP-191'];
+  ctx.cargo = { stacks: [{ itemId: 'SMP-191', qty: 1 }], specimens: [] };
+  assert.equal(game.nhiemVu(ctx), 'Mang đồ trong Cargo về trạm để lắp động cơ');
+  ctx.cargo.stacks = [];
+  assert.match(game.nhiemVu(ctx), /còn thiếu: lõi của Scrapmaw/);
+  ctx.game.where = 'station';
+  ctx.game.storage.items['SMP-191'] = 1;
   const { xem, lam, ui } = man(ctx);
   lam.moPhong('ENG1');
   assert.deepEqual([xem().loai, xem().mo.ok, xem().mo.nhom.map((n) => n.ten)], ['khoang', true, ['Van tiết lưu', 'Lõi của Scrapmaw', 'Vật liệu']]);

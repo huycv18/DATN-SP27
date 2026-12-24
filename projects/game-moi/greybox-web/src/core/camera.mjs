@@ -66,12 +66,24 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
   return cam;
 }
 
+const TRUOT = 2; // u, camera trượt tối đa
+/** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ. tam: tầm súng (u). null là không trượt. */
+export function truotNgam(camera, p, input, tam) {
+  if (!input.aimActive || !(tam > 10)) return null; // chỉ Plasma Rifle bắn xa hơn mép màn
+  const [dx, dz] = [input.aimX - p.x, input.aimZ - p.z];
+  const d = Math.hypot(dx, dz);
+  const mep = (SCREEN_H / 2) / camera.scale() / PX_U / camera.proj().sb; // từ người tới mép trên màn
+  const k = Math.min(1, Math.max(0, (d - mep * 0.55) / (mep * 0.35)));
+  return k ? { x: (dx / d) * TRUOT * k, z: (dz / d) * TRUOT * k } : null;
+}
+
 // Bám người chơi: SmoothDamp như Unity, vùng chết tính bằng u trên mặt phẳng.
 export function createFollow(camera) {
   let vx = 0;
   let vz = 0;
   let gx = camera.x;
   let gz = camera.z;
+  let [ox, oz] = [0, 0]; // phần camera trượt thêm về phía con trỏ
   const damp = (cur, goal, vel, t, dt) => {
     const omega = 2 / t;
     const k = omega * dt;
@@ -81,8 +93,11 @@ export function createFollow(camera) {
     return [goal + (change + temp) * decay, (vel - omega * temp) * decay];
   };
   return {
-    snap(x, z) { camera.x = gx = x; camera.z = gz = z; vx = vz = 0; },
-    update(x, z, dt) {
+    snap(x, z) { camera.x = gx = x; camera.z = gz = z; vx = vz = ox = oz = 0; },
+    /** truot: { x, z } u, camera lệch thêm về phía đó, trượt chậm. */
+    update(x, z, dt, truot = null) {
+      camera.x -= ox;
+      camera.z -= oz;
       const dx = x - gx;
       const dz = z - gz;
       const dist = Math.hypot(dx, dz);
@@ -94,6 +109,11 @@ export function createFollow(camera) {
       const t = Math.max(0.0001, camera.smoothTime);
       [camera.x, vx] = damp(camera.x, gx, vx, t, dt);
       [camera.z, vz] = damp(camera.z, gz, vz, t, dt);
+      const k = 1 - Math.exp(-dt / 0.45);
+      ox += ((truot?.x ?? 0) - ox) * k;
+      oz += ((truot?.z ?? 0) - oz) * k;
+      camera.x += ox;
+      camera.z += oz;
     },
   };
 }

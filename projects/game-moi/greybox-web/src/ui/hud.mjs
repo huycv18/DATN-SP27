@@ -321,7 +321,7 @@ export const mau = {
   'Đầu chuyến': { ...GOC, khu: KHU.Near },
   'Đầy đủ': chonBao({
     ...GOC, oxy: 82, muc: 25, canhBao: CANH_BAO[25], nhay: 0.8, haoNhanh: true, binh: 'Bình x2 (giữ G)', hoi: 'Còn hồi được 110 Oxy',
-    kg: 18.4, thieuDash: true, dong: ['Đang kéo buồng: tốc độ x0,6, Oxy x1,5, không Dash', 'Buồng đã đưa về B1: 1/3'],
+    kg: 18.4, thieuDash: true, dong: ['Đang kéo buồng: tốc độ x0,6, Oxy x1,5, không Dash', 'Buồng đã về Bến kéo: 1/3'],
     mucTieu: 'Lắp động cơ, còn thiếu: Lõi đẩy 0/1, Van tiết lưu 1/2, Tấm thép nén 4/8', baoLoi: 'chưa đủ yếu', nhan: 'Đã đánh dấu: bắt đầu về',
     ria: { chu: 'Rìa: mở (F4)', canhBao: 'Bay nhanh: có thể vượt rìa', cuon: 'Tới rìa: đang bị cuốn vào' },
     nhat: ['+3 Mảnh vỏ Cradle (1,5 kg)', '+1 Quặng sắt thiên thạch (1,2 kg)', '+2 Dây cáp đứt (0,8 kg)'],

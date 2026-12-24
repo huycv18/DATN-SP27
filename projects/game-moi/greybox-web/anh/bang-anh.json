@@ -3980,6 +3980,44 @@
    "pxPerU": 108,
    "top": "tam-concept/E/PORT-WALL_top.webp",
    "side": "tam-concept/E/PORT-WALL_side.webp"
+  },
+  "NPC-INGRID_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   }
+  },
+  "NPC-INGRID_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-INGRID_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi"
+  },
+  "NPC-LINH_tho": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_tho.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   }
+  },
+  "NPC-LINH_noi": {
+   "type": "sprite",
+   "file": "tam-concept/E/NPC-LINH_noi.webp",
+   "pxPerU": 108,
+   "anchorUp": 4,
+   "base": {
+    "r": 0.25
+   },
+   "state": "noi"
   }
  },
  "use": {
@@ -4394,6 +4432,14 @@
   ],
   "PORT-WALL": [
    "PORT-WALL"
+  ],
+  "NPC-INGRID": [
+   "NPC-INGRID_tho",
+   "NPC-INGRID_noi"
+  ],
+  "NPC-LINH": [
+   "NPC-LINH_tho",
+   "NPC-LINH_noi"
   ],
   "SLV-101": [
    "SLV-101"

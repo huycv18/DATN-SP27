@@ -56,10 +56,10 @@ export function nut({ chu, phim: p, phimTat, chinh, nguy, chon, tat, lyDo, lam, 
 
 // Đủ, thiếu: dấu có hình riêng, không chỉ dựa vào màu.
 const DAU = (muc) => {
-  if (muc !== 'dat' && muc !== 'thieu') return null;
+  if (muc !== 'dat' && muc !== 'thieu' && muc !== 'canh') return null; // canh: làm được nhưng phải thêm một bước
   const e = el('i', `dau ${muc}`);
   e.setAttribute('role', 'img');
-  e.setAttribute('aria-label', muc === 'dat' ? 'đủ' : 'thiếu');
+  e.setAttribute('aria-label', { dat: 'đủ', thieu: 'thiếu', canh: 'cần tinh chế trước' }[muc]);
   return e;
 };
 

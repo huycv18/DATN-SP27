@@ -229,7 +229,7 @@ test('Buổi tối: thẻ khóa nói lý do, đúng một nút chính, chuẩn b
   const ctx = tao();
   let m = buoiToi.moHinh(ctx);
   assert.equal(m.the.filter((t) => t.chinh).length, 1);
-  assert.ok(m.the.find((t) => t.ma === 'dem').viec.some((s) => s.startsWith('Số thử')));
+  assert.ok(!JSON.stringify(m).toLowerCase().includes('số thử'), 'chữ nội bộ không ra tới người chơi');
   ctx.game.rooms.KH07 = false;
   m = buoiToi.moHinh(ctx);
   assert.ok(m.the[0].lyDo);

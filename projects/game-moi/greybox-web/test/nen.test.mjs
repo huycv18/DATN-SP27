@@ -799,7 +799,10 @@ test('Cinder: cửa mở thì không vẽ, buồng vẽ theo ctx.tow, đang kéo
   const near1 = await inCinder({ x: 17, z: 15 });
   const towing = await inCinder({ x: 17, z: 15 }, { prepare: (ctx) => { ctx.tow.attachedId = 'POD-INGRID'; } });
   const strokes = (log) => log.filter((c) => c[0] === 'stroke').length;
-  assert.equal(strokes(towing.log), strokes(near1.log) + 2);
+  // Dây là hai nét. Buồng đang che người thì còn vẽ thêm một lượt mờ ở chỗ đè lên người (K5).
+  assert.ok(strokes(towing.log) >= strokes(near1.log) + 2);
+  const mo = (log) => log.some((c) => c[0] === 'ellipse');
+  assert.ok(mo(towing.log) || strokes(towing.log) === strokes(near1.log) + 2);
   // Kéo buồng ra chỗ khác thì hình đi theo.
   const moved = await inCinder({ x: 17, z: 15 }, { prepare: (ctx) => { Object.assign(ctx.tow.pods.find((p) => p.id === 'POD-INGRID'), { x: 19, z: 13 }); } });
   assert.notEqual(JSON.stringify(moved.log), JSON.stringify(near1.log));
@@ -1550,6 +1553,26 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
   assert.equal(drawn(anchor.log, 'neo.png').length, 1);
   assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
+});
+
+test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về phía con trỏ, súng ngắn hay ngắm gần thì không', async () => {
+  const { truotNgam, createFollow } = await import('../src/core/camera.mjs');
+  const cam = createCamera({ x: 0, z: 0, size: 5.7, smoothTime: 0.25, deadZone: 1 });
+  const p = { x: 0, z: 0 };
+  const ngam = (x) => ({ aimActive: true, aimX: x, aimZ: 0 });
+  assert.equal(truotNgam(cam, p, ngam(3), 11), null);
+  assert.equal(truotNgam(cam, p, ngam(9), 8), null);
+  near(truotNgam(cam, p, ngam(9), 11).x, 2, 1e-9);
+  const f = createFollow(cam);
+  f.snap(0, 0);
+  f.update(0, 0, 0.02, truotNgam(cam, p, ngam(9), 11));
+  assert.ok(cam.x > 0 && cam.x < 0.15, `giật ${cam.x}`);
+  for (let i = 0; i < 200; i++) f.update(0, 0, 0.02, { x: 2, z: 0 });
+  near(cam.x, 2, 0.01);
+  for (let i = 0; i < 200; i++) f.update(0, 0, 0.02, null);
+  near(cam.x, 0, 0.01);
+  // Đòn tầm xa nhất của Driftlife và Scrapmaw là 5 u: lúc đánh tới được người thì con vật còn trong màn.
+  for (let g = 0; g < 360; g += 15) { const q = cam.toScreen(Math.cos((g * Math.PI) / 180) * 6.5, Math.sin((g * Math.PI) / 180) * 6.5, 0); assert.ok(q.x > 0 && q.x < 1920 && q.y > 0 && q.y < 1080, `${g} độ`); }
 });
 
 test('màu báo đòn: đòn lao, cắn và nón ngắn vàng, đòn vùng và nón tầm trên 3 u đỏ, hai pha cùng màu', async () => {

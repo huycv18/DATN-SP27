@@ -550,20 +550,27 @@ export function nhiemVu(ctx) {
   const g = ctx.game;
   if (!g) return '';
   if (!g.rooms.KH04) return 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo';
-  if (!g.milestones['C1.4']) return 'Vào Station Cinder, móc buồng của Ingrid và kéo về B1';
+  if (!g.milestones['C1.4']) return 'Vào Station Cinder, móc buồng của Ingrid và kéo về Bến kéo';
   if (!g.rooms.KH05) return 'Sửa Xưởng';
   if (!g.equipment['TOL-401'] && !g.milestones['C1.6']) return 'Chế Bộ kích nguồn ở Xưởng';
-  if (!g.milestones['C1.6']) return 'Vào Cinder, qua cửa khóa nguồn, kéo buồng của Linh về B1';
+  if (!g.milestones['C1.6']) return 'Vào Cinder, qua cửa khóa nguồn, kéo buồng của Linh về Bến kéo';
   if (!g.rooms.KH06 || !g.rooms.KH07) return 'Sửa Khoang liên lạc và Cảng';
   if (!g.milestones['C1.8']) return g.phase === 'evening' ? 'Mở phiên hướng dẫn ở Cảng, giao một Hàng phế liệu cho Tikko' : 'Chờ tới pha Tối rồi mở phiên hướng dẫn cho Tikko';
   if (g.rooms.ENG1) return 'Động cơ giai đoạn 1 đã lắp. Hết chương 1';
   const thieu = [];
+  // Đồ đang trong Cargo tính là đã có, chỉ còn mang về.
+  const mang = (id) => (g.where === 'trip' ? (ctx.cargo?.stacks ?? []).reduce((s, d) => s + (d.itemId === id ? d.qty : 0), 0) : 0);
+  const co = (id) => coTrongKho(ctx, id) + mang(id);
+  let canMang = false;
   if (!coTrongKho(ctx, 'ENG-101')) thieu.push('Van tiết lưu (mua ở Shop bằng Tally)');
-  if (!coTrongKho(ctx, 'SMP-191')) thieu.push('lõi của Scrapmaw (khu sâu Cinder)');
+  if (!co('SMP-191')) thieu.push('lõi của Scrapmaw (khu sâu Cinder)');
   for (const i of congThuc(ctx, KHOANG.ENG1.congThuc).inputs) {
-    if (i.itemId !== 'ENG-101' && i.itemId !== 'SMP-191' && coTrongKho(ctx, i.itemId) < i.qty) thieu.push(`${tenVat(ctx, i.itemId)} ${coTrongKho(ctx, i.itemId)}/${i.qty}`);
+    if (i.itemId !== 'ENG-101' && i.itemId !== 'SMP-191' && co(i.itemId) < i.qty) thieu.push(`${tenVat(ctx, i.itemId)} ${co(i.itemId)}/${i.qty}`);
+    if (coTrongKho(ctx, i.itemId) < i.qty && mang(i.itemId)) canMang = true;
   }
-  return thieu.length ? `Lắp động cơ, còn thiếu: ${thieu.join(', ')}` : 'Sửa Động cơ giai đoạn 1';
+  const veTram = canMang ? 'Mang đồ trong Cargo về trạm' : '';
+  if (thieu.length) return `Lắp động cơ, còn thiếu: ${thieu.join(', ')}${veTram && `. ${veTram}`}`;
+  return veTram ? `${veTram} để lắp động cơ` : 'Sửa Động cơ giai đoạn 1';
 }
 
 export async function init(ctx) {

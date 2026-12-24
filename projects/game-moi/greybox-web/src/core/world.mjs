@@ -1,11 +1,13 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow } from './camera.mjs';
+import { createCamera, createFollow, truotNgam } from './camera.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
+import { weaponStats } from '../gear/c1.mjs';
+import { giamChuyenDong } from '../data/cai-dat.mjs';
 
-const PORT_CAMERA_SIZE = 6;
+const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
 // Thứ tự init, cũng là thứ tự step. Input nạp trước, camera chạy sau cùng.
 export const MODULE_ORDER = ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics'];
@@ -112,7 +114,11 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       follow.snap(0, 0);
     }
     else if (jumped) { jumped = false; snapToPlayer(); }
-    else if (ctx.player && where === 'trip') follow.update(ctx.player.x, ctx.player.z, DT);
+    else if (ctx.player && where === 'trip') {
+      const sung = ctx.gear?.slots?.[ctx.gear.active];
+      const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
+      follow.update(ctx.player.x, ctx.player.z, DT, truotNgam(camera, ctx.player, ctx.input, Number(tam)));
+    }
     return ctx;
   };
 

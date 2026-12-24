@@ -98,6 +98,7 @@ export const KIEU = `${NAP_PHONG}
   padding:10px 40px;font-size:26px;font-weight:600;color:var(--ui-chu);background:var(--ui-panel);background-clip:padding-box;border-radius:14px;z-index:5;${vien('the-ten', '24 34', 8)}}
 .ui-chi-dan[hidden]{display:none}
 .ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-hud-ten{visibility:hidden}
+.ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-hud-duoi>.ui-hud-the{margin-bottom:138px}
 .ui-sao{display:inline-flex;gap:2px;vertical-align:-3px}
 .ui-sao i{width:22px;height:22px;background:url(anh/ui/sao-dac.webp) center/contain no-repeat}
 .ui-sao i.rong{background-image:url(anh/ui/sao-rong.webp)}

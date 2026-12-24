@@ -46,5 +46,5 @@ export const mau = {
     ...DAU, boDo: { oxy: 450, kg: 40, tocDo: 6.5 }, binh: { n: 1, max: 2, kho: 5 },
     kho: ['Mining Drill', 'Stasis Gun', 'Plasma Rifle', 'Thermal Cutter', 'Salvage Cutter'].map((ten, i) => ({ id: ten, ten, daDeo: i < 3 })),
   },
-  'Đêm, bị khóa': { ...DAU, phu: 'Chuyến đêm (số thử)', xuatPhat: { chu: 'Đi đêm', ok: false, lyDo: 'Đi đêm mở sau đơn hướng dẫn' } },
+  'Đêm, bị khóa': { ...DAU, phu: 'Chuyến đêm', xuatPhat: { chu: 'Đi đêm', ok: false, lyDo: 'Đi đêm mở sau đơn hướng dẫn' } },
 };

@@ -12,8 +12,7 @@ export function moHinh(ctx) {
   const the = (ma, ten, viec, nutChu, kiem) => ({ ma, ten, viec, nut: nutChu, lyDo: kiem.ok ? null : kiem.lyDo });
   const ds = [
     the('ban', 'Giờ giao thương', [g.milestones['C1.8'] ? 'Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally' : 'Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', game.kiemMoPhien(ctx)),
-    // Phải ghi rõ là số thử (GD-098, CHOI-MOT-MINH.md).
-    the('dem', 'Đi đêm', ['Ra bãi vỡ ban đêm', 'Số thử, còn có thể đổi'], 'Đi đêm', game.kiemXuatPhat(ctx)),
+    the('dem', 'Đi đêm', ['Ra bãi vỡ ban đêm'], 'Đi đêm', game.kiemXuatPhat(ctx)),
     the('ngu', 'Bỏ qua và đi ngủ', [`Bỏ tối nay, sang Ngày ${g.day + 1}`], 'Đi ngủ', game.kiemNgu(ctx)),
   ];
   // Thẻ có mục tiêu chương được chọn sẵn: đơn hướng dẫn trước, sau đó là bán hàng. Khóa thì lấy thẻ mở đầu tiên.
@@ -46,7 +45,7 @@ export function dung(mo, lam = {}) {
 }
 
 const T = (ma, ten, viec, n, lyDo = null, chinh = false) => ({ ma, ten, viec, nut: n, lyDo, chinh });
-const DEM = ['Ra bãi vỡ ban đêm', 'Số thử, còn có thể đổi'];
+const DEM = ['Ra bãi vỡ ban đêm'];
 export const mau = {
   'Tối hướng dẫn': { phu: 'Ngày 4, Tối. Tally 0', the: [
     T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', null, true),

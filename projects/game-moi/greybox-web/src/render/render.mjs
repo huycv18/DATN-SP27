@@ -783,7 +783,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         g.textAlign = 'left';
       };
       const nhip = prop.type === 'TowPod' && !done ? troiCua('container', prop.id, x, z) : null;
-      thing([prop.id, prop.type], shape, x, z, () => (iconOf(ICON_VAT[prop.id], x, z, nhip) || block(shape, x, z, done ? shade(shape.Color, 0.55) : shape.Color)), { extras: showCodes(ctx) ? label : undefined, state: done ? 'done' : null, nhip });
+      thing([prop.id, prop.type], shape, x, z, () => (iconOf(ICON_VAT[prop.id], x, z, nhip) || block(shape, x, z, done ? shade(shape.Color, 0.55) : shape.Color)), { extras: showCodes(ctx) ? label : undefined, state: done ? 'done' : null, nhip, extra: pod && ctx.tow.attachedId === prop.id ? { solid: true, id: prop.id, mo: 0.5 } : undefined }); // buồng đang kéo mà che người thì mờ ở chỗ đè lên người
     }
     const gate = shapeOf(ctx, 'CinderEntrance');
     for (const mark of gate ? map.landmarks ?? [] : []) {
@@ -853,7 +853,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
       }
       if (!fade || !center) { it.draw(); continue; }
-      // Khoét lỗ ellipse quanh người: ngoài lỗ vẽ đủ, trong lỗ còn 35%.
+      // Khoét lỗ ellipse quanh người: ngoài lỗ vẽ đủ, trong lỗ còn 35% (hay it.mo).
       const hole = () => g.ellipse(center.x, center.y, 270 * k, 189 * k, 0, 0, Math.PI * 2);
       g.save();
       g.beginPath();
@@ -866,7 +866,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       g.beginPath();
       hole();
       g.clip();
-      g.globalAlpha = 1 - 0.65 * fade;
+      g.globalAlpha = 1 - (1 - (it.mo ?? 0.35)) * fade;
       it.draw();
       g.restore();
     }

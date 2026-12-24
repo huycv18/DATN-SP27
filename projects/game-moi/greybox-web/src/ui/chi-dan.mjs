@@ -46,7 +46,9 @@ export function veDich(g, cam, pl, dich, nhay, time, yen) {
   const L = Math.hypot(dx, dy);
   if (L > 330 * cam.scale()) {
     const [ux, uy] = [dx / L, dy / L];
-    const q = { x: a.x + ux * 130 * cam.scale(), y: a.y + uy * 130 * cam.scale() };
+    // Lời nhắc của người nằm ngay dưới chân: đích ở phía dưới thì đẩy mũi tên xuống dưới lời nhắc.
+    const xa = (uy > 0.6 && pl.prompt ? 215 : 130) * cam.scale();
+    const q = { x: a.x + ux * xa, y: a.y + uy * xa };
     g.fillStyle = MAU.amber;
     g.beginPath();
     g.moveTo(q.x + ux * 20, q.y + uy * 20);

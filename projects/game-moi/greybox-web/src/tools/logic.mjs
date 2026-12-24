@@ -255,7 +255,7 @@ function dongBuong(ctx) {
   if (tow?.attachedId) {
     ra.push(`Đang kéo buồng: tốc độ x${so(ctx.params['TowProfile.SoloSpeedMultiplier'])}, Oxy x${so(ctx.params['TowProfile.TowOxyMultiplier'])}, không Dash`);
   }
-  if (trongCinder(ctx.map) && tow?.pods?.length) ra.push(`Buồng đã đưa về B1: ${tow.pods.filter((b) => b.delivered).length}/${tow.pods.length}`);
+  if (trongCinder(ctx.map) && tow?.pods?.some((b) => !b.delivered)) ra.push(`Buồng đã về Bến kéo: ${tow.pods.filter((b) => b.delivered).length}/${tow.pods.length}`);
   return ra;
 }
 
@@ -302,7 +302,7 @@ export function moHinhChoi(ctx) {
   const gear = ctx.gear;
   const slots = gear?.slots ?? g.loadout;
   return {
-    ngay: g.flags.night ? `Ngày ${g.day}, đi đêm (số thử)` : `Ngày ${g.day}, ${TEN_PHA[g.phase].toLowerCase()}`,
+    ngay: g.flags.night ? `Ngày ${g.day}, đi đêm` : `Ngày ${g.day}, ${TEN_PHA[g.phase].toLowerCase()}`,
     nhiemVu: nhiemVu(ctx),
     o: slots.map((id, i) => ({
       so: i + 1,
