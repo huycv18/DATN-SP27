@@ -9,7 +9,6 @@ Art Lead viết 2026-12-24. **Chưa xem trên trình duyệt.** Khung đã kiể
 | Bốn khung kéo giãn | `khung-chinh`, `khung-phu`, `khung-chinh-nho`, `khung-phu-nho`, số ở `khai-bao-ui.json` |
 | Tranh trạm và vùng bấm | `tranh/tram-hong`, `tranh/tram-da-sua`, `tranh/khoang.json` |
 | World Map và ranh vùng | `tranh/map-khong-chu`, `tranh/map-vung.json` |
-
 | Nút, focus, tab, ô, thanh Cargo, cột Oxy, nhãn phím, thẻ tên, huy hiệu nhỏ | `khai-bao-ui-2.json` |
 | Huy hiệu trên tranh trạm, dấu World Map, sương | `dau/khai-bao-dau.json` |
 
