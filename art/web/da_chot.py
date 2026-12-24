@@ -36,7 +36,7 @@ NHOM = [
     ]),
 ]
 CHUA = [
-    ("Daskel, bốn góc và năm biểu cảm", "Đã vẽ theo màu mới, chờ duyệt"),
+    ("Daskel, trang phục bên trong, bốn góc và năm biểu cảm", "Dáng và màu giữ. Đang làm trang phục bên trong đẹp hơn, xong mới vẽ lại bốn góc và biểu cảm"),
     ("Maro cải trang, bốn góc và bốn biểu cảm", "Đã vẽ áo mận chín, chờ duyệt"),
     ("Maro lộ mặt, cả bộ", "Mặt và tóc giữ. Đang làm lại trang phục và thu nhỏ đầu, xong mới vẽ bốn góc và biểu cảm"),
     ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật"),
