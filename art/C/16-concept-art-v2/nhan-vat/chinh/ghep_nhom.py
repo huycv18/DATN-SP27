@@ -20,10 +20,10 @@ s, k = thu.he_so(thu.MUC["m2"])
 v3.NGUON["m2-hoa"] = ("khung/linh-v4-m2-hoa.png", tuple((x, thu.ra_y(y, s, k)) for x, y in ((464, 615), (519, 614), (465, 644))))
 NGUOI = {  # tên: (hình, số buồng, u), chiều cao ghi trên tờ, màu, lời tả, file ra
     "Việt": (g.moi("viet", "viet-vac-v6", .87), "1,00 u", (242, 107, 29), "Vác thùng, gác chân, ngón cái chỉ vào mình", O / "dang-viet.png"),
-    "Niamh": (g.moi("niamh", "niamh-v7-1", .80 / .90), "0,90 u", (214, 45, 150), "Cúi nhẹ vén tóc, tay trong chống đùi, tóc thẳng dài qua gối", O / "dang-niamh.png"),
+    "Niamh": (g.moi("niamh", "niamh-v7-1", .80 / .94), "0,94 u", (214, 45, 150), "Cúi nhẹ vén tóc, tay trong chống đùi, tóc thẳng dài qua gối", O / "dang-niamh.png"),
     "Ingrid": (v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A"), "0,70 u", gx.HANG["ingrid"][3],
                "Cờ lê khổng lồ, hai túi hộp ở vai, túi nhỏ cạnh túi búa", g.NGUOI / "dang-ingrid-v6.png"),
-    "Linh": (v3.moi("m2-hoa", "05-A", .95), "0,95 u", gx.HANG["linh"][3], "Khăn dệt họa tiết sóng âm, tai nghe, máy dịch bên hông", g.NGUOI / "dang-linh-v5.png"),
+    "Linh": (v3.moi("m2-hoa", "05-A", .97), "0,97 u", gx.HANG["linh"][3], "Khăn dệt họa tiết sóng âm, tai nghe, máy dịch bên hông", g.NGUOI / "dang-linh-v5.png"),
 }
 
 
