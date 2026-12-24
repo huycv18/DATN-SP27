@@ -12,6 +12,7 @@ const GOC = [8, 24]; // độ, chunk nằm nghiêng để thân tàu không song
 const RIENG = /^(CUM-MOC|SONG-TAU|CINDER|EMBER|station-hull)/; // mốc cố định: không vật nào được đè lên. Bờ và xác lẻ thì chồng nhau được
 const LAN_THU = 20;
 const CUM_DA = { Near: 1, Mid: 5, Far: 40 }; // cụm đá lẻ mỗi khu, để khu Xa dày đá ít nhất gấp ba khu Gần
+const BOT_DA = 0.8; // phần đá của chunk bỏ đi khi chunk nằm ở khu Gần, để khu Gần thoáng nhất (gd-world 2026-12-24)
 const MO = { Near: 1, Mid: 2, Far: 3 }; // số ngách mở ngoài Bụng Tàu
 
 const pick = (r, list) => list[Math.floor(r() * list.length)];
@@ -124,6 +125,7 @@ function thu(db, coDinh, base, r, phase) {
   }
   for (const c of placed.values()) {
     for (const o of c.def.Obstacles) {
+      if (c.cell.DepthTag === 'Near' && o.Kind === 'Asteroid' && r() < BOT_DA) continue;
       const [x, z] = c.dat(o.Center);
       const s = {
         id: `${c.ma}:${o.ObstacleID}`, x, z, h: o.Height, kind: o.Kind,

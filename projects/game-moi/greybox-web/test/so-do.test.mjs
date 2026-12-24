@@ -14,7 +14,7 @@ test('params: khóa Bảng.Trường, null lấy ở TempValues, không còn nul
   params.init(ctx);
   const p = ctx.params;
   assert.equal(p['PlayerMovement.MaxMoveSpeed'], 6);
-  assert.equal(p['PlayerMovement.TurnSpeed'], 720);
+  assert.equal(p['PlayerMovement.TurnSpeed'], 1200);
   assert.equal(p['ExtractionProfile.CorridorWidth'], 6);
   assert.equal(p['HazardProfile.H02.HitInterval'], 5);
   assert.equal(p['HazardProfile.H03.SafetyClearance'], 3);

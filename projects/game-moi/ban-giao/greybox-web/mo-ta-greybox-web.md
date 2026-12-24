@@ -145,7 +145,7 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 
 | Thứ | Hình và cỡ | Màu | Va chạm |
 |---|---|---|---|
-| Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm | Trắng `#FFFFFF` | Có |
+| Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm khi đang dùng trang bị | Trắng `#FFFFFF` | Có |
 | Vật cản `Kind: Wreck` | Hộp theo `Size`, `RotationDeg`, cao `Height` | Xám `#8A8A9A` | Rắn |
 | Vật cản `Kind: Asteroid` | Trụ theo `Radius`, cao `Height`. Vài khối là hộp | Nâu xám `#96877A` | Rắn |
 | Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 14 đến 47 | Xanh xám `#4A5A6A` | Rắn |
@@ -181,8 +181,8 @@ Số lấy ở bảng `CreatureToken`. Tầm phát hiện chỉ vẽ thành vòn
 | Phím | Việc |
 |---|---|
 | WASD | Bay theo màn hình. W là `(0.707, 0.707)`, S `(-0.707, -0.707)`, D `(0.707, -0.707)`, A `(-0.707, 0.707)` theo (x, z) |
-| Chuột | Hướng ngắm, độc lập với hướng bay |
-| Shift | Dash theo hướng bay, đứng yên thì theo hướng ngắm |
+| Chuột | Hướng ngắm, độc lập với hướng bay. Thân nhân vật quay theo hướng bay, chỉ quay về con trỏ khi đang dùng trang bị và 0,4 giây sau đó |
+| Shift | Dash theo hướng bay, đứng yên thì theo hướng thân đang quay |
 | Space | Phanh |
 | E | Tương tác: lấy node, mở Oxygen Cache, vào Cinder, xác nhận về trạm |
 | F (giữ) | Dùng Recall Beacon |

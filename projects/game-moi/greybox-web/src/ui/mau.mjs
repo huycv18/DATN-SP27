@@ -34,7 +34,7 @@ export const MAU_CANVAS = {
   vienChuDam: 'rgba(0,0,0,0.75)', // viền chữ của HUD bản đồ (tools/ve.mjs)
   nenNhac: 'rgba(10,19,33,0.82)', // nền lời nhắc cạnh người
   muc: '#0A1321',                 // nét đậm của lời nhắc và hiệu ứng (render/nhac.mjs INK)
-  nenBanDo: '#000000',            // nền World Map
+  nenBanDo: '#0E1030',            // nền World Map, ngoài viền map
 };
 
 // HUD lúc bay (ban-giao/ui-clean-slate/hud-expedition). Màn trạm, cảng, menu vẫn dùng MAU. CSS: --ui-hud-<tên>.

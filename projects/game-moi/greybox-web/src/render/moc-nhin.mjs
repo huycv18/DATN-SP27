@@ -45,7 +45,8 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
     if (entry) {
       g.drawImage(entry.img, pad, pad, w, h);
       g.filter = 'none';
-      g.globalCompositeOperation = 'source-in';
+      g.globalCompositeOperation = 'source-atop'; // còn hằn vân của con vật, để không lẫn với giao diện
+      g.globalAlpha = 0.7;
       g.fillRect(0, 0, canvas.width, canvas.height);
     } else {
       // Đầu to, thân thuôn uốn lượn: nhìn ra con vật, không lẫn với mũi tên giao diện.

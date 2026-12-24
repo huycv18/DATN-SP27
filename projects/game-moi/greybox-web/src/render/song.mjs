@@ -96,14 +96,14 @@ function creatureColor(c) {
 export function drawCreature(g, cam, c, time) {
   const h = creatureHeight(c);
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.state === 'attack' ? '#FF4646' : MAU.ink, width: c.state === 'attack' ? 4 : 2 });
+  cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.attack ? '#FF4646' : MAU.ink, width: c.attack ? 4 : 2 });
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
 }
 
 // Con vật vẽ bằng ảnh: viền đỏ lúc ra đòn và dấu chỉ hướng vẫn đè lên như khối. Ảnh không lật theo hướng (sáng sẽ sai phía).
 export function drawCreatureCue(g, cam, c) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  if (c.state === 'attack') ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
+  if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: '#FF4646', width: 4, h: y0 }); // vật cảnh
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + creatureHeight(c));
 }
 

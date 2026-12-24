@@ -11,13 +11,14 @@ import { resetTow, syncPods, dragPod } from './tow.mjs';
 import { lucRia, xoaRia } from '../map/ria.mjs';
 import { khuTai } from '../map/vien.mjs';
 
+const AIM_HOLD = 0.4; // giây, còn nhìn theo con trỏ sau lần dùng trang bị cuối (Lead 2026-12-24)
 const states = new WeakMap();
 const ZERO = () => ({ x: 0, z: 0 });
 
 function freshState() {
   return {
     self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(),
-    pushTicks: 0, dashTicks: 0, cooldownTicks: 0, invulnTicks: 0, stunTicks: 0, hitStunTicks: 0, stuckTicks: 0,
+    pushTicks: 0, dashTicks: 0, cooldownTicks: 0, invulnTicks: 0, stunTicks: 0, hitStunTicks: 0, stuckTicks: 0, aimTicks: 0,
     hold: null, bottleLock: false, eLock: false, bottleHealed: 0, cargo: 0,
     hits: [], touching: new Set(), zone: null, inCorridor: false, leftCorridor: false, warned: new Set(), started: false,
   };
@@ -31,7 +32,7 @@ function reset(ctx) {
   ctx.player = Object.assign(ctx.player || {}, {
     x: spawn.x, z: spawn.z, vx: 0, vz: 0, faceX: Math.cos(face), faceZ: Math.sin(face), forceX: 0, forceZ: 0,
     radius: p.radius, oxygen: p.oxyMax, oxygenMax: p.oxyMax, mode: 'flying', dashing: false, dashCooldown: 0,
-    invulnerable: false, stunTime: 0, bottles: Math.max(0, Math.min(p.bottleStart, p.bottleCarry)), hold: null, prompt: null, hitStun: 0,
+    invulnerable: false, stunTime: 0, bottles: Math.max(0, Math.min(p.bottleStart, p.bottleCarry)), hold: null, prompt: null, hitStun: 0, aiming: false,
   });
   ctx.trip = Object.assign(ctx.trip || {}, {
     state: 'ready', steps: 0, time: 0, exitKind: null, beaconsFound: [], cachesUsed: [], nodesDone: [], cargoKg: 0,
@@ -51,7 +52,7 @@ function enterScene(ctx, { x, z, facingDeg }) {
   stopMotion(state);
   // Đòn trúng cùng bước với lúc qua cổng vẫn trừ Oxy, nhưng không đẩy sang cảnh mới.
   state.hits = state.hits.map((h) => ({ ...h, pushX: 0, pushZ: 0 }));
-  Object.assign(state, { touching: new Set(), stuckTicks: 0, zone: null, inCorridor: inRect(ctx.map.corridor, x, z) });
+  Object.assign(state, { touching: new Set(), stuckTicks: 0, aimTicks: 0, zone: null, inCorridor: inRect(ctx.map.corridor, x, z) });
   const face = ((facingDeg || 0) * Math.PI) / 180;
   Object.assign(ctx.player, {
     x, z, vx: 0, vz: 0, forceX: 0, forceZ: 0, faceX: Math.cos(face), faceZ: Math.sin(face), dashing: false, hold: null, prompt: null,
@@ -155,16 +156,20 @@ function move(ctx, state, p, dt, stunned) {
   const hamRia = ctx.rimFlow?.active ? ctx.map?.rim?.inputFactor ?? 1 : 1;
   const keys = stunned ? ZERO() : { x: (input.moveX || 0) * hamRia, z: (input.moveZ || 0) * hamRia };
   const moving = Math.hypot(keys.x, keys.z) > 1e-6;
-  const aim = aimDirection(ctx);
+  // Bình thường quay mặt theo hướng bay, đứng yên thì giữ hướng cũ. Đang dùng trang bị mới quay về con trỏ.
+  // Hướng bắn đọc thẳng con trỏ ở gear nên không đổi theo thân.
+  const using = input.fire || input.fireHeld || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle');
+  state.aimTicks = using ? Math.round(AIM_HOLD / dt) : Math.max(0, state.aimTicks - 1);
+  const aim = state.aimTicks ? aimDirection(ctx) : null;
+  me.aiming = !!aim;
   turnFace(me, aim || (moving ? clampLength(keys, 1) : null), p.turnSpeed, dt);
 
   // Dash: Oxy phải lớn hơn chi phí, hồi tính từ đầu cú Dash.
   let dashCost = 0;
   const noDash = !!ctx.tow.attachedId && !p.towDash;
   if (input.dash && !stunned && !noDash && !state.dashTicks && !state.cooldownTicks && me.oxygen > p.dashCost) {
-    const look = aim || { x: me.faceX, z: me.faceZ };
     const len = moving ? Math.hypot(keys.x, keys.z) : 1;
-    const dir = moving ? { x: keys.x / len, z: keys.z / len } : look;
+    const dir = moving ? { x: keys.x / len, z: keys.z / len } : { x: me.faceX, z: me.faceZ };
     state.dash = { x: dir.x * p.dashSpeed, z: dir.z * p.dashSpeed };
     state.dashTicks = Math.max(1, Math.round(p.dashDuration / dt));
     state.cooldownTicks = Math.round(p.dashCooldown / dt);

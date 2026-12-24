@@ -17,6 +17,7 @@ const [NGANG, DOC] = [SIZE * 1.778, SIZE * Math.SQRT2]; // nửa khung hình tr�
 const BAY_LO = doc('ban-giao/greybox-web/greybox-map.json').MapBounds.OpenRim.CalmWidth + 3.3; // dải bay tự do cộng quãng bay lố
 // Tech Lead đặt. Cắt góc ở mũi đất trong dải bay tự do lợi khoảng 30 tới 35 u, tức 5 đến 6 giây. Lách qua bờ thì từ 70 u trở lên.
 const LACH_TOI_DA = 40;
+const DA_GAN_TOI_DA = 0.6; // viên mỗi 1000 u2, khu Gần phải thoáng nhất (gd-world 2026-12-24)
 
 export function nap(heSo = null) {
   const db = loadMapData(doc('ban-giao/greybox-web/greybox-map.json'));
@@ -174,6 +175,9 @@ if (process.argv.some((a) => a.endsWith('kiem-map-dang-a.mjs'))) {
   }
   const db = nap(heSo === null ? null : Number(heSo));
   const kg = Object.fromEntries(db.NodeInteraction.map((n) => [n.ContentID, n.AverageKg]));
+  // map.md 3.1: chunk trùng chỗ với chuyến trước tối đa một nửa số ô ghép. Bản lật tính là cùng chunk. Seed hai chuyến liền nhau không liên quan nhau nên hai seed bất kỳ là một cặp.
+  const goc = Object.fromEntries(db.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.MirrorOf ?? c.ChunkDefinitionID]));
+  let truoc = null; const trung = [];
   const loi = []; const tk = {}; const trong = { dung: [], nhin: [] }; let lach = { max: 0 }; let n = 0; let thuNhieu = 0; let ms = 0;
   const cong = (k, ten, v) => { (tk[k] ??= {})[ten] = (tk[k][ten] ?? 0) + v; };
   for (let s = phan; s <= soSeed; s += tong) {
@@ -183,6 +187,9 @@ if (process.argv.some((a) => a.endsWith('kiem-map-dang-a.mjs'))) {
     n++;
     thuNhieu = Math.max(thuNhieu, map.attempts ?? 0);
     loi.push(...kiemMap(db, map));
+    const ghep = map.chunks.filter((c) => c.type).map((c) => goc[c.name]);
+    if (truoc) trung.push(ghep.filter((c, i) => c === truoc[i]).length / ghep.length);
+    truoc = ghep;
     for (const o of map.nodes) if (!o.id.startsWith('TN-') || !/^ember$/.test(db.MapShape.Example.Nodes.find((e) => e.NodeID === o.id)?.Scope ?? '')) { const k = khuTai(map, o.x, o.z)?.id ?? 'Mid'; cong(k, 'node', 1); cong(k, 'kg', kg[o.contentId]); }
     for (const o of map.creatures) cong(khuTai(map, o.x, o.z)?.id ?? 'Mid', 'nhóm', 1);
     for (const o of map.solids) if (o.kind === 'Asteroid' && /^(\d|DA-(N|M|F)|CUM|EMBER)/.test(o.id)) cong(khuTai(map, o.x, o.z)?.id ?? 'Mid', 'đá', 1);
@@ -194,10 +201,13 @@ if (process.argv.some((a) => a.endsWith('kiem-map-dang-a.mjs'))) {
   const dienTich = Object.fromEntries(KHU.map((k) => [k, db.MapShape.DepthAreas[k].reduce((t, v) => t + Math.abs(v.reduce((a, p, i) => { const q = v[(i + 1) % v.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2, 0)]));
   const matDo = (k) => (1000 * (tk[k].đá ?? 0)) / n / dienTich[k];
   if (matDo('Far') < matDo('Near') * 3) loi.push(`đá khu Xa ${matDo('Far').toFixed(2)} viên mỗi 1000 u2, chưa gấp ba khu Gần ${matDo('Near').toFixed(2)}`);
+  if (matDo('Near') > DA_GAN_TOI_DA) loi.push(`đá khu Gần ${matDo('Near').toFixed(2)} viên mỗi 1000 u2, quá ${DA_GAN_TOI_DA}`);
+  if (Math.max(...trung) > 0.5) loi.push(`chunk trùng chỗ với chuyến trước ${(100 * Math.max(...trung)).toFixed(0)}%, quá một nửa`);
   if (lach.max > LACH_TOI_DA) loi.push(`seed ${lach.seed}: lách ra ngoài viền tắt được ${lach.max.toFixed(0)} u ở ${lach.o}`);
   console.log(`${n} seed, dựng ${(ms / n).toFixed(0)} ms, nhiều nhất ${thuNhieu} lần thử`);
   for (const k of KHU) console.log(`  ${k}: ${Object.entries(tk[k]).map(([a, v]) => `${a} ${(v / n).toFixed(1)}`).join(', ')}, đá mỗi 1000 u2 ${matDo(k).toFixed(2)}`);
   if (trong.dung.length) for (const [k, ten] of [['dung', 'đáng dừng'], ['nhin', 'đáng nhìn']]) console.log(`  quãng trống "${ten}": P50 ${pv(trong[k].map((v) => v[0]), 0.5).toFixed(1)}, P90 ${pv(trong[k].map((v) => v[0]), 0.9).toFixed(1)}, dài nhất ${Math.max(...trong[k].map((v) => v[0])).toFixed(1)} giây. P90 Gần / Giữa / Xa ${KHU.map((q) => pv(trong[k].filter((v) => v[1] === q).map((v) => v[0]), 0.9).toFixed(1)).join(' / ')}`);
+  if (trung.length) console.log(`  chunk trùng chỗ giữa ${trung.length} cặp chuyến: trung vị ${(100 * pv(trung, 0.5)).toFixed(0)}%, nhiều nhất ${(100 * Math.max(...trung)).toFixed(0)}% của ${truoc.length} ô`);
   if (lach.o) console.log(`  lách tắt nhiều nhất ${lach.max.toFixed(1)} u, seed ${lach.seed} ở ${lach.o}`);
   for (const l of loi.slice(0, 12)) console.log(`LỖI ${l}`);
   console.log(loi.length ? `HỎNG ${loi.length} lỗi` : 'ĐẠT');

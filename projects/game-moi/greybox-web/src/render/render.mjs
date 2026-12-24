@@ -403,7 +403,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.globalAlpha = 1;
   }
 
+  // Chỉ hiện khi đang dùng trang bị, bình thường đã có dấu ngắm ở con trỏ.
   function aimLine(cam, pl) {
+    if (!pl.aiming) return;
     const fx = pl.faceX ?? 1;
     const fz = pl.faceZ ?? 0;
     const len = Math.hypot(fx, fz) || 1;
@@ -480,12 +482,19 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
     const dim = (draw) => (night ? () => { painter.night = night; draw(); painter.night = 0; } : draw);
     // Driftlife lúc chơi: tìm hình theo mã con rồi loài, thiếu thì vẽ khối. Neo Scrapmaw có khóa riêng để không lấy hình thân.
+    // Hình báo đòn chỉ hiện lúc báo trước. Đòn vùng (Arc Eel phóng điện) có hình đỏ riêng, khóa attack2, chưa có hình thì dùng alert.
+    const poseOf = (cr, keys) => {
+      if (cr.state !== 'attack') return cr.state;
+      if (cr.attack?.phase !== 'telegraph') return 'alert';
+      if (cr.attack.shape !== 'circle') return 'attack';
+      return findImage(keys, { state: 'attack2' })?.state === 'attack2' ? 'attack2' : 'alert';
+    };
     const addCreature = (cr) => {
       const keys = [cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
       const h = creatureHeight(cr) + FLY;
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: cr.state,
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: poseOf(cr, keys),
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       add(poly, h, look.image ? () => { look.draw(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });

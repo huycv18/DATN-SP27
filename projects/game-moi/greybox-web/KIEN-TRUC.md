@@ -223,6 +223,7 @@ Khóa và trạng thái code đang nhận thêm (Dev 1, 2026-12-23): `Door`, `Ci
 | `Shatterline:cluster` | Cụm 12 u, xếp nối đuôi dọc dải |
 | `L0:rock`, `L0:wreck`, tương tự `L2`, `L3` | Lớp sâu tách đá và xác, tìm trước khóa `L0`, `L2`, `L3` |
 | Điểm khai thác, `state` `n1`, `n2` | Còn dưới 67% và dưới 34% độ bền |
+| Driftlife, `state` `attack`, `attack2` | Chỉ hiện lúc báo trước. `attack2` là đòn vùng (Arc Eel phóng điện), chưa có hình thì dùng `alert` |
 
 `formula` trong bảng là nét và độ sáng vách của khối, lấy từ `anh/cong-thuc-than.json`. Các vật trang trí ở trên không va chạm, thiếu hình thì không vẽ gì.
 

@@ -1506,8 +1506,9 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   };
   const table = {
     images: { bay: { type: 'sprite', file: 'moth.png', base: { r: 0.3 } }, ne: { type: 'sprite', file: 'moth-stasis.png', base: { r: 0.3 }, state: 'stasis' },
+      don: { type: 'sprite', file: 'moth-attack.png', base: { r: 0.3 }, state: 'attack' },
       neo: { type: 'sprite', file: 'neo.png' }, than: { type: 'sprite', file: 'than.png' } },
-    use: { 'DL-G01': ['bay', 'ne'], 'BS-1': ['than'], 'BS-1:anchor': ['neo'] },
+    use: { 'DL-G01': ['bay', 'ne', 'don'], 'BS-1': ['than'], 'BS-1:anchor': ['neo'] },
   };
   const images = await fakeImages(table);
   const at = { x: 20, z: 36 };
@@ -1524,7 +1525,10 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   assert.equal(drawn(held.log, 'moth-stasis.png').length, 1);
   const fleeing = await frameAt(at, { choi: {}, images, prepare: one({ state: 'flee' }) });
   assert.equal(drawn(fleeing.log, 'moth.png').length, 1, 'trạng thái không có hình riêng thì dùng hình thường');
-  const attack = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack' }) });
+  const attack = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack', attack: { phase: 'telegraph', shape: 'line', x: at.x + 2, z: at.z, dirDeg: 0, range: 2, radius: 0.3 } }) });
+  assert.equal(drawn(attack.log, 'moth-attack.png').length, 1, 'lúc báo trước thì hiện hình báo đòn');
+  const chase = await frameAt(at, { choi: {}, images, prepare: one({ state: 'attack' }) });
+  assert.equal(drawn(chase.log, 'moth-attack.png').length, 0, 'đang đuổi thì chưa báo đòn');
   assert.ok(styles(attack.log).size > 0 && attack.log.filter((c) => c[0] === 'ellipse').length > pictured.log.filter((c) => c[0] === 'ellipse').length, 'vòng đỏ lúc ra đòn');
   const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
   assert.equal(drawn(anchor.log, 'neo.png').length, 1);

@@ -2808,7 +2808,7 @@
     {"Table": "NavigationProfile", "RowID": "NAV-DEFAULT", "Field": "RevealRadius", "Value": 10, "Status": "PROPOSED", "Reason": "TBD-10. Nhỉnh hơn vùng luôn thấy quanh người chơi (7,07 u) một chút. Chỗ đã thấy trên màn thì đã mở trên bản đồ, chỗ ở mép màn thì chưa chắc"},
     {"Table": "ExtractionProfile", "RowID": "extract_c1", "Field": "CorridorWidth", "Value": 6, "Status": "PROPOSED", "Reason": "TBD-07. Dash rồi thả phím trôi khoảng 4,8 u, nên 6 u là vừa đủ để không bay lố"},
     {"Table": "ExtractionProfile", "RowID": "extract_c1", "Field": "ReturnTransitionDuration", "Value": 1, "Status": "PROPOSED", "Reason": "TBD-07. Đủ để thấy đã về, không làm chậm lượt thử"},
-    {"Table": "PlayerMovement", "RowID": "thruster_lv0", "Field": "TurnSpeed", "Value": 720, "Status": "PROPOSED", "Reason": "TBD-03. Quay mặt gần như ngay"},
+    {"Table": "PlayerMovement", "RowID": "thruster_lv0", "Field": "TurnSpeed", "Value": 1200, "Status": "PROPOSED", "Reason": "TBD-03. Nửa vòng trong 0,15 giây"},
     {"Table": "SpawnMarker", "RowID": "*", "Field": "SpawnRadius", "Value": 0, "Status": "PROPOSED", "Reason": "Đặt đúng điểm để so được với bản đo"},
     {"Table": "Landmark", "RowID": "LM-CINDER", "Field": "DiscoveryRadius", "Value": 30, "Status": "PROPOSED", "Reason": "Lấy bằng bán kính phát hiện Beacon"},
     {"Table": "HazardProfile", "RowID": "H01", "Field": "HitInterval", "Value": 2, "Status": "PROPOSED", "Reason": "log-gdm-tu-quyet.md số 137. Mảnh trôi 2 u/s cần khoảng 1,7 giây để qua hết người vừa bị hất"},

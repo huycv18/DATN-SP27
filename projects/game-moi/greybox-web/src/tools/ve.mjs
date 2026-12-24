@@ -1,5 +1,5 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
-import { MAU } from '../ui/mau.mjs';
+import { MAU, MAU_CANVAS } from '../ui/mau.mjs';
 import { vatTrenBanDo, xoayBanDo, khungBanDo, mauBanDo, thuocDo } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
 
@@ -132,10 +132,16 @@ function veBanDo(g, ctx, trang, id, tam) {
   g.beginPath();
   g.rect(k.x, k.y, k.w, k.h);
   g.globalAlpha = k.doDuc;
-  g.fillStyle = id === 'minimap' ? MAU.panel : '#000'; // ux-ui.md 2.14
+  g.fillStyle = id === 'minimap' ? MAU.panel : MAU_CANVAS.nenBanDo;
   g.fill();
   g.globalAlpha = 1;
   g.clip();
+  // Lòng map sáng hơn ngoài viền một bậc, để thấy hình dáng map cả khi chưa khám phá (GDM 2026-12-24).
+  if (id === 'world_map' && ctx.map.rim?.vien) {
+    duong(g, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z)), true);
+    g.fillStyle = MAU.panel;
+    g.fill();
+  }
   // Ảnh trong không gian map (chỗ đã mở, rồi vật cản đã mở), vẽ bằng phép chiếu của bản đồ.
   const su = trang.suong;
   const goc = chuyen(su.minX, su.minZ);
@@ -184,7 +190,7 @@ function veBanDo(g, ctx, trang, id, tam) {
       if (id !== 'world_map') continue;
       const t = chuyen(v.x, v.z);
       chu(g, v.ten, t.x, t.y, { co: 20, dam: 700, canh: 'center' });
-      xuongDong(v.chuThich, 30).forEach((d, i) => chu(g, d, t.x, t.y + 19 + i * 16, { co: 13, canh: 'center', mau: MAU.chuPhu }));
+      xuongDong(v.chuThich, Math.max(30, Math.ceil(v.chuThich.length / 2) + 6)).forEach((d, i) => chu(g, d, t.x, t.y + 19 + i * 16, { co: 13, canh: 'center', mau: MAU.chuPhu }));
     } else if (v.loai === 'EmberMooring') {
       // Dấu mỏ neo.
       const t = chuyen(v.x, v.z);
