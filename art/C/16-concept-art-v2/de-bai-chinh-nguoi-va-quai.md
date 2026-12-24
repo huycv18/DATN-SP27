@@ -116,6 +116,8 @@ Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho in
 
 **Người dùng chốt Linh bản 4, mức 2 (2026-12-24: "ừa linh ở mức 2").** Gốc: `nguoi/chinh/dang-linh-v4.png`, hình mức 2, đầu 1/12,5, cao 0,85 u.
 
+**Linh chốt ở bản 5 ngày 2026-12-24** (người dùng: "ingrid chốt a mới còn linh chốt 5"). Hình chuẩn: `nguoi/chinh/dang-linh-v5.png`, `turnaround-linh-v4.png`, `bieu-cam-linh-v4.png`. Phần B còn bước 3: thử cỡ thật và tờ so cỡ chung.
+
 ## Phần B, bước 2: Linh
 
 | Giao trong `nguoi/chinh/` | Nội dung |

@@ -177,3 +177,7 @@ Không sinh ảnh. `ghep_tui_v6.py` cắt túi đóng đang có, lật hoặc d�
 - Màu da, tóc tờ biểu cảm: `mau_linh.py`. Tờ dáng mới: `ghep_linh_v5.py`.
 
 Lỗi còn lại: ở cỡ 108 px một u hai dải còn thấy là hai vệt màu, không đọc được sóng và vạch. Đường sóng ở mép khăn vẽ bằng code, chưa uốn đều theo mọi nếp.
+
+## Người dùng chốt (2026-12-24)
+
+"ingrid chốt a mới còn linh chốt 5": Ingrid dáng A mới (thêm đồ nghề, tờ v6) và Linh bản 5 (`dang-linh-v5.png`, kèm `turnaround-linh-v4.png`, `bieu-cam-linh-v4.png` đã mang họa tiết bản 5). Cả sáu tờ gắn nhãn duyệt.
