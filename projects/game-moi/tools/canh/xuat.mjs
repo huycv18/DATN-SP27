@@ -1,0 +1,152 @@
+// Đọc file cảnh .pcraft ra hình và bảng vị trí cho game (GD-113). Không ghi gì vào file cảnh: gộp nhóm chỉ làm trong bộ nhớ của photocraft-cli.
+//   cd projects/game-moi && node tools/canh/xuat.mjs [C1 ...]     không ghi mã thì xuất mọi cảnh
+// Mỗi mục trong một nhóm là một món. Tên món có thể kèm cỡ chân "[rộng x sâu cao h]" theo u, có "(chớp 3)" thì nháy 3 giây một lần.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { basePoint, PX_PER_U } from '../../greybox-web/src/render/anh.mjs';
+import { CANH, GOC, hinhGoc, PY } from './sinh.mjs';
+
+const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.meta.url))));
+const RA = join(GAME, 'greybox-web/anh/canh');
+const CLI = join(process.env.LOCALAPPDATA ?? '', 'Programs/ArtCraft/PhotoCraft/photocraft-cli.exe');
+const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
+const tron = (v) => Math.round(v * 100) / 100;
+
+/** Điểm trên màn cơ sở về mặt sàn h = 0. */
+export const veSan = (px, py) => { const [a] = basePoint(1, 0); const [, b] = basePoint(1, 0); const hieu = px / a; const tong = py / b; return [(tong + hieu) / 2, (tong - hieu) / 2]; };
+
+/** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
+export function chanTuKhung(ten, [x, y, w, h]) {
+  const ngang = basePoint(1, 0)[0];
+  const doc1 = -basePoint(1, 0)[1];
+  const so = (s) => Number(s.replace(',', '.'));
+  const m = /\[\s*([\d.,]+)\s*x\s*([\d.,]+)(?:\s+cao\s+([\d.,]+))?\s*\]/i.exec(ten);
+  const [rong, sau] = m ? [so(m[1]), so(m[2])] : [w / ngang / 2, w / ngang / 2]; // không ghi cỡ thì coi như chân vuông
+  if (!(rong > 0 && sau > 0)) throw new Error(`Cỡ chân sai ở tên "${ten}"`);
+  const [x0, z0] = veSan(x + sau * ngang, y + h);
+  const cao = m?.[3] ? so(m[3]) : Math.max(0.1, (h - (rong + sau) * doc1) / -basePoint(0, 0, 1)[1]);
+  return { foot: [[x0, z0], [x0 + rong, z0], [x0 + rong, z0 + sau], [x0, z0 + sau]].map((p) => p.map(tron)), h: tron(cao) };
+}
+
+// Mép nào dịch ít hơn là mép thật: vẽ thêm ở một bên thì món không bị coi là đã dời.
+const nho = (a, b) => (Math.abs(a) < Math.abs(b) ? a : b);
+/** Món có sẵn từ map giữ chân Art đã khai, dời theo đúng đoạn kéo trong PhotoCraft. */
+export function chanDaDoi(e, cu, moi) {
+  const [dx, dz] = veSan(nho(moi[0] - cu[0], moi[0] + moi[2] - cu[0] - cu[2]), nho(moi[1] - cu[1], moi[1] + moi[3] - cu[1] - cu[3]));
+  const xe = Math.hypot(dx, dz) < 0.03 ? [0, 0] : [dx, dz]; // lệch dưới 3 px là do làm tròn
+  return { foot: e.foot.map(([x, z]) => [tron(x + xe[0]), tron(z + xe[1])]), h: e.h };
+}
+
+async function moCli(ghiVao) {
+  const p = spawn(CLI, ['serve', '--automation-read-root', realpathSync.native(CANH), '--automation-write-root', ghiVao], { windowsHide: true });
+  const cho = new Map();
+  let so = 0;
+  let loi = '';
+  const chet = (vi) => { for (const { fail } of cho.values()) fail(new Error(`photocraft-cli dừng: ${loi || vi}`)); cho.clear(); };
+  p.stderr.on('data', (d) => { loi = String(d).trim(); });
+  p.on('error', (e) => chet(e.message));
+  p.on('exit', (m) => chet(`mã ${m}`));
+  createInterface({ input: p.stdout }).on('line', (dong) => {
+    const m = JSON.parse(dong);
+    const c = cho.get(m.id);
+    cho.delete(m.id);
+    if (m.ok) c?.ok(m.result); else c?.fail(new Error(m.error));
+  });
+  const goi = (method, params = {}) => new Promise((ok, fail) => { cho.set(++so, { ok, fail }); p.stdin.write(`${JSON.stringify({ id: so, method, params })}\n`); });
+  return { goi, lenh: (command, params) => goi('engine.execute', { command, params }), dong: () => p.kill() };
+}
+
+export async function xuat(ma) {
+  const tam = mkdtempSync(join(realpathSync.native(tmpdir()), 'canh-'));
+  const cli = await moCli(tam);
+  try {
+    await cli.goi('doc.open', { path: `${ma}.pcraft` });
+    const xem = async () => (await cli.goi('doc.inspect')).layers;
+    const mocCua = (ds) => { for (const l of ds) { if (/^Mốc 0;0/.test(l.name)) return l; const r = mocCua(l.children ?? []); if (r) return r; } return null; };
+    const cay = await xem();
+    const m = mocCua(cay)?.bounds;
+    if (!m) throw new Error(`${ma}: thiếu lớp "Mốc 0;0" trong nhóm Hướng dẫn`);
+    const [mx, my] = [m[0] + (m[2] - 1) / 2, m[1] + (m[3] - 1) / 2];
+    const { width, height } = await cli.goi('doc.inspect');
+    const tam0 = veSan(width / 2 - mx, height / 2 - my).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh
+    const mon = [];
+    for (const g of cay) {
+      const lop = NHOM.find(([, r]) => r.test(g.name))?.[0];
+      if (!lop || !g.children || !g.visible) {
+        if (!lop && g.visible && !/^Hướng dẫn/.test(g.name)) console.warn(`${ma}: "${g.name}" nằm ngoài các nhóm quy định nên không xuất`);
+        if (g.visible) await cli.lenh('layer.setProps', { layer: g.id, visible: false });
+        continue;
+      }
+      for (const l of g.children) {
+        if (!l.visible) continue;
+        const o = { id: l.id, ten: l.name, lop, hieu: `m${String(mon.length).padStart(4, '0')}` };
+        if (l.children) { await cli.lenh('layer.select', { layer: l.id }); await cli.lenh('layer.mergeGroup', { layer: l.id }); }
+        mon.push(o);
+      }
+    }
+    // Gộp xong thì số lớp có thể đổi mã: tìm lại theo tên và thứ tự trong nhóm.
+    const sau = (await xem()).filter((g) => g.visible && NHOM.some(([, r]) => r.test(g.name))).flatMap((g) => g.children.filter((l) => l.visible));
+    if (sau.length !== mon.length || sau.some((l, i) => l.name !== mon[i].ten)) throw new Error(`${ma}: gộp nhóm ra ${sau.length} món, cần ${mon.length}`);
+    for (const [i, l] of sau.entries()) { mon[i].khung = l.bounds; await cli.lenh('layer.setProps', { layer: l.id, name: mon[i].hieu }); }
+    const { files } = await cli.goi('doc.exportLayers', { dir: 'ra', format: 'webp', trim: true });
+
+    const goc = hinhGoc().images;
+    const khungCu = existsSync(join(GOC, `${ma}.json`)) ? JSON.parse(readFileSync(join(GOC, `${ma}.json`), 'utf8')) : {};
+    const thu = join(RA, ma);
+    mkdirSync(thu, { recursive: true });
+    const images = {};
+    const ds = [];
+    const dung = new Set();
+    const nen = [];
+    for (const o of mon) {
+      const f = files.find((t) => t.includes(o.hieu));
+      if (!f || !o.khung?.[2]) { console.warn(`${ma}: món "${o.ten}" trống, bỏ qua`); continue; }
+      const b = readFileSync(join(tam, f));
+      const ten = `${createHash('sha256').update(b).digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
+      if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten)]);
+      dung.add(ten);
+      const [x, y, w, h] = o.khung;
+      const e = { type: 'room', file: `canh/${ma}/${ten}`, pxPerU: PX_PER_U, at: [0, 0], anchor: [tron(mx - x), tron(my - y)], room: ma, lop: o.lop };
+      if (/^L[0234]$/.test(o.lop)) e.tam = tam0;
+      const chop = /\(chớp(?:\s+([\d.,]+))?\)/i.exec(o.ten);
+      if (chop) e.chop = Math.max(1, Number((chop[1] ?? '2').replace(',', '.'))); // số giây một chu kỳ, dưới 1 thì nháy quá nhanh
+      const tenCu = /PH-\w+?_[\w-]+/.exec(o.ten)?.[0];
+      const cu = goc[tenCu];
+      const khung = [x - mx, y - my, w, h];
+      if (o.lop === 'L1') {
+        if (cu?.foot && khungCu[tenCu]) {
+          Object.assign(e, chanDaDoi(cu, khungCu[tenCu], khung));
+          for (const k of ['show', 'shared', 'door']) if (cu[k]) e[k] = cu[k];
+        } else Object.assign(e, chanTuKhung(o.ten, khung));
+      }
+      const khoa = `${ma}|${o.lop}|${String(ds.length).padStart(3, '0')}|${o.ten}`;
+      images[khoa] = e;
+      ds.push(khoa);
+    }
+    // exportLayers chỉ ra bản không mất nét, bộ nén của PhotoCraft lại nặng gấp 20 lần Pillow. Chỉ nén hình mới đổi.
+    if (nen.length) {
+      const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfor a, b in json.load(sys.stdin): Image.open(a).save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 60000 });
+      if (py.status) throw new Error(`${ma}: nén hình hỏng: ${py.stderr || py.error}`);
+    }
+    ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
+    writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: { [`room:${ma}`]: ds } }, null, 1)}\n`);
+    for (const t of readdirSync(thu)) if (/^[0-9a-f]{12}\.webp$/.test(t) && !dung.has(t)) rmSync(join(thu, t));
+    return { mon: ds.length, file: dung.size };
+  } finally {
+    cli.dong();
+    rmSync(tam, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
+  const ma = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(CANH).filter((t) => t.endsWith('.pcraft')).map((t) => t.slice(0, -7));
+  for (const t of ma) { const luc = Date.now(); const r = await xuat(t); console.log(`${t}: ${r.mon} món, ${r.file} file, ${((Date.now() - luc) / 1000).toFixed(1)} giây`); }
+  const gop = spawnSync(process.execPath, ['tools/gop-anh.mjs'], { cwd: GAME, encoding: 'utf8' });
+  console.log(gop.stdout.trim().split('\n').slice(-3).join('\n'));
+  process.exit(gop.status ?? 1);
+}

@@ -68,7 +68,7 @@ async function main() {
     }),
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
-  const loading = getJson('anh/bang-anh.json')
+  const napHinh = () => getJson('anh/bang-anh.json')
     .then((table) => {
       const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
       napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI);
@@ -76,6 +76,9 @@ async function main() {
       return images.load(table);
     })
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
+  const loading = napHinh();
+  // Máy chủ Demo báo file cảnh vừa lưu thì nạp lại hình, người chơi đứng nguyên chỗ. Bản Artifact không có.
+  if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) new EventSource('canh-moi').onmessage = napHinh;
   await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   // Việt và Niamh 3D. Chưa nạp xong hay máy không có WebGL thì vẽ trụ.

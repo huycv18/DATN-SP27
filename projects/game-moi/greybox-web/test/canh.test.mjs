@@ -1,0 +1,45 @@
+// Đường ống file cảnh PhotoCraft (GD-113): chân món, chia lớp, lớp sâu trôi. Không cần PhotoCraft.
+import { test, assert } from './khung.mjs';
+import { chanTuKhung, chanDaDoi, veSan } from '../../tools/canh/xuat.mjs';
+import { basePoint, readImage } from '../src/render/anh.mjs';
+import { chiaLop, doanTroi } from '../src/render/canh.mjs';
+import { DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
+
+const gan = (a, b, lech = 0.02) => assert.ok(Math.abs(a - b) <= lech, `${a} khác ${b}`);
+/** Khung hình của một hộp đặt ở (x, z), rộng w theo X, sâu d theo Z, cao h. */
+const khungHop = (x, z, w, d, h) => {
+  const p = [[x, z], [x + w, z], [x + w, z + d], [x, z + d]].flatMap(([a, b]) => [basePoint(a, b), basePoint(a, b, h)]);
+  const [xs, ys] = [p.map((q) => q[0]), p.map((q) => q[1])];
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+};
+
+test('món mới trong file cảnh: chân đế ra đúng chỗ, có ghi cỡ hay không', () => {
+  const [sx, sz] = veSan(...basePoint(3.2, 7.5));
+  gan(sx, 3.2); gan(sz, 7.5);
+  const vuong = chanTuKhung('Thùng', khungHop(2, 5, 0.8, 0.8, 1));
+  gan(vuong.foot[0][0], 2); gan(vuong.foot[0][1], 5); gan(vuong.foot[2][0], 2.8); gan(vuong.h, 1);
+  const dai = chanTuKhung('Kệ dài [3,3x0,7 cao 1,6]', khungHop(1.2, 11.2, 3.3, 0.7, 1.6));
+  gan(dai.foot[0][0], 1.2); gan(dai.foot[2][0], 4.5); gan(dai.foot[2][1], 11.9); gan(dai.h, 1.6);
+  assert.throws(() => chanTuKhung('Kệ [0x2]', khungHop(0, 0, 1, 1, 1)), /Cỡ chân sai/);
+});
+
+test('món có sẵn: kéo trong PhotoCraft thì chân đi theo, vẽ thêm một bên thì chân đứng yên', () => {
+  const e = { foot: [[1, 11], [4, 11], [4, 12], [1, 12]], h: 1.6 };
+  const cu = khungHop(1, 11, 3, 1, 1.6);
+  const keo = basePoint(2, -3);
+  const doi = chanDaDoi(e, cu, [cu[0] + keo[0], cu[1] + keo[1], cu[2], cu[3]]);
+  gan(doi.foot[0][0], 3); gan(doi.foot[0][1], 8); gan(doi.foot[2][1], 9);
+  assert.deepEqual(chanDaDoi(e, cu, cu).foot, e.foot);
+  assert.deepEqual(chanDaDoi(e, cu, [cu[0] - 40, cu[1], cu[2] + 40, cu[3]]).foot, e.foot);
+});
+
+test('lớp của file cảnh: sàn dưới chân, đồ xếp cùng người, đèn và lớp sâu vẽ riêng', () => {
+  const mon = (them) => ({ entry: readImage({ type: 'room', file: 'canh/C1/a.webp', at: [0, 0], anchor: [0, 0], room: 'C1', ...them }) });
+  const foot = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  const { nen, che, khac } = chiaLop([mon({}), mon({ foot }), mon({ lop: 'san' }), mon({ lop: 'L1', foot }), mon({ lop: 'sang', chop: 3 }), mon({ lop: 'L2', tam: [4, 6] }), mon({ lop: 'L0' })]);
+  assert.deepEqual([nen.length, che.length, khac.length], [2, 2, 3]);
+  assert.equal(khac[0].entry.room.chop, 3);
+  assert.deepEqual(doanTroi(0.85, [4, 6], { x: 4, z: 6 }, P).map(Math.abs), [0, 0], 'camera ở tâm cảnh thì lớp sâu đúng chỗ đã vẽ');
+  const [x] = doanTroi(0.85, [4, 6], { x: 14, z: 6 }, P);
+  gan(x, 0.15 * P.X(10, 0), 1e-6);
+});

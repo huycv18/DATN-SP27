@@ -1182,337 +1182,6 @@
    },
    "state": "attack2"
   },
-  "PH-C1_nen": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_nen.webp",
-   "pxPerU": 66.18,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    614.6,
-    813.1
-   ],
-   "room": "C1"
-  },
-  "PH-C1_nam": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_nam.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -0.5,
-    -0.5
-   ],
-   "anchor": [
-    28.6,
-    327.1
-   ],
-   "foot": [
-    [
-     -0.5,
-     -0.5
-    ],
-    [
-     8.5,
-     -0.5
-    ],
-    [
-     8.5,
-     0
-    ],
-    [
-     -0.5,
-     0
-    ]
-   ],
-   "h": 0.55,
-   "room": "C1"
-  },
-  "PH-C1_tay-nam": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_tay-nam.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -0.5,
-    0
-   ],
-   "anchor": [
-    157.2,
-    150.6
-   ],
-   "foot": [
-    [
-     -0.5,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     3.3
-    ],
-    [
-     -0.5,
-     3.3
-    ]
-   ],
-   "h": 0.55,
-   "room": "C1"
-  },
-  "PH-C1_tru-nam": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_tru-nam.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -0.8,
-    3.3
-   ],
-   "anchor": [
-    42.7,
-    122.3
-   ],
-   "foot": [
-    [
-     -0.8,
-     3.3
-    ],
-    [
-     0.15,
-     3.3
-    ],
-    [
-     0.15,
-     4
-    ],
-    [
-     -0.8,
-     4
-    ]
-   ],
-   "h": 1.5,
-   "room": "C1"
-  },
-  "PH-C1_tru-bac": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_tru-bac.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -0.8,
-    8
-   ],
-   "anchor": [
-    39.8,
-    161.8
-   ],
-   "foot": [
-    [
-     -0.8,
-     8
-    ],
-    [
-     0.15,
-     8
-    ],
-    [
-     0.15,
-     8.7
-    ],
-    [
-     -0.8,
-     8.7
-    ]
-   ],
-   "h": 2.3,
-   "room": "C1"
-  },
-  "PH-C1_tay-bac": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_tay-bac.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -0.5,
-    8.7
-   ],
-   "anchor": [
-    162.1,
-    155.7
-   ],
-   "foot": [
-    [
-     -0.5,
-     8.7
-    ],
-    [
-     0,
-     8.7
-    ],
-    [
-     0,
-     12
-    ],
-    [
-     -0.5,
-     12
-    ]
-   ],
-   "h": 0.55,
-   "room": "C1"
-  },
-  "PH-C1_dong-nam": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_dong-nam.webp",
-   "pxPerU": 66.18,
-   "at": [
-    8,
-    0
-   ],
-   "anchor": [
-    206,
-    271.3
-   ],
-   "foot": [
-    [
-     8,
-     0
-    ],
-    [
-     8.5,
-     0
-    ],
-    [
-     8.5,
-     4
-    ],
-    [
-     8,
-     4
-    ]
-   ],
-   "h": 2.4,
-   "room": "C1",
-   "shared": "C2",
-   "show": "own"
-  },
-  "PH-C1_ngang-cua": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_ngang-cua.webp",
-   "pxPerU": 66.18,
-   "at": [
-    8,
-    4
-   ],
-   "anchor": [
-    208.8,
-    276
-   ],
-   "foot": [
-    [
-     8,
-     4
-    ],
-    [
-     8.5,
-     4
-    ],
-    [
-     8.5,
-     8
-    ],
-    [
-     8,
-     8
-    ]
-   ],
-   "h": 2.4,
-   "room": "C1",
-   "shared": "C2",
-   "show": "own"
-  },
-  "PH-C1_dong-bac": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_dong-bac.webp",
-   "pxPerU": 66.18,
-   "at": [
-    8,
-    8
-   ],
-   "anchor": [
-    193.6,
-    269.6
-   ],
-   "foot": [
-    [
-     8,
-     8
-    ],
-    [
-     8.5,
-     8
-    ],
-    [
-     8.5,
-     12.5
-    ],
-    [
-     8,
-     12.5
-    ]
-   ],
-   "h": 2.4,
-   "room": "C1",
-   "shared": "C2",
-   "show": "own"
-  },
-  "PH-C1_canh-cua-troi": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_canh-cua-troi.webp",
-   "pxPerU": 66.18,
-   "at": [
-    -4,
-    6
-   ],
-   "anchor": [
-    68.6,
-    180.9
-   ],
-   "room": "C1"
-  },
-  "PH-C1_tu-do": {
-   "type": "room",
-   "file": "tam-concept/D/PH-C1_tu-do.webp",
-   "pxPerU": 82.73,
-   "at": [
-    1.21,
-    11.96
-   ],
-   "anchor": [
-    9.4,
-    233
-   ],
-   "foot": [
-    [
-     1.18,
-     11.22
-    ],
-    [
-     4.44,
-     11.22
-    ],
-    [
-     4.44,
-     11.96
-    ],
-    [
-     1.18,
-     11.96
-    ]
-   ],
-   "h": 1.6,
-   "room": "C1"
-  },
   "PH-C6_nen": {
    "type": "room",
    "file": "tam-concept/D/PH-C6_nen.webp",
@@ -4018,6 +3687,348 @@
     "r": 0.25
    },
    "state": "noi"
+  },
+  "C1|L1|000|PH-C1_nam": {
+   "type": "room",
+   "file": "canh/C1/9034606db43d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    44,
+    477
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     -0.5,
+     -0.5
+    ],
+    [
+     8.5,
+     -0.5
+    ],
+    [
+     8.5,
+     0
+    ],
+    [
+     -0.5,
+     0
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|001|PH-C1_tay-nam": {
+   "type": "room",
+   "file": "canh/C1/eb17b1b37ebc.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    292,
+    216
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     -0.5,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3.3
+    ],
+    [
+     -0.5,
+     3.3
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|002|PH-C1_tru-nam": {
+   "type": "room",
+   "file": "canh/C1/a89517d3baf2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    380,
+    332
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     -0.8,
+     3.3
+    ],
+    [
+     0.15,
+     3.3
+    ],
+    [
+     0.15,
+     4
+    ],
+    [
+     -0.8,
+     4
+    ]
+   ],
+   "h": 1.5
+  },
+  "C1|L1|003|PH-C1_tru-bac": {
+   "type": "room",
+   "file": "canh/C1/3b6b605838b7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    734,
+    650
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     -0.8,
+     8
+    ],
+    [
+     0.15,
+     8
+    ],
+    [
+     0.15,
+     8.7
+    ],
+    [
+     -0.8,
+     8.7
+    ]
+   ],
+   "h": 2.3
+  },
+  "C1|L1|004|PH-C1_dong-nam": {
+   "type": "room",
+   "file": "canh/C1/13500158c05d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -278,
+    872
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     8,
+     0
+    ],
+    [
+     8.5,
+     0
+    ],
+    [
+     8.5,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|L1|005|PH-C1_tay-bac": {
+   "type": "room",
+   "file": "canh/C1/8d328734bae4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    964,
+    694
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     -0.5,
+     8.7
+    ],
+    [
+     0,
+     8.7
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     -0.5,
+     12
+    ]
+   ],
+   "h": 0.55
+  },
+  "C1|L1|006|PH-C1_ngang-cua": {
+   "type": "room",
+   "file": "canh/C1/c6bb9fbd9a28.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    32,
+    1095
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     8,
+     4
+    ],
+    [
+     8.5,
+     4
+    ],
+    [
+     8.5,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|L1|007|PH-C1_tu-do": {
+   "type": "room",
+   "file": "canh/C1/ba272eb4fd83.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    829,
+    1013
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     1.18,
+     11.22
+    ],
+    [
+     4.44,
+     11.22
+    ],
+    [
+     4.44,
+     11.96
+    ],
+    [
+     1.18,
+     11.96
+    ]
+   ],
+   "h": 1.6
+  },
+  "C1|L1|008|PH-C1_dong-bac": {
+   "type": "room",
+   "file": "canh/C1/cabbf78a5bd8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    313,
+    1301
+   ],
+   "room": "C1",
+   "lop": "L1",
+   "foot": [
+    [
+     8,
+     8
+    ],
+    [
+     8.5,
+     8
+    ],
+    [
+     8.5,
+     12.5
+    ],
+    [
+     8,
+     12.5
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C2"
+  },
+  "C1|san|009|PH-C1_nen": {
+   "type": "room",
+   "file": "canh/C1/03f3422274cf.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1000,
+    1324
+   ],
+   "room": "C1",
+   "lop": "san"
+  },
+  "C1|san|010|PH-C1_canh-cua-troi": {
+   "type": "room",
+   "file": "canh/C1/53db6ae37812.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    873,
+    400
+   ],
+   "room": "C1",
+   "lop": "san"
   }
  },
  "use": {
@@ -4273,17 +4284,17 @@
    "DL-G05_attack2"
   ],
   "room:C1": [
-   "PH-C1_nen",
-   "PH-C1_nam",
-   "PH-C1_tay-nam",
-   "PH-C1_tru-nam",
-   "PH-C1_tru-bac",
-   "PH-C1_tay-bac",
-   "PH-C1_dong-nam",
-   "PH-C1_ngang-cua",
-   "PH-C1_dong-bac",
-   "PH-C1_canh-cua-troi",
-   "PH-C1_tu-do"
+   "C1|san|010|PH-C1_canh-cua-troi",
+   "C1|san|009|PH-C1_nen",
+   "C1|L1|008|PH-C1_dong-bac",
+   "C1|L1|007|PH-C1_tu-do",
+   "C1|L1|006|PH-C1_ngang-cua",
+   "C1|L1|005|PH-C1_tay-bac",
+   "C1|L1|004|PH-C1_dong-nam",
+   "C1|L1|003|PH-C1_tru-bac",
+   "C1|L1|002|PH-C1_tru-nam",
+   "C1|L1|001|PH-C1_tay-nam",
+   "C1|L1|000|PH-C1_nam"
   ],
   "room:C6": [
    "PH-C6_nen",

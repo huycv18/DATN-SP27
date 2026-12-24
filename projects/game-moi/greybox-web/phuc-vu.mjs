@@ -2,7 +2,8 @@
 // Chạy: mục "greybox" trong .claude/launch.json.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, watch } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve, sep, extname, join } from 'node:path';
 import { MODULE_ORDER } from './src/core/world.mjs';
@@ -24,6 +25,37 @@ const TYPES = {
   '.svg': 'image/svg+xml',
   '.woff': 'font/woff',
 };
+
+// File cảnh PhotoCraft vừa lưu thì xuất hình rồi báo các trang đang mở nạp lại (GD-113).
+const CANH = join(ROOT, '../../file-craft/PhotoCraft/canh');
+const trang = new Set();
+export function canhFileCanh(thu = CANH, lenh = ['tools/canh/xuat.mjs']) {
+  if (!existsSync(thu)) return null;
+  const doi = new Set();
+  let hen = null;
+  let dangChay = false;
+  const chay = () => {
+    if (dangChay || !doi.size) return;
+    dangChay = true;
+    const ma = [...doi];
+    doi.clear();
+    const p = spawn(process.execPath, [...lenh, ...ma], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
+    p.on('error', (e) => console.error(e.message));
+    p.on('close', (m) => {
+      dangChay = false;
+      console.log(m ? `Cảnh ${ma}: xuất hỏng, trang giữ hình cũ` : `Cảnh ${ma}: đã nạp`);
+      if (!m) for (const r of trang) r.write(`data: ${ma}\n\n`);
+      chay();
+    });
+  };
+  return watch(thu, (_, ten) => {
+    const ma = /^([\w-]+)\.pcraft$/.exec(ten ?? '')?.[1];
+    if (!ma || !existsSync(join(thu, ten))) return;
+    doi.add(ma);
+    clearTimeout(hen);
+    hen = setTimeout(chay, 400); // PhotoCraft ghi file làm nhiều nhịp
+  });
+}
 
 // Đường dẫn URL ra file trong ROOT, hoặc null nếu đi ra ngoài.
 export function resolvePath(urlPath) {
@@ -49,6 +81,13 @@ export async function handle(req, res) {
   if (urlPath === '/greybox-web/modules.json') {
     const have = MODULES.filter((n) => existsSync(join(ROOT, 'greybox-web', 'src', n, 'index.mjs')));
     return send(200, JSON.stringify(have), TYPES['.json']);
+  }
+  if (urlPath === '/greybox-web/canh-moi') {
+    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+    res.write(':\n\n');
+    trang.add(res);
+    req.on('close', () => trang.delete(res));
+    return undefined;
   }
   if (urlPath === '/favicon.ico') return send(204, '');
   let file = resolvePath(urlPath);
@@ -76,5 +115,6 @@ export function start(port = PORT) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await start();
+  canhFileCanh();
   console.log(`Greybox web: http://127.0.0.1:${PORT}/greybox-web/`);
 }

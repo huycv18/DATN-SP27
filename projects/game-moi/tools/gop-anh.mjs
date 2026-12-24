@@ -1,7 +1,7 @@
 // Gộp các khai báo hình của Art vào greybox-web/anh/bang-anh.json và kiểm: đủ file, tổng dung lượng, khóa trỏ đúng hình.
 //   cd projects/game-moi && node tools/gop-anh.mjs [--kiem]
 // Art sửa khai-bao-*.json, không sửa bang-anh.json. Quy cách ở greybox-web/anh/DANH-SACH.md.
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ANH = 'greybox-web/anh';
@@ -16,7 +16,8 @@ const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] 
 const icons = {};
 for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
-  'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json']) {
+  'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json',
+  ...(existsSync(join(ANH, 'canh')) ? readdirSync(join(ANH, 'canh')).filter((t) => t.endsWith('.json')).sort().map((t) => `canh/${t}`) : [])]) { // canh/: xuất từ file cảnh PhotoCraft, đè lên hình phòng cũ
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {

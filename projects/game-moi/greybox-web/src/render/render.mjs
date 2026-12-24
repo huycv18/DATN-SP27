@@ -24,6 +24,7 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
+import { createCanh } from './canh.mjs';
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
@@ -230,6 +231,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const phong = createPhong();
+  const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong });
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
@@ -1005,6 +1007,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return { ...s, hit, draws };
       }) : [];
 
+      if (phongNay) canh.sau(cam, phongNay.khac, P, images.version);
       const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
       drawPieces(cam, layers.L4 ?? []);
       for (const name of ['L3', 'L2']) {
@@ -1074,6 +1077,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
+      if (phongNay) canh.sang(cam, phongNay.khac, P, time);
       if (!isCinder(c.map)) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
@@ -1081,6 +1085,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const maxPct = param(ctx, 'LayerCoverage.outer_belt_near.L0MaxScreenCoveragePercent', 15);
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
+      if (phongNay) canh.truoc(cam, phongNay.khac, P, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 

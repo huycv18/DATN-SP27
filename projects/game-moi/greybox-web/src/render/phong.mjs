@@ -1,6 +1,7 @@
 // Phòng trong Station Cinder bằng hình của Art (khai-bao-D.json): ảnh nền nằm dưới, vách và trụ là lớp che xếp cùng vật đứng.
 // Hình chụp ở góc camera mặc định 45, 45. Vách chung của hai phòng có hai bản, hiện bản nào tùy người đang ở phòng nào.
 import { PX_PER_U, basePoint } from './anh.mjs';
+import { chiaLop } from './canh.mjs';
 
 const SAU_CUA = { D1: ['C5'], D2: ['C6', 'C7'], D3: ['C7'] }; // cửa còn đóng thì chưa thấy các phòng này
 
@@ -25,7 +26,7 @@ export function createPhong() {
   let nho = null; // { map, version, khoa, nen, che }
   let o = null;
   return {
-    /** Trả { nen, che } mỗi phần tử { entry, box }, an(x, z) là chỗ chưa thấy được, hoặc null khi chưa có hình phòng. */
+    /** Trả { nen, che, khac } mỗi phần tử { entry, box }, an(x, z) là chỗ chưa thấy được, hoặc null khi chưa có hình phòng. */
     hien(images, map, pl, P) {
       const lop = map.zones.flatMap((z) => images?.all?.(`room:${z.id}`) ?? []);
       if (!lop.length) return null;
@@ -36,7 +37,7 @@ export function createPhong() {
         const ds = lopHien(lop, o, dong).map((entry) => ({ entry, box: khung(entry, P) }));
         const xa = ({ entry: { room: r } }) => r.at[0] + r.at[1];
         const kin = map.zones.filter((z) => phongAn(dong).has(z.id));
-        nho = { map, khoa, an: (x, z) => kin.some((v) => x > v.minX && x < v.maxX && z > v.minZ && z < v.maxZ), nen: ds.filter((d) => !d.entry.room.foot).sort((a, b) => xa(b) - xa(a)), che: ds.filter((d) => d.entry.room.foot) };
+        nho = { map, khoa, an: (x, z) => kin.some((v) => x > v.minX && x < v.maxX && z > v.minZ && z < v.maxZ), ...chiaLop(ds.sort((a, b) => xa(b) - xa(a))) };
       }
       return nho;
     },
