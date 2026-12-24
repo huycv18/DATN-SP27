@@ -257,4 +257,12 @@ Người dùng 2026-12-24: "khi tê liệt thì dáng hình sóng. phóng điệ
 
 Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng rũ dần, màu xỉn dần. Vết rách và càng gãy phải thấy được trên tô đen và ở cỡ thật.
 
-**Driftmoth chết:** hai cánh chập vào nhau (mục trên). **Niamh:** dọn đuôi tóc răng cưa, sợi rời bên trái, vết vá ở gót giày.
+**Driftmoth chết:** hai cánh chập vào nhau (mục trên).
+
+**Niamh, trả cấu trúc tạo hình cũ vào pose cúi vén tóc** (người dùng: "đưa lại cấu trúc tạo hình của niamh về lại pose này nhé"). Pose, mặt, hai tay, tóc thẳng dài giữ nguyên. Khối cơ thể lấy theo dáng cũ đã chốt (cột "Dáng cũ" trên `nhan-vat/chinh/dang-niamh.png`):
+- Eo thắt nhỏ, hông và đùi là khối lớn phóng đại, chuyển mềm, hai bên đều.
+- Từ đùi thuôn rõ xuống gối, ống chân, cổ chân nhỏ. Bản hiện tại ống chân đang thẳng như ống, đùi và hông bị thu nhỏ.
+- Giày nhỏ lại theo cổ chân. Tay thon như cũ.
+- Đầu khoảng 1/10, vẽ thẳng ở cỡ đó, không thu bằng code vì từng làm giãn cổ. Cổ và vai nối tự nhiên.
+- Chân sau không dài hơn chân trước.
+- Làm chung một lượt với đuôi tóc: rộng đều, cắt ngang gọn, có nét viền, không răng cưa, không sợi rời.
