@@ -30,3 +30,5 @@ GPT được cho biết có ba loại (giữ con vật, plasma bắn xa, hàm c�
 - Tether và Rifle B dễ thành súng đồ chơi vì vỏ trắng cam.
 - Rifle C, Tether C: lõi plasma sáng kiểu hiệu ứng, lệch cách tô của nhân vật.
 - Cutter C: bánh răng che mất chỗ hai hàm truyền lực.
+
+Lead chọn hướng B, 2026-12-25. Bước tiếp ở cuối `brief-art-69-vu-khi-ba-huong.md`.

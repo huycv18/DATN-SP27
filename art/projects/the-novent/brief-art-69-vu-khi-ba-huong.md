@@ -30,3 +30,25 @@ Bảy hình TOL đang dùng và file nhiều lớp của chúng bị rút duyệ
 3. Đặt cạnh Việt: cỡ đúng tờ ART-01, tay nắm vừa.
 
 Gửi Art Lead tờ ba hướng và một câu cho mỗi hướng: mạnh ở đâu, yếu ở đâu. Chưa tách lớp, chưa vẽ bốn món còn lại.
+
+## Lead chốt hướng B (2026-12-25): tờ đủ bảy món bậc 1
+
+Lead chọn "Hướng B", đồ chuẩn Seed Station. Bước này vẽ đủ bảy món bậc 1 trên một tờ, Lead duyệt thiết kế rồi mới vẽ bậc 2 và tách lớp. Lần trước tách lớp trước khi soi thiết kế nên phải làm lại.
+
+Bảy món: Plasma Tether (TOL-601), Stasis Gun (602), Plasma Rifle (603), Mining Drill (604), Thermal Cutter (605), Salvage Cutter (606), Bộ kích nguồn (401). Việc của từng món và chỗ hỏng cũ ở `dot31-vu-khi-lam-lai.md`.
+
+Sửa ở ba món đã có:
+
+| Chỗ | Đang thấy | Sửa |
+|---|---|---|
+| Tay cầm | Cả ba dùng chung khung chữ D vuông | Mỗi món một kiểu tay cầm hợp cách dùng, che đầu dụng cụ vẫn phân biệt được |
+| Chất đồ chơi | Vỏ trắng trơn, cam sạch | Thêm kim loại xám tím ở khớp và khung chịu lực, chỗ tay cầm mòn, xước mép, ốc thật. Vỏ ngà còn khoảng 60% diện tích |
+| Tether trên tay Việt | Vỏ ngà lẫn vào đồ ngoài cùng màu | Khung quanh tay cầm và viền thân tối hơn, để ở 95 px mỗi u vẫn tách khỏi người |
+| Số hiệu | 601, 603, 606 to như nhãn tạm | Nhỏ hơn, là số in trên vỏ, không phải mã TOL |
+
+Giữ: nòng plasma của Rifle, tay đòn pít tông của Salvage Cutter, hai cuộn cảm của Tether.
+
+- Bốn món mới dựng bản khối theo tỉ lệ tờ ART-01 rồi GPT vẽ. Tối đa 3 lượt mỗi món, cảnh bối cảnh được gọi GPT trước. Lượt bị bộ lọc chặn thì không gửi lại, dựng tay.
+- Tờ gửi: `art/C/20-vu-khi/huong-B-bay-mon-v1.png`, 1920 x 1080. Bảy món cùng tỉ lệ, hình tô đen 40 px, một hàng Việt cầm từng món ở cỡ trong game trên nền tàu xám và nền trời tối. Bộ kích nguồn không phải đồ cầm bắn thì đặt cạnh người.
+- Tự kiểm như bước 1, thêm: che đầu dụng cụ, bảy thân vẫn khác nhau.
+- Chưa vẽ bậc 2, chưa tách lớp, chưa thay hình trong Demo.
