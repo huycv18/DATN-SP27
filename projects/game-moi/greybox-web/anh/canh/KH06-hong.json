@@ -1,0 +1,361 @@
+{
+ "images": {
+  "KH06-hong|sang|000|Màn liên lạc nhiễu (chớp 5)": {
+   "type": "room",
+   "file": "canh/KH06-hong/ccfa405eb151.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -478.93,
+    -88.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 1
+  },
+  "KH06-hong|sang|001|Dải LED sót (chớp 3)": {
+   "type": "room",
+   "file": "canh/KH06-hong/5fd737340fef.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -396.93,
+    -296.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 2
+  },
+  "KH06-hong|sang|002|Đèn bộ đàm (chớp 4)": {
+   "type": "room",
+   "file": "canh/KH06-hong/4517bece6a49.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -461.93,
+    -235.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 3
+  },
+  "KH06-hong|sang|003|Đèn ngoài vách": {
+   "type": "room",
+   "file": "canh/KH06-hong/96199c6a9be9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    635.07,
+    184.8
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "mon": 4
+  },
+  "KH06-hong|sang|004|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH06-hong/ba2ebb6942e7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -164.93,
+    -25.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "mon": 5
+  },
+  "KH06-hong|sang|005|Đèn trụ cửa ngoài": {
+   "type": "room",
+   "file": "canh/KH06-hong/b063e6189cd3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    12.07,
+    -175.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "mon": 6
+  },
+  "KH06-hong|sang|006|Đèn tủ máy": {
+   "type": "room",
+   "file": "canh/KH06-hong/dd361642d7ff.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -498.93,
+    -334.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "mon": 7
+  },
+  "KH06-hong|sang|007|Đèn vách nam và tây": {
+   "type": "room",
+   "file": "canh/KH06-hong/6e6c02c8c542.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -29.93,
+    -335.2
+   ],
+   "room": "KH06-hong",
+   "lop": "sang",
+   "mon": 8
+  },
+  "KH06-hong|L1|008|Vách nam và tây [0,4x0,4 cao 0,7]": {
+   "type": "room",
+   "file": "canh/KH06-hong/de44098a2907.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -24.93,
+    -318.2
+   ],
+   "room": "KH06-hong",
+   "lop": "L1",
+   "mon": 9,
+   "foot": [
+    [
+     -5.43,
+     -6.16
+    ],
+    [
+     -5.03,
+     -6.16
+    ],
+    [
+     -5.03,
+     -5.76
+    ],
+    [
+     -5.43,
+     -5.76
+    ]
+   ],
+   "h": 0.7
+  },
+  "KH06-hong|L1|009|Tủ máy [1,8x0,8 cao 1,1]": {
+   "type": "room",
+   "file": "canh/KH06-hong/ab5049b762fa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -435.93,
+    -304.2
+   ],
+   "room": "KH06-hong",
+   "lop": "L1",
+   "mon": 10,
+   "foot": [
+    [
+     -1.78,
+     -8.28
+    ],
+    [
+     0.02,
+     -8.28
+    ],
+    [
+     0.02,
+     -7.48
+    ],
+    [
+     -1.78,
+     -7.48
+    ]
+   ],
+   "h": 1.1
+  },
+  "KH06-hong|L1|010|Quầy bán [3x0,7 cao 1,5]": {
+   "type": "room",
+   "file": "canh/KH06-hong/936c677591ca.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -125.93,
+    -253.2
+   ],
+   "room": "KH06-hong",
+   "lop": "L1",
+   "mon": 11,
+   "foot": [
+    [
+     -3.95,
+     -6.3
+    ],
+    [
+     -0.95,
+     -6.3
+    ],
+    [
+     -0.95,
+     -5.6
+    ],
+    [
+     -3.95,
+     -5.6
+    ]
+   ],
+   "h": 1.5
+  },
+  "KH06-hong|L1|011|Trụ cửa trong [0,4x0,4 cao 1,5]": {
+   "type": "room",
+   "file": "canh/KH06-hong/76513498683f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -138.93,
+    -58.2
+   ],
+   "room": "KH06-hong",
+   "lop": "L1",
+   "mon": 12,
+   "foot": [
+    [
+     -1.14,
+     -3.36
+    ],
+    [
+     -0.74,
+     -3.36
+    ],
+    [
+     -0.74,
+     -2.96
+    ],
+    [
+     -1.14,
+     -2.96
+    ]
+   ],
+   "h": 1.5
+  },
+  "KH06-hong|L1|012|Trụ cửa ngoài [0,4x0,4 cao 1,4]": {
+   "type": "room",
+   "file": "canh/KH06-hong/5f0fa9f9a59e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    18.07,
+    -170.2
+   ],
+   "room": "KH06-hong",
+   "lop": "L1",
+   "mon": 13,
+   "foot": [
+    [
+     -3.13,
+     -3.3
+    ],
+    [
+     -2.73,
+     -3.3
+    ],
+    [
+     -2.73,
+     -2.9
+    ],
+    [
+     -3.13,
+     -2.9
+    ]
+   ],
+   "h": 1.4
+  },
+  "KH06-hong|san|013|KH06 nền": {
+   "type": "room",
+   "file": "canh/KH06-hong/cf5deeab1726.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    21.07,
+    40.8
+   ],
+   "room": "KH06-hong",
+   "lop": "san",
+   "mon": 14
+  },
+  "KH06-hong|ngoai|014|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/0882185210b4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1309.07,
+    687.8
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  }
+ },
+ "use": {
+  "tram:KH06-hong": [
+   "KH06-hong|ngoai|014|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|san|013|KH06 nền",
+   "KH06-hong|L1|012|Trụ cửa ngoài [0,4x0,4 cao 1,4]",
+   "KH06-hong|L1|011|Trụ cửa trong [0,4x0,4 cao 1,5]",
+   "KH06-hong|L1|010|Quầy bán [3x0,7 cao 1,5]",
+   "KH06-hong|L1|009|Tủ máy [1,8x0,8 cao 1,1]",
+   "KH06-hong|L1|008|Vách nam và tây [0,4x0,4 cao 0,7]",
+   "KH06-hong|sang|007|Đèn vách nam và tây",
+   "KH06-hong|sang|006|Đèn tủ máy",
+   "KH06-hong|sang|005|Đèn trụ cửa ngoài",
+   "KH06-hong|sang|004|Đèn sàn và vách",
+   "KH06-hong|sang|003|Đèn ngoài vách",
+   "KH06-hong|sang|002|Đèn bộ đàm (chớp 4)",
+   "KH06-hong|sang|001|Dải LED sót (chớp 3)",
+   "KH06-hong|sang|000|Màn liên lạc nhiễu (chớp 5)"
+  ]
+ }
+}
