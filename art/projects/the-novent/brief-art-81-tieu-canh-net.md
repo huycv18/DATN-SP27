@@ -71,3 +71,12 @@ Trong mỗi nhóm lớn, **mỗi vật là một nhóm riêng**. Trong nhóm m�
 2. Đạt thì làm năm cảnh còn lại.
 
 Ra `C/16-concept-art-v2/boi-canh-roi/psd/<tên cảnh>.psd` cùng cỡ hình nguồn, script và ảnh soi `soi-<tên>.png`. PSD không vào git. Không commit.
+
+# Phần 2 bản nhanh, thắng phần 2 ở trên (người dùng chọn 2026-12-25: "cho t bản nhanh đi")
+
+- Giữ: nhóm lớn Hiệu ứng, Nền trước, Giữa, Nền sau cùng. Mỗi vật một nhóm riêng theo bảng cảnh ở trên.
+- Mỗi vật chỉ **hai lớp**: `Nét` và `Màu`. Màu gồm cả bóng và sáng, đã lấp màu ở chỗ nét đi qua để tắt Nét thì Màu không còn vệt viền.
+- Bỏ: lớp Bóng, lớp Sáng, tách từng mảng màu, vẽ bù chỗ khuất, sinh thêm nền sau.
+- Vẫn phải đạt: bật hết lớp ra đúng hình gốc, không viền trắng, vật sáng màu không bị thủng.
+- Không cần chờ soi mẫu. Làm một mạch cả sáu cảnh, cảnh 3 trước. Cùng mặt nạ đó xuất lại sáu bản `-trong.png`.
+- Ảnh soi: một tờ `soi-lop.png` cho cả sáu, mỗi cảnh bốn ô: hình gộp, các vật tách rời, chỉ Nét, chỉ Màu, trên nền tối.

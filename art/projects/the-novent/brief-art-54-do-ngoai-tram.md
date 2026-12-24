@@ -29,3 +29,25 @@ Bốn góc của cả hai theo khuôn `turnaround-*-v2.png`.
 
 ## Giới hạn
 Không commit, không push, không xóa hay ghi đè file cũ. Không đưa đường dẫn máy vào prompt. Báo dưới 5 dòng, nói thật chỗ còn lỗi.
+
+# Vòng 10 - Khớp cách vẽ với đồ trong trạm, 2026-12-25
+
+Lời người dùng: "bên việt và niamh ngoài không gian t cần nó khớp art style với trang phục trong trạm."
+**Giữ nguyên:** dáng, tỉ lệ, thiết kế đồ, vị trí mọi món, hướng mặt, tay không, khí đẩy như `do-ngoai-hai-nguoi-chot-7.png`. **Chỉ đổi cách vẽ.** Mốc cách vẽ là `gen/viet-vac-v6.png` và `gen/niamh-v10-1.png`.
+
+| | Trong trạm (đúng) | Ngoài trạm hiện tại (lệch) |
+|---|---|---|
+| Viền | Mảnh, đậm nhạt theo tay, tím than nhạt khoảng (40, 39, 61). Nét trong mảnh hơn viền ngoài | Dày gấp hai tới ba lần, đều tăm tắp, xanh đen (11, 14, 48). Tỉ lệ điểm tối 12,7% so với 5,3% |
+| Vải | Có nếp gấp nhọn ở khuỷu, gối, eo. Đường chần chỉ, xước nhẹ, vân giấy | Căng tròn như bóng bay, gần như không nếp |
+| Bóng | Mảng xanh xám mép sắc, có gạch nét ở chỗ tối | Chuyển mềm, có vệt bóng loáng ở mũ, vai, bình |
+| Trắng áo Việt | Kem ngả xám (239, 225, 213) | Hồng sáng (253, 231, 222) |
+| Cam, chàm của Việt | Trầm, có vân | Tươi, phẳng, như nhựa |
+| Đầu Việt | Tóc có sợi rơi, búi rối, nét mặt nhiều chi tiết | Tóc một khối, mặt giản lược |
+
+**Việt:** lệch mọi dòng trên, vẽ lại cả hình. **Niamh:** gần đúng, chỉ sửa viền mũ, ba lô, túi cho mảnh bằng viền người, thêm nếp vải ở khuỷu, eo, gối, bỏ bóng loáng, mặt và tóc vẽ kỹ như bản trong trạm.
+**Khí đẩy cả hai:** vẽ cùng kiểu, mảng phẳng mép sắc và nét mảnh, không phát sáng mờ.
+
+- Prompt ngắn, gửi hai ảnh: ảnh 1 là bản ngoài trạm hiện tại, khóa dáng và thiết kế. Ảnh 2 là bản trong trạm cùng người, chỉ lấy cách vẽ. Mỗi người một lượt, tối đa một lượt bù mỗi người.
+- Kiểm bằng số: tỉ lệ điểm tối trên người 5% tới 8%, màu nét và trắng áo lệch bản trong trạm dưới 12 mức. Kiểm bằng mắt: ký hiệu tam giác ngược và hình thoi đúng, đủ ngón tay, đầu và mũ giữ tỉ lệ đã chốt.
+- Ra: `gen/viet-ngoai-v6.png`, `gen/niamh-ngoai-v8.png`, `do-ngoai-hai-nguoi-chot-8.png` cùng khuôn chot-7, và `so-trong-ngoai.png` xếp Việt trong, Việt ngoài, Niamh trong, Niamh ngoài cùng chiều cao người. Tên đã có thì tăng số, không ghi đè.
+- Bốn góc CHƯA làm, chờ người dùng duyệt hai hình này. Không commit. Báo một lần, dưới 6 dòng.

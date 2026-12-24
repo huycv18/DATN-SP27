@@ -156,3 +156,13 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 ## ART-54 vòng 9b: Việt thả tay, 2026-12-24 (chưa duyệt)
 - Hủy hướng nắm quai ba lô. Ra `gen/viet-ngoai-v5.png`, `do-ngoai-hai-nguoi-chot-7.png` (= chot-4, chỉ thay tay Việt). Script `ghep_viet_v5.py`, 1 lượt sinh.
 - Đặt chot-7 vì chot-5 và chot-6 đã có, không ghi đè.
+
+## ART-54 vòng 10: khớp cách vẽ với bản trong trạm, 2026-12-25 (chưa duyệt)
+- Ra `gen/viet-ngoai-v6.png`, `gen/niamh-ngoai-v8.png`, `do-ngoai-hai-nguoi-chot-8.png`, `so-trong-ngoai.png`. Script `ghep_v10.py`, prompt `prompt/p-v10-*.txt`, mỗi người 1 lượt sinh.
+- Số (ngoài / trong): điểm tối Việt 9,8 / 8,3%, Niamh 7,9 / 6,3%. Màu nét và trắng áo lệch tối đa 5 mức. Việt vượt ngưỡng 5-8%, phép đo tính cả găng, đai, giày tối màu.
+- Còn: luồng khí cạnh gãy nhiều, trông hơi giống khối đá. Vài nét vụn nhỏ trên đỉnh bình của Việt. Bốn góc chưa làm.
+
+## ART-54 vòng 11: bộ đẩy to, cân hai bên lưng, 2026-12-25 (chưa duyệt)
+- Lời người dùng: "cái bộ đẩy khí đằng sau lưng cho to đều đằng sau lưng". Hiểu là hai bình bằng nhau hai bên, mỗi bên một vòi và một luồng khí.
+- Ra `gen/viet-ngoai-v7-1.png`, `gen/niamh-ngoai-v9-1.png`, `do-ngoai-hai-nguoi-chot-9.png`, `so-trong-ngoai-2.png`. Script `ghep_v11.py`, prompt `prompt/p-v11.txt`.
+- Đổi quy ước đồng phục: một vòi đẩy thành hai vòi. Bốn góc (chưa làm) và brief phải theo nếu duyệt.
