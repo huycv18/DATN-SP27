@@ -1,5 +1,5 @@
 """Tờ dáng Việt vác thùng: dáng cũ, dáng mới, Niamh dáng mới, Ingrid v6, Linh mức 2 đúng u (tính tới đỉnh đầu, không tính thùng).
-Chạy: python -X utf8 -I ghep_viet.py  (ra chinh-dau/viet-vac-v1-1.png, dang-viet.png)
+Chạy: python -X utf8 -I ghep_viet.py  (ra dang-viet.png)
 """
 import sys
 from pathlib import Path
@@ -11,13 +11,11 @@ O = Path(__file__).resolve().parent
 sys.path.insert(0, str(O))
 import ghep_dang_chinh as g  # noqa: E402
 
-g.DAU["viet-vac-v1-1"] = (460, 292, .91, 85, 112)
-g.DAU["niamh-cui-v3-1"] = (235, 275, .82, 130, 240)
-NIAMH = "niamh-cui-v3-1"
+NIAMH = "niamh-cui-v4-1"
 
 viet, _, _, linh = g.nguoi_cu()
 ingrid = g.v4.cat_dang(Image.open(g.NGUOI / "gen/v6-a.png").convert("RGB"), "A")
-moi = g.moi("viet", "viet-vac-v1-1", .86)  # .86: cỡ thân so với hình chốt, đo qua huy hiệu và chiều cao tới đỉnh tóc
+moi = g.moi("viet", "viet-vac-v4-ghep", .87)  # .87: đỉnh tóc tới đế giày so với hình chốt
 niamh = g.moi("niamh", NIAMH, 1.0)
 gx, v2 = g.gx, g.v2
 cam = (242, 107, 29)

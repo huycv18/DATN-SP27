@@ -4,18 +4,18 @@
 
 ## Bản đang trình (mới nhất, thay bốn dáng phác)
 
-| Tờ | Dáng | Nguồn và lượt |
+| Tờ | Dáng | Hình đang dùng |
 |---|---|---|
-| `dang-niamh.png` | Cúi từ hông, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thả | 3 lượt nối nhau: `niamh-cui-v1-1` (dáng, khung `khung_cui.py`), `v2-1` (đổi tay, khung `khung/niamh-cui-tay.png`), `v3-1` (mặt, khung `khung/niamh-cui-mat.png`) |
-| `dang-viet.png` | Vác thùng vai trái, chân phải gác thùng, tay phải chỉ vào mình | 1 lượt: `viet-vac-v1-1`, khung `khung_vac.py` |
+| `dang-niamh.png` | Cúi nhẹ khoảng 25 độ, tay ngoài vén tóc, tay trong chống đùi, mặt nhìn thẳng, tóc thẳng dài qua gối | `gen/niamh-cui-v4-1.png`, khung `khung/niamh-cui-thang.png`, không thu đầu bằng code |
+| `dang-viet.png` | Vác thùng vai trái, chân phải gác thùng, tay phải chỉ ngón cái vào mình | `gen/viet-vac-v4-ghep.png`: gốc `viet-vac-v3-1` (khung `khung_vac2.py`), ghép thêm bàn tay (`viet-tay-1`) và túi đùi (`viet-tui-1`) |
 
-Cả hai chưa duyệt. Dáng mẫu của Niamh là ảnh người khác, chỉ xem, không chép, không đưa vào lượt sinh.
+Người dùng đã chốt tư thế. Hình sửa chưa duyệt. Dáng mẫu của Niamh là ảnh người khác, chỉ xem, không chép, không đưa vào lượt sinh.
 
-- Đầu thu bằng code: Niamh 0,82 (khoảng 1/10), Việt 0,91. Đo tay, sai số vài %. Ảnh đã thu ở `chinh-dau/`.
-- Thân Niamh gần như không nâng thêm, vẫn khoảng 40 độ.
-- Tay Việt chìa cả ngón cái lẫn ngón trỏ, chưa thuần một ngón cái.
-- Chưa tách ảnh nền riêng thùng trên vai: thùng bị bàn tay đè, cắt bằng code sẽ dính ngón.
-- Duyệt thì tóc thả và cỡ đầu mới của Niamh phải sửa theo ở tờ bốn góc, biểu cảm, bay. Các tờ đó còn buộc đuôi ngựa.
+- Lượt `viet-vac-v2-1` (vẽ khung xương đè lên ảnh cũ) không ăn, bỏ.
+- Đầu Niamh khoảng 1/9, lớn hơn mức 1/10 của bản trước. Không thu bằng code vì làm méo cổ.
+- Việt đầu khoảng 1/13,5, không thu bằng code.
+- Chưa tách ảnh nền riêng thùng trên vai.
+- Duyệt thì tóc mới của Niamh phải sửa theo ở tờ bốn góc, biểu cảm, bay. Các tờ đó còn buộc đuôi ngựa.
 - `dang-niamh-bo-truoc.png` là tờ của bộ dáng đã thôi dùng.
 
 ## Bốn dáng phác (đã thôi dùng)
