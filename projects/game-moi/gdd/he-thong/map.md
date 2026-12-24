@@ -27,7 +27,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả đo | 3,9 đến 6,0 phút một chuyến ở chương 1, một người, ban ngày. Chưa đạt: quãng không gặp thứ đáng dừng dài 8,1 giây ở P90, sát mốc 8, và người tham bay gần chỉ thất bại 6% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs --dang-a` và `tools/kiem-map-dang-a.mjs` |
+| Kết quả đo | 3,6 đến 5,7 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 7,6 giây ở P90, dưới mốc 8. Chưa đạt: người giỏi bay gần chỉ 3,6 phút, dưới mốc 4, và người tham thất bại 8% khi bay gần, 46% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
 
 ## Danh mục
 
@@ -394,7 +394,7 @@ Thứ gì hiện lúc nào:
 Địa danh trên World Map (PROPOSED):
 - Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào và chỉ hiện sau khi đã phát hiện chỗ đó. Bản đồ không vẽ dấu tài nguyên hay sinh vật, không ghi số lượng hoặc còn hay hết.
 - Ngách đang đóng thì biết từ ngoài miệng, theo mục 2.14 ý 13. Dấu ✕ chỉ ghi lại điều người chơi đã thấy.
-- Các khoảng cách trên đều nhỏ hơn 9,19 u, là khoảng luôn thấy quanh người chơi, nên bản đồ không báo trước thứ chưa vào khung hình. Số ở bảng `MapPlace` trong `greybox-map.json`.
+- Bản đồ không nên báo trước thứ chưa vào khung hình. Ở camera size 5,7 người chơi luôn thấy 8,06 u quanh mình. Hẻm (6 u) và cụm mốc (8 u) đạt, miệng ngách (9 u) thì dấu có thể hiện sớm hơn hình tối đa khoảng 1 u. Số ở bảng `MapPlace` trong `greybox-map.json`.
 
 Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và tự nhớ (LOCKED D-EXP-49):
 
@@ -488,7 +488,7 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 | Cụm đá lẻ thêm vào mỗi map | 1 ở Gần, 5 ở Giữa, 40 ở Xa, mỗi cụm 4 đến 7 viên | chưa đặt | Dày đá | Khu Xa không khác khu Gần | PROPOSED |
 | Đá của chunk bị bỏ bớt khi chunk nằm ở khu Gần | 80% | chưa đặt | Khu Gần thoáng | Khu Gần nhiều đá hơn khu Giữa | PROPOSED |
 | Số lần thử sinh | 20 | 20 đến 60 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | PROPOSED |
-| Chunk trùng chỗ với chuyến trước, tối đa | Một nửa số ô ghép, tức 33 trên 67 | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED. Bản lật tính là cùng chunk. Đo 500 cặp chuyến: trung vị 9%, nhiều nhất 22% |
+| Chunk trùng chỗ với chuyến trước, tối đa | Một nửa số ô ghép, tức 33 trên 67 | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED. Bản lật tính là cùng chunk. Đo 499 cặp chuyến: trung vị 9%, nhiều nhất 25% |
 | Bề rộng Recovery Corridor | Chưa chốt. Greybox thử 6 u | | Dễ về | Dễ bay lố | TBD-07 |
 | Rạn vụn | Dày 8 u | | | | REFERENCE |
 
@@ -514,7 +514,7 @@ Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó ph�
 
 | Dải | Bán kính cần thấy | Vì sao | Kết quả | Nhãn |
 |---|---|---|---|---|
-| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Đủ, thấy được 9,19 u | REFERENCE |
+| Vành đai ngoài | 7 u | Arc Eel phát hiện ở 7 u | Đủ, thấy được 8,06 u | REFERENCE |
 | Vành đai trong, Vùng trung tâm | 10 u | Loài lớn phát hiện ở 10 u | Chưa đủ | TBD-MAP-03 |
 
 Cách dựng camera ở [ky-thuat.md](ky-thuat.md) mục 2.6.
@@ -599,7 +599,7 @@ Cú hất của H01 giảm tốc như thường ở 12 u/s2, nên người chơi
 
 Vì sao H03 thử 4 u/s: 6 u/s bằng đúng tốc độ tối đa bậc 0, nên bay ngược luồng thì đứng yên, trái ý "đẩy ngược thì đi chậm". Ở 4 u/s, bay ngược còn 2 u/s, bay xuôi được 10 u/s. Greybox đổi qua lại được giữa hai mức, chốt ở TBD-09.
 
-Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 9,19 u tới người chơi chỉ còn 0,54 giây, ngắn hơn báo trước tối thiểu 1 giây.
+Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 8,06 u tới người chơi chỉ còn 0,47 giây, ngắn hơn báo trước tối thiểu 1 giây.
 
 ### 3.6 Mật độ và độ khó theo dải
 
@@ -947,7 +947,7 @@ Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. S
 - Marker SP-D của chunk Mở và Ổ có tag "mảnh vỡ nhỏ" (Driftmoth, Sting Krill, Skitter Ray). Marker SP-D của Xác lớn và chunk có H02 có tag "xác có điện" (Arc Eel).
 - Ba chunk chưa rõ tag (PROPOSED): SP-D của G-O03 mang cả hai tag, vì đây là chunk Ổ và có H02. SP-D của G-H02 và G-H03 mang tag "mảnh vỡ nhỏ", vì là Hành lang không có H02.
 
-Map dự phòng dựng tay. Lưới 12 x 8 (PROPOSED), theo luật khớp cổng cũ, có đủ 5 cụm mốc và 3 Beacon. Bảng này chỉ còn để cổng `kiem-greybox` kiểm dữ liệu chunk. Trong game, map dự phòng là map ví dụ (`Example`) trong `ban-giao/greybox-web/map-dang-a.json`. Đổi `ChunkTypeWeight`, hệ số mật độ hay `SpawnEntry` thì phải tạo lại bảng này. Cột Hàng ghi số hàng, hàng 1 là hàng của Ember Mooring, hàng -2 là hàng cực nam:
+Map dự phòng dựng tay. Lưới 12 x 8 (PROPOSED), theo luật khớp cổng cũ, có đủ 5 cụm mốc và 3 Beacon. Bảng này chỉ còn để cổng `kiem-greybox` kiểm dữ liệu chunk. Trong game, map dự phòng là map ví dụ (`Example`) trong `ban-giao/greybox-web/map-dang-a.json`. Bảng khớp `FallbackLayout.Cells` của `greybox-map.json` bản 19. Đổi `ChunkTypeWeight` thì phải tạo lại bảng này. Đổi hệ số mật độ hay `SpawnEntry` thì bảng giữ nguyên, chỉ sinh lại nội dung mẫu `SpawnSample` và `CachePlacements` trong JSON. Cột Hàng ghi số hàng, hàng 1 là hàng của Ember Mooring, hàng -2 là hàng cực nam:
 
 | Hàng | Cột 1 | Cột 2 | Cột 3 | Cột 4 | Cột 5 | Cột 6 | Cột 7 | Cột 8 | Cột 9 | Cột 10 | Cột 11 | Cột 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1195,29 +1195,40 @@ Map một người trong sim có 135 đến 161 node và hòm, 51 đến 69 nhó
 
 ### 8.2 Đo trên map ghép thật có hình dáng
 
-Đo bằng `tools/kiem-map-dang-a.mjs`, ngày 2026-12-24, trước khi camera đổi sang 5,7 và trước khi tăng mật độ. Phần ghép và nội dung chạy 500 seed, không phụ thuộc camera. Quãng trống và lách tắt đo ở camera size 6,5 và số rìa ở mục 2.14, hai thứ này đổi thì phải đo lại (PROPOSED).
+Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-24 (PROPOSED). Điều kiện đo:
+
+| Điều kiện | Giá trị |
+|---|---|
+| Dữ liệu | `greybox-map.json` bản 19, một người, ban ngày |
+| Mật độ | 0,8 ở Gần, 0,8 ở Giữa, 1,05 ở Xa (mục 3.6) |
+| Camera | Size 5,7, đề xuất, Lead có thể chỉnh |
+| Rìa | Số ở mục 2.14 ý 8 |
+| Số map | Ghép và nội dung 500 seed, quãng trống 60 map, lách tắt 20 map |
+
+Đổi camera thì phải đo lại quãng trống. Đổi rìa thì phải đo lại lách tắt.
 
 | Phép kiểm | Kết quả | Đạt khi |
 |---|---|---|
 | Ghép được | 500 trên 500 seed, đạt ngay lần thử đầu | Dưới 1% phải dùng map dự phòng |
-| Chunk trùng chỗ với chuyến trước, 500 cặp | Trung vị 9%, nhiều nhất 22% | Không quá 50% |
-| Lách tắt ngoài viền, 24 map | Nhiều nhất 30 u | Không quá 40 u |
+| Chunk trùng chỗ với chuyến trước, 499 cặp | Trung vị 9%, nhiều nhất 25% | Không quá 50% |
+| Lách tắt ngoài viền, 20 map | Nhiều nhất 30 u | Không quá 40 u |
 
 | Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
 |---|---|---|---|---|
-| Gần, không tính Ember Mooring | 19,8 | 37 | 6,5 | 0,4 |
-| Giữa | 41,7 | 77 | 13,9 | 0,6 |
-| Xa | 73,7 | 140 | 26,2 | 4,5 |
+| Gần, không tính node đặt tay ở Ember Mooring | 28,5 | 54 | 13,1 | 0,4 |
+| Giữa | 59,2 | 109 | 27,1 | 0,5 |
+| Xa | 77,1 | 147 | 35,0 | 4,4 |
 
-Số trung bình mỗi map ở hệ số 0,5. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
+Số trung bình mỗi map. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
-| Quãng bay trống P90, hệ số 0,5 | Size 5, 60 map | Size 6,5 đang dùng | Mốc |
+| Quãng bay trống P90, 60 map, mật độ mới | Size 5,7 đang dùng | Size 6,5 để so | Mốc |
 |---|---|---|---|
-| Thứ đáng dừng, cả map | 9,8 giây | 8,0 giây ở 24 map, 8,1 giây ở 40 map | 8 giây, sát mốc |
-| Thứ đáng dừng ở Gần, Giữa, Xa | 10,8, 9,7, 5,1 giây | 8,7, 8,0, 4,4 giây ở 24 map | |
-| Thứ đáng nhìn, cả map | 7,0 giây | 5,5 giây ở 24 map, 5,4 giây ở 40 map | 8 giây, đạt |
+| Thứ đáng dừng, cả map | 7,6 giây | 6,5 giây | 8 giây, đạt |
+| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 8,1, 5,9, 4,3 giây | Chưa đặt mốc theo khu |
+| Thứ đáng nhìn, cả map | 6,0 giây | 5,3 giây | 8 giây, đạt |
+| Thứ đáng nhìn ở Gần, Giữa, Xa | 7,5, 4,2, 4,7 giây | 6,2, 3,8, 4,3 giây | Chưa đặt mốc theo khu |
 
-Khung rộng hơn nên quãng trống ngắn lại, không phải do thêm đồ trên map. Sim ở mục 8.1 không đọc cỡ khung camera, chỉ giả định tầm nhìn 9 u, gần khớp 9,19 u, nên không phải chạy lại.
+Khung hẹp hơn làm quãng trống dài ra, mật độ mới bù lại được. Riêng khu Gần vẫn thưa nhất. Sim ở mục 8.1 không đọc cỡ khung camera mà giả định tầm nhìn 9 u, rộng hơn 8,06 u của size 5,7. Số của cách bay nhắm xa vì vậy có thể hơi đẹp hơn thật.
 
 ## 9. Lệch tham chiếu (Dave the Diver)
 
@@ -1234,7 +1245,7 @@ Khung rộng hơn nên quãng trống ngắn lại, không phải do thêm đồ
 
 | Câu hỏi | Phương án | Ai quyết |
 |---|---|---|
-| Camera có lùi thêm ở vùng trống không | Nền đã là size 6,5 (23,1 x 18,4 u). Vực Trống rộng 157 u nên vẫn không thấy bờ. Bản web có công tắc lùi thêm 2 ở Vực Trống, mặc định tắt. Đề xuất để tắt: Lead đã ưng cỡ 6,5, lùi nữa thì nhân vật nhỏ hơn 83 px | Lead, khi thấy Vực Trống còn chật |
+| Camera có lùi thêm ở vùng trống không | Nền là size 5,7 (20,3 x 16,1 u, đề xuất). Vực Trống rộng 157 u nên vẫn không thấy bờ. Bản web có công tắc lùi thêm 2 ở Vực Trống, mặc định tắt. Đề xuất để tắt: lùi nữa thì nhân vật nhỏ lại | Lead, khi thấy Vực Trống còn chật |
 | Bay thử có thấy trống không, nhất là lượt về | Đã chọn thêm mốc nhìn không vào túi (2.11, PROPOSED). Còn hỏi cảm giác của người bay thử | Lead, sau khi bay thử |
 | Người mới bay thẳng tới khu Xa có thấy bị phạt không | Để tự do, không thêm rào (PROPOSED). Oxy 330 vẫn tới được, nhưng thu 656 Tally so với 730 khi bay gần. Oxy 450 thì ngược lại, 889 so với 792 | Lead, sau khi bay thử |
 | Hai dải sau cách trạm thêm 240 u | Tới Vành đai trong mất 80 giây bay thẳng qua Vành đai ngoài. Cần đường tắt hoặc điểm xuất phát mới khi mở chương 2 | GDM, Sau MVP |
@@ -1313,3 +1324,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Hai cọc neo ở Ember Mooring nhỏ lại còn 2,1 x 1 x 0,85 u, tâm giữ nguyên. Luật và số khác không đổi | Khớp tỉ lệ với người theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
 | 2026-12-24 | Đồ đạc trong Cinder thu nhỏ theo tỉ lệ với người, thêm va chạm cho bàn máy C6 (6.5) | Chân đế Art gửi, theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
 | 2026-12-24 | Đợt 26: mật độ 0,8, 0,8, 1,05, tỷ lệ loài (3.6, 3.9), số sim mới (8.1), tầm nhìn theo camera 5,7 | gd-world tăng mật độ (`2755999`), Lead chơi bản web | gd-tech |
+| 2026-12-24 | Đo lại ở camera 5,7 và mật độ đợt 26 (8.2, Hiện hành). Tầm nhìn 8,06 u ở 2.12, 3.1, 3.5. Ghi rõ khi nào phải tạo lại bảng map dự phòng (6.4). Không đổi số của map | GDM giao, camera đổi ở đợt 26 | gd-world |
