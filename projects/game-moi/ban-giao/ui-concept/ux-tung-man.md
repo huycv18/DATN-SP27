@@ -398,7 +398,7 @@ Trống: "Không đủ nguyên liệu cho món nào". Menu rỗng: Mở bán t�
 Kiên nhẫn ba mức: vạch đặc, vạch sọc, nhấp nháy kèm tam giác. Máy kẹt: biểu tượng tam giác lớn trên máy và lý do một dòng. Dock ngoài khung: thẻ nhỏ ở mép cùng phía.
 
 Xếp lại khu máy (PROPOSED, Art Lead góp ý 2026-12-24), để chữ không đè máy và đè nhau:
-- Bảng máy nằm ngoài sàn, khung chỉ khâu, bốn dòng: "Fabricator" và trạng thái (Đang chế, Chờ đơn, hoặc một lý do kẹt ngắn như "Quá nhiệt", cách gỡ nằm ở dòng gợi ý), "Nhiệt" kèm thanh ngang và số, "Chất thải" kèm thanh ngang và số, "Chờ chế" và icon (không có món thì chỉ còn chữ "Chờ chế"). Phiên hướng dẫn chưa có nhiệt, chất thải thì ẩn hai dòng đó.
+- Bảng máy nằm ngoài sàn, khung chỉ khâu, bốn dòng: "Fabricator" và trạng thái (chỉ sáu chữ: "Đang chế", "Chờ đơn", "Máy nóng", "Quá nhiệt", "Khay đầy", "Quầy đầy", cách gỡ nằm ở dòng gợi ý), "Nhiệt" kèm thanh ngang và số, "Chất thải" kèm thanh ngang và số, "Chờ chế" và icon (không có món thì chỉ còn chữ "Chờ chế"). Phiên hướng dẫn chưa có nhiệt, chất thải thì ẩn hai dòng đó.
 - Quanh máy chỉ còn thanh dọc, vòng tiến độ, hình món. "Làm mát", "Quầy", "Ô cất: {n}" giữ nguyên.
 - Chữ trên sàn ("Dock {n}: ...") đổi sang màu chữ sáng, viền tối.
 - Thẻ đơn, thẻ dịch vụ, lời nhắc E, thẻ tại chỗ dùng khung chỉ khâu như các màn khác, giữ nguyên cỡ. Thẻ đang chờ bấm E có thêm viền cam.
