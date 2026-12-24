@@ -15,13 +15,30 @@ CANH = V.GOC / "file-craft/PhotoCraft/canh"
 CLI = str(Path.home() / "AppData/Local/Programs/ArtCraft/PhotoCraft/photocraft-cli.exe")
 NHOM = {"L2": "L2 Gần", "L3": "L3 Giữa", "L4": "L4 Xa"}
 RONG = {"L2": 1100, "L3": 1000, "L4": 1000}  # px bề ngang của hình trong kho. L3, L4 mờ sương nên khỏi giữ đủ nét
-RIENG = {"vg4-nen-tuong": 1400, "vg1-nen-man": 1300, "vg1-cum-man-cua": 850, "vg1-cum-gian-pin": 860, "vg1-cum-gian-pin-trai": 650, "vg1-cum-gian-pin-phai": 650}  # tấm nền đứng ở L2 cần nét hơn, cụm nhỏ thì khỏi thừa px
+RIENG = {"vg2-nen-cao-2": 970, "vg2-nen-cao-bac": 970, "vg4-nen-tuong": 1400, "vg1-nen-man": 1140, "vg1-cum-man-cua": 850, "vg1-cum-gian-pin": 860, "vg1-cum-gian-pin-trai": 650, "vg1-cum-gian-pin-phai": 650}  # tấm nền đứng ở L2 cần nét hơn, cụm nhỏ thì khỏi thừa px
+
+LO = 0      # px được đặt hẳn ra ngoài giấy, file phủ cả map mới cần
 
 
 def chay(*l):
     r = subprocess.run([CLI, *map(str, l)], capture_output=True, text=True, encoding="utf8")
     assert r.returncode == 0, r.stderr[-900:]
     return r.stdout
+
+
+def chia(goc, lenh, ra, t, moi_dot=160):
+    """Dòng lệnh Windows dài tối đa 32767 ký tự: chạy từng đợt, đợt sau chọn lại lớp vừa đặt cuối để giữ thứ tự trên dưới."""
+    vao, dau, i, n = goc, [], 0, 0
+    while i < len(lenh):
+        j = i + moi_dot
+        j += 4 * (lenh[j:j + 2] == ["--cmd", "layer.setProps"])     # đặt hình và đặt tên phải cùng đợt
+        dot, cuoi, i, n = lenh[i:j], j >= len(lenh), j, n + 1
+        dich = ra if cuoi else t / f"dot-{n}.pcraft"
+        chay("run", vao, *dau, *dot, "--out", dich)
+        if not cuoi:
+            ten = next(json.loads(v)["name"] for v in reversed(dot) if '"name"' in v)
+            lop = next(l for g in json.loads(chay("info", dich))["layers"] for l in g.get("children", []) if l["name"] == ten)
+            vao, dau = dich, ["--cmd", "layer.select", "--params", json.dumps({"layer": lop["id"]})]
 
 
 def main(ma):
@@ -64,11 +81,11 @@ def main(ma):
                 if not nho.exists():
                     im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(nho)
                 c = mp + (np.array(V.man(x, z)) - m0) * px
-                assert -w / 2 < c[0] < rong + w / 2 and -w / 2 < c[1] < cao + w / 2, (m, c)  # lố mép giấy vẫn được, PhotoCraft giữ đủ hình
+                assert -w / 2 - LO < c[0] < rong + w / 2 + LO and -w / 2 - LO < c[1] < cao + w / 2 + LO, (m, c)  # lố mép giấy vẫn được, PhotoCraft giữ đủ hình
                 lenh += ["--cmd", "file.placeEmbedded", "--params", json.dumps({"path": str(nho), "scale": 100, "smartObject": False, "center": [float(c[0]), float(c[1])]}),
                          "--cmd", "layer.setProps", "--params", json.dumps({"name": f"{m} {nhom}-{i}"})]
         ra = Path(t) / f"{ma}.pcraft"
-        chay("run", goc, *lenh, "--out", ra)
+        chia(goc, lenh, ra, Path(t))
         moi = json.loads(chay("info", ra))
         for nhom in NHOM:
             g = next(l for l in moi["layers"] if l["name"] == NHOM[nhom])

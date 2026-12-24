@@ -22,12 +22,19 @@ def giu():
     sys.exit("chờ khóa quá 40 phút")
 
 
-def ghep_bang(cu, moi, ma):
+def xep_canh(bang, canh=None):
+    """Xếp như tools/gop-anh.mjs, vì đó cũng là thứ tự vẽ: hình ngoài cảnh trước, rồi từng cảnh theo tên file. Trong một cảnh giữ nguyên thứ tự."""
+    canh = {p.stem for p in (GOC / ANH / "canh").glob("*.json")} if canh is None else canh
+    khoa = lambda k: f"{c}.json" if (c := k.split("|")[0]) in canh else ""
+    return {**bang, "images": {k: bang["images"][k] for k in sorted(bang["images"], key=khoa)}, "use": {n: sorted(ds, key=khoa) for n, ds in bang["use"].items()}}
+
+
+def ghep_bang(cu, moi, ma, canh=None):
     """Bản đã commit cộng dòng của các vùng `ma` ở bản đang có."""
     cua = lambda k: k.split("|")[0] in ma
     ra = {**cu, "images": {**{k: v for k, v in cu["images"].items() if not cua(k)}, **{k: v for k, v in moi["images"].items() if cua(k)}}}
     ra["use"] = {n: [k for k in moi["use"].get(n, ds) if k in ra["images"]] if any(cua(k) for k in [*ds, *moi["use"].get(n, [])]) else ds for n, ds in {**{n: [] for n in moi["use"] if any(cua(k) for k in moi["use"][n])}, **cu["use"]}.items()}
-    return ra
+    return xep_canh(ra, canh)
 
 
 def main(ma):
@@ -75,6 +82,8 @@ def main(ma):
 
 if __name__ == "__main__":
     a = {"images": {"X|1": 1, "VG2|1": 1}, "use": {"w": ["X|1", "VG2|1"], "z": ["X|1"]}}
-    q = ghep_bang(a, {"images": {"X|1": 9, "VG2|2": 2, "Y|1": 3}, "use": {"w": ["Y|1", "VG2|2", "X|1"], "z": []}}, ["VG2"])
-    assert q == {"images": {"X|1": 1, "VG2|2": 2}, "use": {"w": ["VG2|2", "X|1"], "z": ["X|1"]}}, q
+    q = ghep_bang(a, {"images": {"X|1": 9, "VG2|2": 2, "Y|1": 3}, "use": {"w": ["Y|1", "VG2|2", "X|1"], "z": []}}, ["VG2"], {"VG2", "X"})
+    assert q == {"images": {"X|1": 1, "VG2|2": 2}, "use": {"w": ["VG2|2", "X|1"], "z": ["X|1"]}} and list(q["images"]) == ["VG2|2", "X|1"], q
+    q = xep_canh({"images": {"VG2|b": 1, "than": 1, "VG10|a": 1, "VG2|a": 1}, "use": {"w": ["VG2|b", "VG10|a", "VG2|a"]}}, {"VG2", "VG10"})
+    assert list(q["images"]) == ["than", "VG10|a", "VG2|b", "VG2|a"] and q["use"]["w"] == ["VG10|a", "VG2|b", "VG2|a"], q
     main(sys.argv[1:])
