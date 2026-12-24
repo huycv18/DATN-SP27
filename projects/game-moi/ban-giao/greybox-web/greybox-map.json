@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 20,
-  "LayoutHash": "637c683f",
+  "LayoutVersion": 21,
+  "LayoutHash": "aa8d2fc7",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -2722,7 +2722,12 @@
       {"ObstacleID": "STAND-M4", "Shape": "Box", "Center": [11.91, 19.93], "Size": [0.71, 0.49], "Radius": null, "RotationDeg": 0, "Note": "Bệ nhật ký CLUE-M4, đồ đạc. map.md 6.5"},
       {"ObstacleID": "STAND-M3", "Shape": "Box", "Center": [59.98, 17.99], "Size": [0.58, 0.78], "Radius": null, "RotationDeg": 0, "Note": "Bệ bản tin CLUE-M3, đồ đạc. map.md 6.5"},
       {"ObstacleID": "CONSOLE-C7", "Shape": "Box", "Center": [63.32, 12.91], "Size": [0.96, 2.46], "Radius": null, "RotationDeg": 0, "Note": "Bàn lái C7, đồ đạc. map.md 6.5"},
-      {"ObstacleID": "DESK-C6", "Shape": "Box", "Center": [42.28, 11.47], "Size": [2.2, 0.61], "Radius": null, "RotationDeg": 0, "Note": "Bàn máy C6, đồ đạc. map.md 6.5"}
+      {"ObstacleID": "DESK-C6", "Shape": "Box", "Center": [42.28, 11.47], "Size": [2.2, 0.61], "Radius": null, "RotationDeg": 0, "Note": "Bàn máy C6, đồ đạc. map.md 6.5"},
+      {"ObstacleID": "C1-BAC", "Shape": "Box", "Center": [4.1, 11.4], "Size": [7.6, 0.8], "Radius": null, "RotationDeg": 0, "Note": "Tủ mặc đồ, trạm kiểm đồ. boi-canh-tung-noi.md 3.2"},
+      {"ObstacleID": "C1-DONG-BAC", "Shape": "Box", "Center": [7.35, 10], "Size": [0.9, 2], "Radius": null, "RotationDeg": 0, "Note": "Máy áp suất. boi-canh-tung-noi.md 3.2"},
+      {"ObstacleID": "C1-DONG-NAM", "Shape": "Box", "Center": [7.45, 1.975], "Size": [0.7, 2.05], "Radius": null, "RotationDeg": 0, "Note": "Bảng van. boi-canh-tung-noi.md 3.2"},
+      {"ObstacleID": "C1-NAM", "Shape": "Box", "Center": [4, 0.575], "Size": [7.6, 0.75], "Radius": null, "RotationDeg": 0, "Note": "Bơm, bình khí. boi-canh-tung-noi.md 3.2"},
+      {"ObstacleID": "C1-TAY-NAM", "Shape": "Box", "Center": [0.525, 1.975], "Size": [0.65, 2.05], "Radius": null, "RotationDeg": 0, "Note": "Tủ điện vách tây. boi-canh-tung-noi.md 3.2"}
     ],
     "Doors": [
       {"DoorID": "D1", "DoorName": "Cửa khóa nguồn", "Collider": {"Shape": "Box", "Center": [30,12], "Size": [6,0.4], "Radius": null, "RotationDeg": 0}, "OpensBy": "Bộ kích nguồn TOL-401, sau mốc C1.5", "TestKey": "1"},
