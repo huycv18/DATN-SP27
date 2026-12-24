@@ -832,3 +832,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Cố định: viền, vùng, hẻm, xác Sống Tàu, năm cụm mốc. Đổi mỗi chuyến: địa hình bên trong, tài nguyên, sinh vật, ngách nào mở (6 đến 7 trên 10, Bụng Tàu luôn mở). Khớp D-EXP-48.
 - Số đo (PROPOSED): 92.562 u², khung bao 480 x 341 u, bay tới điểm xa nhất 91 giây, đi rồi về ở Oxy 330 còn 149. Recovery Corridor dài 72 u.
 - Camera giữ size 5. Mức lùi 5 đến 7 ở Vực Trống chỉ thử trên bản web, mặc định tắt, vì lùi xa làm nhân vật nhỏ hơn 108 px. Thử rồi trình Lead.
+- Hệ số mật độ khu Gần và Giữa lên 0,5 trên hình mới (PROPOSED), vì đường đi dài hơn nên người giỏi không còn xong chuyến dưới 4 phút. Đổi `config/` cùng lúc với bản web.
