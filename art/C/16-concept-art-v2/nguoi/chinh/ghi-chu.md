@@ -189,3 +189,9 @@ Lỗi còn lại: ở cỡ 108 px một u hai dải còn thấy là hai vệt m�
 - Sửa theo lời Lead (RS-2): áo dài xám nhạt chần chỉ của trạm, viền tím, máy bảng cầm tay thay máy dịch. Giữ khăn, tai nghe, tóc, dáng đứng.
 - `gen/linh-v6-1.png` (1 lượt, prompt `gen/p-linh-v6.txt`), tờ so `so-linh-do-tram.png` (`ghep_linh_do_tram.py`).
 - Chưa làm bốn góc và biểu cảm. Tô đen: máy bảng lấp một phần khe giữa tay và eo.
+
+## Linh đồ trạm, bốn góc và biểu cảm (2026-12-24, chưa duyệt)
+
+- Người dùng đã chốt dáng đồ trạm `gen/linh-v6-1.png` (phiên quản lý chuyển lời).
+- `turnaround-linh-v6.png` (`ghep_xoay_linh_v6.py`, 1 lượt `gen/linh-v6-xoay-1.png`).
+- `bieu-cam-linh-v6.png` (`ghep_bieu_cam_linh_v6.py`, 2 lượt `gen/linh-v6-bc-a-1.png`, `-b-1.png`): nửa người, hình gốc cao trên 800 px, lượt 2 thu còn 0,84 cho khớp cỡ đầu.
