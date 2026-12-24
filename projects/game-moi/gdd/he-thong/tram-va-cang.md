@@ -636,6 +636,7 @@ Các bước người chơi học: đọc cảnh báo mất nguyên liệu, mở
 
 - G53 (LOCKED D-TRADE-22, MVP): 3 dock xếp chữ U, đối diện Fabricator và khu bảo trì, lối đi chung ở giữa.
 - G54 (LOCKED P-GDM-04, MVP): phòng cảng đặt xoay chéo như mọi phòng khác, Lead 2026-12-24 "Xoay chéo đi nhé", thay "Ngang màn như UI-40" ngày 2026-12-20. Trục từ Fabricator tới dock chính chạy theo +X, tức chéo lên phải trên màn. Sàn 13 x 8 u (PROPOSED) để cả cảng vừa một màn, công thức ở `ky-thuat.md` luật 43.
+- G54b (PROPOSED, MVP): Fabricator, ba ô quầy, ô cất, bình làm mát và khay chất thải chặn người. Khối va chạm nhỏ hơn hình 0,1 u mỗi bên, ba ô quầy gộp một khối. Đi chéo vào thì trượt dọc cạnh, không khựng. Lối đi quanh máy và quầy rộng ít nhất bằng bề ngang người (0,8 u) cộng 0,5 u. Người vẫn đi xuyên qua nhau (T5). Bot trên bản web giao 142/143 đơn ở cả hai cách, chưa thử với người thật.
 - G55 (REFERENCE R05 mục 07, MVP): cả cảng nằm trong một khung camera nếu được. Dịch vụ làm ngay tại dock. Thiết bị bảo trì sát Fabricator. Không đặt vật cản chỉ để kéo dài đường đi.
 - G56 (TBD-20, TBD-24, MVP): khoảng cách, bề rộng lối đi, vị trí tương tác chưa có số, đo bằng greybox.
 
@@ -1196,3 +1197,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-24 | T43: ghi rõ buồng của Ingrid và Linh ở khu hồi sức, tách khỏi luật người chơi vào sau | Concept Ember cuối chương 1, GDM quyết | GDM |
 | 2026-12-24 | Camera size 6,5 (Lead chốt): khung nhìn cảng 23,1 x 18,4 u. Đoạn ô quầy 1 tới cửa neo 3 14,03 u ra 1166 px, lề khoảng 377 px mỗi bên, thay số 1515 px và lề 202 px của hàng lịch sử 2026-12-20 | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | G54: cảng xoay chéo, trục máy tới dock theo +X thay ngang màn. Sàn 13 x 8 u | Lead xem hình so hai hướng, chốt "Xoay chéo đi nhé" | GDM |
+| 2026-12-24 | Thêm G54b: máy và quầy ở cảng chặn người | Bản web đi xuyên đồ đặc nhìn sai, bot đo không đổi số đơn | GDM |
