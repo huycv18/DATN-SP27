@@ -128,5 +128,20 @@
   "file": "xa-cradle-l-1bf6a3830b74.webp",
   "w": 1000,
   "h": 624
+ },
+ "vg3-lat-cat-b-l": {
+  "file": "vg3-lat-cat-b-l-70e98916162b.webp",
+  "w": 700,
+  "h": 640
+ },
+ "vg3-cum-dinh-l": {
+  "file": "vg3-cum-dinh-l-e29c7fb009d6.webp",
+  "w": 800,
+  "h": 484
+ },
+ "vg3-lat-cat-a-l": {
+  "file": "vg3-lat-cat-a-l-b2cba6f6653b.webp",
+  "w": 700,
+  "h": 610
  }
 }

@@ -7277,17 +7277,17 @@
    ],
    "mon": 23
   },
-  "VG3|L2|000|vg3-lat-cat-a L2-40": {
+  "VG3|L2|000|vg3-lat-cat-b-l L2-36": {
    "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 72,
+   "file": "canh/mon/vg3-lat-cat-b-l-70e98916162b.webp",
+   "pxPerU": 56,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -3718.84,
-    15336
+    -1545.32,
+    10088.89
    ],
    "room": "VG3",
    "lop": "L2",
@@ -7297,17 +7297,17 @@
    ],
    "mon": 1
   },
-  "VG3|L2|001|vg3-lat-cat-b L2-39": {
+  "VG3|L2|001|vg3-lat-cat-b L2-35": {
    "type": "room",
    "file": "canh/mon/vg3-lat-cat-b-6477c4331689.webp",
-   "pxPerU": 72,
+   "pxPerU": 69.23,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -6702.84,
-    15939.5
+    -4514.27,
+    13811.5
    ],
    "room": "VG3",
    "lop": "L2",
@@ -7317,17 +7317,17 @@
    ],
    "mon": 2
   },
-  "VG3|L2|002|vg3-lat-cat-b L2-38": {
+  "VG3|L2|002|vg3-lat-cat-a-l L2-34": {
    "type": "room",
-   "file": "canh/mon/vg3-lat-cat-b-6477c4331689.webp",
-   "pxPerU": 72,
+   "file": "canh/mon/vg3-lat-cat-a-l-b2cba6f6653b.webp",
+   "pxPerU": 56,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -4710.84,
-    14347.5
+    -5113.77,
+    11072.56
    ],
    "room": "VG3",
    "lop": "L2",
@@ -7337,17 +7337,17 @@
    ],
    "mon": 3
   },
-  "VG3|L2|003|vg3-lat-cat-b L2-37": {
+  "VG3|L2|003|vg3-lat-cat-a L2-33": {
    "type": "room",
-   "file": "canh/mon/vg3-lat-cat-b-6477c4331689.webp",
-   "pxPerU": 72,
+   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
+   "pxPerU": 69.23,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -4754.84,
-    11931.5
+    -2518.12,
+    13968.92
    ],
    "room": "VG3",
    "lop": "L2",
@@ -7357,17 +7357,17 @@
    ],
    "mon": 4
   },
-  "VG3|L2|004|vg3-lat-cat-a L2-36": {
+  "VG3|L2|004|vg3-cum-dinh-l L2-32": {
    "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 75,
+   "file": "canh/mon/vg3-cum-dinh-l-e29c7fb009d6.webp",
+   "pxPerU": 47.06,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -3077.96,
-    12325.33
+    -5235.85,
+    9791.02
    ],
    "room": "VG3",
    "lop": "L2",
@@ -7377,87 +7377,7 @@
    ],
    "mon": 5
   },
-  "VG3|L2|005|vg3-lat-cat-a L2-35": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 72,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -6574.84,
-    14236
-   ],
-   "room": "VG3",
-   "lop": "L2",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 6
-  },
-  "VG3|L2|006|vg3-lat-cat-a L2-34": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 72,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -2634.84,
-    14512
-   ],
-   "room": "VG3",
-   "lop": "L2",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 7
-  },
-  "VG3|L2|007|vg3-cum-dinh L2-33": {
-   "type": "room",
-   "file": "canh/mon/vg3-cum-dinh-be219eaddc84.webp",
-   "pxPerU": 68.75,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -7683.62,
-    14281.11
-   ],
-   "room": "VG3",
-   "lop": "L2",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 8
-  },
-  "VG3|L2|008|vg3-cum-dinh L2-32": {
-   "type": "room",
-   "file": "canh/mon/vg3-cum-dinh-be219eaddc84.webp",
-   "pxPerU": 68.75,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -1774.94,
-    12325.56
-   ],
-   "room": "VG3",
-   "lop": "L2",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 9
-  },
-  "VG3|L2|009|vg3-cum-dinh L2-31": {
+  "VG3|L2|005|vg3-cum-dinh L2-31": {
    "type": "room",
    "file": "canh/mon/vg3-cum-dinh-be219eaddc84.webp",
    "pxPerU": 61.11,
@@ -7475,9 +7395,9 @@
     240,
     125
    ],
-   "mon": 10
+   "mon": 6
   },
-  "VG3|L2|010|vg3-nen-vo L2-30": {
+  "VG3|L2|006|vg3-nen-vo L2-30": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -7495,9 +7415,9 @@
     240,
     125
    ],
-   "mon": 11
+   "mon": 7
   },
-  "VG3|L2|011|vg3-nen-vo-l L2-29": {
+  "VG3|L2|007|vg3-nen-vo-l L2-29": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -7515,9 +7435,9 @@
     240,
     125
    ],
-   "mon": 12
+   "mon": 8
   },
-  "VG3|L2|012|vg2-nen-cao-2 L2-28": {
+  "VG3|L2|008|vg2-nen-cao-2 L2-28": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -7535,9 +7455,9 @@
     240,
     125
    ],
-   "mon": 13
+   "mon": 9
   },
-  "VG3|L2|013|vg1-nen-phang-l L2-27": {
+  "VG3|L2|009|vg1-nen-phang-l L2-27": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7555,9 +7475,9 @@
     240,
     125
    ],
-   "mon": 14
+   "mon": 10
   },
-  "VG3|L2|014|vg1-nen-phang L2-26": {
+  "VG3|L2|010|vg1-nen-phang L2-26": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -7575,9 +7495,9 @@
     240,
     125
    ],
-   "mon": 15
+   "mon": 11
   },
-  "VG3|L2|015|vg1-nen-phang-l L2-25": {
+  "VG3|L2|011|vg1-nen-phang-l L2-25": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7595,9 +7515,9 @@
     240,
     125
    ],
-   "mon": 16
+   "mon": 12
   },
-  "VG3|L2|016|vg3-nen-vo-l L2-24": {
+  "VG3|L2|012|vg3-nen-vo-l L2-24": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -7615,9 +7535,9 @@
     240,
     125
    ],
-   "mon": 17
+   "mon": 13
   },
-  "VG3|L2|017|vg3-nen-vo-l L2-23": {
+  "VG3|L2|013|vg3-nen-vo-l L2-23": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -7635,9 +7555,9 @@
     240,
     125
    ],
-   "mon": 18
+   "mon": 14
   },
-  "VG3|L2|018|vg2-nen-cao-2 L2-22": {
+  "VG3|L2|014|vg2-nen-cao-2 L2-22": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -7655,9 +7575,9 @@
     240,
     125
    ],
-   "mon": 19
+   "mon": 15
   },
-  "VG3|L2|019|vg3-nen-vo L2-21": {
+  "VG3|L2|015|vg3-nen-vo L2-21": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -7675,9 +7595,9 @@
     240,
     125
    ],
-   "mon": 20
+   "mon": 16
   },
-  "VG3|L2|020|vg1-nen-phang L2-20": {
+  "VG3|L2|016|vg1-nen-phang L2-20": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -7695,9 +7615,9 @@
     240,
     125
    ],
-   "mon": 21
+   "mon": 17
   },
-  "VG3|L2|021|vg1-nen-phang L2-19": {
+  "VG3|L2|017|vg1-nen-phang L2-19": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -7715,9 +7635,9 @@
     240,
     125
    ],
-   "mon": 22
+   "mon": 18
   },
-  "VG3|L2|022|vg3-nen-vo L2-18": {
+  "VG3|L2|018|vg3-nen-vo L2-18": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -7735,9 +7655,9 @@
     240,
     125
    ],
-   "mon": 23
+   "mon": 19
   },
-  "VG3|L2|023|vg1-nen-phang L2-17": {
+  "VG3|L2|019|vg1-nen-phang L2-17": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -7755,9 +7675,9 @@
     240,
     125
    ],
-   "mon": 24
+   "mon": 20
   },
-  "VG3|L2|024|vg1-nen-phang-l L2-16": {
+  "VG3|L2|020|vg1-nen-phang-l L2-16": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7775,9 +7695,9 @@
     240,
     125
    ],
-   "mon": 25
+   "mon": 21
   },
-  "VG3|L2|025|vg2-nen-cao-2 L2-15": {
+  "VG3|L2|021|vg2-nen-cao-2 L2-15": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -7795,9 +7715,9 @@
     240,
     125
    ],
-   "mon": 26
+   "mon": 22
   },
-  "VG3|L2|026|vg2-nen-cao-2 L2-14": {
+  "VG3|L2|022|vg2-nen-cao-2 L2-14": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -7815,9 +7735,9 @@
     240,
     125
    ],
-   "mon": 27
+   "mon": 23
   },
-  "VG3|L2|027|vg1-nen-phang-l L2-13": {
+  "VG3|L2|023|vg1-nen-phang-l L2-13": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7835,9 +7755,9 @@
     240,
     125
    ],
-   "mon": 28
+   "mon": 24
   },
-  "VG3|L2|028|vg3-nen-vo L2-12": {
+  "VG3|L2|024|vg3-nen-vo L2-12": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -7855,9 +7775,9 @@
     240,
     125
    ],
-   "mon": 29
+   "mon": 25
   },
-  "VG3|L2|029|vg3-nen-vo-l L2-11": {
+  "VG3|L2|025|vg3-nen-vo-l L2-11": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -7875,9 +7795,9 @@
     240,
     125
    ],
-   "mon": 30
+   "mon": 26
   },
-  "VG3|L2|030|vg3-nen-vo L2-10": {
+  "VG3|L2|026|vg3-nen-vo L2-10": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -7895,9 +7815,9 @@
     240,
     125
    ],
-   "mon": 31
+   "mon": 27
   },
-  "VG3|L2|031|vg1-nen-phang-l L2-9": {
+  "VG3|L2|027|vg1-nen-phang-l L2-9": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7915,9 +7835,9 @@
     240,
     125
    ],
-   "mon": 32
+   "mon": 28
   },
-  "VG3|L2|032|vg3-nen-vo-l L2-8": {
+  "VG3|L2|028|vg3-nen-vo-l L2-8": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -7935,9 +7855,9 @@
     240,
     125
    ],
-   "mon": 33
+   "mon": 29
   },
-  "VG3|L2|033|vg2-nen-cao-2 L2-7": {
+  "VG3|L2|029|vg2-nen-cao-2 L2-7": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -7955,9 +7875,9 @@
     240,
     125
    ],
-   "mon": 34
+   "mon": 30
   },
-  "VG3|L2|034|vg1-nen-phang L2-6": {
+  "VG3|L2|030|vg1-nen-phang L2-6": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -7975,9 +7895,9 @@
     240,
     125
    ],
-   "mon": 35
+   "mon": 31
   },
-  "VG3|L2|035|vg1-nen-phang-l L2-5": {
+  "VG3|L2|031|vg1-nen-phang-l L2-5": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 31.03,
@@ -7995,9 +7915,9 @@
     240,
     125
    ],
-   "mon": 36
+   "mon": 32
   },
-  "VG3|L2|036|vg3-nen-vo L2-4": {
+  "VG3|L2|032|vg3-nen-vo L2-4": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 44.44,
@@ -8015,9 +7935,9 @@
     240,
     125
    ],
-   "mon": 37
+   "mon": 33
   },
-  "VG3|L2|037|vg1-nen-phang L2-3": {
+  "VG3|L2|033|vg1-nen-phang L2-3": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 31.03,
@@ -8035,9 +7955,9 @@
     240,
     125
    ],
-   "mon": 38
+   "mon": 34
   },
-  "VG3|L2|038|vg3-nen-vo-l L2-2": {
+  "VG3|L2|034|vg3-nen-vo-l L2-2": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 37.04,
@@ -8055,9 +7975,9 @@
     240,
     125
    ],
-   "mon": 39
+   "mon": 35
   },
-  "VG3|L2|039|vg2-nen-cao-2 L2-1": {
+  "VG3|L2|035|vg2-nen-cao-2 L2-1": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 31.03,
@@ -8075,89 +7995,9 @@
     240,
     125
    ],
-   "mon": 40
+   "mon": 36
   },
-  "VG3|L3|040|vg3-lat-cat-a L3-27": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 52.94,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -2807.97,
-    10517
-   ],
-   "room": "VG3",
-   "lop": "L3",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 41
-  },
-  "VG3|L3|041|vg3-lat-cat-b L3-26": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-b-6477c4331689.webp",
-   "pxPerU": 52.94,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -5243.27,
-    11364.44
-   ],
-   "room": "VG3",
-   "lop": "L3",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 42
-  },
-  "VG3|L3|042|vg3-lat-cat-a L3-25": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-a-dc13f554415a.webp",
-   "pxPerU": 52.94,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -4537.39,
-    9572.88
-   ],
-   "room": "VG3",
-   "lop": "L3",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 43
-  },
-  "VG3|L3|043|vg3-lat-cat-b L3-24": {
-   "type": "room",
-   "file": "canh/mon/vg3-lat-cat-b-6477c4331689.webp",
-   "pxPerU": 52.94,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -2931.5,
-    9693.85
-   ],
-   "room": "VG3",
-   "lop": "L3",
-   "tam": [
-    240,
-    125
-   ],
-   "mon": 44
-  },
-  "VG3|L3|044|vg3-nen-vo-l L3-23": {
+  "VG3|L3|036|vg3-nen-vo-l L3-23": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 29.41,
@@ -8175,9 +8015,9 @@
     240,
     125
    ],
-   "mon": 45
+   "mon": 37
   },
-  "VG3|L3|045|vg1-nen-phang L3-22": {
+  "VG3|L3|037|vg1-nen-phang L3-22": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 25,
@@ -8195,9 +8035,9 @@
     240,
     125
    ],
-   "mon": 46
+   "mon": 38
   },
-  "VG3|L3|046|vg2-nen-cao-2 L3-21": {
+  "VG3|L3|038|vg2-nen-cao-2 L3-21": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8215,9 +8055,9 @@
     240,
     125
    ],
-   "mon": 47
+   "mon": 39
   },
-  "VG3|L3|047|vg2-nen-cao-2 L3-20": {
+  "VG3|L3|039|vg2-nen-cao-2 L3-20": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8235,9 +8075,9 @@
     240,
     125
    ],
-   "mon": 48
+   "mon": 40
   },
-  "VG3|L3|048|vg1-nen-phang-l L3-19": {
+  "VG3|L3|040|vg1-nen-phang-l L3-19": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 25,
@@ -8255,9 +8095,9 @@
     240,
     125
    ],
-   "mon": 49
+   "mon": 41
   },
-  "VG3|L3|049|vg3-nen-vo-l L3-18": {
+  "VG3|L3|041|vg3-nen-vo-l L3-18": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 29.41,
@@ -8275,9 +8115,9 @@
     240,
     125
    ],
-   "mon": 50
+   "mon": 42
   },
-  "VG3|L3|050|vg1-nen-phang L3-17": {
+  "VG3|L3|042|vg1-nen-phang L3-17": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 25,
@@ -8295,9 +8135,9 @@
     240,
     125
    ],
-   "mon": 51
+   "mon": 43
   },
-  "VG3|L3|051|vg1-nen-phang-l L3-16": {
+  "VG3|L3|043|vg1-nen-phang-l L3-16": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 25,
@@ -8315,9 +8155,9 @@
     240,
     125
    ],
-   "mon": 52
+   "mon": 44
   },
-  "VG3|L3|052|vg3-nen-vo L3-15": {
+  "VG3|L3|044|vg3-nen-vo L3-15": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 35.29,
@@ -8335,9 +8175,9 @@
     240,
     125
    ],
-   "mon": 53
+   "mon": 45
   },
-  "VG3|L3|053|vg2-nen-cao-2 L3-14": {
+  "VG3|L3|045|vg2-nen-cao-2 L3-14": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8355,9 +8195,9 @@
     240,
     125
    ],
-   "mon": 54
+   "mon": 46
   },
-  "VG3|L3|054|vg3-nen-vo L3-13": {
+  "VG3|L3|046|vg3-nen-vo L3-13": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 35.29,
@@ -8375,9 +8215,9 @@
     240,
     125
    ],
-   "mon": 55
+   "mon": 47
   },
-  "VG3|L3|055|vg2-nen-cao-2 L3-12": {
+  "VG3|L3|047|vg2-nen-cao-2 L3-12": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8395,9 +8235,9 @@
     240,
     125
    ],
-   "mon": 56
+   "mon": 48
   },
-  "VG3|L3|056|vg3-nen-vo-l L3-11": {
+  "VG3|L3|048|vg3-nen-vo-l L3-11": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 29.41,
@@ -8415,9 +8255,9 @@
     240,
     125
    ],
-   "mon": 57
+   "mon": 49
   },
-  "VG3|L3|057|vg1-nen-phang L3-10": {
+  "VG3|L3|049|vg1-nen-phang L3-10": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 25,
@@ -8435,9 +8275,9 @@
     240,
     125
    ],
-   "mon": 58
+   "mon": 50
   },
-  "VG3|L3|058|vg1-nen-phang-l L3-9": {
+  "VG3|L3|050|vg1-nen-phang-l L3-9": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 25,
@@ -8455,9 +8295,9 @@
     240,
     125
    ],
-   "mon": 59
+   "mon": 51
   },
-  "VG3|L3|059|vg2-nen-cao-2 L3-8": {
+  "VG3|L3|051|vg2-nen-cao-2 L3-8": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8475,9 +8315,9 @@
     240,
     125
    ],
-   "mon": 60
+   "mon": 52
   },
-  "VG3|L3|060|vg1-nen-phang L3-7": {
+  "VG3|L3|052|vg1-nen-phang L3-7": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 25,
@@ -8495,9 +8335,9 @@
     240,
     125
    ],
-   "mon": 61
+   "mon": 53
   },
-  "VG3|L3|061|vg1-nen-phang-l L3-6": {
+  "VG3|L3|053|vg1-nen-phang-l L3-6": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-l-33f3cbd3723c.webp",
    "pxPerU": 25,
@@ -8515,9 +8355,9 @@
     240,
     125
    ],
-   "mon": 62
+   "mon": 54
   },
-  "VG3|L3|062|vg3-nen-vo L3-5": {
+  "VG3|L3|054|vg3-nen-vo L3-5": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 35.29,
@@ -8535,9 +8375,9 @@
     240,
     125
    ],
-   "mon": 63
+   "mon": 55
   },
-  "VG3|L3|063|vg3-nen-vo-l L3-4": {
+  "VG3|L3|055|vg3-nen-vo-l L3-4": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-l-dca539c968ab.webp",
    "pxPerU": 29.41,
@@ -8555,9 +8395,9 @@
     240,
     125
    ],
-   "mon": 64
+   "mon": 56
   },
-  "VG3|L3|064|vg3-nen-vo L3-3": {
+  "VG3|L3|056|vg3-nen-vo L3-3": {
    "type": "room",
    "file": "canh/mon/vg3-nen-vo-7f937293a3fd.webp",
    "pxPerU": 35.29,
@@ -8575,9 +8415,9 @@
     240,
     125
    ],
-   "mon": 65
+   "mon": 57
   },
-  "VG3|L3|065|vg2-nen-cao-2 L3-2": {
+  "VG3|L3|057|vg2-nen-cao-2 L3-2": {
    "type": "room",
    "file": "canh/mon/vg2-nen-cao-2-051bedbb0d36.webp",
    "pxPerU": 25,
@@ -8595,9 +8435,9 @@
     240,
     125
    ],
-   "mon": 66
+   "mon": 58
   },
-  "VG3|L3|066|vg1-nen-phang L3-1": {
+  "VG3|L3|058|vg1-nen-phang L3-1": {
    "type": "room",
    "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
    "pxPerU": 25,
@@ -8615,9 +8455,9 @@
     240,
     125
    ],
-   "mon": 67
+   "mon": 59
   },
-  "VG3|L4|067|xac-lat L4-6": {
+  "VG3|L4|059|xac-lat L4-6": {
    "type": "room",
    "file": "canh/mon/xac-lat-5b7f386f3d5d.webp",
    "pxPerU": 21.71,
@@ -8635,9 +8475,9 @@
     240,
     125
    ],
-   "mon": 68
+   "mon": 60
   },
-  "VG3|L4|068|xac L4-5": {
+  "VG3|L4|060|xac L4-5": {
    "type": "room",
    "file": "canh/mon/xac-1f7abe30746c.webp",
    "pxPerU": 21.71,
@@ -8655,9 +8495,9 @@
     240,
     125
    ],
-   "mon": 69
+   "mon": 61
   },
-  "VG3|L4|069|xac-lat L4-4": {
+  "VG3|L4|061|xac-lat L4-4": {
    "type": "room",
    "file": "canh/mon/xac-lat-5b7f386f3d5d.webp",
    "pxPerU": 21.71,
@@ -8675,9 +8515,9 @@
     240,
     125
    ],
-   "mon": 70
+   "mon": 62
   },
-  "VG3|L4|070|xac L4-3": {
+  "VG3|L4|062|xac L4-3": {
    "type": "room",
    "file": "canh/mon/xac-1f7abe30746c.webp",
    "pxPerU": 21.71,
@@ -8695,9 +8535,9 @@
     240,
     125
    ],
-   "mon": 71
+   "mon": 63
   },
-  "VG3|L4|071|xac-lat L4-2": {
+  "VG3|L4|063|xac-lat L4-2": {
    "type": "room",
    "file": "canh/mon/xac-lat-5b7f386f3d5d.webp",
    "pxPerU": 21.71,
@@ -8715,9 +8555,9 @@
     240,
     125
    ],
-   "mon": 72
+   "mon": 64
   },
-  "VG3|L4|072|xac L4-1": {
+  "VG3|L4|064|xac L4-1": {
    "type": "room",
    "file": "canh/mon/xac-1f7abe30746c.webp",
    "pxPerU": 21.71,
@@ -8735,7 +8575,7 @@
     240,
     125
    ],
-   "mon": 73
+   "mon": 65
   }
  },
  "use": {
@@ -9310,79 +9150,71 @@
    "VG2|L2|002|vg2-nen-cao-2-l L2-21",
    "VG2|L2|001|vg2-tru-gay L2-22",
    "VG2|L2|000|vg2-vo-rach L2-23",
-   "VG3|L4|072|xac L4-1",
-   "VG3|L4|071|xac-lat L4-2",
-   "VG3|L4|070|xac L4-3",
-   "VG3|L4|069|xac-lat L4-4",
-   "VG3|L4|068|xac L4-5",
-   "VG3|L4|067|xac-lat L4-6",
-   "VG3|L3|066|vg1-nen-phang L3-1",
-   "VG3|L3|065|vg2-nen-cao-2 L3-2",
-   "VG3|L3|064|vg3-nen-vo L3-3",
-   "VG3|L3|063|vg3-nen-vo-l L3-4",
-   "VG3|L3|062|vg3-nen-vo L3-5",
-   "VG3|L3|061|vg1-nen-phang-l L3-6",
-   "VG3|L3|060|vg1-nen-phang L3-7",
-   "VG3|L3|059|vg2-nen-cao-2 L3-8",
-   "VG3|L3|058|vg1-nen-phang-l L3-9",
-   "VG3|L3|057|vg1-nen-phang L3-10",
-   "VG3|L3|056|vg3-nen-vo-l L3-11",
-   "VG3|L3|055|vg2-nen-cao-2 L3-12",
-   "VG3|L3|054|vg3-nen-vo L3-13",
-   "VG3|L3|053|vg2-nen-cao-2 L3-14",
-   "VG3|L3|052|vg3-nen-vo L3-15",
-   "VG3|L3|051|vg1-nen-phang-l L3-16",
-   "VG3|L3|050|vg1-nen-phang L3-17",
-   "VG3|L3|049|vg3-nen-vo-l L3-18",
-   "VG3|L3|048|vg1-nen-phang-l L3-19",
-   "VG3|L3|047|vg2-nen-cao-2 L3-20",
-   "VG3|L3|046|vg2-nen-cao-2 L3-21",
-   "VG3|L3|045|vg1-nen-phang L3-22",
-   "VG3|L3|044|vg3-nen-vo-l L3-23",
-   "VG3|L3|043|vg3-lat-cat-b L3-24",
-   "VG3|L3|042|vg3-lat-cat-a L3-25",
-   "VG3|L3|041|vg3-lat-cat-b L3-26",
-   "VG3|L3|040|vg3-lat-cat-a L3-27",
-   "VG3|L2|039|vg2-nen-cao-2 L2-1",
-   "VG3|L2|038|vg3-nen-vo-l L2-2",
-   "VG3|L2|037|vg1-nen-phang L2-3",
-   "VG3|L2|036|vg3-nen-vo L2-4",
-   "VG3|L2|035|vg1-nen-phang-l L2-5",
-   "VG3|L2|034|vg1-nen-phang L2-6",
-   "VG3|L2|033|vg2-nen-cao-2 L2-7",
-   "VG3|L2|032|vg3-nen-vo-l L2-8",
-   "VG3|L2|031|vg1-nen-phang-l L2-9",
-   "VG3|L2|030|vg3-nen-vo L2-10",
-   "VG3|L2|029|vg3-nen-vo-l L2-11",
-   "VG3|L2|028|vg3-nen-vo L2-12",
-   "VG3|L2|027|vg1-nen-phang-l L2-13",
-   "VG3|L2|026|vg2-nen-cao-2 L2-14",
-   "VG3|L2|025|vg2-nen-cao-2 L2-15",
-   "VG3|L2|024|vg1-nen-phang-l L2-16",
-   "VG3|L2|023|vg1-nen-phang L2-17",
-   "VG3|L2|022|vg3-nen-vo L2-18",
-   "VG3|L2|021|vg1-nen-phang L2-19",
-   "VG3|L2|020|vg1-nen-phang L2-20",
-   "VG3|L2|019|vg3-nen-vo L2-21",
-   "VG3|L2|018|vg2-nen-cao-2 L2-22",
-   "VG3|L2|017|vg3-nen-vo-l L2-23",
-   "VG3|L2|016|vg3-nen-vo-l L2-24",
-   "VG3|L2|015|vg1-nen-phang-l L2-25",
-   "VG3|L2|014|vg1-nen-phang L2-26",
-   "VG3|L2|013|vg1-nen-phang-l L2-27",
-   "VG3|L2|012|vg2-nen-cao-2 L2-28",
-   "VG3|L2|011|vg3-nen-vo-l L2-29",
-   "VG3|L2|010|vg3-nen-vo L2-30",
-   "VG3|L2|009|vg3-cum-dinh L2-31",
-   "VG3|L2|008|vg3-cum-dinh L2-32",
-   "VG3|L2|007|vg3-cum-dinh L2-33",
-   "VG3|L2|006|vg3-lat-cat-a L2-34",
-   "VG3|L2|005|vg3-lat-cat-a L2-35",
-   "VG3|L2|004|vg3-lat-cat-a L2-36",
-   "VG3|L2|003|vg3-lat-cat-b L2-37",
-   "VG3|L2|002|vg3-lat-cat-b L2-38",
-   "VG3|L2|001|vg3-lat-cat-b L2-39",
-   "VG3|L2|000|vg3-lat-cat-a L2-40"
+   "VG3|L4|064|xac L4-1",
+   "VG3|L4|063|xac-lat L4-2",
+   "VG3|L4|062|xac L4-3",
+   "VG3|L4|061|xac-lat L4-4",
+   "VG3|L4|060|xac L4-5",
+   "VG3|L4|059|xac-lat L4-6",
+   "VG3|L3|058|vg1-nen-phang L3-1",
+   "VG3|L3|057|vg2-nen-cao-2 L3-2",
+   "VG3|L3|056|vg3-nen-vo L3-3",
+   "VG3|L3|055|vg3-nen-vo-l L3-4",
+   "VG3|L3|054|vg3-nen-vo L3-5",
+   "VG3|L3|053|vg1-nen-phang-l L3-6",
+   "VG3|L3|052|vg1-nen-phang L3-7",
+   "VG3|L3|051|vg2-nen-cao-2 L3-8",
+   "VG3|L3|050|vg1-nen-phang-l L3-9",
+   "VG3|L3|049|vg1-nen-phang L3-10",
+   "VG3|L3|048|vg3-nen-vo-l L3-11",
+   "VG3|L3|047|vg2-nen-cao-2 L3-12",
+   "VG3|L3|046|vg3-nen-vo L3-13",
+   "VG3|L3|045|vg2-nen-cao-2 L3-14",
+   "VG3|L3|044|vg3-nen-vo L3-15",
+   "VG3|L3|043|vg1-nen-phang-l L3-16",
+   "VG3|L3|042|vg1-nen-phang L3-17",
+   "VG3|L3|041|vg3-nen-vo-l L3-18",
+   "VG3|L3|040|vg1-nen-phang-l L3-19",
+   "VG3|L3|039|vg2-nen-cao-2 L3-20",
+   "VG3|L3|038|vg2-nen-cao-2 L3-21",
+   "VG3|L3|037|vg1-nen-phang L3-22",
+   "VG3|L3|036|vg3-nen-vo-l L3-23",
+   "VG3|L2|035|vg2-nen-cao-2 L2-1",
+   "VG3|L2|034|vg3-nen-vo-l L2-2",
+   "VG3|L2|033|vg1-nen-phang L2-3",
+   "VG3|L2|032|vg3-nen-vo L2-4",
+   "VG3|L2|031|vg1-nen-phang-l L2-5",
+   "VG3|L2|030|vg1-nen-phang L2-6",
+   "VG3|L2|029|vg2-nen-cao-2 L2-7",
+   "VG3|L2|028|vg3-nen-vo-l L2-8",
+   "VG3|L2|027|vg1-nen-phang-l L2-9",
+   "VG3|L2|026|vg3-nen-vo L2-10",
+   "VG3|L2|025|vg3-nen-vo-l L2-11",
+   "VG3|L2|024|vg3-nen-vo L2-12",
+   "VG3|L2|023|vg1-nen-phang-l L2-13",
+   "VG3|L2|022|vg2-nen-cao-2 L2-14",
+   "VG3|L2|021|vg2-nen-cao-2 L2-15",
+   "VG3|L2|020|vg1-nen-phang-l L2-16",
+   "VG3|L2|019|vg1-nen-phang L2-17",
+   "VG3|L2|018|vg3-nen-vo L2-18",
+   "VG3|L2|017|vg1-nen-phang L2-19",
+   "VG3|L2|016|vg1-nen-phang L2-20",
+   "VG3|L2|015|vg3-nen-vo L2-21",
+   "VG3|L2|014|vg2-nen-cao-2 L2-22",
+   "VG3|L2|013|vg3-nen-vo-l L2-23",
+   "VG3|L2|012|vg3-nen-vo-l L2-24",
+   "VG3|L2|011|vg1-nen-phang-l L2-25",
+   "VG3|L2|010|vg1-nen-phang L2-26",
+   "VG3|L2|009|vg1-nen-phang-l L2-27",
+   "VG3|L2|008|vg2-nen-cao-2 L2-28",
+   "VG3|L2|007|vg3-nen-vo-l L2-29",
+   "VG3|L2|006|vg3-nen-vo L2-30",
+   "VG3|L2|005|vg3-cum-dinh L2-31",
+   "VG3|L2|004|vg3-cum-dinh-l L2-32",
+   "VG3|L2|003|vg3-lat-cat-a L2-33",
+   "VG3|L2|002|vg3-lat-cat-a-l L2-34",
+   "VG3|L2|001|vg3-lat-cat-b L2-35",
+   "VG3|L2|000|vg3-lat-cat-b-l L2-36"
   ],
   "canh:cinder": [
    "CINDER-NGOAI|san|000|vỏ",
