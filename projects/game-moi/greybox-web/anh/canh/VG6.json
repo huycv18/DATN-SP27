@@ -1,46 +1,6 @@
 {
  "images": {
-  "VG6|L2|000|vg6-o-bang-2-l L2-4": {
-   "type": "room",
-   "file": "canh/mon/vg6-o-bang-2-l-927a3320a3a1.webp",
-   "pxPerU": 115.79,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -17667.13,
-    32859.65
-   ],
-   "room": "VG6",
-   "lop": "L2",
-   "tam": [
-    404,
-    152
-   ],
-   "mon": 1
-  },
-  "VG6|L2|001|vg6-mui-tau-l L2-3": {
-   "type": "room",
-   "file": "canh/mon/vg6-mui-tau-l-0ee676f70dc8.webp",
-   "pxPerU": 95.65,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -17868.02,
-    30490.62
-   ],
-   "room": "VG6",
-   "lop": "L2",
-   "tam": [
-    404,
-    152
-   ],
-   "mon": 2
-  },
-  "VG6|L2|002|vg6-o-bang-2 L2-2": {
+  "VG6|L2|000|vg6-o-bang-2 L2-1": {
    "type": "room",
    "file": "canh/mon/vg6-o-bang-2-73ff6121d484.webp",
    "pxPerU": 129.41,
@@ -58,9 +18,49 @@
     404,
     152
    ],
+   "mon": 1
+  },
+  "VG6|L3|001|vg6-o-bang-2-l L3-15": {
+   "type": "room",
+   "file": "canh/mon/vg6-o-bang-2-l-927a3320a3a1.webp",
+   "pxPerU": 115.79,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -18239.65,
+    32763.16
+   ],
+   "room": "VG6",
+   "lop": "L3",
+   "tam": [
+    404,
+    152
+   ],
+   "mon": 2
+  },
+  "VG6|L3|002|vg6-mui-tau-l L3-14": {
+   "type": "room",
+   "file": "canh/mon/vg6-mui-tau-l-0ee676f70dc8.webp",
+   "pxPerU": 95.65,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -17543.86,
+    29658.98
+   ],
+   "room": "VG6",
+   "lop": "L3",
+   "tam": [
+    404,
+    152
+   ],
    "mon": 3
   },
-  "VG6|L2|003|vg6-mui-tau L2-1": {
+  "VG6|L3|003|vg6-mui-tau L3-13": {
    "type": "room",
    "file": "canh/mon/vg6-mui-tau-3dca908cf5ec.webp",
    "pxPerU": 81.48,
@@ -69,11 +69,11 @@
     0
    ],
    "anchor": [
-    -13450.95,
-    24572.29
+    -13577.7,
+    24205.62
    ],
    "room": "VG6",
-   "lop": "L2",
+   "lop": "L3",
    "tam": [
     404,
     152
@@ -692,10 +692,10 @@
    "VG6|L3|006|vg6-suon-da-l L3-10",
    "VG6|L3|005|vg6-suon-da-l L3-11",
    "VG6|L3|004|vg6-suon-da L3-12",
-   "VG6|L2|003|vg6-mui-tau L2-1",
-   "VG6|L2|002|vg6-o-bang-2 L2-2",
-   "VG6|L2|001|vg6-mui-tau-l L2-3",
-   "VG6|L2|000|vg6-o-bang-2-l L2-4"
+   "VG6|L3|003|vg6-mui-tau L3-13",
+   "VG6|L3|002|vg6-mui-tau-l L3-14",
+   "VG6|L3|001|vg6-o-bang-2-l L3-15",
+   "VG6|L2|000|vg6-o-bang-2 L2-1"
   ]
  }
 }
