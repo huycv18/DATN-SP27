@@ -950,6 +950,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
   }
 
+  // Độ sáng ở Cài đặt chỉ nhân cảnh, chữ và dấu vẽ sau giữ nguyên. 60 là như gốc.
+  function nhanSang() {
+    const sang = caiDat.heSoSang();
+    if (sang === 1) return;
+    g.save();
+    const xam = Math.round(255 * (sang > 1 ? 1 - 1 / sang : sang));
+    g.globalCompositeOperation = sang > 1 ? 'color-dodge' : 'multiply';
+    g.fillStyle = `rgb(${xam}, ${xam}, ${xam})`; // vật cảnh
+    g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    g.restore();
+  }
+
   function drawOverlays({ camera: cam, player, hazards = [], time }) {
     const overlayView = {
       camera: cam, player, hazards, time, width: SCREEN_W, height: SCREEN_H, scale: cam.scale(),
@@ -986,7 +998,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
-        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat });
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
@@ -1001,6 +1013,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
           dat,
+          sauCanh: nhanSang,
         });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
@@ -1138,23 +1151,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 
-      // Độ sáng ở Cài đặt chỉ nhân cảnh, chữ và dấu vẽ sau giữ nguyên. 60 là như gốc.
-      const sang = (caiDat.doSang()) / 60;
-      if (sang !== 1) {
-        g.save();
-        const xam = Math.round(255 * (sang > 1 ? 1 - 1 / sang : sang));
-        g.globalCompositeOperation = sang > 1 ? 'color-dodge' : 'multiply';
-        g.fillStyle = `rgb(${xam}, ${xam}, ${xam})`; // vật cảnh
-        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
-        g.restore();
-      }
+      nhanSang();
 
       if (ctx.game && c.map) {
         trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
         drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
         dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
-        else drawNames(cam, c.map, pl);
+        else if (!ctx.debug?.paused) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
         drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
