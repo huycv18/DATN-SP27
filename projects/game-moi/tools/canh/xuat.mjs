@@ -73,6 +73,7 @@ export async function xuat(ma) {
     if (!moc?.bounds) throw new Error(`${ma}: thiếu lớp "Mốc x;z" trong nhóm Hướng dẫn`);
     const [bx, by] = basePoint(...MOC.exec(moc.name).slice(1).map((v) => Number(v.replace(',', '.'))));
     const m = moc.bounds;
+    if (Math.abs(m[2] - 25) > 2 || Math.abs(m[3] - 25) > 2) throw new Error(`${ma}: lớp "${moc.name}" bị cắt hoặc bị vẽ thêm, không tính được vị trí`); // dấu cộng 25 px
     const [mx, my] = [m[0] + (m[2] - 1) / 2 - bx, m[1] + (m[3] - 1) / 2 - by]; // chỗ của điểm (0; 0) trên khổ giấy
     const { width, height } = await cli.goi('doc.inspect');
     const tam0 = veSan(width / 2 - mx, height / 2 - my).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh

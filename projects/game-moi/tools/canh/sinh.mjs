@@ -54,7 +54,7 @@ function phongCinder(ma, map) {
       { ten: 'Cửa và lối ra', mau: '#C08CFF', hinh: [...map.portals.map(vuong), ...map.doors.map((d) => footprint(d))].filter((h) => h.some((p) => trong(...p))).map((h) => h.map((p) => basePoint(...p))) },
       { ten: 'Va chạm', mau: '#FF4060', hinh: map.solids.filter((s) => s.kind !== 'Invisible').map((s) => footprint(s)).filter((h) => h.some((p) => trong(...p))).map((h) => h.map((p) => basePoint(...p))) },
     ],
-    moc: [0, 0],
+    moc: [(v.minX + v.maxX) / 2, (v.minZ + v.maxZ) / 2], // phải nằm trong khổ giấy
     nguoi: basePoint((v.minX + v.maxX) / 2, (v.minZ + v.maxZ) / 2),
   };
 }

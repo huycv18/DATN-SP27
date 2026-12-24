@@ -44,3 +44,17 @@ test('lớp của file cảnh: sàn dưới chân, đồ xếp cùng người, �
   const [x] = doanTroi(0.85, [4, 6], { x: 14, z: 6 }, P);
   gan(x, 0.15 * P.X(10, 0), 1e-6);
 });
+
+test('phòng Cinder đã xuất từ file cảnh: vách và đồ nằm đúng phòng', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const doc = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
+  const phong = doc('../../ban-giao/greybox-web/greybox-map.json').CinderScene.Zones;
+  for (const f of readdirSync(new URL('../anh/canh/', import.meta.url)).filter((t) => /^C\d\.json$/.test(t))) {
+    const z = phong.find((v) => v.ZoneID === f.slice(0, 2));
+    for (const [ten, e] of Object.entries(doc(`../anh/canh/${f}`).images)) {
+      if (!e.foot) continue;
+      const [x, zz] = [0, 1].map((i) => e.foot.reduce((s, p) => s + p[i], 0) / 4);
+      assert.ok(x > z.Min[0] - 1.5 && x < z.Max[0] + 1.5 && zz > z.Min[1] - 1.5 && zz < z.Max[1] + 1.5, `${ten} ở (${x}; ${zz}), ngoài phòng`);
+    }
+  }
+});
