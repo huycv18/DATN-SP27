@@ -140,4 +140,4 @@ def _():
 if __name__ == "__main__":
     toi = "#3D405C"; assert all(tp(c, toi) >= 4.5 for c in ("#FFFFFF", CHU, OXY))      # miếng nền HUD đặt trên vỏ trạm trắng ngà, trường hợp sáng nhất
     ghi("khai-bao-ui-3.json"); tat = dict(B.BO); [B.BO.pop(t) for t, (_, k) in tat.items() if k.get("lat") == "dọc"]; B.kiem(); B.BO.update(tat); kiem_doc()      # hình chỉ lát dọc giữ nguyên bề ngang nên không cần kiểm mạch ngang
-    n = sum(p.stat().st_size for p in RA.rglob("*") if p.is_file()); print("cả thư mục ui:", round(n / 1024), "KB"); assert n < 2 * 2 ** 20
+    n = sum(p.stat().st_size for p in RA.rglob("*") if p.is_file()); print("cả thư mục ui:", round(n / 1024), "KB"); assert n < 3 * 2 ** 20

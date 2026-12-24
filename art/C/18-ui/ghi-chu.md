@@ -28,4 +28,4 @@ Vẽ bằng code, không sinh ảnh. Chạy trong thư mục này: `python -B -X
 - Mỗi trạng thái khác ở hình, không chỉ ở màu: khóa là sọc, trống là nét đứt, đang chọn có tam giác.
 - `huy-hieu-du` dùng trên mọi khung. `huy-hieu-thieu` cho khung trắng ngà, `huy-hieu-thieu-navy` cho khung navy.
 - Trong bảng khai: `dich` là độ dời (nút trỏ dời cả nút, nút bấm chỉ dời chữ), `kem` là hình đặt chồng lên, `neoKem` là chỗ đặt, `khi` là lúc dùng hình đó.
-- Dòng danh sách chỉ đặt trên khung navy. Cả thư mục `anh/ui/` phải dưới 2 MB, `bo3.py` tự kiểm.
+- Dòng danh sách chỉ đặt trên khung navy. Cả thư mục `anh/ui/` phải dưới 3 MB (GDM nâng 2026-12-24), `bo3.py` tự kiểm.

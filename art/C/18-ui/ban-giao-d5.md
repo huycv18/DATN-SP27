@@ -80,4 +80,4 @@ Mỗi màn chỉ một thứ ở cỡ 56 hoặc 40. Số trong bảng dùng `fon
 - **Việt và Niamh** đều cao 620. Đứng cạnh nhau thì thu Niamh còn 0,8.
 - **Kết chương:** `tram-da-sua` hạ tối 55%, đắp `dong-co-sang` lên.
 - **Thanh nhiệt:** cảnh báo từ 60, dừng máy ở 100. **Chất thải:** cảnh báo từ 70%. Số ở `config/chuong-1/ThamSoDon.csv`, đọc từ đó.
-- **Thanh kiên nhẫn** đổi hình ở 50% và 25% là số tạm, chờ TBD-23.
+- **Thanh kiên nhẫn** đổi hình ở 50% và 25% (GDM chốt 2026-12-24, PROPOSED), ghi ở `tram-va-cang.md`.

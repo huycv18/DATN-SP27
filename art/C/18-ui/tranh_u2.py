@@ -135,7 +135,7 @@ def khai():
     for v in [*im.values(), *kho.values(), *so.values()]:
         co = Image.open(ANH / v["file"]).size; assert co[0] >= v["w"] - 1 and co[1] >= v["h"] - 1, (v["file"], "nhỏ hơn cỡ hiện", co); assert abs(co[0] / co[1] - v["w"] / v["h"]) < .02, (v["file"], "méo", co)
     for v in kh.values(): assert all((ANH / f).exists() for f in v.values()), v
-    (RA / "khai-bao-tranh.json").write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", "utf8"); n = sum(f.stat().st_size for f in (ANH / "ui").rglob("*") if f.is_file()); print(f"cả thư mục ui {n / 1e6:.2f} MB"); assert n < 2e6; to_kiem(o)
+    (RA / "khai-bao-tranh.json").write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", "utf8"); n = sum(f.stat().st_size for f in (ANH / "ui").rglob("*") if f.is_file()); print(f"cả thư mục ui {n / 1e6:.2f} MB"); assert n < 3e6; to_kiem(o)
 
 
 def to_kiem(o):
