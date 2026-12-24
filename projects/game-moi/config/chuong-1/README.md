@@ -5,7 +5,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 ## Sửa số thế nào
 
 1. Sửa CSV ở đây. Dấu thập phân là dấu chấm, không dùng dấu phẩy trong ô.
-2. Chạy `node projects/game-moi/sim/chuong-1.mjs --lan 400 --ra projects/game-moi/tools/ket-qua/sim-chuong-1.md`. Mục 1 của bản in phải ghi "Không lỗi".
+2. Chạy `node projects/game-moi/sim/chuong-1.mjs --ra projects/game-moi/tools/ket-qua/sim-chuong-1.md`. Mục 1 của bản in phải ghi "Không lỗi".
 3. Chạy `node projects/game-moi/tools/dong-bo-chuong-1.mjs` để chép sang `vat-pham.md`, `kinh-te-tien-trinh.md` và các tab Recipe, Salvage, ITEM LIST, Shop.
 4. Sửa tay phần chữ có nhắc số ở `combat-driftlife.md`, `map.md`, `tram-va-cang.md`, tab Enemy, Customer, Upgrade, Balance Sheet.
 
