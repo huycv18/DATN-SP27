@@ -436,7 +436,7 @@ Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn.
 
 1. Viền cố định để người chơi nhớ được chỗ. Trong lòng vẫn ghép chunk theo seed, nên địa hình quanh các mốc vẫn đổi như D-EXP-48.
 2. Mỗi khu một bóng viền: Gần là vũng ba thùy, Giữa là vòng khuyên lệch quanh Sống Tàu, Xa là bàn tay ba ngón. Nhìn World Map là phân biệt được ba khu. Khu tính theo vùng, hẻm và ngách như bảng ở mục 3.11, không cắt theo x. Hệ số mật độ, tỷ lệ loại chunk và tỷ lệ hazard đều lấy theo khu của ô.
-3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm lớn ở Ngón Bắc, quanh Vương Miện Đá và Móc Nam. Giữa Vực Trống để trống thật. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần.
+3. Khu Gần thoáng, ít đá. Khu Giữa nhiều thân tàu. Khu Xa nhiều đá nhất, gom thành cụm lớn ở Ngón Bắc, quanh Vương Miện Đá và Móc Nam. Giữa Vực Trống để trống thật. Số đá mỗi 1000 u² ở khu Xa ít nhất gấp ba khu Gần, khu Gần không quá 0,6.
 4. Thân tàu nằm nhiều hướng. Không xếp nhiều thân song song cạnh nhau, trừ Kho Lạnh.
 5. Trước lối vào Cinder luôn chừa khoảng trống rộng 24 u. Từ đường bay chính phải thấy cửa trong khung hình.
 6. Hai đường chính và bốn hẻm luôn trống 5,5 u, không vật nào đặt đè lên. Lối tới từng ngách và từng vùng trống 4 u.
@@ -477,8 +477,9 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 | Lối tới từng ngách và từng vùng, bề rộng luôn trống | 4 u | 3 đến 6 | Dễ vào | Dễ bị xác lẻ chắn | PROPOSED |
 | Chỗ khác phải để trống | 20 u quanh cửa khí, 24 u trước lối vào Cinder, miệng và phòng của mười ngách | | | | PROPOSED |
 | Cụm đá lẻ thêm vào mỗi map | 1 ở Gần, 5 ở Giữa, 40 ở Xa, mỗi cụm 4 đến 7 viên | chưa đặt | Dày đá | Khu Xa không khác khu Gần | PROPOSED |
+| Đá của chunk bị bỏ bớt khi chunk nằm ở khu Gần | 80% | chưa đặt | Khu Gần thoáng | Khu Gần nhiều đá hơn khu Giữa | PROPOSED |
 | Số lần thử sinh | 20 | 20 đến 60 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | PROPOSED |
-| Chunk trùng chỗ với chuyến trước, tối đa | Một nửa số ô ghép, tức 33 trên 67 | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED. Bộ ghép chưa kiểm luật này |
+| Chunk trùng chỗ với chuyến trước, tối đa | Một nửa số ô ghép, tức 33 trên 67 | chưa đặt | Lặp | Cần nhiều chunk hơn | PROPOSED. Bản lật tính là cùng chunk. Đo 500 cặp chuyến: trung vị 9%, nhiều nhất 22% |
 | Bề rộng Recovery Corridor | Chưa chốt. Greybox thử 6 u | | Dễ về | Dễ bay lố | TBD-07 |
 | Rạn vụn | Dày 8 u | | | | REFERENCE |
 
@@ -846,7 +847,7 @@ Bắt đầu chuyến (seed, pha, số người, số lần thử), vào khu, v�
 
 1. Map Visualizer: nhập seed, chương, pha, số người. Vẽ sơ đồ chunk, anchor, đường ngắn nhất, đường vòng, bản đồ nhiệt mật độ, so ngày với đêm. Chạy được nhiều seed liền nhau.
 2. Kiểm chunk: khe hở giữa hai vật cản ít nhất 3 u, node cách vùng gây hại đúng khoảng, mỗi hazard có lối né đo bằng khoảng hở thật.
-3. Kiểm map: bay tới được mọi ngách đang mở, Beacon và node từ cửa khí, mức lách tắt ngoài viền, quãng bay trống, số chunk trùng với chuyến trước. Bản web đã có `tools/kiem-map-dang-a.mjs`, trừ phép đếm chunk trùng.
+3. Kiểm map: bay tới được mọi ngách đang mở, Beacon và node từ cửa khí, mức lách tắt ngoài viền, quãng bay trống, số chunk trùng với chuyến trước. Bản web đã có `tools/kiem-map-dang-a.mjs`.
 4. Bật tắt trong Unity: hiện ranh chunk, marker, vùng Corridor, bán kính Beacon.
 
 ### 6.4 Greybox Vành đai ngoài
@@ -1180,15 +1181,16 @@ Chưa đo bằng sim: chuyến đêm, chuyến hai người.
 | Phép kiểm | Kết quả | Đạt khi |
 |---|---|---|
 | Ghép được | 500 trên 500 seed, đạt ngay lần thử đầu | Dưới 1% phải dùng map dự phòng |
+| Chunk trùng chỗ với chuyến trước, 500 cặp | Trung vị 9%, nhiều nhất 22% | Không quá 50% |
 | Lách tắt ngoài viền, 24 map | Nhiều nhất 30 u | Không quá 40 u |
 
 | Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
 |---|---|---|---|---|
-| Gần, không tính Ember Mooring | 19,8 | 37 | 6,5 | 1,1 |
-| Giữa | 41,7 | 77 | 13,9 | 0,5 |
-| Xa | 73,7 | 140 | 26,2 | 4,4 |
+| Gần, không tính Ember Mooring | 19,8 | 37 | 6,5 | 0,4 |
+| Giữa | 41,7 | 77 | 13,9 | 0,6 |
+| Xa | 73,7 | 140 | 26,2 | 4,5 |
 
-Số trung bình mỗi map ở hệ số 0,5. Khu Xa có số đá gấp 4 lần khu Gần, đạt luật ở mục 2.14 ý 3.
+Số trung bình mỗi map ở hệ số 0,5. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
 | Quãng bay trống P90, hệ số 0,5 | Size 5, 60 map | Size 6,5 đang dùng | Mốc |
 |---|---|---|---|
@@ -1286,3 +1288,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Thêm hình dáng Vành đai ngoài: mục 2.14 (thứ đứng yên và thứ đổi, rìa, ngách), 3.11 (vùng, hẻm, ngách), 8.1 (sim). Sửa 2.1 ý 5 và 7, 6.6 ý 1 cho khớp. Mục 6.4 và bảng map dự phòng giữ lưới 12 x 8 tới khi bản web dựng xong | Lead chọn phương án ba vũng nối bằng hẻm | gd-world |
 | 2026-12-24 | Luật ghép theo bộ ghép của Tech Lead: bỏ khớp cổng, chunk đặt nghiêng, kiểm bằng bay thử trên lưới (2.9, 3.1, 3.4, 3.7, 4, 6.3). Khoang Kẹt là ngõ cụt, mốc lách tắt 40 u (2.14). Mục 6.4 chỉ còn để tra và cho cổng kiểm. Thêm số đo trên map ghép thật (8.2) | GDM duyệt, commit `4ebc9d4` | gd-world |
 | 2026-12-24 | Camera size 6,5 (3.1, 3.5, 10), số rìa mới (2.14 ý 8), đo lại quãng trống và lách tắt (8.2) | Lead bay thử và chốt | gd-world |
+| 2026-12-24 | Bớt đá khu Gần, khu Gần không quá 0,6 viên mỗi 1000 u² (2.14, 3.1, 8.2). Luật chunk trùng chỗ đã có cổng kiểm (3.1, 6.3) | Số của Tech Lead, commit `f257e33` | gd-world |
