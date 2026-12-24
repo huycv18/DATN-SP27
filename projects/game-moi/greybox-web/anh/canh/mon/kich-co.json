@@ -30,14 +30,14 @@
   "h": 480
  },
  "vg3-lat-cat-a": {
-  "file": "vg3-lat-cat-a-dc13f554415a.webp",
+  "file": "vg3-lat-cat-a-8d0de4b855ca.webp",
   "w": 900,
   "h": 784
  },
  "vg3-lat-cat-b": {
-  "file": "vg3-lat-cat-b-6477c4331689.webp",
+  "file": "vg3-lat-cat-b-fa714779ce6f.webp",
   "w": 900,
-  "h": 823
+  "h": 836
  },
  "vg3-cum-dinh": {
   "file": "vg3-cum-dinh-be219eaddc84.webp",
@@ -45,9 +45,9 @@
   "h": 665
  },
  "vg3-nen-vo-l": {
-  "file": "vg3-nen-vo-l-dca539c968ab.webp",
-  "w": 1000,
-  "h": 542
+  "file": "vg3-nen-vo-l-392348674c6d.webp",
+  "w": 900,
+  "h": 488
  },
  "vg1-nen-phang": {
   "file": "vg1-nen-phang-38166edfa6be.webp",
@@ -60,9 +60,9 @@
   "h": 407
  },
  "vg3-nen-vo": {
-  "file": "vg3-nen-vo-7f937293a3fd.webp",
-  "w": 1200,
-  "h": 650
+  "file": "vg3-nen-vo-309abd4a6880.webp",
+  "w": 1000,
+  "h": 542
  },
  "xac-lat": {
   "file": "xac-lat-5b7f386f3d5d.webp",
@@ -130,9 +130,9 @@
   "h": 624
  },
  "vg3-lat-cat-b-l": {
-  "file": "vg3-lat-cat-b-l-70e98916162b.webp",
+  "file": "vg3-lat-cat-b-l-8547c9f37e4e.webp",
   "w": 700,
-  "h": 640
+  "h": 650
  },
  "vg3-cum-dinh-l": {
   "file": "vg3-cum-dinh-l-e29c7fb009d6.webp",
@@ -140,7 +140,7 @@
   "h": 484
  },
  "vg3-lat-cat-a-l": {
-  "file": "vg3-lat-cat-a-l-b2cba6f6653b.webp",
+  "file": "vg3-lat-cat-a-l-35d250928bcf.webp",
   "w": 700,
   "h": 610
  },
