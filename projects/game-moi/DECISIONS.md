@@ -954,3 +954,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Vũ khí chưa đạt và sẽ phải làm lại". Rút duyệt bảy hình dụng cụ và file nhiều lớp của chúng, trước đó GDM đã duyệt nhầm. Tên, chức năng, chỉ số không đổi. Brief: `briefs/dot31-vu-khi-lam-lai.md` (GD-114).
 - Art vẽ ba hướng trên ba món, Lead chọn một rồi mới vẽ đủ bộ. Hình cũ ở lại trong Demo tới lúc đó.
+
+## 2026-12-25: Google Sheet cập nhật theo gói 22/12, gói tài nguyên cho Unity
+
+- Lead: "Update GDD mới nhất vào Sheet cho tôi", "GDD mới là cái file zip The-Novent-Full-Handover-2026-12-22 tôi gửi trước ấy". Repo đã viết theo gói đó cộng các chốt sau của Lead. Dán 13 tab lệch, đối chiếu lại 23/23 tab khớp. Không ô nào bị sửa tay trước khi dán. Recipe trên Sheet trước đó vẫn là công thức đóng kiện cũ, đã thay cả bảng và bỏ 140 hàng thừa.
+- Hào cần toàn bộ tài nguyên để dựng game trong Unity. Gom bằng `tools/goi_unity.py` ra `goi-unity/TheNovent_Resources/` (không lên GitHub), tên file theo mã GDD và tên tiếng Anh, bảng kê `AssetManifest.csv`. Chạy lại script là có bản mới, tên giữ nguyên.
