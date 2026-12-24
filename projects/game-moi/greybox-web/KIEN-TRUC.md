@@ -423,9 +423,9 @@ Lead xem ba hình thử: "Được, xác tàu vỡ hơn". Dev 1 làm cùng mục
 - Tô cả mặt bằng a trước, rồi tô đè riêng các ô b, c đã cắt theo mặt, phủ tối một lần sau cùng. Làm vậy thì không hở khe giữa các ô.
 - Đo thời gian vẽ trước và sau.
 
-## Khựng lúc vào chuyến (đo 2026-12-24, để nguyên)
+## Khựng lúc vào chuyến (đo 2026-12-24)
 
-Bấm "Sẵn sàng" xong màn đứng khoảng 1 giây rồi mới vào bãi vỡ, lần đầu sau khi mở trang khoảng 1,4 giây. Vào Cinder không khựng (14 ms), trở ra bãi vỡ khựng khoảng 440 ms.
+Bấm "Sẵn sàng" xong máy tính khoảng 1 giây rồi mới vào bãi vỡ, lần đầu sau khi mở trang khoảng 1,4 giây. Lúc đó khung `che` của `ui/lop.mjs` hiện "Đang mở cửa khí", mô phỏng dừng và bấm lặp không có tác dụng.
 
 | Phần | ms |
 |---|---|
@@ -434,4 +434,4 @@ Bấm "Sẵn sàng" xong màn đứng khoảng 1 giây rồi mới vào bãi v�
 | Khung đầu: hình vật rắn (`sceneItems`) | 135 tới 180 |
 | Khung đầu: nướng ảnh lớp sâu (`visiblePieces`) | 70 tới 250 |
 
-Chưa nạp sẵn được: game không có màn chuyển cảnh nào che lúc này, và map chỉ có sau khi bấm. Có màn chuyển cảnh thì chuyển ba phần của khung đầu vào sau màn đó. Lúc ra khỏi Cinder là do `mapCache` chỉ nhớ một map: nhớ thêm map ngoài thì hết, không cần màn che.
+Khung che chỉ giấu thời gian chờ, chưa rút ngắn. Ra khỏi Cinder còn 36 ms (trước 440) vì `render.mjs` nhớ đồ vẽ theo từng map.

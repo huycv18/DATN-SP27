@@ -382,6 +382,25 @@ function man(ctx) {
   return { ui, xem, lam };
 }
 
+test('cửa khí: che màn trước rồi mới tính, bấm lặp không chạy hai chuyến, trượt thì vẫn mở lại', async () => {
+  const { ctx, g } = await moi();
+  const { hanhDong } = await import('../src/tools/tram.mjs');
+  const ui = {};
+  let mo = null;
+  const cho = new Promise((r) => { mo = r; });
+  const viec = { ve() {}, cheMo: async (chu, lam) => { assert.equal(chu, 'Đang mở cửa khí'); await cho; lam(); } };
+  const lam = hanhDong(ctx, ui, viec);
+  const xong = lam.xuatPhat();
+  assert.equal(lam.xuatPhat(), null);
+  assert.deepEqual([g.where, ui.dangMo], ['station', true], 'đang che, chưa tính');
+  mo();
+  await xong;
+  assert.deepEqual([g.where, g.tripIndex, ui.dangMo], ['trip', 1, false]);
+  const hong = hanhDong((await moi()).ctx, ui, { ve() {}, cheMo: async () => { throw new Error('hỏng'); } });
+  await assert.rejects(hong.xuatPhat(), /hỏng/);
+  assert.equal(ui.dangMo, false);
+});
+
 test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất phát, giữ một món, xem kết quả', async () => {
   const { ctx, g } = await moi({ do_: { 'RES-101': 14, 'RES-102': 6, 'RES-104': 1 } });
   const { xem, lam, ui } = man(ctx);

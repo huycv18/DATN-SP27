@@ -430,7 +430,14 @@ export function hanhDong(ctx, ui, viec) {
       return lam(() => (dangO > 0 ? game.datLoadout(ctx, dangO, null) : game.datLoadout(ctx, oDangChon(ctx, ui), id)), () => { ui.oChon = null; });
     },
     binh: (n) => lam(() => game.datBinh(ctx, n)),
-    xuatPhat: () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; }),
+    // Dựng map và khung đầu mất khoảng 1 giây: che màn trước khi tính. Đang che thì bấm nữa không chạy.
+    xuatPhat() {
+      if (ui.dangMo) return null;
+      const di = () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; });
+      if (!viec.cheMo || !game.kiemXuatPhat(ctx).ok) return di();
+      ui.dangMo = true;
+      return viec.cheMo('Đang mở cửa khí', di).finally(() => { ui.dangMo = false; ve(); });
+    },
     // Kho
     datLoc: (loc) => doi({ khoUi: { ...ui.khoUi, loc, chon: null } }),
     chonKho: (chon) => doi({ khoUi: { ...ui.khoUi, chon } }),

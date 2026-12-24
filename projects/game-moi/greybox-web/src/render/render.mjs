@@ -143,12 +143,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Chi tiết dán trên nóc thân tàu (tấm vá, lưới thông gió, vết nứt...): chọn và đặt theo băm mã khối, nhớ lại.
   const decalMemo = new Map();
   // Thân tàu có vát, viền, đầu gãy. Bảng ảnh không kèm công thức của Art thì vẽ hộp như cũ.
-  let thanCache = null;
+  const thanCache = new WeakMap(); // map -> bộ vẽ, nhớ cả map ngoài lúc ở trong Cinder
   function thanTau() {
     const F = images?.formula?.hull;
     if (!F || !ctx.map) return null;
-    if (thanCache?.map !== ctx.map || thanCache.F !== F) thanCache = { map: ctx.map, F, bo: createHulls(g, makeCanvas, ctx.map.solids, F, ctx.map.belly?.hull) };
-    return thanCache.bo;
+    if (thanCache.get(ctx.map)?.F !== F) thanCache.set(ctx.map, { F, bo: createHulls(g, makeCanvas, ctx.map.solids, F, ctx.map.belly?.hull) });
+    return thanCache.get(ctx.map).bo;
   }
   function decalsOf(keys, o, h, trong = null) {
     const list = images?.all?.('roof:decal') ?? [];
@@ -223,7 +223,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   })();
   const occlusion = new Map(); // id vật che -> độ mờ 0..1
   const l0Admit = new Map(); // id mảnh L0 đang thấy -> được vẽ hay không
-  let cache = null;
+  let cache = null; // của map đang vẽ
+  let daDung = new WeakMap(); // map -> cache đã dựng: ra khỏi Cinder thì dùng lại map ngoài, không dựng lại
   const arrows = createArrows();
   const streaks = createStreaks();
   const phong = createPhong();
@@ -245,6 +246,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const map = ctx.map;
     const key = `${map?.id}|${map?.layoutHash}|${map?.seed}`;
     if (cache && cache.map === map && cache.key === key) return cache;
+    occlusion.clear();
+    l0Admit.clear();
+    shadowStates.clear();
+    trimCache.clear();
+    cache = map ? daDung.get(map) : null;
+    if (cache?.key === key) return cache;
     const statics = [];
     const props = new Map((map?.props ?? []).map((p) => [p.id, p]));
     for (const s of map?.solids ?? []) {
@@ -274,11 +281,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return [Math.cos(a) * d, Math.sin(a) * d];
       }));
     }
-    occlusion.clear();
-    l0Admit.clear();
-    shadowStates.clear();
-    trimCache.clear();
     cache = { map, key, statics, decor, creatureSpots, ground, boxAngle: null, bakeAngle: null };
+    if (map) daDung.set(map, cache);
     return cache;
   }
 
@@ -296,7 +300,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   ctx.events.on('params:changed', ({ key = '' } = {}) => {
-    if (/^Layer(VisualProfile|Coverage)\./.test(key)) cache = null;
+    if (/^Layer(VisualProfile|Coverage)\./.test(key)) { cache = null; daDung = new WeakMap(); }
   });
 
   const visibleLayer = (name) => ctx.debug?.layers?.[name] !== false;

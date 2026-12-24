@@ -143,6 +143,8 @@ export const KIEU = `${NAP_PHONG}
 .ui-man-lop:has(.ui-tram)~.ui-bao{top:120px}
 .ui-trong{color:var(--ui-chu-phu);padding:48px;text-align:center}
 
+.ui-che{position:absolute;inset:0;z-index:50;display:grid;place-items:center;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:600;transition:opacity .2s}
+.ui-che.mo{opacity:0;pointer-events:none}
 .ui-goc [hidden]{display:none!important}
 .ui-hud-man{position:absolute;inset:0;font-family:${PHONG_HUD};font-variant-numeric:tabular-nums;color:var(--ui-hud-chu)}
 /* Thẻ trên cảnh: khung navy nhỏ của Art. */

@@ -202,8 +202,9 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   // Có module game (ctx.game là null hoặc dữ liệu) thì mới có màn mở đầu và màn trạm.
   const coGame = ctx.game !== undefined;
   // Cargo không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
-  const capNhatDung = () => { ctx.debug.paused = trang.che || (trang.man !== null && trang.man.loai !== 'cargo'); };
+  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.dangMo || (trang.man !== null && trang.man.loai !== 'cargo'); };
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
+  if (lop) viec.cheMo = lop.che;
   const lamChung = hanhDong(ctx, trang, viec);
   const veLop = () => {
     const m = trang.man;
@@ -330,7 +331,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
   cua.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || trang.dangMo) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && e.code !== 'F8' && e.code !== 'Escape') return;
     const lop = trang.chonLop && /^(Digit|Numpad)([0234])$/.exec(e.code);
     if (lop) { const l = `L${lop[2]}`; ctx.debug.layers[l] = !ctx.debug.layers[l]; nhac(`Lớp ${l}: ${ctx.debug.layers[l] ? 'bật' : 'tắt'}`); bang.ve(); return; }

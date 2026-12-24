@@ -154,6 +154,17 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   return {
     goc, hud, mo, dong, canh,
     dangMo: () => cu.khoa,
+    // Che kín màn rồi mới chạy lam (việc nặng), khung mới đã vẽ xong thì mở sáng. Hai lần chờ khung: lần đầu mới chạy trước khi khung che lên màn.
+    async che(chu, lam) {
+      const e = el('div', 'ui-che', chu);
+      e.setAttribute('role', 'status');
+      goc.append(e);
+      const haiKhung = async () => { for (let i = 0; i < 2; i++) await new Promise((r) => { cua.requestAnimationFrame(r); }); };
+      try { await haiKhung(); lam(); await haiKhung(); } finally {
+        e.classList.add('mo');
+        setTimeout(() => e.remove(), 200);
+      }
+    },
     // Dòng báo (bo.baoDong) nổi trên mọi màn, chỉ giữ dòng mới nhất. Dòng đăng cùng lượt với việc đổi màn thì đi theo màn mới.
     bao(e) {
       for (const cuBao of goc.querySelectorAll('.ui-bao')) cuBao.remove();
