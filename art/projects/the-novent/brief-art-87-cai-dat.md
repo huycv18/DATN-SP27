@@ -48,3 +48,6 @@ Khoang liên lạc của Ember (KH06), isometric 45 độ, phủ kín khung, hai
 
 ## Ra
 Ngay: `cai-dat-v3-khung-phan.png`, nền tạm là phần Khoang liên lạc cắt từ `C/16-concept-art-v2/tram/05-cat-mai-da-sua.png` phóng to, làm mờ. Sau: `nen-lien-lac-iso.png`, `cai-dat-v3.png`, `cai-dat-cac-the-v3.png`.
+
+## Góp ý sau khi xem khung phấn, 2026-12-25
+Người dùng: "ok đó. nhưng backgroung đằng sau t cần thu nhỏ không gian hơn để nhìn không gian nó rộng hơn ấy và nhiều chi tiết hơn". **Khung nét phấn chốt.** Nền kéo camera ra xa: thấy trọn Khoang liên lạc và hai khoang kề bên, người chỉ cao khoảng 1/20 khung, ít nhất 60 món đồ nhỏ đọc được. Nền không làm mờ như bản tạm.
