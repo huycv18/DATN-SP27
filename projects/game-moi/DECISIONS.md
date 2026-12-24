@@ -991,3 +991,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "UI Pause cũng đưa vào giữa chứ không để sang trái". LOCKED. Mẫu `ban-giao/ui-concept/mau-tam-dung-v2.jpg`: nút cùng kiểu Home, ẩn HUD khi dừng.
 - Lead: "Màn Setting đang xấu tham khảo các game khác và một số cái đang hơi thừa trong phần setting". GDM trình mẫu bản 3, ba trang, 8 mục thay cho 15 (PROPOSED, chờ Lead duyệt): `mau-cai-dat-v3-*.jpg`. Bản 2 (GD-115) hết hiệu lực khi bản 3 được duyệt.
 - Tham chiếu: Dave the Diver chỉ có vài mục đồ họa, Hades II một nút chất lượng chung.
+
+## 2026-12-25: Lead duyệt Cài đặt bản 3
+
+- Lead: "Làm theo mẫu". LOCKED. Mẫu `ban-giao/ui-concept/mau-cai-dat-v3-hinh-anh.jpg`, `-dieu-khien.jpg`, `-ho-tro.jpg`. Thay bản 2.
+- Hình ảnh: Toàn màn hình, Độ sáng, Chất lượng hình (Nhẹ máy, Cân bằng, Đẹp nhất, gộp bụi và đèn), Cỡ chữ và nút. Điều khiển: Khi khoan, bắt, mở (Giữ phím, Bấm phím) và bảng phím chỉ đọc. Hỗ trợ: Gợi ý cho người mới, Giảm rung và chuyển động, Giảm nhấp nháy.
+- Bỏ hẳn: Khung nhìn (khóa 5,7), Hiện số khung hình, Hiện tên vật nhặt, Viền vật nhặt đậm, Tự tạm dừng (luôn bật khi chơi một mình), Mức nhanh riêng. Số khung hình chỉ còn trong chế độ thử.
