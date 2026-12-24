@@ -66,6 +66,10 @@ def cat_tru(im, y, n):
     """ART-58: trụ cửa khí cao 2,5 u trên màn, bỏ n hàng thân thẳng kể từ hàng y cho còn 1,5 u. Đỉnh giữ chỗ ở mặt phẳng bay cho khớp khối va chạm, chân và ngưỡng nhích lên (GDM chốt), nên điểm neo không đổi."""
     a = np.asarray(im.convert("RGBa")).astype(float); o = np.concatenate([a[:y], a[y + n:]]); k = np.linspace(0, 1, 12)[:, None, None]; o[y - 6:y + 6] = a[y - 6:y + 6] * (1 - k) + a[y - 6 + n:y + 6 + n] * k; return Image.fromarray(o.round().astype("uint8"), "RGBa").convert("RGBA")
 
+def noi_nguong(im):
+    """Trụ nam cũ che đầu nam của tấm ngưỡng nên tranh không vẽ khúc đó. Nối thêm bằng chính tấm ngưỡng dời dọc trục Z, dừng ở mép chéo thật của nó, để lọt hẳn sau trụ thấp."""
+    d = Image.new("RGBA", im.size); d.paste(im, (99, 70)); y, x = np.indices((im.height, im.width)); return Image.alpha_composite(giu(d, (x > 530) & (y < 738 - .707 * (x - 538))), im)
+
 def ember():
     o = Image.open(V2 / "tram/01-ember-v2.png").convert("RGB"); a = np.asarray(o).astype(int)
     n = np.abs(a - np.median(a[:40, :40], (0, 1))).max(2) < 26; l, _ = label(n); d = np.bincount(l.ravel()); d[0] = 0
@@ -78,7 +82,7 @@ def ember():
     U, neo = KIT["ember-cua-khi"]["U"], KIT["ember-cua-khi"]["neo"]; c = ghep.diu(kit("ember-cua-khi"))
     chan = lambda w, d, v, h0, h1: [(x, z, h) for x, z in ghep.vat(ghep.hop(.4, -2.35, w, d), v) for h in (h0, h1)]      # trụ nam, góc vát như khung.py
     nam = mat_na(c, U, neo, chan(.8, .7, .15, -2, .35), chan(.6, .5, .1, .35, .75), no=12)
-    xuat("ENV-13_bac", cat_tru(giu(c, ~nam), 150, U), U, neo, (.4, 2.35, 0), {"w": .8, "d": .7}, "EMBER-005", "map-ngoai/kit/ember-cua-khi.png")
+    xuat("ENV-13_bac", cat_tru(noi_nguong(giu(c, ~nam)), 150, U), U, neo, (.4, 2.35, 0), {"w": .8, "d": .7}, "EMBER-005", "map-ngoai/kit/ember-cua-khi.png")
     xuat("ENV-13_nam", cat_tru(giu(c, nam), 540, U), U, neo, (.4, -2.35, 0), {"w": .8, "d": .7}, "EMBER-006", "map-ngoai/kit/ember-cua-khi.png")
     for k, v in (("a", 1), ("b", 2)): i = KIT[f"ember-coc-neo-v{v}"]; xuat(f"ENV-15_{k}", ghep.diu(kit(f"ember-coc-neo-v{v}")), i["U"] / .7, i["neo"], (0, 0, 0), {"w": 2.1, "d": 1}, f"EMBER-00{v}", f"map-ngoai/kit/ember-coc-neo-v{v}.png", ra=154)      # ART-58: thu còn 0,7. Code phóng hình theo khối va chạm, nên hình tự nhỏ khi dữ liệu đổi sang 2,1 x 1
     # sàn bến: bản sprite có cả cầu nối, và bản texture nhìn từ trên xuống cho kiểu floor mà code đang nhận
