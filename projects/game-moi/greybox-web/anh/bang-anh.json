@@ -8781,124 +8781,6 @@
    "lop": "ngoai",
    "mon": 42
   },
-  "KH01-da-sua|sang|000|Đèn sàn và vách": {
-   "type": "room",
-   "file": "canh/KH01-da-sua/6dba913e0c3d.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1485.88,
-    506.3
-   ],
-   "room": "KH01-da-sua",
-   "lop": "sang",
-   "mon": 1
-  },
-  "KH01-da-sua|L1|001|Vách nam [0,4x0,4 cao 0,5]": {
-   "type": "room",
-   "file": "canh/KH01-da-sua/432fa5866a8e.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1522.88,
-    110.3
-   ],
-   "room": "KH01-da-sua",
-   "lop": "L1",
-   "mon": 2,
-   "foot": [
-    [
-     -10.16,
-     9.38
-    ],
-    [
-     -9.76,
-     9.38
-    ],
-    [
-     -9.76,
-     9.78
-    ],
-    [
-     -10.16,
-     9.78
-    ]
-   ],
-   "h": 0.5
-  },
-  "KH01-da-sua|L1|002|Chồng chăn [0,5x0,5 cao 0,4]": {
-   "type": "room",
-   "file": "canh/KH01-da-sua/f44cc0b2f49e.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1410.88,
-    107.3
-   ],
-   "room": "KH01-da-sua",
-   "lop": "L1",
-   "mon": 3,
-   "foot": [
-    [
-     -8.78,
-     9.19
-    ],
-    [
-     -8.28,
-     9.19
-    ],
-    [
-     -8.28,
-     9.69
-    ],
-    [
-     -8.78,
-     9.69
-    ]
-   ],
-   "h": 0.4
-  },
-  "KH01-da-sua|san|003|KH01 nền": {
-   "type": "room",
-   "file": "canh/KH01-da-sua/df63b8ce807b.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1526.88,
-    596.3
-   ],
-   "room": "KH01-da-sua",
-   "lop": "san",
-   "mon": 4
-  },
-  "KH01-da-sua|ngoai|004|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/KH01-da-sua/59bcd30b7844.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    2851.88,
-    1238.3
-   ],
-   "room": "KH01-da-sua",
-   "lop": "ngoai",
-   "mon": 5
-  },
   "KH02-da-sua|sang|000|Đèn sàn và vách": {
    "type": "room",
    "file": "canh/KH02-da-sua/3af3cd61e769.webp",
@@ -16546,6 +16428,124 @@
     1238.3
    ],
    "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 5
+  },
+  "KH01-da-sua|sang|000|Đèn sàn và vách": {
+   "type": "room",
+   "file": "canh/KH01-da-sua/6dba913e0c3d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1485.88,
+    506.3
+   ],
+   "room": "KH01-da-sua",
+   "lop": "sang",
+   "mon": 1
+  },
+  "KH01-da-sua|L1|001|Vách nam [0,4x0,4 cao 0,5]": {
+   "type": "room",
+   "file": "canh/KH01-da-sua/432fa5866a8e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1522.88,
+    110.3
+   ],
+   "room": "KH01-da-sua",
+   "lop": "L1",
+   "mon": 2,
+   "foot": [
+    [
+     -10.16,
+     9.38
+    ],
+    [
+     -9.76,
+     9.38
+    ],
+    [
+     -9.76,
+     9.78
+    ],
+    [
+     -10.16,
+     9.78
+    ]
+   ],
+   "h": 0.5
+  },
+  "KH01-da-sua|L1|002|Chồng chăn [0,5x0,5 cao 0,4]": {
+   "type": "room",
+   "file": "canh/KH01-da-sua/f44cc0b2f49e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1410.88,
+    107.3
+   ],
+   "room": "KH01-da-sua",
+   "lop": "L1",
+   "mon": 3,
+   "foot": [
+    [
+     -8.78,
+     9.19
+    ],
+    [
+     -8.28,
+     9.19
+    ],
+    [
+     -8.28,
+     9.69
+    ],
+    [
+     -8.78,
+     9.69
+    ]
+   ],
+   "h": 0.4
+  },
+  "KH01-da-sua|san|003|KH01 nền": {
+   "type": "room",
+   "file": "canh/KH01-da-sua/df63b8ce807b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1526.88,
+    596.3
+   ],
+   "room": "KH01-da-sua",
+   "lop": "san",
+   "mon": 4
+  },
+  "KH01-da-sua|ngoai|004|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-da-sua/59bcd30b7844.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2851.88,
+    1238.3
+   ],
+   "room": "KH01-da-sua",
    "lop": "ngoai",
    "mon": 5
   }

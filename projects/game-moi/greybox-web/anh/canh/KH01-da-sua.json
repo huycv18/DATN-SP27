@@ -2,7 +2,7 @@
  "images": {
   "KH01-da-sua|sang|000|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/KH01-da-sua/3ad88ef56dfb.webp",
+   "file": "canh/KH01-da-sua/6dba913e0c3d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -18,15 +18,15 @@
   },
   "KH01-da-sua|L1|001|Vách nam [0,4x0,4 cao 0,5]": {
    "type": "room",
-   "file": "canh/KH01-da-sua/a650913ef921.webp",
+   "file": "canh/KH01-da-sua/432fa5866a8e.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1523.88,
-    109.3
+    1522.88,
+    110.3
    ],
    "room": "KH01-da-sua",
    "lop": "L1",
@@ -34,26 +34,26 @@
    "foot": [
     [
      -10.16,
-     9.39
+     9.38
     ],
     [
      -9.76,
-     9.39
+     9.38
     ],
     [
      -9.76,
-     9.79
+     9.78
     ],
     [
      -10.16,
-     9.79
+     9.78
     ]
    ],
    "h": 0.5
   },
   "KH01-da-sua|L1|002|Chồng chăn [0,5x0,5 cao 0,4]": {
    "type": "room",
-   "file": "canh/KH01-da-sua/06a3f7d0d3a1.webp",
+   "file": "canh/KH01-da-sua/f44cc0b2f49e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -61,34 +61,34 @@
    ],
    "anchor": [
     1410.88,
-    106.3
+    107.3
    ],
    "room": "KH01-da-sua",
    "lop": "L1",
    "mon": 3,
    "foot": [
     [
-     -8.79,
-     9.18
+     -8.78,
+     9.19
     ],
     [
-     -8.29,
-     9.18
+     -8.28,
+     9.19
     ],
     [
-     -8.29,
-     9.68
+     -8.28,
+     9.69
     ],
     [
-     -8.79,
-     9.68
+     -8.78,
+     9.69
     ]
    ],
    "h": 0.4
   },
   "KH01-da-sua|san|003|KH01 nền": {
    "type": "room",
-   "file": "canh/KH01-da-sua/4093d0c2066e.webp",
+   "file": "canh/KH01-da-sua/df63b8ce807b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -96,7 +96,7 @@
    ],
    "anchor": [
     1526.88,
-    595.3
+    596.3
    ],
    "room": "KH01-da-sua",
    "lop": "san",
@@ -104,15 +104,15 @@
   },
   "KH01-da-sua|ngoai|004|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH01-da-sua/f583114879aa.webp",
+   "file": "canh/KH01-da-sua/59bcd30b7844.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2578.88,
-    1055.3
+    2851.88,
+    1238.3
    ],
    "room": "KH01-da-sua",
    "lop": "ngoai",
