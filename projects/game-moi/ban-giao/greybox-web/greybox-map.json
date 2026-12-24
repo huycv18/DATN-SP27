@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 19,
-  "LayoutHash": "a6740157",
+  "LayoutVersion": 20,
+  "LayoutHash": "637c683f",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -1404,9 +1404,9 @@
       "Shatterline": {"Min": [480,-96], "Max": [488,192]},
       "DecorMargin": 48,
       "DebrisCoverage": [
-        {"FromDistance": 0, "ToDistance": 8, "L2CoveragePercent": 12, "L3CoveragePercent": 14},
-        {"FromDistance": 8, "ToDistance": 16, "L2CoveragePercent": 8, "L3CoveragePercent": 12},
-        {"FromDistance": 16, "ToDistance": 48, "L2CoveragePercent": 4, "L3CoveragePercent": 8}
+        {"FromDistance": 0, "ToDistance": 8, "L2CoveragePercent": 12, "L3CoveragePercent": 30},
+        {"FromDistance": 8, "ToDistance": 16, "L2CoveragePercent": 8, "L3CoveragePercent": 24},
+        {"FromDistance": 16, "ToDistance": 48, "L2CoveragePercent": 4, "L3CoveragePercent": 16}
       ],
       "FlowStreak": {"FromDistance": 0, "ToDistance": 10, "CountPer100SquareU": 6, "Length": [0.6,1.5], "MaxWidth": 0.15, "Speed": [6,12]},
       "ShowBorderOnMinimap": true,

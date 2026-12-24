@@ -57,11 +57,16 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
     const exact = state ? list.filter((e) => e.state === state) : [];
     return exact.length ? exact : list.filter((e) => !e.state);
   };
+  let luot = 0; // lần nạp mới nhất, để lượt nạp cũ về muộn không đè lên
   return {
-    async load(table) {
+    /** Nạp bảng hình. Hình bối cảnh (type room) không cần cho Home và lúc ra bến thì nạp sau, cho trang mở nhanh:
+     *  lời hứa trả về xong khi có phần cần ngay, `sau` xong khi có đủ. canNgay(tên, dòng): hình room nào cần ngay.
+     *  shortcut: phần nạp sau là nạp hết ở nền, tổng hình quá 40 MB thì chia theo vùng đang ở gần. */
+    async load(table, { canNgay = () => true } = {}) {
+      const nay = ++luot;
       const bad = [];
       const next = new Map();
-      await Promise.all(Object.entries(table?.images ?? {}).map(async ([name, raw]) => {
+      const nap = (ds) => Promise.all(ds.map(async ([name, raw]) => {
         const row = readImage(raw);
         if (!row) { bad.push(`${name} (khai sai)`); return; }
         const parts = {};
@@ -94,13 +99,26 @@ export function createImageStore({ load, warn = (text) => console.warn(text) }) 
         }
         next.set(name, { name, ...row, img: parts.file, ...parts, cells });
       }));
-      images = next;
+      const tat = Object.entries(table?.images ?? {});
+      // Nạp lại lúc đang chơi thì chờ đủ rồi mới đổi, để cảnh không chớp.
+      const ngay = images.size ? tat : tat.filter(([name, raw]) => raw?.type !== 'room' || canNgay(name, raw));
+      const de = tat.filter((d) => !ngay.includes(d));
+      await nap(ngay);
+      if (nay !== luot) return;
+      images = new Map(next);
       use = table?.use ?? {};
       spacing = table?.trimSpacing > 0 ? table.trimSpacing : 3;
       formula = table?.formula ?? null;
       version++;
-      if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`);
+      const bao = () => { if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`); };
+      this.sau = de.length ? nap(de).then(() => {
+        if (nay !== luot) return;
+        images = next;
+        version++;
+        bao();
+      }) : Promise.resolve(bao());
     },
+    sau: Promise.resolve(),
     // keys theo thứ tự ưu tiên (mã riêng rồi loại). Vật hộp ưu tiên block, vật tròn chỉ nhận sprite.
     // Một khóa nhiều hình thì chọn theo băm mã vật, không đụng ctx.rng.
     find(keys, { id = keys[0], box = false, state = null, types = box ? ['block', 'sprite'] : ['sprite'] } = {}) {

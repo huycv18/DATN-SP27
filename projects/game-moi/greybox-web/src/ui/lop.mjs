@@ -154,8 +154,15 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   cua.addEventListener('keydown', phimXuong, true);
   cua.addEventListener('keyup', phimXuong, true);
 
+  let oFps = null;
   return {
     goc, hud, mo, dong, canh,
+    // Số khung hình nằm trên mọi màn. chu rỗng thì gỡ.
+    fps(chu) {
+      if (!chu) { oFps?.remove(); oFps = null; return; }
+      if (!oFps) goc.append(oFps = el('div', 'ui-fps'));
+      if (oFps.textContent !== chu) oFps.textContent = chu;
+    },
     dangMo: () => cu.khoa,
     // Che kín màn rồi mới chạy lam (việc nặng), khung mới đã vẽ xong thì mở sáng. Hai lần chờ khung: lần đầu mới chạy trước khi khung che lên màn.
     async che(chu, lam) {

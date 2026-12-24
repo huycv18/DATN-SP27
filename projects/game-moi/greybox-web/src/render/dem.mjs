@@ -4,6 +4,7 @@
 import { param } from '../core/params.mjs';
 import { hexToRgb, mix } from './mau.mjs';
 import { PX_U } from '../core/camera.mjs';
+import { mucDen } from '../data/cai-dat.mjs';
 
 export const NIGHT_COLOR = '#00122A';
 export const NIGHT_KEEP = 0.65; // phần mảnh lớp nền còn lại ban đêm
@@ -29,6 +30,7 @@ export function sparseOut(id) {
 }
 
 export function glow(g, cam, x, z, r, color, h = 0) {
+  if (!mucDen()) return; // Cài đặt, Đèn và quầng sáng
   const p = cam.toScreen(x, z, h);
   const R = r * 1.9 * PX_U * cam.scale();
   const nen = g.createRadialGradient(0, 0, 0, 0, 0, R);

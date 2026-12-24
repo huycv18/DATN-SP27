@@ -76,3 +76,22 @@ test('món động: đọc từ tên lớp, chu kỳ không dưới 1 giây, m�
   const ds = Array.from({ length: 9 }, (_, i) => ({ entry: { room: { id: 'C1', mon: i, chop: 2 } }, box: { x0: i * 100, x1: i * 100 + 10, y0: 0, y1: 10 } }));
   assert.deepEqual([...chonDong(ds, [0, 0], () => true)], [0, 1, 2, 3, 4, 5].map((i) => `C1|${i}`));
 });
+
+test('nạp hình: hình phòng về sau phần cần ngay, nạp lại lúc đang chơi thì chờ đủ mới đổi', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const cho = [];
+  const store = createImageStore({ load: (file) => (file.startsWith('cham') ? new Promise((ok) => cho.push(() => ok({ width: 4, height: 4 }))) : Promise.resolve({ width: 4, height: 4 })), warn: () => {} });
+  const bang = { images: { a: { type: 'sprite', file: 'a.webp' }, 'BEN-1': { type: 'room', file: 'ben.webp', at: [0, 0], anchor: [0, 0], room: 'BEN' }, 'C1-1': { type: 'room', file: 'cham.webp', at: [0, 0], anchor: [0, 0], room: 'C1' } }, use: { 'room:C1': ['C1-1'], 'canh:wake': ['BEN-1'] } };
+  await store.load(bang, { canNgay: (t) => t.startsWith('BEN') });
+  assert.deepEqual([store.size, store.all('canh:wake').length, store.all('room:C1').length], [2, 1, 0]);
+  cho.shift()();
+  await store.sau;
+  assert.deepEqual([store.size, store.all('room:C1').length, store.version], [3, 1, 2]);
+  const lai = store.load(bang, { canNgay: () => false });
+  await Promise.resolve();
+  assert.equal(store.all('room:C1').length, 1, 'đang nạp lại vẫn còn hình cũ');
+  await new Promise((r) => setTimeout(r));
+  cho.shift()();
+  await lai;
+  assert.equal(store.size, 3);
+});

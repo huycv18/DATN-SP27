@@ -28,6 +28,7 @@ import { createCanh } from './canh.mjs';
 import { createKhongGian } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
+const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
@@ -236,7 +237,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const phong = createPhong();
-  const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong });
+  const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong, itNhay });
   const khongGian = createKhongGian({ g, makeCanvas, ctx, calm: giamChuyenDong, vung: cacVung });
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
@@ -454,7 +455,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   // Giảm chuyển động (UI-51): không nháy, người đang bất tử mờ đứng yên.
-  const blinking = (pl, time) => (pl.invulnerable && (giamChuyenDong() || Math.floor(time * 16) % 2 === 0));
+  const blinking = (pl, time) => (pl.invulnerable && (itNhay() || Math.floor(time * 16) % 2 === 0));
 
   function playerExtras(cam, pl, r) {
     aimLine(cam, pl);
@@ -558,7 +559,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (ctx.map?.landmarks?.some((l) => l.id === 'LM-CINDER')) for (const [x, z, h, sang] of DEN_VACH) datDen(cam, 'cinder:den', x, z, h, sang);
     for (const mark of ctx.data?.LandmarkDecor ?? []) {
       if (mark.LayerID !== 'L1') continue;
-      const sang = giamChuyenDong() || Math.floor(time) % 2 === 0; // đổi tối đa một lần mỗi giây (Art 2026-12-24)
+      const sang = itNhay() || Math.floor(time) % 2 === 0; // đổi tối đa một lần mỗi giây (Art 2026-12-24)
       if (mark.LandmarkID === 'LM-CINDER' && datDen(cam, 'cinder:hieu', mark.Center[0], mark.Center[1], 2.4, sang)) continue;
       if (!sang) continue;
       if (night) glow(g, cam, mark.Center[0], mark.Center[1], 1.8, MAU.cinder, mark.Height);
@@ -1077,7 +1078,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           const origin = [h.startX - along[1] * (width / 2), h.startZ + along[0] * (width / 2)];
           painter.floor(cam, entry.img, entry.pxPerU, poly, 0, origin, along);
         }
-        drawHazardFloor(g, cam, h, time, giamChuyenDong());
+        drawHazardFloor(g, cam, h, time, itNhay());
       }
       if (pl) {
         ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
@@ -1098,7 +1099,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const attacks = ctx.game ? attacksOf(ctx) : [];
       if (ctx.game) {
-        trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, giamChuyenDong() ? 0 : time)); // 0: đậm đều, không nhịp
+        trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, itNhay() ? 0 : time)); // 0: đậm đều, không nhịp
         drawCoreRange(g, cam, ctx.boss);
         if (!ctx.boss || !findImage(['BS-1'], { state: 'p1' })) drawAnchorChains(g, cam, ctx.boss);
       }
@@ -1127,7 +1128,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 
       // Độ sáng ở Cài đặt chỉ nhân cảnh, chữ và dấu vẽ sau giữ nguyên. 60 là như gốc.
-      const sang = (caiDat.doSang?.() ?? 60) / 60;
+      const sang = (caiDat.doSang()) / 60;
       if (sang !== 1) {
         g.save();
         const xam = Math.round(255 * (sang > 1 ? 1 - 1 / sang : sang));

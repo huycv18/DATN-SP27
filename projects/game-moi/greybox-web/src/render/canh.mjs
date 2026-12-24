@@ -3,6 +3,7 @@
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf } from './lop.mjs';
+import { mucDen } from '../data/cai-dat.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
 
@@ -46,9 +47,9 @@ export function chonDong(ds, tam, thay) {
   return new Set([...xa].sort((a, b) => a[1] - b[1]).slice(0, TOI_DA_DONG).map(([ma]) => ma));
 }
 
-export function createCanh({ g, painter, ctx, calm }) {
+export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   let duoc = new Set();
-  const dang = (entry, time) => dangLuc(entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
+  const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
   const nuong = new Map(); // hình lớp sâu đã làm mờ. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs)
   let banCu = null;
   let nho = null;
@@ -115,6 +116,7 @@ export function createCanh({ g, painter, ctx, calm }) {
       ve(cam, loc(ds, lop), P, { time });
     },
     sang(cam, ds, P, time) {
+      if (!mucDen()) return;
       g.save();
       g.globalCompositeOperation = 'lighter';
       ve(cam, loc(ds, 'sang'), P, { time });

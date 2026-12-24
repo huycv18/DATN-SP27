@@ -8,6 +8,7 @@ import { layerColor, MAU } from './mau.mjs';
 import { PX_U } from '../core/camera.mjs';
 import { fitScale } from './anh.mjs';
 import { lech } from './dap-denh.mjs';
+import { giamNhapNhay } from '../data/cai-dat.mjs';
 
 const THICK = 0.5; // u, chiều dày tấm vỏ
 
@@ -151,7 +152,7 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
     // Đèn hỏng trên xác trôi: hai nhịp gần nhau rồi tắt. Vẽ sau lớp phủ đêm. Giảm chuyển động thì sáng đều.
     lamps(g, cam, sights, profile, time) {
       const t = time % 2.4;
-      if (!calm() && !(t < 0.5 || (t > 0.7 && t < 1.1))) return;
+      if (!calm() && !giamNhapNhay() && !(t < 0.5 || (t > 0.7 && t < 1.1))) return;
       for (const s of sights) {
         if (s.kind !== 'LitWreck') continue;
         const [x, z] = sightAt(s, profile.Parallax, cam.x, cam.z);

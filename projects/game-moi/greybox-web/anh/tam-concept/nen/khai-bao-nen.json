@@ -2,15 +2,15 @@
  "images": {
   "nen-mo-dau": {
    "type": "background",
-   "file": "tam-concept/nen/nen-mo-dau.webp",
-   "objectPosition": "57% 50%",
+   "file": "tam-concept/nen/nen-home.webp",
+   "objectPosition": "50% 50%",
    "vungChu": [
-    0,
-    200,
-    640,
-    940
+    550,
+    58,
+    1370,
+    900
    ],
-   "nguon": "vanh-dai/canh-v1-1.png, nhan-vat/dang/*-lao-ngoai-v2.png, khí đẩy từ nhan-vat/chinh/gen/"
+   "nguon": "art/C/18-ui/nen-home/nen-home.png (ảnh AI, concept)"
   },
   "nen-ket-chuong": {
    "type": "background",
@@ -23,6 +23,28 @@
     780
    ],
    "nguon": "ember-canh/ghep_v2.py (sf3 bản 2), nhan-vat/chinh/turnaround-*-v2.png"
+  },
+  "nen-home-viet": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-viet.webp",
+   "vungChu": [
+    357,
+    561,
+    567,
+    768
+   ],
+   "nguon": "nhan-vat/dang/viet-lao-ngoai-v2.png"
+  },
+  "nen-home-niamh": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-niamh.webp",
+   "vungChu": [
+    1353,
+    610,
+    1548,
+    789
+   ],
+   "nguon": "nhan-vat/dang/niamh-lao-ngoai-v2.png, lật ngang"
   }
  }
 }

@@ -195,10 +195,48 @@ test('GD-115: độ sáng và khung hình lưu được, giá trị lạ về m�
   const css = cssCoGiaoDien(0.9);
   assert.match(css, /--ui-co-phu:20px/);
   assert.match(css, /--ui-co-ten:38px/);
-  assert.deepEqual([heSoSang(60), heSoSang(100)], [1, 1.3]);
+  assert.deepEqual([heSoSang(60), heSoSang(90)], [1, 1.5]);
 });
 
 test('GD-115: chữ trên thẻ Chơi tiếp', async () => {
   const { tomTat } = await import('../src/ui/man/mo-dau.mjs');
   assert.deepEqual(tomTat('Lần lưu: Ngày 3, Tối', 'Chuyến đang dở. ... đã dùng pha Tối'), { luu: 'Ngày 3, buổi Tối. Chương 1', canh: 'Chuyến dở sẽ mất đồ và mất pha Tối' });
+});
+
+test('GD-115 bản 2: mục chạm cảnh lưu được, giá trị lạ về mặc định, Mức nhanh và mũi tên Home', async () => {
+  const cd = await import('../src/data/cai-dat.mjs');
+  const { mucNhanh } = await import('../src/ui/man/cai-dat.mjs');
+  const { benHome } = await import('../src/ui/man/mo-dau.mjs');
+  const o = new Map();
+  const storage = { getItem: (k) => o.get(k) ?? null, setItem: (k, v) => o.set(k, v) };
+  const doc = () => [cd.khungNhin(), cd.mucBui(), cd.mucDen(), cd.giamNhapNhay(), cd.giuHayBam()];
+  cd.napCaiDat(storage);
+  assert.deepEqual(doc(), [5.7, 1, 1, false, 'giu']);
+  cd.datCaiDat({ khungNhin: 6.5, bui: 'it', den: false, nhapNhay: true, giuBam: 'bam' });
+  cd.napCaiDat(storage);
+  assert.deepEqual(doc(), [6.5, 0.4, 0, true, 'bam']);
+  o.set(cd.KHOA_CAI_DAT, '{"khungNhin":9,"bui":"toString","den":"co","nhapNhay":1,"giuBam":"x"}');
+  cd.napCaiDat(storage);
+  assert.deepEqual(doc(), [5.7, 1, 1, false, 'giu']);
+  cd.napCaiDat(null);
+  assert.deepEqual([mucNhanh('vua', true), mucNhanh('it', false), mucNhanh('it', true)], ['vua', 'nhe', null]);
+  const ben = benHome([['tiep'], [], ['cach', 'caidat']]);
+  assert.deepEqual([ben.tiep.ArrowDown, ben.caidat.ArrowUp, ben.caidat.ArrowLeft, ben.cach.ArrowLeft], ['cach', 'tiep', 'cach', undefined]);
+});
+
+test('Giữ hay bấm: bấm một lần là giữ thay, bấm nữa hoặc xong việc thì nhả, súng bắn liên tục không đổi', async () => {
+  const { createBamGiu } = await import('../src/core/input.mjs');
+  const b = createBamGiu();
+  const buoc = (giu, dangLam, them = {}) => b({ interactHeld: giu, recallHeld: false, useOxygenHeld: false, fireHeld: false, ...them }, { dangLam, suaNay: (k) => k !== 'fireHeld' });
+  assert.equal(buoc(true, false).interactHeld, true);
+  for (let i = 0; i < 40; i++) assert.equal(buoc(false, true).interactHeld, true, 'đang làm thì giữ thay');
+  assert.equal(buoc(false, false).interactHeld, false, 'xong việc thì nhả');
+  buoc(true, false); buoc(false, true);
+  assert.equal(buoc(true, true).interactHeld, false, 'bấm lần nữa thì dừng');
+  buoc(false, false); buoc(true, false);
+  let n = 0;
+  while (buoc(false, false).interactHeld) n++;
+  assert.ok(n > 5 && n < 20, `không có gì để làm thì tự nhả sau ${n} bước`);
+  assert.equal(buoc(false, false, { fireHeld: true }).fireHeld, true);
+  assert.equal(buoc(false, false).fireHeld, false);
 });

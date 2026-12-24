@@ -5,7 +5,7 @@ import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera } from '
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, khungNhin, MAC_DINH } from '../data/cai-dat.mjs';
 
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
@@ -93,7 +93,8 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   }
 
   const applyCameraParams = () => {
-    camera.size = camera.userSize ?? param(ctx, 'Camera.Size', 5) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
+    const nhin = khungNhin(); // Cài đặt, Khung nhìn: Vừa thì theo tham số Camera.Size
+    camera.size = camera.userSize ?? (nhin === MAC_DINH.khungNhin ? param(ctx, 'Camera.Size', 5) : nhin) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
     camera.smoothTime = param(ctx, 'Camera.SmoothTime', 0.25);
     camera.deadZone = param(ctx, 'Camera.DeadZone', 1);
   };

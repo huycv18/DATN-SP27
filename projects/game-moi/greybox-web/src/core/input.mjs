@@ -27,6 +27,30 @@ export function moveVector(down, yawDeg = 45) {
   return { x: x / len, z: z / len };
 }
 
+const GIU = ['interactHeld', 'recallHeld', 'useOxygenHeld', 'fireHeld'];
+const CHO_VIEC = 15; // bước (0,3 giây) chờ việc bắt đầu, không có gì để làm thì tự nhả
+/** Cài đặt "Giữ hay bấm": bấm một lần là giữ thay, bấm lần nữa hoặc xong việc thì nhả. dangLam: đang có việc giữ phím nào chạy.
+ *  suaNay: phím nào được đổi lúc này, vì súng bắn liên tục thì vẫn phải giữ chuột. */
+export function createBamGiu() {
+  const st = Object.fromEntries(GIU.map((k) => [k, { bat: false, truoc: false, lam: false, dem: 0 }]));
+  return (input, { dangLam, suaNay = () => true }) => {
+    const out = { ...input };
+    for (const k of GIU) {
+      const s = st[k];
+      const nhan = !!input[k] && !s.truoc;
+      s.truoc = !!input[k];
+      if (!suaNay(k)) { s.bat = false; continue; }
+      if (nhan) Object.assign(s, { bat: !s.bat, lam: false, dem: 0 });
+      else if (s.bat) {
+        if (dangLam) s.lam = true;
+        else if (s.lam || ++s.dem > CHO_VIEC) s.bat = false;
+      }
+      out[k] = s.bat;
+    }
+    return out;
+  };
+}
+
 // toCanvas(event) đổi tọa độ chuột sang tọa độ màn 1920 x 1080.
 // Có canvas thì bấm và lăn chỉ tính khi trỏ vào canvas, để bấm lên bảng hay menu không thành phát bắn.
 export function createInput(target, { toCanvas, canvas } = {}) {

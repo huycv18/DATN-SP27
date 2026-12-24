@@ -2,13 +2,14 @@
 import { createWorld, MODULE_ORDER } from './core/world.mjs';
 import { createStepper, advanceSim, DT } from './core/loop.mjs';
 import { createCamera, SCREEN_W, SCREEN_H, PX_X, PX_Y } from './core/camera.mjs';
-import { createInput } from './core/input.mjs';
+import { createInput, createBamGiu } from './core/input.mjs';
 import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, hienFps } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, hienFps, giuHayBam } from './data/cai-dat.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
+import { lopChung } from './ui/lop.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
 import { tenNang } from './tools/tram.mjs';
@@ -73,7 +74,7 @@ async function main() {
       const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
       napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI);
       napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung);
-      return images.load(table);
+      return images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') }); // bến Ember là chỗ ra ngoài đầu tiên
     })
     .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
   const loading = napHinh();
@@ -141,14 +142,12 @@ async function main() {
   };
   ctx.render.addOverlay((g) => {
     if (performance.now() <= modeShownUntil) chuDo(g, `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`, SCREEN_H - 40);
+    // Số khung hình là phần tử DOM của lớp giao diện, nên Home và Cài đặt không che mất.
     const { fps, fpsMin } = ctx.render.stats;
-    if (laDev() && fps) chuDo(g, `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất). Cỡ khung ${ctx.camera.size.toFixed(1).replace('.', ',')}, đổi bằng - và =`, 40);
-    else if (hienFps() && fps) {
-      g.save();
-      g.translate(SCREEN_W / 2 - 110, 0); // chuDo canh giữa: dời sang góc trên phải
-      chuDo(g, `${Math.round(fps)} khung/giây`, 36);
-      g.restore();
-    }
+    let so = '';
+    if (fps && laDev()) so = `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất). Cỡ khung ${ctx.camera.size.toFixed(1).replace('.', ',')}, đổi bằng - và =`;
+    else if (fps && hienFps()) so = `${Math.round(fps)} khung/giây`;
+    lopChung(canvas).fps(so);
   });
 
   // Công cụ và HUD của Dev 4 khởi động sau phần vẽ.
@@ -163,6 +162,8 @@ async function main() {
     }
   }
 
+  const bamGiu = createBamGiu();
+  const GIU_CHUOT = ['TOL-601', 'TOL-604']; // Plasma Tether và Mining Drill phải giữ chuột
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
   const snapshot = () => ({
@@ -172,7 +173,9 @@ async function main() {
   });
   const stepper = createStepper(() => {
     prev = snapshot();
-    world.step(input.read(ctx.camera));
+    const nhan = input.read(ctx.camera);
+    const dangLam = !!(ctx.player?.hold?.type || ctx.trade?.hold || ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle'));
+    world.step(giuHayBam() === 'bam' ? bamGiu(nhan, { dangLam, suaNay: (k) => k !== 'fireHeld' || GIU_CHUOT.includes(ctx.gear?.slots?.[ctx.gear.active]) }) : nhan);
   });
 
   const lerp = (a, b, t) => {

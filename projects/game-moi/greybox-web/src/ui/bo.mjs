@@ -128,8 +128,8 @@ export function oDeo({ so, ten, coDinh, chon, lam }) {
 }
 
 /** Dòng cài đặt bật tắt: tên trái, chữ Bật/Tắt và công tắc phải. ← → đặt Tắt/Bật qua doiSo, bấm hay Enter thì lật. */
-export function congTac({ ten, bat, dat, khoa }) {
-  const b = nutBam('ui-muc-cd', [el('span', null, ten), el('span', 'gia', [el('b', null, bat ? 'Bật' : 'Tắt'), el('i', 'cong-tac')])], khoa);
+export function congTac({ ten, bat, dat, khoa, nhan }) {
+  const b = nutBam('ui-muc-cd', [nhan ?? el('span', null, ten), el('span', 'gia', [el('b', null, bat ? 'Bật' : 'Tắt'), el('i', 'cong-tac')])], khoa);
   b.setAttribute('role', 'switch');
   b.setAttribute('aria-checked', String(!!bat));
   b.doiSo = (buoc) => { if ((buoc > 0) !== !!bat) dat(buoc > 0); };
@@ -138,14 +138,14 @@ export function congTac({ ten, bat, dat, khoa }) {
 }
 
 /** Dòng cài đặt chọn một trong vài giá trị. ds: [[giá trị, chữ]]. ← → sang ô bên, không vòng. Enter sang ô kế, vòng. */
-export function dayO({ ten, ds, gia, dat, khoa }) {
+export function dayO({ ten, ds, gia, dat, khoa, nhan }) {
   const i = ds.findIndex(([v]) => v === gia);
-  const b = nutBam('ui-muc-cd', [el('span', null, ten), el('span', 'day-o', ds.map(([, chu], k) => {
+  const b = nutBam('ui-muc-cd', [nhan ?? el('span', null, ten), el('span', 'day-o', ds.map(([, chu], k) => {
     const o = el('b', k === i ? 'chon' : null, chu);
     o.dataset.i = k;
     return o;
   }))], khoa);
-  b.setAttribute('aria-label', `${ten}: ${ds[i]?.[1]}`);
+  b.setAttribute('aria-label', `${ten}: ${ds[i]?.[1] ?? 'tùy chỉnh'}`);
   b.doiSo = (buoc) => { const k = Math.max(0, Math.min(ds.length - 1, i + buoc)); if (k !== i) dat(ds[k][0]); };
   b.addEventListener('click', (e) => {
     const o = e.target.closest?.('[data-i]');
@@ -156,7 +156,7 @@ export function dayO({ ten, ds, gia, dat, khoa }) {
 }
 
 /** Dòng cài đặt thanh kéo kèm số. dat chạy ngay khi kéo, không dựng lại dòng. */
-export function thanhKeo({ ten, gia, min, max, buoc, chu, dat, khoa }) {
+export function thanhKeo({ ten, gia, min, max, buoc, chu, dat, khoa, nhan }) {
   const keo = el('input');
   Object.assign(keo, { type: 'range', min, max, step: buoc, value: gia });
   keo.dataset.khoa = khoa;
@@ -165,7 +165,7 @@ export function thanhKeo({ ten, gia, min, max, buoc, chu, dat, khoa }) {
   const doi = () => { so.textContent = chu(Number(keo.value)); dat(Number(keo.value)); };
   keo.addEventListener('input', doi);
   keo.doiSo = (n) => { keo.value = Number(keo.value) + n * buoc; doi(); };
-  return el('div', 'ui-muc-cd', [el('span', null, ten), el('span', 'gia', [keo, so])]);
+  return el('div', 'ui-muc-cd', [nhan ?? el('span', null, ten), el('span', 'gia', [keo, so])]);
 }
 
 /** Một gợi ý phím ở thanh đáy K4. Có lam thì bấm chuột được, phim là một chữ cái thì gõ phím cũng bấm. */
@@ -271,6 +271,32 @@ export function baoDong(chu, muc, song = 3000) {
   const e = el('div', `ui-bao${muc ? ` ${muc}` : ''}`, [DAU(muc), chu]);
   e.setAttribute('role', 'status');
   if (song) setTimeout(() => e.remove(), song);
+  return e;
+}
+
+// Icon nét của màn Cài đặt (mau-cai-dat-v2), ăn màu chữ.
+const ICON = {
+  banhRang: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+  manHinh: 'M3 5h18v11H3zM8 20h8M12 16v4',
+  banPhim: 'M2 6h20v12H2zM6 10h1M10 10h1M14 10h1M18 10h1M7 14h10',
+  hop: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
+  nguoi: 'M12 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM4 8l8 2 8-2M12 10v5l-4 6M12 15l4 6',
+  set: 'M13 2L5 14h6l-1 8 9-13h-6z',
+  toanManHinh: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  matTroi: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
+  bui: 'M3 8q4-4 9 0t9 0M3 13q4-4 9 0t9 0M6 19h1M12 19h1M18 19h1',
+  den: 'M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4-5.6-3.3-5.6 3.3 1.4-6.4L3 9.6 9.4 9z',
+  chu: 'M2 19L8 5l6 14M4 15h8M14 19l4-9 4 9M15.5 16h5',
+  dongHo: 'M3 17a9 9 0 1 1 18 0M12 17l5-6',
+  tay: 'M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v6a7 7 0 0 1-13 3l-3-5a2 2 0 0 1 4-1z',
+  goiY: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-3 13v1h6v-1a7 7 0 0 0-3-13z',
+  troi: 'M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8',
+  chop: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM3 3l18 18',
+};
+export function hinhNet(ten) {
+  const e = el('i', 'ui-net');
+  e.setAttribute('aria-hidden', 'true');
+  if (ICON[ten]) e.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[ten]}"/></svg>`;
   return e;
 }
 

@@ -4,6 +4,7 @@ import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { createRng } from '../core/rng.mjs';
 import { hexToRgb, mix } from './mau.mjs';
 import { NIGHT_DEFAULT, nightFill } from './dem.mjs';
+import { mucBui } from '../data/cai-dat.mjs';
 
 const O = 1024; // px, cạnh ô ảnh lặp
 const SO = ['StarPercent', 'NebulaPercent', 'DustBackPercent', 'DustMidPercent', 'DustFrontPercent', 'VignettePercent', 'NightFactor', 'FogL2Percent', 'FogL3Percent', 'FogL4Percent', 'SceneryDarkPercent'];
@@ -116,6 +117,10 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
       nay = null;
       if (map?.scene !== 'wake' || !map.spawn || !ctx.c1?.SpaceMood?.length) return false;
       nay = kho(map, cam.x, cam.z);
+      const b = mucBui();
+      nay.DustBackPercent *= b;
+      nay.DustMidPercent *= b;
+      nay.DustFrontPercent = Math.min(8, nay.DustFrontPercent * b); // quá 8% thì che đòn
       const sac = ctx.c1.SpaceZoneTint ?? [];
       for (const k of ['SkyTop', 'SkyBottom']) nay[k] = phaVung(nay[k], vung(), sac, cam.x, cam.z);
       return true;
