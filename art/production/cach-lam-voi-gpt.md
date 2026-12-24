@@ -25,6 +25,15 @@ Lead 2026-12-25: **"Hãy để GPT tham gia vào sản xuất Art"**. Từ giờ
 
 Bốn ảnh ở `art/C/20-boi-canh/anh-map/` (GDM sinh 2026-12-25, prompt ở file `.txt` cùng tên) là mẫu mức chi tiết, cách gom cụm máy, đường nối, ánh sáng. Khi GPT vẽ lên bản khối thì đính kèm ảnh cùng loại nơi. Chỉ lấy không khí, vị trí theo bản khối. Ảnh trong trạm Cinder sai GDD hai chỗ: hai cửa ra ngoài, hai buồng ngủ có bóng người.
 
+## Hàng đợi bốn lượt (2026-12-25, thay mức hai lượt cùng lúc)
+
+Lead: "Đẩy nhanh việc sản xuất Art Map và UI hơn nữa". Mọi lượt GPT đi qua `art/tools/gpt-hang-doi/chay.sh <loạt.tsv>`, chạy nền. Mỗi dòng: ảnh đích, file prompt, các ảnh mẫu. Script tự giữ tối đa bốn lượt cùng lúc giữa mọi phiên, bỏ qua ảnh đã có, dừng khi hết tín dụng.
+
+- Soạn đề bài cả loạt trước, chạy một lần, xong cả loạt mới soi. Không ngồi chờ từng ảnh.
+- Không gọi `codex-img.sh` trực tiếp nữa.
+- Hết tín dụng: hàng đợi để lại file `C:/Users/Public/gpt-hang-doi/het-luot`. Lead nạp xong thì Art Lead xóa file đó.
+- Thứ tự: map trước, vũ khí khi còn chỗ trống.
+
 ## Phải giữ
 
 1. Chỉ đưa cho GPT hình của mình đã duyệt trong `art/C/16-concept-art-v2/`, bản khối của mình, hình đang dùng trong Demo. Không đưa ảnh tham chiếu bên ngoài, kể cả `file-craft/PhotoCraft/tham-chieu/`, khi Lead chưa nói là tranh của mình.

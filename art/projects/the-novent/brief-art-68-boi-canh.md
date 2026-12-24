@@ -100,3 +100,16 @@ Bảng đầy đủ ở `projects/game-moi/ban-giao/art/file-canh.md`. Thay dòn
 - Mỗi khung hình chỉ sáu chỗ gần giữa màn nhất được động, nên chọn chỗ nói lên công dụng của cụm. Chu kỳ từ 1 giây trở lên.
 - Món trong `canh/mon/` chỉ nhận hình tĩnh, món động đặt thẳng trong file vùng.
 - Trạm Ember nhìn từ ngoài: x từ -40 đến -6, y từ 14 đến 47, cao 3,2 u, cửa khí ở (0; 36).
+
+## Dây chuyền ba phiên (2026-12-25, Lead muốn nhanh hơn)
+
+| Phiên | Việc | Thứ tự |
+|---|---|---|
+| art-bai-vo | Vẽ ngoài không gian | Xong bến Ember, rồi Wrecker's Reach, South Hook, Cinder Bay, Long Channel, North Spur, East Point, The Great Hollow |
+| art-viet | Vẽ phòng | C1, C2, Trung tâm, Xưởng, C3, C5, C6, C7, các phòng Ember còn lại |
+| art-trang-bi | Tách lớp, dựng `.pcraft` cho hai phiên kia. Vũ khí khi rảnh | C1 trước |
+
+- Art Lead soi đạt thì tách lớp và chuyển Tech Lead luôn. Không chờ GDM.
+- Ngoài vách mọi phòng Cinder dùng chung một bộ vỏ, ống, giàn, lấy từ tranh C1.
+- Mỗi vùng ngoài không gian: hai đến ba tấm nền lớn và một cụm đinh, còn lại ghép từ kho món `canh/mon/`. Không làm khối xám, dùng file vùng làm hình dẫn.
+- Tiền cảnh không được là mảng đặc một màu, nhìn thành góc trống. Tranh đã kín hình thì khỏi thêm.
