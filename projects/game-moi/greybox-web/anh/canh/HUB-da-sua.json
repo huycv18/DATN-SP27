@@ -2,15 +2,15 @@
  "images": {
   "HUB-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/HUB-da-sua/74988899300e.webp",
+   "file": "canh/HUB-da-sua/8bd5daaa295c.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1495.21,
-    693
+    1494.21,
+    529
    ],
    "room": "HUB-da-sua",
    "lop": "sang",
@@ -18,14 +18,14 @@
   },
   "HUB-da-sua|sang|001|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/HUB-da-sua/6ebb2a9541ab.webp",
+   "file": "canh/HUB-da-sua/78731238689f.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1026.21,
+    1025.21,
     447
    ],
    "room": "HUB-da-sua",
@@ -34,14 +34,14 @@
   },
   "HUB-da-sua|sang|002|Đèn holo bãi vỡ": {
    "type": "room",
-   "file": "canh/HUB-da-sua/0ab8c7fe57bd.webp",
+   "file": "canh/HUB-da-sua/fb65f79aaacb.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    525.21,
+    524.21,
     240
    ],
    "room": "HUB-da-sua",
@@ -50,14 +50,14 @@
   },
   "HUB-da-sua|sang|003|Đèn bảng khóa cửa đông": {
    "type": "room",
-   "file": "canh/HUB-da-sua/159baf1f66c5.webp",
+   "file": "canh/HUB-da-sua/44c90b779fb1.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    126.21,
+    125.21,
     309
    ],
    "room": "HUB-da-sua",
@@ -66,14 +66,14 @@
   },
   "HUB-da-sua|sang|004|Đèn máy thở của trạm": {
    "type": "room",
-   "file": "canh/HUB-da-sua/97a5e2318f2e.webp",
+   "file": "canh/HUB-da-sua/5f22460eb5e8.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    784.21,
+    783.21,
     342
    ],
    "room": "HUB-da-sua",
@@ -82,14 +82,14 @@
   },
   "HUB-da-sua|sang|005|Đèn vách trạng thái": {
    "type": "room",
-   "file": "canh/HUB-da-sua/a122219c6148.webp",
+   "file": "canh/HUB-da-sua/e28b46aca964.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    524.21,
+    523.21,
     523
    ],
    "room": "HUB-da-sua",
@@ -98,7 +98,7 @@
   },
   "HUB-da-sua|sang|006|Đèn ống vòng trên cửa KH02": {
    "type": "room",
-   "file": "canh/HUB-da-sua/98ec9303313d.webp",
+   "file": "canh/HUB-da-sua/f8d0bcf239a3.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -114,14 +114,14 @@
   },
   "HUB-da-sua|sang|007|Đèn ống vòng trên cửa KH01": {
    "type": "room",
-   "file": "canh/HUB-da-sua/564a118e9dbd.webp",
+   "file": "canh/HUB-da-sua/3e2330f240c6.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1003.21,
+    1002.21,
     263
    ],
    "room": "HUB-da-sua",
@@ -130,14 +130,14 @@
   },
   "HUB-da-sua|sang|008|Đèn ghế 4": {
    "type": "room",
-   "file": "canh/HUB-da-sua/c76ef5d9264c.webp",
+   "file": "canh/HUB-da-sua/83abac1ab539.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    255.21,
+    254.21,
     43
    ],
    "room": "HUB-da-sua",
@@ -146,14 +146,14 @@
   },
   "HUB-da-sua|sang|009|Đèn bàn holo": {
    "type": "room",
-   "file": "canh/HUB-da-sua/119d966f98e6.webp",
+   "file": "canh/HUB-da-sua/10abdac015d5.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    550.21,
+    549.21,
     65
    ],
    "room": "HUB-da-sua",
@@ -162,14 +162,14 @@
   },
   "HUB-da-sua|sang|010|Đèn trạm drone": {
    "type": "room",
-   "file": "canh/HUB-da-sua/e203a6ca8e7f.webp",
+   "file": "canh/HUB-da-sua/6a55e96017b2.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    943.21,
+    942.21,
     -19
    ],
    "room": "HUB-da-sua",
@@ -178,14 +178,14 @@
   },
   "HUB-da-sua|sang|011|Đèn máy chủ": {
    "type": "room",
-   "file": "canh/HUB-da-sua/d568d2b040e0.webp",
+   "file": "canh/HUB-da-sua/de65f3aaf2f3.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    899.21,
+    898.21,
     -181
    ],
    "room": "HUB-da-sua",
@@ -194,14 +194,14 @@
   },
   "HUB-da-sua|sang|012|Đèn bàn điều phối": {
    "type": "room",
-   "file": "canh/HUB-da-sua/09fe76d91863.webp",
+   "file": "canh/HUB-da-sua/d4c9faadb70b.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    153.21,
+    152.21,
     -171
    ],
    "room": "HUB-da-sua",
@@ -210,14 +210,14 @@
   },
   "HUB-da-sua|sang|013|Đèn vách nam lối sang Cảng": {
    "type": "room",
-   "file": "canh/HUB-da-sua/66ceb6513fdc.webp",
+   "file": "canh/HUB-da-sua/2b3c8ad6dece.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -420.79,
+    -421.79,
     -93
    ],
    "room": "HUB-da-sua",
@@ -226,7 +226,7 @@
   },
   "HUB-da-sua|sang|014|Đèn vách tây": {
    "type": "room",
-   "file": "canh/HUB-da-sua/4e09e5424c4d.webp",
+   "file": "canh/HUB-da-sua/b89740128595.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -242,14 +242,14 @@
   },
   "HUB-da-sua|sang|015|Đèn vách thấp tây nam": {
    "type": "room",
-   "file": "canh/HUB-da-sua/e38dea1c8061.webp",
+   "file": "canh/HUB-da-sua/2ee2b9c207b9.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    988.21,
+    987.21,
     -166
    ],
    "room": "HUB-da-sua",
@@ -258,15 +258,15 @@
   },
   "HUB-da-sua|sang|016|Đèn trụ cửa Liên lạc": {
    "type": "room",
-   "file": "canh/HUB-da-sua/38b44bd740d6.webp",
+   "file": "canh/HUB-da-sua/87f58001c6b2.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    95.21,
-    -383
+    94.21,
+    -382
    ],
    "room": "HUB-da-sua",
    "lop": "sang",
@@ -274,14 +274,14 @@
   },
   "HUB-da-sua|sang|017|Đèn trụ cửa Khoang neo": {
    "type": "room",
-   "file": "canh/HUB-da-sua/1f2f2179178f.webp",
+   "file": "canh/HUB-da-sua/013f29ff663f.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    835.21,
+    834.21,
     -344
    ],
    "room": "HUB-da-sua",
@@ -290,7 +290,7 @@
   },
   "HUB-da-sua|sang|018|Đèn vách nam": {
    "type": "room",
-   "file": "canh/HUB-da-sua/85753045514e.webp",
+   "file": "canh/HUB-da-sua/69b54132e2ff.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -306,14 +306,14 @@
   },
   "HUB-da-sua|L1|019|Vách nam [4,6x0,4 cao 0,9]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/07da6b6ecd64.webp",
+   "file": "canh/HUB-da-sua/fb72fabb0299.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    727.21,
+    726.21,
     -378
    ],
    "room": "HUB-da-sua",
@@ -321,34 +321,34 @@
    "mon": 20,
    "foot": [
     [
-     -9.37,
-     -0.24
+     -9.36,
+     -0.25
     ],
     [
-     -4.77,
-     -0.24
+     -4.76,
+     -0.25
     ],
     [
-     -4.77,
-     0.16
+     -4.76,
+     0.15
     ],
     [
-     -9.37,
-     0.16
+     -9.36,
+     0.15
     ]
    ],
    "h": 0.9
   },
   "HUB-da-sua|L1|020|Trụ cửa Khoang neo [0,4x0,4 cao 1,4]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/a1403356591f.webp",
+   "file": "canh/HUB-da-sua/2649262a2e22.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    882.21,
+    881.21,
     -268
    ],
    "room": "HUB-da-sua",
@@ -357,33 +357,33 @@
    "foot": [
     [
      -9.48,
-     1.67
+     1.66
     ],
     [
      -9.08,
-     1.67
+     1.66
     ],
     [
      -9.08,
-     2.07
+     2.06
     ],
     [
      -9.48,
-     2.07
+     2.06
     ]
    ],
    "h": 1.4
   },
   "HUB-da-sua|L1|021|Trụ cửa Liên lạc [0,4x0,4 cao 1,4]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/00cdfe5a17b8.webp",
+   "file": "canh/HUB-da-sua/d1465c0fdfad.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    93.21,
+    92.21,
     -310
    ],
    "room": "HUB-da-sua",
@@ -391,19 +391,19 @@
    "mon": 22,
    "foot": [
     [
-     -4.44,
+     -4.43,
      -3.62
     ],
     [
-     -4.04,
+     -4.03,
      -3.62
     ],
     [
-     -4.04,
+     -4.03,
      -3.22
     ],
     [
-     -4.44,
+     -4.43,
      -3.22
     ]
    ],
@@ -411,14 +411,14 @@
   },
   "HUB-da-sua|L1|022|Trụ cửa phía đông [0,5x0,4 cao 1,1]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/1c0f36dcb310.webp",
+   "file": "canh/HUB-da-sua/d379129d7689.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -96.79,
+    -97.79,
     -167
    ],
    "room": "HUB-da-sua",
@@ -426,19 +426,19 @@
    "mon": 23,
    "foot": [
     [
-     -1.75,
+     -1.74,
      -3.42
     ],
     [
-     -1.25,
+     -1.24,
      -3.42
     ],
     [
-     -1.25,
+     -1.24,
      -3.02
     ],
     [
-     -1.75,
+     -1.74,
      -3.02
     ]
    ],
@@ -446,7 +446,7 @@
   },
   "HUB-da-sua|L1|023|Vách thấp tây nam [0,3x1,9 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/3a98608c8979.webp",
+   "file": "canh/HUB-da-sua/46fb62ebb8bd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -481,14 +481,14 @@
   },
   "HUB-da-sua|L1|024|Vách tây [0,3x1,9 cao 1,6]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/975bfcd2b285.webp",
+   "file": "canh/HUB-da-sua/c3373e9baa01.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1006.21,
+    1005.21,
     113
    ],
    "room": "HUB-da-sua",
@@ -496,27 +496,27 @@
    "mon": 25,
    "foot": [
     [
-     -7.23,
-     4.05
+     -7.22,
+     4.04
     ],
     [
-     -6.93,
-     4.05
+     -6.92,
+     4.04
     ],
     [
-     -6.93,
-     5.95
+     -6.92,
+     5.94
     ],
     [
-     -7.23,
-     5.95
+     -7.22,
+     5.94
     ]
    ],
    "h": 1.6
   },
   "HUB-da-sua|L1|025|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/5a24b84caa4a.webp",
+   "file": "canh/HUB-da-sua/8bf7307a39f8.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -551,14 +551,14 @@
   },
   "HUB-da-sua|L1|026|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/e94012e1ea81.webp",
+   "file": "canh/HUB-da-sua/203433074472.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -141.79,
+    -142.79,
     155
    ],
    "room": "HUB-da-sua",
@@ -566,19 +566,19 @@
    "mon": 27,
    "foot": [
     [
-     0.96,
+     0.97,
      -1.3
     ],
     [
-     1.36,
+     1.37,
      -1.3
     ],
     [
-     1.36,
+     1.37,
      -0.9
     ],
     [
-     0.96,
+     0.97,
      -0.9
     ]
    ],
@@ -586,7 +586,7 @@
   },
   "HUB-da-sua|L1|027|Bàn điều phối [2,6x0,75 cao 0,9]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/7b74dde298e1.webp",
+   "file": "canh/HUB-da-sua/add897141070.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -621,14 +621,14 @@
   },
   "HUB-da-sua|L1|028|Máy chủ [0,95x2,2 cao 1]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/83b17e272ac3.webp",
+   "file": "canh/HUB-da-sua/a03457efb3d0.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    920.21,
+    919.21,
     -134
    ],
    "room": "HUB-da-sua",
@@ -637,33 +637,33 @@
    "foot": [
     [
      -8.31,
-     1.54
+     1.53
     ],
     [
      -7.36,
-     1.54
+     1.53
     ],
     [
      -7.36,
-     3.74
+     3.73
     ],
     [
      -8.31,
-     3.74
+     3.73
     ]
    ],
    "h": 1
   },
   "HUB-da-sua|L1|029|Trạm drone [1x1,3 cao 1,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/4767cc07970e.webp",
+   "file": "canh/HUB-da-sua/8eab46ee3515.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    964.21,
+    963.21,
     6
    ],
    "room": "HUB-da-sua",
@@ -691,14 +691,14 @@
   },
   "HUB-da-sua|L1|030|Ghế 1 [0,36x0,36 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/1e7a1ca34cbd.webp",
+   "file": "canh/HUB-da-sua/3e85ec74879b.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    613.21,
+    612.21,
     -69
    ],
    "room": "HUB-da-sua",
@@ -706,19 +706,19 @@
    "mon": 31,
    "foot": [
     [
-     -5.2,
+     -5.19,
      2.47
     ],
     [
-     -4.84,
+     -4.83,
      2.47
     ],
     [
-     -4.84,
+     -4.83,
      2.83
     ],
     [
-     -5.2,
+     -5.19,
      2.83
     ]
    ],
@@ -726,7 +726,7 @@
   },
   "HUB-da-sua|L1|031|Ghế 2 [0,36x0,36 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/595da4368e0d.webp",
+   "file": "canh/HUB-da-sua/545910d8f002.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -761,14 +761,14 @@
   },
   "HUB-da-sua|L1|032|Bàn holo [2,1x1,35 cao 0,55]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/d9e5177fee10.webp",
+   "file": "canh/HUB-da-sua/c60ccfc45bcb.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    566.21,
+    565.21,
     242
    ],
    "room": "HUB-da-sua",
@@ -776,34 +776,34 @@
    "mon": 33,
    "foot": [
     [
-     -4.45,
-     1.62
+     -4.44,
+     1.61
     ],
     [
-     -2.35,
-     1.62
+     -2.34,
+     1.61
     ],
     [
-     -2.35,
-     2.97
+     -2.34,
+     2.96
     ],
     [
-     -4.45,
-     2.97
+     -4.44,
+     2.96
     ]
    ],
    "h": 0.55
   },
   "HUB-da-sua|L1|033|Ghế 3 [0,36x0,36 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/d1d43539c979.webp",
+   "file": "canh/HUB-da-sua/3a37d18819d4.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    586.21,
+    585.21,
     36
    ],
    "room": "HUB-da-sua",
@@ -811,34 +811,34 @@
    "mon": 34,
    "foot": [
     [
-     -4.03,
-     3.29
+     -4.02,
+     3.28
     ],
     [
-     -3.67,
-     3.29
+     -3.66,
+     3.28
     ],
     [
-     -3.67,
-     3.65
+     -3.66,
+     3.64
     ],
     [
-     -4.03,
-     3.65
+     -4.02,
+     3.64
     ]
    ],
    "h": 0.5
   },
   "HUB-da-sua|L1|034|Ghế 4 [0,36x0,36 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/19081de1cc32.webp",
+   "file": "canh/HUB-da-sua/dd6af022356c.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    303.21,
+    302.21,
     60
    ],
    "room": "HUB-da-sua",
@@ -847,26 +847,26 @@
    "foot": [
     [
      -1.95,
-     1.66
+     1.65
     ],
     [
      -1.59,
-     1.66
+     1.65
     ],
     [
      -1.59,
-     2.02
+     2.01
     ],
     [
      -1.95,
-     2.02
+     2.01
     ]
    ],
    "h": 0.5
   },
   "HUB-da-sua|L1|035|Ống vòng trên cửa KH01 [2,1x0,3 cao 2,3]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/9b62f7069c99.webp",
+   "file": "canh/HUB-da-sua/e63b3c957fe5.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -901,14 +901,14 @@
   },
   "HUB-da-sua|L1|036|Ống vòng trên cửa KH05 [2x0,3 cao 2,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/ca023b19b4fe.webp",
+   "file": "canh/HUB-da-sua/cdfab10a52ec.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    695.21,
+    694.21,
     524
    ],
    "room": "HUB-da-sua",
@@ -916,34 +916,34 @@
    "mon": 37,
    "foot": [
     [
-     -1.33,
-     7.48
+     -1.32,
+     7.47
     ],
     [
-     0.67,
-     7.48
+     0.68,
+     7.47
     ],
     [
-     0.67,
-     7.78
+     0.68,
+     7.77
     ],
     [
-     -1.33,
-     7.78
+     -1.32,
+     7.77
     ]
    ],
    "h": 2.5
   },
   "HUB-da-sua|L1|037|Ống vòng trên cửa KH02 [0,3x2 cao 2,5]": {
    "type": "room",
-   "file": "canh/HUB-da-sua/e554c35ca74b.webp",
+   "file": "canh/HUB-da-sua/eacba0ecc656.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    229.21,
+    228.21,
     524
    ],
    "room": "HUB-da-sua",
@@ -951,19 +951,19 @@
    "mon": 38,
    "foot": [
     [
-     2.57,
+     2.58,
      3.57
     ],
     [
-     2.87,
+     2.88,
      3.57
     ],
     [
-     2.87,
+     2.88,
      5.57
     ],
     [
-     2.57,
+     2.58,
      5.57
     ]
    ],
@@ -971,14 +971,14 @@
   },
   "HUB-da-sua|san|038|Vách trạng thái": {
    "type": "room",
-   "file": "canh/HUB-da-sua/71e80091d0fc.webp",
+   "file": "canh/HUB-da-sua/973441cfca1c.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    532.21,
+    531.21,
     536
    ],
    "room": "HUB-da-sua",
@@ -987,14 +987,14 @@
   },
   "HUB-da-sua|san|039|Máy thở của trạm": {
    "type": "room",
-   "file": "canh/HUB-da-sua/7b72dd19cb67.webp",
+   "file": "canh/HUB-da-sua/1f20c435ced3.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    823.21,
+    822.21,
     358
    ],
    "room": "HUB-da-sua",
@@ -1003,14 +1003,14 @@
   },
   "HUB-da-sua|san|040|Bảng khóa cửa đông": {
    "type": "room",
-   "file": "canh/HUB-da-sua/951c312437fe.webp",
+   "file": "canh/HUB-da-sua/2bba6801375d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    130.21,
+    129.21,
     345
    ],
    "room": "HUB-da-sua",
@@ -1019,14 +1019,14 @@
   },
   "HUB-da-sua|san|041|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-da-sua/262eafa01cce.webp",
+   "file": "canh/HUB-da-sua/531f58f90406.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1134.21,
+    1133.21,
     540
    ],
    "room": "HUB-da-sua",
@@ -1035,14 +1035,14 @@
   },
   "HUB-da-sua|ngoai|042|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-da-sua/b54446717e26.webp",
+   "file": "canh/HUB-da-sua/343249f323bc.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2100.21,
+    2464.21,
     971
    ],
    "room": "HUB-da-sua",
