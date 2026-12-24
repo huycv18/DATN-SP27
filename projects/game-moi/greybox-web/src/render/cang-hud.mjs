@@ -120,7 +120,7 @@ export function moHinhVat(ctx) {
   } : null;
   const thai = coBaoTri ? {
     ti: t.waste / sucChua, vach: so(ctx, 'Waste', 'WarningThreshold'), so: `${Math.round(t.waste)}/${sucChua}`,
-    chu: thaiDay ? 'Máy kẹt, cần nén' : t.waste >= sucChua * so(ctx, 'Waste', 'WarningThreshold') ? 'Gần đầy' : null, nguy: thaiDay,
+    chu: thaiDay ? 'Khay đầy' : t.waste >= sucChua * so(ctx, 'Waste', 'WarningThreshold') ? 'Gần đầy' : null, nguy: thaiDay,
   } : null;
 
   // Bấm E: lời nhắc trên đầu người (HCH-11). Giữ E: thẻ cạnh thiết bị (UI-46).
