@@ -85,3 +85,13 @@ Không đưa hình game khác vào máy sinh ảnh, không ghi tên game trong p
 - GPT vẽ mỗi lượt một bộ bảy món, tối đa 3 lượt mỗi bộ. Dáng nào thấy yếu thì thay bằng ý khác, ghi một câu lý do.
 - Kiểm: hình tô đen 40 px, hỏi "món này để làm gì". Sai món nào sửa món đó.
 - Lead chọn dáng từng món xong mới vẽ bậc 2 và tách lớp.
+
+## Vòng dáng thứ hai: đồ hai tay (Lead 2026-12-25)
+
+Mục này thay bảng dáng ở mục trên. Style, màu, cách kiểm giữ nguyên. Dáng từng món và lý do: `art/C/20-vu-khi/nghien-cuu-dang.md`, theo đúng bảng cuối file đó.
+
+- Tờ gửi: `art/C/20-vu-khi/hai-tay-v1.png`, 1920 x 1080. Bảy món cùng tỉ lệ, Salvage, Tether, Thermal mỗi món hai dáng, tổng mười dáng. Drill và Bộ kích nguồn lấy hình đã có.
+- Mỗi dáng có hình màu, bóng đen 40 px, Việt cầm hai tay ở cỡ trong game. Không cho GPT vẽ lại Việt: đặt món chắn trước thân, tay trước vẽ sửa từ hình đã duyệt. Chưa sửa đẹp được thì đánh dấu chỗ nắm trên hình món và ghi rõ.
+- Plasma Rifle theo ý Lead là giống súng bắn tỉa, nên luật "không cảm giác súng quân sự" chỉ còn nghĩa: vẫn bo tròn, sáng, không màu rằn ri, không chép mẫu súng thật.
+- Lượt bị bộ lọc chặn thì không gửi lại, dựng tay từ khối và mẫu style.
+- Lượt GPT nhường bối cảnh.
