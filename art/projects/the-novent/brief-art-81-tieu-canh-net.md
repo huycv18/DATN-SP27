@@ -172,3 +172,17 @@ Lời người dùng: "t áng áng tỉ lệ thì t kéo ra tầm t muốn, h m 
 - Sáu cảnh đặt đúng cỡ và vị trí như khung 6548 x 4928 của họ, không dùng thước u chung giữa các cảnh.
 - Vá khe trắng giữa chân đá và sàn cảnh 1.
 - Ra `psd/sau-canh-theo-keo.psd`, `sau-canh-theo-keo.png`, sáu PNG `<cảnh>-theo-keo.png`. Không ghi đè file cũ.
+
+# Phần 6 - Sửa nền cảnh 1 của Niamh, 2026-12-25
+
+Lời người dùng, chỉ vào `sau-canh-ti-le.png`: "nền của niamh hình như đang k khớp lắm chỉnh lại dc k".
+Lỗi quản lý soi thấy: mất gần hết sàn, hai đống đá rời nhau, chân đá trái và phải lơ lửng, sàn chỉ còn dải tím mỏng kéo giãn, bóng đổ tràn khỏi sàn. Bộ `theo-keo` cùng lỗi, thêm mảng vá phẳng có góc gãy.
+
+- Bỏ dải sàn kéo giãn và lớp `Vá sàn`. Lấy lại mặt sàn đá trọn vẹn của hình gốc `1-cong-vom-hanh-tinh.png` (nhóm sàn trong `psd/1-cong-vom-hanh-tinh.psd`): mặt đá sáng ấm có vết nứt, vành trước có bề dày, nền tím nhạt nối hai đống đá.
+- Cả hai đống đá, bụi cây và Niamh đứng trọn trên một sàn liền. Đường chân đá phải và trái theo đúng phối cảnh sàn như hình gốc. Hai đống đá được dời lại gần cho cân, không đổi hình đá.
+- Chân Niamh nằm giữa mặt đá sáng, không chạm mép. Bóng đổ dẹt, tím nhạt, nằm trọn trong sàn, tâm dưới hai giày.
+- Mép sau của sàn kết thúc bằng nét gọn, không để vệt sương hay mảnh cổng vòm, hành tinh, tháp. Người dùng đã bỏ các thứ đó, không đưa lại.
+- Cỡ Niamh giữ như từng bộ. Người, mặt, tóc giữ nguyên điểm ảnh.
+- Ưu tiên code từ hình gốc. Chỗ sàn từng bị vật che mà trống thì được một lượt sinh để vẽ bù.
+- Ra, tên mới, không ghi đè: `1-cong-vom-hanh-tinh-ti-le-v2.png`, `1-cong-vom-hanh-tinh-theo-keo-v2.png`, `sau-canh-ti-le-v2.png` (xếp như tờ hiện tại: bốn cảnh hàng trên, hai cảnh hàng dưới, cùng thước), `sau-canh-theo-keo-v2.png`, hai PSD `-v2`.
+- Làm luôn trong lượt này: cảnh 4 dùng lại `nguoi/chinh/than-mat-moi-viet.png` bản mới, đã sạch vệt trắng quanh búi tóc.
