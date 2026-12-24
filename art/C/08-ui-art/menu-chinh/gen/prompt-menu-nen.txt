@@ -1,0 +1,18 @@
+Wide 16:9 game main-menu background, strict side view, front wall cut away: the cryo sleep bay of a damaged space station. No text, no letters, no logo, no UI.
+
+Composition: a horizontal band of room interior fills the middle 40 percent of the height, running edge to edge. Above and below it, layered hull plating, pipes and frames that fade into near black.
+Left to right inside the band:
+- left third: deep shadow, almost no detail (menu text goes here)
+- at about 52 percent of the width: one upright, slightly tilted cryo pod glowing teal, frosted glass, a soft silhouette of a sleeping person inside. This is the brightest point of the image.
+- at about 68 percent: a hanging monitor glowing light blue with a simple breathing waveform, no readable characters
+- a low machine console under it
+- two switched-off pods with closed metal lids, no lights
+- at the right edge: a round porthole showing drifting spaceship wreckage
+
+Style: match the reference images. Thin deep indigo-purple outlines, flat colour shapes, hard-edged shadows, small orange accents, cream white pod shells. Darker than the reference: light only around the glowing pod and the monitor, the edges sink into night blue #0C1030. Teal light only on the occupied pod.
+
+Fix these faults of the layout reference (use it for placement only, not for its drawing):
+- the hull above and below must read as large riveted metal plates, pipes, cable trays and ribs of varied size, never as a brick wall
+- all pods are drawn in the same strict side view as the room and stand on the floor, not in a three-quarter view
+- the sleeping person is a clear, simple dark silhouette with head, shoulders and folded arms, not a blurry blob
+- the porthole is fully visible and nothing overlaps it
