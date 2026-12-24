@@ -10,3 +10,9 @@ Left to right inside the band:
 - at the right edge: a round porthole showing drifting spaceship wreckage
 
 Style: match the reference images. Thin deep indigo-purple outlines, flat colour shapes, hard-edged shadows, small orange accents, cream white pod shells. Darker than the reference: light only around the glowing pod and the monitor, the edges sink into night blue #0C1030. Teal light only on the occupied pod.
+
+Fix these faults of the layout reference (use it for placement only, not for its drawing):
+- the hull above and below must read as large riveted metal plates, pipes, cable trays and ribs of varied size, never as a brick wall
+- all pods are drawn in the same strict side view as the room and stand on the floor, not in a three-quarter view
+- the sleeping person is a clear, simple dark silhouette with head, shoulders and folded arms, not a blurry blob
+- the porthole is fully visible and nothing overlaps it
