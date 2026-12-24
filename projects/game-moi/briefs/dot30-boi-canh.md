@@ -53,6 +53,30 @@ Tên và chú thích lấy ở `map.md` 3.11. gd-world viết đủ tám vùng, 
 
 Phòng trong Station Ember: trạng thái hỏng và đã sửa phải khác nhau bằng đồ. Sửa xong thì phòng có người ở hơn, ấm hơn, có đồ của Việt, Niamh, sau đó của Ingrid và Linh. Trung tâm là phòng khách chung: bàn, ghế, chậu cây, dây treo, thùng.
 
+## Nhìn vào phòng là biết phòng để làm gì
+
+Lead 2026-12-25: "Bố cảnh là khi đi vào căn phòng là biết được chức năng căn phòng đó là gì". Đây là tiêu chí số một của mọi phòng, đứng trên phần kể chuyện.
+
+Mỗi phòng có **một vật chính** to nhất, đặt ở chỗ thấy ngay từ cửa, sáng nhất phòng. Quanh nó là **đồ nghề đi kèm** của đúng việc đó. Đồ không liên quan tới việc của phòng thì bỏ.
+
+| Phòng Ember | Vật chính | Đồ đi kèm |
+|---|---|---|
+| Trung tâm | Bàn chung lớn, bản đồ bãi vỡ trải trên mặt | Ghế, đèn treo, bảng phân ca, vạch sàn màu dẫn tới từng phòng |
+| KH01 Ngủ đông và hồi sức | Hàng buồng ngủ đông mở nắp | Giường, giá truyền, màn hình nhịp tim, chăn, tủ thuốc |
+| KH02 Cửa khí | Cửa khí tròn có đèn báo | Giá treo hai bộ đồ ngoài, mũ, bình Oxy đang nạp, sọc cảnh báo trên sàn |
+| KH03 Kho | Giá kệ cao đầy thùng | Xe đẩy, nhãn dán, cân, thùng chồng ở góc |
+| KH04 Khoang neo | Tời lớn quấn cáp | Móc neo, cần gạt, dầu mỡ, ô kính nhìn ra dây neo |
+| KH05 Xưởng | Bàn chế tạo có cánh tay máy | Tường treo dụng cụ, ê tô, máy hàn, mạt sắt, bản vẽ |
+| KH06 Khoang liên lạc | Bàn điều khiển nhiều màn hình, sóng tín hiệu | Tai nghe, ghế xoay, cáp ăng ten, kệ hàng của Shop |
+| KH07 Cảng | Quầy bán và Fabricator, ba cửa dock | Băng thùng, đèn hiệu dock, bảng giá, khay hàng |
+| KH13 Động cơ chính | Động cơ đẩy lớn | Ống to, van, đồng hồ áp, vết cháy |
+
+Phòng Cinder đã hỏng nhưng vẫn phải đọc ra việc cũ: C1 là cửa khí (cửa tròn, giá đồ ngoài), C3 và C5 là phòng ngủ đông (hàng buồng), C6 là khoang máy (lõi, ống, tua bin), C7 là khoang lái (bàn lái, ghế, cửa kính rộng). C2 là hành lang: biển chỉ hướng tới các phòng.
+
+Lúc còn hỏng, vật chính vẫn đứng đó nhưng tối và gãy. Sửa xong thì nó sáng lên.
+
+Vùng ngoài không gian cũng theo cách này: nhìn là biết chỗ này để làm gì, bãi quặng, bãi hòm, chỗ săn hay lối về.
+
 ## Luật để cảnh giàu mà vẫn chơi được
 
 1. **Ba tầng trong mỗi khung hình:** một hình lớn làm nền, vài vật vừa tạo dáng, nhiều chi tiết nhỏ. Dồn thành cụm có chỗ nghỉ mắt, không rải đều.
@@ -115,7 +139,7 @@ Art vẽ món cho 30.1 và gd-world viết kịch bản ngay, dùng bảng ở t
 
 1. Chụp 30 khung ở chỗ ngẫu nhiên trên map: khung nào cũng có ít nhất một hình lớn, ba vật vừa, tám chi tiết nhỏ. Lòng The Great Hollow được miễn vật vừa.
 2. Che tên vùng, người chưa làm map nhìn ảnh ghép đúng ít nhất 6 trên 8 vùng.
-3. Mỗi phòng có ít nhất ba vật kể được chuyện của phòng đó, không vách nào dài quá 4 u mà trơn.
+3. Che tên phòng, người chưa làm map nhìn ảnh 3 giây nói đúng việc của ít nhất 8 trên 9 phòng Ember, và 5 trên 6 phòng Cinder không tính C4. Không vách nào dài quá 4 u mà trơn.
 4. Bài thử 480 px chuyển xám ở luật 4 đạt trên mọi khung mẫu.
 5. Thêm, dời, xóa một món bối cảnh chỉ bằng PhotoCraft, không sửa dòng code nào. Lưu xong dưới 10 giây thấy trong Demo.
 6. Seed 267 và bot 10 thế giới chạy như cũ. Khung hình không tụt quá 10% so với bản trước, đo cùng máy.
