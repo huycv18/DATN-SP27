@@ -108,6 +108,22 @@ Gốc dáng và màu là ảnh tách nền trong `driftlife/chinh/v2/`. Nội du
 - Sửa kèm: vòng và tia phóng điện thêm lõi trắng, mép tối để không chìm trên ống tím. Sting Krill lúc báo đòn thêm dấu hướng lao và viền sáng để thấy được ở 50 px.
 - Vòng tê liệt tím nhạt nay gần màu phóng điện. Phân biệt bằng nét: tê liệt là vòng mảnh cạn dần, phóng điện là vùng đặc có tia. Đặt hai thứ cạnh nhau ở cỡ thật, còn lẫn thì báo điều hành.
 
+## Phần D, bước 2, bản 2: chết không vỡ vụn, yếu dần thì chậm dần
+
+Người dùng 2026-12-24: "tất cả chết không phải bị vỡ vụn ra. con nào khi càng yếu [...] sẽ di chuyển chậm và chuyển động chậm hơn". Mục này thắng bước 2 ở trên khi khác nhau.
+
+| Loài | Tê liệt | Bị bắt | Chết, thân còn nguyên |
+|---|---|---|---|
+| Driftmoth | Giữ | Giữ | Hai cánh gấp đôi lại, nằm bẹp trên mặt xác tàu |
+| Skitter Ray | Co cong người về phía dưới | Cuộn tròn | Gần giống dáng bình thường nhưng đã chết: cánh rũ, đuôi thõng, mắt tắt |
+| Sting Krill | Giữ | Giữ | Thân hơi cong, càng và chân ôm nhẹ vào bụng, râu rũ, yếu ớt, không còn sức sống |
+| Arc Eel | Giữ | Giữ | Người dùng chưa tả. Điều hành đề xuất: thân buông lỏng, mào cụp, mắt tắt |
+
+- Chết: không mảnh rời, không mép răng cưa. Màu nhạt và xỉn đi, vẫn nhận ra loài. Tô đen phải khác tê liệt: chết thì mềm và rũ, tê liệt thì gồng cứng.
+- Ngoài không gian không có mặt đất. Dáng chết vẽ nằm trên mặt xác tàu, ở chỗ trống thì trôi với đúng dáng đó.
+- Mức thương tích: càng yếu thân càng rũ, màu càng xỉn, nhịp chuyển động càng chậm. Vết nứt chỉ còn vài vết mảnh, không phủ kín thân, để không gợi là sắp vỡ.
+- Nhịp chuyển động đề xuất, chưa thử: lành 100%, rạn 80%, nặng 55%. Đây là nhịp animation. Tốc độ bơi thật (u/s) là số cân bằng của GDD, chờ Huy quyết.
+
 ## Luật chung
 
 - Style: `../15-style-citizen-sleeper/style-chung.md` và bốn hình chuẩn ở `../05-nhan-vat/style-citizen-sleeper/`. Cách làm: mục "Cách làm" ở `ke-hoach.md`.
