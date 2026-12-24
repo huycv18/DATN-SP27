@@ -103,6 +103,7 @@ Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model:
 - Đầu trong mũ cắt từ chính tranh đồ ngoài, không mượn đồ trạm nữa.
 - Điểm của ống, quai, đèn trong `RIENG` (`dung.mjs`) ghi bằng px của tranh, code tự đổi ra đơn vị model.
 - Đèn sau lưng luôn quay mặt sáng về phía người xem, vì tranh vẽ mặt đèn ở cả ba góc.
+- Mép trên của kính mở quá đỉnh mũ (`moMu` ở `khoi.mjs`), đầu Niamh ngửa 18 độ trong mũ (`ngua` ở `dung.mjs`), để camera chúc 45 độ thấy trọn mặt.
 - Đáy vòi xả, đơn vị model, trong khớp `lung`: Việt (0, -0,108, 0,035), Niamh (0,001, -0,025, 0,078). Lấy từ hàng cuối của bộ phận `voi` trong `so-do.mjs`.
 
 Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.

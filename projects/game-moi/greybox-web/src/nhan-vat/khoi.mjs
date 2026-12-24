@@ -177,7 +177,8 @@ export function taoDoNghe(T) {
   };
 
   // Miệng mũ khoét sâu về hai bên, nhìn nghiêng thành đường cong như trong tranh: trên đỉnh mở hơn dưới cằm. ho là góc mở trung bình của hai chỗ đó.
-  const moMu = (ho, a) => ho + 0.775 * Math.cos(a) ** 2 + 0.325 * Math.sin(a);
+  // Nửa trên mở thêm tới 22 độ (0,38), mép kính vòng qua đỉnh mũ: camera game chúc 45 độ mới thấy trọn mặt.
+  const moMu = (ho, a) => ho + 0.775 * Math.cos(a) ** 2 + 0.325 * Math.sin(a) + 0.38 * Math.max(0, Math.sin(a)) ** 2;
   // sau: mũ dài theo chiều trước sau hơn chiều ngang bao nhiêu lần.
   const cauMu = (r, ho, trong, sau = 1) => {
     const g = new T.SphereGeometry(r, 40, 24, 0, Math.PI * 2, trong ? 0 : ho, trong ? ho : Math.PI - ho).rotateX(Math.PI / 2);

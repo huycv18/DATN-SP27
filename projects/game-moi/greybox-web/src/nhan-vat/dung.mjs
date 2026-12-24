@@ -33,6 +33,7 @@ const RIENG = {
     san: { tam: [184, 183, 932], co: [24, 2, 27] },
     canDay: { r: 6, diem: [[241, 186, 840], [241, 210, 840], [241, 236, 840]] },
     bui: [[160, 150, 921], [13, 14, 13], 'bui'],
+    ngua: 18, // độ, ngửa đầu trong mũ để tóc mái không che mặt ở góc camera game
   },
 };
 
@@ -92,7 +93,12 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
   const { khop, cho } = khungKhop(k, so.khop);
   const theoKhop = {};
   const them = (ten, ...m) => (theoKhop[ten] ??= []).push(...m);
-  for (const b of so.boPhan) them(b.khop, b.cau ? k.voCau(b) : b.dia ? k.diaGoi(b) : k.ongDo(b));
+  const tamDau = bo === 'ngoai' && r.ngua && so.boPhan.find((b) => b.cau).cau;
+  const ngua = (m) => { // nét vẽ đã gắn theo tư thế thẳng nên xoay sau không lem
+    if (tamDau) m.g.translate(0, -tamDau[1], -tamDau[2]).rotateX(-r.ngua * Math.PI / 180).translate(0, tamDau[1], tamDau[2]);
+    return m;
+  };
+  for (const b of so.boPhan) { const m = b.cau ? k.voCau(b) : b.dia ? k.diaGoi(b) : k.ongDo(b); them(b.khop, b.ten === 'dau' ? ngua(m) : m); }
 
   if (bo === 'ngoai') {
     const [gx, gy, gz, cao] = r.goc;
@@ -105,7 +111,7 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
     them('dau', k.cau(r.san.co.map((v) => v / cao), diem(r.san.tam), r.long)); // đáy lòng mũ, che miệng vòng cổ
     k.den(khop.lung, r.den.r / cao, diem(r.den.tam).map((v, i) => v - cho.lung[i]), r.den.vanh);
     const [buiTam, buiCo, buiMau] = r.bui; // búi tóc sau gáy, nằm trọn trong mũ
-    them('dau', k.cau(buiCo.map((v) => v / cao), diem(buiTam), buiMau));
+    them('dau', ngua(k.cau(buiCo.map((v) => v / cao), diem(buiTam), buiMau)));
     for (const s of [1, -1]) them('than', k.ong(r.ongTho.diem.map(diem).map((d) => [d[0] * s, d[1], d[2]]), r.ongTho.r / cao, r.ongTho.mau, r.ongTho.gan), quai(r.quai, s));
     if (so.khan) them('than', k.khanVai(so.khan, r.khan));
     them('than', quai(r.dayTui));
