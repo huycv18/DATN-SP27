@@ -173,7 +173,7 @@ Yêu cầu art thương nhân: tàu của mỗi chủng cần màu và hình kh�
 
 ### 2b.4 The Wardens: chế độ của Daskel (WD-P1, WD-P2, lính)
 
-Đơn vị chiến đấu (WD-01 đến WD-04) do gd-combat giữ, là lính Sennari mặc giáp của chế độ (không thêm chủng tộc, dùng rig Sennari, mặt che bằng mũ giáp). The Wardens là chế độ và quân của Daskel. File này giữ Daskel và Maro. Ngôn ngữ hình: sạch, nhẵn, đối xứng, kỷ luật, đối lập với thương nhân lấm lem và với mạng lưới cách mạng của Sevra (đồ chắp vá). Màu chung của chế độ: tím đêm `#3E3E60` và xanh tím `#7078A0`, nhấn lục acid `#7CFC3A` (đường sáng), viền và gấu trắng xương `#EDEBE0`. Huy hiệu: ba vạch đứng song song, vạch giữa dài hơn, màu lục acid. Không dùng hình thoi vì trùng ký hiệu slot của Niamh.
+Đơn vị chiến đấu (WD-01 đến WD-04) do gd-combat giữ, là lính Sennari mặc giáp của chế độ (không thêm chủng tộc, dùng rig Sennari, mặt che bằng mũ giáp). The Wardens là chế độ và quân của Daskel. File này giữ Daskel và Maro. Ngôn ngữ hình: sạch, nhẵn, đối xứng, kỷ luật, đối lập với thương nhân lấm lem và với mạng lưới cách mạng của Sevra (đồ chắp vá). Màu chung của chế độ: tím đêm `#3E3E60` và xanh tím `#7078A0`, nhấn lục acid `#7CFC3A` (đường sáng), viền và gấu trắng xương `#EDEBE0`. Tông tối dễ chìm vào trời đêm và mặt xác tàu, nên trước khi vẽ lính và boss phải thử ở cỡ 83 px mỗi u trên nền map thật. Huy hiệu: ba vạch đứng song song, vạch giữa dài hơn, màu lục acid. Không dùng hình thoi vì trùng ký hiệu slot của Niamh.
 
 | Mã | Tên | Vai | Chiều cao | Silhouette | Ngoại hình | Màu nhận diện | Biểu cảm cần có | Nhãn |
 |---|---|---|---|---|---|---|---|---|
@@ -214,7 +214,7 @@ Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid d
 | Chơi 1 người, ba buồng tắt | Tên trên buồng lấy từ ba preset chưa dùng, hiện ở cảnh mở |
 | Người vào sau trùng slot với nhân vật đã rời | Nhận lại đúng nhân vật cũ nếu cùng tài khoản, không thì preset trống đầu tiên khác theo thứ tự ở luật 11 |
 | Hai người chơi cùng chọn một màu | Không cho, màu gắn slot, slot gắn nhân vật |
-| Màu nhận diện trùng giữa NPC và Driftlife | Đề xuất gd-combat dùng gam lục lam phát quang và tím sẫm cho Driftlife, tránh cam, vàng chanh, hồng tím và cặp trắng xương lục acid. gd-combat chưa xác nhận, nếu không đổi thì chấp nhận và kiểm ở review art |
+| Màu nhận diện trùng giữa NPC và Driftlife | Đề xuất gd-combat dùng gam lục lam phát quang và tím sẫm cho Driftlife, tránh cam, vàng chanh, hồng tím và lục acid. gd-combat chưa xác nhận, nếu không đổi thì chấp nhận và kiểm ở review art |
 | Vỏ bộ đồ cấp cao đổi màu bộ đồ | Không đổi màu slot, chỉ thêm tấm giáp xám |
 | Maro lộ mặt ở N4 (C3.8) | Hiện biến thể lộ mặt khi chỉ huy toán bắt cóc. Ở cảng Maro chỉ xuất hiện trong dáng cải trang (gd-quan, TA08 hai lần cập bến) |
 | Người chơi đổi tên | Tên đổi được, hồ sơ không đổi (màu, silhouette, nghề không đổi theo tên) |
