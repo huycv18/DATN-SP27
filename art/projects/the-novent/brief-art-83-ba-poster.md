@@ -56,3 +56,27 @@ Lời người dùng, kèm hình logo: "nhớ làm poster trên kiểu logo này
 - Dùng nguyên logo: vàng `#FBB32A` chuyển cam `#F28C1E`, sờn dày dần xuống chân chữ. Không đổi màu, không tách cụm, không chèn khoảng cách giữa THE và NOVENT, không bẻ cong, không nghiêng.
 - Poster dựng theo chất của logo: vàng cam cháy trên xanh đêm `#161E5A`, chất kim loại sờn, góc vát. Logo phải nằm trên nền đủ tối để nổi.
 - Người dùng chưa ưng bố cục nào trong 28 bản đã xem. Đang chờ họ chỉ mẫu thật.
+
+# Phần 4 - Người dùng chọn hướng Citizen Sleeper, 2026-12-25. Vẽ MỘT bản
+
+Lời người dùng khi xem 12 bìa thật: "t chọn citizen sleeper". Phần 1 và 2 bỏ. Luật logo ở phần 3 giữ.
+
+**Nguyên tắc lấy từ hai bìa đó, không lấy hình, chữ hay dáng người của họ:**
+1. Nền MỘT màu phẳng, bão hòa, phủ hết khung. Bối cảnh nếu có thì vẽ bằng chính sắc của nền, chỉ lệch một hai bậc, chìm hẳn ra sau.
+2. Người to, nằm chéo khung, tay chân tràn ra khỏi mép. Tư thế trôi thả lỏng, không tạo dáng.
+3. Đồ vật thật của thế giới trôi quanh, mỗi món vẽ kỹ, cỡ và góc xoay khác nhau, có món bị cắt mép. Dây và ống chạy uốn lượn dẫn mắt.
+4. Nét mực tay, nhiều chi tiết nhỏ ở đồ vật, mảng da và áo để thoáng. Chênh lệch giữa chỗ dày nét và nền trống tạo cái đẹp.
+5. Logo to, phẳng, ở phần trên, gần như rộng hết khung. Chữ khác rất ít.
+
+**Hình của The Novent: "Chung một hơi"**
+- Nền xanh đêm `#161E5A` phẳng. Phía sau là xác tàu mẹ gãy đôi rất lớn, vẽ bằng nét và mảng xanh chỉ sáng hơn nền một hai bậc.
+- **Việt** to nhất, trôi chéo từ dưới trái lên giữa, một chân tràn mép trái. **Niamh** ngược chiều ở nửa phải, nhỏ hơn một chút, đầu hai người gần nhau ở giữa khung. Mặc đồ ngoài trạm bản `nhan-vat/chinh/do-ngoai-hai-nguoi-chot-10.png`, mặt thấy rõ qua kính.
+- **Một ống dưỡng khí vàng cam** nối hai bộ đồ, uốn vòng lớn quanh cả khung, đi ra khỏi mép rồi quay lại. Đây là đường dẫn mắt và là ý của poster: hai người chung một bình.
+- Đồ trôi quanh, tám tới mười món, đều có trong game: cờ lê của Ingrid, tai nghe của Linh, thùng hàng trắng, đèn đeo cổ của Việt, máy cắt Salvage Cutter, súng Stasis Gun, máy bảng, một chiếc cốc, một tấm pin gãy, và một con Driftmoth nhỏ đậu trên thùng.
+- Màu: nền xanh đêm trên nửa poster, áo trắng ngà, cam của Việt, hồng tím của Niamh, một điểm xanh ngọc ở Driftmoth. Không phát sáng, không khói, không rải sao.
+- Bố cục khác bìa mẫu: hai người chứ không một, không nền vàng, không mèo, không máy tính mở.
+
+**Chữ:** logo gốc rộng 86%, phần trên, tâm khoảng 14% chiều cao. Vật trôi được chạm mép dưới logo, không che chữ. Khẩu hiệu "Hai người. Một hơi thở." cỡ nhỏ ngay dưới logo, màu ngà. Khối thông tin hai dòng sát đáy, đủ các mục ở phần 1.
+
+**Cách làm:** một lượt sinh khung dọc 2:3 không chữ, chừa 24% trên cho logo, kèm ref nhân vật đã chốt. Tối đa hai lượt bù. Soi: đúng mặt hai người, đủ ngón, ống nối đúng hai đầu, đồ vật đúng thiết kế. Logo và chữ đặt bằng code. Lưu luôn bản không chữ.
+**Ra:** `C/12-nhan-dien/poster/chung-mot-hoi/v1.png` 2400 x 3600, `v1-khong-chu.png`, `gen/`, `dung.py`. Không đưa tên game khác vào prompt. Không commit, không chạy lệnh Photoshop.
