@@ -89,3 +89,14 @@ Làm sau bến Ember, thứ tự VG3 Wrecker's Reach, VG8 South Hook, rồi các
 - Đặt trong ranh màu của đúng lớp: vàng L2, cam L3, hồng L4. Ngoài ranh thì người chơi không thấy.
 - Độ sáng của món chọn theo nền trong file vùng: gần trạm chàm sáng, khu Xa gần đen.
 - Đuôi tên (chạy), (quay) và bóng đi cùng món: chờ Tech Lead báo xong mới dùng.
+
+## Đặt tên lớp động và bóng (Tech Lead 2026-12-25)
+
+Bảng đầy đủ ở `projects/game-moi/ban-giao/art/file-canh.md`. Thay dòng "chờ Tech Lead báo xong" ở mục trên.
+
+- `Đèn (chớp 3)`: 3 giây một lần. Nhóm `Màn sơ đồ (chạy 2)`: lớp con hiện lần lượt từ dưới lên trong 2 giây, lớp con tên bắt đầu bằng `Nền` luôn hiện.
+- `Quạt (quay 6)` quay hướng về người xem, `Quạt sàn (quay nằm 6)` cho hình nằm trên sàn. Trụ đỡ là món khác.
+- Lớp `Bóng sàn` trong nhóm của món: màu tối, độ đục thấp, không dùng chế độ hòa trộn.
+- Mỗi khung hình chỉ sáu chỗ gần giữa màn nhất được động, nên chọn chỗ nói lên công dụng của cụm. Chu kỳ từ 1 giây trở lên.
+- Món trong `canh/mon/` chỉ nhận hình tĩnh, món động đặt thẳng trong file vùng.
+- Trạm Ember nhìn từ ngoài: x từ -40 đến -6, y từ 14 đến 47, cao 3,2 u, cửa khí ở (0; 36).
