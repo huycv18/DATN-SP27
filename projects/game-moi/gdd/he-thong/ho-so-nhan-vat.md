@@ -23,7 +23,7 @@ Danh mục sơ bộ (để vai khác đọc): nhân vật người chơi mã PC-
 
 ## 1. Mục đích với người chơi
 
-- Người chơi nhận ra đồng đội trong co-op ở cỡ 83 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera size 6,5 thấy 23,1 u ngang, asset vẫn vẽ 108 điểm ảnh) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
+- Người chơi nhận ra đồng đội trong co-op ở cỡ 95 điểm ảnh cao trên màn 1080p (nhân vật cao 1 u, camera size 5,7 thấy 20,3 u ngang, asset vẫn vẽ 108 điểm ảnh) trong một liếc, kể cả khi ping, bay nhanh, hay có Driftlife che bớt.
 - Người vớt và thương nhân là chỗ đặt giọng hài nhẹ (B9). Hình dáng phải gợi được tính cách.
 - Phục vụ pillar CP1 (khám phá) và CP5 (vũ trụ kể chuyện qua thứ bạn vớt được): màu và chi tiết ngoại hình mang manh mối, ví dụ kẻ cải trang sạch hơn thương nhân thật.
 - 30 giây đầu: người chơi thấy 1 đến 4 buồng và màu cùng hình slot trên bộ đồ của mình. Ingrid và Linh chưa xuất hiện, họ lần đầu hiện ở mốc C1.4 và C1.6 của `cot-truyen.md` (khi vớt từ Station Cinder).
@@ -98,7 +98,7 @@ Tỉ lệ tạo hình (đo trên bộ hình `style-citizen-sleeper/` cũ, bộ m
 
 Niamh cao 0,94 u cả trong trạm và ngoài không gian. PC-1 và PC-4: áo quần sạch, không mòn, vá, bẩn. NPC nhân loại (người vớt, người phụ) vẫn khoảng 5,5 đầu, thân gọn khỏe. Jonas và Mei chờ Lead, sau MVP.
 
-Chưa thử tô đen hình mới ở cỡ hiện trên màn 83 px (1080p) và 55 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có model trong game cùng clip.
+Chưa thử tô đen hình mới ở cỡ hiện trên màn 95 px (1080p) và 63 px (720p). Bản thử cỡ 140 px của Art: mặt chỉ còn mảng, nhận ra nhau nhờ dáng, tóc và màu. Phải thử lại khi có model trong game cùng clip.
 
 Thứ tự chiều cao: Jonas 1,1, Việt 1,0, Mei 0,9, Niamh 0,80. Hai PC nữ không cao hơn hai PC nam (Lead 2026-11-26). Dáng MVP: Việt vai rộng eo nhỏ, Niamh hông rộng tay chân mảnh. Jonas (tay to) và Mei (thấp tròn, đầu to) chờ Lead, sau MVP. Hình slot ▽ ○ □ ◇ là icon UI, không phải hình khối thân.
 
@@ -196,7 +196,7 @@ Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid d
 
 | Tên | Khởi điểm | Khoảng an toàn | Tăng thì | Giảm thì | Nhóm tác động | Nguồn |
 |---|---|---|---|---|---|---|
-| Điểm ảnh mỗi u khi vẽ asset | 108 | 72 đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | quy cách vẽ, không đổi theo camera. Trên màn camera size 6,5 hiện 83 (1080p), 55 (720p) |
+| Điểm ảnh mỗi u khi vẽ asset | 108 | 72 đến 130 | Chi tiết rõ | Silhouette khó đọc | Art | quy cách vẽ, không đổi theo camera. Trên màn camera size 5,7 hiện 95 (1080p), 63 (720p) |
 | Chiều cao nhân loại | 0,8 đến 1,2 u | 0,8 đến 1,3 | Nhân vật lớn | Nhỏ | Silhouette | ước |
 | Màu chính mỗi nhân vật | 6 | 4 đến 8 | Mịn hơn | Dễ đọc hơn | Art | ước |
 | Màu nhấn nhỏ mỗi nhân vật | 2 | 1 đến 3 | Chi tiết | Gọn | Art | ước |
@@ -270,6 +270,25 @@ Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin)
 | 15 | Gục và thất bại | 1,5 | Không | MVP |
 | 16 | Ping chỉ tay | 0,3 | Không | MVP |
 | 17 | Bắn Plasma Tether (giữ, kéo theo mục tiêu) | 0,5 | Không | MVP |
+
+Dáng đã dựng trên bản web (đợt 26, dựng bằng khớp, hòa giữa hai dáng 0,1 đến 0,2 giây, PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Mô phỏng, tầm, va chạm và thời gian dùng đồ không đổi theo dáng:
+
+| Clip | Phải thấy gì |
+|---|---|
+| 1 Idle trôi | Người thả lơ lửng. Sau 5 giây đứng yên có cử chỉ riêng: Việt vươn vai nhìn xa, Niamh liếc đồng hồ Oxy ở cổ tay |
+| 2 Bay | Lấy đà thì gập người đẩy tới, vào cua thì nghiêng vào trong |
+| 3 Hãm | Chân đưa ra trước, tay dang |
+| 4 Lướt | Duỗi thẳng, tay ép sát người, vòi phụt dài |
+| 5 Nhặt | Với tay tới vật |
+| 6 Khai thác | Khoan: hai tay ghì, rung nhỏ. Cắt: một tay cắt, tay kia che mặt |
+| 7 Bắn vũ khí | Thân ngả ra sau, tay co, mạnh theo súng (`vat-pham.md` 2.4) |
+| 8 Kéo vật | Người đổ về trước, tay vòng ra sau giữ dây, chân đạp |
+| 9 Kích Recall | Giơ tay lên cao |
+| 12 Trúng đòn | Gập bụng 0,25 giây, bật theo hướng đòn |
+| 13 Ngạt | Hai tay ôm, người run |
+| 17 Bắn Plasma Tether | Hai chân đạp, người ngả sau, căng dần theo thanh bắt |
+
+Ở cảng: đứng thì có thở, bưng thùng thì ngả lưng và bước ngắn, giao hàng thì đưa hai tay ra. Chưa dựng riêng: 10 Chia Oxy, 11 Trao đồ, 14 Được cứu, 15 Gục, 16 Ping.
 
 Clip trong trạm (isometric, đi 8 hướng, model quay theo hướng đi, `nguoi-choi.md` 7c):
 
@@ -412,3 +431,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-24 | Ingrid thêm cờ lê khổng lồ và túi hộp ở vai. Linh mặc áo khoác của trạm, khăn choàng tím | Hình chốt của nhánh Art, GDM duyệt, Lead cho lấy về main | GDM |
 | 2026-12-24 | Việt, Niamh, Daskel, Maro theo hình mới của nhánh Art: Niamh 0,94 u, tóc thả qua gối. Việt bỏ túi đùi. The Wardens đổi sang tông tối xanh tím nhấn lục. Maro lộ mặt 1,8 u, áo cải trang mận chín | Lead: "Lấy các bản art mới đi nhé" | GDM |
 | 2026-12-24 | Đồ ngoài không gian theo hình mới của nhánh Art: phụ kiện của Niamh xám than, hồng trên vải trầm hơn màu slot giao diện | Lead: "Oke follow theo Art mới nhé", "sửa lại hết đi cho đồng bộ" | GDM |
+| 2026-12-24 | Dáng đã dựng trên bản web khớp danh sách clip (mục 7). Cỡ trên màn theo camera 5,7 | Đợt 26 phần D | gd-tech |

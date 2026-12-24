@@ -282,18 +282,18 @@ Camera Rotation (45, 45, 0), orthographic, cố định, người chơi không x
 
 1. Phím nhấn được đọc theo màn rồi chuẩn hóa thành vector dài 1 trên mặt phẳng, nên mọi số tốc độ, gia tốc, phanh, Dash tính theo u trên mặt phẳng.
 2. Cần trái analog: xoay vector cần 45 độ, giữ độ lớn. Cần phải và chuột ngắm cũng tính hướng trên mặt phẳng.
-3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 58,7 - dy / 41,5) / 2 và dZ = (-dy / 41,5 - dx / 58,7) / 2 (số của camera size 6,5).
+3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 67 - dy / 47,4) / 2 và dZ = (-dy / 47,4 - dx / 67) / 2 (số của camera size 5,7).
 4. Dash không đẩy phím thì theo hướng thân đang quay (luật 2).
 
-Tốc độ thấy trên màn 1080p (83 px mỗi u chiều cao, camera size 6,5) ở 6 u/s:
+Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7, PROPOSED) ở 6 u/s:
 
 | Đi theo | Px trên màn mỗi u | Px mỗi giây | So với ngang màn | Dash 3,3 u (px) |
 |---|---|---|---|---|
-| Ngang màn (A, D) | 83,1 | 498 | 1,00 | 274 |
-| Trục X hoặc Z (hai phím) | 72,0 | 432 | 0,87 | 237 |
-| Dọc màn (W, S) | 58,7 | 352 | 0,71 | 194 |
+| Ngang màn (A, D) | 94,7 | 568 | 1,00 | 313 |
+| Trục X hoặc Z (hai phím) | 82,0 | 492 | 0,87 | 271 |
+| Dọc màn (W, S) | 67,0 | 402 | 0,71 | 221 |
 
-Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 125 px ngang và 88 px dọc, quãng phanh 0,5 u ra 42 px và 29 px.
+Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 142 px ngang và 100 px dọc, quãng phanh 0,5 u ra 47 px và 33 px.
 
 ### 2.8 Trong trạm
 
@@ -418,7 +418,7 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 ## 5. Ràng buộc vật lý của luật
 
 - Tốc độ tối đa ở mọi bậc không quá 8 u/s để mảnh bãi vỡ và lối hẹp còn đọc được (REFERENCE).
-- Camera orthographic size 6,5 (PROTOTYPE) thấy 23,1 u theo ngang màn, 18,4 u theo dọc màn, 26 u theo trục X hoặc Z. Số chốt ở `ky-thuat.md`.
+- Camera orthographic size 5,7 (PROPOSED) thấy 20,3 u theo ngang màn, 16,1 u theo dọc màn, 22,8 u theo trục X hoặc Z. Số chốt ở `ky-thuat.md`.
 - Chia Oxy cần từ 2 người. Solo không có Ngạt, chỉ có thất bại.
 - Ngạt luôn kết thúc: tổng thời gian đồng hồ chạy không quá 12 giây, phần dừng do chia Oxy bị giới hạn bởi Oxy của người cho.
 - Mọi đường trên map về được Recovery Corridor không cần dụng cụ đặc biệt (PROPOSED, 06 mục 7, do `map.md` giữ).
@@ -546,6 +546,7 @@ Mọi luật đúng với 1 đến 4 người, thêm người là thêm tay (C1,
 
 Số người đổi mật độ, HP, Capture Resistance, boss và số tàu bằng hệ số riêng ở hệ thống khác (LOCKED D-EXP-51, D-EXP-61). Không số nào ở mục 3 đổi theo số người.
 
+
 ## Lịch sử thay đổi
 
 | Ngày | Thay đổi | Lý do | Ai |
@@ -574,3 +575,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-24 | Emergency Oxygen Cache: bốn điểm mỗi chuyến, hai ở Giữa, hai ở Xa. Recall Beacon: ba điểm | `map.md` mục 3.7, 3.8 | gd-world |
 | 2026-12-24 | Lead chốt sau khi bay thử: camera size 6,5 (2.7b và mục 5 tính lại), thân quay theo hướng bay và chỉ quay về con trỏ khi dùng trang bị (luật 2, 6, bảng phím), dòng đẩy rìa map không tính vào trần lực ngoài 12 u/s (luật 8) | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D: 7c bỏ số hướng vẽ sprite và lật gương, thay bằng model quay theo hướng | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Camera size 5,7 (PROPOSED): công thức ngắm, tốc độ trên màn (2.7b, mục 5). Dáng đã dựng ghi ở `ho-so-nhan-vat.md` mục 7 | Lead thấy nhân vật nhỏ ở 6,5 | gd-tech |

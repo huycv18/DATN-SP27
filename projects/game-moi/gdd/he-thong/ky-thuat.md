@@ -291,10 +291,12 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, sau MVP là Jonas, Mei) là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
 35. **Camera:** Rotation (45, 45, 0) cố định, orthographic, người chơi không xoay được (LOCKED, Lead 2026-12-20).
    - Camera cách tâm nhìn 40 u dọc hướng nhìn, tức lệch (-20, +28,3, -20). Near 0,3, far 120.
-   - Ở 1920 x 1080, size 6,5 (PROTOTYPE): 1 đơn vị màn là 83 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 58,7`, `sy = 540 - (dX + dZ) x 41,5 - h x 58,7`.
+   - Ở 1920 x 1080, size 5,7 (PROPOSED, Lead chưa chốt mức): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
    - Điều khiển theo trục màn: phím phải đi (+X, -Z), phím lên đi (+X, +Z), đã chuẩn hóa. Chi tiết ở [nguoi-choi.md](nguoi-choi.md) 2.7b.
    - Bay dọc màn trông chậm hơn bay ngang khoảng 0,71 lần vì mặt phẳng nghiêng. Không bù tốc độ, để khoảng cách giữ đúng u.
-36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 83 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 59 px trên màn.
+    - Đang cầm súng tầm trên 10 u (Plasma Rifle) và ngắm gần mép màn thì camera trượt về phía con trỏ, tối đa 2 u. Buông ra thì trượt về.
+    - Trạm Ember và Station Cinder cũng dùng size 5,7. Cảng giữ size 6,5 để ba tàu vừa một màn.
+36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 95 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 67 px trên màn.
 36b. **Bóng theo khoảng cách:** công thức ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.3. Cách làm:
    - Mỗi vật ở L1 bắn một tia thẳng xuống mỗi khung, chỉ nhìn layer riêng `MatNhanBong` (trigger của mảnh L2, L3). Mặt đầu tiên trong 5 u là mặt nhận, đặt một quad bóng ở đó.
    - Trong trạm và cảng, sàn là mặt nhận, d = 0: bóng 100% cỡ, đậm 60%, không nhòe.
@@ -304,7 +306,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 36c. **Nhân vật người chơi là model 3D, hiện như một sprite (PROPOSED).**
    - Mỗi model ở layer riêng, camera chính không vẽ. Một camera phụ orthographic cùng Rotation (45, 45, 0) vẽ model ra RenderTexture nền trong suốt. Ảnh đó đặt vào cảnh trên một quad quay cùng góc camera, pivot ở điểm chân, cùng Sorting Layer với sprite đứng.
    - Lý do: sprite không ghi độ sâu, model có. Vẽ model thẳng vào cảnh thì model đè lên mọi sprite, còn bật kiểm độ sâu với quad thì đầu người đứng sau vách lòi ra trước vách. Đưa model về một ảnh thì luật 37, 40 và bóng dùng chung một đường với sprite. Bản web đã ghép theo cách này.
-   - Cỡ: đứng thẳng, Việt 1,0 u phải ra 83 px và Niamh 0,94 u ra 78 px trên màn 1080p ở size 6,5, lệch không quá 2 px. Camera chúc 45 độ làm model đúng tỉ lệ bị thấp đi, nên phóng đều cả model tới khi số đo trên màn đúng. Đo lại cho từng model trong Unity (bản web đo được hệ số 1,105 cho Việt và 1,17 cho Niamh bản cũ 0,80 u, chỉ để tham khảo).
+   - Cỡ: đứng thẳng, Việt 1,0 u phải ra 95 px và Niamh 0,94 u ra 89 px trên màn 1080p ở size 5,7, lệch không quá 2 px. Camera chúc 45 độ làm model đúng tỉ lệ bị thấp đi, nên phóng đều cả model tới khi số đo trên màn đúng. Đo lại cho từng model trong Unity (bản web đo được hệ số 1,105 cho Việt và 1,17 cho Niamh bản cũ 0,80 u, chỉ để tham khảo).
    - RenderTexture đủ rộng cho tư thế nghiêng và Dash (bản web lấy khung vuông cạnh 1,9 u), vẽ gấp đôi cỡ trên màn rồi thu lại. Model không đổ bóng Unity, vẫn dùng quad bóng của luật 36b.
    - Va chạm không đổi: trụ bán kính 0,4 u ở luật 39.
 
@@ -316,7 +318,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 | Hai người chồng nhau | Người chân gần camera che người kia, đổi chỗ thì đổi thứ tự. Cùng k thì không nhấp nháy |
 | Người đứng sau mảnh L0 | Thấy viền nét đứt màu slot đúng theo hình model, đúng tư thế đang diễn |
 | Lỗ khoét quanh người sau vật cao | Lỗ bám theo người, model không bị shader dither làm mờ theo |
-| Chiều cao trên màn | Đo ảnh chụp 1080p: Việt 83 px, Niamh 78 px, lệch không quá 2 px |
+| Chiều cao trên màn | Đo ảnh chụp 1080p: Việt 95 px, Niamh 89 px, lệch không quá 2 px |
 
 37. **Thứ tự vẽ trong một lớp:** vật có X + Z nhỏ hơn (chân gần camera hơn) vẽ sau, che vật có X + Z lớn hơn. Khóa sắp xếp k = -(X + Z) tại điểm chân, k lớn vẽ sau.
    - Ảnh của nhân vật model 3D (luật 36c) sắp như một sprite chân ở điểm chân của người đó. Hai người cùng k thì slot nhỏ vẽ sau, để không nhấp nháy (PROPOSED).
@@ -324,7 +326,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
    - Ca thử chốt dấu: hai sprite chân ở (0, 0) và (-1, -1), sprite ở (-1, -1) phải che sprite kia.
    - Vật dài nhiều ô thì cắt thành lát 1 u dọc trục X hoặc Z, mỗi lát một pivot ở góc gần camera nhất.
    - Sàn, bóng, tô vùng báo đòn và hazard vẽ trước mọi sprite đứng của L1.
-38. **Sàn và nền:** sàn, vùng báo đòn, hazard là tile hoặc quad phẳng trên XZ. Tilemap dùng Cell Swizzle XZY. Ô 1 u hiện thành thoi 117 x 83 px. Artist vẽ texture vuông, Unity tự ra thoi. Vùng tròn bán kính r hiện thành ellipse cao bằng 0,71 lần rộng, artist không vẽ ellipse tay. Nền sao là một quad đi theo camera, UV cuộn 5%.
+38. **Sàn và nền:** sàn, vùng báo đòn, hazard là tile hoặc quad phẳng trên XZ. Tilemap dùng Cell Swizzle XZY. Ô 1 u hiện thành thoi 134 x 95 px. Artist vẽ texture vuông, Unity tự ra thoi. Vùng tròn bán kính r hiện thành ellipse cao bằng 0,71 lần rộng, artist không vẽ ellipse tay. Nền sao là một quad đi theo camera, UV cuộn 5%.
 39. **Vật lý:** Physics 3D, collider là trụ hoặc hộp đứng trên XZ, khóa y và khóa xoay x, z. Mọi khoảng cách tính phẳng, bỏ y. Mạng chỉ gửi (x, z). L0, L2, L3, L4 không có collider chơi (LOCKED D-MAP-01).
 40. **Che khuất.** Hai kiểu, tách theo lớp:
    - **L0 (tiền cảnh)** che thật, không trong suốt theo người chơi. Danh sách thứ luôn phải thấy xuyên qua L0 ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.2 (LOCKED D-MAP-01). Dev vẽ viền slot của người chơi và đồng đội thêm một lượt sau L0, chỉ vẽ nét. Nét lấy từ mép alpha của ảnh model (luật 36c), không vẽ model lần hai (PROPOSED). Dấu nguồn đòn, viền vùng báo đòn, hazard, đồng đội đang ngạt, objective và UI trong cảnh vẽ ở Sorting Layer Overlay. Kẻ địch không tấn công không có viền. Mảnh L0 che một thứ thiết yếu mà lượt vẽ sau không đủ đọc thì mảnh đó mờ đi (PROTOTYPE, thời gian mờ TBD-MAP-01).
@@ -351,9 +353,9 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 | Tham số camera | Khởi điểm | Khoảng an toàn | Nhãn, ghi chú |
 |---|---|---|---|
 | Góc, phép chiếu | (45, 45, 0), orthographic | cố định | LOCKED, Lead 2026-12-20 |
-| Zmin | 6,5 | 6 đến 7 | PROTOTYPE, Lead chốt 2026-12-24. Mặt phẳng thấy được 23,1 x 18,4 u |
+| Zmin | 5,7 | 5 đến 7 | PROPOSED, Lead chưa chốt mức (đã chơi 5 và 6,5). Mặt phẳng thấy được 20,3 x 16,1 u |
 | Zmax | 9 | 8 đến 11 | PROTOTYPE. Mặt phẳng thấy được 32,0 x 25,5 u |
-| Tầm nhìn quanh người ở Zmin | 9,19 u tới mép trên, dưới. 11,56 u tới mép trái, phải | không dưới 7 u | Tính từ size. Đủ cho Vành đai ngoài. Vùng cần 10 u thì phải size từ 7,1 (7,07 làm tròn), size 6,5 còn thiếu 0,81 u theo chiều dọc, Sau MVP (TBD-MAP-03) |
+| Tầm nhìn quanh người ở Zmin | 8,06 u tới mép trên, dưới. 10,13 u tới mép trái, phải | không dưới 7 u | Tính từ size. Đủ cho Vành đai ngoài. Vùng cần 10 u thì phải size từ 7,1 (7,07 làm tròn), size 5,7 còn thiếu 1,94 u theo chiều dọc, Sau MVP (TBD-MAP-03) |
 | Lề hộp bao | 4 u | 3 đến 6 | PROTOTYPE |
 | Làm mượt | 0,25 giây | 0,15 đến 0,4 | PROTOTYPE |
 | Tốc độ zoom | 3 size mỗi giây | 1,5 đến 5 | PROTOTYPE |
@@ -364,7 +366,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 
 | Ai | Yêu cầu |
 |---|---|
-| Artist 2D | Hai con số khác nhau: vẽ asset theo 108 px mỗi u (giữ nguyên), game hiện ở 83 px mỗi u trên màn 1080p (camera size 6,5). Sprite nhìn xiên 45 độ từ trên xuống, thấy đỉnh đầu, không vẽ nhìn ngang. Nhân vật cao 1 u vẽ 108 px (hiện trên màn 83 px), pivot ở chân. Nhân vật người chơi không vẽ sprite: Art đưa tranh 2D ba góc thẳng và ảnh mặt để dựng model ([nguoi-choi.md](nguoi-choi.md) 7c). Vật cứng thấy mặt trên và hai mặt bên. Vùng báo đòn là đĩa tròn trên texture vuông. Sàn là texture vuông 1 u. Không vẽ bóng cho vật ở L1. Bóng của L2 đến L4 vẽ sẵn |
+| Artist 2D | Hai con số khác nhau: vẽ asset theo 108 px mỗi u (giữ nguyên), game hiện ở 95 px mỗi u trên màn 1080p (camera size 5,7). Sprite nhìn xiên 45 độ từ trên xuống, thấy đỉnh đầu, không vẽ nhìn ngang. Nhân vật cao 1 u vẽ 108 px (hiện trên màn 95 px), pivot ở chân. Nhân vật người chơi không vẽ sprite: Art đưa tranh 2D ba góc thẳng và ảnh mặt để dựng model ([nguoi-choi.md](nguoi-choi.md) 7c). Vật cứng thấy mặt trên và hai mặt bên. Vùng báo đòn là đĩa tròn trên texture vuông. Sàn là texture vuông 1 u. Không vẽ bóng cho vật ở L1. Bóng của L2 đến L4 vẽ sẵn |
 | Dev | Camera phụ vẽ từng model người chơi ra ảnh trong suốt (luật 36c), Camera orthographic, script co-op tính hộp bao theo (u, v), sắp thứ tự theo k = -(X + Z), dither cho vật cao ở L1, lượt vẽ viền sau L0, script bóng, script parallax, tint sương theo lớp, Tilemap XZY |
 
 ### 2.8 Vẽ hệ lớp sâu `MVP`
@@ -537,7 +539,7 @@ Ba câu Dev cần trả lời trước: có bán ngoài Steam không, có chơi 
 | Map giống nhau | 100 seed, hash bố cục khớp giữa hai máy | Có |
 | Đòn từ ngoài màn | Tỉ lệ `player_hit` có `source_on_screen` sai không quá 5% (PROTOTYPE) | Có |
 | Báo trước trong màn | `hazard_warn` có `on_screen` đúng từ 90% (PROTOTYPE) | Có |
-| Đọc được nhân vật ở Zmax | Nhân vật còn 60 px ở 1080p (Zmax 9, bằng 72% cỡ 83 px ở Zmin), người chơi chỉ đúng mình trong ảnh chụp | Có |
+| Đọc được nhân vật ở Zmax | Nhân vật còn 60 px ở 1080p (Zmax 9, bằng 63% cỡ 95 px ở Zmin), người chơi chỉ đúng mình trong ảnh chụp | Có |
 
 ## 9. Lệch tham chiếu
 
@@ -590,3 +592,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D, asset khác 2D: luật 34, 36, 37, 40, 40b, mục 2.7 sửa, thêm luật 36c (ghép model qua RenderTexture, cỡ trên màn, ca thử che) nhãn PROPOSED. Không đổi va chạm | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Niamh cao 0,94 u, ra 78 px trên màn 1080p | Lead lấy bản hình mới, `ho-so-nhan-vat.md` | GDM |
 | 2026-12-24 | Luật 43: cảng đặt theo trục X, Z, bỏ GameObject xoay Y 45 độ, điều kiện vừa một màn là dài cộng sâu không quá 21 u | Lead chốt xoay chéo cảng | GDM |
+| 2026-12-24 | Camera ngoài không gian, trạm và Cinder size 5,7 thay 6,5 (PROPOSED), cảng giữ 6,5, trượt theo Rifle tối đa 2 u (2.6 và các chỗ dẫn) | Lead: "nhân vật giờ lại hơi nhỏ" | gd-tech |
