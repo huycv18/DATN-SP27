@@ -22,9 +22,7 @@ NHOM = [
         ("rong", "Linh, dáng chính", "Thông dịch viên, cao 1,05 u. Mặc đồ của trạm viền tím, tai nghe, máy bảng, khăn dệt họa tiết sóng âm.", G + "dang-linh-v6.png"),
     ]),
     ("phan-dien", "Phản diện", [
-        ("rong", "Maro, cải trang và lộ mặt", "Gián điệp của Daskel. Giả làm thương nhân cao 1,70 u, lộ mặt thì duỗi thẳng 2,00 u.", G + "dang-maro-v1.png"),
-        ("", "Maro cải trang, bốn góc", "", G + "turnaround-maro-cai-trang-v2.png"),
-        ("", "Maro lộ mặt, bốn góc", "", G + "turnaround-maro-lo-mat-v2.png"),
+        ("rong", "Maro lộ mặt, bốn góc", "Gián điệp của Daskel, cao 2,00 u.", G + "turnaround-maro-lo-mat-v2.png"),
         ("rong", "Maro, tám biểu cảm", "", G + "bieu-cam-maro-v2.png"),
     ]),
     ("quai", "Quái", [
@@ -35,7 +33,7 @@ NHOM = [
         ("rong", "Ba mức thương tích", "Yếu dần thì rũ, xỉn màu và chậm dần. Rách cánh, gãy càng và vỡ mai, vết dao cắt.", D + "muc-thuong-tich-v3.png"),
     ]),
 ]
-CHUA = [("Daskel", "Đã chốt hướng chung, còn chờ chốt khuôn mặt"), ("Linh, bốn góc và biểu cảm", "Đang vẽ lại với đồ của trạm"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
+CHUA = [("Maro cải trang", "Đang vẽ lại thân dưới"), ("Daskel", "Đã chốt hướng chung, còn chờ chốt khuôn mặt"), ("Linh, bốn góc và biểu cảm", "Đang vẽ lại với đồ của trạm"), ("Tờ so cỡ chung", "Làm khi đủ mọi nhân vật")]
 
 
 def anh(f):
