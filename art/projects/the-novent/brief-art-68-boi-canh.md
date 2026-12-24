@@ -46,3 +46,14 @@ Gửi Art Lead: tranh khung, bản xám 480 px, và danh sách món kèm cỡ th
 Lời Lead 2026-12-23 vẫn giữ cho vật cản: gọn, ít đổ nát. Phần giàu lên là đồ quanh nó.
 
 Máy thiếu bộ nhớ: mỗi phiên một tiến trình Python. Không commit, không mở trình duyệt.
+
+## Trạm Ember ở 55 px mỗi u (GDM duyệt 2026-12-25)
+
+- Buồng ngủ đông vẽ lại nhỏ 2/3: dài 1,4 đến 1,5 u, rộng 0,65 u, cùng cỡ với buồng ở Cinder. Quầy Shop, bàn máy liên lạc, bệ thùng Kho, băng ghế Cửa khí cũng vẽ thấp lại theo bảng cuối mục 3.3 của `boi-canh-tung-noi.md`. Số trong bảng là đo mắt, đo lại trên tranh trước khi vẽ.
+- Bàn và tủ trong Xưởng giữ cỡ đang có trong tranh.
+- Làm cùng lúc vẽ lại từng phòng, không thành đợt riêng. Chỗ trống ra dành cho cụm máy và lối đi.
+- Mặt nạ sàn, lớp che phải tính lại theo 55 px bằng `tram_di.py`.
+
+## Bố cục đã duyệt
+
+Bến Ember phương án 2, C1, C2 (thêm ray, máng cáp, LED, tấm vá, băng loang trên sàn). GDM duyệt 2026-12-25, Lead chưa trả lời. GPT vẽ nét lên khối, mẫu không khí ở `art/C/20-boi-canh/anh-map/`.
