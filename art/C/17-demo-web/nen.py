@@ -24,7 +24,7 @@ def quang(im, diem, mau, dam):
 
 CAO = {"viet": 1, "niamh": .94}      # u, Lead chốt 2026-12-24 (ART-61), trước đó Niamh 0,80
 VIET_U = 130      # px cho 1 u, tức Việt đứng thẳng. Tranh minh họa, không theo cỡ trạm
-NGUOI = (("niamh", 724, 820), ("viet", 906, 722))      # tâm hình
+NGUOI = (("niamh", 992, 783), ("viet", 1158, 680))      # tâm hình, nằm bên phải bảng phím (bảng tới x 905, từ y 760)
 def mo_dau():
     im = doc(V2 / "vanh-dai/canh-v1-1.png"); a = np.asarray(im).astype(int)
     den, _ = nd.label((a[..., 0] > 235) & (a[..., 1] > 190) & (a[..., 2] < 185) & (a[..., 0] - a[..., 2] > 60) & (YY > 130) & (YY < 700) & (XX > 780)); diem = []      # ô kính tròn đang sáng của trạm

@@ -103,7 +103,8 @@ export const KIEU = `${NAP_PHONG}
 .ui-sao i{width:22px;height:22px;background:url(anh/ui/sao-dac.webp) center/contain no-repeat}
 .ui-sao i.rong{background-image:url(anh/ui/sao-rong.webp)}
 .ui-chi-dan[data-o=man]{bottom:20px}
-.ui-chi-dan[data-o=cang]{bottom:128px}
+.ui-chi-dan[data-o=cang]{bottom:54px}
+.ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-cang-goi{display:none}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}

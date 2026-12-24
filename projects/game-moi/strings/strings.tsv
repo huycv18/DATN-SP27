@@ -173,7 +173,7 @@ lbl.shift_left	Còn {m}:{s}	16	HCH-01
 lbl.last_orders	Ngừng nhận tàu	16	HCH-01
 lbl.tally	Tally {n}	14	HCH-02
 lbl.waste_near	Gần đầy	10	HCH-15
-lbl.waste_full	Máy kẹt, cần nén	20	HCH-15
+lbl.waste_full	Khay đầy	20	HCH-15
 lbl.heat_hot	Máy nóng	10	HCH-16
 lbl.heat_over	Quá nhiệt	12	HCH-16
 lbl.in_use	Đang dùng	12	UI-46

@@ -20,6 +20,8 @@ Lead yêu cầu 2026-12-23: một chỗ chứa mọi file dùng được cho b�
 | [vat-pham](PhotoCraft/vat-pham/SLV-111-hom-seed.pcraft) | Hòm kỹ thuật Seed, tách lớp: nắp, quai, hai khóa, ba góc bọc, lòng hòm, thân | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/vat-pham/SLV-111-hom-seed.pcraft` |
 | [moi-truong](PhotoCraft/moi-truong/VL-xac-tau-a.pcraft) | Một thân xác tàu, tách lớp: nóc, gờ vát, vách, hai đầu gãy, boong thấp, lòng thân, vạch sơn, vết nứt. Kèm nhóm Ô lát để sửa texture | Mẫu ART-66, chờ duyệt | `art/C/19-file-ve/moi-truong/VL-xac-tau-a.pcraft` |
 | [driftlife](PhotoCraft/driftlife/DL-G02-skitter-ray.pcraft) | Skitter Ray, sáu dáng, mỗi dáng một nhóm, mỗi bộ phận có Nét, Chi tiết, Sáng, Bóng, Màu phẳng | Mẫu ART-66, chờ Lead mở thử | `art/C/19-file-ve/driftlife/DL-G02-skitter-ray.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-601-plasma-tether.pcraft) | Plasma Tether, 21 bộ phận: vòng phát, nòng, mắt phát, giá đỡ, nắp pin, bảng đèn, thân, cò, tay cầm | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-601-plasma-tether.pcraft` |
+| [vat-pham](PhotoCraft/vat-pham/TOL-604-mining-drill.pcraft) | Mining Drill, 17 bộ phận: mũi khoan, vòng cổ, tay xách, bảng đèn, thân, cò, hai tay cầm | ART-67, chờ duyệt | `art/C/19-file-ve/vat-pham/TOL-604-mining-drill.pcraft` |
 
 ### VectorCraft
 

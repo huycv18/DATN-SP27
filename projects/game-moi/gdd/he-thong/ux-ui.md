@@ -303,7 +303,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-14 | Thành phẩm chờ lấy | Quầy cạnh máy | Sản phẩm đã xong, kèm phẩm cấp. Số ô chờ TBD (baseline thử 3, REFERENCE) | Hình, sao |
 | HCH-05 | Đang cầm | Trên đầu nhân vật | Một đơn vị, không giảm tốc (PROPOSED theo R05) | Hình sản phẩm |
 | HCH-04 | Menu còn lại | Trái | Mỗi loại: còn bao nhiêu suất nhận đơn trên số lượng đã chọn, giữ chỗ khi nhận đơn và trả lại khi đơn hủy (LOCKED D-TRADE-10). Hết thì chữ "Hết suất" | Số, chữ |
-| HCH-15 | Khoang chất thải | Cạnh khu bảo trì | Vạch đầy. Từ 70% (`Waste.WarningThreshold`, PROTOTYPE) đổi hình và chữ "Gần đầy", đầy thì chữ "Máy kẹt, cần nén" | Vạch, chữ |
+| HCH-15 | Khoang chất thải | Cạnh khu bảo trì | Vạch đầy. Từ 70% (`Waste.WarningThreshold`, PROTOTYPE) đổi hình và chữ "Gần đầy", đầy thì tam giác trên khay, bảng máy ghi "Khay đầy" | Vạch, chữ |
 | HCH-16 | Nhiệt Fabricator | Cạnh máy | Vạch nhiệt của máy. Nóng thì máy chạy chậm và chữ "Máy nóng", quá nhiệt thì dừng và chữ "Quá nhiệt" | Vạch, chữ, khói |
 | HCH-17 | Trạng thái dock | Trên mỗi dock | Trống, Có tàu, Cần reset khóa neo | Biểu tượng khóa |
 | HCH-11 | Lời nhắc thao tác | Cạnh nhân vật | "E Lấy", "E Giao", "Giữ E Nén", "Giữ E Làm mát", "Giữ E Reset", "R Từ chối" | Chữ, glyph |
@@ -763,7 +763,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.last_orders | Ngừng nhận tàu | 16 | HCH-01 |
 | lbl.tally | Tally {n} | 14 | HCH-02 |
 | lbl.waste_near | Gần đầy | 10 | HCH-15 |
-| lbl.waste_full | Máy kẹt, cần nén | 20 | HCH-15 |
+| lbl.waste_full | Khay đầy | 20 | HCH-15 |
 | lbl.heat_hot | Máy nóng | 10 | HCH-16 |
 | lbl.heat_over | Quá nhiệt | 12 | HCH-16 |
 | lbl.in_use | Đang dùng | 12 | UI-46 |

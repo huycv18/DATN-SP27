@@ -11,7 +11,7 @@ ANH, CU = "projects/game-moi/greybox-web/anh/", "a74034c"
 F = lambda n, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if b else "segoeui.ttf"), n)
 NEN = "#1B2050"
 # file, vùng phóng gần
-MUC = (("tam-concept/nen/nen-ket-chuong.webp", (720, 680, 1160, 980)), ("tam-concept/nen/nen-mo-dau.webp", (640, 640, 1010, 892)), ("ui/tranh/toi-di-dem.webp", (30, 270, 500, 590)))
+MUC = (("tam-concept/nen/nen-ket-chuong.webp", (720, 680, 1160, 980)), ("tam-concept/nen/nen-mo-dau.webp", (640, 590, 1260, 892)), ("ui/tranh/toi-di-dem.webp", (30, 270, 500, 590)))
 
 
 def mo(f, cu):

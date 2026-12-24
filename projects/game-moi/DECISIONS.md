@@ -936,4 +936,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Mọi file Asset đề cần có thể vẽ và sửa lại trong PhotoCraft nên hãy tách và vẽ ra file giúp tôi. chỉnh chu từng Assets". Brief: `briefs/dot29-file-ve-photocraft.md`.
 - Giao `.psd` nhiều lớp mở được cả PhotoCraft và Photoshop, kèm `.pcraft`. Để ở `file-craft/PhotoCraft/`, không lên GitHub.
-- Ba mẫu trước, Lead mở thử rồi mới làm loạt.
+- Ba mẫu trước, Lead mở thử rồi mới làm loạt. Lead 2026-12-24: **"Được, làm loạt"**. Chuẩn là mẫu hòm SLV-111.
