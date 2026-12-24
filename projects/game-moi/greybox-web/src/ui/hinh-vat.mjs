@@ -9,9 +9,12 @@ let vungMap = []; // [{ ten, vong: [vòng đỉnh theo u] }]
 let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
 const anh = new Map();
 
+// Bản đóng gói nhúng icon thẳng vào bảng (artifact/gom.mjs), lúc đó f đã là dữ liệu hình.
+const duong = (f) => (f.startsWith('data:') ? f : `anh/${f}`);
+
 /** icons: { mã: file }. tenCua(mã): tên hiển thị hoặc null. loai: { mã loài: tên }. */
 export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
-  file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, `anh/${f}`]));
+  file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, duong(f)]));
   theoTen = new Map();
   for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten) theoTen.set(ten, ma); }
   for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
@@ -22,7 +25,7 @@ export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
 export function napHinhMan(pictures = {}, khoang = {}, vung = []) {
   khoangTram = khoang;
   vungMap = vung;
-  man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, `anh/${f}`]));
+  man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, duong(f)]));
 }
 /** khoa thử lần lượt, null khi không có hình nào. */
 export function hinhMan(khoa, lop) {

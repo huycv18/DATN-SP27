@@ -37,12 +37,28 @@ const thay = (chu, neo, moi, lan = 1) => {
 };
 
 // Code
+// Artifact chỉ chứa 512 file một bản: icon và hình khung nhỏ nhúng thẳng vào bảng hình và CSS.
+const nhung = (f) => {
+  const b = readFileSync(join(WEB, 'anh', f));
+  if (!f.endsWith('.webp') || b.toString('latin1', 0, 4) !== 'RIFF' || b.readUInt32LE(4) + 8 !== b.length) throw new Error(`Hình hỏng hoặc chép dở: ${f}`);
+  return `data:image/webp;base64,${b.toString('base64')}`;
+};
+const bang = JSON.parse(doc(WEB, 'anh/bang-anh.json'));
+const khungCss = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => !k.startsWith('dau:')).map(([k, f]) => [k, nhung(f)]));
+bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => k.startsWith('dau:')));
+for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
+const TOI_DA_FILE = 512;
+
 const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
 for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
   if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
   if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
+  if (p === 'src/ui/kieu.mjs') {
+    chu = thay(chu, 'const hinhUi = (ten) => `anh/ui/${ten}.webp`;', `const HINH_UI = ${JSON.stringify(khungCss)};\nconst hinhUi = (ten) => HINH_UI[ten];`);
+    chu = chu.replace(/url\(anh\/ui\/([\w-]+)\.webp\)/g, (_, k) => { if (!khungCss[k]) throw new Error(`CSS gọi hình không có trong bảng: ${k}`); return `url(\${hinhUi('${k}')})`; });
+  }
   // Artifact không cho đọc ?..., vo.mjs đặt sẵn NOVENT_DIA_CHI.
   chu = chu.replace(/(?:cua\.)?\blocation\??\.search(?: \?\? '')?/g, 'globalThis.NOVENT_DIA_CHI');
   if (/ban-giao\/|\.\.\/config\/|location\??\.search/.test(chu.replace(/^\s*\/\/.*$/gm, ''))) throw new Error(`${p} còn đường dẫn ra ngoài bản gom`);
@@ -59,7 +75,7 @@ for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-
 ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json'));
 
 // Hình: chỉ file có trong bảng, thêm logo
-const bangAnh = doc(WEB, 'anh/bang-anh.json');
+const bangAnh = JSON.stringify(bang);
 ghi('anh/bang-anh.json', bangAnh);
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
@@ -103,6 +119,7 @@ for (const p of file) {
   if (/\.(mjs|json|csv|html)$/.test(p) && /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i.test(doc(ra, p))) throw new Error(`${p} có email`);
 }
 // So với lần đăng trước (da-dang.json): chỉ cần đăng file đổi, và xóa file không còn dùng.
+if (file.length > TOI_DA_FILE) throw new Error(`${file.length} file, quá ${TOI_DA_FILE} của một bản Artifact`);
 const ma = Object.fromEntries(file.map((p) => [p, createHash('sha256').update(readFileSync(join(ra, p))).digest('hex').slice(0, 16)]));
 const cu = existsSync(join(WEB, 'artifact/da-dang.json')) ? JSON.parse(doc(WEB, 'artifact/da-dang.json')).file : {};
 writeFileSync(join(ra, '..', 'da-dang-moi.json'), JSON.stringify({ file: ma }, null, 1));

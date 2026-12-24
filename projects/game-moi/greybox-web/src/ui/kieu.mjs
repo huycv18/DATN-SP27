@@ -4,11 +4,12 @@ import { bienCss, PHONG, PHONG_HUD } from './mau.mjs';
 // Montserrat (Lead chọn 2026-12-24, OFL, giấy phép ở phong/). Một file cho mọi độ đậm.
 const NAP_PHONG = '@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(phong/montserrat-wght.ttf) format("truetype")}';
 
+const hinhUi = (ten) => `anh/ui/${ten}.webp`; // gom.mjs thay dòng này để nhúng hình vào bản đóng gói
 // Khung kéo giãn của Art (anh/ui/khai-bao-ui*.json). lat: phần cắt, tran: phần hình tràn ra ngoài hộp.
 // Viền CSS vẫn dày 2 px nên thay hình không làm xê dịch bố cục. Màu nền lót bên dưới để hình chưa tải xong vẫn đọc được chữ.
 const vien = (ten, lat, tran, ruot = true) => {
   const px = String(lat).split(' ').map((v) => `${v}px`).join(' ');
-  return `border:2px solid transparent;border-image:url(anh/ui/${ten}.webp) ${lat}${ruot ? ' fill' : ''}/${px}/${tran}px round`;
+  return `border:2px solid transparent;border-image:url(${hinhUi(ten)}) ${lat}${ruot ? ' fill' : ''}/${px}/${tran}px round`;
 };
 const nut = (ten) => ['thuong', 'tro', 'bam', 'khoa'].map((t) => vien(`nut-${ten}-${t}`, 24, 10));
 const [PHU, PHU_TRO, PHU_BAM, KHOA] = nut('phu');
