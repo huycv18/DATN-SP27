@@ -834,3 +834,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Camera giữ size 5. Mức lùi 5 đến 7 ở Vực Trống chỉ thử trên bản web, mặc định tắt, vì lùi xa làm nhân vật nhỏ hơn 108 px. Thử rồi trình Lead.
 - Hệ số mật độ khu Gần và Giữa lên 0,5 trên hình mới (PROPOSED), vì đường đi dài hơn nên người giỏi không còn xong chuyến dưới 4 phút. Đổi `config/` cùng lúc với bản web.
 - Lead: "để tên tiếng anh rồi chú tích nhỏ mô tả tiếng việt bên dưới đi". Tên vùng, hẻm, ngách, cụm mốc trên map dùng tiếng Anh [TẠM], bảng ở `map.md` mục 3.11.
+
+## 2026-12-24: Dựng Demo trên web
+
+- Lead: "Triển khai dựng Demo trên Web nhé". GDM hiểu là greybox web đang có, khoác hình Concept Art v2, thêm lối vào cho người mới. Trọn chương 1, chơi một mình, chưa có âm thanh và co-op.
+- Bốn đợt D1 tới D4, đề bài: `ban-giao/greybox-web/demo-web.md`. Mỗi đợt đăng lại cùng link Artifact, link vẫn riêng tư.
