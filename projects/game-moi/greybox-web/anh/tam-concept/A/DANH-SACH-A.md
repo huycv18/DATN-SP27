@@ -5,10 +5,10 @@ Art Lead gộp vào `../../DANH-SACH.md`. Nguồn tính từ `art/C/16-concept-a
 | Mã | File | Khóa trong game | Cỡ file | px mỗi u | KB | Nguồn | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | ENV-12 | `ENV-12_a.webp` | `station-hull` | 1464 x 836 | 33 | 147 | `tram/01-ember-v2.png` | tạm, từ concept AI |
-| ENV-13 | `ENV-13_bac.webp` | `EMBER-005` | 624 x 508 | 108 | 18 | `map-ngoai/kit/ember-cua-khi.png` | tạm, từ concept AI |
-| ENV-13 | `ENV-13_nam.webp` | `EMBER-006` | 116 x 280 | 108 | 9 | `map-ngoai/kit/ember-cua-khi.png` | tạm, từ concept AI |
-| ENV-15 | `ENV-15_a.webp` | `EMBER-001` | 312 x 296 | 108 | 18 | `map-ngoai/kit/ember-coc-neo-v1.png` | tạm, từ concept AI |
-| ENV-15 | `ENV-15_b.webp` | `EMBER-002` | 312 x 296 | 108 | 18 | `map-ngoai/kit/ember-coc-neo-v2.png` | tạm, từ concept AI |
+| ENV-13 | `ENV-13_bac.webp` | `EMBER-005` | 620 x 396 | 108 | 16 | `map-ngoai/kit/ember-cua-khi.png` | tạm, từ concept AI |
+| ENV-13 | `ENV-13_nam.webp` | `EMBER-006` | 120 x 172 | 108 | 7 | `map-ngoai/kit/ember-cua-khi.png` | tạm, từ concept AI |
+| ENV-15 | `ENV-15_a.webp` | `EMBER-001` | 308 x 296 | 154 | 18 | `map-ngoai/kit/ember-coc-neo-v1.png` | tạm, từ concept AI |
+| ENV-15 | `ENV-15_b.webp` | `EMBER-002` | 308 x 296 | 154 | 18 | `map-ngoai/kit/ember-coc-neo-v2.png` | tạm, từ concept AI |
 | ENV-14 | `ENV-14_a.webp` | chưa có, tâm (4, 36), cao -2, lớp L2 | 1156 x 700 | 45 | 67 | `map-ngoai/kit/ember-san.png` | tạm, từ concept AI |
 | ENV-14 | `ENV-14_floor_a.webp` | `LM-AIRLOCK` | 768 x 480 | 48 | 50 | `map-ngoai/kit/ember-san.png` | tạm, từ concept AI |
 | ENV-18 | `ENV-18_v1.webp` | `CINDER-001` | 224 x 192 | 33 | 7 | `map-ngoai/kit/cinder-than.png` | tạm, từ concept AI |

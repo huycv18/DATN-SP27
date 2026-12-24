@@ -1,5 +1,7 @@
 # K13: bên trong Station Cinder
 
+Đồ đạc trong tranh chưa đúng tỉ lệ với người, xem `projects/game-moi/ban-giao/art/ti-le-do-vat.md` (gốc repo). Hình trong game đã thu ở ART-58.
+
 Ngày 2026-12-24. Ảnh AI (GPT), concept, người dùng duyệt 2026-12-24. Phải khai báo nếu dùng trong game. Hướng của artist, trình Lead sau.
 
 ## Bản trình (1920x1080)

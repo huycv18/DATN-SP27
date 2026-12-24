@@ -43,7 +43,7 @@ def mo_dau():
     return im.convert("RGB")
 
 def ket_chuong():
-    e = nap("ember_canh", V2 / "ember-canh/ghep_v2.py"); im = e.canh("sf3")      # đúng cảnh SF3 bản 2 đã duyệt, trước khi in nhãn
+    e = nap("ember_canh", V2 / "ember-canh/ghep_v2.py"); e.DUNG = ((0, -2.2, 2.75, 230), (1, -.45, 3.0, 184)); im = e.canh("sf3")      # cảnh SF3 bản 2 đã duyệt, trước khi in nhãn. ART-58: người phóng lên cho mặt bàn xưởng ngang hông Việt, Niamh bằng 0,8 Việt
     return toi(im, .76 * bac(XX, 1080, 1340) + .15 * bac(YY, 960, 1080) * (1 - bac(XX, 1080, 1340)))
 
 # ---------------------------------------------------------------- tờ kiểm

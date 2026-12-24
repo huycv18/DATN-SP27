@@ -1,6 +1,6 @@
 # Hình D1 cho Demo web (ART-52)
 
-Tổng 64 file, 2.41 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự động bằng `xuat.py`.
+Tổng 64 file, 2.39 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự động bằng `xuat.py`.
 
 | File | Dùng cho | Cỡ px | px mỗi u | anchorUp | Chân (u) | Hở / thò (u) | KB |
 |---|---|---|---|---|---|---|---|
@@ -13,11 +13,11 @@ Tổng 64 file, 2.41 MB. Mọi hình vẽ bằng code, chưa duyệt. Sinh tự 
 | ENV-09_da_a.webp | Mảnh nền L2, L3 khu Xa | 344 x 320 | 108 | 114 | 1.5 | 0.11 / 0.04 | 6 |
 | ENV-09_da_b.webp | Mảnh nền L2, L3 khu Xa | 348 x 292 | 108 | 116 | 1.5 | 0.05 / 0.05 | 6 |
 | ENV-09_da_c.webp | Mảnh nền L2, L3 khu Xa | 356 x 320 | 108 | 116 | 1.5 | 0.06 / 0.09 | 6 |
-| ENV-16_a.webp | Phao Recovery Corridor | 128 x 204 | 216 | 45 | 0.27 | 0.01 / 0.0 | 6 |
-| ENV-26_a.webp | Recall Beacon, chưa thấy | 288 x 428 | 216 | 101 | 0.4 | 0.0 / 0.24 | 26 |
-| ENV-26_on_a.webp | Recall Beacon, đã thấy | 288 x 428 | 216 | 101 | 0.4 | 0.0 / 0.24 | 26 |
-| ENV-27_a.webp | Oxygen Cache, còn khí | 184 x 248 | 216 | 64 | 0.4 | 0.02 / 0.0 | 12 |
-| ENV-27_used_a.webp | Oxygen Cache, đã dùng | 184 x 256 | 216 | 64 | 0.4 | 0.02 / 0.0 | 11 |
+| ENV-16_a.webp | Phao Recovery Corridor | 92 x 140 | 216 | 32 | 0.18 | 0.01 / 0.0 | 4 |
+| ENV-26_a.webp | Recall Beacon, chưa thấy | 236 x 356 | 216 | 84 | 0.4 | 0.03 / 0.12 | 21 |
+| ENV-26_on_a.webp | Recall Beacon, đã thấy | 236 x 356 | 216 | 84 | 0.4 | 0.03 / 0.12 | 21 |
+| ENV-27_a.webp | Oxygen Cache, còn khí | 136 x 184 | 216 | 47 | 0.4 | 0.11 / 0.0 | 8 |
+| ENV-27_used_a.webp | Oxygen Cache, đã dùng | 136 x 188 | 216 | 47 | 0.4 | 0.11 / 0.0 | 7 |
 | ENV-29_a.webp | Đầu cáp chập H02 | 200 x 220 | 216 | 55 | 0.35 | 0.03 / 0.09 | 6 |
 | ENV-31_x_a.webp | Miệng ống xì H03 thổi 0 độ | 376 x 368 | 216 | 117 | 1.4 x 1.1 | 0.14 / 0.05 | 19 |
 | ENV-31_xz_a.webp | Miệng ống xì H03 thổi 45 độ | 244 x 364 | 216 | 100 | 0.7 | 0.03 / 0.04 | 14 |

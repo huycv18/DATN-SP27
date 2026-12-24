@@ -87,18 +87,39 @@ def hinh_vo():
 
 DIEM = [  # mã, file, cỡ cạnh dài theo u (vat-pham.md)
     ("SLV-101", "ic_slv101_manh_vo_troi", .7), ("SLV-102", "ic_slv102_mach_quang", 1.5), ("SLV-103", "ic_slv103_tang_bang", 1.4),
-    ("SLV-104", "ic_slv104_hom_vo", 1.0), ("SLV-105", "ic_slv105_tam_vo", 2.2), ("SLV-111", "ic_slv111_hom_seed", 1.1), ("SLV-112", "ic_slv112_kho_gia_co", 1.7),
+    ("SLV-104", "ic_slv104_hom_vo", .8), ("SLV-105", "ic_slv105_tam_vo", 2.2), ("SLV-111", "ic_slv111_hom_seed", .75), ("SLV-112", "ic_slv112_kho_gia_co", 1.1),
 ]
+# ART-58: ba hòm tính theo bề ngang, không theo cạnh dài. Số là độ nở nét mực trên ảnh gốc 512 px, bù phần nét mảnh đi khi thu
+HOM = {"SLV-104": 1.7, "SLV-111": 1.2, "SLV-112": 1.4}
+
+
+def to_net(im, no):
+    """Nở nét mực dài (viền, cạnh) vào trong thêm `no` px. Đường may, ốc, dấu x là mảng nhỏ nên giữ nguyên. Bóng ngoài không đổi."""
+    a = np.array(im).astype(float)
+    toi = np.clip((92 - a[..., :3].mean(2)) / 30, 0, 1) * (a[..., 3] / 255)
+    nhan, _ = ndimage.label(toi > .4, structure=np.ones((3, 3)))
+    dai = np.bincount(nhan.ravel()) > 700
+    dai[0] = False
+    net = dai[nhan]
+    muc = np.median(a[net][:, :3], 0)
+    d = ndimage.distance_transform_edt(~net)
+    w = np.clip(no + .5 - d, 0, 1)[..., None] * (~net)[..., None]
+    a[..., :3] = a[..., :3] * (1 - w) + np.minimum(a[..., :3], muc) * w
+    return Image.fromarray(a.round().astype("uint8"), "RGBA")
+
+
 VO = hinh_vo()
 tren_map = []
 for ma, ten, u in DIEM:
     goc = mo(ICON / f"{ten}.png")
+    if ma in HOM:
+        goc = to_net(goc, HOM[ma])
     bo = [("", goc, None, ICON / f"{ten}.png")]
     if f"{ten}_vo" in VO:
         bo += [(f"_n{i}", mo(ICON / f"{ten}_nut{i}.png"), f"n{i}", ICON / f"{ten}_nut{i}.png") for i in (1, 2)]
         bo.append(("_vo", VO[f"{ten}_vo"], "done", ICON / "ghep_mon.py"))
     b = goc.getbbox(alpha_only=True)
-    k = u * PX / max(b[2] - b[0], b[3] - b[1])
+    k = u * PX / (b[2] - b[0] if ma in HOM else max(b[2] - b[0], b[3] - b[1]))
     hop = [im.getbbox(alpha_only=True) for _, im, _, _ in bo]
     # tâm ngang của khung là tâm hình nguyên, vì code lấy giữa bề ngang làm điểm neo
     cx, rong = (b[0] + b[2]) / 2, max(max(((b[0] + b[2]) / 2 - h[0], h[2] - (b[0] + b[2]) / 2)) for h in hop)
@@ -189,7 +210,7 @@ for ma, _, u in DIEM:
     assert len(bon) in (1, 4) and len({(doc[t].size, khai[t]["anchorUp"]) for t in bon}) == 1, bon
     a = [np.asarray(doc[t])[..., 3] > 128 for t in bon]
     b = doc[ma].getbbox(alpha_only=True)
-    assert abs(max(b[2] - b[0], b[3] - b[1]) - u * PX) <= 4, (ma, b)
+    assert abs((b[2] - b[0] if ma in HOM else max(b[2] - b[0], b[3] - b[1])) - u * PX) <= 4, (ma, b)
     assert abs((b[0] + b[2]) / 2 - doc[ma].width / 2) <= 1.5, ma
     if len(bon) == 4:  # nứt trùng bóng với hình nguyên, mảnh vỡ nằm trong bóng nguyên và cùng tâm
         print(ma, "IoU nứt", *[round((a[0] & m).sum() / (a[0] | m).sum(), 4) for m in a[1:3]], "vỡ ngoài bóng", round((a[3] & ~a[0]).sum() / a[3].sum(), 3), "lệch tâm px", *[round(float(v), 1) for v in np.subtract(ndimage.center_of_mass(a[3]), ndimage.center_of_mass(a[0]))])

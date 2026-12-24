@@ -4,10 +4,10 @@
    "type": "sprite",
    "file": "tam-concept/D/POD-INGRID.webp",
    "pxPerU": 216,
-   "anchorUp": 137.4,
+   "anchorUp": 120.9,
    "base": {
-    "w": 1.6,
-    "d": 0.8
+    "w": 1.4,
+    "d": 0.7
    },
    "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png, nguoi/nam-buong-ingrid-linh.png"
   },
@@ -15,10 +15,10 @@
    "type": "sprite",
    "file": "tam-concept/D/POD-LINH.webp",
    "pxPerU": 216,
-   "anchorUp": 137.4,
+   "anchorUp": 120.9,
    "base": {
-    "w": 1.6,
-    "d": 0.8
+    "w": 1.4,
+    "d": 0.7
    },
    "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png, nguoi/nam-buong-ingrid-linh.png"
   },
@@ -26,10 +26,10 @@
    "type": "sprite",
    "file": "tam-concept/D/POD-tat.webp",
    "pxPerU": 216,
-   "anchorUp": 137.4,
+   "anchorUp": 120.9,
    "base": {
-    "w": 1.6,
-    "d": 0.8
+    "w": 1.4,
+    "d": 0.7
    },
    "nguon": "art/C/16-concept-art-v2/cinder-trong/gen/c3-buong-v2-a-1.png"
   }

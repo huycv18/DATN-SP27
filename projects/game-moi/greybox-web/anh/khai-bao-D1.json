@@ -94,9 +94,9 @@
    "type": "sprite",
    "file": "ENV-16_a.webp",
    "pxPerU": 216,
-   "anchorUp": 45,
+   "anchorUp": 32,
    "base": {
-    "r": 0.27
+    "r": 0.18
    },
    "nguon": "vẽ bằng code, art/C/17-demo-web/mon.py"
   },
@@ -104,7 +104,7 @@
    "type": "sprite",
    "file": "ENV-26_a.webp",
    "pxPerU": 216,
-   "anchorUp": 101,
+   "anchorUp": 84,
    "base": {
     "r": 0.4
    },
@@ -114,7 +114,7 @@
    "type": "sprite",
    "file": "ENV-26_on_a.webp",
    "pxPerU": 216,
-   "anchorUp": 101,
+   "anchorUp": 84,
    "base": {
     "r": 0.4
    },
@@ -125,7 +125,7 @@
    "type": "sprite",
    "file": "ENV-27_a.webp",
    "pxPerU": 216,
-   "anchorUp": 64,
+   "anchorUp": 47,
    "base": {
     "r": 0.4
    },
@@ -135,7 +135,7 @@
    "type": "sprite",
    "file": "ENV-27_used_a.webp",
    "pxPerU": 216,
-   "anchorUp": 64,
+   "anchorUp": 47,
    "base": {
     "r": 0.4
    },

@@ -339,7 +339,7 @@
    "file": "tam-concept/B/SLV-104.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 83,
+   "anchorUp": 66,
    "base": {
     "w": 0.8,
     "d": 0.8
@@ -397,7 +397,7 @@
    "file": "tam-concept/B/SLV-111.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 88,
+   "anchorUp": 63,
    "base": {
     "w": 0.8,
     "d": 0.8
@@ -408,7 +408,7 @@
    "file": "tam-concept/B/SLV-112.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 135,
+   "anchorUp": 91,
    "base": {
     "w": 0.8,
     "d": 0.8

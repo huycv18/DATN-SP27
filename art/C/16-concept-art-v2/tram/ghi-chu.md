@@ -1,5 +1,7 @@
 # Concept Art v2, phần trạm (K02, K03, K18), 2026-12-24
 
+Đồ đạc trong tranh chưa đúng tỉ lệ với người, xem `projects/game-moi/ban-giao/art/ti-le-do-vat.md` (gốc repo). Hình trong game đã thu ở ART-58.
+
 **Ảnh AI (GPT), concept, người dùng duyệt 2026-12-24 kèm chỗ sửa (đã sửa). Phải khai báo nếu dùng trong game.** Hướng của artist, trình Lead sau.
 
 ## Bản trình

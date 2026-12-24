@@ -7,6 +7,7 @@ from PIL import ImageDraw
 from mon import *
 D = Path(__file__).resolve().parent; RA_ = D.parents[2] / "projects/game-moi/greybox-web/anh"
 DINH_DANG, CHAT_LUONG, HE_SO = "webp", 88, 1      # HE_SO nhân px mỗi u của mọi hình
+CO_LAI = {"ENV-26_a": .825, "ENV-26_on_a": .825, "ENV-27_a": .72, "ENV-27_used_a": .72, "ENV-16_a": .67}      # ART-58: thu vật về đúng tỉ lệ với người, mon.py giữ nguyên. Nét chia lại cho hệ số để dày bằng vật khác. base của Beacon, Cache giữ bằng Radius trong GreyboxShape, vì code phóng hình theo tỉ số hai số đó. Phao là vật trang trí, base thu theo hình
 DA_ = [f"ENV-07_{t}" for t in "abcdef"]
 # khóa trong use. Dòng đầu là khóa Tech Lead đã chốt (đầu greybox-web/anh/DANH-SACH.md và KIEN-TRUC.md), dòng "đề xuất" là khóa code chưa có
 USE = {"Wreck": ["VL-xac"], "Asteroid": DA_, "cluster": ["VL-moc"] + DA_, "bank": ["VL-bo"] + DA_, "rim": DA_, "plug": ["plug_a", "plug_b"], "keel": ["VL-keel"], "keel:floor": ["VL-keel_floor"], "keel:roof": ["VL-keel_roof"], "beacon": ["ENV-26_a", "ENV-26_on_a"], "cache": ["ENV-27_a", "ENV-27_used_a"], "H01": ["ENV-28_a"],
@@ -24,7 +25,7 @@ def do_khop(im, neo, U, b):
     n = Image.new("L", (W, H)); ImageDraw.Draw(n).polygon([(W / 2 + a * U, H - neo - e * U) for a, e in c], fill=255); n = np.asarray(n) > 0; tren = np.zeros_like(n); cot = n.any(0); day = H - 1 - n[::-1].argmax(0); Y = np.arange(H)[:, None]; tren = cot & (Y <= day); vung = tren if tren.any() else n; tho = (distance_transform_edt(~vung) * al).max() / U
     return round(float(ho), 2), round(float(tho), 2)
 def lam(ten):
-    t0 = time.time(); f, k = MON[ten]; canh, chat, khung, son = f(); U = round(k["U"] * HE_SO); im, neo = ve(canh, chat, khung, U, son, **{a: k[a] for a in ("net", "hat", "nguong", "sau", "dam") if a in k}); ghi(im, ten)
+    t0 = time.time(); f, k = MON[ten]; canh, chat, khung, son = f(); U = round(k["U"] * HE_SO); co = CO_LAI.get(ten, 1); k = k | {"base": {"r": round(k["base"]["r"] * co, 2)}} if ten == "ENV-16_a" else k; im, neo = ve(canh, chat, khung, round(U * co), son, **{a: k[a] / co if a == "net" else k[a] for a in ("net", "hat", "nguong", "sau", "dam") if a in k}); ghi(im, ten)
     if k.get("lop"): neo = round(neo)      # mảnh nền: gốc khối đã đặt ở tâm mặt trên
     ho, tho = do_khop(im, neo, U, k["base"]) if "base" in k and not k.get("lop") else ("-", "-"); print(ten, im.size, neo, "hở", ho, "thò", tho, round(time.time() - t0), "s", flush=True)
     return ten, dict(type="sprite", file=f"{ten}.{DINH_DANG}", pxPerU=U, anchorUp=neo, **({"base": k["base"]} if "base" in k else {}), **({"state": k["state"]} if "state" in k else {}), **({"banKinh": [1.6, 4.7] if "_to_" in ten else [0, 1.6]} if ten.startswith("ENV-07") else {})), dict(dung=k["dung"], co=im.size, ho=ho, tho=tho)

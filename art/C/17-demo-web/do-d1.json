@@ -85,16 +85,16 @@
    "type": "sprite",
    "file": "ENV-16_a.webp",
    "pxPerU": 216,
-   "anchorUp": 45,
+   "anchorUp": 32,
    "base": {
-    "r": 0.27
+    "r": 0.18
    }
   },
   "ENV-26_a": {
    "type": "sprite",
    "file": "ENV-26_a.webp",
    "pxPerU": 216,
-   "anchorUp": 101,
+   "anchorUp": 84,
    "base": {
     "r": 0.4
    }
@@ -103,7 +103,7 @@
    "type": "sprite",
    "file": "ENV-26_on_a.webp",
    "pxPerU": 216,
-   "anchorUp": 101,
+   "anchorUp": 84,
    "base": {
     "r": 0.4
    },
@@ -113,7 +113,7 @@
    "type": "sprite",
    "file": "ENV-27_a.webp",
    "pxPerU": 216,
-   "anchorUp": 64,
+   "anchorUp": 47,
    "base": {
     "r": 0.4
    }
@@ -122,7 +122,7 @@
    "type": "sprite",
    "file": "ENV-27_used_a.webp",
    "pxPerU": 216,
-   "anchorUp": 64,
+   "anchorUp": 47,
    "base": {
     "r": 0.4
    },
@@ -456,8 +456,8 @@
   "ENV-16_a": {
    "dung": "Phao Recovery Corridor",
    "co": [
-    128,
-    204
+    92,
+    140
    ],
    "ho": 0.01,
    "tho": 0.0
@@ -465,37 +465,37 @@
   "ENV-26_a": {
    "dung": "Recall Beacon, chưa thấy",
    "co": [
-    288,
-    428
+    236,
+    356
    ],
-   "ho": 0.0,
-   "tho": 0.24
+   "ho": 0.03,
+   "tho": 0.12
   },
   "ENV-26_on_a": {
    "dung": "Recall Beacon, đã thấy",
    "co": [
-    288,
-    428
+    236,
+    356
    ],
-   "ho": 0.0,
-   "tho": 0.24
+   "ho": 0.03,
+   "tho": 0.12
   },
   "ENV-27_a": {
    "dung": "Oxygen Cache, còn khí",
    "co": [
-    184,
-    248
+    136,
+    184
    ],
-   "ho": 0.02,
+   "ho": 0.11,
    "tho": 0.0
   },
   "ENV-27_used_a": {
    "dung": "Oxygen Cache, đã dùng",
    "co": [
-    184,
-    256
+    136,
+    188
    ],
-   "ho": 0.02,
+   "ho": 0.11,
    "tho": 0.0
   },
   "ENV-29_a": {

@@ -41,6 +41,7 @@ def tach(ten, p):
     im, P = p["anh"](), p["P"]; co = im.size; M = lambda *q: np.asarray(che(co, *q)) / 255.; sil = vo(im, p); cua = M(*p["cua"].values()) if p["cua"] else 0 * sil; viec = {}; chung = 0 * sil
     truoc = np.zeros_like(sil)                                                                            # lớp khai trước đứng gần camera hơn, che phần của lớp sau
     for t, l in p["lop"].items():
+        if "roi" in l: continue
         m = np.minimum(M(l.get("ve") or bao(P, *l.get("khoi", l["foot"]), l["h"])), sil) * (1 - cua) * (1 - truoc); truoc = np.maximum(truoc, m); viec[t] = (m, l)
         if "shared" in l: chung = np.maximum(chung, m)
     for t, q in p["cua"].items(): viec[f"{t}_dong"] = (M(q) * sil, p["cua_khai"][t]) if t in p.get("cua_khai", {}) else None
@@ -49,11 +50,13 @@ def tach(ten, p):
     else: n = sil * (1 - cua) * (1 - binary_erosion(chung > .5, iterations=2)); n *= binary_dilation(binary_opening(n > .3, iterations=2), iterations=2)      # lót 2 px dưới mép lớp cho khỏi hở, rồi bỏ nét mảnh sót
     m, _ = label(n > .1); g = np.bincount(m.ravel()); g[0] = 0; n = n * (m == g.argmax())
     viec = {"nen": (n, {}), **{t: v for t, v in viec.items() if v}, **{t: (M(*q), {"foot": None, "at": a}) for t, (q, a) in p.get("roi", {}).items()}}
-    bang, hinh = {}, {}
+    bang, hinh = {}, {}; mon = p["mon"]() if "mon" in p else {}; viec |= {t: (None, l) for t, l in p["lop"].items() if "roi" in l}
     for t, (a, l) in viec.items():
-        q = im.convert("RGBA"); q.putalpha(Image.fromarray((a * 255).round().astype("uint8"))); x0, y0, x1, y1 = q.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox(); o = (x0 - 4, y0 - 4, x1 + 4, y1 + 4); q = q.crop(o)
-        f = l.get("foot"); at = l.get("at") or (list(f[:2]) if f else list(p["o"][:2])); u, v = P(*at); n = f"PH-{ten}_{t}"; q.save(RA / f"{n}.webp", quality=90, method=6); hinh[t] = q
-        bang[n] = {"type": "room", "file": f"tam-concept/D/{n}.webp", "pxPerU": p["u"], "at": list(at), "anchor": [round(u - o[0], 1), round(v - o[1], 1)], **({"foot": [[f[0], f[1]], [f[2], f[1]], [f[2], f[3]], [f[0], f[3]]], "h": l["h"]} if f else {}), "room": ten, **{i: l[i] for i in ("shared", "door", "state") if i in l}, **({"show": "own" if f[0] >= p["o"][2] - .1 or f[1] >= p["o"][3] else "unless-shared"} if "shared" in l else {}), "nguon": p["nguon"]}
+        if a is None: q, u_, (nx, ny) = mon[l["roi"]]      # món rời có mật độ px riêng
+        else: q, u_ = im.convert("RGBA"), p["u"]; q.putalpha(Image.fromarray((a * 255).round().astype("uint8")))
+        x0, y0, x1, y1 = q.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox(); o = (x0 - 4, y0 - 4, x1 + 4, y1 + 4); q = q.crop(o)
+        f = l.get("foot"); at = l.get("at") or (list(f[:2]) if f else list(p["o"][:2])); u, v = P(*at) if a is not None else (nx, ny); n = f"PH-{ten}_{t}"; q.save(RA / f"{n}.webp", quality=90, method=6); hinh[t] = q
+        bang[n] = {"type": "room", "file": f"tam-concept/D/{n}.webp", "pxPerU": round(u_, 2), "at": list(at), "anchor": [round(u - o[0], 1), round(v - o[1], 1)], **({"foot": [[f[0], f[1]], [f[2], f[1]], [f[2], f[3]], [f[0], f[3]]], "h": l["h"]} if f else {}), "room": ten, **{i: l[i] for i in ("shared", "door", "state") if i in l}, **({"show": "own" if f[0] >= p["o"][2] - .1 or f[1] >= p["o"][3] else "unless-shared"} if "shared" in l else {}), "nguon": p["nguon"]}
     return hinh, bang
 
 
@@ -64,22 +67,22 @@ def thu_tu(bang, ten, nguoi, vat={}):
     return json.loads(subprocess.run(["node", "--input-type=module", "-e", js, "--", json.dumps(vat)], cwd=WEB, capture_output=True, text=True, check=True).stdout)
 
 
-def to_kiem(ten, p, hinh, bang, S=83, vat={}, duoi=""):
-    """vat: tên -> (ảnh, khai báo sprite, x, z, cao) đặt thêm vào phòng."""
+def to_kiem(ten, p, hinh, bang, S=83, vat={}, duoi="", net=True):
+    """vat: tên -> (ảnh, khai báo sprite, x, z, cao) đặt thêm vào phòng. net: vẽ nét va chạm, thân người và số."""
     (x0, z0, x1, z1) = p["o"]; W, H = max(1920, round((x1 - x0 + z1 - z0) * .7071 * S + 260)), max(1080, round((x1 - x0 + z1 - z0) * .5 * S + 330)); to = Image.new("RGB", (W, H), "#121236"); d = ImageDraw.Draw(to); f = S / p["u"]
     OX, OY = W / 2 - ((x0 - z0) + (x1 - z1)) / 2 * .7071 * S, H - 60 + (x0 + z0) / 2 * S; M = lambda x, z, h=0: (OX + (x - z) * .7071 * S, OY - ((x + z) * .5 + h * .7071) * S)
     viet = Image.open(C.parent / "16-concept-art-v2/nhan-vat/dang/viet-bay-1.png").convert("RGBA"); viet = viet.crop(viet.getbbox()); viet = viet.resize((round(viet.width * S / viet.height), S), Image.LANCZOS)
-    def dan(t): b = bang[f"PH-{ten}_{t}"]; im = hinh[t]; q = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS); x, y = M(*b["at"]); to.paste(q, (round(x - b["anchor"][0] * f), round(y - b["anchor"][1] * f)), q)
+    def dan(t): b = bang[f"PH-{ten}_{t}"]; im = hinh[t]; f = S / b["pxPerU"]; q = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS); x, y = M(*b["at"]); to.paste(q, (round(x - b["anchor"][0] * f), round(y - b["anchor"][1] * f)), q)
     for t in [t for t in hinh if "foot" not in bang[f"PH-{ten}_{t}"] and t != "nen"] + ["nen"]: dan(t)
     day = thu_tu(bang, ten, p["nguoi"], vat)
     for t in day:
         if t in p["nguoi"]: x, y = M(*p["nguoi"][t], .25); to.paste(viet, (round(x - viet.width / 2), round(y - S)), viet)
         elif t in vat: im, b, x, z, h = vat[t]; g = S / b["pxPerU"]; q = im.resize((round(im.width * g), round(im.height * g)), Image.LANCZOS); x, y = M(x, z, h); to.paste(q, (round(x - q.width / 2), round(y + b["anchorUp"] * g - q.height)), q)
         else: dan(t)
-    for w in json.loads((WEB.parent / "ban-giao/greybox-web/greybox-map.json").read_text("utf8"))["CinderScene"]["Walls"]:      # vách va chạm của game quanh phòng
+    for w in json.loads((WEB.parent / "ban-giao/greybox-web/greybox-map.json").read_text("utf8"))["CinderScene"]["Walls"] if net else ():      # vách va chạm của game quanh phòng
         (x, z), (a, b) = w["Center"], w["Size"]; q = [max(x - a / 2, x0 - .2), max(z - b / 2, z0 - .2), min(x + a / 2, x1 + .2), min(z + b / 2, z1 + .2)]
         if q[0] < q[2] and q[1] < q[3]: q = [M(*c) for c in ((q[0], q[1]), (q[2], q[1]), (q[2], q[3]), (q[0], q[3]))]; d.line(q + q[:1], fill=(255, 70, 210), width=2)
-    for n, (x, z) in p["nguoi"].items(): q = [M(x + BK * np.cos(i * np.pi / 16), z + BK * np.sin(i * np.pi / 16)) for i in range(33)]; d.line(q, fill=(255, 220, 90), width=2); u, v = M(x, z, .25); v -= S + 15; d.ellipse((u - 13, v - 13, u + 13, v + 13), fill=(38, 42, 79), outline=(255, 220, 90), width=2); d.text((u, v), n, font=font(17), fill=(255, 220, 90), anchor="mm")
+    for n, (x, z) in p["nguoi"].items() if net else (): q = [M(x + BK * np.cos(i * np.pi / 16), z + BK * np.sin(i * np.pi / 16)) for i in range(33)]; d.line(q, fill=(255, 220, 90), width=2); u, v = M(x, z, .25); v -= S + 15; d.ellipse((u - 13, v - 13, u + 13, v + 13), fill=(38, 42, 79), outline=(255, 220, 90), width=2); d.text((u, v), n, font=font(17), fill=(255, 220, 90), anchor="mm")
     d.text((36, 26), f"Nhóm D, phòng {ten}", font=font(28), fill="#F3EFE6")
     for i, t in enumerate((f"Cỡ thật {S} px mỗi u, tranh gốc {p['u']} px mỗi u", "Hình tạm, từ concept AI", "Hồng: vách va chạm. Vàng: thân người", "Thứ tự vẽ do hàm của game tính")): d.text((36, 74 + i * 27), t, font=font(18, False), fill="#BEBCD8")
     to.save(C / f"to-kiem-D-{ten}{duoi}.png")
