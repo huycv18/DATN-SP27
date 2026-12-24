@@ -47,6 +47,8 @@ Bản 1 (`nguoi/chinh/dang-*.png`) bị người dùng trả lại 2026-12-24: h
 | 2 | Áo khoác ngắn ngang eo, cổ đứng, tay xắn. Loa dịch gắn ở vai, dây tai nghe nối xuống máy ở đai |
 | 3 | Bộ đồ gọn kiểu sứ giả: áo gi-lê dài ôm eo, khăn quàng vai có dải thẻ màu, mỗi màu một thứ tiếng |
 
+**Người dùng chọn hướng 3 (2026-12-24).** Bản 3 sửa cổ ngắn lại, tối đa ba thẻ màu, máy dịch rõ loa và màn sóng âm.
+
 GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây là hướng của artist, chọn xong thì trình Huy sửa GDD.
 
 - Giao `nguoi/chinh/dang-ingrid-v2.png` và `nguoi/chinh/dang-linh-v2.png` (ba hướng cạnh nhau). Cả hai đặt cạnh Việt và Niamh, có hàng tô đen, hàng cỡ thật và **bảng đo tỉ lệ** đầu, eo, hông, cổ chân so với Việt và Niamh.
