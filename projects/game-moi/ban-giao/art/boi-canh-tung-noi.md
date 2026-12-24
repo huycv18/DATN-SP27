@@ -135,8 +135,8 @@ Cỡ ghi dài x rộng x cao theo u. "Phẳng" là nằm trên sàn hoặc trên
 | Mã | Tên | Nhìn thấy gì | Cỡ (u) | Lớp | Va chạm | Dùng ở | Đợt |
 |---|---|---|---|---|---|---|---|
 | DEC-091 | Vòng cửa khí | Vành cửa tròn dày, bản lề to, viền LED, hai đèn báo xoay. Bản lành và bản kẹt mở | Lọt lòng 4, nhô 0,3 | L1 | Không, ôm lỗ cửa có sẵn | C1. KH02 dùng vòng cửa đã vẽ, thêm đèn báo | 30.1 |
-| DEC-092 | Bàn holo | Bàn chung mặt kính tối, bản đồ bãi vỡ chiếu nổi phía trên, viền LED. Bản tắt và bản chiếu | 1,4 x 0,9 x 0,55, holo cao tới 1,8 | L1 | Có | HUB | 30.1 |
-| DEC-093 | Tổ máy xưởng | Năm khối ghép liền nhau: phễu vật liệu, lò tinh chế, bàn chế tạo có tay máy, máy in vật liệu, kệ thành phẩm. Phải khác hẳn Fabricator ở cảng | Phễu 0,45 x 0,9 x 1,2. Lò 0,9 x 0,5 x 1,7. Bàn 1,2 x 0,45, tay máy cao 2,2. Máy in 0,4 x 0,6 x 1,2. Kệ 0,4 x 0,7 x 1,6 | L1 | Có, sát vách | KH05 | 30.1 |
+| DEC-092 | Bàn holo | Bàn chung mặt kính tối, bản đồ bãi vỡ chiếu nổi phía trên, viền LED. Bản tắt và bản chiếu | 2,1 x 1,35 x 0,55, holo cao tới 2 | L1 | Có | HUB | 30.1 |
+| DEC-093 | Tổ máy xưởng | Năm khối ghép liền nhau: phễu vật liệu, lò tinh chế, bàn chế tạo có tay máy, máy in vật liệu, kệ thành phẩm. Phải khác hẳn Fabricator ở cảng | Phễu 0,7 x 1,35 x 1,6. Lò 1,35 x 0,7 x 2,2. Bàn 1,6 x 0,7, tay máy cao 2,6. Máy in 0,6 x 0,9 x 1,5. Kệ 0,6 x 1 x 1,9 | L1 | Có, sát vách | KH05 | 30.1 |
 | DEC-094 | Đồ hồi sức | Trụ truyền dịch, màn hình nhịp tim, tủ thuốc có dấu cộng. Ba món rời | 0,3 đến 0,8, cao 1,2 | L1 | Không | KH01, C3, C5 bản tắt | 30.2 |
 | DEC-095 | Trụ nạp Oxy | Hai bình cắm vào trụ, đồng hồ áp. Dáng thấp và gắn vách, khác Oxygen Cache | 0,8 x 0,3 x 1 | L1 | Không | KH02 | 30.2 |
 | DEC-096 | Đồ nghề xưởng | Ê tô, máy hàn, khay mạt kim loại, cờ lê, kìm, cuộn băng dán. Sáu món rời, không giống bảy dụng cụ của người chơi | 0,3 đến 0,7 | L1 | Không | KH04, KH05, KH13, HUB | 30.1 |
@@ -153,8 +153,8 @@ Mức tối thiểu cho mỗi phòng (brief đợt 30): 3 màn hình trở lên,
 | DEC-101 | Bảng điều khiển vách | Nút, cần gạt, đồng hồ số, hai màn nhỏ. Bản cao và bản thấp cho vách nam, tây | 1,4 x 0,3 x 1, nhô 0,2 | L1 | Không | Mọi phòng, bến | 30.1 |
 | DEC-102 | Cụm ba màn hình | Khung tay đỡ, ba màn lệch cỡ, dùng lẻ từng màn được. Nội dung thay theo phòng. Bản sáng, bản nhiễu, bản vỡ | 1,8 x 0,2 x 1, màn lớn 1 x 0,6 | L1 | Không | Mọi phòng | 30.1 |
 | DEC-103 | Bảng holo | Hình chiếu nổi trên đế, thấy xuyên, rung nhẹ. Bản tắt chỉ còn đế | 0,8 x 0,8, hình cao 1,2 | L1, Ánh sáng | Không | KH05, KH06, C7 | 30.1 |
-| DEC-104 | Tủ máy chủ | Nhiều ngăn, đèn nhỏ nháy lệch nhịp, quạt quay. Bản chạy và bản chết bật cánh | 0,8 x 0,5 x 1,5. Bản mỏng cho Ember 0,8 x 0,3 x 1,2 | L1, L2 | Có, sát vách | HUB, KH, C1, C2, C5, C7, NG-9 | 30.1 |
-| DEC-105 | Máy tuần hoàn khí | Lồng quạt, bình lọc, ống to nối lên trần. Bản đứng và bản gắn vách nhô 0,3 | 1,4 x 0,7 x 1,6. Bản gắn vách cho Ember 0,8 x 0,3 x 1 | L1 | Bản đứng: có, sát vách | Mọi phòng có người ở, C1, C2 | 30.1 |
+| DEC-104 | Tủ máy chủ | Nhiều ngăn, đèn nhỏ nháy lệch nhịp, quạt quay. Bản chạy và bản chết bật cánh | 0,8 x 0,5 x 1,5. Bản mỏng cho Ember 0,8 x 0,4 x 1,5 | L1, L2 | Có, sát vách | HUB, KH, C1, C2, C5, C7, NG-9 | 30.1 |
+| DEC-105 | Máy tuần hoàn khí | Lồng quạt, bình lọc, ống to nối lên trần. Bản đứng và bản gắn vách nhô 0,3 | 1,4 x 0,7 x 1,6. Bản gắn vách cho Ember 1,2 x 0,4 x 1,4 | L1 | Bản đứng: có, sát vách | Mọi phòng có người ở, C1, C2 | 30.1 |
 | DEC-106 | Hộp điện hở | Cầu dao, bó cáp màu. Bản lành, bản hỏng có tàn lửa nhỏ | 0,8 x 0,2 x 0,8 | L1, L2 | Không | Mọi phòng, bến, vỏ tàu | 30.1 |
 | DEC-107 | Tay máy trên ray trần | Ray chạy ngang phòng, tay gập, đầu kẹp. Bản gãy thõng | Ray 1,5 đến 6, tay 0,8 đến 1,2 | L0 | Không | KH03, KH05, C2 | 30.1 |
 | DEC-108 | Drone bảo trì | Thân tròn dẹt, một mắt sáng. Bản đậu trên đế sạc, bản bay, bản rơi | 0,4, đế 0,8 x 0,3 | L1, L2 | Không | Bến, HUB, C2, VG2, VG4 | 30.1 |
@@ -319,37 +319,37 @@ Chồng thùng ở đây xếp sâu 0,7 u thay vì 0,8 u để không lấn vệ
 
 ### 3.3 HUB Trung tâm và KH05 Xưởng
 
-**Phòng Ember lấy cỡ theo tranh trạm** (GDM quyết 2026-12-25). Gốc tọa độ là giữa tranh, x lên phải, y lên trái, cùng hệ với `greybox-web/src/tram` và file cảnh HUB, KH05. Số dưới là mép mặt sàn, đo từ tranh, sai khoảng 0,1 u. Vòng tường trong dữ liệu trạm rộng hơn 1 đến 1,5 u vì tính cả mặt vách dựng đứng.
+**Phòng Ember lấy cỡ theo tranh trạm** (GDM quyết 2026-12-25). Tỉ lệ: **1 u bằng 55 px trên tranh 1920 x 1080** (GDM quyết 2026-12-25, trước là 83 px). Gốc tọa độ là giữa tranh, x lên phải, y lên trái. Số dưới là mép mặt sàn, đo từ tranh, sai khoảng 0,15 u. Vòng tường trong dữ liệu trạm rộng hơn 1,5 đến 2 u vì tính cả mặt vách dựng đứng. Cảng không đổi tỉ lệ.
 
 | Phòng | Sàn, x | Sàn, y | Cỡ (u) | Tâm | Chu vi (u) | Cửa ở |
 |---|---|---|---|---|---|---|
-| HUB | -5,4 đến 0,9 | -1,7 đến 4,6 | 6,3 x 6,3 | (-2,2, 1,5) | 21 | Tám cửa, xem bảng cụm |
-| KH01 | -5,1 đến -2,5 | 5,1 đến 7,8 | 2,6 x 2,7 | (-3,8, 6,4) | 9,1 | Nam, x -4,2 đến -3,2 |
-| KH02 | 1,9 đến 4,2 | 1,7 đến 3,6 | 2,4 x 2 | (3,1, 2,6) | 7,4 | Tây, y 2,2 đến 3 |
-| KH03 | 1,9 đến 4,1 | -1 đến 1 | 2,2 x 2,1 | (3, 0) | 7,2 | Tây, y -0,2 đến 0,5 |
-| KH04 | -5,2 đến -2,5 | -5,2 đến -2,7 | 2,6 x 2,5 | (-3,9, -3,9) | 9,2 | Bắc, x -4,1 đến -3,2 |
-| KH05 | -1,9 đến 0,6 | 5,2 đến 7,9 | 2,5 x 2,7 | (-0,7, 6,5) | 8,9 | Nam, x -1,1 đến 0 |
-| KH06 | -1,9 đến 0,8 | -5,1 đến -2,3 | 2,7 x 2,8 | (-0,5, -3,7) | 9 | Bắc, x -1 đến -0,2 |
+| HUB | -8,15 đến 1,35 | -2,55 đến 6,95 | 9,6 x 9,6 | (-3,3, 2,25) | 31,7 | Tám cửa, xem bảng cụm |
+| KH01 | -7,7 đến -3,8 | 7,7 đến 11,8 | 4 x 4,1 | (-5,75, 9,65) | 13,7 | Nam, x -6,35 đến -4,85 |
+| KH02 | 2,85 đến 6,35 | 2,55 đến 5,45 | 3,6 x 2,9 | (4,7, 3,95) | 11,2 | Tây, y 3,3 đến 4,55 |
+| KH03 | 2,85 đến 6,2 | -1,5 đến 1,5 | 3,3 x 3,1 | (4,55, 0) | 10,9 | Tây, y -0,3 đến 0,75 |
+| KH04 | -7,85 đến -3,8 | -7,85 đến -4,1 | 4 x 3,8 | (-5,9, -5,9) | 13,9 | Bắc, x -6,2 đến -4,85 |
+| KH05 | -2,85 đến 0,9 | 7,85 đến 11,95 | 3,9 x 4 | (-1,05, 9,8) | 13,4 | Nam, x -1,65 đến 0 |
+| KH06 | -2,85 đến 1,2 | -7,7 đến -3,45 | 4 x 4,3 | (-0,75, -5,6) | 13,6 | Bắc, x -1,5 đến -0,3 |
 | KH07 | 1,5 đến 7,4 | -8,2 đến -2,1 | 7,1 x 2,9, xoay 45 độ | (4,4, -5,1) | 17,8 | Hành lang ở góc tây bắc |
-| KH13 | -9,6 đến -6,3 | -1,2 đến 2,2 | 3,4 x 3,5 | (-7,9, 0,5) | 11,9 | Đông, y -0,1 đến 0,9 |
+| KH13 | -14,5 đến -9,5 | -1,8 đến 3,3 | 5,1 x 5,2 | (-11,95, 0,75) | 18 | Đông, y -0,15 đến 1,35 |
 
 **Luật riêng cho Ember, vì phòng nhỏ:**
-- Phòng dưới 5 u: 2 màn hình, 1 cụm chính, 1 cụm phụ là đủ. Cụm được ngắn hơn 3 u. Không ép đủ 60% vách.
-- Lối đi giữa phòng rộng ít nhất 1 u.
-- Vách trong tranh cao khoảng 1,4 u, nên cụm chính cao 1,6 đến 2,2 u, không theo mức 2,5 đến 3,5 u.
-- Máy đã có trong tranh (bàn, tủ, tời, buồng, Fabricator, động cơ) giữ nguyên chỗ. Cụm mới bọc quanh hoặc gắn lên chúng.
+- Phòng dưới 6 u: 2 màn hình, 1 cụm chính, 1 cụm phụ là đủ. Cụm được ngắn hơn 3 u. Không ép đủ 60% vách.
+- Lối đi giữa phòng rộng ít nhất 1,4 u, bằng lòng cửa.
+- Vách trong tranh cao khoảng 2,1 u, nên cụm chính cao 2,2 đến 2,8 u, không theo mức 2,5 đến 3,5 u.
+- Máy đã có trong tranh (bàn, tủ, tời, buồng, Fabricator, động cơ) giữ nguyên chỗ. Cụm mới bọc quanh hoặc gắn lên chúng. Món nào thành quá cao so với người thì vẽ lại thấp hơn, bảng ở cuối mục này.
 
-**HUB, bát giác 6,3 x 6,3 u, tâm (-2,2, 1,5)**
+**HUB, bát giác 9,6 x 9,6 u, tâm (-3,3, 2,25)**
 
 - **Chức năng:** chỗ chung, nối tám phòng. Bàn chuyến đi tiếp theo ở đây.
-- **Vật chính:** bàn holo DEC-092 ở đúng tâm phòng, bản đồ bãi vỡ chiếu nổi cao tới 1,8 u. Cửa nào mở ra cũng nhìn thấy.
+- **Vật chính:** bàn holo DEC-092 ở đúng tâm phòng, bản đồ bãi vỡ chiếu nổi cao tới 2 u. Cửa nào mở ra cũng nhìn thấy.
 - **Dây chuyền:** mọi phòng báo về bàn holo. Từ mỗi cửa có một máng cáp sàn DEC-120 kèm LED chạy thẳng về bàn. Phòng nào chạy thì máng của phòng đó sáng. Bàn đẩy tin lên vách trạng thái ở vát đông bắc, mặt vách nhìn thẳng ra người chơi.
 - **Câu chuyện:** Chỗ mọi cửa mở ra. Lúc đầu chỉ là lối đi của một trạm chết, về sau là phòng khách của cả nhà.
 - **Hình lớn:** bàn holo DEC-092. Lúc hỏng, bàn vẫn đứng đó, không chiếu gì, một góc bị tấm trần DEC-077 đè.
 - **Chi tiết nhỏ:** ghế DEC-067 quanh bàn, hai camera DEC-111, cửa DEC-109 và biển DEC-116 ở tám cửa, vạch dẫn DEC-053, tấm sàn DEC-050, vết mòn DEC-052. Đồ của người ở: xem bảng trạng thái.
 - **Dòng chảy:** lúc hỏng có hơi rò DEC-031 ở vách bắc. Đã sửa thì quạt DEC-105 quay, holo rung nhẹ.
 - **Ánh sáng:** lúc hỏng chỉ có một đèn khẩn DEC-085, một đoạn LED chập chờn và ánh cam hắt ra từ ba phòng còn chạy. Đã sửa thì bàn holo lam nhạt là chỗ sáng nhất, LED mép trần sáng đều, cam ấm hắt ra từ từng cửa phòng đang chạy.
-- **Chỗ để trống:** từ mép bàn tới cụm gần nhất ít nhất 1,7 u, và lối thẳng rộng 1 u tới từng cửa trong tám cửa. Quanh bàn chỉ có ghế (không va chạm), vạch dẫn, LED sàn, vết mòn và tấm vá.
+- **Chỗ để trống:** từ mép bàn tới cụm gần nhất ít nhất 2,5 u, và lối thẳng rộng 1,4 u tới từng cửa trong tám cửa. Quanh bàn chỉ có ghế (không va chạm), vạch dẫn, LED sàn, vết mòn và tấm vá.
 
 | Mốc | Thay đổi |
 |---|---|
@@ -361,13 +361,13 @@ Chồng thùng ở đây xếp sâu 0,7 u thay vì 0,8 u để không lấn vệ
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-19 Bàn holo | Gom tin mọi phòng | Giữa phòng | 0,55, holo tới 1,8 | Bàn DEC-092, tám máng cáp sàn DEC-120, LED sàn DEC-100 | Mọi cụm: máng cáp sàn, LED sàn |
-| CUM-20 Vách trạng thái | Báo phòng nào hỏng, phòng nào chạy | Vát đông bắc, giữa cửa KH05 và KH02, dài 1,8 | 2,2, cụm chính | Màn sơ đồ trạm lớn DEC-102 mỗi phòng một ô, hai màn nhỏ, khung DEC-120 | CUM-21: ống vòng trên cửa KH05, máng cáp trần. CUM-24: ống vòng trên cửa KH02, máng cáp trần |
-| CUM-21 Máy thở của trạm | Lọc khí cho cả trạm | Bắc x -3 đến -1,5, giữa cửa KH01 và KH05 | 1,6 | Máy DEC-105 bản gắn vách, tủ DEC-104 bản mỏng, ống DEC-060 | CUM-22: ống vòng trên cửa KH01, máng cáp trần |
-| CUM-22 Trạm drone | Sạc drone, theo dõi việc sửa | Vát tây bắc, dài 2,2 | 1,2 | Đế sạc DEC-108, cụm màn DEC-102 bản thấp, hộp DEC-106 | CUM-23: máng cáp chân vách, LED chân vách |
-| CUM-23 Máy chủ | Giữ dữ liệu của trạm | Tây y 1 đến 2,8 | 1 | Hai tủ DEC-104 bản mỏng, ống DEC-060 | CUM-22: máng cáp chân vách, LED chân vách |
-| CUM-24 Khóa cửa đông | Điều khiển cửa khí và kho | Đông y 0,7 đến 1,7, giữa cửa KH02 và KH03 | 1,6 | Bảng DEC-101, hai bảng khóa của DEC-109 | CUM-20: ống, máng cáp trần |
-| CUM-25 Điều phối nam | Điều khiển neo và liên lạc | Nam x -3 đến -1,3, giữa cửa KH04 và KH06 | 0,9 | Bảng DEC-101 bản thấp, ống DEC-060, DEC-106 | CUM-23: máng cáp chân vách, LED chân vách |
+| CUM-19 Bàn holo | Gom tin mọi phòng | Giữa phòng | 0,55, holo tới 2 | Bàn DEC-092, tám máng cáp sàn DEC-120, LED sàn DEC-100 | Mọi cụm: máng cáp sàn, LED sàn |
+| CUM-20 Vách trạng thái | Báo phòng nào hỏng, phòng nào chạy | Vát đông bắc, giữa cửa KH05 và KH02, dài 2,7 | 2,8, cụm chính | Màn sơ đồ trạm lớn DEC-102 mỗi phòng một ô, hai màn nhỏ, khung DEC-120 | CUM-21: ống vòng trên cửa KH05, máng cáp trần. CUM-24: ống vòng trên cửa KH02, máng cáp trần |
+| CUM-21 Máy thở của trạm | Lọc khí cho cả trạm | Bắc x -4,55 đến -2,25, giữa cửa KH01 và KH05 | 1,9 | Máy DEC-105 bản gắn vách, tủ DEC-104 bản mỏng, ống DEC-060 | CUM-22: ống vòng trên cửa KH01, máng cáp trần |
+| CUM-22 Trạm drone | Sạc drone, theo dõi việc sửa | Vát tây bắc, dài 3,3 | 1,2 | Đế sạc DEC-108, cụm màn DEC-102 bản thấp, hộp DEC-106 | CUM-23: máng cáp chân vách, LED chân vách |
+| CUM-23 Máy chủ | Giữ dữ liệu của trạm | Tây y 1,5 đến 4,25 | 1 | Hai tủ DEC-104 bản mỏng, ống DEC-060 | CUM-22: máng cáp chân vách, LED chân vách |
+| CUM-24 Khóa cửa đông | Điều khiển cửa khí và kho | Đông y 1,05 đến 2,55, giữa cửa KH02 và KH03 | 1,9 | Bảng DEC-101, hai bảng khóa của DEC-109 | CUM-20: ống, máng cáp trần |
+| CUM-25 Điều phối nam | Điều khiển neo và liên lạc | Nam x -4,55 đến -1,95, giữa cửa KH04 và KH06 | 0,9 | Bảng DEC-101 bản thấp, ống DEC-060, DEC-106 | CUM-23: máng cáp chân vách, LED chân vách |
 
 Vát tây nam, giữa cửa KH13 và KH04, chỉ có ống và LED chân vách, để không che lối nhìn sang ba động cơ.
 
@@ -375,27 +375,27 @@ Vật có va chạm:
 
 | Món | x (u) | y (u) | Ghi chú |
 |---|---|---|---|
-| CUM-19, bàn holo DEC-092 | -2,9 đến -1,5 | 1,05 đến 1,95 | Giữa phòng, ngoại lệ của luật sát vách, GDM duyệt 2026-12-25. Bàn thu từ 2,4 x 1,4 còn 1,4 x 0,9 cho vừa phòng. Bàn là món rời, không vẽ dính vào sàn |
-| CUM-21, máy thở | -2,5 đến -1,7 | 3,7 đến 4,1 | Vách bắc |
-| CUM-23, máy chủ | -5,3 đến -4,9 | 1,4 đến 2,8 | Vách tây |
-| CUM-24, khóa cửa | 0,55 đến 0,85 | 0,95 đến 1,6 | Vách đông |
-| CUM-25, điều phối | -2,6 đến -1,6 | -1,5 đến -1,1 | Vách nam |
+| CUM-19, bàn holo DEC-092 | -4,35 đến -2,25 | 1,6 đến 2,95 | Giữa phòng, ngoại lệ của luật sát vách, GDM duyệt 2026-12-25. Bàn 2,1 x 1,35 u. Bàn là món rời, không vẽ dính vào sàn |
+| CUM-21, máy thở | -3,8 đến -2,55 | 5,6 đến 6,2 | Vách bắc |
+| CUM-23, máy chủ | -8 đến -7,4 | 2,1 đến 4,25 | Vách tây |
+| CUM-24, khóa cửa | 0,85 đến 1,3 | 1,45 đến 2,4 | Vách đông |
+| CUM-25, điều phối | -3,95 đến -2,4 | -2,25 đến -1,65 | Vách nam |
 
-CUM-20 và CUM-22 nằm trên vách vát nên khung va chạm xoay 45 độ, sâu 0,4 u tính từ mép sàn. CUM-20 chạy từ (0,05, 3,85) tới (0,55, 3,35), CUM-22 chạy từ (-5, 3,35) tới (-4,4, 3,95).
+CUM-20 và CUM-22 nằm trên vách vát nên khung va chạm xoay 45 độ, sâu 0,6 u tính từ mép sàn. CUM-20 chạy từ (0,1, 5,8) tới (0,85, 5,05), CUM-22 chạy từ (-7,55, 5,05) tới (-6,65, 5,95).
 
-Khung va chạm ngắn hơn mép cụm ở bảng trên. Phần cụm nằm ngoài khung va chạm thì gắn vách, nhô không quá 0,2 u, để cửa nào cũng còn lối rộng 1 u.
+Khung va chạm ngắn hơn mép cụm ở bảng trên. Phần cụm nằm ngoài khung va chạm thì gắn vách, nhô không quá 0,2 u, để cửa nào cũng còn lối rộng 1,4 u.
 
-**KH05 Xưởng, x từ -1,9 đến 0,6, y từ 5,2 đến 7,9**
+**KH05 Xưởng, x từ -2,85 đến 0,9, y từ 7,85 đến 11,95**
 
 - **Chức năng:** tinh chế, chế và nâng cấp trang bị.
-- **Vật chính:** bàn chế tạo DEC-093 ở vách bắc, đối diện cửa vào. Cánh tay máy cao 2,2 u, cao nhất phòng.
+- **Vật chính:** bàn chế tạo DEC-093 ở vách bắc, đối diện cửa vào. Cánh tay máy cao 2,6 u, cao nhất phòng.
 - **Dây chuyền:** vật liệu đổ vào phễu ở góc tây bắc, qua lò tinh chế, băng ngắn đưa sang bàn chế tạo, tay máy trên ray trần chuyển sang máy in và kệ thành phẩm. Cả dây chuyền là một chữ L liền dọc vách bắc rồi vách đông.
 - **Câu chuyện, lúc hỏng:** Kho đồ nghề bị xóc tung khi Ember văng ra, chưa ai nhặt lên.
 - **Câu chuyện, đã sửa:** Ingrid xếp mọi thứ theo cách của cô, và không ai được dời đi.
 - **Hình lớn:** bàn chế tạo DEC-093 với tay máy và lò tinh chế, bảng treo dụng cụ lấy theo tờ `tram/04` và `tram/05`.
 - **Chi tiết nhỏ:** đồ nghề DEC-096, bảng treo dụng cụ sau bàn, camera DEC-111, tấm sàn DEC-050, vết mòn DEC-052 dọc dây chuyền, vạch khoanh chỗ đứng.
 - **Dòng chảy:** lúc hỏng có tàn lửa rơi ở hộp điện DEC-106 vỡ, tối đa 1 lần mỗi 4 giây, nhỏ hơn hẳn tia Cáp chập. Đã sửa thì hơi ấm mờ trên lò.
-- **Chỗ để trống:** từ cửa ở vách nam, x từ -1,1 đến 0, thẳng tới bàn chế tạo, rộng 1,5 u.
+- **Chỗ để trống:** từ cửa ở vách nam, x từ -1,65 đến 0, thẳng tới bàn chế tạo, rộng 1,6 u.
 
 | | Lúc hỏng | Đã sửa |
 |---|---|---|
@@ -407,18 +407,34 @@ Khung va chạm ngắn hơn mép cụm ở bảng trên. Phần cụm nằm ngo�
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-26 Phễu và lò | Nhận vật liệu, tinh chế | Góc tây bắc: bắc x -1,8 đến -0,9, tây y 6,3 đến 7,2 | 1,7 | Phễu ở vách tây, lò ở vách bắc (DEC-093), ống khói DEC-060, màn nhiệt độ DEC-102, bình DEC-110 có sẵn | CUM-27: băng DEC-117 đoạn ngắn, ray DEC-107, LED chạy liền |
-| CUM-27 Bàn chế tạo | Chế, nâng cấp | Bắc x -0,85 đến 0,2 | 2,2, cụm chính | Bàn và tay máy DEC-093, bảng dụng cụ có sẵn, ê tô DEC-096, holo bản vẽ DEC-103 | CUM-28: ray DEC-107, máng cáp, LED chạy liền |
-| CUM-28 Máy in và thành phẩm | In chi tiết, xếp đồ xong | Đông y 5,8 đến 7,1, thay tủ có sẵn | 1,6 | Máy in và kệ thành phẩm DEC-093, tủ DEC-104 bản mỏng gắn phía trên | CUM-27: ray DEC-107, máng cáp, LED chạy liền |
+| CUM-26 Phễu và lò | Nhận vật liệu, tinh chế | Góc tây bắc: bắc x -2,7 đến -1,35, tây y 9,5 đến 10,9 | 2,2 | Phễu ở vách tây, lò ở vách bắc (DEC-093), ống khói DEC-060, màn nhiệt độ DEC-102, bình DEC-110 có sẵn | CUM-27: băng DEC-117 đoạn ngắn, ray DEC-107, LED chạy liền |
+| CUM-27 Bàn chế tạo | Chế, nâng cấp | Bắc x -1,3 đến 0,3 | 2,6, cụm chính | Bàn và tay máy DEC-093, bảng dụng cụ có sẵn, ê tô DEC-096, holo bản vẽ DEC-103 | CUM-28: ray DEC-107, máng cáp, LED chạy liền |
+| CUM-28 Máy in và thành phẩm | In chi tiết, xếp đồ xong | Đông y 8,75 đến 10,7, thay tủ có sẵn | 1,9 | Máy in và kệ thành phẩm DEC-093, tủ DEC-104 bản mỏng gắn phía trên | CUM-27: ray DEC-107, máng cáp, LED chạy liền |
 
-CUM-29 của bản trước đã bỏ, cùng CUM-60, 65, 68, 71 ở các phòng nhỏ khác. Điện và khí nằm trong hai cụm đầu, máng cáp chạy phía sau.
+CUM-29 của bản trước đã bỏ, cùng CUM-60, 65, 68 ở các phòng nhỏ khác. Điện và khí nằm trong hai cụm đầu, máng cáp chạy phía sau.
 
 | Vật có va chạm | x (u) | y (u) | Vách |
 |---|---|---|---|
-| CUM-26, phễu | -1,85 đến -1,4 | 6,3 đến 7,2 | Tây |
-| CUM-26, lò | -1,8 đến -0,9 | 7,25 đến 7,75 | Bắc |
-| CUM-27, bàn chế tạo | -0,85 đến 0,2 | 7,2 đến 7,65 | Bắc, thay bàn thợ cũ |
-| CUM-28, máy in và kệ | 0,15 đến 0,55 | 5,8 đến 7,1 | Đông |
+| CUM-26, phễu | -2,8 đến -2,1 | 9,5 đến 10,9 | Tây |
+| CUM-26, lò | -2,7 đến -1,35 | 10,95 đến 11,7 | Bắc |
+| CUM-27, bàn chế tạo | -1,3 đến 0,3 | 10,9 đến 11,55 | Bắc, thay bàn thợ cũ |
+| CUM-28, máy in và kệ | 0,25 đến 0,85 | 8,75 đến 10,7 | Đông |
+
+**Đồ có sẵn trong tranh sau khi đổi tỉ lệ** (đo mắt trên tranh, sai khoảng 0,1 u). Người cao 1 u, mặt bàn đúng cỡ khoảng 0,55 u:
+
+| Món | Cỡ giờ là (u) | Cần (u) | Làm gì |
+|---|---|---|---|
+| Quầy Shop, KH06 | Cao 1 | Cao 0,6 | **Vẽ lại thấp hơn.** Đang cao bằng người, che mất hàng và người bán |
+| Bàn máy liên lạc, KH06 | Mặt bàn cao 0,95, đỉnh màn 1,9 | Mặt bàn 0,6, đỉnh màn giữ | **Vẽ lại phần bàn** |
+| Bệ thùng, KH03 | Cao 0,85 | 0,6 | **Vẽ lại,** giờ là băng chuyền có cân |
+| Băng ghế, KH02 | Mặt ghế cao 0,6 | 0,4 | **Vẽ lại thấp hơn** |
+| Bàn thợ và tủ, KH05 | Cao 0,65 và 1,7 | | Thay bằng tổ máy xưởng DEC-093 |
+| Buồng ngủ đông, KH01 | Dài 1,6, rộng 0,7 | Dài tới 2 | Giữ |
+| Vòng cửa khí, KH02 | Cao 2, lọt lòng 1,5 | | Giữ |
+| Kệ, KH03 | Cao 1,5 | 1,5 đến 2 | Giữ, nối cao thêm một tầng cho thành cụm chính |
+| Tời, KH04 | Cao 1,4, bệ dài 1,7 | | Giữ, thêm khung và đèn cho cao 2,2 |
+| Động cơ, năm khối, KH13 | Cao 2,1 và 1,3 | | Giữ |
+| Bình khí, KH05 | Cao 1 | 1 | Giữ |
 
 ### 3.4 Mức công nghệ của ba nơi mẫu
 
@@ -426,8 +442,8 @@ CUM-29 của bản trước đã bỏ, cùng CUM-60, 65, 68, 71 ở các phòng 
 |---|---|---|---|---|---|---|
 | C1 | 8: cụm ba màn trạm kiểm đồ, màn áp suất, bốn màn nhỏ trên hai DEC-101. Một màn còn nhiễu | 5: DEC-104, hai DEC-105, DEC-110, cổng DEC-118 | Chân vách bắc và nam cả hai đầu cửa, viền vòng cửa | 22, 20 | 14, còn sáng 3 | Theo chuỗi CUM-08 tới CUM-13, vòng kín quanh phòng |
 | C2 nửa đầu | 7: cụm ba màn vỡ, bốn màn nhỏ trên hai DEC-101 | 3: DEC-104, DEC-105, DEC-110 | Chân vách nam và bắc | 28, 16 | 16, còn sáng 4 | Máng trần từ CUM-16 về CUM-14 rồi sang C1 |
-| HUB | 6: màn sơ đồ trạm và hai màn nhỏ, cụm ba màn | 4: máy thở, trạm drone, hai tủ DEC-104 | Mép trần, trừ hai cạnh phía nam | 14, 10,5 | 24 | Tám máng sàn từ bàn holo ra tám cửa |
-| KH05 | 2: màn nhiệt độ, holo bản vẽ | 3: lò, tay máy, máy in | Mép trần vách bắc và đông, viền dây chuyền | 6, 4,5 | 14 | Máng cáp sau dây chuyền, chạy hết chữ L |
+| HUB | 6: màn sơ đồ trạm và hai màn nhỏ, cụm ba màn | 4: máy thở, trạm drone, hai tủ DEC-104 | Mép trần, trừ hai cạnh phía nam | 21, 15,9 | 24 | Tám máng sàn từ bàn holo ra tám cửa |
+| KH05 | 2: màn nhiệt độ, holo bản vẽ | 3: lò, tay máy, máy in | Mép trần vách bắc và đông, viền dây chuyền | 9, 6,8 | 14 | Máng cáp sau dây chuyền, chạy hết chữ L |
 
 Ngoài trời ở bến không tính theo mức phòng. Bến có: 4 màn, 7 cụm, 1 radar, 1 drone bay, LED mép sàn chạy liền ba phía, 3 vệt LED trên vỏ trạm.
 
@@ -440,10 +456,10 @@ Ngoài trời ở bến không tính theo mức phòng. Bến có: 4 màn, 7 c�
 | Bến Ember, mép sàn 16 x 10 | 7 | 52 | 10 | 33,4 | 64% | 80% | Lòng sàn y từ 32,6 đến 39, hết chiều dài |
 | C1 | 6 | 40 | 8 | 26,2 | 66% | 82% | Vuông x từ 0 đến 7,1, y từ 0,9 đến 11,1. Đường kéo buồng y từ 3 đến 9 trống hẳn |
 | C2 nửa đầu, vách bắc và nam | 5 | 32 | 3 | 21,3 | 67% | 73% | Lòng y từ 0,9 đến 11,1. Hai vệt Mảnh trôi và đường kéo buồng không bị chạm |
-| HUB | 6, chưa tính bàn | 21 | 7,3 | 10 | 48% | 73% | 1,7 u quanh bàn, lối 1 u tới tám cửa |
-| KH05 | 3 | 8,9 | 1,1 | 4,1 | 46% | 53% | Vuông x từ -1,4 đến 0,15, y từ 5,3 đến 7,2 |
+| HUB | 6, chưa tính bàn | 31,7 | 11 | 15,1 | 48% | 73% | 2,5 u quanh bàn, lối 1,4 u tới tám cửa |
+| KH05 | 3 | 13,4 | 1,7 | 6,2 | 46% | 53% | Vuông x từ -2,1 đến 0,25, y từ 8 đến 10,9 |
 
-Trung tâm có tám cửa nên chỉ đạt 48% cả chu vi. Xưởng dưới 5 u nên theo luật riêng cho Ember, không ép đủ 60%.
+Trung tâm có tám cửa nên chỉ đạt 48% cả chu vi. Xưởng dưới 6 u nên theo luật riêng cho Ember, không ép đủ 60%.
 
 ## 4. Các vùng ngoài không gian
 
@@ -896,19 +912,19 @@ C6 chỉ đạt 57% cả chu vi vì ba điểm neo của Scrapmaw phải để t
 
 ## 7. Station Ember, các phòng còn lại
 
-Cỡ, tọa độ và luật riêng của phòng Ember ở đầu mục 3.3. Phòng nhỏ nên mỗi phòng chỉ hai, ba cụm, máy mới gắn phẳng vào vách, sâu tối đa 0,3 u. Máy có sẵn trong tranh giữ nguyên chỗ và giữ khung sàn đi được của tranh. Đồ sinh hoạt tối đa một cụm nhỏ mỗi phòng, KH01 hai cụm. Hỏng thì lạnh và lộn xộn, đã sửa thì ấm và có chủ.
+Cỡ, tọa độ và luật riêng của phòng Ember ở đầu mục 3.3. Phòng nhỏ nên mỗi phòng chỉ hai, ba cụm, máy mới gắn phẳng vào vách, sâu tối đa 0,4 u. Máy có sẵn trong tranh giữ nguyên chỗ và giữ khung sàn đi được của tranh. Đồ sinh hoạt tối đa một cụm nhỏ mỗi phòng, KH01 hai cụm. Hỏng thì lạnh và lộn xộn, đã sửa thì ấm và có chủ.
 
 Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn đủ từng ấy món, nhưng màn vỡ hoặc nhiễu, LED đứt đoạn, còn khoảng một phần tư đèn báo sáng. KH01, KH02, KH03 chạy từ đầu game nên đủ sáng từ đầu, chỉ có một màn nhiễu mỗi phòng.
 
 | Phòng | Màn hình | Cụm máy | LED DEC-100, đặt ở | LED dài, cần (u) | Đèn báo nhỏ | Cáp, ống nối |
 |---|---|---|---|---|---|---|
-| KH01 | 4: màn nhịp tim mỗi buồng một | 2: hàng buồng, máy làm lạnh | Mép trần bắc và đông, viền buồng đang chạy | 7, 4,6 | 16 | Ống dịch từ máy làm lạnh chạy sau hàng buồng |
-| KH02 | 2: màn áp suất trên vòng cửa, màn trụ nạp | 2: vòng cửa, trụ nạp DEC-095 | Vòng cửa, mép trần bắc | 5, 3,7 | 12 | Ống từ trụ nạp chạy chân vách tới vòng cửa |
-| KH03 | 2: màn tồn kho, màn cân | 2: tay máy DEC-107, xe DEC-112 | Mỗi ngăn kệ một vạch, mép trần bắc | 6, 3,6 | 16 | Cáp chạy theo ray DEC-107 |
-| KH04 | 2: màn lực kéo, màn DEC-101 | 2: tời điện, tủ DEC-104 bản mỏng | Quanh bệ tời, mép trần bắc và đông | 7, 4,6 | 14 | Cáp điện to từ tủ qua máng sàn tới bệ tời |
-| KH06 | 4: màn lớn trên bàn máy, hai màn vách, màn quầy Shop | 2: bàn máy, DEC-104 bản mỏng | Mép trần đông, viền mái quầy Shop | 5, 4,5 | 18 | Bó cáp ăng ten từ bàn máy lên trần, ra chảo ăng ten |
+| KH01 | 4: màn nhịp tim mỗi buồng một | 2: hàng buồng, máy làm lạnh | Mép trần bắc và đông, viền buồng đang chạy | 10, 6,9 | 16 | Ống dịch từ máy làm lạnh chạy sau hàng buồng |
+| KH02 | 2: màn áp suất trên vòng cửa, màn trụ nạp | 2: vòng cửa, trụ nạp DEC-095 | Vòng cửa, mép trần bắc | 8, 5,6 | 12 | Ống từ trụ nạp chạy chân vách tới vòng cửa |
+| KH03 | 2: màn tồn kho, màn cân | 2: tay máy DEC-107, xe DEC-112 | Mỗi ngăn kệ một vạch, mép trần bắc | 9, 5,4 | 16 | Cáp chạy theo ray DEC-107 |
+| KH04 | 2: màn lực kéo, màn DEC-101 | 2: tời điện, tủ DEC-104 bản mỏng | Quanh bệ tời, mép trần bắc và đông | 10, 6,9 | 14 | Cáp điện to từ tủ qua máng sàn tới bệ tời |
+| KH06 | 4: màn lớn trên bàn máy, hai màn vách, màn quầy Shop | 2: bàn máy, hai tủ DEC-104 bản thấp | Mép trần đông, viền mái quầy Shop | 8, 6,8 | 18 | Bó cáp ăng ten từ bàn máy lên trần, ra chảo ăng ten |
 | KH07 | 6: màn đơn hàng, màn Fabricator, màn máy nén, ba màn dock | 4: Fabricator, van làm mát, máy nén, DEC-104 âm vách | Vạch sàn dẫn ra ba dock, mép trần | 16, 8,9 | 30 | Ống từ khu bảo trì tới Fabricator |
-| KH13 | 2: màn nhiệt độ, màn DEC-101 | 4: ba động cơ có vòng từ, bơm nhiên liệu | Quanh năm khối giai đoạn, mép trần bắc | 8, 6 | 18 | Ống nhiên liệu từ bơm qua năm khối tới từng động cơ |
+| KH13 | 2: màn nhiệt độ, màn DEC-101 | 4: ba động cơ có vòng từ, bơm nhiên liệu | Quanh năm khối giai đoạn, mép trần bắc | 12, 9,1 | 18 | Ống nhiên liệu từ bơm qua năm khối tới từng động cơ |
 
 ### KH01 Buồng ngủ đông và hồi sức
 
@@ -921,12 +937,12 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Đầu game:** mỗi người chơi một vali, và một chăn chung. Buồng tắt có biển tên trống. **Cuối chương 1:** mỗi người đã tỉnh có một góc riêng: từng người chơi, Ingrid, Linh. Chơi một người thì một hồ sơ nằm trong buồng tắt, nên góc của người chơi là món rời, bật theo số người.
 - **Dòng chảy:** hơi lạnh từ buồng vừa mở. Quạt DEC-105 quay, vạch nhịp tim chạy trên màn.
 - **Ánh sáng:** viền LED và màn nhịp tim lam nhạt quanh các buồng là chỗ sáng nhất. Ánh cam vách, vệt cửa sổ DEC-086.
-- **Chỗ để trống:** phần sàn trước hàng buồng, x từ -4,2 đến -2,9, y từ 5,1 đến 6. Chỗ đặt hai buồng kéo về theo tranh bản đã sửa.
+- **Chỗ để trống:** phần sàn trước hàng buồng, x từ -6,35 đến -4,4, y từ 7,7 đến 9,05. Chỗ đặt hai buồng kéo về theo tranh bản đã sửa.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-58 Hàng buồng | Ngủ, sang ngày | Bắc x -4,8 đến -2,9, giữ chỗ bốn buồng theo tranh | 1,6, cụm chính | Bốn buồng có sẵn, khung DEC-120 sau lưng có màn nhịp tim trên từng buồng, viền LED | CUM-59: ống dịch, máng cáp trần |
-| CUM-59 Máy làm lạnh và hồi sức | Nuôi buồng, chăm người vừa tỉnh | Đông y 6,2 đến 7,4, gắn phẳng | 1,4 | Máy làm lạnh DEC-105 bản gắn vách, ống dịch DEC-060, đồ hồi sức DEC-094 bản treo | CUM-58: ống dịch, máng cáp trần |
+| CUM-58 Hàng buồng | Ngủ, sang ngày | Bắc x -7,25 đến -4,4, giữ chỗ bốn buồng theo tranh | 2,3, cụm chính | Bốn buồng có sẵn, khung DEC-120 sau lưng có màn nhịp tim trên từng buồng, viền LED | CUM-59: ống dịch, máng cáp trần |
+| CUM-59 Máy làm lạnh và hồi sức | Nuôi buồng, chăm người vừa tỉnh | Đông y 9,35 đến 11,2, gắn phẳng | 1,9 | Máy làm lạnh DEC-105 bản gắn vách, ống dịch DEC-060, đồ hồi sức DEC-094 bản treo | CUM-58: ống dịch, máng cáp trần |
 
 ### KH02 Cửa khí
 
@@ -939,13 +955,13 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Đầu game:** màn phân ca thưa, vách nứt, một màn nhiễu. **Cuối chương 1:** màn phân ca kín hơn, vách vá kín, mọi màn rõ. Vạch tên không đọc được, không vẽ cứng số tên.
 - **Dòng chảy:** hơi phụt DEC-031 khi cửa vừa chạy.
 - **Ánh sáng:** vòng cửa sáng trắng là chỗ sáng nhất, đèn vách cam yếu hơn.
-- **Chỗ để trống:** lối thẳng rộng 1 u từ cửa trong tới vòng cửa, y từ 2,1 đến 3,3.
+- **Chỗ để trống:** lối thẳng rộng 1,4 u từ cửa trong tới vòng cửa, y từ 3,15 đến 5.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-61 Vòng cửa | Ra và về | Đông y 2,1 đến 3,3 | 1,8, cụm chính | Vòng cửa có sẵn, viền LED, màn áp suất, máy DEC-105 bản gắn vách phía trên | CUM-62: máng cáp trần, ống. CUM-63: ống chân vách, LED chân vách |
-| CUM-62 Mặc đồ | Lấy đồ ngoài | Bắc x 2,6 đến 3,9 | 1,4 | Băng ghế có sẵn, đồ treo DEC-071 hai bộ, bảng DEC-101 | CUM-61: máng cáp trần, ống |
-| CUM-63 Nạp Oxy | Nạp trước khi đi | Nam x 2,6 đến 4, gắn phẳng | 0,8 | Trụ nạp DEC-095, ống DEC-060, DEC-106 | CUM-61: ống chân vách, LED chân vách |
+| CUM-61 Vòng cửa | Ra và về | Đông y 3,15 đến 5 | 2,6, cụm chính | Vòng cửa có sẵn, viền LED, màn áp suất, máy DEC-105 bản gắn vách phía trên | CUM-62: máng cáp trần, ống. CUM-63: ống chân vách, LED chân vách |
+| CUM-62 Mặc đồ | Lấy đồ ngoài | Bắc x 3,95 đến 5,9 | 1,9 | Băng ghế có sẵn, đồ treo DEC-071 hai bộ, bảng DEC-101 | CUM-61: máng cáp trần, ống |
+| CUM-63 Nạp Oxy | Nạp trước khi đi | Nam x 3,95 đến 6,05, gắn phẳng | 0,8 | Trụ nạp DEC-095, ống DEC-060, DEC-106 | CUM-61: ống chân vách, LED chân vách |
 
 ### KH03 Kho
 
@@ -958,12 +974,12 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Đầu game:** kệ thưa, thấy vách sau. **Cuối chương 1:** kệ đầy, có ngăn riêng, đèn mỗi ngăn một màu theo loại đồ. Số đồ trên kệ chỉ là hình, không đếm theo kho thật.
 - **Dòng chảy:** tay máy DEC-107 chạy ngang chậm, thỉnh thoảng dừng ở một ngăn.
 - **Ánh sáng:** LED từng ngăn kệ là chỗ sáng nhất, màn tồn kho lam nhạt.
-- **Chỗ để trống:** trước kệ 1 u, từ cửa vào tới kệ.
+- **Chỗ để trống:** trước kệ 1,5 u, từ cửa vào tới kệ.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-64 Kệ và tay máy | Xếp thùng | Đông y -0,6 đến 0,8, kệ có sẵn, và bắc x 2,6 đến 3,7 cho màn | 1,8, cụm chính | Kệ DEC-062, thùng DEC-040, LED từng ngăn, ray và tay máy DEC-107, màn tồn kho DEC-102 | CUM-66: ray DEC-107, máng cáp chân vách |
-| CUM-66 Nhận hàng | Cân, đưa lên kệ | Nam x 2,5 đến 3,7, trên bệ có sẵn | 0,9 | Bệ có sẵn thành băng DEC-117 có cân, xe DEC-112 đậu dưới bệ, trụ sạc | CUM-64: ray DEC-107, máng cáp chân vách |
+| CUM-64 Kệ và tay máy | Xếp thùng | Đông y -0,9 đến 1,2, kệ có sẵn, và bắc x 3,95 đến 5,6 cho màn | 2,4, cụm chính | Kệ DEC-062, thùng DEC-040, LED từng ngăn, ray và tay máy DEC-107, màn tồn kho DEC-102 | CUM-66: ray DEC-107, máng cáp chân vách |
+| CUM-66 Nhận hàng | Cân, đưa lên kệ | Nam x 3,8 đến 5,6, trên bệ có sẵn | 0,9 | Bệ có sẵn thành băng DEC-117 có cân, xe DEC-112 đậu dưới bệ, trụ sạc | CUM-64: ray DEC-107, máng cáp chân vách |
 
 ### KH04 Khoang neo
 
@@ -976,12 +992,12 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Lúc hỏng:** dây neo tuột rối trên sàn, vách nứt, DEC-077. **Đã sửa:** dây quấn gọn, vết hàn mới, vạch đánh dấu tay ghi ngày neo xong.
 - **Dòng chảy:** lúc hỏng cả phòng rung nhẹ. Đã sửa thì tời thỉnh thoảng nhích một nấc.
 - **Ánh sáng:** DEC-085 lúc hỏng. Đã sửa thì màn lực kéo và LED quanh tời là chỗ sáng nhất.
-- **Chỗ để trống:** vòng đi quanh tời theo tranh, rộng ít nhất 0,8 u.
+- **Chỗ để trống:** vòng đi quanh tời theo tranh, chỗ hẹp nhất 0,9 u.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-67 Tời neo | Kéo dây neo | Giữa phòng, giữ chỗ tời theo tranh: x -4,5 đến -3,4, y -4,6 đến -3,6 | 1,6, cụm chính | Tời điện có sẵn, bệ có LED, đèn cảnh báo xoay, trụ có sẵn thành ròng rọc, cáp luồn qua sàn ra ô kính tròn | CUM-69: máng cáp sàn, dây điện to |
-| CUM-69 Tủ điện | Cấp điện, xem lực kéo | Đông y -4,6 đến -3,2, gắn phẳng | 1,6 | Màn lực kéo DEC-102, bảng DEC-101 có cần gạt, tủ DEC-104 bản mỏng, DEC-106 | CUM-67: máng cáp sàn, dây điện to |
+| CUM-67 Tời neo | Kéo dây neo | Giữa phòng, giữ chỗ tời theo tranh: x -6,8 đến -5,15, y -6,95 đến -5,45 | 2,2, cụm chính | Tời điện có sẵn, bệ có LED, đèn cảnh báo xoay, trụ có sẵn thành ròng rọc, cáp luồn qua sàn ra ô kính tròn | CUM-69: máng cáp sàn, dây điện to |
+| CUM-69 Tủ điện | Cấp điện, xem lực kéo | Đông y -6,95 đến -4,85, gắn phẳng | 2 | Màn lực kéo DEC-102, bảng DEC-101 có cần gạt, tủ DEC-104 bản mỏng, DEC-106 | CUM-67: máng cáp sàn, dây điện to |
 
 ### KH06 Khoang liên lạc và Shop
 
@@ -994,12 +1010,13 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Lúc hỏng:** màn nứt, quầy đóng cửa cuốn, giấy trắng vương sàn, DEC-120 thõng. **Đã sửa:** màn chờ sáng, LED mái quầy sáng, kệ quầy có vài món đồ lạ của khách làm quà. Đồ lạ để xa quầy, không giống hàng bán.
 - **Dòng chảy:** vạch sóng chạy trên màn.
 - **Ánh sáng:** vách màn lam nhạt đối với LED cam ấm của quầy Shop.
-- **Chỗ để trống:** lối giữa quầy và bàn máy, rộng ít nhất 1 u.
+- **Chỗ để trống:** lối giữa quầy và bàn máy, rộng ít nhất 1,5 u.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-70 Vách màn hình | Liên lạc | Đông y -4,8 đến -3,4, trên bàn máy có sẵn | 2, cụm chính | Bàn máy có sẵn với màn lớn, hai màn DEC-102, holo tàu sắp ghé DEC-103, tủ DEC-104 bản mỏng, bó cáp ăng ten DEC-120 | CUM-72: máng cáp sàn, LED mép trần |
-| CUM-72 Quầy Shop | Bán đồ | Giữ chỗ quầy theo tranh: x -1,5 đến -1,1, y -4,5 đến -3,2 | 1 | Quầy có sẵn, kệ hàng, LED mái quầy, màn quầy | CUM-70: máng cáp sàn, LED mép trần |
+| CUM-70 Vách màn hình | Liên lạc | Đông y -7,25 đến -5,15, trên bàn máy có sẵn | 2,6, cụm chính | Bàn máy có sẵn với màn lớn, hai màn DEC-102, holo tàu sắp ghé DEC-103, tủ DEC-104 bản mỏng, bó cáp ăng ten DEC-120 | CUM-71: máng cáp chân vách, ống. CUM-72: máng cáp sàn, LED mép trần |
+| CUM-71 Máy chủ và ăng ten | Lọc sóng | Nam x -1,4 đến 0,6 | 1 | Hai tủ DEC-104 bản thấp, bó cáp ăng ten DEC-120, DEC-106 | CUM-70: máng cáp chân vách, ống |
+| CUM-72 Quầy Shop | Bán đồ | Giữ chỗ quầy theo tranh: x -2,25 đến -1,65, y -6,8 đến -4,85 | 0,6, mái quầy cao 1,6 | Quầy vẽ lại thấp hơn, kệ hàng, LED mái quầy, màn quầy | CUM-70: máng cáp sàn, LED mép trần |
 
 ### KH07 Cảng chữ U
 
@@ -1035,13 +1052,13 @@ Mức công nghệ của từng phòng, tính lúc đã sửa. Lúc hỏng vẫn
 - **Lúc hỏng:** băng DEC-079 bám vách thủng, năm khối tối. **Xong giai đoạn 1:** một khối sáng cam, băng quanh nó tan, có ghế của Ingrid và một cốc.
 - **Dòng chảy:** hơi lạnh ở vách thủng lúc hỏng. Hơi ấm quanh khối đã chạy.
 - **Ánh sáng:** tối, chỉ động cơ và khối đã xong phát sáng. Càng về cuối game càng sáng.
-- **Chỗ để trống:** trước năm khối 1 u, theo phần sàn đi được của tranh.
+- **Chỗ để trống:** trước năm khối 1,5 u, theo phần sàn đi được của tranh.
 
 | Cụm | Việc | Đặt ở | Cao (u) | Gồm | Nối với |
 |---|---|---|---|---|---|
-| CUM-79 Năm khối giai đoạn | Tiến độ rời neo | Giữ hàng khối theo tranh: x -7,6, y -1,2 đến 1,3 | 1,2 | Năm khối có sẵn, bệ chung DEC-120, viền LED từng khối | CUM-80: năm ống nhiên liệu dưới sàn, máng cáp sàn. CUM-81: ống nhiên liệu, máng cáp sàn |
-| CUM-80 Ba động cơ | Đẩy trạm đi | Nửa phía tây, giữ chỗ theo tranh | 1,6, cụm chính | Ba động cơ có sẵn, vòng từ, van DEC-060 | CUM-79: năm ống nhiên liệu dưới sàn, máng cáp sàn |
-| CUM-81 Bơm nhiên liệu | Bơm, theo dõi nhiệt | Bắc x -8,7 đến -6,9, gắn phẳng | 1,4 | Máy bơm, bình DEC-110 âm vách, màn nhiệt độ DEC-102, bảng DEC-101 | CUM-79: ống nhiên liệu, máng cáp sàn |
+| CUM-79 Năm khối giai đoạn | Tiến độ rời neo | Giữ hàng khối theo tranh: x -11,45, y -1,8 đến 1,95 | 1,2 | Năm khối có sẵn, bệ chung DEC-120, viền LED từng khối | CUM-80: năm ống nhiên liệu dưới sàn, máng cáp sàn. CUM-81: ống nhiên liệu, máng cáp sàn |
+| CUM-80 Ba động cơ | Đẩy trạm đi | Nửa phía tây, giữ chỗ theo tranh | 2,3, cụm chính | Ba động cơ có sẵn, vòng từ, van DEC-060 | CUM-79: năm ống nhiên liệu dưới sàn, máng cáp sàn |
+| CUM-81 Bơm nhiên liệu | Bơm, theo dõi nhiệt | Bắc x -13,15 đến -10,4, gắn phẳng | 1,9 | Máy bơm, bình DEC-110 âm vách, màn nhiệt độ DEC-102, bảng DEC-101 | CUM-79: ống nhiên liệu, máng cáp sàn |
 
 ## 8. Số mới cho lớp sâu
 
