@@ -95,3 +95,10 @@ test('nạp hình: hình phòng về sau phần cần ngay, nạp lại lúc đa
   await lai;
   assert.equal(store.size, 3);
 });
+
+test('hình chạm mép khổ giấy: đúng cạnh bị cắt, hình nằm trong thì không cạnh nào', async () => {
+  const { canhCat } = await import('../../tools/canh/xuat.mjs');
+  assert.deepEqual(canhCat([0, 40, 100, 160], 400, 200), [true, false, false, true]);
+  assert.deepEqual(canhCat([10, 0, 390, 50], 400, 200), [false, true, true, false]);
+  assert.deepEqual(canhCat([5, 5, 100, 100], 400, 200), [false, false, false, false]);
+});

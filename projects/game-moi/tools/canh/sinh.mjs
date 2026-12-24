@@ -99,7 +99,8 @@ const VUNG = doc('greybox-web/anh/ui/tranh/map-vung.json').vung;
 const PXU_VUNG = PX_PER_U / 6;
 export const NGOAI = {
   // thay: vật của map mà cảnh đã vẽ sẵn, game không vẽ nữa, va chạm vẫn còn.
-  'BEN-EMBER': { tam: [0, 36], co: 10, pxu: PX_PER_U, thay: ['LM-AIRLOCK', 'station-hull', 'EMBER-001', 'EMBER-002', 'EMBER-005', 'EMBER-006', 'EMBER-007', 'EMBER-008'] },
+  // sang: nhân độ sáng sàn và máy lúc xuất, trừ món động và nhóm Ánh sáng, cho người chơi nổi hơn nền (GDM 2026-12-25).
+  'BEN-EMBER': { tam: [0, 36], co: 10, pxu: PX_PER_U, sang: 0.9, thay: ['LM-AIRLOCK', 'station-hull', 'EMBER-001', 'EMBER-002', 'EMBER-005', 'EMBER-006', 'EMBER-007', 'EMBER-008'] },
   ...Object.fromEntries(VUNG.map((v, i) => {
     const p = v.vong_u.flat().map((q) => basePoint(...q));
     const [x0, x1, y0, y1] = [0, 1].flatMap((j) => [Math.min(...p.map((q) => q[j])), Math.max(...p.map((q) => q[j]))]);
@@ -108,7 +109,7 @@ export const NGOAI = {
   })),
 };
 // Bốn hẻm, cụm mốc và The Keel lấy chỗ từ map, vẽ thu nhỏ vừa đủ. Chỗ của chúng cố định ở mọi seed.
-const HEM = { 'PS-KEELPASS': 'HM1', 'PS-BROKENNECK': 'HM2', 'PS-STERNGAP': 'HM3', 'PS-TWINHULL': 'HM4' };
+export const HEM = { 'PS-KEELPASS': 'HM1', 'PS-BROKENNECK': 'HM2', 'PS-STERNGAP': 'HM3', 'PS-TWINHULL': 'HM4' };
 function themCho(map) {
   for (const { id, path, r } of map.places) {
     const p = path.flatMap(([x, z]) => vuong({ minX: x - r, maxX: x + r, minZ: z - r, maxZ: z + r })).map((q) => basePoint(...q));

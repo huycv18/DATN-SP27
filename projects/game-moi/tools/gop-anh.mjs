@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join } from 'node:path';
 
 const ANH = 'greybox-web/anh';
-const TRAN_MB = 24; // GDM nâng 2026-12-25 cho hình bối cảnh, phần chưa cần nạp sau khi mở trang
+const TRAN_MB = 40; // GDM nâng 2026-12-25 cho tám vùng và các phòng. Hình bối cảnh nạp sau khi mở trang. Quá mức này thì nạp theo khoảng cách
 const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
 const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim', 'room']);
 const NOI = new Set(['ingrid', 'linh', 'tikko']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
@@ -56,7 +56,7 @@ const ct = existsSync(join(ANH, 'cong-thuc-than.json')) ? doc('cong-thuc-than.js
 const bang = { images, use, icons, pictures, trimSpacing: 3, ...(ct && { formula: { line: ct.mau_net, lineWidth: ct.day_net, left: ct.sang_vach.trai, right: ct.sang_vach.phai, hull: { net: ct.net, sang_vach: ct.sang_vach, go_vat: ct.go_vat, sang: ct.sang, dau_gay: ct.dau_gay, duong_ghep: ct.duong_ghep } } }) };
 
 // Tranh trạm và tranh map (ART-56): không qua khai báo, tên cố định. Vùng bấm của trạm đi cùng bảng.
-for (const [k, f] of [['tram:hong', 'tram-hong'], ['tram:da-sua', 'tram-da-sua'], ['map:nen', 'map-khong-chu']]) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[k] = `ui/tranh/${f}.webp`;
+for (const [k, f] of [['tram:hong', 'tram-hong'], ['tram:da-sua', 'tram-da-sua'], ['tram:che-hong', 'tram-che-hong'], ['tram:che-da-sua', 'tram-che-da-sua'], ['map:nen', 'map-khong-chu']]) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[k] = `ui/tranh/${f}.webp`;
 for (const f of ['the-tram', 'toi-giao-thuong', 'toi-di-dem', 'toi-ngu', 'dung-viet', 'dung-niamh', 'ke-trong', 'dong-co-sang']) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[f] = `ui/tranh/${f}.webp`;
 if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntries(Object.entries(doc('ui/tranh/khoang.json').khoang).map(([k, { tam, vong, huy_hieu }]) => [k, { tam, vong, dau: huy_hieu ?? tam }]));
 

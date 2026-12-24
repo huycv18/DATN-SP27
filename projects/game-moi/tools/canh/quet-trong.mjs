@@ -22,7 +22,7 @@ export function phanTrong(xam, w, h, o, nguong = NGUONG) {
   return trong / tong;
 }
 
-export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, nhan = '' } = {}) {
+export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, trong = () => true, nhan = '' } = {}) {
   await images.sau;
   const { map, camera: cam } = ctx;
   for (const d of map.doors ?? []) d.open = true;
@@ -40,7 +40,7 @@ export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, n
   try {
     for (let x = b.minX + 1; x < b.maxX; x += buoc) {
       for (let z = b.minZ + 1; z < b.maxZ; z += buoc) {
-        if (chan(x, z)) continue;
+        if (chan(x, z) || !trong(x, z)) continue;
         [cam.x, cam.z] = [kep(x, bien.minX, bien.maxX), kep(z, bien.minZ, bien.maxZ)];
         renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
         nho.drawImage(cv, 0, 0, w, h);
@@ -56,5 +56,55 @@ export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, n
     ctx.render.overlays.push(...lop);
   }
   const ho = ra.filter((r) => r.trong > 0).sort((p, q) => q.trong - p.trong);
-  return { nhan, khung: ra.length, ho: ho.length, phanTram: Math.round((ho.length / ra.length) * 100), teNhat: ho.slice(0, 8).map((r) => `(${r.x}; ${r.z}) ${Math.round(r.trong * 100)}%`) };
+  return { nhan, khung: ra.length, ho: ho.length, phanTram: Math.round((ho.length / ra.length) * 100), teNhat: ho.slice(0, 8).map((r) => `(${r.x}; ${r.z}) ${Math.round(r.trong * 100)}%`), ho0: ho[0], moi: ra };
+}
+
+/** Điểm nằm trong đa giác [[x, z], ...]. */
+export function trongVong(vong, x, z) {
+  let co = false;
+  for (let i = 0, j = vong.length - 1; i < vong.length; j = i++) {
+    const [[xi, zi], [xj, zj]] = [vong[i], vong[j]];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) co = !co;
+  }
+  return co;
+}
+
+/** Chạy trong Edge ẩn do kiem-vung.mjs mở: quét, đo thời gian vẽ, chụp ba khung. bao(tên, nội dung) gửi về máy chủ. */
+export async function kiemTrong({ ma, cho, vong, ben }, bao) {
+  while (!globalThis.greybox?.ctx?.map || !globalThis.greybox.images?.size) await new Promise((r) => { setTimeout(r, 200); });
+  const gx = globalThis.greybox;
+  const { ctx, renderer } = gx;
+  const noi = ctx.map.places?.find((p) => p.id === cho);
+  const phong = ctx.map.zones?.find((p) => p.id === ma);
+  const diem = vong?.flat() ?? noi?.path.flatMap(([x, z]) => [[x - noi.r, z - noi.r], [x + noi.r, z + noi.r]]);
+  const khung = ben ?? phong ?? (diem && { minX: Math.min(...diem.map((p) => p[0])), maxX: Math.max(...diem.map((p) => p[0])), minZ: Math.min(...diem.map((p) => p[1])), maxZ: Math.max(...diem.map((p) => p[1])) });
+  if (!khung) throw new Error(`không thấy ${ma} trên map`);
+  const buoc = Math.max(2, Math.sqrt(((khung.maxX - khung.minX) * (khung.maxZ - khung.minZ)) / 250)); // khoảng 250 chỗ đứng
+  const kq = await quet(gx, { buoc, vung: khung, trong: vong ? (x, z) => vong.some((v) => trongVong(v, x, z)) : undefined });
+  if (!kq.khung) throw new Error(`${ma}: không có chỗ nào đứng được`);
+  // Ba khung: chỗ trống nhất, rồi hai chỗ xa nó và xa nhau nhất.
+  const xa = (ds) => kq.moi.reduce((a, r) => { const d = Math.min(...ds.map((o) => Math.hypot(o.x - r.x, o.z - r.z))); return d > a.d ? { d, r } : a; }, { d: -1 }).r;
+  const ba = [kq.ho0 ?? kq.moi[kq.moi.length >> 1]];
+  ba.push(xa(ba)); ba.push(xa(ba));
+  const cv = document.querySelector('canvas');
+  const g = cv.getContext('2d');
+  const { camera: cam } = ctx;
+  const bien = bienCamera(ctx.map) ?? {};
+  const kep = (v, lo = -Infinity, hi = Infinity) => Math.max(lo, Math.min(hi, v));
+  const lop = ctx.render.overlays.splice(0);
+  const ms = [];
+  for (const [i, { x, z }] of ba.entries()) {
+    [cam.x, cam.z] = [kep(x, bien.minX, bien.maxX), kep(z, bien.minZ, bien.maxZ)];
+    const ve = () => renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
+    ve();
+    g.getImageData(0, 0, 1, 1);
+    const luc = performance.now();
+    for (let n = 0; n < 30; n++) ve();
+    g.getImageData(0, 0, 1, 1); // ép vẽ xong thật rồi mới bấm giờ
+    ms.push((performance.now() - luc) / 30);
+    await bao(String(i + 1), await new Promise((r) => { cv.toBlob(r, 'image/jpeg', 0.85); }));
+  }
+  ctx.render.overlays.push(...lop);
+  const tron = (v) => Math.round(v * 10) / 10;
+  return { ho: kq.ho, khung: kq.khung, phanTram: kq.phanTram, teNhat: kq.teNhat, ms: tron(ms.sort((a, b) => a - b)[1]), msMax: tron(ms[2]), cho: ba.map((r) => `${r.x}; ${r.z}`) };
 }

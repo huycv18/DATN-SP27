@@ -44,6 +44,14 @@ Vùng rộng tới 157 u không vừa một file ở 108 px mỗi u. Nên file `
 
 **Cảnh kín:** đường trắng `Phải vẽ kín tới đây` trong nhóm Hướng dẫn là chỗ xa nhất màn hình nhìn tới khi người đi khắp phòng (camera dừng ở đường vàng `Biên camera`). Trong đường trắng không được còn chỗ trống. Phần ngoài vách phòng vẽ vào nhóm `Ngoài vách`, luôn nằm dưới sàn và vách. Chưa vẽ thì game tạm lấp bằng vỏ tàu tối.
 
+**Tự kiểm một cảnh, một lệnh** (đang giữ khóa xuất, chạy trong `projects/game-moi`):
+
+`node tools/canh/kiem-vung.mjs VG1`
+
+Lệnh này xuất, quét chỗ trống ở khoảng 250 chỗ đứng, đo thời gian vẽ, cân dung lượng, in ĐẠT hoặc RỚT từng dòng, rồi lưu ba khung thật 1920 x 1080: chỗ trống nhất và hai chỗ xa nhau nhất. Vừa xuất xong thì thêm `--khong-xuat`. Mất khoảng 15 đến 50 giây. Mã `SLV-...` hiện trong ảnh là chữ của chế độ đo, người chơi không thấy.
+
+**Mép khổ giấy:** ngoài trời, hình chạm mép khổ giấy tự tan dần 1,5 u lúc xuất, trừ nhóm L1.
+
 **Không được bỏ:** lớp `Mốc x;z` trong nhóm Hướng dẫn. Cắt hay nới khổ giấy đều được, vị trí tính theo mốc này.
 
 **Va chạm không đi theo món.** Dời một dãy tủ có va chạm thì khung va chạm vẫn ở chỗ cũ (màu đỏ trong Hướng dẫn). Cần đổi thì báo gd-world và Tech Lead.
