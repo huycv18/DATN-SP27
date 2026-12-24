@@ -392,7 +392,7 @@ Thứ gì hiện lúc nào:
 | Trong map nhánh: khu đã vào, cửa, Beacon cố định | Khi đã vào | Có | PROPOSED |
 
 Địa danh trên World Map (PROPOSED):
-- Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào, không nói bên trong có tài nguyên hay sinh vật gì.
+- Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào và chỉ hiện sau khi đã phát hiện chỗ đó. Bản đồ không vẽ dấu tài nguyên hay sinh vật, không ghi số lượng hoặc còn hay hết.
 - Ngách đang đóng thì biết từ ngoài miệng, theo mục 2.14 ý 13. Dấu ✕ chỉ ghi lại điều người chơi đã thấy.
 - Các khoảng cách trên đều nhỏ hơn 9,19 u, là khoảng luôn thấy quanh người chơi, nên bản đồ không báo trước thứ chưa vào khung hình. Số ở bảng `MapPlace` trong `greybox-map.json`.
 
