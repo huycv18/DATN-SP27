@@ -385,7 +385,7 @@ Thứ gì hiện lúc nào:
 | Địa hình, xác tàu, lối vòng | Khi bay tới gần | Không, map mới thì sương phủ lại | LOCKED |
 | Recall Beacon | Khi vào bán kính phát hiện | Không, Beacon đổi vị trí | LOCKED |
 | POI đặc biệt | Khi đã phát hiện | Không | LOCKED |
-| Ngách đang mở | Khi đã tới cách miệng ngách 9 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
+| Ngách đang mở | Khi đã tới cách miệng ngách 8 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
 | Ngách đang đóng | Như trên, kèm dấu ✕. Chỉ trên World Map | Không | PROPOSED |
 | Hẻm | Khi đã đi qua, tức tới cách chỗ hẹp nhất 6 u. Chỉ trên World Map | Có | PROPOSED |
 | Cụm mốc lớn và The Keel | Khi đã tới cách thân khối 8 u. Chỉ trên World Map | Có | PROPOSED |
@@ -394,7 +394,7 @@ Thứ gì hiện lúc nào:
 Địa danh trên World Map (PROPOSED):
 - Tên và câu tả lấy từ `ban-giao/art/map-dang-a-ten.json`. Câu tả nói nơi đó trông thế nào và chỉ hiện sau khi đã phát hiện chỗ đó. Bản đồ không vẽ dấu tài nguyên hay sinh vật, không ghi số lượng hoặc còn hay hết.
 - Ngách đang đóng thì biết từ ngoài miệng, theo mục 2.14 ý 13. Dấu ✕ chỉ ghi lại điều người chơi đã thấy.
-- Bản đồ không nên báo trước thứ chưa vào khung hình. Ở camera size 5,7 người chơi luôn thấy 8,06 u quanh mình. Hẻm (6 u) và cụm mốc (8 u) đạt, miệng ngách (9 u) thì dấu có thể hiện sớm hơn hình tối đa khoảng 1 u. Số ở bảng `MapPlace` trong `greybox-map.json`.
+- Các khoảng cách trên đều nhỏ hơn 8,06 u, là khoảng luôn thấy quanh người chơi ở camera size 5,7, nên bản đồ không báo trước thứ chưa vào khung hình. Số ở bảng `MapPlace` trong `greybox-map.json`.
 
 Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và tự nhớ (LOCKED D-EXP-49):
 
@@ -670,10 +670,10 @@ Tỷ lệ từng loài trong số nhóm Driftlife của khu, chép từ `config/
 
 | Loài | Gần, ngày | Giữa, ngày | Xa, ngày | Gần, đêm | Giữa, đêm | Xa, đêm |
 |---|---|---|---|---|---|---|
-| Driftmoth | 65% | 36% | 17% | 28% | 58% | 35% |
-| Skitter Ray | 31% | 28% | 15% | 54% | 10% | 36% |
-| Sting Krill | 3% | 25% | 40% | 16% | 23% | 10% |
-| Arc Eel | 1% | 11% | 28% | 2% | 9% | 19% |
+| Driftmoth | 65% | 36% | 17% | 28% | 42% | 35% |
+| Skitter Ray | 31% | 28% | 15% | 54% | 8% | 36% |
+| Sting Krill | 3% | 25% | 40% | 16% | 36% | 10% |
+| Arc Eel | 1% | 11% | 28% | 2% | 14% | 19% |
 
 Các nội dung khác mới có ý đồ. Ban đêm chưa có bảng tài nguyên riêng nên đang dùng bảng ban ngày. "Ít" không có nghĩa là không có:
 
@@ -1325,3 +1325,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Đồ đạc trong Cinder thu nhỏ theo tỉ lệ với người, thêm va chạm cho bàn máy C6 (6.5) | Chân đế Art gửi, theo `ban-giao/art/ti-le-do-vat.md` | gd-world |
 | 2026-12-24 | Đợt 26: mật độ 0,8, 0,8, 1,05, tỷ lệ loài (3.6, 3.9), số sim mới (8.1), tầm nhìn theo camera 5,7 | gd-world tăng mật độ (`2755999`), Lead chơi bản web | gd-tech |
 | 2026-12-24 | Đo lại ở camera 5,7 và mật độ đợt 26 (8.2, Hiện hành). Tầm nhìn 8,06 u ở 2.12, 3.1, 3.5. Ghi rõ khi nào phải tạo lại bảng map dự phòng (6.4). Không đổi số của map | GDM giao, camera đổi ở đợt 26 | gd-world |
+| 2026-12-24 | Ban đêm khu Giữa gắt trở lại: Sting Krill và Arc Eel cộng lại 50%, ban ngày 36% (3.9). Dấu ngách hiện khi cách miệng 8 u thay 9 u (2.12) | GDM duyệt | gd-world |
