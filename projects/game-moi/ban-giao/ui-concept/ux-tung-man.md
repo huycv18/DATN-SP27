@@ -185,7 +185,7 @@ Tranh lấy từ `map-ngoai/tong-the-chuong-1.png`, **bản không chữ**, cắ
 | Lối vào Cinder | Cửa vuông | Đã biết |
 | Recall Beacon | Cột sáng, chưa bật thì viền rỗng | Đã thấy trong chuyến |
 | Ngách | Vòng tròn số, ngách đóng có ✕ | Đã thấy miệng trong chuyến |
-| Vùng | Tên tiếng Anh, dưới là câu tả tiếng Việt (Lead 2026-12-24) | Đã vào |
+| Vùng và The Keel | Tên tiếng Anh, dưới là câu tả tiếng Việt, luôn hiện | Đã vào |
 | Hẻm, ngách, cụm mốc | Chỉ tên. Câu tả khi trỏ | Đã biết |
 | Sương | Lớp mây giấy đục, có gạch nét, mép mềm | Chưa tới |
 
@@ -200,7 +200,7 @@ Không vẽ tài nguyên, sinh vật, đường đi, ước lượng Oxy (D-EXP-
 
 Chọn, khóa, thiếu đồ không áp dụng.
 
-**Phím và chuột:** M mở, M hoặc Esc đóng. Mũi tên đi qua các địa danh đã biết để đọc. Không đặt đánh dấu (TBD-10). Đang bay thì game vẫn chạy.
+**Phím và chuột:** M mở, M hoặc Esc đóng. Mũi tên đi qua các địa danh đã biết theo thứ tự từ tây sang đông: phải hoặc xuống là kế tiếp, trái hoặc lên là trước đó, hết thì quay vòng. Mở màn chưa chọn gì. Không đặt đánh dấu (TBD-10). Đang bay thì game vẫn chạy.
 
 ## U2 Ba khung dùng lại
 
@@ -405,5 +405,4 @@ Focus: "Chơi tiếp", chưa có bản lưu thì "Thế giới mới". Esc khôn
 
 | Chỗ | Đang làm | Cần |
 |---|---|---|
-| World Map: Lead 2026-12-24 muốn mỗi tên có một câu tả bên dưới | Vùng giữ câu tả, hẻm, ngách, cụm mốc chỉ hiện khi trỏ | GDM xác nhận |
 | UI-12 bỏ ô tìm | 7 cột | Thêm lại khi số món vượt 40 |
