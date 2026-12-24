@@ -2,7 +2,7 @@
 
 Art Lead viết 2026-12-24. Việc gốc: `projects/game-moi/briefs/dot27-di-trong-tram.md` (GDM). Hai phần làm song song, không đụng file của nhau. Gấp, làm trước FigCraft.
 
-**Cỡ người: Việt 83 px, camera 6,5, bằng màn cảng.** Brief GDM ghi 124 px, lấy theo buồng ngủ đông, nhưng buồng là món to lệch nhất tranh. Ở 124 px cửa chỉ rộng 0,65 u, người cao gần gấp đôi vách. GDM nhận 83 px và bán kính thân người 0,3 u ngày 2026-12-24. Script để hai số này là hằng số.
+**Cỡ người: Việt 83 px, camera 6,5, bằng màn cảng.** Brief GDM ghi 124 px, lấy theo buồng ngủ đông, nhưng đo lại thì buồng dài 1,4 u khi Việt cao khoảng 80 px. Ở 124 px cửa chỉ rộng 0,65 u, người cao gần gấp đôi vách. GDM nhận 83 px và bán kính thân người 0,3 u ngày 2026-12-24. Script để hai số này là hằng số.
 
 ## Phần A, `art-viet`: sàn đi được và lớp che
 
@@ -51,9 +51,9 @@ Tổng thêm dưới 700 KB.
 - Nền sáng của tờ gốc không được dính viền. Kiểm trên nền tím sàn trạm `#5C5878`.
 - Tờ kiểm `art/C/17-demo-web/to-kiem-npc-tram.png`: bốn hình cạnh Việt, Niamh trên sàn trạm ở cỡ 83 px mỗi u, thêm một hàng phóng gấp ba.
 
-## Bước sau, khi bản đi được đã chạy
+## Bước sau: đã hủy
 
-Thu các buồng ngủ đông trong cả hai tranh còn khoảng 2/3 (dài 1,4 u ở cỡ 83 px), vá sàn chỗ trống, giữa các buồng chừa lối người đi lọt. GDM cho phép 2026-12-24. Xong thì chạy lại mặt nạ sàn và lớp che của KH01.
+Thu buồng ngủ đông còn 2/3 đã hủy ngày 2026-12-24. Buồng trong tranh dài khoảng 1,35 u ở cỡ 83 px, đúng chuẩn 1,4 u. Số 2,1 u báo GDM trước đó là Art Lead suy sai.
 
 ## Chung
 
