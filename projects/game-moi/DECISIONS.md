@@ -997,3 +997,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Làm theo mẫu". LOCKED. Mẫu `ban-giao/ui-concept/mau-cai-dat-v3-hinh-anh.jpg`, `-dieu-khien.jpg`, `-ho-tro.jpg`. Thay bản 2.
 - Hình ảnh: Toàn màn hình, Độ sáng, Chất lượng hình (Nhẹ máy, Cân bằng, Đẹp nhất, gộp bụi và đèn), Cỡ chữ và nút. Điều khiển: Khi khoan, bắt, mở (Giữ phím, Bấm phím) và bảng phím chỉ đọc. Hỗ trợ: Gợi ý cho người mới, Giảm rung và chuyển động, Giảm nhấp nháy.
 - Bỏ hẳn: Khung nhìn (khóa 5,7), Hiện số khung hình, Hiện tên vật nhặt, Viền vật nhặt đậm, Tự tạm dừng (luôn bật khi chơi một mình), Mức nhanh riêng. Số khung hình chỉ còn trong chế độ thử.
+
+## 2026-12-25: Trung tâm đổi tranh cùng lúc với Xưởng
+
+- Trung tâm chuyển từ bản hỏng sang bản đã sửa ngay khi sửa xong Xưởng. Không thêm việc sửa riêng, không đổi luật chơi (GDM quyết, PROTOTYPE).
+- Bản hỏng của trạm làm trước, vì người chơi mới vào thấy trước tiên. Thứ tự: Trung tâm, Xưởng, Khoang neo, Khoang liên lạc, Cảng, Động cơ.
+- Độ sáng lớp sâu ngoài trời: L2 62%, L3 50%, L4 38%, không làm nhòe L2 và L3. Cảnh nền phải tối hơn thân tàu chắn đường.
