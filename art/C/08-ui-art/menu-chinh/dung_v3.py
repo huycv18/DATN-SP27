@@ -1,5 +1,5 @@
 """Menu ban 3: canh Kho giu Driftlife, toi trai sang phai, net phan (ART-85).
-python -X utf8 -I dung_v3.py gen/menu-kho-bo-xe-1.png -> nen-kho.png, menu-v5.png"""
+python -X utf8 -I dung_v3.py gen/menu-kho-bo-xe-1.png -> nen-kho.png, menu-v6.png"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -21,7 +21,7 @@ def nap(ten, duong):
 M = nap("menu_v2", O / "dung.py")
 P = nap("phan", O.parent / "cai-dat/dung_v3.py")
 W, H, NGA, CAM, VIEN, font, son, quet = M.W, M.H, M.NGA, M.CAM, M.VIEN, M.font, P.son, P.quet
-CO = 32  # co chu cac dong menu
+CO, CO_CHINH, CO_PHU = 28, 40, 18  # cac dong menu, Choi tiep, dong phu duoi Choi tiep
 THU = .86  # co canh so voi khung
 NAP_LONG = 131  # y mep tren nap long trong nen 1080, dat ngang mep tren logo
 LOGO = (150, 300, 690)  # x, y, rong
@@ -50,6 +50,10 @@ def toi_dan(nen):
     return Image.fromarray((np.array(VIEN) * (1 - k) + a * k).astype(np.uint8))
 
 
+def co(m):
+    return CO_CHINH if m == "Chơi tiếp" else CO
+
+
 def menu(nen, chon=0):
     P.rng = np.random.default_rng(85)  # dung lai ra y het
     to = nen
@@ -61,10 +65,10 @@ def menu(nen, chon=0):
     dong = []
     for i, m in enumerate(M.MUC):
         dong.append((y, m, i == chon))
-        y += 92 if m == "Chơi tiếp" else 54
+        y += 100 if m == "Chơi tiếp" else 50
     for y, m, dang in dong:
         if dang:  # vet phan cam mo sau dong dang chon, gach chan, mui ten
-            rong = ImageDraw.Draw(to).textlength(m, font=font(CO, "Bold"))
+            rong = ImageDraw.Draw(to).textlength(m, font=font(co(m), "Bold"))
             to = son(to, np.maximum(quet((lx - 12, y - 8), (lx + 420, y - 11), (34, 44), .85, .3, 44), quet((lx - 4, y + 12), (lx + 400, y + 10), (30, 40), .8, .3, 40)), (78, 82, 142), .55)
             to = son(to, quet((lx + 46, y + 27), (lx + 52 + rong, y + 25), (4, 8), 1, .7, 14), CAM)
             tg = Image.new("L", (W, H))
@@ -79,9 +83,9 @@ def menu(nen, chon=0):
         x = lx + 48 * dang
         o = nen_chu[y - 16:y + 16, x:x + 260].reshape(-1, 3)
         xau.append((CAM if dang else NGA, np.percentile(o, 99, axis=0)))
-        d.text((x, y), m, font=font(CO, "Bold" if dang else "Medium"), fill=CAM if dang else NGA, anchor="lm")
+        d.text((x, y), m, font=font(co(m), "Bold" if m == "Chơi tiếp" or dang else "Medium"), fill=CAM if dang else NGA, anchor="lm")
         if m == "Chơi tiếp":
-            d.text((x, y + 48), "Ember, ngày 3", font=font(22), fill=(176, 176, 204), anchor="lm")
+            d.text((x, y + 48), "Ember, ngày 3", font=font(CO_PHU, "Light"), fill=(176, 176, 204), anchor="lm")
     d.text((40, H - 40), "Bản dựng 0.1.0", font=font(18), fill=(150, 150, 184), anchor="lm")
     x = M.phim(d, W - 40, H - 40, ["Enter"], "để vào")
     M.phim(d, x - 34, H - 40, ["▲", "▼"], "để chọn")
@@ -96,4 +100,4 @@ if __name__ == "__main__":
     nen = toi_dan(thu_nho(goc))
     ra = Path(sys.argv[2]) if len(sys.argv) > 2 else O
     nen.save(ra / "nen-kho.png")
-    menu(nen).save(ra / "menu-v5.png")
+    menu(nen).save(ra / "menu-v6.png")

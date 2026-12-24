@@ -31,7 +31,7 @@ def make_wrap(edit):
     return wrap
 
 
-MAX_PARALLEL = 1  # shortcut: từng hình một vì 2-4 lượt làm hết bộ nhớ cấp phát khi Photoshop đang mở, codex chết giữa chừng (2026-12-25). Đóng Photoshop thì nâng lại 4. 2026-12-02: 6 lượt cùng lúc làm máy hết RAM. 2026-12-25 người dùng muốn song song, chay_hang_loat.py canh RAM trước mỗi lượt
+MAX_PARALLEL = 2  # shortcut: tối đa 2 vì 4 lượt làm hết bộ nhớ cấp phát khi Photoshop đang mở, codex chết giữa chừng (2026-12-25). Đóng Photoshop thì nâng lại 4. 2026-12-02: 6 lượt cùng lúc làm máy hết RAM. 2026-12-25 người dùng muốn song song, chay_hang_loat.py canh RAM trước mỗi lượt
 SLOTS = Path(tempfile.gettempdir()) / "novent-gen-slots"
 
 
