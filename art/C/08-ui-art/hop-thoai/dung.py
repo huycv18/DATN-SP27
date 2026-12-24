@@ -1,5 +1,5 @@
 """Man tro chuyen voi Ingrid o Xuong, UI-53 (ART-86). python -X utf8 -I dung.py  -> thoai-v1.png, thoai-trang-thai.png
-Chang 2: dung.py <nen.png> <ingrid-tach-nen.png>  -> thoai-v2.png"""
+Chang 2: dung.py <nen.png> [dau-mieng-he.png]  -> nen-xuong-iso.png, thoai-v2.png (cau VO_ING_06)"""
 import sys
 from pathlib import Path
 
@@ -20,7 +20,7 @@ CAU = {"VO_ING_07": ("Bo mạch này cháy quá nửa. Thôi, đưa hết đây.
        "VO_ING_06": ("Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây.", "Xong", "thuong")}
 
 
-def ingrid(mat):
+def ingrid(mat, mieng=None):
     """Than mat moi (hinh trai), mat Buc lay tu dau bieu cam co lon. Tra ve RGBA cung he toa do voi anh than."""
     a = np.array(Image.open(C / "nguoi/chinh/than-mat-moi-ingrid.png").convert("RGB"))[:, :800].astype(float)
     if mat == "buc":
@@ -38,6 +38,12 @@ def ingrid(mat):
         vanh = (m[..., 0] > .05) & (m[..., 0] < .6) & (a[..., 0] > 170) & (d[..., 0] > 170)  # chi so tren da
         d += np.median(a[vanh] - d[vanh], axis=0)
         a = a * (1 - m) + d.clip(0, 255) * m
+    if mieng:  # anh sinh tu gen/ref-dau.png, chi lay vung mieng
+        d = np.array(Image.open(mieng).convert("RGB").resize((250, 250), Image.LANCZOS)).astype(float)
+        m = Image.new("L", (250, 250))
+        ImageDraw.Draw(m).ellipse((142, 150, 180, 174), fill=255)
+        m = np.array(m.filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
+        a[150:400, 240:490] = a[150:400, 240:490] * (1 - m) + d * m
     nen = a[5, 5]
     lech = np.abs(a - nen).max(2)
     lo, n = ndimage.label(lech < 7)
@@ -46,6 +52,9 @@ def ingrid(mat):
     co, tb = ndimage.sum(np.ones_like(lech), lo, idx), ndimage.mean(lech, lo, idx)
     bo = [i for i, c, v in zip(idx, co, tb) if i in vien or (c > 120 and v < 2.5)]  # ke ca khe ho kin giua tay va than
     mn = ~np.isin(lo, bo)
+    ho, _ = ndimage.label(lech < 14)  # khe nen giua tay trai va tap de, hoi sang hon goc anh
+    khe = ndimage.binary_dilation(ho == ho[525, 548], iterations=3) & (lech < 150)
+    a[khe] = (36, 38, 72)  # to thanh bong toi, de thung se lo mep hop thoai
     lo, n = ndimage.label(mn)
     mn = lo == 1 + np.argmax(ndimage.sum(mn, lo, range(1, n + 1)))
     mn &= ~(mn & ~ndimage.binary_erosion(mn, iterations=3) & (lech < 75))  # bo vien sang cua nen cu
@@ -105,7 +114,7 @@ def nen_tam():
     return to
 
 
-def man(nen, ma, nguoi=None):
+def man(nen, ma, mieng=None):
     cau, nut, mat = CAU[ma]
     to = nen.copy()
     yy = np.arange(H)[:, None, None]
@@ -122,19 +131,15 @@ def man(nen, ma, nguoi=None):
         d.polygon([(1784 + i * 18, 794), (1794 + i * 18, 794), (1774 + i * 18, 822), (1764 + i * 18, 822)], fill=CAM)
     for x, y in ((462, 826), (462, 996)):  # oc
         d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(196, 190, 178), outline=MUC_CHU, width=2)
-    if nguoi is None:
-        im = ingrid(mat)
-        x, y = 265 - 375, 420 - 95  # tam dau ve x 265, dinh co le ve y 420, giu nguyen co anh goc
-    else:
-        im = nguoi.resize((round(nguoi.width * 660 / nguoi.height), 660), Image.LANCZOS)
-        x, y = 298 - im.width // 2, 420
+    im = ingrid(mat, mieng)
+    x, y = 265 - 375, 420 - 95  # tam dau ve x 265, dinh co le ve y 420, giu nguyen co anh goc
     to.paste(im, (x, y), im)
     d = ImageDraw.Draw(to)
-    d.rounded_rectangle((580, 762, 900, 814), 12, fill=XANH, outline=VIEN, width=4)
-    d.text((740, 788), "Ingrid", font=font(30, "SemiBold"), fill=NGA, anchor="mm")
+    d.rounded_rectangle((630, 762, 950, 814), 12, fill=XANH, outline=VIEN, width=4)
+    d.text((790, 788), "Ingrid", font=font(30, "SemiBold"), fill=NGA, anchor="mm")
     f = font(32)
-    assert d.textlength(cau, font=f) <= 1200, cau
-    d.text((580, 878), cau, font=f, fill=MUC_CHU, anchor="lm")
+    assert d.textlength(cau, font=f) <= 1150, cau
+    d.text((630, 878), cau, font=f, fill=MUC_CHU, anchor="lm")
     d.rounded_rectangle((1380, 966, 1434, 998), 7, fill=MUC_CHU)
     d.text((1407, 982), "Esc", font=font(20, "Bold"), fill=NGA, anchor="mm")
     d.text((1448, 982), "Bỏ qua", font=font(22), fill=MUC_CHU, anchor="lm")
@@ -147,16 +152,20 @@ if __name__ == "__main__":
     tp = [float(max(tuong_phan(*c), 1 / tuong_phan(*c))) for c in ((MUC_CHU, NGA), (NGA, XANH), (DEM, CAM))]
     print("tuong phan cau, the ten, nut:", [round(v, 1) for v in tp])
     assert min(tp) >= 4.5
-    if len(sys.argv) > 2:
-        nen = Image.open(sys.argv[1]).convert("RGB").resize((W, H), Image.LANCZOS)
-        man(nen, "VO_ING_07", Image.open(sys.argv[2]).convert("RGBA")).save(O / "thoai-v2.png")
+    if len(sys.argv) > 1:
+        nen = Image.open(sys.argv[1]).convert("RGB")
+        k = max(W / nen.width, H / nen.height)
+        nen = nen.resize((round(nen.width * k), round(nen.height * k)), Image.LANCZOS)
+        nen = nen.crop(((nen.width - W) // 2, (nen.height - H) // 2, (nen.width + W) // 2, (nen.height + H) // 2))
+        nen.save(O / "nen-xuong-iso.png")
+        man(nen, "VO_ING_06", sys.argv[2] if len(sys.argv) > 2 else None).save(O / "thoai-v2.png")
     else:
         nen = nen_tam()
-        man(nen, "VO_ING_07").save(O / "thoai-v1.png")
+        man(nen, "VO_ING_07").save(O / "thoai-v1-sua.png")
         to = Image.new("RGB", (W, 590), (58, 60, 82))
         d = ImageDraw.Draw(to)
         for i, (ma, ten) in enumerate((("VO_ING_01", "Nút Tiếp, mặt Bình thường"), ("VO_ING_06", "Câu dài, nút Xong"))):
             x = 12 + i * 954
             d.text((x, 30), f"{ma}: {ten}", font=font(24, "SemiBold"), fill=NGA, anchor="lm")
             to.paste(man(nen, ma).resize((942, 530), Image.LANCZOS), (x, 56))
-        to.save(O / "thoai-trang-thai.png")
+        to.save(O / "thoai-trang-thai-sua.png")

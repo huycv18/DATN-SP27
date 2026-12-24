@@ -1,0 +1,10 @@
+Image 1 = CAMERA, SCALE and PROP DENSITY reference only: a fixed isometric 45-degree game view, size of furniture, dense props, painted floor lines and floor hatches, low cut-away walls so the room interior is visible. IGNORE and never draw its UI: no oxygen bar, no minimap, no text boxes, no tool slots, no numbers, no key prompts, no glowing target circle, no arrows, no light beam, no character. Do not copy its neon glow.
+Image 2 = the ART STYLE to follow: thin dark plum-navy hand-drawn outlines, flat watercolour-like colour patches in two or three tones, pale blue-violet stone and metal, warm terracotta-orange, bright soft blue on screens, pink-purple leaves only where natural, cracks and chipped edges. Do not copy its white background or its cut-out round platforms.
+One wide 16:9 full-bleed game background: the isometric 45-degree interior of the communications room of a space station, filling the whole frame. Absolutely NO people, no creatures, no UI, no readable text, letters or numbers. A person would be about one tenth of the frame height.
+Very rich in detail:
+- rows of control consoles with many knobs and levers, a wall of blue screens of different sizes, equipment cabinets with small lamps
+- the base of a dish antenna
+- a small shop counter with boxes and jars
+- pipes and cable trays along the walls, coiled cables on the floor, floor hatches, painted floor lines
+- a swivel chair, a hanging headset, a potted plant with pink-purple leaves, sticky notes, a mug
+A settings panel will cover the middle of the image: keep the CENTRE as open empty floor, and put the most beautiful details along the left and right sides, the top band and the bottom band.

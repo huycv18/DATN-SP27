@@ -31,7 +31,7 @@ def make_wrap(edit):
     return wrap
 
 
-MAX_PARALLEL = 2  # 2026-12-02: 6 lượt Codex cùng lúc làm máy hết RAM
+MAX_PARALLEL = 4  # 2026-12-02: 6 lượt cùng lúc làm máy hết RAM. 2026-12-25 người dùng muốn song song, chay_hang_loat.py canh RAM trước mỗi lượt
 SLOTS = Path(tempfile.gettempdir()) / "novent-gen-slots"
 
 
