@@ -371,16 +371,16 @@ export function veChuCang(g, cam, ctx, tauO) {
     chu(g, d.ket ? `▲ ${d.chu}` : d.chu, s.x, s.y + (i === 2 ? -1 : 1) * (0.57 * k + 18), { canh: 'center', mau: d.ket ? NGUY : MAU.chuPhu });
   });
 
-  // Khu máy: thanh nhiệt sát máy, chữ nằm ngoài vách gần để không đè lên chỗ làm mát.
+  // Khu máy: thanh nhiệt sát máy, chữ ngay bên trái thanh. Hàng chờ chế nằm ngoài vách gần.
   const fab = at(layout.fab);
   if (m.nhiet) thanhDoc(g, fab.x - 0.6 * k - 40, fab.y - 84, 112, m.nhiet, null);
-  const xc = fab.x - 1.7 * k;
-  const yc = fab.y + 1.65 * k;
+  const xc = fab.x - 0.6 * k - 68;
+  const yc = fab.y - 60;
   chu(g, 'Fabricator', xc, yc, { co: 22, dam: 700, canh: 'right' });
   if (m.nhiet) chu(g, `Nhiệt ${m.nhiet.so}`, xc, yc + CAO_CHU, { canh: 'right', mau: m.nhiet.nguy ? NGUY : m.nhiet.chu ? CANH : MAU.chuPhu });
-  m.may.chu.forEach((s, i) => chu(g, m.may.xau || m.may.canh ? `▲ ${s}` : s, xc, yc + CAO_CHU * (2 + i), { canh: 'right', dam: 700, mau: m.may.xau ? NGUY : m.may.canh ? CANH : MAU.chu }));
+  m.may.chu.forEach((s, i) => chu(g, m.may.xau || m.may.canh ? `▲ ${s}` : s, xc, yc + CAO_CHU * ((m.nhiet ? 2 : 1) + i), { canh: 'right', dam: 700, mau: m.may.xau ? NGUY : m.may.canh ? CANH : MAU.chu }));
   if (m.may.hang.length) {
-    const y = yc + CAO_CHU * (2 + m.may.chu.length) + 6;
+    const y = fab.y + 1.65 * k;
     let x = xc - 14;
     if (m.may.du) x -= chu(g, `+${m.may.du}`, xc, y, { canh: 'right' }) + 8;
     [...m.may.hang].reverse().forEach((key) => { veMon(g, x, y, 13, key); x -= 36; });
@@ -412,7 +412,8 @@ export function veChuCang(g, cam, ctx, tauO) {
   });
   const giua = at(layout.counter[1]);
   const dauQuay = at(layout.counter[0], 0.5);
-  chu(g, 'Quầy', dauQuay.x, dauQuay.y - 0.28 * k - 22, { canh: 'center', dam: 700 });
+  const satQuay = layout.counter.some((c) => Math.hypot(c.x - t.player.x, c.z - t.player.z) < 1.5);
+  if (!satQuay) chu(g, 'Quầy', dauQuay.x, dauQuay.y - 0.28 * k - 22, { canh: 'center', dam: 700 });
   if (m.quay.every((q) => !q)) chu(g, 'Trống', giua.x + 0.4 * k + 10, giua.y - 0.35 * k, { mau: MAU.chuPhu });
 
   m.tau.forEach((tau, i) => {
@@ -437,23 +438,13 @@ export function veChuCang(g, cam, ctx, tauO) {
     theViec(g, trongMan(x, THE_VIEC), trongCao(y, 120), m.the);
   }
 
-  // Người chơi: tên món trên đầu, lời nhắc ở trên cùng.
+  // Người chơi: lời nhắc trên đầu. Món đang cầm thì hình trên tay đã nói đủ.
   const dau = at(t.player, 1);
-  let y = dau.y - 0.3 * k;
-  if (m.tay) {
-    const w = rongChu(g, m.tay.ten, 20);
-    veMon(g, dau.x, y - 8, 17, m.tay.key);
-    y -= 44;
-    chu(g, `${m.tay.ten} ${chuSao(m.tay)}`.trim(), kep(dau.x, LE_X + w, 1920 - LE_X - w), y, { canh: 'center' });
-    y -= 34;
-  }
+  const y = dau.y - 0.3 * k - 36; // trên đỉnh đầu, không che người
   if (m.nhac) {
     g.font = phongCanvas('vua', 'rat');
     const w = rongChu(g, m.nhac.chu, 24) + (m.nhac.phim ? 44 : 8) + 24;
-    // Ở dock 1 và 2 thẻ đơn nằm ngay trên đầu người, nên lời nhắc sang bên trái.
-    const o2 = [0, 1].some((i) => Math.hypot(t.player.x - layout.docks[i].x, t.player.z - layout.docks[i].z) < 1.5);
-    if (o2) y = dau.y + 0.45 * k;
-    const x = trongMan(o2 ? dau.x - 0.8 * k - w : dau.x - w / 2, w);
+    const x = trongMan(dau.x - w / 2, w);
     nen(g, x, y - 22, w, 44, m.nhac.phim ? MAU.amber : NGUY);
     if (m.nhac.phim) phim(g, x + 12, y, m.nhac.phim);
     chu(g, m.nhac.chu, x + (m.nhac.phim ? 52 : 16), y + 1, { co: 24, dam: 700, mau: m.nhac.phim ? MAU.chu : NGUY, vien: false });

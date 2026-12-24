@@ -62,7 +62,7 @@
   "src/render/bang.mjs": "d0d91b4e2c929a38",
   "src/render/bat.mjs": "64ad8baf46064832",
   "src/render/bui.mjs": "2ee79bc7eb1f4f7b",
-  "src/render/cang-hud.mjs": "838cedcc941ad77a",
+  "src/render/cang-hud.mjs": "24619076437aaf3f",
   "src/render/cang.mjs": "86e370ff50e450b9",
   "src/render/cinder.mjs": "ab85a34a16a7d7d7",
   "src/render/dan.mjs": "8f22a40c81fad6f8",
@@ -92,7 +92,7 @@
   "src/tools/ve.mjs": "4718c43ade315748",
   "src/trade/index.mjs": "1283ef6e4545f630",
   "src/trade/menu.mjs": "7053b250f11386cf",
-  "src/trade/so-tam.mjs": "594d48e56534dcb5",
+  "src/trade/so-tam.mjs": "3ab33c69fb63a9fa",
   "src/ui/bo.mjs": "fa0c4fa1269c6718",
   "src/ui/chi-dan.mjs": "256b8c83446c3cc5",
   "src/ui/danh-sach.mjs": "1aad3e39b8d16673",
@@ -446,7 +446,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "bc6954c0a7346704",
-  "vo/ban-tin.json": "f67d9b3d1ae06468",
+  "vo/ban-tin.json": "161370d2249b07da",
   "index.html": "3bb032a884eaed6d"
  }
 }
