@@ -35,6 +35,6 @@ for file, (ten, ta, chinh) in TO.items():
     d.rectangle((1080, 790, 1880, 1046), fill=(92, 88, 122))
     hang(to, 125, 40, 1040, ds, 1040, True)
     hang(to, 108, 1120, 1840, ds, 1036)
-    d.text((1880, 1056), "Ảnh AI, concept, " + ("chưa duyệt"), font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1880, 1056), "Ảnh AI, concept, " + ("chưa duyệt, thân dưới bản cải trang đang vẽ lại" if "maro" in file else "duyệt 2026-12-24"), font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(O / f"dang-{file}.png")
 print("xong")
