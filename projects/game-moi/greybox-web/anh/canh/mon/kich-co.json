@@ -29,30 +29,15 @@
   "w": 900,
   "h": 480
  },
- "vg1-nen-phang": {
-  "file": "vg1-nen-phang-38166edfa6be.webp",
-  "w": 900,
-  "h": 407
- },
- "vg3-nen-vo": {
-  "file": "vg3-nen-vo-7f937293a3fd.webp",
-  "w": 1200,
-  "h": 650
- },
  "vg3-lat-cat-a": {
   "file": "vg3-lat-cat-a-dc13f554415a.webp",
   "w": 900,
   "h": 784
  },
- "xac-lat": {
-  "file": "xac-lat-5b7f386f3d5d.webp",
-  "w": 1000,
-  "h": 556
- },
- "xac": {
-  "file": "xac-1f7abe30746c.webp",
-  "w": 1000,
-  "h": 556
+ "vg3-lat-cat-b": {
+  "file": "vg3-lat-cat-b-6477c4331689.webp",
+  "w": 900,
+  "h": 823
  },
  "vg3-cum-dinh": {
   "file": "vg3-cum-dinh-be219eaddc84.webp",
@@ -64,14 +49,84 @@
   "w": 1000,
   "h": 542
  },
- "vg3-lat-cat-b": {
-  "file": "vg3-lat-cat-b-6477c4331689.webp",
+ "vg1-nen-phang": {
+  "file": "vg1-nen-phang-38166edfa6be.webp",
   "w": 900,
-  "h": 823
+  "h": 407
  },
  "vg1-nen-phang-l": {
   "file": "vg1-nen-phang-l-33f3cbd3723c.webp",
   "w": 900,
   "h": 407
+ },
+ "vg3-nen-vo": {
+  "file": "vg3-nen-vo-7f937293a3fd.webp",
+  "w": 1200,
+  "h": 650
+ },
+ "xac-lat": {
+  "file": "xac-lat-5b7f386f3d5d.webp",
+  "w": 1000,
+  "h": 556
+ },
+ "xac": {
+  "file": "xac-1f7abe30746c.webp",
+  "w": 1000,
+  "h": 556
+ },
+ "vg1-cum-gian-pin-l": {
+  "file": "vg1-cum-gian-pin-l-7a3bce18d05c.webp",
+  "w": 1100,
+  "h": 649
+ },
+ "vg1-cum-gian-pin-phai-l": {
+  "file": "vg1-cum-gian-pin-phai-l-e0c04d92d83c.webp",
+  "w": 783,
+  "h": 722
+ },
+ "vg1-cum-gian-pin-trai": {
+  "file": "vg1-cum-gian-pin-trai-aa6418bffd30.webp",
+  "w": 739,
+  "h": 467
+ },
+ "vg1-cum-gian-pin-phai": {
+  "file": "vg1-cum-gian-pin-phai-18ba6a961e5d.webp",
+  "w": 783,
+  "h": 722
+ },
+ "vg1-cum-man-cua-l": {
+  "file": "vg1-cum-man-cua-l-3ee4b871114f.webp",
+  "w": 1100,
+  "h": 719
+ },
+ "vg1-cum-gian-pin-trai-l": {
+  "file": "vg1-cum-gian-pin-trai-l-f6ee8ad228a4.webp",
+  "w": 739,
+  "h": 467
+ },
+ "vg1-cum-man-cua": {
+  "file": "vg1-cum-man-cua-83e5f081877b.webp",
+  "w": 1100,
+  "h": 719
+ },
+ "vg1-cum-gian-pin": {
+  "file": "vg1-cum-gian-pin-f78e541da38b.webp",
+  "w": 1100,
+  "h": 649
+ },
+ "vg1-nen-man": {
+  "file": "vg1-nen-man-72ede0044896.webp",
+  "w": 900,
+  "h": 560
+ },
+ "xa-cradle": {
+  "file": "xa-cradle-eb653cbc2d37.webp",
+  "w": 1000,
+  "h": 624
+ },
+ "xa-cradle-l": {
+  "file": "xa-cradle-l-1bf6a3830b74.webp",
+  "w": 1000,
+  "h": 624
  }
 }

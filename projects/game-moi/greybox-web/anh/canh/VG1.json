@@ -1,0 +1,701 @@
+{
+ "images": {
+  "VG1|L2|000|vg1-cum-gian-pin-phai-l L2-7": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-gian-pin-phai-l-e0c04d92d83c.webp",
+   "pxPerU": 139.54,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3792.9,
+    6535.85
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 1
+  },
+  "VG1|L2|001|vg1-cum-gian-pin-trai L2-6": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-gian-pin-trai-aa6418bffd30.webp",
+   "pxPerU": 137.13,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3845.46,
+    1860.06
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 2
+  },
+  "VG1|L2|002|vg1-cum-gian-pin-phai L2-5": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-gian-pin-phai-18ba6a961e5d.webp",
+   "pxPerU": 139.54,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -9828.2,
+    2690.62
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 3
+  },
+  "VG1|L2|003|vg1-cum-man-cua-l L2-4": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-man-cua-l-3ee4b871114f.webp",
+   "pxPerU": 176.79,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2148.43,
+    11423.34
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 4
+  },
+  "VG1|L2|004|vg1-cum-gian-pin-trai-l L2-3": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-gian-pin-trai-l-f6ee8ad228a4.webp",
+   "pxPerU": 137.13,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    7254.78,
+    10941.38
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 5
+  },
+  "VG1|L2|005|vg1-cum-man-cua L2-2": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-man-cua-83e5f081877b.webp",
+   "pxPerU": 176.79,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -8601.11,
+    2466.2
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 6
+  },
+  "VG1|L2|006|vg1-cum-gian-pin L2-1": {
+   "type": "room",
+   "file": "canh/mon/vg1-cum-gian-pin-f78e541da38b.webp",
+   "pxPerU": 122.22,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2476.69,
+    4758.45
+   ],
+   "room": "VG1",
+   "lop": "L2",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 7
+  },
+  "VG1|L3|007|vg1-nen-phang L3-16": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
+   "pxPerU": 32.14,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    107.59,
+    719.57
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 8
+  },
+  "VG1|L3|008|vg1-nen-man L3-15": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 29.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    135.89,
+    479.19
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 9
+  },
+  "VG1|L3|009|vg1-nen-phang L3-14": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
+   "pxPerU": 34.62,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1307.21,
+    1505.42
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 10
+  },
+  "VG1|L3|010|vg1-nen-phang L3-13": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
+   "pxPerU": 34.62,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2026.44,
+    674.65
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 11
+  },
+  "VG1|L3|011|vg1-nen-phang L3-12": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
+   "pxPerU": 34.62,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    975.48,
+    1097.73
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 12
+  },
+  "VG1|L3|012|vg1-nen-man L3-11": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 27.27,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1286.74,
+    1384.55
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 13
+  },
+  "VG1|L3|013|vg1-nen-man L3-10": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 31.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1410.78,
+    2032.59
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 14
+  },
+  "VG1|L3|014|vg1-nen-man L3-9": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 29.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1562.5,
+    1264.68
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 15
+  },
+  "VG1|L3|015|vg1-nen-man L3-8": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 31.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1248.71,
+    2684.31
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 16
+  },
+  "VG1|L3|016|vg1-nen-phang L3-7": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-phang-38166edfa6be.webp",
+   "pxPerU": 32.73,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -530.45,
+    1839.86
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 17
+  },
+  "VG1|L3|017|vg1-nen-man L3-6": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 29.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    527.82,
+    2005
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 18
+  },
+  "VG1|L3|018|vg1-nen-man L3-5": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 31.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -537.5,
+    1039.48
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 19
+  },
+  "VG1|L3|019|vg1-nen-man L3-4": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 29.03,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    527.82,
+    1598.55
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 20
+  },
+  "VG1|L3|020|vg1-nen-man L3-3": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 27.27,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    103.41,
+    1207.27
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 21
+  },
+  "VG1|L3|021|vg1-nen-man L3-2": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 27.27,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -737.5,
+    593.64
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 22
+  },
+  "VG1|L3|022|vg1-nen-man L3-1": {
+   "type": "room",
+   "file": "canh/mon/vg1-nen-man-72ede0044896.webp",
+   "pxPerU": 27.27,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    668.56,
+    2276.97
+   ],
+   "room": "VG1",
+   "lop": "L3",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 23
+  },
+  "VG1|L4|023|xa-cradle L4-10": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -999.65,
+    722.42
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 24
+  },
+  "VG1|L4|024|xa-cradle-l L4-9": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-l-1bf6a3830b74.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -99.65,
+    723.81
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 25
+  },
+  "VG1|L4|025|xa-cradle L4-8": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    801.74,
+    723.81
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 26
+  },
+  "VG1|L4|026|xa-cradle L4-7": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1448.26,
+    1284.92
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 27
+  },
+  "VG1|L4|027|xa-cradle-l L4-6": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-l-1bf6a3830b74.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -548.26,
+    1286.31
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 28
+  },
+  "VG1|L4|028|xa-cradle L4-5": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    351.74,
+    1284.92
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 29
+  },
+  "VG1|L4|029|xa-cradle-l L4-4": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-l-1bf6a3830b74.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1251.74,
+    1286.31
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 30
+  },
+  "VG1|L4|030|xa-cradle L4-3": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -999.65,
+    1847.42
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 31
+  },
+  "VG1|L4|031|xa-cradle-l L4-2": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-l-1bf6a3830b74.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -96.87,
+    1847.42
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 32
+  },
+  "VG1|L4|032|xa-cradle L4-1": {
+   "type": "room",
+   "file": "canh/mon/xa-cradle-eb653cbc2d37.webp",
+   "pxPerU": 25,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    800.35,
+    1847.42
+   ],
+   "room": "VG1",
+   "lop": "L4",
+   "tam": [
+    62,
+    28
+   ],
+   "mon": 33
+  }
+ },
+ "use": {
+  "canh:wake": [
+   "VG1|L4|032|xa-cradle L4-1",
+   "VG1|L4|031|xa-cradle-l L4-2",
+   "VG1|L4|030|xa-cradle L4-3",
+   "VG1|L4|029|xa-cradle-l L4-4",
+   "VG1|L4|028|xa-cradle L4-5",
+   "VG1|L4|027|xa-cradle-l L4-6",
+   "VG1|L4|026|xa-cradle L4-7",
+   "VG1|L4|025|xa-cradle L4-8",
+   "VG1|L4|024|xa-cradle-l L4-9",
+   "VG1|L4|023|xa-cradle L4-10",
+   "VG1|L3|022|vg1-nen-man L3-1",
+   "VG1|L3|021|vg1-nen-man L3-2",
+   "VG1|L3|020|vg1-nen-man L3-3",
+   "VG1|L3|019|vg1-nen-man L3-4",
+   "VG1|L3|018|vg1-nen-man L3-5",
+   "VG1|L3|017|vg1-nen-man L3-6",
+   "VG1|L3|016|vg1-nen-phang L3-7",
+   "VG1|L3|015|vg1-nen-man L3-8",
+   "VG1|L3|014|vg1-nen-man L3-9",
+   "VG1|L3|013|vg1-nen-man L3-10",
+   "VG1|L3|012|vg1-nen-man L3-11",
+   "VG1|L3|011|vg1-nen-phang L3-12",
+   "VG1|L3|010|vg1-nen-phang L3-13",
+   "VG1|L3|009|vg1-nen-phang L3-14",
+   "VG1|L3|008|vg1-nen-man L3-15",
+   "VG1|L3|007|vg1-nen-phang L3-16",
+   "VG1|L2|006|vg1-cum-gian-pin L2-1",
+   "VG1|L2|005|vg1-cum-man-cua L2-2",
+   "VG1|L2|004|vg1-cum-gian-pin-trai-l L2-3",
+   "VG1|L2|003|vg1-cum-man-cua-l L2-4",
+   "VG1|L2|002|vg1-cum-gian-pin-phai L2-5",
+   "VG1|L2|001|vg1-cum-gian-pin-trai L2-6",
+   "VG1|L2|000|vg1-cum-gian-pin-phai-l L2-7"
+  ]
+ }
+}
