@@ -23,7 +23,7 @@ import { soDaDoi, datSo } from '../params/index.mjs';
 
 const KHOA_LUU = 'novent.greybox';
 const DT = 1 / 50;
-const DO_PHAN_GIAI = 8; // px mỗi u của ảnh vật cản trên bản đồ
+const DO_PHAN_GIAI = 4; // px mỗi u của ảnh vật cản trên bản đồ. Bốn ảnh phủ cả map: 8 thì tốn 220 MB, 4 thì 55 MB, nhìn trên Minimap không khác
 
 // localStorage bị trình duyệt chặn thì cài đặt chỉ giữ trong phiên.
 const luuMay = (cua) => { try { return cua.localStorage ?? null; } catch { return null; } };
