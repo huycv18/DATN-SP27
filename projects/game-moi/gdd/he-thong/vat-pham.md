@@ -365,7 +365,7 @@ stateDiagram-v2
 
 Vật liệu công thức RCP-213 là REFERENCE chuyển từ công thức dụng cụ choáng cũ. SLV-101 là phế liệu rời, SLV-104, 111, 112, 203, 303 là Salvage Container, còn lại là node. Trọng số, số lượng rơi và độ bền của chương 1 là PROPOSED. SLV-104 rút 2 loại khác nhau, xuất phát từ `broken_crate_demo` của ReferenceValues rồi nâng tỉ lệ bo mạch, vì bốn việc sửa đầu chương đều cần nó. Độ cứng là PROTOTYPE. Chương 2 đến 5 vẫn REFERENCE.
 
-Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,4 u, SLV-104 1,0 u, SLV-105 2,2 u, SLV-111 1,1 u, SLV-112 1,7 u. Điểm khai thác không chắn đường bay. SLV-105 không vẽ dài hơn 2,2 u, vì chỗ đặt trong Xác lớn chỉ cách nhau từ 2 u.
+Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,4 u, SLV-104 0,8 u, SLV-105 2,2 u, SLV-111 0,75 u, SLV-112 1,1 u. Điểm khai thác không chắn đường bay. SLV-105 không vẽ dài hơn 2,2 u, vì chỗ đặt trong Xác lớn chỉ cách nhau từ 2 u.
 
 <!--B:NODE-->
 | SLV ID | Tên | Dải | Cách lấy | Dụng cụ | Độ cứng | Độ bền | Số lần quay | Bảng rơi (ID, trọng số, số lượng) | Nhãn |
@@ -674,3 +674,4 @@ Nghiệm thu (đạt hoặc không):
 | 2026-12-23 | Viết lại theo gói bàn giao 22/12. Đổi trang bị sang TOL-601 đến 607, công thức chế trang bị RCP-211 đến 214, Blueprint BPR-111, 112. Sản phẩm một công thức một đơn vị (RCP-6xx, 7xx), họ sinh học theo loài CGO-151 đến 154. Cargo tính kg, bỏ đơn vị Khối và cổng mềm chậm gấp 4 (hard gate). Mô chung SMP-101, 201, 301 và SMP-192, 292 gỡ, mẫu chết theo loài. Gỡ TOL-102, 201, 202, 203, 211, 301, 501, CON-102, 103, 106, BPR-101 đến 103, UPG-MIN, HAR, NET, RACK, CGO-105, 106, 107, 121, 141, 206, 207, 221, 306, 307, 321, RCP đóng kiện và đóng lồng, RCP-201 đến 204, 208, 132, 133, 136. Bỏ mục Kho cấp 2. Đổi tên SLV-103, 202 và COM-105. sim/vat-pham.mjs ngừng dùng | Brief đợt 14, D-EXP-09 đến 44, D-ST-01 đến 04, D-C1-11 đến 17 | gd-items |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
 | 2026-12-24 | Ghi cỡ hình bảy điểm khai thác chương 1 | GDM duyệt concept vật phẩm 24/12, đo chồng hình trên chunk Xác lớn | GDM |
+| 2026-12-24 | Ba hòm SLV-104, 111, 112 nhỏ lại còn 0,8, 0,75 và 1,1 u | Đồ vật phải đúng tỉ lệ với người (Lead), bảng `ban-giao/art/ti-le-do-vat.md` | GDM |
