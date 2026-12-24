@@ -304,7 +304,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 36c. **Nhân vật người chơi là model 3D, hiện như một sprite (PROPOSED).**
    - Mỗi model ở layer riêng, camera chính không vẽ. Một camera phụ orthographic cùng Rotation (45, 45, 0) vẽ model ra RenderTexture nền trong suốt. Ảnh đó đặt vào cảnh trên một quad quay cùng góc camera, pivot ở điểm chân, cùng Sorting Layer với sprite đứng.
    - Lý do: sprite không ghi độ sâu, model có. Vẽ model thẳng vào cảnh thì model đè lên mọi sprite, còn bật kiểm độ sâu với quad thì đầu người đứng sau vách lòi ra trước vách. Đưa model về một ảnh thì luật 37, 40 và bóng dùng chung một đường với sprite. Bản web đã ghép theo cách này.
-   - Cỡ: đứng thẳng, Việt 1,0 u phải ra 83 px và Niamh 0,80 u ra 66 px trên màn 1080p ở size 6,5, lệch không quá 2 px. Camera chúc 45 độ làm model đúng tỉ lệ bị thấp đi, nên phóng đều cả model tới khi số đo trên màn đúng. Đo lại cho từng model trong Unity (bản web đo được hệ số 1,105 cho Việt và 1,17 cho Niamh, chỉ để tham khảo).
+   - Cỡ: đứng thẳng, Việt 1,0 u phải ra 83 px và Niamh 0,94 u ra 78 px trên màn 1080p ở size 6,5, lệch không quá 2 px. Camera chúc 45 độ làm model đúng tỉ lệ bị thấp đi, nên phóng đều cả model tới khi số đo trên màn đúng. Đo lại cho từng model trong Unity (bản web đo được hệ số 1,105 cho Việt và 1,17 cho Niamh bản cũ 0,80 u, chỉ để tham khảo).
    - RenderTexture đủ rộng cho tư thế nghiêng và Dash (bản web lấy khung vuông cạnh 1,9 u), vẽ gấp đôi cỡ trên màn rồi thu lại. Model không đổ bóng Unity, vẫn dùng quad bóng của luật 36b.
    - Va chạm không đổi: trụ bán kính 0,4 u ở luật 39.
 
@@ -316,7 +316,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 | Hai người chồng nhau | Người chân gần camera che người kia, đổi chỗ thì đổi thứ tự. Cùng k thì không nhấp nháy |
 | Người đứng sau mảnh L0 | Thấy viền nét đứt màu slot đúng theo hình model, đúng tư thế đang diễn |
 | Lỗ khoét quanh người sau vật cao | Lỗ bám theo người, model không bị shader dither làm mờ theo |
-| Chiều cao trên màn | Đo ảnh chụp 1080p: Việt 83 px, Niamh 66 px, lệch không quá 2 px |
+| Chiều cao trên màn | Đo ảnh chụp 1080p: Việt 83 px, Niamh 78 px, lệch không quá 2 px |
 
 37. **Thứ tự vẽ trong một lớp:** vật có X + Z nhỏ hơn (chân gần camera hơn) vẽ sau, che vật có X + Z lớn hơn. Khóa sắp xếp k = -(X + Z) tại điểm chân, k lớn vẽ sau.
    - Ảnh của nhân vật model 3D (luật 36c) sắp như một sprite chân ở điểm chân của người đó. Hai người cùng k thì slot nhỏ vẽ sau, để không nhấp nháy (PROPOSED).
@@ -588,3 +588,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Greybox dùng 12 x 8 chunk | `map.md` mục 3.1 | gd-world |
 | 2026-12-24 | Lead chốt camera size 6,5 thay 5 sau khi bay thử bản web: luật 35, 36, 38, 43, bảng Zmin và tầm nhìn, yêu cầu Artist tính lại theo 83 px mỗi u trên màn. Quy cách vẽ asset 108 px mỗi u không đổi. Luật 41, 42 và Zmax 9 giữ nguyên | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D, asset khác 2D: luật 34, 36, 37, 40, 40b, mục 2.7 sửa, thêm luật 36c (ghép model qua RenderTexture, cỡ trên màn, ca thử che) nhãn PROPOSED. Không đổi va chạm | DECISIONS 2026-12-24 | gd-tech |
+| 2026-12-24 | Niamh cao 0,94 u, ra 78 px trên màn 1080p | Lead lấy bản hình mới, `ho-so-nhan-vat.md` | GDM |

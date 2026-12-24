@@ -4,7 +4,7 @@ GDM viết 2026-12-24. Lead: "tôi thấy tỉ lệ kích thước đồ vật v
 
 **Nguyên nhân:** camera lùi ra thì người và đồ nhỏ đi như nhau, nên tỉ lệ không đổi. Lỗi nằm ở đồ đạc: tranh phòng sinh bằng AI không có người đứng cạnh, rồi được căng cho vừa sàn va chạm, nên đồ trong phòng to theo sàn. Ghế trong phòng C7 đang cao khoảng 1,5 u trên màn, bằng một lần rưỡi Việt.
 
-**Mốc:** Việt cao 1,0 u, Niamh 0,80 u. Mọi số dưới đây là PROPOSED.
+**Mốc:** Việt cao 1,0 u, Niamh 0,94 u (từ 2026-12-24, trước là 0,80 u). Mọi số dưới đây là PROPOSED.
 
 - Vật nhìn thấy mặt trên (hòm, kho, buồng, bàn, quầy): **bề ngang phải khớp**, giữ nguyên dáng. Cột Cao là chiều cao thật của vật, trên màn sẽ cao hơn vì thấy cả mặt nắp.
 - Vật đứng mảnh (ghế, tủ, Beacon, Cache, trụ cửa): chiều cao trên màn phải khớp, cùng cách đo với người. Ghế tính cả mặt ngồi thì tối đa khoảng 0,8 u.

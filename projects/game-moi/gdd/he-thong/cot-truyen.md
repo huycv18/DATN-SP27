@@ -563,7 +563,7 @@ Tính cách của PC chỉ hiện qua kênh không phải lời thoại: idle tr
 | PC-1 | Nguyễn Việt, Việt Nam | Nam, khoảng 29 | Da sáng ấm, tóc nâu đen dài búi gọn sau gáy | Nhân viên trực ca ở khu ngủ đông | Người truyền lửa | Nhiệt huyết, lạc quan lì, làm trước nghĩ sau | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai rồi ngẩng nhìn ra xa | Mắt sáng và thẳng, cười nửa miệng, cằm hơi ngẩng | MVP |
 | PC-2 | Jonas Weber, Đức | Nam, khoảng 34 | Da sáng, tóc nâu rối, râu lún phún | Nhân viên bảo trì băng tải và cửa khoang ở kho Cradle | Chỗ dựa | Điềm tĩnh, trung thành, chậm một nhịp | Khoanh tay đứng yên lâu, thỉnh thoảng đẩy gọng kính dù kính không trượt | Mắt hiền sau kính, hơi gù khi nghe, gật chậm | Sau MVP |
 | PC-3 | Mei Tanaka, Nhật Bản | Nữ, khoảng 26 | Da sáng, tóc đen ngắn bồng | Nhân viên dịch vụ khu ở tập thể của đoàn | Cây hài | Tò mò, bốc đồng, nghĩ ra trò lạ | Vỗ balo hai cái, nhún tại chỗ rồi xoay tròn nhìn quanh | Mắt to tròn, má phồng khi tập trung, cười toe rồi nghĩ ra trò khác | Sau MVP |
-| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Da sáng, tóc nâu lạnh dài. Trong trạm buộc đuôi ngựa cao dây buộc hồng, ngoài trạm gọn trong mũ | Nhân viên bốc xếp ở bến hàng Cradle | Bộ não | Cẩn thận, hay lo, lên kế hoạch trước | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | Mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen | MVP |
+| PC-4 | Niamh Doyle, Ireland | Nữ, khoảng 36 | Da sáng, tóc nâu lạnh rất dài. Trong trạm thả qua gối, ngoài trạm gọn trong mũ | Nhân viên bốc xếp ở bến hàng Cradle | Bộ não | Cẩn thận, hay lo, lên kế hoạch trước | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | Mày hơi nhíu, mắt liếc như đang tính, nhìn xuống khi bị khen | MVP |
 
 Ghi chú để bốn người khác nhau và không trùng người vớt:
 
@@ -1250,3 +1250,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 11 | Maro lộ mặt thế nào | Hết hiệu lực từ đợt 6. Xem dòng 44 | Lead sửa phản diện 2026-11-20 | Bản trước: cập bến ba lần rồi tự lộ mặt | Rẻ |
 | 31 | Điều kiện của C5.1 | Hết hiệu lực từ đợt 6: mốc này nay là hộ tống Sevra tới The Hearth. Xem dòng 38 | Lead sửa phản diện 2026-11-20 | Bản trước: tàu của Dromm cập bến | Rẻ |
 | 2026-12-23 | GD-105: thêm thoại cảnh chương 1 cho UI-05, C1.4, C1.6, C1.7, C1.9 (11 câu mới PROPOSED, mã VO_EMB, VO_ING_06, 07, VO_LIN_04 đến 09, VO_BRA_04) | Dev ghép vào greybox web | gd-story |
+| 2026-12-24 | Tóc Niamh trong trạm thả qua gối, thay đuôi ngựa | Lead lấy bản hình mới của nhánh Art, DECISIONS 2026-12-24 | GDM |

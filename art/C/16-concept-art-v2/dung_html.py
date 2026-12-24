@@ -9,22 +9,25 @@ RA = GOC / 'concept-art.html'
 
 # (mã mục, tên trên thanh điều hướng, tiêu đề, giới thiệu, [(file, tên, chú thích, rộng hết hàng?)])
 MUC = [
- ('nhan-vat', 'Nhân vật', 'Việt và Niamh', 'Hai người chơi đầu tiên. Việt cao 1,0 u và là mốc đo cho mọi hình khác. Niamh cao 0,80 u.', [
-  ('nhan-vat/turnaround-viet', 'Việt', 'Đồ ngoài không gian và đồ trong trạm, bốn hướng.', 1),
-  ('nhan-vat/turnaround-niamh', 'Niamh', 'Đồ ngoài không gian và đồ trong trạm, bốn hướng.', 1),
-  ('nhan-vat/do-tram-hai-nguoi', 'Đồ trong trạm', 'Các chi tiết nói lên tính cách từng người.', 0),
+ ('nhan-vat', 'Nhân vật', 'Việt và Niamh', 'Hai người chơi đầu tiên. Việt cao 1,0 u và là mốc đo cho mọi hình khác. Niamh cao 0,94 u.', [
+  ('nhan-vat/chinh/gen/viet-vac-v6', 'Việt', 'Tự tin, việc gì cũng làm được.', 0),
+  ('nhan-vat/chinh/gen/niamh-v10-1', 'Niamh', 'Duyên dáng, kín đáo. Tóc thả dài qua gối.', 0),
+  ('nhan-vat/chinh/turnaround-viet-v2', 'Việt, đồ trong trạm', 'Bốn hướng.', 0),
+  ('nhan-vat/chinh/turnaround-niamh-v2', 'Niamh, đồ trong trạm', 'Bốn hướng.', 0),
+  ('nhan-vat/do-ngoai-viet', 'Việt, đồ ngoài không gian', 'Bốn hướng.', 0),
+  ('nhan-vat/do-ngoai-niamh', 'Niamh, đồ ngoài không gian', 'Bốn hướng. Tóc gọn trong mũ.', 0),
   ('nhan-vat/dang-bay-hai-nguoi', 'Dáng bay', 'Hàng dưới là cỡ thật trong game.', 0),
-  ('nhan-vat/bieu-cam-hai-nguoi', 'Biểu cảm 1', 'Bình thường, vui, lo, quyết tâm.', 0),
-  ('nhan-vat/bieu-cam-hai-nguoi-2', 'Biểu cảm 2', 'Đau, mệt, sợ và ngạt, ngạc nhiên.', 0),
+  ('nhan-vat/chinh/bieu-cam-viet-v2', 'Biểu cảm Việt', '', 0),
+  ('nhan-vat/chinh/bieu-cam-niamh-v2', 'Biểu cảm Niamh', '', 0),
   ('nhan-vat/dang-cam-do-hai-nguoi', 'Cầm dụng cụ', 'Ai cũng dùng được cả bảy món.', 0),
   ('nhan-vat/thao-tac-co-op', 'Thao tác hai người chơi', 'Kéo buồng ngủ đông, chia Oxy, cứu người ngạt.', 0)]),
- ('phan-dien', 'Phản diện', 'Daskel và Maro', 'Người Sennari của The Wardens. Cao gấp đôi Việt, trắng sạch và đối xứng, ngược với đồ vá của người chơi.', [
-  ('nguoi/turnaround-daskel', 'Daskel', 'Tự phong First Warden, cầm quyền ở Sennar. Cao 2,0 u.', 1),
-  ('nguoi/turnaround-maro-cai-trang', 'Maro cải trang', 'Giả làm thương nhân, khom người, cao 1,7 u.', 0),
-  ('nguoi/turnaround-maro-lo-mat', 'Maro lộ mặt', 'Cùng một người, đứng thẳng cao 2,0 u.', 0),
-  ('nguoi/bieu-cam-daskel', 'Biểu cảm Daskel', '', 0),
-  ('nguoi/bieu-cam-maro', 'Biểu cảm Maro', '', 0),
-  ('nguoi/so-co', 'So cỡ', 'Bảy hình đứng cạnh Việt, kèm cỡ trong game.', 1)]),
+ ('phan-dien', 'Phản diện', 'Daskel và Maro', 'Người Sennari của The Wardens. Tông tối xanh tím, nhấn lục, sạch và đối xứng, ngược với bãi vỡ lấm lem.', [
+  ('nguoi/chinh/turnaround-daskel-v5', 'Daskel', 'Tự phong First Warden, cầm quyền ở Sennar. Cao 2,0 u.', 1),
+  ('nguoi/chinh/turnaround-maro-cai-trang-v3', 'Maro cải trang', 'Giả làm thương nhân, khom người, cao 1,7 u.', 0),
+  ('nguoi/chinh/turnaround-maro-lo-mat-v4', 'Maro lộ mặt', 'Cùng một người, đứng thẳng cao 1,8 u.', 0),
+  ('nguoi/chinh/bieu-cam-daskel-v5', 'Biểu cảm Daskel', '', 0),
+  ('nguoi/chinh/bieu-cam-maro-v5', 'Biểu cảm Maro', '', 0),
+  ('so-co-chung', 'So cỡ', 'Bảy người và bốn Driftlife cùng một tỉ lệ.', 1)]),
  ('npc', 'NPC', 'Ingrid và Linh', 'Hai người được cứu khỏi trạm Cinder trong chương 1.', [
   ('nguoi/chinh/turnaround-ingrid-v6', 'Ingrid', 'Kỹ sư, mở Xưởng. Cao 0,95 u, cờ lê dài gần bằng người.', 0),
   ('nguoi/chinh/turnaround-linh-v6', 'Linh', 'Thông dịch viên, mở khoang liên lạc. Cao 1,05 u, khăn choàng tím dệt họa tiết sóng âm.', 0),

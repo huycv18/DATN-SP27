@@ -63,7 +63,7 @@ CORE GAMEPLAY	"- Vòng lớn: ra ngoài thu thập, mang về kho, sửa trạm 
 ART DIRECTION	"- Phong cách: không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2 ở mọi nơi (Lead chốt 2026-11-23, đổi camera 2026-12-20). Ngoài không gian có hệ thống lớp sâu: lớp tiền cảnh che thật, lớp chơi, các lớp xác tàu mẹ và vực bên dưới, bóng theo khoảng cách.
 - Chỉ lớp chơi có luật. Unity dựng cảnh 3D, nhân vật người chơi là model 3D, mọi asset khác là 2D
 - Không khí: khoa học viễn tưởng sinh tồn, nền nghiêm, hài nhẹ từ tính cách nhân vật. Bãi vỡ tối và lạnh, trạm Ember ấm dần lên theo từng khoang sửa xong (thấy được tiến trình bằng mắt)
-- Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Giáp chế độ The Wardens trắng xương EDEBE0 và lục acid 7CFC3A, không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ▽, lam ngọc ○, vàng chanh □, hồng tím ◇
+- Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Chế độ The Wardens dùng tông tối xanh tím 3E3E60 và 7078A0, nhấn lục acid 7CFC3A, viền trắng xương EDEBE0. Lục acid không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ▽, lam ngọc ○, vàng chanh □, hồng tím ◇
 - Nhân vật: silhouette đọc được ở 72 điểm ảnh mỗi u (720p). Mỗi nhân vật tối đa 6 màu chính cộng 2 nhấn. Người chơi bão hòa từ 70%, NPC tới 45%. Rig xương chung cho nhân loại, mảnh bộ đồ hoán đổi theo 4 trục nâng cấp
 - Môi trường: map tổng ghép từ kho mảnh dựng tay (tái dùng tối đa), trạm là cụm module ghép quanh trung tâm kết nối, một tầng, các Seed Station dùng chung một bộ kit, mỗi dải một bảng màu và loại mảnh vỡ riêng
 - UI: 16:9, chữ đọc được ở 1280x720, mỗi trạng thái quan trọng có tín hiệu hình kèm màu

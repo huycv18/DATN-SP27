@@ -44,7 +44,7 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Đồ sau lưng | Bộ đẩy, bình Oxy, túi Cargo là ba khối rời gắn vào điểm neo ở lưng. Nâng cấp là thay khối, không sửa model người |
 | Màu | Hai mức sáng tối, không bóng loáng. Viền ngoài tối, không viền đen bên trong, theo style của map |
 | Mặt | Dán hình 2D của Art |
-| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,80 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
+| Cỡ | Chiều cao và tỷ lệ từng người theo `gdd/he-thong/ho-so-nhan-vat.md` (Việt 1,0 u, Niamh 0,94 u). Vùng va chạm không đổi, bán kính 0,4 u cho mọi người |
 | Ghép vào cảnh 2D | Vẽ nhân vật ra một canvas trong suốt riêng, rồi đặt vào cảnh như một hình sprite. Nhờ vậy thứ tự che nhau, lỗ khoét và bóng giữ nguyên code hiện có |
 | Góc nhìn | Camera trực giao theo đúng `yawDeg`, `pitchDeg` của `ctx.camera`, nên xoay camera thì nhân vật vẫn đúng |
 | Động tác | Lơ lửng, bay nghiêng theo hướng, Dash, ngắm, giữ thao tác, ngạt. Chỉ đọc `ctx`, không đổi mô phỏng |
@@ -77,7 +77,7 @@ Lead chốt nhân vật 3D cho cả Unity (2026-12-24). Cách ghép vào cảnh 
 | Viền mực từng bộ phận và viền ngoài quanh người | Viết lại |
 | Khớp (nhóm lồng nhau, không có xương và skin) | Vị trí khớp dùng làm tham chiếu. Rig xương và skin làm lại nếu cần khớp mềm |
 | Hoạt ảnh (`dang.mjs` tính góc khớp theo trạng thái) | Không xuất ra được clip. Làm clip theo `ho-so-nhan-vat.md` mục 7, hoặc chép công thức sang C#: chọn cách nào TBD |
-| Cỡ model (`bu` 1/0,905 cho Việt, 0,8/0,684 cho Niamh) | Đo lại trong Unity, đạt 83 px và 66 px trên màn |
+| Cỡ model (`bu` 1/0,905 cho Việt, 0,8/0,684 cho Niamh) | Đo lại trong Unity, đạt 83 px và 78 px trên màn |
 | Ghép qua canvas riêng | Cùng ý, làm lại bằng camera phụ và RenderTexture |
 
 Còn TBD: ai dựng, rig và làm hoạt ảnh cho Unity, thời gian dựng một nhân vật (chưa ghi lại nên không đoán).

@@ -883,3 +883,11 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Lấy Ingrid, Linh và bốn con quái về main luôn đi". Lấy từng file bản cuối của `feature/artist` (`9561c6e`), không gộp cả nhánh. Việt, Niamh mới chờ Lead chọn, Daskel, Maro chưa duyệt.
 - Driftlife chết còn nguyên thân, không vỡ ra. Mức thương tích đọc bằng cánh rách, càng gãy, vết cắt, không dùng vết nứt. Luật bắt, HP và ngưỡng 70%, 30% không đổi.
 - Hình cũ ở `driftlife/trang-thai/` và `nguoi/` còn trong repo vì nhiều script đọc, nhưng không dùng làm mẫu nữa.
+
+## 2026-12-24: Lấy bộ hình mới của Việt, Niamh, Daskel, Maro
+
+- Lead xem hình cũ và mới của Việt, Niamh cạnh nhau, GDM đề xuất giữ Niamh cũ. Lead: **"Lấy các bản art mới đi nhé"**. Dùng bản mới cho cả hai.
+- Niamh cao 0,94 u thay 0,80 u, tóc thả dài qua gối thay đuôi ngựa dây hồng. Việt bỏ túi đùi và găng, đứng thẳng là dáng chuẩn, vác thùng là dáng thêm. Đồ ngoài không gian giữ nguyên, tóc vẫn gọn trong mũ. Va chạm không đổi.
+- Hai người cao gần bằng nhau, nên phân biệt bằng dáng vai và hông, màu slot, ký hiệu trên ngực. Cần thử lại ở cỡ trong game.
+- GDM hiểu "các bản art mới" gồm cả Daskel và Maro vừa xong ở nhánh Art (`9561c6e`), Lead chưa xem riêng hai người này. The Wardens đổi từ trắng xương sang tông tối xanh tím nhấn lục acid, Maro lộ mặt 1,8 u thay 2,0 u, áo cải trang mận chín thay xám. Cả hai là Sau MVP, đổi lại chưa tốn gì.
+- Lấy từng file bản cuối, chưa gộp nhánh `feature/artist`.
