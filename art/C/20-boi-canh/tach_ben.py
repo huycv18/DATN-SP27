@@ -27,7 +27,7 @@ if __name__ == "__main__" and sys.argv[1] == "ban-do":
     g = np.random.default_rng(2); mau = g.integers(60, 255, (64, 3)); mau[0] = 0; v = mau[ma] * (1 - .45 * (cao[..., None] > 0)); Image.fromarray(np.uint8(v)).resize((1836, 1156)).save(sys.argv[2])
 
 # ---- Dựng lớp ở 108 px mỗi u và ghi file cảnh ----
-from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter
+from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter, binary_fill_holes, label as nhan
 CB = D / "canh-ben"; TL = 108 / C.K.U; LE_GIAY = 300; GIAY = (round(RONG * TL) + 2 * LE_GIAY, round(CAO * TL) + 2 * LE_GIAY)
 SAN = ["Mạn Cradle", "Tấm pin và ống lớn", "Giàn đỡ bến", "Nền trạm", "Tháp ăng ten", "Tay đỡ cọc neo bắc", "Sàn bến", "Vòng đáp", "Đường nối", "Cụm H", "Cụm G", "Cụm A", "Cụm F", "Cụm B", "Cụm E", "Cụm C", "Cụm D", "Tay đỡ cọc neo nam", "Ngưỡng cửa khí", "Khoang trạm sau 4", "Khoang trạm sau 3", "Khoang trạm Cửa khí", "Khoang trạm Kho", "Khoang trạm sau 1"]      # dưới lên trên
 TREN = {"Cụm B": [("Cẩu dỡ hàng, thân trên [1,3x1,3 cao 2,7]", lambda x: x >= 5.36), ("Cẩu dỡ hàng, tay cẩu [2,4x0,9 cao 2,1]", lambda x: x < 5.36)], "Cụm D": [("Thang nâng, khung trên [1,9x1,85 cao 0,9]", lambda x: x == x)], "Cụm G": [("Vách điện, khung trên [4x0,9 cao 0,75]", lambda x: x == x)]}
@@ -74,6 +74,14 @@ def dung(thu, ra):
     z = np.load(CB / "ban-do.npz"); ma, cao, X, ten = z["ma"], z["cao"], z["x"], [str(t) for t in z["ten"]]; so = {t: i for i, t in enumerate(ten, 1)}; tim = lambda t: next((so[k] for k in so if k == t or k.startswith(t + " ") and t.startswith("Cụm")), None); P = np.asarray(Image.open(CB / "canh-chot.png").convert("RGB")).astype(float); den = den_cua(P); goc = P.copy(); ben = np.isin(ma, [i for t, i in so.items() if t.startswith(('Cụm', 'Cọc neo', 'Tay đỡ', 'Trụ cửa', 'Ngưỡng')) or t in ('Sàn bến', 'Đường nối')]); P = P * (1 - .15 * gaussian_filter(ben.astype(float), 1)[..., None]); goc = P + (goc - P) * den[..., None]; P = P * (1 - .3 * den[..., None])      # bến và máy tối hơn một bậc cho người nổi, đèn giữ nguyên.
     #      # đèn hạ bớt ở lớp vật, phần còn lại nằm ở nhóm Ánh sáng
     Yp, Xp = np.mgrid[:CAO, :RONG].astype(np.float32); tan = lambda v, r: (lambda q: q * q * (3 - 2 * q))(np.clip(v / r, 0, 1)); mep = lambda n, d, na, t: tan(Yp + 1, n) * tan(RONG - Xp, d) * tan(CAO - Yp, na) * tan(Xp + 1, t + 330 * np.clip((1250 - Yp) / 260, 0, 1)); import chung as CH; gon = 1 + .22 * CH.on(77, 46, 46, RONG, CAO); phai, phai_tram = np.clip(mep(480, 640, 480, 64) ** np.clip(gon, .5, 1.6), 0, 1), mep(420, 420, 150, 64)      # mép ngoài tan dần: bay ra xa không thấy đường cắt. Phía tây camera dừng ở x = -2 nên tan hẹp
+    if True:      # mép rách gọn: tan mờ thì khối vuông vức lồng vào nền vùng, nhìn như bóng ma (Art 2026-12-25)
+        from scipy.spatial import cKDTree
+        g_ = np.random.default_rng(41); hat_ = np.stack([g_.uniform(0, RONG, 5200), g_.uniform(0, CAO, 5200)], 1); cay_ = cKDTree(hat_ * (.62, 1)); o_ = cay_.query(np.stack([Xp * .62, Yp], -1).reshape(-1, 2))[1].reshape(CAO, RONG)
+        for ten_, v_ in (("phai", phai), ("tram", phai_tram)):
+            giu = np.array([v_[int(y), int(x)] for x, y in hat_]) + g_.uniform(-.16, .16, len(hat_)) > .5; m_ = giu[o_]; m_ = binary_dilation(binary_erosion(m_, iterations=6), iterations=6); m_ = binary_fill_holes(m_); l_, n_ = nhan(m_); dt_ = np.bincount(l_.ravel()); dt_[0] = 0; m_ = (dt_ > (2500 if ten_ == 'phai' else dt_.max() / 9))[l_]; a_ = gaussian_filter(m_.astype(np.float32), .9)
+            if ten_ == "phai": phai = a_
+            else: phai_tram = a_
+        trong_ = phai > .5; vien = trong_ & ~binary_erosion(trong_, iterations=4); day_ = binary_erosion(trong_, iterations=4) & ~binary_erosion(trong_, iterations=13); P[day_] = P[day_] * .55 + np.array((150, 108, 96)) * .32; P[vien] = (24, 20, 46)      # nét mực và bề dày tôn rách
     mem = lambda m, n=3: gaussian_filter(binary_dilation(m, iterations=n).astype(float), .7) if m.any() else m.astype(float); san, dau, con_, bong_, l1, sang = [], None, {}, {}, [], []
     c, _ = T.canh(); s_rgb, tren, day = san_sach(P, ma, cao); ve_ = np.asarray(SB.lop_them([k for t, ks in cac_mon() if t != "Vạch" and t not in ("Vòng đáp", "Đường nối") for k in ks], [SB.san_ve()], []))[..., 3] / 255.; ve_ = np.clip(gaussian_filter(binary_dilation(ve_ > .3, iterations=2).astype(float), .8), 0, 1) * (ma == 1)
     # nền Cradle: chỗ bị máy che thì lấp bằng khối cân màu

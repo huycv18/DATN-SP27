@@ -12,7 +12,7 @@ import tach_c1 as T
 D, U, R = T.D, T.U, T.R; o = T.o
 k5 = o(560, 170); z1, z2, z3, z4 = o(400, 30), o(820, 30), o(460, 480), o(1060, 480)
 # tên: (nhóm, cỡ chân, đa giác). Xếp từ gần ra xa: món trên che món dưới. Món sát vách phía xa để trong nhóm Sàn vì không ai đứng sau được.
-PHONG = {"HUB": dict(moc=(-3, 3), no=(480, 340), hat=(1000, 700, 1090, 760), mon={
+PHONG = {"HUB": dict(moc=(-3, 3), no=(800, 340), hat=(1000, 700, 1090, 760), mon={
     "Vách nam": ("L1", "[4,6x0,4 cao 0,9]", [[(727, 862), (752, 846), (779, 862), (779, 878), (826, 912), (827, 895), (835, 886), (864, 886), (874, 897), (874, 906), (1056, 906), (1056, 897), (1064, 886), (1094, 886), (1102, 897), (1102, 918), (1151, 882), (1151, 862), (1176, 849), (1202, 865), (1202, 962), (1151, 962), (1148, 948), (1104, 922), (1101, 945), (828, 945), (828, 926), (772, 962), (727, 964)]]),
     "Trụ cửa Khoang neo": ("L1", "[0,4x0,4 cao 1,4]", [z3((263, 565), (305, 537), (351, 565), (351, 740), (312, 797), (263, 800))]),
     "Trụ cửa Liên lạc": ("L1", "[0,4x0,4 cao 1,4]", [z4((447, 640), (492, 611), (538, 642), (538, 780), (512, 806), (482, 822), (447, 800))]),
@@ -46,13 +46,68 @@ PHONG = {"HUB": dict(moc=(-3, 3), no=(480, 340), hat=(1000, 700, 1090, 760), mon
     "Kệ thành phẩm": ("San", "", [k5((1050, 408), (1140, 364), (1310, 465), (1310, 792), (1245, 842), (1050, 760))]),
 })}
 
+# Vách nam uốn chữ V và luôn nằm trước người: khai chân nhỏ, công cụ xuất đặt nó ở mũi thấp nhất của hình nên xếp đúng ở mọi góc phòng
+l_ = lambda ox, oy, le=0: (lambda *q: [(ox + (x - le) / 1.75, oy + y / 1.75) for x, y in q])      # điểm đọc trên tờ luoi.py
+a1, a2, a3, a4, a6, a13 = l_(680, 230), l_(730, 250, 1023), l_(730, 240, 1058), l_(710, 210), l_(640, 250), l_(560, 150, 1146); NO = (480, 340); a7 = l_(290, 120)
+PHONG |= {
+"KH01": dict(moc=(-5.75, 9.7), no=NO, hat=(1046, 573, 1114, 618), mon={
+    "Vách nam": ("L1", "[0,4x0,4 cao 0,5]", [a1((15, 752), (32, 738), (124, 806), (240, 862), (355, 872), (605, 872), (690, 843), (740, 878), (740, 942), (690, 962), (215, 962), (15, 785))]),
+    "Chồng chăn": ("L1", "[0,5x0,5 cao 0,4]", [a1((188, 785), (262, 743), (340, 793), (340, 827), (275, 868), (193, 827))])}),
+"KH02": dict(moc=(4.6, 4), no=NO, hat=(873, 547, 918, 581), mon={
+    "Trụ và vách nam": ("L1", "[0,4x0,4 cao 0,6]", [a2((1328, 780), (1363, 750), (1407, 783), (1408, 808), (1523, 808), (1543, 803), (1823, 600), (1860, 625), (1870, 670), (1540, 888), (1408, 888), (1406, 922), (1363, 947), (1328, 920))]),
+    "Cửa sang Trung tâm": ("L1", "[1,7x0,3 cao 1,1]", [a2((1100, 610), (1135, 578), (1170, 600), (1173, 625), (1188, 620), (1333, 713), (1346, 758), (1328, 772), (1328, 920), (1303, 938), (1122, 818), (1142, 790), (1100, 730))]),
+    "Cuộn ống": ("L1", "[0,4x0,4 cao 0,8]", [a2((1452, 780), (1450, 700), (1466, 660), (1493, 638), (1528, 650), (1544, 680), (1550, 770), (1525, 797), (1483, 799))]),
+    "Bình khí": ("L1", "[0,6x0,3 cao 0,9]", [a2((1552, 738), (1560, 620), (1577, 603), (1598, 610), (1606, 600), (1622, 581), (1640, 590), (1654, 620), (1662, 692), (1614, 748), (1582, 750))]),
+    "Hộp máy": ("L1", "[0,8x0,5 cao 0,6]", [a2((1650, 625), (1665, 585), (1745, 538), (1774, 555), (1776, 630), (1702, 682), (1668, 655))])}),
+"KH03": dict(moc=(4.5, 0), no=NO, hat=(908, 674, 965, 720), mon={
+    "Trụ và vách nam": ("L1", "[0,4x0,4 cao 0,6]", [a3((1252, 802), (1290, 783), (1332, 810), (1334, 838), (1415, 868), (1585, 870), (1640, 856), (1674, 868), (1778, 796), (1838, 752), (1893, 708), (1872, 700), (1872, 680), (1910, 643), (1949, 668), (1949, 742), (1912, 792), (1676, 952), (1640, 973), (1410, 973), (1305, 927), (1252, 902))]),
+    "Bàn băng chuyền": ("L1", "[2x0,6 cao 1,1]", [a3((1508, 738), (1730, 610), (1770, 578), (1852, 618), (1852, 652), (1836, 666), (1832, 772), (1770, 777), (1747, 747), (1747, 782), (1640, 847), (1606, 837), (1602, 872), (1563, 872), (1563, 797), (1537, 782), (1537, 847), (1508, 847)), a3((1593, 650), (1665, 603), (1727, 630), (1727, 672), (1640, 720), (1593, 697))])}),
+"KH04": dict(moc=(-5.9, -5.9), no=NO, hat=(824, 530, 893, 575), mon={
+    "Vách nam": ("L1", "[0,4x0,4 cao 0,6]", [a4((38, 668), (85, 638), (134, 672), (134, 690), (225, 764), (300, 832), (347, 836), (407, 876), (404, 890), (615, 890), (620, 878), (660, 864), (704, 872), (790, 792), (860, 738), (898, 708), (893, 680), (940, 650), (977, 680), (977, 772), (702, 962), (690, 987), (310, 987), (293, 947), (38, 772))]),
+    "Ròng rọc": ("L1", "[0,8x0,8 cao 1,2]", [a4((612, 540), (690, 612), (735, 615), (760, 645), (760, 690), (747, 706), (768, 775), (755, 784), (738, 740), (738, 795), (742, 812), (735, 832), (685, 850), (640, 837), (618, 810), (620, 780), (655, 762), (658, 650), (680, 628), (606, 560))]),
+    "Tời": ("L1", "[1,7x1,5 cao 1,7]", [a4((328, 625), (355, 598), (363, 500), (368, 475), (390, 453), (450, 423), (455, 375), (480, 364), (505, 378), (507, 398), (545, 377), (582, 390), (597, 453), (640, 473), (672, 530), (682, 585), (700, 605), (690, 625), (658, 650), (655, 705), (497, 801), (480, 799), (314, 690), (314, 670), (328, 672))])}),
+"KH06": dict(moc=(-.8, -5.5), no=NO, hat=(926, 501, 983, 536), mon={
+    "Vách nam và tây": ("L1", "[0,4x0,4 cao 0,7]", [a6((93, 545), (135, 516), (180, 545), (182, 618), (352, 743), (440, 813), (465, 806), (499, 828), (501, 893), (740, 895), (945, 763), (959, 773), (959, 807), (757, 980), (500, 980), (440, 950), (93, 702)), a6((966, 733), (1075, 650), (1114, 673), (1114, 712), (1000, 794), (966, 787))]),
+    "Tủ máy": ("L1", "[1,8x0,8 cao 1,1]", [a6((723, 660), (845, 583), (858, 588), (858, 575), (965, 496), (1042, 543), (1042, 652), (927, 767), (912, 772), (800, 853), (723, 797))]),
+    "Quầy bán": ("L1", "[3x0,7 cao 1,5]", [a6((278, 435), (318, 416), (605, 600), (605, 622), (590, 640), (590, 745), (620, 748), (622, 792), (545, 868), (248, 672), (250, 600), (283, 588), (288, 462), (278, 457))]),
+    "Trụ cửa trong": ("L1", "[0,4x0,4 cao 1,5]", [a6((268, 145), (308, 116), (344, 145), (344, 300), (362, 325), (362, 366), (325, 392), (268, 352))]),
+    "Trụ cửa ngoài": ("L1", "[0,4x0,4 cao 1,4]", [a6((26, 310), (62, 288), (99, 315), (99, 463), (120, 480), (120, 530), (80, 552), (48, 522), (26, 490))])}),
+"KH07": dict(moc=(7, -7.3), no=(700, 340), hat=(1119, 617, 1193, 669), mon={
+    "Vách nam": ("L1", "[0,4x0,4 cao 0,6]", [a7((312, 850), (350, 838), (388, 855), (388, 905), (478, 1026), (515, 1008), (560, 1045), (560, 1098), (632, 1158), (1180, 1158), (1180, 1113), (1203, 1101), (1228, 1116), (1228, 1140), (1458, 1140), (1460, 1110), (1480, 1101), (1505, 1113), (1505, 1158), (1870, 1158), (2010, 1040), (2025, 1000), (2020, 938), (2055, 920), (2090, 938), (2090, 1092), (1900, 1247), (1558, 1247), (1555, 1300), (1500, 1300), (1450, 1287), (1235, 1287), (1180, 1300), (1128, 1300), (1126, 1247), (620, 1247), (555, 1242), (500, 1242), (478, 1190), (478, 1075), (345, 937), (310, 922))]),
+    "Máy phân loại hàng": ("L1", "[2,3x2,6 cao 2]", [a7((588, 515), (630, 488), (678, 498), (678, 478), (738, 468), (743, 438), (785, 423), (827, 443), (832, 468), (857, 478), (857, 522), (837, 532), (847, 600), (837, 622), (880, 613), (927, 638), (932, 768), (952, 768), (957, 802), (937, 807), (937, 1010), (947, 1040), (937, 1077), (900, 1097), (872, 1142), (830, 1147), (690, 1147), (663, 1097), (603, 1092), (581, 1040), (581, 980), (568, 950), (566, 730), (570, 660), (598, 623), (653, 613), (653, 532), (593, 542))]),
+    "Bảng đơn và khay": ("L1", "[0,8x2 cao 1,1]", [a7((963, 553), (1067, 548), (1072, 608), (1084, 613), (1084, 692), (1052, 702), (1052, 713), (1082, 718), (1082, 1070), (955, 1070), (953, 718), (973, 710), (973, 702), (948, 692), (948, 610), (966, 606))]),
+    "Cửa sang Trung tâm": ("L1", "[0,3x1,6 cao 1,3]", [a7((291, 690), (318, 648), (350, 638), (392, 653), (400, 907), (388, 905), (388, 855), (350, 838), (312, 850), (310, 900), (291, 897))])}),
+"KH13": dict(moc=(-12, .75), no=NO, hat=(1094, 419, 1145, 458), mon={
+    "Vách nam đông": ("L1", "[0,4x0,4 cao 0,6]", [a13((1713, 1190), (1760, 1183), (1830, 1190), (1960, 1155), (1973, 1130), (2030, 1098), (2065, 1104), (2163, 1036), (2163, 1000), (2225, 960), (2262, 966), (2365, 876), (2413, 838), (2438, 808), (2482, 828), (2482, 902), (2400, 987), (2067, 1232), (2000, 1257), (1830, 1272), (1713, 1272))]),
+    "Động cơ gần": ("L1", "[3,2x1,5 cao 1,2]", [a13((1488, 1175), (1530, 1160), (1645, 1075), (1650, 1053), (1703, 1035), (1698, 985), (1730, 963), (1980, 813), (2122, 898), (2124, 1022), (1905, 1168), (1800, 1187), (1715, 1182), (1692, 1232), (1640, 1294), (1570, 1232), (1488, 1202))]),
+    "Động cơ giữa": ("L1", "[3,2x1,5 cao 1,2]", [a13((1293, 1075), (1330, 1050), (1445, 960), (1450, 930), (1505, 908), (1503, 875), (1540, 838), (1790, 695), (1917, 768), (1922, 852), (1730, 963), (1698, 985), (1703, 1035), (1650, 1053), (1640, 1080), (1530, 1160), (1488, 1172), (1440, 1187), (1380, 1152), (1293, 1102))]),
+    "Động cơ xa": ("L1", "[3,2x1,5 cao 1,2]", [a13((1150, 928), (1250, 840), (1258, 810), (1310, 788), (1308, 760), (1340, 733), (1600, 583), (1727, 653), (1727, 732), (1540, 838), (1503, 875), (1505, 908), (1450, 930), (1445, 960), (1330, 1050), (1293, 1072), (1250, 1077), (1150, 1002))]),
+    "Tủ làm mát 4": ("L1", "[0,6x0,6 cao 1,1]", [a13((2172, 800), (2195, 775), (2195, 665), (2235, 641), (2309, 687), (2309, 815), (2322, 830), (2322, 857), (2270, 895), (2172, 817))]),
+    "Tủ làm mát 3": ("L1", "[0,6x0,6 cao 1,1]", [a13((2060, 730), (2085, 705), (2085, 590), (2125, 563), (2199, 610), (2195, 775), (2172, 800), (2060, 742))]),
+    "Tủ làm mát 2": ("L1", "[0,6x0,6 cao 1,1]", [a13((1948, 650), (1973, 630), (1976, 515), (2018, 490), (2089, 535), (2085, 705), (2060, 730), (1948, 667))]),
+    "Tủ làm mát 1": ("L1", "[0,6x0,6 cao 1,1]", [a13((1850, 585), (1868, 570), (1868, 440), (1908, 416), (1978, 460), (1973, 632), (1948, 652), (1850, 607))]),
+    "Tủ đang chạy": ("L1", "[0,6x0,6 cao 1,1]", [a13((1755, 370), (1805, 346), (1870, 380), (1868, 570), (1830, 584), (1755, 542))]),
+    "Ghế gấp": ("L1", "[0,5x0,5 cao 0,5]", [a13((1646, 505), (1695, 476), (1747, 508), (1747, 570), (1695, 600), (1646, 572))]),
+    "Trụ cửa sang Trung tâm": ("L1", "[0,4x0,4 cao 1,3]", [a13((2313, 375), (2365, 343), (2402, 375), (2402, 480), (2367, 602), (2313, 572))])}),
+}
+
+
+def ban_hong(ma, bo=(), them=None):
+    """Bản hỏng dùng lại ranh món của bản đã sửa. bo: món đã đổ, vẽ dính sàn. them: đa giác nối thêm cho món (tấm trần đè bàn...). Tranh do hong_phong.py dựng."""
+    p = dict(PHONG[ma]); p.pop("holo", None); p["mon"] = {t: (n, c, da + list((them or {}).get(t, ()))) for t, (n, c, da) in p["mon"].items() if t not in bo}; PHONG[ma + "-hong"] = p
+
+
+ban_hong("HUB", ("Ghế 3", "Ghế 4"), {"Bàn holo": [[(1008, 492), (1024, 450), (1066, 434), (1080, 444), (1143, 468), (1149, 492), (1110, 556), (1092, 546), (1080, 554), (1036, 526)]]})
+ban_hong("KH05", (), {"Phễu": [[(797, 566), (848, 538), (864, 545), (902, 558), (894, 574), (906, 588), (864, 624), (850, 617), (840, 632), (803, 616), (811, 598)]]})
+ban_hong("KH04"); ban_hong("KH06"); ban_hong("KH07"); ban_hong("KH13", ("Ghế gấp",))
+
 
 def nap(ma):
     """Tranh đã nới khổ và hàm đổi u sang px của khổ đó."""
-    p, c = PHONG[ma], E.PHONG[ma]; nx, ny = p["no"]; w, h = 1920 + 2 * nx, 1080 + 2 * ny; cx, cy = c["cam"][0] - c["cam"][1], c["cam"][0] + c["cam"][1]; k = U / E.TR
+    p, c = PHONG[ma], E.PHONG[ma.split("-")[0]]; nx, ny = p["no"]; w, h = 1920 + 2 * nx, 1080 + 2 * ny; cx, cy = c["cam"][0] - c["cam"][1], c["cam"][0] + c["cam"][1]; k = U / E.TR
     if not c.get("tu_do"): px, py = np.clip(960 + cx * E.TR * R, 960 / k, 1920 - 960 / k), np.clip(540 - cy * E.TR / 2, 540 / k, 1080 - 540 / k); cx, cy = (px - 960) / (E.TR * R), (540 - py) / (E.TR / 2)
     can = lambda x, y, h_=0.: (w / 2 + ((x - y) - cx) * U * R, h / 2 - ((x + y) - cy) * U / 2 - U * R * h_)
-    T.CO = (w, h); T.GIAY = tuple(round(v * T.TL) for v in T.CO); f = D / f"gpt/{ma}/noi-kho.png"
+    T.CO = (w, h); T.GIAY = tuple(round(v * T.TL) for v in T.CO); T.dac.__defaults__ = (4, T.CO, (0, 0)); T.LE = (0, 0); T.KHUNG_PHONG = (0, 0, T.GIAY[0] / T.TL, T.GIAY[1] / T.TL); f = D / f"gpt/{ma}/noi-kho.png"
     if not f.exists():
         to = Image.new("RGBA", (w, h)); E.ngoai(ma, can, to); a = np.asarray(to.convert("RGB")).astype(float); kin = np.asarray(Image.open(D / f"{ma}-kin.png").convert("RGB"), float); ng = np.asarray(Image.open(D / f"gpt/dan-{ma}-phong.png").convert("L").filter(ImageFilter.MaxFilter(41))) == 0; v = a[ny:ny + 1080, nx:nx + 1920][ng]; b = (a - v.mean(0)) / v.std(0) * kin[ng].std(0) + kin[ng].mean(0)      # tông phần nới khớp với phần ngoài vách của chính khung này
         g = np.zeros((h, w)); q = np.minimum(np.minimum(np.arange(1920)[None], np.arange(1920)[None, ::-1]), np.minimum(np.arange(1080)[:, None], np.arange(1080)[::-1, None])); g[ny:ny + 1080, nx:nx + 1920] = np.clip(q / 50, 0, 1); g[tuple(np.s_[ny + 290:ny + 640, nx:nx + 235])] *= np.clip(np.hypot((np.arange(235)[None] - 40) / 185, (np.arange(350)[:, None] - 175) / 165) * 8 - 7, 0, 1) if ma == "KH05" else 1; b = b * (1 - g[..., None]); b[ny:ny + 1080, nx:nx + 1920] += kin * g[ny:ny + 1080, nx:nx + 1920, None]; Image.fromarray(np.uint8(np.clip(b, 0, 255))).save(f)
@@ -79,28 +134,33 @@ def dung(ma, ra, soi_=None):
     p = PHONG[ma]; G, can, d = nap(ma); (w, h), TL = T.CO, T.TL; dn = T.den_sang(G).astype(np.float32); P = G * (1 - .5 * dn[..., None]); S = G - P; ms = mat_na(ma, G, d)
     x0, y0, x1, y1 = p["hat"]; q = P[y0 + d[1]:y1 + d[1], x0 + d[0]:x1 + d[0]]; q = q - np.dstack([nd.gaussian_filter(q[..., i], 4, mode="reflect") for i in range(3)]); q = np.concatenate([q, q[:, ::-1]], 1); q = np.concatenate([q, q[::-1]], 0); hat = np.tile(q, (h // q.shape[0] + 1, w // q.shape[1] + 1, 1))[:h, :w].astype(np.float32) * .5
     mem = lambda m: nd.gaussian_filter(nd.binary_dilation(m).astype(np.float32), .7); moi = lambda m, n: nd.binary_erosion(m, iterations=n)
-    trong = np.zeros((h, w), bool); trong[d[1]:d[1] + 1080, d[0]:d[0] + 1920] = np.asarray(Image.open(D / f"gpt/dan-{ma}-phong.png").convert("L")) > 127
+    trong = np.zeros((h, w), bool); trong[d[1]:d[1] + 1080, d[0]:d[0] + 1920] = np.asarray(Image.open(D / f"gpt/dan-{ma.split('-')[0]}-phong.png").convert("L")) > 127
     for m in ms.values(): trong |= nd.binary_dilation(m, iterations=3)
-    san_ = T.dac([can(*q) for q in E.hinh8(ma, .1)]) & trong; che = np.zeros((h, w), bool)
+    san_ = T.dac([can(*q) for q in E.hinh8(ma.split("-")[0], .1)]) & trong; che = np.zeros((h, w), bool)
     for m in ms.values(): che |= m
     che = nd.binary_dilation(che, iterations=4); A = P
     ys, xs = np.nonzero(trong); z = np.s_[max(0, ys.min() - 40):ys.max() + 41, max(0, xs.min() - 40):xs.max() + 41]; A = P.copy(); a = A[z]      # chỉ tính trong khung phòng cho đỡ bộ nhớ
     for v in (san_[z], (trong & ~san_)[z]): a = np.where(v[..., None], T.lap(a, moi(v & ~che[z], 2), v & che[z], hat[z]), a).astype(np.float32)
     A[z] = a; B = P.copy(); k = nd.distance_transform_edt(~moi(~trong[z], 3), return_distances=False, return_indices=True); B[z] = P[z][k[0], k[1]]; lop = lambda t, m, rgb=P: T.lop(t, rgb, mem(m))      # vành dưới chân vách: lấy điểm ngoài vách gần nhất
-    ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", ~moi(trong, 12), B)])]; san = [dict(ten=f"{ma} nền", con=[lop("Hình", trong, A)])]; l1 = []
+    ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", ~moi(trong, 12), B)])]; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong, A)])]; l1 = []
     for t, m in list(ms.items())[::-1]:
         if t == "Holo bãi vỡ": continue
         n, c, _ = p["mon"][t]; con = [lop("Hình", m)]
-        if t == "Bàn holo": con.insert(0, lop("Holo bãi vỡ", ms["Holo bãi vỡ"]))
+        if t == "Bàn holo" and "Holo bãi vỡ" in ms: con.insert(0, lop("Holo bãi vỡ", ms["Holo bãi vỡ"]))
         (l1 if n == "L1" else san).append(dict(ten=f"{t} {c}".strip(), con=con))
-    co = S.max(2) > 1.2; al = S.max(2) / 255; mau = S / np.maximum(S.max(2), 1e-3)[..., None] * 255; sang = []
+    dong_ = []; co = S.max(2) > 1.2; al = S.max(2) / 255; mau = S / np.maximum(S.max(2), 1e-3)[..., None] * 255; sang = []
     for t, m in [*ms.items(), ("sàn và vách", trong), ("ngoài vách", ~trong)]:
         q = co & (nd.binary_dilation(m, iterations=4) if t in ms else m); co = co & ~q
         if q.sum() > 60: sang.append(T.lop(f"Đèn {t[0].lower() + t[1:]}", mau, np.where(q, al, 0), hoa_tron="Linear Dodge"))
-    mx, my = (round(v * TL) for v in can(*p["moc"])); mc = Image.new("RGBA", (25, 25)); g = ImageDraw.Draw(mc); g.line((12, 0, 12, 24), fill="#FFFFFF", width=2); g.line((0, 12, 24, 12), fill="#FFFFFF", width=2); ng = Image.open(D / "mon/viet.png").convert("RGBA"); ng = ng.resize((round(ng.width * 108 / ng.height), 108), Image.LANCZOS); rp = Image.new("RGBA", T.GIAY); ImageDraw.Draw(rp).polygon([tuple(v * TL for v in can(*q)) for q in E.hinh8(ma, 0)], outline="#FF4060", width=3)
+    if (f := D / f"gpt/{ma}/dong/bang.json").exists():      # đèn chớp, hơi rò của bản hỏng: ánh cộng, không nằm trong tranh gốc
+        for ten, ks in json.loads(f.read_text("utf8")):
+            con = []
+            for i, a_ in enumerate(ks): v = np.asarray(Image.open(f.parent / a_).convert("RGB"), np.float32); m_ = v.max(2); con.append(T.lop(ten if len(ks) == 1 else f"Khung {i + 1}", v / np.maximum(m_, 1e-3)[..., None] * 255, np.where(m_ > 3, m_ / 255, 0)))
+            dong_.append({**con[0], "hoa_tron": "Linear Dodge"} if len(con) == 1 else dict(ten=ten, con=con, hoa_tron="Linear Dodge"))
+    mx, my = (round(v * TL) for v in can(*p["moc"])); mc = Image.new("RGBA", (25, 25)); g = ImageDraw.Draw(mc); g.line((12, 0, 12, 24), fill="#FFFFFF", width=2); g.line((0, 12, 24, 12), fill="#FFFFFF", width=2); ng = Image.open(D / "mon/viet.png").convert("RGBA"); ng = ng.resize((round(ng.width * 108 / ng.height), 108), Image.LANCZOS); rp = Image.new("RGBA", T.GIAY); ImageDraw.Draw(rp).polygon([tuple(v * TL for v in can(*q)) for q in E.hinh8(ma.split("-")[0], 0)], outline="#FF4060", width=3)
     kin = dict(ten="(thả hình vào nhóm này)", anh=mc, x=mx - 12, y=my - 12, hien=False); Q = dict(hoa_tron="Pass Through")
     hd = [dict(ten="Người cao 1 u", anh=ng, x=mx - ng.width // 2, y=my - 100, khoa=True, hien=False), dict(ten="Ranh phòng", anh=rp, x=0, y=0, khoa=True, hien=False), dict(ten="Mốc {};{}".format(*p["moc"]), anh=mc, x=mx - 12, y=my - 12, khoa=True)]
-    cay = [dict(ten="Hướng dẫn (không xuất)", khoa=True, con=hd), dict(ten="L0 Tiền cảnh", con=[kin], **Q), dict(ten="Ánh sáng", con=sang[::-1], **Q), dict(ten="L1 Đồ", con=l1[::-1], **Q), dict(ten="Sàn", con=san[::-1], **Q), dict(ten="Ngoài vách", con=ngoai, **Q), *[dict(ten=t, con=[kin], **Q) for t in ("L2 Gần", "L3 Giữa", "L4 Xa")]]
+    cay = [dict(ten="Hướng dẫn (không xuất)", khoa=True, con=hd), dict(ten="L0 Tiền cảnh", con=[kin], **Q), dict(ten="Ánh sáng", con=dong_ + sang[::-1], **Q), dict(ten="L1 Đồ", con=l1[::-1], **Q), dict(ten="Sàn", con=san[::-1], **Q), dict(ten="Ngoài vách", con=ngoai, **Q), *[dict(ten=t, con=[kin], **Q) for t in ("L2 Gần", "L3 Giữa", "L4 Xa")]]
     del B; to = np.zeros((T.GIAY[1], T.GIAY[0], 3), np.float32); phu = np.zeros(to.shape[:2])      # kiểm: ghép lại phải ra tranh gốc
     for n in ngoai + san + l1:
         for m in n["con"][::-1]: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; k = v[..., 3:] / 255; to[z] = to[z] * (1 - k) + v[..., :3] * k; phu[z] = 1 - (1 - phu[z]) * (1 - k[..., 0])
