@@ -117,8 +117,9 @@ Người dùng 2026-12-24: "thêm nhiều đồ nghề, túi đồ nghề cho in
 | `turnaround-linh-v4.png` | Trước, 3/4 (xoay hẳn khoảng 45 độ), nghiêng, sau. Đứng thẳng, hai tay buông mở nhẹ. Cỡ đầu đúng mức 2 ở cả bốn góc. Có hàng tô đen |
 | `bieu-cam-linh-v4.png` | Năm mặt theo GDD: bình thường, lịch sự, bối rối trước thương nhân, lo, cười ngượng. Có tai nghe, cần micro và khăn |
 
-- Đúng bên theo hình đã chốt, nhìn thẳng: máy dịch ở bên trái hình, đầu khăn có hai thẻ màu và số 05-A ở bên phải hình.
+- Đúng bên theo hình đã chốt, nhìn thẳng: máy dịch ở bên trái hình, đuôi khăn và số 05-A ở bên phải hình.
 - Góc sau phải thấy khăn quấn và quai tai nghe.
+- **Khăn đổi 2026-12-24** ("thay thẻ tên của linh trên khăn thành các họa tiết của khăn ấy"): bỏ hai thẻ màu, thay bằng dải họa tiết dệt trong vải ở đuôi khăn, giữ màu vàng trầm và xanh ngọc, mô típ sóng âm. Thêm đường họa tiết mảnh theo mép khăn ở vai. Không dùng tam giác, tròn, vuông, thoi (ký hiệu bốn người chơi). Số buồng 05-A giữ.
 - Làm mịn viền tai nghe đang răng cưa.
 - `bieu-cam-linh.png` ở thư mục cha đã duyệt: lấy mặt và cách diễn, thay trang phục mới. Không ghi đè.
 

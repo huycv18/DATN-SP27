@@ -134,3 +134,4 @@
 | 2026-12-24 | Việt, Niamh (người dùng): "dáng của nó đang trông cứng và đơ quá" | Mở phần A bước 1: ba dáng mỗi người theo tính cách, vẽ thật hai dáng để chọn. Mặt, đồ, tỉ lệ giữ nguyên, bốn hình gốc đã chốt không ghi đè |
 | 2026-12-24 | Ingrid (người dùng): "chỉ sửa thêm 1 cái nữa là chốt" | Hai túi hộp ở vai đều đóng nắp, giống nhau. Bản 6 làm đúng chỗ này thì chốt Ingrid: dáng A, bốn góc, năm biểu cảm |
 | 2026-12-24 | Việt, Niamh (người dùng): "ở việt thì nổi bật với sự tự tin còn niamh thì sự duyên dáng kín đáo" | Bỏ bộ sáu dáng đầu. Phác tám dáng mới, mỗi người bốn, để chọn rồi mới vẽ hoàn chỉnh. GDD đang tả Niamh là cẩn thận, hay lo, trình Huy khi chốt dáng |
+| 2026-12-24 | Linh (người dùng): "thay thẻ tên của linh trên khăn thành các họa tiết của khăn ấy" | Hai thẻ màu ở đuôi khăn thành dải họa tiết dệt trong vải, mô típ sóng âm, cùng hai màu. Số buồng 05-A trước ngực giữ nguyên |
