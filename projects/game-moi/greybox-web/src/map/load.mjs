@@ -21,11 +21,12 @@ const LATER = {
   Connector: ['ConnectorID', ['ChunkID', 'Facing']],
   MapAnchorInstance: ['MapAnchorInstanceID', ['LayoutID', 'GridPosition', 'ChunkID']],
   CinderEntrance: ['CinderEntranceID', ['EnterTrigger', 'EnterHoldSeconds', 'ExitHoldSeconds', 'ReturnPosition', 'ReturnFacingDeg']],
-  SpawnProfile: ['SpawnProfileID', ['ResourceMarkerFillRatio', 'CreatureMarkerFillRatio', 'DensityMultiplierNear', 'DensityMultiplierMid', 'DensityMultiplierFar', 'HazardChunkRatio', 'ScrapMaxRatio', 'MaxClusterSize', 'ClusterRadius']],
+  SpawnProfile: ['SpawnProfileID', ['ResourceMarkerFillRatio', 'CreatureMarkerFillRatio', 'DensityMultiplierNear', 'DensityMultiplierMid', 'DensityMultiplierFar', 'HazardChunkRatioNear', 'HazardChunkRatioMid', 'HazardChunkRatioFar', 'ScrapMaxRatio', 'MaxClusterSize', 'ClusterRadius']],
   SpawnEntry: ['SpawnEntryID', ['ContentType', 'ContentID', 'Weight', 'MinCount', 'RequiredHabitatTags', 'DepthTags']],
   SpawnEntryScope: ['SpawnEntryScopeID', ['SpawnEntryID']],
   SpawnRules: ['SpawnRulesID', ['RngSalt', 'HazardFirstChunkType', 'HazardBeaconMinDistance', 'CacheDepthTags', 'CacheResourceMinDistance', 'RequiredNodes']],
   OxygenCachePoint: ['OxygenCachePointID', ['ChunkID', 'LocalPosition']],
+  SightMark: ['SightMarkID', ['ChunkID', 'LocalPosition', 'Kind', 'Size', 'RotationDeg', 'Height']],
   CreatureToken: ['CreatureTokenID', ['GroupMin', 'GroupMax']],
 };
 const CINDER_KEYS = ['CinderScene', 'CinderEntrance'];
@@ -45,7 +46,7 @@ export function loadMapData(data) {
   if (!data || typeof data !== 'object') throw new Error('Chưa có dữ liệu greybox-map.json (ctx.data)');
   need(data, ['LayoutVersion', 'LayoutHash', 'TempValues', 'MapBounds', 'FallbackLayout', ...Object.keys(TABLES)], 'gốc');
   if (data.CinderScene) need(data.CinderScene, ['MapLayoutID', 'Size', 'WallHeight', 'Walls', 'Doors', 'Zones', 'Beacons', 'Props', 'HazardPlacement', 'PlayerStart', 'ExitTrigger'], 'CinderScene');
-  if (data.GeneratorSettings) need(data.GeneratorSettings, ['CellOrder', 'ColumnDepthTags', 'BeaconDepthTags', 'RequireMatchingConnectors'], 'GeneratorSettings');
+  if (data.GeneratorSettings) need(data.GeneratorSettings, ['CellOrder', 'ColumnDepthTags', 'BeaconColumns', 'BeaconMinColumnGap', 'RequireMatchingConnectors', 'MaxBacktracks', 'ZoneTypeWeights', 'Clusters'], 'GeneratorSettings');
   const db = structuredClone(data);
 
   const tables = { ...TABLES, ...Object.fromEntries(Object.entries(LATER).filter(([table]) => db[table] !== undefined)) };
@@ -87,6 +88,6 @@ export function loadMapData(data) {
     need(rim, ['Enabled', 'BaseArea', 'CalmWidth', 'PushSpeed', 'RampTime', 'TargetDepth', 'ReleaseDepth', 'ReleaseDeceleration', 'SideRatio', 'SideDeadZone', 'InputFactor', 'HardLimitDistance', 'Shatterline'], 'MapBounds.OpenRim');
     for (const key of ['BaseArea', 'Shatterline']) need(rim[key], ['Min', 'Max'], `MapBounds.OpenRim.${key}`);
   }
-  need(db.FallbackLayout, ['MapLayoutID', 'Cells', 'BeaconMarkerID', 'ActiveHazardPlacementIDs', 'CachePlacements', 'SpawnSample'], 'FallbackLayout');
+  need(db.FallbackLayout, ['MapLayoutID', 'Cells', 'BeaconMarkerIDs', 'ActiveHazardPlacementIDs', 'CachePlacements', 'SpawnSample'], 'FallbackLayout');
   return themBanLat(db);
 }

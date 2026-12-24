@@ -15,7 +15,7 @@ function outerLayout(db, { layout, seed, phase }) {
   if (!plan) return { ...fallbackLayout(db), id: 'seed', seed, usedFallback: true };
   return {
     id: 'seed', seed, mapLayoutId: fallbackLayout(db).mapLayoutId,
-    cells: plan.cells, beaconMarkerId: plan.beaconMarkerId, ...raiNoiDung(db, plan, seed, phase),
+    cells: plan.cells, beaconMarkerIds: plan.beaconMarkerIds, ...raiNoiDung(db, plan, seed, phase),
   };
 }
 

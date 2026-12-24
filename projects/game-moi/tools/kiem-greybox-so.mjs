@@ -1,6 +1,7 @@
 // K12: số, nhãn và vị trí chung của greybox-map.json. kiem-greybox.mjs gọi file này, không chạy riêng.
 // Cách chặn: luật LOCKED và số đã có nguồn thì so đúng. Số PROPOSED chỉ chặn khi phá luật hoặc vô lý,
 // vì các số đó sẽ chỉnh khi bay thử. Giới hạn vô lý nằm ở HAN, do Tech Lead đặt cho cổng, không phải luật game.
+import { themBanLat } from '../greybox-web/src/map/lat.mjs';
 const HAN = { oxyMotCu: 0.1, hoiCache: 0.5, giuNode: 10, mepCache: 1.5, vaoRia: 2 };
 
 // Mã quyết định sang nhãn. Đọc CSV đủ kiểu vì cột Rule có xuống dòng và dấu phẩy trong ngoặc kép.
@@ -44,7 +45,7 @@ export function demTrungH01({ banKinh, nguoi, troi, day, giam, nhip, lech }) {
   return lan;
 }
 
-export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hzId, mkId, daiVung }) {
+export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hzId, mkId, daiVung }) {
   const loi = [], sai = (s) => loi.push({ ma: 'K12', s });
   const hang = (t, id) => (J[t] || []).find((r) => r[`${t}ID`] === id);
   const PM = J.PlayerMovement[0], OX = J.OxygenProfile[0], EX = J.PlayerExtra[0];
@@ -54,7 +55,18 @@ export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hz
     const r = hang(t, id);
     if (r && r[tr] !== undefined && nhan !== 'PROPOSED' && String(r[tr]) !== String(+v)) sai(`${t} ${id}: ${tr} = ${r[tr]}, ThamSoDon.csv ghi ${v} (${nhan})`);
   }
-  for (const [t, id, tr, v] of tsd) if (t === 'SpawnProfile' && /^DensityMultiplier|FillRatio$/.test(tr) && hang(t, id)?.[tr] !== +v) sai(`${t} ${id}: ${tr} = ${hang(t, id)?.[tr]}, ThamSoDon.csv ghi ${v}`);
+  for (const [t, khu, loai, v] of tsd) if (t === 'ChunkTypeWeight' && J.GeneratorSettings.ZoneTypeWeights[khu]?.[loai] !== +v) sai(`ZoneTypeWeights ${khu} ${loai} = ${J.GeneratorSettings.ZoneTypeWeights[khu]?.[loai]}, ThamSoDon.csv ghi ${v}`);
+  for (const [t, id, tr, v] of tsd) if (t === 'SpawnProfile' && /^DensityMultiplier|^HazardChunkRatio.|FillRatio$/.test(tr) && hang(t, id)?.[tr] !== +v) sai(`${t} ${id}: ${tr} = ${hang(t, id)?.[tr]}, ThamSoDon.csv ghi ${v}`);
+  // Rải nội dung: từng dòng SpawnEntry và số Cache phải đúng config, kể cả số PROPOSED, vì hai bên là một bảng chép ra.
+  const vao = new Map(J.SpawnEntry.map((e) => [e.SpawnEntryID, e]));
+  for (const [id, noi, loai, nd, w, min] of rai) {
+    const e = vao.get(id); vao.delete(id);
+    const cum = J.SpawnEntryScope.find((s) => s.SpawnEntryID === id)?.ClusterID ?? null;
+    if (!e || e.ContentType !== loai || e.ContentID !== nd || e.Weight !== +w || e.MinCount !== +min || cum !== (noi.startsWith('LM-') ? noi : null)) sai(`SpawnEntry ${id}: ${e ? `${e.ContentID}, trọng số ${e.Weight}, tối thiểu ${e.MinCount}, cụm ${cum ?? 'không'}` : 'không có'}, SpawnEntry.csv ghi ${nd}, ${+w}, ${+min}, ${noi}`);
+  }
+  for (const id of vao.keys()) sai(`SpawnEntry ${id}: không có trong SpawnEntry.csv`);
+  const soCache = +tsd.find((h) => h[0] === 'OxygenCache' && h[2] === 'UseLimitPerTrip')?.[3];
+  if (J.OxygenCache[0].UseLimitPerTrip !== soCache || J.SpawnRules[0].CacheDepthTags.length !== soCache) sai(`Oxygen Cache: đặt ${J.SpawnRules[0].CacheDepthTags.length}, dùng được ${J.OxygenCache[0].UseLimitPerTrip}, ThamSoDon.csv ghi ${soCache}`);
   for (const l of J.LayerVisualProfile) {
     if (l.HasGameplay !== (l.LayerID === 'L1')) sai(`${l.LayerID}: HasGameplay = ${l.HasGameplay}, chỉ L1 có gameplay (LOCKED D-MAP-01)`);
   }
@@ -152,7 +164,7 @@ export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hz
   const B = J.MapBounds, PA = B.PlayArea, RC = B.RecoveryCorridor, SH = B.StationHull, RV = B.Shatterline, L = J.MapLayout[0];
   const rong = J.ExtractionProfile[0].CorridorWidth ?? J.TempValues.find((t) => t.Table === 'ExtractionProfile' && t.Field === 'CorridorWidth')?.Value;
   const khop = (ten, a, b) => { if (String(a) !== String(b)) sai(`MapBounds ${ten} = ${a}, phải là ${b}`); };
-  khop('PlayArea', [PA.Min, PA.Max], [[0, 0], [L.GridColumns * L.ChunkWidth, L.GridRows * L.ChunkHeight]]);
+  khop('PlayArea', [PA.Min, PA.Max], [[0, PA.Min[1]], [L.GridColumns * L.ChunkWidth, PA.Min[1] + L.GridRows * L.ChunkHeight]]);
   khop('RecoveryCorridor', [RC.Min, RC.Max], [[PA.Min[0] - rong, PA.Min[1]], [PA.Min[0], PA.Max[1]]]);
   khop('mép tây Rạn vụn', RV.Min, [PA.Max[0], PA.Min[1]]);
   khop('Rạn vụn, z lớn nhất và bề dày 8 u', RV.Max, [PA.Max[0] + 8, PA.Max[1]]);
@@ -209,8 +221,13 @@ export function kiemSo(J, { tsd, vd, bang, quyetDinh, soQuyetDinh, sdf, theo, hz
       for (const h of bat) if (mkId[h.SpawnMarkerID].ChunkID === CP.ChunkID && daiVung(h, x, z) < HAN.mepCache) sai(`CachePlacements: sát ${h.HazardPlacementID}`);
     }
   }
-  const chunkBat = new Set(bat.map((h) => mkId[h.SpawnMarkerID].ChunkID)), oDong = F.Cells.filter((c) => !theo[c.ChunkID]?.IsAnchor).length, can = Math.round(oDong * J.GeneratorSettings.HazardChunkRatio);
-  if (chunkBat.size !== can) sai(`Map dự phòng bật hazard ở ${chunkBat.size} chunk, HazardChunkRatio cho ${can}`);
+  // mỗi khu một tỷ lệ chunk có hazard, cụm mốc luôn bật nên tính riêng
+  const chunkBat = new Set(bat.map((h) => mkId[h.SpawnMarkerID].ChunkID));
+  for (const khu of ['Near', 'Mid', 'Far']) {
+    const o = F.Cells.filter((c) => J.GeneratorSettings.ColumnDepthTags[c.GridPosition[0]] === khu && theo[c.ChunkID] && !theo[c.ChunkID].IsAnchor && !theo[c.ChunkID].ClusterID), can = Math.round(o.length * J.SpawnProfile[0][`HazardChunkRatio${khu}`]), co = o.filter((c) => chunkBat.has(c.ChunkID)).length;
+    if (co !== can) sai(`Map dự phòng bật hazard ở ${co} chunk khu ${khu}, HazardChunkRatio${khu} cho ${can}`);
+  }
+  for (const m of J.SpawnMarker) if (m.MarkerType === 'Hazard' && theo[m.ChunkID]?.ClusterID && !chunkBat.has(m.ChunkID)) sai(`${m.ChunkID}: hazard của cụm mốc phải luôn bật`);
   for (const m of J.SpawnMarker) if (m.MarkerType === 'Hazard' && chunkBat.has(m.ChunkID)) { const n = bat.filter((h) => h.SpawnMarkerID === m.SpawnMarkerID).length; if (n !== 1) sai(`${m.SpawnMarkerID}: chunk đang bật hazard nhưng marker này có ${n} phương án, cần đúng 1`); }
 
   // Cửa ra của Cinder
@@ -257,6 +274,8 @@ export function caHongSo() {
     ['H02 phóng 5 giây', (J) => { hp(J, 'H02').ActiveDuration = 5; }],
     ['H01 trôi 20 u/s', (J) => { hm(J, 'H01').MoveSpeed = 20; }],
     ['Bán kính người 1,4 u', (J) => { J.PlayerExtra[0].BodyRadius = 1.4; }],
+    ['Cụm Tháp đôi thừa node', (J) => { J.SpawnEntry.find((e) => e.SpawnEntryID === 'SE-TW-1').MinCount = 3; }],
+    ['Chỉ dùng được 2 trong 4 Cache', (J) => { J.OxygenCache[0].UseLimitPerTrip = 2; }],
     ['Cache hồi 600', (J) => { J.OxygenCache[0].RestoreAmount = 600; }],
     ['Giữ node 45 giây', (J) => { J.NodeInteraction[1].HoldSeconds = 45; }],
     ['Kéo buồng không chậm lại', (J) => { J.TowProfile[0].SoloSpeedMultiplier = 1; }],
@@ -281,7 +300,7 @@ export function caHongSo() {
     ['Rìa mở, Rạn vụn không kéo dài', (J) => { J.MapBounds.OpenRim.Shatterline = J.MapBounds.Shatterline; }],
     ['Rìa mở, mảnh nền chỉ rải 12 u', (J) => { const O = J.MapBounds.OpenRim; O.DecorMargin = 12; O.DebrisCoverage = [{ ...O.DebrisCoverage[0], ToDistance: 12 }]; }],
     ['Mảnh L2 được chồng nhau', (J) => { J.LayerScatter[0].AllowOverlap = true; }],
-    ['Cache trong vách', (J) => { const F = J.FallbackLayout.CachePlacements[0]; F.LocalPosition = [...J.ChunkDefinition.find((c) => c.ChunkDefinitionID === F.ChunkID).Obstacles[0].Center]; }],
+    ['Cache trong vách', (J) => { const F = J.FallbackLayout.CachePlacements[0]; F.LocalPosition = [...themBanLat(J).ChunkDefinition.find((c) => c.ChunkDefinitionID === F.ChunkID).Obstacles[0].Center]; }],
     ['Cache ở khu Gần', (J) => { const F = J.FallbackLayout; F.CachePlacements[0].ChunkID = F.Cells.find((c) => c.GridPosition[0] === 0 && !c.ChunkID.startsWith('AN')).ChunkID; }],
     ['Bớt một hazard đang bật', (J) => { J.FallbackLayout.ActiveHazardPlacementIDs.pop(); }],
     ['Bớt một trong hai cáp của hẻm', (J) => { J.FallbackLayout.ActiveHazardPlacementIDs.shift(); }],

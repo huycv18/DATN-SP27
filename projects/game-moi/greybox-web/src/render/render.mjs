@@ -19,6 +19,7 @@ import {
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { createSights } from './moc-nhin.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
@@ -116,6 +117,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
+  const sights = createSights({ makeCanvas, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
   // Dựng lại khi map đổi.
@@ -688,15 +690,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return { ...s, hit, draws };
       }) : [];
 
+      const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
       drawPieces(cam, layers.L4 ?? []);
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
+        if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H);
         if (ground && name === 'L2') drawFloor(g, cam, ground);
         for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
       }
 
       // Đêm: phủ nền trước, dải hành lang và mọi thứ vẽ sau giữ nguyên độ sáng.
       if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
+      if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       if (c.ground) drawPortals(g, cam, c.map.portals);

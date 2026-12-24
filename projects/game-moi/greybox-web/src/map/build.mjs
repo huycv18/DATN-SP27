@@ -13,7 +13,7 @@ export function fallbackLayout(db) {
     seed: null,
     mapLayoutId: f.MapLayoutID,
     cells: f.Cells.map((c) => ({ col: c.GridPosition[0], row: c.GridPosition[1], chunkId: c.ChunkID })),
-    beaconMarkerId: f.BeaconMarkerID,
+    beaconMarkerIds: f.BeaconMarkerIDs,
     hazardIds: f.ActiveHazardPlacementIDs,
     caches: f.CachePlacements,
     samples: f.SpawnSample,
@@ -119,6 +119,13 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
     id: m.SpawnMarkerID, chunkId: m.ChunkID, type: m.MarkerType, tags: [...m.HabitatTags], ...toMap(m.ChunkID, m.LocalPosition),
   }));
 
+  // Mốc nhìn: chỉ để ngắm, chỉ có ở khu Gần và Giữa.
+  const farChunks = new Set(chunks.filter((c) => c.depth === 'Far').map((c) => c.id));
+  const sights = (db.SightMark ?? []).filter((s) => origins.has(s.ChunkID) && !farChunks.has(s.ChunkID)).map((s) => ({
+    id: s.SightMarkID, kind: s.Kind, contentId: s.ContentID ?? null, w: s.Size[0], d: s.Size[1], rotDeg: s.RotationDeg, h: s.Height,
+    ...toMap(s.ChunkID, s.LocalPosition),
+  }));
+
   // Mọi phương án hazard của các chunk đã đặt. byMap: bố cục này bật sẵn.
   const byMap = new Set(layout.hazardIds);
   const hazardSites = [];
@@ -149,8 +156,8 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
     nodes.push({ id: at.markerId, ...at, contentId: s.ContentID, kind: act.Kind, holdSeconds: act.HoldSeconds, averageKg: act.AverageKg, done: false });
   }
 
-  const beacons = layout.beaconMarkerId
-    ? [{ id: layout.beaconMarkerId, ...markerAt(layout.beaconMarkerId, 'Beacon'), known: false, active: true }]
+  const beacons = layout.beaconMarkerIds
+    ? layout.beaconMarkerIds.map((id) => ({ id, ...markerAt(id, 'Beacon'), known: false, active: true }))
     : [];
 
   const caches = layout.caches.map((c) => {
@@ -187,7 +194,7 @@ export function buildMap(db, layout, { corridorWidth, rimMode = 'wall', cacheVal
       x: minX / 2, z: (minZ + maxZ) / 2, w: corridorWidth, d: maxZ - minZ,
       minX, maxX: bounds.RecoveryCorridor.Max[0], minZ, maxZ,
     },
-    zones, chunks, solids, markers, nodes, creatures, beacons, caches, landmarks, doors: [], hazardSites,
+    zones, chunks, solids, markers, nodes, creatures, beacons, caches, landmarks, sights, doors: [], hazardSites,
   }, rimMode);
 }
 

@@ -123,12 +123,20 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 | Tham số | Vành đai ngoài | Ember Mooring | Vành đai trong | Vùng trung tâm |
 |---|---|---|---|---|
 | Phạm vi | MVP | MVP | Sau MVP | Sau MVP |
-| L2 phủ | 25% | 40% | 40% | 30% |
-| L3 phủ | 20% | 20% | 35% | 30% |
+| L2 phủ | Theo khu, bảng dưới | 40% | 40% | 30% |
+| L3 phủ | Theo khu, bảng dưới | 20% | 35% | 30% |
 | Sương L2, L3, L4 | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% | 15, 45, 75% |
-| Tỷ lệ xác tàu, còn lại là thiên thạch | 60% | 60% | 45% | 70% |
+| Tỷ lệ xác tàu, còn lại là thiên thạch | Theo khu, bảng dưới | 60% | 45% | 70% |
 | Hệ số trôi | 1 | 1 | 1 | 1 |
 | Cảm giác | Thoáng, nhiều vực | Quen thuộc, gần nhà | Chật, nhiều bóng, nhiều mốc | Sáng từ đáy lên |
+
+Vành đai ngoài chia theo khu, để nền thoáng và nhìn nền là biết đang ở khu nào (PROPOSED, thay mức chung 25%, 20%, 60%). Ít mảnh nhưng mảnh to, không rải khối nhỏ đều khắp màn hình.
+
+| Khu | L2 phủ | L3 phủ | Tỷ lệ xác tàu | Cỡ mảnh L2 | Nhìn thấy gì |
+|---|---|---|---|---|---|
+| Gần | 4% | 6% | 60% | 2 đến 5 u | Trời trống, vài mảnh lẻ |
+| Giữa | 8% | 12% | 90% | 4 đến 12 u | Bóng thân tàu dài nằm bên dưới |
+| Xa | 12% | 14% | 15% | 2 đến 8 u | Đá trôi thành cụm, chừa khoảng trống |
 
 Nhãn: PROTOTYPE. Nguồn đầy đủ: [config/VisualDepth.csv](../../config/VisualDepth.csv).
 

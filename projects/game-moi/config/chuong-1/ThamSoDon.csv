@@ -11,13 +11,31 @@ OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
 OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,
 OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,
 OxygenCache,cache_c1,UseDuration,2,PROPOSED,
-OxygenCache,cache_c1,UseLimitPerTrip,2,PROPOSED,Hai điểm mỗi chuyến: một ở khu Giữa và một ở khu Xa. Mỗi điểm dùng một lần
+OxygenCache,cache_c1,UseLimitPerTrip,4,PROPOSED,Tổng số điểm mỗi chuyến: hai ở khu Giữa và hai ở khu Xa. Mỗi điểm chỉ dùng một lần
 SpawnProfile,c1_day,ResourceMarkerFillRatio,0.25,PROPOSED,Bản cũ 0.4. Giảm để túi không đầy trước khi Oxy có nghĩa
 SpawnProfile,c1_day,CreatureMarkerFillRatio,0.35,PROPOSED,Bản cũ 0.4
-SpawnProfile,c1_day,DensityMultiplierNear,0.6,PROPOSED,Nhân cả hai tỷ lệ trên cho chunk động ở khu Gần. Không nhân chunk neo như Ember Mooring
-SpawnProfile,c1_day,DensityMultiplierMid,0.8,PROPOSED,Như trên. Khu Giữa
-SpawnProfile,c1_day,DensityMultiplierFar,1.4,PROPOSED,Như trên. Khu Xa
-SpawnProfile,c1_day,HazardChunkRatio,0.3,REFERENCE,
+SpawnProfile,c1_day,DensityMultiplierNear,0.3,PROPOSED,Nhân cả hai tỷ lệ trên cho chunk động ở khu Gần. Không nhân chunk neo như Ember Mooring
+SpawnProfile,c1_day,DensityMultiplierMid,0.3,PROPOSED,Như trên. Khu Giữa
+SpawnProfile,c1_day,DensityMultiplierFar,1,PROPOSED,Như trên. Khu Xa
+SpawnProfile,c1_day,HazardChunkRatio,0.3,REFERENCE,Mức chung cho dải chưa chia khu. Vành đai ngoài dùng ba dòng theo khu dưới đây
+SpawnProfile,c1_day,HazardChunkRatioNear,0.1,PROPOSED,Phần chunk động có hazard ở khu Gần. Không tính hazard của cụm mốc
+SpawnProfile,c1_day,HazardChunkRatioMid,0.3,PROPOSED,Phần chunk động có hazard ở khu Giữa. Không tính hazard của cụm mốc
+SpawnProfile,c1_day,HazardChunkRatioFar,0.4,PROPOSED,Phần chunk động có hazard ở khu Xa. Không tính hazard của cụm mốc
+ChunkTypeWeight,Near,OpenArea,60,PROPOSED,Trọng số chunk Mở ở khu Gần. Tổng mỗi khu là 100
+ChunkTypeWeight,Near,Corridor,15,PROPOSED,Trọng số chunk Hành lang ở khu Gần. Tổng mỗi khu là 100
+ChunkTypeWeight,Near,CreatureNest,15,PROPOSED,Trọng số chunk Ổ ở khu Gần. Tổng mỗi khu là 100
+ChunkTypeWeight,Near,LargeWreck,10,PROPOSED,Trọng số chunk Xác lớn ở khu Gần. Tổng mỗi khu là 100
+ChunkTypeWeight,Near,RewardArea,0,PROPOSED,Trọng số chunk Thưởng ở khu Gần. Tổng mỗi khu là 100
+ChunkTypeWeight,Mid,OpenArea,20,PROPOSED,Trọng số chunk Mở ở khu Giữa. Tổng mỗi khu là 100
+ChunkTypeWeight,Mid,Corridor,30,PROPOSED,Trọng số chunk Hành lang ở khu Giữa. Tổng mỗi khu là 100
+ChunkTypeWeight,Mid,CreatureNest,15,PROPOSED,Trọng số chunk Ổ ở khu Giữa. Tổng mỗi khu là 100
+ChunkTypeWeight,Mid,LargeWreck,30,PROPOSED,Trọng số chunk Xác lớn ở khu Giữa. Tổng mỗi khu là 100
+ChunkTypeWeight,Mid,RewardArea,5,PROPOSED,Trọng số chunk Thưởng ở khu Giữa. Tổng mỗi khu là 100
+ChunkTypeWeight,Far,OpenArea,30,PROPOSED,Trọng số chunk Mở ở khu Xa. Tổng mỗi khu là 100
+ChunkTypeWeight,Far,Corridor,15,PROPOSED,Trọng số chunk Hành lang ở khu Xa. Tổng mỗi khu là 100
+ChunkTypeWeight,Far,CreatureNest,18,PROPOSED,Trọng số chunk Ổ ở khu Xa. Tổng mỗi khu là 100
+ChunkTypeWeight,Far,LargeWreck,25,PROPOSED,Trọng số chunk Xác lớn ở khu Xa. Tổng mỗi khu là 100
+ChunkTypeWeight,Far,RewardArea,12,PROPOSED,Trọng số chunk Thưởng ở khu Xa. Tổng mỗi khu là 100
 SpawnScalingProfile,c1_2p,ResourceMultiplier,1.3,REFERENCE,
 SpawnScalingProfile,c1_2p,CreatureMultiplier,1.3,REFERENCE,
 CombatScalingProfile,regular_2p,CaptureResistanceScale,1.15,PROTOTYPE,

@@ -645,13 +645,14 @@ test('đi đêm: xuất phát lúc tối rải Driftlife theo bảng đêm (GD-0
     ctx.game.milestones['C1.8'] = 1;
     ctx.game.phase = pha;
     assert.equal(game.xuatPhat(ctx).ok, true);
-    // Ember Mooring luôn có một đàn DL-G01 cố định (SpawnEntry SE-EM-2), không tính.
-    const khac = ctx.map.creatures.filter((c) => c.contentId !== 'DL-G05').map((c) => c.contentId);
+    // Ember Mooring và năm cụm mốc có đàn cố định, không theo bảng đêm.
+    const coDinh = (id) => id === 'AN-EMBER' || dem.ChunkDefinition.find((c) => c.ChunkDefinitionID === id)?.ClusterID;
+    const khac = ctx.map.creatures.filter((c) => c.contentId !== 'DL-G05' && !coDinh(c.chunkId)).map((c) => c.contentId);
     return { pha: ctx.map.phase, khac, night: ctx.game.flags.night };
   };
   const toi = await ra('evening');
   const sang = await ra('morning');
-  assert.deepEqual([toi.night, toi.pha, toi.khac], [true, 'NightExpedition', ['DL-G01']]);
+  assert.deepEqual([toi.night, toi.pha, toi.khac], [true, 'NightExpedition', []]);
   assert.deepEqual([sang.night, sang.pha], [false, 'Morning']);
   assert.ok(sang.khac.length > 1);
 });

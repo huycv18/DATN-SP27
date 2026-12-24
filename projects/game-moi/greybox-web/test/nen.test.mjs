@@ -1,7 +1,7 @@
 // Test phần nền của Dev 1. Chạy:
 // ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" test/nen.test.mjs
 import { readFileSync } from 'node:fs';
-import { test, assert, gan as near, docJson } from './khung.mjs';
+import { test, assert, gan as near, docJson, duLieu6x4 } from './khung.mjs';
 import { request } from 'node:http';
 import { start } from '../phuc-vu.mjs';
 import { createInput, moveVector } from '../src/core/input.mjs';
@@ -12,7 +12,7 @@ import {
   createWorld, loadModules, createEvents, createRng, createStepper, createCamera, createFollow, DT, param,
 } from '../src/core/index.mjs';
 
-const map = docJson('../ban-giao/greybox-web/greybox-map.json');
+const map = duLieu6x4();
 
 test('events: đúng thứ tự đăng ký, gỡ được, không ai nghe thì bỏ qua', () => {
   const e = createEvents();

@@ -9,7 +9,7 @@ Bản bay thử trên trình duyệt để trả lời: map có dễ lạc khôn
 
 | Mốc | Dựng gì | Xong khi |
 |---|---|---|
-| 1 | Vành đai ngoài theo map dự phòng 6 x 4 chunk | Bay hết một chuyến, xuất được số đo |
+| 1 | Vành đai ngoài theo map dự phòng 12 x 8 chunk | Bay hết một chuyến, xuất được số đo |
 | 2 | Station Cinder | Đi hết C1 đến C7, mở D1, D2 bằng nút giả lập |
 | 3 | Ghép map theo seed từ 16 chunk | Cùng seed ra cùng map, map đạt luật kiểm |
 
@@ -285,7 +285,7 @@ Dev 3 giữ cả hai cảnh trong bộ nhớ. Ra ngoài thì node đã lấy, Ca
 
 ### Ghép theo seed
 
-- `src/map/ghep.mjs`, hàm thuần, không đọc file, không đụng `ctx`: `ghepBoCuc(data, seed)` trả `{ cells, attempts, beaconMarkerId }` hoặc null, `raiNoiDung(data, boCuc, seed)` trả `{ hazardIds, cache, samples }`. Kết quả cùng dạng với `fallbackLayout`, đưa vào `buildMap` đang có.
+- `src/map/ghep.mjs`, hàm thuần, không đọc file, không đụng `ctx`: `ghepBoCuc(data, seed)` trả `{ cells, attempts, beaconMarkerIds }` hoặc null, `raiNoiDung(data, boCuc, seed)` trả `{ hazardIds, caches, samples }`. Kết quả cùng dạng với `fallbackLayout`, đưa vào `buildMap` đang có.
 - Không import từ `tools/`. Test thì được: so từng ô với `ghep()` trong `../tools/kiem-greybox.mjs` trên 1000 seed.
 - RNG là mulberry32 của mô tả mục 8, không dùng `ctx.rng`, để Unity ra cùng map với cùng seed.
 - Khoảng cách 8 u từ hazard tới Beacon đo tới mép vùng gây hại hoặc đẩy, không đo tới tâm.

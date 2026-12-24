@@ -39,11 +39,12 @@ async function bay(seed, dichZ) {
 
 test('3 seed: bay tới sát Rạn vụn ở phía nam, giữa, phía bắc rồi về, không kẹt', async () => {
   for (const seed of [1, 2, 3]) {
-    for (const dichZ of [12, CUA_KHI, 84]) {
+    for (const dichZ of [-36, CUA_KHI, 132]) {
       const { x, z, di, ve, ket, trung, oxy } = await bay(seed, dichZ);
       console.log(`            seed ${seed}, tới ${x.toFixed(0)}, ${z.toFixed(0)}: đi ${di.toFixed(1)} s, về ${ve.toFixed(1)} s, trúng hazard ${trung}, còn ${oxy.toFixed(0)} Oxy`);
       assert.deepEqual(ket, [], `seed ${seed}, z ${z}: đứng yên 2 giây`);
-      assert.ok(di < 60 && ve < 60, `seed ${seed}, z ${z}: đi ${di} s, về ${ve} s`);
+      const han = Math.hypot(x, z - CUA_KHI) / 6 * 1.4; // 6 u/s, vòng tránh thêm tối đa 40%
+      assert.ok(di < han && ve < han, `seed ${seed}, z ${z}: đi ${di} s, về ${ve} s`);
     }
   }
 });

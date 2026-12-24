@@ -803,3 +803,18 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Bên nhánh Art trên git sẽ đảm nhận việc chỉnh sửa và chăm chút cho 2 NPC, 2 Phản diện và các Drifflife".
 - Nhánh `feature/artist` giữ `art/C/16-concept-art-v2/nguoi/` và `driftlife/`, gồm cả Scrapmaw. Phiên Art trên `claude-g15` không sửa hai thư mục này nữa. Bàn giao: `ban-giao/art/ban-giao-nhanh-art.md`.
+
+## 2026-12-24: Chốt số map 480 x 192 u, khu Xa để tự do
+
+- GDM quyết theo quyền Lead giao ("mọi thứ tôi để bạn duyệt"). Mọi số là PROPOSED, xem lại khi có người bay thử.
+- Hệ số mật độ Gần, Giữa, Xa: 0,3, 0,3, 1. Từ 0,4 trở lên thì người chơi giỏi xong chuyến dưới 4 phút, trái D-EXP-66.
+- Khu Xa không có rào. Thay câu "nâng Oxy thì mới tới được khu Xa" ở mục Vành đai ngoài gấp bốn: sim cho thấy Oxy 330 vẫn tới được ở 70 đến 97% chuyến nhắm xa. Oxy 330 bay xa thu ít Tally hơn bay gần, Oxy 450 thì ngược lại.
+- Quãng bay trống: thêm mốc nhìn không cho vật phẩm vào khu Gần và Giữa, dùng hình đang có. Mốc 8 giây chuyển sang đo thứ đáng nhìn. Thứ đáng dừng là 9,2 giây, chưa đạt.
+- Nền L2, L3 của Vành đai ngoài giảm mạnh và khác nhau theo khu (`do-sau-thi-giac.md` mục 5). Bản web đầu phủ 25% bằng khối nhỏ đều khắp nên rối và ba khu giống nhau, trái lời Lead "Giảm đổ nát và giảm mức độ chi tiết, độ nổi bật".
+- Chưa đạt: thất bại khi tham chỉ 11% nếu bay gần (D-EXP-68 đòi 15 đến 40%), nhắm xa 39%. Chưa sim chuyến đêm và chuyến hai người.
+- Còn xem lại: mua Oxy trước van thì chương 1 dài từ 105 lên 112 phút, đoạn chỉ kiếm tiền mua van dài hơn.
+
+## 2026-12-24: Nhánh Art giữ thêm Việt và Niamh
+
+- Artist xin ngừng sửa `art/C/16-concept-art-v2/nhan-vat/` trước đợt 2 của mình. GDM giao thư mục này cho `feature/artist`. Phiên Art trên `main` đã xong việc ở đó từ commit `f7285de`, từ giờ chỉ đọc.
+- Mặt bình thường của Niamh là mày hơi nhíu, mắt nhìn xuống (Lead: "Chốt mày hơi nhíu"), thay bản mày ngang ở tờ biểu cảm. Nhánh Art sửa trong đợt 2.
