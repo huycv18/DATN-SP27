@@ -73,6 +73,10 @@ export function trongVong(vong, x, z) {
 export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   while (!globalThis.greybox?.ctx?.map || !globalThis.greybox.images?.size) await new Promise((r) => { setTimeout(r, 200); });
   const gx = globalThis.greybox;
+  await gx.images.sau;
+  const bang = await (await fetch('/greybox-web/anh/bang-anh.json')).json();
+  const thieu = Object.keys(bang.images).length - gx.images.size;
+  if (thieu > 0) throw new Error(`${thieu} hình không mở được, thường do máy cạn bộ nhớ. Chạy lại lúc máy rảnh`);
   const { ctx, renderer } = gx;
   const noi = ctx.map.places?.find((p) => p.id === cho);
   const phong = ctx.map.zones?.find((p) => p.id === ma);

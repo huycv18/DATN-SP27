@@ -256,6 +256,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-tranh-tram{width:100%;height:100%;pointer-events:none;z-index:-1}
 .ui-tram .ui-dau{position:absolute;left:58px;right:58px;top:32px;height:64px}
 .ui-tram .ui-dau .ui-phai{gap:12px}
+.ui-tram .ui-dau .ui-phai>.ui-dam{display:flex;align-items:center;align-self:stretch;padding:0 20px;background:var(--ui-panel);border:2px solid var(--ui-vien);border-radius:12px;white-space:nowrap}
 .ui-tram .ui-dau .ten{display:flex;align-items:center;gap:24px;margin-left:-22px;padding:4px 26px;${vien('nen-so', 28, 16)}}
 .ui-loi-luu{position:absolute;left:58px;top:104px;padding:8px 16px;font-weight:600;background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('dai-canh-bao', 20, 6)}}
 .ui-the-muc-tieu{position:absolute;right:58px;top:116px;width:518px;gap:8px;padding:20px 24px;${vien('khung-phu-nho', 28, 6)}}

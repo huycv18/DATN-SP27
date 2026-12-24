@@ -72,12 +72,14 @@ async function main() {
     // Chờ sự kiện load, không dùng img.decode(): ở tab nền decode không bao giờ xong.
     load: async (file) => {
       const src = await noiHinh(file);
-      return new Promise((resolve, reject) => {
+      const tai = () => new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error(file));
         img.src = src ?? '';
       });
+      // Máy cạn bộ nhớ thì có hình mở trượt: chờ một chút rồi thử lại một lần.
+      return tai().catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(tai));
     },
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
