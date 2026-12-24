@@ -839,3 +839,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead: "Triển khai dựng Demo trên Web nhé". GDM hiểu là greybox web đang có, khoác hình Concept Art v2, thêm lối vào cho người mới. Trọn chương 1, chơi một mình, chưa có âm thanh và co-op.
 - Bốn đợt D1 tới D4, đề bài: `ban-giao/greybox-web/demo-web.md`. Mỗi đợt đăng lại cùng link Artifact, link vẫn riêng tư.
+- Lead: "Dùng tạm concept". Demo gắn hình tách từ Concept Art v2, ghi là hình tạm. Chỉ áp cho Demo web. Asset thật của game vẫn vẽ bằng PhotoCraft hoặc VectorCraft.
