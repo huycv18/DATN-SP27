@@ -543,6 +543,10 @@ Bảng phím là một khối dùng chung với Cài đặt, nhóm Điều khi�
 
 Cỡ 18 chỉ dùng cho dòng phụ của màn này (theo mẫu), cao hơn thì tốt, không nhỏ hơn.
 
+**Khung co theo nội dung** (2026-12-25, GDM). Khung trắng ngà cao theo số mục của nhóm: lề dưới dòng cuối bằng lề trên dòng đầu (17), tối đa 152-984, dài hơn thì cuộn. Nhóm ba mục cao 264 (y 152-416). Phần còn lại để lộ tranh nền. Khung navy co theo nội dung của nó, đáy cách dòng cuối của bảng 17, không buộc bằng khung trắng. Mục không có hình thì bảng nằm ngay dưới câu giải thích, cách 40.
+
+**Hình xem trước riêng từng mục.** Gợi ý cho người mới: hai dải 340 x 133 xếp trên dưới, cùng một cảnh, trên "Tắt" không có gì, dưới "Bật" có Thanh chỉ dẫn. Viền vật nhặt đậm: trái "Tắt" vật không viền, phải "Bật" vật có viền trắng, cùng một cảnh. Giảm chuyển động không cần hình. Không dùng lại hình Độ sáng cho mục khác.
+
 **Cuộn.** Danh sách dài hơn khung thì khung giữa cuộn: thanh cuộn rộng 6 ở x 1354-1360, mép còn nội dung thì mờ dần và có ▲ hoặc ▼. Focus đi tới đâu danh sách tự cuộn tới đó, lăn chuột và kéo thanh cũng được. Mức nhanh cuộn cùng danh sách. Không có nội dung thừa thì không hiện thanh. Hai khung bên đứng yên.
 
 | Thao tác | Bàn phím | Tay cầm | Chuột |
