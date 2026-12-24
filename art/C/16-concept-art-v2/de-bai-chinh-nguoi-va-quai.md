@@ -25,7 +25,7 @@ Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "T�
 
 | Luật | Việt | Niamh | Ingrid | Linh |
 |---|---|---|---|---|
-| Đầu so với chiều cao | 1/13 | 1/9 | Khoảng 1/12, chưa tính búi tóc | Khoảng 1/11, tai nghe to so với đầu |
+| Đầu so với chiều cao | 1/13 | 1/9 | Khoảng 1/12, chưa tính búi tóc | 1/11 tới 1/12,5, đo đỉnh tóc tới cằm. Khối đầu tính cả tai nghe hẹp hơn hẳn vai |
 | Khối lớn | Vai và bắp tay, tam giác ngược | Ngực và hông | To béo, lùn: khối tròn liền từ vai xuống hông, rộng nhất ở bụng, bụng hơi phệ | Mảnh, cao 0,85 u, chỉ nhỉnh hơn Niamh một chút. Khối lớn nằm ở khăn vai và vạt áo xòe |
 | Eo | Nhỏ, ở 45% chiều cao | Khoảng 1/3 hông | Không thắt eo, đai nằm dưới bụng | Rất nhỏ, đặt cao để chân dài |
 | Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Đùi đầy, thuôn đều xuống cổ chân nhỏ. Chân ngắn | Thuôn một mạch, không kéo dài quá |
