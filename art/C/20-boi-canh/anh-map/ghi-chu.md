@@ -1,0 +1,1 @@
+Bốn ảnh map minh họa bối cảnh, GDM sinh bằng GPT 2026-12-25 theo lời Lead xin ảnh đặt vào màn hình. Ảnh AI, concept. Bản -co-nguoi ghép Việt và Niamh từ hình đã chốt. Đề bài từng ảnh ở file .txt cùng tên.
