@@ -166,3 +166,13 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Lời người dùng: "cái bộ đẩy khí đằng sau lưng cho to đều đằng sau lưng". Hiểu là hai bình bằng nhau hai bên, mỗi bên một vòi và một luồng khí.
 - Ra `gen/viet-ngoai-v7-1.png`, `gen/niamh-ngoai-v9-1.png`, `do-ngoai-hai-nguoi-chot-9.png`, `so-trong-ngoai-2.png`. Script `ghep_v11.py`, prompt `prompt/p-v11.txt`.
 - Đổi quy ước đồng phục: một vòi đẩy thành hai vòi. Bốn góc (chưa làm) và brief phải theo nếu duyệt.
+
+## ART-82 vòng 3: mặt khối 2D phẳng, mỗi người một gương mặt, 2026-12-25 (chưa duyệt)
+- Ra `nguoi/chinh/mat-khoi-2d-v1.png`, `mat-khoi-2d-thu-than.png`. Gốc `gen/mat-khoi-1b-1.png`, `gen/mat-khoi-2-1.png`. Ba lượt sinh (một lượt bù sửa tóc Niamh về thẳng). Script `ghep_mat_khoi.py`, `ghep_mat_than.py`.
+- Còn: nét mặt mới đậm và phẳng hơn thân đã chốt (rõ nhất ở Niamh). Thử gắn bằng code nên còn mối nối ở cổ áo và đuôi tóc Niamh.
+
+## ART-82 vòng 4: nét mặt theo thân, gắn vào sáu hình, 2026-12-25 (chưa duyệt)
+- Ra `nguoi/chinh/than-mat-moi-<tên>.png` (6), `gen/dau-moi-<tên>.png` (lớp đầu trong suốt, cùng khung hình thân), `sau-nguoi-mat-moi.png`. Mỗi người 1 lượt sinh. Script `mat4_*.py`. Thân ngoài mặt nạ không đổi điểm ảnh (assert trong `mat4_gan.py`).
+- Khung Ingrid là `gen/v6-a.png` (nửa trái), Linh là `gen/linh-v6-1.png`, không phải tờ dáng 1920x1080.
+- Bề dày nét đầu so áo (px trên ảnh soi): lệch dưới 15% ở Việt, Niamh, Maro lộ mặt, Ingrid (15%). Linh đầu dày hơn 25%. Maro cải trang mỏng hơn 26% (phép đo lẫn mảng tối của áo).
+- Bốn góc, biểu cảm, bản ngoài trạm chưa làm.
