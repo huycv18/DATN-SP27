@@ -3775,9 +3775,9 @@
   },
   "PORT-FAB": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-FAB.webp",
+   "file": "tam-concept/E/45/PORT-FAB.webp",
    "pxPerU": 108,
-   "anchorUp": 51,
+   "anchorUp": 69,
    "base": {
     "w": 1.2,
     "d": 1.2
@@ -3785,9 +3785,9 @@
   },
   "PORT-FAB_hot": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-FAB_hot.webp",
+   "file": "tam-concept/E/45/PORT-FAB_hot.webp",
    "pxPerU": 108,
-   "anchorUp": 51,
+   "anchorUp": 69,
    "base": {
     "w": 1.2,
     "d": 1.2
@@ -3796,9 +3796,9 @@
   },
   "PORT-COUNTER": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-COUNTER.webp",
+   "file": "tam-concept/E/45/PORT-COUNTER.webp",
    "pxPerU": 108,
-   "anchorUp": 34,
+   "anchorUp": 46,
    "base": {
     "w": 0.8,
     "d": 0.8
@@ -3806,9 +3806,9 @@
   },
   "PORT-STASH": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-STASH.webp",
+   "file": "tam-concept/E/45/PORT-STASH.webp",
    "pxPerU": 108,
-   "anchorUp": 33,
+   "anchorUp": 49,
    "base": {
     "w": 1,
     "d": 0.8
@@ -3816,7 +3816,7 @@
   },
   "PORT-COOL": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-COOL.webp",
+   "file": "tam-concept/E/45/PORT-COOL.webp",
    "pxPerU": 108,
    "anchorUp": 39,
    "base": {
@@ -3825,9 +3825,9 @@
   },
   "PORT-WASTE": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-WASTE.webp",
+   "file": "tam-concept/E/45/PORT-WASTE.webp",
    "pxPerU": 108,
-   "anchorUp": 38,
+   "anchorUp": 51,
    "base": {
     "w": 0.9,
     "d": 0.9
@@ -3835,9 +3835,9 @@
   },
   "PORT-WASTE_full": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-WASTE_full.webp",
+   "file": "tam-concept/E/45/PORT-WASTE_full.webp",
    "pxPerU": 108,
-   "anchorUp": 38,
+   "anchorUp": 51,
    "base": {
     "w": 0.9,
     "d": 0.9
@@ -3846,9 +3846,9 @@
   },
   "PORT-TA01": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-TA01.webp",
+   "file": "tam-concept/E/45/PORT-TA01.webp",
    "pxPerU": 108,
-   "anchorUp": 38,
+   "anchorUp": 62,
    "base": {
     "w": 2.4,
     "d": 1.2
@@ -3856,9 +3856,9 @@
   },
   "PORT-TA01_doc": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-TA01_doc.webp",
+   "file": "tam-concept/E/45/PORT-TA01_doc.webp",
    "pxPerU": 108,
-   "anchorUp": 71,
+   "anchorUp": 62,
    "base": {
     "w": 1.2,
     "d": 2.4
@@ -3867,9 +3867,9 @@
   },
   "PORT-TA02": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-TA02.webp",
+   "file": "tam-concept/E/45/PORT-TA02.webp",
    "pxPerU": 108,
-   "anchorUp": 34,
+   "anchorUp": 45,
    "base": {
     "w": 2.4,
     "d": 1.2
@@ -3877,9 +3877,9 @@
   },
   "PORT-TA02_doc": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-TA02_doc.webp",
+   "file": "tam-concept/E/45/PORT-TA02_doc.webp",
    "pxPerU": 108,
-   "anchorUp": 71,
+   "anchorUp": 45,
    "base": {
     "w": 1.2,
     "d": 2.4
@@ -3888,20 +3888,31 @@
   },
   "PORT-DOCK_len": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-DOCK_len.webp",
+   "file": "tam-concept/E/45/PORT-DOCK_len.webp",
    "pxPerU": 108,
-   "anchorUp": 7,
+   "anchorUp": 77,
    "base": {
     "w": 3.5,
     "d": 1.85
    },
    "state": "len"
   },
+  "PORT-DOCK_len_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_len_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "len_truoc"
+  },
   "PORT-DOCK_phai": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-DOCK_phai.webp",
+   "file": "tam-concept/E/45/PORT-DOCK_phai.webp",
    "pxPerU": 108,
-   "anchorUp": 107,
+   "anchorUp": 77,
    "base": {
     "w": 1.85,
     "d": 3.5
@@ -3910,9 +3921,9 @@
   },
   "PORT-DOCK_phai_truoc": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-DOCK_phai_truoc.webp",
+   "file": "tam-concept/E/45/PORT-DOCK_phai_truoc.webp",
    "pxPerU": 108,
-   "anchorUp": 133,
+   "anchorUp": 96,
    "base": {
     "w": 1.85,
     "d": 3.5
@@ -3921,14 +3932,25 @@
   },
   "PORT-DOCK_xuong": {
    "type": "sprite",
-   "file": "tam-concept/E/PORT-DOCK_xuong.webp",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong.webp",
    "pxPerU": 108,
-   "anchorUp": 140,
+   "anchorUp": 95,
    "base": {
     "w": 3.5,
     "d": 1.85
    },
    "state": "xuong"
+  },
+  "PORT-DOCK_xuong_truoc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-DOCK_xuong_truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 191,
+   "base": {
+    "w": 3.5,
+    "d": 1.85
+   },
+   "state": "xuong_truoc"
   },
   "PORT-FLOOR": {
    "type": "floor",
@@ -4341,9 +4363,11 @@
   ],
   "PORT-DOCK": [
    "PORT-DOCK_len",
+   "PORT-DOCK_len_truoc",
    "PORT-DOCK_phai",
    "PORT-DOCK_phai_truoc",
-   "PORT-DOCK_xuong"
+   "PORT-DOCK_xuong",
+   "PORT-DOCK_xuong_truoc"
   ],
   "PORT-FLOOR": [
    "PORT-FLOOR"
@@ -4391,6 +4415,9 @@
   ],
   "Container": [
    "SLV-111"
+  ],
+  "BOX-C6": [
+   "SLV-112"
   ],
   "hold:TOL-601": [
    "TOL-601"

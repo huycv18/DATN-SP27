@@ -599,13 +599,13 @@ test('cảng thật: giao đơn hướng dẫn cho Tikko, rồi một phiên th�
 
   assert.equal(game.ngu(ctx).ok, true);
   g.phase = 'evening';
-  Object.assign(g.storage.items, { 'RES-101': 50, 'RES-102': 40 });
-  const menu = [{ key: 'CGO-101', qty: 12 }, { key: 'CGO-102', qty: 10 }];
+  Object.assign(g.storage.items, { 'RES-101': 70, 'RES-102': 60 }); // đủ hàng để phiên không đóng sớm vì hết món
+  const menu = [{ key: 'CGO-101', qty: 16 }, { key: 'CGO-102', qty: 14 }];
   const mo = game.moPhien(ctx, menu);
   assert.equal(mo.ok, true, mo.lyDo);
   const can = Object.fromEntries(menu.flatMap((m) => game.congThuc(ctx, ctx.c1.TradeProduct.find((p) => p.TradeProductID === m.key).RecipeID)
     .inputs.map((i) => [i.itemId, i.qty * m.qty])));
-  assert.deepEqual([g.storage.items['RES-101'] ?? 0, g.storage.items['RES-102'] ?? 0], [50 - can['RES-101'], 40 - can['RES-102']]);
+  assert.deepEqual([g.storage.items['RES-101'] ?? 0, g.storage.items['RES-102'] ?? 0], [70 - can['RES-101'], 60 - can['RES-102']]);
   const { giay } = banHang(w);
   assert.equal(g.where, 'station', 'phiên phải tự đóng');
   assert.ok(giay > 200 && giay <= 301, `phiên dài ${giay} giây`);

@@ -1,9 +1,9 @@
 // Menu trước phiên: bán được gì, trừ gì trong kho. Hàm thuần, không sửa ctx.
 import { SO_TAM } from './so-tam.mjs';
 
-const R = Math.SQRT1_2;
-export const toWorld = (u, v) => ({ x: (u + v) * R, z: (v - u) * R });
-export const toScreen = (x, z) => ({ u: (x - z) * R, v: (x + z) * R });
+// Phòng cảng nằm theo trục map nên trên màn là hình thoi (GDM D-C1-18): u là trục X, lên bên phải, v là trục Z, lên bên trái.
+export const toWorld = (u, v) => ({ x: u, z: v });
+export const toScreen = (x, z) => ({ u: x, v: z });
 
 export const so = (ctx, table, field) => {
   const value = ctx.c1.so[table]?.c1?.[field] ?? ctx.c1.so[table]?.c1_rank1?.[field];

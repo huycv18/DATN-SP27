@@ -334,7 +334,8 @@ function theViec(g, x, y, v) {
   chu(g, v.ghi, x + 16, y + 104, { mau: MAU.chuPhu });
 }
 
-const DAY_THE_DOCK_1 = 268;
+// Thẻ đơn và thẻ dịch vụ nằm ngoài vách, cạnh khung dock, không che lối đi. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
+const CHO_THE = [{ don: [-521, -128], viec: [-770, 16] }, { don: [177, -140], viec: [197, 4] }, { don: [165, 74], viec: [165, 218] }];
 // Ngắt dòng theo từ, đo bằng canvas.
 function ngatDong(g, s, rong, co) {
   g.font = phongCanvas(co);
@@ -370,16 +371,16 @@ export function veChuCang(g, cam, ctx, tauO) {
     chu(g, d.ket ? `▲ ${d.chu}` : d.chu, s.x, s.y + (i === 2 ? -1 : 1) * (0.57 * k + 18), { canh: 'center', mau: d.ket ? NGUY : MAU.chuPhu });
   });
 
-  // Khu máy: chữ bên trái máy, thanh nhiệt sát máy, khay chất thải có thanh riêng.
+  // Khu máy: thanh nhiệt sát máy, chữ nằm ngoài vách gần để không đè lên chỗ làm mát.
   const fab = at(layout.fab);
-  const trai = fab.x - 0.6 * k - 44;
-  if (m.nhiet) thanhDoc(g, trai, fab.y - 80, 112, m.nhiet, null);
-  const xc = trai - 28;
-  chu(g, 'Fabricator', xc, fab.y - 72, { co: 22, dam: 700, canh: 'right' });
-  if (m.nhiet) chu(g, `Nhiệt ${m.nhiet.so}`, xc, fab.y - 72 + CAO_CHU, { canh: 'right', mau: m.nhiet.nguy ? NGUY : m.nhiet.chu ? CANH : MAU.chuPhu });
-  m.may.chu.forEach((s, i) => chu(g, m.may.xau || m.may.canh ? `▲ ${s}` : s, xc, fab.y - 72 + CAO_CHU * (2 + i), { canh: 'right', dam: 700, mau: m.may.xau ? NGUY : m.may.canh ? CANH : MAU.chu }));
+  if (m.nhiet) thanhDoc(g, fab.x - 0.6 * k - 40, fab.y - 84, 112, m.nhiet, null);
+  const xc = fab.x - 1.7 * k;
+  const yc = fab.y + 1.65 * k;
+  chu(g, 'Fabricator', xc, yc, { co: 22, dam: 700, canh: 'right' });
+  if (m.nhiet) chu(g, `Nhiệt ${m.nhiet.so}`, xc, yc + CAO_CHU, { canh: 'right', mau: m.nhiet.nguy ? NGUY : m.nhiet.chu ? CANH : MAU.chuPhu });
+  m.may.chu.forEach((s, i) => chu(g, m.may.xau || m.may.canh ? `▲ ${s}` : s, xc, yc + CAO_CHU * (2 + i), { canh: 'right', dam: 700, mau: m.may.xau ? NGUY : m.may.canh ? CANH : MAU.chu }));
   if (m.may.hang.length) {
-    const y = fab.y - 72 + CAO_CHU * (2 + m.may.chu.length) + 6;
+    const y = yc + CAO_CHU * (2 + m.may.chu.length) + 6;
     let x = xc - 14;
     if (m.may.du) x -= chu(g, `+${m.may.du}`, xc, y, { canh: 'right' }) + 8;
     [...m.may.hang].reverse().forEach((key) => { veMon(g, x, y, 13, key); x -= 36; });
@@ -395,9 +396,9 @@ export function veChuCang(g, cam, ctx, tauO) {
     veMon(g, s.x, s.y, 14, m.may.dang.key);
   }
   const cool = at(layout.cooling);
-  chu(g, 'Làm mát', cool.x, cool.y + 6, { canh: 'center' });
+  chu(g, 'Làm mát', cool.x, cool.y - 0.85 * k, { canh: 'center' });
   const waste = at(layout.waste);
-  if (m.thai) thanhDoc(g, waste.x - 0.45 * k - 44, waste.y - 64, 84, m.thai, 'Chất thải');
+  if (m.thai) thanhDoc(g, waste.x - 0.45 * k - 32, waste.y - 64, 84, m.thai, 'Chất thải');
   else chu(g, 'Chất thải', waste.x, waste.y + 0.32 * k + 18, { canh: 'center' });
   const stash = at(layout.stash);
   chu(g, `Ô cất: ${m.oCat}`, stash.x, stash.y + 0.28 * k + 18, { canh: 'center' });
@@ -414,42 +415,25 @@ export function veChuCang(g, cam, ctx, tauO) {
   chu(g, 'Quầy', dauQuay.x, dauQuay.y - 0.28 * k - 22, { canh: 'center', dam: 700 });
   if (m.quay.every((q) => !q)) chu(g, 'Trống', giua.x + 0.4 * k + 10, giua.y - 0.35 * k, { mau: MAU.chuPhu });
 
-  // Đơn bên trái tàu, dịch vụ bên phải. Dock 2 nằm sát mép phải nên một trên một dưới.
-  let dayDock2 = 0; // đáy thẻ dịch vụ dock 2, thẻ dock 3 nằm dưới nó
   m.tau.forEach((tau, i) => {
-    if (!tau) return;
+    if (!tau?.dangDung) return;
     const s = at(tauO[i]);
-    const cao = 1.1 * k * 0.7071;
-    if (!tau.dangDung) return;
-    const d = tau.dichVu;
-    if (i === 1) {
-      const tren = s.y - 1.2 * k * 0.7071 - cao - 12;
-      if (tau.don) theDon(g, trongMan(s.x - THE_DON / 2, THE_DON), trongCao(tren - 132, 132), tau);
-      if (d) {
-        const yd = trongCao(s.y + 1.2 * k * 0.7071 + 12, caoTheDichVu(d));
-        theDichVu(g, trongMan(s.x - THE_VIEC / 2, THE_VIEC), yd, d);
-        dayDock2 = yd + caoTheDichVu(d) + 12;
-      }
-    } else {
-      const y = trongCao(s.y - 96, 132);
-      if (tau.don) theDon(g, trongMan(s.x - 1.2 * k - 16 - THE_DON, THE_DON), y, tau);
-      // Dock 1: đáy thẻ không chạm thẻ đơn của dock 2 ở ngay dưới.
-      const cd = d ? caoTheDichVu(d) : 0;
-      if (d) theDichVu(g, trongMan(s.x + 1.2 * k + 16, THE_VIEC), trongCao(i === 0 ? Math.min(s.y - 96, DAY_THE_DOCK_1 - cd) : Math.max(s.y - 96, dayDock2), cd), d);
-    }
+    const { don, viec } = CHO_THE[i];
+    if (tau.don) theDon(g, trongMan(s.x + don[0], THE_DON), trongCao(s.y + don[1], 132), tau);
+    if (tau.dichVu) theDichVu(g, trongMan(s.x + viec[0], THE_VIEC), trongCao(s.y + viec[1], caoTheDichVu(tau.dichVu)), tau.dichVu);
   });
 
   // Lời thoại nằm đúng chỗ thẻ đơn vừa giao xong.
   if (m.loi) {
     const s = at(tauO[m.loi.i]);
-    if (m.loi.i === 1) bongBong(g, trongMan(s.x - THE_DON / 2, THE_DON), trongCao(s.y - 1.2 * k * 0.7071 - 1.1 * k * 0.7071 - 144, 132), m.loi);
-    else bongBong(g, trongMan(s.x - 1.2 * k - 16 - THE_DON, THE_DON), trongCao(s.y - 96, 132), m.loi);
+    const [dx, dy] = CHO_THE[m.loi.i].don;
+    bongBong(g, trongMan(s.x + dx, THE_DON), trongCao(s.y + dy, 132), m.loi);
   }
 
   if (m.the) {
     const o = m.the.cho === 'dock' ? at(layout.docks[m.the.i]) : at(layout[m.the.cho]);
-    const x = m.the.cho === 'dock' ? o.x - k - 16 - THE_VIEC : m.the.cho === 'cooling' ? o.x - 0.6 * k - 16 - THE_VIEC : o.x - THE_VIEC / 2;
-    const y = m.the.cho === 'cooling' ? o.y - 78 : m.the.cho === 'waste' ? o.y + 0.32 * k + 16 : o.y - 60;
+    const x = m.the.cho === 'dock' ? o.x - k - 16 - THE_VIEC : m.the.cho === 'cooling' ? o.x - 0.6 * k - 16 - THE_VIEC : o.x + 0.9 * k;
+    const y = m.the.cho === 'cooling' ? o.y - 78 : m.the.cho === 'waste' ? o.y : o.y - 60;
     theViec(g, trongMan(x, THE_VIEC), trongCao(y, 120), m.the);
   }
 

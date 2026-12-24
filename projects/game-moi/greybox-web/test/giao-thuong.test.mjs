@@ -52,10 +52,10 @@ test('menu: dùng hàng tồn trước, trừ nguyên liệu phần thiếu, m�
   gan(price(ctx, 'CGO-151:2'), 40);
 });
 
-test('bố cục: trục máy sang dock chạy ngang màn (+X, -Z)', () => {
+test('bố cục: trục máy sang dock chạy theo +X, phòng thẳng trục map (GDM xoay cảng 2026-12-24)', () => {
   const a = toWorld(-5, 0);
   const b = toWorld(6, 0);
-  assert.ok(b.x > a.x && b.z < a.z);
+  assert.ok(b.x > a.x && b.z === a.z);
   gan(toScreen(b.x, b.z).u, 6);
 });
 

@@ -29,7 +29,7 @@ const ON_OBJECT = new Set(['hand', 'full', 'locked']);
 
 function targetOf(ctx, id) {
   const node = ctx.map?.nodes?.find((n) => n.id === id);
-  if (node) return { x: node.x, z: node.z, h: 1.4 };
+  if (node) return { x: node.x, z: node.z, h: node.kind === 'Container' ? 1.05 : 1.4 };
   const creature = ctx.creatures?.find((c) => c.id === id);
   if (creature) return { x: creature.x, z: creature.z, h: FLY + creatureHeight(creature) + 0.3 };
   const drop = ctx.drops?.find((d) => d.id === id);

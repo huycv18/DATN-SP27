@@ -16,7 +16,7 @@ const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] 
 const icons = {};
 for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
-  'tam-concept/E/khai-bao-E.json', 'tam-concept/nen/khai-bao-nen.json']) {
+  'tam-concept/E/45/khai-bao-E.json', 'tam-concept/nen/khai-bao-nen.json']) {
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {
@@ -41,6 +41,7 @@ if (images['BS-1_p2_attack_trai']) images['BS-1_p2_attack_trai'].state = 'p2_att
 if (images['ENV-20_vach_on']) Object.assign(use, { 'cinder:den': ['ENV-20_vach_off', 'ENV-20_vach_on'], 'cinder:hieu': ['ENV-20_hieu_off', 'ENV-20_hieu_on'] });
 // Hòm trong Cinder dùng hình thùng của nhóm B.
 if (images['SLV-111']) use.Container = ['SLV-111'];
+if (images['SLV-112']) use['BOX-C6'] = ['SLV-112']; // kho gia cố, mở được sau trận boss
 // Dụng cụ trên tay.
 for (const ten of Object.keys(images)) if (/^TOL-\d+$/.test(ten)) use[`hold:${ten}`] = [ten];
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.

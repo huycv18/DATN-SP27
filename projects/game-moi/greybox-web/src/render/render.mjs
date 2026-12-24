@@ -894,7 +894,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const san = findImage(['PORT-FLOOR', 'keel:floor'], { types: ['floor'] });
         const vach = findImage(['PORT-WALL'], { box: true, types: ['block'] });
         drawPort(g, cam, ctx, time, {
-          lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [Math.SQRT1_2, -Math.SQRT1_2])),
+          lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
           // Đặt hình đúng chỗ, trả false khi chưa có hình.
           dat: (c2, key, p, state = null) => {

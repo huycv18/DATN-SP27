@@ -415,13 +415,13 @@ export const KIEU = `${NAP_PHONG}
 .ui-mon.trong{justify-content:center;color:var(--ui-chu-phu);border:2px dashed var(--ui-vien);border-radius:14px}
 
 /* HUD cảng */
-.ui-cang-menu{position:absolute;left:96px;top:150px;padding:14px 20px}
+.ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 20px}
 .ui-cang-menu .mon{display:flex;align-items:center;gap:12px;min-height:56px}
 .ui-cang-menu .mon .ui-icon{width:48px;height:48px}
 .ui-cang-menu .mon small{font-size:var(--ui-co-phu)}
 .ui-cang-menu .mon b{margin-left:auto;font-size:26px}
 .ui-cang-menu .mon.het{opacity:.5}
-.ui-cang-gio{position:absolute;left:768px;width:384px;top:54px;display:flex;justify-content:center;text-align:center}
+.ui-cang-gio{position:absolute;left:96px;top:54px}
 .ui-cang-tally{position:absolute;right:96px;top:54px;text-align:right}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
 .ui-cang-goi{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
