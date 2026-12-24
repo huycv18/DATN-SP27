@@ -297,7 +297,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 |---|---|---|---|---|
 | HCH-01 | Thời gian phiên | Trên giữa | "Còn {m}:{s}" (phiên 300 giây, REFERENCE). Qua giây 225 (tàu ngừng đến, REFERENCE) thêm chữ "Ngừng nhận tàu". 10 giây cuối nhấp nháy tối đa 1 lần mỗi giây | Số, chữ, tiếng đếm |
 | HCH-02 | Tally phiên | Trên phải | Tally kiếm được trong phiên, cộng ngay khi giao hoặc xong dịch vụ | Số bay lên, tiếng |
-| HCH-06 | Đơn trên tàu | Trên mỗi tàu ở dock | Bong bóng: biểu tượng sản phẩm, phẩm cấp (1 đến 3 sao hoặc dấu mẫu chết), thanh kiên nhẫn. Kiên nhẫn bắt đầu khi tàu đặt đơn (LOCKED D-TRADE-05) | Hình sản phẩm, sao, thanh đổi hình ở 2/3 và 1/3 |
+| HCH-06 | Đơn trên tàu | Trên mỗi tàu ở dock | Bong bóng: biểu tượng sản phẩm, phẩm cấp (1 đến 3 sao hoặc dấu mẫu chết), thanh kiên nhẫn. Kiên nhẫn bắt đầu khi tàu đặt đơn (LOCKED D-TRADE-05) | Hình sản phẩm, sao, thanh đổi hình ở 50% và 25% (PROPOSED) |
 | HCH-18 | Yêu cầu dịch vụ | Cạnh bong bóng | Biểu tượng Nạp năng lượng, Vá vỏ hoặc Chẩn đoán. Trước giao dùng chung thanh đơn chính, sau giao có thanh riêng (LOCKED D-TRADE-18). Chỉ một yêu cầu mỗi lúc (LOCKED D-TRADE-17) | Hình riêng từng dịch vụ |
 | HCH-13 | Fabricator | Trên máy | Sản phẩm đang chế, vòng tiến độ, hàng đợi theo thứ tự đơn (một máy, một sản phẩm mỗi lúc, LOCKED D-TRADE-02, D-TRADE-04). Trạng thái dừng ghi rõ lý do | Vòng, chữ lý do |
 | HCH-14 | Thành phẩm chờ lấy | Quầy cạnh máy | Sản phẩm đã xong, kèm phẩm cấp. Số ô chờ TBD (baseline thử 3, REFERENCE) | Hình, sao |

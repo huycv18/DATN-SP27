@@ -860,7 +860,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 ## 2026-12-24: Chốt nhỏ khi dựng Demo web
 
 - Màu Recovery Corridor trên Minimap và World Map đổi `#5AC878` sang `#AAD6FF` cho khớp dải sáng ngoài map. D-EXP-49 chỉ khóa thứ gì được hiện, không khóa màu, nên luật không đổi.
-- Phòng cảng trên bản web sẽ xoay góc xiên như Cinder và ngoài map (D-C1-18), làm sau giao diện mới.
+- Xoay phòng cảng trên bản web sang góc xiên: **chưa chốt, chờ Lead**. GDM ghi nhầm là đã chốt và dẫn sai D-C1-18. Luật đang khóa là G54, P-GDM-04: trục từ máy chế tới dock nằm ngang màn, theo lời Lead 2026-12-20 "Ngang màn như UI-40".
 - Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
 - Phông giao diện: **Montserrat** (Lead chọn ở phiên Tech Lead: "Tải Montserrat"). File và giấy phép OFL ở `greybox-web/phong/`. Thay Be Vietnam Pro mà GDM chốt trước đó cùng ngày, và thay Bahnschrift, Segoe UI.
 
