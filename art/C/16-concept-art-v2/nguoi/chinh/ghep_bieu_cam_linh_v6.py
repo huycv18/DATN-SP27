@@ -60,7 +60,7 @@ def main():
         gx.so_buong(to, "05-A", *[(x + px * k, y + py * k) for px, py in so])
         d.text((x + c.width / 2, y + c.height + 14), ten, font=gx.font(24), fill=tim, anchor="ma")
         x += c.width + ho
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "bieu-cam-linh-v6.png")
 
 

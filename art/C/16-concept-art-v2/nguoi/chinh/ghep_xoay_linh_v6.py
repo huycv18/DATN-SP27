@@ -51,7 +51,7 @@ def main():
             gx.so_buong(to, "05-A", *[(x0 + (px - trai - hop[0]) * k, Y0 + (py - hop[1]) * k) for px, py in so])
         nho = c.getchannel("A").resize((round(c.width * .27), round(CAO * .27)), v2.Image.LANCZOS)
         to.paste(gx.CHU, (x - nho.width // 2, 862), nho)
-    d.text((1890, 1056), "Ảnh AI, concept, chưa duyệt", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
+    d.text((1890, 1056), "Ảnh AI, concept, duyệt 2026-12-24", font=gx.font(16, False), fill=gx.CHU, anchor="ra")
     to.save(HERE / "turnaround-linh-v6.png")
 
 
