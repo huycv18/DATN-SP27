@@ -128,3 +128,4 @@
 | 2026-12-24 | Phiên vẽ không tự mở trang xem thử trong trình duyệt | Hai phiên đã đứng chờ hộp xin quyền. Kiểm bằng tờ ảnh và script, phần xem trong game nhờ Tech Lead chụp |
 | 2026-12-24 | Phông giao diện là Be Vietnam Pro, không dùng Montserrat (GDM chốt) | Có sẵn trong repo, giấy phép OFL, vẽ cho tiếng Việt. File ở `projects/game-moi/tools/prototype/wireframe/assets/` |
 | 2026-12-24 | Lead duyệt hướng giao diện: "Duyệt hướng này" (GDM chuyển) | `C/18-ui/` là chuẩn cho mọi màn. `C/15-style-citizen-sleeper/ui/` là bản cũ, không lấy hình từ đó. Dựng lại trong FigCraft phải khớp hình đang dùng trên web |
+| 2026-12-24 | World Map trong game: tám vùng và The Keel luôn hiện câu tả. Hẻm, ngách, cụm mốc chỉ hiện tên, câu tả hiện khi trỏ chuột hoặc phím chọn tới (GDM chốt) | Bốn tờ concept map giữ nguyên, vẫn đủ câu trong bảng bên cạnh |

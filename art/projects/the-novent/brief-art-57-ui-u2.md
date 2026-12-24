@@ -40,3 +40,5 @@ File mới `../file-craft/FigCraft/ui-concept-v2.figcraft`. **Không ghi đè `u
 3. **Kiểm khớp:** xuất từng component ra PNG, so với file web, lệch thì ghi rõ. Xuất năm màn ra `C/18-ui/figcraft/`.
 
 Lead sẽ sửa tay trong file này, nên tên lớp rõ nghĩa, chữ là chữ sửa được.
+
+**World Map, GDM chốt 2026-12-24:** tám vùng và The Keel luôn hiện câu tả. Hẻm, ngách, cụm mốc chỉ hiện tên, thêm một trạng thái đang trỏ có câu tả.
