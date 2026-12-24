@@ -1,6 +1,57 @@
 {
  "images": {
-  "KH05-hong|sang|000|Đèn sàn và vách": {
+  "KH05-hong|sang|000|Màn lò nhiễu (chớp 5)": {
+   "type": "room",
+   "file": "canh/KH05-hong/b5137bd57a95.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1044.04,
+    574
+   ],
+   "room": "KH05-hong",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 1
+  },
+  "KH05-hong|sang|001|Tàn lửa hộp điện (chớp 4)": {
+   "type": "room",
+   "file": "canh/KH05-hong/e52057148cec.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    847.04,
+    780
+   ],
+   "room": "KH05-hong",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 2
+  },
+  "KH05-hong|sang|002|Dải LED sót (chớp 3)": {
+   "type": "room",
+   "file": "canh/KH05-hong/68c3167f89be.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    637.04,
+    438
+   ],
+   "room": "KH05-hong",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 3
+  },
+  "KH05-hong|sang|003|Đèn sàn và vách": {
    "type": "room",
    "file": "canh/KH05-hong/f6cf98e0371d.webp",
    "pxPerU": 108,
@@ -14,25 +65,25 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 1
+   "mon": 4
   },
-  "KH05-hong|sang|001|Đèn kệ thành phẩm": {
+  "KH05-hong|sang|004|Đèn kệ thành phẩm": {
    "type": "room",
-   "file": "canh/KH05-hong/ef85a0e7246e.webp",
+   "file": "canh/KH05-hong/e82cab662b7a.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    632.04,
+    628.04,
     554
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 2
+   "mon": 5
   },
-  "KH05-hong|sang|002|Đèn máy in vật liệu": {
+  "KH05-hong|sang|005|Đèn máy in vật liệu": {
    "type": "room",
    "file": "canh/KH05-hong/72f53da08b40.webp",
    "pxPerU": 108,
@@ -46,11 +97,11 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 3
+   "mon": 6
   },
-  "KH05-hong|sang|003|Đèn bàn chế tạo": {
+  "KH05-hong|sang|006|Đèn bàn chế tạo": {
    "type": "room",
-   "file": "canh/KH05-hong/13cef4d003d2.webp",
+   "file": "canh/KH05-hong/fa9b7882f461.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -62,9 +113,9 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 4
+   "mon": 7
   },
-  "KH05-hong|sang|004|Đèn lò tinh chế": {
+  "KH05-hong|sang|007|Đèn lò tinh chế": {
    "type": "room",
    "file": "canh/KH05-hong/a43ed98d3357.webp",
    "pxPerU": 108,
@@ -78,9 +129,9 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 5
+   "mon": 8
   },
-  "KH05-hong|sang|005|Đèn phễu": {
+  "KH05-hong|sang|008|Đèn phễu": {
    "type": "room",
    "file": "canh/KH05-hong/2e0472744f6e.webp",
    "pxPerU": 108,
@@ -94,9 +145,9 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 6
+   "mon": 9
   },
-  "KH05-hong|sang|006|Đèn vách nam và tây": {
+  "KH05-hong|sang|009|Đèn vách nam và tây": {
    "type": "room",
    "file": "canh/KH05-hong/6e6a8bb1df68.webp",
    "pxPerU": 108,
@@ -110,9 +161,9 @@
    ],
    "room": "KH05-hong",
    "lop": "sang",
-   "mon": 7
+   "mon": 10
   },
-  "KH05-hong|L1|007|Vách nam và tây [3,9x0,5 cao 0,55]": {
+  "KH05-hong|L1|010|Vách nam và tây [3,9x0,5 cao 0,55]": {
    "type": "room",
    "file": "canh/KH05-hong/0c13d84ba78c.webp",
    "pxPerU": 108,
@@ -126,7 +177,7 @@
    ],
    "room": "KH05-hong",
    "lop": "L1",
-   "mon": 8,
+   "mon": 11,
    "foot": [
     [
      -6.7,
@@ -147,7 +198,7 @@
    ],
    "h": 0.55
   },
-  "KH05-hong|L1|008|Cửa sang Trung tâm [1,6x0,3 cao 1]": {
+  "KH05-hong|L1|011|Cửa sang Trung tâm [1,6x0,3 cao 1]": {
    "type": "room",
    "file": "canh/KH05-hong/a9e1394d6e08.webp",
    "pxPerU": 108,
@@ -161,7 +212,7 @@
    ],
    "room": "KH05-hong",
    "lop": "L1",
-   "mon": 9,
+   "mon": 12,
    "foot": [
     [
      -2.15,
@@ -182,7 +233,7 @@
    ],
    "h": 1
   },
-  "KH05-hong|L1|009|Phễu [0,7x1,4 cao 1,2]": {
+  "KH05-hong|L1|012|Phễu [0,7x1,4 cao 1,2]": {
    "type": "room",
    "file": "canh/KH05-hong/28b73a4c5db7.webp",
    "pxPerU": 108,
@@ -196,7 +247,7 @@
    ],
    "room": "KH05-hong",
    "lop": "L1",
-   "mon": 10,
+   "mon": 13,
    "foot": [
     [
      -4.22,
@@ -217,7 +268,7 @@
    ],
    "h": 1.2
   },
-  "KH05-hong|san|010|Lò tinh chế": {
+  "KH05-hong|san|013|Lò tinh chế": {
    "type": "room",
    "file": "canh/KH05-hong/e7d73b87a587.webp",
    "pxPerU": 108,
@@ -231,11 +282,11 @@
    ],
    "room": "KH05-hong",
    "lop": "san",
-   "mon": 11
+   "mon": 14
   },
-  "KH05-hong|san|011|Bàn chế tạo": {
+  "KH05-hong|san|014|Bàn chế tạo": {
    "type": "room",
-   "file": "canh/KH05-hong/0cf0577f057f.webp",
+   "file": "canh/KH05-hong/d8931bd2b96e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -247,9 +298,9 @@
    ],
    "room": "KH05-hong",
    "lop": "san",
-   "mon": 12
+   "mon": 15
   },
-  "KH05-hong|san|012|Máy in vật liệu": {
+  "KH05-hong|san|015|Máy in vật liệu": {
    "type": "room",
    "file": "canh/KH05-hong/2bfeb7139f64.webp",
    "pxPerU": 108,
@@ -263,11 +314,11 @@
    ],
    "room": "KH05-hong",
    "lop": "san",
-   "mon": 13
+   "mon": 16
   },
-  "KH05-hong|san|013|Kệ thành phẩm": {
+  "KH05-hong|san|016|Kệ thành phẩm": {
    "type": "room",
-   "file": "canh/KH05-hong/5c777d445b55.webp",
+   "file": "canh/KH05-hong/7e8476072dee.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -279,11 +330,11 @@
    ],
    "room": "KH05-hong",
    "lop": "san",
-   "mon": 14
+   "mon": 17
   },
-  "KH05-hong|san|014|KH05 nền": {
+  "KH05-hong|san|017|KH05 nền": {
    "type": "room",
-   "file": "canh/KH05-hong/52ddca02931a.webp",
+   "file": "canh/KH05-hong/d78d94ba7e78.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -295,9 +346,9 @@
    ],
    "room": "KH05-hong",
    "lop": "san",
-   "mon": 15
+   "mon": 18
   },
-  "KH05-hong|ngoai|015|Vỏ, nóc và bờ xác tàu": {
+  "KH05-hong|ngoai|018|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
    "file": "canh/KH05-hong/51f5993d8f0e.webp",
    "pxPerU": 108,
@@ -311,27 +362,30 @@
    ],
    "room": "KH05-hong",
    "lop": "ngoai",
-   "mon": 16
+   "mon": 19
   }
  },
  "use": {
   "tram:KH05-hong": [
-   "KH05-hong|ngoai|015|Vỏ, nóc và bờ xác tàu",
-   "KH05-hong|san|014|KH05 nền",
-   "KH05-hong|san|013|Kệ thành phẩm",
-   "KH05-hong|san|012|Máy in vật liệu",
-   "KH05-hong|san|011|Bàn chế tạo",
-   "KH05-hong|san|010|Lò tinh chế",
-   "KH05-hong|L1|009|Phễu [0,7x1,4 cao 1,2]",
-   "KH05-hong|L1|008|Cửa sang Trung tâm [1,6x0,3 cao 1]",
-   "KH05-hong|L1|007|Vách nam và tây [3,9x0,5 cao 0,55]",
-   "KH05-hong|sang|006|Đèn vách nam và tây",
-   "KH05-hong|sang|005|Đèn phễu",
-   "KH05-hong|sang|004|Đèn lò tinh chế",
-   "KH05-hong|sang|003|Đèn bàn chế tạo",
-   "KH05-hong|sang|002|Đèn máy in vật liệu",
-   "KH05-hong|sang|001|Đèn kệ thành phẩm",
-   "KH05-hong|sang|000|Đèn sàn và vách"
+   "KH05-hong|ngoai|018|Vỏ, nóc và bờ xác tàu",
+   "KH05-hong|san|017|KH05 nền",
+   "KH05-hong|san|016|Kệ thành phẩm",
+   "KH05-hong|san|015|Máy in vật liệu",
+   "KH05-hong|san|014|Bàn chế tạo",
+   "KH05-hong|san|013|Lò tinh chế",
+   "KH05-hong|L1|012|Phễu [0,7x1,4 cao 1,2]",
+   "KH05-hong|L1|011|Cửa sang Trung tâm [1,6x0,3 cao 1]",
+   "KH05-hong|L1|010|Vách nam và tây [3,9x0,5 cao 0,55]",
+   "KH05-hong|sang|009|Đèn vách nam và tây",
+   "KH05-hong|sang|008|Đèn phễu",
+   "KH05-hong|sang|007|Đèn lò tinh chế",
+   "KH05-hong|sang|006|Đèn bàn chế tạo",
+   "KH05-hong|sang|005|Đèn máy in vật liệu",
+   "KH05-hong|sang|004|Đèn kệ thành phẩm",
+   "KH05-hong|sang|003|Đèn sàn và vách",
+   "KH05-hong|sang|002|Dải LED sót (chớp 3)",
+   "KH05-hong|sang|001|Tàn lửa hộp điện (chớp 4)",
+   "KH05-hong|sang|000|Màn lò nhiễu (chớp 5)"
   ]
  }
 }
