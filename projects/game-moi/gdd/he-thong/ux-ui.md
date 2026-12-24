@@ -50,8 +50,8 @@ Nhóm: M menu và nhập cuộc, T trạm, O ngoài không gian, C cảng, S h�
 
 | ID | Màn | Nhóm | Vào từ | Ra tới | Nhãn |
 |---|---|---|---|---|---|
-| UI-01 | Menu chính | M | Mở game | UI-02, UI-04, UI-51, UI-54, thoát game | MVP |
-| UI-02 | Tạo thế giới | M | UI-01 | UI-05 | MVP |
+| UI-01 | Menu chính | M | Mở game | UI-02, UI-04, UI-51, UI-55, thoát game | MVP |
+| UI-02 | Tạo thế giới | M | UI-01 | UI-05, UI-54 | MVP |
 | UI-04 | Tham gia thế giới | M | UI-01 | UI-05 | MVP |
 | UI-05 | Cảnh tỉnh dậy | M | UI-02, UI-04 | UI-10 | MVP |
 | UI-10 | Trạm Station Ember | T | UI-05, UI-36, UI-43, UI-44 | UI-11 đến UI-19, UI-38 | MVP |
@@ -83,7 +83,8 @@ Nhóm: M menu và nhập cuộc, T trạm, O ngoài không gian, C cảng, S h�
 | UI-51 | Cài đặt | S | UI-01, UI-50 | Màn trước, UI-52 | MVP |
 | UI-52 | Đổi phím | S | UI-51 | UI-51 | MVP |
 | UI-53 | Hộp thoại truyện | S | Mốc truyện, người sống sót, thương nhân | Màn trước | MVP |
-| UI-54 | Hộp xác nhận | S | UI-01, UI-14, UI-50 | Màn đã mở nó, UI-01, UI-40 | MVP |
+| UI-54 | Hộp xác nhận | S | UI-02, UI-14, UI-50 | Màn đã mở nó, UI-01, UI-05, UI-40 | MVP |
+| UI-55 | Cách chơi | M | UI-01 | UI-01 | MVP |
 
 ### 2.3 Luồng chính
 
@@ -125,8 +126,8 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 
 | ID | Ba câu | Hành động chính |
 |---|---|---|
-| UI-01 | Ở: màn mở đầu. Làm: chơi tiếp, chọn hay xóa thế giới, tạo mới, tham gia bạn, cài đặt. Về: thoát game. | Chơi tiếp thế giới gần nhất |
-| UI-02 | Ở: tạo thế giới mới. Làm: đặt tên, chọn số người tỉnh dậy (MVP 1 hoặc 2, ô 3 và 4 khóa). Về: Esc về menu chính, chưa tạo gì. | Tạo |
+| UI-01 | Ở: màn mở đầu. Làm: chơi tiếp, thế giới mới, xem cách chơi, cài đặt, tham gia bạn (khi có co-op). Về: thoát game. | Chơi tiếp thế giới gần nhất |
+| UI-02 | Ở: tạo thế giới mới. Làm: chọn Việt hoặc Niamh, khi co-op chạy thì thêm đặt tên và số người (MVP 1 hoặc 2, ô 3 và 4 khóa). Về: Esc về menu chính, chưa tạo gì. | Bắt đầu |
 | UI-04 | Ở: tìm thế giới của bạn. Làm: chọn bạn hoặc nhập mã. Về: Esc về menu chính. | Vào |
 | UI-05 | Ở: cảnh tỉnh dậy hoặc cảnh người mới đến. Làm: xem, bấm một lần là bỏ qua cả cảnh. Về: tự sang trạm. | Bỏ qua |
 | UI-10 | Ở: Station Ember, cụm module một tầng quanh trung tâm kết nối. Làm: đi tới phòng theo mục tiêu, xem Kho, công thức, bản đồ và Sổ tay từ xa (LOCKED D-ST-08). Về: cửa khí để ra ngoài. | Đi tới mục tiêu hiện tại |
@@ -155,17 +156,18 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-46 | Ở: UI nhỏ cạnh thiết bị hoặc tàu. Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ. Về: xong hoặc rời ra. | Làm thao tác |
 | UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Về: Tiếp tục. | Tiếp tục |
 | UI-50 | Ở: menu. Làm: tiếp tục, mời bạn, Sổ tay, cài đặt, về menu chính. Về: Esc. | Tiếp tục |
-| UI-51 | Ở: cài đặt. Làm: chỉnh hình, âm, điều khiển, trợ năng, gợi ý, cỡ giao diện và giảm chuyển động (hai mục sau PROPOSED). Về: Esc. | Chỉnh một mục |
+| UI-51 | Ở: cài đặt. Làm: chỉnh bốn nhóm Hiển thị, Điều khiển, Trò chơi, Trợ năng, bản Unity thêm Âm thanh và đổi phím. Về: Esc. | Chỉnh một mục |
 | UI-52 | Ở: đổi phím. Làm: chọn hành động, bấm phím mới. Về: Esc. | Gán phím |
 | UI-53 | Ở: thoại truyện. Làm: đọc, bấm một lần bỏ qua cả cảnh. Trong phiên bán chỉ là bong bóng. Về: màn trước. | Tiếp |
 | UI-54 | Ở: hộp xác nhận. Làm: đọc hệ quả bằng số, chọn. Về: Esc là Quay lại. | Quay lại |
+| UI-55 | Ở: cách chơi. Làm: xem bảng phím. Về: Esc. | Quay lại |
 
 ### 2.5 Năm trạng thái của từng màn
 
 | ID | Trống | Đang tải | Bình thường | Lỗi | Đầy hoặc khóa |
 |---|---|---|---|---|---|
-| UI-01 | Chưa có thế giới: chỉ hiện nút tạo và tham gia | Vòng quay khi đọc bản lưu | Danh sách thế giới, ngày và chương của lần lưu | "Không đọc được bản lưu" | Ẩn nút chơi tiếp khi chưa có bản lưu |
-| UI-02 | Ô tên rỗng | Đang dựng phòng | Tên và số người | "Tên đã dùng" | Ô 3 và 4 ghi "Sắp có" |
+| UI-01 | Chưa có bản lưu: thẻ "Bắt đầu" | Vòng quay khi đọc bản lưu | Thẻ "Chơi tiếp" ghi ngày, buổi, chương | "Không đọc được bản lưu", focus ở Thế giới mới | Chuyến đang dở: dòng cảnh báo trên thẻ |
+| UI-02 | Không có | Đang dựng thế giới | Hai thẻ nhân vật | Tạo thất bại: thử lại | Đang có bản lưu thì hỏi ghi đè |
 | UI-04 | "Chưa có bạn nào đang chơi" | Vòng quay khi nối | Danh sách bạn | "Mã sai hoặc hết hạn" | "Phòng đầy" |
 | UI-05 | Không có | Tải cảnh | Cảnh đang chạy | Lỗi tải thì vào thẳng trạm | Không có |
 | UI-10 | Ngày đầu chỉ Buồng ngủ đông, Cửa khí, Kho dùng được | Tải trạm | Phòng hỏng tối, phòng hoạt động sáng, mục tiêu trên phải | "Mất kết nối chủ phòng" | Phòng chưa mở hiện "Chưa mở ở chương này" |
@@ -198,6 +200,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-52 | Ô chưa gán "Chưa gán" | Không | Bảng phím | Phím trùng thì hỏi hoán đổi | Phím cố định ghi "Cố định" |
 | UI-53 | Không | Không | Thoại | Không | Không |
 | UI-54 | Không | "Đang lưu" | Hệ quả và hai nút | Không | Không |
+| UI-55 | Không | Không | Bảng phím | Không | Không |
 
 ### 2.6 HUD ngoài không gian (UI-30)
 
@@ -843,6 +846,51 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.vol_sfx | Hiệu ứng | 14 | UI-51 |
 | set.vol_alert | Cảnh báo | 14 | UI-51 |
 | set.captions | Chú thích âm | 20 | UI-51 |
+| lbl.save_summary | Ngày {n}, buổi {buổi}. Chương {c} | 34 | UI-01 |
+| lbl.trip_open | Chuyến dở sẽ mất đồ và mất pha {buổi} | 44 | UI-01 |
+| btn.start | Bắt đầu | 10 | UI-01 |
+| lbl.intro | Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa. | 44 | UI-01 |
+| lbl.save_overwrite | Tạo thế giới mới sẽ ghi đè bản này | 40 | UI-01 |
+| btn.howto | Cách chơi | 12 | UI-01 |
+| lbl.demo_tag | Demo chương 1 | 16 | UI-01 |
+| lbl.same_stats | Hai người bay và làm việc như nhau. | 40 | UI-02 |
+| title.howto | Cách chơi | 12 | UI-55 |
+| lbl.need_kbm | Cần bàn phím và chuột. | 28 | UI-55 |
+| hint.select | Chọn | 8 | UI-01 |
+| hint.enter | Vào | 8 | UI-01 |
+| hint.tab_group | Đổi mục | 10 | UI-51 |
+| hint.adjust | Chỉnh | 8 | UI-51 |
+| hint.default | Về mặc định | 14 | UI-51 |
+| set.group_display | Hiển thị | 12 | UI-51 |
+| set.group_controls | Điều khiển | 12 | UI-51 |
+| set.group_game | Trò chơi | 12 | UI-51 |
+| set.group_access | Trợ năng | 12 | UI-51 |
+| set.group_audio | Âm thanh | 12 | UI-51 |
+| set.sub_screen | Màn hình | 12 | UI-51 |
+| set.sub_ui | Giao diện | 12 | UI-51 |
+| set.fullscreen | Toàn màn hình | 16 | UI-51 |
+| set.brightness | Độ sáng | 12 | UI-51 |
+| set.show_fps | Hiện số khung hình | 20 | UI-51 |
+| set.on | Bật | 6 | UI-51 |
+| set.off | Tắt | 6 | UI-51 |
+| set.default_value | Mặc định: {v} | 24 | UI-51 |
+| set.desc.fullscreen | Phủ game kín màn hình. Tắt để chơi trong cửa sổ. | 120 | UI-51 |
+| set.desc.brightness | Kéo tới khi vừa đủ nhìn thấy tảng đá ở góc tối. Khu Xa rất tối nên hãy chỉnh ở đây trước. | 120 | UI-51 |
+| set.desc.ui_scale | Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên. | 120 | UI-51 |
+| set.desc.show_fps | Hiện số khung hình mỗi giây ở góc trên phải. | 120 | UI-51 |
+| set.desc.keys | Các phím đang dùng. Bản này chưa đổi phím được. | 120 | UI-51 |
+| set.desc.hints | Hiện một dòng chỉ cách làm khi gặp việc mới. Nhắc phím ở chỗ bấm thì luôn hiện. | 120 | UI-51 |
+| set.desc.reduce_motion | Bớt rung và chuyển động trôi trên màn. Nên bật nếu bạn dễ chóng mặt. | 120 | UI-51 |
+| set.desc.vol_master | Chỉnh mọi âm trong game. | 120 | UI-51 |
+| set.desc.vol_music | Chỉ chỉnh nhạc nền. | 120 | UI-51 |
+| set.desc.vol_sfx | Tiếng dụng cụ, va chạm và sinh vật. | 120 | UI-51 |
+| set.desc.vol_alert | Bíp Oxy thấp và các tiếng báo nguy. | 120 | UI-51 |
+| set.desc.captions | Hiện chữ cho âm quan trọng, kèm hướng phát ra. | 120 | UI-51 |
+| set.desc.remap | Gán lại phím và nút tay cầm. | 120 | UI-51 |
+| set.desc.rumble | Tay cầm rung khi va chạm và báo nguy. | 120 | UI-51 |
+| set.desc.reduce_flash | Bỏ chớp sáng và rung khung hình. | 120 | UI-51 |
+| set.desc.aim_assist | Tia dụng cụ tự hút nhẹ vào mục tiêu gần. | 120 | UI-51 |
+| set.desc.hold_toggle | Bấm một lần thay cho giữ nút. Bấm lần nữa để dừng. | 120 | UI-51 |
 | cap.oxy_low | Bíp: Oxy thấp | 20 | HUD-21 |
 | cap.dock | Tàu vào dock {n} | 24 | UI-40 |
 | cap.big_attack | Sắp có đòn lớn | 24 | UI-30 |
@@ -985,7 +1033,7 @@ Hai trạng thái phụ: Thoát là vòng vỡ thành bốn mảnh kèm chữ "T
 
 | Màn | Luật |
 |---|---|
-| UI-01 | Xóa thế giới là nút chữ nhỏ dưới Chơi tiếp, qua UI-54 |
+| UI-01 | Một bản lưu. "Thế giới mới" khi đã có bản lưu thì hỏi ghi đè qua UI-54 ở UI-02. Bố cục ở `ui-concept/ux-tung-man.md` U2.16 |
 | UI-11 | Bấm món ở kho là đeo vào ô trống đầu tiên, hoặc bấm ô rồi bấm món để thay. Một mình thì Sẵn sàng là đi luôn, co-op theo D-UX-01 và HTR-05 |
 | UI-13 | Chế phần thiếu mở UI-54 liệt kê cả chuỗi. Chế xong ngay, không hàng đợi |
 | UI-46 | Đi ra xa thì thẻ đóng. Dịch vụ trả phí có Nhận (E) và Từ chối (R) kèm tiền. Chẩn đoán là lưới module, chọn bằng chuột hoặc mũi tên rồi Enter |
@@ -1169,6 +1217,7 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-20 | Lead chốt hướng hàng quầy tới cửa neo là đường chéo (+X, -Z), ngang màn 1515 px: câu hỏi 11 đã chốt, luật 5 và 7 giờ giao thương chỉ giữ phương án đường chéo, bỏ phép tính phương án một trục | Lead 2026-12-20, `log-gdm-tu-quyet.md` dòng 124 | gd-ux |
 | 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): Sơ cứu thay Chia Oxy làm cách cứu người Ngạt. UI-34 chờ đồng đội sơ cứu và đồng hồ vẫn chạy (bỏ "đồng hồ dừng"), khung mẫu bỏ "cần 30 để thoát ngạt", HUD-07 và HUD-14 thêm Sơ cứu, mốc 60 Oxy của người cứu, bảng phím thêm hàng Sơ cứu (F giữ 3 giây, Y), Chia Oxy V chỉ cho đồng đội còn tỉnh, T34 đổi thành Sơ cứu bạn từ 60 Oxy theo `Tutorials.tsv`, game feel Được sơ cứu, strings thêm prompt.first_aid, prompt.first_aid_low, toast.aided, đổi lbl.being_shared thành lbl.being_aided, tut.t34 dùng {first_aid} | Lead chốt 2026-12-20, brief `briefs/dot12-so-cuu.md` | gd-ux |
 | 2026-12-23 | GD-083: bảng 2.12 thêm K25 đến K27, bảng 2.13 thêm 3 key chú thích âm (303 thành 306), T29 bỏ giả định đã được `map.md` chốt, xuất lại `strings.tsv` (bản cũ còn chuỗi Chia Oxy của luật cứu người trước đợt 12). Không đổi luật, số | GD-083 | gd-ux |
+| 2026-12-25 | GD-115: Home và Cài đặt theo mẫu Lead duyệt, thêm UI-55 Cách chơi, chọn nhân vật chuyển sang UI-02, chữ mới cho UI-01, UI-02, UI-51, UI-55. Thay nút "Xóa thế giới" trên menu bằng một bản lưu ghi đè | GD-115 | gd-ux |
 | 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. HUD: bỏ vạch đủ về, thời gian còn ước tính, thanh boss, ghim món, hàng ghim, Sơ cứu (thay bằng Chia Oxy), thêm Minimap, phản hồi đang bắt, cảnh báo Oxy theo ngưỡng. Cargo lưới kg thay tải Khối. Đai 3 đến 5 ô thành Toolbelt 4 ô. UI-14 thành Chuẩn bị phiên bán (bỏ bảng tàu, danh mục bán, đơn đặt trước, bơm khí, thùng). Thêm UI-37, UI-38, UI-46. FTUE bỏ T18, T25, T34, T37, thêm T38 đến T59. Bỏ Sơ cứu đợt 12 | GD-SRC-01, D-EXP-05, 06, 07, 30, 41A, 49, D-TRADE-09 đến 19, D-C1-02, 04, 07, D-MAP-01 | gd-ux |
 | 2026-12-23 | GD-099: 5 điểm UX V2 (không mũi tên mép màn, không bảng phase boss, D-UX-01 Ready ở Cửa khí và HTR-05, màn mới UI-39 tổng kết cả nhóm, luật màu người chơi và UI). Thêm 10 mục rõ hơn từ UX V2, nhãn PROPOSED | Lead duyệt 2026-12-23, `qa/GD-099-doi-chieu-ux-v2.md` |
 | 2026-12-23 | GD-100: thêm mục 2.14 bố cục màn (PROPOSED) cho HUD-20, đợt A, B, C. 2.8: không dùng ảnh làm mẫu. Thêm key hud.capture.kg | Lead 2026-12-23, `briefs/dot20-ui-greybox-web.md` |
