@@ -79,3 +79,15 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 
 - Người dùng chốt tóc `gen/niamh-v10-1.png` (qua phiên điều hành). Khung đường cong: `khung_toc_nguoc.py`. Tờ so: `ghep_so_toc.py`.
 - Bốn góc lấy từ `gen/niamh-xoay3-1.png`, biểu cảm từ `gen/niamh-mat4a-1.png` và `niamh-mat4b-1.png`, mỗi ảnh 1 lượt sinh. Chỉnh chất tóc bằng code đã thử, ra mảng lốm đốm nên bỏ.
+
+## ART-54 chặng 1: đồ ngoài trạm bản mới, 2026-12-24 (chưa duyệt)
+- Hình: `gen/viet-ngoai-v1.png`, `gen/niamh-ngoai-v1.png`, mỗi người 1 lượt sinh. Tờ so: `do-ngoai-hai-nguoi.png` (script `ghep_ngoai.py`).
+- Prompt: `prompt/p-ngoai-viet.txt`, `prompt/p-ngoai-niamh.txt`. Ref: hình người đã chốt và tờ bốn góc cũ.
+- Tỉ lệ 1,00 / 0,94 u là ước theo trục thân vì dáng bay.
+- Còn chưa đạt hẳn: Việt nghiêng người ít và hơi ngẩng mặt. Dây của Niamh buông tự do. Đồ của Niamh ôm người hơn tờ cũ.
+
+## ART-54 sửa v2 và bốn góc, 2026-12-24 (chưa duyệt)
+- Hình sửa: `gen/viet-ngoai-v2.png`, `gen/niamh-ngoai-v2.png` (1 lượt mỗi người), tờ `do-ngoai-hai-nguoi-v2.png`.
+- Bốn góc: `turnaround-viet-ngoai-v1.png`, `turnaround-niamh-ngoai-v1.png` (2 lượt mỗi người, nguồn `gen/*-ngoai-xoay2-1.png`, script `ghep_bon_ngoai.py`, máy thiếu nhớ thì đặt OPENBLAS_NUM_THREADS=1). Hồng của Niamh kéo lại bằng code về #D6309B.
+- Quy ước bốn góc: đèn tròn bên phải người, ăng-ten bên trái, túi đùi hông phải.
+- Còn lệch: góc trước của Việt đầu vẫn hơi quay 3/4. Hai hình dáng v2 có đèn và ăng-ten cùng một bên, khác bốn góc.
