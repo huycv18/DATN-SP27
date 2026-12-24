@@ -35,7 +35,7 @@ DANG = [
   "Vây phải": [[(790, 655), (1140, 540), (1140, 570), (1000, 720), (860, 810), (745, 860), (745, 800), (770, 720)]],
   "Đuôi": [[(590, 470), (700, 390), (800, 250), (1020, 100), (1045, 85), (1058, 110), (900, 250), (760, 480), (718, 570), (700, 590), (640, 560)]],
   "Mũi đuôi": [[(1040, 95), (1030, 60), (1070, 25), (1100, 10), (1225, -5), (1160, 90), (1140, 105), (1060, 108), (1048, 104)]]}),
- dict(ten="Cảnh giác", file="canh-giac", k=112 / 1218 * 1.85, truoc=("Vây phải",), bu=[[(318, 366), (392, 356), (268, 414), (268, 402)]], bp={
+ dict(ten="Cảnh giác", file="canh-giac", k=112 / 1218 * 1.85, truoc=("Vây phải",), bu=[[(300, 373.5), (330, 369), (388, 360), (275, 408), (262, 410)]], bp={
   "Mắt": [[(80, 452), (93, 432), (110, 434), (97, 454)], [(113, 457), (128, 436), (147, 441), (132, 460)], [(146, 467), (164, 447), (182, 454), (163, 472)]],
   "Dấu mũi tên": (4, [(137, 374), (168, 370), (192, 389)], [(129, 389), (160, 385), (181, 404)], [(120, 406), (149, 401), (170, 418)]),
   "Vạch trắng": [[(41, 233), (52, 280), (84, 330), (214, 313), (271, 378), (330, 369), (275, 408), (248, 412), (192, 342), (70, 367), (45, 315), (35, 270)]],
@@ -68,7 +68,7 @@ DANG = [
   "Vây phải": [[(450, 270), (560, 455), (560, 470), (540, 460), (470, 405), (420, 395), (425, 345), (440, 310)]],
   "Đuôi": [[(390, 95), (500, 20), (600, -5), (670, 40), (672, 50), (665, 70), (640, 70), (600, 50), (540, 70), (470, 140), (432, 205), (410, 195), (390, 150)]],
   "Mũi đuôi": [[(672, 48), (700, -5), (712, 10), (722, 45), (720, 90), (640, 245), (640, 150), (665, 160), (670, 110), (660, 78)]]}),
- dict(ten="Bị bắt", file="bi-bat-b3", noi=1, k=.165, trang=135, truoc=("Vây trái", "Vây phải"), bu=[[(295, 367), (350, 349), (340, 383), (290, 400)], [(60, 350), (22, 326), (8, 347), (46, 370)]], bp={
+ dict(ten="Bị bắt", file="bi-bat-b3", noi=1, k=.165, trang=135, truoc=("Vây trái", "Vây phải"), bu=[[(290, 369), (309, 363), (352, 349), (302, 395), (280, 403)], [(60, 344), (51, 339), (16, 321), (38, 357), (50, 367)]], bp={
   "Mắt": [[(78, 459), (90, 437), (107, 440), (95, 462)], [(113, 460), (128, 438), (144, 442), (128, 462)], [(152, 468), (167, 446), (184, 450), (170, 471)]],
   "Dấu mũi tên": (3, [(153, 385), (182, 378), (204, 392)], [(145, 401), (175, 393), (196, 408)], [(136, 417), (167, 409), (188, 423)]),
   "Vạch trắng": [[(36, 357), (49, 336), (94, 363), (220, 306), (286, 370), (309, 363), (302, 395), (274, 406), (206, 342), (86, 396)]],
@@ -106,7 +106,7 @@ def sua_nguon(im, file):
         mau = np.zeros(q.shape[:2] + (3,)) + (114, 168, 226)
         for u, v, c in ((.0, .22, (178, 178, 226)), (.66, 1, (88, 108, 178))): m = ve(dai(u, v), 0); mau = mau * (1 - m) + np.array(c) * m
         mau = nd.gaussian_filter(mau, (.6, .6, 0)) + hat; ruot = ve(np.vstack([tren + (duoi - tren) * b, (duoi - (duoi - tren) * b)[::-1]]), 0); mau = mau * ruot + np.array((22, 30, 92)) * (1 - ruot)
-        yy, xx = np.mgrid[o[1]:o[3], o[0]:o[2]]; w = (np.clip((190 - xx - .45 * (yy - 60)) / 10, 0, 1) * np.clip((277 - .72 * (xx - 78) - yy) / 2, 0, 1) * (yy > 45))[..., None]      # nhạt dần vào phần đuôi gốc
+        yy, xx = np.mgrid[o[1]:o[3], o[0]:o[2]]; w = (np.clip((190 - xx - .45 * (yy - 60)) / 10, 0, 1) * np.clip((273 - .72 * (xx - 78) - yy) / 2, 0, 1) * (yy > 45))[..., None]      # nhạt dần vào phần đuôi gốc
         q[..., :3] = q[..., :3] * (1 - w) + mau * w
     return Image.fromarray(a.clip(0, 255).round().astype("uint8"))
 
@@ -115,11 +115,11 @@ def dung(d):
     """Một dáng: (hình gốc đã đưa về tỉ lệ chung, hình đã chữa, cây lớp)."""
     goc = Image.open(NGUON / f"skitter-ray-{d['file']}.png").convert("RGBA"); s = d["k"] * X; co = lambda im: im.convert("RGBa").resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).convert("RGBA") if abs(s - 1) > .01 else im
     le = lambda im: (lambda o: (o.paste(im, (6, 6)), o)[1])(Image.new("RGBA", (im.width + 12, im.height + 12))); sua = le(co(sua_nguon(goc, d["file"]))); bp = d["bp"]; dai = lambda ds: [[(x * s + 6, y * s + 6) for x, y in q] for q in ds]
-    r, *mt = bp["Dấu mũi tên"]; mui = [q for m in mt for q in gay(m, r)]; thu = ["Mắt", "Dấu mũi tên", *[t for t in d.get("truoc", ())], "Vạch trắng", "Đầu", "Thân", *[t for t in ("Vây trái", "Vây phải") if t not in d.get("truoc", ())], "Râu trái", "Râu phải", "Mũi đuôi", "Đuôi"]
+    r, *mt = bp["Dấu mũi tên"]; mui = [q for m in mt for q in gay(m, r)]; thu = [*d.get("truoc", ()), "Mắt", "Dấu mũi tên", "Vạch trắng", "Thân", *[t for t in ("Vây trái", "Vây phải") if t not in d.get("truoc", ())], "Râu trái", "Râu phải", "Đuôi"]      # con vật thân mềm nên chỉ sáu bộ phận: đầu liền thân, mũi liền đuôi
     g = Image.new("1", sua.size); [ImageDraw.Draw(g).polygon([tuple(p) for p in q], fill=1) for q in dai(d.get("tim", []))]; g = np.asarray(g)      # đầu vạch nằm trong bóng nên ngả tím, lấy theo đường khoanh
     trang = lambda c: (c.min(2) > d.get("trang", 185)) & (np.ptp(c, 2) < 34) | g
-    tuy = {"Mắt": dict(noi=2, chon=lambda c: (c @ (.299, .587, .114) < 100) | trang(c), mang=lambda c: c.min(2) > 150, di_lai=.8), "Dấu mũi tên": dict(chon=trang, di_lai=.9), "Vạch trắng": dict(chon=trang, noi=d.get("noi", 3), di_lai=.9, cham=.4, **(dict(bu=dai(d["bu"])) if "bu" in d else {}))}
-    tho = [(t, dai(mui if t == "Dấu mũi tên" else bp[t]) if t != "Thân" else None, tuy.get(t, {})) for t in thu]
+    r = dict(sau=.35); tuy = {"Râu trái": r, "Râu phải": r, "Mắt": dict(trong="Thân", noi=2, chon=lambda c: (c @ (.299, .587, .114) < 100) | trang(c), mang=lambda c: c.min(2) > 150, di_lai=.8), "Dấu mũi tên": dict(trong="Thân", chon=trang, di_lai=.9), "Vạch trắng": dict(trong="Thân", chon=trang, noi=d.get("noi", 3), di_lai=.9, cham=.4, **(dict(bu=dai(d["bu"])) if "bu" in d else {}))}
+    tho = [(t, dai(mui if t == "Dấu mũi tên" else bp["Đuôi"] + bp["Mũi đuôi"] if t == "Đuôi" else bp[t]) if t != "Thân" else None, tuy.get(t, {})) for t in thu]
     return le(co(goc)), sua, F.tach(sua, tho)
 
 
@@ -144,42 +144,39 @@ def file():
         x, y, w, h = cho[d["file"]]; goc, sua, con = dung(d); assert goc.size == (w, h); goc_.paste(goc, (x, y)); sua_.paste(sua, (x, y)); A = np.asarray(sua.getchannel("A")) > 128; yy, xx = np.nonzero(A); cx, cy = x + int(xx.mean()), y + int(yy.mean())
         o = Image.new("RGBA", (29, 29)); q = ImageDraw.Draw(o); q.line((0, 14, 28, 14), "#FF8A00", 3); q.line((14, 0, 14, 28), "#FF8A00", 3); e = Image.new("RGBA", (200, 34)); ImageDraw.Draw(e).text((0, 0), d["ten"], "#F2EEFF", chu(24, 700))
         neo += [{"ten": f"Điểm neo {d['ten']}", "anh": o, "x": cx - 14, "y": cy - 14}, {"ten": f"Tên dáng {d['ten']}", "anh": e, "x": x, "y": y - 32}]
-        dat = lambda v: {**v, "con": [dat(q) for q in v["con"]]} if "con" in v else {**v, "x": x, "y": y}
+        dat = lambda v: {**v, "con": [dat(q) for q in v["con"]], **({"noi": f"{d['ten']}/{v['noi']}"} if "noi" in v else {})} if "con" in v else {**v, "x": x, "y": y}
         r = 1.2 * X; q = Image.new("L", (w + 20, h + 20)); q.paste(sua.getchannel("A"), (10, 10)); al = np.clip(r + .5 - nd.distance_transform_edt(np.asarray(q) < 128), 0, 1); vien = {"ten": "Hiệu ứng", "hien": False, "con": [{"ten": "Viền sáng trong game", "anh": F.lop(np.array(VIEN), al), "x": x - 10, "y": y - 10}]}
         cay.append({"ten": d["ten"], "con": [*[dat(v) for v in con], vien, dat({"ten": "Hình gốc", "anh": goc, "khoa": True, "hien": False})]}); print("  tách xong", d["ten"])
     return co, [{"ten": "Ghi chú", "hien": False, "con": [{"ten": "Mã, cỡ, màu", "anh": ghi}, *neo]}, *cay], goc_, sua_, cho
 
 
 def lo_thung(cay, co, cho):
-    """Dời từng bộ phận 12 px theo tám hướng, đếm điểm trong suốt bị thủng giữa hình."""
-    xau = []
+    """Dời từng bộ phận (kèm phần khuất của nó) 12 px theo tám hướng, đếm điểm trong suốt bị thủng giữa hình."""
+    goc0 = lambda v: {**v, "con": [goc0(q) for q in v["con"]]} if "con" in v else {**v, "x": 0, "y": 0}; xau = []
     for d, nhom in zip(DANG, cay[1:]):
-        x, y, w, h = cho[d["file"]]; bp = [c for c in nhom["con"] if c["ten"] not in ("Hiệu ứng", "Hình gốc")]; rieng = [F.ghep([{**c, "con": [{**v, "x": 0, "y": 0} for v in c["con"]]}], (w, h)) for c in bp]
-        def gop(k=None, dx=0, dy=0):
-            a = np.zeros((h, w), bool)
-            for i, q in enumerate(rieng): a |= nd.shift(np.asarray(q.getchannel("A")) > 128, (dy, dx) if i == k else (0, 0), order=0)
-            return a
-        ruot = F.xa(gop()) > 18      # cách mép hình hơn quãng dời thì dời bộ phận nào cũng phải còn hình phía sau
-        for k, c in enumerate(bp): m = max(int((ruot & ~gop(k, i, j)).sum()) for i in (-12, 0, 12) for j in (-12, 0, 12) if i or j); xau.append((m, d["ten"], c["ten"]))
+        x, y, w, h = cho[d["file"]]; bp = {}
+        for c in nhom["con"]:
+            if "noi" in c: bp[c["noi"]] = bp.get(c["noi"], np.zeros((h, w), bool)) | (np.asarray(F.ghep([{**c, "con": [goc0(v) for v in c["con"]]}], (w, h)).getchannel("A")) > 128)
+        gop = lambda k=None, dx=0, dy=0: np.any([nd.shift(q, (dy, dx), order=0) if t == k else q for t, q in bp.items()], 0); ruot = F.xa(gop()) > 18      # cách mép hình hơn quãng dời thì dời bộ phận nào cũng phải còn hình phía sau
+        xau += [(max(int((ruot & ~gop(k, i, j)).sum()) for i, j in ((12, 0), (-12, 0), (0, 12), (0, -12), (8, 8), (8, -8), (-8, 8), (-8, -8))), k) for k in bp]
     return sorted(xau, reverse=True)
 
 
 def soi(co, cay, cho, goc):
     """Ảnh soi, mọi hình do PhotoCraft gộp từ .pcraft."""
-    f = F.RA / f"{TEN}.pcraft"; mau, doi = [], []; h2 = {"Vây trái": (-26, -10), "Vây phải": (26, 14), "Đuôi": (18, -22), "Mũi đuôi": (34, -34), "Râu trái": (-28, 12), "Râu phải": (16, 30), "Đầu": (-10, 24), "Mắt": (0, -16), "Vạch trắng": (0, -34), "Dấu mũi tên": (26, -20)}; mot = ("Vây trái", "Vây phải", "Đuôi", "Đuôi", "Vây phải", "Đuôi")
+    f = F.RA / f"{TEN}.pcraft"; mau, doi = [], []; h2 = {"Vây trái": (-46, -14), "Vây phải": (46, 26), "Đuôi": (34, -40), "Râu trái": (-50, 18), "Râu phải": (32, 52), "Thân/Vạch trắng": (0, -34)}; huong = {"Vây trái": (-.95, -.3), "Vây phải": (.95, .3), "Đuôi": (.7, -.7)}; mot = ("Vây phải", "Vây phải", "Đuôi", "Đuôi", "Vây phải", "Đuôi")
     for d, nhom in zip(DANG, cay[1:]):
         for c in nhom["con"]:
             p = [v for v in c.get("con", []) if v["ten"] == "Màu phẳng"]
             if not p: continue
             a = np.asarray(p[0]["anh"]); l, _ = nd.label(a[..., 3] > 0)
-            if c["ten"] in ("Mắt", "Vạch trắng", "Dấu mũi tên"): continue
             for o in range(1, l.max() + 1):
                 if (l == o).sum() > 40: yy, xx = np.nonzero(l == o); mau.append(("mau", f"{d['ten']}/{c['ten']}/Màu phẳng", (int(xx[len(xx) // 2]) + p[0]["x"], int(yy[len(yy) // 2]) + p[0]["y"]), "#6FBF73" if d["ten"] != "Chết" else "#B58A6A"))
             doi.append(("doi", f"{d['ten']}/{c['ten']}", *h2[c["ten"]])) if c["ten"] in h2 else None
-        for c in ("Mắt", "Vạch trắng", "Dấu mũi tên"): doi.append(("doi", f"{d['ten']}/{c}", *h2[c]))
-    bo = [("Gộp mọi lớp", F.gop(f)), ("Bộ phận tách rời, chỗ khuất đã vẽ bù", F.thu(f, *doi)), ("Đổ lại màu phẳng bằng xô màu, bóng và sáng giữ nguyên", F.thu(f, *mau)), ("Dời một bộ phận 24 px: vây hoặc đuôi", F.thu(f, *[("doi", f"{d['ten']}/{m}", 24 if m != "Vây trái" else -24, 0) for d, m in zip(DANG, mot)]))]
-    w, h = 960, round(960 * (co[1] - 130) / co[0]); to = Image.new("RGB", (1920, 2 * (h + 40)), "#5C5878"); g = ImageDraw.Draw(to)
-    for i, (ten, im) in enumerate(bo): x, y = i % 2 * 960, i // 2 * (h + 40); q = im.crop((0, 130, *co)).convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA"); to.paste(q, (x, y + 40), q); g.text((x + 14, y + 8), ten + (". Ảnh AI, concept" if i == 0 else ""), "#F2EEFF", chu(20, 600))
+        doi.append(("doi", f"{d['ten']}/Thân/Vạch trắng", *h2["Thân/Vạch trắng"]))
+    bo = [("Gộp mọi lớp", F.gop(f)), ("Bộ phận tách rời, chỗ khuất đã vẽ bù", F.thu(f, *doi)), ("Đổ lại màu phẳng bằng xô màu, bóng và sáng giữ nguyên", F.thu(f, *mau)), *[(f"Dời một bộ phận {k} px: vây hoặc đuôi", F.thu(f, *[("doi", f"{d['ten']}/{m}", *[round(k * v) for v in huong[m]]) for d, m in zip(DANG, mot)])) for k in (24, 80)]]; bo.append(("Phần khuất nằm ở đáy, liên kết với bộ phận chính", F.thu(f, *[("tat", f"{d['ten']}/{c['ten']}") for d, nhom in zip(DANG, cay[1:]) for c in nhom["con"] if "khuất" not in c["ten"] and "noi" in c])))
+    w, h = 960, round(960 * (co[1] - 80) / co[0]); to = Image.new("RGB", (1920, 3 * (h + 40)), "#5C5878"); g = ImageDraw.Draw(to)
+    for i, (ten, im) in enumerate(bo): x, y = i % 2 * 960, i // 2 * (h + 40); q = im.crop((0, 80, *co)).convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA"); to.paste(q, (x, y + 40), q); g.text((x + 14, y + 8), ten + (". Ảnh AI, concept" if i == 0 else ""), "#F2EEFF", chu(20, 600))
     to.save(D / "DL-G02-skitter-ray-soi.png", optimize=True)
 
 

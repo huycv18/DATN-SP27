@@ -9,7 +9,7 @@
 `cay` xếp từ TRÊN xuống, mỗi mục là dict:
     nhóm: ten, con=[...]            lớp: ten, anh (PIL RGBA hoặc L), x, y
     thêm được: hoa_tron ("Normal", "Multiply", "Screen", "Overlay", "Linear Dodge"), hien (mặc định True), khoa (False),
-    duc (0 tới 1), kep (True: kẹp vào lớp ngay dưới, chỉ hiện trong phần đục của lớp đó, dùng cho Bóng và Sáng)
+    duc (0 tới 1), noi (tên chung: các mục cùng tên được liên kết, dời một là dời cả), kep (True: kẹp vào lớp ngay dưới, chỉ hiện trong phần đục của lớp đó, dùng cho Bóng và Sáng)
 Nhóm để Normal là nhóm kín: Multiply bên trong chỉ ăn vào bộ phận đó.
 
 python -B -X utf8 file_ve.py     -> tự kiểm"""
@@ -52,21 +52,22 @@ def trai(cay, w, h):
     ra, day = [], None
     for m in reversed(cay):
         c = dict(hien=m.get("hien", True), khoa=m.get("khoa", False), duc=m.get("duc", 1.)); tron = m.get("hoa_tron", "Normal"); assert m["ten"].strip() and tron in TRON, m["ten"]
-        if "con" in m: ra += [muc("</Layer group>", (0, 0, 0, 0), RONG, "Normal", nhom=3), *trai(m["con"], w, h), muc(m["ten"], (0, 0, 0, 0), RONG, tron, nhom=1, **c)]; continue
+        if "con" in m: ra += [(*muc("</Layer group>", (0, 0, 0, 0), RONG, "Normal", nhom=3), None), *trai(m["con"], w, h), (*muc(m["ten"], (0, 0, 0, 0), RONG, tron, nhom=1, **c), m.get("noi"))]; continue
         a = m["anh"].convert("RGBA"); x, y = m.get("x", 0), m.get("y", 0)
         if m.get("kep") and day: q = (max(day[0] - x, 0), max(day[1] - y, 0), min(day[2] - x, a.width), min(day[3] - y, a.height)); a, x, y = (a.crop(q), x + q[0], y + q[1]) if q[0] < q[2] and q[1] < q[3] else (Image.new("RGBA", (1, 1)), day[0], day[1])      # ngoài khung lớp nền thì không bao giờ hiện, cắt đi cho nhẹ bộ nhớ
         b = a.getchannel("A").getbbox() or (0, 0, 1, 1); a = np.asarray(a.crop(b)); x, y = x + b[0], y + b[1]
         assert x >= 0 and y >= 0 and x + a.shape[1] <= w and y + a.shape[0] <= h, f"Lớp {m['ten']} tràn khổ {w} x {h}"
         if not m.get("kep"): day = (x, y, x + a.shape[1], y + a.shape[0])
-        ra.append(muc(m["ten"], (x, y, x + a.shape[1], y + a.shape[0]), [(-1, a[..., 3].copy()), *[(i, a[..., i].copy()) for i in range(3)]], tron, kep=m.get("kep", False), **c))
+        ra.append(muc(m["ten"], (x, y, x + a.shape[1], y + a.shape[0]), [(-1, a[..., 3].copy()), *[(i, a[..., i].copy()) for i in range(3)]], tron, kep=m.get("kep", False), **c) + (m.get("noi"),))
     return ra
 
 
 def psd(duong, co, cay, phang=None):
     """Ghi file .psd. phang: ảnh gộp sẵn để phần mềm khác xem nhanh."""
-    w, h = co; ra = trai(cay, w, h); than = i16(-len(ra)) + b"".join(r for r, _ in ra) + b"".join(d for _, d in ra); than = chan(than, 4)
+    w, h = co; ra = trai(cay, w, h); than = i16(-len(ra)) + b"".join(r[0] for r in ra) + b"".join(r[1] for r in ra); than = chan(than, 4)
+    ma = sorted({r[2] for r in ra} - {None}); lk = u16(*[ma.index(r[2]) + 1 if r[2] else 0 for r in ra]); lk = b"8BIM" + u16(1026, 0) + u32(len(lk)) + lk      # tài nguyên 1026: số nhóm liên kết của từng bản ghi lớp
     p = np.asarray((phang or Image.new("RGBA", co)).convert("RGBA")); k = [nen(p[..., i].copy()) for i in range(4)]
-    Path(duong).write_bytes(b"8BPS" + u16(1) + bytes(6) + u16(4) + u32(h, w) + u16(8, 3) + u32(0) + u32(0) + u32(len(than) + 8) + u32(len(than)) + than + u32(0) + u16(1) + b"".join(a for a, _ in k) + b"".join(b for _, b in k))
+    Path(duong).write_bytes(b"8BPS" + u16(1) + bytes(6) + u16(4) + u32(h, w) + u16(8, 3) + u32(0) + u32(len(lk)) + lk + u32(len(than) + 8) + u32(len(than)) + than + u32(0) + u16(1) + b"".join(a for a, _ in k) + b"".join(b for _, b in k))
 
 
 def cli(*lenh):
@@ -140,7 +141,7 @@ def to(rgb, sach, can):
     _, (i, j) = nd.distance_transform_edt(~sach, return_indices=True); w = sach.astype(float); G = lambda a, r: nd.gaussian_filter(a, (r, r, 0)); W = lambda r: nd.gaussian_filter(w, r)[..., None]
     gan = G(rgb[i, j], 5); tb = G(rgb * w[..., None], 2.5) / np.maximum(W(2.5), 1e-4); q = np.clip(W(2.5) / .08, 0, 1); ra = tb * q + gan * (1 - q)
     y, x = np.nonzero(sach & (nd.uniform_filter(w, 7) > .95))
-    if len(y) > 50: hat = (rgb - G(rgb, 1.5))[y, x]; ra = ra + hat[np.random.default_rng(0).integers(0, len(y), sach.shape)]
+    if len(y) > 50: hat = (rgb - G(rgb, 1.5))[y, x].clip(-10, 10); ra = ra + hat[np.random.default_rng(0).integers(0, len(y), sach.shape)]
     return np.where(sach[..., None], rgb, ra) * can[..., None]
 
 
@@ -157,13 +158,30 @@ def khoanh(ti, hinh, bp):
         for v, o in enumerate(nd.find_objects(l), 1):
             d = xa(np.pad(l[o] == v, 1))[1:-1, 1:-1]
             if d.max() > 2: moc[o][d > min(7, .5 * d.max())] = i
-    r = nd.watershed_ift((np.clip(gia, 0, 1) * 250).astype("uint8"), moc); _, (i, j) = nd.distance_transform_edt(r <= 0, return_indices=True); return np.where(hinh, r[i, j], 0)
+    r = nd.watershed_ift((np.clip(gia, 0, 1) * 250).astype("uint8"), moc); ria = (xa(hinh) < 5) & (ti > .2); _, (i, j) = nd.distance_transform_edt((r <= 0) | ria, return_indices=True); return np.where(hinh, r[i, j], 0)      # viền ngoài theo bộ phận nằm ngay phía trong, không để bộ phận bên cạnh chảy dọc viền
 
 
-def tach(anh, bp, lan=32):
+def bo_dau(m, ke, cho, sau, tran):
+    """Đầu phần vẽ bù của bộ phận `m` luồn sang bên `ke`: đi thẳng tối đa 14 px cho dời nhẹ không hở, rồi thuôn dần vào trong. Chỉ vẽ trong `cho`, là chỗ có hình đục che lên.
+    sau: chiều sâu so với bề rộng đường nối, tran: sâu tối đa px."""
+    ra = np.zeros_like(m); tiep = m & nd.binary_dilation(ke, np.ones((3, 3))); l, n = nd.label(nd.binary_dilation(tiep, dia(2))); dk = nd.maximum_filter(xa(m), 25);      # dk: nửa bề dày bộ phận quanh chỗ nối, để bộ phận mảnh dán dọc mép (râu) không phình to
+    yy, xx = np.nonzero(cho)
+    for v in range(1, n + 1):
+        p = np.argwhere(tiep & (l == v)).astype(float)
+        if len(p) < 5: continue
+        q = p[:: max(1, len(p) // 200)]; k = np.hypot(*(q[:, None] - q[None]).transpose(2, 0, 1)); i, j = np.unravel_index(k.argmax(), k.shape); w = k[i, j]; tam = (q[i] + q[j]) / 2; u = (q[j] - q[i]) / w; t_ = np.array((-u[1], u[0]))
+        o = lambda h: ke[tuple(np.clip((q + t_ * h).round().astype(int), 0, np.array(m.shape) - 1).T)].mean()
+        if o(-5) > o(5): t_ = -t_
+        doc = (p - tam) @ t_; day_ = 2 * dk[l == v].max(); d = min(max(sau * min(w, 1.6 * day_), 6), tran) + max(doc.max(), 0); z = np.stack([yy, xx], 1) - tam; a, b = z @ u / (w / 2 + .5), z @ t_
+        thang = min(14, .4 * d); g = ((b >= 0) & (np.abs(a) ** 1.8 + (np.clip(b - thang, 0, None) / (d - thang)) ** 1.5 <= 1)) | ((b < 0) & (np.abs(a) <= 1) & (b >= doc.min() - 1)); ra[yy[g], xx[g]] = True
+    ra |= (xa(~m) <= 13) & cho & ke; ra &= nd.binary_opening(ra | m, dia(7)) & ~m; l, n = nd.label(ra | m); return ra & np.isin(l, np.unique(l[m]))
+
+
+def tach(anh, bp, lan=60):
     """Hình phẳng nền trong -> cây lớp cho ghi(). bp từ trên xuống: (tên, [đa giác] hoặc None là cả hình, tuỳ chọn).
-    Tuỳ chọn: chon=hàm(rgb) trả mặt nạ, lấy mép theo màu trong vòng `noi` px quanh đa giác (3), dùng cho mảng khác màu hẳn; di_lai=nửa bề rộng nét, vẽ lại viền liền thay nét đứt; bu=[đa giác] giới hạn hình của phần vẽ bù; mang=hàm(rgb) trả mặt nạ mảng màu thứ hai trong bộ phận (tròng mắt trắng).
-    Bộ phận nằm dưới được vẽ bù `lan` px luồn dưới bộ phận nằm trên, đầu vẽ bù có nét đóng lại."""
+    Tuỳ chọn: trong=tên bộ phận chứa nó, thành nhóm con ở trong nhóm đó; sau=độ sâu phần vẽ bù so với bề rộng chỗ nối (.6); chon=hàm(rgb) trả mặt nạ, lấy mép theo màu trong vòng `noi` px quanh đa giác (3), dùng cho mảng khác màu hẳn; di_lai=nửa bề rộng nét, vẽ lại viền liền thay nét đứt; bu=[đa giác] giới hạn hình của phần vẽ bù; mang=hàm(rgb) trả mặt nạ mảng màu thứ hai trong bộ phận (tròng mắt trắng).
+    Bộ phận nằm dưới được vẽ bù tối đa `lan` px luồn dưới bộ phận nằm trên, đầu bo tròn có viền kín.
+    Bộ phận nằm trên mà mép nối không có nét (thân với vây) thì có thêm nhóm "..., phần khuất" ở đáy, liên kết với nhóm chính: dời bộ phận kia đi thì thân vẫn có mép tròn khép kín."""
     a = np.asarray(anh.convert("RGBA")).astype(float); rgb, A = a[..., :3], a[..., 3] / 255; hinh = nd.binary_opening(A > .5, iterations=1); l, n = nd.label(hinh); hinh = np.isin(l, 1 + np.flatnonzero(np.bincount(l.ravel())[1:] > 40)); ngoai = xa(hinh)
     y = np.where(hinh, rgb @ (.299, .587, .114), 235); y = nd.gaussian_filter(y, .4); dong = np.minimum(nd.grey_closing(y, footprint=dia(5)), np.maximum(np.percentile(y[hinh], 60) * 1.1, y)); ti = np.clip((dong - y) / np.maximum(dong - 12, 14), 0, 1) * hinh
     l, n = nd.label((ti > .2) & hinh, np.ones((3, 3))); co = np.bincount(l.ravel()); muc_ = np.isin(l, np.setdiff1d(np.unique(l[ti > .42]), [0])) & (co[l] > 5); K = np.percentile(rgb[(ti > .5) & (A > .95)], 15, axis=0)
@@ -180,7 +198,7 @@ def tach(anh, bp, lan=32):
     for i, (_, _, o) in enumerate(bp, 1):      # bộ phận xin đi lại viền: làm trơn mép, bỏ nét cũ quanh mép, vẽ nét mới liền
         if "di_lai" not in o: continue
         m = L == i; tr = (L > 0) & (L < i); v = nd.gaussian_filter(m.astype(float), 1.4); m2 = (v > .5) & hinh & ~tr; duoi = np.where((L > 0) & ~m, L, 0); _, (r, c) = nd.distance_transform_edt(duoi == 0, return_indices=True)
-        L = np.where(m & ~m2, duoi[r, c], np.where(m2, i, L)); d = np.where(m2, xa(m2) - .5, .5 - xa(~m2)); min_ = np.clip((v - .5) / np.maximum(np.hypot(*np.gradient(v)), .08), -4, 4); g = xa(~tr) > 4 if tr.any() else np.ones_like(m); vong = (d > -o["di_lai"] - 2.5) & (d < o["di_lai"] + (.7 if "mang" in o else 2.5)) & g & (ngoai > 2); vien |= vong; moi[i] = np.clip(o["di_lai"] + .5 - np.abs(min_), 0, 1) * vong      # min_: khoảng cách tới mép lẻ dưới 1 px, để nét không răng cưa
+        L = np.where(m & ~m2, duoi[r, c], np.where(m2, i, L)); d = np.where(m2, xa(m2) - .5, .5 - xa(~m2)); min_ = np.clip((v - .5) / np.maximum(np.hypot(*np.gradient(v)), .08), -4, 4); g = xa(~tr) > 4 if tr.any() else np.ones_like(m); vong = (d > -o["di_lai"] - 3.5) & (d < o["di_lai"] + (.7 if "mang" in o else 2.5)) & g & (ngoai > 2); vien |= vong; moi[i] = np.clip(o["di_lai"] + .5 - np.abs(min_), 0, 1) * vong      # min_: khoảng cách tới mép lẻ dưới 1 px, để nét không răng cưa
     rong = nd.binary_dilation(muc_, dia(2)) & hinh; sach = hinh & ~nd.binary_dilation(muc_, dia(1)) & ~vien & (ngoai > 2.5); al = np.zeros_like(A); nen_ = np.zeros_like(rgb)
     for i in range(1, N + 1):      # màu thật dưới nét, rồi độ đục của nét
         m = L == i; s = sach & m; s = s if s.sum() > 20 else m & (ngoai > 1) if (m & (ngoai > 1)).any() else m
@@ -192,32 +210,53 @@ def tach(anh, bp, lan=32):
         if "chon" in b[2]: k = (xa(L == i) > b[2].get("di_lai", 0) + (.7 if "mang" in b[2] else 3)) & (ti < b[2].get("cham", 2)); al[k] = 0; nen_[k] = rgb[k]      # mảng tối như ô mắt không phải là nét
     nen_ = np.where(((al < .5) & rong & ~vien)[..., None], np.clip((rgb - al[..., None] * K) / np.maximum(1 - al, .5)[..., None], 0, 255), nen_)
     ria = (A > 0) & (ngoai < 1.6) & nd.binary_dilation(hinh, dia(2)); al = np.where(ria, 1, al) * A      # vành ngoài cùng luôn là nét, nên không còn viền trắng
-    _, (r, c) = nd.distance_transform_edt(L == 0, return_indices=True); L2 = L[r, c]; chu = np.where(al > 0, nd.minimum_filter(np.where(L > 0, L, 99), footprint=dia(3)), 99); chu = np.where(chu == 99, L2, chu); chu = np.minimum(chu, L2)
+    _, (r, c) = nd.distance_transform_edt(L == 0, return_indices=True); L2 = L[r, c]; chu = np.where(al > 0, nd.minimum_filter(np.where(L > 0, L, 99), footprint=dia(2)), 99); chu = np.where(chu == 99, L2, chu); chu = np.minimum(chu, L2)
+    kin = (ngoai >= 1) & (A > .98); chung = None; v = (ngoai < 9) & (al > .5) & hinh; day_net = np.clip(v.sum() / max(1, ((ngoai >= 1) & (ngoai < 2)).sum()), 1.6, 5)      # bề dày viền ngoài đo từ hình
+    g = nd.minimum_filter(np.where(L > 0, L, 99), 3); chu = np.where((ngoai < day_net + .5) & (g < 99), g, chu)      # viền ngoài của ai thì người đó giữ, không để mẩu viền thừa dính sang bộ phận trên
     noi = np.zeros_like(hinh); noi[1:] |= L[1:] != L[:-1]; noi[:, 1:] |= L[:, 1:] != L[:, :-1]; l, n = nd.label(al > .1, np.ones((3, 3))); dinh = np.unique(l[(ngoai < 3) & (A > 0) | noi]); nho = (l > 0) & ~np.isin(l, dinh)      # nét rời, không dính viền: đường may, dấu x, vết gạch
-    cay, chung = [], None
-    for i, (ten, _, o) in sorted(enumerate(bp, 1), key=lambda v: v[1][1] is not None):      # thân làm trước để các bộ phận cùng màu dùng chung một mã màu
-        m = L == i
-        if not m.any(): print("  TRỐNG:", ten); continue
-        truoc = (L > 0) & (L < i) & (ngoai > 1.5) & (xa(L < i) > 2); them = (xa(~m) <= lan) & truoc
-        if "bu" in o: g = Image.new("1", anh.size); d = ImageDraw.Draw(g); [d.polygon([tuple(p) for p in q], fill=1) for q in o["bu"]]; truoc = truoc & np.asarray(g); them &= truoc
-        nhan, _ = nd.label(them | m | nd.binary_dilation((L > 0) & (L < i) & ~truoc & (xa(~m) < 6)), np.ones((3, 3))); them &= np.isin(nhan, np.unique(nhan[m]))
-        day = (m & (ngoai > 1.2)) | them; day = nd.binary_fill_holes(day | (nd.binary_dilation(them, dia(4)) & (L > 0) & (L < i) & (ngoai > 2.5) & (xa(~m) <= lan))); day &= (ngoai > 1.2) & (L >= 1) & (L <= i)
-        if "bu" in o: day = (m & (ngoai > 1.2)) | (np.asarray(g) & (L > 0) & (L < i) & (ngoai > 1.5) & (xa(~m) <= lan))
-        ph = day & ~m; mau = to(nen_, m & (ngoai > 2.5) if (m & (ngoai > 2.5)).sum() > 20 else m, day | m) if ph.any() else nen_; mau = np.where((m & day)[..., None], nen_, mau) / 255
-        net = al * (chu == i); het = (L > 0) & (L < i) & ~day      # nét đóng đầu phần vẽ bù
-        if ph.any() and het.any(): net = np.maximum(net, np.clip(2.2 - xa(~het), 0, 1) * (ph & truoc))
-        if i in moi: net = np.maximum(net * (moi[i] == 0), moi[i])
-        ct = net * nho * (moi[i] == 0 if i in moi else 1); net = net * ~(ct > 0)
+    ct_ = [i for i, b in enumerate(bp, 1) if "chon" in b[2]]; mo = np.isin(L, ct_) | (L == 0); L0 = L.copy()
+    for i in ct_: _, (r, c) = nd.distance_transform_edt(mo | (L < i), return_indices=True); L0 = np.where(L == i, L[r, c], L0)      # L0: bỏ các dấu vẽ trên mặt, chỉ còn bộ phận thật
+
+    def vien_bu(m, bu, cho):      # nét khép kín quanh phần vẽ bù, dày bằng viền ngoài, mịn dưới 1 px
+        v = nd.gaussian_filter((m | bu).astype(float), 1.2); d = np.clip((v - .5) / np.maximum(np.hypot(*np.gradient(v)), .08), -5, 5); return np.clip(d + 1, 0, 1) * np.clip(day_net + .5 - d, 0, 1) * (nd.binary_dilation(bu, iterations=2) & cho & ~m)
+
+    def nhom(ten, m, day, net, ct, o):
+        nonlocal chung
+        ph = day & ~m; src = m & (ngoai > 2.5); q = nd.binary_opening(src & ~vien & (True if "chon" in o else ~nd.binary_dilation(mo & hinh, dia(4))) & (al < .3), dia(2)); src = q if q.sum() > 60 else src if src.sum() > 20 else m; mau = to(nen_, src, day | m) if ph.any() else nen_; mau = np.where((m & day)[..., None], nen_, mau) / 255
         phang = np.zeros_like(rgb); hai = o["mang"](mau * 255) & day if "mang" in o else np.zeros_like(day)
         for v in (day & ~hai, hai):
             if not v.any(): continue
-            q = (v & m & sach) if (v & m & sach).sum() > 20 else v; k = (mau[q] * 255).clip(0, 255); b = (k // 20).astype(int) @ (1, 100, 10000); u, dem = np.unique(b, return_counts=True); mm = np.round(np.median(k[b == u[dem.argmax()]], 0)); chung = mm if chung is None else chung      # màu gặp nhiều nhất của mảng
+            q = m & sach if "mang" not in o else v & m & sach; q = q if q.sum() > 20 else v & m if (v & m).any() else v; k = (mau[q] * 255).clip(0, 255); b = (k // 20).astype(int) @ (1, 100, 10000); u, dem = np.unique(b, return_counts=True); mm = np.round(np.median(k[b == u[dem.argmax()]], 0)); chung = mm if chung is None else chung      # màu gặp nhiều nhất của mảng
             phang[v] = (chung if (np.abs(k - chung).max(1) < 30).mean() > .1 else mm) / 255
         q = (np.clip((xa(~m) - 6) / 18, 0, .85) * ph)[..., None]; mau = mau * (1 - q) + phang * q      # vẽ bù xa mép thì về màu phẳng, không kéo vệt sáng lạc
         bong = np.round(np.clip(mau / np.maximum(phang, 1 / 255), 0, 1) * 255) / 255; d = np.round(phang * bong * 255) / 255; sang = np.clip(1 - (1 - mau.clip(0, 1)) / np.maximum(1 - d, 1 / 255), 0, 1); D = day.astype(float)
         con = [("Nét", lop(K, net), {}), ("Chi tiết", lop(K, ct), {}), ("Sáng", lop(sang * 255, D * (sang.max(2) > .006)), dict(hoa_tron="Screen", kep=True)), ("Bóng", lop(bong * 255, D * (bong.min(2) < .994)), dict(hoa_tron="Multiply", kep=True)), ("Màu phẳng", lop(phang * 255, D), {})]
-        cay.append((i, {"ten": ten, "con": [dict(ten=t_, anh=v, **k) for t_, v, k in con if v.getchannel("A").getextrema()[1] > 20]}))
-    return [c for _, c in sorted(cay, key=lambda v: v[0])]
+        return {"ten": ten, "con": [dict(ten=t_, anh=v, **k) for t_, v, k in con if v.getchannel("A").getextrema()[1] > 20]}
+
+    cay, khuat = [], []
+    for i, (ten, _, o) in sorted(enumerate(bp, 1), key=lambda v: v[1][1] is not None):      # thân làm trước để các bộ phận cùng màu dùng chung một mã màu
+        m = L == i; net = al * (chu == i)
+        if not m.any(): print("  TRỐNG:", ten); continue
+        if i in ct_:
+            bu = np.zeros_like(m)
+            if "bu" in o: g = Image.new("1", anh.size); d = ImageDraw.Draw(g); [d.polygon([tuple(p) for p in q], fill=1) for q in o["bu"]]; bu = np.asarray(g) & kin & ((L > 0) & (L < i) | (chu < i) & (al > .5)); bu &= nd.gaussian_filter((m | bu).astype(float), 1.2) > .4
+            day = (m & (ngoai > 1.2)) | bu
+        else:
+            m0 = L0 == i; bu = np.zeros_like(m); tren = (L0 > 0) & (L0 < i) & kin
+            for j in np.unique(L0[tren]): bu |= bo_dau(m0, L0 == j, tren & (ngoai > 2.4), o.get("sau", .6), lan)
+            day = (m0 & (ngoai > 1.2)) | bu; duoi = np.zeros_like(m)
+            for j in np.unique(L0[L0 > i]):
+                tiep = m0 & nd.binary_dilation(L0 == j, np.ones((3, 3)))
+                if tiep.sum() > 4 and np.median(nd.maximum_filter(al, 5)[tiep]) < .4: duoi |= bo_dau(m0, L0 == j, (L0 > 0) & (L0 != i) & (ngoai > 2.4), .3, lan / 2)
+            if duoi.any(): khuat.append((i, {**nhom(f"{ten}, phần khuất", m, duoi | (nd.binary_dilation(duoi, dia(3)) & m0 & kin), vien_bu(m0, duoi, (L0 > 0) & (L0 != i) & kin), np.zeros_like(al), o), "noi": ten}))
+        if i not in ct_: net = np.maximum(net, al * (m0 & (al > .8) & (chu < i) & (ngoai < day_net + 1)))      # đoạn viền sát chỗ nối thuộc bộ phận trên, giữ thêm một bản ở dưới cho viền không hở
+        if bu.any(): net = np.maximum(net, vien_bu(m, bu, kin & ((L > 0) & (L < i) | (chu < i) & (al > .5))) if i in ct_ else vien_bu(m0, bu, tren))
+        if i in moi: net = np.maximum(net * (moi[i] == 0), moi[i])
+        ct = net * nho * (moi[i] == 0 if i in moi else 1) * ~bu; net = net * ~(ct > 0); cay.append((i, {**nhom(ten, m, day, net, ct, o), "noi": ten}))
+    for i, c in sorted(cay, key=lambda v: -v[0]):      # chèn từ dưới lên để nhóm con giữ đúng thứ tự
+        if "trong" in bp[i - 1][2]: next(q for _, q in cay if q["ten"] == bp[i - 1][2]["trong"])["con"].insert(0, {k: v for k, v in c.items() if k != "noi"})
+    cay = [(i, c) for i, c in cay if "trong" not in bp[i - 1][2]]
+    return [c for _, c in sorted(cay, key=lambda v: v[0])] + [c for _, c in sorted(khuat, key=lambda v: v[0])]
 
 
 def ghep(cay, co):
@@ -247,12 +286,13 @@ if __name__ == "__main__":
         mong = Image.fromarray(np.uint8(np.round(np.dstack([mau, al * 255]))))
         for g in (f, f.with_suffix(".pcraft")): l = lech(gop(g), mong); print(g.suffix, "lệch", l.max()); assert l.max() <= 3
         a = np.asarray(thu(g, ("mau", "Vây trái/Màu phẳng", (40, 35), "#ff0000"), ("doi", "Vây trái", 10, 5))); assert a[40, 50, 0] > 100 and a[40, 50, 1] < 5 and a[35, 15, 3] == 0; assert np.asarray(thu(g, ("tat", "Vây trái")))[..., 3].max() == 0
+        psd(f, (W, H), [{**cay[1], "noi": "a"}, {**cay[1], "ten": "Khuất", "noi": "a"}]); cli("convert", f, g); a = np.asarray(thu(g, ("doi", "Khuất", 20, 0))); assert a[35, 16, 3] == 0, "hai mục cùng noi phải dời cùng nhau"; psd(f, (W, H), cay)
         RA = Path(t); SO = RA / "so.json"; ghi("a/b", (W, H), cay); ghi("a/b", (W, H), cay); (RA / "a/b.psd").open("ab").write(b"x")
         try: ghi("a/b", (W, H), cay)
         except SystemExit as e: print(e)
         else: raise AssertionError("đã ghi đè file sửa tay")
         la = [v for v in json.loads(cli("info", f))["layers"] if v["name"] == "Vây trái"][0]["children"]; assert la[1]["name"] == "Bóng" and la[1]["bounds"] == la[2]["bounds"], "lớp kẹp phải cắt vừa lớp nền"
     H = W = 120; y, x = np.mgrid[:H, :W]; d = 50 - np.hypot(x - 60, y - 60); mau = np.where((x < 60)[..., None], (110, 160, 220), (90, 110, 180)) * np.clip((d - 2) / 1.5, 0, 1)[..., None] + np.array((20, 28, 90)) * (1 - np.clip((d - 2) / 1.5, 0, 1))[..., None]      # hình tròn hai mảng sáng tối, viền mực
-    im = lop(mau, np.clip(d + .5, 0, 1)); cay = tach(im, [("Nửa trái", [[(0, 0), (45, 0), (45, 120), (0, 120)]], {}), ("Thân", None, {})]); l = lech(ghep(cay, im.size), im); print("tách rồi gộp lệch trung bình", round(l.mean(), 2)); assert l.mean() < 1 and len(cay) == 2
-    p = [v["anh"] for v in cay[1]["con"] if v["ten"] == "Màu phẳng"][0]; p = np.asarray(p); assert len(np.unique(p[p[..., 3] > 0], axis=0)) == 1 and p[60, 30, 3] == 255, "màu phẳng phải một màu và luồn dưới nửa trái"
+    im = lop(mau, np.clip(d + .5, 0, 1)); cay = tach(im, [("Nửa trái", [[(0, 0), (45, 0), (45, 120), (0, 120)]], {}), ("Thân", None, {})]); l = lech(ghep(cay, im.size), im); print("tách rồi gộp lệch trung bình", round(l.mean(), 2)); assert l.mean() < 1 and [c["ten"] for c in cay] == ["Nửa trái", "Thân", "Nửa trái, phần khuất"]
+    p = [v["anh"] for v in cay[1]["con"] if v["ten"] == "Màu phẳng"][0]; p = np.asarray(p); assert len(np.unique(p[p[..., 3] > 0], axis=0)) == 1 and p[60, 35, 3] == 255 and (p[:, 42, 3] > 0).sum() > (p[:, 20, 3] > 0).sum(), "màu phẳng phải một màu, luồn dưới nửa trái và thu dần"
     print("ĐẠT")
