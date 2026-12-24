@@ -4,6 +4,10 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 
 **Tối đa hai phiên.** `art-bai-vo` ngoài không gian, `art-viet` trong phòng. ART-67 tạm dừng.
 
+## Bước 0: bản khối xám, duyệt trước khi vẽ nét
+
+Lead 2026-12-25, sau khung bến Ember bản đầu: "Các đồ vẫn ít, lặt nhặt và thiếu tính liên kết với nhau quá". Từ giờ mỗi nơi nộp bản khối xám trước, đúng camera, có người mẫu, có đủ cụm và đường nối. Bến Ember nộp hai phương án. Luật ở đề bài gốc, mục "Dựng theo cụm máy nối nhau, không rải đồ lẻ": cụm rộng 3 đến 6 u chung khung, hai cụm cạnh nhau nối bằng ít nhất hai thứ thật, cụm lấp ít nhất 60% chu vi, giữa để trống, không món nào đứng một mình. Khung bến Ember bản đầu chỉ giữ ánh sáng, nền Cradle, góc nhìn, cách vẽ.
+
 ## Bước 1: tranh khung, GDM duyệt rồi mới tách món
 
 | Tranh | Phiên | Cỡ | Nền để vẽ lên |
