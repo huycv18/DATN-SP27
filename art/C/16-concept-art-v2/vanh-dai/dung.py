@@ -13,7 +13,7 @@ from scipy import ndimage
 D = Path(__file__).resolve().parent
 ART = D.parents[2]
 V2 = D.parent
-sys.path.insert(0, str(ART / "C/15-style-citizen-sleeper/quai"))
+sys.path[:0] = [str(ART / "C/15-style-citizen-sleeper/quai"), str(V2 / "nhan-vat"), str(V2 / "trang-bi-mac")]
 MAP = ART / "C/15-style-citizen-sleeper/map"
 W, H = 1920, 1080
 NEN_TROI, SUONG = (13, 20, 48), (46, 42, 94)
@@ -179,9 +179,12 @@ def chong(lop):
 
 def nhan(to, chu="Ảnh AI, concept, duyệt 2026-12-24"):
     d = ImageDraw.Draw(to)
-    w = d.textlength(chu, font=f(18, True))
-    d.rectangle((W - w - 36, H - 38, W - 8, H - 8), fill=GIAY)
-    d.text((W - w - 22, H - 36), chu, font=f(18, True), fill="#B4471A")
+    phai = W - 8
+    for c in (chu, "Không theo tỉ lệ game"):
+        w = d.textlength(c, font=f(18, True))
+        d.rectangle((phai - w - 28, H - 38, phai, H - 8), fill=GIAY)
+        d.text((phai - w - 14, H - 36), c, font=f(18, True), fill="#B4471A")
+        phai -= w + 36
 
 
 def caro(w, h, o=16):
@@ -215,7 +218,7 @@ def to_k20(m, lop, ghep):
         o.alpha_composite(lop[k].resize((544, 306), Image.LANCZOS))
         to.alpha_composite(o, (x, y))
         d.text((x, y + 312), ten, font=f(21, True), fill=MUC)
-        d.text((x, y + 340), mo + ("" if i == 0 else f". Phủ {phu(lop[k]):.0%}"), font=f(16), fill=MO)
+        d.text((x, y + 340), mo, font=f(16), fill=MO)
     d.line((40, 862, 1880, 862), fill="#B9B7B2", width=2)
     d.text((40, 872), "Bộ 4 mảnh vỡ rời (PNG trong suốt, thư mục kit/)", font=f(21, True), fill=MUC)
     for i, (k, ten) in enumerate(KIT):
@@ -227,7 +230,7 @@ def to_k20(m, lop, ghep):
     to.convert("RGB").save(D / "to-k20-cac-lop.png")
 
 
-def cat_nen_xam(im, moc_y=()):
+def cat_nen_xam(im, moc_y=(), voi=None):
     """Cắt nhân vật khỏi nền xám phẳng #E6E6E6 của tờ turnaround đã duyệt, bỏ vạch mốc."""
     a = np.array(im.convert("RGB")).astype(int)
     for y in moc_y:
@@ -241,30 +244,37 @@ def cat_nen_xam(im, moc_y=()):
     m |= np.isin(lo, np.flatnonzero(np.bincount(lo.ravel()) < 40)[1:]) & (lo > 0)
     out = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
     out.putalpha(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.6)))
+    if voi:
+        out.paste(*voi)
     return sat(out)
+
+
+def voi_nghieng(ai, khung):
+    """Vòi và lửa bậc 0 của góc nghiêng (ART-50): ảnh đã lắp, chỗ đặt trong khung, mặt nạ phần vòi hiện ra."""
+    from cho_gan import CHO  # trang-bi-mac
+    from lap import GOC, Y0, lap
+    from voi import phut  # nhan-vat
+    co, khong = (lap(ai, "nghieng", phut=False, voi0=v) for v in (True, False))
+    lua = Image.new("RGBA", co.size)
+    p = phut(CHO[ai]["nghieng"]["voi0"][3])
+    _, x, y, *_ = CHO[ai]["nghieng"]["phut0"]
+    lua.paste(p, (x - GOC["nghieng"] - p.width // 2, y - Y0))
+    co = Image.alpha_composite(lua, co)
+    doi = np.abs(np.array(co, int) - np.array(khong, int)).max(2) > 0
+    return co, (GOC["nghieng"] - khung[0], Y0 - khung[1]), Image.fromarray(doi)
 
 
 def nguoi_bay(ai, cao, nghieng):
     """Góc nghiêng đã duyệt, chúi người về trước `nghieng` độ. cao là chiều cao lúc đứng thẳng."""
-    to = Image.open(V2 / f"nhan-vat/turnaround-{ai}.png")
+    to = Image.open(V2 / f"nhan-vat/ref/turnaround-{ai}-chua-voi.png")
     khung = {"viet": (1160, 40, 1385, 535), "niamh": (1195, 40, 1340, 535)}[ai]
     y0 = khung[1]
-    im = cat_nen_xam(to.crop(khung), [y - y0 for y in (62, 222, 262, 517)])
+    im = cat_nen_xam(to.crop(khung), [y - y0 for y in (62, 222, 262, 517)], voi_nghieng(ai, khung))
     im = im.resize((round(im.width * cao / im.height), cao), Image.LANCZOS)
     return im.rotate(-nghieng, Image.BICUBIC, expand=True)
 
 
-K = 3  # vẽ vòng và lửa ở 3 lần rồi thu lại cho mịn
-
-
-def phut(d, x, y, huong, dai):
-    """Luồng đẩy ba lô: hai lớp lửa phẳng thuôn dần về phía sau, gốc tại (x, y)."""
-    hx, hy = huong
-    for k, rong, mau in ((1, 8, "#9CCBFF"), (.6, 5, "#F2F8FF")):
-        L = dai * k
-        ds = [(-hy * rong, hx * rong), (hx * L * .45 - hy * rong * .7, hy * L * .45 + hx * rong * .7), (hx * L, hy * L),
-              (hx * L * .45 + hy * rong * .7, hy * L * .45 - hx * rong * .7), (hy * rong, -hx * rong)]
-        d.polygon([(K * (x + a), K * (y + b)) for a, b in ds], fill=mau)
+K = 3  # vẽ vòng ở 3 lần rồi thu lại cho mịn
 
 
 def vong_bay(d, x, y, mau):
@@ -309,8 +319,6 @@ def ghep_gameplay(m):
     d = ImageDraw.Draw(dau)
     vong_bay(d, viet[0], viet[1] + 72, "#F26B1D")
     vong_bay(d, niamh[0], niamh[1] + 60, "#D6309B")
-    phut(d, viet[0] - 4, viet[1] - 12, (-.79, .61), 66)
-    phut(d, niamh[0], niamh[1] - 14, (-.83, .56), 54)
     to.alpha_composite(dau.resize((W, H), Image.LANCZOS))
     dan(to, nguoi_bay("viet", 108, 38), *viet)
     dan(to, nguoi_bay("niamh", 86, 30), *niamh)
@@ -327,6 +335,11 @@ def an_sang(im, vien_am=True):
     yy, xx = np.mgrid[0:h, 0:w]
     toi = np.clip((xx / w + yy / h) / 2 - .25, 0, .75)[..., None] * .42
     lua = (rgb[..., 2] > 235) & (rgb[..., 1] > 200) & (rgb[..., 0] < 225)  # lửa đẩy giữ sáng
+    if vien_am:  # hình hai người: lõi lửa gần trắng nhưng lạnh, vải thì ấm
+        lua |= (rgb[..., 2] > 235) & (rgb[..., 2] > rgb[..., 0] + 2) & (rgb[..., 1] >= rgb[..., 0])
+        lua = ndimage.binary_closing(lua, iterations=2)
+        lab, _ = ndimage.label(lua)
+        lua &= (np.bincount(lab.ravel()) > 40)[lab]  # bỏ điểm lẻ trên người
     moi = rgb * np.array([.95, .94, 1.0])
     moi = moi * (1 - toi) + np.array(SUONG) * toi
     if vien_am:
@@ -346,6 +359,21 @@ def xoa_dom(im, da_giac):
     return Image.fromarray(a)
 
 
+def bo_lua(im):
+    """Bỏ lửa vẽ sẵn trong bay-v1-1.png (phụt từ sau đèn), để thay bằng lửa ở miệng vòi."""
+    a = np.array(im)
+    m = Image.new("L", im.size)
+    for vung in ([(158, 598), (196, 490), (232, 455), (250, 474), (268, 480), (266, 535), (225, 565)],
+                 [(668, 398), (700, 300), (752, 240), (768, 258), (797, 272), (788, 320), (730, 365)]):
+        ImageDraw.Draw(m).polygon(vung, fill=255)
+    r, _, b, al = np.moveaxis(a.astype(int), 2, 0)
+    lua = (np.array(m) > 0) & (b >= r - 2) & (b > 110)
+    a[lua, 3] = 0
+    lab, _ = ndimage.label(a[..., 3] > 0)
+    a[(np.bincount(lab.ravel()) < 200)[lab] & (np.array(m) > 0), 3] = 0  # vụn còn sót
+    return Image.fromarray(a)
+
+
 def sf1():
     """Tranh minh họa SF1: không theo cỡ 108 px trong game, không vòng slot, không viền mảnh."""
     from dung import sach  # quai/dung.py
@@ -357,8 +385,13 @@ def sf1():
     for x, y, s, goc in ((250, 300, 92, 10), (385, 235, 66, -12), (505, 285, 80, 4), (610, 215, 48, 18), (690, 270, 38, -6)):
         dan(to, an_sang(co(moth, s).rotate(goc, Image.BICUBIC, expand=True), False), x, y)
 
-    nguoi = sat(xoa_dom(Image.open(D / "bay-v1-1.png").convert("RGBA"),
-                        [(215, 556), (248, 529), (262, 523), (264, 540), (236, 581), (218, 582)]))
+    from voi import gan  # nhan-vat/voi.py
+    nguoi = Image.open(D / "bay-v1-1.png").convert("RGBA")
+    khung = nguoi.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()  # khung cũ, để người không xê dịch
+    nguoi = bo_lua(xoa_dom(nguoi, [(215, 556), (248, 529), (262, 523), (264, 540), (236, 581), (218, 582)]))
+    for ai in ("viet", "niamh"):
+        nguoi = gan(nguoi, f"{ai}-sf1", 940, lua=True)  # Việt đứng thẳng cao khoảng 940 px trong ảnh này
+    nguoi = nguoi.crop(khung)
     nguoi = an_sang(co(nguoi, 500))  # Việt cao khoảng 320 px
     dan(to, nguoi, 500, 630)
     nhan(to)

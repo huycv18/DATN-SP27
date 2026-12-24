@@ -1,0 +1,24 @@
+TASK: redraw image 1 as finished hand-inked game art. Image 1 is a plain block sheet with SEVEN poses of one alien space eel plus one small tray, in two rows of four. It is EXACT for camera angle, position, size, body direction and outline of every pose: keep each silhouette as it is, just draw it properly. Image 2 shows the DESIGN of the creature: same species, same thick smooth body, wedge head, three-blade crest, one small pale blue fin behind the head on each side, two rows of dashes along the back. Image 2 is a flat side view: do NOT copy its angle, its pose or its red eye. Image 3 shows only the item design for the small tray.
+
+CAMERA: every creature is seen from ABOVE at 45 degrees, floating flat in space, like a game piece on a table seen from a high camera. We look down on its BACK: the dark back with both rows of dashes fills most of the body width, the pale belly shows only as a thin strip on the lower side. The top of the head is visible, with both cheeks, not a pure side profile.
+
+ROW 1, left to right:
+1 CALM: long loose lazy wave, crest folded flat along the neck, mouth closed, relaxed. Crest and dashes pale silver blue #CFE0EC.
+2 ALERT: the front third rears up like a cobra, head raised high and turned toward us at the lower left, crest fully fanned open, side fins spread, mouth closed. Crest and dashes much brighter, icy white #EAF8FF.
+3 ABOUT TO BITE: body folded tight behind the head like a loaded spring, head low and thrust forward to the lower left, jaws WIDE open with a few blunt teeth. Head, crest and front of the body flooded with warning yellow #FFC93C, dashes yellow.
+4 ABOUT TO DISCHARGE: body curled into one almost closed flat ring with a clearly EMPTY centre, tail tip near the head, crest erect. Crest, head, dashes and a wide band of the body flooded with danger red #E0483C, no yellow.
+ROW 2, left to right:
+5 STUNNED: every muscle cramped, the body locked in one stiff narrow arch like a croquet hoop, thicker and shorter than normal, crest blades and side fins sticking out rigid and splayed, eye wide open, jaw clenched. Dashes pale silver blue. No glow, no lightning.
+6 BEING PULLED: the body stretched taut in one straight diagonal, the head at the UPPER RIGHT straining away from us so we see the back of the head, mouth open, crest swept back, tail at the lower left bent into a small hook. Silver blue dashes.
+7 DEAD: the body has come apart into four separate clean pieces drifting apart, exactly as in image 1: head with folded crest and closed eye, two body pieces, tail. The broken ends are plain matte grey like cracked clay with a short jagged edge. All colour faded to dull grey blue, dashes dark. NO blood, NO flesh, NO bones, NO inner organs.
+8 SMALL TRAY at the far lower right: the shallow blue-grey sample tray of image 3 with a tiny dull grey curled eel lying in it instead of the moth.
+
+EYES: pale icy blue-white iris with a dark pupil in poses 1, 2, 5 and 6. The eye is NEVER red except in pose 4. Yellow appears ONLY in pose 3 and red ONLY in pose 4.
+The same animal in every pose: same body thickness, same markings, same size.
+
+BACKGROUND: one completely flat even sage green #9DB39A edge to edge, like image 1, also inside the ring and between the folds. NO shadow on the ground, NO glow, NO light rings, NO lines, NO texture, NO frames, NO speed lines.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people. NO letters, NO numbers, NO logos, NO signature.

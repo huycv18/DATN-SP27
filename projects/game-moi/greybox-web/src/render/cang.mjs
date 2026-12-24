@@ -8,7 +8,7 @@ import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
-import { veNguoi, coModel } from './nguoi.mjs';
+import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 
 const PORT_SIZE = 7.5; // cỡ khung cố định, không theo Camera.Size hay cỡ người chơi chỉnh: đủ ba tàu và thẻ đơn cạnh tàu
 const FLOOR = '#2A3454';
@@ -126,13 +126,16 @@ export function drawPort(g, baseCam, ctx, time) {
     // Có model thì ôm hàng trước ngực, quay lưng lại camera thì thân che hàng. Vẽ trụ thì hàng nằm trên đầu.
     const hang = () => { if (t.hand) goods(g, cam, model ? truoc(0.42) : me, t.hand, model ? 0.38 : 1.05); };
     const quayLung = model && P.depth(me.faceX, me.faceZ) > 0;
-    if (quayLung) hang();
+    // Quay lưng thì vạch hướng cũng nằm sau thân, không đè lên lưng.
+    const vach = () => {
+      const [a, b] = [truoc(model ? 0.4 : 0), truoc(0.8)].map((p) => cam.toScreen(p.x, p.z, model ? 0.05 : 1));
+      g.strokeStyle = mauNguoi();
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    };
+    if (quayLung) { vach(); hang(); }
     if (!veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, tay: t.hand ? 1 : 0 })) cylinder(g, cam, me.x, me.z, 0.4, 1, MAU.player);
-    const [a, b] = [truoc(model ? 0.4 : 0), truoc(0.8)].map((p) => cam.toScreen(p.x, p.z, model ? 0.05 : 1));
-    g.strokeStyle = '#F26B1D';
-    g.lineWidth = 5;
-    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-    if (!quayLung) hang();
+    if (!quayLung) { vach(); hang(); }
   });
 
   items.sort((a, b) => b.depth - a.depth); // xa vẽ trước

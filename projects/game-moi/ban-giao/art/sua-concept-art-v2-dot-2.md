@@ -65,7 +65,7 @@ Lead đã chốt 2026-12-24:
 | 4B | Bốn loài thêm dáng trôi, hồi sau đòn, miễn nhiễm tê liệt, tất cả nhìn xiên 45 độ | Đủ bộ animation game cần |
 | 4C | Mọi dáng nhìn xiên 45 độ, hai hướng chéo xuống và chéo lên (hai hướng còn đang đề xuất) | Làm sprite được và lật gương ra bốn hướng |
 | 4C | Không dùng lại `vanh-dai/bay-v1-1.png` làm dáng bay, vẽ mới theo góc 45 độ | Hình đó nhìn ngang |
-| 4C | Thêm dáng kéo buồng bằng Tether, người hết Oxy trôi, chia Oxy, khoan và cắt | Đều là thao tác người chơi làm trong chương 1 |
+| 4C | Thêm dáng kéo buồng bằng dây kéo riêng (không phải Plasma Tether, LOCKED D-EXP-62), người hết Oxy trôi, chia Oxy, khoan và cắt | Đều là thao tác người chơi làm trong chương 1 |
 | 4D | HUD có Cargo tính kg, ba ô dụng cụ, màu cyan chỉ cho thanh Oxy của mình | Đúng bộ HUD của game |
 | 4D | Thêm chân dung Linh và Tikko cho hộp thoại | Hai người này nói nhiều ở chương 1 |
 | 5 | Cửa C7 và D2 khác nhau rõ, đúng phía như mục 2 | Người chơi phải nhận ra hai cửa |

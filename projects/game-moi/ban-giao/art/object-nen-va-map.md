@@ -86,12 +86,12 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-09 | Tấm vỏ rách | L2, L3 | Sprite | 2,2 x 1,6 x 0,4 | 290 x 236 | 592 x 480 | 1 | 0 | Khoảng 320 ở L2 | Không | 66 | ART-03, giữ nguyên |
 | ENV-10 | Mảnh sàn vỡ | L2, L3 | Sprite | 2 x 1,7 x 0,4 | 283 x 230 | 576 x 472 | 0, tạm bỏ | 0 | 0, thay bằng ENV-09 và ENV-11 | Không | 66 | ART-03, giữ nguyên |
 | ENV-11 | Bó dầm | L2, L3, L0 | Sprite | 3 x 1 x 0,6 | 306 x 262 | 620 x 532 | 1 | 0 | Khoảng 320 ở L2, cộng một phần của L0 | Không | 66 | ART-03, giữ nguyên |
-| ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 24 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
+| ENV-12 | Vỏ trạm Ember | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 1 khối 34 x 33 u | Rắn | 57 | ART-05, làm phần vật liệu trước |
 | ENV-13 | Cửa khí Ember | L1 | Sprite | 4 x 4 x 1,2 | 611 x 524 | 1232 x 1056 | 1 | 0 | 1, đề xuất tại [-8, 36], trên nóc cao 2,4 u | Không | 57 | ART-05, mở rộng |
 | ENV-14 | Sàn bến | L2 | Sàn | 4 x 4, phẳng | 611 x 432 | 864 x 864 | 1 | 0 | 1 tấm 16 x 10 u, tức 10 ô, tại [4, 36] | Không | 57 | ART-05, mở rộng |
 | ENV-15 | Cọc neo Mooring | L1 | Sprite | 3 x 1,4 x 1,2 | 336 x 329 | 684 x 668 | 1 | 0 | 2 | Rắn | 57 | ART-05, mở rộng |
-| ENV-16 | Đèn phao Corridor | L1 | Sprite | tròn r 0,2, cao 0,6 | 43 x 76 | 96 x 164 | 1 | 0 | 24, đề xuất: hai hàng x = -6 và x = 0, z từ 3 đến 69, cách 6 u | Không | 60 | ART-21 |
-| ENV-17 | Vệt dẫn Corridor | L1, phẳng | Sàn | 6 x 6, phẳng | 917 x 648 | 1296 x 1296 | 1 | 0 | 12 ô, dải 6 x 72 u | Trigger | 60 | ART-21 |
+| ENV-16 | Đèn phao Corridor | L1 | Sprite | tròn r 0,2, cao 0,6 | 43 x 76 | 96 x 164 | 1 | 0 | 46: hai hàng x = -6 và x = 0, z từ 2 đến 94, cách 4 u, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38) | Không | 60 | ART-21 |
+| ENV-17 | Vệt dẫn Corridor | L1, phẳng | Sàn | 6 x 6, phẳng | 917 x 648 | 1296 x 1296 | 1 | 0 | 16 ô, dải 6 x 96 u | Trigger | 60 | ART-21 |
 | ENV-18 | Vỏ Station Cinder | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 0 | 2 | 4 khối ở AN-CINDER | Rắn | 57 | ART-10, mở rộng |
 | ENV-19 | Cửa vào Cinder | L1 | Sprite | 4 x 0,6 x 2,4 | 351 x 432 | 712 x 872 | 1 | 0 | 1, tại [100, 56] | Trigger | 57 | ART-10, mở rộng |
 | ENV-20 | Đèn nháy Cinder | L1 | Sprite | 3 x 1 x 0,3 | 306 x 239 | 620 x 488 | 1 | 1 | 1, tại [100, 68], cao 2,5 u | Không | 57 | ART-10, mở rộng |
@@ -107,7 +107,7 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-30 | Tia điện, H02 | L1, phẳng | Sàn | 4 x 0,5, phẳng | 344 x 243 | 864 x 108 | 1 | 0 | 2, dài 4,5 và 7,5 u | Trigger khi phóng | 58 | ART-13, mở lại |
 | ENV-31 | Miệng ống xì, H03 | L1 | Sprite | 1,4 x 2,2 x 0,8 | 275 x 256 | 560 x 520 | 1 | 0 | 1, trên nóc khối G-H02:V8, miệng ở mép đông của khối | Không | 58 | ART-13, mở lại |
 | ENV-32 | Luồng khí, H03 | L1, phẳng | Sàn | 4 x 3, phẳng | 535 x 378 | 864 x 648 | 1 | 0 | 1 dải 12 x 3 u, 3 ô | Trigger khi thổi | 58 | ART-13, mở lại |
-| ENV-33 | Rạn vụn, rìa đông | L1 | Khối, Sprite | 8 x 72, cao 2,4 | Theo món dùng lại | Không có file | 0 | 0 | 1 dải, thêm 18 tảng ENV-07 trên nóc | Rắn | 59 | ART-03, mở rộng |
+| ENV-33 | Rạn vụn, rìa đông | L1 | Khối, Sprite | 8 x 96, cao 2,4 | `ran-a` 1411 x 1240, `ran-b` 1384 x 1313 | TBD | 2 | 0 | 8 cụm chân 8 x 12 u, mỗi file đặt 4 lần | Rắn | 59 | ART-03, mở rộng |
 | ENV-35 | Xác xa: khoang vỡ, khung sườn | L3 | Sprite | 7 x 5 x 1,6 | 917 x 770 | 928 x 780 | 0 | 0 | 1 đến 2 mỗi màn | Không | 66 | ART-03, giữ nguyên |
 | ENV-36 | Tiền cảnh | L0 | Sprite | 0,5 đến 1,5 | Theo món dùng lại | Không có file | 0 | 0 | 0 đến 2 mỗi màn | Không | 66 | ART-03, giữ nguyên |
 
@@ -126,8 +126,8 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-13 Cửa khí Ember | Vành cửa khí tròn dày gắn nửa chìm trên nóc vỏ, có mái che nhô về phía đông. Cửa quay về hướng khuất camera, nên người chơi chỉ thấy lưng vành, nóc mái và ánh đèn ấm hắt ra ở mép trên phải | 1 |
 | ENV-14 Sàn bến | Sàn kim loại xám ấm của trạm, ô lớn 2 u, sọc dẫn mờ ở giữa. Mặt trống, vì nó nằm ngay dưới cửa khí để hiện bóng người chơi | 1 |
 | ENV-15 Cọc neo Mooring | Bệ neo tàu thấp và dài: đế hộp, hai trụ tròn ngắn, một vòng dây neo quấn quanh. Vật liệu xám ấm của trạm, một đèn nhỏ màu ấm ở đầu. Nhìn là biết đồ của trạm, không phải mảnh vỡ | 1 |
-| ENV-16 Đèn phao Corridor | Phao đèn nhỏ lơ lửng: thân trụ ngắn, đầu là chụp đèn tròn màu ấm của trạm, ba cánh giữ thăng bằng bên dưới. Phải khác hẳn đèn trắng lạnh của xác tàu | 1. Quầng sáng đề nghị code vẽ |
-| ENV-17 Vệt dẫn Corridor | Lớp sáng mờ trong suốt. Hai mép dọc có vạch sáng ấm, giữa là các chấm nhỏ xếp hướng về trạm. Phần giữa gần như trong hẳn, để không lẫn với sàn đặc | 1, lặp được theo chiều dọc |
+| ENV-16 Đèn phao Corridor | Phao đèn nhỏ lơ lửng: thân trụ ngắn, thân trắng có vành cam của Ember, đèn trắng sáng đều. Phải khác hẳn đèn xác tàu màu hổ phách, thưa và có cái tắt | 1. Quầng sáng đề nghị code vẽ |
+| ENV-17 Vệt dẫn Corridor | Lớp sáng mờ trong suốt. Hai mép dọc có vạch sáng trắng, giữa là các chấm nhỏ xếp hướng về trạm. Phần giữa gần như trong hẳn, để không lẫn với sàn đặc | 1, lặp được theo chiều dọc |
 | ENV-18 Vỏ Station Cinder | Chính là vỏ Ember ENV-12 đã chết: tối và lạnh hơn, ám khói, đèn tắt, vài tấm vỏ nứt. Không vẽ lỗ thủng lớn vì ô lặp mỗi 4 u. Đặt cạnh Ember phải nhận ra cùng một họ trạm | Mặt trên, mặt bên, chỉnh từ ENV-12 |
 | ENV-19 Cửa vào Cinder | Vành cửa khí tròn cùng kiểu ENV-13 nhưng thấy mặt trước, cửa quay xuống phía dưới phải màn hình. Cánh cửa kẹt mở một nửa, bên trong tối đen, một vệt sáng lạnh lọt ra. Vành cao hơn nóc khối phía sau 0,8 u để thấy từ xa | 1 |
 | ENV-20 Đèn nháy Cinder | Thanh đèn hiệu gãy một đầu nằm trên nóc vỏ, ba bóng, chỉ bóng giữa còn sáng trắng lạnh. Đây là mốc nhìn từ xa, nên bóng đó là điểm sáng nhất của cả xác | Sáng (mới), tắt (chỉnh) |
@@ -143,7 +143,7 @@ Vẽ theo thứ tự trong bảng, riêng ENV-17, 30, 32 để sau cùng (mục 
 | ENV-30 Tia điện, H02 | Một tia sét gãy khúc, lõi gần trắng, viền ngoài đậm, hai nhánh con ngắn. Hai đầu dải khớp nhau để lặp theo chiều dài | 1. Lật dọc dải này để tia nhấp nháy |
 | ENV-31 Miệng ống xì, H03 | Đoạn ống to nằm ngang, đai siết hai đầu, miệng loe hướng lên phải màn hình. Miệng quay về phía khuất camera, nên chỉ thấy lưng ống, vành loe và chân đỡ | a thổi về +X ở đợt 1. b thổi về +Z ở đợt 2, chỉ G-H03 cần |
 | ENV-32 Luồng khí, H03 | Các vệt khí dài song song, đậm ở giữa, tan ở hai mép dọc. Trong khoảng một nửa, vẫn thấy vật phía dưới. Vệt nhọn về hướng thổi | 1. Cuộn hình theo hướng thổi. Hơi báo trước lấy lại hình này, mờ hơn |
-| ENV-33 Rạn vụn, rìa đông | Khối dùng ENV-03 cùng mảnh chắp. Trên nóc xếp ENV-07 cách 4 u, cao thấp xen kẽ, để cạnh thẳng 72 u thành một bờ mảnh vỡ dày | Dùng lại |
+| ENV-33 Rạn vụn, rìa đông | Hình riêng: tấm vỏ dựng xiên, chồng sát thành một bờ mảnh vỡ dày dài 96 u. Không dùng lại khối ENV-03, để người chơi không lẫn với xác tàu bay vòng qua được | Vẽ mới |
 | ENV-35 Xác xa: khoang vỡ, khung sườn | Hình a là khoang tàu hình hộp vỡ một góc, thấy hai tầng sàn bên trong. Hình b là khung sườn trần của thân tàu, năm xương cong song song. Mảng lớn, ít nét, vì code sẽ làm nhòe | Đợt 1 dùng ENV-09, 10, 11 phóng 2,5 lần. Đợt 2 thêm a, b |
 | ENV-36 Tiền cảnh | Dùng ENV-11 và ENV-07 thu nhỏ, code tô gần đen | Dùng lại |
 
@@ -197,7 +197,7 @@ Chờ greybox mốc 2 bay được rồi mới vẽ. Thêm một hình chỉnh l
 | ENV-46 | Vách khoang Cinder | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 864, 864 x 540 | 2 | 0 | 14 đoạn, tổng 197 u | Rắn | 55 | ART-10, giữ nguyên |
 | ENV-47 | Khoang sập kín | L1 | Khối | 8 x 12 và 16 x 12, cao 1,2 | Theo món dùng lại | Không có file | 0 | 0 | 2 khối: W6, W7 | Rắn | 55 | ART-10, giữ nguyên |
 | ENV-48 | Vách sập có khe, C4 | L1 | Khối | Ô 4 x 4, mặt bên 4 x 2,5 | Ô mặt trên 611 x 432 | 864 x 540 | 1 | 0 | 1 khối 2 x 12 u: W8 | Rắn | 56 | ART-10, giữ nguyên |
-| ENV-49 | Cửa D1, D2, D3 | L1 | Khối, Sprite | 6 x 0,4 x 1,2 | 489 x 437 | Cánh 1296 x 260, trụ 132 x 352 | 2 | 1 | 3 cánh, 6 trụ | Rắn khi đóng | 56 | ART-10, giữ nguyên |
+| ENV-49 | Cửa D1, D2, D3 | L1 | Khối, Sprite | D1, D2: 6 x 0,4 x 1,2. D3: 3 x 0,4 x 1,2 | 489 x 437 | Cánh 1296 x 260, D3 648 x 260, trụ 132 x 352 | 2 | 1 | 3 cánh, 6 trụ | Rắn khi đóng | 56 | ART-10, giữ nguyên |
 | ENV-50 | Cửa ra The Wake | L1 | Sprite | rộng 6 | Theo món dùng lại | Không có file | 0 | 0 | 1 | Trigger | 56 | ART-10, giữ nguyên |
 | ENV-51 | Buồng ngủ đông | L1 | Sprite | 2 x 0,9 x 0,8 | 222 x 218 | 452 x 444 | 1 | 1 | 4: hai còn chạy, hai đã tắt | Không | 64 | ART-10, dùng dáng K03 đã duyệt |
 | ENV-52 | Hòm kỹ thuật Seed, SLV-111 | L1 | Sprite | 1 x 0,7 x 0,6 | 130 x 138 | 268 x 284 | 0 | 2 | 4, tính cả hòm cố định ở C5 | Không | 49 | ART-22 |
@@ -217,7 +217,7 @@ Chờ greybox mốc 2 bay được rồi mới vẽ. Thêm một hình chỉnh l
 | ENV-48 Vách sập có khe, C4 | Mặt bên: tấm vách và dầm đổ chồng, giữa có khe nứt dọc lọt ánh đèn của buồng bên kia. Mặt trên lấy của ENV-03 | Chỉ vẽ mặt bên |
 | ENV-49 Cửa D1, D2, D3 | Cánh cửa trượt hai tấm khép ở giữa, sọc gờ ngang, ổ khóa tròn chỗ khép. Trụ cửa là cột vuông có đèn trạng thái, đứng hai bên và ở lại khi cửa mở | Cánh đóng và trụ (mới), cánh có ổ cấp nguồn cho D1 (chỉnh). D2 rung thì code làm |
 | ENV-50 Cửa ra The Wake | Hai trụ của ENV-49, ở giữa để trống nhìn ra không gian | Dùng lại |
-| ENV-51 Buồng ngủ đông | Kén nằm bo tròn, nắp kính một phần ba phía đầu, bảng nhịp tim bên hông. Biển tên để trống, chữ do game đặt | Còn chạy (mới), đã tắt (chỉnh) |
+| ENV-51 Buồng ngủ đông | Kén nằm bo tròn, nắp kính một phần ba phía đầu, bảng nhịp tim bên hông. Buồng còn chạy đèn xanh ngọc. Biển tên để trống, chữ do game đặt | Còn chạy (mới), đã tắt (chỉnh) |
 | ENV-52 Hòm kỹ thuật Seed, SLV-111 | Cùng dáng ENV-24 nhưng lành, vuông vắn, đèn khóa còn sáng | Đóng, mở, cả hai chỉnh từ ENV-24 |
 | ENV-53 Kho Seed gia cố, SLV-112 | ENV-52 lớn hơn, thêm hai đai thép bắt chéo và ổ khóa kép ở mặt trước | Đóng, mở, cả hai chỉnh từ ENV-52 |
 | ENV-54 Lõi năng lượng | Trụ lõi đứng giữa khoang máy, lồng khung bốn thanh, bên trong là khối sáng yếu. Phải khác lõi yếu trong ngực Scrapmaw | 1 |

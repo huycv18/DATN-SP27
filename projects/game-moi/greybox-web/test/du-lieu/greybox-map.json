@@ -1126,7 +1126,7 @@
     "BeaconMarkerID": "G-M04:B1",
     "AlternateBeaconMarkerID": "G-X02:B1",
     "ActiveHazardPlacementIDs": ["G-H01:H02", "G-H01:H02-2", "G-H02:H01", "G-H02:H03", "G-M01:H01"],
-    "CachePlacement": {"OxygenCacheID": "cache_c1", "ChunkID": "G-X03", "LocalPosition": [23,18]},
+    "CachePlacements": [{"OxygenCacheID": "cache_c1", "ChunkID": "G-X03", "LocalPosition": [23,18]}],
     "SpawnSample": [
       {"SpawnMarkerID": "AN-EMBER:R1", "ContentType": "ResourceNode", "ContentID": "SLV-101", "Count": 1},
       {"SpawnMarkerID": "AN-EMBER:R2", "ContentType": "ResourceNode", "ContentID": "SLV-101", "Count": 1},
@@ -1166,6 +1166,7 @@
     "CellOrder": [[0,0],[0,2],[1,1],[1,0],[1,2],[2,1],[2,0],[3,1],[3,0],[3,2]],
     "RequireMatchingConnectors": true,
     "ColumnDepthTags": ["Near", "Mid", "Mid", "Far"],
+    "BeaconDepthTags": ["Mid", "Far"],
     "ResourceMarkerFillRatio": 0.25,
     "CreatureMarkerFillRatio": 0.35,
     "HazardChunkRatio": 0.3,
@@ -1274,6 +1275,9 @@
       "PhaseID": null,
       "ResourceMarkerFillRatio": 0.25,
       "CreatureMarkerFillRatio": 0.35,
+      "DensityMultiplierNear": 1,
+      "DensityMultiplierMid": 1,
+      "DensityMultiplierFar": 1,
       "HazardChunkRatio": 0.3,
       "RareInnerRatio": 0.05,
       "RareOuterRatio": 0.15,
@@ -1335,7 +1339,7 @@
     {"SpawnEntryScopeID": "SCOPE-SE-EM-2", "SpawnEntryID": "SE-EM-2", "ChunkType": null, "ChunkID": "AN-EMBER"}
   ],
   "SpawnRules": [
-    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 1, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5}
+    {"SpawnRulesID": "c1_day", "RngSalt": 1540483477, "ResourceBudgetScope": "Chunk", "CreatureBudgetScope": "DepthTag", "CreaturePickOrder": "SpeciesThenMarker", "HazardCandidateRule": "HasValidPlacement", "HazardFirstChunkType": "RewardArea", "HazardBeaconMinDistance": 8, "CacheCountPerTrip": 1, "CacheDepthTags": ["Mid", "Far"], "CacheResourceMinDistance": 2.5, "RequiredNodes": {"DepthTags": [], "MinCount": []}}
   ],
   "OxygenCachePoint": [
     {"OxygenCachePointID": "G-M01:C1", "ChunkID": "G-M01", "LocalPosition": [14,12]},

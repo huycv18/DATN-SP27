@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rngTu, vn, pt, bangMd } from './lib.mjs';
 import { kiemSo, rongLoi, caHongSo, nhanQuyetDinh } from './kiem-greybox-so.mjs';
+import { themBanLat } from '../greybox-web/src/map/lat.mjs'; // bản lật vẫn qua đủ K3 tới K9 như bản gốc
 
 const GOC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const O = 0.25;           // ô lưới đo (u)
@@ -204,7 +205,7 @@ function napGdd() {
   }
   const soH = {}, rui = {};
   for (const r of bangTu(md, '### 3.3 Loại chunk và marker', 'Loại chunk (')) { const m = r[0].match(/\((\w+)\)/)[1], s = r[5].split(' đến ').map(Number); soH[m] = [s[0], s[1] ?? s[0]]; rui[m] = r[2]; }
-  const hang = { Nam: 0, Giữa: 1, Bắc: 2 }, duPhong = {};
+  const hang = { Nam: 0, Giữa: 1, Bắc: 2, 'Cực Bắc': 3 }, duPhong = {};
   for (const r of bangTu(md, 'Map dự phòng dựng tay.', 'Hàng')) r.slice(1).forEach((c, i) => { duPhong[`${i},${hang[r[0]]}`] = { 'Lối vào Cinder': 'AN-CINDER', 'Ember Mooring': 'AN-EMBER' }[c] || c; });
   const i = md.indexOf('### 6.5 Greybox Station Cinder');
   const reg = csv(doc('config/FieldRegistry.csv')), h = reg[0], bang = {};
@@ -216,8 +217,8 @@ function napGdd() {
 export function congLech(o, cong) { const ra = []; for (const [k, id] of Object.entries(o)) { const [x, y] = k.split(',').map(Number); for (const [p, q, m] of [['E', 'W', o[`${x + 1},${y}`]], ['N', 'S', o[`${x},${y + 1}`]]]) if (m && cong[id].includes(p) !== cong[m].includes(q)) ra.push([id, p, m, q, cong[id].includes(p) ? id : m]); } return ra; }
 const HUONG = { E: [1, 0, 'W'], W: [-1, 0, 'E'], N: [0, 1, 'S'], S: [0, -1, 'N'] };
 export function congCua(J) { const c = {}; for (const k of J.Connector) (c[k.ChunkID] ||= []).push(Object.keys(PHIA).find((p) => PHIA[p] === k.Facing)); return c; }
-export function kiemDoThi(o, cong, hangCot = [4, 3]) {
-  const [C, R] = hangCot, ke = (k) => { const [x, y] = k.split(',').map(Number), ra = []; for (const [p, [dx, dy, q]] of Object.entries(HUONG)) { const m = `${x + dx},${y + dy}`; if (o[m] && cong[o[k]].includes(p) && cong[o[m]].includes(q)) ra.push(m); } return ra; };
+export function kiemDoThi(o, cong, L) {
+  const C = L.GridColumns, R = L.GridRows, ke = (k) => { const [x, y] = k.split(',').map(Number), ra = []; for (const [p, [dx, dy, q]] of Object.entries(HUONG)) { const m = `${x + dx},${y + dy}`; if (o[m] && cong[o[k]].includes(p) && cong[o[m]].includes(q)) ra.push(m); } return ra; };
   const den = new Set(), q = []; for (let y = 0; y < R; y++) if (cong[o[`0,${y}`]]?.includes('W')) { den.add(`0,${y}`); q.push(`0,${y}`); }
   while (q.length) for (const m of ke(q.pop())) if (!den.has(m)) { den.add(m); q.push(m); }
   let canh = 0; for (const k of den) canh += ke(k).filter((m) => den.has(m)).length; canh /= 2;
@@ -225,8 +226,8 @@ export function kiemDoThi(o, cong, hangCot = [4, 3]) {
   const xem = new Set(); let cum = 0; for (const k of den) if (!xem.has(k)) { cum++; const s = [k]; xem.add(k); while (s.length) for (const m of ke(s.pop())) if (!xem.has(m)) { xem.add(m); s.push(m); } }
   return { den: den.size, tong: C * R, vong: canh - den.size + cum, cotTayMo: Array.from({ length: R }, (_, y) => cong[o[`0,${y}`]]?.includes('W')).every(Boolean), ke };
 }
-export function ghep(J, seed) {
-  const L = J.MapLayout.find((m) => m.GenerationMode === 'AnchoredProcedural'), cong = congCua(J), theo = Object.fromEntries(J.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c]));
+export function ghep(tho, seed) {
+  const J = themBanLat(tho), goc = (c) => c.MirrorOf ?? c.ChunkDefinitionID, L = J.MapLayout.find((m) => m.GenerationMode === 'AnchoredProcedural'), cong = congCua(J), theo = Object.fromEntries(J.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c]));
   const kho = J.ChunkDefinition.filter((c) => !c.IsAnchor), neo = {};
   for (const a of J.MapAnchorInstance) if (a.LayoutID === L.MapLayoutID && a.ChunkID) neo[a.GridPosition.join(',')] = a.ChunkID;
   const thuTu = J.GeneratorSettings.CellOrder.map((c) => c.join(',')), khu = J.GeneratorSettings.ColumnDepthTags;
@@ -237,7 +238,7 @@ export function ghep(J, seed) {
       const ung = kho.filter((c) => {
         const id = c.ChunkDefinitionID; if (dung.has(id) || !c.DepthTags.includes(khu[x])) return false;
         if (x === 0 && !cong[id].includes('W')) return false;
-        let noi = x === 0; for (const [p, [dx, dy, q]] of Object.entries(HUONG)) { const m = o[`${x + dx},${y + dy}`]; if (m && J.GeneratorSettings.RequireMatchingConnectors && cong[id].includes(p) !== cong[m].includes(q)) return false; if (m && cong[id].includes(p) && cong[m].includes(q)) { if (c.RiskTag === 'High' && theo[m].RiskTag === 'High') return false; noi = true; } }
+        let noi = x === 0; for (const [p, [dx, dy, q]] of Object.entries(HUONG)) { const m = o[`${x + dx},${y + dy}`]; if (m && goc(theo[m]) === goc(c)) return false; if (m && J.GeneratorSettings.RequireMatchingConnectors && cong[id].includes(p) !== cong[m].includes(q)) return false; if (m && cong[id].includes(p) && cong[m].includes(q)) { if (c.RiskTag === 'High' && theo[m].RiskTag === 'High') return false; noi = true; } }
         return noi;
       });
       if (!ung.length) { hong = true; break; }
@@ -245,27 +246,30 @@ export function ghep(J, seed) {
       o[k] = chon.ChunkDefinitionID; dung.add(chon.ChunkDefinitionID);
     }
     if (hong) continue;
-    const g = kiemDoThi(o, cong); if (g.den === g.tong && g.vong >= L.MinimumAlternateRoutes && g.cotTayMo) {
-      const beacon = J.SpawnMarker.filter((m) => m.MarkerType === 'Beacon' && Object.entries(o).some(([k, id]) => id === m.ChunkID && +k.split(',')[0] >= 1)).map((m) => m.SpawnMarkerID);
-      return { o, lan: lan + 1, beacon: beacon.length ? beacon[r.int(beacon.length)] : null };
+    const g = kiemDoThi(o, cong, L); if (g.den === g.tong && g.vong >= L.MinimumAlternateRoutes && g.cotTayMo) {
+      const beacon = J.SpawnMarker.filter((m) => m.MarkerType === 'Beacon' && Object.entries(o).some(([k, id]) => id === m.ChunkID && J.GeneratorSettings.BeaconDepthTags.includes(khu[+k.split(',')[0]]))).map((m) => m.SpawnMarkerID);
+      if (!beacon.length) continue;
+      return { o, lan: lan + 1, beacon: beacon[r.int(beacon.length)] };
     }
   }
   return null;
 }
-const inMap = (o) => [2, 1, 0].map((y) => [0, 1, 2, 3].map((x) => o[`${x},${y}`].padEnd(9)).join(' ')).join('\n');
+const inMap = (o) => { const k = Object.keys(o).map((c) => c.split(',').map(Number)), day = (i) => [...new Set(k.map((c) => c[i]))].sort((a, b) => a - b); return day(1).reverse().map((y) => day(0).map((x) => o[`${x},${y}`].padEnd(9)).join(' ')).join('\n'); };
 
 // Mã bố cục: đổi bất cứ thứ gì ảnh hưởng hình dạng map thì mã đổi theo, để không quên tăng LayoutVersion.
-export function maBoCuc(J) { let h = 0x811c9dc5; for (const c of JSON.stringify([J.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.Weight, c.Obstacles]), J.Connector, J.SpawnMarker, J.HazardPlacement, J.MapBounds, J.FallbackLayout, J.GeneratorSettings, J.CinderScene])) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
+export function maBoCuc(J) { let h = 0x811c9dc5; for (const c of JSON.stringify([J.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.Weight, c.Obstacles]), J.Connector, J.SpawnMarker, J.HazardPlacement, J.MapBounds, J.FallbackLayout, J.GeneratorSettings, J.CinderScene, J.Landmark.map((l) => l.Obstacles)])) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
 // ---------- kiểm ----------
-export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = false } = {}) {
+export function kiem(tho, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = false } = {}) {
   const G = napGdd(), loi = [], canh = [], bang = [], sai = (ma, s) => loi.push({ ma, s });
   const ket = { bang, soDo: {} };
+  let J = tho;
   // K1 định dạng
   const BAT = ['schemaVersion', 'LayoutVersion', 'LayoutHash', 'Meta', 'MapLayout', 'ZoneDefinition', 'ChunkDefinition', 'Connector', 'SpawnMarker', 'HazardProfile', 'Landmark', 'MapAnchorInstance', 'PlayerMovement', 'DashProfile', 'OxygenProfile', 'OxyWarningProfile', 'ExtractionProfile', 'LayerVisualProfile', 'HazardMotion', 'HazardPlacement', 'FallbackLayout', 'GeneratorSettings', 'CinderScene', 'TempValues', 'NavigationProfile', 'PlaytestThresholds', 'FieldStatus'];
   for (const k of BAT) if (J[k] === undefined) sai('K1', `Thiếu khóa gốc ${k}`);
   if (loi.length) return { loi, canh, ket };
+  J = themBanLat(tho);
   (function di(v, d) { if (v && typeof v === 'object') { if (!Array.isArray(v)) for (const k of Object.keys(v)) if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(k)) sai('K1', `Khóa không phải ASCII: ${d}.${k}`); for (const k in v) di(v[k], `${d}.${k}`); } else if (typeof v === 'number' && !Number.isFinite(v)) sai('K1', `Số không hợp lệ ở ${d}`); })(J, 'goc');
-  const MO_RONG = { ChunkDefinition: ['ChunkName', 'RecognitionMark', 'IsAnchor', 'Obstacles'], MapAnchorInstance: ['ChunkID'] };
+  const MO_RONG = { ChunkDefinition: ['ChunkName', 'RecognitionMark', 'IsAnchor', 'Obstacles', 'MirrorOf'], MapAnchorInstance: ['ChunkID'], HazardPlacement: ['Mirror'], SpawnMarker: ['Mirror'], Landmark: ['Obstacles'] };
   for (const [t, rows] of Object.entries(J)) {
     if (!Array.isArray(rows) || !G.bang[t]) continue;
     const f = G.bang[t], ids = new Set(), kId = `${t}ID`;
@@ -298,14 +302,15 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
   for (const t of ['PlayerMovement', 'DashProfile', 'ExtractionProfile', 'OxyWarningProfile', 'MapLayout']) for (const [k, d] of Object.entries(G.bang[t])) if (/^(decimal|int)$/.test(d.kieu) && d.macDinh !== '' && d.macDinh !== 'null' && J[t][0][k] !== +d.macDinh) sai('K2', `${t}.${k} = ${J[t][0][k]}, FieldRegistry ghi ${d.macDinh}`);
   for (const l of J.LayerVisualProfile) for (const [k, v] of [['Parallax', l.Parallax], ['Fog', l.Fog], ['BrightnessCap', l.BrightnessCap]]) { const r = G.vd.find((x) => x[0] === 'LayerVisualProfile' && x[1] === l.LayerID && x[2] === k); if (r && +r[3] !== v) sai('K2', `${l.LayerID}.${k} = ${v}, VisualDepth.csv ghi ${r[3]}`); }
   if (!Number.isInteger(J.LayoutVersion) || J.LayoutVersion < 1) sai('K2', 'LayoutVersion phải là số nguyên từ 1');
-  if (maBoCuc(J) !== J.LayoutHash) sai('K0', `Bố cục đã đổi mà LayoutHash chưa đổi. Tăng LayoutVersion rồi ghi LayoutHash = "${maBoCuc(J)}"`);
+  if (maBoCuc(tho) !== J.LayoutHash) sai('K0', `Bố cục đã đổi mà LayoutHash chưa đổi. Tăng LayoutVersion rồi ghi LayoutHash = "${maBoCuc(tho)}"`);
   for (const [t, rows] of Object.entries(J)) if (Array.isArray(rows) && G.bang[t]) for (const [k, d] of Object.entries(G.bang[t])) if (rows.every((r) => r[k] === null) && d.trangThai === 'TBD' && /^(decimal|int)$/.test(d.kieu) && !J.TempValues.some((v) => v.Table === t && v.Field === k)) canh.push(`${t}.${k} là TBD, chưa có giá trị tạm trong TempValues`);
   // K12 số, nhãn, khung map
   loi.push(...kiemSo(J, { ...G, sdf, theo, hzId, mkId, daiVung: (h, x, y) => cachVung(h, P, [x, y]) }));
   if (chiSo) return { loi, canh, ket };
   // K2 marker, cổng so với map.md
   const dem = (id, t) => (mk[id] || []).filter((m) => m.MarkerType === t).length;
-  for (const [id, g] of Object.entries(G.chunk)) {
+  const duoi = J.GeneratorSettings.MirrorSuffix, khoGdd = Object.entries(G.chunk).flatMap(([id, g]) => [[id, g], ...(duoi ? [[id + duoi, { ...g, cong: g.cong.slice(0, 2) + g.cong[3] + g.cong[2] }]] : [])]);
+  for (const [id, g] of khoGdd) {
     const c = theo[id]; if (!c) { sai('K2', `Thiếu chunk ${id}`); continue; }
     const mo = ['W', 'E', 'N', 'S'].map((p) => (cong[id]?.includes(p) ? 1 : 0)).join('');
     if (mo !== g.cong) sai('K2', `${id}: cổng ${mo}, map.md ghi ${g.cong}`);
@@ -316,7 +321,7 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
     if (c.ChunkType !== g.loai || c.RiskTag !== G.rui[g.loai]) sai('K2', `${id}: loại hoặc rủi ro sai`);
     if (c.DepthTags.join() !== g.khu.join()) sai('K2', `${id}: DepthTags ${c.DepthTags.join()}, map.md ghi ${g.khu.join()}`);
   }
-  for (const c of J.ChunkDefinition) if (!c.IsAnchor && !G.chunk[c.ChunkDefinitionID]) sai('K2', `Chunk lạ ${c.ChunkDefinitionID}`);
+  for (const c of J.ChunkDefinition) if (!c.IsAnchor && !G.chunk[c.MirrorOf ?? c.ChunkDefinitionID]) sai('K2', `Chunk lạ ${c.ChunkDefinitionID}`);
   if (dem('AN-EMBER', 'Resource') !== 6 || dem('AN-EMBER', 'Creature') !== 1 || dem('AN-EMBER', 'Hazard') !== 0 || cong['AN-EMBER']?.length !== 4) sai('K2', 'Ember Mooring phải có 6 tài nguyên, 1 Driftlife, 0 hazard, mở bốn phía');
   if ([...(cong['AN-CINDER'] || [])].sort().join('') !== 'ESW') sai('K2', 'Lối vào Cinder phải mở tây, đông, nam');
   for (const k of J.Connector) { const p = Object.keys(PHIA).find((q) => PHIA[q] === k.Facing); if (!p || k.Position.join() !== TAM[p].join() || k.PassageWidth !== 8) sai('K2', `${k.ConnectorID}: vị trí, hướng hoặc bề rộng cổng sai`); }
@@ -355,17 +360,21 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
     const chinh = loiRong(L, tu); if (chinh < 6) sai('K5', `${id}: lối nối các cổng chỉ rộng ${vn(chinh, 2)} u, cần 6`);
     // K6 marker
     const main = vung(L, 1.5, tu.map((q) => L.at(...q)));
+    const toi = (x, y) => { for (let a = -1.5; a <= 1.5; a += O) for (let b = -1.5; b <= 1.5; b += O) if (Math.hypot(a, b) <= 1.5) { const k = L.at(x + a, y + b); if (k >= 0 && main[k]) return true; } return false; };
     for (const m of ms) {
       const [x, y] = m.LocalPosition, ten = m.SpawnMarkerID;
       if (m.MarkerType === 'Hazard') continue;
       const ho = Math.min(...ds.map((o) => sdf(o, x, y)), 99); if (ho < 0.6) sai('K6', `${ten}: nằm trong hoặc sát vật cản, hở ${vn(ho, 2)} u`);
       for (const o of ds) for (let s = 0; s <= o.Height - 1; s += 0.1) if (sdf(o, x - s * Math.SQRT1_2, y - s * Math.SQRT1_2) < 0) { sai('K6', `${ten}: bị ${o.ObstacleID} cao ${vn(o.Height, 1)} u che hết khi nhìn từ camera`); break; }
       if (x < 2 || y < 2 || x > 38 || y > 22) sai('K6', `${ten}: cách ranh chunk dưới 2 u`);
-      let toi = false; for (let a = -1.5; a <= 1.5; a += O) for (let b = -1.5; b <= 1.5; b += O) if (Math.hypot(a, b) <= 1.5) { const k = L.at(x + a, y + b); if (k >= 0 && main[k]) toi = true; }
-      if (!toi) sai('K6', `${ten}: không tới được bằng lối rộng 3 u`);
+      if (!toi(x, y)) sai('K6', `${ten}: không tới được bằng lối rộng 3 u`);
       for (const n of ms) if (n !== m && n.MarkerType !== 'Hazard') { const d = Math.hypot(x - n.LocalPosition[0], y - n.LocalPosition[1]); if (d < Math.max(m.MinSpacing, n.MinSpacing) - 0.001) sai('K6', `${ten} và ${n.SpawnMarkerID}: cách ${vn(d, 2)} u, cần ${m.MinSpacing}`); }
       for (const h of hs) { const d = cachVung(h, P, m.LocalPosition); if (m.MarkerType === 'Resource' && d < 2 - 0.001) sai('K6', `${ten}: cách vùng ${h.HazardPlacementID} ${vn(d, 2)} u, cần 2`); if (m.MarkerType === 'Beacon' && d < 8 - 0.001) sai('K6', `${ten}: Beacon cách ${h.HazardPlacementID} ${vn(d, 2)} u, cần 8`); }
-      const tags = m.HabitatTags; if (m.MarkerType === 'Creature' && !c.IsAnchor) { const dien = c.ChunkType === 'LargeWreck' || G.chunk[id]?.H.includes('H02'), vun = c.ChunkType === 'OpenArea' || c.ChunkType === 'CreatureNest'; if (dien && !tags.includes('PoweredWreck')) sai('K6', `${ten}: thiếu tag PoweredWreck`); if (vun && !tags.includes('SmallDebris')) sai('K6', `${ten}: thiếu tag SmallDebris`); }
+      const tags = m.HabitatTags; if (m.MarkerType === 'Creature' && !c.IsAnchor) { const dien = c.ChunkType === 'LargeWreck' || G.chunk[c.MirrorOf ?? id]?.H.includes('H02'), vun = c.ChunkType === 'OpenArea' || c.ChunkType === 'CreatureNest'; if (dien && !tags.includes('PoweredWreck')) sai('K6', `${ten}: thiếu tag PoweredWreck`); if (vun && !tags.includes('SmallDebris')) sai('K6', `${ten}: thiếu tag SmallDebris`); }
+    }
+    for (const p of J.OxygenCachePoint.filter((q) => q.ChunkID === id)) {
+      const [x, y] = p.LocalPosition, ho = Math.min(...ds.map((o) => sdf(o, x, y)), 99);
+      if (ho < 0.6 || !toi(x, y)) sai('K6', `${p.OxygenCachePointID}: Oxygen Cache sát vật cản (hở ${vn(ho, 2)} u) hoặc không tới được bằng lối rộng 3 u`);
     }
     const rs = ms.filter((m) => m.MarkerType === 'Resource'); if (!c.IsAnchor || rs.length) for (const m of rs) { const n = rs.filter((q) => q !== m && Math.hypot(q.LocalPosition[0] - m.LocalPosition[0], q.LocalPosition[1] - m.LocalPosition[1]) <= 4.001).length; if (n < 1) sai('K6', `${m.SpawnMarkerID}: đứng lẻ, cụm cần 2 đến 3 node trong 4 u`); if (n > 2) sai('K6', `${m.SpawnMarkerID}: cụm quá 3 node`); }
     for (const h of hs) if (h.HazardProfileID === 'H02') { const g = rs.filter((m) => cachVung(h, P, m.LocalPosition) <= 4).length; if (!g) sai('K6', `${h.HazardPlacementID}: không có node nào trong 2 đến 4 u, thiếu mặt cơ hội`); }
@@ -400,7 +409,7 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
   let capMin = Infinity, soCap = 0;
   const xa = new Map(J.ChunkDefinition.map((c) => [c.ChunkDefinitionID, c.Obstacles]));
   for (const [a, A] of xa) for (const [b, B] of xa) for (const [dx, dy] of [[40, 0], [0, 24], [40, 24], [-40, 24]]) {
-    if (a === b) continue; soCap++;
+    if (a === b || (!(dx && dy) && (theo[a].MirrorOf ?? a) === (theo[b].MirrorOf ?? b))) continue; soCap++; // bản gốc và bản lật không đứng kề nhau, chỉ gặp nhau chéo góc
     const lay = (ds, x, y) => ds.map((o) => doi(o, x, y)).filter((o) => { const v = bao(o); return dx === 0 || (dx > 0 ? v[2] > 33 && v[0] < 47 : v[2] > -7 && v[0] < 7); }).filter((o) => { const v = bao(o); return dy === 0 || (v[3] > 17 && v[1] < 31); });
     const t = lay(A, 0, 0), u = lay(B, dx, dy), S = new Set(t);
     // chỉ cặp vật cản khác chunk. Vật cản lấp giữa của hai chunk còn lại quanh góc chưa biết nên đây là phép kiểm chặt
@@ -416,12 +425,14 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
   // K9 map ghép
   const rong = J.TempValues.find((t) => t.Table === 'ExtractionProfile' && t.Field === 'CorridorWidth')?.Value ?? J.ExtractionProfile[0].CorridorWidth;
   if (!(rong > 0)) sai('K9', 'Không có bề rộng Recovery Corridor');
-  const dungMap = (o) => { const ds = [hop(-rong - 4, -4, -rong, 76), hop(-rong - 4, -4, 172, 0), hop(-rong - 4, 72, 172, 76), hop(160, 0, 172, 72)]; for (const [k, id] of Object.entries(o)) { const [x, y] = k.split(',').map(Number); for (const b of theo[id].Obstacles) ds.push({ ...doi(b, x * 40, y * 24), ObstacleID: `${id}:${b.ObstacleID}` }); } return ds; };
+  const LM = J.MapLayout.find((m) => m.GenerationMode === 'AnchoredProcedural'), RX = LM.GridColumns * 40, RZ = LM.GridRows * 24, laXa = (x) => J.GeneratorSettings.BeaconDepthTags.includes(J.GeneratorSettings.ColumnDepthTags[x]);
+  const dungMap = (o) => { const ds = [hop(-rong - 4, -4, -rong, RZ + 4), hop(-rong - 4, -4, RX + 12, 0), hop(-rong - 4, RZ, RX + 12, RZ + 4), hop(RX, 0, RX + 12, RZ)]; for (const [k, id] of Object.entries(o)) { const [x, y] = k.split(',').map(Number); for (const b of theo[id].Obstacles) ds.push({ ...doi(b, x * 40, y * 24), ObstacleID: `${id}:${b.ObstacleID}` }); } for (const l of J.Landmark) for (const b of l.Obstacles || []) ds.push({ ...doi(b, ...l.Position), ObstacleID: `${l.LandmarkID}:${b.ObstacleID}` }); return ds; };
   const doMap = (o, ten, day) => {
     const ds = dungMap(o), k = kheHep(ds, 3); for (const e of k.loi) sai('K9', `${ten}: khe ${e.a} và ${e.b} chỉ ${vn(e.d, 2)} u`);
-    const L = do1(luoi(-rong, 0, 160, 72), ds), goc = L.at(-rong / 2, 36), v3 = vung(L, 2.95, [goc]), v15 = vung(L, 1.5, [goc]), v0 = vung(L, R_NGUOI, [goc]);
+    // bu: Recovery Corridor rộng đúng 6 u, tâm rơi vào ranh ô lưới nên đọc thấp nửa ô. Trong map không bù.
+    const L = do1(luoi(-rong, 0, RX, RZ), ds), goc = L.at(-rong / 2, 36), bu = { ...L, c: L.c.map((v, q) => (L.xy(q)[0] < 0 ? v + O / 2 : v)) }, v3 = vung(bu, 2.95, [goc]), v15 = vung(L, 1.5, [goc]), v0 = vung(L, R_NGUOI, [goc]);
     for (const [a, p, b, q, mo] of congLech(o, cong)) sai('K9', `${ten}: cổng lệch, ${a} phía ${p} và ${b} phía ${q}, chỉ ${mo} mở nên bên đó thành ngõ cụt`);
-    const g = kiemDoThi(o, cong); if (g.den !== g.tong) sai('K9', `${ten}: ${g.tong - g.den} chunk không về được Corridor`); if (g.vong < 1) sai('K9', `${ten}: không có đường vòng`); if (!g.cotTayMo) sai('K9', `${ten}: cột 1 có chunk đóng phía hành lang`);
+    const g = kiemDoThi(o, cong, LM); if (g.den !== g.tong) sai('K9', `${ten}: ${g.tong - g.den} chunk không về được Corridor`); if (g.vong < 1) sai('K9', `${ten}: không có đường vòng`); if (!g.cotTayMo) sai('K9', `${ten}: cột 1 có chunk đóng phía hành lang`);
     for (const c of Object.keys(o)) { const [x, y] = c.split(',').map(Number); for (const m of g.ke(c)) { const [a, b] = m.split(',').map(Number), q = [a === x ? x * 40 + 20.1 : Math.max(a, x) * 40 + 0.1, b === y ? y * 24 + 12.1 : Math.max(b, y) * 24 + 0.1]; if (!v3[L.at(...q)]) sai('K9', `${ten}: cổng giữa ${o[c]} và ${o[m]} không nối với Corridor bằng lối 6 u`); } }
     for (const [c, id] of Object.entries(o)) { const [x, y] = c.split(',').map(Number); for (const m of mk[id] || []) if (m.MarkerType !== 'Hazard') { const px = x * 40 + m.LocalPosition[0], py = y * 24 + m.LocalPosition[1]; let t = false; for (let a = -1.5; a <= 1.5; a += O) for (let b = -1.5; b <= 1.5; b += O) if (Math.hypot(a, b) <= 1.5) { const q = L.at(px + a, py + b); if (q >= 0 && v15[q]) t = true; } if (!t) sai('K9', `${ten}: ${m.SpawnMarkerID} không về được Corridor bằng lối 3 u`); } }
     const cinder = J.Landmark.find((l) => l.LandmarkType === 'Story'), cua = [cinder.Position[0], cinder.Position[1] - 3.1]; if (!v3[L.at(...cua)]) sai('K9', `${ten}: không tới được cửa Cinder bằng lối 6 u`);
@@ -436,9 +447,10 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
   if (new Set(Object.values(o)).size !== Object.keys(o).length) sai('K9', 'Map dự phòng dùng một chunk hai lần');
   for (const [k, id] of Object.entries(o)) { const c = theo[id], kv = J.GeneratorSettings.ColumnDepthTags[+k.split(',')[0]]; if (!c.DepthTags.includes(kv)) sai('K9', `Map dự phòng: ${id} không được đặt ở khu ${kv}`); }
   for (const l of congLech(G.duPhong, cong)) canh.push(`Bảng map dự phòng trong map.md mục 6.4 lệch cổng: ${l[0]} phía ${l[1]} và ${l[2]} phía ${l[3]}, chỉ ${l[4]} mở`);
-  if (Object.keys(o).length !== 12) sai('K9', 'Map dự phòng phải đủ 12 ô');
-  if (mkId[F.BeaconMarkerID]?.ChunkID !== 'G-M04' || mkId[F.AlternateBeaconMarkerID]?.ChunkID !== 'G-X02') sai('K9', 'Beacon map dự phòng phải ở G-M04, dự bị ở G-X02');
+  const soO = LM.GridColumns * LM.GridRows; if (Object.keys(o).length !== soO) sai('K9', `Map dự phòng phải đủ ${soO} ô`);
+  for (const b of [F.BeaconMarkerID, F.AlternateBeaconMarkerID]) { const c = Object.entries(o).find(([, v]) => v === mkId[b]?.ChunkID); if (mkId[b]?.MarkerType !== 'Beacon' || !c || !laXa(+c[0].split(',')[0])) sai('K9', `Beacon map dự phòng ${b} phải ở khu ${J.GeneratorSettings.BeaconDepthTags.join(', ')}`); }
   if (loi.some((e) => e.ma === 'K9')) return { loi, canh, ket };
+  if (Object.keys(G.duPhong).length !== soO) sai('K9', `Bảng map dự phòng ở map.md mục 6.4 có ${Object.keys(G.duPhong).length} ô, cần ${soO}`);
   const M = doMap(o, 'Map dự phòng', true), viTri = (id) => { const c = Object.entries(o).find(([, v]) => v === mkId[id].ChunkID)[0].split(',').map(Number), p = mkId[id].LocalPosition; return [c[0] * 40 + p[0], c[1] * 24 + p[1]]; };
   // hazard đang bật trên map dự phòng: lối 3 u tới mọi chunk và cửa Cinder ở mọi thời điểm
   const bat = F.ActiveHazardPlacementIDs.map((id) => { const h = hzId[id]; if (!h) { sai('K9', `Hazard bật không có: ${id}`); return null; } const c = Object.entries(o).find(([, v]) => v === mkId[h.SpawnMarkerID].ChunkID)[0].split(',').map(Number), d = (p) => [p[0] + c[0] * 40, p[1] + c[1] * 24]; return { ...h, Start: d(h.Start), End: d(h.End) }; }).filter(Boolean);
@@ -449,11 +461,19 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
   // nội dung mẫu
   const S = F.SpawnSample, cot = (id) => +Object.entries(o).find(([, v]) => v === id)[0].split(',')[0];
   for (const s of S) { const m = mkId[s.SpawnMarkerID]; if (!m || !Object.values(o).includes(m.ChunkID)) sai('K9', `Nội dung mẫu trỏ marker không có trên map: ${s.SpawnMarkerID}`); else if ((m.MarkerType === 'Creature') !== (s.ContentType === 'CreatureDefinition')) sai('K9', `${s.SpawnMarkerID}: nội dung sai loại marker`); else if (s.ContentID === 'DL-G05' && !m.HabitatTags.includes('PoweredWreck')) sai('K9', `${s.SpawnMarkerID}: Arc Eel cần PoweredWreck`); }
-  const nR = S.filter((s) => s.ContentType !== 'CreatureDefinition' && mkId[s.SpawnMarkerID]?.ChunkID !== 'AN-EMBER').length, nD = S.length - nR - 6 - 1;
-  const tR = Object.values(o).filter((x) => x !== 'AN-EMBER').reduce((s, x) => s + dem(x, 'Resource'), 0), tD = Object.values(o).filter((x) => x !== 'AN-EMBER').reduce((s, x) => s + dem(x, 'Creature'), 0);
-  if (nR !== Math.round(tR * 0.25) || nD !== Math.round(tD * 0.35)) sai('K9', `Nội dung mẫu ${nR} tài nguyên, ${nD} Driftlife, cần ${Math.round(tR * 0.25)} và ${Math.round(tD * 0.35)}`);
-  const D = quang(M.L, [0.1, 36.1]), veR = (p) => { const E = quang(M.L, p); let m = Infinity; for (let y = 0.1; y < 72; y += 0.5) m = Math.min(m, E([-0.1, y])); return m; };
-  const moc = [['Cửa Station Cinder', M.cua], [`Beacon ${F.BeaconMarkerID}`, viTri(F.BeaconMarkerID)], [`Beacon ${F.AlternateBeaconMarkerID}`, viTri(F.AlternateBeaconMarkerID)], ['Tâm chunk xa hàng giữa', [140.1, 38]], ['Cuối khu Xa, y = 36', [158, 36]]];
+  let nR = 0, nD = 0, tR = 0, tD = 0; const SP = J.SpawnProfile[0];
+  for (const kv of ['Near', 'Mid', 'Far']) {
+    const ds = Object.entries(o).filter(([k, x]) => x !== 'AN-EMBER' && J.GeneratorSettings.ColumnDepthTags[+k.split(',')[0]] === kv).map(([, x]) => x), he = SP[`DensityMultiplier${kv}`];
+    const co = (dl) => S.filter((s) => (s.ContentType === 'CreatureDefinition') === dl && ds.includes(mkId[s.SpawnMarkerID]?.ChunkID)).length, mk = (loai) => ds.reduce((s, x) => s + dem(x, loai), 0);
+    const r = co(false), d = co(true), mr = mk('Resource'), md = mk('Creature'), cr = Math.round(mr * SP.ResourceMarkerFillRatio * he), cd = Math.round(md * SP.CreatureMarkerFillRatio * he);
+    if (r !== cr || d !== cd) sai('K9', `Nội dung mẫu khu ${kv}: ${r} tài nguyên, ${d} Driftlife, cần ${cr} và ${cd}`);
+    nR += r; nD += d; tR += mr; tD += md;
+  }
+  const RN = J.SpawnRules[0].RequiredNodes, gan = new Set(Object.entries(o).filter(([k, x]) => x !== 'AN-EMBER' && RN.DepthTags.includes(J.GeneratorSettings.ColumnDepthTags[+k.split(',')[0]])).map(([, x]) => x));
+  for (const { ContentID: id, Count: n } of RN.MinCount) { const co = S.filter((s) => s.ContentID === id && gan.has(mkId[s.SpawnMarkerID]?.ChunkID)).length; if (co < n) sai('K9', `Nội dung mẫu có ${co} ${id} ở khu ${RN.DepthTags.join(', ')}, cần ít nhất ${n}`); }
+  if (S.length !== nR + nD + 7) sai('K9', `Nội dung mẫu có ${S.length - nR - nD} dòng ở Ember Mooring, cần 6 SLV-101 và 1 Driftmoth`);
+  const D = quang(M.L, [0.1, 36.1]), veR = (p) => { const E = quang(M.L, p); let m = Infinity; for (let y = 0.1; y < RZ; y += 0.5) m = Math.min(m, E([-0.1, y])); return m; };
+  const moc = [['Cửa Station Cinder', M.cua], [`Beacon ${F.BeaconMarkerID}`, viTri(F.BeaconMarkerID)], [`Beacon ${F.AlternateBeaconMarkerID}`, viTri(F.AlternateBeaconMarkerID)], ['Cuối khu Gần, y = 36', [80, 36]], ['Cuối khu Giữa, y = 36', [160, 36]], ['Cuối khu Xa, y = 36', [RX - 2, 36]]];
   ket.soDo.duPhong = { ...M, lat, tR, tD, nR, nD, moc: moc.map(([t, p]) => [t, p, D(p), veR(p)]) };
 
   // K10 Station Cinder
@@ -471,7 +491,7 @@ export function kiem(J, { soSeed = 1000, seedDo = 24, nhanh = false, chiSo = fal
       for (const it of [...C.Beacons, ...C.Props]) { const [x, y] = it.Position; let t = false; const R = 2 + (it.Collider?.Radius || 0); for (let a = -R; a <= R; a += O) for (let b = -R; b <= R; b += O) if (Math.hypot(a, b) <= R) { const q = K.at(x + a, y + b); if (q >= 0 && v[q]) t = true; } if (!t) sai('K10', `Cinder ${it.BeaconID || it.PropID}: không tới được trong 2 u`); }
       for (const h of C.HazardPlacement) { const d = daiHz(h); if (h.HazardProfileID === 'H02' && (d < 4 || d > 8)) sai('K10', `${h.HazardPlacementID}: tia dài ${vn(d, 2)}`); for (const p of latH01(h, 0.25)) if (h.HazardProfileID === 'H01' && Math.min(...w.map((o) => sdf(o, ...p))) < 0.75) { sai('K10', `${h.HazardPlacementID}: cắt vách`); break; } }
       const h1 = C.HazardPlacement.filter((h) => h.HazardProfileID === 'H01'), Q = do1(chep(K), [...h1.map((h) => thanh(h.Start, h.End, 2)), ...h1.flatMap((h) => [tron(...h.Start, 1), tron(...h.End, 1)]), ...C.HazardPlacement.filter(dangTia).map((h) => vungHz(h, P))]);
-      const n = loiRong(Q, [[0.4, 6.1], [22.1, 6.1], [39.1, 6.1], [54.1, 6.1], Zc.C7.Probe]); if (n < 3) sai('K10', `Cinder: lối né khi mọi hazard bật chỉ ${vn(n, 2)} u`); ket.soDo.cinderNe = n;
+      const n = loiRong(Q, [[0.4, 6.1], [22.1, 6.1], [39.1, 6.1], [54.1, 6.1], Zc.C7.Probe]); if (n < 2 * R3U) sai('K10', `Cinder: lối né khi mọi hazard bật chỉ ${vn(n, 2)} u`); ket.soDo.cinderNe = n;
     }
   }
   if (nhanh) return { loi, canh, ket };
@@ -514,10 +534,14 @@ export function caHong() {
     ['Đặt khối tạo khe 2 u trong G-M01', 'K4', (J) => { const c = ch(J, 'G-M01'), o = c.Obstacles.find((q) => q.Role === 'Interior'), b = bao(o); c.Obstacles.push(vat(b[2] + 3, (b[1] + b[3]) / 2, 2, 2)); }],
     ['Bịt lòng hẻm của G-H01', 'K5', (J) => { ch(J, 'G-H01').Obstacles.push(vat(30, 12, 2, 12)); }],
     ['Đẩy một marker vào vật cản', 'K6', (J) => { const c = ch(J, 'G-X01'); m0(J, 'G-X01', 'Resource').LocalPosition = [...c.Obstacles[0].Center]; }],
+    ['Đẩy điểm Oxygen Cache vào vật cản', 'K6', (J) => { J.OxygenCachePoint.find((p) => p.ChunkID === 'G-X01').LocalPosition = [...ch(J, 'G-X01').Obstacles[0].Center]; }],
+    ['Trụ cửa khí lấn vào Corridor', 'K9', (J) => { for (const o of J.Landmark.find((l) => l.LandmarkID === 'LM-AIRLOCK').Obstacles) o.Center[0] = 0; }, 'lối 6 u'],
+    ['Lòng cửa khí chỉ 2,5 u', 'K9', (J) => { for (const o of J.Landmark.find((l) => l.LandmarkID === 'LM-AIRLOCK').Obstacles) o.Center[1] = Math.sign(o.Center[1]) * 1.6; }, 'khe'],
     ['Đặt Beacon sát hazard', 'K6', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-M01')); m0(J, 'G-M01', 'Beacon').LocalPosition = [h.Start[0] + 10, h.Start[1] + 3]; }],
     ['Kéo dài tia G-H01 bịt hết hẻm', 'K7', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-H01')); h.End = [h.End[0], h.Start[1] + Math.sign(h.End[1] - h.Start[1]) * 8]; }],
     ['Dời đường trôi G-M02 xuyên cánh tàu', 'K7', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-M02') && q.HazardProfileID === 'H01'); h.Start = [2, 12]; h.End = [38, 12]; }, 'cắt vật cản'],
     ['Map dự phòng ghép hai chunk lệch cổng', 'K9', (J) => { J.FallbackLayout.Cells.find((q) => q.GridPosition.join() === '2,0').ChunkID = 'G-O03'; J.FallbackLayout.Cells.find((q) => q.GridPosition.join() === '2,1').ChunkID = 'G-X03'; J.FallbackLayout.GddOverrides = [['2,0', 'G-O03', 'G-X03'], ['2,1', 'G-X03', 'G-O01']].map(([o, a, b]) => ({ GridPosition: o.split(',').map(Number), ChunkID: a, GddChunkID: b, Reason: 'ca thử' })); }, 'cổng lệch'],
+    ['Nội dung mẫu không còn SLV-104', 'K9', (J) => { for (const s of J.FallbackLayout.SpawnSample) if (s.ContentID === 'SLV-104') s.ContentID = 'SLV-105'; }, 'ít nhất 2'],
     ['Cho ghép theo seed nhận cổng lệch', 'K9', (J) => { J.GeneratorSettings.RequireMatchingConnectors = false; }, 'cổng lệch'],
     ['Bịt cửa nam của chunk Cinder ở map dự phòng', 'K5', (J) => { ch(J, 'AN-CINDER').Obstacles.push(vat(20, 5.5, 26, 3)); }],
     ['Đổi bố cục mà không tăng phiên bản', 'K0', (J) => { ch(J, 'G-M04').Obstacles[0].RotationDeg = 40; }],

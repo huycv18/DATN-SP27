@@ -21,7 +21,7 @@ Ba ý chính:
 | Kết toán chuyến | Mỗi người đúng một lần, kho nhận khi cả nhóm kết thúc | LOCKED | D-EXP-56, D-ST-01 |
 | Mất kết nối giữa chuyến | Giữ chỗ 15 giây, quá hạn tính là thất bại | LOCKED | P-GDM-07, C10 |
 | Tự lưu | Sau chuyến, sau Giờ giao thương, lúc ngủ | REFERENCE | K23 |
-| Sinh map | Host chọn seed, thử tối đa 20 lần rồi dùng map dựng tay | REFERENCE | I-CFG-03, bảng MapLayout |
+| Sinh map | Host chọn seed, thử tối đa 40 lần rồi dùng map dựng tay | REFERENCE | I-CFG-03, bảng MapLayout |
 | Camera | Isometric Rotation (45, 45, 0), orthographic, một camera cho cả game | LOCKED | Lead 2026-12-20, `DECISIONS.md` |
 | Thư viện mạng | Dev chọn, bảng so sánh ở mục 6.3 | TBD | mục 10 |
 | Sim cân bằng | Có sim chương 1 một người, `sim/chuong-1.mjs`, đọc `config/chuong-1/`. Sim cũ đã vào `tools/luu-tru/` | PROPOSED | GD-087, TBD-32 |
@@ -381,7 +381,7 @@ Luật nội dung map ở [map.md](map.md). Mục này là các bước máy ph�
 
 45. **Seed:** host tính seed theo luật 18b lúc cả nhóm Ready, gửi seed cho mọi máy. Mỗi máy tự dựng map. Bộ sinh dùng bộ số ngẫu nhiên riêng, không dùng `UnityEngine.Random` chung và không phụ thuộc thứ tự khung hình.
 46. **Các bước:** đặt Landmark và khung cố định, nối đường, ghép chunk, kiểm đi lại được, đặt nội dung theo spawn marker của từng nhóm, đặt hazard, rồi kiểm lần cuối.
-47. **Kiểm lần cuối.** Không đạt thì thử seed phụ kế tiếp, tối đa 20 lần (REFERENCE), hết lượt thì dùng map dựng tay:
+47. **Kiểm lần cuối.** Không đạt thì thử seed phụ kế tiếp, tối đa 40 lần (REFERENCE), hết lượt thì dùng map dựng tay:
    - Từ mọi mục tiêu bắt buộc có đường tới Recovery Corridor, không cần dụng cụ nào người chơi chưa có (V-010).
    - Hazard trên đường chính có đường tránh thật, đủ rộng cho nhân vật (LOCKED D-EXP-53, V-011).
    - Nội dung không dồn hết vào một góc, không có vùng trống quá lớn (V-012).
@@ -395,15 +395,15 @@ flowchart TD
   B --> C[Ghép chunk, đặt nội dung, đặt hazard]
   C --> D{Kiểm đường về, đường tránh, độ phủ}
   D -->|Đạt| E[Gửi seed, các máy cùng dựng]
-  D -->|Không đạt, chưa đủ 20 lần| B
-  D -->|Hết 20 lần| F[Dùng map dựng tay]
+  D -->|Không đạt, chưa đủ 40 lần| B
+  D -->|Hết 40 lần| F[Dùng map dựng tay]
   F --> E
   E --> G{Hash các máy khớp host}
   G -->|Khớp| H[Vào chuyến]
   G -->|Lệch| I[Ở lại trạm, ghi lỗi, không mất pha]
 ```
 
-- Bản greybox đầu dùng 4 x 3 chunk (PROPOSED I-C1-01). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
+- Bản greybox đầu dùng 6 x 4 chunk (PROPOSED I-C1-01). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
 - Map nhánh dựng tay, không dùng bộ sinh. Chỉ tài nguyên thường trong đó sinh theo seed.
 
 ## 3. Tham số
@@ -421,7 +421,7 @@ Số cân bằng ở Master Config. Bảng này là số của mạng và công 
 | Giữ chỗ khi mất kết nối | 15 giây | 10 đến 30 | Dễ vào lại | Đồng đội ít phải chờ | LOCKED P-GDM-07, TBD-06 |
 | Số lần giữ chỗ mỗi người mỗi chuyến | 1 | 1 đến 2 | Tha thứ mạng kém | Chặn rút mạng để dừng ngạt | PROPOSED |
 | Số người tối đa | 4 | cố định | | | LOCKED C1 |
-| Số lần thử sinh map | 20 | từ 1 | Ít phải dùng map dựng tay, chờ lâu hơn | Vào chuyến nhanh | REFERENCE, MapLayout |
+| Số lần thử sinh map | 40 | từ 1 | Ít phải dùng map dựng tay, chờ lâu hơn | Vào chuyến nhanh | REFERENCE, MapLayout |
 | Ghi lưu lỗi liên tiếp thì báo | 3 lần | cố định | | | PROPOSED |
 
 ## 4. Trường hợp biên
@@ -566,3 +566,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-20 | Đợt 12 Sơ cứu (Lead chốt): thêm sự kiện 74 player_first_aid_start và 75 player_first_aid_end như Event Tracking.tsv, sự kiện 15 player_oxy_share chỉ còn Chia Oxy cho đồng đội còn tỉnh, bảng quyền (host nhận Sơ cứu và chia nửa Oxy). Sim chuyến: được cứu thì Oxy người Ngạt bằng nửa Oxy người cứu (thay `oxyThoatNgat` 30), thêm giữ F 3 giây, Oxy người cứu [GIẢ ĐỊNH] 60% bình. Không đổi số khác | Lead chốt 2026-12-20 | gd-tech |
 | 2026-12-23 | Đợt 14, viết lại theo gói bàn giao 2026-12-22: bỏ schema viết riêng (chuyển sang `master-config.md`), bỏ khung giờ giao thương kiểu Dave và Sơ cứu, thêm giao dịch nguyên tử, chia Oxy liên tục, khai thác chung, xem đồng đội, kết toán một lần, đồng bộ Fabricator, sinh map theo seed. Hạn chuyến đổi từ số chuyến sang pha. Phần lớp sâu rút gọn, số chuyển sang `do-sau-thi-giac.md`. Event Tracking viết lại còn 84 sự kiện. Bỏ mục Điểm tự quyết và Phản biện khung. Sim cũ hết hiệu lực | `briefs/dot14-theo-goi-2212.md`, GD-SRC-01 | gd-tech |
 | 2026-12-23 | GD-092: mục Slot, người vào sau lấy nhân vật trống theo thứ tự Việt, Niamh, Jonas, Mei thay cho slot trống thấp nhất | DECISIONS 2026-12-23 | Tech Lead |
+| 2026-12-24 | Sinh map thử tối đa 40 lần, greybox dùng 6 x 4 chunk | `map.md` mục 3.1, 3.8 | gd-world |

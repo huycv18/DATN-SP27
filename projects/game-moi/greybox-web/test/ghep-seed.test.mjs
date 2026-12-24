@@ -3,6 +3,7 @@ import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import { ghep } from '../../tools/kiem-greybox.mjs';
 import { ghepBoCuc, raiNoiDung, zoneDistance } from '../src/map/ghep.mjs';
 import { loadMapData } from '../src/map/load.mjs';
+import { themBanLat } from '../src/map/lat.mjs';
 import * as map from '../src/map/index.mjs';
 
 const data = docJson('../ban-giao/greybox-web/greybox-map.json');
@@ -57,6 +58,24 @@ test('1000 seed khớp ghep() tham chiếu, dưới 1% dùng map dự phòng', (
   console.log(`            đạt ngay ${(firstTry / SO_SEED * 100).toFixed(0)}%, trung bình ${(attempts / (SO_SEED - fallback)).toFixed(2)} lần, dự phòng ${fallback}, ${distinct.size} bố cục khác nhau`);
 });
 
+test('bản lật bắc nam: đổi cổng và tọa độ, gọi lại không thêm nữa, không đứng kề bản gốc', () => {
+  const hai = themBanLat(data);
+  assert.equal(hai.ChunkDefinition.length, 34);
+  assert.equal(themBanLat(hai), hai);
+  const cua = (id) => hai.Connector.filter((c) => c.ChunkID === id).map((c) => `${c.ConnectorID.split(':')[1]} ${c.Position} ${c.Facing}`).sort();
+  assert.deepEqual(cua('G-M03'), ['E 40,12 0', 'S 20,0 270', 'W 0,12 180']);
+  assert.deepEqual(cua('G-M03-L'), ['E 40,12 0', 'N 20,24 90', 'W 0,12 180']);
+  const khoi = (id) => hai.ChunkDefinition.find((c) => c.ChunkDefinitionID === id).Obstacles;
+  assert.deepEqual(khoi('G-O01-L').map((o) => o.RotationDeg), khoi('G-O01').map((o) => o.RotationDeg), 'khối xoay giữ nguyên góc');
+  for (let seed = 1; seed <= 200; seed++) {
+    const o = new Map(ghepBoCuc(data, seed)?.cells.map((c) => [`${c.col},${c.row}`, c.chunkId.replace(/-L$/, '')]));
+    for (const [k, id] of o) {
+      const [x, y] = k.split(',').map(Number);
+      assert.ok(o.get(`${x + 1},${y}`) !== id && o.get(`${x},${y + 1}`) !== id, `seed ${seed}: ${id} đứng kề bản lật`);
+    }
+  }
+});
+
 test('cùng seed hai lần ra cùng kết quả, không dùng Math.random', async () => {
   await khoaNgauNhien(async () => {
     for (const seed of [1, 7, 4294967295]) {
@@ -85,12 +104,12 @@ test('quá số lần thử thì dùng map dự phòng và ghi usedFallback', ()
 const profileOf = (id) => db.HazardProfile.find((p) => p.HazardProfileID === id);
 const activeSites = (m) => m.hazardSites.filter((s) => s.byMap);
 
-test('1000 seed: 3 chunk bật hazard, chunk Thưởng luôn có, không hazard nào dưới 8 u tới Beacon', () => {
+test('1000 seed: 7 chunk bật hazard, chunk Thưởng luôn có, không hazard nào dưới 8 u tới Beacon', () => {
   const rules = db.SpawnRules[0];
   for (const m of everyMap()) {
     const active = activeSites(m);
     const chunks = new Set(active.map((s) => s.chunkId));
-    assert.equal(chunks.size, 3, `seed ${m.seed}: ${chunks.size} chunk có hazard`);
+    assert.equal(chunks.size, 7, `seed ${m.seed}: ${chunks.size} chunk có hazard`);
     for (const c of m.chunks.filter((x) => x.type === 'RewardArea')) assert.ok(chunks.has(c.id), `seed ${m.seed}: ${c.id} không có hazard`);
     const beacon = m.beacons[0];
     for (const s of active) {
@@ -111,12 +130,16 @@ test('1000 seed: số node, kg, nhóm Driftlife khớp bảng 8.1', () => {
   const kg = [];
   const groups = [];
   const near = { all: 0, eel: 0 };
+  const khu = { Near: [0, 0, 0, 0], Mid: [0, 0, 0, 0], Far: [0, 0, 0, 0] }; // node, marker node, nhóm, marker Driftlife
   for (const m of everyMap()) {
     const outside = (list) => list.filter((x) => x.chunkId !== 'AN-EMBER');
     nodes.push(outside(m.nodes).length);
     kg.push(outside(m.nodes).reduce((s, n) => s + n.averageKg, 0));
     groups.push(outside(m.creatures).length);
     const depth = new Map(m.chunks.map((c) => [c.id, c.depth]));
+    for (const n of outside(m.nodes)) khu[depth.get(n.chunkId)][0]++;
+    for (const c of outside(m.creatures)) khu[depth.get(c.chunkId)][2]++;
+    for (const k of outside(m.markers)) if (k.type === 'Resource' || k.type === 'Creature') khu[depth.get(k.chunkId)][k.type === 'Resource' ? 1 : 3]++;
     for (const c of outside(m.creatures)) {
       if (depth.get(c.chunkId) !== 'Near') continue;
       near.all++;
@@ -125,8 +148,17 @@ test('1000 seed: số node, kg, nhóm Driftlife khớp bảng 8.1', () => {
   }
   const row = (list, digits = 0) => [0.1, 0.5, 0.9].map((p) => percentile(list, p).toFixed(digits)).join(' / ');
   console.log(`            p10 / p50 / p90: node ${row(nodes)}, kg ${row(kg, 1)}, nhóm ${row(groups)}, Arc Eel khu Gần ${(near.eel / near.all * 100).toFixed(1)}%`);
-  assert.ok(Math.abs(percentile(nodes, 0.5) - 17) <= 1, `p50 node ${percentile(nodes, 0.5)}`);
-  assert.ok(Math.abs(percentile(groups, 0.5) - 7) <= 1, `p50 nhóm ${percentile(groups, 0.5)}`);
+  assert.ok(Math.abs(percentile(nodes, 0.5) - 35) <= 1, `p50 node ${percentile(nodes, 0.5)}`);
+  assert.ok(Math.abs(percentile(groups, 0.5) - 15) <= 1, `p50 nhóm ${percentile(groups, 0.5)}`);
+  for (const m of everyMap()) {
+    const gan = new Set(m.chunks.filter((c) => c.id !== 'AN-EMBER' && c.depth !== 'Far').map((c) => c.id));
+    for (const id of ['SLV-102', 'SLV-104']) assert.ok(m.nodes.filter((n) => n.contentId === id && gan.has(n.chunkId)).length >= 2, `seed ${m.seed}: thiếu ${id} ở khu Gần và Giữa`);
+  }
+  for (const [k, he] of [['Near', 0.6], ['Mid', 0.8], ['Far', 1.4]]) {
+    const [n, mn, g, mg] = khu[k];
+    console.log(`            khu ${k}: ${(n / SO_SEED).toFixed(1)} node, ${(g / SO_SEED).toFixed(1)} nhóm mỗi map, dùng ${(n / mn * 100).toFixed(1)}% và ${(g / mg * 100).toFixed(1)}% marker`);
+    assert.ok(Math.abs(n / mn - 0.25 * he) < 0.01 && Math.abs(g / mg - 0.35 * he) < 0.02, `khu ${k} lệch hệ số ${he}`);
+  }
 });
 
 test('1000 seed: luật từng chunk, Cache, Ember và chỗ đứng của marker', () => {
@@ -142,18 +174,17 @@ test('1000 seed: luật từng chunk, Cache, Ember và chỗ đứng của marke
     const ember = (list) => list.filter((x) => x.chunkId === 'AN-EMBER');
     assert.deepEqual(ember(m.nodes).map((n) => n.contentId), Array(6).fill('SLV-101'), `seed ${m.seed} node Ember`);
     assert.deepEqual(ember(m.creatures).map((c) => c.contentId), ['DL-G01'], `seed ${m.seed} Driftlife Ember`);
-    assert.equal(m.caches.length, 1);
-    const cache = m.caches[0];
-    const home = m.chunks.find((c) => c.id === cache.chunkId);
-    assert.ok(['Mid', 'Far'].includes(home.depth), `seed ${m.seed}: Cache ở khu ${home.depth}`);
+    const depthOf = (t) => m.chunks.find((c) => c.id === t.chunkId).depth;
+    assert.deepEqual(m.caches.map(depthOf), ['Mid', 'Far'], `seed ${m.seed} Cache`);
+    assert.deepEqual(m.beacons.map(depthOf), ['Far'], `seed ${m.seed} Beacon`);
     for (const chunk of m.chunks.filter((c) => c.id !== 'AN-EMBER')) {
       const here = m.nodes.filter((n) => n.chunkId === chunk.id);
       const total = m.markers.filter((k) => k.chunkId === chunk.id && k.type === 'Resource').length;
-      assert.ok(here.length <= Math.ceil(total * 0.25), `seed ${m.seed} ${chunk.id}: ${here.length}/${total} node`);
+      assert.ok(here.length <= Math.ceil(total * 0.25 * { Near: 0.6, Mid: 0.8, Far: 1.4 }[chunk.depth]), `seed ${m.seed} ${chunk.id}: ${here.length}/${total} node`);
       const scrap = here.filter((n) => n.contentId === 'SLV-101').length;
       assert.ok(scrap <= Math.max(1, Math.floor(total * 0.25)), `seed ${m.seed} ${chunk.id}: ${scrap} SLV-101`);
     }
-    for (const n of m.nodes) assert.ok(n.chunkId === 'AN-EMBER' || Math.hypot(n.x - cache.x, n.z - cache.z) >= 2.5, `seed ${m.seed}: ${n.id} sát Cache`);
+    for (const n of m.nodes) assert.ok(n.chunkId === 'AN-EMBER' || m.caches.every((k) => Math.hypot(n.x - k.x, n.z - k.z) >= 2.5), `seed ${m.seed}: ${n.id} sát Cache`);
     for (const c of m.creatures) {
       const t = token.get(c.contentId);
       assert.ok(c.count >= t.GroupMin && c.count <= t.GroupMax, `seed ${m.seed}: ${c.id} có ${c.count} con`);
@@ -171,9 +202,9 @@ test('raiNoiDung không sửa dữ liệu vào và chạy được trên dữ li
   const before = JSON.stringify(data);
   const plan = ghepBoCuc(data, 3);
   const content = raiNoiDung(data, plan, 3);
-  content.cache.LocalPosition[0] += 1;
+  content.caches[0].LocalPosition[0] += 1;
   assert.equal(JSON.stringify(data), before);
-  assert.deepEqual(Object.keys(content), ['hazardIds', 'cache', 'samples']);
+  assert.deepEqual(Object.keys(content), ['hazardIds', 'caches', 'samples']);
 });
 
 // Loang 4 hướng trên lưới 0,25 u cho người bán kính 0,4 u.

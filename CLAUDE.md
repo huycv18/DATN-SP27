@@ -42,15 +42,16 @@ Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ ho�
 - 2026-11-25: Tách nhánh `art` từ `main` (Lead: "tách 1 nhánh art ra cho t"), worktree `D:\DATN-SP27-art`. Theo luật chung của bảng nhánh.
 - 2026-11-25: Lead: "tự động commit và push". Phiên `claude-cty` tự commit khi qua cổng máy và tự push nhánh `claude-cty`. Không áp cho `main` và nhánh khác.
 - 2026-11-27: Lead làm rõ hai repo: DATN-SP27 phục vụ việc GDD, The-Novent (`huyhao27/The-Novent`) là repo code game, sản phẩm sau này. Unity project đã có ở The-Novent, thay giả định "chưa tạo Unity project" ngày 2026-11-19. Bảng ở mục Hai repo của dự án.
+- 2026-12-24: Lead: "đẩy hết vào main để main mới nhất. Bạn chuyển qua Main để làm luôn". Các phiên trên Laptop Ahy G15 làm thẳng trên `main`, thôi dùng `claude-g15`. Push `main` vẫn chờ Lead bảo từng lần.
 
 ## Nhánh theo máy
 
 | Nhánh | Ai làm | Máy | Thư mục |
 |---|---|---|---|
-| `main` | Nhánh gộp | Công ty | `D:\DATN SP27` |
+| `main` | Nhánh gộp. Claude Code trên laptop làm thẳng ở đây (2026-12-24) | Công ty và Laptop Ahy G15 | `D:\DATN SP27` và bản clone trên laptop |
 | `claude-cty` | Claude Code | Công ty | `D:\DATN-SP27-claude` (worktree) |
 | `codex-cty` | Codex | Công ty | `D:\DATN-SP27-codex` (worktree) |
-| `claude-g15` | Claude Code | Laptop Ahy G15 | bản clone trên laptop |
+| `claude-g15` | Ngừng dùng từ 2026-12-24, đã gộp hết vào `main` | Laptop Ahy G15 | không |
 | `art` | Việc art (asset 2D, art direction, ảnh mẫu) | Công ty | `D:\DATN-SP27-art` (worktree) |
 
 - Mỗi phiên chỉ commit vào nhánh của mình. Mở phiên: kiểm `git branch --show-current` đúng nhánh trong bảng, rồi `git merge main` để lấy việc mới.

@@ -86,7 +86,7 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 | Nguồn | Cách dùng | Số | Nhãn |
 |---|---|---|---|
 | Bình Oxy nhỏ mang theo | Giữ G 1,5 giây | Hồi 40, tối đa 2 bình mỗi chuyến, tổng hồi bằng bình không quá 25% dung lượng | REFERENCE (K26). Tỷ lệ 25% PROTOTYPE trong `OxygenConsumable` |
-| Emergency Oxygen Cache trên map | Giữ E tại cache | Hồi 60, giữ 2 giây, một lần, một điểm mỗi chuyến ở khu Giữa hoặc Xa khi chơi một người | Lượng hồi PROTOTYPE, còn lại PROPOSED. Co-op TBD-05 |
+| Emergency Oxygen Cache trên map | Giữ E tại cache | Hồi 60, giữ 2 giây. Khi chơi một người, mỗi chuyến có hai điểm, một ở khu Giữa, một ở khu Xa, mỗi điểm dùng một lần | Lượng hồi PROTOTYPE, còn lại PROPOSED. Co-op TBD-05 |
 | Đồng đội chia | Giữ V (mục 2.3) | Xem mục 2.3 | TBD-05 |
 
 7. Bình Oxy nhỏ: chỉ tự dùng. Hủy khi trúng đòn, thả phím hoặc Dash (bình chưa tiêu). Không dùng khi Ngạt (LOCKED D-EXP-06) hoặc khi Oxy đã đầy. Lần dùng chạm trần 25% hay dung lượng thì chỉ hồi phần còn lại và bình vẫn tiêu.
@@ -352,7 +352,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenConsumable | TotalRestoreCapRatio | 0,25 | PROTOTYPE (K26) |
 | OxygenConsumable | UsableWhenSuffocating | false | LOCKED |
 | OxygenCache | RestoreAmount | 60 | PROTOTYPE, số minh họa |
-| OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 1, chưa có | PROPOSED, co-op TBD-05 |
+| OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 2 (hai điểm, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
 | PlayerMovement | MaxMoveSpeed, Acceleration | 6, 18 (bậc 1: 6,5, 20) | REFERENCE |
 | PlayerMovement | Deceleration, BrakeDeceleration | 12, 36 | REFERENCE |
 | PlayerMovement | TurnSpeed | TBD | TBD-03 |
@@ -581,3 +581,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-23 | GD-091: ghi log GDM 128 đến 133 cho greybox, nhãn PROPOSED: thao tác giữ đủ thời gian thắng đòn cùng khung (đổi thứ tự xử lý ở mục 6, bỏ ca "đòn thắng Recall"), xác nhận ở Recovery Corridor cùng khung Oxy 0 là thoát, Dash cần Oxy lớn hơn chi phí và hồi tính từ đầu cú, Choáng và bị đẩy, bíp 50% chỉ một tiếng, Choáng giảm tốc như buông phím và không nhặt được | GD-088, log GDM 128, 129, 130, 132, 133, 134 | gd-character |
 | 2026-12-23 | GD-092: người vào sau lấy preset trống theo thứ tự Việt, Niamh, Jonas, Mei thay cho slot trống thấp nhất | DECISIONS 2026-12-23 | gd-character |
 | 2026-12-23 | Mục 2.4.1: bỏ câu "vật nhiệm vụ quản lý riêng". Vật nhỏ như SMP-191 vào Cargo và tính kg, vật kéo nằm ngoài Cargo, cả hai không mất vĩnh viễn | Log GDM 143 | gd-character |
+| 2026-12-24 | Emergency Oxygen Cache: hai điểm mỗi chuyến, một ở Giữa, một ở Xa, mỗi điểm một lần | `map.md` mục 3.1, 3.8 | gd-world |

@@ -8,10 +8,10 @@ K20 và thử Skitter Ray ghép bằng code từ ảnh đã có (0 lượt). SF1
 
 | File (1920x1080) | Gồm |
 |---|---|
-| `sf1-vanh-dai-ngoai.png` | Tranh minh họa: Việt (cao khoảng 320 px) và Niamh bay về trạm Ember dáng C, bóng tàu mẹ phía sau, 5 Driftmoth, 1 Arc Eel |
-| `to-k20-cac-lop.png` | 6 lớp và bộ 4 mảnh vỡ |
+| `sf1-vanh-dai-ngoai.png` | Tranh minh họa: Việt (cao khoảng 320 px) và Niamh bay về trạm Ember dáng C, bóng tàu mẹ phía sau, 5 Driftmoth, 1 Arc Eel. Ghi "Không theo tỉ lệ game" |
+| `to-k20-cac-lop.png` | 6 lớp và bộ 4 mảnh vỡ. Đã bỏ số độ phủ trên tờ, game dùng số khác |
 | `ghep-thu-1920x1080.png` | Ghép thử đủ lớp, không nhân vật |
-| `ghep-thu-gameplay.png` | Thử cỡ thật trong game cho K20 (Việt 108 px), bản SF1 đầu |
+| `ghep-thu-gameplay.png` | Ghép thử cho K20 (Việt 108 px), bản SF1 đầu. Ghi "Không theo tỉ lệ game": vật trong cảnh không theo cỡ GDD |
 | `to-skitter-ray-truoc-sau.png` | Skitter Ray trước và sau |
 
 File rời: `lop/` (6 PNG, lớp trên nền trời trong suốt), `kit/` (4 mảnh đủ màu: ống hầm, vách cửa, tấm vỏ, thiên thạch), `skitter-ray-sang.png`.
@@ -25,7 +25,10 @@ File rời: `lop/` (6 PNG, lớp trên nền trời trong suốt), `kit/` (4 m�
 | Driftmoth, Arc Eel | `C/15-.../quai/driftmoth.png`, `driftlife/arc-eel-bac.png`, ghép và chỉnh màu bằng code |
 | Mảnh vỡ, khoang, thân tàu mẹ của K20 | `C/15-style-citizen-sleeper/map/02-bai-vo-1920.png` |
 | Thiên thạch K20 | `.../map/08-thien-thach-bang-1920.png` |
-| Ảnh thử gameplay | Vỏ `tram/01-ember-v1-1.png`, góc nghiêng `nhan-vat/turnaround-*.png` |
+| Ảnh thử gameplay | Vỏ `tram/01-ember-v1-1.png`, góc nghiêng `nhan-vat/ref/turnaround-*-chua-voi.png`, vòi từ `trang-bi-mac/lap.py`, lửa từ `nhan-vat/voi.py` |
+| Vòi đẩy bậc 0 và lửa ở SF1 | `nhan-vat/voi.py` (ART-50, 2026-12-24). Lửa vẽ sẵn trong `bay-v1-1.png` phụt từ sau đèn, xóa bằng code rồi thay bằng lửa ở miệng vòi |
+
+Hai tờ `sf1-vanh-dai-ngoai.png` và `ghep-thu-gameplay.png` dùng Arc Eel mắt trắng xanh từ 2026-12-24 (Art Lead đồng ý), vì màu đỏ chỉ dành cho báo đòn. So với bản trước, chỉ vùng Arc Eel đổi. ART-50 cùng ngày: chỉ vùng vòi và lửa đổi, nhãn giữ nguyên. Cỡ lửa theo `LUA` trong `nhan-vat/voi.py`.
 
 ## Lớp
 
@@ -36,6 +39,8 @@ Theo luật map mới (2026-12-24): ít đổ nát, ít chi tiết. Bỏ khung g
 | L1 | 107 | 4% | đủ |
 | L2 | 66 | 14% | đã xóa nét mảnh |
 | L3 | 52 | 8% | không |
+
+Cột Phủ là số đo của tờ mẫu này, game dùng số khác và còn chỉnh.
 
 Sương, nhòe, bão hòa theo `do-sau-thi-giac.md` mục 3 (PROTOTYPE). **Đề xuất khác GDD:** trần sáng L2 45% (GDD 60%) để tối hơn L1 rõ, mật độ L2 và L3 thấp hơn mục 5 (25% và 20%), L1 không viền 2 px. Lớp trong `lop/` đã nướng sẵn sương và nhòe. Vào Unity nên dùng mảnh trong `kit/` và để shader làm.
 

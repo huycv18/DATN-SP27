@@ -67,6 +67,13 @@ for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g)
   file.push(`anh/${ten}`);
 }
 
+// Hình phủ nhân vật 3D, tên cố định theo người và bộ đồ
+for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh)-(ngoai|tram)\.webp$/.test(t))) {
+  mkdirSync(join(ra, 'anh/nhan-vat'), { recursive: true });
+  copyFileSync(join(WEB, 'anh/nhan-vat', p), join(ra, 'anh/nhan-vat', p));
+  file.push(`anh/nhan-vat/${p}`);
+}
+
 // Vỏ riêng cho Artifact
 const n = new Date();
 const co = process.argv.indexOf('--gio');

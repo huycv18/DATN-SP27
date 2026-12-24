@@ -264,7 +264,7 @@ Ví dụ: người chơi muốn chế món cần 4 tấm thép, kho chỉ có ph
 - T40 (LOCKED R02-DAY, D-C1-07, MVP): buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Night Expedition chỉ có sau tutorial Giờ giao thương. Trạm không có đồng hồ chạy.
 - T41 (LOCKED D-ST-07, MVP): sửa xong liên lạc và cảng trong ngày thì tối đó mở phiên được, miễn là chưa qua pha Tối.
 - T42 (PROPOSED I-CFG-12, MVP): bỏ qua một pha cần cả nhóm đang online đồng ý.
-- T43 (REFERENCE): KH01 có 4 buồng. N người chơi thì N buồng chạy, buồng còn lại hỏng theo truyện và không sửa được. Người vào sau có buồng riêng đặt ở khu hồi sức.
+- T43 (REFERENCE): KH01 có 4 buồng. N người chơi thì N buồng chạy, buồng còn lại hỏng theo truyện và không sửa được. Người chơi vào sau có buồng riêng đặt ở khu hồi sức. Người được cứu bằng cách kéo buồng (chương 1 là Ingrid và Linh) dùng tiếp chính buồng đã kéo về, đặt ở khu hồi sức, mở và có đèn để không lẫn với buồng hỏng (PROPOSED).
 
 ## Phần B. Giờ giao thương
 
@@ -1193,3 +1193,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-23 | GD-083: luật 28 ghi thêm "thả phím" cạnh "rời cửa neo" (khớp tiêu chí 133 và `ux-ui.md` HCH-12). Luật 41 ghi rõ ngưỡng Hạng tính trên tổng điểm, lên hạng không trừ điểm (khớp cách tính của `sim-kinh-te.py`). Không đổi luật, số, ID | `briefs/dot13-chot-thiet-ke-mvp.md` | gd-quan |
 | 2026-12-23 | Đợt 14: viết lại cả file theo gói bàn giao 22/12 (GD-SRC-01). Bỏ kiện, thùng, đóng kiện, danh mục bán, độ gọi, món mê và hệ số giá theo tàu, bảng tàu, đơn đặt trước, bơm khí, chế qua đêm, kho cấp 2, xưởng cấp 2, điều kiện Hạng cảng cho hàng Driftlife và cho linh kiện động cơ, người vớt tỉnh hôm sau. Thêm Fabricator chế theo đơn, cam kết nguyên liệu, 1 đơn 1 sản phẩm, 7 hoạt động mở dần, dịch vụ trước và sau giao, Current Rank và Highest Rank, cảng 3 dock chữ U, trạm cụm module. Thuyền viên thuê, khoang sinh quyển, bến mở rộng, sự cố để ở Phần C. Gỡ HC06, HC07, HC08, HC11 vì sản phẩm Driftlife nay theo loài. Đánh số luật lại: T, G, S. Kết quả sim cũ hết hiệu lực, chưa có sim mới | Brief đợt 14, sổ quyết định D-ST, D-TRADE, D-C1, D-ECO | gd-quan |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-24 | T43: ghi rõ buồng của Ingrid và Linh ở khu hồi sức, tách khỏi luật người chơi vào sau | Concept Ember cuối chương 1, GDM quyết | GDM |

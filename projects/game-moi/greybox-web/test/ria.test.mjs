@@ -78,7 +78,7 @@ test('rìa mở: bỏ tường tàng hình, biên cứng theo HardLimitDistance,
   assert.equal(m.rim.mode, 'open');
   assert.ok(m.solids.every((s) => s.kind !== 'Invisible'));
   assert.deepEqual(m.bounds, { minX: bx0 - H, maxX: O.Shatterline.Max[0], minZ: bz0 - H, maxZ: bz1 + H });
-  assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 160, minZ: 0, maxZ: 72 });
+  assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 240, minZ: 0, maxZ: 96 });
   assert.equal(m.rim.maxSpeed, O.PushSpeed);
   assert.equal(m.rim.decor.margin, O.DecorMargin);
   assert.equal(m.rim.decor.coverage.length, O.DebrisCoverage.length);
@@ -179,14 +179,14 @@ test('vách sát viền không làm người đứng yên: thử dọc ba cạnh
   assert.deepEqual(stuck.slice(0, 8), [], `${stuck.length}/${tries.length} ca kẹt`);
 });
 
-test('khe hẹp x = 33 biên bắc của seed 1: giữ phím ở 7,5 và 8 u/s không bị ép đứng yên (InputFactor)', () => {
+test('khe hẹp x = 73 biên bắc của seed 2: giữ phím ở 7,5 và 8 u/s không bị ép đứng yên (InputFactor)', () => {
   const ctx = world();
   assert.equal(ctx.map.rim.inputFactor, O.InputFactor);
-  ctx.events.emit('map:request', { layout: 'seed', seed: 1 });
+  ctx.events.emit('map:request', { layout: 'seed', seed: 2 });
   const stuckCount = (factor) => {
     let stuck = 0;
     for (const fast of [7.5, 8]) for (const dash of [false, true]) {
-      for (let x = 30; x <= 36; x += 0.5) for (let a = 10; a <= 170; a += 10) {
+      for (let x = 70; x <= 76; x += 0.5) for (let a = 10; a <= 170; a += 10) {
         xoaRia(ctx);
         const pos = start(ctx, x, bz1 - 1);
         if (!pos) continue;
@@ -201,6 +201,7 @@ test('khe hẹp x = 33 biên bắc của seed 1: giữ phím ở 7,5 và 8 u/s k
     }
     return stuck;
   };
+  assert.ok(stuckCount(1) > 0, 'phím không yếu đi mà vẫn không kẹt thì chỗ này không còn thử được gì');
   assert.equal(stuckCount(O.InputFactor), 0);
 });
 
@@ -222,7 +223,7 @@ test('khoảng bay tự do: số trong JSON khi thiếu khóa, viền cuốn n�
     assert.deepEqual(m.rim.edge, { minX: bx0 - w, maxX: bx1, minZ: bz0 - w, maxZ: bz1 + w }, `calm ${calm}`);
     assert.deepEqual(m.rim.base, { minX: bx0, maxX: bx1, minZ: bz0, maxZ: bz1 });
     assert.deepEqual(m.bounds, { minX: bx0 - w - H, maxX: O.Shatterline.Max[0], minZ: bz0 - w - H, maxZ: bz1 + w + H });
-    assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 160, minZ: 0, maxZ: 72 });
+    assert.deepEqual(m.rim.bounds, { minX: -6, maxX: 240, minZ: 0, maxZ: 96 });
   }
 });
 
@@ -304,12 +305,12 @@ test('phát lại: cùng phím, cùng lần đổi số ở cùng bước thì r
 test('dữ liệu không có rìa mở: rìa cũ, không có lực', () => {
   const ctx = world(noRim());
   assert.equal(ctx.map.rim.mode, 'wall');
-  assert.deepEqual(ctx.map.bounds, { minX: -6, maxX: 160, minZ: 0, maxZ: 72 });
+  assert.deepEqual(ctx.map.bounds, { minX: -6, maxX: 240, minZ: 0, maxZ: 96 });
   assert.deepEqual(ctx.map.solids.slice(-5).map((s) => s.id), ['station-hull', 'shatterline', 'rim-south', 'rim-north', 'rim-west']);
   assert.deepEqual(at(ctx, 50, -5), { x: 0, z: 0 });
   assert.equal(ctx.rimFlow.active, false);
   const east = ctx.map.solids.find((s) => s.id === 'shatterline');
-  assert.deepEqual([east.z - east.d / 2, east.z + east.d / 2], [0, 72]);
+  assert.deepEqual([east.z - east.d / 2, east.z + east.d / 2], [0, 96]);
 });
 
 test('rim:set: đổi qua lại, giữ trạng thái chuyến, nhớ qua map mới, Cinder luôn là tường', () => {

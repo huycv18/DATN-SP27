@@ -22,7 +22,7 @@ import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
-import { veNguoi, coModel } from './nguoi.mjs';
+import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -329,7 +329,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const a = cam.toScreen(pl.x + (fx / len) * r0, pl.z + (fz / len) * r0, h);
     const b = cam.toScreen(pl.x + (fx / len) * 0.9, pl.z + (fz / len) * 0.9, h);
     g.lineCap = 'round';
-    for (const [color, width] of [[MAU.ink, 9], ['#F26B1D', 5]]) {
+    for (const [color, width] of [[MAU.ink, 9], [mauNguoi(), 5]]) {
       g.strokeStyle = color;
       g.lineWidth = width;
       g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
@@ -351,7 +351,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.ellipse(b.x, b.y, rx, ry, 0, Math.PI, Math.PI * 2);
     g.closePath();
     g.setLineDash([10, 7]);
-    for (const [color, width] of [[MAU.ink, 6], ['#F26B1D', 3]]) {
+    for (const [color, width] of [[MAU.ink, 6], [mauNguoi(), 3]]) {
       g.strokeStyle = color;
       g.lineWidth = width;
       g.stroke();
@@ -714,12 +714,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         drawHazardFloor(g, cam, h, time, giamChuyenDong());
       }
       if (pl) {
-        ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: '#F26B1D', width: 2.5 });
+        ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
         const mine = cast.find((s) => s.player);
         const from = cam.toScreen(pl.x, pl.z, 0);
         const spot = mine?.hit ? shadowPoint(pl.x, pl.z, mine.hit.d, prof) : null;
         const to = spot ? cam.toScreen(spot.lx, spot.lz, -mine.hit.d) : { x: from.x, y: from.y + 70 * k };
-        g.strokeStyle = 'rgba(242,107,29,0.7)';
+        g.strokeStyle = `${mauNguoi()}B3`; // đục 70%
         g.lineWidth = 2;
         g.setLineDash([4, 6]);
         g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(to.x, to.y); g.stroke();

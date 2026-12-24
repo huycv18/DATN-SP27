@@ -1,0 +1,17 @@
+Draw exactly FOUR separate game item icons on one wide canvas, in a strict grid of 2 columns and 2 rows, each centred in its own cell, all about the same size, with a wide empty gap between them. Nothing touches, overlaps or crosses a cell. These are inventory ICONS shown at 48 px, so each one is ONE chunky object or one tight cluster with a bold, simple, clearly different silhouette and very few inner lines.
+
+Row 1, left: FRAYED CABLE: one thick slate-blue cable twisted into a loose messy open loop, both ends torn and splayed into five or six fat bare metal strands. The hole in the loop is big and clear.
+Row 1, right: METEORIC IRON ORE: one single rough lump of space rock, dusty violet-grey, chunky facets, with two broad bright steel-silver metal veins running across it and three square metal nuggets bulging out.
+Row 2, left: MURKY ICE: a cluster of three thick blunt ice blocks frozen together, the middle one tallest, cloudy grey-teal, not clear, with dark specks and one small dirty pebble trapped inside.
+Row 2, right: EARTH TRINKETS: a tight pile of three old keepsakes from Earth: a chipped enamel mug with a big round handle, an old audio cassette tape leaning on it with a blank label, and a small carved wooden toy horse in front, soft muted brown.
+
+Image 1 is a finished tool from the same game, the DRAWING STYLE REFERENCE: match its ink line weight, flat colouring, blue-violet hard shadow, paper grain, amount of marks and camera angle. Do not copy the tool itself. Image 2 is a finished sheet of icons from this very set: the new items must look as if the same hand drew them on the same day. Do not repeat any item from image 2.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+
+RESTRAINT: calmer than the reference. At most two dashed seams, at most two screws and two tiny x marks per item. No tiny parts.
+VIEW: all four in the same three-quarter view from slightly above, light from the upper left.
+COLOURS: off-white #F3EFE6, bare metal #D3DEEE and #8297BC, slate #4A5B85 as the darkest big area so nothing disappears on a dark navy tile. No orange, no pink, no warm yellow, no bright red, no acid green.
+OUTPUT: transparent background, no ground, no cast shadow, no text, no letters, no numbers, no logo, no cell borders, no frame.

@@ -1,6 +1,6 @@
 # Greybox web: mô tả cho Dev
 
-GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 3). Cổng kiểm: `tools/kiem-greybox.mjs`.
+GD-088, gd-world viết ngày 2026-12-23. Dữ liệu đi kèm: `greybox-map.json` (`LayoutVersion` 12). Cổng kiểm: `tools/kiem-greybox.mjs`.
 
 ## 1. Tóm tắt
 
@@ -12,7 +12,7 @@ Dựng một bản bay thử trên trình duyệt bằng khối thô. Người c
 
 | Mốc | Dựng gì | Xong khi |
 |---|---|---|
-| 1 | Vành đai ngoài theo map dự phòng dựng tay, 4 x 3 chunk | Bay hết một chuyến, về được, xuất được số đo |
+| 1 | Vành đai ngoài theo map dự phòng dựng tay, 6 x 4 chunk | Bay hết một chuyến, về được, xuất được số đo |
 | 2 | Nội thất Station Cinder, 64 x 24 u | Đi từ C1 tới C7, mở D1, D2, D3 bằng phím giả lập |
 | 3 | Map ghép theo seed từ kho 16 chunk | Cùng seed ra cùng map, 5 seed mẫu trong JSON khớp từng ô |
 
@@ -55,7 +55,7 @@ Nhãn của từng trường nằm ở bảng `FieldStatus` trong JSON.
 - Mặt phẳng chơi là XZ. Mọi cặp số trong JSON là `[x, z]`.
 - **GDD `map.md` ghi mặt bằng bằng x và y. Cột y ở đó chính là z ở đây.**
 - +X là đông, đi xa trạm, lên phải màn hình. +Z là bắc, lên trái màn hình.
-- Gốc map: x = 0 ở cửa khí, z = 0 ở rìa nam. Map phủ x từ 0 đến 160, z từ 0 đến 72.
+- Gốc map: x = 0 ở cửa khí, z = 0 ở rìa nam. Map phủ x từ 0 đến 240, z từ 0 đến 96.
 - Gốc chunk là góc có x và z nhỏ nhất. Trong chunk x từ 0 đến 40, z từ 0 đến 24.
 - Đổi từ chunk ra map: `X = cột * 40 + x`, `Z = hàng * 24 + z`. Cột 0 sát trạm. Hàng 0 là Nam, 1 là Giữa, 2 là Bắc.
 - Góc tính bằng độ. 0 là +X, 90 là +Z, dương là quay từ +X sang +Z.
@@ -102,6 +102,8 @@ Không nhân thẳng C với k. Làm vậy thì mảnh nền ở đầu xa của
 
 Mảnh nền không có trong JSON. Dev tự rải theo seed từ `LayerCoverage`. Hai mảnh bắt buộc nằm ở `LandmarkDecor`: sàn bến ở L2 ngay dưới cửa khí và đèn nháy trên vỏ Cinder.
 
+Cửa khí có hai trụ ở L1, là vật cản, khai ở `Obstacles` của mốc `LM-AIRLOCK`, `Center` tính từ `Position` của mốc (PROPOSED, `map.md` 2.11). Mỗi trụ 0,8 x 0,7 u, cao 0,75 u, tâm ở (0,4, 33,65) và (0,4, 38,35), lòng 4 u. Tâm lệch 0,4 u về phía đông để mặt tây trụ nằm đúng mép Corridor: đặt ở x = 0 thì Corridor chỗ đó còn 5,6 u, dưới 6 u. Trụ không nằm trong chunk nên luật cổng chunk rộng 8 u không áp cho nó, nhưng phép đo map ghép (K9) có tính nó.
+
 **Rải L2 để không thành sàn nhà** (PROPOSED, GD-095, bảng `LayerScatter`). Bản đang chạy rải đủ 40% mảnh rồi mới đặt thêm sàn bến 160 u2, các mảnh lại được chồng lên nhau, nên khu xuất phát nhìn như một mặt sàn. Sửa bằng bốn luật:
 
 1. Sàn bến giữ nguyên, nhưng **tính vào** 40% của Ember Mooring. Đặt sàn bến trước, rồi rải phần còn thiếu.
@@ -136,8 +138,8 @@ Mỗi loại một hình, một màu. Màu và cỡ khối là PROPOSED, đổi 
 | Người chơi | Trụ bán kính 0,4 u, cao 1 u, có vạch chỉ hướng ngắm | Trắng `#FFFFFF` | Có |
 | Vật cản `Kind: Wreck` | Hộp theo `Size`, `RotationDeg`, cao `Height` | Xám `#8A8A9A` | Rắn |
 | Vật cản `Kind: Asteroid` | Trụ theo `Radius`, cao `Height`. Vài khối là hộp | Nâu xám `#96877A` | Rắn |
-| Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 24 đến 48 | Xanh xám `#4A5A6A` | Rắn |
-| Rạn vụn, rìa đông | Hộp x từ 160 đến 168. Rìa mở: z từ -48 đến 120. Rìa cũ: z từ 0 đến 72 | Nâu `#5A4A3A` | Rắn |
+| Vỏ trạm Ember | Hộp x từ -40 đến -6, z từ 14 đến 47 | Xanh xám `#4A5A6A` | Rắn |
+| Rạn vụn, rìa đông | Hộp x từ 240 đến 248. Rìa mở: z từ -48 đến 144. Rìa cũ: z từ 0 đến 96 | Nâu `#5A4A3A` | Rắn |
 | Dòng trôi ở rìa | Vệt mảnh vụn chảy về map, xem mục 5.1 | Nâu xám `#96877A`, trong 40% | Không, chỉ đẩy |
 | Tường tàng hình | z = 0, z = 72, x = -6. Chỉ có ở rìa cũ | Không vẽ, chỉ hiện khi bật công cụ | Rắn |
 | Recovery Corridor | Dải sàn x từ -6 đến 0, z từ 0 đến 72 | Xanh lá nhạt, trong 25% | Trigger |
@@ -298,7 +300,7 @@ Lead chỉnh hướng ngày 2026-12-23: cảnh rộng hơn vùng chơi một ch�
 | Đang bị cuốn | Như trên | Bay chỉ còn nửa lực, Dash vẫn dùng được |
 | Vào sâu 2 u bên trong mép | Vệt dừng ở mép | Dòng tắt, trôi thêm rồi dừng cách mép khoảng 3 u, tức còn ở ngoài vùng gốc 5 u và bay tiếp được |
 
-**Luật tính.** Vùng gốc `BaseArea` là x từ -6 đến 160, z từ 0 đến 72. Vùng bay là vùng gốc nới thêm `CalmWidth` ở tây, nam, bắc: x từ -14 đến 160, z từ -8 đến 80. Đông không nới vì là Rạn vụn. p là tâm người chơi. Dòng có trạng thái bật hoặc tắt, tính lại mỗi bước:
+**Luật tính.** Vùng gốc `BaseArea` là x từ -6 đến 240, z từ 0 đến 96. Vùng bay là vùng gốc nới thêm `CalmWidth` ở tây, nam, bắc: x từ -14 đến 240, z từ -8 đến 104. Đông không nới vì là Rạn vụn. p là tâm người chơi. Dòng có trạng thái bật hoặc tắt, tính lại mỗi bước:
 
 1. p còn trong vùng bay thì ghi b = p. Ra ngoài thì b giữ nguyên, là chỗ vừa bước ra.
 2. p ra ngoài thì bật dòng, t = 0, v0 là lực dòng còn dư.
@@ -329,7 +331,7 @@ lực bay của người chơi nhân InputFactor
 - Recovery Corridor vẫn là z từ 0 đến 72. Đứng ngoài khoảng đó không có nút về trạm.
 - Về trạm, dịch chuyển hay đổi cảnh thì tắt dòng và đặt lại b.
 - Biên cứng tàng hình chỉ để chặn lỗi. Với các tốc độ đã thử, bay thật không chạm tới.
-- `Enabled` là công tắc. Tắt thì về rìa cũ: ba tường tàng hình và Rạn vụn dài 72 u.
+- `Enabled` là công tắc. Tắt thì về rìa cũ: ba tường tàng hình và Rạn vụn dài 96 u.
 
 **Các chỗ khó đã giải**
 
@@ -350,7 +352,7 @@ lực bay của người chơi nhân InputFactor
 
 Lố tính từ mép vùng bay. Vậy ra xa nhất khoảng 11,3 u so với vùng gốc. Vào lại tính khi đã sâu 0,5 u bên trong mép.
 
-**Đường tắt**, map mẫu và 300 seed, lưới 0,5 u, bán kính người chơi 0,4 u. So đường ngắn nhất khi chỉ bay trong vùng gốc với khi được bay cả dải tự do:
+**Đường tắt**, đo trên map cũ 160 x 72 u, chưa đo lại ở map 240 x 96 u. Map mẫu và 300 seed, lưới 0,5 u, bán kính người chơi 0,4 u. So đường ngắn nhất khi chỉ bay trong vùng gốc với khi được bay cả dải tự do:
 
 | Đích, từ cửa khí | Dài trung bình | Seed có đường ngoài ngắn hơn | Seed không tới gần Beacon 30 u, trước và sau |
 |---|---|---|---|
@@ -390,25 +392,27 @@ Lố tính từ mép vùng bay. Vậy ra xa nhất khoảng 11,3 u so với vùn
 
 ### 6.1 Map dự phòng
 
-| Hàng | Cột 0, khu Gần | Cột 1, khu Giữa | Cột 2, khu Giữa | Cột 3, khu Xa |
-|---|---|---|---|---|
-| 2, Bắc | G-M03 | G-X01 | Lối vào Cinder | G-M04, Beacon |
-| 1, Giữa | Ember Mooring | G-H01 | **G-O01** | G-M01 |
-| 0, Nam | G-M02 | G-H02 | **G-X03** | G-X02, Beacon dự bị |
+| Hàng | Cột 0, khu Gần | Cột 1, khu Gần | Cột 2, khu Giữa | Cột 3, khu Giữa | Cột 4, khu Xa | Cột 5, khu Xa |
+|---|---|---|---|---|---|---|
+| 3, Cực Bắc | G-H02-L | G-X03-L | G-M03-L | G-T01 | G-H03 | G-T02-L |
+| 2, Bắc | G-M03 | G-X01 | Lối vào Cinder | G-M04 | G-O02 | G-M05, Beacon dự bị |
+| 1, Giữa | Ember Mooring | G-H01 | G-O01 | G-M01 | G-X01-L | G-M04-L, Beacon |
+| 0, Nam | G-M02 | G-H02 | G-X03 | G-X02 | G-M02-L | G-M01-L |
 
-Hai ô in đậm do Dev đề xuất đổi (PROPOSED), để cửa nam của Lối vào Cinder không thành ngõ cụt. `map.md` mục 6.4 đã sửa theo, nên `FallbackLayout.GddOverrides` nay trống.
+Đuôi -L là bản lật bắc nam của chunk cùng tên. JSON chỉ ghi bản gốc, code tự thêm bản lật lúc nạp (`src/map/lat.mjs`, theo `GeneratorSettings.MirrorSuffix`). Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard nào lật xong không còn bám vật cản thì ghi vị trí riêng cho bản lật ở trường `Mirror`. Hiện có luồng H03 của G-M02 và cáp H02 của G-O03 (cả marker của nó).
 
 Quãng ngắn nhất, đo từ cửa khí trên map dự phòng, hazard tắt:
 
 | Tới | Tọa độ `[x, z]` | Quãng (u) | Giây ở 6 u/s | Về Corridor (u) |
 |---|---|---|---|---|
 | Cửa Station Cinder | 100, 52.9 | 105 | 17 | 101 |
-| Beacon ở G-M04 | 129, 64 | 136 | 23 | 131 |
-| Beacon dự bị ở G-X02 | 126, 20 | 135 | 23 | 131 |
-| Tâm khu Xa, hàng giữa | 140.1, 38 | 141 | 23 | 140 |
-| Cuối khu Xa | 158, 36 | 159 | 27 | 159 |
+| Beacon ở G-M04-L | 209, 32 | 211 | 35 | 211 |
+| Beacon dự bị ở G-M05 | 206.5, 57 | 224 | 37 | 224 |
+| Cuối khu Gần | 80, 36 | 80 | 13 | 80 |
+| Cuối khu Giữa | 160, 36 | 161 | 27 | 161 |
+| Cuối khu Xa | 238, 36 | 240 | 40 | 239 |
 
-Dev có thể dùng bảng này để soát va chạm và tốc độ. Bay thẳng tới cuối khu Xa mà mất khác 27 giây nhiều thì có chỗ sai.
+Dev có thể dùng bảng này để soát va chạm và tốc độ. Bay thẳng tới cuối khu Xa mà mất khác 40 giây nhiều thì có chỗ sai.
 
 ### 6.2 Kho chunk
 
@@ -462,21 +466,19 @@ C4 là vách sập ở giữa C3 và C5, khối đặc.
 
 | Lối | Chỗ | Rộng (u) | Mở khi | Nhãn |
 |---|---|---|---|---|
-| Cửa ra | x = 0, z 3 đến 9 | 6 | Luôn mở | PROPOSED |
-| C1 sang C2 | x = 8, z 2 đến 10 | 8 | Luôn mở | PROPOSED |
+| Cửa ra | x = 0, z 4 đến 8 | 4 | Luôn mở | PROPOSED |
+| C1 sang C2 | x = 8, z 4 đến 8 | 4 | Luôn mở | PROPOSED |
 | C2 sang C3 | z = 12, x 10 đến 13 | 3 | Luôn mở | REFERENCE |
 | D1, C2 sang C5 | z = 12, x 27 đến 33 | 6 | Phím 1 | Vị trí LOCKED, bề rộng REFERENCE |
 | D2, C2 sang C6 | x = 40, z 3 đến 9 | 6 | Phím 2 | Vị trí LOCKED, bề rộng REFERENCE |
-| D3, C6 sang C7 | x = 56, z 3 đến 9 | 6 | Phím 3, giả lập hạ boss | PROPOSED |
-
-D3 khác `map.md` 6.5. Ở đó cả vách x = 56 mở ra khi hạ boss. Greybox chỉ mở một cửa 6 u, để hai mẩu vách còn lại giữ hình phòng boss.
+| D3, C6 sang C7 | x = 56, z 8,5 đến 11,5 | 3 | Phím 3, giả lập hạ boss | PROPOSED |
 
 Ra vào Cinder, số ở bảng `CinderEntrance`:
 
 | Việc | Chỗ đứng, xét theo tâm người | Thao tác | Hiện ra ở |
 |---|---|---|---|
 | Vào | Map ngoài, x 98 đến 102, z 54 đến 56 | Giữ E 1 giây | `[1.5, 6]` trong Cinder, mặt về +X |
-| Ra | Trong Cinder, vùng `ExitTrigger`: x -1 đến 0,6, z 3 đến 9 | Giữ E 1 giây | `[100, 52.9]` ở map ngoài, mặt về -Z |
+| Ra | Trong Cinder, vùng `ExitTrigger`: x -1 đến 0,6, z 4 đến 8 | Giữ E 1 giây | `[100, 52.9]` ở map ngoài, mặt về -Z |
 
 - Giữ E 1 giây là REFERENCE, vị trí là PROPOSED. Hiện ra thì vận tốc bằng 0.
 - Chỗ hiện ra nằm ngoài vùng vào nên không bị hút lại vào Cinder.
@@ -524,7 +526,7 @@ Các phím F có thể trùng phím trình duyệt. Dev đổi sang phím khác 
 | Chỗ trên màn 1920 x 1080 | Góc trên phải, cách mép 96 x 54 px | Giữa màn | PROPOSED |
 | Cỡ | 300 x 212 px | 1280 x 900 px | PROPOSED |
 | Phạm vi | 20 u quanh người chơi | Cả map | PROPOSED |
-| Tỷ lệ ngang, dọc (px mỗi u) | 5,3 và 3,75 | 5,1 và 3,6 | PROPOSED |
+| Tỷ lệ ngang, dọc (px mỗi u) | 5,3 và 3,75 | 3,32 và 2,35 | PROPOSED |
 | Nền | Đen, đục 60% | Đen, đục 85% | PROPOSED |
 
 **Hướng trùng màn hình.** Dùng lại công thức chiếu 2.2 với h = 0, thay 76.4 và 54 bằng hai tỷ lệ trên. Tâm chiếu là người chơi với Minimap, là `[81, 36]` với World Map. Đông luôn ở lên phải, bắc luôn ở lên trái, map tổng thành hình thoi. Bản đồ không xoay theo hướng ngắm.
@@ -589,17 +591,18 @@ trả ((t ^ (t >>> 14)) >>> 0) / 4294967296
 
 2. Lần thử thứ n, đếm từ 0, khởi tạo `a = (seed + imul(n, 0x9E3779B9)) >>> 0`.
 3. Đặt trước hai chunk neo theo `MapAnchorInstance`: Ember Mooring ở `[0, 1]`, Lối vào Cinder ở `[2, 2]`.
-4. Điền 10 ô còn lại theo `GeneratorSettings.CellOrder`, từ gần ra xa.
-5. Ở mỗi ô, lọc `ChunkDefinition` theo đúng thứ tự trong JSON. Bỏ chunk neo và chunk đã dùng. Chunk được giữ khi đạt đủ:
+4. Điền 22 ô còn lại theo `GeneratorSettings.CellOrder`, từ gần ra xa.
+5. Ở mỗi ô, lọc `ChunkDefinition` theo đúng thứ tự trong JSON, mọi bản gốc trước rồi tới mọi bản lật. Bỏ chunk neo và chunk đã dùng. Chunk được giữ khi đạt đủ:
    - `DepthTags` có khu của cột đó, theo `ColumnDepthTags`.
    - Ở cột 0 thì phải mở phía W.
+   - Không ô kề nào là bản gốc hay bản lật của chính nó.
    - Với mọi ô kề đã đặt, hai bên cùng mở hoặc cùng đóng.
    - Nối được ít nhất một ô kề đã đặt bằng cổng mở. Cột 0 coi như đã nối với Corridor.
    - Không để hai chunk `RiskTag: High` nối thẳng nhau.
 6. Không còn chunk nào thì hỏng lần thử. Còn thì gọi RNG một lần, nhân tổng `Weight`, trừ dần theo thứ tự, chunk đầu tiên làm số âm là chunk được chọn.
-7. Đủ ô thì kiểm: cả 12 chunk về được Corridor, có ít nhất một vòng khép kín không tính Corridor.
-8. Chọn Beacon: gom marker Beacon ở cột 1 đến 3 theo thứ tự `SpawnMarker`, gọi RNG một lần, lấy phần tử `floor(r * số lượng)`.
-9. Quá 20 lần thử thì dùng map dự phòng.
+7. Đủ ô thì kiểm: cả 24 chunk về được Corridor, có ít nhất một vòng khép kín không tính Corridor.
+8. Chọn Beacon: gom marker Beacon ở khu Xa (`BeaconDepthTags`) theo thứ tự `SpawnMarker`, không có marker nào thì hỏng lần thử. Có thì gọi RNG một lần, lấy phần tử `floor(r * số lượng)`.
+9. Quá 40 lần thử thì dùng map dự phòng.
 
 ### 8.1 Rải nội dung
 
@@ -608,12 +611,14 @@ Luật và số dùng chung cho web và Unity. Tất cả là số thử, chờ 
 | Thứ tự | Nhóm | Luật |
 |---|---|---|
 | 1 | Ember Mooring | Luôn có 6 SLV-101 và 1 nhóm Driftmoth, theo `MinCount`. Không thêm gì khác |
-| 2 | Hazard | Bỏ trước mọi phương án cách Beacon dưới 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chỉ bốc trong các chunk động còn ít nhất một phương án. G-O02 không có marker hazard nên không bao giờ được bốc. Chọn 3 chunk khác nhau: chunk Thưởng trước, còn thiếu thì bốc ngẫu nhiên. Trong chunk được chọn, mỗi marker còn phương án thì bật đúng một phương án |
-| 3 | Oxygen Cache | Một cái mỗi chuyến, bốc một chunk động ở khu Giữa hoặc Xa, đặt tại `OxygenCachePoint` của chunk đó |
-| 4 | Tài nguyên | Mỗi chunk dùng 25% marker. Bỏ marker cách Cache dưới 2,5 u. Node thứ hai trở đi ưu tiên marker trong 4 u quanh node đầu, để thành cụm 2 đến 3 |
-| 5 | Driftlife | Mỗi khu dùng 35% marker của khu. Bốc loài theo trọng số của khu trước, rồi mới bốc marker có tag hợp. Loài hết marker hợp thì bốc lại trong các loài còn lại |
+| 2 | Hazard | Bỏ trước mọi phương án cách Beacon dưới 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chỉ bốc trong các chunk động còn ít nhất một phương án. G-O02 không có marker hazard nên không bao giờ được bốc. Chọn 7 chunk khác nhau: chunk Thưởng trước, còn thiếu thì bốc ngẫu nhiên. Trong chunk được chọn, mỗi marker còn phương án thì bật đúng một phương án |
+| 3 | Oxygen Cache | Hai cái mỗi chuyến, một ở khu Giữa, một ở khu Xa. Mỗi khu bốc một chunk động, đặt tại `OxygenCachePoint` của chunk đó |
+| 4 | Tài nguyên | Mỗi chunk dùng 25% marker, nhân hệ số của khu. Bỏ marker cách Cache dưới 2,5 u. Node thứ hai trở đi ưu tiên marker trong 4 u quanh node đầu, để thành cụm 2 đến 3 |
+| 5 | Driftlife | Mỗi khu dùng 35% marker của khu, nhân hệ số của khu. Bốc loài theo trọng số của khu trước, rồi mới bốc marker có tag hợp. Loài hết marker hợp thì bốc lại trong các loài còn lại |
 
-- Số lẻ khi nhân tỷ lệ: lấy phần nguyên, phần lẻ là xác suất thêm một. Ví dụ 3 marker x 25% = 0,75, tức 75% có một node.
+- Vật liệu bắt buộc, chạy sau hàng 5: khu Gần và Giữa, không tính Ember Mooring, có ít nhất 2 SLV-102 và 2 SLV-104 (`SpawnRules.RequiredNodes`). Thiếu thì đổi một node khác trong hai khu, ở chunk ra được loại đó. Không có node nào đổi được thì dời một node dư sang chunk còn trống ra được loại đó. Tổng số node giữ nguyên. Đo 5000 seed: 592 map phải đổi, 5 map phải dời, không map nào thiếu.
+- Hệ số khu nằm ở `SpawnProfile`: `DensityMultiplierNear` 0,6, `DensityMultiplierMid` 0,8, `DensityMultiplierFar` 1,4. Ember Mooring không nhân.
+- Số lẻ khi nhân tỷ lệ: lấy phần nguyên, phần lẻ là xác suất thêm một. Ví dụ 3 marker ở khu Giữa x 25% x 0,8 = 0,6, tức 60% có một node.
 - Node bốc theo trọng số của loại chunk. SLV-101 chiếm tối đa 25% số marker của chunk, làm tròn xuống, ít nhất cho phép một.
 - Số con mỗi nhóm lấy đều từ `GroupMin` đến `GroupMax` trong `CreatureToken`.
 - Đừng bốc marker trước rồi mới bốc loài. Đã đo: làm vậy thì khu Giữa có 24% nhóm là Arc Eel, trong khi trọng số là 8.
@@ -638,11 +643,17 @@ Trọng số trong `SpawnEntry`. Phạm vi loại chunk nằm ở `SpawnEntrySco
 
 | Số đo | p10 | p50 | p90 |
 |---|---|---|---|
-| Số node | 15 | 17 | 19 |
-| Tổng kg nếu lấy hết | 27,3 | 31,5 | 35,8 |
-| Số nhóm Driftlife | 6 | 7 | 8 |
+| Số node | 32 | 35 | 39 |
+| Tổng kg nếu lấy hết | 57,7 | 64,9 | 72,3 |
+| Số nhóm Driftlife | 13 | 15 | 16 |
 
-Mọi seed đều đủ 3 chunk có hazard, và chunk Thưởng nào cũng có hazard. Arc Eel ở khu Gần chỉ ra 0,3%, vì ít chunk khu Gần có marker `PoweredWreck`.
+| Trung bình mỗi map | Gần | Giữa | Xa |
+|---|---|---|---|
+| Số node | 7,1 | 9,4 | 18,6 |
+| Tổng kg | 13,0 | 17,2 | 34,7 |
+| Số nhóm Driftlife | 2,7 | 4,0 | 8,1 |
+
+Mọi seed đều đủ 7 chunk có hazard, và chunk Thưởng nào cũng có hazard. Arc Eel ở khu Gần chỉ ra 2,2%, vì ít chunk khu Gần có marker `PoweredWreck`.
 
 Bảng ban đêm (PROPOSED, GD-098) nằm chung bảng `SpawnEntry`, hàng SE-N1 đến SE-N12. `AllowedPhaseIDs` cho biết hàng dùng ở pha nào, trống là mọi pha: ngày là `Morning`, `Afternoon`, đêm là `NightExpedition`. Node, hazard, mật độ và số con mỗi nhóm giữ như ban ngày. Trọng số gốc ở `config/chuong-1/SpawnEntry.csv`.
 
@@ -650,7 +661,9 @@ Chưa có trong dữ liệu: tỷ lệ độ hiếm, số lượng tối thiểu
 
 ### 8.2 Kết quả ghép
 
-Kết quả chạy bản tham chiếu 1000 seed: đạt ngay lần đầu 54%, trung bình 1,85 lần thử, 0 seed phải dùng map dự phòng, 995 bố cục khác nhau. Đo hình học 24 map đầu: khe hẹp nhất 3,06 u, quãng tới cửa Cinder p10, p50, p90 là 104, 104, 105 u.
+Kết quả chạy bản tham chiếu 5000 seed: đạt ngay lần đầu 15%, trung bình 6,4 lần thử, 4 seed (0,08%) phải dùng map dự phòng. Đo hình học 24 map đầu: khe hẹp nhất 3,06 u, quãng tới cửa Cinder p10, p50, p90 là 104, 104, 105 u.
+
+Bay bằng phím từ cửa khí tới sát Rạn vụn rồi về, seed 1 đến 3, mỗi seed ba đích nam, giữa, bắc (`test/bay-het-map.test.mjs`): đi 39,4 đến 42,2 giây, về 39,6 đến 42,2 giây, còn 234 đến 251 trên 330 Oxy, không kẹt chỗ nào. Bay thẳng, không nhặt đồ, không Dash.
 
 ## 9. Định dạng JSON
 
@@ -745,13 +758,13 @@ Marker và hazard của nó nằm ở bảng riêng, nối bằng `ChunkID` và 
 
 | Số | Việc | Xong khi |
 |---|---|---|
-| 1 | Đọc JSON, đổi tọa độ chunk ra map, vẽ map dự phòng | Bật ranh chunk thấy đủ 12 chunk đúng bảng 6.1. Lối vào Cinder ở phía trên, trạm ở dưới trái |
+| 1 | Đọc JSON, đổi tọa độ chunk ra map, vẽ map dự phòng | Bật ranh chunk thấy đủ 24 chunk đúng bảng 6.1. Lối vào Cinder ở phía trên, trạm ở dưới trái |
 | 2 | Bay, Phanh, Dash, camera | Từ đứng yên đạt 6 u/s sau 0,33 giây. Thả phím trôi 1,5 u, Phanh trôi 0,5 u, sai số 0,1 u. Còn 4 Oxy thì bấm Dash không lao |
 | 3 | Va chạm | Bay dọc mọi vách một phút không lọt, không kẹt. Tốc độ 15 u/s cũng không xuyên hộp mỏng nhất 1,3 u |
 | 4 | Oxy, thất bại, làm lại | Đứng yên hết Oxy sau 330 giây. Ba mức cảnh báo hiện ở giây 165, 247,5 và 297 |
 | 5 | Corridor và Beacon | Về được bằng cả hai đường. Vừa vào chuyến không thấy nút về, ra khỏi Corridor rồi quay lại mới thấy. Thả F ở giây thứ 4 thì hủy, giữ lại phải đủ 5 giây |
 | 6 | Ba loại hazard | Bấm giờ 10 chu kỳ khớp bảng mục 5. Mỗi hazard né được ít nhất một lần mà không mất Oxy. Đứng yên cho H01 chạm: mất 8 Oxy một lần, văng 0,6 đến 0,8 u. Dash xuyên H02 lúc phóng thì không mất Oxy, không choáng |
-| 7 | Node, Driftlife, Oxygen Cache theo nội dung mẫu | Đủ 24 node, 7 nhóm Driftlife, 1 Cache |
+| 7 | Node, Driftlife, Oxygen Cache theo nội dung mẫu | Đủ 43 node, 15 nhóm Driftlife, 2 Cache |
 | 8 | Năm lớp sâu và bóng | Ghi lại một đoạn phím, chạy với lớp bật và tắt, người chơi dừng cùng một tọa độ. Cỡ và độ đậm bóng ở d = 2 và d = 4,5 khớp bảng 2.4 |
 | 9 | Công cụ, bản đồ, xuất số đo | Bay một chuyến, tải file, mọi trường ở 7.2 có mặt. Mở World Map 10 giây thì Oxy giảm 10. Bay lên phải thì mũi tên trên Minimap cũng lên phải |
 
@@ -813,7 +826,7 @@ Với 5 người chỉ có 10 chuyến mỗi kiểu, tỷ lệ thất bại mớ
 | Bề rộng Recovery Corridor | 6 u. Dash rồi thả phím trôi khoảng 4,8 u, nên 6 u vừa đủ để không bay lố | TBD-07 |
 | Vỏ trạm Ember đè lên Corridor | `map.md` để vỏ trạm tới x = 0, trong khi Corridor cũng nằm phía tây x = 0. Tạm cắt vỏ trạm lùi về x = -6 | TBD-07 |
 | Thời gian chuyển cảnh khi về | 1 giây | TBD-07 |
-| Khu Xa rộng một hay nhiều cột | Giữ 4 cột. Cuối khu Xa cách cửa khí 27 giây, bằng 8% bình Oxy một chiều. Xem số `FarZoneVisitRatio` rồi mới bàn thêm cột | TBD-07 |
+| Khu Xa rộng một hay nhiều cột | Hai cột (24/12, PROPOSED). Cuối khu Xa cách cửa khí 40 giây, bằng 12% bình Oxy một chiều. Xem số `FarZoneVisitRatio` rồi mới chốt | TBD-07 |
 | Bán kính mở sương, cỡ và phạm vi Minimap | 10 u, 300 x 212 px, 20 u | TBD-10 |
 | Tầm nhặt và khai thác | 1,5 u | TBD trong FieldRegistry |
 | Thời gian chuyển bóng giữa hai mặt nhận | 0,2 giây | TBD-MAP-01 |

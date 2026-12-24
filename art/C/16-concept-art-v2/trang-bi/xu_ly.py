@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
@@ -67,3 +67,28 @@ for nguon, ten in BAN.items():
     for t, b in zip(ten, tach_doi(sach(im)) if len(ten) == 2 else [sach(im)], strict=True):
         luu(doi_do_sang_nau(b) if t == "plasma_rifle" else b, t)
     print("xong", *ten)
+
+
+def bo_binh():
+    """2026-12-24: game bỏ lồng và bình đựng mẫu. Xóa bình kính trên lưng Tether, hạ nắp xanh xuống vành thành nắp khoang pin."""
+    # shortcut: tọa độ đo trên tether-v1-1.png, sinh lại Tether thì phải đo lại
+    p = HERE / "gp_plasma_tether.png"
+    im = Image.open(p).convert("RGBA")
+    q = lambda ds: [(600 + x / 2, 60 + y / 2) for x, y in ds]  # đo trên ảnh cắt phóng 2 lần
+    def mat_na(ds):
+        m = Image.new("L", (im.width * 4, im.height * 4))
+        ImageDraw.Draw(m).polygon([(x * 4, y * 4) for x, y in q(ds)], fill=255)
+        return m.resize(im.size, Image.LANCZOS)
+    t = np.linspace(0, np.pi, 40)
+    day = [(346 - 215 * np.cos(a), 216 + 84 * np.sin(a)) for a in t]
+    nap = im.copy()
+    nap.putalpha(ImageChops.multiply(im.getchannel("A"), mat_na([(126, 50), *day, (566, 50)])))
+    nap = nap.crop(nap.getbbox())
+    nap = nap.resize((257, round(nap.height * 257 / nap.width)), Image.LANCZOS)
+    long = [(346 - 262 * np.cos(a), 598 + 88 * np.sin(a)) for a in t]
+    im.putalpha(ImageChops.subtract(im.getchannel("A"), mat_na([(70, 0), (70, 560), *long, (601, 586), (608, 560), (608, 0)])))
+    im.alpha_composite(nap, (round(773 - nap.width / 2), round(60 + 693 / 2 - nap.height)))
+    im.save(p, optimize=True)
+
+
+bo_binh()

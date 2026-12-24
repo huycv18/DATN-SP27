@@ -1227,6 +1227,7 @@ Số luật chơi (Oxy, ngạt, Cargo, phiên bán) không lặp ở đây, đ�
 |---|---|---|
 | Icon Cargo | Một icon mỗi loại vật, 1 x 1, không xoay | Mẫu sống và chết dùng chung model, đổi viền màu, sao, nhãn (D-C1-13, D-C1-14) |
 | Icon phẩm cấp | Sao 1, 2, 3 và dấu mẫu chết | Đọc được không cần màu |
+| Icon hàng bán | Mười món CGO dùng chung một thùng nên bóng gần giống nhau. Ô kho, Cargo và menu luôn kèm tên món. Bong bóng đơn trên tàu (HCH-06) không có chỗ ghi tên thì vẽ món bên trong, không vẽ thùng | PROPOSED, đọc được không cần màu |
 | HUD | Thanh Oxy, Cargo, 4 ô Toolbelt, Minimap, hàng đồng đội | Dùng chung khuôn |
 | Vòng bắt | Nét liền, nét đứt, rung, co, vỡ | Bộ trạng thái HUD-20 |
 | Cảng | Bong bóng đơn, 3 biểu tượng dịch vụ, vạch nhiệt và chất thải, biểu tượng khóa dock | |
@@ -1319,3 +1320,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-23 | Đợt 14: viết lại theo gói bàn giao 22/12. HUD: bỏ vạch đủ về, thời gian còn ước tính, thanh boss, ghim món, hàng ghim, Sơ cứu (thay bằng Chia Oxy), thêm Minimap, phản hồi đang bắt, cảnh báo Oxy theo ngưỡng. Cargo lưới kg thay tải Khối. Đai 3 đến 5 ô thành Toolbelt 4 ô. UI-14 thành Chuẩn bị phiên bán (bỏ bảng tàu, danh mục bán, đơn đặt trước, bơm khí, thùng). Thêm UI-37, UI-38, UI-46. FTUE bỏ T18, T25, T34, T37, thêm T38 đến T59. Bỏ Sơ cứu đợt 12 | GD-SRC-01, D-EXP-05, 06, 07, 30, 41A, 49, D-TRADE-09 đến 19, D-C1-02, 04, 07, D-MAP-01 | gd-ux |
 | 2026-12-23 | GD-099: 5 điểm UX V2 (không mũi tên mép màn, không bảng phase boss, D-UX-01 Ready ở Cửa khí và HTR-05, màn mới UI-39 tổng kết cả nhóm, luật màu người chơi và UI). Thêm 10 mục rõ hơn từ UX V2, nhãn PROPOSED | Lead duyệt 2026-12-23, `qa/GD-099-doi-chieu-ux-v2.md` |
 | 2026-12-23 | GD-100: thêm mục 2.14 bố cục màn (PROPOSED) cho HUD-20, đợt A, B, C. 2.8: không dùng ảnh làm mẫu. Thêm key hud.capture.kg | Lead 2026-12-23, `briefs/dot20-ui-greybox-web.md` |
+| 2026-12-24 | Thêm luật hiện icon hàng bán: kèm tên món, bong bóng đơn vẽ món thay vì thùng (mục 7) | GDM duyệt concept vật phẩm 24/12 |

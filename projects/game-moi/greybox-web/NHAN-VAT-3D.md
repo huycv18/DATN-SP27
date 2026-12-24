@@ -70,20 +70,22 @@ Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 
 - three.js xuất được model ra GLB để đưa vào Unity. Hai mức sáng tối và viền phải làm lại bằng shader Unity.
 - Luật Lead chốt 2026-11-23 ghi mọi asset là 2D. Nhân vật 3D là ngoại lệ mới, Nhân vật 3D hiện chỉ là bản thử trên web. Lead chốt cho Unity rồi mới sửa `ky-thuat.md` 2.6 và `nguoi-choi.md` 7c (số hướng vẽ của nhân vật).
 
-## Ghi chú người dựng (2026-12-24)
+## Ghi chú người dựng (2026-12-24, bản 2)
 
-Đã dựng Việt và Niamh, mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model: `xem-nhan-vat.html`. Trong game: phím N hoặc Cài đặt để đổi người, F9 chọn chế độ khối để về hình trụ.
+Lead chê bản 1 "sơ sài và xấu quá". Bản 2 bỏ khối trơn hai màu, phủ thẳng nét vẽ của Art lên model.
 
-Thời gian: AI viết code cả hai người và hai bộ đồ trong một lượt, ghép vào game, chỉnh theo hình hai vòng. Hai người chung khớp và đồ nghề nên không tách được giờ riêng từng người. Đây không phải số giờ của người làm model.
+Mỗi người hai bộ đồ: EVA lúc bay, đồ trạm ở Cảng. Xem model: `xem-nhan-vat.html`. Trong game: phím N hoặc Cài đặt để đổi người, F9 chọn chế độ khối để về hình trụ.
 
-Chỗ tự chọn vì hình chưa có:
-
-| Thiếu | Cách làm tạm |
+| Phần | Cách làm |
 |---|---|
-| Bộ đẩy, bình Oxy, túi Cargo vẽ rời | Ba lô là một khối như hình, đèn và ăng ten là khối riêng. Có hình rời thì tách |
-| Ảnh mặt PNG riêng | Mắt, lông mày, mũi, miệng là khối nhỏ. Chỉ có mặt bình thường |
-| Dáng bay, ngắm, ngạt | Tự đặt bằng góc khớp trong `dang.mjs` |
+| Hình khối | Mỗi bộ phận là khối ống dựng theo đường bao đo trên ba góc của Art (`tools/nhan-vat-3d/so_do.py`), tự bắt vào nét mực |
+| Nét vẽ | `tools/nhan-vat-3d/cat_hinh.py` cắt góc trước, nghiêng, sau thành hình phủ `anh/nhan-vat/*.webp`, shader chọn góc theo hướng bề mặt |
+| Chỗ bị che trong tranh | Lấp bằng màu cạnh đó hoặc màu nền của bộ phận. Sọc cam, hồng ở tay và đùi được kéo thẳng cho ba góc khớp nhau |
+| Nét mực | Mỗi bộ phận có viền riêng, thêm viền ngoài quanh cả người |
+| Dựng riêng | Kính và vành mũ, khăn vai, ống thở, cần ăng ten, tai nghe và mic |
 
-Chỗ lệch so với hình: tay và chân tròn đều hơn, bàn tay liền ngón, không có đường may, nếp vải và chi tiết nhỏ ở hộp ngực. Mặt đơn giản hơn. Tóc đuôi ngựa của Niamh không gợn sóng. Nhìn nghiêng, chân đứng thẳng chứ không cong theo dáng.
+Art đổi tranh thì sửa số đo nếu dáng đổi, rồi chạy `python -X utf8 cat_hinh.py` (khoảng 5 giây). `src/nhan-vat/so-do.mjs` là file sinh ra, đừng sửa tay.
 
-Phải làm lại khi sang Unity: shader hai mức sáng tối và viền ngoài. Khớp là nhóm lồng nhau, không có xương và skin, nên cử động bằng code phải viết lại hoặc gắn rig. Hình khối thì xuất GLB được, chưa thử.
+Chỗ còn lệch so với hình: bàn tay liền ngón, mặt không nhô mũi khi nhìn nghiêng, chưa có tóc mai rủ của Việt, cổ tay và khuỷu có vòng màu đều thay cho chi tiết nhỏ. Bộ đẩy, bình Oxy, túi Cargo chưa có hình rời nên vẫn nằm trong ba lô. Chỉ có một biểu cảm mặt.
+
+Phải làm lại khi sang Unity: shader phủ ba góc, viền mực, và khớp (đang là nhóm lồng nhau, không có xương và skin). Hình phủ và số đo dùng lại được.

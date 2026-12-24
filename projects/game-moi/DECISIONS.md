@@ -776,3 +776,30 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead 2026-12-24: "Duyệt, kèm chỗ sửa". Concept Art v2 đợt 1 (`art/C/16-concept-art-v2/`) là chuẩn, trừ các chỗ ở `ban-giao/art/sua-concept-art-v2-dot-1.md`. Niamh bình thường mày hơi nhíu, theo bốn hình chuẩn (GDM chọn trong danh sách Lead duyệt).
 - Lead 2026-12-24: "phần Concept Art dag làm với GDD cũ vì thế cũng ta cần sửa lại cho đúng với GDD mới". GDD trong repo là chuẩn, Concept Art v2 sửa theo. Danh sách sửa đợt 2 và bổ sung đợt 3, 4, 5: `ban-giao/art/sua-concept-art-v2-dot-2.md`. Đợt 2 chưa duyệt. Bình kính trên Plasma Tether phải bỏ (D-EXP-18), không còn là tùy chọn của artist.
 - Lead 2026-12-24: "Theo đề xuất", chốt ba chỗ GDM nêu khi soát Concept Art v2. (1) Việt cao 108 px ở cả trong trạm và ngoài không gian, camera trạm không đổi, bỏ phương án 140 px của artist. (2) Skitter Ray đổi từ chàm `#4250B9` sang xanh dương vừa `#6B9AD4`, vì tương phản với nền sao tăng từ 2,8 lên 6,3 (số đo của Art). (3) STY-601 Thẻ tên buồng ngủ đông ở Station Cinder thuộc MVP, sửa `vat-pham.md` và ITEM LIST. Thẻ của Station Wick (MM2.5) vẫn Sau MVP. Tab ITEM LIST trên Google Sheet chưa dán.
+- Lead 2026-12-24: "Nghe này giờ tôi cần bạn hoàn thiện cho tôi concept Art và tự động duyệt mà không cần tôi." GDM duyệt thay Lead cho bộ Concept Art v2, theo GDD hiện tại và style đã chốt. Danh sách phải có và cách duyệt: `ban-giao/art/muc-tieu-concept-art.md`. GDM chọn 2 phản diện là Daskel và Maro, 2 NPC là Ingrid và Linh, vì GDD chỉ có hai phản diện có tên và hai NPC này là người vớt của chương 1. Daskel và Maro xuất hiện sau MVP, lần này chỉ làm concept, không mở thêm phạm vi game.
+
+### 2026-12-24 - Map ngoài lớn gấp đôi
+
+- Lead: "map cần làm lớn hơn nữa". GDM hiểu là tăng vùng chơi có nội dung của Vành đai ngoài, vì ngày 23/12 đã nới khoảng trống quanh viền mà Lead vẫn thấy chưa đủ. Thay lựa chọn "Thêm chỗ bay" ngày 23/12.
+- GDM chọn 6 cột x 4 hàng, 240 x 96 u, gấp đôi diện tích (PROPOSED). Dùng lại 16 chunk và bản lật bắc nam, Art không phải vẽ thêm chunk. Cinder, Ember, Oxy và tốc độ bay giữ nguyên. Đề bài: `ban-giao/greybox-web/map-lon-gap-doi.md`.
+- Sim cho thấy rải đồ đều thì chỉ 6 đến 14% chuyến cẩn thận tới khu Xa, nên GDM đổi mật độ theo khu: 0,6 ở Gần, 0,8 ở Giữa, 1,4 ở Xa (PROPOSED).
+
+## 2026-12-24: GDM duyệt bộ Concept Art v2 thay Lead
+
+- Lead: "hoàn thiện cho tôi concept Art và tự động duyệt mà không cần tôi". GDM đã duyệt đủ 9 nhóm trong `ban-giao/art/muc-tieu-concept-art.md`, còn ba việc nhỏ ghi ở file đó.
+- Giường trong KH01 ở tờ Ember lúc hỏng không dựng thành asset. Chỗ đó để trống cho buồng của Ingrid và Linh (`tram-va-cang.md` T43).
+- Chia Oxy vẽ bằng ống mềm trắng xám nối hai bộ đồ, dài tối đa 1,5 u (PROPOSED).
+- Các hình là concept sinh bằng AI. Asset vào game vẽ lại bằng PhotoCraft hoặc VectorCraft.
+- Lead: "Thêm vòi nhỏ". Việt và Niamh có vòi đẩy nhỏ dưới đáy ba lô ngay từ cấp 0 (LOCKED). Thruster cấp 1 thay bằng vòi lớn.
+
+## 2026-12-24: Vành đai ngoài gấp bốn, chia vùng kiểu Dave the Diver
+
+- Lead: "mở rộng lên gấp 4 lần. Bạn thấy Map của Dave the Diver ko?" Thay cỡ 240 x 96 u.
+- GDM hiểu là gấp bốn diện tích: 480 x 192 u, 12 cột x 8 hàng (PROPOSED). Gấp bốn mỗi chiều thì bay thẳng khứ hồi hết 97% Oxy đầu game.
+- Giữ ba khu Gần, Giữa, Xa. Mỗi khu có hình khối và cụm mốc lớn riêng, thêm Recall Beacon ở xa, nâng Oxy thì mới tới được khu Xa. Đề bài: `ban-giao/greybox-web/map-gap-bon.md`.
+- Bốn tờ concept map giữ làm chuẩn nét vẽ. Dựng lại theo cỡ mới sau khi Lead bay thử.
+
+## 2026-12-24: Nhánh Art giữ NPC, phản diện và Driftlife
+
+- Lead: "Bên nhánh Art trên git sẽ đảm nhận việc chỉnh sửa và chăm chút cho 2 NPC, 2 Phản diện và các Drifflife".
+- Nhánh `feature/artist` giữ `art/C/16-concept-art-v2/nguoi/` và `driftlife/`, gồm cả Scrapmaw. Phiên Art trên `claude-g15` không sửa hai thư mục này nữa. Bàn giao: `ban-giao/art/ban-giao-nhanh-art.md`.

@@ -292,7 +292,7 @@ stateDiagram-v2
   DaHa --> [*]
 ```
 
-66. **Pha 1, phá 3 điểm neo bằng Plasma Tether** (LOCKED D-C1-09). Mỗi điểm neo là một bộ phận có độ bền riêng, chỉ Tether làm nó hỏng. Phá theo thứ tự nào cũng được. Bắn vào thân không có tác dụng, thân chớp xám và nảy tia để nói điều đó (PROPOSED). Mỗi neo vỡ: xúc tu đứt văng ra, Scrapmaw gầm và lộ thêm một mảng thân.
+66. **Pha 1, phá 3 điểm neo bằng Plasma Tether** (LOCKED D-C1-09). Mỗi điểm neo là một bộ phận có độ bền riêng, chỉ Tether làm nó hỏng. Phá theo thứ tự nào cũng được. Bắn vào thân không có tác dụng, thân chớp xám và nảy tia để nói điều đó (PROPOSED). Xúc tu đang căng không chặn người bay qua và không chặn luồng Tether (PROPOSED). Mỗi neo vỡ: xúc tu đứt văng ra, Scrapmaw gầm và lộ thêm một mảng thân.
 67. **Chuyển pha.** Neo thứ ba vỡ thì Scrapmaw rời tổ. Trong lúc chuyển nó miễn sát thương 2 giây (REFERENCE), không ra đòn.
 68. **Pha 2, đánh lõi khi lộ** (LOCKED D-C1-09). Scrapmaw bay và lao vào người chơi. Lõi nằm sau lớp vỏ, chỉ mở theo cửa sổ. Ngoài cửa sổ, đòn vào nó không có tác dụng (PROPOSED). Trong cửa sổ, mọi vũ khí gây sát thương đều được, Tether là đủ.
 69. **Cửa sổ lộ lõi mở bằng hai cách** (PROPOSED). A là cách nền: lõi mở trong pha Hồi sau mỗi cú lao trượt, 2,5 giây. B là cách thưởng: dụ Scrapmaw vào vùng phóng điện của lõi năng lượng phòng, nó khựng và lõi mở 6 giây, mỗi 18 giây phòng phóng được một lần.
@@ -306,10 +306,12 @@ Ví dụ: người chơi vào phòng, thấy ba xúc tu căng từ thân Scrapma
 
 | Pha | Đòn | Hình, tầm | Oxy | Báo trước (giây) | Nhịp (giây) | Ghi chú |
 |---|---|---|---|---|---|---|
-| 1 | Quét xúc tu | Nón 120 độ, tầm 4 u quanh tổ | 8 | 1,3 | 4 | Đứng ngoài 4 u vẫn bắn tới neo |
+| 1 | Quét xúc tu | Nón 120 độ, tầm 4 u quanh tổ | 8 | 1,3 | 4 | Báo đỏ. Vung bằng một càng giấu dưới thân, vì ba xúc tu đang căng ở neo. Đứng ngoài 4 u vẫn bắn tới neo |
 | 1 | Gọi 2 Sting Krill | Tối đa 3 con sống | | | 20 | Dạy quản lý đàn khi có việc khác. Có thể bỏ |
-| 2 | Lao húc | Thẳng 5 u, 10 u/s | 10 | 1,0 | 6 | Trượt thì mở cửa sổ A |
-| 2 | Lõi năng lượng phòng phóng điện | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 18 | Trúng Scrapmaw thì mở cửa sổ B, khựng 6 giây |
+| 2 | Lao húc | Thẳng 5 u, 10 u/s | 10 | 1,0 | 6 | Báo vàng. Trượt thì mở cửa sổ A |
+| 2 | Lõi năng lượng phòng phóng điện | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 18 | Báo đỏ. Trúng Scrapmaw thì mở cửa sổ B, khựng 6 giây |
+
+Cỡ (PROPOSED): pha 1 cao 3 u, cả vòng quấn rộng 5 u. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
 
 Số thử của trận (PROPOSED): mỗi neo 24, lõi 75, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một neo vỡ sau 8 phát trúng và lõi vỡ sau 25 phát trúng. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1 đến 2 phút (REFERENCE), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi. Nhịp trong sim: quét mỗi 4 giây, lao mỗi 6 giây.
 
@@ -646,17 +648,17 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 
 | Sự kiện | Hình | Âm | Phạm vi |
 |---|---|---|---|
-| Báo trước đòn | Thân sáng màu đòn: vàng thường, đỏ đòn lớn. Đòn vùng có viền vùng, đòn nón và lao có vệt hướng | Tiếng cao dần, khác nhau theo loài | MVP |
+| Báo trước đòn | Thân sáng màu đòn: vàng cho đòn hẹp (đòn thường), đỏ cho đòn vùng và đòn nón tầm trên 3 u (đòn lớn). Đòn vùng có viền vùng, đòn nón và lao có vệt hướng | Tiếng cao dần, khác nhau theo loài | MVP |
 | Đòn từ ngoài màn | Mũi tên ở mép màn | Âm theo hướng | MVP |
 | Người chơi trúng đòn | Nháy trắng 2 khung, thanh Oxy tụt có vệt đỏ | Va vào mũ, thở gấp | MVP |
 | Tether trúng, chưa bắt được | Tia nảy ngắn, con vật chớp vết thương. Ký hiệu khác nhau cho "chưa đủ yếu" và "không bắt được" | Tiếng xẹt cụt | MVP |
-| Đang bắt | Luồng dày sáng nối tay với con vật, vòng tiến độ quanh con vật | Âm nền cao dần theo tiến độ | MVP |
+| Đang bắt | Luồng dày sáng màu xanh coban nối tay với con vật, vòng tiến độ cùng màu quanh con vật | Âm nền cao dần theo tiến độ | MVP |
 | Chao đảo | Luồng mảnh và chớp, vòng chuyển nét đứt và co lại theo Grace Period | Âm rung, đứt quãng | MVP |
 | Bắt được | Con vật thu vào thiết bị, hiện 1 đến 3 sao | Hợp âm ngắn theo số sao | MVP |
 | Thoát | Luồng đứt, con vật giật ra | Tiếng đứt trầm | MVP |
 | Chết | Con vật vỡ, mẫu chết trôi ra có viền nhặt | Vỡ trầm | MVP |
 | Mức thương tích | Ba mức vết thương đổi đúng ở ngưỡng 70% và 30%, để người chơi đoán số sao | Không | MVP, PROPOSED |
-| Tê liệt | Thân co cứng, vòng sáng cạn dần theo thời gian | Ù nhẹ, tắt khi tỉnh | MVP |
+| Tê liệt | Thân co cứng, vòng sáng tím nhạt cạn dần theo thời gian | Ù nhẹ, tắt khi tỉnh | MVP |
 | Miễn nhiễm Tê liệt | Tia nảy ra, dấu miễn nhiễm | Tiếng dội | MVP |
 | Neo Scrapmaw rạn, vỡ | Vết rạn lan dần, xúc tu đứt văng | Rạn, rồi gầm | MVP |
 | Bắn thân khi chưa hở | Chớp xám, tia nảy | Tiếng kim loại cụt | MVP |
@@ -729,6 +731,8 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-24 | Chốt màu báo đòn theo loại đòn: hẹp vàng, vùng đỏ. Ghi cỡ Scrapmaw hai pha, càng vung ở đòn quét, màu vòng tê liệt và luồng bắt (2.12, bảng phản hồi) | GDM trả lời Art Lead khi duyệt concept 24/12 | GDM |
+| 2026-12-24 | Luật 66: xúc tu đang căng không chặn người và luồng Tether | Khe giữa vòng quét và vách chỉ 2 u, chặn thì người chơi kẹt ở nửa tây phòng | GDM |
 | 2026-12-23 | Mục 2.12, bảng đòn Scrapmaw: nhịp lao 5 thành 6 giây, nhịp phóng điện 10 thành 18 giây, báo trước quét xúc tu 0,8 thành 1,3 giây. Cột Hồi chiêu đổi tên thành Nhịp | GD-097. Bảng đòn lệch với luật 69 và số sim, báo trước cũ dưới mức tối thiểu của luật 10. GDM duyệt dùng thử | gd-combat |
 | 2026-12-23 | Đợt 14, viết lại toàn bộ theo gói bàn giao 22/12. Bắt sống chuyển từ lưới, choáng, mê sang Plasma Tether, Grace Period, 4 cấp mẫu. Thêm Stasis Gun, Plasma Rifle. Bỏ vé tấn công, Kết nhanh, sinh thiết là luật hiện hành (giữ REFERENCE), cách kết xua boss, số sim cũ. Scrapmaw còn một đường thắng: 3 neo rồi lõi, không thanh HP. Boss và loài Sau MVP giữ ý tưởng, nhãn REFERENCE | GD-SRC-01, D-EXP-15 đến 37, D-C1-06 đến 16, D-MAP-01 | gd-combat |
 | 2026-11-20 | Tạo bản đủ đầu tiên | GD-024 | gd-combat |

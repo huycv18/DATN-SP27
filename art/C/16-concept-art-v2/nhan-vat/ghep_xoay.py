@@ -62,6 +62,13 @@ def can(im, eo, eo_dich):
     return ra, lech
 
 
+def ghi_cao(to, ai):
+    """Hai tờ vẽ cao bằng nhau cho dễ soi, nên ghi chiều cao thật trong game."""
+    d = ImageDraw.Draw(to)
+    d.text((40, 262), {"viet": "Việt 1,0 u", "niamh": "Niamh 0,80 u"}[ai], font=font(24), fill=HANG[ai][1])
+    d.text((40, 296), "Chiều cao trong game.\nHai tờ vẽ cao bằng nhau.", font=font(14, False), fill=XAM)
+
+
 def main(ai):
     ten, mau, hang = HANG[ai]
     to = Image.new("RGB", (1920, 1080), NEN)
@@ -90,7 +97,8 @@ def main(ai):
     for t, x in zip(("Trước", "3/4", "Nghiêng", "Sau"), COT):
         d.text((x - d.textlength(t, font=font(24)) / 2, 1032), t, font=font(24), fill=mau)
     d.text((40, 1036), "Ảnh AI, concept, duyệt 2026-12-24", font=font(14, False), fill=XAM)
-    to.save(f"turnaround-{ai}.png")
+    ghi_cao(to, ai)
+    to.save(f"ref/turnaround-{ai}-chua-voi.png")  # rồi chạy voi.py để ra tờ có vòi
 
 
 if __name__ == "__main__":

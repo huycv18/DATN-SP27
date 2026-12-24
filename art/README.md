@@ -8,7 +8,7 @@ Cập nhật 2026-12-24. Mở file này trước, nó chỉ tới bản đang d�
 |---|---|
 | Cách vẽ | `C/15-style-citizen-sleeper/style-chung.md` |
 | Nhân vật | Việt và Niamh trong `C/05-nhan-vat/style-citizen-sleeper/`: `viet-ngoai-d5-mau.png`, `niamh-ngoai-d10.png`, `viet-trong-d5-mau.png`, `niamh-trong-d6-mau.png` |
-| Bộ Concept Art v2 | Đợt 1 và 2 đã duyệt. Kế hoạch và luật chung ở `C/16-concept-art-v2/ke-hoach.md`. **Việc còn lại và cách nhận việc ở `C/16-concept-art-v2/ban-giao-dot-con-lai.md`** |
+| Bộ Concept Art v2 | Đủ chín nhóm, xem cả bộ ở `C/16-concept-art-v2/concept-art.html`. Luật chung ở `C/16-concept-art-v2/ke-hoach.md`. **Việc còn lại và nhánh nào giữ thư mục nào ở `C/16-concept-art-v2/ban-giao-dot-con-lai.md`** |
 | Hình thử theo cách vẽ này | `C/15-style-citizen-sleeper/`: phòng trong trạm, map, UI, trang bị, poster, quái. Chưa duyệt |
 | Logo pop art | `C/12-nhan-dien/logo/popart/`, chưa chọn bản |
 | Mốc nội dung đợt 12-10 | `C/14-dot-12-10/`, trang xem `web/dot-12-10.html` |

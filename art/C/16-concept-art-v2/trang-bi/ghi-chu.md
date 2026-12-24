@@ -1,6 +1,6 @@
 # K16 Trang bị, Concept Art v2 (2026-12-24)
 
-**Ảnh AI (GPT qua Codex), concept, người dùng duyệt 2026-12-24 (kèm sửa màu Rifle, đã sửa). Phải khai báo nếu dùng trong game.** Hướng của artist, trình Lead sau.
+**Ảnh AI (GPT qua Codex), concept, người dùng duyệt 2026-12-24 (kèm sửa màu Rifle, đã sửa). Phải khai báo nếu dùng trong game.**
 
 ## Bản đang trình
 
@@ -22,7 +22,7 @@ Việt là `viet-ngoai-d5-mau.png`, không vẽ lại: món được ghép và l
 
 - Cỡ theo chiều cao Việt: Tether 0,40 - Stasis 0,35 - Rifle 0,72 - ba dụng cụ 0,45 - Bộ kích nguồn 0,35.
 - Đạn 6 và 24 là PROPOSED (vat-pham E3).
-- Tether có vòng phát ở đầu và bình kính đựng mẫu trên lưng. GDD chỉ nói bắn luồng, không dây, không mũi lao.
+- Tether có vòng phát ở đầu và nắp khoang pin xanh trên lưng. Bình kính đựng mẫu đã bỏ 2026-12-24 (ART-42) vì game không còn lồng và bình, sửa bằng code trong `xu_ly.py` (`bo_binh`), GDM duyệt 2026-12-24. GDD chỉ nói bắn luồng, không dây, không mũi lao.
 - Màu: Tether xanh coban, Stasis tím, Rifle nâu da #9C6B4E, Drill lục, Thermal xanh mòng két, Salvage vàng ô liu, Bộ kích nguồn đỏ (giữ theo thiết kế cũ).
 - Rifle đổi từ đỏ rượu sang nâu da bằng code (`doi_do_sang_nau` trong `xu_ly.py`, prompt gốc vẫn ghi đỏ): không trùng 6 màu kia, không phải màu báo đòn hay màu của Việt, Niamh, hợp đồ tự chế bọc da.
 
@@ -35,3 +35,10 @@ Việt là `viet-ngoai-d5-mau.png`, không vẽ lại: món được ghép và l
 - Rifle rất mảnh: ở 48 px chỉ còn là một gạch.
 - Tô đen 48 px: Drill, Thermal, Salvage chung thân nên chỉ khác đầu.
 - Chưa có chi tiết bậc 2, chưa ghép lên màn chơi, chưa xem ở 1280x720.
+
+## GDM chốt 2026-12-24
+
+Hai chốt này cho bộ icon ở `../icon-vat-pham/`, ghi lại để hai thư mục khớp nhau.
+
+- Hàng Driftlife (CGO-151 đến 154) làm từ mẫu chết giữ cùng một hình, chỉ đổi viền và dấu.
+- Mười thùng hàng giống bóng nhau được chấp nhận, vì UI luôn kèm tên món.

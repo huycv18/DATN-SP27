@@ -2,6 +2,24 @@
 
 **Ảnh AI (GPT), concept, người dùng duyệt 2026-12-24. Phải khai báo nếu dùng trong game.** Hướng của artist, trình Lead sau.
 
+## Bản 2 (ART-47, 2026-12-24)
+
+Trạng thái: GDM duyệt 2026-12-24. Bản 1 giữ nguyên bên dưới để tra.
+
+| File | Là gì | Lượt sinh |
+|---|---|---|
+| `sf2-ember-hong-v2.png` | SF2, bỏ đèn đỏ, buồng tắt nắp kim loại | 1/4 (`gen/sf2-v2-1.png`) |
+| `sf3-ember-da-sua-v2.png` | SF3, buồng tắt nắp kim loại | 2/4 (`gen/sf3-v2-1.png` đặt buồng, `gen/sf3-v3-1.png` đưa đồ rời về đúng tỉ lệ người) |
+| `so-sanh-v2.png` | Hai cảnh cạnh nhau | 0 |
+
+- Khung cắt vào khoảng 12% so với bản 1 để đúng cỡ trong game, 108 px mỗi u. Tường và lối đi lệch bản 1 0,00 u.
+- Việt 108 px, Niamh 86 px, mặc đồ trong trạm, nhìn xiên 45 độ. Cắt từ `../tram/gen/nguoi-tram-a-1.png`, cùng chỗ đứng ở hai cảnh, bóng mềm dưới chân, không còn viền sáng quanh đầu.
+- Đỉnh tường và buồng tắt hạ sáng bằng code để người sáng hơn cấu trúc.
+- Ở SF3, bản 1 vẽ cốc, chăn, chậu cây, thùng và xe đồ quá to so với người. Bản 2 bỏ cốc và chăn, thu nhỏ các món còn lại.
+- Hai buồng tắt và mép một buồng mở trong khung khớp cả lúc chơi một người và hai người.
+- Lỗ thủng của Xưởng ở SF2 nằm vách sau, ở tờ `../tram/04-cat-mai-v3.png` nằm vách phải. Cả hai theo bản đã duyệt, chưa thống nhất.
+- Chạy lại: `ghep_v2.py khung`, `bash ../tram/gen.sh <prompt> <tên ra> <ref>`, `ghep_v2.py`. Prompt ở `prompt/`.
+
 ## Bản trình
 
 | File | Là gì | Ảnh gốc | Lượt vẽ |

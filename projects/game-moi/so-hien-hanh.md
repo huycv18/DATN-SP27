@@ -43,18 +43,18 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Vật liệu bắt buộc chương 1 | 95,8 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
 | Tether cấp 1 và 2 | Cùng 3 sát thương, lực bắt 15 và 25 | LOCKED D-GDD-01 cho hướng, số PROTOTYPE | `config/chuong-1/EquipmentLevelStats.csv` |
 | Scrapmaw | Mỗi neo 24, lõi 75 | PROPOSED | `config/chuong-1/ThamSoDon.csv` |
-| Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 35% điểm Driftlife | PROPOSED | Như trên |
+| Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 35% điểm Driftlife, rồi nhân 0,6 ở khu Gần, 0,8 ở Giữa, 1,4 ở Xa | PROPOSED | Như trên |
 | Số của chương 2 đến 5 | Chưa có | TBD | `config/TBD-Register.csv` |
 
 ## Kết quả sim
 
 Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và bắt bằng lưới nên hết hiệu lực (P-GDM-06). Sim đang dùng là `sim/chuong-1.mjs`, bản in ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình, chưa phải playtest.
 
-| Chỉ số, một người | Mục tiêu | Sim 23/12/2026 |
+| Chỉ số, một người | Mục tiêu | Sim 24/12/2026 |
 |---|---|---|
-| Cả chương 1, người trung bình | 90 đến 120 phút | 93 (chỉ van) đến 113 (thêm Oxy, Cargo) |
-| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 108 và 81 |
-| Một chuyến | 4 đến 6 phút | 3,6 đến 5,3 |
-| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | 0 đến 1% và 11% (chưa đạt), 23% khi không chừa Oxy |
+| Cả chương 1, người trung bình | 90 đến 120 phút | 95 (chỉ van) đến 116 (thêm Oxy, Cargo) |
+| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 112 và 84 |
+| Một chuyến | 4 đến 6 phút | 4,0 đến 5,7 |
+| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | 0 đến 1% và 22%, 44% khi không chừa Oxy |
 | Tally một phiên thường | Gói ước lượng 1.346 | 1.374 |
-| Phần ngoài trời | Khoảng 60% | 45 đến 54%, chưa đạt |
+| Phần ngoài trời | Khoảng 60% | 46 đến 51%, riêng hồ sơ tham 62%, chưa đạt |

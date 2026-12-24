@@ -17,15 +17,15 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Chunk | Đơn vị kỹ thuật, không lộ thành phòng nối cửa | LOCKED D-EXP-47 |
 | Khu trong Vành đai ngoài | Gần, Giữa, Xa, mỗi khu một phân bố | LOCKED D-C1-06 |
 | Vị trí Cinder | Cố định trong khu Giữa | PROPOSED I-C1-01 |
-| Lưới thử | 4 x 3 chunk, mỗi chunk 40 x 24 u | PROTOTYPE I-C1-01 |
+| Lưới thử | 6 x 4 chunk, mỗi chunk 40 x 24 u, vùng chơi 240 x 96 u | PROPOSED, I-C1-01 |
 | Lối thoát | Recovery Corridor dọc rìa gần, hoặc Recall Beacon | LOCKED D-EXP-08, D-EXP-45, D-EXP-58 |
 | Bản đồ | Minimap, World Map, Fog of War chỉ trên UI | LOCKED D-EXP-49 |
 | Hazard | Luôn có đường né và có cơ hội đi kèm | LOCKED D-EXP-52, D-EXP-53 |
 | Hazard MVP | Mảnh trôi, Cáp chập, Ống xì | PROPOSED I-C1-02 |
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
-| Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả sim chuyến | 3,6 đến 5,3 phút một chuyến ở chương 1, một người, ban ngày | Phép tính trên mô hình, `tools/ket-qua/sim-chuong-1.md` |
+| Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
+| Kết quả sim chuyến | 4,0 đến 5,7 phút một chuyến ở chương 1, một người, ban ngày. Người mới, người giỏi và người mang Tether cấp 2 nằm sát mốc dưới 4 phút | Phép tính trên mô hình, `tools/ket-qua/sim-chuong-1.md` |
 
 ## Danh mục
 
@@ -159,7 +159,7 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 2. Ngẫu nhiên có kiểm soát: mỗi nhóm nội dung có ngân sách riêng cho từng khu, và máy kiểm không để vùng trống quá lớn hay dồn hết vào một góc (LOCKED D-EXP-50, I-CFG-03). Ngân sách và độ phủ là TBD-08.
 3. Bảy nhóm có ngân sách tách nhau: tài nguyên, Driftlife, hazard, POI, Beacon, Oxygen Cache, trang bị. Không nhóm nào lấy phần của nhóm khác.
 4. Tài nguyên và Driftlife sinh một lần khi chuyến bắt đầu. Đã lấy, đã bắt, đã chết thì trống tới hết chuyến. Chuyến sau sinh lại đầy đủ, map không cạn dần qua các ngày (REFERENCE K8, `RespawnWithinExpedition` = false).
-5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm một số lượng tối thiểu node thuộc nhóm này trong mỗi chuyến (PROPOSED, `MinCount`, số TBD-08).
+5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 2 SLV-102 và 2 SLV-104 trong mỗi chuyến, tính chung hai khu (PROPOSED, `MinCount`). Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
 6. Loài có chỗ bám riêng chỉ sinh ở marker có đúng tag đó, ví dụ Arc Eel cần xác có điện hoặc cạnh Cáp chập. Tag do gd-combat cấp (REFERENCE). Máy chọn loài theo tỷ lệ của khu trước, rồi mới tìm marker có tag hợp. Làm ngược lại thì Arc Eel chiếm 24% ở khu Giữa thay vì 8%, vì marker xác có điện chỉ nhận một loài (PROPOSED).
 7. Thứ quý đi cùng rủi ro: chunk Reward Area luôn có ít nhất một hazard hoặc một loài tấn công ở gần (REFERENCE). Khi chọn chunk để bật hazard, máy chỉ bốc trong các chunk có marker SP-H dùng được, tức còn chỗ đặt cách Beacon ít nhất 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chunk Reward Area được chọn trước (PROPOSED).
 8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Mooring là ngoại lệ: luôn có 6 SLV-101 và 1 Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
@@ -174,7 +174,7 @@ Chỉ có hai nơi thoát được (LOCKED D-EXP-08, D-EXP-45). Mỗi người t
 2. Trong hành lang người chơi thấy lệnh Return to Station. Xác nhận xong có một cảnh chuyển ngắn: Recovery Shuttle do trạm điều khiển tới đón (PROPOSED, gói Expedition mục 7). Bay ngang qua hành lang mà không xác nhận thì không bị kéo về.
 3. Mọi chunk ở cột sát hành lang đều mở phía hành lang. Không chunk nào biến hành lang thành một cửa duy nhất (PROPOSED).
 4. Hành lang không có hazard, Driftlife hay tài nguyên, để không ai khai thác tại chỗ thoát (PROPOSED).
-5. Recall Beacon là lối về từ vùng xa. Mỗi chuyến ở Vành đai ngoài có 1 Beacon, đổi vị trí so với chuyến trước (REFERENCE). Beacon đặt ở khu Giữa hoặc Xa, vì khu Gần đã sát hành lang (PROPOSED).
+5. Recall Beacon là lối về từ vùng xa. Mỗi chuyến ở Vành đai ngoài có 1 Beacon, đổi vị trí so với chuyến trước (REFERENCE). Beacon luôn đặt ở khu Xa, nơi đường về hành lang dài nhất (PROPOSED).
 6. Beacon chưa thấy thì không hiện trên bản đồ. Tới gần thì cả nhóm cùng biết vị trí (LOCKED D-EXP-49, bán kính là REFERENCE).
 7. Trong map nhánh, Beacon đứng cố định. Phòng boss luôn có một Beacon ở phía lối vào, ngoài phòng, để rút giữa trận (REFERENCE).
 
@@ -240,8 +240,8 @@ flowchart TD
 
 1. Seed lấy từ thế giới, số ngày và thứ tự chuyến trong ngày (PROTOTYPE, `SeedStrategy` = WorldDayTrip). Cùng seed luôn ra cùng map. Mỗi lần thử lại dùng một seed con lấy từ seed gốc.
 2. Anchor đặt trước và không bao giờ dời (LOCKED D-EXP-48).
-3. Ghép chunk đi từ rìa gần ra xa. Mỗi chunk mới phải nối được với phần đã ghép. Hai chunk kề nhau phải cùng mở hoặc cùng đóng ở cạnh chung, để không có cổng mở dẫn vào vách (PROPOSED). Map dự phòng cũng theo luật này. Chọn chunk theo trọng số, khu cho phép và số lần dùng tối đa.
-4. Phải đạt sau khi ghép: từ mọi chỗ vào được đều quay về Recovery Corridor mà không cần dụng cụ đặc biệt, có ít nhất một đường vòng, tới được lối vào Cinder (PROPOSED, `MinimumAlternateRoutes`, V-010).
+3. Ghép chunk đi từ rìa gần ra xa. Mỗi chunk mới phải nối được với phần đã ghép. Hai chunk kề nhau phải cùng mở hoặc cùng đóng ở cạnh chung, để không có cổng mở dẫn vào vách (PROPOSED). Map dự phòng cũng theo luật này. Chọn chunk theo trọng số, khu cho phép và số lần dùng tối đa. Bản gốc và bản lật của cùng một chunk không đứng kề nhau (PROPOSED).
+4. Phải đạt sau khi ghép: từ mọi chỗ vào được đều quay về Recovery Corridor mà không cần dụng cụ đặc biệt, có ít nhất một đường vòng, tới được lối vào Cinder, có chỗ đặt Beacon ở khu Xa (PROPOSED, `MinimumAlternateRoutes`, V-010).
 5. POI tùy chọn được phép khóa bằng dụng cụ. Đường về thì không (PROPOSED, gói Expedition mục 7).
 6. Marker được chọn theo ngân sách từng nhóm. Số lượng bằng mức gốc nhân hệ số pha, khu và co-op. Phần lẻ làm tròn ngẫu nhiên theo seed, rồi giữ trong khoảng tối thiểu và tối đa.
 7. Hazard không có lối né thì bố cục đó bị loại (LOCKED D-EXP-53, V-011).
@@ -292,8 +292,8 @@ flowchart LR
 | C1 Cửa khí hỏng | Lối vào và lối ra ra The Wake. Beacon B1 |
 | C2 Hành lang trục | Xương sống của map, nối tới mọi khu. Hai đường Mảnh trôi, đàn Driftmoth, phế liệu, một hòm SLV-111. Thấy cả cửa D1 và D2 ngay từ lần vào đầu |
 | C3 Khoang ngủ đông trái | Buồng của Ingrid còn chạy, một buồng đã tắt (khe M1), nhật ký trạm (khe M4), một hòm SLV-111 luôn có thêm Blueprint Stasis Gun BPR-111 (D-GDD-09) |
-| C4 Vách sập | Chặn giữa C3 và C5. Nhìn qua khe nứt thấy ánh đèn buồng của Linh |
-| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn rồi giữ mở |
+| C4 Vách sập | Chặn giữa C3 và C5. Nhìn qua khe nứt thấy ánh đèn buồng của Linh. Buồng còn chạy luôn có đèn xanh ngọc, khác đèn hổ phách của xác tàu, để người chơi nhận ra từ xa (PROPOSED) |
+| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn rồi giữ mở. Cạnh cửa có trụ cắm nguồn thấy được từ xa, để người chơi biết cửa này cần nguồn (PROPOSED) |
 | C5 Khoang ngủ đông phải | Buồng của Linh còn chạy, một buồng đã tắt (khe M2). Một hòm cố định chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | Cuối C2. Đóng tới mốc C1.8. Beacon B3 đứng ngay phía ngoài |
 | C6 Khoang máy | Lõi năng lượng, tổ của BS-1 Scrapmaw, 3 điểm neo, hai Cáp chập. Kho SLV-112 mở được sau trận |
@@ -347,11 +347,12 @@ Phòng boss. Cơ chế trận do [combat-driftlife.md](combat-driftlife.md) gi�
 
 ### 2.11 Lớp sâu và map
 
-Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Map chỉ giữ ba yêu cầu nội dung:
+Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Map chỉ giữ bốn yêu cầu nội dung:
 
 1. Mọi luật trong file này áp cho L1, lớp chơi duy nhất (LOCKED D-MAP-01). Đổi trang trí L0, L2, L3, L4 không được làm đổi kết quả sinh map.
-2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Mooring có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE).
-3. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
+2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Mooring có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE). Cửa khí là hai trụ thấp ở L1, lòng 4 u, không có vòm để không che người vừa ra. Hai trụ là vật cản 0,8 x 0,7 u, tâm (0,4, 33,65) và (0,4, 38,35), mặt tây nằm đúng mép Recovery Corridor để Corridor vẫn rộng đủ 6 u (PROPOSED).
+3. Từ Ember Mooring thấy một bóng Station Cinder ở L4, đúng hướng Cinder (lên phải trên màn), đèn nháy tối đa 1 lần mỗi giây và không bị sương phủ. Bóng này mờ hẳn khi người chơi ra khỏi Ember Mooring, để không bao giờ thấy hai Cinder cùng lúc (PROPOSED).
+4. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
 
 Thiên thạch ở L1 có hai dạng: vật cản đứng yên 1 đến 4 u, hoặc mỏ SLV-102 khai thác bằng Mining Drill. Mỏ phải có vân quặng rõ để phân biệt với vật cản (REFERENCE).
 
@@ -417,33 +418,33 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 
 | Tên | Giá trị | Khoảng thử | Tăng thì | Giảm thì | Nhãn |
 |---|---|---|---|---|---|
-| Lưới Vành đai ngoài | 4 cột x 3 hàng | cột 4 đến 6 | Khu Xa thật sự xa, tốn thêm chunk | Ba khu dính vào nhau | PROTOTYPE I-C1-01 |
+| Lưới Vành đai ngoài | 6 cột x 4 hàng | cột 4 đến 6 | Khu Xa thật sự xa, người chơi cẩn thận khó tới | Ba khu dính vào nhau | PROPOSED, I-C1-01 |
 | Kích thước chunk | 40 x 24 u | rộng 32 đến 48 | Ít mối nối, ít đa dạng | Nhiều mối nối, dễ vụn | PROTOTYPE I-C1-01 |
 | Cổng nối | 8 u | 6 đến 10 | Thoáng | Dễ va ở mối nối | PROTOTYPE |
 | Khe hở tối thiểu cho người bay | 3 u | 3 đến 4 | Dễ bay | Hay va | PROTOTYPE |
 | Đường chính rộng tối thiểu | 6 u | 5 đến 8 | Dễ đi | Chật | PROTOTYPE |
-| Số lần thử sinh | 20 | 10 đến 50 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | REFERENCE |
-| Chunk trùng chỗ với chuyến trước, tối đa | 5 trên 10 ô động | 3 đến 6 | Lặp | Cần nhiều chunk hơn | REFERENCE |
+| Số lần thử sinh | 40 | 20 đến 60 | Vào chuyến chậm hơn | Hay rơi vào map dự phòng | PROPOSED |
+| Chunk trùng chỗ với chuyến trước, tối đa | 11 trên 22 ô động, tính cả bản lật | 6 đến 13 | Lặp | Cần nhiều chunk hơn | PROPOSED, giữ tỷ lệ một nửa |
 | Bề rộng Recovery Corridor | Chưa chốt. Greybox thử 6 u | | Dễ về | Dễ bay lố | TBD-07 |
 | Rạn vụn | Dày 8 u | | | | REFERENCE |
 
-Chia khu trên lưới 4 cột (PROPOSED, gói chưa nói cột nào thuộc khu nào):
+Chia khu trên lưới 6 cột (PROPOSED):
 
-| Khu | Cột | x (u) | Giây bay thẳng từ cửa khí tới cuối khu | Giây có đường vòng (nhân 1,3) | Phần bình Oxy 330 |
+| Khu | Cột | x (u) | Giây bay thẳng từ cuối khu về hành lang | Giây có đường vòng (nhân 1,3) | Phần bình Oxy 330 |
 |---|---|---|---|---|---|
-| Gần | 1 | 0 đến 40 | 7 | 9 | 3% |
-| Giữa | 2, 3 | 40 đến 120 | 20 | 26 | 8% |
-| Xa | 4 | 120 đến 160 | 27 | 35 | 11% |
+| Gần | 1, 2 | 0 đến 80 | 13 | 17 | 5% |
+| Giữa | 3, 4 | 80 đến 160 | 27 | 35 | 11% |
+| Xa | 5, 6 | 160 đến 240 | 40 | 52 | 16% |
 
-Phép tính dùng tốc độ 6 u/s và hao nền 1 Oxy mỗi giây. Kết quả cho thấy riêng quãng đường chưa đủ làm khu Xa đáng sợ: về từ cuối map chỉ tốn khoảng một phần chín bình Oxy. Áp lực phải đến thêm từ hazard, sinh vật và đường vòng, hoặc phải kéo dài lưới. Xem mục 10.
+Phép tính dùng tốc độ 6 u/s và hao nền 1 Oxy mỗi giây. Đi và về tới cuối khu Xa tốn khoảng một phần ba bình Oxy đầu tiên, chưa kể lúc khai thác. Hazard, sinh vật và đường vòng thêm phần áp lực còn lại.
 
-Ranh các dải (REFERENCE):
+Ranh các dải (PROPOSED cho Vành đai ngoài. Hai dải sau giữ số cột cũ là REFERENCE, chỉ dời ranh theo):
 
 | Dải | Cột | Từ (u) | Tới (u) | Giây bay thẳng tới ranh ngoài | Giây có đường vòng |
 |---|---|---|---|---|---|
-| Vành đai ngoài | 4 | 0 | 160 | 27 | 35 |
-| Vành đai trong | 6 | 160 | 400 | 67 | 87 |
-| Vùng trung tâm | 8 | 400 | 720 | 120 | 156 |
+| Vành đai ngoài | 6 | 0 | 240 | 40 | 52 |
+| Vành đai trong | 6 | 240 | 480 | 80 | 104 |
+| Vùng trung tâm | 8 | 480 | 800 | 133 | 173 |
 
 Tầm nhìn. Người chơi phải thấy loài tấn công trước khi nó phát hiện mình. Camera ở mức gần nhất cho vùng nhìn 17,8 x 14,1 u, xoay 45 độ so với trục X, Z. Vòng tròn lớn nhất nằm trọn trong đó có bán kính 7,07 u.
 
@@ -500,11 +501,11 @@ Vành đai trong và Vùng trung tâm (Sau MVP, REFERENCE):
 
 | Dải | Số ô | Anchor trong lưới | Ô động | Kho chunk | Nhãn |
 |---|---|---|---|---|---|
-| Vành đai ngoài | 12 | 2 (Ember Mooring, lối vào Cinder) | 10 | 16 | PROTOTYPE, gói Expedition mục 7 |
+| Vành đai ngoài | 24 | 2 (Ember Mooring, lối vào Cinder) | 22 | 32, gồm 16 chunk và 16 bản lật bắc nam | PROPOSED. 16 chunk gốc theo gói Expedition mục 7 |
 | Vành đai trong | 18 | 2 (lối vào Wick, Lantern) | 16 | 32 | REFERENCE, Sau MVP |
 | Vùng trung tâm | 24 | 4 (lối vào Waypost, Raft, Flint, Cradle) | 20 | 40 | REFERENCE, Sau MVP |
 
-Một chunk xuất hiện tối đa một lần trong một map (REFERENCE, `MaxUsesPerLayout` = 1).
+Mỗi bản xuất hiện tối đa một lần trong một map (REFERENCE, `MaxUsesPerLayout` = 1). Bản lật đổi chỗ bắc với nam của vật cản, cổng, marker và hazard. Khối đặt xoay góc lệch chỉ lật vị trí, giữ nguyên góc xoay để dùng lại đúng sprite. Hazard bám vào khối như vậy phải đặt lại cho chạm khối. Bản lật nào có vật bị vướng thì dời riêng trong bản lật, bản gốc giữ nguyên. Tọa độ dời nằm ở trường `Mirror` trong `greybox-map.json`. Loại chunk, số marker, khu cho phép và rủi ro giữ như bản gốc. Tên bản lật thêm đuôi -L (PROPOSED).
 
 ### 3.5 Hazard
 
@@ -532,14 +533,24 @@ Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mả
 
 | Chỉ số (một người) | Vành đai ngoài | Vành đai trong | Vùng trung tâm | Nhãn |
 |---|---|---|---|---|
-| Marker SP-R được dùng | 25% | 38% | 35% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
-| Marker SP-D được dùng | 35% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
+| Marker SP-R được dùng, trước khi nhân theo khu | 25% | 38% | 35% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
+| Marker SP-D được dùng, trước khi nhân theo khu | 35% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
 | Marker hạng hiếm, nửa gần và nửa xa của dải | 5% và 15% | 10% và 20% | 15% và 30% | REFERENCE, TBD-08 |
 | Chunk có hazard | 30% | 50% | 70% | REFERENCE, TBD-08 |
 | Marker SP-W được dùng, từ chương 3 | 0% | 0% | 25% | REFERENCE |
 | Recall Beacon mỗi chuyến | 1 | 2 | 3 | REFERENCE |
 
-Vành đai ngoài giảm mật độ vì sim cho thấy với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu ban ngày ở `config/chuong-1/SpawnEntry.csv` (PROPOSED). Bảng ban đêm chưa có số.
+Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số theo khu của chunk (PROPOSED, `SpawnProfile.c1_day` trong `config/chuong-1/ThamSoDon.csv`):
+
+| Khu | Trường | Hệ số | SP-R được dùng | SP-D được dùng |
+|---|---|---|---|---|
+| Gần | `DensityMultiplierNear` | 0,6 | 15% | 21% |
+| Giữa | `DensityMultiplierMid` | 0,8 | 20% | 28% |
+| Xa | `DensityMultiplierFar` | 1,4 | 35% | 49% |
+
+Hệ số chỉ áp cho chunk động. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần thưa để người chơi có lý do bay tiếp, khu Xa dày để trả công cho quãng về dài.
+
+Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu ban ngày ở `config/chuong-1/SpawnEntry.csv` (PROPOSED). Bảng ban đêm chưa có số.
 
 Bốn trục độ khó của một chuyến, trọng số là REFERENCE: quãng bay ra 35%, mật độ sinh vật tấn công 30%, chunk có hazard 20%, môi trường 15%. Đường chính không bao giờ đặt hai chunk High liền nhau.
 
@@ -567,7 +578,7 @@ Mỗi nhóm nội dung có hệ số riêng (LOCKED D-EXP-51). Số người l�
 | Driftlife | x 1,00 | x 1,30 | Như trên | REFERENCE |
 | Hazard | x 1,00 | x 1,00 | Thêm hazard không làm co-op vui hơn | PROPOSED |
 | POI | x 1,00 | x 1,00 | Thứ hiếm vẫn hiếm | PROPOSED |
-| Oxygen Cache | x 1,00 | Chưa có | Hai bình Oxy, có Chia Oxy | Một người: 1 điểm mỗi chuyến, PROPOSED. Hai người: TBD-05 |
+| Oxygen Cache | x 1,00 | Chưa có | Hai bình Oxy, có Chia Oxy | Một người: 2 điểm mỗi chuyến, một ở Giữa, một ở Xa, mỗi điểm dùng một lần (PROPOSED). Hai người: TBD-05 |
 | Recall Beacon | 1 | 1 | Dùng được nhiều lần | REFERENCE |
 
 HP và sức chống bắt do gd-combat giữ. Loot của một node không nhân theo số người (LOCKED D-EXP-14).
@@ -637,7 +648,7 @@ Thứ tự ghi đè khi một số có nhiều nguồn: gốc, chương, khu, ph
 | Giữ Beacon xong đúng lúc Oxy về 0 | Giữ xong tính trước, người chơi thoát | REFERENCE |
 | Hai người giữ cùng một Beacon | Tính riêng từng người | REFERENCE |
 | Beacon rơi vào Vùng nhiễu | Bố cục bị loại, sinh lại | REFERENCE, Sau MVP |
-| Sinh map 20 lần đều hỏng | Dùng map dự phòng, ghi log seed | REFERENCE |
+| Hết số lần thử sinh ở mục 3.1 mà vẫn hỏng | Dùng map dự phòng, ghi log seed | REFERENCE |
 | Ghép chunk khiến đường tới Cinder bị bịt | Bố cục bị loại. Lối vào Cinder là anchor nên luôn phải tới được | PROPOSED |
 | Hazard nằm trùng vùng khai thác | Node cách vùng gây hại ít nhất 2 u. Vẫn được đặt cạnh nhau có chủ ý, trong khoảng 2 đến 4 u | REFERENCE |
 | Thoát game giữa chuyến | Đồ trong chuyến mất, pha đã dùng. Chuyến sau có thứ tự mới nên map khác, không quay lại đúng map cũ được | REFERENCE K23 |
@@ -687,33 +698,40 @@ Bắt đầu chuyến (seed, pha, số người, số lần thử), vào khu, v�
 PROTOTYPE I-C1-01, chốt ở TBD-07 và TBD-C1-02. 1 u là 1 đơn vị Unity. Tọa độ (x, y) là mặt bằng: x là trục X, y là trục Z. Gốc x = 0 ở cửa khí, y = 0 ở rìa nam.
 
 ```
-             | rìa gần                                    rìa xa |
-   y=72  +---+-----------+-----------+-----------+-----------+###+
-         | R |           |           |  Lối vào  |           | R |
-         | E |   động    |   động    |  CINDER   |   động    | Ạ |
-   y=48  | C +-----------+-----------+-----------+-----------+ N |
-  EMBER  | O |   EMBER   |           |           |           |   |
- cửa khí>| V |  MOORING  |   động    |   động    |   động    | V |
-   y=24  | E +-----------+-----------+-----------+-----------+ Ụ |
-         | R |           |           |           |           | N |
-         | Y |   động    |   động    |   động    |   động    |   |
-   y=0   +---+-----------+-----------+-----------+-----------+###+
-            x=0         40          80          120         160 168
-             |    GẦN    |         GIỮA          |    XA     |
+             | rìa gần                                                        rìa xa |
+   y=96  +---+-----------+-----------+-----------+-----------+-----------+-----------+###+
+         |   |           |           |           |           |           |           |   |
+         |   |    động   |    động   |    động   |    động   |    động   |    động   |   |
+         | R |           |           |           |           |           |           | R |
+   y=72  +---+-----------+-----------+-----------+-----------+-----------+-----------+###+
+         | E |           |           |  Lối vào  |           |           |           | Ạ |
+         | C |    động   |    động   |   CINDER  |    động   |    động   |    động   | N |
+         | O |           |           |           |           |           |           |   |
+   y=48  +---+-----------+-----------+-----------+-----------+-----------+-----------+###+
+  EMBER  | V |   EMBER   |           |           |           |           |           | V |
+ cửa khí>| E |  MOORING  |    động   |    động   |    động   |    động   |    động   | Ụ |
+         | R |           |           |           |           |           |           | N |
+   y=24  +---+-----------+-----------+-----------+-----------+-----------+-----------+###+
+         | Y |           |           |           |           |           |           |   |
+         |   |    động   |    động   |    động   |    động   |    động   |    động   |   |
+         |   |           |           |           |           |           |           |   |
+   y=0   +---+-----------+-----------+-----------+-----------+-----------+-----------+###+
+            x=0          40          80          120         160         200        240 248
+             |          GẦN          |          GIỮA         |           XA          |
 ```
 
 Đường kẻ trong sơ đồ chỉ để dev dựng. Trong game không có đường nào.
 
 | Phần | Tọa độ (u) | Ghi chú |
 |---|---|---|
-| Station Ember (vỏ ngoài) | x từ -40 đến 0, y từ 24 đến 48 | Cửa khí ở (0, 36) |
-| Recovery Corridor | Dải ngay phía tây x = 0, y từ 0 đến 72 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Đang đè lên vỏ trạm, xem ghi chú dưới bảng |
+| Station Ember (vỏ ngoài) | x từ -40 đến -6, y từ 14 đến 47 | Vừa cụm khoang MVP rộng 34 x 33 u. Nằm ngoài vùng chơi, chỉ để nhìn. Người chơi xuất phát ở (0, 36) (PROPOSED) |
+| Recovery Corridor | Dải ngay phía tây x = 0, y từ 0 đến 96 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Greybox thử 6 u, x từ -6 đến 0 |
 | Ember Mooring | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu và 1 SP-D Driftmoth luôn có, không hazard, không loài tấn công |
-| Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam. Mở phía tây, đông, nam |
-| Rạn vụn | x từ 160 đến 168, y từ 0 đến 72 | Va chạm cứng, có khe khi sang chương 2 |
-| Rìa bắc và nam | y = 72 và y = 0 | Va chạm vô hình sau lớp mảnh vỡ dày |
+| Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam, rộng 4 u (PROPOSED). Mở phía tây, đông, nam. Phía bắc đóng, sau đó còn một hàng chunk |
+| Rạn vụn | x từ 240 đến 248, y từ 0 đến 96 | Va chạm cứng, có khe khi sang chương 2 |
+| Rìa bắc và nam | y = 96 và y = 0 | Va chạm vô hình sau lớp mảnh vỡ dày |
 
-Vỏ trạm và Corridor đang chồng nhau, vì cả hai đều nằm ngay phía tây x = 0. Greybox tạm để Corridor rộng 6 u, x từ -6 đến 0, và lùi mép đông vỏ trạm về x = -6. Người chơi vẫn xuất phát ở (0, 36). Cách chốt chờ TBD-07 (PROPOSED).
+Corridor nằm giữa vỏ trạm và bãi vỡ nên hai thứ không đè nhau. Đổi bề rộng Corridor ở TBD-07 thì dời vỏ trạm theo.
 
 Lớp va chạm:
 
@@ -725,7 +743,9 @@ Lớp va chạm:
 | Lối | Corridor, Beacon, cửa map nhánh | Trigger | Không |
 | Marker | Điểm sinh | Không | Không |
 
-Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. Số marker là REFERENCE. Cột Khu là `DepthTags` (PROPOSED):
+Góc va chạm của vật cản ghép trong chunk là chữ nhật, hình chỉ được vát góc tối đa 0,4 u để người chơi không khựng ở chỗ mắt thấy trống. Riêng sáu khối vỏ Station Cinder giữ góc vát lớn của hình, nên va chạm trong bản Unity vát theo hình. Greybox giữ chữ nhật: vát chỉ làm khối nhỏ đi nên khe quanh Cinder không hẹp hơn số đã đo (PROPOSED).
+
+Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. Số marker là REFERENCE. Cột Khu là `DepthTags` (PROPOSED). Bảng chỉ ghi bản gốc, bản lật theo luật ở mục 3.4, nên cổng bắc và cổng nam đổi chỗ:
 
 | ID | Loại | Cổng | SP-R | SP-D | SP-H cho phép | SP-B | Khu |
 |---|---|---|---|---|---|---|---|
@@ -751,15 +771,16 @@ Kho 16 chunk. Cổng ghi theo thứ tự tây, đông, bắc, nam, 1 là mở. S
 - Marker SP-D của chunk Mở và Ổ có tag "mảnh vỡ nhỏ" (Driftmoth, Sting Krill, Skitter Ray). Marker SP-D của Xác lớn và chunk có H02 có tag "xác có điện" (Arc Eel).
 - Ba chunk chưa rõ tag (PROPOSED): SP-D của G-O03 mang cả hai tag, vì đây là chunk Ổ và có H02. SP-D của G-H02 và G-H03 mang tag "mảnh vỡ nhỏ", vì là Hành lang không có H02.
 
-Map dự phòng dựng tay. Beacon đặt ở G-M04, chuyến trước đã ở đó thì đặt ở G-X02:
+Map dự phòng dựng tay. Beacon đặt ở G-M04-L, chuyến trước đã ở đó thì đặt ở G-M05 (PROPOSED):
 
-| Hàng | Cột 1 (Gần) | Cột 2 (Giữa) | Cột 3 (Giữa) | Cột 4 (Xa) |
-|---|---|---|---|---|
-| Bắc | G-M03 | G-X01 | Lối vào Cinder | G-M04 |
-| Giữa | Ember Mooring | G-H01 | G-O01 | G-M01 |
-| Nam | G-M02 | G-H02 | G-X03 | G-X02 |
+| Hàng | Cột 1 (Gần) | Cột 2 (Gần) | Cột 3 (Giữa) | Cột 4 (Giữa) | Cột 5 (Xa) | Cột 6 (Xa) |
+|---|---|---|---|---|---|---|
+| Cực Bắc | G-H02-L | G-X03-L | G-M03-L | G-T01 | G-H03 | G-T02-L |
+| Bắc | G-M03 | G-X01 | Lối vào Cinder | G-M04 | G-O02 | G-M05 |
+| Giữa | Ember Mooring | G-H01 | G-O01 | G-M01 | G-X01-L | G-M04-L |
+| Nam | G-M02 | G-H02 | G-X03 | G-X02 | G-M02-L | G-M01-L |
 
-Cột 3 hàng Giữa phải mở phía bắc, vì lối vào Cinder ở trên mở phía nam. G-O01 mở phía đó, G-X03 thì không (PROPOSED).
+Hai ô kề lối vào Cinder ở cột 3 phải khớp cổng: hàng Giữa mở phía bắc (G-O01), hàng Cực Bắc đóng phía nam (G-M03-L) (PROPOSED).
 
 ### 6.5 Greybox Station Cinder
 
@@ -780,16 +801,16 @@ Scene riêng, nội thất 64 x 24 u, hai dãy song song theo hướng đông t�
 
 | Khu | x (u) | y (u) | Ghi chú dựng |
 |---|---|---|---|
-| C1 Cửa khí hỏng | 0 đến 8 | 0 đến 12 | Cửa ra The Wake ở x = 0. Beacon B1 tại (4, 4) |
-| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Khoảng giữa y từ 3 đến 9 luôn trống để né. Beacon B3 tại (34, 4) |
-| C3 Khoang ngủ đông trái | 8 đến 24 | 12 đến 24 | Buồng Ingrid (16, 15), buồng tắt M1 (20, 15), khe M4 (12, 20) |
+| C1 Cửa khí hỏng | 0 đến 8 | 0 đến 12 | Cửa ra The Wake ở x = 0 và lối sang C2 ở x = 8, đều y từ 4 đến 8 (PROPOSED). Beacon B1 tại (4, 4) |
+| C2 Hành lang trục | 8 đến 40 | 0 đến 12 | Lối nối sang C3 ở vách y = 12, x từ 10 đến 13. Hai đường H01: y = 2 (x từ 13 đến 25) và y = 10 (x từ 14 đến 25). Khoảng giữa y từ 3 đến 9 luôn trống để né. Beacon B3 tại (34, 4). Hòm SLV-111 (37, 9,5) (PROPOSED) |
+| C3 Khoang ngủ đông trái | 8 đến 24 | 12 đến 24 | Buồng Ingrid (16, 15), buồng tắt M1 (20, 15), khe M4 (12, 20). Hòm SLV-111 (22, 21,5) (PROPOSED) |
 | C4 Vách sập | 24 đến 26 | 12 đến 24 | Rắn, có khe nứt nhìn xuyên qua |
 | D1 Cửa khóa nguồn | 27 đến 33 | y = 12 | Rộng 6 u. Mở bằng TOL-401, giữ mở mãi |
-| C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
+| C5 Khoang ngủ đông phải | 26 đến 40 | 12 đến 24 | Buồng Linh (36, 19), buồng tắt M2 (30, 21). Một hòm cố định ở (38, 14,5) (PROPOSED) chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | x = 40 | 3 đến 9 | Rộng 6 u. Mở theo mốc C1.8, giữ mở mãi |
-| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2) |
-| Vách C6 sang C7 | x = 56 | 0 đến 12 | Mở khi BS-1 bị hạ |
-| C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 10), Beacon B2 (60, 4) |
+| C6 Khoang máy | 40 đến 56 | 0 đến 12 | Lõi (48, 6). Điểm neo: bắc (48, 12), nam (48, 0), đông (56, 6). H02 tại (44, 10) và (52, 2). Kho SLV-112 (54,9, 3,9), sát vách đông, không đè đầu cáp (54, 2) (PROPOSED) |
+| Cửa C6 sang C7 | x = 56 | 8,5 đến 11,5 | Rộng 3 u, bằng khe tối thiểu ở 3.1, không đè neo đông. Đóng kín, mở khi BS-1 bị hạ (PROPOSED) |
+| C7 Khoang lái | 56 đến 64 | 0 đến 24 | Khe M3 (60, 18), khe V1 (58, 13), Beacon B2 (60, 4). Hòm SLV-111 (62, 21) (PROPOSED) |
 | Phần đặc | 0 đến 8 và 40 đến 56 | 12 đến 24 | Khoang sập kín, không vào được. Hành lang trên C8 của bản cũ nằm ở đây, không dựng nữa |
 
 Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy khi kéo 1,25 mỗi giây ([nguoi-choi.md](nguoi-choi.md) mục 2.5):
@@ -803,12 +824,12 @@ Quãng kéo buồng, tính bằng tốc độ kéo một mình 3 u/s và hao Oxy
 
 | Sự kiện | Hình | Âm | Text, tutorial | Phạm vi |
 |---|---|---|---|---|
-| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm chạy dọc rìa, khác hẳn đèn của xác tàu | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
+| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm chạy dọc rìa, đèn trắng sáng đều, cách nhau 4 u. Đèn xác tàu màu hổ phách, thưa, có cái tắt (PROPOSED) | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
 | Đổi khu Gần, Giữa, Xa | Mật độ xác và màu nền đổi dần | Lớp nhạc nền dày thêm | Tên khu hiện 2 giây | MVP |
 | Qua ranh dải | Bảng màu và bụi đổi hẳn | Nhạc đổi | Tên dải hiện 2 giây | Sau MVP |
 | Thấy Beacon | Cột sáng, biểu tượng hiện trên bản đồ của cả nhóm | Tiếng bíp phát hiện | Lần đầu: giữ phím để về trạm | MVP |
 | Đang giữ Beacon, bị hủy | Vòng tiến độ quanh nhân vật, vỡ khi hủy | Âm tăng dần, tắt khi hủy | | MVP |
-| Báo trước hazard | Theo mục 3.5. Luôn đọc được kể cả khi bị L0 che | Mỗi hazard một tiếng riêng. Tiếng của H01 có hướng | Lần đầu gặp mỗi hazard: một dòng gợi ý | MVP |
+| Báo trước hazard | Theo mục 3.5. Tia điện H02 màu trắng lam, không dùng vàng và đỏ vì hai màu đó báo đòn của Driftlife (PROPOSED). Tia và đầu cáp không chặn luồng Tether hay đạn, chỉ gây hại cho người và Driftlife ở trong tia (PROPOSED). Luôn đọc được kể cả khi bị L0 che | Mỗi hazard một tiếng riêng. Tiếng của H01 có hướng | Lần đầu gặp mỗi hazard: một dòng gợi ý | MVP |
 | Rạn vụn | Tường mảnh vỡ dày, chớp nhẹ ở khe khi dải mở | | Chạm lần đầu: chưa có đường qua | MVP |
 | Mở sương bản đồ | Sương tan dần quanh người chơi | | Lần đầu ở Ember Mooring: mở World Map | MVP |
 | Station Cinder nhìn từ xa | Bóng xác lớn, đèn nháy riêng | Tiếng kim loại rền khi tới gần | | MVP |
@@ -840,7 +861,7 @@ Art kit của MVP: một bộ chunk Vành đai ngoài (vỏ tàu, thiên thạch
 | Thất bại | Cẩn thận dưới 5%, tham 15 đến 40% | LOCKED D-EXP-68 |
 | Lý do kết thúc chuyến | Cả Oxy và Cargo đều xuất hiện, không cái nào chiếm gần hết | LOCKED D-EXP-67 |
 
-Đã chạy lại ngày 2026-12-23 bằng hàm ghép của `tools/kiem-greybox.mjs`, 5000 seed mỗi hàng, tối đa 20 lần thử. Bảng này xét cổng nối, trọng số và luật không đặt hai chunk High liền nhau. Mọi hàng đều ghép từ rìa gần ra xa:
+Đã chạy lại ngày 2026-12-23 bằng hàm ghép của `tools/kiem-greybox.mjs`, 5000 seed mỗi hàng, tối đa 20 lần thử. Bảng này đo trên lưới cũ 4 x 3, giữ làm bằng chứng cho luật khớp cổng và ba chunk mở thêm cổng. Nó xét cổng nối, trọng số và luật không đặt hai chunk High liền nhau. Mọi hàng đều ghép từ rìa gần ra xa:
 
 | Kho chunk | Luật khớp cổng (2.9) | Bố cục hợp lệ mỗi lần thử | Phải dùng map dự phòng |
 |---|---|---|---|
@@ -849,13 +870,63 @@ Art kit của MVP: một bộ chunk Vành đai ngoài (vỏ tàu, thiên thạch
 | Mở thêm cổng ở G-O01, G-T01, G-T02 | Không | 21,6% | 0,9% |
 | Mở thêm cổng ở G-O01, G-T01, G-T02 | Có | 53,6% | 0% |
 
-Hàng cuối là phương án đang dùng, trung bình 1,9 lần thử. Tỷ lệ tăng vì chunk không khớp bị loại ngay lúc chọn, không đợi ghép xong mới hỏng. Lần đo trước dùng script nháp không còn giữ, nên không so thẳng với bảng này.
+Hàng cuối là phương án đang dùng. Tỷ lệ tăng vì chunk không khớp bị loại ngay lúc chọn, không đợi ghép xong mới hỏng.
 
-Khoảng hở vật lý của cả 16 chunk và map dự phòng đã qua `tools/kiem-greybox.mjs`. Map dự phòng ở mục 6.4 qua được cùng phép kiểm. Bản dự phòng cũ không qua, vì hai chunk ở cột 1 đóng phía hành lang.
+Đo lại ngày 2026-12-24 bằng hàm ghép và hàm rải nội dung của greybox web, 5000 seed cho bố cục, 1000 seed đầu cho nội dung:
 
-Đã sim cho Vành đai ngoài, một người, ban ngày: chuyến 3,6 đến 5,3 phút, thất bại 0% khi cẩn thận và 11% khi tham, mang về 25 đến 39 kg. Chưa đo: độ phủ map, chuyến đêm, 2 người, các dải sau.
+| Chỉ số | Lưới 4 x 3 | Lưới 6 x 4, thử 20 lần | Lưới 6 x 4, thử 40 lần |
+|---|---|---|---|
+| Bố cục hợp lệ mỗi lần thử | 53,6% | 15,5% | 15,5% |
+| Trung bình số lần thử | 1,9 | 5,8 | 6,4 |
+| Phải dùng map dự phòng, cần dưới 1% | 0% | 3,3% | 0,08% |
+| Ô trùng chunk với chuyến trước, P50, P90, nhiều nhất | 1, 3, 8 trên 10 | 2, 4, 11 trên 22 | 2, 4, 11 trên 22 |
 
-Đã đo việc rải nội dung trên 1000 map ghép: 15 đến 19 node ngoài Ember Mooring (p10 đến p90), 6 đến 8 nhóm Driftlife. Khu Giữa ra Arc Eel 8,8% khi trọng số là 8. Khu Gần chỉ ra 0,3% khi trọng số là 2, vì ít chunk khu Gần có marker xác có điện.
+Nội dung rải trên lưới 6 x 4, cùng 998 map ghép được từ 1000 seed đầu, không tính Ember Mooring:
+
+| Chỉ số | Mật độ đều | Mật độ theo khu, đang dùng |
+|---|---|---|
+| Node, P10 đến P90 | 34 đến 39 | 32 đến 39 |
+| Node P50 ở Gần, Giữa, Xa | 12, 12, 13 | 7, 9, 19 |
+| Nhóm Driftlife, P10 đến P90 | 14 đến 17 | 13 đến 16 |
+| Nhóm Driftlife P50 ở Gần, Giữa, Xa | 5, 5, 6 | 3, 4, 8 |
+| Arc Eel trong Driftlife ở Gần, Giữa, Xa | 2,1%, 7,3%, 28,6% | 2,2%, 7,6%, 27,4% |
+
+Vật liệu sửa Khoang neo và Xưởng (D-C1-16) ở khu Gần và Giữa, đo trên cùng các map đó. Chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104, gồm cả 6 SLV-101 của Ember Mooring:
+
+| Chỉ số | Mật độ đều | Mật độ theo khu, đang dùng |
+|---|---|---|
+| Node hợp lệ mỗi chuyến, ít nhất, P10, P50 | 13, 18, 21 | 11, 14, 17 |
+| Đủ mọi vật liệu sửa Khoang neo sau 1 chuyến, 2 chuyến | 77%, 99,9% | 52%, 99,1% |
+| Đủ mọi vật liệu sửa Xưởng sau 1 chuyến, 2 chuyến | 65%, 99,5% | 28%, 95,0% |
+| Map không có container SLV-104 nào ở hai khu | 0,5% | 2,0% |
+| Map không có SLV-102 nào ở hai khu | 0% | 0,5% |
+
+Cộng hai chuyến thì 95 đến 99% trường hợp đủ vật liệu cho một khoang mà không cần ra khu Xa. Hai hàng cuối đo trước khi có `MinCount` ở luật 2.4. Có luật rồi thì đo 5000 seed trong greybox: 592 map phải đổi node, không map nào thiếu.
+
+Khoảng hở vật lý của 16 chunk, map dự phòng và 24 map ghép có bản lật đã qua `tools/kiem-greybox.mjs` cùng ngày: khe hẹp nhất 3,06 u, ít nhất 3 vòng, từ mọi chỗ về được hành lang. Quãng ngắn nhất từ cuối khu Xa về hành lang là 239 u, tức 40 giây.
+
+Sim chuyến, một người, ban ngày, 400 lần mỗi hồ sơ, bằng `sim/chuong-1.mjs`. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md` mục 5. Mỗi ô ghi số của lưới cũ 4 x 3 rồi tới số đang dùng, chạy cùng seed. Chuyến không tính là đầy túi thì kết thúc vì Oxy:
+
+| Hồ sơ | Phút P50 | Đầy túi | Thất bại | Tally mang về | Tới khu Xa |
+|---|---|---|---|---|---|
+| Người mới cẩn thận, đầu game | 3,9 và 4,0 | 23% và 13% | 0% và 1% | 767 và 694 | 38% và 16% |
+| Trung bình cẩn thận, đầu game | 4,1 và 4,4 | 58% và 49% | 0% và 0% | 894 và 841 | 64% và 32% |
+| Trung bình cẩn thận, đủ dụng cụ | 3,9 và 4,1 | 83% và 68% | 0% và 0% | 878 và 810 | 45% và 23% |
+| Trung bình cân bằng, đủ dụng cụ | 4,0 và 4,3 | 91% và 84% | 0% và 0% | 888 và 832 | 52% và 28% |
+| Giỏi, đủ dụng cụ | 3,6 và 4,0 | 99% và 98% | 0% và 0% | 907 và 861 | 56% và 36% |
+| Tham, đủ dụng cụ | 5,1 và 5,5 | 36% và 41% | 12% và 22% | 823 và 708 | 82% và 53% |
+| Trung bình, Oxy 450 và Cargo 40 | 5,2 và 5,7 | 77% và 88% | 0% và 0% | 1175 và 1154 | 84% và 64% |
+
+Ba hồ sơ chỉ có số trên lưới đang dùng: Oxy 450 ra 4,5 phút, Cargo 40 ra 4,4 phút, Tether cấp 2 ra 4,0 phút. Cả ba không hỏng chuyến nào.
+
+- Thời lượng: mọi hồ sơ có P50 từ 4,0 đến 5,7 phút sau khi làm tròn. Người mới, người giỏi và Tether cấp 2 sát mốc dưới: chạy lại 1500 lần với hai seed thì ra 3,97 đến 4,05.
+- Thất bại: đạt cả hai mốc.
+- Lý do kết thúc: có cả Oxy và Cargo khi gộp các hồ sơ. Người giỏi gần như luôn hết vì Cargo, ở cả hai lưới.
+- Tally mang về giảm 2 đến 9,5% so với lưới cũ. Hồ sơ tham giảm 14% vì hỏng nhiều hơn, GDM chấp nhận ngày 2026-12-24.
+
+Mật độ theo khu có từ kết quả này: cùng lưới 6 x 4 mà mật độ đều thì khu Gần có 12 node, người chơi cẩn thận đầy túi trước khi cần đi xa. Chuyến của họ chỉ còn 3,6 đến 3,9 phút, 6 đến 14% tới khu Xa. Chỉ tăng mật độ hoặc hazard của riêng khu Xa thì chuyến dài thêm tối đa 0,1 phút, vì ít người tới đó.
+
+Sim chưa có Recall Beacon. Chưa đo: độ phủ map, chuyến đêm, 2 người, các dải sau.
 
 ## 9. Lệch tham chiếu (Dave the Diver)
 
@@ -872,11 +943,10 @@ Khoảng hở vật lý của cả 16 chunk và map dự phòng đã qua `tools/
 
 | Câu hỏi | Phương án | Ai quyết |
 |---|---|---|
-| Khu Xa có đủ xa không. Từ cuối map về hành lang chỉ mất 27 đến 35 giây, tối đa khoảng 11% bình Oxy ban đầu | A: giữ 4 cột, dồn áp lực vào hazard, sinh vật và lối vòng ở khu Xa. B: tăng lên 5 hoặc 6 cột, thêm 3 đến 6 ô động và khoảng 5 đến 10 chunk. Đề xuất dựng greybox bản A trước, đo xem người chơi có do dự khi vào khu Xa không | GDM sau greybox, TBD-07 |
-| Cột nào thuộc Gần, Giữa, Xa | Cột 1, cột 2 và 3, cột 4. Cinder ở cột 3 nên nằm trong Giữa | GDM, TBD-C1-02 |
+| Cột nào thuộc Gần, Giữa, Xa | Cột 1 và 2, cột 3 và 4, cột 5 và 6. Cinder ở cột 3 nên nằm trong Giữa | GDM, TBD-C1-02 |
 | Bề rộng Recovery Corridor và cách xác nhận | Đề xuất rộng hơn quãng trôi khi thả phím, xác nhận bằng một lần bấm. Greybox thử 6 u, vỏ trạm lùi về x = -6 | GDM sau prototype, TBD-07 |
 | Đạn rơi trong map sinh ở đâu | `MarkerType` và `ContentType` của CFG-03 chưa có loại cho AmmoPickup. Thêm một loại, hoặc cho đạn rơi từ container | gd-tech, gd-items, TBD-13 |
-| Emergency Oxygen Cache cho 2 người | Một người: 1 điểm mỗi chuyến ở Giữa hoặc Xa, không cạnh Corridor, hồi 60, giữ 2 giây (PROPOSED) | gd-character, TBD-05 |
+| Emergency Oxygen Cache cho 2 người | Số cho một người ở mục 3.8. Hồi 60, giữ 2 giây (PROPOSED) | gd-character, TBD-05 |
 | Ban đêm có POI riêng không | Có, một loại, tùy chọn, dùng lại asset ban ngày | Được phép có, D-EXP-55 đã xác nhận. Số lượng chốt ở TBD-08 |
 | La bàn và pin tay | Làm cả hai, đo xem người chơi có cần không | gd-ux, TBD-10 |
 | Đi Skiff thì cửa map nhánh là lối thoát thứ ba | Coi là lối về cố định của chuyến Skiff. Cần Lead xác nhận khi mở chương 2, vì D-EXP-08 chỉ nói lối về cố định và Beacon | Lead, Sau MVP |
@@ -930,3 +1000,11 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-11-23 | Mục 9: dòng Sinh lại sửa theo A1, A4, A9 (dựng tay, chọn tổ hợp cảnh theo tiến độ, A9 chỉ qua tóm tắt). Dòng lặp đường đi ghi chưa có nguồn. Không đổi luật | Lead giao sửa 8 chỗ lệch mục 9 (production/reports/2026-11-23-teardown-dot12.md) | gd-research |
 | 2026-12-23 | GD-088: thêm luật cổng hai chunk kề phải khớp (2.9), đổi hai ô cột 3 của map dự phòng (6.4), chạy lại bảng tỷ lệ mục 8. H01 là một cú hất, trúng lại sau 2 giây. H03 thử 4 u/s với mốc 6, bị đẩy không hủy thao tác giữ (2.3, 3.5). Chọn loài trước, marker sau, và chỉ bật hazard ở chunk có marker SP-H dùng được (2.4). Thêm tag cho G-O03, G-H02, G-H03 và cách tạm khi vỏ trạm đè Corridor (6.4). Mục 4 ghi nguồn P-GDM-11 cho lệnh về trạm lúc vừa xuất phát, luật không đổi. Mọi mục mới là PROPOSED | Greybox web, `qa/GD-088-greybox-web.md`, log 131, 132, 135, 137 | gd-world |
 | 2026-12-23 | GD-087: điền số thử chương 1 theo `config/chuong-1/`, chạy sim. Nhãn PROPOSED | Lead duyệt 11 đề xuất đợt 14 | GDM |
+| 2026-12-24 | Mục 6.4 và 6.5: chốt tạm các số còn thiếu để vẽ concept map. Vỏ Ember theo cụm khoang 34 x 33 u, cửa C6 sang C7 và kho SLV-112 theo hình Lead duyệt 24/12, cửa C1 rộng 4 u theo hình Lead duyệt, tọa độ ba hòm SLV-111 và hòm BPR-112 theo greybox | GDM, brief `muc-tieu-concept-art.md` | GDM |
+| 2026-12-24 | Vành đai ngoài lớn gấp đôi: lưới 6 x 4, vùng chơi 240 x 96 u, thêm một hàng ở phía bắc, mỗi khu hai cột. Kho thêm bản lật bắc nam, bản gốc và bản lật không kề nhau. Beacon luôn ở khu Xa, Oxygen Cache hai điểm, thử sinh 40 lần, map dự phòng 24 ô. Ranh hai dải sau MVP dời theo. Chạy lại sim và số đo ở mục 8. Đóng câu hỏi khu Xa có đủ xa không, mở câu hỏi mật độ theo khu. Mọi số mới là PROPOSED | Lead 2026-12-24 "map cần làm lớn hơn nữa", đề bài `ban-giao/greybox-web/map-lon-gap-doi.md` | gd-world |
+| 2026-12-24 | Mật độ theo khu ở Vành đai ngoài: nhân 0,6 ở Gần, 0,8 ở Giữa, 1,4 ở Xa cho cả điểm tài nguyên và Driftlife, trừ Ember Mooring (3.6). Đo lại node, vật liệu bắt buộc và sim chuyến (8). Đóng câu hỏi mật độ theo khu, chốt `MinCount` 2 SLV-102 và 2 SLV-104 (2.4). Bản lật giữ nguyên góc xoay của khối (3.4) | GDM duyệt phương án mật độ theo khu 2026-12-24 | gd-world |
+| 2026-12-24 | Cửa khí là hai trụ thấp, không vòm. Bóng Cinder ở lớp L4 nhìn từ Ember Mooring (2.11) | GDM duyệt concept Ember Mooring 24/12 | GDM |
+| 2026-12-24 | Đèn Recovery Corridor trắng, cách 4 u. Trụ cắm nguồn cạnh cửa D1 | GDM duyệt concept Corridor và C2 24/12 | GDM |
+| 2026-12-24 | Khe V1 dời sang (58, 13) cho trống lối vào C7. Đèn buồng còn chạy xanh ngọc. Tia H02 trắng lam | GDM duyệt concept Cinder 24/12 | GDM |
+| 2026-12-24 | Kho SLV-112 ở C6 dời sang (54,9, 3,9). Tia H02 không chặn đường bắn | Hình C6 bản 3 cho thấy kho đè đầu cáp | GDM |
+| 2026-12-24 | Mục 6: hình vật cản vát góc tối đa 0,4 u, riêng vỏ Cinder va chạm vát theo hình | GDM duyệt concept khu Giữa 24/12 | GDM |

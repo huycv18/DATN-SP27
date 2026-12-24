@@ -1,0 +1,22 @@
+TASK: redraw image 1 as finished hand-inked game art. Image 1 is a plain block sheet with five poses of one small alien space creature, then its broken pieces, then one tray, in two rows. It is EXACT for camera angle, position, SIZE, body direction and overall silhouette of every pose. The blocks are crude: draw the real creature of image 2 in each pose, filling the same area. Image 2 shows the DESIGN: a small space krill: segmented purple shell body, pointed head shell with two horn-like plates, two big curved front claws, two pairs of clear lilac wings, two long antennae, small belly legs, a lilac tail fan. Image 2 has a different angle: do NOT copy its angle or pose. Image 3 shows only the item design of the tray.
+
+CAMERA: every creature is seen from ABOVE at 45 degrees, floating flat in space, like a game piece on a table seen from a high camera. We look down on its BACK: the row of shell plates along the back, both wings and both claws are visible. Not a side view.
+
+ROW 1, left to right:
+1 CALM: body almost straight, claws folded together in front, wings laid back along the body, antennae trailing backwards.
+2 ALERT: head and chest reared up, both claws opened WIDE to the left and right, antennae standing straight up in a V, wings half raised.
+3 ABOUT TO STING: body arched high like a loaded spring, tail tucked under, wings standing straight up, both claws thrust forward and wide open. BOTH CLAWS, the arms and the front of the head are flooded with bright saturated warning yellow #FFC93C as if lit from inside.
+4 STUNNED: cramped into one tight closed ball like a pill bug, tail fan touching the head, claws and wings pressed flat on the ball, only the two antennae stick out stiff and straight.
+ROW 2, far left, 5 BEING PULLED: it faces the UPPER RIGHT and strains away, body stretched long and straight, claws reaching forward, all four wings beating spread out to both sides, tail end at the lower left.
+ROW 2, middle, DEAD: the krill has broken into six separate pieces drifting apart: empty head shell with antennae, a curved plate of back shell with the tail fan, two loose claws, two loose wings. The shells are hollow and dry. Colours faded to dull grey, edges are clean dry cracks like broken porcelain or torn paper. NO blood, NO flesh, NO bones, NO inner organs, NO cut meat.
+ROW 2, far right, TRAY: the shallow blue-grey sample tray of image 3, same size as the block, with a tiny dull grey curled krill lying in it instead of the moth.
+
+COLOUR: bright purple body #B86ADE, lilac wings #DEC4EE. The eye bar and the small side lights are pale lilac white #EFE6FA, NEVER yellow. Claw tips are deep purple #5B2A86, NEVER red. Yellow appears ONLY in pose 3. NO red anywhere.
+The same animal in every pose: same proportions, same markings, same size. Big simple shapes, it must read when it is only 50 pixels wide.
+
+BACKGROUND: one completely flat even sage green #9DB39A edge to edge, like image 1, also in every gap between body parts. ABSOLUTELY NO SHADOW cast on the background, no dark rim beside the creatures, NO glow, NO light rings, NO lines, NO texture, NO frames, NO speed lines. A closed thin dark navy ink outline goes all the way around every creature and every piece.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people. NO letters, NO numbers, NO logos, NO signature.

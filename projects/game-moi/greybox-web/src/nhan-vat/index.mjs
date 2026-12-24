@@ -3,30 +3,33 @@
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, datDang, DANG_THANG } from './dang.mjs';
-import * as viet from './viet.mjs';
-import * as niamh from './niamh.mjs';
+import { NGUOI, HINH, dungModel } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 
-export const NGUOI = { viet, niamh };
+export { NGUOI, HINH, dungModel };
 export const TEN = { viet: 'Việt', niamh: 'Niamh' };
 const NUA = 0.85; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
 const RAD = Math.PI / 180;
 
-export function dungModel(k, id, bo) {
-  const m = NGUOI[id].dung(k, bo);
-  m.khop.goc.scale.setScalar(m.cao);
-  return m;
-}
+const taiAnh = (ten) => new Promise((xong, hong) => {
+  const im = new Image();
+  im.onload = () => xong(im);
+  im.onerror = () => hong(new Error(`không tải được ${ten}.webp`));
+  im.src = `anh/nhan-vat/${ten}.webp`; // theo trang, như mọi hình khác
+});
 
-export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js') }) {
+export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js'), napAnh = taiAnh }) {
   let T;
   let gl;
   let mat = false;
+  const anh = {};
   try {
     T = await thuVien();
     const canvas = makeCanvas(2, 2);
     gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    const tens = Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map((bo) => HINH(id, bo)));
+    await Promise.all(tens.map(async (ten) => { anh[ten] = await napAnh(ten); }));
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mat = true; });
     canvas.addEventListener('webglcontextrestored', () => { mat = false; });
   } catch (err) {
@@ -39,6 +42,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const canh = new T.Scene();
   const ong = new T.OrthographicCamera(-NUA, NUA, NUA, -NUA, 0.1, 20);
   const kho = new Map();
+  const chats = {};
+  const chat = (ten) => (chats[ten] ??= k.chatVe(anh[ten]));
   const goc2d = makeCanvas(2, 2);
   const bong = makeCanvas(2, 2);
   const ra = makeCanvas(2, 2);
@@ -47,7 +52,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
 
   const lay = (id, bo) => {
     const khoa = `${id}|${bo}`;
-    if (!kho.has(khoa)) { kho.set(khoa, dungModel(k, id, bo)); canh.add(kho.get(khoa).khop.goc); }
+    if (!kho.has(khoa)) { kho.set(khoa, dungModel(k, id, bo, chat)); canh.add(kho.get(khoa).khop.goc); }
     for (const [ten, m] of kho) m.khop.goc.visible = ten === khoa;
     return kho.get(khoa);
   };
@@ -57,6 +62,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     const m = lay(id, bo);
     datDang(m, dang);
     k.datNgat(ngat);
+    k.datNet(Math.max(0.0028, (NUA * 2 * 1.5) / px) / m.cao);
     const [a, b] = [yawDeg * RAD, pitchDeg * RAD];
     // Trục Z của game ngược với three.js.
     ong.position.set(-Math.sin(a) * Math.cos(b) * 8, 0.5 + Math.sin(b) * 8, Math.cos(a) * Math.cos(b) * 8);

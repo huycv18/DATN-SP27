@@ -1,0 +1,15 @@
+TASK: edit image 1, a hand-inked cutaway of the right half of a docking room in a small space station, seen from a fixed high camera. Two docking openings were roughly pasted in: one in the right wall, one in the low front wall at the bottom. Ink them in properly so they belong to the room. Keep the canvas, crop, camera and every wall, post, arm, lamp, door and floor line exactly where they are. Nothing moved, nothing rescaled.
+
+1. FRONT OPENING at the bottom center: two upright posts, a gap between them where the floor ends at a thin dark sill, and two arms with block ends reaching down into space. Keep exactly these shapes. The opening is OPEN: no arch, no door, no wall in the gap.
+2. RIGHT OPENING: two posts, a narrow dark sill between them, two arms with block ends reaching right into space. Keep exactly these shapes. No arch, no door.
+3. FLOOR: remove the visible rectangular paste edges. One continuous plain tiled floor in the same muted violet, with the same tile grid running through, one soft shadow beside each post.
+4. SPACE outside: one even dark navy, no rectangular patches, a few tiny white stars at most.
+5. Same ink line weight on the pasted parts as on the walls around them.
+Nothing else changes. No new objects, no lights added, nothing red, no acid green.
+
+NO people, NO creatures. NO letters, NO numbers.
+
+DRAWING STYLE: hand-inked European sci-fi graphic novel illustration, drawn with a real pen and coloured by hand. Fine dark navy ink, never pure black, slightly shaky like a real nib, outer contour only a little heavier than the inner lines, some lines break and pick up again. Flat, slightly muted warm colours like ink printed on paper, with one saturated accent colour. One main light from the upper left, one large connected hard-edged shadow on the far side of each form, and the shadow shifts in hue (white goes to muted blue-violet) instead of just getting darker. Tiny clusters of short hatch strokes only in the deepest corners, a few dots, short ticks and tiny x marks on big plain areas, dashed lines along seams and panel joints. A soft colour fade in one or two selected places only. Fine even paper grain over everything. White surfaces are a light neutral off-white #F3EFE6, not beige.
+SHAPES: large quiet shapes with few lines. Long supple curves, and where two curves meet they form a clear corner whose tip is slightly rounded: crisp but soft, never a spike, never stiff. Detail gathers in a few places, everything else stays nearly empty.
+NOT flat vector art, not anime cel, not glossy digital painting, not a 3D render, no thick outline.
+NO people, NO creatures. NO letters, NO numbers, NO circles or lines drawn on the floor, NO logos, NO signature.

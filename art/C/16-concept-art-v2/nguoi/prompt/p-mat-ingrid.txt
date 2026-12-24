@@ -1,0 +1,13 @@
+Edit the FIRST picture. It shows the head and shoulders of the same woman three times: front, three-quarter, side. The SECOND picture shows faces of two other people by the same artist: match its way of drawing eyes, brows, nose, mouth, ink line and skin shading, but do not copy those people.
+
+PROBLEM: her face now looks like a young man. CHANGE ONLY THE FACE AND NECK inside the three heads so she reads at once as a WOMAN of about 45 to 50, a warm, tough, level-headed station engineer:
+- jaw rounder and narrower at the bottom, small soft rounded chin, full round cheeks with high wide cheekbones, slim smooth neck
+- eyebrows thinner, higher and softly arched, more space between brow and eye, visible eyelid fold
+- eyes a little larger and almond shaped, small DARK pupil, a dark ink upper lid with a tiny flick of lashes at the outer corner, no coloured iris, no sparkle
+- short soft rounded nose with only one or two lines
+- fuller lips in a muted rose brown, closed, level
+- age: two short fine lines at the outer corner of each eye, one soft curved line from nose to mouth on each cheek, a light line under each eye. Only these few thin lines.
+- light skin, a little ruddy on cheeks and nose
+The same woman in all three heads. Not glamorous, no makeup look, not young.
+
+KEEP EXACTLY, pixel for pixel in place: head positions and sizes, hair, high bun, loose strands, goggles and strap, ears, collar, shoulders, apron straps, patch, plain light grey background, framing, ink line and paper grain. No text, no new objects, no borders between the three heads.
