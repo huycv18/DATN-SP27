@@ -65,7 +65,8 @@ def bong_vang(im):
 def ember():
     o = Image.open(V2 / "tram/01-ember-v2.png").convert("RGB"); a = np.asarray(o).astype(int)
     n = np.abs(a - np.median(a[:40, :40], (0, 1))).max(2) < 26; l, _ = label(n); d = np.bincount(l.ravel()); d[0] = 0
-    m = binary_dilation(~np.isin(l, np.flatnonzero(d > 1200)), iterations=2)      # nét mực ngoài cùng màu với nền, nới 2 px để giữ
+    nen = [k for k in np.flatnonzero(d > 500) if np.abs(np.median(a[l == k], 0) - np.median(a[:40, :40], (0, 1))).max() <= 5]      # tấm pin cũng xanh chàm nhưng sáng hơn nền 12 đến 20 đơn vị
+    m = binary_dilation(~np.isin(l, nen), iterations=2); l, _ = label(~m); d = np.bincount(l.ravel()); m |= np.isin(l, np.flatnonzero(d < 100))      # nét mực ngoài cùng màu với nền, nới 2 px để giữ
     o = o.convert("RGBA"); o.putalpha(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(.6)))
     vo = ghep.diu(o, k=.72)
     # khối va chạm StationHull: x -40 tới -6, z 14 tới 47, tâm (-23, 30,5). Tâm trạm trên tranh (-25,4, 33,4)
@@ -87,7 +88,8 @@ def ember():
 
 def cinder():
     toi = lambda i, k=.66: ghep.diu(i, k=k); i = KIT["cinder-than"]; U, neo = i["U"], i["neo"]; t = toi(kit("cinder-than")); ng = "map-ngoai/kit/cinder-than.png"
-    v1 = mat_na(t, U, neo, khoi(-18, 14.5, 4, 5, 0, 2.4), no=2); v2 = mat_na(t, U, neo, khoi(0, 12.75, 32, 8.5, 0, 2.4), no=1); v3 = mat_na(t, U, neo, khoi(18, 15, 4, 4, 0, 2.4)) & ~v2
+    v1 = mat_na(t, U, neo, khoi(-18, 14.5, 4, 5, 0, 2.4), no=2); de = ghep.vat(ghep.hop(0, 12.75, 32, 8.5), 1.2); v2 = mat_na(t, U, neo, [(x, z, h) for x, z in de for h in (0, 2.4 * .62)] + [(.86 * x, 12.75 + .86 * (z - 12.75), 2.4) for x, z in de], no=2);      # góc vát, nóc thu 0,86 như khung.py
+    v3 = mat_na(t, U, neo, khoi(18, 15, 4, 4, 0, 2.4), no=12) & ~v2
     for k, m, tam, b in ((1, v1, (-18, 14.5, 0), (4, 5)), (2, ~v1 & ~v3, (0, 12.75, 0), (32, 8.5)), (3, v3 & ~v1, (18, 15, 0), (4, 4))): xuat(f"ENV-18_v{k}", giu(t, m), U, neo, tam, {"w": b[0], "d": b[1]}, f"CINDER-00{k}", ng)
     for k in (5, 6): i = KIT[f"cinder-v{k}"]; xuat(f"ENV-18_v{k}", toi(kit(f"cinder-v{k}")), i["U"], i["neo"], (0, 0, 0), {"w": 6, "d": 3}, f"CINDER-00{k}", f"map-ngoai/kit/cinder-v{k}.png")
     i = KIT["cinder-v4-cua"]; U, neo = i["U"], i["neo"]; g = kit("cinder-v4-cua"); t = toi(g); ng = "map-ngoai/kit/cinder-v4-cua.png"
@@ -107,7 +109,7 @@ def cinder():
         xuat(f"ENV-20_vach_{'on' if st == 'sang' else 'off'}", k, i["U"] / 1.1, i["neo"], (0, 0, 0), {"w": .77, "d": .5}, None, f"map-ngoai/kit/cinder-den-{st}.png", "on" if st == "sang" else None, 216, vt)
     i = KIT["cinder-den-hieu"]; h = kit("cinder-den-hieu")
     bong = bong_vang(h)
-    lech = LECH; mv = np.roll(np.asarray(h), (-lech[1], -lech[0]), (0, 1)); tat = np.asarray(h).copy(); tat[bong] = mv[bong]; tat = toi(Image.fromarray(tat), .8)      # bóng giữa lúc tắt lấy từ bóng bên phải trong chính tranh này
+    lech = LECH; mv = np.roll(np.asarray(h), (-lech[1], -lech[0]), (0, 1)); tat = np.asarray(h).copy(); tat[bong, :3] = mv[bong, :3]; tat = toi(Image.fromarray(tat), .8)      # bóng giữa lúc tắt lấy từ bóng bên phải trong chính tranh này
     on = Image.composite(h, tat, Image.fromarray((bong * 255).astype("uint8"))); on.putalpha(h.getchannel("A"))
     for st, im in (("on", on), ("off", tat)): xuat(f"ENV-20_hieu_{st}", im, i["U"] / 2, i["neo"], (0, 0, 0), {"w": 3, "d": 1}, None, "map-ngoai/kit/cinder-den-hieu.png", "on" if st == "on" else None, 108, "(100, 68), cao 2,4")
 # nét bao ngoài của hai trụ và lòng cửa, dò tay trên kit/cinder-v4-cua.png
@@ -153,6 +155,12 @@ def to_kiem():
     san = Image.open(RA / "ENV-14_floor_a.webp").convert("RGBA"); san = san.resize((198, 124), Image.LANCZOS); d.rectangle((x, y, x + 213, y + 134), fill="#DEDDE2"); to.paste(san, (x + 8, y + 5), san)
     to.save(D / "to-kiem-A.png")
 
+def lo_kin(ten):
+    """Các vùng trong suốt nằm kín trong hình: (số điểm, hộp bao)."""
+    from scipy.ndimage import find_objects
+    al = np.asarray(Image.open(RA / f"{ten}.webp").convert("RGBA"))[..., 3]; l, _ = label(np.pad(al < 128, 1, constant_values=True)); d = np.bincount(l.ravel()); o = find_objects(l)
+    return [(int(d[k]), o[k - 1][1].start - 1, o[k - 1][0].start - 1, o[k - 1][1].stop - 1, o[k - 1][0].stop - 1) for k in range(1, len(d)) if k != l[0, 0]]
+
 if __name__ == "__main__":
     RA.mkdir(parents=True, exist_ok=True); ember(); cinder()
     tong = sum(d[5] for d in DONG); print(*DONG, sep="\n"); print("tổng", tong)
@@ -161,4 +169,6 @@ if __name__ == "__main__":
     with open(RA / "DANH-SACH-A.md", "w", encoding="utf8") as f:
         f.write("# Nhóm A, vỏ hai trạm (ART-53)\n\nArt Lead gộp vào `../../DANH-SACH.md`. Nguồn tính từ `art/C/16-concept-art-v2/`.\n\n| Mã | File | Khóa trong game | Cỡ file | px mỗi u | KB | Nguồn | Ghi chú |\n|---|---|---|---|---|---|---|---|\n")
         for t, k, v, c, u, b in DONG: f.write(f"| {t.split('_')[0]} | `{t}.webp` | {f'`{k}`' if k else 'chưa có, ' + v} | {c[0]} x {c[1]} | {u} | {b / 1024:.0f} | `{BANG[t]['nguon']}` | tạm, từ concept AI |\n")
+    lo = {t: lo_kin(t) for t in BANG}; print("vùng trong suốt nằm kín:", {t: v for t, v in lo.items() if v})
+    assert len(lo.pop("ENV-12_a")) == 4 and not any(lo.values()), "tách nền ăn vào trong hình"      # vỏ Ember có đúng bốn khe thật: ba khe giữa các khoang, một lòng vòng cửa khí
     to_kiem()
