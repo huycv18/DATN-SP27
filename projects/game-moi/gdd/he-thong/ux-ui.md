@@ -206,7 +206,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 | ID | Phần tử | Vị trí | Hiện khi | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|---|
 | HUD-01 | Thanh Oxy | Trên trái | Luôn | Thanh cyan (chỉ của mình) và số Oxy hiện có trên tổng (330 bậc đầu, 450 sau một nâng cấp, REFERENCE). Không ước lượng thời gian còn hay Oxy để về (LOCKED D-EXP-05, D-EXP-49). Ở môi trường hao nhanh thêm biểu tượng và chữ "Hao nhanh" | Số, biểu tượng |
-| HUD-21 | Cảnh báo ngưỡng Oxy | Trên HUD-01 và viền màn | Khi Oxy chạm ngưỡng | 50%: biểu tượng bình và một tiếng báo. 25%: chữ "Oxy thấp", bíp lặp mỗi 1,5 giây, viền nhấp nháy tối đa 3 lần mỗi giây. 10%: chữ "Oxy nguy cấp", bíp lặp mỗi 0,7 giây, viền dày, tiếng thở dốc. Cảnh báo lùi lại khi Oxy hồi qua ngưỡng. Ngưỡng PROTOTYPE, âm TBD | Chữ, âm, hình viền |
+| HUD-21 | Cảnh báo ngưỡng Oxy | Trên HUD-01 và viền màn | Khi Oxy chạm ngưỡng | 50%: biểu tượng bình và một tiếng báo. 25%: chữ "Oxy thấp", bíp lặp mỗi 1,5 giây, viền nhấp nháy tối đa 3 lần mỗi giây. 10%: chữ "Sắp hết Oxy", bíp lặp mỗi 0,7 giây, viền dày, tiếng thở dốc. Cảnh báo lùi lại khi Oxy hồi qua ngưỡng. Ngưỡng PROTOTYPE, âm TBD | Chữ, âm, hình viền |
 | HUD-03 | Cargo | Dưới HUD-01 | Luôn | "x / 30 kg" (40 sau nâng cấp, PROTOTYPE) kèm thanh. Đầy hiện chữ Đầy. Túi đầy không làm chậm và không tăng hao Oxy, chỉ không nhặt thêm (LOCKED D-EXP-02) | Số, chữ |
 | HUD-05 | Toolbelt | Dưới giữa | Luôn | 4 ô cố định, ô đang cầm to hơn kèm phím 1 đến 4. Ô 1 là Plasma Tether, không có số đạn. Vũ khí phụ hiện số đạn còn lại, hết đạn gạch chéo ô và chữ "Hết đạn". Không thanh nhiệt hay năng lượng | Số phím, số đạn, gạch chéo |
 | HUD-15 | Bình Oxy mang theo | Cạnh HUD-01 | Khi có bình hoặc đã dùng bình | Số bình còn (tối đa 2 mỗi chuyến) và "Còn hồi được {n} Oxy" theo trần tổng 25% (REFERENCE). Đạt trần hiện chữ riêng. Đang giữ phím dùng có vòng 1,5 giây (REFERENCE) | Số, vòng |
@@ -593,7 +593,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | hud.oxy.value | {n}/{m} | 12 | HUD-01 |
 | hud.oxy.fast | Hao nhanh | 10 | HUD-01 |
 | hud.oxy.low | Oxy thấp | 12 | HUD-21 |
-| hud.oxy.critical | Oxy nguy cấp | 16 | HUD-21 |
+| hud.oxy.critical | Sắp hết Oxy | 16 | HUD-21 |
 | hud.oxy.refill | Còn hồi được {n} Oxy | 28 | HUD-15 |
 | hud.oxy.refill_max | Đã hồi tối đa chuyến này | 32 | HUD-15 |
 | hud.oxy.bottles | Bình x{n} | 10 | HUD-15 |

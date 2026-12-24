@@ -3,7 +3,7 @@ hud.oxy.label	Oxy	8	UI-30
 hud.oxy.value	{n}/{m}	12	HUD-01
 hud.oxy.fast	Hao nhanh	10	HUD-01
 hud.oxy.low	Oxy thấp	12	HUD-21
-hud.oxy.critical	Oxy nguy cấp	16	HUD-21
+hud.oxy.critical	Sắp hết Oxy	16	HUD-21
 hud.oxy.refill	Còn hồi được {n} Oxy	28	HUD-15
 hud.oxy.refill_max	Đã hồi tối đa chuyến này	32	HUD-15
 hud.oxy.bottles	Bình x{n}	10	HUD-15
