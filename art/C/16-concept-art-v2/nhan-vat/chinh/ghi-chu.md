@@ -176,3 +176,19 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - Khung Ingrid là `gen/v6-a.png` (nửa trái), Linh là `gen/linh-v6-1.png`, không phải tờ dáng 1920x1080.
 - Bề dày nét đầu so áo (px trên ảnh soi): lệch dưới 15% ở Việt, Niamh, Maro lộ mặt, Ingrid (15%). Linh đầu dày hơn 25%. Maro cải trang mỏng hơn 26% (phép đo lẫn mảng tối của áo).
 - Bốn góc, biểu cảm, bản ngoài trạm chưa làm.
+
+## ART-82 vòng 5: mặt mới vào 16 tờ, 2026-12-25 (chưa duyệt)
+- Bốn góc: `turnaround-viet-v3`, `turnaround-niamh-v3`, `nguoi/chinh/turnaround-ingrid-v7`, `-linh-v7`, `-maro-lo-mat-v5`, `-maro-cai-trang-v4`.
+- Biểu cảm: `bieu-cam-viet-v3`, `-niamh-v3`, `nguoi/chinh/bieu-cam-ingrid-v7`, `-linh-v7`, `-maro-v6`.
+- Ngoài trạm: `do-ngoai-hai-nguoi-chot-10` (hai hình tí hon ở ô tối giữ mặt cũ), `turnaround-viet-ngoai-v3`, `turnaround-niamh-ngoai-v4`.
+- Đợt 4 (bảy hình khác trên trang Concept Art) chưa làm, chờ quản lý nhắn.
+- Script `nguoi/chinh/mat5_*.py`, `mat5_sinh.sh`. Lượt bù: biểu cảm Ingrid, hàng lộ mặt của biểu cảm Maro.
+
+## ART-82 đợt 4 (2026-12-25, chưa duyệt)
+
+Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
+
+- Mới: `nguoi/chinh/dang-ingrid-v7.png`, `dang-linh-v7.png` (ghép từ thân mặt mới), `nguoi/nam-buong-ingrid-linh-v2.png` (mặt nhỏ, chỉ đổi tóc Linh sang nâu).
+- Lưu đè: hai hình tí hon của `do-ngoai-hai-nguoi-chot-10.png`.
+- Giữ nguyên: `dang-cam-do-hai-nguoi`, `thao-tac-co-op`, `viet-bac-0-1`, `niamh-bac-0-1` (mặt nhỏ trong mũ, tóc đã đúng màu nâu).
+- Tờ soi: `nguoi/chinh/dot4-soi.png`.
