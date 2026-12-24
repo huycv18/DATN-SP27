@@ -19,6 +19,7 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 - **Chọn món theo câu chuyện của nơi đó** ở bảng "Mỗi nơi một câu chuyện", không rải đồ chung chung. Mỗi khung: một hình lớn, ba vật vừa, tám chi tiết nhỏ trở lên, dồn thành cụm, có chỗ nghỉ mắt.
 - Được sinh ảnh bằng GPT, tối đa 4 lượt mỗi tranh. Ảnh mẫu đưa vào chỉ lấy hình đã duyệt trong `art/C/16-concept-art-v2/`. Prompt không ghi tên game, tên người, tên họa sĩ. Sinh ra lệch nét hoặc lệch góc thì chỉ lấy từng món rồi ghép bằng code lên nền thật.
 - Station Ember: tranh gốc 83 px mỗi u, game phóng lên 95. Món mới và phần sàn vẽ thêm làm ở 166 px mỗi u trở lên để phóng không mờ. Khung gửi duyệt cắt đúng 95 px mỗi u (GDM 2026-12-25).
+- **Lớp công nghệ bắt buộc**, Lead 2026-12-25: "Bối cảnh không gian đang thiếu đi nhiều yếu tố công nghệ vũ trụ quá". Mỗi phòng ít nhất ba màn hình, hai cụm máy, dải LED nửa chu vi, 12 đèn báo, cáp nối máy. Không gỗ, không thùng phuy. Màn hình, đèn, holo ở lớp Ánh sáng riêng. Bảng máy từng phòng ở đề bài gốc.
 - Vẽ món theo cách tách được: mỗi món trọn vẹn, không dính món khác.
 
 ## Tự kiểm trước khi gửi
@@ -26,7 +27,7 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 1. Thu về 480 px, chuyển xám: người thấy trước, vật nhặt thứ hai, bối cảnh sau cùng.
 2. Đặt cạnh ba hòm SLV-104, 111, 112: không món nào nhìn nhầm thành hòm nhặt được.
 3. Không món nào nằm trên đường bay, đường kéo buồng, lối cửa, trước đồ dùng cần bấm E. Món có va chạm chỉ đứng sát vách.
-4. Không vách nào trơn quá 4 u. Che tên phòng, nhìn 2 giây gọi được phòng để làm gì.
+4. Không vách nào trơn quá 2 u. Che tên phòng, nhìn 2 giây gọi được phòng để làm gì.
 5. Đặt cạnh tranh đã duyệt cùng nơi: cùng nét, cùng màu.
 
 Gửi Art Lead: tranh khung, bản xám 480 px, và danh sách món kèm cỡ theo u, lớp (`Sàn`, `L1 Đồ`, `L0`, `L2`, `L3`, `L4`, `Ánh sáng`), có va chạm không, món nào dùng lại được ở nơi khác.
