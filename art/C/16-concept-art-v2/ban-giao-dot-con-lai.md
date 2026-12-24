@@ -175,7 +175,7 @@ Lead đã chốt ngày 2026-12-24 (`projects/game-moi/DECISIONS.md`):
 2. Skill khác của dự án: `/tach-nen-icon` tách nền icon, `/vietnamese-hmr` soát chữ trước khi giao. Danh sách ở `.claude/skills/README.md` (gốc repo).
 3. Chữ, nhãn, số đặt bằng code. Nhãn ghi "Ảnh AI, concept, chưa duyệt" cho tới khi artist duyệt.
 4. Mỗi phần chỉ ghi vào thư mục của mình, xong thì cập nhật `ghi-chu.md`.
-5. Artist duyệt rồi mới commit. Ghi quyết định vào `../../production/DECISIONS.md`, đánh dấu phần đã xong ngay trong file này.
+5. Phiên điều hành commit khi việc xong, chưa duyệt cũng commit và giữ nhãn "chưa duyệt". Push chờ người dùng bảo. Artist duyệt thì ghi quyết định vào `../../production/DECISIONS.md`, đánh dấu phần đã xong ngay trong file này.
 6. Repo công khai: không đưa vào tranh, ảnh, font của bên khác. Bản thử và log để trên máy.
 7. Không sửa GDD ở `projects/game-moi/`, chỗ lệch thì ghi ra.
 

@@ -50,4 +50,4 @@ Việc còn lại chia ba đợt, bàn giao ở `ban-giao-dot-con-lai.md`.
 4. Chữ, nhãn, số đặt bằng code. Tờ trình 1920x1080, chữ tiếng Việt có dấu, ghi "Ảnh AI, concept, chưa duyệt".
 5. Chỉ ghi vào thư mục của mình. Không commit, push, deploy, đổi nhánh, sửa GDD, xóa file người khác, mở thêm phiên hay subagent.
 6. Xong: tự soi từng tờ, viết `ghi-chu.md` ngắn (bản trình, prompt, lỗi còn lại, chỗ GDD còn PROPOSED), rồi báo điều hành. Điều hành là nơi trình người dùng duyệt.
-7. Repo chỉ nhận tờ trình đã duyệt, `ghi-chu.md`, script và ảnh nguồn mà tờ đó cần để dựng lại. Bản thử, bản hỏng, log để trên máy.
+7. Phiên điều hành commit khi việc xong, không chờ duyệt. Repo nhận tờ trình, `ghi-chu.md`, script và ảnh nguồn mà tờ đó cần để dựng lại. Bản thử, bản hỏng, log để trên máy.

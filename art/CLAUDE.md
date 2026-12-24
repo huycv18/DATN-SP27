@@ -28,6 +28,7 @@ Sản phẩm duy nhất: The Novent, slug `the-novent`, game PC ngang, kiểm �
 | Ảnh AI | Dùng cho concept và thử ý. Không coi là asset cuối khi Nguyễn Anh Thơ chưa duyệt rõ. Asset dùng AI trong game phải ghi lại để khai báo trên Steam |
 | Pipeline gen | `pipeline/` có luật và cổng duyệt riêng. Không sửa hay chạy khi chưa được giao |
 | Phạm vi | Danh sách asset ở `projects/game-moi/gdd/sheet/Assets.tsv` (gốc repo), chỉ làm dòng MVP |
+| **Commit** | Nhánh `feature/artist`: xong việc nào thì phiên điều hành tự commit việc đó, không cần hỏi, kể cả hình chưa duyệt (người dùng 2026-12-24: "từ giờ tự động commit tất cả những thứ t làm ra nha"). Hình chưa duyệt giữ nhãn "chưa duyệt". Phiên vai và phiên con vẫn không tự commit. Không commit log, file trung gian, bản đã bị loại, tranh và font của bên khác. Push vẫn chờ người dùng bảo |
 | Tiết kiệm | Chỉ gọi vai cần cho việc đang làm, không gọi cả 8 vai. Không đọc cả thư mục ảnh |
 | Từ ngữ khung cũ | "Quân", "tile" đọc là nhân vật, Driftlife, vật nhặt. "Bàn chơi" đọc là màn chơi. Phần puzzle, mobile, booster trong `docs/` chỉ lấy nguyên tắc |
 
