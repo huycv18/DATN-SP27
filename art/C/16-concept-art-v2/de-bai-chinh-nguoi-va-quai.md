@@ -52,20 +52,23 @@ GDD đang ghi Linh mặc áo khoác dài xám nhạt, cầm máy bảng. Đây l
 - Giao `nguoi/chinh/dang-ingrid-v2.png` và `nguoi/chinh/dang-linh-v2.png` (ba hướng cạnh nhau). Cả hai đặt cạnh Việt và Niamh, có hàng tô đen, hàng cỡ thật và **bảng đo tỉ lệ** đầu, eo, hông, cổ chân so với Việt và Niamh.
 - Tối đa 4 lượt sinh mỗi tờ. Không người nào được giống Niamh.
 
-## Phần D, bước 1: bốn con quái
+## Phần D, bước 1: bốn con quái, bản 2
 
-Mục tiêu: ở cỡ thật trên nền tối vẫn nhận ra ngay từng loài và biết đâu là đầu.
+Bản 1 (`driftlife/chinh/dang-bon-loai.png`) bị bỏ. Người dùng chốt 2026-12-24: "bản lúc bình thường là bản 2 còn khi tấn công sẽ là bản 1 nhưng là thêm tư thế của quái đang vào thế tấn công".
 
-| Loài | Lỗi phải sửa |
+| Lúc | Dáng và màu lấy ở đâu |
 |---|---|
-| Driftmoth, Sting Krill | Rộng 40 đến 55 px, không đọc được mắt và râu. Bớt chi tiết, phóng to mắt, râu, càng so với thân. Không tăng cỡ thân trong GDD |
-| Skitter Ray | Chìm vào nền tối. Giữ màu `#6B9AD4`, làm nổi bằng mảng sáng, viền sáng và hình khối |
-| Arc Eel | Không có lỗi ghi lại. Chỉ soát cùng tiêu chí, đạt thì giữ nguyên |
+| Bình thường, cả bốn loài | `driftlife/to-1-bon-driftlife.png` bản hiện tại: Skitter Ray `#6B9AD4`, Sting Krill không đèn vàng, không càng đỏ, Arc Eel mắt lam băng |
+| Tấn công, Arc Eel và Sting Krill | `driftlife/to-2-dang-bao-don.png`: mắt đỏ, đèn vàng, càng đầu đỏ, kèm tư thế co lò xo, lao cắn, cuộn vòng phóng điện, gập chữ C, lao chích |
+| Hồi sau đòn | Tư thế ở `to-2`, màu về bản bình thường, đèn tắt |
+| Driftmoth, Skitter Ray | GDD không cho hai loài này đòn nào, nên không có dáng tấn công. Lúc bỏ chạy vẫn dùng màu bình thường |
 
-- Giao một tờ `driftlife/chinh/dang-bon-loai.png`: mỗi loài một dáng bình thường, bản cũ cạnh bản mới, hàng tô đen, hàng cỡ thật 108 px mỗi u trên nền game (cùng nền với `trang-thai/dung.py`).
-- Đo và ghi độ tương phản với nền của bản cũ và bản mới.
-- Vết nứt che mắt để bước 2, nhưng chừa chỗ quanh mắt ngay từ bước này.
-- Đọc: `combat-driftlife.md` phần bốn loài, `driftlife/trang-thai/ghi-chu.md`.
+Nghĩa trong game: mắt đỏ và đèn vàng chỉ bật khi con vật sắp đánh. Màu thân lúc báo đòn giữ đúng GDD: đòn hẹp vàng, đòn vùng đỏ.
+
+- Giao `driftlife/chinh/dang-bon-loai-v2.png`: hàng bình thường của bốn loài, hàng tấn công của Arc Eel và Sting Krill, tô đen, cỡ thật 108 px mỗi u trên trời tối và trên xác tàu.
+- Ưu tiên ghép và đổi màu bằng code từ hình đã duyệt. Không cần sinh ảnh mới thì không sinh.
+- Kèm ảnh tách nền từng dáng, dùng cho bước 2.
+- **Bước 2, sau khi duyệt:** vẽ lại cảnh giác, bỏ chạy, tê liệt, bị bắt, chết và mức thương tích theo dáng này, thay cho dáng ở `driftlife/trang-thai/`. Vết nứt không che mắt.
 
 ## Luật chung
 
