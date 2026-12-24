@@ -918,3 +918,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Hình ở `art/C/16-concept-art-v2/nhan-vat/chinh/`. Mọi hình còn vẽ hai người bản cũ trong Demo và Concept Art đều phải thay.
 - Màu slot trên giao diện, vòng chân và ký hiệu giữ `#F26B1D`, `#D6309B`, vì đã đo tương phản trên nền tối.
 - Đi trong Station Ember mặc đồ trong trạm (Lead: "dùng bộ đồ trong trạm ấy"), qua Cửa khí mới đổi đồ ngoài.
+- Đối chiếu với gói "hình đã chốt" của nhánh Art (`0d28e7a`): mọi hình chốt đã khớp trên `main`. Bốn chỗ bên đó ghi chờ duyệt (màu The Wardens, áo Maro cải trang, chiều cao Maro lộ mặt, phụ kiện của Niamh) đều theo hình, GDD đã sửa.
