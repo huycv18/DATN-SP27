@@ -978,3 +978,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Đo lại trên tranh trạm: sàn Xưởng chỉ 2,5 x 2,7 u, sáu phòng khác 2 đến 3,5 u, Trung tâm 6,3 u. Nhỏ như vậy thì không bày được máy móc, màn hình như Lead yêu cầu.
 - Giữ nguyên mặt bằng và tranh trạm, chỉ đổi tỉ lệ: 1 u bằng 55 px trên tranh 1920 px thay cho 83 px. Xưởng thành khoảng 3,8 x 4 u, Trung tâm 9,5 u, cửa phòng 1,4 u. Hợp với ghi nhận trước đó là bàn và tủ trong Xưởng đang thấp mất 1/3 so với người.
 - Phần đi bộ chưa phát hành nên đổi lúc này rẻ nhất. Hình phòng phải vẽ ở độ nét cao hơn, vốn đã nằm trong đợt bối cảnh.
+
+## 2026-12-25: Bối cảnh ngoài không gian làm song song với phòng
+
+- Lead: "Phần bối cảnh còn phải làm cả phần bên ngoài không gian nữa đấy ko phải mỗi cái phòng đâu nhé". Tám vùng, hẻm và ngách đi cùng nhịp với phòng, không xếp sau.
+- GDM chia: hai phiên Art và ba trong bốn lượt GPT cho ngoài trời. Thứ tự theo đường bay: VG1, VG2, VG3, VG4, VG5, VG8, VG6, VG7. Mỗi vùng một nền lớn và hai cụm máy.
+- Lead: "UI thì chuyển vào FigCraft cho tôi chưa?". Home và Cài đặt bản 2 dựng vào file mới `ui-concept-v3.figcraft`, chép từ v2 để giữ chỗ Lead đã sửa tay. Không ghi vào v2.
+- Mở khóa hình map cho đúng hai khung va chạm ở bến Ember: thân cẩu và dãy tủ cao (EMBER-007, EMBER-008).
