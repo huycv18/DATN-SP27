@@ -81,6 +81,8 @@
     {"ma": "EMBER-004", "nhom": "ember", "loai": "da", "hinh": "tron", "x": 31.0, "y": 30.5, "ban_kinh": 1.2, "cao": 1.32, "goc": 0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "EMBER-005", "nhom": "ember", "loai": "tru_cua_khi", "hinh": "hop", "x": 0.4, "y": 38.35, "dai": 0.8, "rong": 0.7, "cao": 0.75, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "EMBER-006", "nhom": "ember", "loai": "tru_cua_khi", "hinh": "hop", "x": 0.4, "y": 33.65, "dai": 0.8, "rong": 0.7, "cao": 0.75, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
+    {"ma": "EMBER-007", "nhom": "ember", "loai": "cau_do_hang", "hinh": "tron", "x": 6.1, "y": 31.9, "cao": 2.65, "goc": 0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true, "ban_kinh": 0.6},
+    {"ma": "EMBER-008", "nhom": "ember", "loai": "tu_may_ben", "hinh": "hop", "x": 5.225, "y": 40.45, "dai": 3.35, "rong": 0.9, "cao": 0.75, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "ember", "co_dinh": true},
     {"ma": "CINDER-001", "nhom": "cinder", "loai": "than_cinder", "hinh": "hop", "x": 82.0, "y": 70.5, "dai": 4.0, "rong": 5.0, "cao": 2.4, "goc": 0.0, "khu": "Gan", "vung": "Vũng Neo", "cum": "cinder", "co_dinh": true},
     {"ma": "CINDER-002", "nhom": "cinder", "loai": "than_cinder", "hinh": "hop", "x": 100.0, "y": 68.75, "dai": 32.0, "rong": 8.5, "cao": 2.4, "goc": 0.0, "khu": "Giua", "vung": "Vịnh Cinder", "cum": "cinder", "co_dinh": true},
     {"ma": "CINDER-003", "nhom": "cinder", "loai": "than_cinder", "hinh": "hop", "x": 118.0, "y": 71.0, "dai": 4.0, "rong": 4.0, "cao": 2.4, "goc": 0.0, "khu": "Giua", "vung": "Vịnh Cinder", "cum": "cinder", "co_dinh": true},

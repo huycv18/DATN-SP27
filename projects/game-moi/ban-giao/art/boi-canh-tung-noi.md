@@ -271,7 +271,7 @@ Sàn bến ENV-14 ở L2 rộng 16 x 10 u, x từ -4 đến 12, y từ 31 đến
 
 **Bảng trên theo tranh bến đã vẽ và đang chạy trong Demo** (Artifact bản 80). Chiều cao tính từ mặt sàn bến, sàn thấp hơn mặt bay 2 u.
 
-**Khung va chạm đề xuất ở bến, chờ GDM mở khóa hình map.** Chỉ chặn phần nhô lên mặt bay hơn 0,5 u:
+**Khung va chạm ở bến, đã ghi vào hình map** (GDM duyệt 2026-12-25). Chỉ chặn phần nhô lên mặt bay hơn 0,5 u:
 
 | Mã | Món | Hình | Tâm (x, y) | Cỡ (u) | Nhô lên mặt bay |
 |---|---|---|---|---|---|

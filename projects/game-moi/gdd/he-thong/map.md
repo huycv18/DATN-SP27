@@ -902,7 +902,7 @@ PROTOTYPE I-C1-01, chốt ở TBD-07 và TBD-C1-02. 1 u là 1 đơn vị Unity. 
 |---|---|---|
 | Station Ember (vỏ ngoài) | x từ -40 đến -6, y từ 14 đến 47 | Vừa cụm khoang MVP rộng 34 x 33 u. Nằm ngoài vùng chơi, chỉ để nhìn. Người chơi xuất phát ở (0, 36) (PROPOSED) |
 | Recovery Corridor | Dải ngay phía tây x = 0, y từ -48 đến 144 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Greybox thử 6 u, x từ -6 đến 0 |
-| Ember Mooring | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu và 1 SP-D Driftmoth luôn có, không hazard, không loài tấn công |
+| Ember Mooring | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu và 1 SP-D Driftmoth luôn có, không hazard, không loài tấn công. Hai máy của bến nhô lên mặt bay nên chặn người: thân cẩu tròn bán kính 0,6 u ở (6,1, 31,9), dãy tủ 3,35 x 0,9 u ở (5,225, 40,45) (PROPOSED) |
 | Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam, rộng 4 u (PROPOSED). Mở phía tây, đông, nam. Phía bắc đóng, sau đó còn ba hàng chunk |
 | Rạn vụn | x từ 480 đến 488, y từ -48 đến 144 | Va chạm cứng, có khe khi sang chương 2 |
 | Rìa bắc và nam | y = 144 và y = -48 | Va chạm vô hình sau lớp mảnh vỡ dày |
@@ -1327,3 +1327,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-24 | Đo lại ở camera 5,7 và mật độ đợt 26 (8.2, Hiện hành). Tầm nhìn 8,06 u ở 2.12, 3.1, 3.5. Ghi rõ khi nào phải tạo lại bảng map dự phòng (6.4). Không đổi số của map | GDM giao, camera đổi ở đợt 26 | gd-world |
 | 2026-12-24 | Ban đêm khu Giữa gắt trở lại: Sting Krill và Arc Eel cộng lại 50%, ban ngày 36% (3.9). Dấu ngách hiện khi cách miệng 8 u thay 9 u (2.12) | GDM duyệt | gd-world |
 | 2026-12-25 | Ghi độ phủ L2, L3 mới (2.11) | GD-113, commit `86f875e` | gd-world |
+| 2026-12-25 | Thêm hai khung va chạm ở bến Ember, thân cẩu và dãy tủ cao (6.4). Hình map còn lại không đổi | Bến có tranh thật, GDM duyệt, Lead cho triển khai (GD-113) | gd-world |
