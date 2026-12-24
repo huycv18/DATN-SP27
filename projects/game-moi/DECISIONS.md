@@ -861,3 +861,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Màu Recovery Corridor trên Minimap và World Map đổi `#5AC878` sang `#AAD6FF` cho khớp dải sáng ngoài map. D-EXP-49 chỉ khóa thứ gì được hiện, không khóa màu, nên luật không đổi.
 - Phòng cảng trên bản web sẽ xoay góc xiên như Cinder và ngoài map (D-C1-18), làm sau giao diện mới.
 - Chuyến đầu của lượt chơi mới trong Demo dùng một map chọn sẵn để học. Chỉ áp cho Demo.
+- Phông giao diện: Be Vietnam Pro, giấy phép OFL, có sẵn trong repo (GDM chốt theo đề nghị của Art Lead). Thay Bahnschrift và Segoe UI.

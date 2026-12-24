@@ -32,7 +32,7 @@ Khác nhau thì: luật theo `ux-ui.md`, hình theo Concept Art v2. Citizen Slee
 | Nút chính | Cam Ember, bốn trạng thái thường, trỏ, bấm, khóa |
 | Oxy | Màu riêng, không dùng ở chỗ khác. Ba mức khác nhau cả hình lẫn màu |
 | Người chơi | Màu và hình slot: Việt ▽ cam, Niamh ◇ hồng tím |
-| Phông | Montserrat (OFL, đủ dấu tiếng Việt), nhúng bản rút gọn. Chữ số trong bảng cùng bề ngang |
+| Phông | Be Vietnam Pro (OFL, có sẵn ở `tools/prototype/wireframe/assets/`), nhúng bản rút gọn. Chữ số trong bảng cùng bề ngang |
 | Icon | Bộ 53 icon và 10 icon nâng cấp đã tách cho Demo |
 
 ## Hai chặng
