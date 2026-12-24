@@ -1,12 +1,13 @@
-"""Khu của vành đai ngoài (ART-46). Đọc bảng ../khung-map/README.md, dựng thân tàu bằng xac.py, đặt đá, vật và hazard đúng tọa độ.
+"""Khu của vành đai ngoài (ART-46, ART-51). Tọa độ lấy từ map-dang-a.json qua dang.py, thân tàu dựng bằng xac.py, bờ đặc bằng bo.py.
 python -X utf8 bai.py [mep hazard gan giua xa tong], bỏ trống là tất cả."""
 import re, sys
 import numpy as np
 from math import cos, sin, pi
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import ghep as G
-import cache, vien, xac
-from ghep import X1, X2, Y0, Y1, GAN, GIUA, D, V2, R, F, May, TROI, MUC, KIT, chu, khung_o, diu, sat, nguoi, vong, hinh, troi, xoay, hop, CAM, HONG
+import bo, cache, dang, xac
+from chu_map import Chu
+from ghep import D, V2, R, F, May, TROI, MUC, KIT, chu, khung_o, diu, sat, nguoi, vong, hinh, troi, xoay, hop, CAM, HONG
 
 # ---------------------------------------------------------------- bảng tọa độ
 so = lambda t: float(t.replace(",", "."))
@@ -85,7 +86,8 @@ def h03(m, x0, y0, x1, y1, tt=2, h=0):
     L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5; ux, uy = (x1 - x0) / L, (y1 - y0) / L; m.s0 = None
     if tt == 2: nen_khi(m, x0, y0, x1, y1, 3); vet(m, x0, y0, x1, y1, 3, KHI, 215, 64, nhoe=.03)
     if tt == 1: vet(m, x0, y0, x0 + ux * 2, y0 + uy * 2, 1.1, KHI, 150, 16, h=h + .3, nhoe=.1)
-    if ux < 0: G.hinh(m, _slv.setdefault("ong lùi", diu(Image.open(D / "kit/ong.png").convert("RGBA").rotate(180), k=.85)), x0 + .7, y0, dai=Image.open(D / "kit/ong.png").width / G.KIT["ong"]["U"], h=h + .5); return      # shortcut: hướng -x xoay tạm hình +x, chỉ dùng ở tờ map nhỏ, cần cỡ thật thì vẽ riêng
+    if max(ux, uy) < .99:      # shortcut: ngoài +x và +y thì xoay tạm hình +x theo hướng trên màn, chỉ dùng ở tờ map nhỏ, cần cỡ thật thì vẽ riêng
+        im = Image.open(D / "kit/ong.png").convert("RGBA"); g = np.degrees(np.arctan2(.5 * (ux + uy), R * (ux - uy)) - np.arctan2(.5, R)); G.hinh(m, diu(im.rotate(float(g), Image.BICUBIC, expand=True), k=.85), x0 - .7 * ux, y0 - .7 * uy, dai=1.5, h=h + .5); return
     m.cum("ong" if ux >= uy else "ong-y", x0 - .7 * ux, y0 - .7 * uy, lambda i, U: diu(i, k=.85), h=h)      # shortcut: chưa có hướng -y và hướng chéo
 
 def dut(m, p, mau=(220, 226, 246), kin=True):
@@ -131,107 +133,126 @@ def ba_hazard():
     to.paste(o.to.convert("RGB"), (40, Y)); ImageDraw.Draw(to).rectangle((39, Y - 1, 40 + 1846, Y + 250), outline="#E8E6E1", width=2); to.save(D / "ba-hazard.png")
 
 # ---------------------------------------------------------------- khu
-def khu_cua(x): return int(x >= GAN) + int(x >= GIUA)      # 0 Gần, 1 Giữa, 2 Xa
-def ria(v, mat, bo=None, day=.5, khe=(10, 26), xa=9):
-    """Mảnh vỡ ngoài viền v (vien.Vien), chạy dọc mọi cạnh, kể cả góc lõm, ngách và vòng lỗ: từng cụm ngắn cách nhau khe u, thưa và chìm dần tới xa u.
-    Chỗ hẹp quá, mảnh không nằm gọn ngoài vùng chơi được thì bỏ. day: số mảnh mỗi u trong cụm. bo(x, y): đoạn viền không rải. Trả (khối, đá), đá là (x, y, r, cách viền)."""
-    r = np.random.default_rng(mat); hop_, da_ = [], []
-    for canh_ in v.di_doc():
-        moc = np.cumsum([0] + [c[3] for c in canh_]); s0 = r.uniform(4, 14)
-        while s0 < moc[-1] - 4:
-            dai = r.uniform(7, 17)
-            for _ in range(round(dai * day)):
-                q = r.uniform(s0, min(moc[-1], s0 + dai)); (ax, ay), u, n, _ = canh_[min(len(canh_) - 1, int(np.searchsorted(moc, q, "right")) - 1)]; q -= moc[min(len(canh_) - 1, int(np.searchsorted(moc, q, "right")) - 1)]; x, y = ax + u[0] * q, ay + u[1] * q
-                la_vo = r.random() > (.5, .2, .9)[khu_cua(x)]; t = min(xa, r.exponential(2) + .9); w, d, h, c, g = r.uniform(1.6, 4.2), r.uniform(.8, 1.9), r.uniform(.6, 1.5), r.uniform(.45, 1.3), float(np.degrees(np.arctan2(u[1], u[0]))) + r.uniform(-32, 32)
-                if bo and bo(x, y): continue
-                while t <= xa + 3:      # đẩy dần ra xa tới khi cả mảnh nằm ngoài vùng chơi, đo tới mọi cạnh nên góc lõm cũng đúng
-                    X, Y = x + n[0] * t, y + n[1] * t; ho = v.cach(*vien.bien(xac.xoay([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], X, Y, g)).T).min() if la_vo else v.cach([X], [Y])[0] - c
-                    if ho >= .1: break
-                    t += max(.1, .1 - ho)
-                else: continue
-                if la_vo: hop_.append(dict(x=X, y=Y, w=w, d=d, do=g, h=h))
-                else: da_.append((X, Y, c, float(ho + c)))
-            s0 += dai + r.uniform(*khe)
-    return hop_, da_
-def mo_ngoai(v, xa=9):
-    """Phần màu giữ lại theo khoảng cách ra ngoài viền: trong vùng chơi đủ màu, ra xa thì chìm vào nền trời."""
-    return lambda x, y: np.clip(1 - np.maximum(0, v.cach_nhanh(x, y) - .8) / xa, .12, 1)
-def nen_xa(mat=21):
-    """Nền L3 theo khu (do-sau-thi-giac.md mục 5), vẽ rất mờ dưới lớp chơi: Gần gần như trống, Giữa là bóng thân tàu dài, Xa là đá trôi thành cụm. Phủ thưa hơn số trong GDD để giữ nền trống."""
-    r = np.random.default_rng(mat); tau, da_ = [], []; v = _nho["vien"]
-    def cho(x0, x1, n, cach):
-        q = []
-        for _ in range(4000):
-            c = r.uniform(x0, x1), r.uniform(v.y0 + 12, v.y1 - 12)
-            if len(q) < n and v.cach([c[0]], [c[1]])[0] < 0 and all(abs(c[0] - a) + abs(c[1] - b) > cach for a, b in q): q.append(c)
-        return q
-    for x, y in cho(12, GAN - 12, 3, 60): tau.append(dict(x=x, y=y, w=r.uniform(3, 5), d=r.uniform(1.6, 2.4), do=r.uniform(-30, 30), h=1.2, ria=1))
-    for x, y in cho(GAN + 24, GIUA - 24, 9, 62): tau += [dict(x=x, y=y, w=r.uniform(26, 40), d=r.uniform(4.5, 7), do=0, h=2.4)]
-    for x, y in cho(GIUA + 14, X1 - 14, 20, 36):
-        for _ in range(r.integers(5, 10)): a, b = r.normal(0, 7), r.normal(0, 5); da_.append((x + a, y + b, 1.2 + 3.6 * r.random() ** 2))
-    return tau, da_
-
-KHUC = ("01-khu-gan", "02-khu-giua", "03-khu-xa")
 _nho = {}
-def gon_cum(than, ds):
-    """Thân của cụm mốc sáng hơn 10% và gãy khỏi hàng xóm ở ranh cụm, để thân tàu dài đọc ra một con tàu riêng."""
-    ma = tuple(c["ma"] for c in ds if c["loai"] == "Cụm mốc"); return [v | {"noi": 1.1} if v["vat"].startswith(ma) else v for v in than]
 def the_gioi():
-    """Dữ liệu cả map và hình thân tàu, dựng một lần để mọi tờ và ô cỡ thật cùng một hình."""
+    """Khối dựng một lần để mọi tờ và ô cỡ thật cùng một hình. bo_dac và vien_mo không vẽ từng món, bo.py gộp thành mảng lớn."""
     if not _nho:
-        ds = [v for t in KHUC for v in bang(t)]; than = [v for v in ds if v["loai"] == "Vật cản, xác" and not v["vat"].startswith(("AN-", "LM-AIRLOCK"))]
-        v = _nho["vien"] = vien.Vien([(0, Y0), (X1, Y0), (X1, Y1), (0, Y1)])      # map có viền riêng thì chỉ thay dòng này
-        n, dn = ria(v, 11, bo=lambda x, y: x < .1 or x > X1 - .1); tau, da_ = nen_xa()      # bỏ mép Recovery Corridor và Rạn vụn
-        _nho.update(ds=ds, than=than, hinh=xac.dung(gon_cum(than, ds) + [v | {"ria": 1} for v in n]), da=dn, khoi_ria=n, tau=[t for t in xac.dung(tau) if t["loai"] != "moc"], da_xa=da_)
+        noi = {"cum_moc": 1.1, "bo_lon": .6, "song_tau": 1.02}; than = [v | ({"noi": noi[v["nhom"]]} if v["nhom"] in noi else {}) | ({"lon": 3.2} if v["nhom"] == "song_tau" else {"mau": (.9, .94, 1.12)} if v["nhom"] == "bo_lon" else {}) for v in dang.VAT if "w" in v and v["nhom"] not in ("bo_dac", "ember", "cinder")]
+        S = dang.SONG; cua = []
+        for a, b, w, d in ((-50, 11, 7, 5), (-36, -13, 5, 7), (44, 13, 7, 5)): cua.append(dict(loai="moc", sang=1.02, vat=.3, ha=.16, p=xac.xoay([(S["x"] + x, S["y"] + y) for x, y in xac.bat_giac(a, b, w, d, 1.1)], 0, 0, 0), h=S["h"] + .45, day=S["h"]))
+        for t in cua: t["p"] = [(S["x"] + x, S["y"] + y) for x, y in xac.xoay([(x - S["x"], y - S["y"]) for x, y in t["p"]], 0, 0, S["do"])]      # cửa sập xoay theo thân
+        _nho.update(than=than, hinh=xac.dung(than) + cua, bo=xac.dung([{"noi": .8} | v | {"mau": (.9, .92, 1.12)} for v in bo.manh()[0]]), khoet=[(*xac.cat_hop(p, S), S["h"]) for p in [dang.LONG] + [xac.xoay([(a + k * x, b + k * y) for x, y in ((-1.5, -.4), (-.5, -1), (.7, -.8), (1.6, .1), (.8, .9), (-.7, .7))], S["x"], S["y"], S["do"]) for a, b, k in ((-28, 14, 1.7), (-46, -4, 1.2), (36, -13, 1.9), (53, 4, 1.4))]])      # lòng ngách 4 và vài lỗ thủng nhỏ
     return _nho
-def bai_da(m, v):
-    """Đống đá chữ nhật của khung-map: đá to nhỏ r 1,1 tới 2 u, lệch hàng, không viên nào lọt ra ngoài chân."""
-    g = np.random.default_rng(int(v["x"] * 10)); w, d = v["w"], v["d"]; o = []
-    a, b = (np.linspace(-1, 1, max(1, 1 + round((e - 2.6) / 2.1))) for e in (w, d))
-    for q in b:
-        for p in a:
-            r = min(g.uniform(1.1, 2), w / 2, d / 2); lech = g.uniform(-.55, .55, 2) * (abs(p) < 1, abs(q) < 1); o.append((np.clip(v["x"] + p * (w / 2 - r) + lech[0], v["x"] - w / 2 + r, v["x"] + w / 2 - r), np.clip(v["y"] + q * (d / 2 - r) + lech[1], v["y"] - d / 2 + r, v["y"] + d / 2 - r), r))
-    for x, y, r in sorted(o, key=lambda t: -t[0] - t[1]): da(m, x, y, r)
 def mo_hinh(m, ten, x, y, cao, mau=None):
     if mau: G.quang(m, *m.p(x, y, cao * .8), 1.5 * m.U, mau, 90)
     m.s0 = x + y - .4; hinh(m, _slv.setdefault(ten, sat(V2 / f"icon-vat-pham/{ten}.png")), x, y, cao=cao, h=-.05, chan=True)
-def canh(m, x0, x1, ember=True, dut=True, gon=False):
-    """Dựng cảnh cho x từ x0 tới x1. Khu bên cạnh chìm dần trong 8 u, rìa bắc và nam chìm dần trong 9 u. gon: tờ nhỏ, bỏ vật khai thác, Beacon và bình Oxy vẽ gấp đôi."""
-    g = the_gioi(); ember = ember and x0 == 0; to = 2 if gon else 1
-    if ember: G.canh_ember(m, nho=not gon)
-    else: troi(m)
-    ben = lambda x: (np.clip(1 - (x0 - x) / 8, 0, 1) if x0 else 1) * (np.clip(1 - (x - x1) / 8, 0, 1) if x1 < X1 else 1)
-    nen = m.to; m.to = Image.new("RGBA", m.co)      # nền L3 vẽ ra lớp riêng rồi hạ mờ
-    for x, y, r in g["da_xa"]:
-        if x0 <= x <= x1: da(m, x, y, r, .55)
-    m.s0 = None; m.to.alpha_composite(xac.ve(m, g["tau"], lambda x, y: ben(x), dut=False)[0]); m.to = m.to.filter(ImageFilter.GaussianBlur(3 * m.U / 108)); a = np.array(m.to); a[..., 3] = (a[..., 3] * .28).astype("uint8"); m.to = nen; m.to.alpha_composite(Image.fromarray(a))
-    if x1 >= X1: G.ran_vun(m, Y0, Y1)
-    ngoai = mo_ngoai(g["vien"]); mo = lambda x, y: ngoai(x, y) * ben(x)
-    im, s = xac.ve(m, [t for t in g["hinh"] if not gon or t["loai"] != "moc" or t["sang"] > 1], mo, dut=dut)      # tờ nhỏ: chỉ cụm mốc còn nắp hầm và bệ
-    m.s0 = None; m.to.alpha_composite(im); m.sau = s; viec = []
-    for x, y, r, t in g["da"]:
-        if x0 - 2 < x < x1 + (8 if x1 >= X1 else 2): da(m, x, y, r, .55, min(.8, t / 9))
-    for v in g["ds"]:
-        l, x, y = v["loai"], v["x"], v["y"]
-        if not x0 <= x <= x1: continue
-        o_ember = x < 40 and 24 <= y <= 48      # AN-EMBER do canh_ember vẽ
-        if l == "Vật cản, đá" and not o_ember: viec.append((x + y, bai_da if "w" in v else lambda m, v: da(m, v["x"], v["y"], v["r"]), v))
-        if l == "Vật khai thác" and not gon and not (o_ember and ember): viec.append((x + y, lambda m, v: slv(m, v["vat"][4:7], v["x"], v["y"]), v))
-        if l == "Bình nạp": viec.append((x + y, lambda m, v: (setattr(m, "s0", v["x"] + v["y"] - .4), cache.dat(m, "con", v["x"], v["y"], k=to)), v))
-        if l == "Beacon": viec.append((x + y, lambda m, v: mo_hinh(m, "gp_recall_beacon", v["x"], v["y"], 2 * to, (90, 220, 235)), v))
-    if x0 < 120 and x1 > 80:
-        def tram(m, v): m.s0 = None; G.canh_cinder(m, nen=False)
-        viec.append((160, tram, None))
-    for _, f, v in sorted(viec, key=lambda q: -q[0]): f(m, v)
-    for v in g["ds"]:
-        if v["loai"] != "Hazard" or not x0 <= v["x"] <= x1: continue
-        a, k = v["doan"], v["vat"][:3]
-        if k == "H01": h01(m, v["x"], v["y"], float(np.sign(a[2] - a[0])))
-        if k == "H02": h02(m, *a)
-        if k == "H03":
-            L = ((a[2] - a[0]) ** 2 + (a[3] - a[1]) ** 2) ** .5; x, y = a[0] - .7 * (a[2] - a[0]) / L, a[1] - .7 * (a[3] - a[1]) / L
-            h03(m, *a, h=max([o["h"] for o in g["than"] if abs(o["x"] - x) < o["w"] / 2 and abs(o["y"] - y) < o["d"] / 2], default=0))      # ống đặt trên nóc khối dưới chân nó
+HP, NHAT = (240, 172, 84), (206, 214, 255)      # hổ phách của đèn xác tàu, trắng lam của tia chập và ánh rò
+def den(m, x, y, h=0, k=1, mau=HP, dam=150): X, Y = m.p(x, y, h); gan = m.U > 30; e = max(1.6, (.08 if gan else .16) * m.U * k); G.quang(m, X, Y, (1.1 if gan else 1.5) * m.U * k, mau, round(dam * .6) if gan else dam); ImageDraw.Draw(m.to).ellipse((X - e, Y - e, X + e, Y + e), fill=(255, 212, 160) if mau == HP else tuple(min(255, c + 50) for c in mau))      # lõi đèn ngả cam nhạt, không ra vàng
+def quat(m, a, b, ra, rb, mau, dam):
+    """Luồng sáng hắt từ a (rộng ra) tới b (rộng rb), nhạt dần."""
+    L = np.hypot(b[0] - a[0], b[1] - a[1]); n = (-(b[1] - a[1]) / L, (b[0] - a[0]) / L); l = Image.new("L", m.co); d = ImageDraw.Draw(l)
+    for i in range(16):
+        q = []
+        for t, dau in ((i / 16, -1), ((i + 1) / 16, -1), ((i + 1) / 16, 1), (i / 16, 1)): w = (ra + (rb - ra) * t) / 2 * dau; q.append(m.p(a[0] + (b[0] - a[0]) * t + n[0] * w, a[1] + (b[1] - a[1]) * t + n[1] * w))
+        d.polygon(q, fill=round(dam * (1 - i / 16) ** 1.3))
+    o = Image.new("RGBA", m.co, mau + (255,)); o.putalpha(l.filter(ImageFilter.GaussianBlur(.35 * m.U))); m.to.alpha_composite(o)
+def net(m, ds, day, mau):
+    """Thanh dày có viền mực, cho cột ăng ten và dây đèn."""
+    d = ImageDraw.Draw(m.to); w = max(2, round(day * m.U)); q = [[m.p(*c) for c in p] for p in ds]
+    for p in q: d.line(p, fill=(22, 24, 50), width=w + max(2, round(.12 * m.U)), joint="curve")
+    for p in q: d.line(p, fill=mau, width=w, joint="curve")
+def khoi_le(m, ds):
+    """Vài khối dựng thêm ở bờ, không có va chạm trong vùng chơi."""
+    im, _ = xac.ve(m, ds, dut=m.U > 10); m.to.alpha_composite(im)
+def dau_ngach(m, trong_khung, k=1):
+    """Dấu hiệu ở miệng mười ngách theo ngach[].dau_hieu. Đặt trên bờ hai bên miệng, không chắn lối."""
+    for g in dang.NGACH:
+        a, b = np.array([g["mieng"][0]["x"], g["mieng"][0]["y"]], float), np.array([g["mieng"][1]["x"], g["mieng"][1]["y"]], float); t = (b - a) / np.hypot(*(b - a)); s = np.array((-t[1], t[0])); w = g["mieng"][0]["rong"] / 2; so = g["so"]
+        if not trong_khung(*a): continue
+        q = lambda dt, ds: a + t * dt + s * ds; m.s0 = None
+        def be(dt, e, sau=1.2):      # đi ngang từ giữa lối ra tới khi lên bờ sau u
+            for u in np.arange(0, 24, .25):
+                if dang.VIEN.cach(*[[c] for c in q(dt, e * u)])[0] > sau: return q(dt, e * u)
+            return q(dt, e * w)
+        if so == 1:
+            for e in (-1, 1):
+                for dt in (1, 6): c = be(dt, e, .1); m.cum("corridor-phao", *c, k=.75 * k, h=-.5); den(m, *c, .1, k)
+        if so == 2:
+            do = float(np.degrees(np.arctan2(*t[::-1]))) + 14; son = dict(vat=.3, ha=.2, loai="than", sang=1, mau=(1.36, .92, .62))      # cam cũ, nhạt hơn cam của Việt
+            khoi_le(m, [son | dict(p=xac.xoay([(-7, -3), (5, -1.8), (8, .2), (5, 1.8), (-7, 2.6)], *be(4, 1, 3.4), do), h=1.6, do=do), son | dict(p=xac.xoay([(-3, -1.3), (2.6, -.9), (3, 1), (-2.8, 1.3)], *be(5, -1, 1.8), do - 30), h=1.1, do=do - 30)])
+        if so == 3:
+            quat(m, b, a - t * 7, 3.4, 13, (255, 200, 140), 105); do = float(np.degrees(np.arctan2(*s[::-1])))
+            khoi_le(m, [dict(p=xac.xoay([(-2.6, -.7), (2.6, -.7), (2.6, .7), (-2.6, .7)], *(b + s * e * 4.1 - t * .3), do + g_), h=2.6, vat=.2, ha=.16, loai="than", sang=1.25, do=do + g_) for e, g_ in ((-1, 0), (1, 26))]); den(m, *b, .4, k, (255, 214, 142))
+        if so == 4:
+            for c, h in ((a, t), (b, -t)):
+                n = np.array((-h[1], h[0]))
+                len_ = lambda dt, e: next((c + h * dt + n * e * u for u in np.arange(0, 7, .25) if dang.VIEN.cach(*[[z] for z in c + h * dt + n * e * u])[0] > .3), None)
+                dau_ = next(dt for dt in np.arange(-4, 30, .5) if len_(dt, -1) is not None and len_(dt, 1) is not None)      # chỗ lối bắt đầu có bờ cả hai bên
+                for dt in (0, 6, 12):
+                    for e in (-1, 1):
+                        c_ = len_(dau_ + dt, e)
+                        if c_ is not None: den(m, *c_, 0, k * (1.2 if dt == 0 else .9))
+            for u in np.linspace(.2, .8, 4): den(m, *(a + (b - a) * u), .2, k * .7, dam=70)      # đèn thưa trong lòng để thấy sàn và vách
+        if so == 5:
+            d0, d1 = be(0, -1), be(12, -1); day = [(*(d0 + (d1 - d0) * u), 3 - 1.8 * np.sin(np.pi * min(1, u * 1.25)) - 2.6 * max(0, u - .8) * 5) for u in np.linspace(0, 1, 15)]; net(m, [[(*d0, 0), day[0]], day], .16, (150, 146, 176))
+            for u in (1, 4, 7, 10): den(m, *day[u], k * .8)
+            for dt in (1, 5, 9): den(m, *be(dt, 1, .6), .2, k * .6)
+        if so == 6:
+            c = be(3, 1, 3); dinh = c - t * 7 + s * 2; tr = lambda u: (*(c + (dinh - c) * u), 15 * u); ng = lambda u, r_: [(*(np.array(tr(u)[:2]) + s * r_), tr(u)[2]), (*(np.array(tr(u)[:2]) - s * r_), tr(u)[2])]
+            net(m, [[tr(0), tr(1)], ng(.42, 3.4), ng(.62, 2.7), ng(.82, 1.8)], .7, (168, 160, 192)); den(m, *tr(1), k); khoi_le(m, [dict(p=xac.bat_giac(*c, 4.4, 4.4, 1.2), h=1.2, vat=.2, ha=.2, loai="than", sang=1.1, do=0)]); [den(m, *be(dt, -1, .6), .2, k * .7) for dt in (3, 9)]
+        if so == 7:
+            for e, dt in ((-1, 3), (-1, 8), (1, 5), (1, 11)):
+                X, Y = m.p(*be(dt, e, .9), .2); G.quang(m, X, Y, 1.8 * m.U * k, (196, 180, 255), 130); d = ImageDraw.Draw(m.to)
+                for x, h, n in ((-.6, 1.2, .34), (.1, 1.9, .42), (.75, 1, .3)): u = m.U * k; d.polygon([(X + (x - n) * u, Y), (X + x * u, Y - h * u), (X + (x + n) * u, Y), (X + x * u, Y + .25 * u)], fill=(226, 218, 255), outline=(98, 88, 150))
+        if so == 8:
+            for c, r_, dam in (((g["phong"][0]["x"], g["phong"][0]["y"]), 13, 70), ((g["phong"][1]["x"], g["phong"][1]["y"]), 9, 60), (tuple(a + t * 14), 7, 90), (tuple(a + t * 5), 6, 70), (tuple(a - t * 3), 6, 40)): G.quang(m, *m.p(*c), r_ * m.U, (84, 124, 255), dam)
+        if so == 9:
+            for e in (-1, 1): c0, c1 = be(4, e, .7), be(9, e, .7); tia(m, *c0, *c1, mat=8 + e); lua(m, *c0, mat=3); G.quang(m, *m.p(*c0), 2.2 * m.U * k, (150, 200, 255), 110)
+        if so == 10:
+            c = np.array((dang.RAN_X[0] - .5, a[1] + 1.5)); quat(m, c, a - (3, 0), 3, 11, (176, 204, 255), 120); G.quang(m, *m.p(*c, 1), 3.5 * m.U, (196, 216, 255), 150)
     m.s0 = None
+def canh(m, khu=None, dut=True, gon=False):
+    """Dựng cả cảnh, khu khác khu đang vẽ thì chìm dần trong 10 u. gon: tờ nhỏ, bỏ vật khai thác và đá vụn. Beacon và bình Oxy vẽ gấp đôi ở mọi tờ map, trừ ô cỡ thật."""
+    g = the_gioi(); to = 2 if m.U < 30 else 1; W, H = m.co; U = m.U; troi(m); sao = m.to.copy(); dk = bo.ve_nen(m); mo = np.ones((H, W), np.float32)
+    if khu is not None:      # Sống Tàu và khoảng đặc quanh nó thuộc trọn khu Giữa
+        l = Image.new("L", m.co); q = ImageDraw.Draw(l); [q.polygon([m.p(*c) for c in p], fill=255) for p in dang.VIEN.vong[1:] + [bo.hop(dang.SONG)]]; l = np.asarray(l.filter(ImageFilter.GaussianBlur(.8 * U))) / 255.; mo = np.clip(1 - dang.lac(khu, dk) / 10, 0, 1); mo = np.maximum(mo, np.clip(l * 2, 0, 1)) if khu == 1 else mo * (1 - l) + np.clip(1 - dk[khu] / 10, 0, 1) * l
+    ben = lambda X, Y: mo[min(H - 1, max(0, int(Y))), min(W - 1, max(0, int(X)))] > 0
+    def trong_khung(x, y, le=12): X, Y = m.p(x, y); return -le * U < X < W + le * U and -le * U < Y < H + le * U and ben(X, Y)
+    def cham_khung(p):      # thân dài có thể chạy ngang khung mà mọi góc đều ở ngoài
+        q = np.array([m.p(*c) for c in p]); (a, b), (c, d) = q.min(0), q.max(0); return a < W + 4 * U and c > -4 * U and b < H + 4 * U and d > -4 * U and (ben(*q.mean(0)) or any(ben(*c) for c in q))
+    # bờ: vẽ trước, phủ màu nền cho lùi về sau
+    tam, da_bo, nho = bo.manh(); nen = m.to; m.to = Image.new("RGBA", m.co); hien = [t for t in g["bo"] if t["loai"] != "moc" and cham_khung(t["p"])]; m.s0 = None
+    for v in sorted(nho, key=lambda v: -v["x"] - v["y"]):
+        if trong_khung(v["x"], v["y"]): da(m, v["x"], v["y"], v["r"], .5, .45)
+    if hien: m.to.alpha_composite(xac.ve(m, hien, dut=False)[0])
+    for v in sorted(da_bo, key=lambda v: -v["x"] - v["y"]):
+        if trong_khung(v["x"], v["y"]): da(m, v["x"], v["y"], v["r"], .44, .12)
+    a = np.array(m.to).astype(np.float32); a[..., :3] = a[..., :3] * .8 + np.array(TROI) * .2; nen.alpha_composite(Image.fromarray(a.astype("uint8"))); m.to = nen
+    if khu in (None, 0) and trong_khung(-10, 36, 60): nen = m.to; m.to = Image.new("RGBA", m.co); troi_ = G.troi; G.troi = lambda *a: None; G.canh_ember(m, nho=not gon); G.troi = troi_; nen.alpha_composite(m.to); m.to = nen
+    if khu in (None, 2) and trong_khung(484, 48, 110): G.ran_vun(m, *dang.RAN_Y)
+    hien = [t for t in g["hinh"] if (not gon or t["loai"] != "moc" or t["sang"] > 1) and cham_khung(t["p"])]      # tờ nhỏ: chỉ cụm mốc và Sống Tàu còn nắp hầm
+    if hien: im, m.sau = xac.ve(m, hien, dut=dut, khoet=g["khoet"]); m.to.alpha_composite(im)
+    m.s0 = None; viec = []
+    for v in dang.VAT:
+        if "r" in v and v["nhom"] in ("cum_da", "cum_moc") and trong_khung(v["x"], v["y"]) and not (gon and v["r"] < 1.25): viec.append((v["x"] + v["y"], lambda m, v: da(m, v["x"], v["y"], v["r"]), v))
+    for v in dang.J["tai_nguyen"]:
+        if not gon and trong_khung(v["x"], v["y"]) and v.get("cum") != "ember": viec.append((v["x"] + v["y"], lambda m, v: slv(m, v["loai"][4:7], v["x"], v["y"]), v))
+    for v in dang.J["oxygen_cache"]:
+        if trong_khung(v["x"], v["y"]): viec.append((v["x"] + v["y"], lambda m, v: (setattr(m, "s0", v["x"] + v["y"] - .4), cache.dat(m, "con", v["x"], v["y"], k=to)), v))
+    for v in dang.J["beacon"]:
+        if trong_khung(v["x"], v["y"]): viec.append((v["x"] + v["y"], lambda m, v: mo_hinh(m, "gp_recall_beacon", v["x"], v["y"], 2 * to, (90, 220, 235)), v))
+    if trong_khung(100, 62, 30): viec.append((160, lambda m, v: (setattr(m, "s0", None), G.canh_cinder(m, nen=False)), None))
+    for _, f, v in sorted(viec, key=lambda q: -q[0]): f(m, v)
+    m.s0 = None
+    for v in dang.J["hazard"]:
+        (x0, y0), (x1, y1) = v["tu"], v["toi"]; L = np.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        if not trong_khung((x0 + x1) / 2, (y0 + y1) / 2): continue
+        if v["loai"] == "H01": h01(m, (x0 + x1) / 2, (y0 + y1) / 2, ux, uy)
+        if v["loai"] == "H02": h02(m, x0, y0, x1, y1)
+        if v["loai"] == "H03": h03(m, x0, y0, x1, y1, h=max([o["h"] for o in g["than"] if all(abs(a) < c / 2 for a, c in zip(xac.xoay([(x0 - .7 * ux - o["x"], y0 - .7 * uy - o["y"])], 0, 0, -o["do"])[0], (o["w"], o["d"])))], default=0))      # ống đặt trên nóc khối dưới chân nó
+    dau_ngach(m, trong_khung, 1.6 if gon else 1); m.s0 = None
+    if khu is not None:      # ngoài khu là khoảng không, tối như ngoài bờ
+        sao = sao.convert("RGB").point(lambda v: round(v * .8)); nen = Image.composite(m.to.convert("RGB"), sao.convert("RGB"), Image.fromarray((mo * 255).astype("uint8"))); m.to = nen.convert("RGBA")
 
 def mep():
     """Mẫu đầu gãy, nắp hầm, gân và bệ của bộ kit, dựng từ chính bộ vẽ thân tàu."""
@@ -239,49 +260,62 @@ def mep():
         m = Khu(64, (0, 0), (600, 450), (1200, 900)); im = xac.ve(m, xac.dung(ds))[0]; im.crop(im.getbbox()).save(D / f"kit/{ten}.png")
 
 
-class Nhan:
-    """Đặt nhãn cạnh vật, tự tránh vật và nhãn khác."""
-    def __init__(s, to, vat, cam=()): s.d = ImageDraw.Draw(to); s.o = [(x - r, y - r, x + r, y + r) for x, y, r in vat] + list(cam)
-    def dat(s, X, Y, t, n, r, mau="#DCD9F2"):
-        w, h = s.d.textlength(t, font=F(n, True)), n * 1.25; tot = None
-        for i, (dx, dy) in enumerate(((0, r + h / 2), (r + w / 2, 0), (0, -r - h / 2), (-r - w / 2, 0), (r * .7 + w / 2, r * .7 + h / 2), (-r * .7 - w / 2, r * .7 + h / 2), (r * .7 + w / 2, -r * .7 - h / 2), (-r * .7 - w / 2, -r * .7 - h / 2))):
-            b = (X + dx - w / 2 - 4, Y + dy - h / 2, X + dx + w / 2 + 4, Y + dy + h / 2); de = sum(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) for c in s.o)
-            if tot is None or de < tot[0] - 1: tot = (de, i, b)
-        b = tot[2]; s.o.append(b); chu(s.d, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, t, n, True, mau, "mm")
-
 TEN_SLV = {"101": "Mảnh vỡ trôi", "102": "Mạch quặng sắt", "103": "Tảng băng trôi", "104": "Hòm kỹ thuật vỡ", "105": "Tấm vỏ lớn"}
-def chu_giai(to, X, Y, co):
+def chu_giai(c, X, Y, co):
     """Chú giải nhỏ thay cho nhãn trên từng vật, chỉ ghi thứ có trên tờ (co). Y âm là canh đáy."""
-    ds = [(t, 30 / SLV[k][1] * 1.8, lambda m, k=k: slv(m, k, 0, 0)) for k, t in TEN_SLV.items()]
-    ds += [("Recall Beacon", 27, lambda m: mo_hinh(m, "gp_recall_beacon", -.7, -.7, 2)), ("Oxygen Cache", 44, lambda m: cache.dat(m, "con", -.35, -.35, False)), ("Mảnh trôi", 20, lambda m: h01(m, -.6, 0)), ("Cáp chập", 13, lambda m: h02(m, -2.6, 0, 2.6, 0)), ("Ống xì", 7.5, lambda m: h03(m, -5, 0, 7, 0))]
-    d = ImageDraw.Draw(to); ds = [q for q in ds if any(q[0] in c for c in co)]; Y = Y if Y > 0 else 2160 + Y - 68 * len(ds)
-    for i, (t, U, f) in enumerate(ds): m = Khu(U, (0, 0), (60, 32), (120, 64)); f(m); y = Y + i * 68; to.paste(m.to.convert("RGB"), (X, y)); chu(d, X + 140, y + 32, t, 32, False, "#DCD9F2", "lm")
-CHUA = "Ảnh AI, concept, chưa duyệt"
-def to_khu(tep, muc, ten, goc, x0, x1, U, giai, o_goc=None, o_cho=(2870, 1484), ng=(), moc=(), phu=""):
-    gon = U < 10; m = Khu(U, goc, (1920, 1080), (3840, 2160)); ds = bang(muc); lech = max(max(abs(p - q) for p, q in zip(m.p(v["x"], v["y"]), v["px"])) for v in ds); print(f"{ten}: {len(ds)} hàng, điểm chân lệch bảng README tối đa {lech:.1f} px"); assert lech <= 1
-    canh(m, x0, x1, dut=U > 10, gon=gon); to = m.to.convert("RGB"); d = ImageDraw.Draw(to); f = lambda X, Y, t, n, b=True, c="#F3EFE6", neo="la": chu(d, X, Y, t, n, b, c, neo)
-    f(60, 44, ten, 62); f(60, 128, f"Tranh ở {str(U).replace('.', ',')} px mỗi u, cùng cỡ và cùng chỗ với khung {muc[:2]}. Trong game 108 px mỗi u.", 32, False, "#B9B6D6")
-    for i, t in enumerate(phu.split("\n")): f(60, 172 + 44 * i, t, 32, False, "#B9B6D6")
-    f(3780, 48, CHUA, 36, True, "#FFB98A", "ra")
-    diem = [v for v in the_gioi()["ds"] if x0 <= v["x"] <= x1 and v["loai"] in ("Bình nạp", "Beacon", "Hazard") + (() if gon else ("Vật khai thác",))]; chu_giai(to, *giai, {v["vat"] for v in diem}); nh = Nhan(to, [(*m.p(v["x"], v["y"], .3), .8 * U) for v in diem], [(o_cho[0] - 5, o_cho[1] - 58, o_cho[0] + 945, o_cho[1] + 665)] if o_goc else ())
-    for t, x, y in moc: nh.dat(*m.p(x, y), t, 44 if t.startswith("Khu ") else 36, 0, "#F3EFE6" if t.startswith("Khu ") else "#DCD9F2")
-    if gon:
-        for x in (GAN, GIUA): dut_(d, m.p(x, Y0 - 4), m.p(x, Y0 - 22))
-    else:
-        for v in diem:
-            if v["loai"] in ("Beacon", "Bình nạp"): nh.dat(*m.p(v["x"], v["y"], .6), v["vat"], 32, 1.6 * U, "#BDF0F2")
+    ds = [(k, dang.TEN[t], 30 / SLV[k][1] * 1.8, lambda m, k=k: slv(m, k, 0, 0)) for k, t in TEN_SLV.items()]
+    ds += [("beacon", dang.TEN["Recall Beacon"], 27, lambda m: mo_hinh(m, "gp_recall_beacon", -.7, -.7, 2)), ("oxygen_cache", dang.TEN["Oxygen Cache"], 44, lambda m: cache.dat(m, "con", -.35, -.35, False)), ("H01", dang.TEN["Drifting Debris"], 20, lambda m: h01(m, -.6, 0)), ("H02", dang.TEN["Live Cable"], 13, lambda m: h02(m, -2.6, 0, 2.6, 0)), ("H03", dang.TEN["Vent Jet"], 7.5, lambda m: h03(m, -5, 0, 7, 0))]
+    ds = [q for q in ds if q[0] in co]; cao = lambda mo_: 48 + 27 * len(c.ngat(mo_)); y = Y if Y > 0 else 2160 + Y - sum(cao(q[1][1]) for q in ds)
+    for _, (t, mo_), U, f in ds:
+        m = Khu(U, (0, 0), (60, 29), (120, 58)); m.to = Image.new("RGBA", m.co, (0, 0, 0, 0)); f(m); k = y + (cao(mo_) - 10 - 58) // 2; c.to.paste(m.to, (X, k), m.to); c.chan("hình chú giải", (X, k, X + 120, k + 58)); y += c.hang(X + 134, y, t, mo_)
+def dau(c, X, Y, t, vuong=False):
+    """Dấu nhỏ: tròn có số cho ngách, thoi có chữ cho hẻm."""
+    d, e = c.d, 21; d.polygon([(X, Y - e - 5), (X + e + 5, Y), (X, Y + e + 5), (X - e - 5, Y)], fill="#1B2350", outline="#DCD9F2", width=3) if vuong else d.ellipse((X - e, Y - e, X + e, Y + e), fill="#1B2350", outline="#DCD9F2", width=3); d.text((X, Y), t, font=F(26, True), fill="#F3EFE6", anchor="mm"); c.chan(f"dấu {t}", (X - e - 5, Y - e - 5, X + e + 5, Y + e + 5))
+CO_DINH = (("Station Ember", 0), ("Recovery Corridor", 0), ("Ember Mooring", 0), ("Station Cinder", 1), ("Shatterline", 2))
+def bang_ten(c, X, Y, phan, khu=None):
+    """Bảng tên kèm mô tả. phan: các mục cần ghi, (tên mục, từ hàng, tới hàng)."""
+    y = Y; o_khu = lambda k: khu is None or (dang.TEN_KHU[k] if isinstance(k, str) else k) == khu
+    muc = {"Hẻm": [(h["ten"], "ABCD"[i], 1) for i, h in enumerate(dang.J["hem"]) if o_khu(h["khu"])], "Ngách": [(g["ten"], str(g["so"]), 0) for g in dang.NGACH if o_khu(g["khu"])],
+           "Cụm mốc": [(v["ten"], "", 0) for v in dang.J["cum_moc"] if o_khu(v["khu"])], "Chỗ cố định": [(t, "", 0) for t, k in CO_DINH if o_khu(k)]}
+    for ten_muc, tu, toi in ((*q, None, None)[:3] if isinstance(q, tuple) else (q, None, None) for q in phan):
+        ds = muc[ten_muc][tu:toi]
+        if not ds: continue
+        if not tu: c.khoi(ten_muc, [(X, y + 20, ten_muc, 32, True, "#F3EFE6", "lm")])
+        y += 52
+        for t, k, v in ds:
+            if k: dau(c, X + 24, y + 30, k, v)
+            y += c.hang(X + (66 if k else 0), y, *dang.TEN[t])
+        y += 10
+def to_khu(tep, muc, ten_to, khu, giai, bang_, moc, vung, o_goc=None, o_cho=None, ng=(), phu=""):
+    U, goc = dang.KHUNG[muc]; gon = khu is None; m = Khu(U, goc, (1920, 1080), (3840, 2160)); ds = bang(muc); lech = max(max(abs(p - q) for p, q in zip(m.p(v["x"], v["y"]), v["px"])) for v in ds); print(f"{ten_to}: {len(ds)} hàng, điểm chân lệch bảng README tối đa {lech:.1f} px"); assert lech <= 1
+    canh(m, khu, dut=U > 10, gon=gon); c = Chu(m.to.convert("RGB")); o_khu = lambda v: khu is None or dang.TEN_KHU[v["khu"]] == khu; q = ImageDraw.Draw(c.cam)
+    # chỗ tên trên tranh không được đè: cụm mốc, The Keel, vỏ Cinder, trạm, miệng ngách
+    for v in dang.VAT:
+        if v["nhom"] in ("cum_moc", "song_tau", "cinder"):
+            for h in (0, v["h"]): q.polygon([m.p(*e, h) for e in (bo.hop(v) if "w" in v else bo.chu_vi(v))], fill=255)
+    q.polygon([m.p(*e) for e in ((-44, 10), (-2, 10), (-2, 50), (-44, 50))], fill=255)
+    for g in dang.NGACH: a = g["mieng"][0]; X, Y = m.p(a["x"], a["y"]); e = (a["rong"] / 2 + 1) * U; q.ellipse((X - e, Y - e * .8, X + e, Y + e * .8), fill=255)
     if o_goc:
-        o = Khu(108, o_goc, (470, 330), (940, 660)); canh(o, x0, x1, False); nguoi_o(o, ng); X, Y = o_cho; d.rectangle((X - 5, Y - 58, X + 944, Y + 664), fill=G.GIAY); to.paste(o.to.convert("RGB"), (X, Y)); d.text((X + 14, Y - 52), "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u", font=F(32, True), fill=MUC)
-    to.save(D / f"{tep}.png")
-def dut_(d, a, b, n=9):
-    """Vạch đứt ngắn đánh dấu ranh khu ở ngoài rìa."""
-    for i in range(0, n, 2): d.line([tuple(p + (q - p) * k / n for p, q in zip(a, b)) for k in (i, i + 1)], fill="#B9B6D6", width=3)
+        o = Khu(108, o_goc, (470, 330), (940, 660)); canh(o, khu); nguoi_o(o, ng); X, Y = o_cho; c.d.rectangle((X - 5, Y - 58, X + 944, Y + 664), fill=G.GIAY); c.to.paste(o.to.convert("RGB"), (X, Y)); c.d.text((X + 14, Y - 52), "Cỡ thật trong game: 108 px mỗi u, Việt cao 1 u", font=F(32, True), fill=MUC); c.chan("ô cỡ thật", (X - 5, Y - 58, X + 944, Y + 664))
+    c.khoi("tiêu đề", [(60, 44, ten_to, 62, True, "#F3EFE6", "la"), (60, 128, f"Tranh ở {str(U).replace('.', ',')} px mỗi u, cùng cỡ và cùng chỗ với khung {muc[:2]}. Trong game 108 px mỗi u.", 32, False, "#B9B6D6", "la")] + [(60, 172 + 44 * i, t, 32, False, "#B9B6D6", "la") for i, t in enumerate(phu.split("\n"))]); c.khoi("nhãn duyệt", [(3780, 48, G.NHAN, 36, True, "#FFB98A", "ra")])
+    co = {k for k in ("beacon", "oxygen_cache") if any(map(o_khu, dang.J[k]))} | {v["loai"] for v in dang.J["hazard"] if o_khu(v)} | ({v["loai"][4:7] for v in dang.J["tai_nguyen"] if o_khu(v)} if not gon else set()); chu_giai(c, *giai, co); [bang_ten(c, *q, khu) for q in bang_]
+    for i, h in enumerate(dang.J["hem"]):
+        if o_khu(h): dau(c, *m.p(*h["duong"][1]), "ABCD"[i], True)
+    for g in dang.NGACH:
+        if o_khu(g): p = g.get("phong", [{"x": 230, "y": 32}])[0]; dau(c, *m.p(p["x"], p["y"]), str(g["so"]))
+    for t, X, Y in vung: en, vi = dang.TEN[t]; c.ten(X * 2, Y * 2, en, 46 if gon else 52, vi)      # điểm mong muốn tính theo px của ảnh 1920 x 1080
+    for t, X, Y in moc: en, vi = dang.TEN[t]; c.ten(X * 2, Y * 2, en, 32 if gon else 36, vi if t == "The Keel" else "", 300)
+    c.xong(); c.kiem(); c.to.save(D / f"{tep}.png")
 
-MOI = "Một map ví dụ, mỗi chuyến ghép khác."
-TO = {"gan": lambda: to_khu("khu-gan", KHUC[0], "Khu Gần, vành đai ngoài", (16, 64), 0, GAN, 14, (3330, 170), (24.5, 79), (80, 1440), [("viet", 27.5, 79), ("niamh", 26.8, 77)], (("Ember Mooring", 17.9, 25), ("Recovery Corridor", -14, 96), ("Tháp đôi", 40, 76)), MOI + " Chỉ Ember Mooring và Recovery Corridor đứng yên."),
-      "giua": lambda: to_khu("khu-giua", KHUC[1], "Khu Giữa, vành đai ngoài", (183, 45), GAN, GIUA, 10, (60, -50), (186, 37.5), ng=[("viet", 188, 37), ("niamh", 187, 35.5)], moc=(("Lối vào Station Cinder", 102, 46), ("Thân tàu dài", 176, 35), ("Bãi tàu vỡ", 120, 106)), phu=MOI + " Chỉ lối vào Station Cinder đứng yên."),
-      "xa": lambda: to_khu("khu-xa", KHUC[2], "Khu Xa, vành đai ngoài", (385, 45), GIUA, X1, 10, (60, -50), (450.3, -15.3), ng=[("viet", 453.8, -16.3), ("niamh", 452.6, -16.4)], moc=(("Rạn vụn", 502, 48), ("Vương miện đá", 440, -38), ("Kho lạnh", 400, 114)), phu=MOI + " Chỉ Rạn vụn đứng yên."),
-      "tong": lambda: to_khu("tong-the-chuong-1", "04-tong-the-chuong-1", "Map chương 1, vành đai ngoài", (241, 48), 0, X1, 5.6, (3060, 1500), moc=(("Khu Gần", GAN / 2, Y0 - 30), ("Khu Giữa", (GAN + GIUA) / 2, Y0 - 30), ("Khu Xa", (GIUA + X1) / 2, Y0 - 30), ("Station Ember", -62, 62), ("Ember Mooring", 24, 24), ("Recovery Corridor", -36, 116), ("Lối vào Station Cinder", 102, 44), ("Rạn vụn", 512, 48), ("Tháp đôi", 40, 73), ("Thân tàu dài", 196, 27), ("Bãi tàu vỡ", 120, 105), ("Vương miện đá", 440, -40), ("Kho lạnh", 400, 113)),
-                                 phu=MOI + " Đứng yên: Ember Mooring, Recovery Corridor, lối vào Station Cinder và Rạn vụn.\nRecall Beacon và Oxygen Cache vẽ to gấp đôi cho dễ thấy. Vật khai thác xem ở ba tờ khu.")}
+MOI = "Một map ví dụ. Hình dáng, cụm mốc và tên vùng giữ nguyên, đồ và hazard đổi mỗi chuyến.\nRecall Beacon và Oxygen Cache vẽ to gấp đôi cho dễ thấy."
+TO = {"tong": lambda: to_khu("tong-the-chuong-1", "04-tong-the-chuong-1", "Map chương 1, vành đai ngoài", None, (60, -60), ((60, 290, ("Hẻm", ("Ngách", 0, 5))), (560, 290, (("Ngách", 5, None),)), (2950, 1500, ("Cụm mốc",)), (3400, 1500, ("Chỗ cố định",))),
+          (("Station Ember", 502, 960), ("Ember Mooring", 624, 818), ("Recovery Corridor", 386, 838), ("Station Cinder", 762, 640), ("Shatterline", 1514, 182), ("Tháp Đôi", 632, 772), ("Thân Tàu Dài", 1216, 676), ("Bãi Tàu Vỡ", 832, 464), ("Vương Miện Đá", 1216, 324), ("Kho Lạnh", 1424, 410), ("The Keel", 1106, 530)),
+          (("Vũng Neo", 522, 690), ("Vịnh Cinder", 868, 712), ("Bãi Xẻ", 736, 356), ("Lạch Dài", 1194, 732), ("Vực Trống", 1250, 408), ("Ngón Bắc", 1090, 194), ("Mũi Đông", 1404, 298), ("Móc Nam", 1540, 490)), phu=MOI + " Vật khai thác xem ở ba tờ khu."),
+      "gan": lambda: to_khu("khu-gan", "01-khu-gan", "Khu Gần, vành đai ngoài", 0, (3310, 170), ((60, 290, ("Ngách", "Cụm mốc", "Chỗ cố định")),),
+          (("Station Ember", 800, 795), ("Ember Mooring", 1018, 622), ("Recovery Corridor", 622, 588), ("Tháp Đôi", 1122, 436)), (("Vũng Neo", 985, 366),), (33, 129), (80, 1440), [("viet", 33.6, 127.4), ("niamh", 31.6, 128.4)], MOI.split("\n")[0]),
+      "giua": lambda: to_khu("khu-giua", "02-khu-giua", "Khu Giữa, vành đai ngoài", 1, (60, -40), ((60, 290, ("Hẻm", "Ngách")), (3330, 1640, ("Cụm mốc", "Chỗ cố định"))),
+          (("The Keel", 1258, 522), ("Bãi Tàu Vỡ", 905, 354), ("Thân Tàu Dài", 1442, 688), ("Station Cinder", 640, 778)), (("Bãi Xẻ", 690, 376), ("Vịnh Cinder", 788, 640), ("Lạch Dài", 1385, 768)), (100.6, 55.2), (2870, 200), [("viet", 101.3, 53.6), ("niamh", 99.1, 53)], MOI),
+      "xa": lambda: to_khu("khu-xa", "03-khu-xa", "Khu Xa, vành đai ngoài", 2, (60, -40), ((60, 290, ("Ngách", "Cụm mốc", "Chỗ cố định")),),
+          (("Shatterline", 1482, 268), ("Vương Miện Đá", 1082, 372), ("Kho Lạnh", 1295, 702)), (("Ngón Bắc", 970, 232), ("Mũi Đông", 1340, 456), ("Vực Trống", 1130, 640), ("Móc Nam", 1638, 856)), (395.6, 64.2), (850, 1450), [("viet", 394.6, 62.8), ("niamh", 396.4, 61.9)], MOI)}
 if __name__ == "__main__":
     for k in sys.argv[1:] or ["mep", "hazard", *TO]: {"mep": mep, "hazard": ba_hazard, **TO}[k]()

@@ -58,3 +58,39 @@ Các bước, tiêu chí và luật nét ở đầu brief giữ nguyên. Đổi 
 - **Cảm giác rộng:** vùng trống lớn để thật trống, nhất là Vực Trống.
 - **Ba vũng khác nhau khi che chữ đi vẫn nhận ra:** Gần thoáng, Giữa nhiều thân tàu nằm chéo, Xa nhiều đá.
 - **Kiểm dữ liệu trước khi vẽ:** mọi ngách và vùng nối liền với Vũng Neo, vật nằm trong viền, ranh ba khu không cắt vụn một vùng. Hình nháp có ngách 5 rời khỏi map và hẻm phía nam ngách 4 cụt. JSON còn lỗi loại này thì báo gd-world và Art Lead, không tự sửa tọa độ.
+
+## Tọa độ đã có, 2026-12-24
+
+- File: `../projects/game-moi/ban-giao/art/map-dang-a.json`. Quy ước nằm trong mục `quy_uoc` của file. Hình đối chiếu: `anh-map/map-dang-a-kiem-tren.png`, `map-dang-a-kiem-xien.png` cùng thư mục, chỉ để so chỗ và cỡ.
+- Map giờ cao hơn: y từ -123 đến 218. Trên ảnh rộng 483 u, cao 371 u, nên **tờ tổng thể tối đa khoảng 5,2 px mỗi u.** Ba khu chọn px mỗi u lớn nhất vừa khung.
+- `vien.lo` là bốn khoảng đặc giữa map. `ranh_khu` là đường gấp khúc. Recovery Corridor còn y 0 đến 72.
+- **`bo_dac` (367 món, nhiều viên nhỏ) gộp thành mảng lớn,** không lấn vào trong viền. Lead muốn giảm chi tiết, nên bờ phải lùi về sau, tối và ít tương phản hơn thân tàu trong vùng chơi.
+- **`SONG-TAU-001`, 136 x 44 u,** là vật lớn nhất map, phải nhận ra ngay. Mặt nóc giữ yên, chỉ có đường ghép tấm lớn và vài cửa sập, không rải chi tiết. Lòng ngách 4 vẽ như cắt mái: nhìn thấy sàn và vách trong, có đèn viền ở hai miệng.
+- **Miệng ngách** theo `ngach[].dau_hieu`, ưu tiên hơn luật đèn ở mục trên. Riêng ngách 1 ghi "phao đèn vàng" thì dùng hổ phách, vì vàng chỉ dành cho báo đòn. Hốc Cánh Gãy sơn cam cũ, nhạt màu, không lẫn với cam của Việt.
+- `duong_bay` không vẽ thành đường. Nó phải tự lộ ra nhờ khoảng trống giữa các vật.
+- Tờ tổng thể không vẽ `tai_nguyen`. Beacon và Oxygen Cache vẽ to gấp đôi như bản thử, có ghi chú.
+
+## Góp ý của GDM sau tờ tổng thể đầu, áp cho cả bốn tờ
+
+Bố cục đạt, giữ nguyên. Giữ màu nền theo khu, đèn miệng ngách, chú giải, tên vùng. Mục này thay mọi câu về bờ ở trên.
+
+- **Rìa có hai kiểu, theo `map.md` mục 2.14:** bờ đặc và viền mở. Bờ đặc chỉ vẽ ở chỗ JSON có `bo_dac`, `bo_lon`, khoảng 42% chiều dài viền ngoài. Phần còn lại là viền mở: nhìn thẳng ra trời sao, chỉ vài mảnh nhỏ thưa dần. Lead từng hỏi: nếu bị bao quanh thì không khác gì ở trong một không gian kín.
+- **Mảnh bờ rời nhau, thấy khe hở,** gom thành cụm, không ghép khít như gạch lát. Khu Gần và Giữa là tấm vỏ tàu, khu Xa là đá.
+- **Miệng ngách và hẻm:** hai bên dày hơn, cho cảm giác chui vào.
+- **Sống Tàu:** bỏ ô vuông đều. Đường ghép chỉ kẻ ngang trục dài như các thân tàu khác, thêm vài chỗ thủng nhỏ, hai đầu gãy.
+- **Khoảng đặc giữa map (`vien.lo`):** lấp bằng xác vỏ chồng lên nhau. Không để lòng đen rỗng như cái hố bay vào được.
+
+## Tên trên map: tiếng Anh, chú thích nhỏ tiếng Việt bên dưới
+
+Lead yêu cầu 2026-12-24, áp cho cả bốn tờ.
+
+- Đọc thẳng `ten_en` và `mo_ta` trong `../projects/game-moi/ban-giao/art/map-dang-a-ten.json`, nối với `map-dang-a.json` bằng trường `ten`. Mục có `ten` trống là trạm, hành lang, Beacon, Cache, hazard. Không gõ tay.
+- Tên tiếng Anh cỡ như hiện tại. Chú thích tiếng Việt ngay dưới, chữ thường, khoảng một nửa cỡ tên, màu nhạt hơn, vẫn đọc được ở 1920x1080 (không dưới 12 px). Bảng hẻm, ngách, chú giải cũng vậy.
+- Tiêu đề tờ và dòng giới thiệu giữ tiếng Việt.
+- Chữ không đè lên Sống Tàu, cụm mốc, miệng ngách. Chật quá thì cụm mốc chỉ ghi tên, chú thích dồn vào bảng bên cạnh.
+
+**Tọa độ khóa ở commit `e4af3bf`** (2026-12-24). File trong thư mục khác bản này thì lấy bản commit và báo Art Lead.
+
+**Chú thích đổi lần nữa, Lead 2026-12-24:** mỗi dòng tả địa điểm đó là gì, trông ra sao, không nói công dụng hay đường đi. GDM đang viết lại `mo_ta` trong `map-dang-a-ten.json`, dài 8 đến 16 chữ. Cách đặt: trên tranh chỉ tám vùng có mô tả dưới tên, cho xuống hai dòng. Hẻm, ngách, cụm mốc trên tranh chỉ có tên hoặc dấu, mô tả nằm trong bảng bên cạnh.
+
+**Kiểu chú thích, Lead 2026-12-24:** "viết nhỏ lại, để thành 2 dòng, nhìn cho gọn, trắng thêm chút cho dễ đọc". Cỡ khoảng 85% bản đầu, không dưới 11 px ở 1920x1080. Hai dòng dài gần bằng nhau, căn giữa dưới tên, trong bảng thì căn trái. Màu `#E6E4F2`, có viền tối.

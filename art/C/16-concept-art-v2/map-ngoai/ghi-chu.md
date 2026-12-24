@@ -1,6 +1,6 @@
-# Map ngoài, Concept Art v2 (ART-44 bốn phần cố định, ART-46 khu và hazard, 2026-12-24)
+# Map ngoài, Concept Art v2 (ART-44 bốn phần cố định, ART-46 khu và hazard, ART-51 cỡ map mới, 2026-12-24)
 
-**Ảnh AI (GPT qua Codex), concept. Trạng thái duyệt từng tờ ở bảng dưới. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` bản commit `3251471`, map 240 x 96 u.
+**Ảnh AI (GPT qua Codex), concept. Trạng thái duyệt từng tờ ở bảng dưới. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` (dáng map phương án A, `map-dang-a.json` khóa ở commit `e4af3bf`). Riêng `recovery-corridor.png` và `ran-vun.png` còn ghi số của map 240 x 96 u.
 
 | Tờ | Trạng thái |
 |---|---|
@@ -9,7 +9,7 @@
 | `loi-vao-cinder.png` | Sửa vòng 2: lòng cửa có chiều sâu, trụ phải gãy, cánh cửa bật khỏi khung. GDM duyệt 2026-12-24 |
 | `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. GDM duyệt 2026-12-24 |
 | `ba-hazard.png` | ART-46. GDM duyệt 2026-12-24. Phiên `art-scrapmaw` đọc `kit/cap.png` và kiểu tia điện ở tờ này: giữ nguyên tên và hình file đó |
-| `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-46. GDM duyệt 2026-12-24. Sau duyệt chỉ thay hình thật của Oxygen Cache ở ba tờ sau |
+| `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-51, dựng theo dáng map phương án A. GDM duyệt 2026-12-24. Bản 240 x 96 u GDM đã duyệt 2026-12-24 nằm trong Git |
 | `oxygen-cache.png` | ENV-27, hai trạng thái. Chưa duyệt |
 
 ## Cụm rời trong `kit/` (PNG nền trong, điểm neo và px mỗi u ở `kit/kit.json`)
@@ -24,12 +24,12 @@
 | `cinder-v4-cua` | cửa (100, 56) | V4 14 x 9 u cao 1,6 u, cửa rộng 4 u, cánh kẹt nằm ngoài lối đi ở x 103,3 |
 | `cinder-v5`, `cinder-v6` | (91,5, 64,2), (108,5, 64,2) | 6 x 3 u, xoay 25 và -25 độ, cao 1,6 u |
 | `cinder-den-sang`, `-tat`, `-hieu` | 3 sáng, 3 tắt, thanh hiệu ở (100, 68) | 0,77 x 0,5 u, thanh hiệu 3 u theo `LM-CINDER` |
-| `corridor-phao` | x -6 và 0, y từ 2 đến 94, cách nhau 4 u. Bỏ (0, 34) và (0, 38). Tổng 46 | rộng 0,55 u, đỉnh cao hơn tầm bay 0,3 u |
+| `corridor-phao` | x -6 và 0, y từ 2 đến 70, cách nhau 4 u. Bỏ (0, 34) và (0, 38). Tổng 34 | rộng 0,55 u, đỉnh cao hơn tầm bay 0,3 u |
 | `ran-a`, `ran-b` | (240, y), xen kẽ mỗi 12 u, chu kỳ 24 u | 8 x 12 u, cao tới 5,2 u |
 | `vo-tren-a`, `-b`, `vo-ben-a`, `-b` | không còn dùng từ bản nét Cinder | mặt trên 4 x 4 u, mặt bên, ảnh phẳng chưa xiên |
 | `mep-vo-a`, `-b`, `than-be` | hình mẫu, không đặt lên map | thân cao có hai đầu gãy, thân thấp có gân ngang, thân rộng có bệ tám cạnh. Dựng bằng `xac.py`, không tốn lượt sinh |
 | `da-a`, `-b`, `-c` | theo bảng README | vẽ ở r 1,6 u, thu phóng theo r |
-| `oxygen-cache-con`, `-da-dung` | (103, 18) khu Giữa, (204, 58,5) khu Xa | tròn r 0,4, cao 1 u |
+| `oxygen-cache-con`, `-da-dung` | theo `oxygen_cache` trong JSON, đổi mỗi chuyến | tròn r 0,4, cao 1 u |
 | `cap` | hai đầu H02 | đế 0,8 u, lõi cao 0,62 u nằm đúng tầm bay |
 | `ong`, `ong-y` | miệng ống H03, thổi +x và +y | dài 1,4 u |
 | `manh-troi` | tâm H01 | r 1 u, cắt từ `../cinder-trong/gen/c2-manh-troi-a-1.png` (chỉ đọc) |
@@ -38,19 +38,19 @@
 
 ## Số GDM chốt 2026-12-24
 
-- Phao Corridor: dải dài 96 u, mỗi hàng 24 phao, bỏ hai phao sát trụ cửa khí, tổng 46. Mọi tờ lấy chung hàm `phao()` trong `ghep.py`, sai số là script dừng.
+- Phao Corridor: dải dài 72 u, mỗi hàng 18 phao, bỏ hai phao sát trụ cửa khí, tổng 34. Mọi tờ lấy chung hàm `phao()` trong `ghep.py`, sai số là script dừng.
 - Màu đèn cho mọi tờ: đèn trạm Ember trắng sáng đều, đèn xác hổ phách, thưa, có cái tắt. Ánh sáng trong cửa Cinder đã đổi sang hổ phách nhạt.
-- Rạn vụn có hình riêng, dài 96 u.
+- Rạn vụn có hình riêng, dài 192 u, ghép 16 cụm.
 
 ## Rạn vụn, số để chuyển GDM
 
-Hai file, mỗi file đặt 4 lần. Cụm a ở y 0, 24, 48, 72. Cụm b ở y 12, 36, 60, 84. Mốc đặt là góc tây nam của cụm, x 240.
+Hai file, mỗi file đặt 8 lần. Cụm a ở y -48, -24 rồi cứ 24 u tới 120. Cụm b ở y -36, -12 rồi cứ 24 u tới 132. Mốc đặt là góc tây nam của cụm, x 240.
 
 | Hình | Chân (u) | Khung ảnh (u) | PNG hiện có, 64 px mỗi u | Cỡ cần ở 108 px mỗi u |
 |---|---|---|---|---|
 | `kit/ran-a.png` | 8 x 12 | 13,1 x 11,5 | 836 x 735 | 1411 x 1240 |
 | `kit/ran-b.png` | 8 x 12 | 12,8 x 12,2 | 820 x 778 | 1384 x 1313 |
-| Cả tường ghép 8 cụm | 8 x 96 | 72,2 x 54,2 | 4621 x 3466 | 7799 x 5849 |
+| Nửa tường, ghép 8 cụm | 8 x 96 | 72,2 x 54,2 | 4621 x 3466 | 7799 x 5849 |
 
 Khung ảnh là bề ngang và bề cao trên màn, gồm cả phần tấm vỏ ngả ra. Cao nhất 5,2 u tính theo chiều cao thật.
 
@@ -77,10 +77,47 @@ Cỡ điểm khai thác GDM chốt, theo cạnh dài (Art Lead báo 2026-12-24):
 
 ## ART-46, cách dựng khu
 
-- `bai.py` đọc bảng tọa độ trong `../khung-map/README.md` bằng code, không gõ lại số. Ba khu 20 px mỗi u, tổng thể 10 px mỗi u, cùng gốc với khung 01 đến 04. Mỗi lần chạy tự so điểm chân với cột px, quá 1 px là dừng.
-- Chỉ vẽ hazard ở hàng "Hazard". Hàng "Hazard, chỗ có thể có" bỏ qua. Bảng khu Gần không có hàng Beacon và Oxygen Cache nên tờ đó không có.
-- Mảnh vỡ dày ở rìa bắc và nam nằm ngoài vùng chơi, đặt ngẫu nhiên theo số cố định, không có tọa độ trong GDD.
-- Khu bên cạnh vẽ mờ dần trong 8 u qua ranh. Cả map dựng một lần, nên thân tàu ở mọi tờ và ô cỡ thật là cùng một hình.
+- `bai.py` lấy tọa độ từ `map-dang-a.json` và tên từ `map-dang-a-ten.json` qua `dang.py`. Bảng trong `../khung-map/README.md` do `khung_ngoai.py` ghi từ cùng file, mỗi lần chạy tự so điểm chân với cột px, quá 1 px là dừng.
+- Hazard vẽ đủ theo `hazard` trong JSON.
+- Bờ và khoảng đặc: xem mục ART-51.
+- Khu bên cạnh chìm dần trong 10 u. Sống Tàu và khoảng đặc quanh nó thuộc trọn khu Giữa. Thân tàu dựng một lần nên mọi tờ và ô cỡ thật cùng một hình.
+
+## ART-51, dáng map phương án A
+
+| File | Việc |
+|---|---|
+| `dang.py` | Đọc JSON, chia khu, px mỗi u và tâm bốn khung. Chạy riêng để kiểm dữ liệu |
+| `vien.py` | Khoảng cách tới viền gấp khúc bất kỳ, có góc lõm và khoảng đặc |
+| `bo.py` | Bờ, khoảng đặc, nền màu theo khu |
+| `bai.py gan giua xa tong` | Bốn tờ map |
+| `chu_map.py` | Lớp chữ, vẽ sau cùng: tự tìm chỗ trống, tự kiểm khung chữ |
+| `do.py` | Cổng đo, khoảng 2 phút |
+
+Map đổi thì chạy `../khung-map/khung_ngoai.py`, rồi `bai.py`, rồi `do.py`.
+
+| Phép đo | Khu Gần | Khu Giữa | Khu Xa | Tổng thể |
+|---|---|---|---|---|
+| px mỗi u | 11 | 8 | 7,8 | 5,2 |
+| Hàng trong bảng, điểm chân lệch nhiều nhất | 58, 0,5 px | 124, 0,5 px | 349, 0,5 px | 31, 0,5 px |
+| Điểm thân tàu lọt ngoài chân | 0 / 2.520 | 0 / 6.210 | 0 / 4.122 | |
+| Hụt sâu nhất (tối đa 0,4 u) | 0,382 u | 0,382 u | 0,396 u | |
+| Hạt nóc (Cinder 1,56%) | 1,56% | 1,56% | 1,59% | |
+| Hạt vách phải (4,15 tới 5,38%) | 5,20% | 4,94% | 5,08% | |
+| Hạt vách trái (3,82 tới 5,06%) | 4,24% | 4,05% | 4,08% | |
+| Nét (5,4 tới 5,95 px) | 5,80 px | 5,90 px | 5,80 px | |
+
+Bờ có 668 mảnh, 0 mảnh lấn vào vùng chơi, mảnh gần nhất cách viền 0,15 u. Viền ngoài có bờ che 44,3% chiều dài, tính chỗ cách mảnh bờ hoặc xác lớn dưới 2 u (GDM cần 40 tới 50%). Tính dưới 3 u thì là 52,2%.
+
+- **Bờ đặc:** chỉ ở chỗ JSON có `bo_dac` và `bo_lon`, dày thêm ở hai bên miệng ngách và hẻm. `bo_dac` không vẽ từng món mà gộp thành mảnh lớn rời nhau: khu Gần và Giữa là tấm vỏ, khu Xa là đá.
+- **Viền mở:** chỗ còn lại nhìn thẳng ra trời sao. Nửa số viên `vien_mo` được vẽ, mờ và nhỏ.
+- **Khoảng đặc (`vien.lo`):** ba lớp xác vỏ chồng nhau trên nền tối, không để lòng rỗng.
+- **Sống Tàu:** đường ghép ngang trục dài cách khoảng 17 u, hai đầu gãy, bốn lỗ thủng nhỏ, ba cửa sập. Lòng ngách 4 cắt mái.
+- **Dấu miệng ngách** đặt trên bờ hai bên lối, không chắn lối. Phao ngách 1 dùng hổ phách vì vàng dành cho báo đòn.
+- **Tờ map:** Beacon và Oxygen Cache vẽ to gấp đôi, có ghi trên tờ nào có chúng. Ô cỡ thật vẽ đúng cỡ. Tờ tổng thể bỏ vật khai thác và đá dưới 1,25 u.
+- **Chữ:** đọc thẳng `map-dang-a-ten.json`, không gõ tay. Trên tranh chỉ tám vùng và The Keel có mô tả, còn lại ghi tên hoặc dấu, mô tả nằm trong bảng. Mô tả 22 px ở 4K (11 px ở 1920x1080), màu `#E6E4F2`, hai dòng gần bằng nhau, câu dưới sáu chữ để một dòng (Lead 2026-12-24). `chu_map.py` dừng nếu có khung chữ tràn mép, đè chữ khác, đè ô cỡ thật, dấu số, cụm mốc hay miệng ngách. File tên đổi thì chỉ cần chạy lại `bai.py`.
+- **Chưa vẽ:** mốc nhìn ở `map.md` mục 2.11. Ống xì ngoài hướng +x và +y dùng tạm hình xoay.
+
+Số đo ở mục dưới là của map 240 x 96 u, giữ làm mốc.
 
 ## Bộ thân tàu (`xac.py`)
 

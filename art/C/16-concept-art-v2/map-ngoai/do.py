@@ -3,10 +3,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 from numpy.lib.stride_tricks import sliding_window_view
 from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filter, map_coordinates
-import bai, vien, xac
-from ghep import diu, D, X2, GAN, GIUA
+import bai, bo, dang, xac
+from ghep import diu, D
+from vien import bien
 S, SANG = 50, (.299, .587, .114)
-KHU = {"khu Gần": (0, GAN), "khu Giữa": (GAN, GIUA), "khu Xa": (GIUA, X2)}
 NOC = float(xac.NEN @ SANG); vach = lambda phai: float(xac.NEN * (xac.VACH[0] * (1 - phai) + xac.VACH[1] * phai) @ SANG)      # độ sáng từng mặt, để cửa sổ đo không rơi sang mặt khác
 chan = lambda v: xac.xoay([(a * v["w"] / 2, b * v["d"] / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], v["x"], v["y"], v["do"])
 
@@ -33,9 +33,15 @@ def hut(ts, than):
                 a, b = np.array(a), np.array(b); a[:P * S] = a[-P * S:] = 0; a[:, :P * S] = a[:, -P * S:] = 0
                 if a.any(): xa = max(xa, float(distance_transform_edt(~b)[a].max()) / S); phu += (a & b).sum(); tong += a.sum()
     return xa, 100 * phu / tong
-def ho_ria(v, da_, khoi):
-    """Khoảng hở nhỏ nhất từ từng mảnh rìa tới vùng chơi, đo dọc cả chu vi mảnh tới mọi cạnh viền. Trả (x, hở)."""
-    return [(k["x"], float(v.cach(*vien.bien(chan(k)).T).min())) for k in khoi] + [(x, float(v.cach([x], [y])[0] - r)) for x, y, r, _ in da_]
+def bo_lan():
+    """Mọi mảnh bờ phải nằm ngoài viền, đo cả chu vi. Trả (số mảnh, số mảnh lấn, khoảng hở nhỏ nhất u)."""
+    ho = [float(dang.VIEN.cach(*bo.chu_vi(v).T).min()) for q in bo.manh()[:2] for v in q]; return len(ho), sum(h < 0 for h in ho), min(ho)
+def vien_co_bo(le=2):
+    """Phần trăm chiều dài viền ngoài có bờ che: cách mảnh bờ hoặc xác lớn dưới le u. Rạn vụn và Recovery Corridor không tính."""
+    p = bien(dang.VIEN.vong[0], .5); d = np.full(len(p), 1e9)
+    for v in bo.manh()[0] + bo.manh()[1] + [v for v in dang.VAT if v["nhom"] == "bo_lon"]:
+        X, Y = p[:, 0] - v["x"], p[:, 1] - v["y"]; a = np.radians(v.get("do", 0)); d = np.minimum(d, np.hypot(X, Y) - v["r"] if "r" in v else np.hypot(np.maximum(np.abs(X * np.cos(a) + Y * np.sin(a)) - v["w"] / 2, 0), np.maximum(np.abs(-X * np.sin(a) + Y * np.cos(a)) - v["d"] / 2, 0)))
+    return 100 * float((d < le).mean())
 def mat_thay(v):
     """Góc gần camera nhất và hai vách kề: [(hướng đi từ góc, dài, phần ngả phải của pháp tuyến)], vách phải trước. Vách nhìn quá nghiêng hoặc quay lưng thì None."""
     p = np.array(chan(v)); i = int(np.argmin(np.round(p.sum(1), 6))); C = p[i]; ra = []
@@ -46,7 +52,7 @@ def do_net(ds, hinh):
     """Hạt giấy và nét ở cỡ thật, nhìn góc gần camera của từng khối. Trả số đo từng mặt."""
     q = {"nóc": [], "vách phải": [], "vách trái": [], "nét": []}
     for v in ds:
-        C, *hai = mat_thay(v); (e1, L1, _), (e2, L2, _) = hai; m = bai.Khu(108, C + e1 + e2, (700, 500), (1400, 1000)); im, _ = xac.ve(m, hinh); A = np.asarray(im).astype(float); L = A[..., :3] @ SANG; L[A[..., 3] < 250] = 0; sang = 1.1 if "noi" in v else 1
+        C, *hai = mat_thay(v); (e1, L1, _), (e2, L2, _) = hai; m = bai.Khu(108, C + e1 + e2, (700, 500), (1400, 1000)); im, _ = xac.ve(m, hinh); A = np.asarray(im).astype(float); L = A[..., :3] @ SANG; L[A[..., 3] < 250] = 0; sang = v.get("noi", 1)
         P = lambda a, b, h: m.p(*(C + e1 * a + e2 * b), h); den = binary_dilation(L < 40, iterations=4); a7, a5 = min(7, L1), min(5, L2)      # den: mực và nền, loại khỏi cửa sổ
         mat = {"nóc": ([P(.8, .8, v["h"]), P(min(6, a7), .8, v["h"]), P(min(6, a7), min(3, a5), v["h"]), P(.8, min(3, a5), v["h"])], NOC)}
         for ten, o, (_, _, phai), f in (("vách phải", a7, hai[0], lambda a, h: P(a, 0, h)), ("vách trái", a5, hai[1], lambda a, h: P(0, a, h))):
@@ -57,12 +63,12 @@ def do_net(ds, hinh):
             i = Image.new("1", m.co); ImageDraw.Draw(i).polygon(da, fill=1); ma = np.asarray(i) & ~den & (np.abs(gaussian_filter(L, 12) / (s0 * sang) - 1) < .15); w, c = hat(L, ma) if sliding_window_view(ma, (30, 46))[::6, ::6].all((2, 3)).any() else (0, 0)
             if c > 5: q[k].append(w)
     return q
-def cong(ten, than, th, hinh, ts, r, moc, ds):
-    """Một dòng kết quả và danh sách chỗ trượt. r: khoảng hở của mảnh rìa."""
+def cong(ten, than, th, hinh, ts, moc, ds):
+    """Một dòng kết quả và danh sách chỗ trượt."""
     a, lo = lot(ts, than); h, phu = hut(hinh, th); do = {k: float(np.median(w)) if w else None for k, w in do_net(ds, hinh).items()}
-    print(f"{ten}: lọt ngoài {lo}/{a} điểm, hụt {h:.3f} u, phủ {phu:.1f}%, rìa {len(r)} mảnh, lấn {sum(k < 0 for k in r)}, gần nhất {min(r):.2f} u, " + ", ".join(f"{k} {w:.2f}" if w else f"{k} không đo được" for k, w in do.items()))
+    print(f"{ten}: lọt ngoài {lo}/{a} điểm, hụt {h:.3f} u, phủ {phu:.1f}%, " + ", ".join(f"{k} {w:.2f}" if w else f"{k} không đo được" for k, w in do.items()))
     bo = {"vách phải", "vách trái"} if do["vách phải"] or do["vách trái"] else set()      # thân xoay có thể chỉ hở một vách đủ rộng để đo
-    return [f"{ten} {k}" for k, w in do.items() if (w is None and k not in bo) or w and not .85 * min(moc[k].values()) <= w <= 1.15 * max(moc[k].values())] + ([f"{ten} hình học"] if lo or h > .4 or min(r) < 0 else [])
+    return [f"{ten} {k}" for k, w in do.items() if (w is None and k not in bo) or w and not .85 * min(moc[k].values()) <= w <= 1.15 * max(moc[k].values())] + ([f"{ten} hình học"] if lo or h > .4 else [])
 def hat(L, mat, h=30, w=46):
     """Độ lệch chuẩn chia trung bình của độ sáng, trung vị các cửa sổ nằm trọn trong mặt nạ."""
     s, c = sliding_window_view(L, (h, w))[::6, ::6], sliding_window_view(mat, (h, w))[::6, ::6].all((2, 3)); r = s[c]; return 100 * float(np.median(r.std((1, 2)) / r.mean((1, 2)))), int(c.sum())
@@ -89,9 +95,8 @@ def cinder():
     return ra
 
 if __name__ == "__main__":
-    g = bai.the_gioi(); than = bai.gon_cum(g["than"], g["ds"]); moc = cinder(); print("vỏ Cinder ở 108 px mỗi u:", moc); xau = []
-    ria = ho_ria(g["vien"], g["da"], g["khoi_ria"]); hinh = xac.dung(than)
-    for ten, (x0, x1) in KHU.items():
-        th = [v for v in than if x0 <= v["x"] < x1]; tam = lambda t: (min(p[0] for p in t["p"]) + max(p[0] for p in t["p"])) / 2; ts = [t for t in hinh if x0 <= tam(t) < x1]
-        xau += cong(ten, than, th, hinh, ts, [k for x, k in ria if x0 <= x < x1], moc, sorted((v for v in th if v["h"] > 2), key=lambda v: -v["w"] * v["d"])[:8])      # tám khối lớn nhất
+    g = bai.the_gioi(); than = g["than"]; hinh = g["hinh"]; moc = cinder(); print("vỏ Cinder ở 108 px mỗi u:", moc); n, lan, ho = bo_lan(); print(f"bờ: {n} mảnh, {lan} mảnh lấn vào vùng chơi, gần nhất cách viền {ho:.2f} u"); che = vien_co_bo(); print(f"viền ngoài có bờ che: {che:.1f}% (cần 40 tới 50%)"); xau = ["bờ lấn vùng chơi"] * (lan > 0) + ["tỉ lệ bờ"] * (not 40 <= che <= 50)
+    for i, ten in enumerate(("khu Gần", "khu Giữa", "khu Xa")):
+        th = [v for v in than if v["khu"] == i]; ts = [t for t in hinh if t["loai"] != "moc" and dang.khu_cua(*np.mean(t["p"], 0)) == i]
+        xau += cong(ten, than, th, hinh, ts, moc, sorted((v for v in th if v["h"] > 2 and v["nhom"] not in ("bo_lon", "song_tau")), key=lambda v: -v["w"] * v["d"])[:8])      # tám thân lớn nhất trong vùng chơi
     print("TRƯỢT:" if xau else "ĐẠT", *xau); raise SystemExit(bool(xau))

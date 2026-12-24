@@ -8,13 +8,12 @@ D = Path(__file__).resolve().parent; V2 = D.parent
 sys.path[:0] = [str(D), str(V2 / "driftlife/trang-thai")]
 from dung import tach, cat
 import vo_ember_v2 as VO
+from dang import PHAO_Y, RAN_X
 from khung import vat, hop, xoay, iso, V4_DE, RAN_DE
 KIT = json.loads((D / "kit/kit.json").read_text("utf8"))
 MUC, GIAY, MO, CAM, HONG = "#1E2345", "#E8E6E1", "#5C6078", (242, 107, 29), (214, 48, 155)
 TROI, SUONG = (13, 20, 48), (46, 42, 94)
 R = sqrt(.5)
-# Cỡ map ngoài (u), chỗ duy nhất giữ số này: vùng chơi x 0 tới X1, y Y0 tới Y1. Khu Gần tới GAN, khu Giữa tới GIUA. Rạn vụn từ X1 tới X2
-X1, Y0, Y1, GAN, GIUA, X2 = 480, -48, 144, 80, 280, 488
 F = lambda n, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if b else "segoeui.ttf"), n)
 
 class May:
@@ -73,12 +72,12 @@ def quang(m, X, Y, r, mau, dam):
     a = Image.new("L", (x1 - x, y1 - y)); ImageDraw.Draw(a).ellipse((X - x - r, Y - y - r * .75, X - x + r, Y - y + r * .75), fill=dam)
     q = Image.new("RGBA", a.size, mau + (0,)); q.putalpha(a.filter(ImageFilter.GaussianBlur(r * .45))); m.to.alpha_composite(q, (x, y))
 
-def phao(y0=Y0, y1=Y1, cua=True):
-    """Chỗ đặt phao, GDM chốt 2026-12-24: cách nhau 4 u, chạy hết rìa tây, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38)."""
+def phao(y0=PHAO_Y[0], y1=PHAO_Y[1], cua=True):
+    """Chỗ đặt phao, GDM chốt 2026-12-24: cách nhau 4 u, chạy hết đoạn y của Recovery Corridor, bỏ hai phao sát trụ cửa khí ở (0, 34) và (0, 38)."""
     return [(x, y) for y in range(y1 - 2, y0, -4) for x in (0, -6) if not (cua and x == 0 and y in (34, 38))]
-assert len(phao()) == (Y1 - Y0) // 4 * 2 - 2
+assert len(phao()) == (PHAO_Y[1] - PHAO_Y[0]) // 4 * 2 - 2
 
-def corridor(m, y0=Y0, y1=Y1, dai=30, cua=True):
+def corridor(m, y0=PHAO_Y[0], y1=PHAO_Y[1], dai=30, cua=True):
     """Recovery Corridor: hai hàng phao đèn trắng cách đều 4 u ở x = -6 và x = 0, đoạn 24 u nối đuôi được. Phao thấp hơn tầm bay 0,5 u nên không che người."""
     l = Image.new("RGBA", m.co); ImageDraw.Draw(l).polygon([m.p(*q) for q in ((-6, y0), (0, y0), (0, y1), (-6, y1))], fill=(170, 190, 235, dai)); m.to.alpha_composite(l)
     for x, y in phao(y0, y1, cua):
@@ -267,7 +266,7 @@ def recovery():
     s = np.abs(np.asarray(a.to).astype(int) - np.asarray(b.to)).max(); print("corridor dời 24 u: lệch lớn nhất", s, "mức màu"); assert s <= 2
 
 # ---------------------------------------------------------------- Rạn vụn
-def ran_vun(m, y0, y1, bo=(), giua=None, x=X1):
+def ran_vun(m, y0, y1, bo=(), giua=None, x=RAN_X[0]):
     """Tường gồm hai cụm 12 u thay nhau, chu kỳ 24 u. bo: khoảng y để trống làm khe chương 2, cụm hai bên lùi ra."""
     mieng = [(y, "ran-a" if y % 24 == 0 else "ran-b") for y in range(y0, y1, 12)]
     for y, k in sorted(mieng, reverse=True):

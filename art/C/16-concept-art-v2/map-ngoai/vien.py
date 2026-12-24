@@ -23,16 +23,6 @@ class Vien:
             for i, v in enumerate(s.vong): d.polygon([((a - s.x0 + le) / s.O, (b - s.y0 + le) / s.O) for a, b in v], fill=int(i == 0))
             m = np.asarray(im); s.luoi = ((distance_transform_edt(~m) - distance_transform_edt(m)) * s.O).astype(np.float32)
         return map_coordinates(s.luoi, [(np.asarray(y) - s.y0 + le) / s.O, (np.asarray(x) - s.x0 + le) / s.O], order=1, mode="nearest")
-    def di_doc(s):
-        """Từng cạnh của mọi vòng: điểm đầu, hướng đi, hướng ra ngoài vùng chơi, dài. Lần lượt theo vòng."""
-        for v in s.vong:
-            r = []
-            for a, b in zip(v, v[1:] + v[:1]):
-                L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
-                if L < 1e-9: continue
-                u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); n = (-u[1], u[0]); e = min(.01, L / 4); g = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-                r.append((a, u, n if s.cach([g[0] + n[0] * e], [g[1] + n[1] * e])[0] > 0 else (-n[0], -n[1]), L))
-            yield r
 
 def bien(p, buoc=.2):
     """Các điểm dày dọc theo chu vi một đa giác."""
@@ -41,6 +31,4 @@ def bien(p, buoc=.2):
 if __name__ == "__main__":
     v = Vien([(0, 0), (10, 0), (10, 10), (6, 10), (6, 4), (4, 4), (4, 10), (0, 10)], [[(1, 1), (3, 1), (3, 3), (1, 3)]])      # chữ U có góc lõm, thêm một lỗ
     assert np.allclose(v.cach([5, 5, 5, 2, 9, -3], [2, 5, 9, 2, 9, -4]), [-2, 1, 1, 1, -1, 5]); r = np.random.default_rng(1).uniform(-4, 14, (4000, 2)); assert np.abs(v.cach(*r.T) - v.cach_nhanh(*r.T)).max() < .3
-    for vong in v.di_doc():
-        for a, u, n, L in vong: assert v.cach([a[0] + u[0] * L / 2 + n[0] * .1], [a[1] + u[1] * L / 2 + n[1] * .1])[0] > 0
     print("ổn")
