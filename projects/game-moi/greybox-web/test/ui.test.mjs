@@ -177,3 +177,28 @@ test('chế độ thử: mặc định tắt, ?dev=1 thì bật, đổi bằng p
   assert.equal(napDev('?dev=0', luu), false);
   assert.equal(laDev(), false);
 });
+
+test('GD-115: độ sáng và khung hình lưu được, giá trị lạ về mặc định, cỡ 90% không kéo chữ dưới 20 px', async () => {
+  const cd = await import('../src/data/cai-dat.mjs');
+  const { cssCoGiaoDien, heSoSang } = await import('../src/ui/man/cai-dat.mjs');
+  const o = new Map();
+  const storage = { getItem: (k) => o.get(k) ?? null, setItem: (k, v) => o.set(k, v) };
+  cd.napCaiDat(storage);
+  assert.deepEqual([cd.doSang(), cd.hienFps()], [60, false]);
+  cd.datCaiDat({ doSang: 90, hienFps: true, coGiaoDien: 0.9 });
+  cd.napCaiDat(storage);
+  assert.deepEqual([cd.doSang(), cd.hienFps(), cd.coGiaoDien()], [90, true, 0.9]);
+  o.set(cd.KHOA_CAI_DAT, '{"doSang":10,"hienFps":"co","coGiaoDien":1.25}'); // bản cũ hay giá trị lạ
+  cd.napCaiDat(storage);
+  assert.deepEqual([cd.doSang(), cd.hienFps(), cd.coGiaoDien()], [60, false, 1.25]);
+  cd.napCaiDat(null);
+  const css = cssCoGiaoDien(0.9);
+  assert.match(css, /--ui-co-phu:20px/);
+  assert.match(css, /--ui-co-ten:38px/);
+  assert.deepEqual([heSoSang(60), heSoSang(100)], [1, 1.3]);
+});
+
+test('GD-115: chữ trên thẻ Chơi tiếp', async () => {
+  const { tomTat } = await import('../src/ui/man/mo-dau.mjs');
+  assert.deepEqual(tomTat('Lần lưu: Ngày 3, Tối', 'Chuyến đang dở. ... đã dùng pha Tối'), { luu: 'Ngày 3, buổi Tối. Chương 1', canh: 'Chuyến dở sẽ mất đồ và mất pha Tối' });
+});

@@ -2,19 +2,26 @@
 import { el, nut, xacNhan } from '../bo.mjs';
 import { laFocus } from './chung.mjs';
 
+import { moCaiDat } from './cai-dat.mjs';
+
 export const id = 'tam-dung';
+let vuaCaiDat = false; // đóng Cài đặt thì focus về đúng mục đó
 
 export function dung(mo, lam = {}) {
   if (mo.hoi) {
     return xacNhan({ ten: mo.hoi.ten, heQua: mo.hoi.heQua, dongY: { chu: mo.hoi.dongY, lam: lam.boVeMoDau }, quayLai: { lam: lam.thoiBo } });
   }
+  const tiep = nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lui: true, lam: lam.tiepTuc });
+  const caiDat = nut({ chu: 'Cài đặt', lam: () => { vuaCaiDat = true; moCaiDat(false); lam.caiDat?.(); } });
+  laFocus(vuaCaiDat ? caiDat : tiep);
+  vuaCaiDat = false;
   return el('div', 'ui-tam-dung', el('section', 'ui-panel', [
     el('h2', null, 'Tạm dừng'),
     el('div', 'ui-phu', mo.nhiemVu),
     el('div', 'cot', [
-      laFocus(nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lui: true, lam: lam.tiepTuc })),
+      tiep,
       nut({ chu: 'Sổ tay', lam: lam.soTay }),
-      nut({ chu: 'Cài đặt', lam: lam.caiDat }),
+      caiDat,
       nut({ chu: 'Về màn mở đầu', lam: lam.veMoDau }),
     ]),
   ]));

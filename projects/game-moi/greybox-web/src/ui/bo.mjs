@@ -127,14 +127,61 @@ export function oDeo({ so, ten, coDinh, chon, lam }) {
   return b;
 }
 
-/** Dòng cài đặt: tên bên trái, giá trị bên phải giữa hai mũi tên. ds: [[giá trị, chữ]]. Phím trái phải do lop.mjs gọi doiSo, bấm thì sang giá trị kế tiếp. */
-export function doiGiaTri({ nhan, ds, i, doi, khoa }) {
-  const b = nutBam('ui-doi', [el('span', null, nhan), el('span', 'gia', [el('i', 'trai'), el('b', null, ds[i]?.[1]), el('i', 'phai')])], khoa);
-  b.setAttribute('aria-label', `${nhan}: ${ds[i]?.[1]}`);
-  b.doiSo = (buoc) => doi?.(ds[(i + buoc + ds.length) % ds.length][0]);
-  b.addEventListener('click', (e) => b.doiSo(e.target.closest?.('.trai') ? -1 : 1));
+/** Dòng cài đặt bật tắt: tên trái, chữ Bật/Tắt và công tắc phải. ← → đặt Tắt/Bật qua doiSo, bấm hay Enter thì lật. */
+export function congTac({ ten, bat, dat, khoa }) {
+  const b = nutBam('ui-muc-cd', [el('span', null, ten), el('span', 'gia', [el('b', null, bat ? 'Bật' : 'Tắt'), el('i', 'cong-tac')])], khoa);
+  b.setAttribute('role', 'switch');
+  b.setAttribute('aria-checked', String(!!bat));
+  b.doiSo = (buoc) => { if ((buoc > 0) !== !!bat) dat(buoc > 0); };
+  bam(b, () => dat(!bat));
   return b;
 }
+
+/** Dòng cài đặt chọn một trong vài giá trị. ds: [[giá trị, chữ]]. ← → sang ô bên, không vòng. Enter sang ô kế, vòng. */
+export function dayO({ ten, ds, gia, dat, khoa }) {
+  const i = ds.findIndex(([v]) => v === gia);
+  const b = nutBam('ui-muc-cd', [el('span', null, ten), el('span', 'day-o', ds.map(([, chu], k) => {
+    const o = el('b', k === i ? 'chon' : null, chu);
+    o.dataset.i = k;
+    return o;
+  }))], khoa);
+  b.setAttribute('aria-label', `${ten}: ${ds[i]?.[1]}`);
+  b.doiSo = (buoc) => { const k = Math.max(0, Math.min(ds.length - 1, i + buoc)); if (k !== i) dat(ds[k][0]); };
+  b.addEventListener('click', (e) => {
+    const o = e.target.closest?.('[data-i]');
+    const k = o ? Number(o.dataset.i) : (i + 1) % ds.length;
+    if (k !== i) dat(ds[k][0]);
+  });
+  return b;
+}
+
+/** Dòng cài đặt thanh kéo kèm số. dat chạy ngay khi kéo, không dựng lại dòng. */
+export function thanhKeo({ ten, gia, min, max, buoc, chu, dat, khoa }) {
+  const keo = el('input');
+  Object.assign(keo, { type: 'range', min, max, step: buoc, value: gia });
+  keo.dataset.khoa = khoa;
+  keo.setAttribute('aria-label', ten);
+  const so = el('b', null, chu(gia));
+  const doi = () => { so.textContent = chu(Number(keo.value)); dat(Number(keo.value)); };
+  keo.addEventListener('input', doi);
+  keo.doiSo = (n) => { keo.value = Number(keo.value) + n * buoc; doi(); };
+  return el('div', 'ui-muc-cd', [el('span', null, ten), el('span', 'gia', [keo, so])]);
+}
+
+/** Một gợi ý phím ở thanh đáy K4. Có lam thì bấm chuột được, phim là một chữ cái thì gõ phím cũng bấm. */
+export function phimDay({ phim: p, chu, lam, lui }) {
+  const con = [p.split(' ').map((k) => phim(k)), chu && el('span', null, chu)];
+  if (!lam) return el('span', 'ui-phim-day', con);
+  const b = nutBam('ui-phim-day', con, `day:${p}`);
+  b.dataset.ngoai = '1';
+  if (lui) b.dataset.lui = '1';
+  if (/^[A-Z]$/.test(p)) b.dataset.phim = p;
+  bam(b, lam);
+  return b;
+}
+
+/** Thanh đáy của khung K4: phím thao tác bên trái, Esc hoặc phiên bản bên phải. */
+export const thanhDay = (trai, phai) => el('footer', 'ui-thanh-day', [el('div', null, trai), phai]);
 
 /** Một số lớn kèm nhãn nhỏ, cho màn kết quả. */
 export const soLon = (so, nhan) => el('div', 'ui-so-lon', [el('b', null, so), el('span', null, nhan)]);

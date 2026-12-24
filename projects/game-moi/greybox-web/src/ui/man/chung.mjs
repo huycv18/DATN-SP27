@@ -1,5 +1,6 @@
 // Phần ghép chung của các màn do Dev 4 giữ. Chỉ dùng phần tử của bộ khung, không đặt màu.
-import { el, nut } from '../bo.mjs';
+import { el, nut, phim } from '../bo.mjs';
+import { MO_DAU } from '../../data/chi-dan.mjs';
 
 export const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 
@@ -20,3 +21,12 @@ export function cot(con, rong) {
 }
 
 export const nutDong = (lam, chu = 'Đóng') => nut({ chu, phim: 'Esc', lui: true, lam });
+
+/** Bảng phím dùng chung cho Cách chơi (UI-55) và Cài đặt nhóm Điều khiển. Chỉ xem. */
+export const bangPhim = () => el('div', 'ui-ds-phim', MO_DAU.phim.map(([p, viec]) => el('div', 'ui-bang-phim', [el('span', null, p.split(', ').map((k) => phim(k))), el('span', null, viec)])));
+
+/** Màn tự vẽ lại (đổi thứ không nằm trong mô hình). Focus về khoa, không có thì về data-focus. */
+export function veLai(cu, moi, khoa) {
+  cu.replaceWith(moi);
+  ((khoa && moi.querySelector(`[data-khoa="${khoa}"]`)) || moi.querySelector('[data-focus]'))?.focus({ preventScroll: true });
+}

@@ -4,7 +4,8 @@ import { el } from './bo.mjs';
 import { KIEU } from './kieu.mjs';
 import { CO } from './mau.mjs';
 
-const NHAN_FOCUS = 'button:not([disabled]), input:not([disabled])';
+// data-ngoai: bấm chuột hay phím tắt được nhưng mũi tên không đi tới (thanh đáy, cột nhóm).
+const NHAN_FOCUS = 'button:not([disabled]):not([data-ngoai]), input:not([disabled])';
 
 const chung = new WeakMap();
 /** Một lớp cho mỗi khung game: mọi màn và HUD dùng chung. */
@@ -89,7 +90,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   function phimXuong(e) {
     if (cu.khoa === null) return;
     const o = e.target;
-    const nhap = o?.tagName === 'INPUT';
+    const nhap = o?.tagName === 'INPUT' && o.type !== 'range'; // thanh kéo vẫn nhận phím tắt
     // Space là Phanh khi bay: không được bấm nhầm nút đang focus.
     // Riêng hộp thoại nhận Space để sang câu (data-space).
     if (e.code === 'Space' && !nhap && lopMan.contains(o)) {
@@ -137,7 +138,9 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
 
   const ke = (ds, buoc) => {
     const i = ds.indexOf(doc.activeElement);
-    ds[i < 0 ? 0 : (i + buoc + ds.length) % ds.length]?.focus();
+    const chan = tren().querySelector('[data-khong-vong]'); // Home: tới đầu hay cuối thì đứng
+    const j = chan ? Math.max(0, Math.min(ds.length - 1, i + buoc)) : (i + buoc + ds.length) % ds.length;
+    ds[i < 0 ? 0 : j]?.focus();
   };
 
   // Tab và Shift Tab nhảy giữa các vùng (đầu, từng panel, chân). Chỉ một vùng thì đi từng nút.

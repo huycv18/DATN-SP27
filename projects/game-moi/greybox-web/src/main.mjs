@@ -7,7 +7,7 @@ import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, hienFps } from './data/cai-dat.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
@@ -94,9 +94,9 @@ async function main() {
   const viewControl = createViewControl(ctx.camera, { storage, baseSize: () => ctx.params?.['Camera.Size'] ?? 5 });
   mountViewPanel(viewControl, ctx.camera, { win: window, canvas, hasImages: () => images.size > 0 && ctx.render.imageMode !== 'khoi' });
 
-  // N: đổi người điều khiển giữa Việt và Niamh, chỉ đổi hình.
+  // N (chế độ thử): đổi người điều khiển giữa Việt và Niamh, chỉ đổi hình. Người chơi chọn ở Thế giới mới.
   window.addEventListener('keydown', (e) => {
-    if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) return;
+    if (e.code !== 'KeyN' || !laDev() || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) return;
     const i = NHAN_VAT.findIndex(([id]) => id === nhanVat());
     datCaiDat({ nhanVat: NHAN_VAT[(i + 1) % NHAN_VAT.length][0] });
   });
@@ -143,6 +143,12 @@ async function main() {
     if (performance.now() <= modeShownUntil) chuDo(g, `F9: ${MODE_NAMES[ctx.render.imageMode]} (${images.size} ảnh đã nạp)`, SCREEN_H - 40);
     const { fps, fpsMin } = ctx.render.stats;
     if (laDev() && fps) chuDo(g, `${Math.round(fps)} khung/giây, thấp nhất ${Math.round(fpsMin)} (120 khung gần nhất). Cỡ khung ${ctx.camera.size.toFixed(1).replace('.', ',')}, đổi bằng - và =`, 40);
+    else if (hienFps() && fps) {
+      g.save();
+      g.translate(SCREEN_W / 2 - 110, 0); // chuDo canh giữa: dời sang góc trên phải
+      chuDo(g, `${Math.round(fps)} khung/giây`, 36);
+      g.restore();
+    }
   });
 
   // Công cụ và HUD của Dev 4 khởi động sau phần vẽ.
