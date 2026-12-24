@@ -143,3 +143,16 @@ Code: `ghep_bon_to_nv.py`. Ra `turnaround-viet-v2.png`, `turnaround-niamh-v2.png
 - `to_dau.py` phóng đầu trên hai ảnh vùng đầu đã sinh (không sinh lại), rồi `ghep_dau_v3.py` ghi lại các file đuôi `-3` (đè bản `-3` đầu nhỏ cùng vòng).
 - Đầu (đỉnh tóc tới cằm) khoảng 0,085 lên 0,092 chiều dài người. Mũ giữ như bản `-2`.
 - Còn lệch: vệt mờ ngang chân cổ ở góc 3/4 và mép tóc hơi gợn khi phóng rất to.
+
+## Dáng bay: bỏ dây cầm tay, thêm luồng khí đẩy, 2026-12-24 (người dùng nói trực tiếp, chưa duyệt)
+- Ra `do-ngoai-hai-nguoi-chot-4.png`, `gen/niamh-ngoai-bay-2.png`, `gen/viet-ngoai-bay2-1.png`. Script `ghep_bay_v1.py`.
+- Bỏ dây và móc của Niamh. Bỏ dây thừng và thùng hàng của Việt (thùng treo trên dây). Tay Việt giờ nắm ống dưỡng khí.
+- Bốn góc không đổi (chưa thêm luồng khí).
+
+## ART-54 vòng 9: Việt nắm quai ba lô, 2026-12-24 (chưa duyệt)
+- Ra `gen/viet-ngoai-v4.png` (không luồng khí, theo đề), `gen/viet-ngoai-v4-khi.png`, `do-ngoai-hai-nguoi-chot-5.png` (theo đề: Niamh a-chot-3), `do-ngoai-hai-nguoi-chot-6.png` (theo lời người dùng nói thẳng: cả hai bỏ dây và có khí). Script `ghep_viet_v4.py`.
+- Đặt tên chot-5 vì `chot-4` đã có từ lượt trước, không ghi đè.
+
+## ART-54 vòng 9b: Việt thả tay, 2026-12-24 (chưa duyệt)
+- Hủy hướng nắm quai ba lô. Ra `gen/viet-ngoai-v5.png`, `do-ngoai-hai-nguoi-chot-7.png` (= chot-4, chỉ thay tay Việt). Script `ghep_viet_v5.py`, 1 lượt sinh.
+- Đặt chot-7 vì chot-5 và chot-6 đã có, không ghi đè.

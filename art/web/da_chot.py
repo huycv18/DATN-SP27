@@ -16,6 +16,11 @@ NHOM = [
         ("", "Việt, biểu cảm", "", N + "bieu-cam-viet-v2.png"),
         ("", "Niamh, biểu cảm", "", N + "bieu-cam-niamh-v2.png"),
     ]),
+    ("ngoai-tram", "Đồ ngoài trạm", [
+        ("rong", "Việt và Niamh, dáng bay", "Chung một mẫu đồng phục, khác màu và ký hiệu. Tay không, khí đẩy xanh lam nhạt sau lưng. Niamh đang chỉnh đồng hồ trên ngực. Đèn ba lô bên phải người, ăng-ten bên trái, một vòi đẩy.", N + "do-ngoai-hai-nguoi-chot-7.png"),
+        ("", "Việt ngoài trạm, bốn góc", "", N + "turnaround-viet-ngoai-v2.png"),
+        ("", "Niamh ngoài trạm, bốn góc", "Tóc búi thấp trong mũ. Vóc người khớp bản trong trạm.", N + "turnaround-niamh-ngoai-v3-3.png"),
+    ]),
     ("npc", "NPC", [
         ("rong", "Ingrid, dáng chính", "Cao 0,95 u, ngoài 50 tuổi, bụng hơi phệ, cờ lê khổng lồ vác vai. Hai túi hộp ở vai.", G + "dang-ingrid-v6.png"),
         ("", "Ingrid, bốn góc", "", G + "turnaround-ingrid-v6.png"),
@@ -46,6 +51,7 @@ CHUA = [
     ("Màu phe The Wardens", "GDD: trắng xương. Đã vẽ: tông tối xanh tím, nhấn lục"),
     ("Áo Maro lúc cải trang", "GDD: xám. Đã vẽ: mận chín"),
     ("Chiều cao Maro lộ mặt", "GDD: 2,00 u. Đã vẽ: 1,80 u"),
+    ("Găng, bốt, đai của Niamh ngoài trạm", "GDD: xanh navy. Đã vẽ: xám than, theo màu đồ trong trạm"),
 ]
 
 
