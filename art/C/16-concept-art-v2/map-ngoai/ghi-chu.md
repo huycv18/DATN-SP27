@@ -1,13 +1,13 @@
 # Map ngoài, Concept Art v2 (ART-44 bốn phần cố định, ART-46 khu và hazard, ART-51 cỡ map mới, 2026-12-24)
 
-**Ảnh AI (GPT qua Codex), concept. Trạng thái duyệt từng tờ ở bảng dưới. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` (dáng map phương án A, `map-dang-a.json` khóa ở commit `e4af3bf`). Riêng `recovery-corridor.png` và `ran-vun.png` còn ghi số của map 240 x 96 u.
+**Ảnh AI (GPT qua Codex), concept. Trạng thái duyệt từng tờ ở bảng dưới. Phải khai báo nếu dùng trong game.** Tọa độ theo `../khung-map/README.md` (dáng map phương án A, `map-dang-a.json` khóa ở commit `e4af3bf`).
 
 | Tờ | Trạng thái |
 |---|---|
 | `ember-mooring.png` | GDM duyệt 2026-12-24, gồm cả bản sửa: phao đèn trắng, vỏ trạm v2 đúng tỉ lệ, cửa khí dời x 0,4, bóng Cinder ở L4 |
-| `recovery-corridor.png` | GDM duyệt 2026-12-24. Sau duyệt chỉ dời tên tờ và vẽ lại ô mặt bằng cho chữ to |
+| `recovery-corridor.png` | GDM duyệt 2026-12-24. Sau duyệt chỉ dời tên tờ và vẽ lại ô mặt bằng: chữ to, số theo dáng map A (dài 72 u, 34 phao). Dải trong tranh vẽ dài hơn dải thật để lấp khung |
 | `loi-vao-cinder.png` | Sửa vòng 2: lòng cửa có chiều sâu, trụ phải gãy, cánh cửa bật khỏi khung. GDM duyệt 2026-12-24 |
-| `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. GDM duyệt 2026-12-24 |
+| `ran-vun.png` | Sửa vòng 2: mỗi cụm 6 tấm có 2 tấm vỡ góc trên, 1 tấm lộ bề dày. GDM duyệt 2026-12-24. Sau duyệt chỉ sửa số trong ô mặt bằng theo dáng map A (x 480 đến 488, dài 192 u) |
 | `ba-hazard.png` | ART-46. GDM duyệt 2026-12-24. Phiên `art-scrapmaw` đọc `kit/cap.png` và kiểu tia điện ở tờ này: giữ nguyên tên và hình file đó |
 | `khu-gan.png`, `khu-giua.png`, `khu-xa.png`, `tong-the-chuong-1.png` | ART-51, dựng theo dáng map phương án A. GDM duyệt 2026-12-24. Bản 240 x 96 u GDM đã duyệt 2026-12-24 nằm trong Git |
 | `oxygen-cache.png` | ENV-27, hai trạng thái. Chưa duyệt |
