@@ -119,5 +119,13 @@
    "mon": 5
   }
  },
- "use": {}
+ "use": {
+  "tram:KH01-da-sua": [
+   "KH01-da-sua|ngoai|004|Vỏ, nóc và bờ xác tàu",
+   "KH01-da-sua|san|003|KH01 nền",
+   "KH01-da-sua|L1|002|Chồng chăn [0,5x0,5 cao 0,4]",
+   "KH01-da-sua|L1|001|Vách nam [0,4x0,4 cao 0,5]",
+   "KH01-da-sua|sang|000|Đèn sàn và vách"
+  ]
+ }
 }

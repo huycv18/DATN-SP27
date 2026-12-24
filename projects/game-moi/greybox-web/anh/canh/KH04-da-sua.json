@@ -202,5 +202,17 @@
    "mon": 9
   }
  },
- "use": {}
+ "use": {
+  "tram:KH04-da-sua": [
+   "KH04-da-sua|ngoai|008|Vỏ, nóc và bờ xác tàu",
+   "KH04-da-sua|san|007|KH04 nền",
+   "KH04-da-sua|L1|006|Tời [1,7x1,5 cao 1,7]",
+   "KH04-da-sua|L1|005|Ròng rọc [0,8x0,8 cao 1,2]",
+   "KH04-da-sua|L1|004|Vách nam [0,4x0,4 cao 0,6]",
+   "KH04-da-sua|sang|003|Đèn ròng rọc",
+   "KH04-da-sua|sang|002|Đèn tời",
+   "KH04-da-sua|sang|001|Đèn sàn và vách",
+   "KH04-da-sua|sang|000|Đèn ngoài vách"
+  ]
+ }
 }

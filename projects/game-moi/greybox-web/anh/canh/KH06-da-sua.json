@@ -288,5 +288,20 @@
    "mon": 12
   }
  },
- "use": {}
+ "use": {
+  "tram:KH06-da-sua": [
+   "KH06-da-sua|ngoai|011|Vỏ, nóc và bờ xác tàu",
+   "KH06-da-sua|san|010|KH06 nền",
+   "KH06-da-sua|L1|009|Trụ cửa ngoài [0,4x0,4 cao 1,4]",
+   "KH06-da-sua|L1|008|Trụ cửa trong [0,4x0,4 cao 1,5]",
+   "KH06-da-sua|L1|007|Quầy bán [3x0,7 cao 1,5]",
+   "KH06-da-sua|L1|006|Tủ máy [1,8x0,8 cao 1,1]",
+   "KH06-da-sua|L1|005|Vách nam và tây [0,4x0,4 cao 0,7]",
+   "KH06-da-sua|sang|004|Đèn vách nam và tây",
+   "KH06-da-sua|sang|003|Đèn tủ máy",
+   "KH06-da-sua|sang|002|Đèn quầy bán",
+   "KH06-da-sua|sang|001|Đèn sàn và vách",
+   "KH06-da-sua|sang|000|Đèn ngoài vách"
+  ]
+ }
 }

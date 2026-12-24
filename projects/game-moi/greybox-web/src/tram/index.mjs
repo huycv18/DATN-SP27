@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT_HUB } from './du-lieu.mjs';
+import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 
 export const PX_U_TRANH = 55;
 export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung mà 1 px tranh bằng 1 px màn
@@ -62,6 +62,15 @@ const moSan = (dong) => {
 const [HONG, DA_SUA] = [moSan(SAN_HONG), moSan(SAN_DA_SUA)];
 const tamO = (i) => [((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O];
 
+// Chỉ giữ phần sàn nối liền với cửa khí: máy có thể cắt ra góc kẹt không lối ra.
+function boGocKet(o) {
+  const [x, y] = ganNhat(o, ...PHONG.cuakhi.e);
+  const cho = [Math.floor(y / O) * NX + Math.floor(x / O)];
+  const ra = new Uint8Array(o.length);
+  ra[cho[0]] = 1;
+  for (let k = 0; k < cho.length; k++) for (const j of [cho[k] - 1, cho[k] + 1, cho[k] - NX, cho[k] + NX]) if (o[j] && !ra[j]) { ra[j] = 1; cho.push(j); }
+  return ra;
+}
 const HO = 0.15; // u, chừa quanh máy cho thân người
 /** Sàn theo trạng thái từng phòng: phòng nào xong thì lấy bản đã sửa trong vòng tường của phòng đó. */
 export function taoSan(g) {
@@ -71,12 +80,14 @@ export function taoSan(g) {
     const id = phongTai(...tamO(i));
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
-  if (hubDaSua(g)) {
+  const vat = [...(hubDaSua(g) ? VAT.HUB ?? [] : []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
+  if (vat.length) {
     for (let i = 0; i < o.length; i++) {
       if (!o[i]) continue;
       const p = tuTranh(...tamO(i));
-      if (VAT_HUB.some(([x0, z0, x1, z1]) => p.x > x0 - HO && p.x < x1 + HO && p.z > z0 - HO && p.z < z1 + HO)) o[i] = 0;
+      if (vat.some(([x0, z0, x1, z1]) => p.x > x0 - HO && p.x < x1 + HO && p.z > z0 - HO && p.z < z1 + HO)) o[i] = 0;
     }
+    return boGocKet(o);
   }
   return o;
 }

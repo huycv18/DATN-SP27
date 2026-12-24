@@ -240,5 +240,17 @@
    "mon": 9
   }
  },
- "use": {}
+ "use": {
+  "tram:KH02-da-sua": [
+   "KH02-da-sua|ngoai|008|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|san|007|KH02 nền",
+   "KH02-da-sua|L1|006|Hộp máy [0,8x0,5 cao 0,6]",
+   "KH02-da-sua|L1|005|Bình khí [0,6x0,3 cao 0,9]",
+   "KH02-da-sua|L1|004|Cuộn ống [0,4x0,4 cao 0,8]",
+   "KH02-da-sua|L1|003|Cửa sang Trung tâm [1,7x0,3 cao 1,1]",
+   "KH02-da-sua|L1|002|Trụ và vách nam [0,4x0,4 cao 0,6]",
+   "KH02-da-sua|sang|001|Đèn cửa sang Trung tâm",
+   "KH02-da-sua|sang|000|Đèn sàn và vách"
+  ]
+ }
 }

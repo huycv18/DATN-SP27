@@ -253,5 +253,19 @@
    "mon": 11
   }
  },
- "use": {}
+ "use": {
+  "tram:KH07-da-sua": [
+   "KH07-da-sua|ngoai|010|Vỏ, nóc và bờ xác tàu",
+   "KH07-da-sua|san|009|KH07 nền",
+   "KH07-da-sua|L1|008|Cửa sang Trung tâm [0,3x1,6 cao 1,3]",
+   "KH07-da-sua|L1|007|Bảng đơn và khay [0,8x2 cao 1,1]",
+   "KH07-da-sua|L1|006|Máy phân loại hàng [2,3x2,6 cao 2]",
+   "KH07-da-sua|L1|005|Vách nam [0,4x0,4 cao 0,6]",
+   "KH07-da-sua|sang|004|Đèn vách nam",
+   "KH07-da-sua|sang|003|Đèn máy phân loại hàng",
+   "KH07-da-sua|sang|002|Đèn bảng đơn và khay",
+   "KH07-da-sua|sang|001|Đèn cửa sang Trung tâm",
+   "KH07-da-sua|sang|000|Đèn sàn và vách"
+  ]
+ }
 }

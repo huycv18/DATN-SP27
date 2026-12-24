@@ -151,5 +151,15 @@
    "mon": 7
   }
  },
- "use": {}
+ "use": {
+  "tram:KH03-da-sua": [
+   "KH03-da-sua|ngoai|006|Vỏ, nóc và bờ xác tàu",
+   "KH03-da-sua|san|005|KH03 nền",
+   "KH03-da-sua|L1|004|Bàn băng chuyền [2x0,6 cao 1,1]",
+   "KH03-da-sua|L1|003|Trụ và vách nam [0,4x0,4 cao 0,6]",
+   "KH03-da-sua|sang|002|Đèn bàn băng chuyền",
+   "KH03-da-sua|sang|001|Đèn sàn và vách",
+   "KH03-da-sua|sang|000|Đèn ngoài vách"
+  ]
+ }
 }
