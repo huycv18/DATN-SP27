@@ -31,7 +31,7 @@ Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "T�
 | Chân | Chữ V xuống cổ chân nhỏ | Thuôn một mạch | Đùi đầy, thuôn đều xuống cổ chân nhỏ. Chân ngắn | Thuôn một mạch, không kéo dài quá |
 | Bàn chân | Nhỏ | Nhỏ | Nhỏ, không dùng bốt to bè | Nhỏ, không dùng bốt to bè |
 
-Cột Ingrid theo người dùng 2026-12-24: "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Cột Linh là đề xuất của điều hành, chờ duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
+Cột Ingrid theo người dùng 2026-12-24: "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Bản 3 bị trả lại: "người vẫn cao quá, cho lùn thôi và độ tuổi u50. phần cơ thể rút ngắn lại". Bản 4 cao 0,80 u tính tới đỉnh búi tóc (GDD ghi 0,95 u), giữ bề ngang, chân khoảng 1/3 chiều cao, mặt gần 50 tuổi. Cột Linh là đề xuất của điều hành, chờ duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
 
 ## Phần B, bước 1: Ingrid và Linh, bản 2
 
