@@ -355,7 +355,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 4 (tổng số điểm mỗi chuyến, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
 | PlayerMovement | MaxMoveSpeed, Acceleration | 6, 18 (bậc 1: 6,5, 20) | REFERENCE |
 | PlayerMovement | Deceleration, BrakeDeceleration | 12, 36 | REFERENCE |
-| PlayerMovement | TurnSpeed | TBD | TBD-03 |
+| PlayerMovement | TurnSpeed | 1200 độ/giây, nửa vòng 0,15 giây (đang chạy trên bản web) | PROPOSED, TBD-03 |
 | PlayerMovement | WallSlide, CornerCorrection, ExternalForceSpeedCap | bật, 0,25 u, 12 u/s | PROTOTYPE |
 | PlayerMovement | CargoSpeedMultiplier | 1 | LOCKED |
 | DashProfile | DashSpeed, DashDuration, DashCooldown, DashOxyCost | 15, 0,22, 1,2, 4 | REFERENCE |
