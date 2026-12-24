@@ -4,11 +4,11 @@ gd-ux viết 2026-12-24 theo brief của GDM. Mọi thứ trong file là PROPOSE
 
 ## 1. Màn mở đầu (dùng lại UI-01 đang có)
 
-Từ trên xuống, căn giữa:
+Từ trên xuống, căn trái để không che Station Ember trong hình nền (GDM duyệt 2026-12-24):
 
 | Khối | Nội dung |
 |---|---|
-| Logo | Hình đang có, rộng 640 px |
+| Logo | Hình đang có, rộng tối đa 540 px |
 | Câu giới thiệu | "Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa." |
 | Nút | Như bản hiện có: "Chơi tiếp" (khi có bản lưu), "Thế giới mới", "Cài đặt" |
 | Bảng phím | Hai cột, 6 dòng dưới đây, luôn hiện, không bấm được |

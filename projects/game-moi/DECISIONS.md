@@ -848,3 +848,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead bay lại và chốt số xong mới sửa đồng loạt `ky-thuat.md`, `nguoi-choi.md`, `map.md` và cỡ 108 px ở phần Art.
 - Lead bay lại: "Oke rồi". Chốt camera cỡ khung 6,5 và rìa map: tự do 4 u, đẩy 18 u/s, vào sâu 8 u, nhả ở 6 u, không tính vào trần lực ngoài 12 u/s.
 - Lead: "không để nhân vật quay theo hướng đặt chuột được ko". Thân quay theo hướng bay, chỉ quay về con trỏ khi dùng trang bị và giữ thêm 0,4 giây (PROPOSED). Chuột vẫn quyết hướng bắn, khớp D-EXP-01.
+
+## 2026-12-24: UX và UI theo Concept Art
+
+- Lead: "Dựa trên Concept Art, hãy triển khai thiết kế UX và UI game". Brief: `briefs/dot25-ux-ui-theo-concept-art.md`.
+- GDM chọn hướng (PROPOSED): bố cục theo D-UI-01 "khí cụ cứu hộ" đã duyệt, chất liệu theo bộ đồ của Việt và Niamh: khung trắng ngà, viền mực, đường may, nút cam. Thay khung navy phẳng trên bản web.
+- Màn trạm dùng tranh mặt cắt Station Ember thay lưới thẻ. World Map dựng trên tranh map.
+- Năm màn mẫu trước, rồi mọi màn MVP. Màn mở đầu và kết chương căn trái theo đề nghị của Art Lead.
