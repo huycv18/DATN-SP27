@@ -908,7 +908,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       writeName(g, name, p.x + 30, p.y + 6);
     }
     for (const drop of dropsHere()) {
-      if (!isNear(pl, drop)) continue;
+      if (Math.hypot(drop.x - pl.x, drop.z - pl.z) > 3) continue; // chỉ món ở sát người, để khỏi đầy chữ
       if (drop.troi > 0 && drop.specimen && !drop.specimen.live) continue; // mẫu vừa rơi đang có dòng "Mẫu chết" của HUD-20
       // Mẫu vật mang tên loài, đồ xếp chồng mang tên đồ.
       const text = drop.specimen ? undefined : dropName(ctx, drop);

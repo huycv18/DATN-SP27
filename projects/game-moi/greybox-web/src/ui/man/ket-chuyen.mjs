@@ -30,7 +30,7 @@ function giu(mo, lam) {
 function ve(mo, lam) {
   return man({
     ten: mo.tieuDe,
-    phu: mo.nhan,
+    phu: mo.loot.length ? mo.nhan : null, // chuyến trống thì không có gì để kể
     than: panel({
       khoa: 'mang-ve',
       con: [
@@ -52,5 +52,5 @@ const LOOT = [m(0, 'Driftmoth', 'x1', '1,2 kg', 3, false, true), m(1, 'Mảnh v�
 export const mau = {
   'Chọn món giữ': { kieu: 'giu', loot: LOOT, giu: 'Driftmoth sống 3 sao', mat: ['Mảnh vỏ Cradle x8', 'Skitter Ray chết'], nhiemVu: true },
   'Về an toàn': { kieu: 've', tieuDe: 'Đã về trạm', phu: 'Ngày 3', nhan: 'Mang về kho: 7 kg', rong: null, loot: LOOT, giuLai: null, nhiemVu: false, baoMoc: 'Đạt mốc: Người đầu tiên' },
-  'Chuyến trống': { kieu: 've', tieuDe: 'Đã về trạm', phu: 'Ngày 3', nhan: 'Mang về kho', rong: 'Chuyến trống', loot: [], giuLai: null, nhiemVu: false, baoMoc: null },
+  'Chuyến trống': { kieu: 've', tieuDe: 'Đã về trạm', phu: 'Ngày 3', nhan: 'Mang về kho: 0 kg', rong: 'Chuyến trống', loot: [], giuLai: null, nhiemVu: false, baoMoc: null },
 };
