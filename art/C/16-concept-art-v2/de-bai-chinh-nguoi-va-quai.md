@@ -4,7 +4,7 @@ Huy, qua người dùng: tập trung làm 2 nhân vật chính, 2 NPC, 2 phản 
 
 | Phần | Phiên | Thư mục được ghi | Đợt |
 |---|---|---|---|
-| A. Việt, Niamh | viet-niamh-cs | `nhan-vat/`, chờ Huy ngừng sửa thư mục này | 2 |
+| A. Việt, Niamh | viet-niamh-cs | `nhan-vat/chinh/`. Huy đã chuyển `nhan-vat/` cho nhánh này (commit `47b5a61`) | 2, mở 2026-12-24 |
 | B. Ingrid, Linh | ca2-tram | `nguoi/chinh/` | 1 |
 | C. Daskel, Maro | ca2-trang-bi | `nguoi/chinh/` | 2 |
 | D. Driftmoth, Skitter Ray, Sting Krill, Arc Eel | ca2-driftlife | `driftlife/chinh/` | 1 |
@@ -32,6 +32,34 @@ Bản đầy đủ: `../05-nhan-vat/style-citizen-sleeper/ghi-chu.md`, mục "T�
 | Bàn chân | Nhỏ | Nhỏ | Nhỏ, không dùng bốt to bè | Nhỏ, không dùng bốt to bè |
 
 Cột Ingrid theo người dùng 2026-12-24: "to béo lùn (bụng hơi phệ ra xíu) và chân thon xuống như tạo hình". Bản 3 bị trả lại: "người vẫn cao quá, cho lùn thôi và độ tuổi u50. phần cơ thể rút ngắn lại". Bản 4 cao 0,70 u tính tới đỉnh búi tóc (GDD ghi 0,95 u), lùn nhất nhóm, giữ bề ngang, chân khoảng 1/3 chiều cao, mặt gần 50 tuổi. Dáng "tự tin bá đạo hơn với cây cờ lê to": cờ lê dài gần bằng người, hai dáng A vác vai, B cắm đất. Cột Linh là đề xuất của điều hành, chờ duyệt hình. Viền là vài đường cong dài, chỗ gặp nhau gập góc rõ. Nếp vải chỉ ở khớp. Tả tỉ lệ bằng chữ thì máy vẽ kéo về người thường, nên **phải dựng khung dáng phẳng trước** (cách làm trong `dang_moi.py`) rồi mới sinh ảnh.
+
+## Phần A, bước 1: dáng Việt và Niamh
+
+Người dùng 2026-12-24: "2 NPC đã có dáng khá đẹp nhưng NVC thì chưa có, dáng của nó đang trông cứng và đơ quá".
+
+**Vì sao đơ:** hai người cùng một kiểu chống tay lên hông, trục thân thẳng đứng, vai và đai gần như song song, hai chân chia đều sức nặng, không tay nào làm gì. Ingrid và Linh sống hơn vì có đồ trong tay và cử chỉ nói ra tính cách.
+
+**Giữ nguyên:** mặt, tóc, trang phục, màu, tỉ lệ cơ thể, chiều cao 1,00 u và 0,80 u. Chỉ đổi dáng. Bốn hình gốc ở `05-nhan-vat/style-citizen-sleeper/` đã chốt, không ghi đè.
+
+| Luật dáng | Cách làm |
+|---|---|
+| Có một đường cong chính | Đầu, sống lưng, chân trụ nằm trên một đường chữ C hoặc S, không thẳng đứng |
+| Vai và hông nghiêng ngược nhau | Lệch thấy rõ khi tô đen |
+| Dồn sức nặng | Một chân trụ, chân kia buông, gác hoặc đang bước |
+| Tay có việc | Mỗi tay một việc khác nhau, bàn tay tách khỏi thân để đọc được khi tô đen |
+| Đồ và tóc động theo | Áo khoác, tay áo buộc hông, dây đèn, đuôi tóc lệch theo hướng người |
+
+| | Việt: hăng, lạc quan lì, làm trước nghĩ sau | Niamh: cẩn thận, hay lo, luôn tính trước |
+|---|---|---|
+| 1 | Đấm nắm tay vào lòng bàn tay, người đổ về trước, một chân bước lên, cười nửa miệng | Lưng hơi co, một tay lật hộp danh sách kiểm, tay kia cầm bút chạm cằm, mắt liếc sang bên |
+| 2 | Giơ cao đèn soi đường, tay kia vẫy ra sau rủ đi cùng, áo khoác bay | Gãi gáy, một vai nhô lên, mắt nhìn xuống, tay kia ôm hộp danh sách kiểm vào người |
+| 3 | Vươn vai xoay khớp trước khi vào việc, một chân gác lên thùng hàng, ngẩng nhìn xa | Đang bước thì khựng lại, ngoái đầu kiểm lại phía sau, đuôi tóc văng theo |
+
+Nguồn cử chỉ: `cot-truyen.md` dòng PC-1, PC-4. Dáng 1 và 2 của Niamh vẫn phải giữ hông tròn, eo nhỏ khi tô đen.
+
+- Giao `nhan-vat/chinh/khung-dang.png`: sáu khung dáng phẳng và tô đen, cạnh dáng cũ, chưa sinh ảnh.
+- Chọn hai dáng mạnh nhất mỗi người theo tô đen, vẽ thật rồi giao `nhan-vat/chinh/dang-viet.png` và `nhan-vat/chinh/dang-niamh.png`. Mỗi tờ có dáng cũ, dáng A, dáng B, đứng cạnh Ingrid dáng A và Linh mức 2 đúng tỉ lệ u, có tô đen và cỡ thật.
+- Tờ bốn góc của hai người vẫn dùng dáng đứng thẳng, đó là hình để dựng, không phải dáng chính.
 
 ## Phần B, bước 1: Ingrid và Linh, bản 2
 
