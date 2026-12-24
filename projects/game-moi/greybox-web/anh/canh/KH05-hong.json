@@ -1,0 +1,20 @@
+{
+ "images": {
+  "KH05-hong|san|000|KH05 nền": {
+   "type": "room",
+   "file": "canh/KH05-hong/381fa1c89c93.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    825.57,
+    637
+   ],
+   "room": "KH05-hong",
+   "lop": "san"
+  }
+ },
+ "use": {}
+}

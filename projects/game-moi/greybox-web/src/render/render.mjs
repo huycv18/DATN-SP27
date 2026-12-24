@@ -39,8 +39,8 @@ const ICON_VAT = { 'CLUE-M4': 'STY-101', 'CLUE-M3': 'STY-111', 'QUEST-V1': 'STY-
 const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
 const DEFAULT_H = { Hull: 2.4, Shatterline: 1.2 };
 
-// Bộ nền L2 của Art đã tối và mềm sẵn: L2 giữ nguyên, L3 rồi L4 chìm hơn vào trời, L0 thành bóng tối gần camera.
-const DEEP_AS_IS = { L2: {}, L3: { Fog: 45, Blur: 2 }, L4: { Fog: 72, Blur: 5 }, L0: { BrightnessCap: 60, Blur: 4 } };
+// Bộ nền L2 của Art vẽ quá tối, gần trùng màu trời: nâng sáng cho đủ thấy (GD-113). L3 rồi L4 chìm hơn vào trời, L0 thành bóng tối gần camera.
+const DEEP_AS_IS = { L2: { BrightnessCap: 132, Saturation: 85 }, L3: { BrightnessCap: 145, Saturation: 80, Fog: 35, Blur: 2 }, L4: { BrightnessCap: 145, Saturation: 80, Fog: 65, Blur: 5 }, L0: { BrightnessCap: 60, Blur: 4 } };
 
 // Shatterline là một dải 8 u nằm dọc x: xếp các cụm 12 u nối đuôi.
 function shatterline(s, deco) {
@@ -232,6 +232,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const streaks = createStreaks();
   const phong = createPhong();
   const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong });
+  let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
@@ -354,11 +355,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const out = [];
     const k = cam.scale();
     const f = layer.profile.Parallax;
+    // Tra hình cho mọi mảnh trên map mỗi khung thì tốn hơn cả vẽ: nhớ lại tới khi đổi góc nhìn, bộ hình hay chế độ ảnh.
+    const khoa = `${images?.version}|${imageMode()}|${P.yawDeg}|${P.pitchDeg}`;
+    if (layer.khoaNho !== khoa || layer.nhoTu !== layer.sprites) Object.assign(layer, { khoaNho: khoa, nhoTu: layer.sprites, nho: new Map() });
     for (const piece of layer.pieces) {
       if (night && !piece.landmark && sparseOut(piece.id)) continue;
       const [x, z] = pieceAt(piece, f, cam.x, cam.z, time);
       const p = cam.toScreen(x, z, piece.h);
-      const s = layerSprite(name, layer, piece);
+      let s = layer.nho.get(piece);
+      if (!s) layer.nho.set(piece, s = layerSprite(name, layer, piece));
       const left = p.x - s.ox * k;
       const top = p.y - s.oy * k;
       if (left > SCREEN_W || top > SCREEN_H || left + s.w * k < 0 || top + s.h * k < 0) continue;
@@ -668,9 +673,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     };
     decoOf(map, hazards, deco);
     // Phòng Cinder: vách, trụ, cánh cửa của Art thay khối vách, xếp trước sau cùng người.
-    for (const { entry, box } of phongNay?.che ?? []) {
+    for (const { entry, box } of canhNay?.che ?? []) {
       const { foot, h } = entry.room;
-      add(foot, h, () => painter.sprite(cam, entry.img, box), { box, id: entry.name, solid: true, phong: true });
+      const ve = () => painter.sprite(cam, entry.img, box);
+      add(foot, h, phongNay ? ve : dim(ve), { box, id: entry.name, solid: true, phong: true });
     }
     // Neo đã vỡ và xác Scrapmaw: vật không còn trong danh sách sinh vật nhưng vẫn nằm đó.
     if (coBoss) {
@@ -985,6 +991,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         && (b.y1 - offY) * k + SCREEN_H / 2 > -40 && (b.y0 - offY) * k + SCREEN_H / 2 < SCREEN_H + 40;
 
       phongNay = isCinder(c.map) && imageMode() !== 'khoi' ? phong.hien(images, c.map, pl, P) : null;
+      canhNay = phongNay ?? (c.map && !isCinder(c.map) && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null);
       nhipBoss(time);
       const { items, casters, self } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null };
 
@@ -1007,11 +1014,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return { ...s, hit, draws };
       }) : [];
 
-      if (phongNay) canh.sau(cam, phongNay.khac, P, images.version);
       const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
+      const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop); };
       drawPieces(cam, layers.L4 ?? []);
+      canhSau('L4');
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? []);
+        canhSau(name);
         if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (ground && name === 'L2') {
@@ -1025,6 +1034,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (night) { g.fillStyle = nightFill(night); g.fillRect(0, 0, SCREEN_W, SCREEN_H); }
       if (seen.length) sights.lamps(g, cam, seen, c.decor.L2.profile, time);
       if (c.map) floor(cam, c.map);
+      if (!phongNay && canhNay) {
+        painter.night = night;
+        for (const { entry, box } of canhNay.nen) if (visible(box)) painter.sprite(cam, entry.img, box);
+        painter.night = 0;
+      }
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
@@ -1077,7 +1091,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
-      if (phongNay) canh.sang(cam, phongNay.khac, P, time);
+      if (canhNay) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map)) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
@@ -1085,7 +1099,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const maxPct = param(ctx, 'LayerCoverage.outer_belt_near.L0MaxScreenCoveragePercent', 15);
       const l0 = admitL0(layers.L0 ?? [], maxPct);
       const chest = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
-      if (phongNay) canh.truoc(cam, phongNay.khac, P, chest);
+      if (canhNay) canh.truoc(cam, canhNay.khac, P, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v), night);
 

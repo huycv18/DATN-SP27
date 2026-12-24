@@ -77,6 +77,14 @@ export function truotNgam(camera, p, input, tam) {
   return k ? { x: (dx / d) * TRUOT * k, z: (dz / d) * TRUOT * k } : null;
 }
 
+const VE_TRAM = { x: -5.2, z: -0.2 }; // u, đủ thấy hai khoang Ember ở góc dưới trái mà người còn cách mép màn 2 u
+/** Đứng gần cửa khí Ember thì camera lệch về phía trạm (GD-113), bay ra 13 u thì về giữa. null là không lệch. */
+export function truotVeTram(map, p) {
+  if (map?.scene !== 'wake' || !map.spawn) return null;
+  const k = Math.min(1, Math.max(0, (13 - Math.hypot(p.x - map.spawn.x, p.z - map.spawn.z)) / 8));
+  return k ? { x: VE_TRAM.x * k, z: VE_TRAM.z * k } : null;
+}
+
 // Bám người chơi: SmoothDamp như Unity, vùng chết tính bằng u trên mặt phẳng.
 export function createFollow(camera) {
   let vx = 0;

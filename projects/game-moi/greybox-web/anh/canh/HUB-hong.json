@@ -1,0 +1,20 @@
+{
+ "images": {
+  "HUB-hong|san|000|HUB nền": {
+   "type": "room",
+   "file": "canh/HUB-hong/73f14f5d51f7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    747.47,
+    374
+   ],
+   "room": "HUB-hong",
+   "lop": "san"
+  }
+ },
+ "use": {}
+}

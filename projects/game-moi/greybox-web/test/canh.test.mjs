@@ -1,6 +1,7 @@
 // Đường ống file cảnh PhotoCraft (GD-113): chân món, chia lớp, lớp sâu trôi. Không cần PhotoCraft.
 import { test, assert } from './khung.mjs';
-import { chanTuKhung, chanDaDoi, veSan } from '../../tools/canh/xuat.mjs';
+import { chanTuKhung, chanDaDoi } from '../../tools/canh/xuat.mjs';
+import { veSan } from '../../tools/canh/sinh.mjs';
 import { basePoint, readImage } from '../src/render/anh.mjs';
 import { chiaLop, doanTroi } from '../src/render/canh.mjs';
 import { DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';

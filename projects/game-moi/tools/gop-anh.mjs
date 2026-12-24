@@ -30,7 +30,7 @@ for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao
     else if (LOAI_VE.has(o.type)) images[ten] = p === 'khai-bao-L2.json' ? { ...o, asIs: true } : o;
     else throw new Error(`${p}: ${ten} loại lạ ${o.type}`);
   }
-  Object.assign(use, Object.fromEntries(Object.entries(d.use ?? {}).filter(([, l]) => l.every((t) => images[t]))));
+  for (const [k, l] of Object.entries(d.use ?? {})) if (l.every((t) => images[t])) use[k] = k.startsWith('canh:') ? [...(use[k] ?? []), ...l] : l; // nhiều chỗ ngoài trời cùng góp vào một cảnh
 }
 // Điểm khai thác: khóa là mã nội dung, các trạng thái cùng một khóa.
 for (const ten of Object.keys(images)) {

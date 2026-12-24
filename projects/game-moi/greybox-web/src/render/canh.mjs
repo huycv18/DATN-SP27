@@ -1,9 +1,18 @@
 // Lớp bối cảnh xuất từ file cảnh PhotoCraft (tools/canh/xuat.mjs, GD-113), phần không xếp cùng vật đứng: tiền cảnh, ánh sáng, lớp sâu.
 // Sàn và L1 đi chung đường với hình phòng cũ. Chỉ là hình.
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf } from './lop.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
+
+/** Khung của một hình khai kiểu room trên màn cơ sở. */
+export const khungHinh = (e, P) => {
+  const k = PX_PER_U / e.pxPerU;
+  const [x, y] = basePoint(e.room.at[0], e.room.at[1], 0, P);
+  const [x0, y0] = [x - e.room.anchor[0] * k, y - e.room.anchor[1] * k];
+  return { x0, y0, x1: x0 + e.img.width * k, y1: y0 + e.img.height * k };
+};
 
 /** Chia các lớp đang hiện: nen nằm dưới chân, che xếp cùng vật đứng, khac vẽ riêng ở đây. */
 export function chiaLop(ds) {
@@ -21,6 +30,7 @@ export const doanTroi = (f, tam, cam, P) => [(1 - f) * P.X(cam.x - tam[0], cam.z
 export function createCanh({ g, painter, ctx, calm }) {
   const nuong = new Map(); // hình lớp sâu đã phủ sương
   let banCu = null;
+  let nho = null;
   const ve = (cam, ds, P, { time = 0, che = null } = {}) => {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
@@ -46,9 +56,18 @@ export function createCanh({ g, painter, ctx, calm }) {
   };
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
-    sau(cam, ds, P, ban) {
+    /** Cảnh ngoài không gian đang có (khóa canh:wake), đã chia lớp. Null khi chưa có file cảnh nào. */
+    ngoai(images, P) {
+      const ds = images?.all?.('canh:wake') ?? [];
+      if (!ds.length) return null;
+      const khoa = `${images.version}|${P.yawDeg}|${P.pitchDeg}`;
+      if (nho?.khoa !== khoa) nho = { khoa, ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };
+      return nho;
+    },
+    /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
+    sau(cam, ds, P, ban, lop) {
       if (ban !== banCu) { nuong.clear(); banCu = ban; }
-      for (const lop of SAU) ve(cam, loc(ds, lop), P);
+      ve(cam, loc(ds, lop), P);
     },
     sang(cam, ds, P, time) {
       g.save();

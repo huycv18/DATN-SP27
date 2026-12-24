@@ -103,7 +103,7 @@ test('HUD: mở bản đồ lớn thì chỉ còn Oxy, nằm ngoài khung bản 
   for (const [khoa, v] of Object.entries(mo)) {
     if (!OXY.includes(khoa)) assert.ok(v === null || v === false || (Array.isArray(v) && !v.length), `${khoa} còn hiện khi mở bản đồ`);
   }
-  assert.ok(mau['Mở bản đồ, Oxy nguy cấp'].banDo, 'xem-ui và kiemUi có trạng thái này');
+  assert.ok(mau['Mở bản đồ, Sắp hết Oxy'].banDo, 'xem-ui và kiemUi có trạng thái này');
   // Khung World Map hết ở x 1522, lề phải của màn ở 1862.
   const [, trai, rong] = KIEU.match(/\.ui-hud-man\.ban-do \.ui-hud-duoi-trai\{left:(\d+)px;[^}]*?width:(\d+)px/);
   assert.ok(Number(trai) > 1522 && Number(trai) + Number(rong) <= 1862);

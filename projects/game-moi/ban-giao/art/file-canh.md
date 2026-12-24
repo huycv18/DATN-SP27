@@ -18,7 +18,7 @@ Máy chủ Demo (mục "greybox" trong `.claude/launch.json`) phải đang chạ
 | Lớp tắt | Không xuất |
 | Tên `PH-C1_...` | Vách và trụ có sẵn. Giữ nguyên tên để vách chung hai phòng và cửa đóng mở còn chạy đúng |
 
-**Không được bỏ:** lớp `Mốc 0;0` trong nhóm Hướng dẫn. Cắt hay nới khổ giấy đều được, vị trí tính theo mốc này.
+**Không được bỏ:** lớp `Mốc x;z` trong nhóm Hướng dẫn. Cắt hay nới khổ giấy đều được, vị trí tính theo mốc này.
 
 **Va chạm không đi theo món.** Dời một dãy tủ có va chạm thì khung va chạm vẫn ở chỗ cũ (màu đỏ trong Hướng dẫn). Cần đổi thì báo gd-world và Tech Lead.
 

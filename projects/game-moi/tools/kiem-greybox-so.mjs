@@ -71,6 +71,7 @@ export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, the
     if (l.HasGameplay !== (l.LayerID === 'L1')) sai(`${l.LayerID}: HasGameplay = ${l.HasGameplay}, chỉ L1 có gameplay (LOCKED D-MAP-01)`);
   }
   const cap = (khu, f) => { const r = vd.find((x) => x[0] === 'GD_VisualDepth' && x[1] === khu && x[2] === f); return r ? r[3].split('/').map((s) => (s.includes('..') ? s.split('..').map(Number) : +s)) : null; };
+  for (const khu of ['outer_belt_near', 'outer_belt_mid', 'outer_belt_far', 'ember_mooring']) if (!J.LayerCoverage.some((c) => c.Area === khu)) sai(`LayerCoverage: thiếu dòng ${khu}`);
   for (const c of J.LayerCoverage) {
     const p = cap(c.Area, 'NearCoverage / FarCoverage'), w = cap(c.Area, 'WreckRatio / DriftMultiplier'), o = vd.find((x) => x[0] === 'OcclusionVisualProfile' && x[2] === 'MaxScreenCoverage');
     if (!p || !w) { sai(`LayerCoverage ${c.Area}: không có trong VisualDepth.csv`); continue; }

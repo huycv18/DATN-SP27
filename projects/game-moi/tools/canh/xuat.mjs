@@ -9,16 +9,16 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { basePoint, PX_PER_U } from '../../greybox-web/src/render/anh.mjs';
-import { CANH, GOC, hinhGoc, PY } from './sinh.mjs';
+import { CANH, GOC, hinhGoc, PY, veSan } from './sinh.mjs';
 
 const GAME = realpathSync.native(resolve(fileURLToPath(new URL('../../', import.meta.url))));
 const RA = join(GAME, 'greybox-web/anh/canh');
 const CLI = join(process.env.LOCALAPPDATA ?? '', 'Programs/ArtCraft/PhotoCraft/photocraft-cli.exe');
 const NHOM = [['L0', /^L0\b/], ['sang', /^Ánh sáng/], ['L1', /^L1\b/], ['san', /^Sàn/], ['L2', /^L2\b/], ['L3', /^L3\b/], ['L4', /^L4\b/]];
+const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)/;
+// Phòng Ember chưa có chỗ vẽ trong game (chờ phần đi bộ trong trạm), nên xuất hình mà chưa đưa vào bảng.
+const khoaDung = (ma) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? null : 'canh:wake');
 const tron = (v) => Math.round(v * 100) / 100;
-
-/** Điểm trên màn cơ sở về mặt sàn h = 0. */
-export const veSan = (px, py) => { const [a] = basePoint(1, 0); const [, b] = basePoint(1, 0); const hieu = px / a; const tong = py / b; return [(tong + hieu) / 2, (tong - hieu) / 2]; };
 
 /** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
 export function chanTuKhung(ten, [x, y, w, h]) {
@@ -58,7 +58,7 @@ async function moCli(ghiVao) {
     if (m.ok) c?.ok(m.result); else c?.fail(new Error(m.error));
   });
   const goi = (method, params = {}) => new Promise((ok, fail) => { cho.set(++so, { ok, fail }); p.stdin.write(`${JSON.stringify({ id: so, method, params })}\n`); });
-  return { goi, lenh: (command, params) => goi('engine.execute', { command, params }), dong: () => p.kill() };
+  return { goi, lenh: (command, params) => goi('engine.execute', { command, params }), dong: () => new Promise((ok) => { p.once('exit', ok); if (p.exitCode !== null || !p.kill()) ok(); }) };
 }
 
 export async function xuat(ma) {
@@ -67,11 +67,13 @@ export async function xuat(ma) {
   try {
     await cli.goi('doc.open', { path: `${ma}.pcraft` });
     const xem = async () => (await cli.goi('doc.inspect')).layers;
-    const mocCua = (ds) => { for (const l of ds) { if (/^Mốc 0;0/.test(l.name)) return l; const r = mocCua(l.children ?? []); if (r) return r; } return null; };
+    const mocCua = (ds) => { for (const l of ds) { if (MOC.test(l.name)) return l; const r = mocCua(l.children ?? []); if (r) return r; } return null; };
     const cay = await xem();
-    const m = mocCua(cay)?.bounds;
-    if (!m) throw new Error(`${ma}: thiếu lớp "Mốc 0;0" trong nhóm Hướng dẫn`);
-    const [mx, my] = [m[0] + (m[2] - 1) / 2, m[1] + (m[3] - 1) / 2];
+    const moc = mocCua(cay);
+    if (!moc?.bounds) throw new Error(`${ma}: thiếu lớp "Mốc x;z" trong nhóm Hướng dẫn`);
+    const [bx, by] = basePoint(...MOC.exec(moc.name).slice(1).map((v) => Number(v.replace(',', '.'))));
+    const m = moc.bounds;
+    const [mx, my] = [m[0] + (m[2] - 1) / 2 - bx, m[1] + (m[3] - 1) / 2 - by]; // chỗ của điểm (0; 0) trên khổ giấy
     const { width, height } = await cli.goi('doc.inspect');
     const tam0 = veSan(width / 2 - mx, height / 2 - my).map(tron); // lớp sâu đúng chỗ khi camera ở giữa cảnh
     const mon = [];
@@ -134,12 +136,12 @@ export async function xuat(ma) {
       if (py.status) throw new Error(`${ma}: nén hình hỏng: ${py.stderr || py.error}`);
     }
     ds.reverse(); // trong file trên cùng là món che, game vẽ từ dưới lên
-    writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: { [`room:${ma}`]: ds } }, null, 1)}\n`);
+    writeFileSync(join(RA, `${ma}.json`), `${JSON.stringify({ images, use: khoaDung(ma) ? { [khoaDung(ma)]: ds } : {} }, null, 1)}\n`);
     for (const t of readdirSync(thu)) if (/^[0-9a-f]{12}\.webp$/.test(t) && !dung.has(t)) rmSync(join(thu, t));
     return { mon: ds.length, file: dung.size };
   } finally {
-    cli.dong();
-    rmSync(tam, { recursive: true, force: true });
+    await cli.dong(); // còn chạy thì Windows chưa cho xóa thư mục tạm
+    rmSync(tam, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }
 

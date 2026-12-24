@@ -329,8 +329,9 @@ test('lớp sâu: cùng seed cùng mảnh, không tiêu luồng rng của mô ph
     };
     return decor[layer].pieces.filter(inside).reduce((s, p) => s + p.variant.area, 0) / (f * f * (x1 - x0) * (z1 - z0));
   };
-  // Ember Mooring 25% tính cả sàn bến, còn lại theo khu của cột.
-  assert.ok(Math.abs(coverIn('L2', 0, 40, 24, 48) - 0.25) < 0.025, 'Ember Mooring');
+  // Ember Mooring tính cả sàn bến, còn lại theo khu của cột.
+  const canBen = map.LayerCoverage.find((c) => c.Area === 'ember_mooring').L2CoveragePercent / 100;
+  assert.ok(Math.abs(coverIn('L2', 0, 40, 24, 48) - canBen) < 0.025, 'Ember Mooring');
   assert.ok(decor.L2.pieces.every((p) => p.h >= -2.5 && p.h <= -1.5));
 });
 
@@ -1170,7 +1171,9 @@ test('rìa mở: ở biên cứng L3, L4 vẫn kín tới mép màn, lề 48 hay
       assert.ok(layerReach(margin, profile) >= need, `${layer} lề ${margin}: rải tới ${layerReach(margin, profile).toFixed(1)}, cần ${need.toFixed(1)}`);
       // Mảnh thật sự có ở dải ngoài lề, không chỉ là con số. Mảnh trôi theo camera nên đo ở chỗ rải (x / f).
       const outer = pieces.filter((q) => away((q.x - (1 - f) * q.ax) / f, (q.z - (1 - f) * q.az) / f) > need - 8);
-      assert.ok(outer.length >= 5, `${layer} lề ${margin}: chỉ ${outer.length} mảnh ở dải ngoài cùng`);
+      // Tính theo diện tích vì mảng L3 to gấp bốn từ GD-113: 100 u2 bằng năm mảnh cỡ cũ.
+      const phu = outer.reduce((s, q) => s + q.variant.area, 0);
+      assert.ok(outer.length >= 3 && phu >= 100, `${layer} lề ${margin}: chỉ ${outer.length} mảnh, ${phu.toFixed()} u2 ở dải ngoài cùng`);
     }
   }
 });
@@ -1553,6 +1556,17 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
   assert.equal(drawn(anchor.log, 'neo.png').length, 1);
   assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
+});
+
+test('camera: đứng ở cửa khí Ember thì lệch về trạm, bay ra xa thì về giữa, người luôn trong màn', async () => {
+  const { truotVeTram } = await import('../src/core/camera.mjs');
+  const map = { scene: 'wake', spawn: { x: 0, z: 36 } };
+  const gan = truotVeTram(map, { x: 0, z: 36 });
+  const cam = createCamera({ x: gan.x, z: 36 + gan.z, size: 5.7 });
+  const q = cam.toScreen(0, 36, 0.5);
+  assert.ok(q.x > 480 && q.x < 1440 && q.y > 200 && q.y < 880, `người ở ${q.x.toFixed()}, ${q.y.toFixed()}`);
+  assert.equal(truotVeTram(map, { x: 14, z: 36 }), null);
+  assert.equal(truotVeTram({ ...map, scene: 'cinder' }, { x: 0, z: 36 }), null);
 });
 
 test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về phía con trỏ, súng ngắn hay ngắm gần thì không', async () => {

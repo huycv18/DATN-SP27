@@ -1,7 +1,6 @@
 // Phòng trong Station Cinder bằng hình của Art (khai-bao-D.json): ảnh nền nằm dưới, vách và trụ là lớp che xếp cùng vật đứng.
 // Hình chụp ở góc camera mặc định 45, 45. Vách chung của hai phòng có hai bản, hiện bản nào tùy người đang ở phòng nào.
-import { PX_PER_U, basePoint } from './anh.mjs';
-import { chiaLop } from './canh.mjs';
+import { chiaLop, khungHinh } from './canh.mjs';
 
 const SAU_CUA = { D1: ['C5'], D2: ['C6', 'C7'], D3: ['C7'] }; // cửa còn đóng thì chưa thấy các phòng này
 
@@ -15,13 +14,6 @@ export function lopHien(lop, o, dong) {
     && (!r.show || (r.show === 'own' ? r.id === o || an.has(r.shared) : r.shared !== o)));
 }
 
-const khung = (e, P) => {
-  const k = PX_PER_U / e.pxPerU;
-  const [x, y] = basePoint(e.room.at[0], e.room.at[1], 0, P);
-  const [x0, y0] = [x - e.room.anchor[0] * k, y - e.room.anchor[1] * k];
-  return { x0, y0, x1: x0 + e.img.width * k, y1: y0 + e.img.height * k };
-};
-
 export function createPhong() {
   let nho = null; // { map, version, khoa, nen, che }
   let o = null;
@@ -34,7 +26,7 @@ export function createPhong() {
       if (pl) o = map.zones.find((z) => pl.x >= z.minX && pl.x < z.maxX && pl.z >= z.minZ && pl.z < z.maxZ)?.id ?? o ?? map.zones[0].id;
       const khoa = `${images.version}|${o}|${dong}|${P.yawDeg}|${P.pitchDeg}`;
       if (nho?.map !== map || nho.khoa !== khoa) {
-        const ds = lopHien(lop, o, dong).map((entry) => ({ entry, box: khung(entry, P) }));
+        const ds = lopHien(lop, o, dong).map((entry) => ({ entry, box: khungHinh(entry, P) }));
         const xa = ({ entry: { room: r } }) => r.at[0] + r.at[1];
         const kin = map.zones.filter((z) => phongAn(dong).has(z.id));
         nho = { map, khoa, an: (x, z) => kin.some((v) => x > v.minX && x < v.maxX && z > v.minZ && z < v.maxZ), ...chiaLop(ds.sort((a, b) => xa(b) - xa(a))) };

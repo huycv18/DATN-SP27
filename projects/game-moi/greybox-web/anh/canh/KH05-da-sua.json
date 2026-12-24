@@ -1,0 +1,20 @@
+{
+ "images": {
+  "KH05-da-sua|san|000|KH05 nền": {
+   "type": "room",
+   "file": "canh/KH05-da-sua/668d986793bd.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    825.57,
+    637
+   ],
+   "room": "KH05-da-sua",
+   "lop": "san"
+  }
+ },
+ "use": {}
+}

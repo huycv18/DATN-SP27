@@ -9,7 +9,7 @@ import { khuTai } from '../map/vien.mjs';
 // Mỗi hình mẫu: cỡ (u), dày (u). k là parallax, res là độ phân giải sprite.
 const KITS = {
   L4: { res: 0.25, wreck: 2, rock: 1, w: [14, 22], d: [3, 6], rockR: [4, 7], thick: 2 },
-  L3: { res: 0.5, wreck: 4, rock: 3, w: [3, 8], d: [2, 5], rockR: [1.5, 4], thick: 1.2 },
+  L3: { res: 0.5, wreck: 4, rock: 3, w: [9, 15], d: [6, 9], rockR: [3.5, 6], thick: 1.2 },
   L2: { res: 1, wreck: 8, rock: 6, w: [1, 3], d: [0.8, 2.2], rockR: [0.5, 1.5], thick: 0.45 },
   L0: { res: 0.5, wreck: 3, rock: 3, w: [2.2, 3.5], d: [0.25, 0.45], rockR: [0.25, 0.75], thick: 0.3 },
 };

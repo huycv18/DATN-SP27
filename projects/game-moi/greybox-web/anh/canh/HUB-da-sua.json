@@ -1,0 +1,20 @@
+{
+ "images": {
+  "HUB-da-sua|san|000|HUB nền": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/10a4027ccf23.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    747.47,
+    374
+   ],
+   "room": "HUB-da-sua",
+   "lop": "san"
+  }
+ },
+ "use": {}
+}

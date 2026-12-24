@@ -101,7 +101,7 @@ test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau 
   const { DEFAULT_PROJECTION } = await import('../src/core/camera.mjs');
   const bang = docJson('anh/bang-anh.json');
   const lop = Object.entries(bang.images).filter(([, v]) => v.type === 'room').map(([name, v]) => { const r = readImage(v); assert.ok(r, name); return { name, ...r }; });
-  const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name);
+  const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name.split('|').pop()); // phòng đã xuất từ file cảnh có thêm mã ở đầu tên
   const c2 = ten('C2', ['D1', 'D2', 'D3']);
   assert.ok(c2.includes('PH-C2_D1_dong') && c2.includes('PH-C3_nen') && !c2.some((t) => /^PH-C[567]_/.test(t)));
   assert.ok(!c2.includes('PH-C1_ngang-cua') && c2.includes('PH-C2_ngang-D1'), 'vách chung chỉ hiện bản của phòng đang đứng');
