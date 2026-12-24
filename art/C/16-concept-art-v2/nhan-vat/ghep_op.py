@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 from ghep_bay import CAM, DA, HONG, cam, da_sang, font, hong, keo, mat_xam, nap
+from voi import gan
 from ve_co_op import GOC, VONG, buong_troi, cong, day_keo, huong, ong
 
 sys.path.insert(0, str(GOC / "driftlife/trang-thai"))
@@ -60,7 +61,9 @@ def tach(ai):
         y, x = hop[i - 1]
         o = (x.start - 2, y.start - 2)
         im = Image.fromarray(b.round().astype("uint8")).crop((*o, x.stop + 2, y.stop + 2))
-        im.save(f"dang/{ai}-op-{ten}.png")
+        dang = f"{ai}-op-{ten}"
+        gan(im, dang, PXU[ai] / ti).save(f"dang/{dang}.png")
+        im = gan(im, dang, PXU[ai] / ti, lua=ten == "keo")  # đang đẩy để kéo
         ra[ten] = im, np.array((nx - o[0], ny - o[1]), float), PXU[ai] / ti
     return ra
 
@@ -158,7 +161,7 @@ def main():
             luong(to, p, q, .5)
         nho(1610 + TAM * T / 2, y + 26, ten)
     d.text((32, 1054), "Ai cũng làm được mọi thao tác", font=font(17), fill=CHU)
-    d.text((1888, 1057), "Buồng, dây, ống và luồng Tether ghép bằng code. Dụng cụ, vòi phụt và lửa đẩy không vẽ ở tờ này.", font=font(14, False), fill=MO, anchor="ra")
+    d.text((1888, 1057), "Buồng, dây, ống, vòi đẩy bậc 0, lửa đẩy và luồng Tether ghép bằng code. Lửa chỉ có khi đang kéo.", font=font(14, False), fill=MO, anchor="ra")
     to.convert("RGB").save("thao-tac-co-op.png")
 
 

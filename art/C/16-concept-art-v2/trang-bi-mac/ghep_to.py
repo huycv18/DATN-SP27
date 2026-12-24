@@ -9,7 +9,7 @@ from lap import CAO, GOC, HERE, MAU, RONG, TRUC, Y0, lap
 NEN, THE, CHU, XAM = (230, 230, 230), (243, 239, 230), (28, 33, 66), (104, 106, 122)
 NHAN = "Ảnh AI, concept, GDM duyệt 2026-12-24"
 TEN = {"viet": "VIỆT", "niamh": "NIAMH"}
-VOI0 = "khong-voi0" not in sys.argv  # tắt lớp vòi bậc 0 nếu Lead không nhận, ghi ra file riêng
+VOI0 = "khong-voi0" not in sys.argv  # tắt lớp vòi bậc 0, ghi ra file riêng
 DUOI = "" if VOI0 else "-khong-voi0"
 
 
@@ -34,7 +34,7 @@ def to_xoay(ai):
     to = Image.new("RGB", (1920, 1080), NEN)
     d = ImageDraw.Draw(to)
     d.text((40, 40), TEN[ai], font=font(46), fill=MAU[ai])
-    hang = (("Bậc 0", 40, (), ("Giữ nguyên hình", "đã duyệt.", *(("Vòi nhỏ là lớp riêng,", "chờ Lead quyết.", "Nhìn trước vòi khuất", "sau hông.") if VOI0 else ()))),
+    hang = (("Bậc 0", 40, (), ("Giữ nguyên hình", "đã duyệt.", *(("Có vòi đẩy nhỏ.", "Nhìn trước vòi khuất", "sau hông.") if VOI0 else ()))),
             ("Bậc 1", 545, TRUC, ("Đủ bốn mảnh:", "Bình Oxy bình đôi", "Suit giáp xám", "Thruster vòi lớn", "Cargo túi buộc hông")))
     for t, y, deo, ghi in hang:
         d.line((250, y + 455 + 7, 1890, y + 455 + 7), fill=(196, 198, 206))
@@ -57,7 +57,7 @@ def to_manh():
     d.text((1888 - d.textlength(NHAN, font=font(20)), 28), NHAN, font=font(20), fill=CHU)
     the = (("Bình Oxy", "Ba lô đang có", "Bình đôi, hai nắp van", ["ba-lo-b0"], ["binh-b1-sau", "binh-b1-nghieng"]),
            ("Suit", "Đồ vải đang có, không thêm mảnh", "Giáp xám: vai, ngực, đùi", None, ["giap-vai-b1", "giap-nguc-b1", "giap-dui-b1"]),
-           ("Thruster", "Vòi nhỏ (chờ Lead quyết)", "Vòi lớn, phụt sáng hơn", ["voi-b0", "phut-b0"], ["voi-b1", "phut-b1"]),
+           ("Thruster", "Vòi nhỏ, phụt ngắn", "Vòi lớn, phụt sáng hơn", ["voi-b0", "phut-b0"], ["voi-b1", "phut-b1"]),
            ("Cargo", "Túi đùi đang có", "Túi xám buộc sau hông, cuộn vải ngoài", ["tui-b0"], ["tui-b1"]))
     for i, (t, m0, m1, b0, b1) in enumerate(the):
         x, y = 24 + (i % 2) * 596, 80 + (i // 2) * 496

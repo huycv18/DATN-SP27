@@ -98,7 +98,7 @@ def main(ai):
         d.text((x - d.textlength(t, font=font(24)) / 2, 1032), t, font=font(24), fill=mau)
     d.text((40, 1036), "Ảnh AI, concept, duyệt 2026-12-24", font=font(14, False), fill=XAM)
     ghi_cao(to, ai)
-    to.save(f"turnaround-{ai}.png")
+    to.save(f"ref/turnaround-{ai}-chua-voi.png")  # rồi chạy voi.py để ra tờ có vòi
 
 
 if __name__ == "__main__":

@@ -25,9 +25,10 @@ File rời: `lop/` (6 PNG, lớp trên nền trời trong suốt), `kit/` (4 m�
 | Driftmoth, Arc Eel | `C/15-.../quai/driftmoth.png`, `driftlife/arc-eel-bac.png`, ghép và chỉnh màu bằng code |
 | Mảnh vỡ, khoang, thân tàu mẹ của K20 | `C/15-style-citizen-sleeper/map/02-bai-vo-1920.png` |
 | Thiên thạch K20 | `.../map/08-thien-thach-bang-1920.png` |
-| Ảnh thử gameplay | Vỏ `tram/01-ember-v1-1.png`, góc nghiêng `nhan-vat/turnaround-*.png` |
+| Ảnh thử gameplay | Vỏ `tram/01-ember-v1-1.png`, góc nghiêng `nhan-vat/ref/turnaround-*-chua-voi.png`, vòi từ `trang-bi-mac/lap.py`, lửa từ `nhan-vat/voi.py` |
+| Vòi đẩy bậc 0 và lửa ở SF1 | `nhan-vat/voi.py` (ART-50, 2026-12-24). Lửa vẽ sẵn trong `bay-v1-1.png` phụt từ sau đèn, xóa bằng code rồi thay bằng lửa ở miệng vòi |
 
-Hai tờ `sf1-vanh-dai-ngoai.png` và `ghep-thu-gameplay.png` dùng Arc Eel mắt trắng xanh từ 2026-12-24 (Art Lead đồng ý), vì màu đỏ chỉ dành cho báo đòn. So với bản trước, chỉ vùng Arc Eel đổi.
+Hai tờ `sf1-vanh-dai-ngoai.png` và `ghep-thu-gameplay.png` dùng Arc Eel mắt trắng xanh từ 2026-12-24 (Art Lead đồng ý), vì màu đỏ chỉ dành cho báo đòn. So với bản trước, chỉ vùng Arc Eel đổi. ART-50 cùng ngày: chỉ vùng vòi và lửa đổi, nhãn giữ nguyên. Cỡ lửa theo `LUA` trong `nhan-vat/voi.py`.
 
 ## Lớp
 

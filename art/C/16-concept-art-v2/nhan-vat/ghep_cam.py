@@ -5,6 +5,7 @@ from scipy import ndimage
 
 from ghep_bay import CAM, CHU, DA, HONG, NEN, XAM, cam, da_sang, font, hong, keo, mat_xam
 from khung_cam import AI
+from voi import gan
 
 TEN = {"plasma_tether": "Plasma Tether", "stasis_gun": "Stasis Gun", "plasma_rifle": "Plasma Rifle", "mining_drill": "Mining Drill",
        "thermal_cutter": "Thermal Cutter", "salvage_cutter": "Salvage Cutter", "bo_kich_nguon": "Bộ kích nguồn"}
@@ -48,7 +49,9 @@ def main():
     for r, (ai, ten_ai, mau) in enumerate((("viet", "VIỆT", CAM), ("niamh", "NIAMH", HONG))):
         d.text((30, 14 + r * 430), ten_ai, font=font(36), fill=tuple(int(v) for v in mau))
         for k, (ten, im) in enumerate(tach(ai)):
-            im.save(f"dang/{ai}-cam-{ten.replace('_', '-')}.png")
+            dang = f"{ai}-cam-{ten.replace('_', '-')}"
+            im = gan(im, dang, CAO[ai][0] / {"viet": 1, "niamh": .8}[ai])
+            im.save(f"dang/{dang}.png")
             t = 380 / 500
             v = im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS)
             cx = 340 + k * 430

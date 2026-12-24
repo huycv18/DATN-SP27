@@ -19,7 +19,7 @@ def a(im):
 
 
 def main(ai):
-    to = np.asarray(Image.open(HERE.parent / "nhan-vat" / f"turnaround-{ai}.png").convert("RGB"), int)
+    to = np.asarray(Image.open(HERE.parent / "nhan-vat/ref" / f"turnaround-{ai}-chua-voi.png").convert("RGB"), int)
     for g, x in GOC.items():  # đặt lại lên nền xám rồi so với chính tờ đã duyệt, trừ ba dòng kẻ phụ của tờ
         r = lap(ai, g, voi0=False)
         nen = Image.new("RGBA", r.size, (230, 230, 230, 255))

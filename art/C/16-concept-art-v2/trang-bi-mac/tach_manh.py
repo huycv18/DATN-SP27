@@ -10,6 +10,7 @@ from than import GOC, Y0, bon_goc
 HERE = Path(__file__).resolve().parent
 CAM = (242, 107, 29)
 XAM_DAM = .86  # giáp gốc hơi sáng, chìm vào vải trắng ở cỡ 108 px
+VOI_DAM = (.66, .67, .71)  # vòi bậc 0 tách khỏi ba lô và hông trắng (GDM), một màu cho mọi tờ
 
 O = {  # tên -> khung cắt trên ảnh sinh
     "binh-b1-sau": (90, 36, 355, 454), "binh-b1-nghieng": (476, 36, 614, 454), "giap-nguc-b1": (697, 89, 1041, 423),
@@ -95,6 +96,8 @@ def cat():
             a = np.delete(a, np.r_[255 - k[1]:315 - k[1], 371 - k[1]:397 - k[1]], axis=0)
         if ten.startswith("giap"):
             a[..., :3] *= XAM_DAM
+        if ten == "voi-b0":
+            a[..., :3] *= VOI_DAM
         im = doi_slot(Image.fromarray(a.round().astype("uint8")), CAM)
         if ten == "tui-b1":
             im = tui_xam(im)

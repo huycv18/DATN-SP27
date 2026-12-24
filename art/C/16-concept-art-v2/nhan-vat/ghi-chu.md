@@ -47,7 +47,7 @@ Ngày 2026-12-24. Ảnh AI, concept.
 | `dang-cam-do-hai-nguoi.png` | 2/4 (mỗi người 1) | GDM duyệt 2026-12-24 |
 
 - Biểu cảm dùng lại khung, khung cắt và cách kéo màu của tờ đầu, nên ghép thẳng thành bộ tám. Khung này không có mũ, nên "sợ và ngạt" đọc bằng mắt, miệng và gân cổ. Sương trong mũ xem ở dáng ngất.
-- Dáng bay: PNG nền trong từng dáng ở `dang/`, thứ tự 1 lơ lửng, 2 quay lưng, 3 bay tới, 4 trúng đòn, 5 ngất. Lửa là lớp rời `dang/lua.png`, không vẽ vòi. `ghep_bay.py khong-lua` ghép tờ không lửa (đè lên tờ hiện tại).
+- Dáng bay: PNG nền trong từng dáng ở `dang/`, thứ tự 1 lơ lửng, 2 quay lưng, 3 bay tới, 4 trúng đòn, 5 ngất. Lửa là lớp rời `dang/lua.png`. Vòi thêm ở ART-50. `ghep_bay.py khong-lua` ghép tờ không lửa (đè lên tờ hiện tại).
 - Sửa bằng code: nắp ba lô của Việt có mảng AI để trắng, đã tô cam. Ký hiệu của Niamh ở dáng ngất nghiêng theo thân nên nhìn thành □ (slot của Mei), đã vẽ lại thành hình thoi.
 - Sửa theo Art Lead, đều bằng code trong `ghep_bay.py`: hông Niamh ở góc quay lưng phẳng như góc Sau đã duyệt, còn một đường may và một dải bóng hẹp ở mép phải, đai navy đủ bề ngang eo. Mày ở dáng lơ lửng về ngang. Mắt về xám đen.
 - Da mặt cả hai người AI vẽ sậm hơn hình đã duyệt 20 đến 35 mức, đã kéo về màu đo trên turnaround (lệch còn tối đa 2 mức), dùng cho cả hai tờ.
@@ -84,3 +84,18 @@ Còn yếu:
 - Ngạt chưa có hình đang bơi, tờ này là một khung tĩnh.
 
 Chạy lại: `bash gen48.sh op-viet-a op-niamh-a`, rồi `python -X utf8 ghep_op.py`.
+
+# ART-50: vòi đẩy bậc 0
+
+Ngày 2026-12-24. Lead chọn vòi nhỏ dưới đáy ba lô ngay từ cấp 0. Ghép bằng `voi.py` từ mảnh `../trang-bi-mac/manh/voi-b0.png`, `phut-b0.png`, không sinh ảnh. Hai turnaround: GDM duyệt 2026-12-24. Tờ dáng bay: chờ GDM duyệt vòi.
+
+- Cỡ vòi theo tờ `../trang-bi-mac/viet-bac-0-1.png`. Dáng xiên thì vòi ngắn còn 0,85 và không thấy lòng miệng vòi (lấp bằng thép), vì máy quay nhìn từ trên xuống.
+- Turnaround: 3/4, nghiêng, sau có vòi. Góc trước vòi khuất sau hông.
+- Dáng bay: chín dáng thấy vòi. Dáng Ngất của Việt vòi khuất sau cánh tay. Lửa chỉ ở dáng bay tới, là lớp rời `dang/lua.png` (`phut-b0` kéo theo cỡ `LUA`), PNG trong `dang/` có vòi, không lửa.
+- Một màu vòi cho cả hai người và mọi tờ (GDM). Màu nằm ở mảnh chung `voi-b0.png`, đổi bằng `VOI_DAM` trong `../trang-bi-mac/tach_manh.py`, không tô riêng từng dáng.
+- Lửa khi đang đẩy (bay tới, kéo buồng, SF1, ảnh thử gameplay) rộng bằng vòi, dài 3,9 lần bề rộng vòi, đặt ở `LUA` trong `voi.py`. Dài 126 px trên cỡ tờ trang bị, ngắn hơn lửa bậc 1 (128 px) và chỉ rộng 32 px so với 112 px.
+- `ref/turnaround-*-chua-voi.png` là bản trước khi gắn vòi. `../trang-bi-mac/than.py` lấy thân từ đây, nếu không thì bậc 1 lộ cả vòi nhỏ. Chạy lại: `python -X utf8 voi.py` (turnaround), `python -X utf8 ghep_bay.py` (dáng bay).
+- Tờ cầm đồ: bảy dáng có vòi, không lửa. Vòi thấy rõ ở Mining Drill, Salvage Cutter, bộ kích nguồn và Thermal Cutter. Ở Plasma Rifle chỉ còn một mẩu nhỏ, ở Plasma Tether và Stasis Gun gần như khuất hết sau tay và món đồ.
+- Tờ co-op: lửa chỉ ở hai cảnh kéo buồng. PNG `dang/*-op-*.png` có vòi, không lửa. Dáng chia Oxy vòi gần như khuất sau tay.
+- `voi.py` còn giữ chỗ đặt vòi cho `../vanh-dai/dung.py` (tranh SF1).
+- Thêm vòi vào dáng mới: thêm một dòng trong bảng `CHO` rồi gọi `gan()`.

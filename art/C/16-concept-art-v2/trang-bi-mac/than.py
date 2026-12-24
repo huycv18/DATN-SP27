@@ -13,7 +13,7 @@ Y0, RONG, CAO = 55, 260, 465
 
 
 def bon_goc(ai):
-    to = np.asarray(Image.open(HERE.parent / "nhan-vat" / f"turnaround-{ai}.png").convert("RGB"), float)
+    to = np.asarray(Image.open(HERE.parent / "nhan-vat/ref" / f"turnaround-{ai}-chua-voi.png").convert("RGB"), float)
     ra = {}
     for ten, x in GOC.items():
         a = to[Y0:Y0 + CAO, x:x + RONG]

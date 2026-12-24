@@ -1,6 +1,6 @@
 # ART-43: trang bị mặc trên người, bậc 0 và 1
 
-Ngày 2026-12-24. Ảnh AI, concept, GDM duyệt 2026-12-24, trừ vòi Thruster bậc 0 còn chờ Lead quyết. Đủ bốn tờ 1920x1080.
+Ngày 2026-12-24. Ảnh AI, concept, GDM duyệt 2026-12-24. Lead chọn vòi Thruster bậc 0 ngày 2026-12-24 (ART-50). Đủ bốn tờ 1920x1080.
 
 | File | Lượt sinh | Trạng thái |
 |---|---|---|
@@ -15,14 +15,14 @@ Ngày 2026-12-24. Ảnh AI, concept, GDM duyệt 2026-12-24, trừ vòi Thruster
 |---|---|---|
 | Bình Oxy | `ba-lo-b0`, cắt từ hình đã duyệt | `binh-b1-sau`, `binh-b1-nghieng`: bình đôi, hai nắp van, hai đai |
 | Suit | Không có mảnh, là bộ đồ vải đã duyệt | `giap-vai-b1`, `giap-nguc-b1`, `giap-dui-b1`: thép xám, không đổi màu slot |
-| Thruster | `voi-b0`, `phut-b0`: **chờ Lead quyết**, hình đã duyệt chưa có vòi | `voi-b1`, `phut-b1` |
+| Thruster | `voi-b0`, `phut-b0`: có ngay từ cấp 0, Lead chọn | `voi-b1`, `phut-b1` |
 | Cargo | `tui-b0`, cắt từ hình đã duyệt | `tui-b1`: thân xám vải, dây và khóa navy, buộc sau hông phải |
 
 Mảnh là PNG nền trong ở `manh/`, một bộ dùng chung cho hai người. Màu nhấn đổi theo slot bằng `doi_slot()`.
 
-## Tắt vòi bậc 0
+## Vòi bậc 0 là lớp riêng
 
-Vòi là lớp riêng, gắn sát đáy ba lô, lửa ngắn và dừng ở phần trên hông. Đeo cùng bình đôi thì vòi nằm trên mặt dưới của bình. Chạy `python ghep_to.py viet khong-voi0` (hoặc `niamh`, `kiem`) thì ra tờ có đuôi `-khong-voi0`, không đè tờ hiện tại. Ô vòi ở `to-manh-roi.png` vẫn còn, bỏ thì sửa tay trong `to_manh()`.
+Màu thép tối theo `VOI_DAM` trong `tach_manh.py`, để tách khỏi ba lô và hông trắng (GDM, ART-50). Vòi là lớp riêng, gắn sát đáy ba lô, lửa ngắn và dừng ở phần trên hông. Đeo cùng bình đôi thì vòi nằm trên mặt dưới của bình. Chạy `python ghep_to.py viet khong-voi0` (hoặc `niamh`, `kiem`) thì ra tờ có đuôi `-khong-voi0`, không đè tờ hiện tại. Ô vòi ở `to-manh-roi.png` vẫn còn, bỏ thì sửa tay trong `to_manh()`.
 
 ## Mảnh bậc 1 làm gì với hình đã duyệt
 
@@ -33,7 +33,7 @@ Vòi là lớp riêng, gắn sát đáy ba lô, lửa ngắn và dừng ở ph�
 
 ## Đã kiểm bằng `kiem.py`
 
-- Bậc 0, tắt vòi, so với tờ turnaround đã duyệt: 9 điểm ảnh mép lệch quá 2 trên 255, tính cả tám hình.
+- Bậc 0, tắt vòi, so với `../nhan-vat/ref/turnaround-*-chua-voi.png` (tờ đã duyệt, trước khi gắn vòi): 9 điểm ảnh mép lệch quá 2 trên 255, tính cả tám hình.
 - Mặt và ký hiệu của cả hai người không đổi ở cả 16 tổ hợp mảnh, góc trước và 3/4.
 - Diện tích còn thấy của mỗi mảnh khi đeo đủ bốn, so với đeo riêng. Ô ghi 100% là không bị che:
 
