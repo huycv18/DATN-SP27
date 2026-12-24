@@ -69,3 +69,14 @@ Máy thiếu bộ nhớ: mỗi phiên một tiến trình Python. Không commit,
 ## Bố cục đã duyệt
 
 Bến Ember phương án 2, C1, C2 (thêm ray, máng cáp, LED, tấm vá, băng loang trên sàn). GDM duyệt 2026-12-25. Lead chốt bến Ember phương án 2 cùng ngày, chưa nói về C1, C2. GPT vẽ nét lên khối, mẫu không khí ở `art/C/20-boi-canh/anh-map/`.
+
+## Chỉn chu rồi mới trình (Lead 2026-12-25)
+
+Lead xem hai ô đầu của bến Ember: "ảnh được đó chứ cứ vẽ cho chỉnh chu đi rồi báo tôi". Không gửi Lead bản dở, ô lẻ hay câu hỏi giữa chừng. Mọi cảnh phải qua đủ:
+
+1. Các ô liền mạch, không lộ mối ghép, nét và độ sáng đều nhau.
+2. Máy nối nhau đúng, không chi tiết vô nghĩa do máy sinh ra, không ô nào còn khối xám.
+3. Kín khung ở mọi vị trí camera, có tiền cảnh.
+4. Thu 480 px chuyển xám, người và vật nhặt vẫn nổi trước cảnh.
+
+Thứ tự: bến Ember, C1, C2, rồi Trung tâm và Xưởng. Bến xong thì gửi GDM soi và chuyển Tech Lead đưa vào Demo.
