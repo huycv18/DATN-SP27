@@ -9,6 +9,7 @@ Art Lead viết 2026-12-25. Ưu tiên cao nhất của Lead. Đề bài gốc: `
 | Tranh | Phiên | Cỡ | Nền để vẽ lên |
 |---|---|---|---|
 | Mooring Basin quanh cửa khí | `art-bai-vo` | 1920 x 1080, camera 5,7, tức 94,7 px mỗi u | Bến Ember đúng chỗ trong `map.md`, sàn và trụ cửa khí hình đang dùng |
+| Wrecker's Reach (khu Giữa) và South Hook (khu Xa) | `art-bai-vo`, ngay sau Mooring Basin | như trên | Ba khung cạnh nhau phải thấy gần tới xa: càng xa càng tối, càng dày bụi. Mã màu ở đề bài gốc |
 | C1 cùng đầu C2 | `art-viet` | như trên | Hình phòng `anh/tam-concept/D/PH-C1_nen.webp`, `PH-C2_nen.webp` |
 | Trung tâm và Xưởng của Ember, bản hỏng và đã sửa | `art-viet`, sau C1 | 1920 x 1080, 95 px mỗi u, camera 5,7 trượt nhẹ theo người | `anh/ui/tranh/tram-hong.webp`, `tram-da-sua.webp` |
 
