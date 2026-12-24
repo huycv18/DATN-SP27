@@ -7,7 +7,7 @@ Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` /
 
 **Nhắc người dùng khi bắt đầu làm bối cảnh** (người dùng 2026-12-24: "thôi sting để sau nhé nhớ nhắc lại khi vào bối cảnh"): Sting Krill chìm trên ống tím của trạm, không đổi màu thân. Các cách đã bàn: viền sáng 2 px, bóng đổ phẳng xuống ống, vệt chuyển động, hoặc làm ống tím trầm hơn.
 
-**Đang dở 2026-12-24**, đề bài ở mục cuối `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`, làm khi hạn mức hồi (13:20), theo thứ tự: (1) Việt sửa chân và túi quần, Niamh trả khối cơ thể cũ vào pose mới và dọn đuôi tóc. (2) Skitter Ray ba trạng thái, Driftmoth chết, mức thương tích bản 3. (3) Bốn góc và biểu cảm Niamh theo tóc mới. (4) Mở Daskel, Maro. (5) Tờ so cỡ chung.
+**Đang dở 2026-12-24**, đề bài ở mục cuối `C/16-concept-art-v2/de-bai-chinh-nguoi-va-quai.md`, làm khi hạn mức hồi (13:20), theo thứ tự: (1) Niamh thu đầu về 1/10. (2) Skitter Ray, mức thương tích bản 3, đổi nhãn duyệt cho Việt và Driftmoth. (3) Bốn góc và biểu cảm của Việt, Niamh theo hình mới. (4) Mở Daskel, Maro. (5) Tờ so cỡ chung.
 
 **Kết luận:** GDD đổi theo gói bàn giao 22/12 làm 2 nhóm concept đã duyệt phải vẽ lại (dụng cụ, mặt bằng Ember) và 2 nhóm phải sửa một phần (vỏ Ember, Scrapmaw). Camera isometric đã được Lead chốt 2026-12-20, nên SF1 đến SF3 hết vướng camera. Chưa có asset sản xuất nào trên 101 dòng MVP.
 

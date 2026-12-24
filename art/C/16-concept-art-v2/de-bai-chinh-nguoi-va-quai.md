@@ -268,3 +268,8 @@ Bỏ vết nứt kiểu kính vỡ. Vết thương không máu me. Giữ dáng r
 - Làm chung một lượt với đuôi tóc: rộng đều, cắt ngang gọn, có nét viền, không răng cưa, không sợi rời.
 
 **Vòng sau, 2026-12-24:** Việt bỏ hẳn túi quần ("cái túi ở quần việt bỏ đi"), áp cho mọi tờ của Việt. Niamh tăng khối ngực, hông và mông thêm một nấc khoảng 10 đến 15%, vẫn kín đáo: áo cổ cao đóng kín, không hở da, không đổi góc nhìn để phô ra. Tóc bỏ vân như gỗ, đầu hướng tới 1/10.
+
+**Người dùng trả lời 2026-12-24:** "ok niamh cho đầu nhỏ lại nữa là dc. việt chốt, drift chốt ray chiều sửa".
+- **Việt chốt:** `nhan-vat/chinh/dang-viet.png`, hình lớn `gen/viet-vac-v6.png`. **Driftmoth chốt:** `driftlife/chinh/trang-thai-driftmoth-v3.png`. Đổi nhãn sang "duyệt 2026-12-24". Hình nhỏ trong hộp mẫu Driftmoth vẽ lại theo dáng cánh chập.
+- **Niamh** chỉ còn thu đầu, từ `gen/niamh-v7-1.png` về 1/10. Thân, pose, tóc giữ nguyên. Cổ phải tự nhiên, không giãn. Tay vén tóc đặt lại cho khớp đầu mới.
+- **Skitter Ray** sửa buổi chiều. Chỗ đã thấy: mấu nối ở đuôi ô Bị bắt.
