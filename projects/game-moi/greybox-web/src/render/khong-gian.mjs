@@ -4,7 +4,7 @@ import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { createRng } from '../core/rng.mjs';
 import { hexToRgb, mix } from './mau.mjs';
 import { NIGHT_DEFAULT, nightFill } from './dem.mjs';
-import { mucBui } from '../data/cai-dat.mjs';
+import { mayCham, mucBui } from '../data/cai-dat.mjs';
 
 const O = 1024; // px, cạnh ô ảnh lặp
 const SO = ['StarPercent', 'NebulaPercent', 'DustBackPercent', 'DustMidPercent', 'DustFrontPercent', 'VignettePercent', 'NightFactor', 'FogL2Percent', 'FogL3Percent', 'FogL4Percent', 'SceneryDarkPercent', 'DepthDarkPercent'];
@@ -50,7 +50,11 @@ export function phaVung(mau, vung, sac, x, z) {
 
 const rgba = (hex, a) => `rgba(${hexToRgb(hex).join(',')},${a})`;
 
-export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
+const GIU_TROI = 0.13; // giây giữ tấm trời khi vẽ bằng CPU: nền trời trôi rất chậm, vẽ lại 7 lần mỗi giây là đủ
+
+export function createKhongGian({ g: man, makeCanvas, ctx, calm, vung }) {
+  let g = man; // đổi tạm sang tấm trời lúc vẽ tấm đó
+  let troiNho = null; // { c, luc, x, z }
   // shortcut: ô ảnh tạm vẽ bằng code, Art giao ô ảnh DEC-035 và tinh vân thì nạp ảnh thay hàm này.
   const o = new Map();
   const ve = (khoa, lam) => {
@@ -118,7 +122,7 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
       nay = null;
       if (map?.scene !== 'wake' || !map.spawn || !ctx.c1?.SpaceMood?.length) return false;
       nay = kho(map, cam.x, cam.z);
-      const b = mucBui();
+      const b = mayCham() ? 0 : mucBui(); // vẽ bằng CPU thì bỏ các tấm bụi phủ kín màn, mỗi khung bớt hơn 4 ms
       nay.DustBackPercent *= b;
       nay.DustMidPercent *= b;
       nay.DustFrontPercent = Math.min(8, nay.DustFrontPercent * b); // quá 8% thì che đòn
@@ -127,9 +131,22 @@ export function createKhongGian({ g, makeCanvas, ctx, calm, vung }) {
       return true;
     },
     troi(cam, time) {
-      nen(1);
-      haiMoc(nay, tinhVan, 'NebulaColor', ...dan(cam, 0.03, time, 1), nay.NebulaPercent / 100, 1.6);
-      lat(sao(), ...dan(cam, 0.05, time, 2.5), nay.StarPercent / 100);
+      const veTroi = () => {
+        nen(1);
+        haiMoc(nay, tinhVan, 'NebulaColor', ...dan(cam, 0.03, time, 1), nay.NebulaPercent / 100, 1.6);
+        lat(sao(), ...dan(cam, 0.05, time, 2.5), nay.StarPercent / 100);
+      };
+      if (!mayCham()) { veTroi(); return; }
+      const [w, h] = [man.canvas.width, man.canvas.height];
+      if (troiNho?.c.width !== w) troiNho = { c: makeCanvas(w, h), luc: -Infinity };
+      const qua = time - troiNho.luc;
+      if (qua < 0 || qua > GIU_TROI || Math.hypot(cam.x - troiNho.x, cam.z - troiNho.z) > 3) {
+        Object.assign(troiNho, { luc: time, x: cam.x, z: cam.z });
+        g = troiNho.c.getContext('2d');
+        g.setTransform(w / SCREEN_W, 0, 0, h / SCREEN_H, 0, 0);
+        try { veTroi(); } finally { g = man; }
+      }
+      man.drawImage(troiNho.c, 0, 0, SCREEN_W, SCREEN_H);
     },
     /** Sương phủ lên một lớp sâu, pha về màu nền tại chỗ. Sau L3 và sau L2 còn nhân tối: L2 tối một lần, L3, L4 và nền trời tối hai lần. */
     suong(lop) {

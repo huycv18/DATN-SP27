@@ -7,10 +7,12 @@ import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat, coTangToc, taiAnh } from './nhan-vat/index.mjs';
-import { createTuHa } from './core/tu-ha.mjs';
+import { createTuHa, NAC_CPU } from './core/tu-ha.mjs';
+import { createNhip } from './core/nhip-khung.mjs';
+import { createNoiSuy } from './core/noi-suy.mjs';
 import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
@@ -90,14 +92,17 @@ async function main() {
     },
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
+  let coBang;
+  const bangDoc = new Promise((xong) => { coBang = xong; }); // đủ cho Home: tranh nền, icon, tên món
   const napHinh = () => getJson('anh/bang-anh.json')
     .then((table) => {
       const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
       napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI, (ma) => ctx.game?.equipment?.[ma] ?? 1);
       napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung);
+      coBang();
       return images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') }); // bến Ember là chỗ ra ngoài đầu tiên
     })
-    .catch((err) => console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`));
+    .catch((err) => { coBang(); console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`); });
   const loading = napHinh();
   // Máy chủ Demo báo file cảnh vừa lưu thì nạp lại hình, người chơi đứng nguyên chỗ. Bản Artifact không có.
   if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) new EventSource('canh-moi').onmessage = napHinh;
@@ -110,9 +115,13 @@ async function main() {
   const thuLai = (ten) => taiAnh(ten).catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(() => taiAnh(ten)));
   const nguoi2d = taoHinh2D({ makeCanvas, napAnh: thuLai }).then((n) => { ctx.render.nguoi2d = n; }).catch((err) => console.warn(err.message));
   const nguoi3d = mayCham() ? null : dung3D();
-  await Promise.race([Promise.all([loading, nguoi3d]), new Promise((done) => { setTimeout(done, IMAGE_WAIT_MS); })]);
-  if (!ctx.render.nhanVat) await nguoi2d;
-  if (!ctx.render.nhanVat && !ctx.render.nguoi2d) await nguoi3d;
+  // Vào chơi thì chỉ chờ bảng hình và một bộ hình nhân vật, cảnh nạp tiếp phía sau Home. Trình chiếu vào thẳng cảnh nên chờ đủ hơn.
+  let phien = null;
+  try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
+  const che = cheDo(query, phien);
+  if (che === 'chieu' || query.has('do-toc-do')) await Promise.race([Promise.all([loading, nguoi3d]), new Promise((done) => { setTimeout(done, IMAGE_WAIT_MS); })]);
+  await Promise.all([bangDoc, Promise.race([nguoi2d, nguoi3d].filter(Boolean))]);
+  if (!ctx.render.nhanVat && !ctx.render.nguoi2d) await Promise.all([nguoi2d, nguoi3d]);
   if (!ctx.render.nhanVat && !ctx.render.nguoi2d) throw new Error('không tải được hình nhân vật, hãy tải lại trang');
   document.getElementById('tai')?.remove();
   const renderer = createRenderer(canvas, ctx, {
@@ -121,13 +130,10 @@ async function main() {
   });
 
   // Màn trình chiếu đồ án: thay cả vòng lặp game, không nạp công cụ, HUD và bản lưu.
-  let phien = null;
-  try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
   if (query.has('do-toc-do')) {
     window.greybox = { ctx, world, renderer, images, doTocDo: chayDoTocDo({ ctx, renderer, images, canvas, makeCanvas }) };
     return;
   }
-  const che = cheDo(query, phien);
   if (che === 'chieu') {
     window.greybox = { ctx, world, renderer, images, trinhChieu: chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas }) };
     return;
@@ -212,12 +218,15 @@ async function main() {
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
   const snapshot = () => ({
-    cam: { x: ctx.camera.x, z: ctx.camera.z },
+    cam: { x: ctx.camera.x, z: ctx.camera.z, size: ctx.camera.size },
     player: ctx.player ? { x: ctx.player.x, z: ctx.player.z } : null,
     hazards: new Map((ctx.hazards ?? []).map((h) => [h.id, { x: h.x, z: h.z }])),
   });
+  // Vật tự bay: sinh vật, buồng đang kéo, người ở Cảng.
+  const noiSuy = createNoiSuy(() => [...(ctx.creatures ?? []), ...(ctx.tow?.pods ?? []), ...(ctx.trade?.player ? [ctx.trade.player] : [])]);
   const stepper = createStepper(() => {
     prev = snapshot();
+    noiSuy.nho();
     const nhan = input.read(ctx.camera);
     const dangLam = !!(ctx.player?.hold?.type || ctx.trade?.hold || ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle'));
     world.step(giuHayBam() === 'bam' ? bamGiu(nhan, { dangLam, suaNay: (k) => k !== 'fireHeld' || GIU_CHUOT.includes(ctx.gear?.slots?.[ctx.gear.active]) }) : nhan);
@@ -235,18 +244,19 @@ async function main() {
 
   // Hạ độ nét chỉ đụng khung vẽ cảnh, chữ và nút là DOM nên vẫn nét. Người chơi tự chọn mức thì không tự đổi.
   const datNet = (net) => { const w = Math.round(SCREEN_W * net); if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round(SCREEN_H * net); } };
-  const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { dau: 3, san: 3 } : undefined);
+  const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { cac: NAC_CPU, dau: 1 } : undefined);
 
   let noiCu = {};
+  const nhip = createNhip(tocDo);
   let last = performance.now();
   const times = [];
   let broken = false;
   const frame = (now) => {
-    if (tuChonMuc()) datNet(mayCham() && chatLuong() === 'nhe' ? 0.5 : 1); else {
-      const doiNoi = ctx.map !== noiCu.map || ctx.game?.where !== noiCu.where;
-      noiCu = { map: ctx.map, where: ctx.game?.where };
-      tuHa(now - last, doiNoi || nong.dangCho?.() > 0);
-    }
+    const doiNoi = ctx.map !== noiCu.map || ctx.game?.where !== noiCu.where;
+    noiCu = { map: ctx.map, where: ctx.game?.where };
+    const nap = doiNoi || nong.dangCho() > 0;
+    if (!nhip.toi(now, nap)) { requestAnimationFrame(frame); return; }
+    if (tuChonMuc()) datNet(mayCham() && chatLuong() === 'nhe' ? 0.5 : 1); else tuHa(now - last, nap);
     const seconds = Math.min(0.25, (now - last) / 1000);
     last = now;
     try {
@@ -254,11 +264,14 @@ async function main() {
       advanceSim(stepper, seconds, ctx.debug?.paused, () => input.read(ctx.camera));
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
-      Object.assign(eye, lerp(prev?.cam, ctx.camera, t), { size, yawDeg, pitchDeg, dragging });
+      const cho = lerp(prev?.cam, ctx.camera, t);
+      const lienMach = prev && Math.hypot(ctx.camera.x - prev.cam.x, ctx.camera.z - prev.cam.z) <= 4; // nhảy chỗ thì cỡ khung cũng lấy thẳng
+      Object.assign(eye, cho, { size: lienMach ? prev.cam.size + (size - prev.cam.size) * t : size, yawDeg, pitchDeg, dragging });
       if (overview) Object.assign(eye, fitAll(ctx.map));
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
-      renderer.draw({ camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds });
+      noiSuy.ve(t, () => renderer.draw({ camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
+      nhip.xong(performance.now() - now);
       amThanh.cap();
       times.push(seconds * 1000);
       if (times.length > 120) times.shift();

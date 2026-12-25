@@ -50,7 +50,7 @@ bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) =>
 for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
 const TOI_DA_FILE = 512;
 
-const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
+const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs') && !p.startsWith('src/render/gl/')); // render/gl là phần thử, game chưa gọi tới
 for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
@@ -117,6 +117,12 @@ ghi('vo/ban-tin.json', JSON.stringify({ gio, ...JSON.parse(doc(WEB, 'artifact/ba
 let html = doc(WEB, 'index.html');
 html = thay(html, '<script type="module" src="src/main.mjs"></script>', '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>');
 html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử (greybox) trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
+// Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
+const canTai = file.filter((p) => p.startsWith('src/') || p.startsWith('thu-vien/')).filter((p) => !p.includes('do-toc-do'));
+const tranhHome = ['anh/the-novent-logo.png', ...['nen-home', 'nen-home-viet', 'nen-home-niamh'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
+for (const p of tranhHome) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
+html = thay(html, '</head>', `${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}">`).join('\n')}\n</head>`);
+html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; const chu = document.getElementById('tai'); let n = 0; for (const l of ds) l.onload = l.onerror = () => { n++; if (n < ds.length) chu.textContent = 'Đang tải ' + Math.round((n / ds.length) * 100) + '%'; else chu.textContent = 'Đang mở...'; }; })()</script>\n<div id="loi" hidden></div>`);
 ghi('index.html', html);
 
 // Rà lần cuối

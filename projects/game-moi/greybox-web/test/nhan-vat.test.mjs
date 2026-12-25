@@ -80,7 +80,7 @@ test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết qu�
   const but = () => new Proxy({ globalAlpha: 1 }, { get: (o, ten) => (ten in o ? o[ten] : () => ({ width: 10, addColorStop() {}, setTransform() {}, data: [] })), set: (o, ten, v) => { o[ten] = v; return true; } });
   const vai = (width, height) => { const c = but(); return { width, height, addEventListener() {}, getContext: () => c }; };
   let lan = 0;
-  class May { constructor({ canvas }) { this.domElement = canvas; } setClearColor() {} setSize(w, h) { Object.assign(this.domElement, { width: w, height: h }); } render() { lan++; } }
+  class May { constructor({ canvas }) { this.domElement = canvas; } setClearColor() {} setViewport() {} setScissor() {} setScissorTest() {} setSize(w, h) { Object.assign(this.domElement, { width: w, height: h }); } render() { lan++; } }
   const bay = async (bat) => {
     const w = await createWorld(docJson('../ban-giao/greybox-web/greybox-map.json'), { seed: 3, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
     if (bat) w.ctx.render.nhanVat = await taoNhanVat({ makeCanvas: vai, thuVien: async () => ({ ...T, WebGLRenderer: May }), napAnh: async () => null });

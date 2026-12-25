@@ -48,6 +48,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
   gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
   gl.setClearColor(0, 0);
+  gl.setSize(512, 512, false); // cỡ hay dùng nhất
+  gl.setScissorTest(true);
   if (gl.debug) gl.debug.checkShaderErrors = false; // hỏi lỗi shader bắt trình duyệt dừng chờ card, khựng 0,2 giây lần đầu ra ngoài
   const k = taoDoNghe(T);
   const canh = new T.Scene();
@@ -97,11 +99,14 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     ong.up.set(Math.sin(b) * Math.sin(a), Math.cos(b), -Math.sin(b) * Math.cos(a));
     ong.lookAt(0, 0.5, 0);
     for (const c of [goc2d, bong, ra]) if (c.width !== px) c.width = c.height = px;
-    if (gl.domElement.width !== px) gl.setSize(px, px, false);
+    // Khung WebGL chỉ nới to: đổi cỡ tốn khoảng 30 ms, mà ra vào trạm hay camera phóng là px đổi (GD-130). Vẽ vào góc dưới trái đúng px.
+    if (gl.domElement.width < px) gl.setSize(px, px, false);
+    gl.setViewport(0, 0, px, px);
+    gl.setScissor(0, 0, px, px);
     gl.render(canh, ong);
     const g = goc2d.getContext('2d');
     g.clearRect(0, 0, px, px);
-    g.drawImage(gl.domElement, 0, 0);
+    g.drawImage(gl.domElement, 0, gl.domElement.height - px, px, px, 0, 0, px, px);
     const s = bong.getContext('2d');
     s.globalCompositeOperation = 'source-over';
     s.clearRect(0, 0, px, px);

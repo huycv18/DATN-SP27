@@ -50,7 +50,7 @@ const khoiDong = (GOC, KIEU) => {
   them('module', `import ${JSON.stringify(`${GOC}src/main.mjs`)};`);
 };
 
-let html = readFileSync(join(goi, 'index.html'), 'utf8');
+let html = readFileSync(join(goi, 'index.html'), 'utf8').replace(/<link rel="(?:module)?preload"[^>]*>\r?\n/g, '').replace(/<script>\(\(\) => \{ const ds[^\n]*\n/, ''); // một file thì không có gì để tải trước
 const neo = '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>';
 const co = html.replaceAll('\r\n', '\n').split(neo);
 if (co.length !== 2) throw new Error('index.html không còn hai thẻ script đã biết');

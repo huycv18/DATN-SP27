@@ -6,9 +6,10 @@ export const NHAN_VAT = [['viet', 'Việt'], ['niamh', 'Niamh']];
 // Chất lượng hình: hệ số lượng bụi so với mức đang vẽ, và đèn cùng quầng sáng có vẽ không.
 export const CHAT_LUONG = { nhe: { bui: 0.4, den: 0 }, vua: { bui: 1, den: 1 }, dep: { bui: 1.6, den: 1 } };
 export const GIU_BAM = ['giu', 'bam'];
+export const TOC_DO = ['tu', '60', 'man']; // Tự động, khoảng 60, Theo màn hình (core/nhip-khung.mjs)
 // giamChuyenDong null: theo thiết lập giảm chuyển động của máy. Toàn màn hình không lưu: trình duyệt chỉ cho bật khi người chơi bấm.
 export const MAC_DINH = Object.freeze({ coGiaoDien: 1, giamChuyenDong: null, nhanVat: 'viet', goiY: true, doSang: 60,
-  chatLuong: 'vua', chatTay: false, nhapNhay: false, giuBam: 'giu', amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
+  chatLuong: 'vua', chatTay: false, tocDo: 'tu', nhapNhay: false, giuBam: 'giu', amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
 const AM = ['amTong', 'amNhac', 'amHieuUng', 'amCanhBao', 'amGiong'];
 let hien = { ...MAC_DINH };
 let noiLuu = null;
@@ -29,6 +30,7 @@ export function napCaiDat(storage) {
     hien.chatTay = d.chatTay === true || hien.chatLuong !== MAC_DINH.chatLuong; // bản lưu cũ chưa có dấu chọn tay
     if (typeof d.nhapNhay === 'boolean') hien.nhapNhay = d.nhapNhay;
     if (GIU_BAM.includes(d.giuBam)) hien.giuBam = d.giuBam;
+    if (TOC_DO.includes(d.tocDo)) hien.tocDo = d.tocDo;
     for (const k of AM) if (Number.isFinite(d[k]) && d[k] >= 0 && d[k] <= 100) hien[k] = d[k];
   } catch { /* hỏng hay bị chặn thì dùng mặc định */ }
 }
@@ -47,6 +49,7 @@ export const tuChonMuc = () => hien.chatTay;
 export const chatLuong = () => ((cham || tuNhe) && !hien.chatTay ? 'nhe' : hien.chatLuong);
 export const mucBui = () => CHAT_LUONG[chatLuong()].bui; // Cân bằng là 1
 export const mucDen = () => CHAT_LUONG[chatLuong()].den;
+export const tocDo = () => hien.tocDo;
 export const giamNhapNhay = () => hien.nhapNhay;
 /** Mức âm từng nhóm, 0 tới 100 (GD-127). */
 export const mucAm = () => ({ tong: hien.amTong, nhac: hien.amNhac, hieuUng: hien.amHieuUng, canhBao: hien.amCanhBao, giong: hien.amGiong });

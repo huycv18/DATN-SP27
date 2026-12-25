@@ -25,6 +25,7 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
+import { createCuon } from './cuon.mjs';
 import { nong } from './nong.mjs';
 import { createPhuNap } from './phu-nap.mjs';
 import { createKhongGian, vaoTrong } from './khong-gian.mjs';
@@ -247,7 +248,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const arrows = createArrows();
   const streaks = createStreaks();
   const phong = createPhong();
-  const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong, itNhay });
+  const canh = createCanh({ g, painter, ctx, calm: giamChuyenDong, itNhay, makeCanvas });
   const khongGian = createKhongGian({ g, makeCanvas, ctx, calm: giamChuyenDong, vung: cacVung });
   let raiNay = 1; // mảnh tự rải ở lớp sâu còn hiện bao nhiêu, vùng có tranh thật thì tắt
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
@@ -963,6 +964,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
   const doi = { noi: null, luc: -9 };
   const phuNap = createPhuNap();
+  // Mặt sàn đứng yên: có card thì vẽ thẳng từng hình, vẽ bằng CPU thì qua tấm đệm cuộn (GD-130).
+  const cuonSan = createCuon({ makeCanvas });
+  let cuonMap = null;
+  let cuonSo = 0;
+  function veSan(cam, map, ds, noiSang, time) {
+    if (!caiDat.mayCham() || noiSang) { for (const m of ds) canh.mon(cam, m, P, time); return; } // có đèn thì lớp sáng phải thấy từng hình
+    if (map !== cuonMap) { cuonMap = map; cuonSo++; }
+    const dong = ({ entry: { room } }) => !!(room.chop || room.nhip || room.quay);
+    const manh = ds.filter((m) => !dong(m)).map((m) => ({ img: painter.tinted(m.entry.img, painter.night), box: m.box }));
+    cuonSan.ve(g, manh, P.X(cam.x, cam.z), P.Y(cam.x, cam.z), cam.scale(), `${cuonSo}|${images.version}|${painter.night}`, (img) => img.width <= 1);
+    for (const m of ds) if (dong(m)) canh.mon(cam, m, P, time);
+  }
   function chePhim(time) {
     const noi = ctx.game.where;
     if (doi.noi && noi !== doi.noi && [noi, doi.noi].includes('port')) doi.luc = time;
@@ -1195,8 +1208,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
-          if (phongNay) for (const m of canh.quanhCinder(images, P)) if (visible(m.box)) painter.sprite(cam, m.entry.img, m.box);
-          for (const m of [...(phongNay?.khac ?? []).filter((v) => v.entry.room.lop === 'ngoai'), ...(phongNay?.nen ?? [])]) if (visible(m.box)) canh.mon(cam, m, P, time);
+          if (phongNay) veSan(cam, c.map, [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen].filter((m) => visible(m.box)), noiSang, time);
         }
         for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
       }
@@ -1208,7 +1220,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const ve of duoiTranh) ve();
       if (!phongNay && canhNay) {
         painter.night = night;
-        anhSang.ghi(noiSang, 'L1', () => { for (const m of canhNay.nen) if (visible(m.box)) canh.mon(cam, m, P, time); });
+        anhSang.ghi(noiSang, 'L1', () => veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), noiSang, time));
         painter.night = 0;
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.

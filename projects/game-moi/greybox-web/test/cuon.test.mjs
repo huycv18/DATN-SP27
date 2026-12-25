@@ -1,0 +1,44 @@
+// GD-130: tấm đệm cuộn chỉ vẽ dải mới lộ, và ra đúng hình như vẽ lại cả tấm.
+import { test, assert } from './khung.mjs';
+import { createCuon, daiMoi } from '../src/render/cuon.mjs';
+
+// Canvas giả giữ màu từng điểm, đủ cho drawImage đặt đúng điểm ảnh, clip chữ nhật và chép chính nó.
+function giay(W, H) {
+  const canvas = { width: W, height: H, diem: new Array(W * H).fill(0) };
+  let cat = null;
+  const g = { canvas, globalCompositeOperation: 'source-over', soLan: 0, save() {}, restore() { cat = null; }, beginPath() {}, rect(...r) { cat = r; }, clip() {},
+    clearRect(x, y, w, h) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) canvas.diem[j * W + i] = 0; },
+    drawImage(img, x, y, w = img.width, h = img.height) {
+      if (img === canvas) { const cu = canvas.diem.slice(); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const [a, b] = [i - x, j - y]; canvas.diem[j * W + i] = a >= 0 && b >= 0 && a < W && b < H ? cu[b * W + a] : 0; } return; }
+      g.soLan++;
+      if (img.diem) { canvas.diem = img.diem.slice(); return; }
+      for (let j = Math.max(0, Math.round(y)); j < Math.min(H, Math.round(y + h)); j++) for (let i = Math.max(0, Math.round(x)); i < Math.min(W, Math.round(x + w)); i++) {
+        if (cat && (i < cat[0] || j < cat[1] || i >= cat[0] + cat[2] || j >= cat[1] + cat[3])) continue;
+        canvas.diem[j * W + i] = img.ma + ((i - Math.round(x)) % 3);
+      }
+    } };
+  canvas.getContext = () => g;
+  return canvas;
+}
+
+test('dải mới lộ: đi phải lộ mép phải, đứng yên không vẽ gì, nhảy xa thì vẽ cả tấm', () => {
+  assert.deepEqual(daiMoi(3, 0, 40, 20), [[37, 0, 3, 20]]);
+  assert.deepEqual(daiMoi(-3, 2, 40, 20), [[0, 0, 3, 20], [0, 18, 40, 2]]);
+  assert.deepEqual(daiMoi(0, 0, 40, 20), []);
+  assert.deepEqual(daiMoi(30, 0, 40, 20), [[0, 0, 40, 20]]);
+});
+
+test('cuộn nhiều bước ra đúng hình như vẽ mới, hình về muộn thì được vẽ bù', () => {
+  const [W, H] = [192, 108]; // một phần mười màn
+  const S = 1920 / W;
+  const manh = Array.from({ length: 30 }, (_, i) => ({ img: { ma: 10 * (i + 1) }, box: { x0: ((i * 37) % 60) * 10 * S - 2000, y0: ((i * 53) % 40) * 10 * S - 1500, x1: ((i * 37) % 60) * 10 * S - 2000 + 70 * S, y1: ((i * 53) % 40) * 10 * S - 1500 + 50 * S } }));
+  const moi = (x, y) => { const g = giay(W, H).getContext(); createCuon({ makeCanvas: giay }).ve(g, manh, x, y, 1, 'a'); return g.canvas.diem; };
+  const c = createCuon({ makeCanvas: giay });
+  const g = giay(W, H).getContext();
+  let cho = manh[4].img;
+  for (const [x, y] of [[0, 0], [30, 0], [70, -20], [40, 50], [40, 50], [600, 400], [610, 390]]) {
+    c.ve(g, manh, x, y, 1, 'a', (img) => img === cho);
+    if (x === 70) cho = null;
+    if (x === 40 || x >= 600) assert.deepEqual(g.canvas.diem, moi(x, y), `lệch ở ${x}, ${y}`);
+  }
+});

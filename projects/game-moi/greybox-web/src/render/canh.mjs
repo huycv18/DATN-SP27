@@ -3,7 +3,8 @@
 import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf, soanDecor } from './lop.mjs';
-import { mucDen } from '../data/cai-dat.mjs';
+import { mayCham, mucDen } from '../data/cai-dat.mjs';
+import { createCuon } from './cuon.mjs';
 import { vaoTrong } from './khong-gian.mjs';
 import { nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
@@ -78,7 +79,7 @@ const GAN_CUA = 25; // u, tới gần cửa vào hay ra Cinder chừng này thì
 const GAN_PHONG = 10; // u, còn cách phòng kế chừng này thì chuẩn bị hình của nó, gần hai giây bay
 const NHIP_XIN = 10; // khung, xin một lần là đủ, kho giữ hình 1,5 giây
 
-export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
+export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: taoCanvas = null }) {
   // Map chuyến kế vừa dựng xong ở trạm: rải luôn lớp nền của nó.
   ctx.events?.on('map:soan-xong', ({ map }) => hang.xep(() => soanDecor(ctx.data, map, ctx.rng, ctx.params)));
   let duoc = new Set();
@@ -119,7 +120,10 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   let banCu = null;
   let nho = null;
   let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
-  const ve = (cam, ds, P, { time = 0, che = null } = {}) => {
+  const cuon = new Map(); // lớp sâu -> tấm đệm cuộn, chỉ dùng khi trình duyệt vẽ bằng CPU (GD-130)
+  const CHO_HINH = { width: 1 };
+  // gom: mảng nhận hình đứng yên thay vì vẽ ngay
+  const ve = (cam, ds, P, { time = 0, che = null, gom = null } = {}) => {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     const prof = profilesOf(ctx.data, ctx.params);
@@ -136,6 +140,11 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
       const img = SAU.includes(lop) && prof[lop] ? banMo(entry, lop, { ...prof[lop], Fog: 0 }) : entry.img;
+      if (gom && tam && mo === 1 && !goc && !entry.room.chop) { // cả lớp trượt cùng tốc độ, chỉ khác chỗ gốc
+        const [gx, gy] = doanTroi(prof[lop]?.Parallax ?? 1, tam, { x: 0, z: 0 }, P);
+        gom.push({ img: !img || nong.laTrong(img) ? CHO_HINH : img, box: { x0: box.x0 + gx, y0: box.y0 + gy, x1: box.x1 + gx, y1: box.y1 + gy } });
+        continue;
+      }
       if (!img || nong.laTrong(img)) continue; // chưa giải nén xong thì để nền tối, không khựng
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
@@ -220,7 +229,16 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
     sau(cam, ds, P, ban, lop, time) {
       if (ban !== banCu) { nuong.clear(); nangNuong = 0; banCu = ban; }
-      ve(cam, loc(ds, lop), P, { time });
+      const f = profilesOf(ctx.data, ctx.params)[lop]?.Parallax ?? 1;
+      const gom = mayCham() && taoCanvas ? [] : null;
+      const lopNay = loc(ds, lop);
+      if (!gom) { ve(cam, lopNay, P, { time }); return; }
+      const song = lopNay.filter((d) => (tranhVung.get(d.entry.room.id) ?? 1) !== 1 || !d.entry.room.tam || d.entry.room.chop || d.entry.room.nhip || d.entry.room.quay);
+      ve(cam, lopNay.filter((d) => !song.includes(d)), P, { time, gom });
+      if (!cuon.has(lop)) cuon.set(lop, createCuon({ makeCanvas: taoCanvas }));
+      const du = [...tranhVung].filter(([, v]) => v === 1).map(([v]) => v).join();
+      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${du}`, (img) => img.width <= 1);
+      ve(cam, song, P, { time });
     },
     sang(cam, ds, P, time) {
       if (!mucDen()) return;

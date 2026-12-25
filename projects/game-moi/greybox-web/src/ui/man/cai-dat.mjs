@@ -3,7 +3,7 @@
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
-import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, coGiaoDien, giuHayBam, goiY, giamChuyenDong, giamNhapNhay, mucAm } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, coGiaoDien, giuHayBam, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo } from '../../data/cai-dat.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 
 export const id = 'cai-dat';
@@ -41,6 +41,8 @@ const TRANG = [
       ta: 'Kéo tới khi vừa đủ nhìn thấy cảnh phía sau.' },
     { id: 'chat', ten: 'Chất lượng hình', gia: chatLuong, md: MAC_DINH.chatLuong, ds: [['nhe', 'Nhẹ máy'], ['vua', 'Cân bằng'], ['dep', 'Đẹp nhất']], dat: dat('chatLuong'),
       ta: 'Đặt nhanh bụi và đèn theo sức máy.' },
+    { id: 'toc-do', ten: 'Tốc độ khung hình', gia: tocDo, md: MAC_DINH.tocDo, ds: [['tu', 'Tự động'], ['60', '60'], ['man', 'Theo màn hình']], dat: dat('tocDo'),
+      ta: 'Tự động vẽ mượt hết mức máy kịp. Chọn 60 để máy mát và đỡ tốn pin.' },
     { id: 'co', ten: 'Cỡ chữ và nút', gia: coGiaoDien, md: MAC_DINH.coGiaoDien, ds: CO_GIAO_DIEN.map((v) => [v, `${Math.round(v * 100)}%`]),
       dat: (v) => { datCaiDat({ coGiaoDien: v }); apCoGiaoDien(v); },
       ta: 'Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên.' },
