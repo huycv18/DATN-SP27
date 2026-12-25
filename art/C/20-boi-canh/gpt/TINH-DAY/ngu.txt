@@ -1,0 +1,11 @@
+Reference image 1 is a close crop of one finished room of a 2.5D isometric space salvage game: a small sleeping room, the first sleeping pod open with a made bed inside, closed pods beside it, a crate with a plant and a mug, a folded blanket, an amber cage lamp, a wall monitor.
+Reference image 2 shows the same open pod in more detail, in a cold and broken state: copy the SHAPE of the pod and of its tall open glass lid, not its cold and broken state.
+
+DRAW a calm evening picture of this corner of the room, crisp and detailed, same camera angle, filling the whole picture edge to edge: "the day is done, the bed is waiting".
+- HERO in the middle, large: the open sleeping pod, clean and repaired, its big glass lid standing up, clear glass without frost. The bed is EMPTY and freshly made: a plump pillow, a thick soft quilt with one corner turned down, inviting. A soft warm light comes from inside the pod head.
+- Left of it the crate with the little green plant, a steaming mug and a small closed book. In front the neatly folded blanket.
+- Right of it one closed pod, tidy, with a tiny soft blue standby light. Behind them the wall with neat pipes, one monitor with a slow calm blue pulse line, and one amber cage lamp glowing gently.
+- Floor: the same violet tiles, clean, a thin pale blue light strip along the pods.
+LIGHT: warm, dim and cosy, amber pools around the pod and the lamp, soft violet shadows towards the picture edges. No cold mist, no ice, no cracks, no damage.
+CAMERA LOCK: same orthographic isometric angle, no perspective. Landscape 3:2, everything filled with room, no empty background, nothing important near the edges.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain. No people, no creatures, no text, no letters, no numbers, no logos, no frame.
