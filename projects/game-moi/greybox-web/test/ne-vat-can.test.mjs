@@ -145,3 +145,18 @@ test('rải quái: sinh cách vật cản ít nhất 1 u, đông đúng đích, 
     for (const c of creatures) if (L.AttackerContentIDs.includes(c.contentId)) assert.ok(xa(c) >= L.AttackerMinDistanceFromEmber, `${c.id} cách bến ${xa(c).toFixed(0)} u`);
   }
 });
+
+test('không sinh lại trong chuyến (D-EXP-50): con đã bắt hay đã chết thì trống tới hết chuyến', () => {
+  assert.equal(data.SpawnProfile[0].RespawnWithinExpedition, false);
+  ctx.events.emit('map:request', { layout: 'seed', seed: 2 });
+  const nhom = ctx.map.creatures.find((c) => c.contentId === 'DL-G01' && c.count >= 6);
+  datMot('DL-G01', { x: nhom.x, z: nhom.z }, { x: nhom.x + 5, z: nhom.z }, 6);
+  const [a, b] = ctx.creatures;
+  ctx.events.emit('creature:captured', { id: a.id });
+  ctx.events.emit('creature:damage', { id: b.id, amount: 999, source: 'TOL-603' });
+  assert.equal(ctx.creatures.length, 4);
+  for (let i = 0; i < 120 / DT; i++) step({});
+  assert.equal(ctx.creatures.length, 4);
+  ctx.events.emit('trip:reset', {});
+  assert.equal(ctx.creatures.length, 6, 'chuyến sau đủ lại');
+});
