@@ -240,7 +240,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 +----------------------------------------------------------------------+
 ```
 
-Trạng thái phản hồi khi đang bắt (HUD-20). Ngưỡng sao, thời gian bám và Grace Period lấy từ config, số TBD-12.
+Trạng thái phản hồi khi đang bắt (HUD-20). Tê liệt không vẽ vòng của HUD-20: thời gian còn lại đọc trên lục giác năng lượng quanh con vật, mất dần từng cạnh, thẻ chữ "Tê liệt" giữ nguyên (PROPOSED, GD-121). Ngưỡng sao, thời gian bám và Grace Period lấy từ config, số TBD-12.
 
 | Trạng thái | Kích hoạt | Người chơi thấy và nghe | Kết thúc |
 |---|---|---|---|
