@@ -138,21 +138,30 @@ BANG = {"TOL-603": ("Đệm vai", "Đệm má", "Khung báng"), "TOL-602": ("Đ�
 CHEO = ("TOL-601", "TOL-602", "TOL-603", "TOL-605")
 
 
-def icon(ma):
-    """Icon 128 px, hình chiếm 88% cạnh. Món dài xoay cho đầu làm việc chĩa lên trái 45 độ (tranh gốc chúc xuống 14 độ)."""
+def hinh_icon(ma):
+    """Hình lớn để làm icon: gộp từ file nhiều lớp, súng dài bỏ báng, sạch vụn rời."""
     f = T / f"{ma}-{MON[ma][1]}.pcraft"
     im = dc.fv.thu(f, *[("tat", t) for t in (*BANG[ma], "Miếng nối")]) if ma in BANG else dc.fv.gop(f)
     a = np.array(im)
     l, _ = nd.label(a[..., 3] > 40)
-    a[..., 3] *= nd.binary_dilation(l == np.bincount(l.ravel())[1:].argmax() + 1, iterations=2)  # bỏ vụn rời
+    a[..., 3] *= nd.binary_dilation(l == np.bincount(l.ravel())[1:].argmax() + 1, iterations=2)
     im = Image.fromarray(a)
+    return im.crop(im.getbbox(alpha_only=True))
+
+
+def dat_icon(im, ma):
+    """Icon 128 px, hình chiếm 88% cạnh. Món dài xoay cho đầu làm việc chĩa lên trái 45 độ (tranh gốc chúc xuống 14 độ)."""
     if ma in CHEO:
         im = im.rotate(-59, Image.BICUBIC, expand=True)
     im = ImageOps.contain(im.crop(im.getbbox(alpha_only=True)), (113, 113), Image.LANCZOS)
     o = Image.new("RGBA", (128, 128))
     o.paste(im, ((128 - im.width) // 2, (128 - im.height) // 2))
     assert max(im.size) == 113
-    o.save(T / "xuat" / f"{ma}_icon.webp", quality=90, alpha_quality=100, method=6)
+    return o
+
+
+def icon(ma):
+    dat_icon(hinh_icon(ma), ma).save(T / "xuat" / f"{ma}_icon.webp", quality=90, alpha_quality=100, method=6)
 
 
 def rieng():

@@ -1,0 +1,11 @@
+The image shows two finished toy-like game gadget illustrations on a flat green background. Edit it: turn each gadget into its upgraded second-tier version. Anyone who knows the first version must recognise the same gadget at once, and see at a glance that this one is the stronger, better-built model.
+
+Keep for both: its place in the image, tilt, facing direction (front pointing left), overall layout, drawing style, thin dark navy outline, soft cel shading, stitched seams, small rivets, and its accent colour (brown with pale cyan for the top one, purple for the bottom one). They must not touch each other and must stay fully inside the image with a clear green gap around them. Do not add a shoulder stock at the back.
+
+The same upgrade mark on both: one wide, thick polished amber-gold metal band wrapped around the rear end of the ivory body, raised above the surface, same width and same colour (#F2A21D) on both, plus the same amber-gold metal on the most important new part. It must read clearly when the picture is tiny.
+
+Upgrades must change the silhouette, big and chunky, not small surface details:
+Top, brown plasma gadget: the glowing cyan front tube is about twice as thick with heavy amber-gold rings around it. The brown viewing scope on top is clearly bigger and fatter with a larger cyan front lens. The glowing cyan energy cell under the body is a much bigger rounded drum.
+Bottom, purple sleep-dart gadget: the purple gas tank under the front tube is clearly larger, with amber-gold straps, but the front tube stays visible above it. A row of four spare purple-feathered darts stands in a rack along the top of the ivory body, feathers sticking up above the outline.
+
+Background stays one perfectly flat solid green #00C83C everywhere, also inside handles and gaps between parts. No shadows, no glow or haze outside the outlines, no text, no numbers, no letters, no people, no hands.

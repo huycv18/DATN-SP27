@@ -1,0 +1,13 @@
+The image shows four finished game item illustrations on a flat magenta background. Edit it: turn each item into its upgraded second-tier version. Anyone who knows the first version must recognise the same item at once, and see at a glance that this one is the stronger, better-built model.
+
+Keep for every item: its place in the image, tilt, facing direction (working end pointing left), overall layout, drawing style, thin dark navy outline, soft cel shading, stitched seams, small rivets, and its accent colour (blue, green, teal, olive). Items must not touch or overlap each other and must stay fully inside the image. Leave a clear magenta gap around each item.
+
+The same upgrade mark on all four items: one wide, thick polished amber-gold metal band wrapped around the rear end of the ivory body, raised above the surface, same width and same colour (#F2A21D) on every item, plus the same amber-gold metal on the most important new part of each item. It must read clearly when the picture is tiny.
+
+Upgrades must change the silhouette, big and chunky, not small surface details:
+Top left, blue capture launcher: the three jointed fingers are much thicker and longer, heavy-duty, opening wider, with amber-gold hinge joints. The plasma ball is bigger and brighter. Two blue gas bottles side by side on its back instead of one, both clearly visible, one stacked above the other.
+Top right, green drill: a two-stage drill bit, a slim fast front cone stepping up into a second much wider rear cone with deeper blades, separated by an amber-gold ring. A round grey motor housing with cooling fins sits on top of the ivory body.
+Bottom left, teal heating blade: the blade is about a third longer and broader, glowing much hotter, bright yellow to almost white along the cutting edge fading to orange. A thick amber-gold heat pipe runs along the handle from the rear ivory pod and into the blade.
+Bottom right, olive disc saw: the cutting disc has far fewer, much larger and sharper hooked teeth, amber-gold tipped. The olive guard over the disc is thicker, double layered, and a second heavy shield plate protects the front lower side of the arm.
+
+Background stays one perfectly flat solid magenta #FF00FF everywhere, also inside handles and gaps between parts. No shadows, no glow or haze outside the outlines, no text, no numbers, no letters, no people, no hands.
