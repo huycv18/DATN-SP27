@@ -83,7 +83,7 @@ K13 Cinder chưa được duyệt, nhưng bản mặt bằng nháp cũng đã c�
 | ART-72 | Ánh sáng và bóng đổ, ba nơi mẫu (GD-120) | - | - | concept, art-tech | Xong 25/12: bản 106, chỉnh mười chỗ, đèn ngoài trời lượt cuối (47fc76ca). Chưa xem lúc đang bay và ban đêm |
 | ART-73 | Tờ dáng cầm vũ khí cho model 3D (GD-122), Rifle và Tether trước | - | - | concept, artist-2d | Đóng 25/12: Tech Lead dựng xong bảy món 3D, Lead duyệt dáng cầm. Tờ Rifle, Tether ở `C/23-dang-cam/` |
 | ART-74 | Bảng dáng hiệu ứng nhóm A, bảy dụng cụ (GD-121) | - | - | motion, artist-2d | Xong 25/12: đủ bốn nhóm A, B, C, D, Dev 5 dựng, Art Lead soi |
-| ART-75 | Vũ khí bậc 2, chỉ icon (GD-114) | - | - | artist-2d | Sáu icon duyệt 25/12 (e97edc9d), tờ so `art/C/20-vu-khi/bac-2/so-bac-1-2.png`. Còn vá icon Rifle bậc 1, chép vào game, Tech Lead nối |
+| ART-75 | Vũ khí bậc 2, chỉ icon (GD-114) | - | - | artist-2d | Xong phần Art 25/12 (e97edc9d, d2553696), icon Rifle bậc 1 đã vá. Chờ Tech Lead nối, rồi chụp Xưởng và thanh dụng cụ |
 | ART-76 | Cảnh Cảng giờ giao thương theo tranh mới (GD-123) | - | - | concept, artist-2d | Xong 25/12, vào bản 110 |
 | ART-77 | Ảnh cảnh mở đầu, buồng ngủ đông theo phòng mới | - | - | concept | Xong 25/12 (17962f74, 9278e757) |
 | ART-78 | Bên trong bụng tàu xác (GD-113): sàn, vách, đồ sát vách theo nét mới | - | - | concept, artist-2d | Xong 25/12 (b0c21078, 06f670ed), đã nối vào game. Ảnh `art/C/25-long-keel/` |
