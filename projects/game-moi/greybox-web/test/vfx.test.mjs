@@ -317,6 +317,44 @@ test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo
   assert.equal(lenh('fill'), 0, 'tàn hết');
 });
 
+test('cảnh vật: khoáng sản lấp lánh ở gần, Beacon dò sóng, sửa phòng đang đứng thì sóng lan và vách xa sáng sau, tàu cập xong kẹp neo đóng', () => {
+  const dem = (b) => b.log.filter(([k]) => ['fill', 'stroke'].includes(k)).length;
+  const bay = (x, vat) => {
+    const ctx = tao('TOL-601', { creatures: [] });
+    Object.assign(ctx.map, vat === 'node' ? { nodes: [{ id: 'n', kind: 'Node', x, z: 0 }] } : { beacons: [{ id: 'b', active: true, x, z: 1 }] });
+    const dc = createDungCu(ctx, { calm: () => false });
+    let n = 0;
+    for (let t = 1; t < 7; t += 0.02) { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); n += dem(b); }
+    return n;
+  };
+  for (const vat of ['node', 'beacon']) assert.ok(bay(3, vat) > 0 && bay(60, vat) === 0, `${vat}: ở gần thì có, ngoài khung thì không`);
+
+  const g = { where: 'station', rooms: { KH04: false }, milestones: {}, equipment: {} };
+  const ctx = tao(null, { game: g, tram: { phong: 'KH04' }, render: {} });
+  const dc = createDungCu(ctx, { calm: () => false });
+  const tram = (t) => { const b = but(); dc.veCanh(b.g, cam, t); return b; };
+  tram(1);
+  assert.equal(dem(tram(1.02)), 0);
+  g.rooms.KH04 = true;
+  tram(1.04);
+  const vach = (t) => new Set(tram(t).log.filter(([k]) => k === 'moveTo').map(([, x, y]) => `${Math.round(x)},${Math.round(y)}`)).size;
+  assert.ok(ctx.render.denTam && vach(1.2) > 0, 'máy tóe tia trước');
+  const luc = [1.5, 1.7, 1.9, 2.1, 2.3, 2.5].map(vach);
+  assert.ok(luc[0] === 0 && Math.max(...luc) > 0 && dem(tram(4)) === 0, `rồi sóng tới vách, sau đó hết: ${luc}`);
+  assert.equal(dem(tram(4.02)), 0, 'không lặp lại');
+
+  const tau = { id: 1, type: 'TA02', state: 'docking', timer: 1 };
+  Object.assign(ctx, { trade: { time: 0, docks: [{ ship: tau }], layout: { docks: [{ x: 0, z: 4 }] } }, c1: { ...c1, so: { Ship: { c1: { DockingDuration: 3, UndockingDuration: 2 } } } } });
+  g.where = 'port';
+  let ham = 0;
+  for (let i = 0; i < 30; i++) { ctx.trade.time += 0.02; tau.timer -= 0.02; ham += dem(tram(5 + i * 0.02)); }
+  assert.ok(ham > 0, 'đang cập thì phụt hãm');
+  tram(7);
+  tau.state = 'waiting';
+  tram(7.02);
+  assert.ok(dem(tram(7.06)) > 0 && dem(tram(9)) === 0, 'kẹp neo đóng một lần');
+});
+
 test('chớp nòng bám nòng lúc súng đang nâng lên, sau 0,15 giây thì thôi', () => {
   const v = createVfx(tao('TOL-603'), { calm: () => false });
   const nong = { x: 0, z: 0, h: 0.7 };

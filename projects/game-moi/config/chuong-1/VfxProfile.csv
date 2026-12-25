@@ -130,3 +130,23 @@ shake_phase,boss:phase,,,Peak,Target,Shake,1,0,0.5,0,0,0,0,0,0.083,,#FFFFFF,Norm
 phase_dust,boss:phase,,Roar,Peak,Target,Puff,26,0,1,8,1.5,0,360,0,0.2,0.65,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Gầm: sóng đẩy bụi ra khắp sàn
 phase_rubble,boss:phase,,Roar,Peak,Target,Plate,14,0,1.1,9,2.4,0,360,0,0.2,0.16,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Mảnh vụn trên sàn văng ra
 phase_wave,boss:phase,,Roar,Peak,Target,Wave,1,0,0.6,0,0,0,0,0,1.2,5.5,#FFF3D8|#D8C8B0|#A8947C,Normal,3,Under,PROPOSED,
+node_glint,node:glint,,,Peak,Target,Glint,1,0,0.5,0,0,0,0,0,0.34,,#FFFFFF|#E4F6FF|#BFEAFF,Normal,0,Over,PROPOSED,Khoáng sản lấp lánh. Mỗi node 2.6 tới 5.2 giây một lần
+beacon_ping,beacon:ping,,,Peak,Target,Wave,1,0,1,0,0,0,0,0,0.3,1.7,#BDF2FF|#50DCFF|#2A6FA8,Normal,1.2,Under,PROPOSED,Recall Beacon dò sóng mỗi 2.4 giây
+beacon_ping_echo,beacon:ping,,,Fade,Target,Wave,1,0.28,1,0,0,0,0,0,0.3,1.3,#50DCFF|#2A6FA8,Normal,0,Under,PROPOSED,
+beacon_found_wave,beacon:found,,,Peak,Target,Wave,1,0,0.7,0,0,0,0,0,0.3,3.2,#FFFFFF|#BDF2FF|#50DCFF,Normal,2.5,Over,PROPOSED,Thấy Beacon lần đầu
+beacon_found_spark,beacon:found,,,Fade,Target,Spark,9,0,0.6,4.5,4,0,360,0,0.4,,#FFFFFF|#BDF2FF|#50DCFF,Normal,0,Over,PROPOSED,
+recall_hold,recall:hold,,,Peak,Path,Beam,3,0,1,3.5,0,0,0,0,0.05,,#50DCFF,Normal,1.4,Over,PROPOSED,Đang giữ Recall: tia nối Beacon với người
+recall_cancel,recall:cancel,,,Fade,Target,Shard,7,0,0.45,3.2,4,0,360,0,0.16,0.07,#BDF2FF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Bỏ giữa chừng: vòng vỡ
+airlock_jet,airlock:vent,,,Peak,Muzzle,Puff,6,0,0.7,3.4,2.4,0,50,0,0.09,0.32,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Cửa khí xì hơi hai bên lúc bước ra hay qua cửa
+airlock_mist,airlock:vent,,,Fade,Muzzle,Puff,4,0.12,1.3,1,1.6,0,240,0,0.2,0.5,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Under,PROPOSED,
+machine_spark,machine:on,,,Windup,Target,Spark,10,0,0.4,5,5,0,360,0,0.45,,#FFFFFF|#FFE9B0|#FFB43C,Normal,1.6,Over,PROPOSED,Máy bật nguồn
+machine_steam,machine:on,,,Fade,Target,Puff,6,0.1,0.9,1.2,2,0,360,0,0.14,0.45,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,
+machine_ring,machine:on,,,Peak,Target,Wave,1,0.1,0.35,0,0,0,0,0,0.2,0.8,#FFFFFF|#CFF0FF|#7FC8F0,Normal,2.4,Over,PROPOSED,
+room_wave,room:repaired,,,Peak,Target,Wave,1,0.25,1,0,0,0,0,0,0.12,0.95,#FFFFFF|#CFF0FF|#7FC8F0,Normal,3,Over,PROPOSED,Sóng sáng lan từ máy ra vách. Size là phần của bán kính phòng
+room_wave_echo,room:repaired,,,Fade,Target,Wave,1,0.55,1,0,0,0,0,0,0.12,0.8,#CFF0FF|#7FC8F0|#3E7AB0,Normal,0,Over,PROPOSED,
+room_wall,room:wall,,,Fade,Path,Pulse,1,0.35,0.55,0,0,0,0,0,0.07,,#FFFFFF|#CFF0FF|#7FC8F0,Normal,0.8,Over,PROPOSED,Mép vách sáng lên khi sóng tới. Vách xa sáng sau
+ship_retro,ship:retro,,,Windup,Muzzle,Puff,2,0,0.5,2.6,3,0,40,0,0.1,0.34,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Tàu hãm trước khi cập: phụt về phía dock
+ship_clamp,ship:docked,,Clamp,Peak,Target,Spark,8,0,0.35,5,5,0,200,0,0.42,,#FFFFFF|#FFE9B0|#FFB43C,Normal,1.2,Over,PROPOSED,Kẹp neo đóng
+ship_settle_puff,ship:docked,,Settle,Fade,Muzzle,Puff,7,0.05,0.9,1.6,2.4,0,360,0,0.1,0.3,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Bụi bật ra lúc tàu dừng hẳn
+ship_settle_wave,ship:docked,,Settle,Peak,Target,Wave,1,0,0.5,0,0,0,0,0,0.6,1.9,#FFFFFF|#CFF0FF|#7FC8F0,Normal,0,Under,PROPOSED,
+ship_leave,ship:leave,,,Fade,Target,Puff,10,0,0.8,3,2.4,0,70,0,0.14,0.5,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Under,PROPOSED,Tàu rời bến

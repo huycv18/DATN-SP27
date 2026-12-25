@@ -37,7 +37,7 @@ import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
-import { drawPort } from './cang.mjs';
+import { drawPort, portCamera } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
@@ -1097,7 +1097,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
           dat,
-          sauCanh: nhanSang,
+          sauCanh: () => { dungCu.veCanh(g, portCamera(cam), time); nhanSang(); },
         });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;

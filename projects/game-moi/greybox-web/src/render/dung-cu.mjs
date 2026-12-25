@@ -2,6 +2,7 @@
 import { banTay, dauNong } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
 import { createHieuUngNguoi } from './hieu-ung-nguoi.mjs';
+import { createHieuUngCanh } from './hieu-ung-canh.mjs';
 import { choLoi, createHieuUngSong } from './hieu-ung-song.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { raySolid } from '../gear/geometry.mjs';
@@ -109,6 +110,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let gio = 0;
   const vfx = createVfx(ctx, { calm, makeCanvas });
   const nguoi = createHieuUngNguoi(ctx, vfx, { calm, makeCanvas });
+  const canhVat = createHieuUngCanh(ctx, vfx);
   const song = createHieuUngSong(ctx, vfx, { calm, hinh, makeCanvas });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
@@ -240,12 +242,15 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       if (ctx.render) ctx.render.denTam = vfx.den(); // GD-120, đặt trước lúc phủ sáng
       if (cua) capNguon(cua);
       cua = null;
+      canhVat.ngoai(g, ctx.game && ctx.player, time, Math.max(0, time - gioVe));
       song.duoi(g, cam, time);
       vfx.ve(g, 'Under');
     },
     /** Trong trạm và ở cảng không có súng: chỉ vẽ hiệu ứng của cảnh. */
     veCanh(g, cam, time) {
-      vfx.khung(cam, time);
+      vfx.khung(cam, time, ctx.game?.where ?? 'station');
+      if (ctx.render) ctx.render.denTam = vfx.den();
+      canhVat.trong(time);
       vfx.ve(g, 'Under');
       vfx.ve(g, 'Over');
     },

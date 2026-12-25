@@ -65,6 +65,14 @@ const HAT = {
     g.fillStyle = o.mau; g.fill();
     g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, o.c * 0.22)); g.stroke();
   },
+  Glint(g, o) { // ánh lấp lánh: sao bốn cánh nhọn, bừng lên rồi tắt
+    const c = o.c * Math.sin(o.p * Math.PI);
+    if (c < 1) return;
+    const cung = (k) => { g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + o.p * 0.5; const r = c * k * (i % 2 ? 0.16 : i % 4 ? 0.65 : 1); g.lineTo(o.x + Math.cos(a) * r, o.y + Math.sin(a) * r); } g.closePath(); };
+    cung(1.12); g.fillStyle = MUC; g.fill();
+    cung(1); g.fillStyle = o.mau; g.fill();
+    cung(0.55); g.fillStyle = '#FFFFFF'; g.fill(); // vật cảnh
+  },
   Crystal(g, o) { // mảnh tinh thể: thoi dài hai mặt sáng tối, xoay
     const a = o.hat * TAU + (o.hat - 0.5) * 7 * o.p;
     const [c, s] = [Math.cos(a) * o.c, Math.sin(a) * o.c];
@@ -527,7 +535,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     const v = d.toc * (d.so > 1 ? 0.55 + 0.45 * ngau() : 1);
     o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1; o.ma = them.ma ?? 0;
     o.den = den && d.LightRadius > 0;
-    o.d = d; o.luc = gio + d.cho; o.hat = ngau();
+    o.d = d; o.luc = gio + d.cho + (them.tre ?? 0); o.hat = ngau();
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
     o.x = neo.x; o.z = neo.z; o.h = neo.h;
     o.vx = day ? 0 : Math.cos(goc) * v; o.vz = day ? 0 : Math.sin(goc) * v;
@@ -563,10 +571,10 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     },
     /** Rung màn lúc này, u. */
     rung() { const r = man.rung; const p = r ? (gio - r.luc) / r.song : 1; return p >= 0 && p < 1 ? r.co * (1 - p) : 0; },
-    /** Đầu mỗi khung vẽ: nhớ giờ và phép chiếu. */
-    khung(cam, time) {
-      if (map !== ctx.map || time < gio) for (const o of kho) o.d = null; // đổi cảnh hay chuyến mới
-      map = ctx.map;
+    /** Đầu mỗi khung vẽ: nhớ giờ và phép chiếu. canh: cảnh đang vẽ, đổi thì dọn hết hạt vì tọa độ khác hệ. */
+    khung(cam, time, canh = ctx.map) {
+      if (map !== canh || time < gio) for (const o of kho) o.d = null; // đổi cảnh hay chuyến mới
+      map = canh;
       gio = time;
       const [p, x, z, h] = [cam.toScreen(0, 0, 0), cam.toScreen(1, 0, 0), cam.toScreen(0, 1, 0), cam.toScreen(0, 0, 1)];
       Object.assign(C, { gx: p.x, gy: p.y, xx: x.x - p.x, xy: x.y - p.y, zx: z.x - p.x, zy: z.y - p.y, hx: h.x - p.x, hy: h.y - p.y, k: 108 * cam.scale() });
@@ -577,7 +585,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
     /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
-     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. ma: số riêng của tia Fork. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
+     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. ma: số riêng của tia Fork. tre: giây chờ thêm trước khi hiện. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
     phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
