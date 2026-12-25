@@ -219,7 +219,7 @@ export function drawBeam(g, cam, player, beam, creatures, time) {
   const c = creatures.find((o) => o.id === beam.targetId);
   if (!c || !player) return;
   const slip = beam.state === 'slipping';
-  const a = dauDungCu(cam, player);
+  const a = dauDungCu(cam, player, 'TOL-601'); // tia bám chỉ có ở Plasma Tether
   const b = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
   g.lineCap = 'round';
   g.setLineDash(slip ? [8, 10] : [22, 6]);

@@ -2,7 +2,7 @@
 import { test, assert, docJson } from './khung.mjs';
 import { existsSync } from 'node:fs';
 import { napHinhVat, maTheoTen } from '../src/ui/hinh-vat.mjs';
-import { nhipLoai } from '../src/render/dung-cu.mjs';
+import { nhipLoai, NONG, dauDungCu } from '../src/render/dung-cu.mjs';
 
 test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng món', () => {
   const ten = { 'RES-101': 'Mảnh vỏ Cradle', 'TOL-604': 'Mining Drill', 'CGO-151': 'Hàng Driftmoth' };
@@ -116,4 +116,20 @@ test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau 
   const don = (dirDeg) => ({ phase: 'telegraph', dirDeg });
   for (const d of [dang({ state: 'idle' }), dang({ state: 'p1' }, don(0)), dang({ state: 'transition' }), dang({ state: 'p2' }), dang({ state: 'p2' }, don(0)), dang({ state: 'p2' }, don(90)),
     dang({ state: 'p2', exposed: true }), dang({ state: 'p2', staggered: true }), dang({ state: 'dead' })]) assert.ok(co.has(d), d);
+});
+
+test('đầu nòng: số khớp bảng của Art, tia ra ở trước mặt và quay hai bên thì đối xứng', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createCamera } = await import('../src/core/camera.mjs');
+  const bang = readFileSync(new URL('../../ban-giao/art/vu-khi-bac-1.md', import.meta.url), 'utf8');
+  for (const [ma, so] of Object.entries(NONG)) assert.equal(bang.split('\n').find((d) => d.startsWith(`| ${ma} `)).split('|')[5].trim().replace(',', '.'), String(so), ma);
+  const cam = createCamera();
+  const o = Math.SQRT1_2;
+  const [phai, trai] = [[o, -o], [-o, o]].map(([faceX, faceZ]) => { // sang phải và sang trái màn
+    const pl = { x: 0, z: 0, faceX, faceZ };
+    const [tay, dau] = [dauDungCu(cam, pl), dauDungCu(cam, pl, 'TOL-603')];
+    return [dau.x - tay.x, dau.y - tay.y];
+  });
+  assert.ok(phai[0] > 60 && Math.abs(phai[0] + trai[0]) < 0.01, `${phai} ${trai}`);
+  assert.ok(phai[1] > 0 && Math.abs(phai[1] - trai[1]) < 0.01, 'nòng chúc xuống ở cả hai bên');
 });

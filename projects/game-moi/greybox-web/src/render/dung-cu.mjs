@@ -24,11 +24,18 @@ function huong(cam, pl) {
   return { a, x: (b.x - a.x) / L, y: (b.y - a.y) / L };
 }
 
-/** Đầu dụng cụ trên màn: nơi tia bắt đầu. */
-export function dauDungCu(cam, pl) {
+/** u, ngang từ tay sau tới đầu nòng trên hình: cột "tới đầu nòng" của ban-giao/art/vu-khi-bac-1.md. */
+export const NONG = { 'TOL-601': 0.768, 'TOL-602': 0.817, 'TOL-603': 1.094, 'TOL-604': 0.508, 'TOL-605': 0.9, 'TOL-606': 0.746 };
+const DAY = 0.1; // u, hình được đẩy ra trước tay
+const CHUC = Math.tan((14 * Math.PI) / 180); // nòng trên hình chúc xuống 14 độ
+
+/** Đầu dụng cụ trên màn: nơi tia bắt đầu. ma: dụng cụ đang cầm, không có số đo thì lấy ngay trước tay. */
+export function dauDungCu(cam, pl, ma) {
   const h = huong(cam, pl);
   const k = 108 * cam.scale();
-  return { x: h.a.x + h.x * 0.36 * k, y: h.a.y + h.y * 0.36 * k };
+  const [toi, xuong] = NONG[ma] ? [DAY + NONG[ma] * CO, NONG[ma] * CO * CHUC] : [0.36, 0];
+  const phia = h.x > 0 ? 1 : -1; // hình lật để báng nằm dưới, nòng luôn chúc xuống dưới màn
+  return { x: h.a.x + (h.x * toi - h.y * phia * xuong) * k, y: h.a.y + (h.y * toi + h.x * phia * xuong) * k };
 }
 
 /** Hình dụng cụ xoay theo hướng mặt. Hình gốc quay sang trái. giat: u, súng thụt về phía người. */
@@ -37,7 +44,7 @@ export function veTayCam(g, cam, pl, entry, giat = 0) {
   const k = 108 * cam.scale();
   const s = (k / entry.pxPerU) * CO;
   g.save();
-  g.translate(h.a.x + h.x * (0.1 - giat) * k, h.a.y + h.y * (0.1 - giat) * k);
+  g.translate(h.a.x + h.x * (DAY - giat) * k, h.a.y + h.y * (DAY - giat) * k);
   g.rotate(Math.atan2(h.y, h.x) + Math.PI);
   if (h.x > 0) g.scale(1, -1); // quay sang phải thì lật để báng vẫn nằm dưới
   g.drawImage(entry.img, (-entry.img.width * s) / 2, (-entry.img.height * s) / 2, entry.img.width * s, entry.img.height * s);
@@ -127,7 +134,7 @@ export function createDungCu(ctx, { calm }) {
     },
     ve(g, cam, pl, time, tam) {
       const k = 108 * cam.scale();
-      const dau = pl && dauDungCu(cam, pl);
+      const dau = pl && dauDungCu(cam, pl, dungCuCam(ctx));
       const node = ctx.gear?.mining?.nodeId && ctx.map.nodes.find((n) => n.id === ctx.gear.mining.nodeId && !n.done);
       if (node && dau) {
         const ma = dungCuCam(ctx);
