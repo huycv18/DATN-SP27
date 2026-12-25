@@ -92,12 +92,12 @@ assert html.count("tam/canh-2.png") == 1
 html = html.replace("tam/canh-2.png", "nen/canh-2.png")
 for f in [*N.glob("ngoai-*.png"), *N.glob("goc-*.png")]:
     html = html.replace(f"tam/{f.name}", f"nen/{f.name}")
-# phần dưới: người dùng bỏ sơ đồ trạm, Driftlife, trang bị, vật phẩm và bốn màn luồng chơi, thay bằng ba màn UI to và bốn map
+# phần dưới: người dùng bỏ dòng chân trang, sơ đồ trạm, Driftlife, trang bị, vật phẩm và bốn màn luồng chơi, thay bằng ba màn UI to và bốn map
 for i, (m, tren) in enumerate(MAP.items()):
     Image.open(C / "16-concept-art-v2/boi-canh-moi" / f"{m}.png").convert("RGB").crop((0, tren, 1920, tren + 821)).save(N / f"map-{i}.jpg", quality=95, subsampling=0)
 hang = lambda k, ds: f'<div class="h{k}">{"".join(f'<img src="{x}">' for x in ds)}</div>'
 duoi = '<div class="duoi">' + hang(3, [f"tam/man-{i}.jpg" for i in range(3)]) + hang(2, ["nen/map-0.jpg", "nen/map-1.jpg"]) + hang(2, ["nen/map-2.jpg", "nen/map-3.jpg"]) + "</div>\n"
-html, n = re.subn(r'<div class="cot a">.*(?=<div class="chan">)', duoi, html, flags=re.S)
+html, n = re.subn(r'<div class="cot a">.*<div class="chan">.*?</div>', duoi, html, flags=re.S)
 assert n == 1
 anh = lambda t: f"background:url(nen/{t}.jpg) 0 0/100% 100%"
 html = html.replace("</style>", f"""
