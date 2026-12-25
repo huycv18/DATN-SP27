@@ -12,6 +12,7 @@ const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
 const diem = cho.filter((c) => c.includes(':')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const het = cho.includes('het'); // het: quét cả khung chữ nhật với bước của kiem-vung.mjs, liệt kê mọi khung trống quá 15%
+const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
 mkdirSync(ra, { recursive: true });
 const trong = `import { quet, trongVong } from '/tools/canh/quet-trong.mjs';
@@ -22,11 +23,13 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
   const lop = ctx.render.overlays.splice(0);
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
-    [cam.x, cam.z] = [x, z];
+    [cam.x, cam.z] = ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
+    if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
     renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);
+  if (${cinder}) { await bao('xong', JSON.stringify({ phong: ctx.map.zones.length, anh: greybox.images.size })); return; }
   for (const m of ctx.c1.SpaceMood) for (const k of Object.keys(m)) if (/^(Dust(Back|Mid|Front)|Star)Percent$/.test(k)) m[k] = 0;
   const b = ctx.map.bounds; const k = await quet(greybox, ${het} ? { buoc: Math.sqrt(((b.maxX - b.minX) * (b.maxZ - b.minZ)) / 250) } : { buoc: ${buoc}, trong: (x, z) => trongVong(ranh, x, z) });
   await bao('xong', JSON.stringify({ khung: k.khung, coHo: k.ho, phanTram: k.phanTram, hon15: k.moi.filter((r) => r.trong > 0.15).length, qua15: ${het} ? k.moi.filter((r) => r.trong > 0.15).map((r) => [r.x, r.z, Math.round(r.trong * 100), trongVong(ranh, r.x, r.z) ? 'trong' : 'ngoài']) : undefined, nuaTrong: k.moi.filter((r) => r.trong > 0.5).length, teNhat: k.moi.sort((a, b) => b.trong - a.trong).slice(0, 16).map((r) => [r.x, r.z, Math.round(r.trong * 100)]) }));
@@ -37,11 +40,11 @@ const may = createServer(async (req, res) => {
     const m = []; for await (const c of req) m.push(c); const ten = decodeURIComponent(req.url.slice(7)); const b = Buffer.concat(m);
     if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
     res.end();
-  } else if (req.url === '/greybox-web/?map=seed:267') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
+  } else if (req.url === `/greybox-web/?map=${cinder ? 'cinder' : 'seed:267'}`) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
 });
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 const hoSo = mkdtempSync(join(realpathSync.native(tmpdir()), 'edge-')); const EDGE = `${process.env['ProgramFiles(x86)']}/Microsoft/Edge/Application/msedge.exe`;
-const edge = spawn(EDGE, ['--headless=new', '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--no-first-run', '--mute-audio', '--window-size=1920,1080', '--force-device-scale-factor=1', `--user-data-dir=${hoSo}`, `http://127.0.0.1:${may.address().port}/greybox-web/?map=seed:267`], { stdio: 'ignore', windowsHide: true });
+const edge = spawn(EDGE, ['--headless=new', '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--no-first-run', '--mute-audio', '--window-size=1920,1080', '--force-device-scale-factor=1', `--user-data-dir=${hoSo}`, `http://127.0.0.1:${may.address().port}/greybox-web/?map=${cinder ? 'cinder' : 'seed:267'}`], { stdio: 'ignore', windowsHide: true });
 const k = await Promise.race([doi, new Promise((r) => { setTimeout(r, 85000, { loi: 'quá 85 giây' }).unref(); })]);
 spawnSync('taskkill', ['/T', '/F', '/PID', String(edge.pid)], { windowsHide: true, stdio: 'ignore' }); may.closeAllConnections(); may.close();
 try { rmSync(hoSo, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* Edge chưa nhả file */ }
