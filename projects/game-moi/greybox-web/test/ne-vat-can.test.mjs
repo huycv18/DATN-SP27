@@ -145,25 +145,3 @@ test('rải quái: sinh cách vật cản ít nhất 1 u, đông đúng đích, 
     for (const c of creatures) if (L.AttackerContentIDs.includes(c.contentId)) assert.ok(xa(c) >= L.AttackerMinDistanceFromEmber, `${c.id} cách bến ${xa(c).toFixed(0)} u`);
   }
 });
-
-test('con mất đi: cờ RespawnWithinExpedition tắt thì trống tới hết chuyến, bật thì đủ giây mới trôi vào từ ngoài màn, không quá số ban đầu', () => {
-  const P = data.SpawnProfile[0];
-  const L = data.SpawnRules[0];
-  const cu = [P.RespawnWithinExpedition, L.CreatureRespawnDelay];
-  ctx.events.emit('map:request', { layout: 'seed', seed: 2 });
-  const nhom = ctx.map.creatures.find((c) => c.contentId === 'DL-G01' && c.count >= 6);
-  try {
-    for (const bat of [false, true]) {
-      Object.assign(P, { RespawnWithinExpedition: bat });
-      L.CreatureRespawnDelay = 3;
-      datMot('DL-G01', { x: nhom.x, z: nhom.z }, { x: nhom.x + 5, z: nhom.z }, 6);
-      for (const c of ctx.creatures.slice(0, 4)) ctx.events.emit('creature:captured', { id: c.id });
-      for (let i = 0; i < 2.8 / DT; i++) step({});
-      assert.equal(ctx.creatures.length, 2);
-      let moi = null;
-      for (let i = 0; i < 3 / DT; i++) { step({}); if (!moi && ctx.creatures.length > 2) moi = ctx.creatures.slice(2).map((c) => Math.hypot(c.x - ctx.player.x, c.z - ctx.player.z)); }
-      assert.equal(ctx.creatures.length, bat ? 6 : 2);
-      if (bat) assert.ok(Math.min(...moi) > 13, `hiện ra cách người ${Math.min(...moi).toFixed(1)} u`);
-    }
-  } finally { Object.assign(P, { RespawnWithinExpedition: cu[0] }); L.CreatureRespawnDelay = cu[1]; }
-});

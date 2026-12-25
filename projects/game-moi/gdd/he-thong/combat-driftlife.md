@@ -217,7 +217,7 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 46. **Số lượng trộn cá thể lẻ và đàn** theo loài và môi trường (LOCKED D-EXP-35). Nơi đặt và mật độ do [map.md](map.md) giữ. Nguyên tắc rải có kiểm soát theo zone là LOCKED D-EXP-50.
 47. **Đêm dùng đúng 4 loài của ngày**, đổi tỷ lệ và nơi xuất hiện, không mặc định nguy hiểm hơn (LOCKED D-C1-08, D-EXP-54).
 48. **Chọn mục tiêu**: mặc định nhắm người gần nhất (PROTOTYPE). Loài phản công nhắm người vừa đánh nó, nhớ trong 3 giây (REFERENCE).
-49. **Sinh theo chuyến**, không sinh lại trong cùng chuyến, không cạn qua các ngày (REFERENCE K8). Không phạt người chơi hạ nhiều. Đề xuất cho trôi vào lại sau 90 giây ở [map.md](map.md) mục 2.4 ý 13, đang tắt chờ Lead.
+49. **Sinh theo chuyến**, không sinh lại trong cùng chuyến, không cạn qua các ngày (REFERENCE K8). Không phạt người chơi hạ nhiều.
 49b. **Có vật chắn thì vòng qua** (PROPOSED, GD-125). Áp cho mọi loài ở mọi lúc bơi: tuần, đuổi, chạy trốn, quay về, bơi theo đàn. Con vật đi đường ngắn nhất quanh vật cản và giữ phía đã chọn. Nhích không được quá 0,5 giây thì đổi phía. Kẹt quá 3 giây thì bỏ đuổi và quay về. Đàn tách ra vòng qua hai bên rồi nhập lại.
 49c. **Lao trúng vật cản thì khựng**, choáng thêm 0,6 giây trước pha Hồi, có vụn bật ra (PROPOSED, GD-125). Đứng trước tảng đá rồi né là cách tạo lúc đánh trả. Áp cho Sting Krill và Arc Eel, không áp cho Scrapmaw. Số ở `CreatureMovement.csv`: `StuckRepathTime`, `StuckGiveUpTime`, `WallStunDuration`.
 

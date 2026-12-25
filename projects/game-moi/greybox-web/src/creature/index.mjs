@@ -2,7 +2,7 @@
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { TUNE } from './so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
-import { isFree, oDuoc, slide } from './geometry.mjs';
+import { isFree, slide } from './geometry.mjs';
 import { attackStep, endAttack, heSoCham, provoke, separate, setMode, struggle, think } from './behavior.mjs';
 import { createBoss } from './boss.mjs';
 
@@ -106,38 +106,6 @@ function spawnGroup(ctx, st, root, point) {
   return agents;
 }
 
-// Con mất đi (bắt, chết) thì sau CreatureRespawnDelay giây chỗ cũ có chừng ấy con trôi vào từ ngoài màn, không bao giờ quá số ban đầu (GD-125).
-// Chỉ chạy khi SpawnProfile.RespawnWithinExpedition bật, và chỉ ở ngoài trời.
-function ghiMat(ctx, st, a) {
-  if (!ctx.data?.SpawnProfile?.[0]?.RespawnWithinExpedition || ctx.map.scene !== 'wake') return;
-  const goc = a.view.groupId.split('+')[0];
-  st.mat.set(goc, { luc: st.time + ctx.data.SpawnRules[0].CreatureRespawnDelay, contentId: a.view.speciesId, count: (st.mat.get(goc)?.count ?? 0) + 1, anchor: a.anchor });
-}
-
-function troiVao(ctx, st, list) {
-  if (ctx.map.scene !== 'wake') return;
-  for (const [goc, cho] of st.mat) {
-    if (st.time < cho.luc) continue;
-    const root = createRng(hashSeed(ctx.map.seed ?? 0, `vao${++st.calls}`));
-    const { anchor, count, contentId } = cho;
-    const p = ctx.player ?? anchor;
-    let at = null; // chỗ gần nhà nhất mà nằm ngoài khung hình của người
-    for (let k = 0; k < 40 && !at; k++) {
-      const [g, d] = [root() * Math.PI * 2, (k / 40) * TUNE.ngoaiMan * 2];
-      const q = { x: anchor.x + Math.cos(g) * d, z: anchor.z + Math.sin(g) * d };
-      if (Math.hypot(q.x - p.x, q.z - p.z) >= TUNE.ngoaiMan && oDuoc(ctx.map, q.x, q.z, 1 + TUNE.thoang)) at = q;
-    }
-    if (!at) { cho.luc = st.time + 5; continue; }
-    st.mat.delete(goc);
-    for (const a of spawnGroup(ctx, st, root, { id: `${goc}+${st.calls}`, contentId, ...at, count })) {
-      a.anchor = { ...anchor };
-      setMode(a, 'return'); // bơi về nhà cũ
-      list.push(a);
-    }
-    publish(ctx, st);
-  }
-}
-
 const publish = (ctx, st) => { ctx.creatures = [...(st.scenes.get(ctx.map.scene) ?? []).map((a) => a.view), ...(ctx.game ? st.boss.targets() : [])]; };
 
 // Danh sách của cảnh đang đứng, sinh khi vào cảnh lần đầu trong chuyến.
@@ -160,7 +128,6 @@ function restart(ctx, st) {
   st.scenes.clear();
   st.time = 0;
   st.shieldUntil = 0;
-  st.mat.clear();
   ctx.creatures = [];
   current(ctx, st);
   st.boss.reset();
@@ -210,7 +177,7 @@ const stateName = (a) => {
 };
 
 export function init(ctx) {
-  const st = { scenes: new Map(), time: 0, shieldUntil: 0, calls: 0, mat: new Map() }; // mat: nhóm nào thiếu mấy con, bao giờ có con mới
+  const st = { scenes: new Map(), time: 0, shieldUntil: 0, calls: 0 };
   states.set(ctx, st);
   st.boss = createBoss(ctx, summons(ctx, st));
   restart(ctx, st);
@@ -231,7 +198,6 @@ export function init(ctx) {
     if (a) fn(a, list);
   };
   const remove = (a, list) => {
-    ghiMat(ctx, st, a);
     list.splice(list.indexOf(a), 1);
     publish(ctx, st);
   };
@@ -294,7 +260,6 @@ export function step(ctx, dt) {
   const list = current(ctx, st);
   if (!ctx.game) return;
   st.time += dt;
-  if (st.mat.size) troiVao(ctx, st, list);
   const p = ctx.player;
   const thuc = list.filter((a) => a.mode !== 'idle' || !p || a.stasisLeft > 0 || a.wakeLeft > 0 || a.held || a.attack || Math.hypot(a.view.x - p.x, a.view.z - p.z) < TUNE.ngu);
   xepDan(thuc);

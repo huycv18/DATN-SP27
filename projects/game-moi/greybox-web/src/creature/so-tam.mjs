@@ -4,7 +4,6 @@ export const TUNE = {
   scatter: 1.5,          // đàn rải quanh điểm sinh (CreatureToken.ScatterRadius)
   thoang: 1,             // u, chỗ sinh cách vật cản ít nhất chừng này tính từ mép thân (map.md 2.4 ý 10)
   ngu: 40,               // u, con đang bơi thong thả ở xa người hơn chừng này thì đứng yên, khỏi tính
-  ngoaiMan: 16,          // u, nhóm mới hiện ra cách người ít nhất chừng này, quá góc khung hình cỡ 5,7
   wander: 2.0,           // TẠM: bán kính trôi khi AIProfile không ghi PatrolRadius
   standOff: 2.0,         // TẠM: khoảng cách giữ khi chờ hồi chiêu
 };
