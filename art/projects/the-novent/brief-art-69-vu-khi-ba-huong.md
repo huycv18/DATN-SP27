@@ -117,3 +117,5 @@ Lead xem `art/C/20-vu-khi/hai-tay-v1.png` và chọn "Lấy cả ba dáng A".
 | Thermal Cutter | A, lưỡi nung cán dài |
 
 Bước tiếp: bậc 2 của từng món, file nhiều lớp, icon và hình cầm tay từ cùng file, thay hình trong Demo. Điểm cầm hai tay lấy theo số `to_hai_tay.py` in ra. Chưa giao phiên nào, chờ hạn mức.
+
+**GDM 2026-12-25:** chỉ vẽ hình vũ khí rời. Dáng tay cầm hoãn tới khi Lead chốt dùng bộ nhân vật của artist hay bộ trong game. Vẫn ghi hai điểm cầm. Thứ tự: sau ART-71.
