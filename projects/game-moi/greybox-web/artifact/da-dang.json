@@ -67,7 +67,7 @@
   "src/player/movement.mjs": "c3b3a053cfb38959",
   "src/player/params.mjs": "6e09d5c84d90d100",
   "src/player/tow.mjs": "aa471e47cb03a146",
-  "src/render/anh-sang.mjs": "3a6b5cf7d6f519e6",
+  "src/render/anh-sang.mjs": "715a8d424218b1d2",
   "src/render/anh.mjs": "fdb84521275a0920",
   "src/render/bang.mjs": "d0d91b4e2c929a38",
   "src/render/bat.mjs": "efa8bef998fd2a0e",
@@ -183,9 +183,9 @@
   "du-lieu/chuong-1/SpaceMood.csv": "c1ffa9612eada179",
   "du-lieu/chuong-1/SpaceZoneTint.csv": "491a72587fab9aef",
   "du-lieu/chuong-1/SceneLight.csv": "1b8cd701b06fff08",
-  "du-lieu/chuong-1/LightSource.csv": "b8064dbd0e812ee1",
+  "du-lieu/chuong-1/LightSource.csv": "eae41b6d94105452",
   "du-lieu/chuong-1/LightFlicker.csv": "0f7462df3ba7547d",
-  "du-lieu/chuong-1/VfxProfile.csv": "7e06b6c2b61d7544",
+  "du-lieu/chuong-1/VfxProfile.csv": "80aac457f8a736a4",
   "du-lieu/map-dang-a-ten.json": "e19b5912fac4de91",
   "anh/bang-anh.json": "448a7e0cea6a52fd",
   "anh/the-novent-logo.png": "bdef3122e811f40a",
@@ -448,7 +448,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "4211bde46525a9f3",
-  "vo/ban-tin.json": "76e022b7b76eede6",
+  "vo/ban-tin.json": "44883c00513dc71f",
   "index.html": "3bb032a884eaed6d"
  }
 }
