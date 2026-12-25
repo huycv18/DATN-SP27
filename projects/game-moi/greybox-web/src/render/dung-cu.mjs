@@ -1,6 +1,4 @@
-// Dụng cụ trên tay, tia và tia lửa lúc dùng. Node vỡ ở vo-node.mjs. Chỉ đọc ctx, không đổi mô phỏng.
-import { MAU } from './mau.mjs';
-import { path } from './khoi.mjs';
+// Dụng cụ trên tay, và báo cho vfx.mjs biết súng đang làm gì, ở đâu. Node vỡ ở vo-node.mjs. Chỉ đọc ctx, không đổi mô phỏng.
 import { banTay } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
 import { FLY, creatureHeight } from './song.mjs';
@@ -9,8 +7,6 @@ import { weaponStats } from '../gear/c1.mjs';
 
 const CAO = 0.74; // u, độ cao của bàn tay lúc duỗi ra cầm
 const CO = 1; // thu nhỏ hình dụng cụ cho vừa người cao 1 u
-const TIA = { 'TOL-601': '#50DCFF', 'TOL-602': '#C79BFF', 'TOL-603': '#FFE65A', 'TOL-604': '#FFD27A', 'TOL-605': '#FF9A3C', 'TOL-606': '#E8F27A' }; // vật cảnh
-const GIAY_BAN = 0.12;
 
 export const dungCuCam = (ctx) => ctx.gear?.slots?.[ctx.gear.active] ?? null;
 
@@ -65,58 +61,6 @@ export function veTayCam(g, cam, pl, entry, giat = 0, cua = null) {
   g.restore();
 }
 
-// Tia lửa văng quanh một điểm. n tia, mỗi tia một vòng đời riêng theo giờ, không cần nhớ gì.
-function tiaLua(g, p, time, mau, k, n = 14) {
-  g.lineCap = 'round';
-  g.strokeStyle = mau;
-  for (let i = 0; i < n; i++) {
-    const t = (time * 2.6 + i / n) % 1;
-    const a = i * 2.4 + Math.floor(time * 2.6 + i / n) * 1.7;
-    const r0 = (0.08 + t * 0.55) * k;
-    const r1 = r0 + 0.2 * (1 - t) * k;
-    g.globalAlpha = 1 - t;
-    g.lineWidth = Math.max(2, 0.055 * k * (1 - t));
-    g.beginPath();
-    g.moveTo(p.x + Math.cos(a) * r0, p.y + Math.sin(a) * r0 * 0.7 - t * 0.12 * k);
-    g.lineTo(p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1 * 0.7 - t * 0.12 * k);
-    g.stroke();
-  }
-  g.globalAlpha = 1;
-  g.lineCap = 'butt';
-}
-
-// Salvage Cutter: tia lửa phụt ngược thành quạt, goc là hướng phụt trên màn.
-function quatLua(g, p, time, mau, k, goc) {
-  g.lineCap = 'round';
-  for (let i = 0; i < 20; i++) {
-    const t = (time * 3.4 + i * 0.618) % 1;
-    const a = goc + ((((i * 0.755) % 1) - 0.5) * 1.3);
-    const [r0, r1] = [t * 1.1 * k, (t * 1.1 + 0.22 * (1 - t)) * k];
-    const roi = t * t * 0.45 * k;
-    g.globalAlpha = 1 - t;
-    g.strokeStyle = i % 3 ? mau : '#FFFFFF'; // vật cảnh
-    g.lineWidth = Math.max(1.5, 0.045 * k * (1 - t));
-    path(g, [[p.x + Math.cos(a) * r0, p.y + Math.sin(a) * r0 * 0.8 + roi], [p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1 * 0.8 + roi]]);
-    g.stroke();
-  }
-  g.globalAlpha = 1;
-  g.lineCap = 'butt';
-}
-
-// Vết cắt nóng đỏ dài dần theo phần đã cắt (0 tới 1), vuông góc với hướng cưa.
-function vetCat(g, p, goc, phan, k) {
-  const dai = 0.45 * k * phan;
-  const [x, y] = [-Math.sin(goc) * dai, Math.cos(goc) * dai];
-  g.lineCap = 'round';
-  for (const [mau, day] of [['#18181C', 0.09], ['#FF7A2C', 0.05], ['#FFE9B0', 0.02]]) { // vật cảnh
-    g.strokeStyle = mau;
-    g.lineWidth = day * k;
-    path(g, [[p.x - x, p.y - y], [p.x + x, p.y + y]]);
-    g.stroke();
-  }
-  g.lineCap = 'butt';
-}
-
 const MUI_KIM = Math.PI - (14 * Math.PI) / 180; // hướng mũi kim trên hình gốc
 function veKim(g, kim, x, y, goc, k) {
   const s = (k / kim.pxPerU) * CO;
@@ -125,36 +69,6 @@ function veKim(g, kim, x, y, goc, k) {
   g.rotate(goc - MUI_KIM);
   g.drawImage(kim.img, (-kim.img.width * s) / 2, (-kim.img.height * s) / 2, kim.img.width * s, kim.img.height * s);
   g.restore();
-}
-
-// Tia điện chạy quanh thân con đang tê liệt.
-function tiaQuanh(g, x, y, r, time, mau, day) {
-  g.strokeStyle = mau;
-  g.lineWidth = day;
-  const nhip = Math.floor(time * 12);
-  for (let c = 0; c < 2; c++) {
-    const dau = c * Math.PI + nhip * 0.9;
-    g.beginPath(); // path() khép kín hình, ở đây cần đường hở
-    for (let i = 0; i < 7; i++) {
-      const a = dau + i * 0.28;
-      const q = r * (1 + 0.16 * Math.sin(i * 7.3 + nhip * 3.1 + c));
-      g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q * 0.75);
-    }
-    g.stroke();
-  }
-}
-
-function tia(g, a, b, mau, day) {
-  g.lineCap = 'round';
-  for (const [c, w, alpha] of [[mau, day * 2.6, 0.25], [mau, day, 0.9], ['#FFFFFF', day * 0.4, 0.9]]) { // vật cảnh
-    g.globalAlpha = alpha;
-    g.strokeStyle = c;
-    g.lineWidth = w;
-    path(g, [[a.x, a.y], [b.x, b.y]]);
-    g.stroke();
-  }
-  g.globalAlpha = 1;
-  g.lineCap = 'butt';
 }
 
 const giuaThan = (c) => FLY + creatureHeight(c) / 2;
@@ -179,16 +93,26 @@ export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
 
 /** Hiệu ứng nhớ qua các khung: phát bắn vừa rồi. calm: Giảm chuyển động. */
 export function createDungCu(ctx, { calm, hinh = () => null }) {
-  const kimCam = new Map(); // id con trúng Stasis Gun -> { luc, goc }: kim cắm tới khi nó tỉnh
+  const kimCam = new Map(); // id con trúng Stasis Gun -> { luc, x, z, day }: kim cắm tới khi nó tỉnh, day là số giây Tê liệt lúc đầu
   let ban = null; // phát vừa bắn { luc, ma, so, x, z }: so là dòng RecoilProfile, x z là hướng bắn
   let trung = null; // con vừa trúng { id, luc, x, z }
   let gio = 0;
   const vfx = createVfx(ctx, { calm });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
+  let khoan = null; // node đang khoan ở khung trước
+  let nhipKhoan = false; // vừa trừ độ bền
+  let cua = null; // cửa vừa được cấp nguồn
   let giu = null; // chỗ con vật đang bị kéo ở khung trước { id, x, z, h }
+  // Bộ kích nguồn: hồ quang giữa hai kẹp ở giữa cửa, rồi sóng sáng chạy dọc dây ra hai đầu.
+  function capNguon(o) {
+    const [ux, uz, nua] = o.w >= o.d ? [1, 0, o.w / 2] : [0, 1, o.d / 2];
+    const cho = (s) => ({ x: o.x + ux * s, z: o.z + uz * s, h: 0.8 });
+    vfx.phat('door:open', 'TOL-401', 'Clamp', cho(-0.4), cho(0.4));
+    for (const s of [-1, 1]) vfx.phat('door:open', 'TOL-401', 'Cable', cho(0.4 * s), cho(nua * s));
+  }
   // Những gì đang diễn ra ở súng, đọc từ ctx mỗi khung.
-  function sung(g, cam, pl, dau, time) {
+  function sung(g, pl, dau, time) {
     const dt = Math.max(0, time - gioVe);
     gioVe = time;
     const nong = vfx.tuMan(dau, CAO);
@@ -200,20 +124,38 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
     const tia = ctx.gear?.beam;
     const c = tia && tia.state !== 'idle' && (ctx.creatures ?? []).find((v) => v.id === tia.targetId);
     for (const f of ctx.gear?.feedback ?? []) {
-      if (f.tick <= nac || f.id !== giu?.id) continue;
+      if (f.tick <= nac) continue;
       nac = f.tick;
-      vfx.phat(`beam:${f.kind}`, 'TOL-601', null, nong, giu);
+      if (f.kind === 'immune') vfx.phat('gear:immune', null, null, nong, { x: f.x, z: f.z, h: 0.5 });
+      else if (f.id === giu?.id) vfx.phat(`beam:${f.kind}`, 'TOL-601', null, nong, giu);
     }
     if ((ctx.gear?.tick ?? 0) < nac) nac = -1; // chuyến mới đếm lại từ đầu
+    // Khoan, cắt: chỗ chạm nằm trước giữa node 0,3 u.
+    const node = ctx.gear?.mining?.nodeId && ctx.map.nodes.find((n) => n.id === ctx.gear.mining.nodeId && !n.done);
+    if (node) {
+      const ma = dungCuCam(ctx);
+      const L = Math.hypot(node.x - pl.x, node.z - pl.z) || 1;
+      const [ux, uz] = [(node.x - pl.x) / L, (node.z - pl.z) / L];
+      const cham = { x: node.x - ux * 0.3, z: node.z - uz * 0.3, h: 0.35 };
+      // Đứng sát thì nòng đã vượt quá chỗ chạm: lùi điểm phát về trước nó, để vụn và tia vẫn văng về phía người.
+      if ((cham.x - nong.x) * ux + (cham.z - nong.z) * uz < 0.1) Object.assign(nong, { x: cham.x - ux * 0.1, z: cham.z - uz * 0.1 });
+      if (khoan !== node.id) vfx.phat('mine:start', ma, null, nong, cham);
+      vfx.giu(g, 'mine:hold', ma, null, nong, cham, dt, { con: node.maxDurability > 0 ? 1 - node.durability / node.maxDurability : 0 });
+      if (nhipKhoan) vfx.phat('mine:hit', ma, null, nong, cham);
+    }
+    khoan = node ? node.id : null;
+    nhipKhoan = false;
     giu = c ? { id: c.id, x: c.x, z: c.z, h: giuaThan(c) } : null;
     if (!c) return;
     const tuot = tia.state === 'slipping';
     vfx.giu(g, 'beam:hold', 'TOL-601', tuot ? 'Slip' : 'Firm', nong, giu, dt, { cang: tia.progress, long: tuot ? 0.35 + 0.65 * (1 - tia.grace / (tia.graceMax || 1)) : 0 });
   }
+  ctx.events.on('node:damage', () => { nhipKhoan = true; });
+  ctx.events.on('door:open', ({ id } = {}) => { if (id === 'D1') cua = ctx.map?.doors?.find((d) => d.id === id) ?? null; }); // cửa mở bằng Bộ kích nguồn
   ctx.events.on('gear:shot', ({ id, dirX, dirZ, hitId } = {}) => {
     cho = { id, den: choTrung(ctx, { id, dirX, dirZ, hitId }) };
     ban = { luc: gio, ma: id, so: ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? {}, x: dirX, z: dirZ };
-    if (hitId && id === 'TOL-602') kimCam.set(hitId, { luc: gio, x: dirX, z: dirZ });
+    if (hitId && id === 'TOL-602') kimCam.set(hitId, { luc: gio, x: dirX, z: dirZ, day: 0 });
     if (hitId) trung = { id: hitId, luc: gio, x: dirX, z: dirZ };
   });
   // 1 lúc bắn, về 0 sau giay.
@@ -245,43 +187,34 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
       return dia && than ? { dia, than, goc: calm() ? 0 : -time * 22 } : null;
     },
     /** Hiệu ứng nằm dưới người và con vật. Gọi trước ve() trong cùng khung. */
-    veDuoi(g, cam, time) { vfx.khung(cam, time); vfx.ve(g, 'Under'); },
-    ve(g, cam, pl, time, tam) {
+    veDuoi(g, cam, time) {
+      vfx.khung(cam, time);
+      if (ctx.render) ctx.render.denTam = vfx.den(); // GD-120, đặt trước lúc phủ sáng
+      if (cua) capNguon(cua);
+      cua = null;
+      vfx.ve(g, 'Under');
+    },
+    ve(g, cam, pl, time) {
       const k = 108 * cam.scale();
       const huongMan = (o) => { const [a, b] = [cam.toScreen(0, 0, 0), cam.toScreen(o.x, o.z, 0)]; return Math.atan2(b.y - a.y, b.x - a.x); };
       const kim = hinh('TOL-602_kim');
       for (const [id, o] of kimCam) {
         const c = (ctx.creatures ?? []).find((v) => v.id === id);
-        if (time - o.luc < GIAY_BAN && time >= o.luc) continue; // kim còn đang bay
-        if (!c || c.state !== 'stasis') { kimCam.delete(id); continue; }
+        if (c?.state !== 'stasis' && time - o.luc < 0.1 && time >= o.luc) continue; // lệnh Tê liệt tới sau phát bắn một nhịp
+        if (c?.state !== 'stasis') {
+          if (c && o.day) vfx.phat('stasis:end', 'TOL-602', null, { x: c.x, z: c.z, h: giuaThan(c) });
+          kimCam.delete(id);
+          continue;
+        }
+        const giua = { x: c.x, z: c.z, h: giuaThan(c) };
+        o.day = Math.max(o.day, c.stasisTime ?? 0);
+        vfx.giu(g, 'stasis:hold', 'TOL-602', null, giua, giua, Math.max(0, time - gioVe), { r: c.radius * k, con: o.day ? c.stasisTime / o.day : 1, tuoi: time - o.luc });
         const p = cam.toScreen(c.x, c.z, 0.5);
-        tiaQuanh(g, p.x, p.y, (c.radius + 0.15) * k, calm() ? 0 : time, TIA['TOL-602'], 0.03 * k);
         const goc = huongMan(o);
         if (kim) veKim(g, kim, p.x - Math.cos(goc) * c.radius * 0.8 * k, p.y - Math.sin(goc) * c.radius * 0.8 * k, goc, k);
       }
       const dau = pl && dauDungCu(cam, ngam(pl), dungCuCam(ctx));
-      const node = ctx.gear?.mining?.nodeId && ctx.map.nodes.find((n) => n.id === ctx.gear.mining.nodeId && !n.done);
-      if (node && dau) {
-        const ma = dungCuCam(ctx);
-        const p = cam.toScreen(node.x, node.z, 0.35);
-        const L = Math.hypot(p.x - dau.x, p.y - dau.y) || 1;
-        const cham = { x: p.x - ((p.x - dau.x) / L) * 0.3 * k, y: p.y - ((p.y - dau.y) / L) * 0.3 * k };
-        tia(g, dau, cham, TIA[ma] ?? TIA['TOL-604'], 0.05 * k);
-        if (ma === 'TOL-606') {
-          const goc = Math.atan2(p.y - dau.y, p.x - dau.x);
-          vetCat(g, cham, goc, node.maxDurability > 0 ? 1 - node.durability / node.maxDurability : 0, k);
-          quatLua(g, cham, calm() ? 0.3 : time, TIA[ma], k, goc + Math.PI);
-        } else tiaLua(g, cham, calm() ? 0.3 : time, TIA[ma] ?? TIA['TOL-604'], k);
-      }
-      if (ban?.ma === 'TOL-602' && kim && dau && gio - ban.luc < GIAY_BAN) {
-        const L = Math.hypot(tam.x - dau.x, tam.y - dau.y) || 1;
-        // Kim bay từ nòng tới con trúng, trượt thì bay hết 6 u.
-        const c = trung && trung.luc === ban.luc && (ctx.creatures ?? []).find((v) => v.id === trung.id);
-        const den = c ? cam.toScreen(c.x, c.z, 0.5) : { x: dau.x + ((tam.x - dau.x) / L) * 6 * k, y: dau.y + ((tam.y - dau.y) / L) * 6 * k };
-        const t = (gio - ban.luc) / GIAY_BAN;
-        veKim(g, kim, dau.x + (den.x - dau.x) * t, dau.y + (den.y - dau.y) * t, Math.atan2(den.y - dau.y, den.x - dau.x), k);
-      }
-      if (dau) sung(g, cam, pl, dau, time);
+      if (dau) sung(g, pl, dau, time);
       vfx.ve(g, 'Over');
     },
   };

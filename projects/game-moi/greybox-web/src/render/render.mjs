@@ -1118,7 +1118,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
         const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor').map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
-        anhSang.bong(cam, noiSang, [...mon, ...tron, ...(pl ? [vatTron(pl.x, pl.z, 0.2, 1)] : [])], time);
+        anhSang.bong(cam, noiSang, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
       }
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
@@ -1177,8 +1177,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
         const z = phongNay && c.map.zones.find((v) => v.id === maSang);
-        const giu = [...(ctx.creatures ?? []).map((v) => ({ x: v.x, z: v.z, r: v.radius * 2.2, manh: 0.45 })), ...dropsHere().map((v) => ({ x: v.x, z: v.z, r: 0.9, manh: 0.7 })), ...(c.map.nodes ?? []).filter((v) => !v.done).map((v) => ({ x: v.x, z: v.z, r: 1.3, manh: 0.5 })), ...(pl ? [{ x: pl.x, z: pl.z, r: 1, manh: 0.35 }] : [])];
-        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, giu, mu: pl }, time);
+        // Người, sinh vật, vật nhặt và mọi thứ bấm được thì không tối theo nền.
+        const cho = (ds, r, h = 0.35) => (ds ?? []).map((v) => ({ x: v.x, z: v.z, r, h }));
+        const giu = [...(ctx.creatures ?? []).map((v) => ({ x: v.x, z: v.z, r: v.part === 'anchor' ? 1.1 : v.radius * (v.id === 'BS-1' ? 1.7 : 2), h: v.id === 'BS-1' ? 0.9 : 0.6 })), ...cho(dropsHere(), 0.8), ...cho((c.map.nodes ?? []).filter((v) => !v.done), 0.85), ...cho(phongNay ? [] : buoysOf(c.map), 0.7, 0.4), ...cho((c.map.props ?? []).filter((v) => !['CORE', 'BossAnchor'].includes(v.id) && v.type !== 'BossAnchor'), 1), ...cho(c.map.caches, 1), ...cho(c.map.beacons, 1, 0.8), ...cho(pl ? [pl] : [], 0.75, 0.55)];
+        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, giu, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: phongNay ? null : c.map.spawn }, time);
       }
       if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
@@ -1198,7 +1200,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ctx.game && c.map) {
         trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
         drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
-        dungCu.ve(g, cam, pl, time, ctx.input?.aimActive ? cam.toScreen(ctx.input.aimX, ctx.input.aimZ, 0) : cam.toScreen(pl.x + pl.faceX, pl.z + pl.faceZ, 0));
+        dungCu.ve(g, cam, pl, time);
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
         else if (!ctx.debug?.paused) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;

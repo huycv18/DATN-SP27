@@ -1,5 +1,5 @@
 // Hiệu ứng chạy bằng bảng (GD-121): bảng đúng luật, đạn vẽ đúng khung trúng, kho hạt không tràn.
-import { test, assert, busGia } from './khung.mjs';
+import { test, assert, gan, busGia } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { docCsv } from '../src/data/chuong-1.mjs';
 import { createVfx, DANG, TRAN } from '../src/render/vfx.mjs';
@@ -103,6 +103,49 @@ test('Plasma Tether: đang bắt có dây, thoát thì dây bung rồi tan, chuy
   net(2.04);
   Object.assign(ctx.gear, { beam: { state: 'idle' }, feedback: [{ kind: 'escaped', id: 'm', tick: 5 }], tick: 6 });
   assert.ok(net(2.06) > 0);
+});
+
+test('Stasis Gun: lục giác mất dần từng cạnh theo thời gian còn lại, con miễn nhiễm thì không có vòng', () => {
+  const ve = (state) => {
+    const ctx = tao('TOL-602', { creatures: [{ ...con }] });
+    const dc = createDungCu(ctx, { calm: () => false });
+    const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === 'lineTo').length; };
+    khung(1);
+    ctx.events.emit('gear:shot', { id: 'TOL-602', dirX: 1, dirZ: 0, hitId: 'm' });
+    // Hạt của phát bắn tan hết sau nửa giây, còn lại vòng và vài hạt bay quanh.
+    const dem = [3, 2, 1, 0.1].map((con_) => { Object.assign(ctx.creatures[0], { state, stasisTime: state === 'stasis' ? con_ : 0 }); khung(5 - con_ - 0.01); return khung(5 - con_); });
+    Object.assign(ctx.creatures[0], { state: 'drift', stasisTime: 0 });
+    return { dem, het: khung(5.05) };
+  };
+  const { dem, het } = ve('stasis');
+  assert.ok(dem[1] > dem[2] && dem[2] > dem[3], String(dem));
+  assert.ok(het > 0, 'tỉnh lại thì vòng vỡ thành vụn');
+  assert.deepEqual([ve('drift').dem[2], ve('drift').het], [0, 0]);
+});
+
+test('khai thác: vết cắt dài dần theo phần đã cắt, có đèn tạm cho GD-120, thả tay thì hết', () => {
+  const ctx = tao('TOL-605', { render: {} });
+  ctx.map.nodes = [{ id: 'n', x: 2, z: 0, durability: 90, maxDurability: 90 }];
+  const dc = createDungCu(ctx, { calm: () => true });
+  const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log; };
+  const p = cam.toScreen(1.7, 0, 0.35);
+  const xa = (log) => Math.max(...log.filter(([k]) => k === 'moveTo').map(([, x, y]) => (y < p.y + 60 ? Math.hypot(x - p.x, y - p.y) : 0)));
+  ctx.gear.mining = { nodeId: 'n' };
+  const dau = xa(khung(1));
+  ctx.map.nodes[0].durability = 9;
+  const cuoi = xa(khung(1.02));
+  assert.ok(cuoi > dau * 0.9 && cuoi > 60, `${dau} ${cuoi}`);
+  khung(1.04);
+  const [den] = ctx.render.denTam;
+  gan(Math.hypot(den.x - 2, den.z), 0.3, 1e-6, 'đèn ở chỗ chạm');
+  assert.ok(den.manh === 1 && den.tam > 0 && /^#[0-9a-f]{6}$/i.test(den.mau));
+  Object.assign(ctx.player, { x: 1.2 }); // sát node, nòng đã vượt quá chỗ chạm
+  ctx.map.nodes[0].durability = 90;
+  gan(khung(1.06).filter(([k]) => k === 'moveTo').reduce((n, [, x]) => Math.min(n, x), 9e9), cam.toScreen(1.6, 0, 0.35).x, 2, 'điểm phát nằm trước chỗ chạm');
+  ctx.gear.mining = { nodeId: null };
+  khung(3); khung(5);
+  assert.ok(!khung(5.02).some(([k]) => k === 'moveTo' || k === 'arc'));
+  assert.deepEqual(ctx.render.denTam, []);
 });
 
 test('kho hạt: không vượt trần, Giảm chuyển động còn nửa số hạt, đổi map thì dọn, khung dày thưa ra cùng hình', () => {

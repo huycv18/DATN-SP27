@@ -49,6 +49,19 @@
     ctx.gear.beam = i ? { state: 'idle' } : { state: 'holding', targetId: 'm', progress: 0.95, grace: 0.2, graceMax: 1 };
     if (i === 1) { ctx.gear.feedback = [{ kind, id: 'm', tick: 3 }]; if (kind === 'captured') ctx.creatures = []; }
   };
+  const te = (ctx, i, t) => { // Stasis Gun: trúng rồi Tê liệt 1,2 giây
+    if (i === 0) ctx.events.emit('gear:shot', { id: 'TOL-602', dirX: o2, dirZ: -o2, hitId: 'm' });
+    const conLai = 1.2 - t;
+    Object.assign(ctx.creatures[0], conLai > 0 ? { state: 'stasis', stasisTime: conLai } : { state: 'drift', stasisTime: 0 });
+  };
+  const node = (contentId) => ({ id: 'n', contentId, kind: 'Node', x: 1.95 * o2, z: -1.95 * o2, maxDurability: 90, durability: 90 });
+  const khai = (ctx, i, t) => {
+    ctx.gear.mining = { nodeId: 'n' };
+    const [n, cu] = [ctx.map.nodes[0], ctx.map.nodes[0].durability];
+    n.durability = Math.max(0, 90 - Math.floor(t / 0.5) * 30);
+    if (n.durability !== cu) ctx.events.emit('node:damage', { nodeId: 'n' });
+  };
+  const KHAI = [0, 0.1, 0.4, 0.75, 1.1, 1.52];
   const HANG = [
     ['TOL-603', 'trúng thịt', BAN, { con: con() }, ban('m')],
     ['TOL-603', 'trúng kim loại', BAN, { vat: vat('Wreck') }, ban()],
@@ -61,6 +74,13 @@
     ['TOL-601', 'sắp tuột', KEO, { con: con({ state: 'held' }) }, tia((i) => ({ state: 'slipping', progress: 0.5, grace: 1 - i / 6 }))],
     ['TOL-601', 'bắt được', [0, 0.02, 0.08, 0.16, 0.26, 0.38], { con: con({ state: 'held' }) }, ket('captured')],
     ['TOL-601', 'thoát', [0, 0.02, 0.08, 0.16, 0.26, 0.34], { con: con({ state: 'held' }) }, ket('escaped')],
+    ['TOL-602', 'trúng, Tê liệt, tỉnh lại', [0, 0.05, 0.15, 0.5, 1, 1.28], { con: con() }, te],
+    ['TOL-602', 'trượt', BAN, {}, ban()],
+    ['TOL-602', 'không tê liệt được', BAN, { con: con() }, (ctx, i) => { ban('m')(ctx, i); if (i === 0) { ctx.gear.tick = 3; ctx.gear.feedback = [{ kind: 'immune', by: 'stasis', id: 'm', tick: 3, x: XA * o2, z: -XA * o2 }]; } }],
+    ['TOL-604', 'khoan khoáng sản', KHAI, { node: node('SLV-102') }, khai],
+    ['TOL-605', 'cắt băng', KHAI, { node: node('SLV-103') }, khai],
+    ['TOL-606', 'cưa xác tàu', KHAI, { node: node('SLV-105') }, khai],
+    ['TOL-401', 'mở Cửa khóa nguồn', [0, 0.12, 0.35, 0.65, 0.9, 1.2], { cua: { id: 'D1', x: 1.6 * o2, z: -1.6 * o2, w: 2.4, d: 0.4 } }, (ctx, i) => { if (i === 0) ctx.events.emit('door:open', { id: 'D1' }); }],
   ];
 
   const [O_W, O_H, TRAI] = [430, 250, 190]; // px màn của game cho một ô, 108 px mỗi u thu về 95 như trong game
@@ -87,7 +107,7 @@
     const oW = (c.width - TRAI) / 6;
     hang.forEach(([ma, viec, gio, canh, lam], y) => {
       const ctx = {
-        events: createEvents(), c1, map: { solids: canh.vat ? [canh.vat] : [], doors: [], nodes: canh.node ? [canh.node] : [] }, creatures: canh.con ? [{ ...canh.con }] : [],
+        events: createEvents(), c1, map: { solids: canh.vat ? [canh.vat] : [], doors: canh.cua ? [canh.cua] : [], nodes: canh.node ? [{ ...canh.node }] : [] }, creatures: canh.con ? [{ ...canh.con }] : [],
         player: { x: 0, z: 0, faceX: o2, faceZ: -o2 }, game: { equipment: {} }, input: {},
         gear: { slots: [ma], active: 0, notice: null, beam: { state: 'idle' }, mining: { nodeId: null }, feedback: [], tick: 1 },
       };
@@ -104,8 +124,9 @@
         if (canh.vat) { const p = cam.toScreen(canh.vat.x, canh.vat.z, 0.3); gg.fillStyle = canh.vat.kind === 'Asteroid' ? '#96877A' : '#8A8A9A'; gg.strokeStyle = '#18181C'; gg.lineWidth = 3; gg.beginPath(); gg.arc(p.x, p.y, 62, 0, Math.PI * 2); gg.fill(); gg.stroke(); }
         if (canh.node) hinh(gg, cam, canh.node.contentId, canh.node.x, canh.node.z, 0.35, 1.1);
         if (anh[`hold:${ma}`]) veTayCam(gg, cam, ctx.player, anh[`hold:${ma}`], giat, dc.cua(10 + t));
-        dc.ve(gg, cam, ctx.player, 10 + t, cam.toScreen(XA * 3 * o2, -XA * 3 * o2, 0));
+        dc.ve(gg, cam, ctx.player, 10 + t);
       };
+      dc.nhip(10 - 1 / 60);
       gio.forEach((t, i) => {
         for (; luc + 1 / 60 < t; luc += 1 / 60) khung(trong, luc, Math.max(0, i - 1), false);
         luc = t;

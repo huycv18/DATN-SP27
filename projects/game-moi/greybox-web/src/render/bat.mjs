@@ -242,12 +242,7 @@ const RING = {
       }
     }
   },
-  // Vòng chia khúc, cạn dần theo thời gian tê liệt.
-  stasis(g, x, y, r, item) {
-    const n = 12;
-    const lit = Math.ceil(item.left * n);
-    for (let i = 0; i < lit; i++) arc(g, x, y, r, TOP + (i * TURN) / n + 0.07, TOP + ((i + 1) * TURN) / n - 0.07, H.chu, 6);
-  },
+  stasis() {}, // vòng cạn dần là lục giác của stasis_hex (vfx.mjs), ở đây chỉ còn thẻ chữ
 };
 
 const CARD = { w: 280, h: 112, lift: 64 };

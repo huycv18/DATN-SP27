@@ -1,26 +1,54 @@
-VfxProfileID,Event,SourceID,Result,Beat,Anchor,Shape,Count,DelaySeconds,LifeSeconds,Speed,Drag,DirectionDeg,SpreadDeg,Size,SizeEnd,ColorRamp,Blend,LightRadius,Layer,Status,Note
-rifle_gather,gear:shot,TOL-603,,Windup,Muzzle,Ring,1,0,0.05,0,0,0,0,0.42,0.12,#FFFFFF|#FFE65A,Normal,0,Over,PROPOSED,Vòng khép về nòng
-rifle_flash,gear:shot,TOL-603,,Peak,Muzzle,Star,1,0,0.07,0,0,0,0,0.28,0.18,#FFE65A|#FFB43C,Normal,2.5,Over,PROPOSED,Chớp nòng
-rifle_ring,gear:shot,TOL-603,,Peak,Muzzle,Ring,1,0.03,0.2,1.5,0,0,0,0.16,0.62,#FFF6C0|#FFE65A|#A87A1E,Normal,0,Over,PROPOSED,Vòng dội ở nòng
-rifle_bullet,gear:shot,TOL-603,Flesh|Metal|Rock,Peak,Path,Bullet,1,0,0.42,0,0,0,0,0.055,,#FFE65A|#FFE65A|#C08A28,Normal,1.5,Over,PROPOSED,Speed 0: đạn tới nơi đúng khung con vật mất máu. Vệt thẳng 0.25 giây rồi đứt khúc
-rifle_bullet_miss,gear:shot,TOL-603,Miss,Peak,Path,Bullet,1,0,0.42,110,0,0,0,0.055,,#FFE65A|#FFE65A|#C08A28,Normal,1.5,Over,PROPOSED,Trượt: đạn bay hết tầm trong 0.1 giây
-rifle_vent,gear:shot,TOL-603,,Fade,Muzzle,Spark,5,0.03,0.22,5,8,0,70,0.22,,#FFF6C0|#FFE65A|#A87A1E,Normal,0,Over,PROPOSED,Tàn văng ở nòng
-rifle_flesh_burst,gear:shot,TOL-603,Flesh,Peak,Target,Star,1,0,0.08,0,0,180,0,0.26,0.1,#FFE65A|#FFB43C,Normal,1.5,Over,PROPOSED,Chỗ trúng thịt
-rifle_flesh_spray,gear:shot,TOL-603,Flesh,Fade,Target,Spark,9,0,0.3,8,6,180,80,0.34,,#FFF6C0|#FFE65A|#E08A3C,Normal,0,Over,PROPOSED,Tia bắn ngược về phía người bắn
-rifle_metal_spray,gear:shot,TOL-603,Metal,Peak,Target,Spark,12,0,0.35,11,7,180,150,0.42,,#FFFFFF|#FFE65A|#FF9A3C,Normal,1.5,Over,PROPOSED,Kim loại: tia dài và xòe rộng
-rifle_metal_ring,gear:shot,TOL-603,Metal,Fade,Target,Ring,1,0,0.16,0,0,180,0,0.1,0.4,#FFFFFF|#C9D0E0,Normal,0,Over,PROPOSED,
-rifle_rock_chips,gear:shot,TOL-603,Rock,Peak,Target,Shard,8,0,0.6,4.5,5,180,130,0.11,0.06,#C9BBAE|#96877A,Normal,0,Over,PROPOSED,Đá: vụn thay cho tia
-rifle_rock_dust,gear:shot,TOL-603,Rock,Fade,Target,Puff,3,0,0.45,1.2,3,180,90,0.12,0.34,#AEB6DC|#6E78B4,Normal,0,Under,PROPOSED,
-dry_click,gear:empty,,,Peak,Muzzle,Ring,1,0,0.12,0,0,0,0,0.08,0.18,#AEB6DC|#565A80,Normal,0,Over,PROPOSED,Hết đạn: nấc xám không có đạn
-dry_puff,gear:empty,,,Fade,Muzzle,Puff,2,0.03,0.4,0.7,3,0,60,0.06,0.16,#AEB6DC|#565A80,Normal,0,Over,PROPOSED,
-tether_gather,gear:shot,TOL-601,,Windup,Muzzle,Ring,1,0,0.07,0,0,0,0,0.3,0.08,#FFFFFF|#50DCFF,Normal,0,Over,PROPOSED,Vòng khép về nòng
-tether_throw,gear:shot,TOL-601,Flesh|Metal|Rock,Peak,Path,Helix,0,0,0.18,0,0,0,0,0.12,,#50DCFF|#2A6FA8,Normal,1.5,Over,PROPOSED,Dây chạm rồi đứt đoạn. Bắt được thì tether_hold vẽ tiếp
-tether_throw_miss,gear:shot,TOL-601,Miss,Peak,Path,Lash,0,0,0.24,0,0,0,0,0.12,,#50DCFF|#2A6FA8,Normal,1.5,Over,PROPOSED,Trượt: dây phóng ra rồi thu về
-tether_sting,gear:shot,TOL-601,Flesh|Metal|Rock,Fade,Target,Spark,5,0,0.25,4,6,180,140,0.2,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,
-tether_hold,beam:hold,TOL-601,,Peak,Path,Helix,3,0,1,6,0,0,0,0.17,0.05,#50DCFF|#3A9CD0,Normal,1.5,Over,PROPOSED,Count là số nút sáng. Speed là tốc độ nút. SizeEnd là biên lúc căng nhất
-tether_drain,beam:hold,TOL-601,Firm,Fade,Target,Spark,8,0,0.35,3,3,180,60,0.18,,#FFFFFF|#50DCFF,Normal,0,Over,PROPOSED,Count là số hạt mỗi giây
-tether_slip,beam:hold,TOL-601,Slip,Fade,Target,Spark,18,0,0.3,5,5,0,360,0.22,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Sắp tuột: tia văng mọi phía
-tether_caught,beam:captured,TOL-601,,Peak,Target,Ring,1,0,0.28,0,0,180,0,0.7,0.05,#FFFFFF|#50DCFF,Normal,2,Over,PROPOSED,Bắt được: vòng khép lại
-tether_caught_flow,beam:captured,TOL-601,,Fade,Target,Spark,10,0.05,0.4,11,2,180,16,0.32,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Tia chạy về tay
-tether_snap,beam:escaped,TOL-601,,Peak,Path,Helix,0,0,0.35,0,0,0,0,0.22,,#50DCFF|#2A6FA8,Normal,1,Over,PROPOSED,Thoát: dây bung và tan từng đoạn
-tether_snap_burst,beam:escaped,TOL-601,,Fade,Target,Spark,8,0,0.35,6,5,0,360,0.26,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,
+VfxProfileID,Event,SourceID,Result,Beat,Anchor,Shape,Count,DelaySeconds,LifeSeconds,Speed,Drag,DirectionDeg,SpreadDeg,SpinDegPerSec,Size,SizeEnd,ColorRamp,Blend,LightRadius,Layer,Status,Note
+rifle_gather,gear:shot,TOL-603,,Windup,Muzzle,Ring,1,0,0.05,0,0,0,0,0,0.42,0.12,#FFFFFF|#FFE65A,Normal,0,Over,PROPOSED,Vòng khép về nòng
+rifle_flash,gear:shot,TOL-603,,Peak,Muzzle,Star,1,0,0.07,0,0,0,0,0,0.28,0.18,#FFE65A|#FFB43C,Normal,2.5,Over,PROPOSED,Chớp nòng
+rifle_ring,gear:shot,TOL-603,,Peak,Muzzle,Ring,1,0.03,0.2,1.5,0,0,0,0,0.16,0.62,#FFF6C0|#FFE65A|#A87A1E,Normal,0,Over,PROPOSED,Vòng dội ở nòng
+rifle_bullet,gear:shot,TOL-603,Flesh|Metal|Rock,Peak,Path,Bullet,1,0,0.42,0,0,0,0,0,0.055,,#FFE65A|#FFE65A|#C08A28,Normal,1.5,Over,PROPOSED,Speed 0: đạn tới nơi đúng khung con vật mất máu. Vệt thẳng 0.25 giây rồi đứt khúc
+rifle_bullet_miss,gear:shot,TOL-603,Miss,Peak,Path,Bullet,1,0,0.42,110,0,0,0,0,0.055,,#FFE65A|#FFE65A|#C08A28,Normal,1.5,Over,PROPOSED,Trượt: đạn bay hết tầm trong 0.1 giây
+rifle_vent,gear:shot,TOL-603,,Fade,Muzzle,Spark,5,0.03,0.22,5,8,0,70,0,0.22,,#FFF6C0|#FFE65A|#A87A1E,Normal,0,Over,PROPOSED,Tàn văng ở nòng
+rifle_flesh_burst,gear:shot,TOL-603,Flesh,Peak,Target,Star,1,0,0.08,0,0,180,0,0,0.26,0.1,#FFE65A|#FFB43C,Normal,1.5,Over,PROPOSED,Chỗ trúng thịt
+rifle_flesh_spray,gear:shot,TOL-603,Flesh,Fade,Target,Spark,9,0,0.3,8,6,180,80,0,0.34,,#FFF6C0|#FFE65A|#E08A3C,Normal,0,Over,PROPOSED,Tia bắn ngược về phía người bắn
+rifle_metal_spray,gear:shot,TOL-603,Metal,Peak,Target,Spark,12,0,0.35,11,7,180,150,0,0.42,,#FFFFFF|#FFE65A|#FF9A3C,Normal,1.5,Over,PROPOSED,Kim loại: tia dài và xòe rộng
+rifle_metal_ring,gear:shot,TOL-603,Metal,Fade,Target,Ring,1,0,0.16,0,0,180,0,0,0.1,0.4,#FFFFFF|#C9D0E0,Normal,0,Over,PROPOSED,
+rifle_rock_chips,gear:shot,TOL-603,Rock,Peak,Target,Shard,8,0,0.6,4.5,5,180,130,0,0.11,0.06,#C9BBAE|#96877A,Normal,0,Over,PROPOSED,Đá: vụn thay cho tia
+rifle_rock_dust,gear:shot,TOL-603,Rock,Fade,Target,Puff,3,0,0.45,1.2,3,180,90,0,0.12,0.34,#AEB6DC|#6E78B4,Normal,0,Under,PROPOSED,
+dry_click,gear:empty,,,Peak,Muzzle,Ring,1,0,0.12,0,0,0,0,0,0.08,0.18,#AEB6DC|#565A80,Normal,0,Over,PROPOSED,Hết đạn: nấc xám không có đạn
+dry_puff,gear:empty,,,Fade,Muzzle,Puff,2,0.03,0.4,0.7,3,0,60,0,0.06,0.16,#AEB6DC|#565A80,Normal,0,Over,PROPOSED,
+tether_gather,gear:shot,TOL-601,,Windup,Muzzle,Ring,1,0,0.07,0,0,0,0,0,0.3,0.08,#FFFFFF|#50DCFF,Normal,0,Over,PROPOSED,Vòng khép về nòng
+tether_throw,gear:shot,TOL-601,Flesh|Metal|Rock,Peak,Path,Helix,0,0,0.18,0,0,0,0,0,0.12,,#50DCFF|#2A6FA8,Normal,1.5,Over,PROPOSED,Dây chạm rồi đứt đoạn. Bắt được thì tether_hold vẽ tiếp
+tether_throw_miss,gear:shot,TOL-601,Miss,Peak,Path,Lash,0,0,0.24,0,0,0,0,0,0.12,,#50DCFF|#2A6FA8,Normal,1.5,Over,PROPOSED,Trượt: dây phóng ra rồi thu về
+tether_sting,gear:shot,TOL-601,Flesh|Metal|Rock,Fade,Target,Spark,5,0,0.25,4,6,180,140,0,0.2,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,
+tether_hold,beam:hold,TOL-601,,Peak,Path,Helix,3,0,1,6,0,0,0,0,0.17,0.05,#50DCFF|#3A9CD0,Normal,1.5,Over,PROPOSED,Count là số nút sáng. Speed là tốc độ nút. SizeEnd là biên lúc căng nhất
+tether_drain,beam:hold,TOL-601,Firm,Fade,Target,Spark,8,0,0.35,3,3,180,60,0,0.18,,#FFFFFF|#50DCFF,Normal,0,Over,PROPOSED,Count là số hạt mỗi giây
+tether_slip,beam:hold,TOL-601,Slip,Fade,Target,Spark,18,0,0.3,5,5,0,360,0,0.22,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Sắp tuột: tia văng mọi phía
+tether_caught,beam:captured,TOL-601,,Peak,Target,Ring,1,0,0.28,0,0,180,0,0,0.7,0.05,#FFFFFF|#50DCFF,Normal,2,Over,PROPOSED,Bắt được: vòng khép lại
+tether_caught_flow,beam:captured,TOL-601,,Fade,Target,Spark,10,0.05,0.4,11,2,180,16,0,0.32,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Tia chạy về tay
+tether_snap,beam:escaped,TOL-601,,Peak,Path,Helix,0,0,0.35,0,0,0,0,0,0.22,,#50DCFF|#2A6FA8,Normal,1,Over,PROPOSED,Thoát: dây bung và tan từng đoạn
+tether_snap_burst,beam:escaped,TOL-601,,Fade,Target,Spark,8,0,0.35,6,5,0,360,0,0.26,,#FFFFFF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,
+stasis_gather,gear:shot,TOL-602,,Windup,Muzzle,Ring,1,0,0.06,0,0,0,0,0,0.24,0.08,#FFFFFF|#C79BFF,Normal,0,Over,PROPOSED,Vòng khép về nòng
+stasis_puff,gear:shot,TOL-602,,Peak,Muzzle,Puff,3,0,0.28,2.6,8,0,50,0,0.1,0.24,#EADCFF|#8E6CC4,Normal,0,Over,PROPOSED,Súng hơi: cụm khí thay cho chớp lửa
+stasis_dart,gear:shot,TOL-602,Flesh|Metal|Rock,Peak,Path,Dart,1,0,0.3,0,0,0,0,0,0.03,,#EADCFF|#C79BFF|#8E6CC4,Normal,1.2,Over,PROPOSED,Speed 0: kim tới nơi đúng khung con vật đứng im
+stasis_dart_miss,gear:shot,TOL-602,Miss,Peak,Path,Dart,1,0,0.35,45,0,0,0,0,0.03,,#EADCFF|#C79BFF|#8E6CC4,Normal,1.2,Over,PROPOSED,Trượt: kim bay hết tầm
+stasis_prick,gear:shot,TOL-602,Flesh|Metal|Rock,Fade,Target,Spark,5,0,0.25,4,6,180,110,0,0.2,,#FFFFFF|#C79BFF|#8E6CC4,Normal,0,Over,PROPOSED,
+stasis_hex,stasis:hold,TOL-602,,Peak,Target,Hex,1,0,1,0,0,0,0,0,0.24,,#C79BFF,Normal,1.5,Over,PROPOSED,Lục giác khép quanh thân. Mất từng cạnh theo thời gian Tê liệt còn lại. Size là khoảng hở với thân
+stasis_motes,stasis:hold,TOL-602,,Fade,Target,Spark,4,0,0.45,1.4,1,0,360,0,0.14,,#EADCFF|#C79BFF,Normal,0,Over,PROPOSED,Count là số hạt mỗi giây
+stasis_break,stasis:end,TOL-602,,Fade,Target,Shard,6,0,0.4,3.4,4,0,360,0,0.1,0.04,#EADCFF|#8E6CC4,Normal,0,Over,PROPOSED,Tỉnh lại: vòng vỡ
+immune_ping,gear:immune,,,Peak,Target,Ring,1,0,0.2,0,0,180,0,0,0.12,0.42,#FFFFFF|#AEB6DC,Normal,0,Over,PROPOSED,Không tác dụng: vòng xám nảy ra
+immune_chips,gear:immune,,,Fade,Target,Spark,6,0,0.28,6,7,180,120,0,0.22,,#FFFFFF|#AEB6DC|#565A80,Normal,0,Over,PROPOSED,
+drill_spin_up,mine:start,TOL-604,,Windup,Muzzle,Ring,2,0,0.14,2,0,0,0,0,0.1,0.24,#EDE6D8|#C9C2DC,Normal,0,Over,PROPOSED,
+drill_link,mine:hold,TOL-604,,Peak,Path,Beam,3,0,1,7,0,0,0,0,0.035,,#C9C2DC,Normal,0,Over,PROPOSED,Speed là tốc độ đốt sáng. Count là số đốt
+drill_swirl,mine:hold,TOL-604,,Peak,Target,Shard,40,0,0.55,3.6,1.5,0,20,900,0.1,0.05,#EDE6D8|#C9C2DC|#8A86A8,Normal,1,Over,PROPOSED,Vụn văng thành vòng xoáy theo mũi khoan. Màu khoáng sản SLV-102. Count là số hạt mỗi giây
+drill_dust,mine:hold,TOL-604,,Fade,Target,Puff,6,0,0.6,0.9,2,0,360,0,0.1,0.28,#C9C2DC|#6E78B4,Normal,0,Under,PROPOSED,
+drill_bite,mine:hit,TOL-604,,Fade,Target,Shard,5,0,0.55,4.5,4,180,140,0,0.12,0.06,#FFFFFF|#C9C2DC|#8A86A8,Normal,0,Over,PROPOSED,Mỗi nhịp khoan
+thermal_ignite,mine:start,TOL-605,,Windup,Muzzle,Ring,1,0,0.14,0,0,0,0,0,0.26,0.08,#FFFFFF|#FF9A3C,Normal,0,Over,PROPOSED,
+thermal_link,mine:hold,TOL-605,,Peak,Path,Beam,2,0,1,3,0,0,0,0,0.05,,#FF9A3C,Normal,0,Over,PROPOSED,
+thermal_cut,mine:hold,TOL-605,,Peak,Target,CutArc,1,0,1,0,0,0,0,0,0.075,0.7,#FFFFFF|#FFD27A|#FF9A3C|#C8431E|#6A1E1E,Normal,1.8,Over,PROPOSED,Vết cắt cong nguội dần từ trắng sang đỏ sẫm. SizeEnd là bề dài khi cắt xong
+thermal_drip,mine:hold,TOL-605,,Fade,Target,Drop,9,0,0.9,1.3,1.2,180,170,0,0.075,0.035,#FFE9B0|#FF9A3C|#C8431E|#6A1E1E,Normal,0,Over,PROPOSED,Giọt nóng chảy trôi chậm
+thermal_flare,mine:hit,TOL-605,,Fade,Target,Drop,4,0,0.8,2.4,2,180,150,0,0.1,0.04,#FFFFFF|#FF9A3C|#C8431E|#6A1E1E,Normal,1.2,Over,PROPOSED,Mỗi nhịp cắt
+salvage_spin_up,mine:start,TOL-606,,Windup,Muzzle,Spark,4,0,0.16,3,4,90,40,0,0.16,,#FFFFFF|#E8F27A,Normal,0,Over,PROPOSED,
+salvage_link,mine:hold,TOL-606,,Peak,Path,Beam,0,0,1,0,0,0,0,0,0.018,,#8E9450,Normal,0,Over,PROPOSED,Vạch mảnh cho biết đang cưa món nào
+salvage_cut,mine:hold,TOL-606,,Peak,Target,Cut,1,0,1,0,0,0,0,0,0.05,0.6,#FFFFFF|#E8F27A|#8A5A2C|#3A2A2A,Normal,0,Over,PROPOSED,Vết cưa thẳng. SizeEnd là bề dài khi cắt xong
+salvage_fan,mine:hold,TOL-606,,Peak,Target,Spark,60,0,0.38,8.5,2.5,108,50,0,0.3,,#FFFFFF|#E8F27A|#E8F27A|#A07A2C,Normal,1.4,Over,PROPOSED,Quạt tia lửa một phía theo chiều quay của đĩa. Count là số hạt mỗi giây
+salvage_bite,mine:hit,TOL-606,,Fade,Target,Shard,3,0,0.6,3,3,150,90,0,0.1,0.05,#E8F27A|#8A8A9A,Normal,0,Over,PROPOSED,Mỗi nhịp cưa
+power_spark,door:open,TOL-401,Clamp,Windup,Muzzle,Star,1,0,0.12,0,0,0,0,0,0.3,0.14,#DCEBFF|#9CC4FF,Normal,2,Over,PROPOSED,Kẹp chạm cực
+power_arc,door:open,TOL-401,Clamp,Peak,Muzzle,Arc,2,0.08,0.7,0,0,0,0,0,0.13,,#DCEBFF|#9CC4FF,Normal,2.5,Over,PROPOSED,Hồ quang gãy khúc giữa hai kẹp
+power_wave,door:open,TOL-401,Cable,Fade,Path,Pulse,1,0.6,0.7,0,0,0,0,0,0.06,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2,Over,PROPOSED,Máy nhận nguồn: sóng sáng chạy dọc dây
