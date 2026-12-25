@@ -610,7 +610,7 @@ Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mả
 | Chỉ số (một người) | Vành đai ngoài | Vành đai trong | Vùng trung tâm | Nhãn |
 |---|---|---|---|---|
 | Marker SP-R được dùng, trước khi nhân theo khu | 25% | 38% | 35% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
-| Marker SP-D được dùng, trước khi nhân theo khu | 44% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 40%), còn lại REFERENCE, TBD-08 |
+| Marker SP-D được dùng, trước khi nhân theo khu | 69% | 40% | 40% | PROPOSED cho Vành đai ngoài (bản cũ 44%, GD-125), còn lại REFERENCE, TBD-08 |
 | Marker hạng hiếm, nửa gần và nửa xa của dải | 5% và 15% | 10% và 20% | 15% và 30% | REFERENCE, TBD-08 |
 | Chunk có hazard | Theo khu, bảng dưới | 50% | 70% | PROPOSED cho Vành đai ngoài, còn lại REFERENCE, TBD-08 |
 | Marker SP-W được dùng, từ chương 3 | 0% | 0% | 25% | REFERENCE |
