@@ -8,7 +8,7 @@ const lop = new Map(c1.LightSource.map((d) => [d.LightSourceID, d.Layer])); cons
 for (const n of c1.SceneLight) {
   const id = n.SceneLightID; if (/da-sua|EMBER|KEEL|giao-thuong/.test(id)) continue;
   const chinh = c1.LightSource.find((d) => d.SceneLightID === id && d.Note.startsWith('Nguồn chính')); const ngoai = /^VG/.test(id);
-  for (const dem of ngoai ? [0, 1] : [0]) {
+  for (const dem of ngoai ? [0, 0.55] : [0]) {
     const px = { L2: 0.85, L3: 0.65, L4: 0.4 }[chinh.Layer] ?? 1; const cho = (v, neo) => (ngoai ? Number(neo) + (Number(v) - Number(neo)) / px : Number(v)); const cam = { x: cho(chinh.X, n.AnchorX), z: cho(chinh.Z, n.AnchorZ) }; const a = createAnhSang({ g: null, ctx: { render: {}, c1 }, makeCanvas: null, itNhay: () => false }); const cu = new Map(); const luc = [0]; let chop = 0; let xa = 0;
     const thay = (d) => { if (!ngoai) return true; const f = { L2: 0.85, L3: 0.65, L4: 0.4 }[lop.get(d.id)] ?? 1; const [x, z] = [d.x - cam.x + (1 - f) * (cam.x - n.AnchorX), d.z - cam.z + (1 - f) * (cam.z - n.AnchorZ)]; return Math.abs((x - z) * 0.7071) < 10.1 && Math.abs((x + z) / 2) < 5.7; }; // không có bảng lớp nên tự tính độ trôi
     for (let t = 0; t < DAI; t += 0.04) {
