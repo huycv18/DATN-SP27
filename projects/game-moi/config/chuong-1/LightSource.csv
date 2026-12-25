@@ -45,12 +45,12 @@ kh04-hong-toi,KH04-hong,-6.2,-5.5,1.8,4.0,#FF9E4A,1.1,0.8,0.3,Flicker,,,PROPOSED
 kh04-hong-den-sau,KH04-hong,-4.5,-3.7,1.6,2.2,#FFB26A,0.55,0,0,Static,,,PROPOSED,Đèn vách sau
 kh04-hong-man,KH04-hong,-3.3,-6.4,1.3,2.2,#7FB4FF,0.45,0,0,Screen,,,PROPOSED,Màn lực kéo nhiễu
 kh04-hong-den-tay,KH04-hong,-7.3,-3.9,1.1,1.8,#FFB26A,0.4,0,0,Static,,,PROPOSED,Đèn vách tây
-kh04-hong-loi-ra,KH04-hong,-5.7,-3,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh04-hong-loi-ra,KH04-hong,-5.7,-3,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh04-da-sua-toi,KH04-da-sua,-6.2,-5.5,1.8,4.8,#FFB26A,1.25,0.55,0.3,Breathe,,,PROPOSED,Nguồn chính: đèn trên tời
 kh04-da-sua-den-sau,KH04-da-sua,-4.5,-3.7,1.6,2.4,#FFB26A,0.5,0,0,Static,,,PROPOSED,Đèn vách sau
 kh04-da-sua-man,KH04-da-sua,-3.3,-6.4,1.3,2.4,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Màn lực kéo
 kh04-da-sua-den-tay,KH04-da-sua,-7.3,-3.9,1.1,2.0,#FFB26A,0.45,0,0,Static,,,PROPOSED,Đèn vách tây
-kh04-da-sua-loi-ra,KH04-da-sua,-5.7,-3,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh04-da-sua-loi-ra,KH04-da-sua,-5.7,-3,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh05-hong-den-khan,KH05-hong,-0.1,10.1,1.7,4.6,#FF9E4A,1.3,0.8,0.3,Flicker,,,PROPOSED,Nguồn chính: đèn khẩn - vì lò đang tắt
 kh05-hong-man,KH05-hong,-2.4,11.9,0.9,2.0,#7FB4FF,0.4,0,0,Screen,,,PROPOSED,Màn lò nhiễu
 kh05-hong-led,KH05-hong,-1.2,9.6,0,2.2,#7FB4FF,0.35,0,0,Dying,,,PROPOSED,Dải LED còn sót
@@ -64,32 +64,32 @@ kh06-hong-man,KH06-hong,1.3,-5.9,1.5,4.4,#7FB4FF,1.05,0.8,0,Screen,,,PROPOSED,Ng
 kh06-hong-den-sau,KH06-hong,0.3,-4.0,2.1,2.6,#FFB26A,0.6,0,0,Flicker,,,PROPOSED,Đèn vách sau
 kh06-hong-tu-may,KH06-hong,0.6,-7.6,0.6,1.8,#7FB4FF,0.6,0,0,Static,,,PROPOSED,Tủ máy
 kh06-hong-led,KH06-hong,-0.3,-5.6,0,1.6,#7FB4FF,0.55,0,0,Dying,,,PROPOSED,Dải LED còn sót
-kh06-hong-loi-ra,KH06-hong,-2.7,-3.0,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh06-hong-loi-ra,KH06-hong,-2.7,-3.0,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh06-da-sua-man,KH06-da-sua,1.3,-5.9,1.5,5.0,#9CCBFF,1.25,0.55,0,Static,,,PROPOSED,Nguồn chính: dãy màn liên lạc
 kh06-da-sua-den-sau,KH06-da-sua,0.3,-4.0,2.1,2.8,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau
 kh06-da-sua-quay,KH06-da-sua,-2.1,-5.3,0.9,2.8,#FFB26A,0.7,0,0,Static,,,PROPOSED,Quầy bán
 kh06-da-sua-cua-so,KH06-da-sua,-3.7,-5.6,0.4,1.8,#FFB26A,0.4,0,0,Static,,,PROPOSED,Đèn vách nam
-kh06-da-sua-loi-ra,KH06-da-sua,-2.7,-3.0,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh06-da-sua-loi-ra,KH06-da-sua,-2.7,-3.0,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh07-hong-phan-loai,KH07-hong,3.6,-6.9,0.7,4.6,#FF9E4A,1.2,0.55,0.3,Flicker,,,PROPOSED,Nguồn chính: máy phân loại - cháy cầm chừng
 kh07-hong-den-trai,KH07-hong,6.9,-6.0,1.7,2.8,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau bên trái
 kh07-hong-led,KH07-hong,4.8,-7.9,0.6,1.8,#7FB4FF,0.35,0,0,Dying,,,PROPOSED,Dải LED còn sót
 kh07-hong-den-phai,KH07-hong,9.7,-8.9,1.7,2.8,#FFB26A,0.45,0,0,Dying,,,PROPOSED,Đèn vách sau bên phải
-kh07-hong-loi-ra,KH07-hong,2.4,-4.5,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh07-hong-loi-ra,KH07-hong,2.4,-4.5,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh07-da-sua-phan-loai,KH07-da-sua,3.6,-6.9,0.7,5.4,#FFB26A,1.3,0.55,0.3,Breathe,,,PROPOSED,Nguồn chính: máy phân loại
 kh07-da-sua-den-trai,KH07-da-sua,6.9,-6.0,1.7,3.0,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau bên trái
 kh07-da-sua-den-phai,KH07-da-sua,9.7,-8.9,1.7,3.0,#FFB26A,0.65,0,0,Static,,,PROPOSED,Đèn vách sau bên phải
 kh07-da-sua-khay,KH07-da-sua,5.1,-7.9,0.6,2.2,#7FB4FF,0.45,0,0,Static,,,PROPOSED,Bảng đơn và khay
-kh07-da-sua-loi-ra,KH07-da-sua,2.4,-4.5,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh07-da-sua-loi-ra,KH07-da-sua,2.4,-4.5,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh13-hong-buong-dot,KH13-hong,-11.9,1.1,0.8,4.4,#FF9E4A,1.05,0.8,0.3,Flicker,,,PROPOSED,Nguồn chính: buồng đốt cháy leo lét
 kh13-hong-den-dong,KH13-hong,-9.6,1.6,1.7,2.6,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau
 kh13-hong-lo-rach,KH13-hong,-10.9,2.9,1.5,3.0,#8FB8FF,0.6,0,0,Static,,,PROPOSED,Ánh ngoài trời lọt lỗ rách
 kh13-hong-man,KH13-hong,-10.6,2.6,1.5,2.4,#7FB4FF,0.5,0,0,Screen,,,PROPOSED,Màn bơm nhiễu
-kh13-hong-loi-ra,KH13-hong,-9.2,-0.2,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh13-hong-loi-ra,KH13-hong,-9.2,-0.2,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh13-da-sua-buong-dot,KH13-da-sua,-11.9,1.1,0.8,5.6,#FF8A3C,1.4,0.6,0.3,Breathe,,,PROPOSED,Nguồn chính: buồng đốt
 kh13-da-sua-den-dong,KH13-da-sua,-9.6,1.6,1.7,2.8,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau
 kh13-da-sua-man,KH13-da-sua,-10.6,2.6,1.5,2.4,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Màn bơm
 kh13-da-sua-den-tay,KH13-da-sua,-14.3,4.0,1.4,2.2,#FFB26A,0.5,0,0,Static,,,PROPOSED,Đèn vách tây
-kh13-da-sua-loi-ra,KH13-da-sua,-9.2,-0.2,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
+kh13-da-sua-loi-ra,KH13-da-sua,-9.2,-0.2,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 c1-cua-hong,C1,-0.0,6.4,0.3,6.6,#9DA8FF,1.45,0.85,0,Static,,,PROPOSED,Nguồn chính: ánh lam hắt qua cửa hỏng
 c1-cuu-ho,C1,8.5,8.4,2.3,3.0,#FF9E4A,0.75,0,0,Pulse,,,PROPOSED,Đèn cứu hộ
 c1-tram-kiem,C1,4.0,11.5,1.0,2.6,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Trạm kiểm đồ
