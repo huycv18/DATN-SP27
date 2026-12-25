@@ -4,6 +4,7 @@ Lead: "cải thiện chất lượng Khung hình, giảm giật lag cho game, s�
 
 ## Đã biết
 
+- **Ca của Lead là ca không có card.** Đo 2026-12-26 00:17: app Claude chạy với `--use-gl=disabled` sau ba lần sập tiến trình card, trang nào mở trong app cũng không có WebGL. Vì vậy ca không card đứng ngang hàng ca có card, và làm trước bộ vẽ WebGL.
 - Phần JS vẽ mỗi khung đã nhẹ (mức 95% dưới 8 ms trên máy Lead). Cái còn làm người chơi thấy giật là khựng lúc đổi nơi (ra bến Ember 0,77 giây) và nhịp khung.
 - `main.mjs` bỏ bớt khung trên màn tần số cao: 165 Hz chỉ còn 82. Máy khỏe vẫn bị giữ ở 82, nên nhìn kém mượt hơn khả năng.
 - Mọi lớp cảnh, đèn, bóng, sương đều trộn bằng canvas 2D cỡ màn. `anh-sang.mjs` một mình có 27 chỗ đổi cách trộn.
