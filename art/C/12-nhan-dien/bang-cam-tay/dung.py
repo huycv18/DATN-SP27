@@ -163,13 +163,13 @@ for m in ra:
     x += m.width + 60
 xem.crop((0, 1180 - round(max(m.height for m in ra) * .36), x, 1300)).convert("RGB").save(O / "xem.png")
 
-# cả ba trên một tờ A3 ngang: hai người cạnh nhau, logo nằm giữa hai tay cầm. Tay cầm vẽ to lên trước để thu nhỏ xong vẫn rộng 42 mm
-TO = {"viet": (.72, 107, 8), "niamh": (.72, 313, 8), "logo": (.55, 210, 170)}  # tỉ lệ, tâm x mm, đỉnh y mm
+# cả ba trên một tờ A3 ngang: hai người cạnh nhau, logo nằm giữa hai tay cầm. Tay cầm vẽ to lên trước để thu nhỏ xong đúng cỡ trong TO
+TO = {"viet": (.72, 107, 8, 42, 131), "niamh": (.72, 313, 8, 42, 131), "logo": (.565, 210, 170, 24, 75)}  # tỉ lệ, tâm x, đỉnh y, tay cầm rộng, dài (mm)
 to = Image.new("RGB", (H * P, W * P), "white")
 gom, cats = np.zeros((W * P, H * P), bool), []
 for ma, ten, mm, day, giua in BA:
-    k, cx, dinh = TO[ma]
-    trang, cat, dl = ve_bang(ma, mm, day, giua, 200, (TAY[0] / k, 182 if mm else 170))
+    k, cx, dinh, tr_, td = TO[ma]
+    trang, cat, dl = ve_bang(ma, mm, day, giua, 200, (tr_ / k, td / k))
     y = np.nonzero(cat.any(1))[0]
     co_ = (round(W * P * k), round((y[-1] + 1 - y[0]) * k))
     o = (0, y[0], W * P, y[-1] + 1)
