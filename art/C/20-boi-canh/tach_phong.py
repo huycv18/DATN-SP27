@@ -106,6 +106,7 @@ SAN_RIENG = None      # giới hạn lớp sàn trong lòng phòng: chỗ dướ
 MEP = 0      # px tan ở mép giấy và mép BO của lớp ngoài vách, để hai tờ kề nhau không lộ đường ghép
 BO = None      # mặt nạ phần ngoài vách không cần vì phòng bên luôn vẽ đè
 THUNG = 0      # số điểm mép răng cưa được phép chưa phủ kín
+KHUAT = {}      # hình riêng nằm khuất dưới món hay trên sàn đã lấp: tên lớp -> (mặt nạ, ảnh)
 NGUONG = 2      # sai số ghép lại cho phép, khổ càng rộng càng lệch vì co ảnh
 
 
@@ -155,12 +156,14 @@ def dung(ma, ra, soi_=None):
         for m in ms.values(): kin_ |= m
         ke = nd.binary_dilation(trong & ~moi(kin_, 2), iterations=3); B = np.where((ke & trong)[..., None], P, B); mn |= ke
     ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", mn, B)])]; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong if SAN_RIENG is None else trong & SAN_RIENG, A)])]; l1 = []
+    if san[0]["ten"] in KHUAT: san[0]["con"].insert(0, lop("Bậu cửa", *KHUAT[san[0]["ten"]]))
     if MEP:
         ramp = np.clip(nd.distance_transform_edt(np.pad(~BO | ke if BO is not None else np.ones((h, w), bool), 1))[1:-1, 1:-1] / MEP, 0, 1).astype(np.float32); n_ = ngoai[0]["con"][0]; al = n_["anh"].getchannel("A"); rr = np.asarray(Image.fromarray(ramp).resize(T.GIAY, Image.BILINEAR))[n_["y"]:n_["y"] + al.height, n_["x"]:n_["x"] + al.width]; n_["anh"].putalpha(Image.fromarray(np.uint8(np.asarray(al) * rr)))
     for t, m in list(ms.items())[::-1]:
         if t == "Holo bãi vỡ": continue
         n, c, _ = p["mon"][t]; con = [lop("Hình", m)]
         if t == "Bàn holo" and "Holo bãi vỡ" in ms: con.insert(0, lop("Holo bãi vỡ", ms["Holo bãi vỡ"]))
+        if t in KHUAT: con.append(lop("Phần khuất", *KHUAT[t]))
         (l1 if n == "L1" else san).append(dict(ten=f"{t} {c}".strip(), con=con))
     dong_ = []; co = S.max(2) > 1.2; al = S.max(2) / 255; mau = S / np.maximum(S.max(2), 1e-3)[..., None] * 255; sang = []
     for t, m in [*ms.items(), ("sàn và vách", trong), ("ngoài vách", ~trong)]:
