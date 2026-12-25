@@ -10,6 +10,7 @@ O = Path(__file__).resolve().parent
 V = O.parents[1] / "16-concept-art-v2"
 TAM = O / "tam"
 TAM.mkdir(exist_ok=True)
+S = 4  # phóng thân lên mấy lần trước khi dán đầu, để giữ nét của bản đầu lớn
 # thân gốc, ô cắt trong tờ chốt, ô đầu (tâm x, y, cạnh) như nguoi/chinh/mat5_chung.py
 AI = {"viet": ("viet-ngoai-v7-1", (200, 150, 780, 1000), (478, 236, 130)), "niamh": ("niamh-ngoai-v9-1", (950, 200, 1340, 1000), (1144, 270, 120))}
 
@@ -46,6 +47,9 @@ for ten, (f, o, (cx, cy, c)) in AI.items():
     kx = (x1 - x0) / (u1 - u0)
     print(ten, "gốc", (x1 - x0, y1 - y0), "tờ chốt", (u1 - u0, v1 - v0), f"phóng {k:.3f} / {kx:.3f}")
     assert abs(k / kx - 1) < .01
+    goc = goc.resize((goc.width * S, goc.height * S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(S, 90, 2))
+    m = ndimage.zoom(ndimage.gaussian_filter(m.astype(np.float32), .7), S, order=1) > .5
+    x0, y0, x1, y1, k = x0 * S, y0 * S, x1 * S, y1 * S, k * S
     # đầu mặt mới: cùng ô, cùng vùng dán 80% trên như mat5_gan.py
     C = round(c * k)
     dau = Image.open(V / f"nguoi/chinh/gen/v5/ra-ng-chot-{ten}-1.png").convert("RGB")
@@ -58,8 +62,8 @@ for ten, (f, o, (cx, cy, c)) in AI.items():
     than = np.asarray(goc).astype(np.float32).copy()
     v = (slice(py, py + C), slice(px, px + C))
     than[v] = than[v] * (1 - mk[..., None]) + np.asarray(dau).astype(np.float32) * mk[..., None]
-    m2 = ndimage.binary_erosion(m, iterations=1)
-    al = np.clip(ndimage.gaussian_filter(m2.astype(np.float32), .8) * 255, 0, 255)
+    m2 = ndimage.binary_erosion(m, iterations=S)
+    al = np.clip(ndimage.gaussian_filter(m2.astype(np.float32), 1.6) * 255, 0, 255)
     ra = Image.fromarray(np.dstack([than.clip(0, 255), al]).astype(np.uint8)).crop((x0, y0, x1, y1))
     ra.save(TAM / f"net-{ten}.png")
     # so với tờ chốt ở cùng cỡ

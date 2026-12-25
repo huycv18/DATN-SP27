@@ -1,4 +1,4 @@
-"""Ba bảng hashtag cầm tay: Việt, Niamh, logo The Novent. Đường ngoài đi theo dáng nhân vật, tay cầm liền một miếng. Chạy ghep_net.py trước.
+"""Ba bảng hashtag cầm tay: Việt, Niamh, logo The Novent. Bán thân, viền trắng theo dáng, logo đè ngang, tay cầm trắng liền một miếng. Chạy ghep_net.py trước.
 python -X utf8 dung.py  ->  bang-cam-tay-a3.pdf (3 trang A3, đúng khổ mm), viet.png, niamh.png, logo.png (nền trong, cắt sẵn), xem.png"""
 from pathlib import Path
 
@@ -14,20 +14,21 @@ LOGO = O.parents[1] / "08-ui-art/logo/lead/the-novent-logo.png"
 P = 8          # điểm trên mm khi dựng (203 dpi)
 MM = 72 / 25.4
 W, H = 297, 420
-MEP = 2        # mm mép trắng quanh người
-KHE = 7        # mm: khe hẹp hơn 2 lần số này được lấp trắng cho khỏi gãy
-TAY = (40, 120)  # mm tay cầm: rộng, dài phần ló ra dưới miếng logo
-LG = (190, 32)   # mm miếng logo ở cổ tay cầm
-MO = 50        # mm mô cong nhô trên miếng logo, đỡ sau hai giày. Không có thì cổ chân chỉ rộng 16-19 mm, dễ gãy
-TRAN = 3       # mm màu tràn ra ngoài đường cắt
+MEP = 6          # mm viền trắng quanh người và quanh logo
+KHE = 9          # mm: khe hẹp hơn 2 lần số này được lấp trắng cho dễ cắt
+DAM = 2.6        # mm viền tím đen ôm chữ logo, cho chữ cam nổi trên nền trắng
+TAY = (42, 130)  # mm tay cầm: rộng, dài phần ló ra dưới logo
+RONG_LOGO = 250
 TOI = (19, 12, 48)
 CX = W / 2
 FONT = "C:/Windows/Fonts/segoeui.ttf"
-# mã, tên, cao người mm (Niamh 0,94 so với Việt), dịch ngang mm để chân chạm gần giữa tay cầm,
-NGUOI = [("viet", "Việt", 257, 8), ("niamh", "Niamh", 241, -16)]
+# mã, tên, mm mỗi điểm ảnh gốc, cắt ngang ở hàng nào của ảnh gốc, cột nào của ảnh gốc nằm giữa trang
+NGUOI = [("viet", "Việt", .345, 505, 402), ("niamh", "Niamh", .385, 448, 290)]
+S = 4  # như ghep_net.py
 
-no = lambda m, r: ndimage.distance_transform_edt(~m) <= r * P
-co = lambda m, r: ndimage.distance_transform_edt(m) > r * P
+xa = lambda m: cv2.distanceTransform(np.uint8(m), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+no = lambda m, r: xa(~m) <= r * P
+co = lambda m, r: xa(m) > r * P
 
 
 def ve(kieu, hop, r=0):
@@ -50,26 +51,31 @@ def tron(m, lom, loi):
     return no(co(v, loi), loi)[le:-le, le:-le]
 
 
-def dat_logo(trang, rong, y):
+def ve_logo(y):
+    """Logo giữa trang, tâm ở y mm. Trả lớp chữ có viền tím đen và mặt nạ của nó."""
     lg = Image.open(LOGO).convert("RGBA")
     lg = lg.crop(lg.getbbox())
-    dpi = lg.width / rong * 25.4
-    lg = lg.resize((round(rong * P), round(rong * P * lg.height / lg.width)), Image.LANCZOS)
-    trang.alpha_composite(lg, (round(CX * P - lg.width / 2), round(y * P - lg.height / 2)))
-    return dpi
+    dpi = lg.width / RONG_LOGO * 25.4
+    lg = lg.resize((round(RONG_LOGO * P), round(RONG_LOGO * P * lg.height / lg.width)), Image.LANCZOS)
+    chu = Image.new("RGBA", (W * P, H * P))
+    chu.paste(lg, (round(CX * P - lg.width / 2), round(y * P - lg.height / 2)))
+    m = ndimage.binary_fill_holes(no(np.asarray(chu.getchannel("A")) > 100, DAM))
+    lop = Image.new("RGBA", chu.size)
+    lop.paste(TOI + (255,), mask=mem(m))
+    lop.alpha_composite(chu)
+    return lop, m, lg.height / P, dpi
 
 
-def xuat(doc, ma, ten, trang, cat, toi):
+def xuat(doc, ma, ten, trang, cat):
     assert ndimage.label(cat)[1] == 1 and ndimage.label(~cat)[1] == 1, ma  # một miếng, không lỗ
     y, x = np.nonzero(cat)
     h = [x.min(), y.min(), x.max() + 1, y.max() + 1]
-    assert min(h[0], h[1], W * P - h[2], H * P - h[3]) >= (TRAN + 2) * P, (ma, [v / P for v in h])
+    assert min(h[0], h[1], W * P - h[2], H * P - h[3]) >= 5 * P, (ma, [v / P for v in h])
     mieng = trang.copy()
     mieng.putalpha(mem(cat))
     mieng = mieng.crop((h[0] - 4, h[1] - 4, h[2] + 4, h[3] + 4))
     mieng.save(O / f"{ma}.png", dpi=(P * 25.4,) * 2)
     giay = Image.new("RGB", trang.size, "white")
-    giay.paste(TOI, mask=mem(no(toi, TRAN)))
     giay.paste(trang.convert("RGB"), mask=mem(cat))
     giay.save(TAM / f"in-{ma}.jpg", quality=95, subsampling=0)
     tr = doc.new_page(width=W * MM, height=H * MM)
@@ -91,49 +97,38 @@ def xuat(doc, ma, ten, trang, cat, toi):
 
 doc = pymupdf.open()
 ra = []
-hang = np.arange(H * P)[:, None]
-for ma, ten, cao, lech in NGUOI:
-    yb = 276  # tâm miếng logo, tính từ đỉnh trang
-    im = Image.open(TAM / f"net-{ma}.png")
-    dpi = im.height / cao * 25.4
-    im = im.resize((round(im.width / im.height * cao * P), round(cao * P)), Image.LANCZOS)
-    lop = Image.new("RGBA", (W * P, H * P))
-    lop.paste(im, (round((CX + lech) * P - im.width / 2), round((yb - LG[1] / 2 + 6 - cao) * P)))  # giày giẫm lên miếng logo 6 mm
-    hinh = np.asarray(lop.getchannel("A")) > 100
-    tam = ve("chu", (CX - LG[0] / 2, yb - LG[1] / 2, CX + LG[0] / 2, yb + LG[1] / 2), 12) | ve("chu", (CX - TAY[0] / 2, yb, CX + TAY[0] / 2, yb + LG[1] / 2 + TAY[1]), 12)
-    r = LG[1] / 2 + MO
-    tam |= ve("tron", (CX - LG[0] / 2, yb - r, CX + LG[0] / 2, yb + r)) & (hang <= yb * P)
-    tam = tron(tam, 12, 5)
-    cat = tron(no(hinh, MEP) | tam, KHE, 1.5) | no(hinh, MEP - .3)
-    toi = cat & (tam | (hang > yb * P))
+for ma, ten, mm, day, giua in NGUOI + [("logo", "Logo", 0, 0, 0)]:
+    y = 215 if mm else 110  # tâm logo, tính từ đỉnh trang
+    lop, m_logo, cao_logo, dl = ve_logo(y)
     trang = Image.new("RGBA", lop.size, "white")
-    trang.paste(TOI + (255,), mask=mem(no(toi, 1) & (tam | ~cat | (hang > yb * P))))
-    trang.paste((255, 255, 255, 255), mask=mem(no(hinh, 1.4)))
+    tay = ve("chu", (CX - TAY[0] / 2, y, CX + TAY[0] / 2, y + cao_logo / 2 + TAY[1]), TAY[0] / 2)
+    bang = tron(m_logo, 25, 1)  # lấp khe giữa các chữ để mép quanh logo phẳng, dễ cắt
+    khoi = no(bang, MEP)
+    if mm:
+        im = Image.open(TAM / f"net-{ma}.png")
+        im = im.crop((0, 0, im.width, day * S))
+        im = im.resize((round(im.width / S * mm * P), round(day * mm * P)), Image.LANCZOS)
+        nguoi = Image.new("RGBA", lop.size)
+        nguoi.paste(im, (round((CX - giua * mm) * P), round(y * P) - im.height))  # mép cắt ngang giấu sau logo
+        hinh = np.asarray(nguoi.getchannel("A")) > 100
+        khoi |= no(hinh, MEP)
+        trang.alpha_composite(nguoi)
+    trang.paste((255, 255, 255, 255), mask=mem(no(bang, 2.5)))
     trang.alpha_composite(lop)
-    dl = dat_logo(trang, 160, yb + 1.5)
-    co_ngang = cat[round((yb - LG[1] / 2 - 70) * P):round((yb - LG[1] / 2) * P)].sum(1).min() / P
-    mieng, kho = xuat(doc, ma, ten, trang, cat, toi)
+    cat = tron(khoi | tay, KHE, 3)
+    mieng, kho = xuat(doc, ma, ten, trang, cat)
     ra.append(mieng)
-    print(f"{ma}: miếng {kho}, người cao {cao} mm {dpi:.0f} dpi, logo {dl:.0f} dpi, chỗ hẹp nhất trên miếng logo {co_ngang:.0f} mm")
-
-# bảng logo: nền phẳng, tay cầm cùng màu
-y0, cao, rong = 90, 90, 277
-toi = tron(ve("chu", (CX - rong / 2, y0, CX + rong / 2, y0 + cao), 26) | ve("chu", (CX - TAY[0] / 2, y0 + cao - 30, CX + TAY[0] / 2, y0 + cao + TAY[1]), 12), 18, 5)
-trang = Image.new("RGBA", (W * P, H * P), TOI + (255,))
-dl = dat_logo(trang, 245, y0 + cao / 2)
-mieng, kho = xuat(doc, "logo", "Logo", trang, toi, toi)
-ra.append(mieng)
-print(f"logo: miếng {kho}, logo {dl:.0f} dpi")
+    print(f"{ma}: miếng {kho}, logo {dl:.0f} dpi" + (f", thân {25.4 / mm:.0f} dpi" if mm else ""))
 
 doc.subset_fonts()
 f = O / "bang-cam-tay-a3.pdf"
 doc.save(f, deflate=True, garbage=4)
 d = pymupdf.open(f)
 print("PDF", [tuple(round(v / MM) for v in p.rect[2:]) for p in d], round(f.stat().st_size / 1e6, 1), "MB")
-xem = Image.new("RGBA", (2700, 1300), "#EDEAF7")
+xem = Image.new("RGBA", (2700, 1300), "#A9A0CF")
 x = 60
 for m in ra:
     m = m.resize((round(m.width * .36), round(m.height * .36)), Image.LANCZOS)
     xem.alpha_composite(m, (x, 1240 - m.height))
     x += m.width + 60
-xem.crop((0, 0, x, 1300)).convert("RGB").save(O / "xem.png")
+xem.crop((0, 1180 - round(max(m.height for m in ra) * .36), x, 1300)).convert("RGB").save(O / "xem.png")
