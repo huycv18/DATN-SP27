@@ -26,8 +26,13 @@ export function chanTuKhung(ten, [x, y, w, h]) {
   const doc1 = -basePoint(1, 0)[1];
   const so = (s) => Number(s.replace(',', '.'));
   const m = /\[\s*([\d.,]+)\s*x\s*([\d.,]+)(?:\s+cao\s+([\d.,]+))?\s*\]/i.exec(ten);
-  const [rong, sau] = m ? [so(m[1]), so(m[2])] : [w / ngang / 2, w / ngang / 2]; // không ghi cỡ thì coi như chân vuông
+  let [rong, sau] = m ? [so(m[1]), so(m[2])] : [w / ngang / 2, w / ngang / 2]; // không ghi cỡ thì coi như chân vuông
   if (!(rong > 0 && sau > 0)) throw new Error(`Cỡ chân sai ở tên "${ten}"`);
+  // Một món gồm nhiều mảnh rời dọc theo vách mà tên chỉ ghi cỡ một mảnh: kéo cạnh dài cho đủ cả hình.
+  const caoTen = (rong + sau) * doc1 - (m?.[3] ? so(m[3]) : 0) * basePoint(0, 0, 1)[1];
+  if (m?.[3] && Math.max(rong, sau) > 1.5 * Math.min(rong, sau) && w > 2 * (rong + sau) * ngang && h > 2 * caoTen) {
+    if (rong > sau) rong = w / ngang - sau; else sau = w / ngang - rong;
+  }
   const [x0, z0] = veSan(x + sau * ngang, y + h);
   const cao = m?.[3] ? so(m[3]) : Math.max(0.1, (h - (rong + sau) * doc1) / -basePoint(0, 0, 1)[1]);
   return { foot: [[x0, z0], [x0 + rong, z0], [x0 + rong, z0 + sau], [x0, z0 + sau]].map((p) => p.map(tron)), h: tron(cao) };

@@ -21,6 +21,8 @@ test('món mới trong file cảnh: chân đế ra đúng chỗ, có ghi cỡ ha
   gan(vuong.foot[0][0], 2); gan(vuong.foot[0][1], 5); gan(vuong.foot[2][0], 2.8); gan(vuong.h, 1);
   const dai = chanTuKhung('Kệ dài [3,3x0,7 cao 1,6]', khungHop(1.2, 11.2, 3.3, 0.7, 1.6));
   gan(dai.foot[0][0], 1.2); gan(dai.foot[2][0], 4.5); gan(dai.foot[2][1], 11.9); gan(dai.h, 1.6);
+  const roi = chanTuKhung('Bình hai bên cửa [0,6x2,1 cao 0,6]', khungHop(40, 0.5, 0.6, 11.1, 0.6)); // hai mảnh rời, tên ghi cỡ một mảnh
+  gan(roi.foot[0][0], 40); gan(roi.foot[0][1], 0.5); gan(roi.foot[2][0], 40.6); gan(roi.foot[2][1], 11.6);
   assert.throws(() => chanTuKhung('Kệ [0x2]', khungHop(0, 0, 1, 1, 1)), /Cỡ chân sai/);
 });
 
