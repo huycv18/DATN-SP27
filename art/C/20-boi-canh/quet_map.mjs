@@ -26,8 +26,8 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
   const lop = ctx.render.overlays.splice(0);
   const thu = ${bangSang}; if (${cho.includes('tatsang')}) ctx.render.anhSang = false;
-  // Vùng ngoài trời chưa có dòng riêng trong game: mượn chỗ của bến, dời tâm sáng tới tâm khung.
-  const nap = (ten) => { if (!thu) return; if (${cinder}) { Object.assign(ctx.c1, thu); return; } const id = ten.split('_')[0]; const lay = (b) => thu[b].filter((r) => r.SceneLightID === id).map((r) => ({ ...r, SceneLightID: 'BEN-EMBER' })); ctx.c1.SceneLight = lay('SceneLight'); ctx.c1.LightSource = lay('LightSource'); ctx.map.spawn = { ...ctx.map.spawn, x: cam.x, z: cam.z }; };
+  // Vùng ngoài trời chưa có dòng riêng trong game: mượn mã của bến, xem chỗ sửa render.mjs lúc phục vụ ở dưới.
+  const nap = (ten) => { if (!thu) return; if (${cinder}) { Object.assign(ctx.c1, thu); return; } const id = ten.split('_')[0]; const lay = (b) => thu[b].filter((r) => r.SceneLightID === id).map((r) => ({ ...r, SceneLightID: 'BEN-EMBER' })); ctx.c1.SceneLight = lay('SceneLight'); ctx.c1.LightSource = lay('LightSource'); };
   const tran = () => { if (!${cho.includes('tran')}) return; // khong: giấu người, để lấy mặt nạ. tran: dữ liệu trận Scrapmaw giả ở C6, neo bắc rạn, neo đông vỡ, neo nam nguyên. xong: sau trận, trụ lõi còn
     const con = (id, part, x, z, radius, hp) => ({ id, groupId: 'BS-1', speciesId: 'BS-1', part, x, z, vx: 0, vz: 0, faceDeg: 180, radius, hp, maxHp: part === 'anchor' ? 24 : 75, kg: 0, state: 'drift', stasisTime: 0, attack: null, hitRadius: radius });
     const neo = [['NEO-N', 48, 11.5, 12], ['NEO-S', 48, 0.5, 24], ['NEO-E', 55.5, 6, 0]]; const het = ${cho.includes('xong')};
@@ -38,7 +38,7 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    const choi = ctx.game; nap(ten); tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
+    const choi = ctx.game; nap(ten); tran(); const goc = performance.now() / 1000; for (let i = 0; i < (thu ? 12 : 1); i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: thu ? goc + i * 0.1 : 1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);
@@ -53,6 +53,10 @@ const may = createServer(async (req, res) => {
     const m = []; for await (const c of req) m.push(c); const ten = decodeURIComponent(req.url.slice(7)); const b = Buffer.concat(m);
     if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
     res.end();
+  } else if (tepSang && !cinder && req.url.split('?')[0] === '/greybox-web/src/render/render.mjs') { // chỉ trong lần chụp thử: mọi chỗ ngoài trời đều đọc dòng ánh sáng, tâm là tâm khung
+    let m = readFileSync(join(GAME, 'greybox-web/src/render/render.mjs'), 'utf8');
+    for (const [a, b] of [[/canhNay && c\.map\?\.spawn && Math\.hypot\([^?]*\) < 14 \? 'BEN-EMBER' : null/, "canhNay ? 'BEN-EMBER' : null"], [/bien: noiSang\.nang \? c\.map\.spawn : null/, 'bien: noiSang.nang ? cam : null']]) { if (!a.test(m)) throw new Error(`render.mjs đã đổi, không thấy ${a}`); m = m.replace(a, b); }
+    res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(m);
   } else if (req.url === `/greybox-web/?map=${cinder ? 'cinder' : 'seed:267'}`) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
 });
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
