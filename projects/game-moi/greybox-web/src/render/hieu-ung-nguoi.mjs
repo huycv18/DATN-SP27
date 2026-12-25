@@ -1,0 +1,122 @@
+// Hiệu ứng của người chơi (GD-121, nhóm B): khí đẩy, Dash, trúng đòn, Oxy thấp, nhặt, thả, nhận Oxy.
+// Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv. Luồng khí chính của vòi đẩy vẫn ở troi.mjs, đây là cụm khí tách ra sau nó.
+import { voiXa } from './nguoi.mjs';
+import { anhVat, maMau } from '../ui/hinh-vat.mjs';
+
+const NGUC = 0.7; // u, ngực, chỗ khí rò và Oxy vào
+const RO = 1.2; // giây khí còn rò sau khi trúng đòn
+const BONG = 0.09; // giây giữa hai bóng mờ của một cú Dash
+const MAU_BONG = '#8FD8FF'; // vật cảnh
+const THO = { Critical: 1.8, Emergency: 1 }; // giây giữa hai hơi thở
+
+const maCua = (d) => (d.specimen ? maMau(d.specimen.speciesId, d.specimen.live) : d.stack?.itemId);
+const soCua = (d) => d.stack?.qty ?? 1;
+
+export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
+  let cho = []; // việc do sự kiện báo, làm ở khung vẽ tới
+  let doCu = new Map(); // đồ rơi của khung trước: mã -> { ma, qty, x, z }
+  let canhCu = null; // map của doCu
+  let ro = { luc: -9, x: 0, z: 0 }; // lần trúng đòn gần nhất và hướng bị đẩy
+  let bongLuc = -9; // giờ của bóng Dash gần nhất
+  let hoiTho = 0;
+  const to = []; // hai tờ giữ bóng Dash, dùng lại
+  const nay = { x: 0, z: 0, h: NGUC }; // ba lô của người ở khung đang vẽ
+  const veBaLo = () => nay;
+
+  const on = (ten, fn) => ctx.events.on(ten, (d) => { if (ctx.game && ctx.trip?.state === 'flying') fn(d ?? {}); });
+  const trung = ({ oxyLoss, pushX = 0, pushZ = 0 }) => { if (oxyLoss > 0 && !ctx.player.invulnerable) cho.push({ viec: 'trung', x: pushX, z: pushZ }); };
+  on('player:dash', () => cho.push({ viec: 'dash' }));
+  on('creature:hit', trung);
+  on('hazard:hit', trung);
+  on('oxygen:restore', ({ amount, source, id }) => { if (amount > 0) cho.push({ viec: 'oxy', source, id }); });
+  on('cargo:drop', () => cho.push({ viec: 'tha' }));
+  on('node:done', ({ nodeId }) => {
+    const n = ctx.map.nodes.find((o) => o.id === nodeId);
+    if (n?.kind === 'Loose' && n.loot?.length) cho.push({ viec: 'nhat', ma: n.loot[0].itemId, x: n.x, z: n.z });
+  });
+
+  const nhat = (ma, x, z) => vfx.phat('item:pickup', null, null, { x, z, h: 0.3 }, { ...nay }, { img: anhVat(ma), theo: veBaLo });
+
+  // Chép tấm hình người vừa vẽ, nhuộm một màu, đặt lại chỗ người đang đứng.
+  function bong(pl, i) {
+    const h = ctx.render?.nhanVat?.hinh;
+    if (!h || !makeCanvas || calm()) return;
+    const c = to[i] ??= makeCanvas(256, 256);
+    const v = c.getContext('2d');
+    v.globalCompositeOperation = 'copy';
+    v.drawImage(h.anh, 0, 0, 256, 256);
+    v.globalCompositeOperation = 'source-atop';
+    v.globalAlpha = 0.6; // còn thấy nét người
+    v.fillStyle = MAU_BONG;
+    v.fillRect(0, 0, 256, 256);
+    v.globalAlpha = 1;
+    vfx.phat('dash:ghost', null, null, { x: pl.x, z: pl.z, h: 0.5 }, undefined, { img: c, canh: h.canh });
+  }
+
+  // Đồ rơi mất đi hay vơi bớt ở sát người là vừa nhặt.
+  function xemDo(pl) {
+    const cu = canhCu === ctx.map ? doCu : new Map();
+    canhCu = ctx.map;
+    doCu = new Map();
+    for (const d of ctx.drops ?? []) if (d.scene === (ctx.map.scene ?? 'wake')) doCu.set(d.id, { ma: maCua(d), qty: soCua(d), x: d.x, z: d.z });
+    if (ctx.trip?.state !== 'flying') return;
+    for (const [id, d] of cu) if ((doCu.get(id)?.qty ?? 0) < d.qty && Math.hypot(d.x - pl.x, d.z - pl.z) < 3) nhat(d.ma, d.x, d.z);
+  }
+
+  return {
+    /** Gọi mỗi khung, trước khi vfx vẽ lớp Over. dt: giây từ khung trước. */
+    ve(g, cam, pl, time, dt) {
+      if (!pl) return;
+      const [fx, fz] = [pl.faceX ?? 1, pl.faceZ ?? 0];
+      Object.assign(nay, { x: pl.x - fx * 0.15, z: pl.z - fz * 0.15 });
+      const nguc = { x: pl.x, z: pl.z, h: NGUC };
+      const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
+      const [ux, uz] = v > 0.01 ? [pl.vx / v, pl.vz / v] : [fx, fz];
+      if (time < ro.luc || time < bongLuc) { ro.luc = bongLuc = -9; hoiTho = 0; } // chuyến mới đếm giờ lại
+
+      xemDo(pl);
+      for (const c of cho) {
+        if (c.viec === 'dash') {
+          vfx.phat('player:dash', null, null, { x: pl.x + ux * 0.2, z: pl.z + uz * 0.2, h: 0.55 }, { x: pl.x - ux * 0.3, z: pl.z - uz * 0.3, h: 0.5 });
+          bong(pl, 0);
+          bongLuc = time;
+        } else if (c.viec === 'trung' && time - ro.luc > 0.3) {
+          const L = Math.hypot(c.x, c.z);
+          ro = { luc: time, x: L ? c.x / L : -fx, z: L ? c.z / L : -fz };
+          vfx.phat('player:hit', null, null, { x: pl.x - ro.x * 0.5, z: pl.z - ro.z * 0.5, h: NGUC }, nguc);
+        } else if (c.viec === 'nhat') nhat(c.ma, c.x, c.z);
+        else if (c.viec === 'tha') {
+          const d = ctx.drops?.at(-1);
+          if (d) vfx.phat('item:drop', null, null, { ...nay }, { x: d.x + (d.dirX ?? 0) * 0.3, z: d.z + (d.dirZ ?? 0) * 0.3, h: 0.3 });
+        } else if (c.viec === 'oxy') vfx.phat('oxy:gain', null, c.source, nguc, { ...nguc, h: NGUC + 0.1 }, { theo: veBaLo });
+      }
+      cho = [];
+      if (pl.dashing && time - bongLuc > BONG && time - bongLuc < BONG * 2) { bong(pl, 1); bongLuc = -9; }
+
+      // Khí đẩy: bay thì cụm khí tách ra ở đuôi luồng, phanh thì phụt về phía đang trôi.
+      const lai = Math.hypot(ctx.input?.moveX ?? 0, ctx.input?.moveZ ?? 0) > 0.1;
+      if (ctx.input?.brake && v > 0.8) vfx.giu(g, 'player:thrust', null, 'Brake', { x: pl.x + ux * 0.3, z: pl.z + uz * 0.3, h: 0.5 }, { x: pl.x + ux, z: pl.z + uz, h: 0.5 }, dt);
+      else if (pl.dashing || (lai && v > 1)) {
+        const voi = voiXa(cam, pl);
+        const a = voi ? vfx.tuMan({ x: voi.x + voi.dx * 0.5, y: voi.y + voi.dy * 0.5 }, 0.4) : { x: pl.x - ux * 0.4, z: pl.z - uz * 0.4, h: 0.5 };
+        const b = voi ? vfx.tuMan({ x: voi.x + voi.dx * 1.5, y: voi.y + voi.dy * 1.5 }, 0.4) : { x: pl.x - ux, z: pl.z - uz, h: 0.5 };
+        vfx.giu(g, 'player:thrust', null, pl.dashing ? 'Dash' : 'Fly', a, b, dt);
+      }
+      // Bộ đồ rò khí ở bên bị trúng.
+      if (time - ro.luc < RO) vfx.giu(g, 'player:leak', null, null, { x: pl.x - ro.x * 0.2, z: pl.z - ro.z * 0.2, h: NGUC }, { x: pl.x - ro.x, z: pl.z - ro.z, h: NGUC + 0.1 }, dt);
+      // Oxy thấp: hơi thở gấp dần trước mũ.
+      const phan = pl.oxygen / pl.oxygenMax;
+      const muc = pl.mode === 'suffocating' || !(pl.oxygen > 0) ? null : phan <= 0.1 ? 'Emergency' : phan <= 0.25 ? 'Critical' : null;
+      if (muc && (time >= hoiTho || hoiTho - time > 3)) {
+        hoiTho = time + THO[muc];
+        vfx.phat('oxy:breath', null, muc, { x: pl.x + fx * 0.15, z: pl.z + fz * 0.15, h: 0.95 }, { x: pl.x + fx, z: pl.z + fz, h: 1 });
+      }
+      // Đang nạp Oxy: giọt chạy từ bình hay từ Oxygen Cache vào ngực.
+      const nap = pl.hold?.type;
+      if (nap === 'bottle' || nap === 'cache') {
+        const kho = nap === 'cache' && ctx.map.caches?.find((k) => k.id === pl.hold.targetId);
+        vfx.giu(g, 'oxy:hold', null, nap, kho ? { x: kho.x, z: kho.z, h: 0.7 } : { x: pl.x + fx * 0.45, z: pl.z + fz * 0.45, h: 0.9 }, nguc, dt);
+      }
+    },
+  };
+}

@@ -1,6 +1,7 @@
 // Dụng cụ trên tay, và báo cho vfx.mjs biết súng đang làm gì, ở đâu. Node vỡ ở vo-node.mjs. Chỉ đọc ctx, không đổi mô phỏng.
 import { banTay, dauNong } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
+import { createHieuUngNguoi } from './hieu-ung-nguoi.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { raySolid } from '../gear/geometry.mjs';
 import { weaponStats } from '../gear/c1.mjs';
@@ -105,6 +106,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let trung = null; // con vừa trúng { id, luc, x, z }
   let gio = 0;
   const vfx = createVfx(ctx, { calm, makeCanvas });
+  const nguoi = createHieuUngNguoi(ctx, vfx, { calm, makeCanvas });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
   let khoan = null; // node đang khoan ở khung trước
@@ -123,12 +125,15 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     vfx.phat('door:open', 'TOL-401', 'Cable', kep(o.socket, -phia), mep(phia));
     vfx.phat('door:open', 'TOL-401', 'Frame', mep(phia), mep(-phia));
   }
+  const nongNay = { x: 0, z: 0, h: CAO }; // đầu nòng ở khung đang vẽ
+  const BAM = { theoA: () => nongNay };
   // Những gì đang diễn ra ở súng, đọc từ ctx mỗi khung.
   function sung(g, cam, pl, dau, time) {
     const dt = Math.max(0, time - gioVe);
     gioVe = time;
     const nong = vfx.tuMan(dau, CAO);
-    if (cho) vfx.phat('gear:shot', cho.id, cho.den.ket, nong, cho.den);
+    Object.assign(nongNay, nong);
+    if (cho) vfx.phat('gear:shot', cho.id, cho.den.ket, nong, cho.den, BAM);
     cho = null;
     const hetDan = ctx.gear?.notice === 'hết đạn';
     if (hetDan && !het) vfx.phat('gear:empty', dungCuCam(ctx), null, nong);
@@ -139,8 +144,8 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       if (f.tick <= nac) continue;
       nac = f.tick;
       if (f.kind === 'immune') vfx.phat('gear:immune', null, null, nong, { x: f.x, z: f.z, h: 0.5 });
-      else if (f.id === giu?.id) vfx.phat(`beam:${f.kind}`, 'TOL-601', null, nong, giu);
-      else if (f.kind === 'captured') vfx.phat('hand:captured', null, null, nong, { x: f.x, z: f.z, h: 0.4 });
+      else if (f.id === giu?.id) vfx.phat(`beam:${f.kind}`, 'TOL-601', null, nong, giu, BAM);
+      else if (f.kind === 'captured') vfx.phat('hand:captured', null, null, nong, { x: f.x, z: f.z, h: 0.4 }, BAM);
     }
     if ((ctx.gear?.tick ?? 0) < nac) nac = -1; // chuyến mới đếm lại từ đầu
     // Khoan thì chạm trước giữa node 0,3 u. Dao và cưa đi dần từ mép này sang mép kia theo phần đã cắt.
@@ -244,6 +249,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       }
       const tru = pl?.hold?.type === 'socket' && ctx.map?.doors?.find((d) => d.id === pl.hold.targetId)?.socket;
       if (tru) vfx.giu(g, 'socket:hold', 'TOL-401', null, kep(tru, -1), kep(tru, 1), Math.max(0, time - gioVe));
+      nguoi.ve(g, cam, pl, time, Math.max(0, time - gioVe));
       const dau = pl && dauDungCu(cam, ngam(pl), dungCuCam(ctx));
       if (dau) sung(g, cam, pl, dau, time);
       vfx.ve(g, 'Over');

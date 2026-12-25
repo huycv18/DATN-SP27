@@ -65,10 +65,11 @@ const HAT = {
     g.fillStyle = o.mau; g.fill();
     g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, o.c * 0.22)); g.stroke();
   },
-  Puff(g, o) { // cụm bụi hay khí: ba thùy, mảng phẳng
+  Puff(g, o) { // cụm bụi hay khí: ba thùy, mảng phẳng, viền là màu cuối dải thay nét mực để ra khí chứ không ra sỏi
+    g.globalAlpha *= 0.82;
     da(g, o, 18, (i) => 0.82 + 0.18 * Math.abs(Math.cos((i / 18) * Math.PI * 3)));
     g.fillStyle = o.mau; g.fill();
-    g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, o.c * 0.1); g.stroke();
+    g.strokeStyle = o.vien; g.lineWidth = Math.max(1.5, o.c * 0.1); g.stroke();
   },
   Ring(g, o) { // vòng dội, vuông góc với hướng bay: năm cung đứt đoạn, dài ngắn dày mỏng không đều
     const day = Math.max(2, 0.05 * o.k * (1 - o.p * 0.6));
@@ -83,6 +84,12 @@ const HAT = {
         g.beginPath(); g.ellipse(o.x, o.y, o.c * 0.45, o.c, o.goc, tu, tu + (0.5 + 0.45 * r2) * (1 - o.p * 0.45)); g.stroke();
       }
     }
+  },
+  Ghost(g, o) { // bóng mờ của người lúc Dash, hình truyền vào
+    if (!o.img) return;
+    g.globalAlpha = 0.6 * (1 - o.p);
+    const s = o.canh * o.co;
+    g.drawImage(o.img, o.x - s / 2, o.y - s / 2, s, s);
   },
   Drop(g, o) { // giọt nóng chảy: tròn, có đốm sáng
     da(g, o, 12, (i) => (i === 0 ? 1.25 : 0.9));
@@ -300,6 +307,17 @@ const DAY = {
     vach(g, a.x, a.y, a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e, h.co * 0.5, h.mauSau, false);
     vach(g, a.x + (b.x - a.x) * s, a.y + (b.y - a.y) * s, a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e, h.co * 1.6, h.mau);
   },
+  // Món vừa nhặt: hình của món bay vòng lên rồi nhanh dần vào ba lô, nhỏ dần. Chưa có hình thì là một giọt sáng.
+  Item(g, a, b, h) {
+    const s = h.p * h.p;
+    const cho = (q) => [a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q - Math.sin(q * Math.PI) * 0.45 * h.k];
+    const [x, y] = cho(s);
+    const [x0, y0] = cho(Math.max(0, s - 0.22));
+    vuot(g, x, y, x0, y0, 0.12 * h.k, h.mau, false);
+    const c = h.co + (h.het - h.co) * s;
+    if (h.img) g.drawImage(h.img, x - c / 2, y - c / 2, c, c);
+    else { g.fillStyle = h.mau; g.beginPath(); g.arc(x, y, c * 0.3, 0, TAU); g.fill(); }
+  },
   // Con vật vừa bắt được: co thành khối sáng rồi bị hút theo dây về a. so 0 là bắt tay, không có dây.
   Orb(g, a, b, h) {
     const hut = Math.max(0, (h.p - 0.25) / 0.75) ** 2;
@@ -323,6 +341,7 @@ const DAY = {
   Lash: (g, a, b, h) => DAY.Helix(g, a, b, { ...h, long: 0, toi: Math.sin(h.p * Math.PI) }), // dây phóng ra rồi thu về
 };
 
+const YEN = {};
 export function createVfx(ctx, { calm, makeCanvas = null }) {
   const kho = Array.from({ length: TRAN }, () => ({ d: null, luc: 0, song: 1, x: 0, z: 0, h: 0, vx: 0, vz: 0, vh: 0, hat: 0, a: { x: 0, z: 0, h: 0 }, b: { x: 0, z: 0, h: 0 } }));
   const ngau = createRng(121);
@@ -334,7 +353,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
   const mx = (x, z, h) => C.gx + x * C.xx + z * C.zx + h * C.hx;
   const my = (x, z, h) => C.gy + x * C.xy + z * C.zy + h * C.hy;
   const [A, B, O] = [{ x: 0, y: 0 }, { x: 0, y: 0 }, {}];
-  const tan = { long: 0 }; // dây không còn ai giữ thì đứt đoạn dần tới hết đời
+  const tan = { long: 0, img: null }; // dây không còn ai giữ thì đứt đoạn dần tới hết đời
 
   const bang = () => {
     if (dong || !ctx.c1?.VfxProfile) return dong ?? {};
@@ -351,7 +370,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
   const hop = (d, nguon, ket) => (d.SourceID === null || d.SourceID === nguon) && (!d.ket || d.ket.includes(ket));
 
   // den: hạt này mang quầng sáng và đèn của cả dòng, để một chùm tia không cộng dồn thành mảng trắng.
-  function sinh(d, a, b, xoay = 0, den = false) {
+  function sinh(d, a, b, xoay = 0, den = false, them = YEN) {
     const o = kho[ke];
     ke = (ke + 1) % TRAN; // đầy thì hạt cũ nhất nhường chỗ
     Object.assign(o.a, a);
@@ -360,6 +379,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     const neo = d.Anchor === 'Muzzle' ? a : b;
     const goc = Math.atan2(b.z - a.z, b.x - a.x) + d.huong + xoay + (ngau() - 0.5) * d.toe;
     const v = d.toc * (d.so > 1 ? 0.55 + 0.45 * ngau() : 1);
+    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null;
     o.den = den && d.LightRadius > 0;
     o.d = d; o.luc = gio + d.cho; o.hat = ngau();
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
@@ -376,7 +396,6 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     if (!hinh.has(mau)) hinh.set(mau, hinhQuang(makeCanvas, mau));
     quang(g, hinh.get(mau), x0, y0, x1, y1, r * C.k, dam);
   }
-  const YEN = {};
   function noi(g, d, a, b, p, t, them = YEN) {
     A.x = mx(a.x, a.z, a.h); A.y = my(a.x, a.z, a.h);
     B.x = mx(b.x, b.z, b.h); B.y = my(b.x, b.z, b.h);
@@ -403,11 +422,12 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       const [px, py, D] = [p.x - C.gx - h * C.hx, p.y - C.gy - h * C.hy, C.xx * C.zy - C.zx * C.xy];
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
-    /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }. */
-    phat(event, nguon, ket, a, b = a) {
+    /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
+     *  img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. */
+    phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
-        for (let i = 0, n = DAY[d.Shape] ? 1 : calm() ? Math.ceil(d.so / 2) : d.so; i < n; i++) sinh(d, a, b, 0, i === 0);
+        for (let i = 0, n = DAY[d.Shape] ? 1 : calm() ? Math.ceil(d.so / 2) : d.so; i < n; i++) sinh(d, a, b, 0, i === 0, them);
       }
     },
     /** Kéo dài: gọi mỗi khung lúc còn diễn ra. Dáng nối vẽ ngay, dáng hạt thì Count là số hạt mỗi giây. */
@@ -434,12 +454,24 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
         if (p >= 1) { o.d = null; continue; }
         g.globalCompositeOperation = d.Blend === 'Add' ? 'lighter' : 'source-over';
         g.globalAlpha = d.Shape === 'Orb' ? 1 : Math.min(1, (1 - p) / 0.3);
-        if (DAY[d.Shape]) { tan.long = p; noi(g, d, o.a, o.b, p, t, tan); continue; }
+        // Súng 3D nâng nòng mất vài khung: chớp nòng bám nòng lúc đầu, dây và vệt thì bám suốt.
+        if (o.theoA && (d.Anchor === 'Path' || (d.Anchor === 'Muzzle' && t < 0.15))) {
+          const moi = o.theoA();
+          if (d.Anchor === 'Muzzle') { o.x += moi.x - o.a.x; o.z += moi.z - o.a.z; }
+          Object.assign(o.a, moi);
+        }
+        if (o.theo) {
+          const moi = o.theo();
+          if (d.Anchor === 'Target') { o.x += moi.x - o.b.x; o.z += moi.z - o.b.z; }
+          Object.assign(o.b, moi);
+        }
+        if (DAY[d.Shape]) { tan.long = p; tan.img = o.img; noi(g, d, o.a, o.b, p, t, tan); continue; }
         const s = d.can ? (1 - Math.exp(-d.can * t)) / d.can : t;
         const [x, z, h] = [o.x + o.vx * s, o.z + o.vz * s, o.h + o.vh * s];
         O.x = mx(x, z, h); O.y = my(x, z, h);
         O.goc = Math.atan2(o.gx * C.xy + o.gz * C.zy, o.gx * C.xx + o.gz * C.zx);
         O.xa = Math.hypot(O.x - mx(o.x, o.z, o.h), O.y - my(o.x, o.z, o.h));
+        O.vien = d.mau[NAC - 1]; O.img = o.img; O.canh = o.canh; O.co = d.co;
         O.p = p; O.t = t; O.k = C.k; O.hat = o.hat; O.mau = d.mau[Math.min(NAC - 1, Math.floor(p * NAC))];
         O.c = (d.co + (d.het - d.co) * p) * C.k * (d.so > 1 ? 0.7 + 0.3 * o.hat : 1);
         if (o.den) { const [x0, y0] = [mx(o.x, o.z, o.h), my(o.x, o.z, o.h)]; toa(g, d, x0, y0, x0, y0, d.LightRadius * 0.5, 1 - p); }

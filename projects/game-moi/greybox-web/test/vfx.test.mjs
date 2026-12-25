@@ -148,6 +148,66 @@ test('khai thác: vết cắt dài dần theo phần đã cắt, có đèn tạm
   assert.deepEqual(ctx.render.denTam, []);
 });
 
+test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba lô, lúc bất tử thì không rò khí', () => {
+  const canh = (them = {}) => {
+    const ctx = tao('TOL-601', { trip: { state: 'flying' }, drops: [], player: { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, oxygen: 300, oxygenMax: 330, mode: 'flying', ...them } });
+    const dc = createDungCu(ctx, { calm: () => false });
+    const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => ['fill', 'stroke'].includes(k)).length; };
+    khung(1);
+    return { ctx, khung };
+  };
+  const dung = canh();
+  assert.equal(dung.khung(1.02) + dung.khung(2), 0, 'đứng yên, đủ Oxy thì không có gì');
+  dung.ctx.events.emit('player:dash');
+  assert.ok(dung.khung(2.02) > 0);
+  const don = { oxyLoss: 8, pushX: 3, pushZ: 0 };
+  const trung = canh();
+  trung.ctx.events.emit('creature:hit', don);
+  assert.ok(trung.khung(1.02) > 0 && trung.khung(1.9) > 0, 'khí còn rò sau khi trúng');
+  assert.equal(trung.khung(4) + trung.khung(4.02), 0, 'rồi hết');
+  const batTu = canh({ invulnerable: true });
+  batTu.ctx.events.emit('creature:hit', don);
+  assert.equal(batTu.khung(1.02), 0);
+  const tho = canh({ oxygen: 30 });
+  let [hoi, co] = [0, false];
+  for (let i = 1; i <= 150; i++) { const nay = tho.khung(1 + i * 0.02) > 0; if (nay && !co) hoi++; co = nay; }
+  assert.equal(hoi, 4, 'Oxy dưới 10% thì mỗi giây một hơi');
+  // Nhặt: món biến mất ở sát người thì có hình bay, biến mất ở xa thì không.
+  const nhat = (x) => { const o = canh(); o.ctx.drops = [{ id: 'd', scene: 'wake', x, z: 0, stack: { itemId: 'RES-101', qty: 2 } }]; o.khung(1.02); return o; };
+  const gan = nhat(1);
+  gan.ctx.drops[0].stack.qty = 1; // Cargo chỉ còn chỗ cho một phần
+  assert.ok(gan.khung(1.04) > 0);
+  const xa = nhat(9);
+  xa.ctx.drops = [];
+  assert.equal(xa.khung(1.04), 0);
+});
+
+test('chớp nòng bám nòng lúc súng đang nâng lên, sau 0,15 giây thì thôi', () => {
+  const v = createVfx(tao('TOL-603'), { calm: () => false });
+  const nong = { x: 0, z: 0, h: 0.7 };
+  v.khung(cam, 1);
+  v.phat('gear:shot', 'TOL-603', 'Miss', { ...nong }, { x: 9, z: 0, h: 0.3 }, { theoA: () => nong });
+  const vong = (t, x) => { nong.x = x; v.khung(cam, t); const b = but(); v.ve(b.g, 'Over'); return b.log.find(([k]) => k === 'ellipse')?.[1]; };
+  const [dau, theo, thoi] = [vong(1.04, 0), vong(1.06, 1), vong(1.2, 2)];
+  const mot = cam.toScreen(1, 0, 0.7).x - cam.toScreen(0, 0, 0.7).x;
+  gan(theo - dau, mot, 6);
+  assert.ok(thoi - theo < mot * 0.5);
+});
+
+test('hình bay tới đích đang di chuyển: theo() đọc lại mỗi khung', () => {
+  const v = createVfx(tao('TOL-601'), { calm: () => false });
+  const dich = { x: 1, z: 0, h: 0.7 };
+  v.khung(cam, 1);
+  v.phat('item:pickup', null, null, { x: 0, z: 0, h: 0.3 }, { ...dich }, { theo: () => dich });
+  dich.x = 5;
+  v.khung(cam, 1.299);
+  const b = but();
+  v.ve(b.g, 'Over');
+  const [, x, y] = b.log.find(([k]) => k === 'arc');
+  const p = cam.toScreen(5, 0, 0.7);
+  assert.ok(Math.hypot(x - p.x, y - p.y) < 6);
+});
+
 test('kho hạt: không vượt trần, Giảm chuyển động còn nửa số hạt, đổi map thì dọn, khung dày thưa ra cùng hình', () => {
   const [a, b] = [{ x: 0, z: 0, h: 0.7 }, { x: 5, z: 0, h: 0.5 }];
   const chay = (moc, yen = false, lan = 1) => {
