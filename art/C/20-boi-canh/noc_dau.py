@@ -1,5 +1,5 @@
 """ART-68: đặt dấu hiệu riêng lên nóc phòng Ember (tời, ống khói, cụm bình, ăng ten, giàn quạt), món cắt từ tranh đã duyệt.
-python -B -X utf8 noc_dau.py [mã phòng ...]   luôn dựng từ noi-kho-goc.png nên chạy lại không chồng hình. Miệng xả Động cơ, cửa thang Kho: chờ GPT."""
+python -B -X utf8 noc_dau.py [mã phòng ...]   luôn dựng từ noi-kho-goc.png nên chạy lại không chồng hình. """
 import shutil, sys, numpy as np, tach_phong as P
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
@@ -8,13 +8,16 @@ def cat(t, b, da):
     im = Image.open(P.D / f"vung/cat/{t}.png").convert("RGBA"); w, h = im.size; im = im.crop([round(b[0] * w), round(b[1] * h), round(b[2] * w), round(b[3] * h)]); m = Image.new("L", (im.width * 4, im.height * 4)); ImageDraw.Draw(m).polygon([(x * 4, y * 4) for x, y in da], fill=255); m = m.resize(im.size, Image.LANCZOS); a = np.asarray(im).copy(); a[..., 3] = np.minimum(a[..., 3], np.asarray(m)); im = Image.fromarray(a); return im.crop(im.getbbox())
 def mon(ma, ten, duoi=None):
     G, _, d = P.nap(ma); m = P.mat_na(ma, G, d)[ten]; m = nd.binary_opening(m, iterations=2); ys, xs = np.nonzero(m); z = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; a = np.dstack([G, nd.gaussian_filter(m.astype(np.float32), .7) * 255])[z]; return Image.fromarray(np.uint8(np.clip(a, 0, 255)))
+def xam(x0, x1):
+    """Món trên nền xám phẳng của tờ noc-dau-01."""
+    a = np.asarray(Image.open(P.D / "gpt/bo-vo/noc-dau-01.png").convert("RGB"), np.float32); W = a.shape[1]; a = a[:, round(x0 * W):round(x1 * W)]; nen = np.median(a[:40].reshape(-1, 3), 0); m = np.abs(a - nen).max(2) > 26; m = nd.binary_fill_holes(nd.binary_closing(m, iterations=3)); l, _ = nd.label(nd.binary_opening(m, iterations=3)); c = np.bincount(l.ravel()); c[0] = 0; m = nd.binary_erosion(l == c.argmax(), iterations=1); im = Image.fromarray(np.uint8(np.dstack([a, nd.gaussian_filter(m.astype(np.float32), .8) * 255]))); return im.crop(im.getbbox())
 def ong_khoi():
     lo = mon("KH05", "Lò tinh chế"); q = lo.crop((40, 0, 102, 118)); m = Image.new("L", q.size); ImageDraw.Draw(m).polygon([(6, 4), (18, 0), (44, 0), (56, 6), (54, 88), (60, 98), (52, 112), (30, 117), (8, 110), (0, 98), (7, 88)], fill=255); a = np.asarray(q).copy(); a[..., 3] = np.minimum(a[..., 3], np.asarray(m)); q = Image.fromarray(a); to = Image.new("RGBA", (190, 200))
     for x, y, k in ((104, 0, 1.25), (22, 30, 1.45)): v = q.resize((round(q.width * k), round(q.height * k)), Image.LANCZOS); to.alpha_composite(v, (x, y))
     return to.crop(to.getbbox())
 # tên phòng: (hình, bề ngang u)
 def bo():
-    return {"KH04": (mon("KH04", "Tời"), 2.0), "KH05": (ong_khoi(), 1.7),
+    return {"KH13": (xam(0, .49), 2.6), "KH03": (xam(.49, 1), 2.6), "KH04": (mon("KH04", "Tời"), 2.0), "KH05": (ong_khoi(), 1.7),
         "KH02": (cat("vg1-nen-man", (.68, 0, .92, .36), [(28, 120), (68, 100), (66, 45), (80, 45), (84, 90), (120, 62), (120, 35), (145, 25), (160, 15), (180, 5), (205, 20), (203, 85), (262, 70), (272, 85), (275, 158), (290, 172), (290, 200), (115, 303), (30, 250), (30, 195), (20, 190)]), 2.5),
         "KH06": (cat("vg1-nen-man", (.38, .24, .62, .6), [(22, 215), (40, 205), (40, 48), (56, 48), (56, 190), (68, 190), (70, 95), (78, 70), (78, 22), (110, 16), (140, 40), (138, 80), (135, 110), (135, 155), (165, 150), (165, 90), (190, 75), (217, 85), (217, 105), (248, 103), (252, 130), (298, 162), (298, 185), (130, 290), (112, 292), (20, 240)]), 2.5),
         "KH01": (cat("vg8-cum-dinh", (.22, .03, .56, .42), [(88, 150), (125, 115), (210, 82), (245, 92), (250, 70), (285, 50), (345, 34), (412, 60), (418, 168), (430, 188), (300, 235), (285, 245), (160, 262), (72, 228), (88, 205)]), 2.3)}
