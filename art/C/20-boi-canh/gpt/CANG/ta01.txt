@@ -1,0 +1,8 @@
+Reference image 1 shows one small merchant ship of a 2.5D isometric space game twice on flat green: on the left its nose points to the lower left, on the right its nose points to the lower right. It is a rough early version.
+Reference image 2 is finished art of the same game: match its line weight, its flat matte paint with two or three tones, its rivets, panel seams and level of detail.
+
+REDRAW the same ship as finished art, twice, on the same places, same size, same two directions, same silhouette: a stubby rounded cargo tub in ochre earth yellow with a round blue cockpit dome at the nose, a brown roll bar behind it, an open cargo bay full of mixed scrap and sacks, landing skids, two small grey engines at the back.
+Both drawings show the very same ship, only turned. Seen from above at the same 45 degree orthographic isometric angle, no perspective.
+Add panel seams, rivets, small vents, one or two patched plates, worn edges, a small warm light in the cockpit and two tiny lamps on the hull. Engine off. Light comes softly from the upper left.
+BACKGROUND: one completely flat pure green (#00FF00), no shadow on the ground, no glow, no gradient, no other objects. No green anywhere on the ship.
+STYLE: clean dark navy ink outlines, flat matte colors, subtle paper grain. No text, no letters, no numbers, no logos, no people, no creatures. Wide 16:9 landscape.

@@ -1,0 +1,22 @@
+Reference image 1 is a block-in of one room of a 2.5D isometric space salvage game, seen from above at a 45 degree turn. Grey and white blocks are rough placeholders. The painted surroundings outside the room are already finished.
+Reference image 2 shows the SAME room of the same game from another side, finished: copy its materials exactly, the pale chunky wall blocks with rivets, the violet floor tiles, the tall sorting machine with an orange lit grill and a round valve wheel, the narrow three slot counter with glowing pale blue rings, the hanging order screen, the warm wall lamps, the teal lamps on door frames, the striped steel door leaves.
+Reference image 3 is another finished room of the same game at the correct 45 degree angle: copy its line weight, paint handling, level of detail and how dark the outside is.
+
+KEEP exactly in place, same size, same footprint, same height: the rectangular floor, every wall, the tall pillars, the low near walls, the three open gaps between pillars, the six short arms outside, every block on the floor, the three thin rail lines, the three pale blue rings. The surroundings outside stay as they are, dark and quiet.
+
+REPAINT the blocks as finished art:
+- Far walls: pale riveted wall blocks, a recessed darker panel inside, one pipe run along the wall, warm orange wall lamps where the thin bars are.
+- The three gaps are OPEN docking gates: nothing inside the gaps, no closed doors, no bars. The door leaves are slid into the walls, one sees the dark outside through them. Each pillar has a small teal lamp. The six short arms outside are docking clamps with rubber pads, empty, waiting for a small ship.
+- Left block with pipes: the sorting machine from image 2, compact, hopper on top, orange glowing grill on the front, valve wheel on its side.
+- Row of three joined blocks: the three slot counter with a pale blue glowing ring on each flat top, tops stay empty.
+- Low box with two dark bays: an open storage crate, both bays empty.
+- Round drum on a base: a coolant drum with a small wheel on top.
+- Low square tray: an open waste tray with orange striped rim, empty.
+- Flat panel on the left far wall: the order screen, pale blue, with abstract bars only.
+- Floor: violet tiles with fine seams, a little wear. The rails are flat inlaid lines, the rings are flat inlaid light rings. All other floor stays completely EMPTY and flat: no crates, no tools, no cables, no people.
+- A thin pale blue light strip where the floor meets the walls.
+
+LIGHT: the busiest and warmest hour of the day, the brightest room of the station: warm light over the machine and the counter, soft pale blue at the walls. Outside two steps darker.
+CAMERA LOCK: same orthographic isometric camera, same crop, same scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no ships, no text, no letters, no numbers, no logos, no interface, no frame, no wood, no bright red.

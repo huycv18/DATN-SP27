@@ -1,0 +1,11 @@
+Reference image 1 is the hero machine of a 2.5D isometric space salvage game, a sorting machine, seen straight from the front: a big round valve wheel with spokes and an orange hub on top, an open hopper glowing orange, a pale riveted body with sloped shoulders, a wide orange lit grill window, small orange buttons, a horizontal pressure tank with three yellow lights at its foot, pipes looping around both sides.
+Reference image 2 shows a small simplified version of it standing in the finished room of the same game, at the correct 45 degree orthographic isometric angle and with the correct light.
+
+DRAW the machine of image 1 as one object at exactly the camera angle of image 2: a square footprint turned 45 degrees, one corner pointing down, left front face and right front face equally visible, seen from above, no perspective.
+- Compact and tall, a little taller than wide. The whole thing stands on a square base plate.
+- Top: open hopper with glowing orange scrap inside. Behind it, standing up at the back corner, the big valve wheel with the orange hub, clearly visible above the hopper.
+- Left front face: the wide orange lit grill window and the small orange buttons.
+- Right front face: the pressure tank with three yellow lights lying low along the base, riveted panels above it.
+- Pipes hug the body closely at the corners, nothing sticks out far from the base plate.
+BACKGROUND: one completely flat pure green (#00FF00). No floor, no shadow on the ground, no glow outside the machine, no other objects. No green on the machine.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, pale warm grey body like image 1, subtle paper grain. No text, no letters, no numbers, no logos, no people. Square image, the machine fills most of it.
