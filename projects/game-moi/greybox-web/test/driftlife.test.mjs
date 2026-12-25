@@ -448,6 +448,24 @@ test('Scrapmaw pha 2: lõi chỉ mất máu trong cửa sổ, lao trượt mở 
   assert.equal(body.hp, 72);
 });
 
+test('Scrapmaw pha 2: người đứng thẳng sau trụ lõi thì boss vòng qua, không đứng ép vào trụ', async () => {
+  const w = await arena();
+  breakAnchors(w);
+  w.run(2.1);
+  const body = part(w.ctx, 'BS-1');
+  let [dung, lau, gan1] = [0, 0, 99];
+  for (let t = 0; t < 20; t += DT) {
+    const [x, z] = [body.x, body.z];
+    place(w.ctx, 52, 6);
+    w.run(DT);
+    const xa = Math.hypot(body.x - 52, body.z - 6);
+    dung = !body.attack && !w.ctx.boss.staggered && xa > 3.5 && Math.hypot(body.x - x, body.z - z) < 0.01 ? dung + DT : 0;
+    [lau, gan1] = [Math.max(lau, dung), Math.min(gan1, xa)];
+  }
+  assert.ok(lau < 0.5, `đứng im ${lau.toFixed(1)} giây`);
+  assert.ok(gan1 < 3.5, `gần nhất ${gan1.toFixed(1)} u`);
+});
+
 test('Scrapmaw: dụ vào vùng phóng điện của lõi phòng thì khựng và lộ lõi 6 giây', async () => {
   const w = await arena();
   breakAnchors(w);

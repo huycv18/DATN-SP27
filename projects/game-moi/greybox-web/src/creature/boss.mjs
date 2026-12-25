@@ -10,6 +10,20 @@ const ID = 'BS-1';
 const TETHER = 'TOL-601';
 const DEG = 180 / Math.PI;
 
+/** Hướng đuổi từ v tới p, vòng quanh trụ tròn c bán kính r (đã cộng thân boss) khi trụ nằm giữa. Trả véc tơ đơn vị. */
+export function huongVong(v, p, c, r) {
+  const d = Math.hypot(p.x - v.x, p.z - v.z) || 1;
+  const [ux, uz] = [(p.x - v.x) / d, (p.z - v.z) / d];
+  const [cx, cz] = [c.x - v.x, c.z - v.z];
+  const doc = cx * ux + cz * uz;
+  const lech = cx * uz - cz * ux;
+  if (doc <= 0 || doc >= d || Math.abs(lech) >= r) return [ux, uz];
+  const xa = Math.hypot(cx, cz) || 1;
+  const goc = Math.asin(Math.min(1, r / xa)) * (lech >= 0 ? 1 : -1); // tiếp tuyến ở phía gần người chơi hơn
+  const [co, si] = [Math.cos(goc), Math.sin(goc)];
+  return [(cx * co - cz * si) / xa, (cx * si + cz * co) / xa];
+}
+
 export function createBoss(ctx, shared) {
   let num = null; // số trận, đọc ThamSoDon lúc cần
   let room = null; // { zone, core, anchors } của cảnh Cinder
@@ -213,7 +227,9 @@ export function createBoss(ctx, shared) {
           }
         }
       } else if (d > BOSS.chaseStop) {
-        const to = slide(ctx.map, v.x, v.z, ((p.x - v.x) / d) * num.chaseSpeed * dt, ((p.z - v.z) / d) * num.chaseSpeed * dt, v.radius);
+        const tru = ctx.map.solids.find((s) => s.id === 'CINDER:CORE');
+        const [ux, uz] = huongVong(v, p, room.core, (tru?.r ?? 1) + v.radius + 0.1);
+        const to = slide(ctx.map, v.x, v.z, ux * num.chaseSpeed * dt, uz * num.chaseSpeed * dt, v.radius);
         v.vx = (to.x - v.x) / dt;
         v.vz = (to.z - v.z) / dt;
         v.x = to.x;
