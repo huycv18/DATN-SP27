@@ -1,18 +1,11 @@
-"""Sticker sáu nhân vật: viền trắng, đường cắt mảnh. python -X utf8 -I dung.py  ->  co-canh/, nguoi/, sticker-a3.pdf, xem.png"""
-import sys
+"""Sticker sáu nhân vật: viền trắng, đường cắt mảnh. python -X utf8 -I dung.py  ->  co-canh/, sticker-a3.pdf, xem.png"""
 from pathlib import Path
 
 O = Path(__file__).resolve().parent
 ROI = O.parents[1] / "16-concept-art-v2/boi-canh-roi"
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROI / "psd/gon"))
 import cv2
 import numpy as np
 from PIL import Image
-from psd_tools import PSDImage
-
-import nhanvat as nv
-from keo import hop
 
 CANH = [("viet", "4-kho-can-cau-theo-keo-v2"), ("niamh", "1-cong-vom-hanh-tinh-theo-keo-v2"), ("ingrid", "3-xuong-canh-tay-may-ingrid-to"),
         ("linh", "2-dai-dieu-khien-theo-keo"), ("maro", "6-thac-bac-them-theo-keo"), ("daskel", "5-be-da-phat-sang-theo-keo")]
@@ -46,26 +39,6 @@ def sticker(im, px):
     nen = Image.fromarray(np.dstack([np.full((*n.shape, 3), 255, np.uint8), n]), "RGBA")
     nen.alpha_composite(Image.fromarray(a, "RGBA"))
     return nen, n
-
-
-nguon = PSDImage.open(ROI.parent / "psd/the-novent-nhan-vat.psd")
-VAI = {v[0].lower(): v[0] for v in nv.VAI}
-
-
-def nguoi(ten):
-    phan = nv.cac_bo_phan(nguon, VAI[ten])
-    x0, y0, x1, y1 = hop([l for p in phan for l in p])
-    ds = [(p.name, list(p)) for p in phan]
-    if VAI[ten] in nv.DAU:
-        ds = nv.thay_dau(ds, VAI[ten])
-    s = min(1, 1700 / (y1 - y0))
-    im = Image.new("RGBA", (round((x1 - x0) * s) + 400, round((y1 - y0) * s) + 400))
-    for _, lop in ds:
-        for l in lop:
-            if l.width:
-                a, x, y = nv.thu_nho(l, s, (x0 + x1) / 2, y1)
-                im.alpha_composite(a, (im.width // 2 + x, im.height - 200 + y))
-    return gon(im)
 
 
 def to(ten, hinh, cot):
@@ -103,14 +76,8 @@ def to(ten, hinh, cot):
     return trang
 
 
-bo1 = [(t, gon(Image.open(ROI / f"{f}.png").convert("RGBA")), 1) for t, f in CANH]
-bo2 = []
-for t, _ in CANH:  # chỉ người: cao theo tỉ lệ u thật của từng vai
-    i = nguoi(t)
-    bo2.append((t, i, 1))
-a, b = to("co-canh", bo1, 3), to("nguoi", bo2, 3)
-a.save(O / "sticker-a3.pdf", save_all=True, append_images=[b], resolution=200, quality=95)
-x = Image.new("RGB", (1500, 2 * 1061 + 20), (90, 90, 90))
-x.paste(a.resize((1500, 1061)), (0, 0))
-x.paste(b.resize((1500, 1061)), (0, 1081))
-x.save(O / "xem.png")
+if __name__ == "__main__":
+    bo1 = [(t, gon(Image.open(ROI / f"{f}.png").convert("RGBA")), 1) for t, f in CANH]
+    a = to("co-canh", bo1, 3)
+    a.save(O / "sticker-a3.pdf", resolution=200, quality=95)
+    a.resize((1500, 1061)).save(O / "xem.png")
