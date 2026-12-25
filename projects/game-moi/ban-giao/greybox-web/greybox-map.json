@@ -1365,7 +1365,7 @@
   "HazardMotion": [
     {"HazardProfileID": "H01", "MoveSpeed": 2, "PushMode": "Impulse", "PushDirection": "AwayFromHazardCenter", "PushSpeed": 4, "PushSpeedReference": null, "PushDuration": 0, "StunDuration": 0, "EdgeArrowLeadTime": 1, "CyclePeriod": null, "MaxHitsPerActivation": null, "LoopMode": "RestartAtStart"},
     {"HazardProfileID": "H02", "MoveSpeed": 0, "PushMode": "None", "PushDirection": null, "PushSpeed": 0, "PushSpeedReference": null, "PushDuration": null, "StunDuration": 0.5, "EdgeArrowLeadTime": 0, "CyclePeriod": 5, "MaxHitsPerActivation": 1, "LoopMode": "Timed"},
-    {"HazardProfileID": "H03", "MoveSpeed": 0, "PushMode": "Flow", "PushDirection": "StartToEnd", "PushSpeed": 4, "PushSpeedReference": 6, "PushDuration": null, "StunDuration": 0, "EdgeArrowLeadTime": 0, "CyclePeriod": 6, "MaxHitsPerActivation": null, "LoopMode": "Timed"}
+    {"HazardProfileID": "H03", "MoveSpeed": 0, "PushMode": "Flow", "PushDirection": "StartToEnd", "PushSpeed": 3.2, "PushSpeedReference": 4.8, "PushDuration": null, "StunDuration": 0, "EdgeArrowLeadTime": 0, "CyclePeriod": 6, "MaxHitsPerActivation": null, "LoopMode": "Timed"}
   ],
   "Landmark": [
     {"LandmarkID": "LM-CORRIDOR", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "RecoveryCorridor", "Position": [-3,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
@@ -1417,7 +1417,7 @@
     "DepthColumns": [{"DepthTag": "Near", "MinX": 0, "MaxX": 80}, {"DepthTag": "Mid", "MinX": 80, "MaxX": 280}, {"DepthTag": "Far", "MinX": 280, "MaxX": 480}]
   },
   "PlayerMovement": [
-    {"PlayerMovementID": "thruster_lv0", "MaxMoveSpeed": 6, "Acceleration": 18, "Deceleration": 12, "BrakeDeceleration": 36, "TurnSpeed": null, "AimIndependent": true, "WallSlide": true, "CornerCorrection": 0.25, "ExternalForceSpeedCap": 12, "CargoSpeedMultiplier": 1}
+    {"PlayerMovementID": "thruster_lv0", "MaxMoveSpeed": 4.8, "Acceleration": 18, "Deceleration": 12, "BrakeDeceleration": 36, "TurnSpeed": null, "AimIndependent": true, "WallSlide": true, "CornerCorrection": 0.25, "ExternalForceSpeedCap": 12, "CargoSpeedMultiplier": 1}
   ],
   "DashProfile": [
     {"DashProfileID": "dash_lv0", "DashSpeed": 15, "DashDuration": 0.22, "DashCooldown": 1.2, "DashOxyCost": 4, "InvulnerabilityDuration": 0.2, "DashDirectionMode": "MovementOrAim"}

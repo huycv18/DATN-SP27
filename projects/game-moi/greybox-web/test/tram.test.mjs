@@ -171,7 +171,7 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.equal(game.xuatPhat(ctx).ok, true);
     const p = ctx.params;
     assert.deepEqual([p['OxygenProfile.OxygenCapacity'], p['CargoStats.CapacityKg'], p['PlayerMovement.MaxMoveSpeed'], p['DashProfile.DashCooldown'],
-      p['GreyboxRules.StartOxygenConsumableCount']], [450, 30, 6.5, 1.1, 1]);
+      p['GreyboxRules.StartOxygenConsumableCount']], [450, 30, 5.2, 1.1, 1]);
     assert.equal(g.storage.items['CON-101'], undefined);
     assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1) }]);
     assert.deepEqual(su('game:launch'), [{ night: false }]);
@@ -184,7 +184,7 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     // Về màn mở đầu: số trở lại như Bay thử.
     game.veMoDau(ctx);
     assert.equal(ctx.params['OxygenProfile.OxygenCapacity'], 330);
-    assert.equal(ctx.params['PlayerMovement.MaxMoveSpeed'], 6);
+    assert.equal(ctx.params['PlayerMovement.MaxMoveSpeed'], 4.8);
     assert.equal('SuitStats.HazardOxyDamageMultiplier' in ctx.params, false);
   });
 });

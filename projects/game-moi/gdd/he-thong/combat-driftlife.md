@@ -464,10 +464,10 @@ HP là số nội bộ. Số ở bảng này là REFERENCE từ bản trước, 
 | Loài | HP | Vùng phát hiện | Tốc độ thường | Tốc độ đuổi hoặc chạy | Bỏ đuổi khi | Số con mỗi điểm sinh |
 |---|---|---|---|---|---|---|
 | DL-G01 Driftmoth | 10 | 4 u | 0,9 | 2,2 khi bị đánh | Không đuổi | 4 đến 6 |
-| DL-G02 Skitter Ray | 20 | 6 u | 1,3 | 5,4 trong 3 giây, nghỉ 2 giây | Không đuổi | 1 đến 2 |
+| DL-G02 Skitter Ray | 20 | 6 u | 1,3 | 4,3 trong 3 giây, nghỉ 2 giây | Không đuổi | 1 đến 2 |
 | DL-G03 Latchjaw | 60 | 2 u | Đứng yên khi bám | Không đuổi | Không đuổi | 1 |
-| DL-G04 Sting Krill | 10 | 5 u | 1,6 | 3,4 | Cách 12 u | 5 đến 8 |
-| DL-G05 Arc Eel | 80 | 7 u | 1,3 | 3,4 | Cách điểm neo 10 u | 1 |
+| DL-G04 Sting Krill | 10 | 5 u | 1,6 | 2,7 | Cách 12 u | 5 đến 8 |
+| DL-G05 Arc Eel | 80 | 7 u | 1,3 | 2,7 | Cách điểm neo 10 u | 1 |
 | DL-M01 Shepherd Whale | Không hạ được | Không | 1,5 | 3,0 | Không đuổi | 1, kèm một đàn Lumen Jelly |
 | DL-M02 Lumen Jelly | 50 | Không | 1,5 | 3,0 | Không đuổi | 3 đến 5 |
 | DL-M03 Orebiter | 120 | 6 u | 2,0 | 4,5 | Cách điểm neo 10 u | 1 |
@@ -481,7 +481,7 @@ HP là số nội bộ. Số ở bảng này là REFERENCE từ bản trước, 
 
 - Góc nhìn của bốn loài MVP ở bảng 3.3 (PROPOSED). Các loài khác chưa có số (TBD-11). Bản trước ngầm coi là 360 độ, trái với D-EXP-34.
 - Arc Eel phát hiện ở 7 u, đúng bằng tầm Tether cấp 1. Người chơi không bắn trước được từ ngoài tầm nhìn của nó, trừ khi góc nhìn hẹp.
-- Skitter Ray chạy 5,4 u/s, chậm hơn người chơi (6 u/s). Bay thẳng đuổi kịp được, cái khó còn lại là giữ ngắm khi nó đổi hướng.
+- Skitter Ray chạy 4,3 u/s, chậm hơn người chơi (4,8 u/s). Tốc độ đuổi và chạy trốn của bốn loài và Scrapmaw giảm 20% cùng lượt với người chơi (2026-12-25), cú lao giữ nguyên. Bay thẳng đuổi kịp được, cái khó còn lại là giữ ngắm khi nó đổi hướng.
 - Gia tốc (u/s2): Driftmoth 4, Skitter Ray 12, Sting Krill 8, Arc Eel 6. Tốc độ cú lao, thời gian báo đòn và Scrapmaw giữ nguyên.
 
 #### Chậm lại khi trúng đòn, yếu máu, bị kéo

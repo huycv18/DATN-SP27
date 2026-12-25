@@ -13,7 +13,7 @@ test('params: khóa Bảng.Trường, null lấy ở TempValues, không còn nul
   const ctx = { data, events: busGia(), tick: 0 };
   params.init(ctx);
   const p = ctx.params;
-  assert.equal(p['PlayerMovement.MaxMoveSpeed'], 6);
+  assert.equal(p['PlayerMovement.MaxMoveSpeed'], 4.8);
   assert.equal(p['PlayerMovement.TurnSpeed'], 1200);
   assert.equal(p['ExtractionProfile.CorridorWidth'], 6);
   assert.equal(p['HazardProfile.H02.HitInterval'], 5);
@@ -27,9 +27,9 @@ test('params: đổi số thì ghi vết, phát sự kiện, trả về được
   params.init(ctx);
   ctx.tick = 7;
   assert.equal(datSo(ctx, 'PlayerMovement.MaxMoveSpeed', 7), true);
-  assert.deepEqual(ctx.debug.paramLog, [{ key: 'PlayerMovement.MaxMoveSpeed', from: 6, to: 7, tick: 7 }]);
-  assert.deepEqual(ctx.events.log, [{ ten: 'params:changed', data: { key: 'PlayerMovement.MaxMoveSpeed', from: 6, to: 7 } }]);
-  assert.deepEqual(soDaDoi(ctx), [{ key: 'PlayerMovement.MaxMoveSpeed', macDinh: 6, hienTai: 7 }]);
+  assert.deepEqual(ctx.debug.paramLog, [{ key: 'PlayerMovement.MaxMoveSpeed', from: 4.8, to: 7, tick: 7 }]);
+  assert.deepEqual(ctx.events.log, [{ ten: 'params:changed', data: { key: 'PlayerMovement.MaxMoveSpeed', from: 4.8, to: 7 } }]);
+  assert.deepEqual(soDaDoi(ctx), [{ key: 'PlayerMovement.MaxMoveSpeed', macDinh: 4.8, hienTai: 7 }]);
   traMacDinh(ctx);
   assert.deepEqual(soDaDoi(ctx), []);
 });
@@ -228,7 +228,7 @@ test('số đo: bỏ dở rồi làm lại thì chuyến cũ ghi quit, số th�
   assert.equal(g.ctx.metrics.done.length, 1);
   const f = g.ctx.metrics.done[0];
   assert.equal(f.endReason, 'quit');
-  assert.deepEqual(f.paramChanges.map((d) => [d.key, d.from, d.to]), [['PlayerMovement.MaxMoveSpeed', 6, 7], ['DashProfile.DashSpeed', 15, 20]]);
+  assert.deepEqual(f.paramChanges.map((d) => [d.key, d.from, d.to]), [['PlayerMovement.MaxMoveSpeed', 4.8, 7], ['DashProfile.DashSpeed', 15, 20]]);
   assert.equal(f.params['DashProfile.DashSpeed'], 15);
   Object.assign(g.ctx.player, { x: 0, z: 36 });
   g.toi(4);

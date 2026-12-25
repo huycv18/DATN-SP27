@@ -15,7 +15,7 @@ Nhãn trong file: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD như `../00-khung-
 | Sinh lực | Chỉ có Oxy, không HP, stamina, nhiệt | LOCKED D-EXP-03 |
 | Oxy ban đầu và sau một nâng cấp | 330 và 450, hao nền 1 điểm/giây | REFERENCE, ReferenceValues |
 | Di chuyển | Quán tính có trợ lực, phanh chủ động, ngắm độc lập | LOCKED D-EXP-01 |
-| Tốc độ, gia tốc, giảm tốc, phanh | 6 u/s, 18, 12, 36 u/s2 | REFERENCE, 06 mục 2 |
+| Tốc độ, gia tốc, giảm tốc, phanh | 4,8 u/s, 18, 12, 36 u/s2 | Tốc độ PROTOTYPE, Lead giảm 20% ngày 2026-12-25, còn lại REFERENCE, 06 mục 2 |
 | Dash | 15 u/s trong 0,22 giây, tốn 4 Oxy, hồi 1,2 giây, miễn sát thương ở đầu | LOCKED D-EXP-23 (miễn sát thương), số REFERENCE |
 | Cảnh báo Oxy | Theo ngưỡng, không tính đường về | LOCKED D-EXP-05 (cần đối chiếu nguyên văn, TBD-04) |
 | Cargo | Chỉ giới hạn kg, mang đầy không bị phạt. 30 kg rồi 40 kg | LOCKED D-EXP-02, kg PROTOTYPE |
@@ -235,7 +235,7 @@ Vật kéo ở trong điểm tiếp nhận khi người cuối thoát thì tính
 |---|---|---|---|---|---|
 | Oxy (dung lượng) | 330 REFERENCE | 450 REFERENCE | 600 PROTOTYPE | 780 PROTOTYPE | 1000 PROTOTYPE |
 | Cargo (kg) | 30 PROTOTYPE | 40 PROTOTYPE | 55 PROTOTYPE | 75 PROTOTYPE | 100 PROTOTYPE |
-| Thruster: tốc độ, gia tốc | 6,0 u/s, 18 REFERENCE | 6,5, 20 REFERENCE | 7,0, 22 REFERENCE cũ | 7,5, 24 REFERENCE cũ | Không có |
+| Thruster: tốc độ, gia tốc | 4,8 u/s PROTOTYPE, 18 REFERENCE | 5,2 PROTOTYPE, 20 REFERENCE | 5,6, 22 REFERENCE cũ | 6,0, 24 REFERENCE cũ | Không có |
 | Thruster: hồi Dash | 1,2 giây REFERENCE | 1,1 giây REFERENCE | 1,0 giây REFERENCE cũ | 0,9 giây REFERENCE cũ | Không có |
 | Thruster: Oxy mỗi Dash | 4 REFERENCE | 4 REFERENCE cũ | 3,5 REFERENCE cũ | 3 REFERENCE cũ | Không có |
 | Suit: giảm sát thương vào Oxy | 0% REFERENCE cũ | 10% PROPOSED (bản cũ 5%) | Đặt lại khi làm chương 2 (bản cũ 10%) | Đặt lại khi làm chương 3 (bản cũ 15%) | Không có |
@@ -287,13 +287,13 @@ Camera Rotation (45, 45, 0), orthographic, cố định, người chơi không x
 3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 67 - dy / 47,4) / 2 và dZ = (-dy / 47,4 - dx / 67) / 2 (số của camera size 5,7).
 4. Dash không đẩy phím thì theo hướng thân đang quay (luật 2).
 
-Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7, PROPOSED) ở 6 u/s:
+Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7, PROPOSED) ở 4,8 u/s:
 
 | Đi theo | Px trên màn mỗi u | Px mỗi giây | So với ngang màn | Dash 3,3 u (px) |
 |---|---|---|---|---|
-| Ngang màn (A, D) | 94,7 | 568 | 1,00 | 313 |
-| Trục X hoặc Z (hai phím) | 82,0 | 492 | 0,87 | 271 |
-| Dọc màn (W, S) | 67,0 | 402 | 0,71 | 221 |
+| Ngang màn (A, D) | 94,7 | 455 | 1,00 | 313 |
+| Trục X hoặc Z (hai phím) | 82,0 | 394 | 0,87 | 271 |
+| Dọc màn (W, S) | 67,0 | 322 | 0,71 | 221 |
 
 Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 142 px ngang và 100 px dọc, quãng phanh 0,5 u ra 47 px và 33 px.
 

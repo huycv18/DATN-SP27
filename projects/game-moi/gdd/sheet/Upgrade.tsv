@@ -16,7 +16,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Cấp 3	75 kg (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
 		Cấp 4	100 kg (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
 4	Thruster	Loại	Chỉ là số, dùng chung cả nhóm: chuyến gọn hơn, né dễ hơn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
-		Cấp 1	Tốc độ tối đa 6 lên 6,5 u/s, gia tốc 18 lên 20, hồi chiêu Dash 1,2 xuống 1,1 giây (tham chiếu). 650 Tally (tham chiếu) và vật liệu. Chương 1		MVP
+		Cấp 1	Tốc độ tối đa 4,8 lên 5,2 u/s, gia tốc 18 lên 20, hồi chiêu Dash 1,2 xuống 1,1 giây (tham chiếu). 650 Tally (tham chiếu) và vật liệu. Chương 1		MVP
 		Cấp sau	Chỉ số, giá và vật liệu chưa có. Sau MVP		Sau MVP
 5	Suit	Loại	Dùng chung cả nhóm: chịu môi trường và hazard tốt hơn. Không phải vé vào vùng, thiếu cấp vẫn vào được	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
 		Cấp 1	Giảm 10% Oxy mất vì đòn và hazard (đề xuất). 600 Tally (đề xuất) và vật liệu: 3 Tấm thép nén, 1 Nước tinh khiết. Chương 1		MVP

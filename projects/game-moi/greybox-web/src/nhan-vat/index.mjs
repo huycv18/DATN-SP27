@@ -126,7 +126,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         for (const ten of ['hongP', 'hongT', 'goiP', 'goiT']) dangCu[ten] = dang[ten]; // cất cánh thì đi tiếp từ dáng này
       } else buoc = null;
       // sung: { ma, dung, ban, giat, x, z } món đang cầm có bản 3D, đang dùng, vừa bắn, súng thụt về (u), hướng ngắm.
-      const cam3d = sung && VU_KHI[sung.ma] && !dung ? { ...sung, goc: gocMat(sung.x, sung.z), ep: pl.dashing ? 1 : Math.min(1, Math.max(0, (Math.hypot(pl.vx, pl.vz) - 4.5) / 1.5)), trai: (!viec.giu || viec.giu === 'socket' || viec.giu === 'node') && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' } : null;
+      const cam3d = sung && VU_KHI[sung.ma] && !dung ? { ...sung, goc: gocMat(sung.x, sung.z), ep: pl.dashing ? 1 : Math.min(1, Math.max(0, (Math.hypot(pl.vx, pl.vz) - 3.6) / 1.2)), trai: (!viec.giu || viec.giu === 'socket' || viec.giu === 'node') && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' } : null;
       if (cam3d) { camSung ??= createCam(); dang = camSung.truoc(dang, cam3d, dt); } else camSung = null;
       NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();

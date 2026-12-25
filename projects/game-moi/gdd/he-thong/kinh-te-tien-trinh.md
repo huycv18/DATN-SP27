@@ -150,7 +150,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 |---|---|---|---|---|---|---|---|
 | UPG-OXY-1 | Oxy | Cả nhóm | 330 lên 450 Oxy (REFERENCE) | Chỉ là số: ở ngoài lâu hơn, chịu thêm đòn | 930 | Có | REFERENCE |
 | UPG-BAG-1 | Cargo | Cả nhóm | 30 lên 40 kg (PROTOTYPE) | Chỉ là số: mang về nhiều hơn | 930 | Có | REFERENCE |
-| UPG-THR-1 | Thruster | Cả nhóm | Tốc độ 6 lên 6,5 u/s, gia tốc 18 lên 20, hồi Dash 1,2 xuống 1,1 giây (REFERENCE) | Chỉ là số: chuyến gọn hơn, né dễ hơn | 650 | Có | REFERENCE |
+| UPG-THR-1 | Thruster | Cả nhóm | Tốc độ 4,8 lên 5,2 u/s, gia tốc 18 lên 20, hồi Dash 1,2 xuống 1,1 giây (REFERENCE) | Chỉ là số: chuyến gọn hơn, né dễ hơn | 650 | Có | REFERENCE |
 | UPG-ENV-1 | Suit | Cả nhóm | Giảm sát thương vào Oxy 0% lên 10% (PROPOSED, bản cũ 5%) | Chỉ là số: chịu hazard và đòn tốt hơn, không phải vé vào vùng | 600 | Có | PROPOSED |
 | UPG-TET-2 | Plasma Tether | Từng người | Sát thương giữ 3 (LOCKED D-GDD-01 cho hướng gần phẳng), lực bắt 15 lên 25, tầm 7 lên 8 u, bậc bắt 1 lên 2 (PROTOTYPE) | Mở khả năng: bắt được loài kháng cự mạnh hơn (LOCKED D-EXP-19) | 450 | Có | PROPOSED |
 | UPG-DRL-2 | Mining Drill | Từng người | Mining Damage 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 | Đào nhanh hơn. Vành đai ngoài chưa có khoáng bậc 2 | 350 | Có | PROPOSED |

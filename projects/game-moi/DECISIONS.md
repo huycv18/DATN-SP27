@@ -1049,3 +1049,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead trả lại dáng cầm vũ khí: "trông rất hài và không thật". GDM đề xuất món đang cầm trên tay là 3D vì thuộc model nhân vật, tranh 2D giữ cho icon, cửa hàng, đồ rơi (PROPOSED, nới một chỗ so với "assets 2D và nhân vật 3D thôi", chờ Lead xem mẫu Rifle và Tether). Brief dot39 (GD-122).
 - Lead duyệt dáng cầm vũ khí 3D: "sáng cầm Oke rồi" (LOCKED). Món đang cầm là model 3D thuộc nhân vật, tranh 2D giữ cho icon, cửa hàng, đồ rơi. Nới một chỗ so với "assets 2D và nhân vật 3D thôi".
 - Lead duyệt kiểu ánh sáng, bật cho cả game (LOCKED), thêm nguồn lập lòe, le lói xen với nguồn tĩnh cho sinh động. Sáu kiểu đèn ở brief dot37 bước 2 (PROPOSED).
+
+## 2026-12-25: Bay ngoài không gian chậm lại 20%
+
+- Lead: "giảm tốc đi di chuyển ngoài không gian đi 20%" (PROTOTYPE). Thruster bậc 0 từ 6 còn 4,8 u/s, bậc 1 từ 6,5 còn 5,2. Gia tốc, phanh, Dash giữ nguyên.
+- GDM giảm theo cùng tỉ lệ (PROPOSED) để không đổi độ khó: tốc độ đuổi và chạy trốn của bốn loài, tốc độ Scrapmaw pha 2, lực đẩy Ống xì 4 còn 3,2. Không giảm thì Skitter Ray 5,4 u/s nhanh hơn người, không ai bắt được.
+- Mô phỏng: chuyến gần gần như không đổi, chuyến nhắm khu Xa mang về ít hơn khoảng 15%, tỉ lệ thất bại không tăng đáng kể. Đi và về cuối khu Xa tốn 79% bình Oxy đầu, trước là 63%.

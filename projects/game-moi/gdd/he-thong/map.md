@@ -500,7 +500,7 @@ Khu tính theo vùng, hẻm và ngách (mục 3.11). Bảng dưới là quãng b
 | Giữa | 3 đến 7 | 80 đến 280 | 47 | 61 | 18% |
 | Xa | 8 đến 12 | 280 đến 480 | 80 | 104 | 32% |
 
-Phép tính dùng tốc độ 6 u/s và hao nền 1 Oxy mỗi giây. Đi và về tới cuối khu Xa bằng hành lang tốn 208 giây, tức 63% bình Oxy đầu tiên, chưa kể lúc khai thác. Beacon rút ngắn quãng này: đứng ở cuối khu Xa, Beacon gần nhất cách P50 73 u, 12 giây, P90 135 u, 22 giây, chưa tính 5 giây giữ phím (sim).
+Phép tính dùng tốc độ 4,8 u/s và hao nền 1 Oxy mỗi giây. Đi và về tới cuối khu Xa bằng hành lang tốn 260 giây, tức 79% bình Oxy đầu tiên, chưa kể lúc khai thác. Beacon rút ngắn quãng này: đứng ở cuối khu Xa, Beacon gần nhất cách P50 73 u, 15 giây, P90 135 u, 28 giây, chưa tính 5 giây giữ phím (sim).
 
 Ranh các dải (PROPOSED cho Vành đai ngoài. Hai dải sau giữ số cột cũ là REFERENCE, chỉ dời ranh theo):
 
@@ -585,7 +585,7 @@ Mỗi chunk gốc có ba bản lật: bắc nam (đuôi -L), đông tây (đuôi
 |---|---|---|---|---|---|---|---|
 | H01 | Mảnh trôi | Tròn, bán kính 1 u, trôi thẳng 2 u/s hết bề ngang chunk rồi quay lại đầu đường | 8 (PROTOTYPE), trúng lại sau ít nhất 2 giây (PROPOSED) | Hất một lần: cộng 4 u/s ra xa tâm mảnh (PROPOSED) | Vệt bụi 1,5 giây. Mũi tên ở mép màn 1 giây trước khi vào khung hình | Liên tục | MVP, REFERENCE |
 | H02 | Cáp chập | Tia thẳng dài 4 đến 8 u, rộng 0,5 u | 12 (PROTOTYPE), tối đa một lần mỗi lần phóng | Choáng 0,5 giây | Tia lửa nhỏ 1 giây | Phóng 1,5 giây, mỗi 5 giây | MVP, REFERENCE |
-| H03 | Ống xì | Luồng chữ nhật 12 x 3 u, 8 hướng | 0 (PROTOTYPE) | Đẩy liên tục theo luồng. Thử 4 u/s (PROPOSED), mốc so sánh 6 u/s (REFERENCE) | Hơi trắng 1 giây | Xì 3 giây, nghỉ 3 giây | MVP, REFERENCE |
+| H03 | Ống xì | Luồng chữ nhật 12 x 3 u, 8 hướng | 0 (PROTOTYPE) | Đẩy liên tục theo luồng. Thử 3,2 u/s (PROPOSED), mốc so sánh 4,8 u/s | Hơi trắng 1 giây | Xì 3 giây, nghỉ 3 giây | MVP, REFERENCE |
 | H04 | Dòng đá vụn | Làn rộng 6 u, đá bay 10 u/s | 10 mỗi viên | | Vạch theo làn ở mép màn và tiếng rền, 2 giây | Đợt 4 giây, nghỉ 6 giây | Sau MVP, REFERENCE |
 | H05 | Băng nứt | Vỡ khi khai thác hoặc va mạnh, 6 mảnh văng | 6 mỗi mảnh | | Vết nứt sáng 1,5 giây | Một lần | Sau MVP, REFERENCE |
 | H06 | Dòng trôi | Vùng lực một hướng | 0 | Đẩy 3 u/s | Hạt bụi chảy thành dòng | Luôn bật | Sau MVP, REFERENCE |
@@ -597,7 +597,7 @@ Cơ hội của hazard sau MVP (PROPOSED, để không trái D-EXP-52): H04 phá
 
 Cú hất của H01 giảm tốc như thường ở 12 u/s2, nên người chơi văng thêm khoảng 0,7 u. Nhịp trúng lại là 2 giây để mảnh trôi đi qua hẳn người vừa bị hất. Với 1 giây, người đứng giữa đường trôi trúng tới 3 lần, mất 24 Oxy.
 
-Vì sao H03 thử 4 u/s: 6 u/s bằng đúng tốc độ tối đa bậc 0, nên bay ngược luồng thì đứng yên, trái ý "đẩy ngược thì đi chậm". Ở 4 u/s, bay ngược còn 2 u/s, bay xuôi được 10 u/s. Greybox đổi qua lại được giữa hai mức, chốt ở TBD-09.
+Vì sao H03 thử 3,2 u/s: 4,8 u/s bằng đúng tốc độ tối đa bậc 0, nên bay ngược luồng thì đứng yên, trái ý "đẩy ngược thì đi chậm". Ở 3,2 u/s, bay ngược còn 1,6 u/s, bay xuôi được 8 u/s. Greybox đổi qua lại được giữa hai mức, chốt ở TBD-09.
 
 Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mảnh trôi 2 u/s thì hai bên lao vào nhau 17 u/s. Từ mép vùng nhìn 8,06 u tới người chơi chỉ còn 0,47 giây, ngắn hơn báo trước tối thiểu 1 giây.
 

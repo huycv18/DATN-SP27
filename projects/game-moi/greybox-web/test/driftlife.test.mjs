@@ -216,7 +216,7 @@ test('chậm lại: trúng đòn thì khựng rồi hồi, trúng liên tục kh
   ban();
   w.run(1);
   const day = toc();
-  gan(day, 5.4, 0.05);
+  gan(day, 4.3, 0.05);
   ban();
   w.run(DT);
   assert.ok(toc() < day * 0.55 && toc() > day * 0.45, `khựng ngay: ${toc()}`);

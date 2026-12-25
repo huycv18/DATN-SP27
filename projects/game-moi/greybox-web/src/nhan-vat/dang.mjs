@@ -59,7 +59,7 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
     if (viec.nhat > 0) { ve(d, { vaiP: -1.45, vaiT: -1.45, khuyuP: -0.05, khuyuT: -0.05 }, viec.nhat); ngaThem(d, 0, (0.13 * tay + 0.2) * viec.nhat); } // đưa ra hay đón lấy hàng
     return d;
   }
-  const nhanh = pl.dashing ? 1 : gioi(v / 6, 0, 1);
+  const nhanh = pl.dashing ? 1 : gioi(v / 4.8, 0, 1);
   const lamViec = pl.hold || pl.aiming ? 1 : tay * 0.55; // tay: đang cầm dụng cụ
   const lamTrai = pl.hold || haiTay || !tay ? lamViec : lamViec * 0.3;
   const ngat = pl.mode === 'suffocating';

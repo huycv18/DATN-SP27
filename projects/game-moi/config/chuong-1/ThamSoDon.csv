@@ -4,8 +4,8 @@ OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,
 OxygenProfile,oxy_lv0,BaseConsumption,1,REFERENCE,
 CargoStats,cargo_lv0,CapacityKg,30,PROTOTYPE,
 CargoStats,cargo_lv1,CapacityKg,40,PROTOTYPE,
-PlayerMovement,thruster_lv0,MaxMoveSpeed,6,REFERENCE,
-PlayerMovement,thruster_lv1,MaxMoveSpeed,6.5,REFERENCE,
+PlayerMovement,thruster_lv0,MaxMoveSpeed,4.8,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6
+PlayerMovement,thruster_lv1,MaxMoveSpeed,5.2,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6.5
 SuitStats,suit_lv1,CombatOxyDamageMultiplier,0.9,PROPOSED,
 OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
 OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,

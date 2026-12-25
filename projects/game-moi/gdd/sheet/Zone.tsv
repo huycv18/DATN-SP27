@@ -54,7 +54,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Characteristic	- Tác động: tia thẳng giữa hai đầu cáp, dài 4 đến 8 u, rộng 0,5 u. Mỗi lần phóng trúng một người tối đa một lần: trừ 12 Oxy, choáng 0,5 giây\n- Báo trước: tia lửa nhỏ 1 giây\n- Chu kỳ: phóng 1,5 giây, mỗi 5 giây một lần		MVP
 		Role	- Cách né: đi qua lúc tắt\n- Cơ hội: container và Arc Eel hay ở cạnh cáp, thấy cáp là biết gần đó có đồ		MVP
 19	Hazard Ống xì / Vent Jet	Type	Loại: Đẩy\nCó ở: Vành đai ngoài trở đi\nMVP	map.md mục 3.5	MVP
-		Characteristic	- Tác động: luồng hình chữ nhật dài 12 u, rộng 3 u, hướng đặt ở điểm sinh (8 hướng). Đẩy liên tục khi còn trong luồng, thử 4 u/s, mốc so sánh 6 u/s. Không trừ Oxy, không hủy thao tác đang giữ\n- Báo trước: hơi trắng 1 giây\n- Chu kỳ: xì 3 giây, nghỉ 3 giây		MVP
+		Characteristic	- Tác động: luồng hình chữ nhật dài 12 u, rộng 3 u, hướng đặt ở điểm sinh (8 hướng). Đẩy liên tục khi còn trong luồng, thử 3,2 u/s, mốc so sánh 4,8 u/s. Không trừ Oxy, không hủy thao tác đang giữ\n- Báo trước: hơi trắng 1 giây\n- Chu kỳ: xì 3 giây, nghỉ 3 giây		MVP
 		Role	- Cách né: bay xuôi để tăng tốc, hoặc đợi lúc nghỉ\n- Cơ hội: bay xuôi luồng để đi nhanh mà không tốn Dash		MVP
 20	Hazard Dòng đá vụn / Rubble Stream	Type	Loại: Động theo làn\nCó ở: Vành đai trong trở đi\nSau MVP	map.md mục 3.5	Sau MVP
 		Characteristic	- Tác động: làn rộng 6 u, đá bay 10 u/s, mỗi viên trừ 10 Oxy\n- Báo trước: vạch đỏ theo làn ở mép màn hình kèm tiếng rền, 2 giây trước mỗi đợt, kể cả khi làn còn ngoài màn\n- Chu kỳ: đợt 4 giây, nghỉ 6 giây		Sau MVP
