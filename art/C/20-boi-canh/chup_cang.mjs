@@ -25,7 +25,7 @@ const trong = `const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body
   await cho(2500);
   const nut = (chu) => [...document.querySelectorAll('button')].find((b) => b.offsetParent && chu.test(b.textContent));
   nut(/Thế giới mới/)?.click(); await cho(1200);
-  const c = greybox.ctx; let nhat = [];
+  const c = greybox.ctx; let nhat = []; const thu = ${bangSang}; if (thu) Object.assign(c.c1, thu);
   for (let i = 0; i < 40; i++) {
     const b = nut(/^\\s*(?:Esc|Enter|E)?\\s*(Tiếp|Bỏ qua|Bắt đầu|Tạo|Vào|Xong|Đóng|Ra ngoài|Đi|Được|Đồng ý|Dậy|Mở mắt)/);
     nhat.push([c.game?.where, !!c.tram, b?.textContent?.trim().slice(0, 30), [...document.querySelectorAll('button')].filter((q) => q.offsetParent).map((q) => q.textContent.trim().slice(0, 18)).slice(0, 6)]);
