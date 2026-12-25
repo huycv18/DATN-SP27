@@ -1,0 +1,13 @@
+Reference image 1 is one finished room of a 2.5D isometric space salvage game, cut out on flat green: a small sleeping room with four sleeping pods in a row along the left back wall, the first pod on the left open with a bed inside, three closed pods beside it, wall monitors, amber cage lamps, pipes, a crate with a plant, a doorway corridor at the lower right.
+Reference image 2 is another room of the same game in its damaged state: match how damage, dead machines and light look there.
+
+REDRAW the room of image 1 at higher detail, crisp, exactly the same camera, same crop, same walls, same places and same sizes of every object. This is the first picture the player sees: "I just woke up on a broken station". Change only this:
+- HERO: the first pod on the left is wide open. Its big glass lid stands straight up on its hinge, tall, frosted on the inside, clearly larger than now. The bed is EMPTY, the blanket is thrown back over the edge as if someone just got out, a warm amber light glows from inside this pod. It is the brightest spot of the picture.
+- Thick cold pale blue mist pours over the edge of the open pod, down its side and spreads low over the floor tiles towards the viewer, thinning out.
+- The other three pods are closed, dark and dead: no lights, black glass with frost at the rims.
+- Only the monitor above the open pod is on, with a pale blue pulse line. The other two are cracked and off.
+- The two cage lamps on the left wall and above glow amber as emergency lights. The lamp at the right wall is dead.
+- The light strip on the floor is broken: only two short pieces still glow. One pipe leaks a little frost, one cable hangs from the ceiling pipe, two floor tiles are cracked, a few small wall chips lie at the wall.
+- Overall light: dark and cold indigo, warm amber only around the lamps and the open pod. Everything still readable, nothing pure black.
+BACKGROUND outside the room walls: completely flat pure green (#00FF00), no glow, no shadow, no mist outside the walls. No green on the room.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain. No people, no creatures, no text, no letters, no numbers, no logos, no frame. Square image.
