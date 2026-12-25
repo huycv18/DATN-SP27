@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-123
+Mã lớn nhất đã cấp: GD-124
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -129,3 +129,4 @@ Mã lớn nhất đã cấp: GD-123
 | GD-121 | game-moi | Hệ thống VFX chạy bằng dữ liệu: đường đạn, năng lượng, người chơi, Driftlife, thế giới. Brief `projects/game-moi/briefs/dot38-vfx.md` | Dev 5, Art Lead | - | xong bốn nhóm, vào bản 108. Còn đo khung chậm cả game |  |
 | GD-122 | game-moi | Vũ khí cầm trên tay thành model 3D, dáng cầm hai tay khóa đúng chỗ nắm. Brief `projects/game-moi/briefs/dot39-cam-vu-khi-3d.md` | Tech Lead, Art Lead | - | xong, bản 104, Lead duyệt 25/12 |  |
 | GD-123 | game-moi | Bối cảnh Cảng trong giờ giao thương theo tranh KH07, cùng style và ánh sáng. Brief `projects/game-moi/briefs/dot40-cang-giao-thuong.md` | Art Lead, Tech Lead | - | sẵn sàng, làm sau 19:30 ngày 25/12 |  |
+| GD-124 | game-moi | World Map phóng to, thu nhỏ, kéo dời. Đi bộ và chạy trong trạm chậm lại (1,4 và 2,3 u/s). Quyết định ở `projects/game-moi/DECISIONS.md` cuối file | Tech Lead | - | doing, bản 109 |  |
