@@ -122,11 +122,14 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
         g.globalAlpha = d.ro * roBong(cam.toWorld(x0, p.y), that);
         if (g.globalAlpha <= 0.01) { g.globalAlpha = 1; continue; }
         for (const [a, c, pha] of d.con) {
-          g.save();
-          g.translate(x0 + a * u, p.y + (c + Math.sin(timeOf(time) * 1.6 + pha * 6.3) * 0.07) * u);
-          if (d.chieu > 0) g.scale(-1, 1); // hình gốc quay sang trái
+          // Không save() cho từng con: mỗi lần để lại một bản trạng thái chờ dọn, tích lại hàng trăm MB (GD-129).
+          const [cx, cy] = [x0 + a * u, p.y + (c + Math.sin(timeOf(time) * 1.6 + pha * 6.3) * 0.07) * u];
+          if (d.chieu <= 0) { g.drawImage(b.canvas, cx - b.ox * k, cy - b.oy * k, b.w * k, b.h * k); continue; }
+          g.translate(cx, cy);
+          g.scale(-1, 1); // hình gốc quay sang trái
           g.drawImage(b.canvas, -b.ox * k, -b.oy * k, b.w * k, b.h * k);
-          g.restore();
+          g.scale(-1, 1);
+          g.translate(-cx, -cy);
         }
         g.globalAlpha = 1;
       }

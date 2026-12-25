@@ -3,7 +3,7 @@ import { test, assert } from './khung.mjs';
 import { chanTuKhung, chanDaDoi, chanCheo } from '../../tools/canh/xuat.mjs';
 import { veSan } from '../../tools/canh/sinh.mjs';
 import { basePoint, readImage } from '../src/render/anh.mjs';
-import { chiaLop, doanTroi, lechXe, theoVung } from '../src/render/canh.mjs';
+import { chiaLop, doanTroi, khungHinh, lechXe, theoVung } from '../src/render/canh.mjs';
 import { DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
 
 const gan = (a, b, lech = 0.02) => assert.ok(Math.abs(a - b) <= lech, `${a} khác ${b}`);
@@ -182,18 +182,46 @@ test('màn hình cũ xé ngang 0,2 giây đầu mỗi lần sáng, mỗi dải l
   assert.equal(lechXe(null, 10.05, 0), null);
 });
 
+test('hình bối cảnh có ghi cỡ thì chưa tải gì cho tới lúc vẽ, cùng file thì tải một lần', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const { createNong } = await import('../src/render/nong.mjs');
+  let tai = 0;
+  const store = createImageStore({ load: async () => { tai++; return { width: 1, height: 1, src: 'x' }; }, noi: async (f) => { tai++; return f; }, warn: () => {} });
+  const dong = (x) => ({ type: 'room', file: 'canh/a.webp', pxPerU: 108, at: [x, 0], anchor: [0, 0], room: 'C1', px: [200, 100] });
+  await store.load({ images: { a: dong(0), b: dong(5) }, use: { 'room:C1': ['a', 'b'] } });
+  await store.sau;
+  const [a, b] = store.all('room:C1');
+  assert.deepEqual([tai, a.rong, a.cao, a.tho === b.tho], [0, 200, 100, true]);
+  assert.deepEqual(khungHinh(b, P).x1 - khungHinh(b, P).x0, 200);
+  const rong = {};
+  let hong = true;
+  const nong = createNong({ tran: () => 1e9, trong: () => rong, tao: async (i) => { const f = await i.tai(); if (hong) throw new Error('mất mạng'); return { f }; } });
+  assert.equal(nong.lay(a.tho), rong);
+  await new Promise((r) => { setTimeout(r); });
+  assert.equal(nong.lay(a.tho), rong, 'tải hỏng thì vẫn để trống, không ném lỗi');
+  assert.equal(tai, 1, 'không xin lại ở từng khung');
+  hong = false;
+});
+
 test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì vẽ bản sẵn, đầy thì thả hình lâu không vẽ', async () => {
   const { createNong } = await import('../src/render/nong.mjs');
   let nay = 0;
   const dong = [];
   const hinh = (ten) => ({ ten, width: 1000, height: 1000 }); // 4 MB
-  const nong = createNong({ laHinh: (i) => !!i.ten, tran: 8e6, gio: () => nay, tao: async (i) => { if (i.ten === 'hong') throw new Error('hỏng'); return { cua: i.ten, close: () => dong.push(i.ten) }; } });
+  const rong = { width: 1, height: 1 };
+  const nong = createNong({ laHinh: (i) => !!i.ten, tran: () => 8e6, trong: () => rong, gio: () => nay, tao: async (i) => { if (i.ten === 'hong') throw new Error('hỏng'); return { cua: i.ten, close: () => dong.push(i.ten) }; } });
   const [a, b, c, h] = ['a', 'b', 'c', 'hong'].map(hinh);
   assert.equal(nong(a), a);
   assert.ok(nong.cho(a));
+  assert.equal(nong.lay(a), rong, 'chưa xong thì hình rỗng');
+  assert.ok(nong.laTrong(rong) && nong.cho(rong));
   nong(b);
   await null; await null;
   assert.equal(nong(a).cua, 'a');
+  assert.equal(nong.lay(b).cua, 'b');
+  const pha = { width: 500, height: 500 }; // bản pha màu đêm của b, 1 MB
+  nong.kem(nong(b), pha);
+  assert.equal(nong.tong(), 9e6);
   assert.ok(!nong.cho(a));
   nong(c); // quá 8 MB nhưng a, b vừa vẽ xong nên chưa thả
   assert.deepEqual(dong, []);
@@ -202,6 +230,7 @@ test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì v
   nong(h);
   await null; await null; await null;
   assert.deepEqual(dong, ['b', 'c'], 'thả hình lâu không vẽ trước');
+  assert.deepEqual([pha.width, nong.tong()], [0, 8e6], 'canvas làm từ hình đó thả theo');
   assert.equal(nong(h), h, 'giải nén hỏng thì vẽ hình gốc');
   assert.ok(!nong.cho(h));
   const nho = { ten: 'nho', width: 10, height: 10 };

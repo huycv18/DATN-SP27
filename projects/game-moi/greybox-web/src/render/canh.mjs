@@ -29,7 +29,7 @@ export const khungHinh = (e, P) => {
   const k = PX_PER_U / e.pxPerU;
   const [x, y] = basePoint(e.room.at[0], e.room.at[1], 0, P);
   const [x0, y0] = [x - e.room.anchor[0] * k, y - e.room.anchor[1] * k];
-  return { x0, y0, x1: x0 + e.img.width * k, y1: y0 + e.img.height * k };
+  return { x0, y0, x1: x0 + (e.rong ?? e.img.width) * k, y1: y0 + (e.cao ?? e.img.height) * k };
 };
 
 /** Chia các lớp đang hiện: nen nằm dưới chân, che xếp cùng vật đứng, khac vẽ riêng ở đây. */
@@ -71,7 +71,8 @@ export function chonDong(ds, tam, thay) {
   return new Set([...xa].sort((a, b) => a[1] - b[1]).slice(0, TOI_DA_DONG).map(([ma]) => ma));
 }
 
-const AM = 700; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn một giây mới tới
+const NUONG = 90e6; // byte cho các bản mờ của lớp sâu
+const AM = 350; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn nửa giây mới tới
 const GAN_CUA = 25; // u
 
 export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
@@ -79,17 +80,35 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   let khoHinh = null;
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
   // Hình lớp sâu đã làm mờ, một bản cho mỗi hình ở mỗi lớp. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs).
-  // shortcut: giữ 32 bản dùng gần nhất, một màn thấy nhiều hình sâu khác nhau hơn số đó thì tăng lên.
-  const nuong = { L2: new Map(), L3: new Map(), L4: new Map() };
-  const banMo = (img, lop, p, pxPerU) => {
-    const kho = nuong[lop];
-    const thu = lop === 'L4' ? 0.5 : 1;
-    const ra = kho.get(img) ?? painter.bake(img, p, thu, (thu * pxPerU) / PX_U);
-    kho.delete(img);
-    kho.set(img, ra); // vừa dùng thì về cuối hàng
-    if (kho.size > 32) kho.delete(kho.keys().next().value);
-    return ra;
+  // Cả ba lớp dùng chung một hạn mức, đầy thì thả bản lâu không vẽ. Hình gốc chưa giải nén xong thì trả null.
+  const nuong = new Map(); // 'lớp|file' -> { canvas, luc }
+  let nangNuong = 0;
+  let khungSo = 0;
+  const soByte = (c) => c.width * c.height * 4 || 0;
+  const banMo = (entry, lop, p) => {
+    const khoa = lop + idCua(entry.tho ?? entry.img);
+    let o = nuong.get(khoa);
+    if (!o) {
+      const img = entry.img;
+      if (nong.laTrong(img)) return null;
+      const thu = lop === 'L4' ? 0.5 : 1;
+      o = { canvas: painter.bake(img, p, thu, (thu * entry.pxPerU) / PX_U) };
+      nangNuong += soByte(o.canvas);
+    }
+    o.luc = khungSo;
+    nuong.delete(khoa);
+    nuong.set(khoa, o); // vừa dùng thì về cuối hàng
+    for (const [k, v] of nuong) {
+      if (nangNuong <= NUONG || khungSo - v.luc < 60) break;
+      nuong.delete(k);
+      nangNuong -= soByte(v.canvas);
+      v.canvas.width = v.canvas.height = 0;
+    }
+    return o.canvas;
   };
+  const maHinh = new WeakMap();
+  let soMa = 0;
+  const idCua = (tho) => maHinh.get(tho) ?? (maHinh.set(tho, ++soMa), soMa);
   let banCu = null;
   let nho = null;
   let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
@@ -109,7 +128,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const w = (box.x1 - box.x0) * k;
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
-      const img = SAU.includes(lop) && prof[lop] ? banMo(entry.img, lop, { ...prof[lop], Fog: 0 }, entry.pxPerU) : nong(entry.img);
+      const img = SAU.includes(lop) && prof[lop] ? banMo(entry, lop, { ...prof[lop], Fog: 0 }) : entry.img;
+      if (!img || nong.laTrong(img)) continue; // chưa giải nén xong thì để nền tối, không khựng
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
       else g.drawImage(img, x, y, w, h);
@@ -129,14 +149,23 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     g.restore();
   }
   // Giải nén trước hình sắp vào màn, và phòng đầu của Cinder khi tới gần cửa, để lúc hiện ra không khựng.
+  const xin = (entry) => entry.img; // chạm vào là kho bắt đầu giải nén
   function amTruoc(cam, ds, P) {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     for (const { entry, box } of ds) {
-      if (!SAU.includes(entry.room?.lop) && (box.x1 - ox) * k > -SCREEN_W / 2 - AM && (box.x0 - ox) * k < SCREEN_W / 2 + AM && (box.y1 - oy) * k > -SCREEN_H / 2 - AM && (box.y0 - oy) * k < SCREEN_H / 2 + AM) nong(entry.img);
+      if (!SAU.includes(entry.room?.lop) && (box.x1 - ox) * k > -SCREEN_W / 2 - AM && (box.x0 - ox) * k < SCREEN_W / 2 + AM && (box.y1 - oy) * k > -SCREEN_H / 2 - AM && (box.y0 - oy) * k < SCREEN_H / 2 + AM) xin(entry);
     }
     const cua = ctx.map?.portals?.find((p) => p.to === 'cinder');
-    if (cua && Math.hypot((cua.minX + cua.maxX) / 2 - cam.x, (cua.minZ + cua.maxZ) / 2 - cam.z) < GAN_CUA) for (const e of khoHinh?.all?.(`room:${ctx.data?.CinderScene?.Zones?.[0]?.ZoneID}`) ?? []) nong(e.img);
+    const Z = ctx.data?.CinderScene?.Zones ?? [];
+    if (!cua || !Z.length || Math.hypot((cua.minX + cua.maxX) / 2 - cam.x, (cua.minZ + cua.maxZ) / 2 - cam.z) > GAN_CUA) return;
+    // Mọi hình thấy được khi đứng ở phòng đầu, gồm cả phần phòng kế lọt vào khung.
+    const [a, b] = [Z[0].Min, Z[0].Max];
+    const [mx, my] = [P.X((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), P.Y((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)];
+    for (const z of Z) for (const e of khoHinh?.all?.(`room:${z.ZoneID}`) ?? []) {
+      const o = khungHinh(e, P);
+      if ((o.x1 - mx) * k > -SCREEN_W / 2 && (o.x0 - mx) * k < SCREEN_W / 2 && (o.y1 - my) * k > -SCREEN_H / 2 && (o.y0 - my) * k < SCREEN_H / 2) xin(e);
+    }
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
@@ -144,6 +173,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     vung(cam, ds, ranh) { const { tranh, rai } = theoVung(ds, ranh, cam.x, cam.z); tranhVung = tranh; return rai; },
     /** Gọi đầu khung: chọn món nào được động. ds: mọi lớp của cảnh đang vẽ. */
     chon(cam, ds, P, thay) {
+      khungSo++;
       amTruoc(cam, ds, P);
       duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay);
     },
@@ -171,7 +201,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
     sau(cam, ds, P, ban, lop, time) {
-      if (ban !== banCu) { for (const kho of Object.values(nuong)) kho.clear(); banCu = ban; }
+      if (ban !== banCu) { nuong.clear(); nangNuong = 0; banCu = ban; }
       ve(cam, loc(ds, lop), P, { time });
     },
     sang(cam, ds, P, time) {

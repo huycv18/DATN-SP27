@@ -254,7 +254,7 @@ const ngoai = (at, q, p) => { const [a, b] = [at(q), at(p)]; return [b[0] - a[0]
 export function createHulls(g, makeCanvas, solids, F, hullOf) {
   const nho = new Map(); // id -> { lat, at, trong, ops, goc }
   const nenCua = new Map();
-  const patterns = new Map();
+  const patterns = new WeakMap(); // canvas pha màu đêm bị thả thì mẫu tô của nó cũng thả
   const hopCua = (s) => [-s.w / 2, -s.d / 2, s.w / 2, s.d / 2];
   const he = (o) => {
     const a = ((o.rotDeg ?? 0) * Math.PI) / 180;

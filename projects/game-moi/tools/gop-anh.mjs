@@ -73,6 +73,18 @@ for (const p of ['ui/khai-bao-ui.json', 'ui/khai-bao-ui-2.json', 'ui/khai-bao-ui
   if (existsSync(join(ANH, p))) for (const [k, o] of Object.entries(doc(p).images)) if (!CHUA_DUNG.test(k)) bang.giaoDien[/\/dau\//.test(o.file) ? `dau:${k}` : k] = o.file;
 }
 
+// Cỡ hình ghi sẵn để game biết khung của hình bối cảnh mà chưa phải tải (GD-129).
+function coHinh(p) {
+  const b = readFileSync(p);
+  if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  const kieu = b.toString('latin1', 12, 16);
+  if (kieu === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (kieu === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >>> 14) & 0x3fff) + 1]; }
+  if (kieu === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  throw new Error(`${p}: không đọc được cỡ hình`);
+}
+for (const o of Object.values(images)) if (o.type === 'room' && existsSync(join(ANH, o.file))) o.px = coHinh(join(ANH, o.file));
+
 const loi = [];
 const file = new Set([...Object.values(icons), ...Object.values(pictures), ...Object.values(bang.giaoDien)]);
 for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);

@@ -2,6 +2,7 @@
 // Phần này không vẽ: đọc bảng anh/bang-anh.json, chọn hình cho từng vật, tính khung và ma trận.
 import { DEFAULT_PROJECTION } from '../core/camera.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
+import { nong } from './nong.mjs';
 
 export const PX_PER_U = 108;
 // Thứ tự F9. 'anh' là mặc định (VisualDepth.csv: L1 có viền 2 px).
@@ -11,6 +12,10 @@ const TYPES = ['sprite', 'block', 'floor', 'trim', 'room'];
 const EDGES = ['left', 'right', 'corner'];
 
 export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) && !f.split('/').some((p) => !p || p === '..');
+
+/** Hình bối cảnh (room) nặng nhất cả bộ, nên img chỉ là bản giải nén khi chỗ đó đang được vẽ: chưa xong thì là hình rỗng (GD-129). tho là hình gốc, rong và cao là cỡ thật.
+ *  Bảng có ghi cỡ (px) thì tho chỉ là { width, height, tai }: chưa tải gì cho tới lúc vẽ. Giữ sẵn thẻ img của cả nghìn hình đã tốn gần 0,7 GB. */
+const muon = (entry) => (entry.type === 'room' ? Object.defineProperty({ ...entry, tho: entry.img, rong: entry.img.width, cao: entry.img.height }, 'img', { get() { return nong.lay(this.tho); }, enumerable: true }) : entry);
 
 export function readImage(raw) {
   if (!raw || !TYPES.includes(raw.type)) return null;
@@ -39,13 +44,15 @@ export function readImage(raw) {
     if (!diem(raw.at) || !diem(raw.anchor) || !raw.room || (raw.foot && !raw.foot.every(diem))) return null;
     row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null, lop: raw.lop ?? null, tam: diem(raw.tam) ? raw.tam : null, chop: positive(raw.chop), thay: Array.isArray(raw.thay) ? raw.thay : null, mon: raw.mon ?? null, nhip: Array.isArray(raw.nhip) && raw.nhip.length === 3 && raw.nhip[2] > 0 ? raw.nhip : null, quay: Array.isArray(raw.quay) && raw.quay[0] > 0 ? raw.quay : null };
   }
+  if (row.type === 'room' && diem(raw.px) && raw.px.every((v) => v > 0)) row.px = raw.px;
   if (cells.length) row.cells = cells;
   if (row.type === 'trim' && (!EDGES.includes(row.edge) || (row.edge !== 'corner' && !row.base.len))) return null;
   return row;
 }
 
 // load(file) trả Promise ra thứ vẽ được bằng drawImage, có width và height.
-export function createImageStore({ load: taiFile, warn = (text) => console.warn(text) }) {
+// noi(file): địa chỉ của file, để lấy thẳng file nén mà không qua thẻ img. Không có thì tạo tạm một thẻ img rồi bỏ.
+export function createImageStore({ load: taiFile, noi = null, warn = (text) => console.warn(text) }) {
   let images = new Map();
   let use = {};
   let spacing = 3;
@@ -68,13 +75,17 @@ export function createImageStore({ load: taiFile, warn = (text) => console.warn(
       const next = new Map();
       const kho = new Map(); // nhiều chỗ đặt cùng một file thì dùng chung một hình
       const load = (file) => { if (!kho.has(file)) kho.set(file, taiFile(file)); return kho.get(file); };
+      const deDanh = (file, [width, height]) => { // cùng file thì cùng một hình gốc
+        if (!kho.has(file)) kho.set(file, { width, height, tai: async () => (noi ? noi(file) : (await taiFile(file)).src) });
+        return kho.get(file);
+      };
       const nap = (ds) => Promise.all(ds.map(async ([name, raw]) => {
         const row = readImage(raw);
         if (!row) { bad.push(`${name} (khai sai)`); return; }
         const parts = {};
         try {
           for (const [part, file] of Object.entries(row.files)) {
-            parts[part] = await load(file);
+            parts[part] = row.px ? deDanh(file, row.px) : await load(file);
             if (!(parts[part]?.width > 0 && parts[part]?.height > 0)) throw new Error(file);
           }
         } catch {
@@ -99,7 +110,7 @@ export function createImageStore({ load: taiFile, warn = (text) => console.warn(
             return out;
           }));
         }
-        next.set(name, { name, ...row, img: parts.file, ...parts, cells });
+        next.set(name, muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells }));
       }));
       const tat = Object.entries(table?.images ?? {});
       // Nạp lại lúc đang chơi thì chờ đủ rồi mới đổi, để cảnh không chớp.

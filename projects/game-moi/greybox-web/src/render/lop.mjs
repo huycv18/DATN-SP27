@@ -389,34 +389,40 @@ export function bakeVariant(variant, profile, res, makeCanvas, proj = DEFAULT_PR
   const rise = variant.thick * -proj.Y(0, 0, 1); // chiều dày của mảnh tính bằng px
   const w = b.x1 - b.x0 + pad * 2;
   const h = b.y1 - b.y0 + pad * 2;
-  const canvas = makeCanvas(Math.ceil(w * res), Math.ceil(h * res));
-  const g = canvas.getContext('2d');
+  const [W, H] = [Math.ceil(w * res), Math.ceil(h * res)];
   const ox = -b.x0 + pad; // gốc của mảnh (tâm, mặt trên) trong sprite, đơn vị px màn
   const oy = -b.y0 + pad - rise;
-  g.scale(res, res);
-  if (profile.Blur) g.filter = `blur(${profile.Blur * res}px)`;
-  // L2, L3, L4 họ chàm. L0 là bóng tiền cảnh, giữ màu khối.
-  const deep = profile.LayerID !== 'L0';
-  const top = deep ? (variant.wreck ? MAU.deepWreck : MAU.deepRock) : variant.wreck ? MAU.Wreck : MAU.Asteroid;
-  const color = layerColor(top, profile);
-  const dark = layerColor(deep ? shade(top, 0.65) : variant.wreck ? '#55555F' : '#5C5047', profile);
-  const at = (x, z, lift) => [ox + proj.X(x, z), oy + proj.Y(x, z) + lift];
-  const poly = variant.poly;
-  const fill = (pts, c) => {
-    g.beginPath();
-    pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-    g.closePath();
-    g.fillStyle = c;
-    g.fill();
+  // Chỗ nào đã có tranh thì hình mẫu này không bao giờ được vẽ, nên tới lúc vẽ mới nướng.
+  let canvas = null;
+  const nuong = () => {
+    canvas = makeCanvas(W, H);
+    const g = canvas.getContext('2d');
+    g.scale(res, res);
+    if (profile.Blur) g.filter = `blur(${profile.Blur * res}px)`;
+    // L2, L3, L4 họ chàm. L0 là bóng tiền cảnh, giữ màu khối.
+    const deep = profile.LayerID !== 'L0';
+    const top = deep ? (variant.wreck ? MAU.deepWreck : MAU.deepRock) : variant.wreck ? MAU.Wreck : MAU.Asteroid;
+    const color = layerColor(top, profile);
+    const dark = layerColor(deep ? shade(top, 0.65) : variant.wreck ? '#55555F' : '#5C5047', profile);
+    const at = (x, z, lift) => [ox + proj.X(x, z), oy + proj.Y(x, z) + lift];
+    const poly = variant.poly;
+    const fill = (pts, c) => {
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.closePath();
+      g.fillStyle = c;
+      g.fill();
+    };
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, z1] = poly[i];
+      const [x2, z2] = poly[(i + 1) % poly.length];
+      if (!proj.facing(z2 - z1, -(x2 - x1))) continue;
+      fill([at(x1, z1, rise), at(x2, z2, rise), at(x2, z2, 0), at(x1, z1, 0)], dark);
+    }
+    fill(poly.map(([x, z]) => at(x, z, 0)), color);
+    return canvas;
   };
-  for (let i = 0; i < poly.length; i++) {
-    const [x1, z1] = poly[i];
-    const [x2, z2] = poly[(i + 1) % poly.length];
-    if (!proj.facing(z2 - z1, -(x2 - x1))) continue;
-    fill([at(x1, z1, rise), at(x2, z2, rise), at(x2, z2, 0), at(x1, z1, 0)], dark);
-  }
-  fill(poly.map(([x, z]) => at(x, z, 0)), color);
-  return { canvas, ox, oy, w: canvas.width / res, h: canvas.height / res, box: b };
+  return { get canvas() { return canvas ?? nuong(); }, ox, oy, w: W / res, h: H / res, box: b };
 }
 
 export function bakeShadow(blur, makeCanvas) {

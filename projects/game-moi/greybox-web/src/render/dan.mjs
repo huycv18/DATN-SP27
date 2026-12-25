@@ -4,7 +4,7 @@ import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
-import { nong } from './nong.mjs';
+import { createPhu, nong } from './nong.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
 // formula: độ sáng hai mặt do Art đặt.
@@ -30,7 +30,8 @@ export function hull(points) {
 }
 
 export function createPainter(g, makeCanvas) {
-  const patterns = new Map();
+  const patterns = new WeakMap();
+  const phu = createPhu();
   const patternOf = (img) => {
     if (!patterns.has(img)) patterns.set(img, g.createPattern(img, 'repeat'));
     return patterns.get(img);
@@ -38,19 +39,25 @@ export function createPainter(g, makeCanvas) {
   // Ảnh pha màu đêm, làm một lần cho mỗi mức tối. painter.night > 0 thì sprite và khối lấy ảnh này.
   let night = 0;
   const tintedBy = new WeakMap(); // img -> Map mức tối -> canvas. Vật ở xa trạm tối hơn, nên một hình có thể cần vài mức cùng lúc
+  const phaDem = (img, level) => {
+    const canvas = makeCanvas(img.width, img.height);
+    const c = canvas.getContext('2d');
+    c.drawImage(img, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = nightFill(level);
+    c.fillRect(0, 0, img.width, img.height);
+    return canvas;
+  };
   function tinted(img, level) {
     if (!level) return img;
-    let cua = tintedBy.get(img);
+    if (!nong.cua(img)) return phu.lay(img, level, () => phaDem(img, level));
+    let cua = tintedBy.get(img); // hình cảnh do kho giữ: bản pha màu thả cùng lúc với nó
     if (!cua) tintedBy.set(img, cua = new Map());
     if (!cua.has(level)) {
-      if (cua.size > 3) for (const [l, c] of cua) { patterns.delete(c); cua.delete(l); } // đổi ngày đêm thì bỏ bộ cũ
-      const canvas = makeCanvas(img.width, img.height);
-      const c = canvas.getContext('2d');
-      c.drawImage(img, 0, 0);
-      c.globalCompositeOperation = 'source-atop';
-      c.fillStyle = nightFill(level);
-      c.fillRect(0, 0, img.width, img.height);
+      if (cua.size > 3) for (const [l, c] of cua) { cua.delete(l); c.width = c.height = 0; } // đổi ngày đêm thì bỏ bộ cũ
+      const canvas = phaDem(img, level);
       cua.set(level, canvas);
+      nong.kem(img, canvas);
     }
     return cua.get(level);
   }
@@ -128,21 +135,17 @@ export function createPainter(g, makeCanvas) {
   };
 
   // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
-  const rings = new Map();
   let dom = null; // tờ dùng lại cho đốm sáng quanh chỗ trúng
   function ringOf(img, pad, mau = MAU.ink) {
-    const byPad = rings.get(img) ?? rings.set(img, new Map()).get(img);
-    const khoa = `${pad}|${mau}`;
-    let canvas = byPad.get(khoa);
-    if (!canvas) {
-      byPad.set(khoa, canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2));
+    return phu.lay(img, `${pad}|${mau}`, () => {
+      const canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2);
       const c = canvas.getContext('2d');
       for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
       c.globalCompositeOperation = 'source-in';
       c.fillStyle = mau;
       c.fillRect(0, 0, canvas.width, canvas.height);
-    }
-    return canvas;
+      return canvas;
+    });
   }
 
   return {
@@ -154,9 +157,11 @@ export function createPainter(g, makeCanvas) {
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
     // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, tai: { x, y, r } px màn thì chỉ sáng quanh đó, vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
     sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, tai = null, vien = null } = {}) {
+      if (nong.laTrong(img)) return;
       const { k, X, Y } = place(cam);
-      g.save();
-      g.globalAlpha *= alpha;
+      const moCu = g.globalAlpha;
+      if (nhip || lat || loe || sam || vien) g.save(); // hình đứng yên chỉ đổi độ mờ, trả lại bằng tay: save() mỗi hình tích thành hàng trăm MB rác (GD-129)
+      g.globalAlpha = moCu * alpha;
       if (nhip || lat || loe || sam || vien) {
         const unit = (box.x1 - box.x0) / img.width;
         const u = 108 * k;
@@ -210,7 +215,7 @@ export function createPainter(g, makeCanvas) {
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }
       g.drawImage(nong(tinted(img, night)), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
-      g.restore();
+      g.globalAlpha = moCu;
     },
     // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.
     // Không kẻ cạnh bên trong, ringed thì kẻ một viền bao ngoài.
