@@ -186,7 +186,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     g.globalCompositeOperation = 'source-over';
   };
   const tachLop = ds.length > 0;
-  const noiSang = tachLop ? anhSang?.chon(maNay, 'tram', time) : null;
+  const noiSang = tachLop ? anhSang?.chon(maNay, 'tram', time, { cam }) : null;
   g.fillStyle = tachLop ? '#191628' : MAU.nenTram; // vật cảnh: chỗ tranh phòng chưa phủ tới thì tối như ngoài vách
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
   const nenTram = tachLop ? null : tranhNen(ctx.game); // ghép tranh cũ mất cả trăm ms, có cảnh tách lớp thì thôi
@@ -233,8 +233,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     nguoi.find((n) => n.toi)?.ve(); // người không mờ theo phòng cũ
   }
   if (tachLop) {
-    const nha = noiSang?.id === maNay && (t.phong ? PHONG[t.phong].kh : 'HUB');
-    anhSang?.phu(cam, noiSang, { phong: nha ? nocPhong(nha, nha).dinh : null, phat: lop('sang') }, time);
+    anhSang?.phu(cam, noiSang, { phong: (id) => { const kh = id.split('-')[0]; return nocPhong(kh, kh).dinh; }, phat: lop('sang') }, time);
     cong();
   }
   sauCanh?.();

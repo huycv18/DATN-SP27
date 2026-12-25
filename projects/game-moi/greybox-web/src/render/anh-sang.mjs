@@ -1,9 +1,11 @@
 // Khối sáng, khối tối, nguồn sáng và bóng đổ (GD-120, bản thử ba nơi). Bản đồ sáng vẽ ở cỡ nhỏ rồi nhân lên cảnh.
 // Hai lượt: bong() ngay sau khi vẽ sàn nên bóng chỉ nằm trên sàn, phu() sau khi vẽ xong cảnh và trước lớp Ánh sáng của tranh.
-// Số ở SceneLight.csv và LightSource.csv, nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
+// Số ở SceneLight.csv, LightSource.csv và LightFlicker.csv (sáu kiểu đèn), nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { hexToRgb } from './mau.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
+import { profilesOf } from './lop.mjs';
+import { pointInPoly } from './hinh.mjs';
 
 const NHO = 4; // thu nhỏ bản đồ sáng
 const [W, H] = [SCREEN_W / NHO, SCREEN_H / NHO];
@@ -31,12 +33,61 @@ export function bongCua(vat, den, nang = null, moiCao = 2.2) {
 // Bóng Scrapmaw lúc còn quấn trụ: ánh lọt qua kẽ thành những ngón dài nhọn dần, [góc trên sàn, dài (u), rộng (u)] theo ảnh đích của Art (ART-72).
 const NGON = [[-2.62, 7.6, 0.3], [-2.02, 5.6, 0.2], [-1.5, 6.4, 0.25], [-0.98, 4.6, 0.19], [-0.42, 6.6, 0.24], [0.22, 5.2, 0.22], [0.8, 6, 0.26], [1.5, 4.8, 0.24], [2.15, 6.2, 0.26], [2.86, 8.2, 0.3], [3.45, 6.4, 0.22]];
 
+// Số ngẫu nhiên 0 tới 1 theo mã, để đèn lệch pha nhau mà lần nào chạy cũng như nhau.
+const rieng = (ma) => { let h = 2166136261; for (const c of String(ma)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h = Math.imul(h ^ (h >>> 13), 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
+const muot = (ma, t) => { const n = Math.floor(t); const k = t - n; const s = k * k * (3 - 2 * k); return rieng(`${ma}:${n}`) * (1 - s) + rieng(`${ma}:${n + 1}`) * s; };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+/** Đèn đang sáng mấy phần, 0 tới 1. d: { id, kieu, bong }, s: dòng LightFlicker của kiểu đó. chap: mã đợt chập đang diễn ra. */
+export function mucSong(d, s, time) {
+  const [ap, an] = [Number(s?.LevelMin ?? 1), Number(s?.LevelMax ?? 1)];
+  const P = lerp(Number(s?.PeriodMin ?? 0), Number(s?.PeriodMax ?? 0), rieng(d.id));
+  const lech = rieng(`${d.id}|pha`);
+  if (d.kieu === 'Breathe') return { k: lerp(ap, an, 0.5 + 0.5 * Math.cos((time / P + lech) * Math.PI * 2)) };
+  if (d.kieu === 'Dying') return { k: lerp(ap, an, muot(d.id, time / P + lech)) };
+  if (d.kieu === 'Pulse') {
+    const [on, tat] = [Number(s.OnSeconds), Number(s.FadeSeconds)];
+    const u = (time + lech * (on + tat)) % (on + tat);
+    return { k: u < on ? lerp(ap, 1, Math.min(1, u / 0.15)) : lerp(ap, 1, (1 - (u - on) / tat) ** 2) };
+  }
+  if (d.kieu === 'Screen') return { k: lerp(ap, an, [1, 0, 0.5, 1][Math.floor(rieng(`${d.id}:${Math.floor(time / P + lech)}`) * 4)]) * (1 - 0.05 * rieng(`${d.id}~${Math.floor(time * 10)}`)) };
+  if (d.kieu === 'Flicker') {
+    const t = time + lech * P;
+    const n = Math.floor(t / P);
+    const ma = `${d.id}:${n}`;
+    const u = t - n * P - rieng(ma) * P * 0.35; // đợt chập nằm đâu đó ở phần đầu của chu kỳ
+    const dot = Math.floor(lerp(Number(s.BurstMin), Number(s.BurstMax) + 0.999, rieng(`${ma}b`)));
+    const i = Math.floor(u / Number(s.BurstGap));
+    if (u >= 0 && i < dot && u - i * Number(s.BurstGap) < 0.06 + 0.08 * rieng(`${ma}d${i}`)) {
+      const thap = rieng(`${ma}t${i}`) < 0.35 ? 0 : lerp(ap, an, rieng(`${ma}m${i}`));
+      return { k: d.bong > 0 ? Math.max(0.35, thap) : thap, chap: i === 0 ? n : null }; // nguồn chính không bao giờ tắt hẳn
+    }
+  }
+  return { k: 1 };
+}
+
 export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   const tam = () => { const c = makeCanvas(W, H); return { c, g: c.getContext('2d') }; };
   let kho = null;
+  // Bản nhỏ của tranh để vẽ vào bản đồ sáng. Thu tấm lớn mỗi khung thì trình duyệt giải nén lại ảnh, khựng tới 0,3 giây.
+  // Mỗi khung chỉ làm vài tấm, tấm chưa kịp làm thì bỏ qua khung đó.
+  const banNho = new WeakMap();
+  let conLam = 0;
+  function nhoCua(anh, w, h) {
+    const cu = banNho.get(anh);
+    if (cu && cu.width >= w * 0.7) return cu;
+    if (conLam <= 0) return cu ?? null;
+    conLam--;
+    const c = makeCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
+    const v = c.getContext('2d');
+    v.imageSmoothingQuality = 'high';
+    v.drawImage(anh, 0, 0, c.width, c.height);
+    banNho.set(anh, c);
+    return c;
+  }
   const moKho = () => { kho ??= { m: tam(), d: tam(), s: tam(), v: null }; };
-  let tt = { id: null, canh: null, muc: 0, luc: 0 }; // nơi đang chiếu và độ hiện 0 đến 1
-  const phongCu = new Map(); // đa giác phòng lần cuối, để còn mờ dần sau khi đã bước ra
+  let tt = { canh: null, luc: 0, w: new Map(), sua: null }; // nơi nào đang chiếu bao nhiêu phần, lần sửa phòng vừa xong
+  const chapCu = new Map(); // đèn -> đợt chập đã báo tia lửa
   let hinh = []; // ảnh của người, sinh vật, vật nhặt vừa vẽ trong khung này
   const so = (v) => Number(v);
   const bang = (ten) => ctx.c1?.[ten] ?? [];
@@ -47,42 +98,74 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const s = bang('SceneLight').find((r) => r.SceneLightID === id);
     if (!s) return null;
     const goc = s.SunDirDeg === null || s.SunDirDeg === '' || s.SunDirDeg === undefined ? null : (so(s.SunDirDeg) * Math.PI) / 180;
+    const so1 = (v) => so(v) || 0;
+    const neo = s.AnchorX === null || s.AnchorX === '' || s.AnchorX === undefined ? null : { x: so(s.AnchorX), z: so(s.AnchorZ) };
     return {
-      id, toi: so(s.Ambient), mau: hexToRgb(s.AmbientColor), ngoai: so(s.OutsideAmbient), goc: so(s.CornerDark), nang: goc === null ? null : [Math.cos(goc), Math.sin(goc)], bongNang: so(s.SunShadow), sucNang: so(s.SunStrength), tamNang: so(s.SunRadius), bongNguoi: so(s.PlayerShadow), moiCao: so(s.ShadowPerHeight), bui: so(s.DustBeam) || 0,
-      den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so(r.ShadowStrength), xam: so(r.Desaturate), kieu: r.FlickerKind, nhay: so(r.FlickerSeconds), sau: so(r.FlickerDepth), theo: r.Follow })),
+      id, toi: so(s.Ambient), mau: hexToRgb(s.AmbientColor), ngoai: so(s.OutsideAmbient), goc: so1(s.CornerDark), nang: goc === null ? null : [Math.cos(goc), Math.sin(goc)], bongNang: so1(s.SunShadow), sucNang: so1(s.SunStrength), tamNang: so1(s.SunRadius), bongNguoi: so(s.PlayerShadow), moiCao: so(s.ShadowPerHeight), bui: so1(s.DustBeam), neo,
+      den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so1(r.ShadowStrength), xam: so1(r.Desaturate), kieu: r.FlickerKind || 'Static', theo: r.Follow || null, lop: r.Layer || null })),
     };
   }
-  /** Mức hình Nhẹ thì không có lớp này. Số của nơi đang chiếu kèm muc, chuyển êm khi đi sang nơi chưa có ánh sáng. canh đổi (trạm sang chuyến bay) thì vào thẳng.
-   *  shortcut: hai nơi cùng có ánh sáng thì đổi ngay, khi bật nhiều phòng liền nhau thì trộn hai bộ số. */
-  function chon(id, canh, time) {
-    if (ctx.render.anhSang === false || !mucDen()) { tt = { id: null, canh: null, muc: 0, luc: time }; return null; }
-    const moi = noi(id) ? id : null;
-    const buoc = Math.max(0, Math.min(0.1, time - tt.luc)) / CHUYEN;
-    if (canh !== tt.canh) tt = { id: moi, canh, muc: moi ? 1 : 0, luc: time };
-    else if (moi && (tt.id || !tt.muc)) tt = { id: moi, canh, muc: Math.min(1, tt.muc + buoc), luc: time };
-    else tt = { ...tt, muc: Math.max(0, tt.muc - buoc), luc: time };
-    if (!tt.muc) tt.id = null;
-    return tt.id ? { ...noi(tt.id), muc: tt.muc } : null;
-  }
-  /** Nguồn sáng tạm thời của hiệu ứng (GD-121): ctx.render.denTam = [{ x, z, h, tam, mau: '#RRGGBB', manh }], bên hiệu ứng đặt lại cả mảng mỗi khung. Không đổ bóng, mạnh nhất trước, tối đa 8. */
-  const denTam = () => (ctx.render.denTam ?? []).filter((d) => d.tam > 0 && d.manh > 0).sort((a, b) => b.manh - a.manh).slice(0, 8)
-    .map((d) => ({ id: 'tam', x: d.x, z: d.z, h: d.h ?? 0.5, tam: d.tam, mau: hexToRgb(d.mau), manh: Math.min(2, d.manh), nhay: 0 }));
-  // Độ sáng lúc này của một đèn, 1 là đủ sáng. Tắt nhấp nháy thì đứng yên, trạng thái boss vẫn theo.
-  function nhip(d, time) {
-    let k = 1;
-    if (d.nhay && !itNhay()) {
-      const pha = (time / d.nhay) % 1;
-      if (d.kieu === 'Broken') k = pha < 0.05 || (pha > 0.09 && pha < 0.12) ? 1 - d.sau : 1 - d.sau * 0.15 * (1 + Math.sin(time * 9 + d.x));
-      else k = 1 - d.sau * (0.5 - 0.5 * Math.cos(pha * Math.PI * 2)); // Breathe thở chậm, Spin quay
+  /** Trộn các nơi đang chiếu thành một bộ số: mỗi đèn giữ nơi của nó và độ sáng lúc này (k). Mức hình Nhẹ thì không có lớp này.
+   *  dich: mã một nơi, hoặc { mã: phần } khi đứng giữa hai nơi, null là không nơi nào. Mỗi nơi sáng lên hay tắt đi trong 0,9 giây, cộng lại luôn đủ một phần nên không hụt sáng giữa chừng.
+   *  canh đổi (trạm sang chuyến bay) thì vào thẳng. dem: 0 tới 1 theo đêm, chỉ ngoài trời tối thêm. */
+  function chon(dich, canh, time, { cam = null, dem = 0 } = {}) {
+    if (ctx.render.anhSang === false || !mucDen()) { tt = { canh: null, luc: time, w: new Map(), sua: null }; return null; }
+    const muon = new Map(Object.entries(typeof dich === 'string' ? { [dich]: 1 } : dich ?? {}).filter(([id, w]) => w > 0 && noi(id)));
+    if (canh !== tt.canh) tt = { canh, luc: time, w: new Map(muon), sua: null };
+    else {
+      const buoc = Math.max(0, Math.min(0.1, time - tt.luc)) / CHUYEN;
+      for (const id of muon.keys()) if (!tt.w.has(id)) {
+        if (id.endsWith('-da-sua') && tt.w.get(id.replace('-da-sua', '-hong')) > 0.5) tt.sua = { id, luc: time }; // vừa sửa xong ngay trước mắt
+        tt.w.set(id, 0);
+      }
+      for (const [id, w] of tt.w) {
+        const v = w + Math.max(-buoc, Math.min(buoc, (muon.get(id) ?? 0) - w));
+        if (v > 1e-4) tt.w.set(id, v); else if (!muon.has(id)) tt.w.delete(id);
+      }
+      tt.luc = time;
     }
-    if (!d.theo || !ctx.boss) return d.theo && d.theo !== 'CORE' ? 0 : k;
-    if (d.theo === 'CORE') { const a = ctx.boss.core?.attack; return a?.phase === 'telegraph' ? 1 + 0.35 * Math.min(1, (a.t ?? 0) / 1.3) : a?.phase === 'active' ? 1.35 : k; }
+    const ds = [...tt.w].filter(([, w]) => w > 1e-4).map(([id, w]) => ({ ...noi(id), w }));
+    const tong = ds.reduce((s, v) => s + v.w, 0);
+    if (!tong) return null;
+    for (const s of ds) s.phan = s.w / tong;
+    const tb = (ten) => ds.reduce((s, v) => s + v.phan * (Number.isFinite(v[ten]) ? v[ten] : 0), 0);
+    const chinh = ds.reduce((a, b) => (b.w > a.w ? b : a));
+    const sac = bang('LightFlicker');
+    const gan = (d) => (cam ? Math.hypot(d.x - cam.x, d.z - cam.z) : 0);
+    const lap = new Set(ds.flatMap((s) => s.den).filter((d) => d.kieu === 'Flicker').sort((a, b) => gan(a) - gan(b)).slice(0, 2).map((d) => d.id)); // nhiều đèn chập cùng lúc thì rối mắt
+    const prof = cam ? profilesOf(ctx.data, ctx.params) : {};
+    const den = ds.flatMap((s) => s.den.map((d, i) => {
+      const so_ = sac.find((r) => r.FlickerKind === d.kieu);
+      const yen = itNhay() || (d.kieu === 'Flicker' && !lap.has(d.id));
+      const { k: song, chap = null } = yen ? { k: d.kieu === 'Dying' ? (so(so_.LevelMin) + so(so_.LevelMax)) / 2 : 1 } : mucSong(d, so_, time);
+      if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5) ctx.events?.emit('light:spark', { x: d.x, z: d.z, h: d.h }); }
+      // Vừa sửa xong: đèn bật lần lượt trong 1,5 giây, mỗi cái nháy một lần rồi đứng.
+      const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
+      const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 ? 0.2 : 1);
+      const troi = d.lop && s.neo && cam ? 1 - (prof[d.lop]?.Parallax ?? 1) : 0; // đèn gắn vào hình lớp sâu thì trôi cùng lớp đó
+      const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
+      return { ...d, noi: s.id, x: d.x + (troi ? troi * (cam.x - s.neo.x) : 0), z: d.z + (troi ? troi * (cam.z - s.neo.z) : 0), mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
+    }));
+    const toi = (s) => s.toi * (1 - 0.22 * dem * (s.nang ? 1 : 0));
+    return {
+      id: chinh.id, muc: Math.min(1, tong), ds: ds.map((s) => ({ ...s, toi: toi(s) })), phan: (id) => ds.find((s) => s.id === id)?.phan ?? 0,
+      ngoai: tb('ngoai'), mau: [0, 1, 2].map((i) => ds.reduce((s, v) => s + v.phan * v.mau[i], 0)), toi: ds.reduce((s, v) => s + v.phan * toi(v), 0),
+      nang: ds.find((s) => s.nang)?.nang ?? null, bongNang: tb('bongNang'), bongNguoi: tb('bongNguoi'), moiCao: tb('moiCao'), den,
+    };
+  }
+  // Đèn của phòng Scrapmaw theo trạng thái của nó: lõi bừng lên lúc báo phóng, neo rạn thì yếu và chập, vỡ thì tắt.
+  function theoBoss(d) {
+    if (!d.theo) return 1;
+    if (!ctx.boss) return d.theo === 'CORE' ? 1 : 0;
+    if (d.theo === 'CORE') { const a = ctx.boss.core?.attack; return a?.phase === 'telegraph' ? 1 + 0.35 * Math.min(1, (a.t ?? 0) / 1.3) : a?.phase === 'active' ? 1.35 : 1; }
     const neo = ctx.boss.anchors.find((a) => a.id === d.theo);
     if (!neo || neo.broken || !['idle', 'p1'].includes(ctx.boss.state)) return 0;
     const con = (ctx.creatures ?? []).find((c) => c.id === `BS-1:${d.theo}`);
-    return con && con.hp < con.maxHp * 0.67 ? 0.55 * (itNhay() || Math.sin(time * 23) * Math.sin(time * 7.1) > -0.5 ? 1 : 0.5) : 1;
+    return con && con.hp < con.maxHp * 0.67 ? 0.55 * (itNhay() || Math.sin(tt.luc * 23) * Math.sin(tt.luc * 7.1) > -0.5 ? 1 : 0.5) : 1;
   }
-
+  /** Nguồn sáng tạm thời của hiệu ứng (GD-121): ctx.render.denTam = [{ x, z, h, tam, mau: '#RRGGBB', manh }], bên hiệu ứng đặt lại cả mảng mỗi khung. Không đổ bóng, mạnh nhất trước, tối đa 8. */
+  const denTam = () => (ctx.render.denTam ?? []).filter((d) => d.tam > 0 && d.manh > 0).sort((a, b) => b.manh - a.manh).slice(0, 8)
+    .map((d) => ({ id: 'tam', x: d.x, z: d.z, h: d.h ?? 0.5, tam: d.tam, mau: hexToRgb(d.mau), manh: Math.min(2, d.manh), k: 1, phan: 1 }));
   const diem = (cam, x, z, h = 0) => { const p = cam.toScreen(x, z, h); return [p.x / NHO, p.y / NHO]; };
   const ve = (c, ds) => { c.beginPath(); ds.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); };
   // Vũng sáng bầu dục trên sàn, tắt dần tới mép tầm.
@@ -98,16 +181,16 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   }
 
   // Hướng từ (x, z) tới nguồn chính, màu và độ rọi 0 đến 1. null khi ở ngoài tầm.
-  function nguonChinh(n, x, z, time) {
+  function nguonChinh(n, x, z) {
     if (n.nang) return { x: -n.nang[0], z: -n.nang[1], mau: NANG, manh: 0.6 };
-    const d = n.den.find((v) => v.bong > 0);
+    const d = n.den.filter((v) => v.bong > 0).sort((a, b) => b.phan - a.phan)[0];
     const xa = d && Math.hypot(d.x - x, d.z - z);
-    return !d || xa >= d.tam || xa < 1e-3 ? null : { x: (d.x - x) / xa, z: (d.z - z) / xa, mau: d.mau, manh: Math.min(1, 1.3 * (1 - (xa / d.tam) ** 2)) * nhip(d, time) };
+    return !d || xa >= d.tam || xa < 1e-3 ? null : { x: (d.x - x) / xa, z: (d.z - z) / xa, mau: d.mau, manh: Math.min(1, 1.3 * (1 - (xa / d.tam) ** 2)) * Math.min(1, d.k) };
   }
 
   // Viền sáng mỏng phía nguồn chính: ảnh trừ đi chính nó đã xê ra xa nguồn, còn lại một vệt ở mép.
-  function vien(cam, n, nguoi, [anh, x, y, w, h], time) {
-    const s = nguonChinh(n, nguoi.x, nguoi.z, time);
+  function vien(cam, n, nguoi, [anh, x, y, w, h]) {
+    const s = nguonChinh(n, nguoi.x, nguoi.z);
     if (!s) return;
     const [a, b] = [cam.toScreen(nguoi.x, nguoi.z, 0), cam.toScreen(nguoi.x + s.x, nguoi.z + s.z, 0.6)]; // nguồn cao hơn nên hơi chếch lên
     const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -130,7 +213,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   }
 
   // Luồng sáng qua bụi: trong phòng tỏa từ đèn chính, ngoài trời là ba dải nắng xiên quanh bến.
-  function luong(cam, n, phong, bien, time) {
+  function luong(cam, s, muc, phong, bien, time) {
+    const n = s;
     const dai = [];
     if (n.nang) {
       const [ux, uz] = n.nang;
@@ -139,12 +223,13 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         dai.push({ mau: NANG, dau: [x - ux * 5, z - uz * 5, 6.5, rong * 0.8], cuoi: [x, z, 0, rong], ngang: [-uz, ux] });
       }
     } else {
-      const d = n.den.find((v) => v.bong > 0);
+      const d = s.dangSang;
+      if (!d) return;
       const t = phong.reduce((s, p) => [s[0] + p[0] / phong.length, s[1] + p[1] / phong.length], [0, 0]);
       const L = Math.hypot(t[0] - d.x, t[1] - d.z);
       const [ux, uz] = [(t[0] - d.x) / L, (t[1] - d.z) / L];
       const xa = d.tam * 0.8;
-      dai.push({ mau: d.mau, dau: [d.x, d.z, d.h + 0.5, 0.25], cuoi: [d.x + ux * xa, d.z + uz * xa, 0, 1.9], ngang: [-uz, ux], tat: true, k: nhip(d, time) });
+      dai.push({ mau: d.mau, dau: [d.x, d.z, d.h + 0.5, 0.25], cuoi: [d.x + ux * xa, d.z + uz * xa, 0, 1.9], ngang: [-uz, ux], tat: true, k: Math.min(1, d.k) });
     }
     const c = kho.s.g;
     c.globalCompositeOperation = 'source-over';
@@ -167,7 +252,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       }
     }
     g.save();
-    g.globalAlpha *= n.bui * n.muc;
+    g.globalAlpha *= n.bui * n.phan * muc;
     g.globalCompositeOperation = 'screen';
     g.imageSmoothingQuality = 'high';
     g.drawImage(kho.s.c, 0, 0, SCREEN_W, SCREEN_H);
@@ -179,7 +264,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     chon,
     /** Vẽ một vật phải giữ nguyên độ sáng và nhớ các ảnh nó vừa vẽ, để phu() chừa đúng hình. nguoi: có thì thêm viền sáng.
      *  shortcut: vật che phía trước cũng sáng lên ở chỗ trùng hình, thấy rõ ở đâu thì trừ hình vật che ra. */
-    chep(cam, n, draw, nguoi = null, time = 0) {
+    chep(cam, n, draw, nguoi = null) {
       if (!n) { draw(); return; }
       moKho();
       const goc = g.drawImage;
@@ -187,7 +272,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.drawImage = (...a) => { if (g.globalCompositeOperation === 'source-over') hinh.push({ m: g.getTransform(), a: g.globalAlpha, v: a }); goc.apply(g, a); };
       try { draw(); } finally { g.drawImage = goc; }
       const than = nguoi && hinh.slice(dau).find((h) => h.v.length === 5);
-      if (than) vien(cam, n, nguoi, than.v, time);
+      if (than) vien(cam, n, nguoi, than.v);
     },
     denTam,
     /** Bóng trên sàn. vat: [{ foot: [[x, z]...], x, z, h, nguoi }]. */
@@ -202,7 +287,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       for (const d of n.den.filter((v) => v.xam > 0)) {
         const [p, r] = [cam.toScreen(d.x, d.z), d.tam * 108 * cam.scale()];
         const nen = g.createRadialGradient(0, 0, 0, 0, 0, r);
-        nen.addColorStop(0, `rgba(128,128,128,${d.xam})`); // vật cảnh
+        nen.addColorStop(0, `rgba(128,128,128,${d.xam * d.phan})`); // vật cảnh
         nen.addColorStop(1, 'rgba(128,128,128,0)'); // vật cảnh
         g.save();
         g.translate(p.x, p.y);
@@ -215,7 +300,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       }
       const trongKhung = (v) => { const [x, y] = diem(cam, v.x, v.z); return x > -90 && x < W + 90 && y > -90 && y < H + 90; };
       for (const v of vat.filter(trongKhung)) {
-        const ds = (n.nang ? [bongCua(v, { bong: n.bongNang }, n.nang, n.moiCao)] : n.den.filter((d) => d.bong > 0).map((d) => { const b = bongCua(v, d, null, n.moiCao); return b && { ...b, dam: b.dam * nhip(d, time) }; }))
+        const ds = (n.nang ? [bongCua(v, { bong: n.bongNang }, n.nang, n.moiCao)] : n.den.filter((d) => d.bong > 0 && !pointInPoly(d.x, d.z, v.foot)).map((d) => bongCua(v, d, null, n.moiCao))) // đèn nằm trong chính món đó thì món không đổ bóng của nó
           .filter(Boolean).map((b) => (v.nguoi ? { ...b, dam: Math.max(b.dam, 0.25) * n.bongNguoi } : b)).sort((a, b) => b.dam - a.dam).slice(0, 2);
         // Vật rỗng ruột như thang nâng nhìn xuyên được, nên bóng không phủ lên chính chân của nó.
         c.save();
@@ -241,7 +326,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
           c.fill();
         }
       }
-      if (n.id === 'C6' && ['idle', 'p1'].includes(ctx.boss?.state)) {
+      if (n.phan('C6') && ['idle', 'p1'].includes(ctx.boss?.state)) {
         const lac = itNhay() ? 0 : 0.045 * Math.sin(time * 1.3);
         const { x, z } = ctx.boss.core;
         // Bảy lớp mờ: lớp ngoài rộng và dài nhất, nên mép mềm và đuôi tan dần, không lẫn với vùng báo đòn.
@@ -249,7 +334,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
           const L = 1.5 + (dai - 1.5) * (0.3 + 0.1 * i);
           const w = rong * (0.55 + 0.13 * i);
           const at = (xa, lech, a = goc + lac) => diem(cam, x + Math.cos(a) * xa - Math.sin(a) * lech, z + Math.sin(a) * xa + Math.cos(a) * lech);
-          c.fillStyle = 'rgba(8,8,30,0.17)'; // vật cảnh
+          c.fillStyle = `rgba(8,8,30,${(0.17 * n.phan('C6')).toFixed(3)})`; // vật cảnh
           ve(c, [at(1.2, -w * 2.1), at((1.2 + L) / 2, -w * 1.3), at(L, 0, goc + lac + 0.05), at((1.2 + L) / 2, w * 1.3), at(1.2, w * 2.1)]);
           c.fill();
         }
@@ -261,58 +346,70 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.drawImage(kho.m.c, 0, 0, SCREEN_W, SCREEN_H);
       g.restore();
     },
-    /** Khối tối và nguồn sáng, nhân lên cả cảnh. phong: đa giác sàn (u) của phòng, null là ngoài trời. Hình đã qua chep() thì giữ nguyên độ sáng. mu: người đang bật đèn mũ.
+    /** Khối tối và nguồn sáng, nhân lên cả cảnh. Hình đã qua chep() thì giữ nguyên độ sáng. mu: người đang bật đèn mũ.
+     *  phong: (mã nơi) => đa giác sàn (u) của phòng đó, null là ngoài trời.
      *  phat: [{ entry, box }] lớp Ánh sáng của tranh, mặt đèn và màn hình vẽ sẵn giữ nguyên độ sáng (Art đòi ít nhất 90%). bien: tâm bến ngoài trời. */
-    phu(cam, n, { phong = null, cao = 2.4, mu = null, phat = [], bien = null } = {}, time) {
+    phu(cam, n, { phong = () => null, cao = 2.4, mu = null, phat = [], bien = null } = {}, time) {
       if (!n) return;
       moKho();
-      if (phong) phongCu.set(n.id, phong); else phong = phongCu.get(n.id) ?? null;
       const k = (108 * cam.scale()) / NHO;
       const dep = cam.proj().squash;
       const [c, d] = [kho.m.g, kho.d.g];
-      const khuon = phong && baoLoi([...phong.map(([x, z]) => diem(cam, x, z)), ...phong.map(([x, z]) => diem(cam, x, z, cao))]);
-      const mau = (muc) => `rgb(${n.mau.map((v) => Math.round((v * muc * 255) / Math.max(...n.mau))).join(',')})`;
+      const mau = (m, muc) => `rgb(${m.map((v) => Math.round(Math.min(255, (v * muc * 255) / Math.max(...m)))).join(',')})`;
+      const khuon = new Map();
+      for (const s of n.ds) { const p = phong(s.id); if (p) khuon.set(s.id, { p, bao: baoLoi([...p.map(([x, z]) => diem(cam, x, z)), ...p.map(([x, z]) => diem(cam, x, z, cao))]) }); }
+      const trongNha = khuon.size > 0;
       c.globalCompositeOperation = 'source-over';
-      c.fillStyle = mau(phong ? n.ngoai : n.toi);
+      c.globalAlpha = 1;
+      c.fillStyle = mau(n.mau, trongNha ? n.ngoai : n.toi + n.ds.reduce((s, v) => s + (bien?.id === v.id ? 0 : v.phan * v.sucNang), 0));
       c.fillRect(0, 0, W, H);
-      if (phong) {
-        const day = phong.map(([x, z]) => diem(cam, x, z));
-        c.fillStyle = mau(n.toi);
-        ve(c, khuon);
+      for (const s of n.ds) {
+        const o = khuon.get(s.id);
+        if (!o) continue;
+        c.globalAlpha = s.phan;
+        c.fillStyle = mau(s.mau, s.toi);
+        ve(c, o.bao);
         c.fill();
         // Góc phòng và chân vách tối thêm.
+        const day = o.p.map(([x, z]) => diem(cam, x, z));
         c.save();
         ve(c, day);
         c.clip();
         c.lineJoin = 'round';
-        for (const r of [1.5, 1, 0.5]) { c.strokeStyle = `rgba(6,6,28,${n.goc})`; c.lineWidth = r * 2 * k * 0.85; ve(c, day); c.stroke(); } // vật cảnh
+        for (const r of [1.5, 1, 0.5]) { c.strokeStyle = `rgba(6,6,28,${s.goc})`; c.lineWidth = r * 2 * k * 0.85; ve(c, day); c.stroke(); } // vật cảnh
         c.restore();
       }
+      c.globalAlpha = 1;
       d.globalCompositeOperation = 'source-over';
       d.fillStyle = '#000000'; // vật cảnh: đen là không thêm
       d.fillRect(0, 0, W, H);
       c.globalCompositeOperation = d.globalCompositeOperation = 'lighter';
       for (const den of [...n.den, ...denTam()]) {
-        const m = den.manh * nhip(den, time);
+        const m = den.manh * den.k;
+        if (m < 0.01) continue;
+        const o = khuon.get(den.noi);
         const [san, tren] = [diem(cam, den.x, den.z), diem(cam, den.x, den.z, den.h)];
-        for (const e of [c, d]) { e.save(); if (khuon) { ve(e, khuon); e.clip(); } } // đèn trong phòng không lọt qua vách
+        for (const e of [c, d]) { e.save(); if (o) { ve(e, o.bao); e.clip(); } } // đèn trong phòng không lọt qua vách
         vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));
         vung(c, tren, den.tam * k * 0.55, 1, den.mau, Math.min(1, m * 0.7)); // hắt lên vách và đồ quanh đèn
         if (m > 1) { vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); }
         for (const e of [c, d]) e.restore();
       }
-      if (bien) vung(c, diem(cam, bien.x, bien.z), n.tamNang * k, dep, NANG, n.sucNang + n.toi - n.ngoai);
+      const ben = bien && n.ds.find((s) => s.id === bien.id);
+      if (ben) vung(c, diem(cam, bien.x, bien.z), ben.tamNang * k, dep, NANG, (ben.sucNang + ben.toi - ben.ngoai) * ben.phan);
       c.globalCompositeOperation = 'source-over';
       const s = kho.s.g; // hình trắng của mọi vật đã nhớ
+      conLam = 4;
       s.globalCompositeOperation = 'source-over';
       s.clearRect(0, 0, W, H);
       const [P, kz] = [cam.proj(), cam.scale() / NHO];
       const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
       for (const { entry, box } of phat) {
         const [x, y, w, h] = [(box.x0 - ox) * kz + W / 2, (box.y0 - oy) * kz + H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
-        if (x < W && y < H && x + w > 0 && y + h > 0) for (let i = 0; i < 3; i++) s.drawImage(entry.img, x, y, w, h); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
+        const anh = x < W && y < H && x + w > 0 && y + h > 0 && nhoCua(entry.img, w, h);
+        if (anh) for (let i = 0; i < 3; i++) s.drawImage(anh, x, y, w, h); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
       }
-      for (const { m, a, v } of hinh) { s.setTransform(m.a / NHO, m.b / NHO, m.c / NHO, m.d / NHO, m.e / NHO, m.f / NHO); s.globalAlpha = a; s.drawImage(...v); }
+      for (const { m, a, v } of hinh) { s.setTransform(m.a / NHO, m.b / NHO, m.c / NHO, m.d / NHO, m.e / NHO, m.f / NHO); s.globalAlpha = a; const anh = v.length === 5 && !v[0].getContext ? nhoCua(v[0], v[3] / NHO, v[4] / NHO) ?? v[0] : v[0]; s.drawImage(anh, ...v.slice(1)); }
       hinh = [];
       s.setTransform(1, 0, 0, 1, 0, 0);
       s.globalAlpha = 1;
@@ -332,7 +429,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.globalCompositeOperation = 'color-dodge';
       g.drawImage(kho.d.c, 0, 0, SCREEN_W, SCREEN_H);
       g.restore();
-      if (n.bui && (phong || bien)) luong(cam, n, phong, bien, time);
+      for (const s of n.ds) if (s.bui && (khuon.has(s.id) || ben === s)) luong(cam, { ...s, dangSang: n.den.find((v) => v.noi === s.id && v.bong > 0) }, n.muc, khuon.get(s.id)?.p, bien, time);
     },
   };
 }

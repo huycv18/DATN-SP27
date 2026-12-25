@@ -1,7 +1,7 @@
 // Khối sáng tối và bóng đổ (GD-120, bản thử). Chỉ kiểm phần tính, hình thì soi ảnh.
 import { test, assert, gan } from './khung.mjs';
 import { readFileSync } from 'node:fs';
-import { baoLoi, bongCua, createAnhSang, vatTron } from '../src/render/anh-sang.mjs';
+import { baoLoi, bongCua, createAnhSang, mucSong, vatTron } from '../src/render/anh-sang.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { docCsv } from '../src/data/chuong-1.mjs';
 
@@ -34,7 +34,7 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
     for (const d of ds) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(d.Color.slice(i, i + 2), 16)); assert.ok(!(r > 200 && g < 100 && b < 100), `${d.LightSourceID}: đỏ chỉ dành cho nguy hiểm`); }
   }
   assert.deepEqual(den.filter((d) => !noi.some((n) => n.SceneLightID === d.SceneLightID)), []);
-  const ctx = { render: {}, c1: { SceneLight: noi, LightSource: den } };
+  const ctx = { render: {}, c1: { SceneLight: noi, LightSource: den, LightFlicker: bang('LightFlicker') } };
   const a = createAnhSang({ g: null, ctx, makeCanvas: null, itNhay: () => true });
   ctx.render.anhSang = false;
   assert.equal(a.noi('C6'), null);
@@ -45,16 +45,55 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   // Bước sang nơi chưa có ánh sáng thì mờ dần 0,9 giây, quay lại thì sáng dần. Đổi hẳn cảnh thì vào thẳng.
   const di = (id, canh, tu, den_) => { let ra; for (let t = tu; t <= den_ + 1e-9; t += 0.05) ra = a.chon(id, canh, t); return ra; };
   assert.equal(a.chon('C6', 'cinder', 10).muc, 1);
-  gan(di('C5', 'cinder', 10.05, 10.45).muc, 0.5, 0.01);
-  assert.equal(a.chon('C5', 'cinder', 10.5).id, 'C6', 'vẫn giữ số của nơi vừa rời');
-  assert.equal(di('C5', 'cinder', 10.55, 11), null);
+  gan(di('khong-co', 'cinder', 10.05, 10.45).muc, 0.5, 0.01);
+  assert.equal(a.chon('khong-co', 'cinder', 10.5).id, 'C6', 'vẫn giữ số của nơi vừa rời');
+  assert.equal(di(null, 'cinder', 10.55, 11), null);
   gan(di('C6', 'cinder', 11.05, 11.45).muc, 0.5, 0.01);
-  assert.equal(a.chon('HUB-hong', 'tram', 11.5).muc, 1);
+  // Giữa hai nơi cùng có ánh sáng thì tổng luôn đủ một phần, nền đi thẳng từ mức này sang mức kia.
+  di('C6', 'cinder', 11.5, 12.5);
+  let cu = a.chon('C6', 'cinder', 12.55).toi;
+  for (let t = 12.6; t < 13.6; t += 0.05) {
+    const n = a.chon('C2', 'cinder', t);
+    gan(n.muc, 1, 1e-6);
+    gan(n.ds.reduce((s, v) => s + v.phan, 0), 1, 1e-9);
+    assert.ok(n.toi >= cu - 1e-9 && n.toi - cu < 0.01, 'không nhảy');
+    cu = n.toi;
+  }
+  assert.deepEqual(a.chon('C2', 'cinder', 13.7).ds.map((s) => s.id), ['C2']);
+  const giua = a.chon({ 'BEN-EMBER': 0.25, VG1: 0.75 }, 'wake', 20);
+  gan(giua.phan('VG1'), 0.75, 1e-9);
+  // Sửa xong trước mắt: đèn bật lần lượt trong 1,5 giây.
+  assert.equal(a.chon('HUB-hong', 'tram', 21).muc, 1);
+  a.chon('HUB-da-sua', 'tram', 21.05);
+  const bat = (t) => di('HUB-da-sua', 'tram', 21.1, t).den.filter((d) => d.noi === 'HUB-da-sua' && d.k > 0.5).length;
+  const [som, muon] = [bat(21.45), bat(22.6)];
+  assert.ok(som > 0 && som < muon, `${som} rồi ${muon}`);
+  assert.equal(muon, den.filter((d) => d.SceneLightID === 'HUB-da-sua').length);
   datCaiDat({ chatLuong: 'nhe' });
-  assert.equal(a.chon('HUB-hong', 'tram', 11.6), null, 'mức hình Nhẹ thì tắt');
+  assert.equal(a.chon('HUB-hong', 'tram', 22.7), null, 'mức hình Nhẹ thì tắt');
   datCaiDat({ chatLuong: 'vua' });
+  // Kiểu đèn nào cũng có số, đèn ngoài trời ở lớp sâu có mốc để trôi theo.
+  for (const d of den) { assert.ok(bang('LightFlicker').some((f) => f.FlickerKind === d.FlickerKind), `${d.LightSourceID}: ${d.FlickerKind}`); if (d.Layer) assert.ok(noi.find((n) => n.SceneLightID === d.SceneLightID).AnchorX !== null, d.LightSourceID); }
   // Nguồn sáng tạm của hiệu ứng: bỏ cái đã tắt, giữ 8 cái mạnh nhất, có trần.
   assert.deepEqual(a.denTam(), []);
   ctx.render.denTam = [{ x: 0, z: 0, tam: 2, mau: '#FFE65A', manh: 0 }, ...Array.from({ length: 10 }, (_, i) => ({ x: i, z: 0, tam: 2, mau: '#FFE65A', manh: i + 1 }))];
   assert.deepEqual([a.denTam().length, a.denTam()[0].x, a.denTam()[0].manh, a.denTam()[0].mau], [8, 9, 2, [255, 230, 90]]);
+});
+
+test('sáu kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba lần mỗi giây, nguồn chính không tắt hẳn', () => {
+  const so = Object.fromEntries(bang('LightFlicker').map((f) => [f.FlickerKind, f]));
+  const doc = (id, kieu, bong = 0) => Array.from({ length: 6000 }, (_, i) => mucSong({ id, kieu, bong }, so[kieu], i / 50));
+  for (const [kieu, s] of Object.entries(so)) {
+    const k = doc('a', kieu).map((v) => v.k);
+    assert.ok(k.every((v) => v >= 0 && v <= 1), kieu);
+    if (!['Flicker', 'Screen'].includes(kieu)) assert.ok(Math.min(...k) >= Number(s.LevelMin) - 1e-9 && Math.max(...k) <= Number(s.LevelMax) + 1e-9, kieu);
+    if (kieu !== 'Static') assert.ok(doc('b', kieu).some((v, i) => Math.abs(v.k - k[i]) > 0.02), `${kieu}: hai đèn phải lệch nhau`);
+  }
+  for (const id of ['a', 'b', 'c', 'd']) {
+    const k = doc(id, 'Flicker', 0.9).map((v) => v.k);
+    assert.ok(Math.min(...k) >= 0.35, 'nguồn chính');
+    const tat = k.flatMap((v, i) => (i && v < 0.9 && k[i - 1] >= 0.9 ? [i / 50] : []));
+    assert.ok(tat.length > 10 && tat.every((t) => tat.filter((u) => u >= t && u < t + 1).length <= 3), `${id}: ${tat.length} lần chập`);
+    assert.ok(k.filter((v) => v < 0.9).length / k.length < 0.12, 'phần lớn thời gian vẫn sáng ổn');
+  }
 });

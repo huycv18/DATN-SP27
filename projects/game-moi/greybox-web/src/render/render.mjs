@@ -25,7 +25,7 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
-import { createKhongGian } from './khong-gian.mjs';
+import { createKhongGian, vaoTrong } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
@@ -39,7 +39,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
-import { veNguoi, coModel, mauNguoi, voiXa } from './nguoi.mjs';
+import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -497,7 +497,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const sung = cam3d && VU_KHI[cam3d.ma] ? cam3d : null; // món đã có bản 3D thì model tự cầm
     const cam_ = () => { if (tay && !sung && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
-    const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
+    const khi = () => dungCu.phut(g, cam, pl, time);
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
     if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung })) { if (quayLung) khi(); else cam_(); return; }
     if (quayLung) khi();
@@ -925,7 +925,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
   const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
   let nenLo = null;
-  function drawScene(order, hidden, cam, pl, dt, noiSang, time) {
+  // Đứng ở đâu thì theo ánh sáng nơi đó. Trong Cinder lấy phòng gần nhất, để đứng ở khung cửa không bị hụt sáng.
+  const phongSang = (map, p) => (map.zones ?? []).filter((z) => anhSang.noi(z.id)).map((z) => [z.id, Math.hypot(Math.max(z.minX - p.x, 0, p.x - z.maxX), Math.max(z.minZ - p.z, 0, p.z - z.maxZ))]).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
+  // Ngoài trời: rời bến thì ánh sáng bến nhường dần cho vùng đang bay trong quãng 6 tới 22 u, nên không có chỗ nào nhảy.
+  function vungSang(map, cam) {
+    const k = Math.max(0, Math.min(1, (22 - Math.hypot(cam.x - map.spawn.x, cam.z - map.spawn.z)) / 16));
+    const ben = k * k * (3 - 2 * k);
+    let gan = null;
+    if (ben < 1) for (const [i, v] of cacVung().entries()) { const sau = Math.max(...v.vong.map((w) => vaoTrong(w, cam.x, cam.z))); if (!gan || sau > gan[1]) gan = [`VG${i + 1}`, sau]; }
+    return { 'BEN-EMBER': gan ? ben : 1, ...(gan && { [gan[0]]: 1 - ben }) };
+  }
+
+  function drawScene(order, hidden, cam, pl, dt, noiSang) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const k = cam.scale();
     for (const it of order) {
@@ -934,7 +945,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         fade = hidden.has(it) ? Math.min(1, fade + dt / 0.15) : Math.max(0, fade - dt / 0.25);
         if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
       }
-      if (!fade || !center) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null, time); else it.draw(); continue; }
+      if (!fade || !center) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null); else it.draw(); continue; }
       // Khoét quanh người: chép nền trước khi vẽ vật che, vẽ vật đủ, rồi đắp nền lại qua một mặt nạ tan dần ở mép.
       const [rx, ry] = [LO.rx * k, LO.ry * k];
       const [x0, y0, w, h] = [center.x - rx, center.y - ry, rx * 2, ry * 2];
@@ -1150,14 +1161,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.night = 0;
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
-      const maSang = phongNay ? c.map.zones?.find((z) => pl && pl.x >= z.minX && pl.x <= z.maxX && pl.z >= z.minZ && pl.z <= z.maxZ)?.id : canhNay && c.map?.spawn && Math.hypot(cam.x - c.map.spawn.x, cam.z - c.map.spawn.z) < 14 ? 'BEN-EMBER' : null;
-      const noiSang = anhSang.chon(maSang, c.map?.scene ?? 'wake', time);
+      const noiSang = anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
-      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0 })));
+      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: 1, phan: 1 })));
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
         const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor' && Math.hypot(v.x - cam.x, v.z - cam.z) < 20).map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
-        anhSang.bong(cam, noiSang, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
+        if (phongNay || noiSang.phan('BEN-EMBER')) anhSang.bong(cam, phongNay ? noiSang : { ...noiSang, muc: noiSang.muc * noiSang.phan('BEN-EMBER') }, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
       }
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
@@ -1212,11 +1222,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
-      drawScene(order, hidden, cam, pl, dt, noiSang, time);
+      drawScene(order, hidden, cam, pl, dt, noiSang);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
-        const z = phongNay && c.map.zones.find((v) => v.id === noiSang.id);
-        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: noiSang.nang ? c.map.spawn : null }, time);
+        const vach = (id) => { const z = phongNay && c.map.zones.find((v) => v.id === id); return z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null; };
+        anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
       }
       if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
