@@ -2,14 +2,14 @@
  "images": {
   "KH04-hong|sang|000|Màn lực kéo nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH04-hong/a41a3e4b390f.webp",
+   "file": "canh/KH04-hong/5ecae7e0672d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -187,
+    -188,
     -436.2
    ],
    "room": "KH04-hong",
@@ -19,15 +19,15 @@
   },
   "KH04-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH04-hong/cdd75f21d040.webp",
+   "file": "canh/KH04-hong/c6346e2124ad.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    111,
-    -473.2
+    110,
+    -474.2
    ],
    "room": "KH04-hong",
    "lop": "sang",
@@ -36,14 +36,14 @@
   },
   "KH04-hong|sang|002|Đèn tủ điện (chớp 4)": {
    "type": "room",
-   "file": "canh/KH04-hong/05a7a7927541.webp",
+   "file": "canh/KH04-hong/1bd279dbeba8.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -190,
+    -194,
     -512.2
    ],
    "room": "KH04-hong",

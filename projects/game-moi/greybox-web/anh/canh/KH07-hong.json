@@ -2,7 +2,7 @@
  "images": {
   "KH07-hong|sang|000|Màn đơn hàng nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH07-hong/b3d3919627f4.webp",
+   "file": "canh/KH07-hong/b2cfe2e1a488.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -19,7 +19,7 @@
   },
   "KH07-hong|sang|001|Dải LED sót 1 (chớp 3)": {
    "type": "room",
-   "file": "canh/KH07-hong/f4d34b358e3b.webp",
+   "file": "canh/KH07-hong/5baeab4829fa.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -27,7 +27,7 @@
    ],
    "anchor": [
     -890.06,
-    127.8
+    123.8
    ],
    "room": "KH07-hong",
    "lop": "sang",
@@ -36,7 +36,7 @@
   },
   "KH07-hong|sang|002|Dải LED sót 2 (chớp 4)": {
    "type": "room",
-   "file": "canh/KH07-hong/cc60a4b7a01e.webp",
+   "file": "canh/KH07-hong/8f25a6fac388.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -44,7 +44,7 @@
    ],
    "anchor": [
     -1320.06,
-    -198.2
+    -199.2
    ],
    "room": "KH07-hong",
    "lop": "sang",
@@ -53,15 +53,15 @@
   },
   "KH07-hong|sang|003|Đèn cổng dock (chớp 5)": {
    "type": "room",
-   "file": "canh/KH07-hong/9e027e87525f.webp",
+   "file": "canh/KH07-hong/a238fa98ec09.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -1145.06,
-    246.8
+    -1149.06,
+    244.8
    ],
    "room": "KH07-hong",
    "lop": "sang",

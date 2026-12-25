@@ -12031,7 +12031,7 @@
   },
   "HUB-hong|sang|000|Máng sàn chập chờn 1 (chớp 3)": {
    "type": "room",
-   "file": "canh/HUB-hong/c506d2f1bb07.webp",
+   "file": "canh/HUB-hong/7a6055d0788f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -12039,7 +12039,7 @@
    ],
    "anchor": [
     704.21,
-    -346
+    -350
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -12048,7 +12048,7 @@
   },
   "HUB-hong|sang|001|Máng sàn chập chờn 2 (chớp 5)": {
    "type": "room",
-   "file": "canh/HUB-hong/c83eab0d1874.webp",
+   "file": "canh/HUB-hong/f2b6b29f3847.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -12056,7 +12056,7 @@
    ],
    "anchor": [
     589.21,
-    -240
+    -241
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -12065,7 +12065,7 @@
   },
   "HUB-hong|sang|002|Sơ đồ trạm lập lòe (chớp 4)": {
    "type": "room",
-   "file": "canh/HUB-hong/56bf7b878f98.webp",
+   "file": "canh/HUB-hong/f6c9c532647f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -12073,7 +12073,7 @@
    ],
    "anchor": [
     507.21,
-    452
+    451
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -14728,14 +14728,14 @@
   },
   "KH04-hong|sang|000|Màn lực kéo nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH04-hong/a41a3e4b390f.webp",
+   "file": "canh/KH04-hong/5ecae7e0672d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -187,
+    -188,
     -436.2
    ],
    "room": "KH04-hong",
@@ -14745,15 +14745,15 @@
   },
   "KH04-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH04-hong/cdd75f21d040.webp",
+   "file": "canh/KH04-hong/c6346e2124ad.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    111,
-    -473.2
+    110,
+    -474.2
    ],
    "room": "KH04-hong",
    "lop": "sang",
@@ -14762,14 +14762,14 @@
   },
   "KH04-hong|sang|002|Đèn tủ điện (chớp 4)": {
    "type": "room",
-   "file": "canh/KH04-hong/05a7a7927541.webp",
+   "file": "canh/KH04-hong/1bd279dbeba8.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -190,
+    -194,
     -512.2
    ],
    "room": "KH04-hong",
@@ -15501,14 +15501,14 @@
   },
   "KH05-hong|sang|000|Màn lò nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH05-hong/b5137bd57a95.webp",
+   "file": "canh/KH05-hong/b0740c58a95a.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1044.04,
+    1043.04,
     574
    ],
    "room": "KH05-hong",
@@ -15535,7 +15535,7 @@
   },
   "KH05-hong|sang|002|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH05-hong/68c3167f89be.webp",
+   "file": "canh/KH05-hong/10b49a98a320.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -15543,7 +15543,7 @@
    ],
    "anchor": [
     637.04,
-    438
+    435
    ],
    "room": "KH05-hong",
    "lop": "sang",
@@ -16360,7 +16360,7 @@
   },
   "KH06-hong|sang|000|Màn liên lạc nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH06-hong/ccfa405eb151.webp",
+   "file": "canh/KH06-hong/414c80c5a043.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -16377,14 +16377,14 @@
   },
   "KH06-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH06-hong/5fd737340fef.webp",
+   "file": "canh/KH06-hong/e063d07d0a9d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -396.93,
+    -397.93,
     -296.2
    ],
    "room": "KH06-hong",
@@ -16394,15 +16394,15 @@
   },
   "KH06-hong|sang|002|Đèn bộ đàm (chớp 4)": {
    "type": "room",
-   "file": "canh/KH06-hong/4517bece6a49.webp",
+   "file": "canh/KH06-hong/716dbbf95594.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -461.93,
-    -235.2
+    -462.93,
+    -239.2
    ],
    "room": "KH06-hong",
    "lop": "sang",
@@ -17190,7 +17190,7 @@
   },
   "KH07-hong|sang|000|Màn đơn hàng nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH07-hong/b3d3919627f4.webp",
+   "file": "canh/KH07-hong/b2cfe2e1a488.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -17207,7 +17207,7 @@
   },
   "KH07-hong|sang|001|Dải LED sót 1 (chớp 3)": {
    "type": "room",
-   "file": "canh/KH07-hong/f4d34b358e3b.webp",
+   "file": "canh/KH07-hong/5baeab4829fa.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -17215,7 +17215,7 @@
    ],
    "anchor": [
     -890.06,
-    127.8
+    123.8
    ],
    "room": "KH07-hong",
    "lop": "sang",
@@ -17224,7 +17224,7 @@
   },
   "KH07-hong|sang|002|Dải LED sót 2 (chớp 4)": {
    "type": "room",
-   "file": "canh/KH07-hong/cc60a4b7a01e.webp",
+   "file": "canh/KH07-hong/8f25a6fac388.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -17232,7 +17232,7 @@
    ],
    "anchor": [
     -1320.06,
-    -198.2
+    -199.2
    ],
    "room": "KH07-hong",
    "lop": "sang",
@@ -17241,15 +17241,15 @@
   },
   "KH07-hong|sang|003|Đèn cổng dock (chớp 5)": {
    "type": "room",
-   "file": "canh/KH07-hong/9e027e87525f.webp",
+   "file": "canh/KH07-hong/a238fa98ec09.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -1145.06,
-    246.8
+    -1149.06,
+    244.8
    ],
    "room": "KH07-hong",
    "lop": "sang",
@@ -18263,7 +18263,7 @@
   },
   "KH13-hong|sang|000|Màn bơm nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH13-hong/bea4f93743a6.webp",
+   "file": "canh/KH13-hong/74bdec8b0e71.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -18271,7 +18271,7 @@
    ],
    "anchor": [
     1028.69,
-    -303.5
+    -304.5
    ],
    "room": "KH13-hong",
    "lop": "sang",
@@ -18280,7 +18280,7 @@
   },
   "KH13-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH13-hong/94ffbc885302.webp",
+   "file": "canh/KH13-hong/555d1a2b1422.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -18288,7 +18288,7 @@
    ],
    "anchor": [
     1195.69,
-    -498.5
+    -500.5
    ],
    "room": "KH13-hong",
    "lop": "sang",

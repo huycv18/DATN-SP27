@@ -2,7 +2,7 @@
  "images": {
   "HUB-hong|sang|000|Máng sàn chập chờn 1 (chớp 3)": {
    "type": "room",
-   "file": "canh/HUB-hong/c506d2f1bb07.webp",
+   "file": "canh/HUB-hong/7a6055d0788f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10,7 +10,7 @@
    ],
    "anchor": [
     704.21,
-    -346
+    -350
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -19,7 +19,7 @@
   },
   "HUB-hong|sang|001|Máng sàn chập chờn 2 (chớp 5)": {
    "type": "room",
-   "file": "canh/HUB-hong/c83eab0d1874.webp",
+   "file": "canh/HUB-hong/f2b6b29f3847.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -27,7 +27,7 @@
    ],
    "anchor": [
     589.21,
-    -240
+    -241
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -36,7 +36,7 @@
   },
   "HUB-hong|sang|002|Sơ đồ trạm lập lòe (chớp 4)": {
    "type": "room",
-   "file": "canh/HUB-hong/56bf7b878f98.webp",
+   "file": "canh/HUB-hong/f6c9c532647f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -44,7 +44,7 @@
    ],
    "anchor": [
     507.21,
-    452
+    451
    ],
    "room": "HUB-hong",
    "lop": "sang",

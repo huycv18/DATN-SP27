@@ -2,7 +2,7 @@
  "images": {
   "KH13-hong|sang|000|Màn bơm nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH13-hong/bea4f93743a6.webp",
+   "file": "canh/KH13-hong/74bdec8b0e71.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10,7 +10,7 @@
    ],
    "anchor": [
     1028.69,
-    -303.5
+    -304.5
    ],
    "room": "KH13-hong",
    "lop": "sang",
@@ -19,7 +19,7 @@
   },
   "KH13-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH13-hong/94ffbc885302.webp",
+   "file": "canh/KH13-hong/555d1a2b1422.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -27,7 +27,7 @@
    ],
    "anchor": [
     1195.69,
-    -498.5
+    -500.5
    ],
    "room": "KH13-hong",
    "lop": "sang",

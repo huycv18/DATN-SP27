@@ -2,14 +2,14 @@
  "images": {
   "KH05-hong|sang|000|Màn lò nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH05-hong/b5137bd57a95.webp",
+   "file": "canh/KH05-hong/b0740c58a95a.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1044.04,
+    1043.04,
     574
    ],
    "room": "KH05-hong",
@@ -36,7 +36,7 @@
   },
   "KH05-hong|sang|002|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH05-hong/68c3167f89be.webp",
+   "file": "canh/KH05-hong/10b49a98a320.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -44,7 +44,7 @@
    ],
    "anchor": [
     637.04,
-    438
+    435
    ],
    "room": "KH05-hong",
    "lop": "sang",

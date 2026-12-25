@@ -2,7 +2,7 @@
  "images": {
   "KH06-hong|sang|000|Màn liên lạc nhiễu (chớp 5)": {
    "type": "room",
-   "file": "canh/KH06-hong/ccfa405eb151.webp",
+   "file": "canh/KH06-hong/414c80c5a043.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -19,14 +19,14 @@
   },
   "KH06-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH06-hong/5fd737340fef.webp",
+   "file": "canh/KH06-hong/e063d07d0a9d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -396.93,
+    -397.93,
     -296.2
    ],
    "room": "KH06-hong",
@@ -36,15 +36,15 @@
   },
   "KH06-hong|sang|002|Đèn bộ đàm (chớp 4)": {
    "type": "room",
-   "file": "canh/KH06-hong/4517bece6a49.webp",
+   "file": "canh/KH06-hong/716dbbf95594.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -461.93,
-    -235.2
+    -462.93,
+    -239.2
    ],
    "room": "KH06-hong",
    "lop": "sang",
