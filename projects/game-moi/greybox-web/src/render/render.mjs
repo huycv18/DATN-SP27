@@ -1162,7 +1162,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.night = 0;
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
-      const noiSang = anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
+      // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
+      const noiSang = view.tatDen || !(phongNay || canhNay) ? null : anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
       if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
       if (noiSang) {

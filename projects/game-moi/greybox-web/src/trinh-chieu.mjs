@@ -24,9 +24,9 @@ const CHU_LOGO = 'Bấm phím bất kỳ để chơi';
 export const DOAN = [
   { canh: 1, loai: 'home', giay: 15 },
   { canh: 2, loai: 'ngoai', giay: 10, nguoi: [4, 36], di: [[-1, 40], [3.5, 35.5]], co: [6.4, 5.8] },
-  { canh: 3, loai: 'tram', giay: 8, phong: null, nguoi: [0, 0], khung: [-2.8, 2.8], co: 5.6, den: [[555, 392, 1, 460], [1174, 207, 1.7, 460], [674, 940, 2.4, 460], [1270, 773, 3.1, 460], [1626, 559, 3.7, 460], [960, 510, 4.6, 1300]] },
-  { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH05', nguoi: [0.1, -1.7], khung: [0.3, -0.9], co: 3.3, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
-  { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH04', nguoi: [0.4, -0.9], khung: [0.8, 0.8], co: 3.3, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
+  { canh: 3, loai: 'tram', giay: 8, phong: null, nguoi: [0, 0], khung: [-2.8, 2.8], co: 5.6, sang: 1.5, den: [[555, 392, 1, 460], [1174, 207, 1.7, 460], [674, 940, 2.4, 460], [1270, 773, 3.1, 460], [1626, 559, 3.7, 460], [960, 510, 4.6, 1300]] },
+  { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH05', nguoi: [0.1, -1.7], khung: [0.3, -0.9], co: 3.3, sang: 1.6, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
+  { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH04', nguoi: [0.4, -0.9], khung: [0.8, 0.8], co: 3.3, sang: 1.6, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
   // Xa dần: thân tàu xẻ đôi, khu ở, đường ray, vách đá. Chọn đoạn không có khối thân tàu nào vào khung, đổi map thì soát lại.
   { canh: 4, loai: 'ngoai', giay: 3.75, di: [[128, 42.5], [133, 37.5]], co: [5.4, 5.4], sang: 1.35 },
   { canh: 4, loai: 'ngoai', giay: 3.75, di: [[223, 181], [228, 176]], co: [5.4, 5.4], sang: 1.45 },
@@ -114,7 +114,11 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.fillStyle = ANH_TIM;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     g.globalAlpha = 1;
-    const xam = Math.round(255 * (1 - 1 / d.sang)); // như nhanSang của render.mjs
+    nangSang(d.sang);
+  }
+  // Nhân sáng cả khung cho máy chiếu, như nhanSang của render.mjs.
+  function nangSang(he) {
+    const xam = Math.round(255 * (1 - 1 / he));
     g.globalCompositeOperation = 'color-dodge';
     g.fillStyle = rgbToHex([xam, xam, xam]);
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
@@ -228,7 +232,7 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     ctx.tick = Math.floor(gio / DT);
     if (d.loai === 'home') home(t, d.giay);
     else if (d.loai === 'logo') manLogo(t, d.giay);
-    else if (d.loai === 'tram') tram(d, t, dt, moi);
+    else if (d.loai === 'tram') { tram(d, t, dt, moi); if (d.sang) nangSang(d.sang); }
     else { sinhVat(ctx, dt); (d.loai === 'boc' ? boc : ngoai)(d, t, dt); }
     if (t < MO_DAN) { g.globalAlpha = 1 - t / MO_DAN; g.drawImage(truoc.c, 0, 0); g.globalAlpha = 1; }
   }

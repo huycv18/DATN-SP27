@@ -69,8 +69,9 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   const [som, muon] = [bat(21.45), bat(22.6)];
   assert.ok(som > 0 && som < muon, `${som} rồi ${muon}`);
   assert.equal(muon, den.filter((d) => d.SceneLightID === 'HUB-da-sua').length);
+  assert.deepEqual(a.chon('KH05-da-sua', 'tram', 30).ds.map((s) => s.id), ['KH05-da-sua'], 'bỏ vẽ lâu thì vào thẳng');
   datCaiDat({ chatLuong: 'nhe' });
-  assert.equal(a.chon('HUB-hong', 'tram', 22.7), null, 'mức hình Nhẹ thì tắt');
+  assert.equal(a.chon('HUB-hong', 'tram', 30.1), null, 'mức hình Nhẹ thì tắt');
   datCaiDat({ chatLuong: 'vua' });
   assert.deepEqual(noi.filter((n) => !a.noi(n.SceneLightID).den.some((d) => d.chinh)).map((n) => n.SceneLightID), [], 'nơi nào cũng có nguồn chính');
   // Kiểu đèn nào cũng có số, đèn ngoài trời ở lớp sâu có mốc để trôi theo.

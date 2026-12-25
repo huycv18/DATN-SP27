@@ -113,7 +113,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const muon = new Map(Object.entries(typeof dich === 'string' ? { [dich]: 1 } : dich ?? {}).filter(([id, w]) => w > 0 && noi(id)));
     if (canh !== tt.canh) tt = { canh, luc: time, w: new Map(muon), sua: null };
     else {
-      const buoc = Math.max(0, Math.min(0.1, time - tt.luc)) / CHUYEN;
+      const qua = time - tt.luc;
+      const buoc = qua > 1 ? 1 : Math.max(0, Math.min(0.1, qua)) / CHUYEN; // bỏ vẽ hơn một giây thì vào thẳng
       for (const id of muon.keys()) if (!tt.w.has(id)) {
         if (id.endsWith('-da-sua') && tt.w.get(id.replace('-da-sua', '-hong')) > 0.5) tt.sua = { id, luc: time }; // vừa sửa xong ngay trước mắt
         tt.w.set(id, 0);
