@@ -1047,3 +1047,5 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM soi bản 101: chân đã bám sàn, còn tay duỗi thẳng ra trước và người khom thấp nên trả lại dáng. Thêm hai nhịp: đi bộ 1,8 u/s, giữ hướng 1 giây thì chạy nhẹ 3,0 u/s (PROPOSED). Cảng 4,75 u/s thay 4,0 vì ở 4,0 mô phỏng mất tới 9,8% khách.
 - GDM duyệt mẫu ánh sáng trong game ở Trung tâm và phòng Scrapmaw, bến Ember phải sáng nguồn chính hơn. Chờ Lead xem rồi áp cả map (GD-120).
 - Lead trả lại dáng cầm vũ khí: "trông rất hài và không thật". GDM đề xuất món đang cầm trên tay là 3D vì thuộc model nhân vật, tranh 2D giữ cho icon, cửa hàng, đồ rơi (PROPOSED, nới một chỗ so với "assets 2D và nhân vật 3D thôi", chờ Lead xem mẫu Rifle và Tether). Brief dot39 (GD-122).
+- Lead duyệt dáng cầm vũ khí 3D: "sáng cầm Oke rồi" (LOCKED). Món đang cầm là model 3D thuộc nhân vật, tranh 2D giữ cho icon, cửa hàng, đồ rơi. Nới một chỗ so với "assets 2D và nhân vật 3D thôi".
+- Lead duyệt kiểu ánh sáng, bật cho cả game (LOCKED), thêm nguồn lập lòe, le lói xen với nguồn tĩnh cho sinh động. Sáu kiểu đèn ở brief dot37 bước 2 (PROPOSED).

@@ -23,3 +23,27 @@ game-moi. Lead 2026-12-25: "Game thêm khối cảnh bóng tối, ánh sáng, ng
 3. Áp vào màn trình chiếu, quay lại video bằng `tools/quay-trinh-chieu.mjs`.
 
 **Phân việc:** Tech Lead dựng phần vẽ. Art Lead đặt nguồn chính, màu, mức tối cho từng nơi và soi ảnh. Không sinh ảnh mới, không vẽ lại tranh.
+
+## Bước 2: bật cho cả game, thêm đèn sống
+
+Lead 2026-12-25: "Ánh sáng bật cho cả game... có vài cái kiểu lập lòe, le lói cùng các nguồn sáng tĩnh nhé. cho sinh động".
+
+**Bật ở:** mọi phòng Ember (hỏng và đã sửa), mọi phòng Cinder, tám vùng ngoài trời, Cảng, màn trình chiếu. Ban đêm thì khối tối đậm hơn, đèn nổi hơn.
+
+| Kiểu | Cảm giác | Cách chạy (PROPOSED) | Dùng cho |
+|---|---|---|---|
+| Tĩnh | Chắc, yên | Không đổi | Đèn trần, dải đèn, đèn dẫn lối. Nhiều nhất, khoảng 60% số nguồn |
+| Thở | Đang sống | Lên xuống êm 12%, 3 tới 6 giây một nhịp | Máy đang chạy, buồng ngủ đông, tinh thể, lõi năng lượng |
+| Lập lòe | Sắp hỏng | Sáng ổn 4 tới 12 giây rồi chập 2 tới 4 nhịp ngắn không đều, có lúc tắt hẳn 0,1 giây | Đèn trần và đèn vách ở phòng hỏng, trạm Cinder |
+| Le lói | Tàn, xa | Sáng yếu 25 tới 60%, dao động chậm không đều, màu ngả đỏ sẫm khi yếu | Cửa sổ xác tàu, tàn lửa, đèn sắp hết pin, khu Xa |
+| Nhịp | Máy móc báo hiệu | Sáng 1 giây, tắt dần 1,5 giây, đều | Phao, đèn cẩu, đèn đỉnh tháp |
+| Màn hình | Có người từng ở đây | Rung nhẹ 5%, thỉnh thoảng đổi mức | Màn hình, bảng điều khiển |
+
+- Mỗi khung tối đa hai nguồn lập lòe, các nguồn cùng kiểu phải lệch pha nhau. Nguồn chính của nơi đó không bao giờ tắt hẳn.
+- Khi đèn chập thì vùng sáng và bóng đổ đổi theo cùng lúc, và lóe vài tia lửa nhỏ ở bóng đèn.
+- Phòng hỏng nhiều lập lòe, le lói. Sửa xong thì các đèn bật lên lần lượt trong 1,5 giây rồi đứng yên.
+- Không chớp quá 3 lần mỗi giây trên mảng lớn. Không dùng đỏ chớp, đỏ chỉ cho nguy hiểm. Đèn chập không được giống nhịp báo đòn.
+- Giảm chuyển động, hoặc tắt mục Đèn và quầng sáng trong Cài đặt: mọi nguồn về tĩnh.
+- Kiểu là một cột của `LightSource.csv`, số của từng kiểu nằm ở bảng `LightFlicker.csv`.
+
+**Tiêu chí bước 2:** mỗi vùng, mỗi phòng một ảnh trong game, video 20 giây đi từ Trung tâm hỏng ra bến Ember tới khu Xa. Đi qua ranh các nơi độ sáng không nhảy. Vẽ một khung dưới 11 ms ở mọi nơi.
