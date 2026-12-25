@@ -213,3 +213,4 @@
 | 2026-12-25 | **Người trong bối cảnh cao bằng nhau** (225 px trên khung cao 1080), không viền phát sáng quanh người, vẫn giữ vùng sáng rộng và tối dần ra rìa. Khi bay có một vòng tròn nhỏ, mảnh dưới chân. Pa-nô: hàng trên hai cảnh trong trạm, hàng dưới hai cảnh ngoài trạm, ô logo nền phẳng. Thay cỡ 215-285 px ở dòng trên | Người dùng |
 | 2026-12-25 | Tiểu cảnh Xưởng trong pa-nô: **Ingrid to hơn 1,25 lần** so với bản kéo tay, máy và bàn giữ nguyên (`C/16-concept-art-v2/boi-canh-roi/3-xuong-canh-tay-may-ingrid-to.png`) | Người dùng |
 | 2026-12-25 | Pa-nô bỏ hai dòng chân trang "Ember Crew, 2027" và "Concept art có dùng ảnh AI" | Người dùng |
+| 2026-12-25 | **Sticker sáu nhân vật** tách từ dải tiểu cảnh, viền trắng kiểu sticker, hai bộ: có tiểu cảnh và chỉ người (`C/12-nhan-dien/sticker/`). Thêm tờ bốn quái nhỏ có bối cảnh để in | Người dùng |
