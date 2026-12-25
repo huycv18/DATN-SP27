@@ -4,7 +4,7 @@ hub-hong-cua-khi,HUB-hong,2,4.1,0.9,2.7,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn d�
 hub-hong-cang,HUB-hong,0.7,-1.5,0.6,2.6,#FF9E4A,0.9,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở mép lối sang Cảng
 hub-hong-dong,HUB-hong,2.1,1.2,0.9,2.7,#FF9E4A,0.6,0,0,Flicker,,,PROPOSED,Cửa phía đông
 hub-hong-bang,HUB-hong,-0.1,4.8,1.4,3,#5C8EFF,0.7,0,0,Screen,,,PROPOSED,Nhóm lam nhạt: vách trạng thái
-hub-hong-khoa,HUB-hong,0.5,1.7,0.8,2.8,#7FB4FF,0.65,0,0,Static,,,PROPOSED,Nhóm lam nhạt: bảng khóa cửa đông
+hub-hong-khoa,HUB-hong,0.5,1.7,0.8,2.8,#7FB4FF,0.65,0,0,Flicker,,,PROPOSED,Nhóm lam nhạt: bảng khóa cửa đông
 hub-hong-ban,HUB-hong,-3.8,-2.2,0.8,2.8,#7FB4FF,0.65,0,0,Static,,,PROPOSED,Nhóm lam nhạt: bàn điều phối
 hub-sua-am,HUB-da-sua,-2.9,2.4,2.2,7.6,#FFC48A,0.72,0.75,0,Static,,,PROPOSED,Nguồn chính: vùng ấm quanh bàn
 hub-sua-holo,HUB-da-sua,-2.9,2.4,0.9,3.1,#60B0FF,0.42,0,0,Breathe,,,PROPOSED,Bàn holo
@@ -23,7 +23,7 @@ c6-neo-nam,C6,48,0.3,1.5,2.9,#78BEFF,1,0,0,Static,NEO-S,,PROPOSED,Neo nam
 c6-neo-dong,C6,55.6,6,1.5,2.9,#78BEFF,1,0,0,Static,NEO-E,,PROPOSED,Neo đông
 kh01-hong-buong,KH01-hong,-8.5,9.2,0.5,3.8,#A9D4FF,0.85,0.8,0,Breathe,,,PROPOSED,Nguồn chính: dãy buồng ngủ đông
 kh01-hong-den-tay,KH01-hong,-7.9,11.8,1.6,2.2,#FFB26A,0.5,0,0,Flicker,,,PROPOSED,Đèn vách tây
-kh01-hong-den-giua,KH01-hong,-4.2,10.4,2.0,2.0,#FFB26A,0.3,0,0,Static,,,PROPOSED,Đèn vách sau
+kh01-hong-den-giua,KH01-hong,-4.2,10.4,2.0,2.0,#FFB26A,0.3,0,0,Flicker,,,PROPOSED,Đèn vách sau
 kh01-hong-den-dong,KH01-hong,-3.2,8.4,1.6,2.0,#FFB26A,0.4,0,0,Dying,,,PROPOSED,Đèn cạnh cửa
 kh01-hong-loi-ra,KH01-hong,-6.5,5.9,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh01-da-sua-buong,KH01-da-sua,-8.5,9.2,0.5,6.4,#FFE0C0,1.4,0.55,0,Breathe,,,PROPOSED,Nguồn chính: dãy buồng ngủ đông
@@ -62,7 +62,7 @@ kh05-da-sua-ke,KH05-da-sua,0.3,7.9,0.8,2.2,#7FB4FF,0.35,0,0,Static,,,PROPOSED,K�
 kh05-da-sua-loi-ra,KH05-da-sua,-1.5,6.1,0.6,2.6,#FF9E4A,1,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh06-hong-man,KH06-hong,1.3,-5.9,1.5,4.4,#7FB4FF,1.05,0.8,0,Screen,,,PROPOSED,Nguồn chính: dãy màn liên lạc - nhiễu
 kh06-hong-den-sau,KH06-hong,0.3,-4.0,2.1,2.6,#FFB26A,0.6,0,0,Flicker,,,PROPOSED,Đèn vách sau
-kh06-hong-tu-may,KH06-hong,0.6,-7.6,0.6,1.8,#7FB4FF,0.6,0,0,Static,,,PROPOSED,Tủ máy
+kh06-hong-tu-may,KH06-hong,0.6,-7.6,0.6,1.8,#7FB4FF,0.6,0,0,Flicker,,,PROPOSED,Tủ máy
 kh06-hong-led,KH06-hong,-0.3,-5.6,0,1.6,#7FB4FF,0.55,0,0,Dying,,,PROPOSED,Dải LED còn sót
 kh06-hong-loi-ra,KH06-hong,-2.7,-3.0,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh06-da-sua-man,KH06-da-sua,1.3,-5.9,1.5,5.0,#9CCBFF,1.25,0.55,0,Static,,,PROPOSED,Nguồn chính: dãy màn liên lạc
@@ -71,7 +71,7 @@ kh06-da-sua-quay,KH06-da-sua,-2.1,-5.3,0.9,2.8,#FFB26A,0.7,0,0,Static,,,PROPOSED
 kh06-da-sua-cua-so,KH06-da-sua,-3.7,-5.6,0.4,1.8,#FFB26A,0.4,0,0,Static,,,PROPOSED,Đèn vách nam
 kh06-da-sua-loi-ra,KH06-da-sua,-2.7,-3.0,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 kh07-hong-phan-loai,KH07-hong,3.6,-6.9,0.7,4.6,#FF9E4A,1.2,0.55,0.3,Flicker,,,PROPOSED,Nguồn chính: máy phân loại - cháy cầm chừng
-kh07-hong-den-trai,KH07-hong,6.9,-6.0,1.7,2.8,#FFB26A,0.6,0,0,Static,,,PROPOSED,Đèn vách sau bên trái
+kh07-hong-den-trai,KH07-hong,6.9,-6.0,1.7,2.8,#FFB26A,0.6,0,0,Flicker,,,PROPOSED,Đèn vách sau bên trái
 kh07-hong-led,KH07-hong,4.8,-7.9,0.6,1.8,#7FB4FF,0.35,0,0,Dying,,,PROPOSED,Dải LED còn sót
 kh07-hong-den-phai,KH07-hong,9.7,-8.9,1.7,2.8,#FFB26A,0.45,0,0,Dying,,,PROPOSED,Đèn vách sau bên phải
 kh07-hong-loi-ra,KH07-hong,2.4,-4.5,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
@@ -92,19 +92,19 @@ kh13-da-sua-den-tay,KH13-da-sua,-14.3,4.0,1.4,2.2,#FFB26A,0.5,0,0,Static,,,PROPO
 kh13-da-sua-loi-ra,KH13-da-sua,-9.2,-0.2,0.6,3.4,#FF9E4A,1.25,0,0,Static,,,PROPOSED,Đèn dẫn hướng ở lối ra Trung tâm
 c1-cua-hong,C1,-0.0,6.4,0.3,6.6,#9DA8FF,1.45,0.85,0,Static,,,PROPOSED,Nguồn chính: ánh lam hắt qua cửa hỏng
 c1-cuu-ho,C1,8.5,8.4,2.3,3.0,#FF9E4A,0.75,0,0,Pulse,,,PROPOSED,Đèn cứu hộ
-c1-tram-kiem,C1,4.0,11.5,1.0,2.6,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Trạm kiểm đồ
+c1-tram-kiem,C1,4.0,11.5,1.0,2.6,#7FB4FF,0.5,0,0,Flicker,,,PROPOSED,Trạm kiểm đồ
 c1-cong,C1,7.3,7.2,0.8,2.4,#A9D4FF,0.45,0,0,Static,,,PROPOSED,Vòng cổng sang C2
 c1-bang-van,C1,7.8,2.8,1.2,2.2,#7FB4FF,0.4,0,0,Flicker,,,PROPOSED,Bảng van
 c2-den-khan,C2,13.8,11.8,2.0,7.0,#FF9E4A,1.5,0.85,0.3,Flicker,,,PROPOSED,Nguồn chính: đèn khẩn
 c2-may-tay,C2,7.4,10.3,1.0,2.8,#A9D4FF,0.5,0,0,Static,,,PROPOSED,Dãy máy cửa C1
 c2-ban-dieu-phoi,C2,26.5,12.2,1.2,3.6,#7FB4FF,0.7,0,0,Screen,,,PROPOSED,Bảng máy cạnh lối sang D1
 c2-tram-nguon,C2,33.9,11.6,0.9,3.6,#FFB26A,0.55,0,0,Flicker,,,PROPOSED,Trạm chia nguồn
-c2-vach-nam,C2,33.0,0.1,0.4,3.0,#7FB4FF,0.35,0,0,Static,,,PROPOSED,Dải máy vách nam
+c2-vach-nam,C2,33.0,0.1,0.4,3.0,#7FB4FF,0.35,0,0,Dying,,,PROPOSED,Dải máy vách nam
 c3-be-buong,C3,18.1,15.2,0.4,5.6,#CFE2FF,1.35,0.8,0,Breathe,,,PROPOSED,Nguồn chính: bệ hai buồng
 c3-khe-c4,C3,24.1,16.9,0.8,3.4,#46C8B4,0.6,0,0,Breathe,,,PROPOSED,Ánh xanh ngọc lọt khe C4
 c3-may-tay,C3,13.7,23.6,1.0,3.0,#7FB4FF,0.5,0,0,Flicker,,,PROPOSED,Dãy ống và màn vách bắc
 c3-san-kinh,C3,16.8,18.9,0,3.0,#7FB4FF,0.3,0,0,Static,,,PROPOSED,Dải sàn kính
-c3-ban,C3,9.5,16.6,0.7,2.0,#7FB4FF,0.35,0,0,Static,,,PROPOSED,Bàn trực
+c3-ban,C3,9.5,16.6,0.7,2.0,#7FB4FF,0.35,0,0,Flicker,,,PROPOSED,Bàn trực
 c5-buong-linh,C5,35.8,18.8,0.4,5.0,#BFE3FF,1.4,0.8,0,Breathe,,,PROPOSED,Nguồn chính: buồng của Linh
 c5-bang,C5,30.5,22.0,0.6,4.2,#8CCBFF,0.8,0,0,Static,,,PROPOSED,Vách băng
 c5-buong-2,C5,29.8,20.6,0.3,2.4,#A9D4FF,0.45,0,0,Dying,,,PROPOSED,Buồng thứ hai
@@ -116,7 +116,7 @@ c7-tu-truc,C7,64.0,6.0,1.0,3.0,#FFB26A,0.4,0,0,Flicker,,,PROPOSED,Dãy tủ tr�
 c7-vong,C7,58.9,13.7,0,2.6,#A9D4FF,0.35,0,0,Static,,,PROPOSED,Vòng sàn
 c7-be,C7,59.8,18.7,0.6,2.4,#7FB4FF,0.4,0,0,Static,,,PROPOSED,Bệ phía bắc
 vg1-den,VG1,71.1,50.7,0.8,7.8,#FFD6AE,1.68,0,0,Static,,L2,PROPOSED,Nguồn chính: đèn cam trong vệt thủng mạn tàu
-vg1-may,VG1,75.9,54.3,0.5,3.6,#FFD6AE,1.19,0,0,Static,,L2,PROPOSED,Cụm máy lộ
+vg1-may,VG1,75.9,54.3,0.5,3.6,#FFD6AE,1.19,0,0,Flicker,,L2,PROPOSED,Cụm máy lộ
 vg1-man,VG1,72.0,61.0,0.5,3.0,#FFD6AE,1.19,0,0,Dying,,L3,PROPOSED,Tủ máy phía tây
 vg1-binh,VG1,41.2,46.4,0.8,5.8,#FFD6AE,1.5,0,0,Static,,L3,PROPOSED,Cụm bình trên đường ra bến
 vg1-may-dong,VG1,60.9,43.3,0.8,5.4,#FFD6AE,1.55,0,0,Static,,L3,PROPOSED,Cụm máy bờ đông
@@ -134,12 +134,12 @@ vg3-vom,VG3,202.8,99.4,0.8,5.4,#FFEBD2,1.75,0,0,Static,,L3,PROPOSED,Vòm trạm
 vg3-ong-khoi,VG3,258.5,107.0,0.8,5.4,#FFEBD2,1.7,0,0,Static,,L3,PROPOSED,Ống lớn vỡ
 vg4-cot-1,VG4,196.0,-30.8,0.8,7.4,#6CDCCD,1.65,0,0,Breathe,,L3,PROPOSED,Nguồn chính: cột tín hiệu giữa đường ray
 vg4-cot-2,VG4,197.7,-34.5,0.8,3.2,#6CDCCD,1.6,0,0,Pulse,,L3,PROPOSED,Cột tín hiệu phía đông
-vg4-cot-3,VG4,191.1,-31.2,0.8,3.2,#6CDCCD,1.6,0,0,Static,,L3,PROPOSED,Cột tín hiệu phía nam
+vg4-cot-3,VG4,191.1,-31.2,0.8,3.2,#6CDCCD,1.6,0,0,Flicker,,L3,PROPOSED,Cột tín hiệu phía nam
 vg4-cot-4,VG4,187.4,-28.1,0.8,3.0,#6CDCCD,1.6,0,0,Dying,,L3,PROPOSED,Cột tín hiệu phía tây
 vg4-tay-cau,VG4,256.9,-42.8,0.8,5.4,#6CDCCD,1.85,0,0,Static,,L3,PROPOSED,Chân tay cẩu
 vg4-buong-lai,VG4,222.6,-57.8,0.8,5.4,#6CDCCD,1.9,0,0,Screen,,L3,PROPOSED,Buồng lái toa
 vg5-long-ho,VG5,339.4,14.3,0.8,12.5,#B4C6E0,1.65,0,0,Breathe,,L4,PROPOSED,Nguồn chính: ánh từ lòng hố
-vg5-mep,VG5,326.3,15.8,0.8,3.6,#B4C6E0,1.3,0,0,Static,,L3,PROPOSED,Mép hố
+vg5-mep,VG5,326.3,15.8,0.8,3.6,#B4C6E0,1.3,0,0,Dying,,L3,PROPOSED,Mép hố
 vg5-may-vach,VG5,316.8,63.9,0.8,5.4,#B4C6E0,1.85,0,0,Breathe,,L3,PROPOSED,Cụm máy trên vách
 vg5-vach-da,VG5,383.3,30.1,0.8,5.4,#B4C6E0,1.85,0,0,Static,,L3,PROPOSED,Vách đá phía bắc
 vg5-cum-ong,VG5,394.4,23.2,0.8,5.4,#B4C6E0,1.85,0,0,Breathe,,L3,PROPOSED,Cụm ống phía đông
@@ -147,14 +147,14 @@ vg6-o-bang,VG6,367.3,145.4,0.8,8.2,#9CD8FF,1.8,0,0,Breathe,,L2,PROPOSED,Nguồn 
 vg6-bang-bac,VG6,372.9,152.3,0.8,3.6,#9CD8FF,1.51,0,0,Static,,L3,PROPOSED,Băng trên vách đá
 vg6-tinh-the,VG6,375.0,145.3,0.8,3.0,#9CD8FF,1.51,0,0,Static,,L3,PROPOSED,Băng sườn đông
 vg6-bang-dong,VG6,384.1,164.0,0.8,5.4,#9CD8FF,1.75,0,0,Breathe,,L3,PROPOSED,Ổ băng phía đông
-vg6-mui-tau,VG6,404.0,168.2,0.8,5.4,#9CD8FF,1.75,0,0,Breathe,,L3,PROPOSED,Mũi tàu vỡ
+vg6-mui-tau,VG6,404.0,168.2,0.8,5.4,#9CD8FF,1.75,0,0,Flicker,,L3,PROPOSED,Mũi tàu vỡ
 vg7-led,VG7,467.8,18.9,0.8,8.0,#EAF1FF,1.8,0,0,Flicker,,L2,PROPOSED,Nguồn chính: một đoạn LED còn chạy
 vg7-chao,VG7,471.9,19.3,0.8,2.6,#EAF1FF,1.3,0,0,Dying,,L2,PROPOSED,Chảo thu
 vg7-san-dap,VG7,453.6,19.3,0.8,5.4,#EAF1FF,1.85,0,0,Static,,L3,PROPOSED,Sàn đáp cũ
 vg7-ong-bac,VG7,465.2,45.1,0.8,5.4,#EAF1FF,1.8,0,0,Static,,L2,PROPOSED,Ống chồng phía bắc
 vg8-may-lanh,VG8,383.4,-41.5,0.8,8.8,#93B4FF,1.9,0,0,Breathe,,L3,PROPOSED,Nguồn chính: máy lạnh
 vg8-bang-vach,VG8,386.9,-48.0,0.8,4.0,#93B4FF,1.3,0,0,Static,,L3,PROPOSED,Băng trên vách đá phía đông
-vg8-cum-may,VG8,379.8,-42.8,0.8,3.4,#93B4FF,1.6,0,0,Dying,,L3,PROPOSED,Cụm máy phía dưới
+vg8-cum-may,VG8,379.8,-42.8,0.8,3.4,#93B4FF,1.6,0,0,Flicker,,L3,PROPOSED,Cụm máy phía dưới
 vg8-cot-dong,VG8,418.1,-58.6,0.8,5.4,#93B4FF,1.8,0,0,Breathe,,L3,PROPOSED,Cột băng phía đông
 vg8-cot-nam,VG8,375.2,-80.7,0.8,5.4,#93B4FF,1.8,0,0,Static,,L3,PROPOSED,Cột băng phía nam
 kh07-giao-thuong-quay,KH07-giao-thuong,-3.6,0.2,1.6,7,#FFC48A,1.2,0.6,0.2,Breathe,,,PROPOSED,Nguồn chính: máy chế và quầy
@@ -165,3 +165,58 @@ kh07-giao-thuong-bang,KH07-giao-thuong,-4.1,3.7,0.9,2.2,#7FB4FF,0.4,0,0,Screen,,
 keel-giua,KEEL,229.4,36,0.8,8.5,#FFE2C0,1.45,0,0,Breathe,,,PROPOSED,Nguồn chính: chỗ rộng nhất. Từ miệng lạch đã thấy
 keel-den-bac,KEEL,230.7,45.7,0.4,3.4,#FFC88C,1.45,0,0,Static,,,PROPOSED,Đèn lồng trên đường vào từ lạch bắc
 keel-den-nam,KEEL,231,21.4,0.4,3.4,#FFC88C,1.45,0,0,Static,,,PROPOSED,Đèn lồng trên đường vào từ lạch nam
+hub-hong-chop-day,HUB-hong,-3.6,6.0,1.6,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: dây đứt trên tủ cạnh cửa Buồng ngủ đông
+hub-hong-chop-bang,HUB-hong,2.0,2.7,1.8,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: dây treo cạnh vách trạng thái vỡ
+kh01-hong-chop,KH01-hong,-4.6,10.7,1.6,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: dây đứt giữa hai màn vách
+kh04-hong-chop,KH04-hong,-3.6,-5.5,1.3,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ điện mất nắp cạnh màn lực kéo
+kh05-hong-chop-tu,KH05-hong,0.3,10.0,1.2,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ kính vỡ
+kh05-hong-chop-tay,KH05-hong,0.9,11.7,2,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tay máy gãy trên trần
+kh06-hong-chop-man,KH06-hong,1.7,-7.3,1.4,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: màn liên lạc vỡ ở góc
+kh06-hong-chop-tu,KH06-hong,0.2,-7.5,0.9,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ máy hở dây
+kh07-hong-chop-vach,KH07-hong,9.9,-9.1,1.3,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: vách sau rách bên phải
+kh07-hong-chop-may,KH07-hong,6.0,-6.6,1.2,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: dây nối máy phân loại đứt
+kh13-hong-chop-rach,KH13-hong,-11.2,2.9,1.3,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: mép lỗ rách
+kh13-hong-chop-tay,KH13-hong,-13.2,3.2,1,3.4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: bảng điện vách tây
+c1-chop-man,C1,4.3,11.6,1.2,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: màn vỡ ở trạm kiểm đồ
+c1-chop-van,C1,7.9,3.2,1.1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: bảng van vỡ kính
+c2-chop-nam,C2,14.7,1.1,0.5,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: cáp đứt chân vách nam
+c2-chop-sap,C2,26.5,12.8,0.8,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: máy kẹt cạnh đống sập C4
+c3-chop-man,C3,13.8,23.5,1.1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: màn vỡ vách bắc
+c3-chop-sap,C3,23.7,16.5,1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: cáp lòi ra từ đống sập C4
+c5-chop-vach,C5,28.4,23.6,1.2,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ điện vách bắc đóng băng
+c5-chop-sap,C5,23.7,18.0,1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: cáp lòi ra từ đống sập C4
+c7-chop-man,C7,63.7,13.9,1.2,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: màn bàn lái vỡ
+c7-chop-tu,C7,63.7,3.2,1.1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ trực hở nắp
+vg1-chop-may,VG1,75.2,54.9,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: cụm máy lộ trong vệt thủng
+vg1-chop-man,VG1,72.4,60.4,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: tủ máy phía tây
+vg1-chop-dong,VG1,60.5,43.8,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy bờ đông
+vg2-chop-khoang,VG2,141.7,41.2,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: khoang máy hở
+vg2-chop-cao,VG2,171.4,49.8,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: mép vệt cào
+vg2-chop-cinder,VG2,120.3,60.6,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: mép vỏ Cinder rách
+vg3-chop-may,VG3,230.2,107.9,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: tầng máy bị cắt đôi
+vg3-chop-ong,VG3,258.1,107.4,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: ống lớn vỡ
+vg3-chop-vom,VG3,203.2,99,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: vòm trạm rách
+vg4-chop-cau,VG4,256.5,-42.4,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: chân tay cẩu
+vg4-chop-lai,VG4,223,-57.4,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: buồng lái toa
+vg4-chop-tu,VG4,195.6,-29.9,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: dãy tủ cạnh đường ray
+vg5-chop-may,VG5,317.2,63.5,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy trên vách
+vg5-chop-ong,VG5,394.8,22.8,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cụm ống phía đông
+vg5-chop-mep,VG5,325.9,16.2,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cáp đứt ở mép hố
+vg6-chop-mui,VG6,404.4,167.8,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: mũi tàu vỡ
+vg7-chop-chao,VG7,471.5,19.7,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: chân chảo thu
+vg7-chop-xac,VG7,467,18,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: lớp vỏ ép dẹt
+vg7-chop-ong,VG7,465.6,44.7,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: ống chồng phía bắc
+vg8-chop-may,VG8,379.4,-42.4,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy phía dưới
+vg8-chop-lanh,VG8,384,-41.9,0.9,4,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: máy lạnh vỡ vỏ
+vg1-chop-xa,VG1,66,58,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg2-chop-xa,VG2,160,43,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg3-chop-xa,VG3,243,119,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg4-chop-xa,VG4,205,-37,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg5-chop-xa-a,VG5,345,21,0,9,#A9C4F5,0.55,0,0,FarFlash,,L4,PROPOSED,Chớp xa sau xác tàu
+vg5-chop-xa-b,VG5,330,34,0,9,#A9C4F5,0.55,0,0,FarFlash,,L4,PROPOSED,Chớp xa sau xác tàu
+vg6-chop-xa-a,VG6,368,152,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg6-chop-xa-b,VG6,393,158,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg7-chop-xa-a,VG7,461,27,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg7-chop-xa-b,VG7,477,11,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg8-chop-xa-a,VG8,391,-53,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
+vg8-chop-xa-b,VG8,377,-70,0,9,#A9C4F5,0.55,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
