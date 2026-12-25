@@ -20,7 +20,7 @@ q = importlib.util.spec_from_file_location("phan", C / "08-ui-art/cai-dat/dung_v
 P = importlib.util.module_from_spec(q)
 q.loader.exec_module(P)  # nét phấn của giao diện đã chốt
 P.rng = np.random.default_rng(17)
-MAP = {"bay/bai-xe": 130, "bay/cang": 90, "bay/xuong": 130, "bay/vuong-mien-da": 130}  # nguoi_bay.py, số là mép trên khi cắt khung ngang 523 x 223.7 mm
+MAP = {"bay/cang": 90, "bay/xuong": 130, "bay/bai-xe": 110, "bay/vuong-mien-da": 100}  # nguoi_bay.py, số là mép trên khi cắt khung ngang 523 x 223.7 mm
 X = 2  # px mỗi mm lúc vẽ, xuất gấp đôi
 rgb = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
 

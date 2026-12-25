@@ -10,11 +10,12 @@ from scipy import ndimage
 O = Path(__file__).resolve().parent
 NG = O.parents[1] / "12-nhan-dien/pano/nen"  # hai hình bay đã chốt, đã lột nền bằng dung_nen.py
 W, H = 1920, 1080
+CAO = 225  # mọi người cao bằng nhau trên khung 1080
 BO = {  # map: file, người, lật, xoay, cao, tâm người, chân chạm sàn (trong trạm) hay không (ngoài trạm bay)
-    "bai-xe": ("n1-bai-xe-v7.png", "ngoai-niamh", True, 14, 215, (1010, 720), False),
-    "cang": ("t3-cang-v4.png", "goc-viet-1", False, 0, 225, (800, 700), True),
-    "xuong": ("t2-xuong-v4.png", "goc-niamh-1", False, 0, 285, (690, 740), True),
-    "vuong-mien-da": ("gen/n2-song-1.png", "ngoai-viet", False, 12, 215, (680, 815), False)}
+    "bai-xe": ("n1-bai-xe-v7.png", "ngoai-niamh", True, 14, CAO, (1110, 570), False),
+    "cang": ("t3-cang-v4.png", "goc-viet-1", False, 0, CAO, (800, 700), True),
+    "xuong": ("t2-xuong-v4.png", "goc-niamh-1", False, 0, CAO, (690, 770), True),
+    "vuong-mien-da": ("gen/n2-song-1.png", "ngoai-viet", False, 12, CAO, (470, 590), False)}
 VUNG = [(285, 150), (440, 90), (600, 70), (740, 70), (760, 170), (930, 125), (930, 200), (740, 270), (600, 420), (480, 520), (370, 580), (270, 530), (270, 450), (370, 380), (370, 320), (285, 290)]
 
 
@@ -62,7 +63,12 @@ for ten in sys.argv[1:] or BO:
     vien = Image.new("L", (n.width + 40, n.height + 40))
     vien.paste(n.getchannel("A"), (20, 20))
     ox, oy = x - n.width // 2, y - n.height // 2
-    im.paste((255, 226, 178), (ox - 20, oy - 20), vien.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(7)).point(lambda t: round(t * .5)))
+    if not dung:  # vòng mảnh dưới chân khi bay, dẹt theo camera 45 độ, vẽ gấp 4 rồi thu cho mịn
+        r, cy = 40, y + cao // 2 + 34
+        o4 = Image.new("L", (r * 8 + 32, r * 8 + 32))
+        ImageDraw.Draw(o4).ellipse((16, 16 + r * 4 * .29, 16 + r * 8, 16 + r * 8 - r * 4 * .29), outline=255, width=9)
+        o1 = o4.resize((o4.width // 4, o4.height // 4), Image.LANCZOS)
+        im.paste((255, 176, 72), (x - o1.width // 2, cy - o1.height // 2), o1)
     im.paste((38, 28, 62), (ox - 20, oy - 20), vien.filter(ImageFilter.MaxFilter(3)))  # nét viền đậm như đồ vật trong map
     im.paste(n, (ox, oy), n)
     im.save(O / f"bay/{ten}.png")
