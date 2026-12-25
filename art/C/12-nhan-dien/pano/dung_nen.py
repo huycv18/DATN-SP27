@@ -68,7 +68,6 @@ nen("to", 620, 260, SANG, NHAT, .95, (22, "#C9C0FF", .55), [(XA, -6, 128, 140, "
 CX = (114, 319, 484, 607, 763, 957)
 nen("canh", 1060, 232, SANG, NHAT, .95, (34, "#C9C0FF", .5), [(XA, 0, 40, 160, "#B9AEF0", .22), (TRAM, 923, 20, 214, "#B9AEF0", .22)],
     list(zip(CX, ("#FFB56B", "#F59AD0", "#8FBBF2", "#BFA2F5", "#A9D88A", "#A9D88A"))))
-nen("logo", 620, 270, "#130C30", "#3B2A8C", 1, (26, "#4A38A8", .5), [(XA, -8, 110, 164, "#33257A", .6), (TRAM, 463, 30, 244, "#33257A", .55)], sao=60, het=.8)
 nen("trang", 1200, 1700, "#33238A", "#5A46C4", 1, (70, "#6A57D2", .35), het=1)
 
 # hai người chơi nằm trên nền xám liền, phải lột nền mới thấy gradient phía sau
@@ -98,7 +97,7 @@ html, n = re.subn(r'<div class="cot a">.*(?=<div class="chan">)', duoi, html, fl
 assert n == 1
 anh = lambda t: f"background:url(nen/{t}.jpg) 0 0/100% 100%"
 html = html.replace("</style>", f"""
-body{{{anh("trang")}}} .logo{{{anh("logo")}}} .to{{{anh("to")}}} .canh{{{anh("canh")}}}
+body{{{anh("trang")}}} .to{{{anh("to")}}} .canh{{{anh("canh")}}}
 .duoi{{left:70mm;top:944mm;width:1060mm;height:679mm;display:flex;flex-direction:column;justify-content:space-between}} .duoi div{{display:flex;justify-content:space-between}}
 .duoi .h2 img{{width:523mm;height:223.7mm}} .duoi .h3{{margin-bottom:8mm}} .duoi .h3 img{{width:344mm}}
 .ten{{left:70mm;top:8mm;width:174mm;height:50mm;background:#fff;color:#1A1A1A;border:.5mm solid #1A1A1A;display:grid;grid-template:repeat(3,1fr)/46mm 1fr;font:7.6mm/1 "Times New Roman"}}
