@@ -203,6 +203,18 @@ test('hình bối cảnh có ghi cỡ thì chưa tải gì cho tới lúc vẽ, 
   hong = false;
 });
 
+test('mạng chậm: cảnh được khai ngay khi có bảng hình, không chờ hình vật thể, để không vẽ khối', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const cho = [];
+  const store = createImageStore({ load: () => new Promise((ok) => cho.push(() => ok({ width: 4, height: 4 }))), noi: async (f) => f, warn: () => {} });
+  const xong = store.load({ images: { a: { type: 'sprite', file: 'a.webp' }, 'BEN-1': { type: 'room', file: 'canh/b.webp', at: [0, 0], anchor: [0, 0], room: 'BEN-EMBER', px: [9, 9] } }, use: { 'canh:wake': ['BEN-1'], AN: ['a'] } }, { canNgay: (t) => t.startsWith('BEN-') });
+  await new Promise((r) => { setTimeout(r); });
+  assert.deepEqual([store.all('canh:wake').length, store.all('AN').length, cho.length], [1, 0, 1]);
+  cho[0]();
+  await xong;
+  assert.deepEqual([store.all('canh:wake').length, store.all('AN').length], [1, 1]);
+});
+
 test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì vẽ bản sẵn, đầy thì thả hình lâu không vẽ', async () => {
   const { createNong } = await import('../src/render/nong.mjs');
   let nay = 0;

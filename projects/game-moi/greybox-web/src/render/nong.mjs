@@ -11,7 +11,9 @@ async function tuFile(img) {
   const src = img.tai ? await img.tai() : img.src;
   const [, kieu, chu] = /^data:([^;,]+);base64,(.*)$/s.exec(src) ?? []; // bản Artifact giữ hình trong chữ
   const file = chu ? new Blob([Uint8Array.from(atob(chu), (c) => c.charCodeAt(0))], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
-  return lenCard(await createImageBitmap(file));
+  // Nhẹ máy: hình cảnh còn nửa cỡ mỗi chiều, bộ nhớ còn một phần tư. Chỉ hình bối cảnh, vì khung của nó tính theo cỡ gốc trong bảng.
+  const nho = img.tai && chatLuong() === 'nhe' && { resizeWidth: Math.ceil(img.width / 2), resizeHeight: Math.ceil(img.height / 2), resizeQuality: 'high' };
+  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)));
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.
@@ -78,6 +80,8 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     tong += o.byte;
     don(nay);
     tao(img).then((ban) => { if (o.bo) ban.close?.(); else {
+      const that = ban.width * ban.height * 4;
+      if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy nhỏ hơn cỡ gốc
       o.ban = ban;
       cuaBan.set(ban, o);
       ban.addEventListener?.('contextlost', () => bo(img, o)); // card khởi động lại thì canvas trắng, làm lại từ file

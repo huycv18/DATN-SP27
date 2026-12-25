@@ -15,6 +15,8 @@ export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) &&
 
 /** Hình bối cảnh (room) nặng nhất cả bộ, nên img chỉ là bản giải nén khi chỗ đó đang được vẽ: chưa xong thì là hình rỗng (GD-129). tho là hình gốc, rong và cao là cỡ thật.
  *  Bảng có ghi cỡ (px) thì tho chỉ là { width, height, tai }: chưa tải gì cho tới lúc vẽ. Giữ sẵn thẻ img của cả nghìn hình đã tốn gần 0,7 GB. */
+const TRUOC_CUA = 'tram:KH02'; // đang đứng ở khoang Cửa khí thì chuẩn bị luôn hình của bến, chỗ ra ngoài đầu tiên
+const BEN = 'BEN-EMBER';
 const muon = (entry) => (entry.type === 'room' ? Object.defineProperty({ ...entry, tho: entry.img, rong: entry.img.width, cao: entry.img.height }, 'img', { get() { return nong.lay(this.tho); }, enumerable: true }) : entry);
 
 export function readImage(raw) {
@@ -113,16 +115,27 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
         next.set(name, muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells }));
       }));
       const tat = Object.entries(table?.images ?? {});
+      const dung = () => {
+        images = new Map(next);
+        use = table?.use ?? {};
+        spacing = table?.trimSpacing > 0 ? table.trimSpacing : 3;
+        formula = table?.formula ?? null;
+        version++;
+      };
+      // Mở trang: cảnh có ghi cỡ thì khai trước cho phần vẽ biết ngay, chưa có hình cũng để nền tối chứ không hiện khối (GD-129).
+      const biet = images.size ? [] : tat.filter(([, raw]) => raw?.type === 'room' && raw.px);
+      if (biet.length) {
+        await nap(biet);
+        if (nay !== luot) return;
+        dung();
+      }
       // Nạp lại lúc đang chơi thì chờ đủ rồi mới đổi, để cảnh không chớp.
-      const ngay = images.size ? tat : tat.filter(([name, raw]) => raw?.type !== 'room' || canNgay(name, raw));
-      const de = tat.filter((d) => !ngay.includes(d));
+      const con = tat.filter((d) => !biet.includes(d));
+      const ngay = biet.length || !images.size ? con.filter(([name, raw]) => raw?.type !== 'room' || canNgay(name, raw)) : con;
+      const de = con.filter((d) => !ngay.includes(d));
       await nap(ngay);
       if (nay !== luot) return;
-      images = new Map(next);
-      use = table?.use ?? {};
-      spacing = table?.trimSpacing > 0 ? table.trimSpacing : 3;
-      formula = table?.formula ?? null;
-      version++;
+      dung();
       const bao = () => { if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`); };
       this.sau = de.length ? nap(de).then(() => {
         if (nay !== luot) return;
@@ -158,7 +171,10 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
     /** Nét và độ sáng vách của khối (anh/cong-thuc-than.json): { line, lineWidth (u), left, right }. */
     get formula() { return formula; },
     /** Mọi hình khai cho một khóa, để rải chi tiết. */
-    all: (key) => listOf(key),
+    all(key) {
+      if (key.startsWith(TRUOC_CUA)) for (const e of listOf('canh:wake')) if (e.room.id === BEN) e.img; // chạm vào là bắt đầu giải nén
+      return listOf(key);
+    },
     get size() { return images.size; },
     get version() { return version; },
   };
