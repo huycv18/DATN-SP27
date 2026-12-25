@@ -296,7 +296,7 @@ flowchart LR
 | C2 Hành lang trục | Xương sống của map, nối tới mọi khu. Hai đường Mảnh trôi, đàn Driftmoth, phế liệu, một hòm SLV-111. Thấy cả cửa D1 và D2 ngay từ lần vào đầu |
 | C3 Khoang ngủ đông trái | Buồng của Ingrid còn chạy, một buồng đã tắt (khe M1), nhật ký trạm (khe M4), một hòm SLV-111 luôn có thêm Blueprint Stasis Gun BPR-111 (D-GDD-09) |
 | C4 Vách sập | Chặn giữa C3 và C5. Nhìn qua khe nứt thấy ánh đèn buồng của Linh. Buồng còn chạy luôn có đèn xanh ngọc, khác đèn hổ phách của xác tàu, để người chơi nhận ra từ xa (PROPOSED) |
-| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn rồi giữ mở. Cạnh cửa có trụ cắm nguồn thấy được từ xa, để người chơi biết cửa này cần nguồn (PROPOSED) |
+| D1 Cửa khóa nguồn | Vách bắc của C2, dẫn thẳng vào C5. Mở bằng Bộ kích nguồn: tới trụ cắm nguồn, giữ phím tương tác 1,5 giây, hồ quang chạy từ trụ sang cửa rồi cửa mở và giữ mở mãi (PROPOSED). Cạnh cửa có trụ cắm nguồn thấy được từ xa, để người chơi biết cửa này cần nguồn (PROPOSED) |
 | C5 Khoang ngủ đông phải | Buồng của Linh còn chạy, một buồng đã tắt (khe M2). Một hòm cố định chứa Blueprint Plasma Rifle BPR-112 (D-GDD-09) |
 | D2 Cửa khoang máy | Cuối C2. Đóng tới mốc C1.8. Beacon B3 đứng ngay phía ngoài |
 | C6 Khoang máy | Lõi năng lượng, tổ của BS-1 Scrapmaw, 3 điểm neo, hai Cáp chập. Kho SLV-112 mở được sau trận |
