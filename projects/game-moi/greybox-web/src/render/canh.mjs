@@ -166,11 +166,15 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   }
   // Giải nén trước hình sắp vào màn, và phòng đầu của Cinder khi tới gần cửa, để lúc hiện ra không khựng.
   const xin = (entry) => entry.img; // chạm vào là kho bắt đầu giải nén
+  const tranhTat = (id) => tranhVung.get(id) === 0; // vùng đang tắt hẳn thì khoan nạp
   function amTruoc(cam, ds, P) {
     const k = cam.scale();
+    const prof = profilesOf(ctx.data, ctx.params);
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     for (const { entry, box } of ds) {
-      if (!SAU.includes(entry.room?.lop) && (box.x1 - ox) * k > -SCREEN_W / 2 - AM && (box.x0 - ox) * k < SCREEN_W / 2 + AM && (box.y1 - oy) * k > -SCREEN_H / 2 - AM && (box.y0 - oy) * k < SCREEN_H / 2 + AM) xin(entry);
+      const { lop, tam } = entry.room ?? {};
+      const [tx, ty] = tam ? doanTroi(prof[lop]?.Parallax ?? 1, tam, cam, P) : [0, 0]; // lớp sâu trượt chậm hơn camera
+      if ((box.x1 + tx - ox) * k > -SCREEN_W / 2 - AM && (box.x0 + tx - ox) * k < SCREEN_W / 2 + AM && (box.y1 + ty - oy) * k > -SCREEN_H / 2 - AM && (box.y0 + ty - oy) * k < SCREEN_H / 2 + AM && !tranhTat(entry.room?.id)) xin(entry);
     }
     const Z = ctx.data?.CinderScene?.Zones ?? [];
     if (khungSo % NHIP_XIN || !Z.length || !khoHinh?.all) return;
@@ -185,7 +189,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     };
     const phong = Z.map((v) => `room:${v.ZoneID}`);
     const cong = ctx.map?.portals?.find((p) => (p.to === 'cinder' || p.to === 'wake') && Math.hypot((p.minX + p.maxX) / 2 - cam.x, (p.minZ + p.maxZ) / 2 - cam.z) <= GAN_CUA);
-    if (cong?.to === 'cinder') xinQuanh(phong, (Z[0].Min[0] + Z[0].Max[0]) / 2, (Z[0].Min[1] + Z[0].Max[1]) / 2);
+    if (cong?.to === 'cinder') xinQuanh([...phong, 'canh:cinder'], (Z[0].Min[0] + Z[0].Max[0]) / 2, (Z[0].Min[1] + Z[0].Max[1]) / 2);
     const ve = ctx.data.CinderEntrance?.[0]?.ReturnPosition;
     if (cong?.to === 'wake' && ve) xinQuanh(['canh:wake'], ...ve);
     if (ctx.map?.scene !== 'cinder') return;
