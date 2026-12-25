@@ -1,5 +1,5 @@
 """Một tờ A4 ngang: ba màn UI đã chốt bằng nhau ở cột trái, bốn Driftlife đã chốt bên phải, nền brush nhẹ.
-python -X utf8 quai.py  ->  quai/, quai-va-ui-a4.pdf, quai-va-ui-a4-khong-vien.pdf, xem-*.png"""
+python -X utf8 quai.py  ->  quai/, quai-va-ui-a4.pdf, quai-va-ui-a4-khong-vien.pdf, quai-va-ui-a3-khong-vien.pdf, xem-*.png"""
 import importlib.util
 import sys
 
@@ -32,7 +32,7 @@ def nen(w, h):
 
 
 hinh = [(t, d.gon(Image.open(V2 / f"{t}-thuong.png").convert("RGBA")), k) for t, k in BO]
-d.LE, d.VIEN, d.KHE, d.DPI = 6, 2, 5, 300
+d.LE, d.VIEN, d.KHE, d.DPI = 6, 2, 5, 424  # 424 dpi ở A4 là 300 dpi khi in lên A3
 A4 = 297, 210  # mm, ngang
 p = lambda mm: round(mm * d.DPI / 25.4)
 trang = nen(*A4).resize((p(A4[0]), p(A4[1])), Image.BICUBIC)
@@ -49,4 +49,6 @@ d.W, d.H = A4[0] - trai, A4[1]  # phần bên phải cho bốn con quái
 for vien, ten in ((True, "quai-va-ui-a4"), (False, "quai-va-ui-a4-khong-vien")):
     trang.paste(d.to("quai", hinh, 2, NEN, vien), (p(trai), 0))
     trang.save(d.O / f"{ten}.pdf", resolution=d.DPI, quality=95)
+    if not vien:
+        trang.save(d.O / "quai-va-ui-a3-khong-vien.pdf", resolution=300, quality=95)
     trang.resize((2339, 1654)).save(d.O / f"xem-{ten}.png")

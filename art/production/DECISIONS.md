@@ -219,3 +219,4 @@
 | 2026-12-25 | Tờ bốn Driftlife chốt khổ: **một trang A4 ngang, nền texture brush tím nhạt** (`C/12-nhan-dien/sticker/quai-nho-a4.pdf`). Bỏ bản A3 và dải 800 x 200 | Người dùng |
 | 2026-12-25 | Tờ A4 quái ghép chung ba màn UI đã chốt (menu, thoại, cài đặt) cho đỡ giấy, có hai bản: quái có viền `C/12-nhan-dien/sticker/quai-va-ui-a4.pdf` và không viền `quai-va-ui-a4-khong-vien.pdf`. Thay bản chỉ có quái | Người dùng |
 | 2026-12-25 | Tờ A4 UI và quái: ba khung UI **to bằng nhau** (112 x 63 mm), xếp cột bên trái, bốn quái bên phải | Người dùng |
+| 2026-12-25 | **Bảng cầm tay: ok bản 5** ("ok có nhét dc vào 1 file a3 k"): bán thân Việt và Niamh, nền trời sao, viền trắng, tay cầm trắng. Bản một tờ A3: `C/12-nhan-dien/bang-cam-tay/bang-cam-tay-1-to-a3.pdf`. Tờ UI và quái không viền thêm khổ A3 | Người dùng, bảng cầm tay chuyển qua phiên Concept art mới nhất |

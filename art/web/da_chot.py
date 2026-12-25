@@ -10,6 +10,7 @@ P, R, M = "../12-nhan-dien/poster/dien-anh/", "boi-canh-roi/", "boi-canh-moi/"
 NHOM = [
     ("poster", "Poster", [("cao", "Poster chính", "Bãi xác tàu, tông xanh tím, brush phấn. Khẩu hiệu: Nhặt từng mảnh, dựng lại đường về.", P + "14b-bai-xac-tau-brush-phan.png")]),
     ("logo", "Logo", [("rong", "Logo The Novent", "Bản gốc của Huy, vàng cam, không đổi màu, không bẻ, không tách.", U + "logo/lead/the-novent-logo.png")]),
+    ("bang-cam-tay", "Bảng cầm tay", [("rong", "Việt, Niamh và logo", "Bán thân, nền trời sao tím, viền trắng, tay cầm liền. Cả ba xếp trên một tờ A3.", "../12-nhan-dien/bang-cam-tay/xem-1-to.png")]),
     ("tieu-canh", "Nhân vật có tiểu cảnh", [
         ("", "Niamh", "Cổng vòm đá, cây hồng.", R + "1-cong-vom-hanh-tinh-theo-keo-v2.png"),
         ("", "Việt", "Kho thùng hàng.", R + "4-kho-can-cau-theo-keo-v2.png"),
