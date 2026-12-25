@@ -4,8 +4,8 @@ from scipy import ndimage as nd
 from PIL import Image, ImageDraw
 TAM = np.array(V.man(230, 34)); MA = "LM-KEEL"; goc_vung = V.vung
 V.vung = lambda k: (None, None, TAM, [], 12) if k == MA else goc_vung(k)
-MON = {"VG1": [("vg1-nen-man", 31), ("vg1-nen-phang", 29)], "VG2": [("vg2-nen-cao-bac", 29.5), ("vg2-nen-cao-2", 29.5)], "VG3": [("vg3-nen-vo", 34), ("vg1-nen-phang", 34)], "VG4": [("vg4-nen-tuong", 28)], "VG5": [("vg5-mep-rach", 35), ("vg6-suon-da", 40)], "VG6": [("vg6-suon-da", 33)], "VG8": [("vg8-nen-bang", 38), ("vg6-suon-da", 40)]}
-XA = {"VG1": "xa-cradle", "VG2": "xa-cradle", "VG3": "xac", "VG4": "xac", "VG5": "xac", "VG6": "vg6-suon-da", "VG8": "vg6-suon-da"}
+MON = {"VG1": [("vg1-nen-man", 31), ("vg1-nen-phang", 29)], "VG2": [("vg2-nen-cao-bac", 29.5), ("vg2-nen-cao-2", 29.5)], "VG3": [("vg3-nen-vo", 34), ("vg1-nen-phang", 34)], "VG4": [("vg4-nen-tuong", 28)], "VG5": [("vg5-mep-rach", 35), ("vg6-suon-da", 40)], "VG6": [("vg6-suon-da", 33)], "VG7": [("vg7-nen-da", 32)], "VG8": [("vg8-nen-bang", 38), ("vg6-suon-da", 40)]}
+XA = {"VG1": "xa-cradle", "VG2": "xa-cradle", "VG3": "xac", "VG4": "xac", "VG5": "xac", "VG6": "vg6-suon-da", "VG7": "vg6-suon-da", "VG8": "vg6-suon-da"}
 def xep():
     d = json.loads(V.MAP.read_text("utf8")); o = np.array(d["Outline"], float); lo, hi = o.min(0) - 4, o.max(0) + 4; im = Image.new("L", tuple(int(v) for v in np.ceil(hi - lo))); ImageDraw.Draw(im).polygon([tuple(p - lo) for p in o], fill=255); a = np.asarray(im) > 0; zs, xs = np.nonzero(a[::3, ::3]); P = np.stack([xs * 3 + lo[0], zs * 3 + lo[1]], 1); Q = np.array([V.man(x, z) for x, z in P]); xa = {}
     for k in MON:      # khoảng cách từ mỗi chỗ đứng tới ranh từng vùng (u màn)
