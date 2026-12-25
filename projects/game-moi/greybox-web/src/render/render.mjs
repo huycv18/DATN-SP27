@@ -1144,6 +1144,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       painter.formula = images?.formula ?? null;
       const night = nightLevel(ctx);
+      const noiSang = view.tatDen || !(phongNay || canhNay) ? null : anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
       const layers = {};
       for (const [name, layer] of Object.entries(c.decor)) {
         layers[name] = visibleLayer(name) ? visiblePieces(name, layer, cam, time, night) : [];
@@ -1169,12 +1170,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
       if (coMau) khongGian.suong('L4');
+      if (canhNay && !phongNay) anhSang.xa(cam, noiSang, 'L4');
       for (const name of ['L3', 'L2']) {
         drawPieces(cam, layers[name] ?? [], rai);
         canhSau(name);
         if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
+        if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
           if (phongNay) for (const m of canh.quanhCinder(images, P)) if (visible(m.box)) painter.sprite(cam, m.entry.img, m.box);
@@ -1195,7 +1198,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
-      const noiSang = view.tatDen || !(phongNay || canhNay) ? null : anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
       if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
       if (noiSang) {

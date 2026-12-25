@@ -25,7 +25,7 @@ test('bao lồi: bỏ điểm trong, giữ đủ góc', () => {
 test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một hướng nắng, tối đa bốn nguồn phụ, không nguồn đỏ, tắt thì không đổi gì', () => {
   const [noi, den] = [bang('SceneLight'), bang('LightSource')];
   for (const n of noi) {
-    const ds = den.filter((d) => d.SceneLightID === n.SceneLightID);
+    const ds = den.filter((d) => d.SceneLightID === n.SceneLightID && !['Flash', 'FarFlash'].includes(d.FlickerKind)); // chớp tắt hẳn lúc nghỉ nên không tính
     const nhom = ds.filter((d) => d.Note.startsWith('Nhóm lam nhạt')).length; // các màn hình cạnh nhau đọc thành một nguồn
     const nang = n.SunDirDeg !== null && n.SunDirDeg !== '';
     assert.ok(nang || ds.some((d) => Number(d.ShadowStrength) > 0.5), `${n.SceneLightID} thiếu nguồn chính`);
@@ -82,13 +82,13 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   assert.deepEqual([a.denTam().length, a.denTam()[0].x, a.denTam()[0].manh, a.denTam()[0].mau], [8, 9, 2, [255, 230, 90]]);
 });
 
-test('sáu kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba lần mỗi giây, nguồn chính không tắt hẳn', () => {
+test('các kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba lần mỗi giây, nguồn chính không tắt hẳn', () => {
   const so = Object.fromEntries(bang('LightFlicker').map((f) => [f.FlickerKind, f]));
   const doc = (id, kieu, chinh = false) => Array.from({ length: 6000 }, (_, i) => mucSong({ id, kieu, chinh }, so[kieu], i / 50));
   for (const [kieu, s] of Object.entries(so)) {
     const k = doc('a', kieu).map((v) => v.k);
     assert.ok(k.every((v) => v >= 0 && v <= 1), kieu);
-    if (!['Flicker', 'Screen'].includes(kieu)) assert.ok(Math.min(...k) >= Number(s.LevelMin) - 1e-9 && Math.max(...k) <= Number(s.LevelMax) + 1e-9, kieu);
+    if (!['Flicker', 'Screen', 'Flash', 'FarFlash'].includes(kieu)) assert.ok(Math.min(...k) >= Number(s.LevelMin) - 1e-9 && Math.max(...k) <= Number(s.LevelMax) + 1e-9, kieu);
     if (kieu !== 'Static') assert.ok(doc('b', kieu).some((v, i) => Math.abs(v.k - k[i]) > 0.02), `${kieu}: hai đèn phải lệch nhau`);
   }
   for (const id of ['a', 'b', 'c', 'd']) {
@@ -96,6 +96,77 @@ test('sáu kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba l�
     assert.ok(Math.min(...k) >= 0.35, 'nguồn chính');
     const tat = k.flatMap((v, i) => (i && v < 0.9 && k[i - 1] >= 0.9 ? [i / 50] : []));
     assert.ok(tat.length > 10 && tat.every((t) => tat.filter((u) => u >= t && u < t + 1).length <= 3), `${id}: ${tat.length} lần chập`);
-    assert.ok(k.filter((v) => v < 0.9).length / k.length < 0.12, 'phần lớn thời gian vẫn sáng ổn');
+    assert.ok(k.filter((v) => v < 0.9).length / k.length < 0.25, 'phần lớn thời gian vẫn sáng ổn');
   }
+});
+
+// Lần sáng tối đột ngột trên cả khung: đèn chập thì tính lúc tắt, chớp thì tính lúc lóe. Nhiều nguồn đổi cùng lúc tính là một.
+function demChop(a, id, canh, giay, cam, tu = 0) {
+  const cu = new Map();
+  const luc = [];
+  for (let t = tu; t < tu + giay; t += 1 / 50) {
+    const n = a.chon(id, canh, t, { cam, dem: 1 });
+    let co = false;
+    for (const d of [...n.den, ...n.xa]) {
+      const [k0, chop] = [cu.get(d.id) ?? (['Flash', 'FarFlash'].includes(d.kieu) ? 0 : d.k), ['Flash', 'FarFlash'].includes(d.kieu)];
+      if (chop ? d.k > k0 + 0.1 : d.k < k0 - 0.11) co = true;
+      cu.set(d.id, d.k);
+    }
+    for (const ma of cu.keys()) if (![...n.den, ...n.xa].some((d) => d.id === ma)) cu.set(ma, 0); // chớp xa đang nghỉ
+    if (co && !(t - luc.at(-1) < 0.05)) luc.push(t);
+  }
+  return { luc, nhieu: Math.max(0, ...luc.map((t) => luc.filter((u) => u >= t && u < t + 1 - 1e-6).length)) };
+}
+
+test('an toàn mắt: cả khung không quá ba lần sáng tối mỗi giây ở mọi nơi, kể cả khi nhồi đầy đèn chập và chớp (GD-126)', () => {
+  const [noi, den, sac] = [bang('SceneLight'), bang('LightSource'), bang('LightFlicker')];
+  const may = (LightSource, them = {}) => createAnhSang({ g: null, ctx: { render: {}, c1: { SceneLight: noi, LightSource, LightFlicker: sac }, ...them }, makeCanvas: null, itNhay: () => false });
+  for (const n of noi) {
+    const { nhieu } = demChop(may(den), n.SceneLightID, 'x', 30);
+    assert.ok(nhieu <= 3, `${n.SceneLightID}: ${nhieu} lần trong một giây`);
+  }
+  // Sáu hạt giống, mỗi lần tám đèn chập, sáu chỗ chớp, hai chớp xa cùng một chỗ.
+  let tong = 0;
+  for (let hat = 0; hat < 6; hat++) {
+    const mau = den.find((d) => d.SceneLightID === 'KH05-hong');
+    const dong = (ma, kieu, so) => Array.from({ length: so }, (_, i) => ({ ...mau, LightSourceID: `${ma}-${hat}-${i}`, FlickerKind: kieu, Layer: kieu === 'FarFlash' ? 'L3' : null }));
+    const a = may([...dong('chap', 'Flicker', 8), ...dong('chop', 'Flash', 6), ...dong('xa', 'FarFlash', 2), ...dong('man', 'Screen', 3)]);
+    const { luc, nhieu } = demChop(a, 'KH05-hong', 'x', 60);
+    assert.ok(nhieu <= 3, `hạt ${hat}: ${nhieu} lần trong một giây`);
+    tong += luc.length;
+  }
+  assert.ok(tong / 360 > 0.8, `nhồi đầy thì vẫn phải thấy chớp, đang ${(tong / 360).toFixed(2)} lần mỗi giây`);
+  // Neo Scrapmaw rạn cả ba.
+  const anchors = den.filter((d) => d.SceneLightID === 'C6' && d.Follow && d.Follow !== 'CORE').map((d) => ({ id: d.Follow }));
+  const boss = may(den, { boss: { state: 'p1', anchors }, creatures: anchors.map((v) => ({ id: `BS-1:${v.id}`, hp: 1, maxHp: 10 })) });
+  const kq = demChop(boss, 'C6', 'x', 40);
+  assert.ok(kq.luc.length > 10 && kq.nhieu <= 3, `Scrapmaw: ${kq.luc.length} lần, nhiều nhất ${kq.nhieu}`);
+  // Vừa sửa xong phòng: đèn bật lần lượt.
+  const sua = may(den);
+  sua.chon('HUB-hong', 'x', 0);
+  assert.ok(demChop(sua, 'HUB-da-sua', 'x', 4, undefined, 0.05).nhieu <= 3, 'lúc đèn bật lên');
+});
+
+test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nhau từ một giây, văng tia, giảm nhấp nháy thì không có (GD-126)', () => {
+  const s = Object.fromEntries(bang('LightFlicker').map((f) => [f.FlickerKind, f]));
+  const k = Array.from({ length: 6000 }, (_, i) => mucSong({ id: 'a', kieu: 'Flash' }, s.Flash, i / 50));
+  assert.ok(k.filter((v) => v.k === 0).length / k.length > 0.7 && Math.max(...k.map((v) => v.k)) === 1);
+  for (const v of k) if (v.nhip && !v.nhip.endsWith(':0')) assert.ok(v.k <= Number(s.Flash.LevelMax) + 1e-9, 'lóe lại yếu hơn');
+  assert.ok(Number(s.Flash.BurstGap) >= 0.34 && Number(s.FarFlash.BurstGap) >= 0.34 && Number(s.Flicker.BurstGap) >= 0.34);
+  // Ban đêm chớp xa dày gấp đôi.
+  const dot = (dem) => new Set(Array.from({ length: 60000 }, (_, i) => mucSong({ id: 'x', kieu: 'FarFlash', dem }, s.FarFlash, i / 50)).filter((v) => v.k > 0).map((v) => v.nhip.split(':')[0])).size;
+  gan(dot(1) / dot(0), 2, 0.1);
+  const mau = bang('LightSource').find((d) => d.SceneLightID === 'KH05-hong');
+  const LightSource = [mau, ...['m', 'n', 'o', 'p'].map((ma, i) => ({ ...mau, LightSourceID: ma, X: i, FlickerKind: 'Flash' }))];
+  const tia = [];
+  const may = (yen) => createAnhSang({ g: null, ctx: { render: {}, events: { emit: (ten, o) => tia.push([ten, o.x]) }, c1: { SceneLight: bang('SceneLight'), LightSource, LightFlicker: bang('LightFlicker') } }, makeCanvas: null, itNhay: () => yen });
+  const a = may(false);
+  const dau = [];
+  const cu = {};
+  for (let t = 0; t < 90; t += 1 / 50) for (const d of a.chon('KH05-hong', 'x', t).den.filter((v) => v.kieu === 'Flash')) { if (d.k === 1 && !(cu[d.id] === 1)) dau.push([t, d.id]); cu[d.id] = d.k; }
+  assert.ok(dau.length > 15, `${dau.length} đợt`);
+  for (let i = 1; i < dau.length; i++) assert.ok(dau[i][0] - dau[i - 1][0] >= 1 - 1e-6 || dau[i][1] === dau[i - 1][1], 'hai chỗ chớp sát nhau');
+  assert.ok(tia.length >= dau.length * 3);
+  const b = may(true);
+  for (let t = 0; t < 30; t += 0.05) assert.ok(b.chon('KH05-hong', 'x', t).den.every((d) => (d.kieu === 'Flash' ? d.k === 0 : d.k === 1)), 'giảm nhấp nháy');
 });

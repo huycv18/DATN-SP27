@@ -1,6 +1,6 @@
 // Khối sáng, khối tối, nguồn sáng và bóng đổ (GD-120, bản thử ba nơi). Bản đồ sáng vẽ ở cỡ nhỏ rồi nhân lên cảnh.
 // Hai lượt: bong() ngay sau khi vẽ sàn nên bóng chỉ nằm trên sàn, phu() sau khi vẽ xong cảnh và trước lớp Ánh sáng của tranh.
-// Số ở SceneLight.csv, LightSource.csv và LightFlicker.csv (sáu kiểu đèn), nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
+// Số ở SceneLight.csv, LightSource.csv và LightFlicker.csv (tám kiểu đèn), nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { hexToRgb } from './mau.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
@@ -37,8 +37,12 @@ const NGON = [[-2.62, 7.6, 0.3], [-2.02, 5.6, 0.2], [-1.5, 6.4, 0.25], [-0.98, 4
 const rieng = (ma) => { let h = 2166136261; for (const c of String(ma)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h = Math.imul(h ^ (h >>> 13), 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
 const muot = (ma, t) => { const n = Math.floor(t); const k = t - n; const s = k * k * (3 - 2 * k); return rieng(`${ma}:${n}`) * (1 - s) + rieng(`${ma}:${n + 1}`) * s; };
 const lerp = (a, b, k) => a + (b - a) * k;
+const CHOP = new Set(['Flash', 'FarFlash']); // chớp: lúc nghỉ thì tắt hẳn
+const RONG = 2.6; // u, nguồn chiếu rộng hơn chừng này thì sáng cả một mảng màn hình
+const TOI_DA = 3; // lần sáng tối đột ngột mỗi giây trên cả khung, ngưỡng an toàn cho người nhạy sáng (GD-126)
 
-/** Đèn đang sáng mấy phần, 0 tới 1. d: { id, kieu, chinh }, chinh là nguồn chính của nơi đó. s: dòng LightFlicker của kiểu đó. chap: mã đợt chập đang diễn ra. */
+/** Đèn đang sáng mấy phần, 0 tới 1. d: { id, kieu, chinh }, chinh là nguồn chính của nơi đó. s: dòng LightFlicker của kiểu đó. chap: mã đợt chập đang diễn ra.
+ *  nhip: mã của lần sáng tối đột ngột đang diễn ra ('đợt:lần'), để createAnhSang giữ giới hạn an toàn mắt. nghi: mức khi lần đó không được phép. */
 export function mucSong(d, s, time) {
   const [ap, an] = [Number(s?.LevelMin ?? 1), Number(s?.LevelMax ?? 1)];
   const P = lerp(Number(s?.PeriodMin ?? 0), Number(s?.PeriodMax ?? 0), rieng(d.id));
@@ -47,10 +51,28 @@ export function mucSong(d, s, time) {
   if (d.kieu === 'Dying') return { k: lerp(ap, an, muot(d.id, time / P + lech)) };
   if (d.kieu === 'Pulse') {
     const [on, tat] = [Number(s.OnSeconds), Number(s.FadeSeconds)];
-    const u = (time + lech * (on + tat)) % (on + tat);
-    return { k: u < on ? lerp(ap, 1, Math.min(1, u / 0.15)) : lerp(ap, 1, (1 - (u - on) / tat) ** 2) };
+    const n = Math.floor((time + lech * (on + tat)) / (on + tat));
+    const u = time + lech * (on + tat) - n * (on + tat);
+    return { nhip: `${n}:0`, nghi: ap, k: u < on ? lerp(ap, 1, Math.min(1, u / 0.15)) : lerp(ap, 1, (1 - (u - on) / tat) ** 2) };
   }
-  if (d.kieu === 'Screen') return { k: lerp(ap, an, [1, 0, 0.5, 1][Math.floor(rieng(`${d.id}:${Math.floor(time / P + lech)}`) * 4)]) * (1 - 0.05 * rieng(`${d.id}~${Math.floor(time * 10)}`)) };
+  if (d.kieu === 'Screen') {
+    const n = Math.floor(time / P + lech);
+    const muc = [1, 0, 0.5, 1][Math.floor(rieng(`${d.id}:${n}`) * 4)];
+    // Màn nhỏ rung nhanh, màn chiếu sáng cả vùng rộng thì rung chậm và êm cho an toàn mắt.
+    const rung = 1 - Number(s.Jitter ?? 0) * (d.tam > RONG ? muot(`${d.id}~`, time * 2) : rieng(`${d.id}~${Math.floor(time * 10)}`));
+    return { k: lerp(ap, an, muc) * rung, nghi: an * rung, nhip: muc < 1 ? `${n}:0` : null };
+  }
+  if (CHOP.has(d.kieu)) { // tắt hẳn lúc nghỉ, mỗi đợt lóe một lần rồi lóe lại yếu hơn
+    const nua = d.kieu === 'FarFlash' ? P / 2 : P; // chớp xa: bảng ghi số ban ngày, đợt lẻ chỉ có ban đêm
+    const n = Math.floor((time + lech * nua) / nua);
+    const ma = `${d.id}:${n}`;
+    const u = time + lech * nua - n * nua - rieng(ma) * nua * 0.35;
+    if (u < 0 || (d.kieu === 'FarFlash' && n % 2 && rieng(`${ma}dem`) >= (d.dem ?? 0))) return { k: 0 };
+    const i = Math.min(Math.floor(lerp(Number(s.BurstMin), Number(s.BurstMax) + 0.999, rieng(`${ma}b`))) - 1, Math.floor(u / Number(s.BurstGap)));
+    const v = u - i * Number(s.BurstGap);
+    const k = (i ? lerp(ap, an, rieng(`${ma}m${i}`)) : 1) * Math.max(0, Math.min(1, 1 - (v - Number(s.OnSeconds)) / Number(s.FadeSeconds))) ** 2;
+    return k > 0 ? { k, nghi: 0, nhip: `${n}:${i}`, chap: i ? null : n } : { k: 0 };
+  }
   if (d.kieu === 'Flicker') {
     const t = time + lech * P;
     const n = Math.floor(t / P);
@@ -60,7 +82,7 @@ export function mucSong(d, s, time) {
     const i = Math.floor(u / Number(s.BurstGap));
     if (u >= 0 && i < dot && u - i * Number(s.BurstGap) < 0.06 + 0.08 * rieng(`${ma}d${i}`)) {
       const thap = rieng(`${ma}t${i}`) < 0.35 ? 0 : lerp(ap, an, rieng(`${ma}m${i}`));
-      return { k: d.chinh ? Math.max(0.35, thap) : thap, chap: i === 0 ? n : null }; // nguồn chính không bao giờ tắt hẳn
+      return { k: d.chinh ? Math.max(0.35, thap) : thap, nghi: 1, nhip: `${n}:${i}`, chap: i === 0 ? n : null }; // nguồn chính không bao giờ tắt hẳn
     }
   }
   return { k: 1 };
@@ -88,6 +110,25 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   const moKho = () => { kho ??= { m: tam(), d: tam(), s: tam(), v: null }; };
   let tt = { canh: null, luc: 0, w: new Map(), sua: null }; // nơi nào đang chiếu bao nhiêu phần, lần sửa phòng vừa xong
   const chapCu = new Map(); // đèn -> đợt chập đã báo tia lửa
+  const moc = []; // giờ của các lần sáng tối trong một giây vừa qua
+  const phep = new Map(); // đèn -> { nhip, dot, cho }: lần đang diễn ra có được phép không
+  let chopCu = null; // đợt chớp gần nhất { id, luc }
+  // Gộp mọi nguồn trong khung: quá ba lần mỗi giây thì lần đó bị bỏ. Hai nguồn đổi cùng lúc tính là một.
+  function duoc(d, s, nhip, time) {
+    const cu = phep.get(d.id);
+    if (cu?.nhip === nhip) return cu.cho;
+    if (moc.at(-1) > time) { moc.length = 0; chopCu = null; } // đồng hồ chạy lại từ đầu
+    while (moc.length && moc[0] <= time - 1) moc.shift();
+    const [dot, lan] = nhip.split(':');
+    const chop = CHOP.has(d.kieu);
+    let dotCho = cu?.dot === dot ? cu.dotCho : true;
+    if (chop && lan === '0') dotCho = !(chopCu && chopCu.id !== d.id && time - chopCu.luc < Number(s.MinSpacing));
+    let cho = dotCho;
+    if (cho && !(time - moc.at(-1) < 0.05)) { if (moc.length < TOI_DA) moc.push(time); else cho = false; }
+    if (cho && chop) chopCu = { id: d.id, luc: time };
+    phep.set(d.id, { nhip, dot, dotCho, cho });
+    return cho;
+  }
   let hinh = []; // ảnh của người, sinh vật, vật nhặt vừa vẽ trong khung này
   const so = (v) => Number(v);
   const bang = (ten) => ctx.c1?.[ten] ?? [];
@@ -133,16 +174,24 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const chinh = ds.reduce((a, b) => (b.w > a.w ? b : a));
     const sac = bang('LightFlicker');
     const gan = (d) => (cam ? Math.hypot(d.x - cam.x, d.z - cam.z) : 0);
-    const lap = new Set(ds.flatMap((s) => s.den).filter((d) => d.kieu === 'Flicker').sort((a, b) => gan(a) - gan(b)).slice(0, 2).map((d) => d.id)); // nhiều đèn chập cùng lúc thì rối mắt
+    // Kiểu nào có MaxOnScreen thì chỉ chừng đó nguồn gần giữa khung được chạy: nhiều đèn chập cùng lúc thì rối mắt.
+    const moi = ds.flatMap((s) => s.den);
+    const trong = moi.filter((d) => gan(d) < 11 + d.tam).sort((a, b) => gan(a) - gan(b));
+    const chay = new Set(sac.flatMap((r) => trong.filter((d) => d.kieu === r.FlickerKind).slice(0, Number(r.MaxOnScreen) || Infinity)).map((d) => d.id));
+    // Chớp xin phép trước để không bị đèn chập giành hết lượt.
+    const song_ = new Map([...moi].sort((a, b) => CHOP.has(b.kieu) - CHOP.has(a.kieu)).map((d) => {
+      const r = sac.find((v) => v.FlickerKind === d.kieu);
+      if (itNhay() || !chay.has(d.id)) return [d.id, { k: CHOP.has(d.kieu) ? 0 : d.kieu === 'Dying' ? (so(r.LevelMin) + so(r.LevelMax)) / 2 : 1 }];
+      const m = mucSong({ ...d, dem }, r, time);
+      return [d.id, m.nhip && !duoc(d, r, m.nhip, time) ? { k: m.nghi } : m];
+    }));
     const prof = cam ? profilesOf(ctx.data, ctx.params) : {};
     const den = ds.flatMap((s) => s.den.map((d, i) => {
-      const so_ = sac.find((r) => r.FlickerKind === d.kieu);
-      const yen = itNhay() || (d.kieu === 'Flicker' && !lap.has(d.id));
-      const { k: song, chap = null } = yen ? { k: d.kieu === 'Dying' ? (so(so_.LevelMin) + so(so_.LevelMax)) / 2 : 1 } : mucSong(d, so_, time);
-      if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5) ctx.events?.emit('light:spark', { x: d.x, z: d.z, h: d.h }); }
+      const { k: song, chap = null } = song_.get(d.id);
+      if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5 && d.kieu !== 'FarFlash') for (let n = d.kieu === 'Flash' ? 3 : 1; n; n--) ctx.events?.emit('light:spark', { x: d.x, z: d.z, h: d.h }); } // dây đứt văng nhiều tia hơn bóng đèn chập
       // Vừa sửa xong: đèn bật lần lượt trong 1,5 giây, mỗi cái nháy một lần rồi đứng.
       const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
-      const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 ? 0.2 : 1);
+      const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 && duoc({ id: `${d.id}:bat` }, null, `${tt.sua.luc}:0`, time) ? 0.2 : 1);
       const troi = d.lop && s.neo && cam ? 1 - (prof[d.lop]?.Parallax ?? 1) : 0; // đèn gắn vào hình lớp sâu thì trôi cùng lớp đó
       const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
       return { ...d, noi: s.id, x: d.x + (troi ? troi * (cam.x - s.neo.x) : 0), z: d.z + (troi ? troi * (cam.z - s.neo.z) : 0), mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
@@ -151,7 +200,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     return {
       id: chinh.id, muc: Math.min(1, tong), ds: ds.map((s) => ({ ...s, toi: toi(s) })), phan: (id) => ds.find((s) => s.id === id)?.phan ?? 0,
       ngoai: tb('ngoai'), mau: [0, 1, 2].map((i) => ds.reduce((s, v) => s + v.phan * v.mau[i], 0)), toi: ds.reduce((s, v) => s + v.phan * toi(v), 0),
-      nang: ds.find((s) => s.nang)?.nang ?? null, bongNang: tb('bongNang'), bongNguoi: tb('bongNguoi'), moiCao: tb('moiCao'), den,
+      nang: ds.find((s) => s.nang)?.nang ?? null, bongNang: tb('bongNang'), bongNguoi: tb('bongNguoi'), moiCao: tb('moiCao'), den: den.filter((d) => d.kieu !== 'FarFlash'), xa: den.filter((d) => d.kieu === 'FarFlash' && d.k > 0),
     };
   }
   // Đèn của phòng Scrapmaw theo trạng thái của nó: lõi bừng lên lúc báo phóng, neo rạn thì yếu và chập, vỡ thì tắt.
@@ -162,7 +211,12 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const neo = ctx.boss.anchors.find((a) => a.id === d.theo);
     if (!neo || neo.broken || !['idle', 'p1'].includes(ctx.boss.state)) return 0;
     const con = (ctx.creatures ?? []).find((c) => c.id === `BS-1:${d.theo}`);
-    return con && con.hp < con.maxHp * 0.67 ? 0.55 * (itNhay() || Math.sin(tt.luc * 23) * Math.sin(tt.luc * 7.1) > -0.5 ? 1 : 0.5) : 1;
+    return con && con.hp < con.maxHp * 0.67 ? 0.55 * (nhayNeo(d) ? 0.5 : 1) : 1;
+  }
+  // Neo rạn thì đèn chập từng nhịp 0,12 giây, cũng xin phép như mọi nguồn khác.
+  function nhayNeo(d) {
+    const n = Math.floor(tt.luc / 0.4);
+    return !itNhay() && rieng(`${d.id}:neo${n}`) < 0.5 && tt.luc - n * 0.4 < 0.12 && duoc({ id: `${d.id}:neo` }, null, `${n}:0`, tt.luc);
   }
   /** Nguồn sáng tạm thời của hiệu ứng (GD-121): ctx.render.denTam = [{ x, z, h, tam, mau: '#RRGGBB', manh }], bên hiệu ứng đặt lại cả mảng mỗi khung. Không đổ bóng, mạnh nhất trước, tối đa 8. */
   const denTam = () => (ctx.render.denTam ?? []).filter((d) => d.tam > 0 && d.manh > 0).sort((a, b) => b.manh - a.manh).slice(0, 8)
@@ -278,6 +332,22 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       if (than) vien(cam, n, nguoi, than.v);
     },
     denTam,
+    /** Chớp xa: quầng sau các lớp gần hơn, gọi ngay sau khi vẽ lớp sâu lop. Hình vẽ sau đó thành bóng đen trên quầng. */
+    xa(cam, n, lop) {
+      for (const d of n?.xa ?? []) {
+        if ((d.lop || 'L4') !== lop) continue;
+        const [p, r] = [cam.toScreen(d.x, d.z), d.tam * 108 * cam.scale()];
+        const nen = g.createRadialGradient(0, 0, 0, 0, 0, r);
+        for (const [o, a] of [[0, 1], [0.35, 0.6], [1, 0]]) nen.addColorStop(o, `rgba(${d.mau.join(',')},${(Math.min(1, d.manh * d.k) * a).toFixed(3)})`);
+        g.save();
+        g.translate(p.x, p.y);
+        g.scale(1, cam.proj().squash);
+        g.globalCompositeOperation = 'screen';
+        g.fillStyle = nen;
+        g.fillRect(-r, -r, r * 2, r * 2);
+        g.restore();
+      }
+    },
     /** Bóng trên sàn. vat: [{ foot: [[x, z]...], x, z, h, nguoi }]. */
     bong(cam, n, vat, time) {
       if (!n) return;
