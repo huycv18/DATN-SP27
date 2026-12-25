@@ -95,3 +95,9 @@ Lead chốt "Lấy cả ba dáng A". Chạy theo thứ tự: `cat_bay.py` (cắt
 | Kim | Hình kim rời trên tờ e2, dùng luôn cho kim cắm ở nòng |
 | Số cho Dev | `projects/game-moi/ban-giao/art/vu-khi-bac-1.md` |
 | Blueprint | Lớp Hình vẽ của BPR-111, BPR-112 rút nét từ dáng mới |
+
+Icon làm lại 2026-12-25: bốn món dài xoay chéo, Rifle và Stasis bỏ báng, chạy `vu_khi_b1.py --icon`. Việc còn lại:
+
+- Bậc 2 của bảy món, làm sau 29/12 khi Art Lead nhắn, theo cùng đường `cat_bay.py`, `vu_khi_b1.py`, `dua_vk_vao_game.py`.
+- Dáng tay cầm hoãn tới khi Lead chốt bộ nhân vật. Hai điểm cầm đã ghi ở `vu-khi-bac-1.md`.
+- Chưa xem bảy món trong Kho và Xưởng, chưa bắn thử từng món. Tia bắn và đĩa cưa quay là việc của Tech Lead.

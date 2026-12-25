@@ -1,5 +1,5 @@
 """ART-69: file vẽ nhiều lớp và hình Demo của bảy món bậc 1 dáng mới. Tranh lấy ở art/C/20-vu-khi/bay-mon (cat_bay.py), đường viền bộ phận lấy từ chính khối đã đưa GPT vẽ đè.
-python -B -X utf8 vu_khi_b1.py [TOL-603 ...]     -> TOL-*.psd, .pcraft, xuat/TOL-*.webp, _icon.webp, TOL-606_dia.webp, TOL-602_kim.webp, vu-khi-b1-soi.png, vu-khi-b1.json"""
+python -B -X utf8 vu_khi_b1.py [TOL-603 ...] [--icon: chỉ icon]     -> TOL-*.psd, .pcraft, xuat/TOL-*.webp, _icon.webp, TOL-606_dia.webp, TOL-602_kim.webp, vu-khi-b1-soi.png, vu-khi-b1.json"""
 import gc
 import json
 import sys
@@ -122,20 +122,37 @@ def cam(im, ma):
 
 
 def xuat(im, m, ma):
-    """Hình cầm và icon 128 px."""
+    """Hình cầm và số bàn giao."""
     o, b = cam(im, ma)
     c, (tx, ty) = o.size, MOC[ma]["nam_sau"]
-    i = Image.new("RGBA", (128, 128))
-    h = ImageOps.contain(im.crop(b), (116, 116), Image.LANCZOS)
-    i.paste(h, ((128 - h.width) // 2, (128 - h.height) // 2))
-    for ten, x in ((ma, o), (f"{ma}_icon", i)):
-        x.save(T / "xuat" / f"{ten}.webp", quality=90, alpha_quality=100, method=6)
+    o.save(T / "xuat" / f"{ma}.webp", quality=90, alpha_quality=100, method=6)
     pt = lambda p: p and [round((p[j] - b[j]) / (b[j + 2] - b[j]) * 100) for j in (0, 1)]
     r = MOC[ma]
     SO[ma] = dict(ten=MON[ma][0], co=list(o.size), pxPerU=PX, anchorUp=c[1] // 2, dai_u=round((b[2] - b[0]) / r["px_u"], 2), cao_u=round((b[3] - b[1]) / r["px_u"], 2), nam_sau_phan_tram=pt(r["nam_sau"]), nam_truoc_phan_tram=pt(r["nam_truoc"]),
                   nam_truoc_u=r["nam_truoc"] and [round((r["nam_truoc"][j] - r["nam_sau"][j]) / r["px_u"], 3) for j in (0, 1)], dau_nong_u=round((b[0] - tx) / r["px_u"], 3))
     cu = Image.open(dc.DEMO / f"{ma}.webp").convert("RGBA")
-    return [(cu, o, 0), (Image.open(dc.DEMO / f"{ma}_icon.webp").convert("RGBA"), i, 0)]
+    return [(cu, o, 0)]
+
+
+BANG = {"TOL-603": ("Đệm vai", "Đệm má", "Khung báng"), "TOL-602": ("Đệm vai", "Khung báng trên", "Khung báng dưới")}  # icon bỏ báng để ống ngắm và bình khí to hơn
+CHEO = ("TOL-601", "TOL-602", "TOL-603", "TOL-605")
+
+
+def icon(ma):
+    """Icon 128 px, hình chiếm 88% cạnh. Món dài xoay cho đầu làm việc chĩa lên trái 45 độ (tranh gốc chúc xuống 14 độ)."""
+    f = T / f"{ma}-{MON[ma][1]}.pcraft"
+    im = dc.fv.thu(f, *[("tat", t) for t in (*BANG[ma], "Miếng nối")]) if ma in BANG else dc.fv.gop(f)
+    a = np.array(im)
+    l, _ = nd.label(a[..., 3] > 40)
+    a[..., 3] *= nd.binary_dilation(l == np.bincount(l.ravel())[1:].argmax() + 1, iterations=2)  # bỏ vụn rời
+    im = Image.fromarray(a)
+    if ma in CHEO:
+        im = im.rotate(-59, Image.BICUBIC, expand=True)
+    im = ImageOps.contain(im.crop(im.getbbox(alpha_only=True)), (113, 113), Image.LANCZOS)
+    o = Image.new("RGBA", (128, 128))
+    o.paste(im, ((128 - im.width) // 2, (128 - im.height) // 2))
+    assert max(im.size) == 113
+    o.save(T / "xuat" / f"{ma}_icon.webp", quality=90, alpha_quality=100, method=6)
 
 
 def rieng():
@@ -166,6 +183,10 @@ def rieng():
 
 
 if __name__ == "__main__":
+    if "--icon" in sys.argv:  # chỉ làm lại icon từ file nhiều lớp đang có
+        for ma in MON:
+            icon(ma)
+        sys.exit()
     F = T / "vu-khi-b1.json"
     SO = json.loads(F.read_text("utf8")) if F.exists() else {}
     ra = {}
@@ -178,6 +199,7 @@ if __name__ == "__main__":
         m = dict(ten=ten, file=file, goc=goc, bo=bo, nam=[MOC[ma]["nam_sau"][j] / goc.size[j] for j in (0, 1)], nang="", mau=mau, doi=doi, sau=sau(ma), xuat_=xuat,
                  chu=(f"{ma}, {ten}, bậc 1. Dấu cộng đỏ là chỗ nắm tay sau. Hình cầm và icon xuất từ file này.",))
         ra[ma] = dc.lam_file(ma, m)
+        icon(ma)
         print(ma, "miếng nối", round(m["sot"] * 100, 1), "%", SO[ma])
         assert m["lech"] < (3.5 if ma == "TOL-606" else 2) and m["thung"] < 60, "file nhiều lớp lệch hình gốc"
         del m, bo
