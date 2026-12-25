@@ -20,7 +20,7 @@ q = importlib.util.spec_from_file_location("phan", C / "08-ui-art/cai-dat/dung_v
 P = importlib.util.module_from_spec(q)
 q.loader.exec_module(P)  # nét phấn của giao diện đã chốt
 P.rng = np.random.default_rng(17)
-MAP = ["bay/bai-xe", "bay/cang", "bay/xuong", "bay/vuong-mien-da", "sang/khoang-may-scrapmaw", "sang/ngu-dong"]  # bay/: nguoi_bay.py
+MAP = {"bay/bai-xe": 130, "bay/cang": 90, "bay/xuong": 130, "bay/vuong-mien-da": 130}  # nguoi_bay.py, số là mép trên khi cắt khung ngang 523 x 223.7 mm
 X = 2  # px mỗi mm lúc vẽ, xuất gấp đôi
 rgb = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
 
@@ -89,18 +89,18 @@ for k in ("logo", "to", "canh", "cot a", "chan"):
     assert f'class="{k}"' in html, k
 for f in [*N.glob("ngoai-*.png"), *N.glob("goc-*.png")]:
     html = html.replace(f"tam/{f.name}", f"nen/{f.name}")
-# phần dưới: người dùng bỏ sơ đồ trạm, Driftlife, trang bị, vật phẩm và bốn màn luồng chơi, thay bằng ba màn UI to và sáu map
-for i, m in enumerate(MAP):
-    Image.open(C / "16-concept-art-v2/boi-canh-moi" / f"{m}.png").convert("RGB").save(N / f"map-{i}.jpg", quality=95, subsampling=0)
+# phần dưới: người dùng bỏ sơ đồ trạm, Driftlife, trang bị, vật phẩm và bốn màn luồng chơi, thay bằng ba màn UI to và bốn map
+for i, (m, tren) in enumerate(MAP.items()):
+    Image.open(C / "16-concept-art-v2/boi-canh-moi" / f"{m}.png").convert("RGB").crop((0, tren, 1920, tren + 821)).save(N / f"map-{i}.jpg", quality=95, subsampling=0)
 hang = lambda k, ds: f'<div class="h{k}">{"".join(f'<img src="{x}">' for x in ds)}</div>'
-duoi = '<div class="duoi">' + hang(3, [f"tam/man-{i}.jpg" for i in range(3)]) + hang(2, ["nen/map-0.jpg", "nen/map-1.jpg"]) + hang(4, [f"nen/map-{i}.jpg" for i in range(2, 6)]) + "</div>\n"
+duoi = '<div class="duoi">' + hang(3, [f"tam/man-{i}.jpg" for i in range(3)]) + hang(2, ["nen/map-0.jpg", "nen/map-1.jpg"]) + hang(2, ["nen/map-2.jpg", "nen/map-3.jpg"]) + "</div>\n"
 html, n = re.subn(r'<div class="cot a">.*(?=<div class="chan">)', duoi, html, flags=re.S)
 assert n == 1
 anh = lambda t: f"background:url(nen/{t}.jpg) 0 0/100% 100%"
 html = html.replace("</style>", f"""
 body{{{anh("trang")}}} .logo{{{anh("logo")}}} .to{{{anh("to")}}} .canh{{{anh("canh")}}}
 .duoi{{left:70mm;top:944mm;width:1060mm;height:679mm;display:flex;flex-direction:column;justify-content:space-between}} .duoi div{{display:flex;justify-content:space-between}}
-.duoi .h2 img{{width:523mm}} .duoi .h3 img{{width:344mm}} .duoi .h4 img{{width:254.5mm}}
+.duoi .h2 img{{width:523mm;height:223.7mm}} .duoi .h3{{margin-bottom:8mm}} .duoi .h3 img{{width:344mm}}
 .ten{{left:70mm;top:8mm;width:174mm;height:50mm;background:#fff;color:#1A1A1A;border:.5mm solid #1A1A1A;display:grid;grid-template:repeat(3,1fr)/46mm 1fr;font:7.6mm/1 "Times New Roman"}}
 .ten img{{grid-row:1/4;place-self:center;width:30mm}} .ten p{{border-left:.4mm solid #1A1A1A;padding-left:4.5mm;display:flex;align-items:center;white-space:nowrap}} .ten p+p{{border-top:.4mm solid #1A1A1A}}
 </style>""").replace("<body>", """<body>
