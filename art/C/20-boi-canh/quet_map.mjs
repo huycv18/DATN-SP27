@@ -38,7 +38,7 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    const choi = ctx.game; nap(ten); tran(); const goc = performance.now() / 1000; for (let i = 0; i < (thu ? 12 : 1); i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: thu ? goc + i * 0.1 : 1, dt: 0.016 }); ctx.game = choi;
+    const choi = ctx.game; nap(ten); tran(); const goc = performance.now() / 1000; for (let i = 0; i < 12; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);

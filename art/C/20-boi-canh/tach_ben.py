@@ -59,13 +59,20 @@ def huong(thu):
             nhom[l["cha"][0]]["con"].append(m)
         else: con.append(m)
     return con
+def nhuom_dam(im, cx, cy):
+    """Dầm tiền cảnh: chàm tối của nền thay cho đen, đậm 70%, viền ấm mảnh ở mép quay về cửa khí (cx, cy) và nhạt dần theo khoảng cách."""
+    a = np.asarray(im).astype(np.float32); al = a[..., 3] / 255; l = a[..., :3] @ np.array((.299, .587, .114), np.float32); Y, X = np.mgrid[:al.shape[0], :al.shape[1]].astype(np.float32); dx, dy = cx - X, cy - Y; d = np.hypot(dx, dy) + 1; m = np.array((40, 38, 80), np.float32) + ((l - 22) * .75)[..., None]
+    lui = np.zeros_like(al)      # mặt nạ dời về phía cửa khí 5 px: phần thò ra là mép quay về cửa
+    for sx in (-1, 0, 1):
+        for sy in (-1, 0, 1): q = (np.round(dx / d) == sx) & (np.round(dy / d) == sy); lui[q] = np.roll(al, (-5 * sy, -5 * sx), (0, 1))[q]
+    v = (np.clip(al - lui, 0, 1) * np.exp(-d / 2200))[..., None]; m = m * (1 - v) + np.array((255, 190, 120), np.float32) * v; return Image.fromarray(np.uint8(np.clip(np.dstack([m, a[..., 3] * np.clip(.7 + v[..., 0] * .3, 0, 1)]), 0, 255)))
 def lop_l0():
     """Tiền cảnh: ba dầm giàn tối, đúng chỗ khi camera ở giữa giấy. Trôi 1,25 do game lo."""
     import khung_ben as KB, chung as CH; W0, H0, U0 = CH.W, CH.H, CH.U; ds = []; tx, tz = 4.02, 35.98      # tâm giấy trùng tâm tranh
     for i, (dam, ten) in enumerate(zip(KB.L0, ("Dầm giàn phía trạm", "Dầm giàn phía nam", "Dầm giàn phía bắc"))):
         cu = KB.L0; KB.L0 = [dam]
         for m in (CH, KB): m.W, m.H = GIAY; m.U = 108.
-        im = KB.tien_canh(CH.Cam(tx, tz), (-9999, -9999)); KB.L0 = cu; b = im.getbbox(); buoc = 700
+        im = KB.tien_canh(CH.Cam(tx, tz), (-9999, -9999)); KB.L0 = cu; im = nhuom_dam(im, *CH.Cam(tx, tz).p(.2, 36., 0)); b = im.getbbox(); buoc = 700
         for j, x in enumerate(range(b[0], b[2], buoc), 1):      # cắt đoạn cho nhẹ bộ nhớ, để nguyên thì cả khổ giấy cho một dầm chéo
             o = im.crop((x, 0, min(x + buoc, b[2]), GIAY[1])); bb = o.getbbox()
             if bb: ds.append(dict(ten=f"{ten} {j}", anh=o.crop(bb), x=x + bb[0], y=bb[1]))
