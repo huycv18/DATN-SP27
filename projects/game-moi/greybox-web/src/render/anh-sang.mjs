@@ -231,15 +231,22 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   const diem = (cam, x, z, h = 0) => { const p = cam.toScreen(x, z, h); return [p.x / NHO, p.y / NHO]; };
   const ve = (c, ds) => { c.beginPath(); ds.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); };
   // Vũng sáng bầu dục trên sàn, tắt dần tới mép tầm.
+  // Dải màu bán kính 1 giữ lại theo màu đèn, phóng bằng khung vẽ: không save(), không tạo dải mới mỗi khung (GD-129).
+  const daiMau = new Map();
   function vung(c, [x, y], r, dep, mau, manh) {
-    const nen = c.createRadialGradient(0, 0, 0, 0, 0, r);
-    for (const t of [0, 0.25, 0.45, 0.65, 0.82, 1]) nen.addColorStop(t, `rgba(${mau.join(',')},${(manh * (1 - t * t) ** 2).toFixed(3)})`);
-    c.save();
-    c.translate(x, y);
-    c.scale(1, dep);
+    const khoa = mau.join(',');
+    let nen = daiMau.get(khoa);
+    if (!nen) {
+      nen = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      for (const t of [0, 0.25, 0.45, 0.65, 0.82, 1]) nen.addColorStop(t, `rgba(${khoa},${((1 - t * t) ** 2).toFixed(3)})`);
+      daiMau.set(khoa, nen);
+    }
+    c.setTransform(r, 0, 0, r * dep, x, y);
+    c.globalAlpha = Math.min(1, Math.max(0, manh));
     c.fillStyle = nen;
-    c.fillRect(-r, -r, r * 2, r * 2);
-    c.restore();
+    c.fillRect(-1, -1, 2, 2);
+    c.globalAlpha = 1;
+    c.setTransform(1, 0, 0, 1, 0, 0);
   }
 
   // Hướng từ (x, z) tới nguồn chính, màu và độ rọi 0 đến 1. null khi ở ngoài tầm.
@@ -430,22 +437,24 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         const ds = (n.nang ? [bongCua(v, { bong: n.bongNang }, n.nang, n.moiCao)] : n.den.filter((d) => d.bong > 0 && !pointInPoly(d.x, d.z, v.foot)).map((d) => bongCua(v, d, null, n.moiCao))) // đèn nằm trong chính món đó thì món không đổ bóng của nó
           .filter(Boolean).map((b) => (v.nguoi ? { ...b, dam: Math.max(b.dam, 0.25) * n.bongNguoi } : b)).sort((a, b) => b.dam - a.dam).slice(0, 2);
         // Vật rỗng ruột như thang nâng nhìn xuyên được, nên bóng không phủ lên chính chân của nó.
-        c.save();
-        c.beginPath();
-        c.rect(0, 0, W, H);
-        v.foot.forEach(([x, z], i) => { const p = diem(cam, x, z); if (i) c.lineTo(...p); else c.moveTo(...p); });
-        c.closePath();
-        c.clip('evenodd');
-        for (const b of ds) {
-          for (let i = NAC; i > 0; i--) {
-            const L = (b.dai * i) / NAC;
-            const dinh = v.foot.flatMap(([x, z]) => [diem(cam, x, z), diem(cam, x + b.huong[0] * L, z + b.huong[1] * L)]);
-            c.fillStyle = `rgba(8,8,30,${(1 - (1 - Math.min(0.92, b.dam)) ** (1.7 / NAC)).toFixed(3)})`; // vật cảnh
-            ve(c, baoLoi(dinh));
-            c.fill();
+        if (ds.length) {
+          c.save();
+          c.beginPath();
+          c.rect(0, 0, W, H);
+          v.foot.forEach(([x, z], i) => { const p = diem(cam, x, z); if (i) c.lineTo(...p); else c.moveTo(...p); });
+          c.closePath();
+          c.clip('evenodd');
+          for (const b of ds) {
+            for (let i = NAC; i > 0; i--) {
+              const L = (b.dai * i) / NAC;
+              const dinh = v.foot.flatMap(([x, z]) => [diem(cam, x, z), diem(cam, x + b.huong[0] * L, z + b.huong[1] * L)]);
+              c.fillStyle = `rgba(8,8,30,${(1 - (1 - Math.min(0.92, b.dam)) ** (1.7 / NAC)).toFixed(3)})`; // vật cảnh
+              ve(c, baoLoi(dinh));
+              c.fill();
+            }
           }
+          c.restore();
         }
-        c.restore();
         // Bóng chạm chân: luôn có để vật bám sàn.
         for (const [no, a] of [[0.22, 0.16], [0.1, 0.24]]) {
           c.fillStyle = `rgba(8,8,30,${a})`; // vật cảnh
@@ -516,12 +525,12 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         if (m < 0.01) continue;
         const o = !den.id.endsWith('-loi-ra') && khuon.get(den.noi); // đèn lối ra nằm ở cửa, ngoài lòng phòng nên không cắt
         const [san, tren] = [diem(cam, den.x, den.z), diem(cam, den.x, den.z, den.h)];
-        for (const e of [c, d]) { e.save(); if (o) { ve(e, o.bao); e.clip(); } } // đèn trong phòng không lọt qua vách
+        if (o) for (const e of [c, d]) { e.save(); ve(e, o.bao); e.clip(); } // đèn trong phòng không lọt qua vách
         const treo = den.kieu === 'Flash' && !(den.bong > 0); // chớp ở lớp sâu, dưới nó không có sàn: chỉ lóe quanh chỗ đứt, không vẽ vệt trên mặt sàn
         if (!treo) vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));
         vung(c, tren, den.tam * k * (treo ? 0.8 : 0.55), 1, den.mau, Math.min(1, m * (treo ? 1 : 0.7))); // hắt lên vách và đồ quanh đèn
         if (m > 1) { if (den.kieu !== 'Flash') vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); } // lõi trắng của chớp chỉ ở đúng chỗ dây đứt, sàn chỉ được rọi sáng
-        for (const e of [c, d]) e.restore();
+        if (o) for (const e of [c, d]) e.restore();
       }
       const ben = bien && n.ds.find((s) => s.id === bien.id);
       if (ben) vung(c, diem(cam, bien.x, bien.z), ben.tamNang * k, dep, NANG, (ben.sucNang + ben.toi - ben.ngoai) * ben.phan);
@@ -537,7 +546,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         const anh = x < W && y < H && x + w > 0 && y + h > 0 && nhoCua(entry.img, w, h);
         if (anh) for (let i = 0; i < 3; i++) s.drawImage(anh, x, y, w, h); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
       }
-      for (const { m, a, v } of hinh) { s.setTransform(m.a / NHO, m.b / NHO, m.c / NHO, m.d / NHO, m.e / NHO, m.f / NHO); s.globalAlpha = a; const anh = v.length === 5 && !v[0].getContext ? nhoCua(v[0], v[3] / NHO, v[4] / NHO) ?? v[0] : v[0]; s.drawImage(anh, ...v.slice(1)); }
+      const nh = (NHO * g.canvas.width) / SCREEN_W; // khung vẽ có thể đang hạ độ nét
+      for (const { m, a, v } of hinh) { s.setTransform(m.a / nh, m.b / nh, m.c / nh, m.d / nh, m.e / nh, m.f / nh); s.globalAlpha = a; const anh = v.length === 5 && !v[0].getContext ? nhoCua(v[0], v[3] / NHO, v[4] / NHO) ?? v[0] : v[0]; s.drawImage(anh, ...v.slice(1)); }
       hinh = [];
       s.setTransform(1, 0, 0, 1, 0, 0);
       s.globalAlpha = 1;

@@ -7,14 +7,15 @@ import { join } from 'node:path';
 const EXE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const ngu = (ms) => new Promise((xong) => { setTimeout(xong, ms); });
 
-export async function moEdge(rong = 1280, cao = 900) {
+/** them: cờ thêm cho trình duyệt, ví dụ tắt đồ họa 3D. */
+export async function moEdge(rong = 1280, cao = 900, them = []) {
   const exe = EXE.find((f) => existsSync(f));
   if (!exe) throw new Error('Không thấy Edge hay Chrome');
   const hoSo = mkdtempSync(join(tmpdir(), 'novent-am-'));
   const cong = 9900 + (process.pid % 90);
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  const p = spawn(exe, ['--headless=new', `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, `--window-size=${rong},${cao}`, '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--no-first-run', 'about:blank'], { stdio: 'ignore', env });
+  const p = spawn(exe, ['--headless=new', `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, `--window-size=${rong},${cao}`, '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', '--no-first-run', ...them, 'about:blank'], { stdio: 'ignore', env });
   let trang;
   for (let i = 0; i < 50 && !trang; i++) {
     await ngu(300);

@@ -1,5 +1,8 @@
 {
   "them": [
+    "Nhẹ máy hơn: hình cảnh chỉ nạp ở chỗ đang đứng, máy vẽ không kịp thì game tự giảm độ nét cảnh, chữ và nút vẫn nét",
+    "Nhân vật không còn biến thành khối trụ khi trình duyệt không vẽ được 3D: có hình 2D thay vào, vẫn đi, chạy và bay đủ hướng",
+    "Trình duyệt đang tắt tăng tốc phần cứng thì game tự vào mức Nhẹ máy và chỉ cách bật lại",
     "Dụng cụ nâng lên bậc 2 đổi icon ở thanh dụng cụ, Kho, Xưởng và Cửa khí. Màn nâng cấp đặt hai bậc cạnh nhau để thấy khác gì",
     "Trong Station Cinder hết khựng hình khi sang phòng mới",
     "Chớp xa sáng hơn, và mỗi lần lóe thì mép đá, mép thân tàu quay về phía chớp ánh lên một viền sáng mảnh",

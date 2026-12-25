@@ -2,7 +2,7 @@
 // đổi qua lại ngay tại đây vì không đụng gì tới game.
 import { el, nut, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { MO_DAU } from '../../data/chi-dan.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong } from '../../data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham } from '../../data/cai-dat.mjs';
 import { nenTranh, hinhMan } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
@@ -43,6 +43,14 @@ export const nutGoc = (lop, con, khoa, lam) => {
   b.addEventListener('mouseenter', () => { if (b.disabled) return; b.focus({ preventScroll: true }); chonNut(b); });
   return b;
 };
+
+// Trình duyệt vẽ bằng CPU (GD-129).
+function baoCham() {
+  const e = el('div', 'ui-panel bao-cham', [el('b', null, 'Trình duyệt đang tắt tăng tốc phần cứng nên game chạy chậm'),
+    el('span', null, 'Mở Cài đặt của trình duyệt, vào mục Hệ thống, bật Tăng tốc phần cứng rồi mở lại trình duyệt.')]);
+  e.setAttribute('role', 'status');
+  return e;
+}
 
 const tamGiac = (chu) => el('span', 'canh', [el('i'), chu]);
 
@@ -91,6 +99,7 @@ function home(mo, lam, sang) {
     hinhMan('nen-home-niamh', 'nguoi-home niamh'),
     el('h1', null, logo()),
     el('div', 'cot-giua', [the, theGioi, el('div', 'hang-duoi', duoi)]),
+    mayCham() && baoCham(),
     thanhDay([phimDay({ phim: '↑ ↓', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Vào' })], el('span', 'ui-phu', 'Demo chương 1')),
   ];
 }

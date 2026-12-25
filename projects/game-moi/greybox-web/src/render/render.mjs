@@ -39,7 +39,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
-import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
+import { veNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -493,7 +493,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
-    const cam3d = ctx.game && pl.mode !== 'exited' && coModel(ctx) ? dungCu.tay3d(pl, giat) : null;
+    const cam3d = ctx.game && pl.mode !== 'exited' && co3d(ctx) ? dungCu.tay3d(pl, giat) : null;
     const sung = cam3d && VU_KHI[cam3d.ma] ? cam3d : null; // món đã có bản 3D thì model tự cầm
     const cam_ = () => { if (tay && !sung && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
@@ -1093,6 +1093,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (dungCu.giuHinh(view.time)) return; // khựng hình sau cú trúng, mô phỏng vẫn chạy
       const started = performance.now();
       const { camera: cam, player: pl, hazards = [], time, dt } = view;
+      const net = canvas.width / SCREEN_W; // độ nét khung vẽ, core/tu-ha.mjs hạ khi máy chậm
+      g.setTransform(net, 0, 0, net, 0, 0);
       P = cam.proj();
       // Đặt hình đúng chỗ, trả false khi chưa có hình.
       const dat = (c2, key, p, state = null, ho = null) => {

@@ -8,9 +8,10 @@ import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.m
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc, sai } from '../src/nhan-vat/buoc.mjs';
 import { VU_KHI, TAY_SAU, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
-import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
+import { veNguoi, mauNguoi, co3d, hinhNguoi } from '../src/render/nguoi.mjs';
+import { oCua, HANG } from '../src/nhan-vat/hinh-2d.mjs';
 import { createCamera } from '../src/core/camera.mjs';
-import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
+import { NHAN_VAT, napCaiDat, datCaiDat, datMayCham, chatLuong, nhanVat } from '../src/data/cai-dat.mjs';
 
 const k = taoDoNghe(T);
 const PL = () => ({ x: 1, z: 2, vx: 3, vz: -4, faceX: 0.6, faceZ: 0.8, radius: 0.4, mode: 'flying', hold: null, stunTime: 0 });
@@ -201,17 +202,53 @@ test('vũ khí 3D: xoay không quá 720 độ mỗi giây, hông chỉ theo khi 
   assert.equal(c.ma, 'TOL-603', 'bắn thì không chờ rút');
 });
 
-test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {
+test('không có WebGL: trả null', async () => {
   const canhBao = console.warn;
   console.warn = () => {};
   try {
     const nv = await taoNhanVat({ makeCanvas: () => ({ addEventListener() {}, getContext: () => null }), thuVien: async () => ({ WebGLRenderer: class { constructor() { throw new Error('không WebGL'); } } }) });
     assert.equal(nv, null);
     const thieu = await taoNhanVat({ makeCanvas: () => ({ addEventListener() {} }), thuVien: async () => ({ WebGLRenderer: class {} }), napAnh: async () => { throw new Error('thiếu hình'); } });
-    assert.equal(thieu, null, 'thiếu hình phủ cũng vẽ trụ');
+    assert.equal(thieu, null, 'thiếu hình phủ cũng vậy');
   } finally { console.warn = canhBao; }
   assert.equal(veNguoi({ render: { nhanVat: null } }, {}, createCamera(), PL(), 0), false);
   assert.equal(veNguoi({ render: { imageMode: 'khoi', nhanVat: { ve: () => true } } }, {}, createCamera(), PL(), 0), false);
+});
+
+test('GD-129: không có 3D, mất ngữ cảnh hay đang nạp thì vẽ bằng hình 2D, chỉ chế độ khối mới ra trụ', () => {
+  const goi = [];
+  const bo = (ten, them = {}) => ({ ve: () => { goi.push(ten); return true; }, hinh: { anh: ten }, ...them });
+  const ve = (render) => { goi.length = 0; const ctx = { render }; return [veNguoi(ctx, {}, createCamera(), PL(), 0), goi[0], co3d(ctx), hinhNguoi(ctx)?.anh]; };
+  const [ba, hai] = [bo('3D'), bo('2D')];
+  assert.deepEqual(ve({ nhanVat: ba, nguoi2d: hai }), [true, '3D', true, '3D']);
+  assert.deepEqual(ve({ nhanVat: null, nguoi2d: hai }), [true, '2D', false, '2D']);
+  assert.deepEqual(ve({ nhanVat: bo('3D', { mat: true }), nguoi2d: hai }), [true, '2D', false, '2D'], 'vừa mất WebGL');
+  assert.deepEqual(ve({ imageMode: 'khoi', nhanVat: ba, nguoi2d: hai }), [false, undefined, false, undefined]);
+});
+
+test('GD-129: hình 2D chọn đúng hướng và dáng', () => {
+  const o = (pl, them) => oCua({ faceX: 0, faceZ: -1, ...pl }, { bo: 'tram', dung: true, ...them });
+  assert.deepEqual(o({}), { cot: 0, hang: HANG.tram.dung });
+  assert.equal(o({ faceX: 1, faceZ: 0 }).cot, 2);
+  assert.equal(o({ faceX: -1, faceZ: 0 }).cot, 6);
+  assert.equal(o({}, { yawDeg: 90 }).cot, 1, 'xoay camera thì đổi cột');
+  assert.equal(o({ vx: 1.4 }, { pha: 0.99 }).hang, HANG.tram.di + 5);
+  assert.equal(o({ vx: 2.3 }, { pha: 1 }).hang, HANG.tram.chay);
+  const n = (pl, tay) => oCua({ faceX: 0, faceZ: -1, ...pl }, { bo: 'ngoai', tay }).hang;
+  assert.deepEqual([n({}, 0), n({ vx: 4 }, 0), n({ vx: 9, dashing: true }, 1), n({}, 1), n({ vx: 4 }, 1)], [0, 1, 2, 3, 4]);
+});
+
+test('GD-129: trình duyệt vẽ bằng CPU thì tự vào Nhẹ máy, người chơi tự chọn mức thì giữ', () => {
+  const o = {};
+  napCaiDat({ getItem: (i) => o[i] ?? null, setItem: (i, v) => { o[i] = v; } });
+  try {
+    datMayCham(true);
+    assert.equal(chatLuong(), 'nhe');
+    datCaiDat({ amTong: 50 });
+    assert.equal(chatLuong(), 'nhe', 'đổi mục khác không tính là tự chọn');
+    datCaiDat({ chatLuong: 'vua' });
+    assert.equal(chatLuong(), 'vua');
+  } finally { datMayCham(false); napCaiDat(null); }
 });
 
 test('chọn nhân vật được lưu, giá trị lạ thì về Việt', () => {

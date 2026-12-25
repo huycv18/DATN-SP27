@@ -1,6 +1,6 @@
 // Hiệu ứng của người chơi (GD-121, nhóm B): khí đẩy, Dash, trúng đòn, Oxy thấp, nhặt, thả, nhận Oxy.
 // Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv.
-import { mauNguoi, voiXa } from './nguoi.mjs';
+import { hinhNguoi, mauNguoi, voiXa } from './nguoi.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 const NGUC = 0.7; // u, ngực, chỗ khí rò và Oxy vào
@@ -46,7 +46,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
 
   // Chép tấm hình người vừa vẽ, nhuộm một màu, đặt lại chỗ người đang đứng.
   function bong(pl, i) {
-    const h = ctx.render?.nhanVat?.hinh;
+    const h = hinhNguoi(ctx);
     if (!h || !makeCanvas || calm()) return;
     const c = to[i] ??= makeCanvas(256, 256);
     const v = c.getContext('2d');

@@ -94,8 +94,8 @@ for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g)
 }
 for (const [canh, hinh] of Object.entries(goiCanh)) ghi(`anh/canh/${canh}.json`, JSON.stringify(hinh));
 
-// Hình phủ nhân vật 3D, tên cố định theo người và bộ đồ
-for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh)-(ngoai|tram)\.webp$/.test(t))) {
+// Hình phủ nhân vật 3D và hình 2D dự phòng, tên cố định theo người và bộ đồ
+for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh)-(ngoai|tram)(-2d)?\.webp$/.test(t))) {
   mkdirSync(join(ra, 'anh/nhan-vat'), { recursive: true });
   copyFileSync(join(WEB, 'anh/nhan-vat', p), join(ra, 'anh/nhan-vat', p));
   file.push(`anh/nhan-vat/${p}`);

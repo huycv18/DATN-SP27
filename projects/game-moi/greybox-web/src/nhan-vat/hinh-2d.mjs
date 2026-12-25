@@ -1,0 +1,57 @@
+// Việt và Niamh bằng hình chụp sẵn từ chính model 3D (tools/nhan-vat-3d/chup-2d.mjs), dùng khi không có WebGL,
+// lúc WebGL vừa mất, hoặc khi model chưa nạp xong. Mỗi file: 8 cột theo hướng mặt, mỗi hàng một dáng.
+import { gocMat } from './dang.mjs';
+import { saiCua } from './buoc.mjs';
+import { NGUOI } from './dung.mjs';
+import { PX_U } from '../core/camera.mjs';
+
+export const O = 192; // px một ô
+export const RONG_O = 1.9; // u một ô phủ, như khung vẽ của model
+export const HUONG = 8;
+export const PHA = 6; // số khung một bước đôi
+export const HANG = { tram: { dung: 0, di: 1, chay: 1 + PHA, so: 1 + 2 * PHA }, ngoai: { tha: 0, bay: 1, lao: 2, thaCam: 3, bayCam: 4, so: 5 } };
+export const TEN_2D = (id, bo) => `${id}-${bo}-2d`;
+const YAW_CHUP = 45; // góc camera lúc chụp
+
+/** Ô của tấm hình cho người đang ở trạng thái này. pha: 0 tới 1 trong một bước đôi. */
+export function oCua(pl, { bo, dung, tay = 0, yawDeg = YAW_CHUP, di = 1.4, toc = 2.3, pha = 0 }) {
+  const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
+  const goc = gocMat(pl.faceX ?? 1, pl.faceZ ?? 0) + ((yawDeg - YAW_CHUP) * Math.PI) / 180;
+  const cot = ((Math.round((goc * HUONG) / (2 * Math.PI)) % HUONG) + HUONG) % HUONG;
+  const h = HANG[bo];
+  if (bo === 'tram') return { cot, hang: v < 0.12 || !dung ? h.dung : (v > (di + toc) / 2 ? h.chay : h.di) + (Math.floor(pha * PHA) % PHA) };
+  if (pl.dashing) return { cot, hang: h.lao };
+  return { cot, hang: v > 1.2 ? (tay ? h.bayCam : h.bay) : tay ? h.thaCam : h.tha };
+}
+
+/** Nạp bốn tấm. Thiếu tấm nào thì báo lỗi, chỗ gọi quyết. Trình duyệt chỉ giải nén tấm được vẽ. */
+export async function taoHinh2D({ makeCanvas, napAnh }) {
+  const anh = {};
+  await Promise.all(Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map(async (bo) => { anh[`${id}|${bo}`] = await napAnh(TEN_2D(id, bo)); })));
+  let to = null;
+  let pha = 0;
+  let cu = null;
+  return {
+    hinh: null,
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, so = null } = {}) {
+      const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
+      const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
+      if (dung && so && ds < 1 && v > 0.12) pha = (pha + ds / saiCua(id, v, so)) % 1;
+      cu = { x: pl.x, z: pl.z };
+      const { cot, hang } = oCua(pl, { bo, dung, tay, yawDeg: cam.yawDeg, di: so?.di, toc: so?.toc, pha });
+      to ??= makeCanvas(O, O);
+      const t = to.getContext('2d');
+      t.clearRect(0, 0, O, O);
+      t.drawImage(anh[`${id}|${bo}`], cot * O, hang * O, O, O, 0, 0, O, O);
+      const canh = RONG_O * PX_U * cam.scale();
+      const nang = dung || yen || v > 1.2 ? 0 : Math.sin(time * 2.094) * 0.08 * PX_U * cam.scale(); // dập dềnh như model
+      const p = cam.toScreen(pl.x, pl.z, 0.5);
+      const mo = g.globalAlpha;
+      g.globalAlpha = mo * alpha;
+      g.drawImage(to, p.x - canh / 2, p.y - canh / 2 + nang, canh, canh);
+      g.globalAlpha = mo;
+      this.hinh = { anh: to, canh };
+      return true;
+    },
+  };
+}

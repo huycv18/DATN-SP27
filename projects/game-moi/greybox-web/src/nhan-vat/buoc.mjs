@@ -21,6 +21,9 @@ export function sai(v, so, nhip = 1) {
   return { dai, cham: Math.min(0.64, so.cham / dai) };
 }
 
+/** Độ dài một bước đôi (u) của người này ở tốc độ v. */
+export const saiCua = (id, v, so) => sai(v, so, KIEU[id].nhip).dai;
+
 /** Góc hông (h), gối (g), xòe (z) để điểm đế chân tới p, tính trong hệ của thân. c: { hong, goi } của bên đó. Xa quá thì duỗi hết chân. */
 export function gocChan(p, c) {
   const K = [c.goi[1] - c.hong[1], c.goi[2] - c.hong[2]];

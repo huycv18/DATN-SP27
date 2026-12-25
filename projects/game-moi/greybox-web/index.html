@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Novent - greybox web</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: "Segoe UI", Arial, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: "Segoe UI", Arial, sans-serif; }
   #khung { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
   #man { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
     /* dấu ngắm nhỏ thay mũi tên chuột */
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' fill='none'%3E%3Cg stroke='%23121236' stroke-width='4'%3E%3Ccircle cx='12.5' cy='12.5' r='7'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='2'%3E%3Ccircle cx='12.5' cy='12.5' r='7'/%3E%3Cpath d='M12.5 11.5v2'/%3E%3C/g%3E%3C/svg%3E") 12 12, crosshair; }
   #loi { position: fixed; left: 8px; bottom: 8px; padding: 4px 10px; background: #5a2020; color: #fff; font-size: 13px; z-index: 50; pointer-events: none; }
   #loi[hidden] { display: none; }
+  #tai { position: fixed; inset: 0; display: grid; place-items: center; font-size: 20px; pointer-events: none; }
 </style>
 </head>
 <body>
 <div id="khung"><canvas id="man" width="1920" height="1080"></canvas></div>
+<div id="tai" role="status">Đang tải...</div>
 <div id="loi" hidden></div>
 <script type="module" src="src/main.mjs"></script>
 </body>

@@ -1,4 +1,4 @@
-// Đặt model 3D của người chơi vào cảnh. Trả false thì chỗ gọi vẽ trụ: chưa nạp, không có WebGL, hoặc F9 đang ở chế độ khối.
+// Đặt người chơi vào cảnh: model 3D, không có thì hình 2D chụp sẵn (GD-129). Trả false thì chỗ gọi vẽ trụ, chỉ còn khi F9 đang ở chế độ khối.
 import { nhanVat, giamChuyenDong } from '../data/cai-dat.mjs';
 import { createViec } from '../nhan-vat/viec.mjs';
 
@@ -6,7 +6,13 @@ import { createViec } from '../nhan-vat/viec.mjs';
 const MAU_NGUOI = { viet: '#F26B1D', niamh: '#D6309B' }; // vật cảnh
 export const mauNguoi = () => MAU_NGUOI[nhanVat()];
 
-export const coModel = (ctx) => !!ctx.render?.nhanVat && ctx.render.imageMode !== 'khoi';
+const bo3d = (ctx) => (ctx.render?.nhanVat && !ctx.render.nhanVat.mat ? ctx.render.nhanVat : null);
+const boVe = (ctx) => (ctx.render?.imageMode === 'khoi' ? null : bo3d(ctx) ?? ctx.render?.nguoi2d ?? null);
+export const coModel = (ctx) => !!boVe(ctx);
+/** Có model 3D, tức tự cầm được vũ khí 3D. Hình 2D thì dụng cụ vẽ bằng hình riêng. */
+export const co3d = (ctx) => coModel(ctx) && !!bo3d(ctx);
+/** Tấm hình người vừa vẽ { anh, canh }, cho bóng mờ của cú Dash. */
+export const hinhNguoi = (ctx) => boVe(ctx)?.hinh ?? null;
 
 const viecCua = new WeakMap(); // ctx -> bộ theo dõi việc đang làm
 let voi = null; // đáy vòi xả và hướng phụt của khung vừa vẽ, cùng hệ với tay
@@ -16,13 +22,14 @@ let tay = null; // bàn tay phải của model ở khung vừa vẽ, u trên mà
 export const soBuoc = (ctx) => { const s = ctx.c1?.so?.StationMovement?.c1; return s ? { nhipDi: s.WalkCadence, nhip: s.StrideCadence, cham: s.FootContactLength, di: s.WalkSpeed, toc: s.MoveSpeed } : null; };
 export function veNguoi(ctx, g, cam, pl, time, them = {}) {
   tay = voi = nong = null;
-  if (!coModel(ctx)) return false;
+  const bo = boVe(ctx);
+  if (!bo) return false;
   if (!viecCua.has(ctx)) viecCua.set(ctx, createViec(ctx));
   const viec = viecCua.get(ctx)(pl, time, !!them.dung);
-  if (!ctx.render.nhanVat.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, so: them.dung ? soBuoc(ctx) : null, ...them })) return false;
-  tay = ctx.render.nhanVat.banTay;
-  voi = ctx.render.nhanVat.voi;
-  nong = ctx.render.nhanVat.dauNong ?? null;
+  if (!bo.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, so: them.dung ? soBuoc(ctx) : null, ...them })) return false;
+  tay = bo.banTay ?? null;
+  voi = bo.voi ?? null;
+  nong = bo.dauNong ?? null;
   return true;
 }
 /** Bàn tay phải trên màn, null khi không vẽ bằng model. Trễ một khung khi dụng cụ vẽ trước người, mắt không thấy. */

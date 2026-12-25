@@ -8,10 +8,12 @@ export const CHAT_LUONG = { nhe: { bui: 0.4, den: 0 }, vua: { bui: 1, den: 1 }, 
 export const GIU_BAM = ['giu', 'bam'];
 // giamChuyenDong null: theo thiết lập giảm chuyển động của máy. Toàn màn hình không lưu: trình duyệt chỉ cho bật khi người chơi bấm.
 export const MAC_DINH = Object.freeze({ coGiaoDien: 1, giamChuyenDong: null, nhanVat: 'viet', goiY: true, doSang: 60,
-  chatLuong: 'vua', nhapNhay: false, giuBam: 'giu', amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
+  chatLuong: 'vua', chatTay: false, nhapNhay: false, giuBam: 'giu', amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
 const AM = ['amTong', 'amNhac', 'amHieuUng', 'amCanhBao', 'amGiong'];
 let hien = { ...MAC_DINH };
 let noiLuu = null;
+let cham = false; // trình duyệt vẽ bằng CPU, main.mjs đo lúc mở
+let tuNhe = false; // máy vẽ không kịp nên tự vào Nhẹ máy, core/tu-ha.mjs
 
 export function napCaiDat(storage) {
   noiLuu = storage ?? null;
@@ -24,6 +26,7 @@ export function napCaiDat(storage) {
     if (Number.isFinite(d.doSang) && d.doSang >= DO_SANG.min && d.doSang <= DO_SANG.max) hien.doSang = d.doSang;
     if (NHAN_VAT.some(([id]) => id === d.nhanVat)) hien.nhanVat = d.nhanVat;
     if (Object.hasOwn(CHAT_LUONG, d.chatLuong)) hien.chatLuong = d.chatLuong;
+    hien.chatTay = d.chatTay === true || hien.chatLuong !== MAC_DINH.chatLuong; // bản lưu cũ chưa có dấu chọn tay
     if (typeof d.nhapNhay === 'boolean') hien.nhapNhay = d.nhapNhay;
     if (GIU_BAM.includes(d.giuBam)) hien.giuBam = d.giuBam;
     for (const k of AM) if (Number.isFinite(d[k]) && d[k] >= 0 && d[k] <= 100) hien[k] = d[k];
@@ -36,9 +39,14 @@ export const goiY = () => hien.goiY; // chỉ dẫn người mới
 export const doSang = () => hien.doSang; // độ sáng cảnh, 40 đến 100
 /** Hệ số nhân sáng của cảnh. */
 export const heSoSang = () => hien.doSang / 60;
-export const chatLuong = () => hien.chatLuong;
-export const mucBui = () => CHAT_LUONG[hien.chatLuong].bui; // Cân bằng là 1
-export const mucDen = () => CHAT_LUONG[hien.chatLuong].den;
+/** Trình duyệt không dùng card đồ họa: tự vào Nhẹ máy, trừ khi người chơi đã tự chọn mức (GD-129). */
+export const mayCham = () => cham;
+export const datMayCham = (v) => { cham = v; };
+export const datTuNhe = (v) => { tuNhe = v; };
+export const tuChonMuc = () => hien.chatTay;
+export const chatLuong = () => ((cham || tuNhe) && !hien.chatTay ? 'nhe' : hien.chatLuong);
+export const mucBui = () => CHAT_LUONG[chatLuong()].bui; // Cân bằng là 1
+export const mucDen = () => CHAT_LUONG[chatLuong()].den;
 export const giamNhapNhay = () => hien.nhapNhay;
 /** Mức âm từng nhóm, 0 tới 100 (GD-127). */
 export const mucAm = () => ({ tong: hien.amTong, nhac: hien.amNhac, hieuUng: hien.amHieuUng, canhBao: hien.amCanhBao, giong: hien.amGiong });
@@ -49,6 +57,6 @@ export const giamChuyenDong = () => hien.giamChuyenDong
   ?? ((hoiMay ??= globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null)?.matches ?? false);
 
 export function datCaiDat(them) {
-  hien = { ...hien, ...them };
+  hien = { ...hien, ...('chatLuong' in them && { chatTay: true }), ...them };
   try { noiLuu?.setItem(KHOA_CAI_DAT, JSON.stringify(hien)); } catch { /* đầy hay bị chặn: giữ trong phiên */ }
 }

@@ -48,7 +48,7 @@ Tranh dáng đẹp (nghiêng, đang bước, giơ tay) vẫn cần để giữ t
 | Ghép vào cảnh 2D | Vẽ nhân vật ra một canvas trong suốt riêng, rồi đặt vào cảnh như một hình sprite. Nhờ vậy thứ tự che nhau, lỗ khoét và bóng giữ nguyên code hiện có |
 | Góc nhìn | Camera trực giao theo đúng `yawDeg`, `pitchDeg` của `ctx.camera`, nên xoay camera thì nhân vật vẫn đúng |
 | Động tác | `viec.mjs` đọc `ctx` ra việc đang làm, `dang.mjs` ra góc khớp: lơ lửng, cử chỉ riêng khi đứng yên 5 giây, lấy đà, bay, vào cua, hãm, Dash, giữ luồng Tether, giật súng, khoan, cắt, nhặt, mở hòm, kéo buồng, Recall, uống Oxy, trúng đòn, choáng, ngạt, và đứng, đi, bưng, giao ở cảng. Không đổi mô phỏng |
-| Máy không có WebGL | Vẽ trụ như hiện nay |
+| Máy không có WebGL, vừa mất WebGL, hay model về muộn | Vẽ bằng hình 2D chụp sẵn từ model: `src/nhan-vat/hinh-2d.mjs`, 8 hướng, đứng, đi, chạy, bay, lao (GD-129). Đổi model, bộ đồ hay dáng đi thì chụp lại: `node tools/nhan-vat-3d/chup-2d.mjs`. Kiểm bằng ván thật: `node tools/nhan-vat-3d/kiem-du-phong.mjs` |
 
 Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 KB) và `three.core.js` (1,5 MB), đặt trong `greybox-web/thu-vien/`. Lead cho tải 2026-12-23, đã đặt sẵn, tải từ npm, mã băm khớp. Không sửa hai file này. Bộ gom Artifact (`artifact/gom.mjs`) đã lấy thư mục này (2026-12-24).
 

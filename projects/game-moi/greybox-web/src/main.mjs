@@ -6,8 +6,11 @@ import { createInput, createBamGiu } from './core/input.mjs';
 import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
-import { taoNhanVat } from './nhan-vat/index.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { taoNhanVat, coTangToc, taiAnh } from './nhan-vat/index.mjs';
+import { createTuHa } from './core/tu-ha.mjs';
+import { nong } from './render/nong.mjs';
+import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
@@ -72,6 +75,7 @@ async function main() {
     return (await goi.get(canh))[ten];
   };
   const images = createImageStore({
+    noi: noiHinh,
     // Chờ sự kiện load, không dùng img.decode(): ở tab nền decode không bao giờ xong.
     load: async (file) => {
       const src = await noiHinh(file);
@@ -97,10 +101,20 @@ async function main() {
   const loading = napHinh();
   // Máy chủ Demo báo file cảnh vừa lưu thì nạp lại hình, người chơi đứng nguyên chỗ. Bản Artifact không có.
   if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) new EventSource('canh-moi').onmessage = napHinh;
-  await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-  // Việt và Niamh 3D. Chưa nạp xong hay máy không có WebGL thì vẽ trụ.
-  taoNhanVat({ makeCanvas }).then((nv) => { nv?.dungSan(nhanVat()); ctx.render.nhanVat = nv; });
+  // Việt và Niamh 3D. Hình 2D chụp sẵn luôn nạp kèm, thay vào khi không có card đồ họa, khi model về muộn hay WebGL vừa mất.
+  datMayCham(!coTangToc(makeCanvas));
+  // shortcut: mất WebGL mà 5 giây trình duyệt chưa tự trả lại thì dựng mới đúng một lần mỗi lần mất, thêm lượt thử nếu có người gặp máy mất lâu hơn
+  const dung3D = () => taoNhanVat({ makeCanvas, khiMat: () => setTimeout(() => { if (ctx.render.nhanVat?.mat) dung3D(); }, 5000) })
+    .then((nv) => { if (!nv) return; nv.dungSan(nhanVat()); ctx.render.nhanVat = nv; });
+  const thuLai = (ten) => taiAnh(ten).catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(() => taiAnh(ten)));
+  const nguoi2d = taoHinh2D({ makeCanvas, napAnh: thuLai }).then((n) => { ctx.render.nguoi2d = n; }).catch((err) => console.warn(err.message));
+  const nguoi3d = mayCham() ? null : dung3D();
+  await Promise.race([Promise.all([loading, nguoi3d]), new Promise((done) => { setTimeout(done, IMAGE_WAIT_MS); })]);
+  if (!ctx.render.nhanVat) await nguoi2d;
+  if (!ctx.render.nhanVat && !ctx.render.nguoi2d) await nguoi3d;
+  if (!ctx.render.nhanVat && !ctx.render.nguoi2d) throw new Error('không tải được hình nhân vật, hãy tải lại trang');
+  document.getElementById('tai')?.remove();
   const renderer = createRenderer(canvas, ctx, {
     makeCanvas,
     images,
@@ -219,10 +233,20 @@ async function main() {
   const overview = query.get('xem') === 'map';
   if (overview) ctx.render.addOverlay(drawChunks);
 
+  // Hạ độ nét chỉ đụng khung vẽ cảnh, chữ và nút là DOM nên vẫn nét. Người chơi tự chọn mức thì không tự đổi.
+  const datNet = (net) => { const w = Math.round(SCREEN_W * net); if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round(SCREEN_H * net); } };
+  const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { dau: 3, san: 3 } : undefined);
+
+  let noiCu = {};
   let last = performance.now();
   const times = [];
   let broken = false;
   const frame = (now) => {
+    if (tuChonMuc()) datNet(mayCham() && chatLuong() === 'nhe' ? 0.5 : 1); else {
+      const doiNoi = ctx.map !== noiCu.map || ctx.game?.where !== noiCu.where;
+      noiCu = { map: ctx.map, where: ctx.game?.where };
+      tuHa(now - last, doiNoi || nong.dangCho?.() > 0);
+    }
     const seconds = Math.min(0.25, (now - last) / 1000);
     last = now;
     try {
@@ -251,7 +275,8 @@ async function main() {
         banner(`Lỗi: ${err.message}`);
       }
     }
-    requestAnimationFrame(frame);
+    // Màn tần số cao: hẹn giờ rồi mới xin khung kế, nhịp vẽ còn 60 tới 100 mỗi giây (165 Hz còn 82, 144 còn 72). Xin khung mà không vẽ gì thì Edge bóp còn 1 khung mỗi giây.
+    setTimeout(() => requestAnimationFrame(frame), Math.max(0, 9 - (performance.now() - now)));
   };
   requestAnimationFrame(frame);
   // Để xem số đo từ console.

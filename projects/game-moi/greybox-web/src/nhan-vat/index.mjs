@@ -1,5 +1,5 @@
 // Vẽ Việt và Niamh bằng three.js ra canvas riêng rồi đặt vào cảnh 2D như một hình sprite. Đặc tả: NHAN-VAT-3D.md.
-// Không có WebGL thì taoNhanVat trả null, chỗ gọi vẽ trụ như cũ.
+// Không có WebGL thì taoNhanVat trả null, render/nguoi.mjs vẽ bằng hình 2D chụp sẵn (hinh-2d.mjs).
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, congXung, datDang, gocMat, DANG_THANG } from './dang.mjs';
@@ -15,14 +15,21 @@ const NUA_SUNG = 1.1; // đang cầm vũ khí 3D thì nới ra cho đủ nòng
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
 const RAD = Math.PI / 180;
 
-const taiAnh = (ten) => new Promise((xong, hong) => {
+/** Trình duyệt có vẽ bằng card đồ họa không. Tắt tăng tốc phần cứng hay chỉ có WebGL giả bằng CPU thì là không. */
+export function coTangToc(makeCanvas) {
+  const gl = makeCanvas(1, 1).getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension('WEBGL_lose_context')?.loseContext(); // trả ngữ cảnh thử lại cho trình duyệt
+  return !!gl;
+}
+
+export const taiAnh = (ten) => new Promise((xong, hong) => {
   const im = new Image();
   im.onload = () => xong(im);
   im.onerror = () => hong(new Error(`không tải được ${ten}.webp`));
   im.src = `anh/nhan-vat/${ten}.webp`; // theo trang, như mọi hình khác
 });
 
-export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js'), napAnh = taiAnh }) {
+export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js'), napAnh = taiAnh, khiMat = () => {} }) {
   let T;
   let gl;
   let mat = false;
@@ -33,10 +40,10 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     const tens = Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map((bo) => HINH(id, bo)));
     await Promise.all(tens.map(async (ten) => { anh[ten] = await napAnh(ten); }));
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mat = true; });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); mat = true; khiMat(); });
     canvas.addEventListener('webglcontextrestored', () => { mat = false; });
   } catch (err) {
-    console.warn(`Không dựng được nhân vật 3D, vẽ trụ: ${err.message}`);
+    console.warn(`Không dựng được nhân vật 3D, dùng hình 2D: ${err.message}`);
     return null;
   }
   gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
@@ -112,8 +119,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   return {
     /** Dựng và vẽ thử sẵn cả hai bộ đồ của một người lúc đang mở game, để lần đầu bước ra ngoài không khựng. */
     dungSan(id) { NUA = NUA_TRON; for (const bo of ['tram', 'ngoai']) { chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 }); if (bo === 'ngoai') { const m = kho.get(`${id}|ngoai`); for (const g of Object.values(m.sung)) g.visible = true; gl.render(canh, ong); for (const g of Object.values(m.sung)) g.visible = false; } } },
+    get mat() { return mat; }, // vừa mất WebGL, chờ dựng lại
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
-    // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
+    // Trả false nếu lúc này không vẽ được.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
