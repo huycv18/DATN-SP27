@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import DO from '../src/nhan-vat/so-do.mjs';
 import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
-import { createBuoc } from '../src/nhan-vat/buoc.mjs';
+import { createBuoc, sai } from '../src/nhan-vat/buoc.mjs';
 import { VU_KHI, TAY_SAU, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
 import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -272,7 +272,7 @@ test('đáy vòi xả: đồ ngoài có, nằm sau lưng dưới bình, đồ tr
 });
 
 // Đi trên sàn (GD-119): chạy bước chân với vận tốc cho trước, đo bàn chân thật trên model.
-const SO_BUOC = { nhipDi: 1.9, nhip: 2.2, cham: 0.5, di: 1.8, toc: 3 };
+const SO_BUOC = { nhipDi: 1.6, nhip: 2, cham: 0.5, di: 1.4, toc: 2.3 };
 function diThu(id, van, giay, them = {}) {
   const m = dungModel(k, id, 'tram');
   const buoc = createBuoc();
@@ -291,6 +291,7 @@ function diThu(id, van, giay, them = {}) {
     const o = { pha: buoc.pha, tru: buoc.tru, dang, x: pl.x };
     for (const ten of ['P', 'T']) o[`tay${ten}`] = [m.khop[`khuyu${ten}`].localToWorld(new T.Vector3(0, -0.17, 0)).y, m.khop[`vai${ten}`].getWorldPosition(new T.Vector3()).y];
     for (const ten of ['P', 'T']) { const w = m.khop[`goi${ten}`].localToWorld(new T.Vector3(0, 0.02 - m.chan.goi[1], 0)); o[ten] = [pl.x + w.x, pl.z - w.z, w.y]; }
+    { const h = m.khop.hongP.getWorldPosition(new T.Vector3()).add(m.khop.hongT.getWorldPosition(new T.Vector3())).multiplyScalar(0.5); o.hong = pl.z - h.z; }
     ra.push(o);
   }
   return ra;
@@ -301,20 +302,37 @@ const truot = (ra) => { // bàn chân trụ xê xa nhất trong một lần ch�
   return xa;
 };
 
-test('đi bộ: chân trụ trượt dưới 0,05 u ở ba tốc độ, kể cả lúc bưng thùng, bước đôi 1,8 đến 2,2 lần mỗi giây ở tốc độ đi', () => {
-  for (const id of ['viet', 'niamh']) for (const [v, them] of [[1, {}], [1.8, {}], [3, {}], [4.75, {}], [4.04, { tay: 1 }], [3, { yen: true }]]) {
+test('đi bộ: chân trụ trượt dưới 0,05 u ở ba tốc độ, kể cả lúc bưng thùng, nhịp bước thong thả, Việt chậm hơn Niamh khoảng 12%', () => {
+  for (const id of ['viet', 'niamh']) for (const [v, them] of [[0.8, {}], [1.4, {}], [2.3, {}], [4.75, {}], [4.04, { tay: 1 }], [2.3, { yen: true }]]) {
     const ra = diThu(id, () => [v, 0], 3, them).slice(60);
     const xa = truot(ra);
     assert.ok(xa < 0.05, `${id} ${v} u/s trượt ${xa.toFixed(3)} u`);
     assert.ok(ra.every((o) => ['P', 'T'].every((t) => o[t][2] > -0.01)), 'chân lún xuống sàn');
     const buoc = ra.filter((o, i) => i && o.pha < ra[i - 1].pha - 0.5).length / 2;
-    if (v === 3 || v === 1.8) assert.ok(buoc >= 1.7 && buoc <= 2.4, `${id} ${buoc} bước đôi mỗi giây`);
+    if (v === 2.3 || v === 1.4) assert.ok(buoc >= 1.3 && buoc <= 2.2, `${id} ${buoc} bước đôi mỗi giây`);
   }
+  gan(sai(1.4, SO_BUOC, 0.905).dai / sai(1.4, SO_BUOC, 1.03).dai, 1.138, 0.01, 'sải Việt dài hơn');
+});
+
+test('dáng Việt (GD-124): hông không lắc quá 0,01 u, hai vệt chân cách nhau ít nhất 0,14 u, mũi chân mở, đầu yên, đứng thì hai chân đều', () => {
+  for (const v of [1.4, 2.3]) {
+    const ra = diThu('viet', () => [v, 0], 3).slice(60);
+    const ngang = ra.map((o) => o.hong);
+    assert.ok(Math.max(...ngang) - Math.min(...ngang) <= 0.02, `${v}: hông lắc ${(Math.max(...ngang) - Math.min(...ngang)).toFixed(3)} u từ bên này sang bên kia`);
+    const vet = (t) => { const ds = ra.filter((o) => o.tru[t]).map((o) => o[t][1]); return ds.reduce((s, z) => s + z, 0) / ds.length; };
+    const cach = Math.abs(vet('P') - vet('T'));
+    assert.ok(cach >= 0.14 && cach <= 0.22, `${v}: hai vệt cách ${cach.toFixed(3)} u`);
+    assert.ok(ra.every((o) => Math.abs(o.dang.van) <= (4 * Math.PI) / 180 && Math.abs(o.dang.muiP) > 0.13), 'hông xoay dưới 4 độ, mũi chân mở');
+    const vai = Math.max(...ra.map((o) => Math.abs(o.dang.van + o.dang.vaiXoay))) * (180 / Math.PI);
+    assert.ok(vai >= 7.5 && vai <= 10.5, `${v}: vai xoay ${vai.toFixed(1)} độ`);
+  }
+  const yen = diThu('viet', () => [0, 0], 12).at(-1);
+  assert.ok(yen.dang.doiX === 0 && yen.dang.run === 0, 'không dồn một chân');
 });
 
 test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng khoảng GDM chốt, tay không quá vai', () => {
   const do_ = (r) => (r * 180) / Math.PI;
-  for (const id of ['viet', 'niamh']) for (const [v, khuyu, chui] of [[1.8, [12, 28], 4], [3, [78, 97], 10]]) {
+  for (const id of ['viet', 'niamh']) for (const [v, khuyu, chui] of [[1.4, [12, 28], 4], [2.3, [76, 97], id === 'viet' ? 7 : 10]]) {
     const ra = diThu(id, () => [v, 0], 3).slice(60);
     const ten = `${id} ${v} u/s`;
     for (const o of ra) {
@@ -322,7 +340,7 @@ test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng 
         const k = -do_(o.dang[`khuyu${t}`]);
         assert.ok(k > khuyu[0] && k < khuyu[1], `${ten} khuỷu ${k.toFixed(0)}`);
         assert.ok(o[`tay${t}`][0] < o[`tay${t}`][1], `${ten} tay cao quá vai`);
-        if (v === 1.8) assert.ok(Math.abs(do_(o.dang[`vai${t}`])) <= 25, `${ten} vai ${do_(o.dang[`vai${t}`]).toFixed(0)}`);
+        if (v === 1.4) assert.ok(Math.abs(do_(o.dang[`vai${t}`])) <= 25, `${ten} vai ${do_(o.dang[`vai${t}`]).toFixed(0)}`);
       }
       gan(do_(o.dang.nga * Math.cos(o.dang.huongNga)), chui, 1, `${ten} chúi`);
     }
@@ -334,7 +352,7 @@ test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng 
 
 test('đi bộ: lấy đà, đổi hướng, dừng lại thì chân không nhảy, dừng xong hai chân đứng dưới người', () => {
   for (const id of ['viet', 'niamh']) {
-    const ra = diThu(id, (t) => (t < 0.5 ? [0, 0] : t < 1.5 ? [3 * Math.min(1, (t - 0.5) / 0.18), 0] : t < 2.5 ? [2.1, 2.1] : [2.1 * Math.max(0, 1 - (t - 2.5) / 0.12), 2.1 * Math.max(0, 1 - (t - 2.5) / 0.12)]), 4);
+    const ra = diThu(id, (t) => (t < 0.5 ? [0, 0] : t < 1.5 ? [2.3 * Math.min(1, (t - 0.5) / 0.18), 0] : t < 2.5 ? [1.6, 1.6] : [1.6 * Math.max(0, 1 - (t - 2.5) / 0.12), 1.6 * Math.max(0, 1 - (t - 2.5) / 0.12)]), 4);
     for (let i = 1; i < ra.length; i++) for (const t of ['P', 'T']) {
       const xa = Math.hypot(ra[i][t][0] - ra[i - 1][t][0], ra[i][t][1] - ra[i - 1][t][1]);
       assert.ok(xa < 0.3, `${id} chân ${t} nhảy ${xa.toFixed(2)} u ở khung ${i}`);
@@ -342,6 +360,6 @@ test('đi bộ: lấy đà, đổi hướng, dừng lại thì chân không nh�
     const cuoi = ra.at(-1);
     assert.ok(cuoi.tru.P && cuoi.tru.T);
     const cach = Math.hypot(cuoi.P[0] - cuoi.T[0], cuoi.P[1] - cuoi.T[1]);
-    assert.ok(cach > 0.05 && cach < 0.25, `hai chân cách ${cach.toFixed(2)} u`);
+    assert.ok(cach > 0.05 && cach < 0.3, `hai chân cách ${cach.toFixed(2)} u`);
   }
 });

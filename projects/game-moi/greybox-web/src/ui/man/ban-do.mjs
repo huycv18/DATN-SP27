@@ -8,8 +8,13 @@ export const id = 'ban-do';
 export function dung(mo) {
   const khung = el('div', 'khung');
   for (const [k, v] of Object.entries({ left: mo.khung?.x ?? 58, top: mo.khung?.y ?? 112, width: mo.khung?.w ?? 1464, height: mo.khung?.h ?? 910 })) khung.style[k] = `${v}px`;
+  // Chân màn sát mép dưới khung. Khung của Cinder cao hơn nên dòng nhắc đè lên mép khung.
+  const chan = el('div', 'chan', [[['Lăn chuột', '+', '-'], 'Phóng'], [['Giữ chuột trái'], 'Kéo'], [['0'], 'Trọn bản đồ']]
+    .map(([ds, chu]) => el('span', 'ui-phim-day', [ds.map((v) => phim(v)), el('span', null, chu)])));
+  chan.style.left = khung.style.left;
   return el('div', 'ui-ban-do', [
     khung,
+    chan,
     el('h1', null, 'Bản đồ'),
     el('div', 'ui-phu dong', [phim('M'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
     panel({

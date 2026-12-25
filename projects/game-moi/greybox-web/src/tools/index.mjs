@@ -6,7 +6,7 @@ import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -41,7 +41,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   const trang = {
     chunk: false, marker: false, chonLop: false, corridor: false, banKinh: false, thuoc: false, diem: [], chuot: null,
-    banDoMo: false, che: false, bang: false,
+    banDoMo: false, phongMap: {}, che: false, bang: false,
     suong: null, suongCanh: {}, anh: null, anhVat: null, doPhanGiai: DO_PHAN_GIAI, mapCu: null,
     mapChon: { layout: 'fallback', seed: null }, mapNhap: { layout: 'fallback', seed: 1 },
     // Chế độ Chơi: màn mở đầu, màn trạm.
@@ -319,16 +319,52 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     },
   };
 
+  // ---- Phóng World Map: lăn chuột quanh con trỏ, + và -, 0 về trọn bản đồ, giữ chuột trái kéo. Nhớ tới khi tải lại trang.
+  const khungMap = () => khungBanDo(ctx, 'world_map');
+  const dichMap = () => trang.phongMap[khoaPhong(ctx.map)]?.dich ?? TRON_MAP;
+  const datMap = (dich, em = true) => {
+    const khoa = khoaPhong(ctx.map);
+    const luc = performance.now() / 1000;
+    trang.phongMap[khoa] = { tu: em && !giamChuyenDong() ? phongNay(trang.phongMap[khoa], luc) : dich, dich, luc };
+  };
+  // Con trỏ trên khung bản đồ thì trả tọa độ màn. Bấm và lăn ở đó là của bản đồ, không bắn, không đổi dụng cụ.
+  const troMap = (e) => {
+    if (!trang.banDoMo || !ctx.map) return null;
+    const [d, k] = [sangMan(e), khungMap()];
+    return d.x >= k.x && d.x <= k.x + k.w && d.y >= k.y && d.y <= k.y + k.h ? d : null;
+  };
+  let keoMap = null;
+  cua.addEventListener('wheel', (e) => {
+    const d = e.deltaY && !ctx.camera.panelOpen && troMap(e);
+    if (!d) return;
+    e.stopImmediatePropagation();
+    const nac = e.deltaMode ? Math.sign(e.deltaY) : Math.max(-1, Math.min(1, e.deltaY / 100)); // bàn di chuột gửi từng mẩu nhỏ
+    datMap(phongQuanh(dichMap(), khungMap(), 1.25 ** -nac, d.x, d.y));
+  }, { capture: true, passive: true });
+  cua.addEventListener('mousedown', (e) => {
+    const d = e.button === 0 && troMap(e);
+    if (!d) return;
+    e.stopImmediatePropagation();
+    keoMap = d;
+  }, true);
+
   // World Map mở thì mũi tên đi qua các địa danh, không lái người. Bắt trước phần đọc phím của game.
   cua.addEventListener('keydown', (e) => {
     const buoc = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code];
-    if (!buoc || !trang.banDoMo || e.ctrlKey || e.metaKey || e.altKey) return;
+    const lan = { Equal: 1.25, NumpadAdd: 1.25, Minus: 0.8, NumpadSubtract: 0.8, Digit0: 0, Numpad0: 0 }[e.code];
+    if ((!buoc && lan === undefined) || !trang.banDoMo || !ctx.map || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => v.ten);
+    if (!buoc) { datMap(phongQuanh(dichMap(), khungMap(), lan)); return; }
+    const ds = diaDanhDaBiet(ctx, trang.suong);
     if (!ds.length) return;
-    const i = ds.indexOf(trang.chonMap);
-    trang.chonMap = ds[i < 0 ? (buoc > 0 ? 0 : ds.length - 1) : (i + buoc + ds.length) % ds.length];
+    const i = ds.findIndex((v) => v.ten === trang.chonMap);
+    const v = ds[i < 0 ? (buoc > 0 ? 0 : ds.length - 1) : (i + buoc + ds.length) % ds.length];
+    trang.chonMap = v.ten;
+    // Đang phóng thì đưa chỗ vừa chọn vào giữa khung, không thì có khi nó ở ngoài.
+    const [{ ti }, k, tam] = [dichMap(), khungMap(), tamWorldMap(ctx, trang.suong)];
+    const d = xoayBanDo(v.x - tam.x, v.z - tam.z, k.tiLe, ctx.camera.yawDeg ?? 45);
+    if (ti > 1) datMap(giuTrongMap({ ti, x: k.w / 2 - (k.w / 2 + d.x) * ti, y: k.h / 2 - (k.h / 2 + d.y) * ti }, k));
   }, true);
 
   const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
@@ -349,6 +385,12 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   });
   cua.addEventListener('mousemove', (e) => {
     trang.chuotMap = trang.banDoMo ? sangMan(e) : null;
+    if (!trang.banDoMo || !(e.buttons & 1)) keoMap = null;
+    if (keoMap) {
+      const [p, d] = [dichMap(), trang.chuotMap];
+      datMap(giuTrongMap({ ti: p.ti, x: p.x + d.x - keoMap.x, y: p.y + d.y - keoMap.y }, khungMap()), false);
+      keoMap = d;
+    }
     if (!trang.thuoc || e.target !== man) return;
     const d = sangMan(e);
     trang.chuot = ctx.camera.toWorld(d.x, d.y);

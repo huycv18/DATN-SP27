@@ -89,8 +89,15 @@ function tocDai(k, khop, cho, them) {
   });
 }
 
+// Bàn tay nắm hờ: rút ngắn từ cổ tay xuống và dày lên, thay cho bàn tay xòe trong tranh (GD-124, Việt đồ trạm).
+const namTay = (b) => {
+  const [co, giua] = [b.hang[0][0], b.hang[0]];
+  return { ...b, mu: 2.8, hang: b.hang.map(([y, x, rx, z, rz], i, ds) => { const day = Math.sin((Math.PI * (i + 1.5)) / (ds.length + 1.5)); return [co + (y - co) * 0.62, giua[1] + (x - giua[1]) * 0.5, Math.max(rx, giua[2]) * (0.95 + 0.3 * day), giua[3] + (z - giua[3]) * 0.4, Math.max(rz, giua[4]) * (0.95 + 0.45 * day)]; }) };
+};
+
 export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
-  const so = DO[HINH(id, bo)];
+  const goc = DO[HINH(id, bo)];
+  const so = id === 'viet' && bo === 'tram' ? { ...goc, boPhan: goc.boPhan.map((b) => (/^ban-tay/.test(b.ten) ? namTay(b) : b)) } : goc;
   const r = RIENG[id];
   const { khop, cho } = khungKhop(k, so.khop);
   const theoKhop = {};

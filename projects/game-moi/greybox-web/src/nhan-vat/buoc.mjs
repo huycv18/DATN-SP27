@@ -7,14 +7,16 @@ const TAU = Math.PI * 2;
 const DE = 0.02; // chỗ đo bàn chân, trên đế một chút, theo chiều cao người
 
 // Kiểu đi riêng (GD-119). nhun: nhân độ nhún của hông, vai: vai xoay ngược hông, lac: hông đánh, tay: tay vung, cao: nhấc chân, rong: hai chân cách nhau, nhip: nhân nhịp bước.
+// Việt (GD-124): người khỏe, nặng, bước chắc. Hông gần như đứng yên, lực đi từ vai. rongDung: hai chân lúc đứng, mui: mũi chân mở ra (rad), vaiThem: khớp vai xoay thêm so với hông, xoeTay: tay buông cách thân, tayChay: tay vung lúc chạy, lun: thân lún khi gót chạm sàn, dau: đầu gật theo nhịp, don: đứng lâu có dồn chân không.
 const KIEU = {
-  viet: { nhun: 1.15, vai: 0.15, lac: 0.02, tay: 0.38, cao: 0.05, rong: 1.25, nhip: 0.97 },
-  niamh: { nhun: 0.85, vai: 0.1, lac: 0.045, tay: 0.32, cao: 0.055, rong: 0.8, nhip: 1.03 },
+  viet: { nhun: 0.7, vai: 0.06, lac: 0.002, tay: 0.29, cao: 0.045, rong: 1.75, nhip: 0.905, rongDung: 2.3, mui: 0.175, vaiThem: 0.1, xoeTay: 0.3, tayChay: 0.45, lun: 0.0135, dau: 0.2, don: false },
+  niamh: { nhun: 0.85, vai: 0.1, lac: 0.045, tay: 0.32, cao: 0.055, rong: 0.8, nhip: 1.03, rongDung: 0.8, mui: 0, vaiThem: 0, xoeTay: 0, tayChay: 0.52, lun: 0, dau: 1, don: true },
 };
 
 /** Sải bước đôi (u) và phần chạm đất của mỗi chân ở tốc độ v. so: { di, toc: tốc độ đi bộ và chạy nhẹ, nhipDi, nhip: bước đôi mỗi giây ở hai tốc độ đó, cham: u một chân ở trên đất }. */
 export function sai(v, so, nhip = 1) {
-  const f = v < so.di ? tron(1.1, so.nhipDi, v / so.di) : tron(so.nhipDi, so.nhip, kep((v - so.di) / (so.toc - so.di), 0, 1));
+  // Nhanh hơn chạy nhẹ (ở Cảng) thì vừa sải dài vừa bước nhanh hơn, không nhảy từng bước dài.
+  const f = v < so.di ? tron(1.1, so.nhipDi, v / so.di) : tron(so.nhipDi, so.nhip, kep((v - so.di) / (so.toc - so.di), 0, 1)) * Math.max(1, v / so.toc) ** 0.35;
   const dai = Math.max(0.12, v / (f * nhip));
   return { dai, cham: Math.min(0.64, so.cham / dai) };
 }
@@ -72,13 +74,14 @@ export function createBuoc() {
     dat(d, pl, m, dt, { id = 'viet', so, tay = 0, yen = false } = {}) {
       const k = KIEU[id] ?? KIEU.viet;
       const { cao, chan: khop } = m;
-      const rong = Math.abs(khop.hong[0]) * cao * k.rong;
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const di = v > 0.12;
+      const rong = Math.abs(khop.hong[0]) * cao * (di ? k.rong : k.rongDung);
+      const lech0 = k.don ? 0.03 : 0; // chân trước chân sau lúc đứng
       const [dx, dz] = cu ? [pl.x - cu.x, pl.z - cu.z] : [0, 0];
       const ds = Math.hypot(dx, dz);
       if (!cu || ds > 1) { // vừa hiện ra hay nhảy chỗ: hai chân đứng dưới người
-        for (const [ten, , ben] of TEN) { const [x, z] = thang(d.goc, ben, rong, ben * 0.03); chan[ten] = { tru: true, x: pl.x + x, z: pl.z + z, giay: 0 }; }
+        for (const [ten, , ben] of TEN) { const [x, z] = thang(d.goc, ben, rong, ben * lech0); chan[ten] = { tru: true, x: pl.x + x, z: pl.z + z, giay: 0 }; }
         manh = di ? 1 : 0;
       }
       cu = { x: pl.x, z: pl.z };
@@ -93,7 +96,7 @@ export function createBuoc() {
       for (const [ten, lech, ben] of TEN) {
         const c = chan[ten];
         const p = (pha + lech) % 1;
-        const [tx, tz] = thang(d.goc, ben, rong, di ? 0 : ben * 0.03);
+        const [tx, tz] = thang(d.goc, ben, rong, di ? 0 : ben * lech0);
         const a = hien.cham * hien.dai * 0.39; // chạm đất gần người, rời đất ở xa sau lưng
         const dich = di ? [tx + (pl.vx / v) * a, tz + (pl.vz / v) * a] : [tx, tz];
         const nhac = () => Object.assign(c, { tru: false, tu: c.nay ?? [c.x - pl.x, c.z - pl.z], nay: null, tuCao: c.y ?? DE, nhac: di ? Math.min(p, 0.9) : 0, giay: 0, theoGiay: !di });
@@ -133,14 +136,17 @@ export function createBuoc() {
       d.nang = -0.003 - manh * tron(0.006, -0.011, chay) + lac * k.nhun * nhun * tron(0.007, -0.0095, chay);
       d.run = lac * k.lac * Math.sin(TAU * pha);
       d.van = -lac * k.vai * song;
-      if (!yen && dung > 2) { // đứng lâu thì dồn sang chân kia, 5 giây một lần
+      d.vaiXoay = -lac * k.vaiThem * song;
+      if (k.lun) for (const [, lech] of TEN) { const p = (pha + lech) % 1; if (p < 0.16) d.nang -= lac * k.lun * Math.sin((Math.PI * p) / 0.16); }
+      d.dang += k.xoeTay * (1 - tay) * (1 - 0.35 * chay);
+      if (k.don && !yen && dung > 2) { // đứng lâu thì dồn sang chân kia, 5 giây một lần
         const s = kep(Math.sin(((dung - 2) * Math.PI) / 5) * 3, -1, 1) * kep((dung - 2) / 1, 0, 1);
         const [fx, fz] = [Math.sin(d.goc), -Math.cos(d.goc)];
         d.doiX = -fz * 0.022 * s;
         d.doiZ = -fx * 0.022 * s;
         d.run = 0.022 * s;
       } else { d.doiX = 0; d.doiZ = 0; }
-      const vung = manh * tron(k.tay, 0.52, chay) * (1 - tay) * (yen ? 0.6 : 1);
+      const vung = manh * tron(k.tay, k.tayChay, chay) * (1 - tay) * (yen ? 0.6 : 1);
       const gap = manh * (1 - tay) * tron(0.2, 1.38, chay); // khuỷu: đi khoảng 20 độ, chạy khoảng 88 độ
       const songTay = Math.cos(TAU * (pha - 0.04));
       d.vaiP += vung * songTay + 0.16 * chay * (1 - tay);
@@ -157,15 +163,22 @@ export function createBuoc() {
         d.tocZ.push(kep(0.5 * Math.sin(treo[i] - truoc), -0.3, 0.3) + lac * (0.03 + 0.035 * i) * Math.sin(TAU * pha - 0.6 - 0.85 * i));
         d.tocX.push(lac * (0.03 + 0.045 * i) * Math.sin(TAU * 2 * pha - 0.9 * i));
       }
-      d.dauX += lac * 0.03 * nhun;
-      d.dauY += lac * k.vai * song * 0.8; // mặt vẫn nhìn thẳng khi vai xoay
+      d.dauX += lac * 0.03 * k.dau * nhun;
+      d.dauY += lac * k.vai * song * (k.dau < 1 ? 1 : 0.8); // mặt vẫn nhìn thẳng khi vai xoay
       for (const [ten] of TEN) {
         const f = dat_[ten];
         const s = ten === 'P' ? 1 : -1;
-        const g = gocChan(vaoThan(f.x, f.z, f.y, d, cao), { hong: [khop.hong[0] * s, khop.hong[1], khop.hong[2]], goi: khop.goi });
+        // Mũi chân mở: xoay chỗ đặt chân ngược lại quanh khớp hông rồi mới giải, để bàn chân vẫn nằm đúng chỗ ghim.
+        const mui = (ten === 'P' ? -1 : 1) * k.mui;
+        const p = vaoThan(f.x, f.z, f.y, d, cao);
+        const [hx, hz] = [p[0] - khop.hong[0] * s, p[2] - khop.hong[2]];
+        p[0] = khop.hong[0] * s + hx * Math.cos(mui) - hz * Math.sin(mui);
+        p[2] = khop.hong[2] + hx * Math.sin(mui) + hz * Math.cos(mui);
+        const g = gocChan(p, { hong: [khop.hong[0] * s, khop.hong[1], khop.hong[2]], goi: khop.goi });
         d[`hong${ten}`] = g.h;
         d[`goi${ten}`] = g.g;
         d[`xoe${ten}`] = g.z;
+        d[`mui${ten}`] = mui;
       }
       return d;
     },

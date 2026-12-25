@@ -51,7 +51,7 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
     const tho = v < 0.2 ? nhip * 0.05 : 0;
     const d = { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -tay * 0.12 + tho, vaiT: -tay * 0.12 + tho, khuyuP: -0.15 - tay * 1.42, khuyuT: -0.15 - tay * 1.42, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0, toc: gioi((v - 0.8) / 4, 0, 1) * 0.24 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
     const da = ((viec.gia?.x ?? 0) * (pl.faceX ?? 1) + (viec.gia?.z ?? 0) * (pl.faceZ ?? 0)) / 16; // lấy đà thì chúi thêm, hãm thì thẳng người lại
-    ngaThem(d, 0, Math.max(0, gioi(v / 1.8, 0, 1) * 0.07 + gioi((v - 1.8) / 1.2, 0, 1) * 0.105 + 0.08 * gioi(da, -1, 1)));
+    ngaThem(d, 0, Math.max(0, gioi(v / 1.4, 0, 1) * 0.07 + gioi((v - 1.4) / 0.9, 0, 1) * (id === 'viet' ? 0.052 : 0.105) + 0.08 * gioi(da, -1, 1)));
     // Đầu quay tới hướng muốn đi trước, thân theo sau.
     const lech = pl.nhinX === undefined ? 0 : gocMat(pl.nhinX, pl.nhinZ) - goc;
     d.dauY = gioi(Math.atan2(Math.sin(lech), Math.cos(lech)), -0.8, 0.8);
@@ -167,9 +167,14 @@ export function datDang({ khop }, d) {
   const s2 = Math.sin(d.nga / 2);
   khop.nga.quaternion.set(s2 * Math.cos(d.huongNga), 0, -s2 * Math.sin(d.huongNga), Math.cos(d.nga / 2));
   for (const [ten, s] of [['T', 1], ['P', -1]]) {
+    // Khớp vai xoay quanh trục thân, nhiều hơn hông (buoc.mjs).
+    const vai = khop[`vai${ten}`];
+    const cho = vai.userData.cho ??= vai.position.clone();
+    const [sv, cv] = [Math.sin(d.vaiXoay ?? 0), Math.cos(d.vaiXoay ?? 0)];
+    vai.position.set(cho.x * cv + cho.z * sv, cho.y, cho.z * cv - cho.x * sv);
     khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * (d.dang + d[`dang${ten}`]) - (ten === 'T' ? d.vao : 0));
     khop[`khuyu${ten}`].rotation.x = d[`khuyu${ten}`];
-    khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, d[`xoe${ten}`] ?? s * d.dang * 0.35); // xoe: buoc.mjs tính cho chân ghim trên sàn
+    khop[`hong${ten}`].rotation.set(d[`hong${ten}`], d[`mui${ten}`] ?? 0, d[`xoe${ten}`] ?? s * d.dang * 0.35, 'YXZ'); // xoe, mui: buoc.mjs tính cho chân ghim trên sàn
     khop[`goi${ten}`].rotation.x = d[`goi${ten}`];
   }
   // Đứng và đi chậm thì tóc ôm lưng, chạy thì đuôi lệch khỏi thân tối đa khoảng 20 độ. Tóc chỉ hất ra sau (góc x không âm) và văng ngang phía sau lưng lúc quay người, nên không cắt vào thân.

@@ -390,7 +390,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       for (const den of [...n.den, ...denTam()]) {
         const m = den.manh * den.k;
         if (m < 0.01) continue;
-        const o = khuon.get(den.noi);
+        const o = !den.id.endsWith('-loi-ra') && khuon.get(den.noi); // đèn lối ra nằm ở cửa, ngoài lòng phòng nên không cắt
         const [san, tren] = [diem(cam, den.x, den.z), diem(cam, den.x, den.z, den.h)];
         for (const e of [c, d]) { e.save(); if (o) { ve(e, o.bao); e.clip(); } } // đèn trong phòng không lọt qua vách
         vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));

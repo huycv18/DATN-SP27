@@ -232,7 +232,10 @@ test('Tay cầm: nút thành phím, giữ hướng thì lặp, không có màn t
   assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2, true), ['ArrowDown']);
   assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2.2, true), []);
   assert.deepEqual(docTayCam(pad([], [0, 0.9]), nho, 2.5, true), ['ArrowDown']);
-  docTayCam(pad(), nho, 3, true);
+  docTayCam(pad(), nho, 2.6, true);
+  assert.deepEqual(docTayCam(pad([7]), nho, 2.7, true), ['Equal'], 'cò phải phóng bản đồ');
+  assert.deepEqual(docTayCam(pad([7]), nho, 3.2, true), ['Equal'], 'giữ cò thì phóng tiếp');
+  docTayCam(pad(), nho, 3.3, true);
   assert.deepEqual(docTayCam(pad([0, 5, 14], [1, 1]), nho, 4, false), []);
   assert.deepEqual(docTayCam(pad([9]), nho, 5, false), ['Escape']);
 });

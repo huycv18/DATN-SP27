@@ -1,6 +1,6 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
 import { MAU, MAU_CANVAS, PHONG } from '../ui/mau.mjs';
-import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo, diaDanhDaBiet, xepNhan } from './logic.mjs';
+import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo, diaDanhDaBiet, xepNhan, tamWorldMap, TRON_MAP, khoaPhong, phongNay } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
 import { anhMan, cacVung } from '../ui/hinh-vat.mjs';
 import { nhanVat } from '../data/cai-dat.mjs';
@@ -209,15 +209,22 @@ const dat = (g, khoa, p, co, goc = 0) => {
   return true;
 };
 
-function veBanDo(g, ctx, trang, id, tam) {
+// p: mức phóng của World Map. Hình map phóng theo, dấu và chữ giữ nguyên cỡ.
+function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
   const k = khungBanDo(ctx, id);
+  const tiLe = k.tiLe.map((v) => v * p.ti);
   const tamX = k.x + k.w / 2;
   const tamY = k.y + k.h / 2;
   const yaw = ctx.camera?.yawDeg ?? 45;
-  const chuyen = (x, z) => {
+  const chuaPhong = (x, z) => {
     const d = xoayBanDo(x - tam.x, z - tam.z, k.tiLe, yaw);
     return { x: tamX + d.x, y: tamY + d.y };
   };
+  const chuyen = (x, z) => {
+    const d = chuaPhong(x, z);
+    return { x: k.x + p.x + (d.x - k.x) * p.ti, y: k.y + p.y + (d.y - k.y) * p.ti };
+  };
+  const phu = (anh) => g.drawImage(anh, k.x + p.x, k.y + p.y, k.w * p.ti, k.h * p.ti);
   const khung = (v) => [chuyen(v.minX, v.minZ), chuyen(v.maxX, v.minZ), chuyen(v.maxX, v.maxZ), chuyen(v.minX, v.maxZ)];
   g.save();
   g.beginPath();
@@ -229,7 +236,7 @@ function veBanDo(g, ctx, trang, id, tam) {
   g.clip();
   // Lòng map sáng hơn ngoài viền một bậc, để thấy hình dáng map cả khi chưa khám phá (GDM 2026-12-24).
   const nen = ctx.map.rim?.vien && yaw === 45 && trang.daMo ? anhMan('map:nen') : null;
-  if (nen && id === 'world_map') g.drawImage(nen, k.x, k.y, k.w, k.h);
+  if (nen && id === 'world_map') phu(nen);
   else if (id === 'world_map' && ctx.map.rim?.vien) {
     duong(g, ctx.map.rim.vien.map(([x, z]) => chuyen(x, z)), true);
     g.fillStyle = MAU.panel;
@@ -238,8 +245,8 @@ function veBanDo(g, ctx, trang, id, tam) {
   // Ảnh trong không gian map (chỗ đã mở, rồi vật cản đã mở), vẽ bằng phép chiếu của bản đồ.
   const su = trang.suong;
   const goc = chuyen(su.minX, su.minZ);
-  const ex = xoayBanDo(1, 0, k.tiLe, yaw);
-  const ez = xoayBanDo(0, 1, k.tiLe, yaw);
+  const ex = xoayBanDo(1, 0, tiLe, yaw);
+  const ez = xoayBanDo(0, 1, tiLe, yaw);
   const phuNho = nen && id === 'minimap' ? nenMinimap(g, trang, k, tam, nen, goc, ex, ez) : null;
   g.imageSmoothingEnabled = false;
   for (const [anh, doPhanGiai] of [[trang.anh, 1], [trang.anhVat[id].mo, trang.doPhanGiai]]) {
@@ -250,8 +257,8 @@ function veBanDo(g, ctx, trang, id, tam) {
     g.restore();
   }
   g.imageSmoothingEnabled = true;
-  const suong = phuNho ?? (nen ? tamSuong(trang, k, chuyen) : null);
-  if (suong) g.drawImage(suong, k.x, k.y);
+  const suong = phuNho ?? (nen ? tamSuong(trang, k, chuaPhong) : null);
+  if (suong) phu(suong);
   const vat = vatTrenBanDo(ctx, su.thay);
   for (const v of vat) {
     const mau = mauBanDo(ctx, v.loai);
@@ -372,7 +379,9 @@ const CO_DAU = { Player: 60, CinderEntrance: 48, EmberMooring: 48, RecallBeacon:
 
 // Tên địa danh trên tranh map. Câu tả chỉ ở vùng đang đứng và chỗ đang trỏ hay chọn (ux-tung-man.md U1.5). Nhãn tránh dấu và tránh nhau.
 function veNhan(g, ctx, trang, k, chuyen, vat) {
-  const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => ({ ...v, t: chuyen(v.x, v.z) }));
+  // Phóng lên thì chỗ ngoài khung thôi hiện tên.
+  const ds = diaDanhDaBiet(ctx, trang.suong).map((v) => ({ ...v, t: chuyen(v.x, v.z) }))
+    .filter(({ t }) => t.x >= k.x && t.x <= k.x + k.w && t.y >= k.y && t.y <= k.y + k.h);
   const c = trang.chuotMap;
   const tro = c && ds.map((v) => ({ v, d: Math.hypot(v.t.x - c.x, v.t.y - c.y) })).filter((o) => o.d < 44).sort((a, b) => a.d - b.d)[0]?.v;
   const chon = tro ?? ds.find((v) => v.ten === trang.chonMap);
@@ -410,8 +419,7 @@ export function veMinimap(g, ctx, trang) {
 }
 
 export function veWorldMap(g, ctx, trang) {
-  const su = trang.suong;
-  veBanDo(g, ctx, trang, 'world_map', (ctx.map?.rim?.vien && khungBanDo(ctx, 'world_map').tam) ?? su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
+  veBanDo(g, ctx, trang, 'world_map', tamWorldMap(ctx, trang.suong), phongNay(trang.phongMap?.[khoaPhong(ctx.map)], performance.now() / 1000));
 }
 
 // Chữ HUD là DOM (src/ui/hud.mjs). Lời nhắc và vòng giữ cạnh người do src/render/nhac.mjs vẽ.

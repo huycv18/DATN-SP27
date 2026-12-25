@@ -248,6 +248,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-ban-do .dong-giai{display:flex;align-items:center;gap:14px;min-height:48px}
 .ui-ban-do .dau-map{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;object-fit:contain}
 .ui-ban-do .dong{position:absolute;left:300px;top:32px;line-height:64px}
+.ui-ban-do .chan{position:absolute;bottom:4px;display:flex;gap:28px;padding:4px 16px;background:var(--ui-panel);border-radius:12px}
 .ui-ban-do .ui-panel{position:absolute;left:1546px;top:184px;width:316px}
 
 /* UI-10 HUD khi đi trong trạm */

@@ -257,7 +257,14 @@ function diTay(ctx, st, mx, mz, quang) {
   const vao = Math.min(0, dx * nx + dz * nz);
   const [tx, tz] = [dx - vao * nx, dz - vao * nz];
   if (Math.hypot(tx, tz) < quang * 0.15) return; // đâm thẳng vào vách thì đứng lại, không rung
-  for (const day of [0, 0.02, 0.05]) if (thu(tx + nx * day, tz + nz * day)) return;
+  if (thu(tx, tz)) return;
+  // Sàn chia ô vuông nên mép chéo là bậc thang: bước chéo bị chặn thì đi theo từng trục của ô. Thiếu bước này thì đi chậm bị kẹt ở bậc.
+  const [p, q] = [sangTranh(t), sangTranh({ x: t.x + tx, z: t.z + tz })];
+  for (const [ax, ay] of Math.abs(q.x - p.x) > Math.abs(q.y - p.y) ? [[q.x, p.y], [p.x, q.y]] : [[p.x, q.y], [q.x, p.y]]) {
+    const o = tuTranh(ax, ay);
+    if (Math.hypot(ax - p.x, ay - p.y) > 0.05 && thu(o.x - t.x, o.z - t.z)) return;
+  }
+  for (const day of [0.02, 0.05]) if (thu(tx + nx * day, tz + nz * day)) return;
 }
 
 function diTheoDuong(t, quang) {

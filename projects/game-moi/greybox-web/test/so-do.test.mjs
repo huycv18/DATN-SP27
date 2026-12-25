@@ -262,7 +262,7 @@ test('quãng ngắn nhất trên map dự phòng khớp bảng 6.1 của gd-worl
 });
 
 // HUD và bản đồ: phần tính của src/tools.
-import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, diaDanhMoi, xepNhan, mucOxy, doNhay, moHinhHud, thuocDo,
+import { taoSuong, moSuong, daMo, bienBanDo, vatCanLon, khungBanDo, KHUNG_TRANH, mauBanDo, vatTrenBanDo, xoayBanDo, TRON_MAP, giuTrongMap, phongQuanh, phongNay, diaDanhMoi, xepNhan, mucOxy, doNhay, moHinhHud, thuocDo,
   bienCanh, vatBanDo, docMapChon, cuaTheoPhim } from '../src/tools/logic.mjs';
 import { readFileSync } from 'node:fs';
 import { gan as near } from './khung.mjs';
@@ -474,6 +474,26 @@ test('World Map: phép chiếu khớp tranh map của Art, vẽ được khi tra
   const ve = new Proxy({ fillText: (t) => chu.push(t) }, { get: (o, k) => (k in o ? o[k] : () => {}), set: () => true });
   veWorldMap(ve, g.ctx, { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8 });
   assert.ok(chu.includes('Ember Anchorage'));
+});
+
+test('World Map phóng: chỗ dưới con trỏ đứng yên, 1 tới 4 lần, không hở mép, đổi êm 0,15 giây (GD-124)', () => {
+  const k = KHUNG_TRANH;
+  const tren = (p, x, y) => [(x - k.x - p.x) / p.ti, (y - k.y - p.y) / p.ti]; // chỗ trên bản đồ dưới điểm (x, y) của màn
+  const [cx, cy] = [900, 400];
+  let p = TRON_MAP;
+  for (let i = 0; i < 12; i++) {
+    const cu = tren(p, cx, cy);
+    p = phongQuanh(p, k, 1.25, cx, cy);
+    tren(p, cx, cy).forEach((v, j) => near(v, cu[j], 1e-6));
+  }
+  assert.equal(p.ti, 4);
+  assert.deepEqual(phongQuanh(p, k, 0), TRON_MAP, 'phím 0 về trọn bản đồ');
+  assert.deepEqual(giuTrongMap({ ti: 2, x: 500, y: -5000 }, k), { ti: 2, x: 0, y: -k.h }, 'kéo quá thì dừng ở mép');
+  const o = { tu: TRON_MAP, dich: p, luc: 10 };
+  assert.deepEqual(phongNay(o, 10), TRON_MAP);
+  assert.ok(phongNay(o, 10.07).ti > 1 && phongNay(o, 10.07).ti < 4);
+  assert.deepEqual(phongNay(o, 10.15), p);
+  assert.deepEqual(phongNay(undefined, 10), TRON_MAP);
 });
 
 // Mốc 2 và 3: đổi cảnh, chọn map.

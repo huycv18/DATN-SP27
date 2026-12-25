@@ -114,6 +114,31 @@ export function khungBanDo(ctx, id) {
   };
 }
 
+/** Tâm của World Map, u. Map có hình thì theo tranh của Art, không thì giữa vùng sương. */
+export const tamWorldMap = (ctx, su) => (ctx.map?.rim?.vien && KHUNG_TRANH.tam) || (su.tam ?? { x: su.minX + su.rongU / 2, z: su.minZ + su.sauU / 2 });
+
+// Phóng World Map (GD-124). Mức phóng { ti, x, y }: ti lần, x y là góc trên trái của cả bản đồ so với góc khung, px.
+export const TRON_MAP = { ti: 1, x: 0, y: 0 };
+const PHONG_TOI_DA = 4;
+const GIAY_PHONG = 0.15;
+/** Không để hở mép map trong khung. */
+export const giuTrongMap = ({ ti, x, y }, k) => ({ ti, x: Math.min(0, Math.max(k.w * (1 - ti), x)), y: Math.min(0, Math.max(k.h * (1 - ti), y)) });
+/** Phóng thêm lan lần quanh điểm (cx, cy) trên màn, không có thì quanh giữa khung. */
+export function phongQuanh(p, k, lan, cx = k.x + k.w / 2, cy = k.y + k.h / 2) {
+  const ti = Math.max(1, Math.min(PHONG_TOI_DA, p.ti * lan));
+  const [dx, dy, r] = [cx - k.x, cy - k.y, ti / p.ti];
+  return giuTrongMap({ ti, x: dx - (dx - p.x) * r, y: dy - (dy - p.y) * r }, k);
+}
+/** Chỗ nhớ mức phóng: ngoài trời và Cinder nhớ riêng. */
+export const khoaPhong = (map) => (trongCinder(map) ? 'cinder' : 'ngoai');
+/** Mức phóng đang thấy, đổi êm từ o.tu sang o.dich. */
+export function phongNay(o, giay) {
+  if (!o) return TRON_MAP;
+  const u = 1 - (1 - Math.max(0, Math.min(1, (giay - o.luc) / GIAY_PHONG))) ** 2;
+  const tron = (f) => o.tu[f] + (o.dich[f] - o.tu[f]) * u;
+  return { ti: tron('ti'), x: tron('x'), y: tron('y') };
+}
+
 export const mauBanDo = (ctx, id) => ctx.data.MapDisplayElement.find((e) => e.MapDisplayElementID === id)?.Color ?? '#FFFFFF';
 
 const cachDoan = (p, [[ax, az], [bx, bz] = [ax, az]]) => {

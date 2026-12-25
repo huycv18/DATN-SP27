@@ -300,7 +300,7 @@ Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau.
 ### 2.8 Trong trạm
 
 1. Trạm một tầng, cụm module quanh trung tâm, nhìn bằng cùng camera (LOCKED D-C1-18, D-ST-06). Nhân vật đi bộ 8 hướng trên mặt phẳng, quay mặt theo hướng đi, không ngắm, không nhảy, không leo.
-2. Bắt đầu bước là đi bộ 1,8 u/s, giữ hướng liền 1 giây thì chuyển dần sang chạy nhẹ 3,0 u/s (PROPOSED, Lead trả lại 5,5 u/s vì quá nhanh, 2026-12-25). Cảng trong giờ giao thương chạy 4,75 u/s ngay, bưng thùng còn 85%. Bước chân khớp quãng đường, chân trụ không trượt quá 0,05 u. Số ở `StationMovement`.
+2. Bắt đầu bước là đi bộ 1,4 u/s, giữ hướng liền 1 giây thì chuyển dần sang chạy nhẹ 2,3 u/s (PROPOSED, Lead trả lại 5,5 rồi 3,0 u/s vì quá nhanh, 2026-12-25). Cảng trong giờ giao thương chạy 4,75 u/s ngay, bưng thùng còn 85%. Bước chân khớp quãng đường, chân trụ không trượt quá 0,05 u. Số ở `StationMovement`.
 3. Trong trạm không có Oxy, không Ngạt, không sát thương, không dùng trang bị.
 4. Kho, Xưởng, Shop, Giờ giao thương (cầm thành phẩm giao tàu và bảy hoạt động) theo [tram-va-cang.md](tram-va-cang.md). Người chơi làm tay toàn bộ ở MVP.
 5. Người chơi không va chạm nhau, đi xuyên nhau.
