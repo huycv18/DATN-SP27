@@ -187,9 +187,10 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     ngam,
     /** Cho model biết cách cầm món 3D (vu-khi.mjs): món gì, đang dùng không, vừa bắn không, súng thụt về bao nhiêu, chỉ hướng nào. */
     tay3d(pl, giat) {
-      const [ma, h] = [dungCuCam(ctx), ngam(pl)];
+      const kich = pl.hold?.type === 'socket'; // Bộ kích nguồn không nằm trong ô, chỉ đưa ra lúc đang kích trụ
+      const [ma, h] = [kich ? 'TOL-401' : dungCuCam(ctx), ngam(pl)];
       const vuaBan = !!ban && ban.ma === ma && gio - ban.luc < 0.6;
-      return { ma, dung: !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
+      return { ma, dung: kich || !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ, quay: ctx.gear?.mining?.nodeId && !calm() ? gio * 22 : 0 }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
     },
     /** Rung màn hình của phát vừa bắn, px. */
     rung: () => (calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime)),

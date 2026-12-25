@@ -23,6 +23,14 @@ export const MAU = {
   thepSang: '#A8AECB', // vật cảnh
   plasma: '#8CF3EE', // vật cảnh
   lamSung: '#2F62D6', // vật cảnh
+  thepDam: '#54577E', // vật cảnh
+  tim: '#8A52C6', // vật cảnh
+  laSung: '#43A53C', // vật cảnh
+  laSang: '#A6E22E', // vật cảnh
+  ngocSung: '#1FA588', // vật cảnh
+  oliu: '#A8B032', // vật cảnh
+  vangNung: '#FFD07A', // vật cảnh
+  doSung: '#D8483F', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh

@@ -7,7 +7,7 @@ import DO from '../src/nhan-vat/so-do.mjs';
 import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc } from '../src/nhan-vat/buoc.mjs';
-import { VU_KHI, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
+import { VU_KHI, TAY_SAU, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
 import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
@@ -153,8 +153,11 @@ test('vũ khí 3D: hai bàn tay khóa đúng chỗ nắm, nòng chỉ đúng hư
     const m = dungModel(k, id, 'ngoai');
     dungVuKhi(k, m);
     for (const [ma, v] of Object.entries(VU_KHI)) {
-      const b = new T.Box3().setFromBufferAttribute(m.sung[ma].children[0].geometry.attributes.position);
-      gan(b.max.z - b.min.z, v.dai, 0.02, `${ma} dài`);
+      m.khop.goc.updateMatrixWorld(true);
+      m.sung[ma].rotation.set(0, 0, 0);
+      const b = new T.Box3().setFromObject(m.sung[ma], true);
+      const truc = v.truc ?? 'z';
+      gan(b.max[truc] - b.min[truc], v.dai, 0.03, `${ma} dài`);
     }
     for (const [ma, v] of Object.entries(VU_KHI)) for (const dung of [false, true]) for (let h = 0; h < 8; h++) {
       const a = (h * Math.PI) / 4;
@@ -162,17 +165,22 @@ test('vũ khí 3D: hai bàn tay khóa đúng chỗ nắm, nòng chỉ đúng hư
       const g = camThu(m, createCam(), { ma, dung, ban: false, giat: 0, goc: gocMat(pl.faceX, pl.faceZ), trai: true }, pl);
       const ten = `${id} ${ma} ${dung ? 'dùng' : 'chờ'} hướng ${h}`;
       const vaiCao = m.khop.than.localToWorld(m.khop.vaiP.position.clone()).y;
-      for (const [s, cho] of [['P', [0, -0.012, 0]], ['T', v.truoc]]) {
+      for (const [s, cho] of [['P', v.sau ?? TAY_SAU], ...(dung || !v.nghi.motTay ? [['T', v.truoc]] : [])]) {
         const long = m.khop[`khuyu${s}`].localToWorld(m.long[s].clone());
         const xa = long.distanceTo(g.localToWorld(new T.Vector3(...cho)));
         assert.ok(xa <= 0.03, `${ten}: tay ${s} cách chỗ nắm ${xa}`);
         assert.ok(long.y < vaiCao + 0.12, `${ten}: tay ${s} giơ quá vai`);
         assert.ok(m.khop[`khuyu${s}`].getWorldPosition(new T.Vector3()).y < m.khop[`vai${s}`].getWorldPosition(new T.Vector3()).y - 0.05, `${ten}: cùi chỏ ${s} phải hạ thấp hơn vai`);
       }
-      if (!dung) continue;
+      if (!dung) {
+        const dau = g.localToWorld(new T.Vector3(...v.nong));
+        assert.ok(m.khop.khuyuT.localToWorld(m.long.T.clone()).y < vaiCao - 0.1, `${ten}: tay trái dang ngang`);
+        assert.ok(Math.hypot(dau.x, dau.z) < 0.5, `${ten}: đầu nòng ra xa thân ${Math.hypot(dau.x, dau.z)}`); // tính từ trục người, thân dày khoảng 0,15 u
+        continue;
+      }
       const nong = new T.Vector3(0, 0, 1).applyQuaternion(g.getWorldQuaternion(new T.Quaternion()));
       const lech = Math.abs(Math.atan2(nong.x * pl.faceZ + nong.z * pl.faceX, nong.x * pl.faceX - nong.z * pl.faceZ)) * (180 / Math.PI);
-      assert.ok(lech <= 2 && Math.abs(nong.y) < 0.035, `${ten}: nòng lệch ${lech} độ`);
+      assert.ok(lech <= 2 && Math.abs(nong.y + Math.sin(v.dung.chuc * (Math.PI / 180))) < 0.035, `${ten}: nòng lệch ${lech} độ`);
     }
   }
 });

@@ -493,7 +493,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
-    const sung = tay && pl.mode !== 'exited' && coModel(ctx) && VU_KHI[dungCuCam(ctx)] ? dungCu.tay3d(pl, giat) : null; // món đã có bản 3D thì model tự cầm
+    const cam3d = ctx.game && pl.mode !== 'exited' && coModel(ctx) ? dungCu.tay3d(pl, giat) : null;
+    const sung = cam3d && VU_KHI[cam3d.ma] ? cam3d : null; // món đã có bản 3D thì model tự cầm
     const cam_ = () => { if (tay && !sung && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
