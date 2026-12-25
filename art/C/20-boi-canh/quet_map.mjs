@@ -10,7 +10,8 @@ const GAME = process.cwd();
 const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mjs')).href);
 const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
-const diem = cho.filter((c) => c.includes(':')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const camRieng = (cho.find((c) => c.startsWith('cam=')) ?? '').slice(4).split(',').filter(Boolean).map(Number); // cam=x,z: tâm khung khác chỗ người đứng
 const het = cho.includes('het'); // het: quét cả khung chữ nhật với bước của kiem-vung.mjs, liệt kê mọi khung trống quá 15%
 const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
@@ -22,7 +23,7 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   await greybox.images.sau;
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
   const lop = ctx.render.overlays.splice(0);
-  const tran = () => { if (!${cho.includes('tran')}) return; // tran: dữ liệu trận Scrapmaw giả ở C6, neo bắc rạn, neo đông vỡ, neo nam nguyên. xong: sau trận, trụ lõi còn
+  const tran = () => { if (!${cho.includes('tran')}) return; // khong: giấu người, để lấy mặt nạ. tran: dữ liệu trận Scrapmaw giả ở C6, neo bắc rạn, neo đông vỡ, neo nam nguyên. xong: sau trận, trụ lõi còn
     const con = (id, part, x, z, radius, hp) => ({ id, groupId: 'BS-1', speciesId: 'BS-1', part, x, z, vx: 0, vz: 0, faceDeg: 180, radius, hp, maxHp: part === 'anchor' ? 24 : 75, kg: 0, state: 'drift', stasisTime: 0, attack: null, hitRadius: radius });
     const neo = [['NEO-N', 48, 11.5, 12], ['NEO-S', 48, 0.5, 24], ['NEO-E', 55.5, 6, 0]]; const het = ${cho.includes('xong')};
     ctx.boss = { id: 'BS-1', state: het ? 'p2' : 'p1', x: het ? 51.5 : 48, z: het ? 3 : 6, radius: 1.8, exposed: false, exposedTime: 0, staggered: false, anchors: neo.map(([id, x, z, hp]) => ({ id, x, z, broken: het || hp <= 0 })), core: { x: 48, z: 6, range: 4, ready: false, attack: null } };
@@ -30,9 +31,9 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
     ctx.game ??= { flags: {}, milestones: {}, rooms: {} };
   };
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
-    [cam.x, cam.z] = ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
+    [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    const choi = ctx.game; tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
+    const choi = ctx.game; tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);
