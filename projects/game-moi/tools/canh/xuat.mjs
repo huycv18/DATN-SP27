@@ -20,6 +20,14 @@ const MOC = /^Mốc (-?[\d.,]+);(-?[\d.,]+)(?: \((\d+) px mỗi u\))?/;
 const khoaDung = (ma, soMon = 2) => (/^C\d$/.test(ma) ? `room:${ma}` : /^(HUB|KH\d\d)-/.test(ma) ? (soMon > 1 ? `tram:${ma}` : null) : 'canh:wake');
 const tron = (v) => Math.round(v * 100) / 100;
 
+// Vách vẽ nằm ngang trên màn, tức chéo góc 45 độ so với trục map, nên đoán theo khung hình là sai. Số của Art (ART-72).
+const CHAN_CHEO = {
+  'Vách nam': [[-9.27, 0.18], [-5.75, -3.35], [-5.56, -3.16], [-9.09, 0.37]],
+  'Vách nam lối sang Cảng': [[-0.41, -2.31], [2.19, -4.91], [2.37, -4.72], [-0.23, -2.12]],
+};
+/** Chân đế đã đo sẵn của vách chéo ở Trung tâm, null là không có. */
+export const chanCheo = (ma, ten) => (ma.startsWith('HUB-') ? CHAN_CHEO[ten.split(' [')[0]] ?? null : null);
+
 /** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
 export function chanTuKhung(ten, [x, y, w, h]) {
   const ngang = basePoint(1, 0)[0];
@@ -249,7 +257,7 @@ export async function xuat(ma) {
           // Vách và cửa chung hai phòng đứng yên cùng khung va chạm, vẽ thêm gờ hay mảnh vỡ cũng không dời chân.
           Object.assign(e, cu.shared || cu.door ? { foot: cu.foot, h: cu.h } : chanDaDoi(cu, khungCu[tenCu], khung));
           for (const k of ['show', 'shared', 'door']) if (cu[k]) e[k] = cu[k];
-        } else Object.assign(e, chanTuKhung(o.ten, khung));
+        } else { const cheo = chanCheo(ma, o.ten); Object.assign(e, chanTuKhung(o.ten, khung), cheo && { foot: cheo }); }
       }
       const dat = (e2) => { const khoa = `${ma}|${o.lop}|${String(ds.length).padStart(3, '0')}|${o.ten}`; images[khoa] = e2; ds.push(khoa); return khoa; };
       if (!o_) { dat(e); continue; }

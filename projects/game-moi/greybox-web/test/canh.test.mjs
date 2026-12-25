@@ -1,6 +1,6 @@
 // Đường ống file cảnh PhotoCraft (GD-113): chân món, chia lớp, lớp sâu trôi. Không cần PhotoCraft.
 import { test, assert } from './khung.mjs';
-import { chanTuKhung, chanDaDoi } from '../../tools/canh/xuat.mjs';
+import { chanTuKhung, chanDaDoi, chanCheo } from '../../tools/canh/xuat.mjs';
 import { veSan } from '../../tools/canh/sinh.mjs';
 import { basePoint, readImage } from '../src/render/anh.mjs';
 import { chiaLop, doanTroi, theoVung } from '../src/render/canh.mjs';
@@ -24,6 +24,22 @@ test('món mới trong file cảnh: chân đế ra đúng chỗ, có ghi cỡ ha
   const roi = chanTuKhung('Bình hai bên cửa [0,6x2,1 cao 0,6]', khungHop(40, 0.5, 0.6, 11.1, 0.6)); // hai mảnh rời, tên ghi cỡ một mảnh
   gan(roi.foot[0][0], 40); gan(roi.foot[0][1], 0.5); gan(roi.foot[2][0], 40.6); gan(roi.foot[2][1], 11.6);
   assert.throws(() => chanTuKhung('Kệ [0x2]', khungHop(0, 0, 1, 1, 1)), /Cỡ chân sai/);
+});
+
+test('vách nam Trung tâm nằm ngang màn: người đứng phía sau thì bị che, bảng ảnh và lệnh xuất cùng một chân', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { cheNguoi } = await import('../src/tram/ve.mjs');
+  const chieu = (x, z) => [P.X(x, z), P.Y(x, z)];
+  for (const ma of ['HUB-hong', 'HUB-da-sua']) {
+    const { images } = JSON.parse(readFileSync(new URL(`../anh/canh/${ma}.json`, import.meta.url), 'utf8'));
+    const ds = Object.entries(images).filter(([ten]) => chanCheo(ma, ten.split('|').pop()));
+    assert.equal(ds.length, 2);
+    for (const [ten, e] of ds) assert.deepEqual(e.foot, chanCheo(ma, ten.split('|').pop()), ten);
+    const vach = ds.find(([ten]) => ten.includes('|Vách nam ['))[1];
+    assert.ok(cheNguoi(vach.foot, chieu, chieu(-5.86, -3.27 + 1.5)), 'đứng trong phòng, sau vách');
+    assert.ok(!cheNguoi(vach.foot, chieu, chieu(-8.5, -2)), 'đứng ngoài, trước vách');
+  }
+  assert.equal(chanCheo('KH04-hong', 'Vách nam [0,4x0,4 cao 0,6]'), null);
 });
 
 test('món có sẵn: kéo trong PhotoCraft thì chân đi theo, vẽ thêm một bên thì chân đứng yên', () => {
