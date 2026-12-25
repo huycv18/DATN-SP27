@@ -1011,3 +1011,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Chỉ là hình: không va chạm, không nhặt được, không che vật phẩm rơi ra. Vật phẩm rơi ra giữ nguyên luật cũ, rõ và sáng hơn mảnh vỡ.
 - Áp cho quặng, băng, đá và tấm vỏ khai thác bằng dụng cụ. Hòm mở ra thì không vỡ.
 - Lead: "Tiếp tục triển khai". GDM nâng mức dừng hạn mức tuần từ 90% lên 95%.
+
+## 2026-12-25: Chốt dáng bảy vũ khí hai tay
+
+- Lead, ở phiên Art Lead: "Lấy cả ba dáng A". Tờ dáng `art/C/20-vu-khi/hai-tay-v1.png`.
+- Plasma Rifle kiểu bắn tỉa. Stasis Gun kiểu súng gây mê bắn kim. Mining Drill và Bộ kích nguồn dáng 1. Salvage Cutter là cưa đĩa. Plasma Tether là súng phóng vác hông. Thermal Cutter là lưỡi nung cán dài.
+- GDD, số Plasma Rifle và dáng cầm hai tay sửa ở GD-116, làm sau GD-113.
