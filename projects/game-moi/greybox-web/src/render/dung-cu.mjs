@@ -1,5 +1,5 @@
 // Dụng cụ trên tay, và báo cho vfx.mjs biết súng đang làm gì, ở đâu. Node vỡ ở vo-node.mjs. Chỉ đọc ctx, không đổi mô phỏng.
-import { banTay } from './nguoi.mjs';
+import { banTay, dauNong } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { raySolid } from '../gear/geometry.mjs';
@@ -32,6 +32,8 @@ const CHUC = Math.tan(GOC_CHUC);
 
 /** Đầu dụng cụ trên màn: nơi tia bắt đầu. ma: dụng cụ đang cầm, không có số đo thì lấy ngay trước tay. */
 export function dauDungCu(cam, pl, ma) {
+  const that = dauNong(cam, pl); // món đã có bản 3D (GD-122)
+  if (that) return that;
   const h = huong(cam, pl);
   const k = 108 * cam.scale();
   const D = (NONG[ma] ?? 0) * CO * Math.hypot(1, CHUC); // u, từ tay tới đầu nòng dọc theo nòng
@@ -108,13 +110,18 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let khoan = null; // node đang khoan ở khung trước
   let nhipKhoan = false; // vừa trừ độ bền
   let cua = null; // cửa vừa được cấp nguồn
+  const KEP = 0.45; // u, mỗi kẹp cách giữa trụ
   let giu = null; // chỗ con vật đang bị kéo ở khung trước { id, x, z, h }
-  // Bộ kích nguồn: hồ quang giữa hai kẹp ở giữa cửa, rồi sóng sáng chạy dọc dây ra hai đầu.
+  // Bộ kích nguồn: hồ quang giữa hai kẹp trên trụ, rồi sóng sáng chạy từ trụ sang mép cửa gần và dọc khung cửa.
+  const kep = (o, d) => ({ x: o.x + d * KEP, z: o.z, h: 1.05 });
   function capNguon(o) {
-    const [ux, uz, nua] = o.w >= o.d ? [1, 0, o.w / 2] : [0, 1, o.d / 2];
-    const cho = (s) => ({ x: o.x + ux * s, z: o.z + uz * s, h: 0.8 });
-    vfx.phat('door:open', 'TOL-401', 'Clamp', cho(-0.7), cho(0.7));
-    for (const s of [-1, 1]) vfx.phat('door:open', 'TOL-401', 'Cable', cho(0.7 * s), cho(nua * s));
+    const doc = o.w >= o.d; // cửa nằm ngang theo x hay theo z
+    const nua = (doc ? o.w : o.d) / 2;
+    const phia = Math.sign(doc ? o.socket.x - o.x : o.socket.z - o.z) || 1;
+    const mep = (d) => ({ x: o.x + (doc ? d * nua : 0), z: o.z + (doc ? 0 : d * nua), h: 1.05 });
+    vfx.phat('door:open', 'TOL-401', 'Clamp', kep(o.socket, -1), kep(o.socket, 1));
+    vfx.phat('door:open', 'TOL-401', 'Cable', kep(o.socket, -phia), mep(phia));
+    vfx.phat('door:open', 'TOL-401', 'Frame', mep(phia), mep(-phia));
   }
   // Những gì đang diễn ra ở súng, đọc từ ctx mỗi khung.
   function sung(g, cam, pl, dau, time) {
@@ -159,7 +166,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     vfx.giu(g, 'beam:hold', 'TOL-601', tuot ? 'Slip' : 'Firm', nong, giu, dt, { cang: tia.progress, long: tuot ? 0.35 + 0.65 * (1 - tia.grace / (tia.graceMax || 1)) : 0 });
   }
   ctx.events.on('node:damage', () => { nhipKhoan = true; });
-  ctx.events.on('door:open', ({ id } = {}) => { if (id === 'D1') cua = ctx.map?.doors?.find((d) => d.id === id) ?? null; }); // cửa mở bằng Bộ kích nguồn
+  ctx.events.on('door:open', ({ id, by } = {}) => { if (by === 'socket') cua = ctx.map?.doors?.find((d) => d.id === id && d.socket) ?? null; }); // vừa kích, không phải cửa đã mở từ trước
   ctx.events.on('gear:shot', ({ id, dirX, dirZ, hitId } = {}) => {
     cho = { id, den: choTrung(ctx, { id, dirX, dirZ, hitId }) };
     ban = { luc: gio, ma: id, so: ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? {}, x: dirX, z: dirZ };
@@ -178,6 +185,12 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   };
   return {
     ngam,
+    /** Cho model biết cách cầm món 3D (vu-khi.mjs): món gì, đang dùng không, vừa bắn không, súng thụt về bao nhiêu, chỉ hướng nào. */
+    tay3d(pl, giat) {
+      const [ma, h] = [dungCuCam(ctx), ngam(pl)];
+      const vuaBan = !!ban && ban.ma === ma && gio - ban.luc < 0.6;
+      return { ma, dung: !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
+    },
     /** Rung màn hình của phát vừa bắn, px. */
     rung: () => (calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime)),
     /** Con vừa trúng đạn xê theo hướng bắn rồi trả lại: { x, z } theo phần của HitShift, null là không xê. */
@@ -228,6 +241,8 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
         const goc = huongMan(o);
         if (kim) veKim(g, kim, p.x - Math.cos(goc) * c.radius * 0.8 * k, p.y - Math.sin(goc) * c.radius * 0.8 * k, goc, k);
       }
+      const tru = pl?.hold?.type === 'socket' && ctx.map?.doors?.find((d) => d.id === pl.hold.targetId)?.socket;
+      if (tru) vfx.giu(g, 'socket:hold', 'TOL-401', null, kep(tru, -1), kep(tru, 1), Math.max(0, time - gioVe));
       const dau = pl && dauDungCu(cam, ngam(pl), dungCuCam(ctx));
       if (dau) sung(g, cam, pl, dau, time);
       vfx.ve(g, 'Over');

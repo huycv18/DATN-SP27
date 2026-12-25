@@ -214,7 +214,11 @@ export function buildCinder(db, outer) {
   for (const p of c.Props) if (p.Collides) solids.push(shape(`CINDER:${p.PropID}`, p.Collider, h, 'CinderProp'));
   solids.push(rect('cinder-rim-west', minX - RIM, -RIM, minX, depth + RIM, 0, 'Invisible'));
 
-  const doors = c.Doors.map((d) => ({ ...shape(d.DoorID, d.Collider, h, 'CinderDoor'), open: false, testKey: d.TestKey }));
+  // socket: trụ cắm nguồn cạnh cửa, vật cản mang mã SOCKET-<cửa>.
+  const doors = c.Doors.map((d) => {
+    const tru = c.Walls.find((w) => w.ObstacleID === `SOCKET-${d.DoorID}`)?.Center;
+    return { ...shape(d.DoorID, d.Collider, h, 'CinderDoor'), open: false, testKey: d.TestKey, ...(tru && { socket: { x: tru[0], z: tru[1] } }) };
+  });
   const beacons = c.Beacons.map((b) => {
     // ActiveWhen: "Luôn bật" hoặc "<cửa> đã mở"
     const need = /^(\S+) đã mở$/.exec(b.ActiveWhen)?.[1] ?? null;

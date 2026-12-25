@@ -3,7 +3,7 @@
 // Qua mỗi mốc thì bỏ thế giới đang chạy, dựng thế giới mới và Chơi tiếp từ bản lưu (tắt trang mở lại).
 // Dùng chung cho choi.test.mjs và choi-lai.test.mjs, tách hai file để chạy song song.
 // Mỗi lần mở lại chỉ còn bản lưu, nên so "cùng seed ra cùng kết quả" được theo từng nửa, cắt ở mốc GIUA.
-import { cho, assert } from './khung.mjs';
+import { cho, assert, docJson } from './khung.mjs';
 import { existsSync } from 'node:fs';
 
 const CAN = ['game', 'gear', 'creature'];
@@ -19,7 +19,9 @@ export function duModule(ten) {
 }
 
 const du = !thieu.length && !thieuBuoc.length;
-const { DU_LIEU } = du ? await import('./du-lieu/kich-ban.mjs') : {};
+const { DU_LIEU: DONG_BANG } = du ? await import('./du-lieu/kich-ban.mjs') : {};
+// Bản đóng băng có trước trụ cắm nguồn: thêm đúng vật đó từ map đang dùng, không có thì D1 không mở được.
+const DU_LIEU = du && { ...DONG_BANG, CinderScene: { ...DONG_BANG.CinderScene, Walls: [...DONG_BANG.CinderScene.Walls, docJson('../ban-giao/greybox-web/greybox-map.json').CinderScene.Walls.find((w) => w.ObstacleID === 'SOCKET-D1')] } };
 const goc = du ? await import('../src/game/index.mjs') : null;
 const { toiPhong } = du ? await import('../src/tram/index.mjs') : {};
 // Việc ở trạm phải đi bộ tới đúng phòng rồi bấm E, như người chơi (đợt 27).

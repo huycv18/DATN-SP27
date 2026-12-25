@@ -80,7 +80,7 @@
     ['TOL-604', 'khoan khoáng sản', KHAI, { node: node('SLV-102') }, khai],
     ['TOL-605', 'cắt băng', KHAI, { node: node('SLV-103') }, khai],
     ['TOL-606', 'cưa xác tàu', KHAI, { node: node('SLV-105') }, khai],
-    ['TOL-401', 'mở Cửa khóa nguồn', [0, 0.12, 0.35, 0.65, 0.9, 1.2], { cua: { id: 'D1', x: 1.6 * o2, z: -1.6 * o2, w: 2.4, d: 0.4 } }, (ctx, i) => { if (i === 0) ctx.events.emit('door:open', { id: 'D1' }); }],
+    ['TOL-401', 'kích nguồn ở trụ, mở cửa D1', [0, 0.3, 0.52, 0.85, 1.15, 1.6], { cua: { id: 'D1', x: 0.9, z: -0.7, w: 2.2, d: 0.4, socket: { x: 2.6, z: -1.1 } } }, (ctx, i) => { ctx.player.hold = i < 1 ? { type: 'socket', targetId: 'D1' } : null; if (i === 1) ctx.events.emit('door:open', { id: 'D1', by: 'socket' }); }],
   ];
 
   const [O_W, O_H, TRAI] = [430, 250, 190]; // px màn của game cho một ô, 108 px mỗi u thu về 95 như trong game

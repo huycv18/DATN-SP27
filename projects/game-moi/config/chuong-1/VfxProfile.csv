@@ -52,6 +52,8 @@ salvage_link,mine:hold,TOL-606,,Peak,Path,Beam,0,0,1,0,0,0,0,0,0.018,,#8E9450,No
 salvage_cut,mine:hold,TOL-606,,Peak,Target,Cut,1,0,1,0,0,0,0,0,0.075,,#FFFFFF|#E8F27A|#8A5A2C|#3A2A2A,Normal,0,Over,PROPOSED,Vết cưa thẳng trên mặt vật. Dài theo phần đã cắt
 salvage_fan,mine:hold,TOL-606,,Peak,Target,Spark,22,0,0.38,8.5,2.5,108,50,0,0.55,,#F8FBC8|#E8F27A|#E8F27A|#A07A2C,Normal,1.4,Over,PROPOSED,Quạt tia lửa một phía theo chiều quay của đĩa. Count là số hạt mỗi giây
 salvage_bite,mine:hit,TOL-606,,Fade,Target,Shard,2,0,0.6,3,3,150,90,0,0.19,0.1,#E8F27A|#8A8A9A,Normal,0,Over,PROPOSED,Mỗi nhịp cưa
-power_spark,door:open,TOL-401,Clamp,Windup,Muzzle,Blast,1,0,0.12,0,0,0,0,0,0.2,0.12,#DCEBFF|#9CC4FF,Normal,2,Over,PROPOSED,Kẹp chạm cực
-power_arc,door:open,TOL-401,Clamp,Peak,Muzzle,Arc,2,0.08,0.7,0,0,0,0,0,0.24,,#DCEBFF|#9CC4FF,Normal,2.5,Over,PROPOSED,Hồ quang gãy khúc giữa hai kẹp
-power_wave,door:open,TOL-401,Cable,Fade,Path,Pulse,1,0.6,0.7,0,0,0,0,0,0.1,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2,Over,PROPOSED,Máy nhận nguồn: sóng sáng chạy dọc dây
+power_touch,socket:hold,TOL-401,,Windup,Path,Arc,1,0,1,0,0,0,0,0,0.12,,#DCEBFF|#9CC4FF,Normal,1.2,Over,PROPOSED,Đang giữ E: tia nhỏ giữa hai kẹp trên trụ
+power_spark,door:open,TOL-401,Clamp,Windup,Muzzle,Blast,1,0,0.12,0,0,0,0,0,0.2,0.12,#DCEBFF|#9CC4FF,Normal,2,Over,PROPOSED,Đủ nguồn
+power_arc,door:open,TOL-401,Clamp,Peak,Muzzle,Arc,2,0,0.6,0,0,0,0,0,0.26,,#DCEBFF|#9CC4FF,Normal,2.5,Over,PROPOSED,Hồ quang gãy khúc nối đúng hai kẹp
+power_wave,door:open,TOL-401,Cable,Fade,Path,Pulse,1,0.2,0.4,0,0,0,0,0,0.1,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2,Over,PROPOSED,Sóng sáng chạy từ trụ sang mép cửa
+power_frame,door:open,TOL-401,Frame,Fade,Path,Pulse,1,0.55,0.8,0,0,0,0,0,0.12,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2.5,Over,PROPOSED,Rồi chạy dọc khung cửa

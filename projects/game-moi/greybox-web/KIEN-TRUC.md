@@ -61,7 +61,7 @@ Vật rắn: `{ id, shape: "circle", x, z, r, h, kind }` hoặc `{ id, shape: "b
 | Sự kiện | Ai phát | Dữ liệu |
 |---|---|---|
 | `map:request`, `map:loaded` | Dev 4, Dev 3 | `{ layout, seed }`, `{ id, hash }` |
-| `door:open` | Dev 4 | `{ id }` |
+| `door:open` | Dev 4, Dev 2 (kích nguồn ở trụ) | `{ id, by }`. `by: 'socket'` là vừa kích ở trụ, game ghi vào bản lưu |
 | `trip:start`, `trip:end`, `trip:reset` | Dev 2, Dev 2, Dev 4 | `{}`, `{ state, exitKind }`, `{}` |
 | `player:teleport` | Dev 4 | `{ x, z }` |
 | `player:dash`, `player:collide` | Dev 2 | `{}`, `{ solidId }`, chỉ phát lúc bắt đầu chạm |
@@ -293,11 +293,11 @@ Dev 3 giữ cả hai cảnh trong bộ nhớ. Ra ngoài thì node đã lấy, Ca
 |---|---|---|
 | `map.scene` | Dev 3 | `wake` hoặc `cinder` |
 | `map.portals[]` | Dev 3 | `{ id, to, minX, maxX, minZ, maxZ, holdSeconds }`, xét theo tâm người |
-| `map.doors[]` | Dev 3 | `{ id, shape, x, z, w, d, rotDeg, h, open, testKey }`. Cửa đóng là vật rắn. Nghe `door:open` |
+| `map.doors[]` | Dev 3 | `{ id, shape, x, z, w, d, rotDeg, h, open, testKey, socket }`. `socket: { x, z }` là trụ cắm nguồn, chỉ D1 có. Cửa đóng là vật rắn. Nghe `door:open` |
 | `map.beacons[].active` | Dev 3 | Map ngoài luôn true. Trong Cinder theo `ActiveWhen`. Chưa bật thì không phát hiện được, không Recall được |
 | `map.props[]` | Dev 3 | `{ id, type, zoneId, x, z, collides }`. Vật có va chạm thì có thêm một vật rắn trong `solids[]`, `kind` là `CinderProp`. Vách là `CinderWall` |
 | `ctx.tow` | Dev 2 | `{ attachedId, pods: [{ id, x, z, delivered }] }`, lấy vị trí đầu từ `props` loại `TowPod` |
-| `player.hold.type`, `player.prompt.type` | Dev 2 | Thêm `portal`, `tow`, `release` |
+| `player.hold.type`, `player.prompt.type` | Dev 2 | Thêm `portal`, `tow`, `release`, `socket` |
 
 | Điểm | Cách làm |
 |---|---|

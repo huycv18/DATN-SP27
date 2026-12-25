@@ -297,8 +297,8 @@ function creatureHit(ctx, state, p, dt, hit) {
   }
   if (!(hit.oxyLoss > 0) && !(hit.stunTime > 0)) return 0;
   const interrupt = hit.interrupt || {};
-  // Đang giữ để về, hồi Oxy hay lấy Cache thì trúng đòn nào cũng hỏng. Việc khác chỉ hỏng khi đòn ngắt tương tác.
-  if (['recall', 'bottle', 'cache'].includes(state.hold?.type) || interrupt.interaction) cancelHold(ctx, state, 'hit');
+  // Đang giữ để về, hồi Oxy, lấy Cache hay kích nguồn thì trúng đòn nào cũng hỏng. Việc khác chỉ hỏng khi đòn ngắt tương tác.
+  if (['recall', 'bottle', 'cache', 'socket'].includes(state.hold?.type) || interrupt.interaction) cancelHold(ctx, state, 'hit');
   if (interrupt.capture || interrupt.mining) ctx.events.emit('player:struck', { interrupt });
   if (hit.stunTime > 0) state.hitStunTicks = Math.max(state.hitStunTicks, Math.round(hit.stunTime / dt));
   if (state.dashTicks && hit.stunTime > 0) {

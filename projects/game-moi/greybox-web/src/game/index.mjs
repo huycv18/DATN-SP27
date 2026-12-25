@@ -594,8 +594,14 @@ export async function init(ctx) {
     const g = ctx.game;
     if (g?.where !== 'trip' || to !== 'cinder') return;
     if (datMoc(ctx, 'C1.3')) xong(ctx);
-    if (g.equipment['TOL-401']) ctx.events.emit('door:open', { id: 'D1' });
+    if (g.flags.cuaD1 || g.milestones['C1.6']) ctx.events.emit('door:open', { id: 'D1' }); // bản lưu cũ đã cứu Linh là đã mở
     if (g.milestones['C1.8']) ctx.events.emit('door:open', { id: 'D2' });
+  });
+  // Kích nguồn ở trụ thì cửa mở mãi. Phím thử 1, 2, 3 không ghi vào bản lưu.
+  ctx.events.on('door:open', ({ id, by } = {}) => {
+    if (ctx.game?.where !== 'trip' || id !== 'D1' || by !== 'socket') return;
+    ctx.game.flags.cuaD1 = true;
+    xong(ctx);
   });
   ctx.events.on('boss:down', () => {
     if (!ctx.game) return;

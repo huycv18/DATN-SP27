@@ -132,3 +132,5 @@ NodeBreakVisual,c1,LifeSeconds,4,PROPOSED,Tan hết
 NodeBreakVisual,c1,CalmLifeSeconds,1,PROPOSED,Bật Giảm chuyển động: mảnh đứng yên và tan trong thời gian này
 NodeBreakVisual,c1,FlashSeconds,0.08,PROPOSED,Chớp sáng lúc vỡ. Tắt khi bật Giảm nhấp nháy
 NodeBreakVisual,c1,MaxShards,40,PROPOSED,Trần số mảnh cùng lúc. Quá thì bỏ mảnh cũ nhất
+PowerSocket,c1,HoldDuration,1.5,PROPOSED,Giây giữ E ở trụ cắm nguồn để mở cửa D1 bằng Bộ kích nguồn (GD-121)
+PowerSocket,c1,UseRange,1.6,PROPOSED,Khoảng cách tới giữa trụ thì thao tác được. Trụ là vật cản nên không đứng sát hơn 0.8 u (GD-121)

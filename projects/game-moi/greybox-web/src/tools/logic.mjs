@@ -227,6 +227,7 @@ export function chuNhac(prompt, ctx) {
     if (cong.locked) return cong.lockedText ?? 'Cửa đang khóa';
     return cong.to === 'cinder' ? 'Giữ E  Vào Station Cinder' : 'Giữ E  Ra ngoài';
   }
+  if (prompt.type === 'socket') return 'Giữ E  Kích nguồn';
   if (prompt.type === 'tow') return 'Giữ E  Móc dây kéo buồng';
   if (prompt.type === 'release') return 'E  Thả buồng';
   const node = ctx.map?.nodes?.find((n) => n.id === prompt.targetId);
@@ -234,7 +235,7 @@ export function chuNhac(prompt, ctx) {
   return giu > 0 ? 'Giữ E  Khai thác' : 'E  Nhặt';
 }
 
-const CHU_GIU = { recall: 'Đang gọi Beacon', bottle: 'Đang dùng bình Oxy', cache: 'Đang lấy Oxy', node: 'Đang khai thác', portal: 'Đang qua cửa', tow: 'Đang móc dây', hand: 'Đang bắt bằng tay' };
+const CHU_GIU = { recall: 'Đang gọi Beacon', bottle: 'Đang dùng bình Oxy', cache: 'Đang lấy Oxy', node: 'Đang khai thác', portal: 'Đang qua cửa', tow: 'Đang móc dây', socket: 'Đang kích nguồn', hand: 'Đang bắt bằng tay' };
 
 // Chỗ không bấm được gì nhưng cần biết vì sao: Beacon chưa bật, cửa còn đóng.
 function chuTat(ctx) {
@@ -243,6 +244,7 @@ function chuTat(ctx) {
   if ((map?.beacons ?? []).some((b) => b.active === false && Math.hypot(b.x - p.x, b.z - p.z) <= xa)) return 'Beacon chưa bật';
   const cua = (map?.doors ?? []).find((d) => !d.open && cachHop(d, p.x, p.z) <= 1.5);
   if (!cua) return null;
+  if (cua.socket && ctx.game) return 'Cửa khóa nguồn, kích ở trụ bên cạnh';
   return cua.testKey && !ctx.game ? `Cửa đóng (bản thử: phím ${cua.testKey})` : 'Cửa đóng';
 }
 

@@ -366,3 +366,39 @@ test('khu trong Cinder chia theo cả x và z', () => {
   toi(ctx, 30, 18);
   assert.deepEqual(su(ctx, 'zone:enter').map((e) => e.data.id), ['C1', 'C2', 'C3', 'C5']);
 });
+
+test('trụ cắm nguồn: giữ đủ E mới mở D1, chưa có Bộ kích nguồn thì nhắc, thả sớm hay ra xa thì hủy, Bay thử không có', () => {
+  const tru = CS.Walls.find((o) => o.ObstacleID === 'SOCKET-D1').Center;
+  const PowerSocket = { c1: { HoldDuration: 1.5, UseRange: 1.6 } };
+  const mo = (equipment) => {
+    const ctx = tao();
+    Object.assign(ctx, { game: equipment && { equipment }, c1: { so: { PowerSocket } } });
+    ctx.map.doors.find((d) => d.id === 'D1').socket = { x: tru[0], z: tru[1] };
+    toi(ctx, tru[0], tru[1] - 1);
+    return ctx;
+  };
+  const giu = (ctx, giay) => { chay(ctx, 1, { interact: true, interactHeld: true }); chay(ctx, Math.round(giay / DT) - 1, { interactHeld: true }); };
+  const daMo = (ctx) => ctx.events.log.filter((s) => s.ten === 'door:open').map((s) => s.data);
+  const chua = mo({});
+  assert.deepEqual(chua.player.prompt, { type: 'locked', targetId: 'D1', text: 'Cần Bộ kích nguồn' });
+  giu(chua, 2);
+  assert.deepEqual(daMo(chua), []);
+  const co = mo({ 'TOL-401': 1 });
+  assert.deepEqual(co.player.prompt, { type: 'socket', targetId: 'D1' });
+  giu(co, 1.4);
+  assert.deepEqual([daMo(co), co.player.hold.type], [[], 'socket']);
+  chay(co);
+  assert.equal(co.player.hold, null, 'thả E thì hủy');
+  giu(co, 1);
+  toi(co, tru[0], tru[1] - 4);
+  chay(co, 40, { interactHeld: true });
+  assert.deepEqual(daMo(co), [], 'ra ngoài tầm thì hủy');
+  toi(co, tru[0], tru[1] - 1);
+  chay(co);
+  giu(co, 1.5);
+  assert.deepEqual(daMo(co), [{ id: 'D1', by: 'socket' }]);
+  co.map.doors.find((d) => d.id === 'D1').open = true;
+  chay(co);
+  assert.notEqual(co.player.prompt?.type, 'socket', 'mở rồi thì hết lời nhắc');
+  assert.equal(mo(null).player.prompt, null, 'Bay thử không có trụ');
+});

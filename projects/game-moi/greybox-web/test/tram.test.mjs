@@ -256,8 +256,15 @@ test('vào Cinder: đạt C1.3, mở cửa theo đồ và mốc đang có', asyn
   assert.deepEqual(su('door:open'), []);
   g.equipment['TOL-401'] = 1;
   g.milestones['C1.8'] = 1;
-  ctx.events.emit('scene:changed', { from: 'wake', to: 'cinder' });
-  assert.deepEqual(su('door:open'), [{ id: 'D1' }, { id: 'D2' }]);
+  const vao = () => { ctx.events.log.length = 0; ctx.events.emit('scene:changed', { from: 'wake', to: 'cinder' }); return su('door:open').map((d) => d.id); };
+  assert.deepEqual(vao(), ['D2'], 'có Bộ kích nguồn thì D1 vẫn đóng, phải tới trụ');
+  ctx.events.emit('door:open', { id: 'D1' });
+  assert.ok(!g.flags.cuaD1, 'phím thử không ghi vào bản lưu');
+  ctx.events.emit('door:open', { id: 'D1', by: 'socket' });
+  assert.deepEqual([g.flags.cuaD1, vao()], [true, ['D1', 'D2']], 'kích một lần thì mở mãi');
+  delete g.flags.cuaD1;
+  g.milestones['C1.6'] = 1;
+  assert.deepEqual(vao(), ['D1', 'D2'], 'bản lưu cũ đã cứu Linh thì coi như mở');
 });
 
 test('nâng cấp: hiện giá Tally, chưa đủ Tally thì chưa mua được, đủ thì tăng cấp', async () => {

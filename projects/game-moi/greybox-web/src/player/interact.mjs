@@ -1,10 +1,11 @@
 // Thao tác giữ và bấm: Recall, bình Oxy, cổng, móc buồng, Oxygen Cache, node, Corridor.
-// Phím E theo thứ tự: đang kéo thì luôn là thả, rồi Corridor, cổng, buồng, Cache, node.
+// Phím E theo thứ tự: đang kéo thì luôn là thả, rồi Corridor, cổng, buồng, trụ cắm nguồn, Cache, node.
 import { readParam } from './params.mjs';
 import { scenePods } from './tow.mjs';
 import { clampLength } from './movement.mjs';
 import { containerReason, looseFits, dropFits, sceneDrops, pickDrop, handTarget, handRule } from '../gear/nguon.mjs';
 import { handCapture } from '../gear/index.mjs';
+const KICH_NGUON = 'TOL-401'; // Bộ kích nguồn, chìa mở cửa có trụ (map.md, D1)
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const round2 = (v) => Math.round(v * 100) / 100;
 
@@ -48,8 +49,15 @@ export function checkHoldRange(ctx, state, p) {
     if (!rule || dist(rule.creature, ctx.player) > rule.range) cancelHold(ctx, state, 'range');
     return;
   }
-  const range = { recall: p.cancelRange, tow: p.towRange, cache: p.pickRange, node: p.pickRange }[hold.type];
+  const range = { recall: p.cancelRange, tow: p.towRange, cache: p.pickRange, node: p.pickRange, socket: soTru(ctx).UseRange }[hold.type];
   if (dist(hold.target, ctx.player) > range) cancelHold(ctx, state, 'range');
+}
+
+// Trụ cắm nguồn của cửa còn đóng ở gần. Chỉ có trong chế độ Chơi, Bay thử mở cửa bằng phím 1, 2, 3.
+const soTru = (ctx) => ctx.c1?.so?.PowerSocket?.c1 ?? {};
+function truGan(ctx) {
+  const tru = (ctx.game && ctx.map.doors || []).filter((d) => d.socket && !d.open).map((d) => ({ id: d.id, ...d.socket }));
+  return nearest(tru, ctx.player, soTru(ctx).UseRange ?? 0);
 }
 
 const restore = (ctx, amount, source, id = null) => {
@@ -94,7 +102,9 @@ function targets(ctx, state, p) {
   const node = nearest(map.nodes, me, p.pickRange, (n) => !ctx.trip.nodesDone.some((d) => d.markerId === n.id));
   const full = !!node && state.cargo + nodeKg(ctx, node) > p.cargoKg + 1e-9;
   const corridor = inRect(map.corridor, me.x, me.z) && (state.leftCorridor || !p.returnNeedsExit);
-  const t = { towing, portal, pod, beacon, cache, node, full, corridor };
+  const tru = towing || portal || pod ? null : truGan(ctx);
+  const coKich = !!ctx.game?.equipment?.[KICH_NGUON];
+  const t = { towing, portal, pod, beacon, cache, node, full, corridor, socket: coKich ? tru : null, truKhoa: coKich ? null : tru };
   return ctx.game && ctx.gear ? playTargets(ctx, state, p, t) : t;
 }
 
@@ -105,6 +115,7 @@ function promptFor(ctx, t) {
     ? { type: 'locked', targetId: t.portal.id, text: t.portal.lockedText }
     : { type: 'portal', targetId: t.portal.id };
   if (t.pod) return { type: 'tow', targetId: t.pod.id };
+  if (t.socket) return { type: 'socket', targetId: t.socket.id };
   if (t.beacon) return { type: 'recall', targetId: t.beacon.id };
   if (t.hand) return { type: 'hand', targetId: t.hand.id };
   if (t.play && !t.cache) {
@@ -114,6 +125,7 @@ function promptFor(ctx, t) {
   }
   if (t.cache) return { type: 'cache', targetId: t.cache.id };
   if (t.node) return { type: t.full ? 'full' : 'node', targetId: t.node.id };
+  if (t.truKhoa) return { type: 'locked', targetId: t.truKhoa.id, text: 'Cần Bộ kích nguồn' };
   return null;
 }
 
@@ -133,7 +145,7 @@ export function updateInteract(ctx, state, p, dt, stunned) {
     ctx.tow.attachedId = null;
     state.eLock = true;
   }
-  const eFree = !t.towing && !t.portal && !t.pod; // E chưa bị việc ưu tiên cao hơn giữ
+  const eFree = !t.towing && !t.portal && !t.pod && !t.socket; // E chưa bị việc ưu tiên cao hơn giữ
 
   // Nhặt tay: bấm là lấy.
   if (!t.play && input.interact && eFree && t.node && !t.full && !t.cache && !(nodeHold(ctx, t.node) > 0)) {
@@ -153,6 +165,7 @@ export function updateInteract(ctx, state, p, dt, stunned) {
       && ctx.player.oxygen < ctx.player.oxygenMax - 1e-6 && bottleLeft > 1e-6,
     portal: eHeld && !!t.portal && !t.portal.locked,
     tow: eHeld && !t.portal && !!t.pod,
+    socket: eHeld && !!t.socket,
     hand: eHeld && eFree && !!t.hand,
     cache: eHeld && eFree && !t.hand && !!t.cache,
     node: eHeld && eFree && !t.hand && !!t.node && !t.full && !t.locked && !t.cache && nodeHold(ctx, t.node) > 0,
@@ -165,9 +178,9 @@ export function updateInteract(ctx, state, p, dt, stunned) {
     else if (hold.type === 'bottle' && state.dashTicks) cancelHold(ctx, state, 'dash');
   }
   if (!state.hold) {
-    const type = ['recall', 'bottle', 'portal', 'tow', 'hand', 'cache', 'node'].find((k) => want[k]);
+    const type = ['recall', 'bottle', 'portal', 'tow', 'socket', 'hand', 'cache', 'node'].find((k) => want[k]);
     if (!type) return null;
-    const target = { recall: t.beacon, portal: t.portal, tow: t.pod, hand: t.hand, cache: t.cache, node: t.node, bottle: null }[type];
+    const target = { recall: t.beacon, portal: t.portal, tow: t.pod, socket: t.socket, hand: t.hand, cache: t.cache, node: t.node, bottle: null }[type];
     state.hold = { type, target, targetId: target?.id ?? null, ticks: 0 };
     if (type === 'recall') ctx.events.emit('recall:start', { beaconId: target.id });
   }
@@ -176,7 +189,7 @@ export function updateInteract(ctx, state, p, dt, stunned) {
   h.ticks += 1;
   const seconds = h.type === 'node' ? nodeHold(ctx, h.target) : h.type === 'portal' ? h.target.holdSeconds
     : h.type === 'hand' ? handRule(ctx, h.target)?.seconds ?? 0
-    : { recall: p.recallHold, bottle: p.bottleHold, tow: p.towHold, cache: p.cacheHold }[h.type];
+    : { recall: p.recallHold, bottle: p.bottleHold, tow: p.towHold, cache: p.cacheHold, socket: soTru(ctx).HoldDuration }[h.type];
   h.duration = Math.max(1, Math.round(seconds / dt));
   if (h.ticks < h.duration) return null;
 
@@ -195,6 +208,9 @@ export function updateInteract(ctx, state, p, dt, stunned) {
       state.dashTicks = 0;
       state.self = clampLength(state.dash, p.maxSpeed * p.towSpeed);
     }
+  } else if (h.type === 'socket') {
+    state.eLock = true;
+    ctx.events.emit('door:open', { id: h.targetId, by: 'socket' }); // map mở cửa, game ghi vào bản lưu
   } else if (h.type === 'bottle') {
     ctx.player.bottles -= 1; // trừ trước để Cargo đồng bộ khi nghe oxygen:restore
     state.bottleHealed += restore(ctx, Math.min(p.bottleRestore, bottleLeft), 'bottle');

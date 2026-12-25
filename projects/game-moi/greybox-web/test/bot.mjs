@@ -237,6 +237,11 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
     chac(giuE(() => ctx.map.scene === 'cinder'), `không vào được Cinder, còn ${ctx.player.oxygen.toFixed(0)} Oxy`);
     const pod = ctx.tow.pods.find((x) => x.id === podId);
     chac(pod && !pod.delivered, `không có ${podId}`);
+    const d1 = ctx.map.doors.find((d) => d.id === 'D1');
+    if (podId === 'POD-LINH' && !d1.open) { // tới trụ, giữ E kích nguồn
+      chac(toi(d1.socket.x, d1.socket.z - 1.1, { r: 0.4, han: 90 }), 'không tới được trụ cắm nguồn');
+      chac(giuE(() => d1.open), 'giữ E ở trụ mà cửa D1 không mở');
+    }
     chac(toi(pod.x, pod.z, { r: 1.5, han: 90 }), `không tới được ${podId}`);
     chac(giuE(() => ctx.tow.attachedId === podId), `không móc được ${podId}`);
     const b1 = ctx.map.beacons.find((b) => b.id === 'B1');

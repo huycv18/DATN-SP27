@@ -243,7 +243,7 @@ const DAY = {
   CutArc: (g, a, b, h) => DAY.Cut(g, a, b, h, 0.16),
   // Vòng lục giác: khép vào thân trong 0,15 giây, rồi mất từng cạnh theo thời gian còn lại.
   Hex(g, a, b, h) {
-    const R = (h.r + h.co) * (h.yen ? 1 : 1 + 0.5 * Math.max(0, 1 - h.tuoi / 0.15));
+    const R = (h.r + h.co) * (h.yen ? 1 : 1 + 0.15 * Math.max(0, 1 - h.tuoi / 0.15));
     const xoay = h.yen ? 0 : h.tuoi * 0.4;
     const canh = h.con * 6;
     for (let net = 0; net < 3; net++) {
