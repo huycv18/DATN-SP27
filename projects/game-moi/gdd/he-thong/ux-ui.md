@@ -897,7 +897,6 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | story.box | {câu thoại} | 80 | UI-53 |
 | story.bubble | {lời bong bóng} | 60 | UI-40 |
 | notebook.line | {dòng Sổ tay} | 60 | UI-19 |
-| tut.t30 | Bấm {skip} để bỏ qua cảnh | 40 | T30 |
 | tut.t01 | {move} đi tới điểm sáng | 40 | T01 |
 | tut.t02 | Mục tiêu ở góc phải, {notebook} Sổ tay | 40 | T02 |
 | tut.t03 | Chọn đồ ở Cửa khí rồi Sẵn sàng | 40 | T03 |

@@ -104,7 +104,6 @@ Nút giữ như cũ. Không có ô nhập, không gửi gì đi, không thu thô
 | demo.key.dash | Lướt nhanh, phanh | mới |
 | demo.key.bag | Túi đồ, bản đồ | mới |
 | demo.key.esc | Tạm dừng | mới |
-| tut.t30 | Bấm {skip} để bỏ qua cảnh | đã có |
 | tut.t01 | {move} đi tới điểm sáng | đã có |
 | tut.t02 | Mục tiêu ở góc phải, {notebook} Sổ tay | đã có |
 | tut.t03 | Chọn đồ ở Cửa khí rồi Sẵn sàng | đã có |
