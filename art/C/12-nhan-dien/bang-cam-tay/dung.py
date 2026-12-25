@@ -1,4 +1,4 @@
-"""Ba bảng hashtag cầm tay: Việt, Niamh, logo The Novent. Bán thân, viền trắng theo dáng, logo đè ngang, tay cầm trắng liền một miếng. Chạy ghep_net.py trước.
+"""Ba bảng hashtag cầm tay: Việt, Niamh, logo The Novent. Bán thân, nền trời sao và viền trắng theo dáng, logo đè ngang, tay cầm trắng liền một miếng. Chạy ghep_net.py và ../pano/dung_nen.py (sinh nền) trước.
 python -X utf8 dung.py  ->  bang-cam-tay-a3.pdf (3 trang A3, đúng khổ mm), viet.png, niamh.png, logo.png (nền trong, cắt sẵn), xem.png"""
 from pathlib import Path
 
@@ -10,11 +10,13 @@ from scipy import ndimage
 
 O = Path(__file__).resolve().parent
 TAM = O / "tam"
+TROI = O.parent / "pano/nen/logo.jpg"  # nền trời sao của pa-nô, chỉ đọc
 LOGO = O.parents[1] / "08-ui-art/logo/lead/the-novent-logo.png"
 P = 8          # điểm trên mm khi dựng (203 dpi)
 MM = 72 / 25.4
 W, H = 297, 420
-MEP = 6          # mm viền trắng quanh người và quanh logo
+NEN = (16, 8)    # mm nền ló ra quanh người, quanh logo
+MEP = 4          # mm viền trắng ngoài cùng
 KHE = 9          # mm: khe hẹp hơn 2 lần số này được lấp trắng cho dễ cắt
 DAM = 2.6        # mm viền tím đen ôm chữ logo, cho chữ cam nổi trên nền trắng
 TAY = (42, 130)  # mm tay cầm: rộng, dài phần ló ra dưới logo
@@ -95,15 +97,29 @@ def xuat(doc, ma, ten, trang, cat):
     return mieng, f"{(h[2] - h[0]) / P:.0f} x {(h[3] - h[1]) / P:.0f} mm"
 
 
+def ve_troi():
+    """Nền trời sao phủ kín trang, thêm sao to rải theo hạt giống cố định để lên giấy còn thấy."""
+    im = Image.open(TROI).convert("RGB")
+    im = im.crop((0, 0, round(im.height * W / 270), im.height)).resize((W * P, 270 * P), Image.LANCZOS)
+    nen = Image.new("RGB", (W * P, H * P), im.getpixel((9, im.height - 9)))
+    nen.paste(im)
+    d = ImageDraw.Draw(nen)
+    rd = np.random.default_rng(7)
+    for x, y, r in zip(rd.uniform(0, W, 420), rd.uniform(0, 270, 420), rd.uniform(.25, .8, 420) ** 1.4):
+        d.ellipse([(x - r) * P, (y - r) * P, (x + r) * P, (y + r) * P], fill=(226, 220, 255))
+    return nen
+
+
 doc = pymupdf.open()
 ra = []
+troi = ve_troi()
 for ma, ten, mm, day, giua in NGUOI + [("logo", "Logo", 0, 0, 0)]:
     y = 215 if mm else 110  # tâm logo, tính từ đỉnh trang
     lop, m_logo, cao_logo, dl = ve_logo(y)
     trang = Image.new("RGBA", lop.size, "white")
     tay = ve("chu", (CX - TAY[0] / 2, y, CX + TAY[0] / 2, y + cao_logo / 2 + TAY[1]), TAY[0] / 2)
     bang = tron(m_logo, 25, 1)  # lấp khe giữa các chữ để mép quanh logo phẳng, dễ cắt
-    khoi = no(bang, MEP)
+    khoi = no(bang, NEN[1])
     if mm:
         im = Image.open(TAM / f"net-{ma}.png")
         im = im.crop((0, 0, im.width, day * S))
@@ -111,11 +127,15 @@ for ma, ten, mm, day, giua in NGUOI + [("logo", "Logo", 0, 0, 0)]:
         nguoi = Image.new("RGBA", lop.size)
         nguoi.paste(im, (round((CX - giua * mm) * P), round(y * P) - im.height))  # mép cắt ngang giấu sau logo
         hinh = np.asarray(nguoi.getchannel("A")) > 100
-        khoi |= no(hinh, MEP)
+        khoi |= no(hinh, NEN[0])
+    khoi = tron(khoi, KHE, 3)
+    trang.paste(troi, mask=mem(khoi))
+    if mm:
+        trang.paste((255, 255, 255, 255), mask=mem(no(hinh, 1.3)))  # viền mảnh để găng tay tối không chìm vào nền
         trang.alpha_composite(nguoi)
-    trang.paste((255, 255, 255, 255), mask=mem(no(bang, 2.5)))
+    trang.paste(TOI + (255,), mask=mem(no(bang, 1.5)))
     trang.alpha_composite(lop)
-    cat = tron(khoi | tay, KHE, 3)
+    cat = tron(no(khoi, MEP) | tay, KHE, 3)
     mieng, kho = xuat(doc, ma, ten, trang, cat)
     ra.append(mieng)
     print(f"{ma}: miếng {kho}, logo {dl:.0f} dpi" + (f", thân {25.4 / mm:.0f} dpi" if mm else ""))
