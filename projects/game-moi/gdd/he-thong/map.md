@@ -1261,6 +1261,16 @@ Khu Gần vẫn thưa nhất. Sim ở mục 8.1 không đọc cỡ khung camera 
 
 Arc Eel chỉ tăng 11 đến 18% vì loài này cần marker xác có điện, số marker đó có hạn. Tính chung hai loài tấn công thì ban ngày tăng 37%, ban đêm tăng 31%.
 
+Đường về: bay đường chính tới cuối khu rồi quay lại đúng đường đó. Quái không sinh lại trong chuyến, nên lấy càng nhiều lúc đi thì lúc về càng vắng. Mỗi ô là phần khung hình có quái, ngày rồi đêm, 20 map mỗi buổi:
+
+| Lúc về, sau khi lúc đi đã lấy | Gần | Giữa | Xa |
+|---|---|---|---|
+| Vừa đầy khoang 30 kg | 12% và 5% | 56% và 53% | 66% và 64% |
+| Mọi nhóm trong 7 u quanh đường bay | 3% và 3% | 1% và 1% | 1% và 1% |
+| Mọi nhóm đã thấy | 0% | 0% | 0% |
+
+Trước GD-125, hàng đầu chỉ 0 đến 2%. Hai hàng dưới là trường hợp xấu, vượt sức chứa của khoang đầu game.
+
 ## 9. Lệch tham chiếu (Dave the Diver)
 
 | Điểm | Dave làm thế nào | Game này | Vì sao |

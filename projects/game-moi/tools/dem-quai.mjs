@@ -6,6 +6,11 @@ import { nap } from './kiem-map-dang-a.mjs';
 
 const KHU = ['Near', 'Mid', 'Far'];
 const LOAI = { 'DL-G01': 'Driftmoth', 'DL-G02': 'Skitter Ray', 'DL-G04': 'Sting Krill', 'DL-G05': 'Arc Eel' };
+// Đường về (Lead giữ luật không sinh lại trong chuyến): bay hết đường chính tới cuối khu rồi quay lại đúng đường đó. Lượt đi lấy bớt nhóm theo ba mức:
+// hết khoang 30 kg, mọi nhóm trong tầm Tether 7 u quanh đường, và mọi nhóm lọt vào khung hình (xấu nhất).
+const TAM = 7;
+const KHOANG = 30;
+const KG = { 'DL-G01': 1.3, 'DL-G02': 1.8, 'DL-G04': 1.0, 'DL-G05': 7.5 }; // giữa MinWeight và MaxWeight ở CreatureStats.csv
 const DU = 0.5; // u, tâm nhóm phải vào trong mép khung chừng này mới tính là thấy
 
 /** Số trung bình mỗi map. */
@@ -52,10 +57,34 @@ export function demQuai(db, pha, soMap) {
   };
 }
 
+/** Phần khung hình có quái lúc bay về, trung bình qua soMap map. Trả { khu: { mức: phần trăm } }. */
+export function demVe(db, pha, soMap) {
+  const size = db.Camera[0].Size;
+  const [ngang, doc] = [size * (16 / 9) - DU, size * Math.SQRT2 - DU];
+  const trong = (c, [x, z]) => Math.abs(c.x - x - c.z + z) * Math.SQRT1_2 <= ngang && Math.abs(c.x - x + c.z - z) * Math.SQRT1_2 <= doc;
+  const ra = Object.fromEntries(KHU.map((k) => [k, { 'Lúc đi': [0, 0], 'Về, đầy khoang 30 kg': [0, 0], 'Về, lấy hết trong 7 u': [0, 0], 'Về, lấy hết những gì đã thấy': [0, 0] }]));
+  const d = db.MapShape.MainRoutes[0];
+  const diem = d.slice(1).flatMap((b, i) => { const a = d[i]; const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]))); return Array.from({ length: n }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); });
+  for (let seed = 1; seed <= soMap; seed++) {
+    const map = buildShape(db, { id: 'seed', seed, phase: pha }, { corridorWidth: 6, cacheValue: (c, f) => c[f] });
+    for (const khu of KHU) {
+      const di = diem.slice(0, diem.findLastIndex(([x, z]) => khuTai(map, x, z)?.id === khu) + 1);
+      const gap = map.creatures.map((c) => ({ c, luc: di.findIndex((p) => Math.hypot(c.x - p[0], c.z - p[1]) <= TAM) })).filter((o) => o.luc >= 0).sort((a, b) => a.luc - b.luc).map((o) => o.c);
+      let kg = 0;
+      const lay = [];
+      for (const c of gap) { if (kg >= KHOANG) break; lay.push(c); kg += c.count * KG[c.contentId]; }
+      const con = { 'Lúc đi': map.creatures, 'Về, đầy khoang 30 kg': map.creatures.filter((c) => !lay.includes(c)), 'Về, lấy hết trong 7 u': map.creatures.filter((c) => !gap.includes(c)), 'Về, lấy hết những gì đã thấy': map.creatures.filter((c) => !di.some((p) => trong(c, p))) };
+      for (const [ten, ds] of Object.entries(con)) for (const p of di) { ra[khu][ten][0]++; if (ds.some((c) => trong(c, p))) ra[khu][ten][1]++; }
+    }
+  }
+  return Object.fromEntries(Object.keys(ra.Near).map((ten) => [ten, Object.fromEntries(KHU.map((k) => [k, `${Math.round((ra[k][ten][1] / ra[k][ten][0]) * 100)}%`]))]));
+}
+
 if (process.argv.some((a) => a.endsWith('dem-quai.mjs'))) {
   const i = process.argv.indexOf('--seed');
   const n = i > 0 ? Number(process.argv[i + 1]) : 20;
   const db = nap();
   const [a, b] = ['Morning', 'NightExpedition'].map((p) => demQuai(db, p, n));
   console.table(Object.fromEntries(Object.keys(a).map((k) => [k, { Ngày: a[k], Đêm: b[k] }])));
+  for (const [ten, p] of [['Ngày', 'Morning'], ['Đêm', 'NightExpedition']]) { console.log(`Khung có quái khi bay tới cuối khu rồi về, ${ten.toLowerCase()}`); console.table(demVe(db, p, n)); }
 }
