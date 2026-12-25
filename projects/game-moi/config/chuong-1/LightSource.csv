@@ -152,9 +152,9 @@ vg7-led,VG7,467.8,18.9,0.8,8.0,#EAF1FF,1.5,0,0,Flicker,,L2,PROPOSED,Nguồn chí
 vg7-chao,VG7,471.9,19.3,0.8,2.6,#EAF1FF,1.3,0,0,Dying,,L2,PROPOSED,Chảo thu
 vg7-san-dap,VG7,453.6,19.3,0.8,5.4,#EAF1FF,1.85,0,0,Static,,L3,PROPOSED,Sàn đáp cũ
 vg7-ong-bac,VG7,465.2,45.1,0.8,5.4,#EAF1FF,1.8,0,0,Static,,L2,PROPOSED,Ống chồng phía bắc
-vg8-may-lanh,VG8,383.4,-41.5,0.8,8.8,#93B4FF,1.9,0,0,Breathe,,L3,PROPOSED,Nguồn chính: máy lạnh
+vg8-may-lanh,VG8,383.4,-41.5,0.8,8.8,#93B4FF,1.55,0,0,Breathe,,L3,PROPOSED,Nguồn chính: máy lạnh
 vg8-bang-vach,VG8,386.9,-48.0,0.8,4.0,#93B4FF,1.3,0,0,Static,,L3,PROPOSED,Băng trên vách đá phía đông
-vg8-cum-may,VG8,379.8,-42.8,0.8,3.4,#93B4FF,1.6,0,0,Flicker,,L3,PROPOSED,Cụm máy phía dưới
+vg8-cum-may,VG8,379.8,-42.8,0.8,3.4,#93B4FF,1.4,0,0,Flicker,,L3,PROPOSED,Cụm máy phía dưới
 vg8-cot-dong,VG8,418.1,-58.6,0.8,5.4,#93B4FF,1.8,0,0,Breathe,,L3,PROPOSED,Cột băng phía đông
 vg8-cot-nam,VG8,375.2,-80.7,0.8,5.4,#93B4FF,1.8,0,0,Static,,L3,PROPOSED,Cột băng phía nam
 kh07-giao-thuong-quay,KH07-giao-thuong,-3.6,0.2,1.6,7,#FFC48A,1.2,0.6,0.2,Breathe,,,PROPOSED,Nguồn chính: máy chế và quầy
@@ -187,41 +187,34 @@ c5-chop-vach,C5,28.4,23.6,1.2,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ 
 c5-chop-sap,C5,23.7,18.0,1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: cáp lòi ra từ đống sập C4
 c7-chop-man,C7,63.7,13.9,1.2,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: màn bàn lái vỡ
 c7-chop-tu,C7,63.7,3.2,1.1,4,#CFE4FF,1.6,0.8,0,Flash,,,PROPOSED,Chớp: tủ trực hở nắp
-vg1-chop-may,VG1,75.2,54.9,0.9,4,#CFE4FF,1.5,0,0,Flash,,L2,PROPOSED,Chớp: cụm máy lộ trong vệt thủng
-vg1-chop-man,VG1,72.4,60.4,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: tủ máy phía tây
-vg1-chop-dong,VG1,60.5,43.8,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy bờ đông
-vg2-chop-khoang,VG2,141.7,41.2,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: khoang máy hở
-vg2-chop-cao,VG2,171.4,49.8,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: mép vệt cào
-vg2-chop-cinder,VG2,120.3,60.6,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: mép vỏ Cinder rách
-vg3-chop-may,VG3,230.2,107.9,0.9,4,#CFE4FF,1.5,0,0,Flash,,L2,PROPOSED,Chớp: tầng máy bị cắt đôi
-vg3-chop-ong,VG3,258.1,107.4,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: ống lớn vỡ
-vg3-chop-vom,VG3,203.2,99,0.9,4,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: vòm trạm rách
-vg4-chop-cau,VG4,256.5,-42.4,0.9,4,#CFE4FF,1.35,0,0,Flash,,L3,PROPOSED,Chớp: chân tay cẩu
-vg4-chop-lai,VG4,223,-57.4,0.9,4,#CFE4FF,1.35,0,0,Flash,,L3,PROPOSED,Chớp: buồng lái toa
-vg4-chop-tu,VG4,195.6,-29.9,0.9,4,#CFE4FF,1.35,0,0,Flash,,L3,PROPOSED,Chớp: dãy tủ cạnh đường ray
-vg5-chop-may,VG5,317.2,63.5,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy trên vách
-vg5-chop-ong,VG5,327.9,16.5,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm ống ở mép hố phía tây
-vg5-chop-mep,VG5,337.4,8.8,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cáp đứt ở mép hố
-vg6-chop-mui,VG6,404.4,167.8,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: mũi tàu vỡ
-vg7-chop-chao,VG7,471.5,19.7,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: chân chảo thu
-vg7-chop-xac,VG7,467.7,19.2,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: lớp vỏ ép dẹt
-vg7-chop-ong,VG7,465.6,44.7,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: ống chồng phía bắc
-vg8-chop-may,VG8,379.4,-42.4,0.9,4,#CFE4FF,1.2,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy phía dưới
-vg8-chop-lanh,VG8,384,-41.9,0.9,4,#CFE4FF,1.2,0,0,Flash,,L3,PROPOSED,Chớp: máy lạnh vỡ vỏ
-vg1-chop-xa,VG1,66,58,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg2-chop-xa,VG2,163,47,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg3-chop-xa,VG3,238,116,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg4-chop-xa,VG4,199,-36,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg5-chop-xa-a,VG5,341,18,0,9,#A9C4F5,0.75,0,0,FarFlash,,L4,PROPOSED,Chớp xa sau xác tàu
-vg5-chop-xa-b,VG5,330,34,0,9,#A9C4F5,0.75,0,0,FarFlash,,L4,PROPOSED,Chớp xa sau xác tàu
-vg6-chop-xa-a,VG6,368,152,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg6-chop-xa-b,VG6,393,158,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg7-chop-xa-a,VG7,464,24,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg7-chop-xa-b,VG7,474,14,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg8-chop-xa-a,VG8,388,-51,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg8-chop-xa-b,VG8,378,-53,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa sau xác tàu
-vg2-chop-cap,VG2,166.3,57.6,0.9,4,#CFE4FF,1.8,0,0,Flash,,L3,PROPOSED,Chớp: cáp lòi ra cạnh vệt cào
-vg6-chop-ong,VG6,364.2,148.9,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: miệng ống vỡ cạnh ổ băng
-vg6-chop-binh,VG6,367.8,138.6,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm bình hở van
+vg1-chop-may,VG1,75.2,54.9,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L2,PROPOSED,Chớp: cụm máy lộ trong vệt thủng
+vg1-chop-man,VG1,72.4,60.4,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: tủ máy phía tây
+vg1-chop-dong,VG1,60.5,43.8,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy bờ đông
+vg2-chop-khoang,VG2,141.7,41.2,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: khoang máy hở
+vg2-chop-cao,VG2,171.4,49.8,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: mép vệt cào
+vg2-chop-cinder,VG2,120.3,60.6,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: mép vỏ Cinder rách
+vg3-chop-may,VG3,230.2,107.9,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L2,PROPOSED,Chớp: tầng máy bị cắt đôi
+vg3-chop-ong,VG3,256.1,109.4,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: miệng ống lớn vỡ
+vg3-chop-vom,VG3,203.2,99,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: vòm trạm rách
+vg4-chop-cau,VG4,256.5,-42.4,0.9,5,#CFE4FF,1.45,0,0,Flash,,L3,PROPOSED,Chớp: chân tay cẩu
+vg4-chop-lai,VG4,223,-57.4,0.9,5,#CFE4FF,1.45,0,0,Flash,,L3,PROPOSED,Chớp: buồng lái toa
+vg4-chop-tu,VG4,195.6,-29.9,0.9,5,#CFE4FF,1.45,0,0,Flash,,L3,PROPOSED,Chớp: dãy tủ cạnh đường ray
+vg5-chop-may,VG5,317.2,63.5,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy trên vách
+vg5-chop-ong,VG5,327.9,16.5,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: cụm ống ở mép hố phía tây
+vg5-chop-mep,VG5,337.4,8.8,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: cáp đứt ở mép hố
+vg6-chop-mui,VG6,404.4,167.8,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: mũi tàu vỡ
+vg7-chop-chao,VG7,471.5,19.7,0.9,5,#CFE4FF,1.25,0,0,Flash,,L2,PROPOSED,Chớp: chân chảo thu
+vg7-chop-xac,VG7,467.7,19.2,0.9,5,#CFE4FF,1.25,0,0,Flash,,L2,PROPOSED,Chớp: lớp vỏ ép dẹt
+vg7-chop-ong,VG7,465.6,44.7,0.9,5,#CFE4FF,1.25,0,0,Flash,,L2,PROPOSED,Chớp: ống chồng phía bắc
+vg8-chop-may,VG8,379.4,-42.4,0.9,5,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy phía dưới
+vg8-chop-lanh,VG8,384,-41.9,0.9,5,#CFE4FF,1.6,0,0,Flash,,L3,PROPOSED,Chớp: máy lạnh vỡ vỏ
+vg2-chop-cap,VG2,166.3,57.6,0.9,5.5,#CFE4FF,1.5,0,0,Flash,,L3,PROPOSED,Chớp: cáp lòi ra cạnh vệt cào
+vg6-chop-ong,VG6,364.2,148.9,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: miệng ống vỡ cạnh ổ băng
+vg6-chop-binh,VG6,367.8,138.6,0.9,5,#CFE4FF,1.7,0,0,Flash,,L3,PROPOSED,Chớp: cụm bình hở van
 vg5-den-mep,VG5,338,8.2,0.8,3.2,#B4C6E0,1.5,0,0,Flicker,,L3,PROPOSED,Đèn sót ở mép hố phía nam
 vg6-den-binh,VG6,367.2,139.4,0.8,3.2,#9CD8FF,1.5,0,0,Flicker,,L3,PROPOSED,Đèn cụm bình
+vg4-chop-xa,VG4,194.1,-35.4,0,9,#8084FF,0.8,0,0,FarFlash,,L4,PROPOSED,Chớp xa: khe hở dưới đường ray
+vg5-chop-xa-a,VG5,341.6,13.5,0,9,#8084FF,0.8,0,0,FarFlash,,L4,PROPOSED,Chớp xa: giữa hố
+vg5-chop-xa-b,VG5,347.6,15.9,0,9,#8084FF,0.8,0,0,FarFlash,,L4,PROPOSED,Chớp xa: nửa bắc của hố
+vg8-chop-xa-a,VG8,381.1,-49.3,0,9,#8084FF,0.8,0,0,FarFlash,,L4,PROPOSED,Chớp xa: khe hở dưới cụm máy lạnh
+vg8-chop-xa-b,VG8,394,-54.1,0,9,#8084FF,0.8,0,0,FarFlash,,L4,PROPOSED,Chớp xa: khe hở giữa hai vách đá phía đông

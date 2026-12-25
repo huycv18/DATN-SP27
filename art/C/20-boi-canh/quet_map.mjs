@@ -10,7 +10,7 @@ const GAME = process.cwd();
 const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mjs')).href);
 const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
-const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=') && !c.startsWith('co=') && !c.startsWith('va=') && !c.startsWith('tu=') && !c.startsWith('quay=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=') && !c.startsWith('co=') && !c.startsWith('va=') && !c.startsWith('tu=') && !c.startsWith('quay=') && !c.startsWith('them=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const camRieng = (cho.find((c) => c.startsWith('cam=')) ?? '').slice(4).split(',').filter(Boolean).map(Number); // cam=x,z: tâm khung khác chỗ người đứng
 const co = (cho.find((c) => c.startsWith('co=')) ?? '').slice(3); // co=5: cỡ khung hình khác cỡ trong game, để cắt tranh cho nét
 const tepVa = cho.find((c) => c.startsWith('va='))?.slice(3); const va = tepVa && await import(new URL(tepVa, import.meta.url).href); // va=noi_keel.mjs: nối thử một đoạn mã của game, chỉ trong lần chụp này
@@ -18,6 +18,7 @@ const het = cho.includes('het'); // het: quét cả khung chữ nhật với bư
 const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
 const tepSang = (cho.find((c) => c.startsWith('sang=')) ?? '').slice(5); // sang=<file.json>: { SceneLight, LightSource } dùng thử thay hai bảng config, chỉ trong lần chụp này. tatsang: tắt lớp ánh sáng
+const tepThem = (cho.find((c) => c.startsWith('them=')) ?? '').slice(5); const dongThem = tepThem ? readFileSync(tepThem, 'utf8') : '[]'; // them=<file.json>: dòng LightSource thử, thêm vào chỉ trong lần chụp này
 const giayQuay = Number((cho.find((c) => c.startsWith('quay=')) ?? '').slice(5)); // quay=10: quay mười giây mp4 ở mỗi điểm
 const bangSang = tepSang ? readFileSync(tepSang, 'utf8') : 'null';
 mkdirSync(ra, { recursive: true });
@@ -28,7 +29,7 @@ const quay = async (cv, ten, giay, ve) => { const r = new MediaRecorder(cv.captu
   while (!globalThis.greybox?.ctx?.map || !greybox.images?.size) await new Promise((r) => setTimeout(r, 200));
   await greybox.images.sau;
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
-  const lop = ctx.render.overlays.splice(0);
+  const lop = ctx.render.overlays.splice(0); const dongThem = ${dongThem}; if (dongThem.length) ctx.c1.LightSource = [...ctx.c1.LightSource.filter((d) => !dongThem.some((e) => e.LightSourceID === d.LightSourceID)), ...dongThem];
   const thu = ${bangSang}; if (${cho.includes('tatsang')}) ctx.render.anhSang = false;
   // Vùng ngoài trời chưa có dòng riêng trong game: mượn mã của bến, xem chỗ sửa render.mjs lúc phục vụ ở dưới.
   const nap = (ten) => { if (!thu) return; if (${cinder}) { Object.assign(ctx.c1, thu); return; } const id = ten.split('_')[0]; const lay = (b) => thu[b].filter((r) => r.SceneLightID === id).map((r) => ({ ...r, SceneLightID: 'BEN-EMBER' })); ctx.c1.SceneLight = lay('SceneLight'); ctx.c1.LightSource = lay('LightSource'); };
@@ -43,7 +44,7 @@ const quay = async (cv, ten, giay, ve) => { const r = new MediaRecorder(cv.captu
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
     const choi = ctx.game; if (${Number(co) > 0}) cam.size = ${Number(co)}; nap(ten); tran(); if (${cho.includes('dem')}) ctx.game = { ...(ctx.game ?? { milestones: {}, rooms: {} }), flags: { ...ctx.game?.flags, night: true } }; if (${cho.includes('sach')}) { ctx.map.nodes = []; ctx.creatures = []; } // dem: ban đêm. sach: bỏ vật nhặt, nhãn và sinh vật, để cắt tranh
-    let goc = performance.now() / 1000; const den = ctx.c1?.LightSource.find((d) => d.LightSourceID === ten); if (den) { const { mucSong } = await import('/greybox-web/src/render/anh-sang.mjs'); const sac = ctx.c1.LightFlicker.find((f) => f.FlickerKind === den.FlickerKind); let q = ${Number((cho.find((c) => c.startsWith('tu=')) ?? 'tu=40').slice(3))}; while (q < 999 && mucSong({ id: ten, kieu: den.FlickerKind, dem: 1 }, sac, q).k < 0.95) q += 0.01; goc = q - (${giayQuay > 0} ? 5 : 1.9); [cam.x, cam.z] = [x, z]; } // tên điểm là mã một đèn chớp: chụp đúng lúc nó lóe
+    let goc = performance.now() / 1000; const den = ctx.c1?.LightSource.find((d) => d.LightSourceID === ten); if (den) { const { mucSong } = await import('/greybox-web/src/render/anh-sang.mjs'); const sac = ctx.c1.LightFlicker.find((f) => f.FlickerKind === den.FlickerKind); let q = ${Number((cho.find((c) => c.startsWith('tu=')) ?? 'tu=40').slice(3))}; while (q < 999 && mucSong({ id: ten, kieu: den.FlickerKind, dem: ${cho.includes('dem') ? 1 : 0} }, sac, q).k < 0.95) q += 0.01; goc = q - (${giayQuay > 0} ? 5 : 1.9); [cam.x, cam.z] = [x, z]; if (${Number(co) > 0}) cam.size = ${Number(co)}; } // tên điểm là mã một đèn chớp: chụp đúng lúc nó lóe
     for (let i = 0; i < 20; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); 
     if (${giayQuay > 0}) { globalThis.requestAnimationFrame = () => 0; await new Promise((r) => setTimeout(r, 200)); for (let i = 0; i < 60; i++) { renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: goc + i / 30, dt: 0.033 }); await new Promise((r) => setTimeout(r, 25)); } await quay(cv, ten, ${giayQuay || 0}, (t) => { [cam.x, cam.z] = [x, z]; renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + 2 + t, dt: 0.025 }); }); }
     ctx.game = choi;
