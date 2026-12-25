@@ -2,6 +2,7 @@
 import { test, assert, gan } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { baoLoi, bongCua, createAnhSang, vatTron } from '../src/render/anh-sang.mjs';
+import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { docCsv } from '../src/data/chuong-1.mjs';
 
 const bang = (ten) => docCsv(readFileSync(new URL(`../../config/chuong-1/${ten}.csv`, import.meta.url), 'utf8'));
@@ -49,6 +50,9 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   assert.equal(di('C5', 'cinder', 10.55, 11), null);
   gan(di('C6', 'cinder', 11.05, 11.45).muc, 0.5, 0.01);
   assert.equal(a.chon('HUB-hong', 'tram', 11.5).muc, 1);
+  datCaiDat({ chatLuong: 'nhe' });
+  assert.equal(a.chon('HUB-hong', 'tram', 11.6), null, 'mức hình Nhẹ thì tắt');
+  datCaiDat({ chatLuong: 'vua' });
   // Nguồn sáng tạm của hiệu ứng: bỏ cái đã tắt, giữ 8 cái mạnh nhất, có trần.
   assert.deepEqual(a.denTam(), []);
   ctx.render.denTam = [{ x: 0, z: 0, tam: 2, mau: '#FFE65A', manh: 0 }, ...Array.from({ length: 10 }, (_, i) => ({ x: i, z: 0, tam: 2, mau: '#FFE65A', manh: i + 1 }))];

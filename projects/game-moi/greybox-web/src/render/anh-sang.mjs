@@ -3,6 +3,7 @@
 // Số ở SceneLight.csv và LightSource.csv, nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { hexToRgb } from './mau.mjs';
+import { mucDen } from '../data/cai-dat.mjs';
 
 const NHO = 4; // thu nhỏ bản đồ sáng
 const [W, H] = [SCREEN_W / NHO, SCREEN_H / NHO];
@@ -51,10 +52,10 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so(r.ShadowStrength), xam: so(r.Desaturate), kieu: r.FlickerKind, nhay: so(r.FlickerSeconds), sau: so(r.FlickerDepth), theo: r.Follow })),
     };
   }
-  /** Số của nơi đang chiếu kèm muc, chuyển êm khi đi sang nơi chưa có ánh sáng. canh đổi (trạm sang chuyến bay) thì vào thẳng.
+  /** Mức hình Nhẹ thì không có lớp này. Số của nơi đang chiếu kèm muc, chuyển êm khi đi sang nơi chưa có ánh sáng. canh đổi (trạm sang chuyến bay) thì vào thẳng.
    *  shortcut: hai nơi cùng có ánh sáng thì đổi ngay, khi bật nhiều phòng liền nhau thì trộn hai bộ số. */
   function chon(id, canh, time) {
-    if (ctx.render.anhSang === false) { tt = { id: null, canh: null, muc: 0, luc: time }; return null; }
+    if (ctx.render.anhSang === false || !mucDen()) { tt = { id: null, canh: null, muc: 0, luc: time }; return null; }
     const moi = noi(id) ? id : null;
     const buoc = Math.max(0, Math.min(0.1, time - tt.luc)) / CHUYEN;
     if (canh !== tt.canh) tt = { id: moi, canh, muc: moi ? 1 : 0, luc: time };
