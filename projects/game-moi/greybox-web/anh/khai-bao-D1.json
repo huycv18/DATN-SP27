@@ -435,7 +435,7 @@
   },
   "VL-xac": {
    "type": "block",
-   "pxPerU": 108,
+   "pxPerU": 81,
    "top": "VL-xac_top_a.webp",
    "side": "VL-xac_side_a.webp",
    "cells": [
@@ -448,7 +448,7 @@
   },
   "VL-moc": {
    "type": "block",
-   "pxPerU": 108,
+   "pxPerU": 81,
    "top": "VL-moc_top_a.webp",
    "side": "VL-moc_side_a.webp",
    "cells": [
@@ -461,7 +461,7 @@
   },
   "VL-bo": {
    "type": "block",
-   "pxPerU": 108,
+   "pxPerU": 81,
    "top": "VL-bo_top_a.webp",
    "side": "VL-bo_side_a.webp",
    "cells": [
@@ -474,7 +474,7 @@
   },
   "VL-keel": {
    "type": "block",
-   "pxPerU": 108,
+   "pxPerU": 81,
    "top": "VL-keel_top_a.webp",
    "side": "VL-keel_side_a.webp"
   },
@@ -485,7 +485,7 @@
   },
   "VL-keel_roof": {
    "type": "floor",
-   "pxPerU": 108,
+   "pxPerU": 81,
    "file": "VL-keel_roof.webp"
   },
   "VL-dan_tam-va": {
