@@ -83,3 +83,15 @@ Một lượt `e1-v1` đã gọi rồi tự dừng sau khoảng một phút khi 
 Sau lần 2 đã sửa, chưa đọc mù lại: ống ngắm Rifle cao hơn, bình khí Stasis thành khối tròn lớn, lưỡi Thermal A cong nhọn, đầu Thermal B hình mũi giáo.
 
 Lưỡi cưa của Salvage Cutter: khối đã có đĩa và xích đủ hình dưới tấm chắn, tách thành lớp riêng sau khi Lead chọn dáng.
+
+## Bậc 1 vào Demo (2026-12-25)
+
+Lead chốt "Lấy cả ba dáng A". Chạy theo thứ tự: `cat_bay.py` (cắt bảy món ra `bay-mon/`, sửa Stasis, dựng đĩa cưa 16 răng), `../19-file-ve/vat-pham/vu_khi_b1.py` (file nhiều lớp và hình xuất), `dua_vk_vao_game.py` (chép vào Demo, giữ khóa xuất rồi mới chạy).
+
+| Việc | Cách làm |
+|---|---|
+| Bình khí Stasis | Thu còn 0,67, nòng kéo dài bằng chính đoạn nòng sạch, vòng miệng nòng vẽ thêm. Không gọi GPT |
+| Đĩa cưa | Lấy cung dưới thấy được, xoay ghép đủ vòng, ruột đĩa vẽ lại vì bị cánh tay che |
+| Kim | Hình kim rời trên tờ e2, dùng luôn cho kim cắm ở nòng |
+| Số cho Dev | `projects/game-moi/ban-giao/art/vu-khi-bac-1.md` |
+| Blueprint | Lớp Hình vẽ của BPR-111, BPR-112 rút nét từ dáng mới |

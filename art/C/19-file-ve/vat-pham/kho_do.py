@@ -214,13 +214,13 @@ def eng101():
 
 
 def _ban_ve(sung, lat):
-    """Khuôn chung của hai Blueprint: giấy, cuộn, khung nét đứt giữ nguyên, chỉ thay lớp Hình vẽ. Bản Rifle lật ngang như xu_ly.py."""
+    """Súng theo dáng ART-69. Khuôn chung của hai Blueprint: giấy, cuộn, khung nét đứt giữ nguyên, chỉ thay lớp Hình vẽ. Bản Rifle lật ngang như xu_ly.py."""
     m = Mon("icon-b", (1044, 580, 1514, 955), 955, 0)
     khoan = m.P((1232, 475), (1245, 415), (1390, 270), (1415, 180), (1570, 130), (1625, 170), (1665, 185), (1715, 260), (1715, 355), (1665, 400), (1680, 505), (1555, 555), (1525, 500), (1430, 495), (1280, 475))
 
     def hinh(co):
         # nét trắng rút từ súng, cùng cách với ve_blueprint của xu_ly.py, đặt ở cỡ tờ giấy gốc
-        g = np.array(Image.open(T.parents[1] / "16-concept-art-v2" / "trang-bi" / f"gp_{sung}.png").convert("RGBA"))
+        g = np.array(Image.open(T.parents[1] / "20-vu-khi" / "bay-mon" / f"{sung}.png").convert("RGBA"))
         muc = (g[..., 3] > 200) & (g[..., :3].mean(-1) < 92)
         than = g[..., 3] > 128
         muc |= than & ~nd.binary_erosion(than, iterations=4)
@@ -311,7 +311,7 @@ def sty601():
 
 
 MON = {"RES-101": res101, "RES-102": res102, "RES-103": res103, "RES-104": res104, "RES-105": res105, "RES-106": res106, "COM-101": com101, "COM-102": com102, "COM-103": com103, "COM-104": com104, "COM-105": com105, "CON-101": con101, "ENG-101": eng101,
-       "BPR-111": lambda: _ban_ve("stasis_gun", False), "BPR-112": lambda: _ban_ve("plasma_rifle", True), "SMP-191": smp191, "STY-101": sty101, "STY-102": sty102, "STY-111": sty111, "STY-601": sty601}
+       "BPR-111": lambda: _ban_ve("TOL-602", False), "BPR-112": lambda: _ban_ve("TOL-603", True), "SMP-191": smp191, "STY-101": sty101, "STY-102": sty102, "STY-111": sty111, "STY-601": sty601}
 
 
 def lam_mon(ma):

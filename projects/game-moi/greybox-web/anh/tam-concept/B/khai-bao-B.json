@@ -419,92 +419,116 @@
    "file": "tam-concept/B/TOL-601.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 20,
+   "anchorUp": 66,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_tether.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-601.png"
   },
   "TOL-601_icon": {
    "file": "tam-concept/B/TOL-601_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_tether.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-601.png"
   },
   "TOL-602": {
    "file": "tam-concept/B/TOL-602.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 29,
+   "anchorUp": 54,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_stasis_gun.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-602.png"
+  },
+  "TOL-602_kim": {
+   "file": "tam-concept/B/TOL-602_kim.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 16,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bay-mon/TOL-602.png"
   },
   "TOL-602_icon": {
    "file": "tam-concept/B/TOL-602_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_stasis_gun.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-602.png"
   },
   "TOL-603": {
    "file": "tam-concept/B/TOL-603.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 39,
+   "anchorUp": 86,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-603.png"
   },
   "TOL-603_icon": {
    "file": "tam-concept/B/TOL-603_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-603.png"
   },
   "TOL-604": {
    "file": "tam-concept/B/TOL-604.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 22,
+   "anchorUp": 64,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_mining_drill.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-604.png"
   },
   "TOL-604_icon": {
    "file": "tam-concept/B/TOL-604_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_mining_drill.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-604.png"
   },
   "TOL-605": {
    "file": "tam-concept/B/TOL-605.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 20,
+   "anchorUp": 56,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_thermal_cutter.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-605.png"
   },
   "TOL-605_icon": {
    "file": "tam-concept/B/TOL-605_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_thermal_cutter.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-605.png"
   },
   "TOL-606": {
    "file": "tam-concept/B/TOL-606.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 19,
+   "anchorUp": 68,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_salvage_cutter.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-606.png"
+  },
+  "TOL-606_dia": {
+   "file": "tam-concept/B/TOL-606_dia.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 53,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bay-mon/TOL-606.png"
+  },
+  "TOL-606_than": {
+   "file": "tam-concept/B/TOL-606_than.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 68,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bay-mon/TOL-606.png"
   },
   "TOL-606_icon": {
    "file": "tam-concept/B/TOL-606_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_salvage_cutter.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-606.png"
   },
   "TOL-401": {
    "file": "tam-concept/B/TOL-401.webp",
    "type": "sprite",
    "pxPerU": 216,
-   "anchorUp": 79,
+   "anchorUp": 102,
    "huong": "trai",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_bo_kich_nguon.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-401.png"
   },
   "TOL-401_icon": {
    "file": "tam-concept/B/TOL-401_icon.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/trang-bi/gp_bo_kich_nguon.png"
+   "nguon": "C/20-vu-khi/bay-mon/TOL-401.png"
   },
   "UPG-OXY-1": {
    "file": "tam-concept/B/UPG-OXY-1.webp",

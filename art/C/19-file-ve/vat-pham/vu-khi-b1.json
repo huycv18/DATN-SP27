@@ -1,0 +1,190 @@
+{
+ "TOL-605": {
+  "ten": "Thermal Cutter",
+  "co": [
+   400,
+   112
+  ],
+  "pxPerU": 216,
+  "anchorUp": 56,
+  "dai_u": 1.13,
+  "cao_u": 0.36,
+  "nam_sau_phan_tram": [
+   80,
+   36
+  ],
+  "nam_truoc_phan_tram": [
+   54,
+   54
+  ],
+  "nam_truoc_u": [
+   -0.298,
+   0.062
+  ],
+  "dau_nong_u": -0.9
+ },
+ "TOL-606_dia": {
+  "co": [
+   106,
+   106
+  ],
+  "pxPerU": 216,
+  "tam_u": [
+   -0.489,
+   0.047
+  ]
+ },
+ "TOL-602_kim": {
+  "co": [
+   72,
+   32
+  ],
+  "pxPerU": 216
+ },
+ "TOL-603": {
+  "ten": "Plasma Rifle",
+  "co": [
+   484,
+   172
+  ],
+  "pxPerU": 216,
+  "anchorUp": 86,
+  "dai_u": 1.45,
+  "cao_u": 0.61,
+  "nam_sau_phan_tram": [
+   75,
+   61
+  ],
+  "nam_truoc_phan_tram": [
+   55,
+   71
+  ],
+  "nam_truoc_u": [
+   -0.298,
+   0.062
+  ],
+  "dau_nong_u": -1.094
+ },
+ "TOL-602": {
+  "ten": "Stasis Gun",
+  "co": [
+   364,
+   108
+  ],
+  "pxPerU": 216,
+  "anchorUp": 54,
+  "dai_u": 1.04,
+  "cao_u": 0.43,
+  "nam_sau_phan_tram": [
+   79,
+   47
+  ],
+  "nam_truoc_phan_tram": [
+   50,
+   62
+  ],
+  "nam_truoc_u": [
+   -0.298,
+   0.062
+  ],
+  "dau_nong_u": -0.817
+ },
+ "TOL-606": {
+  "ten": "Salvage Cutter",
+  "co": [
+   336,
+   136
+  ],
+  "pxPerU": 216,
+  "anchorUp": 68,
+  "dai_u": 0.93,
+  "cao_u": 0.55,
+  "nam_sau_phan_tram": [
+   80,
+   48
+  ],
+  "nam_truoc_phan_tram": [
+   61,
+   9
+  ],
+  "nam_truoc_u": [
+   -0.176,
+   -0.216
+  ],
+  "dau_nong_u": -0.746
+ },
+ "TOL-601": {
+  "ten": "Plasma Tether",
+  "co": [
+   344,
+   132
+  ],
+  "pxPerU": 216,
+  "anchorUp": 66,
+  "dai_u": 0.98,
+  "cao_u": 0.55,
+  "nam_sau_phan_tram": [
+   79,
+   48
+  ],
+  "nam_truoc_phan_tram": [
+   48,
+   60
+  ],
+  "nam_truoc_u": [
+   -0.298,
+   0.062
+  ],
+  "dau_nong_u": -0.768
+ },
+ "TOL-604": {
+  "ten": "Mining Drill",
+  "co": [
+   232,
+   128
+  ],
+  "pxPerU": 216,
+  "anchorUp": 64,
+  "dai_u": 0.62,
+  "cao_u": 0.38,
+  "nam_sau_phan_tram": [
+   82,
+   29
+  ],
+  "nam_truoc_phan_tram": [
+   57,
+   83
+  ],
+  "nam_truoc_u": [
+   -0.152,
+   0.208
+  ],
+  "dau_nong_u": -0.508
+ },
+ "TOL-401": {
+  "ten": "Bộ kích nguồn",
+  "co": [
+   124,
+   204
+  ],
+  "pxPerU": 216,
+  "anchorUp": 102,
+  "dai_u": 0.48,
+  "cao_u": 0.46,
+  "nam_sau_phan_tram": [
+   54,
+   4
+  ],
+  "nam_truoc_phan_tram": null,
+  "nam_truoc_u": null,
+  "dau_nong_u": -0.26
+ },
+ "TOL-606_than": {
+  "co": [
+   336,
+   136
+  ],
+  "pxPerU": 216,
+  "anchorUp": 68
+ }
+}
