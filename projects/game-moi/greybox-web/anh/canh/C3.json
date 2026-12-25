@@ -706,103 +706,23 @@
   },
   "C3|san|030|C3 nền": {
    "type": "room",
-   "file": "canh/C3/213806c77ec0.webp",
+   "file": "canh/C3/3b5c8cbb2ecd.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1304.74,
-    2916
+    1263.74,
+    2833
    ],
    "room": "C3",
    "lop": "san",
    "mon": 20
   },
-  "C3|san|031|C3 nền": {
+  "C3|ngoai|031|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C3/d24715b0090a.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    280.74,
-    2916
-   ],
-   "room": "C3",
-   "lop": "san",
-   "mon": 20
-  },
-  "C3|san|032|C3 nền": {
-   "type": "room",
-   "file": "canh/C3/ea6a93391f79.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -743.26,
-    2916
-   ],
-   "room": "C3",
-   "lop": "san",
-   "mon": 20
-  },
-  "C3|san|033|C3 nền": {
-   "type": "room",
-   "file": "canh/C3/439da2895f38.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1304.74,
-    1892
-   ],
-   "room": "C3",
-   "lop": "san",
-   "mon": 20
-  },
-  "C3|san|034|C3 nền": {
-   "type": "room",
-   "file": "canh/C3/e987eb286389.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    280.74,
-    1892
-   ],
-   "room": "C3",
-   "lop": "san",
-   "mon": 20
-  },
-  "C3|san|035|C3 nền": {
-   "type": "room",
-   "file": "canh/C3/4ea1b8497aaa.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -743.26,
-    1892
-   ],
-   "room": "C3",
-   "lop": "san",
-   "mon": 20
-  },
-  "C3|ngoai|036|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/274866dc025a.webp",
+   "file": "canh/C3/e013d320bf9c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -811,6 +731,86 @@
    "anchor": [
     2079.74,
     3036
+   ],
+   "room": "C3",
+   "lop": "ngoai",
+   "mon": 21
+  },
+  "C3|ngoai|032|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C3/5f377e5ae870.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1055.74,
+    3036
+   ],
+   "room": "C3",
+   "lop": "ngoai",
+   "mon": 21
+  },
+  "C3|ngoai|033|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C3/774131c52c25.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    31.74,
+    3036
+   ],
+   "room": "C3",
+   "lop": "ngoai",
+   "mon": 21
+  },
+  "C3|ngoai|034|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C3/bfe95bddce41.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -992.26,
+    3036
+   ],
+   "room": "C3",
+   "lop": "ngoai",
+   "mon": 21
+  },
+  "C3|ngoai|035|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C3/5902e5e70d0b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2079.74,
+    2012
+   ],
+   "room": "C3",
+   "lop": "ngoai",
+   "mon": 21
+  },
+  "C3|ngoai|036|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C3/e3142f426995.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1055.74,
+    2012
    ],
    "room": "C3",
    "lop": "ngoai",
@@ -818,15 +818,15 @@
   },
   "C3|ngoai|037|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C3/90458a637dd8.webp",
+   "file": "canh/C3/587f32cbfb88.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1055.74,
-    3036
+    31.74,
+    2012
    ],
    "room": "C3",
    "lop": "ngoai",
@@ -834,15 +834,15 @@
   },
   "C3|ngoai|038|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C3/9ce99626668a.webp",
+   "file": "canh/C3/4362aa8d192a.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    31.74,
-    3036
+    -992.26,
+    2012
    ],
    "room": "C3",
    "lop": "ngoai",
@@ -850,87 +850,7 @@
   },
   "C3|ngoai|039|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C3/940501779b84.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -992.26,
-    3036
-   ],
-   "room": "C3",
-   "lop": "ngoai",
-   "mon": 21
-  },
-  "C3|ngoai|040|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/a2d0a53141a6.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    2079.74,
-    2012
-   ],
-   "room": "C3",
-   "lop": "ngoai",
-   "mon": 21
-  },
-  "C3|ngoai|041|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/b0db5f6e5475.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1055.74,
-    2012
-   ],
-   "room": "C3",
-   "lop": "ngoai",
-   "mon": 21
-  },
-  "C3|ngoai|042|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/28254c691d4d.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    31.74,
-    2012
-   ],
-   "room": "C3",
-   "lop": "ngoai",
-   "mon": 21
-  },
-  "C3|ngoai|043|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/c6a013f55b72.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -992.26,
-    2012
-   ],
-   "room": "C3",
-   "lop": "ngoai",
-   "mon": 21
-  },
-  "C3|ngoai|044|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C3/781451b62198.webp",
+   "file": "canh/C3/4c55e88d6902.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -944,9 +864,9 @@
    "lop": "ngoai",
    "mon": 21
   },
-  "C3|ngoai|045|Vỏ, nóc và bờ xác tàu": {
+  "C3|ngoai|040|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C3/720820ff39bc.webp",
+   "file": "canh/C3/815dc79b5afd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -963,21 +883,16 @@
  },
  "use": {
   "room:C3": [
-   "C3|ngoai|045|Vỏ, nóc và bờ xác tàu",
-   "C3|ngoai|044|Vỏ, nóc và bờ xác tàu",
-   "C3|ngoai|043|Vỏ, nóc và bờ xác tàu",
-   "C3|ngoai|042|Vỏ, nóc và bờ xác tàu",
-   "C3|ngoai|041|Vỏ, nóc và bờ xác tàu",
    "C3|ngoai|040|Vỏ, nóc và bờ xác tàu",
    "C3|ngoai|039|Vỏ, nóc và bờ xác tàu",
    "C3|ngoai|038|Vỏ, nóc và bờ xác tàu",
    "C3|ngoai|037|Vỏ, nóc và bờ xác tàu",
    "C3|ngoai|036|Vỏ, nóc và bờ xác tàu",
-   "C3|san|035|C3 nền",
-   "C3|san|034|C3 nền",
-   "C3|san|033|C3 nền",
-   "C3|san|032|C3 nền",
-   "C3|san|031|C3 nền",
+   "C3|ngoai|035|Vỏ, nóc và bờ xác tàu",
+   "C3|ngoai|034|Vỏ, nóc và bờ xác tàu",
+   "C3|ngoai|033|Vỏ, nóc và bờ xác tàu",
+   "C3|ngoai|032|Vỏ, nóc và bờ xác tàu",
+   "C3|ngoai|031|Vỏ, nóc và bờ xác tàu",
    "C3|san|030|C3 nền",
    "C3|L1|029|PH-C3_dong",
    "C3|L1|028|CUM-103 [2,4x1,2 cao 1,3]",
