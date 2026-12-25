@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>The Novent - xem hiệu ứng</title>
+<style>
+  body { margin: 0; background: #0b0b20; color: #eceffd; font: 14px "Segoe UI", sans-serif; }
+  #thanh { display: flex; gap: 14px; align-items: center; padding: 8px; }
+  canvas { display: block; width: 1920px; }
+</style>
+</head>
+<body>
+<div id="thanh">
+  <label>Món <select id="mon"><option value="">Tất cả</option></select></label>
+  <label><input type="checkbox" id="xam"> Tắt màu</label>
+  <label><input type="checkbox" id="calm"> Giảm chuyển động</label>
+  <span>Mỗi hàng một hiệu ứng, sáu khung. Chạy đúng mã và bảng số của game.</span>
+</div>
+<canvas id="c"></canvas>
+<script type="module">
+  import { createDungCu, veTayCam } from './src/render/dung-cu.mjs';
+  import { createCamera, SCREEN_W, SCREEN_H } from './src/core/camera.mjs';
+  import { createEvents } from './src/core/events.mjs';
+  import { napC1 } from './src/data/chuong-1.mjs';
+
+  const c1 = await napC1();
+  const bang = await fetch('anh/bang-anh.json').then((r) => r.json());
+  const anh = {};
+  const nap = async (ten) => { // như createImageStore, chỉ lấy vài hình
+    const o = bang.images[bang.use[ten]?.[0]];
+    if (!o) return;
+    const img = new Image();
+    img.src = `anh/${o.file}`;
+    await img.decode().then(() => { anh[ten] = { ...o, pxPerU: o.pxPerU ?? 216, img }; }, () => {});
+  };
+  await Promise.all(['TOL-602_kim', 'TOL-606_dia', 'TOL-606_than', 'DL-G01', 'SLV-102', 'SLV-103', 'SLV-105', ...['601', '602', '603', '604', '605', '606'].map((s) => `hold:TOL-${s}`)].map(nap));
+
+  const TEN = { 'TOL-601': 'Plasma Tether', 'TOL-602': 'Stasis Gun', 'TOL-603': 'Plasma Rifle', 'TOL-604': 'Mining Drill', 'TOL-605': 'Thermal Cutter', 'TOL-606': 'Salvage Cutter', 'TOL-401': 'Bộ kích nguồn' };
+  const XA = 2.3; // u, từ người tới mục tiêu
+  const o2 = Math.SQRT1_2;
+  const con = (them) => ({ id: 'm', speciesId: 'DL-G01', x: XA * o2, z: -XA * o2, radius: 0.4, hp: 10, maxHp: 10, state: 'drift', ...them });
+  const vat = (kind) => ({ id: 'v', shape: 'circle', x: (XA + 0.6) * o2, z: -(XA + 0.6) * o2, r: 0.6, kind });
+  const ban = (hitId = null) => (ctx, i) => { if (i === 0) ctx.events.emit('gear:shot', { id: ctx.gear.slots[0], dirX: o2, dirZ: -o2, hitId }); };
+  const BAN = [0, 0.017, 0.05, 0.12, 0.27, 0.36];
+  const KEO = [0.1, 0.3, 0.5, 0.7, 0.9, 1.1];
+  const tia = (lam) => (ctx, i, t) => { ctx.gear.beam = { state: 'holding', targetId: 'm', grace: 1, graceMax: 1, progress: 0, ...lam(i, t) }; };
+  const ket = (kind) => (ctx, i) => {
+    ctx.gear.tick = i + 2;
+    ctx.gear.beam = i ? { state: 'idle' } : { state: 'holding', targetId: 'm', progress: 0.95, grace: 0.2, graceMax: 1 };
+    if (i === 1) { ctx.gear.feedback = [{ kind, id: 'm', tick: 3 }]; if (kind === 'captured') ctx.creatures = []; }
+  };
+  const HANG = [
+    ['TOL-603', 'trúng thịt', BAN, { con: con() }, ban('m')],
+    ['TOL-603', 'trúng kim loại', BAN, { vat: vat('Wreck') }, ban()],
+    ['TOL-603', 'trúng đá', BAN, { vat: vat('Asteroid') }, ban()],
+    ['TOL-603', 'trượt', BAN, {}, ban()],
+    ['TOL-603', 'hết đạn', BAN, {}, (ctx) => { ctx.gear.notice = 'hết đạn'; }],
+    ['TOL-601', 'trúng, chưa bắt được', BAN, { con: con() }, ban('m')],
+    ['TOL-601', 'trượt', BAN, {}, ban()],
+    ['TOL-601', 'đang bắt, căng dần', KEO, { con: con({ state: 'held' }) }, tia((i) => ({ progress: i / 5.5 }))],
+    ['TOL-601', 'sắp tuột', KEO, { con: con({ state: 'held' }) }, tia((i) => ({ state: 'slipping', progress: 0.5, grace: 1 - i / 6 }))],
+    ['TOL-601', 'bắt được', [0, 0.02, 0.08, 0.16, 0.26, 0.38], { con: con({ state: 'held' }) }, ket('captured')],
+    ['TOL-601', 'thoát', [0, 0.02, 0.08, 0.16, 0.26, 0.34], { con: con({ state: 'held' }) }, ket('escaped')],
+  ];
+
+  const [O_W, O_H, TRAI] = [430, 250, 190]; // px màn của game cho một ô, 108 px mỗi u thu về 95 như trong game
+  const TL = 95 / 108;
+  const $ = (id) => document.getElementById(id);
+  for (const ma of new Set(HANG.map((h) => h[0]))) $('mon').add(new Option(TEN[ma], ma));
+
+  const hinh = (g, cam, ten, x, z, h, co) => {
+    const e = anh[ten];
+    if (!e) return;
+    const p = cam.toScreen(x, z, h);
+    const s = (co * 108) / e.img.width;
+    g.drawImage(e.img, p.x - (e.img.width * s) / 2, p.y - (e.img.height * s) / 2, e.img.width * s, e.img.height * s);
+  };
+
+  function ve() {
+    const hang = HANG.filter((h) => !$('mon').value || h[0] === $('mon').value);
+    const c = $('c');
+    c.width = 1920;
+    c.height = hang.length * O_H * TL + 4;
+    const g = c.getContext('2d');
+    g.fillStyle = '#121236';
+    g.fillRect(0, 0, c.width, c.height);
+    const oW = (c.width - TRAI) / 6;
+    hang.forEach(([ma, viec, gio, canh, lam], y) => {
+      const ctx = {
+        events: createEvents(), c1, map: { solids: canh.vat ? [canh.vat] : [], doors: [], nodes: canh.node ? [canh.node] : [] }, creatures: canh.con ? [{ ...canh.con }] : [],
+        player: { x: 0, z: 0, faceX: o2, faceZ: -o2 }, game: { equipment: {} }, input: {},
+        gear: { slots: [ma], active: 0, notice: null, beam: { state: 'idle' }, mining: { nodeId: null }, feedback: [], tick: 1 },
+      };
+      const cam = createCamera({ x: 1.6 * o2, z: -1.6 * o2 });
+      const dc = createDungCu(ctx, { calm: () => $('calm').checked, hinh: (ten) => anh[ten] ?? null });
+      const nen = { save() {}, restore() {} };
+      const trong = new Proxy(nen, { get: (t, k) => t[k] ?? (() => {}), set: () => true }); // chạy qua các khung giữa mà không vẽ
+      let luc = 0;
+      const khung = (gg, t, i, dau) => {
+        if (dau) lam(ctx, i, t);
+        const giat = dc.nhip(10 + t);
+        dc.veDuoi(gg, cam, 10 + t);
+        for (const v of ctx.creatures) hinh(gg, cam, v.speciesId, v.x, v.z, 0.42, 0.95);
+        if (canh.vat) { const p = cam.toScreen(canh.vat.x, canh.vat.z, 0.3); gg.fillStyle = canh.vat.kind === 'Asteroid' ? '#96877A' : '#8A8A9A'; gg.strokeStyle = '#18181C'; gg.lineWidth = 3; gg.beginPath(); gg.arc(p.x, p.y, 62, 0, Math.PI * 2); gg.fill(); gg.stroke(); }
+        if (canh.node) hinh(gg, cam, canh.node.contentId, canh.node.x, canh.node.z, 0.35, 1.1);
+        if (anh[`hold:${ma}`]) veTayCam(gg, cam, ctx.player, anh[`hold:${ma}`], giat, dc.cua(10 + t));
+        dc.ve(gg, cam, ctx.player, 10 + t, cam.toScreen(XA * 3 * o2, -XA * 3 * o2, 0));
+      };
+      gio.forEach((t, i) => {
+        for (; luc + 1 / 60 < t; luc += 1 / 60) khung(trong, luc, Math.max(0, i - 1), false);
+        luc = t;
+        g.save();
+        g.beginPath();
+        g.rect(TRAI + i * oW, y * O_H * TL, oW - 3, O_H * TL - 3);
+        g.fillStyle = '#1a1a44'; g.fill(); g.clip();
+        g.translate(TRAI + (i + 0.5) * oW, (y + 0.5) * O_H * TL);
+        g.scale(TL, TL);
+        g.translate(-SCREEN_W / 2, -SCREEN_H / 2 + 20);
+        khung(g, t, i, true);
+        g.restore();
+        g.fillStyle = '#9aa4d6'; g.font = '13px "Segoe UI"';
+        g.fillText(`${Math.round(t * 1000)} ms`, TRAI + i * oW + 8, (y + 1) * O_H * TL - 12);
+      });
+      g.fillStyle = '#eceffd'; g.font = '600 17px "Segoe UI"';
+      if (!$('xam').checked) g.fillText(TEN[ma], 12, (y + 0.45) * O_H * TL);
+      g.font = '14px "Segoe UI"';
+      g.fillText(viec, 12, (y + 0.45) * O_H * TL + 22);
+    });
+    c.style.filter = $('xam').checked ? 'grayscale(1)' : '';
+    window.xong = true;
+  }
+  for (const id of ['mon', 'xam', 'calm']) $(id).onchange = ve;
+  const q = new URLSearchParams(location.search);
+  $('mon').value = q.get('mon') ?? '';
+  $('xam').checked = q.has('xam');
+  ve();
+</script>
+</body>
+</html>

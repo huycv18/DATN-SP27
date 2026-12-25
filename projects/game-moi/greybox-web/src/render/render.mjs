@@ -14,7 +14,7 @@ import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, U
 import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows } from './hazard.mjs';
 import {
   attacksOf, trangLoi, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
-  drawAnchorChains, drawBeam, drawDrop, drawDropLabel, drawNodeWear,
+  drawAnchorChains, drawDrop, drawDropLabel, drawNodeWear,
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
@@ -492,7 +492,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
-    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat, dungCu.cua(time)); };
+    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
@@ -1127,6 +1127,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust, coMau ? 0.4 + khongGian.nay.DustMidPercent / 10 : 1, pl);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       voNode.ve(g, cam, time); // dưới người, sinh vật và đồ rơi
+      dungCu.veDuoi(g, cam, time);
       for (const h of hazards) {
         const kind = hazardKind(h);
         const entry = kind === 'H01' ? null : findImage([h.id, h.type], { types: ['floor'] });
@@ -1203,7 +1204,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
         if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
-        drawBeam(g, cam, pl, ctx.gear?.beam, ctx.creatures ?? [], time);
         if (!ctx.debug?.paused) captureHud(g, cam, ctx, pl, time);
       }
 

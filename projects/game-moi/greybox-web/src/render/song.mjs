@@ -1,11 +1,10 @@
-// Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, tia Tether và vòng bắt, đồ rơi, độ bền node.
+// Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, vòng bắt, đồ rơi, độ bền node.
 // Chỉ đọc ctx. Màu và cỡ ở file này là PROPOSED, chỉ để nhìn ra loài và trạng thái trên khối.
 import { MAU, hexToRgb, shade } from './mau.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
 import { glow } from './dem.mjs';
-import { dauDungCu } from './dung-cu.mjs';
 import { dinhKhungBat } from './bat.mjs';
 import { rayCircle } from '../gear/geometry.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
@@ -20,7 +19,6 @@ const UNKNOWN = { name: '?', color: '#E65A5A', height: 0.5 };
 const BOSS_BODY = { color: '#7A4A8C', height: 1.6 };
 const BOSS_ANCHOR = { color: '#B8B8C8', height: 1.2 };
 export const FLY = 0.25; // Driftlife trôi lơ lửng trên mặt tầng chơi
-const BEAM = '#50DCFF'; // tia Tether giữ cyan, đang tuột thì đứt đoạn
 
 const circle = (x, z, r, n = 32) => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * Math.PI * 2;
@@ -211,27 +209,6 @@ export function drawAnchorChains(g, cam, boss) {
     }
     g.setLineDash([]);
   }
-}
-
-// Tia Tether tới con đang giữ. Vòng bắt và chữ do bat.mjs vẽ.
-export function drawBeam(g, cam, player, beam, creatures, time) {
-  if (!beam || beam.state === 'idle') return;
-  const c = creatures.find((o) => o.id === beam.targetId);
-  if (!c || !player) return;
-  const slip = beam.state === 'slipping';
-  const a = dauDungCu(cam, player, 'TOL-601'); // tia bám chỉ có ở Plasma Tether
-  const b = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
-  g.lineCap = 'round';
-  g.setLineDash(slip ? [8, 10] : [22, 6]);
-  g.lineDashOffset = -time * 90;
-  for (const [stroke, width] of [[MAU.ink, 9], [BEAM, 5]]) {
-    g.strokeStyle = stroke;
-    g.lineWidth = width;
-    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-  }
-  g.setLineDash([]);
-  g.lineDashOffset = 0;
-  g.lineCap = 'butt';
 }
 
 export const dropLabel = (drop) => (drop.specimen

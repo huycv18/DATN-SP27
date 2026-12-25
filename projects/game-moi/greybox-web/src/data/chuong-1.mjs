@@ -15,6 +15,8 @@ export const BANG = [
   'FloatProfile', 'FloatRule', 'CreatureSlow', 'RecoilProfile',
   // Không gian đổi theo khoảng cách tới Ember (GD-113)
   'SpaceMood', 'SpaceZoneTint', 'SceneLight', 'LightSource',
+  // Hiệu ứng (GD-121)
+  'VfxProfile',
 ];
 
 const doiKieu = (s) => {
