@@ -217,3 +217,4 @@
 | 2026-12-25 | Sticker nhân vật chỉ giữ bộ có tiểu cảnh, bỏ bộ chỉ người. Tờ bốn Driftlife có tiểu cảnh riêng: `C/12-nhan-dien/sticker/quai-nho-a3.pdf` | Người dùng |
 | 2026-12-25 | Sticker bốn Driftlife **không cần tiểu cảnh**, xếp một hàng ngang dài: `C/12-nhan-dien/sticker/quai-nho-dai-800x200.pdf`, kèm bản A3. Bảng cầm tay bỏ viền màu và vòng tròn, cắt theo dáng nhân vật | Người dùng |
 | 2026-12-25 | Tờ bốn Driftlife chốt khổ: **một trang A4 ngang, nền texture brush tím nhạt** (`C/12-nhan-dien/sticker/quai-nho-a4.pdf`). Bỏ bản A3 và dải 800 x 200 | Người dùng |
+| 2026-12-25 | Tờ A4 quái ghép chung ba màn UI đã chốt (menu, thoại, cài đặt) cho đỡ giấy, có hai bản: quái có viền `C/12-nhan-dien/sticker/quai-va-ui-a4.pdf` và không viền `quai-va-ui-a4-khong-vien.pdf`. Thay bản chỉ có quái | Người dùng |

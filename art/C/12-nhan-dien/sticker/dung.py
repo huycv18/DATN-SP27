@@ -10,7 +10,7 @@ from PIL import Image
 CANH = [("viet", "4-kho-can-cau-theo-keo-v2"), ("niamh", "1-cong-vom-hanh-tinh-theo-keo-v2"), ("ingrid", "3-xuong-canh-tay-may-ingrid-to"),
         ("linh", "2-dai-dieu-khien-theo-keo"), ("maro", "6-thac-bac-them-theo-keo"), ("daskel", "5-be-da-phat-sang-theo-keo")]
 VIEN, KHE = 3.5, 9  # mm: viền trắng, khe hẹp hơn mức này thì lấp trắng cho dễ cắt
-W, H, LE = 420, 297, 9  # A3 ngang
+W, H, LE, DPI = 420, 297, 9, 200  # A3 ngang
 
 
 def gon(im):
@@ -41,37 +41,40 @@ def sticker(im, px):
     return nen, n
 
 
-def to(ten, hinh, cot, nen=None):
-    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể."""
+def to(ten, hinh, cot, nen=None, tren=0, vien=True):
+    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể. tren: mm chừa trống ở đầu tờ. vien=False: chỉ dán hình, không viền, không đường cắt."""
     hang = [hinh[i:i + cot] for i in range(0, len(hinh), cot)]
     them = 2 * VIEN + 4
     # mm mỗi điểm ảnh, tính cho hình cùng thước
     k = min(min((W - 2 * LE - them * len(h)) / sum(i.width * t for _, i, t in h) for h in hang),
-            (H - 2 * LE - them * len(hang)) / sum(max(i.height * t for _, i, t in h) for h in hang))
+            (H - tren - 2 * LE - them * len(hang)) / sum(max(i.height * t for _, i, t in h) for h in hang))
     (O / ten).mkdir(exist_ok=True)
-    dpi = 200 / 25.4
+    dpi = DPI / 25.4
     trang = Image.new("RGB", (round(W * dpi), round(H * dpi)), "white")
     if nen:
         trang.paste(nen.resize(trang.size, Image.BICUBIC))
-    y = LE + (H - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / 2
+    y = tren + LE + (H - tren - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / 2
     for h in hang:
         cao = max(i.height * t for _, i, t in h) * k + them
         du = (W - 2 * LE - sum(i.width * t * k + them for _, i, t in h)) / len(h)
         x = LE + du / 2
         for t_, i, t in h:
-            st, m = sticker(i, 1 / (k * t))
-            b = st.getbbox()
-            st, m = st.crop(b), m[b[1]:b[3], b[0]:b[2]]
-            st.save(O / ten / f"{t_}.png")
+            st = i
+            if vien:
+                st, m = sticker(i, 1 / (k * t))
+                b = st.getbbox()
+                st, m = st.crop(b), m[b[1]:b[3], b[0]:b[2]]
+                st.save(O / ten / f"{t_}.png")
             w_, h_ = st.width * k * t, st.height * k * t
             st = st.resize((round(w_ * dpi), round(h_ * dpi)), Image.LANCZOS)
-            m = cv2.resize(m, st.size, interpolation=cv2.INTER_AREA)
-            c, _ = cv2.findContours((m > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-            v = np.zeros_like(m)
-            cv2.drawContours(v, c, -1, 255, 2, cv2.LINE_AA)
             goc = (round((x + (i.width * t * k + them - w_) / 2) * dpi), round((y + cao - h_ - 1) * dpi))
             trang.paste(st, goc, st)
-            trang.paste((150, 150, 150), goc, Image.fromarray(v))
+            if vien:
+                m = cv2.resize(m, st.size, interpolation=cv2.INTER_AREA)
+                c, _ = cv2.findContours((m > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                v = np.zeros_like(m)
+                cv2.drawContours(v, c, -1, 255, 2, cv2.LINE_AA)
+                trang.paste((150, 150, 150), goc, Image.fromarray(v))
             print(f"{ten} {t_}: {w_:.0f} x {h_:.0f} mm, {25.4 / (k * t):.0f} dpi")
             x += i.width * t * k + them + du
         y += cao
