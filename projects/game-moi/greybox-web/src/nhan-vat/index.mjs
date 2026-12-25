@@ -109,7 +109,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    chup, DANG_THANG, banTay: null, voi: null, dauNong: null,
+    chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
       if (mat) return false;
@@ -133,6 +133,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
+      this.hinh = { anh: hinh, canh: canhMan }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
       g.globalAlpha = cu;
       const m = kho.get(`${id}|${bo}`);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
