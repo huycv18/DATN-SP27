@@ -102,7 +102,10 @@ ban_hong("KH05", (), {"Phễu": [[(797, 566), (848, 538), (864, 545), (902, 558)
 ban_hong("KH04"); ban_hong("KH06"); ban_hong("KH07"); ban_hong("KH13", ("Ghế gấp",))
 
 
+SAN_RIENG = None      # giới hạn lớp sàn trong lòng phòng: chỗ dưới vách để trống, vì vách chung có lúc ẩn
+MEP = 0      # px tan ở mép giấy và mép BO của lớp ngoài vách, để hai tờ kề nhau không lộ đường ghép
 BO = None      # mặt nạ phần ngoài vách không cần vì phòng bên luôn vẽ đè
+THUNG = 0      # số điểm mép răng cưa được phép chưa phủ kín
 NGUONG = 2      # sai số ghép lại cho phép, khổ càng rộng càng lệch vì co ảnh
 
 
@@ -146,7 +149,14 @@ def dung(ma, ra, soi_=None):
     ys, xs = np.nonzero(trong); z = np.s_[max(0, ys.min() - 40):ys.max() + 41, max(0, xs.min() - 40):xs.max() + 41]; A = P.copy(); a = A[z]      # chỉ tính trong khung phòng cho đỡ bộ nhớ
     for v in (san_[z], (trong & ~san_)[z]): a = np.where(v[..., None], T.lap(a, moi(v & ~che[z], 2), v & che[z], hat[z]), a).astype(np.float32)
     A[z] = a; B = P.copy(); k = nd.distance_transform_edt(~moi(~trong[z], 3), return_distances=False, return_indices=True); B[z] = P[z][k[0], k[1]]; lop = lambda t, m, rgb=P: T.lop(t, rgb, mem(m))      # vành dưới chân vách: lấy điểm ngoài vách gần nhất
-    ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", ~moi(trong, 12) & (True if BO is None else ~BO), B)])]; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong, A)])]; l1 = []
+    mn = ~moi(trong, 12) & (True if BO is None else ~BO)
+    if SAN_RIENG is not None:      # kẽ hở giữa sàn và vách: đưa xuống lớp ngoài cho khỏi lọt nền đen
+        kin_ = SAN_RIENG.copy()
+        for m in ms.values(): kin_ |= m
+        ke = nd.binary_dilation(trong & ~moi(kin_, 2), iterations=3); B = np.where((ke & trong)[..., None], P, B); mn |= ke
+    ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", mn, B)])]; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong if SAN_RIENG is None else trong & SAN_RIENG, A)])]; l1 = []
+    if MEP:
+        ramp = np.clip(nd.distance_transform_edt(np.pad(~BO | ke if BO is not None else np.ones((h, w), bool), 1))[1:-1, 1:-1] / MEP, 0, 1).astype(np.float32); n_ = ngoai[0]["con"][0]; al = n_["anh"].getchannel("A"); rr = np.asarray(Image.fromarray(ramp).resize(T.GIAY, Image.BILINEAR))[n_["y"]:n_["y"] + al.height, n_["x"]:n_["x"] + al.width]; n_["anh"].putalpha(Image.fromarray(np.uint8(np.asarray(al) * rr)))
     for t, m in list(ms.items())[::-1]:
         if t == "Holo bãi vỡ": continue
         n, c, _ = p["mon"][t]; con = [lop("Hình", m)]
@@ -173,10 +183,10 @@ def dung(ma, ra, soi_=None):
         for m in n["con"]: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; k = v[..., 3:] / 255; nen_[z] = nen_[z] * (1 - k) + v[..., :3] * k
     for m in sang: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; to[z] += v[..., :3] * v[..., 3:] / 255
     goc = np.clip(np.dstack([np.asarray(Image.fromarray(G[..., i].astype(np.float32)).resize(T.GIAY, Image.BICUBIC, box=(0, 0, min(w, T.GIAY[0] / TL), min(h, T.GIAY[1] / TL)))) for i in range(3)]), 0, 255); le = np.abs(np.clip(to, 0, 255) - goc).max(2)
-    if BO is not None: b_ = nd.binary_dilation(np.asarray(Image.fromarray(BO).resize(T.GIAY)), iterations=6); phu[b_] = 1; le[b_] = 0
+    if BO is not None: b_ = np.asarray(Image.fromarray(ramp).resize(T.GIAY, Image.BILINEAR)) < .999 if MEP else nd.binary_dilation(np.asarray(Image.fromarray(BO).resize(T.GIAY)), iterations=6); phu[b_] = 1; le[b_] = 0
     print(f"{ma}: lệch trung bình {le.mean():.2f} mức, 99% dưới {np.percentile(le, 99):.0f}, thủng {int((phu < .98).sum())} px, {len(l1)} món L1, {len(san)} món Sàn, {len(sang)} đèn")
     if soi_: Image.fromarray(np.uint8(np.clip(to, 0, 255))).save(Path(soi_) / f"{ma}-ghep.png"); Image.fromarray(np.uint8(np.clip(nen_, 0, 255))).save(Path(soi_) / f"{ma}-nen.png")
-    assert le.mean() < NGUONG and (phu < .98).sum() == 0
+    assert le.mean() < NGUONG and (phu < .98).sum() <= THUNG, f"thủng {(phu < .98).sum()} px, độ phủ thấp nhất {phu.min():.2f}"
     with tempfile.TemporaryDirectory() as t: x, y = Path(t) / "a.psd", Path(t) / "a.pcraft"; FV.psd(x, T.GIAY, cay); FV.cli("convert", x, y); Path(ra).write_bytes(y.read_bytes())
     print(f"{ra}: {T.GIAY[0]} x {T.GIAY[1]}, {Path(ra).stat().st_size / 1e6:.0f} MB")
 
