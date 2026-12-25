@@ -40,3 +40,21 @@ Lead: "cải thiện chất lượng Khung hình, giảm giật lag cho game, s�
 - Hai người không sửa chung file. `main.mjs` và `anh-sang.mjs` của Tech Lead, `anh.mjs`, `dan.mjs`, `lop.mjs`, `map/` của Dev 5. Cần sửa file của nhau thì nhắn.
 - Lúc một người đo thì người kia và mọi phiên khác không chạy việc nặng.
 - Đăng từng phần: A1 tới A3 cùng B1 xong là đóng bản 116 và cập nhật Artifact ngay, không chờ WebGL.
+
+## Còn lại
+
+### B2, B3: bộ vẽ WebGL (Dev 1, dừng 2026-12-26)
+
+Đã có phần thử trộn đèn một lượt shader (`greybox-web/src/render/gl/`, `test/gl.test.mjs`), chưa nối vào game. Test và cú pháp đạt. **Chưa đo, trang đo chưa chạy lần nào** trên trình duyệt.
+
+Mở trang đo (máy phải trống): chạy `phuc-vu.mjs`, mở Edge với `--disable-gpu-vsync --disable-frame-rate-limit` và `Emulation.setFocusEmulationEnabled`, vào `http://127.0.0.1:8797/greybox-web/src/render/gl/thu.html`. Trang tự thêm `?do-toc-do=1`, nạp hình 20 giây rồi đo ở độ nét 1 và 0,5. Số cuối ở `window.ketQua`, lỗi ở `window.ketQua.loi`.
+
+| Số trên trang | Ngưỡng |
+|---|---|
+| Khung trống | Gần 16,7 hay 6 ms là còn khóa nhịp màn, bỏ cả lượt đo |
+| Lệch không quá 3/255 | Dưới 99% điểm ảnh: đổi phóng bản đồ sang bicubic rồi đo lại, vẫn dưới thì bỏ |
+| Cả khung, `bo-tron`, `tat-den`, `bo-ve` | Đây là trần: nhanh tối đa bao nhiêu nếu bỏ hẳn phép trộn, lớp đèn, mọi `drawImage` lên khung chính. Phần nào trần dưới 1,5 lần thì không đưa phần đó lên shader |
+| Trộn `gl-chep-canh` so với `2d` | Trần đạt mà GL không nhanh hơn thì bỏ |
+| Kết luận cả đợt | Làm tiếp khi nhanh hơn từ 1,5 lần (CPU cộng card) hoặc RAM bớt từ 30%, không thì bỏ và ghi số |
+
+Trang chưa đo RAM. Đường canvas 2D giữ nguyên làm chính trong mọi trường hợp.
