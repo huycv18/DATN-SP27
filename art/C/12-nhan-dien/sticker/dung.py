@@ -41,7 +41,7 @@ def sticker(im, px):
     return nen, n
 
 
-def to(ten, hinh, cot):
+def to(ten, hinh, cot, nen=None):
     """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể."""
     hang = [hinh[i:i + cot] for i in range(0, len(hinh), cot)]
     them = 2 * VIEN + 4
@@ -50,7 +50,9 @@ def to(ten, hinh, cot):
             (H - 2 * LE - them * len(hang)) / sum(max(i.height * t for _, i, t in h) for h in hang))
     (O / ten).mkdir(exist_ok=True)
     dpi = 200 / 25.4
-    trang, cat = Image.new("RGB", (round(W * dpi), round(H * dpi)), "white"), None
+    trang = Image.new("RGB", (round(W * dpi), round(H * dpi)), "white")
+    if nen:
+        trang.paste(nen.resize(trang.size, Image.BICUBIC))
     y = LE + (H - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / 2
     for h in hang:
         cao = max(i.height * t for _, i, t in h) * k + them
