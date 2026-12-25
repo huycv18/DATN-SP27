@@ -1025,7 +1025,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 ## 2026-12-25: Khu Xa sáng lên một bậc, trần dung lượng hình
 
-- `MOOD-FAR` trong `SpaceMood.csv` (PROPOSED, GDM thử trên bản sao): SkyTop #121A40, SkyBottom #0A0F2A, VignettePercent 45 thành 30, SceneryDarkPercent 40 thành 26, DepthDarkPercent 30 thành 15. Vẫn là khu tối nhất map. Áp sau bản 96.
+- `MOOD-FAR` trong `SpaceMood.csv` (PROPOSED, GDM thử trên bản sao): SkyTop #121A40, SkyBottom #0A0F2A, VignettePercent 45 thành 30, SceneryDarkPercent 40 thành 26, DepthDarkPercent 30 thành 22, bằng khu Giữa, vì thấp hơn thì phạm luật càng xa càng tối. Vẫn là khu tối nhất map. Có từ bản 96.
 - Trần gói hình của Demo nâng 40 thành 48 MB. Trước khi dùng phần nới thêm thì bỏ hình cũ không còn chỗ gọi. Chạm 48 thì nạp hình theo vùng đang ở gần, không nâng trần lần nữa, vì bộ nhớ card đồ họa lúc chơi đã khoảng 1,5 GB.
 - Hình trận Scrapmaw theo luật đã có ở `combat-driftlife.md` 2.12, brief `briefs/dot34-do-tran-scrapmaw.md` (GD-118).
 - Vũ khí hai tay (GD-114): vẽ hình vũ khí rời trước. Dáng tay cầm chờ Lead chốt bộ nhân vật, để khỏi vẽ hai lần.
