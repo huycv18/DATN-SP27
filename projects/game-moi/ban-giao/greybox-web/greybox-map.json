@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 22,
-  "LayoutHash": "a1b0dd39",
+  "LayoutVersion": 23,
+  "LayoutHash": "951de063",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -2733,7 +2733,10 @@
       {"ObstacleID": "C2-RAO", "Shape": "Box", "Center": [28.6, 4.7], "Size": [2.4, 1.4], "Radius": null, "RotationDeg": 0, "Note": "CUM-101 chốt chắn giữa. boi-canh-tung-noi.md"},
       {"ObstacleID": "C2-VAN", "Shape": "Box", "Center": [34.1, 7.55], "Size": [1.4, 1.1], "Radius": null, "RotationDeg": 0, "Note": "CUM-102 trụ van chính. boi-canh-tung-noi.md"},
       {"ObstacleID": "C3-HOI-SUC", "Shape": "Box", "Center": [18, 19.4], "Size": [2.4, 1.2], "Radius": null, "RotationDeg": 0, "Note": "CUM-103 bàn hồi sức. boi-canh-tung-noi.md"},
-      {"ObstacleID": "C3-TRUC", "Shape": "Box", "Center": [9.3, 15.95], "Size": [2.2, 1.1], "Radius": null, "RotationDeg": 0, "Note": "CUM-104 bàn trực. boi-canh-tung-noi.md"}
+      {"ObstacleID": "C3-TRUC", "Shape": "Box", "Center": [9.3, 15.95], "Size": [2.2, 1.1], "Radius": null, "RotationDeg": 0, "Note": "CUM-104 bàn trực. boi-canh-tung-noi.md"},
+      {"ObstacleID": "C5-HOI-SUC", "Shape": "Box", "Center": [30.1, 16.55], "Size": [1.8, 1.1], "Radius": null, "RotationDeg": 0, "Note": "CUM-105 xe hồi sức bỏ dở. boi-canh-tung-noi.md"},
+      {"ObstacleID": "C7-SAO", "Shape": "Box", "Center": [60, 18.95], "Size": [1.2, 1.3], "Radius": null, "RotationDeg": 0, "Note": "CUM-106 bàn hải đồ. boi-canh-tung-noi.md"},
+      {"ObstacleID": "C7-MAY", "Shape": "Box", "Center": [60, 6.9], "Size": [1.2, 1], "Radius": null, "RotationDeg": 0, "Note": "CUM-107 trụ la bàn quán tính. boi-canh-tung-noi.md"}
     ],
     "Doors": [
       {"DoorID": "D1", "DoorName": "Cửa khóa nguồn", "Collider": {"Shape": "Box", "Center": [30,12], "Size": [6,0.4], "Radius": null, "RotationDeg": 0}, "OpensBy": "Bộ kích nguồn TOL-401, sau mốc C1.5", "TestKey": "1"},
