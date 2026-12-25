@@ -69,3 +69,4 @@ Lead: "tổng hợp các skill dùng trong dự án này vào dự án này". Ch
 - Cùng lúc chỉ một phiên Art và một phiên Dev, cộng GDM. Vai gd-* gọi khi có việc, xong thì nghỉ. GPT tối đa hai lượt cùng lúc. Test và lệnh nặng chạy lần lượt.
 - Lý do: đo lúc 03:05 ngày 25/12, mỗi phiên mở tốn khoảng 1 GB, máy 16 GB. Bộ test từng rớt vì hết RAM.
 - Báo Lead theo mốc: xong một vùng, một phòng, hoặc đăng một bản.
+- 2026-12-25: Máy Lead bị 100% CPU và gần hết RAM vì các phiên cùng mở Edge ẩn để thử. Từ giờ mỗi phiên tối đa một Edge ẩn một lúc, dùng xong tắt ngay, trọn bộ test chỉ chạy lúc đóng bản, phiên vai không còn việc thì tắt.
