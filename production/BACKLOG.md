@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-116
+Mã lớn nhất đã cấp: GD-118
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -123,3 +123,4 @@ Mã lớn nhất đã cấp: GD-116
 | GD-115 | game-moi | Bố cục lại Home và Cài đặt. Brief `projects/game-moi/briefs/dot32-home-cai-dat.md`. Bản 3 của Cài đặt và Tạm dừng ở giữa Lead đã duyệt | gd-ux, Dev 5 | - | xong 25/12, có ở Demo và `ui-concept-v3`. Để sau: chữ 125% ở Kho, Shop, Xưởng, Sổ tay, Báo cáo, lái bằng tay cầm |  |
 | GD-116 | game-moi | GDD theo dáng vũ khí mới: Plasma Rifle bắn tỉa (xa, chậm, mạnh, ít đạn, giữ tổng sát thương mỗi chuyến), Stasis Gun bắn kim, Salvage Cutter là máy cưa, dáng cầm hai tay (`ho-so-nhan-vat.md` dòng 283), config, sim, hiệu ứng | gd-combat, gd-items, Tech Lead | Dáng đã duyệt 25/12 | sẵn sàng, làm sau GD-113 |  |
 | GD-117 | game-moi | Màn trình chiếu đồ án, vòng lặp sáu cảnh chạy từ Demo. Brief `projects/game-moi/briefs/dot33-trinh-chieu.md` | Tech Lead, Art Lead | Bộ nhân vật chờ Lead chọn | doing |  |
+| GD-118 | game-moi | Hình cho trận Scrapmaw ở C6: ba điểm neo ba trạng thái, xúc tu, trụ lõi phòng. Brief `projects/game-moi/briefs/dot34-do-tran-scrapmaw.md` | Art Lead, Tech Lead | - | sẵn sàng, làm trước GD-114 |  |
