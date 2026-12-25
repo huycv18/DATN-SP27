@@ -1,4 +1,4 @@
-"""Một tờ A4 ngang: ba màn UI đã chốt ở trên, bốn Driftlife đã chốt một hàng ở dưới, nền brush nhẹ.
+"""Một tờ A4 ngang: ba màn UI đã chốt bằng nhau ở cột trái, bốn Driftlife đã chốt bên phải, nền brush nhẹ.
 python -X utf8 quai.py  ->  quai/, quai-va-ui-a4.pdf, quai-va-ui-a4-khong-vien.pdf, xem-*.png"""
 import importlib.util
 import sys
@@ -32,18 +32,21 @@ def nen(w, h):
 
 
 hinh = [(t, d.gon(Image.open(V2 / f"{t}-thuong.png").convert("RGBA")), k) for t, k in BO]
-d.W, d.H, d.LE, d.VIEN, d.KHE = 297, 210, 6, 2, 5  # A4 ngang
-d.DPI = 300
+d.LE, d.VIEN, d.KHE, d.DPI = 6, 2, 5, 300
+A4 = 297, 210  # mm, ngang
 p = lambda mm: round(mm * d.DPI / 25.4)
-to_nen = nen(d.W, d.H).resize((p(d.W), p(d.H)), Image.BICUBIC)
-UI = [("menu-chinh/menu-v6", 6, 6, 189.7), ("hop-thoai/thoai-v5", 199.7, 6, 91.3), ("cai-dat/cai-dat-v6", 199.7, 61.35, 91.3)]  # x, y, rộng mm kể cả viền
-for f, x, y, w in UI:
-    h = w * 9 / 16
-    to_nen.paste((150, 150, 150), (p(x), p(y), p(x + w), p(y + h)))
-    to_nen.paste("white", (p(x) + 3, p(y) + 3, p(x + w) - 3, p(y + h) - 3))
-    a = Image.open(d.O.parents[1] / f"08-ui-art/{f}.png").convert("RGB").resize((p(w) - p(4), p(h) - p(4)), Image.LANCZOS)
-    to_nen.paste(a, (p(x + 2), p(y + 2)))
+trang = nen(*A4).resize((p(A4[0]), p(A4[1])), Image.BICUBIC)
+CAO, RONG = 63, 112  # ba khung UI bằng nhau, mm kể cả viền trắng 2 mm, xếp cột bên trái
+for n, f in enumerate(("menu-chinh/menu-v6", "hop-thoai/thoai-v5", "cai-dat/cai-dat-v6")):
+    x, y = p(6), p(6 + n * (CAO + 4.5))
+    trang.paste((150, 150, 150), (x, y, x + p(RONG), y + p(CAO)))
+    trang.paste("white", (x + 3, y + 3, x + p(RONG) - 3, y + p(CAO) - 3))
+    a = Image.open(d.O.parents[1] / f"08-ui-art/{f}.png").convert("RGB")
+    trang.paste(a.resize((p(RONG) - 2 * p(2), p(CAO) - 2 * p(2)), Image.LANCZOS), (x + p(2), y + p(2)))
+trai = 6 + RONG
+NEN = trang.crop((p(trai), 0, *trang.size))
+d.W, d.H = A4[0] - trai, A4[1]  # phần bên phải cho bốn con quái
 for vien, ten in ((True, "quai-va-ui-a4"), (False, "quai-va-ui-a4-khong-vien")):
-    to = d.to("quai", hinh, 4, to_nen, 112, vien)
-    to.save(d.O / f"{ten}.pdf", resolution=d.DPI, quality=95)
-    to.resize((2339, 1654)).save(d.O / f"xem-{ten}.png")
+    trang.paste(d.to("quai", hinh, 2, NEN, vien), (p(trai), 0))
+    trang.save(d.O / f"{ten}.pdf", resolution=d.DPI, quality=95)
+    trang.resize((2339, 1654)).save(d.O / f"xem-{ten}.png")

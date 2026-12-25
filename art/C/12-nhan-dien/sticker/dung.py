@@ -41,19 +41,20 @@ def sticker(im, px):
     return nen, n
 
 
-def to(ten, hinh, cot, nen=None, tren=0, vien=True):
-    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể. tren: mm chừa trống ở đầu tờ. vien=False: chỉ dán hình, không viền, không đường cắt."""
+def to(ten, hinh, cot, nen=None, vien=True):
+    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể. vien=False: chỉ dán hình, không viền, không đường cắt."""
     hang = [hinh[i:i + cot] for i in range(0, len(hinh), cot)]
     them = 2 * VIEN + 4
     # mm mỗi điểm ảnh, tính cho hình cùng thước
     k = min(min((W - 2 * LE - them * len(h)) / sum(i.width * t for _, i, t in h) for h in hang),
-            (H - tren - 2 * LE - them * len(hang)) / sum(max(i.height * t for _, i, t in h) for h in hang))
+            (H - 2 * LE - them * len(hang)) / sum(max(i.height * t for _, i, t in h) for h in hang))
     (O / ten).mkdir(exist_ok=True)
     dpi = DPI / 25.4
     trang = Image.new("RGB", (round(W * dpi), round(H * dpi)), "white")
     if nen:
         trang.paste(nen.resize(trang.size, Image.BICUBIC))
-    y = tren + LE + (H - tren - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / 2
+    ho = (H - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / len(hang)  # chia đều khoảng trống dọc
+    y = LE + ho / 2
     for h in hang:
         cao = max(i.height * t for _, i, t in h) * k + them
         du = (W - 2 * LE - sum(i.width * t * k + them for _, i, t in h)) / len(h)
@@ -77,7 +78,7 @@ def to(ten, hinh, cot, nen=None, tren=0, vien=True):
                 trang.paste((150, 150, 150), goc, Image.fromarray(v))
             print(f"{ten} {t_}: {w_:.0f} x {h_:.0f} mm, {25.4 / (k * t):.0f} dpi")
             x += i.width * t * k + them + du
-        y += cao
+        y += cao + ho
     return trang
 
 
