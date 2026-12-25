@@ -14,6 +14,7 @@ import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
 import { tenNang } from './tools/tram.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
+import { cheDo, chayTrinhChieu, choNghi } from './trinh-chieu.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
 const SHAPE_URL = '../ban-giao/greybox-web/map-dang-a.json';
@@ -102,6 +103,16 @@ async function main() {
     makeCanvas,
     images,
   });
+
+  // Màn trình chiếu đồ án: thay cả vòng lặp game, không nạp công cụ, HUD và bản lưu.
+  let phien = null;
+  try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
+  const che = cheDo(query, phien);
+  if (che === 'chieu') {
+    window.greybox = { ctx, world, renderer, images, trinhChieu: chayTrinhChieu({ ctx, renderer, canvas, makeCanvas }) };
+    return;
+  }
+  if (che === 'choi') choNghi(window);
 
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;

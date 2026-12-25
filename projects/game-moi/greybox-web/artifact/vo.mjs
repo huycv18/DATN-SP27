@@ -76,7 +76,7 @@ if (tin) {
   const dong = (ten, chu) => { const p = tao('p'); p.append(tao('b', `${ten}: `), chu); return p; };
   khoi.append(dong('Cập nhật', tin.gio), dong('Vừa thêm', tin.them.join('. ')), dong('Chưa xong', tin.chuaXong.join('. ')));
 }
-khoi.append(tao('button', 'Xem toàn map', () => mo('?xem=map')), tao('button', 'Bay trong Station Cinder', () => mo('?map=cinder')),
+khoi.append(tao('button', 'Xem toàn map', () => mo('?xem=map')), tao('button', 'Bay trong Station Cinder', () => mo('?map=cinder')), tao('button', 'Màn trình chiếu', () => mo('?trinh-chieu=1')),
   tao('button', 'Bay map ngẫu nhiên', () => mo(`?map=seed:${Math.floor(Math.random() * 1000)}`)));
 // Màn mở đầu là màn có nút Thế giới mới (src/ui/man/mo-dau.mjs). Đang hỏi ghi đè thì ẩn.
 const gan = () => {

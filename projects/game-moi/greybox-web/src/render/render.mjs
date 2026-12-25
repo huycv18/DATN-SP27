@@ -1130,7 +1130,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         }
         drawHazardFloor(g, cam, h, time, itNhay());
       }
-      if (pl) {
+      if (pl && !view.trinhChieu) {
         ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
         const mine = cast.find((s) => s.player);
         const from = cam.toScreen(pl.x, pl.z, 0);
@@ -1195,7 +1195,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const h of hazards) drawHazardOutline(g, cam, h);
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
-      if (pl && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
+      if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
 
       drawOverlays(view);
