@@ -25,6 +25,8 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
+import { nong } from './nong.mjs';
+import { createPhuNap } from './phu-nap.mjs';
 import { createKhongGian, vaoTrong } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
@@ -957,6 +959,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
   const doi = { noi: null, luc: -9 };
+  const phuNap = createPhuNap();
   function chePhim(time) {
     const noi = ctx.game.where;
     if (doi.noi && noi !== doi.noi && [noi, doi.noi].includes('port')) doi.luc = time;
@@ -1307,6 +1310,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
+
+      const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
+      if (canhNay && !phongNay && !view.trinhChieu && phuNap(c.map, started, thieu)) {
+        g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
+        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+      }
 
       drawOverlays(view);
 
