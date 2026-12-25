@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-125
+Mã lớn nhất đã cấp: GD-126
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -131,3 +131,4 @@ Mã lớn nhất đã cấp: GD-125
 | GD-123 | game-moi | Bối cảnh Cảng trong giờ giao thương theo tranh KH07, cùng style và ánh sáng. Brief `projects/game-moi/briefs/dot40-cang-giao-thuong.md` | Art Lead, Tech Lead | - | sẵn sàng, làm sau 19:30 ngày 25/12 |  |
 | GD-124 | game-moi | World Map phóng to, thu nhỏ, kéo dời. Đi bộ và chạy trong trạm chậm lại (1,4 và 2,3 u/s). Quyết định ở `projects/game-moi/DECISIONS.md` cuối file | Tech Lead | - | doing, bản 109 |  |
 | GD-125 | game-moi | Quái kẹt vật cản, số lượng và mật độ quái quá ít. Quyết định ở cuối `projects/game-moi/DECISIONS.md` | Dev 5 | - | doing, bản 109 |  |
+| GD-126 | game-moi | Đèn lập lòe dày hơn, thêm chớp sáng ở dây đứt và chớp xa sau mây. Đề ở brief đợt 37, bước 3 | Art Lead đặt chỗ và số, Tech Lead code | - | doing, bản 111 |  |

@@ -47,3 +47,22 @@ Lead 2026-12-25: "Ánh sáng bật cho cả game... có vài cái kiểu lập l
 - Kiểu là một cột của `LightSource.csv`, số của từng kiểu nằm ở bảng `LightFlicker.csv`.
 
 **Tiêu chí bước 2:** mỗi vùng, mỗi phòng một ảnh trong game, video 20 giây đi từ Trung tâm hỏng ra bến Ember tới khu Xa. Đi qua ranh các nơi độ sáng không nhảy. Vẽ một khung dưới 11 ms ở mọi nơi.
+
+## Bước 3: nhiều nhấp nháy hơn, thêm chớp sáng (GD-126)
+
+Lead 2026-12-25: "tăng thêm hiệu ứng lập loè và chớp sáng đi". Đích: đứng yên ở phòng hỏng hay trong xác tàu 5 giây thì phải thấy ít nhất một lần chập hoặc chớp. Số dưới đây là PROPOSED.
+
+| Kiểu | Đang là | Đổi thành |
+|---|---|---|
+| Lập lòe | 6 tới 12 giây một đợt, 2 tới 4 nhịp, tối đa 2 nguồn mỗi khung | 2,5 tới 6 giây một đợt, 3 tới 6 nhịp, tối đa 4 nguồn mỗi khung |
+| Le lói | Dao động 25 tới 60% | 15 tới 70%, nhịp 1,2 tới 3 giây |
+| Màn hình | Rung 5% | Rung 10%, thỉnh thoảng sọc hình 0,2 giây |
+| Tĩnh | Khoảng 60% số nguồn | Khoảng 45%, phần chuyển sang chia cho Lập lòe và Le lói ở nơi hỏng |
+| Chớp (mới, `Flash`) | Chưa có | Dây đứt phóng điện: lóe trắng xanh 0,08 giây, lóe lại yếu hơn 1 tới 2 lần, tắt dần 0,4 giây, 5 tới 11 giây một đợt. Vùng sáng và bóng đổ bật theo, văng 6 tới 10 tia lửa |
+| Chớp xa (mới, `FarFlash`) | Chưa có | Chớp sau lớp mây nền ở khu Giữa và Xa, 12 tới 25 giây một lần, hiện bóng đen của xác tàu trong 0,3 giây. Ban đêm dày gấp đôi |
+
+- Đặt Chớp ở dây đứt, tủ điện vỡ, mép thân tàu rách, phòng hỏng: 1 tới 2 chỗ mỗi phòng hỏng, 3 tới 5 chỗ mỗi vùng ngoài trời. Phòng đã sửa và Cảng không có Chớp.
+- Chớp trang trí không được nhầm với bẫy điện hay đòn của Arc Eel: chỉ nằm trên vách và xác tàu, không nằm trên lối bay, không có vòng báo, không đổi màu sàn. Bẫy điện giữ nguyên hình báo đang có.
+- An toàn mắt: mảng sáng rộng không quá 3 lần mỗi giây, `BurstGap` không dưới 0,34 giây với nguồn có vùng sáng rộng. Chỉ bóng đèn và tia lửa nhỏ mới được nhanh hơn. Hai Chớp trong cùng khung cách nhau ít nhất 1 giây.
+- "Giảm nhấp nháy" trong Cài đặt tắt hết Chớp và Chớp xa, các nguồn khác về tĩnh.
+- Số nằm ở `LightFlicker.csv`, chỗ đặt ở `LightSource.csv`. Vẽ một khung vẫn dưới 11 ms.
