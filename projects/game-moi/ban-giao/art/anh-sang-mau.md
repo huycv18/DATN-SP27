@@ -142,12 +142,11 @@ Vách nam phải sửa. Vách lối sang Cảng đang che đúng, chỉ cần s�
 
 ## Bước 2: cả game, có kiểu đèn
 
-Lead duyệt bật cho cả game 2026-12-25. Số hiện hành nằm ở hai file CSV đúng cột của `config/chuong-1/`, đủ 31 nơi và 128 đèn, kể cả bốn nơi mẫu. Chép nguyên hai file là đủ:
+Lead duyệt bật cho cả game 2026-12-25. Bảng chính là `config/chuong-1/SceneLight.csv`, `LightSource.csv` và `LightFlicker.csv` (số của sáu kiểu). Chỉnh số thì sửa thẳng ở đó.
 
-- `projects/game-moi/ban-giao/art/anh-sang/SceneLight.csv`
-- `projects/game-moi/ban-giao/art/anh-sang/LightSource.csv`
+Hai file ở `ban-giao/art/anh-sang/` và script `den_noi.py` là bản giao lần đầu, chỉ để tra, không sửa tiếp. Bảng số ở các mục trên là của lượt trình mẫu.
 
-Bảng số ở các mục trên là của lượt trình mẫu, chỉ để tra lý do. Đổi số thì sửa `art/C/20-boi-canh/den_noi_so.py` rồi chạy `den_noi.py`. Tech Lead đã chỉnh thẳng trong config thì config là bản đúng.
+Cột Layer là lớp của hình mà đèn ngoài trời gắn vào, đo bằng độ phủ của hình tại điểm đèn lúc chụp. Trống là đèn ở tầm bay. Ghi chú trong CSV không dùng dấu phẩy.
 
 ### Kiểu đèn (cột FlickerKind)
 
@@ -160,7 +159,7 @@ Bảng số ở các mục trên là của lượt trình mẫu, chỉ để tra
 | Screen | Màn hình | 6 | Màn nhiễu ở phòng hỏng, bảng máy C2, dãy bàn lái C7 |
 | Pulse | Nhịp | 4 | Đèn cẩu bến, đèn cứu hộ C1, cột tín hiệu VG4 |
 
-Khóa tiếng Anh là đề xuất. FlickerSeconds và FlickerDepth để trống vì số của từng kiểu nằm ở `LightFlicker.csv`. Mỗi nơi tối đa hai đèn Flicker, script tự kiểm. Đèn có ShadowStrength trên 0 là nguồn chính, ngoài trời là dòng có Note "Nguồn chính": hai loại này không được tắt hẳn. Phao do game tự thêm, nên để kiểu Pulse.
+Khóa tiếng Anh là đề xuất. Mỗi nơi tối đa hai đèn Flicker, script tự kiểm. Đèn có ShadowStrength trên 0 là nguồn chính, ngoài trời là dòng có Note "Nguồn chính": hai loại này không được tắt hẳn. Phao do game tự thêm, nên để kiểu Pulse.
 
 ### Đổi so với ba tờ ghép
 

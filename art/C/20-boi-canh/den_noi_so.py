@@ -34,14 +34,16 @@ vung("VG2", 0.8, "#A39CDE", (166, 52), ("cao-1", 332, 187, 0, 6, "#FFC673", 1.5,
 vung("VG3", 0.8, "#A09CDC", (235, 111), ("nha-tren", 300, 160, 0, 6, "#FFEBD2", 1.55, "tầng phòng ở"), ("bep", 270, 245, 0, 3.4, "#FFEBD2", 1.2, "Tầng bếp"), ("ban-an", 440, 215, 0, 3.4, "#FFEBD2", 1.2, "Dãy bàn"), ("may-chu", 310, 315, 0, 2.8, "#FFEBD2", 1.2, "Tầng máy"), ten="Bãi Xẻ")
 vung("VG4", 0.8, "#9A9CDC", (192, -31), ("cot-1", 420, 118, 0, 5.4, "#6CDCCD", 1.75, "cột tín hiệu giữa đường ray"), ("cot-2", 545, 150, 0, 3.2, "#6CDCCD", 1.55, "Cột tín hiệu phía đông"), ("cot-3", 318, 205, 0, 3.2, "#6CDCCD", 1.55, "Cột tín hiệu phía nam"), ("cot-4", 157, 215, 0, 3., "#6CDCCD", 1.55, "Cột tín hiệu phía tây"), ten="Lạch Dài")
 vung("VG5", 0.78, "#8E96D2", (333, 16), ("long-ho", 520, 110, 0, 10, "#94ACD0", 1.8, "ánh từ lòng hố"), ("mep", 180, 300, 0, 3.6, "#94ACD0", 1.0, "Mép hố"), ten="Vực Trống")
-vung("VG6", 0.76, "#8C98D4", (372, 147), ("o-bang", 262, 290, 0, 6.6, "#9CD8FF", 1.6, "ổ băng"), ("bang-bac", 230, 85, 0, 3.6, "#9CD8FF", 1.3, "Băng trên vách đá"), ("tinh-the", 440, 165, 0, 3., "#9CD8FF", 1.3, "Tinh thể"), ten="Ngón Bắc")
+vung("VG6", 0.76, "#8C98D4", (372, 147), ("o-bang", 262, 290, 0, 6.6, "#9CD8FF", 1.6, "ổ băng"), ("bang-bac", 230, 85, 0, 3.6, "#9CD8FF", 1.3, "Băng trên vách đá"), ("tinh-the", 440, 165, 0, 3., "#9CD8FF", 1.3, "Băng sườn đông"), ten="Ngón Bắc")
 vung("VG7", 0.74, "#8890CC", (469, 20), ("led", 330, 225, 0, 6.4, "#EAF1FF", 1.62, "một đoạn LED còn chạy"), ("chao", 415, 150, 0, 2.6, "#EAF1FF", 1.0, "Chảo thu"), ten="Mũi Đông")
-vung("VG8", 0.72, "#848CCC", (383, -47), ("may-lanh", 215, 90, 0, 7, "#6A98FF", 1.7, "máy lạnh"), ("cot-bang", 460, 140, 0, 4., "#6A98FF", 1.4, "Cột băng"), ("re-cap", 330, 300, 0, 3.4, "#6A98FF", 1.4, "Rễ cáp"), ten="Móc Nam")
+vung("VG8", 0.72, "#848CCC", (383, -47), ("may-lanh", 215, 90, 0, 7, "#6A98FF", 1.7, "máy lạnh"), ("bang-vach", 444, 140, 0, 4., "#6A98FF", 1.4, "Băng trên vách đá phía đông"), ("cum-may", 160, 170, 0, 3.4, "#6A98FF", 1.4, "Cụm máy phía dưới"), ten="Móc Nam")
 # ---- Kiểu đèn (dot37, bước 2). Đèn không có tên ở đây là Tĩnh. Mỗi nơi tối đa hai đèn Lập lòe.
 KIEU = {
     "Breathe": "hub-sua-holo c6-loi kh01-hong-buong kh01-da-sua-buong kh04-da-sua-toi kh05-da-sua-lo kh07-da-sua-phan-loai kh13-da-sua-buong-dot c3-be-buong c3-khe-c4 c5-buong-linh c5-khe-c4 c7-holo vg5-long-ho vg6-o-bang vg8-may-lanh",
     "Flicker": "hub-hong-kh01 hub-hong-dong kh01-hong-den-tay kh04-hong-toi kh05-hong-den-khan kh06-hong-den-sau kh07-hong-phan-loai kh13-hong-buong-dot c1-bang-van c2-den-khan c2-tram-nguon c3-may-tay c7-tu-truc vg3-bep vg7-led",
-    "Dying": "kh01-hong-den-dong kh05-hong-led kh06-hong-led kh07-hong-led kh13-hong-den-tay c5-buong-2 vg1-man vg2-cao-2 vg4-cot-4 vg7-chao vg8-re-cap",
+    "Dying": "kh01-hong-den-dong kh05-hong-led kh06-hong-led kh07-hong-led kh13-hong-den-tay c5-buong-2 vg1-man vg2-cao-2 vg4-cot-4 vg7-chao vg8-cum-may",
     "Pulse": "ember-cau c1-cuu-ho vg4-cot-1 vg4-cot-2",
     "Screen": "hub-hong-bang kh04-hong-man kh05-hong-man kh06-hong-man c2-ban-dieu-phoi c7-ban-lai",
 }
+# Lớp của hình mà đèn ngoài trời gắn vào, đo bằng độ phủ của hình tại điểm đèn lúc chụp. Đèn vùng không có ở đây là L3.
+L2 = "vg1-den vg1-may vg3-nha-tren vg3-bep vg3-ban-an vg3-may-chu vg6-o-bang vg7-led vg7-chao".split()
