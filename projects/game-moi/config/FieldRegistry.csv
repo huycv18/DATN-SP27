@@ -916,7 +916,11 @@ CFG-06,StationLayout,CameraProfileID,,string,—,True,,valid profile,—,TBD,Tru
 CFG-06,StationLayout,NavigationProfileID,,string,—,True,,valid profile,—,TBD,True,NONE,NONE,,D-ST-08/09; CFG-06,Minimap.,,,False
 CFG-06,StationLayout,LightingProfileID,,string,—,True,,valid profile,—,TBD,True,NONE,NONE,,D-ST-08/09; CFG-06,Ánh sáng.,,,False
 CFG-06,StationMovement,StationMovementID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-ST-08; CFG-06,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
-CFG-06,StationMovement,MoveSpeed,,decimal,u/s,True,3,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Tốc độ đi trong trạm. Trước là 5.5 REFERENCE. Chưa dán lên Sheet.",,3,True
+CFG-06,StationMovement,MoveSpeed,,decimal,u/s,True,3,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Tốc độ chạy nhẹ trong trạm. Trước là 5.5 REFERENCE. Chưa dán lên Sheet.",,3,True
+CFG-06,StationMovement,WalkSpeed,,decimal,u/s,True,1.8,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Tốc độ đi bộ lúc mới bước. Chưa dán lên Sheet.",,1.8,True
+CFG-06,StationMovement,JogDelaySeconds,,decimal,s,True,1,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Giữ hướng chừng này giây thì bắt đầu chạy nhẹ. Chưa dán lên Sheet.",,1,True
+CFG-06,StationMovement,JogBlendSeconds,,decimal,s,True,0.5,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Giây tăng từ đi bộ lên chạy nhẹ. Chưa dán lên Sheet.",,0.5,True
+CFG-06,StationMovement,WalkCadence,,decimal,1/s,True,1.9,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Bước đôi mỗi giây ở WalkSpeed. Chỉ là hình. Chưa dán lên Sheet.",,1.9,True
 CFG-06,StationMovement,PortMoveSpeed,,decimal,u/s,True,4.75,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Tốc độ chạy ở Cảng trong giờ giao thương. Chưa dán lên Sheet.",,4.75,True
 CFG-06,StationMovement,CarrySpeedRatio,,decimal,ratio,True,0.85,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Nhân tốc độ ở Cảng khi bưng thùng. Chưa dán lên Sheet.",,0.85,True
 CFG-06,StationMovement,StrideCadence,,decimal,1/s,True,2.2,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Bước đôi mỗi giây ở tốc độ đi tối đa. Chỉ là hình. Chưa dán lên Sheet.",,2.2,True

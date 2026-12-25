@@ -209,7 +209,7 @@ test('đáy vòi xả: đồ ngoài có, nằm sau lưng dưới bình, đồ tr
 });
 
 // Đi trên sàn (GD-119): chạy bước chân với vận tốc cho trước, đo bàn chân thật trên model.
-const SO_BUOC = { nhip: 2.2, cham: 0.5, toc: 3 };
+const SO_BUOC = { nhipDi: 1.9, nhip: 2.2, cham: 0.5, di: 1.8, toc: 3 };
 function diThu(id, van, giay, them = {}) {
   const m = dungModel(k, id, 'tram');
   const buoc = createBuoc();
@@ -222,10 +222,11 @@ function diThu(id, van, giay, them = {}) {
     if (Math.hypot(vx, vz) > 0.1) Object.assign(pl, { faceX: vx / Math.hypot(vx, vz), faceZ: vz / Math.hypot(vx, vz) });
     d = tronDang(d, dangCua(pl, i / 60, { dung: true, id, ...them }), 1 / 60);
     const dang = buoc.dat({ ...d }, pl, m, 1 / 60, { id, so: SO_BUOC, ...them });
-    assert.ok(Object.values(dang).every(Number.isFinite));
+    assert.ok(Object.values(dang).flat().every(Number.isFinite));
     datDang(m, dang);
     m.khop.goc.updateMatrixWorld(true);
-    const o = { pha: buoc.pha, tru: buoc.tru, dang };
+    const o = { pha: buoc.pha, tru: buoc.tru, dang, x: pl.x };
+    for (const ten of ['P', 'T']) o[`tay${ten}`] = [m.khop[`khuyu${ten}`].localToWorld(new T.Vector3(0, -0.17, 0)).y, m.khop[`vai${ten}`].getWorldPosition(new T.Vector3()).y];
     for (const ten of ['P', 'T']) { const w = m.khop[`goi${ten}`].localToWorld(new T.Vector3(0, 0.02 - m.chan.goi[1], 0)); o[ten] = [pl.x + w.x, pl.z - w.z, w.y]; }
     ra.push(o);
   }
@@ -238,13 +239,33 @@ const truot = (ra) => { // bàn chân trụ xê xa nhất trong một lần ch�
 };
 
 test('đi bộ: chân trụ trượt dưới 0,05 u ở ba tốc độ, kể cả lúc bưng thùng, bước đôi 1,8 đến 2,2 lần mỗi giây ở tốc độ đi', () => {
-  for (const id of ['viet', 'niamh']) for (const [v, them] of [[1.2, {}], [3, {}], [4.75, {}], [4.04, { tay: 1 }], [3, { yen: true }]]) {
+  for (const id of ['viet', 'niamh']) for (const [v, them] of [[1, {}], [1.8, {}], [3, {}], [4.75, {}], [4.04, { tay: 1 }], [3, { yen: true }]]) {
     const ra = diThu(id, () => [v, 0], 3, them).slice(60);
     const xa = truot(ra);
     assert.ok(xa < 0.05, `${id} ${v} u/s trượt ${xa.toFixed(3)} u`);
     assert.ok(ra.every((o) => ['P', 'T'].every((t) => o[t][2] > -0.01)), 'chân lún xuống sàn');
     const buoc = ra.filter((o, i) => i && o.pha < ra[i - 1].pha - 0.5).length / 2;
-    if (v === 3) assert.ok(buoc >= 1.7 && buoc <= 2.4, `${id} ${buoc} bước đôi mỗi giây`);
+    if (v === 3 || v === 1.8) assert.ok(buoc >= 1.7 && buoc <= 2.4, `${id} ${buoc} bước đôi mỗi giây`);
+  }
+});
+
+test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng khoảng GDM chốt, tay không quá vai', () => {
+  const do_ = (r) => (r * 180) / Math.PI;
+  for (const id of ['viet', 'niamh']) for (const [v, khuyu, chui] of [[1.8, [12, 28], 4], [3, [78, 97], 10]]) {
+    const ra = diThu(id, () => [v, 0], 3).slice(60);
+    const ten = `${id} ${v} u/s`;
+    for (const o of ra) {
+      for (const t of ['P', 'T']) {
+        const k = -do_(o.dang[`khuyu${t}`]);
+        assert.ok(k > khuyu[0] && k < khuyu[1], `${ten} khuỷu ${k.toFixed(0)}`);
+        assert.ok(o[`tay${t}`][0] < o[`tay${t}`][1], `${ten} tay cao quá vai`);
+        if (v === 1.8) assert.ok(Math.abs(do_(o.dang[`vai${t}`])) <= 25, `${ten} vai ${do_(o.dang[`vai${t}`]).toFixed(0)}`);
+      }
+      gan(do_(o.dang.nga * Math.cos(o.dang.huongNga)), chui, 1, `${ten} chúi`);
+    }
+    // Chân trụ ở ngay dưới người thì gối gần thẳng.
+    const giua = ra.flatMap((o) => ['P', 'T'].filter((t) => o.tru[t] && Math.abs(o[t][0] - o.x) < 0.04).map((t) => do_(o.dang[`goi${t}`])));
+    assert.ok(giua.length > 5 && Math.max(...giua) <= 20, `${ten} gối ${Math.max(...giua).toFixed(0)}`);
   }
 });
 

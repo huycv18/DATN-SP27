@@ -106,13 +106,19 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
   console.log(`    ${ghi.join(', ')} giây`);
 });
 
-test('đi bằng tay: 3 u/s, có đà lúc bắt đầu và dừng gọn, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
+test('đi bằng tay: đi bộ 1,8 rồi chạy nhẹ 3 u/s, ngoặt gấp thì về đi bộ, có đà và dừng gọn, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
   const ctx = tao();
   Object.assign(ctx.tram, tuTranh(820, 640)); // sàn trống phía nam bàn holo
   const x0 = ctx.tram.x;
   buoc(ctx, { moveX: 1 }, 25);
-  gan(ctx.tram.x - x0, 1.26, 0.02, 'nửa giây, 0,18 giây đầu lấy đà');
-  gan(ctx.tram.vx, 3, 1e-6);
+  gan(ctx.tram.x - x0, 0.82, 0.02, 'nửa giây đầu là đi bộ');
+  gan(ctx.tram.vx, 1.8, 1e-6);
+  Object.assign(ctx.tram, { x: x0 });
+  buoc(ctx, { moveX: 1 }, 24);
+  assert.ok(ctx.tram.vx < 1.9, 'chưa đủ một giây');
+  Object.assign(ctx.tram, { x: x0 });
+  buoc(ctx, { moveX: 1 }, 30);
+  gan(ctx.tram.vx, 3, 1e-6, 'giữ 1,5 giây thì chạy nhẹ');
   const x1 = ctx.tram.x;
   buoc(ctx, {}, 8);
   gan(ctx.tram.vx, 0, 1e-9, 'dừng trong 0,12 giây');
@@ -123,6 +129,7 @@ test('đi bằng tay: 3 u/s, có đà lúc bắt đầu và dừng gọn, trư�
   assert.ok(ctx.tram.faceX > 0.4 && ctx.tram.nhinX < -0.99, `${ctx.tram.faceX} ${ctx.tram.nhinX}`);
   buoc(ctx, { moveX: -1 }, 15);
   gan(ctx.tram.faceX, -1, 1e-6);
+  gan(ctx.tram.vx, -1.8, 1e-6, 'ngoặt quá 90 độ thì về đi bộ');
   // Vách tây bắc của trung tâm nằm chéo: giữ lên thì trượt theo vách, không dính.
   Object.assign(ctx.tram, tuTranh(560, 560));
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 115);

@@ -162,6 +162,14 @@ export function daBo(ctx, p, muonX, muonZ, dt) {
   p.vx = (p.vx ?? 0) + dx * k;
   p.vz = (p.vz ?? 0) + dz * k;
 }
+/** Hai nhịp (GD-119): mới bước thì đi bộ, giữ hướng một lúc thì lên chạy nhẹ, ngoặt quá 90 độ thì về đi bộ. Trả tốc độ muốn đi. */
+export function nhipDi(ctx, t, x, z, dt) {
+  const s = (f) => so(ctx, 'StationMovement', f);
+  t.giu = t.huong && t.huong[0] * x + t.huong[1] * z > 0 ? t.giu + dt : 0;
+  t.huong = [x, z];
+  const k = Math.max(0, Math.min(1, (t.giu - s('JogDelaySeconds')) / s('JogBlendSeconds')));
+  return s('WalkSpeed') + (s('MoveSpeed') - s('WalkSpeed')) * k * k * (3 - 2 * k);
+}
 /** Thân xoay dần về hướng (x, z). nhinX, nhinZ giữ hướng muốn nhìn cho đầu quay trước. */
 export function xoayBo(ctx, p, x, z, dt) {
   const dai = Math.hypot(x, z);
@@ -324,7 +332,6 @@ export function step(ctx, dt) {
     if (input.fire && t.tro) toiPhong(ctx, t.tro);
   }
 
-  const toc = so(ctx, 'StationMovement', 'MoveSpeed');
   const tay = Math.hypot(input.moveX, input.moveZ);
   if (tay > 1e-6) {
     // Phím đã xoay theo góc camera người chơi chỉnh, còn tranh trạm luôn ở góc 45.
@@ -332,13 +339,17 @@ export function step(ctx, dt) {
     const [mx, mz] = [input.moveX / tay, input.moveZ / tay];
     const [hx, hz] = [mx * Math.cos(a) + mz * Math.sin(a), mz * Math.cos(a) - mx * Math.sin(a)];
     Object.assign(t, { duong: [], dich: null, nhinX: hx, nhinZ: hz });
-    daBo(ctx, t.da, hx * toc * Math.min(1, tay), hz * toc * Math.min(1, tay), dt);
+    const toc = nhipDi(ctx, t, hx, hz, dt) * Math.min(1, tay);
+    daBo(ctx, t.da, hx * toc, hz * toc, dt);
   } else if (t.duong.length) {
     // Còn bao xa tới đích để hãm kịp, không trượt quá.
     let con = 0;
     let p0 = sangTranh(t);
     for (const [bx, by] of t.duong) { con += xa(p0.x, p0.y, bx, by); p0 = { x: bx, y: by }; }
-    const v = Math.min(toc, Math.hypot(t.vx, t.vz) + so(ctx, 'StationMovement', 'Acceleration') * dt, Math.sqrt(2 * so(ctx, 'StationMovement', 'Deceleration') * con) + 0.2);
+    const [kx, kz] = t.duong.find(([bx, by]) => xa(sangTranh(t).x, sangTranh(t).y, bx, by) > 0.01) ?? t.duong.at(-1);
+    const dich = tuTranh(kx, kz);
+    const L = Math.hypot(dich.x - t.x, dich.z - t.z) || 1;
+    const v = Math.min(nhipDi(ctx, t, (dich.x - t.x) / L, (dich.z - t.z) / L, dt), Math.hypot(t.vx, t.vz) + so(ctx, 'StationMovement', 'Acceleration') * dt, Math.sqrt(2 * so(ctx, 'StationMovement', 'Deceleration') * con) + 0.2);
     diTheoDuong(t, v * dt);
     if (!t.duong.length) {
       const e = tuTranh(...PHONG[t.dich].e);
@@ -347,7 +358,7 @@ export function step(ctx, dt) {
       t.dich = null;
     }
     t.da = { vx: (t.x - t.cu.x) / dt, vz: (t.z - t.cu.z) / dt };
-  } else daBo(ctx, t.da, 0, 0, dt);
+  } else { t.huong = null; daBo(ctx, t.da, 0, 0, dt); }
   // da: đà muốn đi, tách khỏi vận tốc thật để trượt dọc vách không bị khựng. Đi theo đường thì đã dời ở trên.
   if (t.x === t.cu.x && t.z === t.cu.z) {
     const v = Math.hypot(t.da.vx, t.da.vz);

@@ -1,5 +1,5 @@
-SceneLightID,Ambient,AmbientColor,OutsideAmbient,CornerDark,SunDirDeg,SunShadow,Status,Note
-HUB-hong,0.56,#8092CD,0.6,0.16,,,PROPOSED,Trung tâm lúc hỏng: tối và lạnh. Mức và màu theo bản thử của Art (ART-72)
-HUB-da-sua,0.74,#B4AEE0,0.62,0.1,,,PROPOSED,Trung tâm đã sửa: sáng và ấm hơn
-BEN-EMBER,0.72,#9FA0E6,0.72,0,-20,0.55,PROPOSED,Bến Ember: một hướng nắng chung
-C6,0.6,#8C90D8,0.55,0.16,,,PROPOSED,Phòng Scrapmaw: trụ lõi là nguồn chính
+SceneLightID,Ambient,AmbientColor,OutsideAmbient,CornerDark,SunDirDeg,SunShadow,SunStrength,SunRadius,PlayerShadow,Status,Note
+HUB-hong,0.58,#8092CD,0.62,0.16,,,,,0.72,PROPOSED,Trung tâm lúc hỏng: chàm lạnh (ART-72)
+HUB-da-sua,0.7,#C4B0D6,0.55,0.1,,,,,0.5,PROPOSED,Trung tâm đã sửa: tím ấm. Ngoài phòng tối hơn trong để phòng thành chỗ trú (ART-72)
+BEN-EMBER,0.5,#8096D7,0.4,0,-30,0.58,0.3,17,0.5,PROPOSED,Bến Ember: một hướng nắng. SunRadius là u tính từ bến ra tới chỗ hết nắng (ART-72)
+C6,0.4,#9680D6,0.3,0.16,,,,,0.72,PROPOSED,Phòng Scrapmaw: tím đen (ART-72)

@@ -184,7 +184,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
     veLop(lop('ngoai'));
     veLop(lop('san'));
-    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), vatTron(me.x, me.z, 0.2, 1)], time);
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
@@ -214,7 +214,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   if (truoc.some(({ box }) => nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1)) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
   if (tachLop) {
     veLop(lop('L0'));
-    anhSang?.phu(cam, noiSang, { phong: noiSang && nocPhong(t.phong ? PHONG[t.phong].kh : 'HUB', t.phong ? PHONG[t.phong].kh : 'HUB').dinh, giu: [{ x: me.x, z: me.z, r: 0.9, manh: 0.3 }] }, time);
+    anhSang?.phu(cam, noiSang, { phong: noiSang && nocPhong(t.phong ? PHONG[t.phong].kh : 'HUB', t.phong ? PHONG[t.phong].kh : 'HUB').dinh, giu: [{ x: me.x, z: me.z, r: 0.75, h: 0.55 }], phat: lop('sang') }, time);
     cong();
   }
   // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới.

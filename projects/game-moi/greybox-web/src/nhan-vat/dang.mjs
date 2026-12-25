@@ -47,12 +47,11 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
   const nhip = yen ? 0 : Math.sin(time * 1.9);
   const nhip2 = yen ? 0 : Math.sin(time * 1.3 + 1);
   if (dung) {
-    // Bưng thùng thì ngả lưng, chạy thì chúi tới. Đứng thì vai và đầu nhấp nhô theo nhịp thở. Chân, hông và tay vung do buoc.mjs đặt.
+    // Đi thì chúi 4 độ, chạy thì 10 độ, không bao giờ ngả sau. Bưng thùng thì hai tay ôm sát bụng. Đứng thì vai và đầu nhấp nhô theo nhịp thở. Chân, hông và tay vung do buoc.mjs đặt.
     const tho = v < 0.2 ? nhip * 0.05 : 0;
-    const d = { goc, nga: tay * 0.13, huongNga: Math.PI, nang: 0, vaiP: -tay * 1.1 + tho, vaiT: -tay * 1.1 + tho, khuyuP: -0.15 - tay * 0.5, khuyuT: -0.15 - tay * 0.5, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0, toc: gioi((v - 0.8) / 4, 0, 1) * 0.24 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
-    ngaThem(d, 0, gioi(v / 5, 0, 1) * 0.1);
-    const a = Math.hypot(viec.gia?.x ?? 0, viec.gia?.z ?? 0); // lấy đà thì chúi, hãm thì ngửa
-    if (a > 1) ngaThem(d, gocMat(viec.gia.x, viec.gia.z) - goc, 0.16 * gioi(a / 16, 0, 1));
+    const d = { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -tay * 0.12 + tho, vaiT: -tay * 0.12 + tho, khuyuP: -0.15 - tay * 1.42, khuyuT: -0.15 - tay * 1.42, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0, toc: gioi((v - 0.8) / 4, 0, 1) * 0.24 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
+    const da = ((viec.gia?.x ?? 0) * (pl.faceX ?? 1) + (viec.gia?.z ?? 0) * (pl.faceZ ?? 0)) / 16; // lấy đà thì chúi thêm, hãm thì thẳng người lại
+    ngaThem(d, 0, Math.max(0, gioi(v / 1.8, 0, 1) * 0.07 + gioi((v - 1.8) / 1.2, 0, 1) * 0.105 + 0.08 * gioi(da, -1, 1)));
     // Đầu quay tới hướng muốn đi trước, thân theo sau.
     const lech = pl.nhinX === undefined ? 0 : gocMat(pl.nhinX, pl.nhinZ) - goc;
     d.dauY = gioi(Math.atan2(Math.sin(lech), Math.cos(lech)), -0.8, 0.8);
@@ -176,8 +175,12 @@ export function datDang({ khop }, d) {
   // Đứng và đi chậm thì tóc ôm lưng, chạy thì đuôi lệch khỏi thân tối đa khoảng 20 độ. Tóc chỉ hất ra sau (góc x không âm) và văng ngang phía sau lưng lúc quay người, nên không cắt vào thân.
   if (khop.toc1) {
     const van = 0.12 * Math.sin((d.gocToc ?? d.goc) - d.goc);
-    khop.toc1.rotation.set(Math.max(0, d.toc ?? 0), 0, van);
-    khop.toc2.rotation.set(Math.max(0, d.toc ?? 0) * 0.6, 0, van);
+    let tong = 0; // góc cộng dồn từ gốc: khúc trên hất ra sau, khúc dưới rủ lại vì nặng, không khúc nào gập vào lưng
+    for (const [i, phan] of [1.25, 0.55, -0.3, -0.65].entries()) {
+      const x = Math.max(-tong, (d.toc ?? 0) * phan + (d.tocX?.[i] ?? 0));
+      tong += x;
+      khop[`toc${i + 1}`].rotation.set(x, 0, van * 0.5 + (d.tocZ?.[i] ?? 0));
+    }
   }
 }
 export const DANG_THANG = { goc: 0, nga: 0, huongNga: 0, nang: 0, vaiP: 0, vaiT: 0, khuyuP: 0, khuyuT: 0, dangP: 0, dangT: 0, dauX: 0, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0 };
