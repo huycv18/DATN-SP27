@@ -1,0 +1,18 @@
+Reference image 1 is a rough grey block-in of one view of a 2.5D isometric space salvage game: we look down into the hollow belly of a gigantic dead ship. A keel made of big vertebra-like blocks runs up the middle, long curved frames grow out of it to the left and to the right and rise at their ends. It must read at once as standing INSIDE THE RIBCAGE OF A GIANT WHALE, but built of steel by shipbuilders.
+Reference image 2 is finished art of the same game: copy its line weight, flat paint handling, level of machinery detail, torn plate edges with orange rust, thin cables and small lamps.
+Reference image 3 is a finished screen of the same game: copy how dark and quiet its ground is.
+
+KEEP exactly in place, same size, same angle: every vertebra block of the keel, every rib with its curve, its length and its spacing, the broken ribs that end early, the dark torn openings, the seams of the floor plates. Same crop.
+
+REPAINT the blocks as finished art:
+- Keel: massive cast steel vertebrae, pale violet grey, each with a worn raised crest, heavy bolts, the narrow dark joints between them filled with bundled cables and one fat pipe.
+- Ribs: riveted box girders built of short plates, pale on top and dark on the side face, thinner towards their ends, scratches and a few orange rust edges, lightening holes in the side. These are the brightest and biggest shapes. The broken ribs end in torn, bent steel.
+- Floor between the ribs: large flat inner hull plates in dark indigo violet, two close tones only, fine seams, sparse rivets, one shallow pipe channel along the plates, a worn faded orange guide line here and there. Calm and dark, far darker than the ribs.
+- Torn openings: jagged plate edges with rust, below them deep dark hollow with lower frames, hanging cables and one very faint blue glint.
+- The thin rods between the ribs: small pipes with clamps.
+- Small dead things lying close along the keel and the ribs only: a coil of cable, a few loose plates. The wide floor areas stay free.
+
+LIGHT: soft cold light from the upper left, dim interior, a slightly warmer and brighter pool in the middle of the picture, edges fall into dark indigo. No strong glow.
+CAMERA LOCK: same orthographic isometric camera, no perspective, no horizon. Wide 16:9, filled edge to edge.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No real bones, no flesh, no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame.
