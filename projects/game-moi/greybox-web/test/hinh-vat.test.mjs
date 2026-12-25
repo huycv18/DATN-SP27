@@ -102,11 +102,14 @@ test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau 
   const bang = docJson('anh/bang-anh.json');
   const lop = Object.entries(bang.images).filter(([, v]) => v.type === 'room').map(([name, v]) => { const r = readImage(v); assert.ok(r, name); return { name, ...r }; });
   const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name.split('|').pop()); // phòng đã xuất từ file cảnh có thêm mã ở đầu tên
+  const sanCua = (o, dong) => new Set(lopHien(lop, o, dong).filter((l) => !l.room.foot).map((l) => l.room.id)); // phòng nào hiện sàn, không dựa vào tên lớp của Art
   const c2 = ten('C2', ['D1', 'D2', 'D3']);
-  assert.ok(c2.includes('PH-C2_D1_dong') && c2.includes('PH-C3_nen') && !c2.some((t) => /^PH-C[567]_/.test(t)));
+  const san2 = sanCua('C2', ['D1', 'D2', 'D3']);
+  assert.ok(c2.includes('PH-C2_D1_dong') && san2.has('C3') && !['C5', 'C6', 'C7'].some((p) => san2.has(p)));
   assert.ok(!c2.includes('PH-C1_ngang-cua') && c2.includes('PH-C2_ngang-D1'), 'vách chung chỉ hiện bản của phòng đang đứng');
   const c6 = ten('C6', ['D3']);
-  assert.ok(c6.includes('PH-C5_nen') && !c6.includes('PH-C2_D2_dong') && !c6.includes('PH-C7_nen'));
+  const san6 = sanCua('C6', ['D3']);
+  assert.ok(san6.has('C5') && !c6.includes('PH-C2_D2_dong') && !san6.has('C7'));
   assert.deepEqual([...phongAn(['D2'])], ['C6', 'C7']);
   const dang = (b, attack = null) => dangBoss(b, { attack }, DEFAULT_PROJECTION);
   const co = new Set(bang.use['BS-1'].map((t) => bang.images[t].state));
