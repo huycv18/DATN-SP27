@@ -158,7 +158,7 @@
   },
   "HUB-hong|sang|008|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/HUB-hong/16791e420d70.webp",
+   "file": "canh/HUB-hong/547589a8778e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -174,7 +174,7 @@
   },
   "HUB-hong|sang|009|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/HUB-hong/063718264766.webp",
+   "file": "canh/HUB-hong/b7d9ef21605c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -350,7 +350,7 @@
   },
   "HUB-hong|sang|020|Đèn trụ bắc lối sang Cảng": {
    "type": "room",
-   "file": "canh/HUB-hong/f3fe03c93c5f.webp",
+   "file": "canh/HUB-hong/80cbcf4efd74.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -358,7 +358,7 @@
    ],
    "anchor": [
     -146.79,
-    147
+    146
    ],
    "room": "HUB-hong",
    "lop": "sang",
@@ -366,7 +366,7 @@
   },
   "HUB-hong|sang|021|Đèn vách nam lối sang Cảng": {
    "type": "room",
-   "file": "canh/HUB-hong/a185e8250149.webp",
+   "file": "canh/HUB-hong/57361575e5de.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -414,7 +414,7 @@
   },
   "HUB-hong|sang|024|Đèn trụ cửa phía đông": {
    "type": "room",
-   "file": "canh/HUB-hong/4d1cd4697a5c.webp",
+   "file": "canh/HUB-hong/2381bb59a909.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -583,7 +583,7 @@
   },
   "HUB-hong|L1|031|Trụ cửa phía đông [0,5x0,4 cao 1,1]": {
    "type": "room",
-   "file": "canh/HUB-hong/6938082f5600.webp",
+   "file": "canh/HUB-hong/ef32c0ec46fe.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -688,7 +688,7 @@
   },
   "HUB-hong|L1|034|Vách nam lối sang Cảng [2,2x2,2 cao 0,5]": {
    "type": "room",
-   "file": "canh/HUB-hong/c1c304d07e73.webp",
+   "file": "canh/HUB-hong/e9999a89d328.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -723,7 +723,7 @@
   },
   "HUB-hong|L1|035|Trụ bắc lối sang Cảng [0,4x0,4 cao 1,3]": {
    "type": "room",
-   "file": "canh/HUB-hong/248b23be3120.webp",
+   "file": "canh/HUB-hong/b4be7d3ff33b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1105,7 +1105,7 @@
   },
   "HUB-hong|san|047|Bảng khóa cửa đông": {
    "type": "room",
-   "file": "canh/HUB-hong/159a2d550a04.webp",
+   "file": "canh/HUB-hong/03121816ad87.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1121,7 +1121,7 @@
   },
   "HUB-hong|san|048|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-hong/84f9b6fd0448.webp",
+   "file": "canh/HUB-hong/7c33eaf9ae81.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1137,7 +1137,7 @@
   },
   "HUB-hong|ngoai|049|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/9d82cbad0f19.webp",
+   "file": "canh/HUB-hong/d44fddd9ce86.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1153,7 +1153,7 @@
   },
   "HUB-hong|ngoai|050|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/58c057de6653.webp",
+   "file": "canh/HUB-hong/3039ea6925b0.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1169,7 +1169,7 @@
   },
   "HUB-hong|ngoai|051|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/96629fb13a6f.webp",
+   "file": "canh/HUB-hong/70641ee12b07.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1185,7 +1185,7 @@
   },
   "HUB-hong|ngoai|052|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/316377627dcf.webp",
+   "file": "canh/HUB-hong/c528e641eb02.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1201,7 +1201,7 @@
   },
   "HUB-hong|ngoai|053|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/eca86f8f1066.webp",
+   "file": "canh/HUB-hong/6b1f81a8b6df.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1217,7 +1217,7 @@
   },
   "HUB-hong|ngoai|054|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/5425b1e34d9c.webp",
+   "file": "canh/HUB-hong/c09823a83bf3.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1233,7 +1233,7 @@
   },
   "HUB-hong|ngoai|055|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/22905b86a4ea.webp",
+   "file": "canh/HUB-hong/2f68a655fed4.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1249,7 +1249,7 @@
   },
   "HUB-hong|ngoai|056|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-hong/4db03d73bbbb.webp",
+   "file": "canh/HUB-hong/ae5ee42f3945.webp",
    "pxPerU": 108,
    "at": [
     0,
