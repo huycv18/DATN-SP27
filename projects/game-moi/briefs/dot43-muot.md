@@ -43,6 +43,40 @@ Lead: "cải thiện chất lượng Khung hình, giảm giật lag cho game, s�
 
 ## Còn lại
 
+### Tech Lead, dừng 2026-12-26 sau bản 116
+
+Đã xong ở 116 (bcb6e169): B1 nhịp khung và mục "Tốc độ khung hình", nội suy sinh vật, buồng kéo, người ở Cảng và cỡ camera (`core/noi-suy.mjs`), tấm đệm cuộn cho ca không card (`render/cuon.mjs`), tự hạ độ nét (`core/tu-ha.mjs`), mở trang nhanh hơn.
+
+Việc còn lại, theo thứ tự nên làm:
+
+1. Khựng lúc đổi nơi khi không có card: khung dài nhất 294 ms ở Ember, 219 ms ở Cinder. Đích dưới 50 ms. Tấm đệm cuộn phải vẽ lại cả tấm ở khung đầu và mỗi khi camera đổi cỡ, chưa đo riêng phần này.
+2. Bộ nhớ card, đích dưới 600 MB. Số của 116 ở bảng dưới.
+3. Màn Xưởng, danh sách nâng cấp bên trái (`src/ui/man/xuong.mjs:39`) còn hiện hình dụng cụ cũ. Dùng hình mới cùng cách với `hinhHaiBac`. Ảnh lỗi: `art/C/20-vu-khi/bac-2/trong-game-xuong-toan.png` (Art Lead).
+4. Màn Cài đặt: đã tự chọn Chất lượng hình thì không có cách quay về mức tự động, vì phím R cũng tính là tự chọn (`chatTay` trong `data/cai-dat.mjs`).
+5. B3 phần lớp sáng tĩnh trong `anh-sang.mjs`: chưa làm. Có card thì phần này đã nhẹ, đo trước rồi mới quyết.
+6. Chưa thử trên laptop dùng card tích hợp. Chưa đo thời gian mở Artifact thật: 4,0 giây là mạng giả lập 20 Mbit trên máy này.
+7. Vũ khí 3D bậc 2 trên tay, vách C6 của Art.
+
+Bẫy khi đo:
+
+- Edge ẩn tự bóp nhịp còn 30 rồi 1 khung mỗi giây, hoặc coi trang là bị che. Bật `Emulation.setFocusEmulationEnabled` và thêm `--disable-gpu-vsync --disable-frame-rate-limit`.
+- App Claude mất card thì mọi trang trong app không có WebGL. Xem dòng lệnh của tiến trình gpu-process: `--use-gl=disabled --gpu-recent-crash-count=3`.
+- Đổi model, bộ đồ hay dáng đi thì chụp lại hình 2D dự phòng: `tools/nhan-vat-3d/chup-2d.mjs`, rồi chạy `tools/nhan-vat-3d/kiem-du-phong.mjs`.
+
+Bộ nhớ của 116 trên file đóng gói, có card, MB (`PrivatePageCount`). Đo ở hơn 300 khung mỗi giây nên rác dồn nhanh hơn chơi thật:
+
+| Lúc | Tab | Tiến trình card |
+|---|---|---|
+| Trong trạm | 480 tới 600 | 530 tới 830 |
+| Bay Ember | 570 tới 1.040 | 1.470 tới 1.620 |
+| Về trạm sau Ember, chưa dọn rác | 650 tới 1.400 | 1.390 tới 1.540 |
+| Về trạm sau Ember, ép dọn rác | 296 | 1.275 |
+| Sau thêm một vòng Cinder, chưa dọn rác | 1.854 | 1.209 |
+| Bản 114 sau Ember, cách đo cũ | 774 | 2.150 |
+
+- Tab không rò rỉ sau Ember: dọn rác xong còn 296 MB. Chưa ép dọn sau Cinder nên chưa khẳng định cho Cinder.
+- Việc nên làm: giảm rác mỗi khung và mỗi lần giải nén hình để tab không phình tới 1,8 GB trước khi trình duyệt dọn. Bộ nhớ card còn gấp hơn hai lần đích 600 MB, về trạm không thả bớt.
+
 ### B2, B3: bộ vẽ WebGL (Dev 1, dừng 2026-12-26)
 
 Đã có phần thử trộn đèn một lượt shader (`greybox-web/src/render/gl/`, `test/gl.test.mjs`), chưa nối vào game. Test và cú pháp đạt. **Chưa đo, trang đo chưa chạy lần nào** trên trình duyệt.
