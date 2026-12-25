@@ -103,6 +103,6 @@ Icon làm lại 2026-12-25: bốn món dài xoay chéo, Rifle và Stasis bỏ b�
 
 ## Icon bậc 2 (ART-75)
 
-Sáu món (TOL-401 không có bậc 2), chỉ icon. Chạy trong `bac-2/`: `icon_b2.py mau`, rồi `loat.tsv` qua hàng đợi GPT, rồi `icon_b2.py cat` và `icon_b2.py so`. Dùng hai lượt GPT. Tờ so: `bac-2/so-bac-1-2.png`. Chờ Art Lead duyệt, chưa vào Demo.
+Sáu món (TOL-401 không có bậc 2), chỉ icon. Chạy trong `bac-2/`: `icon_b2.py mau`, rồi `loat.tsv` qua hàng đợi GPT, rồi `icon_b2.py cat` và `icon_b2.py so`. Dùng hai lượt GPT. Tờ so: `bac-2/so-bac-1-2.png`. Art Lead duyệt 2026-12-25, vào Demo bằng `dua_vk_vao_game.py`.
 
-Lỗi tìm thấy ở bậc 1, chưa sửa: `bay-mon/TOL-603.png` khuyết một mảng ở loa ống ngắm, vì lúc cắt nền xám thép sáng bị coi là nền. Icon Rifle đang dùng cũng khuyết theo. Hàm `va_loa` trong `icon_b2.py` lấp được.
+Lỗi ở bậc 1, đã sửa: lúc cắt nền xám, thép sáng của Rifle bị coi là nền nên mất hai mảng ở loa ống ngắm và mép trên nòng. `va_rifle` trong `cat_bay.py` lấy lại từ tranh GPT. Sáu món còn lại đã so với tranh gốc, không mất mảng nào.

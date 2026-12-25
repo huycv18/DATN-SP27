@@ -26,3 +26,18 @@ Mọi hình 216 px mỗi u, nòng quay trái và chúc xuống 14 độ (Bộ k�
 | `TOL-602_kim` | Kim bắn ra của Stasis Gun | Tâm ảnh là tâm kim, mũi quay trái, chúc 14 độ |
 
 `TOL-606` vẫn có sẵn đĩa đứng yên, nên chưa làm quay thì không phải sửa gì.
+
+## Icon bậc 2 (ART-75)
+
+Món nào trong `EquipmentLevelStats.csv` đang ở Level 2 thì lấy icon có đuôi `_b2`, Level 1 lấy icon cũ. Chỉ có icon, món trên tay là model 3D. TOL-401 không có bậc 2, luôn dùng icon thường.
+
+| EquipmentID | Level 1 | Level 2 | Khóa trong `icons` của `bang-anh.json` |
+|---|---|---|---|
+| TOL-601 Plasma Tether | `TOL-601_icon.webp` | `TOL-601_b2_icon.webp` | `TOL-601_b2` |
+| TOL-602 Stasis Gun | `TOL-602_icon.webp` | `TOL-602_b2_icon.webp` | `TOL-602_b2` |
+| TOL-603 Plasma Rifle | `TOL-603_icon.webp` | `TOL-603_b2_icon.webp` | `TOL-603_b2` |
+| TOL-604 Mining Drill | `TOL-604_icon.webp` | `TOL-604_b2_icon.webp` | `TOL-604_b2` |
+| TOL-605 Thermal Cutter | `TOL-605_icon.webp` | `TOL-605_b2_icon.webp` | `TOL-605_b2` |
+| TOL-606 Salvage Cutter | `TOL-606_icon.webp` | `TOL-606_b2_icon.webp` | `TOL-606_b2` |
+
+Cùng cỡ 128 px và cùng khung với bậc 1, thay thẳng vào chỗ cũ. Dùng ở mọi chỗ hiện món: thanh dụng cụ, Xưởng, Kho.

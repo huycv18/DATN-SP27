@@ -145,8 +145,7 @@ def hinh_icon(ma):
     a = np.array(im)
     l, _ = nd.label(a[..., 3] > 40)
     a[..., 3] *= nd.binary_dilation(l == np.bincount(l.ravel())[1:].argmax() + 1, iterations=2)
-    im = Image.fromarray(a)
-    return im.crop(im.getbbox(alpha_only=True))
+    return Image.fromarray(a)
 
 
 def dat_icon(im, ma):

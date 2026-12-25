@@ -18,26 +18,12 @@ TO = {"1": ((255, 0, 255), {"TOL-601": (384, 256, 560, 380), "TOL-604": (1152, 2
       "2": ((0, 200, 60), {"TOL-603": (768, 270, 1080, 440), "TOL-602": (768, 768, 1000, 400)})}
 
 
-def va_loa(im):
-    """Loa ống ngắm của Rifle bậc 1 khuyết một mảng (lúc cắt nền xám, thép sáng bị coi là nền): lấp lại từ tranh GPT gốc."""
-    a = np.array(im)
-    g = np.array(Image.open(H.parent / "gen/e2-v1-1.png").convert("RGB")).astype(int)
-    b = a[..., 3] > 250
-    lech = lambda x, y: np.abs(g[y:y + im.height, x:x + im.width] - a[..., :3])[b].mean()
-    x, y = min(((x, y) for x in range(194, 211) for y in range(22, 40)), key=lambda p: lech(*p))
-    assert lech(x, y) < 6, "không khớp được tranh gốc"
-    loa = Image.new("L", im.size)
-    ImageDraw.Draw(loa).polygon([(398, 92), (412, 86), (526, 98), (548, 190), (460, 246), (430, 244)], fill=255)  # đúng vùng loa, không lấy nền
-    m = (np.asarray(loa) > 0) & (a[..., 3] < 250)
-    a[m] = np.dstack([g[y:y + im.height, x:x + im.width], np.full(m.shape, 255)])[m]
-    return Image.fromarray(a)
-
-
 def mau():
     for n, (nen, mon) in TO.items():
         o = Image.new("RGB", KHO, nen)
         for ma, (x, y, w, h) in mon.items():
-            im = va_loa(vk.hinh_icon(ma)) if ma == "TOL-603" else vk.hinh_icon(ma)
+            im = vk.hinh_icon(ma)
+            im = im.crop(im.getbbox(alpha_only=True))
             k = min(w / im.width, h / im.height)
             im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
             o.paste(im, (x - im.width // 2, y - im.height // 2), im)

@@ -96,6 +96,20 @@ def sua_stasis(im, g, kim):
     return to, dict(nong=nong, binh=binh, kim=kn, than=than)
 
 
+def va_rifle(im, goc=(201, 30)):
+    """tach() coi thép sáng là nền xám nên ăn mất hai mảng của Rifle: loa ống ngắm và mép trên nòng. Lấy lại từ tranh GPT. goc: góc món trên tờ."""
+    a = np.array(im)
+    g = np.asarray(Image.open(H / "gen/e2-v1-1.png").convert("RGB"))[goc[1]:goc[1] + im.height, goc[0]:goc[0] + im.width]
+    assert np.abs(g.astype(int) - a[..., :3])[a[..., 3] > 250].mean() < 1, "tranh cắt lệch tờ gốc"
+    phu = np.zeros(a.shape[:2])
+    for P in ([(400, 118), (400, 102), (404, 94), (411, 88), (420, 85), (440, 86.3), (460, 88.1), (480, 90), (500, 92), (520, 94.1), (527, 98), (531, 104), (540, 122), (545, 165), (420, 165)],
+              [(100, 376), (104, 371.5), (120, 367.5), (140, 363), (160, 358.5), (173, 355), (176, 360), (178, 368), (160, 372), (130, 380), (112, 386)]):
+        phu = np.maximum(phu, np.asarray(lay(Image.new("RGBA", im.size, (0, 0, 0, 255)), P))[..., 3])
+    m = phu > a[..., 3]
+    a[m] = np.dstack([g, phu])[m]
+    return Image.fromarray(a)
+
+
 def dia_cua(im, tam, r):
     """Đĩa cưa đủ hình, kể cả phần dưới tấm chắn và cánh tay: chỗ khuất lấy từ chỗ thấy được xoay quanh tâm, đĩa có SO_RANG răng."""
     a = np.asarray(im).astype(np.float32)
@@ -136,6 +150,8 @@ if __name__ == "__main__":
     moc = {}
     for ma, m in MA.items():
         im, nam, u, trung = ds[m]
+        if m == "rifle":
+            im = va_rifle(im)
         if m == "stasis":
             px = khoi_e.KHO["2"]["stasis"]
             bong, (gx, gy) = khoi_e.ve("stasis", khoi_e.K["2"], den=True)
