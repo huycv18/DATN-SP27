@@ -47,7 +47,7 @@ trai = 6 + RONG
 NEN = trang.crop((p(trai), 0, *trang.size))
 d.W, d.H = A4[0] - trai, A4[1]  # phần bên phải cho bốn con quái
 for vien, ten in ((True, "quai-va-ui-a4"), (False, "quai-va-ui-a4-khong-vien")):
-    trang.paste(d.to("quai", hinh, 2, NEN, vien), (p(trai), 0))
+    trang.paste(d.to("quai", hinh, 2, NEN, vien, gom=True), (p(trai), 0))
     trang.save(d.O / f"{ten}.pdf", resolution=d.DPI, quality=95)
     if not vien:
         trang.save(d.O / "quai-va-ui-a3-khong-vien.pdf", resolution=300, quality=95)

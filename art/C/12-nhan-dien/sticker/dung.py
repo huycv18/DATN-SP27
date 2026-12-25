@@ -41,8 +41,8 @@ def sticker(im, px):
     return nen, n
 
 
-def to(ten, hinh, cot, nen=None, vien=True):
-    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể. vien=False: chỉ dán hình, không viền, không đường cắt."""
+def to(ten, hinh, cot, nen=None, vien=True, gom=False):
+    """Xếp sáu hình cùng một thước lên A3 ngang, to nhất có thể. vien=False: chỉ dán hình, không viền, không đường cắt. gom: dồn các hình sát nhau vào giữa tờ."""
     hang = [hinh[i:i + cot] for i in range(0, len(hinh), cot)]
     them = 2 * VIEN + 4
     # mm mỗi điểm ảnh, tính cho hình cùng thước
@@ -54,11 +54,11 @@ def to(ten, hinh, cot, nen=None, vien=True):
     if nen:
         trang.paste(nen.resize(trang.size, Image.BICUBIC))
     ho = (H - 2 * LE - sum(max(i.height * t for _, i, t in h) * k + them for h in hang)) / len(hang)  # chia đều khoảng trống dọc
-    y = LE + ho / 2
+    y = LE + ho * (len(hang) if gom else 1) / 2
     for h in hang:
         cao = max(i.height * t for _, i, t in h) * k + them
         du = (W - 2 * LE - sum(i.width * t * k + them for _, i, t in h)) / len(h)
-        x = LE + du / 2
+        x = LE + du * (len(h) if gom else 1) / 2
         for t_, i, t in h:
             st = i
             if vien:
@@ -77,8 +77,8 @@ def to(ten, hinh, cot, nen=None, vien=True):
                 cv2.drawContours(v, c, -1, 255, 2, cv2.LINE_AA)
                 trang.paste((150, 150, 150), goc, Image.fromarray(v))
             print(f"{ten} {t_}: {w_:.0f} x {h_:.0f} mm, {25.4 / (k * t):.0f} dpi")
-            x += i.width * t * k + them + du
-        y += cao + ho
+            x += i.width * t * k + them + du * (not gom)
+        y += cao + ho * (not gom)
     return trang
 
 
