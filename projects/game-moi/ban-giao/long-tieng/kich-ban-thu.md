@@ -1,6 +1,6 @@
 # Kịch bản thu giọng chương 1 (GD-128)
 
-gd-story soạn. Dùng được cho người thu và cho công cụ giọng AI (lấy mục 1 và cột Cảm xúc làm chỉ dẫn). Nguồn giọng chờ Lead quyết.
+gd-story soạn. Dùng được cho người thu và cho công cụ giọng AI (lấy mục 1 và cột Cảm xúc làm chỉ dẫn). Nguồn giọng: AI ElevenLabs (Lead chốt 2026-12-25).
 
 Chuyện trong một đoạn: tàu di cư vỡ giữa không gian. Trạm con Ember còn sống, trôi giữa bãi vỡ. Vài người tỉnh dậy, sửa trạm, gọi khách tới buôn bán và tìm người còn sống khác.
 
@@ -72,9 +72,6 @@ Mỗi câu dưới 2,5 giây. Câu trong cùng tình huống được phát ng�
 | VO_EMB_05 | Trạm Ember | Kiểm tra bình Oxy. | Oxy xuống thấp | Phẳng | Có |
 | VO_EMB_06 | Trạm Ember | Oxy nguy cấp. Về ngay. | Oxy sắp cạn | Gấp hơn, không hốt hoảng | Có |
 | VO_EMB_07 | Trạm Ember | Sắp hết Oxy. | Oxy sắp cạn | Gấp hơn | Có |
-| VO_EMB_08 | Trạm Ember | Có Driftlife ở gần. | Quái tới gần | Phẳng | Có |
-| VO_EMB_09 | Trạm Ember | Phát hiện chuyển động. | Quái tới gần | Phẳng | Có |
-| VO_EMB_10 | Trạm Ember | Chú ý xung quanh. | Quái tới gần | Phẳng | Có |
 | VO_ING_08 | Ingrid | Xong rồi đấy. Lấy đi. | Giao thương, món làm xong | Gọn | Không |
 | VO_ING_09 | Ingrid | Hàng ra lò. Nhanh tay. | Giao thương, món làm xong | Giục | Không |
 | VO_ING_10 | Ingrid | Máy nóng quá rồi. | Giao thương, máy quá nóng | Bực | Không |
