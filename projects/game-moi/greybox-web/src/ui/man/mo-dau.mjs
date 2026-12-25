@@ -46,8 +46,8 @@ export const nutGoc = (lop, con, khoa, lam) => {
 
 // Trình duyệt vẽ bằng CPU (GD-129).
 function baoCham() {
-  const e = el('div', 'ui-panel bao-cham', [el('b', null, 'Trình duyệt đang tắt tăng tốc phần cứng nên game chạy chậm'),
-    el('span', null, 'Mở Cài đặt của trình duyệt, vào mục Hệ thống, bật Tăng tốc phần cứng rồi mở lại trình duyệt.')]);
+  const e = el('div', 'bao-cham', [el('b', null, 'Trình duyệt đang tắt tăng tốc phần cứng nên game chạy chậm'),
+    el('span', null, 'Mở bằng Edge hay Chrome, hoặc bật Tăng tốc phần cứng trong Cài đặt trình duyệt')]);
   e.setAttribute('role', 'status');
   return e;
 }
