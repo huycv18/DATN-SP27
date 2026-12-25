@@ -67,7 +67,7 @@
   "src/player/movement.mjs": "c3b3a053cfb38959",
   "src/player/params.mjs": "6e09d5c84d90d100",
   "src/player/tow.mjs": "aa471e47cb03a146",
-  "src/render/anh-sang.mjs": "715a8d424218b1d2",
+  "src/render/anh-sang.mjs": "0246387a72f52cdd",
   "src/render/anh.mjs": "fdb84521275a0920",
   "src/render/bang.mjs": "d0d91b4e2c929a38",
   "src/render/bat.mjs": "efa8bef998fd2a0e",
@@ -96,7 +96,7 @@
   "src/render/nhac.mjs": "3578f8be9f43e255",
   "src/render/nhan.mjs": "96a1df2f37d05c37",
   "src/render/phong.mjs": "a89ff9c3e6495619",
-  "src/render/render.mjs": "7ca14af99c795f1e",
+  "src/render/render.mjs": "fec3ca3c45a05873",
   "src/render/song.mjs": "46057becf0261feb",
   "src/render/than.mjs": "821d1818b8977176",
   "src/render/troi.mjs": "f2317889d90635b8",
@@ -183,7 +183,7 @@
   "du-lieu/chuong-1/SpaceMood.csv": "c1ffa9612eada179",
   "du-lieu/chuong-1/SpaceZoneTint.csv": "491a72587fab9aef",
   "du-lieu/chuong-1/SceneLight.csv": "1b8cd701b06fff08",
-  "du-lieu/chuong-1/LightSource.csv": "eae41b6d94105452",
+  "du-lieu/chuong-1/LightSource.csv": "4b8f36fb02290c46",
   "du-lieu/chuong-1/LightFlicker.csv": "0f7462df3ba7547d",
   "du-lieu/chuong-1/VfxProfile.csv": "80aac457f8a736a4",
   "du-lieu/map-dang-a-ten.json": "e19b5912fac4de91",
@@ -448,7 +448,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "4211bde46525a9f3",
-  "vo/ban-tin.json": "44883c00513dc71f",
+  "vo/ban-tin.json": "1f5dc7f2e7533a7c",
   "index.html": "3bb032a884eaed6d"
  }
 }
