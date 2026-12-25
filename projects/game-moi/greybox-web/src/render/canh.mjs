@@ -44,6 +44,13 @@ export function chiaLop(ds) {
 /** Đoạn trôi của một lớp so với mặt chơi (px màn cơ sở): cảnh đúng chỗ khi camera ở tâm cảnh. */
 export const doanTroi = (f, tam, cam, P) => [(1 - f) * P.X(cam.x - tam[0], cam.z - tam[1]), (1 - f) * P.Y(cam.x - tam[0], cam.z - tam[1])];
 
+/** Màn hình cũ xé ngang trong 0,2 giây đầu mỗi lần sáng lên (GD-126): dải thứ i lệch bao nhiêu phần bề ngang, null là không xé. */
+export function lechXe(chop, time, i) {
+  if (!chop || time % chop >= 0.2) return null;
+  const v = Math.sin((Math.floor(time * 15) + 1) * 12.9898 + i * 78.233) * 43758.5453;
+  return (v - Math.floor(v) - 0.5) * 0.24;
+}
+
 /** Trạng thái chuyển động của một hình lúc time: { hien, goc }. dong: món này có được động không (giới hạn mỗi khung, giảm chuyển động). */
 export function dangLuc({ chop, nhip, quay }, time, dong) {
   const hien = nhip ? nhip[0] === (dong ? Math.floor(((time % nhip[2]) / nhip[2]) * nhip[1]) : 0) : true;

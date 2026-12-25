@@ -3,7 +3,7 @@ import { test, assert } from './khung.mjs';
 import { chanTuKhung, chanDaDoi, chanCheo } from '../../tools/canh/xuat.mjs';
 import { veSan } from '../../tools/canh/sinh.mjs';
 import { basePoint, readImage } from '../src/render/anh.mjs';
-import { chiaLop, doanTroi, theoVung } from '../src/render/canh.mjs';
+import { chiaLop, doanTroi, lechXe, theoVung } from '../src/render/canh.mjs';
 import { DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
 
 const gan = (a, b, lech = 0.02) => assert.ok(Math.abs(a - b) <= lech, `${a} khác ${b}`);
@@ -173,4 +173,11 @@ test('hình chạm mép khổ giấy: đúng cạnh bị cắt, hình nằm tron
   assert.deepEqual(canhCat([0, 40, 100, 160], 400, 200), [true, false, false, true]);
   assert.deepEqual(canhCat([10, 0, 390, 50], 400, 200), [false, true, true, false]);
   assert.deepEqual(canhCat([5, 5, 100, 100], 400, 200), [false, false, false, false]);
+});
+
+test('màn hình cũ xé ngang 0,2 giây đầu mỗi lần sáng, mỗi dải lệch một kiểu, đèn đứng yên thì không (GD-126)', () => {
+  const o = [0, 1, 2, 3].map((i) => lechXe(5, 10.05, i));
+  assert.ok(o.every((v) => Math.abs(v) <= 0.12) && new Set(o).size === 4);
+  assert.equal(lechXe(5, 10.21, 0), null);
+  assert.equal(lechXe(null, 10.05, 0), null);
 });

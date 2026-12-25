@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
-import { chonDong, dangLuc, khungHinh } from '../render/canh.mjs';
+import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
@@ -15,6 +15,7 @@ import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNgu
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
 const HUD = { duoiNut: 108, theX: 1330, duoiThe: 404 };
+const XE = 9; // số dải khi màn hình cũ xé ngang
 const MUI = 64; // chỗ cho mũi tên mục tiêu ở trên bảng tên
 
 // y của đường chân tại x, ngoài hai đầu thì lấy đầu gần hơn.
@@ -168,7 +169,11 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
       const r = giamNhapNhay() ? { ...entry.room, chop: null } : entry.room;
       if (!dangLuc(r, time, duoc.has(`${r.id}|${r.mon}`)).hien) continue;
       const [x, y, w, h] = [(box.x0 - ox0) * kz + SCREEN_W / 2, (box.y0 - oy0) * kz + SCREEN_H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
-      if (x < SCREEN_W && y < SCREEN_H && x + w > 0 && y + h > 0) g.drawImage(entry.img, x, y, w, h);
+      if (x >= SCREEN_W || y >= SCREEN_H || x + w <= 0 || y + h <= 0) continue;
+      if (/^Màn .*nhiễu/.test(entry.name.split('|').pop()) && duoc.has(`${r.id}|${r.mon}`) && lechXe(r.chop, time, 0) !== null) {
+        const [rong, cao] = [entry.img.width, entry.img.height / XE];
+        for (let i = 0; i < XE; i++) g.drawImage(entry.img, 0, i * cao, rong, cao, x + lechXe(r.chop, time, i) * w, y + (i * h) / XE, w, h / XE);
+      } else g.drawImage(entry.img, x, y, w, h);
     }
   };
   const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));

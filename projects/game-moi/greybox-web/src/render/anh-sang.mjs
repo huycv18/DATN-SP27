@@ -463,9 +463,10 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         const o = !den.id.endsWith('-loi-ra') && khuon.get(den.noi); // đèn lối ra nằm ở cửa, ngoài lòng phòng nên không cắt
         const [san, tren] = [diem(cam, den.x, den.z), diem(cam, den.x, den.z, den.h)];
         for (const e of [c, d]) { e.save(); if (o) { ve(e, o.bao); e.clip(); } } // đèn trong phòng không lọt qua vách
-        vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));
-        vung(c, tren, den.tam * k * 0.55, 1, den.mau, Math.min(1, m * 0.7)); // hắt lên vách và đồ quanh đèn
-        if (m > 1) { vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); }
+        const treo = den.kieu === 'Flash' && !(den.bong > 0); // chớp ở lớp sâu, dưới nó không có sàn: chỉ lóe quanh chỗ đứt, không vẽ vệt trên mặt sàn
+        if (!treo) vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));
+        vung(c, tren, den.tam * k * (treo ? 0.8 : 0.55), 1, den.mau, Math.min(1, m * (treo ? 1 : 0.7))); // hắt lên vách và đồ quanh đèn
+        if (m > 1) { if (!treo) vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); }
         for (const e of [c, d]) e.restore();
       }
       const ben = bien && n.ds.find((s) => s.id === bien.id);
