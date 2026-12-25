@@ -897,6 +897,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return out;
   }
 
+  // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
+  const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
+  let nenLo = null;
   function drawScene(order, hidden, cam, pl, dt, noiSang, time) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const k = cam.scale();
@@ -907,22 +910,28 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
       }
       if (!fade || !center) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null, time); else it.draw(); continue; }
-      // Khoét lỗ ellipse quanh người: ngoài lỗ vẽ đủ, trong lỗ còn 35% (hay it.mo).
-      const hole = () => g.ellipse(center.x, center.y, 270 * k, 189 * k, 0, 0, Math.PI * 2);
-      g.save();
-      g.beginPath();
-      g.rect(0, 0, SCREEN_W, SCREEN_H);
-      hole();
-      g.clip('evenodd');
+      // Khoét quanh người: chép nền trước khi vẽ vật che, vẽ vật đủ, rồi đắp nền lại qua một mặt nạ tan dần ở mép.
+      const [rx, ry] = [LO.rx * k, LO.ry * k];
+      const [x0, y0, w, h] = [center.x - rx, center.y - ry, rx * 2, ry * 2];
+      const tl = canvas.width / SCREEN_W;
+      nenLo ??= makeCanvas(2, 2);
+      const [W, H] = [Math.ceil(w * tl), Math.ceil(h * tl)];
+      if (nenLo.width < W || nenLo.height < H) { nenLo.width = Math.max(W, nenLo.width); nenLo.height = Math.max(H, nenLo.height); }
+      const n = nenLo.getContext('2d');
+      n.globalCompositeOperation = 'source-over';
+      n.clearRect(0, 0, nenLo.width, nenLo.height);
+      n.drawImage(canvas, x0 * tl, y0 * tl, W, H, 0, 0, W, H);
+      n.globalCompositeOperation = 'destination-in';
+      n.save();
+      n.scale(W / 2, H / 2);
+      const mat = n.createRadialGradient(1, 1, 0, 1, 1, 1);
+      const ro = (1 - LO.con) * fade;
+      for (const [cho, muc] of [[0, 1], [1 - LO.tan / LO.rx, 1], [1 - LO.tan / LO.rx / 2, 0.5], [1, 0]]) mat.addColorStop(cho, `rgba(0,0,0,${(ro * muc).toFixed(3)})`); // vật cảnh
+      n.fillStyle = mat;
+      n.fillRect(0, 0, 2, 2);
+      n.restore();
       it.draw();
-      g.restore();
-      g.save();
-      g.beginPath();
-      hole();
-      g.clip();
-      g.globalAlpha = 1 - (1 - (it.mo ?? 0.35)) * fade;
-      it.draw();
-      g.restore();
+      g.drawImage(nenLo, 0, 0, W, H, x0, y0, w, h);
     }
   }
 
