@@ -6,7 +6,19 @@ from PIL import Image
 O = Path(__file__).parent
 C = O.parent / "C/16-concept-art-v2"
 N, G, D, U = "nhan-vat/chinh/", "nguoi/chinh/", "driftlife/chinh/", "../08-ui-art/"
+P, R, M = "../12-nhan-dien/poster/dien-anh/", "boi-canh-roi/", "boi-canh-moi/"
 NHOM = [
+    ("poster", "Poster", [("cao", "Poster chính", "Bãi xác tàu, tông xanh tím, brush phấn. Khẩu hiệu: Nhặt từng mảnh, dựng lại đường về.", P + "14b-bai-xac-tau-brush-phan.png")]),
+    ("logo", "Logo", [("rong", "Logo The Novent", "Bản gốc của Huy, vàng cam, không đổi màu, không bẻ, không tách.", U + "logo/lead/the-novent-logo.png")]),
+    ("tieu-canh", "Nhân vật có tiểu cảnh", [
+        ("", "Niamh", "Cổng vòm đá, cây hồng.", R + "1-cong-vom-hanh-tinh-theo-keo-v2.png"),
+        ("", "Việt", "Kho thùng hàng.", R + "4-kho-can-cau-theo-keo-v2.png"),
+        ("", "Linh", "Đài điều khiển, màn hình xanh.", R + "2-dai-dieu-khien-theo-keo.png"),
+        ("", "Ingrid", "Xưởng, cánh tay máy.", R + "3-xuong-canh-tay-may-theo-keo.png"),
+        ("", "Daskel", "Bệ đá phát sáng.", R + "5-be-da-phat-sang-theo-keo.png"),
+        ("", "Maro lộ mặt", "Thác nước, bậc thềm.", R + "6-thac-bac-them-theo-keo.png"),
+        ("rong", "Sáu nhân vật cùng một thước", "", R + "sau-canh-ti-le-v2.png"),
+    ]),
     ("giao-dien", "Giao diện", [
         ("rong", "Chốt 01: Màn Cài đặt", "Khung nét phấn, nền Khoang liên lạc phóng to và làm tối.", U + "cai-dat/cai-dat-v5.png"),
         ("rong", "Chốt 02: Khung trò chuyện, Ingrid ở Xưởng", "Nền tối đi khi đang nói. Viền và vệt phấn trên người, mặt giữ sạch.", U + "hop-thoai/thoai-v4.png"),
@@ -21,6 +33,10 @@ NHOM = [
         ("rong", "Bãi xác tàu (tạm lấy)", "Đồ đạc vỡ, lối bay ở giữa để trống.", "boi-canh-moi/n1-bai-xe-v7.png"),
         ("", "Cảng", "Phủ kín màn.", "boi-canh-moi/t3-cang-v4.png"),
         ("", "Xưởng", "Bản phủ kín màn của nền Xưởng đã ok.", "boi-canh-moi/t2-xuong-v4.png"),
+        ("", "Khoang máy Cinder, có Scrapmaw", "Cùng độ chi tiết với ba map dưới, sáng giữa tối rìa.", M + "sang/khoang-may-scrapmaw.png"),
+        ("", "Kho lạnh", "Sáng giữa tối rìa.", M + "sang/kho-lanh.png"),
+        ("", "Buồng ngủ đông", "Sáng giữa tối rìa.", M + "sang/ngu-dong.png"),
+        ("", "Khoang neo", "Sáng giữa tối rìa.", M + "sang/khoang-neo.png"),
     ]),
     ("ca-dan", "Cả dàn", [("rong", "So cỡ chung", "Người và quái cùng một tỉ lệ.", "so-co-chung.png")]),
     ("nhan-vat-chinh", "Nhân vật chính", [
@@ -73,7 +89,14 @@ CHUA = [
 
 
 def anh(f):
-    im = Image.open(C / f).convert("RGB")
+    im = Image.open(C / f)
+    if im.mode == "RGBA":  # hình nền trong: logo lót tối, còn lại lót trắng của tờ tiểu cảnh
+        le = 60
+        im = im.crop(im.getbbox())
+        nen = Image.new("RGB", (im.width + 2 * le, im.height + 2 * le), (20, 12, 50) if "logo" in f else (249, 247, 252))
+        nen.paste(im, (le, le), im)
+        im = nen
+    im = im.convert("RGB")
     im.thumbnail((1600, 1400), 3)
     b = io.BytesIO()
     im.save(b, "WEBP", quality=84)
@@ -82,18 +105,29 @@ def anh(f):
 
 css = re.search(r"<style>.*?</style>", (O / "tong-hop.html").read_text(encoding="utf-8"), re.S)[0]
 css = css.replace("</style>", ".grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.rong{grid-column:1/-1}h2{scroll-margin-top:48px}</style>")
-than = "".join(
-    f'<h2 id="{i}">{t}</h2><div class="grid">' + "".join(
-        f'<figure class="{k}"><img alt="{ten}" loading="lazy" {anh(f)}><figcaption><h3>{ten}</h3>{f"<p>{mo}</p>" if mo else ""}</figcaption></figure>'
-        for k, ten, mo, f in ds) + "</div>" for i, t, ds in NHOM)
-nav = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in NHOM) + '<a href="#con-lai">Chờ Huy duyệt</a>'
 bang = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CHUA)
-(O / "da-chot.html").write_text(f'''<!DOCTYPE html>
+
+
+def trang(ra, tieu_de, nhom, cho=""):
+    than = "".join(
+        f'<h2 id="{i}">{t}</h2><div class="grid">' + "".join(
+            f'<figure class="{k}"><img alt="{ten}" loading="lazy" {anh(f)}><figcaption><h3>{ten}</h3>{f"<p>{mo}</p>" if mo else ""}</figcaption></figure>'
+            for k, ten, mo, f in ds) + "</div>" for i, t, ds in nhom)
+    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in nhom) + ('<a href="#con-lai">Chờ Huy duyệt</a>' if cho else "")
+    (O / ra).write_text(f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Novent - Hình đã chốt</title>{css}</head><body><main>
-<h1>The Novent - Hình đã chốt</h1>
+<title>{tieu_de}</title>{css}</head><body><main>
+<h1>{tieu_de}</h1>
 <p class="mute">Cập nhật 2026-12-25. Concept vẽ bằng AI, chưa phải hình cuối trong game.</p>
-<nav>{nav}</nav>{than}
-<h2 id="con-lai">Chờ Huy duyệt, vì khác GDD</h2><div class="scroll"><table><tr><th>Phần</th><th>Khác ở đâu</th></tr>{bang}</table></div>
+<nav>{nav}</nav>{than}{cho}
 </main></body></html>''', encoding="utf-8")
-print(round((O / "da-chot.html").stat().st_size / 1e6, 2), "MB")
+    print(ra, round((O / ra).stat().st_size / 1e6, 2), "MB")
+
+
+trang("da-chot.html", "The Novent - Hình đã chốt", NHOM,
+      f'<h2 id="con-lai">Chờ Huy duyệt, vì khác GDD</h2><div class="scroll"><table><tr><th>Phần</th><th>Khác ở đâu</th></tr>{bang}</table></div>')
+# bản xem nhanh, chỉ giữ trên máy vì poster có logo Funtap
+nhanh = [(i, t, [(k, ten, mo, f.replace("14b-bai-xac-tau-brush-phan", "14c-bai-xac-tau-funtap")) for k, ten, mo, f in ds])
+         for i, t, ds in NHOM if i in ("poster", "logo", "tieu-canh", "map", "giao-dien")]
+if (C / (P + "14c-bai-xac-tau-funtap.png")).exists():
+    trang("chot-dem-25-12.html", "The Novent - Chốt đêm 25/12", nhanh)
