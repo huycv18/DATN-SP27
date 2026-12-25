@@ -1,5 +1,6 @@
 // Cảng trên màn (Dev 5): cảnh, HUD, màn buổi tối, chuẩn bị bán, báo cáo. Mô hình đọc từ phiên thật, không dựng DOM.
 // Chữ tràn và đè nhau kiểm ở xem-ui.html, window.kiemUi().
+import { readFileSync } from 'node:fs';
 import { test, assert, busGia, cho as choPhep } from './khung.mjs';
 import * as thoai from '../src/data/thoai.mjs';
 import * as trade from '../src/trade/index.mjs';
@@ -8,7 +9,7 @@ import { SO_TAM } from '../src/trade/so-tam.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
-import { drawPort, shipSpot, promptSpot } from '../src/render/cang.mjs';
+import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
 import { moHinhVat, hangDoiMay, nac, HINH } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
@@ -55,6 +56,30 @@ function chuTrenCanh(ctx, the = []) {
   drawPort(g, createCamera(), ctx, 1);
   return ra;
 }
+
+test('cảnh cảng của Art: vẽ đủ tấm đúng thứ tự, thay hết khối cũ, đèn cửa neo chỉ sáng ở dock có tàu, món nằm đúng BO_CUC (GD-123)', () => {
+  const bang = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  const rec = Object.entries(bang.images ?? bang).filter(([ten]) => ten.startsWith(`${CANH_CANG}|`));
+  const canh = rec.map(([name, r]) => ({ name, img: { width: 100, height: 100, name }, pxPerU: r.pxPerU, room: { at: r.at, anchor: r.anchor, lop: r.lop, foot: r.foot, h: r.h } }));
+  assert.ok(canh.length >= 20, `thiếu tấm: ${canh.length}`);
+  const ctx = tao();
+  const t = mo(ctx, THUONG);
+  cho(ctx, () => t.docks.some((d) => d.ship));
+  const [ve, khoa] = [[], []];
+  const g = new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'drawImage' ? (anh) => { if (anh.name) ve.push(anh.name.split('|').slice(1)); } : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} })), set: (o, k, v) => { o[k] = v; return true; } });
+  drawPort(g, createCamera(), ctx, 1, { canh, dat: (c, ma) => { khoa.push(ma); return true; }, vach: () => assert.fail('vách cũ vẽ đè lên tranh') });
+  const ten = ve.map((v) => v.at(-1));
+  assert.deepEqual(khoa.filter((k) => !/^PORT-TA/.test(k)), [], 'còn khối cũ');
+  assert.deepEqual(ve.slice(0, 2).map((v) => v[0]), ['ngoai', 'san']);
+  for (const d of canh.filter((v) => v.room.lop !== 'sang')) assert.equal(ten.filter((v) => v === d.name.split('|').pop()).length, 1, d.name);
+  for (const i of [0, 1, 2]) assert.equal(ten.includes(`Đèn cửa neo ${i + 1}`), !!t.docks[i].ship, `đèn neo ${i + 1}`);
+  // Đổi BO_CUC mà chưa vẽ lại tranh thì người đứng lệch món.
+  for (const [dau, p] of [['Máy chế', t.layout.fab], ['Kệ cất', t.layout.stash], ['Bình làm mát', t.layout.cooling], ['Khay chất thải', t.layout.waste]]) {
+    const foot = canh.find((v) => v.name.split('|').pop().startsWith(dau)).room.foot;
+    const giua = [0, 1].map((k) => foot.reduce((s, q) => s + q[k], 0) / foot.length);
+    assert.ok(Math.hypot(giua[0] - p.x, giua[1] - p.z) < 0.01, `${dau}: tranh ${giua}, luật ${p.x}, ${p.z}`);
+  }
+});
 
 test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên món, số giây, không lộ mã, chữ nằm trong màn', () => {
   const ctx = tao();

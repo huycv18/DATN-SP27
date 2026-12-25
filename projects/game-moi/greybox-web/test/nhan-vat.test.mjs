@@ -292,6 +292,9 @@ function diThu(id, van, giay, them = {}) {
     for (const ten of ['P', 'T']) o[`tay${ten}`] = [m.khop[`khuyu${ten}`].localToWorld(new T.Vector3(0, -0.17, 0)).y, m.khop[`vai${ten}`].getWorldPosition(new T.Vector3()).y];
     for (const ten of ['P', 'T']) { const w = m.khop[`goi${ten}`].localToWorld(new T.Vector3(0, 0.02 - m.chan.goi[1], 0)); o[ten] = [pl.x + w.x, pl.z - w.z, w.y]; }
     { const h = m.khop.hongP.getWorldPosition(new T.Vector3()).add(m.khop.hongT.getWorldPosition(new T.Vector3())).multiplyScalar(0.5); o.hong = pl.z - h.z; }
+    // Chỗ nhô ra sau nhất của hông và mông, của lưng trên, tính theo hướng đi so với người.
+    const sau = (ten, loc) => { let x = Infinity; for (const c of m.khop[ten].children) if (c.isMesh) { const p = c.geometry.attributes.position; for (let j = 0; j < p.count; j += 7) { const w = c.localToWorld(new T.Vector3().fromBufferAttribute(p, j)); if (loc(w.y / m.cao)) x = Math.min(x, w.x); } } return x; };
+    if (them.doLung && i % 5 === 0) Object.assign(o, { lungTren: sau('than', (y) => y > 0.7 && y < 0.8), mong: sau('than', (y) => y > 0.4 && y < 0.5) });
     ra.push(o);
   }
   return ra;
@@ -326,13 +329,19 @@ test('dáng Việt (GD-124): hông không lắc quá 0,01 u, hai vệt chân cá
     const vai = Math.max(...ra.map((o) => Math.abs(o.dang.van + o.dang.vaiXoay))) * (180 / Math.PI);
     assert.ok(vai >= 7.5 && vai <= 10.5, `${v}: vai xoay ${vai.toFixed(1)} độ`);
   }
+  // Lead: đi vẫn cong lưng. Mông không được nhô ra sau quá lưng trên 0,05 u, lúc đi, chạy, đứng và bưng thùng.
+  for (const [v, tay] of [[0, 0], [1.4, 0], [2.3, 0], [1.4, 1]]) {
+    const do1 = diThu('viet', () => [v, 0], 2, { tay, doLung: true }).filter((o) => o.mong !== undefined).slice(8);
+    const nho = Math.max(...do1.map((o) => o.lungTren - o.mong));
+    assert.ok(do1.length > 5 && nho <= 0.05, `${v} u/s, tay ${tay}: mông nhô ${nho.toFixed(3)} u`);
+  }
   const yen = diThu('viet', () => [0, 0], 12).at(-1);
   assert.ok(yen.dang.doiX === 0 && yen.dang.run === 0, 'không dồn một chân');
 });
 
 test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng khoảng GDM chốt, tay không quá vai', () => {
   const do_ = (r) => (r * 180) / Math.PI;
-  for (const id of ['viet', 'niamh']) for (const [v, khuyu, chui] of [[1.4, [12, 28], 4], [2.3, [76, 97], id === 'viet' ? 7 : 10]]) {
+  for (const id of ['viet', 'niamh']) for (const [v, khuyu, chui] of [[1.4, [12, 28], id === 'viet' ? 2 : 4], [2.3, [76, 97], id === 'viet' ? 5 : 10]]) {
     const ra = diThu(id, () => [v, 0], 3).slice(60);
     const ten = `${id} ${v} u/s`;
     for (const o of ra) {
@@ -346,7 +355,7 @@ test('dáng đi và chạy: khuỷu, vai, gối chân trụ, độ chúi đúng 
     }
     // Chân trụ ở ngay dưới người thì gối gần thẳng.
     const giua = ra.flatMap((o) => ['P', 'T'].filter((t) => o.tru[t] && Math.abs(o[t][0] - o.x) < 0.04).map((t) => do_(o.dang[`goi${t}`])));
-    assert.ok(giua.length > 5 && Math.max(...giua) <= 20, `${ten} gối ${Math.max(...giua).toFixed(0)}`);
+    assert.ok(giua.length > 5 && Math.max(...giua) <= (id === 'viet' ? 8 : 20), `${ten} gối ${Math.max(...giua).toFixed(0)}`);
   }
 });
 

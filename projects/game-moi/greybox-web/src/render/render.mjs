@@ -37,7 +37,7 @@ import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
-import { drawPort, portCamera } from './cang.mjs';
+import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
@@ -947,6 +947,21 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return { 'BEN-EMBER': gan ? ben : 1, ...(gan && { [gan[0]]: 1 - ben }) };
   }
 
+  // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
+  const doi = { noi: null, luc: -9 };
+  function chePhim(time) {
+    const noi = ctx.game.where;
+    if (doi.noi && noi !== doi.noi && [noi, doi.noi].includes('port')) doi.luc = time;
+    doi.noi = noi;
+    const u = (time - doi.luc) / 0.4;
+    if (u < 0 || u >= 1) return;
+    g.save();
+    g.globalAlpha = 1 - u;
+    g.fillStyle = '#05060F'; // vật cảnh
+    g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    g.restore();
+  }
+
   function drawScene(order, hidden, cam, pl, dt, noiSang) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const k = cam.scale();
@@ -1083,6 +1098,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
+        chePhim(time);
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
@@ -1093,12 +1109,16 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.formula = null;
         const san = findImage(['PORT-FLOOR', 'keel:floor'], { types: ['floor'] });
         const vach = findImage(['PORT-WALL'], { box: true, types: ['block'] });
+        P = portCamera(cam).proj();
         drawPort(g, cam, ctx, time, {
+          canh: images && imageMode() !== 'khoi' && P.yawDeg === 45 && P.pitchDeg === 45 ? images.all(`tram:${CANH_CANG}`) : [],
+          anhSang, // tranh vẽ ở góc 45, người chơi xoay góc nhìn thì về khối
           lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
           dat,
           sauCanh: () => { dungCu.veCanh(g, portCamera(cam), time); nhanSang(); },
         });
+        chePhim(time);
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;

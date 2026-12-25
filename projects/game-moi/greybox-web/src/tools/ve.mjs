@@ -253,6 +253,7 @@ function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
     g.save();
     g.transform(ex.x / doPhanGiai, ex.y / doPhanGiai, ez.x / doPhanGiai, ez.y / doPhanGiai, goc.x, goc.y);
     if (nen) g.globalAlpha = 0.45; // trên tranh thì vật cản đã thấy chỉ phủ nhạt
+    if (nen && id === 'world_map' && anh === trang.anh) g.imageSmoothingEnabled = true; // mép chỗ đã mở mềm khi phóng to
     g.drawImage(anh, 0, 0);
     g.restore();
   }

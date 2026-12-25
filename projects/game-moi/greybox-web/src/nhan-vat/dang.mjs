@@ -47,11 +47,11 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
   const nhip = yen ? 0 : Math.sin(time * 1.9);
   const nhip2 = yen ? 0 : Math.sin(time * 1.3 + 1);
   if (dung) {
-    // Đi thì chúi 4 độ, chạy thì 10 độ, không bao giờ ngả sau. Bưng thùng thì hai tay ôm sát bụng. Đứng thì vai và đầu nhấp nhô theo nhịp thở. Chân, hông và tay vung do buoc.mjs đặt.
+    // Đi thì chúi 4 độ, chạy thì 10 độ (Việt 2 và 5, buoc.mjs đưa hông lên để cả người nghiêng từ cổ chân), không bao giờ ngả sau. Bưng thùng thì hai tay ôm sát bụng. Đứng thì vai và đầu nhấp nhô theo nhịp thở. Chân, hông và tay vung do buoc.mjs đặt.
     const tho = v < 0.2 ? nhip * 0.05 : 0;
     const d = { goc, nga: 0, huongNga: 0, nang: 0, vaiP: -tay * 0.12 + tho, vaiT: -tay * 0.12 + tho, khuyuP: -0.15 - tay * 1.42, khuyuT: -0.15 - tay * 1.42, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0, toc: gioi((v - 0.8) / 4, 0, 1) * 0.24 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
     const da = ((viec.gia?.x ?? 0) * (pl.faceX ?? 1) + (viec.gia?.z ?? 0) * (pl.faceZ ?? 0)) / 16; // lấy đà thì chúi thêm, hãm thì thẳng người lại
-    ngaThem(d, 0, Math.max(0, gioi(v / 1.4, 0, 1) * 0.07 + gioi((v - 1.4) / 0.9, 0, 1) * (id === 'viet' ? 0.052 : 0.105) + 0.08 * gioi(da, -1, 1)));
+    ngaThem(d, 0, Math.max(0, gioi(v / 1.4, 0, 1) * (id === 'viet' ? 0.035 : 0.07) + gioi((v - 1.4) / 0.9, 0, 1) * (id === 'viet' ? 0.052 : 0.105) + 0.08 * gioi(da, -1, 1)));
     // Đầu quay tới hướng muốn đi trước, thân theo sau.
     const lech = pl.nhinX === undefined ? 0 : gocMat(pl.nhinX, pl.nhinZ) - goc;
     d.dauY = gioi(Math.atan2(Math.sin(lech), Math.cos(lech)), -0.8, 0.8);

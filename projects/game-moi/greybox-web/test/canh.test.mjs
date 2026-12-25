@@ -39,6 +39,9 @@ test('vách nam Trung tâm nằm ngang màn: người đứng phía sau thì b�
     assert.ok(cheNguoi(vach.foot, chieu, chieu(-5.86, -3.27 + 1.5)), 'đứng trong phòng, sau vách');
     assert.ok(!cheNguoi(vach.foot, chieu, chieu(-8.5, -2)), 'đứng ngoài, trước vách');
   }
+  const cang = Object.entries(JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8')).images).filter(([ten]) => ten.startsWith('KH07-giao-thuong|L1|'));
+  assert.equal(cang.length, 15);
+  for (const [ten, e] of cang) assert.deepEqual(e.foot, chanCheo('KH07-giao-thuong', ten.split('|').pop()), ten);
   assert.equal(chanCheo('KH04-hong', 'Vách nam [0,4x0,4 cao 0,6]'), null);
 });
 

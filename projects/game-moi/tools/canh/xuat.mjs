@@ -25,8 +25,26 @@ const CHAN_CHEO = {
   'Vách nam': [[-9.27, 0.18], [-5.75, -3.35], [-5.56, -3.16], [-9.09, 0.37]],
   'Vách nam lối sang Cảng': [[-0.41, -2.31], [2.19, -4.91], [2.37, -4.72], [-0.23, -2.12]],
 };
-/** Chân đế đã đo sẵn của vách chéo ở Trung tâm, null là không có. */
-export const chanCheo = (ma, ten) => (ma.startsWith('HUB-') ? CHAN_CHEO[ten.split(' [')[0]] ?? null : null);
+// Cảng giờ giao thương: hình có ống và đế chìa ra nên đoán lệch tới 0,6 u. Số của Art, tính từ BO_CUC (ART-76).
+const CHAN_CANG = {
+  'Máy chế': [[-5.2, -0.6], [-4.0, -0.6], [-4.0, 0.6], [-5.2, 0.6]],
+  'Quầy ba ô': [[-3.5, -1.5], [-2.7, -1.5], [-2.7, 1.5], [-3.5, 1.5]],
+  'Kệ cất': [[-3.6, -2.8], [-2.6, -2.8], [-2.6, -2.0], [-3.6, -2.0]],
+  'Bình làm mát': [[-5.62, 2.68], [-4.78, 2.68], [-4.78, 3.52], [-5.62, 3.52]],
+  'Khay chất thải': [[-5.75, -2.15], [-4.85, -2.15], [-4.85, -1.25], [-5.75, -1.25]],
+  'Trụ neo 1 trái': [[0.63, 3.87], [1.07, 3.87], [1.07, 4.43], [0.63, 4.43]],
+  'Trụ neo 1 phải': [[4.13, 3.87], [4.57, 3.87], [4.57, 4.43], [4.13, 4.43]],
+  'Trụ neo 2 trái': [[6.37, 1.53], [6.93, 1.53], [6.93, 1.97], [6.37, 1.97]],
+  'Trụ neo 2 phải': [[6.37, -1.97], [6.93, -1.97], [6.93, -1.53], [6.37, -1.53]],
+  'Trụ neo 3 trái': [[0.63, -4.43], [1.07, -4.43], [1.07, -3.87], [0.63, -3.87]],
+  'Trụ neo 3 phải': [[4.13, -4.43], [4.57, -4.43], [4.57, -3.87], [4.13, -3.87]],
+  'Vách gần tây': [[-6.8, -4], [-6.5, -4], [-6.5, 4], [-6.8, 4]],
+  'Vách gần nam trái': [[-6.8, -4.3], [0.85, -4.3], [0.85, -4], [-6.8, -4]],
+  'Vách gần nam phải': [[4.35, -4.3], [6.8, -4.3], [6.8, -4], [4.35, -4]],
+  'Trụ góc nam': [[-6.9, -4.4], [-6.3, -4.4], [-6.3, -3.8], [-6.9, -3.8]],
+};
+/** Chân đế đã đo sẵn: vách chéo ở Trung tâm, mọi món ở Cảng giờ giao thương. null là không có. */
+export const chanCheo = (ma, ten) => (ma.startsWith('HUB-') ? CHAN_CHEO : ma === 'KH07-giao-thuong' ? CHAN_CANG : {})[ten.split(' [')[0]] ?? null;
 
 /** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
 export function chanTuKhung(ten, [x, y, w, h]) {

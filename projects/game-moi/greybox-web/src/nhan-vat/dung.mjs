@@ -95,9 +95,24 @@ const namTay = (b) => {
   return { ...b, mu: 2.8, hang: b.hang.map(([y, x, rx, z, rz], i, ds) => { const day = Math.sin((Math.PI * (i + 1.5)) / (ds.length + 1.5)); return [co + (y - co) * 0.62, giua[1] + (x - giua[1]) * 0.5, Math.max(rx, giua[2]) * (0.95 + 0.3 * day), giua[3] + (z - giua[3]) * 0.4, Math.max(rz, giua[4]) * (0.95 + 0.45 * day)]; }) };
 };
 
+// Đường lưng của Việt nhìn ngang (GD-124): từ bả vai xuống hông đi thẳng, không võng ở eo, không phồng ở mông. [cao, z của lưng], giữ nguyên mặt trước.
+const LUNG = {
+  tram: [[0.72, -0.114], [0.57, -0.088], [0.46, -0.074], [0.38, -0.067], [0.27, -0.052]],
+  ngoai: [[0.73, -0.081], [0.57, -0.058], [0.45, -0.052], [0.4, -0.053]],
+};
+const lungThang = (b, moc) => ({ ...b, hang: b.hang.map((h) => {
+  const [y, x, rx, z, rz] = h;
+  const i = moc.findIndex(([cao], j) => j && y <= moc[j - 1][0] && y >= cao);
+  if (i < 0) return h;
+  const [[y0, z0], [y1, z1]] = [moc[i - 1], moc[i]];
+  const [sau, truoc] = [z0 + ((z1 - z0) * (y - y0)) / (y1 - y0), z + rz];
+  return [y, x, rx, (truoc + sau) / 2, (truoc - sau) / 2];
+}) });
+
 export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
   const goc = DO[HINH(id, bo)];
-  const so = id === 'viet' && bo === 'tram' ? { ...goc, boPhan: goc.boPhan.map((b) => (/^ban-tay/.test(b.ten) ? namTay(b) : b)) } : goc;
+  const nan = (b) => (bo === 'tram' && /^ban-tay/.test(b.ten) ? namTay(b) : /^(than|hong|dui-?[PT])$/.test(b.ten) ? lungThang(b, LUNG[bo]) : b);
+  const so = id === 'viet' ? { ...goc, boPhan: goc.boPhan.map(nan) } : goc;
   const r = RIENG[id];
   const { khop, cho } = khungKhop(k, so.khop);
   const theoKhop = {};

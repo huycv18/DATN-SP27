@@ -418,7 +418,7 @@ export function veChuCang(g, cam, ctx, tauO) {
 
   // Khu máy: quanh máy chỉ có thanh dọc, vòng tiến độ và dấu tam giác ở đúng chỗ phải tới. Chữ ở bảng máy.
   const fab = at(layout.fab);
-  if (m.nhiet) thanhDoc(g, fab.x - 0.6 * k - 40, fab.y - 84, 112, m.nhiet, 'doc-nhiet');
+  if (m.nhiet) thanhDoc(g, fab.x - 0.6 * k - 92, fab.y - 84, 112, m.nhiet, 'doc-nhiet');
   bangMay(g, m);
   if (m.may.dang) {
     const s = at(layout.fab, 1.2);
@@ -431,20 +431,27 @@ export function veChuCang(g, cam, ctx, tauO) {
   }
   if (m.may.xau) { const s = at(layout.fab, 1.2); tamGiac(g, s.x, s.y - 62, 56); }
   const cool = at(layout.cooling);
-  chu(g, 'Làm mát', cool.x, cool.y - 0.85 * k, { canh: 'center' });
-  if (m.nhiet?.chu) tamGiac(g, cool.x, cool.y - 0.85 * k - 34);
+  chu(g, 'Làm mát', cool.x, cool.y - 1.15 * k - 16, { canh: 'center' }); // trên quạt, không đè lên
+  if (m.nhiet?.chu) tamGiac(g, cool.x, cool.y - 1.15 * k - 54);
   const waste = at(layout.waste);
-  if (m.thai) thanhDoc(g, waste.x - 0.45 * k - 32, waste.y - 64, 84, m.thai, 'doc-chat-thai');
+  if (m.thai) thanhDoc(g, waste.x + 0.65 * k + 14, waste.y - 64, 84, m.thai, 'doc-chat-thai');
   if (m.thai?.chu) tamGiac(g, waste.x, waste.y - 0.5 * k);
   const stash = at(layout.stash);
   chu(g, `Ô cất: ${m.oCat}`, stash.x, stash.y + 0.28 * k + 18, { canh: 'center' });
 
   // Quầy: tên hàng bên phải ô, để ba ô không đè chữ nhau.
+  const nguoi = at(t.player, 0.5);
   m.quay.forEach((q, i) => {
     if (!q) return;
     const s = at(layout.counter[i], 0.65);
     veMon(g, s.x, s.y, 14, q.key);
-    chu(g, `${q.ten} ${chuSao(q)}`.trim(), s.x + 0.4 * k + 10, s.y + 4);
+    // Người đứng sau chữ thì chữ mờ đi, không che người (GDM 2026-12-25).
+    const [ten, x] = [`${q.ten} ${chuSao(q)}`.trim(), s.x + 0.4 * k + 10];
+    g.font = phongCanvas(20, 600);
+    const de = nguoi.x + 0.3 * k > x && nguoi.x - 0.3 * k < x + rongChu(g, ten, 20) && Math.abs(nguoi.y - s.y) < 0.5 * k;
+    g.globalAlpha = de ? 0.4 : 1;
+    chu(g, ten, x, s.y + 4);
+    g.globalAlpha = 1;
   });
   const giua = at(layout.counter[1]);
   const dauQuay = at(layout.counter[0], 0.5);
@@ -469,7 +476,7 @@ export function veChuCang(g, cam, ctx, tauO) {
 
   if (m.the) {
     const o = m.the.cho === 'dock' ? at(layout.docks[m.the.i]) : at(layout[m.the.cho]);
-    const x = m.the.cho === 'dock' ? o.x - k - 16 - THE_VIEC : m.the.cho === 'cooling' ? o.x - 0.6 * k - 16 - THE_VIEC : o.x + 0.9 * k;
+    const x = m.the.cho === 'dock' ? o.x - k - 16 - THE_VIEC : m.the.cho === 'cooling' ? o.x - 0.6 * k - 16 - THE_VIEC : o.x + (m.the.cho === 'waste' ? 1.4 : 0.9) * k;
     const y = m.the.cho === 'cooling' ? o.y - 78 : m.the.cho === 'waste' ? o.y : o.y - 60;
     theViec(g, trongMan(x, THE_VIEC), trongCao(y, 120), m.the);
   }

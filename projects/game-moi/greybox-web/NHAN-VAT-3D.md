@@ -113,3 +113,17 @@ Chỗ còn lệch so với hình: bốn ngón tay liền nhau (đồ ngoài có 
 Đồ trạm vẫn cắt từ tranh xoay cũ, chỉ bỏ túi đùi của Việt và đuôi ngựa của Niamh, vì thân và nét áo ở bản v2 gần như không đổi.
 
 Phải làm lại khi sang Unity: shader phủ ba góc, viền mực, và khớp (đang là nhóm lồng nhau, không có xương và skin). Hình phủ và số đo dùng lại được.
+
+## Khối hình Việt đã nắn khác bản vẽ (GD-124, 2026-12-25)
+
+Lead góp ý Việt đi bị cong lưng. Dựng model Unity thì theo số ở đây, không theo đường lưng trong tranh ba góc và `so-do.mjs`.
+
+| Phần | Đồ trạm | Đồ ngoài không gian |
+|---|---|---|
+| Đường lưng nhìn ngang, z theo chiều cao người (0 là trục thân, âm là ra sau) | cao 0,72: -0,114. cao 0,57 (eo): -0,088, trước là -0,059. cao 0,46 (mông): -0,074, trước là -0,100. cao 0,38: -0,067. cao 0,27: -0,052 | cao 0,73: -0,081. cao 0,57: -0,058. cao 0,45: -0,052. cao 0,40: -0,053 |
+| Mặt trước, ngực, vai, bề ngang | Giữ theo tranh | Giữ theo tranh |
+| Bàn tay | Nắm hờ, không xòe | Giữ theo tranh |
+
+- Bảng số nằm ở `LUNG` và `namTay` trong `src/nhan-vat/dung.mjs`.
+- Dáng: nghiêng cả người từ cổ chân, đi 2 độ, chạy 5 độ. Gối chân trụ lúc giữa bước dưới 8 độ. Số riêng từng người ở `KIEU` trong `src/nhan-vat/buoc.mjs`.
+- Model không có khớp cột sống.

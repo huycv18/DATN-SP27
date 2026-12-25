@@ -10,6 +10,11 @@ import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
+import { khungHinh } from './canh.mjs';
+import { vatCua, vatTron } from './anh-sang.mjs';
+import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
+
+export const CANH_CANG = 'KH07-giao-thuong'; // cảnh của Art (GD-123)
 
 const PORT_SIZE = 6.5; // cỡ khung cố định, không theo Camera.Size hay cỡ người chơi chỉnh: đủ ba tàu và thẻ đơn cạnh tàu
 const FLOOR = '#2A3454';
@@ -25,7 +30,7 @@ export function shipSpot(ctx, dockUv, i, ship) {
   let away = 0;
   if (ship.state === 'docking') away = ship.timer / so(ctx, 'Ship', 'DockingDuration');
   if (ship.state === 'undocking') away = 1 - ship.timer / so(ctx, 'Ship', 'UndockingDuration');
-  const d = 1.6 + FAR * Math.max(0, Math.min(1, away));
+  const d = 2.1 + FAR * Math.max(0, Math.min(1, away));
   return [dockUv[0] + OUT[i][0] * d, dockUv[1] + OUT[i][1] * d];
 }
 
@@ -78,21 +83,45 @@ function goods(g, cam, p, key, lift) {
   prism(g, cam, box(p.x, p.z, 0.4, 0.4), 0.3, parseKey(key).star === 0 ? shade(color, 0.45) : color, { y0: lift });
 }
 
+// Máy quá nhiệt trong cảnh của Art: quầng cam ở thân máy, vì chưa có hình riêng.
+function nong(g, cam, p, dam) {
+  const [q, r] = [cam.toScreen(p.x, p.z, 0.7), 1.1 * 108 * cam.scale()];
+  const nen = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, r);
+  nen.addColorStop(0, `rgba(255,138,60,${dam.toFixed(2)})`); // vật cảnh
+  nen.addColorStop(1, 'rgba(255,138,60,0)'); // vật cảnh
+  g.fillStyle = nen;
+  g.fillRect(q.x - r, q.y - r, r * 2, r * 2);
+}
+
 const wide = createCamera();
 export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
 // hinh: { lot(cam, poly) lát sàn, vach(cam, hộp) vẽ vách, dat(cam, khóa, chỗ, trạng thái) đặt hình }. Thiếu cái nào thì vẽ khối cái đó.
-export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false, sauCanh = null } = {}) {
+// canh: các tấm của cảnh CANH_CANG. Có thì thay sàn, vách, máy, quầy, kệ, khay và khung dock. Hàng, tàu, người giữ nguyên.
+export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false, sauCanh = null, canh = [], anhSang = null } = {}) {
   const t = ctx.trade;
   const { layout } = t;
   const cam = portCamera(baseCam);
   const P = cam.proj();
-  floor(g, cam, layout.half, lot);
+  const tam = canh.map((entry) => ({ entry, box: khungHinh(entry, P), ten: entry.name.split('|').pop() }));
+  const lop = (l) => tam.filter((d) => d.entry.room.lop === l);
+  const co = tam.length > 0;
+  const veTam = ({ entry, box: b }) => {
+    const k = cam.scale();
+    g.drawImage(entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
+  };
+  // Đèn cửa neo chỉ sáng khi dock đó có tàu.
+  const coTau = (ten) => { const m = /neo[- ](\d)$/.exec(ten); return !m || !!t.docks[m[1] - 1].ship; };
+  const noiSang = co ? anhSang?.chon(CANH_CANG, 'port', time, { cam }) : null;
+  if (noiSang) noiSang.den = noiSang.den.filter((d) => coTau(d.id));
+  const giuSang = (draw, nguoi = null) => { if (noiSang) anhSang.chep(cam, noiSang, draw, nguoi); else draw(); }; // người, tàu, hàng không bị tối theo phòng
+  if (co) [...lop('ngoai'), ...lop('san')].forEach(veTam);
+  else floor(g, cam, layout.half, lot);
   // Hai vách xa (+X, +Z) cao 1,4 u, hai vách gần 0,4 u cho dễ nhìn, chừa cửa ở ba dock. Vách gần vẽ sau cùng.
   const { u: U, v: V } = layout.half;
   const DAY = 0.3;
   const CUA = 1.75; // nửa bề rộng cửa dock
-  const tuong = (u0, v0, u1, v1, h) => { const p = toWorld((u0 + u1) / 2, (v0 + v1) / 2); vach?.(cam, { id: `cang:${u0}:${v0}`, x: p.x, z: p.z, w: u1 - u0, d: v1 - v0, rotDeg: 0, h }); };
+  const tuong = (u0, v0, u1, v1, h) => { if (co) return; const p = toWorld((u0 + u1) / 2, (v0 + v1) / 2); vach?.(cam, { id: `cang:${u0}:${v0}`, x: p.x, z: p.z, w: u1 - u0, d: v1 - v0, rotDeg: 0, h }); };
   const [[d1], [, d2], [d3]] = layout.docks.map(uvOf);
   for (const [a, b] of [[-U - DAY, d1 - CUA], [d1 + CUA, U + DAY]]) tuong(a, V, b, V + DAY, 1.4);
   for (const [a, b] of [[d2 + CUA, V], [-V, d2 - CUA]]) tuong(U, a, U + DAY, b, 1.4);
@@ -101,7 +130,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   // Ô đậu trên sàn trước mỗi tàu. Kẹt khóa neo thì gạch chéo đỏ.
   layout.docks.forEach((d, i) => {
     const stuck = t.docks[i].needsReset;
-    ring(g, cam, d.x, d.z, 0.8, { stroke: stuck ? BAD : GRID, width: stuck ? 5 : 3 });
+    if (!co || stuck) ring(g, cam, d.x, d.z, 0.8, { stroke: stuck ? BAD : GRID, width: stuck ? 5 : 3 });
     if (!stuck) return;
     const a = cam.toScreen(d.x - 0.5, d.z - 0.5, 0);
     const b = cam.toScreen(d.x + 0.5, d.z + 0.5, 0);
@@ -110,6 +139,11 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
   });
 
+  if (noiSang) {
+    const tau = layout.docks.flatMap((d, i) => { if (!t.docks[i].ship) return []; const p = toWorld(...shipSpot(ctx, uvOf(d), i, t.docks[i].ship)); return [vatTron(p.x, p.z, 0.8, 0.8)]; });
+    anhSang.bong(cam, noiSang, [...lop('L1').filter((d) => !/^(Vách|Trụ)/.test(d.ten)).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), ...tau, { ...vatTron(t.player.x, t.player.z, 0.2, 1), nguoi: true }], time);
+  }
+
   const spot = promptSpot(layout, t.prompt);
   if (spot) ring(g, cam, spot.x, spot.z, 0.75 + 0.05 * Math.sin(time * 8), { stroke: AMBER, width: 4 });
 
@@ -117,21 +151,31 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const add = (p, draw) => items.push({ depth: P.depth(p.x, p.z), draw });
 
   const { fab, stash, cooling: cool, waste } = layout;
-  add(fab, () => dat(cam, 'PORT-FAB', fab, t.overheated ? 'hot' : null) || prism(g, cam, box(fab.x, fab.z, 1.2, 1.2), 1.2, t.overheated ? '#B0524A' : '#5C6B9A'));
+  // Vách thấp và trụ góc phía gần camera vẽ sau cùng, như vachGan.
+  const gan = (d) => /^(Vách gần|Trụ góc)/.test(d.ten);
+  for (const d of lop('L1').filter((v) => !gan(v))) {
+    const v = vatCua(d.entry.room.foot);
+    add(v, () => {
+      veTam(d);
+      if (d.ten.startsWith('Khay') && t.waste > 0) prism(g, cam, box(waste.x, waste.z, 0.62, 0.62), (0.7 * t.waste) / 100, '#9A8F4A', { y0: 0.12 });
+      if (d.ten.startsWith('Máy chế') && t.overheated) giuSang(() => nong(g, cam, v, giamChuyenDong() || !mucDen() ? 0.5 : 0.45 + 0.2 * Math.sin(time * 5)));
+    });
+  }
+  if (!co) add(fab, () => dat(cam, 'PORT-FAB', fab, t.overheated ? 'hot' : null) || prism(g, cam, box(fab.x, fab.z, 1.2, 1.2), 1.2, t.overheated ? '#B0524A' : '#5C6B9A'));
   layout.counter.forEach((p, i) => add(p, () => {
-    if (!dat(cam, 'PORT-COUNTER', p)) prism(g, cam, box(p.x, p.z, 0.8, 0.8), 0.5, '#4B5680');
-    if (t.counter[i]) goods(g, cam, p, t.counter[i], 0.5);
+    if (!co && !dat(cam, 'PORT-COUNTER', p)) prism(g, cam, box(p.x, p.z, 0.8, 0.8), 0.5, '#4B5680');
+    if (t.counter[i]) giuSang(() => goods(g, cam, p, t.counter[i], 0.5));
   }));
-  add(stash, () => dat(cam, 'PORT-STASH', stash) || prism(g, cam, box(stash.x, stash.z, 1, 0.8), 0.5, '#6B5A40'));
-  add(cool, () => dat(cam, 'PORT-COOL', cool) || cylinder(g, cam, cool.x, cool.z, 0.45, 0.9, '#4FA8C8'));
-  add(waste, () => {
+  if (!co) add(stash, () => dat(cam, 'PORT-STASH', stash) || prism(g, cam, box(stash.x, stash.z, 1, 0.8), 0.5, '#6B5A40'));
+  if (!co) add(cool, () => dat(cam, 'PORT-COOL', cool) || cylinder(g, cam, cool.x, cool.z, 0.45, 0.9, '#4FA8C8'));
+  if (!co) add(waste, () => {
     if (dat(cam, 'PORT-WASTE', waste, t.waste >= 60 ? 'full' : null)) return;
     prism(g, cam, box(waste.x, waste.z, 0.9, 0.9), 0.3, '#5A5248');
     if (t.waste > 0) prism(g, cam, box(waste.x, waste.z, 0.7, 0.7), (0.7 * t.waste) / 100, '#9A8F4A', { y0: 0.3 });
   });
 
   // Khung dock ôm chỗ tàu đậu, tách phần trước để tàu nằm lọt giữa.
-  layout.docks.forEach((d, i) => {
+  if (!co) layout.docks.forEach((d, i) => {
     const cho = toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }));
     const ten = ['len', 'phai', 'xuong'][i];
     items.push({ depth: P.depth(cho.x, cho.z) + 1.3, draw: () => dat(cam, 'PORT-DOCK', cho, ten) });
@@ -143,7 +187,9 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const color = SHIPS[dock.ship.type] ?? SHIPS.TA02;
     const along = i === 1 ? 90 : 0; // thân tàu nằm song song mép sàn
     add(p, () => {
-      if (dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null, 'ship')) return;
+      let xong = false;
+      giuSang(() => { xong = dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null, 'ship'); });
+      if (xong) return;
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);
       prism(g, cam, box(p.x, p.z, 0.9, 0.6, along), 0.4, shade(color, 1.25), { y0: 0.7 });
     });
@@ -163,14 +209,23 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
       g.lineWidth = 5;
       g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
     };
-    if (quayLung) { vach(); hang(); }
-    if (!veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, tay: t.hand ? 1 : 0 })) cylinder(g, cam, me.x, me.z, 0.4, 1, MAU.player);
-    if (!quayLung) { vach(); hang(); }
+    giuSang(() => {
+      if (quayLung) { vach(); hang(); }
+      if (!veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, tay: t.hand ? 1 : 0 })) cylinder(g, cam, me.x, me.z, 0.4, 1, MAU.player);
+      if (!quayLung) { vach(); hang(); }
+    }, me);
   });
 
   items.sort((a, b) => b.depth - a.depth); // xa vẽ trước
   for (const item of items) item.draw();
   vachGan();
+  lop('L1').filter(gan).forEach(veTam);
+  const den = lop('sang').filter((d) => coTau(d.ten));
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  den.forEach(veTam);
+  g.restore();
+  if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
   if (t.hold) {
     const s = cam.toScreen(me.x, me.z, 0.5);
