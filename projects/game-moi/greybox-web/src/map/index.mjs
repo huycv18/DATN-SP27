@@ -45,7 +45,7 @@ function resetScene(map) {
   for (const n of map.nodes) n.done = false;
   for (const b of map.beacons) b.known = false;
   for (const c of map.caches) c.used = false;
-  for (const d of map.doors) d.open = false;
+  for (const d of map.doors) { d.open = false; delete d.mo; }
   for (const n of map.nodes) if (n.maxDurability != null) n.durability = n.maxDurability;
   refreshBeacons(map);
 }
@@ -97,9 +97,11 @@ export function init(ctx) {
   ctx.events.on('oxygen:restore', ({ source, id }) => {
     if (source === 'cache') mark('caches', id, 'used');
   });
-  ctx.events.on('door:open', ({ id } = {}) => {
+  // by 'socket': vừa kích nguồn, cửa mở dần ở step(). Còn lại là mở ngay.
+  ctx.events.on('door:open', ({ id, by } = {}) => {
     const door = scenes.cinder?.doors.find((d) => d.id === id);
-    if (!door) return;
+    if (!door || (by === 'socket' && (door.open || door.mo !== undefined))) return;
+    if (by === 'socket') { door.mo = 0; return; }
     door.open = true;
     refreshBeacons(scenes.cinder);
   });
@@ -173,4 +175,17 @@ export function init(ctx) {
   loaded();
 }
 
-export function step() {}
+/** Cửa vừa kích nguồn: d.mo là số giây đã qua. Hai cánh trượt được nửa thì hết chặn (map.md, D1). */
+export function step(ctx, dt) {
+  const so = ctx.c1?.so?.PowerSocket?.c1;
+  for (const d of ctx.map?.doors ?? []) {
+    if (d.mo === undefined || truotCua(d, so) >= 1) continue;
+    d.mo += dt;
+    if (d.open || truotCua(d, so) < 0.5) continue;
+    d.open = true;
+    refreshBeacons(ctx.map);
+  }
+}
+
+/** Phần hai cánh đã trượt, 0 tới 1. Cửa mở ngay hay chưa kích thì không trượt: 0. */
+export const truotCua = (d, so) => (d.mo === undefined ? 0 : Math.max(0, Math.min(1, (d.mo - (so?.SlideDelay ?? 0)) / (so?.SlideDuration || 1e-6))));

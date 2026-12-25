@@ -1,6 +1,7 @@
 // Phòng trong Station Cinder bằng hình của Art (khai-bao-D.json): ảnh nền nằm dưới, vách và trụ là lớp che xếp cùng vật đứng.
 // Hình chụp ở góc camera mặc định 45, 45. Vách chung của hai phòng có hai bản, hiện bản nào tùy người đang ở phòng nào.
 import { chiaLop, khungHinh } from './canh.mjs';
+import { truotCua } from '../map/index.mjs';
 
 const SAU_CUA = { D1: ['C5'], D2: ['C6', 'C7'], D3: ['C7'] }; // cửa còn đóng thì chưa thấy các phòng này
 
@@ -18,11 +19,12 @@ export function createPhong() {
   let nho = null; // { map, version, khoa, nen, che }
   let o = null;
   return {
-    /** Trả { nen, che, khac } mỗi phần tử { entry, box }, an(x, z) là chỗ chưa thấy được, hoặc null khi chưa có hình phòng. */
-    hien(images, map, pl, P) {
+    /** Trả { nen, che, khac, truot } mỗi phần tử { entry, box }, truot là cánh cửa đang trượt { entry, box, cua, phan }, an(x, z) là chỗ chưa thấy được, hoặc null khi chưa có hình phòng. */
+    hien(images, map, pl, P, soCua = null) {
       const lop = map.zones.flatMap((z) => images?.all?.(`room:${z.id}`) ?? []);
       if (!lop.length) return null;
-      const dong = map.doors.filter((d) => !d.open).map((d) => d.id);
+      const dangTruot = map.doors.map((cua) => ({ cua, phan: truotCua(cua, soCua) })).filter((d) => d.phan > 0 && d.phan < 1);
+      const dong = map.doors.filter((d) => !d.open && !dangTruot.some((t) => t.cua === d)).map((d) => d.id); // cánh vừa hé là đã thấy phòng sau
       if (pl) o = map.zones.find((z) => pl.x >= z.minX && pl.x < z.maxX && pl.z >= z.minZ && pl.z < z.maxZ)?.id ?? o ?? map.zones[0].id;
       const khoa = `${images.version}|${o}|${dong}|${P.yawDeg}|${P.pitchDeg}`;
       if (nho?.map !== map || nho.khoa !== khoa) {
@@ -31,6 +33,7 @@ export function createPhong() {
         const kin = map.zones.filter((z) => phongAn(dong).has(z.id));
         nho = { map, khoa, an: (x, z) => kin.some((v) => x > v.minX && x < v.maxX && z > v.minZ && z < v.maxZ), ...chiaLop(ds.sort((a, b) => xa(b) - xa(a))) };
       }
+      nho.truot = dangTruot.flatMap(({ cua, phan }) => lopHien(lop, o, [...dong, cua.id]).filter((e) => e.room.door === cua.id).map((entry) => ({ entry, box: khungHinh(entry, P), cua, phan })));
       return nho;
     },
   };

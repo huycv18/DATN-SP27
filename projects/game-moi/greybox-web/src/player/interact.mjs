@@ -56,7 +56,7 @@ export function checkHoldRange(ctx, state, p) {
 // Trụ cắm nguồn của cửa còn đóng ở gần. Chỉ có trong chế độ Chơi, Bay thử mở cửa bằng phím 1, 2, 3.
 const soTru = (ctx) => ctx.c1?.so?.PowerSocket?.c1 ?? {};
 function truGan(ctx) {
-  const tru = (ctx.game && ctx.map.doors || []).filter((d) => d.socket && !d.open).map((d) => ({ id: d.id, ...d.socket }));
+  const tru = (ctx.game && ctx.map.doors || []).filter((d) => d.socket && !d.open && d.mo === undefined).map((d) => ({ id: d.id, ...d.socket }));
   return nearest(tru, ctx.player, soTru(ctx).UseRange ?? 0);
 }
 

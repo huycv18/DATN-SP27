@@ -933,6 +933,11 @@ CFG-06,StationMovement,TurnSpeed,,decimal,deg/s,True,540,>=0,decimal finite (sch
 CFG-06,StationMovement,TeammateCollision,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Đi xuyên nhau.,,false,True
 CFG-06,StationMovement,OxyConsumption,,decimal,Oxy/s,True,0,=0,decimal finite (schema sets precision),LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Không hao.,,0.0,True
 CFG-06,StationMovement,WeaponUsage,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Không dùng combat.,,false,True
+CFG-06,PowerSocket,PowerSocketID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,GD-121,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
+CFG-06,PowerSocket,HoldDuration,,decimal,s,True,1.5,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-121,"Giữ E ở trụ cắm nguồn để mở cửa bằng Bộ kích nguồn. Chưa dán lên Sheet.",,1.5,True
+CFG-06,PowerSocket,UseRange,,decimal,u,True,1.6,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-121,"Khoảng cách tới giữa trụ thì thao tác được. Chưa dán lên Sheet.",,1.6,True
+CFG-06,PowerSocket,SlideDelay,,decimal,s,True,0.8,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-121,"Từ lúc kích xong tới lúc hai cánh cửa bắt đầu trượt. Chưa dán lên Sheet.",,0.8,True
+CFG-06,PowerSocket,SlideDuration,,decimal,s,True,0.4,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-121,"Thời gian hai cánh trượt hết. Trượt được nửa thì cửa hết chặn. Chưa dán lên Sheet.",,0.4,True
 CFG-06,NodeBreakVisual,NodeBreakVisualID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,GDM 2026-12-25,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-06,NodeBreakVisual,ShardCountMin,,int,mảnh,True,6,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số mảnh ít nhất. Chưa dán lên Sheet.",,6,True
 CFG-06,NodeBreakVisual,ShardCountMax,,int,mảnh,True,9,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số mảnh nhiều nhất. Chưa dán lên Sheet.",,9,True

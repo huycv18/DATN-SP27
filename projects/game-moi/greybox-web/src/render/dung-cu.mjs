@@ -112,18 +112,23 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let khoan = null; // node đang khoan ở khung trước
   let nhipKhoan = false; // vừa trừ độ bền
   let cua = null; // cửa vừa được cấp nguồn
-  const KEP = 0.45; // u, mỗi kẹp cách giữa trụ
+  const KEP = 0.26; // u, mỗi kẹp cách giữa ổ cắm
+  const O_CAM = { x: -0.07, z: 0.37, h: 0.67 }; // u, ổ cắm trên vách so với giữa trụ, đo trên hình C2 của Art
+  const CAO_CUA = 1.5; // u, mép trên khung cửa D1
   let giu = null; // chỗ con vật đang bị kéo ở khung trước { id, x, z, h }
-  // Bộ kích nguồn: hồ quang giữa hai kẹp trên trụ, rồi sóng sáng chạy từ trụ sang mép cửa gần và dọc khung cửa.
-  const kep = (o, d) => ({ x: o.x + d * KEP, z: o.z, h: 1.05 });
+  // Bộ kích nguồn: hồ quang giữa hai kẹp bám ổ cắm trên vách, sóng sáng sang cửa rồi dọc khung, khung sáng lên, hai cánh trượt kèm bụi.
+  const kep = (o, d) => ({ x: o.x + O_CAM.x + d * KEP, z: o.z + O_CAM.z, h: O_CAM.h });
   function capNguon(o) {
     const doc = o.w >= o.d; // cửa nằm ngang theo x hay theo z
     const nua = (doc ? o.w : o.d) / 2;
     const phia = Math.sign(doc ? o.socket.x - o.x : o.socket.z - o.z) || 1;
-    const mep = (d) => ({ x: o.x + (doc ? d * nua : 0), z: o.z + (doc ? 0 : d * nua), h: 1.05 });
-    vfx.phat('door:open', 'TOL-401', 'Clamp', kep(o.socket, -1), kep(o.socket, 1));
-    vfx.phat('door:open', 'TOL-401', 'Cable', kep(o.socket, -phia), mep(phia));
-    vfx.phat('door:open', 'TOL-401', 'Frame', mep(phia), mep(-phia));
+    const mep = (d, h) => ({ x: o.x + (doc ? d * nua : 0), z: o.z + (doc ? 0 : d * nua), h });
+    const bao = (ket, a, b) => vfx.phat('door:open', 'TOL-401', ket, a, b);
+    bao('Clamp', kep(o.socket, -1), kep(o.socket, 1));
+    bao('Cable', kep(o.socket, -phia), mep(phia, O_CAM.h));
+    bao('Frame', mep(phia, CAO_CUA), mep(-phia, CAO_CUA));
+    for (const [a, b] of [[mep(1, 0), mep(1, CAO_CUA)], [mep(1, CAO_CUA), mep(-1, CAO_CUA)], [mep(-1, CAO_CUA), mep(-1, 0)]]) bao('Glow', a, b);
+    for (const d of [-1, 1]) bao('Dust', mep(0, 0.1), mep(d * 0.9, 0.1));
   }
   const nongNay = { x: 0, z: 0, h: CAO }; // đầu nòng ở khung đang vẽ
   const BAM = { theoA: () => nongNay };
@@ -170,6 +175,8 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     const tuot = tia.state === 'slipping';
     vfx.giu(g, 'beam:hold', 'TOL-601', tuot ? 'Slip' : 'Firm', nong, giu, dt, { cang: tia.progress, long: tuot ? 0.35 + 0.65 * (1 - tia.grace / (tia.graceMax || 1)) : 0 });
   }
+  // Đèn lập lòe chập (GD-120): phần ánh sáng phát { x, z, h } của bóng đèn.
+  ctx.events.on('light:spark', (o) => vfx.phat('light:spark', null, null, o, undefined, { vh: -1.8 }));
   ctx.events.on('node:damage', () => { nhipKhoan = true; });
   ctx.events.on('door:open', ({ id, by } = {}) => { if (by === 'socket') cua = ctx.map?.doors?.find((d) => d.id === id && d.socket) ?? null; }); // vừa kích, không phải cửa đã mở từ trước
   ctx.events.on('gear:shot', ({ id, dirX, dirZ, hitId } = {}) => {
@@ -227,6 +234,12 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       if (cua) capNguon(cua);
       cua = null;
       vfx.ve(g, 'Under');
+    },
+    /** Trong trạm và ở cảng không có súng: chỉ vẽ hiệu ứng của cảnh. */
+    veCanh(g, cam, time) {
+      vfx.khung(cam, time);
+      vfx.ve(g, 'Under');
+      vfx.ve(g, 'Over');
     },
     ve(g, cam, pl, time) {
       const k = 108 * cam.scale();

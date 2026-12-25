@@ -723,6 +723,24 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const ve = () => canh.mon(cam, { entry, box }, P, time);
       add(foot, h, phongNay ? ve : dim(ve), { box, id: entry.name, solid: true, phong: true });
     }
+    // Cánh cửa đang trượt sang hai bên: mỗi nửa hình dời dọc cửa, chỉ thấy phần còn nằm trong khung cửa.
+    for (const { entry, box, cua: d, phan } of phongNay?.truot ?? []) {
+      const doc = d.w >= d.d;
+      const nua = (doc ? d.w : d.d) / 2;
+      add(entry.room.foot, entry.room.h, () => {
+        for (const s of [-1, 1]) {
+          const xa = s * phan * nua;
+          const [dx, dz] = doc ? [xa, 0] : [0, xa];
+          const goc = (t, h) => { const p = cam.toScreen(d.x + (doc ? t : 0), d.z + (doc ? 0 : t), h); return [p.x, p.y]; };
+          g.save();
+          path(g, [goc(xa, -1), goc(s * nua, -1), goc(s * nua, 4), goc(xa, 4)]);
+          g.clip();
+          const [x, y] = [P.X(dx, dz), P.Y(dx, dz)];
+          canh.mon(cam, { entry, box: { x0: box.x0 + x, x1: box.x1 + x, y0: box.y0 + y, y1: box.y1 + y } }, P, time);
+          g.restore();
+        }
+      }, { box, id: entry.name, solid: true, phong: true });
+    }
     // Neo đã vỡ và xác Scrapmaw: vật không còn trong danh sách sinh vật nhưng vẫn nằm đó.
     if (coBoss) {
       for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, {}, 'broken');
@@ -1041,7 +1059,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
-        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
@@ -1074,7 +1092,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const visible = (b) => (b.x1 - offX) * k + SCREEN_W / 2 > -40 && (b.x0 - offX) * k + SCREEN_W / 2 < SCREEN_W + 40
         && (b.y1 - offY) * k + SCREEN_H / 2 > -40 && (b.y0 - offY) * k + SCREEN_H / 2 < SCREEN_H + 40;
 
-      phongNay = isCinder(c.map) && imageMode() !== 'khoi' ? phong.hien(images, c.map, pl, P) : null;
+      phongNay = isCinder(c.map) && imageMode() !== 'khoi' ? phong.hien(images, c.map, pl, P, ctx.c1?.so?.PowerSocket?.c1) : null;
       canhNay = phongNay ?? (c.map && !isCinder(c.map) && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null);
       raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);

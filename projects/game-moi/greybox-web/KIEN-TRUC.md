@@ -293,7 +293,7 @@ Dev 3 giữ cả hai cảnh trong bộ nhớ. Ra ngoài thì node đã lấy, Ca
 |---|---|---|
 | `map.scene` | Dev 3 | `wake` hoặc `cinder` |
 | `map.portals[]` | Dev 3 | `{ id, to, minX, maxX, minZ, maxZ, holdSeconds }`, xét theo tâm người |
-| `map.doors[]` | Dev 3 | `{ id, shape, x, z, w, d, rotDeg, h, open, testKey, socket }`. `socket: { x, z }` là trụ cắm nguồn, chỉ D1 có. Cửa đóng là vật rắn. Nghe `door:open` |
+| `map.doors[]` | Dev 3 | `{ id, shape, x, z, w, d, rotDeg, h, open, testKey, socket }`. `socket: { x, z }` là trụ cắm nguồn, chỉ D1 có. `mo`: số giây từ lúc kích nguồn, chưa kích thì không có. Cửa đóng là vật rắn. Nghe `door:open` |
 | `map.beacons[].active` | Dev 3 | Map ngoài luôn true. Trong Cinder theo `ActiveWhen`. Chưa bật thì không phát hiện được, không Recall được |
 | `map.props[]` | Dev 3 | `{ id, type, zoneId, x, z, collides }`. Vật có va chạm thì có thêm một vật rắn trong `solids[]`, `kind` là `CinderProp`. Vách là `CinderWall` |
 | `ctx.tow` | Dev 2 | `{ attachedId, pods: [{ id, x, z, delivered }] }`, lấy vị trí đầu từ `props` loại `TowPod` |

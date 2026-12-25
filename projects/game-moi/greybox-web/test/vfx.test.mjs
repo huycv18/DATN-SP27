@@ -168,10 +168,15 @@ test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba l
   const batTu = canh({ invulnerable: true });
   batTu.ctx.events.emit('creature:hit', don);
   assert.equal(batTu.khung(1.02), 0);
-  const tho = canh({ oxygen: 30 });
-  let [hoi, co] = [0, false];
-  for (let i = 1; i <= 150; i++) { const nay = tho.khung(1 + i * 0.02) > 0; if (nay && !co) hoi++; co = nay; }
-  assert.equal(hoi, 4, 'Oxy dưới 10% thì mỗi giây một hơi');
+  const nhip = (oxygen) => { // số hơi thở trong 6 giây
+    const tho = canh({ oxygen });
+    let [hoi, co] = [0, false];
+    for (let i = 1; i <= 300; i++) { const nay = tho.khung(1 + i * 0.02) > 0; if (nay && !co) hoi++; co = nay; }
+    return hoi;
+  };
+  const [vua, can] = [nhip(80), nhip(10)];
+  assert.ok(vua >= 3 && can > vua * 1.6, `càng cạn thở càng gấp: ${vua} ${can}`);
+  assert.equal(nhip(90), 0, 'trên 25% thì thở thường');
   // Nhặt: món biến mất ở sát người thì có hình bay, biến mất ở xa thì không.
   const nhat = (x) => { const o = canh(); o.ctx.drops = [{ id: 'd', scene: 'wake', x, z: 0, stack: { itemId: 'RES-101', qty: 2 } }]; o.khung(1.02); return o; };
   const gan = nhat(1);
@@ -192,6 +197,17 @@ test('chớp nòng bám nòng lúc súng đang nâng lên, sau 0,15 giây thì t
   const mot = cam.toScreen(1, 0, 0.7).x - cam.toScreen(0, 0, 0.7).x;
   gan(theo - dau, mot, 6);
   assert.ok(thoi - theo < mot * 0.5);
+});
+
+test('đèn chập: tia lửa rơi xuống từ bóng đèn, vẽ được cả khi không có súng (trong trạm)', () => {
+  const ctx = tao(null);
+  const dc = createDungCu(ctx, { calm: () => false });
+  const cao = (t) => { const b = but(); dc.veCanh(b.g, cam, t); const y = b.log.filter(([k]) => k === 'moveTo').map(([, , v]) => v); return y.length ? y.reduce((m, v) => m + v, 0) / y.length : null; };
+  assert.equal(cao(1), null);
+  ctx.events.emit('light:spark', { x: 0, z: 0, h: 2 });
+  const [dau, sau] = [cao(1.04), cao(1.3)];
+  assert.ok(sau > dau + 20, `${dau} ${sau}`);
+  assert.equal(cao(2), null);
 });
 
 test('hình bay tới đích đang di chuyển: theo() đọc lại mỗi khung', () => {

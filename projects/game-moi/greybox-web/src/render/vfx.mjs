@@ -30,7 +30,7 @@ function vach(g, x0, y0, x1, y1, day, mau, loi = true, net = Math.max(2, day * 0
 }
 
 // Nét vuốt nhọn: đầu (x0, y0) dày day, đuôi (x1, y1) bằng duoi (mặc định 0).
-function vuot(g, x0, y0, x1, y1, day, mau, loi = true, duoi = 0) {
+function vuot(g, x0, y0, x1, y1, day, mau, loi = true, duoi = 0, muc = Math.min(4.5, 1.5 + day * 0.45)) {
   const L = Math.hypot(x1 - x0, y1 - y0) || 1;
   const [nx, ny] = [-(y1 - y0) / L / 2, (x1 - x0) / L / 2];
   for (let i = 0; i < (loi ? 3 : 2); i++) {
@@ -42,7 +42,7 @@ function vuot(g, x0, y0, x1, y1, day, mau, loi = true, duoi = 0) {
     g.lineTo(x1 - nx * d, y1 - ny * d);
     g.lineTo(x0 - nx * w, y0 - ny * w);
     g.quadraticCurveTo(x0 - ((x1 - x0) / L) * w, y0 - ((y1 - y0) / L) * w, x0 + nx * w, y0 + ny * w);
-    if (i === 0) { g.strokeStyle = MUC; g.lineWidth = Math.min(4.5, 1.5 + day * 0.45); g.stroke(); } else { g.fillStyle = i === 1 ? mau : '#FFFFFF'; g.fill(); } // vật cảnh
+    if (i === 0) { g.strokeStyle = MUC; g.lineWidth = muc; g.stroke(); } else { g.fillStyle = i === 1 ? mau : '#FFFFFF'; g.fill(); } // vật cảnh
   }
 }
 
@@ -57,7 +57,7 @@ const giat = (n) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.f
 const HAT = {
   Spark(g, o) { // tia lửa: đầu dày đuôi nhọn theo hướng bay, ngắn dần
     const d = Math.min(o.c * (1.2 - o.p), o.xa + o.c * 0.25); // vừa sinh thì đuôi chưa có, để không đâm xuyên mục tiêu
-    vuot(g, o.x, o.y, o.x - Math.cos(o.goc) * d, o.y - Math.sin(o.goc) * d, Math.max(3, o.c * 0.2 * (1 - o.p * 0.5)), o.mau, o.p < 0.4);
+    vuot(g, o.x, o.y, o.x - Math.cos(o.goc) * d, o.y - Math.sin(o.goc) * d, Math.max(3, o.c * 0.2 * (1 - o.p * 0.5)), o.mau, o.p < 0.4, 0, 2.2);
   },
   Shard(g, o) { // vụn: mảnh năm cạnh, xoay
     o.goc += (o.hat - 0.5) * 6 * o.p + o.hat * TAU;
@@ -91,13 +91,15 @@ const HAT = {
     const s = o.canh * o.co;
     g.drawImage(o.img, o.x - s / 2, o.y - s / 2, s, s);
   },
-  Drop(g, o) { // giọt nóng chảy: tròn, có đốm sáng
-    da(g, o, 12, (i) => (i === 0 ? 1.25 : 0.9));
-    g.fillStyle = o.mau; g.fill();
-    g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, o.c * 0.3)); g.stroke();
-    if (o.p > 0.5) return;
-    g.fillStyle = '#FFFFFF'; // vật cảnh
-    g.beginPath(); g.arc(o.x - o.c * 0.25, o.y - o.c * 0.3, o.c * 0.3, 0, TAU); g.fill();
+  Drop(g, o) { // giọt hình nước: đầu tròn, đuôi nhọn về chỗ vừa rời, ba cỡ
+    const c = o.c * [0.55, 0.78, 1][Math.min(2, Math.floor(o.hat * 3))];
+    const d = Math.min(c * 2.6, o.xa + c * 0.6);
+    vuot(g, o.x, o.y, o.x - Math.cos(o.goc) * d, o.y - Math.sin(o.goc) * d, c * 1.5, o.mau, false, 0, 2.6);
+  },
+  Fog(g, o) { // hơi thở mờ kính mũ: hiện lên rồi tan
+    g.globalAlpha = 0.75 * Math.sin(o.p * Math.PI);
+    g.fillStyle = o.mau;
+    g.beginPath(); g.ellipse(o.x, o.y, o.c, o.c * 0.8, 0, 0, TAU); g.fill();
   },
   Blast(g, o) { // chớp phụt: một lưỡi chính dài theo hướng bắn, hai lưỡi ngắn xòe bên, một luồng nhỏ ngược về sau
     for (let net = 0; net < 3; net++) {
@@ -216,7 +218,7 @@ const DAY = {
     const L = Math.hypot(dx, dy) || 1;
     const dau = toiDau(h, L);
     const duoi = Math.min(dau, Math.max(0, h.p * 1.3 - 0.3));
-    if (duoi < dau) vuot(g, a.x + dx * dau, a.y + dy * dau, a.x + dx * duoi, a.y + dy * duoi, h.co * 1.6 * (1 - h.p * 0.5), h.mau, false, h.co * 0.4);
+    if (duoi < dau) vuot(g, a.x + dx * dau, a.y + dy * dau, a.x + dx * duoi, a.y + dy * duoi, h.co * 1.6 * (1 - h.p * 0.5), h.mau, false, 0, 2);
     if (h.toc ? dau >= 1 : h.t > 0.05) return;
     const [x, y, c, s, u] = [a.x + dx * dau, a.y + dy * dau, dx / L, dy / L, 0.42 * h.k];
     g.beginPath();
@@ -243,7 +245,7 @@ const DAY = {
     for (let net = 0; net < 2; net++) for (let i = 0; i < NAC; i++) {
       const [s, e] = [i / NAC, (i + 1) / NAC];
       g.strokeStyle = net ? h.dai[NAC - 1 - i] : MUC;
-      g.lineWidth = h.co * (0.35 + (0.65 * i) / NAC) + (net ? 0 : 5);
+      g.lineWidth = h.co * (0.35 + (0.65 * i) / NAC) + (net ? 0 : 3);
       g.beginPath(); g.moveTo(...diem(s)); g.lineTo(...diem(e)); g.stroke();
     }
   },
@@ -385,7 +387,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
     o.x = neo.x; o.z = neo.z; o.h = neo.h;
     o.vx = day ? 0 : Math.cos(goc) * v; o.vz = day ? 0 : Math.sin(goc) * v;
-    o.vh = day ? 0 : (ngau() - 0.5) * v * Math.min(1, d.toe / 2);
+    o.vh = day ? 0 : (ngau() - 0.5) * v * Math.min(1, d.toe / 2) + (them.vh ?? 0);
     o.gx = Math.cos(goc); o.gz = Math.sin(goc);
   }
 
@@ -423,7 +425,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
     /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
-     *  img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. */
+     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. */
     phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
@@ -469,7 +471,9 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
         const s = d.can ? (1 - Math.exp(-d.can * t)) / d.can : t;
         const [x, z, h] = [o.x + o.vx * s, o.z + o.vz * s, o.h + o.vh * s];
         O.x = mx(x, z, h); O.y = my(x, z, h);
-        O.goc = Math.atan2(o.gx * C.xy + o.gz * C.zy, o.gx * C.xx + o.gz * C.zx);
+        const roi = o.vx || o.vz ? o.vh : 0; // đang rơi thì đầu tia chúi xuống
+        const [hx, hz] = o.vx || o.vz ? [o.vx, o.vz] : [o.gx, o.gz];
+        O.goc = Math.atan2(hx * C.xy + hz * C.zy + roi * C.hy, hx * C.xx + hz * C.zx + roi * C.hx);
         O.xa = Math.hypot(O.x - mx(o.x, o.z, o.h), O.y - my(o.x, o.z, o.h));
         O.vien = d.mau[NAC - 1]; O.img = o.img; O.canh = o.canh; O.co = d.co;
         O.p = p; O.t = t; O.k = C.k; O.hat = o.hat; O.mau = d.mau[Math.min(NAC - 1, Math.floor(p * NAC))];

@@ -113,6 +113,26 @@ if (thieu.length) {
       assert.deepEqual(nhuFile([lai.trail, lai.distanceU, lai.oxygenLeft, lai.collisions]), [f.trail, f.distanceU, f.oxygenLeft, f.collisions]);
     });
 
+    test('Cửa D1: kích nguồn thì 0,8 giây sau cánh mới trượt, trượt được nửa mới hết chặn, kích lần hai không làm lại', async () => {
+      const { truotCua } = await import('../src/map/index.mjs');
+      const { ctx, buoc } = await moChuyen();
+      ctx.events.emit('map:request', { layout: 'cinder', seed: null });
+      const so = { SlideDelay: 0.8, SlideDuration: 0.4 };
+      ctx.c1 = { ...ctx.c1, so: { ...ctx.c1?.so, PowerSocket: { c1: so } } };
+      const d = ctx.map.doors.find((o) => o.id === 'D1');
+      ctx.events.emit('door:open', { id: 'D1', by: 'socket' });
+      const chay = (giay) => { for (let n = 0; n < Math.round(giay * 50); n++) buoc({}); return [d.open, Math.round(truotCua(d, so) * 10) / 10]; };
+      assert.deepEqual(chay(0.78), [false, 0]);
+      assert.deepEqual(chay(0.12), [false, 0.3]);
+      ctx.events.emit('door:open', { id: 'D1', by: 'socket' });
+      assert.deepEqual(chay(0.14), [true, 0.6]);
+      assert.deepEqual(chay(0.5), [true, 1]);
+      ctx.events.emit('trip:reset', {});
+      assert.deepEqual([d.open, d.mo], [false, undefined]);
+      ctx.events.emit('door:open', { id: 'D1' });
+      assert.deepEqual([d.open, truotCua(d, so)], [true, 0], 'cửa đã mở từ trước thì mở ngay, không trượt');
+    });
+
     test(TEN.seed, async () => {
       const c = await khoaNgauNhien(moChuyen);
       const { ctx, buoc } = c;

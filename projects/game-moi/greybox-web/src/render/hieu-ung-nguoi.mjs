@@ -7,7 +7,8 @@ const NGUC = 0.7; // u, ngực, chỗ khí rò và Oxy vào
 const RO = 1.2; // giây khí còn rò sau khi trúng đòn
 const BONG = 0.09; // giây giữa hai bóng mờ của một cú Dash
 const MAU_BONG = '#8FD8FF'; // vật cảnh
-const THO = { Critical: 1.8, Emergency: 1 }; // giây giữa hai hơi thở
+const THO = { bat: 0.25, dau: 2, cuoi: 0.8 }; // Oxy còn 25% thì bắt đầu thở gấp, 2 giây một hơi, gần cạn thì 0,8 giây
+const TOC_DU = 4.8; // u/s, dưới tốc độ này mà còn giữ phím là đang tăng tốc
 
 const maCua = (d) => (d.specimen ? maMau(d.specimen.speciesId, d.specimen.live) : d.stack?.itemId);
 const soCua = (d) => d.stack?.qty ?? 1;
@@ -22,6 +23,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
   const to = []; // hai tờ giữ bóng Dash, dùng lại
   const nay = { x: 0, z: 0, h: NGUC }; // ba lô của người ở khung đang vẽ
   const veBaLo = () => nay;
+  const mu = { x: 0, z: 0, h: 0.86 }; // kính mũ, u
 
   const on = (ten, fn) => ctx.events.on(ten, (d) => { if (ctx.game && ctx.trip?.state === 'flying') fn(d ?? {}); });
   const trung = ({ oxyLoss, pushX = 0, pushZ = 0 }) => { if (oxyLoss > 0 && !ctx.player.invulnerable) cho.push({ viec: 'trung', x: pushX, z: pushZ }); };
@@ -100,16 +102,18 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
         const voi = voiXa(cam, pl);
         const a = voi ? vfx.tuMan({ x: voi.x + voi.dx * 0.5, y: voi.y + voi.dy * 0.5 }, 0.4) : { x: pl.x - ux * 0.4, z: pl.z - uz * 0.4, h: 0.5 };
         const b = voi ? vfx.tuMan({ x: voi.x + voi.dx * 1.5, y: voi.y + voi.dy * 1.5 }, 0.4) : { x: pl.x - ux, z: pl.z - uz, h: 0.5 };
-        vfx.giu(g, 'player:thrust', null, pl.dashing ? 'Dash' : 'Fly', a, b, dt);
+        const thuan = v > 0.01 ? (ctx.input.moveX * ux + ctx.input.moveZ * uz) : 0; // phím cùng hướng đang bay tới đâu
+        vfx.giu(g, 'player:thrust', null, pl.dashing ? 'Dash' : v < TOC_DU || thuan < 0.7 ? 'Boost' : 'Fly', a, b, dt);
       }
       // Bộ đồ rò khí ở bên bị trúng.
       if (time - ro.luc < RO) vfx.giu(g, 'player:leak', null, null, { x: pl.x - ro.x * 0.2, z: pl.z - ro.z * 0.2, h: NGUC }, { x: pl.x - ro.x, z: pl.z - ro.z, h: NGUC + 0.1 }, dt);
-      // Oxy thấp: hơi thở gấp dần trước mũ.
+      // Oxy thấp: hơi thở làm mờ kính mũ, càng cạn càng gấp. Quay lưng thì chỉ thấy hơi thoát ra ở van.
+      Object.assign(mu, { x: pl.x + fx * 0.1, z: pl.z + fz * 0.1 });
       const phan = pl.oxygen / pl.oxygenMax;
-      const muc = pl.mode === 'suffocating' || !(pl.oxygen > 0) ? null : phan <= 0.1 ? 'Emergency' : phan <= 0.25 ? 'Critical' : null;
-      if (muc && (time >= hoiTho || hoiTho - time > 3)) {
-        hoiTho = time + THO[muc];
-        vfx.phat('oxy:breath', null, muc, { x: pl.x + fx * 0.15, z: pl.z + fz * 0.15, h: 0.95 }, { x: pl.x + fx, z: pl.z + fz, h: 1 });
+      if (phan > 0 && phan <= THO.bat && pl.mode !== 'suffocating' && (time >= hoiTho || hoiTho - time > THO.dau)) {
+        hoiTho = time + THO.cuoi + (THO.dau - THO.cuoi) * (phan / THO.bat);
+        const truoc = cam.toScreen(fx, fz).y > cam.toScreen(0, 0).y - 1;
+        vfx.phat('oxy:breath', null, truoc ? 'Front' : 'Back', { x: pl.x + fz * 0.14, z: pl.z - fx * 0.14, h: 0.86 }, { ...mu }, { theo: () => mu });
       }
       // Đang nạp Oxy: giọt chạy từ bình hay từ Oxygen Cache vào ngực.
       const nap = pl.hold?.type;
