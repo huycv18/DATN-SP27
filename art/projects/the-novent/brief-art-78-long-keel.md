@@ -5,7 +5,7 @@ Art Lead viết 2026-12-25. Bay vào bụng The Keel giờ chỉ thấy một m�
 ## Số (Tech Lead)
 
 - Thân tàu tâm (230; 34), 136 x 44 u, xoay 30 độ, cao 3 u.
-- Vùng bay được là vùng cong từ (214; -48) tới (241; 96), rộng nhất khoảng x 200 tới 260, z 14 tới 54, hai đầu là lạch hẹp 6 tới 10 u. Đường viền 57 đỉnh: `projects/game-moi/ban-giao/greybox-web/map-dang-a.json`, khóa `Belly.Interior`.
+- Vùng bay được là vùng cong từ (214; -48) tới (241; 96), rộng nhất khoảng x 200 tới 260, z 14 tới 54, hai đầu là lạch hẹp 6 tới 10 u. Đường viền 59 đỉnh, không trùng khung VG nào nên dựng cảnh riêng: `projects/game-moi/ban-giao/greybox-web/map-dang-a.json`, khóa `Belly.Interior`.
 - Sàn là ô vân lặp `keel:floor`, hình `VL-keel_floor`, chạy theo trục 30 độ. Nóc `keel:roof` tan đi khi người vào.
 
 ## Làm
