@@ -28,23 +28,23 @@
    "type": "background",
    "file": "tam-concept/nen/nen-home-viet.webp",
    "vungChu": [
-    357,
-    561,
-    567,
-    768
+    340,
+    480,
+    592,
+    820
    ],
-   "nguon": "nhan-vat/dang/viet-lao-ngoai-v2.png"
+   "nguon": "nhan-vat/chinh/gen/viet-ngoai-v5.png"
   },
   "nen-home-niamh": {
    "type": "background",
    "file": "tam-concept/nen/nen-home-niamh.webp",
    "vungChu": [
-    1353,
-    610,
-    1548,
-    789
+    1376,
+    520,
+    1521,
+    841
    ],
-   "nguon": "nhan-vat/dang/niamh-lao-ngoai-v2.png, lật ngang"
+   "nguon": "nhan-vat/chinh/gen/niamh-ngoai-bay-2.png"
   }
  }
 }

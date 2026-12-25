@@ -370,8 +370,8 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-mo-dau>h1{position:absolute;left:550px;top:58px;width:820px;text-align:center;font-size:var(--ui-co-ten)}
 .ui-mo-dau .logo{display:block;width:820px;height:auto}
 .ui-mo-dau .nguoi-home{position:absolute;pointer-events:none;animation:ui-dap-denh 5s ease-in-out infinite alternate}
-.ui-mo-dau .nguoi-home.viet{left:357px;top:561px;width:210px}
-.ui-mo-dau .nguoi-home.niamh{left:1353px;top:610px;width:195px;animation-duration:6s;animation-delay:-3s}
+.ui-mo-dau .nguoi-home.viet{left:340px;top:480px;width:252px}
+.ui-mo-dau .nguoi-home.niamh{left:1376px;top:520px;width:145px;animation-duration:6s;animation-delay:-3s}
 .ui-mo-dau.tinh .nguoi-home{animation:none}
 @keyframes ui-dap-denh{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
 .ui-mo-dau .cot-giua{position:absolute;left:680px;top:622px;width:560px;display:flex;flex-direction:column;gap:13px}

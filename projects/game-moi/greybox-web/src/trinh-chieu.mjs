@@ -182,8 +182,8 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
   }
 
   // Tranh Home: nền và hai người là ba lớp, phóng lệch nhau nên thấy chiều sâu. Đổi người thì thay hai hình nen-home-*.
-  // shortcut: nền là một tranh liền nên bụi trôi và đèn chưa có lớp riêng, tách lớp khi Lead chọn xong bộ nhân vật.
-  const NGUOI = [['nen-home-viet', 357, 561, 210, 5, 0], ['nen-home-niamh', 1353, 610, 195, 6, 2]];
+  // shortcut: nền là một tranh liền nên bụi trôi và đèn chưa có lớp riêng, tách lớp khi cần đèn nhấp nháy.
+  const NGUOI = [['nen-home-viet', 340, 480, 252, 5, 0], ['nen-home-niamh', 1376, 520, 145, 6, 2]];
   function home(t, giay) {
     g.fillStyle = MAU.sky;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
