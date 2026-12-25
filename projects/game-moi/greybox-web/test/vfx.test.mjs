@@ -5,10 +5,13 @@ import { docCsv } from '../src/data/chuong-1.mjs';
 import { createVfx, DANG, TRAN } from '../src/render/vfx.mjs';
 import { createDungCu, choTrung } from '../src/render/dung-cu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
+import { ketDon, nhipLoi, vachBao } from '../src/render/hieu-ung-song.mjs';
+import { attackPoly, mauDon } from '../src/render/song.mjs';
+import { mix } from '../src/render/mau.mjs';
 
 const doc = (ten) => docCsv(readFileSync(new URL(`../../config/chuong-1/${ten}.csv`, import.meta.url), 'utf8'));
 const VfxProfile = doc('VfxProfile');
-const c1 = { VfxProfile, EquipmentLevelStats: doc('EquipmentLevelStats'), RecoilProfile: doc('RecoilProfile') };
+const c1 = { VfxProfile, AttackPattern: doc('AttackPattern'), EquipmentLevelStats: doc('EquipmentLevelStats'), RecoilProfile: doc('RecoilProfile') };
 // Bút giả: ghi mọi lệnh vẽ.
 const but = () => {
   const log = [];
@@ -185,6 +188,75 @@ test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba l
   const xa = nhat(9);
   xa.ctx.drops = [];
   assert.equal(xa.khung(1.04), 0);
+});
+
+test('báo đòn: vạch chạy hết vùng đúng lúc đòn ra, màu khớp với vùng, đòn ra thì vạch tắt', () => {
+  const [lao, vong, non] = [{ shape: 'line', x: 0, z: 0, dirDeg: 0, range: 4, radius: 0.5 }, { shape: 'circle', x: 0, z: 0, range: 2.5 }, { shape: 'cone', x: 0, z: 0, dirDeg: 90, range: 4, coneDeg: 120 }];
+  const xa = (net) => Math.max(...net.map(([x, z]) => Math.hypot(x, z)));
+  assert.deepEqual([vachBao(lao, 1)[1], vachBao(lao, 0)[1]], [[4, 0], [0, 0]]);
+  gan(xa(vachBao(vong, 0, 0.4)), 2.5); gan(xa(vachBao(vong, 1, 0.4)), 0.4);
+  gan(xa(vachBao(non, 1)), 4);
+  for (const at of [lao, vong, non]) assert.ok(xa(vachBao(at, 1)) <= xa(attackPoly(at)) + 1e-9, at.shape);
+  for (const at of [lao, vong, non, { ...non, range: 2 }]) assert.equal(VfxProfile.find((r) => r.Event === 'creature:mark' && r.Result.split('|').includes(ketDon(at))).ColorRamp, mauDon(at), 'cùng màu với nền vùng báo');
+
+  const eel = { ...con, speciesId: 'DL-G05', hp: 10, maxHp: 10 };
+  const ctx = tao('TOL-603', { creatures: [eel], render: {} });
+  const dc = createDungCu(ctx, { calm: () => false });
+  const co = (t, mau) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.some(([k, v]) => k === 'strokeStyle' && v === mix(mau, mau, 0)); };
+  const at = { name: 'eel_electric', shape: 'circle', x: 4, z: 0, range: 2.5, dirDeg: 0 };
+  eel.attack = { ...at, phase: 'telegraph', t: 0.02 };
+  assert.ok(co(1, '#FF3B30'), 'hiện ngay khung đầu của pha Báo trước');
+  co(1.02, '#000000');
+  assert.ok(ctx.render.denTam.some((d) => d.manh < 0.5), 'thân sáng dần, lúc đầu còn nhạt');
+  eel.attack = { ...at, phase: 'active', t: 0.02 };
+  assert.ok(co(2, '#FFC2B8'), 'tia tỏa ra ở khung đầu pha Đánh');
+  eel.attack = null;
+  assert.ok(!co(3, '#FF3B30'));
+});
+
+test('thương tích: qua 70% và 30% thì văng giọt, dưới 30% thì rỉ, chết thì tắt dần rồi hết', () => {
+  const thu = { ...con, hp: 10, maxHp: 10 };
+  const ctx = tao('TOL-603', { creatures: [thu] });
+  const dc = createDungCu(ctx, { calm: () => false });
+  const net = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === 'fill').length; };
+  net(1);
+  const o = [[8, false], [6.9, true], [5, false], [2.9, true]].map(([hp, can], i) => { thu.hp = hp; const t = 2 + i * 2; net(t); assert.equal(net(t + 0.05) > 0, can, `hp ${hp}`); return can; });
+  assert.equal(o.length, 4);
+  let ri = 0;
+  for (let t = 10; t < 11; t += 0.05) ri = Math.max(ri, net(t));
+  assert.ok(ri > 0, 'còn rỉ lâu sau khi trúng');
+  ctx.creatures = [];
+  net(14);
+  ctx.events.emit('creature:died', { id: 'm', speciesId: 'DL-G01', kg: 1, x: 4, z: 0 });
+  net(14.1);
+  assert.ok(net(14.2) > 0 && net(16) === 0);
+});
+
+test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo một lần, vỡ lõi không tràn kho hạt', () => {
+  for (let T = 6; T > 0.1; T -= 0.1) assert.ok((nhipLoi(T) - nhipLoi(T - 0.1)) / 0.1 <= 3.0001);
+  assert.ok(nhipLoi(0) === 0 && Math.abs(nhipLoi(2) - nhipLoi(2.0001)) < 0.001);
+  const than = { id: 'BS-1', speciesId: 'BS-1', part: 'body', x: 4, z: 0, radius: 1.4, hp: 100, maxHp: 100, state: 'alert' };
+  const boss = { id: 'BS-1', state: 'p2', x: 4, z: 0, radius: 1.4, exposed: false, exposedTime: 0, anchors: [], core: { x: 0, z: 9, attack: null } };
+  const ctx = tao('TOL-603', { creatures: [than], boss, tick: 50 });
+  ctx.map.scene = 'cinder';
+  const viec = [];
+  for (const o of c1.VfxProfile) if (o.Event.startsWith('boss:')) viec.push(o.Event);
+  assert.deepEqual([...new Set(viec)].sort(), ['beat', 'break', 'close', 'crack', 'death', 'deflect', 'exposed', 'hurt', 'open', 'recoil', 'regrow', 'roar'].map((k) => `boss:${k}`));
+  const dc = createDungCu(ctx, { calm: () => false });
+  const lenh = (dem) => { ctx.tick += 1; const t = ctx.tick / 50; const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === dem).length; };
+  assert.equal(lenh('fill') + lenh('ellipse'), 0, 'lõi đóng thì không có gì');
+  boss.exposed = true;
+  for (let T = 2.5; T > 0; T -= 0.02) { boss.exposedTime = T; lenh('fill'); }
+  assert.ok(lenh('fill') > 0);
+  Object.assign(boss, { exposed: false, exposedTime: 0 });
+  assert.ok(lenh('fill') > 0, 'khép');
+  for (let i = 0; i < 60; i++) lenh('fill');
+  assert.equal(lenh('fill'), 0);
+  Object.assign(boss, { state: 'dead' });
+  lenh('fill');
+  assert.ok(lenh('fill') > 20, 'lõi vỡ');
+  for (let i = 0; i < 100; i++) lenh('fill');
+  assert.equal(lenh('fill'), 0, 'tàn hết');
 });
 
 test('chớp nòng bám nòng lúc súng đang nâng lên, sau 0,15 giây thì thôi', () => {

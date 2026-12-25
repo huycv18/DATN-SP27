@@ -3,7 +3,7 @@
 import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { moHinhHud } from '../tools/logic.mjs';
-import { words, holdRing, tam, WHITE, AMBER, MUTED } from './bat.mjs';
+import { words, holdRing, tam, AMBER, MUTED } from './bat.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { MAU_CANVAS, MAU_HUD as H, phongHud } from '../ui/mau.mjs';
 
@@ -79,68 +79,68 @@ function drawPrompt(g, x, y, item) {
 
 // ---------- Phản hồi trên Scrapmaw ----------
 // Không thanh HP, không phase, không số neo (D-EXP-30): mọi thứ nằm trên con boss và quanh nó.
-// Thời lượng và số nấc nứt là số tạm. Chưa có tiếng: bản web chưa có hệ âm thanh.
+// Số nấc nứt là số tạm. Chưa có tiếng: bản web chưa có hệ âm thanh.
+// Ở đây chỉ nhận ra vừa có gì. Hiệu ứng do hieu-ung-song.mjs phát, số ở VfxProfile.csv (GD-121).
 
-const LIFE = { flash: 0.15, shards: 0.9, spark: 0.25, regrow: 0.9, death: 1.6 };
 const FIGHTING = new Set(['p1', 'transition', 'p2']);
 const crack = (c) => (c ? clamp(Math.ceil((1 - c.hp / c.maxHp) * 3 - 1e-9), 0, 3) : 0);
 
-// Trả hàm update(ctx): so với lần trước để biết vừa xảy ra gì. null khi không ở phòng boss.
+// Neo và thân lúc này, null khi không ở phòng boss.
+function xemBoss(ctx) {
+  const boss = ctx.boss;
+  if (!boss || ctx.map?.scene !== 'cinder') return null;
+  const byId = new Map((ctx.creatures ?? []).map((c) => [c.id, c]));
+  const body = byId.get(boss.id);
+  const anchors = boss.anchors.map((a) => {
+    const view = byId.get(`${boss.id}:${a.id}`);
+    return { key: `${boss.id}:${a.id}`, x: a.x, z: a.z, broken: a.broken, stage: a.broken ? 3 : crack(view), hp: view?.hp ?? (a.broken ? 0 : null) };
+  });
+  return { now: ctx.tick * DT, boss: { x: boss.x, z: boss.z, radius: boss.radius, state: boss.state }, body, anchors, core: boss.state === 'p2' ? { open: boss.exposed, stage: crack(body) } : null };
+}
+
+// Trả hàm update(ctx): so với lần trước để biết vừa xảy ra gì, mỗi việc báo một lần ở fx { kind, x, z, neo }. null khi không ở phòng boss.
 export function createBossFeedback() {
   let seen = null;
   let events = null;
   let hits = [];
-  let fx = [];
-  const forget = () => { seen = null; fx = []; hits = []; };
+  const forget = () => { seen = null; hits = []; };
   return function update(ctx) {
     if (ctx.events && ctx.events !== events) {
       events = ctx.events;
       events.on('creature:damage', ({ id } = {}) => hits.push(id));
     }
-    const boss = ctx.boss;
-    if (!boss || ctx.map?.scene !== 'cinder') { forget(); return null; }
-    const now = ctx.tick * DT;
+    const xem = xemBoss(ctx);
+    if (!xem) { forget(); return null; }
+    const { now, boss, body, anchors } = xem;
     if (seen && now < seen.now) forget();
-
-    const byId = new Map((ctx.creatures ?? []).map((c) => [c.id, c]));
-    const body = byId.get(boss.id);
-    const anchors = boss.anchors.map((a) => {
-      const view = byId.get(`${boss.id}:${a.id}`);
-      return { key: `${boss.id}:${a.id}`, x: a.x, z: a.z, broken: a.broken, stage: a.broken ? 3 : crack(view), hp: view?.hp ?? (a.broken ? 0 : null) };
-    });
-    const add = (kind, at, more) => fx.push({ kind, x: at.x, z: at.z, since: now, ...more });
+    const fx = [];
+    const add = (kind, at, neo = false) => fx.push({ kind, x: at.x, z: at.z, neo });
     const dropped = new Set();
     if (seen) {
       for (const a of anchors) {
         const old = seen.anchors.find((o) => o.key === a.key);
         if (!old) continue;
-        if (a.broken && !old.broken) { add('shards', a, { h: 1 }); add('recoil', boss, { radius: boss.radius }); dropped.add(a.key); }
-        else if (a.hp !== null && old.hp !== null && a.hp < old.hp) { add('flash', a, { h: 1.2, radius: 0.5 }); dropped.add(a.key); }
-        if (!a.broken && old.broken) add('regrow', a);
+        if (a.broken && !old.broken) { add('break', a, true); add('recoil', boss); dropped.add(a.key); }
+        else if (a.hp !== null && old.hp !== null && a.hp < old.hp) { add(a.stage > old.stage ? 'crack' : 'hurt', a, true); dropped.add(a.key); }
+        if (!a.broken && old.broken) add('regrow', a, true);
       }
-      if (body && seen.hp !== null && body.hp < seen.hp) { add('flash', boss, { h: FLY + 1.7, radius: 0.45 }); dropped.add(boss.id); }
-      if (boss.state === 'dead' && FIGHTING.has(seen.state)) add('death', seen.at, { radius: seen.at.radius });
-      if (boss.state === 'idle' && FIGHTING.has(seen.state)) for (const a of anchors) add('regrow', a);
-      // Trúng mà không mất máu (neo bắn bằng súng khác Tether, thân lúc lõi đóng): đạn dội tia.
+      if (body && seen.hp !== null && body.hp < seen.hp) { add('hurt', boss); dropped.add(ctx.boss.id); }
+      if (boss.state === 'dead' && FIGHTING.has(seen.state)) add('death', seen.at);
+      if (boss.state === 'idle' && FIGHTING.has(seen.state)) for (const a of anchors) add('regrow', a, true);
+      // Trúng mà không mất máu (neo bắn bằng súng khác Tether, thân lúc lõi đóng): đạn dội tia ở mặt quay về người bắn.
       const from = ctx.player;
       for (const id of new Set(hits)) {
-        const target = id === boss.id ? { x: boss.x, z: boss.z, radius: boss.radius } : anchors.find((a) => a.key === id);
+        const neo = anchors.find((a) => a.key === id);
+        const target = id === ctx.boss.id ? boss : neo;
         if (!target || dropped.has(id) || !from) continue;
         const d = Math.hypot(from.x - target.x, from.z - target.z) || 1;
         const r = target.radius ?? 0.5;
-        add('spark', { x: target.x + ((from.x - target.x) / d) * r, z: target.z + ((from.z - target.z) / d) * r }, { h: id === boss.id ? FLY + 0.9 : 0.8 });
+        add('deflect', { x: target.x + ((from.x - target.x) / d) * r, z: target.z + ((from.z - target.z) / d) * r }, !!neo);
       }
     }
     hits = [];
-    seen = { now, state: boss.state, hp: body?.hp ?? null, at: { x: boss.x, z: boss.z, radius: boss.radius }, anchors };
-    fx = fx.filter((f) => now - f.since < LIFE[f.kind === 'recoil' ? 'spark' : f.kind]);
-    return {
-      now,
-      boss: { x: boss.x, z: boss.z, radius: boss.radius, state: boss.state },
-      anchors,
-      core: boss.state === 'p2' ? { open: boss.exposed, stage: crack(body) } : null,
-      fx: fx.map((f) => ({ ...f, age: (now - f.since) / LIFE[f.kind === 'recoil' ? 'spark' : f.kind] })),
-    };
+    seen = { now, state: boss.state, hp: body?.hp ?? null, at: { x: boss.x, z: boss.z }, anchors };
+    return { ...xem, fx };
   };
 }
 
@@ -168,59 +168,12 @@ function cracks(g, p, size, stage) {
   }
 }
 
-// Vòng tròn trên mặt tầng, theo đúng phép chiếu.
-function groundRing(g, cam, x, z, r, color, width, alpha) {
-  const points = Array.from({ length: 25 }, (_, i) => cam.toScreen(x + Math.cos((i / 24) * TURN) * r, z + Math.sin((i / 24) * TURN) * r, 0.1));
-  g.globalAlpha = clamp(alpha, 0, 1);
-  line(g, points, color, width);
-  g.globalAlpha = 1;
-}
-
-const EFFECT = {
-  flash(g, cam, f, k) { g.globalAlpha = 1 - f.age; disc(g, cam.toScreen(f.x, f.z, f.h), 108 * f.radius * k, '#FFFFFF'); g.globalAlpha = 1; }, // vật cảnh
-  // Mảnh văng từ neo vỡ.
-  shards(g, cam, f, k) {
-    g.globalAlpha = 1 - f.age;
-    for (let i = 0; i < 9; i++) {
-      const a = (i * TURN) / 9;
-      const out = 0.3 + f.age * 1.8;
-      const p = cam.toScreen(f.x + Math.cos(a) * out, f.z + Math.sin(a) * out, Math.max(0, f.h + 1.6 * f.age - 2.6 * f.age * f.age));
-      g.fillStyle = i % 2 ? '#B8B8C8' : AMBER; // vật cảnh
-      g.fillRect(p.x - 7 * k, p.y - 7 * k, 14 * k, 14 * k);
-    }
-    g.globalAlpha = 1;
-  },
-  // Boss giật lùi: vòng chấn quanh thân.
-  recoil(g, cam, f) { groundRing(g, cam, f.x, f.z, f.radius * (1 + f.age * 1.4), WHITE, 6, 1 - f.age); },
-  spark(g, cam, f, k) {
-    const p = cam.toScreen(f.x, f.z, f.h);
-    for (let i = 0; i < 5; i++) {
-      const a = (i * TURN) / 5 + 0.3;
-      const out = (10 + 26 * f.age) * k;
-      line(g, [{ x: p.x + Math.cos(a) * out * 0.4, y: p.y + Math.sin(a) * out * 0.4 }, { x: p.x + Math.cos(a) * out, y: p.y + Math.sin(a) * out }], MUTED, 3);
-    }
-  },
-  // Neo mọc lại, đèn sáng lại.
-  regrow(g, cam, f) { groundRing(g, cam, f.x, f.z, 1.4 - f.age, AMBER, 5, 1 - f.age * 0.5); },
-  // Thân rã, đèn tắt dần.
-  death(g, cam, f, k) {
-    g.globalAlpha = 1 - f.age;
-    for (let i = 0; i < 12; i++) {
-      const a = (i * TURN) / 12;
-      const out = f.radius * (0.4 + f.age * 1.6);
-      const h = Math.max(0, FLY + 0.9 + (i % 3) * 0.3 - f.age * 1.8);
-      disc(g, cam.toScreen(f.x + Math.cos(a) * out, f.z + Math.sin(a) * out, h), (14 - 8 * f.age) * k, i % 4 ? SHELL : AMBER);
-    }
-    g.globalAlpha = 1;
-  },
-};
-
-// coHinh: thân và neo đã có hình của Art thì chỉ vẽ hiệu ứng, không vẽ nứt, cáp và vỏ lõi bằng khối.
-function drawBoss(g, cam, view, coHinh) {
+// Nứt, cáp và vỏ lõi bằng khối, chỉ dùng khi thân và neo chưa có hình của Art.
+function drawBoss(g, cam, view) {
   const k = cam.scale();
   const { boss, now } = view;
   const anchorTop = creatureHeight({ part: 'anchor' });
-  for (const a of coHinh ? [] : view.anchors) {
+  for (const a of view.anchors) {
     const top = cam.toScreen(a.x, a.z, a.broken ? 0.2 : anchorTop);
     if (!a.broken) {
       cracks(g, top, 34 * k, a.stage);
@@ -237,14 +190,7 @@ function drawBoss(g, cam, view, coHinh) {
       line(g, [at(1, 0.2), at(0.85, 0.05), at(0.7, 0.02)], color, width);
     }
   }
-  if (boss.state === 'transition') {
-    // Gầm: hai vòng lan ra liên tục.
-    for (const offset of [0, 0.5]) {
-      const t = (now * 1.6 + offset) % 1;
-      groundRing(g, cam, boss.x, boss.z, boss.radius * (1 + t * 2), AMBER, 5, 1 - t);
-    }
-  }
-  if (view.core && !coHinh) {
+  if (view.core) {
     // Vỏ lõi là bốn góc phần tư: khép kín thành một nắp, mở thì tách bốn phía để lộ lõi sáng.
     const top = cam.toScreen(boss.x, boss.z, FLY + creatureHeight({ part: 'body' }));
     const { open, stage } = view.core;
@@ -266,15 +212,13 @@ function drawBoss(g, cam, view, coHinh) {
     }
     if (open) cracks(g, top, size * 0.55, stage);
   }
-  for (const f of view.fx) EFFECT[f.kind](g, cam, f, k);
 }
 
 // Phần vẽ gọi một lần mỗi khung, sau cảnh, cả ở Bay thử lẫn chế độ Chơi.
 export function createNhac() {
-  const bossFeedback = createBossFeedback();
   return (g, cam, ctx, coHinh = false) => {
-    const boss = bossFeedback(ctx);
-    if (boss) drawBoss(g, cam, boss, coHinh);
+    const boss = coHinh ? null : xemBoss(ctx);
+    if (boss) drawBoss(g, cam, boss);
     const view = moHinhNhac(ctx);
     if (view?.giu) {
       const p = cam.toScreen(view.giu.x, view.giu.z, 0.5);

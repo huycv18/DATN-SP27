@@ -112,7 +112,7 @@ export function drawCreature(g, cam, c, time) {
 // Con vật vẽ bằng ảnh: thêm viền màu đòn lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
 export function drawCreatureCue(g, cam, c) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
-  if (c.attack) ring(g, cam, c.x, c.z, c.radius, { stroke: mauDon(c.attack), width: 4, h: y0 });
+  if (c.attack && c.attack.phase !== 'recover') ring(g, cam, c.x, c.z, c.radius, { stroke: mauDon(c.attack), width: 4, h: y0 });
 }
 
 function drawFacing(g, cam, c, top) {

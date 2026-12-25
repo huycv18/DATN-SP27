@@ -65,6 +65,15 @@ const HAT = {
     g.fillStyle = o.mau; g.fill();
     g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, o.c * 0.22)); g.stroke();
   },
+  Crystal(g, o) { // mảnh tinh thể: thoi dài hai mặt sáng tối, xoay
+    const a = o.hat * TAU + (o.hat - 0.5) * 7 * o.p;
+    const [c, s] = [Math.cos(a) * o.c, Math.sin(a) * o.c];
+    const d = [[c, s], [-s * 0.42, c * 0.42], [-c, -s], [s * 0.42, -c * 0.42]];
+    const ve = (ds) => { g.beginPath(); for (const [x, y] of ds) g.lineTo(o.x + x, o.y + y); g.closePath(); };
+    ve(d); g.fillStyle = o.mau; g.fill();
+    g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, o.c * 0.2)); g.stroke();
+    ve(d.slice(0, 3)); g.fillStyle = o.vien; g.fill();
+  },
   Puff(g, o) { // cụm bụi hay khí: ba thùy, mảng phẳng, viền là màu cuối dải thay nét mực để ra khí chứ không ra sỏi
     g.globalAlpha *= 0.82;
     da(g, o, 18, (i) => 0.82 + 0.18 * Math.abs(Math.cos((i / 18) * Math.PI * 3)));
@@ -116,6 +125,14 @@ const HAT = {
       if (net === 0) { g.strokeStyle = MUC; g.lineWidth = 0.055 * o.k; g.stroke(); continue; }
       g.fillStyle = net === 1 ? o.mau : '#FFFFFF'; // vật cảnh
       g.fill();
+    }
+  },
+  Wave(g, o) { // vòng lan trên mặt sàn, theo đúng phép chiếu
+    for (let net = 0; net < 2; net++) {
+      const day = Math.max(2, 0.07 * o.k * (1 - o.p * 0.6));
+      g.strokeStyle = net ? o.mau : MUC;
+      g.lineWidth = net ? day : day * 1.8;
+      g.beginPath(); g.ellipse(o.x, o.y, o.c * o.sx, o.c * o.sy, 0, 0, TAU); g.stroke();
     }
   },
   Claw(g, o) { // ba ngón ngàm của Plasma Tether lóe sáng, chụm về giữa
@@ -276,8 +293,22 @@ const DAY = {
       }
     }
   },
-  // Hồ quang: đường gãy khúc nối đúng hai kẹp đang bám, đổi dáng 8 lần mỗi giây.
-  Arc(g, a, b, h) {
+  // Vạch trên sàn qua các điểm h.net (px): vạch báo đòn. h.nhon: vuốt nhọn dần về điểm đầu, là vệt quét.
+  Mark(g, a, b, h) {
+    const n = h.net.length - 1;
+    for (let net = 0; net < 2; net++) {
+      g.strokeStyle = net ? h.mau : MUC;
+      for (let i = 0; i < (h.nhon ? n : 1); i++) {
+        const day = h.co * (h.nhon ? (i + 1) / n : 1);
+        g.lineWidth = net ? day : day + 0.04 * h.k;
+        g.beginPath();
+        for (const [x, y] of h.nhon ? h.net.slice(i, i + 2) : h.net) g.lineTo(x, y);
+        g.stroke();
+      }
+    }
+  },
+  // Tia điện: đường gãy khúc, đổi dáng 8 lần mỗi giây.
+  Bolt(g, a, b, h) {
     const [dx, dy] = [b.x - a.x, b.y - a.y];
     const L = Math.hypot(dx, dy) || 1;
     const nhip = h.yen ? 0 : Math.floor(h.t * 8);
@@ -291,6 +322,12 @@ const DAY = {
       }
       g.stroke();
     }
+  },
+  // Hồ quang: tia điện nối đúng hai kẹp đang bám.
+  Arc(g, a, b, h) {
+    DAY.Bolt(g, a, b, h);
+    const [dx, dy] = [b.x - a.x, b.y - a.y];
+    const L = Math.hypot(dx, dy) || 1;
     for (const [o, d] of [[a, -1], [b, 1]]) { // kẹp: thân thép và hai ngàm chĩa vào nhau
       const [ux, uy] = [(dx / L) * d, (dy / L) * d];
       for (const [mau, w] of [[MUC, 0.17], ['#C9D0E0', 0.11]]) { // vật cảnh
@@ -381,7 +418,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     const neo = d.Anchor === 'Muzzle' ? a : b;
     const goc = Math.atan2(b.z - a.z, b.x - a.x) + d.huong + xoay + (ngau() - 0.5) * d.toe;
     const v = d.toc * (d.so > 1 ? 0.55 + 0.45 * ngau() : 1);
-    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null;
+    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1;
     o.den = den && d.LightRadius > 0;
     o.d = d; o.luc = gio + d.cho; o.hat = ngau();
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
@@ -425,20 +462,20 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
     /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
-     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. */
+     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
     phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
         for (let i = 0, n = DAY[d.Shape] ? 1 : calm() ? Math.ceil(d.so / 2) : d.so; i < n; i++) sinh(d, a, b, 0, i === 0, them);
       }
     },
-    /** Kéo dài: gọi mỗi khung lúc còn diễn ra. Dáng nối vẽ ngay, dáng hạt thì Count là số hạt mỗi giây. */
+    /** Kéo dài: gọi mỗi khung lúc còn diễn ra. Dáng nối vẽ ngay, dáng hạt thì Count là số hạt mỗi giây. them.dam: độ đậm của quầng và đèn, 0 tới 1. */
     giu(g, event, nguon, ket, a, b, dt, them) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
-        if (d.LightRadius > 0) sang.push({ x: b.x, z: b.z, h: b.h, tam: d.LightRadius, mau: d.mau[0], manh: 1 });
+        if (d.LightRadius > 0) sang.push({ x: b.x, z: b.z, h: b.h, tam: d.LightRadius, mau: d.mau[0], manh: them?.dam ?? 1 });
         if (DAY[d.Shape]) { g.save(); g.lineCap = g.lineJoin = 'round'; noi(g, d, a, b, 0, gio, them); g.restore(); continue; }
-        if (d.LightRadius > 0) { const [x, y] = [mx(b.x, b.z, b.h), my(b.x, b.z, b.h)]; toa(g, d, x, y, x, y, d.LightRadius * 0.5, 0.8); }
+        if (d.LightRadius > 0) { const [x, y] = [mx(b.x, b.z, b.h), my(b.x, b.z, b.h)]; toa(g, d, x, y, x, y, d.LightRadius * 0.5, 0.8 * (them?.dam ?? 1)); }
         d.don += d.so * Math.min(dt, 0.1) * (calm() ? 0.5 : 1);
         for (; d.don >= 1; d.don -= 1) sinh(d, a, b, calm() ? 0 : ((d.SpinDegPerSec ?? 0) * Math.PI * gio) / 180);
       }
@@ -478,6 +515,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
         O.vien = d.mau[NAC - 1]; O.img = o.img; O.canh = o.canh; O.co = d.co;
         O.p = p; O.t = t; O.k = C.k; O.hat = o.hat; O.mau = d.mau[Math.min(NAC - 1, Math.floor(p * NAC))];
         O.c = (d.co + (d.het - d.co) * p) * C.k * (d.so > 1 ? 0.7 + 0.3 * o.hat : 1);
+        if (d.Shape === 'Wave') { O.c *= o.lon; O.sx = Math.hypot(C.xx, C.zx) / C.k; O.sy = Math.hypot(C.xy, C.zy) / C.k; }
         if (o.den) { const [x0, y0] = [mx(o.x, o.z, o.h), my(o.x, o.z, o.h)]; toa(g, d, x0, y0, x0, y0, d.LightRadius * 0.5, 1 - p); }
         if (O.c > 0) HAT[d.Shape](g, O);
       }

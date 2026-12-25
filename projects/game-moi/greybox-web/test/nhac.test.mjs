@@ -59,28 +59,29 @@ const arena = () => {
 const step = (update, ctx, ticks = 1) => { ctx.tick += ticks; return update(ctx); };
 const kinds = (v) => v.fx.map((f) => f.kind).sort();
 
-test('neo: mất máu thì lóe và nứt theo ba nấc, trúng mà không mất máu thì dội tia, vỡ thì văng mảnh và giật lùi', () => {
+test('neo: mất máu thì báo mất máu và nứt theo ba nấc, trúng mà không mất máu thì dội tia, vỡ thì văng mảnh và giật lùi', () => {
   const { ctx, list } = arena();
   const update = createBossFeedback();
   assert.deepEqual(kinds(step(update, ctx)), []);
   list[0].hp = 80;
   ctx.events.emit('creature:damage', { id: list[0].id });
   let v = step(update, ctx);
-  assert.deepEqual(kinds(v), ['flash']);
+  assert.deepEqual(kinds(v), ['crack'], 'sang nấc nứt mới');
   assert.deepEqual(v.anchors.map((a) => a.stage), [1, 0]);
-  for (const [hp, stage] of [[60, 1], [59, 2], [30, 2], [29, 3]]) {
+  for (const [hp, stage, viec] of [[60, 1, 'hurt'], [59, 2, 'crack'], [30, 2, 'hurt'], [29, 3, 'crack']]) {
     list[0].hp = hp;
-    assert.equal(step(update, ctx).anchors[0].stage, stage, `hp ${hp}`);
+    v = step(update, ctx);
+    assert.deepEqual([v.anchors[0].stage, kinds(v)], [stage, [viec]], `hp ${hp}`);
   }
   step(update, ctx, 100);
   ctx.events.emit('creature:damage', { id: list[1].id });
   v = step(update, ctx);
-  assert.deepEqual(kinds(v), ['spark']);
+  assert.deepEqual(kinds(v), ['deflect']);
   step(update, ctx, 100);
   ctx.boss.anchors[0].broken = true;
   ctx.creatures.splice(1, 1);
   v = step(update, ctx);
-  assert.deepEqual(kinds(v), ['recoil', 'shards']);
+  assert.deepEqual(kinds(v), ['break', 'recoil']);
   assert.deepEqual(kinds(step(update, ctx, 100)), []);
 });
 
@@ -91,13 +92,13 @@ test('lõi đóng thì đạn dội, lõi mở và trúng thì lóe. Hạ, bỏ 
   ctx.boss.state = 'p2';
   ctx.events.emit('creature:damage', { id: 'BS-1' });
   let v = step(update, ctx);
-  assert.deepEqual([v.core.open, kinds(v)], [false, ['spark']]);
+  assert.deepEqual([v.core.open, kinds(v)], [false, ['deflect']]);
   step(update, ctx, 100);
   ctx.boss.exposed = true;
   body.hp = 150;
   ctx.events.emit('creature:damage', { id: 'BS-1' });
   v = step(update, ctx);
-  assert.deepEqual([v.core.open, v.core.stage, kinds(v)], [true, 1, ['flash']]);
+  assert.deepEqual([v.core.open, v.core.stage, kinds(v)], [true, 1, ['hurt']]);
   step(update, ctx, 100);
   ctx.boss.state = 'dead';
   assert.deepEqual(kinds(step(update, ctx)), ['death']);

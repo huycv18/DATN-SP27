@@ -2,6 +2,7 @@
 import { banTay, dauNong } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
 import { createHieuUngNguoi } from './hieu-ung-nguoi.mjs';
+import { createHieuUngSong } from './hieu-ung-song.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { raySolid } from '../gear/geometry.mjs';
 import { weaponStats } from '../gear/c1.mjs';
@@ -107,6 +108,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let gio = 0;
   const vfx = createVfx(ctx, { calm, makeCanvas });
   const nguoi = createHieuUngNguoi(ctx, vfx, { calm, makeCanvas });
+  const song = createHieuUngSong(ctx, vfx, { calm });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
   let khoan = null; // node đang khoan ở khung trước
@@ -233,6 +235,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       if (ctx.render) ctx.render.denTam = vfx.den(); // GD-120, đặt trước lúc phủ sáng
       if (cua) capNguon(cua);
       cua = null;
+      song.duoi(g, cam, time);
       vfx.ve(g, 'Under');
     },
     /** Trong trạm và ở cảng không có súng: chỉ vẽ hiệu ứng của cảnh. */
@@ -262,6 +265,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       }
       const tru = pl?.hold?.type === 'socket' && ctx.map?.doors?.find((d) => d.id === pl.hold.targetId)?.socket;
       if (tru) vfx.giu(g, 'socket:hold', 'TOL-401', null, kep(tru, -1), kep(tru, 1), Math.max(0, time - gioVe));
+      song.tren(g, cam);
       nguoi.ve(g, cam, pl, time, Math.max(0, time - gioVe));
       const dau = pl && dauDungCu(cam, ngam(pl), dungCuCam(ctx));
       if (dau) sung(g, cam, pl, dau, time);
