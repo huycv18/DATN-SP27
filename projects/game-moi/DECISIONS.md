@@ -1060,3 +1060,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead: "Giữ luật cũ" (GD-125). Quái không sinh lại trong cùng chuyến, D-EXP-50 vẫn LOCKED, `RespawnWithinExpedition` = false. Bỏ ý "sau 90 giây có nhóm mới" mà GDM đã ghi trong đề giao Dev 5.
 - Lead: "tăng thêm hiệu ứng lập loè và chớp sáng đi" (GD-126). GDM chốt thử (PROPOSED): đèn chập dày gấp khoảng hai lần, tối đa 4 nguồn mỗi khung, thêm kiểu Chớp ở dây đứt và Chớp xa sau mây. Giữ giới hạn 3 lần mỗi giây trên mảng rộng và mục Giảm nhấp nháy. Chi tiết ở brief đợt 37, bước 3.
 - Lead: gác lại phần trình chiếu đồ án (GD-117). Giữ sáu cảnh và video 80 giây hiện có, không thêm cảnh Cảng, không quay lại cho tới khi Lead mở lại.
+- Lead: "Triển khai SFX nào tôi muốn game có lồng tiếng". Mở SFX (GD-127) và lồng tiếng (GD-128), thay ý chưa cần âm thanh trước đây. Nhạc nền chưa mở. SFX tự tạo bằng script, làm 18 âm mẫu cho Lead nghe trước. Nguồn giọng chờ Lead quyết. Đề ở `briefs/dot41-am-thanh.md`.
