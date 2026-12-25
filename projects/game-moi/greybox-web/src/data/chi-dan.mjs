@@ -1,7 +1,6 @@
 // Chữ chỉ dẫn người mới (ban-giao/greybox-web/demo-d4.md mục 6). Mã tut.* chép nguyên văn từ strings/strings.tsv, test so lại.
 // {tên} là phím, đổi thành ô phím lúc vẽ.
 export const CHU = {
-  'tut.t30': 'Bấm {skip} để bỏ qua cảnh',
   'tut.t02': 'Mục tiêu ở góc phải, {notebook} Sổ tay',
   'tut.t03': 'Chọn đồ ở Cửa khí rồi Sẵn sàng',
   'tut.t04': '{move} để bay tới vòng sáng',
@@ -29,7 +28,7 @@ export const CHU = {
   'tut.t22': 'Tàu chờ có hạn, xem thanh trên tàu',
   'tut.t26': 'Xem phần Mất để biết đã phí gì',
 };
-export const PHIM = { skip: 'Esc', notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
+export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
 
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',

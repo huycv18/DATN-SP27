@@ -311,7 +311,7 @@ function bangMay(g, m) {
   for (const [ten, v] of m.nhiet ? [['Nhiệt', m.nhiet], ['Chất thải', m.thai]] : []) {
     y += BANG.dong;
     const mauV = v.nguy ? NGUY : v.chu ? CANH : MAU.chu;
-    const [x0, rong] = [x + 126, w - 240];
+    const [x0, rong] = [x + 126, w - 248];
     chu(g, ten, x + 20, y, { vien: false });
     thanhNgang(g, x0, y - 7, rong, v.ti, mauV);
     g.fillStyle = MAU.chuPhu;

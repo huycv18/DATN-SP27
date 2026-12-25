@@ -58,7 +58,6 @@ export const BUOC = [
   { id: 'tut.t06', giay: GIAY_DOC, khi: (s) => bay(s) && s.ctx.trip.time > 15, xong: (s) => s.dem.nhat > 0 },
   // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
   { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
-  { id: 'tut.t30', khi: man('tinhday'), xong: (s) => s.man !== 'tinhday' && s.g.where === 'station' && s.lucBuoc['tut.t30'] > 0 },
   { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04, xong: (s) => s.man === 'bando' },
   { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0 && !duSua(s), xong: (s) => s.g.tripIndex > 0 },
