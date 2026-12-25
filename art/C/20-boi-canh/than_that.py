@@ -42,9 +42,9 @@ def xuat():
         while raw[e] in "0123456789.": e += 1
         raw = raw[:j] + str(PX) + raw[e:]
     json.loads(raw); f.write_bytes(raw.encode("utf8")); r = sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8"); print(r.stdout[-160:])
-def commit(loi):
+def commit(loi, khoa=VE, kb="khai-bao-D1.json", hinh=None):
     P = "projects/game-moi/greybox-web/anh/"; g = lambda *a, i=None: sp.run(["git", *a], cwd=G, capture_output=True, check=True, input=i).stdout; assert not g("diff", "--cached", "--name-only").strip()
     raw = g("show", f"HEAD:{P}bang-anh.json").decode("utf8"); h = json.loads(raw); w = json.loads((A / "bang-anh.json").read_text("utf8"))
-    for k in VE: h["images"][k] = w["images"][k]
-    g("add", "--", P + "khai-bao-D1.json", *(P + f.name for f in RA.glob("*.webp"))); s = g("hash-object", "-w", "--stdin", i=(json.dumps(h, ensure_ascii=False, indent=1) + "\n").encode("utf8")).decode().strip(); g("update-index", "--cacheinfo", f"100644,{s},{P}bang-anh.json"); g("commit", "-q", "-m", loi, "-m", "Co-Authored-By: Claude <noreply@anthropic.com>"); print(g("show", "--stat", "--oneline", "HEAD").decode("utf8")[-400:])
+    for k in khoa: h["images"][k] = w["images"][k]
+    g("add", "--", P + kb, *(P + f for f in (hinh or [v.name for v in RA.glob("*.webp")]))); s = g("hash-object", "-w", "--stdin", i=(json.dumps(h, ensure_ascii=False, indent=1) + "\n").encode("utf8")).decode().strip(); g("update-index", "--cacheinfo", f"100644,{s},{P}bang-anh.json"); g("commit", "-q", "-m", loi, "-m", "Co-Authored-By: Claude <noreply@anthropic.com>"); print(g("show", "--stat", "--oneline", "HEAD").decode("utf8")[-400:])
 if __name__ == "__main__": {"dung": dung, "xuat": xuat}[sys.argv[1]]() if len(sys.argv) < 3 else commit(sys.argv[2])
