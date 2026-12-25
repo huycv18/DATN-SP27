@@ -1044,3 +1044,5 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM chốt thử (PROPOSED): đi trong trạm 3,0 u/s thay 5,5, Cảng giờ giao thương 4,0. Bước chân chạy theo quãng đường. Khung phòng nhỏ 5,1 thay 4,2, đổi trong 0,9 giây thay 0,4. Brief dot36.
 - Ánh sáng làm ba nơi mẫu cho Lead xem trước khi làm cả map. Brief dot37.
 - Lead yêu cầu thêm hệ thống VFX: "đường đạn, năng lượng,...". GDM chốt hướng (PROPOSED): cùng nét mực và mảng phẳng của game, mỗi loại năng lượng một dáng riêng, chỉ đổi hình, không đổi luật tính trúng. Brief dot38 (GD-121).
+- GDM soi bản 101: chân đã bám sàn, còn tay duỗi thẳng ra trước và người khom thấp nên trả lại dáng. Thêm hai nhịp: đi bộ 1,8 u/s, giữ hướng 1 giây thì chạy nhẹ 3,0 u/s (PROPOSED). Cảng 4,75 u/s thay 4,0 vì ở 4,0 mô phỏng mất tới 9,8% khách.
+- GDM duyệt mẫu ánh sáng trong game ở Trung tâm và phòng Scrapmaw, bến Ember phải sáng nguồn chính hơn. Chờ Lead xem rồi áp cả map (GD-120).

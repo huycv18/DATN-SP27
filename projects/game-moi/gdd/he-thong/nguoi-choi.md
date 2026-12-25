@@ -300,7 +300,7 @@ Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau.
 ### 2.8 Trong trạm
 
 1. Trạm một tầng, cụm module quanh trung tâm, nhìn bằng cùng camera (LOCKED D-C1-18, D-ST-06). Nhân vật đi bộ 8 hướng trên mặt phẳng, quay mặt theo hướng đi, không ngắm, không nhảy, không leo.
-2. Tốc độ đi 5,5 u/s mọi hướng (REFERENCE).
+2. Bắt đầu bước là đi bộ 1,8 u/s, giữ hướng liền 1 giây thì chuyển dần sang chạy nhẹ 3,0 u/s (PROPOSED, Lead trả lại 5,5 u/s vì quá nhanh, 2026-12-25). Cảng trong giờ giao thương chạy 4,75 u/s ngay, bưng thùng còn 85%. Bước chân khớp quãng đường, chân trụ không trượt quá 0,05 u. Số ở `StationMovement`.
 3. Trong trạm không có Oxy, không Ngạt, không sát thương, không dùng trang bị.
 4. Kho, Xưởng, Shop, Giờ giao thương (cầm thành phẩm giao tàu và bảy hoạt động) theo [tram-va-cang.md](tram-va-cang.md). Người chơi làm tay toàn bộ ở MVP.
 5. Người chơi không va chạm nhau, đi xuyên nhau.
@@ -377,7 +377,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | ExtractionProfile | BeaconCount, phát hiện, kích, hủy, giữ | 1, 30 u, 1,5 u, 2,5 u, 5 giây | REFERENCE |
 | ExtractionProfile | CorridorWidth, ReturnTransitionDuration | TBD | TBD-07 |
 
-Tham số chỉ ở file này (REFERENCE, giữ từ GDD cũ): bán kính va chạm 0,4 u, đảo chiều 1,5 lần, tự gỡ kẹt 2 giây, tốc độ đi trong trạm 5,5 u/s. Đệm input Dash 0,12 giây là PROTOTYPE. Số camera ở `ky-thuat.md`.
+Tham số chỉ ở file này (REFERENCE, giữ từ GDD cũ): bán kính va chạm 0,4 u, đảo chiều 1,5 lần, tự gỡ kẹt 2 giây, tốc độ đi trong trạm theo mục 2.8. Đệm input Dash 0,12 giây là PROTOTYPE. Số camera ở `ky-thuat.md`.
 
 Công thức:
 

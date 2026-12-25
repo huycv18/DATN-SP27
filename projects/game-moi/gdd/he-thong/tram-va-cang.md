@@ -930,7 +930,7 @@ Số chương 1 lấy từ [bộ số chương 1](../../config/chuong-1/README.m
 | `Reputation.ServiceFailureRP` | -2 | PROPOSED | Phạt nhẹ hơn | Phạt nặng hơn, người chơi ngại nhận |
 | `Reputation.MinRP` | 0 | PROTOTYPE | Không áp dụng | Không áp dụng |
 | `PortLayout.FabricatorCount` | 1 máy | LOCKED | Không đổi | Không đổi |
-| `StationMovement.MoveSpeed` | 5.5 u mỗi giây | REFERENCE | Cảng nhỏ lại | Đường đi thành gánh nặng |
+| `StationMovement.MoveSpeed` | 3,0 u mỗi giây trong trạm, 4,75 ở Cảng giờ giao thương | PROPOSED | Cảng nhỏ lại | Đường đi thành gánh nặng |
 | `StationMovement.TeammateCollision` | false | LOCKED | Không đổi | Không đổi |
 | `ShopEntry.DailyStockLimit` | 8, 8, 4, 4, 2, 2 tùy món, bảng ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md) mục 3.2 | PROPOSED | Shop thay Expedition | Vật tư khan |
 | `Repair.AnimationDuration` | trống | TBD-21 | Đợi lâu | Sửa khoang thiếu cảm giác |
