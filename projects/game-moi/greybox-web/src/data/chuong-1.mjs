@@ -14,7 +14,7 @@ export const BANG = [
   // Lớp môi trường trôi và hệ số chậm khi trúng đòn, yếu máu, bị kéo (đợt 26)
   'FloatProfile', 'FloatRule', 'CreatureSlow', 'RecoilProfile',
   // Không gian đổi theo khoảng cách tới Ember (GD-113)
-  'SpaceMood', 'SpaceZoneTint',
+  'SpaceMood', 'SpaceZoneTint', 'SceneLight', 'LightSource',
 ];
 
 const doiKieu = (s) => {

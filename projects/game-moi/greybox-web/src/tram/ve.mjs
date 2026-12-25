@@ -8,6 +8,7 @@ import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh } from '../render/canh.mjs';
+import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
 
@@ -143,7 +144,7 @@ function nhacE(g, x, day, chu) {
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
  * dat(cam, khóa, { x, z }, trạng thái): đặt hình NPC, như dat của drawPort. sauCanh: gọi khi xong cảnh, trước chữ và dấu.
  */
-export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null, canh = () => [] } = {}) {
+export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null, canh = () => [], anhSang = null } = {}) {
   const t = ctx.tram;
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
@@ -173,6 +174,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));
   const cong = () => { if (!mucDen()) return; g.globalCompositeOperation = 'lighter'; veLop(lop('sang')); g.globalCompositeOperation = 'source-over'; };
   const tachLop = ds.length > 0;
+  const noiSang = tachLop ? anhSang?.noi(maNay) : null;
   g.fillStyle = tachLop ? '#191628' : MAU.nenTram; // vật cảnh: chỗ tranh phòng chưa phủ tới thì tối như ngoài vách
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
   const nenTram = tachLop ? null : tranhNen(ctx.game); // ghép tranh cũ mất cả trăm ms, có cảnh tách lớp thì thôi
@@ -182,6 +184,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
     veLop(lop('ngoai'));
     veLop(lop('san'));
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), vatTron(me.x, me.z, 0.2, 1)], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
@@ -209,7 +212,11 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const nguc = chieu(me.x, me.z);
   nguc[1] -= 60;
   if (truoc.some(({ box }) => nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1)) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
-  if (tachLop) { veLop(lop('L0')); cong(); }
+  if (tachLop) {
+    veLop(lop('L0'));
+    anhSang?.phu(cam, noiSang, { phong: noiSang && nocPhong(t.phong ? PHONG[t.phong].kh : 'HUB', t.phong ? PHONG[t.phong].kh : 'HUB').dinh, giu: [{ x: me.x, z: me.z, r: 0.9, manh: 0.3 }] }, time);
+    cong();
+  }
   // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới.
   const conMo = doi.truoc && !dungYen ? 1 - (time - doi.luc) / MO : 0;
   if (conMo > 0) {

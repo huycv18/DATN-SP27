@@ -30,6 +30,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
+import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
@@ -249,6 +250,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, hinh: (ten) => findImage([ten]) });
+  const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
   const voNode = createVoNode({ ctx, makeCanvas, calm: giamChuyenDong, itNhay });
   let gioVe = 0;
@@ -1020,7 +1022,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
-        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []) });
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: nhanSang, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
@@ -1110,6 +1112,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         for (const m of canhNay.nen) if (visible(m.box)) canh.mon(cam, m, P, time);
         painter.night = 0;
       }
+      // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
+      const maSang = phongNay ? c.map.zones?.find((z) => pl && pl.x >= z.minX && pl.x <= z.maxX && pl.z >= z.minZ && pl.z <= z.maxZ)?.id : canhNay && c.map?.spawn && Math.hypot(cam.x - c.map.spawn.x, cam.z - c.map.spawn.z) < 14 ? 'BEN-EMBER' : null;
+      const noiSang = maSang ? anhSang.noi(maSang) : null;
+      if (noiSang) {
+        const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
+        const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor').map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
+        anhSang.bong(cam, noiSang, [...mon, ...tron, ...(pl ? [vatTron(pl.x, pl.z, 0.2, 1)] : [])], time);
+      }
       if (c.map) floor(cam, c.map);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
@@ -1164,6 +1174,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
+      if (noiSang) {
+        const z = phongNay && c.map.zones.find((v) => v.id === maSang);
+        const giu = [...(ctx.creatures ?? []).map((v) => ({ x: v.x, z: v.z, r: v.radius * 2.2, manh: 0.45 })), ...dropsHere().map((v) => ({ x: v.x, z: v.z, r: 0.9, manh: 0.7 })), ...(c.map.nodes ?? []).filter((v) => !v.done).map((v) => ({ x: v.x, z: v.z, r: 1.3, manh: 0.5 })), ...(pl ? [{ x: pl.x, z: pl.z, r: 1, manh: 0.35 }] : [])];
+        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, giu, mu: pl }, time);
+      }
       if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
