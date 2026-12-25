@@ -39,7 +39,9 @@ class Tranh:
     def dan(k, im, x, y, mo=1., nhoe=0.):
         a = np.asarray(im.convert("RGBA"), np.float32); m = a[..., 3] / 255; m = (nd.gaussian_filter(m, nhoe) if nhoe else m) * mo; x = round(x) + k.d[0]; y = round(y) + k.d[1]; z = np.s_[y:y + a.shape[0], x:x + a.shape[1]]; k.G[z] = k.G[z] * (1 - m[..., None]) + a[..., :3] * m[..., None]
     def den(k, x, y, r, mau, muc, ep=.75): f = (k.tron(x, y, r, ep) * muc)[..., None]; l = (k.G @ np.array((.299, .587, .114), np.float32))[..., None] / 90; k.G = k.G + f * np.array(mau, np.float32) * np.clip(l, .25, 1.4)
-    def sot(k, hop): return np.clip(sum(k.goc * (k.hop(b, 1.6) * m)[..., None] for b, m in hop) - k.G * .35, 0, 255)      # ánh sáng của các đoạn còn sót điện
+    def sot(k, hop):
+        """Ánh sáng của các đoạn còn sót điện. Chỉ lấy chỗ là đèn và quầng sát nó: lấy cả ô thì nền tối đi sẽ lộ mảng sàn vuông."""
+        den = T.den_sang(k.goc); den = np.clip(np.maximum(den, nd.grey_closing(den, size=(5, 5))) + nd.gaussian_filter(den, 5) * .5, 0, 1)[..., None]; return np.clip(sum(k.goc * (k.hop(b, 1.6) * m)[..., None] for b, m in hop) - k.G * .35, 0, 255) * den
     def quang(k, x, y, r, mau, muc): return k.tron(x, y, r, .75)[..., None] * np.array(mau, np.float32) * muc
     def hoi(k, x, y, n=5, dai=66, nghieng=.35):
         """Hơi rò: n khung hình, cụm mờ bay lên và loãng dần."""
