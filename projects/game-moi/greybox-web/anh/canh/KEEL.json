@@ -1,0 +1,212 @@
+{
+ "images": {
+  "KEEL|san|000|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/4c215135427d.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -8751.69,
+    11175
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|001|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/9cf15a9e8e92.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -9775.69,
+    11175
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|002|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/1f377537aa85.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -10799.69,
+    11175
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|003|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/a17a44172898.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -8751.69,
+    10151
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|004|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/16e3a02cd8a3.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -9775.69,
+    10151
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|005|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/6690b7361d7e.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -10799.69,
+    10151
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|006|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/5d007432498f.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -8751.69,
+    9127
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|007|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/76cf33e3b394.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -9775.69,
+    9127
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|008|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/6fe8d823b845.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -10799.69,
+    9127
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|009|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/178666d284b5.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -8751.69,
+    8103
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|010|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/475eb2563b9d.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -9775.69,
+    8103
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  },
+  "KEEL|san|011|Lòng The Keel": {
+   "type": "room",
+   "file": "canh/KEEL/a26f0e74ecf2.webp",
+   "pxPerU": 72,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -10799.69,
+    8103
+   ],
+   "room": "KEEL",
+   "lop": "san",
+   "mon": 1
+  }
+ },
+ "use": {
+  "canh:wake": [
+   "KEEL|san|011|Lòng The Keel",
+   "KEEL|san|010|Lòng The Keel",
+   "KEEL|san|009|Lòng The Keel",
+   "KEEL|san|008|Lòng The Keel",
+   "KEEL|san|007|Lòng The Keel",
+   "KEEL|san|006|Lòng The Keel",
+   "KEEL|san|005|Lòng The Keel",
+   "KEEL|san|004|Lòng The Keel",
+   "KEEL|san|003|Lòng The Keel",
+   "KEEL|san|002|Lòng The Keel",
+   "KEEL|san|001|Lòng The Keel",
+   "KEEL|san|000|Lòng The Keel"
+  ]
+ }
+}
