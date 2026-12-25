@@ -7,6 +7,7 @@ import DO from '../src/nhan-vat/so-do.mjs';
 import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc } from '../src/nhan-vat/buoc.mjs';
+import { VU_KHI, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
 import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
@@ -136,6 +137,60 @@ test('mỗi việc một dáng khác nhau, việc đọc đúng từ ctx, không
   const vc = createViec(cang);
   vc(PL(), 1, true); cang.trade.hand = 'CGO-101';
   assert.ok(vc(PL(), 1.02, true).nhat > 0.9, 'ở cảng: cầm hay giao hàng thì với tay');
+});
+
+// Giữ dáng cầm trong t giây rồi đặt lên model. Trả nhóm súng.
+const camThu = (m, c, o, pl, giay = 1) => {
+  let d;
+  for (let i = 0; i < giay * 60; i++) d = c.truoc(dangCua(pl, i / 60, { tay: 1 }), o, 1 / 60);
+  datDang(m, d);
+  const g = c.sau(m, d, o);
+  m.khop.goc.updateMatrixWorld(true);
+  return g;
+};
+test('vũ khí 3D: hai bàn tay khóa đúng chỗ nắm, nòng chỉ đúng hướng ngắm ở tám hướng, tay không quá vai (GD-122)', () => {
+  for (const id of Object.keys(NGUOI)) {
+    const m = dungModel(k, id, 'ngoai');
+    dungVuKhi(k, m);
+    for (const [ma, v] of Object.entries(VU_KHI)) {
+      const b = new T.Box3().setFromBufferAttribute(m.sung[ma].children[0].geometry.attributes.position);
+      gan(b.max.z - b.min.z, v.dai, 0.02, `${ma} dài`);
+    }
+    for (const [ma, v] of Object.entries(VU_KHI)) for (const dung of [false, true]) for (let h = 0; h < 8; h++) {
+      const a = (h * Math.PI) / 4;
+      const pl = { ...PL(), vx: 2, vz: 1, faceX: Math.cos(a), faceZ: Math.sin(a) };
+      const g = camThu(m, createCam(), { ma, dung, ban: false, giat: 0, goc: gocMat(pl.faceX, pl.faceZ), trai: true }, pl);
+      const ten = `${id} ${ma} ${dung ? 'dùng' : 'chờ'} hướng ${h}`;
+      const vaiCao = m.khop.than.localToWorld(m.khop.vaiP.position.clone()).y;
+      for (const [s, cho] of [['P', [0, -0.012, 0]], ['T', v.truoc]]) {
+        const long = m.khop[`khuyu${s}`].localToWorld(m.long[s].clone());
+        const xa = long.distanceTo(g.localToWorld(new T.Vector3(...cho)));
+        assert.ok(xa <= 0.03, `${ten}: tay ${s} cách chỗ nắm ${xa}`);
+        assert.ok(long.y < vaiCao + 0.12, `${ten}: tay ${s} giơ quá vai`);
+        assert.ok(m.khop[`khuyu${s}`].getWorldPosition(new T.Vector3()).y < m.khop[`vai${s}`].getWorldPosition(new T.Vector3()).y - 0.05, `${ten}: cùi chỏ ${s} phải hạ thấp hơn vai`);
+      }
+      if (!dung) continue;
+      const nong = new T.Vector3(0, 0, 1).applyQuaternion(g.getWorldQuaternion(new T.Quaternion()));
+      const lech = Math.abs(Math.atan2(nong.x * pl.faceZ + nong.z * pl.faceX, nong.x * pl.faceX - nong.z * pl.faceZ)) * (180 / Math.PI);
+      assert.ok(lech <= 2 && Math.abs(nong.y) < 0.035, `${ten}: nòng lệch ${lech} độ`);
+    }
+  }
+});
+
+test('vũ khí 3D: xoay không quá 720 độ mỗi giây, hông chỉ theo khi thân vặn quá 70 độ, đổi món 0,2 giây, bắn thì có ngay', () => {
+  const c = createCam();
+  const o = { ma: 'TOL-603', dung: true, ban: false, giat: 0, goc: 0, trai: true };
+  const d0 = { ...DANG_THANG };
+  for (let i = 0; i < 60; i++) c.truoc(d0, o, 1 / 60);
+  let cu = c.truoc(d0, o, 1 / 60).goc;
+  for (let i = 0; i < 20; i++) { const moi = c.truoc(d0, { ...o, goc: 3 }, 1 / 60).goc; assert.ok(moi - cu >= -1e-9 && moi - cu <= (720 / 60) * (Math.PI / 180) + 1e-6); cu = moi; }
+  gan(cu, 3, 1e-6);
+  c.truoc(d0, { ...o, ma: 'TOL-601' }, 0.05);
+  assert.equal(c.ma, 'TOL-603', 'đang cất');
+  for (let i = 0; i < 4; i++) c.truoc(d0, { ...o, ma: 'TOL-601' }, 0.05);
+  assert.equal(c.ma, 'TOL-601');
+  c.truoc(d0, { ...o, ban: true }, 0.016);
+  assert.equal(c.ma, 'TOL-603', 'bắn thì không chờ rút');
 });
 
 test('không có WebGL: trả null, chỗ gọi vẽ trụ', async () => {

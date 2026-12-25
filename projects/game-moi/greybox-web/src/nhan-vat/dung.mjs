@@ -122,6 +122,8 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
   if (id === 'niamh' && bo === 'tram') tocDai(k, khop, cho, them);
   for (const [ten, manh] of Object.entries(theoKhop)) k.gan(khop[ten], manh, cho[ten], chat(HINH(id, bo)));
   khop.goc.scale.setScalar(coModelCua(id));
+  // Lòng bàn tay tính từ khớp khuỷu, chỗ khóa vào tay cầm của vũ khí.
+  const long = Object.fromEntries(['P', 'T'].map((s) => { const { hang } = so.boPhan.find((b) => b.ten === `ban-tay${s}` || b.ten === `ban-tay-${s}`); const h = hang[hang.length >> 1]; return [s, new k.T.Vector3(h[1], h[0], h[3]).sub(new k.T.Vector3(...cho[`khuyu${s}`]))]; }));
   const day = so.boPhan.find((b) => b.ten === 'voi')?.hang.at(-1); // hàng cuối là đáy vòi xả, chỗ khí đẩy ra
-  return { khop, chan: { hong: so.khop.hong, goi: so.khop.goi }, cao: coModelCua(id), voi: day ? [day[1] - cho.lung[0], day[0] - cho.lung[1], day[3] - cho.lung[2]] : null };
+  return { khop, long, chan: { hong: so.khop.hong, goi: so.khop.goi }, cao: coModelCua(id), voi: day ? [day[1] - cho.lung[0], day[0] - cho.lung[1], day[3] - cho.lung[2]] : null };
 }

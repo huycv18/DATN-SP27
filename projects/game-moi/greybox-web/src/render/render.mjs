@@ -30,6 +30,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
+import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
@@ -492,11 +493,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
-    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
+    const sung = tay && pl.mode !== 'exited' && coModel(ctx) && VU_KHI[dungCuCam(ctx)] ? dungCu.tay3d(pl, giat) : null; // món đã có bản 3D thì model tự cầm
+    const cam_ = () => { if (tay && !sung && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604' })) { if (quayLung) khi(); else cam_(); return; }
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung })) { if (quayLung) khi(); else cam_(); return; }
     if (quayLung) khi();
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');

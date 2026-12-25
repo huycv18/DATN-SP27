@@ -17,6 +17,12 @@ export const MAU = {
   tocViet: '#5B4954', // vật cảnh
   bui: '#74504C', // vật cảnh
   toc: '#8A6557', // vật cảnh
+  kemSung: '#F0E6DA', // vật cảnh
+  nauDa: '#B9693F', // vật cảnh
+  thep: '#8286A8', // vật cảnh
+  thepSang: '#A8AECB', // vật cảnh
+  plasma: '#8CF3EE', // vật cảnh
+  lamSung: '#2F62D6', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh

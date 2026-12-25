@@ -2,14 +2,16 @@
 // Không có WebGL thì taoNhanVat trả null, chỗ gọi vẽ trụ như cũ.
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
-import { dangCua, tronDang, congXung, datDang, DANG_THANG } from './dang.mjs';
+import { dangCua, tronDang, congXung, datDang, gocMat, DANG_THANG } from './dang.mjs';
 import { NGUOI, HINH, dungModel } from './dung.mjs';
 import { createBuoc } from './buoc.mjs';
+import { VU_KHI, createCam, dungVuKhi } from './vu-khi.mjs';
 import { PX_U } from '../core/camera.mjs';
 
 export { NGUOI, HINH, dungModel };
 export const TEN = { viet: 'Việt', niamh: 'Niamh' };
-const NUA = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
+const NUA_TRON = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
+const NUA_SUNG = 1.2; // đang cầm vũ khí 3D thì nới ra cho đủ nòng
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
 const RAD = Math.PI / 180;
 
@@ -41,7 +43,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   gl.setClearColor(0, 0);
   const k = taoDoNghe(T);
   const canh = new T.Scene();
-  const ong = new T.OrthographicCamera(-NUA, NUA, NUA, -NUA, 0.1, 20);
+  const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+  let NUA = NUA_TRON;
   const kho = new Map();
   const chats = {};
   const chat = (ten) => (chats[ten] ??= k.chatVe(anh[ten]));
@@ -51,6 +54,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   let dangCu = null;
   let buoc = null; // bước chân của người đang đứng trên sàn
   let lucCu = null;
+  let camSung = null; // dáng cầm vũ khí của người đang vẽ
 
   const lay = (id, bo) => {
     const khoa = `${id}|${bo}`;
@@ -60,6 +64,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const hop = new T.Box3();
       m.khop.khuyuP.children.forEach((c) => { if (c.geometry) { c.geometry.computeBoundingBox(); hop.union(c.geometry.boundingBox); } });
       m.tay = hop.isEmpty() ? null : hop.getCenter(new T.Vector3()).setY(hop.min.y + 0.03);
+      if (bo === 'ngoai') dungVuKhi(k, m);
       kho.set(khoa, m);
       canh.add(m.khop.goc);
     }
@@ -67,10 +72,15 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     return kho.get(khoa);
   };
 
+  // Hết cầm thì chân và đầu về chỗ thường.
+  const khongCam = (m) => { ['P', 'T'].forEach((s, i) => m.khop[`hong${s}`].position.copy(m.hongCho[i])); };
+
   // Chụp model ở góc camera của game, thêm viền ngoài. Trả canvas vuông cạnh px, tâm là điểm cao 0,5 u trên đầu trục.
-  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0 }) {
+  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0, sung = null }) {
     const m = lay(id, bo);
     datDang(m, dang);
+    if (m.sung) { if (sung && camSung) m.dangCam = camSung.sau(m, dang, sung); else { for (const g of Object.values(m.sung)) g.visible = false; m.dangCam = null; khongCam(m); } }
+    if (ong.right !== NUA) { Object.assign(ong, { left: -NUA, right: NUA, top: NUA, bottom: -NUA }); ong.updateProjectionMatrix(); }
     k.datNgat(ngat);
     k.datNet(Math.max(0.0028, (NUA * 2 * 1.5) / px) / m.cao);
     const [a, b] = [yawDeg * RAD, pitchDeg * RAD];
@@ -99,9 +109,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    chup, DANG_THANG, banTay: null, voi: null,
+    chup, DANG_THANG, banTay: null, voi: null, dauNong: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
-    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null } = {}) {
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
       lucCu = time;
@@ -112,9 +122,13 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         dang = buoc.dat({ ...dang }, pl, lay(id, bo), dt, { id, so, tay, yen });
         for (const ten of ['hongP', 'hongT', 'goiP', 'goiT']) dangCu[ten] = dang[ten]; // cất cánh thì đi tiếp từ dáng này
       } else buoc = null;
+      // sung: { ma, dung, ban, giat, x, z } món đang cầm có bản 3D, đang dùng, vừa bắn, súng thụt về (u), hướng ngắm.
+      const cam3d = sung && VU_KHI[sung.ma] && !dung ? { ...sung, goc: gocMat(sung.x, sung.z), trai: !viec.giu && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' } : null;
+      if (cam3d) { camSung ??= createCam(); dang = camSung.truoc(dang, cam3d, dt); } else camSung = null;
+      NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });
+      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0, sung: cam3d });
       const p = cam.toScreen(pl.x, pl.z, 0.5);
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
@@ -123,6 +137,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const m = kho.get(`${id}|${bo}`);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
       this.banTay = v && { x: v.x * NUA, y: -v.y * NUA };
+      const nong = m.dangCam?.localToWorld(new T.Vector3(...VU_KHI[camSung.ma].nong)).project(ong);
+      this.dauNong = nong ? { ma: camSung.ma, x: nong.x * NUA, y: -nong.y * NUA } : null;
       // Đáy vòi xả và điểm cách nó 1 đơn vị theo hướng phụt (-y của lưng), để khí đẩy ra đúng chỗ dù thân nghiêng.
       const day = m.voi;
       this.voi = day ? [0, 1].map((xa) => { const q = m.khop.lung.localToWorld(new T.Vector3(day[0], day[1] - xa, day[2])).project(ong); return { x: q.x * NUA, y: -q.y * NUA }; }) : null;
