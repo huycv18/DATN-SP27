@@ -1003,3 +1003,11 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Trung tâm chuyển từ bản hỏng sang bản đã sửa ngay khi sửa xong Xưởng. Không thêm việc sửa riêng, không đổi luật chơi (GDM quyết, PROTOTYPE).
 - Bản hỏng của trạm làm trước, vì người chơi mới vào thấy trước tiên. Thứ tự: Trung tâm, Xưởng, Khoang neo, Khoang liên lạc, Cảng, Động cơ.
 - Độ sáng lớp sâu ngoài trời: L2 62%, L3 50%, L4 38%, không làm nhòe L2 và L3. Cảnh nền phải tối hơn thân tàu chắn đường.
+
+## 2026-12-25: Khoáng sản vỡ tản ra, trôi rồi tan dần
+
+- Lead: "Các mảnh vỡ khoáng sản sau khi khai thác xong hãy cho nó vỡ tản ra, trôi và tan biến dần". LOCKED về ý, số bên dưới PROTOTYPE.
+- Khai thác xong, node vỡ thành 6 đến 9 mảnh cắt từ chính hình node đó, kèm bụi vụn cùng màu. Văng ra nhanh trong 0,3 giây, chậm dần, trôi và xoay chậm, bắt đầu mờ ở giây 1,5, hết hẳn ở giây 4.
+- Chỉ là hình: không va chạm, không nhặt được, không che vật phẩm rơi ra. Vật phẩm rơi ra giữ nguyên luật cũ, rõ và sáng hơn mảnh vỡ.
+- Áp cho quặng, băng, đá và tấm vỏ khai thác bằng dụng cụ. Hòm mở ra thì không vỡ.
+- Lead: "Tiếp tục triển khai". GDM nâng mức dừng hạn mức tuần từ 90% lên 95%.
