@@ -84,9 +84,9 @@ K13 Cinder chưa được duyệt, nhưng bản mặt bằng nháp cũng đã c�
 | ART-73 | Tờ dáng cầm vũ khí cho model 3D (GD-122), Rifle và Tether trước | - | - | concept, artist-2d | Đóng 25/12: Tech Lead dựng xong bảy món 3D, Lead duyệt dáng cầm. Tờ Rifle, Tether ở `C/23-dang-cam/` |
 | ART-74 | Bảng dáng hiệu ứng nhóm A, bảy dụng cụ (GD-121) | - | - | motion, artist-2d | Xong 25/12: đủ bốn nhóm A, B, C, D, Dev 5 dựng, Art Lead soi |
 | ART-75 | Vũ khí bậc 2, chỉ icon (GD-114) | - | - | artist-2d | Chờ sau ART-72, rồi tới ART-70. Trên tay đã là 3D nên không cần hình cầm |
-| ART-76 | Cảnh Cảng giờ giao thương theo tranh mới (GD-123) | - | - | concept, artist-2d | Xong 25/12, GDM duyệt, vào bản 110. Còn soi ánh sáng người và tàu khi Tech Lead sửa khung chân |
-| ART-77 | Ảnh cảnh mở đầu, buồng ngủ đông theo phòng mới | - | - | concept | Đang làm 25/12: phòng xong (17962f74), còn làm kín khung và ảnh đi ngủ `toi-ngu` |
-| ART-78 | Bên trong bụng tàu xác (GD-113): sàn, vách, đồ sát vách theo nét mới | - | - | concept, artist-2d | Chờ Tech Lead gửi danh sách chỗ và khổ. Giờ là mảng chàm phẳng trống cả màn. Làm trước ART-75 |
+| ART-76 | Cảnh Cảng giờ giao thương theo tranh mới (GD-123) | - | - | concept, artist-2d | Xong 25/12, vào bản 110 |
+| ART-77 | Ảnh cảnh mở đầu, buồng ngủ đông theo phòng mới | - | - | concept | Xong 25/12 (17962f74, 9278e757) |
+| ART-78 | Bên trong bụng tàu xác (GD-113): sàn, vách, đồ sát vách theo nét mới | - | - | concept, artist-2d | Chờ sau phần cắt ảnh thẻ của ART-70. Chỉ một chỗ: lòng The Keel. Brief `projects/the-novent/brief-art-78-long-keel.md` |
 | ART-29 | Bảy ảnh tổng thể map theo hướng style mới (GPT) | K20 | - | art-concept | dừng cách gen. Ảnh từng khu ghép từ asset map sau bước 4 của `xep-viec-map.md`. Phiên `art-bai-vo`. Brief `projects/the-novent/brief-art-29-anh-tong-the-map.md` | GD-103. Đúng bố cục GDD, cùng một thế giới |
 | ART-30 | Poster game 40 x 60 cm, nhìn từ dưới lên, ít màu, chấm halftone | - | - | art-marketing | chờ Lead chọn một trong ba phác bố cục vòng 3 do GDM dựng (`C/12-poster/art-30/vong-3/`, vector), thay ba phác GPT vòng 2. Vẽ bản thật sau ART-37, người theo ART-38, xác tàu theo ART-37. Phiên `art-poster`. Brief `projects/the-novent/brief-art-30-poster.md` | Lead chọn một phác, bản in 4724 x 7087 px, chữ vector |
 | ART-20 | Việt mặc EVA | K08 | - | art-concept | **bỏ 2026-12-23**, Lead bỏ định hướng cũ. File giữ lại, không dùng làm mẫu | Như ART-19 |
