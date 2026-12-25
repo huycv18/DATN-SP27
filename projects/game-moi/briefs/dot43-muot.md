@@ -92,3 +92,27 @@ Mở trang đo (máy phải trống): chạy `phuc-vu.mjs`, mở Edge với `--d
 | Kết luận cả đợt | Làm tiếp khi nhanh hơn từ 1,5 lần (CPU cộng card) hoặc RAM bớt từ 30%, không thì bỏ và ghi số |
 
 Trang chưa đo RAM. Đường canvas 2D giữ nguyên làm chính trong mọi trường hợp.
+
+### Phần A (Dev 5, dừng 2026-12-26)
+
+A1 tới A3 ở `f603a3b3`, camera gồng sức ở `d930524a`, cả hai trong bản 116. `07e04e8b` nạp trước hình lớp sâu và vỏ tàu quanh Cinder, dành cho 117, 600 phép đạt trên bản sạch.
+
+Khung dài nhất khi có card, nhịp khoảng 72 khung mỗi giây. Đo trên `d930524a` cộng `07e04e8b`, chưa có phần sửa `setSize` của Tech Lead ở `bcb6e169`. Số tạm: máy chưa yên, trang có một lần bị ẩn.
+
+| Lúc | ms | Mốc 50 ms |
+|---|---|---|
+| Ra bến Ember | 113 | Chưa đạt |
+| Bay từ bến tới cửa Cinder | 60 | Chưa đạt |
+| Vào Cinder, qua các phòng | 17 | Đạt |
+| Ra lại ngoài | 29 | Đạt |
+
+Việc còn lại, theo thứ tự:
+1. Không có card: lấy hồ sơ cú khựng 0,3 giây lúc ra bến và 0,2 giây lúc vào Cinder.
+2. Đo lại bảng trên lúc máy yên, cả hai ca, trên bản đã có sửa `setSize`.
+3. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
+4. Vào Cinder và sang C2 còn hình chưa kịp nạp, lâu nhất 0,2 giây, mắt chưa thấy nháy.
+5. A4: rác bộ nhớ, chưa bắt đầu.
+6. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
+7. Cắt chỗ trống của hình: C2 bớt 49%, bến Ember 18%. Code cất ở thư mục ghi chú chung, `dev5-cat-hinh`, dùng khi bộ vẽ WebGL không đạt.
+
+Công cụ đo ở thư mục ghi chú chung, `dev5-do`. Đo ở nhịp thật (`NHIP=12`): thả hết nhịp thì việc của card dồn lại, sinh cú khựng giả tới 0,3 giây.
