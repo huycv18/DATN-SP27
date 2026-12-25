@@ -7,7 +7,8 @@ import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
 import { taoNhanVat } from './nhan-vat/index.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, giuHayBam } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { nameOf } from './render/nhan.mjs';
@@ -118,6 +119,7 @@ async function main() {
     return;
   }
   if (che === 'choi') choNghi(window);
+  const amThanh = createAmThanh(ctx, { mucAm });
 
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;
@@ -233,6 +235,7 @@ async function main() {
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
       renderer.draw({ camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds });
+      amThanh.cap();
       times.push(seconds * 1000);
       if (times.length > 120) times.shift();
       const sorted = [...times].sort((a, b) => a - b);

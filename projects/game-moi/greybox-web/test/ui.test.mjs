@@ -189,6 +189,13 @@ test('Cài đặt: tám mục lưu được, giá trị lạ về mặc định,
   o.set(cd.KHOA_CAI_DAT, '{"doSang":10,"chatLuong":"toString","giuBam":"x","nhapNhay":1}');
   cd.napCaiDat(storage);
   assert.deepEqual(doc(), [60, 'vua', 1, 'giu', true, false]);
+  // Mức âm: lưu được, số ngoài 0 tới 100 thì về mặc định (GD-127).
+  cd.datCaiDat({ amTong: 0, amHieuUng: 30 });
+  cd.napCaiDat(storage);
+  assert.deepEqual(cd.mucAm(), { tong: 0, nhac: 70, hieuUng: 30, canhBao: 90, giong: 100 });
+  o.set(cd.KHOA_CAI_DAT, '{"amTong":300,"amHieuUng":-1,"amCanhBao":"to","amGiong":null}');
+  cd.napCaiDat(storage);
+  assert.deepEqual(cd.mucAm(), { tong: 80, nhac: 70, hieuUng: 80, canhBao: 90, giong: 100 });
   const muc = Object.keys(cd.CHAT_LUONG).map((chatLuong) => { cd.datCaiDat({ chatLuong }); return [cd.mucBui(), cd.mucDen()]; });
   assert.deepEqual(muc, [[0.4, 0], [1, 1], [1.6, 1]]);
   cd.napCaiDat(null);

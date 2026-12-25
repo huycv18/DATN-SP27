@@ -1,5 +1,5 @@
 // Khối sáng tối và bóng đổ (GD-120, bản thử). Chỉ kiểm phần tính, hình thì soi ảnh.
-import { test, assert, gan } from './khung.mjs';
+import { test, assert, gan, docJson } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { baoLoi, bongCua, createAnhSang, mucSong, vatTron } from '../src/render/anh-sang.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
@@ -167,6 +167,15 @@ test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nh
   assert.ok(dau.length > 15, `${dau.length} đợt`);
   for (let i = 1; i < dau.length; i++) assert.ok(dau[i][0] - dau[i - 1][0] >= 1 - 1e-6 || dau[i][1] === dau[i - 1][1], 'hai chỗ chớp sát nhau');
   assert.ok(tia.length >= dau.length * 3);
+  // Đèn gắn lớp sâu thì tia lửa văng đúng chỗ đèn đang hiện, không ở tọa độ gốc.
+  const ngoai = bang('LightSource').find((d) => d.FlickerKind === 'Flash' && d.Layer);
+  const noiTia = [];
+  const c = createAnhSang({ g: null, ctx: { render: {}, data: docJson('../ban-giao/greybox-web/greybox-map.json'), params: {}, events: { emit: (ten, o) => noiTia.push(o) }, c1: { SceneLight: bang('SceneLight'), LightSource: [ngoai], LightFlicker: bang('LightFlicker') } }, makeCanvas: null, itNhay: () => false });
+  let den;
+  const cam = { x: Number(ngoai.X) + 6, z: Number(ngoai.Z) - 4 };
+  for (let t = 0; t < 30 && !noiTia.length; t += 0.02) [den] = c.chon(ngoai.SceneLightID, 'wake', t, { cam }).den;
+  assert.ok(Math.hypot(den.x - Number(ngoai.X), den.z - Number(ngoai.Z)) > 0.1, 'đèn phải trôi theo lớp');
+  assert.deepEqual([noiTia[0].x, noiTia[0].z], [den.x, den.z]);
   const b = may(true);
   for (let t = 0; t < 30; t += 0.05) assert.ok(b.chon('KH05-hong', 'x', t).den.every((d) => (d.kieu === 'Flash' ? d.k === 0 : d.k === 1)), 'giảm nhấp nháy');
 });

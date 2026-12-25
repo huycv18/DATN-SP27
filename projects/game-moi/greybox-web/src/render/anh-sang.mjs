@@ -188,13 +188,14 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const prof = cam ? profilesOf(ctx.data, ctx.params) : {};
     const den = ds.flatMap((s) => s.den.map((d, i) => {
       const { k: song, chap = null } = song_.get(d.id);
-      if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5 && d.kieu !== 'FarFlash') for (let n = d.kieu === 'Flash' ? 3 : 1; n; n--) ctx.events?.emit('light:spark', { x: d.x, z: d.z, h: d.h }); } // dây đứt văng nhiều tia hơn bóng đèn chập
+      const troi = d.lop && s.neo && cam ? 1 - (prof[d.lop]?.Parallax ?? 1) : 0; // đèn gắn vào hình lớp sâu thì trôi cùng lớp đó
+      const [x, z] = [d.x + (troi ? troi * (cam.x - s.neo.x) : 0), d.z + (troi ? troi * (cam.z - s.neo.z) : 0)];
+      if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5 && d.kieu !== 'FarFlash') for (let n = d.kieu === 'Flash' ? 3 : 1; n; n--) ctx.events?.emit('light:spark', { x, z, h: d.h }); } // dây đứt văng nhiều tia hơn bóng đèn chập
       // Vừa sửa xong: đèn bật lần lượt trong 1,5 giây, mỗi cái nháy một lần rồi đứng.
       const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
       const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 && duoc({ id: `${d.id}:bat` }, null, `${tt.sua.luc}:0`, time) ? 0.2 : 1);
-      const troi = d.lop && s.neo && cam ? 1 - (prof[d.lop]?.Parallax ?? 1) : 0; // đèn gắn vào hình lớp sâu thì trôi cùng lớp đó
       const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
-      return { ...d, noi: s.id, x: d.x + (troi ? troi * (cam.x - s.neo.x) : 0), z: d.z + (troi ? troi * (cam.z - s.neo.z) : 0), mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
+      return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
     }));
     const toi = (s) => s.toi * (1 - 0.22 * dem * (s.nang ? 1 : 0));
     return {

@@ -1,9 +1,9 @@
-// UI-51 Cài đặt bản 3 (ux-tung-man.md U2.17): ba trang, một cột ở giữa màn, một câu giải thích cho dòng đang chọn.
-// Mọi mục đổi thẳng ở đây và tự lưu theo máy. Bản web chưa có âm và chưa đổi phím nên không có trang Âm thanh.
+// UI-51 Cài đặt bản 3 (ux-tung-man.md U2.17): bốn trang, một cột ở giữa màn, một câu giải thích cho dòng đang chọn.
+// Mọi mục đổi thẳng ở đây và tự lưu theo máy. Bản web chưa đổi phím được. Nhạc chưa có nên chưa hiện thanh kéo.
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
-import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, coGiaoDien, giuHayBam, goiY, giamChuyenDong, giamNhapNhay } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, coGiaoDien, giuHayBam, goiY, giamChuyenDong, giamNhapNhay, mucAm } from '../../data/cai-dat.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 
 export const id = 'cai-dat';
@@ -28,6 +28,7 @@ export function apCoGiaoDien(he, doc = globalThis.document) {
 
 const TAT_BAT = [[false, 'Tắt'], [true, 'Bật']];
 const dat = (khoa) => (v) => datCaiDat({ [khoa]: v });
+const thanhAm = (id, khoa, nhom, ten, ta) => ({ id, ten, ta, gia: () => mucAm()[nhom], md: MAC_DINH[khoa], keo: { min: 0, max: 100, buoc: 10, chu: (v) => `${v}%` }, dat: dat(khoa) });
 const toanManHinh = () => !!document.fullscreenElement;
 
 // co: mục chỉ hiện khi trình duyệt làm được. md: giá trị của phím R.
@@ -43,6 +44,12 @@ const TRANG = [
     { id: 'co', ten: 'Cỡ chữ và nút', gia: coGiaoDien, md: MAC_DINH.coGiaoDien, ds: CO_GIAO_DIEN.map((v) => [v, `${Math.round(v * 100)}%`]),
       dat: (v) => { datCaiDat({ coGiaoDien: v }); apCoGiaoDien(v); },
       ta: 'Phóng to hoặc thu nhỏ chữ và nút. Vị trí các khung giữ nguyên.' },
+  ] },
+  { ten: 'Âm thanh', muc: [
+    thanhAm('am-tong', 'amTong', 'tong', 'Âm lượng tổng', 'Chỉnh mọi âm trong game.'),
+    thanhAm('am-hieu-ung', 'amHieuUng', 'hieuUng', 'Hiệu ứng', 'Tiếng dụng cụ, va chạm và sinh vật.'),
+    thanhAm('am-canh-bao', 'amCanhBao', 'canhBao', 'Cảnh báo', 'Bíp Oxy thấp và các tiếng báo nguy.'),
+    thanhAm('am-giong', 'amGiong', 'giong', 'Giọng nói', 'Lời thoại của nhân vật và tiếng báo của trạm.'),
   ] },
   { ten: 'Điều khiển', bangPhim: true, muc: [
     { id: 'giu', ten: 'Khi khoan, bắt, mở', gia: giuHayBam, md: MAC_DINH.giuBam, ds: [['giu', 'Giữ phím'], ['bam', 'Bấm phím']], dat: dat('giuBam'),
@@ -117,4 +124,4 @@ export function dung(mo, lam = {}) {
   return goc;
 }
 
-export const mau = { 'Hình ảnh': { trang: 0 }, 'Điều khiển': { trang: 1 }, 'Hỗ trợ': { trang: 2 } };
+export const mau = { 'Hình ảnh': { trang: 0 }, 'Âm thanh': { trang: 1 }, 'Điều khiển': { trang: 2 }, 'Hỗ trợ': { trang: 3 } };
