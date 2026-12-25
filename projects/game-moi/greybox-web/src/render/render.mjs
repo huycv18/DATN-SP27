@@ -944,7 +944,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const ben = k * k * (3 - 2 * k);
     let gan = null;
     if (ben < 1) for (const [i, v] of cacVung().entries()) { const sau = Math.max(...v.vong.map((w) => vaoTrong(w, cam.x, cam.z))); if (!gan || sau > gan[1]) gan = [`VG${i + 1}`, sau]; }
-    return { 'BEN-EMBER': gan ? ben : 1, ...(gan && { [gan[0]]: 1 - ben }) };
+    // Vào lòng The Keel thì nhường dần cho ánh sáng ở đó: tính theo khoảng cách ngang tới trục tàu, 24 u là chưa, 14 u là hết.
+    const b = map.belly;
+    let trong = 0;
+    if (b && vaoTrong(b.interior, cam.x, cam.z) > -1) {
+      const a = (b.hull.rotDeg * Math.PI) / 180;
+      const q = Math.max(0, Math.min(1, (24 - Math.abs((cam.z - b.hull.z) * Math.cos(a) - (cam.x - b.hull.x) * Math.sin(a))) / 10));
+      trong = q * q * (3 - 2 * q);
+    }
+    return { 'BEN-EMBER': gan ? ben : 1, ...(gan && { [gan[0]]: (1 - ben) * (1 - trong) }), KEEL: trong };
   }
 
   // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
@@ -1207,7 +1215,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       if (c.map) floor(cam, c.map, time);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
-      ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
+      // Lòng The Keel có cảnh của Art thì thôi lát ô vân đè lên (ART-78). Nóc vẫn vẽ như cũ.
+      if (!canhNay?.nen.some((m) => m.entry.room.id === 'KEEL')) ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
       if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust, coMau ? 0.4 + khongGian.nay.DustMidPercent / 10 : 1, pl);
       if (c.ground) drawPortals(g, cam, c.map.portals);
