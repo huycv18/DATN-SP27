@@ -1,7 +1,7 @@
 // Icon tra theo tên trên màn, và chuyển động bằng code của Driftlife.
 import { test, assert, docJson } from './khung.mjs';
 import { existsSync } from 'node:fs';
-import { napHinhVat, maTheoTen } from '../src/ui/hinh-vat.mjs';
+import { napHinhVat, maTheoTen, hinhMa, hinhVat, hinhHaiBac } from '../src/ui/hinh-vat.mjs';
 import { nhipLoai, NONG, dauDungCu } from '../src/render/dung-cu.mjs';
 
 test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng món', () => {
@@ -17,6 +17,25 @@ test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng mó
   for (const chu of ['Tally cần', 'Ô 1', '', null, 12, 'x3']) assert.equal(maTheoTen(chu), null, String(chu));
   assert.equal(maTheoTen('Driftmoth', true), 'SMP-111');
   napHinhVat();
+});
+
+test('icon dụng cụ theo bậc đang có, chưa vẽ bậc 2 thì giữ hình cũ, sáu dụng cụ đều có hình bậc 2 (GD-114)', () => {
+  const cu = globalThis.document;
+  globalThis.document = { createElement: () => ({}) };
+  try {
+    const co = { 'TOL-601': 1, 'TOL-604': 2 };
+    const ten = { 'TOL-601': 'Plasma Tether', 'TOL-601_b2': 'Plasma Tether', 'TOL-604': 'Mining Drill' };
+    napHinhVat({ 'TOL-601': 'a.webp', 'TOL-601_b2': 'a2.webp', 'TOL-604': 'd.webp' }, (ma) => ten[ma] ?? null, {}, (ma) => co[ma] ?? 1);
+    assert.equal(hinhVat('Plasma Tether').src, 'anh/a.webp');
+    co['TOL-601'] = 2;
+    assert.equal(hinhVat('Plasma Tether').src, 'anh/a2.webp', 'nâng xong thì đổi');
+    assert.equal(hinhVat('Mining Drill').src, 'anh/d.webp', 'chưa vẽ bậc 2');
+    assert.deepEqual(hinhHaiBac('TOL-601').map((e) => e.src), ['anh/a.webp', 'anh/a2.webp']);
+    assert.equal(hinhHaiBac('TOL-604'), null);
+    assert.equal(hinhMa('khong-co'), null);
+  } finally { globalThis.document = cu; napHinhVat(); }
+  const { icons } = docJson('anh/bang-anh.json');
+  for (let i = 1; i <= 6; i++) assert.ok(icons[`TOL-60${i}_b2`], `TOL-60${i}_b2`);
 });
 
 test('icon: mọi mã trong bảng ảnh có file, đủ đồ chương 1', () => {

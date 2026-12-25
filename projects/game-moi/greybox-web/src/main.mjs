@@ -89,7 +89,7 @@ async function main() {
   const napHinh = () => getJson('anh/bang-anh.json')
     .then((table) => {
       const nang = (ma) => { const u = ctx.c1?.UpgradeLevel?.find((v) => v.UpgradeLevelID === ma); return u && tenNang(u); };
-      napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI);
+      napHinhVat(table.icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI, (ma) => ctx.game?.equipment?.[ma] ?? 1);
       napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung);
       return images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') }); // bến Ember là chỗ ra ngoài đầu tiên
     })

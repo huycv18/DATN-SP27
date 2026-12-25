@@ -7,16 +7,18 @@ let man = {}; // 'KH05:broken', 'ingrid:vui' -> đường dẫn
 let khoangTram = {}; // KH01 -> { tam, vong }: vùng bấm trên tranh trạm, px của khung 1920 x 1080
 let vungMap = []; // [{ ten, vong: [vòng đỉnh theo u] }]
 let theoTen = new Map(); // tên -> mã, mẫu chết có khóa "✕tên"
+let bacCua = () => 1; // món đang ở bậc mấy
 const anh = new Map();
 
 // Bản đóng gói nhúng icon thẳng vào bảng (artifact/gom.mjs), lúc đó f đã là dữ liệu hình.
 const duong = (f) => (f.startsWith('data:') ? f : `anh/${f}`);
 
-/** icons: { mã: file }. tenCua(mã): tên hiển thị hoặc null. loai: { mã loài: tên }. */
-export function napHinhVat(icons = {}, tenCua = () => null, loai = {}) {
+/** icons: { mã: file }. tenCua(mã): tên hiển thị hoặc null. loai: { mã loài: tên }. bac(mã): bậc đang có, từ bậc 2 thì dùng icon "mã_b2" nếu Art đã vẽ. */
+export function napHinhVat(icons = {}, tenCua = () => null, loai = {}, bac = () => 1) {
+  bacCua = bac;
   file = Object.fromEntries(Object.entries(icons).map(([ma, f]) => [ma, duong(f)]));
   theoTen = new Map();
-  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten && !ma.startsWith('UPG')) theoTen.set(ten, ma); } // nâng cấp trùng tên dụng cụ, gọi thẳng bằng mã
+  for (const ma of Object.keys(file)) { const ten = tenCua(ma); if (ten && !ma.startsWith('UPG') && !ma.endsWith('_b2')) theoTen.set(ten, ma); } // nâng cấp trùng tên dụng cụ, gọi thẳng bằng mã
   for (const [ma, ten] of Object.entries(loai)) { theoTen.set(ten, MAU_SONG[ma]); theoTen.set(`✕${ten}`, MAU_CHET[ma]); }
   for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
 }
@@ -76,13 +78,17 @@ export const maMau = (loai, song) => (song ? MAU_SONG : MAU_CHET)[loai] ?? null;
 
 /** Phần tử <img> của món, null khi chưa có hình (chỗ gọi giữ chữ như cũ). Tên đứng cạnh nên hình không cần đọc lại. */
 export const hinhVat = (ten, lop = 'ui-icon', chet = false) => hinhMa(maTheoTen(ten, chet), lop);
-export function hinhMa(ma, lop = 'ui-icon') {
-  const f = file[ma];
+/** bac: bỏ trống thì theo bậc đang có. */
+export function hinhMa(ma, lop = 'ui-icon', bac = bacCua(ma)) {
+  const f = (bac >= 2 && file[`${ma}_b2`]) || file[ma];
   if (!f) return null;
   const e = document.createElement('img');
   Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
   return e;
 }
+
+/** Hai icon bậc 1 và bậc 2 của một dụng cụ, null khi chưa vẽ bậc 2. */
+export const hinhHaiBac = (ma, lop) => (file[`${ma}_b2`] ? [1, 2].map((bac) => hinhMa(ma, lop, bac)) : null);
 
 /** Hình để vẽ lên canvas. Chưa tải xong thì trả null, chỗ gọi vẽ khối. */
 export function anhVat(ma) {

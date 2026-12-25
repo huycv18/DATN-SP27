@@ -1,6 +1,6 @@
 // UI-13 Xưởng: tinh chế và chế. UI-16 nâng cấp là thẻ thứ hai.
 import { el, man, panel, nut, hang, chinhSo, trong, xacNhan, tab } from '../bo.mjs';
-import { hinhVat, hinhMa } from '../hinh-vat.mjs';
+import { hinhVat, hinhMa, hinhHaiBac } from '../hinh-vat.mjs';
 import { cot, nutDong } from './chung.mjs';
 
 export const id = 'xuong';
@@ -25,11 +25,19 @@ function phanChe(mo, lam) {
   };
 }
 
+// Dụng cụ có hình riêng cho bậc 2 thì đặt cạnh bậc 1 để thấy nâng cấp đổi gì.
+function hinhNang(ct) {
+  const hai = hinhHaiBac(ct.dich, 'ui-hinh-lon');
+  if (!hai) return hinhMa(ct.id, 'ui-hinh-lon');
+  const cot = (h, i) => el('div', null, [h, el('span', 'ui-phu', `Bậc ${i + 1}`)]);
+  return el('div', 'ui-hai-bac', [cot(hai[0], 0), el('b', null, '→'), cot(hai[1], 1)]);
+}
+
 function phanNang(mo, lam) {
   const ct = mo.chiTiet;
   return {
     ds: mo.ds.map((d) => dong(d, lam, d.id)),
-    giua: ct && [hinhMa(ct.id, 'ui-hinh-lon'), el('h2', null, ct.ten), el('div', 'ui-hieu-ung', ct.hieuUng), !ct.xong && vatLieu(ct.vatLieu)],
+    giua: ct && [hinhNang(ct), el('h2', null, ct.ten), el('div', 'ui-hieu-ung', ct.hieuUng), !ct.xong && vatLieu(ct.vatLieu)],
     phai: ct && !ct.xong && [hang({ nhan: 'Giá', giaTri: `${ct.tally} Tally`, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }), hang({ nhan: 'Đang có', giaTri: `${ct.coTally} Tally` })],
     chinh: ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.nang, khoa: 'nang' }),
   };

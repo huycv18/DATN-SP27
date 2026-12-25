@@ -183,7 +183,7 @@ function moXuong(ctx, ui) {
         muc: k.xong || k.ok ? 'dat' : 'thieu',
       })),
       chiTiet: {
-        id: dang.u.UpgradeLevelID, ten: tenNang(dang.u), xong: !!dang.k.xong, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
+        id: dang.u.UpgradeLevelID, dich: dang.u.TargetID, ten: tenNang(dang.u), xong: !!dang.k.xong, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
         tally: dang.u.PriceAmount, coTally: g.tally, ok: dang.k.ok, lyDo: dang.k.ok ? null : dang.k.xong ? 'Tối đa' : lyDoMan(dang.k.lyDo),
       },
     };

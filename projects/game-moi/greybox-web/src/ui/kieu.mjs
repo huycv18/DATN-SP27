@@ -312,6 +312,10 @@ export const KIEU = `${NAP_PHONG}
 .ui-tab-nut{position:relative;flex:1;min-height:58px;font:inherit;font-size:26px;font-weight:600;cursor:pointer;color:var(--ui-chu);background:none;${vien('tab-thuong', '28 24 8 46', '6 6 0')}}
 .ui-tab-nut.dang-chon{color:var(--ui-muc);${vien('tab-chon', '28 24 8 46', '6 6 0')}}
 .ui-hinh-lon{width:220px;height:200px;object-fit:contain;align-self:center;flex:none}
+.ui-hai-bac{display:flex;align-items:center;justify-content:center;gap:20px;align-self:center;flex:none}
+.ui-hai-bac>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ui-hai-bac .ui-hinh-lon{width:180px;height:164px}
+.ui-hai-bac b{font-size:40px}
 .ui-hieu-ung{font-size:30px;font-weight:700}
 .ui-doc{max-width:720px;font-size:26px;line-height:1.5}
 .ui-chon-so{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}

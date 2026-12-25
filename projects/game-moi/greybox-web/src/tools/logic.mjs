@@ -335,6 +335,7 @@ export function moHinhChoi(ctx) {
     o: slots.map((id, i) => ({
       so: i + 1,
       ten: id ? TRANG_BI[id]?.ten ?? id : null,
+      ...(g.equipment?.[id] >= 2 && { bac: g.equipment[id] }), // đổi bậc thì ô vẽ lại icon
       dung: i === (gear?.active ?? 0),
       dan: id ? gear?.ammo?.[id] ?? null : null,
     })),
