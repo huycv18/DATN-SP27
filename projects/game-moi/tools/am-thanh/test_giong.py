@@ -80,3 +80,15 @@ try:
 except SystemExit as e:
     assert 'ELEVENLABS_API_KEY' in str(e.code)
 print('ĐẠT test_giong')
+
+try:  # phần VieNeu chỉ chạy được bằng python của C:/Users/AHy/VieNeu-TTS
+    import doc_vieneu as v
+except ImportError:
+    print('BỎ QUA doc_vieneu (không có librosa)')
+else:
+    ten = v.bang_doc()
+    doc = {c['Mã']: v.chu_doc(c, ten) for c in cau}
+    assert 'xì tây sần em bơ' in doc['VO_EMB_01']  # tên dài thay trước tên ngắn
+    assert doc['VO_TIK_C18_0'].startswith('Tích cô') and doc['VO_LIN_04'].startswith('[cười] ')
+    assert not [d for d in doc.values() if any(t in d for t in ten)]
+    print('ĐẠT doc_vieneu')

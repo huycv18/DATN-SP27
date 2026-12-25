@@ -1,6 +1,6 @@
 # Kịch bản thu giọng chương 1 (GD-128)
 
-gd-story soạn. Dùng được cho người thu và cho công cụ giọng AI (lấy mục 1 và cột Cảm xúc làm chỉ dẫn). Nguồn giọng: AI ElevenLabs (Lead chốt 2026-12-25).
+gd-story soạn. Dùng được cho người thu và cho công cụ giọng AI (lấy mục 1 và cột Cảm xúc làm chỉ dẫn). Nguồn giọng: AI VieNeu-TTS chạy trên máy (Lead chốt 2026-12-25).
 
 Chuyện trong một đoạn: tàu di cư vỡ giữa không gian. Trạm con Ember còn sống, trôi giữa bãi vỡ. Vài người tỉnh dậy, sửa trạm, gọi khách tới buôn bán và tìm người còn sống khác.
 
@@ -18,75 +18,78 @@ Chuyện trong một đoạn: tàu di cư vỡ giữa không gian. Trạm con Em
 
 ## 2. Cách đọc tên riêng
 
-Chữ hoa là chỗ nhấn. Ingrid đọc "ING-grít". Cinder, Lantern, Oru, Driftlife theo bảng dưới.
+Khung thoại vẫn ghi tên gốc. Chỉ giọng đọc dùng cột Máy đọc, để lời trôi như tiếng Việt. Người thu cũng đọc theo cột này.
 
-| Chữ | Đọc | Là gì |
+| Chữ | Máy đọc | Là gì |
 |---|---|---|
-| Station Ember, Ember | XTÂY-sần EM-bờ | Trạm của người chơi |
-| Lantern | LEN-tần | Trạm bạn |
-| Cinder | XIN-đờ | Xác trạm đã vỡ |
-| Tikko | TÍCH-cô, nhịp bật | Tên thương nhân |
-| Oru | Ô-ru | Chủng tộc của Tikko |
-| Linh | Linh | |
-| Driftlife | ĐRÍP-lai | Sinh vật ngoài không gian |
-| Oxy | Ô-xi | |
+| Station Ember | xì tây sần em bơ | Trạm của người chơi |
+| Ember | em bơ | Gọi tắt của trạm, hoặc cả tổ |
+| Lantern | len tơn | Trạm bạn |
+| Cinder | xin đơ | Xác trạm đã vỡ |
+| Tikko | tích cô | Tên thương nhân |
+| Oru | ô ru | Chủng tộc của Tikko |
+| Driftlife | đríp lai | Sinh vật ngoài không gian |
+| Oxy | ô xi | |
+| Ingrid | ing rít | Kỹ sư |
+
+Cột Thẻ máy ở mục 3 và 4 là tiếng không lời đặt trước câu: cười, thở dài, hắng giọng.
 
 ## 3. Câu trong cảnh
 
 Cột Giây là độ dài đích, lệch một chút không sao. Cột Lọc: "Có" là giọng qua sóng.
 
-| # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc |
-|---|---|---|---|---|---|---|---|---|
-| 1 | VO_EMB_01 | Trạm Ember | Station Ember. Trạm đang trôi, chưa neo. | Mở đầu game, người chơi vừa tỉnh | Phẳng, thông báo | trôi | 3,5 | Có |
-| 2 | VO_EMB_02 | Trạm Ember | Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng. | Nối tiếp câu 1 | Phẳng, ba ý tách rời | hỏng | 4,0 | Có |
-| 3 | VO_ING_01 | Ingrid | Đừng cảm ơn. Đưa tôi cái cờ lê. | Vừa được đánh thức, thấy người cứu mình | Cộc, tỉnh, vào việc ngay | cờ lê | 2,5 | Không |
-| 4 | VO_ING_06 | Ingrid | Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây. | Giao việc sửa xưởng | Ra lệnh, gọn | về đây | 4,0 | Không |
-| 5 | VO_ING_07 | Ingrid | Bo mạch này cháy quá nửa. Thôi, đưa hết đây. | Kiểm vật liệu người chơi đưa | Chê, rồi vẫn nhận | quá nửa | 3,5 | Không |
-| 6 | VO_ING_04 | Ingrid | Còn nguyên thế này là bắt khéo. Đừng nướng nó thành vụn. | Người chơi mang về con vật còn nguyên | Khen, giọng vẫn khô | khéo | 4,0 | Không |
-| 7 | VO_LIN_04 | Linh | Cảm ơn đã kéo tôi về. Tôi vừa dậy là nói nhiều, xin lỗi trước. | Vừa được đánh thức | Biết ơn, hơi ngượng | xin lỗi | 4,5 | Không |
-| 8 | VO_LIN_05 | Linh | Giúp tôi sửa liên lạc và cảng. Không gọi được thì chẳng ai ghé. | Nhờ sửa phòng liên lạc và cảng | Lo, thuyết phục | chẳng ai | 4,0 | Không |
-| 9 | VO_LIN_06 | Linh | Đây là Station Ember. Chúng tôi còn sống, cảng đang mở. | Phát lời gọi đầu tiên ra bãi vỡ | Trang trọng, chậm hơn thường | còn sống | 4,0 | Có |
-| 10 | VO_LIN_07 | Linh | Ai nghe được, mời ghé. Chúng tôi tiếp khách tử tế. | Nối tiếp lời gọi | Mời mọc, ấm | mời ghé | 3,5 | Có |
-| 11 | VO_TIK_C18_1 | Tikko | Hàng tốt. Tikko không nợ ai, Tikko trả thêm một chuyện nhé? | Sau đơn hàng đầu, muốn đáp lễ | Vui, hào hứng | trả thêm | 4,0 | Không |
-| 12 | VO_TIK_C18_2 | Tikko | Trong xác Cinder có con to ôm chặt cái lõi. Tàu Oru né nó hết. | Kể tin về con thú lớn | Thì thào rồi rùng mình | né | 4,5 | Không |
-| 13 | VO_TIK_C18_3 | Tikko | Cái lõi đó, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ. | Gợi ý lấy lõi cho động cơ | Láu lỉnh, bật mí | Tikko chỉ | 4,5 | Không |
-| 14 | VO_BRA_01 | Bram | Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không? | Gọi lặp đã lâu, không ai đáp | Mỏi mệt, còn chút hy vọng | Làm ơn | 4,5 | Có |
-| 15 | VO_LIN_08 | Linh | Lantern, đây là Ember. Có người. Chúng tôi nghe rõ. | Trả lời Bram | Xúc động, cố giữ bình tĩnh | Có người | 3,5 | Không |
-| 16 | VO_BRA_04 | Bram | Ối trời, có thật! Lantern ở Vành đai trong. Toạ độ đây, ghi lẹ, lưng tôi đau. | Được trả lời sau bao lâu | Vỡ òa, rồi than như thường | có thật | 5,0 | Có |
-| 17 | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm. Trong sóng có một khe đi qua Rạn vụn. | Nói với người trong trạm sau cuộc gọi | Cười nhẹ, rồi nghiêm | khe | 4,0 | Không |
+| # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc | Thẻ máy |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | VO_EMB_01 | Trạm Ember | Đây là Station Ember. Trạm đang trôi, vẫn chưa neo. | Mở đầu game, người chơi vừa tỉnh | Phẳng, thông báo | trôi | 3,5 | Có |  |
+| 2 | VO_EMB_02 | Trạm Ember | Buồng ngủ đông vừa mở. Liên lạc hỏng. Cảng cũng hỏng. | Nối tiếp câu 1 | Phẳng, ba ý tách rời | hỏng | 4,0 | Có |  |
+| 3 | VO_ING_01 | Ingrid | Cảm ơn để sau đi. Đưa tôi cái cờ lê đã. | Vừa được đánh thức, thấy người cứu mình | Cộc, tỉnh, vào việc ngay | cờ lê | 2,5 | Không |  |
+| 4 | VO_ING_06 | Ingrid | Xưởng hỏng bét rồi. Kiếm mảnh vỏ, quặng, cáp với bo mạch về đây. | Giao việc sửa xưởng | Ra lệnh, gọn | về đây | 4,0 | Không | thở dài |
+| 5 | VO_ING_07 | Ingrid | Trời, bo mạch gì mà cháy quá nửa thế này. Thôi, đưa hết đây. | Kiểm vật liệu người chơi đưa | Chê, rồi vẫn nhận | quá nửa | 3,5 | Không | thở dài |
+| 6 | VO_ING_04 | Ingrid | Ồ, còn nguyên cơ à. Bắt khéo đấy. Đừng có nướng nó thành vụn nhé. | Người chơi mang về con vật còn nguyên | Khen, giọng vẫn khô | khéo | 4,0 | Không |  |
+| 7 | VO_LIN_04 | Linh | Cảm ơn đã kéo tôi về nha! Tôi mới dậy là nói nhiều lắm, xin lỗi trước. | Vừa được đánh thức | Biết ơn, hơi ngượng | xin lỗi | 4,5 | Không | cười |
+| 8 | VO_LIN_05 | Linh | Sửa giúp tôi liên lạc với cảng đi. Không gọi được thì ai mà ghé. | Nhờ sửa phòng liên lạc và cảng | Lo, thuyết phục | ai mà ghé | 4,0 | Không |  |
+| 9 | VO_LIN_06 | Linh | A lô, Station Ember đây. Chúng tôi còn sống, cảng đang mở. | Phát lời gọi đầu tiên ra bãi vỡ | Trang trọng, chậm hơn thường | còn sống | 4,0 | Có | hắng giọng |
+| 10 | VO_LIN_07 | Linh | Ai nghe được thì ghé nha. Khách tới là được tiếp tử tế. | Nối tiếp lời gọi | Mời mọc, ấm | ghé nha | 3,5 | Có |  |
+| 11 | VO_TIK_C18_1 | Tikko | Hàng ngon! Tikko không thích mắc nợ đâu. Tikko trả thêm một chuyện nha? | Sau đơn hàng đầu, muốn đáp lễ | Vui, hào hứng | trả thêm | 4,0 | Không |  |
+| 12 | VO_TIK_C18_2 | Tikko | Trong xác Cinder ấy, có con to lắm, ôm khư khư cái lõi. Tàu Oru né hết. | Kể tin về con thú lớn | Thì thào rồi rùng mình | né | 4,5 | Không |  |
+| 13 | VO_TIK_C18_3 | Tikko | Cái lõi đó hả? Động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ cho! | Gợi ý lấy lõi cho động cơ | Láu lỉnh, bật mí | Tikko chỉ | 4,5 | Không | cười |
+| 14 | VO_BRA_01 | Bram | A lô, có ai ở đó không? Lantern đây. Làm ơn, có ai nghe không? | Gọi lặp đã lâu, không ai đáp | Mỏi mệt, còn chút hy vọng | Làm ơn | 4,5 | Có | thở dài |
+| 15 | VO_LIN_08 | Linh | Lantern, Ember đây! Có người, có người đây! Chúng tôi nghe rõ! | Trả lời Bram | Xúc động, cố giữ bình tĩnh | Có người | 3,5 | Không |  |
+| 16 | VO_BRA_04 | Bram | Ối trời, có thiệt nè! Lantern ở Vành đai trong. Ghi toạ độ lẹ đi, ui cái lưng! | Được trả lời sau bao lâu | Vỡ òa, rồi than như thường | có thiệt | 5,0 | Có | cười |
+| 17 | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm đó. Mà khoan, trong sóng có một khe qua Rạn vụn! | Nói với người trong trạm sau cuộc gọi | Cười nhẹ, rồi nghiêm | khe | 4,0 | Không | cười |
 
 Câu thứ 18 cũng đang chạy trong Demo, là bong bóng ngắn lúc giao đơn:
 
-| # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc |
-|---|---|---|---|---|---|---|---|---|
-| 18 | VO_TIK_C18_0 | Tikko | Tikko biết chỗ có lõi to. Xong phiên Tikko kể! | Giao xong đơn đầu, đang đông khách | Hí hửng, nói nhanh | lõi to | 3,0 | Không |
+| # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc | Thẻ máy |
+|---|---|---|---|---|---|---|---|---|---|
+| 18 | VO_TIK_C18_0 | Tikko | Tikko biết chỗ có lõi to lắm! Xong phiên Tikko kể cho! | Giao xong đơn đầu, đang đông khách | Hí hửng, nói nhanh | lõi to | 3,0 | Không |  |
 
 ## 4. Câu ngắn lúc chơi (PROPOSED, chờ Lead đọc)
 
 Mỗi câu dưới 2,5 giây. Câu trong cùng tình huống được phát ngẫu nhiên.
 
-| Mã | Giọng | Lời | Tình huống | Cảm xúc | Lọc |
-|---|---|---|---|---|---|
-| VO_EMB_03 | Trạm Ember | Oxy thấp. Nên quay về. | Oxy xuống thấp | Phẳng | Có |
-| VO_EMB_04 | Trạm Ember | Cảnh báo, Oxy còn ít. | Oxy xuống thấp | Phẳng | Có |
-| VO_EMB_05 | Trạm Ember | Kiểm tra bình Oxy. | Oxy xuống thấp | Phẳng | Có |
-| VO_EMB_06 | Trạm Ember | Oxy nguy cấp. Về ngay. | Oxy sắp cạn | Gấp hơn, không hốt hoảng | Có |
-| VO_EMB_07 | Trạm Ember | Sắp hết Oxy. | Oxy sắp cạn | Gấp hơn | Có |
-| VO_ING_08 | Ingrid | Xong rồi đấy. Lấy đi. | Giao thương, món làm xong | Gọn | Không |
-| VO_ING_09 | Ingrid | Hàng ra lò. Nhanh tay. | Giao thương, món làm xong | Giục | Không |
-| VO_ING_10 | Ingrid | Máy nóng quá rồi. | Giao thương, máy quá nóng | Bực | Không |
-| VO_ING_11 | Ingrid | Làm mát máy đi. | Giao thương, máy quá nóng | Ra lệnh | Không |
-| VO_LIN_10 | Linh | Có khách cập bến! | Tàu mới tới | Vui | Không |
-| VO_LIN_11 | Linh | Thêm một tàu nữa kìa. | Tàu mới tới | Vui | Không |
-| VO_LIN_12 | Linh | Khách tới, niềm nở nhé. | Tàu mới tới | Nhắc nhẹ | Không |
-| VO_LIN_13 | Linh | Khách sắp đi rồi. | Tàu chờ sắp hết hạn | Lo | Không |
-| VO_LIN_14 | Linh | Họ bắt đầu sốt ruột. | Tàu chờ sắp hết hạn | Nhắc khéo | Không |
-| VO_TIK_05 | Tikko | Ồ, đúng món Tikko cần! | Giao đúng cho Tikko | Mừng | Không |
-| VO_TIK_06 | Tikko | Tikko thích cái này. | Giao đúng cho Tikko | Mê mẩn | Không |
-| VO_TIK_07 | Tikko | Đẹp quá, Tikko lấy! | Giao đúng cho Tikko | Hào hứng | Không |
-| VO_TIK_08 | Tikko | Tikko còn đợi đây. | Tikko chờ lâu | Sốt ruột nhẹ | Không |
-| VO_TIK_09 | Tikko | Xong chưa, xong chưa? | Tikko chờ lâu | Nhấp nhổm | Không |
-| VO_TIK_10 | Tikko | Tikko đếm tới mười nhé. | Tikko chờ lâu | Đùa | Không |
+| Mã | Giọng | Lời | Tình huống | Cảm xúc | Lọc | Thẻ máy |
+|---|---|---|---|---|---|---|
+| VO_EMB_03 | Trạm Ember | Oxy xuống thấp. Nên quay về thôi. | Oxy xuống thấp | Phẳng | Có |  |
+| VO_EMB_04 | Trạm Ember | Chú ý, Oxy không còn nhiều. | Oxy xuống thấp | Phẳng | Có |  |
+| VO_EMB_05 | Trạm Ember | Xem lại bình Oxy nhé. | Oxy xuống thấp | Phẳng | Có |  |
+| VO_EMB_06 | Trạm Ember | Oxy sắp cạn rồi. Về ngay! | Oxy sắp cạn | Gấp hơn, không hốt hoảng | Có |  |
+| VO_EMB_07 | Trạm Ember | Gần hết Oxy! Quay về ngay! | Oxy sắp cạn | Gấp hơn | Có |  |
+| VO_ING_08 | Ingrid | Rồi, xong. Cầm lấy. | Giao thương, món làm xong | Gọn | Không |  |
+| VO_ING_09 | Ingrid | Ra lò rồi đây. Nhanh cái tay lên! | Giao thương, món làm xong | Giục | Không |  |
+| VO_ING_10 | Ingrid | Này, máy nóng quá rồi đấy! | Giao thương, máy quá nóng | Bực | Không |  |
+| VO_ING_11 | Ingrid | Làm mát máy đi chứ, cháy bây giờ! | Giao thương, máy quá nóng | Ra lệnh | Không |  |
+| VO_LIN_10 | Linh | A, có khách, có khách! | Tàu mới tới | Vui | Không |  |
+| VO_LIN_11 | Linh | Thêm một tàu nữa kìa! | Tàu mới tới | Vui | Không |  |
+| VO_LIN_12 | Linh | Khách tới rồi, cười lên nha. | Tàu mới tới | Nhắc nhẹ | Không | cười |
+| VO_LIN_13 | Linh | Ấy, khách sắp đi mất kìa! | Tàu chờ sắp hết hạn | Lo | Không |  |
+| VO_LIN_14 | Linh | Hình như họ sốt ruột rồi đó. | Tàu chờ sắp hết hạn | Nhắc khéo | Không |  |
+| VO_TIK_05 | Tikko | Ô, đúng món Tikko cần nè! | Giao đúng cho Tikko | Mừng | Không |  |
+| VO_TIK_06 | Tikko | Cái này Tikko thích nha. | Giao đúng cho Tikko | Mê mẩn | Không | cười |
+| VO_TIK_07 | Tikko | Đẹp quá trời! Tikko lấy, Tikko lấy! | Giao đúng cho Tikko | Hào hứng | Không |  |
+| VO_TIK_08 | Tikko | Tikko vẫn đợi nè. | Tikko chờ lâu | Sốt ruột nhẹ | Không | thở dài |
+| VO_TIK_09 | Tikko | Xong chưa? Xong chưa vậy? | Tikko chờ lâu | Nhấp nhổm | Không |  |
+| VO_TIK_10 | Tikko | Tikko đếm tới mười đó nha! | Tikko chờ lâu | Đùa | Không |  |
 
 ## 5. Tiếng không lời của tổ Ember
 
