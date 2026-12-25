@@ -261,7 +261,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.restore();
     },
     /** Khối tối và nguồn sáng, nhân lên cả cảnh. phong: đa giác sàn (u) của phòng, null là ngoài trời. Hình đã qua chep() thì giữ nguyên độ sáng. mu: người đang bật đèn mũ.
-     *  phat: [{ entry, box }] lớp Ánh sáng của tranh, để mặt đèn và màn hình vẽ sẵn không tối theo nền. bien: tâm bến ngoài trời. */
+     *  phat: [{ entry, box }] lớp Ánh sáng của tranh, mặt đèn và màn hình vẽ sẵn giữ nguyên độ sáng (Art đòi ít nhất 90%). bien: tâm bến ngoài trời. */
     phu(cam, n, { phong = null, cao = 2.4, mu = null, phat = [], bien = null } = {}, time) {
       if (!n) return;
       moKho();
@@ -301,16 +301,16 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         for (const e of [c, d]) e.restore();
       }
       if (bien) vung(c, diem(cam, bien.x, bien.z), n.tamNang * k, dep, NANG, n.sucNang + n.toi - n.ngoai);
-      const [P, kz] = [cam.proj(), cam.scale() / NHO];
-      const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
-      for (const { entry, box } of phat) {
-        const [x, y, w, h] = [(box.x0 - ox) * kz + W / 2, (box.y0 - oy) * kz + H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
-        if (x < W && y < H && x + w > 0 && y + h > 0) for (let i = 0; i < 2; i++) c.drawImage(entry.img, x, y, w, h);
-      }
       c.globalCompositeOperation = 'source-over';
       const s = kho.s.g; // hình trắng của mọi vật đã nhớ
       s.globalCompositeOperation = 'source-over';
       s.clearRect(0, 0, W, H);
+      const [P, kz] = [cam.proj(), cam.scale() / NHO];
+      const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
+      for (const { entry, box } of phat) {
+        const [x, y, w, h] = [(box.x0 - ox) * kz + W / 2, (box.y0 - oy) * kz + H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
+        if (x < W && y < H && x + w > 0 && y + h > 0) for (let i = 0; i < 3; i++) s.drawImage(entry.img, x, y, w, h); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
+      }
       for (const { m, a, v } of hinh) { s.setTransform(m.a / NHO, m.b / NHO, m.c / NHO, m.d / NHO, m.e / NHO, m.f / NHO); s.globalAlpha = a; s.drawImage(...v); }
       hinh = [];
       s.setTransform(1, 0, 0, 1, 0, 0);
