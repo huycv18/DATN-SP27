@@ -88,7 +88,13 @@ except ImportError:
 else:
     ten = v.bang_doc()
     doc = {c['Mã']: v.chu_doc(c, ten) for c in cau}
-    assert 'xì tây sần ém bờ' in doc['VO_EMB_01']  # tên dài thay trước tên ngắn
-    assert doc['VO_TIK_C18_0'].startswith('Tích cô') and doc['VO_LIN_04'].startswith('[cười] ')
+    assert v.chu_doc({'Lời': 'Đây là Station Ember'}, ten) == 'Đây là xì tây sần ém bờ'  # tên dài thay trước tên ngắn
+    assert doc['VO_TIK_C18_0'].startswith('Tích cô')
     assert not [d for d in doc.values() if any(t in d for t in ten)]
+    assert v.chu_doc({'Lời': 'Ember', 'Thẻ máy': 'cười'}, ten) == '[cười] Ém bờ' and set(v.VAI) == {x['Giọng'] for x in vai}
+    t = v.np.sin(2 * v.np.pi * 200 * v.np.arange(g.SR) / g.SR)
+    for toc in (.92, 1.25):  # đổi tốc độ mà không đổi cao độ
+        y = v.gian(t, toc)
+        assert abs(v.np.argmax(abs(v.np.fft.rfft(y))) * g.SR / len(y) - 200) < 4 and abs(len(y) * toc / g.SR - 1) < .12
+    assert len(v.rut_lang(v.np.concatenate([t, 0 * t, t]))) < 2.3 * g.SR
     print('ĐẠT doc_vieneu')
