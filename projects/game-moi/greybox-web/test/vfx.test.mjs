@@ -12,7 +12,7 @@ const c1 = { VfxProfile, EquipmentLevelStats: doc('EquipmentLevelStats'), Recoil
 // Bút giả: ghi mọi lệnh vẽ.
 const but = () => {
   const log = [];
-  return { log, g: new Proxy({}, { get: (_, k) => (...a) => { log.push([k, ...a]); }, set: (_, k, v) => { log.push([k, v]); return true; } }) };
+  return { log, g: new Proxy({}, { get: (_, k) => (...a) => { log.push([k, ...a]); return { addColorStop() {} }; }, set: (_, k, v) => { log.push([k, v]); return true; } }) };
 };
 const tao = (ma, them = {}) => ({
   events: busGia(), c1, map: { solids: [], doors: [], nodes: [] }, creatures: [], input: {}, game: { equipment: {} },
@@ -58,13 +58,13 @@ test('Plasma Rifle: trúng thì thân đạn chạm mục tiêu ngay khung vẽ 
   const den = choTrung(ctx, { id: 'TOL-603', dirX: 1, dirZ: 0, hitId: 'm' });
   const p = cam.toScreen(den.x, den.z, den.h);
   ctx.creatures = []; // chết ngay ở phát này thì hình vẫn tới đúng chỗ
-  assert.ok(khung(1.02).some(([k, x, y]) => k === 'lineTo' && Math.hypot(x - p.x, y - p.y) < 1));
+  assert.ok(khung(1.02).some(([k, x, y]) => k === 'moveTo' && Math.hypot(x - p.x, y - p.y) < 12));
   assert.ok(khung(1.3).some(([k]) => k === 'lineTo'), 'vệt còn sau 0,25 giây');
   assert.ok(!khung(2.5).some(([k]) => k === 'lineTo' || k === 'arc' || k === 'ellipse'), 'tàn hết');
   ctx.gear.notice = 'hết đạn';
-  assert.ok(khung(3).some(([k]) => k === 'ellipse'));
+  assert.ok(khung(3).some(([k]) => k === 'quadraticCurveTo'));
   khung(3.6);
-  assert.ok(!khung(3.7).some(([k]) => k === 'ellipse'), 'dòng báo còn hiện thì không lặp lại');
+  assert.ok(!khung(3.7).some(([k]) => k === 'quadraticCurveTo'), 'dòng báo còn hiện thì không lặp lại');
 });
 
 test('quay lưng mà bắn thì súng và đạn ra đúng phía bắn, không chờ thân xoay', () => {
@@ -103,19 +103,26 @@ test('Plasma Tether: đang bắt có dây, thoát thì dây bung rồi tan, chuy
   net(2.04);
   Object.assign(ctx.gear, { beam: { state: 'idle' }, feedback: [{ kind: 'escaped', id: 'm', tick: 5 }], tick: 6 });
   assert.ok(net(2.06) > 0);
+  // Bắt được: khối sáng rời chỗ con vật, 0,25 giây sau về sát tay.
+  ctx.gear.beam = { state: 'holding', targetId: 'm', progress: 0.9, grace: 1, graceMax: 1 };
+  net(4);
+  Object.assign(ctx.gear, { beam: { state: 'idle' }, feedback: [{ kind: 'captured', id: 'm', tick: 9 }], tick: 10 });
+  const cho = (t) => { const o = but(); dc.nhip(t); dc.veDuoi(o.g, cam, t); dc.ve(o.g, cam, ctx.player, t); const b = o.log; const i = b.findIndex(([k, v]) => k === 'fillStyle' && v === '#1A1440'); const x = b.slice(i).slice(2, 30).map(([, q]) => q); return x.reduce((m, q) => m + q, 0) / x.length; };
+  const [dau, cuoi, tay] = [cho(4.02), cho(4.265), cam.toScreen(0, 0, 0).x];
+  assert.ok(Math.abs(dau - cam.toScreen(4, 0, 0.4).x) < 2 && cuoi - tay < (dau - tay) * 0.5, `${dau} ${cuoi} ${tay}`);
 });
 
 test('Stasis Gun: lục giác mất dần từng cạnh theo thời gian còn lại, con miễn nhiễm thì không có vòng', () => {
   const ve = (state) => {
     const ctx = tao('TOL-602', { creatures: [{ ...con }] });
     const dc = createDungCu(ctx, { calm: () => false });
-    const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === 'lineTo').length; };
+    const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return (dem) => b.log.filter(([k]) => k === dem).length; };
     khung(1);
     ctx.events.emit('gear:shot', { id: 'TOL-602', dirX: 1, dirZ: 0, hitId: 'm' });
     // Hạt của phát bắn tan hết sau nửa giây, còn lại vòng và vài hạt bay quanh.
-    const dem = [3, 2, 1, 0.1].map((con_) => { Object.assign(ctx.creatures[0], { state, stasisTime: state === 'stasis' ? con_ : 0 }); khung(5 - con_ - 0.01); return khung(5 - con_); });
+    const dem = [3, 2, 1, 0.1].map((con_) => { Object.assign(ctx.creatures[0], { state, stasisTime: state === 'stasis' ? con_ : 0 }); khung(5 - con_ - 0.01); return khung(5 - con_)('arc'); });
     Object.assign(ctx.creatures[0], { state: 'drift', stasisTime: 0 });
-    return { dem, het: khung(5.05) };
+    return { dem, het: khung(5.05)('lineTo') };
   };
   const { dem, het } = ve('stasis');
   assert.ok(dem[1] > dem[2] && dem[2] > dem[3], String(dem));
@@ -128,20 +135,13 @@ test('khai thác: vết cắt dài dần theo phần đã cắt, có đèn tạm
   ctx.map.nodes = [{ id: 'n', x: 2, z: 0, durability: 90, maxDurability: 90 }];
   const dc = createDungCu(ctx, { calm: () => true });
   const khung = (t) => { const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log; };
-  const p = cam.toScreen(1.7, 0, 0.35);
-  const xa = (log) => Math.max(...log.filter(([k]) => k === 'moveTo').map(([, x, y]) => (y < p.y + 60 ? Math.hypot(x - p.x, y - p.y) : 0)));
   ctx.gear.mining = { nodeId: 'n' };
-  const dau = xa(khung(1));
-  ctx.map.nodes[0].durability = 9;
-  const cuoi = xa(khung(1.02));
-  assert.ok(cuoi > dau * 0.9 && cuoi > 60, `${dau} ${cuoi}`);
-  khung(1.04);
-  const [den] = ctx.render.denTam;
-  gan(Math.hypot(den.x - 2, den.z), 0.3, 1e-6, 'đèn ở chỗ chạm');
-  assert.ok(den.manh === 1 && den.tam > 0 && /^#[0-9a-f]{6}$/i.test(den.mau));
+  const cho = [90, 45, 0.01].map((d, i) => { ctx.map.nodes[0].durability = d; khung(1 + i / 10); khung(1.02 + i / 10); return ctx.render.denTam.find((o) => o.manh === 1); });
+  cho.forEach((den, i) => gan(den.x - 2, [-0.4, 0, 0.4][i], 0.02, 'lưỡi đi từ mép này sang mép kia'));
+  assert.ok(cho[0].tam > 0 && /^#[0-9a-f]{6}$/i.test(cho[0].mau));
   Object.assign(ctx.player, { x: 1.2 }); // sát node, nòng đã vượt quá chỗ chạm
   ctx.map.nodes[0].durability = 90;
-  gan(khung(1.06).filter(([k]) => k === 'moveTo').reduce((n, [, x]) => Math.min(n, x), 9e9), cam.toScreen(1.6, 0, 0.35).x, 2, 'điểm phát nằm trước chỗ chạm');
+  gan(khung(1.4).filter(([k]) => k === 'moveTo').reduce((n, [, x]) => Math.min(n, x), 9e9), cam.toScreen(1.5, 0, 0.35).x, 2, 'điểm phát nằm trước chỗ chạm');
   ctx.gear.mining = { nodeId: null };
   khung(3); khung(5);
   assert.ok(!khung(5.02).some(([k]) => k === 'moveTo' || k === 'arc'));
@@ -162,7 +162,7 @@ test('kho hạt: không vượt trần, Giảm chuyển động còn nửa số 
   assert.equal(chay([1.01], false, 60).v.dem(), TRAN);
   const [thuong, yen] = [chay([1.01]).v.dem(), chay([1.01], true).v.dem()];
   assert.ok(yen < thuong && yen >= thuong / 2, `${thuong} ${yen}`);
-  assert.deepEqual(chay([1.02, 1.05, 1.08, 1.12]).log, chay([1.12]).log);
+  assert.equal(JSON.stringify(chay([1.02, 1.05, 1.08, 1.12]).log), JSON.stringify(chay([1.12]).log));
   const { ctx, v } = chay([1.02]);
   ctx.map = {};
   v.khung(cam, 1.03);

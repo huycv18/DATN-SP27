@@ -27,13 +27,16 @@ function huong(cam, pl) {
 /** u, ngang từ tay sau tới đầu nòng trên hình: cột "tới đầu nòng" ở vu-khi-bac-1.md của Art. */
 export const NONG = { 'TOL-601': 0.768, 'TOL-602': 0.817, 'TOL-603': 1.094, 'TOL-604': 0.508, 'TOL-605': 0.9, 'TOL-606': 0.746 };
 const DAY = 0.1; // u, hình được đẩy ra trước tay
-const CHUC = Math.tan((14 * Math.PI) / 180); // nòng trên hình chúc xuống 14 độ
+const GOC_CHUC = (14 * Math.PI) / 180; // nòng trên hình chúc xuống 14 độ, lúc dùng thì nâng lên cho thẳng hướng bắn (pl.thang)
+const CHUC = Math.tan(GOC_CHUC);
 
 /** Đầu dụng cụ trên màn: nơi tia bắt đầu. ma: dụng cụ đang cầm, không có số đo thì lấy ngay trước tay. */
 export function dauDungCu(cam, pl, ma) {
   const h = huong(cam, pl);
   const k = 108 * cam.scale();
-  const [toi, xuong] = NONG[ma] ? [DAY + NONG[ma] * CO, NONG[ma] * CO * CHUC] : [0.36, 0];
+  const D = (NONG[ma] ?? 0) * CO * Math.hypot(1, CHUC); // u, từ tay tới đầu nòng dọc theo nòng
+  const goc = GOC_CHUC * (1 - (pl.thang ?? 0));
+  const [toi, xuong] = D ? [DAY + D * Math.cos(goc), D * Math.sin(goc)] : [0.36, 0];
   const phia = h.x > 0 ? 1 : -1; // hình lật để báng nằm dưới, nòng luôn chúc xuống dưới màn
   return { x: h.a.x + (h.x * toi - h.y * phia * xuong) * k, y: h.a.y + (h.y * toi + h.x * phia * xuong) * k };
 }
@@ -49,6 +52,7 @@ export function veTayCam(g, cam, pl, entry, giat = 0, cua = null) {
   g.translate(h.a.x + h.x * (DAY - giat) * k, h.a.y + h.y * (DAY - giat) * k);
   g.rotate(Math.atan2(h.y, h.x) + Math.PI);
   if (h.x > 0) g.scale(1, -1); // quay sang phải thì lật để báng vẫn nằm dưới
+  g.rotate(GOC_CHUC * (pl.thang ?? 0));
   const dat = (img) => g.drawImage(img, (-img.width * s) / 2, (-img.height * s) / 2, img.width * s, img.height * s);
   if (cua) {
     g.save();
@@ -71,6 +75,7 @@ function veKim(g, kim, x, y, goc, k) {
   g.restore();
 }
 
+const NUA_VAT = 0.4; // u, nửa bề rộng mặt vật mà vết cắt chạy qua
 const giuaThan = (c) => FLY + creatureHeight(c) / 2;
 const laDa = (s) => s.kind === 'Asteroid' || s.kind === 'Shatterline' || ['bank', 'rim'].includes(s.group);
 /** Chỗ phát bắn dừng lại: { x, z, h, ket }, ket là Flesh, Metal, Rock hay Miss. Chỉ để vẽ, mô phỏng đã tính trúng rồi. */
@@ -92,12 +97,12 @@ export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
 }
 
 /** Hiệu ứng nhớ qua các khung: phát bắn vừa rồi. calm: Giảm chuyển động. */
-export function createDungCu(ctx, { calm, hinh = () => null }) {
+export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }) {
   const kimCam = new Map(); // id con trúng Stasis Gun -> { luc, x, z, day }: kim cắm tới khi nó tỉnh, day là số giây Tê liệt lúc đầu
   let ban = null; // phát vừa bắn { luc, ma, so, x, z }: so là dòng RecoilProfile, x z là hướng bắn
   let trung = null; // con vừa trúng { id, luc, x, z }
   let gio = 0;
-  const vfx = createVfx(ctx, { calm });
+  const vfx = createVfx(ctx, { calm, makeCanvas });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
   let khoan = null; // node đang khoan ở khung trước
@@ -108,11 +113,11 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
   function capNguon(o) {
     const [ux, uz, nua] = o.w >= o.d ? [1, 0, o.w / 2] : [0, 1, o.d / 2];
     const cho = (s) => ({ x: o.x + ux * s, z: o.z + uz * s, h: 0.8 });
-    vfx.phat('door:open', 'TOL-401', 'Clamp', cho(-0.4), cho(0.4));
-    for (const s of [-1, 1]) vfx.phat('door:open', 'TOL-401', 'Cable', cho(0.4 * s), cho(nua * s));
+    vfx.phat('door:open', 'TOL-401', 'Clamp', cho(-0.7), cho(0.7));
+    for (const s of [-1, 1]) vfx.phat('door:open', 'TOL-401', 'Cable', cho(0.7 * s), cho(nua * s));
   }
   // Những gì đang diễn ra ở súng, đọc từ ctx mỗi khung.
-  function sung(g, pl, dau, time) {
+  function sung(g, cam, pl, dau, time) {
     const dt = Math.max(0, time - gioVe);
     gioVe = time;
     const nong = vfx.tuMan(dau, CAO);
@@ -128,19 +133,22 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
       nac = f.tick;
       if (f.kind === 'immune') vfx.phat('gear:immune', null, null, nong, { x: f.x, z: f.z, h: 0.5 });
       else if (f.id === giu?.id) vfx.phat(`beam:${f.kind}`, 'TOL-601', null, nong, giu);
+      else if (f.kind === 'captured') vfx.phat('hand:captured', null, null, nong, { x: f.x, z: f.z, h: 0.4 });
     }
     if ((ctx.gear?.tick ?? 0) < nac) nac = -1; // chuyến mới đếm lại từ đầu
-    // Khoan, cắt: chỗ chạm nằm trước giữa node 0,3 u.
+    // Khoan thì chạm trước giữa node 0,3 u. Dao và cưa đi dần từ mép này sang mép kia theo phần đã cắt.
     const node = ctx.gear?.mining?.nodeId && ctx.map.nodes.find((n) => n.id === ctx.gear.mining.nodeId && !n.done);
     if (node) {
       const ma = dungCuCam(ctx);
       const L = Math.hypot(node.x - pl.x, node.z - pl.z) || 1;
       const [ux, uz] = [(node.x - pl.x) / L, (node.z - pl.z) / L];
-      const cham = { x: node.x - ux * 0.3, z: node.z - uz * 0.3, h: 0.35 };
+      const phan = node.maxDurability > 0 ? 1 - node.durability / node.maxDurability : 0;
+      const sau = ma === 'TOL-604' ? -0.3 : NUA_VAT * (2 * phan - 1); // u, chỗ chạm so với giữa node theo hướng nhìn
+      const cham = { x: node.x + ux * sau, z: node.z + uz * sau, h: 0.35 };
       // Đứng sát thì nòng đã vượt quá chỗ chạm: lùi điểm phát về trước nó, để vụn và tia vẫn văng về phía người.
       if ((cham.x - nong.x) * ux + (cham.z - nong.z) * uz < 0.1) Object.assign(nong, { x: cham.x - ux * 0.1, z: cham.z - uz * 0.1 });
       if (khoan !== node.id) vfx.phat('mine:start', ma, null, nong, cham);
-      vfx.giu(g, 'mine:hold', ma, null, nong, cham, dt, { con: node.maxDurability > 0 ? 1 - node.durability / node.maxDurability : 0 });
+      vfx.giu(g, 'mine:hold', ma, null, nong, cham, dt, { r: Math.max(0.1, 2 * NUA_VAT * phan) * 108 * cam.scale() });
       if (nhipKhoan) vfx.phat('mine:hit', ma, null, nong, cham);
     }
     khoan = node ? node.id : null;
@@ -161,7 +169,13 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
   // 1 lúc bắn, về 0 sau giay.
   const conLai = (giay) => (ban && giay > 0 ? Math.max(0, 1 - (gio - ban.luc) / giay) : 0);
   // Người xoay mất tới 0,15 giây, đạn thì ra ngay: súng chỉ theo hướng bắn, không chờ thân.
-  const ngam = (pl) => (ban && gio - ban.luc < 0.2 ? { ...pl, faceX: ban.x, faceZ: ban.z } : pl);
+  // Đang dùng thì nòng nâng thẳng theo hướng bắn, thôi dùng 0,25 giây thì về dáng cầm chúc xuống.
+  let lucDung = -9;
+  const ngam = (pl) => {
+    if (ban && gio - ban.luc < 0.2) return { ...pl, faceX: ban.x, faceZ: ban.z, thang: 1 };
+    const thang = Math.max(0, 1 - (gio - lucDung) / 0.25);
+    return thang > 0 && gio >= lucDung ? { ...pl, thang } : pl;
+  };
   return {
     ngam,
     /** Rung màn hình của phát vừa bắn, px. */
@@ -175,6 +189,7 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
     /** Gọi đầu mỗi khung. Trả quãng súng thụt về (u). */
     nhip(time) {
       gio = time;
+      if (ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle') || (ban && time - ban.luc < 0.2)) lucDung = time;
       if (ban && (time - ban.luc > 0.6 || time < ban.luc)) ban = null;
       if (trung && (time - trung.luc > 0.6 || time < trung.luc)) trung = null;
       if (ban) return (ban.so.GunKick ?? 0) * conLai(ban.so.GunTime);
@@ -214,7 +229,7 @@ export function createDungCu(ctx, { calm, hinh = () => null }) {
         if (kim) veKim(g, kim, p.x - Math.cos(goc) * c.radius * 0.8 * k, p.y - Math.sin(goc) * c.radius * 0.8 * k, goc, k);
       }
       const dau = pl && dauDungCu(cam, ngam(pl), dungCuCam(ctx));
-      if (dau) sung(g, pl, dau, time);
+      if (dau) sung(g, cam, pl, dau, time);
       vfx.ve(g, 'Over');
     },
   };

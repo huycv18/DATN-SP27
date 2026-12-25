@@ -112,9 +112,9 @@
         gear: { slots: [ma], active: 0, notice: null, beam: { state: 'idle' }, mining: { nodeId: null }, feedback: [], tick: 1 },
       };
       const cam = createCamera({ x: 1.6 * o2, z: -1.6 * o2 });
-      const dc = createDungCu(ctx, { calm: () => $('calm').checked, hinh: (ten) => anh[ten] ?? null });
+      const dc = createDungCu(ctx, { calm: () => $('calm').checked, makeCanvas: (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), hinh: (ten) => anh[ten] ?? null });
       const nen = { save() {}, restore() {} };
-      const trong = new Proxy(nen, { get: (t, k) => t[k] ?? (() => {}), set: () => true }); // chạy qua các khung giữa mà không vẽ
+      const trong = new Proxy(nen, { get: (t, k) => t[k] ?? (() => ({ addColorStop() {} })), set: () => true }); // chạy qua các khung giữa mà không vẽ
       let luc = 0;
       const khung = (gg, t, i, dau) => {
         if (dau) lam(ctx, i, t);
@@ -123,7 +123,7 @@
         for (const v of ctx.creatures) hinh(gg, cam, v.speciesId, v.x, v.z, 0.42, 0.95);
         if (canh.vat) { const p = cam.toScreen(canh.vat.x, canh.vat.z, 0.3); gg.fillStyle = canh.vat.kind === 'Asteroid' ? '#96877A' : '#8A8A9A'; gg.strokeStyle = '#18181C'; gg.lineWidth = 3; gg.beginPath(); gg.arc(p.x, p.y, 62, 0, Math.PI * 2); gg.fill(); gg.stroke(); }
         if (canh.node) hinh(gg, cam, canh.node.contentId, canh.node.x, canh.node.z, 0.35, 1.1);
-        if (anh[`hold:${ma}`]) veTayCam(gg, cam, ctx.player, anh[`hold:${ma}`], giat, dc.cua(10 + t));
+        if (anh[`hold:${ma}`]) veTayCam(gg, cam, dc.ngam(ctx.player), anh[`hold:${ma}`], giat, dc.cua(10 + t));
         dc.ve(gg, cam, ctx.player, 10 + t);
       };
       dc.nhip(10 - 1 / 60);

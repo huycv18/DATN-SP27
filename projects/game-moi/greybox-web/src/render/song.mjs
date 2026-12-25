@@ -176,13 +176,13 @@ export function createTenLoai() {
 }
 
 // Đè lên cảnh: thanh HP (chỉ con đã mất máu, Scrapmaw không có), dấu trạng thái, tên của các con trong tập hienTen.
-// giu: id con đang bị Tether giữ. Con có khung bắt hay vòng tê liệt thì tên và máu dời lên trên khung.
-export function drawCreatureMarks(g, cam, creatures, giu = null, hienTen = new Set()) {
+// giu: id con đang bị Tether giữ, pl: người giữ. Con có khung bắt hay vòng tê liệt thì tên và máu dời lên trên khung.
+export function drawCreatureMarks(g, cam, creatures, giu = null, hienTen = new Set(), pl = null) {
   for (const c of creatures) {
     if (c.speciesId === 'BS-1') continue;
     const top = cam.toScreen(c.x, c.z, FLY + creatureHeight(c));
     const k = cam.scale();
-    const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
+    const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c, c.id === giu ? pl : null) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
     if (hienTen.has(c.id)) tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 20);
     if (c.hp < c.maxHp) bar(g, top.x, y - 8, 46, c.hp / c.maxHp, '#FF5A5A');
     const mark = MARK[c.state];

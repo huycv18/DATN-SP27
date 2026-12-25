@@ -19,7 +19,7 @@ const SAFE = { x: 96, y: 54 }; // lề an toàn 5%
 
 export const LEAVING_AT = 0.4; // phần Grace còn lại thì báo "Sắp thoát" (số tạm)
 const SHOW = { escaped: 1, captured: 2, dead: 1, immune: 1 }; // giây
-const PULL = 0.4; // giây con vật thu về phía người trước khi hiện thẻ
+const PULL = 0.35; // giây con vật bị hút về nòng (tether_caught, vfx.mjs) trước khi hiện thẻ
 const RING_PAD = 32;
 const RING_MIN = 96;
 const RING_MAX = 220; // đường kính vòng, px
@@ -112,7 +112,8 @@ function tamGiac(g, cx, cy, s, mau, dau) {
 }
 
 // Thẻ tên trạng thái: ngay trên vòng, sát mép trên thì xuống dưới. Sắp thoát thì đảo màu.
-function stateLabel(g, text, x, y, r, kind) {
+// duoi: dây Tether đi ngang chỗ đặt thẻ thì thẻ cũng xuống dưới.
+function stateLabel(g, text, x, y, r, kind, duoi = false) {
   const size = kind === 'leaving' ? 36 : 32;
   g.font = phongHud(size, 'rat');
   const warn = kind === 'leaving' || kind === 'slipping';
@@ -120,8 +121,9 @@ function stateLabel(g, text, x, y, r, kind) {
   const width = widthOf(g, text, size) + icon + 36;
   const height = size + 22;
   const above = y - r - 24 - height;
-  const top = clamp(above < SAFE.y ? y + r + 24 : above, SAFE.y, SCREEN_H - SAFE.y - height);
-  const left = clamp(x - width / 2, SAFE.x, SCREEN_W - SAFE.x - width);
+  const ben = duoi && y + r + 24 + height > SCREEN_H - SAFE.y; // dưới hết chỗ thì đặt cạnh vòng
+  const top = clamp(ben ? y - height / 2 : duoi || above < SAFE.y ? y + r + 24 : above, SAFE.y, SCREEN_H - SAFE.y - height);
+  const left = clamp(ben ? x + r + 56 : x - width / 2, SAFE.x, SCREEN_W - SAFE.x - width);
   const fill = kind === 'leaving' ? H.mat : H.tam;
   const ink = kind === 'leaving' ? H.lot : kind === 'slipping' || kind === 'immune' ? H.chuY : H.chu;
   tam(g, left, top, width, height, { fill, vien: kind === 'leaving' ? H.lot : ink === H.chuY ? H.chuY : H.net });
@@ -274,36 +276,29 @@ function vongQuanh(cam, x, z, at) {
   return { p, r: clamp(2 * 108 * (at?.radius ?? 0.35) * cam.scale() + RING_PAD, RING_MIN, RING_MAX) / 2 };
 }
 
-/** Mép trên của thẻ trạng thái nằm trên vòng. Sát mép màn thì thẻ xuống dưới, lấy mép vòng. */
-export function dinhKhungBat(cam, c) {
+/** Người ở phía trên con vật thì dây Tether đi qua chỗ đặt thẻ. */
+function dayQuaThe(cam, p, r, pl) {
+  const n = pl && cam.toScreen(pl.x, pl.z, 0.7);
+  const cao = r + 24 + 29; // tâm thẻ, px trên tâm con vật
+  return !!n && p.y - n.y > cao && Math.abs(((n.x - p.x) * cao) / (p.y - n.y)) < 150;
+}
+
+/** Mép trên của thẻ trạng thái nằm trên vòng, tên và máu đặt trên đó. Thẻ không nằm trên thì lấy mép vòng. pl: người đang giữ dây. */
+export function dinhKhungBat(cam, c, pl = null) {
   const { p, r } = vongQuanh(cam, c.x, c.z, c);
   const the = p.y - r - 24 - 58;
-  return the < SAFE.y ? p.y - r - 8 : the;
+  return the < SAFE.y || dayQuaThe(cam, p, r, pl) ? p.y - r - 8 : the;
 }
 
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {
   const memory = new Map();
   return (g, cam, ctx, player, time) => {
-    const k = cam.scale();
     const still = calm();
     const cards = [];
     for (const item of moHinhBat(ctx, memory)) {
-      const radius = item.at?.radius ?? 0.35;
       const { p, r } = vongQuanh(cam, item.x, item.z, item.at);
       if (item.kind === 'captured') {
-        if (item.age < PULL && player) {
-          // Vòng khép kín lóe một lần, con vật thu về phía người.
-          const t = item.age / PULL;
-          const to = cam.toScreen(player.x, player.z, 0.6);
-          g.globalAlpha = 1 - t;
-          arc(g, p.x, p.y, r, 0, TURN, H.chu, 10);
-          g.globalAlpha = 1;
-          g.fillStyle = SPECIES[item.speciesId]?.color ?? WHITE;
-          g.beginPath();
-          g.arc(p.x + (to.x - p.x) * t, p.y + (to.y - p.y) * t, Math.max(3, 108 * radius * k * (1 - t)), 0, TURN);
-          g.fill();
-          continue;
-        }
+        if (item.age < PULL) continue;
         card(g, p.x, p.y, item, cards);
         continue;
       }
@@ -314,7 +309,7 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
         continue;
       }
       RING[item.kind](g, p.x, p.y, r, item, time, still);
-      stateLabel(g, item.label, p.x, p.y, r, item.kind);
+      stateLabel(g, item.label, p.x, p.y, r, item.kind, ['holding', 'slipping', 'leaving'].includes(item.kind) && dayQuaThe(cam, p, r, player));
     }
   };
 }

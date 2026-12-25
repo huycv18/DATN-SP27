@@ -249,7 +249,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
-  const dungCu = createDungCu(ctx, { calm: giamChuyenDong, hinh: (ten) => findImage([ten]) });
+  const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten) => findImage([ten]) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
   const voNode = createVoNode({ ctx, makeCanvas, calm: giamChuyenDong, itNhay });
@@ -1199,13 +1199,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ctx.game && c.map) {
         trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
         drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
-        dungCu.ve(g, cam, pl, time);
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
         else if (!ctx.debug?.paused) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
-        if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }));
         if (!ctx.debug?.paused) captureHud(g, cam, ctx, pl, time);
+        dungCu.ve(g, cam, pl, time); // dây Tether nằm trên vòng tiến độ, dưới tên con vật
+        if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }
 
       for (const h of hazards) drawHazardOutline(g, cam, h, time, itNhay());

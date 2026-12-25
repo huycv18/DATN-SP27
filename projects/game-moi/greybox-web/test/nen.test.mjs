@@ -269,6 +269,8 @@ test('khung bắt: tên và máu nằm trên thẻ trạng thái, sát mép trê
   assert.ok(dinhKhungBat(cam, giua) < y - 48 - 24 - 50);
   const cao = { ...giua, x: 5.2, z: 5.2 };
   assert.ok(dinhKhungBat(cam, cao) < cam.toScreen(5.2, 5.2, 0).y);
+  assert.ok(dinhKhungBat(cam, giua, { x: 3, z: 3 }) > dinhKhungBat(cam, giua) + 50, 'dây Tether đi từ trên xuống thì thẻ xuống dưới, tên sát mép vòng');
+  assert.equal(dinhKhungBat(cam, giua, { x: 3, z: -3 }), dinhKhungBat(cam, giua), 'dây đi ngang thì giữ nguyên');
 });
 
 test('thứ tự vẽ: chân ở (-1,-1) che chân ở (0,0)', () => {
