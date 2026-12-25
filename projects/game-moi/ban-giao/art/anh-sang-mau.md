@@ -122,6 +122,20 @@ Tranh dưới lớp `sang` đã hạ sẵn ở chỗ có đèn (30% ở bến, 5
 
 Ánh hổ phách rơi lên sàn tím phải trộn khoảng 60% về độ sáng xám trước khi nhân màu. Nhân thẳng thì sàn ra nâu đỏ, dễ lẫn với màu nguy hiểm.
 
-## Lỗi dữ liệu gặp khi dựng bóng
+## Khung chân hai vách nam ở Trung tâm
 
-Khung chân (`foot`) của `Vách nam` [4,6x0,4] và `Vách nam lối sang Cảng` [2,2x2,2] trong `HUB-hong.json` và `HUB-da-sua.json` không khớp hình. Khung khai thẳng theo trục x (từ x -9,36 tới -4,76, z -0,25), còn vách vẽ nằm chéo theo trục phòng. Khung thứ hai phủ cả lối đi. Bóng tính theo khung này ra vệt tối giữa sàn. Cần sửa khung trước khi bật bóng, và kiểm luôn thứ tự che người ở hai chỗ đó.
+Khung (`foot`) của hai vách khai thẳng theo trục x, còn vách vẽ nằm ngang trên màn. Đã quét mọi chỗ đi được trong Trung tâm, đếm chỗ người đè lên hình vách mà vẽ sai thứ tự. Số giống nhau ở `HUB-hong` và `HUB-da-sua`.
+
+| Vách | Chỗ người đè lên hình | Vẽ sai thứ tự, khung nay | Vẽ sai thứ tự, khung mới |
+|---|---|---|---|
+| Vách nam [4,6x0,4] | 251 | 211, người đứng sau vách mà vẽ đè lên vách, ví dụ ở x -5,86, z -3,27 | 35, chỉ ở hai trụ đầu vách |
+| Vách nam lối sang Cảng [2,2x2,2] | 246 | 0 | 0 |
+
+Khung đúng, bốn đỉnh [x, z]:
+
+| Vách | foot |
+|---|---|
+| Vách nam | [-9.27, 0.18], [-5.75, -3.35], [-5.56, -3.16], [-9.09, 0.37] |
+| Vách nam lối sang Cảng | [-0.41, -2.31], [2.19, -4.91], [2.37, -4.72], [-0.23, -2.12] |
+
+Vách nam phải sửa. Vách lối sang Cảng đang che đúng, chỉ cần sửa nếu sau này cho vách đổ bóng.
