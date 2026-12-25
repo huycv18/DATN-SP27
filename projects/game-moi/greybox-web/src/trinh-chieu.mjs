@@ -18,9 +18,6 @@ const SEED = 267;
 const NHE = { SceneryDarkPercent: 0.35, DepthDarkPercent: 0.35, FogL2Percent: 0.4, FogL3Percent: 0.4, FogL4Percent: 0.5, VignettePercent: 0.6, DustBackPercent: 0.5, DustMidPercent: 0.5, DustFrontPercent: 0 };
 const ANH_TIM = '#5B3CE0'; // vật cảnh: tím chàm của tranh Home, phủ kiểu soft-light
 const CHU_LOGO = 'Bấm phím bất kỳ để chơi';
-// Tên đồ án và tên nhóm chờ Lead cho. Để trống thì không hiện.
-const TEN_DO_AN = '';
-const TEN_NHOM = '';
 
 // Mỗi đoạn một chỗ quay. di: người và khung đi từ đâu tới đâu (u), co: cỡ khung, sang: nhân sáng cho máy chiếu (mặc định 1). den: [x, y, giây bật, bán kính] trên màn 1920 x 1080.
 // Trong trạm: nguoi và khung là độ lệch (u) so với chỗ bấm E của phòng, Trung tâm thì so với gốc.
@@ -205,11 +202,9 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.globalAlpha = 0.66;
     g.fillStyle = MAU.sky;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
-    const chu = (s, y, co, mo) => { if (!s) return; g.globalAlpha = mo; g.font = phongCanvas(co); g.fillStyle = MAU_HUD.chu; g.textAlign = 'center'; g.fillText(s, SCREEN_W / 2, y); };
+    const chu = (s, y, co, mo) => { g.globalAlpha = mo; g.font = phongCanvas(co); g.fillStyle = MAU_HUD.chu; g.textAlign = 'center'; g.fillText(s, SCREEN_W / 2, y); };
     g.globalAlpha = em((t - 0.6) / 1.2);
     if (logo.complete && logo.naturalWidth) g.drawImage(logo, SCREEN_W / 2 - 600, 420, 1200, (1200 * logo.height) / logo.width);
-    chu(TEN_DO_AN, 650, 'tieuDe', em((t - 1.6) / 1));
-    chu(TEN_NHOM, 710, 'to', em((t - 1.9) / 1));
     chu(CHU_LOGO, 850, 'tieuDe', em((t - 2.4) / 1) * (0.7 + 0.3 * Math.sin(gio * 2.4)));
     g.globalAlpha = 1;
   }

@@ -1022,6 +1022,7 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 - Lead trình bày game như đồ án ngành đồ họa, chiếu trên một màn hình máy tính. Duyệt vòng lặp sáu cảnh: "Được miễn là mọi cái đồng nhất về style". Brief `briefs/dot33-trinh-chieu.md` (GD-117).
 - Lead chọn **"Bộ của Thơ"** cho game và trình chiếu (LOCKED). GDM đối chiếu 31 hình chốt của `feature/artist` (`dcbd51f`): trùng khớp từng file trên `main`, GDD đã theo từ 24/12, trong game cũng đã dùng. Chỗ duy nhất còn hình cũ là hai người ở Home và cảnh 1, cảnh 6 của trình chiếu, đã thay bằng `viet-ngoai-v5.png`, `niamh-ngoai-bay-2.png` (tách nền, không vẽ thêm).
+- Cảnh logo không ghi tên đồ án, tên nhóm. Lead: "Bỏ hai dòng đó".
 - Chưa gộp cả nhánh `feature/artist` vào `main`: vướng một file, `art/production/DECISIONS.md`. Phần còn lại của nhánh là hình thử, poster và tài liệu.
 
 ## 2026-12-25: Khu Xa sáng lên một bậc, trần dung lượng hình

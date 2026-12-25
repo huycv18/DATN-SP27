@@ -11,7 +11,7 @@
 | 3 Trạm hỏng thành trạm sống | 15 | Đứng yên ở Trung tâm: bản hỏng, đèn bật dần từng cụm, rồi bàn holo sáng. Lướt nhanh Xưởng, Khoang neo cùng cách |
 | 4 Bay xa dần | 15 | VG1, VG3, VG5, VG8, mỗi nơi 3 đến 4 giây, tối dần theo khoảng cách |
 | 5 Bóc lớp tranh | 15 | Khối dựng, nét, màu, ánh sáng của bến Ember. Chỉ dùng khối dựng và file lớp có thật trong repo, không lọc ảnh hoàn chỉnh giả làm bản phác |
-| 6 Logo | 10 | Logo, tên đồ án, tên nhóm, dòng "Bấm phím bất kỳ để chơi", hòa về cảnh 1 |
+| 6 Logo | 10 | Logo, dòng "Bấm phím bất kỳ để chơi", hòa về cảnh 1 |
 
 **Luật style, áp mọi cảnh:** một kiểu nét viền chàm đậm, mảng màu phẳng có vân giấy, bảng màu tím chàm với cam và lam. Chữ Montserrat, nút và nền như Home. Không để lọt mã nội bộ, HUD, khối trụ, hình cũ. Cảnh nối nhau bằng mờ dần 0,8 giây, không hiệu ứng khác.
 
