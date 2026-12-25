@@ -204,7 +204,7 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     const chu = (s, y, co, mo) => { g.globalAlpha = mo; g.font = phongCanvas(co); g.fillStyle = MAU_HUD.chu; g.textAlign = 'center'; g.fillText(s, SCREEN_W / 2, y); };
     g.globalAlpha = em((t - 0.6) / 1.2);
-    if (logo.complete && logo.naturalWidth) g.drawImage(logo, SCREEN_W / 2 - 600, 420, 1200, (1200 * logo.height) / logo.width);
+    if (logo.complete && logo.naturalWidth) g.drawImage(logo, SCREEN_W / 2 - 600, 310, 1200, (1200 * logo.height) / logo.width);
     chu(CHU_LOGO, 850, 'tieuDe', em((t - 2.4) / 1) * (0.7 + 0.3 * Math.sin(gio * 2.4)));
     g.globalAlpha = 1;
   }
