@@ -175,8 +175,8 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const tachLop = ds.length > 0;
   g.fillStyle = tachLop ? '#191628' : MAU.nenTram; // vật cảnh: chỗ tranh phòng chưa phủ tới thì tối như ngoài vách
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
-  const nenTram = tranhNen(ctx.game);
-  if (!tachLop && nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
+  const nenTram = tachLop ? null : tranhNen(ctx.game); // ghép tranh cũ mất cả trăm ms, có cảnh tách lớp thì thôi
+  if (nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
   if (tachLop) {
     // Tranh phòng chưa phủ hết khung hình thì lót phần ngoài vách của Trung tâm ở dưới, cùng mốc tọa độ.
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
