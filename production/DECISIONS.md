@@ -70,3 +70,4 @@ Lead: "tổng hợp các skill dùng trong dự án này vào dự án này". Ch
 - Lý do: đo lúc 03:05 ngày 25/12, mỗi phiên mở tốn khoảng 1 GB, máy 16 GB. Bộ test từng rớt vì hết RAM.
 - Báo Lead theo mốc: xong một vùng, một phòng, hoặc đăng một bản.
 - 2026-12-25: Máy Lead bị 100% CPU và gần hết RAM vì các phiên cùng mở Edge ẩn để thử. Từ giờ mỗi phiên tối đa một Edge ẩn một lúc, dùng xong tắt ngay, trọn bộ test chỉ chạy lúc đóng bản, phiên vai không còn việc thì tắt.
+- 2026-12-25: Lead: "giới hạn số phiên chạy trong dự án để tránh tốn ram và cpu". Từ giờ cùng lúc chỉ có GDM và tối đa hai phiên vai làm việc. Cả dự án chỉ một việc nặng một lúc (Edge ẩn, trọn bộ test, đóng gói, tạo giọng AI), việc sau chờ việc trước xong. Không mở phiên hay subagent mới khi đã đủ hai. RAM trống dưới 3 GB thì không bắt đầu việc nặng.
