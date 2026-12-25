@@ -2,6 +2,7 @@
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
 import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera } from './camera.mjs';
+import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
@@ -77,6 +78,8 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   }
 
   const follow = createFollow(camera);
+  const gong = createGongSuc();
+  ctx.events.on('creature:captured', ({ id }) => gong.batDuoc(id));
   const snapToPlayer = () => {
     const p = ctx.player;
     if (p) follow.snap(p.x, p.z, bienCamera(ctx.map));
@@ -113,12 +116,18 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       camera.size = Math.max(camera.size, PORT_CAMERA_SIZE);
       follow.snap(0, 0);
     }
-    else if (jumped) { jumped = false; snapToPlayer(); }
+    else if (jumped) { jumped = false; gong.xoa(); snapToPlayer(); }
     else if (ctx.player && where === 'trip') {
       const sung = ctx.gear?.slots?.[ctx.gear.active];
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
       follow.update(ctx.player.x, ctx.player.z, DT, truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player), bienCamera(ctx.map));
+      // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
+      const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
+      const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
+      gong.buoc(DT, { tia, con, pl: ctx.player, coDich: !!con && dichOMep(camera, ctx.creatures, con.id) });
+      gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong() });
     }
+    if (where !== 'trip') gong.xoa();
     return ctx;
   };
 
