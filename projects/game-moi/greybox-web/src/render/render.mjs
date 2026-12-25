@@ -700,7 +700,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, look.draw) : look.draw;
-      add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box });
+      add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true });
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -709,7 +709,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (!entry) return;
       const picture = spriteBox(entry, ...basePoint(x, z, 0, P), 1);
       const nhip = key === 'corridor:buoy' && troiCua('buoy', id, x, z); // phao trôi, dấu hiệu và miệng ống đứng yên
-      add(around(x, z, r), h, () => painter.sprite(cam, entry.img, picture, 1, false, nhip ? { nhip } : undefined), { box: picture, ...extra });
+      add(around(x, z, r), h, () => painter.sprite(cam, entry.img, picture, 1, false, nhip ? { nhip } : undefined), { box: picture, sang: key === 'corridor:buoy', ...extra });
     };
     decoOf(map, hazards, deco);
     // Phòng Cinder: vách, trụ, cánh cửa của Art thay khối vách, xếp trước sau cùng người.
@@ -761,7 +761,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Chỉ cửa vào Cinder là vật hộp, còn lại là sprite.
       const shape = s.Shape === 'Box' ? { x, z, w: s.Size[0], d: s.Size[1], rotDeg: 0 } : null;
       const look = dress(cam, keys, { x, z, poly, h: s.Height, block: boxOf(poly, s.Height), draw, extras, alpha, state, shape, extent, song: nhip && { nhip } });
-      add(poly, s.Height, extra?.solid ? dim(look.draw) : look.draw, { box: look.box, ...extra });
+      add(poly, s.Height, extra?.solid ? dim(look.draw) : look.draw, { box: look.box, sang: !extra?.solid, ...extra });
     };
 
     // Vật nhiệm vụ và chiến lợi phẩm chưa có hình trong cảnh thì dùng icon của món.
@@ -812,7 +812,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       for (const drop of dropsHere()) {
         const nhip = troiCua(drop.specimen && !drop.specimen.live ? 'specimen_dead' : 'pickup', drop.id, drop.x, drop.z);
-        add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip));
+        add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip), { sang: true });
       }
     }
     for (const prop of map.props ?? []) {
@@ -861,7 +861,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         x: pl.x, z: pl.z, poly, h: height, block: boxOf(poly, height), alpha: blinking(pl, time) ? 0.45 : 1, extent: { w: r * 2, d: r * 2 },
         draw: () => playerBody(cam, pl, time), extras: () => playerExtras(cam, pl, r),
       });
-      add(poly, height, look.draw, { box: look.box });
+      add(poly, height, look.draw, { box: look.box, sang: 'nguoi' });
       self = items[items.length - 1];
     }
     return { items, casters: phongNay ? casters.filter((s) => !phongNay.an(s.x, s.z)) : casters, self, duoiTranh };
@@ -894,7 +894,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return out;
   }
 
-  function drawScene(order, hidden, cam, pl, dt) {
+  function drawScene(order, hidden, cam, pl, dt, noiSang, time) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const k = cam.scale();
     for (const it of order) {
@@ -903,7 +903,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         fade = hidden.has(it) ? Math.min(1, fade + dt / 0.15) : Math.max(0, fade - dt / 0.25);
         if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
       }
-      if (!fade || !center) { it.draw(); continue; }
+      if (!fade || !center) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null, time); else it.draw(); continue; }
       // Khoét lỗ ellipse quanh người: ngoài lỗ vẽ đủ, trong lỗ còn 35% (hay it.mo).
       const hole = () => g.ellipse(center.x, center.y, 270 * k, 189 * k, 0, 0, Math.PI * 2);
       g.save();
@@ -1114,7 +1114,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       const maSang = phongNay ? c.map.zones?.find((z) => pl && pl.x >= z.minX && pl.x <= z.maxX && pl.z >= z.minZ && pl.z <= z.maxZ)?.id : canhNay && c.map?.spawn && Math.hypot(cam.x - c.map.spawn.x, cam.z - c.map.spawn.z) < 14 ? 'BEN-EMBER' : null;
-      const noiSang = maSang ? anhSang.noi(maSang) : null;
+      const noiSang = anhSang.chon(maSang, c.map?.scene ?? 'wake', time);
+      // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
+      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0 })));
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
         const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor').map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
@@ -1173,14 +1175,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
-      drawScene(order, hidden, cam, pl, dt);
+      drawScene(order, hidden, cam, pl, dt, noiSang, time);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
-        const z = phongNay && c.map.zones.find((v) => v.id === maSang);
-        // Người, sinh vật, vật nhặt và mọi thứ bấm được thì không tối theo nền.
-        const cho = (ds, r, h = 0.35) => (ds ?? []).map((v) => ({ x: v.x, z: v.z, r, h }));
-        const giu = [...(ctx.creatures ?? []).map((v) => ({ x: v.x, z: v.z, r: v.part === 'anchor' ? 1.1 : v.radius * (v.id === 'BS-1' ? 1.7 : 2), h: v.id === 'BS-1' ? 0.9 : 0.6 })), ...cho(dropsHere(), 0.8), ...cho((c.map.nodes ?? []).filter((v) => !v.done), 0.85), ...cho(phongNay ? [] : buoysOf(c.map), 0.7, 0.4), ...cho((c.map.props ?? []).filter((v) => !['CORE', 'BossAnchor'].includes(v.id) && v.type !== 'BossAnchor'), 1), ...cho(c.map.caches, 1), ...cho(c.map.beacons, 1, 0.8), ...cho(pl ? [pl] : [], 0.75, 0.55)];
-        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, giu, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: phongNay ? null : c.map.spawn }, time);
+        const z = phongNay && c.map.zones.find((v) => v.id === noiSang.id);
+        anhSang.phu(cam, noiSang, { phong: z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: noiSang.nang ? c.map.spawn : null }, time);
       }
       if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);

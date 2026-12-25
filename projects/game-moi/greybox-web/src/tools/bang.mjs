@@ -106,6 +106,7 @@ export function taoBang(doc, ctx, trang, viec) {
         hop('F1 Ranh chunk', () => trang.chunk, (v) => { trang.chunk = v; }),
         hop('F2 Marker', () => trang.marker, (v) => { trang.marker = v; }),
         hop('Camera lùi ở Vực Trống (size 5 tới 7)', () => !!ctx.debug.wideView, (v) => { ctx.debug.wideView = v; }),
+        hop('Ánh sáng và bóng đổ', () => ctx.render.anhSang !== false, (v) => { ctx.render.anhSang = v; }),
         hop('Corridor, tường tàng hình', () => trang.corridor, (v) => { trang.corridor = v; }),
         hop('F5 Bán kính Beacon, Driftlife', () => trang.banKinh, (v) => { trang.banKinh = v; }),
         hop('F6 Thước (bấm hai điểm)', () => trang.thuoc, (v) => { trang.thuoc = v; trang.diem = []; }),

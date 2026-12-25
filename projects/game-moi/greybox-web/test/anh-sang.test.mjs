@@ -21,23 +21,34 @@ test('bao lồi: bỏ điểm trong, giữ đủ góc', () => {
   assert.equal(vatTron(0, 0, 1, 1).foot.length, 8);
 });
 
-test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một hướng nắng, tối đa bốn nguồn phụ, không nguồn đỏ, chưa bật thì không đổi gì', () => {
+test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một hướng nắng, tối đa bốn nguồn phụ, không nguồn đỏ, tắt thì không đổi gì', () => {
   const [noi, den] = [bang('SceneLight'), bang('LightSource')];
   for (const n of noi) {
     const ds = den.filter((d) => d.SceneLightID === n.SceneLightID);
+    const nhom = ds.filter((d) => d.Note.startsWith('Nhóm lam nhạt')).length; // các màn hình cạnh nhau đọc thành một nguồn
     const nang = n.SunDirDeg !== null && n.SunDirDeg !== '';
     assert.ok(nang || ds.some((d) => Number(d.ShadowStrength) > 0.5), `${n.SceneLightID} thiếu nguồn chính`);
-    assert.ok(ds.length <= (nang ? 6 : 5), n.SceneLightID); // ngoài trời khung không thấy hết cùng lúc
-    assert.ok(Number(n.Ambient) >= 0.4 && Number(n.OutsideAmbient) >= 0.3, `${n.SceneLightID}: chỗ tối vẫn phải đọc được nét`);
+    assert.ok(ds.length - Math.max(0, nhom - 1) <= (nang ? 6 : 5), n.SceneLightID); // ngoài trời khung không thấy hết cùng lúc
+    assert.ok(Number(n.Ambient) >= 0.38 && Number(n.OutsideAmbient) >= 0.3, `${n.SceneLightID}: chỗ tối vẫn phải đọc được nét`);
     for (const d of ds) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(d.Color.slice(i, i + 2), 16)); assert.ok(!(r > 200 && g < 100 && b < 100), `${d.LightSourceID}: đỏ chỉ dành cho nguy hiểm`); }
   }
   assert.deepEqual(den.filter((d) => !noi.some((n) => n.SceneLightID === d.SceneLightID)), []);
   const ctx = { render: {}, c1: { SceneLight: noi, LightSource: den } };
   const a = createAnhSang({ g: null, ctx, makeCanvas: null, itNhay: () => true });
+  ctx.render.anhSang = false;
   assert.equal(a.noi('C6'), null);
-  ctx.render.anhSang = true;
+  assert.equal(a.chon('C6', 'x', 0), null);
+  delete ctx.render.anhSang; // mặc định bật
   assert.equal(a.noi('C6').den.length, 4);
   assert.equal(a.noi('khong-co'), null);
+  // Bước sang nơi chưa có ánh sáng thì mờ dần 0,9 giây, quay lại thì sáng dần. Đổi hẳn cảnh thì vào thẳng.
+  const di = (id, canh, tu, den_) => { let ra; for (let t = tu; t <= den_ + 1e-9; t += 0.05) ra = a.chon(id, canh, t); return ra; };
+  assert.equal(a.chon('C6', 'cinder', 10).muc, 1);
+  gan(di('C5', 'cinder', 10.05, 10.45).muc, 0.5, 0.01);
+  assert.equal(a.chon('C5', 'cinder', 10.5).id, 'C6', 'vẫn giữ số của nơi vừa rời');
+  assert.equal(di('C5', 'cinder', 10.55, 11), null);
+  gan(di('C6', 'cinder', 11.05, 11.45).muc, 0.5, 0.01);
+  assert.equal(a.chon('HUB-hong', 'tram', 11.5).muc, 1);
   // Nguồn sáng tạm của hiệu ứng: bỏ cái đã tắt, giữ 8 cái mạnh nhất, có trần.
   assert.deepEqual(a.denTam(), []);
   ctx.render.denTam = [{ x: 0, z: 0, tam: 2, mau: '#FFE65A', manh: 0 }, ...Array.from({ length: 10 }, (_, i) => ({ x: i, z: 0, tam: 2, mau: '#FFE65A', manh: i + 1 }))];

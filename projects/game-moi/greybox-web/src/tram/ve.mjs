@@ -172,9 +172,21 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     }
   };
   const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));
-  const cong = () => { if (!mucDen()) return; g.globalCompositeOperation = 'lighter'; veLop(lop('sang')); g.globalCompositeOperation = 'source-over'; };
+  // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới, đèn của nó cũng vậy.
+  const conMo = doi.truoc && !dungYen ? Math.max(0, 1 - (time - doi.luc) / MO) : 0;
+  const cu = conMo ? canh(doi.truoc).map((entry) => ({ entry, box: khungHinh(entry, P0) })) : [];
+  const cong = () => {
+    if (!mucDen()) return;
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = 1 - conMo;
+    veLop(lop('sang'));
+    g.globalAlpha = conMo;
+    veLop(cu.filter((d) => d.entry.room.lop === 'sang'));
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+  };
   const tachLop = ds.length > 0;
-  const noiSang = tachLop ? anhSang?.noi(maNay) : null;
+  const noiSang = tachLop ? anhSang?.chon(maNay, 'tram', time) : null;
   g.fillStyle = tachLop ? '#191628' : MAU.nenTram; // vật cảnh: chỗ tranh phòng chưa phủ tới thì tối như ngoài vách
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
   const nenTram = tachLop ? null : tranhNen(ctx.game); // ghép tranh cũ mất cả trăm ms, có cảnh tách lớp thì thôi
@@ -203,7 +215,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     const sau = mon.filter((d) => !daVe.has(d) && !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z))));
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
-    n.ve();
+    if (noiSang) anhSang.chep(cam, noiSang, n.ve, n.toi ? me : null, time); else n.ve();
   }
 
   const truoc = mon.filter((d) => !daVe.has(d));
@@ -212,22 +224,19 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const nguc = chieu(me.x, me.z);
   nguc[1] -= 60;
   if (truoc.some(({ box }) => nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1)) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
-  if (tachLop) {
-    veLop(lop('L0'));
-    anhSang?.phu(cam, noiSang, { phong: noiSang && nocPhong(t.phong ? PHONG[t.phong].kh : 'HUB', t.phong ? PHONG[t.phong].kh : 'HUB').dinh, giu: [{ x: me.x, z: me.z, r: 0.75, h: 0.55 }], phat: lop('sang') }, time);
-    cong();
-  }
-  // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới.
-  const conMo = doi.truoc && !dungYen ? 1 - (time - doi.luc) / MO : 0;
-  if (conMo > 0) {
-    const cu = canh(doi.truoc).map((entry) => ({ entry, box: khungHinh(entry, P0) }));
+  if (tachLop) veLop(lop('L0'));
+  if (conMo) {
     g.globalAlpha = conMo;
     if (cu.length) for (const ten of ['ngoai', 'san', 'L1']) veLop(cu.filter((d) => d.entry.room.lop === ten));
     else if (nenTram) g.drawImage(nenTram, goc.x, goc.y, CO[0] * s, CO[1] * s);
     g.globalAlpha = 1;
     nguoi.find((n) => n.toi)?.ve(); // người không mờ theo phòng cũ
   }
-
+  if (tachLop) {
+    const nha = noiSang?.id === maNay && (t.phong ? PHONG[t.phong].kh : 'HUB');
+    anhSang?.phu(cam, noiSang, { phong: nha ? nocPhong(nha, nha).dinh : null, phat: lop('sang') }, time);
+    cong();
+  }
   sauCanh?.();
 
   const [cx, cy] = tren(sangTranh(me).x, sangTranh(me).y);

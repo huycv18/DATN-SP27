@@ -1,5 +1,5 @@
-SceneLightID,Ambient,AmbientColor,OutsideAmbient,CornerDark,SunDirDeg,SunShadow,SunStrength,SunRadius,PlayerShadow,Status,Note
-HUB-hong,0.58,#8092CD,0.62,0.16,,,,,0.72,PROPOSED,Trung tâm lúc hỏng: chàm lạnh (ART-72)
-HUB-da-sua,0.7,#C4B0D6,0.55,0.1,,,,,0.5,PROPOSED,Trung tâm đã sửa: tím ấm. Ngoài phòng tối hơn trong để phòng thành chỗ trú (ART-72)
-BEN-EMBER,0.5,#8096D7,0.4,0,-30,0.58,0.3,17,0.5,PROPOSED,Bến Ember: một hướng nắng. SunRadius là u tính từ bến ra tới chỗ hết nắng (ART-72)
-C6,0.4,#9680D6,0.3,0.16,,,,,0.72,PROPOSED,Phòng Scrapmaw: tím đen (ART-72)
+SceneLightID,Ambient,AmbientColor,OutsideAmbient,CornerDark,SunDirDeg,SunShadow,SunStrength,SunRadius,PlayerShadow,ShadowPerHeight,DustBeam,Status,Note
+HUB-hong,0.58,#8092CD,0.62,0.16,,,,,0.72,4.6,1,PROPOSED,Trung tâm lúc hỏng: chàm lạnh (ART-72)
+HUB-da-sua,0.7,#C4B0D6,0.55,0.1,,,,,0.5,2.7,,PROPOSED,Trung tâm đã sửa: tím ấm. Ngoài phòng tối hơn trong để phòng thành chỗ trú (ART-72)
+BEN-EMBER,0.38,#8096D7,0.3,0,-30,0.58,0.22,17,0.5,2.2,0.9,PROPOSED,Bến Ember: một hướng nắng. SunRadius là u tính từ bến ra tới chỗ hết nắng (ART-72)
+C6,0.4,#9680D6,0.3,0.16,,,,,0.72,2.7,,PROPOSED,Phòng Scrapmaw: tím đen (ART-72)
