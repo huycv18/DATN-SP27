@@ -10,8 +10,9 @@ const GAME = process.cwd();
 const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mjs')).href);
 const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
-const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=') && !c.startsWith('co=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const camRieng = (cho.find((c) => c.startsWith('cam=')) ?? '').slice(4).split(',').filter(Boolean).map(Number); // cam=x,z: tâm khung khác chỗ người đứng
+const co = (cho.find((c) => c.startsWith('co=')) ?? '').slice(3); // co=5: cỡ khung hình khác cỡ trong game, để cắt tranh cho nét
 const het = cho.includes('het'); // het: quét cả khung chữ nhật với bước của kiem-vung.mjs, liệt kê mọi khung trống quá 15%
 const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
@@ -38,7 +39,8 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    const choi = ctx.game; nap(ten); tran(); const goc = performance.now() / 1000; for (let i = 0; i < 12; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); ctx.game = choi;
+    const choi = ctx.game; if (${Number(co) > 0}) cam.size = ${Number(co)}; nap(ten); tran(); if (${cho.includes('dem')}) ctx.game = { ...(ctx.game ?? { milestones: {}, rooms: {} }), flags: { ...ctx.game?.flags, night: true } }; if (${cho.includes('sach')}) { ctx.map.nodes = []; ctx.creatures = []; } // dem: ban đêm. sach: bỏ vật nhặt, nhãn và sinh vật, để cắt tranh
+    const goc = performance.now() / 1000; for (let i = 0; i < 12; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);

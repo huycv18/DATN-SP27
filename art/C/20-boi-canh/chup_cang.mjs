@@ -15,8 +15,10 @@ const tau = (cho.find((c) => c.startsWith('tau=')) ?? 'tau=TA01,TA02,TA01').slic
 const noi = cho.includes('noi'); // noi: nối thử cảnh KH07-giao-thuong bằng noi_cang.mjs
 const yaw = (cho.find((c) => c.startsWith('yaw=')) ?? '').slice(4); // yaw=0: thử góc nhìn khác cho cảnh Cảng
 const sua = cho.includes('sua'); // sua: coi như mọi phòng đã sửa
-const diem = cho.filter((c) => !c.startsWith('moc=') && c !== 'sua' && c !== 'tatsang' && !c.startsWith('tau=') && !c.startsWith('yaw=') && c !== 'noi' && !c.startsWith('sang=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => !c.startsWith('moc=') && c !== 'sua' && c !== 'tatsang' && !c.startsWith('tau=') && !c.startsWith('yaw=') && c !== 'noi' && !c.startsWith('sang=') && c !== 'sach' && !c.startsWith('khung=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const tepSang = (cho.find((c) => c.startsWith('sang=')) ?? '').slice(5); // sang=<file.json>: { SceneLight, LightSource } dùng thử thay hai bảng config, chỉ trong lần chụp này. tatsang: tắt lớp ánh sáng
+const sach = cho.includes('sach'); // sach: bỏ thẻ, nhãn và bảng số, để cắt tranh. Người đứng ngoài khung thì đặt điểm ở xa
+const khung = (cho.find((c) => c.startsWith('khung=')) ?? 'khung=0,0,6.5').slice(6).split(','); // khung=x,z,cỡ: tâm và cỡ khung hình khi có sach
 const bangSang = tepSang ? readFileSync(tepSang, 'utf8') : 'null';
 mkdirSync(ra, { recursive: true });
 const trong = `const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const cho = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,7 +44,7 @@ const trong = `const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body
   for (const o of ${JSON.stringify(diem)}) {
     const dat = () => { t.state = 'open'; t.time = 60; Object.assign(t.player, { x: o.x, z: o.z, vx: 0, vz: 0 }); T.forEach((loai, k) => { if (loai && !t.docks[k].ship) t.docks[k].ship = globalThis.__tau(k, loai); if (t.docks[k].ship) Object.assign(t.docks[k].ship, { state: 'waiting', timer: 0 }); }); };
     globalThis.__tau = (k, loai) => ({ id: 900 + k, type: loai, state: 'waiting', timer: 0, orderId: 900 + k, service: null, dock: k }); t.orders.push(...T.map((loai, k) => loai && ({ id: 900 + k, shipId: 900 + k, dock: k, key: ['CGO-101', 'CGO-102', 'CGO-103'][k], patience: [40, 22, 7][k], patienceMax: 45 })).filter(Boolean)); t.counter[0] = 'CGO-101'; t.counter[2] = 'CGO-102'; t.hand = 'CGO-103'; t.waste = 45; t.heat = 60; dat(); for (let k = 0; k < 6; k++) { dat(); await cho(150); }
-    const cv = document.querySelector('canvas'); await bao(o.ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
+    if (${sach}) c.render.overlays.splice(0); const cv = document.querySelector('canvas'); await bao(o.ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   await bao('xong', JSON.stringify({ where: c.game.where, tau: t.docks.map((d) => d.ship?.type), loi: globalThis.__loi ?? null }));
 })().catch((e) => bao('xong', JSON.stringify({ loi: String(e?.stack ?? e) })));`;
@@ -53,6 +55,7 @@ const may = createServer(async (req, res) => {
     if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
     res.end();
   } else if (noi && req.url.split('?')[0] === '/greybox-web/src/render/cang.mjs') { res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(va(readFileSync(join(GAME, 'greybox-web/src/render/cang.mjs'), 'utf8').replace(/\r\n/g, '\n')));
+  } else if (sach && req.url.split('?')[0] === '/greybox-web/src/render/cang.mjs') { const m = readFileSync(join(GAME, 'greybox-web/src/render/cang.mjs'), 'utf8'); if (!m.includes('if (!ctx.debug?.paused) veChuCang')) throw new Error('cang.mjs đã đổi'); res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(m.replace('if (!ctx.debug?.paused) veChuCang', 'if (false) veChuCang').replace('const vach = () => {', 'const vach = () => { return;').replace('x: cam.x, z: cam.z, size: PORT_SIZE', `x: ${khung[0]}, z: ${khung[1]}, size: ${khung[2]}`));
   } else if (yaw && req.url.split('?')[0] === '/greybox-web/src/render/cang.mjs') { const m = readFileSync(join(GAME, 'greybox-web/src/render/cang.mjs'), 'utf8'); if (!m.includes('yawDeg: cam.yawDeg')) throw new Error('cang.mjs đã đổi'); res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(m.replace('yawDeg: cam.yawDeg', `yawDeg: ${yaw}`));
   } else if (req.url === '/greybox-web/?moi') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(readFileSync(join(GAME, 'greybox-web/index.html'), 'utf8').replace('<head>', '<head><script>for (const e of ["blur", "visibilitychange"]) addEventListener(e, (v) => v.stopImmediatePropagation(), true); requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);</script>').replace('</body>', `<script type="module">${trong}</script></body>`)); } else await handle(req, res);
 });
