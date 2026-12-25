@@ -9,6 +9,7 @@ const BONG = 0.09; // giây giữa hai bóng mờ của một cú Dash
 const THO = { bat: 0.25, gap: 0.1, dau: 1.8, cuoi: 0.9 }; // Oxy còn 25% thì thở 1,8 giây một hơi, nhanh dần tới 0,9 giây khi còn 10%
 const DAI = { Fly: 1, Boost: 2, Dash: 2.8 }; // luồng khí dài gấp mấy lần lúc bay đều
 const TAT = 0.2; // giây, thả phím thì luồng khí tắt dần
+const TO_KHI = 640; // px, tờ riêng của luồng khí, ống xả nằm giữa
 const TOC_DU = 4.8; // u/s, dưới tốc độ này mà còn giữ phím là đang tăng tốc
 
 const maCua = (d) => (d.specimen ? maMau(d.specimen.speciesId, d.specimen.live) : d.stack?.itemId);
@@ -25,6 +26,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
   const to = []; // hai tờ giữ bóng Dash, dùng lại
   const nay = { x: 0, z: 0, h: NGUC }; // ba lô của người ở khung đang vẽ
   const veBaLo = () => nay;
+  let toKhi = null;
   const mu = { x: 0, z: 0, h: 1.03 }; // kính mũ, u
 
   const on = (ten, fn) => ctx.events.on(ten, (d) => { if (ctx.game && ctx.trip?.state === 'flying') fn(d ?? {}); });
@@ -92,7 +94,18 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
       const a = voi ? vfx.tuMan(voi, 0.4) : { x: pl.x - ux * 0.25, z: pl.z - uz * 0.25, h: 0.5 };
       const [o, c] = [cam.toScreen(0, 0, 0), cam.toScreen(luong.cu.x, luong.cu.z, 0)];
       const dai = luong.dai * (0.4 + 0.6 * luong.dam);
-      vfx.giu(g, 'player:jet', null, null, a, { x: a.x - ux, z: a.z - uz, h: a.h }, dt, { xa: dai, dam: luong.dam, chay: luong.chay, cu: { x: c.x - o.x, y: c.y - o.y } });
+      const phun = (v) => vfx.giu(v, 'player:jet', null, null, a, { x: a.x - ux, z: a.z - uz, h: a.h }, dt, { xa: dai, dam: luong.dam, chay: luong.chay, cu: { x: c.x - o.x, y: c.y - o.y } });
+      if (!makeCanvas) { phun(g); return; }
+      // Lớp ánh sáng chỉ chừa vật vẽ bằng ảnh (anh-sang.mjs chep), nên luồng khí vẽ ra tờ riêng rồi dán. Dán đủ 9 số vì hình 5 số đầu tiên được coi là thân người.
+      toKhi ??= makeCanvas(TO_KHI, TO_KHI);
+      const [t, p] = [toKhi.getContext('2d'), cam.toScreen(a.x, a.z, a.h)];
+      const [x, y] = [p.x - TO_KHI / 2, p.y - TO_KHI / 2];
+      t.clearRect(0, 0, TO_KHI, TO_KHI);
+      t.save();
+      t.translate(-x, -y);
+      phun(t);
+      t.restore();
+      g.drawImage(toKhi, 0, 0, TO_KHI, TO_KHI, x, y, TO_KHI, TO_KHI);
     },
     /** Gọi mỗi khung, trước khi vfx vẽ lớp Over. dt: giây từ khung trước. */
     ve(g, cam, pl, time, dt) {

@@ -162,8 +162,7 @@ test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba l
   const dung = canh();
   assert.equal(dung.khung(1.02) + dung.khung(2), 0, 'đứng yên, đủ Oxy thì không có gì');
   dung.ctx.events.emit('player:dash');
-  dung.khung(2.02);
-  assert.ok(dung.khung(2.04) > 0, 'cụm khí nằm dưới người nên hiện ở khung sau');
+  assert.ok(dung.khung(2.02) > 0);
   const don = { oxyLoss: 8, pushX: 3, pushZ: 0 };
   const trung = canh();
   trung.ctx.events.emit('creature:hit', don);
@@ -224,6 +223,13 @@ test('khí đẩy: hai lưỡi luôn ngược hướng bay trên màn, tăng t�
   for (let i = 0; i < 20; i++) khung(6, 0);
   const con = Array.from({ length: 11 }, () => khung(6, 0, 0).length > 0);
   assert.ok(con[7] && !con[10], 'tắt dần, không tắt phụt');
+  // Có canvas thì dán bằng ảnh để lớp ánh sáng chừa ra, và không bị nhầm là hình người.
+  const ctx = tao('TOL-601', { input: { moveX: 1, moveZ: 0 }, player: { x: 0, z: 0, vx: 6, vz: 0, faceX: 1, faceZ: 0, mode: 'flying' } });
+  const [to, b] = [but(), but()];
+  const dc = createDungCu(ctx, { calm: () => false, makeCanvas: () => ({ getContext: () => to.g }) });
+  dc.nhip(1); dc.veDuoi(b.g, cam, 1); b.log.length = 0; dc.phut(b.g, cam, ctx.player, 1);
+  assert.deepEqual(b.log.map(([k, ...v]) => [k, v.length]), [['drawImage', 9]]);
+  assert.ok(to.log.some(([k]) => k === 'fill'));
 });
 
 test('báo đòn: vạch chạy hết vùng đúng lúc đòn ra, màu khớp với vùng, đòn ra thì vạch tắt', () => {

@@ -53,7 +53,7 @@ salvage_cut,mine:hold,TOL-606,,Peak,Target,Cut,1,0,1,0,0,0,0,0,0.075,,#FFFFFF|#E
 salvage_fan,mine:hold,TOL-606,,Peak,Target,Spark,22,0,0.38,8.5,2.5,108,50,0,0.55,,#F6F7A0|#DDE94C|#CBD634|#8A6A1E,Normal,1.4,Over,PROPOSED,Quạt tia lửa một phía theo chiều quay của đĩa. Count là số hạt mỗi giây
 salvage_bite,mine:hit,TOL-606,,Fade,Target,Shard,2,0,0.6,3,3,150,90,0,0.19,0.1,#E8F27A|#8A8A9A,Normal,0,Over,PROPOSED,Mỗi nhịp cưa
 thrust_brake,player:thrust,,Brake,Fade,Muzzle,Puff,26,0,0.35,3.6,4,0,40,0,0.08,0.24,#E4F6FF|#BFEAFF|#8FD8FF|#5A8FC0,Normal,0,Over,PROPOSED,Phanh: phụt về phía đang trôi
-dash_burst,player:dash,,,Peak,Target,Puff,6,0,0.4,3.2,4,0,80,0,0.12,0.32,#E4F6FF|#BFEAFF|#8FD8FF|#5A8FC0,Normal,0,Under,PROPOSED,Khí bung sau lưng lúc bật Dash
+dash_burst,player:dash,,,Peak,Target,Puff,6,0,0.4,3.2,4,0,80,0,0.12,0.32,#E4F6FF|#BFEAFF|#8FD8FF|#5A8FC0,Normal,0,Over,PROPOSED,Khí bung sau lưng lúc bật Dash
 dash_ghost,dash:ghost,,,Fade,Muzzle,Ghost,1,0,0.32,0,0,0,0,0,1,,#8FD8FF,Normal,0,Under,PROPOSED,Hai bóng người mờ. Size là tỉ lệ so với hình người
 hit_burst,player:hit,,,Peak,Target,Spark,5,0,0.28,5.5,5,0,120,0,0.42,,#FFFFFF|#E4F6FF|#8FD8FF,Normal,0,Over,PROPOSED,Trúng đòn: tia trắng văng theo hướng bị đẩy
 hit_puff,player:hit,,,Peak,Target,Puff,3,0,0.35,2,4,180,90,0,0.12,0.28,#E4F6FF|#BFEAFF|#8FD8FF|#5A8FC0,Normal,0,Over,PROPOSED,
