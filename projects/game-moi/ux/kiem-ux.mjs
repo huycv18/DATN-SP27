@@ -82,7 +82,8 @@ for (const r of tStr.rows) {
   if (!man.has(m) && !tut.has(m) && !hud.has(m) && !hc.has(m) && !htr.has(m)) loi(`L${r.line} ${key}: màn ${m} không có`)
   if (/\b[A-Z]{3}-\d{3}\b/.test(vi)) loi(`L${r.line} ${key}: lộ mã nội bộ`)
 }
-for (const id of tut) if (!keys.has(`tut.${id.toLowerCase()}`)) loi(`${id}: thiếu key tut.${id.toLowerCase()}`)
+const KEY_NUT = { T30: 'btn.skip' }; // bước dạy bằng chính nút trên màn, không có câu nhắc riêng
+for (const id of tut) if (!keys.has(KEY_NUT[id] ?? `tut.${id.toLowerCase()}`)) loi(`${id}: thiếu key tut.${id.toLowerCase()}`)
 
 // 3. Luật K và C
 const cover = new Set()
