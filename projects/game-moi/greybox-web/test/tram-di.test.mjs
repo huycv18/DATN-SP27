@@ -1,9 +1,9 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { cheNguoi, manhChe, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
+import { cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
-import { CHE, VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
+import { VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -185,19 +185,8 @@ test('Ingrid và Linh chỉ có mặt sau khi được cứu, đứng trên sàn
   }
 });
 
-test('che: chân sau đường chân thì bị che, chân trước thì không, mảnh theo đúng bản của phòng', () => {
+test('đường chân: ngoài hai đầu thì lấy đầu gần hơn', () => {
   assert.deepEqual([-5, 5, 99].map((x) => yChan([[0, 0], [10, 20]], x)), [0, 10, 20]);
-  const idCua = Object.fromEntries(PHONG.map((id) => [tram.PHONG[id].kh, id]));
-  for (const g of [game(), DU()]) {
-    const cuaBan = CHE.filter((m) => m.ban === (idCua[m.k] && tram.tranhDaSua(g, idCua[m.k]) ? 'da_sua' : 'hong'));
-    for (const m of cuaBan) {
-      const x = (m.chan[0][0] + m.chan[1][0]) / 2;
-      const y = yChan(m.chan, x);
-      assert.ok(manhChe(g, { x, y: y - 3 }).includes(m), `${m.k} ${m.ban} tại ${x}, ${y}: đứng sau mà không che`);
-      assert.ok(!manhChe(g, { x, y: y + 3 }).includes(m), `${m.k} ${m.ban}: đứng trước mà vẫn che`);
-    }
-    assert.ok(manhChe(g, { x: 1168 + LX, y: 700 + LY }).every((m) => cuaBan.includes(m)));
-  }
 });
 
 test('bảng tên không nằm dưới dải nút và thẻ mục tiêu, mép Xưởng không khuất sau vách Buồng ngủ đông', () => {
@@ -221,13 +210,11 @@ test('Trung tâm: bàn holo và máy chặn người ở cả hai bản, cảnh 
   assert.deepEqual([[3, 3], [-1, -1]].map((p) => cheNguoi(chanBan, chieu, chieu(...p))), [true, false]);
 });
 
-test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn và mảnh che của phòng khác', () => {
+test('từng khoang giữ bản riêng: sửa Xưởng không đổi sàn phòng khác', () => {
   const [a, b] = [tram.taoSan(game()), tram.taoSan(game(['KH05']))];
   const phong = new Set();
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) phong.add(tram.phongTai(((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O));
   assert.deepEqual([...phong], ['KH05']);
-  const mot = game(['KH05']);
-  for (const m of manhChe(mot, { x: 660 + LX, y: 330 + LY })) assert.equal(m.ban, m.k === 'KH05' ? 'da_sua' : 'hong');
   // Buồng ngủ đông vừa mở ra ngay chỗ đang đứng thì người được đưa sang ô trống gần nhất.
   const ctx = tao(game());
   Object.assign(ctx.tram, tuTranh(330, 490));

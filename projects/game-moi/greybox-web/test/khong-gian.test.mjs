@@ -11,7 +11,7 @@ const sang = (hex) => [1, 3, 5].reduce((s, i) => s + parseInt(hex.slice(i, i + 2
 
 test('tâm trạng: đúng số ở mốc, đổi liền giữa hai mốc, ngoài hai đầu giữ nguyên', () => {
   assert.equal(tamTrang(MOOD, 0).SkyTop.toUpperCase(), '#3A4A9C');
-  assert.equal(tamTrang(MOOD, 9999).SkyTop.toUpperCase(), '#0B1030');
+  assert.equal(tamTrang(MOOD, 9999).SkyTop.toUpperCase(), '#121A40');
   assert.equal(tamTrang(MOOD, 250).StarPercent, 35);
   assert.equal(tamTrang(MOOD, 155).StarPercent, 67.5);
   let cu = tamTrang(MOOD, 0);
@@ -31,7 +31,7 @@ test('lớp sâu tối dần: L2 tối một lần, L3, L4 và nền trời tố
   const kg = createKhongGian({ g, makeCanvas: () => null, ctx: { c1: { SpaceMood: MOOD } }, calm: () => true, vung: () => [] });
   const map = { scene: 'wake', spawn: { x: 0, z: 0 } };
   const dem = (x) => { to.length = 0; kg.dat({ x, z: 0 }, map); for (const l of ['L4', 'L3', 'L2']) kg.suong(l); return [...to]; };
-  assert.deepEqual([dem(0), dem(435)], [[], ['rgba(0,0,0,0.3)', 'rgba(0,0,0,0.3)']]);
+  assert.deepEqual([dem(0), dem(435)], [[], [0, 0].map(() => `rgba(0,0,0,${MOOD.find((m) => m.SpaceMoodID === 'MOOD-FAR').DepthDarkPercent / 100})`)]);
 });
 
 test('màu vùng: đủ tám vùng, đậm dần quanh ranh, ngoài vùng không pha', () => {

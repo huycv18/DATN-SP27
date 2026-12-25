@@ -88,7 +88,6 @@ const vatCua = (kh) => {
 const vat = Object.fromEntries(['HUB', ...Object.keys(khoang)].map((kh) => [kh, vatCua(kh)]).filter(([, d]) => d.length));
 
 const [hong, daSua] = ['tram-san-hong.png', 'tram-san-da-sua.png'].map(taoLuoi);
-const dong = (ds) => `[\n${ds.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n]`;
 writeFileSync(new URL('./du-lieu.mjs', import.meta.url), `// Sinh bằng sinh-du-lieu.mjs từ anh/ui/tranh/, đừng sửa tay.
 export const O = ${O}; // px tranh mỗi ô
 export const [NX, NY] = [${hong.nx}, ${hong.ny}];
@@ -105,6 +104,4 @@ ${Object.entries(khoang).map(([k, v]) => `  ${k}: ${JSON.stringify(v.vong)},`).j
 };
 // Huy hiệu hỏng của từng khoang.
 export const HUY_HIEU = ${JSON.stringify(Object.fromEntries(Object.entries(khoang).map(([k, v]) => [k, v.huy_hieu])))};
-// Mảnh che: o là chỗ trong tấm tram-che-*.webp, x y là chỗ trên tranh, chan là đường chân.
-export const CHE = ${dong(manh.map(({ khoang: k, ban, o, x, y, chan }) => ({ k, ban, o, x, y, chan })))};
 `);

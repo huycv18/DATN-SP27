@@ -8,29 +8,18 @@ import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh } from '../render/canh.mjs';
-import { CO, GOC, VONG, CHE, HUY_HIEU } from './du-lieu.mjs';
+import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
 const HUD = { duoiNut: 108, theX: 1330, duoiThe: 404 };
 const MUI = 64; // chỗ cho mũi tên mục tiêu ở trên bảng tên
-const NUA = PX_U_TRANH / 2; // nửa bề ngang chỗ người chiếm, px tranh
-const ID_CUA = Object.fromEntries(Object.entries(PHONG).map(([id, p]) => [p.kh, id]));
 
 // y của đường chân tại x, ngoài hai đầu thì lấy đầu gần hơn.
 export function yChan([[ax, ay], [bx, by]], x) {
   const k = bx === ax ? 0 : Math.max(0, Math.min(1, (x - ax) / (bx - ax)));
   return ay + (by - ay) * k;
-}
-
-/** Các mảnh che người đứng ở p (px tranh): đúng bản của phòng, chạm chỗ người chiếm, và chân người nằm sau đường chân. */
-export function manhChe(g, p) {
-  return CHE.filter((m) => {
-    const ban = ID_CUA[m.k] && tranhDaSua(g, ID_CUA[m.k]) ? 'da_sua' : 'hong'; // trung tâm không có việc sửa, luôn là bản hỏng như nền
-    const [, , w, h] = m.o;
-    return m.ban === ban && m.x < p.x + NUA && m.x + w > p.x - NUA && m.y < p.y + 6 && m.y + h > p.y - CAO - 12 && p.y < yChan(m.chan, p.x);
-  });
 }
 
 let nen = null; // { khoa, canvas }: tranh đã ghép theo trạng thái phòng
@@ -212,11 +201,6 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
     n.ve();
-    if (!tachLop) for (const m of manhChe(ctx.game, n.p)) {
-      const [ox, oy, w, h] = m.o;
-      const manhAnh = anhMan(m.ban === 'hong' ? 'tram:che-hong' : 'tram:che-da-sua');
-      if (manhAnh) g.drawImage(manhAnh, ox, oy, w, h, ...tren(m.x, m.y), w * s, h * s);
-    }
   }
 
   const truoc = mon.filter((d) => !daVe.has(d));
