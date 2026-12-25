@@ -2,14 +2,14 @@
  "images": {
   "KH01-hong|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH01-hong/e81546ea6248.webp",
+   "file": "canh/KH01-hong/ff73c9debd9a.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    975.88,
+    1506.88,
     796.3
    ],
    "room": "KH01-hong",
@@ -18,15 +18,15 @@
   },
   "KH01-hong|sang|001|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/KH01-hong/6dba913e0c3d.webp",
+   "file": "canh/KH01-hong/31c713778503.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1485.88,
-    506.3
+    1484.88,
+    550.3
    ],
    "room": "KH01-hong",
    "lop": "sang",
@@ -34,7 +34,7 @@
   },
   "KH01-hong|L1|002|Vách nam [0,4x0,4 cao 0,5]": {
    "type": "room",
-   "file": "canh/KH01-hong/432fa5866a8e.webp",
+   "file": "canh/KH01-hong/c31803eefb61.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -69,7 +69,7 @@
   },
   "KH01-hong|L1|003|Chồng chăn [0,5x0,5 cao 0,4]": {
    "type": "room",
-   "file": "canh/KH01-hong/f44cc0b2f49e.webp",
+   "file": "canh/KH01-hong/d6311fec0dad.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -104,7 +104,7 @@
   },
   "KH01-hong|san|004|KH01 nền": {
    "type": "room",
-   "file": "canh/KH01-hong/df63b8ce807b.webp",
+   "file": "canh/KH01-hong/f95375034a40.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -120,7 +120,7 @@
   },
   "KH01-hong|ngoai|005|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH01-hong/83e9c0cc5038.webp",
+   "file": "canh/KH01-hong/45a166db25d4.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -133,10 +133,129 @@
    "room": "KH01-hong",
    "lop": "ngoai",
    "mon": 6
+  },
+  "KH01-hong|ngoai|006|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/f1093fee6cf6.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1827.88,
+    1238.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|007|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/e3f3c53b9907.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    803.88,
+    1238.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|008|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/a826caf4125d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -220.12,
+    1238.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|009|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/bb9f186c4d52.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2851.88,
+    214.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|010|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/45be5c99c471.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1827.88,
+    214.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|011|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/43bce566bd98.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    803.88,
+    214.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
+  },
+  "KH01-hong|ngoai|012|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH01-hong/6330c47c14ff.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -220.12,
+    214.3
+   ],
+   "room": "KH01-hong",
+   "lop": "ngoai",
+   "mon": 6
   }
  },
  "use": {
   "tram:KH01-hong": [
+   "KH01-hong|ngoai|012|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|011|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|010|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|009|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|008|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|007|Vỏ, nóc và bờ xác tàu",
+   "KH01-hong|ngoai|006|Vỏ, nóc và bờ xác tàu",
    "KH01-hong|ngoai|005|Vỏ, nóc và bờ xác tàu",
    "KH01-hong|san|004|KH01 nền",
    "KH01-hong|L1|003|Chồng chăn [0,5x0,5 cao 0,4]",

@@ -2,7 +2,7 @@
  "images": {
   "C1|sang|000|Đèn chân vách và nắng ngoài cửa": {
    "type": "room",
-   "file": "canh/C1/e34f8321de4d.webp",
+   "file": "canh/C1/e67b20f89a10.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -352,7 +352,7 @@
   },
   "C1|L1|017|PH-C1_tru-bac": {
    "type": "room",
-   "file": "canh/C1/83f77f3c1d51.webp",
+   "file": "canh/C1/3521ffe7be94.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -781,7 +781,7 @@
   },
   "C1|L1|033|PH-C1_dong-nam": {
    "type": "room",
-   "file": "canh/C1/9f24d53b2cc1.webp",
+   "file": "canh/C1/276eeb93c61d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -818,7 +818,7 @@
   },
   "C1|L1|034|PH-C1_dong-bac": {
    "type": "room",
-   "file": "canh/C1/5429d2c115bb.webp",
+   "file": "canh/C1/a0383d8e41df.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -903,7 +903,7 @@
   },
   "C1|san|038|PH-C1_nen": {
    "type": "room",
-   "file": "canh/C1/f956ee2503c2.webp",
+   "file": "canh/C1/74b5292cfafe.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -919,7 +919,7 @@
   },
   "C1|ngoai|039|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/8436333a43f3.webp",
+   "file": "canh/C1/6df94e1dcb8f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -935,7 +935,7 @@
   },
   "C1|ngoai|040|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/20b2d5a66546.webp",
+   "file": "canh/C1/bd4ba399204e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -951,7 +951,7 @@
   },
   "C1|ngoai|041|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/e4e468e9b012.webp",
+   "file": "canh/C1/c595206c4ee2.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -967,7 +967,7 @@
   },
   "C1|ngoai|042|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/7ef29c7e2dde.webp",
+   "file": "canh/C1/de1b3e36e533.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -983,7 +983,7 @@
   },
   "C1|ngoai|043|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/6332da0d6d61.webp",
+   "file": "canh/C1/47e313fbf701.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -999,7 +999,7 @@
   },
   "C1|ngoai|044|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/d10e07a95023.webp",
+   "file": "canh/C1/69c8004178bf.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1015,7 +1015,7 @@
   },
   "C1|ngoai|045|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/3f6a09562825.webp",
+   "file": "canh/C1/cf466bfddbd8.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1031,7 +1031,7 @@
   },
   "C1|ngoai|046|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/e981aeb0b73e.webp",
+   "file": "canh/C1/7fbfa224f3e5.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1047,7 +1047,7 @@
   },
   "C1|ngoai|047|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/b074049100f7.webp",
+   "file": "canh/C1/cad77c287c04.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1063,7 +1063,7 @@
   },
   "C1|ngoai|048|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/daaed60616c5.webp",
+   "file": "canh/C1/bd451bbf09c7.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1079,7 +1079,7 @@
   },
   "C1|ngoai|049|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/7f7e11fb568f.webp",
+   "file": "canh/C1/79593f8b3e3b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1095,7 +1095,7 @@
   },
   "C1|ngoai|050|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/ce20e12b7aa9.webp",
+   "file": "canh/C1/8dab0788c355.webp",
    "pxPerU": 108,
    "at": [
     0,

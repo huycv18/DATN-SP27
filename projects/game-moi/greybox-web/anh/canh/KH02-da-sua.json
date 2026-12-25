@@ -2,14 +2,14 @@
  "images": {
   "KH02-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH02-da-sua/5ca5c1121943.webp",
+   "file": "canh/KH02-da-sua/e381f961a571.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    865.18,
+    912.18,
     795.4
    ],
    "room": "KH02-da-sua",
@@ -50,7 +50,7 @@
   },
   "KH02-da-sua|L1|003|Trụ và vách nam [0,4x0,4 cao 0,6]": {
    "type": "room",
-   "file": "canh/KH02-da-sua/58e5c6b0fd33.webp",
+   "file": "canh/KH02-da-sua/99f0ce6f17ef.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -225,7 +225,7 @@
   },
   "KH02-da-sua|san|008|KH02 nền": {
    "type": "room",
-   "file": "canh/KH02-da-sua/30915ec906e2.webp",
+   "file": "canh/KH02-da-sua/a18a19fa10bb.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -241,7 +241,7 @@
   },
   "KH02-da-sua|ngoai|009|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH02-da-sua/09c61c551442.webp",
+   "file": "canh/KH02-da-sua/af4aced9ae03.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -254,10 +254,129 @@
    "room": "KH02-da-sua",
    "lop": "ngoai",
    "mon": 10
+  },
+  "KH02-da-sua|ngoai|010|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/568efa45ab12.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    595.18,
+    1494.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|011|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/add95c3877a1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -428.82,
+    1494.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|012|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/b5bac726669b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1452.82,
+    1494.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|013|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/52a3321ce1a9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1619.18,
+    470.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|014|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/3bf7cbbed2d2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    595.18,
+    470.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|015|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/a9a6742f7ced.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -428.82,
+    470.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
+  },
+  "KH02-da-sua|ngoai|016|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH02-da-sua/66b862c22213.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1452.82,
+    470.4
+   ],
+   "room": "KH02-da-sua",
+   "lop": "ngoai",
+   "mon": 10
   }
  },
  "use": {
   "tram:KH02-da-sua": [
+   "KH02-da-sua|ngoai|016|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|015|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|014|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|013|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|012|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|011|Vỏ, nóc và bờ xác tàu",
+   "KH02-da-sua|ngoai|010|Vỏ, nóc và bờ xác tàu",
    "KH02-da-sua|ngoai|009|Vỏ, nóc và bờ xác tàu",
    "KH02-da-sua|san|008|KH02 nền",
    "KH02-da-sua|L1|007|Hộp máy [0,8x0,5 cao 0,6]",

@@ -53,14 +53,14 @@
   },
   "KH06-hong|sang|003|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH06-hong/8a7874c6c7de.webp",
+   "file": "canh/KH06-hong/04f14c942d49.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    854.07,
+    1110.07,
     687.8
    ],
    "room": "KH06-hong",
@@ -324,7 +324,7 @@
   },
   "KH06-hong|ngoai|014|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH06-hong/62155a57e43f.webp",
+   "file": "canh/KH06-hong/221874aa4cef.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -337,10 +337,129 @@
    "room": "KH06-hong",
    "lop": "ngoai",
    "mon": 15
+  },
+  "KH06-hong|ngoai|015|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/b74ea669f4b4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    285.07,
+    687.8
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|016|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/8ff5820fef11.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -738.93,
+    687.8
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|017|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/f0b48a8199fb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1762.93,
+    687.8
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|018|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/7a0edb65bef2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1309.07,
+    -336.2
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|019|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/026c50382f5a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    285.07,
+    -336.2
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|020|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/a77314c1b2c0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -738.93,
+    -336.2
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
+  },
+  "KH06-hong|ngoai|021|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH06-hong/5e0043bfc138.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1762.93,
+    -336.2
+   ],
+   "room": "KH06-hong",
+   "lop": "ngoai",
+   "mon": 15
   }
  },
  "use": {
   "tram:KH06-hong": [
+   "KH06-hong|ngoai|021|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|020|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|019|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|018|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|017|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|016|Vỏ, nóc và bờ xác tàu",
+   "KH06-hong|ngoai|015|Vỏ, nóc và bờ xác tàu",
    "KH06-hong|ngoai|014|Vỏ, nóc và bờ xác tàu",
    "KH06-hong|san|013|KH06 nền",
    "KH06-hong|L1|012|Trụ cửa ngoài [0,4x0,4 cao 1,4]",

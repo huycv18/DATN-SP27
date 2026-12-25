@@ -19,7 +19,7 @@
   },
   "KH13-hong|sang|001|Dải LED sót (chớp 3)": {
    "type": "room",
-   "file": "canh/KH13-hong/6f7b478c0b2f.webp",
+   "file": "canh/KH13-hong/94ffbc885302.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -162,7 +162,7 @@
   },
   "KH13-hong|sang|008|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/KH13-hong/68419d34dd10.webp",
+   "file": "canh/KH13-hong/ff42287959f0.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -170,7 +170,7 @@
    ],
    "anchor": [
     1499.69,
-    -76.5
+    387.5
    ],
    "room": "KH13-hong",
    "lop": "sang",
@@ -178,7 +178,7 @@
   },
   "KH13-hong|sang|009|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/KH13-hong/192c863ef1b1.webp",
+   "file": "canh/KH13-hong/1802cbd6e693.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -210,7 +210,7 @@
   },
   "KH13-hong|sang|011|Đèn tủ đang chạy": {
    "type": "room",
-   "file": "canh/KH13-hong/8719169f1c10.webp",
+   "file": "canh/KH13-hong/4efa65f30095.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -274,7 +274,7 @@
   },
   "KH13-hong|sang|015|Đèn động cơ xa": {
    "type": "room",
-   "file": "canh/KH13-hong/b7452973532f.webp",
+   "file": "canh/KH13-hong/e3db6033bf2d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -443,7 +443,7 @@
   },
   "KH13-hong|L1|022|Động cơ xa [3,2x1,5 cao 1,2]": {
    "type": "room",
-   "file": "canh/KH13-hong/17b4f2922bb4.webp",
+   "file": "canh/KH13-hong/b37f1906226c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -618,7 +618,7 @@
   },
   "KH13-hong|L1|027|Tủ đang chạy [0,6x0,6 cao 1,1]": {
    "type": "room",
-   "file": "canh/KH13-hong/ba721ea87c4a.webp",
+   "file": "canh/KH13-hong/7d8b838a832f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -688,7 +688,7 @@
   },
   "KH13-hong|san|029|KH13 nền": {
    "type": "room",
-   "file": "canh/KH13-hong/5b286a857261.webp",
+   "file": "canh/KH13-hong/734868e98c41.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -704,7 +704,7 @@
   },
   "KH13-hong|ngoai|030|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/KH13-hong/b848969d1d2d.webp",
+   "file": "canh/KH13-hong/39dc7025a908.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -717,10 +717,129 @@
    "room": "KH13-hong",
    "lop": "ngoai",
    "mon": 26
+  },
+  "KH13-hong|ngoai|031|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/addb8235e04c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1625.69,
+    387.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|032|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/7ea6382b9f67.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    601.69,
+    387.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|033|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/4834f97986aa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -422.31,
+    387.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|034|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/309f628610a2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2649.69,
+    -636.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|035|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/85b49b2fce61.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1625.69,
+    -636.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|036|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/fe55699e41d8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    601.69,
+    -636.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
+  },
+  "KH13-hong|ngoai|037|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/KH13-hong/89611cb21e6f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -422.31,
+    -636.5
+   ],
+   "room": "KH13-hong",
+   "lop": "ngoai",
+   "mon": 26
   }
  },
  "use": {
   "tram:KH13-hong": [
+   "KH13-hong|ngoai|037|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|036|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|035|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|034|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|033|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|032|Vỏ, nóc và bờ xác tàu",
+   "KH13-hong|ngoai|031|Vỏ, nóc và bờ xác tàu",
    "KH13-hong|ngoai|030|Vỏ, nóc và bờ xác tàu",
    "KH13-hong|san|029|KH13 nền",
    "KH13-hong|L1|028|Trụ cửa sang Trung tâm [0,4x0,4 cao 1,3]",

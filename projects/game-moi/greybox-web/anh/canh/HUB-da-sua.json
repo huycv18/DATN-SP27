@@ -2,7 +2,7 @@
  "images": {
   "HUB-da-sua|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/HUB-da-sua/6446d22d9b57.webp",
+   "file": "canh/HUB-da-sua/cede08e09f72.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1019,7 +1019,7 @@
   },
   "HUB-da-sua|san|041|HUB nền": {
    "type": "room",
-   "file": "canh/HUB-da-sua/b74a09b9dd62.webp",
+   "file": "canh/HUB-da-sua/6833d1639cf6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1035,7 +1035,7 @@
   },
   "HUB-da-sua|ngoai|042|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/HUB-da-sua/c4f2c9c81cb3.webp",
+   "file": "canh/HUB-da-sua/c83568367163.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1048,10 +1048,129 @@
    "room": "HUB-da-sua",
    "lop": "ngoai",
    "mon": 43
+  },
+  "HUB-da-sua|ngoai|043|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/ad1a365d40bd.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1440.21,
+    971
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|044|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/d3aaafc54dd5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    416.21,
+    971
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|045|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/f81872b8481a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -607.79,
+    971
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|046|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/45fdede98ed0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2464.21,
+    -53
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|047|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/1cd391b33c88.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1440.21,
+    -53
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|048|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/75fa23ee5aa5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    416.21,
+    -53
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
+  },
+  "HUB-da-sua|ngoai|049|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/HUB-da-sua/f7b931b62496.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -607.79,
+    -53
+   ],
+   "room": "HUB-da-sua",
+   "lop": "ngoai",
+   "mon": 43
   }
  },
  "use": {
   "tram:HUB-da-sua": [
+   "HUB-da-sua|ngoai|049|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|048|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|047|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|046|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|045|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|044|Vỏ, nóc và bờ xác tàu",
+   "HUB-da-sua|ngoai|043|Vỏ, nóc và bờ xác tàu",
    "HUB-da-sua|ngoai|042|Vỏ, nóc và bờ xác tàu",
    "HUB-da-sua|san|041|HUB nền",
    "HUB-da-sua|san|040|Bảng khóa cửa đông",
