@@ -333,7 +333,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function followAngle(c, dragging) {
     const angle = `${P.yawDeg}|${P.pitchDeg}`;
     if (c.boxAngle !== angle) {
-      for (const s of c.statics) s.box = boxOf(s.poly, s.h);
+      for (const s of c.statics) { s.box = boxOf(s.poly, s.h); s.khung = null; }
       c.boxAngle = angle;
     }
     if (c.bakeAngle === angle || (dragging && c.bakeAngle !== null)) return;
@@ -624,6 +624,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       items.push({ poly, box, key: P.depth(x, z) / poly.length, draw, h, ...extra });
     };
     const around = (x, z, r) => footprint({ shape: 'circle', x, z, r }, 8);
+    // Vật nhỏ ở xa khung hình thì bỏ qua trước khi tính gì khác. Chừa 8 u cho hình to hơn va chạm và cho bóng rơi xuống lớp sâu.
+    const gan = (x, z) => { const [a, b, m] = [P.X(x, z), P.Y(x, z), 8 * PX_PER_U]; return visible({ x0: a - m, x1: a + m, y0: b - m, y1: b + m }); };
     const troiCua = (ho, id, x, z) => ({ dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, id, x, z, time) });
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
@@ -727,7 +729,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (ctx.boss.state === 'dead' && bossCu.thay) deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, {}, 'dead');
     }
 
+    const doiHinh = `${images?.version}|${imageMode()}`;
     for (const s of c.statics) {
+      if (s.khung?.khoa === doiHinh && !visible(s.khung.box)) continue; // đã biết khung hình của nó, đang ngoài màn
       if (phongNay && s.solid.kind === 'CinderWall') continue;
       if (coBoss && s.id === 'CINDER:CORE' && ['idle', 'p1'].includes(ctx.boss.state)) continue; // tranh pha 1 đã vẽ sẵn lõi trong tổ
       if (s.id === 'shatterline' && findImage(['Shatterline:cluster'], { id: s.id })) { shatterline(s, deco); continue; }
@@ -736,6 +740,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const round = o.shape === 'circle';
       const toi = mucToi(o.x, o.z);
       const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), state: s.id === 'CINDER:CORE' ? trangLoi(ctx.boss) : null, draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
+      s.khung = { khoa: doiHinh, box: look.box };
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
       add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
@@ -771,7 +776,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const iconOf = (ma, x, z, nhip) => imageMode() !== 'khoi' && drawIcon(g, cam, ma, x, z, nhip, 0.9);
     const node = shapeOf(ctx, 'Node');
     for (const n of node ? map.nodes ?? [] : []) {
-      if (n.done) continue; // lấy rồi thì mất hẳn, mảnh vỡ bay ra ở vo-node.mjs
+      if (n.done || !gan(n.x, n.z)) continue; // lấy rồi thì mất hẳn, mảnh vỡ bay ra ở vo-node.mjs
       // Mã vẽ cả khi dùng ảnh, để người thử đọc được. Chế độ Chơi hiện tên ở lượt vẽ dấu.
       const label = () => {
         const p = cam.toScreen(n.x, n.z, node.Height);
@@ -810,10 +815,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
     if (ctx.game) {
       for (const cr of ctx.creatures ?? []) {
+        if (!gan(cr.x, cr.z)) continue;
         if (cr.part !== 'anchor') casters.push({ id: cr.id, x: cr.x, z: cr.z, width: cr.radius * 2 });
         addCreature(cr);
       }
       for (const drop of dropsHere()) {
+        if (!gan(drop.x, drop.z)) continue;
         const nhip = troiCua(drop.specimen && !drop.specimen.live ? 'specimen_dead' : 'pickup', drop.id, drop.x, drop.z);
         add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip), { sang: true });
       }
@@ -1131,7 +1138,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0 })));
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
-        const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor').map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
+        const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor' && Math.hypot(v.x - cam.x, v.z - cam.z) < 20).map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
         anhSang.bong(cam, noiSang, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
       }
       if (c.map) floor(cam, c.map);

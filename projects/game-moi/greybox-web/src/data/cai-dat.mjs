@@ -39,8 +39,10 @@ export const mucBui = () => CHAT_LUONG[hien.chatLuong].bui; // Cân bằng là 1
 export const mucDen = () => CHAT_LUONG[hien.chatLuong].den;
 export const giamNhapNhay = () => hien.nhapNhay;
 export const giuHayBam = () => hien.giuBam; // 'giu' | 'bam'
+// Hỏi máy một lần rồi giữ lại câu hỏi: .matches tự đổi theo thiết lập của máy, còn tạo câu hỏi mới mỗi lần thì tốn (hàng nghìn lần một khung).
+let hoiMay = null;
 export const giamChuyenDong = () => hien.giamChuyenDong
-  ?? (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  ?? ((hoiMay ??= globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null)?.matches ?? false);
 
 export function datCaiDat(them) {
   hien = { ...hien, ...them };
