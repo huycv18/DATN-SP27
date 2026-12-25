@@ -96,7 +96,7 @@ boss_deflect_ring,boss:deflect,,,Peak,Target,Ring,1,0,0.2,0,0,180,0,0,0.2,0.7,#F
 boss_deflect_spark,boss:deflect,,,Fade,Target,Spark,4,0,0.28,7,6,180,120,0,0.6,,#FFFFFF|#D8D8E0|#9A9AA8,Normal,0,Over,PROPOSED,
 boss_crack_shard,boss:crack,,,Peak,Target,Plate,6,0,0.6,3.6,3,180,200,0,0.2,0.1,#D8C8B0|#A8947C|#6A5C50,Normal,1.2,Over,PROPOSED,Vết rạn lan sang nấc mới
 boss_crack_puff,boss:crack,,,Fade,Target,Puff,3,0,0.5,1.4,3,180,200,0,0.14,0.34,#D8C8B0|#A8947C|#6A5C50,Normal,0,Over,PROPOSED,
-boss_break_spark,boss:break,,,Peak,Target,Spark,12,0,0.45,9,5,180,300,0,0.8,,#FFF6C0|#FFE65A|#FF9A3C,Normal,3,Over,PROPOSED,
+boss_break_spark,boss:break,,,Peak,Target,Spark,12,0,0.45,9,5,180,300,0,0.8,,#FFE9C9|#D8D8E0|#9A9AA8,Normal,3,Over,PROPOSED,
 boss_break_plate,boss:break,,,Peak,Target,Plate,8,0,1,4.2,2.6,180,300,0,0.26,0.18,#D8C8B0|#A8947C|#6A5C50,Normal,0,Over,PROPOSED,Mảnh tấm sắt
 boss_break_flesh,boss:break,,,Fade,Target,Piece,3,0.04,1.1,2.6,2,0,200,0,0.5,0.4,#8A6E88|#6E5674|#4A3A50,Normal,0,Over,PROPOSED,Ba khúc xúc tu cắt từ hình của Art. Xoay khác nhau và có khúc lật
 boss_break_puff,boss:break,,,Fade,Target,Puff,5,0.05,0.8,1.8,2.6,0,360,0,0.2,0.6,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,

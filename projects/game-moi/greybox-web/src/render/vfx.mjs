@@ -344,7 +344,8 @@ const DAY = {
   Jet(g, a, b, h) {
     const [ux, uy] = [b.x - a.x, b.y - a.y];
     const L = h.xa * h.toc * h.song; // tính theo u trên màn
-    const to = h.k * (0.8 + 0.2 * h.xa);
+    const manh = Math.max(0, Math.min(1, h.xa - 1)); // 0 là bay đều, 1 là đang phụt mạnh
+    const to = h.k * (0.8 + 0.2 * h.xa) * (0.6 + 0.4 * manh); // bay đều thì nhỏ và trong hơn, để còn thấy chân người
     const cum = [];
     for (let i = 0; i < h.so; i++) {
       const vong = i / h.so + h.chay;
@@ -363,7 +364,7 @@ const DAY = {
       g.fillStyle = mau;
       for (const o of cum) {
         if (o.s > toi) continue;
-        g.globalAlpha = nen * h.dam * o.mo;
+        g.globalAlpha = nen * h.dam * o.mo * (0.3 + 0.7 * manh);
         g.beginPath(); g.arc(o.x, o.y, o.r * co * (toi < 1 ? 1 - (o.s / toi) * 0.6 : 1) + them * h.k, 0, TAU); g.fill();
       }
     }
