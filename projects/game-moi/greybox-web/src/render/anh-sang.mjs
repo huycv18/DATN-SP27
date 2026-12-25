@@ -38,7 +38,7 @@ const rieng = (ma) => { let h = 2166136261; for (const c of String(ma)) h = Math
 const muot = (ma, t) => { const n = Math.floor(t); const k = t - n; const s = k * k * (3 - 2 * k); return rieng(`${ma}:${n}`) * (1 - s) + rieng(`${ma}:${n + 1}`) * s; };
 const lerp = (a, b, k) => a + (b - a) * k;
 
-/** Đèn đang sáng mấy phần, 0 tới 1. d: { id, kieu, bong }, s: dòng LightFlicker của kiểu đó. chap: mã đợt chập đang diễn ra. */
+/** Đèn đang sáng mấy phần, 0 tới 1. d: { id, kieu, chinh }, chinh là nguồn chính của nơi đó. s: dòng LightFlicker của kiểu đó. chap: mã đợt chập đang diễn ra. */
 export function mucSong(d, s, time) {
   const [ap, an] = [Number(s?.LevelMin ?? 1), Number(s?.LevelMax ?? 1)];
   const P = lerp(Number(s?.PeriodMin ?? 0), Number(s?.PeriodMax ?? 0), rieng(d.id));
@@ -60,7 +60,7 @@ export function mucSong(d, s, time) {
     const i = Math.floor(u / Number(s.BurstGap));
     if (u >= 0 && i < dot && u - i * Number(s.BurstGap) < 0.06 + 0.08 * rieng(`${ma}d${i}`)) {
       const thap = rieng(`${ma}t${i}`) < 0.35 ? 0 : lerp(ap, an, rieng(`${ma}m${i}`));
-      return { k: d.bong > 0 ? Math.max(0.35, thap) : thap, chap: i === 0 ? n : null }; // nguồn chính không bao giờ tắt hẳn
+      return { k: d.chinh ? Math.max(0.35, thap) : thap, chap: i === 0 ? n : null }; // nguồn chính không bao giờ tắt hẳn
     }
   }
   return { k: 1 };
@@ -102,7 +102,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const neo = s.AnchorX === null || s.AnchorX === '' || s.AnchorX === undefined ? null : { x: so(s.AnchorX), z: so(s.AnchorZ) };
     return {
       id, toi: so(s.Ambient), mau: hexToRgb(s.AmbientColor), ngoai: so(s.OutsideAmbient), goc: so1(s.CornerDark), nang: goc === null ? null : [Math.cos(goc), Math.sin(goc)], bongNang: so1(s.SunShadow), sucNang: so1(s.SunStrength), tamNang: so1(s.SunRadius), bongNguoi: so(s.PlayerShadow), moiCao: so(s.ShadowPerHeight), bui: so1(s.DustBeam), neo,
-      den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so1(r.ShadowStrength), xam: so1(r.Desaturate), kieu: r.FlickerKind || 'Static', theo: r.Follow || null, lop: r.Layer || null })),
+      den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so1(r.ShadowStrength), xam: so1(r.Desaturate), kieu: r.FlickerKind || 'Static', theo: r.Follow || null, lop: r.Layer || null, chinh: so1(r.ShadowStrength) > 0 || String(r.Note ?? '').startsWith('Nguồn chính') })),
     };
   }
   /** Trộn các nơi đang chiếu thành một bộ số: mỗi đèn giữ nơi của nó và độ sáng lúc này (k). Mức hình Nhẹ thì không có lớp này.
@@ -262,6 +262,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   return {
     noi,
     chon,
+    /** Phao dẫn đường sáng theo nhịp, lúc yếu vẫn còn gần một nửa để không mất lối. */
+    phao(id, time) { const s = bang('LightFlicker').find((r) => r.FlickerKind === 'Pulse'); return !s || itNhay() ? 1 : lerp(0.45, 1, mucSong({ id, kieu: 'Pulse' }, s, time).k); },
     /** Vẽ một vật phải giữ nguyên độ sáng và nhớ các ảnh nó vừa vẽ, để phu() chừa đúng hình. nguoi: có thì thêm viền sáng.
      *  shortcut: vật che phía trước cũng sáng lên ở chỗ trùng hình, thấy rõ ở đâu thì trừ hình vật che ra. */
     chep(cam, n, draw, nguoi = null) {

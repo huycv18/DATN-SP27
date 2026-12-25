@@ -550,7 +550,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     aimLine(cam, pl);
   }
 
-  function floor(cam, map) {
+  function floor(cam, map, time) {
     const c = map.corridor;
     if (c) {
       const poly = [[c.minX, c.minZ], [c.maxX, c.minZ], [c.maxX, c.maxZ], [c.minX, c.maxZ]];
@@ -566,7 +566,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const sang = g.createLinearGradient(a.x, a.y, a.x + (n[0] / L) * w, a.y + (n[1] / L) * w);
         for (const [t, k] of [[0, 0], [0.5, 0.1], [1, 0]]) sang.addColorStop(t, `rgba(${MAU.corridorLight}, ${k})`);
         flat(g, cam, poly, sang);
-        if (map.rim?.vien) for (const p of buoysOf(map)) glow(g, cam, p.x, p.z, 1.3, MAU.buoy, 0.5);
+        if (map.rim?.vien) for (const p of buoysOf(map)) glow(g, cam, p.x, p.z, 1.3, MAU.buoy, 0.5 * anhSang.phao(p.id, time));
       }
       if (entry && imageMode() === 'vien') flat(g, cam, poly, null, '#FF00FF', 2);
     }
@@ -1129,7 +1129,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return { ...s, hit, draws };
       }) : [];
 
-      const seen = visibleLayer('L2') && c.decor.L2 ? c.map?.sights ?? [] : [];
+      // Vùng đã có tranh thì bỏ xác tàu tự sinh (mảng tối phẳng đè lên tranh), chỉ giữ bóng Driftlife bơi ở lớp sâu.
+      const seen = visibleLayer('L2') && c.decor.L2 ? (c.map?.sights ?? []).filter((s) => s.kind === 'Silhouette' || raiNay > 0.5) : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
       const rai = (v) => (v.piece.landmark ? 1 : raiNay);
       drawPieces(cam, layers.L4 ?? [], rai);
@@ -1163,13 +1164,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       const noiSang = anhSang.chon(phongNay ? phongSang(c.map, pl ?? cam) : canhNay && c.map?.spawn ? vungSang(c.map, cam) : null, c.map?.scene ?? 'wake', time, { cam, dem: night });
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
-      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: 1, phan: 1 })));
+      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
         const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor' && Math.hypot(v.x - cam.x, v.z - cam.z) < 20).map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
         if (phongNay || noiSang.phan('BEN-EMBER')) anhSang.bong(cam, phongNay ? noiSang : { ...noiSang, muc: noiSang.muc * noiSang.phan('BEN-EMBER') }, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
       }
-      if (c.map) floor(cam, c.map);
+      if (c.map) floor(cam, c.map, time);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);
       ngach.san(cam, c.map, painter, findImage(['keel:floor'], { types: ['floor'] }), SCREEN_W, SCREEN_H);
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);

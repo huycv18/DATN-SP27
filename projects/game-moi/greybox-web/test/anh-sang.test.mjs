@@ -72,6 +72,7 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   datCaiDat({ chatLuong: 'nhe' });
   assert.equal(a.chon('HUB-hong', 'tram', 22.7), null, 'mức hình Nhẹ thì tắt');
   datCaiDat({ chatLuong: 'vua' });
+  assert.deepEqual(noi.filter((n) => !a.noi(n.SceneLightID).den.some((d) => d.chinh)).map((n) => n.SceneLightID), [], 'nơi nào cũng có nguồn chính');
   // Kiểu đèn nào cũng có số, đèn ngoài trời ở lớp sâu có mốc để trôi theo.
   for (const d of den) { assert.ok(bang('LightFlicker').some((f) => f.FlickerKind === d.FlickerKind), `${d.LightSourceID}: ${d.FlickerKind}`); if (d.Layer) assert.ok(noi.find((n) => n.SceneLightID === d.SceneLightID).AnchorX !== null, d.LightSourceID); }
   // Nguồn sáng tạm của hiệu ứng: bỏ cái đã tắt, giữ 8 cái mạnh nhất, có trần.
@@ -82,7 +83,7 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
 
 test('sáu kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba lần mỗi giây, nguồn chính không tắt hẳn', () => {
   const so = Object.fromEntries(bang('LightFlicker').map((f) => [f.FlickerKind, f]));
-  const doc = (id, kieu, bong = 0) => Array.from({ length: 6000 }, (_, i) => mucSong({ id, kieu, bong }, so[kieu], i / 50));
+  const doc = (id, kieu, chinh = false) => Array.from({ length: 6000 }, (_, i) => mucSong({ id, kieu, chinh }, so[kieu], i / 50));
   for (const [kieu, s] of Object.entries(so)) {
     const k = doc('a', kieu).map((v) => v.k);
     assert.ok(k.every((v) => v >= 0 && v <= 1), kieu);
@@ -90,7 +91,7 @@ test('sáu kiểu đèn: đúng mức, lệch pha nhau, chập không quá ba l�
     if (kieu !== 'Static') assert.ok(doc('b', kieu).some((v, i) => Math.abs(v.k - k[i]) > 0.02), `${kieu}: hai đèn phải lệch nhau`);
   }
   for (const id of ['a', 'b', 'c', 'd']) {
-    const k = doc(id, 'Flicker', 0.9).map((v) => v.k);
+    const k = doc(id, 'Flicker', true).map((v) => v.k);
     assert.ok(Math.min(...k) >= 0.35, 'nguồn chính');
     const tat = k.flatMap((v, i) => (i && v < 0.9 && k[i - 1] >= 0.9 ? [i / 50] : []));
     assert.ok(tat.length > 10 && tat.every((t) => tat.filter((u) => u >= t && u < t + 1).length <= 3), `${id}: ${tat.length} lần chập`);
