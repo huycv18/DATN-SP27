@@ -1017,3 +1017,8 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Lead, ở phiên Art Lead: "Lấy cả ba dáng A". Tờ dáng `art/C/20-vu-khi/hai-tay-v1.png`.
 - Plasma Rifle kiểu bắn tỉa. Stasis Gun kiểu súng gây mê bắn kim. Mining Drill và Bộ kích nguồn dáng 1. Salvage Cutter là cưa đĩa. Plasma Tether là súng phóng vác hông. Thermal Cutter là lưỡi nung cán dài.
 - GDD, số Plasma Rifle và dáng cầm hai tay sửa ở GD-116, làm sau GD-113.
+
+## 2026-12-25: Màn trình chiếu đồ án
+
+- Lead trình bày game như đồ án ngành đồ họa, chiếu trên một màn hình máy tính. Duyệt vòng lặp sáu cảnh: "Được miễn là mọi cái đồng nhất về style". Brief `briefs/dot33-trinh-chieu.md` (GD-117).
+- Bộ nhân vật dùng cho trình chiếu: TBD, chờ Lead chọn giữa bộ trong game và bộ của artist chốt ở nhánh `feature/artist` (24/12).
