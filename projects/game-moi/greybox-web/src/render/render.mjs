@@ -1180,8 +1180,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (coMau) khongGian.suong('L4');
       if (canhNay && !phongNay) anhSang.xa(cam, noiSang, 'L4');
       for (const name of ['L3', 'L2']) {
-        drawPieces(cam, layers[name] ?? [], rai);
-        canhSau(name);
+        anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
         if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
@@ -1201,7 +1200,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const ve of duoiTranh) ve();
       if (!phongNay && canhNay) {
         painter.night = night;
-        for (const m of canhNay.nen) if (visible(m.box)) canh.mon(cam, m, P, time);
+        anhSang.ghi(noiSang, 'L1', () => { for (const m of canhNay.nen) if (visible(m.box)) canh.mon(cam, m, P, time); });
         painter.night = 0;
       }
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
@@ -1267,11 +1266,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const order = sortScene(items, P);
       const hidden = occluders(order, self, cam, pl);
-      drawScene(order, hidden, cam, pl, dt, noiSang);
+      anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang));
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
         const vach = (id) => { const z = phongNay && c.map.zones.find((v) => v.id === id); return z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null; };
         anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
+        if (!phongNay) anhSang.vienXa(cam, noiSang);
       }
       if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);

@@ -147,6 +147,36 @@ test('an toàn mắt: cả khung không quá ba lần sáng tối mỗi giây �
   assert.ok(demChop(sua, 'HUB-da-sua', 'x', 4, undefined, 0.05).nhieu <= 3, 'lúc đèn bật lên');
 });
 
+test('viền chớp xa: chỉ nhớ hình khi có chớp ở lớp sâu hơn, vẽ xong trả g về như cũ, hết khung thì quên (GD-126)', () => {
+  const goi = [];
+  const gia = (ten) => new Proxy({ canvas: { width: 192, height: 108 }, globalAlpha: 1, globalCompositeOperation: 'source-over' }, {
+    get: (o, k) => (k in o ? o[k] : k === 'getTransform' ? () => 'm' : k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : (...v) => goi.push([ten, k, v[0]])),
+    set: (o, k, v) => { o[k] = v; return true; },
+  });
+  const g = gia('chinh');
+  let tam = 0;
+  const makeCanvas = (width, height) => { const c = gia(`tam${++tam}`); c.canvas = { width, height, ten: `tam${tam}` }; return { getContext: () => c }; };
+  const a = createAnhSang({ g, ctx: { render: {}, c1: {} }, makeCanvas, itNhay: () => false });
+  const cam = { toScreen: () => ({ x: 96, y: 54 }), scale: () => 1 };
+  const n = { xa: [{ x: 0, z: 0, tam: 9, k: 1, manh: 1, lop: 'L4' }] };
+  const ve = () => { g.drawImage('anh', 0, 0); g.fill({}); };
+  a.ghi({ xa: [] }, 'L2', ve);
+  a.ghi({ xa: [{ lop: 'L2' }] }, 'L3', ve);
+  a.vienXa(cam, n);
+  assert.equal(tam, 0, 'không có chớp phía sau thì không tạo tấm nháp');
+  const cu = g.drawImage;
+  assert.throws(() => a.ghi(n, 'L2', () => { throw new Error('hỏng'); }), /hỏng/);
+  assert.equal(String(g.drawImage), String(cu), 'vẽ hỏng vẫn trả hàm vẽ');
+  a.ghi(n, 'L2', ve);
+  goi.length = 0;
+  a.vienXa(cam, n);
+  assert.equal(goi.filter(([ten, k, v]) => ten === 'tam1' && k === 'drawImage' && v === 'anh').length, 1, 'vật đặc khoét vào khe hở');
+  assert.equal(goi.filter(([ten, k]) => ten === 'chinh' && k === 'drawImage').length, 1, 'viền vẽ lên cảnh một lần');
+  goi.length = 0;
+  a.vienXa(cam, n);
+  assert.equal(goi.length, 0, 'khung sau bắt đầu lại từ đầu');
+});
+
 test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nhau từ một giây, văng tia, giảm nhấp nháy thì không có (GD-126)', () => {
   const s = Object.fromEntries(bang('LightFlicker').map((f) => [f.FlickerKind, f]));
   const k = Array.from({ length: 6000 }, (_, i) => mucSong({ id: 'a', kieu: 'Flash' }, s.Flash, i / 50));
@@ -156,7 +186,7 @@ test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nh
   // Ban đêm chớp xa dày gấp đôi.
   const dot = (dem) => new Set(Array.from({ length: 60000 }, (_, i) => mucSong({ id: 'x', kieu: 'FarFlash', dem }, s.FarFlash, i / 50)).filter((v) => v.k > 0).map((v) => v.nhip.split(':')[0])).size;
   gan(dot(1) / dot(0), 2, 0.1);
-  // Mức đêm thật của game là 0,55: chớp xa vẫn dày gấp đôi, và sáng hơn ban ngày một phần ba.
+  // Mức đêm thật của game là 0,55: chớp xa vẫn dày gấp đôi, độ sáng như ban ngày (Art đặt ở Strength).
   const xa = bang('LightSource').find((d) => d.FlickerKind === 'FarFlash');
   const quet = (dem) => {
     const a = createAnhSang({ g: null, ctx: { render: {}, c1: { SceneLight: bang('SceneLight'), LightSource: [xa], LightFlicker: bang('LightFlicker') } }, makeCanvas: null, itNhay: () => false });
@@ -166,7 +196,7 @@ test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nh
   };
   const [[soNgay, dinhNgay], [soDem, dinhDem]] = [quet(0), quet(0.55)];
   gan(soDem / soNgay, 2, 0.1);
-  gan(dinhDem / dinhNgay, 4 / 3, 0.01);
+  gan(dinhDem, dinhNgay, 1e-9);
   const mau = bang('LightSource').find((d) => d.SceneLightID === 'KH05-hong');
   const LightSource = [mau, ...['m', 'n', 'o', 'p'].map((ma, i) => ({ ...mau, LightSourceID: ma, X: i, FlickerKind: 'Flash' }))];
   const tia = [];

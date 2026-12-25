@@ -38,6 +38,8 @@ const NGON = [[-2.62, 7.6, 0.3], [-2.02, 5.6, 0.2], [-1.5, 6.4, 0.25], [-0.98, 4
 const rieng = (ma) => { let h = 2166136261; for (const c of String(ma)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h = Math.imul(h ^ (h >>> 13), 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
 const muot = (ma, t) => { const n = Math.floor(t); const k = t - n; const s = k * k * (3 - 2 * k); return rieng(`${ma}:${n}`) * (1 - s) + rieng(`${ma}:${n + 1}`) * s; };
 const lerp = (a, b, k) => a + (b - a) * k;
+const SAU = { L4: 0, L3: 1, L2: 2, L1: 3 }; // lớp nào nằm sâu hơn
+const VIEN_XA = { mau: '196,190,255', dam: 0.6, day: 0.016 }; // vật cảnh: viền ở mép vật quay về chớp xa. day: phần dời ra xa tâm chớp, khoảng 3 px ở cách 190 px
 const CHOP = new Set(['Flash', 'FarFlash']); // chớp: lúc nghỉ thì tắt hẳn
 const RONG = 2.6; // u, nguồn chiếu rộng hơn chừng này thì sáng cả một mảng màn hình
 const TOI_DA = 3; // lần sáng tối đột ngột mỗi giây trên cả khung, ngưỡng an toàn cho người nhạy sáng (GD-126)
@@ -130,6 +132,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     phep.set(d.id, { nhip, dot, dotCho, cho });
     return cho;
   }
+  let dac = []; // vật đặc đã vẽ trong khung đang có chớp xa
+  let khe = null; // hai tấm nháp cỡ khung hình, chỉ tạo khi gặp chớp xa lần đầu
   let hinh = []; // ảnh của người, sinh vật, vật nhặt vừa vẽ trong khung này
   const so = (v) => Number(v);
   const bang = (ten) => ctx.c1?.[ten] ?? [];
@@ -196,7 +200,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
       const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 && duoc({ id: `${d.id}:bat` }, null, `${tt.sua.luc}:0`, time) ? 0.2 : 1);
       const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
-      return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (d.kieu === 'FarFlash' ? 1 + Math.min(1, dem / NIGHT_DEFAULT) / 3 : 1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
+      return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang && d.kieu !== 'FarFlash' ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
     }));
     const toi = (s) => s.toi * (1 - 0.22 * dem * (s.nang ? 1 : 0));
     return {
@@ -347,6 +351,53 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         g.globalCompositeOperation = 'screen';
         g.fillStyle = nen;
         g.fillRect(-r, -r, r * 2, r * 2);
+        g.restore();
+      }
+    },
+    /** Nhớ hình các vật đặc nằm trước lớp có chớp xa, để vienXa() biết khe hở còn lại ở đâu. Không có chớp thì chỉ vẽ. */
+    ghi(n, lop, draw) {
+      if (!n?.xa.some((d) => SAU[d.lop || 'L4'] < SAU[lop])) { draw(); return; }
+      const [anh, to] = [g.drawImage, g.fill];
+      const nho = (ve) => { if (g.globalCompositeOperation === 'source-over') dac.push({ m: g.getTransform(), a: g.globalAlpha, ve }); };
+      g.drawImage = (...v) => { nho((c) => c.drawImage(...v)); anh.apply(g, v); };
+      g.fill = (...v) => { if (typeof v[0] === 'object') nho((c) => c.fill(...v)); to.apply(g, v); }; // thân tàu tô bằng Path2D
+      try { draw(); } finally { g.drawImage = anh; g.fill = to; }
+    },
+    /** Viền sáng mảnh ở mép vật đặc quay về phía chớp xa (GD-126). Khe hở là chỗ không vật nào che, nới khe ra xa tâm chớp rồi trừ chính nó thì còn lại viền. */
+    vienXa(cam, n) {
+      const ds = dac;
+      dac = [];
+      if (!ds.length) return;
+      const [w, h] = [g.canvas.width, g.canvas.height];
+      if (khe?.k.canvas.width !== w || khe.k.canvas.height !== h) khe = { k: makeCanvas(w, h).getContext('2d'), v: makeCanvas(w, h).getContext('2d') };
+      const { k, v } = khe;
+      k.setTransform(1, 0, 0, 1, 0, 0);
+      k.globalAlpha = 1;
+      k.globalCompositeOperation = 'source-over';
+      k.fillStyle = '#FFFFFF'; // vật cảnh: mặt nạ
+      k.fillRect(0, 0, w, h);
+      k.globalCompositeOperation = 'destination-out';
+      for (const o of ds) { k.setTransform(o.m); k.globalAlpha = o.a; o.ve(k); }
+      const tl = w / SCREEN_W;
+      for (const d of n.xa) {
+        const p = cam.toScreen(d.x, d.z);
+        const [x, y, r] = [p.x * tl, p.y * tl, d.tam * 108 * cam.scale() * tl];
+        v.setTransform(1, 0, 0, 1, 0, 0);
+        v.globalCompositeOperation = 'source-over';
+        v.clearRect(0, 0, w, h);
+        const s = 1 + VIEN_XA.day;
+        v.drawImage(k.canvas, x * (1 - s), y * (1 - s), w * s, h * s);
+        v.globalCompositeOperation = 'destination-out';
+        v.drawImage(k.canvas, 0, 0);
+        v.globalCompositeOperation = 'source-in';
+        const nen = v.createRadialGradient(x, y, 0, x, y, r);
+        nen.addColorStop(0, `rgba(${VIEN_XA.mau},${(VIEN_XA.dam * Math.min(1, d.manh * d.k)).toFixed(3)})`);
+        nen.addColorStop(1, `rgba(${VIEN_XA.mau},0)`);
+        v.fillStyle = nen;
+        v.fillRect(0, 0, w, h);
+        g.save();
+        g.globalCompositeOperation = 'screen';
+        g.drawImage(v.canvas, 0, 0, SCREEN_W, SCREEN_H);
         g.restore();
       }
     },
