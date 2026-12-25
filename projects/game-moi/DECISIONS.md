@@ -1029,3 +1029,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Trần gói hình của Demo nâng 40 thành 48 MB. Trước khi dùng phần nới thêm thì bỏ hình cũ không còn chỗ gọi. Chạm 48 thì nạp hình theo vùng đang ở gần, không nâng trần lần nữa, vì bộ nhớ card đồ họa lúc chơi đã khoảng 1,5 GB.
 - Hình trận Scrapmaw theo luật đã có ở `combat-driftlife.md` 2.12, brief `briefs/dot34-do-tran-scrapmaw.md` (GD-118).
 - Vũ khí hai tay (GD-114): vẽ hình vũ khí rời trước. Dáng tay cầm chờ Lead chốt bộ nhân vật, để khỏi vẽ hai lần.
+
+## 2026-12-25: Số của Plasma Rifle bắn tỉa
+
+- GDM nhận số gd-combat đề xuất, để PROPOSED tới khi có người chơi tay (GD-116). Cấp 1: 16 sát thương, 1,5 giây một phát, 12 viên. Cấp 2: 20, 1,5 giây, 15 viên. Tầm 11 u, mỗi hộp đạn 4 viên. Tổng sát thương mỗi chuyến giữ 192 và 300.
+- Mỗi lần nhấn một phát. Cầm Rifle thì camera trượt tối đa 4 u theo hướng ngắm, món khác giữ như cũ. Không bắn trúng con còn ngoài khung hình.
+- Một phát hạ được Driftmoth và Sting Krill, đổi lại mất mẫu sống. Tether vẫn đủ để qua chương 1 và là thứ duy nhất phá được neo của Scrapmaw.
