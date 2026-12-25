@@ -1037,3 +1037,9 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - GDM nhận số gd-combat đề xuất, để PROPOSED tới khi có người chơi tay (GD-116). Cấp 1: 16 sát thương, 1,5 giây một phát, 12 viên. Cấp 2: 20, 1,5 giây, 15 viên. Tầm 11 u, mỗi hộp đạn 4 viên. Tổng sát thương mỗi chuyến giữ 192 và 300.
 - Mỗi lần nhấn một phát. Cầm Rifle thì camera trượt tối đa 4 u theo hướng ngắm, món khác giữ như cũ. Không bắn trúng con còn ngoài khung hình.
 - Một phát hạ được Driftmoth và Sting Krill, đổi lại mất mẫu sống. Tether vẫn đủ để qua chương 1 và là thứ duy nhất phá được neo của Scrapmaw.
+
+## 2026-12-25: Đi bộ trong trạm, ánh sáng và bóng
+
+- Lead chơi thử, trả lại: đi trong phòng quá nhanh, dáng cứng, chân bước chậm mà người lướt nhanh, camera đổi khung giữa các phòng hơi quá. Lead yêu cầu thêm khối tối, khối sáng, nguồn sáng, bóng đổ.
+- GDM chốt thử (PROPOSED): đi trong trạm 3,0 u/s thay 5,5, Cảng giờ giao thương 4,0. Bước chân chạy theo quãng đường. Khung phòng nhỏ 5,1 thay 4,2, đổi trong 0,9 giây thay 0,4. Brief dot36.
+- Ánh sáng làm ba nơi mẫu cho Lead xem trước khi làm cả map. Brief dot37.

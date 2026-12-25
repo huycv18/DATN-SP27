@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-118
+Mã lớn nhất đã cấp: GD-120
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -124,3 +124,5 @@ Mã lớn nhất đã cấp: GD-118
 | GD-116 | game-moi | GDD theo dáng vũ khí mới: Plasma Rifle bắn tỉa (xa, chậm, mạnh, ít đạn, giữ tổng sát thương mỗi chuyến), Stasis Gun bắn kim, Salvage Cutter là máy cưa, dáng cầm hai tay (`ho-so-nhan-vat.md` dòng 283), config, sim, hiệu ứng | gd-combat, Tech Lead | Brief `projects/game-moi/briefs/dot35-so-vu-khi-moi.md` | xong ở Demo bản 98. Còn: dáng cầm hai tay (sau 29/12), người chơi tay thử số, luật con ngoài khung cho co-op ở Unity |  |
 | GD-117 | game-moi | Màn trình chiếu đồ án, vòng lặp sáu cảnh chạy từ Demo. Brief `projects/game-moi/briefs/dot33-trinh-chieu.md` | Tech Lead, Art Lead | - | đủ sáu cảnh, bản 98. Video dự phòng ở `ban-chay/trinh-chieu/` (ngoài git). Bộ nhân vật của Thơ đã vào. Cảnh logo bỏ tên đồ án, tên nhóm. Quay lại: `tools/quay-trinh-chieu.mjs` |  |
 | GD-118 | game-moi | Hình cho trận Scrapmaw ở C6: ba điểm neo ba trạng thái, xúc tu, trụ lõi phòng. Brief `projects/game-moi/briefs/dot34-do-tran-scrapmaw.md` | Art Lead, Tech Lead | - | xong, bản 97. Chờ người chơi tay |  |
+| GD-119 | game-moi | Đi bộ trong trạm chậm lại, bước chân khớp quãng đường, khung camera đổi êm. Brief `projects/game-moi/briefs/dot36-di-bo-va-khung-tram.md` | Tech Lead | - | doing, làm trước |  |
+| GD-120 | game-moi | Khối sáng, khối tối, nguồn sáng, bóng đổ. Ba nơi mẫu trước, duyệt rồi mới làm loạt. Brief `projects/game-moi/briefs/dot37-anh-sang-bong-do.md` | Tech Lead, Art Lead | - | doing |  |
