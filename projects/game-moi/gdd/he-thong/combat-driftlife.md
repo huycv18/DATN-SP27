@@ -715,6 +715,7 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 - Bắn trúng: khựng 2 đến 3 khung. Neo vỡ, lõi vỡ: 4 đến 6 khung (REFERENCE). Khựng chỉ là hiệu ứng trên máy người bắn, không dừng mô phỏng.
 - Giữ ngắm phải thấy như giằng co: luồng căng khi con vật kéo, rung tay cầm tăng khi gần mất ngắm (PROPOSED).
 - Rung màn chỉ khi trúng đòn từ 15 Oxy và khi boss đổi pha, có tùy chọn tắt (REFERENCE).
+- Tether trúng và đang kéo: camera phóng gần dần theo tiến độ bắt, tối đa 14%, rung nhẹ ở đoạn cuối, bắt được hay tuột thì bung về (Lead yêu cầu 2026-12-26, số PROTOTYPE, chi tiết ở `briefs/dot44-gong-suc.md`). Chỉ là hình, không đổi luật bắt.
 - Không thành game bắn súng không gian: ít đạn trên màn, không nổ lớn liên tục. Người chơi là người sống sót (REFERENCE).
 
 ## 8. Đo và nghiệm thu
