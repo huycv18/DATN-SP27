@@ -232,6 +232,22 @@ test('khí đẩy: hai lưỡi luôn ngược hướng bay trên màn, tăng t�
   assert.ok(to.log.some(([k]) => k === 'fill'));
 });
 
+test('khựng hình và rung màn: vẽ khung trúng rồi mới giữ, trúng đòn từ 15 Oxy mới rung, Giảm chuyển động thì tắt', () => {
+  const may = (yen, loss) => {
+    const ctx = tao('TOL-603', { trip: { state: 'flying' }, drops: [], creatures: [con], player: { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, oxygen: 300, oxygenMax: 330, mode: 'flying' } });
+    const dc = createDungCu(ctx, { calm: () => yen });
+    const ve = (t) => { if (dc.giuHinh(t)) return false; const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return true; };
+    ve(1);
+    if (loss) ctx.events.emit('creature:hit', { oxyLoss: loss, pushX: 1, pushZ: 0 }); else ctx.events.emit('gear:shot', { id: 'TOL-603', dirX: 1, dirZ: 0, hitId: 'm' });
+    return { dc, ve };
+  };
+  const giu = (yen) => { const { ve } = may(yen); return [0, 1, 2, 3, 4].map((i) => ve(1.016 + i / 59)); };
+  assert.deepEqual(giu(false), [true, false, false, true, true], 'khung trúng đứng lại 3 nhịp 60 Hz');
+  assert.deepEqual(giu(true), [true, true, true, true, true]);
+  const rung = (yen, loss) => { const { dc, ve } = may(yen, loss); ve(1.02); ve(1.04); return dc.rung(); };
+  assert.ok(rung(false, 15) > 3 && rung(false, 14) === 0 && rung(true, 15) === 0);
+});
+
 test('báo đòn: vạch chạy hết vùng đúng lúc đòn ra, màu khớp với vùng, đòn ra thì vạch tắt', () => {
   const [lao, vong, non] = [{ shape: 'line', x: 0, z: 0, dirDeg: 0, range: 4, radius: 0.5 }, { shape: 'circle', x: 0, z: 0, range: 2.5 }, { shape: 'cone', x: 0, z: 0, dirDeg: 90, range: 4, coneDeg: 120 }];
   const xa = (net) => Math.max(...net.map(([x, z]) => Math.hypot(x, z)));
@@ -283,7 +299,7 @@ test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo
   ctx.map.scene = 'cinder';
   const viec = [];
   for (const o of c1.VfxProfile) if (o.Event.startsWith('boss:')) viec.push(o.Event);
-  assert.deepEqual([...new Set(viec)].sort(), ['beat', 'break', 'close', 'crack', 'death', 'deflect', 'exposed', 'hurt', 'open', 'recoil', 'regrow', 'roar'].map((k) => `boss:${k}`));
+  assert.deepEqual([...new Set(viec)].sort(), ['beat', 'break', 'close', 'crack', 'death', 'deflect', 'exposed', 'hurt', 'open', 'phase', 'recoil', 'regrow', 'roar'].map((k) => `boss:${k}`));
   const dc = createDungCu(ctx, { calm: () => false });
   const lenh = (dem) => { ctx.tick += 1; const t = ctx.tick / 50; const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === dem).length; };
   assert.equal(lenh('fill') + lenh('ellipse'), 0, 'lõi đóng thì không có gì');

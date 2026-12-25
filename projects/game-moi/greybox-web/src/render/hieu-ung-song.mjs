@@ -5,12 +5,15 @@ import { createBossFeedback } from './nhac.mjs';
 
 const TAU = Math.PI * 2;
 const NGUONG = [0.7, 0.3]; // phần HP đổi mức thương tích (combat-driftlife.md mục 7)
-const TIA = 8; // số tia điện tỏa ra của đòn phóng điện
+const TIA = 6; // số tia điện tỏa ra của đòn phóng điện
+const KHUC = { x: 86, y: 158, w: 68, h: 88 }; // px, khúc xúc tu đứt trên hình BS-1_NEO-N_broken của Art
+const VIEN_KHUC = [[2, 4], [40, 0], [67, 46], [44, 62], [24, 88], [8, 48]];
 const CAO_LOI = 0.4; // u, tinh thể trong ngực Scrapmaw
 const LECH_LOI = 0.3; // u theo x và ngược z: ở dáng đứng của Art, tinh thể nằm bên phải giữa thân. Dáng khựng thì ở ngay giữa
 const CAO_NEO = 0.9; // u
 
 const giua = (c) => ({ x: c.x, z: c.z, h: FLY + creatureHeight(c) / 2 });
+const lech = (n) => { const v = Math.sin(n * 91.7) * 9137.3; return v - Math.floor(v) - 0.5; }; // -0,5 tới 0,5
 const mucThuong = (c) => NGUONG.filter((n) => c.hp / c.maxHp < n).length;
 /** Khóa Result của một đòn: đòn hẹp là Line, ConeShort (vàng), đòn vùng là Circle, Cone (đỏ). Cùng luật với mauDon ở song.mjs. */
 export const ketDon = (at) => (at.shape === 'line' ? 'Line' : at.shape === 'circle' ? 'Circle' : at.range > 3 ? 'Cone' : 'ConeShort');
@@ -28,7 +31,24 @@ export function vachBao(at, p, than = 0.3) {
   return [[-0.4, -w], [0, 0], [-0.4, w]].map(([lui, ngang]) => { const s = Math.max(0, d + lui); return [at.x + u[0] * s - u[1] * ngang, at.z + u[1] * s + u[0] * ngang]; });
 }
 
-export function createHieuUngSong(ctx, vfx, { calm }) {
+/** Tâm tinh thể của Scrapmaw lúc lõi lộ. */
+export const choLoi = (than, boss) => { const s = boss?.staggered ? 0 : LECH_LOI; return { x: than.x + s, z: than.z - s, h: CAO_LOI }; };
+
+export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanvas = null }) {
+  let khuc = null; // khúc xúc tu cắt ra dùng lại
+  function khucDut() {
+    const img = !khuc && makeCanvas && hinh('BS-1:NEO-N', { state: 'broken' })?.img;
+    if (img) {
+      khuc = makeCanvas(KHUC.w, KHUC.h);
+      const c = khuc.getContext('2d');
+      c.beginPath();
+      for (const [x, y] of VIEN_KHUC) c.lineTo(x, y);
+      c.clip();
+      c.drawImage(img, -KHUC.x, -KHUC.y);
+    }
+    return khuc;
+  }
+  let phaBoss = null;
   const boss = createBossFeedback();
   let phaCu = new Map(); // con đang ra đòn -> pha ở khung trước
   let mucCu = new Map(); // con vật -> mức thương tích ở khung trước
@@ -40,7 +60,7 @@ export function createHieuUngSong(ctx, vfx, { calm }) {
     if (!giayBao && ctx.c1?.AttackPattern) giayBao = new Map(ctx.c1.AttackPattern.map((r) => [r.AttackPatternID, r.TelegraphDuration]));
     return giayBao?.get(ten) || 1;
   };
-  const phong = () => (ctx.boss?.core?.attack ? [{ id: 'LOI', x: ctx.boss.core.x, z: ctx.boss.core.z, radius: 0.5, attack: ctx.boss.core.attack }] : []); // lõi năng lượng của phòng
+  const phong = () => (ctx.boss?.core?.attack ? [{ id: 'LOI', x: ctx.boss.core.x, z: ctx.boss.core.z, radius: 1, attack: ctx.boss.core.attack }] : []); // lõi năng lượng của phòng
   const tam = (c) => (c.id === 'LOI' ? { x: c.x, z: c.z, h: 1 } : giua(c));
   const man = (cam, net) => net.map(([x, z]) => { const p = cam.toScreen(x, z, 0); return [p.x, p.y]; });
   const quanh = (c, h, a, r) => ({ x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r, h });
@@ -64,7 +84,12 @@ export function createHieuUngSong(ctx, vfx, { calm }) {
       } else if (at.phase === 'active') {
         if (vua) {
           vfx.phat('creature:strike', at.name, ket, o, toi, { lon: at.range });
-          if (at.shape === 'circle') for (let i = 0; i < TIA; i++) vfx.phat('creature:discharge', at.name, ket, o, { ...quanh(at, 0.1, (i / TIA) * TAU + 0.3, at.range * (i % 2 ? 0.75 : 0.95)) });
+          // Tia ra từ quanh thân, dài ngắn và góc lệch nhau, nằm dưới con vật.
+          if (at.shape === 'circle') for (let i = 0; i < TIA; i++) {
+            const [r1, r2] = [lech(i + time), lech(i * 3.7 + time)];
+            const goc = ((i + r1 * 0.7) / TIA) * TAU + 0.3;
+            vfx.phat('creature:discharge', at.name, ket, quanh(at, 0.15, goc, (c.radius ?? 0.5) * 0.7), quanh(at, 0.1, goc + r2 * 0.25, at.range * (0.78 + r2 * 0.4)), { ma: i + 1 });
+          }
         }
         vfx.giu(g, 'creature:active', at.name, ket, o, toi, dt);
       } else if (vua && c.id !== 'LOI') vfx.phat('creature:recover', at.name, ket, o);
@@ -102,17 +127,17 @@ export function createHieuUngSong(ctx, vfx, { calm }) {
   function scrapmaw(g, dt) {
     const v = boss(ctx);
     const b = ctx.boss;
-    if (!v || !b) { loi = null; return; }
+    if (!v || !b) { loi = phaBoss = null; return; }
     const p = ctx.player ?? b;
-    const lech = b.staggered ? 0 : LECH_LOI;
     for (const f of v.fx) {
-      const s = f.neo || !['hurt', 'death'].includes(f.kind) ? 0 : lech;
-      const o = { x: f.x + s, z: f.z - s, h: f.neo ? CAO_NEO : CAO_LOI };
-      vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o); // tia văng về phía người bắn
+      const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
+      vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o, f.kind === 'break' ? { img: khucDut() } : undefined); // tia văng về phía người bắn
     }
     const san = { x: b.x, z: b.z, h: 0.1 };
+    if (phaBoss && phaBoss !== b.state && ['transition', 'p2'].includes(b.state)) vfx.phat('boss:phase', 'BS-1', b.state === 'p2' ? 'Free' : 'Roar', san);
+    phaBoss = b.state;
     if (b.state === 'transition') vfx.giu(g, 'boss:roar', 'BS-1', null, san, san, dt);
-    const o = { x: b.x + lech, z: b.z - lech, h: CAO_LOI };
+    const o = choLoi(b, b);
     // Lõi lộ: vỏ bật ra, lõi đập nhanh dần trước khi khép.
     const con = b.state === 'p2' && b.exposed ? b.exposedTime ?? 0 : 0;
     if (con > 0) {

@@ -128,6 +128,7 @@ export function createPainter(g, makeCanvas) {
 
   // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
   const rings = new Map();
+  let dom = null; // tờ dùng lại cho đốm sáng quanh chỗ trúng
   function ringOf(img, pad, mau = MAU.ink) {
     const byPad = rings.get(img) ?? rings.set(img, new Map()).get(img);
     const khoa = `${pad}|${mau}`;
@@ -150,16 +151,17 @@ export function createPainter(g, makeCanvas) {
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
-    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, sam: 0 đến 1 tối đi.
-    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0 } = {}) {
+    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, tai: { x, y, r } px màn thì chỉ sáng quanh đó, vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
+    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, tai = null, vien = null } = {}) {
       const { k, X, Y } = place(cam);
       g.save();
       g.globalAlpha *= alpha;
-      if (nhip || lat || loe || sam) {
+      if (nhip || lat || loe || sam || vien) {
         const unit = (box.x1 - box.x0) / img.width;
         const u = 108 * k;
         const n = nhip ?? { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0 };
-        g.translate((X(box.x0) + X(box.x1)) / 2 + n.dx * u, (Y(box.y0) + Y(box.y1)) / 2 - n.dy * u);
+        const [gx, gy] = [(X(box.x0) + X(box.x1)) / 2 + n.dx * u, (Y(box.y0) + Y(box.y1)) / 2 - n.dy * u];
+        g.translate(gx, gy);
         g.rotate(n.xoay);
         g.scale(n.sx * (lat ? -1 : 1), n.sy);
         const dat = (anh, pad) => {
@@ -173,10 +175,30 @@ export function createPainter(g, makeCanvas) {
           }
         };
         const pad = Math.max(1, Math.round(2 / unit));
+        if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; dat(ringOf(img, day, vien.mau), day); g.restore(); }
         if (ringed) dat(ringOf(img, pad), pad);
         dat(tinted(img, night), 0);
         if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
-        if (loe) { g.globalAlpha *= loe; dat(ringOf(img, 0, '#FFFFFF'), 0); }
+        if (loe) {
+          g.globalAlpha *= loe;
+          const trang = ringOf(img, 0, '#FFFFFF');
+          if (!tai) dat(trang, 0);
+          else { // chỉ giữ phần trắng quanh chỗ trúng
+            dom ??= makeCanvas(1, 1);
+            if (dom.width < img.width || dom.height < img.height) { dom.width = Math.max(dom.width, img.width); dom.height = Math.max(dom.height, img.height); }
+            const c = dom.getContext('2d');
+            const [cx, cy, r] = [img.width / 2 + ((tai.x - gx) * (lat ? -1 : 1)) / (unit * k), img.height / 2 + (tai.y - gy) / (unit * k), tai.r / (unit * k)];
+            const nen = c.createRadialGradient(cx, cy, 0, cx, cy, r);
+            nen.addColorStop(0, '#FFFFFF');
+            nen.addColorStop(1, '#FFFFFF00');
+            c.globalCompositeOperation = 'copy';
+            c.fillStyle = nen;
+            c.fillRect(0, 0, img.width, img.height);
+            c.globalCompositeOperation = 'destination-in';
+            c.drawImage(trang, 0, 0);
+            g.drawImage(dom, 0, 0, img.width, img.height, (-img.width * unit * k) / 2, (-img.height * unit * k) / 2, img.width * unit * k, img.height * unit * k);
+          }
+        }
         g.restore();
         return;
       }

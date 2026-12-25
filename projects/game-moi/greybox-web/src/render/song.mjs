@@ -13,9 +13,9 @@ export const SPECIES = {
   'DL-G01': { name: 'Driftmoth', color: '#C9A0F0', height: 0.35 },
   'DL-G02': { name: 'Skitter Ray', color: '#6FC7E8', height: 0.3 },
   'DL-G04': { name: 'Sting Krill', color: '#F08A5A', height: 0.35 },
-  'DL-G05': { name: 'Arc Eel', color: '#E65A5A', height: 0.55 },
+  'DL-G05': { name: 'Arc Eel', color: '#6FA8FF', height: 0.55 },
 };
-const UNKNOWN = { name: '?', color: '#E65A5A', height: 0.5 };
+const UNKNOWN = { name: '?', color: '#8C9AB8', height: 0.5 };
 const BOSS_BODY = { color: '#7A4A8C', height: 1.6 };
 const BOSS_ANCHOR = { color: '#B8B8C8', height: 1.2 };
 export const FLY = 0.25; // Driftlife trôi lơ lửng trên mặt tầng chơi
@@ -64,7 +64,7 @@ export function drawAttackFill(g, cam, attacks, time) {
   for (const at of attacks) {
     const pulse = 0.5 + 0.5 * Math.sin(time * 14);
     path(g, screenPoly(cam, attackPoly(at), 0));
-    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${at.phase === 'active' ? 0.6 : (0.18 + 0.14 * pulse).toFixed(3)})`;
+    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${at.phase === 'active' ? (mauDon(at) === '#FF3B30' ? 0.33 : 0.5) : (0.18 + 0.14 * pulse).toFixed(3)})`;
     g.fill();
   }
 }
@@ -231,7 +231,9 @@ export function drawIcon(g, cam, ma, x, z, nhip = null, co = 0.62) {
 }
 
 // Đồ rơi: icon của món trôi trên quầng sáng nhỏ. Chưa có icon thì phế liệu là khối vuông, mẫu vật là khối tròn màu loài.
-export function drawDrop(g, cam, drop, nhip = null) {
+// than: vẽ thân con chết bằng hình của Art, trả false khi chưa có hình.
+export function drawDrop(g, cam, drop, nhip = null, than = null) {
+  if (drop.specimen && !drop.specimen.live && than?.()) return;
   const ma = drop.specimen ? maMau(drop.specimen.speciesId, drop.specimen.live) : drop.stack.itemId;
   if (drawIcon(g, cam, ma, drop.x, drop.z, nhip)) return;
   if (drop.specimen) {

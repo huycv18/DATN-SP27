@@ -4,6 +4,7 @@ import { mauNguoi, voiXa } from './nguoi.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 const NGUC = 0.7; // u, ngực, chỗ khí rò và Oxy vào
+const NANG = 15; // Oxy mất một đòn từ mức này là đòn nặng, có rung màn (combat-driftlife.md 7b)
 const RO = 1.2; // giây khí còn rò sau khi trúng đòn
 const BONG = 0.09; // giây giữa hai bóng mờ của một cú Dash
 const THO = { bat: 0.25, gap: 0.1, dau: 1.8, cuoi: 0.9 }; // Oxy còn 25% thì thở 1,8 giây một hơi, nhanh dần tới 0,9 giây khi còn 10%
@@ -30,7 +31,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
   const mu = { x: 0, z: 0, h: 1.03 }; // kính mũ, u
 
   const on = (ten, fn) => ctx.events.on(ten, (d) => { if (ctx.game && ctx.trip?.state === 'flying') fn(d ?? {}); });
-  const trung = ({ oxyLoss, pushX = 0, pushZ = 0 }) => { if (oxyLoss > 0 && !ctx.player.invulnerable) cho.push({ viec: 'trung', x: pushX, z: pushZ }); };
+  const trung = ({ oxyLoss, pushX = 0, pushZ = 0 }) => { if (oxyLoss > 0 && !ctx.player.invulnerable) cho.push({ viec: 'trung', x: pushX, z: pushZ, nang: oxyLoss >= NANG }); };
   on('player:dash', () => cho.push({ viec: 'dash' }));
   on('creature:hit', trung);
   on('hazard:hit', trung);
@@ -126,7 +127,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
         } else if (c.viec === 'trung' && time - ro.luc > 0.3) {
           const L = Math.hypot(c.x, c.z);
           ro = { luc: time, x: L ? c.x / L : -fx, z: L ? c.z / L : -fz };
-          vfx.phat('player:hit', null, null, { x: pl.x - ro.x * 0.5, z: pl.z - ro.z * 0.5, h: NGUC }, nguc);
+          vfx.phat('player:hit', null, c.nang ? 'Heavy' : 'Light', { x: pl.x - ro.x * 0.5, z: pl.z - ro.z * 0.5, h: NGUC }, nguc);
         } else if (c.viec === 'nhat') nhat(c.ma, c.x, c.z);
         else if (c.viec === 'tha') {
           const d = ctx.drops?.at(-1);

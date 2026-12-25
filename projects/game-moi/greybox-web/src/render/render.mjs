@@ -250,7 +250,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
-  const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten) => findImage([ten]) });
+  const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
   const voNode = createVoNode({ ctx, makeCanvas, calm: giamChuyenDong, itNhay });
@@ -692,7 +692,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
       const doi = time - dangCu.get(cr.id).luc;
       if (nhip && !cr.part && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
-      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: t >= 0 && t < 0.15 ? 0.8 * (1 - t / 0.15) : 0, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
+      // Trúng đòn: Driftlife sáng tối đa một nửa, Scrapmaw và neo chỉ sáng nhẹ quanh chỗ trúng (Art, GD-121). Viền sáng một nhịp.
+      const giay = cr.part ? 0.1 : 0.15;
+      const sangLen = t >= 0 && t < giay ? 1 - t / giay : 0;
+      const cho = sangLen && cr.part ? dungCu.choVua(cr.id) : null;
+      const diem = cr.part && cam.toScreen(cho?.x ?? cr.x, cho?.z ?? cr.z, cho?.h ?? 0.8);
+      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: (cr.part ? 0.25 : 0.5) * sangLen, tai: diem && { ...diem, r: 90 * cam.scale() }, vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
     };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
@@ -840,7 +845,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const drop of dropsHere()) {
         if (!gan(drop.x, drop.z)) continue;
         const nhip = troiCua(drop.specimen && !drop.specimen.live ? 'specimen_dead' : 'pickup', drop.id, drop.x, drop.z);
-        add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip), { sang: true });
+        add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip, () => {
+          // Con chết còn nguyên thân, buông lơi, trôi chậm, có viền nhặt (combat-driftlife.md mục 7).
+          const loai = drop.specimen.speciesId;
+          const entry = findImage([loai], { state: 'dead' });
+          if (entry?.state !== 'dead') return false;
+          const lat = rieng(drop.id) > 0.5;
+          painter.sprite(cam, entry.img, spriteBox(entry, ...basePoint(drop.x, drop.z, FLY, P), 1), 1, imageMode() !== 'tron', { nhip: { ...nhip, xoay: nhip.xoay + 0.5 * (rieng(`${drop.id}:nghieng`) - 0.5) }, lat, vien: { mau: '#D8E070', muc: 0.9 } });
+          return true;
+        }), { sang: true });
       }
     }
     for (const prop of map.props ?? []) {
@@ -895,13 +908,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return { items, casters: phongNay ? casters.filter((s) => !phongNay.an(s.x, s.z)) : casters, self, duoiTranh };
   }
 
-  // Scrapmaw đổi pha: nhớ lúc đổi để thu nhỏ dần, và rung màn nửa giây (tắt khi Giảm chuyển động).
+  // Scrapmaw đổi pha: nhớ lúc đổi để thu nhỏ dần. Rung màn theo số ở VfxProfile.csv (tắt khi Giảm chuyển động).
   function nhipBoss(time) {
     const nay = ctx.boss?.state ?? null;
     if (nay !== bossCu.state) bossCu = { state: nay, luc: ['p1', 'transition', 'p2'].includes(bossCu.state) ? time : -9, thay: ['p1', 'transition', 'p2'].includes(bossCu.state) };
-    const t = time - bossCu.luc;
-    const rung = (nay === 'transition' || nay === 'p2') && t >= 0 && t < 0.5 && !giamChuyenDong() ? 9 * (1 - t / 0.5) : 0;
-    const manh = Math.max(rung, dungCu.rung());
+    const manh = dungCu.rung();
     if (canvas.style) canvas.style.transform = manh ? `translate(${(Math.sin(time * 71) * manh).toFixed(1)}px, ${(Math.cos(time * 83) * manh).toFixed(1)}px)` : '';
   }
 
@@ -925,6 +936,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
   const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
   let nenLo = null;
+  // Còn ở trong trạm thì đưa dần tranh quanh bến lên card, mỗi khung một tấm. Dồn vào khung đầu tiên bước ra thì khựng hơn một giây.
+  let hangNap = null;
+  function napTruocBen(map) {
+    const ds = images && map?.spawn && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null;
+    if (!ds) return;
+    if (hangNap?.ban !== images.version) {
+      const [x, y] = [P.X(map.spawn.x, map.spawn.z), P.Y(map.spawn.x, map.spawn.z)];
+      hangNap = { ban: images.version, to: hangNap?.to ?? makeCanvas(1024, 1024), ds: [...new Set([...ds.nen, ...ds.che, ...ds.khac].filter(({ box: b }) => b.x1 > x - 1500 && b.x0 < x + 1500 && b.y1 > y - 1000 && b.y0 < y + 1000).map((d) => d.entry.img))] };
+    }
+    const anh = hangNap.ds.pop();
+    if (anh) hangNap.to.getContext('2d').drawImage(anh, 0, 0);
+  }
   // Đứng ở đâu thì theo ánh sáng nơi đó. Trong Cinder lấy phòng gần nhất, để đứng ở khung cửa không bị hụt sáng.
   const phongSang = (map, p) => (map.zones ?? []).filter((z) => anhSang.noi(z.id)).map((z) => [z.id, Math.hypot(Math.max(z.minX - p.x, 0, p.x - z.maxX), Math.max(z.minZ - p.z, 0, p.z - z.maxZ))]).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
   // Ngoài trời: rời bến thì ánh sáng bến nhường dần cho vùng đang bay trong quãng 6 tới 22 u, nên không có chỗ nào nhảy.
@@ -1056,6 +1079,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   return {
     draw(view) {
+      if (dungCu.giuHinh(view.time)) return; // khựng hình sau cú trúng, mô phỏng vẫn chạy
       const started = performance.now();
       const { camera: cam, player: pl, hazards = [], time, dt } = view;
       P = cam.proj();
@@ -1072,6 +1096,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         P = ctx.tram.cam.proj();
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         drawOverlays(view);
+        napTruocBen(ctx.map);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
       }
@@ -1178,7 +1203,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust, coMau ? 0.4 + khongGian.nay.DustMidPercent / 10 : 1, pl);
       if (c.ground) drawPortals(g, cam, c.map.portals);
       voNode.ve(g, cam, time); // dưới người, sinh vật và đồ rơi
-      dungCu.veDuoi(g, cam, time);
+      const attacks = ctx.game ? attacksOf(ctx) : [];
+      if (ctx.game) trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, itNhay() ? 0 : time)); // 0: đậm đều, không nhịp
+      dungCu.veDuoi(g, cam, time); // vạch báo đòn và tia điện nằm trên nền vùng báo
       for (const h of hazards) {
         const kind = hazardKind(h);
         const entry = kind === 'H01' ? null : findImage([h.id, h.type], { types: ['floor'] });
@@ -1209,9 +1236,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         }
       }
 
-      const attacks = ctx.game ? attacksOf(ctx) : [];
       if (ctx.game) {
-        trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, itNhay() ? 0 : time)); // 0: đậm đều, không nhịp
         drawCoreRange(g, cam, ctx.boss);
         if (!ctx.boss || !findImage(['BS-1'], { state: 'p1' })) drawAnchorChains(g, cam, ctx.boss);
       }

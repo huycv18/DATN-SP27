@@ -2,7 +2,7 @@
 import { banTay, dauNong } from './nguoi.mjs';
 import { createVfx } from './vfx.mjs';
 import { createHieuUngNguoi } from './hieu-ung-nguoi.mjs';
-import { createHieuUngSong } from './hieu-ung-song.mjs';
+import { choLoi, createHieuUngSong } from './hieu-ung-song.mjs';
 import { FLY, creatureHeight } from './song.mjs';
 import { raySolid } from '../gear/geometry.mjs';
 import { weaponStats } from '../gear/c1.mjs';
@@ -87,9 +87,10 @@ export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
   const p = ctx.player;
   const c = hitId && (ctx.creatures ?? []).find((v) => v.id === hitId);
   if (c) {
+    if (c.part === 'body' && ctx.boss?.exposed) return { ...choLoi(c, ctx.boss), ket: 'Flesh' };
     const [dx, dz] = [p.x - c.x, p.z - c.z];
     const r = (c.radius * 0.6) / (Math.hypot(dx, dz) || 1);
-    const vo = c.part === 'anchor' || (c.part === 'body' && !ctx.boss?.exposed); // vỏ Scrapmaw
+    const vo = c.part; // vỏ Scrapmaw và neo
     return { x: c.x + dx * r, z: c.z + dz * r, h: giuaThan(c), ket: vo ? 'Metal' : 'Flesh' };
   }
   let [xa, vat] = [weaponStats(ctx, id)?.EffectiveRange ?? 6, null];
@@ -108,7 +109,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   let gio = 0;
   const vfx = createVfx(ctx, { calm, makeCanvas });
   const nguoi = createHieuUngNguoi(ctx, vfx, { calm, makeCanvas });
-  const song = createHieuUngSong(ctx, vfx, { calm });
+  const song = createHieuUngSong(ctx, vfx, { calm, hinh, makeCanvas });
   let cho = null; // phát vừa bắn, chờ khung vẽ tới để biết đầu nòng ở đâu
   let [het, nac, gioVe] = [false, -1, 0]; // đã báo hết đạn, số bước của phản hồi bắt cuối cùng đã vẽ, giờ khung trước
   let khoan = null; // node đang khoan ở khung trước
@@ -185,7 +186,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     cho = { id, den: choTrung(ctx, { id, dirX, dirZ, hitId }) };
     ban = { luc: gio, ma: id, so: ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? {}, x: dirX, z: dirZ };
     if (hitId && id === 'TOL-602') kimCam.set(hitId, { luc: gio, x: dirX, z: dirZ, day: 0 });
-    if (hitId) trung = { id: hitId, luc: gio, x: dirX, z: dirZ };
+    if (hitId) { trung = { id: hitId, luc: gio, x: dirX, z: dirZ, den: cho.den }; vfx.phat('creature:struck', id, null, cho.den); }
   });
   // 1 lúc bắn, về 0 sau giay.
   const conLai = (giay) => (ban && giay > 0 ? Math.max(0, 1 - (gio - ban.luc) / giay) : 0);
@@ -207,8 +208,11 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       const vuaBan = !!ban && ban.ma === ma && gio - ban.luc < 0.6;
       return { ma, dung: kich || !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ, quay: ctx.gear?.mining?.nodeId && !calm() ? gio * 22 : 0 }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
     },
-    /** Rung màn hình của phát vừa bắn, px. */
-    rung: () => (calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime)),
+    /** Rung màn hình lúc này, px: phát vừa bắn, trúng đòn nặng, boss đổi pha. */
+    rung: () => Math.max(calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime), vfx.rung() * 108),
+    giuHinh: vfx.giuHinh,
+    /** Chỗ vừa trúng trên con id, { x, z, h }, null là con khác. */
+    choVua: (id) => (trung?.id === id ? trung.den : null),
     /** Con vừa trúng đạn xê theo hướng bắn rồi trả lại: { x, z } theo phần của HitShift, null là không xê. */
     xe(id, giay) {
       if (trung?.id !== id) return null;

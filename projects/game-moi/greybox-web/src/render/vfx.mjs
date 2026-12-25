@@ -134,13 +134,44 @@ const HAT = {
       g.fill();
     }
   },
-  Wave(g, o) { // vòng lan trên mặt sàn, theo đúng phép chiếu
-    for (let net = 0; net < 2; net++) {
-      const day = Math.max(2, 0.07 * o.k * (1 - o.p * 0.6));
+  Wave(g, o) { // vòng lan trên mặt sàn, theo đúng phép chiếu: chín cung đứt đoạn, dài ngắn dày mỏng không đều, vòng to thì nét dày hơn
+    const day = Math.max(2, (0.05 * o.k + 0.03 * o.c) * (1 - o.p * 0.6));
+    for (let net = 0; net < 2; net++) for (let i = 0; i < 9; i++) {
+      const [r1, r2, r3] = [giat(o.hat * 31 + i) + 0.5, giat(o.hat * 47 + i * 3) + 0.5, giat(o.hat * 11 + i * 5)];
+      const w = day * (0.4 + 1.2 * r2);
+      const tu = ((i + r1 * 0.45) / 9) * TAU + o.hat * TAU;
       g.strokeStyle = net ? o.mau : MUC;
-      g.lineWidth = net ? day : day * 1.8;
-      g.beginPath(); g.ellipse(o.x, o.y, o.c * o.sx, o.c * o.sy, 0, 0, TAU); g.stroke();
+      g.lineWidth = net ? w : w + day * 0.7;
+      g.beginPath(); g.ellipse(o.x, o.y, o.c * o.sx * (1 + r3 * 0.05), o.c * o.sy * (1 + r3 * 0.05), 0, tu, tu + (0.25 + 0.42 * r2) * (1 - o.p * 0.5)); g.stroke();
     }
+  },
+  Plate(g, o) { // mảnh vỏ sắt: tứ giác lệch hơi cong, một cạnh rách, có đinh tán, hai cỡ
+    const c = o.c * (o.hat > 0.5 ? 1 : 0.68);
+    g.save();
+    g.translate(o.x, o.y);
+    g.rotate(o.hat * TAU + (o.hat - 0.5) * 7 * o.p);
+    g.scale(1, 0.55 + 0.4 * Math.abs(Math.cos(o.hat * 9 + o.p * 5))); // lật trong không gian
+    g.beginPath();
+    g.moveTo(-c, -c * 0.55);
+    g.quadraticCurveTo(0, -c * 0.95, c * 0.9, -c * 0.6);
+    for (const [x, y] of [[0.62, -0.28], [0.98, -0.02], [0.6, 0.2], [0.8, 0.62]]) g.lineTo(x * c, y * c); // cạnh rách
+    g.quadraticCurveTo(0, c * 0.4, -c * 0.8, c * 0.7);
+    g.closePath();
+    g.fillStyle = o.mau; g.fill();
+    g.strokeStyle = MUC; g.lineWidth = Math.max(1.5, Math.min(4, c * 0.16)); g.stroke();
+    g.fillStyle = MUC;
+    for (const x of o.hat > 0.5 ? [-0.62, 0.1] : [-0.5]) { g.beginPath(); g.arc(x * c, -c * 0.28, Math.max(1, c * 0.1), 0, TAU); g.fill(); }
+    g.restore();
+  },
+  Piece(g, o) { // một khúc cắt từ hình của Art, hình truyền vào, xoay và có khúc lật
+    if (!o.img) return;
+    g.save();
+    g.translate(o.x, o.y);
+    g.rotate(o.hat * TAU + (o.hat - 0.5) * 4 * o.p);
+    g.scale(o.hat > 0.6 ? -1 : 1, 1);
+    const w = (o.c * o.img.width) / o.img.height;
+    g.drawImage(o.img, -w / 2, -o.c / 2, w, o.c);
+    g.restore();
   },
   Claw(g, o) { // ba ngón ngàm của Plasma Tether lóe sáng, chụm về giữa
     for (let i = -1; i <= 1; i++) {
@@ -374,6 +405,27 @@ const DAY = {
       g.stroke();
     }
   },
+  // Tia phóng điện: gốc dày, ngọn nhọn, một nhánh con, đổi dáng mỗi 60 ms. ma: số riêng của tia để các tia không giống nhau.
+  Fork(g, a, b, h) {
+    const nhip = (h.yen ? 0 : Math.floor(h.t / 0.06)) * 13 + (h.ma ?? 0) * 37;
+    const [dx, dy] = [b.x - a.x, b.y - a.y];
+    const tia = (x0, y0, ux, uy, n, day, ma) => {
+      const L = Math.hypot(ux, uy) || 1;
+      const p = Array.from({ length: n + 1 }, (_, j) => { const q = j && j < n ? giat(ma + j * 1.9) * 0.24 * L : 0; return [x0 + (ux * j) / n - (uy / L) * q, y0 + (uy * j) / n + (ux / L) * q]; });
+      return p.slice(1).map((q, j) => [p[j], q, day * (1 - (j + 0.5) / n) + day * 0.12]);
+    };
+    const than = tia(a.x, a.y, dx, dy, 6, h.co, nhip);
+    const [rx, ry] = than[2][1];
+    const lech = (giat(nhip + 5) > 0 ? 1 : -1) * 0.6;
+    const nhanh = tia(rx, ry, (dx * Math.cos(lech) - dy * Math.sin(lech)) * 0.3, (dx * Math.sin(lech) + dy * Math.cos(lech)) * 0.3, 3, h.co * 0.5, nhip + 9);
+    for (let net = 0; net < 3; net++) {
+      g.strokeStyle = net === 0 ? MUC : net === 1 ? h.mau : '#FFFFFF'; // vật cảnh
+      for (const [p, q, w] of [...than, ...nhanh]) {
+        g.lineWidth = net === 0 ? w + 0.035 * h.k : net === 1 ? w : w * 0.45;
+        g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke();
+      }
+    }
+  },
   // Hồ quang: tia điện nối đúng hai kẹp đang bám.
   Arc(g, a, b, h) {
     DAY.Bolt(g, a, b, h);
@@ -431,6 +483,7 @@ const DAY = {
   Lash: (g, a, b, h) => DAY.Helix(g, a, b, { ...h, long: 0, toi: Math.sin(h.p * Math.PI) }), // dây phóng ra rồi thu về
 };
 
+const MAN = ['Hold', 'Shake']; // việc của cả màn hình, không phải hạt
 const YEN = {};
 export function createVfx(ctx, { calm, makeCanvas = null }) {
   const kho = Array.from({ length: TRAN }, () => ({ d: null, luc: 0, song: 1, x: 0, z: 0, h: 0, vx: 0, vz: 0, vh: 0, hat: 0, a: { x: 0, z: 0, h: 0 }, b: { x: 0, z: 0, h: 0 } }));
@@ -457,6 +510,9 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     }
     return dong;
   };
+  // Khựng hình và rung màn cũng là dòng của bảng (Shape Hold, Shake). Giảm chuyển động thì tắt cả hai.
+  const man = { khung: 0, giu: -1, rung: null };
+  const lenMan = (d) => { if (calm()) return; if (d.Shape === 'Hold') man.khung = Math.max(man.khung, d.LifeSeconds); else man.rung = { luc: gio, song: d.LifeSeconds, co: d.co }; };
   const hop = (d, nguon, ket) => (d.SourceID === null || d.SourceID === nguon) && (!d.ket || d.ket.includes(ket));
 
   // den: hạt này mang quầng sáng và đèn của cả dòng, để một chùm tia không cộng dồn thành mảng trắng.
@@ -469,7 +525,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     const neo = d.Anchor === 'Muzzle' ? a : b;
     const goc = Math.atan2(b.z - a.z, b.x - a.x) + d.huong + xoay + (ngau() - 0.5) * d.toe;
     const v = d.toc * (d.so > 1 ? 0.55 + 0.45 * ngau() : 1);
-    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1;
+    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1; o.ma = them.ma ?? 0;
     o.den = den && d.LightRadius > 0;
     o.d = d; o.luc = gio + d.cho; o.hat = ngau();
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
@@ -499,6 +555,14 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
   }
 
   return {
+    /** Khung này có giữ nguyên hình cũ không. Khung có cú trúng vẫn vẽ, rồi mới giữ. Mô phỏng không dừng. */
+    giuHinh(time) {
+      if (time < man.giu && time > man.giu - 0.2) return true;
+      if (man.khung) { man.giu = time + man.khung; man.khung = 0; }
+      return false;
+    },
+    /** Rung màn lúc này, u. */
+    rung() { const r = man.rung; const p = r ? (gio - r.luc) / r.song : 1; return p >= 0 && p < 1 ? r.co * (1 - p) : 0; },
     /** Đầu mỗi khung vẽ: nhớ giờ và phép chiếu. */
     khung(cam, time) {
       if (map !== ctx.map || time < gio) for (const o of kho) o.d = null; // đổi cảnh hay chuyến mới
@@ -513,10 +577,11 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
     /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
-     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
+     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. ma: số riêng của tia Fork. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
     phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
+        if (MAN.includes(d.Shape)) { lenMan(d); continue; }
         for (let i = 0, n = DAY[d.Shape] ? 1 : calm() ? Math.ceil(d.so / 2) : d.so; i < n; i++) sinh(d, a, b, 0, i === 0, them);
       }
     },
@@ -555,7 +620,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
           if (d.Anchor === 'Target') { o.x += moi.x - o.b.x; o.z += moi.z - o.b.z; }
           Object.assign(o.b, moi);
         }
-        if (DAY[d.Shape]) { tan.long = p; tan.img = o.img; noi(g, d, o.a, o.b, p, t, tan); continue; }
+        if (DAY[d.Shape]) { tan.long = p; tan.img = o.img; tan.ma = o.ma; noi(g, d, o.a, o.b, p, t, tan); continue; }
         const s = d.can ? (1 - Math.exp(-d.can * t)) / d.can : t;
         const [x, z, h] = [o.x + o.vx * s, o.z + o.vz * s, o.h + o.vh * s];
         O.x = mx(x, z, h); O.y = my(x, z, h);
@@ -590,4 +655,4 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
   };
 }
 /** Dáng có sẵn, để kiểm bảng. */
-export const DANG = [...Object.keys(HAT), ...Object.keys(DAY)];
+export const DANG = [...Object.keys(HAT), ...Object.keys(DAY), ...MAN];
