@@ -199,6 +199,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
   };
   return {
     ngam,
+    phut: nguoi.phut,
     /** Cho model biết cách cầm món 3D (vu-khi.mjs): món gì, đang dùng không, vừa bắn không, súng thụt về bao nhiêu, chỉ hướng nào. */
     tay3d(pl, giat) {
       const kich = pl.hold?.type === 'socket'; // Bộ kích nguồn không nằm trong ô, chỉ đưa ra lúc đang kích trụ

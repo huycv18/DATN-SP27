@@ -162,7 +162,8 @@ test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba l
   const dung = canh();
   assert.equal(dung.khung(1.02) + dung.khung(2), 0, 'đứng yên, đủ Oxy thì không có gì');
   dung.ctx.events.emit('player:dash');
-  assert.ok(dung.khung(2.02) > 0);
+  dung.khung(2.02);
+  assert.ok(dung.khung(2.04) > 0, 'cụm khí nằm dưới người nên hiện ở khung sau');
   const don = { oxyLoss: 8, pushX: 3, pushZ: 0 };
   const trung = canh();
   trung.ctx.events.emit('creature:hit', don);
@@ -188,6 +189,41 @@ test('người chơi: Dash, trúng đòn, Oxy thấp, nhặt đồ bay theo ba l
   const xa = nhat(9);
   xa.ctx.drops = [];
   assert.equal(xa.khung(1.04), 0);
+});
+
+test('khí đẩy: hai lưỡi luôn ngược hướng bay trên màn, tăng tốc dài gấp đôi bay đều, thả phím thì tắt trong 0,2 giây', () => {
+  const may = () => {
+    const ctx = tao('TOL-601', { trip: { state: 'flying' }, drops: [], player: { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, oxygen: 300, oxygenMax: 330, mode: 'flying' } });
+    const dc = createDungCu(ctx, { calm: () => true });
+    let t = 1;
+    // Trả đầu nhọn của hai lưỡi trắng (điểm cuối của nửa đường cong đầu), so với giữa người.
+    const khung = (vx, vz, phim = 1, dashing = false) => {
+      t += 0.02;
+      const L = Math.hypot(vx, vz) || 1;
+      Object.assign(ctx.player, { vx, vz, dashing });
+      ctx.input = { moveX: (phim * vx) / L, moveZ: (phim * vz) / L };
+      const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); b.log.length = 0; dc.phut(b.g, cam, ctx.player, t);
+      return b.log.filter(([k]) => k === 'quadraticCurveTo').filter((_, i) => i % 2 === 0).map(([, , , x, y]) => [x, y]);
+    };
+    return { khung, moc: () => cam.toScreen(0, 0, 0.5) };
+  };
+  for (let i = 0; i < 8; i++) for (const dash of [false, true]) {
+    const a = (i * Math.PI) / 4;
+    const [vx, vz] = [Math.cos(a) * 6, Math.sin(a) * 6];
+    const { khung, moc } = may();
+    const mui = khung(vx, vz, 1, dash);
+    assert.equal(mui.length, 6, 'hai lưỡi, mỗi lưỡi ba lớp');
+    const p = cam.toScreen(vx, vz, 0.5);
+    const [bx, by] = [p.x - moc().x, p.y - moc().y];
+    const [mx, my] = [0, 1].map((c) => mui.reduce((s, m) => s + m[c], 0) / 6 - [moc().x, moc().y][c]);
+    assert.ok((mx * bx + my * by) / (Math.hypot(mx, my) * Math.hypot(bx, by)) < -0.999, `hướng ${i * 45} ${dash}`);
+  }
+  const dai = (v) => { const { khung, moc } = may(); let m; for (let i = 0; i < 40; i++) m = khung(v, 0); return Math.hypot(m[4][0] - moc().x, m[4][1] - moc().y); };
+  assert.ok(dai(3) > dai(6) * 1.3, 'tăng tốc thì dài hơn hẳn');
+  const { khung } = may();
+  for (let i = 0; i < 20; i++) khung(6, 0);
+  const con = Array.from({ length: 11 }, () => khung(6, 0, 0).length > 0);
+  assert.ok(con[7] && !con[10], 'tắt dần, không tắt phụt');
 });
 
 test('báo đòn: vạch chạy hết vùng đúng lúc đòn ra, màu khớp với vùng, đòn ra thì vạch tắt', () => {
@@ -288,7 +324,7 @@ test('hình bay tới đích đang di chuyển: theo() đọc lại mỗi khung'
   v.khung(cam, 1);
   v.phat('item:pickup', null, null, { x: 0, z: 0, h: 0.3 }, { ...dich }, { theo: () => dich });
   dich.x = 5;
-  v.khung(cam, 1.299);
+  v.khung(cam, 0.999 + VfxProfile.find((r) => r.VfxProfileID === 'pickup_fly').LifeSeconds);
   const b = but();
   v.ve(b.g, 'Over');
   const [, x, y] = b.log.find(([k]) => k === 'arc');

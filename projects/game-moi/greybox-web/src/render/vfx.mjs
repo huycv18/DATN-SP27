@@ -96,7 +96,7 @@ const HAT = {
   },
   Ghost(g, o) { // bóng mờ của người lúc Dash, hình truyền vào
     if (!o.img) return;
-    g.globalAlpha = 0.6 * (1 - o.p);
+    g.globalAlpha = 0.8 * (1 - o.p);
     const s = o.canh * o.co;
     g.drawImage(o.img, o.x - s / 2, o.y - s / 2, s, s);
   },
@@ -105,8 +105,15 @@ const HAT = {
     const d = Math.min(c * 2.6, o.xa + c * 0.6);
     vuot(g, o.x, o.y, o.x - Math.cos(o.goc) * d, o.y - Math.sin(o.goc) * d, c * 1.5, o.mau, false, 0, 2.6);
   },
+  Rim(g, o) { // viền sáng một nhịp quanh ba lô
+    g.globalAlpha = Math.sin(o.p * Math.PI);
+    for (const [mau, w] of [[MUC, 0.075], [o.mau, 0.045]]) {
+      g.strokeStyle = mau; g.lineWidth = w * o.k;
+      g.beginPath(); g.ellipse(o.x, o.y, o.c * 0.8, o.c, 0, 0, TAU); g.stroke();
+    }
+  },
   Fog(g, o) { // hơi thở mờ kính mũ: hiện lên rồi tan
-    g.globalAlpha = 0.75 * Math.sin(o.p * Math.PI);
+    g.globalAlpha = 0.8 * Math.sin(o.p * Math.PI);
     g.fillStyle = o.mau;
     g.beginPath(); g.ellipse(o.x, o.y, o.c, o.c * 0.8, 0, 0, TAU); g.fill();
   },
@@ -293,6 +300,50 @@ const DAY = {
       }
     }
   },
+  // Luồng khí đẩy như tranh Thơ: hai lưỡi nhọn sáng ở ống xả, rồi các cụm chồng nhau thành một khối liền, xa dần thì to, méo, nhạt và tản ra.
+  // a là ống xả, b cách a 1 u theo chiều phụt. h: chay số vòng đã trôi, xa lần chiều dài gốc (toc x LifeSeconds), dam độ đậm, cu chiều phụt trễ lại một nhịp để đuôi luồng uốn theo.
+  Jet(g, a, b, h) {
+    const [ux, uy] = [b.x - a.x, b.y - a.y];
+    const L = h.xa * h.toc * h.song; // tính theo u trên màn
+    const to = h.k * (0.8 + 0.2 * h.xa);
+    const cum = [];
+    for (let i = 0; i < h.so; i++) {
+      const vong = i / h.so + h.chay;
+      const ma = i * 7.3 + Math.floor(vong) * 3.1; // mỗi lần cụm quay lại ống xả là một cụm khác
+      const [r1, r2, r3] = [giat(ma), giat(ma + 1.7), giat(ma + 4.9)];
+      const s = Math.min(1, Math.max(0, vong - Math.floor(vong) + (r1 * 1.4) / h.so));
+      const [dx, dy] = [ux + (h.cu.x - ux) * s, uy + (h.cu.y - uy) * s];
+      const D = Math.hypot(ux, uy) || 1;
+      const r = (h.co + (h.het - h.co) * s) * (to / h.k) * (0.9 + 0.8 * r2);
+      const ngang = r3 * r * 1.9 * s;
+      cum.push({ s, r, x: a.x + dx * s * L - (uy / D) * ngang, y: a.y + dy * s * L + (ux / D) * ngang, mo: Math.min(1, (1 - s) / 0.4) });
+    }
+    cum.sort((p, q) => q.s - p.s);
+    const nen = g.globalAlpha ?? 1;
+    for (const [mau, them, toi, co] of [[h.dai[6], 0.02, 1, 1], [h.dai[2], 0, 1, 1], [h.dai[1], 0, 0.8, 0.62], [h.dai[0], 0, 0.55, 0.5]]) {
+      g.fillStyle = mau;
+      for (const o of cum) {
+        if (o.s > toi) continue;
+        g.globalAlpha = nen * h.dam * o.mo;
+        g.beginPath(); g.arc(o.x, o.y, o.r * co * (toi < 1 ? 1 - (o.s / toi) * 0.6 : 1) + them * h.k, 0, TAU); g.fill();
+      }
+    }
+    const D = Math.hypot(ux, uy) || 1;
+    const [nx, ny] = [-uy / D, ux / D];
+    for (const [mau, w, dai] of [[h.dai[6], 0.05, 0.42], [h.dai[2], 0.036, 0.39], [h.dai[0], 0.022, 0.34]]) {
+      g.globalAlpha = nen * h.dam;
+      g.fillStyle = mau;
+      for (const phia of [-1, 1]) {
+        const [x, y] = [a.x + nx * phia * 0.042 * to, a.y + ny * phia * 0.042 * to];
+        const [cx, cy] = [x + ux * L * dai + nx * phia * 0.05 * to, y + uy * L * dai + ny * phia * 0.05 * to];
+        g.beginPath();
+        g.moveTo(x + nx * w * to * 0.7, y + ny * w * to * 0.7);
+        g.quadraticCurveTo(x + ux * L * 0.2 + nx * w * to * 1.3, y + uy * L * 0.2 + ny * w * to * 1.3, cx, cy);
+        g.quadraticCurveTo(x + ux * L * 0.2 - nx * w * to * 1.3, y + uy * L * 0.2 - ny * w * to * 1.3, x - nx * w * to * 0.7, y - ny * w * to * 0.7);
+        g.closePath(); g.fill();
+      }
+    }
+  },
   // Vạch trên sàn qua các điểm h.net (px): vạch báo đòn. h.nhon: vuốt nhọn dần về điểm đầu, là vệt quét.
   Mark(g, a, b, h) {
     const n = h.net.length - 1;
@@ -439,7 +490,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     A.x = mx(a.x, a.z, a.h); A.y = my(a.x, a.z, a.h);
     B.x = mx(b.x, b.z, b.h); B.y = my(b.x, b.z, b.h);
     const i = Math.min(NAC - 1, Math.floor(p * NAC));
-    const h = { p, t, k: C.k, co: d.co * C.k, het: d.het * C.k, mau: d.mau[i], mauSau: d.mau[NAC - 1], toc: d.toc, so: d.so, dai: d.mau, cang: 0, long: 0, con: 1, r: 0, tuoi: t, yen: calm(), ...them };
+    const h = { p, t, k: C.k, co: d.co * C.k, het: d.het * C.k, mau: d.mau[i], mauSau: d.mau[NAC - 1], toc: d.toc, so: d.so, dai: d.mau, song: d.LifeSeconds, cang: 0, long: 0, con: 1, r: 0, tuoi: t, yen: calm(), ...them };
     if (d.LightRadius > 0) {
       const e = d.Shape === 'Bullet' || d.Shape === 'Dart' ? toiDau(h, Math.hypot(B.x - A.x, B.y - A.y) || 1) : 1;
       if (d.Anchor === 'Path') toa(g, d, A.x, A.y, A.x + (B.x - A.x) * e, A.y + (B.y - A.y) * e, d.LightRadius * 0.32, 1 - p); else toa(g, d, B.x, B.y, B.x, B.y, d.LightRadius * 0.5, 1 - p);
@@ -492,7 +543,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
         const p = t / o.song;
         if (p >= 1) { o.d = null; continue; }
         g.globalCompositeOperation = d.Blend === 'Add' ? 'lighter' : 'source-over';
-        g.globalAlpha = d.Shape === 'Orb' ? 1 : Math.min(1, (1 - p) / 0.3);
+        g.globalAlpha = d.Shape === 'Orb' || d.Shape === 'Item' ? 1 : Math.min(1, (1 - p) / 0.3);
         // Súng 3D nâng nòng mất vài khung: chớp nòng bám nòng lúc đầu, dây và vệt thì bám suốt.
         if (o.theoA && (d.Anchor === 'Path' || (d.Anchor === 'Muzzle' && t < 0.15))) {
           const moi = o.theoA();
