@@ -207,10 +207,11 @@ export const KIEU = `${NAP_PHONG}
 .ui-hud-slot.cam{width:112px;height:112px;margin-bottom:8px;color:var(--ui-muc)}
 .ui-hud-slot.cam::before{background-image:url(anh/ui/o-dung-cu-cam.webp)}
 .ui-hud-slot.trong::before{background-image:url(anh/ui/o-dung-cu-trong.webp)}
-.ui-hud-slot .ui-hud-icon{width:64px;height:64px;object-fit:contain}
+.ui-hud-slot .ui-hud-icon{width:100%;height:100%;object-fit:contain}
 .ui-hud-slot.trong .ui-hud-icon{visibility:hidden}
 .ui-hud-slot.het::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:6px;background:var(--ui-hud-mat);transform:rotate(-40deg)}
-.ui-hud-slot .dan{position:absolute;right:10px;bottom:4px;font-weight:700}
+.ui-hud-slot .dan{--vien:var(--ui-hud-lot);position:absolute;right:10px;bottom:4px;font-weight:700;text-shadow:2px 0 var(--vien),-2px 0 var(--vien),0 2px var(--vien),0 -2px var(--vien),0 0 6px var(--vien),0 0 6px var(--vien)}
+.ui-hud-slot.cam .dan{--vien:var(--ui-chu)}
 .ui-goc .ui-hud-slot kbd{position:absolute;left:-14px;top:-14px;z-index:1}
 
 /* Góc trên: tên khu giữa, khung Minimap và mục tiêu bên phải, dòng kéo buồng bên trái */
