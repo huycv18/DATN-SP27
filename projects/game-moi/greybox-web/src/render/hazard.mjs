@@ -1,6 +1,7 @@
 // Vẽ hazard theo ctx.hazards: báo trước, đang đánh, mũi tên H01. Chỉ đọc.
 import { MAU } from './mau.mjs';
 import { flat, ring } from './khoi.mjs';
+import { createRng, hashSeed } from '../core/rng.mjs';
 
 // Chỉ đọc type, không đọc id: mã chunk G-H01, G-H02 cũng chứa chữ H01, H02.
 export function hazardKind(h) {
@@ -42,20 +43,10 @@ const flicker = (time, rate) => Math.floor(time * rate) % 2 === 0;
 export function drawHazardFloor(g, cam, h, time, calm = false) {
   const kind = hazardKind(h);
   if (kind === 'H02') {
-    const poly = stripPoly(h, h.width ?? 0.5);
-    if (h.phase === 'active') {
-      flat(g, cam, poly, MAU.H02, '#FFFFFF', 3);
-    } else if (h.phase === 'warning') {
-      flat(g, cam, poly, calm || flicker(time, 12) ? 'rgba(255,230,90,0.45)' : 'rgba(255,230,90,0.15)', MAU.H02, 2);
-      for (let i = 0; i < 6; i++) {
-        const t = ((i * 0.618 + (calm ? 0 : Math.floor(time * 10)) * 0.37) % 1);
-        const p = cam.toScreen(h.startX + (h.endX - h.startX) * t, h.startZ + (h.endZ - h.startZ) * t, 0.2 + (i % 3) * 0.15);
-        g.fillStyle = '#FFFFFF';
-        g.fillRect(p.x - 3, p.y - 3, 6, 6);
-      }
-    } else {
-      flat(g, cam, poly, 'rgba(255,230,90,0.10)', 'rgba(255,230,90,0.55)', 1.5);
-    }
+    // Tắt thì chỉ còn hai cọc. Quầng sáng trên sàn rộng đúng bằng vùng trúng, tia điện vẽ ở drawHazardOutline.
+    const rong = h.width ?? 0.5;
+    if (h.phase === 'active') for (const phan of [1, 0.6]) flat(g, cam, stripPoly(h, rong * phan), 'rgba(255,230,90,0.22)');
+    else if (h.phase === 'warning') flat(g, cam, stripPoly(h, rong), calm || flicker(time, 12) ? 'rgba(255,230,90,0.2)' : 'rgba(255,230,90,0.07)');
   } else if (kind === 'H03') {
     const poly = stripPoly(h, h.width ?? 3);
     const rong = h.width ?? 3;
@@ -110,12 +101,55 @@ export function drawHazardFloor(g, cam, h, time, calm = false) {
   }
 }
 
+/** Đường gấp khúc của tia điện dọc dây, tọa độ [phần đường 0 tới 1, lệch ngang -1 tới 1]. Hai đầu luôn ở cọc. */
+export function tiaDien(id, nhip, n) {
+  const rng = createRng(hashSeed(nhip, String(id)));
+  return Array.from({ length: n + 1 }, (_, i) => [i / n, i === 0 || i === n ? 0 : (rng() * 2 - 1) * (i % 2 ? 1 : 0.55)]);
+}
+
+// Tia điện H02: quầng vàng, lõi trắng, vài nhánh cụt. Báo trước thì một sợi mảnh chập chờn.
+function veTia(g, cam, h, time, calm) {
+  const day = h.phase === 'active';
+  if (!day && !calm && !flicker(time, 12)) return;
+  const [dx, dz] = [h.endX - h.startX, h.endZ - h.startZ];
+  const dai = Math.hypot(dx, dz) || 1;
+  const [nx, nz] = [-dz / dai, dx / dai];
+  const lech = ((h.width ?? 0.5) / 2) * (day ? 0.95 : 0.5);
+  const diem = (t, l, cao = 0.45) => cam.toScreen(h.startX + dx * t + nx * l, h.startZ + dz * t + nz * l, cao);
+  const nhip = calm ? 0 : Math.floor(time * 14);
+  const k = 108 * cam.scale();
+  const net = (duong, rong, mau) => {
+    g.strokeStyle = mau;
+    g.lineWidth = Math.max(1, rong * k);
+    g.beginPath();
+    duong.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+    g.stroke();
+  };
+  g.save();
+  g.lineJoin = 'miter';
+  g.lineCap = 'round';
+  for (let soi = 0; soi < (day ? 2 : 1); soi++) {
+    const tia = tiaDien(`${h.id}:${soi}`, nhip, Math.max(4, Math.round(dai * 2.2)));
+    const duong = tia.map(([t, l]) => diem(t, l * lech));
+    if (day) net(duong, 0.17, 'rgba(255,214,60,0.35)');
+    net(duong, day ? 0.075 : 0.03, MAU.H02);
+    if (day) net(duong, 0.03, '#FFFFFF');
+    if (day) for (let i = 1 + soi; i < tia.length - 1; i += 3) {
+      const [t, l] = tia[i];
+      const phia = Math.sign(l) || 1;
+      net([duong[i], diem(t + 0.35 / dai, lech * phia * 1.5, 0.6), diem(t + 0.5 / dai, lech * phia * 2, 0.4)], 0.03, MAU.H02);
+    }
+  }
+  g.restore();
+}
+
 // Viền vẽ đè sau L0 để hazard luôn đọc được.
-export function drawHazardOutline(g, cam, h) {
+export function drawHazardOutline(g, cam, h, time = 0, calm = false) {
   const kind = hazardKind(h);
+  if (kind === 'H02') { if (h.phase !== 'idle') veTia(g, cam, h, time, calm); return; }
   if (kind === 'H01') {
     if (h.phase === 'active') ring(g, cam, h.x, h.z, h.radius ?? 1, { stroke: MAU.H01, width: 2 });
-  } else if (h.phase !== 'idle') flat(g, cam, stripPoly(h, h.width ?? (kind === 'H02' ? 0.5 : 3)), null, kind === 'H03' ? `rgba(${MAU.gas}, 0.45)` : MAU[kind], 2);
+  } else if (h.phase !== 'idle') flat(g, cam, stripPoly(h, h.width ?? 3), null, `rgba(${MAU.gas}, 0.45)`, 2);
 }
 
 // Mũi tên ở mép màn trước khi H01 vào khung 1 giây. Camera bám người nên trên màn, mảnh đi với

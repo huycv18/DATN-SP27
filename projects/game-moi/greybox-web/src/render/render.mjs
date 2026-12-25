@@ -1192,7 +1192,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (!ctx.debug?.paused) captureHud(g, cam, ctx, pl, time);
       }
 
-      for (const h of hazards) drawHazardOutline(g, cam, h);
+      for (const h of hazards) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);

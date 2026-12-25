@@ -1102,6 +1102,20 @@ test('chế độ Chơi: vùng báo đòn đúng hình, Scrapmaw lộ lõi có c
   assert.equal(shot.log.filter((c) => c[0] === 'fillRect' && c[4] === 5).length, 0, 'Scrapmaw không có thanh HP');
 });
 
+test('dây điện H02: tia nối đúng hai cọc, không ra ngoài vùng trúng, tắt thì không vẽ gì', async () => {
+  const { tiaDien, drawHazardFloor, drawHazardOutline } = await import('../src/render/hazard.mjs');
+  for (let nhip = 0; nhip < 20; nhip++) {
+    const tia = tiaDien('CINDER:H02:0', nhip, 9);
+    assert.deepEqual([tia[0], tia.at(-1)], [[0, 0], [1, 0]]);
+    assert.ok(tia.every(([, l]) => Math.abs(l) <= 1));
+  }
+  assert.deepEqual(tiaDien('A', 3, 9), tiaDien('A', 3, 9));
+  const loi = new Proxy({}, { get: () => () => assert.fail('đã vẽ'), set: () => assert.fail('đã vẽ') });
+  const h = { id: 'A', type: 'H02', phase: 'idle', startX: 0, startZ: 0, endX: 4, endZ: 0 };
+  drawHazardFloor(loi, {}, h, 1);
+  drawHazardOutline(loi, {}, h, 1);
+});
+
 // Số hình của rìa mà ria.mjs đưa ra ở map.rim.decor. Lấy từ JSON để test không tự đặt số.
 function rimLook() {
   const o = map.MapBounds.OpenRim;

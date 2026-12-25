@@ -14,6 +14,9 @@ import { MAU, rgbToHex } from './render/mau.mjs';
 export const MO_DAN = 0.8; // giây, mọi chỗ nối cảnh
 export const NGHI = 60; // giây không ai đụng vào thì quay về trình chiếu
 const SEED = 267;
+// Sương, bụi và độ tối của vùng xa nhẹ hơn trong game, để cảnh 4 cùng tông với các cảnh khác. Chỉ đổi trong bộ nhớ của trang này.
+const NHE = { SceneryDarkPercent: 0.35, DepthDarkPercent: 0.35, FogL2Percent: 0.4, FogL3Percent: 0.4, FogL4Percent: 0.5, VignettePercent: 0.6, DustBackPercent: 0.5, DustMidPercent: 0.5, DustFrontPercent: 0 };
+const ANH_TIM = '#5B3CE0'; // vật cảnh: tím chàm của tranh Home, phủ kiểu soft-light
 const CHU_LOGO = 'Bấm phím bất kỳ để chơi';
 // Tên đồ án và tên nhóm chờ Lead cho. Để trống thì không hiện.
 const TEN_DO_AN = '';
@@ -27,11 +30,11 @@ export const DOAN = [
   { canh: 3, loai: 'tram', giay: 8, phong: null, nguoi: [0, 0], khung: [-2.8, 2.8], co: 5.6, den: [[555, 392, 1, 460], [1174, 207, 1.7, 460], [674, 940, 2.4, 460], [1270, 773, 3.1, 460], [1626, 559, 3.7, 460], [960, 510, 4.6, 1300]] },
   { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH05', nguoi: [0.1, -1.7], khung: [0.3, -0.9], co: 3.3, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
   { canh: 3, loai: 'tram', giay: 3.5, phong: 'KH04', nguoi: [0.4, -0.9], khung: [0.8, 0.8], co: 3.3, den: [[760, 420, 0.9, 520], [1180, 560, 1.4, 1300]] },
-  // Vành đai gần, Dải Tàu Vỡ, rồi hai vùng sâu: đổi map thì soát lại bốn đường bay này.
-  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[73, 118], [77.5, 113.5]], co: [5, 5], sang: 1.15 },
-  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[193, 161], [197, 157]], co: [5, 5], sang: 1.35 },
-  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[344, 50], [349, 45]], co: [5, 5], sang: 1.6 },
-  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[429, -59], [433, -63]], co: [5, 5], sang: 1.6 },
+  // Xa dần: thân tàu xẻ đôi, khu ở, đường ray, vách đá. Chọn đoạn không có khối thân tàu nào vào khung, đổi map thì soát lại.
+  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[128, 42.5], [133, 37.5]], co: [5.4, 5.4], sang: 1.35 },
+  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[223, 181], [228, 176]], co: [5.4, 5.4], sang: 1.45 },
+  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[166, -14.5], [170.5, -19]], co: [5.4, 5.4], sang: 1.5 },
+  { canh: 4, loai: 'ngoai', giay: 3.75, di: [[342, 58.3], [347, 53.3]], co: [5.4, 5.4], sang: 1.6 },
   { canh: 5, loai: 'boc', giay: 15, nguoi: [4, 36], di: [[2, 37], [3.5, 35.5]], co: [6, 5.8] },
   { canh: 6, loai: 'logo', giay: 10 },
 ];
@@ -92,6 +95,8 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
   ctx.events.emit('map:request', { layout: 'seed', seed: SEED });
   Object.assign(ctx.player, { prompt: null, aiming: false, vx: 0, vz: 0 });
 
+  for (const m of ctx.c1.SpaceMood) for (const [k, h] of Object.entries(NHE)) m[k] = Number(m[k]) * h;
+
   const cam = createCamera();
   let gio = 0;
   let tatDen = false;
@@ -107,6 +112,11 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     Object.assign(ctx.player, d.nguoi ? { x: d.nguoi[0], z: d.nguoi[1], faceX: 0.7, faceZ: -0.7 } : { x: cam.x, z: cam.z, faceX: vx / v, faceZ: vz / v }, { vx, vz });
     ve(cam, ctx.player, dt);
     if (!d.sang) return;
+    g.globalCompositeOperation = 'soft-light';
+    g.globalAlpha = 0.28;
+    g.fillStyle = ANH_TIM;
+    g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    g.globalAlpha = 1;
     const xam = Math.round(255 * (1 - 1 / d.sang)); // như nhanSang của render.mjs
     g.globalCompositeOperation = 'color-dodge';
     g.fillStyle = rgbToHex([xam, xam, xam]);
