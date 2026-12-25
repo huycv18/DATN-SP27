@@ -112,7 +112,10 @@ def hub():
     k.ve(lambda d: (manh_vun(d, g, 1120, 548, 7, 26, 12, (3, 8)), manh_vun(d, g, 905, 882, 16, 26, 7, (5, 17)), manh_vun(d, g, 1055, 884, 9, 20, 6, (4, 12)), manh_vun(d, g, 1150, 288, 13, 24, 8, (5, 16)), manh_vun(d, g, 690, 478, 12, 30, 8, (4, 14)), manh_vun(d, g, 1345, 428, 10, 24, 9, (4, 12)), manh_vun(d, g, 782, 806, 9, 12, 9, (4, 12)), manh_vun(d, g, 1190, 806, 7, 9, 9, (4, 11))))
     k.ve(lambda d: (cap(d, [(760, 150), (742, 215), (768, 250), (752, 290)]), cap(d, [(1216, 92), (1196, 170), (1232, 214), (1214, 262)], 3.4), cap(d, [(1222, 96), (1240, 160), (1226, 190), (1243, 226)], 2.6, (78, 62, 58)), cap(d, [(588, 285), (604, 330), (590, 352), (603, 384)], 3.)))
     coc = Image.open(D / "KH06-kin.png").convert("RGB").crop((1037, 441, 1061, 466)); m = Image.new("L", (96, 100)); ImageDraw.Draw(m).rounded_rectangle((10, 8, 76, 92), 22, fill=255); ImageDraw.Draw(m).ellipse((58, 26, 92, 66), fill=255); coc.putalpha(m.resize((24, 25), Image.LANCZOS)); k.dan(coc, 884, 606)
-    k.den(990, 540, 150, (120, 150, 220), .16, .7); den_khan(k, 625, 362); k.luu()
+    k.den(990, 540, 150, (120, 150, 220), .16, .7); den_khan(k, 625, 362)
+    # đèn dẫn hướng ở mép lối sang Cảng (GD-120): thanh hổ phách trong ô lõm của trụ bắc
+    o_ = lambda d, r, v, mau: d.rounded_rectangle([q * S for q in (1510 - r, 493 - v, 1510 + r, 493 + v)], r * S, fill=mau)
+    k.ve(lambda d: (o_(d, 5.6, 18, MUC), o_(d, 4.2, 16.4, (232, 136, 44)), o_(d, 2.6, 14, (255, 206, 128)))); k.den(1510, 512, 74, (255, 140, 48), .42); k.luu()
 def oc_cheo(k, x, y, a=42, b=34):
     """Ô sàn bật nắp ở phòng lát chéo: x, y là đỉnh trên của ô, a, b là hai cạnh (px)."""
     u, v = np.array((.8165, .5774)), np.array((-.8165, .5774)); o = np.array((x, y), float); q = [tuple(o), tuple(o + u * a), tuple(o + u * a + v * b), tuple(o + v * b)]; f = lambda s, t: tuple(o + u * a * s + v * b * t)

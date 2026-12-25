@@ -10,11 +10,13 @@ const GAME = process.cwd();
 const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mjs')).href);
 const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
-const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const camRieng = (cho.find((c) => c.startsWith('cam=')) ?? '').slice(4).split(',').filter(Boolean).map(Number); // cam=x,z: tâm khung khác chỗ người đứng
 const het = cho.includes('het'); // het: quét cả khung chữ nhật với bước của kiem-vung.mjs, liệt kê mọi khung trống quá 15%
 const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
+const tepSang = (cho.find((c) => c.startsWith('sang=')) ?? '').slice(5); // sang=<file.json>: { SceneLight, LightSource } dùng thử thay hai bảng config, chỉ trong lần chụp này. tatsang: tắt lớp ánh sáng
+const bangSang = tepSang ? readFileSync(tepSang, 'utf8') : 'null';
 mkdirSync(ra, { recursive: true });
 const trong = `import { quet, trongVong } from '/tools/canh/quet-trong.mjs';
 const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const ranh = ${JSON.stringify(ranh)};
@@ -23,6 +25,9 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   await greybox.images.sau;
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
   const lop = ctx.render.overlays.splice(0);
+  const thu = ${bangSang}; if (${cho.includes('tatsang')}) ctx.render.anhSang = false;
+  // Vùng ngoài trời chưa có dòng riêng trong game: mượn chỗ của bến, dời tâm sáng tới tâm khung.
+  const nap = (ten) => { if (!thu) return; if (${cinder}) { Object.assign(ctx.c1, thu); return; } const id = ten.split('_')[0]; const lay = (b) => thu[b].filter((r) => r.SceneLightID === id).map((r) => ({ ...r, SceneLightID: 'BEN-EMBER' })); ctx.c1.SceneLight = lay('SceneLight'); ctx.c1.LightSource = lay('LightSource'); ctx.map.spawn = { ...ctx.map.spawn, x: cam.x, z: cam.z }; };
   const tran = () => { if (!${cho.includes('tran')}) return; // khong: giấu người, để lấy mặt nạ. tran: dữ liệu trận Scrapmaw giả ở C6, neo bắc rạn, neo đông vỡ, neo nam nguyên. xong: sau trận, trụ lõi còn
     const con = (id, part, x, z, radius, hp) => ({ id, groupId: 'BS-1', speciesId: 'BS-1', part, x, z, vx: 0, vz: 0, faceDeg: 180, radius, hp, maxHp: part === 'anchor' ? 24 : 75, kg: 0, state: 'drift', stasisTime: 0, attack: null, hitRadius: radius });
     const neo = [['NEO-N', 48, 11.5, 12], ['NEO-S', 48, 0.5, 24], ['NEO-E', 55.5, 6, 0]]; const het = ${cho.includes('xong')};
@@ -33,7 +38,7 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    const choi = ctx.game; tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
+    const choi = ctx.game; nap(ten); tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);

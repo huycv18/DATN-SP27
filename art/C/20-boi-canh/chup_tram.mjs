@@ -11,7 +11,9 @@ const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mj
 const [ra, ...cho] = process.argv.slice(2);
 const moc = (cho.find((c) => c.startsWith('moc=')) ?? 'moc=').slice(4).split(',').filter(Boolean);
 const sua = cho.includes('sua'); // sua: coi như mọi phòng đã sửa
-const diem = cho.filter((c) => !c.startsWith('moc=') && c !== 'sua').map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => !c.startsWith('moc=') && c !== 'sua' && c !== 'tatsang' && !c.startsWith('sang=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const tepSang = (cho.find((c) => c.startsWith('sang=')) ?? '').slice(5); // sang=<file.json>: { SceneLight, LightSource } dùng thử thay hai bảng config, chỉ trong lần chụp này. tatsang: tắt lớp ánh sáng
+const bangSang = tepSang ? readFileSync(tepSang, 'utf8') : 'null';
 mkdirSync(ra, { recursive: true });
 const trong = `const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const cho = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
@@ -29,13 +31,13 @@ const trong = `const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body
   }
   for (const m of ${JSON.stringify(moc)}) c.game.milestones[m] = true;
   if (${sua}) { for (const m of ['KH04', 'KH05', 'KH06', 'KH07', 'ENG1']) c.game.rooms[m] = true; for (const m of ['C1.4', 'C1.6']) c.game.milestones[m] = true; }
-  const t = c.tram;
+  const t = c.tram; const thu = ${bangSang}; if (thu) Object.assign(c.c1, thu); if (${cho.includes('tatsang')}) c.render.anhSang = false; const khung = {};
   for (const d of ${JSON.stringify(diem)}) {
     if (!t) break;
     Object.assign(t, { x: d.x, z: d.z, duong: [], dich: null }); await cho(2600);
-    const cv = document.querySelector('canvas'); await bao(d.ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
+    khung[d.ten] = [c.camera.x, c.camera.z, c.camera.scale()]; const cv = document.querySelector('canvas'); await bao(d.ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
-  await bao('xong', JSON.stringify({ nhat: nhat.slice(0, 12), cuoi: nhat.at(-1), phong: t?.phong, x: t?.x, z: t?.z, anh: greybox.images.size }));
+  await bao('xong', JSON.stringify({ khung, nhat: nhat.slice(0, 12), cuoi: nhat.at(-1), phong: t?.phong, x: t?.x, z: t?.z, anh: greybox.images.size }));
 })().catch((e) => bao('xong', JSON.stringify({ loi: String(e?.stack ?? e) })));`;
 let xong; const doi = new Promise((r) => { xong = r; });
 const may = createServer(async (req, res) => {

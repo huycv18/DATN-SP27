@@ -144,7 +144,7 @@ if __name__ == "__main__":
         # khung người đứng cố định nên điểm dưới đây đọc thẳng trên ảnh chụp
         XANH = (127, 180, 255); poly = lambda *ds: nd.gaussian_filter(s.mat(ds).astype(np.float32), 1.0)
         s.man = [(poly([(1586, 244), (1652, 276), (1648, 320), (1583, 282)], [(1579, 288), (1620, 313), (1610, 329), (1567, 303)]), XANH, .95), (poly([(1521, 731), (1619, 665), (1639, 699), (1539, 767)]), XANH, .95), (poly([(1209, 80), (1443, 80), (1443, 195), (1209, 195)], [(1228, 207), (1427, 207), (1427, 235), (1228, 235)]), XANH, .5)]
-        den = np.zeros((H, W), np.float32); den[482:512, 1799:1805] = 1; den = nd.gaussian_filter(den, .8); s.a0 = s.a; mm = sum(m for m, *_ in s.man)[..., None] * .5; s.a = s.a * (1 - mm) + (s.a @ (.299, .587, .114))[..., None] * np.array((1.15, 1.35, 1.5)) * mm; s.a = s.a * (1 - den[..., None]) + np.array((255, 190, 112), np.float32) * den[..., None]; s.phat = np.maximum(s.phat, den)
+        mm = sum(m for m, *_ in s.man)[..., None] * .5; s.a0 = s.a; s.a = s.a * (1 - mm) + (s.a @ (.299, .587, .114))[..., None] * np.array((1.15, 1.35, 1.5)) * mm
         lam = [dict(x=vx, y=vy, z=1.4, tam=3.0, mau=LAM, manh=.55)] + [dict(x=a, y=b, z=.8, tam=2.8, mau=XANH, manh=.5) for a, b in (map(float, s.nguoc(1572, 412)), map(float, s.nguoc(1545, 800)))]      # một nhóm: vách và hai bàn máy
         cx, cy = map(float, s.nguoc(1800, 556)); print("đèn Cảng ở", round(cx, 2), round(cy, 2), "bàn máy", [(round(d["x"], 1), round(d["y"], 1)) for d in lam])
         nguon = [dict(x=x, y=y, z=1.35, tam=7.4, mau=AM, manh=1.75, bong=.92, dai=4.6, toi_da=4.2), cua(1302, 322, 1.0), dict(x=cx, y=cy, z=.6, tam=2.6, mau=AM, manh=.9), cua(1505, 462, .6)] + lam
@@ -155,13 +155,14 @@ if __name__ == "__main__":
         for X, Y in ((620, 500), (1505, 462)): x, y = at(X, Y); nguon.append(dict(x=x, y=y, z=.9, tam=2.7, mau=(255, 170, 92), manh=.4, huong=(*(giua - (x, y)), 58)))
         o, M = s.ra(.70, (196, 176, 214), nguon, ngoai=.55, quang=.35, nguoi=len(s.vat) - 1, bong_nguoi=.5); ghep("trung-tam-da-sua", s.a, o, soi=S); t = s.san & (s.giu < .1); L = lambda v: v @ (.299, .587, .114); q = L(o)[t] / np.maximum(L(s.a)[t], 1); print("sàn: tối nhất 5%", np.percentile(q, 5).round(2), "sáng nhất 95%", np.percentile(q, 95).round(2), "độ sáng trung bình sàn", L(o)[t].mean().round(1))
     if sys.argv[1] == "ben":
-        s = ben(); L = lambda v: v @ (.299, .587, .114); AM, LAM, HP = (255, 176, 96), (112, 172, 255), (255, 150, 66); huong = (.86, -.5); b = nang(s, huong); lum = L(s.a); sat = s.a.max(2) - s.a.min(2); phat = np.clip((lum - 150) / 50, 0, 1) * (sat > 28); s.phat = nd.gaussian_filter(phat.astype(np.float32), 1)
+        s = ben(); L = lambda v: v @ (.299, .587, .114); AM, LAM, HP = (255, 176, 96), (112, 172, 255), (255, 150, 66); huong = (.86, -.5); b = nang(s, huong); lum = L(s.a); sat = s.a.max(2) - s.a.min(2); phat = np.maximum(np.clip((lum - 150) / 50, 0, 1) * (sat > 28), np.clip((s.a[..., 0] - s.a[..., 2] - 45) / 40, 0, 1) * np.clip((lum - 88) / 40, 0, 1));      # đèn cam ở mép bến cũng tự sáng
+        s.phat = nd.gaussian_filter(phat.astype(np.float32), 1)
         # người và vật nhặt giữ sáng: vật nhặt nằm trên sàn bến, trắng ngà hoặc xanh ngọc, cùng nhãn của nó
         nhat = np.zeros((H, W), bool)
         for X, Y in ((1228, 88), (1462, 205), (1196, 305)): nhat[Y - 48:Y + 48, X - 44:X + 124] = True
         nhat &= nd.binary_fill_holes(nd.binary_closing((s.a.min(2) > 118) | (s.a[..., 1] > s.a[..., 0] + 14), iterations=3)); phao = np.zeros((H, W), bool)
         for X, Y in ((96, 140), (149, 668), (551, 952), (1301, 990)): phao[Y - 32:Y + 34, X - 16:X + 16] = True
-        nguoi = nd.gaussian_filter(s.nguoi.astype(np.float32), .7); s.giu = np.maximum(nguoi, nd.gaussian_filter(nhat.astype(np.float32), .7)); s.phat = np.maximum(s.phat, phao * np.clip((lum - 90) / 60, 0, 1))
+        nguoi = nd.gaussian_filter(s.nguoi.astype(np.float32), .7); s.giu = np.maximum(nguoi, nd.gaussian_filter(nhat.astype(np.float32), .7)); s.phat = np.maximum(s.phat, phao * np.clip((lum - 165) / 40, 0, 1))
         xa = np.hypot(np.maximum(0, np.abs(s.gx - 3.5) - 8), np.maximum(0, np.abs(s.gy - 35.5) - 5)); be = s.mon("Sàn", "Vòng", "Đường", "Cụm", "Trụ", "Ngưỡng", "Cọc", "Tay"); nen = np.where(be, .38, .30) * np.clip(1 - xa / 26, .5, 1); nen = nd.gaussian_filter(nen.astype(np.float32), 4); Mx = nen[..., None] * np.array((128, 150, 215)) / 215 + ((1 - .92 * b) * .22 * np.clip(1 - xa / 30, .4, 1))[..., None] * np.array((190, 205, 255)) / 255
         den = [(3.4, 36.0, -1.6, 6.2, LAM, .95), (.2, 36.0, .9, 6.0, AM, 1.3), (6.1, 31.8, 2.7, 4.2, HP, .6), (2.7, 31.4, -.9, 3.0, LAM, .5), (-7.6, 36.4, .5, 4.2, AM, .55), (-9, 25.5, 2.2, 4.6, AM, .35)] + [(*map(float, s.nguoc(X, Y)), 0., 2.8, (255, 206, 140), .42) for X, Y in ((96, 160), (149, 690), (551, 975), (1301, 1010))]
         for x, y, z, t, mau, manh in den: k = np.sqrt((s.gx - x) ** 2 + (s.gy - y) ** 2 + (.8 * (s.gh - z)) ** 2); Mx = Mx + (np.clip(1 - (k / t) ** 2, 0, 1) ** 2 * manh * (1 - .35 * b))[..., None] * np.array(mau) / 255

@@ -27,7 +27,7 @@ if __name__ == "__main__" and sys.argv[1] == "ban-do":
     g = np.random.default_rng(2); mau = g.integers(60, 255, (64, 3)); mau[0] = 0; v = mau[ma] * (1 - .45 * (cao[..., None] > 0)); Image.fromarray(np.uint8(v)).resize((1836, 1156)).save(sys.argv[2])
 
 # ---- Dựng lớp ở 108 px mỗi u và ghi file cảnh ----
-from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter, binary_fill_holes, label as nhan
+from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter, grey_closing, binary_fill_holes, label as nhan
 CB = D / "canh-ben"; TL = 108 / C.K.U; LE_GIAY = 300; THEM_NAM = 1250; GIAY = (round(RONG * TL) + 2 * LE_GIAY, round((CAO + THEM_NAM) * TL) + LE_GIAY)      # mở dưới cho vỏ trạm phía nam
 SAN = ["Mạn Cradle", "Tấm pin và ống lớn", "Giàn đỡ bến", "Nền trạm", "Tháp ăng ten", "Tay đỡ cọc neo bắc", "Sàn bến", "Vòng đáp", "Đường nối", "Cụm H", "Cụm G", "Cụm A", "Cụm F", "Cụm B", "Cụm E", "Cụm C", "Cụm D", "Tay đỡ cọc neo nam", "Ngưỡng cửa khí", "Khoang trạm sau 4", "Khoang trạm sau 3", "Khoang trạm Cửa khí", "Khoang trạm Kho", "Khoang trạm sau 1"]      # dưới lên trên
 TREN = {"Cụm B": [("Cẩu dỡ hàng, thân trên [1,3x1,3 cao 2,7]", lambda x: x >= 5.36), ("Cẩu dỡ hàng, tay cẩu [2,4x0,9 cao 2,1]", lambda x: x < 5.36)], "Cụm D": [("Thang nâng, khung trên [1,9x1,85 cao 0,9]", lambda x: x == x)], "Cụm G": [("Vách điện, khung trên [4x0,9 cao 0,75]", lambda x: x == x)]}
@@ -39,7 +39,9 @@ def ve_dai(ks):
     ra = Image.new("RGBA", (RONG, CAO)); [ra.paste(C.ve(0, y, RONG, min(578, CAO - y), ks, set()), (0, y)) for y in range(0, CAO, 578)]; return ra
 def den_cua(P):
     """Mặt nạ đèn và màn hình: lam trắng rất sáng hoặc cam vàng rực. Màu sơn cam không tính."""
-    l = P @ (.299, .587, .114); lam = np.clip((P[..., 2] - P[..., 0] - 18) / 30, 0, 1) * np.clip((l - 128) / 40, 0, 1); am = np.clip((P[..., 0] - P[..., 2] - 70) / 40, 0, 1) * np.clip((l - 158) / 25, 0, 1); return gaussian_filter(np.maximum(lam, am), .7)
+    l = P @ (.299, .587, .114); lam = np.clip((P[..., 2] - P[..., 0] - 18) / 30, 0, 1) * np.clip((l - 128) / 40, 0, 1); am = np.clip((P[..., 0] - P[..., 2] - 70) / 40, 0, 1) * np.clip((l - 158) / 25, 0, 1); m = np.maximum(lam, am)
+    # lõi đèn vàng nhạt hoặc trắng nằm kẹt giữa viền màu: lấp vào, thiếu nó thì nền tối đi là lõi tắt
+    m = np.maximum(m, grey_closing(m, size=(9, 9)) * np.clip((l - 165) / 25, 0, 1)); return gaussian_filter(m, .7)
 def lop108(ten, rgb, al, **k):
     """Cắt gọn, phóng lên 108 px mỗi u, trả lớp cho file_ve."""
     ys, xs = np.where(al > .004)

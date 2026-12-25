@@ -75,7 +75,7 @@ Vai: C là nguồn chính, P là nguồn phụ.
 
 Bến Ember tính nguồn phụ theo nhóm: cẩu, cổng quét, cửa sổ trạm, phao. Cửa khí và vòng đáp nằm sát nhau nên đọc thành một vùng sáng.
 
-Màn hình trong Trung tâm hỏng: mặt màn tự sáng lam nhạt #7FB4FF, cộng thêm 0,95 cho hai bàn máy và 0,50 cho vách. Màu mặt màn trộn nửa về xám để không xanh gắt. Tranh hiện không có đèn ở mép lối sang Cảng: ảnh mẫu đặt tạm một vệt hổ phách 6 x 30 px trên trụ bắc của lối đi, trong game cần thêm một mảnh ở lớp `sang`.
+Màn hình trong Trung tâm hỏng: mặt màn tự sáng lam nhạt #7FB4FF, cộng thêm 0,95 cho hai bàn máy và 0,50 cho vách. Màu mặt màn trộn nửa về xám để không xanh gắt. Đèn ở mép lối sang Cảng đã vẽ trên trụ bắc của lối đi và nằm trong lớp `sang` của `HUB-hong`, mảnh `Đèn trụ bắc lối sang Cảng`.
 
 Bốn nhịp nhấp nháy trong bảng là đề xuất theo ý kể chuyện. Ảnh tĩnh không kiểm được nhịp, cần xem trong game.
 
@@ -106,6 +106,19 @@ Người có thêm viền sáng mỏng màu của nguồn chính ở phía quay 
 ## Giữ nguyên độ sáng
 
 Người, vật nhặt, thùng thưởng, Scrapmaw và neo, chữ, biểu tượng khóa, mũi tên chỉ đường, vùng báo đòn. Mặt đèn và màn hình vẽ sẵn không tối đi theo nền.
+
+### Lớp `sang` phải tự sáng
+
+Mọi mảnh ở lớp `sang` của file cảnh là đèn vẽ sẵn: khối tối không được phủ lên chúng, ở mọi nơi. Bến Ember dễ sai nhất ở các dải này:
+
+| Mảnh trong `BEN-EMBER` | Là gì |
+|---|---|
+| Đèn mép sàn, đường nối | Dải đèn cam và vạch lam chạy quanh mép bến |
+| Đèn vòng đáp, Vòng LED cửa khí, Đèn cửa khí | Vùng sáng chính |
+| Đèn Cụm A đến H, Màn điều khiển, Màn cổng quét | Đèn và màn trên máy |
+| Đèn cọc neo, Đèn cẩu, Đèn tháp 1 đến 4, Cửa sổ trạm, Cửa sổ Cradle | Đèn mốc |
+
+Tranh dưới lớp `sang` đã hạ sẵn ở chỗ có đèn (30% ở bến, 50% trong phòng), nên chỉ cộng lớp `sang` lên nền đã tối thì đèn vẫn yếu. Đèn đạt khi độ sáng mặt đèn lúc bật khối tối không dưới 90% lúc tắt.
 
 Ánh hổ phách rơi lên sàn tím phải trộn khoảng 60% về độ sáng xám trước khi nhân màu. Nhân thẳng thì sàn ra nâu đỏ, dễ lẫn với màu nguy hiểm.
 
