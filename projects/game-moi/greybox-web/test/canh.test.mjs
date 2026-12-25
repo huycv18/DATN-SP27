@@ -181,3 +181,30 @@ test('màn hình cũ xé ngang 0,2 giây đầu mỗi lần sáng, mỗi dải l
   assert.equal(lechXe(5, 10.21, 0), null);
   assert.equal(lechXe(null, 10.05, 0), null);
 });
+
+test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì vẽ bản sẵn, đầy thì thả hình lâu không vẽ', async () => {
+  const { createNong } = await import('../src/render/nong.mjs');
+  let nay = 0;
+  const dong = [];
+  const hinh = (ten) => ({ ten, width: 1000, height: 1000 }); // 4 MB
+  const nong = createNong({ laHinh: (i) => !!i.ten, tran: 8e6, gio: () => nay, tao: async (i) => { if (i.ten === 'hong') throw new Error('hỏng'); return { cua: i.ten, close: () => dong.push(i.ten) }; } });
+  const [a, b, c, h] = ['a', 'b', 'c', 'hong'].map(hinh);
+  assert.equal(nong(a), a);
+  assert.ok(nong.cho(a));
+  nong(b);
+  await null; await null;
+  assert.equal(nong(a).cua, 'a');
+  assert.ok(!nong.cho(a));
+  nong(c); // quá 8 MB nhưng a, b vừa vẽ xong nên chưa thả
+  assert.deepEqual(dong, []);
+  nay = 5000;
+  nong(a);
+  nong(h);
+  await null; await null; await null;
+  assert.deepEqual(dong, ['b', 'c'], 'thả hình lâu không vẽ trước');
+  assert.equal(nong(h), h, 'giải nén hỏng thì vẽ hình gốc');
+  assert.ok(!nong.cho(h));
+  const nho = { ten: 'nho', width: 10, height: 10 };
+  assert.equal(nong(nho), nho);
+  assert.ok(!nong.cho(nho));
+});

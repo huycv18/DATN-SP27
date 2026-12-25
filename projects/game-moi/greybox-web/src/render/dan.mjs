@@ -4,6 +4,7 @@ import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
+import { nong } from './nong.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
 // formula: độ sáng hai mặt do Art đặt.
@@ -177,7 +178,7 @@ export function createPainter(g, makeCanvas) {
         const pad = Math.max(1, Math.round(2 / unit));
         if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; dat(ringOf(img, day, vien.mau), day); g.restore(); }
         if (ringed) dat(ringOf(img, pad), pad);
-        dat(tinted(img, night), 0);
+        dat(nong(tinted(img, night)), 0);
         if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
         if (loe) {
           g.globalAlpha *= loe;
@@ -208,7 +209,7 @@ export function createPainter(g, makeCanvas) {
         const ring = ringOf(img, pad);
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }
-      g.drawImage(tinted(img, night), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
+      g.drawImage(nong(tinted(img, night)), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
       g.restore();
     },
     // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.

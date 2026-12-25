@@ -5,6 +5,7 @@ import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf } from './lop.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 import { vaoTrong } from './khong-gian.mjs';
+import { nong } from './nong.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
 
@@ -70,8 +71,12 @@ export function chonDong(ds, tam, thay) {
   return new Set([...xa].sort((a, b) => a[1] - b[1]).slice(0, TOI_DA_DONG).map(([ma]) => ma));
 }
 
+const AM = 700; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn một giây mới tới
+const GAN_CUA = 25; // u
+
 export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
   let duoc = new Set();
+  let khoHinh = null;
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
   // Hình lớp sâu đã làm mờ, một bản cho mỗi hình ở mỗi lớp. Sương phủ sau, theo màu nền tại chỗ (khong-gian.mjs).
   // shortcut: giữ 32 bản dùng gần nhất, một màn thấy nhiều hình sâu khác nhau hơn số đó thì tăng lên.
@@ -104,8 +109,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const w = (box.x1 - box.x0) * k;
       const h = (box.y1 - box.y0) * k;
       if (x > SCREEN_W || y > SCREEN_H || x + w < 0 || y + h < 0) continue;
-      let img = entry.img;
-      if (SAU.includes(lop) && prof[lop]) img = banMo(entry.img, lop, { ...prof[lop], Fog: 0 }, entry.pxPerU);
+      const img = SAU.includes(lop) && prof[lop] ? banMo(entry.img, lop, { ...prof[lop], Fog: 0 }, entry.pxPerU) : nong(entry.img);
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
       if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
       else g.drawImage(img, x, y, w, h);
@@ -124,12 +128,25 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     veHinh();
     g.restore();
   }
+  // Giải nén trước hình sắp vào màn, và phòng đầu của Cinder khi tới gần cửa, để lúc hiện ra không khựng.
+  function amTruoc(cam, ds, P) {
+    const k = cam.scale();
+    const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
+    for (const { entry, box } of ds) {
+      if (!SAU.includes(entry.room?.lop) && (box.x1 - ox) * k > -SCREEN_W / 2 - AM && (box.x0 - ox) * k < SCREEN_W / 2 + AM && (box.y1 - oy) * k > -SCREEN_H / 2 - AM && (box.y0 - oy) * k < SCREEN_H / 2 + AM) nong(entry.img);
+    }
+    const cua = ctx.map?.portals?.find((p) => p.to === 'cinder');
+    if (cua && Math.hypot((cua.minX + cua.maxX) / 2 - cam.x, (cua.minZ + cua.maxZ) / 2 - cam.z) < GAN_CUA) for (const e of khoHinh?.all?.(`room:${ctx.data?.CinderScene?.Zones?.[0]?.ZoneID}`) ?? []) nong(e.img);
+  }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
     /** Gọi đầu khung ngoài trời. Trả phần còn hiện của mảnh game tự rải ở lớp sâu, 0 tới 1. */
     vung(cam, ds, ranh) { const { tranh, rai } = theoVung(ds, ranh, cam.x, cam.z); tranhVung = tranh; return rai; },
     /** Gọi đầu khung: chọn món nào được động. ds: mọi lớp của cảnh đang vẽ. */
-    chon(cam, ds, P, thay) { duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay); },
+    chon(cam, ds, P, thay) {
+      amTruoc(cam, ds, P);
+      duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay);
+    },
     /** Một món ở Sàn hay L1. */
     mon(cam, { entry, box }, P, time) {
       const { hien, goc } = dang(entry, time);
@@ -145,6 +162,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     /** Phần nằm ngoài vách của Station Cinder: vỏ tàu tối quanh các phòng, để không chỗ nào là khoảng đen. */
     quanhCinder(images, P) { return this.cua('canh:cinder', images, P)?.nen ?? []; },
     cua(ten, images, P) {
+      khoHinh = images;
       const ds = images?.all?.(ten) ?? [];
       if (!ds.length) return null;
       const khoa = `${ten}|${images.version}|${P.yawDeg}|${P.pitchDeg}`;

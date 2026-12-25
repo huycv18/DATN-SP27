@@ -7,6 +7,7 @@ import { mucDen } from '../data/cai-dat.mjs';
 import { profilesOf } from './lop.mjs';
 import { NIGHT_DEFAULT } from './dem.mjs';
 import { pointInPoly } from './hinh.mjs';
+import { nong } from './nong.mjs';
 
 const NHO = 4; // thu nhỏ bản đồ sáng
 const [W, H] = [SCREEN_W / NHO, SCREEN_H / NHO];
@@ -101,12 +102,12 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   function nhoCua(anh, w, h) {
     const cu = banNho.get(anh);
     if (cu && cu.width >= w * 0.7) return cu;
-    if (conLam <= 0) return cu ?? null;
+    if (conLam <= 0 || nong.cho(anh)) return cu ?? null;
     conLam--;
     const c = makeCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
     const v = c.getContext('2d');
     v.imageSmoothingQuality = 'high';
-    v.drawImage(anh, 0, 0, c.width, c.height);
+    v.drawImage(nong(anh), 0, 0, c.width, c.height);
     banNho.set(anh, c);
     return c;
   }
