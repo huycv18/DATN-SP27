@@ -156,6 +156,17 @@ test('chớp: tắt hẳn lúc nghỉ, lóe lại yếu hơn, hai chỗ cách nh
   // Ban đêm chớp xa dày gấp đôi.
   const dot = (dem) => new Set(Array.from({ length: 60000 }, (_, i) => mucSong({ id: 'x', kieu: 'FarFlash', dem }, s.FarFlash, i / 50)).filter((v) => v.k > 0).map((v) => v.nhip.split(':')[0])).size;
   gan(dot(1) / dot(0), 2, 0.1);
+  // Mức đêm thật của game là 0,55: chớp xa vẫn dày gấp đôi, và sáng hơn ban ngày một phần ba.
+  const xa = bang('LightSource').find((d) => d.FlickerKind === 'FarFlash');
+  const quet = (dem) => {
+    const a = createAnhSang({ g: null, ctx: { render: {}, c1: { SceneLight: bang('SceneLight'), LightSource: [xa], LightFlicker: bang('LightFlicker') } }, makeCanvas: null, itNhay: () => false });
+    let [so, dinh, cu] = [0, 0, 0];
+    for (let t = 0; t < 1200; t += 0.02) { const [d] = a.chon(xa.SceneLightID, 'wake', t, { dem }).xa; if (d && d.k > 0.95 && cu <= 0.95) so++; cu = d?.k ?? 0; if (d) dinh = Math.max(dinh, d.manh * d.k); }
+    return [so, dinh];
+  };
+  const [[soNgay, dinhNgay], [soDem, dinhDem]] = [quet(0), quet(0.55)];
+  gan(soDem / soNgay, 2, 0.1);
+  gan(dinhDem / dinhNgay, 4 / 3, 0.01);
   const mau = bang('LightSource').find((d) => d.SceneLightID === 'KH05-hong');
   const LightSource = [mau, ...['m', 'n', 'o', 'p'].map((ma, i) => ({ ...mau, LightSourceID: ma, X: i, FlickerKind: 'Flash' }))];
   const tia = [];

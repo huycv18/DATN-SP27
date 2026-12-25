@@ -70,7 +70,7 @@ power_wave,door:open,TOL-401,Cable,Fade,Path,Pulse,1,0.3,0.16,0,0,0,0,0,0.08,,#D
 power_frame,door:open,TOL-401,Frame,Fade,Path,Pulse,1,0.44,0.38,0,0,0,0,0,0.1,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2,Over,PROPOSED,Rồi chạy dọc khung cửa
 power_glow,door:open,TOL-401,Glow,Peak,Path,Beam,0,0.76,0.6,0,0,0,0,0,0.045,,#DCEBFF|#9CC4FF|#4A6AA8,Normal,2,Over,PROPOSED,Cả khung sáng lên rồi tắt dần trong lúc cánh trượt
 power_dust,door:open,TOL-401,Dust,Fade,Target,Puff,4,0.85,0.6,1.4,2.5,0,150,0,0.12,0.34,#C9C2DC|#8A86A8|#565A80,Normal,0,Over,PROPOSED,Bụi ở chân hai cánh
-lamp_spark,light:spark,,,Peak,Muzzle,Spark,3,0,0.55,1.1,1,0,360,0,0.3,,#FFF6D8|#FFD27A|#E8662A,Normal,1.2,Over,PROPOSED,Đèn lập lòe chập: tia lửa rơi từ bóng đèn
+lamp_spark,light:spark,,,Peak,Muzzle,Spark,3,0,0.55,1.1,1,0,360,0,0.3,,#FFF6D8|#FFD27A|#E8662A,Add,1.2,Over,PROPOSED,Đèn lập lòe chập: tia lửa rơi từ bóng đèn. Cộng sáng nên không có viền mực trên nền chớp (ART-79)
 mark_narrow,creature:mark,,Line|ConeShort,Windup,Target,Mark,1,0,1,0,0,0,0,0,0.07,,#FFB020,Normal,0,Under,PROPOSED,Vạch chạy từ thân ra hết vùng đúng lúc đòn ra
 mark_area,creature:mark,,Circle|Cone,Windup,Target,Mark,1,0,1,0,0,0,0,0,0.08,,#FF3B30,Normal,0,Under,PROPOSED,Đòn vùng: vòng co từ mép vào thân. Nón: cung chạy ra mép
 charge_narrow,creature:telegraph,,Line|ConeShort,Windup,Muzzle,Spark,14,0,0.24,2.2,0,0,20,0,0.3,,#FFE08A|#FFB020|#C07A10,Normal,1.6,Over,PROPOSED,Hạt tụ về thân. Quầng sáng dần tới lúc đòn ra. Count là số hạt mỗi giây

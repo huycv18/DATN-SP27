@@ -5,6 +5,7 @@ import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { hexToRgb } from './mau.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 import { profilesOf } from './lop.mjs';
+import { NIGHT_DEFAULT } from './dem.mjs';
 import { pointInPoly } from './hinh.mjs';
 
 const NHO = 4; // thu nhỏ bản đồ sáng
@@ -182,7 +183,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const song_ = new Map([...moi].sort((a, b) => CHOP.has(b.kieu) - CHOP.has(a.kieu)).map((d) => {
       const r = sac.find((v) => v.FlickerKind === d.kieu);
       if (itNhay() || !chay.has(d.id)) return [d.id, { k: CHOP.has(d.kieu) ? 0 : d.kieu === 'Dying' ? (so(r.LevelMin) + so(r.LevelMax)) / 2 : 1 }];
-      const m = mucSong({ ...d, dem }, r, time);
+      const m = mucSong({ ...d, dem: Math.min(1, dem / NIGHT_DEFAULT) }, r, time);
       return [d.id, m.nhip && !duoc(d, r, m.nhip, time) ? { k: m.nghi } : m];
     }));
     const prof = cam ? profilesOf(ctx.data, ctx.params) : {};
@@ -195,7 +196,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
       const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 && duoc({ id: `${d.id}:bat` }, null, `${tt.sua.luc}:0`, time) ? 0.2 : 1);
       const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
-      return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
+      return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (d.kieu === 'FarFlash' ? 1 + Math.min(1, dem / NIGHT_DEFAULT) / 3 : 1 + 0.15 * dem * (s.nang ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
     }));
     const toi = (s) => s.toi * (1 - 0.22 * dem * (s.nang ? 1 : 0));
     return {
@@ -467,7 +468,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         const treo = den.kieu === 'Flash' && !(den.bong > 0); // chớp ở lớp sâu, dưới nó không có sàn: chỉ lóe quanh chỗ đứt, không vẽ vệt trên mặt sàn
         if (!treo) vung(c, san, den.tam * k, dep, den.mau, Math.min(1, m));
         vung(c, tren, den.tam * k * (treo ? 0.8 : 0.55), 1, den.mau, Math.min(1, m * (treo ? 1 : 0.7))); // hắt lên vách và đồ quanh đèn
-        if (m > 1) { if (!treo) vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); }
+        if (m > 1) { if (den.kieu !== 'Flash') vung(d, san, den.tam * k * 0.75, dep, den.mau, (m - 1) * 0.5); vung(d, tren, den.tam * k * 0.4, 1, den.mau, (m - 1) * 0.5); } // lõi trắng của chớp chỉ ở đúng chỗ dây đứt, sàn chỉ được rọi sáng
         for (const e of [c, d]) e.restore();
       }
       const ben = bien && n.ds.find((s) => s.id === bien.id);
