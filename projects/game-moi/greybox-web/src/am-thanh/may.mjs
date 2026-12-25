@@ -1,0 +1,136 @@
+// Máy phát: các đường âm lượng, trần số tiếng, âm lặp, giọng nói. Không biết gì về game. Trang nghe thử dùng chung file này.
+import { AM, TOI_DA, HA_KHI_NOI, LECH_CAO, BU_TONG, MUC_MAC_DINH } from './bang.mjs';
+
+const TRUNG = 0.03; // giây, cùng một âm phát sát nhau hơn mức này thì chỉ kêu một tiếng
+const he = (phanTram) => (Math.max(0, Math.min(100, phanTram)) / 100) ** 2; // tai nghe theo tỉ lệ, nên thanh 50% phải nhỏ hơn hẳn nửa biên độ
+
+export function createMay(ac, { ngau = Math.random } = {}) {
+  const nut = (dich, muc = 1) => { const g = ac.createGain(); g.gain.value = muc; g.connect(dich); return g; };
+  const chan = ac.createDynamicsCompressor(); // nhiều tiếng chồng nhau thì ép lại, không vỡ
+  chan.threshold.value = -6;
+  chan.knee.value = 4;
+  chan.ratio.value = 12;
+  chan.attack.value = 0.002;
+  chan.release.value = 0.12;
+  chan.connect(ac.destination);
+  const tong = nut(chan, 0);
+  const nen = nut(tong); // mọi thứ trừ giọng nói, hạ xuống khi có người nói
+  const duong = { nhac: nut(nen), hieuUng: nut(nen), canhBao: nut(nen), giong: nut(tong) };
+
+  const kho = new Map(); // tên âm -> [{ ten, dem, tu, toi }]
+  let tieng = []; // đang kêu: { ten, uu, luc, lap, nguon, g }
+  const vong = new Map(); // âm lặp: tên -> { t, bien, muc, cao }
+  const lucCuoi = new Map(); // tên -> giờ phát gần nhất
+  const banCuoi = new Map(); // tên -> biến thể vừa phát
+  let dangNoi = null;
+
+  const ve = (thamSo, giaTri, tau) => thamSo.setTargetAtTime(giaTri, ac.currentTime, tau);
+  const bo = (t) => { tieng = tieng.filter((v) => v !== t); };
+  function tat(t, tau) {
+    bo(t);
+    ve(t.g.gain, 0, tau);
+    t.nguon.stop(ac.currentTime + tau * 6);
+  }
+  // Đủ chỗ thì true. Hết chỗ thì cắt tiếng kém quan trọng nhất, cùng mức thì cắt tiếng cũ nhất. Âm lặp không bị cắt.
+  function nhuong(uu) {
+    if (tieng.length < TOI_DA) return true;
+    const kem = tieng.filter((t) => !t.lap).sort((a, b) => a.uu - b.uu || a.luc - b.luc)[0];
+    if (!kem || kem.uu > uu) return false;
+    tat(kem, 0.008);
+    return true;
+  }
+  function keu(ten, ban, { muc, cao, uu, lap = false, dich, vao = 0 }) {
+    if (!nhuong(uu)) return null;
+    const nguon = ac.createBufferSource();
+    nguon.buffer = ban.dem;
+    nguon.playbackRate.value = cao;
+    const g = nut(dich, vao ? 0 : muc);
+    if (vao) ve(g.gain, muc, vao);
+    nguon.connect(g);
+    const t = { ten, uu, luc: ac.currentTime, lap, nguon, g };
+    nguon.onended = () => { bo(t); g.disconnect(); };
+    if (lap) Object.assign(nguon, { loop: true, loopStart: ban.tu, loopEnd: ban.toi });
+    nguon.start(0, ban.tu);
+    tieng.push(t);
+    return t;
+  }
+
+  function datMuc(moi) {
+    const m = { ...MUC_MAC_DINH, ...moi };
+    ve(tong.gain, he(m.tong) * BU_TONG, 0.02);
+    for (const [ten, g] of Object.entries(duong)) ve(g.gain, he(m[ten]), 0.02);
+  }
+  datMuc({});
+
+  return {
+    datMuc,
+    /** goi: nội dung bo-am.json. File hỏng thì bỏ riêng file đó. */
+    async nap(goi) {
+      await Promise.all(goi.am.map(async (a) => {
+        const ban = await Promise.all(a.file.map(async (f) => {
+          try {
+            const dem = await ac.decodeAudioData(Uint8Array.from(atob(f.am), (c) => c.charCodeAt(0)).buffer);
+            const tu = a.lap ? goi.le : 0;
+            return { ten: f.ten, dem, tu, toi: tu + f.dai };
+          } catch (err) {
+            console.warn(`Âm ${f.ten} không mở được: ${err.message}`);
+            return null;
+          }
+        }));
+        kho.set(a.ten, ban);
+      }));
+    },
+    co: (ten) => kho.has(ten),
+    /** Phát một tiếng. ban: số thứ tự hay danh sách để bốc ngẫu nhiên, bỏ trống thì bốc mọi bản. muc, cao: nhân thêm. */
+    phat(ten, { ban, muc = 1, cao = 1 } = {}) {
+      const a = AM[ten];
+      const ds = kho.get(ten);
+      if (!a || !ds) return false;
+      const chon = [ban ?? ds.map((_, i) => i)].flat();
+      const khoa = `${ten}:${chon}`;
+      if (ac.currentTime - (lucCuoi.get(khoa) ?? -1) < TRUNG) return false;
+      const moi = chon.length > 1 ? chon.filter((i) => i !== banCuoi.get(khoa)) : chon; // không lặp lại đúng bản vừa nghe
+      const i = moi[Math.floor(ngau() * moi.length)];
+      const lech = a.giuCao ? 1 : 1 + (ngau() * 2 - 1) * LECH_CAO;
+      if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc, cao: cao * lech, uu: a.uu, dich: duong[a.nhom] })) return false;
+      lucCuoi.set(khoa, ac.currentTime);
+      banCuoi.set(khoa, i);
+      return true;
+    },
+    /** Âm lặp: gọi mỗi khung với mức đang muốn, mức 0 là tắt dần. ban đổi thì hai bản chuyển chéo. */
+    lap(ten, muc, { cao = 1, ban = 0, tau = 0.12 } = {}) {
+      const a = AM[ten];
+      let v = vong.get(ten);
+      if (v && (muc <= 0 || v.ban !== ban)) {
+        tat(v.t, muc <= 0 ? tau : 0.35);
+        vong.delete(ten);
+        v = null;
+      }
+      if (muc <= 0 || !kho.get(ten)?.[ban]) return;
+      if (!v) {
+        const t = keu(ten, kho.get(ten)[ban], { muc: a.muc * muc, cao, uu: a.uu, lap: true, dich: duong[a.nhom], vao: tau });
+        if (t) vong.set(ten, { t, ban, muc, cao });
+        return;
+      }
+      if (Math.abs(v.muc - muc) > 0.01) { v.muc = muc; ve(v.t.g.gain, a.muc * muc, tau); }
+      if (Math.abs(v.cao - cao) > 0.002) { v.cao = cao; ve(v.t.nguon.playbackRate, cao, 0.05); }
+    },
+    /** Giọng nói (GD-128): một câu một lúc, câu mới cắt câu cũ. dem: AudioBuffer. Trả về hàm dừng câu này. */
+    noi(dem) {
+      dangNoi?.();
+      const t = keu('giong', { dem, tu: 0 }, { muc: 1, cao: 1, uu: 11, dich: duong.giong });
+      if (!t) return () => {};
+      ve(nen.gain, HA_KHI_NOI, 0.06);
+      const xong = () => { if (dangNoi === dung) { dangNoi = null; ve(nen.gain, 1, 0.25); } };
+      const dung = () => { tat(t, 0.02); xong(); };
+      const cu = t.nguon.onended;
+      t.nguon.onended = () => { cu(); xong(); };
+      dangNoi = dung;
+      return dung;
+    },
+    soTieng: () => tieng.length,
+    dangKeu: () => tieng.map((t) => t.ten),
+    /** Nút cuối cùng, để trang nghe thử gắn máy đo. */
+    ngoRa: chan,
+  };
+}

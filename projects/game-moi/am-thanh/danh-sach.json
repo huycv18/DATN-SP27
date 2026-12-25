@@ -1,0 +1,296 @@
+[
+ {
+  "ten": "SFX_Thrust_Loop",
+  "viet": "Bộ đẩy khi bay",
+  "luc": "Kêu suốt lúc bay, càng nhanh càng to",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Thrust_Loop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Brake",
+  "viet": "Phanh",
+  "luc": "Bấm Phanh khi đang bay",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Brake",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Dash",
+  "viet": "Dash",
+  "luc": "Bấm Dash",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Dash",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Oxy_Beep",
+  "viet": "Bíp Oxy thấp",
+  "luc": "Một tiếng khi Oxy còn 50%. Còn 25% thì lặp mỗi 1,5 giây, còn 10% thì mỗi 0,7 giây",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Oxy_Beep",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Player_Hit",
+  "viet": "Trúng đòn",
+  "luc": "Bị đánh trúng và mất Oxy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Player_Hit",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Drill",
+  "viet": "Khoan quặng",
+  "luc": "Mỗi nhịp khoan vào quặng, nửa giây một nhịp",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Mine_Drill",
+    "ghiChu": "Bản 1"
+   },
+   {
+    "ten": "SFX_Mine_Drill_2",
+    "ghiChu": "Bản 2"
+   },
+   {
+    "ten": "SFX_Mine_Drill_3",
+    "ghiChu": "Bản 3"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Break",
+  "viet": "Quặng vỡ",
+  "luc": "Khoan xong, khối quặng vỡ và đồ bung ra",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Mine_Break",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Pickup",
+  "viet": "Nhặt đồ",
+  "luc": "Một món vào Cargo",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Pickup",
+    "ghiChu": "Bản 1"
+   },
+   {
+    "ten": "SFX_Pickup_2",
+    "ghiChu": "Bản 2"
+   },
+   {
+    "ten": "SFX_Pickup_3",
+    "ghiChu": "Bản 3"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tether_Fire",
+  "viet": "Phóng Plasma Tether",
+  "luc": "Bấm dùng Plasma Tether",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tether_Fire",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tether_Hold_Loop",
+  "viet": "Tether đang giữ con vật",
+  "luc": "Kêu suốt lúc giữ, cao dần tới khi bắt xong",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Tether_Hold_Loop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Capture_Success",
+  "viet": "Bắt được",
+  "luc": "Vòng bắt vừa đầy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Capture_Success_1",
+    "ghiChu": "1 sao"
+   },
+   {
+    "ten": "SFX_Capture_Success_2",
+    "ghiChu": "2 sao"
+   },
+   {
+    "ten": "SFX_Capture_Success_3",
+    "ghiChu": "3 sao"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Stasis_Fire",
+  "viet": "Bắn Stasis Gun",
+  "luc": "Bắn Stasis Gun",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Stasis_Fire",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Rifle_Fire",
+  "viet": "Bắn Plasma Rifle",
+  "luc": "Bắn Plasma Rifle",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Rifle_Fire",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Ship_Dock",
+  "viet": "Tàu cập bến",
+  "luc": "Một tàu trôi vào bến ở giờ giao thương",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Ship_Dock_TA01",
+    "ghiChu": "Loose Bolt của Tikko"
+   },
+   {
+    "ten": "SFX_Ship_Dock_TA02",
+    "ghiChu": "Tàu vội"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_UI_Click",
+  "viet": "Nút bấm",
+  "luc": "Bấm nút, rê chuột qua nút, xác nhận, quay lại",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_UI_Click",
+    "ghiChu": "Bấm, bản 1"
+   },
+   {
+    "ten": "SFX_UI_Click_2",
+    "ghiChu": "Bấm, bản 2"
+   },
+   {
+    "ten": "SFX_UI_Click_3",
+    "ghiChu": "Bấm, bản 3"
+   },
+   {
+    "ten": "SFX_UI_Click_Hover",
+    "ghiChu": "Rê chuột"
+   },
+   {
+    "ten": "SFX_UI_Click_Confirm",
+    "ghiChu": "Xác nhận"
+   },
+   {
+    "ten": "SFX_UI_Click_Cancel",
+    "ghiChu": "Quay lại"
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Station_Hum",
+  "viet": "Nền trong trạm",
+  "luc": "Kêu suốt lúc ở trong trạm",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Station_Hum",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Helmet_Breath",
+  "viet": "Tiếng thở trong mũ",
+  "luc": "Kêu suốt lúc ở ngoài, nhanh dần khi Oxy xuống 50%, 25%, 10%",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Helmet_Breath",
+    "ghiChu": "Bình thường"
+   },
+   {
+    "ten": "AMB_Helmet_Breath_50",
+    "ghiChu": "Oxy dưới 50%"
+   },
+   {
+    "ten": "AMB_Helmet_Breath_25",
+    "ghiChu": "Oxy dưới 25%"
+   },
+   {
+    "ten": "AMB_Helmet_Breath_10",
+    "ghiChu": "Oxy dưới 10%"
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Void_Outer",
+  "viet": "Nền Vành đai ngoài",
+  "luc": "Kêu suốt lúc bay ở Vành đai ngoài",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Void_Outer",
+    "ghiChu": ""
+   }
+  ]
+ }
+]
