@@ -201,7 +201,7 @@ vg4-chop-lai,VG4,223,-57.4,0.9,4,#CFE4FF,1.35,0,0,Flash,,L3,PROPOSED,Chớp: bu�
 vg4-chop-tu,VG4,195.6,-29.9,0.9,4,#CFE4FF,1.35,0,0,Flash,,L3,PROPOSED,Chớp: dãy tủ cạnh đường ray
 vg5-chop-may,VG5,317.2,63.5,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm máy trên vách
 vg5-chop-ong,VG5,327.9,16.5,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm ống ở mép hố phía tây
-vg5-chop-mep,VG5,338.4,9.2,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cáp đứt ở mép hố
+vg5-chop-mep,VG5,337.4,8.8,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cáp đứt ở mép hố
 vg6-chop-mui,VG6,404.4,167.8,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: mũi tàu vỡ
 vg7-chop-chao,VG7,471.5,19.7,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: chân chảo thu
 vg7-chop-xac,VG7,467.7,19.2,0.9,4,#CFE4FF,1.6,0,0,Flash,,L2,PROPOSED,Chớp: lớp vỏ ép dẹt
@@ -223,5 +223,5 @@ vg8-chop-xa-b,VG8,378,-53,0,9,#A9C4F5,0.75,0,0,FarFlash,,L3,PROPOSED,Chớp xa s
 vg2-chop-cap,VG2,166.3,57.6,0.9,4,#CFE4FF,1.8,0,0,Flash,,L3,PROPOSED,Chớp: cáp lòi ra cạnh vệt cào
 vg6-chop-ong,VG6,364.2,148.9,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: miệng ống vỡ cạnh ổ băng
 vg6-chop-binh,VG6,367.8,138.6,0.9,4,#CFE4FF,2,0,0,Flash,,L3,PROPOSED,Chớp: cụm bình hở van
-vg5-den-mep,VG5,339.8,8.4,0.8,3.2,#B4C6E0,1.5,0,0,Flicker,,L3,PROPOSED,Đèn sót ở mép hố phía nam
+vg5-den-mep,VG5,338,8.2,0.8,3.2,#B4C6E0,1.5,0,0,Flicker,,L3,PROPOSED,Đèn sót ở mép hố phía nam
 vg6-den-binh,VG6,367.2,139.4,0.8,3.2,#9CD8FF,1.5,0,0,Flicker,,L3,PROPOSED,Đèn cụm bình
