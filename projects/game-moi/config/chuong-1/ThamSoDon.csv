@@ -80,9 +80,16 @@ Menu,c1,MaxProductTypes,4,REFERENCE,Đếm theo họ
 Menu,c1,UnusedMaterialLossRatio,1,LOCKED,
 Fabricator,c1,OutputCapacity,3,REFERENCE,
 PortLayout,c1,DockCount,3,LOCKED,
-StationMovement,c1,MoveSpeed,5.5,REFERENCE,
-StationMovement,c1,RoomCameraSize,4.2,PROPOSED,Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. GDM 2026-12-25
-StationMovement,c1,RoomCameraSeconds,0.4,PROPOSED,Giây đổi cỡ khung khi qua cửa. Bật Giảm chuyển động thì đổi ngay
+StationMovement,c1,MoveSpeed,3,PROPOSED,Tốc độ đi trong trạm. Trước là 5.5 (GD-119)
+StationMovement,c1,PortMoveSpeed,4.75,PROPOSED,Tốc độ chạy ở Cảng trong giờ giao thương. Ở 4 thì sim giảm tới 9.8% số khách. Ở 4.75 giảm nhiều nhất 4.3% (GD-119)
+StationMovement,c1,CarrySpeedRatio,0.85,PROPOSED,Nhân tốc độ ở Cảng khi bưng thùng (GD-119)
+StationMovement,c1,Acceleration,16.7,PROPOSED,Đạt tốc độ đi trong 0.18 giây (GD-119)
+StationMovement,c1,Deceleration,25,PROPOSED,Dừng từ tốc độ đi trong 0.12 giây (GD-119)
+StationMovement,c1,TurnSpeed,540,PROPOSED,Độ mỗi giây thân xoay theo hướng đi (GD-119)
+StationMovement,c1,StrideCadence,2.2,PROPOSED,Bước đôi mỗi giây ở tốc độ đi tối đa. Chỉ là hình (GD-119)
+StationMovement,c1,FootContactLength,0.5,PROPOSED,Quãng một bàn chân nằm trên sàn. Chỉ là hình (GD-119)
+StationMovement,c1,RoomCameraSize,5.1,PROPOSED,Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. Trước là 4.2 (GD-119)
+StationMovement,c1,RoomCameraSeconds,0.9,PROPOSED,Giây đổi cỡ khung khi qua cửa. Bật Giảm chuyển động thì đổi ngay (GD-119)
 RewardProfile,c1,MaxTipRatio,0.25,PROPOSED,Trần tip theo giá hàng. Nhân phần kiên nhẫn còn lại
 RewardProfile,c1,ServiceBaseReward,20,PROPOSED,
 ServiceProfile,c1,PreDeliveryRequestChance,0.15,PROPOSED,

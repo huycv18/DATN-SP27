@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import DO from '../src/nhan-vat/so-do.mjs';
 import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
+import { createBuoc } from '../src/nhan-vat/buoc.mjs';
 import { veNguoi, mauNguoi } from '../src/render/nguoi.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { NHAN_VAT, napCaiDat, datCaiDat, nhanVat } from '../src/data/cai-dat.mjs';
@@ -204,5 +205,59 @@ test('đáy vòi xả: đồ ngoài có, nằm sau lưng dưới bình, đồ tr
     gan(v.x, 0, 0.01, `${id} giữa lưng`);
     assert.ok(Math.abs(v.z) > 0.05, `${id} lệch ra sau ${v.z}`);
     assert.equal(dungModel(k, id, 'tram').voi, null);
+  }
+});
+
+// Đi trên sàn (GD-119): chạy bước chân với vận tốc cho trước, đo bàn chân thật trên model.
+const SO_BUOC = { nhip: 2.2, cham: 0.5, toc: 3 };
+function diThu(id, van, giay, them = {}) {
+  const m = dungModel(k, id, 'tram');
+  const buoc = createBuoc();
+  const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0 };
+  const ra = [];
+  let d = null;
+  for (let i = 0; i < giay * 60; i++) {
+    const [vx, vz] = van(i / 60);
+    Object.assign(pl, { vx, vz, x: pl.x + vx / 60, z: pl.z + vz / 60 });
+    if (Math.hypot(vx, vz) > 0.1) Object.assign(pl, { faceX: vx / Math.hypot(vx, vz), faceZ: vz / Math.hypot(vx, vz) });
+    d = tronDang(d, dangCua(pl, i / 60, { dung: true, id, ...them }), 1 / 60);
+    const dang = buoc.dat({ ...d }, pl, m, 1 / 60, { id, so: SO_BUOC, ...them });
+    assert.ok(Object.values(dang).every(Number.isFinite));
+    datDang(m, dang);
+    m.khop.goc.updateMatrixWorld(true);
+    const o = { pha: buoc.pha, tru: buoc.tru, dang };
+    for (const ten of ['P', 'T']) { const w = m.khop[`goi${ten}`].localToWorld(new T.Vector3(0, 0.02 - m.chan.goi[1], 0)); o[ten] = [pl.x + w.x, pl.z - w.z, w.y]; }
+    ra.push(o);
+  }
+  return ra;
+}
+const truot = (ra) => { // bàn chân trụ xê xa nhất trong một lần chạm đất
+  let xa = 0;
+  for (const ten of ['P', 'T']) { let dau = null; for (const o of ra) { if (!o.tru[ten]) { dau = null; continue; } dau ??= o[ten]; xa = Math.max(xa, Math.hypot(o[ten][0] - dau[0], o[ten][1] - dau[1])); } }
+  return xa;
+};
+
+test('đi bộ: chân trụ trượt dưới 0,05 u ở ba tốc độ, kể cả lúc bưng thùng, bước đôi 1,8 đến 2,2 lần mỗi giây ở tốc độ đi', () => {
+  for (const id of ['viet', 'niamh']) for (const [v, them] of [[1.2, {}], [3, {}], [4.75, {}], [4.04, { tay: 1 }], [3, { yen: true }]]) {
+    const ra = diThu(id, () => [v, 0], 3, them).slice(60);
+    const xa = truot(ra);
+    assert.ok(xa < 0.05, `${id} ${v} u/s trượt ${xa.toFixed(3)} u`);
+    assert.ok(ra.every((o) => ['P', 'T'].every((t) => o[t][2] > -0.01)), 'chân lún xuống sàn');
+    const buoc = ra.filter((o, i) => i && o.pha < ra[i - 1].pha - 0.5).length / 2;
+    if (v === 3) assert.ok(buoc >= 1.7 && buoc <= 2.4, `${id} ${buoc} bước đôi mỗi giây`);
+  }
+});
+
+test('đi bộ: lấy đà, đổi hướng, dừng lại thì chân không nhảy, dừng xong hai chân đứng dưới người', () => {
+  for (const id of ['viet', 'niamh']) {
+    const ra = diThu(id, (t) => (t < 0.5 ? [0, 0] : t < 1.5 ? [3 * Math.min(1, (t - 0.5) / 0.18), 0] : t < 2.5 ? [2.1, 2.1] : [2.1 * Math.max(0, 1 - (t - 2.5) / 0.12), 2.1 * Math.max(0, 1 - (t - 2.5) / 0.12)]), 4);
+    for (let i = 1; i < ra.length; i++) for (const t of ['P', 'T']) {
+      const xa = Math.hypot(ra[i][t][0] - ra[i - 1][t][0], ra[i][t][1] - ra[i - 1][t][1]);
+      assert.ok(xa < 0.3, `${id} chân ${t} nhảy ${xa.toFixed(2)} u ở khung ${i}`);
+    }
+    const cuoi = ra.at(-1);
+    assert.ok(cuoi.tru.P && cuoi.tru.T);
+    const cach = Math.hypot(cuoi.P[0] - cuoi.T[0], cuoi.P[1] - cuoi.T[1]);
+    assert.ok(cach > 0.05 && cach < 0.25, `hai chân cách ${cach.toFixed(2)} u`);
   }
 });

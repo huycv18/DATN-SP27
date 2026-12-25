@@ -245,7 +245,7 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
   const nap = Object.values(menu).flat().reduce((a, b) => a + b, 0);
   const ds = P('DemandProfile', 'c1_rank1', 'DemandVariation'), so = Math.round(P('DemandProfile', 'c1_rank1', 'BasePotentialCustomers') * (nguoi > 1 ? P('TradeCoopProfile', '2p', 'CustomerDemandMultiplier') : 1) * (1 - ds + 2 * ds * R()));
   const den = Array.from({ length: so }, () => R() * S('TradeSession', 'ArrivalWindowEnd')).sort((a, b) => a - b);
-  const dock = Array.from({ length: S('PortLayout', 'DockCount') }, () => ({ tt: 'trong' })), cho = [], hang = [], ra = []; const v = S('StationMovement', 'MoveSpeed');
+  const dock = Array.from({ length: S('PortLayout', 'DockCount') }, () => ({ tt: 'trong' })), cho = [], hang = [], ra = []; const v = S('StationMovement', 'PortMoveSpeed'), vBung = v * S('StationMovement', 'CarrySpeedRatio');
   let job = null, nhiet = 0, rac = 0, chay = 0, nong = false;
   const K = { tau: so, nhan: 0, giao: 0, hong: 0, boDi: 0, hetMenu: 0, hangTien: 0, tip: 0, dv: 0, dvXong: 0, dvMoi: 0, dvHong: 0, rp: 0, nap, xai: 0, thua: 0, nhanh: 0, ranh: 0 };
   const ng = Array.from({ length: nguoi }, () => ({ x: 0, ban: 0, lam: null }));
@@ -276,7 +276,7 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
       for (let i = ra.length - 1; i >= 0; i--) if (ra[i].huy) { const cung = dock.find(d => d.tt === 'cho' && d.don.id === ra[i].id && d.don.b === ra[i].b && hang.includes(d.don)); if (cung) { hang.splice(hang.indexOf(cung.don), 1); con[ra[i].id][ra[i].b]++; ra[i] = cung.don; } } // không có đơn cùng loại thì nằm ở ô cất chờ đơn sau (D-TRADE-20, P-GDM-08)
       const gapNhiet = nhiet > 78 && !viec('mat'), dRa = ra.findIndex(o => !o.huy);
       if (dRa >= 0 && !gapNhiet) {
-        const o = ra.splice(dRa, 1)[0], i = dock.indexOf(o.dock), s = (Math.abs(g.x - X.ra) + X.dock(i)) / v + 0.6;
+        const o = ra.splice(dRa, 1)[0], i = dock.indexOf(o.dock), s = Math.abs(g.x - X.ra) / v + X.dock(i) / vBung + 0.6;
         g.x = X.ra; lamGi(X.ra, s, () => { g.x = X.dock(i); if (o.huy) { ra.push(o); return; } const d = o.dock, r = d.kn / d.max; K.giao++; K.hangTien += o.gia; K.tip += o.gia * S('RewardProfile', 'MaxTipRatio') * r; K.rp += S('Reputation', 'OrderSuccessRP'); if (r > 0.6) { K.rp += S('Reputation', 'FastDeliveryBonusRP'); K.nhanh++; } d.don = null; if (giaiDoan >= 2 && R() < S('ServiceProfile', 'PostDeliveryRequestChance')) { d.tt = 'sau'; d.kn = S('PatienceProfile', 'PostServicePatience'); d.dv = 'sau'; K.dvMoi++; } else roiDock(d); }, { k: 'giao' }); continue;
       }
       if (giaiDoan >= 1 && nhiet > 55 && !viec('mat')) { lamGi(X.mat, Math.min(5, nhiet / 12), null, { k: 'mat', mat: true }); continue; }

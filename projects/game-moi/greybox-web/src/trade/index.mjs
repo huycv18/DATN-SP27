@@ -3,6 +3,7 @@
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { SO_TAM, BO_CUC } from './so-tam.mjs';
 import { so, parseKey, price, toWorld, toScreen } from './menu.mjs';
+import { daBo, xoayBo } from '../tram/index.mjs';
 
 const states = new WeakMap();
 const bump = (map, key, n = 1) => {
@@ -274,15 +275,17 @@ function movePlayer(ctx, dt) {
   let { moveX = 0, moveZ = 0 } = ctx.input;
   const len = Math.hypot(moveX, moveZ);
   if (len > 1) { moveX /= len; moveZ /= len; }
-  const speed = so(ctx, 'StationMovement', 'MoveSpeed');
-  const at = toScreen(me.x + moveX * speed * dt, me.z + moveZ * speed * dt);
+  const speed = so(ctx, 'StationMovement', 'PortMoveSpeed') * (ctx.trade.hand ? so(ctx, 'StationMovement', 'CarrySpeedRatio') : 1);
+  daBo(ctx, me, moveX * speed, moveZ * speed, dt);
+  const at = toScreen(me.x + me.vx * dt, me.z + me.vz * dt);
   const clampTo = (value, half) => Math.max(-half + SO_TAM.playerRadius, Math.min(half - SO_TAM.playerRadius, value));
   const ra = tranhKhoi(at);
   const to = toWorld(clampTo(ra.u, BO_CUC.half.u), clampTo(ra.v, BO_CUC.half.v));
-  me.vx = (to.x - me.x) / dt;
-  me.vz = (to.z - me.z) / dt;
+  // Chạm khối thì mất phần vận tốc bị chặn. Bị đẩy ra khỏi khối thì không tính thành đà.
+  const that = { x: (to.x - me.x) / dt, z: (to.z - me.z) / dt };
+  if (Math.hypot(that.x, that.z) <= Math.hypot(me.vx, me.vz) + 1e-6) Object.assign(me, { vx: that.x, vz: that.z });
   Object.assign(me, to);
-  if (len > 1e-6) { me.faceX = moveX / Math.hypot(moveX, moveZ); me.faceZ = moveZ / Math.hypot(moveX, moveZ); }
+  if (len > 1e-6) xoayBo(ctx, me, moveX, moveZ, dt);
 }
 
 // Chỗ gần nhất trong tầm với.

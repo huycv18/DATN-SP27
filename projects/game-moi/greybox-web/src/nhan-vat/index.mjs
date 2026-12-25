@@ -4,6 +4,7 @@ import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, congXung, datDang, DANG_THANG } from './dang.mjs';
 import { NGUOI, HINH, dungModel } from './dung.mjs';
+import { createBuoc } from './buoc.mjs';
 import { PX_U } from '../core/camera.mjs';
 
 export { NGUOI, HINH, dungModel };
@@ -48,6 +49,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const bong = makeCanvas(2, 2);
   const ra = makeCanvas(2, 2);
   let dangCu = null;
+  let buoc = null; // bước chân của người đang đứng trên sàn
   let lucCu = null;
 
   const lay = (id, bo) => {
@@ -99,12 +101,17 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   return {
     chup, DANG_THANG, banTay: null, voi: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
-    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {} } = {}) {
+    ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null } = {}) {
       if (mat) return false;
       const dt = lucCu === null ? 0 : Math.min(0.1, Math.max(0, time - lucCu));
       lucCu = time;
       dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay, viec, id }), dt);
-      const dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
+      let dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
+      if (dung && so) { // chân đặt sau cùng, không qua làm mượt, để không trượt
+        buoc ??= createBuoc();
+        dang = buoc.dat({ ...dang }, pl, lay(id, bo), dt, { id, so, tay, yen });
+        for (const ten of ['hongP', 'hongT', 'goiP', 'goiT']) dangCu[ten] = dang[ten]; // cất cánh thì đi tiếp từ dáng này
+      } else buoc = null;
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
       const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0 });

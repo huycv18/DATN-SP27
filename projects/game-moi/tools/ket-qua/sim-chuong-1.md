@@ -166,21 +166,21 @@ Menu thử: 6 quặng, 6 nước, 6 Driftmoth, 6 Skitter Ray. Hai người nạp
 
 | Hồ sơ | Người | Giai đoạn | Đơn nhận | Đơn giao | Giao trên đơn nhận | Tàu bỏ đi | Máy chạy | Người rảnh | Hàng, tip, dịch vụ (Tally) | Tổng | RP |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| moi_can_than | 1 | 1 | 21,1 | 21,1 | 100% | 3,9 | 74% | 34% | 1161, 121, 0 | 1281 | 44,4 |
-| tb_can_than | 1 | 1 | 21,8 | 21,8 | 100% | 3,3 | 76% | 49% | 1201, 133, 0 | 1334 | 47,2 |
-| moi_can_than | 1 | 2 | 18,1 | 17,9 | 99% | 7,0 | 63% | 25% | 982, 108, 89 | 1179 | 43,1 |
-| tb_can_than | 1 | 2 | 20,0 | 20,0 | 100% | 5,1 | 70% | 33% | 1097, 133, 138 | 1368 | 52,3 |
-| gioi_can_bang | 1 | 2 | 21,3 | 21,2 | 100% | 3,8 | 75% | 46% | 1175, 144, 165 | 1484 | 56,8 |
-| tb_can_than | 2 | 2 | 23,2 | 23,2 | 100% | 10,9 | 81% | 60% | 1263, 147, 181 | 1591 | 60,0 |
+| moi_can_than | 1 | 1 | 20,6 | 20,2 | 98% | 4,5 | 72% | 29% | 1109, 109, 0 | 1218 | 41,0 |
+| tb_can_than | 1 | 1 | 21,6 | 21,6 | 100% | 3,4 | 76% | 44% | 1191, 130, 0 | 1321 | 46,3 |
+| moi_can_than | 1 | 2 | 17,4 | 17,3 | 99% | 7,6 | 61% | 23% | 944, 100, 76 | 1121 | 40,4 |
+| tb_can_than | 1 | 2 | 19,4 | 19,4 | 100% | 5,7 | 68% | 31% | 1063, 126, 126 | 1315 | 49,8 |
+| gioi_can_bang | 1 | 2 | 21,0 | 21,0 | 100% | 4,0 | 74% | 42% | 1162, 141, 165 | 1469 | 56,1 |
+| tb_can_than | 2 | 2 | 23,0 | 23,0 | 100% | 11,0 | 81% | 57% | 1256, 145, 181 | 1582 | 59,5 |
 
 Thay một họ trong menu (hồ sơ trung bình, một người, mỗi họ 6 suất, 3 sao): Skitter Ray, Sting Krill, đồ Trái Đất và họ thứ tư dưới đây.
 
 | Họ thứ tư | Đơn giao | Đơn hỏng | Tổng Tally | RP |
 |---|---|---|---|---|
-| Quặng | 18,5 | 0,2 | 1513 | 45,8 |
-| Driftmoth | 19,0 | 0,1 | 1558 | 48,1 |
-| Arc Eel, 3 suất | 16,3 | 1,4 | 1826 | 35,4 |
-| Arc Eel, 6 suất | 15,7 | 1,9 | 1929 | 32,3 |
+| Quặng | 18,1 | 0,2 | 1476 | 44,2 |
+| Driftmoth | 18,6 | 0,2 | 1514 | 46,0 |
+| Arc Eel, 3 suất | 16,0 | 1,3 | 1786 | 34,9 |
+| Arc Eel, 6 suất | 15,5 | 1,7 | 1897 | 32,2 |
 
 Tiền mỗi giây máy và mỗi kg thô:
 
@@ -203,16 +203,16 @@ Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp đ�
 
 | Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tb_can_than | Chỉ van | 88 | 94 | 105 | 7 | 11 | 2 | 1402 | 48% | 0% | 100% | 0 |
-| tb_can_than | Tether 2, rồi van | 89 | 95 | 106 | 7 | 12 | 2 | 1407 | 48% | 0% | 100% | 0 |
-| tb_can_than | Oxy, rồi van | 96 | 109 | 120 | 8 | 13 | 3 | 1387 | 48% | 0% | 100% | 0 |
-| tb_can_than | Oxy, Cargo, rồi van | 109 | 115 | 128 | 9 | 14 | 3 | 1395 | 49% | 0% | 100% | 0 |
-| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 124 | 132 | 139 | 9 | 15 | 4 | 1375 | 49% | 0% | 100% | 0 |
-| tb_can_than | Mua hết | 166 | 174 | 183 | 11 | 19 | 6 | 1391 | 50% | 0% | 100% | 0 |
-| moi_can_than | Chỉ van | 102 | 108 | 119 | 8 | 12 | 2 | 1266 | 45% | 1% | 100% | 0 |
-| moi_can_than | Oxy, rồi van | 121 | 129 | 139 | 9 | 14 | 3 | 1229 | 46% | 1% | 100% | 0 |
-| tb_tham | Oxy, rồi van | 106 | 125 | 139 | 8 | 13 | 3 | 1414 | 55% | 5% | 100% | 0 |
-| gioi_can_bang | Oxy, rồi van | 81 | 89 | 102 | 8 | 12 | 2 | 1458 | 50% | 0% | 100% | 0 |
-| gioi_can_bang | Chỉ van | 77 | 83 | 89 | 7 | 11 | 2 | 1462 | 50% | 0% | 100% | 0 |
+| tb_can_than | Chỉ van | 88 | 94 | 104 | 7 | 11 | 2 | 1378 | 48% | 0% | 100% | 0 |
+| tb_can_than | Tether 2, rồi van | 89 | 95 | 107 | 8 | 12 | 2 | 1381 | 48% | 0% | 100% | 0 |
+| tb_can_than | Oxy, rồi van | 97 | 111 | 120 | 8 | 13 | 3 | 1352 | 48% | 0% | 100% | 0 |
+| tb_can_than | Oxy, Cargo, rồi van | 110 | 116 | 130 | 9 | 14 | 3 | 1365 | 49% | 0% | 100% | 0 |
+| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 125 | 132 | 141 | 9 | 16 | 4 | 1341 | 49% | 0% | 100% | 0 |
+| tb_can_than | Mua hết | 168 | 174 | 186 | 12 | 20 | 6 | 1355 | 50% | 0% | 100% | 0 |
+| moi_can_than | Chỉ van | 102 | 108 | 120 | 8 | 12 | 2 | 1211 | 45% | 1% | 100% | 0 |
+| moi_can_than | Oxy, rồi van | 121 | 129 | 139 | 9 | 14 | 3 | 1172 | 46% | 1% | 100% | 0 |
+| tb_tham | Oxy, rồi van | 105 | 127 | 141 | 8 | 14 | 3 | 1383 | 55% | 6% | 100% | 0 |
+| gioi_can_bang | Oxy, rồi van | 81 | 90 | 102 | 8 | 12 | 2 | 1451 | 50% | 0% | 100% | 0 |
+| gioi_can_bang | Chỉ van | 77 | 83 | 89 | 7 | 11 | 2 | 1452 | 50% | 0% | 100% | 0 |
 
-Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): neo 16, ingrid 23, xuong 35, linh 43, cang 51, huongDan 58, boss 67, van 105. Chuyến trước tutorial P50 7. RP cuối chương P50 137.
+Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): neo 16, ingrid 23, xuong 35, linh 43, cang 51, huongDan 58, boss 67, van 107. Chuyến trước tutorial P50 7. RP cuối chương P50 135.

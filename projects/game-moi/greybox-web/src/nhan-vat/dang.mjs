@@ -47,10 +47,15 @@ export function dangCua(pl, time, { dung = false, yen = false, tay = 0, haiTay =
   const nhip = yen ? 0 : Math.sin(time * 1.9);
   const nhip2 = yen ? 0 : Math.sin(time * 1.3 + 1);
   if (dung) {
-    // Bưng thùng thì bước ngắn, ngả lưng. Đứng thì vai và đầu nhấp nhô theo nhịp thở.
-    const buoc = yen || v < 0.2 ? 0 : Math.sin(time * (tay ? 13 : 11)) * (tay ? 0.27 : 0.45);
+    // Bưng thùng thì ngả lưng, chạy thì chúi tới. Đứng thì vai và đầu nhấp nhô theo nhịp thở. Chân, hông và tay vung do buoc.mjs đặt.
     const tho = v < 0.2 ? nhip * 0.05 : 0;
-    const d = { goc, nga: tay * 0.13, huongNga: Math.PI, nang: 0, vaiP: -buoc * 0.7 * (1 - tay) - tay * 1.1 + tho, vaiT: buoc * 0.7 * (1 - tay) - tay * 1.1 + tho, khuyuP: -0.15 - tay * 0.5, khuyuT: -0.15 - tay * 0.5, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: buoc, hongT: -buoc, goiP: Math.max(0, -buoc) * 1.2, goiT: Math.max(0, buoc) * 1.2, dang: 0, vao: 0, run: 0, toc: gioi((v - 1.5) / 4, 0, 1) * 0.2 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
+    const d = { goc, nga: tay * 0.13, huongNga: Math.PI, nang: 0, vaiP: -tay * 1.1 + tho, vaiT: -tay * 1.1 + tho, khuyuP: -0.15 - tay * 0.5, khuyuT: -0.15 - tay * 0.5, dangP: 0, dangT: 0, dauX: tho * 0.4, dauY: 0, hongP: 0, hongT: 0, goiP: 0, goiT: 0, dang: 0, vao: 0, run: 0, toc: gioi((v - 0.8) / 4, 0, 1) * 0.24 * (1 + (yen ? 0 : Math.sin(time * 9) * 0.15)), gocToc: goc };
+    ngaThem(d, 0, gioi(v / 5, 0, 1) * 0.1);
+    const a = Math.hypot(viec.gia?.x ?? 0, viec.gia?.z ?? 0); // lấy đà thì chúi, hãm thì ngửa
+    if (a > 1) ngaThem(d, gocMat(viec.gia.x, viec.gia.z) - goc, 0.16 * gioi(a / 16, 0, 1));
+    // Đầu quay tới hướng muốn đi trước, thân theo sau.
+    const lech = pl.nhinX === undefined ? 0 : gocMat(pl.nhinX, pl.nhinZ) - goc;
+    d.dauY = gioi(Math.atan2(Math.sin(lech), Math.cos(lech)), -0.8, 0.8);
     if (viec.giu) { ve(d, { vaiP: -1.2 + nhip2 * 0.15, vaiT: -1.2 - nhip2 * 0.15, khuyuP: -0.4, khuyuT: -0.4, dauX: 0.2 }); ngaThem(d, 0, 0.18); }
     if (viec.nhat > 0) { ve(d, { vaiP: -1.45, vaiT: -1.45, khuyuP: -0.05, khuyuT: -0.05 }, viec.nhat); ngaThem(d, 0, (0.13 * tay + 0.2) * viec.nhat); } // đưa ra hay đón lấy hàng
     return d;
@@ -158,13 +163,14 @@ export function datDang({ khop }, d) {
   khop.xoay.position.set(d.doiX ?? 0, d.nang, d.doiZ ?? 0);
   khop.dau.rotation.set(d.dauX, d.dauY, 0);
   khop.xoay.rotation.z = d.run;
+  khop.than.rotation.y = d.van ?? 0;
   // Ngả quanh trục nằm ngang vuông góc với hướng ngả.
   const s2 = Math.sin(d.nga / 2);
   khop.nga.quaternion.set(s2 * Math.cos(d.huongNga), 0, -s2 * Math.sin(d.huongNga), Math.cos(d.nga / 2));
   for (const [ten, s] of [['T', 1], ['P', -1]]) {
     khop[`vai${ten}`].rotation.set(d[`vai${ten}`], 0, s * (d.dang + d[`dang${ten}`]) - (ten === 'T' ? d.vao : 0));
     khop[`khuyu${ten}`].rotation.x = d[`khuyu${ten}`];
-    khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, s * d.dang * 0.35);
+    khop[`hong${ten}`].rotation.set(d[`hong${ten}`], 0, d[`xoe${ten}`] ?? s * d.dang * 0.35); // xoe: buoc.mjs tính cho chân ghim trên sàn
     khop[`goi${ten}`].rotation.x = d[`goi${ten}`];
   }
   // Đứng và đi chậm thì tóc ôm lưng, chạy thì đuôi lệch khỏi thân tối đa khoảng 20 độ. Tóc chỉ hất ra sau (góc x không âm) và văng ngang phía sau lưng lúc quay người, nên không cắt vào thân.

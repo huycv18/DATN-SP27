@@ -153,7 +153,29 @@ export function timDuong(san, a, b) {
 }
 
 // ---- Người ----
-const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, duong: [], dich: null }); t.cu = { x: t.x, z: t.z }; };
+/** Đà đi bộ (GD-119): vận tốc của p tới dần vận tốc muốn đi. Dùng chung cho trạm và Cảng. */
+export function daBo(ctx, p, muonX, muonZ, dt) {
+  const [dx, dz] = [muonX - (p.vx ?? 0), muonZ - (p.vz ?? 0)];
+  const d = Math.hypot(dx, dz);
+  const buoc = so(ctx, 'StationMovement', Math.hypot(muonX, muonZ) > 1e-6 ? 'Acceleration' : 'Deceleration') * dt;
+  const k = d <= buoc ? 1 : buoc / d;
+  p.vx = (p.vx ?? 0) + dx * k;
+  p.vz = (p.vz ?? 0) + dz * k;
+}
+/** Thân xoay dần về hướng (x, z). nhinX, nhinZ giữ hướng muốn nhìn cho đầu quay trước. */
+export function xoayBo(ctx, p, x, z, dt) {
+  const dai = Math.hypot(x, z);
+  if (dai < 1e-6) return;
+  Object.assign(p, { nhinX: x / dai, nhinZ: z / dai });
+  const cu = Math.atan2(p.faceZ, p.faceX);
+  const lech = Math.atan2(z, x) - cu;
+  const gan = Math.atan2(Math.sin(lech), Math.cos(lech));
+  const toi = (so(ctx, 'StationMovement', 'TurnSpeed') * Math.PI * dt) / 180;
+  const goc = cu + Math.max(-toi, Math.min(toi, gan));
+  Object.assign(p, { faceX: Math.cos(goc), faceZ: Math.sin(goc) });
+}
+
+const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, da: { vx: 0, vz: 0 }, duong: [], dich: null }); t.cu = { x: t.x, z: t.z }; };
 
 /** Cỡ khung ở chỗ đang đứng: phòng nhỏ thì lại gần, Trung tâm và Cảng giữ khung khi bay. */
 export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
@@ -175,7 +197,7 @@ function keoKhung(t, ctx, dt = Infinity) {
 function vaoTram(ctx, st) {
   // Ván mới hay vừa nạp bản lưu thì dậy ở Buồng ngủ đông.
   const cho = PHONG[(st.game === ctx.game && st.tu) || 'ngu'].e;
-  const t = { x: 0, z: 0, faceX: Math.SQRT1_2, faceZ: -Math.SQRT1_2, cam: createCamera(), phong: null, tro: null, prompt: null };
+  const t = { x: 0, z: 0, faceX: Math.SQRT1_2, faceZ: -Math.SQRT1_2, nhinX: Math.SQRT1_2, nhinZ: -Math.SQRT1_2, cam: createCamera(), phong: null, tro: null, prompt: null };
   st.game = ctx.game;
   st.tu = null;
   capNhatSan(ctx, st);
@@ -236,10 +258,10 @@ function diTheoDuong(t, quang) {
     const [bx, by] = t.duong[0];
     const con = xa(p.x, p.y, bx, by);
     const dich = tuTranh(bx, by);
-    if (con > 1e-6) Object.assign(t, { faceX: (dich.x - t.x) / con, faceZ: (dich.z - t.z) / con });
+    if (con > 1e-6) Object.assign(t, { nhinX: (dich.x - t.x) / con, nhinZ: (dich.z - t.z) / con });
     if (con <= quang) { Object.assign(t, dich); t.duong.shift(); quang -= con; continue; }
-    t.x += t.faceX * quang;
-    t.z += t.faceZ * quang;
+    t.x += t.nhinX * quang;
+    t.z += t.nhinZ * quang;
     return;
   }
 }
@@ -302,23 +324,36 @@ export function step(ctx, dt) {
     if (input.fire && t.tro) toiPhong(ctx, t.tro);
   }
 
-  const quang = so(ctx, 'StationMovement', 'MoveSpeed') * dt;
+  const toc = so(ctx, 'StationMovement', 'MoveSpeed');
   const tay = Math.hypot(input.moveX, input.moveZ);
   if (tay > 1e-6) {
     // Phím đã xoay theo góc camera người chơi chỉnh, còn tranh trạm luôn ở góc 45.
     const a = ((45 - (ctx.camera.yawDeg ?? 45)) * Math.PI) / 180;
     const [mx, mz] = [input.moveX / tay, input.moveZ / tay];
-    Object.assign(t, { duong: [], dich: null, faceX: mx * Math.cos(a) + mz * Math.sin(a), faceZ: mz * Math.cos(a) - mx * Math.sin(a) });
-    diTay(ctx, st, t.faceX, t.faceZ, quang * Math.min(1, tay));
+    const [hx, hz] = [mx * Math.cos(a) + mz * Math.sin(a), mz * Math.cos(a) - mx * Math.sin(a)];
+    Object.assign(t, { duong: [], dich: null, nhinX: hx, nhinZ: hz });
+    daBo(ctx, t.da, hx * toc * Math.min(1, tay), hz * toc * Math.min(1, tay), dt);
   } else if (t.duong.length) {
-    diTheoDuong(t, quang);
+    // Còn bao xa tới đích để hãm kịp, không trượt quá.
+    let con = 0;
+    let p0 = sangTranh(t);
+    for (const [bx, by] of t.duong) { con += xa(p0.x, p0.y, bx, by); p0 = { x: bx, y: by }; }
+    const v = Math.min(toc, Math.hypot(t.vx, t.vz) + so(ctx, 'StationMovement', 'Acceleration') * dt, Math.sqrt(2 * so(ctx, 'StationMovement', 'Deceleration') * con) + 0.2);
+    diTheoDuong(t, v * dt);
     if (!t.duong.length) {
       const e = tuTranh(...PHONG[t.dich].e);
       const d = Math.hypot(e.x - t.x, e.z - t.z);
-      if (d > 0.05) Object.assign(t, { faceX: (e.x - t.x) / d, faceZ: (e.z - t.z) / d });
+      if (d > 0.05) Object.assign(t, { nhinX: (e.x - t.x) / d, nhinZ: (e.z - t.z) / d });
       t.dich = null;
     }
+    t.da = { vx: (t.x - t.cu.x) / dt, vz: (t.z - t.cu.z) / dt };
+  } else daBo(ctx, t.da, 0, 0, dt);
+  // da: đà muốn đi, tách khỏi vận tốc thật để trượt dọc vách không bị khựng. Đi theo đường thì đã dời ở trên.
+  if (t.x === t.cu.x && t.z === t.cu.z) {
+    const v = Math.hypot(t.da.vx, t.da.vz);
+    if (v > 1e-6) diTay(ctx, st, t.da.vx / v, t.da.vz / v, v * dt);
   }
+  xoayBo(ctx, t, t.nhinX, t.nhinZ, dt);
   t.vx = (t.x - t.cu.x) / dt;
   t.vz = (t.z - t.cu.z) / dt;
 

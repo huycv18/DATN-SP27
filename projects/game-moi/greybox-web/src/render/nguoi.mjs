@@ -11,12 +11,14 @@ export const coModel = (ctx) => !!ctx.render?.nhanVat && ctx.render.imageMode !=
 const viecCua = new WeakMap(); // ctx -> bộ theo dõi việc đang làm
 let voi = null; // đáy vòi xả và hướng phụt của khung vừa vẽ, cùng hệ với tay
 let tay = null; // bàn tay phải của model ở khung vừa vẽ, u trên màn tính từ giữa người
+/** Số của bước chân, đọc từ StationMovement. */
+export const soBuoc = (ctx) => { const s = ctx.c1?.so?.StationMovement?.c1; return s ? { nhip: s.StrideCadence, cham: s.FootContactLength, toc: s.MoveSpeed } : null; };
 export function veNguoi(ctx, g, cam, pl, time, them = {}) {
   tay = voi = null;
   if (!coModel(ctx)) return false;
   if (!viecCua.has(ctx)) viecCua.set(ctx, createViec(ctx));
   const viec = viecCua.get(ctx)(pl, time, !!them.dung);
-  if (!ctx.render.nhanVat.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, ...them })) return false;
+  if (!ctx.render.nhanVat.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, so: them.dung ? soBuoc(ctx) : null, ...them })) return false;
   tay = ctx.render.nhanVat.banTay;
   voi = ctx.render.nhanVat.voi;
   return true;
