@@ -845,6 +845,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.vol_music | Nhạc | 12 | UI-51 |
 | set.vol_sfx | Hiệu ứng | 14 | UI-51 |
 | set.vol_alert | Cảnh báo | 14 | UI-51 |
+| set.vol_voice | Giọng nói | 14 | UI-51 |
 | set.captions | Chú thích âm | 20 | UI-51 |
 | lbl.save_summary | Ngày {n}, buổi {buổi}. Chương {c} | 34 | UI-01 |
 | lbl.trip_open | Chuyến dở sẽ mất đồ và mất pha {buổi} | 44 | UI-01 |
@@ -878,6 +879,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.desc.vol_music | Chỉ chỉnh nhạc nền. | 120 | UI-51 |
 | set.desc.vol_sfx | Tiếng dụng cụ, va chạm và sinh vật. | 120 | UI-51 |
 | set.desc.vol_alert | Bíp Oxy thấp và các tiếng báo nguy. | 120 | UI-51 |
+| set.desc.vol_voice | Lời thoại của nhân vật và tiếng báo của trạm. | 120 | UI-51 |
 | set.desc.captions | Hiện chữ cho âm quan trọng, kèm hướng phát ra. | 120 | UI-51 |
 | set.desc.remap | Gán lại phím và nút tay cầm. | 120 | UI-51 |
 | set.desc.rumble | Tay cầm rung khi va chạm và báo nguy. | 120 | UI-51 |
@@ -1051,6 +1053,25 @@ Hai trạng thái phụ: Thoát là vòng vỡ thành bốn mảnh kèm chữ "T
 | Bỏ trận, boss hồi | Ba neo mọc lại, đèn sáng lại, người chơi quay lại là thấy ngay | Tiếng khóa |
 
 Số nấc nứt và thời lượng là số tạm. Đòn báo trước theo 2.6b.
+
+### 2.15 Chú thích âm (PROPOSED)
+
+Hiện khi bật Chú thích âm, mặc định Tắt. Tên âm theo tab AUDIO ASSETS LIST. "Trái phải" là kèm mũi tên về phía âm phát ra, chỉ hiện khi nguồn lệch hẳn sang một bên. Cảnh báo xếp trên tiếng thường. Lời thoại không nằm ở đây vì chữ luôn hiện.
+
+| Tên âm | Chữ hiện | Trái phải |
+|---|---|---|
+| SFX_Oxy_Beep | Bíp: Oxy thấp | Không |
+| SFX_Enemy_Telegraph | Sắp có đòn lớn | Có |
+| SFX_Enemy_Alert | Sinh vật đã thấy bạn | Có |
+| SFX_Hazard_Warn | Môi trường sắp gây hại | Có |
+| SFX_Suffocate_Loop | Đồng đội đang ngạt | Có |
+| SFX_Tether_Slip | Tether sắp tuột | Không |
+| SFX_Pod_Pulse | Có nhịp buồng ngủ đông | Có |
+| SFX_Ship_Dock | Tàu vào dock {n} | Có |
+| SFX_Dock_Timer | Dock {n} sắp bỏ đi | Có |
+| SFX_Heat_Warning | Máy sắp quá nhiệt | Có |
+| SFX_Machine_Stop | Máy đã dừng | Có |
+| SFX_Dock_Stuck | Dock {n} bị kẹt | Có |
 
 ## 3. Tham số
 

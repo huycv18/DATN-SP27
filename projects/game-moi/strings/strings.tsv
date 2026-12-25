@@ -252,6 +252,7 @@ set.vol_master	Âm lượng tổng	20	UI-51
 set.vol_music	Nhạc	12	UI-51
 set.vol_sfx	Hiệu ứng	14	UI-51
 set.vol_alert	Cảnh báo	14	UI-51
+set.vol_voice	Giọng nói	14	UI-51
 set.captions	Chú thích âm	20	UI-51
 lbl.save_summary	Ngày {n}, buổi {buổi}. Chương {c}	34	UI-01
 lbl.trip_open	Chuyến dở sẽ mất đồ và mất pha {buổi}	44	UI-01
@@ -285,6 +286,7 @@ set.desc.vol_master	Chỉnh mọi âm trong game.	120	UI-51
 set.desc.vol_music	Chỉ chỉnh nhạc nền.	120	UI-51
 set.desc.vol_sfx	Tiếng dụng cụ, va chạm và sinh vật.	120	UI-51
 set.desc.vol_alert	Bíp Oxy thấp và các tiếng báo nguy.	120	UI-51
+set.desc.vol_voice	Lời thoại của nhân vật và tiếng báo của trạm.	120	UI-51
 set.desc.captions	Hiện chữ cho âm quan trọng, kèm hướng phát ra.	120	UI-51
 set.desc.remap	Gán lại phím và nút tay cầm.	120	UI-51
 set.desc.rumble	Tay cầm rung khi va chạm và báo nguy.	120	UI-51
