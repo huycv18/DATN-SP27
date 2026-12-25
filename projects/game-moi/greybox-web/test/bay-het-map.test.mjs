@@ -69,7 +69,7 @@ test('Hai trụ cửa khí: lòng 4 u, bay thẳng qua giữa không chạm, tì
     return sau;
   };
   for (const chieu of [-1, 1]) { // vào Corridor, rồi ra
-    bay(-chieu * 3, CUA_KHI, chieu, 0, 1);
+    bay(-chieu * 3, CUA_KHI, chieu, 0, 1.25);
     assert.ok(ctx.player.x * chieu > 1.5 && Math.abs(ctx.player.z - CUA_KHI) < 0.01, `bay thẳng qua cửa bị cản, đang ở ${ctx.player.x}, ${ctx.player.z}`);
   }
   for (const t of tru) for (let k = 0; k < 8; k++) {

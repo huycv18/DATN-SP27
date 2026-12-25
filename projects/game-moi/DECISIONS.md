@@ -1052,6 +1052,6 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 
 ## 2026-12-25: Bay ngoài không gian chậm lại 20%
 
-- Lead: "giảm tốc đi di chuyển ngoài không gian đi 20%" (PROTOTYPE). Thruster bậc 0 từ 6 còn 4,8 u/s, bậc 1 từ 6,5 còn 5,2. Gia tốc, phanh, Dash giữ nguyên.
+- Lead: "giảm tốc đi di chuyển ngoài không gian đi 20%" (PROTOTYPE). Thruster bậc 0 từ 6 còn 4,8 u/s, bậc 1 từ 6,5 còn 5,2. Gia tốc, phanh, Dash và tốc độ kéo buồng một mình (3 u/s) giữ nguyên.
 - GDM giảm theo cùng tỉ lệ (PROPOSED) để không đổi độ khó: tốc độ đuổi và chạy trốn của bốn loài, tốc độ Scrapmaw pha 2, lực đẩy Ống xì 4 còn 3,2. Không giảm thì Skitter Ray 5,4 u/s nhanh hơn người, không ai bắt được.
 - Mô phỏng: chuyến gần gần như không đổi, chuyến nhắm khu Xa mang về ít hơn khoảng 15%, tỉ lệ thất bại không tăng đáng kể. Đi và về cuối khu Xa tốn 79% bình Oxy đầu, trước là 63%.

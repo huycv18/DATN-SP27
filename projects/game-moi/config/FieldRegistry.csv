@@ -148,9 +148,9 @@ CFG-02,TowProfile,AttachDuration,,decimal,s,True,0.4,>=0,decimal finite (schema 
 CFG-02,TowProfile,RopeLength,,decimal,u,True,3,>0,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Chiều dài dây.,,3.0,True
 CFG-02,TowProfile,Stiffness,,decimal,—,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-EXP-62; CFG-02,Độ cứng kéo.,,,False
 CFG-02,TowProfile,Damping,,decimal,—,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-EXP-62; CFG-02,Giảm dao động.,,,False
-CFG-02,TowProfile,SoloSpeedMultiplier,,decimal,ratio,True,0.5,>0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Tốc độ kéo 1P.,,0.5,True
-CFG-02,TowProfile,TwoPlayerSpeedMultiplier,,decimal,ratio,True,0.65,>=solo<=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Tốc độ kéo 2P.,,0.65,True
-CFG-02,TowProfile,ThreePlayerSpeedMultiplier,,decimal,ratio,True,0.8,>=2P<=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Profile tương lai.,,0.8,True
+CFG-02,TowProfile,SoloSpeedMultiplier,,decimal,ratio,True,0.625,>0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Tốc độ kéo 1P.,,0.625,True
+CFG-02,TowProfile,TwoPlayerSpeedMultiplier,,decimal,ratio,True,0.8,>=solo<=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Tốc độ kéo 2P.,,0.8,True
+CFG-02,TowProfile,ThreePlayerSpeedMultiplier,,decimal,ratio,True,0.9,>=2P<=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Profile tương lai.,,0.9,True
 CFG-02,TowProfile,FourPlayerSpeedMultiplier,,decimal,ratio,True,0.95,>=3P<=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Profile tương lai.,,0.95,True
 CFG-02,TowProfile,TowOxyMultiplier,,decimal,ratio,True,1.25,>=1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Hao Oxy kéo.,,1.25,True
 CFG-02,TowProfile,DashWhileTowing,,bool,—,True,false,bool,—,PROTOTYPE,True,NONE,NONE,,D-EXP-62; CFG-02,Không dash khi kéo.,,false,True

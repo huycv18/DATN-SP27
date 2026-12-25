@@ -217,7 +217,7 @@ Kéo vật nhiệm vụ (LOCKED D-EXP-62): nối bằng dây kéo vật lý ngo�
 |---|---|---|
 | Tầm gắn, thời gian gắn | 1,5 u, 0,4 giây | |
 | Chiều dài dây | 3 u | Độ cứng và giảm dao động TBD |
-| Hệ số tốc độ 1, 2, 3, 4 người cùng kéo | 0,50, 0,65, 0,80, 0,95 | 3 và 4 người là profile tương lai |
+| Hệ số tốc độ 1, 2, 3, 4 người cùng kéo | 0,625, 0,80, 0,90, 0,95 (giữ tốc độ kéo một mình 3 u/s sau khi giảm tốc độ bay 20%, 2026-12-25) | 3 và 4 người là profile tương lai |
 | Hệ số hao Oxy khi kéo | 1,25 | Áp cho người đang kéo |
 | Dash khi kéo | Không | |
 | Bán kính điểm tiếp nhận | 3 u | |
