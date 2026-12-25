@@ -10,7 +10,7 @@ const GAME = process.cwd();
 const { handle } = await import(pathToFileURL(join(GAME, 'greybox-web/phuc-vu.mjs')).href);
 const [ra, ...cho] = process.argv.slice(2);
 const buoc = Number(cho.find((c) => /^\d+$/.test(c)) ?? 16);
-const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=') && !c.startsWith('co=') && !c.startsWith('va=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
+const diem = cho.filter((c) => c.includes(':') && !c.startsWith('cam=') && !c.startsWith('sang=') && !c.startsWith('co=') && !c.startsWith('va=') && !c.startsWith('tu=') && !c.startsWith('quay=')).map((c) => { const [ten, p] = c.split(':'); const [x, z] = p.split(',').map(Number); return { ten, x, z }; });
 const camRieng = (cho.find((c) => c.startsWith('cam=')) ?? '').slice(4).split(',').filter(Boolean).map(Number); // cam=x,z: tâm khung khác chỗ người đứng
 const co = (cho.find((c) => c.startsWith('co=')) ?? '').slice(3); // co=5: cỡ khung hình khác cỡ trong game, để cắt tranh cho nét
 const tepVa = cho.find((c) => c.startsWith('va='))?.slice(3); const va = tepVa && await import(new URL(tepVa, import.meta.url).href); // va=noi_keel.mjs: nối thử một đoạn mã của game, chỉ trong lần chụp này
@@ -18,10 +18,12 @@ const het = cho.includes('het'); // het: quét cả khung chữ nhật với bư
 const cinder = cho.includes('cinder'); // cinder: chụp trong Station Cinder, không quét
 const ranh = JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/map-dang-a.json'), 'utf8')).Outline;
 const tepSang = (cho.find((c) => c.startsWith('sang=')) ?? '').slice(5); // sang=<file.json>: { SceneLight, LightSource } dùng thử thay hai bảng config, chỉ trong lần chụp này. tatsang: tắt lớp ánh sáng
+const giayQuay = Number((cho.find((c) => c.startsWith('quay=')) ?? '').slice(5)); // quay=10: quay mười giây mp4 ở mỗi điểm
 const bangSang = tepSang ? readFileSync(tepSang, 'utf8') : 'null';
 mkdirSync(ra, { recursive: true });
 const trong = `import { quet, trongVong } from '/tools/canh/quet-trong.mjs';
 const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const ranh = ${JSON.stringify(ranh)};
+const quay = async (cv, ten, giay, ve) => { const r = new MediaRecorder(cv.captureStream(30), { mimeType: 'video/mp4;codecs=avc1', videoBitsPerSecond: 9e6 }); const m = []; r.ondataavailable = (e) => m.push(e.data); const xong = new Promise((x) => { r.onstop = x; }); r.start(); const t0 = performance.now(); while (performance.now() - t0 < giay * 1000) { ve?.((performance.now() - t0) / 1000); await new Promise((x) => setTimeout(x, 25)); } r.stop(); await xong; await bao(ten + '_mp4', new Blob(m)); };
 (async () => {
   while (!globalThis.greybox?.ctx?.map || !greybox.images?.size) await new Promise((r) => setTimeout(r, 200));
   await greybox.images.sau;
@@ -41,7 +43,10 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
     const choi = ctx.game; if (${Number(co) > 0}) cam.size = ${Number(co)}; nap(ten); tran(); if (${cho.includes('dem')}) ctx.game = { ...(ctx.game ?? { milestones: {}, rooms: {} }), flags: { ...ctx.game?.flags, night: true } }; if (${cho.includes('sach')}) { ctx.map.nodes = []; ctx.creatures = []; } // dem: ban đêm. sach: bỏ vật nhặt, nhãn và sinh vật, để cắt tranh
-    const goc = performance.now() / 1000; for (let i = 0; i < 20; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); ctx.game = choi;
+    let goc = performance.now() / 1000; const den = ctx.c1?.LightSource.find((d) => d.LightSourceID === ten); if (den) { const { mucSong } = await import('/greybox-web/src/render/anh-sang.mjs'); const sac = ctx.c1.LightFlicker.find((f) => f.FlickerKind === den.FlickerKind); let q = ${Number((cho.find((c) => c.startsWith('tu=')) ?? 'tu=40').slice(3))}; while (q < 999 && mucSong({ id: ten, kieu: den.FlickerKind, dem: 1 }, sac, q).k < 0.95) q += 0.01; goc = q - 1.9; [cam.x, cam.z] = [x, z]; } // tên điểm là mã một đèn chớp: chụp đúng lúc nó lóe
+    for (let i = 0; i < 20; i++) renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + i * 0.1, dt: 0.016 }); 
+    if (${giayQuay > 0}) { globalThis.requestAnimationFrame = () => 0; await new Promise((r) => setTimeout(r, 200)); for (let i = 0; i < 60; i++) { renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: goc + i / 30, dt: 0.033 }); await new Promise((r) => setTimeout(r, 25)); } await quay(cv, ten, ${giayQuay || 0}, (t) => { [cam.x, cam.z] = [x, z]; renderer.draw({ camera: cam, player: { ...ctx.player, x: x + (${cho.includes('khong')} ? 900 : 0), z }, hazards: [], time: goc + 2 + t, dt: 0.025 }); }); }
+    ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);
@@ -54,7 +59,7 @@ let xong; const doi = new Promise((r) => { xong = r; });
 const may = createServer(async (req, res) => {
   if (req.method === 'POST' && req.url.startsWith('/__ket/')) {
     const m = []; for await (const c of req) m.push(c); const ten = decodeURIComponent(req.url.slice(7)); const b = Buffer.concat(m);
-    if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
+    if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, ten.endsWith('_mp4') ? `${ten.slice(0, -4)}.mp4` : `${ten}.png`), b);
     res.end();
   } else if (va?.TINH?.[req.url]) { res.end(va.TINH[req.url]());
   } else if (va?.VA?.[req.url.split('?')[0]]) {
