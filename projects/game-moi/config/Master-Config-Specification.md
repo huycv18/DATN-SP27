@@ -1834,6 +1834,30 @@ Movement station, không Oxy/weapon. **PK:** `StationMovementID` · **Nguồn:**
 | WeaponUsage | — | bool | — | Yes | false | false | LOCKED | No / NONE | Không dùng combat. [D-ST-08; CFG-06] |
 
 
+#### NodeBreakVisual
+
+Khoáng sản vỡ tản, trôi rồi tan sau khi khai thác, chỉ là hình. **PK:** `NodeBreakVisualID` · **Nguồn:** GDM 2026-12-25 · **Scope:** SYSTEM_FOUNDATION. Chưa dán lên Sheet.
+
+| Field | Key | Type | Unit | Req | Default | Allowed | Status | Edit / Scope | Ý nghĩa & nguồn |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NodeBreakVisualID | PK | id | — | Yes | — | ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$ | SCHEMA | Yes / NONE | Định danh ổn định của hàng. [GDM 2026-12-25] |
+| ShardCountMin | — | int | mảnh | Yes | 6 | >0 | PROPOSED | Yes / NONE | Số mảnh ít nhất. [GDM 2026-12-25] |
+| ShardCountMax | — | int | mảnh | Yes | 9 | >0 | PROPOSED | Yes / NONE | Số mảnh nhiều nhất. [GDM 2026-12-25] |
+| CrumbCountMin | — | int | hạt | Yes | 8 | >0 | PROPOSED | Yes / NONE | Số hạt vụn ít nhất. [GDM 2026-12-25] |
+| CrumbCountMax | — | int | hạt | Yes | 12 | >0 | PROPOSED | Yes / NONE | Số hạt vụn nhiều nhất. [GDM 2026-12-25] |
+| BurstSeconds | — | decimal | s | Yes | 0.3 | >0 | PROPOSED | Yes / NONE | Thời gian bung ra. [GDM 2026-12-25] |
+| BurstDistanceMin | — | decimal | u | Yes | 0.6 | >0 | PROPOSED | Yes / NONE | Bung gần nhất. [GDM 2026-12-25] |
+| BurstDistanceMax | — | decimal | u | Yes | 1.4 | >0 | PROPOSED | Yes / NONE | Bung xa nhất. [GDM 2026-12-25] |
+| DriftSpeedMin | — | decimal | u/s | Yes | 0.1 | >0 | PROPOSED | Yes / NONE | Trôi chậm nhất sau khi bung. [GDM 2026-12-25] |
+| DriftSpeedMax | — | decimal | u/s | Yes | 0.2 | >0 | PROPOSED | Yes / NONE | Trôi nhanh nhất sau khi bung. [GDM 2026-12-25] |
+| EndScale | — | decimal | x | Yes | 0.7 | >0 | PROPOSED | Yes / NONE | Cỡ mảnh lúc tan hết. [GDM 2026-12-25] |
+| FadeStartSeconds | — | decimal | s | Yes | 1.5 | >0 | PROPOSED | Yes / NONE | Bắt đầu mờ. [GDM 2026-12-25] |
+| LifeSeconds | — | decimal | s | Yes | 4 | >0 | PROPOSED | Yes / NONE | Tan hết. [GDM 2026-12-25] |
+| CalmLifeSeconds | — | decimal | s | Yes | 1 | >0 | PROPOSED | Yes / NONE | Bật Giảm chuyển động: mảnh đứng yên và tan trong thời gian này. [GDM 2026-12-25] |
+| FlashSeconds | — | decimal | s | Yes | 0.08 | >0 | PROPOSED | Yes / NONE | Chớp sáng lúc vỡ, tắt khi bật Giảm nhấp nháy. [GDM 2026-12-25] |
+| MaxShards | — | int | mảnh | Yes | 40 | >0 | PROPOSED | Yes / NONE | Trần số mảnh cùng lúc, quá thì bỏ mảnh cũ nhất. [GDM 2026-12-25] |
+
+
 #### VisualState
 
 Reusable art states; bottleneck Art, không buộc model mới. **PK:** `VisualStateID` · **Nguồn:** CFG-06 · **Scope:** SYSTEM_FOUNDATION.
@@ -3061,7 +3085,7 @@ Handover gốc không bị chỉnh sửa. SourceManifest.csv liệt kê file và
 - PASS | Unique validation and TBD IDs
 
 
-**Quy mô:** 129 bảng, 1349 fields, 145 bản ghi decision/directive/proposal, 175 giá trị/target tham chiếu, 42 validation rules, 33 nhóm TBD.
+**Quy mô:** 130 bảng, 1365 fields, 145 bản ghi decision/directive/proposal, 175 giá trị/target tham chiếu, 42 validation rules, 33 nhóm TBD.
 
 
 ### Giới hạn của bản bàn giao

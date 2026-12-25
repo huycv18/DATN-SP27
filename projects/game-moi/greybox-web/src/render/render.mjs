@@ -30,6 +30,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
+import { createVoNode } from './vo-node.mjs';
 import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
@@ -61,6 +62,9 @@ const crackState = (n) => {
   const con = n.maxDurability ? n.durability / n.maxDurability : 1;
   return con <= 0.34 ? 'n2' : con <= 0.67 ? 'n1' : null;
 };
+
+/** Bề ngang, bề dọc của một dòng GreyboxShape, u. */
+const coCua = (s) => (s.Shape === 'Circle' ? { w: s.Radius * 2, d: s.Radius * 2 } : { w: s.Size[0], d: s.Size[1] });
 
 // Phao hai mép Recovery Corridor, chừa lối ra cửa khí ở mép ngoài.
 function buoysOf(map) {
@@ -245,6 +249,24 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
+  // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
+  const voNode = createVoNode({ ctx, makeCanvas, calm: giamChuyenDong, itNhay });
+  let gioVe = 0;
+  ctx.events.on('node:done', ({ nodeId } = {}) => {
+    const n = ctx.map?.nodes?.find((o) => o.id === nodeId);
+    const s = n?.kind === 'Node' && shapeOf(ctx, 'Node');
+    const entry = s && findImage([n.id, n.contentId], { state: 'n2' });
+    if (!entry?.img) return;
+    const [bx, by] = basePoint(n.x, n.z, 0, P);
+    const o = spriteBox(entry, bx, by, fitScale(entry.base, coCua(s)));
+    const pl = ctx.player;
+    const xa = pl ? [P.X(n.x - pl.x, n.z - pl.z), P.Y(n.x - pl.x, n.z - pl.z)] : [0, 0];
+    const L = Math.hypot(...xa) || 1;
+    voNode.them(n, {
+      img: entry.img, unit: (o.x1 - o.x0) / entry.img.width, lech: [(o.x0 + o.x1) / 2 - bx, (o.y0 + o.y1) / 2 - by],
+      nhip: dapDenh.cua(HO_NODE[n.kind] ?? 'rock', n.id, n.x, n.z, gioVe), xaNguoi: xa.map((v) => v / L),
+    });
+  });
   let giat = 0; // độ giật của dụng cụ khung này
   const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
   const dangCu = new Map(); // id -> { dang, luc } lần đổi dáng gần nhất
@@ -733,7 +755,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const thing = (keys, s, x, z, draw, { extra, extras, alpha, state, nhip = null } = {}) => {
       casters.push({ id: keys[0], x, z, width: widthOf(s) });
       const poly = shapePoly(s, x, z);
-      const extent = s.Shape === 'Circle' ? { w: s.Radius * 2, d: s.Radius * 2 } : { w: s.Size[0], d: s.Size[1] };
+      const extent = coCua(s);
       // Chỉ cửa vào Cinder là vật hộp, còn lại là sprite.
       const shape = s.Shape === 'Box' ? { x, z, w: s.Size[0], d: s.Size[1], rotDeg: 0 } : null;
       const look = dress(cam, keys, { x, z, poly, h: s.Height, block: boxOf(poly, s.Height), draw, extras, alpha, state, shape, extent, song: nhip && { nhip } });
@@ -744,8 +766,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const iconOf = (ma, x, z, nhip) => imageMode() !== 'khoi' && drawIcon(g, cam, ma, x, z, nhip, 0.9);
     const node = shapeOf(ctx, 'Node');
     for (const n of node ? map.nodes ?? [] : []) {
-      // Lấy rồi thì mất, trừ khi có hình riêng cho trạng thái 'done'.
-      if (n.done && findImage([n.id, n.contentId], { state: 'done' })?.state !== 'done') continue;
+      if (n.done) continue; // lấy rồi thì mất hẳn, mảnh vỡ bay ra ở vo-node.mjs
       // Mã vẽ cả khi dùng ảnh, để người thử đọc được. Chế độ Chơi hiện tên ở lượt vẽ dấu.
       const label = () => {
         const p = cam.toScreen(n.x, n.z, node.Height);
@@ -1021,6 +1042,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return;
       }
       giat = dungCu.nhip(time);
+      gioVe = time;
       const c = mapCache();
       followAngle(c, cam.dragging);
       sky(cam, time);
@@ -1094,6 +1116,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       ngach.den(g, cam, c.map, time, SCREEN_W, SCREEN_H);
       if (!isCinder(c.map)) troi.bui(g, cam, time, SCREEN_W, SCREEN_H, MAU.dust, coMau ? 0.4 + khongGian.nay.DustMidPercent / 10 : 1, pl);
       if (c.ground) drawPortals(g, cam, c.map.portals);
+      voNode.ve(g, cam, time); // dưới người, sinh vật và đồ rơi
       for (const h of hazards) {
         const kind = hazardKind(h);
         const entry = kind === 'H01' ? null : findImage([h.id, h.type], { types: ['floor'] });

@@ -106,3 +106,18 @@ Reputation,c1,OrderFailureRP,-4,REFERENCE,
 Reputation,c1,ServiceFailureRP,-2,PROPOSED,
 Reputation,c1,MinRP,0,PROTOTYPE,
 Waste,c1,WarningThreshold,0.7,PROPOSED,Gần đầy của khay chất thải
+NodeBreakVisual,c1,ShardCountMin,6,PROPOSED,Số mảnh ít nhất
+NodeBreakVisual,c1,ShardCountMax,9,PROPOSED,Số mảnh nhiều nhất
+NodeBreakVisual,c1,CrumbCountMin,8,PROPOSED,Số hạt vụn ít nhất
+NodeBreakVisual,c1,CrumbCountMax,12,PROPOSED,Số hạt vụn nhiều nhất
+NodeBreakVisual,c1,BurstSeconds,0.3,PROPOSED,Thời gian bung ra
+NodeBreakVisual,c1,BurstDistanceMin,0.6,PROPOSED,Bung gần nhất
+NodeBreakVisual,c1,BurstDistanceMax,1.4,PROPOSED,Bung xa nhất
+NodeBreakVisual,c1,DriftSpeedMin,0.1,PROPOSED,Trôi chậm nhất sau khi bung
+NodeBreakVisual,c1,DriftSpeedMax,0.2,PROPOSED,Trôi nhanh nhất sau khi bung
+NodeBreakVisual,c1,EndScale,0.7,PROPOSED,Cỡ mảnh lúc tan hết
+NodeBreakVisual,c1,FadeStartSeconds,1.5,PROPOSED,Bắt đầu mờ
+NodeBreakVisual,c1,LifeSeconds,4,PROPOSED,Tan hết
+NodeBreakVisual,c1,CalmLifeSeconds,1,PROPOSED,Bật Giảm chuyển động: mảnh đứng yên và tan trong thời gian này
+NodeBreakVisual,c1,FlashSeconds,0.08,PROPOSED,Chớp sáng lúc vỡ. Tắt khi bật Giảm nhấp nháy
+NodeBreakVisual,c1,MaxShards,40,PROPOSED,Trần số mảnh cùng lúc. Quá thì bỏ mảnh cũ nhất

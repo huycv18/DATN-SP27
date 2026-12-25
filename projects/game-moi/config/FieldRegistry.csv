@@ -925,6 +925,22 @@ CFG-06,StationMovement,TurnSpeed,,decimal,deg/s,True,,>=0,decimal finite (schema
 CFG-06,StationMovement,TeammateCollision,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Đi xuyên nhau.,,false,True
 CFG-06,StationMovement,OxyConsumption,,decimal,Oxy/s,True,0,=0,decimal finite (schema sets precision),LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Không hao.,,0.0,True
 CFG-06,StationMovement,WeaponUsage,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-ST-08; CFG-06,Không dùng combat.,,false,True
+CFG-06,NodeBreakVisual,NodeBreakVisualID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,GDM 2026-12-25,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
+CFG-06,NodeBreakVisual,ShardCountMin,,int,mảnh,True,6,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số mảnh ít nhất. Chưa dán lên Sheet.",,6,True
+CFG-06,NodeBreakVisual,ShardCountMax,,int,mảnh,True,9,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số mảnh nhiều nhất. Chưa dán lên Sheet.",,9,True
+CFG-06,NodeBreakVisual,CrumbCountMin,,int,hạt,True,8,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số hạt vụn ít nhất. Chưa dán lên Sheet.",,8,True
+CFG-06,NodeBreakVisual,CrumbCountMax,,int,hạt,True,12,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Số hạt vụn nhiều nhất. Chưa dán lên Sheet.",,12,True
+CFG-06,NodeBreakVisual,BurstSeconds,,decimal,s,True,0.3,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Thời gian bung ra. Chưa dán lên Sheet.",,0.3,True
+CFG-06,NodeBreakVisual,BurstDistanceMin,,decimal,u,True,0.6,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Bung gần nhất. Chưa dán lên Sheet.",,0.6,True
+CFG-06,NodeBreakVisual,BurstDistanceMax,,decimal,u,True,1.4,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Bung xa nhất. Chưa dán lên Sheet.",,1.4,True
+CFG-06,NodeBreakVisual,DriftSpeedMin,,decimal,u/s,True,0.1,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Trôi chậm nhất sau khi bung. Chưa dán lên Sheet.",,0.1,True
+CFG-06,NodeBreakVisual,DriftSpeedMax,,decimal,u/s,True,0.2,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Trôi nhanh nhất sau khi bung. Chưa dán lên Sheet.",,0.2,True
+CFG-06,NodeBreakVisual,EndScale,,decimal,x,True,0.7,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Cỡ mảnh lúc tan hết. Chưa dán lên Sheet.",,0.7,True
+CFG-06,NodeBreakVisual,FadeStartSeconds,,decimal,s,True,1.5,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Bắt đầu mờ. Chưa dán lên Sheet.",,1.5,True
+CFG-06,NodeBreakVisual,LifeSeconds,,decimal,s,True,4,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Tan hết. Chưa dán lên Sheet.",,4,True
+CFG-06,NodeBreakVisual,CalmLifeSeconds,,decimal,s,True,1,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Bật Giảm chuyển động: mảnh đứng yên và tan trong thời gian này. Chưa dán lên Sheet.",,1,True
+CFG-06,NodeBreakVisual,FlashSeconds,,decimal,s,True,0.08,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Chớp sáng lúc vỡ, tắt khi bật Giảm nhấp nháy. Chưa dán lên Sheet.",,0.08,True
+CFG-06,NodeBreakVisual,MaxShards,,int,mảnh,True,40,>0,—,PROPOSED,True,NONE,NONE,,GDM 2026-12-25,"Trần số mảnh cùng lúc, quá thì bỏ mảnh cũ nhất. Chưa dán lên Sheet.",,40,True
 CFG-06,VisualState,VisualStateID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,CFG-06,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-06,VisualState,ActivePropIDs,,strings,—,True,[],asset/anchor,—,SCHEMA,True,NONE,NONE,,CFG-06,Hiện.,,[],True
 CFG-06,VisualState,InactivePropIDs,,strings,—,True,[],disjoint active,—,SCHEMA,True,NONE,NONE,,CFG-06,Ẩn.,,[],True

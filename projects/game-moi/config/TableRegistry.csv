@@ -87,6 +87,7 @@ CFG-06,ShopCatalog,ShopCatalogID,"Shop tại Comms, một ví/stock nhóm",D-ST-
 CFG-06,ShopEntry,ShopEntryID,Hàng tiến trình bảo đảm; vật tư giới hạn hằng game day,D-ST-07; D-ECO-01; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,15
 CFG-06,StationLayout,StationLayoutID,"Mặt bằng một tầng cố định, chức năng mở dần",D-ST-08/09; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,12
 CFG-06,StationMovement,StationMovementID,"Movement station, không Oxy/weapon",D-ST-08; CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-06,NodeBreakVisual,NodeBreakVisualID,"Khoáng sản vỡ tản, trôi rồi tan sau khi khai thác, chỉ là hình",GDM 2026-12-25,CONFIG,BASE,SYSTEM_FOUNDATION,16
 CFG-06,VisualState,VisualStateID,"Reusable art states; bottleneck Art, không buộc model mới",CFG-06,CONFIG,BASE,SYSTEM_FOUNDATION,10
 CFG-07,ActivityUnlock,ActivityUnlockID,"Progressive complexity; all seven MVP, no forced day count",D-TRADE-15/16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,8
 CFG-07,Cooling,CoolingID,Activity 03 — heat slows/pauses; passive cooling when idle,D-TRADE-16; CFG-07,CONFIG,BASE,SYSTEM_FOUNDATION,13

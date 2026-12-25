@@ -1,4 +1,4 @@
-// Dụng cụ trên tay, tia và tia lửa lúc dùng, mảnh văng khi node vỡ. Chỉ đọc ctx, không đổi mô phỏng.
+// Dụng cụ trên tay, tia và tia lửa lúc dùng. Node vỡ ở vo-node.mjs. Chỉ đọc ctx, không đổi mô phỏng.
 import { MAU } from './mau.mjs';
 import { path } from './khoi.mjs';
 import { banTay } from './nguoi.mjs';
@@ -7,7 +7,6 @@ const CAO = 0.74; // u, độ cao của bàn tay lúc duỗi ra cầm
 const CO = 1; // thu nhỏ hình dụng cụ cho vừa người cao 1 u
 const TIA = { 'TOL-601': '#50DCFF', 'TOL-602': '#C79BFF', 'TOL-603': '#FFE65A', 'TOL-604': '#FFD27A', 'TOL-605': '#FF9A3C', 'TOL-606': '#E8F27A' }; // vật cảnh
 const GIAY_BAN = 0.12;
-const GIAY_VO = 0.5;
 
 export const dungCuCam = (ctx) => ctx.gear?.slots?.[ctx.gear.active] ?? null;
 
@@ -98,16 +97,11 @@ function tia(g, a, b, mau, day) {
   g.lineCap = 'butt';
 }
 
-/** Hiệu ứng nhớ qua các khung: phát bắn vừa rồi và node vừa vỡ. calm: Giảm chuyển động. */
+/** Hiệu ứng nhớ qua các khung: phát bắn vừa rồi. calm: Giảm chuyển động. */
 export function createDungCu(ctx, { calm }) {
   let ban = null; // phát vừa bắn { luc, ma, so, x, z }: so là dòng RecoilProfile, x z là hướng bắn
   let trung = null; // con vừa trúng { id, luc, x, z }
-  let vo = []; // { x, z, luc }
   let gio = 0;
-  ctx.events.on('node:done', ({ nodeId } = {}) => {
-    const n = ctx.map?.nodes?.find((o) => o.id === nodeId);
-    if (n?.kind === 'Node') vo.push({ x: n.x, z: n.z, luc: gio });
-  });
   ctx.events.on('gear:shot', ({ id, dirX, dirZ, hitId } = {}) => {
     ban = { luc: gio, ma: id, so: ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? {}, x: dirX, z: dirZ };
     if (hitId) trung = { id: hitId, luc: gio, x: dirX, z: dirZ };
@@ -128,7 +122,6 @@ export function createDungCu(ctx, { calm }) {
       gio = time;
       if (ban && (time - ban.luc > 0.6 || time < ban.luc)) ban = null;
       if (trung && (time - trung.luc > 0.6 || time < trung.luc)) trung = null;
-      vo = vo.filter((v) => time - v.luc < GIAY_VO && time >= v.luc);
       if (ban) return (ban.so.GunKick ?? 0) * conLai(ban.so.GunTime);
       return ctx.gear?.mining?.nodeId && !calm() ? 0.03 + 0.03 * Math.sin(time * 60) : 0;
     },
@@ -154,19 +147,6 @@ export function createDungCu(ctx, { calm }) {
         g.beginPath(); g.arc(dau.x, dau.y, 0.09 * k, 0, Math.PI * 2); g.fill();
       }
       if (ban && dau && gio - ban.luc < 0.25) loeNong(g, cam, pl, dau, ban, gio - ban.luc, k);
-      for (const v of vo) {
-        const t = (time - v.luc) / GIAY_VO;
-        const p = cam.toScreen(v.x, v.z, 0.3);
-        g.fillStyle = MAU.nodeShard;
-        g.globalAlpha = 1 - t;
-        for (let i = 0; i < 12; i++) {
-          const a = i * 2.4;
-          const r = (0.15 + (0.5 + (i % 4) * 0.22) * Math.sqrt(t)) * k;
-          const s = 0.07 * k * (1 - t * 0.6);
-          g.fillRect(p.x + Math.cos(a) * r - s / 2, p.y + Math.sin(a) * r * 0.7 - s / 2, s, s);
-        }
-        g.globalAlpha = 1;
-      }
     },
   };
 }
