@@ -250,7 +250,7 @@
    "type": "sprite",
    "file": "ENV-33_a.webp",
    "pxPerU": 108,
-   "anchorUp": 501,
+   "anchorUp": 640,
    "base": {
     "w": 8,
     "d": 12
@@ -261,7 +261,7 @@
    "type": "sprite",
    "file": "ENV-33_b.webp",
    "pxPerU": 108,
-   "anchorUp": 501,
+   "anchorUp": 640,
    "base": {
     "w": 8,
     "d": 12
