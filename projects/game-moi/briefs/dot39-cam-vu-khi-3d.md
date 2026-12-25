@@ -8,13 +8,13 @@ game-moi. Lead 2026-12-25: "Dáng cầm vũ khí và góc của Vũ khí trông 
 
 | Món | Dài (u) | Lúc chờ | Lúc dùng |
 |---|---|---|---|
-| Plasma Rifle | 0,95 | Ôm chéo trước ngực, nòng chúc 35 độ | Báng tì vai phải, má áp ống ngắm, tay trái đỡ thân trước |
-| Stasis Gun | 0,80 | Như Rifle | Báng tì vai, tay trái đỡ bình tím |
-| Plasma Tether | 0,70 | Kẹp hông phải | Vác hông, tay trái giữ tay cầm trước, người ngả ra sau khi kéo |
-| Mining Drill | 0,50 | Buông trước bụng | Hai tay ghì thẳng tới, vai đẩy theo |
-| Thermal Cutter | 0,75 | Vác chéo, lưỡi hướng xuống | Hai tay cầm cán, đưa lưỡi dọc vết cắt |
-| Salvage Cutter | 0,65 | Xách thấp bên phải | Tay sau ở cò, tay trước ở quai trên, tì xuống |
-| Bộ kích nguồn | 0,30 | Xách một tay | Quỳ hoặc cúi, hai tay đưa hai kẹp vào trụ |
+| Plasma Rifle | 0,80 | Ôm chéo trước ngực, nòng chúc 50 độ, sát thân | Báng tì vai phải, má áp ống ngắm, tay trái đỡ thân trước |
+| Stasis Gun | 0,68 | Như Rifle | Báng tì vai, tay trái đỡ bình tím |
+| Plasma Tether | 0,58 | Kẹp hông phải | Vác hông, tay trái giữ tay cầm trước, người ngả ra sau khi kéo |
+| Mining Drill | 0,43 | Buông trước bụng | Hai tay ghì thẳng tới, vai đẩy theo |
+| Thermal Cutter | 0,64 | Vác chéo, lưỡi hướng xuống | Hai tay cầm cán, đưa lưỡi dọc vết cắt |
+| Salvage Cutter | 0,55 | Xách thấp bên phải | Tay sau ở cò, tay trước ở quai trên, tì xuống |
+| Bộ kích nguồn | 0,26 | Xách một tay | Quỳ hoặc cúi, hai tay đưa hai kẹp vào trụ |
 
 **Yêu cầu dáng:**
 - Hai bàn tay khóa đúng hai chỗ nắm trên model, lệch không quá 0,03 u, khuỷu gập tự nhiên, cùi chỏ hạ xuống. Không tay nào dang ngang hay giơ quá vai.
