@@ -759,20 +759,20 @@
    "mon": 26,
    "foot": [
     [
-     7.57,
-     3.8
+     8,
+     4
     ],
     [
-     8.07,
-     3.8
+     8.5,
+     4
     ],
     [
-     8.07,
-     7.8
+     8.5,
+     8
     ],
     [
-     7.57,
-     7.8
+     8,
+     8
     ]
    ],
    "h": 2.4,
@@ -797,19 +797,19 @@
    "foot": [
     [
      8,
-     0.07
+     0
     ],
     [
      8.5,
-     0.07
+     0
     ],
     [
      8.5,
-     4.07
+     4
     ],
     [
      8,
-     4.07
+     4
     ]
    ],
    "h": 2.4,
@@ -833,19 +833,19 @@
    "mon": 28,
    "foot": [
     [
-     8.06,
+     8,
      8
     ],
     [
-     8.56,
+     8.5,
      8
     ],
     [
-     8.56,
+     8.5,
      12.5
     ],
     [
-     8.06,
+     8,
      12.5
     ]
    ],
@@ -919,7 +919,7 @@
   },
   "C1|ngoai|039|Vỏ tàu quanh phòng": {
    "type": "room",
-   "file": "canh/C1/1a0bf6f2a2bb.webp",
+   "file": "canh/C1/8436333a43f3.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -932,10 +932,197 @@
    "room": "C1",
    "lop": "ngoai",
    "mon": 33
+  },
+  "C1|ngoai|040|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/20b2d5a66546.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    781.74,
+    1720
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|041|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/e4e468e9b012.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -242.26,
+    1720
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|042|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/7ef29c7e2dde.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1266.26,
+    1720
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|043|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/6332da0d6d61.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1805.74,
+    696
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|044|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/d10e07a95023.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    781.74,
+    696
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|045|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/3f6a09562825.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -242.26,
+    696
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|046|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/e981aeb0b73e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1266.26,
+    696
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|047|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/b074049100f7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1805.74,
+    -328
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|048|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/daaed60616c5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    781.74,
+    -328
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|049|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/7f7e11fb568f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -242.26,
+    -328
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
+  },
+  "C1|ngoai|050|Vỏ tàu quanh phòng": {
+   "type": "room",
+   "file": "canh/C1/ce20e12b7aa9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1266.26,
+    -328
+   ],
+   "room": "C1",
+   "lop": "ngoai",
+   "mon": 33
   }
  },
  "use": {
   "room:C1": [
+   "C1|ngoai|050|Vỏ tàu quanh phòng",
+   "C1|ngoai|049|Vỏ tàu quanh phòng",
+   "C1|ngoai|048|Vỏ tàu quanh phòng",
+   "C1|ngoai|047|Vỏ tàu quanh phòng",
+   "C1|ngoai|046|Vỏ tàu quanh phòng",
+   "C1|ngoai|045|Vỏ tàu quanh phòng",
+   "C1|ngoai|044|Vỏ tàu quanh phòng",
+   "C1|ngoai|043|Vỏ tàu quanh phòng",
+   "C1|ngoai|042|Vỏ tàu quanh phòng",
+   "C1|ngoai|041|Vỏ tàu quanh phòng",
+   "C1|ngoai|040|Vỏ tàu quanh phòng",
    "C1|ngoai|039|Vỏ tàu quanh phòng",
    "C1|san|038|PH-C1_nen",
    "C1|san|037|PH-C1_canh-cua-troi",

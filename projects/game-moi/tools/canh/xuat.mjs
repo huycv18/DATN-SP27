@@ -67,6 +67,17 @@ async function moCli(ghiVao) {
 export const canhCat = ([x, y, w, h], rong, cao) => [x <= 1, y <= 1, x + w >= rong - 1, y + h >= cao - 1];
 const TAN = 1.5; // u, đoạn tan ở mép bị cắt
 
+const O_LON = 1024; // px
+/** Hình phẳng quá lớn thì cắt ô: game chỉ vẽ ô đang thấy, ô trong suốt thì bỏ. Trả [[x, y, rộng, cao], ...], null là để nguyên.
+ *  Ô chồng nhau 2 px để không hở đường ghép, riêng Ánh sáng cộng sáng nên không chồng. */
+export function chiaO(w, h, lop) {
+  if (!['ngoai', 'san', 'sang'].includes(lop) || w * h < 4e6) return null;
+  const them = lop === 'sang' ? 0 : 2;
+  const ra = [];
+  for (let y = 0; y < h; y += O_LON) for (let x = 0; x < w; x += O_LON) ra.push([x, y, Math.min(O_LON + them, w - x), Math.min(O_LON + them, h - y)]);
+  return ra;
+}
+
 const so = (chu) => Number(chu.replace(',', '.'));
 const duoi = (ten, tu) => { const m = new RegExp(`\\(${tu}(?:\\s+([\\d.,]+))?\\)`, 'i').exec(ten); return m && (m[1] ? so(m[1]) : 0); };
 
@@ -208,9 +219,10 @@ export async function xuat(ma) {
       const dong = o.vai === 'khung' || dongTuTen(o.ten, 0, 1).chop;
       const sang = !dong && (o.lop === 'san' || o.lop === 'L1') ? NGOAI[ma]?.sang ?? 1 : 1;
       const sua = cat.some(Boolean) || sang !== 1 ? { cat, tan: Math.round(TAN * pxu), sang } : null;
+      const o_ = goc108 || 'quay' in dongTuTen(o.ten, 0, 1) ? null : chiaO(w, h, o.lop);
       const ten = goc108?.file ?? `${createHash('sha256').update(b).update(sua ? JSON.stringify(sua) : '').digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
-      if (!goc108) {
-        if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten), sua]);
+      if (!goc108 && !o_) {
+        if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten), sua, null, null]);
         dung.add(ten);
       }
       const e = { type: 'room', file: `canh/${ma}/${ten}`, pxPerU: pxu, at: [0, 0], anchor: [tron(mx - x), tron(my - y)], room: ma, lop: o.lop };
@@ -229,18 +241,25 @@ export async function xuat(ma) {
       const khung = khungMon(mon.filter((v) => v.so === o.so && v.vai !== 'bong' && v.khung?.[2])).map((v, i) => (v - [mx, my, 0, 0][i]) / s); // mọi khung hình của một món chung một chân
       if (o.lop === 'L1') {
         if (cu?.foot && khungCu[tenCu]) {
-          Object.assign(e, chanDaDoi(cu, khungCu[tenCu], khung));
+          // Vách và cửa chung hai phòng đứng yên cùng khung va chạm, vẽ thêm gờ hay mảnh vỡ cũng không dời chân.
+          Object.assign(e, cu.shared || cu.door ? { foot: cu.foot, h: cu.h } : chanDaDoi(cu, khungCu[tenCu], khung));
           for (const k of ['show', 'shared', 'door']) if (cu[k]) e[k] = cu[k];
         } else Object.assign(e, chanTuKhung(o.ten, khung));
       }
-      const khoa = `${ma}|${o.lop}|${String(ds.length).padStart(3, '0')}|${o.ten}`;
-      images[khoa] = e;
-      ds.push(khoa);
+      const dat = (e2) => { const khoa = `${ma}|${o.lop}|${String(ds.length).padStart(3, '0')}|${o.ten}`; images[khoa] = e2; ds.push(khoa); return khoa; };
+      if (!o_) { dat(e); continue; }
+      for (const manh of o_) {
+        const t2 = `${createHash('sha256').update(ten).update(JSON.stringify(manh)).digest('hex').slice(0, 12)}.webp`;
+        const khoa = dat({ ...e, file: `canh/${ma}/${t2}`, anchor: [tron(e.anchor[0] - manh[0]), tron(e.anchor[1] - manh[1])] });
+        dung.add(t2);
+        if (!existsSync(join(thu, t2))) nen.push([join(tam, f), join(thu, t2), sua, manh, khoa]);
+      }
     }
     // exportLayers chỉ ra bản không mất nét, bộ nén của PhotoCraft lại nặng gấp 20 lần Pillow. Chỉ nén hình mới đổi.
     if (nen.length) {
-      const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfrom PIL import ImageChops, ImageEnhance\nfor a, b, s in json.load(sys.stdin):\n  i = Image.open(a).convert('RGBA')\n  if s:\n    al = i.getchannel('A')\n    for n, cat in enumerate(s['cat']):\n      if cat:\n        d = max(1, min(s['tan'], (i.width if n % 2 == 0 else i.height)))\n        m = Image.linear_gradient('L')\n        m = m.rotate([90, 0, 270, 180][n], expand=True).resize((d, i.height) if n % 2 == 0 else (i.width, d))\n        t = Image.new('L', i.size, 255)\n        t.paste(m, [(0, 0), (0, 0), (i.width - d, 0), (0, i.height - d)][n])\n        al = ImageChops.multiply(al, t)\n    i = ImageEnhance.Brightness(i.convert('RGB')).enhance(s['sang']).convert('RGBA')\n    i.putalpha(al)\n  i.save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 60000 });
+      const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfrom PIL import ImageChops, ImageEnhance\ncu = None\nfor a, b, s, o, k in json.load(sys.stdin):\n  if cu and cu[0] == a:\n    i = cu[1]\n  else:\n   i = Image.open(a).convert('RGBA')\n   if s:\n    al = i.getchannel('A')\n    for n, cat in enumerate(s['cat']):\n      if cat:\n        d = max(1, min(s['tan'], (i.width if n % 2 == 0 else i.height)))\n        m = Image.linear_gradient('L')\n        m = m.rotate([90, 0, 270, 180][n], expand=True).resize((d, i.height) if n % 2 == 0 else (i.width, d))\n        t = Image.new('L', i.size, 255)\n        t.paste(m, [(0, 0), (0, 0), (i.width - d, 0), (0, i.height - d)][n])\n        al = ImageChops.multiply(al, t)\n    i = ImageEnhance.Brightness(i.convert('RGB')).enhance(s['sang']).convert('RGBA')\n    i.putalpha(al)\n   cu = (a, i)\n  if o:\n    i = i.crop((o[0], o[1], o[0] + o[2], o[1] + o[3]))\n    if not i.getchannel('A').getbbox():\n      print(k)\n      continue\n  i.save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 60000 });
       if (py.status) throw new Error(`${ma}: nén hình hỏng: ${py.stderr || py.error}`);
+      for (const khoa of py.stdout.split(/\r?\n/).filter(Boolean)) { delete images[khoa]; ds.splice(ds.indexOf(khoa), 1); } // ô không có gì
     }
     if (!ds.length) { // chưa có món nào: không để lại bảng rỗng
       rmSync(join(RA, `${ma}.json`), { force: true });

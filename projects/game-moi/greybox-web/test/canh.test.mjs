@@ -137,6 +137,16 @@ test('sửa một món trong kho thì chỉ xuất lại cảnh đang đặt mó
   rmSync(thu, { recursive: true });
 });
 
+test('hình phẳng quá lớn: cắt ô phủ kín, hình nhỏ và món có chân thì để nguyên', async () => {
+  const { chiaO } = await import('../../tools/canh/xuat.mjs');
+  assert.equal(chiaO(1900, 2000, 'san'), null);
+  assert.equal(chiaO(5000, 3000, 'L1'), null);
+  const o = chiaO(5000, 3000, 'sang');
+  assert.equal(o.reduce((s, [, , w, h]) => s + w * h, 0), 5000 * 3000, 'ánh sáng không chồng nhau');
+  const s = chiaO(5000, 3000, 'san');
+  assert.ok(s.length === 15 && s[0][2] === 1026 && s.every(([x, y, w, h]) => x + w <= 5000 && y + h <= 3000));
+});
+
 test('hình chạm mép khổ giấy: đúng cạnh bị cắt, hình nằm trong thì không cạnh nào', async () => {
   const { canhCat } = await import('../../tools/canh/xuat.mjs');
   assert.deepEqual(canhCat([0, 40, 100, 160], 400, 200), [true, false, false, true]);
