@@ -133,5 +133,6 @@ Mã lớn nhất đã cấp: GD-129
 | GD-125 | game-moi | Quái kẹt vật cản, số lượng và mật độ quái quá ít. Quyết định ở cuối `projects/game-moi/DECISIONS.md` | Dev 5 | - | doing, bản 109 |  |
 | GD-126 | game-moi | Đèn lập lòe dày hơn, thêm chớp sáng ở dây đứt và chớp xa sau mây. Đề ở brief đợt 37, bước 3 | Art Lead đặt chỗ và số, Tech Lead code | - | doing, bản 111 |  |
 | GD-127 | game-moi | SFX và âm nền MVP, đợt 1 là 18 âm mẫu cho Lead nghe. Đề `projects/game-moi/briefs/dot41-am-thanh.md` | Subagent âm thanh | - | doing |  |
-| GD-128 | game-moi | Lồng tiếng chương 1: 17 câu, 5 giọng, thêm câu ngắn lúc chơi. Cùng đề đợt 41 | gd-story soạn kịch bản thu | Lead nghe chọn giọng VieNeu và lời thoại mới, rồi đồng bộ strings, GDD, game | doing |  |
+| GD-128 | game-moi | Lồng tiếng chương 1: 17 câu, 5 giọng, thêm câu ngắn lúc chơi. Cùng đề đợt 41 | gd-story soạn kịch bản thu | Lead đã chọn Ngọc Huyền cho mọi vai. Nghe 38 câu, rồi đồng bộ strings, GDD, game | doing |  |
 | GD-129 | game-moi | Tối ưu RAM và tốc độ, nhân vật không còn thành khối trụ. Đề `projects/game-moi/briefs/dot42-toi-uu.md` | Dev 5 phần A, Tech Lead phần B | - | doing, ưu tiên cao nhất |  |
+| GD-130 | game-moi | Game mượt: hết khựng lúc đổi nơi, nhịp khung theo màn, thử bộ vẽ WebGL. Đề `projects/game-moi/briefs/dot43-muot.md` | Tech Lead, Dev 5 | Đích ở đề, đo trên file đóng gói | doing |  |

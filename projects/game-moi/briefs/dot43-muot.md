@@ -1,0 +1,41 @@
+# Đợt 43: game mượt (GD-130, 2026-12-26)
+
+Lead: "cải thiện chất lượng Khung hình, giảm giật lag cho game, sử dụng các công nghệ và kỹ thuật để làm game mượt mà tối ưu mạnh về hiệu năng. Update artifact". Nối tiếp GD-129 (`dot42-toi-uu.md`), đứng trước mọi việc thêm nội dung. Luật chơi, style và cách hình trông ra không đổi.
+
+## Đã biết
+
+- Phần JS vẽ mỗi khung đã nhẹ (mức 95% dưới 8 ms trên máy Lead). Cái còn làm người chơi thấy giật là khựng lúc đổi nơi (ra bến Ember 0,77 giây) và nhịp khung.
+- `main.mjs` bỏ bớt khung trên màn tần số cao: 165 Hz chỉ còn 82. Máy khỏe vẫn bị giữ ở 82, nên nhìn kém mượt hơn khả năng.
+- Mọi lớp cảnh, đèn, bóng, sương đều trộn bằng canvas 2D cỡ màn. `anh-sang.mjs` một mình có 27 chỗ đổi cách trộn.
+- Hình giữ trên card ở dạng không nén. Hình nén kiểu card (BC7) nhỏ hơn 4 lần, nhưng chỉ WebGL dùng được.
+
+## Đích, đo trên đúng file đóng gói
+
+| Đo | Đích |
+|---|---|
+| Khung dài nhất lúc đổi nơi (Cửa khí ra bến, vào Cinder, qua sáu phòng, về trạm) | dưới 50 ms |
+| Khung trễ hơn 1,5 lần nhịp màn, 10 phút chơi, có card | dưới 0,5% |
+| Màn 165 Hz, card của Lead | vẽ đủ nhịp màn ở trạm và ngoài trời, nơi nào không kịp thì về nửa nhịp, không nhảy qua lại |
+| Tab sau 10 phút | dưới 900 MB, phút thứ 10 không hơn phút thứ 3 quá 5% |
+| Không có card, 1080p | từ 45 hình mỗi giây |
+
+## Phần A, Dev 5: hết khựng
+
+1. Ghép map và rải lớp nền chạy trong Web Worker, hoặc chia nhỏ tối đa 4 ms mỗi khung. Bắt đầu từ lúc người chơi mở Cửa khí. Map và vị trí mảnh nền y hệt cũ trên 25 seed.
+2. Mọi việc nặng lúc đổi nơi (dựng canvas phụ, viền, bản pha màu đêm, chép hình lên card) đi qua một hàng chờ chung có hạn 4 ms mỗi khung.
+3. Hình nơi kế nạp trước khi qua cửa. Đo bằng cách bay thật qua cửa.
+4. Rác bộ nhớ: tìm các chỗ tạo mảng và đối tượng mới mỗi khung, dùng lại vùng nhớ. Không để lượt dọn rác nào quá 8 ms.
+
+## Phần B, Tech Lead: nhịp khung và bộ vẽ WebGL
+
+1. Nhịp khung: vẽ đủ nhịp màn khi mức 95% thời gian vẽ dưới 60% một nhịp, không thì về nửa nhịp, đổi chậm. Cài đặt có dòng "Tốc độ khung hình": Tự động, 60, Theo màn hình. Camera và người nội suy đều ở mọi nhịp.
+2. Bộ vẽ WebGL cho phần trộn: đưa nền, lớp đèn, bóng, sương, màu đêm vào shader, hình cảnh gộp lô theo tấm ghép. Viết ở thư mục mới `render/gl/`, bản canvas 2D giữ nguyên làm dự phòng khi không có WebGL.
+3. Làm bến Ember trước, một cảnh thôi. So hình cạnh bản canvas (lệch tối đa 3 trên 255 ở 99% điểm ảnh) và so thời gian cả CPU lẫn card. Nhanh hơn từ 1,5 lần hoặc RAM bớt từ 30% thì làm tiếp các nơi còn lại, không thì bỏ và ghi số vì sao.
+4. Khi 3 đạt: thử hình nén BC7 qua KTX2 cho bộ C2 và BEN-EMBER. Soi nét viền và dải màu bằng mắt trước khi áp cho cả bộ.
+5. Hình lúc zoom xa không lấp lánh, lúc cuộn chậm không rung theo từng điểm ảnh.
+
+## Cách làm
+
+- Hai người không sửa chung file. `main.mjs` và `anh-sang.mjs` của Tech Lead, `anh.mjs`, `dan.mjs`, `lop.mjs`, `map/` của Dev 5. Cần sửa file của nhau thì nhắn.
+- Lúc một người đo thì người kia và mọi phiên khác không chạy việc nặng.
+- Đăng từng phần: A1 tới A3 cùng B1 xong là đóng bản 116 và cập nhật Artifact ngay, không chờ WebGL.
