@@ -1661,7 +1661,7 @@
   },
   "BEN-EMBER|L0|000|Dầm giàn phía trạm 1": {
    "type": "room",
-   "file": "canh/BEN-EMBER/561455b4cd7a.webp",
+   "file": "canh/BEN-EMBER/1a73262095aa.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1691,7 +1691,7 @@
   },
   "BEN-EMBER|L0|001|Dầm giàn phía trạm 2": {
    "type": "room",
-   "file": "canh/BEN-EMBER/ad7b5086e91b.webp",
+   "file": "canh/BEN-EMBER/f8f6498b6f2b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1699,7 +1699,7 @@
    ],
    "anchor": [
     4133.23,
-    775
+    774
    ],
    "room": "BEN-EMBER",
    "lop": "L0",
@@ -1711,7 +1711,7 @@
   },
   "BEN-EMBER|L0|002|Dầm giàn phía trạm 3": {
    "type": "room",
-   "file": "canh/BEN-EMBER/1c3da024e165.webp",
+   "file": "canh/BEN-EMBER/ed35b23050b7.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1719,7 +1719,7 @@
    ],
    "anchor": [
     3433.23,
-    268
+    266
    ],
    "room": "BEN-EMBER",
    "lop": "L0",
@@ -1731,7 +1731,7 @@
   },
   "BEN-EMBER|L0|003|Dầm giàn phía trạm 4": {
    "type": "room",
-   "file": "canh/BEN-EMBER/4e56f46c2903.webp",
+   "file": "canh/BEN-EMBER/a658cb2799ed.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1739,7 +1739,7 @@
    ],
    "anchor": [
     2733.23,
-    -230
+    -231
    ],
    "room": "BEN-EMBER",
    "lop": "L0",
@@ -1751,14 +1751,14 @@
   },
   "BEN-EMBER|L0|004|Dầm giàn phía nam 1": {
    "type": "room",
-   "file": "canh/BEN-EMBER/c0309ba51b9c.webp",
+   "file": "canh/BEN-EMBER/580120907f67.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    3656.23,
+    3655.23,
     -91
    ],
    "room": "BEN-EMBER",
@@ -1771,14 +1771,14 @@
   },
   "BEN-EMBER|L0|005|Dầm giàn phía nam 2": {
    "type": "room",
-   "file": "canh/BEN-EMBER/e0a6c961c35b.webp",
+   "file": "canh/BEN-EMBER/76e22f342b9d.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2956.23,
+    2955.23,
     404
    ],
    "room": "BEN-EMBER",
@@ -1791,14 +1791,14 @@
   },
   "BEN-EMBER|L0|006|Dầm giàn phía nam 3": {
    "type": "room",
-   "file": "canh/BEN-EMBER/5ab684aa0eeb.webp",
+   "file": "canh/BEN-EMBER/41f882a0e7b1.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2256.23,
+    2255.23,
     899
    ],
    "room": "BEN-EMBER",
@@ -1811,14 +1811,14 @@
   },
   "BEN-EMBER|L0|007|Dầm giàn phía nam 4": {
    "type": "room",
-   "file": "canh/BEN-EMBER/73be887fd7cb.webp",
+   "file": "canh/BEN-EMBER/9c6adde925ed.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1556.23,
+    1555.23,
     1394
    ],
    "room": "BEN-EMBER",
@@ -1831,14 +1831,14 @@
   },
   "BEN-EMBER|L0|008|Dầm giàn phía nam 5": {
    "type": "room",
-   "file": "canh/BEN-EMBER/f16634be0135.webp",
+   "file": "canh/BEN-EMBER/e8342ca80586.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    856.23,
+    855.23,
     1889
    ],
    "room": "BEN-EMBER",
@@ -1851,15 +1851,15 @@
   },
   "BEN-EMBER|L0|009|Dầm giàn phía nam 6": {
    "type": "room",
-   "file": "canh/BEN-EMBER/68678ee16c92.webp",
+   "file": "canh/BEN-EMBER/e4333745f709.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    156.23,
-    1964
+    155.23,
+    1963
    ],
    "room": "BEN-EMBER",
    "lop": "L0",
@@ -1871,14 +1871,14 @@
   },
   "BEN-EMBER|L0|010|Dầm giàn phía bắc 1": {
    "type": "room",
-   "file": "canh/BEN-EMBER/da10ed0cb00d.webp",
+   "file": "canh/BEN-EMBER/4d7858361dbd.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    3899.23,
+    3898.23,
     3220
    ],
    "room": "BEN-EMBER",
@@ -1891,14 +1891,14 @@
   },
   "BEN-EMBER|L0|011|Dầm giàn phía bắc 2": {
    "type": "room",
-   "file": "canh/BEN-EMBER/6c19a91b8570.webp",
+   "file": "canh/BEN-EMBER/8e11177a0bc8.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    3199.23,
+    3198.23,
     3715
    ],
    "room": "BEN-EMBER",
@@ -1911,14 +1911,14 @@
   },
   "BEN-EMBER|L0|012|Dầm giàn phía bắc 3": {
    "type": "room",
-   "file": "canh/BEN-EMBER/ffe59e502f22.webp",
+   "file": "canh/BEN-EMBER/67a266ed1e34.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2499.23,
+    2498.23,
     3777
    ],
    "room": "BEN-EMBER",
