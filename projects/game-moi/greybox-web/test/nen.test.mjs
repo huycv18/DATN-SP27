@@ -1599,14 +1599,27 @@ test('camera: tâm dừng ở biên cảnh của bến và Cinder, người đi 
   }
 });
 
-test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về phía con trỏ, súng ngắn hay ngắm gần thì không', async () => {
+test('camera: cầm Rifle ngắm ra mép thì trượt chậm vừa đủ thấy cuối tầm, súng ngắn hay ngắm gần thì không', async () => {
   const { truotNgam, createFollow } = await import('../src/core/camera.mjs');
   const cam = createCamera({ x: 0, z: 0, size: 5.7, smoothTime: 0.25, deadZone: 1 });
   const p = { x: 0, z: 0 };
   const ngam = (x) => ({ aimActive: true, aimX: x, aimZ: 0 });
   assert.equal(truotNgam(cam, p, ngam(3), 11), null);
   assert.equal(truotNgam(cam, p, ngam(9), 8), null);
-  near(truotNgam(cam, p, ngam(9), 11).x, 2, 1e-9);
+  // Con trỏ ở mép màn: lên trên cần 3,64 u, sang ngang 1,57 u, tầm dài hơn nữa thì dừng ở 4 u.
+  const toi = (sx, sy, tam = 11) => { const w = cam.toWorld(sx, sy); const t = truotNgam(cam, p, { aimActive: true, aimX: w.x, aimZ: w.z }, tam); return t ? Math.hypot(t.x, t.z) : 0; };
+  near(toi(960, 5), 3.64, 0.02);
+  near(toi(1915, 540), 1.57, 0.02);
+  near(toi(960, 5, 14), 4, 1e-9);
+  // Con trỏ đứng yên trên màn thì trượt tới đâu dừng tới đó, không nhảy từ 0 sang hết cỡ.
+  const g = createFollow(cam);
+  g.snap(0, 0);
+  for (const [y, it, nhieu] of [[240, 0, 0.3], [140, 1.5, 3], [30, 3.4, 3.7]]) {
+    for (let i = 0; i < 300; i++) { const w = cam.toWorld(960, y); g.update(0, 0, 0.02, truotNgam(cam, p, { aimActive: true, aimX: w.x, aimZ: w.z }, 11)); }
+    const xa = Math.hypot(cam.x, cam.z);
+    assert.ok(xa >= it && xa <= nhieu, `con trỏ ở y ${y} thì camera lệch ${xa.toFixed(2)} u`);
+  }
+  g.snap(0, 0);
   const f = createFollow(cam);
   f.snap(0, 0);
   f.update(0, 0, 0.02, truotNgam(cam, p, ngam(9), 11));

@@ -5,6 +5,7 @@ import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } fro
 import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
 import { rayCircle, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 
 const states = new WeakMap();
 const fresh = () => ({ cooldown: {}, beam: null, mine: { nodeId: null, ticks: 0 }, noticeTicks: 0, dropSeq: 0, uidSeq: 0, dt: 1 / 50 });
@@ -91,14 +92,17 @@ function aim(ctx) {
 
 const bodyOf = (c) => c.hitRadius ?? c.radius; // thân trúng đạn, khác bán kính va chạm
 
-// Con vật đầu tiên trên đường ngắm, trong tầm và không bị vật cản chắn.
-function firstHit(ctx, range) {
+// Điểm chân có nằm trong khung hình của người bắn không (combat-driftlife.md 37c).
+const trongKhung = (ctx, c) => { const p = ctx.camera?.toScreen(c.x, c.z); return !p || (p.x >= 0 && p.x <= SCREEN_W && p.y >= 0 && p.y <= SCREEN_H); };
+
+// Con vật đầu tiên trên đường ngắm, trong tầm và không bị vật cản chắn. chiThay: bỏ qua con chưa vào khung hình.
+function firstHit(ctx, range, chiThay = false) {
   const me = ctx.player;
   const u = aim(ctx);
   let best = null;
   let bestT = range;
   for (const c of ctx.creatures || []) {
-    if (c.hp <= 0) continue;
+    if (c.hp <= 0 || (chiThay && !trongKhung(ctx, c))) continue;
     const t = rayCircle(me.x, me.z, u.x, u.z, c.x, c.z, bodyOf(c));
     if (t !== null && t <= bestT) { best = c; bestT = t; }
   }
@@ -226,7 +230,7 @@ function mine(ctx, state, id, dt) {
   }
 }
 
-// Phát bắn của trang bị đang cầm. Tether và Stasis mỗi lần nhấn một phát, Rifle và dụng cụ giữ để chạy.
+// Phát bắn của trang bị đang cầm. Súng mỗi lần nhấn một phát, dụng cụ giữ để chạy.
 function use(ctx, state, id, dt) {
   const input = ctx.input;
   if (TOOL_NAMES[id]) {
@@ -235,12 +239,11 @@ function use(ctx, state, id, dt) {
     return;
   }
   state.mine = { nodeId: null, ticks: 0 };
-  const wants = id === RIFLE ? input.fireHeld || input.fire : input.fire;
   const stats = id && weaponStats(ctx, id);
-  if (!wants || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
+  if (!input.fire || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
   state.cooldown[id] = Math.round(Number(stats.FireInterval) / dt);
   if (id === TETHER) { fireTether(ctx, state, stats); return; }
-  const hit = firstHit(ctx, Number(stats.EffectiveRange));
+  const hit = firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE);
   baoBan(ctx, id, hit);
   if (!hit) return;
   if (id === RIFLE) { damage(ctx, state, hit.id, Number(stats.DamagePerHit), RIFLE); return; }

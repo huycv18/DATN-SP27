@@ -66,15 +66,23 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
   return cam;
 }
 
-const TRUOT = 2; // u, camera trượt tối đa
+const TRUOT = 4; // u, camera trượt tối đa (ky-thuat.md luật 35)
+const QUA_TAM = 0.7; // u, để cả thân con vật ở cuối tầm nằm trong khung
 /** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ. tam: tầm súng (u). null là không trượt. */
 export function truotNgam(camera, p, input, tam) {
   if (!input.aimActive || !(tam > 10)) return null; // chỉ Plasma Rifle bắn xa hơn mép màn
   const [dx, dz] = [input.aimX - p.x, input.aimZ - p.z];
   const d = Math.hypot(dx, dz);
-  const mep = (SCREEN_H / 2) / camera.scale() / PX_U / camera.proj().sb; // từ người tới mép trên màn
-  const k = Math.min(1, Math.max(0, (d - mep * 0.55) / (mep * 0.35)));
-  return k ? { x: (dx / d) * TRUOT * k, z: (dz / d) * TRUOT * k } : null;
+  if (!d) return null;
+  // Phần của nửa màn mà một điểm lệch tâm (px) đã đi: 1 là chạm mép.
+  const phan = (x, y) => Math.max(Math.abs(x) / (SCREEN_W / 2), Math.abs(y) / (SCREEN_H / 2));
+  const P = camera.proj();
+  const mep = 1 / (camera.scale() * phan(P.X(dx / d, dz / d), P.Y(dx / d, dz / d))); // u, từ người tới mép màn theo hướng ngắm
+  const can = Math.min(TRUOT, Math.max(0, tam + QUA_TAM - mep));
+  // Theo chỗ con trỏ trên màn, không theo khoảng cách tới người: camera trượt không làm số này đổi nên không nhảy.
+  const tro = camera.toScreen(input.aimX, input.aimZ);
+  const k = can * Math.min(1, Math.max(0, (phan(tro.x - SCREEN_W / 2, tro.y - SCREEN_H / 2) - 0.55) / 0.35));
+  return k ? { x: (dx / d) * k, z: (dz / d) * k } : null;
 }
 
 const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo

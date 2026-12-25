@@ -248,7 +248,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
-  const dungCu = createDungCu(ctx, { calm: giamChuyenDong });
+  const dungCu = createDungCu(ctx, { calm: giamChuyenDong, hinh: (ten) => findImage([ten]) });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
   const voNode = createVoNode({ ctx, makeCanvas, calm: giamChuyenDong, itNhay });
   let gioVe = 0;
@@ -490,7 +490,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
     const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
-    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat); };
+    const cam_ = () => { if (tay && pl.mode !== 'exited') veTayCam(g, cam, pl, tay, giat, dungCu.cua(time)); };
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => troi.phut(g, cam, pl, time, voiXa(cam, pl));
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người

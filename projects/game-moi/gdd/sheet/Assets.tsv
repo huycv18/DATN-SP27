@@ -10,7 +10,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 9	Rig nhân loại và rig Oru (cả game 3 rig, rig trẻ em làm Sau MVP)	MVP	Highest		Nguồn: ho-so-nhan-vat.md mục 7
 10	Clip idle riêng 4 preset người chơi, đứng tại chỗ (MVP 2, cả game 4)	MVP	Medium		Nguồn: ho-so-nhan-vat.md mục 7, cot-truyen.md mục Tính cách bốn hồ sơ mặc định. Chỉ là nền, không gợi vai
 11	Hòm buồng ngủ đông của người đã mất (buồng đóng nắp kín, biển tên trên nắp), 1 asset dùng chung cho mọi buồng tắt	MVP	Low		Nguồn: ho-so-nhan-vat.md mục 7, cot-truyen.md mục 2.7. Dùng chung model buồng ngủ đông, đổi trạng thái tắt. Tên trên biển là chữ của game, không vẽ vào ảnh
-12	Sprite cầm tay 6 trang bị: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter	MVP	Highest		Nguồn: vat-pham.md mục 2.4. Ghép vào tay rig, không cần clip riêng cho từng món. Ba dụng cụ khai thác chung một dáng cầm, khác đầu công cụ và màu tia
+12	Sprite cầm tay 6 trang bị: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter	MVP	Highest		Nguồn: vat-pham.md mục 2.4. Ghép vào tay rig, cầm hai tay, không cần clip riêng cho từng món. Dáng theo art/C/20-vu-khi/hai-tay-v1.png (Lead chốt 25/12). Ba dụng cụ khai thác chung một dáng cầm, khác đầu công cụ và màu tia
 13	Bộ kích nguồn (vật mở cửa khóa ở Station Cinder)	MVP	Medium		Nguồn: vat-pham.md mục 2.4, map.md mục 2.10.1. Một sprite và một icon, không chiếm ô Toolbelt
 14	Driftlife Driftmoth (5 hoạt ảnh: Trôi, Cảnh giác, Tê liệt, Bị bắt, Chết)	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Hiền, màu lạnh, không ra đòn. Ngày và đêm dùng chung
 15	Driftlife Skitter Ray (5 hoạt ảnh: Trôi, Cảnh giác và bỏ chạy, Tê liệt, Bị bắt, Chết)	MVP	High		Nguồn: combat-driftlife.md mục 7. Chạy trốn, không ra đòn. Silhouette khác rõ Driftmoth khi thu nhỏ
@@ -26,9 +26,9 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 25	VFX Plasma Tether lệch: luồng mảnh và chớp, vòng chuyển nét đứt, rung và co lại, chữ Giữ lại và Sắp thoát	MVP	Highest		Nguồn: ux-ui.md mục 2.6. Dùng lại vòng và luồng giữ dây, đổi shader và hiệu ứng
 26	VFX bắt được: con vật thu vào thiết bị, hiện 1 đến 3 sao và kg cộng vào Cargo	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Thu nhỏ sprite bằng code, sao dùng chung với ký hiệu phẩm cấp
 27	VFX Plasma Tether đứt: luồng đứt, vòng vỡ, con vật giật ra	MVP	High		Nguồn: combat-driftlife.md mục 7, ux-ui.md mục 2.6. Dùng lại hình vòng và luồng
-28	VFX Tê liệt của Stasis Gun: đạn choáng, thân co cứng, vòng sáng cạn dần theo thời gian	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Vòng dùng lại hình vòng bắt
+28	VFX Tê liệt của Stasis Gun: kim bay, kim cắm trên thân, tia điện, thân co cứng, vòng sáng cạn dần theo thời gian	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Vòng dùng lại hình vòng bắt
 29	VFX miễn nhiễm Tê liệt: tia nảy ra và dấu miễn nhiễm	MVP	Medium		Nguồn: combat-driftlife.md mục 7. Một dấu dùng chung, loài nào miễn nhiễm chưa quyết
-30	VFX Plasma Rifle: chớp nòng, đạn, tia trúng, dấu hết đạn	MVP	High		Nguồn: combat-driftlife.md mục 2.7. Dùng lại tia trúng của Tether, đổi màu
+30	VFX Plasma Rifle bắn tỉa: chớp nòng lớn, một tia mảnh dài, tia trúng, dấu hết đạn	MVP	High		Nguồn: combat-driftlife.md mục 2.7. Dùng lại tia trúng của Tether, đổi màu
 31	VFX hạ Driftlife: thân còn nguyên, buông lơi, màu xỉn, có viền nhặt	MVP	Highest		Nguồn: combat-driftlife.md mục 7. Không có mảnh vỡ. Dáng chết từng loài đã có hình
 32	VFX Scrapmaw: neo rạn lan và đứt văng, thân chớp xám khi bắn vô hiệu, vỏ bật ra khi lộ lõi, nhịp đập trước khi khép	MVP	Medium		Nguồn: combat-driftlife.md mục 7
 33	VFX bộ đẩy: phụt ngược hướng đẩy khi Bay, phụt ngược hướng trôi kèm bụi băng khi Hãm, vệt mờ 3 khung và phụt lớn khi Lướt, phụt lớn hơn khi túi nặng	MVP	Highest		Nguồn: nguoi-choi.md mục 7. Một cụm hạt khí, đổi hướng và cỡ cho Bay, Phanh, Dash. Thân nghiêng 10 độ bằng code

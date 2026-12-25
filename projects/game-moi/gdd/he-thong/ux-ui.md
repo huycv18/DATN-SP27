@@ -502,7 +502,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T47 | Chẩn đoán chọn đúng module | Yêu cầu Diagnostics đầu tiên | Lưới module, một module bất thường | Chọn module | Chọn đúng | D-C1-04 |
 | T49 | Stasis Gun làm tê liệt, không gây sát thương | Sở hữu Stasis Gun lần đầu | Đổi ô ở Cửa khí | Bắn một Driftlife | Tê liệt 1 con | D-C1-15 |
 | T59 | Loài nhỏ đang tê liệt thì bắt tay được | Lần đầu loài nhỏ tê liệt trong tầm | Một Driftmoth gần đó | Bay tới, giữ Tương tác | Bắt được hoặc hết tê liệt | combat-driftlife.md |
-| T50 | Đạn vũ khí phụ đầy mỗi chuyến, nhặt thêm được | Sở hữu Plasma Rifle lần đầu | Ô đạn trên Toolbelt | Bắn, thấy đạn giảm | Bắn 1 loạt | D-EXP-21 |
+| T50 | Đạn vũ khí phụ đầy mỗi chuyến, nhặt thêm được | Sở hữu Plasma Rifle lần đầu | Ô đạn trên Toolbelt | Bắn, thấy đạn giảm | Bắn 1 phát | D-EXP-21 |
 | T53 | Thất bại giữ 1 đơn vị | Lần đầu thất bại | UI-35, món đắt nhất chọn sẵn | Chọn và xác nhận | Xác nhận | D-EXP-07 |
 | T33 | Ping thay lời nói | Lần đầu có đồng đội trong chuyến | Không dựng riêng | Giữ ping, chọn | Ping 1 lần | C1 |
 | T20 | Ngạt chưa phải là hết | Mình vào trạng thái ngạt (co-op) | UI-34 | Bay tới đồng đội hoặc vùng thoát | Hết ngạt | D-EXP-06 |
@@ -1225,3 +1225,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-24 | Thêm luật hiện icon hàng bán: kèm tên món, bong bóng đơn vẽ món thay vì thùng (mục 7) | GDM duyệt concept vật phẩm 24/12 |
 | 2026-12-24 | 2.14 viết lại theo giao diện mới: bố cục sang `ux-tung-man.md`, bảng màu và phông của D5. 2.1 quy tắc 8: nút chính cam Ember thay Amber. 2.10 thêm T60 đến T63 (PROPOSED) | Lead 2026-12-24, "Duyệt hướng này" |
 | 2026-12-24 | Cảng xoay chéo theo G54 mới, thay hàng máy tới dock ngang màn 1515 px. HCH-06 đổi hình ở 50% và 25% | Lead 2026-12-24 | GDM |
+| 2026-12-25 | GD-116: T50 tắt sau 1 phát thay vì 1 loạt, vì Plasma Rifle thành súng bắn tỉa (2.10) | Lead chốt dáng bảy vũ khí | gd-combat |

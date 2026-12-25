@@ -112,6 +112,16 @@ export function boss(R, p, { rifle = 0, nguoi = 1 } = {}) {
   return { t, oxy: oxy / nguoi + t };
 }
 
+// ---- Plasma Rifle (GD-116) ----
+// Khung hình: ky-thuat.md luật 35. Từ người chơi tới mép màn đo trên mặt phẳng chơi. goc 0 là sang phải màn, 90 là lên trên.
+const KHUNG = { size: 5.7, tiLe: 16 / 9, nghieng: 45, truot: 4, ngam: 0.4 }; // ngam: giây kịp ngắm khi lõi lộ, cùng số với boss()
+export const mepMan = goc => { const a = goc * Math.PI / 180, lon = v => Math.max(1e-9, Math.abs(v)); return Math.min(KHUNG.size * KHUNG.tiLe / lon(Math.cos(a)), KHUNG.size / Math.sin(KHUNG.nghieng * Math.PI / 180) / lon(Math.sin(a))); };
+export function sungTia(v) {
+  const than = Math.max(...Object.values(CS).map(c => c.HitboxRadius)), truot = g => Math.max(0, v.EffectiveRange + than - mepMan(g)); // cả thân con vật phải nằm trong khung
+  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), A = P('BossPart', 'BS-1-LOI', 'VulnerableDurationA'), C = P('BossPart', 'BS-1-LOI', 'VulnerableDurationB');
+  return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, cuaA: nua(A) * v.DamagePerHit, cuaB: nua(C) * v.DamagePerHit, soCua: Math.ceil(loi / (nua(A) * v.DamagePerHit)), loi };
+}
+
 // ---- Chuyến ----
 // Sim chỉ chạy chuyến ban ngày. AllowedPhaseIDs trống là mọi pha.
 const banNgay = e => !e.AllowedPhaseIDs || /Morning|Afternoon/.test(e.AllowedPhaseIDs);
@@ -342,6 +352,7 @@ export function chuong(R, p, mua, o = {}) {
 }
 
 // ---- Kiểm tĩnh ----
+const pc0 = x => Math.round(x * 100) + '%';
 export function kiem() {
   const loi = []; const E = (r, m) => loi.push(`${r}: ${m}`);
   for (const [t, ds] of Object.entries(B)) { const pk = Object.keys(ds[0])[0]; if (!['Ingredient', 'ThamSoDon'].includes(t)) { const s = new Set(); for (const r of ds) { if (s.has(r[pk])) E('V-001', `${t} trùng ${r[pk]}`); s.add(r[pk]); } } }
@@ -361,6 +372,7 @@ export function kiem() {
     if (!co) E('V-014', `${l} Tether ${cap}, ${n} người không bắt được`); if (!sao3) E('V-015', `${l} Tether ${cap}, ${n} người không tới 3 sao`);
   }
   for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-602' && r.DamagePerHit !== 0) E('V-019', 'Stasis Gun phải 0 sát thương');
+  for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-603') { const s = sungTia(r); for (const g of [0, 90, 180, 270]) if (s.truot(g) > KHUNG.truot) E('Rifle', `${r.EquipmentLevelStatsID} tầm ${r.EffectiveRange} vượt mép màn, hướng ${g} độ`); if (s.truotMot > 0.2) E('Rifle', `${r.EquipmentLevelStatsID} trượt một phát mất ${pc0(s.truotMot)} đạn`); if (s.cuaA >= s.loi) E('Rifle', `${r.EquipmentLevelStatsID} phá lõi trong một cửa sổ`); }
   // Enum theo FieldRegistry
   { const dongCsv = l => { const c = []; let t = '', q = false; for (const x of l) { if (x === '"') q = !q; else if (x === ',' && !q) { c.push(t); t = ''; } else t += x; } c.push(t); return c; };
     for (const l of readFileSync(join(DIR, '..', 'FieldRegistry.csv'), 'utf8').split(/\r?\n/)) { const m = dongCsv(l), e = (m.find(x => x.startsWith('enum:')) || '').slice(5).split(','); if (e.length < 2) continue; const co = B[m[1]]; if (co && m[2] in co[0]) for (const r of co) if (r[m[2]] !== '' && r[m[2]] != null && !e.includes(String(r[m[2]]))) E('V-001', `${m[1]}.${m[2]} = ${r[m[2]]} ngoài enum`); } }
@@ -381,12 +393,21 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   const N = +co('--lan', 200), S0 = +co('--seed', 2212), HS = by('PlayerBehavior', 'PlayerBehaviorID'), ra = []; const w = s => ra.push(s), f = (x, n = 1) => x.toFixed(n).replace('.', ','), pc = x => Math.round(x * 100) + '%';
   const lap = fn => Array.from({ length: N }, (_, i) => fn(rng(S0 + i * 7919)));
   w('# Kết quả sim cân bằng chương 1'); w(''); w(`Chạy bằng \`sim/chuong-1.mjs\`, ${N} lần mỗi dòng, seed ${S0}. Số đọc từ \`config/chuong-1/\`. Đây là phép tính trên mô hình, không phải playtest.`); w('');
-  const l = kiem(); w('## 1. Kiểm tĩnh'); w(''); w(l.length ? l.map(x => '- LỖI ' + x).join('\n') : 'Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt).'); w('');
+  const l = kiem(); w('## 1. Kiểm tĩnh'); w(''); w(l.length ? l.map(x => '- LỖI ' + x).join('\n') : 'Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt, tầm và đạn Plasma Rifle).'); w('');
   w('## 2. Nhu cầu vật liệu bắt buộc'); w(''); w('| Việc | kg thô | Vật liệu thô |'); w('|---|---|---|'); const tong = {}; for (const [r, ten] of [['RPR-KH04', 'Khoang neo'], ['RPR-KH05', 'Xưởng'], ['RCP-205', 'Bộ kích nguồn'], ['RPR-KH06', 'Khoang liên lạc'], ['RPR-KH07', 'Cảng'], ['RPR-ENG1', 'Động cơ giai đoạn 1']]) { const o = thoCong(r); for (const k in o) tong[k] = (tong[k] || 0) + o[k]; w(`| ${ten} | ${f(kg(o))} | ${Object.entries(o).map(([k, v]) => v + ' ' + k).join(', ')} |`); } w(`| Tổng | ${f(kg(tong))} | ${Object.entries(tong).map(([k, v]) => v + ' ' + k).join(', ')} |`); w('');
   w('## 3. Bắt sống'); w(''); w('| Loài | Tether | Hồ sơ | Chết | 1 sao | 2 sao | 3 sao | Giây mỗi con | Tally trung bình |'); w('|---|---|---|---|---|---|---|---|---|');
   for (const [lo, c] of [['DL-G01', 1], ['DL-G02', 1], ['DL-G04', 1], ['DL-G05', 2]]) for (const h of ['moi_can_than', 'tb_can_than', 'gioi_can_bang']) { const k = lap(R => bat(R, lo, c, HS[h])), d = b => k.filter(x => x.bac === b).length / N; w(`| ${lo} | ${c} | ${h} | ${pc(d(0))} | ${pc(d(1))} | ${pc(d(2))} | ${pc(d(3))} | ${f(tb(k.map(x => x.t)))} | ${Math.round(tb(k.map(x => giaBac(PROD[LOAI[lo]], x.bac))))} |`); } w('');
   w('## 4. Scrapmaw'); w(''); w('| Hồ sơ | Vũ khí | Số người | Phút P50 | Phút P90 | Oxy mỗi người P50 | Oxy P90 |'); w('|---|---|---|---|---|---|---|');
-  for (const [h, r, n] of [['moi_can_than', 0, 1], ['tb_can_than', 0, 1], ['gioi_can_bang', 0, 1], ['tb_can_than', 1, 1], ['tb_can_than', 0, 2]]) { const k = lap(R => boss(R, HS[h], { rifle: r, nguoi: n })); w(`| ${h} | ${r ? 'Tether và Rifle' : 'Tether cấp 1'} | ${n} | ${f(phan(k.map(x => x.t), .5) / 60)} | ${f(phan(k.map(x => x.t), .9) / 60)} | ${Math.round(phan(k.map(x => x.oxy), .5))} | ${Math.round(phan(k.map(x => x.oxy), .9))} |`); } w('');
+  for (const [h, r, n] of [['moi_can_than', 0, 1], ['tb_can_than', 0, 1], ['gioi_can_bang', 0, 1], ['tb_can_than', 1, 1], ['tb_can_than', 2, 1], ['tb_can_than', 0, 2]]) { const k = lap(R => boss(R, HS[h], { rifle: r, nguoi: n })); w(`| ${h} | ${r ? 'Tether và Rifle cấp ' + r : 'Tether cấp 1'} | ${n} | ${f(phan(k.map(x => x.t), .5) / 60)} | ${f(phan(k.map(x => x.t), .9) / 60)} | ${Math.round(phan(k.map(x => x.oxy), .5))} | ${Math.round(phan(k.map(x => x.oxy), .9))} |`); } w('');
+  { const R1 = EQ.rifle_lv1, R2 = EQ.rifle_lv2, T1 = EQ.tether_lv1, [a, b, c] = [R1, R2, T1].map(sungTia), LO = [['Driftmoth', CS['DL-G01'].MaxHP], ['Skitter Ray', CS['DL-G02'].MaxHP], ['Sting Krill', CS['DL-G04'].MaxHP], ['Arc Eel', CS['DL-G05'].MaxHP], ['Lõi Scrapmaw', a.loi]];
+    w('## 4b. Plasma Rifle'); w(''); w(`Khung hình size ${f(KHUNG.size)}, 16:9, đứng yên. Cần trượt là số u camera phải trượt để cả thân con vật ở cuối tầm (cộng ${f(a.than)} u) nằm trong khung.`); w('');
+    w('| Hướng trên màn | Tới mép (u) | Cần trượt, cấp 1 | Cần trượt, cấp 2 | Còn thấy sau lưng, cấp 1 |'); w('|---|---|---|---|---|');
+    for (const [t, g] of [['Lên, xuống', 90], ['Trái, phải', 0], ['Chéo 45 độ', 45]]) w(`| ${t} | ${f(mepMan(g), 2)} | ${f(a.truot(g), 2)} | ${f(b.truot(g), 2)} | ${f(mepMan(g) - a.truot(g), 2)} |`); w('');
+    w('Số phát trúng để hạ và số giây từ phát đầu tới phát cuối:'); w(''); w('| Mục tiêu | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |'); w('|---|---|---|---|---|');
+    for (const [t, hp] of LO) w(`| ${t} | ${hp} | ${[a, b, c].map(s => `${s.phat(hp)} phát, ${f(s.giay(hp))} giây`).join(' | ')} |`); w('');
+    w(`Lõi lộ, trừ ${f(KHUNG.ngam)} giây kịp ngắm, mọi phát đều trúng:`); w(''); w('| Súng | Sát thương mỗi cửa sổ 2,5 giây | So với Tether | Số cửa sổ để vỡ lõi | Cửa sổ 6 giây |'); w('|---|---|---|---|---|');
+    for (const [t, s] of [['Tether cấp 1', c], ['Rifle cấp 1', a], ['Rifle cấp 2', b]]) w(`| ${t} | ${s.cuaA} | ${f(s.cuaA / c.cuaA)} lần | ${s.soCua} | ${s.cuaB} |`); w('');
+    w('| Rifle | Đạn | Sát thương mỗi phát | Tổng mỗi chuyến | Trượt một phát mất |'); w('|---|---|---|---|---|'); for (const [t, v, s] of [['Cấp 1', R1, a], ['Cấp 2', R2, b]]) w(`| ${t} | ${v.AmmoCapacity} | ${v.DamagePerHit} | ${s.tong} | ${f(s.truotMot * 100)}% đạn |`); w(''); }
   w('## 5. Một chuyến ngoài trời, ban ngày'); w('');
   const DU = { thermal: 1, salvage: 1 }, L = LUOI.dangA, khuCua = d => L.o[[Math.floor(d.x / 40), Math.floor((d.y - L.y0) / 24)]]?.khu, coXa = k => pc(k.filter(x => x.xa === 'Far').length / N), xaToi = k => KHU.map(z => pc(k.filter(x => x.xa === z).length / N)).join(', ');
   w(`Map ${L.ten}, ${taoMap(rng(S0)).beacon.length} Recall Beacon, ${taoMap(rng(S0)).cache.length} Oxygen Cache, ${CUM.length} cụm mốc lớn. Hệ số mật độ Gần, Giữa, Xa: ${KHU.map(z => f(L.heMatDo[z])).join(', ')}. Phần chunk có hazard: ${KHU.map(z => pc(L.tiHaz[z])).join(', ')}. "Khu xa nhất" là phần trăm chuyến chỉ tới Gần, tới Giữa, tới Xa.`); w('');

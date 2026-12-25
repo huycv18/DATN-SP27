@@ -24,7 +24,7 @@ function huong(cam, pl) {
   return { a, x: (b.x - a.x) / L, y: (b.y - a.y) / L };
 }
 
-/** u, ngang từ tay sau tới đầu nòng trên hình: cột "tới đầu nòng" của ban-giao/art/vu-khi-bac-1.md. */
+/** u, ngang từ tay sau tới đầu nòng trên hình: cột "tới đầu nòng" ở vu-khi-bac-1.md của Art. */
 export const NONG = { 'TOL-601': 0.768, 'TOL-602': 0.817, 'TOL-603': 1.094, 'TOL-604': 0.508, 'TOL-605': 0.9, 'TOL-606': 0.746 };
 const DAY = 0.1; // u, hình được đẩy ra trước tay
 const CHUC = Math.tan((14 * Math.PI) / 180); // nòng trên hình chúc xuống 14 độ
@@ -38,8 +38,10 @@ export function dauDungCu(cam, pl, ma) {
   return { x: h.a.x + (h.x * toi - h.y * phia * xuong) * k, y: h.a.y + (h.y * toi + h.x * phia * xuong) * k };
 }
 
-/** Hình dụng cụ xoay theo hướng mặt. Hình gốc quay sang trái. giat: u, súng thụt về phía người. */
-export function veTayCam(g, cam, pl, entry, giat = 0) {
+const TAM_DIA = [-0.489, 0.047]; // u, tâm đĩa cưa tính từ tay sau, vu-khi-bac-1.md
+
+/** Hình dụng cụ xoay theo hướng mặt. Hình gốc quay sang trái. giat: u, súng thụt về phía người. cua: { dia, than, goc } lúc cưa đang quay. */
+export function veTayCam(g, cam, pl, entry, giat = 0, cua = null) {
   const h = huong(cam, pl);
   const k = 108 * cam.scale();
   const s = (k / entry.pxPerU) * CO;
@@ -47,7 +49,15 @@ export function veTayCam(g, cam, pl, entry, giat = 0) {
   g.translate(h.a.x + h.x * (DAY - giat) * k, h.a.y + h.y * (DAY - giat) * k);
   g.rotate(Math.atan2(h.y, h.x) + Math.PI);
   if (h.x > 0) g.scale(1, -1); // quay sang phải thì lật để báng vẫn nằm dưới
-  g.drawImage(entry.img, (-entry.img.width * s) / 2, (-entry.img.height * s) / 2, entry.img.width * s, entry.img.height * s);
+  const dat = (img) => g.drawImage(img, (-img.width * s) / 2, (-img.height * s) / 2, img.width * s, img.height * s);
+  if (cua) {
+    g.save();
+    g.translate(TAM_DIA[0] * k * CO, TAM_DIA[1] * k * CO);
+    g.rotate(cua.goc);
+    dat(cua.dia.img);
+    g.restore();
+  }
+  dat(cua ? cua.than.img : entry.img);
   g.restore();
 }
 
@@ -69,6 +79,65 @@ function tiaLua(g, p, time, mau, k, n = 14) {
   }
   g.globalAlpha = 1;
   g.lineCap = 'butt';
+}
+
+// Salvage Cutter: tia lửa phụt ngược thành quạt, goc là hướng phụt trên màn.
+function quatLua(g, p, time, mau, k, goc) {
+  g.lineCap = 'round';
+  for (let i = 0; i < 20; i++) {
+    const t = (time * 3.4 + i * 0.618) % 1;
+    const a = goc + ((((i * 0.755) % 1) - 0.5) * 1.3);
+    const [r0, r1] = [t * 1.1 * k, (t * 1.1 + 0.22 * (1 - t)) * k];
+    const roi = t * t * 0.45 * k;
+    g.globalAlpha = 1 - t;
+    g.strokeStyle = i % 3 ? mau : '#FFFFFF'; // vật cảnh
+    g.lineWidth = Math.max(1.5, 0.045 * k * (1 - t));
+    path(g, [[p.x + Math.cos(a) * r0, p.y + Math.sin(a) * r0 * 0.8 + roi], [p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1 * 0.8 + roi]]);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  g.lineCap = 'butt';
+}
+
+// Vết cắt nóng đỏ dài dần theo phần đã cắt (0 tới 1), vuông góc với hướng cưa.
+function vetCat(g, p, goc, phan, k) {
+  const dai = 0.45 * k * phan;
+  const [x, y] = [-Math.sin(goc) * dai, Math.cos(goc) * dai];
+  g.lineCap = 'round';
+  for (const [mau, day] of [['#18181C', 0.09], ['#FF7A2C', 0.05], ['#FFE9B0', 0.02]]) { // vật cảnh
+    g.strokeStyle = mau;
+    g.lineWidth = day * k;
+    path(g, [[p.x - x, p.y - y], [p.x + x, p.y + y]]);
+    g.stroke();
+  }
+  g.lineCap = 'butt';
+}
+
+const MUI_KIM = Math.PI - (14 * Math.PI) / 180; // hướng mũi kim trên hình gốc
+function veKim(g, kim, x, y, goc, k) {
+  const s = (k / kim.pxPerU) * CO;
+  g.save();
+  g.translate(x, y);
+  g.rotate(goc - MUI_KIM);
+  g.drawImage(kim.img, (-kim.img.width * s) / 2, (-kim.img.height * s) / 2, kim.img.width * s, kim.img.height * s);
+  g.restore();
+}
+
+// Tia điện chạy quanh thân con đang tê liệt.
+function tiaQuanh(g, x, y, r, time, mau, day) {
+  g.strokeStyle = mau;
+  g.lineWidth = day;
+  const nhip = Math.floor(time * 12);
+  for (let c = 0; c < 2; c++) {
+    const dau = c * Math.PI + nhip * 0.9;
+    g.beginPath(); // path() khép kín hình, ở đây cần đường hở
+    for (let i = 0; i < 7; i++) {
+      const a = dau + i * 0.28;
+      const q = r * (1 + 0.16 * Math.sin(i * 7.3 + nhip * 3.1 + c));
+      g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q * 0.75);
+    }
+    g.stroke();
+  }
 }
 
 // Đầu nòng: chớp hình sao trong khoảng một khung, rồi vài hạt văng về hướng bắn.
@@ -105,12 +174,14 @@ function tia(g, a, b, mau, day) {
 }
 
 /** Hiệu ứng nhớ qua các khung: phát bắn vừa rồi. calm: Giảm chuyển động. */
-export function createDungCu(ctx, { calm }) {
+export function createDungCu(ctx, { calm, hinh = () => null }) {
+  const kimCam = new Map(); // id con trúng Stasis Gun -> { luc, goc }: kim cắm tới khi nó tỉnh
   let ban = null; // phát vừa bắn { luc, ma, so, x, z }: so là dòng RecoilProfile, x z là hướng bắn
   let trung = null; // con vừa trúng { id, luc, x, z }
   let gio = 0;
   ctx.events.on('gear:shot', ({ id, dirX, dirZ, hitId } = {}) => {
     ban = { luc: gio, ma: id, so: ctx.c1?.RecoilProfile?.find((r) => r.RecoilProfileID === id) ?? {}, x: dirX, z: dirZ };
+    if (hitId && id === 'TOL-602') kimCam.set(hitId, { luc: gio, x: dirX, z: dirZ });
     if (hitId) trung = { id: hitId, luc: gio, x: dirX, z: dirZ };
   });
   // 1 lúc bắn, về 0 sau giay.
@@ -132,8 +203,25 @@ export function createDungCu(ctx, { calm }) {
       if (ban) return (ban.so.GunKick ?? 0) * conLai(ban.so.GunTime);
       return ctx.gear?.mining?.nodeId && !calm() ? 0.03 + 0.03 * Math.sin(time * 60) : 0;
     },
+    /** Đĩa cưa đang quay của Salvage Cutter, null là không quay. */
+    cua(time) {
+      if (!ctx.gear?.mining?.nodeId || dungCuCam(ctx) !== 'TOL-606') return null;
+      const [dia, than] = [hinh('TOL-606_dia'), hinh('TOL-606_than')];
+      return dia && than ? { dia, than, goc: calm() ? 0 : -time * 22 } : null;
+    },
     ve(g, cam, pl, time, tam) {
       const k = 108 * cam.scale();
+      const huongMan = (o) => { const [a, b] = [cam.toScreen(0, 0, 0), cam.toScreen(o.x, o.z, 0)]; return Math.atan2(b.y - a.y, b.x - a.x); };
+      const kim = hinh('TOL-602_kim');
+      for (const [id, o] of kimCam) {
+        const c = (ctx.creatures ?? []).find((v) => v.id === id);
+        if (time - o.luc < GIAY_BAN && time >= o.luc) continue; // kim còn đang bay
+        if (!c || c.state !== 'stasis') { kimCam.delete(id); continue; }
+        const p = cam.toScreen(c.x, c.z, 0.5);
+        tiaQuanh(g, p.x, p.y, (c.radius + 0.15) * k, calm() ? 0 : time, TIA['TOL-602'], 0.03 * k);
+        const goc = huongMan(o);
+        if (kim) veKim(g, kim, p.x - Math.cos(goc) * c.radius * 0.8 * k, p.y - Math.sin(goc) * c.radius * 0.8 * k, goc, k);
+      }
       const dau = pl && dauDungCu(cam, pl, dungCuCam(ctx));
       const node = ctx.gear?.mining?.nodeId && ctx.map.nodes.find((n) => n.id === ctx.gear.mining.nodeId && !n.done);
       if (node && dau) {
@@ -142,14 +230,24 @@ export function createDungCu(ctx, { calm }) {
         const L = Math.hypot(p.x - dau.x, p.y - dau.y) || 1;
         const cham = { x: p.x - ((p.x - dau.x) / L) * 0.3 * k, y: p.y - ((p.y - dau.y) / L) * 0.3 * k };
         tia(g, dau, cham, TIA[ma] ?? TIA['TOL-604'], 0.05 * k);
-        tiaLua(g, cham, calm() ? 0.3 : time, TIA[ma] ?? TIA['TOL-604'], k);
+        if (ma === 'TOL-606') {
+          const goc = Math.atan2(p.y - dau.y, p.x - dau.x);
+          vetCat(g, cham, goc, node.maxDurability > 0 ? 1 - node.durability / node.maxDurability : 0, k);
+          quatLua(g, cham, calm() ? 0.3 : time, TIA[ma], k, goc + Math.PI);
+        } else tiaLua(g, cham, calm() ? 0.3 : time, TIA[ma] ?? TIA['TOL-604'], k);
       }
       if (ban && dau && gio - ban.luc < GIAY_BAN) {
         // Vệt đạn ngắn theo hướng ngắm và chớp ở đầu nòng.
         const L = Math.hypot(tam.x - dau.x, tam.y - dau.y) || 1;
         const d = Math.min(L, 3.2 * k);
         g.globalAlpha = 1;
-        tia(g, dau, { x: dau.x + ((tam.x - dau.x) / L) * d, y: dau.y + ((tam.y - dau.y) / L) * d }, TIA[ban.ma] ?? MAU.star, 0.045 * k);
+        if (ban.ma === 'TOL-602' && kim) {
+          // Kim bay từ nòng tới con trúng, trượt thì bay hết 6 u.
+          const c = trung && trung.luc === ban.luc && (ctx.creatures ?? []).find((v) => v.id === trung.id);
+          const den = c ? cam.toScreen(c.x, c.z, 0.5) : { x: dau.x + ((tam.x - dau.x) / L) * 6 * k, y: dau.y + ((tam.y - dau.y) / L) * 6 * k };
+          const t = (gio - ban.luc) / GIAY_BAN;
+          veKim(g, kim, dau.x + (den.x - dau.x) * t, dau.y + (den.y - dau.y) * t, Math.atan2(den.y - dau.y, den.x - dau.x), k);
+        } else tia(g, dau, { x: dau.x + ((tam.x - dau.x) / L) * d, y: dau.y + ((tam.y - dau.y) / L) * d }, TIA[ban.ma] ?? MAU.star, 0.045 * k);
         g.fillStyle = TIA[ban.ma] ?? MAU.star;
         g.beginPath(); g.arc(dau.x, dau.y, 0.09 * k, 0, Math.PI * 2); g.fill();
       }

@@ -327,7 +327,7 @@ export const mau = {
     nhat: ['+3 Mảnh vỏ Cradle (1,5 kg)', '+1 Quặng sắt thiên thạch (1,2 kg)', '+2 Dây cáp đứt (0,8 kg)'],
     o: [
       { so: 1, ten: 'Plasma Tether', dung: false, dan: null }, { so: 2, ten: 'Stasis Gun', dung: false, dan: 0 },
-      { so: 3, ten: 'Plasma Rifle', dung: true, dan: 24 }, { so: 4, ten: 'Salvage Cutter', dung: false, dan: null },
+      { so: 3, ten: 'Plasma Rifle', dung: true, dan: 12 }, { so: 4, ten: 'Salvage Cutter', dung: false, dan: null },
     ],
   }),
   'Đang bay, không có gì mới': { ...GOC, kg: 6.4, moCargo: false, moTen: false, moMucTieu: false, nghi: true },

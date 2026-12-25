@@ -1352,6 +1352,55 @@
    "state": "p2_attack_trai",
    "facing": "trai-duoi"
   },
+  "BS-1_NEO-N_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N_cracked.webp",
+   "pxPerU": 108,
+   "anchorUp": 177.2,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
+  "BS-1_NEO-E_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E_cracked.webp",
+   "pxPerU": 108,
+   "anchorUp": 299.2,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
+  "CORE_phong": {
+   "type": "sprite",
+   "file": "tam-concept/D/CORE_phong.webp",
+   "pxPerU": 162,
+   "anchorUp": 111.7,
+   "base": {
+    "r": 1
+   }
+  },
+  "CORE_phong_charge": {
+   "type": "sprite",
+   "file": "tam-concept/D/CORE_phong_charge.webp",
+   "pxPerU": 162,
+   "anchorUp": 111.7,
+   "base": {
+    "r": 1
+   },
+   "state": "charge"
+  },
+  "CORE_phong_fire": {
+   "type": "sprite",
+   "file": "tam-concept/D/CORE_phong_fire.webp",
+   "pxPerU": 162,
+   "anchorUp": 111.7,
+   "base": {
+    "r": 1
+   },
+   "state": "fire"
+  },
   "POD-INGRID": {
    "type": "sprite",
    "file": "tam-concept/D/POD-INGRID.webp",
@@ -27457,55 +27506,6 @@
     -74
    ],
    "mon": 26
-  },
-  "BS-1_NEO-N_cracked": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_NEO-N_cracked.webp",
-   "pxPerU": 108,
-   "anchorUp": 177.2,
-   "base": {
-    "r": 0.6
-   },
-   "state": "cracked"
-  },
-  "BS-1_NEO-E_cracked": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_NEO-E_cracked.webp",
-   "pxPerU": 108,
-   "anchorUp": 299.2,
-   "base": {
-    "r": 0.6
-   },
-   "state": "cracked"
-  },
-  "CORE_phong": {
-   "type": "sprite",
-   "file": "tam-concept/D/CORE_phong.webp",
-   "pxPerU": 162,
-   "anchorUp": 111.7,
-   "base": {
-    "r": 1
-   }
-  },
-  "CORE_phong_charge": {
-   "type": "sprite",
-   "file": "tam-concept/D/CORE_phong_charge.webp",
-   "pxPerU": 162,
-   "anchorUp": 111.7,
-   "base": {
-    "r": 1
-   },
-   "state": "charge"
-  },
-  "CORE_phong_fire": {
-   "type": "sprite",
-   "file": "tam-concept/D/CORE_phong_fire.webp",
-   "pxPerU": 162,
-   "anchorUp": 111.7,
-   "base": {
-    "r": 1
-   },
-   "state": "fire"
   }
  },
  "use": {
@@ -29194,6 +29194,9 @@
   "hold:TOL-602": [
    "TOL-602"
   ],
+  "TOL-602_kim": [
+   "TOL-602_kim"
+  ],
   "hold:TOL-603": [
    "TOL-603"
   ],
@@ -29205,6 +29208,12 @@
   ],
   "hold:TOL-606": [
    "TOL-606"
+  ],
+  "TOL-606_dia": [
+   "TOL-606_dia"
+  ],
+  "TOL-606_than": [
+   "TOL-606_than"
   ],
   "hold:TOL-401": [
    "TOL-401"

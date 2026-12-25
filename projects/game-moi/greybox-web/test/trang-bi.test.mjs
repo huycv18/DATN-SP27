@@ -91,7 +91,7 @@ const don = (ctx, hit = {}) => ctx.events.emit('creature:hit', { id: 'x', type: 
 test('Toolbelt: ô 1 luôn là Tether, đổi ô bằng số và con lăn, bỏ qua ô trống, đạn nạp đầy', () => {
   const ctx = tao({ game: { loadout: ['TOL-604', 'TOL-602', null, 'TOL-603'] } });
   assert.deepEqual(ctx.gear.slots, ['TOL-601', 'TOL-602', null, 'TOL-603']);
-  assert.deepEqual(ctx.gear.ammo, { 'TOL-602': 6, 'TOL-603': 24 });
+  assert.deepEqual(ctx.gear.ammo, { 'TOL-602': 6, 'TOL-603': 12 });
   cam(ctx, 3);
   assert.equal(ctx.gear.active, 0);
   cam(ctx, 4);
@@ -259,16 +259,27 @@ test('Arc Eel tê liệt cũng không bắt tay được', () => {
   assert.notEqual(ctx.player.prompt?.type, 'hand');
 });
 
-test('Plasma Rifle: giữ là bắn mỗi 0,4 giây, 8 sát thương, trừ đạn', () => {
+test('Plasma Rifle: mỗi lần nhấn một phát, giữ không bắn tiếp, cách nhau 1,5 giây, 16 sát thương, trừ đạn', () => {
   const ctx = tao({ creatures: [con('eel')] });
   cam(ctx, 3);
   chay(ctx, 1, ban);
-  chay(ctx, 40, giu);
-  assert.equal(ctx.creatures[0].hp, 80 - 8 * 3);
-  assert.equal(ctx.gear.ammo['TOL-603'], 21);
   chay(ctx, 200, giu);
+  assert.equal(ctx.creatures[0].hp, 80 - 16, 'giữ không bắn tiếp');
+  chay(ctx, 1, ban);
+  chay(ctx, 60, {});
+  chay(ctx, 1, ban);
+  assert.equal(ctx.creatures[0].hp, 80 - 16 * 2, 'chưa đủ 1,5 giây');
+  assert.equal(ctx.gear.ammo['TOL-603'], 10);
+  for (let i = 0; i < 3; i++) { chay(ctx, 76, {}); chay(ctx, 1, ban); }
   assert.equal(ctx.creatures.length, 0);
   assert.equal(ctx.drops[0].specimen.live, false);
+});
+
+test('Plasma Rifle: con vật còn ngoài khung hình thì không trúng, súng khác không xét', () => {
+  const thu = (x, o = 3) => { const ctx = tao({ creatures: [con('eel', 106)] }); ctx.camera = { toScreen: () => ({ x, y: 540 }) }; cam(ctx, o); chay(ctx, 1, ban); return ctx.creatures[0].hp; };
+  assert.equal(thu(1921), 80);
+  assert.equal(thu(1919), 64);
+  assert.ok(thu(1921, 1) < 80);
 });
 
 const khoang = (them = {}) => ({
@@ -365,8 +376,8 @@ test('giật lùi: mỗi súng một quãng, Rifle 3 giây không quá 0,9 u, gi
   };
   gan(lui(1).xa, 0.06, 0.02);
   gan(lui(2).xa, 0.28, 0.03);
-  gan(lui(3).xa, 0.10, 0.02);
-  const lien = lui(3, {}, 3);
+  gan(lui(3).xa, 0.38, 0.03);
+  const lien = lui(3, {}, 3, { fire: true });
   assert.ok(lien.xa > 0.5 && lien.xa <= 0.9, `Rifle 3 giây lùi ${lien.xa}`);
   assert.ok(Math.abs(lien.z) < 1e-6);
   // Đang giữ phím bay thì đẩy còn một nửa: so vận tốc ngay sau phát bắn.

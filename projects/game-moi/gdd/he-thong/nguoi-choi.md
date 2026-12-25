@@ -183,6 +183,8 @@ Ví dụ: "Tôi còn 1 kg, gặp con 3 sao nặng hơn. Tôi thả chồng phế
 6. Đổi chỗ ngoài map, trang bị trùng, cấp của trang bị nhặt được, và Keep One Item có áp cho trang bị mới hay không: TBD-16.
 7. Unlock, Blueprint, công thức dùng chung cả nhóm. Trang bị chế được, quyền sở hữu, cấp nâng cấp và Loadout riêng từng người (LOCKED D-EXP-43). Mở công thức không tự phát trang bị cho người khác.
 8. Dụng cụ không tốn Oxy. Trang bị đã sở hữu không mất khi thất bại.
+9. Mọi trang bị cầm hai tay, trừ Bộ kích nguồn. Chỉ là dáng: tốc độ bay, Dash, ngắm và mọi thao tác không đổi (LOCKED hướng dáng, Lead 2026-12-25, `vat-pham.md` E7).
+10. Plasma Rifle mỗi lần nhấn một phát (PROPOSED, `combat-driftlife.md` luật 37b).
 
 #### 2.4.3 Plasma Tether: thao tác người chơi
 
@@ -576,3 +578,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-24 | Lead chốt sau khi bay thử: camera size 6,5 (2.7b và mục 5 tính lại), thân quay theo hướng bay và chỉ quay về con trỏ khi dùng trang bị (luật 2, 6, bảng phím), dòng đẩy rìa map không tính vào trần lực ngoài 12 u/s (luật 8) | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D: 7c bỏ số hướng vẽ sprite và lật gương, thay bằng model quay theo hướng | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Camera size 5,7 (PROPOSED): công thức ngắm, tốc độ trên màn (2.7b, mục 5). Dáng đã dựng ghi ở `ho-so-nhan-vat.md` mục 7 | Lead thấy nhân vật nhỏ ở 6,5 | gd-tech |
+| 2026-12-25 | GD-116: cầm hai tay, Plasma Rifle mỗi lần nhấn một phát (2.4.2). Tốc độ bay và Dash không đổi | Lead chốt dáng bảy vũ khí | gd-combat |

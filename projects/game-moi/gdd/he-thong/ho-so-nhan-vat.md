@@ -280,13 +280,15 @@ Dáng đã dựng trên bản web (đợt 26, dựng bằng khớp, hòa giữa 
 | 3 Hãm | Chân đưa ra trước, tay dang |
 | 4 Lướt | Duỗi thẳng, tay ép sát người, vòi phụt dài |
 | 5 Nhặt | Với tay tới vật |
-| 6 Khai thác | Khoan: hai tay ghì, rung nhỏ. Cắt: một tay cắt, tay kia che mặt |
-| 7 Bắn vũ khí | Thân ngả ra sau, tay co, mạnh theo súng (`vat-pham.md` 2.4) |
+| 6 Khai thác | Hai tay ghì cả ba món. Khoan: rung nhỏ. Thermal Cutter: kéo lưỡi nung theo đường dài. Salvage Cutter: đè đĩa cưa xuống, người rung theo đĩa |
+| 7 Bắn vũ khí | Hai tay giữ súng, thân ngả ra sau, tay co, mạnh theo súng (`vat-pham.md` 2.4). Plasma Rifle tì vai, ngả mạnh nhất |
 | 8 Kéo vật | Người đổ về trước, tay vòng ra sau giữ dây, chân đạp |
 | 9 Kích Recall | Giơ tay lên cao |
 | 12 Trúng đòn | Gập bụng 0,25 giây, bật theo hướng đòn |
 | 13 Ngạt | Hai tay ôm, người run |
-| 17 Bắn Plasma Tether | Hai chân đạp, người ngả sau, căng dần theo thanh bắt |
+| 17 Bắn Plasma Tether | Súng phóng vác ngang hông, hai tay giữ, hai chân đạp, người ngả sau, căng dần theo thanh bắt |
+
+Mọi trang bị cầm hai tay, trừ Bộ kích nguồn (LOCKED hướng dáng, Lead 2026-12-25). Dáng hai tay của clip 6, 7, 17 chưa dựng trên bản web. Các clip khác giữ dáng đã dựng, món đang cầm nằm ở tay sau (PROPOSED).
 
 Ở cảng: đứng thì có thở, bưng thùng thì ngả lưng và bước ngắn, giao hàng thì đưa hai tay ra. Chưa dựng riêng: 10 Chia Oxy, 11 Trao đồ, 14 Được cứu, 15 Gục, 16 Ping.
 
@@ -432,3 +434,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-24 | Việt, Niamh, Daskel, Maro theo hình mới của nhánh Art: Niamh 0,94 u, tóc thả qua gối. Việt bỏ túi đùi. The Wardens đổi sang tông tối xanh tím nhấn lục. Maro lộ mặt 1,8 u, áo cải trang mận chín | Lead: "Lấy các bản art mới đi nhé" | GDM |
 | 2026-12-24 | Đồ ngoài không gian theo hình mới của nhánh Art: phụ kiện của Niamh xám than, hồng trên vải trầm hơn màu slot giao diện | Lead: "Oke follow theo Art mới nhé", "sửa lại hết đi cho đồng bộ" | GDM |
 | 2026-12-24 | Dáng đã dựng trên bản web khớp danh sách clip (mục 7). Cỡ trên màn theo camera 5,7 | Đợt 26 phần D | gd-tech |
+| 2026-12-25 | GD-116: dáng cầm hai tay cho clip 6, 7, 17 (mục 7) | Lead chốt dáng bảy vũ khí | gd-combat |

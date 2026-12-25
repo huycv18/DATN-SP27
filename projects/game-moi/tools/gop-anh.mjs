@@ -45,7 +45,10 @@ if (images['ENV-20_vach_on']) Object.assign(use, { 'cinder:den': ['ENV-20_vach_o
 if (images['SLV-111']) use.Container = ['SLV-111'];
 if (images['SLV-112']) use['BOX-C6'] = ['SLV-112']; // kho gia cố, mở được sau trận boss
 // Dụng cụ trên tay.
-for (const ten of Object.keys(images)) if (/^TOL-\d+$/.test(ten)) use[`hold:${ten}`] = [ten];
+for (const ten of Object.keys(images)) {
+  if (/^TOL-\d+$/.test(ten)) use[`hold:${ten}`] = [ten];
+  if (/^TOL-\d+_(kim|dia|than)$/.test(ten)) use[ten] = [ten]; // hình rời: kim Stasis Gun, đĩa và thân Salvage Cutter
+}
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
 for (const lop of ['L0', 'L2', 'L3']) delete use[lop];
 // Hình chưa khóa nào trỏ tới thì để ngoài bảng, trang khỏi phải tải.

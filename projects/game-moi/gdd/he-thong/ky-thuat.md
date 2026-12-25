@@ -294,7 +294,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
    - Ở 1920 x 1080, size 5,7 (PROPOSED, Lead chưa chốt mức): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
    - Điều khiển theo trục màn: phím phải đi (+X, -Z), phím lên đi (+X, +Z), đã chuẩn hóa. Chi tiết ở [nguoi-choi.md](nguoi-choi.md) 2.7b.
    - Bay dọc màn trông chậm hơn bay ngang khoảng 0,71 lần vì mặt phẳng nghiêng. Không bù tốc độ, để khoảng cách giữ đúng u.
-    - Đang cầm súng tầm trên 10 u (Plasma Rifle) và ngắm gần mép màn thì camera trượt về phía con trỏ, tối đa 2 u. Buông ra thì trượt về.
+    - Đang cầm súng tầm trên 10 u (Plasma Rifle) và ngắm gần mép màn thì camera trượt về phía con trỏ, vừa đủ để điểm cuối tầm cộng 0,7 u nằm trong khung, tối đa 4 u. Tầm 11 u thì trượt 3,64 u khi ngắm lên hoặc xuống, 1,57 u khi ngắm sang ngang (PROPOSED). Tính theo vị trí con trỏ trên màn, không theo khoảng cách từ người tới con trỏ, nếu không camera sẽ nhảy thay vì trượt. Buông ra thì trượt về.
     - Trạm Ember và Station Cinder cũng dùng size 5,7. Cảng giữ size 6,5 để ba tàu vừa một màn.
 36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 95 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 67 px trên màn.
 36b. **Bóng theo khoảng cách:** công thức ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.3. Cách làm:
@@ -593,3 +593,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Niamh cao 0,94 u, ra 78 px trên màn 1080p | Lead lấy bản hình mới, `ho-so-nhan-vat.md` | GDM |
 | 2026-12-24 | Luật 43: cảng đặt theo trục X, Z, bỏ GameObject xoay Y 45 độ, điều kiện vừa một màn là dài cộng sâu không quá 21 u | Lead chốt xoay chéo cảng | GDM |
 | 2026-12-24 | Camera ngoài không gian, trạm và Cinder size 5,7 thay 6,5 (PROPOSED), cảng giữ 6,5, trượt theo Rifle tối đa 2 u (2.6 và các chỗ dẫn) | Lead: "nhân vật giờ lại hơi nhỏ" | gd-tech |
+| 2026-12-25 | GD-116: camera trượt theo Plasma Rifle vừa đủ thấy cuối tầm, tối đa 4 u thay 2 u (luật 35, PROPOSED) | Tầm 11 u vượt mép trên và mép dưới 8,06 u | gd-combat |

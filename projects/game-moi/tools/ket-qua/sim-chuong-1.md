@@ -4,7 +4,7 @@ Chạy bằng `sim/chuong-1.mjs`, 200 lần mỗi dòng, seed 2212. Số đọc 
 
 ## 1. Kiểm tĩnh
 
-Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt).
+Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt, tầm và đạn Plasma Rifle).
 
 ## 2. Nhu cầu vật liệu bắt buộc
 
@@ -42,8 +42,42 @@ Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sa
 | moi_can_than | Tether cấp 1 | 1 | 1,6 | 1,8 | 184 | 210 |
 | tb_can_than | Tether cấp 1 | 1 | 1,5 | 1,6 | 146 | 171 |
 | gioi_can_bang | Tether cấp 1 | 1 | 1,3 | 1,4 | 114 | 127 |
-| tb_can_than | Tether và Rifle | 1 | 0,9 | 1,0 | 93 | 111 |
+| tb_can_than | Tether và Rifle cấp 1 | 1 | 1,0 | 1,1 | 98 | 120 |
+| tb_can_than | Tether và Rifle cấp 2 | 1 | 0,9 | 1,0 | 95 | 115 |
 | tb_can_than | Tether cấp 1 | 2 | 1,2 | 1,3 | 99 | 110 |
+
+## 4b. Plasma Rifle
+
+Khung hình size 5,7, 16:9, đứng yên. Cần trượt là số u camera phải trượt để cả thân con vật ở cuối tầm (cộng 0,7 u) nằm trong khung.
+
+| Hướng trên màn | Tới mép (u) | Cần trượt, cấp 1 | Cần trượt, cấp 2 | Còn thấy sau lưng, cấp 1 |
+|---|---|---|---|---|
+| Lên, xuống | 8,06 | 3,64 | 3,64 | 4,42 |
+| Trái, phải | 10,13 | 1,57 | 1,57 | 8,57 |
+| Chéo 45 độ | 11,40 | 0,30 | 0,30 | 11,10 |
+
+Số phát trúng để hạ và số giây từ phát đầu tới phát cuối:
+
+| Mục tiêu | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |
+|---|---|---|---|---|
+| Driftmoth | 10 | 1 phát, 0,0 giây | 1 phát, 0,0 giây | 4 phát, 2,4 giây |
+| Skitter Ray | 20 | 2 phát, 1,5 giây | 1 phát, 0,0 giây | 7 phát, 4,8 giây |
+| Sting Krill | 10 | 1 phát, 0,0 giây | 1 phát, 0,0 giây | 4 phát, 2,4 giây |
+| Arc Eel | 80 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 27 phát, 20,8 giây |
+| Lõi Scrapmaw | 75 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 25 phát, 19,2 giây |
+
+Lõi lộ, trừ 0,4 giây kịp ngắm, mọi phát đều trúng:
+
+| Súng | Sát thương mỗi cửa sổ 2,5 giây | So với Tether | Số cửa sổ để vỡ lõi | Cửa sổ 6 giây |
+|---|---|---|---|---|
+| Tether cấp 1 | 9 | 1,0 lần | 9 | 21 |
+| Rifle cấp 1 | 32 | 3,6 lần | 3 | 64 |
+| Rifle cấp 2 | 40 | 4,4 lần | 2 | 80 |
+
+| Rifle | Đạn | Sát thương mỗi phát | Tổng mỗi chuyến | Trượt một phát mất |
+|---|---|---|---|---|
+| Cấp 1 | 12 | 16 | 192 | 8,3% đạn |
+| Cấp 2 | 15 | 20 | 300 | 6,7% đạn |
 
 ## 5. Một chuyến ngoài trời, ban ngày
 

@@ -131,7 +131,7 @@ Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 s
 - Trang bị nhặt được trong chuyến dùng ngay và mang về để sở hữu lâu dài. Chỉ thành sở hữu khi thoát thành công, nhặt trùng món đã có thì không tự lên cấp (I-CFG-09, PROPOSED). Đổi chỗ, chuyển cho đồng đội, và có được chọn làm món giữ khi thất bại hay không: TBD (TBD-16).
 - Trang bị đã sở hữu không có độ bền, không mất khi thất bại.
 
-**E3. Đạn (D-EXP-21. LOCKED).** Plasma Tether không giới hạn đạn. Vũ khí phụ nạp đầy miễn phí đầu mỗi Expedition. Hết đạn thì không bắn được tới khi nhặt đạn trên map. Đổi ô không nạp lại. Số đạn đầu chuyến: Stasis Gun 6, Plasma Rifle 24. Mỗi hộp đạn nhặt được cho 2 và 8 (PROPOSED).
+**E3. Đạn (D-EXP-21. LOCKED).** Plasma Tether không giới hạn đạn. Vũ khí phụ nạp đầy miễn phí đầu mỗi Expedition. Hết đạn thì không bắn được tới khi nhặt đạn trên map. Đổi ô không nạp lại. Số đạn đầu chuyến: Stasis Gun 6, Plasma Rifle 12. Mỗi hộp đạn nhặt được cho 2 và 4 (PROPOSED).
 
 **E4. Nâng cấp tuyến tính (K30, D-EXP-44, D-C1-17. LOCKED).** Mỗi trang bị tăng cấp theo một đường, không chia nhánh, không phân điểm. Chương 1 mỗi track có một mốc đáng kể (lên cấp 2), chương sau có thể thêm cấp. Cấp nâng cấp trang bị là của riêng từng người.
 
@@ -148,12 +148,24 @@ Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 s
 | Trang bị | Cấp 1 | Cấp 2 | Nhãn |
 |---|---|---|---|
 | Stasis Gun | Damage 0 (LOCKED). Tê liệt 3 giây, nhịp 1,0 giây, tầm 8 u, 6 đạn | Tê liệt 4 giây, nhịp 0,9 giây, tầm 9 u, 8 đạn | PROPOSED |
-| Plasma Rifle | Damage 8, nhịp 0,4 giây, tầm 11 u, 24 đạn | Damage 10, nhịp 0,4 giây, tầm 12 u, 30 đạn | PROPOSED |
+| Plasma Rifle | Damage 16, nhịp 1,5 giây, tầm 11 u, 12 đạn | Damage 20, nhịp 1,5 giây, tầm 11 u, 15 đạn | PROPOSED |
 | Mining Drill, Thermal Cutter, Salvage Cutter | Mining Damage 10 mỗi 0,5 giây, tầm 2 u, bậc 1 | Mining Damage 16 mỗi 0,5 giây, tầm 2,5 u, bậc 2 | PROPOSED |
 
 Stasis dùng lại được không giới hạn số lần (D-EXP-28). Hành vi trong combat và miễn nhiễm theo loài ở [combat-driftlife.md](combat-driftlife.md).
 
 **E6. Chìa.** Bộ kích nguồn (TOL-401) mở cửa khóa nguồn trong Station Cinder. Máy cắt thân tàu (TOL-402, Sau MVP) mở vách vào Cradle Interior. Chìa là mở khóa chung, không chiếm ô Toolbelt, không cần mang theo (REFERENCE).
+
+**E7. Dáng bảy món (LOCKED hướng dáng, Lead 2026-12-25, tờ dáng `art/C/20-vu-khi/hai-tay-v1.png`).** Mọi món cầm hai tay, trừ Bộ kích nguồn. Cầm hai tay không đổi tốc độ bay và Dash.
+
+| Món | Dáng | Lúc dùng thấy gì (PROPOSED) |
+|---|---|---|
+| Plasma Tether | Súng phóng vác hông, ba ngón kẹp ở đầu | Luồng năng lượng bám con vật |
+| Stasis Gun | Súng gây mê, nòng dài, bầu nén dưới nòng, kim có đuôi | Kim bay ra, cắm vào thân, tia điện lan từ kim |
+| Plasma Rifle | Súng bắn tỉa, nòng dài, ống ngắm lớn, báng tì vai | Chớp nòng lớn, một tia mảnh thẳng |
+| Mining Drill | Mũi khoan xoắn lớn | Mũi quay, đá vụn |
+| Thermal Cutter | Lưỡi nung cán dài | Lưỡi đỏ rực, hơi nước |
+| Salvage Cutter | Máy cưa đĩa có tấm chắn | Đĩa quay, tia lửa phun thành quạt, vết cắt dài dần |
+| Bộ kích nguồn | Hộp nguồn xách tay, hai kẹp | Xách một tay, kẹp vào cửa khóa nguồn |
 
 #### Giật lùi khi bắn
 
@@ -161,11 +173,12 @@ Ngoài không gian không có chỗ tựa chân, bắn là bị đẩy ngược 
 
 | Mỗi phát | Plasma Tether | Stasis Gun | Plasma Rifle |
 |---|---|---|---|
-| Người lùi ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,10 u (1,55 u/s) |
-| Súng thụt về rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,10 u trong 0,10 giây |
-| Thân ngả ra sau | 6 độ trong 0,2 giây | 16 độ trong 0,4 giây | 9 độ trong 0,16 giây |
-| Rung màn hình | Không | 5 px trong 0,12 giây | 2 px trong 0,06 giây |
+| Người lùi ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,38 u (3,0 u/s) |
+| Súng thụt về rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,19 u trong 0,30 giây |
+| Thân ngả ra sau | 6 độ trong 0,2 giây | 16 độ trong 0,4 giây | 18 độ trong 0,45 giây |
+| Rung màn hình | Không | 5 px trong 0,12 giây | 6 px trong 0,14 giây |
 
+- Cột Plasma Rifle là số mới (PROPOSED, GD-116), chưa ai chơi thử. Quãng lùi tính như hai súng kia: bình phương lực đẩy chia cho hai lần độ hãm 12 u/s2. Bắn đều tay thì vẫn lùi trung bình 0,25 u mỗi giây như bản cũ.
 - Người lùi là thật, có trong mô phỏng. Đang giữ phím bay thì lực đẩy còn một nửa. Đang Dash thì không lùi.
 - Chặn ở vách như mọi chuyển động khác. Lùi sẽ đưa người vào sát hazard dưới 0,3 u thì bỏ phần lùi, giữ các lớp còn lại.
 - Không làm lệch hướng ngắm, không ngắt thao tác, không tốn Oxy.
@@ -627,12 +640,13 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | Nhặt | Vật bay vào người, kg Cargo nhảy số | Tiếng nhặt cao dần theo độ hiếm | Bấm để nhặt | MVP |
 | Mở hòm | Vòng giữ phím, nắp bật | Tiếng chốt | Giữ để mở | MVP |
 | Đánh node | Nứt dần theo độ bền còn lại, mảnh văng | Tiếng hit, tiếng vỡ | Khoan quặng | MVP |
+| Cắt bằng Salvage Cutter | Đĩa cưa quay, tia lửa phun thành quạt theo chiều đĩa, vết cắt dài dần theo độ bền đã mất | Đĩa cưa rít, trầm xuống khi ăn vào kim loại | Tháo tấm vỏ | MVP, PROPOSED |
 | Thiếu bậc hoặc sai dụng cụ | Tia lửa bật ra, biểu tượng dụng cụ và bậc | Tiếng kim loại chát | Lần đầu chạm | MVP |
 | Cargo đầy | Số kg đỏ, vật nảy ra | Cảnh báo ngắn | Thả đồ | MVP |
 | Chế xong | Vật hiện ngay trên bàn Xưởng | Tiếng máy ngắn | Chế vật liệu đầu tiên | MVP |
 | Phẩm cấp | Cùng model, viền màu, sao, nhãn chữ | - | Chú giải trong Menu | MVP |
 
-Mọi ID trong bảng ITEM và TOOL cần icon 2D. Trang bị 6 món cần sprite cầm tay. Không làm model riêng cho từng cấp phẩm (D-C1-13). Trạng thái quan trọng có hình kèm màu.
+Mọi ID trong bảng ITEM và TOOL cần icon 2D. Trang bị 6 món cần sprite cầm hai tay. Không làm model riêng cho từng cấp phẩm (D-C1-13). Trạng thái quan trọng có hình kèm màu.
 
 ## 7b. Cảm giác
 
@@ -693,3 +707,4 @@ Nghiệm thu (đạt hoặc không):
 | 2026-12-24 | Ghi cỡ hình bảy điểm khai thác chương 1 | GDM duyệt concept vật phẩm 24/12, đo chồng hình trên chunk Xác lớn | GDM |
 | 2026-12-24 | Ba hòm SLV-104, 111, 112 nhỏ lại còn 0,8, 0,75 và 1,1 u | Đồ vật phải đúng tỉ lệ với người (Lead), bảng `ban-giao/art/ti-le-do-vat.md` | GDM |
 | 2026-12-24 | Đợt 26: giật lùi khi bắn, mỗi súng một lực (2.4). Số PROTOTYPE | Lead chơi bản web | gd-tech |
+| 2026-12-25 | GD-116: số Plasma Rifle theo dáng bắn tỉa (E3, E5, giật lùi), thêm E7 dáng bảy món và cách cầm hai tay, hiệu ứng Salvage Cutter là máy cưa đĩa. Luật mở hòm và số Tê liệt không đổi | Lead chốt dáng 25/12 | gd-combat |

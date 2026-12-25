@@ -41,7 +41,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 40	SFX_Container_Open	SFX	Tiếng chốt bật, nắp mở	Giữ đủ để mở một hòm	Một lần	MVP	vat-pham.md mục 7		
 41	SFX_Mine_Drill	SFX	Tiếng khoan quặng khi Mining Drill đánh node, mỗi hit một tiếng	Đang dùng Mining Drill lên node quặng	Lặp	MVP	vat-pham.md mục 7		
 42	SFX_Mine_Thermal	SFX	Tiếng cắt nhiệt xèo, băng rạn	Đang dùng Thermal Cutter lên tảng băng	Lặp	MVP	vat-pham.md mục 7		
-43	SFX_Mine_Salvage	SFX	Tiếng cắt kim loại rít, mối gắn bật	Đang dùng Salvage Cutter lên tấm vỏ hoặc hòm gia cố	Lặp	MVP	vat-pham.md mục 7		
+43	SFX_Mine_Salvage	SFX	Đĩa cưa rít, trầm xuống khi ăn vào kim loại, mối gắn bật	Đang dùng Salvage Cutter lên tấm vỏ hoặc hòm gia cố	Lặp	MVP	vat-pham.md mục 7		
 44	SFX_Mine_Break	SFX	Tiếng vỡ trầm khi node vỡ, loot bung	Node hết độ bền	Một lần	MVP	vat-pham.md mục 7		
 45	SFX_Tool_Wrong	SFX	Tiếng kim loại chát, khác tiếng trúng thường	Dùng sai dụng cụ hoặc thiếu bậc lên node	Một lần	MVP	vat-pham.md mục 7		
 46	SFX_Tether_Fire	SFX	Tiếng phóng luồng plasma ngắn	Bấm dùng Plasma Tether	Một lần	MVP	combat-driftlife.md mục 7		
@@ -50,10 +50,10 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 49	SFX_Tether_Slip	SFX	Âm rung đứt quãng, bíp nhanh khi sắp thoát	Lệch ngắm hoặc quá tầm, còn trong khoảng cứu vãn	Lặp	MVP	combat-driftlife.md mục 7, ux-ui.md mục 2.11		
 50	SFX_Tether_Break	SFX	Tiếng đứt trầm	Hết khoảng cứu vãn, con vật thoát	Một lần	MVP	combat-driftlife.md mục 7		
 51	SFX_Capture_Success	SFX	Âm pốp vui, hợp âm ngắn theo 1 đến 3 sao	Đầy vòng bắt, hoặc bắt tay được loài nhỏ đang tê liệt	Một lần	MVP	combat-driftlife.md mục 7		
-52	SFX_Stun	SFX	Đạn choáng xẹt điện rồi ù nhẹ, tắt khi con vật tỉnh	Stasis Gun trúng, Driftlife vào Tê liệt	Một lần	MVP	combat-driftlife.md mục 7		
+52	SFX_Stun	SFX	Kim cắm phập, xẹt điện rồi ù nhẹ, tắt khi con vật tỉnh	Stasis Gun trúng, Driftlife vào Tê liệt	Một lần	MVP	combat-driftlife.md mục 7		
 53	SFX_Stun_Immune	SFX	Âm dội khi miễn nhiễm Tê liệt	Stasis Gun trúng loài miễn nhiễm	Một lần	MVP	combat-driftlife.md mục 7		
-54	SFX_Stasis_Fire	SFX	Tiếng bắn đạn choáng gọn, trầm	Bắn Stasis Gun	Một lần	MVP	combat-driftlife.md mục 2.7		
-55	SFX_Rifle_Fire	SFX	Tiếng bắn plasma đanh, ngắn	Bắn Plasma Rifle	Một lần	MVP	combat-driftlife.md mục 2.7		
+54	SFX_Stasis_Fire	SFX	Tiếng phụt hơi gọn, trầm, kim bay vút	Bắn Stasis Gun	Một lần	MVP	combat-driftlife.md mục 2.7		
+55	SFX_Rifle_Fire	SFX	Một phát plasma đanh, nặng, có đuôi vang	Bắn Plasma Rifle	Một lần	MVP	combat-driftlife.md mục 2.7		
 56	SFX_Ammo_Empty	SFX	Tiếng cạch khô	Bắn khi hết đạn	Một lần	MVP	ux-ui.md mục 2.6		
 57	SFX_Ammo_Pickup	SFX	Tiếng khớp đạn	Nhặt đạn trên map	Một lần	MVP	combat-driftlife.md mục 2.7		
 58	SFX_Enemy_Alert	SFX	Gầm nhỏ trong cổ, thấp, không chói	Driftlife đổi sang trạng thái Cảnh giác khi thấy người chơi	Một lần	MVP	combat-driftlife.md mục 7		

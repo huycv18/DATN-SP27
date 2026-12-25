@@ -13,7 +13,7 @@ Nhãn LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD đọc theo [khung game](../00
 
 ## Tóm tắt
 
-Người chơi chỉ có một thanh Oxy và luôn mang theo Plasma Tether. Một phát Tether vừa gây sát thương vừa thử bắt. Con vật hết HP thì thành mẫu chết, bắt được khi còn sống thì thành mẫu sống 1 đến 3 sao theo HP còn lại. Vì vậy câu hỏi của mọi cuộc gặp là bắn thêm một phát nữa hay dừng lại và giữ ngắm. Stasis Gun làm con vật tê liệt mà không gây sát thương, Plasma Rifle để hạ nhanh. Chương 1 có 4 loài Driftlife và boss Scrapmaw. 11 loài, 4 đơn vị The Wardens và 4 boss còn lại là Sau MVP, giữ ý tưởng để làm tiếp.
+Người chơi chỉ có một thanh Oxy và luôn mang theo Plasma Tether. Một phát Tether vừa gây sát thương vừa thử bắt. Con vật hết HP thì thành mẫu chết, bắt được khi còn sống thì thành mẫu sống 1 đến 3 sao theo HP còn lại. Vì vậy câu hỏi của mọi cuộc gặp là bắn thêm một phát nữa hay dừng lại và giữ ngắm. Stasis Gun bắn kim làm con vật tê liệt mà không gây sát thương, Plasma Rifle là súng bắn tỉa để hạ từ xa. Chương 1 có 4 loài Driftlife và boss Scrapmaw. 11 loài, 4 đơn vị The Wardens và 4 boss còn lại là Sau MVP, giữ ý tưởng để làm tiếp.
 
 ## Hiện hành
 
@@ -175,10 +175,10 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 |---|---|---|---|---|---|
 | Plasma Tether (TOL-601) | Có, một lần mỗi phát | Có, giữ ngắm | Vô hạn, LOCKED | Mọi lúc. Đủ để qua cả chương 1 | MVP |
 | Stasis Gun (TOL-602) | 0, LOCKED | Mở đường bắt tay cho loài nhỏ | Có hạn, nạp đầy đầu chuyến | Giữ con vật đứng yên, tạo cửa sổ đánh, thoát thân | MVP |
-| Plasma Rifle (TOL-603) | Có, 8 mỗi phát ở cấp 1 (PROPOSED) | Không, chỉ cho mẫu chết | Có hạn, nạp đầy đầu chuyến | Dọn đàn, hạ Arc Eel, đánh lõi boss | MVP |
+| Plasma Rifle (TOL-603) | Có, 16 mỗi phát ở cấp 1 (PROPOSED) | Không, chỉ cho mẫu chết | Có hạn, nạp đầy đầu chuyến | Hạ Arc Eel từ xa, tỉa bớt đàn trước khi chúng tới, đánh lõi boss | MVP |
 | Containment Gun (TOL-607) | TBD-13 | Bắt loài khó, cơ chế TBD-13 | TBD-13 | Loài vượt khả năng Tether | Sau MVP, LOCKED D-C1-15 |
 
-**Stasis Gun**
+**Stasis Gun**: kiểu súng gây mê, bắn kim mang năng lượng (hướng dáng LOCKED, Lead 2026-12-25). Kim chỉ là hình, cách tính trúng và số Tê liệt không đổi (PROPOSED).
 
 33. **Trúng thì con vật vào Tê liệt**: không di chuyển chủ động, không ra đòn, chỉ trôi chậm. Đòn đang trong pha Báo trước bị hủy (PROTOTYPE, InterruptAttackOnStasis). Không mất HP (LOCKED).
 34. **Dùng lại không giới hạn số lần** trên cùng một con (LOCKED D-EXP-28). Phát trúng mới đặt lại đồng hồ về đủ thời gian, không cộng dồn, và không yếu dần theo số lần (PROPOSED I-CFG-06). Thứ chặn việc giữ con vật mãi mãi là số đạn.
@@ -186,7 +186,18 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 36. **Bắt tay**: loài nhỏ đang Tê liệt thì bay tới giữ tương tác để bắt (gói thiết kế, 06 mục 4). Loài phải bật cả hai cờ: StasisHand trong cách bắt và CanCaptureDuringStasis. Hết Tê liệt giữa lúc giữ thì hỏng, con vật trở lại tự do (PROPOSED). Thời gian và tầm bắt tay là TBD-12.
 37. **Hai đường bắt phải cùng có lý do dùng.** Bắt tay không mất HP nên con còn đầy HP luôn ra 3 sao. Đường này được cân bằng bằng đạn hữu hạn, một ô Toolbelt và việc phải áp sát (PROPOSED). Config cho phép đặt ngưỡng HP và cấp riêng cho từng cách bắt nếu nó trội quá.
 
-**Plasma Rifle**: hạ nhanh ở tầm xa hơn hoặc nhịp dày hơn Tether, đổi lấy đạn và mất cơ hội mẫu sống (PROPOSED cho phần tầm và nhịp, TBD-13). Không trận nào bắt buộc phải có (I-C1-14, V-016).
+**Plasma Rifle**: kiểu súng bắn tỉa (hướng dáng LOCKED, Lead 2026-12-25). Xa hơn Tether, chậm, mạnh từng phát, ít đạn, đổi lấy cơ hội mẫu sống (PROPOSED, TBD-13). Không trận nào bắt buộc phải có (I-C1-14, V-016).
+
+37b. **Mỗi lần nhấn là một phát**, giữ nút không bắn tiếp (PROPOSED). Lý do: cả chuyến chỉ có 12 viên, giữ quá tay là mất 8% số đạn.
+37c. **Không bắn được con chưa thấy** (PROPOSED). Ngắm gần mép màn thì camera trượt vừa đủ để cả thân con vật ở cuối tầm nằm trong khung ([ky-thuat.md](ky-thuat.md) luật 35). Con vật có điểm chân còn ngoài khung hình của người bắn thì phát bắn không trúng nó. Phần này lo lúc đang bay nhanh, lúc bật Giảm chuyển động và màn hình tỉ lệ khác.
+37d. **Một phát hạ được Driftmoth và Sting Krill ngay ở cấp 1 là ý đồ** (PROPOSED). Hai loài có 10 HP, nên muốn tránh thì mỗi phát phải dưới 10 sát thương và súng không còn là súng bắn tỉa. Cái giá là mất hẳn mẫu sống của con đó. Hạ một con Sting Krill bằng một phát vẫn làm cả đàn báo động.
+
+| Số phát trúng để hạ (`sim/chuong-1.mjs`) | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |
+|---|---|---|---|---|
+| Driftmoth, Sting Krill | 10 | 1 | 1 | 4 |
+| Skitter Ray | 20 | 2 | 1 | 7 |
+| Arc Eel | 80 | 5 | 4 | 27 |
+| Lõi Scrapmaw | 75 | 5 | 4 | 25 |
 
 **Đạn**
 
@@ -296,6 +307,7 @@ stateDiagram-v2
 67. **Chuyển pha.** Neo thứ ba vỡ thì Scrapmaw rời tổ. Trong lúc chuyển nó miễn sát thương 2 giây (REFERENCE), không ra đòn.
 68. **Pha 2, đánh lõi khi lộ** (LOCKED D-C1-09). Scrapmaw bay và lao vào người chơi. Lõi nằm sau lớp vỏ, chỉ mở theo cửa sổ. Ngoài cửa sổ, đòn vào nó không có tác dụng (PROPOSED). Trong cửa sổ, mọi vũ khí gây sát thương đều được, Tether là đủ.
 69. **Cửa sổ lộ lõi mở bằng hai cách** (PROPOSED). A là cách nền: lõi mở trong pha Hồi sau mỗi cú lao trượt, 2,5 giây. B là cách thưởng: dụ Scrapmaw vào vùng phóng điện của lõi năng lượng phòng, nó khựng và lõi mở 6 giây, mỗi 18 giây phòng phóng được một lần.
+69b. **Pha 2, có vật chắn giữa Scrapmaw và người chơi** (trụ lõi phòng) thì nó đuổi vòng quanh trụ, không ép thẳng vào trụ (PROPOSED, có từ bản Demo 97). Đo trong Demo: bot chỉ dùng Tether cấp 1 hạ Scrapmaw trong 97 đến 99 giây, mất 237 đến 247 Oxy. Chưa có người chơi tay.
 70. **Một điều kiện thắng duy nhất: lõi vỡ** (LOCKED D-C1-10). Không có cách kết khác.
 71. **Loot**: SMP-191 Hạch thủ lĩnh Vành đai ngoài, là vật nhiệm vụ cần cho động cơ giai đoạn 1 (LOCKED D-C1-03), được bảo vệ theo luật 64. Loot thường của Scrapmaw: 6 RES-101 và 2 RES-104 (PROPOSED).
 72. **Không có tổn thất ngoài Oxy khi thua**: ngạt hoặc hết Oxy trong phòng xử theo K2 như mọi nơi.
@@ -317,11 +329,14 @@ Số thử của trận (PROPOSED): mỗi neo 24, lõi 75, reset sau 10 giây kh
 
 | Sim | Phút P50 | Oxy mất mỗi người, P50 và P90 |
 |---|---|---|
-| Mới chơi, Tether cấp 1 | 1,6 | 185 và 215 |
-| Trung bình, Tether cấp 1 | 1,5 | 147 và 168 |
-| Giỏi, Tether cấp 1 | 1,3 | 113 và 128 |
-| Trung bình, Tether và Rifle | 0,9 | 94 và 111 |
+| Mới chơi, Tether cấp 1 | 1,6 | 184 và 210 |
+| Trung bình, Tether cấp 1 | 1,5 | 146 và 171 |
+| Giỏi, Tether cấp 1 | 1,3 | 114 và 127 |
+| Trung bình, Tether và Rifle cấp 1 | 1,0 | 98 và 120 |
+| Trung bình, Tether và Rifle cấp 2 | 0,9 | 95 và 115 |
 | Trung bình, 2 người | 1,2 | 99 và 110 |
+
+Trong một cửa sổ lộ lõi 2,5 giây, Tether cấp 1 gây được 9 sát thương, Rifle 32 ở cấp 1 và 40 ở cấp 2, khi trừ 0,4 giây kịp ngắm và mọi phát đều trúng. Lõi vỡ sau 9, 3 và 2 cửa sổ. Tether vẫn không thừa: ba neo chỉ Tether phá được, và Tether một mình vẫn thắng.
 
 Bình Oxy ban đầu là 330. Người mới vẫn thắng được bằng trang bị cơ bản, nhưng đường từ Ember vào Khoang máy cũng tốn Oxy, nên phần dư mỏng. Đây là điểm phải thử đầu tiên khi có phòng boss.
 
@@ -604,7 +619,7 @@ Dạng công thức là PROPOSED I-CFG-04, 06.
 | E9 | Con đang bị bắt chui sau vật cản L1 | Tính như mất ngắm, Grace Period chạy | PROPOSED |
 | E10 | Con đang bị bắt trôi sau mảnh L0 | Vẫn hợp lệ, viền con vật vẽ đè lên L0 | LOCKED D-MAP-01 cho phần không chặn |
 | E11 | Hết Tê liệt giữa lúc bắt tay | Hỏng, con vật tự do trở lại | PROPOSED |
-| E12 | Bắn Stasis vào con miễn nhiễm | Tia nảy ra, có dấu miễn nhiễm, vẫn tốn đạn | PROPOSED |
+| E12 | Bắn Stasis vào con miễn nhiễm | Kim nảy ra, có dấu miễn nhiễm, vẫn tốn đạn | PROPOSED |
 | E13 | Bốn người bắn Stasis liên tục một con | Được. Chi phí là đạn của cả bốn người | LOCKED D-EXP-28 |
 | E14 | Người kích Recall bị đàn lao tới | Trúng đòn là hủy Recall, theo [nguoi-choi.md](nguoi-choi.md) | REFERENCE |
 | E15 | Người bắt rớt mạng | Cuộc bắt hủy, con vật thoát, giữ HP | PROPOSED |
@@ -679,8 +694,9 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 | Thoát | Luồng đứt, con vật giật ra | Tiếng đứt trầm | MVP |
 | Chết | Thân còn nguyên, buông lơi, màu xỉn, trôi chậm và có viền nhặt | Trầm, tắt dần | MVP |
 | Mức thương tích | Ba mức vết thương đổi đúng ở ngưỡng 70% và 30%, để người chơi đoán số sao | Không | MVP, PROPOSED |
-| Tê liệt | Thân co cứng, vòng sáng tím nhạt cạn dần theo thời gian | Ù nhẹ, tắt khi tỉnh | MVP |
-| Miễn nhiễm Tê liệt | Tia nảy ra, dấu miễn nhiễm | Tiếng dội | MVP |
+| Plasma Rifle bắn | Chớp nòng lớn, một tia mảnh thẳng từ nòng tới chỗ trúng rồi tan. Mỗi phát một tia, không bắn thành chuỗi | Một tiếng đanh, nặng, có đuôi vang | MVP, PROPOSED |
+| Tê liệt | Kim cắm trên thân, tia điện chạy từ kim, thân co cứng, vòng sáng tím nhạt cạn dần theo thời gian. Tỉnh thì kim rơi ra và tan | Kim cắm phập, ù nhẹ, tắt khi tỉnh | MVP |
+| Miễn nhiễm Tê liệt | Kim nảy ra, dấu miễn nhiễm | Tiếng dội | MVP |
 | Neo Scrapmaw rạn, vỡ | Vết rạn lan dần, xúc tu đứt văng | Rạn, rồi gầm | MVP |
 | Bắn thân khi chưa hở | Chớp xám, tia nảy | Tiếng kim loại cụt | MVP |
 | Lõi lộ, lõi khép | Vỏ bật ra, lõi đập sáng nhanh dần trước khi khép | Nhịp đập to dần | MVP |
@@ -752,6 +768,8 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-25 | GD-116: Plasma Rifle thành súng bắn tỉa (2.7 luật 37b đến 37d, bảng số phát), sát thương 8 thành 16, nhịp 0,4 thành 1,5 giây, 24 thành 12 đạn ở cấp 1. Stasis Gun bắn kim (2.7, mục 7). Chép lại số sim Scrapmaw (2.12) | Lead chốt dáng bảy vũ khí 25/12, brief `dot35-so-vu-khi-moi.md` | gd-combat |
+| 2026-12-25 | Luật 69b: Scrapmaw pha 2 đuổi vòng quanh trụ lõi phòng | GDM giao, GD-118 | gd-combat |
 | 2026-12-24 | Chốt màu báo đòn theo loại đòn: hẹp vàng, vùng đỏ. Ghi cỡ Scrapmaw hai pha, càng vung ở đòn quét, màu vòng tê liệt và luồng bắt (2.12, bảng phản hồi) | GDM trả lời Art Lead khi duyệt concept 24/12 | GDM |
 | 2026-12-24 | Luật 66: xúc tu đang căng không chặn người và luồng Tether | Khe giữa vòng quét và vách chỉ 2 u, chặn thì người chơi kẹt ở nửa tây phòng | GDM |
 | 2026-12-23 | Mục 2.12, bảng đòn Scrapmaw: nhịp lao 5 thành 6 giây, nhịp phóng điện 10 thành 18 giây, báo trước quét xúc tu 0,8 thành 1,3 giây. Cột Hồi chiêu đổi tên thành Nhịp | GD-097. Bảng đòn lệch với luật 69 và số sim, báo trước cũ dưới mức tối thiểu của luật 10. GDM duyệt dùng thử | gd-combat |

@@ -157,7 +157,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 | UPG-THC-2 | Thermal Cutter | Từng người | Như trên | Cắt băng nhanh hơn. Vành đai ngoài chưa có băng bậc 2 | 300 | Có | PROPOSED |
 | UPG-SVC-2 | Salvage Cutter | Từng người | Như trên | Mở khả năng: mở được SLV-112 trong Cinder | 400 | Có | PROPOSED |
 | UPG-STA-2 | Stasis Gun | Từng người | Tê liệt 3 lên 4 giây, 6 lên 8 đạn, tầm 8 lên 9 u. Sát thương luôn bằng 0 | Chỉ là số | 400 | Có | PROPOSED |
-| UPG-RIF-2 | Plasma Rifle | Từng người | Sát thương 8 lên 10, 24 lên 30 đạn, tầm 11 lên 12 u | Chỉ là số | 500 | Có | PROPOSED |
+| UPG-RIF-2 | Plasma Rifle | Từng người | Sát thương 16 lên 20, 12 lên 15 đạn, tầm giữ 11 u | Chỉ là số | 500 | Có | PROPOSED |
 
 - Vật liệu từng cấp ở [vat-pham.md](vat-pham.md) mục Nâng cấp.
 - Giá trị trước và sau của Oxy, Cargo, Thruster, Suit do [nguoi-choi.md](nguoi-choi.md) giữ. Chỉ số vũ khí và dụng cụ do [combat-driftlife.md](combat-driftlife.md) và [vat-pham.md](vat-pham.md) giữ.
@@ -612,3 +612,4 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 | 2026-12-24 | Chép lại số sim chương 1 theo map 6 x 4 chunk và mật độ theo khu (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | GDM duyệt mật độ theo khu, `map.md` mục 8 | gd-world |
 | 2026-12-24 | Chép lại số sim chương 1 theo map 12 x 8 chunk (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | `map.md` mục 8 | gd-world |
 | 2026-12-24 | Chép lại số sim chương 1 trên map dáng A, mật độ đợt 26 (3.4, Hiện hành). Không đổi giá, không đổi luật | `tools/ket-qua/sim-chuong-1.md` | gd-tech |
+| 2026-12-25 | GD-116: số nâng cấp Plasma Rifle theo dáng bắn tỉa. Giá không đổi | `config/chuong-1/EquipmentLevelStats.csv` | gd-combat |
