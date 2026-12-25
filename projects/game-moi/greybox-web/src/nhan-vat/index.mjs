@@ -41,6 +41,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
   gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
   gl.setClearColor(0, 0);
+  if (gl.debug) gl.debug.checkShaderErrors = false; // hỏi lỗi shader bắt trình duyệt dừng chờ card, khựng 0,2 giây lần đầu ra ngoài
   const k = taoDoNghe(T);
   const canh = new T.Scene();
   const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
@@ -109,6 +110,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
+    /** Dựng và vẽ thử sẵn cả hai bộ đồ của một người lúc đang mở game, để lần đầu bước ra ngoài không khựng. */
+    dungSan(id) { NUA = NUA_TRON; for (const bo of ['tram', 'ngoai']) { chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 }); if (bo === 'ngoai') { const m = kho.get(`${id}|ngoai`); for (const g of Object.values(m.sung)) g.visible = true; gl.render(canh, ong); for (const g of Object.values(m.sung)) g.visible = false; } } },
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
     // Trả false nếu lúc này không vẽ được, chỗ gọi vẽ trụ.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {

@@ -936,18 +936,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
   const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
   let nenLo = null;
-  // Còn ở trong trạm thì đưa dần tranh quanh bến lên card, mỗi khung một tấm. Dồn vào khung đầu tiên bước ra thì khựng hơn một giây.
-  let hangNap = null;
-  function napTruocBen(map) {
-    const ds = images && map?.spawn && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null;
-    if (!ds) return;
-    if (hangNap?.ban !== images.version) {
-      const [x, y] = [P.X(map.spawn.x, map.spawn.z), P.Y(map.spawn.x, map.spawn.z)];
-      hangNap = { ban: images.version, to: hangNap?.to ?? makeCanvas(1024, 1024), ds: [...new Set([...ds.nen, ...ds.che, ...ds.khac].filter(({ box: b }) => b.x1 > x - 1500 && b.x0 < x + 1500 && b.y1 > y - 1000 && b.y0 < y + 1000).map((d) => d.entry.img))] };
-    }
-    const anh = hangNap.ds.pop();
-    if (anh) hangNap.to.getContext('2d').drawImage(anh, 0, 0);
-  }
   // Đứng ở đâu thì theo ánh sáng nơi đó. Trong Cinder lấy phòng gần nhất, để đứng ở khung cửa không bị hụt sáng.
   const phongSang = (map, p) => (map.zones ?? []).filter((z) => anhSang.noi(z.id)).map((z) => [z.id, Math.hypot(Math.max(z.minX - p.x, 0, p.x - z.maxX), Math.max(z.minZ - p.z, 0, p.z - z.maxZ))]).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
   // Ngoài trời: rời bến thì ánh sáng bến nhường dần cho vùng đang bay trong quãng 6 tới 22 u, nên không có chỗ nào nhảy.
@@ -1096,7 +1084,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         P = ctx.tram.cam.proj();
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         drawOverlays(view);
-        napTruocBen(ctx.map);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
       }

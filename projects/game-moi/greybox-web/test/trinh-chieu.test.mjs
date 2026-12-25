@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from './khung.mjs';
 import { DOAN, doanLuc, cheDo } from '../src/trinh-chieu.mjs';
+import { DOAN_DO, thongKe } from '../src/do-toc-do.mjs';
 
 test('trình chiếu: vòng lặp đi đúng thứ tự cảnh, hết vòng thì về cảnh 1', () => {
   const vong = DOAN.reduce((a, d) => a + d.giay, 0);
@@ -22,4 +23,12 @@ test('trình chiếu: địa chỉ mở màn, bấm phím thì vào chơi một 
   assert.equal(cheDo(co, kho), 'choi');
   assert.equal(cheDo(co, kho), 'chieu');
   assert.equal(cheDo(co, null), 'chieu');
+});
+
+test('đo tốc độ: 20 giây qua ba nơi, số hình tính từ khoảng cách khung, lúc chậm lấy ở 5% khung chậm nhất', () => {
+  assert.equal(DOAN_DO.reduce((s, d) => s + d.giay, 0), 20);
+  assert.equal(DOAN_DO.length, 3);
+  const ms = [...Array(95).fill(16), ...Array(5).fill(100)];
+  assert.deepEqual(thongKe(ms), { hinh: 63, cham: 10, khung: 100 });
+  assert.deepEqual(thongKe([]), { hinh: 0, cham: 0, khung: 0 });
 });

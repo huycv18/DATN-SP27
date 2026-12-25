@@ -15,6 +15,7 @@ import { LOAI } from './game/so-tam.mjs';
 import { tenNang } from './tools/tram.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
 import { cheDo, chayTrinhChieu, choNghi } from './trinh-chieu.mjs';
+import { chayDoTocDo } from './do-toc-do.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
 const SHAPE_URL = '../ban-giao/greybox-web/map-dang-a.json';
@@ -98,7 +99,7 @@ async function main() {
   await Promise.race([loading, new Promise((done) => setTimeout(done, IMAGE_WAIT_MS))]);
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   // Việt và Niamh 3D. Chưa nạp xong hay máy không có WebGL thì vẽ trụ.
-  taoNhanVat({ makeCanvas }).then((nv) => { ctx.render.nhanVat = nv; });
+  taoNhanVat({ makeCanvas }).then((nv) => { nv?.dungSan(nhanVat()); ctx.render.nhanVat = nv; });
   const renderer = createRenderer(canvas, ctx, {
     makeCanvas,
     images,
@@ -107,6 +108,10 @@ async function main() {
   // Màn trình chiếu đồ án: thay cả vòng lặp game, không nạp công cụ, HUD và bản lưu.
   let phien = null;
   try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
+  if (query.has('do-toc-do')) {
+    window.greybox = { ctx, world, renderer, images, doTocDo: chayDoTocDo({ ctx, renderer, images, canvas, makeCanvas }) };
+    return;
+  }
   const che = cheDo(query, phien);
   if (che === 'chieu') {
     window.greybox = { ctx, world, renderer, images, trinhChieu: chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas }) };

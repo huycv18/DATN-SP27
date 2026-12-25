@@ -73,7 +73,8 @@ const kep = (v) => Math.max(0, Math.min(1, v));
 const em = (v) => { const k = kep(v); return k * k * (3 - 2 * k); };
 const giua = (a, b, k) => a + (b - a) * k;
 
-export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua = window }) {
+/** ds: danh sách đoạn. tu: tự chạy theo giờ và bấm phím thì vào chơi, false là chỗ gọi tự bấm từng khung (do-toc-do.mjs). */
+export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua = window, ds = DOAN, tu = true }) {
   const g = canvas.getContext('2d');
   datKieu(cua.document); // chữ Montserrat
   cua.document.fonts?.load(phongCanvas('to'));
@@ -221,12 +222,12 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
   let [dang, sap] = [-1, -1];
   /** Vẽ giây thứ s của vòng lặp. dt: giây từ khung trước. */
   function khung(s, dt) {
-    const { i, t } = doanLuc(s);
-    const d = DOAN[i];
+    const { i, t } = doanLuc(s, ds);
+    const d = ds[i];
     const moi = i !== dang;
     if (moi) truoc.g.drawImage(canvas, 0, 0);
     dang = i;
-    if (sap !== i && d.giay - t < 2) { sap = i; chuanBi(DOAN[(i + 1) % DOAN.length]); }
+    if (sap !== i && d.giay - t < 2) { sap = i; chuanBi(ds[(i + 1) % ds.length]); }
     if (cho.length) lam.g.drawImage(cho.pop(), 0, 0);
     gio += dt;
     ctx.tick = Math.floor(gio / DT);
@@ -237,6 +238,7 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     if (t < MO_DAN) { g.globalAlpha = 1 - t / MO_DAN; g.drawImage(truoc.c, 0, 0); g.globalAlpha = 1; }
   }
 
+  if (!tu) return { khung };
   const vaoChoi = (e) => { if (!(e?.ctrlKey || e?.altKey || e?.metaKey || /^F\d+$/.test(e?.key ?? ''))) sang(cua, 'choi'); };
   cua.addEventListener('keydown', vaoChoi);
   cua.addEventListener('pointerdown', vaoChoi);
