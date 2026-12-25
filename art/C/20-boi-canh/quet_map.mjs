@@ -57,9 +57,9 @@ const may = createServer(async (req, res) => {
     if (ten === 'xong') xong(JSON.parse(b.toString('utf8'))); else if (/^[\w-]+$/.test(ten)) writeFileSync(join(ra, `${ten}.png`), b);
     res.end();
   } else if (va?.TINH?.[req.url]) { res.end(va.TINH[req.url]());
-  } else if (va && req.url.split('?')[0] === va.TEP) {
-    const goc = readFileSync(join(GAME, va.TEP.slice(1)), 'utf8').replace(/\r\n/g, '\n'); res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
-    res.end(va.VA.reduce((t, [a, b]) => { if (t.split(a).length !== 2) throw new Error(`mã đã đổi, không thấy: ${a.slice(0, 50)}`); return t.replace(a, () => b); }, goc));
+  } else if (va?.VA?.[req.url.split('?')[0]]) {
+    const tep = req.url.split('?')[0]; const goc = readFileSync(join(GAME, tep.slice(1)), 'utf8').replace(/\r\n/g, '\n'); res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+    res.end(va.VA[tep].reduce((t, [a, b]) => { if (t.split(a).length !== 2) throw new Error(`mã đã đổi, không thấy: ${a.slice(0, 50)}`); return t.replace(a, () => b); }, goc));
   } else if (tepSang && !cinder && req.url.split('?')[0] === '/greybox-web/src/render/render.mjs') { // chỉ trong lần chụp thử: mọi chỗ ngoài trời đều đọc dòng ánh sáng, tâm là tâm khung
     let m = readFileSync(join(GAME, 'greybox-web/src/render/render.mjs'), 'utf8');
     for (const [a, b] of [[/canhNay && c\.map\?\.spawn && Math\.hypot\([^?]*\) < 14 \? 'BEN-EMBER' : null/, "canhNay ? 'BEN-EMBER' : null"], [/bien: noiSang\.nang \? c\.map\.spawn : null/, 'bien: noiSang.nang ? cam : null']]) { if (!a.test(m)) throw new Error(`render.mjs đã đổi, không thấy ${a}`); m = m.replace(a, b); }

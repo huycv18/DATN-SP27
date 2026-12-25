@@ -1,0 +1,13 @@
+Reference image 1 is a rough grey block-in of TWO separate views of a 2.5D isometric space salvage game, placed side by side, left half and right half. Both show the place where an entrance lane opens into the hollow belly of a gigantic dead ship: the lane floor ends and the wide belly floor with its long low frames begins.
+Reference image 2 is a finished view of the two lanes a little further out. Reference image 3 is a finished view of the belly.
+
+KEEP exactly in place, same size, same angle, in both halves: the lane tiles and low sills, the pipe rails, the broken posts, every low frame and where it ends, the thin rods, the floor seams.
+MATERIALS: copy reference images 2 and 3 exactly: pale violet grey steel, riveted plates, dark indigo violet hull floor in two close tones, orange rust on torn edges, thin cables, small caged lamps, clean dark navy ink outlines.
+IMPORTANT ABOUT HEIGHT: along the middle the keel and the ribs are LOW, almost flush with the floor, like strong frames inlaid in the deck: very thin side face, top face only a little lighter than the floor, thin quiet outline. Towards the outer ends each rib becomes thicker, paler, gets a tall side face with lightening holes and really rises and curves up. That change from flat to standing must be clearly visible.
+- Low frames that end near the lane: cut off cleanly by a torch long ago, flat stubs only as high as the floor plates, a little orange rust on the cut. They do not rise. Only the frames that rise in the block-in rise.
+- Between the lane and the frames: whole, calm floor plates in two close tones, scrape marks leading from the lane into the belly, fine rivets, a faded orange guide line. No holes, no crates, no hatch, no objects: this is the flight path.
+- The lane floor melts into the belly floor at its inner end, no step.
+LIGHT: dim, a faint pale cold light from the lane side fading into the dark belly. No lit lamps, no glow.
+CAMERA LOCK: same orthographic isometric camera, no perspective, no horizon, same crop. Wide 16:9, filled edge to edge.
+STYLE: flat matte colors with two or three tones, subtle paper grain, dim and quiet interior, no strong glow.
+No real bones, no flesh, no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no split line.

@@ -1,0 +1,13 @@
+Reference image 1 is a rough grey block-in of TWO separate views of a 2.5D isometric space salvage game, placed side by side, left half and right half. Both show an entrance lane cut through the thick torn side of a gigantic dead ship into its hollow belly. In the left half the lane comes in from the upper left, in the right half it leaves to the lower right.
+Reference image 2 is a finished view of the inside of the same belly.
+
+KEEP exactly in place, same size, same angle: the lane floor with its tiles and low sills, the two pipe rails, the short broken posts on both sides, the ribs, the floor seams, in both halves.
+MATERIALS: copy reference image 2 exactly: pale violet grey steel, riveted plates, dark indigo violet hull floor in two close tones, orange rust on torn edges, thin cables, small caged lamps, clean dark navy ink outlines.
+IMPORTANT ABOUT HEIGHT: along the middle the keel and the ribs are LOW, almost flush with the floor, like strong frames inlaid in the deck: very thin side face, top face only a little lighter than the floor, thin quiet outline. Towards the outer ends each rib becomes thicker, paler, gets a tall side face with lightening holes and really rises and curves up. That change from flat to standing must be clearly visible.
+- Lane floor: worn steel deck plates, the low sills are flat door tracks with faded orange stripes, scrape marks along the way in. No objects on the lane.
+- The posts are the broken stumps of frames that were cut through: torn, bent, rusty orange edges, a few cables hanging from them.
+- Outside the lane on both sides: the thick double hull seen in section, dark, packed with insulation, pipes and small frames, quiet and low contrast.
+LIGHT: at the outer end of the lane a pale cold light falls in from outside and fades step by step towards the belly, which is dark. One small amber emergency lamp on a post at the inner end of each lane.
+CAMERA LOCK: same orthographic isometric camera, no perspective, no horizon, same crop. Wide 16:9, filled edge to edge.
+STYLE: flat matte colors with two or three tones, subtle paper grain, dim and quiet interior, no strong glow.
+No real bones, no flesh, no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no split line.

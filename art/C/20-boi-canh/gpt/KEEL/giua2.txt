@@ -1,0 +1,13 @@
+Reference image 1 is a rough grey block-in of one view of a 2.5D isometric space salvage game: we look down into the hollow belly of a gigantic dead ship. A keel of big flat vertebra-like plates runs up the middle, long frames grow out of it to both sides. It must read as INSIDE THE RIBCAGE OF A GIANT WHALE built of steel.
+Reference image 2 is a finished view of the very same place.
+
+KEEP exactly in place, same size, same angle, same spacing: every keel plate, every rib, the ribs that end early, the two dark openings far out at the sides, the floor seams.
+MATERIALS: copy reference image 2 exactly: pale violet grey steel, riveted plates, dark indigo violet hull floor in two close tones, orange rust on torn edges, thin cables, small caged lamps, clean dark navy ink outlines.
+IMPORTANT ABOUT HEIGHT: along the middle the keel and the ribs are LOW, almost flush with the floor, like strong frames inlaid in the deck: very thin side face, top face only a little lighter than the floor, thin quiet outline. Towards the outer ends each rib becomes thicker, paler, gets a tall side face with lightening holes and really rises and curves up. That change from flat to standing must be clearly visible.
+- The two dark openings: jagged torn plate edges with rust, below them a deep dark hollow with lower frames and hanging cables, one very faint blue glint. They stay at the far left and far right, exactly where the block-in has them. The middle floor is whole.
+- Ribs that end early end in torn, bent steel.
+- Small dead things only next to the outer, standing parts of the ribs: a crate, two bottles, a coil of cable, loose plates. The middle third of the picture stays free of objects.
+LIGHT: soft and cold from the upper left, one warm dim pool on the floor in the middle, edges fall into dark indigo.
+CAMERA LOCK: same orthographic isometric camera, no perspective, no horizon, same crop. Wide 16:9, filled edge to edge.
+STYLE: flat matte colors with two or three tones, subtle paper grain, dim and quiet interior, no strong glow.
+No real bones, no flesh, no people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame, no split line.
