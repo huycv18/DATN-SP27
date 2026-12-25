@@ -42,6 +42,9 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       den: bang('LightSource').filter((r) => r.SceneLightID === id).map((r) => ({ id: r.LightSourceID, x: so(r.X), z: so(r.Z), h: so(r.Height), tam: so(r.Radius), mau: hexToRgb(r.Color), manh: so(r.Strength), bong: so(r.ShadowStrength), nhay: so(r.FlickerSeconds) })),
     };
   }
+  /** Nguồn sáng tạm thời của hiệu ứng (GD-121): ctx.render.denTam = [{ x, z, h, tam, mau: '#RRGGBB', manh }], bên hiệu ứng đặt lại cả mảng mỗi khung. Không đổ bóng, mạnh nhất trước, tối đa 8. */
+  const denTam = () => (ctx.render.denTam ?? []).filter((d) => d.tam > 0 && d.manh > 0).sort((a, b) => b.manh - a.manh).slice(0, 8)
+    .map((d) => ({ id: 'tam', x: d.x, z: d.z, h: d.h ?? 0.5, tam: d.tam, mau: hexToRgb(d.mau), manh: Math.min(2, d.manh), nhay: 0 }));
   // Đèn hỏng chập chờn: phần lớn thời gian sáng, thỉnh thoảng sụt hai nhịp. Tắt nhấp nháy thì đứng yên.
   const nhip = (d, time) => { if (!d.nhay || itNhay()) return 1; const t = (time / d.nhay) % 1; return t < 0.04 || (t > 0.08 && t < 0.11) ? 0.45 : 1 - 0.05 * Math.sin(time * 9 + d.x); };
 
@@ -61,6 +64,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
 
   return {
     noi,
+    denTam,
     /** Bóng trên sàn. vat: [{ foot: [[x, z]...], x, z, h, nguoi }]. */
     bong(cam, n, vat, time) {
       if (!n) return;
@@ -132,7 +136,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       d.fillStyle = '#000000'; // vật cảnh: đen là không thêm
       d.fillRect(0, 0, W, H);
       c.globalCompositeOperation = d.globalCompositeOperation = 'lighter';
-      for (const den of n.den) {
+      for (const den of [...n.den, ...denTam()]) {
         const m = den.manh * nhip(den, time);
         const [san, tren] = [diem(cam, den.x, den.z), diem(cam, den.x, den.z, den.h)];
         for (const e of [c, d]) { e.save(); if (khuon) { ve(e, khuon); e.clip(); } } // đèn trong phòng không lọt qua vách

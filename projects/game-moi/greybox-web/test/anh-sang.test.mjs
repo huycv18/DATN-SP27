@@ -38,4 +38,8 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
   ctx.render.anhSang = true;
   assert.equal(a.noi('C6').den.length, 3);
   assert.equal(a.noi('khong-co'), null);
+  // Nguồn sáng tạm của hiệu ứng: bỏ cái đã tắt, giữ 8 cái mạnh nhất, có trần.
+  assert.deepEqual(a.denTam(), []);
+  ctx.render.denTam = [{ x: 0, z: 0, tam: 2, mau: '#FFE65A', manh: 0 }, ...Array.from({ length: 10 }, (_, i) => ({ x: i, z: 0, tam: 2, mau: '#FFE65A', manh: i + 1 }))];
+  assert.deepEqual([a.denTam().length, a.denTam()[0].x, a.denTam()[0].manh, a.denTam()[0].mau], [8, 9, 2, [255, 230, 90]]);
 });
