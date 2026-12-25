@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-121
+Mã lớn nhất đã cấp: GD-122
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -127,3 +127,4 @@ Mã lớn nhất đã cấp: GD-121
 | GD-119 | game-moi | Đi bộ trong trạm chậm lại, bước chân khớp quãng đường, khung camera đổi êm. Brief `projects/game-moi/briefs/dot36-di-bo-va-khung-tram.md` | Tech Lead | - | doing, làm trước |  |
 | GD-120 | game-moi | Khối sáng, khối tối, nguồn sáng, bóng đổ. Ba nơi mẫu trước, duyệt rồi mới làm loạt. Brief `projects/game-moi/briefs/dot37-anh-sang-bong-do.md` | Tech Lead, Art Lead | - | doing |  |
 | GD-121 | game-moi | Hệ thống VFX chạy bằng dữ liệu: đường đạn, năng lượng, người chơi, Driftlife, thế giới. Brief `projects/game-moi/briefs/dot38-vfx.md` | Dev 5, Art Lead | - | doing, nhóm A trước |  |
+| GD-122 | game-moi | Vũ khí cầm trên tay thành model 3D, dáng cầm hai tay khóa đúng chỗ nắm. Brief `projects/game-moi/briefs/dot39-cam-vu-khi-3d.md` | Tech Lead, Art Lead | - | doing, ưu tiên cao nhất |  |
