@@ -154,6 +154,7 @@ Vách nam phải sửa. Vách lối sang Cảng đang che đúng, chỉ cần s�
 | Vùng ngoài trời cần game chọn nơi theo vùng | `render.mjs` hiện chỉ bật ánh sáng ngoài trời trong 14 u quanh bến. Ảnh soi đã mượn mã bến để chụp |
 | Đèn vùng ngoài trời cần theo lớp sâu | Đèn của vùng gắn vào hình ở lớp L2, L3, còn bộ vẽ đặt đèn ở tầm bay. Camera trôi thì đèn lệch khỏi hình. Số dưới đây chỉ đúng khi tâm khung ở chỗ chụp. Đề xuất thêm cột lớp cho LightSource |
 | Mỗi vùng mới có đèn ở một chỗ | Đèn đặt quanh một điểm nhấn của vùng để chốt màu. Rải khắp vùng làm sau khi Lead duyệt màu |
+| Vật chứa nguồn chính không đổ bóng của chính nó | Đèn nằm trong máy phân loại ở Cảng và cột holo ở C7, nên khối máy ra mảng tối vuông cạnh. Ba dòng này để ShadowStrength 0,55 cho đúng mức test, ảnh soi chụp lúc còn 0,40, 0,35 và 0,12 |
 | Strength trên 1 | Bộ vẽ chuyển phần vượt 1 sang làm cháy sáng, tăng rất nhanh. Ngoài trời giữ dưới 1,8, màu ấm giữ dưới 1,55 vì cao hơn thì ngả đỏ |
 | Càng xa trạm càng tối | Game đã tối dần theo khoảng cách, nên Ambient các vùng chỉ giảm nhẹ từ 0,80 xuống 0,72 |
 
@@ -239,10 +240,10 @@ Xưởng lúc hỏng lấy đèn khẩn làm nguồn chính vì lò đang tắt.
 | kh06-da-sua-quay | KH06-da-sua | -2,1 | -5,3 | 0,9 | 2,8 | #FFB26A | 0,7 | 0 | 0 |  | 0 | 0 | Quầy bán |
 | kh06-da-sua-cua-so | KH06-da-sua | -3,7 | -5,6 | 0,4 | 1,8 | #FFB26A | 0,4 | 0 | 0 |  | 0 | 0 | Đèn vách nam |
 | kh06-da-sua-tu-may | KH06-da-sua | 0,6 | -7,6 | 0,6 | 1,8 | #7FB4FF | 0,35 | 0 | 0 |  | 0 | 0 | Tủ máy |
-| kh07-hong-phan-loai | KH07-hong | 3,6 | -6,9 | 0,7 | 4,6 | #FF9E4A | 1,2 | 0,4 | 0,3 | Broken | 3,1 | 0,3 | Nguồn chính: máy phân loại, cháy cầm chừng |
+| kh07-hong-phan-loai | KH07-hong | 3,6 | -6,9 | 0,7 | 4,6 | #FF9E4A | 1,2 | 0,55 | 0,3 | Broken | 3,1 | 0,3 | Nguồn chính: máy phân loại, cháy cầm chừng |
 | kh07-hong-den-trai | KH07-hong | 6,9 | -6,0 | 1,7 | 2,8 | #FFB26A | 0,6 | 0 | 0 |  | 0 | 0 | Đèn vách sau bên trái |
 | kh07-hong-led | KH07-hong | 4,8 | -7,9 | 0,6 | 1,8 | #7FB4FF | 0,35 | 0 | 0 | Broken | 3,1 | 0,3 | Dải LED còn sót |
-| kh07-da-sua-phan-loai | KH07-da-sua | 3,6 | -6,9 | 0,7 | 5,4 | #FFB26A | 1,3 | 0,35 | 0,3 |  | 0 | 0 | Nguồn chính: máy phân loại |
+| kh07-da-sua-phan-loai | KH07-da-sua | 3,6 | -6,9 | 0,7 | 5,4 | #FFB26A | 1,3 | 0,55 | 0,3 |  | 0 | 0 | Nguồn chính: máy phân loại |
 | kh07-da-sua-den-trai | KH07-da-sua | 6,9 | -6,0 | 1,7 | 3,0 | #FFB26A | 0,6 | 0 | 0 |  | 0 | 0 | Đèn vách sau bên trái |
 | kh07-da-sua-den-phai | KH07-da-sua | 9,7 | -8,9 | 1,7 | 3,0 | #FFB26A | 0,65 | 0 | 0 |  | 0 | 0 | Đèn vách sau bên phải |
 | kh07-da-sua-khay | KH07-da-sua | 5,1 | -7,9 | 0,6 | 2,2 | #7FB4FF | 0,45 | 0 | 0 |  | 0 | 0 | Bảng đơn và khay |
@@ -274,7 +275,7 @@ Xưởng lúc hỏng lấy đèn khẩn làm nguồn chính vì lò đang tắt.
 | c5-buong-2 | C5 | 29,8 | 20,6 | 0,3 | 2,4 | #A9D4FF | 0,45 | 0 | 0 |  | 0 | 0 | Buồng thứ hai |
 | c5-khe-c4 | C5 | 23,5 | 19,8 | 0,8 | 3,0 | #46C8B4 | 0,55 | 0 | 0 | Breathe | 5 | 0,25 | Ánh xanh ngọc lọt khe C4 |
 | c5-tu-dong | C5 | 36,7 | 13,0 | 0,6 | 2,2 | #7FB4FF | 0,35 | 0 | 0 |  | 0 | 0 | Dải hút hơi |
-| c7-holo | C7 | 59,6 | 6,5 | 0,9 | 5,4 | #7CC4FF | 1,4 | 0,12 | 0 | Breathe | 6 | 0,08 | Nguồn chính: cột holo |
+| c7-holo | C7 | 59,6 | 6,5 | 0,9 | 5,4 | #7CC4FF | 1,4 | 0,55 | 0 | Breathe | 6 | 0,08 | Nguồn chính: cột holo |
 | c7-ban-lai | C7 | 63,9 | 12,8 | 1,0 | 3,2 | #7FB4FF | 0,6 | 0 | 0 |  | 0 | 0 | Dãy bàn lái |
 | c7-tu-truc | C7 | 64,0 | 6,0 | 1,0 | 3,0 | #FFB26A | 0,4 | 0 | 0 |  | 0 | 0 | Dãy tủ trực |
 | c7-vong | C7 | 58,9 | 13,7 | 0 | 2,6 | #A9D4FF | 0,35 | 0 | 0 |  | 0 | 0 | Vòng sàn |
