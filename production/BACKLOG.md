@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-122
+Mã lớn nhất đã cấp: GD-123
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -125,6 +125,7 @@ Mã lớn nhất đã cấp: GD-122
 | GD-117 | game-moi | Màn trình chiếu đồ án, vòng lặp sáu cảnh chạy từ Demo. Brief `projects/game-moi/briefs/dot33-trinh-chieu.md` | Tech Lead, Art Lead | - | đủ sáu cảnh, bản 98. Video dự phòng ở `ban-chay/trinh-chieu/` (ngoài git). Bộ nhân vật của Thơ đã vào. Cảnh logo bỏ tên đồ án, tên nhóm. Quay lại: `tools/quay-trinh-chieu.mjs` |  |
 | GD-118 | game-moi | Hình cho trận Scrapmaw ở C6: ba điểm neo ba trạng thái, xúc tu, trụ lõi phòng. Brief `projects/game-moi/briefs/dot34-do-tran-scrapmaw.md` | Art Lead, Tech Lead | - | xong, bản 97. Chờ người chơi tay |  |
 | GD-119 | game-moi | Đi bộ trong trạm chậm lại, bước chân khớp quãng đường, khung camera đổi êm. Brief `projects/game-moi/briefs/dot36-di-bo-va-khung-tram.md` | Tech Lead | - | xong, bản 102 |  |
-| GD-120 | game-moi | Khối sáng, khối tối, nguồn sáng, bóng đổ. Ba nơi mẫu trước, duyệt rồi mới làm loạt. Brief `projects/game-moi/briefs/dot37-anh-sang-bong-do.md` | Tech Lead, Art Lead | - | doing, Lead duyệt 25/12, bước 2 bật cả game kèm đèn sống |  |
-| GD-121 | game-moi | Hệ thống VFX chạy bằng dữ liệu: đường đạn, năng lượng, người chơi, Driftlife, thế giới. Brief `projects/game-moi/briefs/dot38-vfx.md` | Dev 5, Art Lead | - | doing, nhóm A xong ở bản 103, đang làm nhóm B |  |
+| GD-120 | game-moi | Khối sáng, khối tối, nguồn sáng, bóng đổ. Ba nơi mẫu trước, duyệt rồi mới làm loạt. Brief `projects/game-moi/briefs/dot37-anh-sang-bong-do.md` | Tech Lead, Art Lead | - | cả game có từ bản 106, chỉnh cuối vào bản 108 |  |
+| GD-121 | game-moi | Hệ thống VFX chạy bằng dữ liệu: đường đạn, năng lượng, người chơi, Driftlife, thế giới. Brief `projects/game-moi/briefs/dot38-vfx.md` | Dev 5, Art Lead | - | xong bốn nhóm, vào bản 108. Còn đo khung chậm cả game |  |
 | GD-122 | game-moi | Vũ khí cầm trên tay thành model 3D, dáng cầm hai tay khóa đúng chỗ nắm. Brief `projects/game-moi/briefs/dot39-cam-vu-khi-3d.md` | Tech Lead, Art Lead | - | xong, bản 104, Lead duyệt 25/12 |  |
+| GD-123 | game-moi | Bối cảnh Cảng trong giờ giao thương theo tranh KH07, cùng style và ánh sáng. Brief `projects/game-moi/briefs/dot40-cang-giao-thuong.md` | Art Lead, Tech Lead | - | sẵn sàng, làm sau 19:30 ngày 25/12 |  |
