@@ -110,7 +110,7 @@ boss_open_spark,boss:open,,,Peak,Target,Spark,7,0,0.4,5,5,0,360,0,0.5,,#FFFFFF|#
 boss_exposed,boss:exposed,,,Peak,Target,Spark,6,0,0.5,1.8,1.5,0,360,0,0.3,,#FFFFFF|#CFE6FF|#7FA8E0,Normal,2.6,Over,PROPOSED,Lõi sáng suốt lúc lộ. Count là số hạt mỗi giây
 boss_beat,boss:beat,,,Peak,Target,Wave,1,0,0.3,0,0,0,0,0,0.3,0.85,#FFFFFF|#CFE6FF|#7FA8E0,Normal,2,Over,PROPOSED,Nhịp đập: 1 lần mỗi giây. Hai giây cuối nhanh dần tới 3
 boss_close_puff,boss:close,,,Fade,Target,Puff,4,0,0.45,1.6,3,0,360,0,0.14,0.34,#D8D8E0|#9A9AA8|#6A6A78,Normal,0,Over,PROPOSED,Vỏ khép
-boss_death_crystal,boss:death,,,Peak,Target,Crystal,14,0,1.4,5.5,2.4,0,360,0,0.34,0.12,#FFFFFF|#CFE6FF|#7FA8E0,Normal,5,Over,PROPOSED,Mảnh tinh thể
+boss_death_crystal,boss:death,,,Peak,Target,Crystal,14,0,1.4,5.5,2.4,0,360,0,0.34,0.12,#FFFFFF|#CFE6FF|#7FA8E0,Normal,1.2,Over,PROPOSED,Mảnh tinh thể
 boss_death_spark,boss:death,,,Peak,Target,Spark,14,0,0.6,9,4,0,360,0,0.85,,#FFFFFF|#CFE6FF|#7FA8E0,Normal,0,Over,PROPOSED,
 boss_death_plate,boss:death,,,Fade,Target,Plate,6,0.08,1.5,3.2,2,0,360,0,0.32,0.22,#D8C8B0|#A8947C|#6A5C50,Normal,0,Over,PROPOSED,Vỏ rời ra
 boss_death_wave,boss:death,,,Fade,Target,Wave,1,0.05,0.7,0,0,0,0,0,0.6,4.2,#FFFFFF|#CFE6FF|#7FA8E0,Normal,0,Under,PROPOSED,
@@ -130,15 +130,15 @@ shake_phase,boss:phase,,,Peak,Target,Shake,1,0,0.5,0,0,0,0,0,0.083,,#FFFFFF,Norm
 phase_dust,boss:phase,,Roar,Peak,Target,Puff,26,0,1,8,1.5,0,360,0,0.2,0.65,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Gầm: sóng đẩy bụi ra khắp sàn
 phase_rubble,boss:phase,,Roar,Peak,Target,Plate,14,0,1.1,9,2.4,0,360,0,0.2,0.16,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Mảnh vụn trên sàn văng ra
 phase_wave,boss:phase,,Roar,Peak,Target,Wave,1,0,0.6,0,0,0,0,0,1.2,5.5,#FFF3D8|#D8C8B0|#A8947C,Normal,3,Under,PROPOSED,
-node_glint,node:glint,,,Peak,Target,Glint,1,0,0.5,0,0,0,0,0,0.34,,#FFFFFF|#E4F6FF|#BFEAFF,Normal,0,Over,PROPOSED,Khoáng sản lấp lánh. Mỗi node 2.6 tới 5.2 giây một lần
+node_glint,node:glint,,,Peak,Target,Glint,1,0,0.35,0.8,0,0,50,0,0.5,,#FFFFFF|#E4F6FF|#BFEAFF,Normal,0,Over,PROPOSED,Khoáng sản lấp lánh. Mỗi node 2.5 tới 4 giây một lần. Trượt theo mặt tinh thể
 beacon_ping,beacon:ping,,,Peak,Target,Wave,1,0,1,0,0,0,0,0,0.3,1.7,#BDF2FF|#50DCFF|#2A6FA8,Normal,1.2,Under,PROPOSED,Recall Beacon dò sóng mỗi 2.4 giây
 beacon_ping_echo,beacon:ping,,,Fade,Target,Wave,1,0.28,1,0,0,0,0,0,0.3,1.3,#50DCFF|#2A6FA8,Normal,0,Under,PROPOSED,
 beacon_found_wave,beacon:found,,,Peak,Target,Wave,1,0,0.7,0,0,0,0,0,0.3,3.2,#FFFFFF|#BDF2FF|#50DCFF,Normal,2.5,Over,PROPOSED,Thấy Beacon lần đầu
 beacon_found_spark,beacon:found,,,Fade,Target,Spark,9,0,0.6,4.5,4,0,360,0,0.4,,#FFFFFF|#BDF2FF|#50DCFF,Normal,0,Over,PROPOSED,
 recall_hold,recall:hold,,,Peak,Path,Beam,3,0,1,3.5,0,0,0,0,0.05,,#50DCFF,Normal,1.4,Over,PROPOSED,Đang giữ Recall: tia nối Beacon với người
 recall_cancel,recall:cancel,,,Fade,Target,Shard,7,0,0.45,3.2,4,0,360,0,0.16,0.07,#BDF2FF|#50DCFF|#2A6FA8,Normal,0,Over,PROPOSED,Bỏ giữa chừng: vòng vỡ
-airlock_jet,airlock:vent,,,Peak,Muzzle,Puff,6,0,0.7,3.4,2.4,0,50,0,0.09,0.32,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Cửa khí xì hơi hai bên lúc bước ra hay qua cửa
-airlock_mist,airlock:vent,,,Fade,Muzzle,Puff,4,0.12,1.3,1,1.6,0,240,0,0.2,0.5,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Under,PROPOSED,
+airlock_jet,airlock:vent,,,Peak,Muzzle,Puff,6,0,0.7,3.4,2.4,0,60,0,0.09,0.32,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Cửa khí xì hơi hai bên lúc bước ra hay qua cửa
+airlock_mist,airlock:vent,,,Fade,Muzzle,Puff,4,0.12,1.3,1,1.6,0,120,0,0.2,0.5,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Under,PROPOSED,
 machine_spark,machine:on,,,Windup,Target,Spark,10,0,0.4,5,5,0,360,0,0.45,,#FFFFFF|#FFE9B0|#FFB43C,Normal,1.6,Over,PROPOSED,Máy bật nguồn
 machine_steam,machine:on,,,Fade,Target,Puff,6,0.1,0.9,1.2,2,0,360,0,0.14,0.45,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,
 machine_ring,machine:on,,,Peak,Target,Wave,1,0.1,0.35,0,0,0,0,0,0.2,0.8,#FFFFFF|#CFF0FF|#7FC8F0,Normal,2.4,Over,PROPOSED,

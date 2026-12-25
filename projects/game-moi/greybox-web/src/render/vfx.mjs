@@ -534,7 +534,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
     const neo = d.Anchor === 'Muzzle' ? a : b;
     const goc = Math.atan2(b.z - a.z, b.x - a.x) + d.huong + xoay + (ngau() - 0.5) * d.toe;
     const v = d.toc * (d.so > 1 ? 0.55 + 0.45 * ngau() : 1);
-    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1; o.ma = them.ma ?? 0;
+    o.img = them.img ?? null; o.canh = them.canh ?? 0; o.theo = them.theo ?? null; o.theoA = them.theoA ?? null; o.lon = them.lon ?? 1; o.ma = them.ma ?? 0; o.dam = them.dam ?? 1;
     o.den = den && d.LightRadius > 0;
     o.d = d; o.luc = gio + d.cho + (them.tre ?? 0); o.hat = ngau();
     o.song = d.LifeSeconds * (d.so > 1 ? 0.7 + 0.3 * ngau() : 1);
@@ -586,7 +586,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
       return { x: (px * C.zy - py * C.zx) / D, z: (py * C.xx - px * C.xy) / D, h };
     },
     /** Một lần: sinh hạt cho mọi dòng khớp. a là nơi phát ra, b là nơi tới, { x, z, h }.
-     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. ma: số riêng của tia Fork. tre: giây chờ thêm trước khi hiện. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
+     *  vh: vận tốc thêm theo chiều cao (u/s), âm là rơi. img, canh: hình cho dáng Item, Ghost và cạnh của nó (px). theo(), theoA(): nơi tới, nơi phát ra đang di chuyển, đọc lại mỗi khung. ma: số riêng của tia Fork. tre: giây chờ thêm trước khi hiện. dam: độ đậm 0 tới 1. lon: phóng cỡ dáng Wave, để Size là phần của bán kính đòn. */
     phat(event, nguon, ket, a, b = a, them = YEN) {
       for (const d of bang()[event] ?? []) {
         if (!hop(d, nguon, ket)) continue;
@@ -618,6 +618,7 @@ export function createVfx(ctx, { calm, makeCanvas = null }) {
         if (p >= 1) { o.d = null; continue; }
         g.globalCompositeOperation = d.Blend === 'Add' ? 'lighter' : 'source-over';
         g.globalAlpha = d.Shape === 'Orb' || d.Shape === 'Item' ? 1 : Math.min(1, (1 - p) / 0.3);
+        g.globalAlpha *= o.dam;
         // Súng 3D nâng nòng mất vài khung: chớp nòng bám nòng lúc đầu, dây và vệt thì bám suốt.
         if (o.theoA && (d.Anchor === 'Path' || (d.Anchor === 'Muzzle' && t < 0.15))) {
           const moi = o.theoA();

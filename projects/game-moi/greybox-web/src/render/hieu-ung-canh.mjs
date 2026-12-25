@@ -6,7 +6,8 @@ import { nocPhong } from '../tram/ve.mjs';
 import { PHONG, tranhDaSua, tuTranh } from '../tram/index.mjs';
 
 const TAM = 11; // u, quanh người, vừa hết khung hình
-const LAP_LANH = [2.6, 2.6]; // giây giữa hai lần lấp lánh của một node: ngắn nhất, xê dịch thêm
+const TRU = { ra: 2, qua: 1.2 }; // u, hai trụ cửa cách giữa cửa: ở bến trạm, ở cửa trong Cinder
+const LAP_LANH = [2.5, 1.5]; // giây giữa hai lần lấp lánh của một node: ngắn nhất, xê dịch thêm
 const DO_SONG = 2.4; // giây giữa hai lần dò sóng của một Beacon
 const TOC_LAN = 5; // u mỗi giây, sóng sáng lan từ máy ra vách
 const RA = [[0, 1], [1, 0], [0, -1]]; // hướng tàu ở ngoài ba dock, theo x z, như OUT ở cang.mjs
@@ -85,9 +86,10 @@ export function createHieuUngCanh(ctx, vfx) {
         const b = map.beacons?.find((v) => v.id === (viec.beacon ?? viec.huy));
         if (viec.beacon && b) vfx.phat('beacon:found', null, null, { x: b.x, z: b.z, h: 0.05 });
         else if (viec.huy) vfx.phat('recall:cancel', null, null, { x: pl.x, z: pl.z, h: 0.6 });
-        else if (viec === 'ra' || viec === 'qua') for (const ben of [-1, 1]) { // vừa qua cửa khí: hơi xì ra hai bên và sau lưng
+        else if (viec === 'ra' || viec === 'qua') for (const ben of [-1, 1]) { // vừa qua cửa khí: hơi xì từ hai trụ cửa ra ngoài, không quanh người
           const [fx, fz] = [pl.faceX ?? 1, pl.faceZ ?? 0];
-          vfx.phat('airlock:vent', null, null, { x: pl.x - fx * 0.5 - fz * ben * 0.7, z: pl.z - fz * 0.5 + fx * ben * 0.7, h: 0.2 }, { x: pl.x + fx * 0.5 - fz * ben * 0.7, z: pl.z + fz * 0.5 + fx * ben * 0.7, h: 0.2 });
+          const [nx, nz] = [-fz * ben, fx * ben];
+          vfx.phat('airlock:vent', null, null, { x: pl.x + nx * TRU[viec], z: pl.z + nz * TRU[viec], h: 0.3 }, { x: pl.x + nx * (TRU[viec] + 1), z: pl.z + nz * (TRU[viec] + 1), h: 0.3 }, { dam: 0.6 });
         }
       }
       cho = [];
