@@ -378,7 +378,7 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-mo-dau .nguoi-home.viet{left:340px;top:480px;width:252px}
 .ui-mo-dau .nguoi-home.niamh{left:1376px;top:520px;width:145px;animation-duration:6s;animation-delay:-3s}
 .ui-mo-dau.tinh .nguoi-home{animation:none}
-.ui-mo-dau .bao-cham{position:absolute;left:50%;width:max-content;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;padding:12px 24px;text-align:center}
+.ui-mo-dau .bao-cham{position:absolute;left:50%;width:max-content;top:862px;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;padding:12px 24px;text-align:center}
 @keyframes ui-dap-denh{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
 .ui-mo-dau .cot-giua{position:absolute;left:680px;top:622px;width:560px;display:flex;flex-direction:column;gap:13px}
 .the-tiep{position:relative;display:flex;align-items:center;gap:22px;width:100%;min-height:128px;padding:16px 20px;font:inherit;text-align:left;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-amber);border-radius:16px}

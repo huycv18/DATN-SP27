@@ -275,8 +275,7 @@ async function main() {
         banner(`Lỗi: ${err.message}`);
       }
     }
-    // Màn tần số cao: hẹn giờ rồi mới xin khung kế, nhịp vẽ còn 60 tới 100 mỗi giây (165 Hz còn 82, 144 còn 72). Xin khung mà không vẽ gì thì Edge bóp còn 1 khung mỗi giây.
-    setTimeout(() => requestAnimationFrame(frame), Math.max(0, 9 - (performance.now() - now)));
+    requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
   // Để xem số đo từ console.
