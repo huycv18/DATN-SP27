@@ -167,9 +167,9 @@ Driftlife trong nội dung mẫu:
 
 | Mã | Tên | Số con một nhóm | Tầm phát hiện (u) |
 |---|---|---|---|
-| DL-G01 | Driftmoth | 4 đến 6 | 4 |
-| DL-G02 | Skitter Ray | 1 đến 2 | 6 |
-| DL-G04 | Sting Krill | 5 đến 8 | 5 |
+| DL-G01 | Driftmoth | 6 đến 10 | 4 |
+| DL-G02 | Skitter Ray | 2 đến 3 | 6 |
+| DL-G04 | Sting Krill | 6 đến 9 | 5 |
 | DL-G05 | Arc Eel | 1 | 7 |
 
 Số lấy ở bảng `CreatureToken`. Tầm phát hiện chỉ vẽ thành vòng mờ khi bật công cụ. Khối không đuổi, không đánh.

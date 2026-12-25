@@ -53,8 +53,10 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
   let phaCu = new Map(); // con đang ra đòn -> pha ở khung trước
   let mucCu = new Map(); // con vật -> mức thương tích ở khung trước
   let chet = []; // con vừa chết, vẽ ở khung tới
+  let dam = []; // con vừa lao trúng vật cản
   let [gio, loi, giayBao] = [0, null, null]; // loi: { con: giây lõi còn lộ } ở khung trước
   ctx.events.on('creature:died', (o) => { if (ctx.game) chet.push(o); });
+  ctx.events.on('creature:bump', (o) => { if (ctx.game) dam.push(o); });
 
   const baoTruoc = (ten) => {
     if (!giayBao && ctx.c1?.AttackPattern) giayBao = new Map(ctx.c1.AttackPattern.map((r) => [r.AttackPatternID, r.TelegraphDuration]));
@@ -122,6 +124,8 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     mucCu = moi;
     for (const o of chet) vfx.phat('creature:died', o.speciesId, null, giua(o));
     chet = [];
+    for (const o of dam) vfx.phat('creature:bump', o.speciesId, null, { ...giua(o), x: o.x - o.dirX, z: o.z - o.dirZ }, giua(o)); // vụn bật ngược về phía con vật
+    dam = [];
   }
 
   function scrapmaw(g, dt) {

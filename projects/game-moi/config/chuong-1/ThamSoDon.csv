@@ -13,7 +13,7 @@ OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,
 OxygenCache,cache_c1,UseDuration,2,PROPOSED,
 OxygenCache,cache_c1,UseLimitPerTrip,4,PROPOSED,Tổng số điểm mỗi chuyến: hai ở khu Giữa và hai ở khu Xa. Mỗi điểm chỉ dùng một lần
 SpawnProfile,c1_day,ResourceMarkerFillRatio,0.25,PROPOSED,Bản cũ 0.4. Giảm để túi không đầy trước khi Oxy có nghĩa
-SpawnProfile,c1_day,CreatureMarkerFillRatio,0.44,PROPOSED,Bản cũ 0.4
+SpawnProfile,c1_day,CreatureMarkerFillRatio,0.69,PROPOSED,GD-125. Bản cũ 0.44
 SpawnProfile,c1_day,DensityMultiplierNear,0.8,PROPOSED,Nhân cả hai tỷ lệ trên cho chunk động ở khu Gần. Không nhân chunk neo như Ember Mooring
 SpawnProfile,c1_day,DensityMultiplierMid,0.8,PROPOSED,Như trên. Khu Giữa
 SpawnProfile,c1_day,DensityMultiplierFar,1.05,PROPOSED,Như trên. Khu Xa

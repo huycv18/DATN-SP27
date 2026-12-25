@@ -489,6 +489,9 @@ CFG-04,CreatureMovement,Deceleration,,decimal,u/s²,True,,>=0,decimal finite (sc
 CFG-04,CreatureMovement,TurnSpeed,,decimal,deg/s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,CFG-04,Xoay.,,,False
 CFG-04,CreatureMovement,DriftSpeed,,decimal,u/s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,CFG-04,Trôi.,,,False
 CFG-04,CreatureMovement,ReturnSpeed,,decimal,u/s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,CFG-04,Quay về.,,,False
+CFG-04,CreatureMovement,StuckRepathTime,,decimal,s,False,null,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-125,Bơi mà không nhích được chừng này giây thì đổi phía vòng.,,null,True
+CFG-04,CreatureMovement,StuckGiveUpTime,,decimal,s,False,null,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-125,Kẹt tổng cộng chừng này giây thì bỏ đuổi và quay về.,,null,True
+CFG-04,CreatureMovement,WallStunDuration,,decimal,s,False,null,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-125,Lao trúng vật cản thì choáng thêm chừng này giây trước pha Hồi.,,null,True
 CFG-04,CreatureStats,CreatureStatsID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-27/36; CFG-04,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-04,CreatureStats,MaxHP,,decimal,HP,True,,>0,decimal finite (schema sets precision),TBD,True,"Chapter,Zone,Coop",REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-27/36; CFG-04,HP loài.,,,False
 CFG-04,CreatureStats,HitboxRadius,,decimal,u,True,,>0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-EXP-27/36; CFG-04,Hitbox.,,,False

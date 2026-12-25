@@ -3,7 +3,7 @@
 // Không phủ lớp tối lên cả khung: nền được phủ trước khi vẽ vật chơi, vật rắn thì pha màu riêng.
 import { param } from '../core/params.mjs';
 import { hexToRgb, mix } from './mau.mjs';
-import { PX_U } from '../core/camera.mjs';
+import { PX_U, SCREEN_H, SCREEN_W } from '../core/camera.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 
 export const NIGHT_COLOR = '#00122A';
@@ -33,6 +33,7 @@ export function glow(g, cam, x, z, r, color, h = 0) {
   if (!mucDen()) return; // Cài đặt, Đèn và quầng sáng
   const p = cam.toScreen(x, z, h);
   const R = r * 1.9 * PX_U * cam.scale();
+  if (p.x < -R || p.x > SCREEN_W + R || p.y < -R || p.y > SCREEN_H + R) return; // map có vài trăm con, chỉ vẽ con trong màn
   const nen = g.createRadialGradient(0, 0, 0, 0, 0, R);
   for (const [at, a] of [[0, 0.42], [0.35, 0.18], [0.7, 0.05], [1, 0]]) nen.addColorStop(at, rgba(color, a));
   g.save();

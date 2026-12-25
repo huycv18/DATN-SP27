@@ -27,7 +27,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả đo | 3,6 đến 5,7 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 7,6 giây ở P90, dưới mốc 8. Chưa đạt: người giỏi bay gần chỉ 3,6 phút, dưới mốc 4, và người tham thất bại 8% khi bay gần, 46% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
+| Kết quả đo | 3,8 đến 5,8 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 4,9 giây ở P90, dưới mốc 8. Chưa đạt: người giỏi bay gần chỉ 3,8 phút, dưới mốc 4, và người tham thất bại 5% khi bay gần, 44% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
 
 ## Danh mục
 
@@ -160,12 +160,16 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 1. Mỗi chunk đặt sẵn các marker. Marker ghi loại nội dung, tag môi trường và khoảng cách tối thiểu. Khi sinh map, máy chọn marker nào được dùng và đặt gì vào đó (LOCKED D-EXP-50).
 2. Ngẫu nhiên có kiểm soát: mỗi nhóm nội dung có ngân sách riêng cho từng khu, và máy kiểm không để vùng trống quá lớn hay dồn hết vào một góc (LOCKED D-EXP-50, I-CFG-03). Ngân sách và độ phủ là TBD-08.
 3. Bảy nhóm có ngân sách tách nhau: tài nguyên, Driftlife, hazard, POI, Beacon, Oxygen Cache, trang bị. Không nhóm nào lấy phần của nhóm khác.
-4. Tài nguyên và Driftlife sinh một lần khi chuyến bắt đầu. Đã lấy, đã bắt, đã chết thì trống tới hết chuyến. Chuyến sau sinh lại đầy đủ, map không cạn dần qua các ngày (REFERENCE K8, `RespawnWithinExpedition` = false).
+4. Tài nguyên và Driftlife sinh một lần khi chuyến bắt đầu. Đã lấy, đã bắt, đã chết thì trống tới hết chuyến. Chuyến sau sinh lại đầy đủ, map không cạn dần qua các ngày (REFERENCE K8, `RespawnWithinExpedition` = false). GD-125 đề xuất cho Driftlife trôi vào lại, ý 13, đang tắt chờ Lead vì trường này LOCKED theo D-EXP-50.
 5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 2 SLV-102 và 2 SLV-104 trong mỗi chuyến, tính chung hai khu (PROPOSED, `MinCount`). Ba cụm mốc ở Gần và Giữa đã có sẵn 3 SLV-102 và 7 SLV-104, nên mức này luôn đạt khi đủ cụm. Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
 6. Loài có chỗ bám riêng chỉ sinh ở marker có đúng tag đó, ví dụ Arc Eel cần xác có điện hoặc cạnh Cáp chập. Tag do gd-combat cấp (REFERENCE). Máy chọn loài theo tỷ lệ của khu trước, rồi mới tìm marker có tag hợp. Làm ngược lại thì Arc Eel chiếm 24% ở khu Giữa thay vì 8%, vì marker xác có điện chỉ nhận một loài (PROPOSED).
 7. Thứ quý đi cùng rủi ro: chunk Reward Area luôn có ít nhất một hazard hoặc một loài tấn công ở gần (REFERENCE). Khi chọn chunk để bật hazard, máy chỉ bốc trong các chunk có marker SP-H dùng được, tức còn chỗ đặt cách Beacon ít nhất 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chunk Reward Area được chọn trước. Hazard của cụm mốc luôn bật và không tính vào tỷ lệ chunk có hazard (PROPOSED).
-8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Mooring là ngoại lệ: luôn có 6 SLV-101 và 1 Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
+8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Mooring là ngoại lệ: luôn có 6 SLV-101 và 1 nhóm Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
 9. Cụm mốc lớn có nội dung cố định theo `config/chuong-1/SpawnEntry.csv`. Không nhân hệ số khu và không rải thêm (PROPOSED).
+10. Không con Driftlife nào sinh trong vật cản hay cách vật cản dưới 1 u tính từ mép thân. Marker sát vật cản thì dời sang chỗ thoáng trong 4 u, giữ tag (PROPOSED, `SpawnRules.CreatureObstacleClearance`).
+11. Rải dọc đường bay chính trước: cứ 20 u một chỗ, chưa có nhóm nào gần thì đặt một nhóm lệch đường 3 đến 6,5 u. Số nhóm lấy từ phần của khu, không thêm. Phần còn lại đặt ở marker, ưu tiên chỗ xa các nhóm đã có (PROPOSED, `CreatureRouteSpacing`, `CreatureRouteFillRatio`, `CreatureRouteOffset`, `CreatureSpreadCandidates`).
+12. Quanh trạm: một nhóm Driftmoth luôn ở 12 đến 16 u trước cửa khí, để vừa bay ra là thấy. Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
+13. Đề xuất, đang tắt: nhóm mất con vì bị bắt hay chết thì sau 90 giây có chừng ấy con trôi vào từ ngoài màn, không bao giờ quá số ban đầu, không rơi vào khung hình của người chơi (PROPOSED, `CreatureRespawnDelay`). Bật bằng `RespawnWithinExpedition` khi Lead cho đổi D-EXP-50.
 
 Khác biệt giữa các chuyến phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
 
@@ -616,11 +620,11 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 | Khu | `DensityMultiplier` | SP-R được dùng | SP-D được dùng | `HazardChunkRatio` |
 |---|---|---|---|---|
-| Gần (`Near`) | 0,8 | 20% | 35,2% | 10% |
-| Giữa (`Mid`) | 0,8 | 20% | 35,2% | 30% |
-| Xa (`Far`) | 1,05 | 26,25% | 46,2% | 40% |
+| Gần (`Near`) | 0,8 | 20% | 55,2% | 10% |
+| Giữa (`Mid`) | 0,8 | 20% | 55,2% | 30% |
+| Xa (`Far`) | 1,05 | 26,25% | 72,45% | 40% |
 
-Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE).
+Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
 
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
@@ -670,10 +674,10 @@ Tỷ lệ từng loài trong số nhóm Driftlife của khu, chép từ `config/
 
 | Loài | Gần, ngày | Giữa, ngày | Xa, ngày | Gần, đêm | Giữa, đêm | Xa, đêm |
 |---|---|---|---|---|---|---|
-| Driftmoth | 65% | 36% | 17% | 28% | 42% | 35% |
-| Skitter Ray | 31% | 28% | 15% | 54% | 8% | 36% |
-| Sting Krill | 3% | 25% | 40% | 16% | 36% | 10% |
-| Arc Eel | 1% | 11% | 28% | 2% | 14% | 19% |
+| Driftmoth | 66% | 40% | 23% | 32% | 48% | 35% |
+| Skitter Ray | 31% | 29% | 23% | 57% | 16% | 40% |
+| Sting Krill | 2% | 18% | 29% | 9% | 22% | 7% |
+| Arc Eel | 1% | 13% | 25% | 2% | 14% | 18% |
 
 Các nội dung khác mới có ý đồ. Ban đêm chưa có bảng tài nguyên riêng nên đang dùng bảng ban ngày. "Ít" không có nghĩa là không có:
 
@@ -1179,32 +1183,32 @@ Chưa đo: chuyến đêm, 2 người, các dải sau.
 
 ### 8.1 Sim trên map có hình dáng
 
-Chạy `node sim/chuong-1.mjs`, seed 2212, 200 lần mỗi dòng, mật độ đợt 26 (0,8 ở khu Gần và Giữa, 1,05 ở khu Xa). Quãng bay tính theo lối đi thật. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED). Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`.
+Chạy `node sim/chuong-1.mjs`, seed 2212, 200 lần mỗi dòng, ngày 2026-12-25, số quái GD-125 và tốc độ bay 4,8 u/s. Quãng bay tính theo lối đi thật. Mỗi ô ghi bay gần rồi nhắm xa. Đây là phép tính trên mô hình, chưa phải bay thử (PROPOSED). Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`.
 
 | Hồ sơ | Trang bị | Phút P50 | Đầy túi | Thất bại | Tally mang về |
 |---|---|---|---|---|---|
-| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 47% và 0% | 0% và 1% | 738 và 429 |
-| Trung bình cẩn thận | Đầu game | 4,1 và 4,1 | 74% và 4% | 0% và 1% | 803 và 579 |
-| Trung bình cẩn thận | Đủ dụng cụ | 3,9 và 4,0 | 88% và 8% | 0% và 1% | 789 và 576 |
-| Giỏi | Đủ dụng cụ | 3,6 và 4,5 | 99% và 44% | 0% và 5% | 815 và 796 |
-| Tham | Đủ dụng cụ | 5,2 và 4,8 | 40% và 17% | 8% và 46% | 762 và 423 |
-| Người mới cẩn thận | Oxy 450 | 4,6 và 5,5 | 100% và 22% | 0% và 1% | 795 và 686 |
-| Trung bình cẩn thận | Oxy 450 | 4,0 và 5,4 | 100% và 65% | 0% và 0% | 801 và 861 |
-| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 5,4 và 5,7 | 95% và 22% | 0% và 1% | 1075 và 989 |
+| Người mới cẩn thận | Đầu game | 4,1 và 3,9 | 22% và 0% | 0% và 0% | 752 và 460 |
+| Trung bình cẩn thận | Đầu game | 4,1 và 4,1 | 70% và 1% | 0% và 0% | 848 và 558 |
+| Trung bình cẩn thận | Đủ dụng cụ | 4,1 và 4,0 | 76% và 1% | 0% và 0% | 839 và 569 |
+| Giỏi | Đủ dụng cụ | 3,8 và 4,7 | 99% và 24% | 0% và 9% | 872 và 712 |
+| Tham | Đủ dụng cụ | 5,2 và 4,9 | 46% và 4% | 5% và 44% | 843 và 404 |
+| Người mới cẩn thận | Oxy 450 | 4,9 và 5,7 | 96% và 7% | 0% và 2% | 853 và 609 |
+| Trung bình cẩn thận | Oxy 450 | 4,3 và 5,7 | 99% và 40% | 0% và 2% | 864 và 827 |
+| Trung bình cẩn thận | Oxy 450 và Cargo 40 | 5,6 và 5,8 | 88% và 10% | 0% và 3% | 1156 và 891 |
 
 | Mốc | Kết quả |
 |---|---|
-| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,6 (người giỏi bay gần) tới 5,7 |
-| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 1% |
-| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, bay gần 8%, nhắm xa 46% |
+| Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,8 (người giỏi bay gần) tới 5,8 |
+| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 3% |
+| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, bay gần 5%, nhắm xa 44% |
 | Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 100% và 100% |
-| Cả chương 1, chỉ mua van, trung bình và người mới | 94 và 108 phút |
+| Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 114 phút |
 
-Map một người trong sim có 135 đến 161 node và hòm, 51 đến 69 nhóm Driftlife (P10 đến P90). Chưa đo bằng sim: chuyến đêm, chuyến hai người, tốc độ sinh vật mới và hệ số chậm.
+Map một người trong sim có 135 đến 161 node và hòm, 81 đến 99 nhóm Driftlife (P10 đến P90). So với trước GD-125, thất bại đổi không quá 3 điểm phần trăm, tiền mang về mỗi chuyến tăng 7 đến 18%, thời gian cả chương gần như không đổi. Chưa đo bằng sim: chuyến đêm, chuyến hai người, tốc độ sinh vật, hệ số chậm và quái biết vòng vật cản.
 
 ### 8.2 Đo trên map ghép thật có hình dáng
 
-Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-24 (PROPOSED). Điều kiện đo:
+Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-25, sau GD-125 (PROPOSED). Điều kiện đo:
 
 | Điều kiện | Giá trị |
 |---|---|
@@ -1224,20 +1228,39 @@ Map một người trong sim có 135 đến 161 node và hòm, 51 đến 69 nhó
 
 | Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
 |---|---|---|---|---|
-| Gần, không tính node đặt tay ở Ember Mooring | 28,5 | 54 | 13,1 | 0,4 |
-| Giữa | 59,2 | 109 | 27,1 | 0,5 |
-| Xa | 77,1 | 147 | 35,0 | 4,4 |
+| Gần, không tính node đặt tay ở Ember Mooring | 28,5 | 54 | 21,4 | 0,4 |
+| Giữa | 59,2 | 109 | 42,7 | 0,5 |
+| Xa | 77,1 | 147 | 54,8 | 4,4 |
 
 Số trung bình mỗi map. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
-| Quãng bay trống P90, 60 map, mật độ mới | Size 5,7 đang dùng | Size 6,5 để so | Mốc |
+| Quãng bay trống P90, 60 map, size 5,7 | Trước GD-125 | Sau GD-125 | Mốc |
 |---|---|---|---|
-| Thứ đáng dừng, cả map | 7,6 giây | 6,5 giây | 8 giây, đạt |
-| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 8,1, 5,9, 4,3 giây | Chưa đặt mốc theo khu |
-| Thứ đáng nhìn, cả map | 6,0 giây | 5,3 giây | 8 giây, đạt |
-| Thứ đáng nhìn ở Gần, Giữa, Xa | 7,5, 4,2, 4,7 giây | 6,2, 3,8, 4,3 giây | Chưa đặt mốc theo khu |
+| Thứ đáng dừng, cả map | 7,6 giây | 4,9 giây | 8 giây, đạt |
+| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 5,6, 4,8, 3,7 giây | Chưa đặt mốc theo khu |
+| Thứ đáng nhìn, cả map | 6,0 giây | 3,8 giây | 8 giây, đạt |
+| Thứ đáng nhìn ở Gần, Giữa, Xa | 7,5, 4,2, 4,7 giây | 4,0, 3,8, 3,7 giây | Chưa đặt mốc theo khu |
 
-Khung hẹp hơn làm quãng trống dài ra, mật độ mới bù lại được. Riêng khu Gần vẫn thưa nhất. Sim ở mục 8.1 không đọc cỡ khung camera mà giả định tầm nhìn 9 u, rộng hơn 8,06 u của size 5,7. Số của cách bay nhắm xa vì vậy có thể hơi đẹp hơn thật.
+Khu Gần vẫn thưa nhất. Sim ở mục 8.1 không đọc cỡ khung camera mà giả định tầm nhìn 9 u, rộng hơn 8,06 u của size 5,7. Số của cách bay nhắm xa vì vậy có thể hơi đẹp hơn thật.
+
+### 8.3 Đếm quái trước và sau GD-125
+
+Đo bằng `tools/dem-quai.mjs`, 20 map ngày và 20 map đêm, ngày 2026-12-25 (PROPOSED). Khung có quái là phần khung hình cỡ 5,7 dọc hai đường bay chính và bốn hẻm có tâm ít nhất một nhóm nằm trong. Mỗi ô ghi ngày rồi đêm.
+
+| Số trung bình mỗi map | Trước | Sau | Đích |
+|---|---|---|---|
+| Tổng số con | 302 và 281 | 666 và 644 | Khoảng 2,2 lần |
+| Nhóm ở Gần, Giữa, Xa, ngày | 13, 27, 36 | 21, 43, 57 | |
+| Driftmoth, con | 123 và 141 | 374 và 400 | Tăng nhiều |
+| Skitter Ray, con | 27 và 34 | 83 và 105 | Tăng nhiều |
+| Sting Krill, con | 140 và 96 | 195 và 128 | Tăng khoảng 40% |
+| Arc Eel, con | 12 và 10 | 14 và 11 | Tăng khoảng 40% |
+| Khung có quái ở Gần | 0% và 0% | 80% và 80% | 70% |
+| Khung có quái ở Giữa | 16% và 16% | 78% và 78% | 70% |
+| Khung có quái ở Xa | 21% và 22% | 81% và 81% | 60% |
+| Loài tấn công gần bến nhất | 16 u | 40 u | Quanh trạm không có |
+
+Arc Eel chỉ tăng 11 đến 18% vì loài này cần marker xác có điện, số marker đó có hạn. Tính chung hai loài tấn công thì ban ngày tăng 37%, ban đêm tăng 31%.
 
 ## 9. Lệch tham chiếu (Dave the Diver)
 
@@ -1338,3 +1361,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-25 | Ghi độ phủ L2, L3 mới (2.11) | GD-113, commit `86f875e` | gd-world |
 | 2026-12-25 | Thêm hai khung va chạm ở bến Ember, thân cẩu và dãy tủ cao (6.4). Hình map còn lại không đổi | Bến có tranh thật, GDM duyệt, Lead cho triển khai (GD-113) | gd-world |
 | 2026-12-25 | Station Cinder thêm chín cụm có va chạm giữa phòng ở C2, C3, C5, C7 (6.5). Lối né ở C2 từ y 3 đến 9 còn y 5,4 đến 9. Đường kéo buồng không đổi | Lead chê phòng trống, GDM giao (GD-113) | gd-world |
+| 2026-12-25 | Quái đông gấp 2,2 lần, rải bám đường bay, cách vật cản 1 u, loài tấn công cách trạm 40 u (2.4 ý 10 đến 13, 3.6, 3.9). Đo lại 8.1, 8.2, thêm 8.3 | Lead: "Mật độ và số lượng quái cực ít và rất thấp" (GD-125) | GDM giao, Dev 5 |

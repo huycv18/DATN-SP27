@@ -50,6 +50,19 @@ export function kheHo(a, b) {
   return Math.max(0, Math.min(...pa.map(([x, z]) => cachVat(b, x, z)), ...pb.map(([x, z]) => cachVat(a, x, z))));
 }
 
+/** Các điểm cách nhau buoc u dọc một đường gấp khúc, bắt đầu từ lech phần của bước đầu. */
+function diemDoc(duong, buoc, lech) {
+  const ra = [];
+  let con = buoc * lech;
+  for (let i = 1; i < duong.length; i++) {
+    const [[ax, az], [bx, bz]] = [duong[i - 1], duong[i]];
+    const L = Math.hypot(bx - ax, bz - az);
+    for (; con < L; con += buoc) ra.push([ax + ((bx - ax) * con) / L, az + ((bz - az) * con) / L]);
+    con -= L;
+  }
+  return ra;
+}
+
 const doan = (id, ax, az, bx, bz, d) => ({
   id, shape: 'box', x: (ax + bx) / 2, z: (az + bz) / 2, w: Math.hypot(bx - ax, bz - az) || 0.01, d, rotDeg: (Math.atan2(bz - az, bx - ax) * 180) / Math.PI,
 });
@@ -170,6 +183,7 @@ function thu(db, coDinh, base, r, phase) {
   if (!tamNgach.every(([x, z]) => toi(x, z, 5))) return null;
   const thoang = (x, z, bk = 0.8) => !gan({ x, z, shape: 'circle', r: 0 }, vat, bk).some((s) => cachVat(s, x, z) < bk);
   const duoc = ([x, z]) => trongVien(vien, x, z) && thoang(x, z) && toi(x, z);
+  const duocQuai = ([x, z]) => trongVien(vien, x, z) && ganVien(vien, x, z).d > rules.CreatureObstacleClearance && thoang(x, z, rules.CreatureObstacleClearance) && toi(x, z);
 
   // ---- nội dung cố định: Ember Mooring, cụm mốc, ngách đang mở ----
   const conMo = (scope) => scope && (!scope.startsWith('NG-') || open.has(scope));
@@ -274,23 +288,69 @@ function thu(db, coDinh, base, r, phase) {
   const inPhase = (e) => !e.AllowedPhaseIDs?.length || e.AllowedPhaseIDs.includes(phase);
   const size = (id) => { const t = db.CreatureToken.find((k) => k.CreatureTokenID === id); return t.GroupMin + r.int(t.GroupMax - t.GroupMin + 1); };
   const creatures = [];
+  const nhomDanh = new Set(rules.AttackerContentIDs);
+  const cachCua = (x, z) => Math.hypot(x, z - 36); // cửa khí Ember
+  const oCua = (x, z) => `${Math.floor(x / W.ChunkWidth)},${Math.floor((z - S.Grid.OriginZ) / W.ChunkHeight)}`;
+  // Loài tấn công không ở gần trạm, và trần số đàn cùng loài trong một ô (SpawnRules.MaxGroupsPerChunk).
+  const chonCho = ([x, z], id) => {
+    if (nhomDanh.has(id) && cachCua(x, z) < rules.AttackerMinDistanceFromEmber) return false;
+    const tran = rules.MaxGroupsPerChunk?.find((k) => k.DepthTag === khu(x, z) && k.ContentID === id)?.Count ?? Infinity;
+    return tran === Infinity || creatures.filter((c) => c.contentId === id && oCua(c.x, c.z) === oCua(x, z)).length < tran;
+  };
+  // Một nhóm ngay ngoài bến, để vừa ra là thấy (SE-EM-2).
+  for (const e of db.SpawnEntry.filter((v) => v.ContentType === 'CreatureDefinition' && v.MinCount > 0 && db.SpawnEntryScope.some((s) => s.SpawnEntryID === v.SpawnEntryID && s.ChunkID === 'AN-EMBER'))) {
+    for (let k = 0, thuLan = 0; k < e.MinCount && thuLan < 200; thuLan++) {
+      const [g, d] = [r.range(-1, 1) * rules.EmberCreatureAngle * (Math.PI / 180), r.range(...rules.EmberCreatureDistance)];
+      const at = [Math.cos(g) * d, 36 + Math.sin(g) * d];
+      if (!duocQuai(at)) continue;
+      creatures.push({ id: `EMBER:C${++k}`, x: at[0], z: at[1], contentId: e.ContentID, count: size(e.ContentID) });
+    }
+  }
+  const quanh = ([x, z], gan_, xa) => { const [g, d] = [r() * Math.PI * 2, r.range(gan_, xa)]; return [x + Math.cos(g) * d, z + Math.sin(g) * d]; };
+  const dich = (m) => {
+    for (let k = 0, at = m.at; k < 16; k++, at = quanh(m.at, 1, 4)) if (duocQuai(at)) return { ...m, at };
+    return null;
+  };
   for (const depth of ['Near', 'Mid', 'Far']) {
-    const free = o.filter((c) => c.depth === depth).flatMap((c) => c.cre).filter((m) => xaHet(m.at, 3));
+    let free = o.filter((c) => c.depth === depth).flatMap((c) => c.cre).filter((m) => xaHet(m.at, 3));
+    const so = free.length;
+    free = free.map(dich).filter(Boolean); // marker sát vật cản thì dời sang chỗ thoáng gần đó, giữ tag
     let species = db.SpawnEntry.filter((e) => e.ContentType === 'CreatureDefinition' && e.Weight > 0 && e.DepthTags.includes(depth) && inPhase(e));
-    let count = stochastic(free.length * spawn.CreatureMarkerFillRatio * density(depth));
+    let count = stochastic(so * spawn.CreatureMarkerFillRatio * density(depth));
     if (depth === 'Far' && open.has('NG-8')) { // Hang Sáng lấy một nhóm từ phần của khu Xa
       const { Center: [x, z] } = S.Pockets.find((p) => p.PocketID === 'NG-8').Rooms[0];
       creatures.push({ id: 'NG-8:C1', x, z, contentId: 'DL-G05', count: size('DL-G05') });
       count--;
     }
+    // Dọc đường bay chính trước: cứ CreatureRouteSpacing u mà chưa có nhóm nào trong khung thì thử đặt một nhóm lệch sang bên. Lấy từ phần của khu, không thêm.
+    const deTim = species.filter((e) => e.RequiredHabitatTags.every((t) => t === 'SmallDebris'));
+    const cho = S.MainRoutes.flatMap((d, i) => diemDoc(d, rules.CreatureRouteSpacing, r()).map((p, k) => ({ p, ma: `D${i + 1}-${k + 1}` }))).filter((v) => khu(...v.p) === depth);
+    for (const { p: [x, z], ma } of shuffle(r, cho)) {
+      if (count <= 0 || r() >= rules.CreatureRouteFillRatio) continue;
+      if (creatures.some((c) => Math.hypot(c.x - x, c.z - z) < rules.CreatureRouteSpacing * 0.6)) continue;
+      const e = weighted(r, deTim);
+      for (let k = 0; k < 12; k++) {
+        const at = quanh([x, z], ...rules.CreatureRouteOffset);
+        if (!duocQuai(at) || !xaHet(at, 3) || !chonCho(at, e.ContentID) || cachCua(...at) < rules.EmberCreatureDistance[0]) continue;
+        creatures.push({ id: `${ma}:C`, x: at[0], z: at[1], contentId: e.ContentID, count: size(e.ContentID) });
+        count--;
+        break;
+      }
+    }
+    // Marker không đủ cho ngân sách thì thêm chỗ thoáng bất kỳ trong khu.
+    for (let k = 0; free.length < count && k < 4000; k++) {
+      const at = [r.range(box.minX, box.maxX), r.range(box.minZ, box.maxZ)];
+      if (khu(...at) !== depth || !duocQuai(at) || !xaHet(at, 3) || cachCua(...at) < rules.EmberCreatureDistance[0]) continue;
+      if ([...free, ...creatures.map((c) => ({ at: [c.x, c.z] }))].some((o) => Math.hypot(o.at[0] - at[0], o.at[1] - at[1]) < rules.CreatureMinSpacing)) continue;
+      free.push({ id: `${Math.floor(at[0] / W.ChunkWidth)}-${Math.floor((at[1] - S.Grid.OriginZ) / W.ChunkHeight)}:Q${k}`, at, tags: ['SmallDebris'] });
+    }
     while (count > 0 && species.length) {
       const e = weighted(r, species);
-      // Trần số đàn cùng loài trong một ô, SpawnRules.MaxGroupsPerChunk.
-      const tran = rules.MaxGroupsPerChunk?.find((k) => k.DepthTag === depth && k.ContentID === e.ContentID)?.Count ?? Infinity;
-      const oCua = (id) => id.split(':')[0];
-      const fit = free.filter((m) => e.RequiredHabitatTags.every((t) => m.tags.includes(t)) && creatures.filter((c) => c.contentId === e.ContentID && oCua(c.id) === oCua(m.id)).length < tran);
+      const fit = free.filter((m) => e.RequiredHabitatTags.every((t) => m.tags.includes(t)) && chonCho(m.at, e.ContentID));
       if (!fit.length) { species = species.filter((v) => v !== e); continue; }
-      const m = pick(r, fit);
+      // Bốc vài chỗ rồi lấy chỗ xa các nhóm đã đặt nhất, để không dồn một góc (D-EXP-50).
+      const xaNhom = (o) => Math.min(...creatures.map((c) => Math.hypot(c.x - o.at[0], c.z - o.at[1])), Infinity);
+      const m = Array.from({ length: rules.CreatureSpreadCandidates }, () => pick(r, fit)).reduce((a, b) => (xaNhom(b) > xaNhom(a) ? b : a));
       free.splice(free.indexOf(m), 1);
       creatures.push({ id: m.id, x: m.at[0], z: m.at[1], contentId: e.ContentID, count: size(e.ContentID) });
       count--;

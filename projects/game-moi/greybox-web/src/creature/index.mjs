@@ -2,7 +2,7 @@
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { TUNE } from './so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
-import { isFree, slide } from './geometry.mjs';
+import { isFree, oDuoc, slide } from './geometry.mjs';
 import { attackStep, endAttack, heSoCham, provoke, separate, setMode, struggle, think } from './behavior.mjs';
 import { createBoss } from './boss.mjs';
 
@@ -26,6 +26,7 @@ function specOf(tables, speciesId) {
   const wanderSpeed = move.DriftSpeed ?? move.PatrolSpeed;
   return {
     kind, attacks, wanderSpeed, chaseSpeed: move.ChaseSpeed, fleeSpeed: move.FleeSpeed, returnSpeed: move.ReturnSpeed ?? wanderSpeed,
+    repath: move.StuckRepathTime, giveUp: move.StuckGiveUpTime, wallStun: move.WallStunDuration,
     accel: move.Acceleration, decel: move.Deceleration, turn: move.TurnSpeed,
     patrol: ai.PatrolRadius ?? TUNE.wander, needsSight: ai.RequiresLineOfSight !== false,
     confirm: ai.DetectionConfirmTime ?? 0, aggroDelay: ai.AggroDelay ?? 0,
@@ -75,18 +76,23 @@ function spawnGroup(ctx, st, root, point) {
     for (let i = 0; i < (point.count ?? 1); i++) {
       const rng = group.fork(String(i));
       const radius = profile.stats.body;
-      let at = { x: point.x, z: point.z };
-      for (let k = 0; k < 12; k++) {
-        const angle = rng() * Math.PI * 2;
-        const d = Math.sqrt(rng()) * TUNE.scatter;
-        const p = { x: point.x + Math.cos(angle) * d, z: point.z + Math.sin(angle) * d };
-        if (isFree(map, p.x, p.z, radius)) { at = p; break; }
+      const toa = Math.max(TUNE.scatter, spec.spacing * Math.sqrt(point.count ?? 1) * 0.6); // đàn đông thì rải rộng hơn
+      let at = null;
+      // Cách vật cản ít nhất TUNE.thoang. Chỗ chật (phòng Cinder) thì chỉ cần không chạm.
+      for (const xa of [TUNE.thoang, 0]) {
+        for (let k = 0; !at && k < 12; k++) {
+          const angle = rng() * Math.PI * 2;
+          const d = Math.sqrt(rng()) * toa;
+          const p = { x: point.x + Math.cos(angle) * d, z: point.z + Math.sin(angle) * d };
+          if (isFree(map, p.x, p.z, radius + xa)) at = p;
+        }
       }
+      at ??= { x: point.x, z: point.z };
       const { minKg, maxKg, hp } = profile.stats;
       agents.push({
         spec, ...profile, rng, home: { ...at }, anchor: { x: point.x, z: point.z },
         mode: 'idle', time: 0, wanderTime: 0, goal: null, ready: {}, serial: 0, attack: null,
-        seen: 0, far: 0, unseen: 0, side: rng() < 0.5 ? -1 : 1, detour: 0, jerk: 0, twist: 0, stasisLeft: 0, wakeLeft: 0, held: false,
+        seen: 0, far: 0, unseen: 0, side: rng() < 0.5 ? -1 : 1, phia: 0, lech: 0, doLai: 0, ket: 0, moc: null, duong: null, dich: null, doiPhia: false, jerk: 0, twist: 0, stasisLeft: 0, wakeLeft: 0, held: false,
         hitLeft: 0, slow: 1, // giây còn khựng vì trúng đòn, hệ số tốc độ của bước này
         view: {
           id: `${point.id}:${i}`, groupId: point.id, speciesId: point.contentId, x: at.x, z: at.z, vx: 0, vz: 0,
@@ -98,6 +104,38 @@ function spawnGroup(ctx, st, root, point) {
       });
     }
   return agents;
+}
+
+// Con mất đi (bắt, chết) thì sau CreatureRespawnDelay giây chỗ cũ có chừng ấy con trôi vào từ ngoài màn, không bao giờ quá số ban đầu (GD-125).
+// Chỉ chạy khi SpawnProfile.RespawnWithinExpedition bật, và chỉ ở ngoài trời.
+function ghiMat(ctx, st, a) {
+  if (!ctx.data?.SpawnProfile?.[0]?.RespawnWithinExpedition || ctx.map.scene !== 'wake') return;
+  const goc = a.view.groupId.split('+')[0];
+  st.mat.set(goc, { luc: st.time + ctx.data.SpawnRules[0].CreatureRespawnDelay, contentId: a.view.speciesId, count: (st.mat.get(goc)?.count ?? 0) + 1, anchor: a.anchor });
+}
+
+function troiVao(ctx, st, list) {
+  if (ctx.map.scene !== 'wake') return;
+  for (const [goc, cho] of st.mat) {
+    if (st.time < cho.luc) continue;
+    const root = createRng(hashSeed(ctx.map.seed ?? 0, `vao${++st.calls}`));
+    const { anchor, count, contentId } = cho;
+    const p = ctx.player ?? anchor;
+    let at = null; // chỗ gần nhà nhất mà nằm ngoài khung hình của người
+    for (let k = 0; k < 40 && !at; k++) {
+      const [g, d] = [root() * Math.PI * 2, (k / 40) * TUNE.ngoaiMan * 2];
+      const q = { x: anchor.x + Math.cos(g) * d, z: anchor.z + Math.sin(g) * d };
+      if (Math.hypot(q.x - p.x, q.z - p.z) >= TUNE.ngoaiMan && oDuoc(ctx.map, q.x, q.z, 1 + TUNE.thoang)) at = q;
+    }
+    if (!at) { cho.luc = st.time + 5; continue; }
+    st.mat.delete(goc);
+    for (const a of spawnGroup(ctx, st, root, { id: `${goc}+${st.calls}`, contentId, ...at, count })) {
+      a.anchor = { ...anchor };
+      setMode(a, 'return'); // bơi về nhà cũ
+      list.push(a);
+    }
+    publish(ctx, st);
+  }
 }
 
 const publish = (ctx, st) => { ctx.creatures = [...(st.scenes.get(ctx.map.scene) ?? []).map((a) => a.view), ...(ctx.game ? st.boss.targets() : [])]; };
@@ -122,6 +160,7 @@ function restart(ctx, st) {
   st.scenes.clear();
   st.time = 0;
   st.shieldUntil = 0;
+  st.mat.clear();
   ctx.creatures = [];
   current(ctx, st);
   st.boss.reset();
@@ -171,7 +210,7 @@ const stateName = (a) => {
 };
 
 export function init(ctx) {
-  const st = { scenes: new Map(), time: 0, shieldUntil: 0, calls: 0 };
+  const st = { scenes: new Map(), time: 0, shieldUntil: 0, calls: 0, mat: new Map() }; // mat: nhóm nào thiếu mấy con, bao giờ có con mới
   states.set(ctx, st);
   st.boss = createBoss(ctx, summons(ctx, st));
   restart(ctx, st);
@@ -192,6 +231,7 @@ export function init(ctx) {
     if (a) fn(a, list);
   };
   const remove = (a, list) => {
+    ghiMat(ctx, st, a);
     list.splice(list.indexOf(a), 1);
     publish(ctx, st);
   };
@@ -254,8 +294,11 @@ export function step(ctx, dt) {
   const list = current(ctx, st);
   if (!ctx.game) return;
   st.time += dt;
-  xepDan(list);
-  for (const a of list) {
+  if (st.mat.size) troiVao(ctx, st, list);
+  const p = ctx.player;
+  const thuc = list.filter((a) => a.mode !== 'idle' || !p || a.stasisLeft > 0 || a.wakeLeft > 0 || a.held || a.attack || Math.hypot(a.view.x - p.x, a.view.z - p.z) < TUNE.ngu);
+  xepDan(thuc);
+  for (const a of thuc) {
     const v = a.view;
     a.hitLeft = Math.max(0, a.hitLeft - dt);
     a.slowCu = a.slow;
@@ -288,5 +331,5 @@ export function step(ctx, dt) {
     v.state = stateName(a);
   }
   st.boss.step(dt);
-  separate(ctx, list.filter((a) => a.view.state !== 'stasis'));
+  separate(ctx, thuc.filter((a) => a.view.state !== 'stasis'));
 }

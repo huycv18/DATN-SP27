@@ -134,3 +134,12 @@ export function slide(map, x, z, dx, dz, r) {
 }
 
 export const isFree = (map, x, z, r) => !deepest(map, x, z, r);
+
+/** Thân bán kính r đứng được ở đây: không chạm vật cản và nằm trong vùng sống. */
+export function oDuoc(map, x, z, r) {
+  if (map.rim?.vien) { if (!trongVien(map.rim.vien, x, z)) return false; } else {
+    const b = area(map);
+    if (b && (x < b.minX + r || x > b.maxX - r || z < b.minZ + r || z > b.maxZ - r)) return false;
+  }
+  return isFree(map, x, z, r);
+}

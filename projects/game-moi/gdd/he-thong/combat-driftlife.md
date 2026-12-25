@@ -217,7 +217,9 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 46. **Số lượng trộn cá thể lẻ và đàn** theo loài và môi trường (LOCKED D-EXP-35). Nơi đặt và mật độ do [map.md](map.md) giữ. Nguyên tắc rải có kiểm soát theo zone là LOCKED D-EXP-50.
 47. **Đêm dùng đúng 4 loài của ngày**, đổi tỷ lệ và nơi xuất hiện, không mặc định nguy hiểm hơn (LOCKED D-C1-08, D-EXP-54).
 48. **Chọn mục tiêu**: mặc định nhắm người gần nhất (PROTOTYPE). Loài phản công nhắm người vừa đánh nó, nhớ trong 3 giây (REFERENCE).
-49. **Sinh theo chuyến**, không sinh lại trong cùng chuyến, không cạn qua các ngày (REFERENCE K8). Không phạt người chơi hạ nhiều.
+49. **Sinh theo chuyến**, không sinh lại trong cùng chuyến, không cạn qua các ngày (REFERENCE K8). Không phạt người chơi hạ nhiều. Đề xuất cho trôi vào lại sau 90 giây ở [map.md](map.md) mục 2.4 ý 13, đang tắt chờ Lead.
+49b. **Có vật chắn thì vòng qua** (PROPOSED, GD-125). Áp cho mọi loài ở mọi lúc bơi: tuần, đuổi, chạy trốn, quay về, bơi theo đàn. Con vật đi đường ngắn nhất quanh vật cản và giữ phía đã chọn. Nhích không được quá 0,5 giây thì đổi phía. Kẹt quá 3 giây thì bỏ đuổi và quay về. Đàn tách ra vòng qua hai bên rồi nhập lại.
+49c. **Lao trúng vật cản thì khựng**, choáng thêm 0,6 giây trước pha Hồi, có vụn bật ra (PROPOSED, GD-125). Đứng trước tảng đá rồi né là cách tạo lúc đánh trả. Áp cho Sting Krill và Arc Eel, không áp cho Scrapmaw. Số ở `CreatureMovement.csv`: `StuckRepathTime`, `StuckGiveUpTime`, `WallStunDuration`.
 
 Sáu kiểu hành vi dùng làm khuôn cấu hình (REFERENCE):
 
@@ -463,10 +465,10 @@ HP là số nội bộ. Số ở bảng này là REFERENCE từ bản trước, 
 
 | Loài | HP | Vùng phát hiện | Tốc độ thường | Tốc độ đuổi hoặc chạy | Bỏ đuổi khi | Số con mỗi điểm sinh |
 |---|---|---|---|---|---|---|
-| DL-G01 Driftmoth | 10 | 4 u | 0,9 | 2,2 khi bị đánh | Không đuổi | 4 đến 6 |
-| DL-G02 Skitter Ray | 20 | 6 u | 1,3 | 4,3 trong 3 giây, nghỉ 2 giây | Không đuổi | 1 đến 2 |
+| DL-G01 Driftmoth | 10 | 4 u | 0,9 | 2,2 khi bị đánh | Không đuổi | 6 đến 10 |
+| DL-G02 Skitter Ray | 20 | 6 u | 1,3 | 4,3 trong 3 giây, nghỉ 2 giây | Không đuổi | 2 đến 3 |
 | DL-G03 Latchjaw | 60 | 2 u | Đứng yên khi bám | Không đuổi | Không đuổi | 1 |
-| DL-G04 Sting Krill | 10 | 5 u | 1,6 | 2,7 | Cách 12 u | 5 đến 8 |
+| DL-G04 Sting Krill | 10 | 5 u | 1,6 | 2,7 | Cách 12 u | 6 đến 9 |
 | DL-G05 Arc Eel | 80 | 7 u | 1,3 | 2,7 | Cách điểm neo 10 u | 1 |
 | DL-M01 Shepherd Whale | Không hạ được | Không | 1,5 | 3,0 | Không đuổi | 1, kèm một đàn Lumen Jelly |
 | DL-M02 Lumen Jelly | 50 | Không | 1,5 | 3,0 | Không đuổi | 3 đến 5 |
@@ -534,7 +536,7 @@ Các mức này đo trên prototype bay cũ, phải thử lại trên build (V-0
 | DL-X04 | Húc | Thẳng 5 u, 9 u/s | 16 | 0,8 | 0,5 | 1,2 | 5 |
 | DL-X05 | Cắn | Nón 60 độ, 1,5 u | 5 | 0,7 | 0,2 | 0,5 | 3 |
 
-Sức ép của đàn Sting Krill, phép tính cho trường hợp xấu nhất: 8 con cùng đánh trúng hết thì một lượt mất 32 Oxy, và theo chu kỳ 5,7 giây là 5,61 Oxy mỗi giây. Với khoảng miễn sát thương 0,8 giây sau mỗi lần trúng, trần là 5 Oxy mỗi giây. Đây là lý do độ trễ phản công của từng con (GroupAlertDelay) và nhóm phản ứng phải được chỉnh cùng nhau.
+Sức ép của đàn Sting Krill, phép tính cho trường hợp xấu nhất: 9 con cùng đánh trúng hết thì một lượt mất 36 Oxy, và theo chu kỳ 5,7 giây là 6,32 Oxy mỗi giây. Với khoảng miễn sát thương 0,8 giây sau mỗi lần trúng, trần là 5 Oxy mỗi giây. Đây là lý do độ trễ phản công của từng con (GroupAlertDelay) và nhóm phản ứng phải được chỉnh cùng nhau.
 
 ### 3.6 Nhóm phản ứng khi người chơi trúng đòn
 
@@ -768,6 +770,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-25 | Luật 49b, 49c: sinh vật vòng qua vật cản, lao trúng vật cản thì choáng thêm 0,6 giây. Đàn đông hơn: Driftmoth 6 đến 10, Skitter Ray 2 đến 3, Sting Krill 6 đến 9 (3.4) | Lead chơi thử thấy Arc Eel kẹt vào đá và quái quá ít (GD-125) | GDM giao, Dev 5 |
 | 2026-12-25 | GD-116: Plasma Rifle thành súng bắn tỉa (2.7 luật 37b đến 37d, bảng số phát), sát thương 8 thành 16, nhịp 0,4 thành 1,5 giây, 24 thành 12 đạn ở cấp 1. Stasis Gun bắn kim (2.7, mục 7). Chép lại số sim Scrapmaw (2.12) | Lead chốt dáng bảy vũ khí 25/12, brief `dot35-so-vu-khi-moi.md` | gd-combat |
 | 2026-12-25 | Luật 69b: Scrapmaw pha 2 đuổi vòng quanh trụ lõi phòng | GDM giao, GD-118 | gd-combat |
 | 2026-12-24 | Chốt màu báo đòn theo loại đòn: hẹp vàng, vùng đỏ. Ghi cỡ Scrapmaw hai pha, càng vung ở đòn quét, màu vòng tê liệt và luồng bắt (2.12, bảng phản hồi) | GDM trả lời Art Lead khi duyệt concept 24/12 | GDM |

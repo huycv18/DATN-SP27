@@ -2,6 +2,7 @@
 // a: trạng thái trong của một con, a.view là object đưa ra ctx.creatures.
 import { TUNE } from './so-tam.mjs';
 import { lineOfSight, slide } from './geometry.mjs';
+import { gocTranh, thong, timDuong } from './duong.mjs';
 
 const DEG = 180 / Math.PI;
 const OVER = new Set(['extracted', 'failed', 'quit']);
@@ -45,8 +46,12 @@ export function heSoCham(ctx, a) {
   return Math.max(c.MinFactor, k);
 }
 
-// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Hệ số chậm nhân sau cùng nên trúng đòn là khựng ngay. Bị chặn thì lách sang một bên trong chốc lát.
-function move(ctx, a, dirX, dirZ, top, dt) {
+const DO_LAI = 0.2; // giây giữa hai lần dò đường
+const NHIN = 1.2; // u, nhìn trước chừng này ngoài thân khi chỉ có hướng bơi
+
+// Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Hệ số chậm nhân sau cùng nên trúng đòn là khựng ngay.
+// coDuong: hướng đã tính theo đường vòng. Không có thì phía trước vướng là xoay sang bên, giữ phía đã chọn tới khi hết vướng.
+function move(ctx, a, dirX, dirZ, top, dt, coDuong = false) {
   const v = a.view;
   const len = Math.hypot(dirX, dirZ);
   if (!len || !top) { v.vx = 0; v.vz = 0; return; }
@@ -55,12 +60,18 @@ function move(ctx, a, dirX, dirZ, top, dt) {
   const speed = a.slow * (!rate ? top : top > now ? Math.min(top, now + rate * dt) : Math.max(top, now - rate * dt));
   let ux = dirX / len;
   let uz = dirZ / len;
-  if (a.detour > 0) {
-    a.detour -= dt;
-    [ux, uz] = [-uz * a.side, ux * a.side];
+  if (!coDuong) {
+    a.doLai -= dt;
+    if (a.doLai <= 0) {
+      a.doLai = DO_LAI;
+      a.lech = gocTranh(ctx.map, v, ux, uz, v.radius + NHIN, a.phia);
+      a.phia = Math.sign(a.lech);
+    }
+    const [c, n] = [Math.cos(a.lech), Math.sin(a.lech)];
+    [ux, uz] = [ux * c - uz * n, ux * n + uz * c];
   }
   const to = slide(ctx.map, v.x, v.z, ux * speed * dt, uz * speed * dt, v.radius);
-  if (a.detour <= 0 && Math.hypot(to.x - v.x, to.z - v.z) < speed * dt * 0.3) { a.detour = 0.5; a.side = -a.side; }
+  doKet(a, to, speed * dt, dt);
   v.vx = (to.x - v.x) / dt;
   v.vz = (to.z - v.z) / dt;
   v.x = to.x;
@@ -68,20 +79,52 @@ function move(ctx, a, dirX, dirZ, top, dt) {
   face(a, ux, uz, dt);
 }
 
-const moveTo = (ctx, a, p, speed, dt) => move(ctx, a, p.x - a.view.x, p.z - a.view.z, speed, dt);
+// Bơi mà nhích chưa được ba phần mười quãng đáng lẽ đi trong StuckRepathTime là kẹt: đổi phía. a.ket cộng dồn, nhích được thì về 0.
+function doKet(a, to, quang, dt) {
+  const m = a.moc ??= { x: a.view.x, z: a.view.z, t: 0, quang: 0 };
+  m.t += dt;
+  m.quang += quang;
+  if (m.t < a.spec.repath) return;
+  const kem = Math.hypot(to.x - m.x, to.z - m.z) < m.quang * 0.3;
+  a.ket = kem ? a.ket + m.t : 0;
+  if (kem) { a.doiPhia = true; a.phia = -(a.phia || a.side); a.doLai = 0; }
+  a.moc = null;
+}
+
+// Bơi tới một điểm. Vướng vật cản thì đi theo đường vòng ngắn nhất, dò lại khi đích dời hay khi kẹt.
+function moveTo(ctx, a, p, speed, dt) {
+  const v = a.view;
+  a.doLai -= dt;
+  if (a.doLai <= 0) {
+    a.doLai = DO_LAI;
+    if (thong(ctx.map, v, p, v.radius)) a.duong = null;
+    else if (!a.duong || a.doiPhia || Math.hypot(p.x - a.dich.x, p.z - a.dich.z) > 1.5) {
+      a.duong = timDuong(ctx.map, v, p, v.radius, a.duong, a.doiPhia);
+      a.dich = { x: p.x, z: p.z };
+    }
+    a.doiPhia = false;
+    // Bỏ các điểm đầu đường khi điểm sau đã bơi thẳng tới được.
+    while (a.duong?.length > 1 && thong(ctx.map, v, a.duong[1], v.radius)) a.duong.shift();
+  }
+  while (a.duong?.length > 1 && Math.hypot(a.duong[0].x - v.x, a.duong[0].z - v.z) < 0.3) a.duong.shift();
+  const q = a.duong?.[0] ?? p;
+  move(ctx, a, q.x - v.x, q.z - v.z, speed, dt, true);
+}
 
 function wander(ctx, a, dt) {
   a.wanderTime -= dt;
-  if (!a.goal || a.wanderTime <= 0 || Math.hypot(a.goal.x - a.view.x, a.goal.z - a.view.z) < 0.2) {
+  if (!a.goal || a.wanderTime <= 0 || a.ket > 0 || Math.hypot(a.goal.x - a.view.x, a.goal.z - a.view.z) < 0.2) {
     // Loài đi đàn thì chọn trong bốn chỗ lấy chỗ ít phải ngoặt nhất, để cả đàn lượn vòng chứ không giật lại.
     let nhat = -Infinity;
-    for (let n = 0; n < (a.spec.align ? 4 : 1); n++) {
+    a.ket = 0;
+    for (let n = 0; n < (a.spec.align ? 4 : 2); n++) {
       const angle = a.rng() * Math.PI * 2;
       const d = a.rng() * a.spec.patrol;
       const p = { x: a.home.x + Math.cos(angle) * d, z: a.home.z + Math.sin(angle) * d };
       const [dx, dz] = [p.x - a.view.x, p.z - a.view.z];
       const thuan = dx * Math.cos(a.view.faceDeg / DEG) + dz * Math.sin(a.view.faceDeg / DEG);
-      if (thuan > nhat) { nhat = thuan; a.goal = p; }
+      const diem = (a.spec.align ? thuan : 0) - (thong(ctx.map, a.view, p, a.view.radius) ? 0 : 100); // chỗ bơi thẳng tới được đứng trước
+      if (diem > nhat) { nhat = diem; a.goal = p; }
     }
     a.wanderTime = 2 + a.rng() * 3;
   }
@@ -114,6 +157,7 @@ function theoDan(ctx, a, dt) {
 }
 
 export function setMode(a, mode, time = 0) {
+  if (a.mode !== mode) Object.assign(a, { ket: 0, moc: null, duong: null, doLai: 0 });
   a.mode = mode;
   a.time = time;
 }
@@ -197,19 +241,22 @@ export function attackStep(ctx, st, a, dt) {
       at.originZ = v.z;
     }
   } else if (at.phase === 'active') {
+    let dam = false;
     if (at.def.shape === 'line') {
       const far = Math.min(at.def.speed * dt, at.def.range - at.travel); // không lao quá AttackLength
       at.travel += far;
       const to = slide(ctx.map, v.x, v.z, at.dirX * far, at.dirZ * far, v.radius);
+      dam = a.spec?.wallStun && (to.x - v.x) * at.dirX + (to.z - v.z) * at.dirZ < far * 0.5;
       v.vx = (to.x - v.x) / dt;
       v.vz = (to.z - v.z) / dt;
       v.x = to.x;
       v.z = to.z;
     }
     strike(ctx, st, a);
-    if (at.t >= at.def.active - 1e-9) {
+    if (dam || at.t >= at.def.active - 1e-9) {
       at.phase = 'recover';
-      at.t = 0;
+      at.t = dam ? -a.spec.wallStun : 0; // đâm vào vật cản: choáng thêm rồi mới tới pha Hồi
+      if (dam) ctx.events.emit('creature:bump', { id: v.id, speciesId: v.speciesId, x: v.x + at.dirX * v.radius, z: v.z + at.dirZ * v.radius, dirX: at.dirX, dirZ: at.dirZ });
       v.vx = 0;
       v.vz = 0;
     }
@@ -286,13 +333,14 @@ export function think(ctx, a, group, dt) {
     a.far = beyond(ctx, a) ? a.far + dt : 0;
     const clear = lineOfSight(ctx.map, v.x, v.z, p.x, p.z);
     a.unseen = clear || !spec.needsSight ? 0 : a.unseen + dt;
-    if ((a.far > 0 && a.far >= spec.disengageDelay) || a.unseen > spec.memory) { setMode(a, 'return'); return; }
+    if ((a.far > 0 && a.far >= spec.disengageDelay) || a.unseen > spec.memory || a.ket > spec.giveUp) { setMode(a, 'return'); return; }
     const def = clear ? pick(a, d) : null;
     if (def) { startAttack(a, def); publishAttack(a); return; }
     if (d > TUNE.standOff || !clear) moveTo(ctx, a, p, spec.chaseSpeed, dt);
     else {
       face(a, p.x - v.x, p.z - v.z, dt);
       const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * a.slow * dt, ((p.x - v.x) / d) * a.side * a.slow * dt, v.radius);
+      if (Math.hypot(around.x - v.x, around.z - v.z) < a.slow * dt * 0.3) a.side = -a.side; // vướng thì lượn chiều kia
       v.vx = (around.x - v.x) / dt;
       v.vz = (around.z - v.z) / dt;
       Object.assign(v, around);
@@ -305,8 +353,8 @@ export function think(ctx, a, group, dt) {
   if (a.mode === 'return') {
     moveTo(ctx, a, a.anchor, spec.returnSpeed, dt);
     if (spec.kind === 'territorial' && noticed && !beyond(ctx, a)) { setMode(a, 'alert', spec.aggroDelay); return; }
-    if (Math.hypot(a.anchor.x - v.x, a.anchor.z - v.z) < 0.5) {
-      a.home = { ...a.anchor };
+    if (Math.hypot(a.anchor.x - v.x, a.anchor.z - v.z) < 0.5 || a.ket > spec.giveUp) {
+      a.home = a.ket ? { x: v.x, z: v.z } : { ...a.anchor }; // không về được thì ở lại đây
       a.goal = null;
       setMode(a, 'idle');
     }
@@ -359,11 +407,12 @@ export function struggle(ctx, a, dt) {
 
 // Cùng đàn thì không chồng lên nhau (2.8 mục 45).
 export function separate(ctx, list) { // khoảng cách theo SeparationDistance, không nhỏ hơn hai thân
-  for (let i = 0; i < list.length; i++) {
-    for (let j = i + 1; j < list.length; j++) {
-      const a = list[i];
-      const b = list[j];
-      if (a.view.groupId !== b.view.groupId || a.attack || b.attack) continue;
+  const dan = new Map();
+  for (const a of list) if (!a.attack) { if (dan.has(a.view.groupId)) dan.get(a.view.groupId).push(a); else dan.set(a.view.groupId, [a]); }
+  for (const nhom of dan.values()) for (let i = 0; i < nhom.length; i++) {
+    for (let j = i + 1; j < nhom.length; j++) {
+      const a = nhom[i];
+      const b = nhom[j];
       const dx = b.view.x - a.view.x;
       const dz = b.view.z - a.view.z;
       const d = Math.hypot(dx, dz);
