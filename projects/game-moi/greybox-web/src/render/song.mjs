@@ -55,6 +55,9 @@ export function attacksOf(ctx) {
   return list.filter((a) => a && a.phase !== 'recover');
 }
 
+/** Hình của trụ lõi phòng Scrapmaw: báo phóng thì sáng dồn lên, đang phóng thì bừng sáng, còn lại là hình chờ. */
+export const trangLoi = (boss) => ({ telegraph: 'charge', active: 'fire' })[boss?.core?.attack?.phase] ?? null;
+
 // Màu báo đòn (combat-driftlife.md, dòng Báo trước đòn), dùng chung cho thân và vùng: đòn hẹp vàng, đòn vùng và nón tầm trên 3 u đỏ.
 export const mauDon = (at) => (at.shape === 'circle' || (at.shape === 'cone' && at.range > 3) ? '#FF3B30' : '#FFB020'); // vật cảnh
 

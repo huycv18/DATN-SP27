@@ -1606,7 +1606,9 @@ test('camera: cầm Rifle ngắm ra mép thì trượt chậm tối đa 2 u về
 });
 
 test('màu báo đòn: đòn lao, cắn và nón ngắn vàng, đòn vùng và nón tầm trên 3 u đỏ, hai pha cùng màu', async () => {
-  const { mauDon } = await import('../src/render/song.mjs');
+  const { mauDon, trangLoi } = await import('../src/render/song.mjs');
+  assert.deepEqual(['telegraph', 'active', 'recover'].map((phase) => trangLoi({ core: { attack: { phase } } })), ['charge', 'fire', null]);
+  assert.equal(trangLoi(null), null);
   const mau = (shape, range) => ['telegraph', 'active'].map((phase) => mauDon({ shape, range, phase }));
   assert.deepEqual([mau('line', 5), mau('cone', 3)].flat(), Array(4).fill('#FFB020'));
   assert.deepEqual([mau('circle', 2.5), mau('cone', 4)].flat(), Array(4).fill('#FF3B30'));

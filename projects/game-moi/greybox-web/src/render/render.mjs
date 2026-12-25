@@ -13,7 +13,7 @@ import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
 import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows } from './hazard.mjs';
 import {
-  attacksOf, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
+  attacksOf, trangLoi, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
   drawAnchorChains, drawBeam, drawDrop, drawDropLabel, drawNodeWear,
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
@@ -730,7 +730,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const o = s.solid;
       const round = o.shape === 'circle';
       const toi = mucToi(o.x, o.z);
-      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
+      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), state: s.id === 'CINDER:CORE' ? trangLoi(ctx.boss) : null, draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
       add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
