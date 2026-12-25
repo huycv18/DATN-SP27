@@ -1,0 +1,17 @@
+Reference image 1 is a layout of six objects, three across and two down, on flat pure green. Reference image 2 gives the color and the skin. Reference image 3 gives the design of the socket in three states.
+Each object is a square rusty bone colored steel wall plate with four bolts. A round organic socket holds on to it with claws, and around the socket runs a ring of ten round lamps, pale ice blue when lit. A thick dusty purple tentacle with wrinkled skin is plugged into the socket.
+Paint all six in the same places, same size, same directions as the layout.
+
+TOP ROW, plate on the back wall, seen from the FRONT, the tentacle comes toward the lower right:
+top left INTACT: ring complete, all ten lamps brightly lit, tentacle tight and strong.
+top middle CRACKED: ring chipped, dark cracks across the plate, five lamps on one side lit, five dark and broken, tentacle skin split and stretched thin near the socket.
+top right BROKEN: ring torn, all lamps dark and shattered, socket empty and black, only a short torn stub of tentacle hangs down from the plate, a few metal chips.
+
+BOTTOM ROW, plate on the wall nearest to the viewer, seen from BEHIND, the tentacle leaves on the far side toward the upper left and is partly hidden by the plate. The back of the plate has a round opening, so the same ring of ten lamps is clearly visible from behind:
+bottom left INTACT: all ten lamps lit. bottom middle CRACKED: five lit, five dark, plate cracked. bottom right BROKEN: all dark, plate bent, no tentacle, a short torn stub behind it.
+The number of lit lamps must read at a glance.
+
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, closed outer outline, flat matte colors with two or three tones, subtle paper grain, like reference images 2 and the machines in reference image 3. Light from the upper left.
+BACKGROUND: one flat pure green, exactly the same green, no floor, no shadow, no glow on it, no green on the objects. Clear green space between the objects.
+No people, no eyes, no faces, no text, no letters, no numbers, no logos, no frame, no bright red anywhere, no blood.

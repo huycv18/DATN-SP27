@@ -22,10 +22,17 @@ const bao = (t, b) => fetch('/__ket/' + t, { method: 'POST', body: b }); const r
   await greybox.images.sau;
   const { ctx, renderer } = greybox; const cam = ctx.camera; const cv = document.querySelector('canvas');
   const lop = ctx.render.overlays.splice(0);
+  const tran = () => { if (!${cho.includes('tran')}) return; // tran: dữ liệu trận Scrapmaw giả ở C6, neo bắc rạn, neo đông vỡ, neo nam nguyên. xong: sau trận, trụ lõi còn
+    const con = (id, part, x, z, radius, hp) => ({ id, groupId: 'BS-1', speciesId: 'BS-1', part, x, z, vx: 0, vz: 0, faceDeg: 180, radius, hp, maxHp: part === 'anchor' ? 24 : 75, kg: 0, state: 'drift', stasisTime: 0, attack: null, hitRadius: radius });
+    const neo = [['NEO-N', 48, 11.5, 12], ['NEO-S', 48, 0.5, 24], ['NEO-E', 55.5, 6, 0]]; const het = ${cho.includes('xong')};
+    ctx.boss = { id: 'BS-1', state: het ? 'p2' : 'p1', x: het ? 51.5 : 48, z: het ? 3 : 6, radius: 1.8, exposed: false, exposedTime: 0, staggered: false, anchors: neo.map(([id, x, z, hp]) => ({ id, x, z, broken: het || hp <= 0 })), core: { x: 48, z: 6, range: 4, ready: false, attack: null } };
+    ctx.creatures = [con('BS-1', 'body', ctx.boss.x, ctx.boss.z, 1.8, 75), ...(het ? [] : neo.filter((v) => v[3] > 0).map(([id, x, z, hp]) => con('BS-1:' + id, 'anchor', x, z, 0.6, hp)))];
+    ctx.game ??= { flags: {}, milestones: {}, rooms: {} };
+  };
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
     [cam.x, cam.z] = ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
-    renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
+    const choi = ctx.game; tran(); renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 }); ctx.game = choi;
     await bao(ten, await new Promise((r) => cv.toBlob(r, 'image/png')));
   }
   ctx.render.overlays.push(...lop);
