@@ -204,9 +204,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
-    if (!entry && !trims.length) return { box: block, draw: () => { draw(); extras?.(); } };
+    const tam = !entry && imageMode() !== 'khoi' && images?.dangTai?.(keys); // hình còn đang tải thì để trống, đừng ra khối
+    if (!entry && !trims.length) return { box: block, draw: () => { if (!tam) draw(); extras?.(); } };
     let box = block;
-    let body = draw;
+    let body = tam ? () => {} : draw;
     if (entry?.type === 'block') {
       const than = hull ? thanTau()?.of(shape, P, entry) : null;
       const dan = decalsOf(keys, shape, h, than?.trong);
@@ -757,6 +758,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const doiHinh = `${images?.version}|${imageMode()}`;
     for (const s of c.statics) {
       if (s.khung?.khoa === doiHinh && !visible(s.khung.box)) continue; // đã biết khung hình của nó, đang ngoài màn
+      // Thân tàu nằm gọn trong khung khối (mảnh chắp chìa ra chưa tới 200 px): còn xa thì khoan dựng, dựng cả map một lúc mất 0,2 giây (GD-130).
+      if (s.khung?.khoa !== doiHinh && s.solid.shape !== 'circle' && s.keys.some((k) => HULLS.has(k)) && !visible({ x0: s.box.x0 - 200, y0: s.box.y0 - 200, x1: s.box.x1 + 200, y1: s.box.y1 + 200 })) continue;
       if (phongNay && s.solid.kind === 'CinderWall') continue;
       if (coBoss && s.id === 'CINDER:CORE' && ['idle', 'p1'].includes(ctx.boss.state)) continue; // tranh pha 1 đã vẽ sẵn lõi trong tổ
       if (s.id === 'shatterline' && findImage(['Shatterline:cluster'], { id: s.id })) { shatterline(s, deco); continue; }

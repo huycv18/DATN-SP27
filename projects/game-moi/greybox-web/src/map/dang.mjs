@@ -1,6 +1,7 @@
 // Dựng ctx.map của Vành đai ngoài có hình dáng (map.md 2.14, 3.11) từ db.MapShape (map-dang-a.json).
 // Cùng dạng object với buildMap ở build.mjs, thêm: areas (khu theo vòng đỉnh), pockets, belly, labels, rim.vien.
 import { createRng, hashSeed } from '../core/rng.mjs';
+import { tungPhan } from '../core/tung-phan.mjs';
 import { contactWith } from '../player/collision.mjs';
 import { khungVien, khuTai, trongVien, ganVien } from './vien.mjs';
 import { ghepDang } from './ghep-dang.mjs';
@@ -72,7 +73,10 @@ function wideOf(S) {
   return at ? { x: at[0], z: at[1], inner: 40, outer: 75, extra: 2 } : null;
 }
 
-export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corridorWidth, cacheValue }) {
+export const buildShape = (...so) => tungPhan(dungDan(...so)).het();
+
+/** Như buildShape nhưng nghỉ giữa chừng, để dựng map chuyến kế lúc còn ở trạm. */
+export function* dungDan(db, { id, seed = null, phase = 'Morning' }, { corridorWidth, cacheValue }) {
   const S = db.MapShape;
   const bounds = db.MapBounds;
   const grid = db.MapLayout.find((m) => m.MapLayoutID === db.FallbackLayout.MapLayoutID);
@@ -90,7 +94,7 @@ export function buildShape(db, { id, seed = null, phase = 'Morning' }, { corrido
   Object.assign(rim, { eastLimit, bounds: base });
 
   const areas = Object.entries(S.DepthAreas).map(([k, rings]) => ({ id: k, rings }));
-  const seeded = seed !== null && ghepDang(db, fixed, { vien, holes: S.Holes, areas }, seed, phase);
+  const seeded = seed !== null && (yield* ghepDang(db, fixed, { vien, holes: S.Holes, areas }, seed, phase));
   const plan = seeded || viDu(S); // ghép không nổi, hoặc không xin theo seed: map ví dụ
   const solids = [...fixed, ...plan.solids];
   const map = {

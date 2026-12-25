@@ -77,6 +77,8 @@ export const loiLuu = (ctx) => cua(ctx).loiLuu;
 function xong(ctx, them = {}) {
   luu(ctx);
   ctx.events.emit('game:changed', {});
+  const g = ctx.game;
+  if (g?.where === 'station') ctx.events.emit('map:soan', { seed: seedChuyen(g.saveSeed, g.tripIndex + 1) }); // dựng sẵn map chuyến kế
   return { ok: true, ...them };
 }
 const tu = (lyDo, them = {}) => ({ ok: false, lyDo, ...them });

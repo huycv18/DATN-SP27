@@ -27,6 +27,13 @@ export function taoLuoi({ solids, minX, maxX, minZ, maxZ, o = 0.5, banKinh = 0.4
   const chan = vien ? luoiNgoaiVien(vien, { minX, minZ, nx, nz, o }, xaVien) : new Uint8Array(nx * nz);
   const tamX = (i) => minX + (i + 0.5) * o;
   const tamZ = (j) => minZ + (j + 0.5) * o;
+  const luoi = { nx, nz, o, minX, minZ, chan, tamX, tamZ };
+  chanVat(luoi, solids, banKinh);
+  return luoi;
+}
+
+/** Đánh dấu thêm vật rắn lên một lưới có sẵn. */
+export function chanVat({ nx, nz, o, minX, minZ, chan, tamX, tamZ }, solids, banKinh) {
   for (const v of solids) {
     const r = (v.shape === 'circle' ? v.r : Math.sqrt(v.w ** 2 + v.d ** 2) / 2) + banKinh;
     const i0 = Math.max(0, Math.floor((v.x - r - minX) / o));
@@ -34,10 +41,9 @@ export function taoLuoi({ solids, minX, maxX, minZ, maxZ, o = 0.5, banKinh = 0.4
     const j0 = Math.max(0, Math.floor((v.z - r - minZ) / o));
     const j1 = Math.min(nz - 1, Math.floor((v.z + r - minZ) / o));
     for (let j = j0; j <= j1; j++) {
-      for (let i = i0; i <= i1; i++) if (cachVat(v, tamX(i), tamZ(j)) < banKinh) chan[j * nx + i] = 1;
+      for (let i = i0; i <= i1; i++) if (!chan[j * nx + i] && cachVat(v, tamX(i), tamZ(j)) < banKinh) chan[j * nx + i] = 1;
     }
   }
-  return { nx, nz, o, minX, minZ, chan, tamX, tamZ };
 }
 
 /** Các ô tới được từ (x, z) khi đi bốn hướng: mảng 0/1. Nhanh hơn trường khoảng cách nhiều lần, dùng khi chỉ cần biết tới được hay không. */

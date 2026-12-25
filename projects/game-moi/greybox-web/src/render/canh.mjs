@@ -2,10 +2,11 @@
 // Sàn và L1 đi chung đường với hình phòng cũ. Chỉ là hình.
 import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
-import { profilesOf } from './lop.mjs';
+import { profilesOf, soanDecor } from './lop.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 import { vaoTrong } from './khong-gian.mjs';
 import { nong } from './nong.mjs';
+import { hang } from '../core/hang-cho.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
 
@@ -73,9 +74,13 @@ export function chonDong(ds, tam, thay) {
 
 const NUONG = 90e6; // byte cho các bản mờ của lớp sâu
 const AM = 350; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn nửa giây mới tới
-const GAN_CUA = 25; // u
+const GAN_CUA = 25; // u, tới gần cửa vào hay ra Cinder chừng này thì chuẩn bị hình bên kia
+const GAN_PHONG = 10; // u, còn cách phòng kế chừng này thì chuẩn bị hình của nó, gần hai giây bay
+const NHIP_XIN = 10; // khung, xin một lần là đủ, kho giữ hình 1,5 giây
 
 export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
+  // Map chuyến kế vừa dựng xong ở trạm: rải luôn lớp nền của nó.
+  ctx.events?.on('map:soan-xong', ({ map }) => hang.xep(() => soanDecor(ctx.data, map, ctx.rng, ctx.params)));
   let duoc = new Set();
   let khoHinh = null;
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
@@ -92,7 +97,9 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
       const img = entry.img;
       if (nong.laTrong(img)) return null;
       const thu = lop === 'L4' ? 0.5 : 1;
-      o = { canvas: painter.bake(img, p, thu, (thu * entry.pxPerU) / PX_U) };
+      const canvas = hang.lam(() => painter.bake(img, p, thu, (thu * entry.pxPerU) / PX_U));
+      if (!canvas) return null; // khung này hết giờ, khung sau làm
+      o = { canvas };
       nangNuong += soByte(o.canvas);
     }
     o.luc = khungSo;
@@ -156,16 +163,27 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm }) {
     for (const { entry, box } of ds) {
       if (!SAU.includes(entry.room?.lop) && (box.x1 - ox) * k > -SCREEN_W / 2 - AM && (box.x0 - ox) * k < SCREEN_W / 2 + AM && (box.y1 - oy) * k > -SCREEN_H / 2 - AM && (box.y0 - oy) * k < SCREEN_H / 2 + AM) xin(entry);
     }
-    const cua = ctx.map?.portals?.find((p) => p.to === 'cinder');
     const Z = ctx.data?.CinderScene?.Zones ?? [];
-    if (!cua || !Z.length || Math.hypot((cua.minX + cua.maxX) / 2 - cam.x, (cua.minZ + cua.maxZ) / 2 - cam.z) > GAN_CUA) return;
-    // Mọi hình thấy được khi đứng ở phòng đầu, gồm cả phần phòng kế lọt vào khung.
-    const [a, b] = [Z[0].Min, Z[0].Max];
-    const [mx, my] = [P.X((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), P.Y((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)];
-    for (const z of Z) for (const e of khoHinh?.all?.(`room:${z.ZoneID}`) ?? []) {
-      const o = khungHinh(e, P);
-      if ((o.x1 - mx) * k > -SCREEN_W / 2 && (o.x0 - mx) * k < SCREEN_W / 2 && (o.y1 - my) * k > -SCREEN_H / 2 && (o.y0 - my) * k < SCREEN_H / 2) xin(e);
-    }
+    if (khungSo % NHIP_XIN || !Z.length || !khoHinh?.all) return;
+    // Mọi hình thấy được khi đứng ở (x, z), gồm cả phần phòng kế lọt vào khung.
+    const xinQuanh = (khoa, x, z) => {
+      const [mx, my] = [P.X(x, z), P.Y(x, z)];
+      for (const ten of khoa) for (const e of khoHinh.all(ten)) {
+        if (SAU.includes(e.room?.lop)) continue;
+        const o = khungHinh(e, P);
+        if ((o.x1 - mx) * k > -SCREEN_W / 2 && (o.x0 - mx) * k < SCREEN_W / 2 && (o.y1 - my) * k > -SCREEN_H / 2 && (o.y0 - my) * k < SCREEN_H / 2) xin(e);
+      }
+    };
+    const phong = Z.map((v) => `room:${v.ZoneID}`);
+    const cong = ctx.map?.portals?.find((p) => (p.to === 'cinder' || p.to === 'wake') && Math.hypot((p.minX + p.maxX) / 2 - cam.x, (p.minZ + p.maxZ) / 2 - cam.z) <= GAN_CUA);
+    if (cong?.to === 'cinder') xinQuanh(phong, (Z[0].Min[0] + Z[0].Max[0]) / 2, (Z[0].Min[1] + Z[0].Max[1]) / 2);
+    const ve = ctx.data.CinderEntrance?.[0]?.ReturnPosition;
+    if (cong?.to === 'wake' && ve) xinQuanh(['canh:wake'], ...ve);
+    if (ctx.map?.scene !== 'cinder') return;
+    // Phòng kế gần nhất: đứng ở chỗ vừa bước qua cửa thì thấy gì. Phòng đang đứng có khoảng cách 0.
+    const ke = Z.map((v) => { const [x, z] = [Math.max(v.Min[0], Math.min(v.Max[0], cam.x)), Math.max(v.Min[1], Math.min(v.Max[1], cam.z))]; return { x, z, d: Math.hypot(x - cam.x, z - cam.z) }; })
+      .filter((v) => v.d > 0 && v.d < GAN_PHONG).sort((a, b) => a.d - b.d)[0];
+    if (ke) xinQuanh(phong, ke.x, ke.z);
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {

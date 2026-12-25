@@ -1,6 +1,7 @@
 // Kho hình đã giải nén (GD-129). Thẻ img chỉ giữ file nén, vài chục KB. Bản giải nén nặng gấp trăm lần, nên chỉ giữ cho chỗ đang đứng,
 // tính theo MB, đầy thì thả hình lâu không vẽ. Để trình duyệt tự lo thì nó giải nén lại ngay trong khung vẽ, phòng Cinder từng khựng tới 0,8 giây.
 import { chatLuong } from '../data/cai-dat.mjs';
+import { hang } from '../core/hang-cho.mjs';
 
 const TRAN = { nhe: 150e6, vua: 330e6, dep: 330e6 }; // byte, theo Chất lượng hình
 const NGHI = 1500; // ms không vẽ tới mới được thả
@@ -17,32 +18,30 @@ async function tuFile(img) {
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.
-// Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải, mỗi lượt vài ms, để không khựng khung vẽ.
-const DAI = 256; // px cao mỗi dải
-const LUOT = 9; // ms mỗi lượt, một khung vẽ thường mất 3 tới 6 ms
+// Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải qua hàng chờ chung, để không khựng khung vẽ.
+const DAI = 128; // px cao mỗi dải
 let nhap = null;
-let doi = Promise.resolve();
-function lenCard(ban) {
-  const viec = doi.then(async () => {
-    const canvas = Object.assign(document.createElement('canvas'), { width: ban.width, height: ban.height });
-    const g = canvas.getContext('2d');
-    nhap ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    let dau = performance.now();
-    for (let y = 0; y < ban.height; y += DAI) {
-      if (performance.now() - dau > LUOT) { await new Promise((r) => { setTimeout(r); }); dau = performance.now(); }
+const lenCard = (ban) => new Promise((ok, hong) => {
+  const canvas = Object.assign(document.createElement('canvas'), { width: ban.width, height: ban.height });
+  const g = canvas.getContext('2d');
+  nhap ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  let y = 0;
+  hang.xep(() => {
+    try {
       const cao = Math.min(DAI, ban.height - y);
       nhap.canvas.width = ban.width; // đổi cỡ cũng là xóa sạch
       nhap.canvas.height = cao;
       nhap.drawImage(ban, 0, -y);
       g.putImageData(nhap.getImageData(0, 0, ban.width, cao), 0, y);
-    }
+    } catch (e) { hong(e); return false; } // một hình hỏng không chặn các hình sau
+    y += DAI;
+    if (y < ban.height) return true;
     ban.close();
     canvas.close = () => { canvas.width = canvas.height = 0; };
-    return canvas;
-  });
-  doi = viec.catch(() => {}); // một hình hỏng không chặn các hình sau
-  return viec;
-}
+    ok(canvas);
+    return false;
+  }, { gap: true });
+});
 
 /** tao: hàm ra bản giải nén. Trình duyệt không có thì mọi hình vẽ như cũ. trong: hình rỗng để dán thay hình chưa giải nén xong. */
 export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHinh = (img) => !!img?.tai || (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement),
@@ -125,30 +124,34 @@ export const nong = createNong();
 /** Canvas phụ làm từ một hình (viền, bản pha màu đêm): giữ theo MB, lâu không vẽ thì thả. Để WeakMap tự lo thì không kịp, vì trình duyệt không tính phần nằm trên card. */
 export function createPhu({ tran = 70e6, gio = () => performance.now() } = {}) {
   const theo = new WeakMap(); // hình -> Map khóa -> dòng
-  const hang = new Set(); // dùng gần nhất nằm cuối
+  const xepLuc = new Set(); // dùng gần nhất nằm cuối
   let tong = 0;
   return {
+    /** lam trả undefined (khung này hết giờ) thì trả null, lần sau gọi lại. */
     lay(img, khoa, lam) {
       const cua = theo.get(img) ?? theo.set(img, new Map()).get(img);
       let o = cua.get(khoa);
       const nay = gio();
-      if (o) hang.delete(o);
+      if (o) xepLuc.delete(o);
       else {
         const canvas = lam();
+        if (!canvas) return null;
         cua.set(khoa, o = { canvas, byte: canvas.width * canvas.height * 4 || 0, luc: nay, cua, khoa });
         tong += o.byte;
-        for (const v of hang) {
+        for (const v of xepLuc) {
           if (tong <= tran || nay - v.luc < NGHI) break;
-          hang.delete(v);
+          xepLuc.delete(v);
           v.cua.delete(v.khoa);
           tong -= v.byte;
           v.canvas.width = v.canvas.height = 0;
         }
       }
       o.luc = nay;
-      hang.add(o);
+      xepLuc.add(o);
       return o.canvas;
     },
+    /** Các khóa đang có của một hình. */
+    khoa: (img) => [...(theo.get(img)?.keys() ?? [])],
     tong: () => tong,
   };
 }

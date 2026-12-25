@@ -249,3 +249,80 @@ test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì v
   assert.equal(nong(nho), nho);
   assert.ok(!nong.cho(nho));
 });
+
+test('hình khai mà chưa về thì kho báo đang tải, về rồi hoặc hỏng thì thôi', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const xong = {};
+  const kho = createImageStore({ load: (f) => new Promise((ok, hong) => { xong[f] = { ok, hong }; }), warn: () => {} });
+  const nap = kho.load({ images: { a: { type: 'sprite', file: 'a.webp' }, b: { type: 'sprite', file: 'b.webp' } }, use: { quang: ['a'], thung: ['b'] } });
+  assert.deepEqual([kho.dangTai([null, 'quang']), kho.dangTai(['thung']), kho.dangTai(['khong-khai'])], [true, true, false]);
+  xong['a.webp'].ok({ width: 4, height: 4 });
+  xong['b.webp'].hong(new Error('404'));
+  await nap;
+  await kho.sau;
+  assert.ok(kho.find(['quang']));
+  assert.deepEqual([kho.dangTai(['quang']), kho.dangTai(['thung'])], [false, false], 'hình hỏng thì chỗ đó vẽ khối như cũ');
+});
+
+test('map chuyến kế dựng dần ở trạm: giống hệt dựng một lần, kể cả khi đi lúc đang dựng dở, và chỉ dùng cho đúng chuyến', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createWorld } = await import('../src/core/world.mjs');
+  const { napC1 } = await import('../src/data/chuong-1.mjs');
+  const { buildDecor, soanDecor } = await import('../src/render/lop.mjs');
+  const game = await import('../src/game/index.mjs');
+  const doc = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
+  const data = { ...doc('ban-giao/greybox-web/greybox-map.json'), MapShape: doc('ban-giao/greybox-web/map-dang-a.json') };
+  const chu = (o) => JSON.stringify(o, (k, v) => (typeof v === 'function' ? undefined : v instanceof Map ? [...v] : v));
+  let khung = [];
+  globalThis.requestAnimationFrame = (f) => { khung.push(f); }; // giả khung hình để hàng chờ chạy
+  const chayKhung = () => { const ds = khung; khung = []; for (const f of ds) f(); };
+  try {
+  const manh = (ctx) => chu(Object.values(buildDecor(ctx.data, ctx.map, ctx.rng, ctx.params)).map((l) => l.pieces));
+  for (const buoc of [600, 3, 0]) { // xong hẳn, dở dang, chưa bắt đầu
+    const w = await createWorld(data, { seed: 1 });
+    const { ctx } = w;
+    ctx.c1 ??= await napC1();
+    let san = null;
+    ctx.events.on('map:soan-xong', ({ map }) => { san = map; });
+    assert.equal(game.choiMoi(ctx, { seed: 5 }).ok, true);
+    for (let i = 0; i < buoc; i++) chayKhung();
+    assert.equal(!!san, buoc === 600);
+    if (san) for (let i = 0; i < 6; i++) soanDecor(ctx.data, san, ctx.rng, ctx.params); // lớp nền cũng dở dang
+    assert.equal(game.xuatPhat(ctx).ok, true);
+    assert.equal(ctx.map === san, buoc === 600, 'dựng xong thì chuyến dùng đúng bản đó');
+    const [nenSan, mapSan, { seed, phase }] = [manh(ctx), ctx.map, ctx.map];
+    const [chuSan, nodes] = [chu({ ...mapSan, portals: null }), mapSan.nodes.length];
+    ctx.events.emit('map:request', { layout: 'seed', seed, phase });
+    assert.notEqual(ctx.map, mapSan, 'bản dựng sẵn không dùng lần hai');
+    assert.equal(ctx.map.nodes.length, nodes);
+    assert.equal(chu({ ...ctx.map, portals: null }), chuSan, `map lệch khi đi sau ${buoc} bước`);
+    assert.equal(manh(ctx), nenSan, `lớp nền lệch khi đi sau ${buoc} bước`);
+    chayKhung(); // phần còn treo của chuyến đã đi thì bỏ, không làm lại
+  }
+  } finally { delete globalThis.requestAnimationFrame; }
+});
+
+test('hàng chờ chung: mỗi khung không quá hạn, việc gấp làm trước, việc hỏng không chặn việc sau', async () => {
+  const { createHang } = await import('../src/core/hang-cho.mjs');
+  let [gio, ke] = [0, null];
+  const h = createHang({ han: 4, gio: () => gio, khung: () => (f) => { ke = f; } });
+  const nhat = [];
+  const viec = (ten, lat) => () => { gio += 1.5; nhat.push(ten); return --lat > 0; };
+  h.xep(viec('sau', 2));
+  h.xep(viec('gấp', 4), { gap: true });
+  const mot = () => { const [f, dau] = [ke, gio]; ke = null; f?.(); return gio - dau; };
+  assert.ok(mot() <= 4 + 1.5);
+  assert.deepEqual(nhat, ['gấp', 'gấp', 'gấp']);
+  while (ke) mot();
+  assert.deepEqual(nhat, ['gấp', 'gấp', 'gấp', 'gấp', 'sau', 'sau']);
+  const lam = () => h.lam(() => { gio += 3; return 'xong'; });
+  assert.deepEqual([lam(), lam(), lam()], ['xong', 'xong', undefined]); // quá 4 ms thì đợi khung sau
+  mot();
+  assert.equal(lam(), 'xong');
+  h.xep(() => { throw new Error('hỏng'); });
+  h.xep(viec('kế', 1));
+  assert.throws(mot, /hỏng/);
+  mot();
+  assert.equal(nhat.at(-1), 'kế');
+  assert.equal(createHang({ khung: () => null }).lam(() => 5), 5);
+});

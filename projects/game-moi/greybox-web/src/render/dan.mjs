@@ -5,6 +5,7 @@ import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } fr
 import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
 import { createPhu, nong } from './nong.mjs';
+import { hang } from '../core/hang-cho.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
 // formula: độ sáng hai mặt do Art đặt.
@@ -48,14 +49,23 @@ export function createPainter(g, makeCanvas) {
     c.fillRect(0, 0, img.width, img.height);
     return canvas;
   };
+  // Khung này hết giờ thì lấy bản có mức tối gần nhất, chưa có bản nào thì hình rỗng: để trống một hai khung chứ không chớp sáng giữa đêm.
+  let rong = null;
+  const gan = (cac, level) => cac.filter(Number.isFinite).sort((a, b) => Math.abs(a - level) - Math.abs(b - level))[0];
   function tinted(img, level) {
     if (!level) return img;
-    if (!nong.cua(img)) return phu.lay(img, level, () => phaDem(img, level));
+    if (!nong.cua(img)) {
+      const co = phu.lay(img, level, () => hang.lam(() => phaDem(img, level)));
+      if (co) return co;
+      const g2 = gan(phu.khoa(img), level);
+      return g2 === undefined ? (rong ??= makeCanvas(1, 1)) : phu.lay(img, g2);
+    }
     let cua = tintedBy.get(img); // hình cảnh do kho giữ: bản pha màu thả cùng lúc với nó
     if (!cua) tintedBy.set(img, cua = new Map());
     if (!cua.has(level)) {
+      const canvas = hang.lam(() => phaDem(img, level));
+      if (!canvas) return cua.get(gan([...cua.keys()], level)) ?? (rong ??= makeCanvas(1, 1));
       if (cua.size > 3) for (const [l, c] of cua) { cua.delete(l); c.width = c.height = 0; } // đổi ngày đêm thì bỏ bộ cũ
-      const canvas = phaDem(img, level);
       cua.set(level, canvas);
       nong.kem(img, canvas);
     }
@@ -136,8 +146,9 @@ export function createPainter(g, makeCanvas) {
 
   // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
   let dom = null; // tờ dùng lại cho đốm sáng quanh chỗ trúng
+  // Khung này hết giờ thì trả hình rỗng, viền hiện ở khung sau.
   function ringOf(img, pad, mau = MAU.ink) {
-    return phu.lay(img, `${pad}|${mau}`, () => {
+    return phu.lay(img, `${pad}|${mau}`, () => hang.lam(() => {
       const canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2);
       const c = canvas.getContext('2d');
       for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
@@ -145,7 +156,7 @@ export function createPainter(g, makeCanvas) {
       c.fillStyle = mau;
       c.fillRect(0, 0, canvas.width, canvas.height);
       return canvas;
-    });
+    })) ?? (rong ??= makeCanvas(1, 1));
   }
 
   return {
@@ -171,6 +182,7 @@ export function createPainter(g, makeCanvas) {
         g.rotate(n.xoay);
         g.scale(n.sx * (lat ? -1 : 1), n.sy);
         const dat = (anh, pad) => {
+          if (anh === rong) return;
           const [w, h] = [anh.width * unit * k, anh.height * unit * k];
           if (!n.uon) { g.drawImage(anh, -w / 2, -h / 2, w, h); return; }
           const lat_ = 14; // chẻ dọc thân, mỗi lát nhấp nhô lệch pha

@@ -5,6 +5,8 @@ import { footprint, screenBox } from './hinh.mjs';
 import { MAU, layerColor, shade } from './mau.mjs';
 import { veGoc } from '../map/ria.mjs';
 import { khuTai } from '../map/vien.mjs';
+import { tungPhan } from '../core/tung-phan.mjs';
+import { hang } from '../core/hang-cho.mjs';
 
 // Mỗi hình mẫu: cỡ (u), dày (u). k là parallax, res là độ phân giải sprite.
 const KITS = {
@@ -104,8 +106,18 @@ function cellsOf(tiles) {
   return out;
 }
 
-// Khoảng cách từ một điểm tới vùng gốc của rìa, 0 là ở trong.
-const outside = (rim, x, z) => veGoc(rim, x, z).d;
+// Khoảng cách từ một điểm tới vùng gốc của rìa, 0 là ở trong. Viền giống nhau ở mọi chuyến và hai lớp hỏi cùng một lưới ô, nên nhớ lại.
+let nhoXa = { khoa: null, theo: null };
+const outside = (rim, x, z) => {
+  if (nhoXa.rim !== rim) {
+    const khoa = JSON.stringify([rim.base, rim.vien]);
+    nhoXa = { rim, khoa, theo: nhoXa.khoa === khoa ? nhoXa.theo : new Map() };
+  }
+  const o = `${x},${z}`;
+  let d = nhoXa.theo.get(o);
+  if (d === undefined) nhoXa.theo.set(o, d = veGoc(rim, x, z).d);
+  return d;
+};
 
 // Hình mẫu L2: cạnh dài theo cỡ, cạnh ngắn theo tỷ lệ, xoay tự do. sizes: [{ Min, Max, count }].
 // Xác tàu là hộp viền gãy, đá là khối nhiều cạnh.
@@ -162,27 +174,44 @@ export function apart(a, b, gap) {
   return false;
 }
 
-// Lưới băm để xét khe. Mảnh to để riêng một danh sách, mảnh nhỏ theo ô 4 u.
+// Lưới băm để xét khe. Mảnh to theo ô 16 u, mảnh nhỏ theo ô 4 u.
 function spatial(gap) {
   const SIZE = 4;
+  // Tâm xa nhau quá mức này thì một trong bốn trục của apart() chắc chắn tách được, khỏi xét. Kết quả y hệt xét hết.
+  const xaHan = (a, b) => { const r = (a.r + b.r + gap) * Math.SQRT2; const [dx, dz] = [a.x - b.x, a.z - b.z]; return dx * dx + dz * dz > r * r; };
   const map = new Map();
-  const wide = [];
+  const TO = 16; // u, ô của mảnh to
+  const wide = new Map();
+  let toNhat = 0;
   return {
     add(o) {
-      if (Math.hypot(o.half[0], o.half[1]) * 2 > SIZE - gap) { wide.push(o); return; }
-      const key = `${Math.floor(o.x / SIZE)},${Math.floor(o.z / SIZE)}`;
+      o.r = Math.hypot(o.half[0], o.half[1]);
+      if (o.r * 2 > SIZE - gap) {
+        const k = Math.floor(o.x / TO) * 4096 + Math.floor(o.z / TO);
+        if (wide.has(k)) wide.get(k).push(o); else wide.set(k, [o]);
+        toNhat = Math.max(toNhat, o.r);
+        return;
+      }
+      const key = Math.floor(o.x / SIZE) * 4096 + Math.floor(o.z / SIZE);
       (map.get(key) ?? map.set(key, []).get(key)).push(o);
     },
     fits(o) {
       const i = Math.floor(o.x / SIZE);
       const j = Math.floor(o.z / SIZE);
-      const n = Math.ceil((Math.hypot(o.half[0], o.half[1]) + SIZE / 2 + gap) / SIZE);
+      o.r = Math.hypot(o.half[0], o.half[1]);
+      const n = Math.ceil((o.r + SIZE / 2 + gap) / SIZE);
       for (let a = i - n; a <= i + n; a++) {
         for (let b = j - n; b <= j + n; b++) {
-          if ((map.get(`${a},${b}`) ?? []).some((q) => !apart(o, q, gap))) return false;
+          if (map.get(a * 4096 + b)?.some((q) => !apart(o, q, gap))) return false;
         }
       }
-      return wide.every((q) => apart(o, q, gap));
+      const xa = (o.r + toNhat + gap) * Math.SQRT2;
+      for (let a = Math.floor((o.x - xa) / TO); a <= Math.floor((o.x + xa) / TO); a++) {
+        for (let b = Math.floor((o.z - xa) / TO); b <= Math.floor((o.z + xa) / TO); b++) {
+          for (const q of wide.get(a * 4096 + b) ?? []) if (!xaHan(o, q) && !apart(o, q, gap)) return false;
+        }
+      }
+      return true;
     },
   };
 }
@@ -205,7 +234,24 @@ export function layerReach(margin, profile, size = 5) {
   return Math.max(margin, RIM_CAM_OUT + (view * size) / 5 / profile.Parallax);
 }
 
+// Lớp nền của map chuyến kế, rải dần lúc còn ở trạm: map -> { khoa, viec }.
+const soan = new WeakMap();
+const khoaSo = (params) => JSON.stringify(Object.entries(params ?? {}).filter(([k]) => /^Layer(VisualProfile|Coverage)\./.test(k)));
+
+/** Rải trước một lát, trả true khi còn. */
+export function soanDecor(data, map, rng, params) {
+  if (!soan.has(map)) soan.set(map, { khoa: khoaSo(params), viec: tungPhan(raiLop(data, map, rng, params)) });
+  return soan.get(map).viec?.tiep() ?? false;
+}
+
 export function buildDecor(data, map, rng, params) {
+  const san = soan.get(map);
+  if (san) soan.set(map, {}); // đã lấy, phần rải trước thôi làm tiếp
+  return (san?.viec && san.khoa === khoaSo(params) ? san.viec : tungPhan(raiLop(data, map, rng, params))).het();
+}
+
+const O_MOI_LAT = 150; // ô xét mỗi lát
+function* raiLop(data, map, rng, params) {
   const profiles = profilesOf(data, params);
   const coverage = Object.fromEntries((data?.LayerCoverage ?? []).map((c) => {
     const out = { ...c };
@@ -233,7 +279,8 @@ export function buildDecor(data, map, rng, params) {
   for (const id of ['L2', 'L3', 'L4']) {
     if (rim && profiles[id]) far[id] = id === 'L2' ? rim.margin : layerReach(rim.margin, profiles[id], data?.Camera?.[0]?.Size);
   }
-  const percentAt = (cell, layer) => {
+  const percentAt = (cell, layer) => (cell.phu ??= {})[layer] ??= tinhPhu(cell, layer); // mỗi ô hỏi ba lần
+  const tinhPhu = (cell, layer) => {
     const inside = areaOf(cell.tile)[`${layer}CoveragePercent`] ?? 0;
     const d = rim ? outside(rim, cell.x + cell.w / 2, cell.z + cell.d / 2) : 0;
     if (d > 0) {
@@ -311,7 +358,9 @@ export function buildDecor(data, map, rng, params) {
       // Mỗi khu và mức phủ một sổ: diện tích còn phải rải dồn sang ô sau, đủ cho cụm kế tiếp thì đặt.
       // Cụm bốc trước rồi mới đợi đủ, để mảnh to không bị bốc hụt.
       const books = {};
+      let dem = 0;
       for (const cell of cells) {
+        if (++dem % O_MOI_LAT === 0) yield;
         const area = areaOf(cell.tile);
         const share = want(cell);
         if (!share) continue;
@@ -394,6 +443,7 @@ export function bakeVariant(variant, profile, res, makeCanvas, proj = DEFAULT_PR
   const oy = -b.y0 + pad - rise;
   // Chỗ nào đã có tranh thì hình mẫu này không bao giờ được vẽ, nên tới lúc vẽ mới nướng.
   let canvas = null;
+  let rong = null; // khung này hết giờ thì để trống, khung sau nướng
   const nuong = () => {
     canvas = makeCanvas(W, H);
     const g = canvas.getContext('2d');
@@ -422,7 +472,7 @@ export function bakeVariant(variant, profile, res, makeCanvas, proj = DEFAULT_PR
     fill(poly.map(([x, z]) => at(x, z, 0)), color);
     return canvas;
   };
-  return { get canvas() { return canvas ?? nuong(); }, ox, oy, w: W / res, h: H / res, box: b };
+  return { get canvas() { return canvas ?? hang.lam(nuong) ?? (rong ??= makeCanvas(1, 1)); }, ox, oy, w: W / res, h: H / res, box: b };
 }
 
 export function bakeShadow(blur, makeCanvas) {

@@ -69,7 +69,7 @@ export function khuTai(map, x, z) {
 }
 
 /** Lưới nx x nz: tâm mỗi ô cách viền ra ngoài bao xa, 0 khi ở trong. Dò hàng rồi loang hai lượt nên sai vài phần trăm, đổi lại đủ nhanh lúc đang chơi. */
-export function luoiCachVien(vien, { minX, minZ, nx, nz, o }) {
+export function luoiCachVien(vien, { minX, minZ, nx, nz, o }, chiTrongNgoai = false) {
   const d = new Float32Array(nx * nz).fill(Infinity);
   for (let j = 0; j < nz; j++) {
     const z = minZ + (j + 0.5) * o;
@@ -84,6 +84,7 @@ export function luoiCachVien(vien, { minX, minZ, nx, nz, o }) {
       for (let i = Math.max(0, Math.ceil((cat[c] - minX) / o - 0.5)); i < nx && minX + (i + 0.5) * o <= cat[c + 1]; i++) d[j * nx + i] = 0;
     }
   }
+  if (chiTrongNgoai) return d;
   const nho = (q, i, j, a, b) => {
     if (i + a < 0 || i + a >= nx || j + b < 0 || j + b >= nz) return;
     const v = d[q + b * nx + a] + (a && b ? Math.SQRT2 : 1) * o;
@@ -95,4 +96,9 @@ export function luoiCachVien(vien, { minX, minZ, nx, nz, o }) {
 }
 
 /** Lưới 0/1: 1 là ô cách viền ra ngoài quá xa. */
-export const luoiNgoaiVien = (vien, luoi, xa = 0) => Uint8Array.from(luoiCachVien(vien, luoi), (v) => (v > xa ? 1 : 0));
+export function luoiNgoaiVien(vien, luoi, xa = 0) {
+  const d = luoiCachVien(vien, luoi, xa === 0);
+  const ra = new Uint8Array(d.length); // Uint8Array.from kèm hàm đổi chậm hơn chục lần
+  for (let q = 0; q < d.length; q++) if (d[q] > xa) ra[q] = 1;
+  return ra;
+}

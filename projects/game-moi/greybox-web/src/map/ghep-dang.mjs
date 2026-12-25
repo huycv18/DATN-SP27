@@ -2,7 +2,7 @@
 // Cách làm: mỗi ô ghép bốc một chunk theo tỷ lệ loại của khu, đặt nghiêng một góc, bỏ vật nào chắn đường chính hay tạo khe hẹp,
 // rồi loang trên lưới để chắc mọi thứ tới được. Không dùng luật khớp cổng: nối được hay không do phép loang quyết định.
 import { createRng } from '../core/rng.mjs';
-import { cachVat, oToiDuoc, taoLuoi } from '../metrics/duong.mjs';
+import { cachVat, chanVat, oToiDuoc, taoLuoi } from '../metrics/duong.mjs';
 import { khungVien, khuTai, trongVien, ganVien } from './vien.mjs';
 
 const KHE = 3; // khe nhỏ nhất giữa hai vật cản, map.md 3.11
@@ -27,6 +27,34 @@ function shuffle(r, list) {
 }
 
 const tam = (s) => (s.shape === 'circle' ? s.r : Math.hypot(s.w, s.d) / 2);
+// Vật rắn chia theo ô 16 u, để mỗi lần hỏi chỉ xét vật quanh đó thay vì cả nghìn vật.
+const O_VAT = 16;
+function luoiVat() {
+  const o = new Map();
+  let luot = 0;
+  const quet = (s, r, lam) => {
+    for (let i = Math.floor((s.x - r) / O_VAT); i <= Math.floor((s.x + r) / O_VAT); i++) for (let j = Math.floor((s.z - r) / O_VAT); j <= Math.floor((s.z + r) / O_VAT); j++) lam(i * 4096 + j);
+  };
+  return {
+    them(s) {
+      const dong = { s, r: tam(s), luot: 0 };
+      quet(s, dong.r, (k) => { if (o.has(k)) o.get(k).push(dong); else o.set(k, [dong]); });
+    },
+    gan(s, xa) {
+      const r = tam(s) + xa;
+      const ra = [];
+      luot++;
+      quet(s, r, (k) => {
+        for (const d of o.get(k) ?? []) {
+          if (d.luot === luot) continue;
+          d.luot = luot;
+          if (Math.hypot(d.s.x - s.x, d.s.z - s.z) < d.r + r) ra.push(d.s);
+        }
+      });
+      return ra;
+    },
+  };
+}
 function dinh(s) {
   const a = ((s.rotDeg ?? 0) * Math.PI) / 180;
   const [c, n] = [Math.cos(a), Math.sin(a)];
@@ -75,17 +103,17 @@ const bitNgach = (p) => p.Neck.Plugs.map(([x, z], i) => ({
 
 /**
  * Bố cục và nội dung của một chuyến. db: dữ liệu đã nạp (có bản lật). coDinh: vật rắn đứng yên. base: { vien, holes, areas }.
- * Trả null khi quá số lần thử, nơi gọi dùng map ví dụ.
+ * Trả null khi quá số lần thử, nơi gọi dùng map ví dụ. Nghỉ giữa chừng bằng yield để dựng dần được, xem core/tung-phan.mjs.
  */
-export function ghepDang(db, coDinh, base, seed, phase = 'Morning') {
+export function* ghepDang(db, coDinh, base, seed, phase = 'Morning') {
   for (let attempt = 0; attempt < LAN_THU; attempt++) {
-    const plan = thu(db, coDinh, base, createRng((seed + Math.imul(attempt, 0x9E3779B9)) >>> 0), phase);
+    const plan = yield* thu(db, coDinh, base, createRng((seed + Math.imul(attempt, 0x9E3779B9)) >>> 0), phase);
     if (plan) return { ...plan, attempts: attempt + 1 };
   }
   return null;
 }
 
-function thu(db, coDinh, base, r, phase) {
+function* thu(db, coDinh, base, r, phase) {
   const S = db.MapShape;
   const E = S.Example;
   const { vien, holes } = base;
@@ -112,11 +140,18 @@ function thu(db, coDinh, base, r, phase) {
     duong: [[S.MainRoutes, DUONG_CHINH], [S.SideRoutes, LOI_PHU]].flatMap(([list, nua]) => list.flatMap((d) => d.slice(1).map((q, i) => doan('duong', d[i][0], d[i][1], q[0], q[1], nua * 2)))),
   };
   const bit = S.Pockets.filter((p) => !open.has(p.PocketID)).flatMap(bitNgach);
-  const vat = [...coDinh, ...bit];
-  const gan = (s, list, xa) => list.filter((o) => Math.hypot(o.x - s.x, o.z - s.z) < tam(o) + tam(s) + xa);
+  const vat = [];
+  const kho = luoiVat();
+  const khoTrong = luoiVat();
+  [...trong.vung, ...trong.duong].forEach(khoTrong.them);
+  const themVat = (...ds) => { vat.push(...ds); ds.forEach(kho.them); };
+  themVat(...coDinh, ...bit);
+  const gan = kho.gan; // vật nào cách s chưa tới xa u, tính theo vòng tròn bao
   const datDuoc = (s, bo = []) => trongVien(vien, s.x, s.z) && !holes.some((h) => trongVien(h, s.x, s.z)) && !trongVien(S.Belly.Interior, s.x, s.z)
-    && ![...trong.vung, ...trong.duong].some((o) => Math.hypot(o.x - s.x, o.z - s.z) < tam(o) + tam(s) && kheHo(s, o) <= 0)
-    && !gan(s, vat, KHE).some((o) => { if (bo.includes(o)) return false; const k = kheHo(s, o); return k < KHE && (k > 0 || RIENG.test(o.id)); });
+    && !khoTrong.gan(s, 0).some((o) => kheHo(s, o) <= 0)
+    && !gan(s, KHE).some((o) => { if (bo.includes(o)) return false; const k = kheHo(s, o); return k < KHE && (k > 0 || RIENG.test(o.id)); });
+
+  yield;
 
   // Mỗi ô ghép một chunk. Hai ô kề nhau không cùng gốc, không cùng là chunk nguy hiểm cao.
   const cells = S.Grid.Cells.filter((c) => c.Kind === 'ghep');
@@ -135,6 +170,7 @@ function thu(db, coDinh, base, r, phase) {
     const [cx, cz] = [(col + 0.5) * W.ChunkWidth, S.Grid.OriginZ + (row + 0.5) * W.ChunkHeight];
     const dat = ([x, z]) => { const [u, v] = [x - W.ChunkWidth / 2, z - W.ChunkHeight / 2]; return [cx + u * Math.cos(a) - v * Math.sin(a), cz + u * Math.sin(a) + v * Math.cos(a)]; };
     placed.set(`${col},${row}`, { cell, def, dat, nghieng, ma: `${col}-${row}` });
+    if (placed.size % 6 === 0) yield;
   }
   for (const c of placed.values()) {
     for (const o of c.def.Obstacles) {
@@ -144,13 +180,15 @@ function thu(db, coDinh, base, r, phase) {
         id: `${c.ma}:${o.ObstacleID}`, x, z, h: o.Height, kind: o.Kind,
         ...(o.Shape === 'Circle' ? { shape: 'circle', r: o.Radius } : { shape: 'box', w: o.Size[0], d: o.Size[1], rotDeg: o.RotationDeg + c.nghieng }),
       };
-      if (datDuoc(s)) vat.push(s);
+      if (datDuoc(s)) themVat(s);
     }
+    yield;
   }
   // Cụm đá lẻ: các viên chạm nhau thành một khối, cả cụm hợp lệ mới đặt.
   const box = khungVien(vien);
   for (const [depth, n] of Object.entries(CUM_DA)) {
     for (let k = 0, tries = 0; k < n && tries < n * 40; tries++) {
+      if (tries % 24 === 23) yield;
       let [x, z] = [r.range(box.minX, box.maxX), r.range(box.minZ, box.maxZ)];
       if (khu(x, z) !== depth) continue;
       const cum = [];
@@ -161,14 +199,20 @@ function thu(db, coDinh, base, r, phase) {
         cum.push({ id: `DA-${depth}-${k + 1}-${i + 1}`, shape: 'circle', x, z, r: bk, h: Math.round(bk * 110) / 100, kind: 'Asteroid' });
       }
       if (!cum.every((s) => datDuoc(s, cum))) continue;
-      vat.push(...cum);
+      themVat(...cum);
       k++;
     }
+    yield;
   }
 
   // ---- loang: chỗ nào người bay tới được với khe KHE ----
+  // Từ đây vat không đổi nữa, mỗi lần loang chỉ thêm phần them.
+  const nen = taoLuoi({ solids: [], minX: box.minX, maxX: box.maxX, minZ: box.minZ, maxZ: box.maxZ, o: 1, banKinh: KHE / 2, vien });
+  yield;
+  for (let i = 0; i < vat.length; i += 80) { chanVat(nen, vat.slice(i, i + 80), KHE / 2); yield; }
   const loang = (them = []) => {
-    const luoi = taoLuoi({ solids: [...vat, ...them], minX: box.minX, maxX: box.maxX, minZ: box.minZ, maxZ: box.maxZ, o: 1, banKinh: KHE / 2, vien });
+    const luoi = { ...nen, chan: nen.chan.slice() };
+    chanVat(luoi, them, KHE / 2);
     const seen = oToiDuoc(luoi, 6, 36);
     // Tới được: có ô đã loang trong vòng rong u.
     return (x, z, rong = 1.5) => {
@@ -178,10 +222,11 @@ function thu(db, coDinh, base, r, phase) {
       return false;
     };
   };
-  let toi = loang();
+  const toi = loang();
+  yield;
   const tamNgach = S.Pockets.filter((p) => open.has(p.PocketID)).map((p) => p.Rooms[0]?.Center ?? S.Belly.Hull.Center);
   if (!tamNgach.every(([x, z]) => toi(x, z, 5))) return null;
-  const thoang = (x, z, bk = 0.8) => !gan({ x, z, shape: 'circle', r: 0 }, vat, bk).some((s) => cachVat(s, x, z) < bk);
+  const thoang = (x, z, bk = 0.8) => !gan({ x, z, shape: 'circle', r: 0 }, bk).some((s) => cachVat(s, x, z) < bk);
   const duoc = ([x, z]) => trongVien(vien, x, z) && thoang(x, z) && toi(x, z);
   const duocQuai = ([x, z]) => trongVien(vien, x, z) && ganVien(vien, x, z).d > rules.CreatureObstacleClearance && thoang(x, z, rules.CreatureObstacleClearance) && toi(x, z);
 
@@ -193,16 +238,22 @@ function thu(db, coDinh, base, r, phase) {
   // Marker của ô: chunk mang marker của nó, ô dựng tay dùng các điểm trống của ô.
   const marker = (c, type) => db.SpawnMarker.filter((m) => m.ChunkID === c.def.ChunkDefinitionID && m.MarkerType === type)
     .map((m) => ({ id: `${c.ma}:${m.SpawnMarkerID.split(':')[1]}`, goc: m.SpawnMarkerID, at: c.dat(m.LocalPosition), tags: m.HabitatTags }));
-  const o = [...placed.values()].map((c) => ({
-    ma: c.ma, col: c.cell.GridPosition[0], depth: c.cell.DepthTag, type: c.def.ChunkType, chunk: c,
-    res: marker(c, 'Resource').filter((m) => duoc(m.at)), cre: marker(c, 'Creature').filter((m) => duoc(m.at)), bea: marker(c, 'Beacon').filter((m) => duoc(m.at)),
-  }));
+  const o = [];
+  for (const c of placed.values()) {
+    o.push({
+      ma: c.ma, col: c.cell.GridPosition[0], depth: c.cell.DepthTag, type: c.def.ChunkType, chunk: c,
+      res: marker(c, 'Resource').filter((m) => duoc(m.at)), cre: marker(c, 'Creature').filter((m) => duoc(m.at)), bea: marker(c, 'Beacon').filter((m) => duoc(m.at)),
+    });
+    if (o.length % 8 === 0) yield;
+  }
   for (const c of S.Grid.Cells) {
     if (c.Kind !== 'tay' || c.Pocket) continue;
     const ma = c.GridPosition.join('-');
     const diem = c.Points.map((at, i) => ({ id: `${ma}:T${i + 1}`, at, tags: ['SmallDebris', 'PoweredWreck'] })).filter((m) => duoc(m.at));
     o.push({ ma, col: c.GridPosition[0], depth: c.DepthTag, type: 'OpenArea', chunk: null, res: diem.filter((_, i) => i % 2), cre: diem.filter((_, i) => i % 6 === 0), bea: [] });
   }
+
+  yield;
 
   // ---- Beacon: một ở khu Giữa từ cột 6, một ở khu Xa tới cột 10, một ở khu Xa cột 11, 12 (đếm từ 1) ----
   const beacons = [];
@@ -223,7 +274,7 @@ function thu(db, coDinh, base, r, phase) {
   const hzDuoc = (p) => {
     const v = vungHz(p);
     if (![p.start, p.end].every(([x, z]) => trongVien(vien, x, z) && !holes.some((h) => trongVien(h, x, z))) || tranh.some((t) => kheHo(v, t) <= 0)) return false;
-    return hinhHz(p).Shape !== 'Circle' || !gan(v, vat, 0).some((s) => kheHo(v, s) <= 0); // mảnh trôi không xuyên vật cản
+    return hinhHz(p).Shape !== 'Circle' || !gan(v, 0).some((s) => kheHo(v, s) <= 0); // mảnh trôi không xuyên vật cản
   };
   const ghep = o.filter((c) => c.chunk);
   for (const depth of ['Near', 'Mid', 'Far']) {
@@ -239,9 +290,11 @@ function thu(db, coDinh, base, r, phase) {
   }
   // Coi hazard là vật cản mà ngách hay Beacon không còn tới được thì bỏ bớt, để luôn có lối né.
   // Hazard cố định do gd-world đặt trong cụm mốc và ngách, chỗ nào chúng đã chắn sẵn thì không tính vào phép này.
+  yield;
   const chiCoDinh = loang(hazards.filter((h) => h.fixed).map(vungHz));
   const can = [...tamNgach.map(([x, z]) => [x, z, 5]), ...beacons.map((b) => [b.x, b.z, 2])].filter((c) => chiCoDinh(...c));
   while (hazards.some((h) => !h.fixed)) {
+    yield;
     const quaDuoc = loang(hazards.map(vungHz));
     if (can.every((c) => quaDuoc(...c))) break;
     hazards.splice(hazards.findLastIndex((h) => !h.fixed), 1);
@@ -263,6 +316,8 @@ function thu(db, coDinh, base, r, phase) {
   }
   const xaHet = ([x, z], xa) => [...caches, ...beacons].every((c) => Math.hypot(c.x - x, c.z - z) >= xa);
 
+  yield;
+
   // ---- tài nguyên ----
   const loose = new Set(db.NodeInteraction.filter((n) => n.Kind === 'Loose').map((n) => n.ContentID));
   const dong = [];
@@ -283,6 +338,8 @@ function thu(db, coDinh, base, r, phase) {
       dong.push({ id: m.id, x: m.at[0], z: m.at[1], contentId: e.ContentID, depth: c.depth });
     }
   }
+
+  yield;
 
   // ---- Driftlife ----
   const inPhase = (e) => !e.AllowedPhaseIDs?.length || e.AllowedPhaseIDs.includes(phase);
@@ -312,6 +369,7 @@ function thu(db, coDinh, base, r, phase) {
     return null;
   };
   for (const depth of ['Near', 'Mid', 'Far']) {
+    yield;
     let free = o.filter((c) => c.depth === depth).flatMap((c) => c.cre).filter((m) => xaHet(m.at, 3));
     const so = free.length;
     free = free.map(dich).filter(Boolean); // marker sát vật cản thì dời sang chỗ thoáng gần đó, giữ tag
@@ -356,6 +414,8 @@ function thu(db, coDinh, base, r, phase) {
       count--;
     }
   }
+
+  yield;
 
   // Thưởng trong ngách dời từ phần của khu, không thêm vào tổng (map.md 2.14 ý 15).
   for (const p of S.Pockets.filter((v) => open.has(v.PocketID))) {

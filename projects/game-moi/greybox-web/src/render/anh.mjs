@@ -67,7 +67,10 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
     return exact.length ? exact : list.filter((e) => !e.state);
   };
   let luot = 0; // lần nạp mới nhất, để lượt nạp cũ về muộn không đè lên
+  let dangVe = new Set(); // tên hình có khai mà chưa về
   return {
+    /** Thứ này có hình nhưng còn đang tải. Hình tải hỏng thì không tính. */
+    dangTai: (keys) => dangVe.size > 0 && keys.some((k) => use[k]?.some((ten) => dangVe.has(ten))),
     /** Nạp bảng hình. Hình bối cảnh (type room) không cần cho Home và lúc ra bến thì nạp sau, cho trang mở nhanh:
      *  lời hứa trả về xong khi có phần cần ngay, `sau` xong khi có đủ. canNgay(tên, dòng): hình room nào cần ngay.
      *  shortcut: phần nạp sau là nạp hết ở nền, tổng hình quá 40 MB thì chia theo vùng đang ở gần. */
@@ -115,6 +118,7 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
         next.set(name, muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells }));
       }));
       const tat = Object.entries(table?.images ?? {});
+      if (!images.size) { use = table?.use ?? {}; dangVe = new Set(tat.map(([ten]) => ten)); }
       const dung = () => {
         images = new Map(next);
         use = table?.use ?? {};
@@ -136,10 +140,12 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
       await nap(ngay);
       if (nay !== luot) return;
       dung();
+      dangVe = new Set(de.map(([ten]) => ten));
       const bao = () => { if (bad.length) warn(`anh/: không nạp được ${bad.length} hình, chỗ đó vẽ khối: ${bad.sort().join(', ')}`); };
       this.sau = de.length ? nap(de).then(() => {
         if (nay !== luot) return;
         images = next;
+        dangVe.clear();
         version++;
         bao();
       }) : Promise.resolve(bao());

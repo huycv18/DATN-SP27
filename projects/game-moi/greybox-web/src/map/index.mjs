@@ -1,7 +1,9 @@
 // Chủ của ctx.map. Giữ cả hai cảnh của chuyến: map ngoài (wake) và Station Cinder.
 import { loadMapData, hasCinder, requireCinder, requireSeed } from './load.mjs';
 import { buildMap, buildCinder, fallbackLayout, withRim } from './build.mjs';
-import { buildShape } from './dang.mjs';
+import { buildShape, dungDan } from './dang.mjs';
+import { tungPhan } from '../core/tung-phan.mjs';
+import { hang } from '../core/hang-cho.mjs';
 import { CALM_KEY, rimData, syncEdge, xoaRia } from './ria.mjs';
 import { ghepBoCuc, raiNoiDung } from './ghep.mjs';
 import { readParam } from './params.mjs';
@@ -23,17 +25,29 @@ function outerLayout(db, { layout, seed, phase }) {
 // Pha của game ra DayPhase mà SpawnEntry.AllowedPhaseIDs trỏ tới. Đi lúc Tối là chuyến đêm.
 const DAY_PHASE = { morning: 'Morning', afternoon: 'Afternoon', evening: 'NightExpedition' };
 
-function buildOuter(ctx, db, selected, rimMode) {
+const soDung = (ctx, db, rimMode) => {
   const profile = db.ExtractionProfile[0];
-  const options = {
+  return {
     rimMode,
     corridorWidth: readParam(ctx, 'ExtractionProfile', 'CorridorWidth', profile.ExtractionProfileID, profile.CorridorWidth),
     cacheValue: (cache, field) => readParam(ctx, 'OxygenCache', field, cache.OxygenCacheID, cache[field]),
   };
+};
+
+function buildOuter(ctx, db, selected, rimMode) {
+  const options = soDung(ctx, db, rimMode);
   // Có hình dáng: 'fallback' và 'cinder' là map ví dụ, 'seed' là map ghép.
   if (db.MapShape) return buildShape(db, { id: selected.layout, seed: selected.seed, phase: selected.phase }, options);
   return buildMap(db, outerLayout(db, selected), options);
 }
+
+// Map chuyến kế, dựng dần lúc người chơi còn ở trạm để lúc ra bến không khựng (GD-129). Chỉ dùng khi mọi đầu vào còn y nguyên.
+const sanCua = new WeakMap(); // ctx -> { khoa, viec }
+const khoaDung = (ctx, db, { layout, seed, phase }, rimMode) => {
+  const so = soDung(ctx, db, rimMode);
+  const kho = db.OxygenCache[0];
+  return JSON.stringify([layout, seed, phase, rimMode, so.corridorWidth, so.cacheValue(kho, 'RestoreAmount'), so.cacheValue(kho, 'UseDuration')]);
+};
 
 // Beacon trong Cinder bật theo cửa. Map ngoài luôn bật.
 function refreshBeacons(map) {
@@ -75,7 +89,9 @@ export function init(ctx) {
   const select = (next) => {
     selected = next;
     xoaRia(ctx); // map mới, cảnh mới hay làm lại chuyến đều bắt đầu không bị cuốn
-    const wake = buildOuter(ctx, db, selected, rimMode);
+    const san = db.MapShape && sanCua.get(ctx);
+    sanCua.delete(ctx); // một bản dựng chỉ dùng cho một chuyến
+    const wake = san && san.khoa === khoaDung(ctx, db, selected, rimMode) ? san.viec.het() : buildOuter(ctx, db, selected, rimMode);
     if (selected.phase) wake.phase = selected.phase; // DayPhase đã dùng để rải, phát lại đưa vào map:request
     if (selected.layout === 'cinder') requireCinder(db);
     scenes = { wake, ...(hasCinder(db) && { cinder: buildCinder(db, wake) }) };
@@ -151,6 +167,23 @@ export function init(ctx) {
     if (!LAYOUTS.has(layout)) return;
     select({ layout, seed: layout === 'seed' ? Number(seed) >>> 0 : null, phase: phase ?? DAY_PHASE[ctx.game?.phase] });
     loaded();
+  });
+  // Trạm báo trước seed của chuyến kế.
+  ctx.events.on('map:soan', ({ seed } = {}) => {
+    if (!db.MapShape) return;
+    const toi = { layout: 'seed', seed: Number(seed) >>> 0, phase: DAY_PHASE[ctx.game?.phase] };
+    if (!toi.phase) return; // pha không đi được
+    const khoa = khoaDung(ctx, db, toi, rimMode);
+    if (sanCua.get(ctx)?.khoa === khoa) return;
+    const viec = tungPhan(dungDan(db, { id: toi.layout, seed: toi.seed, phase: toi.phase }, soDung(ctx, db, rimMode)));
+    const san = { khoa, viec };
+    sanCua.set(ctx, san);
+    hang.xep(() => {
+      if (sanCua.get(ctx) !== san) return false; // đã đi, hay đổi sang chuyến khác
+      if (viec.tiep()) return true;
+      ctx.events.emit('map:soan-xong', { map: viec.het() });
+      return false;
+    });
   });
   // Đổi rìa lúc đang chơi. Người ở ngoài map khi về 'wall' do module player đưa vào.
   ctx.events.on('rim:set', ({ mode } = {}) => {
