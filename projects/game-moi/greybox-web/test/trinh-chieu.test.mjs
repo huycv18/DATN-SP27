@@ -7,7 +7,7 @@ test('trình chiếu: vòng lặp đi đúng thứ tự cảnh, hết vòng thì
   const vong = DOAN.reduce((a, d) => a + d.giay, 0);
   const canh = [];
   for (let s = 0; s < vong; s += 0.1) { const { i, t } = doanLuc(s); assert.ok(t >= 0 && t <= DOAN[i].giay); if (canh.at(-1) !== DOAN[i].canh) canh.push(DOAN[i].canh); }
-  assert.deepEqual(canh, [1, 2, 3, 4, 6]);
+  assert.deepEqual(canh, [1, 2, 3, 4, 5, 6]);
   assert.equal(doanLuc(vong + 0.5).i, 0);
   for (const d of DOAN) if (d.den) assert.ok(d.den.at(-1)[2] + 2.2 <= d.giay + 0.8, 'đèn bật xong trước khi hết đoạn');
 });

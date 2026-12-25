@@ -32,6 +32,7 @@ export const DOAN = [
   { canh: 4, loai: 'ngoai', giay: 3.75, di: [[193, 161], [197, 157]], co: [5, 5], sang: 1.35 },
   { canh: 4, loai: 'ngoai', giay: 3.75, di: [[344, 50], [349, 45]], co: [5, 5], sang: 1.6 },
   { canh: 4, loai: 'ngoai', giay: 3.75, di: [[429, -59], [433, -63]], co: [5, 5], sang: 1.6 },
+  { canh: 5, loai: 'boc', giay: 15, nguoi: [4, 36], di: [[2, 37], [3.5, 35.5]], co: [6, 5.8] },
   { canh: 6, loai: 'logo', giay: 10 },
 ];
 
@@ -93,7 +94,8 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
 
   const cam = createCamera();
   let gio = 0;
-  const ve = (camera, player, dt) => renderer.draw({ camera, player, hazards: [], time: gio, dt, trinhChieu: true });
+  let tatDen = false;
+  const ve = (camera, player, dt) => renderer.draw({ camera, player, hazards: [], time: gio, dt, trinhChieu: true, tatDen });
 
   function ngoai(d, t, dt) {
     ctx.game.where = 'trip';
@@ -110,6 +112,31 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.fillStyle = rgbToHex([xam, xam, xam]);
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     g.globalCompositeOperation = 'source-over';
+  }
+
+  // Bóc lớp bến Ember: khối dựng của Demo, tranh chưa có lớp Ánh sáng, rồi đủ lớp. Mỗi bước quét từ trái sang phải.
+  const BUOC = [['Khối dựng', 'khoi', true], ['Nét và màu', 'anh', true], ['Ánh sáng', 'anh', false]];
+  function boc(d, t, dt) {
+    const quet = [3.5, 8.5].map((luc) => em((t - luc) / 2.4)); // bước 1 sang 2, bước 2 sang 3
+    const tu = quet[1] >= 1 ? 2 : quet[0] >= 1 ? 1 : 0;
+    const q = quet[tu] ?? 0;
+    const buoc = (i) => { ctx.render.imageMode = BUOC[i][1]; tatDen = BUOC[i][2]; ngoai(d, t, dt); ctx.render.imageMode = 'anh'; tatDen = false; };
+    if (q > 0) { buoc(tu + 1); hong.g.drawImage(canvas, 0, 0); }
+    buoc(tu);
+    const x = Math.round(SCREEN_W * q);
+    if (x) {
+      g.drawImage(hong.c, 0, 0, x, SCREEN_H, 0, 0, x, SCREEN_H);
+      g.fillStyle = MAU_HUD.chu;
+      g.fillRect(x - 2, 0, 4, SCREEN_H);
+    }
+    const chu = BUOC[q > 0.5 ? tu + 1 : tu][0];
+    g.font = phongCanvas('tieuDe');
+    g.textAlign = 'left';
+    g.fillStyle = MAU_HUD.lot;
+    const rong = g.measureText(chu).width;
+    g.fillRect(80, 940, rong + 64, 76);
+    g.fillStyle = MAU_HUD.chu;
+    g.fillText(chu, 112, 992);
   }
 
   // Trạm sống vẽ thật, đè lên là tranh trạm hỏng bị khoét dần quanh từng cụm đèn.
@@ -197,7 +224,7 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     if (d.loai === 'home') home(t, d.giay);
     else if (d.loai === 'logo') manLogo(t, d.giay);
     else if (d.loai === 'tram') tram(d, t, dt, moi);
-    else { sinhVat(ctx, dt); ngoai(d, t, dt); }
+    else { sinhVat(ctx, dt); (d.loai === 'boc' ? boc : ngoai)(d, t, dt); }
     if (t < MO_DAN) { g.globalAlpha = 1 - t / MO_DAN; g.drawImage(truoc.c, 0, 0); g.globalAlpha = 1; }
   }
 

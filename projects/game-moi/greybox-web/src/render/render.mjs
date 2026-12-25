@@ -1164,8 +1164,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const hidden = occluders(order, self, cam, pl);
       drawScene(order, hidden, cam, pl, dt);
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
-      if (canhNay) canh.sang(cam, canhNay.khac, P, time);
-      if (!isCinder(c.map)) lamps(cam, time, night);
+      if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
+      if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
 
