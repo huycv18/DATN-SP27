@@ -101,3 +101,19 @@ GDM thêm (2026-12-25, GD-114):
 - **Stasis Gun bắn kim, không phải tia.** Kim cắm vào con vật rồi tỏa quầng tím làm nó khựng lại. Vẽ kim rời thành một hình riêng để làm hiệu ứng.
 - **Lưỡi cưa của Salvage Cutter là lớp riêng** để quay được, phần lưỡi bị tấm chắn che vẫn phải vẽ đủ.
 - **Mỗi hình ghi rõ hai điểm cầm**, tay trước và tay sau, theo phần trăm rộng và cao của hình. Bộ kích nguồn xách một tay, một điểm.
+
+## Lead chốt bảy dáng (2026-12-25)
+
+Lead xem `art/C/20-vu-khi/hai-tay-v1.png` và chọn "Lấy cả ba dáng A".
+
+| Món | Dáng chốt |
+|---|---|
+| Plasma Rifle | Kiểu súng bắn tỉa |
+| Stasis Gun | Kiểu súng gây mê, bắn kim rời. Thu bình khí nhỏ lại để thấy nòng |
+| Mining Drill | Dáng 1 cũ |
+| Bộ kích nguồn | Dáng 1 cũ, xách một tay |
+| Salvage Cutter | A, cưa đĩa. Đĩa là lớp riêng để quay |
+| Plasma Tether | A, súng phóng vác hông |
+| Thermal Cutter | A, lưỡi nung cán dài |
+
+Bước tiếp: bậc 2 của từng món, file nhiều lớp, icon và hình cầm tay từ cùng file, thay hình trong Demo. Điểm cầm hai tay lấy theo số `to_hai_tay.py` in ra. Chưa giao phiên nào, chờ hạn mức.
