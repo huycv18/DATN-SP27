@@ -86,6 +86,10 @@ for f in [*TAM.glob("ngoai-*.png"), *TAM.glob("goc-*.png")]:
 html = (O / "pano.html").read_text(encoding="utf-8")
 for k in ("logo", "to", "canh", "cot a", "chan"):
     assert f'class="{k}"' in html, k
+ing = Image.open(C / "16-concept-art-v2/boi-canh-roi/3-xuong-canh-tay-may-ingrid-to.png")  # người dùng muốn Ingrid to hơn
+ing.crop(ing.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox()).save(N / "canh-2.png")
+assert html.count("tam/canh-2.png") == 1
+html = html.replace("tam/canh-2.png", "nen/canh-2.png")
 for f in [*N.glob("ngoai-*.png"), *N.glob("goc-*.png")]:
     html = html.replace(f"tam/{f.name}", f"nen/{f.name}")
 # phần dưới: người dùng bỏ sơ đồ trạm, Driftlife, trang bị, vật phẩm và bốn màn luồng chơi, thay bằng ba màn UI to và bốn map
