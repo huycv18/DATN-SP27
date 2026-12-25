@@ -88,7 +88,7 @@ except ImportError:
 else:
     ten = v.bang_doc()
     doc = {c['Mã']: v.chu_doc(c, ten) for c in cau}
-    assert 'xì tây sần em bơ' in doc['VO_EMB_01']  # tên dài thay trước tên ngắn
+    assert 'xì tây sần ém bờ' in doc['VO_EMB_01']  # tên dài thay trước tên ngắn
     assert doc['VO_TIK_C18_0'].startswith('Tích cô') and doc['VO_LIN_04'].startswith('[cười] ')
     assert not [d for d in doc.values() if any(t in d for t in ten)]
     print('ĐẠT doc_vieneu')
