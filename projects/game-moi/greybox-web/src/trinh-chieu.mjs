@@ -72,7 +72,7 @@ const kep = (v) => Math.max(0, Math.min(1, v));
 const em = (v) => { const k = kep(v); return k * k * (3 - 2 * k); };
 const giua = (a, b, k) => a + (b - a) * k;
 
-export function chayTrinhChieu({ ctx, renderer, canvas, makeCanvas, cua = window }) {
+export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua = window }) {
   const g = canvas.getContext('2d');
   datKieu(cua.document); // chữ Montserrat
   cua.document.fonts?.load(phongCanvas('to'));
@@ -177,7 +177,12 @@ export function chayTrinhChieu({ ctx, renderer, canvas, makeCanvas, cua = window
     g.globalAlpha = 1;
   }
 
-  let dang = -1;
+  // Hai giây trước khi vào phòng trạm: mỗi khung vẽ nháp một hình của phòng đó lên tờ khoét đang rảnh, để hình lên card dần.
+  // Dồn cả phòng vào một khung thì màn khựng 0,3 giây.
+  let cho = [];
+  const chuanBi = (d) => { if (d.loai === 'tram') cho = ['hong', 'da-sua'].flatMap((ban) => images.all(`tram:${d.phong ? PHONG[d.phong].kh : 'HUB'}-${ban}`).map((e) => e.img)); };
+
+  let [dang, sap] = [-1, -1];
   /** Vẽ giây thứ s của vòng lặp. dt: giây từ khung trước. */
   function khung(s, dt) {
     const { i, t } = doanLuc(s);
@@ -185,6 +190,8 @@ export function chayTrinhChieu({ ctx, renderer, canvas, makeCanvas, cua = window
     const moi = i !== dang;
     if (moi) truoc.g.drawImage(canvas, 0, 0);
     dang = i;
+    if (sap !== i && d.giay - t < 2) { sap = i; chuanBi(DOAN[(i + 1) % DOAN.length]); }
+    if (cho.length) lam.g.drawImage(cho.pop(), 0, 0);
     gio += dt;
     ctx.tick = Math.floor(gio / DT);
     if (d.loai === 'home') home(t, d.giay);

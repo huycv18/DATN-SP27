@@ -109,7 +109,7 @@ async function main() {
   try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
   const che = cheDo(query, phien);
   if (che === 'chieu') {
-    window.greybox = { ctx, world, renderer, images, trinhChieu: chayTrinhChieu({ ctx, renderer, canvas, makeCanvas }) };
+    window.greybox = { ctx, world, renderer, images, trinhChieu: chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas }) };
     return;
   }
   if (che === 'choi') choNghi(window);
