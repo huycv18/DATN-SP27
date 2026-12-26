@@ -46,3 +46,6 @@ art/C/12-nhan-dien/logo/theo-ref-explore/the-novent-embers-test.ai
 
 # WAV goc dung lai bang tools/am-thanh/tao.py (GD-127)
 projects/game-moi/am-thanh/goc/
+
+# Goi ban giao sang Unity, dung bang tools/goi-ban-giao.mjs, co hinh cua artist nen chi luu tren may (GD-141)
+goi-unity/
