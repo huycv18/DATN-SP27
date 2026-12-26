@@ -288,6 +288,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
   const sights = createSights({ makeCanvas, findImage, bake: painter.bake, calm: giamChuyenDong });
+  const coSongSau = false; // GD-132: đàn lớp sâu chờ GDM duyệt hình, duyệt xong đổi thành true
   const songSau = createSongSau({ ctx, bong: sights.bong, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
@@ -1250,7 +1251,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.night = 0;
       }
       // Đàn bơi lớp sâu vẽ sau tranh nền ngoài trời: tranh che kín nếu vẽ dưới. Vẫn nằm dưới người, sinh vật và vật đứng.
-      for (const lop of ['L3', 'L2']) if (visibleLayer(lop)) songSau.ve(g, cam, lop, time, SCREEN_W, SCREEN_H);
+      for (const lop of ['L3', 'L2']) if (coSongSau && visibleLayer(lop)) songSau.ve(g, cam, lop, time, SCREEN_W, SCREEN_H);
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
@@ -1333,7 +1334,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (coMau) khongGian.truoc(cam, time, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v) * raiNay, night);
-      if (visibleLayer('L0')) songSau.ve(g, cam, 'L0', time, SCREEN_W, SCREEN_H);
+      if (coSongSau && visibleLayer('L0')) songSau.ve(g, cam, 'L0', time, SCREEN_W, SCREEN_H);
 
       nhanSang();
 
