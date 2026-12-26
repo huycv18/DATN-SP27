@@ -57,6 +57,7 @@ Việc còn lại, theo thứ tự nên làm:
 5. B3 phần lớp sáng tĩnh trong `anh-sang.mjs`: chưa làm. Có card thì phần này đã nhẹ, đo trước rồi mới quyết.
 6. Chưa thử trên laptop dùng card tích hợp. Chưa đo thời gian mở Artifact thật: 4,0 giây là mạng giả lập 20 Mbit trên máy này.
 7. Vũ khí 3D bậc 2 trên tay, vách C6 của Art.
+8. Tải lại trang thẳng vào C5 khi không có card: tối 1.149 tới 1.494 ms ở bản 120, 1.050 tới 1.112 ms ở bản 119, mốc 1.000 ms. Có card 180 tới 362 ms. Chỉ gặp khi mở bằng `?map=cinder`, chơi thật thì tải lại giữa chuyến là về trạm (`choiTiep`). GDM chấp nhận cho 120.
 
 Thước bộ nhớ chung: `tools/do-bo-nho.mjs ngay|dem`, đường bay GDM chốt 2026-12-26, chừng 5 phút một lượt, chạy hai lượt cùng lúc được. Đích: hình game giữ dưới 300 MB, card không quá 1.000 MB. Bản 119:
 
