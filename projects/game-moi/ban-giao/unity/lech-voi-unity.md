@@ -14,7 +14,7 @@ Cách làm: đọc code và file cấu hình, **không build, không chạy**. H
 | `Core/Requests/RequestChannel.cs` | Đúng hướng "gửi yêu cầu, host quyết". Còn thiếu mã giao dịch và đường gửi thật, mục 6 và 7 |
 | `Core/Save` | Mỗi hệ thống một phần có khóa riêng, ghi file tạm rồi thay, giữ `.bak`, có số phiên bản và chỗ chuyển đổi |
 | `Net/NgoSessionLauncher.cs` | Relay, từ chối phòng đầy và lệch phiên bản |
-| `Gameplay/Player/PlayerMovementModel.cs` | Tốc độ 6, gia tốc 18, đảo chiều 1,5 lần, giảm tốc 12, phanh 36: đúng số đang chạy ở bản web |
+| `Gameplay/Player/PlayerMovementModel.cs` | Gia tốc 18, đảo chiều 1,5 lần, giảm tốc 12, phanh 36: đúng số bản web. Riêng tốc độ đang là 6, phải đổi thành 4,8 (Lead giảm 20% ngày 2026-12-25), cấp 1 là 5,2 |
 
 ## Phải sửa trước khi viết hệ thống mới
 

@@ -202,6 +202,7 @@ Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kế
 
 - T13 (LOCKED D-ST-05, K12, MVP): buồng ngủ đông kéo về và cả nhóm kết thúc chuyến thì người trong buồng tỉnh ngay trong ngày. Cách kéo buồng ở [nguoi-choi.md](nguoi-choi.md).
 - T14 (LOCKED D-ST-05, MVP): người tỉnh lại giao việc sửa khoang mình phụ trách. Sửa xong thì chức năng mở. Kéo buồng thất bại thì buồng quay lại chỗ cũ, không mất người vĩnh viễn (LOCKED `NPCRescueProfile.RestorePodOnFailedRescue`).
+- T14b (PROPOSED, MVP): Trung tâm kết nối đổi từ tranh hỏng sang tranh sáng đèn khi Xưởng hoạt động trở lại, vì Ingrid nối lại điện. Chỉ là hình, không mở gì thêm.
 - T15 (LOCKED D-ST-09, K17): người phụ trách không ăn, không ngủ, không đòi lương, không rời trạm.
 - T16 (REFERENCE, Sau MVP): người đang sống ở nơi khác, như Amara ở Lantern, tới Ember theo mốc truyện chứ không qua buồng ngủ đông. Phần giao việc sửa khoang áp như trên.
 

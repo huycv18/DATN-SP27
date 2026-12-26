@@ -281,6 +281,9 @@ Hai loài Sau MVP cần thêm dấu hướng vẽ phẳng quanh chân: mặt gư
 60. **Không có thanh HP boss** (LOCKED D-EXP-30, K33). Người chơi đọc tiến độ qua bộ phận vỡ, vết thương, động tác, âm thanh và đổi pha. Mọi mốc tiến độ phải có ít nhất một dấu hình và một dấu tiếng (PROPOSED).
 61. **Bỏ trận thì reset toàn bộ** (LOCKED D-EXP-31): HP, bộ phận, pha, sinh vật boss gọi ra, mọi mục tiêu cơ chế. Bỏ trận là không còn người chơi nào trong phòng quá 10 giây (REFERENCE), hoặc cả nhóm kết thúc chuyến. Người đang ngạt trong phòng vẫn tính là còn người.
 62. **Cửa phòng boss không khóa** (REFERENCE). Rút lúc nào cũng được. Boss và con nó gọi ra không rời phòng.
+62b. **Scrapmaw pha 2 quay mặt theo hướng bay** (PROPOSED). Lúc báo trước cú lao thì khóa hướng, không xoay theo người nữa, để người chơi đọc và né được.
+62c. **Sting Krill do Scrapmaw gọi chui ra từ tổ** (PROPOSED), mất 0,5 giây. Trong lúc chui ra chúng chưa đánh và đã nhận sát thương được.
+62d. **Xác lúc chết** (PROPOSED, chỉ là hình): 0,4 giây với con nhỏ, 0,5 giây với Arc Eel, 1,5 giây với Scrapmaw. Đồ rơi ra ngay, không chờ hết hoạt ảnh. Va chạm và đòn tắt ngay từ khung đầu.
 63. **Boss đã hạ không hồi sinh** (LOCKED D-EXP-31).
 64. **Loot boss là vật nhặt tay, tính kg** (LOCKED D-EXP-32). Loot thường theo luật giữ 1 món khi thất bại. Loot truyện được bảo vệ: mất thì xuất hiện lại ở khu boss, boss không cần sống lại. Không bao giờ có hai bản cùng lúc (V-017).
 65. **Thắng được một mình bằng trang bị cơ bản** (V-016, I-C1-14). Không cơ chế nào cần hai người đứng hai chỗ cùng lúc. Không bắt nâng cấp trước boss (LOCKED D-C1-19).
