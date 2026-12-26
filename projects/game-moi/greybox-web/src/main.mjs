@@ -393,7 +393,7 @@ function drawChunks(g, ctx, view) {
 
 main().catch((err) => {
   console.error(err);
-  banner(`Lỗi khi mở: ${err.message}`);
+  banner('Không mở được game. Kiểm tra mạng rồi tải lại trang.');
   const nut = document.querySelector('#tai button'); // splash còn che thì cho tải lại ngay tại đó
   if (nut) { Object.assign(nut, { textContent: 'Tải lại', onclick: () => window.location.reload() }); nut.parentElement.hidden = false; }
 });
