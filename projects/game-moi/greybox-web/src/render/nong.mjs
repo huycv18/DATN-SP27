@@ -1,6 +1,6 @@
 // Kho hình đã giải nén (GD-129). Thẻ img chỉ giữ file nén, vài chục KB. Bản giải nén nặng gấp trăm lần, nên chỉ giữ cho chỗ đang đứng,
 // tính theo MB, đầy thì thả hình lâu không vẽ. Để trình duyệt tự lo thì nó giải nén lại ngay trong khung vẽ, phòng Cinder từng khựng tới 0,8 giây.
-import { chatLuong } from '../data/cai-dat.mjs';
+import { chatLuong, mayCham } from '../data/cai-dat.mjs';
 import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
 import { danhDau, goiHinh, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
@@ -24,11 +24,11 @@ function giaiMa(chu) {
 const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
-const CUNG_LUC = 3; // hình giải nén cùng lúc. Tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
+const CUNG_LUC = () => (mayCham() ? 3 : 12); // hình giải nén cùng lúc. Vẽ bằng CPU mà tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
 let dangMo = 0;
 const choLuot = [];
 async function tuFile(img, thoi) {
-  if (dangMo >= CUNG_LUC) await new Promise((r) => { choLuot.push(r); });
+  if (dangMo >= CUNG_LUC()) await new Promise((r) => { choLuot.push(r); });
   else dangMo++;
   try {
     if (thoi()) throw new Error('đã thả');

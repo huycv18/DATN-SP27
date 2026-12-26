@@ -217,10 +217,11 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     const ve = ctx.data.CinderEntrance?.[0]?.ReturnPosition;
     if (cong?.to === 'wake' && ve) xinQuanh(['canh:wake'], ...ve);
     if (ctx.map?.scene !== 'cinder') return;
-    // Phòng kế gần nhất: đứng ở chỗ vừa bước qua cửa thì thấy gì. Phòng đang đứng có khoảng cách 0.
+    // Mọi phòng kế ở gần, phòng gần xin trước: đứng ở chỗ vừa bước qua cửa thì thấy gì. Chỉ lấy một phòng thì từ C6 về C2 sàn hiện trễ. Phòng đang đứng có khoảng cách 0.
     const ke = Z.map((v) => { const [x, z] = [Math.max(v.Min[0], Math.min(v.Max[0], cam.x)), Math.max(v.Min[1], Math.min(v.Max[1], cam.z))]; return { x, z, d: Math.hypot(x - cam.x, z - cam.z) }; })
-      .filter((v) => v.d > 0 && v.d < GAN_PHONG).sort((a, b) => a.d - b.d)[0];
-    if (ke) xinQuanh(phong, ke.x, ke.z);
+      .filter((v) => v.d > 0 && v.d < GAN_PHONG).sort((a, b) => a.d - b.d);
+    xinQuanh(phong, cam.x, cam.z); // cả vách đang ẩn vì người đứng trong phòng đó, bước ra là nó hiện
+    for (const v of ke) xinQuanh(phong, v.x, v.z);
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
