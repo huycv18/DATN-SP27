@@ -186,6 +186,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   }
   // Giải nén trước hình sắp vào màn, và phòng đầu của Cinder khi tới gần cửa, để lúc hiện ra không khựng.
   const xin = (entry) => entry.img; // chạm vào là kho bắt đầu giải nén
+  let mapXin = null;
+  let xinDu = 0;
   const tranhTat = (id) => tranhVung.get(id) === 0; // vùng đang tắt hẳn thì khoan nạp
   function amTruoc(cam, ds, P) {
     const k = cam.scale();
@@ -197,7 +199,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       if ((box.x1 + tx - ox) * k > -SCREEN_W / 2 - AM && (box.x0 + tx - ox) * k < SCREEN_W / 2 + AM && (box.y1 + ty - oy) * k > -SCREEN_H / 2 - AM && (box.y0 + ty - oy) * k < SCREEN_H / 2 + AM && !tranhTat(entry.room?.id)
         && !(SAU.includes(lop) && nuong.has(khoaMo(entry, lop)))) xin(entry); // lớp sâu đã có bản pha sương thì thôi giữ hình gốc
     }
-    if (khungSo % NHIP_XIN) return;
+    if (ctx.map !== mapXin) { mapXin = ctx.map; xinDu = performance.now() + 400; } // 0,4 giây đầu của nơi mới phải xin đủ, sau đó hình không ai chạm sẽ bị thả (nong.thaCu)
+    if (khungSo % NHIP_XIN && performance.now() > xinDu) return;
     const nha = ctx.game && ctx.map?.scene === 'wake' && ctx.map.spawn;
     if (nha && Math.hypot(nha.x - cam.x, nha.z - cam.z) < GAN_TRAM) for (const img of luTram) nong.lay(img);
     const Z = ctx.data?.CinderScene?.Zones ?? [];
@@ -220,7 +223,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     // Mọi phòng kế ở gần, phòng gần xin trước: đứng ở chỗ vừa bước qua cửa thì thấy gì. Chỉ lấy một phòng thì từ C6 về C2 sàn hiện trễ. Phòng đang đứng có khoảng cách 0.
     const ke = Z.map((v) => { const [x, z] = [Math.max(v.Min[0], Math.min(v.Max[0], cam.x)), Math.max(v.Min[1], Math.min(v.Max[1], cam.z))]; return { x, z, d: Math.hypot(x - cam.x, z - cam.z) }; })
       .filter((v) => v.d > 0 && v.d < GAN_PHONG).sort((a, b) => a.d - b.d);
-    xinQuanh(phong, cam.x, cam.z); // cả vách đang ẩn vì người đứng trong phòng đó, bước ra là nó hiện
+    xinQuanh([...phong, 'canh:cinder'], cam.x, cam.z); // cả vách đang ẩn vì người đứng trong phòng đó, bước ra là nó hiện
     for (const v of ke) xinQuanh(phong, v.x, v.z);
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);

@@ -27,7 +27,7 @@ import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
 import { createCuon, SO_DAI } from './cuon.mjs';
-import { nong } from './nong.mjs';
+import { createPhu, nong } from './nong.mjs';
 import { createPhuNap } from './phu-nap.mjs';
 import { createKhongGian, sauNhat, vaoTrong } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
@@ -200,10 +200,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   // Đá bờ và đá viền tối hơn đá lẻ, để không hút mắt hơn đường bay (Art 2026-12-24).
-  const daToiNho = new WeakMap();
-  const daToi = (img) => daToiNho.get(img) ?? (daToiNho.set(img, painter.bake(img, { BrightnessCap: 75 }, 1, 1)), daToiNho.get(img));
+  const daToiNho = createPhu();
+  const daToi = (img) => { const san = nong.lay(img); return nong.laTrong(san) ? san : daToiNho.lay(img, 'toi', () => painter.bake(san, { BrightnessCap: 75 }, 1, 1)); };
+  // Hình vật rời chỉ xin giải nén trước lúc màn còn tối. Xin cả lúc bay thì canvas tăng vọt, card vẽ chậm hẳn (GD-130).
+  let dangSoan = false;
+  let vatCho = 0; // hình quanh màn còn đang giải nén, đếm lại ở mỗi lần soạn
 
-  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false }) {
+  function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false, nap = true }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
     const tam = !entry && imageMode() !== 'khoi' && images?.dangTai?.(keys); // hình còn đang tải thì để trống, đừng ra khối
@@ -221,7 +224,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     } else if (entry) {
       const picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
-      const hinh = toi ? daToi(entry.img) : entry.img;
+      const hinh = toi && nap ? daToi(entry.img) : entry.img;
+      if (dangSoan && nap && nong.laTrong(nong.lay(entry.img))) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
     }
     for (const t of trims) box = union(box, t.box);
@@ -288,7 +292,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
   const sights = createSights({ makeCanvas, findImage, bake: painter.bake, calm: giamChuyenDong });
-  const coSongSau = false; // GD-132: đàn lớp sâu chờ GDM duyệt hình, duyệt xong đổi thành true
   const songSau = createSongSau({ ctx, bong: sights.bong, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
@@ -622,6 +625,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const items = [];
     const casters = [];
     const duoiTranh = [];
+    vatCho = 0;
     const add = (poly, h, draw, extra = {}) => {
       const box = extra.box ?? boxOf(poly, h);
       if (!visible(box)) return;
@@ -773,7 +777,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const o = s.solid;
       const round = o.shape === 'circle';
       const toi = mucToi(o.x, o.z);
-      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), state: s.id === 'CINDER:CORE' ? trangLoi(ctx.boss) : null, draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
+      const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), state: s.id === 'CINDER:CORE' ? trangLoi(ctx.boss) : null, nap: visible(s.khung?.box ?? s.box), draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
       s.khung = { khoa: doiHinh, box: look.box };
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
@@ -969,6 +973,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
   const doi = { noi: null, luc: -9 };
   const phuNap = createPhuNap();
+  let choVat = 0; // lúc bắt đầu chờ hình vật rời
+  let doiMap = null; // { map, luc }: map đang vẽ và lúc đổi sang nó, luc null là đã thả hình của map trước
   // Mặt sàn đứng yên: có card thì vẽ thẳng từng hình, vẽ bằng CPU thì qua tấm đệm cuộn (GD-130).
   const cuonSan = createCuon({ makeCanvas });
   let cuonMap = null;
@@ -1173,15 +1179,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       canhNay = phongNay ?? (c.map && !isCinder(c.map) && imageMode() !== 'khoi' ? canh.ngoai(images, P) : null);
       raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
+      // Đổi map: chờ một nhịp cho map mới chạm vào hình nó cần, kể cả hình đã nạp sẵn từ trước cửa, rồi thả phần còn lại của map cũ.
+      if (doiMap?.map !== c.map) doiMap = { map: c.map, luc: doiMap && started };
+      if (doiMap.luc && started - doiMap.luc > 300) { nong.thaCu(doiMap.luc); doiMap.luc = null; }
       nhipBoss(time);
       const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
       const tungDai = (lam) => Array(caiDat.mayCham() ? SO_DAI : 1).fill(lam);
       const sanNay = () => (phongNay ? [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen] : canhNay.nen);
       const soan = [
-        () => sceneItems(view, c, visible),
         ...tungDai(() => { painter.night = phongNay ? 0 : nightLevel(ctx); veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), null, time, true); painter.night = 0; }),
         ...(phongNay ? [] : ['L4', 'L3', 'L2'].flatMap((lop) => tungDai(() => canh.sau(cam, canhNay.khac, P, images.version, lop, time, true)))),
         () => { floor(cam, c.map, time); streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow); },
+        () => { dangSoan = true; try { sceneItems(view, c, visible); } finally { dangSoan = false; } choVat ||= started; if (vatCho && started - choVat < 400) return false; choVat = 0; return true; }, // quặng, đá, thùng quanh màn đủ hình rồi mới sáng
       ];
       if (canhNay && (!phongNay || caiDat.mayCham()) && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
         g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
@@ -1231,7 +1240,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const name of ['L3', 'L2']) {
         anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
         // Đàn bơi: trên cảnh lớp đó, dưới sương. Sàn, mặt đất và vật đứng vẽ sau nên che đàn, chỉ thấy ở chỗ hở xuống khoảng không.
-        if (coSongSau && visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
+        if (visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
@@ -1334,7 +1343,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (coMau) khongGian.truoc(cam, time, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v) * raiNay, night);
-      if (coSongSau && visibleLayer('L0')) songSau.ve(g, cam, 'L0', time, SCREEN_W, SCREEN_H);
+      if (visibleLayer('L0')) songSau.ve(g, cam, 'L0', time, SCREEN_W, SCREEN_H);
 
       nhanSang();
 

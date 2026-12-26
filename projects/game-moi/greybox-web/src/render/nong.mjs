@@ -27,14 +27,15 @@ const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 const CUNG_LUC = () => (mayCham() ? 3 : 12); // hình giải nén cùng lúc. Vẽ bằng CPU mà tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
 let dangMo = 0;
 const choLuot = [];
-async function tuFile(img, thoi) {
-  if (dangMo >= CUNG_LUC()) await new Promise((r) => { choLuot.push(r); });
+async function tuFile(img, thoi, luc) {
+  if (dangMo >= CUNG_LUC()) await new Promise((r) => { choLuot.push({ r, uu: () => luc() + (img.san ? 1000 : 0) }); });
   else dangMo++;
   try {
     if (thoi()) throw new Error('đã thả');
     return await giaiNen(img, thoi);
   } finally {
-    if (choLuot.length) choLuot.shift()(); else dangMo--; // nhường lượt cho hình kế
+    // Nhường lượt cho hình vừa được cần nhất, hình sàn trước: vào Cinder rồi lao thẳng sang C2 thì nền C2 không phải đợi sau chục hình phụ.
+    if (choLuot.length) choLuot.splice(choLuot.reduce((n, v, i) => (v.uu() > choLuot[n].uu() ? i : n), 0), 1)[0].r(); else dangMo--;
   }
 }
 async function giaiNen(img, thoi) {
@@ -137,7 +138,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     kho.set(img, o = { img, ban: null, byte: img.width * img.height * 4, luc: nay, bo: false, hong: false, kem: [] });
     tong += o.byte;
     don(nay);
-    tao(img, () => o.bo).then((ban) => { if (o.bo) ban.close?.(); else {
+    tao(img, () => o.bo, () => o.luc).then((ban) => { if (o.bo) ban.close?.(); else {
       const { width, height } = ban.canvas ?? ban;
       const that = width * height * 4;
       if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy và bản bỏ chỗ trống nhỏ hơn cỡ gốc
@@ -184,7 +185,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     const o = cuaBan.get(ban);
     if (!o || o.bo || !ban.mat || o.dangLai) return;
     o.dangLai = true;
-    tao(o.img).then((moi) => {
+    tao(o.img, () => o.bo, () => o.luc).then((moi) => {
       o.dangLai = false;
       if (o.bo) { moi.close?.(); return; }
       Object.assign(ban, { canvas: moi.canvas, close: moi.close, mat: false });

@@ -27,3 +27,18 @@ test('hình không về thì quá giờ là thôi phủ', () => {
   assert.equal(p(m, 10 + CHO, () => true), false);
   assert.equal(p(m, 20 + CHO, () => true), false);
 });
+
+test('phần soạn trả false thì khung sau làm lại, quá 3 giây thì thôi chờ', () => {
+  const phu = createPhuNap();
+  let [lam, xong] = [0, false];
+  const soan = [() => { lam++; return xong; }];
+  assert.equal(phu('b', 0, () => false, soan), true);
+  assert.equal(phu('b', 100, () => false, soan), true);
+  xong = true;
+  assert.equal(phu('b', 200, () => false, soan), true);
+  assert.deepEqual([phu('b', 300, () => false, soan), lam], [false, 3]);
+  xong = false;
+  phu('c', 1000, () => false, soan);
+  phu('c', 1000 + CHO, () => false, soan);
+  assert.equal(phu('c', 1100 + CHO, () => false, soan), false, 'hình hỏng không kẹt màn tối');
+});
