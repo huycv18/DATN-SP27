@@ -241,7 +241,7 @@ export function createAmThanh(ctx, {
 
     const n = nguong();
     const con = bay ? pl.oxygen / pl.oxygenMax : 1;
-    may.lap('AMB_Helmet_Breath', bay ? 1 : 0, { ban: con <= n.nguy ? 3 : con <= n.gap ? 2 : con <= n.thap ? 1 : 0, tau: 0.4 });
+    may.lap('AMB_Helmet_Breath', bay && con <= n.thap ? 1 : 0, { ban: con <= n.nguy ? 3 : con <= n.gap ? 2 : 1, tau: 0.4 }); // đủ Oxy thì im (Lead 2026-12-26): nghe thấy thở là Oxy đã xuống dưới 50%
     may.lap('AMB_Void_Outer', bay && ctx.map?.scene === 'wake' ? 1 : 0, { tau: 0.8 });
     may.lap('AMB_Station_Hum', ctx.game && noiO() !== 'trip' ? (dangNgu ? 0.3 : 1) : 0, { tau: 0.6 });
     may.lap('SFX_Core_Expose_Loop', bay && ctx.boss?.exposed ? 1 : 0);

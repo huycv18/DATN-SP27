@@ -257,11 +257,11 @@ test('bíp Oxy: 50% một tiếng, 25% mỗi 1,5 giây, 10% mỗi 0,7 giây, h�
 test('âm lặp theo nơi: bay, vào khoang tàu Cinder, tạm dừng, về trạm, ra cảng', async () => {
   const g = await game();
   g.buoc();
-  assert.deepEqual(g.lap(), ['AMB_Helmet_Breath', 'AMB_Void_Outer']);
+  assert.deepEqual(g.lap(), ['AMB_Void_Outer'], 'đủ Oxy thì không nghe tiếng thở');
   Object.assign(g.ctx.player, { vx: 4 });
   g.ctx.gear.beam = { state: 'holding', progress: 0.5 };
   g.buoc();
-  assert.deepEqual(g.lap(), ['AMB_Helmet_Breath', 'AMB_Void_Outer', 'SFX_Tether_Hold_Loop', 'SFX_Thrust_Loop']);
+  assert.deepEqual(g.lap(), ['AMB_Void_Outer', 'SFX_Tether_Hold_Loop', 'SFX_Thrust_Loop']);
   const cao = () => g.ac.nguon.filter((n) => n.loop && !n.dung).at(-1).playbackRate.value;
   const thap = cao();
   g.ctx.gear.beam.progress = 0.9;
@@ -271,7 +271,12 @@ test('âm lặp theo nơi: bay, vào khoang tàu Cinder, tạm dừng, về tr�
   g.ctx.gear.beam.state = 'idle';
   g.ctx.map.scene = 'cinder';
   g.buoc();
-  assert.deepEqual(g.lap(), ['AMB_Helmet_Breath'], 'bị luồng cuốn thì bộ đẩy im');
+  assert.deepEqual(g.lap(), [], 'bị luồng cuốn thì bộ đẩy im');
+  const oxy = g.ctx.player.oxygen;
+  g.ctx.player.oxygen = g.ctx.player.oxygenMax * 0.4;
+  g.buoc();
+  assert.deepEqual(g.lap(), ['AMB_Helmet_Breath'], 'Oxy dưới 50% thì nghe tiếng thở');
+  g.ctx.player.oxygen = oxy;
   g.ctx.debug.paused = true;
   g.buoc();
   assert.deepEqual(g.lap(), []);
