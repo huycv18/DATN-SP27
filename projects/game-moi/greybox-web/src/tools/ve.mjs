@@ -249,7 +249,8 @@ function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
   const ez = xoayBanDo(0, 1, tiLe, yaw);
   const phuNho = nen && id === 'minimap' ? nenMinimap(g, trang, k, tam, nen, goc, ex, ez) : null;
   g.imageSmoothingEnabled = false;
-  for (const [anh, doPhanGiai] of [[trang.anh, 1], [trang.anhVat[id].mo, trang.doPhanGiai]]) {
+  for (const [anh, doPhanGiai] of [[trang.anh, 1], [trang.anhVat[id]?.canvas, trang.doPhanGiai]]) {
+    if (!anh) continue;
     g.save();
     g.transform(ex.x / doPhanGiai, ex.y / doPhanGiai, ez.x / doPhanGiai, ez.y / doPhanGiai, goc.x, goc.y);
     if (nen) g.globalAlpha = 0.45; // trên tranh thì vật cản đã thấy chỉ phủ nhạt

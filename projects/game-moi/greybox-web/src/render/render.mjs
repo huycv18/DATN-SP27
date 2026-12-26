@@ -1171,6 +1171,20 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       nhipBoss(time);
+      const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
+      const soan = [
+        () => sceneItems(view, c, visible),
+        () => { painter.night = nightLevel(ctx); veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), null, time); painter.night = 0; },
+        ...['L4', 'L3', 'L2'].map((lop) => () => canh.sau(cam, canhNay.khac, P, images.version, lop, time)),
+        () => { floor(cam, c.map, time); streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow); },
+      ];
+      if (canhNay && !phongNay && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
+        g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
+        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
+        drawOverlays(view);
+        ctx.render.stats.drawMs = performance.now() - started;
+        return;
+      }
       // Chỉ vẽ hazard ở quanh màn. Đường đi của mảnh trôi nằm giữa điểm đầu và điểm cuối.
       const LE_HZ = 8 * PX_PER_U;
       const hzGan = hazards.filter((h) => {
@@ -1334,12 +1348,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
-
-      const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
-      if (canhNay && !phongNay && !view.trinhChieu && phuNap(c.map, started, thieu)) {
-        g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
-        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
-      }
 
       drawOverlays(view);
 

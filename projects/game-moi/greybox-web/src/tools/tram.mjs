@@ -178,7 +178,7 @@ function moXuong(ctx, ui) {
     return {
       the: 'nang', hoi: null,
       ds: ds.map(({ u, k }) => ({
-        id: u.UpgradeLevelID, ten: tenNang(u), chon: u === dang.u, xong: !!k.xong,
+        id: u.UpgradeLevelID, dich: u.TargetID, ten: tenNang(u), chon: u === dang.u, xong: !!k.xong,
         trangThai: k.xong ? 'Tối đa' : k.ok ? 'Đủ' : k.lyDo === 'Thiếu vật liệu' || k.lyDo.startsWith('Cần ') ? 'Thiếu' : 'Chưa có',
         muc: k.xong || k.ok ? 'dat' : 'thieu',
       })),

@@ -63,6 +63,20 @@ export const vatCanLon = (solids, minSize) =>
   solids.filter((v) => v.kind !== 'Invisible' && (v.kind === 'CinderWall' || (v.shape === 'circle' ? v.r * 2 : Math.max(v.w, v.d)) >= minSize));
 
 // Vật cản và cửa đang đóng của cảnh đang đứng.
+/** Vật cản nằm trong từng ô 1 u của lưới sương: mã ô -> các vật có khung bao chạm ô đó. su: { minX, minZ, nx, nz }. */
+export function oCuaVat(ds, su) {
+  const ra = new Map();
+  for (const v of ds) {
+    const nua = v.shape === 'circle' ? v.r : Math.hypot(v.w, v.d) / 2;
+    const [i0, i1, j0, j1] = [v.x - nua - su.minX, v.x + nua - su.minX, v.z - nua - su.minZ, v.z + nua - su.minZ].map(Math.floor);
+    for (let j = Math.max(0, j0); j <= Math.min(su.nz - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(su.nx - 1, i1); i++) {
+      const k = j * su.nx + i;
+      if (!ra.has(k)) ra.set(k, []);
+      ra.get(k).push(v);
+    }
+  }
+  return ra;
+}
 export const vatBanDo = (map, minSize) => [...vatCanLon(map.solids, minSize), ...(map.doors ?? []).filter((d) => !d.open)];
 
 // Địa chỉ ?map=fallback, ?map=cinder, ?map=seed:7. Sai dạng thì null. Không liên quan tới ?seed= của ctx.rng.

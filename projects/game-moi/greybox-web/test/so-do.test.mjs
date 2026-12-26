@@ -689,3 +689,13 @@ test('địa danh World Map: tới gần mới biết, ngách quên theo chuyế
   assert.equal(c, null); // hết chỗ thì bỏ, trừ nhãn buộc phải hiện
   assert.deepEqual(xepNhan([{ ...o, can: false }, o], [], { x: 0, y: 0, w: 100, h: 100 }), [null, { x: 500, y: 300 }]);
 });
+
+test('ảnh bản đồ: mỗi ô chỉ giữ vật chạm ô đó, vật tràn mép map thì cắt theo lưới', async () => {
+  const { oCuaVat } = await import('../src/tools/logic.mjs');
+  const tron = { shape: 'circle', x: 0.5, z: 0.5, r: 0.4 };
+  const dai = { shape: 'box', x: 3, z: 1, w: 2, d: 0.2, rotDeg: 30 };
+  const o = oCuaVat([tron, dai], { minX: 0, minZ: 0, nx: 4, nz: 3 });
+  assert.deepEqual(o.get(0), [tron]);
+  assert.ok([2, 3, 6, 7].every((k) => o.get(k).includes(dai)));
+  assert.ok([...o.keys()].every((k) => k >= 0 && k < 12));
+});

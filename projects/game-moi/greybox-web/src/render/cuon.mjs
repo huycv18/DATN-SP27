@@ -13,17 +13,18 @@ export function daiMoi(dx, dy, W, H) {
 }
 
 export function createCuon({ makeCanvas }) {
-  let o = null; // { c, px, py, khoa, thieu }
+  let o = null; // { c, px, py, khoa, cho: khung các hình chưa có lúc vẽ }
+  const maKhung = (b) => `${b.x0},${b.y0},${b.x1},${b.y1}`;
   return {
     /** manh: [{ img, box }] theo thứ tự vẽ, box theo px 108 cho 1 u như khungHinh. x, y: chỗ camera nhìn, cùng hệ. khoa: đổi thì vẽ lại cả tấm.
-     *  trong(img): hình chưa giải nén xong, tấm sẽ được vẽ lại ở khung sau cho tới khi đủ. */
+     *  trong(img): hình chưa giải nén xong, lúc nó về thì chỉ vẽ bù đúng khung của nó. */
     ve(g, manh, x, y, k, khoa, trong = () => false) {
       const [W, H] = [g.canvas.width, g.canvas.height];
       const s = (k * W) / SCREEN_W; // px thật cho 1 px 108
       const [px, py] = [Math.round(x * s), Math.round(y * s)];
       const ma = `${khoa}|${s}|${W}`;
       let dai;
-      if (!o || o.khoa !== ma || o.thieu) {
+      if (!o || o.khoa !== ma) {
         if (!o || o.c.canvas.width !== W || o.c.canvas.height !== H) o = { c: makeCanvas(W, H).getContext('2d') };
         dai = [[0, 0, W, H]];
       } else {
@@ -34,7 +35,14 @@ export function createCuon({ makeCanvas }) {
           o.c.globalCompositeOperation = 'source-over';
         }
       }
-      Object.assign(o, { px, py, khoa: ma, thieu: false });
+      const cho = dai[0]?.[2] === W && dai[0][3] === H ? new Set() : o.cho;
+      Object.assign(o, { px, py, khoa: ma, cho });
+      if (cho.size) for (const { img, box } of manh) {
+        if (trong(img) || !cho.delete(maKhung(box))) continue;
+        const [x0, y0] = [Math.max(0, Math.floor(box.x0 * s - px + W / 2)), Math.max(0, Math.floor(box.y0 * s - py + H / 2))];
+        const [w, h] = [Math.min(W, Math.ceil(box.x1 * s - px + W / 2)) - x0, Math.min(H, Math.ceil(box.y1 * s - py + H / 2)) - y0];
+        if (w > 0 && h > 0) dai.push([x0, y0, w, h]);
+      }
       for (const [a, b, w, h] of dai) {
         o.c.save();
         o.c.beginPath();
@@ -44,7 +52,7 @@ export function createCuon({ makeCanvas }) {
         for (const { img, box } of manh) {
           const [x0, y0, x1, y1] = [box.x0 * s - px + W / 2, box.y0 * s - py + H / 2, box.x1 * s - px + W / 2, box.y1 * s - py + H / 2];
           if (x1 <= a || y1 <= b || x0 >= a + w || y0 >= b + h) continue;
-          if (trong(img)) { o.thieu = true; continue; }
+          if (trong(img)) { cho.add(maKhung(box)); continue; }
           dan(o.c, img, x0, y0, x1 - x0, y1 - y0);
         }
         o.c.restore();

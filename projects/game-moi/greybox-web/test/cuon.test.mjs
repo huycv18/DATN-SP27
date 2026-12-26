@@ -38,7 +38,11 @@ test('cuộn nhiều bước ra đúng hình như vẽ mới, hình về muộn 
   let cho = manh[4].img;
   for (const [x, y] of [[0, 0], [30, 0], [70, -20], [40, 50], [40, 50], [600, 400], [610, 390]]) {
     c.ve(g, manh, x, y, 1, 'a', (img) => img === cho);
-    if (x === 70) cho = null;
+    if (x === 70) {
+      cho = null;
+      c.ve(g, manh, x, y, 1, 'a', (img) => img === cho); // đứng yên, chỉ hình vừa về được vẽ bù
+      assert.deepEqual(g.canvas.diem, moi(x, y));
+    }
     if (x === 40 || x >= 600) assert.deepEqual(g.canvas.diem, moi(x, y), `lệch ở ${x}, ${y}`);
   }
 });

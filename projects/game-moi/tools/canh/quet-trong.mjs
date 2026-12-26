@@ -3,6 +3,7 @@
 //   const { quet } = await import('/tools/canh/quet-trong.mjs'); await quet(greybox, { buoc: 6 })
 // Trống là một ô 3 x 3 u trên màn mà chênh sáng không quá NGUONG. Trả phần trăm khung còn hở và những chỗ tệ nhất.
 import { bienCamera } from '/greybox-web/src/core/camera.mjs';
+import { nong } from '/greybox-web/src/render/nong.mjs';
 
 const NHO = 8; // thu ảnh 8 lần rồi mới đo
 const NGUONG = 7; // mức sáng 0 tới 255
@@ -20,6 +21,18 @@ export function phanTrong(xam, w, h, o, nguong = NGUONG) {
     }
   }
   return trong / tong;
+}
+
+// Hình cảnh chỉ giải nén khi được vẽ tới (GD-129), bản pha màu làm dần mỗi khung (GD-130): vẽ, chờ về đủ rồi vẽ lại. Không chờ thì khung nào cũng báo trống.
+async function veDu(ve) {
+  ve();
+  const luc = performance.now();
+  while (nong.dangCho() > 0) {
+    if (performance.now() - luc > 8000) throw new Error('hình cảnh không nạp xong sau 8 giây');
+    await new Promise((r) => { setTimeout(r, 15); });
+    ve();
+  }
+  for (let i = 0; i < 3; i++) { await new Promise((r) => { requestAnimationFrame(r); }); ve(); }
 }
 
 export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, trong = () => true, nhan = '' } = {}) {
@@ -42,13 +55,12 @@ export async function quet({ ctx, renderer, images }, { buoc = 6, vung = null, t
       for (let z = b.minZ + 1; z < b.maxZ; z += buoc) {
         if (chan(x, z) || !trong(x, z)) continue;
         [cam.x, cam.z] = [kep(x, bien.minX, bien.maxX), kep(z, bien.minZ, bien.maxZ)];
-        renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
+        await veDu(() => renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 }));
         nho.drawImage(cv, 0, 0, w, h);
         const px = nho.getImageData(0, 0, w, h).data;
         const xam = new Uint8Array(w * h);
         for (let i = 0; i < xam.length; i++) xam[i] = (px[i * 4] * 54 + px[i * 4 + 1] * 183 + px[i * 4 + 2] * 19) >> 8;
         ra.push({ x: Math.round(x), z: Math.round(z), trong: phanTrong(xam, w, h, Math.round((3 * 108 * cam.scale()) / NHO)) });
-        if (ra.length % 20 === 0) await new Promise((r) => { setTimeout(r); });
       }
     }
   } finally {
@@ -75,7 +87,11 @@ export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   const gx = globalThis.greybox;
   await gx.images.sau;
   const bang = await (await fetch('/greybox-web/anh/bang-anh.json')).json();
-  const thieu = Object.keys(bang.images).length - gx.images.size;
+  // Bảng hình khai theo đợt: phòng trước, vật thể sau. Chờ đủ rồi mới kết luận là thiếu.
+  const dem = () => Object.keys(bang.images).length - gx.images.size;
+  for (const luc = performance.now(); dem() > 0 && performance.now() - luc < 40000;) await new Promise((r) => { setTimeout(r, 200); });
+  await gx.images.sau;
+  const thieu = dem();
   if (thieu > 0) throw new Error(`${thieu} hình không mở được, thường do máy cạn bộ nhớ. Chạy lại lúc máy rảnh`);
   const { ctx, renderer } = gx;
   const noi = ctx.map.places?.find((p) => p.id === cho);
@@ -102,7 +118,7 @@ export async function kiemTrong({ ma, cho, vong, ben }, bao) {
   for (const [i, { x, z }] of ba.entries()) {
     [cam.x, cam.z] = [kep(x, bien.minX, bien.maxX), kep(z, bien.minZ, bien.maxZ)];
     const ve = () => renderer.draw({ camera: cam, player: { ...ctx.player, x, z }, hazards: [], time: 1, dt: 0.016 });
-    ve();
+    await veDu(ve);
     g.getImageData(0, 0, 1, 1);
     const luc = performance.now();
     for (let n = 0; n < 30; n++) ve();

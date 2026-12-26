@@ -248,6 +248,8 @@ test('GD-129: trình duyệt vẽ bằng CPU thì tự vào Nhẹ máy, người
     assert.equal(chatLuong(), 'nhe', 'đổi mục khác không tính là tự chọn');
     datCaiDat({ chatLuong: 'vua' });
     assert.equal(chatLuong(), 'vua');
+    datCaiDat({ chatLuong: 'vua', chatTay: false });
+    assert.equal(chatLuong(), 'nhe', 'chọn lại Tự động');
   } finally { datMayCham(false); napCaiDat(null); }
 });
 

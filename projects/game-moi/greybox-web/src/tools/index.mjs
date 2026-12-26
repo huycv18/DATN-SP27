@@ -6,7 +6,7 @@ import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -93,37 +93,53 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       g.fillRect(i, j, 1, 1);
     }
     trang.daMo.getContext('2d').fillRect(i, j, 1, 1);
-    const R = DO_PHAN_GIAI;
-    for (const v of Object.values(trang.anhVat)) v.mo.getContext('2d').drawImage(v.du, i * R, j * R, R, R, i * R, j * R, R, R);
+    for (const v of Object.values(trang.anhVat)) veO(v, k);
   }
 
-  // Vẽ sẵn vật cản đúng hình vào ảnh ẩn, rồi chép lại các ô đã mở. Gọi khi đổi map hay đổi số bản đồ.
-  function lamAnh() {
+  // Vật cản trong một ô vừa mở, vẽ thẳng và cắt theo ô.
+  function veO({ canvas, theoO }, k) {
+    const ds = theoO.get(k);
+    if (!ds) return;
     const su = trang.suong;
     const R = DO_PHAN_GIAI;
+    const g = canvas.getContext('2d');
+    g.save();
+    g.beginPath();
+    g.rect((k % su.nx) * R, Math.floor(k / su.nx) * R, R, R);
+    g.clip();
+    g.fillStyle = mauBanDo(ctx, 'Obstacle');
+    for (const v of ds) {
+      g.save();
+      g.translate((v.x - su.minX) * R, (v.z - su.minZ) * R);
+      g.beginPath();
+      if (v.shape === 'circle') g.arc(0, 0, v.r * R, 0, Math.PI * 2);
+      else {
+        g.rotate(((v.rotDeg ?? 0) * Math.PI) / 180);
+        g.rect((-v.w / 2) * R, (-v.d / 2) * R, v.w * R, v.d * R);
+      }
+      g.fill();
+      g.restore();
+    }
+    g.restore();
+  }
+
+  // Ảnh vật cản đã mở của một bản đồ, 14 MB mỗi tấm: Minimap giữ suốt, World Map chỉ có lúc đang mở (GD-130).
+  function lamAnhVat(id) {
+    const su = trang.suong;
+    const v = trang.anhVat[id] = { canvas: canvasMoi(su.nx * DO_PHAN_GIAI, su.nz * DO_PHAN_GIAI), theoO: oCuaVat(vatBanDo(ctx.map, khungBanDo(ctx, id).coNhoNhat), su) };
+    su.da.forEach((mo, k) => { if (mo) veO(v, k); });
+  }
+
+  // Dựng lại ảnh các ô đã mở. Gọi khi đổi map hay đổi số bản đồ.
+  function lamAnh() {
+    const su = trang.suong;
     trang.anh = canvasMoi(su.nx, su.nz);
     trang.daMo = canvasMoi(su.nx, su.nz); // mặt nạ sương của World Map
     trang.tamSuong = null;
     trang.anhVat = {};
-    for (const id of ['minimap', 'world_map']) {
-      const du = canvasMoi(su.nx * R, su.nz * R);
-      const g = du.getContext('2d');
-      g.fillStyle = mauBanDo(ctx, 'Obstacle');
-      for (const v of vatBanDo(ctx.map, khungBanDo(ctx, id).coNhoNhat)) {
-        g.save();
-        g.translate((v.x - su.minX) * R, (v.z - su.minZ) * R);
-        g.beginPath();
-        if (v.shape === 'circle') g.arc(0, 0, v.r * R, 0, Math.PI * 2);
-        else {
-          g.rotate(((v.rotDeg ?? 0) * Math.PI) / 180);
-          g.rect((-v.w / 2) * R, (-v.d / 2) * R, v.w * R, v.d * R);
-        }
-        g.fill();
-        g.restore();
-      }
-      trang.anhVat[id] = { du, mo: canvasMoi(su.nx * R, su.nz * R) };
-    }
     su.da.forEach((mo, k) => { if (mo) moO(k); });
+    lamAnhVat('minimap');
+    if (trang.banDoMo) lamAnhVat('world_map');
   }
 
   function suongMoi() {
@@ -195,6 +211,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
     trang.banDoMo = mo;
+    if (!mo) delete trang.anhVat?.world_map;
+    else if (trang.suong && trang.anhVat && !trang.anhVat.world_map) lamAnhVat('world_map');
     trang.chonMap = null;
     ctx.events.emit(mo ? 'map:open' : 'map:close', {});
     viec.ve?.(); // chú giải và màn trạm đổi theo World Map

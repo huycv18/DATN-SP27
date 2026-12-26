@@ -36,7 +36,7 @@ function hinhNang(ct) {
 function phanNang(mo, lam) {
   const ct = mo.chiTiet;
   return {
-    ds: mo.ds.map((d) => dong(d, lam, d.id)),
+    ds: mo.ds.map((d) => dong(d, lam, /^TOL-/.test(d.dich) ? d.dich : d.id)), // dụng cụ có hình theo bậc, đồ của bộ đồ thì hình theo mã nâng cấp
     giua: ct && [hinhNang(ct), el('h2', null, ct.ten), el('div', 'ui-hieu-ung', ct.hieuUng), !ct.xong && vatLieu(ct.vatLieu)],
     phai: ct && !ct.xong && [hang({ nhan: 'Giá', giaTri: `${ct.tally} Tally`, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }), hang({ nhan: 'Đang có', giaTri: `${ct.coTally} Tally` })],
     chinh: ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.nang, khoa: 'nang' }),

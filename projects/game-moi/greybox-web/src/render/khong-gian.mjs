@@ -63,10 +63,12 @@ export function createKhongGian({ g: man, makeCanvas, ctx, calm, vung }) {
   let troiNho = null; // { c, luc, x, z }
   // shortcut: ô ảnh tạm vẽ bằng code, Art giao ô ảnh DEC-035 và tinh vân thì nạp ảnh thay hàm này.
   const o = new Map();
-  const ve = (khoa, lam) => {
+  const ve = (khoa, lam, thu = 1) => { // thu: hình nhòe sẵn thì giữ cỡ nhỏ cho đỡ bộ nhớ
     if (!o.has(khoa)) {
-      const c = makeCanvas(O, O);
-      lam(c.getContext('2d'), createRng(khoa.length * 7919 + 31));
+      const c = makeCanvas(O * thu, O * thu);
+      const v = c.getContext('2d');
+      if (thu !== 1) v.scale(thu, thu);
+      lam(v, createRng(khoa.length * 7919 + 31));
       o.set(khoa, c);
     }
     return o.get(khoa);
@@ -93,7 +95,7 @@ export function createKhongGian({ g: man, makeCanvas, ctx, calm, vung }) {
       if (to) { v.fillRect(x - 4, y - 1, 9, 2); v.fillRect(x - 1, y - 4, 2, 9); } else v.fillRect(x, y, 2.5, 2.5);
     }
   });
-  const tinhVan = (mau) => ve(`tinh-van:${mau}`, (v, r) => { for (let i = 0; i < 30; i++) dom(v, r() * O, r() * O, 170 + r() * 260, 20 + r() * 46, mau, 0.35 + r() * 0.3); });
+  const tinhVan = (mau) => ve(`tinh-van:${mau}`, (v, r) => { for (let i = 0; i < 30; i++) dom(v, r() * O, r() * O, 170 + r() * 260, 20 + r() * 46, mau, 0.35 + r() * 0.3); }, 0.5);
   // Bụi: hạt rời và vệt mềm nằm xiên, giữa hai vệt thấy cảnh trong. Vệt to và nhòe để không giống vệt báo Mảnh trôi.
   const bui = (mau) => ve(`bui:${mau}`, (v, r) => {
     for (let i = 0; i < 7; i++) dom(v, r() * O, r() * O, 260 + r() * 200, 34 + r() * 40, mau, 0.6, -0.5 - r() * 0.15);
