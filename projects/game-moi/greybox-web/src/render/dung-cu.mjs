@@ -232,7 +232,8 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     },
     /** Đĩa cưa đang quay của Salvage Cutter, null là không quay. */
     cua(time) {
-      if (!ctx.gear?.mining?.nodeId || dungCuCam(ctx) !== 'TOL-606') return null;
+      // shortcut: cưa bậc 2 dùng hình phẳng không quay, thêm TOL-606_b2_dia và _than khi Art cắt rời.
+      if (!ctx.gear?.mining?.nodeId || dungCuCam(ctx) !== 'TOL-606' || ctx.game?.equipment?.['TOL-606'] >= 2) return null;
       const [dia, than] = [hinh('TOL-606_dia'), hinh('TOL-606_than')];
       return dia && than ? { dia, than, goc: calm() ? 0 : -time * 22 } : null;
     },

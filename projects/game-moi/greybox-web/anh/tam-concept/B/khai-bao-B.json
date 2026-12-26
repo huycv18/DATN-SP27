@@ -423,6 +423,14 @@
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-601.png"
   },
+  "TOL-601_b2": {
+   "file": "tam-concept/B/TOL-601_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 80,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-601_b2.png"
+  },
   "TOL-601_icon": {
    "file": "tam-concept/B/TOL-601_icon.webp",
    "type": "icon",
@@ -440,6 +448,14 @@
    "anchorUp": 54,
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-602.png"
+  },
+  "TOL-602_b2": {
+   "file": "tam-concept/B/TOL-602_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 71,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-602_b2.png"
   },
   "TOL-602_kim": {
    "file": "tam-concept/B/TOL-602_kim.webp",
@@ -467,6 +483,14 @@
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-603.png"
   },
+  "TOL-603_b2": {
+   "file": "tam-concept/B/TOL-603_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 95,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-603_b2.png"
+  },
   "TOL-603_icon": {
    "file": "tam-concept/B/TOL-603_icon.webp",
    "type": "icon",
@@ -484,6 +508,14 @@
    "anchorUp": 64,
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-604.png"
+  },
+  "TOL-604_b2": {
+   "file": "tam-concept/B/TOL-604_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 47,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-604_b2.png"
   },
   "TOL-604_icon": {
    "file": "tam-concept/B/TOL-604_icon.webp",
@@ -503,6 +535,14 @@
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-605.png"
   },
+  "TOL-605_b2": {
+   "file": "tam-concept/B/TOL-605_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 53,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-605_b2.png"
+  },
   "TOL-605_icon": {
    "file": "tam-concept/B/TOL-605_icon.webp",
    "type": "icon",
@@ -520,6 +560,14 @@
    "anchorUp": 68,
    "huong": "trai",
    "nguon": "C/20-vu-khi/bay-mon/TOL-606.png"
+  },
+  "TOL-606_b2": {
+   "file": "tam-concept/B/TOL-606_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 60,
+   "huong": "trai",
+   "nguon": "C/20-vu-khi/bac-2/TOL-606_b2.png"
   },
   "TOL-606_dia": {
    "file": "tam-concept/B/TOL-606_dia.webp",

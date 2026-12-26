@@ -1064,11 +1064,25 @@
    "anchorUp": 66,
    "huong": "trai"
   },
+  "TOL-601_b2": {
+   "file": "tam-concept/B/TOL-601_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 80,
+   "huong": "trai"
+  },
   "TOL-602": {
    "file": "tam-concept/B/TOL-602.webp",
    "type": "sprite",
    "pxPerU": 216,
    "anchorUp": 54,
+   "huong": "trai"
+  },
+  "TOL-602_b2": {
+   "file": "tam-concept/B/TOL-602_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 71,
    "huong": "trai"
   },
   "TOL-602_kim": {
@@ -1085,11 +1099,25 @@
    "anchorUp": 86,
    "huong": "trai"
   },
+  "TOL-603_b2": {
+   "file": "tam-concept/B/TOL-603_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 95,
+   "huong": "trai"
+  },
   "TOL-604": {
    "file": "tam-concept/B/TOL-604.webp",
    "type": "sprite",
    "pxPerU": 216,
    "anchorUp": 64,
+   "huong": "trai"
+  },
+  "TOL-604_b2": {
+   "file": "tam-concept/B/TOL-604_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 47,
    "huong": "trai"
   },
   "TOL-605": {
@@ -1099,11 +1127,25 @@
    "anchorUp": 56,
    "huong": "trai"
   },
+  "TOL-605_b2": {
+   "file": "tam-concept/B/TOL-605_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 53,
+   "huong": "trai"
+  },
   "TOL-606": {
    "file": "tam-concept/B/TOL-606.webp",
    "type": "sprite",
    "pxPerU": 216,
    "anchorUp": 68,
+   "huong": "trai"
+  },
+  "TOL-606_b2": {
+   "file": "tam-concept/B/TOL-606_b2.webp",
+   "type": "sprite",
+   "pxPerU": 216,
+   "anchorUp": 60,
    "huong": "trai"
   },
   "TOL-606_dia": {
@@ -35650,8 +35692,14 @@
   "hold:TOL-601": [
    "TOL-601"
   ],
+  "hold:TOL-601_b2": [
+   "TOL-601_b2"
+  ],
   "hold:TOL-602": [
    "TOL-602"
+  ],
+  "hold:TOL-602_b2": [
+   "TOL-602_b2"
   ],
   "TOL-602_kim": [
    "TOL-602_kim"
@@ -35659,14 +35707,26 @@
   "hold:TOL-603": [
    "TOL-603"
   ],
+  "hold:TOL-603_b2": [
+   "TOL-603_b2"
+  ],
   "hold:TOL-604": [
    "TOL-604"
+  ],
+  "hold:TOL-604_b2": [
+   "TOL-604_b2"
   ],
   "hold:TOL-605": [
    "TOL-605"
   ],
+  "hold:TOL-605_b2": [
+   "TOL-605_b2"
+  ],
   "hold:TOL-606": [
    "TOL-606"
+  ],
+  "hold:TOL-606_b2": [
+   "TOL-606_b2"
   ],
   "TOL-606_dia": [
    "TOL-606_dia"
