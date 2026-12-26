@@ -1,6 +1,6 @@
 # Nhân vật 3D và dụng cụ cầm tay
 
-Đây là đúng model và chuyển động đang chạy trong bản web, xuất ngày 2026-12-26. Ảnh soi: `so-voi-game.png`, `dang.png`, `dung-cu.png`.
+Đây là đúng model và chuyển động của bản game mẫu chạy trên trình duyệt, dưới đây gọi là bản web, xuất ngày 2026-12-26. Dùng được cho dự án Unity bất kỳ, không cần mã hay file nào khác của bản web. Ảnh soi: `so-voi-game.png`, `dang.png`, `dung-cu.png`.
 
 Trong `so-voi-game.png`, đồ trạm ở cặp ảnh thứ hai và thứ ba đặt chân hơi khác hình trong game. Hình đó chụp lúc bàn chân còn trụ theo hướng cũ, model không sai.
 
@@ -23,7 +23,7 @@ Trong `so-voi-game.png`, đồ trạm ở cặp ảnh thứ hai và thứ ba đ�
 - Model cao hơn số trong thiết kế vì camera chúc 45 độ làm người trông ngắn đi. Việt nhân 1,105, Niamh nhân 1,170 trước khi tính chiều cao từng người. Tỉ lệ này nằm ở nút `goc`, đừng đặt lại về 1.
 - Va chạm không lấy từ model. Mọi người chơi dùng bán kính 0,4 u.
 
-Unity không tự đọc được `.glb`. Cần gói `com.unity.cloud.gltfast`, hoặc đổi sang FBX bằng Blender.
+Unity không tự đọc được `.glb`. Dự án cần thêm một gói đọc GLB, ví dụ glTFast của Unity (`com.unity.cloud.gltfast`), hoặc đổi sang FBX bằng Blender. Vật liệu trong file là loại Unlit của glTF (`KHR_materials_unlit`), chọn gói đọc được phần mở rộng này.
 
 ## Cây khớp
 
@@ -75,7 +75,14 @@ Gốc của mỗi dụng cụ ở chỗ tay phải nắm, nòng về +Z. Trong f
 | Đèn đeo vai | Nhìn hướng nào cũng ra mặt đèn sáng có vành màu. Trong file là một màu |
 | Lúc ngạt | Cả người pha 45% màu `#FFB0B0` |
 | Chuyển dáng | Tính liên tục theo vận tốc: ngả theo gia tốc, đầu quay trước thân, tóc trễ theo người. Clip chỉ là vài trạng thái mẫu, dùng Blend Tree để nối |
-| Giật súng, trúng đòn | Cộng thẳng lên dáng, không có clip. Công thức ở `src/nhan-vat/dang.mjs`, hàm `congXung` |
+| Giật súng, trúng đòn | Cộng thẳng lên dáng, không có clip. Công thức ở mục dưới |
 | Ngắm | Trong clip người và nòng cùng nhìn về +Z. Xoay cả người theo hướng ngắm |
+
+### Giật súng, trúng đòn
+
+Góc tính bằng radian, cộng vào góc xoay quanh trục X của khớp, theo trục của file GLB. Số âm là đưa tay hoặc chân ra trước. Bản web cộng hai chuyển động này lên bất kỳ dáng nào đang chạy.
+
+- **Giật súng:** `e` giảm đều từ 1 về 0 trong thời gian thân giật của từng súng. Thân ngả ra sau một góc `A * e`, với `A` là góc ngả của súng đó. `vaiP` trừ `1,2 * A * e`, `khuyuP` trừ `1,6 * A * e`.
+- **Trúng đòn**, dài 0,25 giây: `e = sin(PI * (0,25 + 0,75 * t / 0,25))`. Hai `hong` trừ `1,1 * e`, hai `goi` cộng `0,7 * e`, hai `vai` trừ `0,6 * e`, `dau` cộng `0,35 * e`. Cả người dời `0,12 * e` u và ngả `0,35 * e` theo hướng bị đẩy.
 
 Màu trên atlas được tính lại từ ba góc tranh của Art. Phần khuất mà tranh không vẽ thì màu bị kéo giãn, nhìn gần sẽ thấy, ở cỡ trong game thì không.
