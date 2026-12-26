@@ -103,6 +103,7 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 
 - Người chơi có thêm vòng màu slot bán kính 0,4 u ở tầm bay và vạch đứt nối xuống bóng.
 - Bên dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
+- Số đang chạy trên bản web từ bản 121 (PROTOTYPE, GDM duyệt ảnh 2026-12-26): độ đậm trong bảng nhân 1,8, cỡ nhỏ nhất 0,65 bề rộng vật, bóng Driftlife bằng 45% độ đậm của người. Thứ tự nhận: sàn tranh, mảnh trôi, tàu lớn L3 trong tranh (tính ở sâu 2,5 u).
 - L4 không nhận bóng. Thời gian chuyển bóng khi bay từ mặt nhận này sang mặt khác là TBD.
 
 ### 4.4 Chống rối mắt
@@ -263,3 +264,4 @@ GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, 
 | 2026-12-24 | Đợt 26: vật trôi và dập dềnh, danh sách vật đứng yên, bóng đàn ở L2 và L3 (4.4b) | `briefs/dot26-song-dong.md`, số ở `config/chuong-1` |
 | 2026-12-25 | Độ phủ L2, L3 mới theo khu và ở bến (5), vì map đang trống. Trần sáng, nhòe giữ số cũ | GD-113, Tech Lead chạy trên bản web `86f875e` |
 | 2026-12-25 | Thêm 5.1: nền, bụi, sương, độ tối theo khoảng cách. Vành đai ngoài bỏ trần tương phản chung (4.4) | GD-113, Tech Lead chạy trên bản web `9107068` |
+| 2026-12-26 | Bóng rơi được lên sàn tranh và tàu lớn L3, số bóng mới (4.3) | GD-133, `briefs/dot47-tang-giua-va-bong.md` |

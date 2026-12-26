@@ -30,3 +30,20 @@ Số bóng hiện tại ở độ sâu 4,5 u là đậm 15%, quá nhạt trên n
 
 - Có phép kiểm: vùng có tranh nền vẫn ra mảnh trôi, người đứng trên tàu lớn có bóng, trên khoảng không thì không, 20 seed mô phỏng y hệt khi bật và tắt.
 - Sáu ảnh chụp trong game gửi GDM duyệt trước khi đóng bản: khu Gần, Giữa, Xa, mỗi khu một ngày một đêm. Kèm một đoạn 10 giây bay qua mảnh trôi để xem bóng chuyển mặt.
+
+## GDM duyệt ảnh, 2026-12-26 15:00
+
+| Phần | Kết quả |
+|---|---|
+| Bóng nhân vật và Driftlife | ĐẠT, vào bản 121. Giữ `StrengthMultiplier` 1,8, `SizeFloor` 0,65, bóng tàu lớn ở sâu 2,5 u, bóng Driftlife 45% |
+| Sinh vật lớp sâu | ĐẠT, vào bản 121 |
+| Mảnh trôi tầng giữa | TRẢ LẠI. 17 hình L2 GDM chỉ định trong đề là bóng phẳng một màu, trong game thành mảng xanh trong mờ, lạc khỏi tranh. Tắt ở 121, dùng hình mới của ART-81 ở 122 |
+
+### ART-81: mảnh vỡ trôi tầng giữa
+
+- 12 mảnh nhỏ vẽ cùng nét với `canh/mon/vg1`, `vg2`: tấm vỏ có sọc cam, đoạn dầm, ống gãy, nắp khoang, khung cửa sổ, tấm pin nứt, đoạn sườn cong, bó cáp, cánh quạt, thùng móp, mảnh lan can, tấm sàn có đinh. Thêm 4 đá và băng cho khu Xa.
+- Góc nhìn chéo như cảnh game, nền trong suốt, mép nét, cạnh dài 150 đến 400 px ở 108 px mỗi u.
+- Tối và nhạt màu hơn vật nhặt, không viền sáng, không màu xanh ngọc của đồ nhặt.
+- Tổng 16 mảnh dưới 400 KB, mở ra dưới 8 MB.
+
+Dev thay hình và bỏ phủ màu xanh, giữ nguyên cách rải và trôi. Mảnh phải đục, không nhìn xuyên thấy tàu phía sau. Đêm khu Giữa vẫn phải thấy mảnh.
