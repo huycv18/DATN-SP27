@@ -873,14 +873,14 @@ Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu v
 ### 4. Chưa rõ
 | Điều chưa rõ | Đã thấy | Hỏi ai |
 |---|---|---|
-| Chuẩn độ phân giải và cỡ chữ | `ux-ui.md` phần "Hiện hành" ghi khung 1280x720, chữ 100/150/200%. Mục 2.14 và mã dùng 1920x1080, 90/100/110/125% | GDM |
-| Cài đặt theo tài liệu nào | `ux-tung-man.md` ghi 3 trang, không có Âm thanh cho web. Mã có 4 trang, thêm Tốc độ khung hình | GDM |
-| Chữ nguồn chuẩn cho Unity | Mã và `strings.tsv` lệch ở `title.report`, `title.prepare`, `title.confirm_shift`, `title.sleep`, `title.failed`, `lbl.confirm_load`, `lbl.res.left`, `btn.skip_evening`, `set.desc.quality` | GDM |
-| Cargo dạng lưới hay danh sách | GDD ghi lưới 6x4 (PROPOSED), mã là danh sách | GDM |
-| Đổi phím (UI-52) | GDD có, web chưa dựng. Bảng phím web chỉ đọc | GDM |
+| Chuẩn độ phân giải và cỡ chữ | Khung chuẩn 1920 x 1080, cỡ chữ 90, 100, 110, 125%, như bản web. Số px trong `ux-ui.md` ghi theo khung 1280 x 720 thì nhân 1,5 | Đã chốt, GDM 2026-12-26 |
+| Cài đặt theo tài liệu nào | Theo mã: 4 trang, có Âm thanh và Tốc độ khung hình | Đã chốt, GDM 2026-12-26 |
+| Chữ nguồn chuẩn cho Unity | Theo chữ đang hiện trong game. `strings.tsv` đã sửa cho khớp. Chỗ nào còn lệch thì tin bản web | Đã chốt, GDM 2026-12-26 |
+| Cargo dạng lưới hay danh sách | Danh sách, như bản web. Giới hạn duy nhất là kg | Đã chốt, GDM 2026-12-26 |
+| Đổi phím (UI-52) | Làm theo GDD, vì bản PC cần đổi phím. Web chưa dựng nên chưa có mẫu | Đã chốt, GDM 2026-12-26 |
 | Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | Làm theo `ux-ui.md`, chưa ai chơi thử |
 | Tay cầm khi chơi | Web chỉ điều khiển menu | Unity làm theo mục 2.9 |
 | Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Canvas Scaler theo màn 1920 x 1080, nhân thêm hệ số cỡ chữ trong Cài đặt (PROPOSED) |
-| Màn Hết chương cho bản thật | Chữ hiện tại là chữ xin góp ý của bản demo | GDM |
-| Luật chọn sẵn món giữ ở UI-35 | Mã ghi là luật tạm | GDM |
+| Màn Hết chương cho bản thật | Giữ tiêu đề, dòng đầu và bốn con số như web. Bỏ ba dòng xin góp ý, thay bằng: "Trạm Ember đã rời chỗ. Phía trước là Vành đai trong, nơi Lantern đang chờ." | Chữ PROPOSED, GDM 2026-12-26 |
+| Luật chọn sẵn món giữ ở UI-35 | Làm như web: mẫu sống nhiều sao nhất trước, rồi món có giá mua ở Shop cao nhất. Người chơi vẫn đổi được | PROPOSED, GDM 2026-12-26 |
 | Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Ảnh mọi màn ở `08_ThamKhao` là mốc cuối |

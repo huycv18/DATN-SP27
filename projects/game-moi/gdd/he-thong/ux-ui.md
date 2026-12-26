@@ -12,12 +12,12 @@ Giao diện gồm màn trong trạm, HUD ngoài không gian, bốn màn của Gi
 
 | Mục | Giá trị | Nhãn |
 |---|---|---|
-| Khung hình | 16:9, thiết kế ở 1280x720, lề an toàn 5% (64 x 36 px) cho HUD, màn đầy 3% (mục 2.14) | REFERENCE |
-| Cỡ chữ | Thân chữ tối thiểu 12 px ở 720p, chọn 100%, 150%, 200% | REFERENCE |
+| Khung hình | 16:9, khung chuẩn 1920x1080 (2026-12-26). Số px trong tài liệu này ghi theo khung 1280x720, nhân 1,5 ra khung chuẩn. Lề an toàn 5% (64 x 36 px) cho HUD, màn đầy 3% (mục 2.14) | REFERENCE |
+| Cỡ chữ | Thân chữ tối thiểu 12 px ở 720p, chọn 90%, 100%, 110%, 125% | PROPOSED, theo bản web |
 | Chỉ số sống ngoài không gian | Chỉ Oxy. Không HP, stamina, thanh nhiệt của người chơi, không thanh HP boss | LOCKED D-EXP-30, khung K1 |
 | Cảnh báo Oxy | Theo ngưỡng, không tính đường hay Oxy cần để về | LOCKED D-EXP-05 (nguyên văn còn đối chiếu ở TBD-04) |
 | Ngưỡng cảnh báo | 50%, 25%, 10% dung lượng | PROTOTYPE (config OxyWarningProfile) |
-| Cargo | Lưới 6 x 4 có cuộn, 4 ô Equipment riêng phía trên, giới hạn duy nhất là kg | Lưới PROPOSED, còn lại LOCKED D-EXP-41A |
+| Cargo | Danh sách có cuộn (2026-12-26, thay lưới 6 x 4), 4 ô Equipment riêng phía trên, giới hạn duy nhất là kg | Danh sách PROPOSED, còn lại LOCKED D-EXP-41A |
 | Toolbelt | 4 ô cố định: ô 1 Plasma Tether, 3 ô tự chọn | LOCKED D-EXP-38, D-EXP-40 |
 | Bản đồ | Minimap và World Map, Fog of War chỉ trên bản đồ | LOCKED D-EXP-49 |
 | Giờ giao thương | 4 màn chính: Chuẩn bị, HUD cảng, Tương tác tại chỗ, Báo cáo | REFERENCE R05 mục 11 |
@@ -1081,11 +1081,11 @@ Số luật chơi (Oxy, ngạt, Cargo, phiên bán) không lặp ở đây, đ�
 |---|---|---|---|
 | Lề an toàn | 5% cho HUD và thứ bám theo vật, 3% cho màn đầy và hộp | REFERENCE cho 5%, PROPOSED cho 3% | 5% là 64 x 36 px ở 720p, 3% là 38 x 22 px |
 | Thân chữ tối thiểu | 12 px ở 720p | REFERENCE | Tương đương 18 px ở 1080p |
-| Mức cỡ chữ | 100%, 150%, 200% | REFERENCE | |
+| Mức cỡ chữ | 90%, 100%, 110%, 125% | PROPOSED | |
 | Tương phản chữ thường, chữ lớn, phần tử khóa | 4,5:1, 3:1, 3:1 | REFERENCE | |
 | Nhấp nháy tối đa | 3 lần mỗi giây | REFERENCE | |
 | Ngưỡng cảnh báo Oxy | 0,5, 0,25, 0,1 | PROTOTYPE | config OxyWarningProfile |
-| Lưới Cargo | 6 x 4, cuộn khi quá | PROPOSED | Không phải giới hạn chứa |
+| Cargo | Danh sách, cuộn khi dài | PROPOSED | Không phải giới hạn chứa |
 | Số ô Toolbelt | 4 | LOCKED D-EXP-40 | |
 | Toast | 2,5 giây, tối đa 3 dòng | REFERENCE | |
 | Gợi ý chỉ để đọc | 8 giây | REFERENCE | |
@@ -1120,7 +1120,7 @@ Số luật chơi (Oxy, ngạt, Cargo, phiên bán) không lặp ở đây, đ�
 | Mất kết nối khi đang vào phòng | UI-04 báo "Mất kết nối" rồi về menu, không tự đổi bản lưu | PROPOSED |
 | Hai người cùng chế từ kho chung | Host kiểm lại kho lúc bấm, thiếu thì báo "Không đủ vật liệu" ngay, kho không âm | PROPOSED |
 | Người đã Ready đổi trang bị hoặc rời khu Cửa khí | Hủy Ready của người đó, HTR-05 cập nhật cho cả nhóm | LOCKED D-UX-01 |
-| Cỡ chữ 200% làm tràn HUD | Chỉ chữ và biểu tượng phóng, thanh giữ nguyên bề rộng, toast giảm còn 2 dòng | PROPOSED |
+| Cỡ chữ 125% làm tràn HUD | Chỉ chữ và biểu tượng phóng, thanh giữ nguyên bề rộng, toast giảm còn 2 dòng | PROPOSED |
 | Cắm và rút gamepad giữa chừng | Glyph phím đổi theo thiết bị dùng gần nhất | PROPOSED |
 
 ## 5. Ràng buộc
@@ -1170,7 +1170,7 @@ Bảng đầy đủ ở mục 2.11. Ba khoảnh khắc ưu tiên chỉnh trướ
 | Hiểu mất nguyên liệu | Hỏi sau phiên đầu | Người chơi nói đúng phần nào mất |
 | Đọc cảng | Đo thời gian từ lúc bong bóng hiện tới lúc người chơi phản ứng | Số TBD |
 | Độ đọc khi bị che | Stress test solo và co-op, ngày và đêm, nhiều độ phân giải | TBD-MAP-02 |
-| Cỡ chữ | Soát ở 1280x720 | Không chữ dưới 12 px, không tràn ở 200% |
+| Cỡ chữ | Soát ở 1280x720 | Không chữ dưới 12 px, không tràn ở 125% |
 | Gamepad | Đi hết mọi màn không dùng chuột | 100% |
 | Strings | `ux/kiem-ux.mjs` | 0 lỗi |
 

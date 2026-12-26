@@ -77,7 +77,7 @@ btn.repair	Sửa	8	UI-17
 btn.install	Lắp	8	UI-18
 btn.trade	Giờ giao thương	18	UI-38
 btn.night	Đi đêm	10	UI-38
-btn.skip_evening	Bỏ qua tối nay	18	UI-38
+btn.skip_evening	Bỏ qua và đi ngủ	18	UI-38
 btn.agree	Đồng ý	10	HTR-01
 btn.no	Không	8	HTR-01
 btn.open_shift	Mở bán	8	UI-14
@@ -127,7 +127,7 @@ title.repair	Sửa khoang	14	UI-17
 title.engine	Động cơ chính	16	UI-18
 title.notebook	Sổ tay	10	UI-19
 title.evening	Tối nay làm gì?	18	UI-38
-title.sleep	Buồng ngủ đông	16	UI-44
+title.sleep	Đi ngủ	16	UI-44
 title.cargo	Cargo	8	UI-31
 title.map	Bản đồ	10	UI-33
 title.choking	Ngạt	8	UI-34
@@ -135,14 +135,14 @@ title.failed	Chuyến thất bại	18	UI-35
 title.out	Đã thoát	10	UI-36
 title.waiting	Chờ cả nhóm	14	UI-37
 title.spectate	Đang theo dõi {name}	32	UI-37
-title.prepare	Chuẩn bị phiên bán	20	UI-14
-title.report	Báo cáo phiên bán	20	UI-43
+title.prepare	Chuẩn bị bán	20	UI-14
+title.report	Báo cáo phiên	20	UI-43
 title.paused	Tạm dừng	12	UI-50
 title.menu	Menu	8	UI-50
 title.keys	Đổi phím	12	UI-52
 title.confirm_delete	Xóa thế giới {name}?	36	UI-54
 title.confirm_menu	Về menu chính?	20	UI-54
-title.confirm_shift	Mở bán bây giờ?	20	UI-54
+title.confirm_shift	Mở bán?	20	UI-54
 lbl.keep_one	Chọn đúng 1 đơn vị để giữ	28	UI-35
 lbl.lose	Sẽ mất	10	UI-35
 lbl.quest_safe	Vật nhiệm vụ không mất	28	UI-35
@@ -164,7 +164,7 @@ lbl.menu_slots	Menu {n}/{m} loại	18	UI-14
 lbl.use_stock	Dùng {n} có sẵn	18	UI-14
 lbl.load_total	Nạp {n} suất mới	20	UI-14
 lbl.loss_warning	Nguyên liệu nạp mà không dùng sẽ mất	40	UI-14
-lbl.confirm_load	Nạp {n} suất vào máy. Phần thừa mất	44	UI-54
+lbl.confirm_load	Nạp {n} suất vào máy. Phần không dùng mất	44	UI-54
 lbl.no_undo	Không hoàn tác được	24	UI-54
 lbl.max_value	Doanh thu tối đa {n} Tally	32	UI-14
 lbl.dock	Dock {n}	10	UI-40
@@ -186,7 +186,7 @@ lbl.svc.done	Xong	8	UI-46
 lbl.svc.declined	Đã từ chối	12	UI-46
 lbl.svc.failed	Hỏng	8	UI-46
 lbl.res.orders	Đơn giao được {a}/{b}	26	UI-43
-lbl.res.left	Tàu rời khi chưa giao	28	UI-43
+lbl.res.left	Tàu bỏ đi	28	UI-43
 lbl.res.goods	Doanh thu sản phẩm	22	UI-43
 lbl.res.tip	Tip	8	UI-43
 lbl.res.service	Dịch vụ	10	UI-43

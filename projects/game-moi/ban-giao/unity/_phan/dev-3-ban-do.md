@@ -23,7 +23,7 @@
 | Phải làm | bộ sinh map, nạp hình dáng cố định, va chạm, fog và map (phần hiển thị ở mục Trạm, cảng, truyện, UI và mục Vẽ cảnh) |
 | Co-op | Host chọn seed và pha. Máy khách dựng lại từ seed, hoặc host gửi kết quả. Dựng lại thì phải khớp tuyệt đối: cùng thứ tự bốc số, cùng phép tính (web dùng số double) |
 | Phép kiểm chép sang được | `test/dang-a.test.mjs`: cùng seed cùng map, mọi thứ trong viền và ngoài khối, đủ mười ngách và ba khu có Driftlife, Bụng Tàu bay xuyên được, 300 chuyến không trùng mã. `test/san-loi.test.mjs`: đi săn trên đúng dữ liệu đang chạy |
-| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. Hỏi GDM nếu muốn đủ. Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
+| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. MVP theo web, không cần đủ (GDM 2026-12-26). Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
 
 **Công thức:**
 - Seed chuyến: chuyến đầu tiên của lượt chơi luôn là 47 (map đủ chỗ cho hướng dẫn). Từ chuyến 2: `h = saveSeed XOR (tripIndex * 0x9E3779B1)`, `h = (h XOR (h >>> 16)) * 0x85EBCA6B`, `seed = h XOR (h >>> 13)`, tất cả trên 32 bit không dấu.
@@ -131,7 +131,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
 | Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (PROPOSED: báo kèm mã hazard và số bước. Host tính lại vị trí hazard ở bước đó, lệch quá 1 u thì bỏ) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
-| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. Hỏi GDM |
+| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. MVP theo web (GDM 2026-12-26) |
 
 | | H01 | H02 | H03 |
 |---|---|---|---|

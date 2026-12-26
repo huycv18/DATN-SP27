@@ -196,7 +196,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Web khác GDD | Theo bên nào |
 |---|---|
 | `nguoi-choi.md` 2.1 luật 6 còn ghi "bay thường 6 u tốn 1 Oxy", 2.7b còn ghi quãng trôi 1,5 u, quãng phanh 0,5 u | Theo web: 4,8 u tốn 1 Oxy, trôi 0,96 u, phanh 0,32 u |
-| GDD 2.6: Thruster cấp 1 gia tốc 20. Web chỉ đổi tốc độ và hồi Dash, gia tốc giữ 18 | Hỏi GDM. Số 20 nhãn REFERENCE |
+| GDD 2.6: Thruster cấp 1 gia tốc 20. Web chỉ đổi tốc độ và hồi Dash, gia tốc giữ 18 | Theo web, giữ 18 (GDM 2026-12-26). GDD đã sửa |
 
 ### Oxy, bình, cache và đường về
 
@@ -236,7 +236,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Web khác GDD | Theo bên nào |
 |---|---|
 | Web chỉ chơi một người: chưa có Ngạt, Chia Oxy, Ping, Trao đồ | Theo GDD 2.3.2 và 2.5. Số Chia Oxy REFERENCE, chốt cuối TBD-05 |
-| GDD 2.2 có vùng môi trường hao x 2,5 và x 4. Web chỉ có vùng thường x 1 | Chưa có số chạy thử, hỏi GDM |
+| GDD 2.2 có vùng môi trường hao x 2,5 và x 4. Web chỉ có vùng thường x 1 | MVP chỉ làm vùng thường. Hai mức kia làm sau MVP, số chưa chạy thử (GDM 2026-12-26) |
 | GDD 2.7 có hỗ trợ ngắm, gán lại mọi phím. Web chưa có | Theo GDD |
 
 ### Dụng cụ, bắn và bắt
@@ -284,7 +284,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Phải làm | Độ bền mỏ, nhịp khoan, điều kiện dụng cụ và bậc, hòm, đồ rơi, dòng báo "cần Drill", "đầy kg" |
 | Co-op | Host cộng damage của mọi người, quyết vỡ, roll loot một lần |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs`: "Drill: 9 nhịp", "nhả nút giữa chừng", "sai dụng cụ hay thiếu bậc", "hòm giữ E 3 giây", "hòm gia cố". `test/vo-node.test.mjs` là hình mỏ vỡ |
-| Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (TẠM, hỏi GDM) |
+| Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (giữ như web, GDM 2026-12-26) |
 
 | Dụng cụ (cấp 1, cấp 2) | Mở được | Sát thương mỗi nhịp | Nhịp | Tầm |
 |---|---|---|---|---|
@@ -325,7 +325,7 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Huy 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
 | Mã web | `src/nhan-vat/`: `dung.mjs`, `so-do.mjs`, `khoi.mjs` (dựng model), `dang.mjs` (góc khớp theo trạng thái), `viec.mjs` (đang làm gì), `buoc.mjs` (bước chân), `vu-khi.mjs` (súng và dụng cụ), `index.mjs`. Đọc `NHAN-VAT-3D.md`, mục "Sang Unity" |
 | Số | `dung.mjs` `NGUOI` (cỡ), `ThamSoDon.csv` `StationMovement` (đi, chạy), `RecoilProfile.csv` (giật súng) |
-| Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Ai dựng model cho Unity: chưa rõ, hỏi GDM |
+| Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Model đã có: dùng GLB của Việt, Niamh và dụng cụ trong `04_Hinh/NhanVat3D`, có xương và clip. Chưa mở thử trong Unity |
 | Co-op | Hình tính ở từng máy từ trạng thái nhận được (vị trí, vận tốc, hướng ngắm, việc đang giữ, món đang cầm, choáng). Không gửi dáng qua mạng |
 | Phép kiểm chép sang được | `test/nhan-vat.test.mjs`: cỡ và chân chạm sàn, "vẽ model không đổi mô phỏng", "hai bàn tay khóa đúng chỗ nắm", "chân trụ trượt dưới 0,05 u", "vũ khí bậc 2" |
 | Web khác GDD | Không thấy. Model web dựng bằng code từ tranh, Unity cần model và rig thật (bảng "Sang Unity") |
@@ -395,7 +395,7 @@ Tay cầm trong màn UI của web (bố cục Xbox): A chọn, B và Start thoá
 | Phải làm | bộ sinh map, nạp hình dáng cố định, va chạm, fog và map (phần hiển thị ở mục Trạm, cảng, truyện, UI và mục Vẽ cảnh) |
 | Co-op | Host chọn seed và pha. Máy khách dựng lại từ seed, hoặc host gửi kết quả. Dựng lại thì phải khớp tuyệt đối: cùng thứ tự bốc số, cùng phép tính (web dùng số double) |
 | Phép kiểm chép sang được | `test/dang-a.test.mjs`: cùng seed cùng map, mọi thứ trong viền và ngoài khối, đủ mười ngách và ba khu có Driftlife, Bụng Tàu bay xuyên được, 300 chuyến không trùng mã. `test/san-loi.test.mjs`: đi săn trên đúng dữ liệu đang chạy |
-| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. Hỏi GDM nếu muốn đủ. Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
+| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. MVP theo web, không cần đủ (GDM 2026-12-26). Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
 
 **Công thức:**
 - Seed chuyến: chuyến đầu tiên của lượt chơi luôn là 47 (map đủ chỗ cho hướng dẫn). Từ chuyến 2: `h = saveSeed XOR (tripIndex * 0x9E3779B1)`, `h = (h XOR (h >>> 16)) * 0x85EBCA6B`, `seed = h XOR (h >>> 13)`, tất cả trên 32 bit không dấu.
@@ -503,7 +503,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
 | Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (PROPOSED: báo kèm mã hazard và số bước. Host tính lại vị trí hazard ở bước đó, lệch quá 1 u thì bỏ) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
-| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. Hỏi GDM |
+| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. MVP theo web (GDM 2026-12-26) |
 
 | | H01 | H02 | H03 |
 |---|---|---|---|
@@ -1550,16 +1550,16 @@ Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu v
 #### 4. Chưa rõ
 | Điều chưa rõ | Đã thấy | Hỏi ai |
 |---|---|---|
-| Chuẩn độ phân giải và cỡ chữ | `ux-ui.md` phần "Hiện hành" ghi khung 1280x720, chữ 100/150/200%. Mục 2.14 và mã dùng 1920x1080, 90/100/110/125% | GDM |
-| Cài đặt theo tài liệu nào | `ux-tung-man.md` ghi 3 trang, không có Âm thanh cho web. Mã có 4 trang, thêm Tốc độ khung hình | GDM |
-| Chữ nguồn chuẩn cho Unity | Mã và `strings.tsv` lệch ở `title.report`, `title.prepare`, `title.confirm_shift`, `title.sleep`, `title.failed`, `lbl.confirm_load`, `lbl.res.left`, `btn.skip_evening`, `set.desc.quality` | GDM |
-| Cargo dạng lưới hay danh sách | GDD ghi lưới 6x4 (PROPOSED), mã là danh sách | GDM |
-| Đổi phím (UI-52) | GDD có, web chưa dựng. Bảng phím web chỉ đọc | GDM |
+| Chuẩn độ phân giải và cỡ chữ | Khung chuẩn 1920 x 1080, cỡ chữ 90, 100, 110, 125%, như bản web. Số px trong `ux-ui.md` ghi theo khung 1280 x 720 thì nhân 1,5 | Đã chốt, GDM 2026-12-26 |
+| Cài đặt theo tài liệu nào | Theo mã: 4 trang, có Âm thanh và Tốc độ khung hình | Đã chốt, GDM 2026-12-26 |
+| Chữ nguồn chuẩn cho Unity | Theo chữ đang hiện trong game. `strings.tsv` đã sửa cho khớp. Chỗ nào còn lệch thì tin bản web | Đã chốt, GDM 2026-12-26 |
+| Cargo dạng lưới hay danh sách | Danh sách, như bản web. Giới hạn duy nhất là kg | Đã chốt, GDM 2026-12-26 |
+| Đổi phím (UI-52) | Làm theo GDD, vì bản PC cần đổi phím. Web chưa dựng nên chưa có mẫu | Đã chốt, GDM 2026-12-26 |
 | Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | Làm theo `ux-ui.md`, chưa ai chơi thử |
 | Tay cầm khi chơi | Web chỉ điều khiển menu | Unity làm theo mục 2.9 |
 | Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Canvas Scaler theo màn 1920 x 1080, nhân thêm hệ số cỡ chữ trong Cài đặt (PROPOSED) |
-| Màn Hết chương cho bản thật | Chữ hiện tại là chữ xin góp ý của bản demo | GDM |
-| Luật chọn sẵn món giữ ở UI-35 | Mã ghi là luật tạm | GDM |
+| Màn Hết chương cho bản thật | Giữ tiêu đề, dòng đầu và bốn con số như web. Bỏ ba dòng xin góp ý, thay bằng: "Trạm Ember đã rời chỗ. Phía trước là Vành đai trong, nơi Lantern đang chờ." | Chữ PROPOSED, GDM 2026-12-26 |
+| Luật chọn sẵn món giữ ở UI-35 | Làm như web: mẫu sống nhiều sao nhất trước, rồi món có giá mua ở Shop cao nhất. Người chơi vẫn đổi được | PROPOSED, GDM 2026-12-26 |
 | Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Ảnh mọi màn ở `08_ThamKhao` là mốc cuối |
 
 ## Âm thanh và nhạc
