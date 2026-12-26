@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { botDi, CAM, dongDo, doiDuongDan, goiFile, KE, KHOA, khoaGoi, linkChet, luatRieng } from './goi-ban-giao.mjs';
+import { botDi, CAM, dongDo, doiDuongDan, goiFile, KE, KHOA, khoaGoi, linkChet, luatRieng, noiBo, noiThat } from './goi-ban-giao.mjs';
 
 const doi = new Map([['projects/game-moi/gdd/he-thong/map.md', '01_ThietKe/GDD/he-thong/map.md'], ['projects/game-moi/strings/strings.tsv', '01_ThietKe/strings.tsv'], ['projects/game-moi/config/chuong-1', '03_DuLieu/csv']]);
 const o = { nguon: 'projects/game-moi/briefs/dot1.md', dich: '07_NhatKy/De/dot1.md', doi };
@@ -29,6 +29,13 @@ for (const t of ['mở The-Novent-Demo.html', 'Original-Sources/The-Novent-tong-
 assert.ok(!KE.some(([d, n]) => /_phan|lech-voi-unity/.test(d + n)));
 const qa = KE.find(([d]) => d === '07_NhatKy/KiemDinh')[3];
 assert.deepEqual([qa.test('GD-141-cau-hoi.md'), qa.test('GD-095-ria-map-mo.md')], [false, true]);
+
+const b64 = 'q'.repeat(150);
+assert.deepEqual([noiBo('xem https://a.chatgpt.site/x'), noiBo('của iKame'), noiBo(`"data:font;base64,${b64}IKamE${b64}=="`), noiBo('The Novent')], ['chatgpt.site', 'iKame', undefined, undefined]);
+const trongGoi = { '05_AmThanh/am-con-thieu.csv': '\uFEFFten_am,mo_ta,nhan\nA,"x, y",MVP\nB,z,Sau MVP\nC,z,MVP\n', '02_KyThuat/so-trong-ma.csv': 'CanChoUnity,YNghia\nCó,chưa ghi\nCó,tốc độ\nKhông,chưa ghi\n' };
+const that = noiThat((p) => trongGoi[p] ?? '', () => false);
+assert.deepEqual([that.chuaCo.length, that.chuaCo[0][0], that.chuaCo[1][0], that.chuaKiem.at(-1).slice(0, 4)], [4, 'Ảnh hiệu ứng', '2 âm của MVP', '1 số']);
+assert.equal(noiThat((p) => trongGoi[p] ?? '', () => true).chuaCo[0][0], '2 âm của MVP', 'có ảnh hiệu ứng rồi thì bỏ dòng đó');
 
 assert.deepEqual(botDi({ a: 3, b: 2, c: 0, d: 5 }, { a: 2, b: 2, c: 1 }, ['d']), ['a: 3 file xuống 2']);
 assert.deepEqual(dongDo(' M a/src/x.mjs\n?? a/test/_do.mjs\n?? a/test/k.log\n?? a/src/moi.mjs\n'), ['M a/src/x.mjs', '?? a/src/moi.mjs']);

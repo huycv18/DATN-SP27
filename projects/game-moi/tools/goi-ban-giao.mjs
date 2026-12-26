@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { homedir, hostname, userInfo } from 'node:os';
 import { basename, dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { docCsvDu } from './xuat-json-unity.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const G = 'projects/game-moi';
@@ -61,6 +62,30 @@ const FILE_GOC = ['00_BAT-DAU-O-DAY.md', 'BANG-KE.md', '.goi'];
 
 /** Gói giao cho một dự án Unity mới, nên không được nhắc repo Unity cũ. Tên file kiểu The-Novent-Demo.html thì được. Nhật ký giữ nguyên văn nên không soát. */
 export const CAM = /huyhao27|The-Novent(?!-[\w-]+\.(?:html|md)\b)|lech-voi-unity|doi-chieu-code-gdd|nhap-issue|Assets\/_Project/;
+
+/** Tên công ty và link công cụ nội bộ, soát mọi file chữ trừ nhật ký. Đoạn base64 (từ 200 ký tự liền) bỏ qua, chữ trùng ở đó là ngẫu nhiên. */
+export const noiBo = (chu) => /chatgpt\.site|ikame/i.exec(chu.replace(/[A-Za-z0-9+/=]{200,}/g, ''))?.[0];
+
+/** Những thứ gói chưa có và chưa ai kiểm, để BANG-KE.md nói thật. doc(đường dẫn) trả chữ của file trong gói, có(đường dẫn) cho biết có file hay thư mục đó không. */
+export function noiThat(doc, co) {
+  const cot = (p) => docCsvDu(doc(p).replace(/^\uFEFF/, ''));
+  const am = cot('05_AmThanh/am-con-thieu.csv').filter((h) => h.nhan === 'MVP').length;
+  const so = cot('02_KyThuat/so-trong-ma.csv').filter((h) => h.CanChoUnity === 'Có' && h.YNghia === 'chưa ghi').length;
+  return {
+    chuaCo: [
+      ...(co('08_ThamKhao/HieuUng') ? [] : [['Ảnh hiệu ứng', 'chưa chụp xong. Thông số ở `02_KyThuat/hieu-ung-ve-bang-ma.csv`']]),
+      ...(am ? [[`${am} âm của MVP`, 'chưa có file, danh sách ở `05_AmThanh/am-con-thieu.csv`']] : []),
+      ['Hoạt ảnh quái', 'mỗi trạng thái mới có một hình tĩnh, xem `04_Hinh/hoat-anh-can-ve.md`'],
+      ['Nhạc riêng cho Cinder, trận Scrapmaw, Cảng và menu', 'chưa làm, ý đồ từng bài ở `01_ThietKe/GDD/he-thong/am-nhac.md`'],
+    ],
+    chuaKiem: [
+      'Chưa mở thử gói này trong Unity.',
+      'Cảnh ngoài trời dựng từ `04_Hinh` chưa so với game.',
+      'Co-op chưa từng chơi thử, bản web chỉ chơi một mình.',
+      ...(so ? [`${so} số trong \`02_KyThuat/so-trong-ma.csv\` cần cho Unity mà chưa ghi nghĩa.`] : []),
+    ],
+  };
+}
 
 /** Khóa để không hai script cùng ghi một gói. Trả hàm mở khóa. */
 export function khoaGoi(thuMuc, ai) {
@@ -306,6 +331,7 @@ function main() {
       if (KHOA.test(chu)) loi.push(`${p}: có chuỗi giống khóa`);
       for (const [ten, re] of luat) { re.lastIndex = 0; const m = re.exec(chu); if (m) loi.push(`${p}: còn ${ten} (${m[0].slice(0, 12)}...)`); }
     } else if (/[A-Za-z]:[\\/]Users[\\/]/.test(chu)) loi.push(`${p}: phần mô tả của file có đường dẫn máy`);
+    if (laChu && !p.startsWith('07_NhatKy/')) { const m = noiBo(chu); if (m) loi.push(`${p}: có tên hay link nội bộ "${m}"`); }
     if (/\.(md|csv|cs)$/.test(p) && !p.startsWith('07_NhatKy/')) chu.split('\n').forEach((d, i) => { const m = CAM.exec(d); if (m) loi.push(`${p}:${i + 1}: còn nhắc "${m[0]}"`); });
     if (p.startsWith('06_BanWeb/ma-nguon/') && p.endsWith('.mjs')) for (const t of goiFile(chu)) { const q = posix.join(posix.dirname(p), t); if (!coFile.has(q)) (p.includes('/test/') || p.includes('/src/') ? loi : luuY).push(`${p}: gọi ${t} mà gói không có`); }
     if (p.endsWith('.json')) { try { JSON.parse(chu.replace(/^\uFEFF/, '')); } catch (e) { loi.push(`${p}: JSON không đọc được, ${e.message}`); } }
@@ -331,12 +357,14 @@ function main() {
   const bang = THU_MUC.map((d) => { const f = ds.filter((p) => p.startsWith(`${d}/`)); return [d, f.length, f.reduce((s, p) => s + statSync(cho(p)).size, 0), thieu.filter(([p]) => p.startsWith(`${d}/`)).length]; });
   const maCommit = (chay('git', ['rev-parse', '--short', 'HEAD'], 'git rev-parse') ?? '?').trim();
   const banWeb = /bản (\d{2,3})\b/.exec(chay('git', ['log', '-1', '--format=%s', '--grep=Sổ bản đã đưa lên Artifact'], 'git log') ?? '')?.[1] ?? 'không rõ';
+  const { chuaCo, chuaKiem } = noiThat((p) => (existsSync(cho(p)) ? readFileSync(cho(p), 'utf8') : ''), (p) => coFile.has(p));
   const nay = new Date();
   writeFileSync(join(nhap, 'BANG-KE.md'), [
     '# Bảng kê gói bàn giao', '', `Đóng ngày ${nay.getDate()}/${nay.getMonth() + 1}/${nay.getFullYear()}. Bản web số ${banWeb}, commit \`${maCommit}\` của repo thiết kế. File này do script ghi.`, '',
     '| Thư mục | Số file | MB | Còn thiếu |', '|---|---|---|---|', ...bang.map(([d, n, b, t]) => `| \`${d}/\` | ${n} | ${mb(b)} | ${t || 'không'} |`), `| **Tổng** | ${ds.length} | ${mb(bang.reduce((s, h) => s + h[2], 0))} | ${thieu.length || 'không'} |`, '',
     'Tài liệu còn nhắc vài file của kho thiết kế không kèm ở đây, như `sim/`, `tools/`, `nguon/`, `luu-tru/`. Đó là nguồn tra cứu của người thiết kế, dựng game không cần tới.', '',
-    '## Chưa có trong gói', '', ...(thieu.length ? ['| Thứ | Vì sao |', '|---|---|', ...thieu.map(([p, , vi]) => `| \`${p}\` | ${vi} |`)] : ['Không thiếu gì.']), '',
+    '## Chưa có trong gói', '', '| Thứ | Vì sao |', '|---|---|', ...thieu.map(([p, , vi]) => `| \`${p}\` | ${vi} |`), ...chuaCo.map(([t, vi]) => `| ${t} | ${vi} |`), '',
+    '## Chưa kiểm', '', ...chuaKiem.map((t) => `- ${t}`), '',
   ].join('\n'));
   writeFileSync(join(nhap, '.goi'), [...daSinh, 'BANG-KE.md'].join('\n'));
 
