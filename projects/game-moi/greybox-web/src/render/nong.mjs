@@ -42,13 +42,32 @@ async function tuFile(img, thoi, luc) {
     if (ke >= 0 && conCho(choLuot[ke].img)) { dangMo++; choLuot.splice(ke, 1)[0].r(); }
   }
 }
+// Giải nén trong Worker: gọi thẳng ở trang thì lúc trả hình về, luồng chính còn mất 16 tới 19 ms một hình lớn, hai hình về cùng khung là khựng (GD-130).
+// Trang cấm Worker (CSP) hay Worker hỏng thì làm thẳng như cũ. Worker khởi động mất hơn nửa giây, nên mở trễ và chỉ dùng khi nó đã báo sẵn sàng, để không giữ chân hình ở Home.
+let tho = null; // { w, cho: Map số -> hàm trả, san }, false là chưa có hay không dùng được
+function moTho() {
+  const cho = new Map();
+  try {
+    const ma = 'onmessage = async ({ data: [so, file, nho] }) => { try { const b = await createImageBitmap(file, nho); postMessage([so, b], [b]); } catch { postMessage([so]); } }; postMessage([0]);';
+    const w = new Worker(URL.createObjectURL(new Blob([ma], { type: 'text/javascript' })));
+    const t = { w, cho, so: 0, san: false };
+    w.onmessage = ({ data: [so, ban] }) => { if (!so) t.san = true; cho.get(so)?.(ban); cho.delete(so); };
+    w.onerror = () => { tho = false; for (const f of cho.values()) f(); cho.clear(); };
+    return t;
+  } catch { return false; }
+}
+async function moHinh(file, nho) {
+  if (tho === null) { tho = false; setTimeout(() => { tho = moTho(); }, 4000); }
+  const ban = tho && tho.san && await new Promise((r) => { const so = ++tho.so; tho.cho.set(so, r); tho.w.postMessage([so, file, nho]); });
+  return ban || createImageBitmap(file, nho);
+}
 async function giaiNen(img, thoi) {
   const src = img.tai ? await img.tai() : img.src;
   const [, kieu, chu] = /^data:([^;,]+);base64,(.*)$/s.exec(src) ?? []; // bản Artifact giữ hình trong chữ
   const file = chu ? new Blob([giaiMa(chu)], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
   // Nhẹ máy: hình cảnh còn nửa cỡ mỗi chiều, bộ nhớ còn một phần tư. Chỉ hình bối cảnh, vì khung của nó tính theo cỡ gốc trong bảng.
   const nho = img.tai && chatLuong() === 'nhe' && { resizeWidth: Math.ceil(img.width / 2), resizeHeight: Math.ceil(img.height / 2), resizeQuality: 'high' };
-  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img, thoi);
+  return lenCard(await moHinh(file, nho || undefined), img, thoi);
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.

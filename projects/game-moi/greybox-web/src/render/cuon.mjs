@@ -20,8 +20,9 @@ export function createCuon({ makeCanvas }) {
   return {
     /** manh: [{ img, box }] theo thứ tự vẽ, box theo px 108 cho 1 u như khungHinh. x, y: chỗ camera nhìn, cùng hệ. khoa: đổi thì vẽ lại cả tấm.
      *  trong(img): hình chưa giải nén xong, lúc nó về thì chỉ vẽ bù đúng khung của nó.
+     *  giau: chỉ dựng, chưa chép ra g.
      *  tungDai: phải vẽ cả tấm thì lần gọi này chỉ vẽ một dải, gọi SO_DAI lần mới đủ. Dùng lúc màn còn phủ tối. */
-    ve(g, manh, x, y, k, khoa, trong = () => false, tungDai = false) {
+    ve(g, manh, x, y, k, khoa, trong = () => false, tungDai = false, giau = false) {
       const [W, H] = [g.canvas.width, g.canvas.height];
       const s = (k * W) / SCREEN_W; // px thật cho 1 px 108
       let [px, py] = [Math.round(x * s), Math.round(y * s)];
@@ -71,7 +72,9 @@ export function createCuon({ makeCanvas }) {
         }
         o.c.restore();
       }
-      g.drawImage(o.c.canvas, 0, 0, SCREEN_W, SCREEN_H);
+      if (!giau) g.drawImage(o.c.canvas, 0, 0, SCREEN_W, SCREEN_H);
     },
+    /** Thôi dùng: thả canvas. */
+    tha() { if (o) o.c.canvas.width = o.c.canvas.height = 0; o = null; },
   };
 }

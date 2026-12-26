@@ -4,7 +4,7 @@ import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf, soanDecor } from './lop.mjs';
 import { mayCham, mucDen } from '../data/cai-dat.mjs';
-import { createCuon } from './cuon.mjs';
+import { SO_DAI, createCuon } from './cuon.mjs';
 import { sauNhat } from './khong-gian.mjs';
 import { nong } from './nong.mjs';
 import { dan } from './ghep-hinh.mjs';
@@ -138,9 +138,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   let nho = null;
   let tamDen = null; // tấm ghép đèn một phòng khi có vách phòng khác che
   let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
-  const ngoaiDem = new Map(); // lớp sâu -> các vùng đang vẽ thẳng, chưa nằm trong tấm đệm
-  let doiDem = -1; // khung gần nhất có lớp đổi danh sách
-  const cuon = new Map(); // lớp sâu -> tấm đệm cuộn, chỉ dùng khi trình duyệt vẽ bằng CPU (GD-130)
+  const ngoaiDem = new Map(); // lớp sâu -> { ma, du, tam: tấm đệm, sap: bộ kế đang dựng dần }. du: các vùng đang vẽ thẳng, chưa nằm trong tấm đệm
+  let doiDem = -1; // khung gần nhất có lớp dựng tấm kế
   const CHO_HINH = { width: 1 };
   // gom: mảng nhận hình đứng yên thay vì vẽ ngay
   const ve = (cam, ds, P, { time = 0, che = null, gom = null, vao = g } = {}) => {
@@ -274,17 +273,26 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       const gom = mayCham() && taoCanvas ? [] : null;
       const lopNay = loc(ds, lop);
       if (!gom) { ve(cam, lopNay, P, { time }); return; }
-      // Đổi danh sách vùng trong tấm đệm là vẽ lại cả tấm: mỗi khung chỉ một lớp được đổi, lớp kia dùng danh sách cũ thêm một khung.
+      // Đổi danh sách vùng trong tấm đệm là vẽ lại cả tấm, 16 ms một khung: dựng tấm kế từng dải ở phía sau, vài khung đó vẫn vẽ tấm cũ, đủ mới đổi. Mỗi khung chỉ một lớp dựng.
       const du = [...tranhVung].filter(([, v]) => v !== 1).map(([v]) => v);
       const ma = du.join();
-      const cu = ngoaiDem.get(lop);
-      if (!cu || (cu.ma !== ma && doiDem !== khungSo)) { if (cu) doiDem = khungSo; ngoaiDem.set(lop, { ma, du }); }
-      const dem = ngoaiDem.get(lop);
-      const song = lopNay.filter((d) => dem.du.includes(d.entry.room.id) || !d.entry.room.tam || d.entry.room.chop || d.entry.room.nhip || d.entry.room.quay);
-      ve(cam, lopNay.filter((d) => !song.includes(d)), P, { time, gom });
-      if (!cuon.has(lop)) cuon.set(lop, createCuon({ makeCanvas: taoCanvas }));
-      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${dem.ma}`, (img) => img.width <= 1, tungDai);
-      ve(cam, song, P, { time });
+      const laSong = (d, bo) => bo.du.includes(d.entry.room.id) || !d.entry.room.tam || d.entry.room.chop || d.entry.room.nhip || d.entry.room.quay;
+      const veDem = (bo, hinh, dan, giau) => { if (hinh.length) bo.tam.ve(g, hinh, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${bo.ma}`, (img) => img.width <= 1, dan, giau); };
+      const boMoi = () => ({ ma, du, tam: createCuon({ makeCanvas: taoCanvas }), sap: null, dai: 0 });
+      let dem = ngoaiDem.get(lop);
+      if (!dem) ngoaiDem.set(lop, dem = boMoi());
+      if (dem.ma === ma || dem.sap?.ma !== ma) { dem.sap?.tam.tha(); dem.sap = null; }
+      if (dem.ma !== ma && doiDem !== khungSo) {
+        doiDem = khungSo;
+        const sap = dem.sap ??= boMoi();
+        const hinh = [];
+        ve(cam, lopNay.filter((d) => !laSong(d, sap)), P, { time, gom: hinh });
+        veDem(sap, hinh, true, true);
+        if (++sap.dai === SO_DAI) { dem.tam.tha(); ngoaiDem.set(lop, dem = sap); }
+      }
+      ve(cam, lopNay.filter((d) => !laSong(d, dem)), P, { time, gom });
+      veDem(dem, gom, tungDai);
+      ve(cam, lopNay.filter((d) => laSong(d, dem)), P, { time });
     },
     /** Các món đang đứng (dung) của phòng khác che trước phòng id, để đèn phòng id không sáng xuyên qua. */
     chanDen(id, dung, P) {
