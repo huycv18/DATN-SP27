@@ -41,6 +41,7 @@ const quay = async (cv, ten, giay, ve) => { const r = new MediaRecorder(cv.captu
     ctx.game ??= { flags: {}, milestones: {}, rooms: {} };
   };
   for (const { ten, x, z } of ${JSON.stringify(diem)}) {
+    if (${cinder}) { Object.assign(ctx.player, { x, z }); await new Promise((r) => setTimeout(r, 2000)); } // sang phòng khác thì hình nạp và giải nén lại: để vòng lặp của game đứng ở đó 2 giây rồi mới chụp
     [cam.x, cam.z] = ${camRieng.length > 0} ? ${JSON.stringify(camRieng)} : ${cinder} ? [Math.min(61, Math.max(3, x)), Math.min(21, Math.max(3, z))] : [x, z];
     if (${cinder}) for (const d of ctx.map.doors ?? []) d.open = ${cho.includes('mo')};
     const choi = ctx.game; if (${Number(co) > 0}) cam.size = ${Number(co)}; nap(ten); tran(); if (${cho.includes('dem')}) ctx.game = { ...(ctx.game ?? { milestones: {}, rooms: {} }), flags: { ...ctx.game?.flags, night: true } }; if (${cho.includes('sach')}) { ctx.map.nodes = []; ctx.creatures = []; } // dem: ban đêm. sach: bỏ vật nhặt, nhãn và sinh vật, để cắt tranh

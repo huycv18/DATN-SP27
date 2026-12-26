@@ -181,8 +181,10 @@ def va_c2(k, a, ds, san):
         if "_bac-" in t or "_ngang-D" in t or "_dong-" in t: ds[t] = nd.binary_fill_holes(ds[t]) & ~ds["PH-C2_D1_dong"] & ~ds["PH-C2_D2_dong"]
     if SUA_N6: va_n6(k, a, ds)
     # V7: hai trụ cạnh C1 đang mang mẩu vòm của C1. Trụ bắc của C6 cùng cỡ, cùng dáng, không vướng đồ: chép sang cả hai
-    b = np.asarray(Image.open(D / "C6-kin.png").convert("RGB").crop((1030, 1280, 1160, 1470)), np.float32)
-    for t, dx, dy in (("PH-C2_tru-bac", 67, 805), ("PH-C2_tru-nam", 362, 1014)): o = O_va(k, a, ds, 1030 + dx, 1280 + dy, 1160 + dx, 1470 + dy); o.chep(o.ds[t], dx, dy, b, (1030, 1280))
+    b = np.asarray(Image.open(D / "C6-kin.png").convert("RGB").crop((1000, 1240, 1190, 1510)), np.float32); dang = (1056, 1332), (1100, 1300), (1129, 1320), (1129, 1422), (1083, 1453), (1056, 1433)      # dáng trụ, px của C6-kin.png
+    for t, dx, dy, thap, du in (("PH-C2_tru-bac", 67, 805, "PH-C2_tay-bac", ((1190, 2095), (1212, 2105), (1212, 2258), (1186, 2264))), ("PH-C2_tru-nam", 362, 1014, "PH-C2_tay-nam", ((1405, 2322), (1470, 2298), (1506, 2322), (1506, 2415), (1405, 2415)))):
+        o = O_va(k, a, ds, 1000 + dx, 1240 + dy, 1190 + dx, 1510 + dy); tru = o.mat(o.diem(dx, dy)(*dang)); cu = o.ds[t].copy(); o.chep(cu | tru, dx, dy, b, (1000, 1240)); o.ds[t][:] = tru
+        ho = (nd.binary_dilation(tru, iterations=8) | cu | o.mat(o.diem(0, 0)(*du))) & ~tru & ~o.ds[thap]; o.a[:] = T.lap(o.a, ~nd.binary_dilation(ho | tru | o.ds[thap], iterations=3), ho, np.zeros_like(o.a))      # sàn quanh trụ: xóa mẩu vòm cũ
 
 
 def va_n6(k, a, ds):
@@ -242,7 +244,7 @@ def chuan(ma):
     if ma == "C2": va_c2(k, a, ds, san)
     if ma == "C7":      # V9: dải máy khí gồm hai nhánh rời, nhánh sát vách tây tách riêng và đẩy chân qua x 56,5 để vách đông C6 che được. Góc trên trái tấm chắn trả về đúng lớp tấm chắn, khỏi thò lên vách C6. Vách thấp và ống sau nó giữ nguyên
         t = next(t for t in ds if t.startswith("Dải máy khí góc nam")); m = ds[t].copy(); m[:, 2390 - getattr(k, "goc", (0, 0))[0]:] = False; ds[t] &= ~m; ds[f"Dải máy khí góc tây {chan_tai(k, m, 56.55, .3)}"] = m; X_, Y_ = getattr(k, "goc", (0, 0)); ds["PH-C7_canh-bac"] |= ve_mat(k, [[(x - X_, y - Y_) for x, y in ((1421, 1114), (1428, 1109), (1428, 1096), (1448, 1096), (1516, 1148), (1516, 1200), (1421, 1196))]])
-        o = O_va(k, a, ds, 1740, 1400, 1900, 1580); o.chan_thang("PH-C7_canh-nam", *o.diem(1713, 1254.7)((62, 187), (163, 253)), sau=60)      # L7
+        o = O_va(k, a, ds, 1740, 1400, 1900, 1580); o.chan_thang("PH-C7_canh-nam", *o.diem(1713, 1254.7)((48, 178), (163, 253)), sau=60)      # L7
     gan_ = ds["PH-C3_tay"] if ma == "C3" else None; cu = a[gan_].copy() if ma == "C3" else None; c = cum(k, a); ds = {**c, **ds}
     if ma == "C3": a[gan_] = cu      # L3: vách thấp tây đứng trước bàn trực, không để bàn vẽ lên mặt vách
     het = np.zeros(a.shape[:2], bool); ra = {}

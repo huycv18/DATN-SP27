@@ -2,7 +2,7 @@
  "images": {
   "C6|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/fc78fd14d8e2.webp",
+   "file": "canh/C6/409fdd332968.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -18,7 +18,7 @@
   },
   "C6|sang|001|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/dfd9f2a3b66c.webp",
+   "file": "canh/C6/76bc0086814e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -34,7 +34,7 @@
   },
   "C6|sang|002|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/baa269a6c9c8.webp",
+   "file": "canh/C6/52d4910cdb8b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -50,7 +50,7 @@
   },
   "C6|sang|004|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/f3b11c9c8ec3.webp",
+   "file": "canh/C6/a911188c2cb6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -66,7 +66,7 @@
   },
   "C6|sang|006|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/8b91bd9b1d5d.webp",
+   "file": "canh/C6/08130144fb11.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -82,7 +82,7 @@
   },
   "C6|sang|007|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/d8c3a6a6568c.webp",
+   "file": "canh/C6/cfc473ab3f85.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -98,7 +98,7 @@
   },
   "C6|sang|009|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/1cce4e4a5b0b.webp",
+   "file": "canh/C6/87a8bc7eae42.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -114,7 +114,7 @@
   },
   "C6|sang|012|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/C6/57b2b44cb3ad.webp",
+   "file": "canh/C6/3163aa576a55.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -146,7 +146,7 @@
   },
   "C6|L1|014|PH-C6_nam-tay": {
    "type": "room",
-   "file": "canh/C6/1adbc7999ebd.webp",
+   "file": "canh/C6/e9fae6ee3351.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -181,7 +181,7 @@
   },
   "C6|L1|015|PH-C6_tay-nam": {
    "type": "room",
-   "file": "canh/C6/3ab78c3f8be4.webp",
+   "file": "canh/C6/b6085f50da32.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -218,7 +218,7 @@
   },
   "C6|L1|016|Dải ống thấp nam tây [5,8x0,6 cao 0,6]": {
    "type": "room",
-   "file": "canh/C6/9a64846e4490.webp",
+   "file": "canh/C6/f7385be51ce9.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -253,7 +253,7 @@
   },
   "C6|L1|017|Bình ôm bên nam cửa [0,3x2,63 cao 0,6]": {
    "type": "room",
-   "file": "canh/C6/758c7fe9a544.webp",
+   "file": "canh/C6/305db69c3ce4.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -325,7 +325,7 @@
   },
   "C6|L1|019|PH-C6_tru-bac": {
    "type": "room",
-   "file": "canh/C6/a3bb9883a3b5.webp",
+   "file": "canh/C6/6187e0c5f642.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -399,7 +399,7 @@
   },
   "C6|L1|021|PH-C6_nam-dong": {
    "type": "room",
-   "file": "canh/C6/6d633b0460fe.webp",
+   "file": "canh/C6/d571bc329d38.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -434,7 +434,7 @@
   },
   "C6|L1|022|Dải ống thấp nam đông [5,8x0,6 cao 0,6]": {
    "type": "room",
-   "file": "canh/C6/b5a1fd3dca48.webp",
+   "file": "canh/C6/15391fab3a77.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -442,7 +442,7 @@
    ],
    "anchor": [
     -3755.44,
-    3085
+    3066
    ],
    "room": "C6",
    "lop": "L1",
@@ -577,7 +577,7 @@
   },
   "C6|L1|026|PH-C6_dong-nam": {
    "type": "room",
-   "file": "canh/C6/c17726facbad.webp",
+   "file": "canh/C6/5699e2c37737.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -614,7 +614,7 @@
   },
   "C6|L1|027|PH-C6_ngang-cua": {
    "type": "room",
-   "file": "canh/C6/e90ceba2d8a3.webp",
+   "file": "canh/C6/3bd58c9ede20.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -651,7 +651,7 @@
   },
   "C6|L1|028|PH-C6_dong-bac": {
    "type": "room",
-   "file": "canh/C6/9a4c21d0bc65.webp",
+   "file": "canh/C6/53fca21651b6.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -688,7 +688,7 @@
   },
   "C6|san|029|C6 nền": {
    "type": "room",
-   "file": "canh/C6/cbdc22f9f083.webp",
+   "file": "canh/C6/507590e4af40.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -704,7 +704,7 @@
   },
   "C6|ngoai|030|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/a757a4e83be0.webp",
+   "file": "canh/C6/6f86d7c252cb.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -720,7 +720,7 @@
   },
   "C6|ngoai|031|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/474ee51e84cc.webp",
+   "file": "canh/C6/d8ae79bc7823.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -736,7 +736,7 @@
   },
   "C6|ngoai|032|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/7c659919b579.webp",
+   "file": "canh/C6/02895e5e2676.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -752,7 +752,7 @@
   },
   "C6|ngoai|033|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/2fcdd639cd99.webp",
+   "file": "canh/C6/23916ccbb746.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -768,7 +768,7 @@
   },
   "C6|ngoai|034|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/664bb3fa926a.webp",
+   "file": "canh/C6/54100c3c725d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -784,7 +784,7 @@
   },
   "C6|ngoai|035|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/f7cfe984301e.webp",
+   "file": "canh/C6/85cbfce4b6c4.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -800,7 +800,7 @@
   },
   "C6|ngoai|036|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/f5bc2b172186.webp",
+   "file": "canh/C6/e3250c4ff69c.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -816,7 +816,7 @@
   },
   "C6|ngoai|037|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/ca1a52893718.webp",
+   "file": "canh/C6/17f37b733a01.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -832,7 +832,7 @@
   },
   "C6|ngoai|039|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/05e049a59d70.webp",
+   "file": "canh/C6/28632d3a163b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -848,7 +848,7 @@
   },
   "C6|ngoai|040|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/768ad137e8ea.webp",
+   "file": "canh/C6/decd5ee9384d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -864,7 +864,7 @@
   },
   "C6|ngoai|041|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/d83a7a32d381.webp",
+   "file": "canh/C6/28a87b8ca7ff.webp",
    "pxPerU": 108,
    "at": [
     0,

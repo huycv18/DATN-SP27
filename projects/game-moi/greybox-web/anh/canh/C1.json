@@ -2,7 +2,7 @@
  "images": {
   "C1|sang|000|Đèn chân vách và nắng ngoài cửa": {
    "type": "room",
-   "file": "canh/C1/e67b20f89a10.webp",
+   "file": "canh/C1/e02ebffe857a.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -50,7 +50,7 @@
   },
   "C1|sang|003|Đèn và màn máy áp suất": {
    "type": "room",
-   "file": "canh/C1/3924459e183b.webp",
+   "file": "canh/C1/129eaa965712.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -82,7 +82,7 @@
   },
   "C1|sang|005|Đèn và màn bảng van": {
    "type": "room",
-   "file": "canh/C1/3ca9d1250665.webp",
+   "file": "canh/C1/9d148e23202f.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -538,9 +538,9 @@
    "lop": "san",
    "mon": 21
   },
-  "C1|L1|024|Bảng van [0,75x3,10 cao 2,2]": {
+  "C1|L1|024|Bảng van [0,75x2,00 cao 2,2]": {
    "type": "room",
-   "file": "canh/C1/e74a3fa7c79f.webp",
+   "file": "canh/C1/5d4da1ab52cd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -555,27 +555,27 @@
    "mon": 22,
    "foot": [
     [
-     7.43,
-     0.61
+     7.25,
+     1.53
     ],
     [
-     8.18,
-     0.61
+     8,
+     1.53
     ],
     [
-     8.18,
-     3.71
+     8,
+     3.53
     ],
     [
-     7.43,
-     3.71
+     7.25,
+     3.53
     ]
    ],
    "h": 2.2
   },
-  "C1|san|025|Bảng van [0,75x3,10 cao 2,2]": {
+  "C1|san|025|Bảng van [0,75x2,00 cao 2,2]": {
    "type": "room",
-   "file": "canh/C1/c63d7c5ef914.webp",
+   "file": "canh/C1/2b4985ae815e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -591,7 +591,7 @@
   },
   "C1|L1|026|Máy áp suất [1,35x2,70 cao 2,1]": {
    "type": "room",
-   "file": "canh/C1/681b4febae44.webp",
+   "file": "canh/C1/c0a6c0b659e9.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -781,7 +781,7 @@
   },
   "C1|L1|033|PH-C1_dong-nam": {
    "type": "room",
-   "file": "canh/C1/276eeb93c61d.webp",
+   "file": "canh/C1/6e160b29c6dd.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -818,7 +818,7 @@
   },
   "C1|L1|034|PH-C1_dong-bac": {
    "type": "room",
-   "file": "canh/C1/a0383d8e41df.webp",
+   "file": "canh/C1/00c1ffdf60ef.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -903,7 +903,7 @@
   },
   "C1|san|038|PH-C1_nen": {
    "type": "room",
-   "file": "canh/C1/74b5292cfafe.webp",
+   "file": "canh/C1/aa9703e48c61.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -1137,8 +1137,8 @@
    "C1|L1|028|Trạm kiểm đồ [3,55x1,15 cao 2,1]",
    "C1|san|027|Máy áp suất [1,35x2,70 cao 2,1]",
    "C1|L1|026|Máy áp suất [1,35x2,70 cao 2,1]",
-   "C1|san|025|Bảng van [0,75x3,10 cao 2,2]",
-   "C1|L1|024|Bảng van [0,75x3,10 cao 2,2]",
+   "C1|san|025|Bảng van [0,75x2,00 cao 2,2]",
+   "C1|L1|024|Bảng van [0,75x2,00 cao 2,2]",
    "C1|san|023|Bơm hút khí [5,30x1,00 cao 0,9]",
    "C1|L1|022|Bơm hút khí [5,30x1,00 cao 0,9]",
    "C1|san|021|Tủ điện vách tây [0,85x1,95 cao 0,8]",
