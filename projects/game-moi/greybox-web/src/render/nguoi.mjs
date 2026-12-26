@@ -1,6 +1,7 @@
 // Đặt người chơi vào cảnh: model 3D, không có thì hình 2D chụp sẵn (GD-129). Trả false thì chỗ gọi vẽ trụ, chỉ còn khi F9 đang ở chế độ khối.
-import { nhanVat, giamChuyenDong } from '../data/cai-dat.mjs';
+import { nhanVat, giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
 import { createViec } from '../nhan-vat/viec.mjs';
+import { SCREEN_W } from '../core/camera.mjs';
 
 // Màu theo người đang điều khiển: vòng chân, vạch ngắm, viền khi bị che, đường dóng xuống bóng.
 const MAU_NGUOI = { viet: '#F26B1D', niamh: '#D6309B' }; // vật cảnh
@@ -11,7 +12,7 @@ const boVe = (ctx) => (ctx.render?.imageMode === 'khoi' ? null : bo3d(ctx) ?? ct
 export const coModel = (ctx) => !!boVe(ctx);
 /** Có model 3D, tức tự cầm được vũ khí 3D. Hình 2D thì dụng cụ vẽ bằng hình riêng. */
 export const co3d = (ctx) => coModel(ctx) && !!bo3d(ctx);
-/** Tấm hình người vừa vẽ { anh, canh }, cho bóng mờ của cú Dash. */
+/** Tấm hình người vừa vẽ { anh, canh, x, y: góc trên màn }, cho bóng mờ của cú Dash và giuNguoi. */
 export const hinhNguoi = (ctx) => boVe(ctx)?.hinh ?? null;
 
 const viecCua = new WeakMap(); // ctx -> bộ theo dõi việc đang làm
@@ -20,6 +21,24 @@ let nong = null; // đầu nòng của vũ khí 3D ở khung vừa vẽ { ma, x,
 let tay = null; // bàn tay phải của model ở khung vừa vẽ, u trên màn tính từ giữa người
 /** Số của bước chân, đọc từ StationMovement. */
 export const soBuoc = (ctx) => { const s = ctx.c1?.so?.StationMovement?.c1; return s ? { nhipDi: s.WalkCadence, nhip: s.StrideCadence, cham: s.FootContactLength, di: s.WalkSpeed, toc: s.MoveSpeed } : null; };
+// Lớp đèn của tranh cộng sau cùng để không bị lớp tối phủ, nên vạch sáng trên sàn từng đè lên người. Giữ lại phần cảnh nằm trong
+// bóng dáng người, cộng đèn xong thì đặt về chỗ cũ. che: người đang bị vật khác che thì thôi, kẻo khoét cả đèn của vật đó.
+let giu = null;
+export function giuNguoi(ctx, g, veDen, che = false) {
+  const h = !che && mucDen() && hinhNguoi(ctx);
+  const s = g.canvas.width / SCREEN_W;
+  const canh = h ? Math.ceil(h.canh * s) + 2 : 0;
+  if (!canh || !globalThis.document) { veDen(); return; }
+  giu ??= document.createElement('canvas').getContext('2d');
+  if (giu.canvas.width !== canh) giu.canvas.width = giu.canvas.height = canh;
+  const [x, y] = [Math.floor(h.x * s), Math.floor(h.y * s)];
+  giu.globalCompositeOperation = 'copy';
+  giu.drawImage(g.canvas, x, y, canh, canh, 0, 0, canh, canh);
+  giu.globalCompositeOperation = 'destination-in';
+  giu.drawImage(h.anh, h.x * s - x, h.y * s - y, h.canh * s, h.canh * s);
+  veDen();
+  g.drawImage(giu.canvas, x / s, y / s, canh / s, canh / s);
+}
 export function veNguoi(ctx, g, cam, pl, time, them = {}) {
   tay = voi = nong = null;
   const bo = boVe(ctx);

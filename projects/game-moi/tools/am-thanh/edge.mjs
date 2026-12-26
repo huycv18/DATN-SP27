@@ -32,7 +32,7 @@ export async function moEdge(rong = 1280, cao = 900, them = []) {
     ws.send(JSON.stringify({ id: so, method, params }));
   });
   return {
-    lenh, ngu,
+    lenh, ngu, pid: p.pid,
     async toi(url) { await lenh('Page.navigate', { url }); await ngu(700); },
     async chay(expression) {
       const r = await lenh('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });

@@ -45,6 +45,13 @@ export function chiaLop(ds) {
   return ra;
 }
 
+/** Món có chân foot [[x, z]...] có đứng trước phòng z { minX, maxX, minZ, maxZ } không, theo hướng nhìn P: so với chỗ trong phòng gần món đó nhất. */
+export function dungTruoc(foot, z, P) {
+  const [x, y] = [0, 1].map((i) => foot.reduce((t, p) => t + p[i], 0) / foot.length);
+  const trong = (v, a, b) => Math.max(a + 0.5, Math.min(b - 0.5, v));
+  return P.depth(x, y) < P.depth(trong(x, z.minX, z.maxX), trong(y, z.minZ, z.maxZ));
+}
+
 /** Đoạn trôi của một lớp so với mặt chơi (px màn cơ sở): cảnh đúng chỗ khi camera ở tâm cảnh. */
 export const doanTroi = (f, tam, cam, P) => [(1 - f) * P.X(cam.x - tam[0], cam.z - tam[1]), (1 - f) * P.Y(cam.x - tam[0], cam.z - tam[1])];
 
@@ -129,11 +136,12 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   const idCua = (tho) => maHinh.get(tho) ?? (maHinh.set(tho, ++soMa), soMa);
   let banCu = null;
   let nho = null;
+  let tamDen = null; // tấm ghép đèn một phòng khi có vách phòng khác che
   let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
   const cuon = new Map(); // lớp sâu -> tấm đệm cuộn, chỉ dùng khi trình duyệt vẽ bằng CPU (GD-130)
   const CHO_HINH = { width: 1 };
   // gom: mảng nhận hình đứng yên thay vì vẽ ngay
-  const ve = (cam, ds, P, { time = 0, che = null, gom = null } = {}) => {
+  const ve = (cam, ds, P, { time = 0, che = null, gom = null, vao = g } = {}) => {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     const prof = soLop();
@@ -156,23 +164,23 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
         continue;
       }
       if (!img || nong.laTrong(img)) continue; // chưa giải nén xong thì để nền tối, không khựng
-      g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
-      if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => dan(g, img, x, y, w, h));
-      else dan(g, img, x, y, w, h);
+      vao.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
+      if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => dan(vao, img, x, y, w, h), vao);
+      else dan(vao, img, x, y, w, h);
     }
-    g.globalAlpha = 1;
+    vao.globalAlpha = 1;
   };
   // nam: hình nằm trên sàn, quay trong mặt phẳng nghiêng chứ không quay trên màn.
-  function quayQuanh(cx, cy, goc, nam, veHinh) {
+  function quayQuanh(cx, cy, goc, nam, veHinh, v = g) {
     const s = nam ? Math.SQRT1_2 : 1;
-    g.save();
-    g.translate(cx, cy);
-    g.scale(1, s);
-    g.rotate(goc);
-    g.scale(1, 1 / s);
-    g.translate(-cx, -cy);
+    v.save();
+    v.translate(cx, cy);
+    v.scale(1, s);
+    v.rotate(goc);
+    v.scale(1, 1 / s);
+    v.translate(-cx, -cy);
     veHinh();
-    g.restore();
+    v.restore();
   }
   // Giải nén trước hình sắp vào màn, và phòng đầu của Cinder khi tới gần cửa, để lúc hiện ra không khựng.
   const xin = (entry) => entry.img; // chạm vào là kho bắt đầu giải nén
@@ -258,11 +266,33 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${du}`, (img) => img.width <= 1, tungDai);
       ve(cam, song, P, { time });
     },
-    sang(cam, ds, P, time) {
+    /** Các món đang đứng (dung) của phòng khác che trước phòng id, để đèn phòng id không sáng xuyên qua. */
+    chanDen(id, dung, P) {
+      const z = ctx.map?.zones?.find((v) => v.id === id);
+      return z ? dung.filter((m) => m.entry.room.id !== id && dungTruoc(m.entry.room.foot, z, P)) : [];
+    },
+    /** Lớp đèn, cộng sau cùng. */
+    sang(cam, ds, P, time, dung = []) {
       if (!mucDen()) return;
+      const den = loc(ds, 'sang');
       g.save();
       g.globalCompositeOperation = 'lighter';
-      ve(cam, loc(ds, 'sang'), P, { time });
+      for (const id of new Set(den.map((d) => d.entry.room.id))) {
+        const cua = den.filter((d) => d.entry.room.id === id);
+        const chan = taoCanvas ? this.chanDen(id, dung, P) : [];
+        if (!chan.length) { ve(cam, cua, P, { time }); continue; }
+        const [w, h] = [g.canvas.width, g.canvas.height];
+        if (tamDen?.canvas.width !== w) tamDen = taoCanvas(w, h).getContext('2d');
+        tamDen.setTransform(w / SCREEN_W, 0, 0, h / SCREEN_H, 0, 0);
+        tamDen.globalCompositeOperation = 'copy';
+        tamDen.fillStyle = 'transparent';
+        tamDen.fillRect(0, 0, SCREEN_W, SCREEN_H);
+        tamDen.globalCompositeOperation = 'lighter';
+        ve(cam, cua, P, { time, vao: tamDen });
+        tamDen.globalCompositeOperation = 'destination-out';
+        ve(cam, chan, P, { time, vao: tamDen });
+        g.drawImage(tamDen.canvas, 0, 0, SCREEN_W, SCREEN_H);
+      }
       g.restore();
     },
     truoc: (cam, ds, P, che, time) => ve(cam, loc(ds, 'L0'), P, { che, time }),

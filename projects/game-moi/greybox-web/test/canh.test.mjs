@@ -403,3 +403,16 @@ test('đêm đã ổn định thì thả hình gốc, sang ngày thì nạp lạ
   nong.layGoc(ban);
   assert.equal(lam, 2, 'còn hình gốc thì không nạp lại');
 });
+
+test('đèn xuyên vách (GD-130, bản 119): vách phòng nào đứng trước phòng nào', async () => {
+  const { dungTruoc } = await import('../src/render/canh.mjs');
+  const { DEFAULT_PROJECTION: P } = await import('../src/core/camera.mjs');
+  const [c1, c2, c5] = [{ minX: 0, maxX: 8, minZ: 0, maxZ: 12 }, { minX: 8, maxX: 40, minZ: 0, maxZ: 12 }, { minX: 26, maxX: 40, minZ: 12, maxZ: 24 }];
+  const vach = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+  const chung = vach(7.8, 0, 8.2, 12); // vách giữa C1 và C2: che đèn C2, không che đèn C1
+  assert.equal(dungTruoc(chung, c2, P), true);
+  assert.equal(dungTruoc(chung, c1, P), false);
+  const bac = vach(26, 11.8, 40, 12.2); // vách giữa C2 và C5
+  assert.equal(dungTruoc(bac, c5, P), true);
+  assert.equal(dungTruoc(bac, c2, P), false);
+});

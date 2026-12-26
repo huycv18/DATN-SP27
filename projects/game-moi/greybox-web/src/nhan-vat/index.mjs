@@ -151,7 +151,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
-      this.hinh = { anh: hinh, canh: canhMan }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
+      this.hinh = { anh: hinh, canh: canhMan, x: p.x - canhMan / 2, y: p.y - canhMan / 2 }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
       g.globalAlpha = cu;
       const m = kho.get(`${id}|${bo}`);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);

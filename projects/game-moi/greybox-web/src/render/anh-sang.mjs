@@ -484,8 +484,9 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     },
     /** Khối tối và nguồn sáng, nhân lên cả cảnh. Hình đã qua chep() thì giữ nguyên độ sáng. mu: người đang bật đèn mũ.
      *  phong: (mã nơi) => đa giác sàn (u) của phòng đó, null là ngoài trời.
-     *  phat: [{ entry, box }] lớp Ánh sáng của tranh, mặt đèn và màn hình vẽ sẵn giữ nguyên độ sáng (Art đòi ít nhất 90%). bien: tâm bến ngoài trời. */
-    phu(cam, n, { phong = () => null, cao = 2.4, mu = null, phat = [], bien = null } = {}, time) {
+     *  phat: [{ entry, box }] lớp Ánh sáng của tranh, mặt đèn và màn hình vẽ sẵn giữ nguyên độ sáng (Art đòi ít nhất 90%). 
+     *  chan: (id phòng) => [{ entry, box }] món phòng khác đứng trước, xóa đèn chỗ đó. bien: tâm bến ngoài trời. */
+    phu(cam, n, { phong = () => null, cao = 2.4, mu = null, phat = [], chan = () => [], bien = null } = {}, time) {
       if (!n) return;
       moKho();
       const k = (108 * cam.scale()) / NHO;
@@ -541,10 +542,18 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       s.clearRect(0, 0, W, H);
       const [P, kz] = [cam.proj(), cam.scale() / NHO];
       const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
-      for (const { entry, box } of phat) {
+      const inNho = ({ entry, box }, luot) => {
         const [x, y, w, h] = [(box.x0 - ox) * kz + W / 2, (box.y0 - oy) * kz + H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
         const anh = x < W && y < H && x + w > 0 && y + h > 0 && nhoCua(entry.img, w, h);
-        if (anh) for (let i = 0; i < 3; i++) s.drawImage(anh, x, y, w, h); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
+        if (anh) for (let i = 0; i < luot; i++) s.drawImage(anh, x, y, w, h);
+      };
+      // Phòng bị che vẽ trước, xóa chỗ bị che, rồi mới tới phòng đứng trước nó.
+      const theoPhong = [...new Set(phat.map((m) => m.entry.room.id))].map((id) => ({ id, che: chan(id) })).sort((a, b) => b.che.length - a.che.length);
+      for (const { id, che } of theoPhong) {
+        for (const m of phat) if (m.entry.room.id === id) inNho(m, 3); // ba lượt cho mặt đèn nửa trong suốt cũng đủ sáng
+        s.globalCompositeOperation = 'destination-out';
+        for (const m of che) inNho(m, 1);
+        s.globalCompositeOperation = 'source-over';
       }
       const nh = (NHO * g.canvas.width) / SCREEN_W; // khung vẽ có thể đang hạ độ nét
       for (const { m, a, v } of hinh) { s.setTransform(m.a / nh, m.b / nh, m.c / nh, m.d / nh, m.e / nh, m.f / nh); s.globalAlpha = a; const anh = v.length === 5 && !v[0].getContext ? nhoCua(v[0], v[3] / NHO, v[4] / NHO) ?? v[0] : v[0]; s.drawImage(anh, ...v.slice(1)); }

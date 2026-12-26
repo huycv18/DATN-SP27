@@ -55,7 +55,7 @@ export async function taoHinh2D({ makeCanvas, napAnh }) {
       g.globalAlpha = mo * alpha;
       g.drawImage(to, p.x - canh / 2, p.y - canh / 2 + nang, canh, canh);
       g.globalAlpha = mo;
-      this.hinh = { anh: to, canh };
+      this.hinh = { anh: to, canh, x: p.x - canh / 2, y: p.y - canh / 2 + nang };
       return true;
     },
   };

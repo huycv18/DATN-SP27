@@ -43,7 +43,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
-import { veNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
+import { veNguoi, giuNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
 
@@ -1319,10 +1319,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
         const vach = (id) => { const z = phongNay && c.map.zones.find((v) => v.id === id); return z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null; };
-        anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
+        anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), chan: (id) => canh.chanDen(id, canhNay.che, P), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
         if (!phongNay) anhSang.vienXa(cam, noiSang);
       }
-      if (canhNay && !view.tatDen) canh.sang(cam, canhNay.khac, P, time);
+      if (canhNay && !view.tatDen) giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0);
       if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);

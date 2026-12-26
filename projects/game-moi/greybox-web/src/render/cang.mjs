@@ -9,7 +9,7 @@ import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
-import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
+import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
@@ -223,8 +223,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   lop('L1').filter(gan).forEach(veTam);
   const den = lop('sang').filter((d) => coTau(d.ten));
   g.save();
-  g.globalCompositeOperation = 'lighter';
-  den.forEach(veTam);
+  giuNguoi(ctx, g, () => { g.globalCompositeOperation = 'lighter'; den.forEach(veTam); g.globalCompositeOperation = 'source-over'; });
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();

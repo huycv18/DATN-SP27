@@ -1,7 +1,7 @@
 // Vẽ cảnh trong trạm: tranh theo từng phòng, người, mảnh che, dấu trên phòng, lời nhắc E. Chỉ đọc ctx.tram.
 import { SCREEN_W, SCREEN_H, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
-import { veNguoi } from '../render/nguoi.mjs';
+import { giuNguoi, veNguoi } from '../render/nguoi.mjs';
 import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
@@ -231,7 +231,8 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   // Máy che ngực người thì vẽ người mờ đè lên, để không mất dấu.
   const nguc = chieu(me.x, me.z);
   nguc[1] -= 60;
-  if (truoc.some(({ box }) => nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1)) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
+  const biChe = truoc.some(({ box }) => nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1);
+  if (biChe) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
   if (tachLop) veLop(lop('L0'));
   if (conMo) {
     g.globalAlpha = conMo;
@@ -242,7 +243,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   }
   if (tachLop) {
     anhSang?.phu(cam, noiSang, { phong: (id) => { const kh = id.split('-')[0]; return nocPhong(kh, kh).dinh; }, phat: lop('sang') }, time);
-    cong();
+    giuNguoi(ctx, g, cong, biChe);
   }
   sauCanh?.();
 
