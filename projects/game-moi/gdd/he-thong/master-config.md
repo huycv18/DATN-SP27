@@ -258,7 +258,7 @@ Hiện trạng thật ngày 2026-12-23. Chưa có dòng nào trong bảng này �
 | Thành phần | Đã có | Chưa có |
 |---|---|---|
 | Sheet Master Config | Có [Google Sheet](https://docs.google.com/spreadsheets/d/1FNtvbgD6Von9cC1BJW7k20b3qoFi1yAq6ahHWoxfoVo/edit) với các bảng và số tham chiếu | Số riêng của chương 1 chưa nhập vào Sheet (TBD-C1-08) |
-| Config Editor V2 | Có [trang web](https://the-novent-config-editor.ikame-global-8100.chatgpt.site), màn Focus, sửa nháp, 6 mô phỏng sơ bộ | Viết ngược lên Sheet chưa kiểm hết đường đi (TBD-C1-08) |
+| Config Editor V2 | Công cụ sửa số nội bộ của nhóm thiết kế, có màn Focus, sửa nháp, 6 mô phỏng sơ bộ | Viết ngược lên Sheet chưa kiểm hết đường đi (TBD-C1-08) |
 | Quy tắc kiểm | Có danh sách 42 quy tắc | Chưa có bộ kiểm chạy đủ 42 quy tắc |
 | Mô phỏng | Có 6 mô phỏng sơ bộ trong Editor | Chưa có sim chuyến, phiên bán, cả chương ở mức dùng được (TBD-32) |
 | Unity | Chưa có gì | Bộ nhập, manifest, kiểm hash (TBD-01, TBD-02) |
