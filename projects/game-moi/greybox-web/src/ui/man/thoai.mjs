@@ -1,10 +1,10 @@
 // UI-53 Hộp thoại truyện (ban-giao/ui-concept/ux-tung-man.md U1.4): chân dung đứng trên cảnh, lời ở đáy màn.
+// Cảnh là phòng đang đứng (canvas của src/tram/ve.mjs), ở đây chỉ làm tối rồi đè chân dung và khung chữ.
 // Enter, E, Space hay bấm bất kỳ đâu để sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 import { el, nut } from '../bo.mjs';
 import { CANH } from '../../data/thoai.mjs';
 import { chanDung } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
-import { tranhTram } from './tram.mjs';
 
 export const id = 'thoai';
 const MA = new Map(Object.values(CANH).flat().map((d) => [d.cau, d.ma]));
@@ -15,7 +15,7 @@ export function dung(mo, lam = {}) {
   const mat = chanDung(mo.ten, mo.mat) ?? el('div', 'ui-chan-dung thieu');
   // Việt và Niamh đứng bên phải, người khác bên trái.
   const e = el('div', `ui-thoai${/^(Việt|Niamh)$/.test(mo.ten) ? ' phai' : ''}`, [
-    tranhTram(mo.daSua), el('div', 'toi'), mat,
+    el('div', 'toi'), mat,
     el('section', 'loi', [
       el('h2', null, mo.ten),
       el('p', null, mo.cau),

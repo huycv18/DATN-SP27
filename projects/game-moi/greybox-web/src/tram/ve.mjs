@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
@@ -145,8 +145,9 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
   let hien = 1;
   if (cho === NPC[ma].buong) {
     const luc = daRa.get(ctx.game) ?? daRa.set(ctx.game, {}).get(ctx.game);
-    luc[ma] ??= time;
-    hien = giamChuyenDong() ? 1 : Math.min(1, (time - luc[ma]) / RA_GIAY);
+    // Đếm cả giờ thật: đang thoại thì game đứng, người vừa được cứu vẫn phải bước ra.
+    const [t0, n0] = (luc[ma] ??= [time, performance.now() / 1000]);
+    hien = giamChuyenDong() ? 1 : Math.min(1, Math.max(time - t0, performance.now() / 1000 - n0) / RA_GIAY);
     p = giua(tuTranh(cho[0] - 40, cho[1] - 30), p, hien); // từ phía buồng
   }
   const [q, toi] = [sangTranh(p), sangTranh(me)];
@@ -215,6 +216,36 @@ function nhacE(g, x, day, chu) {
   g.fillText(chu, x0 + 62, y0 + 33);
 }
 
+/** Px màn cần đẩy cảnh để người nói (chân ở fx, fy) ra khỏi khung chữ đáy màn và chân dung. trai: chân dung bên trái. x sang phải, y lên trên. */
+export function dichThoai(fx, fy, trai) {
+  const x = fy <= 420 ? 0 : trai ? Math.max(0, 600 - fx) : Math.min(0, 1320 - fx);
+  return { x, y: Math.max(0, fy - 730) };
+}
+
+// Đang thoại thì game đứng, nên khung hình nhích theo giờ thật, chỉ ở bước vẽ.
+const nhich = { x: 0, y: 0, luc: 0 };
+function nhichThoai(ctx, me, s) {
+  const ten = ctx.render.thoaiTen;
+  let dich = { x: 0, y: 0 };
+  if (ten && !giamChuyenDong()) {
+    const ma = `NPC-${ten.toUpperCase()}`;
+    const cho = NPC[ma] && choNPC(ctx.game, ma);
+    const toiNoi = ten === { viet: 'Việt', niamh: 'Niamh' }[nhanVat()];
+    const q = cho ? (phongTai(...cho) === ctx.tram.phong ? { x: cho[0], y: cho[1] } : null) : toiNoi ? sangTranh(me) : null;
+    if (q) {
+      const o = tuTranh(q.x, q.y);
+      const p = cam.toScreen(o.x, o.z);
+      dich = dichThoai(p.x, p.y, !/^(Việt|Niamh)$/.test(ten));
+    }
+  }
+  const nay = performance.now();
+  const a = Math.min(1, (nay - nhich.luc) / 125);
+  Object.assign(nhich, { x: nhich.x + (dich.x - nhich.x) * a, y: nhich.y + (dich.y - nhich.y) * a, luc: nay });
+  if (Math.abs(nhich.x) + Math.abs(nhich.y) < 0.5) return;
+  const p = sangTranh(cam);
+  Object.assign(cam, tuTranh(p.x - nhich.x / s, p.y + nhich.y / s));
+}
+
 /**
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
  * sauCanh: gọi khi xong cảnh, trước chữ và dấu.
@@ -225,6 +256,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const me = { ...t, ...giua(t.cu, t, k) };
   Object.assign(cam, giua(t.camCu, t.cam, k), { size: t.camCu.size + (t.cam.size - t.camCu.size) * k });
   const s = CO_TRANH / cam.size;
+  nhichThoai(ctx, me, s);
   const goc = cam.toScreen(...Object.values(tuTranh(0, 0)));
   const tren = (x, y) => [goc.x + x * s, goc.y + y * s];
 

@@ -43,7 +43,7 @@ function moThoai(ctx, ui) {
   const ds = CANH[ctx.game.flags.canh[0]];
   const i = Math.min(ui.cau ?? 0, ds.length - 1);
   const { ten, cau, mat } = ds[i];
-  return { ten, cau, mat, cuoi: i === ds.length - 1, daSua: khoangDaSua(ctx) };
+  return { ten, cau, mat, cuoi: i === ds.length - 1 };
 }
 
 // ---- UI-01 ----
@@ -561,7 +561,7 @@ export function moHinhTram(ctx, ui, viec) {
   if (ui.xemKetQua && g.lastResult) return ra('ketqua', manKetChuyen, moKetQua(ctx));
   if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
-  if (ui.noi && g.where === 'station') return ra('thoai', manThoai, { ...ui.noi, cuoi: true, daSua: khoangDaSua(ctx) });
+  if (ui.noi && g.where === 'station') return ra('thoai', manThoai, { ...ui.noi, cuoi: true });
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));
   if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx, ui.suong?.thay));
   const phong = ui.phong ?? '';

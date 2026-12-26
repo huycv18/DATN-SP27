@@ -282,7 +282,7 @@ export const KIEU = `${NAP_PHONG}
 
 /* UI-53 Hộp thoại ở đáy màn */
 .ui-thoai{isolation:isolate;cursor:pointer}
-.ui-thoai .toi{position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,var(--ui-nen))}
+.ui-thoai .toi{position:absolute;inset:0;background:var(--ui-nen);opacity:.3}
 .ui-thoai .ui-chan-dung{position:absolute;z-index:1;pointer-events:none;left:58px;bottom:0;width:480px;height:660px;object-fit:contain;object-position:bottom;border:0;background:none;border-radius:0}
 .ui-thoai .ui-chan-dung.vat{padding:40px 60px;object-position:center}
 .ui-thoai .ui-chan-dung.thieu{height:520px;background:var(--ui-vien);clip-path:path('M240 0a120 130 0 0 1 60 243c110 20 170 90 180 277H0c10-187 70-257 180-277A120 130 0 0 1 240 0z')}

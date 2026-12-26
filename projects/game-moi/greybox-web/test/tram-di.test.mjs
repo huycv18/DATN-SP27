@@ -1,7 +1,7 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { cotNPC, cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
+import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -323,4 +323,12 @@ test('không ở trạm thì đứng yên, ván khác thì dậy lại ở Buồ
   buoc(ctx);
   assert.equal(ctx.tram.phong, 'ngu');
   assert.ok(Object.keys(VONG).length === 8);
+});
+
+test('đang thoại thì cảnh chỉ nhích khi người nói nằm dưới khung chữ hay sau chân dung (GD-136)', () => {
+  assert.deepEqual(dichThoai(960, 540, true), { x: 0, y: 0 });
+  assert.deepEqual(dichThoai(960, 900, true), { x: 0, y: 170 });
+  assert.deepEqual(dichThoai(300, 540, true), { x: 300, y: 0 });
+  assert.deepEqual(dichThoai(1600, 540, false), { x: -280, y: 0 });
+  assert.deepEqual(dichThoai(300, 380, true), { x: 0, y: 0 }); // chân ở trên chân dung
 });

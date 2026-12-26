@@ -235,6 +235,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   viec.ve = () => {
     trang.man = coGame ? moHinhTram(ctx, trang, viec) : null;
     ctx.render.tramMo = trang.man?.loai === 'tram' ? trang.man.mo : null; // dấu và tên phòng vẽ trên cảnh
+    ctx.render.thoaiTen = trang.man?.loai === 'thoai' ? trang.man.mo.ten : null; // cảnh trạm nhích theo người đang nói
     veLop();
     capNhatDung();
   };
