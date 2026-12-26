@@ -132,6 +132,8 @@ const hinhCanGiu = (p, icon) => !/\.(webp|png|jpg)$/.test(p) || p.startsWith('gr
 
 const DOC_WEB = `# Bản web
 
+Bản chơi được là bản 130. Mã nguồn mới hơn một chút, có thêm thanh Nhạc trong Cài đặt (commit bd92eba3 của kho thiết kế).
+
 | Thứ | Là gì |
 |---|---|
 | \`The-Novent-Demo.html\` | Bản chơi được, một file, mở bằng Edge hoặc Chrome, không cần mạng |
@@ -152,7 +154,7 @@ node test/chay.mjs                    chạy hết
 node test/player.test.mjs             chạy một file
 \`\`\`
 
-Máy chậm thì thêm \`--han 120 --tong 900\` (số giây cho mỗi file và cho cả bộ).
+Máy chậm thì thêm \`--han 120 --tong 1800 --song 2\` (số giây cho mỗi file, cho cả bộ, và số file chạy cùng lúc).
 
 Mã nguồn ở đây không kèm hình của cảnh và giao diện, vì hình đã có ở \`04_Hinh/\`. Muốn chơi thì mở file HTML ở trên.
 `;
