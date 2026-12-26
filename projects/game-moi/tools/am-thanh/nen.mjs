@@ -2,6 +2,7 @@
 // Nén am-thanh/goc thành greybox-web/am-thanh/bo-am.json: Opus trong vỏ Ogg, cả bộ một file.
 // Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 1,5 MB.
 // Tham số "moi": chỉ nén file chưa có trong bo-am.json.
+// Tham số "nhac": nén nhạc nghe thử (GD-138) thành am-thanh/goc/nhac.json, không vào game.
 //   ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" tools/am-thanh/nen.mjs   (đứng ở projects/game-moi)
 // Bộ nén là WebCodecs của Edge, nên đổi bản Edge thì số byte có thể khác, tiếng không khác.
 // Âm lặp được đệm thêm LE giây lấy từ chính vòng của nó ở hai đầu, bộ phát lặp phần giữa. Nhờ vậy độ trễ của Opus không làm lộ mối nối.
@@ -16,9 +17,11 @@ const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
-const NGUON = new URL(GIONG ? 'goc/giong/' : 'goc/', GOC);
-const TEN_RA = GIONG ? 'bo-giong.json' : 'bo-am.json';
-const TRAN = GIONG ? 1.5e6 : 4e6; // byte, cả bộ
+const NHAC = process.argv[2] === 'nhac';
+const NGUON = new URL(GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
+const TRAN = GIONG ? 1.5e6 : NHAC ? 16e6 : 4e6; // byte, cả bộ
 const LANG_DAU = GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
@@ -104,7 +107,7 @@ async function so(ten, lap, le, chu) {
 
 const bang = GIONG
   ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
-  : JSON.parse(readFileSync(new URL('danh-sach.json', GOC), 'utf8'));
+  : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
 const cu = new Map(CHI_MOI ? JSON.parse(readFileSync(new URL(TEN_RA, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f])) : []);
 const chu = createServer((req, res) => {
   const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
@@ -139,9 +142,9 @@ try {
   await edge.dong();
   chu.close();
 }
-mkdirSync(RA, { recursive: true });
+mkdirSync(NOI_RA, { recursive: true });
 const goi = JSON.stringify({ kieu: 'audio/ogg; codecs=opus', le: LE, am: bang });
-writeFileSync(new URL(TEN_RA, RA), goi);
+writeFileSync(new URL(TEN_RA, NOI_RA), goi);
 if (goi.length > TRAN) hong += 1;
 console.log(`\n${bang.length} âm, ${(tong / 1e6).toFixed(2)} MB Opus, ${TEN_RA} ${(goi.length / 1e6).toFixed(2)} MB trên trần ${TRAN / 1e6} MB. ${hong} RỚT.`);
 process.exit(hong ? 1 : 0);
