@@ -28,6 +28,7 @@ export const KE = [
   ['01_ThietKe/strings.tsv', `${G}/strings/strings.tsv`, 'GDM'],
   ['01_ThietKe/loi-thoai.md', `${U}/loi-thoai.md`, 'GDM'],
   ['01_ThietKe/so-hien-hanh.md', `${G}/so-hien-hanh.md`, 'GDM'],
+  ['01_ThietKe/ux-tung-man.md', `${G}/ban-giao/ui-concept/ux-tung-man.md`, 'GDM'],
   ['01_ThietKe/config-spec', `${G}/config`, 'GDM', /^[^/]+\.(md|csv)$/],
   ['02_KyThuat/ban-do-chuyen-doi.md', `${U}/ban-do-chuyen-doi.md`, 'Tech Lead'],
   ['02_KyThuat/thu-tu-lam.md', `${U}/thu-tu-lam.md`, 'Tech Lead'],
