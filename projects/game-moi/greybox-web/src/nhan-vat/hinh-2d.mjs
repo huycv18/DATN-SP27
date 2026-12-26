@@ -24,17 +24,22 @@ export function oCua(pl, { bo, dung, tay = 0, yawDeg = YAW_CHUP, di = 1.4, toc =
   return { cot, hang: v > 1.2 ? (tay ? h.bayCam : h.bay) : tay ? h.thaCam : h.tha };
 }
 
-/** Nạp bốn tấm. Thiếu tấm nào thì báo lỗi, chỗ gọi quyết. Trình duyệt chỉ giải nén tấm được vẽ. */
-export async function taoHinh2D({ makeCanvas, napAnh }) {
+/** dau: người chỉ cần đồ trạm lúc mở trang, ba tấm kia chờ gọi napDu. Bỏ trống thì nạp cả bốn. Thiếu tấm nào thì báo lỗi, chỗ gọi quyết. Trình duyệt chỉ giải nén tấm được vẽ. */
+export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
   const anh = {};
-  await Promise.all(Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map(async (bo) => { anh[`${id}|${bo}`] = await napAnh(TEN_2D(id, bo)); })));
+  const dang = {};
+  const nap = (id, bo) => (dang[`${id}|${bo}`] ??= napAnh(TEN_2D(id, bo)).then((a) => { anh[`${id}|${bo}`] = a; }));
+  const napDu = () => Promise.all(Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map((bo) => nap(id, bo))));
+  await (dau ? nap(dau, 'tram') : napDu());
   let to = null;
   let pha = 0;
   let cu = null;
   return {
+    napDu,
     hinh: null,
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, so = null } = {}) {
+      if (!anh[`${id}|${bo}`]) { nap(id, bo).catch(() => {}); return false; } // vừa đổi người mà tấm này chưa về
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
       if (dung && so && ds < 1 && v > 0.12) {

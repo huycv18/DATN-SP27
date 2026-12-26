@@ -50,7 +50,9 @@ const bang = JSON.parse(doc(WEB, 'anh/bang-anh.json'));
 const khungCss = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => !k.startsWith('dau:')).map(([k, f]) => [k, nhung(f)]));
 // Hình canvas cần: dấu trên bản đồ, thanh kiên nhẫn, thanh dọc ở cảng.
 bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => /^(dau:|kien-nhan-|doc-|huy-hieu-canh-bao$|khung-phu-nho$)/.test(k)).map(([k, f]) => [k, nhung(f)]));
-for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
+// Icon món đồ để file riêng, main.mjs nạp sau Home.
+const icons = Object.fromEntries(Object.entries(bang.icons).map(([k, f]) => [k, nhung(f)]));
+delete bang.icons;
 const TOI_DA_FILE = 512;
 
 const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
@@ -89,6 +91,7 @@ if (soatDen(bang.images, existsSync(GIU_CO) ? JSON.parse(readFileSync(GIU_CO, 'u
 const docHinh = (ten) => (existsSync(join(WEB, 'anh', ten)) ? readFileSync(join(WEB, 'anh', ten)) : null);
 const { bangAnh, nguon } = gopTrung(bang, docHinh);
 ghi('anh/bang-anh.json', bangAnh);
+ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
 for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
@@ -136,8 +139,8 @@ ghi('vo/ban-tin.json', JSON.stringify({ gio, ...JSON.parse(doc(WEB, 'artifact/ba
 let html = vo;
 html = thay(html, '<script type="module" src="src/main.mjs"></script>', '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>');
 html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử (greybox) trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
-// Nhường đường cho tranh splash (fetchpriority low). Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
-const canTai = file.filter((p) => p.startsWith('src/') || p.startsWith('thu-vien/')).filter((p) => !p.includes('do-toc-do'));
+// Nhường đường cho tranh splash (fetchpriority low). Thư viện 3D nạp sau Home nên không báo trước. Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
+const canTai = file.filter((p) => p.startsWith('src/')).filter((p) => !p.includes('do-toc-do'));
 const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin
 const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
 for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);

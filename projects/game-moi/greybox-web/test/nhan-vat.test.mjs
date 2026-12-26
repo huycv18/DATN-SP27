@@ -9,7 +9,7 @@ import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/
 import { createBuoc, sai } from '../src/nhan-vat/buoc.mjs';
 import { VU_KHI, TAY_SAU, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
 import { veNguoi, mauNguoi, co3d, hinhNguoi } from '../src/render/nguoi.mjs';
-import { oCua, HANG } from '../src/nhan-vat/hinh-2d.mjs';
+import { oCua, HANG, taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { NHAN_VAT, napCaiDat, datCaiDat, datMayCham, chatLuong, nhanVat } from '../src/data/cai-dat.mjs';
 
@@ -240,6 +240,18 @@ test('GD-129: không có 3D, mất ngữ cảnh hay đang nạp thì vẽ bằng
   assert.deepEqual(ve({ nhanVat: null, nguoi2d: hai }), [true, '2D', false, '2D']);
   assert.deepEqual(ve({ nhanVat: bo('3D', { mat: true }), nguoi2d: hai }), [true, '2D', false, '2D'], 'vừa mất WebGL');
   assert.deepEqual(ve({ imageMode: 'khoi', nhanVat: ba, nguoi2d: hai }), [false, undefined, false, undefined]);
+});
+
+test('hình 2D: mở trang chỉ nạp một tấm, tấm chưa về thì không vẽ mà gọi nạp đúng một lần, napDu nạp nốt', async () => {
+  const goi = [];
+  const g = { clearRect() {}, drawImage() {} };
+  const n = await taoHinh2D({ makeCanvas: () => ({ getContext: () => g }), napAnh: async (ten) => { goi.push(ten); return {}; }, dau: 'niamh' });
+  assert.deepEqual(goi, ['niamh-tram-2d']);
+  const ve = (id) => n.ve(g, createCamera(), PL(), 0, { id, bo: 'tram' });
+  assert.deepEqual([ve('niamh'), ve('viet'), ve('viet')], [true, false, false]);
+  await n.napDu();
+  assert.equal(ve('viet'), true);
+  assert.deepEqual(goi.sort(), ['niamh-ngoai-2d', 'niamh-tram-2d', 'viet-ngoai-2d', 'viet-tram-2d']);
 });
 
 test('GD-129: hình 2D chọn đúng hướng và dáng', () => {

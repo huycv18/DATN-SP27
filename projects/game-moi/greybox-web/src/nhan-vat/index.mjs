@@ -22,6 +22,13 @@ export function coTangToc(makeCanvas) {
   return !!gl;
 }
 
+/** Mở sẵn WebGL lúc splash còn che: mở lúc đang chơi có khi khựng tới 0,4 giây. Các cờ khác để mặc định, giống cờ của WebGLRenderer bên dưới. */
+export function moKhung3D(makeCanvas) {
+  const canvas = makeCanvas(2, 2);
+  canvas.getContext('webgl2', { powerPreference: 'low-power' });
+  return canvas;
+}
+
 export const taiAnh = (ten) => new Promise((xong, hong) => {
   const im = new Image();
   im.onload = () => xong(im);
@@ -29,14 +36,15 @@ export const taiAnh = (ten) => new Promise((xong, hong) => {
   im.src = `anh/nhan-vat/${ten}.webp`; // theo trang, như mọi hình khác
 });
 
-export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js'), napAnh = taiAnh, khiMat = () => {} }) {
+const nghi = () => new Promise((xong) => { setTimeout(xong, 16); });
+
+export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu-vien/three.module.js'), napAnh = taiAnh, khiMat = () => {}, canvas = makeCanvas(2, 2) }) {
   let T;
   let gl;
   let mat = false;
   const anh = {};
   try {
     T = await thuVien();
-    const canvas = makeCanvas(2, 2);
     gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     const tens = Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map((bo) => HINH(id, bo)));
     await Promise.all(tens.map(async (ten) => { anh[ten] = await napAnh(ten); }));
@@ -122,8 +130,21 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
-    /** Dựng và vẽ thử sẵn cả hai bộ đồ của một người lúc đang mở game, để lần đầu bước ra ngoài không khựng. */
-    dungSan(id) { NUA = NUA_TRON; for (const bo of ['tram', 'ngoai']) { chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 }); if (bo === 'ngoai') { const m = kho.get(`${id}|ngoai`); for (const g of Object.values(m.sung)) g.visible = true; gl.render(canh, ong); for (const g of Object.values(m.sung)) g.visible = false; } } },
+    /** Dựng và vẽ thử sẵn cả hai bộ đồ của một người, để lần đầu bước ra ngoài không khựng. Chạy lúc Home đã hiện nên chia nhỏ, giữa các đoạn trả lượt cho khung hình. */
+    async dungSan(id) {
+      for (const bo of ['tram', 'ngoai']) {
+        await nghi();
+        const sung = Object.values(lay(id, bo).sung ?? {});
+        await nghi();
+        for (const g of sung) g.visible = true;
+        await gl.compileAsync(canh, ong);
+        await nghi();
+        gl.render(canh, ong);
+        for (const g of sung) g.visible = false;
+        await nghi();
+        chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 });
+      }
+    },
     get mat() { return mat; }, // vừa mất WebGL, chờ dựng lại
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước

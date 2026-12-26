@@ -7,7 +7,7 @@ export const MEO = { // chữ theo strings/strings.tsv
   UI_TIP_04: 'Bấm Tab xem túi đồ, M xem bản đồ',
 };
 /** Mỗi phần chiếm bao nhiêu trên thanh, gần đúng theo số KB phải tải. */
-export const PHAN = { ma: 44, bang: 13, nguoi: 13, home: 9, phong: 1, tram: 20 };
+export const PHAN = { ma: 48, bang: 17, nguoi: 8, home: 7, phong: 1, tram: 19 };
 export const TONG = Object.values(PHAN).reduce((a, b) => a + b, 0);
 const IT_NHAT = 1500; // ms, mở nhanh quá thì tranh chớp một cái rồi mất
 const DOI_MEO = 4000;
