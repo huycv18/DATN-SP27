@@ -1101,3 +1101,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-26, GDM (PROPOSED): Scrapmaw pha 2 quay mặt theo hướng bay, khóa hướng lúc báo trước. Sting Krill được gọi chui ra từ tổ trong 0,5 giây, chưa đánh. Thời gian chết 0,4, 0,5 và 1,5 giây, đồ rơi ngay. Trung tâm trạm sáng đèn khi Xưởng hoạt động (T14b).
 - 2026-12-26, Lead: "Giữ to nhỏ khác nhau, gói Unity đưa lên Drive". Sinh vật cùng loài lệch cỡ hình 0,88 tới 1,12 (LOCKED, thay phần cỡ hình của D-EXP-36). Gói bàn giao Unity khi đóng xong thì tải lên Google Drive.
 - 2026-12-26, Lead: "tôi ko nói là so sánh với Unity nào trong dự án này mà tôi sẽ bàn giao vào 1 dự án repo khác ấy". Gói bàn giao Unity tự đứng được, không gắn với repo The-Novent, bỏ phần so code khỏi gói. Netcode for GameObjects và phiên bản Unity chỉ còn là đề xuất.
+- 2026-12-26, Lead: "Đưa vào hết", về 20 âm đợt 2 (`tools/am-thanh/tao_dot2.py`, trang Nghe-thu-am-dot2.html). Đưa vào game ở bản 130 và vào gói bàn giao Unity.
