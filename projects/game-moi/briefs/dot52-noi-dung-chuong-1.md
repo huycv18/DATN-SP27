@@ -57,3 +57,14 @@ Game chưa có nhạc. Tab AUDIO ASSETS LIST có năm bài MVP. Lead rất khó 
 - Tự tạo bằng mã như SFX, không lấy mẫu của ai, không tải gì từ mạng.
 - Mỗi bài hai bản khác hẳn nhau để so. Trang nghe thử đặt cạnh `Nghe-thu-SFX.html` trên Desktop, có nút bật kèm âm nền và tiếng bộ đẩy để nghe như trong game.
 - Nghe thấy máy móc, đều đều thì nói thẳng, đừng cố trình. Lead chọn rồi mới nối vào game.
+
+## GD-139: ban đêm phải thấy vật cản (Dev 1, bản 127)
+
+Art thấy, Tech Lead bay thử xác nhận, GDM quyết ngày 2026-12-26. Lý do: GDD ghi nhìn một lần phải biết thứ gì chạm được, và ban đêm không mặc định nguy hiểm hơn (D-EXP-54).
+
+- Áp cho mọi vật có va chạm ở lớp chơi: đá, xác tàu, vách, cọc neo. Mức PROPOSED.
+- Độ sáng trung bình của vật ít nhất gấp 1,6 lần nền ngay sau nó, vẫn dưới vật nhặt và Driftlife. Giữ sắc lạnh của đêm.
+- Mép trên sáng hơn một chút cho ra khối, như ánh sáng hắt. Không vẽ viền kín, vì viền ở lớp chơi là dấu của vật nhặt.
+- Giữ nguyên: mảnh trôi, tàu bên dưới, nền trời, đèn mũ, tầm nhìn, ban ngày.
+- Không thêm lớp phủ cả màn: máy không card đang ở 33 ms mỗi khung lúc ra bến.
+- Xong khi: phép kiểm so độ sáng vật cản với lớp dưới, và ba ảnh đêm Gần, Giữa, Xa, mỗi ảnh một vật cản cạnh mảnh trôi.
