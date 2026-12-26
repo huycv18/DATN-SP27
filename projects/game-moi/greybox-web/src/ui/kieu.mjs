@@ -500,4 +500,11 @@ button.the-tiep{cursor:pointer}
 .ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
 .ui-cang-goi{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
+.ui-cang-bang{position:absolute;left:620px;bottom:130px;width:max-content;max-width:900px;display:flex;flex-direction:column;gap:14px;padding:20px 26px;pointer-events:auto}
+.ui-cang-bang .dau-bang{display:flex;justify-content:space-between;gap:32px;font-size:26px;font-weight:700}
+.ui-cang-bang .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ui-cang-bang .ui-nut{min-height:84px;padding:8px 18px}
+.ui-cang-bang svg{display:block;width:128px;height:48px;fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.ui-cang-bang .ui-nut:not(.sang) .song{opacity:.3}
+.ui-cang-bang .dong{text-align:center;font-weight:600}
 `;

@@ -3,6 +3,7 @@
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { SO_TAM, BO_CUC } from './so-tam.mjs';
 import { so, parseKey, price, toWorld, toScreen } from './menu.mjs';
+import { LOAI, taoViec, viTriDiem, thaNap, chonModule } from './dich-vu.mjs';
 import { daBo, xoayBo } from '../tram/index.mjs';
 
 const states = new WeakMap();
@@ -30,6 +31,7 @@ function arrivals(ctx, rng) {
 
 function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
   st.rng = createRng(hashSeed(ctx.game.saveSeed, `trade:${ctx.game.day}`));
+  st.rngViec = st.rng.fork('dich-vu'); // luồng riêng, để số ngẫu nhiên của tàu và đơn không đổi
   st.stage = stage;
   st.tutorial = stage === 'tutorial';
   st.shipSeq = 0;
@@ -53,7 +55,7 @@ function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
     stash: { ...fromStock }, hand: null,
     heat: 0, overheated: false, waste: 0,
     menu: cap, sold: {}, reserved: {},
-    hold: null, prompt: null, report: null,
+    hold: null, prompt: null, board: null, report: null, // board: dock đang mở bảng chẩn đoán
     stats: { goods: 0, tips: 0, services: 0, rp: 0, done: 0, taken: 0, queueLeft: 0, disposed: false, cooled: false, delivered: false, heatStop: 0, wasteStop: 0, counterStop: 0 },
   };
 }
@@ -88,15 +90,22 @@ function placeOrder(ctx, st, ship) {
   t.stats.taken += 1;
   ship.state = 'waiting';
   ship.orderId = order.id;
-  if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PreDeliveryRequestChance')) ship.service = newService(ctx, 'pre');
+  if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PreDeliveryRequestChance')) ship.service = newService(ctx, st, 'pre');
 }
 
-const newService = (ctx, when) => ({ when, state: 'offered', progress: 0, duration: so(ctx, 'ServiceProfile', 'ServiceDuration'), patience: so(ctx, 'PatienceProfile', 'PostServicePatience') });
+// Ba loại ra đều nhau. Loại chưa gặp bao giờ thì ra trước, lần lượt từng loại (B11).
+function newService(ctx, st, when) {
+  const gap = (ctx.game.flags.dichVu ??= {}); // { loại: 'gap' | 'xong' }, theo bản lưu
+  const kind = LOAI.find((k) => !gap[k]) ?? st.rngViec.pick(LOAI);
+  gap[kind] ??= 'gap';
+  return { when, state: 'offered', wait: 0, patience: so(ctx, 'PatienceProfile', 'PostServicePatience'), ...taoViec(st.rngViec, kind) };
+}
 
 function leave(ctx, ship) {
   ship.state = 'undocking';
   ship.timer = so(ctx, 'Ship', 'UndockingDuration');
   ship.service = null;
+  if (ctx.trade.board === ship.dock) ctx.trade.board = null;
 }
 
 function dropOrder(t, order) {
@@ -117,6 +126,8 @@ function serviceDone(ctx, ship) {
   const t = ctx.trade;
   t.stats.services += so(ctx, 'RewardProfile', 'ServiceBaseReward');
   t.stats.rp += so(ctx, 'Reputation', 'ServiceSuccessRP');
+  ctx.game.flags.dichVu = { ...ctx.game.flags.dichVu, [ship.service.kind]: 'xong' };
+  t.board = null;
   if (ship.service.when === 'post') leave(ctx, ship);
   else ship.service = { ...ship.service, state: 'done' };
 }
@@ -142,7 +153,7 @@ function deliver(ctx, st, dock) {
   if (ship.service?.state === 'accepted') {
     ship.service.when = 'post';
   } else if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PostDeliveryRequestChance')) {
-    ship.service = newService(ctx, 'post');
+    ship.service = newService(ctx, st, 'post');
   } else if (st.tutorial) {
     ship.timer = SO_TAM.tutorialStay;
   } else {
@@ -175,6 +186,7 @@ function stepShips(ctx, st, dt) {
   for (const dock of t.docks) {
     const ship = dock.ship;
     if (!ship) continue;
+    if (ship.service?.wait > 0) ship.service.wait -= dt;
     if (ship.state === 'docking' && (ship.timer -= dt) <= 1e-9) placeOrder(ctx, st, ship);
     else if (ship.state === 'waiting') {
       const order = t.orders.find((o) => o.id === ship.orderId);
@@ -288,7 +300,10 @@ function movePlayer(ctx, dt) {
   if (len > 1e-6) xoayBo(ctx, me, moveX, moveZ, dt);
 }
 
-// Chỗ gần nhất trong tầm với.
+const diemHo = (dock) => (dock.ship?.service?.kind === 'hull' && dock.ship.service.state === 'accepted'
+  ? dock.ship.service.diem.flatMap((d, diem) => (d.xong ? [] : [{ kind: 'dock', i: dock.index, diem, ...viTriDiem(dock.index, d.lech) }])) : []);
+
+// Chỗ gần nhất trong tầm với. Điểm hở nằm sát dock nên được xét trước dock.
 function nearSpot(t) {
   const { layout, player } = t;
   const spots = [
@@ -296,13 +311,16 @@ function nearSpot(t) {
     { kind: 'stash', ...layout.stash }, { kind: 'cooling', ...layout.cooling }, { kind: 'waste', ...layout.waste },
     ...layout.docks.map((p, i) => ({ kind: 'dock', i, ...p })),
   ];
-  let best = null;
-  let bestD = SO_TAM.interactRange;
-  for (const s of spots) {
-    const d = Math.hypot(s.x - player.x, s.z - player.z);
-    if (d <= bestD) { best = s; bestD = d; }
-  }
-  return best;
+  const gan = (ds) => {
+    let best = null;
+    let bestD = SO_TAM.interactRange;
+    for (const s of ds) {
+      const d = Math.hypot(s.x - player.x, s.z - player.z);
+      if (d <= bestD) { best = s; bestD = d; }
+    }
+    return best;
+  };
+  return gan(t.docks.flatMap(diemHo)) ?? gan(spots);
 }
 
 // Việc làm được tại chỗ: { type, i, text }. type 'take', 'put', 'stash', 'deliver', 'accept' là bấm, còn lại là giữ.
@@ -324,11 +342,16 @@ function actionAt(ctx, st, spot) {
   const order = t.orders.find((o) => o.id === ship.orderId);
   if (order && t.hand === order.key) return { type: 'deliver', i: spot.i };
   if (ship.service?.state === 'offered') return { type: 'accept', i: spot.i };
-  if (ship.service?.state === 'accepted') return { type: 'service', i: spot.i };
+  if (ship.service?.state === 'accepted') {
+    const { kind } = ship.service;
+    if (kind === 'hull') return spot.diem === undefined ? null : { type: 'service', i: spot.i, kind, diem: spot.diem };
+    return { type: 'service', i: spot.i, kind };
+  }
   return null;
 }
 
 const PHAI_GIU = ['dispose', 'cool', 'reset', 'service'];
+const phaiGiu = (action) => PHAI_GIU.includes(action.type) && action.kind !== 'diag'; // chẩn đoán là bấm và chọn
 
 function stepPlayer(ctx, st, dt) {
   const t = ctx.trade;
@@ -348,20 +371,40 @@ function stepPlayer(ctx, st, dt) {
     }
   }
 
+  // Bước ra khỏi dock là đóng bảng chẩn đoán, dịch vụ vẫn còn đó.
+  if (t.board !== null && (action?.kind !== 'diag' || action.i !== t.board)) t.board = null;
+  if (t.board !== null && ctx.input.slot) { pick(ctx, ctx.input.slot); action = actionAt(ctx, st, nearSpot(t)); }
+
   // Việc phải giữ không đóng chốt: phím thật gửi interact ở bước đầu rồi mới tới interactHeld.
-  if (pressed && action && !PHAI_GIU.includes(action.type)) {
+  if (pressed && action && !phaiGiu(action)) {
     if (action.type === 'take') { t.hand = t.counter[action.i]; t.counter[action.i] = null; }
     else if (action.type === 'put') { t.counter[action.i] = t.hand; t.hand = null; }
     else if (action.type === 'stash') { bump(t.stash, t.hand); t.hand = null; }
     else if (action.type === 'deliver') deliver(ctx, st, action.i);
-    else if (action.type === 'accept') t.docks[action.i].ship.service.state = 'accepted';
+    else if (action.type === 'accept' || action.type === 'service') {
+      const { service } = t.docks[action.i].ship;
+      service.state = 'accepted';
+      if (service.kind === 'diag') t.board = action.i;
+    }
     st.useLatch = true; // nhả E rồi mới làm việc kế
   }
 
-  const kind = held && !st.useLatch && action && PHAI_GIU.includes(action.type) ? action.type : null;
-  if (t.hold && (t.hold.type !== kind || t.hold.i !== action.i)) t.hold = null; // thả giữa chừng thì làm lại từ đầu
+  const kind = held && !st.useLatch && action && phaiGiu(action) ? action.type : null;
+  if (t.hold && (t.hold.type !== kind || t.hold.i !== action.i || t.hold.diem !== action.diem)) { // thả giữa chừng thì làm lại từ đầu
+    const ship = t.docks[t.hold.i]?.ship;
+    if (t.hold.type === 'service' && ship?.service?.kind === 'recharge' && ship.service.muc > 0) {
+      if (action?.type !== 'service' || action.i !== t.hold.i) ship.service.muc = 0; // bước ra giữa chừng, không tính là thả sai
+      else if (thaNap(ship.service, st.rngViec)) serviceDone(ctx, ship);
+    }
+    t.hold = null;
+  }
   if (kind) work(ctx, st, action, dt);
   t.prompt = actionAt(ctx, st, nearSpot(t));
+}
+
+function pick(ctx, n) {
+  const { ship } = ctx.trade.docks[ctx.trade.board];
+  if (chonModule(ship.service, n)) serviceDone(ctx, ship);
 }
 
 function work(ctx, st, action, dt) {
@@ -372,23 +415,21 @@ function work(ctx, st, action, dt) {
     t.hold = { type: 'cool', progress: 1 - t.heat / so(ctx, 'Cooling', 'MaxHeat') };
     return;
   }
-  // Dịch vụ giữ tiến độ trên tàu, nén và mở khóa thì thả ra là làm lại.
-  if (action.type === 'service') {
-    const service = t.docks[action.i].ship.service;
-    service.progress += dt / service.duration;
-    t.hold = { type: 'service', i: action.i, progress: service.progress };
-    if (service.progress >= 1 - 1e-9) {
-      serviceDone(ctx, t.docks[action.i].ship);
-      t.hold = null;
-      st.useLatch = true;
-    }
+  const ship = action.type === 'service' ? t.docks[action.i].ship : null;
+  if (action.kind === 'recharge') { // thanh dâng tới khi thả, thaNap mới xét trúng hay trượt
+    const { service } = ship;
+    if (service.wait <= 0) service.muc = Math.min(1, service.muc + SO_TAM.dichVu.napTocDo * dt);
+    t.hold = { type: 'service', i: action.i, progress: service.muc };
     return;
   }
-  const seconds = action.type === 'dispose' ? so(ctx, 'Waste', 'DisposalDuration') : so(ctx, 'DockReset', 'ResetInteractionDuration');
-  t.hold ??= { type: action.type, i: action.i, progress: 0 };
+  const seconds = ship ? SO_TAM.dichVu.vaGiay : action.type === 'dispose' ? so(ctx, 'Waste', 'DisposalDuration') : so(ctx, 'DockReset', 'ResetInteractionDuration');
+  t.hold ??= { type: action.type, i: action.i, diem: action.diem, progress: 0 };
   t.hold.progress += dt / seconds;
   if (t.hold.progress < 1 - 1e-9) return;
-  if (action.type === 'dispose') { t.waste = Math.max(0, t.waste - SO_TAM.wasteRemoved); t.stats.disposed = true; }
+  if (ship) {
+    ship.service.diem[action.diem].xong = true;
+    if (ship.service.diem.every((d) => d.xong)) serviceDone(ctx, ship);
+  } else if (action.type === 'dispose') { t.waste = Math.max(0, t.waste - SO_TAM.wasteRemoved); t.stats.disposed = true; }
   else t.docks[action.i].needsReset = false;
   t.hold = null;
   st.useLatch = true;
@@ -423,7 +464,7 @@ function close(ctx, st) {
     lost, leftover, disposed: stats.disposed, cooled: stats.cooled, delivered: stats.delivered,
     cause: causes[0][1] >= 1 ? `${causes[0][0]} ${Math.round(causes[0][1])} giây` : null,
   };
-  Object.assign(t, { state: 'report', counter: [null, null, null], stash: {}, hand: null, hold: null, prompt: null, orders: [], queue: [] });
+  Object.assign(t, { state: 'report', counter: [null, null, null], stash: {}, hand: null, hold: null, prompt: null, board: null, orders: [], queue: [] });
   t.fab = { loaded: {}, job: null, blocked: [] };
   for (const dock of t.docks) Object.assign(dock, { ship: null, needsReset: false });
   ctx.events.emit('trade:end', { tally: stats.goods + stats.tips + stats.services, rp: stats.rp, sold: { ...t.sold }, leftover, report: t.report });
@@ -434,6 +475,12 @@ export function init(ctx) {
   states.set(ctx, st);
   ctx.trade = null;
   ctx.events.on('trade:start', (data) => { if (ctx.game) start(ctx, st, data ?? {}); });
+  // Giao diện bấm chuột vào module, hoặc đóng bảng: { pick: 1..6 } | { dong: true }
+  ctx.events.on('trade:board', ({ pick: n, dong }) => {
+    if (ctx.trade?.state !== 'open' || ctx.trade.board === null) return;
+    if (dong) ctx.trade.board = null;
+    else pick(ctx, n);
+  });
 }
 
 export function step(ctx, dt) {

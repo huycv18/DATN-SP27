@@ -2,6 +2,7 @@
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
 import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
+import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
 import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
 import { anhVat, anhMan } from '../ui/hinh-vat.mjs';
@@ -12,6 +13,7 @@ const CAO_CHU = 28;
 const HANG_DOI = 4;        // HCH-13: hàng đợi tối đa 4 ô nhìn thấy
 export const TAU = { TA01: 'Loose Bolt', TA02: 'Tàu vội' };
 const PHIM_NHAN = 'E';
+export const DICH_VU = { recharge: 'Nạp năng lượng', hull: 'Vá vỏ', diag: 'Chẩn đoán' }; // strings.tsv lbl.svc.*
 export const PHIM_TU_CHOI = 'R'; // ux-ui.md 2.9, input.mjs gửi ctx.input.decline
 
 // ---- Hình riêng từng món: đa giác trong ô -1..1, y xuống dưới ----
@@ -88,14 +90,20 @@ export function moHinhVat(ctx) {
     const dv = s.service;
     const hien = dv?.state === 'offered' || dv?.state === 'accepted';
     const canh = p?.i === i && (p.type === 'accept' || p.type === 'service');
+    const nhan = dv?.state === 'accepted';
+    const diem = dv?.diem?.map((d, k) => ({ ...viTriDiem(i, d.lech), xong: d.xong, gan: nhan && canh && p.diem === k }));
+    const daVa = diem?.filter((d) => d.xong).length;
     return {
       i, ten: TAU[s.type] ?? 'Tàu lạ', dangDung: s.state === 'waiting' || s.state === 'done',
       don: don ? { ...mon(ctx, don.key), giay: Math.ceil(don.patience), ti: Math.max(0, don.patience / don.patienceMax) } : null,
       dichVu: hien ? {
-        trangThai: dv.state === 'offered' ? 'Được mời' : 'Đã nhận',
-        nhan: dv.state === 'accepted', canh,
+        loai: dv.kind, ten: DICH_VU[dv.kind], sai: dv.wait > 0,
+        trangThai: dv.wait > 0 ? (dv.kind === 'diag' ? 'Chưa đúng, thử lại' : 'Trượt, thử lại') : diem ? (nhan ? `Đã vá ${daVa}/${diem.length}` : `${diem.length} điểm hở`) : nhan ? 'Đã nhận' : 'Được mời',
+        nhan, canh, diem,
         tien: `+${so(ctx, 'RewardProfile', 'ServiceBaseReward')} Tally`,
-        tienDo: dv.state === 'accepted' ? Math.min(1, dv.progress) : null,
+        tienDo: nhan && diem ? daVa / diem.length : null,
+        nap: nhan && canh && dv.kind === 'recharge' ? { muc: dv.muc, vung: vungSang(dv) } : null,
+        moBang: t.board === i,
         // Trước giao dùng chung thanh của đơn. Sau giao mới có đồng hồ riêng (G35, G36).
         rieng: dv.when === 'post' && s.state === 'done'
           ? { giay: Math.ceil(dv.patience), ti: Math.max(0, dv.patience / so(ctx, 'PatienceProfile', 'PostServicePatience')) } : null,
@@ -338,6 +346,7 @@ function phim(g, x, y, k) {
 
 const THE_DON = 300;
 const THE_VIEC = 280;
+const THE_DV = 340;
 
 function theDon(g, x, y, tau) {
   const { don } = tau;
@@ -351,19 +360,75 @@ function theDon(g, x, y, tau) {
   thanhKienNhan(g, x + 16, y + 108, THE_DON - 52, don.ti);
 }
 
-export const caoTheDichVu = (d) => 72 + (d.rieng ? 24 : 0) + (d.nhan ? 24 : 0) + (d.canh ? 40 : 0);
+// Hình riêng từng dịch vụ, nét vẽ trong ô -1..1: tia điện, tấm vỏ nứt, nhịp tín hiệu.
+const NET_DV = {
+  recharge: { kin: true, ve: [[[0.25, -1], [-0.65, 0.15], [-0.05, 0.15], [-0.25, 1], [0.65, -0.2], [0.05, -0.2]]] },
+  hull: { ve: [[[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8], [-0.8, -0.8]], [[0.15, -0.8], [-0.2, -0.25], [0.25, 0.1], [-0.1, 0.45]]] },
+  diag: { ve: [[[-1, 0.1], [-0.55, 0.1], [-0.25, -0.85], [0.15, 0.85], [0.4, 0.1], [1, 0.1]]] },
+};
+function netDichVu(g, x, y, r, loai, mau) {
+  const { ve, kin } = NET_DV[loai];
+  g.beginPath();
+  for (const ds of ve) ds.forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r)));
+  if (kin) { g.closePath(); g.fillStyle = mau; g.fill(); return; }
+  g.strokeStyle = mau;
+  g.lineWidth = Math.max(3, r * 0.22);
+  g.lineJoin = 'round';
+  g.stroke();
+}
+function dia(g, x, y, r, vien) {
+  g.fillStyle = MAU.nen;
+  g.strokeStyle = vien;
+  g.lineWidth = 4;
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+}
+
+// Điểm hở: vết nứt trong vòng đỏ, tới gần thì vòng to và cam. Vá xong: dấu kiểm trong vòng xanh.
+function veDiem(g, x, y, d) {
+  const r = d.gan ? 24 : 19;
+  dia(g, x, y, r, d.xong ? MAU.dat : d.gan ? MAU.amber : NGUY);
+  g.strokeStyle = d.xong ? MAU.dat : MAU.chu;
+  g.beginPath();
+  (d.xong ? [[-0.5, 0], [-0.1, 0.4], [0.5, -0.4]] : [[0.1, -0.65], [-0.25, -0.15], [0.25, 0.1], [-0.1, 0.65]])
+    .forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r)));
+  g.stroke();
+}
+
+// Thanh nạp: vùng sáng có hai vạch cao hơn thanh, nhìn hình cũng biết chứ không chỉ màu.
+function thanhNap(g, x, y, w, { muc, vung }) {
+  const cao = 20;
+  g.fillStyle = MAU.vien;
+  g.fillRect(x, y, w, cao);
+  const [a, b] = vung.map((v) => x + w * v);
+  g.fillStyle = MAU.dat;
+  g.fillRect(a, y, b - a, cao);
+  g.fillStyle = MAU.amber;
+  g.fillRect(x, y + 5, w * kep(muc, 0, 1), cao - 10);
+  g.fillStyle = MAU.chu;
+  for (const v of [a, b]) g.fillRect(v - 2, y - 6, 4, cao + 12);
+}
+
+const coHang = (d) => d.canh || (d.nhan && d.loai === 'hull');
+export const caoTheDichVu = (d) => 72 + (d.rieng ? 24 : 0) + (d.tienDo !== null ? 24 : 0) + (coHang(d) ? 40 : 0);
 function theDichVu(g, x, y, d) {
-  nen(g, x, y, THE_VIEC, caoTheDichVu(d), d.canh ? MAU.amber : null);
-  chu(g, 'Tàu nhờ sửa', x + 16, y + 22, { dam: 700 });
-  chu(g, d.tien, x + THE_VIEC - 16, y + 22, { canh: 'right' });
-  chu(g, d.trangThai, x + 16, y + 50, { mau: MAU.chuPhu });
-  if (d.rieng) chu(g, `${d.rieng.giay} giây`, x + THE_VIEC - 16, y + 50, { canh: 'right', mau: nac(d.rieng.ti) === 1 ? NGUY : MAU.chu });
+  nen(g, x, y, THE_DV, caoTheDichVu(d), d.canh ? MAU.amber : null);
+  netDichVu(g, x + 28, y + 23, 11, d.loai, MAU.amber);
+  chu(g, d.ten, x + 50, y + 22, { dam: 700 });
+  chu(g, d.tien, x + THE_DV - 16, y + 22, { canh: 'right' });
+  chu(g, d.trangThai, x + 16, y + 50, { mau: d.sai ? NGUY : MAU.chuPhu });
+  if (d.rieng) chu(g, `${d.rieng.giay} giây`, x + THE_DV - 16, y + 50, { canh: 'right', mau: nac(d.rieng.ti) === 1 ? NGUY : MAU.chu });
   let yy = y + 70;
-  if (d.rieng) { thanhKienNhan(g, x + 16, yy, THE_VIEC - 52, d.rieng.ti); yy += 24; }
-  if (d.nhan) { thanhNgang(g, x + 16, yy, THE_VIEC - 32, d.tienDo); yy += 24; }
-  if (!d.canh) return;
+  if (d.rieng) { thanhKienNhan(g, x + 16, yy, THE_DV - 52, d.rieng.ti); yy += 24; }
+  if (d.tienDo !== null) { thanhNgang(g, x + 16, yy, THE_DV - 32, d.tienDo); yy += 24; }
+  if (!coHang(d)) return;
   yy += 14;
-  if (d.nhan) { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, 'để làm', x + 62 + w, yy); return; }
+  if (d.nhan) {
+    if (!d.canh) chu(g, 'Đến điểm hở sát tàu', x + 16, yy);
+    else if (d.moBang) chu(g, 'Đang xem bảng', x + 16, yy);
+    else if (d.loai === 'diag') { phim(g, x + 16, yy, 'E'); chu(g, 'Mở bảng', x + 52, yy); }
+    else { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, d.loai === 'hull' ? 'để vá' : 'thả ở vùng sáng', x + 62 + w, yy); }
+    return;
+  }
   phim(g, x + 16, yy, 'E');
   chu(g, 'Nhận', x + 52, yy, { mau: MAU.amber, dam: 700 });
   phim(g, x + 136, yy, PHIM_TU_CHOI);
@@ -464,7 +529,16 @@ export function veChuCang(g, cam, ctx, tauO) {
     const s = at(tauO[i]);
     const { don, viec } = CHO_THE[i];
     if (tau.don) theDon(g, trongMan(s.x + don[0], THE_DON), trongCao(s.y + don[1], 132), tau);
-    if (tau.dichVu) theDichVu(g, trongMan(s.x + viec[0], THE_VIEC), trongCao(s.y + viec[1], caoTheDichVu(tau.dichVu)), tau.dichVu);
+    if (tau.dichVu) theDichVu(g, trongMan(s.x + viec[0], THE_DV), trongCao(s.y + viec[1], caoTheDichVu(tau.dichVu)), tau.dichVu);
+  });
+
+  // Dấu dịch vụ trên đầu tàu và các điểm hở trên thân.
+  m.tau.forEach((tau, i) => {
+    if (!tau?.dichVu) return;
+    const s = at(tauO[i], 1.5);
+    dia(g, s.x, s.y, 28, MAU.amber);
+    netDichVu(g, s.x, s.y, 15, tau.dichVu.loai, MAU.chu);
+    for (const d of tau.dichVu.diem ?? []) { const q = at(d, 0.35); veDiem(g, q.x, q.y, d); }
   });
 
   // Lời thoại nằm đúng chỗ thẻ đơn vừa giao xong.
@@ -484,6 +558,12 @@ export function veChuCang(g, cam, ctx, tauO) {
   // Người chơi: lời nhắc trên đầu. Món đang cầm thì hình trên tay đã nói đủ.
   const dau = at(t.player, 1);
   const y = dau.y - 0.3 * k - 36; // trên đỉnh đầu, không che người
+  const nap = m.tau.map((tau) => tau?.dichVu?.nap).find(Boolean);
+  if (nap) {
+    const x = trongMan(dau.x - 160, 320);
+    nen(g, x, y - 30, 320, 60);
+    thanhNap(g, x + 20, y - 10, 280, nap);
+  }
   if (m.nhac) {
     g.font = phongCanvas('vua', 'rat');
     const w = rongChu(g, m.nhac.chu, 24) + (m.nhac.phim ? 44 : 8) + 24;

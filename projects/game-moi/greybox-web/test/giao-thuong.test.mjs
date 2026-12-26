@@ -3,6 +3,8 @@ import { test, assert, gan, busGia } from './khung.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { huongCang } from './bot.mjs';
 import { products, planMenu, price, stageOf, toWorld, toScreen } from '../src/trade/menu.mjs';
+import { LOAI, taoViec, viTriDiem, vungSang } from '../src/trade/dich-vu.mjs';
+import { createRng } from '../src/core/rng.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 
 const DT = 1 / 50;
@@ -125,27 +127,202 @@ test('máy nóng lên, đầy khay thì đứng; làm mát và nén thì chạy 
   assert.equal(t.stats.disposed, true);
 });
 
-test('dịch vụ: nhận rồi giữ 6 giây được 20 Tally, từ chối thì không phạt', () => {
+// Phiên giai đoạn 2, tàu đầu tiên đang chờ hàng và mời một dịch vụ loại kind.
+function coDichVu(kind, { when = 'pre', them = {} } = {}) {
   const ctx = tao({ flags: { disposed: true, cooled: true } });
   assert.equal(stageOf(ctx), 2);
   const t = mo(ctx, [{ key: 'CGO-101', qty: 10 }]);
   cho(ctx, () => t.orders.length === 1);
-  const ship = t.docks[t.orders[0].dock].ship;
-  ship.service = { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 25 };
-  toi(ctx, t.layout.docks[ship.dock]);
-  bam(ctx);
-  assert.equal(ship.service.state, 'accepted');
-  chay(ctx, 6 / DT, { interactHeld: true });
-  assert.equal(t.stats.services, 20);
-  assert.equal(ship.service.state, 'done');
-  ship.service = { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 25 };
+  const dock = t.orders[0].dock;
+  const { ship } = t.docks[dock];
+  const rieng = { recharge: { muc: 0, tam: 0.75 }, hull: { diem: [-1.5, 0.5, 1.5].map((lech) => ({ lech, xong: false })) }, diag: { loi: 4, sai: 0 } }[kind];
+  ship.service = { kind, when, state: 'offered', wait: 0, patience: 25, ...rieng, ...them };
+  t.orders[0].patience = t.orders[0].patienceMax = 999; // đủ giờ để thử thao tác
+  if (when === 'post') { t.reserved = {}; t.orders.length = 0; Object.assign(ship, { state: 'done', orderId: null }); }
+  toi(ctx, t.layout.docks[dock]);
+  return { ctx, t, ship, dock, xa: () => { toi(ctx, t.layout.fab); chay(ctx); }, gan: () => { toi(ctx, t.layout.docks[dock]); chay(ctx); } };
+}
+const nhanDv = (d) => { bam(d.ctx); assert.equal(d.ship.service.state, 'accepted'); };
+const giuE = (ctx, giay) => chay(ctx, Math.round(giay / DT), { interactHeld: true });
+
+test('Nạp năng lượng: thả trong vùng sáng được 20 Tally, thả sai chờ 0,5 giây và đổi vùng, bước ra thì về 0', () => {
+  const d = coDichVu('recharge');
+  const { ctx, t } = d;
+  nhanDv(d);
+  giuE(ctx, 1);
+  gan(t.docks[d.dock].ship.service.muc, 0.4, 1e-6);
+  gan(t.hold.progress, 0.4, 1e-6);
+  chay(ctx);
+  let dv = d.ship.service;
+  assert.deepEqual([dv.state, dv.muc, dv.wait > 0], ['accepted', 0, true], 'thả non là trượt');
+  assert.notEqual(dv.tam, 0.75);
+  assert.ok(dv.tam >= 0.6 && dv.tam <= 0.85);
+  giuE(ctx, 0.4);
+  assert.equal(dv.muc, 0, 'đang nghỉ thì thanh chưa dâng');
+  giuE(ctx, 5);
+  assert.equal(dv.muc, 1, 'giữ quá thì đầy thanh, chờ thả');
+  chay(ctx);
+  assert.equal(dv.muc, 0, 'đầy thanh cũng là trượt');
+  chay(ctx, 30);
+  giuE(ctx, 1);
+  d.xa();
+  assert.deepEqual([dv.muc, dv.wait <= 0, dv.state], [0, true, 'accepted'], 'bước ra giữa chừng không tính là thả sai');
+  d.gan();
+  dv.tam = 0.75;
+  giuE(ctx, 0.75 / 0.4);
   const rp = t.stats.rp;
-  chay(ctx, 5, { recallHeld: true });
-  assert.equal(ship.service.state, 'offered', 'F là về trạm, không từ chối');
-  chay(ctx, 1, { decline: true });
-  assert.equal(ship.service.state, 'declined');
-  assert.equal(t.stats.rp, rp);
+  chay(ctx);
+  assert.deepEqual([t.stats.services, t.stats.rp, d.ship.service.state, d.ship.state], [20, rp + 1, 'done', 'waiting']);
+  assert.equal(ctx.game.flags.dichVu.recharge, 'xong');
 });
+
+test('Vá vỏ: vá thứ tự tùy ý, đứng giữa dock không vá được, điểm đã vá giữ nguyên khi rời ra', () => {
+  const d = coDichVu('hull');
+  const { ctx, t, ship, dock } = d;
+  nhanDv(d);
+  const dv = ship.service;
+  assert.equal(t.prompt, null, 'đứng ở giữa dock thì phải bước tới điểm hở');
+  const va = (k, giay) => { toi(ctx, viTriDiem(dock, dv.diem[k].lech)); chay(ctx); giuE(ctx, giay); chay(ctx); };
+  va(2, 1.22);
+  assert.deepEqual(dv.diem.map((x) => x.xong), [false, false, true]);
+  va(0, 0.8);
+  assert.equal(dv.diem[0].xong, false, 'thả sớm thì điểm đó làm lại');
+  d.xa();
+  chay(ctx, 50);
+  assert.deepEqual(dv.diem.map((x) => x.xong), [false, false, true]);
+  va(0, 1.22);
+  assert.equal(t.stats.services, 0);
+  va(1, 1.22);
+  assert.deepEqual([t.stats.services, ship.service.state], [20, 'done']);
+});
+
+test('Chẩn đoán: nhận là mở bảng, chọn sai chờ 0,5 giây, đóng hay bước ra thì bấm E mở lại, chuột và phím như nhau', () => {
+  const d = coDichVu('diag');
+  const { ctx, t, ship, dock } = d;
+  nhanDv(d);
+  assert.equal(t.board, dock);
+  chay(ctx, 1, { slot: 2 });
+  assert.deepEqual([ship.service.sai, ship.service.wait > 0, ship.service.state], [2, true, 'accepted']);
+  chay(ctx, 1, { slot: 4 });
+  assert.equal(ship.service.state, 'accepted', 'đang nghỉ thì chưa nhận lựa chọn');
+  chay(ctx, 30);
+  ctx.events.emit('trade:board', { dong: true });
+  assert.equal(t.board, null);
+  chay(ctx, 1, { slot: 4 });
+  assert.equal(ship.service.state, 'accepted', 'bảng đóng thì phím số không làm gì');
+  bam(ctx);
+  assert.equal(t.board, dock);
+  d.xa();
+  assert.equal(t.board, null, 'bước ra là đóng bảng');
+  d.gan();
+  bam(ctx);
+  ctx.events.emit('trade:board', { pick: 5 });
+  assert.equal(ship.service.sai, 5);
+  chay(ctx, 30);
+  ctx.events.emit('trade:board', { pick: 4 });
+  assert.deepEqual([t.stats.services, ship.service.state, t.board], [20, 'done', null]);
+  const phim = coDichVu('diag');
+  nhanDv(phim);
+  chay(phim.ctx, 1, { slot: 4, interact: true, interactHeld: true });
+  assert.deepEqual([phim.t.stats.services, phim.ship.service.state], [20, 'done']);
+});
+
+test('bảng B10, cả ba loại: từ chối và hết giờ, trước giao và sau giao', () => {
+  for (const kind of LOAI) {
+    let d = coDichVu(kind);
+    let rp = d.t.stats.rp;
+    chay(d.ctx, 5, { recallHeld: true });
+    assert.equal(d.ship.service.state, 'offered', 'F là về trạm, không từ chối');
+    chay(d.ctx, 1, { decline: true });
+    assert.deepEqual([d.ship.service.state, d.ship.state, d.t.stats.rp, d.t.stats.services], ['declined', 'waiting', rp, 0], `${kind}: từ chối trước giao`);
+
+    d = coDichVu(kind);
+    nhanDv(d);
+    rp = d.t.stats.rp;
+    d.t.orders[0].patience = 0.1;
+    chay(d.ctx, 10);
+    assert.deepEqual([d.ship.state, d.t.stats.rp], ['undocking', rp - 4], `${kind}: hết kiên nhẫn trước giao chỉ trừ phần đơn`);
+    assert.equal(d.t.board, null);
+
+    d = coDichVu(kind, { when: 'post' });
+    rp = d.t.stats.rp;
+    chay(d.ctx, 1, { decline: true });
+    assert.deepEqual([d.ship.state, d.t.stats.rp], ['undocking', rp], `${kind}: từ chối sau giao`);
+
+    d = coDichVu(kind, { when: 'post', them: { patience: 1 } });
+    chay(d.ctx, 60);
+    assert.deepEqual([d.ship.state, d.t.stats.rp], ['undocking', rp], `${kind}: không bấm gì như từ chối`);
+
+    d = coDichVu(kind, { when: 'post', them: { patience: 1 } });
+    nhanDv(d);
+    chay(d.ctx, 60);
+    assert.deepEqual([d.ship.state, d.t.stats.rp, d.t.stats.services, d.t.board], ['undocking', rp - 2, 0, null], `${kind}: đã nhận mà hết giờ`);
+  }
+});
+
+test('ra dịch vụ: ba loại đầu mỗi loại một lần, sau đó đều nhau, điểm hở cách ít nhất 1 u và tới được, luồng số của tàu và đơn không đổi', () => {
+  const dem = { recharge: 0, hull: 0, diag: 0 };
+  const rng = createRng(5);
+  for (let k = 0; k < 3000; k++) dem[rng.pick(LOAI)]++;
+  for (const k of LOAI) assert.ok(Math.abs(dem[k] / 3000 - 1 / 3) < 0.04, `${k} ${dem[k]}`);
+  const soDiem = new Set();
+  for (let k = 0; k < 300; k++) {
+    const { diem } = taoViec(rng, 'hull');
+    soDiem.add(diem.length);
+    diem.slice(1).forEach((x, i) => assert.ok(x.lech - diem[i].lech >= 1));
+    const nap = taoViec(rng, 'recharge');
+    assert.ok(nap.tam >= 0.6 && nap.tam <= 0.85);
+    const { loi } = taoViec(rng, 'diag');
+    assert.ok(loi >= 1 && loi <= 6);
+  }
+  assert.deepEqual([...soDiem].sort(), [2, 3, 4]);
+
+  // Chạy nhiều phiên trên cùng một bản lưu, ghi loại theo thứ tự ra.
+  const flags = { disposed: true, cooled: true };
+  const loai = [];
+  const tau = [];
+  for (let day = 4; day < 14; day++) {
+    const ctx = tao({ flags, day });
+    const t = mo(ctx, MENU);
+    const da = new Set();
+    let n = 0;
+    while (t.state === 'open' && n++ < 20000) {
+      chay(ctx);
+      for (const { ship } of t.docks) if (ship?.service && !da.has(ship.id)) { da.add(ship.id); loai.push(ship.service.kind); }
+      if (n === 2000) tau.push(t.orders.map((o) => [o.key, o.patienceMax]));
+    }
+  }
+  assert.deepEqual(loai.slice(0, 3), LOAI);
+  // Không có dịch vụ thì đơn vẫn y hệt: việc của dịch vụ lấy số từ luồng riêng.
+  const ctx = tao({ flags: { disposed: true, cooled: true, dichVu: { recharge: 'xong', hull: 'xong', diag: 'xong' } }, day: 4 });
+  const t = mo(ctx, MENU);
+  chay(ctx, 2000);
+  assert.deepEqual(t.orders.map((o) => [o.key, o.patienceMax]), tau[0]);
+
+  const di = tao();
+  mo(di, MENU);
+  for (const i of [0, 1, 2]) for (const lech of [-1.5, -0.5, 0.5, 1.5]) {
+    const p = viTriDiem(i, lech);
+    Object.assign(di.trade.player, toWorld(-1.6, 0));
+    const tam = Math.hypot(p.x - di.trade.layout.docks[i].x, p.z - di.trade.layout.docks[i].z);
+    for (let k = 0; k < 400; k++) { const me = di.trade.player; const x = p.x - me.x; const z = p.z - me.z; const xa = Math.hypot(x, z); if (xa < 0.7) break; chay(di, 1, { moveX: x / xa, moveZ: z / xa }); }
+    assert.ok(Math.hypot(p.x - di.trade.player.x, p.z - di.trade.player.z) <= 1.1, `dock ${i + 1} điểm ${lech}, cách tâm ${tam.toFixed(1)}`);
+  }
+});
+
+// Làm dịch vụ bằng đúng phím của người chơi.
+function lamDichVu(ctx, dock, dv) {
+  const t = ctx.trade;
+  const nhip = ctx.tick % 6 === 0;
+  const diem = dv.state === 'accepted' && dv.kind === 'hull' ? dv.diem.find((d) => !d.xong) : null;
+  const dich = diem ? viTriDiem(dock.index, diem.lech) : t.layout.docks[dock.index];
+  const d = Math.hypot(dich.x - t.player.x, dich.z - t.player.z);
+  if (diem ? d > 0.6 : huongCang(t.player, dich)) return diem && Math.hypot(t.player.x - t.layout.docks[dock.index].x, t.player.z - t.layout.docks[dock.index].z) < 2.2 ? { moveX: (dich.x - t.player.x) / d, moveZ: (dich.z - t.player.z) / d } : huongCang(t.player, t.layout.docks[dock.index]) ?? {};
+  if (dv.state === 'offered' || (dv.kind === 'diag' && t.board === null)) return { interact: nhip, interactHeld: nhip };
+  if (dv.kind === 'diag') return { slot: nhip ? 1 + ((ctx.tick / 6) % 6) : 0 };
+  if (!t.hold && nhip) return {}; // nhả E sau khi nhận hay sau mỗi điểm
+  return dv.kind === 'recharge' && dv.muc >= vungSang(dv)[0] + 0.05 ? {} : { interactHeld: true };
+}
 
 // Máy chơi: đi bằng phím, dọn khi cần, giao đơn gấp nhất.
 function mayChoi(ctx) {
@@ -162,7 +339,7 @@ function mayChoi(ctx) {
     const ket = t.docks.find((d) => d.needsReset);
     const dv = t.docks.find((d) => d.ship?.service && ['offered', 'accepted'].includes(d.ship.service.state));
     if (o) dich = L.counter[t.counter.indexOf(o.key)];
-    else if (ket) { dich = L.docks[ket.index]; giu = true; } else if (dv) { dich = L.docks[dv.index]; giu = dv.ship.service.state === 'accepted'; }
+    else if (ket) { dich = L.docks[ket.index]; giu = true; } else if (dv) return lamDichVu(ctx, dv, dv.ship.service);
   }
   if (!dich) return {};
   const h = huongCang(t.player, dich);
@@ -236,7 +413,7 @@ test('bốn luật dịch vụ của GDM: trước giao đồng hồ đơn vẫn
   cho(ctx, () => t.orders.length === 1);
   const order = t.orders[0];
   const ship = t.docks[order.dock].ship;
-  ship.service = { when: 'pre', state: 'accepted', progress: 0, duration: 6, patience: 25 };
+  ship.service = { kind: 'recharge', when: 'pre', state: 'accepted', wait: 0, muc: 0, tam: 0.75, patience: 25 };
   const truoc = order.patience;
   chay(ctx, 2 / DT);
   gan(truoc - order.patience, 2, 1e-6);
@@ -271,12 +448,13 @@ test('bấm E rồi giữ: nén, làm mát, làm dịch vụ chạy được. Nh
   assert.ok(t.heat < 80, `nhiệt ${t.heat.toFixed(1)}`);
 
   const ship = t.docks[t.orders[0].dock].ship;
-  ship.service = { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 25 };
+  ship.service = { kind: 'recharge', when: 'pre', state: 'offered', wait: 0, muc: 0, tam: 0.75, patience: 25 };
   toi(ctx, t.layout.docks[ship.dock]);
   bamGiu(ctx, 2);
   assert.equal(ship.service.state, 'accepted');
-  assert.equal(ship.service.progress, 0, 'còn giữ từ lúc nhận thì chưa làm');
-  bamGiu(ctx, 6.1);
+  assert.equal(ship.service.muc, 0, 'còn giữ từ lúc nhận thì chưa làm');
+  bamGiu(ctx, 0.75 / 0.4);
+  chay(ctx, 1);
   assert.equal(ship.service.state, 'done');
 });
 

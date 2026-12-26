@@ -66,7 +66,7 @@ export function createInput(target, { toCanvas, canvas } = {}) {
     if (BLOCKED.has(e.code)) e.preventDefault();
     if (!e.repeat && !down.has(e.code)) {
       for (const [name, codes] of Object.entries(PRESSED)) if (codes.includes(e.code)) latched[name] = true;
-      const digit = /^(?:Digit|Numpad)([1-4])$/.exec(e.code);
+      const digit = /^(?:Digit|Numpad)([1-6])$/.exec(e.code); // 5 và 6 chỉ dùng ở bảng chẩn đoán của Cảng
       if (digit) latched.slot = Number(digit[1]);
     }
     down.add(e.code);

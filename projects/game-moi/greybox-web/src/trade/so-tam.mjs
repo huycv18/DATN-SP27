@@ -11,7 +11,23 @@ export const SO_TAM = {
   tutorialProduct: 'CGO-101',
   tutorialStay: 1,         // log-gdm-tu-quyet 145: giây tàu hướng dẫn đậu thêm sau khi giao, chỉ ở phiên hướng dẫn
   firstShipRatio: 0.3,     // TẠM (TBD-24): tàu đầu tới trong 30% khoảng chia đầu
+  // Ba dịch vụ, B9.5 đến B9.7 (PROTOTYPE). Chỗ ghi GD-137 là số GDM điền (PROPOSED).
+  dichVu: {
+    nghiKhiSai: 0.5,       // RetryDelay, WrongSelectionDelay: giây chờ sau khi sai
+    napTocDo: 0.4,         // ChargeFillSpeed: thanh mỗi giây
+    napTamTu: 0.6,         // GD-137: tâm vùng sáng, mỗi lần một chỗ
+    napTamDen: 0.85,
+    napRong: 0.18,         // ChargeTargetWidth
+    diemItNhat: 2,         // MinDamagePoints
+    diemNhieuNhat: 4,      // MaxDamagePoints
+    vaGiay: 1.2,           // RepairDurationPerPoint
+    choDiem: [-1.5, -0.5, 0.5, 1.5], // GD-137: chỗ có thể hở dọc mép dock, cách nhau 1 u
+    diemNgoaiMep: 0.15,    // TẠM: điểm nằm ngoài mép sàn, trên thân tàu
+    soModule: 6,           // DisplayedModuleCount
+    nhipTinHieu: 2,        // GD-137 SignalUpdateRate: lần đổi mỗi giây
+  },
 };
+export const HUONG_DOCK = [[0, 1], [1, 0], [0, -1]]; // hướng ra khỏi sàn của ba dock, theo u v
 
 // B13: trục máy sang dock chạy theo +X, tức lên bên phải màn. u là trục X, v là trục Z (lên bên trái màn).
 // Toạ độ và quãng cách là TẠM (TBD-20, TBD-24), đo lại bằng greybox.

@@ -2,6 +2,7 @@
 // Chữ, thẻ và thanh bám theo vật: cang-hud.mjs. HUD ở mép màn: src/ui/man/cang.mjs.
 // Hình khối và màu ở file này là PROPOSED, chỉ để nhìn ra việc nào ở đâu.
 import { so, toWorld, toScreen, parseKey } from '../trade/menu.mjs';
+import { HUONG_DOCK as OUT } from '../trade/so-tam.mjs';
 import { createCamera } from '../core/camera.mjs';
 import { footprint } from './hinh.mjs';
 import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
@@ -21,7 +22,6 @@ const PORT_SIZE = 6.5; // cỡ khung cố định, không theo Camera.Size hay c
 const FLOOR = '#2A3454';
 const GRID = '#3A466B';
 const SHIPS = { TA01: '#C8873C', TA02: '#7A8FC0' };
-const OUT = [[0, 1], [1, 0], [0, -1]]; // hướng ra khỏi sàn của ba dock, theo u v
 const FAR = 5; // tàu vào và ra đi quãng này
 
 const box = (x, z, w, d, rotDeg = 0) => footprint({ shape: 'box', x, z, w, d, rotDeg }); // cạnh w song song trục X
@@ -39,7 +39,7 @@ const uvOf = (p) => { const { u, v } = toScreen(p.x, p.z); return [u, v]; };
 
 // Chỗ của việc đang được nhắc, để khoanh vòng.
 export function promptSpot(layout, prompt) {
-  if (!prompt) return null;
+  if (!prompt || prompt.diem !== undefined) return null; // điểm hở có dấu riêng trên thân tàu
   const { type, i } = prompt;
   if (type === 'take' || type === 'put') return layout.counter[i];
   if (type === 'stash') return layout.stash;
@@ -227,7 +227,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
-  if (t.hold) {
+  if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng
     const s = cam.toScreen(me.x, me.z, 0.5);
     holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);
   }

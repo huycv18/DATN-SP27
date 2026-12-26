@@ -2,10 +2,12 @@
 // Đơn, máy, nhiệt, chất thải, thẻ tại chỗ bám theo vật nên vẽ trên canvas: src/render/cang-hud.mjs.
 //   moHinh(ctx, giay, nho) -> mô hình | null   (null: không trong phiên)
 //   capNhatCang(ctx, giay)   gọi mỗi khung hình lúc ở cảng
-import { el } from '../bo.mjs';
+import { el, phim } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
 import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
+import { SO_TAM } from '../../trade/so-tam.mjs';
+import { giamChuyenDong, giamNhapNhay } from '../../data/cai-dat.mjs';
 
 export const id = 'cang';
 export const hud = true;
@@ -19,6 +21,40 @@ const tenGon = (ctx, key) => {
   return `${productName(ctx, productId)}${star === null ? '' : star === 0 ? ' ✕ chết' : ` ${star}★`}`;
 };
 
+// Lần đầu gặp mỗi loại dịch vụ: một câu cách làm (strings.tsv hint.svc.*). Làm xong một lần thì thôi.
+export const CACH_LAM = {
+  recharge: 'Giữ E, thả khi thanh vào vùng sáng',
+  hull: 'Đến từng điểm hở sát tàu, giữ E để vá',
+  diag: 'Chọn module khác hình, nhấp lệch nhịp',
+};
+function dichVuMoi(ctx) {
+  const t = ctx.trade;
+  const p = t.prompt;
+  const xa = (i) => Math.hypot(t.layout.docks[i].x - t.player.x, t.layout.docks[i].z - t.player.z);
+  const [moi] = t.docks.map((d) => ({ i: d.index, v: d.ship?.service }))
+    .filter(({ i, v }) => v && (v.state === 'accepted' || (v.state === 'offered' && p?.type === 'accept' && p.i === i)) && ctx.game.flags?.dichVu?.[v.kind] !== 'xong')
+    .sort((a, b) => xa(a.i) - xa(b.i)); // nhận hai tàu thì chỉ việc của tàu đang đứng gần
+  return moi ? CACH_LAM[moi.v.kind] : null;
+}
+
+/** Bảng chẩn đoán, null khi không mở. Module lỗi khác hình sóng và sáng lệch nhịp. Giảm chuyển động thì đứng yên, còn khác hình. */
+export function moHinhBang(ctx) {
+  const t = ctx.trade;
+  const { ship } = t.docks[t.board] ?? {};
+  const dv = ship?.service;
+  if (dv?.kind !== 'diag') return null;
+  const don = t.orders.find((o) => o.id === ship.orderId);
+  const chan = Math.floor(t.time * SO_TAM.dichVu.nhipTinHieu) % 2 === 0;
+  const tinh = giamChuyenDong() || giamNhapNhay();
+  return {
+    giay: `${Math.max(0, Math.ceil((don ?? dv).patience))} giây`, cho: dv.wait > 0,
+    o: Array.from({ length: SO_TAM.dichVu.soModule }, (_, i) => {
+      const la = i + 1 === dv.loi;
+      return { la, sang: tinh || chan !== la, sai: dv.wait > 0 && dv.sai === i + 1 };
+    }),
+  };
+}
+
 // Việc nên làm ngay, một dòng. Phiên hướng dẫn chỉ từng bước, phiên thường chỉ nói khi có gì đang kẹt.
 function goiY(ctx) {
   const t = ctx.trade;
@@ -30,6 +66,8 @@ function goiY(ctx) {
     if (t.counter.includes(don.key)) return 'Hàng đã ra quầy. Tới quầy, bấm E để lấy';
     return 'Fabricator tự chế theo đơn. Chờ hàng ra quầy';
   }
+  const moi = dichVuMoi(ctx);
+  if (moi) return moi;
   if (t.overheated) return 'Máy quá nhiệt: tới chỗ Làm mát, giữ E';
   if (t.fab.blocked.includes('khay chất thải đầy')) return 'Khay chất thải đầy: tới khay, giữ E để nén';
   if (t.fab.blocked.includes('quầy đầy')) return 'Quầy đầy: lấy bớt hàng đi giao hoặc cất vào ô cất';
@@ -66,6 +104,7 @@ export function moHinh(ctx, giay = 0, nho = {}) {
       return { ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết', het: con1 <= 0 };
     })),
     goiY: goiY(ctx),
+    bang: moHinhBang(ctx),
   };
 }
 
@@ -75,7 +114,38 @@ const chu = (e, v) => {
   e.hidden = !s;
 };
 
-export function taoHudCang() {
+const SONG = { deu: 'M4 24q12-32 24 0t24 0 24 0 24 0 24 0', la: 'M4 24h18l8-20 10 38 10-38 10 38 10-38 8 20h46' };
+// Sáu nút giữ nguyên phần tử, chỉ đổi lớp: vẽ lại theo nhịp nhấp thì cú bấm chuột bị mất.
+function taoBang(chon) {
+  const giay = el('b');
+  const dong = el('div', 'dong');
+  const o = Array.from({ length: SO_TAM.dichVu.soModule }, (_, i) => {
+    const song = el('span', 'song');
+    const b = el('button', 'ui-nut', [phim(String(i + 1)), song]);
+    b.type = 'button';
+    b.setAttribute('aria-label', `Module ${i + 1}`);
+    b.addEventListener('mousedown', (e) => e.preventDefault()); // không giữ focus, để Space và Enter không bấm lại
+    b.addEventListener('click', () => chon(i + 1));
+    return { b, song, la: null };
+  });
+  const goc = el('div', 'ui-tam ui-cang-bang', [el('div', 'dau-bang', [el('span', null, 'Module nào có tín hiệu lạ?'), giay]), el('div', 'luoi', o.map((x) => x.b)), dong]);
+  goc.capNhat = (mo) => {
+    goc.hidden = !mo;
+    if (!mo) return;
+    chu(giay, mo.giay);
+    chu(dong, mo.cho ? 'Chưa đúng, thử lại' : 'Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi');
+    dong.classList.toggle('ui-chu-nguy', mo.cho);
+    mo.o.forEach((m, i) => {
+      const x = o[i];
+      if (x.la !== m.la) { x.la = m.la; x.song.innerHTML = `<svg viewBox="0 0 128 48"><path d="${m.la ? SONG.la : SONG.deu}"/></svg>`; }
+      x.b.classList.toggle('sang', m.sang);
+      x.b.classList.toggle('nguy', m.sai);
+    });
+  };
+  return goc;
+}
+
+export function taoHudCang(chon = () => {}) {
   const gio = el('div', 'ui-to');
   const ngung = el('div');
   const goi = el('div', 'ui-tam ui-cang-goi');
@@ -89,7 +159,8 @@ export function taoHudCang() {
   const ds = el('div', 'ds');
   const menu = el('div', 'ui-tam ui-cang-menu', ds);
 
-  const goc = el('div', 'ui-hud-man', [menu, giua, phai, goi]);
+  const bang = taoBang(chon);
+  const goc = el('div', 'ui-hud-man', [menu, giua, phai, goi, bang]);
   let menuCu = '';
 
   goc.capNhat = (mo) => {
@@ -102,6 +173,7 @@ export function taoHudCang() {
     chu(cong, mo.cong);
     chu(cho, mo.cong ? null : mo.cho); // một hàng: vừa cộng tiền thì chữ tàu chờ nhường chỗ
     chu(goi, mo.goiY);
+    bang.capNhat(mo.bang);
     const s = JSON.stringify(mo.menu);
     if (s === menuCu) return;
     menuCu = s;
@@ -128,8 +200,15 @@ export function capNhatCang(ctx, giay) {
   if (typeof document === 'undefined' || !ctx.render?.canvas) return false;
   let s = noi.get(ctx);
   if (!s) {
-    s = { e: taoHudCang(), nho: {}, goi: false };
+    s = { e: taoHudCang((pick) => ctx.events.emit('trade:board', { pick })), nho: {}, goi: false };
     noi.set(ctx, s);
+    // Bảng chẩn đoán đang mở thì Esc đóng bảng, không mở Tạm dừng.
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Escape' || s.e.hidden || ctx.game?.where !== 'port' || (ctx.trade?.board ?? null) === null || ctx.debug?.paused) return;
+      e.preventDefault();
+      e.stopPropagation();
+      ctx.events.emit('trade:board', { dong: true });
+    }, true);
     lopChung(ctx.render.canvas).hud.append(s.e);
     // Khung nào không ở cảng thì không được gọi, HUD ẩn theo.
     ctx.render.addOverlay(() => {
@@ -149,6 +228,7 @@ const GOC = {
 export const mau = {
   'Chờ tàu': { ...GOC, goiY: 'Chờ tàu đầu tiên' },
   'Hướng dẫn': { ...GOC, menu: [{ ten: 'Hàng phế liệu', con: 'Hết suất', het: true }], goiY: 'Fabricator tự chế theo đơn. Chờ hàng ra quầy' },
+  'Bảng chẩn đoán': { ...GOC, goiY: CACH_LAM.diag, bang: { giay: '18 giây', cho: true, o: [0, 1, 2, 3, 4, 5].map((i) => ({ la: i === 4, sang: i !== 4, sai: i === 1 })) } },
   'Cuối phiên, đủ thứ': {
     gio: 'Còn 0:08', gap: true, ngung: 'Ngừng nhận tàu', tally: 'Tally 1284', cong: '+262 Tally', cho: 'Tàu chờ ngoài: 3',
     menu: [{ ten: 'Hàng nước tinh khiết', con: '12/20', het: false }, { ten: 'Hàng đồ Trái Đất', con: 'Hết suất', het: true },

@@ -10,7 +10,8 @@ import { napC1 } from '../src/data/chuong-1.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
 import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH } from '../src/render/cang-hud.mjs';
+import { datCaiDat } from '../src/data/cai-dat.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -44,6 +45,7 @@ function mo(ctx, menu) {
 const chay = (ctx, n = 1, input = {}) => { for (let i = 0; i < n; i++) { ctx.input = { moveX: 0, moveZ: 0, ...input }; trade.step(ctx, DT); } };
 const cho = (ctx, dk) => { let i = 0; while (!dk() && i++ < 20000) chay(ctx); assert.ok(dk(), 'chờ quá lâu'); };
 const dungO = (ctx, p) => { Object.assign(ctx.trade.player, { x: p.x, z: p.z }); chay(ctx); };
+const DV = { recharge: () => ({ kind: 'recharge', muc: 0, tam: 0.75 }), hull: () => ({ kind: 'hull', diem: [-1.5, 0.5].map((lech) => ({ lech, xong: false })) }), diag: () => ({ kind: 'diag', loi: 3, sai: 0 }) };
 const THUONG = [{ key: 'CGO-101', qty: 6 }, { key: 'CGO-103', qty: 4 }];
 
 // Canvas giả: ghi lại chữ đã vẽ, mọi lệnh khác bỏ qua.
@@ -103,7 +105,7 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
   const ctx = tao();
   const t = mo(ctx, THUONG);
   t.docks.forEach((d, i) => {
-    d.ship = { id: 90 + i, type: 'TA02', state: 'waiting', orderId: 90 + i, timer: 0, service: { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 10 } };
+    d.ship = { id: 90 + i, type: 'TA02', state: 'waiting', orderId: 90 + i, timer: 0, service: { ...DV.hull(), when: 'pre', state: 'offered', wait: 0, patience: 10 } };
   });
   t.orders = [0, 1, 2].map((i) => ({ id: 90 + i, dock: i, shipId: 90 + i, key: 'CGO-101', patience: 20, patienceMax: 40 }));
   for (const dock of [0, 1, 2]) {
@@ -116,6 +118,58 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
       assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
     }));
   }
+});
+
+test('dịch vụ trên màn: ba loại có hình riêng, thẻ nói đúng việc, lần đầu có một dòng cách làm, khớp strings.tsv', () => {
+  const chuoi = Object.fromEntries(readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/).map((d) => d.split('\t')));
+  const viec = { recharge: 'thả ở vùng sáng', hull: 'Đến điểm hở sát tàu', diag: 'Đang xem bảng' };
+  for (const kind of Object.keys(DV)) {
+    const ctx = tao();
+    ctx.game.flags = { disposed: true, cooled: true };
+    const t = mo(ctx, THUONG);
+    cho(ctx, () => t.orders.length > 0);
+    const { dock } = t.orders[0];
+    t.docks[dock].ship.service = { ...DV[kind](), when: 'pre', state: 'offered', wait: 0, patience: 25 };
+    assert.notEqual(cang.moHinh(ctx).goiY, cang.CACH_LAM[kind], 'chưa tới gần thì chưa chỉ');
+    dungO(ctx, t.layout.docks[dock]);
+    assert.equal(cang.moHinh(ctx).goiY, cang.CACH_LAM[kind]);
+    assert.equal(chuoi[`hint.svc.${kind}`], cang.CACH_LAM[kind]);
+    assert.equal(chuoi[`lbl.svc.${kind}`], DICH_VU[kind]);
+    chay(ctx, 1, { interact: true, interactHeld: true });
+    chay(ctx);
+    const chu = chuTrenCanh(ctx).map((r) => r.s);
+    for (const s of [DICH_VU[kind], viec[kind]]) assert.ok(chu.includes(s), `${kind}: ${chu.join(' | ')}`);
+    ctx.game.flags.dichVu = { [kind]: 'xong' };
+    assert.notEqual(cang.moHinh(ctx).goiY, cang.CACH_LAM[kind], 'đã làm xong một lần thì thôi chỉ');
+  }
+});
+
+test('bảng chẩn đoán: module lỗi khác hình và sáng lệch nhịp, 2 lần mỗi giây, bật Giảm chuyển động vẫn còn khác hình', () => {
+  const ctx = tao();
+  ctx.game.flags = { disposed: true, cooled: true };
+  const t = mo(ctx, THUONG);
+  cho(ctx, () => t.orders.length > 0);
+  assert.equal(cang.moHinh(ctx).bang, null);
+  const { dock } = t.orders[0];
+  t.docks[dock].ship.service = { ...DV.diag(), when: 'pre', state: 'offered', wait: 0, patience: 25 };
+  dungO(ctx, t.layout.docks[dock]);
+  chay(ctx, 1, { interact: true, interactHeld: true });
+  const nhip = [0.1, 0.4, 0.6, 1.1].map((s) => { t.time = 100 + s; return cang.moHinhBang(ctx).o; });
+  for (const o of nhip) { assert.deepEqual(o.map((m) => m.la), [1, 2, 3, 4, 5, 6].map((i) => i === 3)); assert.ok(o.every((m) => m.sang !== o[2].sang || m.la)); }
+  assert.deepEqual(nhip.map((o) => o[0].sang), [true, true, false, true]);
+  datCaiDat({ giamChuyenDong: true });
+  assert.ok(cang.moHinhBang(ctx).o.every((m) => m.sang));
+  assert.equal(cang.moHinhBang(ctx).o.filter((m) => m.la).length, 1);
+  datCaiDat({ giamChuyenDong: null });
+  chay(ctx, 1, { slot: 1 });
+  assert.deepEqual([cang.moHinhBang(ctx).cho, cang.moHinhBang(ctx).o[0].sai], [true, true]);
+});
+
+test('phím số 5 và 6 tới được bảng chẩn đoán', () => {
+  const cua = new EventTarget();
+  const doc = createInput(cua);
+  cua.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }), { code: 'Digit6' }));
+  assert.equal(doc.read(createCamera()).slot, 6);
 });
 
 test('cảnh cảng: tàu trượt vào từ ngoài rồi đứng sát mép sàn, vòng nhắc nằm đúng chỗ làm việc', () => {
@@ -135,7 +189,7 @@ test('phím từ chối dịch vụ: thẻ hiện R, bấm R từ chối, giữ 
   cho(ctx, () => t.orders.length > 0);
   const dock = t.orders[0].dock;
   const tau = t.docks[dock].ship;
-  tau.service = { when: 'pre', state: 'offered', progress: 0, duration: 6, patience: 25 };
+  tau.service = { ...DV.recharge(), when: 'pre', state: 'offered', wait: 0, patience: 25 };
   dungO(ctx, t.layout.docks[dock]);
   const chu = chuTrenCanh(ctx).map((r) => r.s);
   assert.ok(chu.includes('R') && chu.includes('Từ chối') && !chu.includes('F'), chu.join(' | '));
