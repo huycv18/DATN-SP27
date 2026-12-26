@@ -411,7 +411,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (!prof?.FloatCell) return [];
     const art = manhArt();
     const out = [];
-    for (const m of manhQuanh(prof, map, cam.x, cam.z, time, { still: giamChuyenDong(), nua: chatLuong() === 'nhe' })) {
+    for (const m of manhQuanh(prof, map, cam.x, cam.z, time, { still: giamChuyenDong(), nua: chatLuong() === 'nhe', itXa: caiDat.mayCham() })) { // không card: khu Xa vượt trần thời gian vẽ
       const list = art[m.khu].length ? art[m.khu] : art[0];
       const entry = list[Math.floor(m.art * list.length)];
       const canvas = entry && nuongManh(entry, prof);
@@ -1290,7 +1290,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const seen = visibleLayer('L2') && c.decor.L2 ? (c.map?.sights ?? []).filter((s) => s.kind === 'Silhouette' || raiNay > 0.5) : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
       const rai = (v) => (v.piece.landmark ? 1 : raiNay);
-      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) { if (night && s.player) soiDuoi(cam, s, d, he, prof); drawShadow(cam, { ...d, weight: d.weight * he * (s.player ? 1 : 0.45), x: s.x, z: s.z, width: s.width }, prof); } }; // đàn đậm như người thì không tìm ra bóng mình
+      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) { if (night && s.player) soiDuoi(cam, s, d, he, prof); drawShadow(cam, { ...d, weight: d.weight * he * (s.player ? 1 : lop === 'SAN' ? 0.29 : 0.45), x: s.x, z: s.z, width: s.width }, prof); } }; // đàn đậm như người thì không tìm ra bóng mình; trên sàn sát chân đàn còn nhạt hơn
       drawPieces(cam, layers.L4 ?? [], rai);
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
@@ -1322,7 +1322,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.night = 0;
       }
       // Bến đã có anhSang.bong đổ bóng theo đèn: bóng sàn mờ đi theo để không thành hai bóng.
-      veBong('SAN', 0.65 * (1 - (noiSang?.phan('BEN-EMBER') ?? 0))); // sàn sát chân: đậm đủ hệ số thì đen đặc như lỗ thủng
+      veBong('SAN', 1 - (noiSang?.phan('BEN-EMBER') ?? 0));
       veBong('TAU', 1 - (noiSang?.phan('BEN-EMBER') ?? 0)); // sau sàn tranh: vẽ trước thì hành lang đè mất bóng
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.

@@ -431,8 +431,8 @@ const bam = (a, b, c) => {
 const XA_MANH = 15; // u theo chỗ camera: nửa đường chéo màn cộng một mảnh, đã chia parallax
 const KHU = ['Near', 'Mid', 'Far'];
 
-/** Các mảnh quanh camera (cx, cz). x, z đã tính parallax và trôi. still: đứng yên. nua: chỉ giữ một nửa. */
-export function manhQuanh(prof, map, cx, cz, time, { still = false, nua = false } = {}) {
+/** Các mảnh quanh camera (cx, cz). x, z đã tính parallax và trôi. still: đứng yên. nua: giữ một nửa. itXa: khu Xa giữ một phần tư. */
+export function manhQuanh(prof, map, cx, cz, time, { still = false, nua = false, itXa = false } = {}) {
   const O = prof.FloatCell;
   const f = prof.Parallax;
   const seed = (map?.seed ?? 0) * 16;
@@ -444,7 +444,7 @@ export function manhQuanh(prof, map, cx, cz, time, { still = false, nua = false 
       const qx = (i + 0.15 + 0.7 * r(1)) * O;
       const qz = (j + 0.15 + 0.7 * r(2)) * O;
       const khu = Math.max(0, KHU.indexOf(map?.areas ? khuTai(map, qx, qz)?.id : 'Near'));
-      if (r(3) >= prof.FloatChance[khu] || (nua && r(4) < 0.5)) continue;
+      if (r(3) >= prof.FloatChance[khu] || (nua && r(4) < 0.5) || (itXa && KHU[khu] === 'Far' && r(4) < 0.75)) continue;
       const w = 0.15 + 0.15 * r(5); // rad/s. Biên độ chọn để tốc độ trôi không quá MaxDriftSpeed.
       const troi = still ? 0 : ((prof.MaxDriftSpeed * 0.8) / w) * Math.sin(t * w + 6.28 * r(6));
       const huong = 6.28 * r(7);

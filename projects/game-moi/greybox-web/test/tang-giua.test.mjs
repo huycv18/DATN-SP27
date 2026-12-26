@@ -45,6 +45,10 @@ test('mảnh trôi không quá 0,3 u mỗi giây, Giảm chuyển động đứn
   let [du, nua] = [0, 0];
   for (let x = 0; x < 600; x += 30) { du += manhQuanh(L2, map, x, 0, 0).length; nua += manhQuanh(L2, map, x, 0, 0, { nua: true }).length; }
   assert.ok(nua > du * 0.35 && nua < du * 0.65, `${nua}/${du}`);
+  const xa = { seed: 5, areas: [{ id: 'Far', rings: [[[-1e4, -1e4], [1e4, -1e4], [1e4, 1e4], [-1e4, 1e4]]] }] };
+  let [giu, it] = [0, 0];
+  for (let x = 0; x < 600; x += 30) { giu += manhQuanh(L2, xa, x, 0, 0, { nua: true }).length; it += manhQuanh(L2, xa, x, 0, 0, { nua: true, itXa: true }).length; }
+  assert.ok(it > giu * 0.3 && it < giu * 0.7, `${it}/${giu}`);
 });
 
 test('bóng: sàn tranh, rồi mảnh trôi, rồi tàu lớn, khoảng không thì không có bóng', async () => {

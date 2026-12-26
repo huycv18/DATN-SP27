@@ -47,3 +47,14 @@ Số bóng hiện tại ở độ sâu 4,5 u là đậm 15%, quá nhạt trên n
 - Tổng 16 mảnh dưới 400 KB, mở ra dưới 8 MB.
 
 Dev thay hình và bỏ phủ màu xanh, giữ nguyên cách rải và trôi. Mảnh phải đục, không nhìn xuyên thấy tàu phía sau. Đêm khu Giữa vẫn phải thấy mảnh.
+
+## Còn lại sau 122
+
+GDM duyệt mảnh trôi ART-82 ngày 2026-12-26. Hai chỗ chấp nhận, chưa sửa:
+
+- Khu Giữa ban đêm: khối tiền cảnh đứng đúng chỗ bóng rơi thì mất bóng.
+- Bóng đổi mặt khó thấy lúc bay nhanh.
+
+Máy không card: khu Xa chỉ giữ một phần tư số mảnh (nửa của mức Nhẹ máy) để giảm thời gian vẽ.
+
+Chưa kiểm: bay 30 giây từ bến tới khu Gần gặp ít nhất hai đàn sinh vật lớp sâu.
