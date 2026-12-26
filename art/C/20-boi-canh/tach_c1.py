@@ -178,16 +178,31 @@ def huong(ma="C1"):
         return [mot(l, [nhom], t) for l in nhom["children"]], goc_tranh, (info["width"], info["height"])
 
 
+DAI = 0  # thiếu RAM thì đặt số hàng mỗi dải, ví dụ 256: phóng và kiểm theo từng dải ngang. 0 là làm một lần
+
+
+def cac_dai(cao):
+    return [(j, min(cao, j + (DAI or cao))) for j in range(0, cao, DAI or cao)]
+
+
+def phong_dai(lay, rong, cao, hop, hang, j0, j1):
+    """Hàng j0 tới j1 của ảnh phóng rong x cao. lay(a, b): hàng a tới b của ảnh vào, ảnh vào có hang hàng."""
+    ty = (hop[3] - hop[1]) / cao; a, b = hop[1] + j0 * ty, hop[1] + j1 * ty; r0, r1 = max(0, int(a) - 4), min(hang, int(np.ceil(b)) + 4)
+    return np.asarray(Image.fromarray(lay(r0, r1).astype(np.float32)).resize((rong, j1 - j0), Image.BICUBIC, box=(hop[0], a - r0, hop[2], b - r0)))
+
+
 def lop(ten, rgb, al, **k):
     """Cắt gọn rồi phóng lên 108 px mỗi u."""
     ys, xs = np.where(al > .004)
     x0, y0, x1, y1 = max(0, xs.min() - 2), max(0, ys.min() - 2), min(CO[0], xs.max() + 3), min(CO[1], ys.max() + 3)
     X0, Y0, X1, Y1 = (round((v + LE[i % 2]) * TL) for i, v in enumerate((x0, y0, x1, y1)))
     # cắt dư 2 px mỗi bên để khung lấy mẫu không bị kẹp ở mép, kẹp là hình lệch nửa px
-    q = np.pad(np.dstack([rgb, al * 255])[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2], [(max(0, 2 - y0), max(0, y1 + 2 - CO[1])), (max(0, 2 - x0), max(0, x1 + 2 - CO[0])), (0, 0)], mode="edge").astype(np.float32)
-    hop = tuple(v / TL - w + 2 for v, w in zip((X0, Y0, X1, Y1), (x0 + LE[0], y0 + LE[1]) * 2))
-    kenh = [np.asarray(Image.fromarray(q[..., i]).resize((X1 - X0, Y1 - Y0), Image.BICUBIC, box=hop)) for i in range(4)]
-    return dict(ten=ten, anh=Image.fromarray(np.uint8(np.clip(np.dstack(kenh), 0, 255).round())), x=X0, y=Y0, **k)
+    cot, dong = np.clip(np.arange(x0 - 2, x1 + 2), 0, CO[0] - 1), np.clip(np.arange(y0 - 2, y1 + 2), 0, CO[1] - 1); hop = tuple(v / TL - w + 2 for v, w in zip((X0, Y0, X1, Y1), (x0 + LE[0], y0 + LE[1]) * 2))
+    ra = np.empty((Y1 - Y0, X1 - X0, 4), np.uint8)
+    for i in range(4):  # từng kênh một cho nhẹ bộ nhớ
+        lay = lambda a, b: rgb[..., i][np.ix_(dong[a:b], cot)] if i < 3 else al[np.ix_(dong[a:b], cot)] * 255
+        for j0, j1 in cac_dai(Y1 - Y0): ra[j0:j1, :, i] = np.clip(phong_dai(lay, X1 - X0, Y1 - Y0, hop, len(dong), j0, j1), 0, 255).round()
+    return dict(ten=ten, anh=Image.fromarray(ra), x=X0, y=Y0, **k)
 
 
 def dung(ra, soi=None):

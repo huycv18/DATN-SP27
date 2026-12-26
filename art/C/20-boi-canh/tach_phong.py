@@ -139,23 +139,23 @@ def soi(ma, ra):
 
 def dung(ma, ra, soi_=None):
     sys.path.insert(0, str(D.parents[2] / "art/tools/file-ve")); import file_ve as FV
-    p = PHONG[ma]; G, can, d = nap(ma); (w, h), TL = T.CO, T.TL; dn = T.den_sang(G).astype(np.float32); P = G * (1 - .5 * dn[..., None]); S = G - P; ms = mat_na(ma, G, d)
-    x0, y0, x1, y1 = p["hat"]; q = P[y0 + d[1]:y1 + d[1], x0 + d[0]:x1 + d[0]]; q = q - np.dstack([nd.gaussian_filter(q[..., i], 4, mode="reflect") for i in range(3)]); q = np.concatenate([q, q[:, ::-1]], 1); q = np.concatenate([q, q[::-1]], 0); hat = np.tile(q, (h // q.shape[0] + 1, w // q.shape[1] + 1, 1))[:h, :w].astype(np.float32) * .5
+    p = PHONG[ma]; G, can, d = nap(ma); (w, h), TL = T.CO, T.TL; dn = T.den_sang(G.astype(np.float32)).astype(np.float32); P = np.empty(G.shape, np.float32); [np.multiply(G[..., i], 1 - .5 * dn, out=P[..., i], casting="unsafe") for i in range(3)]; ms = mat_na(ma, G, d)
+    x0, y0, x1, y1 = p["hat"]; q = P[y0 + d[1]:y1 + d[1], x0 + d[0]:x1 + d[0]]; q = q - np.dstack([nd.gaussian_filter(q[..., i], 4, mode="reflect") for i in range(3)]); q = np.concatenate([q, q[:, ::-1]], 1); q = np.concatenate([q, q[::-1]], 0); hat = q.astype(np.float32) * .5
     mem = lambda m: nd.gaussian_filter(nd.binary_dilation(m).astype(np.float32), .7); moi = lambda m, n: nd.binary_erosion(m, iterations=n)
     trong = np.zeros((h, w), bool); mt = np.asarray(Image.open(D / f"gpt/dan-{ma.split('-')[0]}-phong.png").convert("L")) > 127; trong[d[1]:d[1] + mt.shape[0], d[0]:d[0] + mt.shape[1]] = mt
     for m in ms.values(): trong |= nd.binary_dilation(m, iterations=3)
     san_ = T.dac([can(*q) for q in E.hinh8(ma.split("-")[0], .1)]) & trong; che = np.zeros((h, w), bool)
     for m in ms.values(): che |= m
-    che = nd.binary_dilation(che, iterations=4); A = P
-    ys, xs = np.nonzero(trong); z = np.s_[max(0, ys.min() - 40):ys.max() + 41, max(0, xs.min() - 40):xs.max() + 41]; A = P.copy(); a = A[z]      # chỉ tính trong khung phòng cho đỡ bộ nhớ
-    for v in (san_[z], (trong & ~san_)[z]): a = np.where(v[..., None], T.lap(a, moi(v & ~che[z], 2), v & che[z], hat[z]), a).astype(np.float32)
-    A[z] = a; B = P.copy(); k = nd.distance_transform_edt(~moi(~trong[z], 3), return_distances=False, return_indices=True); B[z] = P[z][k[0], k[1]]; lop = lambda t, m, rgb=P: T.lop(t, rgb, mem(m))      # vành dưới chân vách: lấy điểm ngoài vách gần nhất
+    che = nd.binary_dilation(che, iterations=4)
+    ys, xs = np.nonzero(trong); z = np.s_[max(0, ys.min() - 40):ys.max() + 41, max(0, xs.min() - 40):xs.max() + 41]; Pz = P[z].copy(); a = Pz; hat = hat[np.ix_(np.arange(z[0].start, z[0].start + a.shape[0]) % hat.shape[0], np.arange(z[1].start, z[1].start + a.shape[1]) % hat.shape[1])]      # chỉ tính trong khung phòng. P[z] mượn làm chỗ để sàn đã lấp rồi vỏ ngoài, cắt lớp xong thì trả lại
+    for v in (san_[z], (trong & ~san_)[z]): a = np.where(v[..., None], T.lap(a, moi(v & ~che[z], 2), v & che[z], hat), a).astype(np.float32)
+    k = nd.distance_transform_edt(~moi(~trong[z], 3), return_distances=False, return_indices=True); Bz = Pz[k[0], k[1]]; del k, hat; lop = lambda t, m, rgb=P: T.lop(t, rgb, mem(m))      # vành dưới chân vách: lấy điểm ngoài vách gần nhất
     mn = ~moi(trong, 12) & (True if BO is None else ~BO)
     if SAN_RIENG is not None:      # kẽ hở giữa sàn và vách: đưa xuống lớp ngoài cho khỏi lọt nền đen
         kin_ = SAN_RIENG.copy()
         for m in ms.values(): kin_ |= m
-        ke = nd.binary_dilation(trong & ~moi(kin_, 2), iterations=3); B = np.where((ke & trong)[..., None], P, B); mn |= ke
-    ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", mn, B)])]; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong if SAN_RIENG is None else trong & SAN_RIENG, A)])]; l1 = []
+        ke = nd.binary_dilation(trong & ~moi(kin_, 2), iterations=3); Bz = np.where((ke & trong)[z][..., None], Pz, Bz); mn |= ke
+    P[z] = Bz; ngoai = [dict(ten="Vỏ, nóc và bờ xác tàu", con=[lop("Hình", mn, P)])]; P[z] = a; san = [dict(ten=f"{ma.split('-')[0]} nền", con=[lop("Hình", trong if SAN_RIENG is None else trong & SAN_RIENG, P)])]; P[z] = Pz; del a, Bz, Pz; l1 = []
     if san[0]["ten"] in KHUAT: san[0]["con"].insert(0, lop("Bậu cửa", *KHUAT[san[0]["ten"]]))
     if MEP:
         ramp = np.clip(nd.distance_transform_edt(np.pad(~BO | ke if BO is not None else np.ones((h, w), bool), 1))[1:-1, 1:-1] / MEP, 0, 1).astype(np.float32); n_ = ngoai[0]["con"][0]; al = n_["anh"].getchannel("A"); rr = np.asarray(Image.fromarray(ramp).resize(T.GIAY, Image.BILINEAR))[n_["y"]:n_["y"] + al.height, n_["x"]:n_["x"] + al.width]; n_["anh"].putalpha(Image.fromarray(np.uint8(np.asarray(al) * rr)))
@@ -165,10 +165,11 @@ def dung(ma, ra, soi_=None):
         if t == "Bàn holo" and "Holo bãi vỡ" in ms: con.insert(0, lop("Holo bãi vỡ", ms["Holo bãi vỡ"]))
         if t in KHUAT: con.append(lop("Phần khuất", *KHUAT[t]))
         (l1 if n == "L1" else san).append(dict(ten=f"{t} {c}".strip(), con=con))
-    dong_ = []; co = S.max(2) > 1.2; al = S.max(2) / 255; mau = S / np.maximum(S.max(2), 1e-3)[..., None] * 255; sang = []
+    del P; dong_ = []; dn *= .5; manh = G.max(2) * dn; co = manh > 1.2; al = manh / 255; mau = np.dstack([G[..., i] * dn / np.maximum(manh, 1e-3) * np.float32(255) for i in range(3)]); del manh; sang = []
     for t, m in [*ms.items(), ("sàn và vách", trong), ("ngoài vách", ~trong)]:
         q = co & (nd.binary_dilation(m, iterations=4) if t in ms else m); co = co & ~q
         if q.sum() > 60: sang.append(T.lop(f"Đèn {t[0].lower() + t[1:]}", mau, np.where(q, al, 0), hoa_tron="Linear Dodge"))
+    del mau, al, co, dn
     if (f := D / f"gpt/{ma}/dong/bang.json").exists():      # đèn chớp, hơi rò của bản hỏng: ánh cộng, không nằm trong tranh gốc
         for ten, ks in json.loads(f.read_text("utf8")):
             con = []
@@ -178,19 +179,31 @@ def dung(ma, ra, soi_=None):
     kin = dict(ten="(thả hình vào nhóm này)", anh=mc, x=mx - 12, y=my - 12, hien=False); Q = dict(hoa_tron="Pass Through")
     hd = [dict(ten="Người cao 1 u", anh=ng, x=mx - ng.width // 2, y=my - 100, khoa=True, hien=False), dict(ten="Ranh phòng", anh=rp, x=0, y=0, khoa=True, hien=False), dict(ten="Mốc {};{}".format(*p["moc"]), anh=mc, x=mx - 12, y=my - 12, khoa=True)]
     cay = [dict(ten="Hướng dẫn (không xuất)", khoa=True, con=hd), dict(ten="L0 Tiền cảnh", con=[kin], **Q), dict(ten="Ánh sáng", con=dong_ + sang[::-1], **Q), dict(ten="L1 Đồ", con=l1[::-1], **Q), dict(ten="Sàn", con=san[::-1], **Q), dict(ten="Ngoài vách", con=ngoai, **Q), *[dict(ten=t, con=[kin], **Q) for t in ("L2 Gần", "L3 Giữa", "L4 Xa")]]
-    del B; to = np.zeros((T.GIAY[1], T.GIAY[0], 3), np.float32); phu = np.zeros(to.shape[:2])      # kiểm: ghép lại phải ra tranh gốc
-    for n in ngoai + san + l1:
-        for m in n["con"][::-1]: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; k = v[..., 3:] / 255; to[z] = to[z] * (1 - k) + v[..., :3] * k; phu[z] = 1 - (1 - phu[z]) * (1 - k[..., 0])
-    nen_ = to * 0
-    for n in ngoai + san[:1]:
-        for m in n["con"]: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; k = v[..., 3:] / 255; nen_[z] = nen_[z] * (1 - k) + v[..., :3] * k
-    for m in sang: v = np.asarray(m["anh"], np.float32); z = np.s_[m["y"]:m["y"] + v.shape[0], m["x"]:m["x"] + v.shape[1]]; to[z] += v[..., :3] * v[..., 3:] / 255
-    goc = np.clip(np.dstack([np.asarray(Image.fromarray(G[..., i].astype(np.float32)).resize(T.GIAY, Image.BICUBIC, box=(0, 0, min(w, T.GIAY[0] / TL), min(h, T.GIAY[1] / TL)))) for i in range(3)]), 0, 255); le = np.abs(np.clip(to, 0, 255) - goc).max(2)
+    # kiểm: ghép lại phải ra tranh gốc. Từng kênh, từng dải một cho nhẹ bộ nhớ
+    H, W = T.GIAY[1], T.GIAY[0]; phu = np.zeros((H, W), np.float32); le = phu.copy(); ghep_, nen_ = [np.zeros((H, W, 3), np.uint8) for _ in range(2)] if soi_ else (None, None); hop = (0, 0, min(w, W / TL), min(h, H / TL))
+    for j0, j1 in T.cac_dai(H):
+        def manh_(m, i):      # phần của lớp nằm trong dải: chỗ đặt, kênh i
+            a, b = max(j0, m["y"]), min(j1, m["y"] + m["anh"].height); return (np.s_[a - j0:b - j0, m["x"]:m["x"] + m["anh"].width], np.asarray(m["anh"].crop((0, a - m["y"], m["anh"].width, b - m["y"])).getchannel(i), np.float32)) if a < b else (None, None)
+        for i in range(3):
+            to = np.zeros((j1 - j0, W), np.float32)
+            for n in ngoai + san + l1:
+                for m in n["con"][::-1]:
+                    z, v = manh_(m, i)
+                    if z is None: continue
+                    k = manh_(m, 3)[1] / 255; to[z] = to[z] * (1 - k) + v * k
+                    if not i: f = phu[j0:j1]; f[z] = 1 - (1 - f[z]) * (1 - k)
+                if soi_ and n is san[0]: nen_[j0:j1, :, i] = np.clip(to, 0, 255)
+            for m in sang:
+                z, v = manh_(m, i)
+                if z is not None: to[z] += v * manh_(m, 3)[1] / 255
+            np.clip(to, 0, 255, out=to); np.maximum(le[j0:j1], np.abs(to - np.clip(T.phong_dai(lambda a, b: G[a:b, :, i], W, H, hop, h, j0, j1), 0, 255)), out=le[j0:j1])
+            if soi_: ghep_[j0:j1, :, i] = to
     if BO is not None: b_ = np.asarray(Image.fromarray(ramp).resize(T.GIAY, Image.BILINEAR)) < .999 if MEP else nd.binary_dilation(np.asarray(Image.fromarray(BO).resize(T.GIAY)), iterations=6); phu[b_] = 1; le[b_] = 0
     print(f"{ma}: lệch trung bình {le.mean():.2f} mức, 99% dưới {np.percentile(le, 99):.0f}, thủng {int((phu < .98).sum())} px, {len(l1)} món L1, {len(san)} món Sàn, {len(sang)} đèn")
-    if soi_: Image.fromarray(np.uint8(np.clip(to, 0, 255))).save(Path(soi_) / f"{ma}-ghep.png"); Image.fromarray(np.uint8(np.clip(nen_, 0, 255))).save(Path(soi_) / f"{ma}-nen.png")
+    if soi_: Image.fromarray(ghep_).save(Path(soi_) / f"{ma}-ghep.png"); Image.fromarray(nen_).save(Path(soi_) / f"{ma}-nen.png")
     assert le.mean() < NGUONG and (phu < .98).sum() <= THUNG, f"thủng {(phu < .98).sum()} px, độ phủ thấp nhất {phu.min():.2f}"
-    with tempfile.TemporaryDirectory() as t: x, y = Path(t) / "a.psd", Path(t) / "a.pcraft"; FV.psd(x, T.GIAY, cay); FV.cli("convert", x, y); Path(ra).write_bytes(y.read_bytes())
+    del G, ms, phu, le, ghep_, nen_, trong, san_, che, mn; KHUAT.clear()
+    with tempfile.TemporaryDirectory() as t: x, y = Path(t) / "a.psd", Path(t) / "a.pcraft"; FV.psd(x, T.GIAY, cay); [v.clear() for v in (cay, sang, san, l1, ngoai, dong_)]; FV.cli("convert", x, y); Path(ra).write_bytes(y.read_bytes())
     print(f"{ra}: {T.GIAY[0]} x {T.GIAY[1]}, {Path(ra).stat().st_size / 1e6:.0f} MB")
 
 

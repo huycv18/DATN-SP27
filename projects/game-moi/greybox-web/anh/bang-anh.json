@@ -9817,7 +9817,7 @@
   },
   "C6|sang|000|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/10cc05adf29b.webp",
+   "file": "canh/C6/72a17cfcbfe4.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9837,7 +9837,7 @@
   },
   "C6|sang|001|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/52030f2bc275.webp",
+   "file": "canh/C6/4fb011deb392.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9857,7 +9857,7 @@
   },
   "C6|sang|002|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/346316b8bc0f.webp",
+   "file": "canh/C6/9a5730a7c6b0.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9877,7 +9877,7 @@
   },
   "C6|sang|003|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/b9c0ba4a635d.webp",
+   "file": "canh/C6/283d9deb136e.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9897,7 +9897,7 @@
   },
   "C6|sang|004|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/5732183b3955.webp",
+   "file": "canh/C6/dd95939b7e60.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9917,7 +9917,7 @@
   },
   "C6|sang|005|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/ea222b40af71.webp",
+   "file": "canh/C6/4761c5c56821.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9937,7 +9937,7 @@
   },
   "C6|sang|006|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/393fdcc1995e.webp",
+   "file": "canh/C6/0dcd53cbef44.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9957,7 +9957,7 @@
   },
   "C6|sang|007|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/f1a8ad6fec86.webp",
+   "file": "canh/C6/27ff23b333d7.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9977,7 +9977,7 @@
   },
   "C6|sang|008|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/9112ede7964b.webp",
+   "file": "canh/C6/9869cb1d1d65.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -9997,7 +9997,7 @@
   },
   "C6|sang|009|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/cf2006414a4c.webp",
+   "file": "canh/C6/21d7006954db.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10017,7 +10017,7 @@
   },
   "C6|sang|010|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/3fec020ed8f0.webp",
+   "file": "canh/C6/5700905bab4b.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10037,7 +10037,7 @@
   },
   "C6|sang|011|Đèn ngoài vách": {
    "type": "room",
-   "file": "canh/C6/312692f082cf.webp",
+   "file": "canh/C6/7cf22e51e2c2.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10057,7 +10057,7 @@
   },
   "C6|sang|012|Đèn sàn và vách": {
    "type": "room",
-   "file": "canh/C6/a007f39566a0.webp",
+   "file": "canh/C6/3163aa576a55.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10075,7 +10075,27 @@
     673
    ]
   },
-  "C6|sang|013|Đèn bình ôm hai bên cửa [0,6x2,1 cao 0,6]": {
+  "C6|sang|013|Đèn pH-C6_bac-goc [0,3x0,3]": {
+   "type": "room",
+   "file": "canh/C6/e3798a06e638.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3163.44,
+    3673
+   ],
+   "room": "C6",
+   "lop": "sang",
+   "mon": 3,
+   "px": [
+    50,
+    34
+   ]
+  },
+  "C6|sang|014|Đèn bình ôm hai bên cửa [0,6x2,1 cao 0,6]": {
    "type": "room",
    "file": "canh/C6/f14f6f853e74.webp",
    "pxPerU": 108,
@@ -10089,13 +10109,13 @@
    ],
    "room": "C6",
    "lop": "sang",
-   "mon": 3,
+   "mon": 4,
    "px": [
     751,
     534
    ]
   },
-  "C6|L1|014|PH-C6_nam-tay": {
+  "C6|L1|015|PH-C6_nam-tay": {
    "type": "room",
    "file": "canh/C6/e9fae6ee3351.webp",
    "pxPerU": 108,
@@ -10109,7 +10129,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 4,
+   "mon": 5,
    "foot": [
     [
      39.51,
@@ -10134,7 +10154,7 @@
     456
    ]
   },
-  "C6|L1|015|PH-C6_tay-nam": {
+  "C6|L1|016|PH-C6_tay-nam": {
    "type": "room",
    "file": "canh/C6/f6cb2676bb34.webp",
    "pxPerU": 108,
@@ -10148,7 +10168,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 5,
+   "mon": 6,
    "foot": [
     [
      39.4,
@@ -10175,7 +10195,7 @@
     239
    ]
   },
-  "C6|L1|016|Bình ôm hai bên cửa [0,6x2,1 cao 0,6]": {
+  "C6|L1|017|Bình ôm hai bên cửa [0,6x2,1 cao 0,6]": {
    "type": "room",
    "file": "canh/C6/1a6e820004ae.webp",
    "pxPerU": 108,
@@ -10189,7 +10209,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 6,
+   "mon": 7,
    "foot": [
     [
      40.22,
@@ -10214,7 +10234,7 @@
     667
    ]
   },
-  "C6|L1|017|Dải ống thấp nam tây [5,8x0,6 cao 0,6]": {
+  "C6|L1|018|Dải ống thấp nam tây [5,8x0,6 cao 0,6]": {
    "type": "room",
    "file": "canh/C6/313973928822.webp",
    "pxPerU": 108,
@@ -10228,7 +10248,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 7,
+   "mon": 8,
    "foot": [
     [
      40.68,
@@ -10253,7 +10273,7 @@
     374
    ]
   },
-  "C6|L1|018|PH-C6_tru-nam": {
+  "C6|L1|019|PH-C6_tru-nam": {
    "type": "room",
    "file": "canh/C6/dfa57d09b48a.webp",
    "pxPerU": 108,
@@ -10267,7 +10287,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 8,
+   "mon": 9,
    "foot": [
     [
      39.35,
@@ -10294,7 +10314,7 @@
     186
    ]
   },
-  "C6|L1|019|PH-C6_tru-bac": {
+  "C6|L1|020|PH-C6_tru-bac": {
    "type": "room",
    "file": "canh/C6/d8ae29a58df1.webp",
    "pxPerU": 108,
@@ -10308,7 +10328,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 9,
+   "mon": 10,
    "foot": [
     [
      39.35,
@@ -10335,7 +10355,7 @@
     186
    ]
   },
-  "C6|L1|020|PH-C6_tay-bac": {
+  "C6|L1|021|PH-C6_tay-bac": {
    "type": "room",
    "file": "canh/C6/4583d9bff41e.webp",
    "pxPerU": 108,
@@ -10349,7 +10369,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 10,
+   "mon": 11,
    "foot": [
     [
      39.4,
@@ -10376,9 +10396,9 @@
     236
    ]
   },
-  "C6|L1|021|PH-C6_nam-dong": {
+  "C6|L1|022|PH-C6_nam-dong": {
    "type": "room",
-   "file": "canh/C6/e34640a112d0.webp",
+   "file": "canh/C6/d571bc329d38.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10390,34 +10410,34 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 11,
+   "mon": 12,
    "foot": [
     [
-     49.75,
-     -0.49
+     49.8,
+     -0.5
     ],
     [
-     56.45,
-     -0.49
+     56.5,
+     -0.5
     ],
     [
-     56.45,
-     0.01
+     56.5,
+     0
     ],
     [
-     49.75,
-     0.01
+     49.8,
+     0
     ]
    ],
    "h": 0.55,
    "px": [
-    558,
+    561,
     440
    ]
   },
-  "C6|L1|022|Dải ống thấp nam đông [5,8x0,6 cao 0,6]": {
+  "C6|L1|023|Dải ống thấp nam đông [5,8x0,6 cao 0,6]": {
    "type": "room",
-   "file": "canh/C6/a71084723112.webp",
+   "file": "canh/C6/eb0b25c7e044.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10429,7 +10449,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 12,
+   "mon": 13,
    "foot": [
     [
      49.71,
@@ -10454,7 +10474,7 @@
     404
    ]
   },
-  "C6|L1|023|PH-C6_ban-may": {
+  "C6|L1|024|PH-C6_ban-may": {
    "type": "room",
    "file": "canh/C6/b73e3f118ba4.webp",
    "pxPerU": 108,
@@ -10468,7 +10488,7 @@
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 13,
+   "mon": 14,
    "foot": [
     [
      41.28,
@@ -10493,21 +10513,60 @@
     224
    ]
   },
-  "C6|L1|024|PH-C6_D3_dong": {
+  "C6|L1|025|PH-C6_bac-goc [0,3x0,3]": {
    "type": "room",
-   "file": "canh/C6/6fbaeb489460.webp",
+   "file": "canh/C6/390969294db2.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -3364.44,
+    -3125.44,
     3823
    ],
    "room": "C6",
    "lop": "L1",
-   "mon": 14,
+   "mon": 15,
+   "foot": [
+    [
+     54.34,
+     13.11
+    ],
+    [
+     54.64,
+     13.11
+    ],
+    [
+     54.64,
+     13.41
+    ],
+    [
+     54.34,
+     13.41
+    ]
+   ],
+   "h": 1.95,
+   "px": [
+    112,
+    181
+   ]
+  },
+  "C6|L1|026|PH-C6_D3_dong": {
+   "type": "room",
+   "file": "canh/C6/4db4678c3c71.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3401.44,
+    3744
+   ],
+   "room": "C6",
+   "lop": "L1",
+   "mon": 16,
    "foot": [
     [
      56.12,
@@ -10531,103 +10590,21 @@
    "shared": "C7",
    "door": "D3",
    "px": [
-    305,
-    365
+    174,
+    251
    ]
   },
-  "C6|L1|025|PH-C6_dong-nam": {
+  "C6|L1|027|PH-C6_dong-nam": {
    "type": "room",
-   "file": "canh/C6/1e3316874559.webp",
+   "file": "canh/C6/93e706de0d50.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    -3598.44,
+    -3549.44,
     3699
-   ],
-   "room": "C6",
-   "lop": "L1",
-   "mon": 15,
-   "foot": [
-    [
-     56.15,
-     0
-    ],
-    [
-     56.5,
-     0
-    ],
-    [
-     56.5,
-     8.5
-    ],
-    [
-     56.15,
-     8.5
-    ]
-   ],
-   "h": 2.4,
-   "show": "own",
-   "shared": "C7",
-   "px": [
-    720,
-    660
-   ]
-  },
-  "C6|L1|026|PH-C6_ngang-cua": {
-   "type": "room",
-   "file": "canh/C6/338d561e8afb.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -3406.44,
-    3861
-   ],
-   "room": "C6",
-   "lop": "L1",
-   "mon": 16,
-   "foot": [
-    [
-     56.15,
-     8.5
-    ],
-    [
-     56.5,
-     8.5
-    ],
-    [
-     56.5,
-     11.5
-    ],
-    [
-     56.15,
-     11.5
-    ]
-   ],
-   "h": 2.4,
-   "show": "own",
-   "shared": "C7",
-   "px": [
-    262,
-    186
-   ]
-  },
-  "C6|L1|027|PH-C6_dong-bac": {
-   "type": "room",
-   "file": "canh/C6/c0ac1dafa69b.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -3292.44,
-    3888
    ],
    "room": "C6",
    "lop": "L1",
@@ -10635,6 +10612,88 @@
    "foot": [
     [
      56.15,
+     0
+    ],
+    [
+     56.5,
+     0
+    ],
+    [
+     56.5,
+     8.5
+    ],
+    [
+     56.15,
+     8.5
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C7",
+   "px": [
+    810,
+    660
+   ]
+  },
+  "C6|L1|028|PH-C6_ngang-cua": {
+   "type": "room",
+   "file": "canh/C6/3bd58c9ede20.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3382.44,
+    3861
+   ],
+   "room": "C6",
+   "lop": "L1",
+   "mon": 18,
+   "foot": [
+    [
+     56.15,
+     8.5
+    ],
+    [
+     56.5,
+     8.5
+    ],
+    [
+     56.5,
+     11.5
+    ],
+    [
+     56.15,
+     11.5
+    ]
+   ],
+   "h": 2.4,
+   "show": "own",
+   "shared": "C7",
+   "px": [
+    286,
+    363
+   ]
+  },
+  "C6|L1|029|PH-C6_dong-bac": {
+   "type": "room",
+   "file": "canh/C6/043dc4ec12a6.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3161.44,
+    3914
+   ],
+   "room": "C6",
+   "lop": "L1",
+   "mon": 19,
+   "foot": [
+    [
+     56.15,
      11.5
     ],
     [
@@ -10654,13 +10713,13 @@
    "show": "own",
    "shared": "C7",
    "px": [
-    147,
-    293
+    286,
+    319
    ]
   },
-  "C6|san|028|C6 nền": {
+  "C6|san|030|C6 nền": {
    "type": "room",
-   "file": "canh/C6/6c9b5cebf8de.webp",
+   "file": "canh/C6/ee1b851a9935.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10668,19 +10727,19 @@
    ],
    "anchor": [
     -2096.44,
-    3889
+    3921
    ],
    "room": "C6",
    "lop": "san",
-   "mon": 18,
+   "mon": 20,
    "px": [
     2184,
-    1734
+    1766
    ]
   },
-  "C6|ngoai|029|Vỏ, nóc và bờ xác tàu": {
+  "C6|ngoai|031|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/15f279b80605.webp",
+   "file": "canh/C6/26c88847d720.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10692,47 +10751,7 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
-   "px": [
-    1026,
-    1026
-   ]
-  },
-  "C6|ngoai|030|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C6/431c381ba5eb.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -2106.44,
-    4267
-   ],
-   "room": "C6",
-   "lop": "ngoai",
-   "mon": 19,
-   "px": [
-    1026,
-    1026
-   ]
-  },
-  "C6|ngoai|031|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C6/882fb470b9ff.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -3130.44,
-    4267
-   ],
-   "room": "C6",
-   "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     1026,
     1026
@@ -10740,7 +10759,47 @@
   },
   "C6|ngoai|032|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/6d7a64a5f25b.webp",
+   "file": "canh/C6/c67ccbd3e491.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2106.44,
+    4267
+   ],
+   "room": "C6",
+   "lop": "ngoai",
+   "mon": 21,
+   "px": [
+    1026,
+    1026
+   ]
+  },
+  "C6|ngoai|033|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C6/d94176d15595.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3130.44,
+    4267
+   ],
+   "room": "C6",
+   "lop": "ngoai",
+   "mon": 21,
+   "px": [
+    1026,
+    1026
+   ]
+  },
+  "C6|ngoai|034|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C6/c3ce82d2d450.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10752,15 +10811,15 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     980,
     1026
    ]
   },
-  "C6|ngoai|033|Vỏ, nóc và bờ xác tàu": {
+  "C6|ngoai|035|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/138066ed0a44.webp",
+   "file": "canh/C6/cdcd9c4b1fa2.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10772,47 +10831,7 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
-   "px": [
-    1026,
-    1026
-   ]
-  },
-  "C6|ngoai|034|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C6/51bbb679f325.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -2106.44,
-    3243
-   ],
-   "room": "C6",
-   "lop": "ngoai",
-   "mon": 19,
-   "px": [
-    1026,
-    1026
-   ]
-  },
-  "C6|ngoai|035|Vỏ, nóc và bờ xác tàu": {
-   "type": "room",
-   "file": "canh/C6/43eff2bb7a45.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    -3130.44,
-    3243
-   ],
-   "room": "C6",
-   "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     1026,
     1026
@@ -10820,7 +10839,47 @@
   },
   "C6|ngoai|036|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/58d4bb26275b.webp",
+   "file": "canh/C6/7a5f0e1b7cb8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -2106.44,
+    3243
+   ],
+   "room": "C6",
+   "lop": "ngoai",
+   "mon": 21,
+   "px": [
+    1026,
+    1026
+   ]
+  },
+  "C6|ngoai|037|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C6/0071fef202e8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -3130.44,
+    3243
+   ],
+   "room": "C6",
+   "lop": "ngoai",
+   "mon": 21,
+   "px": [
+    1026,
+    1026
+   ]
+  },
+  "C6|ngoai|038|Vỏ, nóc và bờ xác tàu": {
+   "type": "room",
+   "file": "canh/C6/b690ee1a31bc.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10832,15 +10891,15 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     980,
     1026
    ]
   },
-  "C6|ngoai|038|Vỏ, nóc và bờ xác tàu": {
+  "C6|ngoai|040|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/1585132b92bb.webp",
+   "file": "canh/C6/5c4542e5014d.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10852,15 +10911,15 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     1026,
     514
    ]
   },
-  "C6|ngoai|039|Vỏ, nóc và bờ xác tàu": {
+  "C6|ngoai|041|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/04983bfd6be0.webp",
+   "file": "canh/C6/5533bdbf2c67.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10872,15 +10931,15 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     1026,
     514
    ]
   },
-  "C6|ngoai|040|Vỏ, nóc và bờ xác tàu": {
+  "C6|ngoai|042|Vỏ, nóc và bờ xác tàu": {
    "type": "room",
-   "file": "canh/C6/f1e1a8a8b0d5.webp",
+   "file": "canh/C6/62c0b7ad4a38.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -10892,7 +10951,7 @@
    ],
    "room": "C6",
    "lop": "ngoai",
-   "mon": 19,
+   "mon": 21,
    "px": [
     980,
     514
@@ -34141,33 +34200,35 @@
    "C1|sang|000|Đèn chân vách và nắng ngoài cửa"
   ],
   "room:C6": [
+   "C6|ngoai|042|Vỏ, nóc và bờ xác tàu",
+   "C6|ngoai|041|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|040|Vỏ, nóc và bờ xác tàu",
-   "C6|ngoai|039|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|038|Vỏ, nóc và bờ xác tàu",
+   "C6|ngoai|037|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|036|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|035|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|034|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|033|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|032|Vỏ, nóc và bờ xác tàu",
    "C6|ngoai|031|Vỏ, nóc và bờ xác tàu",
-   "C6|ngoai|030|Vỏ, nóc và bờ xác tàu",
-   "C6|ngoai|029|Vỏ, nóc và bờ xác tàu",
-   "C6|san|028|C6 nền",
-   "C6|L1|027|PH-C6_dong-bac",
-   "C6|L1|026|PH-C6_ngang-cua",
-   "C6|L1|025|PH-C6_dong-nam",
-   "C6|L1|024|PH-C6_D3_dong",
-   "C6|L1|023|PH-C6_ban-may",
-   "C6|L1|022|Dải ống thấp nam đông [5,8x0,6 cao 0,6]",
-   "C6|L1|021|PH-C6_nam-dong",
-   "C6|L1|020|PH-C6_tay-bac",
-   "C6|L1|019|PH-C6_tru-bac",
-   "C6|L1|018|PH-C6_tru-nam",
-   "C6|L1|017|Dải ống thấp nam tây [5,8x0,6 cao 0,6]",
-   "C6|L1|016|Bình ôm hai bên cửa [0,6x2,1 cao 0,6]",
-   "C6|L1|015|PH-C6_tay-nam",
-   "C6|L1|014|PH-C6_nam-tay",
-   "C6|sang|013|Đèn bình ôm hai bên cửa [0,6x2,1 cao 0,6]",
+   "C6|san|030|C6 nền",
+   "C6|L1|029|PH-C6_dong-bac",
+   "C6|L1|028|PH-C6_ngang-cua",
+   "C6|L1|027|PH-C6_dong-nam",
+   "C6|L1|026|PH-C6_D3_dong",
+   "C6|L1|025|PH-C6_bac-goc [0,3x0,3]",
+   "C6|L1|024|PH-C6_ban-may",
+   "C6|L1|023|Dải ống thấp nam đông [5,8x0,6 cao 0,6]",
+   "C6|L1|022|PH-C6_nam-dong",
+   "C6|L1|021|PH-C6_tay-bac",
+   "C6|L1|020|PH-C6_tru-bac",
+   "C6|L1|019|PH-C6_tru-nam",
+   "C6|L1|018|Dải ống thấp nam tây [5,8x0,6 cao 0,6]",
+   "C6|L1|017|Bình ôm hai bên cửa [0,6x2,1 cao 0,6]",
+   "C6|L1|016|PH-C6_tay-nam",
+   "C6|L1|015|PH-C6_nam-tay",
+   "C6|sang|014|Đèn bình ôm hai bên cửa [0,6x2,1 cao 0,6]",
+   "C6|sang|013|Đèn pH-C6_bac-goc [0,3x0,3]",
    "C6|sang|012|Đèn sàn và vách",
    "C6|sang|011|Đèn ngoài vách",
    "C6|sang|010|Đèn ngoài vách",
