@@ -138,6 +138,8 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   }
 
   return {
+    /** Đang ở bài nào, pha nào, còn lặng bao lâu. Cho trang nghe thử. */
+    trangThai: () => ({ bai: ten, pha: pha?.loai ?? null, cho: Math.max(0, choToi - ac.currentTime) }),
     /** canh: { bat, bai, khu, nguy, cuaXa (u tới cửa Ember), con (phần Oxy còn), khoang, phong, cau (tên câu nhấn vừa có), dung, noi } */
     cap({ bat = true, bai = null, khu: khuThat = null, nguy = false, cuaXa = null, con = 1, khoang = null, phong = null, cau = [], dung: tamDung = false, noi = false } = {}) {
       if (!bat) { if (cu || kho) dung(); return; }

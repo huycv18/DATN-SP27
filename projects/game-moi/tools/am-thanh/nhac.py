@@ -83,9 +83,9 @@ def lop_them():
     for k in range(6):  # phím điện của trạm chơi chủ đề Rê La Mi Đô, mỗi lần một dáng
         dau = k * 12 + 1.0
         for i, m in enumerate([[62, 69, 64, 60], [62, 69, 64, 72], [74, 69, 64, 60]][k % 3]):
-            nha.append([dau + i * 1.5 + (0.25 if i == 3 else 0), 'phim', 0.3, 0.1 * (i - 1.5), 0.5, round(hz(m), 4), 2.2, 0.7])
+            nha.append([dau + i * 1.5 + (0.25 if i == 3 else 0), 'phim', 0.12, 0.1 * (i - 1.5), 0.5, round(hz(m), 4), 2.2, 0.7])
         for j, m in enumerate([50, 57]):
-            nha.append([dau + 0.02 * j, 'phim', 0.18, -0.2, 0.5, round(hz(m), 4), 5.5, 0.45])
+            nha.append([dau + 0.02 * j, 'phim', 0.07, -0.2, 0.5, round(hz(m), 4), 5.5, 0.45])
     for p in range(72):  # trống trầm dồn hai cú một giây, dây căng chỏi nửa cung
         nguy.append([float(p), 'trong', 0.3, 0.0, 0.15, 55.0, 0.9, 0.16])
         nguy.append([p + 0.375, 'trong', 0.2, 0.0, 0.15, 52.0, 0.7, 0.12])
