@@ -20,8 +20,8 @@ const SCRAPMAW = { loai: 'BS-1', toc: 0.8, to: 5, gan: 14 }; // gan: u, người
 // Tô sẵn một lần. L2, L3 pha kiểu screen với màu tím xám tối: chỉ sáng hơn nền một chút trên mọi nền, không phát sáng,
 // không trùng xanh dương của đồ và công nghệ (GDM). Nét đủ để còn dáng cánh. L0 là bóng đen nhòe.
 const TO = {
-  L2: { mau: '#483E66', phu: 0.93, net: 1.5 },
-  L3: { mau: '#3C345A', phu: 0.93, net: 2 },
+  L2: { mau: '#483E66', phu: 0.93, net: 1.5 }, // vật cảnh
+  L3: { mau: '#3C345A', phu: 0.93, net: 2 }, // vật cảnh
   L0: { BrightnessCap: 0, Fog: 0, Saturation: 0, Blur: 14 },
 };
 const NGUONG_HO = 2.5; // điểm hở tối thiểu (khoảng u đường bơi lộ ra gần giữa màn) mới sinh đàn
