@@ -92,7 +92,7 @@ Không dùng nhạc dồn dập để báo hết Oxy. Im đi đáng sợ hơn, v
 
 ### 2.5 Câu nhấn
 
-Câu ngắn 1 đến 3 giây chồng lên nhạc đang chơi, chỉ dùng năm nốt Rê, Fa, Sol, La, Đô để hợp với mọi hợp âm. Rơi vào phách gần nhất, trễ tối đa 0,4 giây. Mỗi loại ít nhất ba bản để không nhàm.
+Câu ngắn 1 đến 3 giây chồng lên nhạc đang chơi, dùng năm nốt Rê, Fa, Sol, La, Đô để hợp với mọi hợp âm. Riêng câu bắt mẫu ba sao và câu chuyến thất bại chơi chủ đề nên có thêm nốt Mi. Rơi vào phách gần nhất, trễ tối đa 0,4 giây. Mỗi loại ít nhất ba bản để không nhàm.
 
 | Lúc | Câu nhấn |
 |---|---|
