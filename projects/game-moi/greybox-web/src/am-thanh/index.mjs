@@ -28,6 +28,7 @@ export function createAmThanh(ctx, {
   layGoi = () => fetch('am-thanh/bo-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
+  truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
 } = {}) {
   let ac = null;
   let may = null; // có sau lần bấm đầu tiên và khi đã giải nén xong
@@ -35,7 +36,7 @@ export function createAmThanh(ctx, {
   let xongMo = null;
   const doc = cuaSo?.document;
 
-  const goi = Promise.resolve().then(layGoi).catch((err) => { console.warn(`Không có âm thanh: ${err.message}`); return null; });
+  const goi = truoc.then(layGoi).catch((err) => { console.warn(`Không có âm thanh: ${err.message}`); return null; });
   async function moRa() {
     ac = taoAC();
     const g = await goi;
@@ -85,6 +86,8 @@ export function createAmThanh(ctx, {
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
   nghe('creature:died', ({ speciesId }) => { if (speciesId in LOAI) may.phat('SFX_Enemy_Hit', { ban: LOAI[speciesId] }); });
   ctx.events.on('game:launch', () => may?.phat('SFX_Airlock_Cycle'));
+  let dangNgu = false; // nắp buồng ngủ đông đang đóng: tiếng trạm nhỏ lại
+  ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Airlock_Cycle', { muc: 0.7 }); });
   ctx.events.on('trade:start', () => may?.phat('SFX_Session_Start'));
   nghe('node:done', ({ nodeId }) => { if (ctx.game && ctx.map.nodes.find((n) => n.id === nodeId)?.kind === 'Node') may.phat('SFX_Mine_Break'); });
   nghe('creature:captured', ({ id }) => {
@@ -240,7 +243,7 @@ export function createAmThanh(ctx, {
     const con = bay ? pl.oxygen / pl.oxygenMax : 1;
     may.lap('AMB_Helmet_Breath', bay ? 1 : 0, { ban: con <= n.nguy ? 3 : con <= n.gap ? 2 : con <= n.thap ? 1 : 0, tau: 0.4 });
     may.lap('AMB_Void_Outer', bay && ctx.map?.scene === 'wake' ? 1 : 0, { tau: 0.8 });
-    may.lap('AMB_Station_Hum', ctx.game && noiO() !== 'trip' ? 1 : 0, { tau: 0.6 });
+    may.lap('AMB_Station_Hum', ctx.game && noiO() !== 'trip' ? (dangNgu ? 0.3 : 1) : 0, { tau: 0.6 });
     may.lap('SFX_Core_Expose_Loop', bay && ctx.boss?.exposed ? 1 : 0);
 
     if (bay) {

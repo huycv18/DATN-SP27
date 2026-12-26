@@ -375,3 +375,13 @@ VO_BRA_01	A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe
 VO_LIN_08	Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm!	80	UI-53
 VO_BRA_04	Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng.	80	UI-53
 VO_LIN_09	Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè!	80	UI-53
+UI_TIP_01	Shift để lướt nhanh, Space để phanh	40	Splash
+UI_TIP_02	Oxy sắp cạn thì giữ G để dùng bình	40	Splash
+UI_TIP_03	Giữ F ở Recall Beacon để về trạm	40	Splash
+UI_TIP_04	Bấm Tab xem túi đồ, M xem bản đồ	40	Splash
+UI_SPLASH_CHAM	Mạng đang chậm	40	Splash
+UI_SPLASH_VAO	Vào luôn	40	Splash
+UI_SPLASH_LAI	Tải lại	40	Splash
+UI_SLEEP_SAVED	Đã lưu	40	UI-44
+UI_SLEEP_FAIL	Chưa lưu được	40	UI-44
+UI_SLEEP_NEXT	Bấm phím bất kỳ để chơi tiếp	40	UI-44

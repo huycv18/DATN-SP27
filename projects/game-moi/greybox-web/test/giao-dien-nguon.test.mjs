@@ -16,7 +16,7 @@ const NO = {
   'src/tools/index.mjs': 4,
   'src/tools/logic.mjs': 1,
   'src/tools/ve.mjs': 11,
-  'index.html': 2,
+  'index.html': 1,
 };
 
 const MAU_THANG = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?)\(\s*\d|\b(?:fillStyle|strokeStyle|shadowColor|color|background)\s*[:=]\s*['"]?(?:white|black|red|green|blue|yellow|orange|gray|grey)\b/;

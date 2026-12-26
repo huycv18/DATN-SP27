@@ -29,6 +29,7 @@ import { createCanh } from './canh.mjs';
 import { createCuon, SO_DAI } from './cuon.mjs';
 import { createPhu, nong } from './nong.mjs';
 import { createPhuNap } from './phu-nap.mjs';
+import { createCho } from './cho.mjs';
 import { createKhongGian, sauNhat, vaoTrong } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
@@ -43,6 +44,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
+import { maCanh } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
@@ -1003,6 +1005,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Vào và rời giờ giao thương là đổi góc nhìn: che bằng một nhịp sáng dần 0,4 giây (GD-123).
   const doi = { noi: null, luc: -9 };
   const phuNap = createPhuNap();
+  const phuTram = createPhuNap(); // vào trạm: ctx.tram là vật mới mỗi lần vào
+  const veCho = createCho();
   let choVat = 0; // lúc bắt đầu chờ hình vật rời
   let doiMap = null; // { map, luc }: map đang vẽ và lúc đổi sang nó, luc null là đã thả hình của map trước
   // Mặt sàn đứng yên: có card thì vẽ thẳng từng hình, vẽ bằng CPU thì qua tấm đệm cuộn (GD-130).
@@ -1152,6 +1156,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     draw(view) {
       if (dungCu.giuHinh(view.time)) return; // khựng hình sau cú trúng, mô phỏng vẫn chạy
       const started = performance.now();
+      ctx.render.stats.cho = false; // đang phủ tối chờ hình, main.mjs ẩn giao diện theo cờ này
+      if (view.cheKin) { drawOverlays(view); return; } // splash còn che kín: đừng xin hình của cảnh bên dưới, chúng giành lượt tải với Home
       const { camera: cam, player: pl, hazards = [], time, dt } = view;
       const net = canvas.width / SCREEN_W; // độ nét khung vẽ, core/tu-ha.mjs hạ khi máy chậm
       g.setTransform(net, 0, 0, net, 0, 0);
@@ -1167,6 +1173,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
+        if (images && imageMode() !== 'khoi' && phuTram(ctx.tram, started, () => [...images.all(`tram:${maCanh(ctx.game, ctx.tram.phong)}`), ...images.all(`tram:${maCanh(ctx.game, null)}`).filter((e) => e.room.lop === 'ngoai')].map((e) => e.img).some(nong.laTrong))) {
+          veCho(g, started, giamChuyenDong());
+          ctx.render.stats.cho = true;
+          ctx.render.stats.drawMs = performance.now() - started;
+          return;
+        }
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         chePhim(time);
         drawOverlays(view);
@@ -1224,9 +1236,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         () => { dangSoan = true; try { sceneItems(view, c, visible); } finally { dangSoan = false; } choVat ||= started; if (vatCho && started - choVat < 400) return false; choVat = 0; return true; }, // quặng, đá, thùng quanh màn đủ hình rồi mới sáng
       ];
       if (canhNay && (!phongNay || caiDat.mayCham()) && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
-        g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
-        g.fillRect(0, 0, SCREEN_W, SCREEN_H);
-        drawOverlays(view);
+        veCho(g, started, giamChuyenDong());
+        if (ctx.game) ctx.render.stats.cho = true; else drawOverlays(view); // Home đang mở thì cảnh này nằm dưới Home, không ẩn giao diện
         ctx.render.stats.drawMs = performance.now() - started;
         return;
       }

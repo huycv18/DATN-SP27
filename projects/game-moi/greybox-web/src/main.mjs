@@ -12,15 +12,18 @@ import { createNhip } from './core/nhip-khung.mjs';
 import { createNoiSuy } from './core/noi-suy.mjs';
 import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
-import { napHinhVat, napHinhMan } from './ui/hinh-vat.mjs';
+import { napHinhVat, napHinhMan, hinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
 import { tenNang } from './tools/tram.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
 import { cheDo, chayTrinhChieu, choNghi } from './trinh-chieu.mjs';
+import { createSplash } from './splash.mjs';
+import { maCanh } from './tram/index.mjs';
+import { KHOA_LUU } from './game/index.mjs';
 import { chayDoTocDo } from './do-toc-do.mjs';
 
 const DATA_URL = '../ban-giao/greybox-web/greybox-map.json';
@@ -35,12 +38,25 @@ const banner = (text) => {
 };
 
 async function getJson(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`Không đọc được ${url} (${res.status})`);
-  return res.json();
+  const lay = async () => {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Không đọc được ${url} (${res.status})`);
+    return res.json();
+  };
+  return lay().catch(() => new Promise((xong) => { setTimeout(xong, 1000); }).then(lay));
+}
+
+const taiHinh = (src) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+
+/** Phòng người chơi dậy và Trung tâm, nơi có phần ngoài vách lót dưới mọi phòng, theo bản lưu. */
+function canhDau() {
+  try { const g = JSON.parse(window.localStorage.getItem(KHOA_LUU)); return [maCanh(g, 'ngu'), maCanh(g, null)]; } catch { return ['KH01-hong', 'HUB-hong']; }
 }
 
 async function main() {
+  const goc = document.getElementById('tai');
+  const splash = createSplash({ goc, ve: window.NOVENT_TAI });
+  splash.theo('ma', 0); // tới đây là mọi file mã đã về
   const query = new URLSearchParams(location.search);
   const canvas = document.getElementById('man');
   const [data, shape, names] = await Promise.all([getJson(DATA_URL), getJson(SHAPE_URL), getJson(NAMES_URL).catch(() => [])]);
@@ -70,10 +86,14 @@ async function main() {
   // Artifact chỉ chứa 512 file, nên bản đóng gói (artifact/gom.mjs) dồn hình của mỗi cảnh vào một file json. Máy chủ Demo đọc thẳng từng hình.
   const GOI_CANH = false;
   const goi = new Map();
+  let moCong;
+  let coiCong = true; // còn che kín bởi splash
+  const cong = new Promise((xong) => { moCong = xong; }); // Home và trạm tải trước, hình của bến và Cinder đợi sau (GD-134)
   const noiHinh = async (file) => {
+    if (!/^canh\/(KH01|HUB)-/.test(file)) await cong;
     const [, canh, ten] = (GOI_CANH && /^canh\/([\w-]+)\/(.+)$/.exec(file)) || [];
     if (!canh) return `anh/${file.split('/').map(encodeURIComponent).join('/')}`;
-    if (!goi.has(canh)) goi.set(canh, getJson(`anh/canh/${canh}.json`));
+    if (!goi.has(canh)) goi.set(canh, getJson(`anh/canh/${canh}.json`).catch((err) => { goi.delete(canh); throw err; }));
     return (await goi.get(canh))[ten];
   };
   const images = createImageStore({
@@ -93,6 +113,7 @@ async function main() {
   });
   // Chờ ảnh trước khi vẽ khung đầu, nhưng không quá 3 giây. Ảnh về muộn thì thay khối lúc đó.
   let coBang;
+  let hongBang = false;
   const bangDoc = new Promise((xong) => { coBang = xong; }); // đủ cho Home: tranh nền, icon, tên món
   const napHinh = () => getJson('anh/bang-anh.json')
     .then((table) => {
@@ -102,7 +123,7 @@ async function main() {
       coBang();
       return images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') }); // bến Ember là chỗ ra ngoài đầu tiên
     })
-    .catch((err) => { coBang(); console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`); });
+    .catch((err) => { hongBang = true; coBang(); console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`); });
   const loading = napHinh();
   // Máy chủ Demo báo file cảnh vừa lưu thì nạp lại hình, người chơi đứng nguyên chỗ. Bản Artifact không có.
   if (/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) new EventSource('canh-moi').onmessage = napHinh;
@@ -119,11 +140,27 @@ async function main() {
   let phien = null;
   try { phien = window.sessionStorage; } catch { /* trình duyệt chặn thì chỉ theo địa chỉ */ }
   const che = cheDo(query, phien);
+  const khongHome = che === 'chieu' || ['do-toc-do', 'map', 'xem'].some((k) => query.has(k)); // vào thẳng cảnh, không qua Home hay trạm
+  if (khongHome) { moCong(); coiCong = false; }
+  else {
+    // shortcut: chỉ chờ phòng ngủ, nơi luôn dậy. Phòng khác nạp khi bước vào, có phủ tối che.
+    const xong = new Set();
+    splash.theo('home', bangDoc.then(() => Promise.all(['nen-mo-dau', 'nen-home-viet', 'nen-home-niamh', 'the-tram', 'dung-viet', 'dung-niamh'].map((k) => { const h = hinhMan(k); return h && taiHinh(h.src); }))));
+    splash.hoi('tram', () => {
+      if (hongBang) return 1;
+      const ds = images.all(`tram:${canhDau()[0]}`);
+      for (const e of ds) if (!xong.has(e.tho) && !nong.cho(e.tho)) xong.add(e.tho);
+      return ds.length ? xong.size / new Set(ds.map((e) => e.tho)).size : 0;
+    });
+  }
   if (che === 'chieu' || query.has('do-toc-do')) await Promise.race([Promise.all([loading, nguoi3d]), new Promise((done) => { setTimeout(done, IMAGE_WAIT_MS); })]);
-  await Promise.all([bangDoc, Promise.race([nguoi2d, nguoi3d].filter(Boolean))]);
+  const coNguoi = Promise.race([nguoi2d, nguoi3d].filter(Boolean));
+  splash.theo('bang', bangDoc);
+  splash.theo('nguoi', coNguoi);
+  await Promise.all([bangDoc, coNguoi]);
   if (!ctx.render.nhanVat && !ctx.render.nguoi2d) await Promise.all([nguoi2d, nguoi3d]);
   if (!ctx.render.nhanVat && !ctx.render.nguoi2d) throw new Error('không tải được hình nhân vật, hãy tải lại trang');
-  document.getElementById('tai')?.remove();
+  if (che === 'chieu' || query.has('do-toc-do')) splash.bo();
   const renderer = createRenderer(canvas, ctx, {
     makeCanvas,
     images,
@@ -139,7 +176,7 @@ async function main() {
     return;
   }
   if (che === 'choi') choNghi(window);
-  const amThanh = createAmThanh(ctx, { mucAm });
+  const amThanh = createAmThanh(ctx, { mucAm, truoc: cong });
 
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;
@@ -270,7 +307,8 @@ async function main() {
       if (overview) Object.assign(eye, fitAll(ctx.map));
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
-      noiSuy.ve(t, () => renderer.draw({ camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
+      noiSuy.ve(t, () => renderer.draw({ cheKin: coiCong, camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
+      lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
       nhip.xong(performance.now() - now);
       amThanh.cap();
       times.push(seconds * 1000);
@@ -291,6 +329,14 @@ async function main() {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+  goc?.classList.toggle('tinh', giamChuyenDong());
+  splash.theo('phong', document.fonts?.load('600 20px Montserrat'));
+  splash.du().then(() => {
+    if (!khongHome) for (const e of images.all(`tram:${canhDau()[1]}`)) if (e.room.lop === 'ngoai') nong.cho(e.tho); // tải kế tiếp, trước bến và Cinder
+    coiCong = false;
+    moCong();
+  });
+  splash.xong(() => document.querySelectorAll('.ui-mo-dau img')).catch(console.error);
   // Để xem số đo từ console.
   window.greybox = { ctx, world, renderer, images, viewControl };
 }
@@ -329,4 +375,6 @@ function drawChunks(g, ctx, view) {
 main().catch((err) => {
   console.error(err);
   banner(`Lỗi khi mở: ${err.message}`);
+  const nut = document.querySelector('#tai button'); // splash còn che thì cho tải lại ngay tại đó
+  if (nut) { Object.assign(nut, { textContent: 'Tải lại', onclick: () => window.location.reload() }); nut.parentElement.hidden = false; }
 });

@@ -1,6 +1,7 @@
 // GD-129: vào map mới mà hình chưa có thì phủ tối, không kẹt.
 import { test, assert } from './khung.mjs';
 import { createPhuNap, CHO } from '../src/render/phu-nap.mjs';
+import { createCho } from '../src/render/cho.mjs';
 
 test('phủ tới khi đủ hình, đủ rồi thì bay tiếp không phủ lại, sang map khác thì xét lại', () => {
   const p = createPhuNap();
@@ -41,4 +42,12 @@ test('phần soạn trả false thì khung sau làm lại, quá 3 giây thì th�
   phu('c', 1000, () => false, soan);
   phu('c', 1000 + CHO, () => false, soan);
   assert.equal(phu('c', 1100 + CHO, () => false, soan), false, 'hình hỏng không kẹt màn tối');
+});
+
+test('chờ quá nửa giây mới hiện logo và thanh, lần chờ sau đếm lại từ đầu', () => {
+  let o = 0;
+  const g = { fillRect: () => { o++; }, drawImage: () => { o += 10; } };
+  const ve = createCho({ logo: { complete: true, naturalWidth: 1292, naturalHeight: 144 } });
+  const dem = (nay) => { o = 0; ve(g, nay); return o; };
+  assert.deepEqual([0, 400, 600, 900, 5000, 5600].map(dem), [1, 1, 13, 13, 1, 13]);
 });

@@ -9,6 +9,7 @@ import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
 import { napC1, docCsv } from '../src/data/chuong-1.mjs';
 import { moHinhTram, hanhDong, cauBoChuyen } from '../src/tools/tram.mjs';
+import { chuLuu } from '../src/ui/lop.mjs';
 import * as tools from '../src/tools/index.mjs';
 import { xoayBanDo, vatTrenBanDo, moHinhRia, bienSuong, doNhay } from '../src/tools/logic.mjs';
 import { gocManHinh } from '../src/metrics/index.mjs';
@@ -891,4 +892,26 @@ test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', 
   assert.equal(game.sua(ctx, 'KH05').ok, true);
   assert.deepEqual(g.flags.canh, ['sua-KH05']);
   assert.equal(moHinhTram(ctx, {}, {}).mo.cau, CANH['sua-KH05'][0].cau);
+});
+
+test('ngủ: bấm hai lần liền chỉ sang một ngày, lưu hỏng thì không báo Đã lưu, cảnh truyện chờ chuyển ngày xong (GD-134)', async () => {
+  const { ctx, g } = await moi();
+  g.phase = 'evening';
+  const ngay = g.day;
+  const ui = { phong: 'ngu' };
+  let mo;
+  const nhan = [];
+  const viec = { ve() {}, bao() {}, quaNgay: async (o) => { await new Promise((r) => { mo = r; }); o.lam(); nhan.push(chuLuu(o.loi())); } };
+  const lam = hanhDong(ctx, ui, viec);
+  const xong = lam.ngu();
+  assert.equal(lam.ngu(), null);
+  assert.equal(lam.boQua(), null);
+  g.flags.canh = ['C1.4'];
+  assert.notEqual(moHinhTram(ctx, ui, viec).loai, 'thoai');
+  mo();
+  await xong;
+  assert.deepEqual([g.day, g.phase, ui.phong, ui.dangMo], [ngay + 1, 'morning', null, false]);
+  assert.equal(moHinhTram(ctx, ui, viec).loai, 'thoai');
+  assert.deepEqual(nhan, [['Đã lưu']]);
+  assert.ok(!chuLuu('Không lưu được: đầy').includes('Đã lưu'));
 });

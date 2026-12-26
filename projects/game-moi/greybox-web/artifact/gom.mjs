@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 const WEB = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const GAME = resolve(WEB, '..');
 const { MODULE_ORDER } = await import(new URL('../src/core/world.mjs', import.meta.url));
+const { PHAN, TONG } = await import(new URL('../src/splash.mjs', import.meta.url));
 const { BANG } = await import(new URL('../src/data/chuong-1.mjs', import.meta.url));
 
 const ra = process.argv[2] && resolve(process.argv[2]);
@@ -102,6 +103,16 @@ for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|nia
   file.push(`anh/nhan-vat/${p}`);
 }
 
+// Tranh splash theo danh sách TRANH trong index.html. Bản mờ nhúng thẳng để có ngay ở khung đầu, lớp nét chép kèm.
+const vo = doc(WEB, 'index.html').replace(/'anh\/(splash\/[\w-]+-mo\.webp)'/g, (_, f) => `'${nhung(f)}'`);
+const lopSplash = [...vo.matchAll(/'(anh\/splash\/[\w-]+\.webp)'/g)].map(([, f]) => f);
+if (!lopSplash.length) throw new Error('index.html không còn danh sách tranh splash');
+for (const p of lopSplash) {
+  mkdirSync(join(ra, 'anh/splash'), { recursive: true });
+  copyFileSync(join(WEB, p), join(ra, p));
+  file.push(p);
+}
+
 // Vỏ riêng cho Artifact
 // Phông của giao diện, kèm giấy phép OFL.
 for (const p of readdirSync(join(WEB, 'phong'))) {
@@ -115,15 +126,16 @@ const co = process.argv.indexOf('--gio');
 const gio = co > 0 ? process.argv[co + 1] : `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')} ngày ${n.getDate()}/${n.getMonth() + 1}`;
 ghi('vo/vo.mjs', doc(WEB, 'artifact/vo.mjs'));
 ghi('vo/ban-tin.json', JSON.stringify({ gio, ...JSON.parse(doc(WEB, 'artifact/ban-tin.json')) }));
-let html = doc(WEB, 'index.html');
+let html = vo;
 html = thay(html, '<script type="module" src="src/main.mjs"></script>', '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>');
 html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử (greybox) trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
-// Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
+// Nhường đường cho tranh splash (fetchpriority low). Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
 const canTai = file.filter((p) => p.startsWith('src/') || p.startsWith('thu-vien/')).filter((p) => !p.includes('do-toc-do'));
-const tranhHome = ['anh/the-novent-logo.png', ...['nen-home', 'nen-home-viet', 'nen-home-niamh'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
-for (const p of tranhHome) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
-html = thay(html, '</head>', `${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}">`).join('\n')}\n</head>`);
-html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; const chu = document.getElementById('tai'); let n = 0; for (const l of ds) l.onload = l.onerror = () => { n++; if (n < ds.length) chu.textContent = 'Đang tải ' + Math.round((n / ds.length) * 100) + '%'; else chu.textContent = 'Đang mở...'; }; })()</script>\n<div id="loi" hidden></div>`);
+const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin
+const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
+for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
+html = thay(html, '</head>', `${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}">`).join('\n')}\n</head>`);
+html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; let n = 0; for (const l of ds) l.onload = l.onerror = () => NOVENT_TAI((++n / ds.length) * ${PHAN.ma / TONG}); })()</script>\n<div id="loi" hidden></div>`);
 ghi('index.html', html);
 
 // Rà lần cuối

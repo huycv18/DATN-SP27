@@ -93,3 +93,14 @@ Lead: "cho hết vào đổi random cho đỡ chán dc mà". Dùng cả ba cản
 - Mỗi tranh dưới 500 KB, ba lớp, cùng cỡ, cùng chỗ đặt logo và thanh loading.
 
 Phép kiểm: mở 20 lần liền không lần nào trùng tranh ngay trước đó, và chỉ có một tranh được tải.
+
+## Số đo của bản đầu (Tech Lead, 2026-12-26)
+
+Từ lúc mở trang tới khi Home hiện hẳn, mạng giả lập 20 Mbps, bộ nhớ đệm trống:
+
+| Ca | Bản 120 | Có splash |
+|---|---|---|
+| Có card | 4,1 giây | 5,4 giây |
+| Không card | 4,0 giây | 5,3 giây |
+
+Tranh mờ có ngay khung đầu, tranh nét sau 0,35 giây. Chờ thêm file âm thanh 3 MB thì có card mất 7,2 giây, nên âm thanh tải sau Home (GDM chấp nhận). Chỉ chờ đủ phòng ngủ, các phòng khác tải sau.

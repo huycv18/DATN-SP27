@@ -147,6 +147,21 @@ export const KIEU = `${NAP_PHONG}
 
 .ui-che{position:absolute;inset:0;z-index:50;display:grid;place-items:center;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:600;transition:opacity .2s}
 .ui-che.mo{opacity:0;pointer-events:none}
+.ui-qua-ngay{position:absolute;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:28px;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);transition:opacity .8s;animation:ui-toi-dan .6s}
+.ui-qua-ngay.mo{opacity:0;pointer-events:none}
+.ui-qua-ngay.voi{transition-duration:.2s}
+.ui-qua-ngay .so{display:grid;font-size:96px;font-weight:700;line-height:1.2;perspective:600px;animation:ui-toi-dan .25s .45s backwards}
+.ui-qua-ngay .so span{grid-area:1/1;text-align:center;transition:transform .35s ease-in,opacity .35s}
+.ui-qua-ngay .moi{transform:rotateX(-90deg);opacity:0}
+.ui-qua-ngay.lat .cu{transform:rotateX(90deg);opacity:0}
+.ui-qua-ngay.lat .moi{transform:none;opacity:1;transition:transform .35s ease-out .35s,opacity .35s .35s}
+.ui-qua-ngay.tinh .cu{display:none}
+.ui-qua-ngay.tinh .moi{transform:none;opacity:1;transition:none}
+.ui-qua-ngay .luu{min-height:100px;text-align:center;font-size:30px;font-weight:600}
+.ui-dai-pha{position:absolute;left:0;right:0;top:50%;z-index:50;transform:translateY(-50%);padding:26px;text-align:center;pointer-events:none;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:700}
+.ui-goc.vua-day .ui-tram .ten .ui-phu{animation:ui-nhip .8s 2}
+@keyframes ui-toi-dan{from{opacity:0}}
+.ui-goc.cho-hinh,.ui-goc.doi-buoi .ui-man-lop{opacity:0;pointer-events:none}
 .ui-goc [hidden]{display:none!important}
 .ui-hud-man{position:absolute;inset:0;font-family:${PHONG_HUD};font-variant-numeric:tabular-nums;color:var(--ui-hud-chu)}
 /* Thẻ trên cảnh: khung navy nhỏ của Art. */

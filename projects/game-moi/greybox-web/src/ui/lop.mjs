@@ -24,6 +24,10 @@ export function datKieu(doc) {
   doc.head.append(s);
 }
 
+/** Dòng dưới số ngày khi ngủ dậy (strings.tsv UI_SLEEP_*). loi: lý do ghi bản lưu hỏng, null là đã ghi xong. */
+export const chuLuu = (loi) => (loi ? ['Chưa lưu được', loi] : ['Đã lưu']);
+const ngu = (ms) => new Promise((xong) => { setTimeout(xong, ms); });
+
 // vao: gắn lớp vào trong phần tử này (trang xem mẫu). Không có thì nổi trên trang, bám theo khung game.
 export function taoLop(khung, { doc = document, cua = window, vao = null } = {}) {
   datKieu(doc);
@@ -152,6 +156,15 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     const dich = vung[i < 0 ? 0 : (i + buoc + vung.length) % vung.length];
     (dich.querySelector('.dang-chon:not([disabled])') ?? dich.querySelector(NHAN_FOCUS)).focus();
   }
+  let phimChuyen = null; // đang chuyển ngày: mọi phím vào đây, màn bên dưới không nhận
+  const chanPhim = (e) => {
+    if (!phimChuyen || e.ctrlKey || e.altKey || e.metaKey || /^F\d/.test(e.code)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.type === 'keydown' && !e.repeat) phimChuyen();
+  };
+  cua.addEventListener('keydown', chanPhim, true);
+  cua.addEventListener('keyup', chanPhim, true);
   cua.addEventListener('keydown', phimXuong, true);
   cua.addEventListener('keyup', phimXuong, true);
   if (!vao) noiTayCam(cua, () => cu.khoa !== null);
@@ -177,6 +190,48 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
         setTimeout(() => e.remove(), 200);
       }
     },
+    /** Màn chuyển ngày (GD-134), khoảng 3 giây: tối dần, lam() chạy lúc đã tối, số ngày lật, sáng lại. Sau giây đầu bấm gì cũng bỏ qua phần còn lại.
+     *  loi(): lý do ghi bản lưu hỏng, có thì đứng lại chờ bấm. phat(false | true): nắp buồng đóng, mở. */
+    async quaNgay({ ngay, lam, loi, phat, tinh = false }) {
+      const luu = el('div', 'luu');
+      const e = el('div', `ui-qua-ngay${tinh ? ' tinh' : ''}`, [el('div', 'so', [el('span', 'cu', `Ngày ${ngay}`), el('span', 'moi', `Ngày ${ngay + 1}`)]), luu]);
+      e.setAttribute('role', 'status');
+      const dau = cua.performance.now();
+      let bam;
+      const daBam = new Promise((xong) => { bam = () => { if (cua.performance.now() - dau >= 1000) xong(true); }; });
+      phimChuyen = bam;
+      e.addEventListener('pointerdown', bam);
+      goc.append(e);
+      try {
+        phat?.(false);
+        await ngu(600);
+        if (lam()?.ok === false) return;
+        const hong = loi?.();
+        e.classList.add('lat');
+        luu.append(...chuLuu(hong).map((chu) => el('div', null, chu)), ...(hong ? [el('div', 'ui-phu', 'Bấm phím bất kỳ để chơi tiếp')] : []));
+        const voi = await (hong ? daBam : Promise.race([daBam, ngu(1600)]));
+        phat?.(true);
+        if (!tinh) { goc.classList.add('vua-day'); setTimeout(() => goc.classList.remove('vua-day'), 1600); }
+        e.classList.add('mo', ...(voi ? ['voi'] : []));
+        phimChuyen = null;
+        await ngu(voi ? 200 : 800);
+      } finally {
+        phimChuyen = null;
+        e.remove();
+      }
+    },
+    /** Dải ngang giữa màn trong một giây: đổi buổi mà không qua ngày. Hộp đang mở ẩn đi, hết dải mới hiện lại. */
+    async dai(chu) {
+      const e = el('div', 'ui-dai-pha', chu);
+      e.setAttribute('role', 'status');
+      phimChuyen = () => {};
+      goc.classList.add('doi-buoi');
+      goc.append(e);
+      await ngu(1000);
+      phimChuyen = null;
+      goc.classList.remove('doi-buoi');
+      e.remove();
+    },
     // Dòng báo (bo.baoDong) nổi trên mọi màn, chỉ giữ dòng mới nhất. Dòng đăng cùng lượt với việc đổi màn thì đi theo màn mới.
     bao(e) {
       for (const cuBao of goc.querySelectorAll('.ui-bao')) cuBao.remove();
@@ -185,6 +240,8 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
       goc.append(e);
     },
     huy() {
+      cua.removeEventListener('keydown', chanPhim, true);
+      cua.removeEventListener('keyup', chanPhim, true);
       cua.removeEventListener('keydown', phimXuong, true);
       cua.removeEventListener('keyup', phimXuong, true);
       cua.removeEventListener('resize', canh);

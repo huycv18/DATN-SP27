@@ -499,8 +499,18 @@ export function hanhDong(ctx, ui, viec) {
     },
     tiepTuc: () => doi({ xemKetQua: false }),
     // Ngủ
-    ngu: () => lam(() => game.ngu(ctx), () => { ui.phong = null; }),
-    boQua: () => lam(() => game.boQua(ctx)),
+    ngu() {
+      if (ui.dangMo) return null; // đang chuyển ngày, bấm nữa không nhảy hai ngày
+      const di = () => lam(() => game.ngu(ctx), () => { ui.phong = null; });
+      if (!viec.quaNgay || !game.kiemNgu(ctx).ok) return di();
+      ui.dangMo = true;
+      return viec.quaNgay({ ngay: ctx.game.day, lam: di, loi: () => game.loiLuu(ctx) }).finally(() => { ui.dangMo = false; ve(); });
+    },
+    boQua() {
+      if (ui.dangMo) return null;
+      const cu = TEN_PHA[ctx.game.phase];
+      return lam(() => game.boQua(ctx), () => viec.dai?.(`${cu} → ${TEN_PHA[ctx.game.phase]}`));
+    },
     // Tạm dừng
     tiepTucChoi: () => doi({ tamDung: false, hoiBo: false }),
     caiDat: () => doi({ caiDat: true }),
@@ -543,7 +553,7 @@ export function moHinhTram(ctx, ui, viec) {
   if (g.where === 'port') return null;
   if (ui.xemBaoCao && g.lastTrade) return ra('baocao', manBaoCaoPhien, manBaoCaoPhien.moHinh(ctx));
   if (ui.xemKetQua && g.lastResult) return ra('ketqua', manKetChuyen, moKetQua(ctx));
-  if (g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
+  if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));
   if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx, ui.suong?.thay));
