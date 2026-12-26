@@ -106,3 +106,83 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Web chỉ chơi một người: chưa có Ngạt, Chia Oxy, Ping, Trao đồ | Theo GDD 2.3.2 và 2.5. Số Chia Oxy REFERENCE, chốt cuối TBD-05 |
 | GDD 2.2 có vùng môi trường hao x 2,5 và x 4. Web chỉ có vùng thường x 1 | Chưa có số chạy thử, hỏi GDM |
 | GDD 2.7 có hỗ trợ ngắm, gán lại mọi phím. Web chưa có | Theo GDD |
+
+## Dụng cụ, bắn và bắt
+
+**Làm gì:** bốn ô trang bị, ô 1 luôn là Plasma Tether. Bắn Tether vào con vật, nó đủ yếu thì giữ ngắm để bắt sống. Stasis Gun làm tê liệt, Plasma Rifle bắn chết.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `nguoi-choi.md` 2.4.2, 2.4.3. `vat-pham.md`, `combat-driftlife.md` (tầm, ngưỡng bắt, sao). Bốn ô LOCKED (D-EXP-40), một hành động vừa đánh vừa bắt LOCKED (D-EXP-16), không thanh năng lượng hay minigame LOCKED (D-EXP-15) |
+| Mã web | `src/gear/index.mjs` (`step`, `use`, `fireTether`, `updateBeam`, `capture`), `gear/geometry.mjs`, `gear/c1.mjs`, `gear/so-tam.mjs` |
+| Số | `EquipmentLevelStats.csv`, `CaptureProfile.csv`, `StasisProfile.csv`, `RecoilProfile.csv`. Ngưỡng sao 30% và 70% còn nằm trong `gear/so-tam.mjs` |
+| Unity đang có | chưa rõ (đề đợt 54 ghi có thắt lưng, chưa có combat) |
+| Phải làm | Tia ngắm, hồi bắn, đạn, luồng bắt với khoảng cứu vãn, sao, bắt tay lúc tê liệt, giật lùi |
+| Co-op | Host giữ ai đang bắt con nào, tiến độ, khoảng cứu vãn, thời gian Stasis, đạn. Máy bắn vẽ tia ngay, gửi hướng ngắm định kỳ (`ky-thuat.md` mục 3) |
+| Phép kiểm chép sang được | `test/trang-bi.test.mjs` (Toolbelt, Tether, Stasis, bắt tay, vật cản chắn). `test/gong-suc.test.mjs` là camera phóng khi Tether kéo |
+| Web khác GDD | Web chưa có nhặt đạn trên map (GDD: LOCKED D-EXP-21, theo GDD, lượng ở cột `AmmoPickupAmount`). Containment Gun là sau MVP |
+
+| Dụng cụ (cấp 1, cấp 2) | Sát thương | Nhịp (giây) | Tầm (u) | Đạn mỗi chuyến | Khác |
+|---|---|---|---|---|---|
+| Plasma Tether `TOL-601` | 3, 3 | 0,8 | 7, 8 | vô hạn | Sức bắt 15, 25. Bậc bắt 1, 2. Thời gian bắt x 1, x 0,95 |
+| Stasis Gun `TOL-602` | 0 | 1,0, 0,9 | 8, 9 | 6, 8 | Tê liệt 3, 4 giây x hệ số loài |
+| Plasma Rifle `TOL-603` | 16, 20 | 1,5 | 11 | 12, 15 | Mỗi lần nhấn một phát. Chỉ trúng con đã vào khung hình |
+
+**Công thức:**
+- Trúng: con đầu tiên trên tia từ người theo hướng ngắm, trong tầm, còn sống, không bị vật cản hay cửa đóng chắn. Bán kính trúng là thân (`hitRadius`), khác bán kính va chạm.
+- Được giữ luồng khi: loài có hồ sơ bắt, bậc Tether >= `MinCaptureTier`, HP/HP tối đa <= `MaxCaptureHPRatio`, sức bắt >= kháng. Kháng = `CaptureResistance` x (sàn + (1 - sàn) x HP/HP tối đa), sàn = `ResistanceAtZeroHP`.
+- Tiến độ += dt / (`CaptureDuration` x hệ số Tether). Đủ 1 thì bắt được.
+- Luồng hợp lệ khi: còn giữ chuột, đang cầm Tether, cách <= `CaptureRange`, không bị chắn, không Choáng, và góc lệch <= max(`TrackingAngleTolerance`, asin(bán kính thân / khoảng cách)).
+- Lệch thì khoảng cứu vãn (`GracePeriod`) tụt theo giờ, hết thì con vật thoát, HP đã mất giữ nguyên. Giữ đúng liên tục `GraceRecoveryTime` thì khoảng cứu vãn đầy lại. Tiến độ không lùi.
+- Sao lúc bắt bằng Tether theo HP còn lại: >= 70% là 3 sao, >= 30% là 2 sao, còn lại 1 sao.
+- Bắt tay: con đang tê liệt, loài cho phép, đứng trong `HandCaptureRange`, giữ E đủ `HandCaptureDuration`.
+
+**Thứ tự trong một bước** (`gear.step`, chạy trước creature và player): đổi ô, trừ hồi, dùng dụng cụ đang cầm (Choáng hoặc Khựng thì không), cập nhật luồng, trôi đồ rơi, ghi trạng thái.
+
+**Ca biên:** đổi ô giữa lúc giữ thì luồng tính như lệch ngắm. Phát mới trúng con đang giữ thì giữ nguyên tiến độ, trúng con khác thì con cũ thoát. HP về 0 trước khi bắt xong thì được mẫu chết. Thủ lĩnh và neo chỉ bắn phá, không bắt. Đòn thuộc nhóm ngắt bắt (`HitReaction.csv`) làm mất luồng.
+
+## Khai thác
+
+**Làm gì:** cầm đúng dụng cụ, giữ chuột vào mỏ, mỏ vỡ thì đồ rơi ra. Hòm thì giữ E. Phế liệu rời và đồ rơi thì bấm E.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `vat-pham.md`, `nguoi-choi.md` 2.5. Nhặt bằng tay, không tự hút LOCKED (D-EXP-09), hòm cần dụng cụ dùng Toolbelt (LOCKED D-EXP-10) |
+| Mã web | `gear/index.mjs` (`mine`, `onNodeDone`), `gear/nguon.mjs` (`toolReason`, `containerReason`), `map/index.mjs` (nghe `node:damage`), `player/interact.mjs` |
+| Số | `MiningToolStats.csv`, `ResourceNode.csv`, `LootEntry.csv`, `LootGroup.csv`, `map.json` `NodeInteraction` |
+| Unity đang có | chưa rõ (đề đợt 54 ghi chưa có khai thác) |
+| Phải làm | Độ bền mỏ, nhịp khoan, điều kiện dụng cụ và bậc, hòm, đồ rơi, dòng báo "cần Drill", "đầy kg" |
+| Co-op | Host cộng damage của mọi người, quyết vỡ, roll loot một lần |
+| Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node" trong `test/player.test.mjs`. `test/vo-node.test.mjs` là hình mỏ vỡ |
+| Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (TẠM, hỏi GDM) |
+
+| Dụng cụ (cấp 1, cấp 2) | Mở được | Sát thương mỗi nhịp | Nhịp | Tầm |
+|---|---|---|---|---|
+| Drill `TOL-604` | Mineral | 10, 16 | 0,5 giây | 2, 2,5 u |
+| Thermal Cutter `TOL-605` | Ice | 10, 16 | 0,5 giây | 2, 2,5 u |
+| Salvage Cutter `TOL-606` | FixedWreck | 10, 16 | 0,5 giây | 2, 2,5 u |
+
+Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 120 (SLV-105) sau 6 giây. Bán kính trúng mỏ khi khoan 0,6 u. Hòm giữ E 3 giây. Đổi sang mỏ khác thì nhịp đếm lại, độ bền đã mất vẫn giữ tới hết chuyến.
+
+## Túi đồ (Cargo)
+
+**Làm gì:** chỉ giới hạn bằng kg. Đầy thì đồ nằm lại, không phạt gì.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `nguoi-choi.md` 2.4.1. Chỉ giới hạn kg, mang đầy không phạt LOCKED (D-EXP-02), vật thả nằm tới hết chuyến LOCKED (D-EXP-41) |
+| Mã web | `gear/cargo.mjs`, `gear/nguon.mjs` (`pickDrop`), `gear/index.mjs` (`cargo:drop`) |
+| Số | `ItemDefinition.csv` cột `UnitWeightKg`, `ThamSoDon.csv` `CargoStats`, `FloatRule.csv` |
+| Unity đang có | chưa rõ (đề đợt 54 ghi đã có túi đồ) |
+| Phải làm | Đổi từ khối sang kg (`Docs/data-schema.md` theo GDD cũ). Mẫu sống lưu loài, sao, kg riêng từng con |
+| Co-op | Host giữ Cargo từng người và đồ dưới đất, nhặt là một giao dịch (hai người cùng bấm chỉ một người được) |
+| Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node: ... đầy kg thì không lấy" trong `test/player.test.mjs` |
+| Web khác GDD | Giữ 1 món khi thất bại do module game làm (phần Dev 4) |
+
+| Số | Giá trị |
+|---|---|
+| Sức chứa (cấp 0, cấp 1) | 30 kg, 40 kg |
+| Lưới hiển thị | 6 x 4 |
+| Đồ vừa rơi | Văng 1,2 u/s, chậm dần, đứng sau 1 giây, không xuyên vật cản |
+
+**Công thức và thứ tự:** cộng kg bằng số nguyên gam. kg đang mang = chồng đồ + mẫu vật + số bình x 1,0. Blueprint và dụng cụ nặng 0. Nhặt chồng thì lấy vừa bao nhiêu lấy bấy nhiêu, phần dư nằm yên. Mẫu vật thì được cả con hoặc không. Bắt được con mà túi không đủ thì mẫu sống trôi tại chỗ. Phế liệu rời thừa thì rơi lại kèm "đầy kg".
