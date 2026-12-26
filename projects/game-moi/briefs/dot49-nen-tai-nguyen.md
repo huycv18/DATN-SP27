@@ -103,3 +103,17 @@ Hình ánh đèn nửa cỡ và cắt mép đã xuất đủ bộ, phần nhìn 
 | Thay vào game, một lượt cả bộ | `node tools/canh/thay-bo.mjs thu/bo-122` |
 
 Bộ đã xuất nằm ở `projects/game-moi/thu/bo-122/` trên laptop, ngoài repo. File cảnh có sửa sau hôm nay thì phải xuất lại. Không thay lẻ từng cảnh: một hình đèn nửa cỡ lọt vào là cổng đóng gói báo lỗi các hình còn lại. CINDER-NGOAI không có file gốc `.pcraft` trên máy, giữ bản đang có.
+
+## Dừng sau bản 122 (Tech Lead, 2026-12-26)
+
+Gói Artifact có 501 file, trần 512, nên chỉ còn chỗ cho 11 file rời. Thêm nhiều hình thì gộp vào gói cảnh.
+
+| Thước | Bản 121 | Bản 122 |
+|---|---|---|
+| Hình game giữ cao nhất lúc bay, ngày và đêm | 266 và 248 MB | 284 và 280 MB |
+| Card cao nhất lúc bay, ngày và đêm | 807 và 788 MB | 819 và 872 MB |
+| File Demo | 69 MB | 48 MB |
+
+Bộ nhớ hình tăng vì phần giảm khựng mở sẵn nhiều hình hơn. Đích 180 MB chưa đạt. Trần 300 MB chỉ còn dư 16 MB: thêm hình lớn ở Ember thì đo lại `tools/do-bo-nho.mjs` trước.
+
+Bẫy: `tools/am-thanh/edge.mjs` chọn cổng `9900 + pid % 90`. Hai script trùng số dư thì nối nhầm Edge của nhau rồi tắt mất. Nhiều phiên đo cùng lúc thì nên sửa thành cổng trống trước.
