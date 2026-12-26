@@ -47,3 +47,28 @@ Xong khi:
 - Tách ba lớp (xa, giữa, nhân vật) để Dev cho trôi nhẹ.
 - File gốc PhotoCraft có lớp. Bản xuất webp tổng dưới 500 KB, kèm bản mờ dưới 6 KB để nhúng.
 - Gửi GDM hai phác nhỏ trước, chọn một rồi mới vẽ kỹ. Không dùng tranh gốc của artist trong file đưa vào repo.
+
+## Màn chuyển lúc ngủ và đổi buổi (GD-134, thêm 2026-12-26)
+
+Lead: "Bởi vì khi ngủ mà ko có màn loading nên mình cx ko biết là đã ngủ hay chưa đấy".
+
+Hiện nay: `ngu` và `boQua` trong `src/game/index.mjs` đổi trạng thái ngay, `tram.mjs` dòng 502, 503 chỉ đóng hộp. Người chơi không thấy gì xảy ra. Chỗ này không có gì phải tải nên không dùng thanh phần trăm giả, dùng màn chuyển ngày.
+
+**Ngủ**, tổng khoảng 3 giây:
+
+| Lúc (giây) | Thấy gì | Nghe gì |
+|---|---|---|
+| 0 tới 0,6 | Trạm tối dần | Nắp buồng ngủ đông đóng, dùng tiếng cửa đang có |
+| 0,6 tới 2,2 | Nền tối, giữa màn "Ngày 3" lật sang "Ngày 4", dưới là "Đã lưu" | Tiếng trạm nhỏ lại |
+| 2,2 tới 3 | Sáng dần, nhãn "Sáng" ở thanh trên nháy một lần | Nắp buồng mở |
+
+**Bỏ qua pha**: dải ngang giữa màn 1 giây, "Chiều → Tối", không tối cả màn.
+
+- "Đã lưu" chỉ hiện khi đã ghi bản lưu xong thật. Lưu hỏng thì hiện "Chưa lưu được" kèm lý do, giữ tới khi người chơi bấm tiếp.
+- Đổi ngày và lưu chạy đúng một lần, lúc màn đã tối. Trong lúc chuyển thì khóa nút, bấm Ngủ hai lần không nhảy hai ngày.
+- Bấm phím hay chuột sau giây thứ 1 thì bỏ qua phần còn lại.
+- Có cảnh truyện đầu ngày thì chạy sau khi màn chuyển xong.
+- Giảm chuyển động: không lật số, hiện thẳng "Ngày 4".
+- Lời "Đã lưu", "Chưa lưu được" ghi vào `strings/strings.tsv`.
+
+Xong khi: có phép kiểm bấm Ngủ hai lần liền chỉ sang một ngày, lưu hỏng thì không hiện "Đã lưu". Gửi GDM một ảnh giữa lúc chuyển ngày.
