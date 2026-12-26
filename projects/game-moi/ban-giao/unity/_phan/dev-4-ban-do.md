@@ -132,3 +132,125 @@ Mốc C1.7 đạt khi cả KH06 và KH07 đã sửa.
 **Thứ tự khi ngủ:** ngày +1, pha về Sáng, xóa số đã mua trong ngày của Shop, xóa kết quả chuyến và dòng thông báo, lưu.
 
 **Ca biên:** đóng game giữa chuyến thì mở lại là thất bại: mất đồ, pha vẫn mất. Đóng giữa phiên bán: nguyên liệu đã nạp mất, không có Tally, sang pha Ngủ, báo "Đã bỏ giữa phiên: nguyên liệu đã nạp bị mất, không có Tally". Bản lưu hỏng: báo lý do, không ghi đè.
+
+## Kho
+
+**Làm gì:** một kho chung, không giới hạn. Đồ của chuyến chỉ vào kho khi về được.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` A5 (T17 tới T20, LOCKED) |
+| Mã web | `src/game/index.mjs`: `nhanDo`, `ketThuc`, `giuMot`. `src/ui/man/kho.mjs`: `moHinh` |
+| Số | `ItemDefinition.csv` (tên, nhóm, `UnitWeightKg`) |
+| Unity đang có | module kho và đai đồ (theo brief), phần khớp luật dưới đây thì chưa rõ |
+| Phải làm | Hai phần dữ liệu: đồ xếp chồng `itemId -> số lượng`, và danh sách mẫu vật (loài, sống hay chết, sao, kg, mã riêng). Bản vẽ và trang bị nằm ngoài kho |
+| Co-op | Host quyết (D-ST-01, D-EXP-64). Ai cũng xem và dùng, không biểu quyết |
+| Phép kiểm chép sang được | `test/tram.test.mjs`: "về thành công: đồ, mẫu, Blueprint vào kho và giữ qua lần tải lại", "hết Oxy: giữ đúng một đơn vị, phần còn lại mất" |
+| Web khác GDD | T18 (LOCKED D-ST-02) đòi tìm kiếm và lọc. Web chỉ có lọc theo nhóm, chưa có tìm. Theo GDD |
+
+| Nguồn vào | Đi đâu |
+|---|---|
+| Đồ trong Cargo, mẫu vật khi về được | Kho và danh sách mẫu |
+| Mã `BPR-*` | Danh sách bản vẽ, không trùng |
+| Mã `TOL-*` | Trang bị (chỉ nhận nếu chưa có) |
+| Bình Oxy mang đi mà chưa dùng | Trả về kho |
+| Chuyến thất bại | Người chơi giữ đúng 1 đơn vị, phần còn lại mất. Vật nhiệm vụ không nằm trong danh sách chọn |
+
+Màn Kho: nhóm Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư (chỉ hiện nhóm có đồ). Mẫu gộp theo loài và sao. Xếp theo tên tiếng Việt, cùng tên thì sao cao đứng trước. Ô chi tiết ghi "Đang có", "Mỗi đơn vị" (kg) và "Dùng cho" (tối đa 4 dòng). Kho rỗng ghi "Kho chưa có gì. Ra ngoài nhặt về."
+
+## Xưởng: chế và nâng cấp
+
+**Làm gì:** ở Xưởng, người chơi tinh chế, chế đồ và nâng cấp. Xong ngay, không hàng đợi.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` A6 (T21 tới T25, LOCKED). Giá nâng cấp `kinh-te-tien-trinh.md` 3.2, công thức `vat-pham.md` |
+| Mã web | `src/game/index.mjs`: `keHoach`, `kiemChe`, `che`, `kiemNangCap`, `nangCap`, `apSo`. `src/tools/tram.mjs`: `moXuong` |
+| Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (chỉ số sau nâng cấp). Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
+| Unity đang có | chưa có (theo brief) |
+| Phải làm | Dữ liệu công thức có cả đầu ra, giao dịch chế, chế bù phần thiếu, nâng cấp |
+| Co-op | Host quyết, giao dịch. Vũ khí và dụng cụ của người chế. Nâng cấp Suit, Oxy, Thruster, Cargo chung cả nhóm (T24) |
+| Phép kiểm chép sang được | `test/tram.test.mjs`: "Xưởng: chưa sửa thì chưa chế, tinh chế nhiều, Craft Missing làm cả chuỗi một lần", "nâng cấp: hiện giá Tally...", "dụng cụ vừa chế tự vào ô trống của Toolbelt...", "bản vẽ hiện theo tên trang bị, không hiện mã BPR" |
+| Web khác GDD | (1) Nâng cấp ở web tự tinh chế phần thiếu khi bấm, không hỏi. T23 đòi xem trước cả chuỗi rồi xác nhận: theo GDD. (2) A2 cho xem công thức từ xa và ghim món: web chỉ xem trong Sổ tay (phím J) sau khi sửa Xưởng, không ghim (PROPOSED T7) |
+
+Loại công thức làm ở Xưởng (cột `Use`): `Refine`, `Craft`, `Quest`, `Tool`. Loại `Trade` thuộc Fabricator ở cảng.
+
+| Công thức | Ra | Công thức | Ra |
+|---|---|---|---|
+| RCP-101 tới RCP-105 | COM-101 tới COM-105 | RCP-211 | TOL-605 Thermal Cutter |
+| RCP-131 | CON-101 Bình Oxy nhỏ | RCP-212 | TOL-606 Salvage Cutter |
+| RCP-205 | TOL-401 Bộ kích nguồn (chìa, không chiếm ô) | RCP-213 | TOL-602 Stasis Gun, cần BPR-111 |
+| | | RCP-214 | TOL-603 Plasma Rifle, cần BPR-112 |
+
+**Công thức:** số cần = `qty công thức × n`. Lấy từ kho trước, phần thiếu `m` thì: nếu chế bù được (món đó là đầu ra của một công thức `Refine` hay `Craft`), chạy lại cách tính cho đầu vào của công thức đó nhân `m`. Không thì ghi vào danh sách thiếu. Tính xong hết mà danh sách thiếu rỗng mới trừ.
+
+**Thứ tự khi bấm chế:**
+
+1. Đang ở trạm và không còn món chờ chọn giữ.
+2. Công thức thuộc Xưởng ("Không chế được công thức này ở Xưởng").
+3. Xưởng đã sửa ("Cần sửa Xưởng"). `n` nguyên, từ 1.
+4. Trang bị: chưa có ("Đã có"), có bản vẽ ("Cần bản thiết kế"), `n = 1`.
+5. Đủ vật liệu ("Thiếu vật liệu").
+6. Trừ kho, cộng đầu ra. Trang bị mới tự vào ô trống đầu tiên trong ô 2 tới 4 nếu có.
+
+**Thứ tự kiểm khi nâng cấp:** ở trạm, chưa tới cấp đó ("Đã nâng"), đang đúng cấp trước ("Chưa có trang bị này"), Xưởng đã sửa, đủ Tally ("Cần N Tally"), đủ vật liệu. Đủ thì trừ cả Tally và vật liệu cùng lúc.
+
+| Nâng cấp | Có tác dụng lúc | Giá trị trong web |
+|---|---|---|
+| Oxy | xuất phát | 330 lên 450 |
+| Cargo | xuất phát | 30 lên 40 kg |
+| Thruster | xuất phát | 4,8 lên 5,2 u/s, hồi Dash 1,2 xuống 1,1 s |
+| Suit | xuất phát | trừ Oxy vì đòn và hazard × 0,9 |
+| Trang bị cấp 2 | trong chuyến | `EquipmentLevelStats.csv`, do phần chiến đấu và khai thác giữ |
+
+Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 lên 6.5 u/s", và web hiện đúng câu đó cho người chơi. Số chạy thật là 4,8 lên 5,2. Unity lấy số trong `ThamSoDon.csv`, không lấy chữ `Effect`.
+
+**Ca biên:** thiếu một thứ thì không trừ gì. Chế số lượng lớn: nút tối đa dừng ở 99. Ô 1 của đai đồ luôn là Plasma Tether.
+
+## Cửa khí: mang gì ra ngoài
+
+**Làm gì:** trước chuyến, chọn đồ cho ô 2 tới 4 và số bình Oxy, rồi bấm xuất phát.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` A9 (T37). Đai đồ và bình: `nguoi-choi.md`, `vat-pham.md` |
+| Mã web | `src/game/index.mjs`: `datLoadout`, `datBinh`, `binhToiDa`, `xuatPhat`. `src/tools/tram.mjs`: `moCuaKhi` |
+| Số | `ThamSoDon.csv` (`OxygenConsumable.CON-101.MaxCarryPerTrip` = 2) |
+| Unity đang có | module đai đồ (theo brief), phần còn lại chưa rõ |
+| Phải làm | Chọn ô, chọn bình, trừ bình khỏi kho khi xuất phát |
+| Co-op | Đai đồ: host lưu theo người, chủ được chọn. Xuất phát khi mọi người Ready (T37) |
+| Phép kiểm chép sang được | `test/tram.test.mjs`: "ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố định, đổi chỗ khi trùng" |
+| Web khác GDD | Không thấy khác |
+
+| Luật | Chi tiết |
+|---|---|
+| Chọn món đang ở ô khác | Hai ô đổi chỗ cho nhau |
+| Số bình | Từ 0 tới `min(2, số trong kho)` |
+| Xuất phát | Trừ bình khỏi kho ngay. Về được thì bình chưa dùng trả lại |
+
+## Shop
+
+**Làm gì:** mua vật tư bằng Tally ở khoang Liên lạc.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` A7 (T26 tới T31), giá `kinh-te-tien-trinh.md` 3.2 |
+| Mã web | `src/game/index.mjs`: `kiemMua`, `mua`. `src/tools/tram.mjs`: `moShop` |
+| Số | `ShopEntry.csv` |
+| Unity đang có | chưa rõ |
+| Phải làm | Danh sách hàng, giá, giới hạn mỗi ngày và trọn đời |
+| Co-op | Host quyết. Stock và ví chung (D-ST-07) |
+| Phép kiểm chép sang được | `test/tram.test.mjs`: "Shop: trừ Tally, giới hạn mỗi ngày, van mở sau đơn hướng dẫn và chỉ mua một lần" |
+| Web khác GDD | Không thấy khác |
+
+| Mã | Món | Giá (Tally) | Giới hạn | Mở khi |
+|---|---|---|---|---|
+| SHP-01 | ENG-101 Van tiết lưu | 2000 | mua 1 lần | C1.8 |
+| SHP-02, 03 | RES-101, RES-102 | 15 | 8 mỗi ngày | KH06 đã sửa |
+| SHP-04, 05 | RES-103, RES-105 | 40 | 4 mỗi ngày | KH06 đã sửa |
+| SHP-06 | RES-104 | 60 | 2 mỗi ngày | KH06 đã sửa |
+| SHP-07 | CON-101 | 80 | 2 mỗi ngày | KH06 đã sửa |
+
+**Thứ tự kiểm khi mua:** ở trạm, KH06 đã sửa ("Cần sửa Khoang liên lạc"), món tiến trình đã mở ("Mở sau đơn hướng dẫn"), chưa hết lượt trọn đời ("Đã mua"), còn hàng hôm nay ("Hết hàng hôm nay"), đủ Tally. Đủ thì trừ Tally, tăng số đã mua, cộng đồ.
+
+Danh sách xếp món bắt buộc qua chương lên đầu. Hàng đầy lại khi ngủ. Không mua lại đồ của người chơi.
