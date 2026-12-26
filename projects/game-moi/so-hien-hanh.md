@@ -43,7 +43,7 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Vật liệu bắt buộc chương 1 | 95,8 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
 | Tether cấp 1 và 2 | Cùng 3 sát thương, lực bắt 15 và 25 | LOCKED D-GDD-01 cho hướng, số PROTOTYPE | `config/chuong-1/EquipmentLevelStats.csv` |
 | Scrapmaw | Mỗi neo 24, lõi 75 | PROPOSED | `config/chuong-1/ThamSoDon.csv` |
-| Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 35% điểm Driftlife, rồi nhân 0,6 ở khu Gần, 0,8 ở Giữa, 1,4 ở Xa | PROPOSED | Như trên |
+| Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 69% điểm Driftlife, rồi nhân 0,8 ở khu Gần, 0,8 ở Giữa, 1,05 ở Xa (GD-125, số ở `ThamSoDon.csv`) | PROPOSED | Như trên |
 | Số của chương 2 đến 5 | Chưa có | TBD | `config/TBD-Register.csv` |
 
 ## Kết quả sim

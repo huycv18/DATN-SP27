@@ -24,7 +24,7 @@ Nhãn trạng thái dùng trong mọi tài liệu:
 - Fantasy: tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
 - Thể loại (LOCKED): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC. Thời gian phát triển 6 tháng, nhóm 1 GD, 4 Dev, 1 Artist 2D.
 - Hai vòng chơi (LOCKED D-R01-01): Expedition khoảng 60%, trạm và Giờ giao thương khoảng 40%. Đây là tỷ trọng định hướng cho cả game, không phải hạn mức từng ngày.
-- Góc nhìn (LOCKED): không gian 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic). Unity dựng cảnh 3D, nhân vật người chơi là model 3D, mọi asset khác là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng, không có trục độ cao. Chiều sâu là hình ảnh, chỉ lớp L1 có luật chơi (D-MAP-01, xem [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md)).
+- Góc nhìn (LOCKED): không gian 3D, đồ họa 2.5D, camera isometric kiểu Hades 2 (Rotation 45, 45, 0, orthographic). Unity dựng cảnh 3D, nhân vật người chơi và món đang cầm trên tay là model 3D, mọi asset khác là 2D. Ngoài không gian nhân vật bay lơ lửng 8 hướng trên một mặt phẳng, không có trục độ cao. Chiều sâu là hình ảnh, chỉ lớp L1 có luật chơi (D-MAP-01, xem [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md)).
 
 ## 2. Core Pillars (LOCKED D-R01-02)
 

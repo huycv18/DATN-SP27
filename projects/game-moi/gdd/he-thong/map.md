@@ -409,7 +409,7 @@ Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và t�
 | Ước lượng Oxy cần để về | Thanh Oxy, ngưỡng cảnh báo, khoảng cách tới hành lang trên bản đồ |
 
 Hỗ trợ thêm, chưa chốt (PROPOSED):
-- La bàn chỉ hướng tới Beacon đã phát hiện và pin tay. Không chỉ hướng tới tài nguyên, sinh vật hay nhiệm vụ.
+- Không có la bàn hay mũi tên mép màn chỉ về Ember và Beacon, chỉ dùng minimap (Lead 2026-12-23). Playtest thấy người chơi hay lạc thì xét lại.
 - Pin tay: người chơi tự đặt trên World Map để nhớ một chỗ. Pin mất khi hết chuyến. Số pin tối đa là TBD-10.
 - Chỉ báo ở mép màn hình cho đồng đội.
 

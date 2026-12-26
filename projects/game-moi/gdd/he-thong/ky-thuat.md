@@ -21,7 +21,7 @@ Ba ý chính:
 | Kết toán chuyến | Mỗi người đúng một lần, kho nhận khi cả nhóm kết thúc | LOCKED | D-EXP-56, D-ST-01 |
 | Mất kết nối giữa chuyến | Giữ chỗ 15 giây, quá hạn tính là thất bại | LOCKED | P-GDM-07, C10 |
 | Tự lưu | Sau chuyến, sau Giờ giao thương, lúc ngủ | REFERENCE | K23 |
-| Sinh map | Host chọn seed, thử tối đa 40 lần rồi dùng map dựng tay | REFERENCE | I-CFG-03, bảng MapLayout |
+| Sinh map | Host chọn seed, thử tối đa 20 lần rồi dùng map dựng tay | PROPOSED, theo bản web | I-CFG-03, bảng MapLayout |
 | Camera | Isometric Rotation (45, 45, 0), orthographic, một camera cho cả game | LOCKED | Lead 2026-12-20, `DECISIONS.md` |
 | Thư viện mạng | Dev chọn, bảng so sánh ở mục 6.3 | TBD | mục 10 |
 | Sim cân bằng | Có sim chương 1 một người, `sim/chuong-1.mjs`, đọc `config/chuong-1/`. Sim cũ đã vào `tools/luu-tru/` | PROPOSED | GD-087, TBD-32 |
@@ -288,14 +288,14 @@ sequenceDiagram
 
 Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy camera của mình, camera không gửi qua mạng. Số px: `demo-gameplay/spec-canh-bay-ngoai.md` mục 1.
 
-34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, sau MVP là Jonas, Mei) là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
+34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, sau MVP là Jonas, Mei) và món đang cầm trên tay là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24 và 2026-12-25). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
 35. **Camera:** Rotation (45, 45, 0) cố định, orthographic, người chơi không xoay được (LOCKED, Lead 2026-12-20).
    - Camera cách tâm nhìn 40 u dọc hướng nhìn, tức lệch (-20, +28,3, -20). Near 0,3, far 120.
-   - Ở 1920 x 1080, size 5,7 (PROPOSED, Lead chưa chốt mức): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
+   - Ở 1920 x 1080, size 5,7 (LOCKED 2026-12-25, bỏ chỉnh khung nhìn trong Cài đặt): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
    - Điều khiển theo trục màn: phím phải đi (+X, -Z), phím lên đi (+X, +Z), đã chuẩn hóa. Chi tiết ở [nguoi-choi.md](nguoi-choi.md) 2.7b.
    - Bay dọc màn trông chậm hơn bay ngang khoảng 0,71 lần vì mặt phẳng nghiêng. Không bù tốc độ, để khoảng cách giữ đúng u.
     - Đang cầm súng tầm trên 10 u (Plasma Rifle) và ngắm gần mép màn thì camera trượt về phía con trỏ, vừa đủ để điểm cuối tầm cộng 0,7 u nằm trong khung, tối đa 4 u. Tầm 11 u thì trượt 3,64 u khi ngắm lên hoặc xuống, 1,57 u khi ngắm sang ngang (PROPOSED). Tính theo vị trí con trỏ trên màn, không theo khoảng cách từ người tới con trỏ, nếu không camera sẽ nhảy thay vì trượt. Buông ra thì trượt về.
-    - Trạm Ember và Station Cinder cũng dùng size 5,7. Cảng giữ size 6,5 để ba tàu vừa một màn.
+    - Trạm Ember và Station Cinder cũng dùng size 5,7, riêng phòng nhỏ của trạm dùng 5,1 (PROPOSED). Cảng giữ size 6,5 để ba tàu vừa một màn.
 36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 95 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 67 px trên màn.
 36b. **Bóng theo khoảng cách:** công thức ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.3. Cách làm:
    - Mỗi vật ở L1 bắn một tia thẳng xuống mỗi khung, chỉ nhìn layer riêng `MatNhanBong` (trigger của mảnh L2, L3). Mặt đầu tiên trong 5 u là mặt nhận, đặt một quad bóng ở đó.
@@ -353,7 +353,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
 | Tham số camera | Khởi điểm | Khoảng an toàn | Nhãn, ghi chú |
 |---|---|---|---|
 | Góc, phép chiếu | (45, 45, 0), orthographic | cố định | LOCKED, Lead 2026-12-20 |
-| Zmin | 5,7 | 5 đến 7 | PROPOSED, Lead chưa chốt mức (đã chơi 5 và 6,5). Mặt phẳng thấy được 20,3 x 16,1 u |
+| Zmin | 5,7 | Cố định | LOCKED 2026-12-25. Mặt phẳng thấy được 20,3 x 16,1 u |
 | Zmax | 9 | 8 đến 11 | PROTOTYPE. Mặt phẳng thấy được 32,0 x 25,5 u |
 | Tầm nhìn quanh người ở Zmin | 8,06 u tới mép trên, dưới. 10,13 u tới mép trái, phải | không dưới 7 u | Tính từ size. Đủ cho Vành đai ngoài. Vùng cần 10 u thì phải size từ 7,1 (7,07 làm tròn), size 5,7 còn thiếu 1,94 u theo chiều dọc, Sau MVP (TBD-MAP-03) |
 | Lề hộp bao | 4 u | 3 đến 6 | PROTOTYPE |
@@ -401,7 +401,7 @@ Luật nội dung map ở [map.md](map.md). Mục này là các bước máy ph�
 
 45. **Seed:** host tính seed theo luật 18b lúc cả nhóm Ready, gửi seed cho mọi máy. Mỗi máy tự dựng map. Bộ sinh dùng bộ số ngẫu nhiên riêng, không dùng `UnityEngine.Random` chung và không phụ thuộc thứ tự khung hình.
 46. **Các bước:** đặt Landmark và khung cố định, nối đường, ghép chunk, kiểm đi lại được, đặt nội dung theo spawn marker của từng nhóm, đặt hazard, rồi kiểm lần cuối.
-47. **Kiểm lần cuối.** Không đạt thì thử seed phụ kế tiếp, tối đa 40 lần (REFERENCE), hết lượt thì dùng map dựng tay:
+47. **Kiểm lần cuối.** Không đạt thì thử seed phụ kế tiếp, tối đa 20 lần (PROPOSED, bản web đang dùng), hết lượt thì dùng map dựng tay:
    - Từ mọi mục tiêu bắt buộc có đường tới Recovery Corridor, không cần dụng cụ nào người chơi chưa có (V-010).
    - Hazard trên đường chính có đường tránh thật, đủ rộng cho nhân vật (LOCKED D-EXP-53, V-011).
    - Nội dung không dồn hết vào một góc, không có vùng trống quá lớn (V-012).
@@ -415,15 +415,15 @@ flowchart TD
   B --> C[Ghép chunk, đặt nội dung, đặt hazard]
   C --> D{Kiểm đường về, đường tránh, độ phủ}
   D -->|Đạt| E[Gửi seed, các máy cùng dựng]
-  D -->|Không đạt, chưa đủ 40 lần| B
-  D -->|Hết 40 lần| F[Dùng map dựng tay]
+  D -->|Không đạt, chưa đủ 20 lần| B
+  D -->|Hết 20 lần| F[Dùng map dựng tay]
   F --> E
   E --> G{Hash các máy khớp host}
   G -->|Khớp| H[Vào chuyến]
   G -->|Lệch| I[Ở lại trạm, ghi lỗi, không mất pha]
 ```
 
-- Bản greybox dùng 12 x 8 chunk (PROPOSED I-C1-01). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
+- Bản greybox dùng lưới 12 x 14, có 144 ô nằm trong hình dáng map (PROPOSED I-C1-01, `map.md` 3.1). Bộ mẫu chunk và map dựng tay thay thế là TBD-07, TBD-C1-02.
 - Map nhánh dựng tay, không dùng bộ sinh. Chỉ tài nguyên thường trong đó sinh theo seed.
 
 ## 3. Tham số
@@ -497,6 +497,8 @@ Số cân bằng ở Master Config. Bảng này là số của mạng và công 
 Chỉ được trích số từ `tools/ket-qua/sim-chuong-1.md`, kèm chữ "phép tính trên mô hình". Số sim trước 22/12 không dùng làm bằng chứng (P-GDM-06).
 
 ### 6.3 Chọn thư viện mạng
+
+Repo The-Novent đang dùng **Netcode for GameObjects 2.14** với Unity Services Multiplayer (Dev chọn, đọc ngày 2026-12-26). Bảng dưới giữ lại để cân khi cần đổi. Chi phí Relay dài hạn chưa tính.
 
 Kiểm giá và giấy phép trên trang chính thức trước khi chọn.
 

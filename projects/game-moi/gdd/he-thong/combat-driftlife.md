@@ -503,7 +503,7 @@ Hình đi kèm: trúng đòn thì thân khựng và xê 0,12 u theo hướng b�
 #### Bơi thành đàn và màu vùng đòn
 
 - Sting Krill, Driftmoth và Skitter Ray khi đang bơi thong thả thì một con dẫn đầu, các con sau bám chỗ của mình sau lưng và giữ cùng hướng, lạc xa thì bơi thẳng về. Độ bám theo `CohesionWeight`, `AlignmentWeight` ở `PopulationProfile.csv`, chặt nhất ở Sting Krill. Đầu con vật chúc theo hướng bơi (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh).
-- Mỗi con lệch cỡ trong khoảng 0,88 đến 1,12, chỉ là hình, va chạm giữ nguyên.
+- Mỗi con lệch cỡ trong khoảng 0,88 đến 1,12, chỉ là hình, va chạm giữ nguyên. **Đang lệch với D-EXP-36** (LOCKED: cùng loài cùng kích thước hình), chờ Lead quyết.
 - Vùng báo đòn cùng màu với nháy trên thân: đòn hẹp vàng `#FFB020`, đòn vùng và đòn nón tầm trên 3 u đỏ `#FF3B30`. Báo trước viền nét đứt và nền nhạt, đang gây đòn viền liền và nền đậm.
 
 ### 3.5 Đòn
