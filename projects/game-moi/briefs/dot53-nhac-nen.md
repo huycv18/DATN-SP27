@@ -1,4 +1,4 @@
-# Đợt 53: hệ thống nhạc nền (GD-139, 2026-12-26)
+# Đợt 53: hệ thống nhạc nền (GD-140, 2026-12-26)
 
 Lead: "Nhạc bản A oke nhé, nhưng mà nghiên cứu về hệ thống nhạc nền nha, tôi muốn game có chiều sâu hơn về nhạc nữa". Thiết kế: `gdd/he-thong/am-nhac.md`. Số trong đó là PROPOSED.
 
