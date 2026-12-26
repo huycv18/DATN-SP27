@@ -184,7 +184,7 @@ async function main() {
     return;
   }
   if (che === 'choi') choNghi(window);
-  const amThanh = createAmThanh(ctx, { mucAm, truoc: cong });
+  const amThanh = createAmThanh(ctx, { mucAm, truoc: cong, truocHome: quaHome });
 
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;
