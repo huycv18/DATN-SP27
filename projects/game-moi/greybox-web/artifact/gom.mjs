@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { rutGon } from './rut-gon.mjs';
+import { gopTrung, soatTrung, soatDen } from './soat-hinh.mjs';
 
 const WEB = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const GAME = resolve(WEB, '..');
@@ -66,30 +68,35 @@ for (const p of code) {
   // Artifact không cho đọc ?..., vo.mjs đặt sẵn NOVENT_DIA_CHI.
   chu = chu.replace(/(?:cua\.)?\blocation\??\.search(?: \?\? '')?/g, 'globalThis.NOVENT_DIA_CHI');
   if (/ban-giao\/|\.\.\/config\/|location\??\.search/.test(chu.replace(/^\s*\/\/.*$/gm, ''))) throw new Error(`${p} còn đường dẫn ra ngoài bản gom`);
-  ghi(p, chu);
+  ghi(p, rutGon(chu));
 }
-// three.js nguyên bản, giấy phép MIT ghi ở đầu mỗi file
-for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, doc(WEB, 'thu-vien', p));
+// three.js chỉ bỏ chú thích và khoảng trắng, giấy phép MIT giữ ở đầu mỗi file
+for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, rutGon(doc(WEB, 'thu-vien', p)));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
 ghi('am-thanh/bo-am.json', doc(WEB, 'am-thanh/bo-am.json'));
 ghi('am-thanh/bo-giong.json', doc(WEB, 'am-thanh/bo-giong.json'));
 
 // Dữ liệu
-for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, doc(GAME, `ban-giao/greybox-web/${t}.json`));
+for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, JSON.stringify(JSON.parse(doc(GAME, `ban-giao/greybox-web/${t}.json`))));
 for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-1/${b}.csv`));
 
 ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json'));
 
 // Hình: chỉ file có trong bảng, thêm logo
-const bangAnh = JSON.stringify(bang);
+const GIU_CO = join(GAME, 'tools/canh/den-giu-co.json');
+if (!soatDen(bang.images, existsSync(GIU_CO) ? JSON.parse(readFileSync(GIU_CO, 'utf8')) : null)) console.warn('Cổng hình đèn chưa bật: chưa có bộ hình đèn nửa cỡ (ART-81)');
+// Hình trùng từng byte chỉ gói một lần, bảng trỏ về một tên. Thư mục nguồn giữ nguyên.
+const docHinh = (ten) => (existsSync(join(WEB, 'anh', ten)) ? readFileSync(join(WEB, 'anh', ten)) : null);
+const { bangAnh, nguon } = gopTrung(bang, docHinh);
 ghi('anh/bang-anh.json', bangAnh);
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
 for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
-  if (!existsSync(join(WEB, 'anh', ten))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
+  const goc = nguon.get(ten) ?? ten;
+  if (!existsSync(join(WEB, 'anh', goc))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
   const [, canh, hinh] = /^canh\/([\w-]+)\/(.+)$/.exec(ten) ?? [];
-  if (canh) { (goiCanh[canh] ??= {})[hinh] = nhung(ten); continue; }
+  if (canh) { (goiCanh[canh] ??= {})[hinh] = nhung(goc); continue; }
   mkdirSync(dirname(join(ra, 'anh', ten)), { recursive: true });
   copyFileSync(join(WEB, 'anh', ten), join(ra, 'anh', ten));
   file.push(`anh/${ten}`);
@@ -146,6 +153,8 @@ for (const p of file) {
   if (/\.(md|psd|tsv)$/i.test(p) || p.startsWith('test/')) throw new Error(`File không được đăng: ${p}`);
   if (/\.(mjs|json|csv|html)$/.test(p) && /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i.test(doc(ra, p))) throw new Error(`${p} có email`);
 }
+soatTrung([...file.filter((p) => !p.startsWith('anh/canh/')).map((p) => [p, readFileSync(join(ra, p))]),
+  ...Object.entries(goiCanh).flatMap(([canh, hinh]) => Object.entries(hinh).map(([ten, uri]) => [`canh/${canh}/${ten}`, uri]))]);
 // So với lần đăng trước (da-dang.json): chỉ cần đăng file đổi, và xóa file không còn dùng.
 if (file.length > TOI_DA_FILE) throw new Error(`${file.length} file, quá ${TOI_DA_FILE} của một bản Artifact`);
 const ma = Object.fromEntries(file.map((p) => [p, createHash('sha256').update(readFileSync(join(ra, p))).digest('hex').slice(0, 16)]));
