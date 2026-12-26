@@ -44,18 +44,19 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
     const entry = findImage([s.contentId], { types: ['sprite'] });
     const w = s.w * PX_U;
     const h = entry ? (w * entry.img.height) / entry.img.width : w * 0.45;
-    const blur = Math.max(profile.Blur ?? 0, 5);
+    // net, mau, phu: đàn bơi lớp sâu (GD-132) tự chọn độ nhòe, màu và độ phủ màu.
+    const blur = profile.net ?? Math.max(profile.Blur ?? 0, 5);
     const pad = blur * 2 + 4;
     const canvas = makeCanvas(Math.ceil(w + pad * 2), Math.ceil(h + pad * 2));
     const g = canvas.getContext('2d');
-    const color = layerColor(MAU.silhouette, profile);
+    const color = profile.mau ?? layerColor(MAU.silhouette, profile);
     g.filter = `blur(${blur}px)`;
     g.fillStyle = color;
     if (entry) {
       g.drawImage(entry.img, pad, pad, w, h);
       g.filter = 'none';
       g.globalCompositeOperation = 'source-atop'; // còn hằn vân của con vật, để không lẫn với giao diện
-      g.globalAlpha = 0.85;
+      g.globalAlpha = profile.phu ?? 0.85;
       g.fillRect(0, 0, canvas.width, canvas.height);
     } else {
       // Đầu to, thân thuôn uốn lượn: nhìn ra con vật, không lẫn với mũi tên giao diện.

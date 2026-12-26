@@ -1,11 +1,11 @@
 import { test, assert, duLieu6x4 } from './khung.mjs';
-import { createSongSau, roSau, phanCon, TRAN_CON } from '../src/render/song-sau.mjs';
-import { createCamera } from '../src/core/camera.mjs';
+import { createSongSau, roSau, phanCon, laHo, TRAN_CON } from '../src/render/song-sau.mjs';
+import { createCamera, DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
 
 const W = 1920, H = 1080, DT = 0.1;
 const CUA = { id: 'cinder-enter', to: 'cinder', minX: 4, maxX: 6, minZ: 4, maxZ: 6 };
 
-function do_({ muc = 'vua', calm = false, game = null, pl = { x: 0, z: 0 }, creatures = [] } = {}) {
+function do_({ muc = 'vua', calm = false, game = null, pl = { x: 0, z: 0 }, creatures = [], ho = () => true } = {}) {
   const nghe = {};
   const ctx = {
     map: { scene: 'wake', portals: [CUA] }, player: pl, creatures, game, tow: {},
@@ -20,7 +20,7 @@ function do_({ muc = 'vua', calm = false, game = null, pl = { x: 0, z: 0 }, crea
     drawImage: (c, x, y, w, h) => anh.push({ x: x + cho[0] + w / 2, y: y + cho[1] + h / 2, a: g.globalAlpha, loai: c.loai }),
   };
   const sau = createSongSau({
-    ctx, calm: () => calm, muc: () => muc, findImage: () => true,
+    ctx, calm: () => calm, muc: () => muc, findImage: () => true, ho,
     bong: ({ contentId, w }) => ({ canvas: { loai: contentId }, ox: w * 54 + 16, oy: w * 27 + 16, w: w * 108 + 32, h: w * 54 + 32 }),
   });
   let t = 0;
@@ -51,7 +51,8 @@ test('hạn mức: tối đa 24 con, Nhẹ máy một phần ba, Giảm chuyển
     assert.ok(dinh <= tran && dinh >= tran / 4, `đỉnh ${dinh}, trần ${tran}`);
     for (const [lop, it] of [['L2', 8], ['L3', 15], ['L0', 20]]) {
       const ds = [...sinh[lop]].sort((a, b) => a - b);
-      assert.ok(ds.length > 5, `${lop} chỉ sinh ${ds.length} đàn trong 10 phút`);
+      // Bóng L3 lẻ loi, to và chậm: Giảm chuyển động thì một con trôi hơn hai phút.
+      assert.ok(ds.length > (lop === 'L3' ? 3 : 5), `${lop} chỉ sinh ${ds.length} đàn trong 10 phút`);
       for (let i = 1; i < ds.length; i++) assert.ok(ds[i] - ds[i - 1] >= it - 0.2, `${lop} cách ${ds[i] - ds[i - 1]} giây`);
     }
     assert.ok(d.sau.byte < 6 * 1024 * 1024, `${d.sau.byte} byte`);
@@ -114,6 +115,23 @@ test('Dash ngay trên đàn L2 thì đàn tản rồi tụ, Giảm chuyển đ�
   }
 });
 
+test('chỉ sinh đàn khi đường bơi cắt qua chỗ hở, kín thì không, hở nửa nào thì đi nửa đó', () => {
+  const kin = do_({ pl: { x: 100, z: 100 }, ho: () => false });
+  kin.chay(60);
+  assert.equal(kin.sau.dan.filter((d) => d.lop !== 'L0').length, 0);
+  const nua = do_({ pl: { x: 100, z: 100 }, ho: (x, y) => y > H / 2 });
+  nua.chay(60);
+  const sau = nua.sau.dan.filter((d) => d.lop !== 'L0');
+  assert.ok(sau.length > 0 && sau.every((d) => d.doc > -0.6), JSON.stringify(sau.map((d) => d.doc)));
+});
+
+test('mặt nạ vùng hở: bit 1 là kín, ngoài mặt nạ là hở', () => {
+  const ho = { x0: 0, y0: 0, o: 10, cot: 4, hang: 2, bit: btoa(String.fromCharCode(0b00100001)) }; // ô (0,0) và (1,1) kín
+  assert.deepEqual([[5, 5], [15, 5], [15, 15], [-5, 5], [45, 5]].map(([x, y]) => laHo(x, y, ho)), [false, true, false, true, true]);
+  assert.equal(laHo(P.X(0, 36), P.Y(0, 36)), false, 'mặt nạ thật: chỗ xuất phát ở bến là sàn');
+  assert.equal(laHo(P.X(25, -7), P.Y(25, -7)), true, 'mặt nạ thật: ngoài bến là khoảng không');
+});
+
 test('ngoài trạm mới có, trong Cinder không vẽ gì', () => {
   const d = do_();
   d.ctx.map = { scene: 'cinder' };
@@ -126,7 +144,7 @@ test('20 seed: mô phỏng y hệt khi vẽ và không vẽ sinh vật lớp sâ
   const map = duLieu6x4();
   const chay = async (seed, ve) => {
     const world = await createWorld(structuredClone(map), { seed, modules: await loadModules(['params', 'map', 'hazard', 'player']) });
-    const sau = ve && createSongSau({ ctx: world.ctx, calm: () => false, findImage: () => true, bong: () => ({ canvas: {}, ox: 0, oy: 0, w: 1, h: 1 }) });
+    const sau = ve && createSongSau({ ctx: world.ctx, calm: () => false, ho: () => true, findImage: () => true, bong: () => ({ canvas: {}, ox: 0, oy: 0, w: 1, h: 1 }) });
     const g = { translate() {}, scale() {}, drawImage() {} };
     for (let i = 0; i < 240; i++) {
       world.step({ moveX: 0.707, moveZ: -0.707, dash: i === 40 });
