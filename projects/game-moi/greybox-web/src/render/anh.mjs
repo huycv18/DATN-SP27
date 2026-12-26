@@ -19,7 +19,7 @@ const TRUOC_CUA = 'tram:KH02'; // đang đứng ở khoang Cửa khí thì chu�
 const BEN = 'BEN-EMBER';
 const THUA = ['C2', 'C3', 'C5', 'C6', 'C7']; // phòng có hình trống gần nửa: chỉ giữ phần có nét. Phòng có lớp sâu thì đừng thêm, lớp đó làm mờ cả tấm
 const muon = (entry) => {
-  if (entry.type === 'room' && THUA.includes(entry.room.id)) entry.img.tach = true;
+  if (entry.type === 'room' && (entry.room.lop === 'sang' || THUA.includes(entry.room.id))) entry.img.tach = true; // lớp đèn phủ cả phòng mà chỉ có nét ở vài chỗ
   return muonHinh(entry);
 };
 const muonHinh = (entry) => (entry.type === 'room' ? Object.defineProperty({ ...entry, tho: entry.img, rong: entry.img.width, cao: entry.img.height }, 'img', { get() { return nong.lay(this.tho); }, enumerable: true }) : entry);

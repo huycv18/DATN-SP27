@@ -11,6 +11,7 @@ import { hinhMon, veChuCang } from './cang-hud.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
+import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
 import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
 
@@ -108,7 +109,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const co = tam.length > 0;
   const veTam = ({ entry, box: b }) => {
     const k = cam.scale();
-    g.drawImage(entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
+    dan(g, entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
   };
   // Đèn cửa neo chỉ sáng khi dock đó có tàu.
   const coTau = (ten) => { const m = /neo[- ](\d)$/.exec(ten); return !m || !!t.docks[m[1] - 1].ship; };
