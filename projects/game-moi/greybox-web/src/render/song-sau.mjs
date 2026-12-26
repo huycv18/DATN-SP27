@@ -17,13 +17,14 @@ const LOP = {
 const SO = { Near: { L2: [5, 6], L3: [1, 1] }, Mid: { L2: [6, 8], L3: [1, 2] }, Far: { L2: [7, 9], L3: [2, 3] } };
 const PHAN_NHIP = { Near: 0.5, Mid: 0.25, Far: 0 }; // khu Gần lấy nửa sau của khoảng nhịp, khu Xa nửa đầu
 const SCRAPMAW = { loai: 'BS-1', toc: 0.8, to: 5, gan: 14 }; // gan: u, người cách cửa Cinder chừng này thì bóng lướt qua
-// Tô sẵn một lần: màu do mốc nhìn pha theo các số này, L0 ra bóng đen. Ban đêm sáng nhỉnh hơn (ánh rất nhẹ).
+// Tô sẵn một lần: màu do mốc nhìn pha theo các số này, L0 ra bóng đen. Đàn vẽ sau tranh nền nên còn chịu lớp tối phủ sau,
+// phải tô sáng hơn màu nền mới nhận ra được (Lead từng không thấy đàn cũ). Vẫn mờ và tối hơn con thật. Ban đêm sáng nhỉnh hơn.
 const TO = {
-  L2: { BrightnessCap: 85, Fog: 5, Saturation: 80, Blur: 5 },
-  L3: { BrightnessCap: 70, Fog: 30, Saturation: 70, Blur: 7 },
+  L2: { BrightnessCap: 150, Fog: 0, Saturation: 90, Blur: 5 },
+  L3: { BrightnessCap: 115, Fog: 10, Saturation: 80, Blur: 7 },
   L0: { BrightnessCap: 0, Fog: 0, Saturation: 0, Blur: 14 },
 };
-const DEM = { L2: { ...TO.L2, BrightnessCap: 110, Fog: 0 }, L3: { ...TO.L3, BrightnessCap: 90 }, L0: TO.L0 };
+const DEM = { L2: { ...TO.L2, BrightnessCap: 165 }, L3: { ...TO.L3, BrightnessCap: 130 }, L0: TO.L0 };
 
 /** Độ rõ của một con ở điểm (x, y) trên màn: cách con thật hay vùng báo đòn dưới 4 u thì mất, từ 5 u thì đủ. */
 export function roSau(x, y, that, u) {
@@ -40,6 +41,7 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong }) {
   const nho = new Map(); // tấm đã tô, mỗi loài một tấm cho mỗi lớp, ngày và đêm
   let rng, dan, ke, daLuot, map = null;
   let t = 0, luc = null, giuTether = false, dong = false;
+  let that = null; // con thật và vùng báo đòn trên màn, tính một lần mỗi khung
 
   const lai = (m) => {
     map = m;
@@ -132,20 +134,23 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong }) {
       if (time !== luc) {
         t += luc === null ? 0 : Math.max(0, Math.min(0.1, time - luc));
         luc = time;
+        that = null;
         const pl = ctx.player;
         buoc(cam, W, H, !!pl && attacks.some((a) => Math.hypot(a.x - pl.x, a.z - pl.z) < 8));
       }
       const u = PX_U * cam.scale();
-      let that = null;
       const toi = nightLevel(ctx) > 0;
       for (const d of dan) {
         if (d.lop !== lop) continue;
         const b = tam(d.loai, lop, toi, d.to);
         if (!b) continue;
-        that ??= [
-          ...(ctx.creatures ?? []).map((c) => ({ ...cam.toScreen(c.x, c.z, FLY), r: (c.radius ?? 0) * u })),
-          ...attacks.map((a) => ({ ...cam.toScreen(a.x, a.z, 0), r: (a.range ?? a.radius ?? 0) * u })),
-        ].filter((v) => v.x > -W && v.x < 2 * W && v.y > -H && v.y < 2 * H);
+        if (!that) {
+          // Map có vài trăm con: lọc theo tầm nhìn trước rồi mới đổi ra toạ độ màn.
+          const tam = (W + H) / u;
+          that = [];
+          for (const c of ctx.creatures ?? []) if (Math.abs(c.x - cam.x) < tam && Math.abs(c.z - cam.z) < tam) that.push({ ...cam.toScreen(c.x, c.z, FLY), r: (c.radius ?? 0) * u });
+          for (const a of attacks) that.push({ ...cam.toScreen(a.x, a.z, 0), r: (a.range ?? a.radius ?? 0) * u });
+        }
         const k = cam.scale();
         for (const c of d.con) {
           const p = choCon(d, c, cam);
