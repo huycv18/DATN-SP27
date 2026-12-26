@@ -4,6 +4,8 @@ Art Lead viết 2026-12-26. Đề gốc, đọc phần Art trước: `projects/g
 
 **Đích:** nhìn một giây là hiểu game: hai người nhỏ bé vớt đồ giữa xác một con tàu khổng lồ, và có một chỗ sáng đèn để về.
 
+> **Đổi hướng 26/12.** Lead: "game 4 nhân vật nên hãy chọn màn khác ko có nhân vật, dùng GPT mà gen ảnh". Phác A, B và năm điểm sửa của B đã bỏ. Làm theo mục "Ba cảnh không có nhân vật" ở cuối. Mục "Bước 2", "Đạt khi" (trừ các dòng về người) và "Máy" còn hiệu lực.
+
 ## Bước 1: hai phác, dừng ở đây chờ GDM chọn
 
 | | Phác A: về nhà | Phác B: nhỏ bé |
@@ -58,3 +60,19 @@ Giữ bố cục vòm sườn tàu và trạm sáng ở cuối. Giao **bản mà
 - Vẽ nền theo từng lớp ngay từ đầu để bước tách không phải vá: GPT vẽ nền xa (trời, vòm, sinh vật) không có trạm, không có mảnh vỡ gần. Trạm, mảnh vỡ, người là lớp riêng. Tối đa 4 lượt GPT.
 - Mảnh vỡ cùng tông không được nằm sau người.
 - Giao: `mau-b.png` (có logo), `mau-b-loading.png` (có thanh và mẹo giả), `mau-b-960.png` (thu nhỏ).
+
+## Ba cảnh không có nhân vật (đang làm)
+
+GPT vẽ trọn từng cảnh, một tấm ngang mỗi cảnh. Không người, không bóng người, không bộ đồ treo trông như người, không chữ, không logo.
+
+| Cảnh | Hình | Chỗ sáng nhất | Ảnh mẫu |
+|---|---|---|---|
+| C | Từ trong lòng xác tàu mẹ nhìn ra. Trạm nhỏ sáng ở cuối vòm sườn. Một sinh vật khổng lồ lướt ngang giữa vòm, thân che một phần các sườn phía sau, lớn hơn trạm nhiều lần | Trạm | `nen-b.png` (bố cục), `nen-home.png` (nét, trạm) |
+| D | Trong buồng ngủ đông của trạm: bốn buồng xếp hàng, đèn ấm vừa bật, hơi lạnh tan. Cửa sổ lớn phía sau nhìn ra bãi vỡ. Buồng không thấy ai bên trong | Đèn trong buồng | `KH01-kin.png` (phòng), hình buồng cắt từ `16-concept-art-v2/tram/02-buong-ngu-dong-v1.png` (bỏ hết chữ), `nen-home.png` (nét) |
+| E | Nhìn thẳng từ trên xuống. Trạm bé xíu sáng đèn giữa mảnh vỡ. Ngay bên dưới là bóng một sinh vật to gấp nhiều lần trạm, thấy trọn dáng | Trạm | `nen-home.png` (nét, trạm) |
+
+- Sinh vật ở C và E phải đọc ra con vật trong một giây: có đầu, thân, vây hoặc đuôi, đường viền liền. Lần trước ở B nó thành sóng nước. Tả dáng cụ thể trong prompt, ví dụ thân dài có hai vây rộng và đuôi thon. Mờ và tối nhưng dáng phải rõ. Không giống hẳn một loài cá voi hay cá mập có thật.
+- D: bốn buồng cùng kiểu, nhìn hơi thấp để thấy cả hàng và cửa sổ. Cửa sổ là chỗ duy nhất thấy bên ngoài.
+- Phần ba dưới, giữa màn: tối và yên. Phần trên chừa chỗ cho logo.
+- Mỗi cảnh một lượt vẽ, thêm tối đa hai lượt sửa. Chạy `LUOT=2` qua hàng đợi.
+- Giao trong `art/C/26-splash/`: `phac-c.png`, `phac-d.png`, `phac-e.png` (1920x1080, không logo) và `phac-cde-loading.png` (ba cảnh có logo của Lead, thanh và mẹo giả), kèm prompt.
