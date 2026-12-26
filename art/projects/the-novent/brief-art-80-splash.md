@@ -40,3 +40,21 @@ Giao: `art/C/26-splash/phac-a.png`, `phac-b.png` (1920x1080), `phac-ab-loading.p
 ## Máy
 
 RAM trống dưới 2 GB thì không mở thêm việc. GPT chạy từng lượt một (`LUOT=1`), qua hàng đợi chung. Bước 1 không cần mở PhotoCraft hay Edge, ghép bằng Python.
+
+## GDM chọn phác B (26/12), việc vẽ kỹ
+
+Giữ bố cục vòm sườn tàu và trạm sáng ở cuối. Giao **bản màu** trước, chưa tách file và chưa xuất cho tới khi GDM duyệt màu.
+
+| Mục | Làm thế nào |
+|---|---|
+| Cỡ người | To thêm 1,4 lần so với phác, Niamh vẫn 0,94 lần Việt. Thu ảnh còn 960 px ngang phải nhận ra ai là ai |
+| Việt | `viet-lao-ngoai-v2.png`. Tay sau đang nắm sẵn: cho dây Tether căng từ nắm tay đó về thùng hàng phía sau. Thùng: `art/C/19-file-ve/vat-pham/xuat/SLV-111.webp`. Màu dây theo Tether đã duyệt |
+| Niamh | Đổi sang dáng bay lệch, cúi nhìn xuống của `projects/game-moi/greybox-web/anh/tam-concept/nen/nen-home-niamh.webp` (hình trong tờ đã chốt `do-ngoai-hai-nguoi-chot-7.png`). Xoay và đặt sao cho mắt nhìn về lưng sinh vật. Bỏ khói jetpack cũ trong hình nếu lệch hướng bay |
+| Sinh vật | Một con. Thấy rõ một phần lưng và một vây hoặc đuôi, đường viền thân đọc ra con vật. Mờ và tối. Đốm sáng chỉ còn ở một bên |
+| Trạm | Cắt nguyên từ `art/C/18-ui/nen-home/nen-home.png`, đủ từng khoang, chỉ thu nhỏ và chỉnh sáng. Không để GPT vẽ trạm |
+| Vệt bay | Ngắn, mảnh, tan dần, giống khí từ bộ đẩy, ra đúng miệng bộ đẩy của balo |
+
+- Hai người vẫn ghép từ hình đã duyệt, không cho GPT vẽ lại. Không lật ngang.
+- Vẽ nền theo từng lớp ngay từ đầu để bước tách không phải vá: GPT vẽ nền xa (trời, vòm, sinh vật) không có trạm, không có mảnh vỡ gần. Trạm, mảnh vỡ, người là lớp riêng. Tối đa 4 lượt GPT.
+- Mảnh vỡ cùng tông không được nằm sau người.
+- Giao: `mau-b.png` (có logo), `mau-b-loading.png` (có thanh và mẹo giả), `mau-b-960.png` (thu nhỏ).
