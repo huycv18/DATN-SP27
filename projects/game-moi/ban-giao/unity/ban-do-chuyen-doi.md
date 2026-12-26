@@ -1,6 +1,6 @@
 # Bản đồ chuyển đổi sang Unity (GD-141)
 
-Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang có gì, phải làm gì. Lệch với code Unity hiện nay ở `lech-voi-unity.md`, thứ tự làm ở `thu-tu-lam.md`, lỗi đã trả giá ở `bay-da-gap.md`.
+Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, phải làm gì. Thứ tự làm ở `thu-tu-lam.md`, lỗi đã trả giá ở `bay-da-gap.md`.
 
 - Nền tảng
 - Người chơi và dụng cụ
@@ -18,7 +18,6 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 | Luật | `ky-thuat.md` 2.6 luật 39 (vật lý phẳng trên XZ) |
 | Mã web | `core/loop.mjs` (`createStepper`), `core/world.mjs` (`createWorld`, `MODULE_ORDER`), `core/noi-suy.mjs` |
 | Số | 50 bước mỗi giây, tối đa 5 bước mỗi khung. Nằm trong mã |
-| Unity đang có | `FixedUpdate` ở `PlayerMotor`, Rigidbody bật nội suy |
 | Phải làm | Giữ Fixed Timestep 0,02. Đặt thứ tự các hệ thống tường minh trong một chỗ, không dựa vào thứ tự script |
 | Co-op | Host chạy luật của Driftlife, Oxy, đồ rơi. Mỗi máy tự chạy di chuyển của người mình |
 | Phép kiểm chép sang được | `nen.test.mjs`: "vòng bước: 1 giây ra 50 bước ở 30, 60, 144 Hz", "vòng bước: treo 2 giây chỉ chạy bù tối đa 5 bước", "createWorld: init đúng thứ tự...", "cùng seed và cùng input ra cùng trạng thái". `nhip-khung.test.mjs`: "nội suy: vẽ ở giữa hai bước..." |
@@ -46,10 +45,9 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 | Mục | Nội dung |
 |---|---|
 | Mã web | `core/events.mjs` |
-| Phép kiểm chép sang được | `nen.test.mjs`: "events: đúng thứ tự đăng ký...". Unity đã có `EventBusTests.cs` |
-| Unity đang có | `Core/Events/EventBus.cs`, tốt hơn bản web: phát từ bản chụp, bắt lỗi từng hàm |
-| Phải làm | Dùng tiếp. Sự kiện chính cần có: bắt đầu và kết chuyến, đổi cảnh, mất Oxy, bắt được Driftlife, vỡ node, mở cửa, hạ Scrapmaw, mở và đóng phiên bán, đổi dữ liệu trạm |
-| Co-op | `EventBus` chỉ trong một máy. Việc nào các máy khác phải thấy thì đi qua mạng, rồi mỗi máy tự phát sự kiện của mình |
+| Phép kiểm chép sang được | `nen.test.mjs`: "events: đúng thứ tự đăng ký...". |
+| Phải làm | Một kênh sự kiện có kiểu rõ ràng, phát từ bản chụp danh sách nghe, một hàm nghe hỏng không chặn hàm sau. Sự kiện chính cần có: bắt đầu và kết chuyến, đổi cảnh, mất Oxy, bắt được Driftlife, vỡ node, mở cửa, hạ Scrapmaw, mở và đóng phiên bán, đổi dữ liệu trạm |
+| Co-op | Kênh sự kiện chỉ trong một máy. Việc nào các máy khác phải thấy thì đi qua mạng, rồi mỗi máy tự phát sự kiện của mình |
 | Web khác GDD | Không |
 
 **Ca biên:** bản web phát đồng bộ, hàm nghe chạy theo thứ tự đăng ký, và có chỗ phải dựa vào thứ tự đó: camera chỉ nhảy sau khi người chơi đã đổi chỗ. Ở Unity làm bằng hai bước rõ ràng, đừng dựa vào thứ tự đăng ký.
@@ -61,8 +59,7 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 | Luật | `ky-thuat.md` 2.6 luật 34 tới 42b. Góc (45, 45, 0) và orthographic là LOCKED |
 | Mã web | `core/camera.mjs` (`createProjection`, `createFollow`, `truotNgam`, `truotVeTram`, `bienCamera`), `core/gong-suc.mjs` |
 | Số | Size (nửa chiều cao khung) 5,7 LOCKED, phòng nhỏ của trạm 5,1, cảng 6,5. Mượt 0,25 giây, vùng chết 1 u. Biên: Ember x tối thiểu -2, Cinder x 3 tới 61 và z 3 tới 21 |
-| Unity đang có | `Gameplay/Cameras/GameCamera.cs`, yaw 0. Xem `lech-voi-unity.md` mục 2 |
-| Phải làm | Thêm yaw, vùng chết, biên theo cảnh, trượt theo hướng ngắm |
+| Phải làm | Camera orthographic với góc cố định, vùng chết, biên theo cảnh, trượt theo hướng ngắm. Input xoay theo yaw của camera ở đúng một chỗ |
 | Co-op | Mỗi máy một camera. Người đã thoát hoặc đã chết xem theo camera của đồng đội |
 | Phép kiểm chép sang được | `nen.test.mjs`, các phép có tên bắt đầu bằng "camera", "bám camera" và "phím bay theo màn đang nhìn". `gong-suc.test.mjs` cho phần khung hình thu lại lúc kéo Tether |
 | Web khác GDD | Không |
@@ -83,8 +80,7 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 |---|---|
 | Luật | `ky-thuat.md` 2.9, luật 18b và 45 tới 50 |
 | Mã web | `core/rng.mjs`: mulberry32, tách luồng bằng FNV-1a trên chuỗi `seed:tên luồng` |
-| Unity đang có | `Core/Rng/SeededRandom.cs`, có `Fork`, nhưng dùng `System.Random`. Xem `lech-voi-unity.md` mục 13 |
-| Phải làm | Thay ruột bằng mulberry32 và cách tách luồng của web, giữ nguyên hàm công khai |
+| Phải làm | Viết một lớp số ngẫu nhiên riêng, chép đúng mulberry32 và cách tách luồng của web. Không dùng `UnityEngine.Random`. `System.Random` không được cam kết giữ nguyên dãy số giữa các bản .NET nên cũng không hợp |
 | Co-op | Host gửi seed, mỗi máy tự dựng, rồi so mã hash bố cục |
 | Phép kiểm chép sang được | `nen.test.mjs`: "rng: khớp mulberry32...", "rng.fork...". `ghep-doi-chieu.test.mjs`: "5 seed mẫu khớp từng ô, đúng số lần thử, đúng Beacon" |
 | Web khác GDD | Web tính seed chuyến từ seed thế giới và **số thứ tự chuyến**. GDD ghi seed thế giới, ngày và pha (PROTOTYPE). Theo GDD: thoát rồi vào lại không dò được map |
@@ -97,8 +93,7 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 |---|---|
 | Luật | `ky-thuat.md` luật 18 tới 18c, `tram-va-cang.md`, `chuong-1.md` |
 | Mã web | `game/index.mjs`: `kiemXuatPhat`, `xuatPhat`, `kiemBoQua`, `boQua`, `kiemNgu`, `ngu`, `ketThuc`, `ketPhien` |
-| Unity đang có | `Gameplay/DayCycle/`, mô hình cũ. Xem `lech-voi-unity.md` mục 4 và 5 |
-| Phải làm | Viết lại model và enum, giữ service và đồng bộ |
+| Phải làm | Một model thuần giữ ngày, pha và việc nào được làm, tách khỏi phần mạng và phần UI |
 | Co-op | Host giữ pha. Xuất phát, ngủ, mở phiên cần cả nhóm |
 | Phép kiểm chép sang được | `tram.test.mjs`, `choi.test.mjs`, `choi-lai.test.mjs` |
 | Web khác GDD | Không |
@@ -118,8 +113,7 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 |---|---|
 | Luật | `ky-thuat.md` 2.3b, luật 18 tới 22 |
 | Mã web | `game/index.mjs`: `trangThaiMoi`, `docBanLuu`, `luu`, `choiTiep` |
-| Unity đang có | `Core/Save`, dùng tiếp |
-| Phải làm | Thêm các phần: thế giới, người chơi theo slot, kho, mẫu sống từng con, trạm, bản đồ, sổ giao dịch |
+| Phải làm | Ghi file tạm rồi đổi tên, giữ một bản `.bak`, có số phiên bản. Chia phần: thế giới, người chơi theo slot, kho, mẫu sống từng con, trạm, bản đồ, sổ giao dịch |
 | Co-op | File lưu ở máy host |
 | Phép kiểm chép sang được | `luu-cu.test.mjs`, `tram.test.mjs` |
 | Web khác GDD | Web chỉ giữ một bản lưu và không có `.bak`. Theo GDD |
@@ -134,8 +128,7 @@ Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, Unity đang c
 |---|---|
 | Luật | `ky-thuat.md` 2.2, 2.2b, 2.3 |
 | Mã web | Không có. Bản web chỉ chơi một mình, nên **mọi thứ co-op chưa được chơi thử** |
-| Unity đang có | `Net/`, chạy bằng Relay. Thiếu đường gửi yêu cầu thật, slot và người chơi thật |
-| Phải làm | `lech-voi-unity.md` mục 7 tới 11 |
+| Phải làm | Đường gửi yêu cầu từ máy khách tới host kèm mã giao dịch. Slot 1 tới 4 gắn ID nền tảng. Người chơi qua mạng: máy của người đó nắm vị trí, máy khác nội suy. Xuất phát: mọi người Ready, khóa seed, so mã hash map |
 | Co-op | Bảng ai nắm trạng thái nào ở `ky-thuat.md` luật 10 |
 | Web khác GDD | Không so được |
 
@@ -152,10 +145,9 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `gdd/he-thong/nguoi-choi.md` 2.1, 2.7, 2.7b. Quán tính, phanh, ngắm độc lập LOCKED (D-EXP-01). Tốc độ PROTOTYPE, số còn lại REFERENCE, miễn hại của Dash LOCKED (D-EXP-23) |
 | Mã web | `src/player/index.mjs` (`step`, `move`), `player/movement.mjs` (`approach`, `steer`), `player/collision.mjs` (`sweep`), `core/input.mjs` (`moveVector`) |
 | Số | `map.json`: `PlayerMovement`, `PlayerExtra`, `DashProfile`, `TempValues`. `ThamSoDon.csv` (tốc độ theo cấp), `RecoilProfile.csv` |
-| Unity đang có | `Gameplay/Player/PlayerMotor.cs`, `PlayerMovementModel.cs`: bay quán tính, phanh, va vật cản có nảy. Chưa có Dash, chưa có ngắm. Hướng phím và ép 8 hướng phải sửa, `lech-voi-unity.md` mục 3 |
 | Phải làm | So từng số với bảng dưới. Thêm quãng phanh, đảo chiều, Dash, nới góc, tự gỡ kẹt, giật lùi khi bắn, quay mặt theo việc đang làm |
 | Co-op | `ky-thuat.md` mục 3 (PROPOSED): máy của người đó tính vị trí, vận tốc, hướng ngắm, Dash. Host kiểm tốc độ. Máy khác nội suy. Trúng đòn, đẩy, choáng do host quyết rồi gửi về máy chủ nhân vật |
-| Phép kiểm chép sang được | `test/player.test.mjs`: "ca 1" đến "ca 6b", "Dash theo hướng bay", "Dash: Oxy phải lớn hơn chi phí", "ca 5", "nới góc", "nêm", "tự gỡ kẹt", "map thật: 1000 cú Dash". Chú ý: các ca dùng tốc độ 6 u/s của `test/du-lieu`, đổi số đúng theo tốc độ đang chạy |
+| Phép kiểm chép sang được | `test/player.test.mjs`: "ca 1" đến "ca 6b", "Dash theo hướng bay", "Dash: Oxy phải lớn hơn chi phí", "ca 5", "nới góc", "nêm", "tự gỡ kẹt", "map thật: 1000 cú Dash". `test/keo-buong.test.mjs`: đang kéo không Dash, trúng đòn lúc qua cổng. Chú ý: các ca tính tay dùng số đóng băng trong bảng `SO` đầu file test (tốc độ 6 u/s, quay mặt 720 độ/giây, cache 1 lần), đổi theo số đang chạy |
 | Web khác GDD | Xem bảng dưới |
 
 | Số | Giá trị |
@@ -203,7 +195,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 
 | Web khác GDD | Theo bên nào |
 |---|---|
-| `nguoi-choi.md` 2.1 luật 4 đến 6 còn ghi quãng dừng 0,5 giây, 1,5 u (tính ở 6 u/s) | Theo web 4,8 u/s (bảng Hiện hành của GDD cũng ghi 4,8) |
+| `nguoi-choi.md` 2.1 luật 6 còn ghi "bay thường 6 u tốn 1 Oxy", 2.7b còn ghi quãng trôi 1,5 u, quãng phanh 0,5 u | Theo web: 4,8 u tốn 1 Oxy, trôi 0,96 u, phanh 0,32 u |
 | GDD 2.6: Thruster cấp 1 gia tốc 20. Web chỉ đổi tốc độ và hồi Dash, gia tốc giữ 18 | Hỏi GDM. Số 20 nhãn REFERENCE |
 
 ### Oxy, bình, cache và đường về
@@ -215,7 +207,6 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `nguoi-choi.md` 2.2, 2.3, 2.10. Chỉ có Oxy LOCKED (D-EXP-03), không tự hồi LOCKED (D-EXP-04), cảnh báo không tính đường về LOCKED (D-EXP-05) |
 | Mã web | `src/player/index.mjs` (`step`, `takeHits`, `warn`, `finish`), `player/interact.mjs` (`updateInteract`) |
 | Số | `map.json`: `OxygenProfile`, `OxygenConsumable`, `OxygenCache`, `OxyWarningProfile`, `ExtractionProfile`. `ThamSoDon.csv` (dung lượng theo cấp, hệ số Suit) |
-| Unity đang có | Chưa có. Mới có lệnh gỡ lỗi `ToggleInfiniteOxygen` chờ sẵn. Chưa có Recovery Corridor và Beacon |
 | Phải làm | Làm mới toàn bộ: thanh Oxy, hao, ba cảnh báo, bình, cache, hai đường về, thất bại. Co-op cần thêm Ngạt và Chia Oxy |
 | Co-op | Host giữ Oxy, số lần dùng cache, tổng đã hồi bằng bình, Recall, đã thoát. Máy khách hiện dự đoán (`ky-thuat.md` mục 3, PROPOSED) |
 | Phép kiểm chép sang được | `test/player.test.mjs`: "ca Oxy", "ca 7", "ca 8", "ca 9", các phép "Recall", "Corridor", "bình", "Cache" |
@@ -234,12 +225,12 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 **Công thức mỗi bước:** Oxy = Oxy - hao nền (1) x hệ số môi trường (1) x (đang kéo ? 1,25 : 1) x dt - giá Dash - tổng sát thương. Dưới 0,000001 thì bằng 0. Không âm, không vượt dung lượng. Bình hồi min(40, 25% dung lượng - đã hồi bằng bình, dung lượng - Oxy) và vẫn mất cả bình.
 
 **Ca biên đã có phép kiểm:**
-- Cảnh báo phát một lần khi tụt qua ngưỡng, hồi lên trên ngưỡng rồi tụt lại thì phát lại.
+- Cảnh báo phát một lần khi tụt qua ngưỡng, hồi lên trên ngưỡng rồi tụt lại thì phát lại (phần phát lại chưa có phép kiểm).
 - Recall giữ xong đúng bước trúng đòn hoặc Oxy về 0: tính là thoát.
 - Bấm E ở Corridor đúng bước Oxy về 0: tính là thoát.
 - Nút về trạm chỉ bật sau khi đã rời Corridor một lần.
 - Đòn hazard hủy mọi việc đang giữ. Đòn sinh vật hủy giữ Recall, bình, cache, trụ nguồn, việc giữ khác chỉ hủy nếu đòn thuộc nhóm ngắt tương tác (`HitReaction.csv`). Hủy bình thì bình chưa mất.
-- Một lúc chỉ một việc giữ. Thứ tự ưu tiên: Recall, bình, cổng, móc buồng, trụ nguồn, bắt tay, cache, khai thác.
+- Một lúc chỉ một việc giữ. Thứ tự ưu tiên: Recall, bình, cổng, móc buồng, trụ nguồn, bắt tay, cache, khai thác (đọc từ mã, chưa có phép kiểm riêng).
 - Sau khi qua cổng, móc hay thả buồng phải nhả E mới giữ tiếp. Uống bình xong phải nhả G.
 
 | Web khác GDD | Theo bên nào |
@@ -257,7 +248,6 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `nguoi-choi.md` 2.4.2, 2.4.3. `vat-pham.md`, `combat-driftlife.md` (tầm, ngưỡng bắt, sao). Bốn ô LOCKED (D-EXP-40), một hành động vừa đánh vừa bắt LOCKED (D-EXP-16), không thanh năng lượng hay minigame LOCKED (D-EXP-15) |
 | Mã web | `src/gear/index.mjs` (`step`, `use`, `fireTether`, `updateBeam`, `capture`), `gear/geometry.mjs`, `gear/c1.mjs`, `gear/so-tam.mjs` |
 | Số | `EquipmentLevelStats.csv`, `CaptureProfile.csv`, `StasisProfile.csv`, `RecoilProfile.csv`. Ngưỡng sao 30% và 70% còn nằm trong `gear/so-tam.mjs` |
-| Unity đang có | Có `ToolBeltModel.cs`, `ToolBeltService.cs`: gắn, tháo, chọn ô, đồng bộ. Danh sách dụng cụ và số ô đã cũ, `lech-voi-unity.md` mục 6. Chưa có bắn, chưa có bắt |
 | Phải làm | Tia ngắm, hồi bắn, đạn, luồng bắt với khoảng cứu vãn, sao, bắt tay lúc tê liệt, giật lùi |
 | Co-op | Host giữ ai đang bắt con nào, tiến độ, khoảng cứu vãn, thời gian Stasis, đạn. Máy bắn vẽ tia ngay, gửi hướng ngắm định kỳ (`ky-thuat.md` mục 3) |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs` (Toolbelt, Tether, Stasis, bắt tay, vật cản chắn). `test/gong-suc.test.mjs` là camera phóng khi Tether kéo |
@@ -291,10 +281,9 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `vat-pham.md`, `nguoi-choi.md` 2.5. Nhặt bằng tay, không tự hút LOCKED (D-EXP-09), hòm cần dụng cụ dùng Toolbelt (LOCKED D-EXP-10) |
 | Mã web | `gear/index.mjs` (`mine`, `onNodeDone`), `gear/nguon.mjs` (`toolReason`, `containerReason`), `map/index.mjs` (nghe `node:damage`), `player/interact.mjs` |
 | Số | `MiningToolStats.csv`, `ResourceNode.csv`, `LootEntry.csv`, `LootGroup.csv`, `map.json` `NodeInteraction` |
-| Unity đang có | Chưa có. `SpawnSlotKind.Resource` mới là chỗ đánh dấu trên mảnh map |
 | Phải làm | Độ bền mỏ, nhịp khoan, điều kiện dụng cụ và bậc, hòm, đồ rơi, dòng báo "cần Drill", "đầy kg" |
 | Co-op | Host cộng damage của mọi người, quyết vỡ, roll loot một lần |
-| Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node" trong `test/player.test.mjs`. `test/vo-node.test.mjs` là hình mỏ vỡ |
+| Phép kiểm chép sang được | `test/trang-bi.test.mjs`: "Drill: 9 nhịp", "nhả nút giữa chừng", "sai dụng cụ hay thiếu bậc", "hòm giữ E 3 giây", "hòm gia cố". `test/vo-node.test.mjs` là hình mỏ vỡ |
 | Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (TẠM, hỏi GDM) |
 
 | Dụng cụ (cấp 1, cấp 2) | Mở được | Sát thương mỗi nhịp | Nhịp | Tầm |
@@ -303,7 +292,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Thermal Cutter `TOL-605` | Ice | 10, 16 | 0,5 giây | 2, 2,5 u |
 | Salvage Cutter `TOL-606` | FixedWreck | 10, 16 | 0,5 giây | 2, 2,5 u |
 
-Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 120 (SLV-105) sau 6 giây. Bán kính trúng mỏ khi khoan 0,6 u. Hòm giữ E 3 giây. Đổi sang mỏ khác thì nhịp đếm lại, độ bền đã mất vẫn giữ tới hết chuyến.
+Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 120 (SLV-105) sau 6 giây. Bán kính trúng mỏ khi khoan 0,6 u. Hòm giữ E 3 giây. `NodeInteraction.HoldSeconds` của mỏ (4,5 và 6 giây) chỉ dùng ở chế độ Bay thử, chơi thật thì mỏ phải khoan. Đổi sang mỏ khác thì nhịp đếm lại, độ bền đã mất vẫn giữ tới hết chuyến.
 
 ### Túi đồ (Cargo)
 
@@ -314,10 +303,9 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 2.4.1. Chỉ giới hạn kg, mang đầy không phạt LOCKED (D-EXP-02), vật thả nằm tới hết chuyến LOCKED (D-EXP-41) |
 | Mã web | `gear/cargo.mjs`, `gear/nguon.mjs` (`pickDrop`), `gear/index.mjs` (`cargo:drop`) |
 | Số | `ItemDefinition.csv` cột `UnitWeightKg`, `ThamSoDon.csv` `CargoStats`, `FloatRule.csv` |
-| Unity đang có | Có `ItemContainerModel.cs`, `InventoryService.cs`: thêm, bớt, chuyển, đồng bộ, có phép kiểm. Đếm bằng Khối, phải đổi sang gram và thêm mẫu sống từng con, `lech-voi-unity.md` mục 6 |
 | Phải làm | Đổi từ khối sang kg (`Docs/data-schema.md` theo GDD cũ). Mẫu sống lưu loài, sao, kg riêng từng con |
 | Co-op | Host giữ Cargo từng người và đồ dưới đất, nhặt là một giao dịch (hai người cùng bấm chỉ một người được) |
-| Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node: ... đầy kg thì không lấy" trong `test/player.test.mjs` |
+| Phép kiểm chép sang được | `test/trang-bi.test.mjs`: "phế liệu rời bấm E", "bắt lúc đầy kg", "bình Oxy mang theo tính kg", "Blueprint trong hòm" |
 | Web khác GDD | Giữ 1 món khi thất bại do module game làm (phần Dev 4) |
 
 | Số | Giá trị |
@@ -337,7 +325,6 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Lead 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
 | Mã web | `src/nhan-vat/`: `dung.mjs`, `so-do.mjs`, `khoi.mjs` (dựng model), `dang.mjs` (góc khớp theo trạng thái), `viec.mjs` (đang làm gì), `buoc.mjs` (bước chân), `vu-khi.mjs` (súng và dụng cụ), `index.mjs`. Đọc `NHAN-VAT-3D.md`, mục "Sang Unity" |
 | Số | `dung.mjs` `NGUOI` (cỡ), `ThamSoDon.csv` `StationMovement` (đi, chạy), `RecoilProfile.csv` (giật súng) |
-| Unity đang có | Có `Prefabs/Player/Player.prefab` và cảnh thử `Player_Test`. Hình tạm là phi hành gia chibi trong `Assets/Temp`. `PlayerMotor` lật hình trái phải bằng scale, model 3D thì phải xoay thay vì lật |
 | Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Ai dựng model cho Unity: chưa rõ, hỏi GDM |
 | Co-op | Hình tính ở từng máy từ trạng thái nhận được (vị trí, vận tốc, hướng ngắm, việc đang giữ, món đang cầm, choáng). Không gửi dáng qua mạng |
 | Phép kiểm chép sang được | `test/nhan-vat.test.mjs`: cỡ và chân chạm sàn, "vẽ model không đổi mô phỏng", "hai bàn tay khóa đúng chỗ nắm", "chân trụ trượt dưới 0,05 u", "vũ khí bậc 2" |
@@ -366,10 +353,9 @@ Dáng cần có (tên trạng thái, không phải tên clip): lơ lửng, cử 
 | Luật | `nguoi-choi.md` 2.7, 2.7b, `ux-ui.md`. Bảng phím và tay cầm ở GDD 2.7 |
 | Mã web | `src/core/input.mjs` (phím, chuột, giữ hay bấm), `src/ui/tay-cam.mjs` (tay cầm cho UI) |
 | Số | Trong mã |
-| Unity đang có | `Input/NoventInput.inputactions`, `GameInput.cs`, đổi bộ phím theo ngữ cảnh. Có di chuyển, phanh, E, chuột trái, F, Esc. Còn thiếu ở `lech-voi-unity.md` mục 17 |
 | Phải làm | Bộ action theo bảng GDD 2.7 cho cả chuột phím và tay cầm, gán lại được (trừ Esc, Start). Tay cầm lúc bay và đi trạm phải làm mới, web không có mã để tra |
 | Co-op | Input ở máy mình, không gửi phím thô. Gửi kết quả theo bảng quyền ở `ky-thuat.md` mục 3 |
-| Phép kiểm chép sang được | `test/player.test.mjs` (phím ra chuyển động, "hướng thân"). Phép kiểm input khác: chưa rõ |
+| Phép kiểm chép sang được | `test/nen.test.mjs`: "input: đủ 8 hướng", "phím bay theo màn". `test/ui.test.mjs`: "Giữ hay bấm", "Tay cầm", "Bảng phím ở Cài đặt". `test/player.test.mjs`: "hướng thân" |
 | Web khác GDD | Web thiếu: tay cầm khi chơi, gán lại phím, V (Chia Oxy), T (Ping) |
 
 | Phím web | Việc | Kiểu |
@@ -406,7 +392,6 @@ Tay cầm trong màn UI của web (bố cục Xbox): A chọn, B và Start thoá
 | Luật | `gdd/he-thong/map.md` 2.1, 2.9, 2.14, 3.11. Hình dáng LOCKED, mọi số PROPOSED |
 | Mã web | `src/map/dang.mjs` `dungDan`, `src/map/ghep-dang.mjs` `ghepDang`, `src/map/index.mjs` |
 | Số | `map-dang-a.json` (viền 489 đỉnh, 902 vật cố định, 4 khoảng đặc, 10 ngách), `greybox-map.json` (32 chunk, marker, trọng số), hằng số trong mã ở bảng cuối mục |
-| Unity đang có | Có định dạng mảnh: `ChunkLayout.cs`, `MapChunk.cs`, một prefab mẫu. Chưa có bộ ghép. Luật cổng và marker đã đổi, `lech-voi-unity.md` mục 14 và 16 |
 | Phải làm | bộ sinh map, nạp hình dáng cố định, va chạm, fog và map (phần hiển thị hỏi Dev 4, Dev 5) |
 | Co-op | Host chọn seed và pha. Máy khách dựng lại từ seed, hoặc host gửi kết quả. Dựng lại thì phải khớp tuyệt đối: cùng thứ tự bốc số, cùng phép tính (web dùng số double) |
 | Phép kiểm chép sang được | `test/dang-a.test.mjs`: cùng seed cùng map, mọi thứ trong viền và ngoài khối, đủ mười ngách và ba khu có Driftlife, Bụng Tàu bay xuyên được, 300 chuyến không trùng mã. `test/san-loi.test.mjs`: đi săn trên đúng dữ liệu đang chạy |
@@ -444,7 +429,7 @@ Tay cầm trong màn UI của web (bố cục Xbox): A chọn, B và Start thoá
 
 Hệ số khu (`SpawnProfile`): Gần 0,8, Giữa 0,8, Xa 1,05. Tỷ lệ hazard: 10%, 30%, 40%.
 
-**Ca biên đã có phép kiểm:** cùng seed ra y hệt, ngách đóng bị bịt và không lộ trên bản đồ, quá lượt thử dùng map dự phòng, không vật trùng mã.
+**Ca biên đã có phép kiểm:** cùng seed ra y hệt, khác seed ra khác, ngách đóng bị bịt và không lộ trên bản đồ, không vật trùng mã. Đường dùng map dự phòng khi hết lượt chưa có phép kiểm trên map có hình dáng.
 
 **Số còn trong mã** (`src/map/ghep-dang.mjs`, chưa có trong CSV):
 
@@ -468,7 +453,6 @@ Hệ số khu (`SpawnProfile`): Gần 0,8, Giữa 0,8, Xa 1,05. Tỷ lệ hazard
 | Luật | `map.md` 2.14 ý 7 đến 10. Cỡ lực Lead đã chốt (PROTOTYPE) |
 | Mã web | `src/map/ria.mjs` `lucRia` (người chơi gọi mỗi bước) |
 | Số | `greybox-map.json` `MapBounds.OpenRim` |
-| Unity đang có | Chưa có |
 | Phải làm | tính trong viền theo đa giác, lực cuốn, Recovery Corridor |
 | Co-op | mỗi máy tính cho người của mình, host kiểm vị trí |
 | Phép kiểm chép sang được | `test/ria.test.mjs`, `test/ria-nguoi-choi.test.mjs` |
@@ -491,7 +475,6 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Luật | `map.md` 2.7, 2.10.1, 6.5 |
 | Mã web | `src/map/index.mjs`, `src/map/build.mjs` `buildCinder`, `src/map/loot.mjs` |
 | Số | `greybox-map.json` `CinderScene` (64 x 24, 37 vách, 6 khu C1 đến C7, 3 cửa, 3 Beacon, 4 hazard), `CinderEntrance`, `ThamSoDon.csv` `PowerSocket` |
-| Unity đang có | Có `SceneFlow.cs`: MainMenu, Station, Expedition, chỉ host đổi cảnh. Chưa có cảnh Cinder, `lech-voi-unity.md` mục 12 |
 | Phải làm | cảnh Cinder, chuyển cảnh, cửa, hòm, loot, trạng thái giữ giữa các chuyến |
 | Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (hỏi Tech Lead: hai người ở hai cảnh thì host mô phỏng cả hai) |
 | Phép kiểm chép sang được | `test/cinder.test.mjs`, phần cổng và cửa trong `test/map.test.mjs`, phần hòm và Blueprint trong `test/driftlife.test.mjs` |
@@ -500,7 +483,7 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Cửa, cổng | Mở khi |
 |---|---|
 | Lối vào Cinder | đã sửa Khoang neo (`KH04`), giữ 1 s ở vùng cổng |
-| D1 | giữ E 1,5 s ở trụ cắm nguồn, cách trụ tối đa 1,6 u. Cánh bắt đầu trượt sau 0,8 s, trượt 0,4 s, qua nửa đường thì hết chặn. Mở mãi |
+| D1 | có Bộ kích nguồn `TOL-401`, giữ E 1,5 s ở trụ cắm nguồn, cách trụ tối đa 1,6 u. Cánh bắt đầu trượt sau 0,8 s, trượt 0,4 s, qua nửa đường thì hết chặn. Mở mãi |
 | D2 | vào Cinder khi đã có mốc C1.8 |
 | D3 | hạ Scrapmaw |
 
@@ -517,7 +500,6 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Luật | `map.md` 2.3, 3.5 |
 | Mã web | `src/hazard/index.mjs` `step`, `check`, `src/hazard/phase.mjs` |
 | Số | `greybox-map.json` `HazardProfile`, `HazardMotion`, `TempValues` |
-| Unity đang có | Chưa có. `SpawnSlotKind.Hazard` mới là chỗ đánh dấu |
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
 | Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (hỏi Tech Lead) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
@@ -576,7 +558,6 @@ Luật chặn: Sting Krill và Arc Eel cách cửa khí ít nhất 40 u. Khu G�
 | Luật | `combat-driftlife.md` 2.2, 2.8, 3.4 đến 3.7 (nhãn từng dòng, phần lớn REFERENCE và PROPOSED) |
 | Mã web | `src/creature/index.mjs` `step`, `behavior.mjs` `think`, `attackStep`, `provoke`, `separate`, `duong.mjs`, `geometry.mjs` |
 | Số | `CreatureDefinition`, `CreatureStats`, `CreatureMovement`, `AIProfile`, `PopulationProfile`, `CreatureSlow`, `AttackPattern`, `AttackSet`, `HitReaction` (CSV) |
-| Unity đang có | chưa có (đề đợt 54) |
 | Phải làm | cả hệ thống. Nên giữ cách ghép hành vi theo bảng, không viết AI riêng từng loài (D-EXP-37 LOCKED) |
 | Co-op | host mô phỏng toàn bộ, gửi vị trí, hướng, trạng thái, pha đòn, HP. Máy khách chỉ nội suy và vẽ |
 | Phép kiểm chép sang được | `test/driftlife.test.mjs`, `test/ne-vat-can.test.mjs` |
@@ -586,7 +567,7 @@ Kiểu hành vi suy ra từ bảng: có đòn và `AggroTrigger = OnSight` là g
 
 | Loài | HP | Thấy (tầm, góc) | Bơi / đuổi / chạy (u/s) | Đòn | Bỏ đuổi |
 |---|---|---|---|---|---|
-| Driftmoth | 10 | không dùng | 0,9 / - / 2,2 | không | chạy 2 s |
+| Driftmoth | 10 | 4, 360 độ (chỉ thấy người thì không phản ứng) | 0,9 / - / 2,2 | không | chạy 2 s |
 | Skitter Ray | 20 | 6, 200 độ | 1,3 / - / 4,3 | không | chạy 3 s, nghỉ 2 s |
 | Sting Krill | 10 | 5, 160 độ | 1,6 / 2,7 / - | lao 4 u ở 10 u/s, 4 Oxy, báo 0,7 s | cách người 12 u |
 | Arc Eel | 80 | 7, 140 độ | 1,3 / 2,7 / - | lao 5 u (8 Oxy, báo 0,7 s), phóng điện 2,5 u (15 Oxy, báo 1 s) | cách điểm neo 10 u |
@@ -608,7 +589,7 @@ Kiểu hành vi suy ra từ bảng: có đòn và `AggroTrigger = OnSight` là g
 
 Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage`, `creature:held`, `creature:stasis`, `creature:captured`), áp ngay lúc phát, trước bước của creature.
 
-**Đường đi:** bơi thẳng được thì bơi thẳng, không thì tìm đường trên lưới 1 u (tối đa 1400 ô), dò lại mỗi 0,2 s. Nhích dưới 30% quãng đáng lẽ đi trong 0,5 s là kẹt, đổi phía. Kẹt quá 3 s thì bỏ đuổi. Ở Unity dùng được NavMesh hay lưới riêng, miễn giữ ba số này.
+**Đường đi:** cứ 0,2 s kiểm một lần: bơi thẳng được thì bơi thẳng, không thì đi theo đường tìm trên lưới 1 u (tối đa 1400 ô). Chỉ tìm lại đường khi chưa có đường, khi kẹt, hay khi đích dời quá 1,5 u. Nhích dưới 30% quãng đáng lẽ đi trong 0,5 s là kẹt, đổi phía. Kẹt quá 3 s thì bỏ đuổi. Ở Unity dùng được NavMesh hay lưới riêng, miễn giữ ba số này.
 
 **Số còn trong mã** (`src/creature/so-tam.mjs`, `behavior.mjs`): rải tối thiểu 1,5 u, cách vật cản lúc sinh 1 u, ngủ khi cách người 40 u, trôi 2 u khi bảng không ghi, giữ khoảng 2 u khi chờ hồi chiêu, dò đường mỗi 0,2 s, nhìn trước 1,2 u, chừa mép 0,12 u.
 
@@ -621,7 +602,6 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 | Luật | `combat-driftlife.md` 2.1, 2.3 đến 2.7, 2.9, 2.10. Bắt trước khi chết, sao theo HP, Grace Period LOCKED (D-EXP-15 đến 20) |
 | Mã web | `src/gear/index.mjs` `fireTether`, `updateBeam`, `captureReason`, `capture` |
 | Số | `EquipmentLevelStats`, `CaptureProfile`, `StasisProfile`, `RecoilProfile` (CSV) |
-| Unity đang có | chưa có (đề đợt 54) |
 | Phải làm | cả hệ thống. Khai thác và túi đồ xem phần Dev 2 |
 | Co-op | máy người bắn gửi hướng ngắm, bấm, giữ. Host quyết trúng, sát thương, tiến độ, Grace, bắt được. Chớp nòng, tia vẽ ngay ở máy người bắn |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs` |
@@ -667,14 +647,13 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `combat-driftlife.md` 2.11, 2.12. Hai pha, ba neo, điều kiện thắng LOCKED (D-C1-09, 10), số PROPOSED |
+| Luật | `combat-driftlife.md` 2.11 (gồm ý 62b đến 62d), 2.12. Hai pha, ba neo, điều kiện thắng LOCKED (D-C1-09, 10), số PROPOSED |
 | Mã web | `src/creature/boss.mjs` |
 | Số | `ThamSoDon.csv` (`BossDefinition`, `BossPart`, `BossPhase`), `AttackPattern.csv` `scrapmaw_*` |
-| Unity đang có | chưa có (đề đợt 54) |
 | Phải làm | cả trận. Đường đi boss vòng quanh trụ lõi, lõi phòng phóng điện |
 | Co-op | host giữ toàn bộ trạng thái trận |
 | Phép kiểm chép sang được | các phép "Scrapmaw ..." trong `test/driftlife.test.mjs` |
-| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp |
+| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp. Ba ý mới ngày 2026-12-26 (PROPOSED, GDM) web chưa làm, Unity làm theo GDD: **62b** pha 2 quay mặt theo hướng bay và khóa hướng lúc báo trước cú lao (web luôn quay về phía người, còn xoay tới hết báo trước). **62c** Sting Krill được gọi chui ra từ tổ 0,5 s, chưa đánh nhưng đã nhận sát thương (web hiện ra cạnh lõi phòng và đe dọa ngay). **62d** xác giữ 0,4 s con nhỏ, 0,5 s Arc Eel, 1,5 s Scrapmaw, đồ rơi ngay, va chạm và đòn tắt từ khung đầu (web không giữ xác, chỉ phát hiệu ứng) |
 
 | Số | Giá trị |
 |---|---|
@@ -709,7 +688,6 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 | Luật | `gdd/he-thong/tram-va-cang.md` A1 (T1 tới T5, LOCKED và PROPOSED), A2 (T6, T7) |
 | Mã web | `src/tram/index.mjs` (đi, sàn, lời nhắc, camera), `src/tram/ve.mjs` (vẽ, người trên trạm, bảng tên), `src/tram/du-lieu.mjs` (sàn, vòng tường, máy chắn, sinh từ hình của Art) |
 | Số | `ThamSoDon.csv`, nhóm `StationMovement` |
-| Unity đang có | Có cảnh `Station.unity`, chưa có phòng và va chạm theo thiết kế hiện nay |
 | Phải làm | Bố cục 8 phòng đúng vị trí tương đối, sàn đi được theo trạng thái từng phòng, điểm E, lời nhắc, tự đi theo chuột, camera theo phòng |
 | Co-op | Vị trí và vận tốc: máy của người đó, host kiểm tốc độ (`ky-thuat.md` mục 10). Đi xuyên qua nhau, không va chạm (T5). Sàn tính từ khoang đã sửa và mốc truyện nên mỗi máy tự dựng được từ bản lưu của host |
 | Phép kiểm chép sang được | `test/tram-di.test.mjs`: "đi giữa mọi cặp phòng: không kẹt, không quá 8,5 giây", "từ chỗ về trạm tự đi tới cả tám phòng dưới 8,5 giây", "GD-136: không đi xuyên Ingrid và Linh, vẫn đi được từ cửa tới mọi chỗ tương tác" |
@@ -765,8 +743,6 @@ Unity không cần chép cách làm sàn ô 2 px. Dùng collider hoặc NavMesh,
 
 Chỗ đứng của người được cứu: chưa cứu thì không hiện. Cứu xong (Ingrid mốc C1.4, Linh mốc C1.6) thì đứng cạnh buồng của mình ở KH01. Sửa xong khoang phụ trách (KH05, KH06) thì về khoang. Người đứng nghỉ, thỉnh thoảng làm một động tác, hai lần cách nhau 6 tới 14 giây.
 
-Chưa rõ: Trung tâm sáng đèn từ lúc Xưởng chạy lại là mã tự đặt, chưa có mốc trong GDD (hỏi GDM).
-
 ### Sửa khoang và mốc truyện
 
 **Làm gì:** người chơi tới khoang hỏng, xem vật liệu, bấm một lần là khoang chạy ngay.
@@ -776,7 +752,6 @@ Chưa rõ: Trung tâm sáng đèn từ lúc Xưởng chạy lại là mã tự �
 | Luật | `tram-va-cang.md` A3 (T8 tới T12), A4 (T13 tới T15), A8 (T32 tới T34). Phần lớn LOCKED |
 | Mã web | `src/game/index.mjs`: `kiemSua`, `sua`, `keHoach`, `datMoc`, `nhiemVu`. `src/tools/tram.mjs`: `mucTieuLuc`, `phongMucTieu` |
 | Số | `Ingredient.csv` (hàng `RPR-*`). Điều kiện và mốc nằm trong mã: `src/game/so-tam.mjs` (`KHOANG`, `MOC`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Dữ liệu khoang (công thức, mốc phải đạt, chức năng mở), giao dịch sửa, mốc truyện, dòng mục tiêu |
 | Co-op | Host quyết, là một giao dịch (`ky-thuat.md` mục 10 và 11): kiểm kho, trừ một lần, đổi trạng thái khoang. Máy khách gửi yêu cầu |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "sửa Khoang neo: thiếu thì không trừ gì, đủ thì trừ đúng một lần và đạt C1.2", "khoang sau chỉ sửa được khi truyện tới, Cảng và Liên lạc xong là C1.7", "lắp động cơ: ... C1.9 và màn hết chương một lần" |
@@ -812,7 +787,6 @@ Mốc C1.7 đạt khi cả KH06 và KH07 đã sửa.
 | Luật | `tram-va-cang.md` A9 (T36 tới T42), `ky-thuat.md` 2.3b |
 | Mã web | `src/game/index.mjs`: `trangThaiMoi`, `docBanLuu`, `choiTiep`, `kiemXuatPhat`, `xuatPhat`, `ketThuc`, `kiemBoQua`, `ngu`, `ketPhien` |
 | Số | Chuỗi pha nằm trong mã (`PHA_SAU`) |
-| Unity đang có | Có `Gameplay/DayCycle/` và `Core/Save`. Khung lưu dùng tiếp, mô hình ngày phải viết lại, `lech-voi-unity.md` mục 4 và 5 |
 | Phải làm | Đối chiếu từng dòng bảng chuyển pha, thêm điều kiện Ready cho co-op |
 | Co-op | Host nắm pha, ai Ready, pha đã dùng. Sang ngày khi mọi người online Ready ở buồng ngủ (T36), xuất phát khi mọi người Ready ở cửa khí (T37), bỏ qua pha cần cả nhóm đồng ý (T42, PROPOSED) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm chờ C1.8", "bỏ chuyến mất đồ vẫn mất pha, tắt trang giữa chuyến cũng vậy", "ngủ: bấm hai lần liền chỉ sang một ngày, lưu hỏng thì không báo Đã lưu" |
@@ -840,7 +814,6 @@ Mốc C1.7 đạt khi cả KH06 và KH07 đã sửa.
 | Luật | `tram-va-cang.md` A5 (T17 tới T20, LOCKED) |
 | Mã web | `src/game/index.mjs`: `nhanDo`, `ketThuc`, `giuMot`. `src/ui/man/kho.mjs`: `moHinh` |
 | Số | `ItemDefinition.csv` (tên, nhóm, `UnitWeightKg`) |
-| Unity đang có | Có kho chung trong `InventoryService.cs`, lưu cùng thế giới, máy khách nhận đồng bộ. Đếm bằng Khối và chưa có mẫu sống từng con, `lech-voi-unity.md` mục 6 |
 | Phải làm | Hai phần dữ liệu: đồ xếp chồng `itemId -> số lượng`, và danh sách mẫu vật (loài, sống hay chết, sao, kg, mã riêng). Bản vẽ và trang bị nằm ngoài kho |
 | Co-op | Host quyết (D-ST-01, D-EXP-64). Ai cũng xem và dùng, không biểu quyết |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "về thành công: đồ, mẫu, Blueprint vào kho và giữ qua lần tải lại", "hết Oxy: giữ đúng một đơn vị, phần còn lại mất" |
@@ -864,8 +837,7 @@ Màn Kho: nhóm Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư
 |---|---|
 | Luật | `tram-va-cang.md` A6 (T21 tới T25, LOCKED). Giá nâng cấp `kinh-te-tien-trinh.md` 3.2, công thức `vat-pham.md` |
 | Mã web | `src/game/index.mjs`: `keHoach`, `kiemChe`, `che`, `kiemNangCap`, `nangCap`, `apSo`. `src/tools/tram.mjs`: `moXuong` |
-| Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (chỉ số sau nâng cấp). Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
-| Unity đang có | chưa có (theo brief) |
+| Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (Oxy, Cargo, tốc độ sau nâng cấp). Hồi Dash và hệ số Suit sau nâng nằm trong mã: `src/game/so-tam.mjs`. Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
 | Phải làm | Dữ liệu công thức có cả đầu ra, giao dịch chế, chế bù phần thiếu, nâng cấp |
 | Co-op | Host quyết, giao dịch. Vũ khí và dụng cụ của người chế. Nâng cấp Suit, Oxy, Thruster, Cargo chung cả nhóm (T24) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "Xưởng: chưa sửa thì chưa chế, tinh chế nhiều, Craft Missing làm cả chuỗi một lần", "nâng cấp: hiện giá Tally...", "dụng cụ vừa chế tự vào ô trống của Toolbelt...", "bản vẽ hiện theo tên trang bị, không hiện mã BPR" |
@@ -901,8 +873,6 @@ Loại công thức làm ở Xưởng (cột `Use`): `Refine`, `Craft`, `Quest`,
 | Suit | xuất phát | trừ Oxy vì đòn và hazard × 0,9 |
 | Trang bị cấp 2 | trong chuyến | `EquipmentLevelStats.csv`, do phần chiến đấu và khai thác giữ |
 
-Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 lên 6.5 u/s", và web hiện đúng câu đó cho người chơi. Số chạy thật là 4,8 lên 5,2. Unity lấy số trong `ThamSoDon.csv`, không lấy chữ `Effect`.
-
 **Ca biên:** thiếu một thứ thì không trừ gì. Chế số lượng lớn: nút tối đa dừng ở 99. Ô 1 của đai đồ luôn là Plasma Tether.
 
 ### Cửa khí: mang gì ra ngoài
@@ -914,7 +884,6 @@ Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 l
 | Luật | `tram-va-cang.md` A9 (T37). Đai đồ và bình: `nguoi-choi.md`, `vat-pham.md` |
 | Mã web | `src/game/index.mjs`: `datLoadout`, `datBinh`, `binhToiDa`, `xuatPhat`. `src/tools/tram.mjs`: `moCuaKhi` |
 | Số | `ThamSoDon.csv` (`OxygenConsumable.CON-101.MaxCarryPerTrip` = 2) |
-| Unity đang có | Có gắn và tháo dụng cụ vào thắt lưng. Chưa lưu theo người, chưa có ô bắt buộc, chưa có bình Oxy mang theo, `lech-voi-unity.md` mục 6 và 18 |
 | Phải làm | Chọn ô, chọn bình, trừ bình khỏi kho khi xuất phát |
 | Co-op | Đai đồ: host lưu theo người, chủ được chọn. Xuất phát khi mọi người Ready (T37) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố định, đổi chỗ khi trùng" |
@@ -935,7 +904,6 @@ Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 l
 | Luật | `tram-va-cang.md` A7 (T26 tới T31), giá `kinh-te-tien-trinh.md` 3.2 |
 | Mã web | `src/game/index.mjs`: `kiemMua`, `mua`. `src/tools/tram.mjs`: `moShop` |
 | Số | `ShopEntry.csv` |
-| Unity đang có | Chưa có. Chưa có cả ví Tally, mới có lệnh gỡ lỗi `AddTally` |
 | Phải làm | Danh sách hàng, giá, giới hạn mỗi ngày và trọn đời |
 | Co-op | Host quyết. Stock và ví chung (D-ST-07) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "Shop: trừ Tally, giới hạn mỗi ngày, van mở sau đơn hướng dẫn và chỉ mua một lần" |
@@ -962,7 +930,6 @@ Danh sách xếp món bắt buộc qua chương lên đầu. Hàng đầy lại 
 | Luật | `tram-va-cang.md` B1 tới B3, B14 tới B17 |
 | Mã web | `src/trade/menu.mjs`: `products`, `planMenu`, `stageOf`, `price`. `src/game/index.mjs`: `kiemMoPhien`, `moPhien`, `ketPhien`. `src/trade/index.mjs`: `start`, `close` |
 | Số | `TradeProduct.csv`, `Ingredient.csv` (hàng `Trade`), `ThamSoDon.csv` (`TradeSession`, `Menu`, `RewardProfile`, `Reputation`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Menu, giao dịch nạp nguyên liệu, kết toán, báo cáo, RP và Hạng cảng |
 | Co-op | Host nắm menu, đơn, máy, dock, đồng hồ. Ví và kho chung. Số khách nhân 1,36 khi 2 người (`TradeCoopProfile`) |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "menu: dùng hàng tồn trước...", "phiên thường chạy đủ, nguyên liệu và Tally trước sau khớp", "bỏ mặc cả phiên...", "cùng seed và cùng phím ra cùng kết quả". `test/tram.test.mjs`: "phiên hướng dẫn qua màn..." |
@@ -1007,7 +974,6 @@ Báo cáo web ghi một nguyên nhân máy dừng lâu nhất (quá nhiệt, kha
 | Luật | `tram-va-cang.md` B4 tới B9.4, B11 tới B13 |
 | Mã web | `src/trade/index.mjs`: `arrivals`, `placeOrder`, `stepShips`, `stepFab`, `stepPlayer`. `src/trade/so-tam.mjs`. Vẽ: `src/render/cang.mjs`, HUD: `src/render/cang-hud.mjs` |
 | Số | `ThamSoDon.csv` (`DemandProfile`, `Ship`, `PatienceProfile`, `Fabricator`, `Cooling`, `Waste`, `DockReset`, `StationMovement`), `TradeProduct.csv` (`ProductionDuration`). Số tạm nằm trong mã: `src/trade/so-tam.mjs` |
-| Unity đang có | chưa có (theo brief) |
 | Phải làm | Toàn bộ mô phỏng cảng, bố cục 13 × 8 u, ba dock chữ U |
 | Co-op | Host mô phỏng và giữ đồng hồ. Máy khách gửi yêu cầu cầm, đặt, giao, làm dịch vụ. Vị trí người: máy của người đó |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "hướng dẫn: Tikko đặt một phế liệu...", "giao sai thì tàu không nhận...", "máy nóng lên, đầy khay thì đứng...", "đồ ở cảng chặn người...". `test/cang.test.mjs`: các phép "mô hình cảnh" |
@@ -1062,7 +1028,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `tram-va-cang.md` B9.5 tới B10 |
 | Mã web | `src/trade/dich-vu.mjs`: `taoViec`, `thaNap`, `chonModule`, `viTriDiem`. `src/trade/index.mjs`: `newService`, `serviceDone` |
 | Số | `ThamSoDon.csv` (`ServiceProfile`, `RewardProfile`, `PatienceProfile.PostServicePatience` = 25 s). Số riêng từng dịch vụ nằm trong mã: `SO_TAM.dichVu` |
-| Unity đang có | chưa có |
 | Phải làm | Ba loại việc, trạng thái Mời, Đã nhận, Xong, Từ chối |
 | Co-op | Host nắm trạng thái và kết quả. Thanh nạp: máy khách vẽ, lúc thả gửi mức thanh kèm mã giao dịch, host nhận mức đó nếu nằm trong khoảng thanh dâng được từ lúc bắt đầu giữ, cộng 250 ms trễ mạng (PROPOSED, Tech Lead) |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "Nạp năng lượng...", "Vá vỏ...", "Chẩn đoán...", "bảng B10, cả ba loại...", "ra dịch vụ...", "bốn luật dịch vụ của GDM" |
@@ -1093,7 +1058,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `cot-truyen.md` 2.1 (luật 6, 8, 14, 16, 18, 19, 21), bảng "Thoại cảnh chương 1" |
 | Mã web | `src/data/thoai.mjs` (`CANH`, `NOI`, `BONG_BONG`, `cauNoi`), `src/game/index.mjs` (`datMoc`, `xongCanh`), `src/ui/man/thoai.mjs`, chân dung `src/ui/hinh-vat.mjs` |
 | Số | Chữ web đọc từ `src/data/thoai.mjs`, bảng nguồn là `strings/strings.tsv` (mã `VO_*`, `NOI_*`, còn thiếu 5 mã, xem `dev-4-bay.md`). Nét mặt theo câu nằm trong mã (`MAT`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Hàng chờ cảnh trong bản lưu, hộp thoại, lời theo trạng thái, giọng đọc theo mã câu |
 | Co-op | Host nắm mốc. Mỗi người chơi có hàng chờ cảnh riêng và xem mỗi cảnh nhiều nhất một lần (luật 19) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "UI-53 hiện ở mốc truyện khi đã về trạm...", "cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã", "câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự", "GD-136: câu nói trên trạm theo trạng thái..." |
@@ -1112,7 +1076,7 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 
 **Thứ tự hiện:** cảnh chỉ mở khi đang ở trạm, không có màn chuyển đang chạy, và hàng chờ có cảnh. Mỗi lần một cảnh, đọc hết thì lấy ra khỏi hàng, còn thì mở cảnh kế.
 
-**Hộp thoại:** chân dung đứng trên cảnh được làm tối (đen 30%), khung chữ ở đáy. Việt và Niamh đứng bên phải, người khác bên trái. Phím: E, Enter, Space hay bấm bất kỳ đâu sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
+**Hộp thoại:** chân dung đứng trên cảnh phủ màu nền `nen` 30%, khung chữ ở đáy. Việt và Niamh đứng bên phải, người khác bên trái. Phím: E, Enter, Space hay bấm bất kỳ đâu sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 
 **Lời theo trạng thái (Nói chuyện):** mỗi người có danh sách câu theo thứ tự ưu tiên, lấy câu đầu tiên đúng điều kiện và khác câu vừa nói. Một lần bấm một câu.
 
@@ -1138,7 +1102,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `ux-ui.md` 2.10. Bản web làm theo `ban-giao/greybox-web/demo-d4.md` mục 2 tới 4 |
 | Mã web | `src/tools/chi-dan.mjs` (`BUOC`, `createChiDan`), `src/ui/chi-dan.mjs`, `src/data/chi-dan.mjs` |
 | Số | Trong mã: đọc 8 s, chưa làm sau 20 s thì đích nhấp nháy |
-| Unity đang có | Chưa có |
 | Phải làm | Bảng bước (điều kiện hiện, điều kiện đã học, đích), một thanh chữ, vòng sáng, công tắc trong Cài đặt |
 | Co-op | Mỗi máy tự giữ tiến độ hướng dẫn của mình (`ky-thuat.md` luật 19) |
 | Phép kiểm chép sang được | `test/chi-dan.test.mjs`: "chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự...", "chuyến đầu: vòng một, dừng trong vòng hai...", "cảnh báo chiếm thanh, câu cũ quay lại sau" |
@@ -1169,7 +1132,6 @@ Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn (h�
 | Luật | `gdd/he-thong/ux-ui.md` 2.1 tới 2.14, `ban-giao/ui-concept/ux-tung-man.md` |
 | Mã web | `src/ui/`, `src/tools/tram.mjs` (`moHinhTram`), `src/tools/index.mjs` (`capNhatDung`), `src/tram/hud.mjs`, `src/render/cang-hud.mjs` |
 | Số | Màu, cỡ chữ: `src/ui/mau.mjs`. Hình khung: `anh/ui/khai-bao-ui*.json` |
-| Unity đang có | Có `UI/PanelService.cs`, `Panel.cs`: mở chồng màn, lùi bằng Esc. Chưa có màn nào của game, chỉ có bảng gỡ lỗi |
 | Phải làm | Dựng các màn ở bảng tổng, đưa mọi chữ vào bảng chữ (web viết thẳng trong mã) |
 | Co-op | Mỗi máy tự vẽ, cài đặt theo máy. Từ 2 người không tạm dừng, menu ghi "Thời gian vẫn chạy" (C7, `ux-ui.md` 2.1 luật 3) |
 | Phép kiểm chép sang được | `test/ui.test.mjs`: "Kho: gộp mẫu theo loài và sao, sáu nhóm...", "HUD: tối đa ba thông báo một lúc...", "Cargo: gộp theo món...", "Bảng phím ở Cài đặt khớp phím mà game đang đọc" |
@@ -1614,7 +1576,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | tab AUDIO ASSETS LIST, `briefs/dot41-am-thanh.md`. PROPOSED |
 | Mã web | `src/am-thanh/index.mjs` (nghe sự kiện, đọc ctx), `may.mjs` (bộ phát), `bang.mjs` (mức, nhóm, ưu tiên) |
 | Số | `05_AmThanh/bang-am.csv`, `README.md` mục 1 |
-| Unity đang có | chưa có |
 | Phải làm | AudioMixer 4 nhóm, pool 24 tiếng có ưu tiên, bộ chặn tiếng dồn, hạ khi có người nói, thanh âm lượng trong Cài đặt. Thêm dần âm còn thiếu trong `am-con-thieu.csv` |
 | Co-op | tiếng tự tính ở mỗi máy từ trạng thái đã đồng bộ, không gửi lệnh phát tiếng qua mạng. Chỉ tiếng của mình (bước, Oxy, thở, bộ đẩy) và tiếng gần mình. Âm chỉ có trong co-op chưa làm |
 | Phép kiểm chép sang được | `test/am-thanh.test.mjs`: "tối đa 24 tiếng", "tiếng dồn" (2 ca), "biến thể", "âm lặp", "âm lượng", "mỗi sự kiện ra đúng tiếng", "nhặt", "bíp Oxy", "phanh", "tàu cập bến", "Driftlife và Scrapmaw", "cảng", "trạm" |
@@ -1635,7 +1596,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Lead chốt, câu ngắn PROPOSED |
 | Mã web | `src/am-thanh/giong.mjs`, `index.mjs` (`cauDangHien`, `capCang`), mã câu trong `src/data/thoai.mjs` |
 | Số | `bang-am.csv` (nhóm `giong`) |
-| Unity đang có | chưa có |
 | Phải làm | trình đọc một câu một lúc, hàng câu của màn thoại, câu ngắn theo nhóm, thanh Giọng nói |
 | Co-op | câu trong màn thoại đọc ở máy đang hiện màn đó. Câu ngắn theo tình huống của chính mình |
 | Phép kiểm chép sang được | `test/am-thanh.test.mjs`: "gói giọng", "giọng" (4 ca) |
@@ -1652,7 +1612,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | `gdd/he-thong/am-nhac.md`. Hai bài gốc LOCKED, còn lại PROPOSED |
 | Mã web | `src/am-thanh/nhac.mjs` (chọn lớp, khoảng lặng, câu nhấn), `nhac-may.mjs` (tự chơi từ nốt), `nhac-a.mjs` (nốt), `tools/am-thanh/nhac.py` (dựng nhạc) |
 | Số | `05_AmThanh/README.md` mục 2, `nhac.mjs` bảng `SO` |
-| Unity đang có | chưa có |
 | Phải làm | phát các lớp WAV cùng đồng hồ, máy trạng thái lớp và khoảng lặng, câu nhấn đúng phách. Không cần chuyển phần tự chơi từ nốt |
 | Co-op | mỗi máy tự tính theo nhân vật của mình (khu, Oxy, khoảng cách cửa, bị đuổi). Khoang đã sửa lấy từ bản lưu của host |
 | Phép kiểm chép sang được | `test/nhac-nen.test.mjs`: cả 7 ca trừ ca cuối (riêng cho web) |

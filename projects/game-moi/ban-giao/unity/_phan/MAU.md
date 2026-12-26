@@ -24,7 +24,6 @@ Mỗi người ghi hai file ở thư mục này, Tech Lead gộp thành `ban-do-
 | Luật | file GDD và số mục, nhãn LOCKED hay PROPOSED |
 | Mã web | file, hàm chính |
 | Số | tên bảng CSV, hoặc file mã nếu số còn nằm trong mã |
-| Unity đang có | module hoặc script ở nhánh dev, hoặc "chưa có", hoặc "chưa rõ" |
 | Phải làm | sửa gì, thêm gì |
 | Co-op | thứ gì host quyết, thứ gì mỗi máy tự tính, thứ gì phải gửi qua mạng |
 | Phép kiểm chép sang được | file test và tên phép kiểm |

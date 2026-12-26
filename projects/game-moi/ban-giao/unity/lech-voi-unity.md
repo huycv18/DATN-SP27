@@ -1,5 +1,7 @@
 # Code Unity đang lệch gì với luật hiện nay (GD-141)
 
+> Đã rút khỏi gói bàn giao ngày 2026-12-26: Lead bàn giao sang một dự án Unity khác. Giữ để tra, không cập nhật nữa.
+
 Người giữ: Tech Lead. Ngày 2026-12-26. Code: `huyhao27/The-Novent`, nhánh `dev`, commit `7fff2e2` (2026-12-25). Thay cho `ban-giao/doi-chieu-code-gdd.md` (viết theo `f4fe0bb`, 2026-12-03).
 
 Cách làm: đọc code và file cấu hình, **không build, không chạy**. Hành vi lúc chạy là suy từ code. Đường dẫn code tính từ `Assets/_Project/Scripts/`, GDD tính từ `gdd/he-thong/`.

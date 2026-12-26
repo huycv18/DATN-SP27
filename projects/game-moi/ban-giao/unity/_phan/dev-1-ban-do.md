@@ -11,7 +11,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | tab AUDIO ASSETS LIST, `briefs/dot41-am-thanh.md`. PROPOSED |
 | Mã web | `src/am-thanh/index.mjs` (nghe sự kiện, đọc ctx), `may.mjs` (bộ phát), `bang.mjs` (mức, nhóm, ưu tiên) |
 | Số | `05_AmThanh/bang-am.csv`, `README.md` mục 1 |
-| Unity đang có | chưa có |
 | Phải làm | AudioMixer 4 nhóm, pool 24 tiếng có ưu tiên, bộ chặn tiếng dồn, hạ khi có người nói, thanh âm lượng trong Cài đặt. Thêm dần âm còn thiếu trong `am-con-thieu.csv` |
 | Co-op | tiếng tự tính ở mỗi máy từ trạng thái đã đồng bộ, không gửi lệnh phát tiếng qua mạng. Chỉ tiếng của mình (bước, Oxy, thở, bộ đẩy) và tiếng gần mình. Âm chỉ có trong co-op chưa làm |
 | Phép kiểm chép sang được | `test/am-thanh.test.mjs`: "tối đa 24 tiếng", "tiếng dồn" (2 ca), "biến thể", "âm lặp", "âm lượng", "mỗi sự kiện ra đúng tiếng", "nhặt", "bíp Oxy", "phanh", "tàu cập bến", "Driftlife và Scrapmaw", "cảng", "trạm" |
@@ -32,7 +31,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Lead chốt, câu ngắn PROPOSED |
 | Mã web | `src/am-thanh/giong.mjs`, `index.mjs` (`cauDangHien`, `capCang`), mã câu trong `src/data/thoai.mjs` |
 | Số | `bang-am.csv` (nhóm `giong`) |
-| Unity đang có | chưa có |
 | Phải làm | trình đọc một câu một lúc, hàng câu của màn thoại, câu ngắn theo nhóm, thanh Giọng nói |
 | Co-op | câu trong màn thoại đọc ở máy đang hiện màn đó. Câu ngắn theo tình huống của chính mình |
 | Phép kiểm chép sang được | `test/am-thanh.test.mjs`: "gói giọng", "giọng" (4 ca) |
@@ -49,7 +47,6 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Luật | `gdd/he-thong/am-nhac.md`. Hai bài gốc LOCKED, còn lại PROPOSED |
 | Mã web | `src/am-thanh/nhac.mjs` (chọn lớp, khoảng lặng, câu nhấn), `nhac-may.mjs` (tự chơi từ nốt), `nhac-a.mjs` (nốt), `tools/am-thanh/nhac.py` (dựng nhạc) |
 | Số | `05_AmThanh/README.md` mục 2, `nhac.mjs` bảng `SO` |
-| Unity đang có | chưa có |
 | Phải làm | phát các lớp WAV cùng đồng hồ, máy trạng thái lớp và khoảng lặng, câu nhấn đúng phách. Không cần chuyển phần tự chơi từ nốt |
 | Co-op | mỗi máy tự tính theo nhân vật của mình (khu, Oxy, khoảng cách cửa, bị đuổi). Khoang đã sửa lấy từ bản lưu của host |
 | Phép kiểm chép sang được | `test/nhac-nen.test.mjs`: cả 7 ca trừ ca cuối (riêng cho web) |

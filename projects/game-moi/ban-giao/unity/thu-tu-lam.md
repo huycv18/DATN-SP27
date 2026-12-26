@@ -1,6 +1,6 @@
 # Thứ tự làm ở Unity (GD-141)
 
-Người giữ: Tech Lead. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
+Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòng code nào. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
 
 **Nguyên tắc:** mỗi chặng kết thúc bằng một thứ **chơi thử được bằng hai máy**, không chỉ một máy. Bản web chỉ chơi một mình nên co-op là phần rủi ro nhất, phải lộ ra sớm. Hình tạm dùng được tới hết chặng 5, luật đi trước.
 
@@ -8,7 +8,7 @@ Người giữ: Tech Lead. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. 
 
 | Chặng | Chơi thử được gì | Xong khi | Chờ |
 |---|---|---|---|
-| 0. Dọn nền | Hai người bay trong một phòng trống, camera chéo, phím đúng hướng màn hình | Sáu mục đầu của `lech-voi-unity.md` đã sửa. Máy khách gửi yêu cầu được host nhận. Số đọc từ JSON của gói | Không |
+| 0. Dựng nền | Hai người bay trong một phòng trống, camera chéo, phím đúng hướng màn hình | Đủ các mục ở bảng Nền phải có. Máy khách gửi một yêu cầu, host nhận và trả lời. Số đọc từ JSON của gói | Không |
 | 1. Một chuyến bay | Ra cửa khí, bay ở Ember, Oxy tụt, nhặt đồ, về Recovery Corridor, xem kết quả. Hết Oxy thì thất bại | Hai máy dựng ra cùng một map từ một seed (mã hash khớp). Đồ của mỗi người kết toán đúng một lần. Rút mạng 15 giây rồi vào lại vẫn còn đồ | 0 |
 | 2. Kiếm và bắt | Khoan node, mở container, bắt Driftmoth bằng Plasma Tether, tránh hazard, bị Skitter Ray đánh | Hai người cùng khoan một node thì ra đồ một lần. Hai người cùng bắn một con không ra hai mẫu | 1 |
 | 3. Trạm và một ngày | Mang đồ về kho, sửa Khoang neo, ngủ, sang ngày. Tắt game mở lại đúng chỗ | Ba pha đúng luật. Thoát giữa chuyến mất pha. Hai người bấm cùng một lúc không trừ đồ hai lần | 1 |
@@ -17,13 +17,27 @@ Người giữ: Tech Lead. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. 
 | 6. Scrapmaw và động cơ | Đánh Scrapmaw, lấy lõi, lắp động cơ, hết chương 1 | Chơi từ đầu tới hết chương bằng hai máy, không dùng lệnh gỡ lỗi | 4 và 5 |
 | 7. Cảm giác | Hình thật, đèn đêm, tiếng, nhạc, thoại, chỉ dẫn người mới | Người chưa chơi bao giờ tự đi hết ngày đầu | Chạy song song từ chặng 2 |
 
+## Nền phải có (chặng 0)
+
+| Phần | Yêu cầu | Vì sao phải có trước |
+|---|---|---|
+| Dự án | Đề xuất Unity 6, URP, Input System, Netcode for GameObjects và Relay. Fixed Timestep 0,02 | Luật chạy 50 bước mỗi giây như bản web |
+| Yêu cầu tới host | Mọi thay đổi tài sản chung là một yêu cầu gửi host, kèm mã giao dịch. Cùng mã gửi lại thì trả kết quả cũ | Chế, nâng cấp, sửa, mua, giao hàng đều dựa vào đây |
+| Slot người chơi | Slot 1 tới 4 gắn ID nền tảng, giữ chỗ 15 giây khi rớt mạng | Túi, Loadout, cấp và bản lưu gắn với người |
+| Bộ nhập dữ liệu | Đọc JSON trong `03_DuLieu`. Bảng và trường giữ đúng tên trong gói, không đặt schema thứ hai | Số đổi thường xuyên, chép tay là sai |
+| Số ngẫu nhiên | mulberry32 và tách luồng theo tên, đúng như bản web | Dùng lại được map mẫu và phép kiểm có sẵn |
+| Camera và phím | Rotation (45, 45, 0), orthographic size 5,7. W là lên theo màn hình | Mọi thứ dựng sau đều nhìn qua camera này |
+| Vật phẩm | Khối lượng bằng gram kiểu số nguyên, kg chỉ để hiện. Driftlife sống lưu từng con: loài, sao, khối lượng | Đổi sau là phá bản lưu |
+| Vòng ngày | Ba pha Sáng, Chiều, Tối rồi Ngủ. Pha tính là đã dùng ngay lúc xuất phát | Trạm, chuyến bay và cảng đều hỏi pha |
+| Bản lưu | File tạm rồi đổi tên, một bản `.bak`, có số phiên bản và chỗ chuyển đổi | Mỗi hệ thống sau chỉ thêm phần của mình |
+
 **Hình của chặng 7:** hoạt ảnh quái là phần dài nhất, 244 khung (`hoat-anh-can-ve.md`). Phải chọn vẽ từng khung hay gắn xương **trước khi Art bắt đầu**, nên quyết việc này ngay ở chặng 2, lúc con Driftlife đầu tiên vào game.
 
 ## Chia cho bốn Dev
 
 | Chặng | Dev A: mạng và nền | Dev B: người chơi | Dev C: map và sinh vật | Dev D: trạm và UI |
 |---|---|---|---|---|
-| 0 | Gửi yêu cầu, mã giao dịch, slot người chơi | Camera, phím, người chơi thật qua mạng | Bộ số ngẫu nhiên, bộ nhập JSON | Vòng ngày, bản lưu phiên bản 2, vật phẩm tính bằng gram |
+| 0 | Phiên mạng, gửi yêu cầu có mã giao dịch, slot người chơi | Camera, phím, người chơi bay qua mạng | Bộ số ngẫu nhiên, bộ nhập JSON | Vòng ngày, bản lưu, vật phẩm tính bằng gram |
 | 1 | Ready, khóa seed, so hash, vào lại sau khi rớt | Oxy, Dash, nhặt đồ, túi | Dựng map Ember từ dữ liệu | HUD bay, màn kết quả |
 | 2 | Đồng bộ Driftlife và đồ rơi | Dụng cụ, khoan, Tether, trúng đòn | Driftlife, hazard | World Map, Loadout |
 | 3 | Giao dịch kho | Vào Dev D: đi lại trong trạm | Sang trước chặng 4: map Cinder | Kho, sửa khoang, ngủ |
@@ -31,7 +45,7 @@ Người giữ: Tech Lead. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. 
 | 5 | Đồng bộ phiên bán | Ba dịch vụ tàu, bê hàng | Sang trước chặng 6: Scrapmaw | Cảng, soạn hàng, Shop |
 | 6 | Chơi trọn bằng hai máy, sửa lỗi | Cảm giác đánh | Scrapmaw | Truyện, thoại, kết chương |
 
-**Chạy song song được** vì mỗi cột giữ một nhóm module riêng, chỉ gặp nhau qua sự kiện và yêu cầu. **Không chạy song song được:** chặng 0. Bốn việc của chặng 0 phải gộp xong trước khi ai viết hệ thống mới, vì vật phẩm, bản lưu và đường gửi yêu cầu là chỗ mọi hệ thống dựa vào.
+**Chạy song song được** vì mỗi cột giữ một nhóm module riêng, chỉ gặp nhau qua sự kiện và yêu cầu. **Không chạy song song được:** chặng 0. Bốn cột của chặng 0 phải gộp xong trước khi ai viết hệ thống mới, vì vật phẩm, bản lưu và đường gửi yêu cầu là chỗ mọi hệ thống dựa vào.
 
 ## Co-op phải tính ngay từ đầu ở đâu
 

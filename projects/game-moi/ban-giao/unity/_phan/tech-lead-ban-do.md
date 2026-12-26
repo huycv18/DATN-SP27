@@ -7,7 +7,6 @@
 | Luật | `ky-thuat.md` 2.6 luật 39 (vật lý phẳng trên XZ) |
 | Mã web | `core/loop.mjs` (`createStepper`), `core/world.mjs` (`createWorld`, `MODULE_ORDER`), `core/noi-suy.mjs` |
 | Số | 50 bước mỗi giây, tối đa 5 bước mỗi khung. Nằm trong mã |
-| Unity đang có | `FixedUpdate` ở `PlayerMotor`, Rigidbody bật nội suy |
 | Phải làm | Giữ Fixed Timestep 0,02. Đặt thứ tự các hệ thống tường minh trong một chỗ, không dựa vào thứ tự script |
 | Co-op | Host chạy luật của Driftlife, Oxy, đồ rơi. Mỗi máy tự chạy di chuyển của người mình |
 | Phép kiểm chép sang được | `nen.test.mjs`: "vòng bước: 1 giây ra 50 bước ở 30, 60, 144 Hz", "vòng bước: treo 2 giây chỉ chạy bù tối đa 5 bước", "createWorld: init đúng thứ tự...", "cùng seed và cùng input ra cùng trạng thái". `nhip-khung.test.mjs`: "nội suy: vẽ ở giữa hai bước..." |
@@ -35,10 +34,9 @@
 | Mục | Nội dung |
 |---|---|
 | Mã web | `core/events.mjs` |
-| Phép kiểm chép sang được | `nen.test.mjs`: "events: đúng thứ tự đăng ký...". Unity đã có `EventBusTests.cs` |
-| Unity đang có | `Core/Events/EventBus.cs`, tốt hơn bản web: phát từ bản chụp, bắt lỗi từng hàm |
-| Phải làm | Dùng tiếp. Sự kiện chính cần có: bắt đầu và kết chuyến, đổi cảnh, mất Oxy, bắt được Driftlife, vỡ node, mở cửa, hạ Scrapmaw, mở và đóng phiên bán, đổi dữ liệu trạm |
-| Co-op | `EventBus` chỉ trong một máy. Việc nào các máy khác phải thấy thì đi qua mạng, rồi mỗi máy tự phát sự kiện của mình |
+| Phép kiểm chép sang được | `nen.test.mjs`: "events: đúng thứ tự đăng ký...". |
+| Phải làm | Một kênh sự kiện có kiểu rõ ràng, phát từ bản chụp danh sách nghe, một hàm nghe hỏng không chặn hàm sau. Sự kiện chính cần có: bắt đầu và kết chuyến, đổi cảnh, mất Oxy, bắt được Driftlife, vỡ node, mở cửa, hạ Scrapmaw, mở và đóng phiên bán, đổi dữ liệu trạm |
+| Co-op | Kênh sự kiện chỉ trong một máy. Việc nào các máy khác phải thấy thì đi qua mạng, rồi mỗi máy tự phát sự kiện của mình |
 | Web khác GDD | Không |
 
 **Ca biên:** bản web phát đồng bộ, hàm nghe chạy theo thứ tự đăng ký, và có chỗ phải dựa vào thứ tự đó: camera chỉ nhảy sau khi người chơi đã đổi chỗ. Ở Unity làm bằng hai bước rõ ràng, đừng dựa vào thứ tự đăng ký.
@@ -50,8 +48,7 @@
 | Luật | `ky-thuat.md` 2.6 luật 34 tới 42b. Góc (45, 45, 0) và orthographic là LOCKED |
 | Mã web | `core/camera.mjs` (`createProjection`, `createFollow`, `truotNgam`, `truotVeTram`, `bienCamera`), `core/gong-suc.mjs` |
 | Số | Size (nửa chiều cao khung) 5,7 LOCKED, phòng nhỏ của trạm 5,1, cảng 6,5. Mượt 0,25 giây, vùng chết 1 u. Biên: Ember x tối thiểu -2, Cinder x 3 tới 61 và z 3 tới 21 |
-| Unity đang có | `Gameplay/Cameras/GameCamera.cs`, yaw 0. Xem `lech-voi-unity.md` mục 2 |
-| Phải làm | Thêm yaw, vùng chết, biên theo cảnh, trượt theo hướng ngắm |
+| Phải làm | Camera orthographic với góc cố định, vùng chết, biên theo cảnh, trượt theo hướng ngắm. Input xoay theo yaw của camera ở đúng một chỗ |
 | Co-op | Mỗi máy một camera. Người đã thoát hoặc đã chết xem theo camera của đồng đội |
 | Phép kiểm chép sang được | `nen.test.mjs`, các phép có tên bắt đầu bằng "camera", "bám camera" và "phím bay theo màn đang nhìn". `gong-suc.test.mjs` cho phần khung hình thu lại lúc kéo Tether |
 | Web khác GDD | Không |
@@ -72,8 +69,7 @@
 |---|---|
 | Luật | `ky-thuat.md` 2.9, luật 18b và 45 tới 50 |
 | Mã web | `core/rng.mjs`: mulberry32, tách luồng bằng FNV-1a trên chuỗi `seed:tên luồng` |
-| Unity đang có | `Core/Rng/SeededRandom.cs`, có `Fork`, nhưng dùng `System.Random`. Xem `lech-voi-unity.md` mục 13 |
-| Phải làm | Thay ruột bằng mulberry32 và cách tách luồng của web, giữ nguyên hàm công khai |
+| Phải làm | Viết một lớp số ngẫu nhiên riêng, chép đúng mulberry32 và cách tách luồng của web. Không dùng `UnityEngine.Random`. `System.Random` không được cam kết giữ nguyên dãy số giữa các bản .NET nên cũng không hợp |
 | Co-op | Host gửi seed, mỗi máy tự dựng, rồi so mã hash bố cục |
 | Phép kiểm chép sang được | `nen.test.mjs`: "rng: khớp mulberry32...", "rng.fork...". `ghep-doi-chieu.test.mjs`: "5 seed mẫu khớp từng ô, đúng số lần thử, đúng Beacon" |
 | Web khác GDD | Web tính seed chuyến từ seed thế giới và **số thứ tự chuyến**. GDD ghi seed thế giới, ngày và pha (PROTOTYPE). Theo GDD: thoát rồi vào lại không dò được map |
@@ -86,8 +82,7 @@
 |---|---|
 | Luật | `ky-thuat.md` luật 18 tới 18c, `tram-va-cang.md`, `chuong-1.md` |
 | Mã web | `game/index.mjs`: `kiemXuatPhat`, `xuatPhat`, `kiemBoQua`, `boQua`, `kiemNgu`, `ngu`, `ketThuc`, `ketPhien` |
-| Unity đang có | `Gameplay/DayCycle/`, mô hình cũ. Xem `lech-voi-unity.md` mục 4 và 5 |
-| Phải làm | Viết lại model và enum, giữ service và đồng bộ |
+| Phải làm | Một model thuần giữ ngày, pha và việc nào được làm, tách khỏi phần mạng và phần UI |
 | Co-op | Host giữ pha. Xuất phát, ngủ, mở phiên cần cả nhóm |
 | Phép kiểm chép sang được | `tram.test.mjs`, `choi.test.mjs`, `choi-lai.test.mjs` |
 | Web khác GDD | Không |
@@ -107,8 +102,7 @@
 |---|---|
 | Luật | `ky-thuat.md` 2.3b, luật 18 tới 22 |
 | Mã web | `game/index.mjs`: `trangThaiMoi`, `docBanLuu`, `luu`, `choiTiep` |
-| Unity đang có | `Core/Save`, dùng tiếp |
-| Phải làm | Thêm các phần: thế giới, người chơi theo slot, kho, mẫu sống từng con, trạm, bản đồ, sổ giao dịch |
+| Phải làm | Ghi file tạm rồi đổi tên, giữ một bản `.bak`, có số phiên bản. Chia phần: thế giới, người chơi theo slot, kho, mẫu sống từng con, trạm, bản đồ, sổ giao dịch |
 | Co-op | File lưu ở máy host |
 | Phép kiểm chép sang được | `luu-cu.test.mjs`, `tram.test.mjs` |
 | Web khác GDD | Web chỉ giữ một bản lưu và không có `.bak`. Theo GDD |
@@ -123,7 +117,6 @@
 |---|---|
 | Luật | `ky-thuat.md` 2.2, 2.2b, 2.3 |
 | Mã web | Không có. Bản web chỉ chơi một mình, nên **mọi thứ co-op chưa được chơi thử** |
-| Unity đang có | `Net/`, chạy bằng Relay. Thiếu đường gửi yêu cầu thật, slot và người chơi thật |
-| Phải làm | `lech-voi-unity.md` mục 7 tới 11 |
+| Phải làm | Đường gửi yêu cầu từ máy khách tới host kèm mã giao dịch. Slot 1 tới 4 gắn ID nền tảng. Người chơi qua mạng: máy của người đó nắm vị trí, máy khác nội suy. Xuất phát: mọi người Ready, khóa seed, so mã hash map |
 | Co-op | Bảng ai nắm trạng thái nào ở `ky-thuat.md` luật 10 |
 | Web khác GDD | Không so được |

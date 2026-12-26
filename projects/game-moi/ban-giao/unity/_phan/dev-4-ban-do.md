@@ -11,7 +11,6 @@
 | Luật | `gdd/he-thong/tram-va-cang.md` A1 (T1 tới T5, LOCKED và PROPOSED), A2 (T6, T7) |
 | Mã web | `src/tram/index.mjs` (đi, sàn, lời nhắc, camera), `src/tram/ve.mjs` (vẽ, người trên trạm, bảng tên), `src/tram/du-lieu.mjs` (sàn, vòng tường, máy chắn, sinh từ hình của Art) |
 | Số | `ThamSoDon.csv`, nhóm `StationMovement` |
-| Unity đang có | Có cảnh `Station.unity`, chưa có phòng và va chạm theo thiết kế hiện nay |
 | Phải làm | Bố cục 8 phòng đúng vị trí tương đối, sàn đi được theo trạng thái từng phòng, điểm E, lời nhắc, tự đi theo chuột, camera theo phòng |
 | Co-op | Vị trí và vận tốc: máy của người đó, host kiểm tốc độ (`ky-thuat.md` mục 10). Đi xuyên qua nhau, không va chạm (T5). Sàn tính từ khoang đã sửa và mốc truyện nên mỗi máy tự dựng được từ bản lưu của host |
 | Phép kiểm chép sang được | `test/tram-di.test.mjs`: "đi giữa mọi cặp phòng: không kẹt, không quá 8,5 giây", "từ chỗ về trạm tự đi tới cả tám phòng dưới 8,5 giây", "GD-136: không đi xuyên Ingrid và Linh, vẫn đi được từ cửa tới mọi chỗ tương tác" |
@@ -76,7 +75,6 @@ Chỗ đứng của người được cứu: chưa cứu thì không hiện. C�
 | Luật | `tram-va-cang.md` A3 (T8 tới T12), A4 (T13 tới T15), A8 (T32 tới T34). Phần lớn LOCKED |
 | Mã web | `src/game/index.mjs`: `kiemSua`, `sua`, `keHoach`, `datMoc`, `nhiemVu`. `src/tools/tram.mjs`: `mucTieuLuc`, `phongMucTieu` |
 | Số | `Ingredient.csv` (hàng `RPR-*`). Điều kiện và mốc nằm trong mã: `src/game/so-tam.mjs` (`KHOANG`, `MOC`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Dữ liệu khoang (công thức, mốc phải đạt, chức năng mở), giao dịch sửa, mốc truyện, dòng mục tiêu |
 | Co-op | Host quyết, là một giao dịch (`ky-thuat.md` mục 10 và 11): kiểm kho, trừ một lần, đổi trạng thái khoang. Máy khách gửi yêu cầu |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "sửa Khoang neo: thiếu thì không trừ gì, đủ thì trừ đúng một lần và đạt C1.2", "khoang sau chỉ sửa được khi truyện tới, Cảng và Liên lạc xong là C1.7", "lắp động cơ: ... C1.9 và màn hết chương một lần" |
@@ -112,7 +110,6 @@ Mốc C1.7 đạt khi cả KH06 và KH07 đã sửa.
 | Luật | `tram-va-cang.md` A9 (T36 tới T42), `ky-thuat.md` 2.3b |
 | Mã web | `src/game/index.mjs`: `trangThaiMoi`, `docBanLuu`, `choiTiep`, `kiemXuatPhat`, `xuatPhat`, `ketThuc`, `kiemBoQua`, `ngu`, `ketPhien` |
 | Số | Chuỗi pha nằm trong mã (`PHA_SAU`) |
-| Unity đang có | Có `Gameplay/DayCycle/` và `Core/Save`. Khung lưu dùng tiếp, mô hình ngày phải viết lại, `lech-voi-unity.md` mục 4 và 5 |
 | Phải làm | Đối chiếu từng dòng bảng chuyển pha, thêm điều kiện Ready cho co-op |
 | Co-op | Host nắm pha, ai Ready, pha đã dùng. Sang ngày khi mọi người online Ready ở buồng ngủ (T36), xuất phát khi mọi người Ready ở cửa khí (T37), bỏ qua pha cần cả nhóm đồng ý (T42, PROPOSED) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm chờ C1.8", "bỏ chuyến mất đồ vẫn mất pha, tắt trang giữa chuyến cũng vậy", "ngủ: bấm hai lần liền chỉ sang một ngày, lưu hỏng thì không báo Đã lưu" |
@@ -140,7 +137,6 @@ Mốc C1.7 đạt khi cả KH06 và KH07 đã sửa.
 | Luật | `tram-va-cang.md` A5 (T17 tới T20, LOCKED) |
 | Mã web | `src/game/index.mjs`: `nhanDo`, `ketThuc`, `giuMot`. `src/ui/man/kho.mjs`: `moHinh` |
 | Số | `ItemDefinition.csv` (tên, nhóm, `UnitWeightKg`) |
-| Unity đang có | Có kho chung trong `InventoryService.cs`, lưu cùng thế giới, máy khách nhận đồng bộ. Đếm bằng Khối và chưa có mẫu sống từng con, `lech-voi-unity.md` mục 6 |
 | Phải làm | Hai phần dữ liệu: đồ xếp chồng `itemId -> số lượng`, và danh sách mẫu vật (loài, sống hay chết, sao, kg, mã riêng). Bản vẽ và trang bị nằm ngoài kho |
 | Co-op | Host quyết (D-ST-01, D-EXP-64). Ai cũng xem và dùng, không biểu quyết |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "về thành công: đồ, mẫu, Blueprint vào kho và giữ qua lần tải lại", "hết Oxy: giữ đúng một đơn vị, phần còn lại mất" |
@@ -165,7 +161,6 @@ Màn Kho: nhóm Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư
 | Luật | `tram-va-cang.md` A6 (T21 tới T25, LOCKED). Giá nâng cấp `kinh-te-tien-trinh.md` 3.2, công thức `vat-pham.md` |
 | Mã web | `src/game/index.mjs`: `keHoach`, `kiemChe`, `che`, `kiemNangCap`, `nangCap`, `apSo`. `src/tools/tram.mjs`: `moXuong` |
 | Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (Oxy, Cargo, tốc độ sau nâng cấp). Hồi Dash và hệ số Suit sau nâng nằm trong mã: `src/game/so-tam.mjs`. Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
-| Unity đang có | chưa có (theo brief) |
 | Phải làm | Dữ liệu công thức có cả đầu ra, giao dịch chế, chế bù phần thiếu, nâng cấp |
 | Co-op | Host quyết, giao dịch. Vũ khí và dụng cụ của người chế. Nâng cấp Suit, Oxy, Thruster, Cargo chung cả nhóm (T24) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "Xưởng: chưa sửa thì chưa chế, tinh chế nhiều, Craft Missing làm cả chuỗi một lần", "nâng cấp: hiện giá Tally...", "dụng cụ vừa chế tự vào ô trống của Toolbelt...", "bản vẽ hiện theo tên trang bị, không hiện mã BPR" |
@@ -212,7 +207,6 @@ Loại công thức làm ở Xưởng (cột `Use`): `Refine`, `Craft`, `Quest`,
 | Luật | `tram-va-cang.md` A9 (T37). Đai đồ và bình: `nguoi-choi.md`, `vat-pham.md` |
 | Mã web | `src/game/index.mjs`: `datLoadout`, `datBinh`, `binhToiDa`, `xuatPhat`. `src/tools/tram.mjs`: `moCuaKhi` |
 | Số | `ThamSoDon.csv` (`OxygenConsumable.CON-101.MaxCarryPerTrip` = 2) |
-| Unity đang có | Có gắn và tháo dụng cụ vào thắt lưng. Chưa lưu theo người, chưa có ô bắt buộc, chưa có bình Oxy mang theo, `lech-voi-unity.md` mục 6 và 18 |
 | Phải làm | Chọn ô, chọn bình, trừ bình khỏi kho khi xuất phát |
 | Co-op | Đai đồ: host lưu theo người, chủ được chọn. Xuất phát khi mọi người Ready (T37) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố định, đổi chỗ khi trùng" |
@@ -233,7 +227,6 @@ Loại công thức làm ở Xưởng (cột `Use`): `Refine`, `Craft`, `Quest`,
 | Luật | `tram-va-cang.md` A7 (T26 tới T31), giá `kinh-te-tien-trinh.md` 3.2 |
 | Mã web | `src/game/index.mjs`: `kiemMua`, `mua`. `src/tools/tram.mjs`: `moShop` |
 | Số | `ShopEntry.csv` |
-| Unity đang có | Chưa có. Chưa có cả ví Tally, mới có lệnh gỡ lỗi `AddTally` |
 | Phải làm | Danh sách hàng, giá, giới hạn mỗi ngày và trọn đời |
 | Co-op | Host quyết. Stock và ví chung (D-ST-07) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "Shop: trừ Tally, giới hạn mỗi ngày, van mở sau đơn hướng dẫn và chỉ mua một lần" |
@@ -260,7 +253,6 @@ Danh sách xếp món bắt buộc qua chương lên đầu. Hàng đầy lại 
 | Luật | `tram-va-cang.md` B1 tới B3, B14 tới B17 |
 | Mã web | `src/trade/menu.mjs`: `products`, `planMenu`, `stageOf`, `price`. `src/game/index.mjs`: `kiemMoPhien`, `moPhien`, `ketPhien`. `src/trade/index.mjs`: `start`, `close` |
 | Số | `TradeProduct.csv`, `Ingredient.csv` (hàng `Trade`), `ThamSoDon.csv` (`TradeSession`, `Menu`, `RewardProfile`, `Reputation`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Menu, giao dịch nạp nguyên liệu, kết toán, báo cáo, RP và Hạng cảng |
 | Co-op | Host nắm menu, đơn, máy, dock, đồng hồ. Ví và kho chung. Số khách nhân 1,36 khi 2 người (`TradeCoopProfile`) |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "menu: dùng hàng tồn trước...", "phiên thường chạy đủ, nguyên liệu và Tally trước sau khớp", "bỏ mặc cả phiên...", "cùng seed và cùng phím ra cùng kết quả". `test/tram.test.mjs`: "phiên hướng dẫn qua màn..." |
@@ -305,7 +297,6 @@ Báo cáo web ghi một nguyên nhân máy dừng lâu nhất (quá nhiệt, kha
 | Luật | `tram-va-cang.md` B4 tới B9.4, B11 tới B13 |
 | Mã web | `src/trade/index.mjs`: `arrivals`, `placeOrder`, `stepShips`, `stepFab`, `stepPlayer`. `src/trade/so-tam.mjs`. Vẽ: `src/render/cang.mjs`, HUD: `src/render/cang-hud.mjs` |
 | Số | `ThamSoDon.csv` (`DemandProfile`, `Ship`, `PatienceProfile`, `Fabricator`, `Cooling`, `Waste`, `DockReset`, `StationMovement`), `TradeProduct.csv` (`ProductionDuration`). Số tạm nằm trong mã: `src/trade/so-tam.mjs` |
-| Unity đang có | chưa có (theo brief) |
 | Phải làm | Toàn bộ mô phỏng cảng, bố cục 13 × 8 u, ba dock chữ U |
 | Co-op | Host mô phỏng và giữ đồng hồ. Máy khách gửi yêu cầu cầm, đặt, giao, làm dịch vụ. Vị trí người: máy của người đó |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "hướng dẫn: Tikko đặt một phế liệu...", "giao sai thì tàu không nhận...", "máy nóng lên, đầy khay thì đứng...", "đồ ở cảng chặn người...". `test/cang.test.mjs`: các phép "mô hình cảnh" |
@@ -360,7 +351,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `tram-va-cang.md` B9.5 tới B10 |
 | Mã web | `src/trade/dich-vu.mjs`: `taoViec`, `thaNap`, `chonModule`, `viTriDiem`. `src/trade/index.mjs`: `newService`, `serviceDone` |
 | Số | `ThamSoDon.csv` (`ServiceProfile`, `RewardProfile`, `PatienceProfile.PostServicePatience` = 25 s). Số riêng từng dịch vụ nằm trong mã: `SO_TAM.dichVu` |
-| Unity đang có | chưa có |
 | Phải làm | Ba loại việc, trạng thái Mời, Đã nhận, Xong, Từ chối |
 | Co-op | Host nắm trạng thái và kết quả. Thanh nạp: máy khách vẽ, lúc thả gửi mức thanh kèm mã giao dịch, host nhận mức đó nếu nằm trong khoảng thanh dâng được từ lúc bắt đầu giữ, cộng 250 ms trễ mạng (PROPOSED, Tech Lead) |
 | Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "Nạp năng lượng...", "Vá vỏ...", "Chẩn đoán...", "bảng B10, cả ba loại...", "ra dịch vụ...", "bốn luật dịch vụ của GDM" |
@@ -391,7 +381,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `cot-truyen.md` 2.1 (luật 6, 8, 14, 16, 18, 19, 21), bảng "Thoại cảnh chương 1" |
 | Mã web | `src/data/thoai.mjs` (`CANH`, `NOI`, `BONG_BONG`, `cauNoi`), `src/game/index.mjs` (`datMoc`, `xongCanh`), `src/ui/man/thoai.mjs`, chân dung `src/ui/hinh-vat.mjs` |
 | Số | Chữ web đọc từ `src/data/thoai.mjs`, bảng nguồn là `strings/strings.tsv` (mã `VO_*`, `NOI_*`, còn thiếu 5 mã, xem `dev-4-bay.md`). Nét mặt theo câu nằm trong mã (`MAT`) |
-| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Hàng chờ cảnh trong bản lưu, hộp thoại, lời theo trạng thái, giọng đọc theo mã câu |
 | Co-op | Host nắm mốc. Mỗi người chơi có hàng chờ cảnh riêng và xem mỗi cảnh nhiều nhất một lần (luật 19) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "UI-53 hiện ở mốc truyện khi đã về trạm...", "cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã", "câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự", "GD-136: câu nói trên trạm theo trạng thái..." |
@@ -436,7 +425,6 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Luật | `ux-ui.md` 2.10. Bản web làm theo `ban-giao/greybox-web/demo-d4.md` mục 2 tới 4 |
 | Mã web | `src/tools/chi-dan.mjs` (`BUOC`, `createChiDan`), `src/ui/chi-dan.mjs`, `src/data/chi-dan.mjs` |
 | Số | Trong mã: đọc 8 s, chưa làm sau 20 s thì đích nhấp nháy |
-| Unity đang có | Chưa có |
 | Phải làm | Bảng bước (điều kiện hiện, điều kiện đã học, đích), một thanh chữ, vòng sáng, công tắc trong Cài đặt |
 | Co-op | Mỗi máy tự giữ tiến độ hướng dẫn của mình (`ky-thuat.md` luật 19) |
 | Phép kiểm chép sang được | `test/chi-dan.test.mjs`: "chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự...", "chuyến đầu: vòng một, dừng trong vòng hai...", "cảnh báo chiếm thanh, câu cũ quay lại sau" |
@@ -467,7 +455,6 @@ Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn (h�
 | Luật | `gdd/he-thong/ux-ui.md` 2.1 tới 2.14, `ban-giao/ui-concept/ux-tung-man.md` |
 | Mã web | `src/ui/`, `src/tools/tram.mjs` (`moHinhTram`), `src/tools/index.mjs` (`capNhatDung`), `src/tram/hud.mjs`, `src/render/cang-hud.mjs` |
 | Số | Màu, cỡ chữ: `src/ui/mau.mjs`. Hình khung: `anh/ui/khai-bao-ui*.json` |
-| Unity đang có | Có `UI/PanelService.cs`, `Panel.cs`: mở chồng màn, lùi bằng Esc. Chưa có màn nào của game, chỉ có bảng gỡ lỗi |
 | Phải làm | Dựng các màn ở bảng tổng, đưa mọi chữ vào bảng chữ (web viết thẳng trong mã) |
 | Co-op | Mỗi máy tự vẽ, cài đặt theo máy. Từ 2 người không tạm dừng, menu ghi "Thời gian vẫn chạy" (C7, `ux-ui.md` 2.1 luật 3) |
 | Phép kiểm chép sang được | `test/ui.test.mjs`: "Kho: gộp mẫu theo loài và sao, sáu nhóm...", "HUD: tối đa ba thông báo một lúc...", "Cargo: gộp theo món...", "Bảng phím ở Cài đặt khớp phím mà game đang đọc" |
