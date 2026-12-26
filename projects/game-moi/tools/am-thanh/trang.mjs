@@ -11,6 +11,10 @@ const ma = [doc('../../greybox-web/src/am-thanh/bang.mjs'), doc('../../greybox-w
 
 const trang = () => {
   const NHOM = [
+    ['Mới: bước chân, cửa, sửa khoang', ['SFX_Step', 'SFX_Airlock_Cycle', 'SFX_Airlock_Breath', 'SFX_Door_Unlock', 'SFX_Repair_Confirm', 'SFX_Room_Online']],
+    ['Mới: Fabricator và giao thương', ['SFX_Session_Start', 'SFX_Fabricator_Loop', 'SFX_Product_Ready', 'SFX_Heat_Warning', 'SFX_Machine_Stop', 'SFX_Cooling_Vent', 'SFX_Delivery_Accepted', 'SFX_Ship_Left']],
+    ['Mới: dụng cụ cắt và quái', ['SFX_Mine_Thermal', 'SFX_Mine_Salvage', 'SFX_Enemy_Alert', 'SFX_Enemy_Telegraph', 'SFX_Enemy_Hit']],
+    ['Mới: Scrapmaw', ['SFX_Anchor_Crack', 'SFX_Anchor_Break', 'SFX_Boss_Armor_Clank', 'SFX_Boss_Phase', 'SFX_Core_Expose_Loop', 'SFX_Core_Discharge', 'SFX_Core_Break']],
     ['Người chơi', ['SFX_Thrust_Loop', 'SFX_Brake', 'SFX_Dash', 'SFX_Oxy_Beep', 'SFX_Player_Hit']],
     ['Dụng cụ và đồ nhặt', ['SFX_Mine_Drill', 'SFX_Mine_Break', 'SFX_Pickup', 'SFX_Tether_Fire', 'SFX_Tether_Hold_Loop', 'SFX_Capture_Success', 'SFX_Stasis_Fire', 'SFX_Rifle_Fire']],
     ['Trạm và giao diện', ['SFX_Ship_Dock', 'SFX_UI_Click']],
