@@ -71,3 +71,4 @@ Cột `MadeBy` ghi hình do ai làm: `AI`, `Artist`, `Code`, `Lead`, hoặc `Unk
 | Hoạt ảnh của Driftlife và Scrapmaw. Mỗi trạng thái hiện là một hình tĩnh | `hoat-anh-can-ve.md` cạnh file này: từng trạng thái cần mấy khung, dài bao lâu |
 | File vẽ nhiều lớp (PhotoCraft, FigCraft, Photoshop) | Gói riêng `TheNovent_Source_Layers`. `NguonHinh.csv` trong gói đó ghi hình nào từ file nào |
 | Ảnh từng hiệu ứng: tia, nổ, bụi. Bản web vẽ bằng mã nên cũng không có hình rời | Số của từng hiệu ứng ở `03_DuLieu/csv/VfxProfile.csv` và `02_KyThuat/hieu-ung-ve-bang-ma.csv` |
+| Video chơi thử | Mở bản web trong `06_BanWeb/` mà chơi |
