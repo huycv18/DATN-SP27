@@ -1,6 +1,6 @@
-# ART-81: 16 mảnh vỡ trôi tầng giữa (GD-133)
+# ART-82: 16 mảnh vỡ trôi tầng giữa (GD-133)
 
-Art Lead viết 2026-12-26. Đề gốc, đọc phần cuối: `projects/game-moi/briefs/dot47-tang-giua-va-bong.md`. Phiên làm: `art-trang-bi`. Vào bản 122, Lead đang chờ.
+Tên file còn số 81 vì phiên vẽ đang đọc, mã đúng là ART-82. Art Lead viết 2026-12-26. Đề gốc, đọc phần cuối: `projects/game-moi/briefs/dot47-tang-giua-va-bong.md`. Phiên làm: `art-trang-bi`. Vào bản 122, Lead đang chờ.
 
 **Đích:** bay ngoài trạm thấy mảnh vỡ thật trôi giữa mình và con tàu lớn bên dưới, cùng một tay vẽ với con tàu đó.
 
