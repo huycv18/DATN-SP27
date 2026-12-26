@@ -93,12 +93,12 @@ test('nhac-may: đặt nốt đúng giờ, lớp đang đóng không tốn nút,
   for (const k of Object.keys(goc)) NHAC_CU[k] = (ac, kho, ra, t) => { goi.push([k, t]); return []; };
   try {
     const ts = () => ({ value: 1, setTargetAtTime() {} });
-    const nut = () => ({ connect() {}, gain: ts(), pan: ts(), frequency: ts(), Q: ts() });
-    const ac = { currentTime: 0, createGain: nut, createStereoPanner: nut, createBiquadFilter: nut, createConvolver: nut };
-    const ch = { ...BAI.ngoai, vang: [0.01, 1, 1000] };
+    const nut = () => ({ connect() {}, disconnect() {}, gain: ts(), pan: ts(), frequency: ts(), Q: ts(), delayTime: ts() });
+    const ac = { currentTime: 0, createGain: nut, createStereoPanner: nut, createBiquadFilter: nut, createChannelMerger: nut, createDelay: nut };
+    const ch = BAI.ngoai;
     ac.sampleRate = 8000;
     ac.createBuffer = (c, n) => { const d = Array.from({ length: c }, () => new Float32Array(n)); return { getChannelData: (i) => d[i] }; };
-    const x = moBai(ac, ch, nut(), {}); // vang dài 0,01 giây cho nhanh
+    const x = moBai(ac, ch, nut(), {});
     x.muc('nen', 1);
     x.lich(30);
     const cua = BAI.ngoai.lop.nen.filter((e) => e[0] < 30).length;

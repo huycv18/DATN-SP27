@@ -11,7 +11,7 @@ export const SO = Object.freeze({
 });
 const TRUOC = 1; // giây, đặt nốt trước chừng này
 
-const napMacDinh = () => Promise.all([import('./nhac-may.mjs'), import('./nhac-a.mjs')]).then(([m, d]) => ({ moBai: m.moBai, taoKho: m.taoKho, bai: d.default }));
+const napMacDinh = () => Promise.all([import('./nhac-may.mjs'), import('./nhac-a.mjs')]).then(([m, d]) => ({ moBai: m.moBai, bai: d.default }));
 
 export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   const trong = ([a, b]) => a + ngau() * (b - a);
@@ -105,13 +105,11 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
       if (!ten || gio < choToi) return;
       const b = thu.bai[ten];
       if (!cu) {
-        // Dựng tiếng vang của mọi bài ngay lần đầu (đang chuyển màn), kẻo khung đứng lúc đang bay.
-        kho ??= thu.taoKho?.(ac, Object.values(thu.bai));
         cu = thu.moBai(ac, { ...b, muc: b.muc * SO.MUC[ten] }, loc, {
           tu: ten === 'ngoai' ? b.dai - 2.5 : 0, // vào trước đầu vòng một chút cho đủ nền dây
           mucDau: 0, kho,
         });
-        kho ??= cu.kho;
+        kho = cu.kho;
         if (ten === 'tram') { cu.muc('day', 1, 0.3); pha = { het: gio + b.dai }; }
       }
       if (ten === 'tram') {

@@ -3,13 +3,13 @@
 const Q = -3.0103; // lọc Butterworth, Web Audio tính Q bằng dB
 const TAU = 2 * Math.PI;
 
-/** Đồ dùng chung: đoạn nhiễu, sóng răng cưa và tiếng vang của các bài. Dựng tiếng vang tốn chừng 0,2 giây nên làm một lần, lúc mở bài đầu. */
-export function taoKho(ac, cacBai = []) {
+/** Đồ dùng chung giữa các bài: đoạn nhiễu và sóng răng cưa. */
+function taoKho(ac) {
   const sr = ac.sampleRate;
   const nhieu = ac.createBuffer(1, sr * 2, sr);
   const d = nhieu.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(TAU * Math.random()); // nhiễu Gauss như bên Python
-  return { nhieu, song: new Map(), vang: new Map(cacBai.map((b) => [String(b.vang), vang(ac, ...b.vang)])) };
+  return { nhieu, song: new Map() };
 }
 
 // Nhạc cụ: (ac, kho, ra, t, ...tham số). ra là nút nhận, t là giờ của AudioContext.
@@ -151,37 +151,44 @@ export const NHAC_CU = {
   },
 };
 
-// Tiếng vang của một nơi, như dsp.phong: vài dội sớm rồi đuôi tắt theo dải tần. dai: RT60 giây, som: ms, sang: Hz.
+// Tiếng vang: bốn vòng trễ có lọc mỗi tai rồi hai bộ rải pha, thay cho đáp ứng dội của dsp.phong.
+// Không dùng ConvolverNode: đáp ứng 6 giây của bài ngoài không gian ngốn chừng 75 MB, mạng vòng trễ này chưa tới 1 MB.
+const TRE = [[29.7, 37.1, 43.7, 53.9], [31.3, 36.2, 45.9, 57.1]]; // ms, hai tai lệch nhau cho rộng
 export function vang(ac, dai, som, sang) {
-  const sr = ac.sampleRate;
-  const n = Math.round(dai * 1.1 * sr);
-  const ra = ac.createBuffer(2, n, sr);
-  // Lọc bậc hai viết tay, chỉ dùng để dựng tiếng vang (RBJ cookbook).
-  const loc = (x, cao, f) => {
-    const w = (TAU * f) / sr, a = Math.sin(w) / Math.SQRT2, c = Math.cos(w);
-    const b0 = (cao ? 1 + c : 1 - c) / 2, b1 = cao ? -(1 + c) : 1 - c, a0 = 1 + a;
-    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-    for (let i = 0; i < x.length; i++) {
-      const y = (b0 * (x[i] + x2) + b1 * x1 + 2 * c * y1 - (1 - a) * y2) / a0;
-      x2 = x1; x1 = x[i]; y2 = y1; y1 = y; x[i] = y;
-    }
-    return x;
-  };
+  const nut = [];
+  const tao = (n, toi) => { nut.push(n); if (toi) n.connect(toi); return n; };
+  const gain = (v, toi) => { const g = tao(ac.createGain(), toi); g.gain.value = v; return g; };
+  const loc = (type, f, toi) => { const b = tao(ac.createBiquadFilter(), toi); b.type = type; b.frequency.value = f; b.Q.value = Q; return b; };
+  const tre = (giay, toi) => { const d = tao(ac.createDelay(giay + 0.01), toi); d.delayTime.value = giay; return d; };
+  const gop = tao(ac.createChannelMerger(2));
+  const vao = gain(1);
+  const dauVao = loc('highpass', 40);
+  vao.connect(dauVao);
+  const rai = Math.min(2, 0.6 + som / 100); // nơi rộng thì dội xa hơn
   for (let k = 0; k < 2; k++) {
-    const d = ra.getChannelData(k);
-    for (const [f0, f1, giu] of [[40, 250, 1], [250, 1000, 1], [1000, 3000, 1 / (1 + 1000 / sang)], [3000, 9000, 1 / (1 + 6000 / sang)]]) {
-      const dai_loc = Float32Array.from({ length: n }, () => Math.random() - 0.5); // phổ phẳng như nhiễu Gauss, nhanh hơn, mức được chuẩn lại ở dưới
-      loc(loc(dai_loc, true, f0), false, f1);
-      for (let i = 0; i < n; i++) d[i] += dai_loc[i] * Math.exp((-6.9 * i) / sr / (dai * giu));
+    const cuoi = gain(1);
+    cuoi.connect(gop, 0, k);
+    let ra = cuoi;
+    for (const [ms, g] of [[11.9, 0.6], [3.7, 0.6]]) { // rải pha: y = -g x + trễ(x + g y)
+      const vaoR = gain(1);
+      const d = tre(ms / 1000, ra);
+      vaoR.connect(d);
+      vaoR.connect(gain(-g, ra));
+      ra.connect(gain(g, d));
+      ra = vaoR;
     }
     let tong = 0;
-    for (let i = 0; i < n; i++) { d[i] *= 1 - Math.exp(-i / sr / (som / 1000)); tong += d[i] * d[i]; }
-    const he = 1 / Math.sqrt(tong);
-    for (let i = 0; i < n; i++) d[i] *= he;
-    for (let i = 0; i < 7; i++) d[Math.round((0.12 + 0.88 * Math.random()) * (som / 1000) * sr)] += (Math.random() < 0.5 ? -0.35 : 0.35) * 0.85 ** i;
+    const giu = TRE[k].map((ms) => { const d = (ms * rai) / 1000; const g = 10 ** ((-3 * d) / dai); tong += 1 / (1 - g * g); return [d, g]; });
+    const muc = gain(Math.sqrt(VANG_MUC / tong), ra);
+    for (const [d, g] of giu) {
+      const v = tre(d, muc);
+      dauVao.connect(v);
+      v.connect(loc('lowpass', sang * 0.8, gain(g, v))); // tiếng cao tắt nhanh hơn
+    }
   }
-  return ra;
+  return { vao, ra: gop, nha: () => { for (const n of nut) n.disconnect(); dauVao.disconnect(); } };
 }
+const VANG_MUC = 4.5; // đáp ứng bên Python dồn năng lượng vào 40 Hz tới 9 kHz nên dải giữa vang hơn mức chuẩn 1, dò bằng so_nhac.py
 
 /**
  * Một bài đang chơi. bai: một mục của nhac-a.mjs. dich: nút nhận.
@@ -195,13 +202,9 @@ export function moBai(ac, bai, dich, { batDau = ac.currentTime, tu = 0, mucDau =
   cat.frequency.value = 32;
   cat.Q.value = Q;
   cat.connect(ra);
-  const cv = ac.createConvolver();
-  cv.normalize = false;
-  const noi = String(bai.vang);
-  if (!kho.vang.has(noi)) kho.vang.set(noi, vang(ac, ...bai.vang));
-  cv.buffer = kho.vang.get(noi);
-  cv.connect(cat);
-  const lop = new Map(Object.keys(bai.lop).map((ten) => [ten, { kho: nut(cat, mucDau), gui: nut(cv, mucDau), muc: mucDau, het: 0 }]));
+  const cv = vang(ac, ...bai.vang);
+  cv.ra.connect(cat);
+  const lop = new Map(Object.keys(bai.lop).map((ten) => [ten, { kho: nut(cat, mucDau), gui: nut(cv.vao, mucDau), muc: mucDau, het: 0 }]));
   const not_ = Object.entries(bai.lop).flatMap(([ten, ds]) => ds.map((e) => [e, lop.get(ten)])).sort((a, b) => a[0][0] - b[0][0]);
   const goc = batDau - tu; // giờ AudioContext ứng với đầu vòng 0
   let vong = 0;
@@ -247,7 +250,7 @@ export function moBai(ac, bai, dich, { batDau = ac.currentTime, tu = 0, mucDau =
     dong(giay = 1.5) {
       ra.gain.setTargetAtTime(0, ac.currentTime, giay / 4);
       for (const n of dang) n.stop(ac.currentTime + giay);
-      const xong = () => { ra.disconnect(); cv.disconnect(); cat.disconnect(); };
+      const xong = () => { ra.disconnect(); cv.nha(); cat.disconnect(); };
       if (globalThis.setTimeout) setTimeout(xong, giay * 1000 + 100);
     },
   };
