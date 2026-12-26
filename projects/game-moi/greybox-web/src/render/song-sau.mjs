@@ -10,7 +10,7 @@ import { HO } from '../data/ho-song.mjs';
 export const TRAN_CON = 24;
 // nhip: [giây ít nhất, nhiều nhất] giữa hai đàn. toc: u mỗi giây trên màn. to: rộng một con (u). f: parallax.
 const LOP = {
-  L2: { loai: 'DL-G01', nhip: [8, 15], toc: 1.3, to: 0.9, f: 0.85, dam: 0.9, dau: 2, toiDa: 2 },
+  L2: { loai: 'DL-G01', nhip: [5, 9], toc: 1.3, to: 0.9, f: 0.85, dam: 0.9, dau: 2, toiDa: 2 },
   L3: { loai: 'DL-G02', nhip: [15, 25], toc: 0.42, to: 3, f: 0.65, dam: 0.9, dau: 3, toiDa: 1 }, // một bóng to, chậm, lẻ loi (GDM)
   L0: { loai: 'DL-G02', nhip: [20, 35], toc: 5, to: 2.4, f: 1.1, dam: 0.35, dau: 12, toiDa: 1 },
 };
@@ -20,8 +20,8 @@ const SCRAPMAW = { loai: 'BS-1', toc: 0.8, to: 5, gan: 14 }; // gan: u, người
 // Tô sẵn một lần. L2, L3 pha kiểu screen với màu tím xám tối: chỉ sáng hơn nền một chút trên mọi nền, không phát sáng,
 // không trùng xanh dương của đồ và công nghệ (GDM). Nét đủ để còn dáng cánh. L0 là bóng đen nhòe.
 const TO = {
-  L2: { mau: '#483E66', phu: 0.93, net: 1.5 }, // vật cảnh
-  L3: { mau: '#3C345A', phu: 0.93, net: 2 }, // vật cảnh
+  L2: { mau: '#6C5F9E', phu: 0.93, net: 1.5 }, // vật cảnh
+  L3: { mau: '#554A82', phu: 0.93, net: 2 }, // vật cảnh
   L0: { BrightnessCap: 0, Fog: 0, Saturation: 0, Blur: 14 },
 };
 const NGUONG_HO = 2.5; // điểm hở tối thiểu (khoảng u đường bơi lộ ra gần giữa màn) mới sinh đàn
@@ -45,15 +45,14 @@ function oBit(ho, chuoi, bx, by) {
 }
 /** Hở xuống khoảng không: không bị sàn hay vật đứng của tranh nền che. */
 export const laHo = (bx, by, ho = HO) => !oBit(ho, ho.bit, bx, by);
-/** Mảng boong phẳng sáng của tranh lớp sâu: đàn bơi qua đó đọc thành bò trên tàu. */
-export const laPhang = (bx, by, ho = HO) => !!oBit(ho, ho.phang, bx, by);
+/** Dưới chỗ đó có tàu lớn của tranh lớp L2, L3 không (nhận bóng, GD-133). */
+export const laTau = (bx, by, ho = HO) => !!oBit(ho, ho.tau, bx, by);
 // shortcut: mặt nạ tính cho góc nhìn mặc định, đổi góc ở bảng camera thì chọn đường lệch đi.
-// Trả 0 nếu bị che, 1 nếu qua chỗ rối hay tối, ít hơn nếu qua boong phẳng sáng.
 const hoTrenMan = (x, y, cam, W, H) => {
   const k = cam.scale();
   const bx = cam.proj().X(cam.x, cam.z) + (x - W / 2) / k;
   const by = cam.proj().Y(cam.x, cam.z) + (y - H / 2) / k;
-  return laHo(bx, by) ? (laPhang(bx, by) ? 0.25 : 1) : 0;
+  return laHo(bx, by);
 };
 
 /** Phần con còn lại theo máy và Cài đặt: Nhẹ máy một phần ba, Giảm chuyển động một nửa. */

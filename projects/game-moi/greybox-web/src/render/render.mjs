@@ -3,9 +3,9 @@
 import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { MAU, shade } from './mau.mjs';
-import { footprint, screenBox, sortScene, shadowParams, blendReceiver, pointInPoly, hull } from './hinh.mjs';
+import { footprint, screenBox, sortScene, shadowParams, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan } from './hinh.mjs';
 import { flat, path, prism, cylinder, solid, ring, screenPoly } from './khoi.mjs';
-import { buildDecor, bakeVariant, bakeShadow, pieceAt } from './lop.mjs';
+import { buildDecor, bakeVariant, bakeShadow, pieceAt, manhQuanh } from './lop.mjs';
 import { shadowProfile, shapeOf, scatterRadius, shapePoly } from './bang.mjs';
 import { PX_PER_U, basePoint, fitScale, spriteBox, boxTrims, mirrored } from './anh.mjs';
 import { createPainter } from './dan.mjs';
@@ -18,9 +18,9 @@ import {
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, chatLuong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
-import { createSongSau } from './song-sau.mjs';
+import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
@@ -385,6 +385,56 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return sprite;
   }
 
+  // Mảnh trôi tầng giữa (GD-133): hình L2 của Art, tối và nhạt hơn vật nhặt, không viền.
+  const manhNho = new Map(); // phiên bản ảnh và tên hình -> canvas đã nướng
+  const manhArt = () => ['near', 'mid', 'far'].map((k) => images?.all(`L2:outer_belt_${k}`) ?? []);
+  function nuongManh(entry, prof) {
+    const khoa = `${images.version}|${entry.name}`;
+    let c = manhNho.get(khoa);
+    if (c) return c;
+    const img = entry.img;
+    if (nong.laTrong(img)) return null; // chưa giải nén xong, khung sau làm
+    const k = Math.min(1, (prof.FloatSize[1] * PX_PER_U) / img.width); // không giữ to hơn cỡ lớn nhất trên màn
+    manhNho.set(khoa, c = painter.bake(img, { ...prof, BrightnessCap: prof.FloatBrightnessCap, Saturation: prof.FloatSaturation }, k, k));
+    return c;
+  }
+  /** Nướng sẵn lúc màn còn tối. false: còn ảnh chưa giải nén. */
+  function soanManh() {
+    const prof = cache?.decor.L2?.profile;
+    if (!prof?.FloatCell || imageMode() === 'khoi') return true;
+    return manhArt().flat().map((e) => nuongManh(e, prof)).every(Boolean);
+  }
+  /** Mảnh của khung này đã có hình, kèm chân đế để nhận bóng. */
+  function manhKhung(cam, prof, map, time) {
+    if (!prof?.FloatCell) return [];
+    const art = manhArt();
+    const out = [];
+    for (const m of manhQuanh(prof, map, cam.x, cam.z, time, { still: giamChuyenDong(), nua: chatLuong() === 'nhe' })) {
+      const list = art[m.khu].length ? art[m.khu] : art[0];
+      const entry = list[Math.floor(m.art * list.length)];
+      const canvas = entry && nuongManh(entry, prof);
+      if (!canvas) continue;
+      const r = m.size * 0.45; // hình chừa mép trong, chân đế nhỏ hơn bề ngang một chút
+      const poly = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4) * r, Math.sin((i * Math.PI) / 4) * r]);
+      out.push({ ...m, canvas, piece: { id: m.id, h: m.h, variant: { poly } } });
+    }
+    return out;
+  }
+  function veManh(cam, list, night) {
+    const k = cam.scale();
+    for (const m of list) {
+      const p = cam.toScreen(m.x, m.z, m.h);
+      const w = m.size * PX_PER_U * k;
+      const h = (w * m.canvas.height) / m.canvas.width;
+      if (p.x < -w || p.x > SCREEN_W + w || p.y < -w || p.y > SCREEN_H + w) continue;
+      g.translate(p.x, p.y);
+      g.rotate(m.rot);
+      g.drawImage(painter.tinted(m.canvas, night), -w / 2, -h / 2, w, h);
+      g.rotate(-m.rot);
+      g.translate(-p.x, -p.y);
+    }
+  }
+
   // Sàn đặt tay ở lớp sâu (sàn bến) có texture sàn thì tô texture.
   function layerFloor(layer, piece, x, z) {
     const entry = piece.landmark ? findImage([piece.landmark], { types: ['floor'] }) : null;
@@ -456,26 +506,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const sy = (((y - oy) % H) + H) % H - SCREEN_H * 0.3;
       if (sx >= 0 && sx < SCREEN_W && sy >= 0 && sy < SCREEN_H) g.fillRect(sx, sy, size, size);
     }
-  }
-
-  // Mặt nhận gần nhất dưới điểm (x, z): L2 trước, L3 sau, trong 5 u.
-  // Điểm bóng rơi xuống mặt ở sâu d, lệch theo OffsetDirection.
-  const shadowPoint = (x, z, d, prof) => ({
-    lx: x + prof.OffsetDirection[0] * prof.OffsetPerHeight * d,
-    lz: z + prof.OffsetDirection[1] * prof.OffsetPerHeight * d,
-  });
-
-  function receiverUnder(x, z, receivers, prof) {
-    let best = null;
-    for (const [layer, list] of receivers) {
-      for (const v of list) {
-        const d = -v.piece.h;
-        if (!shadowParams(d, prof) || (best && d >= best.d)) continue;
-        const { lx, lz } = shadowPoint(x, z, d, prof);
-        if (pointInPoly(lx - v.x, lz - v.z, v.piece.variant.poly)) best = { d, layer, key: v.piece.id };
-      }
-    }
-    return best;
   }
 
   function drawShadow(cam, s, prof) {
@@ -1187,6 +1217,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const tungDai = (lam) => Array(caiDat.mayCham() ? SO_DAI : 1).fill(lam);
       const sanNay = () => (phongNay ? [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen] : canhNay.nen);
       const soan = [
+        () => soanManh(), // hình mảnh trôi phải có trước khi màn sáng (GD-133)
         ...tungDai(() => { painter.night = phongNay ? 0 : nightLevel(ctx); veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), null, time, true); painter.night = 0; }),
         ...(phongNay ? [] : ['L4', 'L3', 'L2'].flatMap((lop) => tungDai(() => canh.sau(cam, canhNay.khac, P, images.version, lop, time, true)))),
         () => { floor(cam, c.map, time); streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow); },
@@ -1221,8 +1252,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Sàn trong hình nằm ngay dưới chân, bóng cũng rơi ở đó.
       if (ground) ground.receiver.piece.h = phongNay ? -0.25 : ground.h;
       const receivers = [['L2', ground ? [ground.receiver] : layers.L2 ?? []], ['L3', layers.L3 ?? []]];
+      const coTranh = !phongNay && !!canhNay;
+      const manh = coTranh && visibleLayer('L2') ? manhKhung(cam, c.decor.L2?.profile, c.map, time) : [];
+      const nhanTranh = raiNay > 0.5 ? [...manh, ...(layers.L2 ?? [])] : manh; // chỗ chưa có tranh còn mảnh tự rải
+      // Mặt nạ tính cho chỗ giữa màn, nên con ở rìa màn lệch chừng một hai ô.
+      const sanChe = (x, z) => !laHo(P.X(x, z), P.Y(x, z));
+      const tauDuoi = (x, z) => laTau(P.X(x, z), P.Y(x, z));
       const cast = prof ? casters.map((s) => {
-        const hit = receiverUnder(s.x, s.z, receivers, prof);
+        const hit = coTranh ? matNhan(s.x, s.z, prof, nhanTranh, sanChe, tauDuoi) : receiverUnder(s.x, s.z, receivers, prof);
         const { state, draws } = blendReceiver(shadowStates.get(s.id), hit, dt, prof.ReceiverTransition);
         shadowStates.set(s.id, state);
         return { ...s, hit, draws };
@@ -1232,6 +1269,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const seen = visibleLayer('L2') && c.decor.L2 ? (c.map?.sights ?? []).filter((s) => s.kind === 'Silhouette' || raiNay > 0.5) : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
       const rai = (v) => (v.piece.landmark ? 1 : raiNay);
+      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) drawShadow(cam, { ...d, weight: d.weight * he, x: s.x, z: s.z, width: s.width }, prof); };
       drawPieces(cam, layers.L4 ?? [], rai);
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
@@ -1241,6 +1279,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
         // Đàn bơi: trên cảnh lớp đó, dưới sương. Sàn, mặt đất và vật đứng vẽ sau nên che đàn, chỉ thấy ở chỗ hở xuống khoảng không.
         if (visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
+        if (name === 'L2' && manh.length) anhSang.ghi(noiSang, name, () => veManh(cam, manh, night)); // sau đàn: đàn bơi dưới mảnh
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
@@ -1248,8 +1287,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           if (!phongNay) drawFloor(g, cam, ground);
           if (phongNay) veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), noiSang, time);
         }
-        for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
+        veBong(name);
       }
+      veBong('TAU'); // tàu lớn là tranh của các lớp sâu: vẽ sau cả hai lớp kẻo lớp gần đè mất
 
       // Đêm: phủ nền trước, dải hành lang và mọi thứ vẽ sau giữ nguyên độ sáng.
       if (coMau) khongGian.phu(cam, time, night);
@@ -1261,6 +1301,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.ghi(noiSang, 'L1', () => veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), noiSang, time));
         painter.night = 0;
       }
+      // Bến đã có anhSang.bong đổ bóng theo đèn: bóng sàn mờ đi theo để không thành hai bóng.
+      veBong('SAN', 1 - (noiSang?.phan('BEN-EMBER') ?? 0));
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).

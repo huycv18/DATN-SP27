@@ -114,6 +114,36 @@ export function shadowParams(d, p) {
   };
 }
 
+// Điểm bóng rơi xuống mặt ở sâu d, lệch theo OffsetDirection.
+export const shadowPoint = (x, z, d, prof) => ({
+  lx: x + prof.OffsetDirection[0] * prof.OffsetPerHeight * d,
+  lz: z + prof.OffsetDirection[1] * prof.OffsetPerHeight * d,
+});
+
+// Mặt nhận gần nhất dưới điểm (x, z) trong 5 u. receivers: [[lớp, mảnh]], mảnh có piece.h, piece.id, chân đế quanh (x, z).
+export function receiverUnder(x, z, receivers, prof) {
+  let best = null;
+  for (const [layer, list] of receivers) {
+    for (const v of list) {
+      const d = -v.piece.h;
+      if (!shadowParams(d, prof) || (best && d >= best.d)) continue;
+      const { lx, lz } = shadowPoint(x, z, d, prof);
+      if (pointInPoly(lx - v.x, lz - v.z, v.piece.variant.poly)) best = { d, layer, key: v.piece.id };
+    }
+  }
+  return best;
+}
+
+// Ngoài trạm có tranh (GD-133): sàn tranh che thì bóng nằm trên sàn (mảnh dưới sàn không ai thấy), không thì mảnh trôi,
+// rồi tàu lớn. Không gì cả là khoảng không. che và tau hỏi theo điểm (x, z) trên mặt phẳng chơi.
+export const BONG_SAN = 0.25;
+export const BONG_TAU = 4.5;
+export function matNhan(x, z, prof, manh, che, tau) {
+  const tai = (d) => { const { lx, lz } = shadowPoint(x, z, d, prof); return [lx, lz]; };
+  if (che(...tai(BONG_SAN))) return { d: BONG_SAN, layer: 'SAN', key: 'san' };
+  return receiverUnder(x, z, [['L2', manh]], prof) ?? (tau(...tai(BONG_TAU)) ? { d: BONG_TAU, layer: 'TAU', key: 'tau' } : null);
+}
+
 // Đổi mặt nhận thì bóng cũ mờ đi, bóng mới rõ dần trong duration giây.
 // state là giá trị trả về của lần trước, hit là mặt nhận đang thấy ({ key, ... }) hoặc null.
 export function blendReceiver(state, hit, dt, duration) {

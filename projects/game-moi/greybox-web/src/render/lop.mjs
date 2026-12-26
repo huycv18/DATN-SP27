@@ -422,6 +422,43 @@ function* raiLop(data, map, rng, params) {
   return layers;
 }
 
+// Mảnh trôi tầng giữa (GD-133): một lưới ô theo chỗ camera đứng để mảnh nằm giữa màn. Không đụng ctx.rng.
+const bam = (a, b, c) => {
+  let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1103515245);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+const XA_MANH = 15; // u theo chỗ camera: nửa đường chéo màn cộng một mảnh, đã chia parallax
+const KHU = ['Near', 'Mid', 'Far'];
+
+/** Các mảnh quanh camera (cx, cz). x, z đã tính parallax và trôi. still: đứng yên. nua: chỉ giữ một nửa. */
+export function manhQuanh(prof, map, cx, cz, time, { still = false, nua = false } = {}) {
+  const O = prof.FloatCell;
+  const f = prof.Parallax;
+  const seed = (map?.seed ?? 0) * 16;
+  const t = still ? 0 : time;
+  const out = [];
+  for (let i = Math.floor((cx - XA_MANH) / O); i <= Math.floor((cx + XA_MANH) / O); i++) {
+    for (let j = Math.floor((cz - XA_MANH) / O); j <= Math.floor((cz + XA_MANH) / O); j++) {
+      const r = (n) => bam(i, j, seed + n);
+      const qx = (i + 0.15 + 0.7 * r(1)) * O;
+      const qz = (j + 0.15 + 0.7 * r(2)) * O;
+      const khu = Math.max(0, KHU.indexOf(map?.areas ? khuTai(map, qx, qz)?.id : 'Near'));
+      if (r(3) >= prof.FloatChance[khu] || (nua && r(4) < 0.5)) continue;
+      const w = 0.15 + 0.15 * r(5); // rad/s. Biên độ chọn để tốc độ trôi không quá MaxDriftSpeed.
+      const troi = still ? 0 : ((prof.MaxDriftSpeed * 0.8) / w) * Math.sin(t * w + 6.28 * r(6));
+      const huong = 6.28 * r(7);
+      const [h0, h1] = prof.HeightRange;
+      out.push({
+        id: `M:${i},${j}`, khu, h: h0 + (h1 - h0) * r(8), size: prof.FloatSize[0] + (prof.FloatSize[1] - prof.FloatSize[0]) * r(9),
+        rot: (r(10) - 0.5) * 0.3 + (still ? 0 : 0.14 * Math.sin(t * 0.2 + 6.28 * r(11))), art: r(12),
+        x: cx + f * (qx - cx) + troi * Math.cos(huong), z: cz + f * (qz - cz) + troi * Math.sin(huong),
+      });
+    }
+  }
+  return out;
+}
+
 // Vị trí thật trên XZ của mảnh khi tâm nhìn ở (cx, cz): đã tính parallax và trôi.
 export function pieceAt(piece, f, cx, cz, time) {
   const drift = piece.amp ? piece.amp * Math.sin(time * piece.freq + piece.phase) : 0;

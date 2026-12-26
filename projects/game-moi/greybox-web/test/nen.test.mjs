@@ -297,7 +297,7 @@ test('bóng: số theo do-sau-thi-giac.md 4.3', () => {
   const two = shadowParams(2, table);
   assert.deepEqual([two.size, +two.alpha.toFixed(2), two.blur], [0.75, 0.4, 3]);
   const far = shadowParams(4.5, table);
-  assert.deepEqual([+far.size.toFixed(2), +far.alpha.toFixed(2), far.blur], [0.44, 0.15, 6.75]);
+  assert.deepEqual([+far.size.toFixed(2), +far.alpha.toFixed(2), far.blur], [0.5, 0.35, 6.75]);
   assert.equal(shadowParams(5.1, table), null);
   near(shadowParams(2, { ...table, StrengthMultiplier: 0.5 }).alpha, 0.2, 1e-9);
 });

@@ -1580,7 +1580,7 @@
   "LayerVisualProfile": [
     {"LayerID": "L0", "HeightRange": [2.5,4], "Parallax": 1.25, "Fog": 0, "BrightnessCap": 35, "Blur": 3, "Saturation": 30, "Outline": 0, "MaxDriftSpeed": null, "PiecesPerScreen": [0,2], "ReceivesShadow": false, "HasGameplay": false},
     {"LayerID": "L1", "HeightRange": [0,0], "Parallax": 1, "Fog": 0, "BrightnessCap": 100, "Blur": 0, "Saturation": 100, "Outline": 2, "MaxDriftSpeed": null, "PiecesPerScreen": null, "ReceivesShadow": false, "HasGameplay": true},
-    {"LayerID": "L2", "HeightRange": [-2.5,-1.5], "Parallax": 0.85, "Fog": 15, "BrightnessCap": 62, "Blur": 0, "Saturation": 95, "Outline": 0, "MaxDriftSpeed": 0.3, "PiecesPerScreen": null, "ReceivesShadow": true, "HasGameplay": false},
+    {"LayerID": "L2", "HeightRange": [-2.5,-1.5], "Parallax": 0.85, "Fog": 15, "BrightnessCap": 62, "Blur": 0, "Saturation": 95, "Outline": 0, "MaxDriftSpeed": 0.3, "PiecesPerScreen": null, "ReceivesShadow": true, "HasGameplay": false, "FloatCell": 8, "FloatChance": [0.65,0.85,1], "FloatSize": [1,3], "FloatBrightnessCap": 46, "FloatSaturation": 60},
     {"LayerID": "L3", "HeightRange": [-5,-4], "Parallax": 0.65, "Fog": 45, "BrightnessCap": 50, "Blur": 0, "Saturation": 85, "Outline": 0, "MaxDriftSpeed": 0.2, "PiecesPerScreen": null, "ReceivesShadow": true, "HasGameplay": false},
     {"LayerID": "L4", "HeightRange": [-12,-8], "Parallax": 0.4, "Fog": 75, "BrightnessCap": 38, "Blur": 2, "Saturation": 70, "Outline": 0, "MaxDriftSpeed": 0.1, "PiecesPerScreen": [1,2], "ReceivesShadow": false, "HasGameplay": false},
     {"LayerID": "Sky", "HeightRange": null, "Parallax": 0.05, "Fog": null, "BrightnessCap": null, "Blur": null, "Saturation": null, "Outline": null, "MaxDriftSpeed": null, "PiecesPerScreen": null, "ReceivesShadow": false, "HasGameplay": false}
@@ -1625,7 +1625,7 @@
     {"LandmarkID": "LM-CINDER", "LayerID": "L1", "Center": [100,68], "Size": [3,1], "RotationDeg": 0, "Height": 2.5, "Note": "Đèn nháy trên vỏ Cinder, không va chạm"}
   ],
   "ShadowVisualProfile": [
-    {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.4, "SizeDistanceDivisor": 8, "OpacityFloor": 0.12, "OpacityBase": 0.6, "OpacityDistanceDivisor": 6, "BlurPerUnit": 1.5, "StrengthMultiplier": 1, "PlayerRingRadius": 0.4, "ReceiverTransition": null, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
+    {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.5, "SizeDistanceDivisor": 8, "OpacityFloor": 0.35, "OpacityBase": 0.6, "OpacityDistanceDivisor": 6, "BlurPerUnit": 1.5, "StrengthMultiplier": 1, "PlayerRingRadius": 0.4, "ReceiverTransition": 0.15, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
   ],
   "Camera": [
     {"CameraID": "iso_default", "Size": 5.7, "SmoothTime": 0.25, "DeadZone": 1, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
@@ -2938,8 +2938,7 @@
     {"Table": "HazardProfile", "RowID": "H03", "Field": "HitInterval", "Value": 1, "Status": "PROPOSED", "Reason": "Chỉ để đếm số lần vào luồng, không trừ Oxy"},
     {"Table": "HazardProfile", "RowID": "*", "Field": "SafetyClearance", "Value": 3, "Status": "PROPOSED", "Reason": "Bằng MinPassageWidth"},
     {"Table": "InventoryRules", "RowID": "inventory_default", "Field": "PickupInteractionRadius", "Value": 1.5, "Status": "PROPOSED", "Reason": "Bằng tầm Recall, kéo vật và Chia Oxy. Dùng cho node và Oxygen Cache"},
-    {"Table": "InventoryRules", "RowID": "inventory_default", "Field": "PickupInteractionDuration", "Value": 0, "Status": "PROPOSED", "Reason": "Chỉ cho đồ nhặt rời. Node cần giữ thì lấy số ở NodeInteraction"},
-    {"Table": "ShadowVisualProfile", "RowID": "default", "Field": "ReceiverTransition", "Value": 0.2, "Status": "PROPOSED", "Reason": "Đủ để bóng không nhảy khi đổi mặt nhận"}
+    {"Table": "InventoryRules", "RowID": "inventory_default", "Field": "PickupInteractionDuration", "Value": 0, "Status": "PROPOSED", "Reason": "Chỉ cho đồ nhặt rời. Node cần giữ thì lấy số ở NodeInteraction"}
   ],
   "FieldStatus": [
     {"Table": "MapAnchorInstance", "Fields": ["GridPosition"], "Status": "PROTOTYPE", "Source": "map.md 6.4"},
@@ -3008,7 +3007,7 @@
     {"Table": "GreyboxRules", "Fields": ["ConfirmReturnStopsOxyDrain", "ConfirmReturnBlocksDamage"], "Status": "PROPOSED", "Source": "log-gdm-tu-quyet.md số 129"},
     {"Table": "GreyboxRules", "Fields": ["WorldMapPausesGame"], "Status": "REFERENCE", "Source": "map.md 2.12"},
     {"Table": "HazardMotion", "Fields": ["PushMode", "PushDirection", "PushDuration"], "Status": "PROPOSED", "Source": "log-gdm-tu-quyet.md số 131, 135"},
-    {"Table": "ShadowVisualProfile", "Fields": ["MaxReceiverDistance", "SizeFloor", "SizeDistanceDivisor", "OpacityFloor", "OpacityBase", "OpacityDistanceDivisor", "BlurPerUnit", "StrengthMultiplier", "PlayerRingRadius"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv, do-sau-thi-giac.md 4.3"},
+    {"Table": "ShadowVisualProfile", "Fields": ["MaxReceiverDistance", "SizeFloor", "SizeDistanceDivisor", "OpacityFloor", "OpacityBase", "OpacityDistanceDivisor", "BlurPerUnit", "StrengthMultiplier", "PlayerRingRadius", "ReceiverTransition"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv, do-sau-thi-giac.md 4.3"},
     {"Table": "ShadowVisualProfile", "Fields": ["OffsetPerHeight", "OffsetDirection"], "Status": "PROTOTYPE", "Source": "ky-thuat.md 2.6"},
     {"Table": "Camera", "Fields": ["EulerAngles"], "Status": "LOCKED", "Source": "ky-thuat.md 2.6, Lead 2026-12-20"},
     {"Table": "Camera", "Fields": ["Size"], "Status": "PROTOTYPE", "Source": "ky-thuat.md 2.6"},
