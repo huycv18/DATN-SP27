@@ -143,9 +143,14 @@ Số cuối, áng chừng (Lead 2026-12-26: không cần đo kỹ thêm). Có ca
 
 Tech Lead đo ra bến trên gói mới bằng `do-ra-ben.mjs`: có card 28 tới 35 ms, không card 33 ms lúc sáng màn, trước là 67 tới 83. Số 65 ở bảng tính cả màn tối.
 
-1. Không card, ra bến chuyến đầu và tới cửa Cinder còn trên 50. Một phần do trình duyệt trả hình vừa giải nén về luồng chính (việc DecodeImageOnDecoderThread), 16 tới 17 ms một hình, xảy ra ngẫu nhiên ở mọi hình. Đã thử giải nén trong Worker, không bớt.
+Đợt 51 (dành cho 125):
+- `95d8145c`: bóp CPU 4 lần vẫn 0 khung thiếu sàn ở cả hai ca, trước là 10 tới 62 khung. Hình sàn có hàng riêng lúc giải nén và lúc chép, sàn mọi phòng Cinder giữ suốt lúc ở trong đó.
+- `1ef27be8`: tới cửa Cinder khi không card, thời gian CPU của khung nặng nhất 47 và 55 ms, trước là 70 và 92 (so xen kẽ hai lượt). Giải nén chuyển sang Worker, tấm đệm lớp sâu dựng dần ở phía sau, đá lớn giữ sẵn bản đúng cỡ màn (lệch nửa điểm ảnh).
+- Từ Cinder ra ngoài, một lượt áng chừng: có card 34 và 38 ms. Không card lần đầu 50 tới 58, lần sau 34 tới 47, bằng bản trước.
+
+1. Không card còn quanh mốc 50 ở ra lại ngoài lần đầu và ra bến chuyến đầu.
 2. Bộ nhớ hình lên 280 MB ngày, 287 đêm (đo tới hết khu Xa), trước là 241 và 249 ở bản 119. Nguồn lớn nhất là viền của hình lớn, 60 tới 68 MB: viền nặng bằng chính hình đó. Hướng: giữ viền ở dạng chỉ có mép.
-3. Có card, máy quá tải: Tech Lead gặp một lượt trong bảy thiếu 9 khung một mảnh nền C2. Chưa sửa. Ca có card giải nén 12 hình cùng lúc nên thứ tự ưu tiên sàn gần như không có tác dụng.
+3. Bẫy khi đo: máy bận thì giờ đồng hồ phồng gấp rưỡi. So bằng `tdur` (giờ CPU của luồng chính) trong tracing, chạy xen kẽ bản cũ và mới.
 4. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
 5. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
 
