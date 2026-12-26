@@ -92,15 +92,15 @@ Không dùng nhạc dồn dập để báo hết Oxy. Im đi đáng sợ hơn, v
 
 ### 2.5 Câu nhấn
 
-Câu ngắn 1 đến 3 giây chồng lên nhạc đang chơi, dùng năm nốt Rê, Fa, Sol, La, Đô để hợp với mọi hợp âm. Riêng câu bắt mẫu ba sao và câu chuyến thất bại chơi chủ đề nên có thêm nốt Mi. Rơi vào phách gần nhất, trễ tối đa 0,4 giây. Mỗi loại ít nhất ba bản để không nhàm.
+Câu ngắn 1 đến 3 giây chồng lên nhạc đang chơi, dùng năm nốt Rê, Fa, Sol, La, Đô để hợp với mọi hợp âm. Riêng câu bắt mẫu ba sao chơi chủ đề nên có thêm nốt Mi. Rơi vào phách gần nhất, trễ tối đa 0,4 giây. Mỗi loại ít nhất ba bản để không nhàm.
 
 | Lúc | Câu nhấn |
 |---|---|
 | Bắt được mẫu ba sao | Bốn nốt chủ đề đi lên |
 | Nhặt bản vẽ | Hai nốt mở, bỏ lửng |
 | Sửa xong khoang | Nhạc cụ mới của khoang đó tự giới thiệu, rồi vào dàn |
-| Về tới trạm an toàn | Câu kết, hạ về Fa |
-| Chuyến thất bại | Chủ đề đi xuống, nốt cuối không tới |
+| Về tới trạm an toàn | Không có câu nhấn, `SFX_Return_Station` là tiếng chính (2026-12-26) |
+| Chuyến thất bại | Không có câu nhấn, `SFX_Expedition_Fail` là tiếng chính (2026-12-26) |
 | Sang ngày mới | Ba nốt phím điện, sáng |
 
 Bắt mẫu một, hai sao và nhặt đồ thường không có câu nhấn, để khỏi loạn.
