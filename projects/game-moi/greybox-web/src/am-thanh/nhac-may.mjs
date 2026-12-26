@@ -4,7 +4,7 @@ const Q = -3.0103; // lọc Butterworth, Web Audio tính Q bằng dB
 const TAU = 2 * Math.PI;
 
 /** Đồ dùng chung giữa các bài: đoạn nhiễu và sóng răng cưa. */
-function taoKho(ac) {
+export function taoKho(ac) {
   const sr = ac.sampleRate;
   const nhieu = ac.createBuffer(1, sr * 2, sr);
   const d = nhieu.getChannelData(0);
@@ -190,6 +190,25 @@ export function vang(ac, dai, som, sang) {
 }
 const VANG_MUC = 4.5; // đáp ứng bên Python dồn năng lượng vào 40 Hz tới 9 kHz nên dải giữa vang hơn mức chuẩn 1, dò bằng so_nhac.py
 
+/** Đặt một nốt [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số] vào giờ t. vao: nút khô, vang: nút gửi vang (bỏ trống thì không vang). */
+export function datNot(ac, kho, dich, [, cu, muc, ben, gui, ...thamSo], t, vang = null, dang = null) {
+  const nut = (toi, v) => { const g = ac.createGain(); g.gain.value = v; g.connect(toi); return g; };
+  const vao = ac.createGain();
+  const pan = ac.createStereoPanner();
+  pan.pan.value = (4 / Math.PI) * Math.acos(Math.sqrt((1 - ben) / 2)) - 1;
+  const to = nut(dich, muc * Math.SQRT2);
+  pan.connect(to);
+  vao.connect(pan);
+  const dem = vang && nut(vang, muc * gui);
+  if (dem) vao.connect(dem);
+  const nguon = NHAC_CU[cu](ac, kho, vao, t, ...thamSo);
+  let con = nguon.length;
+  for (const n of nguon) {
+    dang?.add(n);
+    n.onended = () => { dang?.delete(n); if (!--con) { vao.disconnect(); pan.disconnect(); to.disconnect(); dem?.disconnect(); } };
+  }
+}
+
 /**
  * Một bài đang chơi. bai: một mục của nhac-a.mjs. dich: nút nhận.
  * muc(lop, v, tau): mức của một lớp (0..1). lich(toi): đặt hết nốt tới giờ đó. dong(giay): tắt dần rồi nhả.
@@ -204,31 +223,26 @@ export function moBai(ac, bai, dich, { batDau = ac.currentTime, tu = 0, mucDau =
   cat.connect(ra);
   const cv = vang(ac, ...bai.vang);
   cv.ra.connect(cat);
-  const lop = new Map(Object.keys(bai.lop).map((ten) => [ten, { kho: nut(cat, mucDau), gui: nut(cv.vao, mucDau), muc: mucDau, het: 0 }]));
+  const lop = new Map(Object.keys(bai.lop).map((ten) => {
+    let toi = cat;
+    if (bai.loc?.[ten]) { // lớp bịt tiếng cao
+      toi = ac.createBiquadFilter();
+      toi.type = 'lowpass';
+      toi.frequency.value = bai.loc[ten];
+      toi.connect(cat);
+    }
+    return [ten, { kho: nut(toi, mucDau), gui: nut(cv.vao, mucDau), muc: mucDau, het: 0 }];
+  }));
   const not_ = Object.entries(bai.lop).flatMap(([ten, ds]) => ds.map((e) => [e, lop.get(ten)])).sort((a, b) => a[0][0] - b[0][0]);
   const goc = batDau - tu; // giờ AudioContext ứng với đầu vòng 0
   let vong = 0;
   let i = not_.findIndex(([e]) => e[0] >= tu);
   if (i < 0) { i = 0; vong = 1; }
   const dang = new Set(); // nguồn đang kêu hay đã đặt giờ
-  function dat([, cu, muc, ben, gui, ...thamSo], l, t) {
-    const vao = ac.createGain();
-    const pan = ac.createStereoPanner();
-    pan.pan.value = (4 / Math.PI) * Math.acos(Math.sqrt((1 - ben) / 2)) - 1;
-    const to = nut(l.kho, muc * Math.SQRT2);
-    pan.connect(to);
-    const dem = nut(l.gui, muc * gui);
-    vao.connect(pan);
-    vao.connect(dem);
-    const nguon = NHAC_CU[cu](ac, kho, vao, t, ...thamSo);
-    let con = nguon.length;
-    for (const n of nguon) {
-      dang.add(n);
-      n.onended = () => { dang.delete(n); if (!--con) { vao.disconnect(); pan.disconnect(); to.disconnect(); dem.disconnect(); } };
-    }
-  }
+  const dat = (e, l, t) => datNot(ac, kho, l.kho, e, t, l.gui, dang);
   return {
     kho,
+    goc, // để câu nhấn rơi đúng phách
     soNguon: () => dang.size,
     muc(ten, v, tau = 1) {
       const l = lop.get(ten);

@@ -1,17 +1,48 @@
-// Nhạc nền theo chỗ đứng (GD-140 chặng 1, gdd/he-thong/am-nhac.md): chọn bài, mở đóng lớp, khoảng lặng. Phát tiếng ở nhac-may.mjs.
+// Nhạc nền theo chỗ đứng (GD-140, gdd/he-thong/am-nhac.md): chọn bài, mở đóng lớp, khoảng lặng, câu nhấn. Phát tiếng ở nhac-may.mjs.
 // Mọi số ở đây là PROPOSED. Giờ tính theo đồng hồ âm thanh, nên ẩn tab thì đồng hồ đứng theo.
 export const SO = Object.freeze({
   MUC: { tram: 0.6, ngoai: 0.35 }, // để nhạc nằm dưới SFX và tiếng thép ở thanh mặc định
-  VAO: { day: 2, nen: 4, chude: 2, giua: 6, xa: 8 }, // giây một lớp vào hay ra
+  VAO: { nen: 4, chude: 2, giua: 6, xa: 8 }, // giây một lớp vào hay ra
   NGHI_CHU_DE: [40, 90], LANG: [20, 40], NGHI_TRAM: [15, 30],
   RA_NGOAI: [5, 8], // lặng sau cửa khí
   DOI_KHU: 3, // ở khu mới quá chừng này mới đổi lớp
   GAN_NHA: 60, // u, về tới đây thì nhạc trở lại
-  NGUY: 12, // u, có con đang đuổi trong tầm này thì không vào khoảng lặng
+  NGUY: 12, // u, có con đang đuổi trong tầm này là nguy hiểm
+  GIU_NGUY: 8, // giây, đã vào lớp Nguy hiểm thì giữ ít nhất chừng này
+  NHA_RO: 10, // u, từ đây vào là lớp Nhà rõ hết cỡ
 });
+// Dàn nhạc trạm: lớp nào có khi khoang nào đã sửa. Phím điện thưa luôn có.
+const DAN = { bass: 'KH04', moc: 'KH05', sao: 'KH06', xat: 'KH07', phimDu: 'ENG1' };
+const O_PHONG = { KH05: ['moc', 1.35], KH06: ['sao', 1.5] }; // đứng trong phòng thì nhạc cụ của người đó to hơn
+
+const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+// Câu nhấn: mỗi loại ba bản. Một nốt: [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số].
+const chuoi = (nhacCu, ds, buoc, muc, them) => ds.map((m, i) => [i * buoc, nhacCu, muc, 0.1 * (i - 1.5), 0.6, ...them(hz(m))]);
+const phim = (ds, buoc = 0.22, muc = 0.3) => chuoi('phim', ds, buoc, muc, (f) => [f, 0.9, 0.8]);
+const chuong = (ds, buoc = 0.22, muc = 0.18) => chuoi('chuong', ds, buoc, muc, (f) => [f, 0.7, 1.2]);
+const moc = (ds, buoc = 0.18, muc = 0.3) => chuoi('moc', ds, buoc, muc, (f) => [f, 0.9, 0.5]);
+const sao = (ds, buoc = 0.3, muc = 0.14) => chuoi('sao', ds, buoc, muc, (f) => [f, buoc * 1.4, 0.8]);
+const bass = (ds, buoc = 0.28, muc = 0.4) => chuoi('bass', ds, buoc, muc, (f) => [f, 0.5, 0.9]);
+const choi = (ds) => [...ds.map((t) => [t, 'xat', 0.2, -0.1, 0.3, 0.16, 1200, 5000, 0.9, 0.01]), [ds.at(-1) + 0.25, 'moc', 0.25, 0.3, 0.3, hz(77), 0.9, 0.35]];
+const cung = (ds, giay) => giay.flatMap((t) => ds.map((e) => [e[0] + t, ...e.slice(1)])); // cùng câu, lặp lại ở giờ khác
+export const CAU = {
+  // Nốt chủ đề Rê La Mi Đô giữ nguyên để nhận ra, các câu khác chỉ dùng Rê Fa Sol La Đô cho hợp mọi hợp âm.
+  sao3: [chuong([74, 81, 88, 96]), phim([62, 69, 76, 84]), chuong([86, 81, 88, 96], 0.18)],
+  banVe: [chuong([74, 81], 0.3), chuong([79, 84], 0.3), phim([72, 79], 0.35)],
+  'sua:KH04': [bass([38, 45, 50]), bass([43, 45, 50]), bass([50, 45, 38])],
+  'sua:KH05': [moc([65, 69, 72, 74]), moc([74, 72, 69, 77]), moc([69, 74, 72, 77])],
+  'sua:KH06': [sao([69, 72, 74]), sao([74, 72, 77]), sao([72, 77, 81])],
+  'sua:KH07': [choi([0, 0.36, 0.5, 0.86]), choi([0, 0.18, 0.36, 0.72]), choi([0, 0.36, 0.72, 0.9])],
+  'sua:ENG1': [phim([65, 69, 72, 77], 0.06), phim([62, 65, 69, 74], 0.06), phim([67, 72, 74, 79], 0.06)],
+  ve: [phim([69, 67, 65]), phim([72, 69, 65]), phim([74, 72, 69, 65])],
+  hong: [phim([84, 76, 69], 0.4), moc([84, 76, 69], 0.4), phim([72, 64, 57], 0.45)],
+  ngayMoi: [phim([65, 69, 72], 0.2), phim([74, 77, 81], 0.2), phim([72, 77, 79], 0.2)],
+};
+const UU = (ten) => (ten.startsWith('sua') ? 3 : ten === 'banVe' ? 2 : ten === 'sao3' ? 1 : 0);
+
 const TRUOC = 1; // giây, đặt nốt trước chừng này
 
-const napMacDinh = () => Promise.all([import('./nhac-may.mjs'), import('./nhac-a.mjs')]).then(([m, d]) => ({ moBai: m.moBai, bai: d.default }));
+const napMacDinh = () => Promise.all([import('./nhac-may.mjs'), import('./nhac-a.mjs')]).then(([m, d]) => ({ moBai: m.moBai, taoKho: m.taoKho, datNot: m.datNot, bai: d.default }));
 
 export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   const trong = ([a, b]) => a + ngau() * (b - a);
@@ -32,12 +63,17 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   let tuKhu = 0;
   let ganNha = true;
   let duongCu = '';
+  let nguyToi = 0; // lớp Nguy hiểm giữ tới giờ này
+  let cho = null; // câu nhấn đang chờ phách
+  let cauCu = -9;
+  const banCau = new Map(); // câu nhấn -> bản vừa chơi
 
   function dung() {
     cu?.dong(0.3);
     cu = null;
     ten = null;
     baiTruoc = null;
+    cho = null;
     kho = undefined; // tắt nhạc thì nhả đoạn nhiễu và tiếng vang
   }
 
@@ -49,27 +85,61 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
     loc.frequency.setTargetAtTime(hz, ac.currentTime, 0.2);
   }
 
+  // Nhiều câu cùng lúc thì chỉ giữ câu quan trọng nhất. Rơi vào phách gần nhất, trễ không quá 0,4 giây.
+  function nhan(cau, gio) {
+    for (const c of cau) if (CAU[c] && (!cho || UU(c) > UU(cho))) cho = c;
+    if (!cho || gio - cauCu < 1) return;
+    const ds = CAU[cho];
+    const truoc = banCau.get(cho);
+    let i = Math.floor(ngau() * ds.length);
+    if (i === truoc) i = (i + 1) % ds.length;
+    banCau.set(cho, i);
+    const luoi = ten === 'tram' ? 60 / 84 / 2 : 0.25; // nửa phách ở trạm, một phần tư giây ở ngoài
+    const t = cu ? cu.goc + Math.ceil((gio + 0.03 - cu.goc) / luoi) * luoi : gio + 0.03;
+    kho ??= thu.taoKho(ac);
+    for (const e of ds[i]) thu.datNot(ac, kho, loc, e, t + e[0]);
+    cauCu = gio;
+    cho = null;
+  }
+
+  function lopTram(khoang, phong, tau) {
+    for (const [lop, kh] of Object.entries(DAN)) {
+      const to = O_PHONG[phong]?.[0] === lop ? O_PHONG[phong][1] : 1;
+      cu.muc(lop, khoang?.[kh] ? to : 0, tau ?? 0.7);
+    }
+    cu.muc('phim', 1, tau ?? 0.7);
+  }
+
   function phaNgoai(gio, khuThat, nguy, ve) {
     if (khu === null) { khu = khuMoi = khuThat; } else if (khuThat !== khuMoi) { khuMoi = khuThat; tuKhu = gio; }
     let coChuyen = ve;
     if (khuMoi !== khu && gio - tuKhu >= SO.DOI_KHU) { khu = khuMoi; coChuyen = true; }
     const dai = thu.bai.ngoai.dai;
-    if (!pha || ((coChuyen || nguy) && pha.loai !== 'chu') || (gio >= pha.het && pha.loai === 'nghi')) pha = { loai: 'chu', het: gio + dai };
-    else if (gio >= pha.het && pha.loai === 'lang') pha = { loai: 'nghi', het: pha.nghiDen };
+    if (!pha || (coChuyen && pha.loai !== 'chu') || (gio >= pha.het && pha.loai === 'nghi')) pha = { loai: 'chu', het: gio + dai };
+    else if (pha.loai === 'lang' && (nguy || gio >= pha.het)) pha = { loai: 'nghi', het: pha.nghiDen }; // đang nguy thì không lặng
     else if (gio >= pha.het) {
       soVong += 1;
       const nghiDen = gio + trong(SO.NGHI_CHU_DE);
       // Cứ hai vòng thì cả nền cũng lui, để tiếng thép và tiếng thở một mình.
       pha = soVong % 2 || nguy ? { loai: 'nghi', het: nghiDen } : { loai: 'lang', het: gio + trong(SO.LANG), nghiDen };
     }
+  }
+
+  function lopNgoai(gio, con, cuaXa) {
     const nen = pha.loai !== 'lang';
-    const bat = { nen, chude: pha.loai === 'chu', giua: nen && (khu === 'Mid' || khu === 'Far'), xa: nen && khu === 'Far' };
-    for (const [l, co] of Object.entries(bat)) cu.muc(l, co ? 1 : 0, SO.VAO[l] / 3);
+    const bat = { nen, chude: pha.loai === 'chu' && con > 0.5, giua: nen && (khu === 'Mid' || khu === 'Far'), xa: nen && khu === 'Far' };
+    const tat = con <= 0.1 ? 0.12 : 1; // gần hết Oxy thì nhạc gần như tắt
+    for (const [l, co] of Object.entries(bat)) cu.muc(l, co ? tat : 0, SO.VAO[l] / 3);
+    const nguy = gio < nguyToi && con > 0.1;
+    cu.muc('nguyhiem', nguy ? 1 : 0, nguy ? 0.33 : 2); // vào 1 giây, ra 6 giây
+    // Lớp Nhà: càng gần cửa Ember càng rõ, lặng hay hết Oxy cũng vẫn còn.
+    const gan = cuaXa === null ? 0 : Math.max(0, Math.min(1, (SO.GAN_NHA - cuaXa) / (SO.GAN_NHA - SO.NHA_RO)));
+    cu.muc('nha', Math.round(gan ** 1.5 * 20) / 20, 0.5);
   }
 
   return {
-    /** canh: { bat, bai, khu, nguy, veNha (đang trong tầm cửa Ember), dung, noi } */
-    cap({ bat = true, bai = null, khu: khuThat = null, nguy = false, veNha = false, dung: tamDung = false, noi = false } = {}) {
+    /** canh: { bat, bai, khu, nguy, cuaXa (u tới cửa Ember), con (phần Oxy còn), khoang, phong, cau (tên câu nhấn vừa có), dung, noi } */
+    cap({ bat = true, bai = null, khu: khuThat = null, nguy = false, cuaXa = null, con = 1, khoang = null, phong = null, cau = [], dung: tamDung = false, noi = false } = {}) {
       if (!bat) { if (cu || kho) dung(); return; }
       if (!thu) {
         if (bai && !dangTai) {
@@ -101,7 +171,10 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
       }
       // Cửa khí đóng: nhạc trạm đục dần rồi mới tắt. Lọc mở lại trước khi nền ngoài vào.
       const roi = ten !== 'tram' && gio < roiLuc + 1.5;
-      duong(tamDung ? 1 / 3 : noi ? 0.5 : 1, roi || tamDung ? 500 : 20000);
+      const duc = roi || tamDung ? 500 : ten === 'ngoai' && con <= 0.25 ? 600 : 20000; // Oxy thấp: nghe như qua nước
+      duong(tamDung ? 1 / 3 : noi ? 0.5 : 1, duc);
+      nhan(cau, gio);
+      if (nguy) nguyToi = gio + SO.GIU_NGUY;
       if (!ten || gio < choToi) return;
       const b = thu.bai[ten];
       if (!cu) {
@@ -110,7 +183,7 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
           mucDau: 0, kho,
         });
         kho = cu.kho;
-        if (ten === 'tram') { cu.muc('day', 1, 0.3); pha = { het: gio + b.dai }; }
+        if (ten === 'tram') { lopTram(khoang, phong, 0.3); pha = { het: gio + b.dai }; }
       }
       if (ten === 'tram') {
         if (gio >= pha.het) {
@@ -120,12 +193,15 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
           choToi = gio + trong(SO.NGHI_TRAM);
           return;
         }
+        lopTram(khoang, phong);
         cu.lich(Math.min(gio + TRUOC, pha.het));
         return;
       }
+      const veNha = cuaXa !== null && cuaXa < SO.GAN_NHA;
       const ve = veNha && !ganNha; // vừa quay về tới gần cửa
       ganNha = veNha;
-      phaNgoai(gio, khuThat, nguy, ve);
+      phaNgoai(gio, khuThat, gio < nguyToi, ve);
+      lopNgoai(gio, con, cuaXa);
       cu.lich(gio + TRUOC);
     },
   };

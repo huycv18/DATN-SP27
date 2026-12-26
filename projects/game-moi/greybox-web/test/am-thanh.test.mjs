@@ -261,6 +261,29 @@ test('nhạc nền: đúng bài theo chỗ đứng, thanh Nhạc về 0 thì t�
   assert.equal(xem().bat, false);
 });
 
+test('nhạc nền: câu nhấn đọc từ bản lưu, mỗi chuyện một lần', async () => {
+  const g = await game({ game: null });
+  const cau = () => { g.buoc(); return g.nhac.at(-1).cau; };
+  const luu = { where: 'station', rooms: { KH05: false }, day: 1, lastResult: null };
+  g.ctx.game = luu;
+  assert.deepEqual(cau(), [], 'vừa nạp bản lưu thì không kêu');
+  luu.rooms.KH05 = true;
+  assert.deepEqual(cau(), ['sua:KH05']);
+  luu.day = 2;
+  assert.deepEqual(cau(), ['ngayMoi']);
+  luu.lastResult = { outcome: 'failed' };
+  assert.deepEqual(cau(), ['hong']);
+  luu.lastResult = { outcome: 'extracted' };
+  assert.deepEqual(cau(), ['ve']);
+  luu.where = 'trip';
+  cau();
+  g.ctx.cargo = { stacks: [{ itemId: 'BPR-TOL-605', qty: 1 }] };
+  assert.deepEqual(cau(), ['banVe']);
+  assert.deepEqual(cau(), []);
+  g.ctx.game = { where: 'station', rooms: { KH05: true }, day: 9 };
+  assert.deepEqual(cau(), [], 'đổi bản lưu');
+});
+
 test('mỗi sự kiện ra đúng tiếng', async () => {
   const g = await game();
   g.buoc();

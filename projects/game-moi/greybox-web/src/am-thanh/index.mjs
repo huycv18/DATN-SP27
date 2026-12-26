@@ -237,6 +237,26 @@ export function createAmThanh(ctx, {
     truocGame = { game: g, where: g?.where, rooms: { ...g?.rooms } };
   }
 
+  // Câu nhấn của nhạc (am-nhac.md 2.5): đọc từ bản lưu và Cargo, không cần sự kiện mới.
+  let moc = { g: null };
+  let sao3 = false;
+  nghe('creature:captured', ({ id }) => { if (ctx.gear?.feedback?.some((f) => f.kind === 'captured' && f.id === id && f.star >= 3)) sao3 = true; });
+  function cauNhan(ngoai) {
+    const g = ctx.game;
+    const banVe = new Set(ngoai ? (ctx.cargo?.stacks ?? []).filter((s) => s.qty > 0 && s.itemId.startsWith('BPR-')).map((s) => s.itemId) : []);
+    const ra = [];
+    if (g && g === moc.g) {
+      for (const k of Object.keys(g.rooms ?? {})) if (g.rooms[k] && !moc.khoang[k]) ra.push(`sua:${k}`);
+      if (g.day > moc.ngay) ra.push('ngayMoi');
+      if (g.lastResult && g.lastResult !== moc.kq) ra.push(g.lastResult.outcome === 'failed' ? 'hong' : 've');
+      if ([...banVe].some((id) => !moc.banVe.has(id))) ra.push('banVe');
+      if (sao3) ra.push('sao3');
+    }
+    sao3 = false;
+    moc = { g, khoang: { ...g?.rooms }, ngay: g?.day, kq: g?.lastResult, banVe };
+    return ra;
+  }
+
   // Nhạc chỉ có khi đang chơi một bản lưu. Cinder, trận Scrapmaw và cảnh tỉnh dậy để lặng (Cinder, boss, cảng có bài riêng ở chặng 3).
   function capNhac(m) {
     const bat = m.nhac !== 0 && m.tong !== 0;
@@ -250,11 +270,15 @@ export function createAmThanh(ctx, {
     }
     const ngoai = bai === 'ngoai';
     const cua = ctx.map?.spawn;
+    const g = ctx.game;
     nhac.cap({
       bat, bai,
       khu: ngoai ? khuTai(ctx.map, p.x, p.z)?.id ?? null : null,
       nguy: ngoai && (ctx.creatures ?? []).some((c) => (c.state === 'alert' || c.state === 'attack') && Math.hypot(c.x - p.x, c.z - p.z) < SO_NHAC.NGUY),
-      veNha: ngoai && !!cua && Math.hypot(p.x - cua.x, p.z - cua.z) < SO_NHAC.GAN_NHA,
+      cuaXa: ngoai && cua ? Math.hypot(p.x - cua.x, p.z - cua.z) : null,
+      con: ngoai ? p.oxygen / p.oxygenMax : 1,
+      khoang: g?.rooms, phong: noiO() === 'station' ? ctx.tram?.phong : null,
+      cau: cauNhan(ngoai),
       dung: !!ctx.debug?.paused,
       noi: cau.length > 0,
     });

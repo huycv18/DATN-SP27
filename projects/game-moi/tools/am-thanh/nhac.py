@@ -62,12 +62,37 @@ def xuat_not(he):
             ds.sort(key=lambda e: e[0])
         return {'dai': b.n / SR, 'vang': b.thong_so_vang, 'lop': lop}
 
-    so = {'tram': bai(['tram-a'], lambda k, e: 'day'),
+    def lop_tram(k, e):
+        if e[1] == 'phim':  # nốt thứ 2 và 4 của mỗi hợp âm (lệch phải -0.2 và 0.1) chỉ chơi khi trạm đủ dàn
+            return 'phimDu' if round(e[3], 2) in (-0.2, 0.1) else 'phim'
+        return 'xat' if e[1] == 'trong' else e[1]
+
+    so = {'tram': bai(['tram-a'], lop_tram),
           'ngoai': bai(['khoang-a-gan', 'khoang-a-giua', 'khoang-a-xa'], lambda k, e: ('nen' if e[1] == 'men' else 'chude') if k.endswith('gan') else k.rsplit('-', 1)[1])}
+    so['ngoai']['lop'].update(lop_them())
+    so['ngoai']['loc'] = {'nha': 1600}  # lớp Nhà nghe như vọng từ trong trạm ra
     so['tram']['muc'], so['ngoai']['muc'] = tron(he['BGM_Station_Day_A']), tron(he['BGM_Wake_Near_A'])
     ma = '// Sinh bởi tools/am-thanh/nhac.py, đừng sửa tay. Một nốt: [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số của nhạc cụ].\n'
     ma += 'export default ' + json.dumps(so, separators=(',', ':')) + ';\n'
     (GOC_TEP / 'greybox-web' / 'src' / 'am-thanh' / 'nhac-a.mjs').write_text(ma, encoding='utf-8', newline='\n')
+
+
+def lop_them():
+    """Hai lớp chỉ có trong game (am-nhac.md 2.2), không nằm trong WAV: Nhà và Nguy hiểm. Cùng vòng 72 giây của bài ngoài."""
+    nha, nguy = [], []
+    for k in range(6):  # phím điện của trạm chơi chủ đề Rê La Mi Đô, mỗi lần một dáng
+        dau = k * 12 + 1.0
+        for i, m in enumerate([[62, 69, 64, 60], [62, 69, 64, 72], [74, 69, 64, 60]][k % 3]):
+            nha.append([dau + i * 1.5 + (0.25 if i == 3 else 0), 'phim', 0.3, 0.1 * (i - 1.5), 0.5, round(hz(m), 4), 2.2, 0.7])
+        for j, m in enumerate([50, 57]):
+            nha.append([dau + 0.02 * j, 'phim', 0.18, -0.2, 0.5, round(hz(m), 4), 5.5, 0.45])
+    for p in range(72):  # trống trầm dồn hai cú một giây, dây căng chỏi nửa cung
+        nguy.append([float(p), 'trong', 0.3, 0.0, 0.15, 55.0, 0.9, 0.16])
+        nguy.append([p + 0.375, 'trong', 0.2, 0.0, 0.15, 52.0, 0.7, 0.12])
+    for i, p in enumerate(range(0, 72, 4)):
+        for m, ben in [(50, -0.5), (51 if i % 2 else 57, 0.5)]:
+            nguy.append([float(p), 'men', 0.07, ben, 0.25, round(hz(m), 4), 4.0, 0.8, 1500.0, 0.8, 1.0])
+    return {'nha': sorted(nha, key=lambda e: e[0]), 'nguyhiem': sorted(nguy, key=lambda e: e[0])}
 
 
 # ---- Nhạc cụ ----
