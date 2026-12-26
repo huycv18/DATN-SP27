@@ -7,6 +7,9 @@ import { danhDau, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
 
 const TRAN = { nhe: 150e6, vua: 330e6, dep: 330e6 }; // byte, theo Chất lượng hình
 const NGHI = 1500; // ms không vẽ tới mới được thả
+const LAU = 20000; // ms không vẽ tới thì thả dù kho chưa đầy: về trạm mà còn ôm hình của chuyến bay thì card giữ thừa vài trăm MB (GD-130)
+const NHIP_DON = 2000; // ms
+const donPhu = new Set(); // kho canvas phụ dọn cùng nhịp với kho hình
 const NHO = 64 * 64; // px, hình nhỏ hơn thì để trình duyệt lo
 
 // Uint8Array.from kèm hàm đổi chậm hơn chục lần, mà việc này chạy trên luồng chính.
@@ -95,12 +98,19 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       bo(img, o);
     }
   };
+  let lucDon = 0;
+  const donLau = (nay) => {
+    lucDon = nay;
+    for (const [img, o] of kho) { if (nay - o.luc < LAU) break; bo(img, o); } // dùng gần nhất nằm cuối
+    for (const f of donPhu) f(nay);
+  };
   let ca = null; // tờ dùng chung để ghép lại một hình đã bỏ chỗ trống, chỉ giữ tới lần gọi sau
   /** Hình để dán: bản giải nén khi đã có, chưa có thì hình gốc và xin làm ngay. */
   function nong(img) {
     if (img?.manh) return lienLai(img, ca ??= document.createElement('canvas'));
     if (!tao || !laHinh(img) || (img.width * img.height < NHO && !img.tai)) return img;
     const nay = gio();
+    if (nay - lucDon > NHIP_DON) donLau(nay);
     let o = kho.get(img);
     if (o) {
       o.luc = nay;
@@ -147,6 +157,8 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   nong.cua = (ban) => cuaBan.has(ban);
   /** Bao nhiêu hình đang giải nén dở. */
   nong.dangCho = () => { let n = 0; for (const o of kho.values()) if (!o.ban && !o.hong) n++; return n; };
+  /** Các hình vừa vẽ trong nửa giây qua. */
+  nong.vua = () => { const nay = gio(); return [...kho].filter(([, o]) => nay - o.luc < 500).map(([img]) => img); };
   /** Số byte đang giữ. */
   nong.tong = () => tong;
   return nong;
@@ -160,6 +172,13 @@ export function createPhu({ tran = 70e6, gio = () => performance.now() } = {}) {
   const theo = new WeakMap(); // hình -> Map khóa -> dòng
   const xepLuc = new Set(); // dùng gần nhất nằm cuối
   let tong = 0;
+  const bo = (v) => {
+    xepLuc.delete(v);
+    v.cua.delete(v.khoa);
+    tong -= v.byte;
+    v.canvas.width = v.canvas.height = 0;
+  };
+  donPhu.add((nay) => { for (const v of xepLuc) { if (nay - v.luc < LAU) break; bo(v); } });
   return {
     /** lam trả undefined (khung này hết giờ) thì trả null, lần sau gọi lại. */
     lay(img, khoa, lam) {
@@ -174,10 +193,7 @@ export function createPhu({ tran = 70e6, gio = () => performance.now() } = {}) {
         tong += o.byte;
         for (const v of xepLuc) {
           if (tong <= tran || nay - v.luc < NGHI) break;
-          xepLuc.delete(v);
-          v.cua.delete(v.khoa);
-          tong -= v.byte;
-          v.canvas.width = v.canvas.height = 0;
+          bo(v);
         }
       }
       o.luc = nay;

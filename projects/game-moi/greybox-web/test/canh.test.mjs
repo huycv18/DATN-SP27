@@ -359,3 +359,24 @@ test('tách hình theo khe trống: đủ mọi điểm có nét, mảnh không 
   }
   assert.ok(tach > 20, `chỉ ${tach} hình được tách`);
 });
+
+test('hình và canvas phụ 20 giây không vẽ thì thả, dù kho chưa đầy', async () => {
+  const { createNong, createPhu } = await import('../src/render/nong.mjs');
+  let nay = 0;
+  const dong = [];
+  const hinh = (ten) => ({ ten, width: 100, height: 100 });
+  const nong = createNong({ laHinh: () => true, tran: () => 1e9, gio: () => nay, trong: () => ({ width: 1 }), tao: async (i) => ({ close: () => dong.push(i.ten) }) });
+  const phu = createPhu({ gio: () => nay });
+  const [bay, tram] = [hinh('bay'), hinh('trạm')];
+  const vien = { width: 10, height: 10 };
+  nong(bay);
+  phu.lay(bay, 'viền', () => vien);
+  await null; await null;
+  for (; nay < 19000; nay += 1000) nong(tram);
+  assert.deepEqual([dong, vien.width], [[], 10]);
+  assert.deepEqual(nong.vua(), [], 'cách lần vẽ cuối một giây');
+  nong(tram);
+  assert.deepEqual(nong.vua(), [tram]);
+  for (; nay < 24000; nay += 1000) nong(tram);
+  assert.deepEqual([dong, vien.width, phu.tong(), nong.tong()], [['bay'], 0, 0, 40000]);
+});

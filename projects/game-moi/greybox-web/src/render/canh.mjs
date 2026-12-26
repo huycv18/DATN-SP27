@@ -78,6 +78,7 @@ const NUONG = 90e6; // byte cho các bản mờ của lớp sâu
 const AM = 350; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn nửa giây mới tới
 const GAN_CUA = 25; // u, tới gần cửa vào hay ra Cinder chừng này thì chuẩn bị hình bên kia
 const GAN_PHONG = 10; // u, còn cách phòng kế chừng này thì chuẩn bị hình của nó, gần hai giây bay
+const GAN_TRAM = 15; // u, bay về gần cửa khí chừng này thì nạp lại hình trạm
 const NHIP_XIN = 10; // khung, xin một lần là đủ, kho giữ hình 1,5 giây
 
 export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: taoCanvas = null }) {
@@ -86,6 +87,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   // Số của các lớp, tính một lần cho mỗi khung.
   let lopNho = { khung: -1, so: null };
   const soLop = () => (lopNho.khung === khungSo ? lopNho : (lopNho = { khung: khungSo, so: profilesOf(ctx.data, ctx.params) })).so;
+  let luTram = []; // hình đang hiện lúc rời trạm, cũng là hình thấy đầu tiên lúc về
+  ctx.events?.on('game:launch', () => { luTram = nong.vua(); });
   let duoc = new Set();
   let khoHinh = null;
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
@@ -93,6 +96,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   // Cả ba lớp dùng chung một hạn mức, đầy thì thả bản lâu không vẽ. Hình gốc chưa giải nén xong thì trả null.
   const nuong = new Map(); // 'lớp|file' -> { canvas, luc }
   let nangNuong = 0;
+  const boNuong = () => { for (const v of nuong.values()) v.canvas.width = v.canvas.height = 0; nuong.clear(); nangNuong = 0; };
+  ctx.events?.on('game:changed', () => { if (ctx.game?.where === 'station') boNuong(); }); // về trạm thì không còn lớp sâu nào
   let khungSo = 0;
   const soByte = (c) => c.width * c.height * 4 || 0;
   const banMo = (entry, lop, p) => {
@@ -180,8 +185,11 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       const [tx, ty] = tam ? doanTroi(prof[lop]?.Parallax ?? 1, tam, cam, P) : [0, 0]; // lớp sâu trượt chậm hơn camera
       if ((box.x1 + tx - ox) * k > -SCREEN_W / 2 - AM && (box.x0 + tx - ox) * k < SCREEN_W / 2 + AM && (box.y1 + ty - oy) * k > -SCREEN_H / 2 - AM && (box.y0 + ty - oy) * k < SCREEN_H / 2 + AM && !tranhTat(entry.room?.id)) xin(entry);
     }
+    if (khungSo % NHIP_XIN) return;
+    const nha = ctx.game && ctx.map?.scene === 'wake' && ctx.map.spawn;
+    if (nha && Math.hypot(nha.x - cam.x, nha.z - cam.z) < GAN_TRAM) for (const img of luTram) nong.lay(img);
     const Z = ctx.data?.CinderScene?.Zones ?? [];
-    if (khungSo % NHIP_XIN || !Z.length || !khoHinh?.all) return;
+    if (!Z.length || !khoHinh?.all) return;
     // Mọi hình thấy được khi đứng ở (x, z), gồm cả phần phòng kế lọt vào khung.
     const xinQuanh = (khoa, x, z) => {
       const [mx, my] = [P.X(x, z), P.Y(x, z)];
@@ -236,7 +244,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
     sau(cam, ds, P, ban, lop, time) {
-      if (ban !== banCu) { nuong.clear(); nangNuong = 0; banCu = ban; }
+      if (ban !== banCu) { boNuong(); banCu = ban; }
       const f = soLop()[lop]?.Parallax ?? 1;
       const gom = mayCham() && taoCanvas ? [] : null;
       const lopNay = loc(ds, lop);
