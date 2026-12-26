@@ -1230,6 +1230,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (canhNay && !phongNay) anhSang.xa(cam, noiSang, 'L4');
       for (const name of ['L3', 'L2']) {
         anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
+        // Đàn bơi: trên cảnh lớp đó, dưới sương. Sàn, mặt đất và vật đứng vẽ sau nên che đàn, chỉ thấy ở chỗ hở xuống khoảng không.
+        if (coSongSau && visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
@@ -1250,8 +1252,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.ghi(noiSang, 'L1', () => veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), noiSang, time));
         painter.night = 0;
       }
-      // Đàn bơi lớp sâu vẽ sau tranh nền ngoài trời: tranh che kín nếu vẽ dưới. Vẫn nằm dưới người, sinh vật và vật đứng.
-      for (const lop of ['L3', 'L2']) if (coSongSau && visibleLayer(lop)) songSau.ve(g, cam, lop, time, SCREEN_W, SCREEN_H);
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).

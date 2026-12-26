@@ -66,7 +66,8 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong }) {
     // L0 chỉ lướt mép trên hoặc dưới, lớp sâu thì cắt ngang bất kỳ đâu.
     const doc = lop === 'L0' ? (rng.next() < 0.5 ? -1 : 1) * (H / 2 / u - 0.3) : (rng.next() - 0.5) * (H / u) * 0.8;
     const con = Array.from({ length: n }, (_, i) => ({ tre: i * to * (0.9 + 0.5 * rng.next()), lech: (rng.next() - 0.5) * to * 1.2, pha: rng.next() * 6.28 }));
-    dan.push({ lop, loai, to, toc, nua, doc, con, x: cam.x, z: cam.z, chieu: rng.next() < 0.5 ? -1 : 1, song: rng.next() * 6.28, sinh: t, tan: -9 });
+    // Giảm chuyển động: vẫn hiện nhưng trôi chậm.
+    dan.push({ lop, loai, to, toc: calm() ? toc * 0.35 : toc, nua, doc, con, x: cam.x, z: cam.z, chieu: rng.next() < 0.5 ? -1 : 1, song: rng.next() * 6.28, sinh: t, tan: -9 });
   }
 
   function buoc(cam, W, H, coDanh) {
@@ -120,7 +121,13 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong }) {
   function tam(loai, lop, toi, to) {
     const khoa = `${loai}|${lop}|${toi}`;
     let b = nho.get(khoa);
-    if (!b && findImage([loai], { types: ['sprite'] })) nho.set(khoa, b = bong({ contentId: loai, w: to }, (toi ? DEM : TO)[lop]));
+    if (!b && findImage([loai], { types: ['sprite'] })) {
+      // Con to (Scrapmaw, bóng lướt) đã nhòe sẵn: tô nửa cỡ rồi vẽ gấp đôi, bớt ba phần tư bộ nhớ.
+      const co = to > 2 ? 2 : 1;
+      const hinh = (toi ? DEM : TO)[lop];
+      const t = bong({ contentId: loai, w: to / co }, { ...hinh, Blur: hinh.Blur / co });
+      nho.set(khoa, b = { canvas: t.canvas, ox: t.ox * co, oy: t.oy * co, w: t.w * co, h: t.h * co, byte: t.w * t.h * 4 });
+    }
     return b;
   }
 
@@ -171,6 +178,6 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong }) {
     },
     /** Cho phép kiểm: các đàn đang có và số byte tấm đã tô. */
     get dan() { return dan ?? []; },
-    get byte() { return [...nho.values()].reduce((n, b) => n + b.w * b.h * 4, 0); },
+    get byte() { return [...nho.values()].reduce((n, b) => n + b.byte, 0); },
   };
 }
