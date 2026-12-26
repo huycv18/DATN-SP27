@@ -794,8 +794,8 @@ test('thoát giữa chuyến: màn mở đầu báo trước, Chơi tiếp trả
 
 test('bản vẽ hiện theo tên trang bị, không hiện mã BPR', async () => {
   const { ctx } = await moi();
-  assert.equal(game.tenVat(ctx, 'BPR-111'), 'Bản vẽ Stasis Gun');
-  assert.equal(game.tenVat(ctx, 'BPR-112'), 'Bản vẽ Plasma Rifle');
+  assert.equal(game.tenVat(ctx, 'BPR-111'), 'Bản thiết kế Stasis Gun');
+  assert.equal(game.tenVat(ctx, 'BPR-112'), 'Bản thiết kế Plasma Rifle');
 });
 
 test('chế độ Chơi không hiện chữ phím F4 của rìa, lời báo bị cuốn vẫn hiện', async () => {

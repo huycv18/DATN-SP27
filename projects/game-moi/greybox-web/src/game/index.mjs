@@ -161,7 +161,7 @@ export function veMoDau(ctx) {
 // ---- Công thức, sửa, nâng cấp ----
 
 export const congThuc = (ctx, id) => ctx.c1.Recipe.find((r) => r.RecipeID === id);
-const tenBanVe = (id) => { const tb = Object.values(TRANG_BI).find((v) => v.blueprint === id); return tb ? `Bản vẽ ${tb.ten}` : null; };
+const tenBanVe = (id) => { const tb = Object.values(TRANG_BI).find((v) => v.blueprint === id); return tb ? `Bản thiết kế ${tb.ten}` : null; };
 export const tenVat = (ctx, id) => (id.startsWith('CGO') ? productName(ctx, id) : null) ?? TRANG_BI[id]?.ten ?? tenBanVe(id)
   ?? ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.NameKey ?? id;
 export const coTrongKho = (ctx, id) => ctx.game.storage.items[id] ?? 0;
