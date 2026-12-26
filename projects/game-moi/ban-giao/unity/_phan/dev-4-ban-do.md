@@ -875,13 +875,12 @@ Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu v
 |---|---|---|
 | Chuẩn độ phân giải và cỡ chữ | `ux-ui.md` phần "Hiện hành" ghi khung 1280x720, chữ 100/150/200%. Mục 2.14 và mã dùng 1920x1080, 90/100/110/125% | GDM |
 | Cài đặt theo tài liệu nào | `ux-tung-man.md` ghi 3 trang, không có Âm thanh cho web. Mã có 4 trang, thêm Tốc độ khung hình | GDM |
-| Thanh "Nhạc" | Có `set.vol_music` và giá trị lưu, không có thanh kéo | GDM |
 | Chữ nguồn chuẩn cho Unity | Mã và `strings.tsv` lệch ở `title.report`, `title.prepare`, `title.confirm_shift`, `title.sleep`, `title.failed`, `lbl.confirm_load`, `lbl.res.left`, `btn.skip_evening`, `set.desc.quality` | GDM |
 | Cargo dạng lưới hay danh sách | GDD ghi lưới 6x4 (PROPOSED), mã là danh sách | GDM |
 | Đổi phím (UI-52) | GDD có, web chưa dựng. Bảng phím web chỉ đọc | GDM |
-| Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | GDM, Tech Lead |
-| Tay cầm khi chơi | Web chỉ điều khiển menu. Unity làm theo 2.9 hay không | Tech Lead |
-| Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Tech Lead |
+| Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | Làm theo `ux-ui.md`, chưa ai chơi thử |
+| Tay cầm khi chơi | Web chỉ điều khiển menu | Unity làm theo mục 2.9 |
+| Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Canvas Scaler theo màn 1920 x 1080, nhân thêm hệ số cỡ chữ trong Cài đặt (PROPOSED) |
 | Màn Hết chương cho bản thật | Chữ hiện tại là chữ xin góp ý của bản demo | GDM |
 | Luật chọn sẵn món giữ ở UI-35 | Mã ghi là luật tạm | GDM |
-| Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Tech Lead |
+| Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Ảnh mọi màn ở `08_ThamKhao` là mốc cuối |

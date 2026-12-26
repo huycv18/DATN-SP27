@@ -10,7 +10,7 @@ for (const [loai, [ra, dau]] of Object.entries(DAU)) {
   const phan = NGUOI.map(([n, ten]) => [ten, o(`${n}-${loai}.md`)]);
   const thieu = phan.filter(([, f]) => !existsSync(f)).map(([ten]) => ten);
   // Bỏ tiêu đề cấp 1 của từng phần, hạ mọi tiêu đề còn lại một cấp.
-  const than = phan.filter(([, f]) => existsSync(f)).map(([ten, f]) => `## ${ten}\n\n${readFileSync(f, 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n+/, '').replace(/^(#+ )/gm, '#$1').trim()}`);
+  const than = phan.filter(([, f]) => existsSync(f)).map(([ten, f]) => `## ${ten}\n\n${readFileSync(f, 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n+/, '').replace(/^(#+ )/gm, '#$1').replace(/(?<!Tech |Art )\bLead\b/g, 'Huy').trim()}`);
   const muc = phan.map(([ten, f]) => `- ${ten}${existsSync(f) ? '' : ' (chưa nộp)'}`).join('\n');
   writeFileSync(o(`../${ra}`), `${dau}\n\n${muc}\n\n${than.join('\n\n')}\n`);
   console.log(ra, `${than.length}/${NGUOI.length} phần`, thieu.length ? `thiếu: ${thieu.join(', ')}` : 'đủ');

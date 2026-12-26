@@ -104,7 +104,7 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Mã web | `src/map/index.mjs`, `src/map/build.mjs` `buildCinder`, `src/map/loot.mjs` |
 | Số | `greybox-map.json` `CinderScene` (64 x 24, 37 vách, 6 khu C1 đến C7, 3 cửa, 3 Beacon, 4 hazard), `CinderEntrance`, `ThamSoDon.csv` `PowerSocket` |
 | Phải làm | cảnh Cinder, chuyển cảnh, cửa, hòm, loot, trạng thái giữ giữa các chuyến |
-| Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (hỏi Tech Lead: hai người ở hai cảnh thì host mô phỏng cả hai) |
+| Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (PROPOSED: host mô phỏng mọi cảnh đang có ít nhất một người. Cảnh không còn ai thì đứng yên, giữ nguyên trạng thái tới hết chuyến) |
 | Phép kiểm chép sang được | `test/cinder.test.mjs`, phần cổng và cửa trong `test/map.test.mjs`, phần hòm và Blueprint trong `test/driftlife.test.mjs` |
 | Web khác GDD | không thấy |
 
@@ -129,7 +129,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Mã web | `src/hazard/index.mjs` `step`, `check`, `src/hazard/phase.mjs` |
 | Số | `greybox-map.json` `HazardProfile`, `HazardMotion`, `TempValues` |
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
-| Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (hỏi Tech Lead) |
+| Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (PROPOSED: báo kèm mã hazard và số bước. Host tính lại vị trí hazard ở bước đó, lệch quá 1 u thì bỏ) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
 | Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. Hỏi GDM |
 
@@ -254,7 +254,7 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 - Sao: `HP/HPmax >= 0,7` ba sao, `>= 0,3` hai sao, còn lại một sao.
 - Tê liệt: `giây súng * StasisDurationMultiplier`, sau đó tỉnh 0,4 s (Arc Eel 0,6).
 
-**Trúng đạn:** con đầu tiên trên tia ngắm, trong tầm, theo `HitboxRadius`, không bị vật cản hay cửa đóng chắn. Rifle bỏ qua con chưa vào khung hình. Vì vậy ở co-op host cần biết khung hình người bắn (hỏi Tech Lead).
+**Trúng đạn:** con đầu tiên trên tia ngắm, trong tầm, theo `HitboxRadius`, không bị vật cản hay cửa đóng chắn. Rifle bỏ qua con chưa vào khung hình. Ở co-op, máy người bắn tự loại con chưa vào khung hình trước khi gửi yêu cầu bắn. Host chỉ kiểm tầm và hướng, không cần biết khung hình (PROPOSED).
 
 **Thứ tự một bước (gear):**
 1. Trừ hồi chiêu, đổi ô (đổi ô là rời luồng).

@@ -59,8 +59,8 @@
 | Chân trượt khi đi, dừng thì chân nhảy | Hoạt ảnh chạy theo giờ, không theo quãng đường | Pha bước theo quãng đi, ghim chân trụ (Foot IK), đo trượt dưới 0,05 u | GD-119, `nhan-vat/buoc.mjs` |
 | Mặt model quay ngược hướng nhìn | Trục Z của map web ngược với three.js | Unity trục trái tay: chép công thức hướng phải thử lại cả bốn hướng, không chép dấu | `nhan-vat/dang.mjs` (`gocMat`) |
 | Người trông thấp và lùn | Camera chúc 45 độ | Dựng cao hơn theo hệ số, đo lại trên màn | `nhan-vat/dung.mjs` |
-| Lead chê model "sơ sài và xấu" | Khối trơn hai màu | Phủ nét vẽ của Art lên model, giữ viền mực | `NHAN-VAT-3D.md` "Ghi chú người dựng" |
-| Rê chuột làm người xoay theo, nhìn chóng mặt | Thân quay theo con trỏ mọi lúc | Chỉ quay về con trỏ khi dùng dụng cụ, giữ 0,4 giây (Lead 2026-12-24) | `player/index.mjs` (`AIM_HOLD`) |
+| Huy chê model "sơ sài và xấu" | Khối trơn hai màu | Phủ nét vẽ của Art lên model, giữ viền mực | `NHAN-VAT-3D.md` "Ghi chú người dựng" |
+| Rê chuột làm người xoay theo, nhìn chóng mặt | Thân quay theo con trỏ mọi lúc | Chỉ quay về con trỏ khi dùng dụng cụ, giữ 0,4 giây (Huy 2026-12-24) | `player/index.mjs` (`AIM_HOLD`) |
 
 ## Map, Driftlife, combat, Scrapmaw
 

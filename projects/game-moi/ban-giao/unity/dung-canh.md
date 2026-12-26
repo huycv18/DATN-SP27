@@ -139,12 +139,12 @@ Nguồn: `anh-sang.mjs` (`phu`, `mucSong`, `chon`), `dem.mjs`, `dan.mjs` (`phaDe
 
 `(1 - Parallax) x (camera - Drift)` trên X và Z.
 
-| Lớp | Parallax | Sáng | Bão hòa | Mờ (px ở 108 px mỗi u) |
+| Lớp | Parallax | Sáng | Bão hòa | Mờ (px ở màn 1080p) |
 |---|---|---|---|---|
 | `L0` | 1,25 | Giữ nguyên | Giữ nguyên | 0 |
-| `L2` | 0,85 | 60% | 55% | 1,5 |
-| `L3` | 0,65 | 40% | 35% | 3 |
-| `L4` | 0,4 | 25% | 20% | 6 |
+| `L2` | 0,85 | 62% | 95% | 0 |
+| `L3` | 0,65 | 50% | 85% | 0 |
+| `L4` | 0,4 | 38% | 70% | 2 |
 
 Hình L2 tới L4 trong gói **chưa** làm tối và mờ. Làm một lần lúc nạp, đừng làm mỗi khung. Sau mỗi lớp phủ một lớp sương màu nền trời, đậm theo `FogL2Percent`, `FogL3Percent`, `FogL4Percent` ở `SpaceMood.csv`, càng xa trạm càng đậm.
 

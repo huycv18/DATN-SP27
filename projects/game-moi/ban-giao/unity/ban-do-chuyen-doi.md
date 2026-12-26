@@ -322,7 +322,7 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Lead 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
+| Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Huy 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
 | Mã web | `src/nhan-vat/`: `dung.mjs`, `so-do.mjs`, `khoi.mjs` (dựng model), `dang.mjs` (góc khớp theo trạng thái), `viec.mjs` (đang làm gì), `buoc.mjs` (bước chân), `vu-khi.mjs` (súng và dụng cụ), `index.mjs`. Đọc `NHAN-VAT-3D.md`, mục "Sang Unity" |
 | Số | `dung.mjs` `NGUOI` (cỡ), `ThamSoDon.csv` `StationMovement` (đi, chạy), `RecoilProfile.csv` (giật súng) |
 | Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Ai dựng model cho Unity: chưa rõ, hỏi GDM |
@@ -450,7 +450,7 @@ Hệ số khu (`SpawnProfile`): Gần 0,8, Giữa 0,8, Xa 1,05. Tỷ lệ hazard
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `map.md` 2.14 ý 7 đến 10. Cỡ lực Lead đã chốt (PROTOTYPE) |
+| Luật | `map.md` 2.14 ý 7 đến 10. Cỡ lực Huy đã chốt (PROTOTYPE) |
 | Mã web | `src/map/ria.mjs` `lucRia` (người chơi gọi mỗi bước) |
 | Số | `greybox-map.json` `MapBounds.OpenRim` |
 | Phải làm | tính trong viền theo đa giác, lực cuốn, Recovery Corridor |
@@ -476,7 +476,7 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Mã web | `src/map/index.mjs`, `src/map/build.mjs` `buildCinder`, `src/map/loot.mjs` |
 | Số | `greybox-map.json` `CinderScene` (64 x 24, 37 vách, 6 khu C1 đến C7, 3 cửa, 3 Beacon, 4 hazard), `CinderEntrance`, `ThamSoDon.csv` `PowerSocket` |
 | Phải làm | cảnh Cinder, chuyển cảnh, cửa, hòm, loot, trạng thái giữ giữa các chuyến |
-| Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (hỏi Tech Lead: hai người ở hai cảnh thì host mô phỏng cả hai) |
+| Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (PROPOSED: host mô phỏng mọi cảnh đang có ít nhất một người. Cảnh không còn ai thì đứng yên, giữ nguyên trạng thái tới hết chuyến) |
 | Phép kiểm chép sang được | `test/cinder.test.mjs`, phần cổng và cửa trong `test/map.test.mjs`, phần hòm và Blueprint trong `test/driftlife.test.mjs` |
 | Web khác GDD | không thấy |
 
@@ -501,7 +501,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Mã web | `src/hazard/index.mjs` `step`, `check`, `src/hazard/phase.mjs` |
 | Số | `greybox-map.json` `HazardProfile`, `HazardMotion`, `TempValues` |
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
-| Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (hỏi Tech Lead) |
+| Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (PROPOSED: báo kèm mã hazard và số bước. Host tính lại vị trí hazard ở bước đó, lệch quá 1 u thì bỏ) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
 | Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. Hỏi GDM |
 
@@ -626,7 +626,7 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 - Sao: `HP/HPmax >= 0,7` ba sao, `>= 0,3` hai sao, còn lại một sao.
 - Tê liệt: `giây súng * StasisDurationMultiplier`, sau đó tỉnh 0,4 s (Arc Eel 0,6).
 
-**Trúng đạn:** con đầu tiên trên tia ngắm, trong tầm, theo `HitboxRadius`, không bị vật cản hay cửa đóng chắn. Rifle bỏ qua con chưa vào khung hình. Vì vậy ở co-op host cần biết khung hình người bắn (hỏi Tech Lead).
+**Trúng đạn:** con đầu tiên trên tia ngắm, trong tầm, theo `HitboxRadius`, không bị vật cản hay cửa đóng chắn. Rifle bỏ qua con chưa vào khung hình. Ở co-op, máy người bắn tự loại con chưa vào khung hình trước khi gửi yêu cầu bắn. Host chỉ kiểm tầm và hướng, không cần biết khung hình (PROPOSED).
 
 **Thứ tự một bước (gear):**
 1. Trừ hồi chiêu, đổi ô (đổi ô là rời luồng).
@@ -1552,16 +1552,15 @@ Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu v
 |---|---|---|
 | Chuẩn độ phân giải và cỡ chữ | `ux-ui.md` phần "Hiện hành" ghi khung 1280x720, chữ 100/150/200%. Mục 2.14 và mã dùng 1920x1080, 90/100/110/125% | GDM |
 | Cài đặt theo tài liệu nào | `ux-tung-man.md` ghi 3 trang, không có Âm thanh cho web. Mã có 4 trang, thêm Tốc độ khung hình | GDM |
-| Thanh "Nhạc" | Có `set.vol_music` và giá trị lưu, không có thanh kéo | GDM |
 | Chữ nguồn chuẩn cho Unity | Mã và `strings.tsv` lệch ở `title.report`, `title.prepare`, `title.confirm_shift`, `title.sleep`, `title.failed`, `lbl.confirm_load`, `lbl.res.left`, `btn.skip_evening`, `set.desc.quality` | GDM |
 | Cargo dạng lưới hay danh sách | GDD ghi lưới 6x4 (PROPOSED), mã là danh sách | GDM |
 | Đổi phím (UI-52) | GDD có, web chưa dựng. Bảng phím web chỉ đọc | GDM |
-| Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | GDM, Tech Lead |
-| Tay cầm khi chơi | Web chỉ điều khiển menu. Unity làm theo 2.9 hay không | Tech Lead |
-| Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Tech Lead |
+| Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | Làm theo `ux-ui.md`, chưa ai chơi thử |
+| Tay cầm khi chơi | Web chỉ điều khiển menu | Unity làm theo mục 2.9 |
+| Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Canvas Scaler theo màn 1920 x 1080, nhân thêm hệ số cỡ chữ trong Cài đặt (PROPOSED) |
 | Màn Hết chương cho bản thật | Chữ hiện tại là chữ xin góp ý của bản demo | GDM |
 | Luật chọn sẵn món giữ ở UI-35 | Mã ghi là luật tạm | GDM |
-| Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Tech Lead |
+| Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Ảnh mọi màn ở `08_ThamKhao` là mốc cuối |
 
 ## Âm thanh và nhạc
 
