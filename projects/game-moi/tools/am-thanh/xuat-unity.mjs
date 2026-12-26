@@ -93,7 +93,7 @@ const giayWav = (f) => {
 };
 
 /** Câu thoại: mã -> { nguoi, loi, khi }, đọc từ bảng trong kịch bản lồng tiếng. */
-function cauThoai() {
+export function cauThoai() {
   const ra = new Map();
   for (const d of doc('ban-giao/long-tieng/kich-ban-thu.md').split(/\r?\n/)) {
     const o = d.split('|').map((x) => x.trim());
