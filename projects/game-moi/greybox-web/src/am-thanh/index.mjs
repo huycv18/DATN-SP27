@@ -105,10 +105,12 @@ export function createAmThanh(ctx, {
   const nguong = () => ({ thap: so('LowThreshold'), gap: so('CriticalThreshold'), nguy: so('EmergencyThreshold') });
   let bipLuc = -9; // giây mô phỏng của tiếng bíp gần nhất
   let cu = { kg: Infinity, phanh: false, toc: 0 };
-  let sinhVat = new Map(); // id -> { st, don, hp } của khung trước
+  let sinhVat = new WeakMap(); // con vật -> { st, don, hp } khung trước. Theo con, không theo mã: hai đàn trùng mã từng làm tiếng rít
+  const biDanh = new Set(); // mã vừa trúng đòn, chỉ những con này mới được kêu trúng đòn
+  nghe('creature:damage', ({ id }) => biDanh.add(id));
   let trum = {}; // trạng thái trận Scrapmaw của khung trước
   const gamLuc = new Map(); // loài -> giờ kêu gần nhất
-  nghe('trip:start', () => { cu.kg = Infinity; sinhVat.clear(); trum = {}; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
+  nghe('trip:start', () => { cu.kg = Infinity; sinhVat = new WeakMap(); trum = {}; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
   let tauDaKeu = { trade: null, id: new Set() };
 
   // Chữ đang hiện quyết định câu trong cảnh: màn thoại gắn data-giong, bong bóng Tikko ở cảng theo đúng điều kiện của cang-hud.
@@ -153,22 +155,22 @@ export function createAmThanh(ctx, {
     chamCu = b.so;
   }
 
-  // Driftlife không phát sự kiện thấy người hay báo đòn, nên đọc ctx.creatures và ctx.boss mỗi khung.
+  // Driftlife không phát sự kiện thấy người, báo đòn hay mất máu (creature:damage chỉ là lời xin), nên đọc ctx.creatures và ctx.boss mỗi khung.
   function capSinhVat() {
     for (const c of ctx.creatures ?? []) {
       const loai = LOAI[c.speciesId];
       if (loai === undefined) continue;
-      const truoc = sinhVat.get(c.id);
+      const truoc = sinhVat.get(c);
       const don = c.attack?.phase === 'telegraph';
       if (c.speciesId !== 'BS-1' && DE_Y.has(c.state) && (truoc?.st ?? 'drift') === 'drift' && ac.currentTime - (gamLuc.get(loai) ?? -9) >= CACH_GAM) {
         gamLuc.set(loai, ac.currentTime);
         may.phat('SFX_Enemy_Alert', { ban: loai });
       }
       if (don && !truoc?.don && c.attack.name in DON) may.phat('SFX_Enemy_Telegraph', { ban: DON[c.attack.name] });
-      if (truoc && c.hp < truoc.hp) {
+      if (truoc && c.hp < truoc.hp && biDanh.has(c.id)) {
         if (c.part === 'anchor') { if (c.hp > 0) may.phat('SFX_Anchor_Crack'); } else may.phat('SFX_Enemy_Hit', { ban: loai });
       }
-      sinhVat.set(c.id, { st: c.state, don, hp: c.hp });
+      sinhVat.set(c, { st: c.state, don, hp: c.hp });
     }
     const b = ctx.boss;
     if (!b) return;
@@ -258,6 +260,7 @@ export function createAmThanh(ctx, {
       cu = { kg, phanh, toc };
     }
     vuaBat = false;
+    biDanh.clear();
 
     if (ctx.trade !== tauDaKeu.trade) tauDaKeu = { trade: ctx.trade, id: new Set() };
     for (const { ship } of ctx.trade?.docks ?? []) {

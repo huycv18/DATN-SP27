@@ -3,6 +3,10 @@ import { AM, TOI_DA, HA_KHI_NOI, LECH_CAO, BU_TONG, MUC_MAC_DINH } from './bang.
 
 const TRUNG = 0.03; // giây, cùng một âm phát sát nhau hơn mức này thì chỉ kêu một tiếng
 const he = (phanTram) => (Math.max(0, Math.min(100, phanTram)) / 100) ** 2; // tai nghe theo tỉ lệ, nên thanh 50% phải nhỏ hơn hẳn nửa biên độ
+// Một âm ngắn bị gọi quá QUA_DAY lần mỗi giây là lỗi (hôm 26/12 là 28), không phải nhịp chơi: chỉ còn kêu thưa và nhỏ.
+export const QUA_DAY = 8;
+const THUA = 0.5; // giây
+const CHONG = 4; // tiếng cùng một âm kêu chồng nhiều nhất
 
 export function createMay(ac, { ngau = Math.random } = {}) {
   const nut = (dich, muc = 1) => { const g = ac.createGain(); g.gain.value = muc; g.connect(dich); return g; };
@@ -22,6 +26,9 @@ export function createMay(ac, { ngau = Math.random } = {}) {
   const vong = new Map(); // âm lặp: tên -> { t, bien, muc, cao }
   const lucCuoi = new Map(); // tên -> giờ phát gần nhất
   const banCuoi = new Map(); // tên -> biến thể vừa phát
+  const lanGoi = new Map(); // tên -> giờ các lần gọi trong 1 giây qua
+  const lucTen = new Map(); // tên -> giờ kêu gần nhất, không kể biến thể
+  const daBao = new Set();
   let dangNoi = null;
 
   const ve = (thamSo, giaTri, tau) => thamSo.setTargetAtTime(giaTri, ac.currentTime, tau);
@@ -92,7 +99,20 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       const moi = chon.length > 1 ? chon.filter((i) => i !== banCuoi.get(khoa)) : chon; // không lặp lại đúng bản vừa nghe
       const i = moi[Math.floor(ngau() * moi.length)];
       const lech = a.giuCao ? 1 : 1 + (ngau() * 2 - 1) * LECH_CAO;
-      if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc, cao: cao * lech, uu: a.uu, dich: duong[a.nhom] })) return false;
+      const gio = ac.currentTime;
+      const gan = (lanGoi.get(ten) ?? []).filter((l) => gio - l < 1);
+      lanGoi.set(ten, [...gan, gio]);
+      let giam = 1;
+      if (gan.length >= QUA_DAY) {
+        if (!daBao.has(ten)) { daBao.add(ten); console.warn(`Âm ${ten} bị gọi quá ${QUA_DAY} lần mỗi giây, đã giảm`); }
+        if (gio - lucTen.get(ten) < THUA) return false;
+        giam = 0.5;
+      }
+      const cung = tieng.filter((t) => t.ten === ten);
+      if (cung.length >= CHONG) tat(cung[0], 0.008);
+      if (cung.length >= 2) giam /= Math.sqrt(cung.length); // chồng nhiều thì tổng vẫn chỉ quanh mức một tiếng
+      if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc * giam, cao: cao * lech, uu: a.uu, dich: duong[a.nhom] })) return false;
+      lucTen.set(ten, gio);
       lucCuoi.set(khoa, ac.currentTime);
       banCuoi.set(khoa, i);
       return true;

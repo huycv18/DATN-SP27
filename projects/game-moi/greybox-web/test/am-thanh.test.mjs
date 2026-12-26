@@ -60,7 +60,10 @@ test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, khớp bảng m�
 test('tối đa 24 tiếng: cắt tiếng kém quan trọng và cũ nhất, tiếng kém hơn thì không chen được', async () => {
   const { ac, m } = await may();
   m.lap('AMB_Helmet_Breath', 1);
-  for (let i = 0; i < 40; i++) { ac.currentTime += 0.05; m.phat('SFX_Dash'); }
+  // Mỗi âm chỉ chồng được 4 tiếng nên đổ đầy bằng nhiều âm: ba âm mức 5 trước, rồi ba âm mức 6.
+  for (const ten of ['SFX_Dash', 'SFX_Tether_Fire', 'SFX_Stasis_Fire', 'SFX_Mine_Break', 'SFX_Session_Start', 'SFX_Product_Ready']) {
+    for (let i = 0; i < 4; i++) { ac.currentTime += 0.05; m.phat(ten); }
+  }
   assert.equal(m.soTieng(), TOI_DA);
   assert.equal(m.phat('SFX_Mine_Drill'), false);
   assert.equal(m.phat('SFX_Rifle_Fire'), true);
@@ -69,6 +72,31 @@ test('tối đa 24 tiếng: cắt tiếng kém quan trọng và cũ nhất, ti�
   assert.ok(ac.nguon[1].dung && !ac.nguon.at(-1).dung, 'cắt tiếng cũ nhất');
   ac.nguon.at(-1).het();
   assert.equal(m.soTieng(), TOI_DA - 1);
+});
+
+test('tiếng dồn: 28 lần mỗi giây như hôm 26/12 thì còn thưa và nhỏ, báo một lần. Khoan và bíp Oxy đúng nhịp vẫn đủ', async () => {
+  const { ac, m } = await may();
+  const bao = [];
+  const cu = console.warn;
+  console.warn = (x) => bao.push(x);
+  const giay = [0, 0, 0];
+  try {
+    for (let i = 0; i < 28 * 3; i++) { ac.currentTime = i / 28; if (m.phat('SFX_Enemy_Hit', { ban: 0 })) giay[Math.floor(i / 28)]++; }
+  } finally { console.warn = cu; }
+  assert.ok(giay[0] <= 10 && giay[1] <= 2 && giay[2] <= 2, giay.join(', '));
+  assert.ok(m.soTieng() <= 4, `${m.soTieng()} tiếng chồng`);
+  assert.equal(bao.length, 1);
+  assert.match(bao[0], /SFX_Enemy_Hit/);
+  for (let i = 1; i <= 20; i++) { ac.currentTime = 10 + i * 0.5; assert.ok(m.phat('SFX_Mine_Drill'), 'khoan'); assert.ok(m.phat('SFX_Mine_Salvage'), 'cưa'); }
+  for (let i = 1; i <= 20; i++) { ac.currentTime = 40 + i * 0.7; assert.ok(m.phat('SFX_Oxy_Beep'), 'bíp Oxy'); }
+});
+
+test('tiếng dồn: hai con trùng mã khác máu, con vật đứng yên thì không kêu trúng đòn', async () => {
+  const g = await game();
+  const con = (hp) => ({ id: 'x', speciesId: 'DL-G02', state: 'drift', hp, attack: null });
+  g.ctx.creatures = [con(30), con(50)];
+  for (let i = 0; i < 20; i++) { g.ctx.events.emit('creature:damage', { id: 'x' }); g.ac.currentTime += 1; g.buoc(); }
+  assert.deepEqual(g.keu(), []);
 });
 
 test('biến thể: không lặp lại đúng bản vừa nghe, cao độ lệch trong 4%, cảnh báo giữ nguyên cao độ', async () => {
@@ -507,12 +535,14 @@ test('Driftlife và Scrapmaw: đổi trạng thái thì ra tiếng một lần',
   assert.deepEqual(tieng(), ['SFX_Enemy_Telegraph']);
   assert.deepEqual(tieng(), []);
   con.hp = 60;
+  g.ctx.events.emit('creature:damage', { id: 'a' });
   assert.deepEqual(tieng(), ['SFX_Enemy_Hit']);
   g.ctx.creatures = [{ id: 'N', speciesId: 'BS-1', part: 'anchor', state: 'drift', hp: 30 }];
   g.ctx.boss = { state: 'idle', anchors: [{ broken: false }], core: {}, exposed: false };
   tieng();
   g.ctx.boss.state = 'p1';
   g.ctx.creatures[0].hp = 20;
+  g.ctx.events.emit('creature:damage', { id: 'N' });
   assert.deepEqual(tieng().sort(), ['SFX_Anchor_Crack', 'SFX_Enemy_Alert']);
   g.ctx.boss.anchors[0].broken = true;
   g.ctx.boss.state = 'transition';
