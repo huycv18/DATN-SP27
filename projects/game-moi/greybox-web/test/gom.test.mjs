@@ -1,7 +1,7 @@
 // Cổng đóng gói (GD-135): rút gọn mã không đổi nghĩa, hình trùng gộp một lần, file trùng và hình đèn quá cỡ thì dừng.
 import { test, assert, docJson } from './khung.mjs';
 import { rutGon } from '../artifact/rut-gon.mjs';
-import { gopTrung, soatTrung, soatDen } from '../artifact/soat-hinh.mjs';
+import { gopTrung, gopNho, soatTrung, soatDen } from '../artifact/soat-hinh.mjs';
 
 test('rút gọn mã: chạy ra cùng kết quả, giữ chuỗi, biểu thức chính quy và chỗ xuống dòng thay chấm phẩy', () => {
   const ma = `// chú thích
@@ -40,6 +40,17 @@ test('hình trùng: cùng cảnh lấy một tên, khác cảnh vào gói chung 
   assert.equal(moi.images.e.file, 'thieu.webp');
   assert.deepEqual(moi.icons, bang.icons);
   assert.equal(JSON.stringify(bang), cu);
+});
+
+test('hình nhỏ dồn vào canh/nho và vẫn trỏ đúng file nguồn, hình to, hình phòng và hình màn giữ nguyên chỗ', () => {
+  const co = { 'n.webp': 10, 'B/m.webp': 10, 'B/m2.webp': 10, 'to.webp': 2e4, 'p.webp': 10, 'man.webp': 10 };
+  const docCo = (t) => (co[t] ? Buffer.alloc(co[t], t === 'B/m2.webp' ? 'B/m.webp' : t) : null);
+  const b = { images: { a: { type: 'sprite', file: 'n.webp' }, b: { type: 'block', top: 'B/m.webp', side: 'to.webp' }, c: { type: 'sprite', file: 'B/m2.webp' }, d: { type: 'room', file: 'p.webp' }, e: { type: 'sprite', file: 'man.webp' }, f: { type: 'sprite', file: 'thieu.webp' } }, pictures: { x: 'man.webp' } };
+  const { bangAnh, nguon } = gopNho(gopTrung(b, docCo), docCo);
+  const { images: h, pictures } = JSON.parse(bangAnh);
+  assert.deepEqual([h.a.file, h.b.top, h.b.side, h.c.file, h.d.file, h.e.file, h.f.file, pictures.x], ['canh/nho/n.webp', 'canh/nho/B/m.webp', 'to.webp', 'canh/nho/B/m.webp', 'p.webp', 'man.webp', 'thieu.webp', 'man.webp']);
+  assert.equal(nguon.get(h.a.file), 'n.webp');
+  assert.ok(docCo(nguon.get(h.b.top)));
 });
 
 test('còn file trùng thì đóng gói dừng', () => {

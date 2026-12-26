@@ -8,7 +8,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { rutGon } from './rut-gon.mjs';
-import { gopTrung, soatTrung, soatDen } from './soat-hinh.mjs';
+import { gopTrung, gopNho, soatTrung, soatDen } from './soat-hinh.mjs';
 
 const WEB = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const GAME = resolve(WEB, '..');
@@ -61,7 +61,10 @@ for (const p of code) {
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
   if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
   if (p === 'src/main.mjs') chu = thay(chu, 'const GOI_CANH = false;', 'const GOI_CANH = true;');
-  if (p === 'src/data/chuong-1.mjs') chu = thay(chu, "'../../../config/chuong-1/'", "'../../du-lieu/chuong-1/'");
+  if (p === 'src/data/chuong-1.mjs') { // bộ số luôn đọc đủ một lượt nên dồn vào một file
+    chu = thay(chu, "new URL('../../../config/chuong-1/', import.meta.url)", "fetch(new URL('../../du-lieu/chuong-1.json', import.meta.url), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(`Không đọc được bộ số (${r.status})`); return r.json(); })");
+    chu = thay(chu, 'doc = docMacDinh', 'doc = async (ten) => (await GOC)[ten]');
+  }
   if (p === 'src/ui/kieu.mjs') {
     chu = thay(chu, 'const hinhUi = (ten) => `anh/ui/${ten}.webp`;', `const HINH_UI = ${JSON.stringify(khungCss)};\nconst hinhUi = (ten) => HINH_UI[ten];`);
     chu = chu.replace(/url\((anh\/ui\/dau\/[\w-]+\.webp)\)/g, (_, f) => `url(${nhung(f.slice(4))})`);
@@ -80,7 +83,7 @@ ghi('am-thanh/bo-giong.json', doc(WEB, 'am-thanh/bo-giong.json'));
 
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, JSON.stringify(JSON.parse(doc(GAME, `ban-giao/greybox-web/${t}.json`))));
-for (const b of BANG) ghi(`du-lieu/chuong-1/${b}.csv`, doc(GAME, `config/chuong-1/${b}.csv`));
+ghi('du-lieu/chuong-1.json', JSON.stringify(Object.fromEntries(BANG.map((b) => [b, doc(GAME, `config/chuong-1/${b}.csv`)]))));
 
 ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json'));
 
@@ -89,7 +92,7 @@ const GIU_CO = join(GAME, 'tools/canh/den-giu-co.json');
 if (soatDen(bang.images, existsSync(GIU_CO) ? JSON.parse(readFileSync(GIU_CO, 'utf8')) : {}) === 'cu') console.warn('Hình đèn còn bộ cũ, chặn theo mức cũ (ART-81)');
 // Hình trùng từng byte chỉ gói một lần, bảng trỏ về một tên. Thư mục nguồn giữ nguyên.
 const docHinh = (ten) => (existsSync(join(WEB, 'anh', ten)) ? readFileSync(join(WEB, 'anh', ten)) : null);
-const { bangAnh, nguon } = gopTrung(bang, docHinh);
+const { bangAnh, nguon } = gopNho(gopTrung(bang, docHinh), docHinh);
 ghi('anh/bang-anh.json', bangAnh);
 ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng

@@ -29,6 +29,22 @@ export function gopTrung(bang, doc) {
   return { bangAnh: chu.replace(TEN_HINH, (ca, t) => (doi.has(t) ? JSON.stringify(doi.get(t)) : ca)), nguon };
 }
 
+const NHO = 10e3; // byte. Hình lẻ cỡ này nhiều nhất mà nhẹ nhất: 63 file, chưa tới 0,4 MB
+/** Hình nhỏ của vật ngoài trời luôn nạp cùng một lượt sau Home, nên dồn vào gói canh/nho như gói của một cảnh, cho khỏi chạm trần số file.
+ *  Hình phòng và hình các màn giao diện nằm ngoài, vì chỗ khác gọi thẳng. Nhận và trả cùng dạng với gopTrung. */
+export function gopNho({ bangAnh, nguon }, doc) {
+  const { images, ...khac } = JSON.parse(bangAnh);
+  const tenTrong = (o) => [...JSON.stringify(o).matchAll(TEN_HINH)].map(([, t]) => t);
+  const giu = new Set(tenTrong([khac, Object.values(images).filter((r) => r.type === 'room')]));
+  const doi = new Map();
+  for (const t of new Set(tenTrong(images))) {
+    if (giu.has(t) || t.startsWith('canh/')) continue;
+    const goc = nguon.get(t) ?? t;
+    if (doc(goc)?.length < NHO) doi.set(t, [`canh/nho/${t}`, goc]);
+  }
+  return { bangAnh: bangAnh.replace(TEN_HINH, (ca, t) => (doi.has(t) ? JSON.stringify(doi.get(t)[0]) : ca)), nguon: new Map([...nguon, ...doi.values()]) };
+}
+
 /** ds: [[tên, nội dung]]. Hai file cùng nội dung thì dừng. */
 export function soatTrung(ds) {
   const co = new Map();
