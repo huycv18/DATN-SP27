@@ -205,7 +205,19 @@ const README = (ds) => `# Dữ liệu cho Unity
 | \`csharp/\` | Lớp C# khớp từng file JSON, và \`HandoverJson.cs\` là cách nạp mẫu |
 | \`goc/\` | JSON gốc của map, đúng file bản web đang đọc |
 
-Số nằm trong mã web, chưa vào CSV: \`02_KyThuat/so-trong-ma.csv\`.
+## Số nằm trong mã web, chưa vào CSV
+
+\`02_KyThuat/so-trong-ma.csv\`, trích tự động từ mã nguồn. Lọc \`CanChoUnity\` = \`Có\` trước.
+
+| Cột | Đọc thế nào |
+|---|---|
+| \`CanChoUnity\` | \`Có\`: luật chơi, cảm giác, camera. \`Tham khảo\`: cách vẽ, giao diện. \`Không\`: chỉ phục vụ trình duyệt |
+| \`Loai\` | \`hằng số\`: số có tên. \`trong công thức\`: số viết thẳng trong biểu thức, mỗi dòng mã một dòng bảng, biểu thức ở \`DoanMa\` |
+| \`YNghia\` | Lời chú thích cạnh số. "Trong hàm:" là lời của cả hàm. \`chưa ghi\` thì đọc \`DoanMa\` và mở \`File\`, \`Dong\` trong \`06_BanWeb/ma-nguon/\` |
+| \`DonVi\` | Trống là chú thích không ghi, đừng đoán |
+| \`Nhan\` | \`chưa ghi\` nghĩa là chưa ai duyệt số đó: làm theo, để dễ đổi, như PROPOSED |
+
+Không có trong bảng này: mức to nhỏ của từng tiếng (ở \`05_AmThanh/bang-am.csv\`), hình khối nhân vật và vũ khí (ở model trong \`04_Hinh/\`).
 
 ## JSON khác bản gốc ở đâu
 
