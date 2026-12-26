@@ -84,7 +84,7 @@ ghi('du-lieu/map-dang-a-ten.json', doc(GAME, 'ban-giao/art/map-dang-a-ten.json')
 
 // Hình: chỉ file có trong bảng, thêm logo
 const GIU_CO = join(GAME, 'tools/canh/den-giu-co.json');
-if (!soatDen(bang.images, existsSync(GIU_CO) ? JSON.parse(readFileSync(GIU_CO, 'utf8')) : null)) console.warn('Cổng hình đèn chưa bật: chưa có bộ hình đèn nửa cỡ (ART-81)');
+if (soatDen(bang.images, existsSync(GIU_CO) ? JSON.parse(readFileSync(GIU_CO, 'utf8')) : {}) === 'cu') console.warn('Hình đèn còn bộ cũ, chặn theo mức cũ (ART-81)');
 // Hình trùng từng byte chỉ gói một lần, bảng trỏ về một tên. Thư mục nguồn giữ nguyên.
 const docHinh = (ten) => (existsSync(join(WEB, 'anh', ten)) ? readFileSync(join(WEB, 'anh', ten)) : null);
 const { bangAnh, nguon } = gopTrung(bang, docHinh);

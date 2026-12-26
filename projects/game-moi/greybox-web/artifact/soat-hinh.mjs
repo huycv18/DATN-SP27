@@ -39,13 +39,15 @@ export function soatTrung(ds) {
   }
 }
 
-const DEN_NUA = 54; // px một u. Vệt đèn mềm, nửa cỡ là đủ (ART-81)
-/** Hình lớp đèn (lop "sang") nét hơn nửa cỡ mà Art không ghi vào giuCo (tools/canh/den-giu-co.json: cảnh -> tên món) thì dừng.
- *  Trả false khi cổng chưa bật: chưa có danh sách, hoặc chưa hình đèn nào được thu. */
-export function soatDen(images, giuCo) {
+// Mức Art chốt (ART-81). Vệt đèn mềm nên nửa cỡ là đủ. Trước khi Art thay bộ hình thì theo cỡ lớn nhất của bộ cũ.
+const DEN = { moi: { pxPerU: 54, diem: 1e6 }, cu: { pxPerU: 108, diem: 4e6 } };
+/** Hình lớp đèn (lop "sang") lớn quá mức cần thì dừng. giuCo (tools/canh/den-giu-co.json: cảnh -> tên món) là món nét sắc, được giữ 108 px một u.
+ *  Trả 'moi' hay 'cu': đang chặn theo mức nào. Có một hình nửa cỡ là theo mức mới. */
+export function soatDen(images, giuCo = {}) {
   const den = Object.entries(images).filter(([, r]) => r.lop === 'sang');
-  if (!giuCo || !den.some(([, r]) => r.pxPerU <= DEN_NUA)) return false;
-  const to = den.filter(([ten, r]) => !(r.pxPerU <= DEN_NUA) && !giuCo[r.room]?.includes(ten.split('|').pop()));
-  if (to.length) throw new Error(`${to.length} hình đèn lớn quá mức cần (${DEN_NUA} px một u), xuất lại bằng xuat.mjs --den-nua-co hoặc ghi vào den-giu-co.json: ${to.map(([ten]) => ten).join('; ')}`);
-  return true;
+  const bo = den.some(([, r]) => r.pxPerU <= DEN.moi.pxPerU) ? 'moi' : 'cu';
+  const { pxPerU, diem } = DEN[bo];
+  const to = den.filter(([ten, r]) => !(r.pxPerU <= (giuCo[r.room]?.includes(ten.split('|').pop()) ? DEN.cu.pxPerU : pxPerU)) || r.px?.[0] * r.px?.[1] > diem);
+  if (to.length) throw new Error(`${to.length} hình đèn lớn quá mức cần (${pxPerU} px một u, ${diem} điểm). Xuất lại bằng xuat.mjs --den-nua-co, món nét sắc thì ghi vào den-giu-co.json: ${to.map(([ten, r]) => `${ten} ${r.pxPerU} px, ${r.px}`).join('; ')}`);
+  return bo;
 }

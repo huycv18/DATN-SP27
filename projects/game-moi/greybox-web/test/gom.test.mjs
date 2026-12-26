@@ -47,14 +47,17 @@ test('còn file trùng thì đóng gói dừng', () => {
   soatTrung([['a', 'x'], ['b', 'y']]);
 });
 
-test('hình đèn quá cỡ thì dừng, trừ món Art giữ cỡ. Bộ hình chưa thu thì cổng chưa bật', () => {
-  const den = (pxPerU, room = 'C1') => ({ lop: 'sang', pxPerU, room });
+test('hình đèn quá cỡ thì dừng, trừ món Art giữ cỡ. Bộ hình chưa thu thì theo mức cũ', () => {
+  const den = (pxPerU, px = [500, 500], room = 'C1') => ({ lop: 'sang', pxPerU, px, room });
   const giu = { C1: ['Đèn nét'] };
-  assert.equal(soatDen({ 'C1|sang|0|Đèn to': den(108) }, giu), false);
-  assert.equal(soatDen({ 'C1|sang|0|Đèn to': den(54) }, null), false);
-  assert.equal(soatDen({ 'C1|sang|0|Đèn nét': den(108), 'C1|sang|1|Đèn mềm': den(54), 'C1|san|2|Sàn': { lop: 'san', pxPerU: 108, room: 'C1' } }, giu), true);
-  assert.throws(() => soatDen({ 'C1|sang|0|Đèn to': den(108), 'C1|sang|1|Đèn mềm': den(54) }, giu), /Đèn to/);
-  assert.throws(() => soatDen({ 'C2|sang|0|Đèn nét': den(108, 'C2'), 'C1|sang|1|Đèn mềm': den(54) }, giu), /C2/);
+  const mem = { 'C1|sang|1|Đèn mềm': den(54, [1100, 782]) };
+  assert.equal(soatDen({ 'C1|sang|0|Đèn to': den(108, [2201, 1565]) }, giu), 'cu');
+  assert.throws(() => soatDen({ 'C1|sang|0|Đèn to': den(108, [2100, 2000]) }), /Đèn to/);
+  assert.equal(soatDen({ ...mem, 'C1|sang|0|Đèn nét': den(108), 'C1|san|2|Sàn': { lop: 'san', pxPerU: 108, px: [3000, 3000], room: 'C1' } }, giu), 'moi');
+  assert.throws(() => soatDen({ ...mem, 'C1|sang|0|Đèn to': den(108) }, giu), /Đèn to/);
+  assert.throws(() => soatDen({ ...mem, 'C2|sang|0|Đèn nét': den(108, [9, 9], 'C2') }, giu), /C2/);
+  assert.throws(() => soatDen({ ...mem, 'C1|sang|0|Đèn nét': den(108, [1100, 1000]) }, giu), /Đèn nét/);
+  assert.throws(() => soatDen({ ...mem, 'C1|sang|0|Đèn lạ': { lop: 'sang', room: 'C1' } }, giu), /Đèn lạ/);
 });
 
 test('bảng hình đang có: gộp xong không còn hai tên một nội dung', async () => {
