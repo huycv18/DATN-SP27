@@ -61,6 +61,7 @@ Việc còn lại, theo thứ tự nên làm:
 Bẫy khi đo:
 
 - Edge ẩn tự bóp nhịp còn 30 rồi 1 khung mỗi giây, hoặc coi trang là bị che. Bật `Emulation.setFocusEmulationEnabled` và thêm `--disable-gpu-vsync --disable-frame-rate-limit`.
+- Nhịp khung thật chỉ đo được bằng cửa sổ Edge hiện, thêm `--guest --disable-sync` để hộp đồng bộ tài khoản không che trang. Máy Lead: 144 hình mỗi giây. Số nhịp đo ở Edge ẩn không dùng để kết luận.
 - App Claude mất card thì mọi trang trong app không có WebGL. Xem dòng lệnh của tiến trình gpu-process: `--use-gl=disabled --gpu-recent-crash-count=3`.
 - Đổi model, bộ đồ hay dáng đi thì chụp lại hình 2D dự phòng: `tools/nhan-vat-3d/chup-2d.mjs`, rồi chạy `tools/nhan-vat-3d/kiem-du-phong.mjs`.
 

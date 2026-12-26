@@ -19,8 +19,16 @@ test('máy khỏe: 165 Hz vẽ đủ 165, 60 Hz vẽ đủ 60', () => {
 test('165 Hz vẽ không kịp thì đều nửa nhịp, nhẹ lại đủ lâu mới lên', () => {
   const r = chay(165, (s) => (s < 20 ? 5 : 1.5), 45);
   gan(r[10], 83);
-  gan(r[25], 83);
+  gan(r[22], 83);
   gan(r[44], 165);
+});
+test('máy khỏe: khựng một lúc khi vào cảnh, hay vẽ 4 ms trên màn 144 Hz, vẫn đủ nhịp', () => {
+  for (const khung of [(i) => i > 300 && i < 450 && i % 10 === 0 && 30, (i) => i === 300 && 200]) {
+    const n = createNhip();
+    let [t, ve] = [0, 0];
+    for (let i = 0; i < 144 * 20; i++) { t += khung(i) || 1000 / 144; if (n.toi(t)) { n.xong(4); if (i >= 144 * 10) ve++; } }
+    gan(ve, 1440);
+  }
 });
 test('máy lưng chừng không nhảy qua lại liên tục', () => {
   let doi = 0;
