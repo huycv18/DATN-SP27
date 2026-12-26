@@ -87,7 +87,7 @@ async function main() {
   const GOI_CANH = false;
   const goi = new Map();
   let moCong;
-  let coiCong = true; // còn che kín bởi splash
+  let coiCong = true; // còn che kín bởi splash. Home cũng che kín: vẽ cảnh bên dưới thì hình của nó đẩy hình trạm vừa tải ra khỏi kho
   const cong = new Promise((xong) => { moCong = xong; }); // Home và trạm tải trước, hình của bến và Cinder đợi sau (GD-134)
   const noiHinh = async (file) => {
     if (!/^canh\/(KH01|HUB)-/.test(file)) await cong;
@@ -307,7 +307,7 @@ async function main() {
       if (overview) Object.assign(eye, fitAll(ctx.map));
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
-      noiSuy.ve(t, () => renderer.draw({ cheKin: coiCong, camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
+      noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
       lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
       nhip.xong(performance.now() - now);
       amThanh.cap();
@@ -331,10 +331,13 @@ async function main() {
   requestAnimationFrame(frame);
   goc?.classList.toggle('tinh', giamChuyenDong());
   splash.theo('phong', document.fonts?.load('600 20px Montserrat'));
-  splash.du().then(() => {
-    if (!khongHome) for (const e of images.all(`tram:${canhDau()[1]}`)) if (e.room.lop === 'ngoai') nong.cho(e.tho); // tải kế tiếp, trước bến và Cinder
+  splash.du().then(async () => {
+    // Phần ngoài vách của trạm về đủ rồi mới tới bến và Cinder, để bấm vào chơi ngay không phải chờ. Quá 4 giây thì thôi.
+    const hub = khongHome ? [] : images.all(`tram:${canhDau()[1]}`).filter((e) => e.room.lop === 'ngoai');
+    for (let i = 0; i < 80 && hub.map((e) => nong.cho(e.tho)).some(Boolean); i++) await new Promise((r) => { setTimeout(r, 50); });
     coiCong = false;
     moCong();
+    if (!khongHome) for (const canh of ['BEN-EMBER', 'mon']) noiHinh(`canh/${canh}/x`).catch(() => {}); // chỗ ra ngoài đầu tiên: tải sẵn gói, chưa giải nén
   });
   splash.xong(() => document.querySelectorAll('.ui-mo-dau img')).catch(console.error);
   // Để xem số đo từ console.
