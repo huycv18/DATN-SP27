@@ -168,7 +168,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
 export const nong = createNong();
 
 /** Canvas phụ làm từ một hình (viền, bản pha màu đêm): giữ theo MB, lâu không vẽ thì thả. Để WeakMap tự lo thì không kịp, vì trình duyệt không tính phần nằm trên card. */
-export function createPhu({ tran = 70e6, gio = () => performance.now() } = {}) {
+export function createPhu({ tran = 45e6, gio = () => performance.now() } = {}) {
   const theo = new WeakMap(); // hình -> Map khóa -> dòng
   const xepLuc = new Set(); // dùng gần nhất nằm cuối
   let tong = 0;
