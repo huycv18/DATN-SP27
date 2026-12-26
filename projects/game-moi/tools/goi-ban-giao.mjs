@@ -132,7 +132,7 @@ const hinhCanGiu = (p, icon) => !/\.(webp|png|jpg)$/.test(p) || p.startsWith('gr
 
 const DOC_WEB = `# Bản web
 
-Bản chơi được là bản 130. Mã nguồn mới hơn một chút, có thêm thanh Nhạc trong Cài đặt (commit bd92eba3 của kho thiết kế).
+Bản chơi được là bản 130. Mã nguồn mới hơn hai chỗ: Cài đặt có thanh Nhạc, và Kho hiện hình hai bản thiết kế súng.
 
 | Thứ | Là gì |
 |---|---|
