@@ -66,9 +66,13 @@ export function tachHinh(co, rong, cao) {
 }
 export const soCot = (rong) => Math.ceil(rong / O);
 
+/** Gói một canvas liền thành hình một mảnh, để đổi hay thả canvas bên trong mà nơi dùng không hay. */
+export const goiHinh = (canvas, close) => ({ width: canvas.width, height: canvas.height, canvas, manh: [[0, 0, canvas.width, canvas.height, 0, 0]], close });
+
 /** Dán một hình, liền hay đã tách, vào khung x, y, w, h. */
 export function dan(g, hinh, x, y, w, h) {
   if (!hinh.manh) { g.drawImage(hinh, x, y, w, h); return; }
+  if (hinh.manh.length === 1 && hinh.manh[0][2] === hinh.width && hinh.manh[0][3] === hinh.height) { g.drawImage(hinh.canvas, x, y, w, h); return; } // còn nguyên tấm
   const [kx, ky] = [w / hinh.width, h / hinh.height];
   for (const [sx, sy, sw, sh, dx, dy] of hinh.manh) g.drawImage(hinh.canvas, sx, sy, sw, sh, x + dx * kx, y + dy * ky, sw * kx, sh * ky);
 }

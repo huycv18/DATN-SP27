@@ -54,8 +54,15 @@ export function createPainter(g, makeCanvas) {
   // Khung này hết giờ thì lấy bản có mức tối gần nhất, chưa có bản nào thì hình rỗng: để trống một hai khung chứ không chớp sáng giữa đêm.
   let rong = null;
   const gan = (cac, level) => cac.filter(Number.isFinite).sort((a, b) => Math.abs(a - level) - Math.abs(b - level))[0];
+  const YEN = 3000; // ms không cần mức tối nào mới thì coi là đêm đã ổn định
   function tinted(img, level) {
-    if (!level) return img;
+    if (!level) {
+      const cua = img.manh && tintedBy.get(img);
+      if (cua) cua.tu = performance.now(); // bản gốc còn đang dùng
+      if (!img.mat) return img;
+      nong.layGoc(img);
+      return cua.get(gan([...cua.keys()], 0));
+    }
     if (!nong.cua(img)) {
       const co = phu.lay(img, level, () => hang.lam(() => phaDem(img, level)));
       if (co) return co;
@@ -65,12 +72,14 @@ export function createPainter(g, makeCanvas) {
     let cua = tintedBy.get(img); // hình cảnh do kho giữ: bản pha màu thả cùng lúc với nó
     if (!cua) tintedBy.set(img, cua = new Map());
     if (!cua.has(level)) {
+      if (img.mat) { nong.layGoc(img); return cua.get(gan([...cua.keys()], level)); }
       const canvas = hang.lam(() => phaDem(img, level));
       if (!canvas) return cua.get(gan([...cua.keys()], level)) ?? (rong ??= makeCanvas(1, 1));
       if (cua.size > 3) for (const [l, c] of cua) { cua.delete(l); const v = c.canvas ?? c; v.width = v.height = 0; } // đổi ngày đêm thì bỏ bộ cũ
       cua.set(level, canvas);
+      cua.tu = performance.now();
       nong.kem(img, canvas.canvas ?? canvas);
-    }
+    } else if (img.manh && !img.mat && performance.now() - cua.tu > YEN) nong.thaGoc(img); // đêm chỉ cần bản pha màu (GD-130)
     return cua.get(level);
   }
   const place = (cam) => {

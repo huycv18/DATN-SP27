@@ -380,3 +380,26 @@ test('hình và canvas phụ 20 giây không vẽ thì thả, dù kho chưa đ�
   for (; nay < 24000; nay += 1000) nong(tram);
   assert.deepEqual([dong, vien.width, phu.tong(), nong.tong()], [['bay'], 0, 0, 40000]);
 });
+
+test('đêm đã ổn định thì thả hình gốc, sang ngày thì nạp lại và trong lúc chờ vẫn có hình', async () => {
+  const { goiHinh } = await import('../src/render/ghep-hinh.mjs');
+  const { createNong } = await import('../src/render/nong.mjs');
+  const mo = () => { const c = { width: 100, height: 100 }; return goiHinh(c, () => { c.width = c.height = 0; }); };
+  let lam = 0;
+  const nong = createNong({ laHinh: () => true, tran: () => 1e9, gio: () => 0, trong: () => ({ width: 1 }), tao: async () => { lam++; return mo(); } });
+  const tho = { width: 100, height: 100, tai() {} };
+  nong.lay(tho);
+  await null; await null;
+  const ban = nong.lay(tho);
+  nong.kem(ban, { width: 100, height: 100 }); // bản pha đêm
+  assert.equal(nong.tong(), 80000);
+  nong.thaGoc(ban);
+  nong.thaGoc(ban);
+  assert.deepEqual([nong.tong(), ban.mat, ban.width, ban.canvas.width, nong.lay(tho) === ban], [40000, true, 100, 0, true]);
+  nong.layGoc(ban);
+  nong.layGoc(ban);
+  await null; await null;
+  assert.deepEqual([lam, nong.tong(), ban.mat, ban.canvas.width], [2, 80000, false, 100]);
+  nong.layGoc(ban);
+  assert.equal(lam, 2, 'còn hình gốc thì không nạp lại');
+});

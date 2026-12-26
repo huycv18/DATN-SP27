@@ -20,6 +20,7 @@ const BEN = 'BEN-EMBER';
 const THUA = ['C2', 'C3', 'C5', 'C6', 'C7']; // phòng có hình trống gần nửa: chỉ giữ phần có nét. Phòng có lớp sâu thì đừng thêm, lớp đó làm mờ cả tấm
 const muon = (entry) => {
   if (entry.type === 'room' && (entry.room.lop === 'sang' || THUA.includes(entry.room.id))) entry.img.tach = true; // lớp đèn phủ cả phòng mà chỉ có nét ở vài chỗ
+  else if (entry.type === 'room' && ['san', 'L1'].includes(entry.room.lop) && !/^(HUB|KH)/.test(entry.room.id)) entry.img.goi = true; // ngoài trời ban đêm: có bản pha màu rồi thì thả được bản gốc (dan.mjs)
   return muonHinh(entry);
 };
 const muonHinh = (entry) => (entry.type === 'room' ? Object.defineProperty({ ...entry, tho: entry.img, rong: entry.img.width, cao: entry.img.height }, 'img', { get() { return nong.lay(this.tho); }, enumerable: true }) : entry);

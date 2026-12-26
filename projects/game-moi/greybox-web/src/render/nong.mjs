@@ -3,7 +3,7 @@
 import { chatLuong } from '../data/cai-dat.mjs';
 import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
-import { danhDau, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
+import { danhDau, goiHinh, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
 
 const TRAN = { nhe: 150e6, vua: 180e6, dep: 180e6 }; // byte, theo Chất lượng hình. Hình đang vẽ vượt mức này thì vẫn giữ đủ, chỉ thả hình đã thôi vẽ
 const NGHI = 1500; // ms không vẽ tới mới được thả
@@ -29,22 +29,22 @@ async function tuFile(img) {
   const file = chu ? new Blob([giaiMa(chu)], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
   // Nhẹ máy: hình cảnh còn nửa cỡ mỗi chiều, bộ nhớ còn một phần tư. Chỉ hình bối cảnh, vì khung của nó tính theo cỡ gốc trong bảng.
   const nho = img.tai && chatLuong() === 'nhe' && { resizeWidth: Math.ceil(img.width / 2), resizeHeight: Math.ceil(img.height / 2), resizeQuality: 'high' };
-  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img.tach);
+  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img.tach, img.goi);
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.
 // Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải qua hàng chờ chung, để không khựng khung vẽ.
 const DAI = 128; // px cao mỗi dải
 let nhap = null;
-const lenCard = (ban, tach) => new Promise((ok, hong) => {
-  const viec = tungPhan(chep(ban, tach));
+const lenCard = (ban, tach, goi) => new Promise((ok, hong) => {
+  const viec = tungPhan(chep(ban, tach, goi));
   hang.xep(() => {
     try { if (viec.tiep()) return true; ok(viec.het()); } catch (e) { hong(e); } // một hình hỏng không chặn các hình sau
     return false;
   }, { gap: true });
 });
 // tach: hình có thể trống nhiều thì đọc hết các dải trước, bỏ phần trống rồi mới chép.
-function* chep(ban, tach) {
+function* chep(ban, tach, goi) {
   const { width, height } = ban;
   const canvas = document.createElement('canvas');
   const close = () => { canvas.width = canvas.height = 0; };
@@ -64,7 +64,7 @@ function* chep(ban, tach) {
     yield;
   }
   ban.close();
-  if (!tach) return Object.assign(canvas, { close });
+  if (!tach) return goi ? goiHinh(canvas, close) : Object.assign(canvas, { close });
   const to = tachHinh(co, width, height) ?? { rong: width, cao: height, manh: [[0, 0, width, height, 0, 0]] };
   g = mo(to.rong, to.cao);
   for (const [sx, sy, w, h, x, y] of to.manh) {
@@ -98,6 +98,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       bo(img, o);
     }
   };
+  const nghe = (img, o) => (o.ban.canvas ?? o.ban).addEventListener?.('contextlost', () => bo(img, o)); // card khởi động lại thì canvas trắng, làm lại từ file
   let lucDon = 0;
   const donLau = (nay) => {
     lucDon = nay;
@@ -118,7 +119,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       kho.set(img, o);
       return o.ban ?? img;
     }
-    kho.set(img, o = { ban: null, byte: img.width * img.height * 4, luc: nay, bo: false, hong: false, kem: [] });
+    kho.set(img, o = { img, ban: null, byte: img.width * img.height * 4, luc: nay, bo: false, hong: false, kem: [] });
     tong += o.byte;
     don(nay);
     tao(img).then((ban) => { if (o.bo) ban.close?.(); else {
@@ -127,7 +128,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy và bản bỏ chỗ trống nhỏ hơn cỡ gốc
       o.ban = ban;
       cuaBan.set(ban, o);
-      (ban.canvas ?? ban).addEventListener?.('contextlost', () => bo(img, o)); // card khởi động lại thì canvas trắng, làm lại từ file
+      nghe(img, o);
     } }, () => {
       o.hong = true; // thẻ img thì vẽ hình gốc, hình chưa tải thì để trống rồi 5 giây sau thử lại
       if (img.tai) setTimeout(() => bo(img, o), 5000);
@@ -152,6 +153,31 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     o.byte += b;
     tong += b;
     return true;
+  };
+  /** Thả điểm ảnh gốc của một hình đã có bản pha màu. Hình vẫn còn trong kho, ban.mat báo là chưa vẽ thẳng được. */
+  nong.thaGoc = (ban) => {
+    const o = cuaBan.get(ban);
+    if (!o || o.bo || !ban.manh || ban.mat) return;
+    const b = ban.canvas.width * ban.canvas.height * 4;
+    o.byte -= b;
+    tong -= b;
+    ban.mat = true;
+    ban.close();
+  };
+  /** Xin lại điểm ảnh gốc đã thả, làm qua hàng chờ như lúc nạp lần đầu. */
+  nong.layGoc = (ban) => {
+    const o = cuaBan.get(ban);
+    if (!o || o.bo || !ban.mat || o.dangLai) return;
+    o.dangLai = true;
+    tao(o.img).then((moi) => {
+      o.dangLai = false;
+      if (o.bo) { moi.close?.(); return; }
+      Object.assign(ban, { canvas: moi.canvas, close: moi.close, mat: false });
+      const b = moi.canvas.width * moi.canvas.height * 4;
+      o.byte += b;
+      tong += b;
+      nghe(o.img, o);
+    }, () => { setTimeout(() => { o.dangLai = false; }, 5000); });
   };
   /** Hình này do kho giữ. */
   nong.cua = (ban) => cuaBan.has(ban);

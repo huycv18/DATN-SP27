@@ -75,7 +75,7 @@ export function chonDong(ds, tam, thay) {
 }
 
 const NUONG = 90e6; // byte cho các bản mờ của lớp sâu
-const AM = 350; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất hơn nửa giây mới tới
+const AM = 550; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất gần một giây mới tới. 350 thì bay nhanh còn trống 0,2 giây
 const GAN_CUA = 25; // u, tới gần cửa vào hay ra Cinder chừng này thì chuẩn bị hình bên kia
 const GAN_PHONG = 10; // u, còn cách phòng kế chừng này thì chuẩn bị hình của nó, gần hai giây bay
 const GAN_TRAM = 15; // u, bay về gần cửa khí chừng này thì nạp lại hình trạm
