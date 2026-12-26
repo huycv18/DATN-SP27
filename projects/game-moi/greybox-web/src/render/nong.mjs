@@ -106,7 +106,7 @@ function* chep(ban, tach, goi) {
   if (!tach) return goi ? goiHinh(canvas, close) : Object.assign(canvas, { close });
   const to = tachHinh(co, width, height) ?? { rong: width, cao: height, manh: [[0, 0, width, height, 0, 0]] };
   g = mo(to.rong, to.cao);
-  for (const [sx, sy, w, h, x, y] of to.manh) {
+  for (const [sx, sy, w, h, x, y] of to.chep ?? to.manh) {
     for (const [y0, cao, diem] of dai) {
       const [tren, duoi] = [Math.max(y, y0), Math.min(y + h, y0 + cao)];
       if (tren < duoi) { g.putImageData(diem, sx - x, sy - y + y0, x, tren - y0, w, duoi - tren); yield; }

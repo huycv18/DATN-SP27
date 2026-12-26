@@ -374,6 +374,27 @@ test('tách hình theo khe trống: đủ mọi điểm có nét, mảnh không 
   assert.ok(tach > 20, `chỉ ${tach} hình được tách`);
 });
 
+test('vách nằm chéo vẫn cắt được, mép cắt rơi đúng điểm ảnh chẵn và lấy đúng phần hình', async () => {
+  const { soCot, danhDau, tachHinh, dan } = await import('../src/render/ghep-hinh.mjs');
+  const [rong, cao] = [1000, 700];
+  const diem = new Uint32Array(rong * cao);
+  for (let y = 0; y < cao; y++) for (let x = 0; x < rong; x++) if (Math.abs(y - x * 0.6) < 30) diem[y * rong + x] = 0xff000001;
+  const co = new Uint8Array(soCot(rong) * soCot(cao));
+  danhDau(co, soCot(rong), diem, rong, 0);
+  const to = tachHinh(co, rong, cao);
+  assert.ok(to.rong * to.cao < rong * cao * 0.4, 'không có hàng hay cột trống nào mà tờ còn dưới bốn phần mười');
+  const [x, y, k, net] = [10.3, -4.7, 0.877, 0.75]; // chỗ lẻ, co lẻ, khung vẽ thấp hơn màn
+  const ve = [];
+  const g = { getTransform: () => ({ a: net, b: 0, c: 0, d: net, e: 0, f: 0 }), drawImage: (_, ...a) => ve.push(a) };
+  dan(g, { width: rong, height: cao, canvas: {}, manh: to.manh }, x, y, rong * k, cao * k);
+  assert.equal(ve.length, to.manh.length);
+  ve.forEach(([sx, sy, sw, sh, dx, dy, dw, dh], i) => {
+    const [mx, my, , , gx, gy] = to.manh[i];
+    for (const [v, goc] of [[dx, x], [dx + dw, x + rong * k], [dy, y], [dy + dh, y + cao * k]]) assert.ok(Math.abs(v - goc) < 1e-6 || Math.abs(v * net - Math.round(v * net)) < 1e-6, 'mép lưng chừng điểm ảnh');
+    assert.ok(Math.abs(x + (sx - mx + gx) * k - dx) < 1e-6 && Math.abs(y + (sy - my + gy) * k - dy) < 1e-6 && Math.abs(sw * k - dw) < 1e-6 && Math.abs(sh * k - dh) < 1e-6, 'lấy lệch hình');
+  });
+});
+
 test('hình và canvas phụ 20 giây không vẽ thì thả, dù kho chưa đầy', async () => {
   const { createNong, createPhu } = await import('../src/render/nong.mjs');
   let nay = 0;

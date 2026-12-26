@@ -17,9 +17,10 @@ export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) &&
  *  Bảng có ghi cỡ (px) thì tho chỉ là { width, height, tai }: chưa tải gì cho tới lúc vẽ. Giữ sẵn thẻ img của cả nghìn hình đã tốn gần 0,7 GB. */
 const TRUOC_CUA = 'tram:KH02'; // đang đứng ở khoang Cửa khí thì chuẩn bị luôn hình của bến, chỗ ra ngoài đầu tiên
 const BEN = 'BEN-EMBER';
-const THUA = ['C2', 'C3', 'C5', 'C6', 'C7']; // phòng có hình trống gần nửa: chỉ giữ phần có nét. Phòng có lớp sâu thì đừng thêm, lớp đó làm mờ cả tấm
+// Hình có nhiều chỗ trống thì chỉ giữ phần có nét. Trừ: lớp sâu bị làm mờ cả tấm, hình quay vẽ nghiêng nên lộ mép cắt, và vách ngoài trời vì bản đêm của nó thêm mép sáng theo chiều cao cả hình.
+const catDuoc = ({ id, lop, quay }) => !quay && !/^(HUB|KH)/.test(id) && (['san', 'ngoai', 'L0'].includes(lop) || (lop === 'L1' && /^C\d/.test(id)));
 const muon = (entry) => {
-  if (entry.type === 'room' && (entry.room.lop === 'sang' || THUA.includes(entry.room.id))) entry.img.tach = true; // lớp đèn phủ cả phòng mà chỉ có nét ở vài chỗ
+  if (entry.type === 'room' && (entry.room.lop === 'sang' || catDuoc(entry.room))) entry.img.tach = true; // lớp đèn phủ cả phòng mà chỉ có nét ở vài chỗ
   else if (entry.type === 'room' && ['san', 'L1'].includes(entry.room.lop) && !/^(HUB|KH)/.test(entry.room.id)) entry.img.goi = true; // ngoài trời ban đêm: có bản pha màu rồi thì thả được bản gốc (dan.mjs)
   if (entry.type === 'room' && entry.room.lop === 'san') entry.img.san = true; // giải nén trước các hình khác (nong.mjs)
   return muonHinh(entry);
