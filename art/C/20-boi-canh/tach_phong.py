@@ -139,14 +139,15 @@ def soi(ma, ra):
 
 
 def bo_den_rong(n, o=1024):
-    """Lớp đèn không điểm nào sáng từ 1 trên 255 thì bỏ (trả None). Lớp lớn bị công cụ xuất cắt ô 1024 px: ô nào không sáng thì xóa sạch để khỏi đẻ file rỗng."""
-    a = np.asarray(n["anh"]).copy(); sang = a[..., :3].max(2) * (a[..., 3] / np.float32(255)) >= 1
-    if not sang.any(): return None
-    if sang.size >= 4e6:
-        for y in range(0, a.shape[0], o):
-            for x in range(0, a.shape[1], o):
-                if not sang[y:y + o, x:x + o].any(): a[y:y + o, x:x + o] = 0
-    return {**n, "anh": Image.fromarray(a)}
+    """Lớp đèn chỉ sáng tới 1 trên 255 thì bỏ (trả None): mắt không thấy, nén xong thành file rỗng. Lớp lớn bị công cụ xuất cắt ô 1024 px tính từ góc hình, nên ô nào như vậy cũng xóa sạch."""
+    a, x, y = np.asarray(n["anh"]).copy(), n["x"], n["y"]
+    while True:
+        ys, xs = np.nonzero(a[..., 3])
+        if not len(ys): return None
+        a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; x += int(xs.min()); y += int(ys.min()); sang = a[..., :3].max(2) * (a[..., 3] / np.float32(255)) > 1; h, w = sang.shape; b = o if h * w >= 4e6 else max(h, w)
+        bo = [z for v in range(0, h, b) for u in range(0, w, b) for z in [np.s_[v:v + b, u:u + b]] if a[z][..., 3].any() and not sang[z].any()]
+        if not bo: return {**n, "anh": Image.fromarray(a), "x": x, "y": y}
+        for z in bo: a[z] = 0      # bỏ xong góc hình có thể dời, nên tính lại ô
 
 
 def dung(ma, ra, soi_=None):

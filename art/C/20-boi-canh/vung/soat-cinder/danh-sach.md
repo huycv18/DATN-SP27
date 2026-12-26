@@ -4,6 +4,17 @@ Soát 2026-12-26, chưa sửa gì. Nguồn: 26 khung 1920 x 1080 ghép ngoài ga
 
 Tọa độ là (x; z) theo u. Tọa độ và ước công đọc bằng mắt, sai số khoảng 0,5 u. Mốc so công: C6 tốn 1 hàm vá riêng và 1 lượt dựng khoảng 1,5 phút. **Nhỏ**: sửa vài mặt nạ. **Vừa**: bằng khoảng nửa C6. **Lớn**: bằng C6 hoặc hơn.
 
+## Tình trạng (2026-12-26, bản 118)
+
+- **Đã sửa, đã soi trong game:** N1, N2, N3, N4, N6, V1, V5, V6, V8, V9, L4, L6, phần C6 của V4.
+- **Hạ xuống vừa:** N5b (đầu bắc khối sập), trong game còn thấy nhưng chìm trong tối. Art Lead đồng ý.
+- **Còn lại cho bản 119:** N5a, N5b, V2, V3, phần C5 của V4, V7, L1, L2, L3, L5, L7, và hai lỗi mới dưới đây.
+
+| Mã | Phòng | Chỗ | Lỗi | Xác nhận | Sửa ở lớp | Công | Ảnh |
+|---|---|---|---|---|---|---|---|
+| V10 | C5 | Trong lòng cửa D1 khi mở, bên trái (27; 12) | Một tấm cong mờ còn sót, nhìn từ C2 | game | C5 nền hoặc PH-C5_tru-tay, chưa dò | Nhỏ | `../c2-118/D1-sau.webp` |
+| L8 | C5 | Cạnh trụ phải D1 (34; 12), D1 mở | Đốm vàng nhỏ sáng trên sàn, thấy từ C2, C5, C6. Có thể là phần đốm cam đã ghi ở V3 | game | C5, chưa dò | Nhỏ | `../c2-118/D1-sau.webp` |
+
 ## Nặng
 
 | Mã | Phòng | Chỗ | Lỗi | Xác nhận | Sửa ở lớp | Công | Ảnh |
