@@ -52,7 +52,7 @@ export const KE = [
 const SINH = [
   ['03_DuLieu/json', 'Dev 6'], ['03_DuLieu/csharp', 'Dev 6'], ['04_Hinh/AssetManifest.csv', 'Art Lead'], ['04_Hinh/SceneLayout.csv', 'Art Lead'], ['04_Hinh/dung-canh.md', 'Art Lead'],
   ['05_AmThanh/bang-am.csv', 'Dev 1'], ['05_AmThanh/README.md', 'Dev 1'],
-  ['06_BanWeb/ma-nguon', 'Dev 6'], ['07_NhatKy/lich-su-commit.txt', 'Dev 6'], ['08_ThamKhao/Concept', 'Art Lead'], ['08_ThamKhao/man', 'Art Lead'], ['08_ThamKhao/video', 'Art Lead'],
+  ['06_BanWeb/ma-nguon', 'Dev 6'], ['07_NhatKy/lich-su-commit.txt', 'Dev 6'], ['08_ThamKhao/Concept', 'Art Lead'], ['08_ThamKhao/man', 'Art Lead'],
 ];
 const CUA_ART = ['04_Hinh', '08_ThamKhao']; // script này không ghi, không xóa
 const CUA_TOI = ['01_ThietKe', '02_KyThuat', '03_DuLieu', '05_AmThanh', '06_BanWeb', '07_NhatKy'];
