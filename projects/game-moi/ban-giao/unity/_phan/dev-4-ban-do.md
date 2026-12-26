@@ -67,8 +67,6 @@ Unity không cần chép cách làm sàn ô 2 px. Dùng collider hoặc NavMesh,
 
 Chỗ đứng của người được cứu: chưa cứu thì không hiện. Cứu xong (Ingrid mốc C1.4, Linh mốc C1.6) thì đứng cạnh buồng của mình ở KH01. Sửa xong khoang phụ trách (KH05, KH06) thì về khoang. Người đứng nghỉ, thỉnh thoảng làm một động tác, hai lần cách nhau 6 tới 14 giây.
 
-Chưa rõ: Trung tâm sáng đèn từ lúc Xưởng chạy lại là mã tự đặt, chưa có mốc trong GDD (hỏi GDM).
-
 ## Sửa khoang và mốc truyện
 
 **Làm gì:** người chơi tới khoang hỏng, xem vật liệu, bấm một lần là khoang chạy ngay.
@@ -166,7 +164,7 @@ Màn Kho: nhóm Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư
 |---|---|
 | Luật | `tram-va-cang.md` A6 (T21 tới T25, LOCKED). Giá nâng cấp `kinh-te-tien-trinh.md` 3.2, công thức `vat-pham.md` |
 | Mã web | `src/game/index.mjs`: `keHoach`, `kiemChe`, `che`, `kiemNangCap`, `nangCap`, `apSo`. `src/tools/tram.mjs`: `moXuong` |
-| Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (chỉ số sau nâng cấp). Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
+| Số | `Ingredient.csv` (đầu vào), `UpgradeLevel.csv` (cấp và giá Tally), `ThamSoDon.csv` (Oxy, Cargo, tốc độ sau nâng cấp). Hồi Dash và hệ số Suit sau nâng nằm trong mã: `src/game/so-tam.mjs`. Đầu ra của công thức nằm trong mã: `src/data/so-tam.mjs` (`DAU_RA`, `TRANG_BI`) |
 | Unity đang có | chưa có (theo brief) |
 | Phải làm | Dữ liệu công thức có cả đầu ra, giao dịch chế, chế bù phần thiếu, nâng cấp |
 | Co-op | Host quyết, giao dịch. Vũ khí và dụng cụ của người chế. Nâng cấp Suit, Oxy, Thruster, Cargo chung cả nhóm (T24) |
@@ -202,8 +200,6 @@ Loại công thức làm ở Xưởng (cột `Use`): `Refine`, `Craft`, `Quest`,
 | Thruster | xuất phát | 4,8 lên 5,2 u/s, hồi Dash 1,2 xuống 1,1 s |
 | Suit | xuất phát | trừ Oxy vì đòn và hazard × 0,9 |
 | Trang bị cấp 2 | trong chuyến | `EquipmentLevelStats.csv`, do phần chiến đấu và khai thác giữ |
-
-Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 lên 6.5 u/s", và web hiện đúng câu đó cho người chơi. Số chạy thật là 4,8 lên 5,2. Unity lấy số trong `ThamSoDon.csv`, không lấy chữ `Effect`.
 
 **Ca biên:** thiếu một thứ thì không trừ gì. Chế số lượng lớn: nút tối đa dừng ở 99. Ô 1 của đai đồ luôn là Plasma Tether.
 
@@ -414,7 +410,7 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 
 **Thứ tự hiện:** cảnh chỉ mở khi đang ở trạm, không có màn chuyển đang chạy, và hàng chờ có cảnh. Mỗi lần một cảnh, đọc hết thì lấy ra khỏi hàng, còn thì mở cảnh kế.
 
-**Hộp thoại:** chân dung đứng trên cảnh được làm tối (đen 30%), khung chữ ở đáy. Việt và Niamh đứng bên phải, người khác bên trái. Phím: E, Enter, Space hay bấm bất kỳ đâu sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
+**Hộp thoại:** chân dung đứng trên cảnh phủ màu nền `nen` 30%, khung chữ ở đáy. Việt và Niamh đứng bên phải, người khác bên trái. Phím: E, Enter, Space hay bấm bất kỳ đâu sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 
 **Lời theo trạng thái (Nói chuyện):** mỗi người có danh sách câu theo thứ tự ưu tiên, lấy câu đầu tiên đúng điều kiện và khác câu vừa nói. Một lần bấm một câu.
 

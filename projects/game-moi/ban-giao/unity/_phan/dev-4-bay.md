@@ -21,7 +21,6 @@
 
 | Chỗ | Sai gì | Nên làm |
 |---|---|---|
-| `UpgradeLevel.csv`, hàng `UPG-THR-1`, cột `Effect` | Ghi "6 lên 6.5 u/s", số chạy là 4,8 lên 5,2. Người chơi đọc câu này ở Xưởng | Sửa chữ theo `ThamSoDon.csv` (người giữ config) |
 | `strings/strings.tsv` | Thiếu `VO_ING_04`, `VO_TIK_C18_0` tới `VO_TIK_C18_3`. Câu đang nằm trong `src/data/thoai.mjs` và `cot-truyen.md` | Thêm vào bảng chữ trước khi chuyển Localization |
 | `src/tools/tram.mjs`, `phongMucTieu` | Giá van viết cứng 2000, không đọc `ShopEntry.csv` | Đọc giá từ bảng |
 | Nâng cấp ở Xưởng | Tự tinh chế phần thiếu, không cho xem trước (T23) | Hiện chuỗi chế rồi mới xác nhận |
