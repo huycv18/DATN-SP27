@@ -35810,8 +35810,6 @@
   "UPG-RIF-2": "tam-concept/B/UPG-RIF-2.webp"
  },
  "pictures": {
-  "nguoi-tram:ingrid": "nhan-vat/ingrid-tram.webp",
-  "nguoi-tram:linh": "nhan-vat/linh-tram.webp",
   "KH01:broken": "tam-concept/D/KH01_broken.webp",
   "KH01:repaired": "tam-concept/D/KH01_repaired.webp",
   "KH02": "tam-concept/D/KH02.webp",
@@ -35843,6 +35841,8 @@
   "tram:hong": "ui/tranh/tram-hong.webp",
   "tram:da-sua": "ui/tranh/tram-da-sua.webp",
   "map:nen": "ui/tranh/map-khong-chu.webp",
+  "nguoi-tram:ingrid": "nhan-vat/ingrid-tram.webp",
+  "nguoi-tram:linh": "nhan-vat/linh-tram.webp",
   "the-tram": "ui/tranh/the-tram.webp",
   "toi-giao-thuong": "ui/tranh/toi-giao-thuong.webp",
   "toi-di-dem": "ui/tranh/toi-di-dem.webp",
