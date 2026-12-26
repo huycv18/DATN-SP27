@@ -133,13 +133,15 @@ Việc còn lại, theo thứ tự:
 - Ra lại ngoài và tới cửa Cinder, không card: hình vật rời lớn (ENV-18_v2, ENV-18_v4) bị giải nén lúc vẽ, viền của nó vẽ chồng 8 lần cả tấm, hơn 40 ms một hình.
 - Ra bến: đọc màu nóc ngược từ card 36 tới 70 ms (giờ tính một lần lúc còn trong trạm, vẫn là đọc từ card), tranh nền bản đồ nhỏ 2928x1820 giải nén 21 ms, tấm đệm cuộn bắt đầu lại từ dải đầu vì camera trôi trong màn tối.
 
-Số tạm, chờ bảng chính thức trên gói 122. Có card đo trên mã gần cuối. Không card đo trên mã cuối lúc phiên khác đang chạy Edge:
+Số cuối, áng chừng (Lead 2026-12-26: không cần đo kỹ thêm). Có card đo trên mã gần cuối. Không card đo trên mã cuối lúc phiên khác đang chạy Edge:
 
 | Lúc | Có card, chuyến 1 | Có card, chuyến 2 | Không card, chuyến 1 | Không card, chuyến 2 |
 |---|---|---|---|---|
 | Ra bến Ember | 43 | 33 | 65 | 37 |
 | Bến tới cửa Cinder | 31 | 42 | 77 | 63 |
 | Ra lại ngoài | 47 | 31 | 38 | 42 |
+
+Tech Lead đo ra bến trên gói mới bằng `do-ra-ben.mjs`: có card 28 tới 35 ms, không card 33 ms lúc sáng màn, trước là 67 tới 83. Số 65 ở bảng tính cả màn tối.
 
 1. Không card, ra bến chuyến đầu và tới cửa Cinder còn trên 50. Một phần do trình duyệt trả hình vừa giải nén về luồng chính (việc DecodeImageOnDecoderThread), 16 tới 17 ms một hình, xảy ra ngẫu nhiên ở mọi hình. Đã thử giải nén trong Worker, không bớt.
 2. Bộ nhớ hình lên 280 MB ngày, 287 đêm (đo tới hết khu Xa), trước là 241 và 249 ở bản 119. Nguồn lớn nhất là viền của hình lớn, 60 tới 68 MB: viền nặng bằng chính hình đó. Hướng: giữ viền ở dạng chỉ có mép.
