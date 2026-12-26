@@ -1,5 +1,5 @@
 import { test, assert, duLieu6x4 } from './khung.mjs';
-import { createSongSau, roSau, phanCon, laHo, TRAN_CON } from '../src/render/song-sau.mjs';
+import { createSongSau, roSau, phanCon, laHo, laPhang, TRAN_CON } from '../src/render/song-sau.mjs';
 import { createCamera, DEFAULT_PROJECTION as P } from '../src/core/camera.mjs';
 
 const W = 1920, H = 1080, DT = 0.1;
@@ -126,10 +126,25 @@ test('chỉ sinh đàn khi đường bơi cắt qua chỗ hở, kín thì không
 });
 
 test('mặt nạ vùng hở: bit 1 là kín, ngoài mặt nạ là hở', () => {
-  const ho = { x0: 0, y0: 0, o: 10, cot: 4, hang: 2, bit: btoa(String.fromCharCode(0b00100001)) }; // ô (0,0) và (1,1) kín
+  const ho = { x0: 0, y0: 0, o: 10, cot: 4, hang: 2, bit: btoa(String.fromCharCode(0b00100001)), phang: btoa(String.fromCharCode(0b00000010)) }; // ô (0,0) và (1,1) kín, ô (1,0) phẳng sáng
+  assert.deepEqual([[15, 5], [25, 5], [-5, 5]].map(([x, y]) => laPhang(x, y, ho)), [true, false, false]);
   assert.deepEqual([[5, 5], [15, 5], [15, 15], [-5, 5], [45, 5]].map(([x, y]) => laHo(x, y, ho)), [false, true, false, true, true]);
   assert.equal(laHo(P.X(0, 36), P.Y(0, 36)), false, 'mặt nạ thật: chỗ xuất phát ở bến là sàn');
   assert.equal(laHo(P.X(25, -7), P.Y(25, -7)), true, 'mặt nạ thật: ngoài bến là khoảng không');
+});
+
+test('chuyến mới mở lại từ đầu dù map vẫn là một object: đàn đầu đậm, bóng Scrapmaw lướt lại', () => {
+  const d = do_();
+  const dau = () => d.sau.dan.filter((x) => x.dam).length;
+  d.chay(5);
+  assert.equal(dau(), 1);
+  assert.ok(d.sau.dan.some((x) => x.loai === 'BS-1'));
+  d.chay(120);
+  assert.equal(dau(), 0);
+  d.ctx.events.emit('trip:start', {});
+  d.chay(5);
+  assert.equal(dau(), 1);
+  assert.ok(d.sau.dan.some((x) => x.loai === 'BS-1'));
 });
 
 test('ngoài trạm mới có, trong Cinder không vẽ gì', () => {
