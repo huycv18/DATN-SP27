@@ -1,6 +1,6 @@
-# ART-81: thu nhỏ hình ánh đèn (GD-135 việc 1, 2, 5)
+# ART-82: thu nhỏ hình ánh đèn (GD-135 việc 1, 2, 5)
 
-Art Lead viết 2026-12-26. Đề gốc, đọc hết trước: `projects/game-moi/briefs/dot49-nen-tai-nguyen.md`. Phiên làm: `art-bai-vo`. Vào bản 122.
+Số việc đổi từ 81 thành 82 vì đề GDM đã dùng ART-81 cho mảnh vỡ trôi. Tên file giữ nguyên. Art Lead viết 2026-12-26. Đề gốc, đọc hết trước: `projects/game-moi/briefs/dot49-nen-tai-nguyen.md`. Phiên làm: `art-bai-vo`. Vào bản 122.
 
 **Đích:** bộ nhớ nhóm ánh đèn từ khoảng 504 MB xuống khoảng 92 MB (cộng mọi hình cả game), người chơi không nhận ra khác gì.
 
