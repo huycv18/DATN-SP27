@@ -14,4 +14,4 @@ Không cần đọc để bắt đầu. Mở khi muốn biết vì sao một th�
 
 Ba đợt đáng đọc nhất cho Dev Unity: `dot42` và `dot43` (vì sao game khựng và cách hết khựng), `dot51` (cách săn lỗi bằng người máy chơi trọn chương).
 
-**Nhật ký giữ nguyên văn.** Có chỗ nhắc tới The-Novent, một dự án Unity khác từng làm trước gói này. Bạn không cần dự án đó, gặp thì bỏ qua. Nhật ký chỉ để hiểu vì sao có một quyết định, muốn biết luật hiện nay thì đọc `01_ThietKe/`.
+**Nhật ký giữ nguyên văn.** Có chỗ nhắc tới repo `huyhao27/The-Novent`, một bản code Unity cũ của chính game này. Gói không dựa vào repo đó, gặp thì bỏ qua. Nhật ký chỉ để hiểu vì sao có một quyết định, muốn biết luật hiện nay thì đọc `01_ThietKe/`.
