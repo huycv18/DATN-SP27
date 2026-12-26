@@ -53,11 +53,11 @@ async function docCard() {
 }
 
 const bang = [];
-async function chang(ten, giay, ma = '') {
+async function chang(ten, giay, ma = '', noi = 'trip') {
   card = [];
-  await e.chay(`(() => { __cao = [0, {}]; const c = greybox.ctx; ${ma} })()`);
+  await e.chay(`(async () => { __cao = [0, {}]; const c = greybox.ctx; ${ma} })()`);
   await e.ngu(giay * 1000 * Number(he));
-  const { cao, cuoi, nguon } = await e.chay(`(() => { const cuoi = __dem(); return { cuoi, cao: __cao[0], nguon: Object.entries(__cao[1]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => k + ' ' + Math.round(v)).join(', ') }; })()`);
+  const { cao, cuoi, nguon } = await e.chay(`(() => { if (greybox.ctx.game.where !== '${noi}') throw new Error('sai chỗ: ' + greybox.ctx.game.where); const cuoi = __dem(); return { cuoi, cao: __cao[0], nguon: Object.entries(__cao[1]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => k + ' ' + Math.round(v)).join(', ') }; })()`);
   const o = { ten, cao: Math.round(cao), cuoi: Math.round(cuoi), card: Math.max(0, ...card), nguon };
   bang.push(o);
   console.log(`${buoi} | ${ten} | cao ${o.cao} | cuối ${o.cuoi} | card cao ${o.card || '?'} | ${nguon}`);
@@ -65,6 +65,8 @@ async function chang(ten, giay, ma = '') {
 // Bay qua các điểm ds với tốc độ đều trong giay giây.
 const bay = (ds, giay) => `clearInterval(window.__bay); { const ds = ${ds}; const t0 = performance.now(); window.__bay = setInterval(() => { const t = Math.min(ds.length - 1.001, ((performance.now() - t0) / ${giay * 1000 * Number(he)}) * (ds.length - 1)); const [i, k] = [Math.floor(t), t % 1]; const [x, z] = [0, 1].map((n) => ds[i][n] + (ds[i + 1][n] - ds[i][n]) * k); Object.assign(c.player, { x, z }); Object.assign(c.camera, { x, z }); }, 8); }`;
 const KHU = (ten) => `c.map.chunks.filter((k) => k.depth === '${ten}' && !k.id.startsWith('AN-')).sort((a, b) => a.x - b.x || a.z - b.z).slice(0, 6).map((k) => [k.cx, k.cz])`;
+// Đổi map làm game tự kết chuyến và về trạm, nên đặt lại là đang bay.
+const GIU = `await new Promise((r) => { setTimeout(r, 300); }); c.game.where = 'trip'; c.debug.paused = true; ${buoi === 'dem' ? 'c.game.flags.night = true;' : ''}`;
 const DEM = buoi === 'dem' ? 'c.game.flags.night = true;' : '';
 
 try {
@@ -75,7 +77,7 @@ try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/?choi=1`);
   for (let i = 0; i < 80 && !(await e.chay('!!window.greybox?.ctx?.game')); i++) await e.ngu(200);
   await docCard();
-  await chang('trạm', 30);
+  await chang('trạm', 30, '', 'station');
   const G = "await import('/greybox-web/src/game/index.mjs')";
   const ra = await e.chay(`(async () => { __cao = [0, {}]; const kq = (${G}).xuatPhat(greybox.ctx); const c = greybox.ctx; ${DEM} (c.debug ??= {}).paused = true; return kq; })()`);
   if (!ra.ok) throw new Error(`không xuất phát được: ${ra.lyDo}`);
@@ -83,9 +85,9 @@ try {
   await chang('khu Gần', 40, bay(KHU('Near'), 40));
   await chang('khu Giữa', 40, bay(KHU('Mid'), 40));
   await chang('khu Xa', 40, bay(KHU('Far'), 40));
-  await chang('Cinder', 36, `c.events.emit('map:request', { layout: 'cinder' }); for (const d of c.map.doors) d.open = true; ${bay("['C1', 'C2', 'C3', 'C5', 'C6', 'C7'].map((id) => c.map.zones.find((z) => z.id === id)).map((z) => [(z.minX + z.maxX) / 2, (z.minZ + z.maxZ) / 2])", 36)}`);
-  await chang('bay về', 20, `c.events.emit('map:request', { layout: 'seed', seed: 47 }); ${bay(`[...${KHU('Near')}.reverse(), [c.map.spawn.x, c.map.spawn.z]]`, 20)}`);
-  await chang('về trạm', 60, "clearInterval(window.__bay); c.debug.paused = false; c.game.flags.night = false; c.game.where = 'station';");
+  await chang('Cinder', 36, `c.events.emit('map:request', { layout: 'cinder' }); ${GIU} for (const d of c.map.doors) d.open = true; ${bay("['C1', 'C2', 'C3', 'C5', 'C6', 'C7'].map((id) => c.map.zones.find((z) => z.id === id)).map((z) => [(z.minX + z.maxX) / 2, (z.minZ + z.maxZ) / 2])", 36)}`);
+  await chang('bay về', 20, `c.events.emit('map:request', { layout: 'seed', seed: 47 }); ${GIU} ${bay(`[...${KHU('Near')}.reverse(), [c.map.spawn.x, c.map.spawn.z]]`, 20)}`);
+  await chang('về trạm', 60, "clearInterval(window.__bay); c.debug.paused = false; c.game.flags.night = false; c.game.where = 'station'; c.events.emit('game:changed');", 'station');
   const luc = bang.slice(1, 7);
   console.log(`KẾT ${buoi} | lúc bay: hình game giữ cao nhất ${Math.max(...luc.map((o) => o.cao))} MB (đích dưới 300), card cao nhất ${Math.max(...luc.map((o) => o.card))} MB (mốc 1.000) | về trạm cuối chặng ${bang[7].cuoi} MB`);
 } finally {

@@ -58,6 +58,16 @@ Việc còn lại, theo thứ tự nên làm:
 6. Chưa thử trên laptop dùng card tích hợp. Chưa đo thời gian mở Artifact thật: 4,0 giây là mạng giả lập 20 Mbit trên máy này.
 7. Vũ khí 3D bậc 2 trên tay, vách C6 của Art.
 
+Thước bộ nhớ chung: `tools/do-bo-nho.mjs ngay|dem`, đường bay GDM chốt 2026-12-26, chừng 5 phút một lượt, chạy hai lượt cùng lúc được. Đích: hình game giữ dưới 300 MB, card không quá 1.000 MB. Bản 119:
+
+| MB | Ngày | Đêm |
+|---|---|---|
+| Hình game giữ, cao nhất lúc bay | 241 | 249 |
+| Card, cao nhất lúc bay | 725 | 773 |
+| Hình game giữ, về trạm một phút | 107 | 107 |
+
+Bay nhanh gấp mười (hệ số 0,1) thì lên tới 510 MB, vì hình cũ chưa tới giờ thả. Đó không phải cách người chơi bay.
+
 Bẫy khi đo:
 
 - Edge ẩn tự bóp nhịp còn 30 rồi 1 khung mỗi giây, hoặc coi trang là bị che. Bật `Emulation.setFocusEmulationEnabled` và thêm `--disable-gpu-vsync --disable-frame-rate-limit`.
