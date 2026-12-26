@@ -106,6 +106,7 @@ SAN_RIENG = None      # giới hạn lớp sàn trong lòng phòng: chỗ dướ
 MEP = 0      # px tan ở mép giấy và mép BO của lớp ngoài vách, để hai tờ kề nhau không lộ đường ghép
 BO = None      # mặt nạ phần ngoài vách không cần vì phòng bên luôn vẽ đè
 THUNG = 0      # số điểm mép răng cưa được phép chưa phủ kín
+HAT_MEM = 0      # lớn hơn 0: chỗ lấp sàn dùng hạt ngẫu nhiên thay mẩu sàn lát gương, cho sàn nhiều nét khỏi lộ hoa văn lặp
 KHUAT = {}      # hình riêng nằm khuất dưới món hay trên sàn đã lấp: tên lớp -> (mặt nạ, ảnh)
 NGUONG = 2      # sai số ghép lại cho phép, khổ càng rộng càng lệch vì co ảnh
 
@@ -137,10 +138,22 @@ def soi(ma, ra):
     Image.fromarray(np.uint8(np.clip(q, 0, 255))).crop((d[0] + 380, d[1] + 20, d[0] + 1880, d[1] + 1000)).save(ra)
 
 
+def bo_den_rong(n, o=1024):
+    """Lớp đèn không điểm nào sáng từ 1 trên 255 thì bỏ (trả None). Lớp lớn bị công cụ xuất cắt ô 1024 px: ô nào không sáng thì xóa sạch để khỏi đẻ file rỗng."""
+    a = np.asarray(n["anh"]).copy(); sang = a[..., :3].max(2) * (a[..., 3] / np.float32(255)) >= 1
+    if not sang.any(): return None
+    if sang.size >= 4e6:
+        for y in range(0, a.shape[0], o):
+            for x in range(0, a.shape[1], o):
+                if not sang[y:y + o, x:x + o].any(): a[y:y + o, x:x + o] = 0
+    return {**n, "anh": Image.fromarray(a)}
+
+
 def dung(ma, ra, soi_=None):
     sys.path.insert(0, str(D.parents[2] / "art/tools/file-ve")); import file_ve as FV
     p = PHONG[ma]; G, can, d = nap(ma); (w, h), TL = T.CO, T.TL; dn = T.den_sang(G.astype(np.float32)).astype(np.float32); P = np.empty(G.shape, np.float32); [np.multiply(G[..., i], 1 - .5 * dn, out=P[..., i], casting="unsafe") for i in range(3)]; ms = mat_na(ma, G, d)
     x0, y0, x1, y1 = p["hat"]; q = P[y0 + d[1]:y1 + d[1], x0 + d[0]:x1 + d[0]]; q = q - np.dstack([nd.gaussian_filter(q[..., i], 4, mode="reflect") for i in range(3)]); q = np.concatenate([q, q[:, ::-1]], 1); q = np.concatenate([q, q[::-1]], 0); hat = q.astype(np.float32) * .5
+    if HAT_MEM: hat = np.repeat(nd.gaussian_filter(np.random.default_rng(6).normal(0, HAT_MEM, (256, 256)).astype(np.float32), .9, mode="wrap")[..., None], 3, 2)
     mem = lambda m: nd.gaussian_filter(nd.binary_dilation(m).astype(np.float32), .7); moi = lambda m, n: nd.binary_erosion(m, iterations=n)
     trong = np.zeros((h, w), bool); mt = np.asarray(Image.open(D / f"gpt/dan-{ma.split('-')[0]}-phong.png").convert("L")) > 127; trong[d[1]:d[1] + mt.shape[0], d[0]:d[0] + mt.shape[1]] = mt
     for m in ms.values(): trong |= nd.binary_dilation(m, iterations=3)
@@ -169,7 +182,7 @@ def dung(ma, ra, soi_=None):
     for t, m in [*ms.items(), ("sàn và vách", trong), ("ngoài vách", ~trong)]:
         q = co & (nd.binary_dilation(m, iterations=4) if t in ms else m); co = co & ~q
         if q.sum() > 60: sang.append(T.lop(f"Đèn {t[0].lower() + t[1:]}", mau, np.where(q, al, 0), hoa_tron="Linear Dodge"))
-    del mau, al, co, dn
+    sang = [n for n in (bo_den_rong(n) for n in sang) if n]; del mau, al, co, dn
     if (f := D / f"gpt/{ma}/dong/bang.json").exists():      # đèn chớp, hơi rò của bản hỏng: ánh cộng, không nằm trong tranh gốc
         for ten, ks in json.loads(f.read_text("utf8")):
             con = []
@@ -203,6 +216,7 @@ def dung(ma, ra, soi_=None):
     if soi_: Image.fromarray(ghep_).save(Path(soi_) / f"{ma}-ghep.png"); Image.fromarray(nen_).save(Path(soi_) / f"{ma}-nen.png")
     assert le.mean() < NGUONG and (phu < .98).sum() <= THUNG, f"thủng {(phu < .98).sum()} px, độ phủ thấp nhất {phu.min():.2f}"
     del G, ms, phu, le, ghep_, nen_, trong, san_, che, mn; KHUAT.clear()
+    if str(ra).endswith(".psd"): FV.psd(ra, T.GIAY, cay); print(f"{ra}: {T.GIAY[0]} x {T.GIAY[1]}, chưa đổi sang pcraft"); return      # đổi bằng lệnh riêng thì PhotoCraft không chạy chồng lên bộ nhớ của Python
     with tempfile.TemporaryDirectory() as t: x, y = Path(t) / "a.psd", Path(t) / "a.pcraft"; FV.psd(x, T.GIAY, cay); [v.clear() for v in (cay, sang, san, l1, ngoai, dong_)]; FV.cli("convert", x, y); Path(ra).write_bytes(y.read_bytes())
     print(f"{ra}: {T.GIAY[0]} x {T.GIAY[1]}, {Path(ra).stat().st_size / 1e6:.0f} MB")
 
