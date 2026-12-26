@@ -1,5 +1,6 @@
 // Mở Edge ẩn và điều khiển qua DevTools, dùng cho nén âm và kiểm trang nghe thử. Mỗi lần mở là một hồ sơ tạm riêng.
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,7 +13,8 @@ export async function moEdge(rong = 1280, cao = 900, them = []) {
   const exe = EXE.find((f) => existsSync(f));
   if (!exe) throw new Error('Không thấy Edge hay Chrome');
   const hoSo = mkdtempSync(join(tmpdir(), 'novent-am-'));
-  const cong = 9900 + (process.pid % 90);
+  // Hỏi hệ thống một cổng trống: trước đây tính từ số tiến trình, hai script trùng cổng thì tắt nhầm Edge của nhau.
+  const cong = await new Promise((xong) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => xong(port)); }); });
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   const p = spawn(exe, ['--headless=new', `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, `--window-size=${rong},${cao}`, '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', '--no-first-run', ...them, 'about:blank'], { stdio: 'ignore', env });
