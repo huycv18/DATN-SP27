@@ -136,4 +136,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-128 | game-moi | Lồng tiếng chương 1: 17 câu, 5 giọng, thêm câu ngắn lúc chơi. Cùng đề đợt 41 | gd-story soạn kịch bản thu | Lead đã chọn Ngọc Huyền cho mọi vai. Nghe 38 câu, rồi đồng bộ strings, GDD, game | doing |  |
 | GD-129 | game-moi | Tối ưu RAM và tốc độ, nhân vật không còn thành khối trụ. Đề `projects/game-moi/briefs/dot42-toi-uu.md` | Dev 5 phần A, Tech Lead phần B | - | doing, ưu tiên cao nhất |  |
 | GD-130 | game-moi | Game mượt: hết khựng lúc đổi nơi, nhịp khung theo màn, thử bộ vẽ WebGL. Đề `projects/game-moi/briefs/dot43-muot.md` | Tech Lead, Dev 5 | Đích ở đề, đo trên file đóng gói | doing |  |
-| GD-131 | game-moi | Camera phóng dần khi kéo Tether, cảm giác gồng sức. Đề `projects/game-moi/briefs/dot44-gong-suc.md` | Dev 5 | Sau GD-130 A1 | todo |  |
+| GD-131 | game-moi | Camera phóng dần khi kéo Tether, cảm giác gồng sức. Đề `projects/game-moi/briefs/dot44-gong-suc.md` | Dev 5 | Trong bản 116 | done |  |
+| GD-132 | game-moi | Sinh vật sống ở các lớp sâu: đàn Driftmoth, Skitter Ray, bóng Scrapmaw. Đề `projects/game-moi/briefs/dot46-sinh-vat-lop-sau.md` | Dev 1 | Sau giọng đọc và bước chân, bản 118 | todo |  |
