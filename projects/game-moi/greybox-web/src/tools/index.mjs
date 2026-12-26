@@ -136,6 +136,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     trang.anh = canvasMoi(su.nx, su.nz);
     trang.daMo = canvasMoi(su.nx, su.nz); // mặt nạ sương của World Map
     trang.tamSuong = null;
+    for (const { canvas } of Object.values(trang.anhVat ?? {})) canvas.width = canvas.height = 0; // 14 MB mỗi tấm, đợi trình duyệt tự dọn thì còn nằm lại cả phút
     trang.anhVat = {};
     su.da.forEach((mo, k) => { if (mo) moO(k); });
     lamAnhVat('minimap');
