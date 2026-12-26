@@ -1,5 +1,6 @@
 // Vũ khí cầm trên tay, dựng 3D theo tranh bảy món đã duyệt (art/C/20-vu-khi/bay-mon/), GD-122.
 // Hệ riêng của súng, đơn vị u: nòng về +z, trên là +y, gốc là chỗ tay phải nắm.
+// bac2: phần đắp thêm cho bậc 2 (art/C/20-vu-khi/bac-2/), đầu nòng và hai chỗ nắm giữ như bậc 1.
 // Số của dáng: chỗ nắm tính trong hệ thân lúc quay về hướng ngắm, đơn vị là chiều cao người. chuc, cheo, nghieng: độ.
 
 const RAD = Math.PI / 180;
@@ -11,10 +12,21 @@ export const VU_KHI = {
     dai: 0.8, nong: [0, 0.055, 0.6], truoc: [0, -0.012, 0.15],
     dung: { cho: [-0.085, 0.705, 0.17], chuc: 0, cheo: 0, than: -35, dau: 9 },
     nghi: { cho: [-0.125, 0.67, 0.15], chuc: 50, cheo: 70, than: -14, dau: 0 },
-    dung3d: (d) => [
+    bac2: (d) => [
+      d.thanh([[-0.055, 0.045, 0.052], [-0.02, 0.045, 0.052]], 0.062, 'vangSung', 4),
+      d.thanh([[-0.025, 0.048, 0.048], [0.145, 0.048, 0.048]], 0.182, 'nauDa', 2), d.thanh([[-0.058, 0.054, 0.054], [-0.022, 0.054, 0.054]], 0.182, 'thepSang', 2),
+      d.thanh([[0.14, 0.048, 0.048], [0.215, 0.077, 0.077]], 0.182, 'thepSang', 2), d.thanh([[0.21, 0.064, 0.064], [0.226, 0.061, 0.061]], 0.182, 'plasma', 2),
+      d.thanh([[0.22, 0.033, 0.033], [0.5, 0.032, 0.032]], 0.055, 'plasma', 2),
+      ...[0.25, 0.32, 0.39, 0.46].map((z) => d.thanh([[z - 0.014, 0.041, 0.041], [z + 0.014, 0.041, 0.041]], 0.055, 'vangSung', 2.4)),
+      d.thanh([[0.515, 0.048, 0.048], [0.57, 0.048, 0.048]], 0.055, 'kemSung', 2), d.thanh([[0.565, 0.03, 0.03], [0.598, 0.028, 0.028]], 0.055, 'plasma', 2),
+      d.cau([0.034, 0.032, 0.034], [0, -0.024, 0.078], 'plasma'),
+    ],
+    dung3d: (d, b2) => [
       d.thanh([[-0.06, 0.03, 0.03], [-0.04, 0.036, 0.042], [0.2, 0.036, 0.042], [0.225, 0.026, 0.03]], 0.062, 'kemSung', 4),
-      d.ong([[0, 0.088, -0.055], [0, 0.088, -0.175]], 0.012, 'kemSung'), d.ong([[0, 0.045, -0.055], [0, 0, -0.175]], 0.012, 'kemSung'),
-      d.thanh([[-0.2, 0.019, 0.062], [-0.17, 0.021, 0.066]], 0.042, 'nauDa', 4), d.thanh([[-0.15, 0.016, 0.014], [-0.08, 0.016, 0.014]], 0.11, 'nauDa', 3),
+      ...(b2 ? [] : [
+        d.ong([[0, 0.088, -0.055], [0, 0.088, -0.175]], 0.012, 'kemSung'), d.ong([[0, 0.045, -0.055], [0, 0, -0.175]], 0.012, 'kemSung'),
+        d.thanh([[-0.2, 0.019, 0.062], [-0.17, 0.021, 0.066]], 0.042, 'nauDa', 4), d.thanh([[-0.15, 0.016, 0.014], [-0.08, 0.016, 0.014]], 0.11, 'nauDa', 3),
+      ]),
       d.can([0, 0], [0.03, -0.055], [0.019, 0.022], 'nauDa', -0.022), d.can([0, 0.15], [0.03, -0.055], [0.018, 0.018], 'nauDa', 0),
       d.can([0, 0.078], [0.03, -0.038], [0.021, 0.024], 'plasma', 0), d.can([0, 0.078], [-0.034, -0.052], [0.025, 0.028], 'kemSung', 0),
       d.thanh([[0.215, 0.021, 0.021], [0.5, 0.019, 0.019]], 0.055, 'plasma', 2), d.thanh([[0.215, 0.01, 0.008], [0.5, 0.01, 0.008]], 0.033, 'thep', 3),
@@ -29,6 +41,12 @@ export const VU_KHI = {
   // Stasis Gun: nòng mảnh, bình khí tím dưới nòng, kim đuôi tím ló ở miệng.
   'TOL-602': {
     dai: 0.68, nong: [0, 0.055, 0.51], truoc: [0, -0.018, 0.14],
+    bac2: (d) => [
+      d.thanh([[0.17, 0.028, 0.028], [0.2, 0.062, 0.062], [0.295, 0.062, 0.062], [0.325, 0.028, 0.028]], -0.022, 'tim', 2),
+      ...[0.215, 0.275].map((z) => d.thanh([[z - 0.012, 0.067, 0.067], [z + 0.012, 0.067, 0.067]], -0.022, 'vangSung', 2)),
+      d.thanh([[-0.042, 0.04, 0.05], [-0.012, 0.04, 0.05]], 0.06, 'vangSung', 4), d.thanh([[0, 0.012, 0.008], [0.14, 0.012, 0.008]], 0.108, 'thepSang', 4),
+      ...[0.012, 0.042, 0.072, 0.102, 0.132].flatMap((z) => [d.ong([[0, 0.11, z], [0, 0.14, z]], 0.007, 'thepSang'), d.cau([0.008, 0.026, 0.012], [0, 0.163, z], 'tim')]),
+    ],
     dung: { cho: [-0.085, 0.705, 0.17], chuc: 0, cheo: 0, than: -35, dau: 7 },
     nghi: { cho: [-0.125, 0.67, 0.15], chuc: 50, cheo: 70, than: -14, dau: 0 },
     dung3d: (d) => [
@@ -45,6 +63,13 @@ export const VU_KHI = {
   // Plasma Tether: súng phóng kẹp hông, miệng loe ba vấu ôm quả cầu plasma.
   'TOL-601': {
     dai: 0.58, nong: [0, 0.05, 0.335], truoc: [0, -0.02, 0.12],
+    bac2: (d) => [
+      d.thanh([[-0.04, 0.025, 0.025], [-0.022, 0.035, 0.035], [0.105, 0.035, 0.035], [0.122, 0.025, 0.025]], 0.194, 'lamSung', 2),
+      ...[-0.002, 0.085].map((z) => d.thanh([[z - 0.011, 0.04, 0.04], [z + 0.011, 0.04, 0.04]], 0.193, 'xamNhat', 2.4)),
+      d.thanh([[-0.048, 0.049, 0.057], [-0.016, 0.049, 0.057]], 0.05, 'vangSung', 4),
+      d.cau([0.062, 0.062, 0.062], [0, 0.05, 0.315], 'plasma'),
+      ...BA_VAU.map(([x, y]) => d.cau([0.022, 0.022, 0.022], [x * 0.11, 0.05 + y * 0.11, 0.322], 'vangSung')),
+    ],
     dung: { cho: [-0.105, 0.585, 0.14], chuc: 0, cheo: 0, than: -32, dau: 0 },
     nghi: { cho: [-0.13, 0.565, 0.11], chuc: 30, cheo: 18, than: -18, dau: 0 },
     dung3d: (d) => [
@@ -64,6 +89,10 @@ export const VU_KHI = {
   // Mining Drill: mũi khoan to, quai chữ D phía sau, tay cầm ngang dưới bụng máy.
   'TOL-604': {
     dai: 0.43, nong: [0, 0.012, 0.37], sau: [0, 0.01, 0], truoc: [0, -0.078, 0.115],
+    bac2: (d) => [
+      d.thanh([[0.055, 0.034, 0.034], [0.14, 0.034, 0.034]], 0.102, 'thepDam', 2), ...[0.072, 0.097, 0.122].map((z) => d.thanh([[z - 0.006, 0.041, 0.041], [z + 0.006, 0.041, 0.041]], 0.102, 'thepSang', 2)),
+      d.thanh([[0.032, 0.062, 0.064], [0.062, 0.062, 0.064]], 0.012, 'vangSung', 3.4), d.thanh([[0.234, 0.059, 0.059], [0.262, 0.051, 0.051]], 0.012, 'vangSung', 2),
+    ],
     dung: { cho: [-0.07, 0.645, 0.17], chuc: 0, cheo: 0, than: -22, dau: 0 },
     nghi: { cho: [-0.09, 0.585, 0.13], chuc: 42, cheo: 38, than: -10, dau: 0 },
     dung3d: (d) => [
@@ -78,6 +107,11 @@ export const VU_KHI = {
   // Thermal Cutter: dao nung cán dài, hai tay cầm cán.
   'TOL-605': {
     dai: 0.64, nong: [0, 0.02, 0.53], sau: [0, 0, 0], truoc: [0, 0, 0.14],
+    bac2: (d) => [
+      d.thanh([[-0.112, 0.042, 0.046], [-0.078, 0.042, 0.046]], 0.004, 'vangSung', 4),
+      d.ong([[0, -0.03, -0.06], [0, -0.056, 0.02], [0, -0.056, 0.13], [0, -0.03, 0.2]], 0.015, 'vangSung'),
+      d.thanh([[0.226, 0.0055, 0.064, -0.01], [0.4, 0.0055, 0.068, -0.006], [0.49, 0.0045, 0.042, 0.014], [0.545, 0.002, 0.004, 0.045]], 0, 'vangNung', 3),
+    ],
     dung: { cho: [-0.075, 0.625, 0.16], chuc: 14, cheo: 0, than: -26, dau: 0 },
     nghi: { cho: [-0.125, 0.655, 0.15], chuc: 50, cheo: 62, than: -12, dau: 0 },
     dung3d: (d) => [
@@ -93,6 +127,11 @@ export const VU_KHI = {
   // Salvage Cutter: cưa đĩa cứu hộ, tay sau ở cò, tay trước ở quai trên.
   'TOL-606': {
     dai: 0.55, nong: [0, -0.02, 0.44], truoc: [0, 0.142, 0.085],
+    bac2: (d) => [
+      d.thanh([[-0.052, 0.044, 0.056], [-0.02, 0.044, 0.056]], 0.05, 'vangSung', 3.4),
+      d.ong([175, 140, 105, 70, 35].map((a) => [0, 0.035 + 0.143 * Math.sin(a * RAD), 0.338 + 0.143 * Math.cos(a * RAD)]), 0.013, 'oliu'),
+      ...[1, -1].map((s) => d.thanh([[0.13, 0.007, 0.026, 0.008], [0.2, 0.007, 0.046, -0.022], [0.3, 0.007, 0.01, 0.012]], 0, 'oliu', 4, s * 0.034)),
+    ],
     dung: { cho: [-0.095, 0.6, 0.15], chuc: 16, cheo: 0, than: -26, dau: 0 },
     nghi: { cho: [-0.185, 0.51, 0.05], chuc: 34, cheo: 0, than: -10, dau: 0, motTay: true },
     dung3d: (d) => [
@@ -102,7 +141,9 @@ export const VU_KHI = {
       d.ong([200, 160, 120, 80, 40, 10].map((a) => [0, 0.035 + 0.118 * Math.sin(a * RAD), 0.338 + 0.118 * Math.cos(a * RAD)]), 0.016, 'oliu'),
       ...[1, -1].flatMap((s) => [d.cau([0.008, 0.01, 0.01], [s * 0.033, 0.05, 0.1], 'laSang'), d.cau([0.008, 0.01, 0.01], [s * 0.033, 0.05, 0.075], 'laSang'), d.cau([0.008, 0.026, 0.02], [s * 0.032, 0.05, 0.02], 'thepDam')]),
     ],
-    quay: { tam: [0, 0.035, 0.338], dung3d: (d) => [d.dia(0.1, 0.012, 'thepSang'), d.dia(0.066, 0.016, 'kemSung'), d.dia(0.058, 0.02, 'thepSang'), d.dia(0.024, 0.034, 'thepDam'),
+    quay: { tam: [0, 0.035, 0.338],
+      bac2: (d) => Array.from({ length: 8 }, (_, i) => d.ong([[0.1, 0], [0.135, 9], [0.146, 26]].map(([r, l]) => [0, r * Math.sin((i * 45 + l) * RAD), r * Math.cos((i * 45 + l) * RAD)]), 0.015, 'vangSung')),
+      dung3d: (d) => [d.dia(0.1, 0.012, 'thepSang'), d.dia(0.066, 0.016, 'kemSung'), d.dia(0.058, 0.02, 'thepSang'), d.dia(0.024, 0.034, 'thepDam'),
       ...Array.from({ length: 12 }, (_, i) => { const a = i * 30 * RAD; return d.cau([0.007, 0.017, 0.017], [0, 0.106 * Math.sin(a), 0.106 * Math.cos(a)], 'thepSang'); })] },
   },
   // Bộ kích nguồn: hai kẹp trên hai tay, dây về hộp nguồn lơ lửng trước bụng. Chỉ hiện lúc đang kích trụ.
@@ -147,12 +188,13 @@ export function dungVuKhi(k, m) {
   };
   const chat = k.chatVe(null);
   const ra = {};
-  for (const [ma, v] of Object.entries(VU_KHI)) {
-    const g = ra[ma] = k.nhom(m.khop.goc, [0, 0, 0], ma);
+  for (const [ma, v] of Object.entries(VU_KHI)) for (const b2 of v.bac2 ? [false, true] : [false]) {
+    const khoa = b2 ? `${ma}_b2` : ma;
+    const g = ra[khoa] = k.nhom(m.khop.goc, [0, 0, 0], khoa);
     g.scale.setScalar(1 / m.cao);
     g.visible = false;
-    k.gan(g, v.dung3d(d), [0, 0, 0], chat);
-    if (v.quay) { g.userData.quay = k.nhom(g, v.quay.tam, 'quay'); k.gan(g.userData.quay, v.quay.dung3d(d), [0, 0, 0], chat); }
+    k.gan(g, [...v.dung3d(d, b2), ...(b2 ? v.bac2(d) : [])], [0, 0, 0], chat);
+    if (v.quay) { g.userData.quay = k.nhom(g, v.quay.tam, 'quay'); k.gan(g.userData.quay, [...v.quay.dung3d(d), ...(b2 ? v.quay.bac2?.(d) ?? [] : [])], [0, 0, 0], chat); }
   }
   m.hongCho ??= ['P', 'T'].map((s) => m.khop[`hong${s}`].position.clone());
   m.sung = ra;
@@ -194,12 +236,13 @@ export function createCam() {
   const huongSung = { x: 0, y: 0 };
   return {
     huongSung,
-    /** Chỉnh d (dáng đã tính) trước khi datDang. o: { ma, dung, ban, giat, goc: hướng ngắm, trai: tay trái còn rảnh, ep: 0 đến 1 đang lướt nhanh, quay: góc đĩa cưa }. Trả d mới. */
+    /** Chỉnh d (dáng đã tính) trước khi datDang. o: { ma, bac, dung, ban, giat, goc: hướng ngắm, trai: tay trái còn rảnh, ep: 0 đến 1 đang lướt nhanh, quay: góc đĩa cưa }. Trả d mới. */
     truoc(d, o, dt) {
-      st ??= { goc: o.goc, hong: o.goc, yenTu: 0, muc: 0, trai: 1, ep: 0, ma: o.ma, rut: 1 };
+      st ??= { goc: o.goc, hong: o.goc, yenTu: 0, muc: 0, trai: 1, ep: 0, ma: o.ma, bac: o.bac, rut: 1 };
       st.goc = toi(st.goc, o.goc, (o.ban ? 4 : 1) * TOC_XOAY * dt);
       if (st.ma !== o.ma) { st.rut = o.ban ? 0 : st.rut - dt / DOI; if (st.rut <= 0) { st.ma = o.ma; st.rut = o.ban ? 1 : 0; } } else st.rut = o.ban ? 1 : Math.min(1, st.rut + dt / DOI);
       st.muc = gioi(st.muc + (o.dung ? dt / (o.ban ? 0.04 : 0.12) : -dt / 0.25), 0, 1);
+      if (st.ma === o.ma) st.bac = o.bac; // đang cất món cũ thì giữ bậc của món cũ
       const v = VU_KHI[st.ma];
       st.trai = gioi(st.trai + (o.trai && (o.dung || !v?.nghi.motTay) ? dt : -dt) / 0.15, 0, 1);
       st.ep += gioi((o.dung ? 0 : o.ep ?? 0) - st.ep, -dt / 0.1, dt / 0.1);
@@ -218,13 +261,14 @@ export function createCam() {
     sau(m, d, o) {
       const { T, khop } = m;
       const v = VU_KHI[st.ma];
-      for (const [ma, g] of Object.entries(m.sung)) g.visible = !!v && ma === st.ma;
+      const khoa = st.bac >= 2 && m.sung[`${st.ma}_b2`] ? `${st.ma}_b2` : st.ma;
+      for (const [ma, g] of Object.entries(m.sung)) g.visible = !!v && ma === khoa;
       khop.dau.rotation.z = v ? d.dauZ : 0;
       const vanHong = v ? lech(st.hong, st.goc + d.van) : 0;
       const q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), vanHong);
       ['P', 'T'].forEach((s, i) => { const h = khop[`hong${s}`]; h.position.copy(m.hongCho[i]).applyQuaternion(q); h.quaternion.premultiply(q); });
       if (!v) return null;
-      const g = m.sung[st.ma];
+      const g = m.sung[khoa];
       const k = em(st.muc);
       const cat = 1 - em(gioi(st.rut, 0, 1)); // 1 là đang cất
       const tron = (ten) => v.nghi[ten] + (v.dung[ten] - v.nghi[ten]) * k;

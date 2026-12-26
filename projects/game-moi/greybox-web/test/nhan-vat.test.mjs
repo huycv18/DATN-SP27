@@ -149,6 +149,22 @@ const camThu = (m, c, o, pl, giay = 1) => {
   m.khop.goc.updateMatrixWorld(true);
   return g;
 };
+test('vũ khí bậc 2: nâng cấp là đổi model trên tay, sáu món đều có bản riêng', () => {
+  const m = dungModel(k, 'viet', 'ngoai');
+  dungVuKhi(k, m);
+  const dinh = (g) => { let n = 0; g.traverse((o) => { n += o.geometry?.attributes.position.count ?? 0; }); return n; };
+  const hai = Object.keys(VU_KHI).filter((ma) => m.sung[`${ma}_b2`]);
+  assert.deepEqual(hai.sort(), ['TOL-601', 'TOL-602', 'TOL-603', 'TOL-604', 'TOL-605', 'TOL-606']);
+  for (const ma of hai) assert.notEqual(dinh(m.sung[`${ma}_b2`]), dinh(m.sung[ma]), `${ma} bậc 2 phải khác dáng`);
+  const cam = createCam();
+  const pl = PL();
+  for (const [bac, khoa] of [[1, 'TOL-601'], [2, 'TOL-601_b2'], [undefined, 'TOL-601']]) {
+    const g = camThu(m, cam, { ma: 'TOL-601', bac, dung: false, ban: false, giat: 0, goc: 0, trai: true }, pl, 0.2);
+    assert.equal(g, m.sung[khoa], `bậc ${bac}`);
+    assert.deepEqual(Object.keys(m.sung).filter((x) => m.sung[x].visible), [khoa]);
+  }
+});
+
 test('vũ khí 3D: hai bàn tay khóa đúng chỗ nắm, nòng chỉ đúng hướng ngắm ở tám hướng, tay không quá vai (GD-122)', () => {
   for (const id of Object.keys(NGUOI)) {
     const m = dungModel(k, id, 'ngoai');

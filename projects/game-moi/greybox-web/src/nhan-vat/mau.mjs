@@ -31,6 +31,7 @@ export const MAU = {
   oliu: '#A8B032', // vật cảnh
   vangNung: '#FFD07A', // vật cảnh
   doSung: '#D8483F', // vật cảnh
+  vangSung: '#F5A417', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh

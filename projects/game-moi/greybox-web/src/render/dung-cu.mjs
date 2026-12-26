@@ -208,7 +208,7 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
       const kich = pl.hold?.type === 'socket'; // Bộ kích nguồn không nằm trong ô, chỉ đưa ra lúc đang kích trụ
       const [ma, h] = [kich ? 'TOL-401' : dungCuCam(ctx), ngam(pl)];
       const vuaBan = !!ban && ban.ma === ma && gio - ban.luc < 0.6;
-      return { ma, dung: kich || !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ, quay: ctx.gear?.mining?.nodeId && !calm() ? gio * 22 : 0 }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
+      return { ma, bac: ctx.game?.equipment?.[ma], dung: kich || !!pl.aiming || vuaBan || h.thang > 0, ban: vuaBan && gio - ban.luc < 0.2, giat: giat * 0.35, x: h.faceX, z: h.faceZ, quay: ctx.gear?.mining?.nodeId && !calm() ? gio * 22 : 0 }; // báng tì vào vai nên chỉ thụt một phần, phần còn lại là thân ngả
     },
     /** Rung màn hình lúc này, px: phát vừa bắn, trúng đòn nặng, boss đổi pha. */
     rung: () => Math.max(calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime), vfx.rung() * 108),
