@@ -18,6 +18,7 @@ Lead: "cải thiện chất lượng Khung hình, giảm giật lag cho game, s�
 | Khung trễ hơn 1,5 lần nhịp màn, 10 phút chơi, có card | dưới 0,5% |
 | Màn 165 Hz, card của Lead | vẽ đủ nhịp màn ở trạm và ngoài trời, nơi nào không kịp thì về nửa nhịp, không nhảy qua lại |
 | Tab sau 10 phút | dưới 900 MB, phút thứ 10 không hơn phút thứ 3 quá 5% |
+| Tổng hình game giữ lúc bay, ngày và đêm (GDM đổi thước đo 2026-12-26) | dưới 300 MB. Mốc chặn: tổng card của tiến trình không quá 1.000 MB |
 | Không có card, 1080p | từ 45 hình mỗi giây |
 
 ## Phần A, Dev 5: hết khựng
