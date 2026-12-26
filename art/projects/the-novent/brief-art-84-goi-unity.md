@@ -62,3 +62,17 @@ Bảng trên là điểm bắt đầu, đối chiếu lại với `art/productio
 - RAM trống dưới 2 GB thì chờ, chỉ mở một trình duyệt mỗi phiên, tự đóng cái mình mở. Trong Bash dùng đường dẫn tương đối.
 - Chữ tiếng Việt có dấu, không gạch dài, không dấu chấm phẩy, không emoji.
 - Không commit, Art Lead soi rồi commit. Xong thì nhắn Art Lead: đã ra gì, số file, phép kiểm nào đạt, còn thiếu gì.
+
+## GDM bổ sung (26/12)
+
+GDM duyệt `SceneLayout.csv` tách riêng, script chỉ đụng hai thư mục của Art, và phép kiểm dựng lại C2, KH05.
+
+**Việc B, sửa ưu tiên:** model tĩnh đúng tỉ lệ và có xương trước. Chuyển động không xuất được thì đưa bảng góc khớp theo khung của từng dáng.
+
+**Việc C, thêm:** `08_ThamKhao/HieuUng/`, mỗi hiệu ứng trong `config/chuong-1/VfxProfile.csv` ba tới bốn khung chụp trong game theo thứ tự thời gian, kèm `hieu-ung.csv` (mã, ảnh, giây, chỗ chụp). Số của hiệu ứng do Dev 6 đưa vào `so-trong-ma.csv`. Làm sau ảnh màn UI.
+
+## Việc D: file nhiều lớp và danh sách hoạt ảnh (art-scrapmaw)
+
+1. Gói thứ hai `goi-unity/TheNovent_Source_Layers/`, kèm bản nén. Có `.pcraft`, `.figcraft`, VectorCraft và `.psd` của artist, chép nguyên, không sửa, không commit. Loại `file-craft/PhotoCraft/tham-chieu/`, file `REF`, tranh của họa sĩ khác, bản nháp và bản sao lưu. Script để ở `projects/game-moi/tools/goi_file_goc.py`.
+2. `NguonHinh.csv` trong gói đó: file gốc nào sinh ra hình nào, tên hình theo `04_Hinh/AssetManifest.csv` (cột `SourceInRepo`). Hình không có file gốc thì liệt kê riêng.
+3. `projects/game-moi/ban-giao/unity/hoat-anh-can-ve.md`: mỗi loài Driftlife và Scrapmaw một bảng, mỗi trạng thái đang có hình gì, dài bao lâu trong game, cần mấy khung, có lặp không, khung nào gây sát thương. Trạng thái và thời gian lấy từ `config/chuong-1/` (`AttackPattern`, `CreatureDefinition`, `HitReaction`, `StasisProfile`) và mã `src/creature/`, dẫn nguồn từng số. Số khung là đề xuất, ghi PROPOSED.
