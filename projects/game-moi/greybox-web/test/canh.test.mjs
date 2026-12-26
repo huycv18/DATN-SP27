@@ -379,6 +379,21 @@ test('hình và canvas phụ 20 giây không vẽ thì thả, dù kho chưa đ�
   assert.deepEqual(nong.vua(), [tram]);
   for (; nay < 24000; nay += 1000) nong(tram);
   assert.deepEqual([dong, vien.width, phu.tong(), nong.tong()], [['bay'], 0, 0, 40000]);
+  // đổi nơi: thả ngay cái không còn dùng, không đợi
+  const [xa, ben, do_] = [hinh('xa'), hinh('bến'), hinh('dở')];
+  const vienXa = { width: 10, height: 10 };
+  nong(xa);
+  phu.lay(xa, 'viền', () => vienXa);
+  await null; await null;
+  nay += 10;
+  nong(ben);
+  nay -= 5;
+  nong(do_); // đang giải nén dở
+  nay += 5;
+  nong(ben);
+  nong.thaCu(nay);
+  await null; await null;
+  assert.deepEqual([dong.slice(1).sort(), vienXa.width, nong.tong()], [['dở', 'trạm', 'xa'], 0, 40000]);
 });
 
 test('đêm đã ổn định thì thả hình gốc, sang ngày thì nạp lại và trong lúc chờ vẫn có hình', async () => {

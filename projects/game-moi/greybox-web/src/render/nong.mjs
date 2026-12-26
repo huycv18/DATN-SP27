@@ -24,22 +24,23 @@ function giaiMa(chu) {
 const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
-async function tuFile(img) {
+async function tuFile(img, thoi) {
   const src = img.tai ? await img.tai() : img.src;
   const [, kieu, chu] = /^data:([^;,]+);base64,(.*)$/s.exec(src) ?? []; // bản Artifact giữ hình trong chữ
   const file = chu ? new Blob([giaiMa(chu)], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
   // Nhẹ máy: hình cảnh còn nửa cỡ mỗi chiều, bộ nhớ còn một phần tư. Chỉ hình bối cảnh, vì khung của nó tính theo cỡ gốc trong bảng.
   const nho = img.tai && chatLuong() === 'nhe' && { resizeWidth: Math.ceil(img.width / 2), resizeHeight: Math.ceil(img.height / 2), resizeQuality: 'high' };
-  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img.tach, img.goi);
+  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img, thoi);
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.
 // Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải qua hàng chờ chung, để không khựng khung vẽ.
 const DAI = 128; // px cao mỗi dải
 let nhap = null;
-const lenCard = (ban, tach, goi) => new Promise((ok, hong) => {
+const lenCard = (ban, { tach, goi }, thoi) => new Promise((ok, hong) => {
   const viec = tungPhan(chep(ban, tach, goi));
   hang.xep(() => {
+    if (thoi?.()) { ban.close(); hong(new Error('đã thả')); return false; } // kho không cần hình này nữa
     try { if (viec.tiep()) return true; ok(viec.het()); } catch (e) { hong(e); } // một hình hỏng không chặn các hình sau
     return false;
   }, { gap: true });
@@ -104,8 +105,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   const donLau = (nay) => {
     lucDon = nay;
     don(nay); // vừa ra bến thì hình trạm hết việc mà không có hình mới nào vào để đẩy nó ra
-    for (const [img, o] of kho) { if (nay - o.luc < LAU) break; bo(img, o); } // dùng gần nhất nằm cuối
-    for (const f of donPhu) f(nay);
+    nong.thaCu(nay - LAU);
   };
   let ca = null; // tờ dùng chung để ghép lại một hình đã bỏ chỗ trống, chỉ giữ tới lần gọi sau
   /** Hình để dán: bản giải nén khi đã có, chưa có thì hình gốc và xin làm ngay. */
@@ -124,7 +124,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     kho.set(img, o = { img, ban: null, byte: img.width * img.height * 4, luc: nay, bo: false, hong: false, kem: [] });
     tong += o.byte;
     don(nay);
-    tao(img).then((ban) => { if (o.bo) ban.close?.(); else {
+    tao(img, () => o.bo).then((ban) => { if (o.bo) ban.close?.(); else {
       const { width, height } = ban.canvas ?? ban;
       const that = width * height * 4;
       if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy và bản bỏ chỗ trống nhỏ hơn cỡ gốc
@@ -183,6 +183,11 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   };
   /** Hình này do kho giữ. */
   nong.cua = (ban) => cuaBan.has(ban);
+  /** Thả ngay mọi hình và canvas phụ có lần dùng cuối trước mốc luc, cả hình đang giải nén dở. Đổi nơi thì gọi, để hàng chờ dồn cho nơi mới. */
+  nong.thaCu = (luc) => {
+    for (const [img, o] of kho) { if (o.luc >= luc) break; bo(img, o); } // dùng gần nhất nằm cuối
+    for (const f of donPhu) f(luc);
+  };
   /** Bao nhiêu hình đang giải nén dở. */
   nong.dangCho = () => { let n = 0; for (const o of kho.values()) if (!o.ban && !o.hong) n++; return n; };
   /** Các hình vừa vẽ trong nửa giây qua. */
@@ -206,7 +211,7 @@ export function createPhu({ tran = 45e6, gio = () => performance.now() } = {}) {
     tong -= v.byte;
     v.canvas.width = v.canvas.height = 0;
   };
-  donPhu.add((nay) => { for (const v of xepLuc) { if (nay - v.luc < LAU) break; bo(v); } });
+  donPhu.add((luc) => { for (const v of xepLuc) { if (v.luc >= luc) break; bo(v); } });
   return {
     /** lam trả undefined (khung này hết giờ) thì trả null, lần sau gọi lại. */
     lay(img, khoa, lam) {
