@@ -68,7 +68,7 @@ Hai điểm dễ bị bắt lỗi:
 
 | Cặp | I. Trang trái | II. Trang phải | Tình trạng |
 |---|---|---|---|
-| F1. Dụng cụ | Súng bắn lưới, gậy chích điện 1917 | Súng lưới, Dùi xung | Có, ảnh thật cần bản lớn |
+| F1. Dụng cụ | Súng bắn lưới, gậy chích điện 1917, kìm cắt cứu hộ, máy khoan | Plasma Tether (bắt sống), Stasis Gun (làm tê liệt), Salvage Cutter, Mining Drill. Không dùng Súng lưới và Dùi xung, đó là tên bản cũ | Có hình game và hai ảnh nhỏ. Thiếu kìm cắt, máy khoan |
 | F2*. Vật phẩm | Mặt cắt cáp, mảnh vỏ tàu, quặng, băng | Dây cáp đứt, Mảnh vỏ Cradle, quặng sắt, bộ mạch | Có icon và ảnh cáp. Thiếu ba ảnh |
 
 ## G. Ứng dụng (2 cặp)
