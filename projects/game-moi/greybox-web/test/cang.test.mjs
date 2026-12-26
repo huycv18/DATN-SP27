@@ -310,7 +310,7 @@ test('màn mẫu của cảng: ít nhất hai trạng thái, không lộ mã', (
 const TEN_LOI = 'bong bóng Tikko: hiện từ lúc giao xong đơn hướng dẫn tới khi tàu rời, phiên vẫn chạy, phiên thường không có';
 if (!thoai.BONG_BONG?.['C1.8']) choPhep(TEN_LOI, 'chờ Dev 4 thêm BONG_BONG vào src/data/thoai.mjs');
 else test(TEN_LOI, () => {
-  assert.equal(thoai.BONG_BONG['C1.8'].cau, 'Tikko biết chỗ có lõi to. Xong phiên Tikko kể!');
+  assert.equal(thoai.BONG_BONG['C1.8'].cau, 'Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho!');
   const giao = (ctx) => {
     const t = ctx.trade;
     cho(ctx, () => t.orders.length > 0);

@@ -302,11 +302,11 @@ Cảnh của C1.8 (cảnh ngắn, hộp thoại, phát sau phiên):
 
 | Mã | Câu |
 |---|---|
-| VO_TIK_C18_1 | Hàng tốt. Tikko không nợ ai, Tikko trả thêm một chuyện nhé? |
-| VO_TIK_C18_2 | Trong xác Cinder có con to ôm chặt cái lõi. Tàu Oru né nó hết. |
-| VO_TIK_C18_3 | Cái lõi đó, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ. |
+| VO_TIK_C18_1 | Hàng ngon ghê! Mà Tikko không thích mắc nợ đâu, Tikko trả thêm một chuyện nha? |
+| VO_TIK_C18_2 | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. |
+| VO_TIK_C18_3 | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. |
 
-Trong phiên, lúc giao xong đơn, Tikko chỉ nói một bong bóng: VO_TIK_C18_0 "Tikko biết chỗ có lõi to. Xong phiên Tikko kể!"
+Trong phiên, lúc giao xong đơn, Tikko chỉ nói một bong bóng: VO_TIK_C18_0 "Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho!"
 
 Người vớt của chương:
 
@@ -328,19 +328,19 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 
 | Thứ tự | Cảnh | Mã | Người nói | Câu | Tiếng Anh | Kênh |
 |---|---|---|---|---|---|---|
-| 1 | UI-05, cảnh tỉnh dậy | VO_EMB_01 | Trạm Ember | Station Ember. Trạm đang trôi, chưa neo. | Station Ember. Adrift. Not anchored. | Radio |
-| 2 | UI-05, cảnh tỉnh dậy | VO_EMB_02 | Trạm Ember | Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng. | Cryopods open. Comms down. Dock down. | Radio |
-| 3 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Đừng cảm ơn. Đưa tôi cái cờ lê. | Don't thank me. Hand me the wrench. | Hộp thoại |
-| 4 | C1.4, giao quest Xưởng | VO_ING_06 | Ingrid | Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây. | Workshop's dead. Bring hull scrap, ore, cable and boards. | Hộp thoại |
-| 5 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Bo mạch này cháy quá nửa. Thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
-| 6 | C1.6, Linh tỉnh | VO_LIN_04 | Linh | Cảm ơn đã kéo tôi về. Tôi vừa dậy là nói nhiều, xin lỗi trước. | Thanks for hauling me in. I talk a lot when I wake. Sorry in advance. | Hộp thoại |
-| 7 | C1.6, giao quest KH06 và KH07 | VO_LIN_05 | Linh | Giúp tôi sửa liên lạc và cảng. Không gọi được thì chẳng ai ghé. | Help me fix comms and the dock. If we can't call, no one comes. | Hộp thoại |
-| 8 | C1.7, lời gọi đầu tiên | VO_LIN_06 | Linh | Đây là Station Ember. Chúng tôi còn sống, cảng đang mở. | This is Station Ember. We are alive. Our dock is open. | Radio |
-| 9 | C1.7, lời gọi đầu tiên | VO_LIN_07 | Linh | Ai nghe được, mời ghé. Chúng tôi tiếp khách tử tế. | If you can hear us, come by. We treat guests well. | Radio |
-| 10 | C1.9, cảnh đóng | VO_BRA_01 | Bram | Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không? | Anyone out there? This is Lantern. Please, is anyone there? | Hộp thoại |
-| 11 | C1.9, cảnh đóng | VO_LIN_08 | Linh | Lantern, đây là Ember. Có người. Chúng tôi nghe rõ. | Lantern, this is Ember. We're here. We hear you clearly. | Hộp thoại |
-| 12 | C1.9, cảnh đóng | VO_BRA_04 | Bram | Ối trời, có thật! Lantern ở Vành đai trong. Toạ độ đây, ghi lẹ, lưng tôi đau. | Well, I'll be! Lantern's in the Inner Belt. Coordinates coming. My back hurts. | Hộp thoại |
-| 13 | C1.9, cảnh đóng | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm. Trong sóng có một khe đi qua Rạn vụn. | He means he's thrilled. There's a gap through the Shoals in this signal. | Hộp thoại |
+| 1 | UI-05, cảnh tỉnh dậy | VO_EMB_01 | Trạm Ember | Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được. | Station Ember. Adrift. Not anchored. | Radio |
+| 2 | UI-05, cảnh tỉnh dậy | VO_EMB_02 | Trạm Ember | Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng. | Cryopods open. Comms down. Dock down. | Radio |
+| 3 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Don't thank me. Hand me the wrench. | Hộp thoại |
+| 4 | C1.4, giao quest Xưởng | VO_ING_06 | Ingrid | Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây. | Workshop's dead. Bring hull scrap, ore, cable and boards. | Hộp thoại |
+| 5 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
+| 6 | C1.6, Linh tỉnh | VO_LIN_04 | Linh | Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước. | Thanks for hauling me in. I talk a lot when I wake. Sorry in advance. | Hộp thoại |
+| 7 | C1.6, giao quest KH06 và KH07 | VO_LIN_05 | Linh | Sửa giúp tôi liên lạc với cảng đi, chứ không gọi được thì ai mà ghé. | Help me fix comms and the dock. If we can't call, no one comes. | Hộp thoại |
+| 8 | C1.7, lời gọi đầu tiên | VO_LIN_06 | Linh | A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở. | This is Station Ember. We are alive. Our dock is open. | Radio |
+| 9 | C1.7, lời gọi đầu tiên | VO_LIN_07 | Linh | Ai nghe được thì ghé nha, khách tới là được tiếp tử tế. | If you can hear us, come by. We treat guests well. | Radio |
+| 10 | C1.9, cảnh đóng | VO_BRA_01 | Bram | A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với. | Anyone out there? This is Lantern. Please, is anyone there? | Hộp thoại |
+| 11 | C1.9, cảnh đóng | VO_LIN_08 | Linh | Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm! | Lantern, this is Ember. We're here. We hear you clearly. | Hộp thoại |
+| 12 | C1.9, cảnh đóng | VO_BRA_04 | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Well, I'll be! Lantern's in the Inner Belt. Coordinates coming. My back hurts. | Hộp thoại |
+| 13 | C1.9, cảnh đóng | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | He means he's thrilled. There's a gap through the Shoals in this signal. | Hộp thoại |
 
 #### Chương 2 - Không cô độc `Sau MVP`
 
@@ -1087,7 +1087,7 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 
 | Mã | Nhân vật | Câu | Ngữ cảnh | Kênh |
 |---|---|---|---|---|
-| VO_ING_01 | Ingrid | Đừng cảm ơn. Đưa tôi cái cờ lê. | Vừa được đánh thức | Hộp thoại |
+| VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Vừa được đánh thức | Hộp thoại |
 | VO_ING_02 | Ingrid | Thứ gì hỏng được thì sửa được. Trừ người. | Nhìn buồng tắt | Hộp thoại |
 | VO_ING_03 | Ingrid | Tôi khoan đáy biển cả đời. Giờ mới biết sợ một cái lỗ. | Xem mảng vỏ của Wick | Hộp thoại |
 | VO_LIN_01 | Linh | Ông ấy vừa khen tàu của ta. Hoặc chê. Từ đó có hai nghĩa. | Giờ giao thương, dịch cho Tikko | Bong bóng |
@@ -1106,11 +1106,11 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 | VO_TIK_02 | Tikko | Trạm sáng đèn giữa bãi vỡ. Tikko thích. Tikko ghé. | Cập bến lần đầu | Bong bóng |
 | VO_TIK_03 | Tikko | Hôm nay Tikko vẫn ghé. Vì Ember vẫn còn đây. | Chương 5 | Bong bóng |
 | VO_TIK_04 | Tikko | Tikko quen một người chỉ mê thứ còn thở. | Ghé cảng ở chương 1 | Bong bóng |
-| VO_TIK_C18_0 | Tikko | Tikko biết chỗ có lõi to. Xong phiên Tikko kể! | Lúc giao xong đơn đầu, C1.8 | Bong bóng |
-| VO_TIK_C18_1 | Tikko | Hàng tốt. Tikko không nợ ai, Tikko trả thêm một chuyện nhé? | Cảnh C1.8 | Hộp thoại |
-| VO_TIK_C18_2 | Tikko | Trong xác Cinder có con to ôm chặt cái lõi. Tàu Oru né nó hết. | Cảnh C1.8 | Hộp thoại |
-| VO_TIK_C18_3 | Tikko | Cái lõi đó, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ. | Cảnh C1.8 | Hộp thoại |
-| VO_ING_04 | Ingrid | Còn nguyên thế này là bắt khéo. Đừng nướng nó thành vụn. | Mẫu sống ba sao đầu tiên về trạm | Hộp thoại |
+| VO_TIK_C18_0 | Tikko | Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho! | Lúc giao xong đơn đầu, C1.8 | Bong bóng |
+| VO_TIK_C18_1 | Tikko | Hàng ngon ghê! Mà Tikko không thích mắc nợ đâu, Tikko trả thêm một chuyện nha? | Cảnh C1.8 | Hộp thoại |
+| VO_TIK_C18_2 | Tikko | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. | Cảnh C1.8 | Hộp thoại |
+| VO_TIK_C18_3 | Tikko | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. | Cảnh C1.8 | Hộp thoại |
+| VO_ING_04 | Ingrid | Ồ, còn nguyên cơ à, bắt khéo đấy. Đừng có nướng nó thành vụn nhé. | Mẫu sống ba sao đầu tiên về trạm | Hộp thoại |
 | VO_ING_05 | Ingrid | Cửa khóa nguồn. Về xưởng, tôi làm cho cái kích. | Cửa khu Linh khi chưa có Bộ kích nguồn | Radio |
 | VO_NHE_01 | Nhem | Tin là hàng. Hàng của tôi chưa giết ai. Tôi đã tưởng vậy. | Xem MM3.1 | Hộp thoại |
 | VO_NHE_02 | Nhem | Tôi chuyển nó đi như mọi bản tin khác. Không mở, không hỏi. | Chuyện riêng đoạn hai | Bong bóng |
@@ -1127,7 +1127,7 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 | VO_ODI_01 | Odile | Chúng ta có nhiệm vụ. Nhiệm vụ không chết theo tàu mẹ. | C2.2 | Hộp thoại |
 | VO_ODI_02 | Odile | Tôi để đèn sáng suốt ngần ấy năm. Đừng bắt tôi tắt nó. | Cảnh mở chương 4 | Hộp thoại |
 | VO_ODI_03 | Odile | Lần này không có lệnh nào để theo cả. | C5.8 | Hộp thoại |
-| VO_BRA_01 | Bram | Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không? | C1.9 | Hộp thoại |
+| VO_BRA_01 | Bram | A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với. | C1.9 | Hộp thoại |
 | VO_BRA_02 | Bram | Xuồng lại rò. Lưng lại đau. Hàng thì vẫn thiếu như mọi khi. | Cập bến | Bong bóng |
 | VO_BRA_03 | Bram | Này Ember, dư cuộn băng dính không? Hỏi cho bạn tôi thôi. | Rời bến | Bong bóng |
 | VO_ELI_01 | Elias | Đi tiếp là chết. Tôi đếm đủ người chết rồi. | C3.5 | Hộp thoại |

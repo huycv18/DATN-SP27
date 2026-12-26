@@ -362,16 +362,16 @@ tut.t33	{ping} để ping cho đồng đội	40	T33
 tut.t20	Bay tới bạn hoặc vùng thoát	40	T20
 tut.t52	Giữ {share} chia Oxy cho bạn	40	T52
 tut.t57	{move} đổi người đang theo dõi	40	T57
-VO_EMB_01	Station Ember. Trạm đang trôi, chưa neo.	60	UI-05
-VO_EMB_02	Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng.	60	UI-05
-VO_ING_01	Đừng cảm ơn. Đưa tôi cái cờ lê.	80	UI-53
-VO_ING_06	Xưởng hỏng. Mang mảnh vỏ, quặng, cáp và bo mạch về đây.	80	UI-53
-VO_ING_07	Bo mạch này cháy quá nửa. Thôi, đưa hết đây.	80	UI-53
-VO_LIN_04	Cảm ơn đã kéo tôi về. Tôi vừa dậy là nói nhiều, xin lỗi trước.	80	UI-53
-VO_LIN_05	Giúp tôi sửa liên lạc và cảng. Không gọi được thì chẳng ai ghé.	80	UI-53
-VO_LIN_06	Đây là Station Ember. Chúng tôi còn sống, cảng đang mở.	60	UI-53
-VO_LIN_07	Ai nghe được, mời ghé. Chúng tôi tiếp khách tử tế.	60	UI-53
-VO_BRA_01	Có ai ở đó không? Đây là Lantern. Làm ơn, có ai không?	80	UI-53
-VO_LIN_08	Lantern, đây là Ember. Có người. Chúng tôi nghe rõ.	80	UI-53
-VO_BRA_04	Ối trời, có thật! Lantern ở Vành đai trong. Toạ độ đây, ghi lẹ, lưng tôi đau.	80	UI-53
-VO_LIN_09	Ý ông ấy là mừng lắm. Trong sóng có một khe đi qua Rạn vụn.	80	UI-53
+VO_EMB_01	Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được.	60	UI-05
+VO_EMB_02	Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng.	60	UI-05
+VO_ING_01	Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã.	80	UI-53
+VO_ING_06	Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây.	80	UI-53
+VO_ING_07	Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây.	80	UI-53
+VO_LIN_04	Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước.	80	UI-53
+VO_LIN_05	Sửa giúp tôi liên lạc với cảng đi, chứ không gọi được thì ai mà ghé.	80	UI-53
+VO_LIN_06	A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở.	60	UI-53
+VO_LIN_07	Ai nghe được thì ghé nha, khách tới là được tiếp tử tế.	60	UI-53
+VO_BRA_01	A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với.	80	UI-53
+VO_LIN_08	Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm!	80	UI-53
+VO_BRA_04	Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng.	80	UI-53
+VO_LIN_09	Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè!	80	UI-53

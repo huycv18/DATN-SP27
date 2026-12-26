@@ -25,7 +25,7 @@ export function dung(mo, lam = {}) {
 }
 
 export const mau = {
-  'Một câu': { ten: 'Ingrid', cau: 'Đừng cảm ơn. Đưa tôi cái cờ lê.', cuoi: true },
+  'Một câu': { ten: 'Ingrid', cau: 'Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã.', cuoi: true },
   'Câu dài nhất': { ten: 'Tikko', cau: 'Cái lõi đó, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, Tikko chỉ.' },
   'Chưa có chân dung': { ten: 'Trạm', cau: 'Khoang neo đã sửa xong.' },
 };
