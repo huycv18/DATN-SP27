@@ -23,11 +23,13 @@ import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
-import { createHulls } from './than.mjs';
+import { createHulls, mauNoc } from './than.mjs';
+import { anhMan } from '../ui/hinh-vat.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
 import { createCuon, SO_DAI } from './cuon.mjs';
-import { createPhu, nong } from './nong.mjs';
+import { createPhu, laLon, nong } from './nong.mjs';
+import { hang } from '../core/hang-cho.mjs';
 import { createPhuNap } from './phu-nap.mjs';
 import { createCho } from './cho.mjs';
 import { createKhongGian, sauNhat, vaoTrong } from './khong-gian.mjs';
@@ -208,6 +210,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let dangSoan = false;
   let vatCho = 0; // hình quanh màn còn đang giải nén, đếm lại ở mỗi lần soạn
 
+  let nocCua = null; // bộ hình đã tính màu nóc
+  function amNoc() { // tính màu nóc từ lúc còn trong trạm: đang ra bến thì phải chờ card làm xong hết việc mới đọc được, khựng 70 ms (GD-130)
+    if (nocCua === images?.version) return;
+    anhMan('map:nen'); // tranh nền bản đồ nhỏ 21 MB, tải sẵn để lần giải nén đầu rơi vào lúc màn còn tối
+    nocCua = images?.version;
+    for (const k of HULLS) { const e = findImage([k], { id: k, box: true }); if (e?.type === 'block') hang.xep(() => { mauNoc(e.top, makeCanvas); return false; }); }
+  }
   function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false, nap = true }) {
     const entry = findImage(keys, { id: keys[0], box: !!shape, state });
     const trims = trimsOf(keys, shape, poly, h);
@@ -215,6 +224,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (!entry && !trims.length) return { box: block, draw: () => { if (!tam) draw(); extras?.(); } };
     let box = block;
     let body = tam ? () => {} : draw;
+    let picture = null;
     if (entry?.type === 'block') {
       const than = hull ? thanTau()?.of(shape, P, entry) : null;
       const dan = decalsOf(keys, shape, h, than?.trong);
@@ -224,16 +234,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         for (const d of dan) painter.floor(cam, d.img, d.pxPerU, d.poly, h, d.origin, d.along);
       };
     } else if (entry) {
-      const picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
+      picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
       const hinh = toi && nap ? daToi(entry.img) : entry.img;
-      if (dangSoan && nap && nong.laTrong(nong.lay(entry.img))) vatCho++;
+      if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
     }
     for (const t of trims) box = union(box, t.box);
     return {
       box,
       image: !!entry,
+      anh: entry?.type === 'sprite' ? entry.img : null,
+      tranh: picture,
       // Mảnh chắp vẽ cùng lượt với khối nên chung thứ tự vẽ và lỗ khoét.
       draw: () => {
         body();
@@ -400,11 +412,20 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     manhNho.set(khoa, c = painter.bake(img, { ...prof, Fog: 0 }, 1, 1));
     return c;
   }
-  /** Nướng sẵn lúc màn còn tối. false: còn ảnh chưa giải nén. */
+  /** Nướng sẵn lúc màn còn tối, mỗi khung chừng HAN_NHAP ms. false: còn ảnh chưa nướng. */
   function soanManh() {
     const prof = cache?.decor.L2?.profile;
     if (!prof?.FloatCell || imageMode() === 'khoi') return true;
-    return manhArt().flat().map((e) => nuongManh(e, prof)).every(Boolean);
+    const dau = performance.now();
+    let du = true;
+    for (const e of manhArt().flat()) {
+      if (manhNho.has(`${images.version}|${e.name}`)) continue;
+      if (performance.now() - dau > HAN_NHAP) return false;
+      const c = nuongManh(e, prof);
+      if (!c) du = false;
+      else if (caiDat.mayCham()) c.getContext('2d').getImageData(0, 0, 1, 1); // tô ngay, không thì cả chục hình dồn vào cuối khung
+    }
+    return du;
   }
   /** Mảnh của khung này đã có hình, kèm chân đế để nhận bóng. */
   function manhKhung(cam, prof, map, time) {
@@ -681,6 +702,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const hopGan = { x0: 0, x1: 0, y0: 0, y1: 0 }; // dùng lại một hộp, hàm này chạy cho mọi vật trên map
     const gan = (x, z) => { const a = P.X(x, z), b = P.Y(x, z), m = 8 * PX_PER_U; hopGan.x0 = a - m; hopGan.x1 = a + m; hopGan.y0 = b - m; hopGan.y1 = b + m; return visible(hopGan); };
     const troiCua = (ho, id, x, z) => ({ dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, id, x, z, time) });
+    const [XIN_X, XIN_Y] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
+    const [RONG_X, RONG_Y] = [SCREEN_W / 2 / cam.scale() + 550, SCREEN_H / 2 / cam.scale() + 550]; // px, xa bằng khoảng nạp trước của tranh nền
+    const sapVao = (b, bot = 0) => b.x1 > XIN_X - RONG_X + bot && b.x0 < XIN_X + RONG_X - bot && b.y1 > XIN_Y - RONG_Y + bot && b.y0 < XIN_Y + RONG_Y - bot;
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
     const dim = (draw, muc = night) => (muc ? () => { painter.night = muc; draw(); painter.night = 0; } : draw);
@@ -773,6 +797,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const entry = findImage([key], { id, state });
       if (!entry) return;
       const picture = spriteBox(entry, ...basePoint(x, z, 0, P), 1);
+      if (laLon(entry.img) && sapVao(picture) && painter.cho(entry.img, picture) && visible(picture)) vatCho++;
       const nhip = key === 'corridor:buoy' && troiCua('buoy', id, x, z); // phao trôi, dấu hiệu và miệng ống đứng yên
       add(around(x, z, r), h, () => painter.sprite(cam, entry.img, picture, 1, false, nhip ? { nhip } : undefined), { box: picture, sang: key === 'corridor:buoy', ...extra });
     };
@@ -809,7 +834,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
     const doiHinh = `${images?.version}|${imageMode()}`;
     for (const s of c.statics) {
-      if (s.khung?.khoa === doiHinh && !visible(s.khung.box)) continue; // đã biết khung hình của nó, đang ngoài màn
+      // Viền xin trễ hơn hình: nó nặng bằng hình mà dựng chỉ mất chừng 0,2 giây.
+      if (s.khung?.khoa === doiHinh && !visible(s.khung.box)) { if (s.khung.anh && sapVao(s.khung.box)) painter.cho(s.khung.anh, s.khung.tranh, imageMode() !== 'tron' && sapVao(s.khung.box, 350)); continue; } // đã biết khung hình của nó, đang ngoài màn
       // Thân tàu nằm gọn trong khung khối (mảnh chắp chìa ra chưa tới 200 px): còn xa thì khoan dựng, dựng cả map một lúc mất 0,2 giây (GD-130).
       if (s.khung?.khoa !== doiHinh && s.solid.shape !== 'circle' && s.keys.some((k) => HULLS.has(k)) && !visible({ x0: s.box.x0 - 200, y0: s.box.y0 - 200, x1: s.box.x1 + 200, y1: s.box.y1 + 200 })) continue;
       if (phongNay && s.solid.kind === 'CinderWall') continue;
@@ -820,7 +846,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const round = o.shape === 'circle';
       const toi = mucToi(o.x, o.z);
       const look = dress(cam, s.keys, { x: o.x, z: o.z, poly: s.poly, h: s.h, block: s.box, toi: round && s.keys.some((k) => k === 'bank' || k === 'rim'), shape: round ? null : o, extent: round ? { w: o.r * 2, d: o.r * 2 } : o, hull: !round && s.keys.some((k) => HULLS.has(k)), state: s.id === 'CINDER:CORE' ? trangLoi(ctx.boss) : null, nap: visible(s.khung?.box ?? s.box), draw: () => solid(g, cam, o, nightColor(s.color, toi), s.h) });
-      s.khung = { khoa: doiHinh, box: look.box };
+      s.khung = { khoa: doiHinh, box: look.box, anh: laLon(look.anh) ? look.anh : null, tranh: look.tranh };
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
       add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
@@ -1018,6 +1044,22 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const phuTram = createPhuNap(); // vào trạm: ctx.tram là vật mới mỗi lần vào
   const veCho = createCho();
   let choVat = 0; // lúc bắt đầu chờ hình vật rời
+  let nhapVat = null; // số vật đã vẽ nháp
+  const HAN_NHAP = 12; // ms mỗi khung
+  let toEp = null;
+  function epTo() { // bắt trình duyệt tô ngay các lệnh vừa ghi
+    if (caiDat.mayCham()) g.getImageData(0, 0, 1, 1);
+    else (toEp ??= makeCanvas(1, 1).getContext('2d')).drawImage(canvas, 0, 0, 1, 1, 0, 0, 1, 1); // có card thì đọc ngược là phải chờ, chép một điểm sang tờ khác là đủ
+  }
+  function veNhap(items) {
+    const dau = performance.now();
+    for (nhapVat ??= 0; nhapVat < items.length; nhapVat++) {
+      if (performance.now() - dau > HAN_NHAP) return false;
+      items[nhapVat].draw();
+      if (caiDat.mayCham()) epTo();
+    }
+    return true;
+  }
   let doiMap = null; // { map, luc }: map đang vẽ và lúc đổi sang nó, luc null là đã thả hình của map trước
   // Mặt sàn đứng yên: có card thì vẽ thẳng từng hình, vẽ bằng CPU thì qua tấm đệm cuộn (GD-130).
   const cuonSan = createCuon({ makeCanvas });
@@ -1180,6 +1222,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.sprite(c2, e.img, spriteBox(e, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
         return true;
       };
+      if (ctx.game?.where === 'station') amNoc();
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       if (ctx.game?.where === 'station' && ctx.tram) {
         P = ctx.tram.cam.proj();
@@ -1243,9 +1286,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         ...tungDai(() => { painter.night = phongNay ? 0 : nightLevel(ctx); veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), null, time, true); painter.night = 0; }),
         ...(phongNay ? [] : ['L4', 'L3', 'L2'].flatMap((lop) => tungDai(() => canh.sau(cam, canhNay.khac, P, images.version, lop, time, true)))),
         () => { floor(cam, c.map, time); streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow); },
-        () => { dangSoan = true; try { sceneItems(view, c, visible); } finally { dangSoan = false; } choVat ||= started; if (vatCho && started - choVat < 400) return false; choVat = 0; return true; }, // quặng, đá, thùng quanh màn đủ hình rồi mới sáng
+        () => { dangSoan = true; try { sceneItems(view, c, visible); } finally { dangSoan = false; } choVat ||= started; if (vatCho && started - choVat < 400) return false; choVat = 0; nhapVat = null; return true; }, // quặng, đá, thùng quanh màn đủ hình rồi mới sáng
+        () => { drawOverlays(view); }, // sương và bản đồ nhỏ của nơi mới dựng lần đầu tốn hơn 20 ms
+        () => veNhap(sceneItems(view, c, visible).items), // vẽ nháp dưới màn tối để lần tô đầu của từng hình không dồn vào khung sáng đầu tiên
       ];
-      if (canhNay && (!phongNay || caiDat.mayCham()) && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
+      // Có card thì trong Cinder không phủ, nhưng vẫn phải báo map, không thì lúc ra lại nó tưởng chưa đổi nơi và vẽ cả cảnh trong một khung (GD-130).
+      const khoiPhu = phongNay && !caiDat.mayCham();
+      if (canhNay && !view.trinhChieu && phuNap(c.map, started, khoiPhu ? () => false : thieu, khoiPhu ? [] : soan)) {
+        epTo(); // không thì phần vừa dựng bị ghi nợ tới khung sáng đầu tiên
         veCho(g, started, giamChuyenDong());
         if (ctx.game) ctx.render.stats.cho = true; else drawOverlays(view); // Home đang mở thì cảnh này nằm dưới Home, không ẩn giao diện
         ctx.render.stats.drawMs = performance.now() - started;

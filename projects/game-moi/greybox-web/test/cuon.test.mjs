@@ -50,6 +50,9 @@ test('cuộn nhiều bước ra đúng hình như vẽ mới, hình về muộn 
       d.ve(g, manh, 0, 0, 1, 'b', () => false, true);
       d.ve(g, manh, 30, 10, 1, 'b'); // đang dở mà camera đi thì vẽ lại đủ
       assert.deepEqual(g.canvas.diem, moi(30, 10));
+      for (let i = 0; i < SO_DAI; i++) d.ve(g, manh, i * 10, i * 10, 1, 'c', () => false, true); // camera trôi lúc màn còn tối: vẫn dựng đủ, sáng lên cuộn phần lệch
+      d.ve(g, manh, 30, 20, 1, 'c');
+      assert.deepEqual(g.canvas.diem, moi(30, 20));
       c.ve(g, manh, x, y, 1, 'a');
     }
     if (x === 40 || x >= 600) assert.deepEqual(g.canvas.diem, moi(x, y), `lệch ở ${x}, ${y}`);

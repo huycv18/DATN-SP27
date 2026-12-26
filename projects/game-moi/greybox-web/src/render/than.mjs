@@ -251,9 +251,20 @@ const ngoai = (at, q, p) => { const [a, b] = [at(q), at(p)]; return [b[0] - a[0]
  * Bộ vẽ thân tàu của một map. solids: mọi vật rắn. Hình học dựng khi vật lần đầu vào màn.
  * dau(id) trả { ops, trong(x, z) } hoặc null, draw(cam, ops, night) vẽ ra g.
  */
+// Màu trung bình của nóc, để gờ vát cùng tông với texture. Phải đọc ngược từ card nên tốn, tính một lần cho mỗi hình.
+const nenCua = new WeakMap();
+export function mauNoc(img, makeCanvas) {
+  if (!nenCua.has(img)) {
+    const c = makeCanvas(1, 1).getContext('2d');
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(img, 0, 0, 1, 1);
+    nenCua.set(img, [...c.getImageData(0, 0, 1, 1).data].slice(0, 3));
+  }
+  return nenCua.get(img);
+}
+
 export function createHulls(g, makeCanvas, solids, F, hullOf) {
   const nho = new Map(); // id -> { lat, at, trong, ops, goc }
-  const nenCua = new Map();
   const patterns = new WeakMap(); // canvas pha màu đêm bị thả thì mẫu tô của nó cũng thả
   const hopCua = (s) => [-s.w / 2, -s.d / 2, s.w / 2, s.d / 2];
   const he = (o) => {
@@ -266,16 +277,6 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
     const [u, v] = he(s).ve(x, z);
     return Math.abs(u) < s.w / 2 && Math.abs(v) < s.d / 2;
   };
-  // Màu trung bình của nóc, để gờ vát cùng tông với texture.
-  function nen(img) {
-    if (!nenCua.has(img)) {
-      const c = makeCanvas(1, 1).getContext('2d');
-      c.imageSmoothingQuality = 'high';
-      c.drawImage(img, 0, 0, 1, 1);
-      nenCua.set(img, [...c.getImageData(0, 0, 1, 1).data].slice(0, 3));
-    }
-    return nenCua.get(img);
-  }
   function dung(s) {
     const lon = hullOf && s.group === 'keel' ? hullOf : null;
     const cung = lon ? solids.filter((o) => o.group === 'keel') : [s];
@@ -303,7 +304,7 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
       const goc = `${proj.yawDeg}|${proj.pitchDeg}`;
       if (n.goc !== goc || n.entry !== entry) {
         const bo = s.group === 'bank';
-        n.ops = nuong(n.lat, n.at, proj, entry, F, { nhan: bo ? 0.92 : s.h > F.go_vat.cao_tu_h ? F.sang.cao : F.sang.thap, lon: n.lon, nen: nen(entry.top), bo });
+        n.ops = nuong(n.lat, n.at, proj, entry, F, { nhan: bo ? 0.92 : s.h > F.go_vat.cao_tu_h ? F.sang.cao : F.sang.thap, lon: n.lon, nen: mauNoc(entry.top, makeCanvas), bo });
         n.goc = goc;
         n.entry = entry;
       }

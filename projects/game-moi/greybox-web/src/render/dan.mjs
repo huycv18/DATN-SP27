@@ -4,8 +4,10 @@ import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
-import { createPhu, nong } from './nong.mjs';
+import { createPhu, laLon, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
+import { tungPhan } from '../core/tung-phan.mjs';
+import { mayCham } from '../data/cai-dat.mjs';
 import { dan } from './ghep-hinh.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
@@ -30,6 +32,8 @@ export function hull(points) {
   };
   return [...half(sorted), ...half([...sorted].reverse())];
 }
+
+const DAI_VIEN = 96; // px mỗi dải viền
 
 export function createPainter(g, makeCanvas) {
   const patterns = new WeakMap();
@@ -63,7 +67,7 @@ export function createPainter(g, makeCanvas) {
       nong.layGoc(img);
       return cua.get(gan([...cua.keys()], 0));
     }
-    if (!nong.cua(img)) {
+    if (!nong.canh(img)) { // vật rời: bản pha màu nằm trong mức trần của canvas phụ
       const co = phu.lay(img, level, () => hang.lam(() => phaDem(img, level)));
       if (co) return co;
       const g2 = gan(phu.khoa(img), level);
@@ -156,10 +160,71 @@ export function createPainter(g, makeCanvas) {
   };
 
   // Bóng đen nới ra pad px của một ảnh, vẽ lót dưới ảnh thành viền ngoài. Tính một lần cho mỗi cỡ viền.
+  // Hình lớn thì vẽ chồng 8 lần cả tấm mất hơn 40 ms bằng CPU, nên làm từng dải qua hàng chờ (GD-130).
+  const dangVien = new WeakMap(); // hình -> Map khóa -> { canvas, xong }
+  function* vienTungDai(img, pad, mau, canvas) {
+    const c = canvas.getContext('2d');
+    for (let y = 0; y < canvas.height && img.width; y += DAI_VIEN) {
+      const cao = Math.min(DAI_VIEN, canvas.height - y);
+      c.save();
+      c.beginPath();
+      c.rect(0, y, canvas.width, cao);
+      c.clip();
+      for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = mau;
+      c.fillRect(0, y, canvas.width, cao);
+      c.restore();
+      if (mayCham()) c.getImageData(0, y, 1, 1); // ép tô ngay, không thì trình duyệt ghi nợ rồi tô hết một lần lúc hình được vẽ
+      yield;
+    }
+  }
+  function vienLon(img, pad, mau) {
+    const khoa = `${pad}|${mau}`;
+    const cua = dangVien.get(img) ?? dangVien.set(img, new Map()).get(img);
+    let v = cua.get(khoa);
+    if (!v) {
+      cua.set(khoa, v = { canvas: makeCanvas(img.width + pad * 2, img.height + pad * 2), xong: false });
+      const viec = tungPhan(vienTungDai(img, pad, mau, v.canvas));
+      hang.xep(() => { const con = viec.tiep(); v.xong = !con; return con; }, { gap: true });
+    }
+    if (!v.xong) return null;
+    cua.delete(khoa);
+    return v.canvas;
+  }
+  const leVien = (img, box) => Math.max(1, Math.round((2 * img.width) / (box.x1 - box.x0))); // viền dày 2 px màn cơ sở
+  // Vẽ bằng CPU thì co một hình lớn và viền của nó từ cỡ gốc mất 3 ms mỗi khung. Giữ bản đã co đúng cỡ màn rồi chép ở điểm ảnh chẵn, như tấm đệm sàn (cuon.mjs).
+  const YEN_CO = 160; // ms camera giữ nguyên cỡ thì mới co sẵn, đang phóng thì vẽ thẳng
+  const daCo = createPhu();
+  let coCu = { s: 0, tu: 0 };
+  function coSan(img, box, ringed, k, X, Y) {
+    const net = g.canvas.width / SCREEN_W;
+    const s = k * net;
+    if (coCu.s !== s) coCu = { s, tu: performance.now() };
+    if (performance.now() - coCu.tu < YEN_CO) return false;
+    const [w, h] = [(box.x1 - box.x0) * s, (box.y1 - box.y0) * s];
+    if (w > img.width * 0.75) return false; // hình gần cỡ gốc hay bị phóng to thì giữ sẵn chỉ tốn bộ nhớ
+    const vien = ringed ? ringOf(img, leVien(img, box)) : null;
+    const anh = tinted(img, night);
+    if (vien === rong || anh === rong) return false; // còn thiếu thì vẽ như thường
+    const le = Math.ceil(ringed ? (leVien(img, box) * w) / img.width : 0) + 1;
+    const san = daCo.lay(img, `${s}|${ringed}|${night}`, () => hang.lam(() => {
+      const c = makeCanvas(Math.ceil(w) + le * 2, Math.ceil(h) + le * 2);
+      const v = c.getContext('2d');
+      if (vien) { const p = (leVien(img, box) * w) / img.width; v.drawImage(vien, le - p, le - p, (vien.width * w) / img.width, (vien.height * h) / img.height); }
+      dan(v, anh, le, le, w, h);
+      v.getImageData(0, 0, 1, 1); // tô ngay để hàng chờ tính đúng giờ
+      return c;
+    }));
+    if (!san) return false;
+    const cho = (v, goc, nua) => Math.round(v * s) - Math.round((nua - goc) * net) + nua * net - le; // làm tròn y như tấm đệm sàn, để bay không rung so với sàn
+    g.drawImage(san, cho(box.x0, X(0), SCREEN_W / 2) / net, cho(box.y0, Y(0), SCREEN_H / 2) / net, san.width / net, san.height / net);
+    return true;
+  }
   let dom = null; // tờ dùng lại cho đốm sáng quanh chỗ trúng
   // Khung này hết giờ thì trả hình rỗng, viền hiện ở khung sau.
   function ringOf(img, pad, mau = MAU.ink) {
-    return phu.lay(img, `${pad}|${mau}`, () => hang.lam(() => {
+    return phu.lay(img, `${pad}|${mau}`, () => (laLon(img) && globalThis.requestAnimationFrame ? vienLon(img, pad, mau) : hang.lam(() => {
       const canvas = makeCanvas(img.width + pad * 2, img.height + pad * 2);
       const c = canvas.getContext('2d');
       for (let i = 0; i < 8; i++) c.drawImage(img, pad + Math.cos((i * Math.PI) / 4) * pad, pad + Math.sin((i * Math.PI) / 4) * pad);
@@ -167,7 +232,7 @@ export function createPainter(g, makeCanvas) {
       c.fillStyle = mau;
       c.fillRect(0, 0, canvas.width, canvas.height);
       return canvas;
-    })) ?? (rong ??= makeCanvas(1, 1));
+    }))) ?? (rong ??= makeCanvas(1, 1));
   }
 
   return {
@@ -176,9 +241,16 @@ export function createPainter(g, makeCanvas) {
     get night() { return night; },
     set night(level) { night = level; },
     set formula(f) { formula = f; },
+    /** Xin trước hình và viền của nó. Trả true khi còn thiếu. */
+    cho(img, box, ringed = false) {
+      const san = nong.lay(img);
+      return nong.laTrong(san) || (ringed && laLon(san) && ringOf(san, leVien(san, box)) === rong);
+    },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
     // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, tai: { x, y, r } px màn thì chỉ sáng quanh đó, vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
     sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, tai = null, vien = null } = {}) {
+      // Cả viền cũng làm từ bản đã giải nén, đừng bắt trình duyệt giải nén file gốc trong khung vẽ. Hình đã cắt mảnh thì để nguyên: qua nong() là ghép lại cả tấm mỗi khung.
+      if (!img.manh) img = laLon(img) ? nong.lay(img) : nong(img);
       if (nong.laTrong(img)) return;
       const { k, X, Y } = place(cam);
       const moCu = g.globalAlpha;
@@ -231,9 +303,10 @@ export function createPainter(g, makeCanvas) {
         g.restore();
         return;
       }
+      if (mayCham() && g.globalAlpha === 1 && !img.manh && laLon(img) && coSan(img, box, ringed, k, X, Y)) { g.globalAlpha = moCu; return; }
       if (ringed) {
         const unit = (box.x1 - box.x0) / img.width; // đơn vị màn cơ sở cho 1 px ảnh
-        const pad = Math.max(1, Math.round(2 / unit));
+        const pad = leVien(img, box);
         const ring = ringOf(img, pad);
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }

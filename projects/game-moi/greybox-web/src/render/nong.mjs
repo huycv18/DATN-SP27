@@ -24,7 +24,7 @@ function giaiMa(chu) {
 const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
-const CUNG_LUC = () => (mayCham() ? 3 : 12); // hình giải nén cùng lúc. Vẽ bằng CPU mà tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
+const CUNG_LUC = () => (mayCham() ? 2 : 12); // hình giải nén cùng lúc. Vẽ bằng CPU mà tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
 let dangMo = 0;
 const choLuot = [];
 async function tuFile(img, thoi, luc) {
@@ -195,6 +195,8 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       nghe(o.img, o);
     }, () => { setTimeout(() => { o.dangLai = false; }, 5000); });
   };
+  /** Bản giải nén của hình cảnh (có tai), không phải của vật rời. */
+  nong.canh = (ban) => !!cuaBan.get(ban)?.img.tai;
   /** Hình này do kho giữ. */
   nong.cua = (ban) => cuaBan.has(ban);
   /** Thả ngay mọi hình và canvas phụ có lần dùng cuối trước mốc luc, cả hình đang giải nén dở. Đổi nơi thì gọi, để hàng chờ dồn cho nơi mới. */
@@ -210,6 +212,9 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   nong.tong = () => tong;
   return nong;
 }
+
+/** Hình vật rời lớn: để trình duyệt tự giải nén lúc vẽ thì mất 20 tới 60 ms một hình, nên phải xin trước và chưa xong thì chưa vẽ. */
+export const laLon = (img) => !!img && img.width * img.height > 250e3;
 
 /** Kho dùng chung của cả phần vẽ. */
 export const nong = createNong();

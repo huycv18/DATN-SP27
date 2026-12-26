@@ -24,10 +24,11 @@ export function createCuon({ makeCanvas }) {
     ve(g, manh, x, y, k, khoa, trong = () => false, tungDai = false) {
       const [W, H] = [g.canvas.width, g.canvas.height];
       const s = (k * W) / SCREEN_W; // px thật cho 1 px 108
-      const [px, py] = [Math.round(x * s), Math.round(y * s)];
+      let [px, py] = [Math.round(x * s), Math.round(y * s)];
       const ma = `${khoa}|${s}|${W}`;
       let dai;
       const doDang = !!o?.con?.length; // lần trước mới vẽ được vài dải
+      if (doDang && tungDai && o.khoa === ma) [px, py] = [o.px, o.py]; // camera trôi trong lúc màn còn tối: vẽ nốt ở chỗ cũ, sáng lên mới cuộn phần lệch
       if (!o || o.khoa !== ma || (doDang && (px !== o.px || py !== o.py))) {
         if (!o || o.c.canvas.width !== W || o.c.canvas.height !== H) o = { c: makeCanvas(W, H).getContext('2d') };
         dai = [[0, 0, W, H]];
