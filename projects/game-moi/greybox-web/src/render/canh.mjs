@@ -100,8 +100,9 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   ctx.events?.on('game:changed', () => { if (ctx.game?.where === 'station') boNuong(); }); // về trạm thì không còn lớp sâu nào
   let khungSo = 0;
   const soByte = (c) => c.width * c.height * 4 || 0;
+  const khoaMo = (entry, lop) => lop + idCua(entry.tho ?? entry.img);
   const banMo = (entry, lop, p) => {
-    const khoa = lop + idCua(entry.tho ?? entry.img);
+    const khoa = khoaMo(entry, lop);
     let o = nuong.get(khoa);
     if (!o) {
       const img = entry.img;
@@ -183,7 +184,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     for (const { entry, box } of ds) {
       const { lop, tam } = entry.room ?? {};
       const [tx, ty] = tam ? doanTroi(prof[lop]?.Parallax ?? 1, tam, cam, P) : [0, 0]; // lớp sâu trượt chậm hơn camera
-      if ((box.x1 + tx - ox) * k > -SCREEN_W / 2 - AM && (box.x0 + tx - ox) * k < SCREEN_W / 2 + AM && (box.y1 + ty - oy) * k > -SCREEN_H / 2 - AM && (box.y0 + ty - oy) * k < SCREEN_H / 2 + AM && !tranhTat(entry.room?.id)) xin(entry);
+      if ((box.x1 + tx - ox) * k > -SCREEN_W / 2 - AM && (box.x0 + tx - ox) * k < SCREEN_W / 2 + AM && (box.y1 + ty - oy) * k > -SCREEN_H / 2 - AM && (box.y0 + ty - oy) * k < SCREEN_H / 2 + AM && !tranhTat(entry.room?.id)
+        && !(SAU.includes(lop) && nuong.has(khoaMo(entry, lop)))) xin(entry); // lớp sâu đã có bản pha sương thì thôi giữ hình gốc
     }
     if (khungSo % NHIP_XIN) return;
     const nha = ctx.game && ctx.map?.scene === 'wake' && ctx.map.spawn;
@@ -243,7 +245,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       return nho;
     },
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
-    sau(cam, ds, P, ban, lop, time) {
+    sau(cam, ds, P, ban, lop, time, tungDai = false) {
       if (ban !== banCu) { boNuong(); banCu = ban; }
       const f = soLop()[lop]?.Parallax ?? 1;
       const gom = mayCham() && taoCanvas ? [] : null;
@@ -253,7 +255,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       ve(cam, lopNay.filter((d) => !song.includes(d)), P, { time, gom });
       if (!cuon.has(lop)) cuon.set(lop, createCuon({ makeCanvas: taoCanvas }));
       const du = [...tranhVung].filter(([, v]) => v === 1).map(([v]) => v).join();
-      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${du}`, (img) => img.width <= 1);
+      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${du}`, (img) => img.width <= 1, tungDai);
       ve(cam, song, P, { time });
     },
     sang(cam, ds, P, time) {

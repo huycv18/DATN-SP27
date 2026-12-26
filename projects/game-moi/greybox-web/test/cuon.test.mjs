@@ -1,6 +1,6 @@
 // GD-130: tấm đệm cuộn chỉ vẽ dải mới lộ, và ra đúng hình như vẽ lại cả tấm.
 import { test, assert } from './khung.mjs';
-import { createCuon, daiMoi } from '../src/render/cuon.mjs';
+import { createCuon, daiMoi, SO_DAI } from '../src/render/cuon.mjs';
 
 // Canvas giả giữ màu từng điểm, đủ cho drawImage đặt đúng điểm ảnh, clip chữ nhật và chép chính nó.
 function giay(W, H) {
@@ -42,6 +42,15 @@ test('cuộn nhiều bước ra đúng hình như vẽ mới, hình về muộn 
       cho = null;
       c.ve(g, manh, x, y, 1, 'a', (img) => img === cho); // đứng yên, chỉ hình vừa về được vẽ bù
       assert.deepEqual(g.canvas.diem, moi(x, y));
+    }
+    if (x === 610) { // vẽ dần từng dải: đủ số lần gọi thì ra đúng tấm vẽ một lượt
+      const d = createCuon({ makeCanvas: giay });
+      for (let i = 0; i < SO_DAI; i++) d.ve(g, manh, x, y, 1, 'a', () => false, true);
+      assert.deepEqual(g.canvas.diem, moi(x, y));
+      d.ve(g, manh, 0, 0, 1, 'b', () => false, true);
+      d.ve(g, manh, 30, 10, 1, 'b'); // đang dở mà camera đi thì vẽ lại đủ
+      assert.deepEqual(g.canvas.diem, moi(30, 10));
+      c.ve(g, manh, x, y, 1, 'a');
     }
     if (x === 40 || x >= 600) assert.deepEqual(g.canvas.diem, moi(x, y), `lệch ở ${x}, ${y}`);
   }

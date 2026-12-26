@@ -12,21 +12,27 @@ export function daiMoi(dx, dy, W, H) {
   return ra;
 }
 
+export const SO_DAI = 3; // vẽ lại cả tấm từng phần thì chia chừng này dải, mỗi khung một dải
+
 export function createCuon({ makeCanvas }) {
-  let o = null; // { c, px, py, khoa, cho: khung các hình chưa có lúc vẽ }
+  let o = null; // { c, px, py, khoa, cho: khung các hình chưa có lúc vẽ, con: các dải chưa vẽ }
   const maKhung = (b) => `${b.x0},${b.y0},${b.x1},${b.y1}`;
   return {
     /** manh: [{ img, box }] theo thứ tự vẽ, box theo px 108 cho 1 u như khungHinh. x, y: chỗ camera nhìn, cùng hệ. khoa: đổi thì vẽ lại cả tấm.
-     *  trong(img): hình chưa giải nén xong, lúc nó về thì chỉ vẽ bù đúng khung của nó. */
-    ve(g, manh, x, y, k, khoa, trong = () => false) {
+     *  trong(img): hình chưa giải nén xong, lúc nó về thì chỉ vẽ bù đúng khung của nó.
+     *  tungDai: phải vẽ cả tấm thì lần gọi này chỉ vẽ một dải, gọi SO_DAI lần mới đủ. Dùng lúc màn còn phủ tối. */
+    ve(g, manh, x, y, k, khoa, trong = () => false, tungDai = false) {
       const [W, H] = [g.canvas.width, g.canvas.height];
       const s = (k * W) / SCREEN_W; // px thật cho 1 px 108
       const [px, py] = [Math.round(x * s), Math.round(y * s)];
       const ma = `${khoa}|${s}|${W}`;
       let dai;
-      if (!o || o.khoa !== ma) {
+      const doDang = !!o?.con?.length; // lần trước mới vẽ được vài dải
+      if (!o || o.khoa !== ma || (doDang && (px !== o.px || py !== o.py))) {
         if (!o || o.c.canvas.width !== W || o.c.canvas.height !== H) o = { c: makeCanvas(W, H).getContext('2d') };
         dai = [[0, 0, W, H]];
+      } else if (doDang) {
+        dai = [];
       } else {
         dai = daiMoi(px - o.px, py - o.py, W, H);
         if (dai.length && dai[0][2] * dai[0][3] < W * H) {
@@ -35,8 +41,15 @@ export function createCuon({ makeCanvas }) {
           o.c.globalCompositeOperation = 'source-over';
         }
       }
-      const cho = dai[0]?.[2] === W && dai[0][3] === H ? new Set() : o.cho;
+      const caTam = dai[0]?.[2] === W && dai[0][3] === H;
+      const cho = caTam ? new Set() : o.cho;
       Object.assign(o, { px, py, khoa: ma, cho });
+      if (caTam) {
+        const w = Math.ceil(W / SO_DAI);
+        o.con = Array.from({ length: SO_DAI }, (_, i) => [i * w, 0, Math.min(w, W - i * w), H]);
+        dai = [];
+      }
+      if (o.con?.length) dai.push(...o.con.splice(0, tungDai ? 1 : SO_DAI));
       if (cho.size) for (const { img, box } of manh) {
         if (trong(img) || !cho.delete(maKhung(box))) continue;
         const [x0, y0] = [Math.max(0, Math.floor(box.x0 * s - px + W / 2)), Math.max(0, Math.floor(box.y0 * s - py + H / 2))];

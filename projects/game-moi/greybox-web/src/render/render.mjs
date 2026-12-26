@@ -26,7 +26,7 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
 import { createCanh } from './canh.mjs';
-import { createCuon } from './cuon.mjs';
+import { createCuon, SO_DAI } from './cuon.mjs';
 import { nong } from './nong.mjs';
 import { createPhuNap } from './phu-nap.mjs';
 import { createKhongGian, sauNhat, vaoTrong } from './khong-gian.mjs';
@@ -972,12 +972,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const cuonSan = createCuon({ makeCanvas });
   let cuonMap = null;
   let cuonSo = 0;
-  function veSan(cam, map, ds, noiSang, time) {
+  function veSan(cam, map, ds, noiSang, time, tungDai = false) {
     if (!caiDat.mayCham() || noiSang) { for (const m of ds) canh.mon(cam, m, P, time); return; } // có đèn thì lớp sáng phải thấy từng hình
     if (map !== cuonMap) { cuonMap = map; cuonSo++; }
     const dong = ({ entry: { room } }) => !!(room.chop || room.nhip || room.quay);
     const manh = ds.filter((m) => !dong(m)).map((m) => ({ img: painter.tinted(m.entry.img, painter.night), box: m.box }));
-    cuonSan.ve(g, manh, P.X(cam.x, cam.z), P.Y(cam.x, cam.z), cam.scale(), `${cuonSo}|${images.version}|${painter.night}`, (img) => img.width <= 1);
+    cuonSan.ve(g, manh, P.X(cam.x, cam.z), P.Y(cam.x, cam.z), cam.scale(), `${cuonSo}|${images.version}|${painter.night}`, (img) => img.width <= 1, tungDai);
     for (const m of ds) if (dong(m)) canh.mon(cam, m, P, time);
   }
   function chePhim(time) {
@@ -1174,13 +1174,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       nhipBoss(time);
       const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
+      const tungDai = (lam) => Array(caiDat.mayCham() ? SO_DAI : 1).fill(lam);
+      const sanNay = () => (phongNay ? [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen] : canhNay.nen);
       const soan = [
         () => sceneItems(view, c, visible),
-        () => { painter.night = nightLevel(ctx); veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), null, time); painter.night = 0; },
-        ...['L4', 'L3', 'L2'].map((lop) => () => canh.sau(cam, canhNay.khac, P, images.version, lop, time)),
+        ...tungDai(() => { painter.night = phongNay ? 0 : nightLevel(ctx); veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), null, time, true); painter.night = 0; }),
+        ...(phongNay ? [] : ['L4', 'L3', 'L2'].flatMap((lop) => tungDai(() => canh.sau(cam, canhNay.khac, P, images.version, lop, time, true)))),
         () => { floor(cam, c.map, time); streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow); },
       ];
-      if (canhNay && !phongNay && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
+      if (canhNay && (!phongNay || caiDat.mayCham()) && !view.trinhChieu && phuNap(c.map, started, thieu, soan)) {
         g.fillStyle = '#05050F'; // vật cảnh: tối như lúc bước qua cửa khí
         g.fillRect(0, 0, SCREEN_W, SCREEN_H);
         drawOverlays(view);
@@ -1233,7 +1235,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
         if (ground && name === 'L2') {
           if (!phongNay) drawFloor(g, cam, ground);
-          if (phongNay) veSan(cam, c.map, [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen].filter((m) => visible(m.box)), noiSang, time);
+          if (phongNay) veSan(cam, c.map, sanNay().filter((m) => visible(m.box)), noiSang, time);
         }
         for (const s of cast) for (const d of s.draws) if (d.hit.layer === name) drawShadow(cam, { ...d, x: s.x, z: s.z, width: s.width }, prof);
       }
