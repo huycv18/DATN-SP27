@@ -67,3 +67,11 @@ Mỗi phiên làm thêm `so-<người>.png`: tờ xoay đã duyệt đặt cạn
 - Phép kiểm nhỏ đọc lại hai file: cỡ ô, điểm chân, chiều cao, cột 0 chồng cột 1 không hở khi nhấc 2 px, dung lượng.
 
 Không đụng `greybox-web/`, `tools/`. Không commit, báo tôi soi trước. Lệnh nặng quá một phút thì chia nhỏ.
+
+## Bàn giao Dev (Art Lead soi đạt 2026-12-26, chờ GDM duyệt)
+
+- Hình: `art/C/29-nguoi-tram/xuat/ingrid-tram.webp` (101 KB), `linh-tram.webp` (49 KB). Khuôn ô như bảng ở mục File giao. Kiểm lại: `python -B -X utf8 kiem.py xuat/ingrid-tram.webp xuat/linh-tram.webp`, đứng ở `art/C/29-nguoi-tram/`.
+- **Viền ngoài vẽ bằng mã, không có sẵn trong hình.** Chồng thân dưới và thân trên vào một canvas trước, rồi làm viền từ bóng của cả người, như hàm `chup` trong `src/nhan-vat/index.mjs`: 12 bản dời 2,2 px màn hình, màu `VIEN` `#1F2238`. Làm viền riêng từng lớp sẽ thành vạch đen ngang bụng. Ảnh `to-duyet.png` đã có viền này.
+- Động tác chạy cột 2, 3, 4 rồi về 3, 2, 1. Giữ khung cuối khoảng nửa giây.
+- Chỗ đứng trong ảnh duyệt: Ingrid x -1,21 z 9,45 (lật ngang), Linh x -0,55 z -6,35.
+- Còn thấy: Việt là model nhìn từ trên xuống, hai người này là tranh nhìn ngang tầm mắt. Đứng cạnh nhau hơi khác góc, chấp nhận vì nhân vật phụ là 2D.
