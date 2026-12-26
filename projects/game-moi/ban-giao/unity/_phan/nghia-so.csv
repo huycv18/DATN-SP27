@@ -1,0 +1,54 @@
+﻿File,Ten,GiaTri,YNghia,Nhan
+greybox-web/src/creature/behavior.mjs,bodyRadius,0.4,Bán kính thân người chơi (u) khi dữ liệu không ghi. Tăng thì đòn sinh vật với tới từ xa hơn,chưa ghi
+greybox-web/src/creature/behavior.mjs,angleTo,540; 360; 180,hằng số tính toán: đưa góc lệch về khoảng -180 đến 180 độ,chưa ghi
+greybox-web/src/creature/behavior.mjs,sees,540; 360; 180,hằng số tính toán: góc lệch giữa hướng mặt con vật và người chơi,chưa ghi
+greybox-web/src/creature/behavior.mjs,wander,0.2,"Trôi tới cách đích dưới 0,2 u thì chọn đích mới. Tăng thì đổi đích sớm hơn",chưa ghi
+greybox-web/src/creature/behavior.mjs,wander,4,Số đích bốc thử của loài đi đàn (loài khác 2) để chọn hướng ít ngoặt. Tăng thì đàn lượn mượt hơn,chưa ghi
+greybox-web/src/creature/behavior.mjs,wander,3,Giữ một đích trôi 2 giây cộng ngẫu nhiên tới 3 giây. Tăng thì đổi hướng thưa hơn,chưa ghi
+greybox-web/src/creature/behavior.mjs,attackStep,0.5,"Cú lao đi được dưới 0,5 lần quãng đáng lẽ trong một bước thì tính là đâm vật cản và choáng. Tăng thì sượt nhẹ cũng choáng",chưa ghi
+greybox-web/src/creature/boss.mjs,createBoss.view,180,"Hướng mặt ban đầu của boss và neo (độ), 180 là quay về phía tây",chưa ghi
+greybox-web/src/creature/boss.mjs,createBoss.enter,2.5,"Boss đã hạ mà đồ truyện chưa đem về thì đặt lại cách tâm lõi phòng 2,5 u về phía tây. Tăng thì đồ xa lõi hơn",chưa ghi
+greybox-web/src/creature/boss.mjs,createBoss.phase1,2.5,"Sting Krill được gọi hiện ra cách tâm lõi phòng 2,5 u về phía tây. Tăng thì xa lõi hơn",chưa ghi
+greybox-web/src/creature/boss.mjs,createBoss.phase2,0.1,Khe chừa thêm (u) khi boss bay vòng trụ lõi. Tăng thì vòng rộng hơn,chưa ghi
+greybox-web/src/creature/duong.mjs,khoaO,2048; 2048,hằng số tính toán: đóng tọa độ ô lưới thành một khóa,chưa ghi
+greybox-web/src/creature/duong.mjs,tam,2048; 0.5; 2048; 0.5,hằng số tính toán: giải khóa về tâm ô 1 u,chưa ghi
+greybox-web/src/creature/geometry.mjs,vatQuanh,40,"Dưới 40 vật rắn thì dò hết, không chia ô. Chỉ ảnh hưởng tốc độ tính",chưa ghi
+greybox-web/src/creature/geometry.mjs,vatQuanh,4096,hằng số tính toán: đóng tọa độ ô lưới thành một khóa,chưa ghi
+greybox-web/src/creature/index.mjs,spawnGroup,12,Số lần bốc chỗ đứng cho mỗi con ở mỗi mức khe hở. Tăng thì ít con phải đứng ngay điểm sinh,chưa ghi
+greybox-web/src/creature/index.mjs,spawnGroup,0.5,hằng số tính toán: chia đều hai phía né vật cản ưa thích,chưa ghi
+greybox-web/src/creature/index.mjs,spawnGroup,360; 180,hằng số tính toán: hướng mặt ngẫu nhiên khi sinh,chưa ghi
+greybox-web/src/creature/index.mjs,spawnGroup,100; 100,hằng số tính toán: làm tròn cân nặng hai chữ số,chưa ghi
+greybox-web/src/gear/cargo.mjs,gam,1000,hằng số tính toán: đổi kg sang gam,chưa ghi
+greybox-web/src/gear/cargo.mjs,recount,1000,hằng số tính toán: đổi gam về kg,chưa ghi
+greybox-web/src/gear/index.mjs,fresh,50,"hằng số tính toán: nhịp 50 bước mỗi giây, dùng trước khi nhận được dt thật",chưa ghi
+greybox-web/src/gear/index.mjs,switchSlot,4,Số ô Toolbelt (Tether và 3 ô chọn). Tăng thì mang được nhiều dụng cụ hơn,chưa ghi
+greybox-web/src/gear/index.mjs,switchSlot,8; 4,hằng số tính toán: cuộn vòng qua 4 ô,chưa ghi
+greybox-web/src/map/dang.mjs,raiDriftlife,4000,Chỉ dùng ở map ví dụ: số lần bốc chỗ tối đa mỗi khu. Tăng thì dễ đủ số đàn hơn,chưa ghi
+greybox-web/src/map/dang.mjs,raiDriftlife,10,Chỉ dùng ở map ví dụ: hai đàn cách nhau ít nhất 10 u. Tăng thì đàn thưa hơn,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,luoiVat.quet,4096,hằng số tính toán: đóng tọa độ ô lưới thành một khóa,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,doan,0.01; 180,"hằng số tính toán: bề dài tối thiểu 0,01 u và đổi radian sang độ",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,3,"Dùng hai nơi: chừa trống miệng ngách bán kính nửa bề rộng cộng 3 u, và đàn cách Beacon, cache ít nhất 3 u. Tăng thì miệng ngách thoáng hơn, đàn xa đồ hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,0.5,hằng số tính toán: 50% nghiêng chunk sang trái hay phải,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,0.5; 0.5,hằng số tính toán: tâm của ô ghép,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,6,"Dùng hai nơi: nghỉ một nhịp sau mỗi 6 chunk (chỉ để dựng dần), và cứ 6 điểm trống của ô dựng tay thì 1 điểm cho Driftlife (tăng thì ít đàn hơn)",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,40,"Số lần thử tối đa cho mỗi cụm đá lẻ muốn đặt. Tăng thì dễ đủ số cụm hơn, sinh map lâu hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,24; 23,hằng số tính toán: nghỉ một nhịp sau mỗi 24 lần thử để dựng dần,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,4; 4,Mỗi cụm đá lẻ có 4 đến 7 viên. Tăng thì cụm to hơn,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,2.6,"Bán kính lớn nhất của viên đá lẻ (u), nhỏ nhất 1. Tăng thì đá to hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,0.85,"Viên sau đặt cách viên trước 0,85 lần tổng hai bán kính. Tăng quá 1 thì cụm rời nhau",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,110; 100,"Chiều cao viên đá bằng 1,1 lần bán kính, làm tròn hai chữ số",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,80; 80,hằng số tính toán: mỗi lần đưa 80 vật vào lưới rồi nghỉ,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu.loang,6; 36,"Điểm (x, z) bắt đầu loang kiểm đường tới, ngay trước cửa khí Ember. Đổi cửa khí thì đổi theo",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,5,"Ngách mở tính là tới được khi có ô đã loang trong 5 u quanh tâm phòng. Tăng thì dễ đạt hơn, dễ lọt map không vào được",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu.thoang,0.8,"Marker tài nguyên, Beacon phải cách vật rắn ít nhất 0,8 u. Tăng thì đồ nằm thoáng hơn, ít chỗ hợp lệ hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,8,hằng số tính toán: nghỉ một nhịp sau mỗi 8 ô để dựng dần,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,5; 11; 9; 10; 11,"Cột đặt ba Beacon, đếm từ 0: khu Giữa cột 5 đến 11, khu Xa cột 0 đến 9 và cột 10 đến 11. Tăng thì Beacon lùi về phía đông",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,4,Hazard cách tâm miệng ngách ít nhất nửa bề rộng cộng 4 u. Tăng thì cửa ngách dễ vào hơn,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,200,Số lần bốc chỗ tối đa cho đàn đặt trước cửa trạm. Tăng thì khó bị thiếu đàn hơn,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,36,"Tọa độ z của cửa khí Ember (u), tâm là (0, 36)",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu.dich,16; 4,"Marker sát vật cản được thử dời tối đa 16 lần, xa tối đa 4 u. Tăng thì ít marker bị bỏ hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,0.6,"Bỏ điểm dọc đường bay nếu đã có đàn trong 0,6 lần CreatureRouteSpacing. Tăng thì đàn dọc đường thưa hơn",chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,12,Số lần bốc chỗ lệch bên đường cho mỗi điểm dọc đường bay. Tăng thì dễ đặt được đàn hơn,chưa ghi
+greybox-web/src/map/ghep-dang.mjs,thu,3; 1.5; 3; 4.5; 1.5,"Mốc nhìn cách viền trên 3 u, và các điểm lùi 0; 1,5; 3; 4,5 u về phía tây nam trống trong 1,5 u. Tăng thì mốc ít bị che, ít chỗ đặt hơn",chưa ghi
+greybox-web/src/map/ghep.mjs,(ngoài hàm),180; 90; 270,"hằng số tính toán: đổi góc ra hướng cổng chunk, chỉ bộ ghép cũ dùng",chưa ghi
+greybox-web/src/map/vien.mjs,trongVien,40,Viền trên 40 đỉnh thì dò theo dải. Chỉ ảnh hưởng tốc độ tính,chưa ghi
