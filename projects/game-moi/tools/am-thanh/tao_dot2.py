@@ -1,4 +1,4 @@
-"""20 tiếng đợt 3 (Huy duyệt 2026-12-26). Chỉ là hàm và bảng, dựng bằng tao.py: python -X utf8 tools/am-thanh/tao.py UI_Panel_Open ..."""
+"""20 tiếng Huy duyệt 2026-12-26 (GD-141). Chỉ là hàm và bảng, dựng bằng tao.py: python -X utf8 tools/am-thanh/tao.py UI_Panel_Open ..."""
 
 import numpy as np
 

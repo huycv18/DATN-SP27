@@ -45,8 +45,8 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 44);
+test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
+  assert.equal(GOI.am.length, 64);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
@@ -272,9 +272,9 @@ test('nhạc nền: câu nhấn đọc từ bản lưu, mỗi chuyện một l�
   luu.day = 2;
   assert.deepEqual(cau(), ['ngayMoi']);
   luu.lastResult = { outcome: 'failed' };
-  assert.deepEqual(cau(), ['hong']);
+  assert.deepEqual(cau(), [], 'thất bại đã có SFX_Expedition_Fail, nhạc không nhấn chồng');
   luu.lastResult = { outcome: 'extracted' };
-  assert.deepEqual(cau(), ['ve']);
+  assert.deepEqual(cau(), []);
   luu.where = 'trip';
   cau();
   g.ctx.cargo = { stacks: [{ itemId: 'BPR-TOL-605', qty: 1 }] };
@@ -300,7 +300,7 @@ test('mỗi sự kiện ra đúng tiếng', async () => {
   assert.deepEqual(ra('door:open', { id: 'D1', by: 'socket' }), ['SFX_Door_Unlock']);
   assert.deepEqual(ra('door:open', { id: 'D1' }), []);
   assert.deepEqual(ra('boss:down'), ['SFX_Core_Break']);
-  assert.deepEqual(ra('creature:died', { speciesId: 'DL-G02' }), ['SFX_Enemy_Hit']);
+  assert.deepEqual(ra('creature:died', { speciesId: 'DL-G02' }), ['SFX_Enemy_Defeated']);
   assert.deepEqual(ra('gear:shot', { id: 'TOL-603', hitId: 'BS-1' }), ['SFX_Rifle_Fire', 'SFX_Boss_Armor_Clank']);
   assert.deepEqual(ra('node:done', { nodeId: 'N' }), ['SFX_Mine_Break']);
   assert.deepEqual(ra('node:done', { nodeId: 'L' }), []);
@@ -661,3 +661,84 @@ test('trạm: ra cửa khí, về trạm, sửa khoang. Nạp bản lưu khác t
   assert.deepEqual(tieng(() => { g.ctx.game.rooms.KH04 = true; }), ['SFX_Repair_Confirm', 'SFX_Room_Online']);
   assert.deepEqual(tieng(() => { g.ctx.game = { where: 'station', rooms: { KH04: true, KH05: true } }; }), []);
 });
+
+test('âm GD-141: mỗi việc kêu đúng một tiếng chính, một lần', async () => {
+  const g = await game();
+  g.buoc();
+  g.keu();
+  const nghe = (fn) => { g.ac.currentTime += 1; fn(); return g.keu(); };
+  const ra = (ten, data) => nghe(() => g.ctx.events.emit(ten, data));
+  const nut = { disabled: false, dataset: {}, classList: { contains: () => false }, closest: () => nut };
+  const bam = (ten, data) => nghe(() => { g.cuaSo.document.ban('click', { target: nut }); g.ctx.events.emit(ten, data); });
+  for (const [su, am, data] of [
+    ['creature:died', 'SFX_Enemy_Defeated', { speciesId: 'DL-G01' }], ['creature:stasis', 'SFX_Stun'],
+    ['gear:tether-miss', 'SFX_Tether_Weak_Hit'], ['gear:tether-break', 'SFX_Tether_Break'], ['tow:delivered', 'SFX_Pod_Lock'],
+    ['trade:service', 'SFX_Tally_Coin'], ['ui:goiy', 'UI_Tutorial_Pop'],
+  ]) assert.deepEqual(ra(su, data), [am], su);
+  assert.deepEqual(ra('creature:died', { speciesId: 'BS-1' }), [], 'thủ lĩnh đã có SFX_Core_Break');
+  // tiếng bấm nút nhường tiếng chính
+  assert.deepEqual(bam('game:che'), ['SFX_Craft_Done']);
+  assert.deepEqual(bam('game:mua'), ['UI_Purchase_Done']);
+  assert.deepEqual(bam('ui:thoai'), ['UI_Dialog_Advance']);
+  assert.deepEqual(bam('ui:man', { tu: 'tram', den: 'kho' }), ['UI_Panel_Open']);
+  assert.deepEqual(bam('ui:man', { tu: 'kho', den: 'tram' }), ['UI_Panel_Close']);
+  assert.deepEqual(ra('ui:man', { tu: 'tram', den: 'thoai' }), [], 'hộp thoại không phải bảng');
+  assert.deepEqual(ra('game:launch', {}), ['SFX_Airlock_Cycle']);
+  assert.deepEqual(ra('ui:man', { tu: 'cuakhi', den: null }), [], 'ra cửa đã có tiếng cửa khí');
+  // đòn kết liễu chỉ có tiếng hạ
+  const con = { id: 'C', speciesId: 'DL-G01', state: 'drift', hp: 10, x: 9, z: 9 };
+  g.ctx.creatures = [con];
+  g.buoc();
+  g.keu();
+  assert.deepEqual(nghe(() => { g.ctx.events.emit('creature:damage', { id: 'C' }); con.hp = 0; g.ctx.events.emit('creature:died', { speciesId: 'DL-G01' }); g.buoc(); }), ['SFX_Enemy_Defeated']);
+  g.ctx.creatures = [];
+  // túi đầy: dòng báo hiện lại liền thì không kêu lại
+  assert.deepEqual(ra('gear:note', { text: 'đầy kg' }), ['SFX_Bag_Full']);
+  assert.deepEqual(ra('gear:note', { text: 'đầy kg' }), []);
+  assert.deepEqual(ra('gear:note', { text: 'hết đạn' }), []);
+  g.ctx.tick += 300;
+  assert.deepEqual(ra('gear:note', { text: 'đầy kg' }), ['SFX_Bag_Full']);
+  // qua ranh: dải đầu không báo, đi qua đi lại không kêu liên tục
+  const dai = (id) => ra('zone:enter', { id });
+  assert.deepEqual(dai('Near'), []);
+  assert.deepEqual(dai('Mid'), ['SFX_Zone_Cross']);
+  assert.deepEqual(dai('Near'), []);
+  assert.deepEqual(dai('Mid'), []);
+  g.ctx.tick += 1000;
+  assert.deepEqual(dai('Near'), ['SFX_Zone_Cross']);
+  // nút khóa vì thiếu Tally
+  const khoa = (chu) => ({ closest: (q) => (q === '.ui-nut-bao' ? { textContent: chu } : null) });
+  assert.deepEqual(nghe(() => g.cuaSo.document.ban('pointerdown', { target: khoa('MuaCần 30 Tally') })), ['UI_Not_Enough_Tally']);
+  assert.deepEqual(nghe(() => g.cuaSo.document.ban('pointerdown', { target: khoa('ChếThiếu vật liệu') })), []);
+  // cảng: chỉ tàu giao đủ lúc còn từ 2/3 kiên nhẫn
+  assert.deepEqual(ra('trade:served', { dock: 0, left: 0.9 }), []);
+  assert.deepEqual(ra('trade:leave', { dock: 0 }), ['SFX_Ship_Served']);
+  assert.deepEqual(ra('trade:leave', { dock: 0 }), []);
+  ra('trade:served', { dock: 1, left: 0.3 });
+  assert.deepEqual(ra('trade:leave', { dock: 1 }), []);
+  // ngủ và thức
+  assert.deepEqual(ra('game:sleep', { mo: false }), ['SFX_Day_End']);
+  assert.deepEqual(ra('game:sleep', { mo: true }), ['SFX_Airlock_Breath']);
+  // về trạm và thất bại: một tiếng, không thêm tiếng cửa khí
+  for (const [state, am] of [['extracted', 'SFX_Return_Station'], ['failed', 'SFX_Expedition_Fail']]) {
+    g.ctx.game = { where: 'trip', rooms: {} };
+    g.buoc();
+    g.keu();
+    assert.deepEqual(nghe(() => { g.ctx.events.emit('trip:end', { state }); g.ctx.game.where = 'station'; g.buoc(); }), [am]);
+  }
+});
+
+test('âm GD-141: sắp thoát đổi hẳn sang tiếng trượt, và mọi sự kiện nghe đều có chỗ phát trong game', async () => {
+  const g = await game();
+  const beam = (state, n = 1) => { g.ctx.gear.beam = { state, progress: 0.5 }; g.buoc(n); return g.am.may().dangKeu().filter((t) => /^SFX_Tether_(Slip|Hold)/.test(t)); };
+  for (let i = 0; i < 20; i++) assert.deepEqual(beam(i % 2 ? 'holding' : 'slipping'), ['SFX_Tether_Hold_Loop'], 'chập chờn thì không đổi tiếng');
+  assert.deepEqual(beam('slipping'), ['SFX_Tether_Hold_Loop']);
+  assert.deepEqual(beam('slipping', 10), ['SFX_Tether_Slip']);
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const goc = new URL('../src/', import.meta.url);
+  const ma = readdirSync(goc, { recursive: true }).filter((p) => p.endsWith('.mjs') && !/am-thanh/.test(p)).map((p) => readFileSync(new URL(p.replaceAll('\\', '/'), goc), 'utf8')).join('');
+  for (const su of ['creature:stasis', 'gear:tether-miss', 'gear:tether-break', 'gear:note', 'tow:delivered', 'zone:enter', 'trip:end', 'game:che', 'game:mua', 'game:sleep', 'ui:thoai', 'ui:goiy', 'ui:man', 'trade:served', 'trade:leave', 'trade:service']) {
+    assert.ok(ma.includes(`emit('${su}'`), `không ai phát ${su}`);
+  }
+});
+

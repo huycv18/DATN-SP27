@@ -944,7 +944,7 @@ def lam(viec):
     return f'{ten}{duoi}: {len(y) / SR:.2f} giây'
 
 
-from tao_dot2 import DOT2  # hàm tiếng đợt 3 để riêng file cho tao.py khỏi phình thêm
+from tao_dot2 import DOT2  # 20 tiếng GD-141 để riêng file cho tao.py khỏi phình thêm
 BANG.update(DOT2)
 
 

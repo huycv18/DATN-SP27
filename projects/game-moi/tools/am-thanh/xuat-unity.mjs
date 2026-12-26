@@ -71,7 +71,7 @@ const KHI = {
   UI_Not_Enough_Tally: 'nhấn xuống một nút đang khóa mà lý do khóa nhắc Tally',
   SFX_Enemy_Defeated: 'creature:died (Scrapmaw không dùng, đã có SFX_Core_Break)',
   SFX_Tether_Weak_Hit: 'gear:tether-miss: trúng mà chưa đủ yếu hoặc loài không bắt được',
-  SFX_Tether_Slip: 'tia Tether ở trạng thái slipping. Lặp, thay SFX_Tether_Hold_Loop',
+  SFX_Tether_Slip: 'tia Tether trượt liền từ 0,15 s (chập chờn thì giữ Hold Loop). Lặp, thay SFX_Tether_Hold_Loop',
   SFX_Tether_Break: 'gear:tether-break: con đang giữ thoát khi còn sống',
   SFX_Stun: 'creature:stasis',
   SFX_Zone_Cross: 'zone:enter ở ngoài, khác dải đã báo gần nhất và cách tiếng trước từ 20 s. Dải lúc vừa ra cửa không báo',

@@ -409,6 +409,7 @@ export function hanhDong(ctx, ui, viec) {
       viec.bao?.(THE_CHUONG_1);
     },
     tiepCanh() {
+      ctx.events.emit('ui:thoai', {});
       if (ui.noi) return doi({ noi: null });
       const ds = CANH[ctx.game.flags.canh?.[0]];
       if (!ds) return;

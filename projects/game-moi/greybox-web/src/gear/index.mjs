@@ -14,6 +14,7 @@ const creature = (ctx, id) => (ctx.creatures || []).find((c) => c.id === id) || 
 const usable = (ctx) => !!ctx.game && !!ctx.gear && ctx.trip?.state === 'flying';
 
 function note(ctx, state, text) {
+  if (ctx.gear.notice !== text) ctx.events.emit('gear:note', { text }); // dòng báo mới hiện, không phải mỗi bước
   ctx.gear.notice = text;
   state.noticeTicks = Math.round(SO_TAM.noticeSeconds / state.dt);
 }
@@ -28,7 +29,7 @@ function feed(ctx, kind, c, extra) {
 // Mất con đang giữ mà nó còn sống.
 function escape(ctx, state) {
   const c = state.beam && creature(ctx, state.beam.id);
-  if (c && c.hp > 0) feed(ctx, 'escaped', c);
+  if (c && c.hp > 0) { feed(ctx, 'escaped', c); ctx.events.emit('gear:tether-break', {}); }
   endBeam(ctx, state);
 }
 
@@ -148,6 +149,7 @@ function fireTether(ctx, state, stats) {
     endBeam(ctx, state);
     note(ctx, state, reason);
     if (reason !== 'chưa đủ yếu') feed(ctx, 'immune', c, { by: 'tether' });
+    ctx.events.emit('gear:tether-miss', {});
     return;
   }
   if (state.beam) return; // phát mới trên con đang giữ: giữ tiến độ

@@ -103,6 +103,7 @@ function newService(ctx, st, when) {
 
 function leave(ctx, ship) {
   ship.state = 'undocking';
+  ctx.events.emit('trade:leave', { dock: ship.dock });
   ship.timer = so(ctx, 'Ship', 'UndockingDuration');
   ship.service = null;
   if (ctx.trade.board === ship.dock) ctx.trade.board = null;
@@ -125,6 +126,7 @@ function failOrder(ctx, st, order) {
 function serviceDone(ctx, ship) {
   const t = ctx.trade;
   t.stats.services += so(ctx, 'RewardProfile', 'ServiceBaseReward');
+  ctx.events.emit('trade:service', {});
   t.stats.rp += so(ctx, 'Reputation', 'ServiceSuccessRP');
   ctx.game.flags.dichVu = { ...ctx.game.flags.dichVu, [ship.service.kind]: 'xong' };
   t.board = null;
@@ -149,6 +151,7 @@ function deliver(ctx, st, dock) {
   bump(t.sold, order.key);
   ship.orderId = null;
   ship.state = 'done';
+  ctx.events.emit('trade:served', { dock: ship.dock, left });
   // Dịch vụ trước giao đã nhận thì thành dịch vụ sau giao, có đồng hồ riêng.
   if (ship.service?.state === 'accepted') {
     ship.service.when = 'post';

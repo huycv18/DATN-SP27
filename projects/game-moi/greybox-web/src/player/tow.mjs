@@ -38,6 +38,7 @@ export function dragPod(ctx, p) {
   const home = (ctx.map.beacons || []).find((b) => b.id === RECEIPT_BEACON);
   if (home && Math.hypot(pod.x - home.x, pod.z - home.z) <= p.receipt) {
     pod.delivered = true;
+    ctx.events.emit('tow:delivered', {});
     ctx.tow.attachedId = null;
   }
 }

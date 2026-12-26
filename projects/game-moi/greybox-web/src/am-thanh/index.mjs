@@ -24,6 +24,11 @@ const CAO_BAT = 0.35; // đầy vòng bắt thì cao độ tăng 35%
 const SAP_DI = 0.25; // PROPOSED: kiên nhẫn còn từng này thì Linh nhắc
 const TIKKO_LAU = 0.5; // PROPOSED: còn một nửa thì Tikko giục
 const BUOC_CHAY = 1.3; // chạy thì bước to hơn đi
+const CACH_QUA_DAI = 20; // PROPOSED: giây giữa hai tiếng qua ranh dải, đi qua đi lại không kêu liên tục
+const CACH_TUI_DAY = 5; // PROPOSED: dòng "đầy kg" hiện lại thì chừng này sau mới kêu lại
+// Màn và bảng có tiếng mở, đóng. Hộp thoại, cảnh, màn chuyển ngày không tính.
+const BANG_MO = new Set(['cargo', 'bando', 'kho', 'xuong', 'shop', 'caidat', 'sotay', 'tamdung', 'khoang', 'cuakhi', 'menu']);
+const CLICK = 'SFX_UI_Click';
 
 export function createAmThanh(ctx, {
   cuaSo = globalThis.window, mucAm = () => ({}),
@@ -85,6 +90,11 @@ export function createAmThanh(ctx, {
     nutRe = b;
   }, true);
 
+  // Nút đang khóa vì thiếu Tally không phát sự kiện click, nên nghe lúc nhấn xuống.
+  doc?.addEventListener('pointerdown', (e) => {
+    if (/Tally/.test(e.target?.closest?.('.ui-nut-bao')?.textContent ?? '')) may?.phat('UI_Not_Enough_Tally');
+  }, true);
+
   const giong = createGiong({
     may: () => may, gio: () => ac.currentTime, layGoi: layGiong, ngau, cam: () => mucAm().giong === 0,
     giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
@@ -103,10 +113,56 @@ export function createAmThanh(ctx, {
   nghe('gear:shot', ({ hitId }) => { if (hitId === 'BS-1' && !ctx.boss?.exposed) may.phat('SFX_Boss_Armor_Clank'); });
   nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
-  nghe('creature:died', ({ speciesId }) => { if (speciesId in LOAI) may.phat('SFX_Enemy_Hit', { ban: LOAI[speciesId] }); });
+  nghe('creature:died', ({ speciesId }) => { if (speciesId in LOAI && speciesId !== 'BS-1') may.phat('SFX_Enemy_Defeated'); }); // thủ lĩnh có SFX_Core_Break
+  nghe('creature:stasis', () => may.phat('SFX_Stun'));
+  nghe('gear:tether-miss', () => may.phat('SFX_Tether_Weak_Hit'));
+  nghe('gear:tether-break', () => may.phat('SFX_Tether_Break'));
+  nghe('tow:delivered', () => may.phat('SFX_Pod_Lock'));
+  let tuiLuc = -99;
+  nghe('gear:note', ({ text }) => {
+    if (text !== 'đầy kg' || ctx.tick * DT - tuiLuc < CACH_TUI_DAY) return;
+    tuiLuc = ctx.tick * DT;
+    may.phat('SFX_Bag_Full');
+  });
+  let dai = { id: null, luc: -99 }; // dải đã báo gần nhất
+  nghe('zone:enter', ({ id }) => {
+    if (ctx.map?.scene !== 'wake' || id === dai.id) return;
+    const gio = ctx.tick * DT;
+    if (dai.id === null) { dai.id = id; return; } // dải lúc vừa ra cửa thì không báo
+    if (gio - dai.luc < CACH_QUA_DAI) return;
+    dai = { id, luc: gio };
+    may.phat('SFX_Zone_Cross');
+  });
+  let daKetChuyen = false; // về trạm sau chuyến đã có tiếng riêng, không kêu thêm tiếng cửa khí
+  ctx.events.on('trip:end', ({ state } = {}) => {
+    daKetChuyen = true;
+    may?.phat(state === 'failed' ? 'SFX_Expedition_Fail' : 'SFX_Return_Station');
+  });
+  ctx.events.on('game:che', () => may?.phat('SFX_Craft_Done', { thay: CLICK }));
+  ctx.events.on('game:mua', () => may?.phat('UI_Purchase_Done', { thay: CLICK }));
+  ctx.events.on('ui:thoai', () => may?.phat('UI_Dialog_Advance', { thay: CLICK }));
+  ctx.events.on('ui:goiy', () => may?.phat('UI_Tutorial_Pop'));
+  let truotTu = null; // giờ tia Tether bắt đầu trượt liền
+  let boDong = false; // bảng đóng vì đã làm một việc có tiếng riêng (ra cửa, đi ngủ, mở bán)
+  ctx.events.on('ui:man', ({ tu, den } = {}) => {
+    if (BANG_MO.has(den)) may?.phat('UI_Panel_Open', { thay: CLICK });
+    else if (BANG_MO.has(tu) && (den === null || den === 'tram') && !boDong) may?.phat('UI_Panel_Close', { thay: CLICK });
+    boDong = false;
+  });
+  for (const ten of ['game:launch', 'game:sleep', 'trade:start']) ctx.events.on(ten, () => { boDong = true; });
+  let chuoi = 0; // số tàu liền nhau được giao nhanh
+  const vui = new Set(); // bến có tàu đã giao đủ khi còn từ 2/3 kiên nhẫn
+  ctx.events.on('trade:served', ({ dock, left }) => { if (left >= 2 / 3) vui.add(dock); else chuoi = 0; });
+  ctx.events.on('trade:leave', ({ dock }) => {
+    if (!vui.delete(dock)) return;
+    chuoi += 1;
+    may?.phat('SFX_Ship_Served', { cao: 1 + 0.06 * Math.min(chuoi - 1, 5) });
+  });
+  ctx.events.on('trade:start', () => { chuoi = 0; vui.clear(); });
+  ctx.events.on('trade:service', () => may?.phat('SFX_Tally_Coin')); // giao hàng đã có SFX_Delivery_Accepted, không kêu thêm xu
   ctx.events.on('game:launch', () => may?.phat('SFX_Airlock_Cycle'));
   let dangNgu = false; // nắp buồng ngủ đông đang đóng: tiếng trạm nhỏ lại
-  ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Airlock_Cycle', { muc: 0.7 }); });
+  ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Day_End', { muc: mo ? 0.7 : 1 }); });
   ctx.events.on('trade:start', () => may?.phat('SFX_Session_Start'));
   nghe('node:done', ({ nodeId }) => { if (ctx.game && ctx.map.nodes.find((n) => n.id === nodeId)?.kind === 'Node') may.phat('SFX_Mine_Break'); });
   nghe('creature:captured', ({ id }) => {
@@ -129,7 +185,7 @@ export function createAmThanh(ctx, {
   nghe('creature:damage', ({ id }) => biDanh.add(id));
   let trum = {}; // trạng thái trận Scrapmaw của khung trước
   const gamLuc = new Map(); // loài -> giờ kêu gần nhất
-  nghe('trip:start', () => { cu.kg = Infinity; sinhVat = new WeakMap(); trum = {}; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
+  nghe('trip:start', () => { cu.kg = Infinity; sinhVat = new WeakMap(); trum = {}; dai = { id: null, luc: -99 }; tuiLuc = -99; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
   let tauDaKeu = { trade: null, id: new Set() };
 
   // Chữ đang hiện quyết định câu trong cảnh: màn thoại gắn data-giong, bong bóng Tikko ở cảng theo đúng điều kiện của cang-hud.
@@ -186,8 +242,8 @@ export function createAmThanh(ctx, {
         may.phat('SFX_Enemy_Alert', { ban: loai });
       }
       if (don && !truoc?.don && c.attack.name in DON) may.phat('SFX_Enemy_Telegraph', { ban: DON[c.attack.name] });
-      if (truoc && c.hp < truoc.hp && biDanh.has(c.id)) {
-        if (c.part === 'anchor') { if (c.hp > 0) may.phat('SFX_Anchor_Crack'); } else may.phat('SFX_Enemy_Hit', { ban: loai });
+      if (truoc && c.hp < truoc.hp && c.hp > 0 && biDanh.has(c.id)) { // đòn kết liễu đã có tiếng hạ
+        if (c.part === 'anchor') may.phat('SFX_Anchor_Crack'); else may.phat('SFX_Enemy_Hit', { ban: loai });
       }
       sinhVat.set(c, { st: c.state, don, hp: c.hp });
     }
@@ -233,7 +289,10 @@ export function createAmThanh(ctx, {
       may.phat('SFX_Repair_Confirm');
       may.phat('SFX_Room_Online');
     }
-    if (g?.where === 'station' && truocGame.where === 'trip') may.phat('SFX_Airlock_Breath');
+    if (g?.where === 'station' && truocGame.where === 'trip') {
+      if (!daKetChuyen) may.phat('SFX_Airlock_Breath');
+      daKetChuyen = false;
+    }
     truocGame = { game: g, where: g?.where, rooms: { ...g?.rooms } };
   }
 
@@ -248,12 +307,11 @@ export function createAmThanh(ctx, {
     if (g && g === moc.g) {
       for (const k of Object.keys(g.rooms ?? {})) if (g.rooms[k] && !moc.khoang[k]) ra.push(`sua:${k}`);
       if (g.day > moc.ngay) ra.push('ngayMoi');
-      if (g.lastResult && g.lastResult !== moc.kq) ra.push(g.lastResult.outcome === 'failed' ? 'hong' : 've');
       if ([...banVe].some((id) => !moc.banVe.has(id))) ra.push('banVe');
       if (sao3) ra.push('sao3');
     }
     sao3 = false;
-    moc = { g, khoang: { ...g?.rooms }, ngay: g?.day, kq: g?.lastResult, banVe };
+    moc = { g, khoang: { ...g?.rooms }, ngay: g?.day, banVe };
     return ra;
   }
 
@@ -307,7 +365,11 @@ export function createAmThanh(ctx, {
 
     const tia = ctx.gear?.beam;
     const giu = bay && tia && tia.state !== 'idle';
-    may.lap('SFX_Tether_Hold_Loop', giu ? (tia.state === 'slipping' ? 0.45 : 1) : 0, { cao: 1 + CAO_BAT * (giu ? tia.progress : 0), tau: 0.05 });
+    // Sắp thoát thì đổi hẳn sang tiếng trượt. Phải trượt liền 0,15 s: tia chập chờn ở mép ngắm không làm hai tiếng lặp đổi nhau liên tục.
+    if (!(giu && tia.state === 'slipping')) truotTu = null; else truotTu ??= ctx.tick * DT;
+    const truot = truotTu !== null && ctx.tick * DT - truotTu >= 0.15;
+    may.lap('SFX_Tether_Hold_Loop', giu && !truot ? 1 : 0, { cao: 1 + CAO_BAT * (giu ? tia.progress : 0), tau: 0.05 });
+    may.lap('SFX_Tether_Slip', truot ? 1 : 0, { tau: 0.05 });
 
     const n = nguong();
     const con = bay ? pl.oxygen / pl.oxygenMax : 1;

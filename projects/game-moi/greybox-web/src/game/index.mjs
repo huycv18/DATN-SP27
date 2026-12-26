@@ -221,6 +221,7 @@ export function che(ctx, recipeId, n = 1, chon = {}) {
     const o = [1, 2, 3].find((i) => !l[i]);
     if (o && !l.includes(r.OutputID) && trangBiChonDuoc(ctx).includes(r.OutputID)) l[o] = r.OutputID;
   } else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
+  ctx.events.emit('game:che', {});
   return xong(ctx);
 }
 
@@ -508,6 +509,7 @@ export function mua(ctx, id) {
   g.shopStock[id] = (g.shopStock[id] ?? 0) + 1;
   g.flags.daMua = { ...g.flags.daMua, [id]: (g.flags.daMua?.[id] ?? 0) + 1 };
   nhanDo(g, e.ItemID, e.PurchaseQuantity);
+  ctx.events.emit('game:mua', {});
   return xong(ctx);
 }
 

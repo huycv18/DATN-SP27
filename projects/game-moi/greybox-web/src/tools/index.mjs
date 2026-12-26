@@ -227,8 +227,11 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
   if (lop) Object.assign(viec, { cheMo: lop.che, dai: lop.dai, quaNgay: (o) => lop.quaNgay({ ...o, tinh: giamChuyenDong(), phat: (mo) => ctx.events.emit('game:sleep', { mo }) }) });
   const lamChung = hanhDong(ctx, trang, viec);
+  let manCu = null; // màn hay bảng đang che, đổi thì báo (tiếng mở, đóng bảng)
   const veLop = () => {
     const m = trang.man;
+    const khoa = m?.man ? m.loai : trang.banDoMo ? 'bando' : null;
+    if (khoa !== manCu) { ctx.events.emit('ui:man', { tu: manCu, den: khoa }); manCu = khoa; }
     if (!lop) return;
     if (m?.man) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
     else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));

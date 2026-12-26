@@ -89,7 +89,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
     },
     co: (ten) => kho.has(ten),
     /** Phát một tiếng. ban: số thứ tự hay danh sách để bốc ngẫu nhiên, bỏ trống thì bốc mọi bản. muc, cao: nhân thêm. */
-    phat(ten, { ban, muc = 1, cao = 1 } = {}) {
+    phat(ten, { ban, muc = 1, cao = 1, thay } = {}) {
       const a = AM[ten];
       const ds = kho.get(ten);
       if (!a || !ds) return false;
@@ -112,6 +112,8 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       if (cung.length >= CHONG) tat(cung[0], 0.008);
       if (cung.length >= 2) giam /= Math.sqrt(cung.length); // chồng nhiều thì tổng vẫn chỉ quanh mức một tiếng
       if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc * giam, cao: cao * lech, uu: a.uu, dich: duong[a.nhom] })) return false;
+      // thay: tiếng này là tiếng chính của việc vừa làm, tắt tiếng phụ vừa mới kêu (tiếng bấm nút)
+      if (thay) for (const t of tieng.filter((t) => t.ten === thay && ac.currentTime - t.luc < 0.05)) tat(t, 0.008);
       lucTen.set(ten, gio);
       lucCuoi.set(khoa, ac.currentTime);
       banCuoi.set(khoa, i);

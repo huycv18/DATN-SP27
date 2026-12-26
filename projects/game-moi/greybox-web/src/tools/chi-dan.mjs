@@ -91,6 +91,7 @@ export function createChiDan(ctx) {
   });
   ctx.events.on('trip:end', ({ state } = {}) => { if (state === 'extracted') them('ve'); });
 
+  const daKeu = new Set();
   return {
     goi(manMo, giay) {
       const g = ctx.game;
@@ -118,6 +119,7 @@ export function createChiDan(ctx) {
         if (!chon && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
       }
       if (!chon) return null;
+      if (!daKeu.has(chon.id)) { daKeu.add(chon.id); ctx.events?.emit('ui:goiy', { id: chon.id }); } // gợi ý hiện lần đầu: có tiếng
       luc[chon.id] = (luc[chon.id] ?? 0) + dt;
       if (luc[chon.id] >= (chon.giay ?? chon.bo ?? Infinity)) {
         if (chon.moiChuyen) { chuyen.add(chon.id); luc[chon.id] = 0; } else hoc[chon.id] = 1;
