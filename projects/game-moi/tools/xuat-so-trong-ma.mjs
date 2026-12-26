@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { docCsvDu } from './xuat-json-unity.mjs';
 
 const GAME = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const SRC = join(GAME, 'greybox-web/src');
@@ -190,7 +191,11 @@ export function docSo(ma, congThuc = false) {
   return ra;
 }
 
-export function gomSo() {
+/** Nghĩa do người viết mã ghi thêm, khớp theo File, Ten, GiaTri. Trùng khóa thì áp cho mọi dòng. */
+const NGHIA_THEM = join(GAME, 'ban-giao/unity/_phan/nghia-so.csv');
+export const docNghia = (chu) => new Map(docCsvDu(chu.replace(/^\uFEFF/, '')).filter((h) => h.YNghia).map((h) => [`${h.File}|${h.Ten}|${h.GiaTri}`, h]));
+
+export function gomSo(nghiaThem = existsSync(NGHIA_THEM) ? docNghia(readFileSync(NGHIA_THEM, 'utf8')) : new Map()) {
   const ra = [];
   for (const p of readdirSync(SRC, { recursive: true }).map((t) => t.replaceAll('\\', '/')).filter((t) => t.endsWith('.mjs')).sort()) {
     const nhom = nhomCua(p);
@@ -200,7 +205,9 @@ export function gomSo() {
       s.khoa = `${p} ${s.ten}`;
       if (BO(s)) continue;
       const them = s.loai === 'hằng số' && NGHIA[s.khoa];
-      ra.push({ ...s, ...(them && { chu: them[1], dv: them[0] }), file: `greybox-web/src/${p}`, he: nhom[1], can: nhom[2] });
+      const file = `greybox-web/src/${p}`;
+      const nguoi = nghiaThem.get(`${file}|${s.ten}|${s.giaTri}`);
+      ra.push({ ...s, ...(them && { chu: them[1], dv: them[0] }), ...(nguoi && { chu: nguoi.YNghia, nhan: nguoi.Nhan === 'chưa ghi' ? '' : nguoi.Nhan, themTay: true }), file, he: nhom[1], can: nhom[2] });
     }
   }
   const thu = ['Có', 'Tham khảo', 'Không'];
@@ -212,9 +219,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const ds = gomSo();
   const ra = resolve(process.argv[2] ?? join(GAME, 'ban-giao/unity/so-trong-ma.csv'));
   const dau = ['HeThong', 'CanChoUnity', 'Loai', 'Ten', 'GiaTri', 'DonVi', 'YNghia', 'Nhan', 'Nguon', 'File', 'Dong', 'DoanMa'];
-  writeFileSync(ra, `\uFEFF${[dau, ...ds.map((s) => [s.he, s.can, s.loai, s.ten, s.giaTri, s.dv ?? (s.rieng ? donVi(s.chu) : ''), s.chu || 'chưa ghi', nhanCua(s.chu), nguonCua(s.chu), s.file, s.dong, s.ma ?? ''])].map((h) => h.map(o).join(',')).join('\r\n')}\r\n`);
+  writeFileSync(ra, `\uFEFF${[dau, ...ds.map((s) => [s.he, s.can, s.loai, s.ten, s.giaTri, s.dv ?? (s.rieng ? donVi(s.chu) : ''), s.chu || 'chưa ghi', s.nhan || nhanCua(s.chu), nguonCua(s.chu), s.file, s.dong, s.ma ?? ''])].map((h) => h.map(o).join(',')).join('\r\n')}\r\n`);
   const dem = {};
   for (const s of ds) { const k = `${s.can} | ${s.he}`; (dem[k] ??= [0, 0, 0])[s.loai === 'hằng số' ? 0 : 1]++; if (!s.chu) dem[k][2]++; }
-  console.log(`${ds.length} số -> ${ra}`);
+  console.log(`${ds.length} số, ${ds.filter((s) => s.themTay).length} dòng lấy nghĩa ở nghia-so.csv -> ${ra}`);
   for (const [k, [a, b, c]] of Object.entries(dem)) console.log(`  ${k}: ${a} hằng số, ${b} trong công thức, ${c} chưa ghi nghĩa`);
 }

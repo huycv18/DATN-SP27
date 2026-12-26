@@ -1,6 +1,6 @@
 // Chạy bằng Code.exe (ELECTRON_RUN_AS_NODE=1): projects/game-moi/tools/xuat-so-trong-ma.test.mjs
 import assert from 'node:assert/strict';
-import { docSo, donVi, gomSo, nguonCua, nhanCua } from './xuat-so-trong-ma.mjs';
+import { docNghia, docSo, donVi, gomSo, nguonCua, nhanCua } from './xuat-so-trong-ma.mjs';
 
 const ds = docSo(`// Nhóm: map.md 2.4
 export const TUNE = {
@@ -34,4 +34,7 @@ co('creature/so-tam.mjs', 'BOSS.coreDelay', 8);
 co('trade/so-tam.mjs', 'SO_TAM.dichVu.vaGiay', 1.2);
 co('core/camera.mjs', 'TRUOT', 4);
 co('game/so-tam.mjs', 'HANG', '[0,70,150,300,500]');
+const nghia = docNghia('\uFEFFFile,Ten,GiaTri,YNghia,Nhan\r\ngreybox-web/src/gear/so-tam.mjs,SO_TAM.starTwo,0.3,"hai sao, từ 30%",LOCKED\r\ngreybox-web/src/gear/so-tam.mjs,SO_TAM.starTwo,9,sai số,LOCKED\r\n');
+const co2 = gomSo(nghia).filter((s) => s.themTay);
+assert.deepEqual(co2.map((s) => [s.ten, s.chu, s.nhan]), [['SO_TAM.starTwo', 'hai sao, từ 30%', 'LOCKED']], 'khớp cả giá trị mới áp');
 console.log(`xuat-so-trong-ma: đạt, ${that.length} dòng`);

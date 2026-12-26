@@ -237,6 +237,8 @@ Không có trong bảng này: mức to nhỏ của từng tiếng (ở \`05_AmTh
 | Vật có khóa là mã (\`KH01\`: ...) | Mảng, mã nằm ở \`Key\` | \`XxxData[]\` |
 | \`ThamSoDon.Value\` có cả số lẫn chữ | Giữ chữ ở \`Value\`, thêm \`ValueNumber\`, \`ValueIsNumber\` | \`HandoverJson.Numbers()\` gom thành bảng tra |
 
+**Chưa thử trong Unity.** Lớp C# đã biên dịch được và nạp đúng mọi giá trị bằng bộ đọc JSON của .NET, chưa chạy với \`JsonUtility\` thật. Việc đầu tiên nên làm: nạp cả ${ds.length} file trong một dự án Unity trống, so \`rows.Length\` với cột Số hàng ở bảng dưới, và xem \`GreyboxMap\`, \`OuterBeltShape\` có đủ điểm không.
+
 Đơn vị: độ dài tính bằng u, 1 u là 1 đơn vị Unity. Góc tính bằng độ, thời gian bằng giây.
 
 ## Từng file

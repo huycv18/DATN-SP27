@@ -188,6 +188,7 @@ function main() {
   };
 
   chay(process.execPath, [join(REPO, U, '_phan/gop.mjs')], '_phan/gop.mjs'); // gộp phần của từng người thành ban-do-chuyen-doi.md, bay-da-gap.md
+  chay(process.execPath, [join(REPO, G, 'tools/loi-thoai.mjs')], 'loi-thoai.mjs'); // thoại đang chạy trong mã
   for (const [dich, nguon, ai, loc] of KE) {
     const goc = join(REPO, nguon);
     if (!existsSync(goc)) { thieu.push([dich, ai, 'chưa có bản gốc']); continue; }
