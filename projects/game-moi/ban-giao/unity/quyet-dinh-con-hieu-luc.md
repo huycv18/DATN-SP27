@@ -356,7 +356,7 @@ Dành cho nhóm Dev Unity. Rút từ sổ quyết định tới hết ngày 2026
 
 ## Đã bỏ, đừng làm theo
 
-Những thứ từng có trong GDD cũ, tài liệu trong repo Unity hoặc code Unity cũ. Mỗi hàng đã đối chiếu với GDD hiện hành.
+Những thứ từng có trong GDD hoặc tài liệu cũ, có thể bạn còn gặp ở bản tháng 11. Mỗi hàng đã đối chiếu với GDD hiện hành.
 
 | Đã bỏ | Nay là | Nguồn |
 |---|---|---|
@@ -402,6 +402,6 @@ Các chữ và số cũ còn sót trong GDD đã sửa ở nguồn ngày 2026-12
 | Camera cỡ khung 5,7 đã chốt chưa | Đã chốt, LOCKED. Phòng nhỏ trong trạm 5,1, Cảng 6,5 |
 | Có làm la bàn chỉ tới Beacon không | Không. Chỉ dùng minimap. Playtest thấy người chơi hay lạc thì xét lại |
 | Thử sinh map mấy lần trước khi dùng map dự phòng | 20 lần, theo bản web |
-| Thư viện mạng | Netcode for GameObjects, theo repo The-Novent. Dev muốn đổi thì nêu lý do và chi phí |
+| Thư viện mạng | Đề xuất Netcode for GameObjects (PROPOSED). Nhóm Dev quyết theo dự án của mình |
 | Ba tranh màn mở game vẽ bằng AI có dùng luôn không | Dùng để dựng game. Trạng thái hình là tạm, bản bán ra có vẽ lại hay không do Huy quyết sau |
 | Sinh vật cùng loài to nhỏ khác nhau hay cùng cỡ | To nhỏ khác nhau, mỗi con lệch cỡ hình ngẫu nhiên 0,88 tới 1,12. Lead chốt 2026-12-26, thay phần cỡ hình của D-EXP-36. Va chạm giữ nguyên |

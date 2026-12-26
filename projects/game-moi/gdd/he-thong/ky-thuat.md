@@ -498,7 +498,7 @@ Chỉ được trích số từ `tools/ket-qua/sim-chuong-1.md`, kèm chữ "ph�
 
 ### 6.3 Chọn thư viện mạng
 
-Repo The-Novent đang dùng **Netcode for GameObjects 2.14** với Unity Services Multiplayer (Dev chọn, đọc ngày 2026-12-26). Bảng dưới giữ lại để cân khi cần đổi. Chi phí Relay dài hạn chưa tính.
+Đề xuất **Netcode for GameObjects** với Unity Services Multiplayer (PROPOSED). Nhóm Dev quyết, bảng dưới để cân. Chi phí Relay dài hạn chưa tính.
 
 Kiểm giá và giấy phép trên trang chính thức trước khi chọn.
 

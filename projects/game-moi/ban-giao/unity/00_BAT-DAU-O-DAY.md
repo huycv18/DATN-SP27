@@ -8,14 +8,13 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 
 1. **Chơi thử 15 phút.** Mở `06_BanWeb/The-Novent-Demo.html` bằng Edge hoặc Chrome, bấm Bắt đầu. Đi một chuyến, về trạm, ngủ một ngày.
 2. Đọc `02_KyThuat/thu-tu-lam.md`: làm gì trước, việc nào song song được.
-3. Đọc `02_KyThuat/lech-voi-unity.md`: chỗ nào code đang có trong The-Novent phải đổi vì thiết kế đã đổi.
-4. Mở `02_KyThuat/ban-do-chuyen-doi.md`, tìm hệ thống mình nhận.
+3. Mở `02_KyThuat/ban-do-chuyen-doi.md`, tìm hệ thống mình nhận.
 
 ## Ba điều phải nhớ
 
 | Điều | Vì sao |
 |---|---|
-| **Bản web là bản mẫu, không phải mã để dịch** | Nó cho thấy luật đúng chạy ra sao và cảm giác phải đạt. Kiến trúc Unity theo khung của The-Novent |
+| **Bản web là bản mẫu, không phải mã để dịch** | Nó cho thấy luật đúng chạy ra sao và cảm giác phải đạt. Kiến trúc Unity do nhóm Dev quyết. Gói này không giả định dự án của bạn đã có sẵn mã nào |
 | **Số nằm trong bảng, không viết vào mã** | Trong 963 số của chương 1 mới có 18 số chốt, còn lại sẽ chỉnh nhiều lần. Đổi số thì sửa CSV |
 | **Co-op 2 người có trong MVP** | Bản web chỉ chơi một mình. Ai giữ quyền trạng thái nào ghi ở `ky-thuat.md` 2.2, phải tính từ đầu |
 
@@ -24,7 +23,7 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | Thư mục | Nội dung | Mở khi |
 |---|---|---|
 | `01_ThietKe/` | GDD từng hệ thống, chuỗi chữ, lời thoại, quyết định còn hiệu lực | Cần biết luật |
-| `02_KyThuat/` | Bản đồ chuyển đổi, chỗ lệch, thứ tự làm, bẫy đã gặp, số nằm trong mã | Trước khi viết mã |
+| `02_KyThuat/` | Bản đồ chuyển đổi, thứ tự làm, bẫy đã gặp, số nằm trong mã | Trước khi viết mã |
 | `03_DuLieu/` | Bảng số CSV và JSON, map, điểm sinh, ánh sáng | Nối dữ liệu |
 | `04_Hinh/` | PNG, `AssetManifest.csv`, cách dựng cảnh, nhân vật | Gắn hình |
 | `05_AmThanh/` | SFX, âm nền, giọng, nhạc từng lớp, bảng lúc nào kêu | Gắn tiếng |
@@ -41,7 +40,7 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | Map, Cinder, vật cản, ngày và đêm | `map.md`, `do-sau-thi-giac.md`, `04_Hinh/dung-canh.md` |
 | Trạm, chế đồ, cảng | `tram-va-cang.md`, `kinh-te-tien-trinh.md` |
 | Truyện, giao diện | `cot-truyen.md`, `ux-ui.md`, `strings.tsv`, `08_ThamKhao/` |
-| Mạng, lưu, sự kiện đo | `ky-thuat.md`, `lech-voi-unity.md` |
+| Mạng, lưu, sự kiện đo | `ky-thuat.md`, bảng co-op ở `thu-tu-lam.md` |
 | Âm thanh, nhạc | `am-nhac.md`, `05_AmThanh/` |
 
 ## Nhãn trong tài liệu
