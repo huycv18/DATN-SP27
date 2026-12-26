@@ -30,7 +30,7 @@ LayerVisualProfile,L2,ReceivesShadow,TRUE,,PROTOTYPE,
 LayerVisualProfile,L2,FloatCell,8,u,PROTOTYPE,"Mảnh trôi tầng giữa (GD-133): mỗi ô lưới nhiều nhất một mảnh"
 LayerVisualProfile,L2,FloatChance,0.65/0.85/1,x,PROTOTYPE,"Xác suất có mảnh ở khu Gần, Giữa, Xa: chừng 3.5, 4.6, 5.4 mảnh mỗi màn"
 LayerVisualProfile,L2,FloatSize,1..3,u,PROTOTYPE,Bề ngang mảnh
-LayerVisualProfile,L2,FloatBrightnessCap,46,%,PROTOTYPE,Tối hơn vật nhặt
+LayerVisualProfile,L2,FloatBrightnessCap,150,%,PROTOTYPE,"Hình gốc đã tối (28,33,72), nâng cho ra mặt, vẫn tối hơn vật nhặt"
 LayerVisualProfile,L2,FloatSaturation,60,%,PROTOTYPE,Nhạt màu hơn vật nhặt
 LayerVisualProfile,L2,HasGameplay,FALSE,,LOCKED,D-MAP-01
 LayerVisualProfile,L3,HeightRange,-5..-4,u,PROTOTYPE,Xác xa
@@ -58,13 +58,13 @@ LayerVisualProfile,L4,ReceivesShadow,FALSE,,PROTOTYPE,
 LayerVisualProfile,L4,HasGameplay,FALSE,,LOCKED,D-MAP-01
 LayerVisualProfile,Sky,Parallax,0.05,x,PROTOTYPE,Nền trời
 ShadowVisualProfile,default,MaxReceiverDistance,5,u,PROTOTYPE,
-ShadowVisualProfile,default,SizeFloor,0.5,x,PROTOTYPE,"Cỡ = max(0.5, 1 - d/8). GD-133: 0.4 quá nhỏ trên tàu lớn"
+ShadowVisualProfile,default,SizeFloor,0.65,x,PROTOTYPE,"Cỡ = max(0.65, 1 - d/8). GD-133: 0.4 quá nhỏ trên tàu lớn"
 ShadowVisualProfile,default,SizeDistanceDivisor,8,,PROTOTYPE,
 ShadowVisualProfile,default,OpacityFloor,0.35,,PROTOTYPE,"Độ đậm = max(0.35, 0.6 x (1 - d/6)). GD-133: 0.12 không thấy trên nền tối"
 ShadowVisualProfile,default,OpacityBase,0.6,,PROTOTYPE,
 ShadowVisualProfile,default,OpacityDistanceDivisor,6,,PROTOTYPE,
 ShadowVisualProfile,default,BlurPerUnit,1.5,px/u,PROTOTYPE,
-ShadowVisualProfile,default,StrengthMultiplier,1,x,PROTOTYPE,
+ShadowVisualProfile,default,StrengthMultiplier,1.8,x,PROTOTYPE,"GD-133: nhìn trong game, đậm 0.4 gần như mất trên nền tối"
 ShadowVisualProfile,default,PlayerRingRadius,0.4,u,PROTOTYPE,
 ShadowVisualProfile,default,ReceiverTransition,0.15,giây,PROTOTYPE,GD-133
 OcclusionVisualProfile,default,MaxScreenCoverage,15,%,PROTOTYPE,D-MAP-01 ghi là giới hạn prototype

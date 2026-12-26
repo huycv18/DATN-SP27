@@ -137,7 +137,7 @@ export function receiverUnder(x, z, receivers, prof) {
 // Ngoài trạm có tranh (GD-133): sàn tranh che thì bóng nằm trên sàn (mảnh dưới sàn không ai thấy), không thì mảnh trôi,
 // rồi tàu lớn. Không gì cả là khoảng không. che và tau hỏi theo điểm (x, z) trên mặt phẳng chơi.
 export const BONG_SAN = 0.25;
-export const BONG_TAU = 4.5;
+export const BONG_TAU = 2.5; // sâu hơn thì bóng rơi cách người cả phần ba màn, không đọc ra là bóng của mình
 export function matNhan(x, z, prof, manh, che, tau) {
   const tai = (d) => { const { lx, lz } = shadowPoint(x, z, d, prof); return [lx, lz]; };
   if (che(...tai(BONG_SAN))) return { d: BONG_SAN, layer: 'SAN', key: 'san' };

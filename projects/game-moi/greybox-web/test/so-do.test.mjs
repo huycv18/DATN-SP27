@@ -378,7 +378,7 @@ test('params: từng bảng trong JSON được nạp, mỗi bảng một số',
     'CargoStats.CapacityKg': 30,
     'InventoryRules.PickupInteractionRadius': 1.5,
     'Shadow.OffsetPerHeight': 0.16,
-    'ShadowVisualProfile.SizeFloor': 0.5,
+    'ShadowVisualProfile.SizeFloor': 0.65,
     'HazardMotion.H01.PushDuration': 0,
   };
   for (const [k, v] of Object.entries(mong)) assert.equal(so[k], v, k);
