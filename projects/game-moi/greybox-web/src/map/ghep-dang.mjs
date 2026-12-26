@@ -414,6 +414,9 @@ function* thu(db, coDinh, base, r, phase) {
       count--;
     }
   }
+  // Điểm dọc đường bay ở sát ranh hai khu được chia lại theo từng khu nên có thể ra hai đàn cùng mã. Trùng mã thì đòn trúng nhầm con và tiếng trúng đòn kêu mãi.
+  const daCo = new Set();
+  for (const c of creatures) { while (daCo.has(c.id)) c.id += 'b'; daCo.add(c.id); }
 
   yield;
 

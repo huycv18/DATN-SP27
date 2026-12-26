@@ -28,6 +28,14 @@ test('dựng map: mọi thứ nằm trong viền, không nằm trong khối, đ�
   assert.deepEqual(again.creatures, map.creatures, 'cùng seed cùng chỗ');
 });
 
+test('300 chuyến: không vật nào trùng mã với vật cùng loại', async () => {
+  const { ctx } = await the();
+  for (let i = 1; i <= 300; i++) {
+    ctx.events.emit('map:request', { layout: 'seed', seed: Math.imul(i, 2654435761) >>> 0 });
+    for (const loai of ['creatures', 'nodes', 'beacons', 'caches']) { const ma = ctx.map[loai].map((v) => v.id); assert.equal(new Set(ma).size, ma.length, `${loai}, chuyến ${ctx.map.seed}`); }
+  }
+});
+
 // Bay thẳng ra từ các điểm trên viền mở, giữ phím suốt: phải bị đưa vào lại, không vượt quá dải bay lố.
 test('dòng cuốn: ra ở mọi đoạn viền đều bị đưa về gần chỗ vừa ra, kể cả góc lõm và mũi nhô', async () => {
   const world = await the();
