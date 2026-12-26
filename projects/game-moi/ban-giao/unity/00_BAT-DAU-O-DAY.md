@@ -54,7 +54,9 @@ File GDD nằm ở `01_ThietKe/GDD/he-thong/`, tài liệu kỹ thuật ở `02_
 | REFERENCE | Lấy từ nghiên cứu, chưa kiểm | Chỉ dùng khi chưa có gì khác |
 | TBD | Chưa quyết | Đừng tự điền. Hỏi Huy |
 
-**Hai chỗ lệch nhau thì tin theo thứ tự:**
+Bạn đã có GDD của Huy thì dùng bản đó. `01_ThietKe/` trong gói để tra khi cần. Hai bản khác nhau về luật thì hỏi Huy.
+
+Trong gói, **hai chỗ lệch nhau thì tin theo thứ tự:**
 
 1. Mục LOCKED trong `01_ThietKe/quyet-dinh-con-hieu-luc.md`.
 2. Về con số: bảng trong `03_DuLieu/`, đó là số bản web đang chạy.
