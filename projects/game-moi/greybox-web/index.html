@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Novent - greybox web</title>
 <style>
-  @font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url(phong/montserrat.woff) format("woff"); } :root { --den: #000; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --nga: #F3EFE6; --lot: rgba(18,18,54,.78); --vien: #7C8AC4; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
+  @font-face { font-family: Montserrat; font-weight: 100 900; font-display: block; src: url(phong/montserrat.woff) format("woff"); } :root { --den: #000; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --nga: #F3EFE6; --lot: rgba(18,18,54,.78); --vien: #7C8AC4; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--den); color: var(--chu); }
   #khung { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
   #man { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
@@ -21,8 +21,9 @@
   /* Bản mờ vừa khung, ba lớp nét 2000x1160 dư 40 px mỗi mép để trôi không hở (ART-80). */
   #tai .tranh { left: -2.0833%; top: -3.7037%; width: 104.1667%; height: 107.4074%; }
   #tai .tranh.mo { left: 0; top: 0; width: 100%; height: 100%; }
-  #tai .giua, #tai .gan { animation: splash-troi 5s ease-in-out infinite alternate; }
-  #tai .giua { animation-duration: 7s; animation-delay: -3s; }
+  /* Lớp giữa là chỗ đứng của cảnh nên đứng yên */
+  #tai .xa, #tai .gan { animation: splash-troi 5s ease-in-out infinite alternate; }
+  #tai .xa { animation-duration: 7s; animation-delay: -3s; }
   @keyframes splash-troi { from { transform: translateY(-.4%); } to { transform: translateY(.4%); } }
   #tai.tinh .tranh { animation: none; }
   @media (prefers-reduced-motion: reduce) { #tai .tranh { animation: none; } }
