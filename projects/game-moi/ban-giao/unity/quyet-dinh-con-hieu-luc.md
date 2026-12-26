@@ -121,7 +121,7 @@ Dành cho nhóm Dev Unity. Rút từ sổ quyết định tới hết ngày 2026
 | Loài thường dùng thư viện hành vi chung, cấu hình theo loài. Đàn dùng hành vi nhóm nhẹ | LOCKED | D-EXP-37, D-EXP-33 | `combat-driftlife.md` 2.8 AI Driftlife thường |
 | Quái đi vòng qua vật cản. Lao trúng vật cản thì khựng thêm 0,6 giây | PROPOSED | GD-125 | `combat-driftlife.md` 2.8 AI Driftlife thường |
 | Con vật chậm lại khi trúng đòn, yếu máu, bị kéo | PROTOTYPE | 2026-12-24 | `combat-driftlife.md` 3.4 Chỉ số và di chuyển |
-| Cùng loài thì cùng cỡ hình, chỉ cân nặng từng con khác nhau | LOCKED | D-EXP-36 | `combat-driftlife.md` 2.5 Ba kết quả |
+| Cân nặng từng con khác nhau, hình không to nhỏ theo cân. Cỡ hình mỗi con lệch ngẫu nhiên 0,88 đến 1,12, va chạm giữ nguyên | LOCKED | D-EXP-36, Lead 2026-12-26 | `combat-driftlife.md` 2.5 Ba kết quả |
 | Scrapmaw: phá 3 điểm neo bằng Plasma Tether, rồi đánh lõi khi lộ. Chỉ một cách thắng | LOCKED | D-C1-09, D-C1-10 | `combat-driftlife.md` 2.12 BS-1 Scrapmaw |
 | Lõi phải đánh là điểm yếu trong thân Scrapmaw. Lõi năng lượng của phòng là vật khác, còn nguyên sau trận | LOCKED | D-GDD-07 | `combat-driftlife.md` 2.12 BS-1 Scrapmaw |
 | Không thanh HP boss. Bỏ trận thì boss reset hết. Đã hạ thì không quay lại | LOCKED | D-EXP-30, D-EXP-31 | `combat-driftlife.md` 2.11 Luật chung của boss |
@@ -404,9 +404,4 @@ Các chữ và số cũ còn sót trong GDD đã sửa ở nguồn ngày 2026-12
 | Thử sinh map mấy lần trước khi dùng map dự phòng | 20 lần, theo bản web |
 | Thư viện mạng | Netcode for GameObjects, theo repo The-Novent. Dev muốn đổi thì nêu lý do và chi phí |
 | Ba tranh màn mở game vẽ bằng AI có dùng luôn không | Dùng để dựng game. Trạng thái hình là tạm, bản bán ra có vẽ lại hay không do Huy quyết sau |
-
-## Chờ Lead
-
-| Câu hỏi | Tạm thời |
-|---|---|
-| Sinh vật cùng loài to nhỏ khác nhau 0,88 tới 1,12 (bản web đang làm) hay cùng một cỡ (D-EXP-36, LOCKED) | Làm cùng một cỡ. Để sẵn một biến lệch cỡ, mặc định 0 |
+| Sinh vật cùng loài to nhỏ khác nhau hay cùng cỡ | To nhỏ khác nhau, mỗi con lệch cỡ hình ngẫu nhiên 0,88 tới 1,12. Lead chốt 2026-12-26, thay phần cỡ hình của D-EXP-36. Va chạm giữ nguyên |

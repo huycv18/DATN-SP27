@@ -41,7 +41,7 @@ Hệ thống này định nghĩa mọi thứ người chơi nhặt, khai thác, 
 
 Ví dụ: "Cargo còn 0,3 kg. Mảnh vỏ 0,5 kg không nhặt được, dây cáp 0,4 kg cũng không, bo mạch 0,3 kg thì vừa."
 
-**L2. Cân nặng cá thể (D-EXP-36. LOCKED).** Cùng loài thì cùng kích thước hình, chỉ cân nặng từng con khác nhau. Mẫu chết và mẫu sống giữ loài và kg riêng từng cá thể, mẫu sống giữ thêm số sao. kg tính bằng gram nguyên ở runtime (I-CFG-07, PROPOSED).
+**L2. Cân nặng cá thể (D-EXP-36. LOCKED).** Cân nặng từng con khác nhau. Hình không to nhỏ theo cân, chỉ lệch cỡ ngẫu nhiên 0,88 đến 1,12 (LOCKED 2026-12-26). Mẫu chết và mẫu sống giữ loài và kg riêng từng cá thể, mẫu sống giữ thêm số sao. kg tính bằng gram nguyên ở runtime (I-CFG-07, PROPOSED).
 
 **L3. Kho (K35, D-ST-01, 02. LOCKED).** Kho dùng chung cả nhóm, không giới hạn số lượng. Loot tự vào kho khi cả nhóm kết thúc chuyến. Tài nguyên xếp chồng, mẫu sống lưu riêng loài, sao, kg. Kho có tìm kiếm và lọc. Mẫu sống không hết hạn và là nguyên liệu của Fabricator. Luật cam kết nguyên liệu trước phiên bán ở [tram-va-cang.md](tram-va-cang.md).
 

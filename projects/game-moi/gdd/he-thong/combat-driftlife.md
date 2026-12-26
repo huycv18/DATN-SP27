@@ -129,7 +129,7 @@ Ví dụ: người chơi bám được một con Skitter Ray. Nó ngoặt gấp 
 
 26. **Sao chốt lúc bắt xong** theo HP còn lại chia HP tối đa (LOCKED D-EXP-17). Ngưỡng tính cả mốc dưới: từ 70% là 3 sao, từ 30% là 2 sao, thấp hơn là 1 sao (REFERENCE).
 27. **Mẫu chết chỉ có một cấp** và luôn theo loài, không gộp thành mô sinh học chung (LOCKED D-C1-11, 14).
-28. **Mẫu sống và mẫu chết đều vào Cargo, tính bằng kg** (LOCKED D-EXP-18). Mỗi cá thể có cân nặng riêng trong khoảng của loài, hình vẽ không to nhỏ theo cân (LOCKED D-EXP-36). Mẫu sống giữ kg riêng và không chết trong chuyến.
+28. **Mẫu sống và mẫu chết đều vào Cargo, tính bằng kg** (LOCKED D-EXP-18). Mỗi cá thể có cân nặng riêng trong khoảng của loài, hình vẽ không to nhỏ theo cân (LOCKED D-EXP-36), chỉ lệch cỡ ngẫu nhiên 0,88 đến 1,12 (LOCKED 2026-12-26). Mẫu sống giữ kg riêng và không chết trong chuyến.
 29. **Cargo không đủ chỗ lúc bắt xong**: mẫu sống trôi tại chỗ như vật đã thả, nằm tới hết chuyến, ai còn chỗ thì nhặt (PROPOSED, dựa trên D-EXP-41, chờ TBD-12).
 30. **Mẫu chết nhặt tay** như mọi vật rơi khác (LOCKED D-EXP-09).
 
@@ -506,7 +506,7 @@ Hình đi kèm: trúng đòn thì thân khựng và xê 0,12 u theo hướng b�
 #### Bơi thành đàn và màu vùng đòn
 
 - Sting Krill, Driftmoth và Skitter Ray khi đang bơi thong thả thì một con dẫn đầu, các con sau bám chỗ của mình sau lưng và giữ cùng hướng, lạc xa thì bơi thẳng về. Độ bám theo `CohesionWeight`, `AlignmentWeight` ở `PopulationProfile.csv`, chặt nhất ở Sting Krill. Đầu con vật chúc theo hướng bơi (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh).
-- Mỗi con lệch cỡ trong khoảng 0,88 đến 1,12, chỉ là hình, va chạm giữ nguyên. **Đang lệch với D-EXP-36** (LOCKED: cùng loài cùng kích thước hình), chờ Lead quyết.
+- Mỗi con lệch cỡ trong khoảng 0,88 đến 1,12, chỉ là hình, va chạm giữ nguyên. LOCKED 2026-12-26, Lead: "Giữ to nhỏ khác nhau", thay phần cỡ hình của D-EXP-36. Độ lệch là ngẫu nhiên, không theo cân nặng, không báo sức mạnh hay phẩm cấp.
 - Vùng báo đòn cùng màu với nháy trên thân: đòn hẹp vàng `#FFB020`, đòn vùng và đòn nón tầm trên 3 u đỏ `#FF3B30`. Báo trước viền nét đứt và nền nhạt, đang gây đòn viền liền và nền đậm.
 
 ### 3.5 Đòn

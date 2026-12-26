@@ -34,7 +34,7 @@ D-EXP-32,C · Protected Physical Loot,"Boss tạo loot vật lý nhặt vào Inv
 D-EXP-33,B · Lightweight Schooling,"Driftlife theo đàn dùng hành vi nhóm đơn giản, không mô phỏng từng cá thể quá phức tạp.",CHỐT,"Handover 06, mục 2–7",LOCKED
 D-EXP-34,B · Directional Detection,"Phát hiện mục tiêu theo hướng và phạm vi nhận biết của sinh vật, không mặc định toàn hướng cho mọi loài.",CHỐT,"Handover 06, mục 2–7",LOCKED
 D-EXP-35,C · Hybrid Population,"Kết hợp sinh vật đơn lẻ và nhóm/quần thể theo loài, môi trường; không coi các thông số số lượng là đã khóa.",CHỐT,"Handover 06, mục 2–7",LOCKED
-D-EXP-36,D · Weight-only Variation,"Cùng loài cùng kích thước hình ảnh, chỉ cân nặng cá thể biến thiên. Không thêm scale visual theo cân nặng.",CHỐT,"Handover 06, mục 2–7",LOCKED
+D-EXP-36,D · Weight-only Variation,"Cân nặng cá thể biến thiên. Không thêm scale visual theo cân nặng. Hình mỗi con lệch cỡ ngẫu nhiên 0.88 đến 1.12 cho đàn tự nhiên (Lead 2026-12-26).",CHỐT,"Handover 06, mục 2–7",LOCKED
 D-EXP-37,Modular AI,"Driftlife thường dùng thư viện hành vi chung, cấu hình theo loài; boss có kiến trúc riêng.",CHỐT,"Handover 06, mục 2–7",LOCKED
 D-EXP-38,Shared Toolbelt,"Vũ khí và dụng cụ cùng dùng số ô Toolbelt, không tách quota theo loại.",CHỐT,"Handover 06, mục 2–7",LOCKED
 D-EXP-39,C · Permanent Field Equipment,Trang bị tìm thấy trong Expedition có thể dùng ngay và mang về để sở hữu lâu dài.,CHỐT,"Handover 06, mục 2–7",LOCKED
