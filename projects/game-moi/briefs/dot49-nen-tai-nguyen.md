@@ -39,3 +39,17 @@ Hai việc khác nhau: **nhẹ** là file tải ít hơn, vào game nhanh hơn. 
 | Khung dài nhất, bảng ở `dot43-muot.md` | Có sẵn | Không chỗ nào chậm hơn |
 
 Xong khi: đạt bốn đích hoặc ghi rõ vì sao không, có phép kiểm chặn hình đèn quá cỡ và file trùng khi đóng gói. Chụp so trước và sau ở sáu phòng Cinder, bến Ember, trạm (ngày và đêm), GDM không phân biệt được ở cỡ thật. Bước thu nhỏ nằm trong công cụ xuất cảnh, file gốc của Art giữ nguyên.
+
+## Chưa bắt đầu (Tech Lead, dừng 2026-12-26)
+
+Chưa sửa gì cho GD-135. Khi làm tiếp, theo thứ tự này:
+
+1. Đo mốc trên bản 121 trước: `tools/do-bo-nho.mjs ngay` và `dem`, cỡ file Demo, giây tới Home ở 20 Mbps (bản đầu của splash: 5,4 giây có card, 5,3 không card).
+2. Gửi Art Lead danh sách hình quá cỡ (việc 5). Art đang chờ danh sách này.
+3. Bản rút gọn của `three` phải tải về từ nơi phát hành. Tải file cần Lead đồng ý trong chat, kèm tên file, nguồn và dung lượng.
+4. Mã khựng Dev 5 đang sửa dở (`nong`, `dan`, `than`, `cuon`, `render`) chưa commit, còn nằm trên đĩa. Hợp nhất phần giải nén ở đây trước khi sửa thêm.
+
+## Sửa số, 2026-12-26 15:10
+
+- Bảng ở đầu file cộng cỡ gốc của mọi hình. Art báo game đã tự bỏ ô trống của hình đèn lúc nạp, nên bộ nhớ lúc chơi có thể giảm ít hơn nhiều so với 504 xuống 92 MB. Phải đo lúc chơi trước khi làm cả loạt: giảm dưới 15 MB thì hạ đích.
+- Bỏ việc 5 và 6: 87 hình quá cỡ, xuất lại chỉ bớt khoảng 33 trên 1.155 MB.
