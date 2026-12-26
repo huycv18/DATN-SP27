@@ -3,7 +3,7 @@ import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
-import { MEP_PHAN, MEP_SANG, hatMau, nightColor, nightFill, vatFill } from './dem.mjs';
+import { MEP_PHAN, MEP_SANG, nightColor, nightFill, vatFill } from './dem.mjs';
 import { createPhu, laLon, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
@@ -256,7 +256,7 @@ export function createPainter(g, makeCanvas) {
     tinted: (img, level) => tinted(img, muc(level)),
     get night() { return night; },
     set vat(co) { vat = co; },
-    hat: (mau, level) => (vat && level ? hatMau(mau, level) : nightColor(mau, level)),
+    hat: Object.assign((mau, level) => nightColor(mau, level), { vat: () => vat && night > 0 }), // thân tàu tự phủ tối khi là vật cản ban đêm
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     /** Xin trước hình và viền của nó. Trả true khi còn thiếu. */

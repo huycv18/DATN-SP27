@@ -5,7 +5,7 @@
 import { textureMatrix } from './anh.mjs';
 import { hashSeed } from '../core/rng.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
-import { nightColor } from './dem.mjs';
+import { THAN_BU, VAT_TOI, nightColor, thanPhu, thanXa } from './dem.mjs';
 
 const dai = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const cheo = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
@@ -305,12 +305,17 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
       if (n.goc !== goc || n.entry !== entry) {
         const bo = s.group === 'bank';
         n.ops = nuong(n.lat, n.at, proj, entry, F, { nhan: bo ? 0.92 : s.h > F.go_vat.cao_tu_h ? F.sang.cao : F.sang.thap, lon: n.lon, nen: mauNoc(entry.top, makeCanvas), bo });
+        n.ops.keel = n.lon;
         n.goc = goc;
         n.entry = entry;
       }
       return n;
     },
     draw(cam, ops, night, tinted, hat = nightColor) {
+      const vat = hat.vat?.() === true;
+      const dem = vat ? thanXa(night) : night; // vật cản lấy màu ban ngày, phần tối thêm của đêm phủ sau từng mặt
+      const phu = vat ? thanPhu(ops.keel, night) : 0;
+      const bu = vat && !ops.keel ? THAN_BU : 0;
       const k = cam.scale();
       const proj = cam.proj();
       const muc = `rgb(${F.net.rgb.join(',')})`;
@@ -327,20 +332,28 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
           g.stroke(o.net);
           continue;
         }
-        if (o.mau) g.fillStyle = hat(o.mau, night);
+        if (o.mau) g.fillStyle = hat(o.mau, dem);
         else {
-          const img = tinted(o.anh, night);
+          const img = tinted(o.anh, dem);
           if (!patterns.has(img)) patterns.set(img, g.createPattern(img, 'repeat'));
           const p = patterns.get(img);
           p.setTransform(o.m);
           g.fillStyle = p;
         }
         g.fill(o.to, 'evenodd');
-        if (!(o.toi > 0.01)) continue;
         const a = g.globalAlpha;
-        g.globalAlpha = a * o.toi;
-        g.fillStyle = '#000000'; // vật cảnh
-        g.fill(o.to, 'evenodd');
+        if (bu) { // nhân sáng: điểm đen vẫn đen
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = a * bu;
+          g.fill(o.to, 'evenodd');
+          g.globalCompositeOperation = 'source-over';
+        }
+        for (const [mau, duc] of [['#000000', o.toi], [VAT_TOI, phu]]) { // vật cảnh
+          if (!(duc > 0.01)) continue;
+          g.globalAlpha = a * duc;
+          g.fillStyle = mau;
+          g.fill(o.to, 'evenodd');
+        }
         g.globalAlpha = a;
       }
       g.restore();

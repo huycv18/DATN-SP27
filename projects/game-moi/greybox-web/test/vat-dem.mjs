@@ -8,7 +8,7 @@ import { moEdge } from '../../tools/am-thanh/edge.mjs';
 import { handle } from '../phuc-vu.mjs';
 
 const SAN = 1.6;
-const VAT = [['Gần', 'EMBER-004'], ['Gần', '0-7:V6'], ['Giữa', 'BO-DAC-258'], ['Xa', 'DA-Far-9-1'], ['Xa', '11-6:V5']];
+const VAT = [['Gần', 'EMBER-004'], ['Gần', '0-7:V6'], ['Giữa', 'BO-DAC-258'], ['Xa', 'DA-Far-9-1'], ['Xa', '11-6:V5'], ['Xa', 'SONG-TAU-001-55'], ['Gần', 'BO-LON-001']];
 const luu = process.argv[2];
 const may = createServer((q, s) => handle(q, s));
 await new Promise((r) => may.listen(0, '127.0.0.1', r));
