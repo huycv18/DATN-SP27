@@ -7,7 +7,6 @@ import { glow } from './dem.mjs';
 import { layerColor, MAU } from './mau.mjs';
 import { PX_U } from '../core/camera.mjs';
 import { fitScale } from './anh.mjs';
-import { lech } from './dap-denh.mjs';
 import { giamNhapNhay } from '../data/cai-dat.mjs';
 
 const THICK = 0.5; // u, chiều dày tấm vỏ
@@ -23,42 +22,6 @@ export function roBong(p, that) {
   let gan = Infinity;
   for (let i = 0; i < that.length; i++) { const dx = that[i].x - p.x, dz = that[i].z - p.z; gan = Math.min(gan, dx * dx + dz * dz); }
   return Math.max(0, Math.min(1, (Math.sqrt(gan) - 6) / 2));
-}
-
-// Đàn bơi ngang ở lớp sâu (đợt 26, phần C): mỗi ô 22 u một đàn, bơi hết ô thì mờ đi rồi vòng lại. Trung bình mỗi màn một đến hai đàn cho cả hai lớp.
-const O_DAN = 22;
-const LOAI_DAN = ['DL-G01', 'DL-G04', 'DL-G02'];
-const SANG_DAN = { L2: { BrightnessCap: 85, Fog: 5, Saturation: 80 }, L3: { BrightnessCap: 80, Fog: 30, Saturation: 70 } }; // sáng hơn nền vừa đủ thấy
-const oDan = new Map(); // mã ô -> phần không đổi của đàn
-function danCua(khoa) {
-  let d = oDan.get(khoa);
-  if (!d) {
-    const r = (ten) => lech(`${khoa}:${ten}`);
-    d = {
-      pha: r('pha'), toc: 0.5 + 0.4 * r('toc'), x: 0.2 + 0.6 * r('x'), z: 0.2 + 0.6 * r('z'), loai: LOAI_DAN[Math.floor(r('loai') * LOAI_DAN.length)], chieu: r('chieu') < 0.5 ? -1 : 1,
-      con: Array.from({ length: 4 + Math.floor(r('so') * 4) }, (_, n, so = 4 + Math.floor(r('so') * 4)) => [((n + r(`a${n}`)) / so - 0.5) * 3.6, (r(`b${n}`) - 0.5) * 1.6, r(`c${n}`)]), // rải đều theo bề ngang
-    };
-    oDan.set(khoa, d);
-  }
-  return d;
-}
-
-/** Các đàn quanh camera của một lớp: { x, z, loai, chieu, doi (u, dọc bề ngang màn), ro, con: [[ngang, dọc, pha]] }. */
-export function danXa(lop, f, cx, cz, time, tam = 14) {
-  const ra = [];
-  const xa = tam / f + O_DAN / 2;
-  for (let i = Math.floor((cx - xa) / O_DAN); i <= (cx + xa) / O_DAN; i++) {
-    for (let j = Math.floor((cz - xa) / O_DAN); j <= (cz + xa) / O_DAN; j++) {
-      const d = danCua(`${lop}:${i}:${j}`);
-      const t = (d.pha + (time * d.toc) / O_DAN) % 1;
-      const [sx, sz] = [(i + d.x) * O_DAN, (j + d.z) * O_DAN];
-      ra.push({
-        x: sx + (1 - f) * (cx - sx), z: sz + (1 - f) * (cz - sz), loai: d.loai, chieu: d.chieu,
-        doi: (t - 0.5) * O_DAN * 0.7, ro: Math.min(1, t * 6, (1 - t) * 6), con: d.con,
-      });
-    }
-  }
-  return ra;
 }
 
 export function createSights({ makeCanvas, findImage, bake, calm }) {
@@ -110,35 +73,7 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
   const timeOf = (time) => (calm() ? 0 : time);
 
   return {
-    // Bóng đàn bơi ngang, chỉ sáng hơn nền một chút như bóng Driftlife của mốc nhìn. Gần con thật thì tắt dần.
-    dan(g, cam, lop, profile, time, W, H, that = []) {
-      const k = cam.scale();
-      const u = 108 * k;
-      const giua = cam.toWorld(W / 2, H / 2);
-      for (const d of danXa(lop, profile.Parallax ?? 1, giua.x, giua.z, timeOf(time))) {
-        const p = cam.toScreen(d.x, d.z, lop === 'L3' ? -3 : -1.5);
-        const x0 = p.x + d.doi * d.chieu * u;
-        if (x0 < -3 * u || x0 > W + 3 * u || p.y < -2 * u || p.y > H + 2 * u) continue;
-        const w = lop === 'L3' ? 0.45 : 0.6;
-        const key = `dan|${lop}|${d.loai}|${Boolean(findImage([d.loai], { types: ['sprite'] }))}`;
-        let b = baked.get(key);
-        if (!b) baked.set(key, b = silhouette({ contentId: d.loai, w }, { ...profile, ...SANG_DAN[lop] }));
-        g.globalAlpha = d.ro * roBong(cam.toWorld(x0, p.y), that);
-        if (g.globalAlpha <= 0.01) { g.globalAlpha = 1; continue; }
-        for (let i = 0; i < d.con.length; i++) {
-          const con = d.con[i];
-          // Không save() cho từng con: mỗi lần để lại một bản trạng thái chờ dọn, tích lại hàng trăm MB (GD-129).
-          const cx = x0 + con[0] * u, cy = p.y + (con[1] + Math.sin(timeOf(time) * 1.6 + con[2] * 6.3) * 0.07) * u;
-          if (d.chieu <= 0) { g.drawImage(b.canvas, cx - b.ox * k, cy - b.oy * k, b.w * k, b.h * k); continue; }
-          g.translate(cx, cy);
-          g.scale(-1, 1); // hình gốc quay sang trái
-          g.drawImage(b.canvas, -b.ox * k, -b.oy * k, b.w * k, b.h * k);
-          g.scale(-1, 1);
-          g.translate(-cx, -cy);
-        }
-        g.globalAlpha = 1;
-      }
-    },
+    bong: silhouette, // song-sau.mjs tô đàn bơi lớp sâu bằng hàm này
     // that: Driftlife thật đang có. Bóng tắt dần khi ở gần con thật hơn 8 u, dưới 6 u thì mất hẳn.
     draw(g, cam, sights, profile, time, screenW, screenH, that = []) {
       const proj = cam.proj();

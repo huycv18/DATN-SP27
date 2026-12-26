@@ -69,23 +69,11 @@ test('tên sinh vật: chỉ con đang ngắm, đang bắt, và con đầu của
   assert.deepEqual(luc(7), ['k1', 'm1'], 'chuyến mới thì tính lại');
 });
 
-test('số lệch riêng: mã chỉ khác chữ cuối vẫn khác hẳn, đàn xa tản ra và mỗi màn có một đến hai đàn', async () => {
+test('số lệch riêng: mã chỉ khác chữ cuối vẫn khác hẳn, lần nào cũng như nhau', async () => {
   const { lech } = await import('../src/render/dap-denh.mjs');
-  const { danXa } = await import('../src/render/moc-nhin.mjs');
   const day = Array.from({ length: 40 }, (_, i) => lech(`TN-1:${i}`));
   assert.ok(Math.max(...day) - Math.min(...day) > 0.7 && day.every((v) => v >= 0 && v < 1));
   assert.ok(day.slice(1).filter((v, i) => Math.abs(v - day[i]) < 0.02).length < 5);
-  let dem = 0;
-  for (let i = 0; i < 100; i++) {
-    const [cx, cz] = [i * 7, i * 3 - 100];
-    for (const [lop, f] of [['L2', 0.85], ['L3', 0.65]]) for (const d of danXa(lop, f, cx, cz, i * 3)) {
-      const ngang = (d.x - cx - (d.z - cz)) * Math.SQRT1_2 + d.doi * d.chieu;
-      if (Math.abs(ngang) < 8.9 && Math.abs(d.x - cx + d.z - cz) / 2 < 5 && d.ro > 0.5) dem++;
-      const xs = d.con.map((c) => c[0]);
-      assert.ok(Math.max(...xs) - Math.min(...xs) > 0.4, 'cả đàn chồng một chỗ');
-    }
-  }
-  assert.ok(dem / 100 >= 1 && dem / 100 <= 2.2, `trung bình ${dem / 100} đàn một màn`);
 });
 
 test('lớp môi trường: vật gần nhau lệch nhịp, không quá trần, theo khu, Giảm chuyển động còn ba phần mười, tê liệt thì trôi mạnh và chậm', async () => {

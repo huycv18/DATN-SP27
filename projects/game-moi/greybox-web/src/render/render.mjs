@@ -20,6 +20,7 @@ import {
 import { createCaptureHud } from './bat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
+import { createSongSau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls } from './than.mjs';
@@ -287,6 +288,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
   const ngach = createNgach({ calm: giamChuyenDong });
   const sights = createSights({ makeCanvas, findImage, bake: painter.bake, calm: giamChuyenDong });
+  const songSau = createSongSau({ ctx, bong: sights.bong, findImage, calm: giamChuyenDong });
   const nhac = createNhac(); // lời nhắc, vòng giữ, phản hồi Scrapmaw (Dev 3)
 
   // Dựng lại khi map đổi.
@@ -1225,7 +1227,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (canhNay && !phongNay) anhSang.xa(cam, noiSang, 'L4');
       for (const name of ['L3', 'L2']) {
         anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
-        if (c.decor[name] && visibleLayer(name)) sights.dan(g, cam, name, c.decor[name].profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
+        if (visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
@@ -1328,6 +1330,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (coMau) khongGian.truoc(cam, time, chest);
       // Mảnh L0 che người thì mờ đi.
       drawPieces(cam, l0.list, (v) => (chest && covers(v, chest) ? 0.55 : 1) * xaTram(c.map, v) * raiNay, night);
+      if (visibleLayer('L0')) songSau.ve(g, cam, 'L0', time, SCREEN_W, SCREEN_H);
 
       nhanSang();
 
