@@ -99,6 +99,7 @@ export function createPainter(g, makeCanvas) {
       cua.set(level, canvas);
       cua.tu = performance.now();
       nong.kem(img, canvas.canvas ?? canvas);
+      if (img.manh) nong.thaGoc(img); // pha xong là thả gốc ngay: mức tối không đổi suốt đêm, chờ thì lúc ra bến giữ cả hai bản. Cần lại thì layGoc lo
     } else if (img.manh && !img.mat && performance.now() - cua.tu > YEN) nong.thaGoc(img); // đêm chỉ cần bản pha màu (GD-130)
     return cua.get(level);
   }
