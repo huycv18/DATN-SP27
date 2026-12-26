@@ -53,3 +53,19 @@ Chưa sửa gì cho GD-135. Khi làm tiếp, theo thứ tự này:
 
 - Bảng ở đầu file cộng cỡ gốc của mọi hình. Art báo game đã tự bỏ ô trống của hình đèn lúc nạp, nên bộ nhớ lúc chơi có thể giảm ít hơn nhiều so với 504 xuống 92 MB. Phải đo lúc chơi trước khi làm cả loạt: giảm dưới 15 MB thì hạ đích.
 - Bỏ việc 5 và 6: 87 hình quá cỡ, xuất lại chỉ bớt khoảng 33 trên 1.155 MB.
+
+## Kết quả việc 3, 4 và cổng đóng gói (Dev 6, 2026-12-26, commit f0179bda và f32e74dc)
+
+| Thước | Bản 121 | Bản mới |
+|---|---|---|
+| File Demo | 69,2 MB | 48,2 MB, 48,4 MB khi có 16 mảnh trôi ART-82. Chưa tính bộ hình đèn mới |
+| Gói Artifact | 64,0 MB, 480 file | 60,1 MB, 485 file. Có ART-82 là 501 file, trần 512 |
+| Hai file three.js trong gói | 2,26 MB | 1,11 MB |
+| Tới Home ở 20 Mbps, máy chủ thử không nén | 5,54 giây | 4,95 giây |
+| Tới Home ở 20 Mbps, máy chủ thử có nén gzip | 3,93 giây | 4,03 giây, coi như bằng nhau |
+
+- Chưa biết máy chủ Artifact có nén không, nên chưa tính là bản mới mở nhanh hơn. Đích nhanh hơn 25% chưa đạt ở cả hai ca.
+- three không tải gì từ mạng: lúc đóng gói chỉ bỏ chú thích và khoảng trắng, bằng TypeScript có sẵn trong VS Code. `thu-vien/` giữ nguyên.
+- Demo giữ hình nguyên byte trong trang thay cho base64. Hình trùng chỉ gói một lần, cây thư mục nguồn không đổi.
+- Cổng trong `artifact/soat-hinh.mjs`: file trùng thì dừng. Hình đèn quá 54 px một u hoặc 1.000.000 điểm thì dừng, trừ món trong `tools/canh/den-giu-co.json` được giữ 108 px. Còn bộ hình cũ thì theo mức cũ. Phép kiểm: `test/gom.test.mjs`.
+- Còn chậm trước Home: mã 2,7 MB và tám hình nhân vật 1,35 MB, trong khi Home chỉ chờ một bộ. Chỗ sửa ở `src/main.mjs` và `src/nhan-vat`, chưa ai nhận.
