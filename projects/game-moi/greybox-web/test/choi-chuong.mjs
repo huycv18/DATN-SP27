@@ -54,8 +54,10 @@ export const GIUA = 'mua van';
 
 // tu: điểm mở lại (diem[...] của một lượt trước) để chơi tiếp từ đó. den: 'C1.4' hoặc GIUA thì dừng ở điểm đó.
 // Trả { ket, diem }: ket là kết quả cuối (null nếu dừng sớm), diem là trạng thái sau mỗi lần mở lại.
-export async function choiHetChuong(seed, { tu = null, den = null } = {}) {
-  let { w, ctx, toi, giuE, buoc } = taoBot(await createWorld(DU_LIEU, { seed: 0 }));
+// duLieu: mặc định là bản đóng băng. gan(w): gọi sau mỗi lần dựng thế giới, để gắn phép soát.
+export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_LIEU, gan = () => {} } = {}) {
+  const dung = async () => { const w = await createWorld(duLieu, { seed: 0 }); gan(w); return taoBot(w); };
+  let { w, ctx, toi, giuE, buoc } = await dung();
   let game = taoGame(w);
   const kho = game.khoBoNho(tu?.luu);
   const vao = tu ? game.choiTiep(ctx, { kho }) : game.choiMoi(ctx, { seed, kho });
@@ -75,7 +77,7 @@ export async function choiHetChuong(seed, { tu = null, den = null } = {}) {
   const moLai = async (nhan) => {
     const truoc = sach(g);
     tickCu += ctx.tick;
-    ({ w, ctx, toi, giuE, buoc } = taoBot(await createWorld(DU_LIEU, { seed: 0 })));
+    ({ w, ctx, toi, giuE, buoc } = await dung());
     game = taoGame(w);
     const r = game.choiTiep(ctx, { kho });
     assert.equal(r.ok, true, `${nhan}: ${r.lyDo}`);
