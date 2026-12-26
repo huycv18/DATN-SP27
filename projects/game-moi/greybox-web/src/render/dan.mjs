@@ -3,7 +3,7 @@ import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
-import { nightFill } from './dem.mjs';
+import { HAT_MEP, HAT_VAT, MEP_PHAN, hatMau, nightFill } from './dem.mjs';
 import { createPhu, laLon, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
@@ -44,15 +44,35 @@ export function createPainter(g, makeCanvas) {
   };
   // Ảnh pha màu đêm, làm một lần cho mỗi mức tối. painter.night > 0 thì sprite và khối lấy ảnh này.
   let night = 0;
+  // Vật cản ban đêm lấy bản riêng (GD-139), ghi vào mức tối: +1 có ánh hắt, +2 thêm mép trên (chỉ hình rời, texture lát thì không).
+  let vat = false;
+  const muc = (level, mep = 0) => (level && vat ? level + 1 + mep : level);
   const tintedBy = new WeakMap(); // img -> Map mức tối -> canvas. Vật ở xa trạm tối hơn, nên một hình có thể cần vài mức cùng lúc
   const phaDem = (img, level) => {
     if (img.manh) return { ...img, canvas: phaDem(img.canvas, level) };
     const canvas = makeCanvas(img.width, img.height);
     const c = canvas.getContext('2d');
+    const kieu = Math.floor(level);
     c.drawImage(img, 0, 0);
+    if (kieu === 2) { // dải mép trên: hình trừ đi chính nó dời xuống, tô ánh hắt, rồi lót hình ở dưới
+      c.globalCompositeOperation = 'destination-out';
+      c.drawImage(img, 0, Math.max(3, Math.round(img.height * MEP_PHAN)));
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = HAT_MEP;
+      c.fillRect(0, 0, img.width, img.height);
+      c.globalCompositeOperation = 'destination-over';
+      c.drawImage(img, 0, 0);
+    }
     c.globalCompositeOperation = 'source-atop';
-    c.fillStyle = nightFill(level);
+    c.fillStyle = nightFill(level - kieu);
     c.fillRect(0, 0, img.width, img.height);
+    if (kieu) {
+      c.globalCompositeOperation = 'screen';
+      c.fillStyle = HAT_VAT;
+      c.fillRect(0, 0, img.width, img.height);
+      c.globalCompositeOperation = 'destination-in'; // screen tô cả chỗ trong suốt, cắt lại theo hình gốc
+      c.drawImage(img, 0, 0);
+    }
     return canvas;
   };
   // Khung này hết giờ thì lấy bản có mức tối gần nhất, chưa có bản nào thì hình rỗng: để trống một hai khung chứ không chớp sáng giữa đêm.
@@ -119,7 +139,7 @@ export function createPainter(g, makeCanvas) {
     const { k, X, Y } = place(cam);
     const transform = { a: m.a * k, b: m.b * k, c: m.c * k, d: m.d * k, e: X(m.e), f: Y(m.f) };
     const paint = (source) => {
-      const pattern = patternOf(tinted(source, night));
+      const pattern = patternOf(tinted(source, muc(night)));
       pattern.setTransform(transform);
       g.fillStyle = pattern;
       g.fill();
@@ -205,10 +225,10 @@ export function createPainter(g, makeCanvas) {
     const [w, h] = [(box.x1 - box.x0) * s, (box.y1 - box.y0) * s];
     if (w > img.width * 0.75) return false; // hình gần cỡ gốc hay bị phóng to thì giữ sẵn chỉ tốn bộ nhớ
     const vien = ringed ? ringOf(img, leVien(img, box)) : null;
-    const anh = tinted(img, night);
+    const anh = tinted(img, muc(night, 1));
     if (vien === rong || anh === rong) return false; // còn thiếu thì vẽ như thường
     const le = Math.ceil(ringed ? (leVien(img, box) * w) / img.width : 0) + 1;
-    const san = daCo.lay(img, `${s}|${ringed}|${night}`, () => hang.lam(() => {
+    const san = daCo.lay(img, `${s}|${ringed}|${muc(night, 1)}`, () => hang.lam(() => {
       const c = makeCanvas(Math.ceil(w) + le * 2, Math.ceil(h) + le * 2);
       const v = c.getContext('2d');
       if (vien) { const p = (leVien(img, box) * w) / img.width; v.drawImage(vien, le - p, le - p, (vien.width * w) / img.width, (vien.height * h) / img.height); }
@@ -237,8 +257,10 @@ export function createPainter(g, makeCanvas) {
 
   return {
     fill,
-    tinted,
+    tinted: (img, level) => tinted(img, muc(level)),
     get night() { return night; },
+    set vat(co) { vat = co; },
+    hat: (mau) => (vat && night ? hatMau(mau) : mau),
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     /** Xin trước hình và viền của nó. Trả true khi còn thiếu. */
@@ -278,7 +300,7 @@ export function createPainter(g, makeCanvas) {
         const pad = Math.max(1, Math.round(2 / unit));
         if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; dat(ringOf(img, day, vien.mau), day); g.restore(); }
         if (ringed) dat(ringOf(img, pad), pad);
-        dat(nong(tinted(img, night)), 0);
+        dat(nong(tinted(img, muc(night, 1))), 0);
         if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
         if (loe) {
           g.globalAlpha *= loe;
@@ -310,7 +332,7 @@ export function createPainter(g, makeCanvas) {
         const ring = ringOf(img, pad);
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }
-      const anh = tinted(img, night);
+      const anh = tinted(img, muc(night, 1));
       dan(g, anh.manh ? anh : nong(anh), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
       g.globalAlpha = moCu;
     },

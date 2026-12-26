@@ -229,7 +229,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const than = hull ? thanTau()?.of(shape, P, entry) : null;
       const dan = decalsOf(keys, shape, h, than?.trong);
       body = () => {
-        if (than) thanTau().draw(cam, than.ops, painter.night, painter.tinted);
+        if (than) thanTau().draw(cam, than.ops, painter.night, painter.tinted, painter.hat);
         else painter.block(cam, entry, shape, poly, h, keys[0], imageMode() !== 'tron');
         for (const d of dan) painter.floor(cam, d.img, d.pxPerU, d.poly, h, d.origin, d.along);
       };
@@ -707,7 +707,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const sapVao = (b, bot = 0) => b.x1 > XIN_X - RONG_X + bot && b.x0 < XIN_X + RONG_X - bot && b.y1 > XIN_Y - RONG_Y + bot && b.y0 < XIN_Y + RONG_Y - bot;
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
-    const dim = (draw, muc = night) => (muc ? () => { painter.night = muc; draw(); painter.night = 0; } : draw);
+    const dim = (draw, muc = night) => (muc ? () => { painter.night = muc; painter.vat = night > 0; draw(); painter.night = 0; painter.vat = false; } : draw);
     // Vật rắn ở xa trạm tối sẵn, đêm tối thêm trên nền đó.
     const mucToi = (x, z) => { const t = khongGian.toi(map, x, z); return t ? Math.round((1 - (1 - night) * (1 - t)) * 20) / 20 : night; };
     // Driftlife lúc chơi: tìm hình theo mã con rồi loài, thiếu thì vẽ khối. Neo Scrapmaw có khóa riêng để không lấy hình thân.

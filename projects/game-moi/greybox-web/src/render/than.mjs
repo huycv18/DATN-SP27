@@ -310,7 +310,7 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
       }
       return n;
     },
-    draw(cam, ops, night, tinted) {
+    draw(cam, ops, night, tinted, hat = (mau) => mau) {
       const k = cam.scale();
       const proj = cam.proj();
       const muc = `rgb(${F.net.rgb.join(',')})`;
@@ -327,7 +327,7 @@ export function createHulls(g, makeCanvas, solids, F, hullOf) {
           g.stroke(o.net);
           continue;
         }
-        if (o.mau) g.fillStyle = nightColor(o.mau, night);
+        if (o.mau) g.fillStyle = hat(nightColor(o.mau, night));
         else {
           const img = tinted(o.anh, night);
           if (!patterns.has(img)) patterns.set(img, g.createPattern(img, 'repeat'));

@@ -2,7 +2,7 @@
 // đèn trạm và sinh vật phát sáng nổi lên. Vật nhặt, hazard, báo đòn giữ độ sáng như ban ngày.
 // Không phủ lớp tối lên cả khung: nền được phủ trước khi vẽ vật chơi, vật rắn thì pha màu riêng.
 import { param } from '../core/params.mjs';
-import { hexToRgb, mix } from './mau.mjs';
+import { hexToRgb, mix, rgbToHex } from './mau.mjs';
 import { PX_U, SCREEN_H, SCREEN_W } from '../core/camera.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 
@@ -20,6 +20,11 @@ export function nightLevel(ctx) {
 
 const rgba = (hex, a) => `rgba(${hexToRgb(hex).join(',')},${a})`;
 export const nightFill = (level) => rgba(NIGHT_COLOR, level);
+// Vật cản ban đêm (GD-139): sau lớp đêm thì hắt lại ánh lạnh, không thì xác tàu tối chìm vào nền (đo được 1,08 lần).
+export const HAT_VAT = '#1E3E8A'; // screen: nâng chỗ tối nhiều, chỗ sáng gần như giữ nguyên
+export const HAT_MEP = 'rgba(170,205,255,0.85)'; // mép trên của hình rời
+export const MEP_PHAN = 0.025; // bề dày mép, theo chiều cao ảnh
+export const hatMau = (hex) => rgbToHex(hexToRgb(hex).map((v, i) => 255 - ((255 - v) * (255 - hexToRgb(HAT_VAT)[i])) / 255)); // cùng phép screen, cho mặt tô màu trơn
 export const nightColor = (hex, level) => (level ? mix(hex, NIGHT_COLOR, level) : hex);
 
 // Bỏ mảnh nào là cố định theo id, camera đi qua đi lại mảnh không chớp.
