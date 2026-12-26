@@ -265,7 +265,7 @@ L0 trong bảng là mảnh rời. Hình L0 nằm trong tranh thì giữ nguyên 
 | Bến Ember | 310 MB, trong đó hình cảnh và vật 253 | 145 MB hình cảnh | 62 MB vật rời, 46 MB xin trước quanh màn, 57 MB tấm đệm, bản đồ, đèn |
 | Station Cinder | 406 MB, trong đó hình cảnh và vật 330 | 136 MB hình cảnh | 188 MB xin trước quanh màn và phòng kế, 75 MB tấm đệm, đèn |
 
-Bay cả tuyến bằng thước đầy đủ thì cao nhất 464 MB ngày, 465 MB đêm, bộ nhớ card 1.145 MB, đo trước hai lần giảm của bản 130. **Chưa có số thước đầy đủ của bản 130** ở trang này.
+Bay cả tuyến ban đêm bằng thước đầy đủ, khóa mức Cân bằng, đúng bản 130: hình cao nhất 395 MB (khu Xa), Cinder 384 MB, bộ nhớ card 1.109 MB. Trước hai lần giảm của bản 130 là 465 MB và 1.145 MB. Đích đặt ra là 300 MB và 1.000 MB, **chưa đạt**. Ban ngày chưa đo lại.
 
 **Chỗ trống trong hình,** tính theo ô 16 px:
 
