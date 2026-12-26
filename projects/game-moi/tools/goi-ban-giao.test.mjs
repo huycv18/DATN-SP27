@@ -28,13 +28,13 @@ for (const t of ['github.com/huyhao27/x', 'repo The-Novent', 'xem lech-voi-unity
 for (const t of ['mở The-Novent-Demo.html', 'Original-Sources/The-Novent-tong-hop-1.md', 'The Novent', 'TheNovent_Unity_Handover']) assert.ok(!CAM.test(t), t);
 assert.ok(!KE.some(([d, n]) => /_phan|lech-voi-unity/.test(d + n)));
 const qa = KE.find(([d]) => d === '07_NhatKy/KiemDinh')[3];
-assert.deepEqual([qa.test('GD-141-cau-hoi.md'), qa.test('GD-095-ria-map-mo.md')], [false, true]);
+assert.deepEqual(['GD-141-cau-hoi.md', 'GD-141-nghiem-thu.md', 'GD-095-ria-map-mo.md'].map((t) => qa.test(t)), [false, false, true]);
 
 const b64 = 'q'.repeat(150);
 assert.deepEqual([noiBo('xem https://a.chatgpt.site/x'), noiBo('của iKame'), noiBo(`"data:font;base64,${b64}IKamE${b64}=="`), noiBo('The Novent')], ['chatgpt.site', 'iKame', undefined, undefined]);
 const trongGoi = { '05_AmThanh/am-con-thieu.csv': '\uFEFFten_am,mo_ta,nhan\nA,"x, y",MVP\nB,z,Sau MVP\nC,z,MVP\n', '02_KyThuat/so-trong-ma.csv': 'CanChoUnity,YNghia\nCó,chưa ghi\nCó,tốc độ\nKhông,chưa ghi\n' };
 const that = noiThat((p) => trongGoi[p] ?? '', () => false);
-assert.deepEqual([that.chuaCo.length, that.chuaCo[0][0], that.chuaCo[1][0], that.chuaKiem.at(-1).slice(0, 4)], [4, 'Ảnh hiệu ứng', '2 âm của MVP', '1 số']);
+assert.deepEqual([that.chuaCo.length, that.chuaCo[0][0], that.chuaCo[1][0], that.chuaKiem.at(-1).slice(0, 4)], [10, 'Ảnh hiệu ứng', '2 âm của MVP', '1 số']);
 assert.equal(noiThat((p) => trongGoi[p] ?? '', () => true).chuaCo[0][0], '2 âm của MVP', 'có ảnh hiệu ứng rồi thì bỏ dòng đó');
 
 assert.deepEqual(botDi({ a: 3, b: 2, c: 0, d: 5 }, { a: 2, b: 2, c: 1 }, ['d']), ['a: 3 file xuống 2']);

@@ -2,10 +2,11 @@
 // So JSON cho Unity với bản gốc: đủ dòng, đủ trường, đổi ngược ra đúng từng giá trị, không còn thứ JsonUtility không đọc được. Máy có csc.exe thì biên dịch lớp C# và nạp thử.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { doi, docCsvDu, nguonDuLieu, nguoc, suyKieu, xuat } from './xuat-json-unity.mjs';
+import { docCsv } from '../greybox-web/src/data/chuong-1.mjs';
+import { docBangSo, doi, docCsvDu, nguonDuLieu, nguoc, suyKieu, xuat } from './xuat-json-unity.mjs';
 
 // Luật đổi, trên một vật có đủ các ca khó
 const goc = { a: [{ n: 1.5, v: [1, 2], vong: [[1, 2], [3, 4]], ho: [[[1, 2]], [[5, 6], [7, 8]]], lan: 'x', so: null, sau: { k: null } }, { n: null, v: null, vong: [[0, 0]], ho: [], lan: 3, so: [1, 2, 3], sau: null }], khoang: { KH01: { ten: 'x' } } };
@@ -25,6 +26,10 @@ const kieuHopLe = (v, cho) => {
 };
 // null và thiếu trường là một. Danh sách rỗng ở CSV cũng là ô trống.
 const gon = (v) => (Array.isArray(v) ? v.map(gon) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null && x !== undefined && !(Array.isArray(x) && !x.length)).map(([k, x]) => [k, gon(x)])) : v === 0 ? 0 : v); // CSV có ô ghi -0
+for (const f of readdirSync(new URL('../config/chuong-1/', import.meta.url)).filter((t) => t.endsWith('.csv'))) { const chu = readFileSync(new URL(`../config/chuong-1/${f}`, import.meta.url), 'utf8').replace(/^\uFEFF/, ''); assert.deepEqual(docBangSo(chu, f), docCsv(chu), `${f}: đọc khác game`); }
+assert.throws(() => docBangSo('a,b\n1,2\n1,5,3\n', 'X.csv'), /X\.csv dòng 3: có 3 ô, cần 2/);
+assert.throws(() => docBangSo('a;b\n1;2\n', 'X.csv'), /ngăn bằng dấu phẩy/);
+assert.throws(() => suyKieu([{ HP: 5 }, { HP: 'x' }], 'rows', 'CreatureStats'), /CreatureStats\.csv, cột HP/);
 const tam = mkdtempSync(join(tmpdir(), 'novent-unity-'));
 try {
   await xuat(tam);
@@ -49,6 +54,19 @@ try {
   }
   assert.equal(bang, readdirSync(new URL('../config/chuong-1/', import.meta.url)).filter((f) => f.endsWith('.csv')).length, 'sót bảng CSV');
   console.log(`xuat-json-unity: đạt, ${bang} bảng, ${dong} dòng khớp CSV`);
+
+  // Chạy lại từ trong gói: chỉ có 01_ThietKe và 03_DuLieu, ra đúng từng byte, sửa một số thì chỉ file đó đổi
+  const goi = join(tam, 'goi/03_DuLieu');
+  const game = (p) => new URL(`../${p}`, import.meta.url);
+  for (const [tu, den] of [['config/chuong-1', 'csv'], ['config/FieldRegistry.csv', '../01_ThietKe/config-spec/FieldRegistry.csv'], ['strings/strings.tsv', '../01_ThietKe/strings.tsv'], ['tools/xuat-json-unity.mjs', 'cong-cu/xuat-json-unity.mjs'], ...['ban-giao/greybox-web/greybox-map', 'ban-giao/greybox-web/map-dang-a', 'ban-giao/art/map-dang-a-ten', ...['map-vung', 'khoang', 'tram-che'].map((t) => `greybox-web/anh/ui/tranh/${t}`)].map((t) => [`${t}.json`, `goc/${t.split('/').at(-1)}.json`])]) cpSync(game(tu), join(goi, den), { recursive: true });
+  for (const t of ['json', 'csharp', 'README.md', 'goc/san-tram.json']) cpSync(join(tam, t), join(goi, t), { recursive: true });
+  const trongGoi = () => execFileSync(process.execPath, [join(goi, 'cong-cu/xuat-json-unity.mjs')], { encoding: 'utf8', windowsHide: true });
+  assert.match(trongGoi(), /Không file nào đổi/);
+  const csvHp = join(goi, 'csv/CreatureStats.csv');
+  writeFileSync(csvHp, readFileSync(csvHp, 'utf8').replace(/^DL-G01,[\d.]+/m, 'DL-G01,777'));
+  assert.match(trongGoi(), /Đổi 1 file[^]*json\/CreatureStats\.json/);
+  assert.equal(JSON.parse(readFileSync(join(goi, 'json/CreatureStats.json'), 'utf8')).rows[0].MaxHP, 777);
+  console.log('Chạy từ trong gói đạt');
 
   const csc = 'C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe';
   if (!existsSync(csc)) { console.log('Bỏ qua phần biên dịch C#: không có csc.exe'); } else {

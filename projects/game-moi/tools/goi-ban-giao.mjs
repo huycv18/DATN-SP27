@@ -38,6 +38,8 @@ export const KE = [
   ['03_DuLieu/goc/greybox-map.json', `${G}/ban-giao/greybox-web/greybox-map.json`, 'Dev 6'],
   ['03_DuLieu/goc/map-dang-a.json', `${G}/ban-giao/greybox-web/map-dang-a.json`, 'Dev 6'],
   ['03_DuLieu/goc/map-dang-a-ten.json', `${G}/ban-giao/art/map-dang-a-ten.json`, 'Dev 6'],
+  ...['map-vung', 'khoang', 'tram-che'].map((t) => [`03_DuLieu/goc/${t}.json`, `${G}/greybox-web/anh/ui/tranh/${t}.json`, 'Dev 6']),
+  ['03_DuLieu/cong-cu/xuat-json-unity.mjs', `${G}/tools/xuat-json-unity.mjs`, 'Dev 6'],
   ['06_BanWeb/The-Novent-Demo.html', `${G}/ban-chay/The-Novent-Demo.html`, 'GDM'],
   ['07_NhatKy/README.md', `${U}/07-doc-nhat-ky.md`, 'GDM'],
   ['07_NhatKy/lich-su-ban.md', `${U}/lich-su-ban.md`, 'GDM'],
@@ -46,7 +48,7 @@ export const KE = [
   ['07_NhatKy/QuyetDinh/art.md', 'art/production/DECISIONS.md', 'GDM'],
   ['07_NhatKy/De', `${G}/briefs`, 'GDM', /\.md$/],
   ['07_NhatKy/SoViec.md', 'production/BACKLOG.md', 'GDM'],
-  ['07_NhatKy/KiemDinh', `${G}/qa`, 'GDM', /^(?!GD-141-cau-hoi).*\.(md|csv)$/], // GD-141-cau-hoi.md là đề nghiệm thu chính gói này
+  ['07_NhatKy/KiemDinh', `${G}/qa`, 'GDM', /^(?!GD-141-(?:cau-hoi|nghiem-thu)).*\.(md|csv)$/], // đề và bài nghiệm thu chính gói này
   ['07_NhatKy/BaoCao', 'production/reports', 'GDM', /\.md$/],
 ];
 // Phần do lệnh khác sinh ra hay người khác ghi: phải có sau khi chạy xong.
@@ -76,12 +78,18 @@ export function noiThat(doc, co) {
       ...(co('08_ThamKhao/HieuUng') ? [] : [['Ảnh hiệu ứng', 'chưa chụp xong. Thông số ở `02_KyThuat/hieu-ung-ve-bang-ma.csv`']]),
       ...(am ? [[`${am} âm của MVP`, 'chưa có file, danh sách ở `05_AmThanh/am-con-thieu.csv`']] : []),
       ['Hoạt ảnh quái', 'mỗi trạng thái mới có một hình tĩnh, xem `04_Hinh/hoat-anh-can-ve.md`'],
+      ['Bản mẫu co-op', 'chưa có, bản web chỉ chơi một mình'],
+      ['Màn đổi phím', 'chưa làm'],
+      ['Tay cầm khi chơi', 'chưa làm'],
+      ['Lớp nhạc Đêm', 'chưa làm'],
+      ['File font TTF', 'mới có bản cho web, `04_Hinh/UI/Fonts/montserrat.woff`'],
+      ['Shader tô bóng và viền', 'chưa có bản cho Unity'],
       ['Nhạc riêng cho Cinder, trận Scrapmaw, Cảng và menu', 'chưa làm, ý đồ từng bài ở `01_ThietKe/GDD/he-thong/am-nhac.md`'],
     ],
     chuaKiem: [
       'Chưa mở thử gói này trong Unity.',
       'Cảnh ngoài trời dựng từ `04_Hinh` chưa so với game.',
-      'Co-op chưa từng chơi thử, bản web chỉ chơi một mình.',
+      'Co-op chưa từng chơi thử.',
       ...(so ? [`${so} số trong \`02_KyThuat/so-trong-ma.csv\` cần cho Unity mà chưa ghi nghĩa.`] : []),
     ],
   };
@@ -154,6 +162,18 @@ export const goiFile = (ma) => [...ma.replace(/^\s*\/\/.*$/gm, '').matchAll(/(?:
 
 /** Hình mà phép kiểm trong mã web phải có: icon và hình nhân vật. Hình khác đã nằm ở 04_Hinh. */
 const hinhCanGiu = (p, icon) => !/\.(webp|png|jpg)$/.test(p) || p.startsWith('greybox-web/anh/nhan-vat/') || icon.has(p.replace('greybox-web/anh/', ''));
+
+/** Kho thiết kế sửa số bằng sim và script đồng bộ Sheet, gói không có những thứ đó. */
+const SUA_SO = `## Sửa số thế nào
+
+Cần Node 20 trở lên, không phải cài thêm gì. Giữ nguyên cây thư mục của gói, vì script đọc cả \`01_ThietKe/\`.
+
+1. Sửa CSV ở đây, lưu dạng UTF-8, ngăn bằng dấu phẩy. Dấu thập phân là dấu chấm, không dùng dấu phẩy trong ô. Chữ trong game thì sửa ở \`01_ThietKe/strings.tsv\`.
+2. Đứng ở \`03_DuLieu\`, chạy \`node cong-cu/xuat-json-unity.mjs\`. Script ghi lại \`json/\`, \`csharp/\` và in tên những file vừa đổi. CSV sai thì script dừng, báo bảng và dòng sai, không ghi file nào.
+3. Chép những file vừa đổi vào Unity. Có tên file trong \`csharp/\` nghĩa là kiểu của một cột đã đổi, chép cả lớp đó.
+
+Đừng sửa tay \`json/\`, lần chạy sau sẽ ghi đè. Số nhắc trong GDD và bản web ở \`06_BanWeb/\` không tự đổi theo.
+`;
 
 const DOC_WEB = `# Bản web
 
@@ -233,9 +253,16 @@ function main() {
     const ds = cay(goc).filter((p) => !loc || loc.test(p));
     if (!ds.length) thieu.push([dich, ai, 'bản gốc đang trống']);
     doi.set(nguon, dich);
-    for (const p of ds) { chep(join(goc, p), `${dich}/${p}`); if (!doi.has(`${nguon}/${p}`)) doi.set(`${nguon}/${p}`, `${dich}/${p}`); nguonCua.set(`${dich}/${p}`, `${nguon}/${p}`); }
+    for (const p of ds) { chep(join(goc, p), `${dich}/${p}`); if (!doi.has(`${nguon}/${p}`)) doi.set(`${nguon}/${p}`, `${dich}/${p}`); nguonCua.set(`${dich}/${p}`, `${nguon}/${p}`);
+      for (let d = posix.dirname(p); d !== '.'; d = posix.dirname(d)) if (!doi.has(`${nguon}/${d}`)) doi.set(`${nguon}/${d}`, `${dich}/${d}`); } // thư mục con cũng trỏ vào đây, không trỏ sang bản chép trong mã web
   }
   for (const f of ['dung-canh.md', 'hoat-anh-can-ve.md', 'bang-am.csv']) doi.set(`${U}/${f}`, `${f === 'bang-am.csv' ? '05_AmThanh' : '04_Hinh'}/${f}`); // chủ của hai thư mục đó tự chép
+
+  const csvDoc = join(nhap, '03_DuLieu/csv/README.md');
+  const csvCu = readFileSync(csvDoc, 'utf8');
+  const csvMoi = csvCu.replace(/## Sửa số thế nào\r?\n[\s\S]*?(?=\n## File)/, SUA_SO);
+  if (csvMoi === csvCu) loi.push('config/chuong-1/README.md: không thấy mục "Sửa số thế nào" để viết lại cho gói');
+  writeFileSync(csvDoc, csvMoi);
 
   // Dữ liệu cho JsonUtility
   chay(process.execPath, [join(REPO, G, 'tools/xuat-json-unity.mjs'), join(nhap, '03_DuLieu')], 'xuat-json-unity.mjs');

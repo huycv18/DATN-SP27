@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 // Số và map cho Unity (GD-141): đổi CSV, map, tranh trạm sang JSON mà JsonUtility đọc được, kèm lớp C# khớp từng file.
-//   node projects/game-moi/tools/xuat-json-unity.mjs <thư mục 03_DuLieu>     ra json/, csharp/, README.md
+//   Trong gói bàn giao, đứng ở 03_DuLieu:  node cong-cu/xuat-json-unity.mjs [thư mục ra]     không ghi thư mục ra thì ghi đè json/, csharp/, README.md tại chỗ
+//   Trong kho thiết kế:                    node projects/game-moi/tools/xuat-json-unity.mjs <thư mục 03_DuLieu>
+// Trong gói, file này chỉ đọc 03_DuLieu và 01_ThietKe, không cần cài gì ngoài Node.
 // JsonUtility không đọc mảng ở gốc, dictionary, mảng lồng mảng, null. Luật đổi nằm ở suyKieu() và doi(), nguoc() đổi lại để phép kiểm so với bản gốc.
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { docCsv } from '../greybox-web/src/data/chuong-1.mjs';
 
-const GAME = resolve(fileURLToPath(new URL('../', import.meta.url)));
-const doc = (p) => readFileSync(join(GAME, p), 'utf8').replace(/^\uFEFF/, '');
+const CHA = resolve(fileURLToPath(new URL('../', import.meta.url))); // 03_DuLieu của gói, hay projects/game-moi của kho
+const TRONG_GOI = existsSync(join(CHA, 'csv'));
+const O_KHO = { '03_DuLieu/csv': 'config/chuong-1', '01_ThietKe/strings.tsv': 'strings/strings.tsv', '01_ThietKe/config-spec/FieldRegistry.csv': 'config/FieldRegistry.csv', '03_DuLieu/goc/greybox-map.json': 'ban-giao/greybox-web/greybox-map.json', '03_DuLieu/goc/map-dang-a.json': 'ban-giao/greybox-web/map-dang-a.json', '03_DuLieu/goc/map-dang-a-ten.json': 'ban-giao/art/map-dang-a-ten.json', '03_DuLieu/goc/map-vung.json': 'greybox-web/anh/ui/tranh/map-vung.json', '03_DuLieu/goc/khoang.json': 'greybox-web/anh/ui/tranh/khoang.json', '03_DuLieu/goc/tram-che.json': 'greybox-web/anh/ui/tranh/tram-che.json' };
+const cho = (p) => (TRONG_GOI ? join(CHA, '..', p) : join(CHA, O_KHO[p])); // p là đường dẫn trong gói
+const doc = (p) => readFileSync(p, 'utf8').replace(/^\uFEFF/, '');
 
 /** CSV có ô bọc ngoặc kép (FieldRegistry), docCsv của game thì không cần. */
 export function docCsvDu(chu) {
@@ -23,7 +27,16 @@ export function docCsvDu(chu) {
   const [cot, ...ds] = hang;
   return ds.map((h) => Object.fromEntries(cot.map((c, i) => [c, h[i] ?? ''])));
 }
-const SO = new Map(docCsvDu(doc('config/FieldRegistry.csv')).map((h) => [`${h.Table}.${h.Field}`, h])); // Table.Field -> dòng registry
+/** Một bảng số: ô trống là null, ô chỉ có số là số, true và false là đúng sai. */
+export function docBangSo(chu, ten) {
+  const hang = docCsvDu(chu);
+  const so = chu.split(/\r?\n/, 1)[0].split(',').length;
+  if (so < 2) throw new Error(`${ten}: chỉ thấy một cột. File phải ngăn bằng dấu phẩy, không phải dấu chấm phẩy`);
+  const dong = chu.split(/\r?\n/).filter(Boolean).slice(1);
+  if (!chu.includes('"')) dong.forEach((d, i) => { const n = d.split(',').length; if (n !== so) throw new Error(`${ten} dòng ${i + 2}: có ${n} ô, cần ${so}. Số lẻ viết bằng dấu chấm`); });
+  return hang.map((h) => Object.fromEntries(Object.entries(h).map(([k, v]) => [k, v === '' ? null : v === 'true' ? true : v === 'false' ? false : v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : v])));
+}
+const SO = new Map(docCsvDu(doc(cho('01_ThietKe/config-spec/FieldRegistry.csv'))).map((h) => [`${h.Table}.${h.Field}`, h])); // Table.Field -> dòng registry
 
 // Trường khóa là mã chứ không phải tên cố định: thành mảng, mỗi phần tử có thêm Key.
 const TU_DIEN = new Set(['khoang', 'Furniture']);
@@ -59,7 +72,10 @@ export function suyKieu(ds, ten, bang) {
     if (la !== undefined) throw new Error(`${bang}.${ten}: khóa "${la}" không làm tên trường được`);
     return { k: 'vat', trong, truong: khoa.map((t) => [t, suyKieu(co.map((v) => v[t]), t, Array.isArray(ds.bang) ? t : bang)]) };
   }
-  if (co.every((v) => ['string', 'number', 'boolean'].includes(typeof v))) return { k: 'lan', trong }; // ThamSoDon.Value: số lẫn chữ
+  if (co.every((v) => ['string', 'number', 'boolean'].includes(typeof v))) {
+    if (bang && bang !== 'ThamSoDon') throw new Error(`${bang}.csv, cột ${ten}: vừa có số vừa có chữ (${co.find((v) => typeof v === 'string') ?? co[0]}), xem lại ô vừa sửa`);
+    return { k: 'lan', trong }; // ThamSoDon.Value: số lẫn chữ
+  }
   throw new Error(`${bang}.${ten}: trộn kiểu không gộp được`);
 }
 const tuDien = (v) => Object.entries(v).map(([Key, x]) => (Array.isArray(x) ? { Key, Items: x } : { Key, ...x }));
@@ -127,7 +143,7 @@ export function sinhCSharp(tenLop, kieu, { nguon, bang = null }) {
       ...(con.k === 'lan' ? [`        public float ${t}Number;`, `        public bool ${t}IsNumber;`] : [])];
   });
   const goc = than(kieu, bang).map((d) => d.slice(4));
-  return `// Sinh bởi tools/xuat-json-unity.mjs từ ${nguon}. Lớp mẫu: đổi tên, đổi chỗ thoải mái, chỉ cần giữ tên trường khớp JSON.
+  return `// Sinh bởi 03_DuLieu/cong-cu/xuat-json-unity.mjs từ ${nguon}. Lớp mẫu: đổi tên, đổi chỗ thoải mái, chỉ cần giữ tên trường khớp JSON.
 using System;
 using UnityEngine;
 
@@ -168,31 +184,38 @@ namespace HandoverData
 }
 `;
 
+/** Sàn đi được của trạm. Ở kho nằm trong mã web, vào gói thì thành goc/san-tram.json. */
+async function sanTram() {
+  if (TRONG_GOI) return JSON.parse(doc(cho('03_DuLieu/goc/san-tram.json')));
+  const { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VAT } = await import('../greybox-web/src/tram/du-lieu.mjs');
+  return { CellPixels: O, GridSize: [NX, NY], PictureSize: CO, OriginPixel: GOC, FloorBroken: SAN_HONG, FloorRepaired: SAN_DA_SUA, Furniture: VAT };
+}
+
 /** Mọi file sẽ xuất: { ten, goc: giá trị để đổi, nguon, bang, csv: tên file CSV nếu có }. */
 export async function nguonDuLieu() {
   const ra = [];
-  for (const f of readdirSync(join(GAME, 'config/chuong-1')).filter((t) => t.endsWith('.csv')).sort()) {
+  for (const f of readdirSync(cho('03_DuLieu/csv')).filter((t) => t.endsWith('.csv')).sort()) {
     const ten = f.slice(0, -4);
-    const hang = docCsv(doc(`config/chuong-1/${f}`));
+    const hang = docBangSo(doc(join(cho('03_DuLieu/csv'), f)), f);
+    if (!hang.length) throw new Error(`${f}: không có dòng nào`);
     // Ô danh sách ngăn bằng dấu gạch đứng
     for (const c of Object.keys(hang[0])) {
       if (!DANH_SACH.test(SO.get(`${ten}.${c}`)?.DataType ?? '') && c !== 'ProposedFields' && !hang.some((h) => String(h[c] ?? '').includes('|'))) continue;
       for (const h of hang) h[c] = h[c] === null ? null : String(h[c]).split('|');
       if (hang.every((h) => h[c] === null)) hang.forEach((h) => { h[c] = []; });
     }
-    ra.push({ ten: `${ten}Table`, file: ten, goc: { rows: hang }, nguon: `config/chuong-1/${f}`, bang: ten, csv: f });
+    ra.push({ ten: `${ten}Table`, file: ten, goc: { rows: hang }, nguon: `03_DuLieu/csv/${f}`, bang: ten, csv: f });
   }
-  const [cot, ...dong] = doc('strings/strings.tsv').split(/\r?\n/).filter(Boolean).map((d) => d.split('\t'));
-  ra.push({ ten: 'StringsTable', file: 'Strings', goc: { rows: dong.map((d) => Object.fromEntries(cot.map((c, i) => [c, d[i] ?? '']))) }, nguon: 'strings/strings.tsv' });
-  const json = (p) => JSON.parse(doc(p));
-  ra.push({ ten: 'GreyboxMap', file: 'GreyboxMap', goc: json('ban-giao/greybox-web/greybox-map.json'), nguon: 'ban-giao/greybox-web/greybox-map.json', map: true });
-  ra.push({ ten: 'OuterBeltShape', file: 'OuterBeltShape', goc: json('ban-giao/greybox-web/map-dang-a.json'), nguon: 'ban-giao/greybox-web/map-dang-a.json', map: true });
-  ra.push({ ten: 'OuterBeltPlaceNames', file: 'OuterBeltPlaceNames', goc: { rows: json('ban-giao/art/map-dang-a-ten.json') }, nguon: 'ban-giao/art/map-dang-a-ten.json', map: true });
-  ra.push({ ten: 'WorldMapRegions', file: 'WorldMapRegions', goc: json('greybox-web/anh/ui/tranh/map-vung.json'), nguon: 'greybox-web/anh/ui/tranh/map-vung.json', map: true });
-  ra.push({ ten: 'StationRoomShapes', file: 'StationRoomShapes', goc: json('greybox-web/anh/ui/tranh/khoang.json'), nguon: 'greybox-web/anh/ui/tranh/khoang.json', map: true });
-  ra.push({ ten: 'StationOccluders', file: 'StationOccluders', goc: json('greybox-web/anh/ui/tranh/tram-che.json'), nguon: 'greybox-web/anh/ui/tranh/tram-che.json', map: true });
-  const { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VAT } = await import('../greybox-web/src/tram/du-lieu.mjs');
-  ra.push({ ten: 'StationWalkArea', file: 'StationWalkArea', goc: { CellPixels: O, GridSize: [NX, NY], PictureSize: CO, OriginPixel: GOC, FloorBroken: SAN_HONG, FloorRepaired: SAN_DA_SUA, Furniture: VAT }, nguon: 'greybox-web/src/tram/du-lieu.mjs', map: true });
+  const [cot, ...dong] = doc(cho('01_ThietKe/strings.tsv')).split(/\r?\n/).filter(Boolean).map((d) => d.split('\t'));
+  ra.push({ ten: 'StringsTable', file: 'Strings', goc: { rows: dong.map((d) => Object.fromEntries(cot.map((c, i) => [c, d[i] ?? '']))) }, nguon: '01_ThietKe/strings.tsv' });
+  const themMap = (ten, f, boc = (v) => v) => ra.push({ ten, file: ten, goc: boc(JSON.parse(doc(cho(`03_DuLieu/goc/${f}`)))), nguon: `03_DuLieu/goc/${f}`, map: true });
+  themMap('GreyboxMap', 'greybox-map.json');
+  themMap('OuterBeltShape', 'map-dang-a.json');
+  themMap('OuterBeltPlaceNames', 'map-dang-a-ten.json', (rows) => ({ rows }));
+  themMap('WorldMapRegions', 'map-vung.json');
+  themMap('StationRoomShapes', 'khoang.json');
+  themMap('StationOccluders', 'tram-che.json');
+  ra.push({ ten: 'StationWalkArea', file: 'StationWalkArea', goc: await sanTram(), nguon: '03_DuLieu/goc/san-tram.json', map: true });
   return ra;
 }
 
@@ -203,7 +226,10 @@ const README = (ds) => `# Dữ liệu cho Unity
 | \`csv/\` | Bộ số chương 1, bản để sửa. Nghĩa từng cột và nhãn: \`csv/README.md\` |
 | \`json/\` | Cùng nội dung, \`JsonUtility\` đọc được. Sinh từ CSV, đừng sửa tay |
 | \`csharp/\` | Lớp C# khớp từng file JSON, và \`HandoverJson.cs\` là cách nạp mẫu |
-| \`goc/\` | JSON gốc của map, đúng file bản web đang đọc |
+| \`goc/\` | JSON gốc của map và trạm, script đọc để sinh ra \`json/\` |
+| \`cong-cu/\` | Script sinh \`json/\`, \`csharp/\` và file này |
+
+Sửa số: sửa CSV, rồi đứng ở \`03_DuLieu\` chạy \`node cong-cu/xuat-json-unity.mjs\`. Các bước đủ ở \`csv/README.md\`.
 
 ## Số nằm trong mã web, chưa vào CSV
 
@@ -254,19 +280,25 @@ Map vành đai ngoài lúc chơi được ghép theo seed từ \`GreyboxMap\` v�
 
 export async function xuat(ra) {
   const ds = await nguonDuLieu();
-  for (const t of ['json', 'csharp']) { rmSync(join(ra, t), { recursive: true, force: true }); mkdirSync(join(ra, t), { recursive: true }); }
-  for (const d of ds) {
+  // Dựng xong hết rồi mới ghi: một bảng lỗi thì không file nào bị đổi dở. Không xóa thư mục, vì bên Unity mỗi file còn kèm .meta
+  const file = ds.flatMap((d) => {
     const kieu = suyKieu([d.goc], d.ten, d.bang ?? null);
-    writeFileSync(join(ra, 'json', `${d.file}.json`), JSON.stringify(doi(d.goc, kieu), null, d.map ? 0 : 1));
-    writeFileSync(join(ra, 'csharp', `${d.ten}.cs`), sinhCSharp(d.ten, kieu, d));
-  }
-  writeFileSync(join(ra, 'csharp', 'HandoverJson.cs'), NAP);
+    return [[`json/${d.file}.json`, JSON.stringify(doi(d.goc, kieu), null, d.map ? 0 : 1)], [`csharp/${d.ten}.cs`, sinhCSharp(d.ten, kieu, d)]];
+  });
+  file.push(['csharp/HandoverJson.cs', NAP]);
+  ds.doi = file.filter(([p, chu]) => !existsSync(join(ra, p)) || readFileSync(join(ra, p), 'utf8') !== chu).map(([p]) => p);
+  for (const t of ['json', 'csharp', 'goc']) mkdirSync(join(ra, t), { recursive: true });
+  for (const [p, chu] of file) writeFileSync(join(ra, p), chu);
+  if (!TRONG_GOI) writeFileSync(join(ra, 'goc/san-tram.json'), JSON.stringify(await sanTram()));
   writeFileSync(join(ra, 'README.md'), README(ds));
   return ds;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (!process.argv[2]) throw new Error('Thiếu thư mục ra');
-  const ds = await xuat(resolve(process.argv[2]));
-  console.log(`${ds.length} file JSON, ${ds.filter((d) => d.csv).length} bảng CSV, ${ds.filter((d) => d.csv).reduce((s, d) => s + d.goc.rows.length, 0)} dòng`);
+  if (!process.argv[2] && !TRONG_GOI) throw new Error('Thiếu thư mục ra');
+  try {
+    const ds = await xuat(resolve(process.argv[2] ?? CHA));
+    console.log(`${ds.length} file JSON, ${ds.filter((d) => d.csv).length} bảng CSV, ${ds.filter((d) => d.csv).reduce((s, d) => s + d.goc.rows.length, 0)} dòng`);
+    if (TRONG_GOI) console.log(ds.doi.length ? `Đổi ${ds.doi.length} file, chép lại vào Unity:\n${ds.doi.map((p) => `  ${p}`).join('\n')}` : 'Không file nào đổi.');
+  } catch (e) { console.error(`Chưa ghi file nào. ${e.message}`); process.exitCode = 1; }
 }
