@@ -58,7 +58,7 @@
 
 Hệ số khu (`SpawnProfile`): Gần 0,8, Giữa 0,8, Xa 1,05. Tỷ lệ hazard: 10%, 30%, 40%.
 
-**Ca biên đã có phép kiểm:** cùng seed ra y hệt, ngách đóng bị bịt và không lộ trên bản đồ, quá lượt thử dùng map dự phòng, không vật trùng mã.
+**Ca biên đã có phép kiểm:** cùng seed ra y hệt, khác seed ra khác, ngách đóng bị bịt và không lộ trên bản đồ, không vật trùng mã. Đường dùng map dự phòng khi hết lượt chưa có phép kiểm trên map có hình dáng.
 
 **Số còn trong mã** (`src/map/ghep-dang.mjs`, chưa có trong CSV):
 
@@ -114,7 +114,7 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Cửa, cổng | Mở khi |
 |---|---|
 | Lối vào Cinder | đã sửa Khoang neo (`KH04`), giữ 1 s ở vùng cổng |
-| D1 | giữ E 1,5 s ở trụ cắm nguồn, cách trụ tối đa 1,6 u. Cánh bắt đầu trượt sau 0,8 s, trượt 0,4 s, qua nửa đường thì hết chặn. Mở mãi |
+| D1 | có Bộ kích nguồn `TOL-401`, giữ E 1,5 s ở trụ cắm nguồn, cách trụ tối đa 1,6 u. Cánh bắt đầu trượt sau 0,8 s, trượt 0,4 s, qua nửa đường thì hết chặn. Mở mãi |
 | D2 | vào Cinder khi đã có mốc C1.8 |
 | D3 | hạ Scrapmaw |
 
@@ -200,7 +200,7 @@ Kiểu hành vi suy ra từ bảng: có đòn và `AggroTrigger = OnSight` là g
 
 | Loài | HP | Thấy (tầm, góc) | Bơi / đuổi / chạy (u/s) | Đòn | Bỏ đuổi |
 |---|---|---|---|---|---|
-| Driftmoth | 10 | không dùng | 0,9 / - / 2,2 | không | chạy 2 s |
+| Driftmoth | 10 | 4, 360 độ (chỉ thấy người thì không phản ứng) | 0,9 / - / 2,2 | không | chạy 2 s |
 | Skitter Ray | 20 | 6, 200 độ | 1,3 / - / 4,3 | không | chạy 3 s, nghỉ 2 s |
 | Sting Krill | 10 | 5, 160 độ | 1,6 / 2,7 / - | lao 4 u ở 10 u/s, 4 Oxy, báo 0,7 s | cách người 12 u |
 | Arc Eel | 80 | 7, 140 độ | 1,3 / 2,7 / - | lao 5 u (8 Oxy, báo 0,7 s), phóng điện 2,5 u (15 Oxy, báo 1 s) | cách điểm neo 10 u |
@@ -222,7 +222,7 @@ Kiểu hành vi suy ra từ bảng: có đòn và `AggroTrigger = OnSight` là g
 
 Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage`, `creature:held`, `creature:stasis`, `creature:captured`), áp ngay lúc phát, trước bước của creature.
 
-**Đường đi:** bơi thẳng được thì bơi thẳng, không thì tìm đường trên lưới 1 u (tối đa 1400 ô), dò lại mỗi 0,2 s. Nhích dưới 30% quãng đáng lẽ đi trong 0,5 s là kẹt, đổi phía. Kẹt quá 3 s thì bỏ đuổi. Ở Unity dùng được NavMesh hay lưới riêng, miễn giữ ba số này.
+**Đường đi:** cứ 0,2 s kiểm một lần: bơi thẳng được thì bơi thẳng, không thì đi theo đường tìm trên lưới 1 u (tối đa 1400 ô). Chỉ tìm lại đường khi chưa có đường, khi kẹt, hay khi đích dời quá 1,5 u. Nhích dưới 30% quãng đáng lẽ đi trong 0,5 s là kẹt, đổi phía. Kẹt quá 3 s thì bỏ đuổi. Ở Unity dùng được NavMesh hay lưới riêng, miễn giữ ba số này.
 
 **Số còn trong mã** (`src/creature/so-tam.mjs`, `behavior.mjs`): rải tối thiểu 1,5 u, cách vật cản lúc sinh 1 u, ngủ khi cách người 40 u, trôi 2 u khi bảng không ghi, giữ khoảng 2 u khi chờ hồi chiêu, dò đường mỗi 0,2 s, nhìn trước 1,2 u, chừa mép 0,12 u.
 
@@ -281,14 +281,14 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `combat-driftlife.md` 2.11, 2.12. Hai pha, ba neo, điều kiện thắng LOCKED (D-C1-09, 10), số PROPOSED |
+| Luật | `combat-driftlife.md` 2.11 (gồm ý 62b đến 62d), 2.12. Hai pha, ba neo, điều kiện thắng LOCKED (D-C1-09, 10), số PROPOSED |
 | Mã web | `src/creature/boss.mjs` |
 | Số | `ThamSoDon.csv` (`BossDefinition`, `BossPart`, `BossPhase`), `AttackPattern.csv` `scrapmaw_*` |
 | Unity đang có | chưa có (đề đợt 54) |
 | Phải làm | cả trận. Đường đi boss vòng quanh trụ lõi, lõi phòng phóng điện |
 | Co-op | host giữ toàn bộ trạng thái trận |
 | Phép kiểm chép sang được | các phép "Scrapmaw ..." trong `test/driftlife.test.mjs` |
-| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp |
+| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp. Ba ý mới ngày 2026-12-26 (PROPOSED, GDM) web chưa làm, Unity làm theo GDD: **62b** pha 2 quay mặt theo hướng bay và khóa hướng lúc báo trước cú lao (web luôn quay về phía người, còn xoay tới hết báo trước). **62c** Sting Krill được gọi chui ra từ tổ 0,5 s, chưa đánh nhưng đã nhận sát thương (web hiện ra cạnh lõi phòng và đe dọa ngay). **62d** xác giữ 0,4 s con nhỏ, 0,5 s Arc Eel, 1,5 s Scrapmaw, đồ rơi ngay, va chạm và đòn tắt từ khung đầu (web không giữ xác, chỉ phát hiệu ứng) |
 
 | Số | Giá trị |
 |---|---|
