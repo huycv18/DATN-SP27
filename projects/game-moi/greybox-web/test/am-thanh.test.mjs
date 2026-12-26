@@ -187,12 +187,13 @@ async function game(them = {}, { khongMo, mucAm } = {}) {
     player: { vx: 0, vz: 0, forceX: 0, forceZ: 0, oxygen: 100, oxygenMax: 100, mode: 'flying' },
     gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605', 'TOL-606'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
   };
-  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGoiHome: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm });
+  const nhac = []; // nhạc nền có phép kiểm riêng (nhac-nen.test), ở đây chỉ xem game đưa gì sang
+  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGoiHome: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm, taoNhac: () => ({ cap: (c) => nhac.push(c) }) });
   if (!khongMo) { cuaSo.ban('pointerdown'); await am.sanSang(); }
   const buoc = (n = 1) => { ctx.tick += n; ac.currentTime += n / 50; am.cap(); };
   const keu = () => { const d = am.may().dangKeu(); ac.nguon.filter((x) => !x.loop && !x.dung).forEach((x) => x.het()); return d.filter((t) => AM[t] && !/Loop|AMB/.test(t)); };
   const lap = () => am.may().dangKeu().filter((t) => /Loop|AMB/.test(t)).sort();
-  return { ac, am, ctx, cuaSo, buoc, keu, lap, soLanTao: () => soLanTao };
+  return { ac, am, ctx, cuaSo, buoc, keu, lap, nhac, soLanTao: () => soLanTao };
 }
 
 test('chỉ mở sau lần bấm đầu tiên, và chỉ mở một lần. Ẩn tab thì ngưng', async () => {
@@ -241,6 +242,23 @@ test('gói Home tới trước thì tiếng bấm kêu ngay, gói lớn hỏng h
   assert.deepEqual((await mot({ tre: 500 })).am.may().dangKeu(), [], 'muộn quá thì bỏ');
   const hong = await mot({ tre: 100, goiLon: async () => { throw new Error('404'); } });
   assert.deepEqual(hong.am.may().dangKeu(), ['SFX_UI_Click']);
+});
+
+test('nhạc nền: đúng bài theo chỗ đứng, thanh Nhạc về 0 thì tắt', async () => {
+  let muc = {};
+  const g = await game({ game: null }, { mucAm: () => muc });
+  const xem = () => { g.buoc(); const { bat, bai } = g.nhac.at(-1); return { bat, bai }; };
+  assert.deepEqual(xem(), { bat: true, bai: null }, 'ở Home chưa có nhạc');
+  g.ctx.game = { where: 'station', rooms: {} };
+  assert.equal(xem().bai, 'tram');
+  g.ctx.game.where = 'port';
+  assert.equal(xem().bai, 'tram');
+  g.ctx.game.where = 'trip';
+  assert.equal(xem().bai, 'ngoai');
+  g.ctx.map.scene = 'cinder';
+  assert.equal(xem().bai, null);
+  muc = { nhac: 0 };
+  assert.equal(xem().bat, false);
 });
 
 test('mỗi sự kiện ra đúng tiếng', async () => {

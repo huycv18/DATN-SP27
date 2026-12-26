@@ -4,6 +4,7 @@
 rồi  ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/nen.mjs nhac  và  tools/am-thanh/trang-nhac.mjs
 Chỉ numpy và scipy, không đọc mẫu âm nào. Mọi nốt đuôi quay về đầu nên bản nào cũng lặp liền.
 """
+import inspect
 import json
 import wave
 from pathlib import Path
@@ -27,8 +28,51 @@ def vuot(y, vao=0.004, ra=0.05):
     return y
 
 
+# ---- Sổ nốt cho game tự chơi (GD-140) ----
+# Mỗi nhạc cụ ghi lại lời gọi gần nhất, Ban.dat chép nó kèm giờ và mức. Game dựng lại nhạc cụ bằng Web Audio (src/am-thanh/nhac-may.mjs).
+
+CUOI = None
+CAC_BAN = {}
+GOC_TEP = Path(__file__).resolve().parents[2]
+
+
+def ghi_not(ten):
+    def boc(ham):
+        def goi(*a, **kw):
+            global CUOI
+            thamso = [v for v in a if not isinstance(v, np.random.Generator)]
+            thamso += [v.default for v in list(inspect.signature(ham).parameters.values())[len(a):]]
+            CUOI = (ten, thamso)
+            return ham(*a, **kw)
+        return goi
+    return boc
+
+
+def xuat_not(he):
+    """Hai bài bản A thành một mô-đun JS. he: hệ số mức của từng bài, như khi ghi WAV."""
+    tron = lambda v: round(float(v), 4)
+
+    def bai(ten_ban, lop_cua):
+        lop = {}
+        for k in ten_ban:
+            for e in CAC_BAN[k].not_:
+                lop.setdefault(lop_cua(k, e), []).append([tron(e[0]), e[1], *map(tron, e[2:])])
+        b = CAC_BAN[ten_ban[0]]
+        for ds in lop.values():
+            ds.sort(key=lambda e: e[0])
+        return {'dai': b.n / SR, 'vang': b.thong_so_vang, 'lop': lop}
+
+    so = {'tram': bai(['tram-a'], lambda k, e: 'day'),
+          'ngoai': bai(['khoang-a-gan', 'khoang-a-giua', 'khoang-a-xa'], lambda k, e: ('nen' if e[1] == 'men' else 'chude') if k.endswith('gan') else k.rsplit('-', 1)[1])}
+    so['tram']['muc'], so['ngoai']['muc'] = tron(he['BGM_Station_Day_A']), tron(he['BGM_Wake_Near_A'])
+    ma = '// Sinh bởi tools/am-thanh/nhac.py, đừng sửa tay. Một nốt: [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số của nhạc cụ].\n'
+    ma += 'export default ' + json.dumps(so, separators=(',', ':')) + ';\n'
+    (GOC_TEP / 'greybox-web' / 'src' / 'am-thanh' / 'nhac-a.mjs').write_text(ma, encoding='utf-8', newline='\n')
+
+
 # ---- Nhạc cụ ----
 
+@ghi_not('phim')
 def dan_phim(f, dai, luc):
     """Phím điện ấm kiểu Rhodes: FM một cặp, thêm tiếng gõ thanh kim loại."""
     n = mau(dai + 0.35)
@@ -41,6 +85,7 @@ def dan_phim(f, dai, luc):
     return vuot(y, 0.006) * luc
 
 
+@ghi_not('moc')
 def moc(f, luc, tat=0.55):
     """Mõ gỗ kiểu marimba."""
     n = mau(tat * 4)
@@ -51,6 +96,7 @@ def moc(f, luc, tat=0.55):
     return vuot(y, 0.003) * luc
 
 
+@ghi_not('gay')
 def day_gay(r, f, dai, luc, sang=0.5):
     """Dây gảy (Karplus-Strong). sang: 0 là đục, 1 là gắt."""
     n = mau(dai)
@@ -65,6 +111,7 @@ def day_gay(r, f, dai, luc, sang=0.5):
     return vuot(y / (np.abs(y).max() + 1e-9), 0.002, 0.08) * luc
 
 
+@ghi_not('bass')
 def bass(f, dai, luc):
     n = mau(dai + 0.15)
     t = truc(n)
@@ -74,6 +121,7 @@ def bass(f, dai, luc):
     return vuot(y, 0.012) * luc
 
 
+@ghi_not('sao')
 def huyt(r, f, dai, luc):
     """Tiếng sáo đất, hơi run, có chút hơi thổi."""
     n = mau(dai + 0.12)
@@ -86,6 +134,7 @@ def huyt(r, f, dai, luc):
     return vuot(y, 0.05) * luc
 
 
+@ghi_not('chuong')
 def chuong(f, luc, tat=2.6):
     """Thủy tinh ngân xa."""
     n = mau(tat * 3.5)
@@ -97,6 +146,7 @@ def chuong(f, luc, tat=2.6):
     return vuot(y / 1.8, 0.008, 0.3) * luc
 
 
+@ghi_not('men')
 def men(r, f, dai, luc, sang=1100, vao=2.0, ra=2.5):
     """Nền dây ngân: ba răng cưa lệch nhau, lọc bớt chói."""
     n = mau(dai + ra)
@@ -110,6 +160,7 @@ def men(r, f, dai, luc, sang=1100, vao=2.0, ra=2.5):
     return y * bao * luc / 3
 
 
+@ghi_not('trong')
 def trong_cham(f, luc, tat=0.22):
     n = mau(tat * 5)
     t = truc(n)
@@ -117,6 +168,7 @@ def trong_cham(f, luc, tat=0.22):
     return vuot(y, 0.003) * luc
 
 
+@ghi_not('xat')
 def xat(r, dai, lo, hi, luc, vao=0.01):
     """Chổi quét, sỏi lắc: nhiễu cắt dải."""
     n = mau(dai)
@@ -137,14 +189,18 @@ class Ban:
         self.kho = np.zeros((self.n, 2))
         self.gui = np.zeros(self.n)
         self.r = hat(ten)
+        self.not_ = []
+        CAC_BAN[ten] = self
 
     def dat(self, x, phach, muc=1.0, ben=0.0, vang=0.15, lech=0.007):
         luc = phach * self.phach + self.r.normal(0, lech)
+        self.not_.append([luc % (self.n / SR), CUOI[0], muc, ben, vang, *CUOI[1]])
         for i, k in enumerate((np.sqrt((1 - ben) / 2), np.sqrt((1 + ben) / 2))):
             dat(self.kho[:, i], x, luc % (self.n / SR), muc * k * 1.414, True)
         dat(self.gui, x, luc % (self.n / SR), muc * vang, True)
 
     def xong(self, dai, som, sang, uot=1.0):
+        self.thong_so_vang = [dai, som, sang]
         y = self.kho.copy()
         for i in range(2):
             ir = phong(self.r, dai, som, sang)
@@ -342,12 +398,14 @@ def ghi(ten, x):
 def main():
     RA.mkdir(parents=True, exist_ok=True)
     bang = []
+    muc = {}
     for ten, lop, dich in [('BGM_Station_Day_A', [tram_a()], -20), ('BGM_Station_Day_B', [tram_b()], -20),
                            ('BGM_Wake_Near_A', khoang_a(), -23), ('BGM_Wake_Near_B', khoang_b(), -23)]:
         ten_lop = [ten] if len(lop) == 1 else [ten, ten + '_Mid', ten + '_Far']
         he = 10 ** ((dich - lufs(lop[0])) / 20)  # chuẩn theo lớp nền, hai lớp kia giữ tỉ lệ đã trộn
         dinh = np.abs(sum(lop)).max() * he
         he *= min(1, 0.84 / dinh)  # cả ba lớp cùng bật vẫn không vỡ
+        muc[ten] = he
         for t, x in zip(ten_lop, lop):
             y = x * he
             ghi(t, y)
@@ -356,6 +414,7 @@ def main():
             assert np.abs(y).max() < 0.9 and noi <= 1.0, (t, noi)
             print(f'{t}: {len(y) / SR:.1f} s, {lufs(y):.1f} LUFS, đỉnh {20 * np.log10(np.abs(y).max()):.1f} dBFS, mối nối {noi:.2f}')
     (RA / 'danh-sach.json').write_text(json.dumps(bang), encoding='utf-8')
+    xuat_not(muc)
 
 
 if __name__ == '__main__':

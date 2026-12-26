@@ -2,6 +2,9 @@
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
 import { createGiong } from './giong.mjs';
+import { createNhac, SO as SO_NHAC } from './nhac.mjs';
+import { khuTai } from '../map/vien.mjs';
+import { CANH } from '../data/thoai.mjs';
 import { SO_TAM as CANG } from '../trade/so-tam.mjs';
 import { TETHER, STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { DT } from '../core/loop.mjs';
@@ -29,6 +32,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
+  taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
   truocHome = truoc, // gói nhỏ cho Home (tiếng bấm) được đi sớm hơn
   dongHo = () => performance.now(),
@@ -37,6 +41,7 @@ export function createAmThanh(ctx, {
   let may = null; // có sau lần bấm đầu tiên và khi gói đầu tiên đã giải nén xong
   let bamCho = null; // cú bấm tới lúc máy chưa có: { ban, luc }
   let mucCu = '';
+  let nhac = null;
   let xongMo = null;
   const doc = cuaSo?.document;
 
@@ -232,11 +237,36 @@ export function createAmThanh(ctx, {
     truocGame = { game: g, where: g?.where, rooms: { ...g?.rooms } };
   }
 
+  // Nhạc chỉ có khi đang chơi một bản lưu. Cinder, trận Scrapmaw và cảnh tỉnh dậy để lặng (Cinder, boss, cảng có bài riêng ở chặng 3).
+  function capNhac(m) {
+    const bat = m.nhac !== 0 && m.tong !== 0;
+    const p = ctx.player;
+    const boss = ctx.boss && ['p1', 'transition', 'p2'].includes(ctx.boss.state);
+    let bai = null;
+    const cau = cauDangHien();
+    if (ctx.game && !cau.includes(CANH['UI-05'][0].ma)) { // cảnh tỉnh dậy không có nhạc
+      if (noiO() !== 'trip') bai = 'tram';
+      else if (dangBay() && ctx.map?.scene === 'wake' && !boss) bai = 'ngoai';
+    }
+    const ngoai = bai === 'ngoai';
+    const cua = ctx.map?.spawn;
+    nhac.cap({
+      bat, bai,
+      khu: ngoai ? khuTai(ctx.map, p.x, p.z)?.id ?? null : null,
+      nguy: ngoai && (ctx.creatures ?? []).some((c) => (c.state === 'alert' || c.state === 'attack') && Math.hypot(c.x - p.x, c.z - p.z) < SO_NHAC.NGUY),
+      veNha: ngoai && !!cua && Math.hypot(p.x - cua.x, p.z - cua.z) < SO_NHAC.GAN_NHA,
+      dung: !!ctx.debug?.paused,
+      noi: cau.length > 0,
+    });
+  }
+
   function cap() {
     if (!may) return;
     const m = mucAm();
     const khoa = JSON.stringify(m);
     if (khoa !== mucCu) { mucCu = khoa; may.datMuc(m); }
+    nhac ??= taoNhac(may);
+    capNhac(m);
 
     if (ctx.game) giong.nap(); // vào game rồi mới tải giọng, không làm chậm lúc mở trang
     giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên

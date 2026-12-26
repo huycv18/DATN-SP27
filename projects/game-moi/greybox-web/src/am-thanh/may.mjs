@@ -150,6 +150,8 @@ export function createMay(ac, { ngau = Math.random } = {}) {
     },
     soTieng: () => tieng.length,
     dangKeu: () => tieng.map((t) => t.ten),
+    /** Đường của nhạc nền (GD-140), thanh Nhạc trong Cài đặt chỉnh ở đây. */
+    ac, duongNhac: duong.nhac,
     /** Nút cuối cùng, để trang nghe thử gắn máy đo. */
     ngoRa: chan,
   };
