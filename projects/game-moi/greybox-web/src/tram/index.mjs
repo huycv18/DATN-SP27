@@ -32,8 +32,8 @@ export const PHONG = {
 // lat: ở khoang thì mặc định quay về phía phải.
 const oDat = (x, z) => { const p = sangTranh({ x, z }); return [p.x, p.y]; };
 export const NPC = {
-  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(390, 473), cho: oDat(-1.21, 9.45) },
-  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(462, 456), cho: oDat(-0.55, -6.35) },
+  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(384, 486), cho: oDat(-1.21, 9.45) },
+  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(462, 456), cho: oDat(-0.7, -6.35) },
 };
 const MA = Object.keys(PHONG);
 
@@ -75,6 +75,7 @@ function boGocKet(o) {
   return ra;
 }
 const HO = 0.15; // u, chừa quanh máy cho thân người
+const CHAN_NPC = 0.45; // u, vùng chặn tròn quanh Ingrid và Linh ở mọi chỗ đứng (GD-136)
 /** Sàn theo trạng thái từng phòng: phòng nào xong thì lấy bản đã sửa trong vòng tường của phòng đó. */
 export function taoSan(g) {
   const o = HONG.slice();
@@ -84,11 +85,12 @@ export function taoSan(g) {
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
   const vat = [...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
-  if (vat.length) {
+  const nguoi = Object.keys(NPC).map((ma) => choNPC(g, ma)).filter(Boolean);
+  if (vat.length || nguoi.length) {
     for (let i = 0; i < o.length; i++) {
       if (!o[i]) continue;
       const p = tuTranh(...tamO(i));
-      if (vat.some(([x0, z0, x1, z1]) => p.x > x0 - HO && p.x < x1 + HO && p.z > z0 - HO && p.z < z1 + HO)) o[i] = 0;
+      if (vat.some(([x0, z0, x1, z1]) => p.x > x0 - HO && p.x < x1 + HO && p.z > z0 - HO && p.z < z1 + HO) || nguoi.some((c) => xa(...c, ...tamO(i)) < CHAN_NPC)) o[i] = 0;
     }
     return boGocKet(o);
   }
@@ -224,13 +226,13 @@ function vaoTram(ctx, st) {
 const vaoTramNeuCan = (ctx, st) => { if (!ctx.tram || st.game !== ctx.game || st.tu) vaoTram(ctx, st); };
 
 function capNhatSan(ctx, st) {
-  const khoa = khoaTranh(ctx.game);
+  const khoa = khoaTranh(ctx.game) + JSON.stringify(Object.keys(NPC).map((ma) => choNPC(ctx.game, ma))); // người đổi chỗ thì vùng chặn đổi theo
   if (st.khoa === khoa) return;
   st.khoa = khoa;
   st.san = taoSan(ctx.game);
   if (!ctx.tram || st.game !== ctx.game) return;
   const p = sangTranh(ctx.tram);
-  if (!diDuoc(st.san, p.x, p.y)) dat(ctx.tram, ganNhat(st.san, p.x, p.y)); // buồng vừa mở ra chỗ đang đứng
+  if (!diDuoc(st.san, p.x, p.y)) dat(ctx.tram, ganNhat(st.san, p.x, p.y)); // buồng vừa mở hay người vừa đứng vào chỗ đang đứng
   else Object.assign(ctx.tram, { duong: [], dich: null });
 }
 

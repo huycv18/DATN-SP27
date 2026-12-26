@@ -207,6 +207,53 @@ test('GD-136: chỗ đứng theo mốc, mới cứu thì ở Buồng ngủ đôn
   }
 });
 
+test('GD-136: không đi xuyên Ingrid và Linh, vẫn đi được từ cửa tới mọi chỗ tương tác ở KH01, KH05, KH06', () => {
+  const vao = (g, ma) => tram.tuTranh(...tram.choNPC(g, ma));
+  const cac = [game(['KH04'], { 'C1.4': 1 }), game(['KH04'], { 'C1.6': 1 }), game(['KH04'], { 'C1.4': 1, 'C1.6': 1 }), game(['KH05'], { 'C1.4': 1, 'C1.6': 1 }), game(['KH06'], { 'C1.4': 1, 'C1.6': 1 }), DU()];
+  for (const g of cac) {
+    for (const id of ['ngu', 'KH05', 'KH06']) { const ctx = tao(g); veTram(ctx); diToi(ctx, id); }
+    const san = tram.taoSan(g);
+    // Không bịt lối: ô sàn mất đi chỉ là ô nằm trong vòng chặn, không có góc nào bị cắt rời.
+    const nguoi = { ...tram.NPC };
+    for (const ma in nguoi) delete tram.NPC[ma];
+    const tran = tram.taoSan(g);
+    Object.assign(tram.NPC, nguoi);
+    const vong = Object.keys(tram.NPC).map((ma) => tram.choNPC(g, ma)).filter(Boolean).map((c) => tram.tuTranh(...c));
+    for (let i = 0; i < san.length; i++) {
+      if (!tran[i] || san[i]) continue;
+      const q = tram.tuTranh(((i % NX) + 0.5) * O, (Math.floor(i / NX) + 0.5) * O);
+      assert.ok(vong.some((v) => Math.hypot(v.x - q.x, v.z - q.z) < 0.45), 'người đứng bịt mất lối');
+    }
+    const ctx = tao(g);
+    veTram(ctx);
+    const cua = chan(ctx);
+    for (const ma of Object.keys(tram.NPC).filter((m) => tram.choNPC(g, m))) {
+      assert.ok(!tram.diDuoc(san, ...tram.choNPC(g, ma)), ma);
+      const o = vao(g, ma);
+      const quanh = Array.from({ length: 16 }, (_, i) => sangTranh({ x: o.x + 0.8 * Math.cos((i * Math.PI) / 8), z: o.z + 0.8 * Math.sin((i * Math.PI) / 8) }))
+        .filter((p) => tram.diDuoc(san, p.x, p.y) && tram.phongTai(p.x, p.y) === tram.phongTai(...tram.choNPC(g, ma)));
+      const toi = quanh.filter((p) => tram.timDuong(san, [cua.x, cua.y], [p.x, p.y]));
+      assert.ok(toi.length && toi.length === quanh.length, `${ma}: ${toi.length}/${quanh.length}`);
+      // Đâm thẳng vào người thì dừng hay trượt quanh, không lọt vào giữa.
+      Object.assign(ctx.tram, tram.tuTranh(toi[0].x, toi[0].y), { duong: [] });
+      let gan = 9;
+      for (let i = 0; i < 100; i++) {
+        buoc(ctx, { moveX: o.x - ctx.tram.x, moveZ: o.z - ctx.tram.z });
+        gan = Math.min(gan, Math.hypot(o.x - ctx.tram.x, o.z - ctx.tram.z));
+      }
+      assert.ok(gan > 0.45 - O / tram.PX_U_TRANH && gan < 0.8, `${ma}: ${gan}`);
+    }
+  }
+  // Người vừa đứng vào đúng chỗ mình đang đứng (vừa cứu, hay nạp ván khác) thì được đưa ra ngoài vùng chặn.
+  const ctx = tao(game(['KH04']));
+  const g = game(['KH04'], { 'C1.4': 1 });
+  Object.assign(ctx.tram, vao(g, 'NPC-INGRID'));
+  ctx.game.milestones['C1.4'] = 1;
+  buoc(ctx);
+  const p = chan(ctx);
+  assert.ok(tram.diDuoc(tram.taoSan(ctx.game), p.x, p.y));
+});
+
 test('GD-136: người trên trạm làm động tác cách nhau 6 tới 14 giây, còn lại đứng nghỉ', () => {
   for (const lech of [8, 10]) {
     const dau = [];

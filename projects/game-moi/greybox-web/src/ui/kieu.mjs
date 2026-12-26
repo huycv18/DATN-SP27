@@ -283,9 +283,9 @@ export const KIEU = `${NAP_PHONG}
 /* UI-53 Hộp thoại ở đáy màn */
 .ui-thoai{isolation:isolate;cursor:pointer}
 .ui-thoai .toi{position:absolute;inset:0;background:var(--ui-nen);opacity:.3}
-.ui-thoai .ui-chan-dung{position:absolute;z-index:1;pointer-events:none;left:58px;bottom:0;width:480px;height:660px;object-fit:contain;object-position:bottom;border:0;background:none;border-radius:0}
+.ui-thoai .ui-chan-dung{position:absolute;z-index:1;pointer-events:none;left:58px;bottom:0;width:480px;height:660px;object-fit:contain;object-position:bottom;border:0;background:none;border-radius:0;clip-path:inset(0 0 48px 0)}
 .ui-thoai .ui-chan-dung.vat{padding:40px 60px;object-position:center}
-.ui-thoai .ui-chan-dung.thieu{height:520px;background:var(--ui-vien);clip-path:path('M240 0a120 130 0 0 1 60 243c110 20 170 90 180 277H0c10-187 70-257 180-277A120 130 0 0 1 240 0z')}
+.ui-thoai .ui-chan-dung.thieu{bottom:48px;height:520px;background:var(--ui-vien);clip-path:path('M240 0a120 130 0 0 1 60 243c110 20 170 90 180 277H0c10-187 70-257 180-277A120 130 0 0 1 240 0z')}
 .ui-thoai .loi{position:absolute;left:440px;right:58px;top:790px;height:242px;padding:56px 82px 22px 140px;display:flex;flex-direction:column;justify-content:space-between;border-radius:20px;${TRANG};background-clip:padding-box;${vien('khung-chinh', 48, 6)}}
 .ui-thoai .loi h2{position:absolute;left:140px;top:-30px;min-width:170px;min-height:56px;padding:8px 44px;text-align:center;font-size:28px;line-height:1.35;font-weight:700;color:var(--ui-trang);background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('the-ten', '24 34', 8)}}
 .ui-thoai .loi p{font-size:32px;line-height:1.35;font-weight:500}
