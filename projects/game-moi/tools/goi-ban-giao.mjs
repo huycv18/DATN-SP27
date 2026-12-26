@@ -146,6 +146,8 @@ function main() {
   // Dữ liệu cho JsonUtility
   const boChuyen = join(REPO, G, 'tools/xuat-json-unity.mjs');
   if (existsSync(boChuyen)) chay(process.execPath, [boChuyen, join(nhap, '03_DuLieu')], 'xuat-json-unity.mjs');
+  // Mã web còn đổi: trích lại cho đúng lúc đóng gói. Không chạy được (máy không có VS Code) thì giữ bản đã commit
+  chay(process.execPath, [join(REPO, G, 'tools/xuat-so-trong-ma.mjs'), join(nhap, '02_KyThuat/so-trong-ma.csv')], 'xuat-so-trong-ma.mjs');
 
   // Mã web: đúng những gì đã commit, giữ cây thư mục để chạy được phép kiểm
   const tar = join(nhap, 'ma.tar');
