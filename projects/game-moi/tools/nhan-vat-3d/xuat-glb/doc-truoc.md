@@ -4,7 +4,7 @@
 
 Trong `so-voi-game.png`, đồ trạm ở cặp ảnh thứ hai và thứ ba đặt chân hơi khác hình trong game. Hình đó chụp lúc bàn chân còn trụ theo hướng cũ, model không sai.
 
-**Chưa mở thử trong Unity.** File được kiểm bằng trình đọc riêng. Lúc nhập, đặt model cạnh `so-voi-game.png` để so.
+**Chưa mở thử trong Unity.** File được kiểm bằng trình đọc riêng. Việc đầu tiên nên làm: nhập riêng `viet-ngoai.glb`, đặt cạnh `so-voi-game.png` để so cỡ, hướng mặt và màu, rồi chạy clip `Float`. Đúng rồi mới nhập các file còn lại.
 
 ## Có gì
 

@@ -178,4 +178,4 @@ Cột Ưu tiên ở các bảng trên chính là ba mức này. **Chỉ có mứ
 
 ## Chưa chốt
 
-**Vẽ từng khung hay gắn xương:** chờ Lead và Dev Unity. Art và GDM đề xuất gắn xương cho các vòng bơi (66 khung ở mức 2), vẽ từng khung cho đòn, vì nhóm có một artist. Skitter Ray thử trước vì đã tách bộ phận, các con khác phải tách lớp trước khi gắn xương. Mức 1 vẽ từng khung ở cả hai cách, nên bắt đầu được ngay.
+**Vẽ từng khung hay gắn xương:** chưa chốt, quyết ở chặng 2. Art đề xuất gắn xương cho các vòng bơi (66 khung ở mức 2), vẽ từng khung cho đòn, vì nhóm có một artist. Skitter Ray thử trước vì đã tách bộ phận, các con khác phải tách lớp trước khi gắn xương. Mức 1 vẽ từng khung ở cả hai cách, nên bắt đầu được ngay.

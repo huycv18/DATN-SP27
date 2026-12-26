@@ -22,6 +22,8 @@ Phép so tắt lớp ánh sáng tính bằng mã, vì lớp đó không nằm tr
 
 Dựng xong ở Unity thì ra được cột thứ hai trước. Khớp rồi mới làm ánh sáng để ra cột thứ ba.
 
+**Chưa dựng thử cảnh nào trong Unity**, phép kiểm trên chạy bằng Python. Việc đầu tiên nên làm: dựng riêng C2 theo mục 1, 2 và 4, camera ngắm vào `(X 30, Z 7,5)`, Size 5,7, mọi cửa đóng như ảnh mẫu (ảnh KH05 ngắm vào `(-2,6, 8,2)`, Size 5,1), so với cột "Trong game, chỉ hình". Khớp rồi mới dựng phòng khác. Lệch thì xem trước Pixels Per Unit, Pivot và Color Space.
+
 ## 1. Đặt một hình
 
 1. Import: Sprite, Pixels Per Unit theo cột `PixelsPerUnit`, Pivot để Center, Wrap Mode Clamp. Max Size để 4096, vì có hình rộng hơn 2048.
