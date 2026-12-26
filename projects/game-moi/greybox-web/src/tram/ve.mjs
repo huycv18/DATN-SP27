@@ -119,7 +119,8 @@ function ghepNguoi(ma, img, hang, cot, nhac, canh, net) {
   for (const c of [than, ra]) if (c.width !== px) c.width = c.height = px;
   const [t, r] = [than.getContext('2d'), ra.getContext('2d')];
   t.clearRect(0, 0, px, px);
-  const lop = (c, len) => t.drawImage(img, c * O_NGUOI, hang * O_NGUOI, O_NGUOI, O_NGUOI, NET * net, (NET - len) * net, canh * net, canh * net);
+  t.imageSmoothingQuality = 'high';
+  const lop = (c, len) => t.drawImage(img, c * O_NGUOI, hang * O_NGUOI, O_NGUOI, O_NGUOI, NET * net, NET * net - Math.round(len * net), canh * net, canh * net);
   lop(0, 0);
   lop(cot, nhac);
   r.globalCompositeOperation = 'source-over';
@@ -157,14 +158,17 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
   g.save();
   g.globalAlpha *= hien;
   const [fx, fy] = tren(q.x, q.y);
+  const net = g.getTransform().a; // đặt trúng điểm ảnh của canvas cho khỏi nhòe
+  const tron = (v) => Math.round(v * net) / net;
+  const tren0 = tron(-270 * k - NET);
   const lat = gan ? toi.x > q.x : cho === NPC[ma].cho && NPC[ma].lat;
-  g.translate(fx, fy);
+  g.translate(tron(fx), tron(fy));
   if (lat) g.scale(-1, 1);
-  const trai = -144 * k - NET;
-  g.drawImage(nguoi.hinh, trai, -270 * k - NET, nguoi.canh, nguoi.canh);
+  const trai = tron(-144 * k - NET);
+  g.drawImage(nguoi.hinh, trai, tren0, nguoi.canh, nguoi.canh);
   g.restore();
   // Cho giuNguoi: lớp đèn cộng sau cùng không đè lên người này.
-  return { anh: nguoi.hinh, canh: nguoi.canh, x: lat ? fx - trai - nguoi.canh : fx + trai, y: fy - 270 * k - NET, lat };
+  return { anh: nguoi.hinh, canh: nguoi.canh, x: tron(fx) + (lat ? -trai - nguoi.canh : trai), y: tron(fy) + tren0, lat };
 }
 
 // Thẻ chữ căn giữa tại (x, y), dòng đầu đậm, nằm ngoài HUD. Trả y đã đặt.
