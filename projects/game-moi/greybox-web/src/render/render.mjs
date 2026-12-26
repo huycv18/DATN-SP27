@@ -565,7 +565,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   function playerBody(cam, pl, time) {
     const blink = blinking(pl, time);
     if (!isCinder(ctx.map)) troi.xi(g, cam, pl, time, MAU.dust);
-    const tay = ctx.game && findImage([`hold:${dungCuCam(ctx)}`]);
+    const khoaTay = `hold:${dungCuCam(ctx)}`;
+    const tay = ctx.game && findImage(ctx.game.equipment?.[dungCuCam(ctx)] >= 2 ? [`${khoaTay}_b2`, khoaTay] : [khoaTay]); // món chưa có hình bậc 2 thì dùng hình bậc 1
     const cam3d = ctx.game && pl.mode !== 'exited' && co3d(ctx) ? dungCu.tay3d(pl, giat) : null;
     const sung = cam3d && VU_KHI[cam3d.ma] ? cam3d : null; // món đã có bản 3D thì model tự cầm
     const cam_ = () => { if (tay && !sung && pl.mode !== 'exited') veTayCam(g, cam, dungCu.ngam(pl), tay, giat, dungCu.cua(time)); };
