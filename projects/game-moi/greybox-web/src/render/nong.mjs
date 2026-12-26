@@ -5,7 +5,7 @@ import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
 import { danhDau, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
 
-const TRAN = { nhe: 150e6, vua: 330e6, dep: 330e6 }; // byte, theo Chất lượng hình
+const TRAN = { nhe: 150e6, vua: 180e6, dep: 180e6 }; // byte, theo Chất lượng hình. Hình đang vẽ vượt mức này thì vẫn giữ đủ, chỉ thả hình đã thôi vẽ
 const NGHI = 1500; // ms không vẽ tới mới được thả
 const LAU = 20000; // ms không vẽ tới thì thả dù kho chưa đầy: về trạm mà còn ôm hình của chuyến bay thì card giữ thừa vài trăm MB (GD-130)
 const NHIP_DON = 2000; // ms

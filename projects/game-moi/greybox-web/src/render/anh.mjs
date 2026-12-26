@@ -17,7 +17,7 @@ export const safeFile = (f) => typeof f === 'string' && /^[^\\:?#]+$/.test(f) &&
  *  Bảng có ghi cỡ (px) thì tho chỉ là { width, height, tai }: chưa tải gì cho tới lúc vẽ. Giữ sẵn thẻ img của cả nghìn hình đã tốn gần 0,7 GB. */
 const TRUOC_CUA = 'tram:KH02'; // đang đứng ở khoang Cửa khí thì chuẩn bị luôn hình của bến, chỗ ra ngoài đầu tiên
 const BEN = 'BEN-EMBER';
-const THUA = ['C2']; // phòng có hình trống quá nửa: chỉ giữ phần có nét. Phòng có lớp sâu thì đừng thêm, lớp đó làm mờ cả tấm
+const THUA = ['C2', 'C3', 'C5', 'C6', 'C7']; // phòng có hình trống gần nửa: chỉ giữ phần có nét. Phòng có lớp sâu thì đừng thêm, lớp đó làm mờ cả tấm
 const muon = (entry) => {
   if (entry.type === 'room' && THUA.includes(entry.room.id)) entry.img.tach = true;
   return muonHinh(entry);
