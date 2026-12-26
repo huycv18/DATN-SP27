@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Gói bàn giao sang Unity (GD-141, briefs/dot54-ban-giao-unity.md). Chạy lại là có bản mới, thiếu phần nào thì báo chứ không dừng.
-//   node projects/game-moi/tools/goi-ban-giao.mjs [--ra <thư mục>] [--khong-hinh] [--zip <file.zip>]
+//   node projects/game-moi/tools/goi-ban-giao.mjs [--ra <thư mục>] [--khong-hinh] [--khong-tieng] [--zip <file.zip>]
 // Tài liệu, dữ liệu: khai nguồn ở bảng KE. 04_Hinh và 08_ThamKhao là của goi_unity.py, --khong-hinh thì giữ nguyên hai thư mục đang có.
+// 05_AmThanh: có sẵn ở goi-unity/_them/05_AmThanh thì dùng bản đó. Chưa có thì chạy am-thanh/xuat-unity.mjs (80 giây, 1,4 GB RAM), trừ khi có --khong-tieng.
 // Thứ nặng không vào git (video, tiếng xuất riêng) thì đặt vào goi-unity/_them/<tên thư mục trong gói>/. File ai đặt tay thẳng vào gói cũng được giữ lại.
 // Trong bản chép, đường dẫn repo được đổi sang đường dẫn trong gói, thông tin máy cá nhân bị xóa. File nguồn không bị sửa.
 import { spawnSync } from 'node:child_process';
@@ -37,9 +38,6 @@ export const KE = [
   ['03_DuLieu/goc/greybox-map.json', `${G}/ban-giao/greybox-web/greybox-map.json`, 'Dev 6'],
   ['03_DuLieu/goc/map-dang-a.json', `${G}/ban-giao/greybox-web/map-dang-a.json`, 'Dev 6'],
   ['03_DuLieu/goc/map-dang-a-ten.json', `${G}/ban-giao/art/map-dang-a-ten.json`, 'Dev 6'],
-  ['05_AmThanh/bang-am-thanh.csv', `${U}/bang-am-thanh.csv`, 'Dev 1'],
-  ['05_AmThanh/wav', `${G}/am-thanh/goc`, 'Dev 1', /\.(wav|json)$/],
-  ['05_AmThanh/danh-sach.json', `${G}/am-thanh/danh-sach.json`, 'Dev 1'],
   ['06_BanWeb/The-Novent-Demo.html', `${G}/ban-chay/The-Novent-Demo.html`, 'GDM'],
   ['07_NhatKy/00-doc-truoc.md', `${U}/07-doc-nhat-ky.md`, 'GDM'],
   ['07_NhatKy/lich-su-ban.md', `${U}/lich-su-ban.md`, 'GDM'],
@@ -55,9 +53,10 @@ export const KE = [
 // Phần do lệnh khác sinh ra: phải có sau khi chạy xong.
 const SINH = [
   ['03_DuLieu/json', 'Dev 6'], ['03_DuLieu/csharp', 'Dev 6'], ['04_Hinh/AssetManifest.csv', 'Art Lead'], ['04_Hinh/SceneLayout.csv', 'Art Lead'], ['04_Hinh/dung-canh.md', 'Art Lead'],
+  ['05_AmThanh/bang-am.csv', 'Dev 1'], ['05_AmThanh/README.md', 'Dev 1'],
   ['06_BanWeb/ma-nguon', 'GDM'], ['07_NhatKy/lich-su-commit.txt', 'GDM'], ['08_ThamKhao/Concept', 'Art Lead'], ['08_ThamKhao/man', 'Art Lead'], ['08_ThamKhao/video', 'Art Lead'],
 ];
-const CUA_ART = ['04_Hinh', '08_ThamKhao'];
+const [CUA_ART, CUA_TIENG] = [['04_Hinh', '08_ThamKhao'], ['05_AmThanh']];
 export const THU_MUC = ['01_ThietKe', '02_KyThuat', '03_DuLieu', '04_Hinh', '05_AmThanh', '06_BanWeb', '07_NhatKy', '08_ThamKhao'];
 
 const CHU = /\.(md|csv|tsv|json|txt|cs|mjs|js|py|html|css)$/i;
@@ -126,8 +125,13 @@ function main() {
   };
 
   // Hình đi trước, vì goi_unity.py xóa hai thư mục của nó rồi dựng lại
-  if (process.argv.includes('--khong-hinh')) for (const d of CUA_ART) { if (existsSync(join(ra, d))) cpSync(join(ra, d), join(nhap, d), { recursive: true }); }
+  const giuCu = (ds) => { for (const d of ds) if (existsSync(join(ra, d))) cpSync(join(ra, d), join(nhap, d), { recursive: true }); };
+  if (process.argv.includes('--khong-hinh')) giuCu(CUA_ART);
   else chay('python', ['-X', 'utf8', `${G}/tools/goi_unity.py`, nhap], 'goi_unity.py');
+  const tiengSan = join(REPO, 'goi-unity/_them/05_AmThanh/bang-am.csv');
+  if (existsSync(tiengSan)) luuY.push(`Tiếng lấy bản đã xuất lúc ${statSync(tiengSan).mtime.toLocaleString('vi-VN')} ở goi-unity/_them/05_AmThanh. Tiếng đổi thì chạy tools/am-thanh/xuat-unity.mjs vào đó trước`);
+  else if (process.argv.includes('--khong-tieng')) giuCu(CUA_TIENG);
+  else chay(process.execPath, [join(REPO, G, 'tools/am-thanh/xuat-unity.mjs'), join(nhap, '05_AmThanh')], 'xuat-unity.mjs');
 
   for (const [dich, nguon, ai, loc] of KE) {
     const goc = join(REPO, nguon);
@@ -162,7 +166,7 @@ function main() {
   }
   // File đặt tay thẳng vào gói từ lần trước. .goi ghi những file do script sinh ra, nên file không có tên ở đó là của người.
   const cuSinh = existsSync(join(ra, '.goi')) ? new Set(readFileSync(join(ra, '.goi'), 'utf8').split('\n')) : new Set();
-  const datTay = cay(ra).filter((p) => p !== '.goi' && !cuSinh.has(p) && !CUA_ART.includes(p.split('/')[0]) && !existsSync(join(nhap, p)));
+  const datTay = cay(ra).filter((p) => p !== '.goi' && !cuSinh.has(p) && ![...CUA_ART, ...CUA_TIENG].includes(p.split('/')[0]) && !existsSync(join(nhap, p)));
   const daSinh = cay(nhap);
   for (const p of datTay) chep(join(ra, p), p);
   if (datTay.length) luuY.push(`Giữ lại ${datTay.length} file đặt tay trong gói: ${datTay.slice(0, 5).join(', ')}${datTay.length > 5 ? '...' : ''}`);
