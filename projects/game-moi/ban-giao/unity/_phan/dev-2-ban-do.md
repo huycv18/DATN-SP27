@@ -11,7 +11,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `gdd/he-thong/nguoi-choi.md` 2.1, 2.7, 2.7b. Quán tính, phanh, ngắm độc lập LOCKED (D-EXP-01). Tốc độ PROTOTYPE, số còn lại REFERENCE, miễn hại của Dash LOCKED (D-EXP-23) |
 | Mã web | `src/player/index.mjs` (`step`, `move`), `player/movement.mjs` (`approach`, `steer`), `player/collision.mjs` (`sweep`), `core/input.mjs` (`moveVector`) |
 | Số | `map.json`: `PlayerMovement`, `PlayerExtra`, `DashProfile`, `TempValues`. `ThamSoDon.csv` (tốc độ theo cấp), `RecoilProfile.csv` |
-| Unity đang có | chưa rõ (đề đợt 54 ghi đã có bay cơ bản) |
+| Unity đang có | `Gameplay/Player/PlayerMotor.cs`, `PlayerMovementModel.cs`: bay quán tính, phanh, va vật cản có nảy. Chưa có Dash, chưa có ngắm. Hướng phím và ép 8 hướng phải sửa, `lech-voi-unity.md` mục 3 |
 | Phải làm | So từng số với bảng dưới. Thêm quãng phanh, đảo chiều, Dash, nới góc, tự gỡ kẹt, giật lùi khi bắn, quay mặt theo việc đang làm |
 | Co-op | `ky-thuat.md` mục 3 (PROPOSED): máy của người đó tính vị trí, vận tốc, hướng ngắm, Dash. Host kiểm tốc độ. Máy khác nội suy. Trúng đòn, đẩy, choáng do host quyết rồi gửi về máy chủ nhân vật |
 | Phép kiểm chép sang được | `test/player.test.mjs`: "ca 1" đến "ca 6b", "Dash theo hướng bay", "Dash: Oxy phải lớn hơn chi phí", "ca 5", "nới góc", "nêm", "tự gỡ kẹt", "map thật: 1000 cú Dash". Chú ý: các ca dùng tốc độ 6 u/s của `test/du-lieu`, đổi số đúng theo tốc độ đang chạy |
@@ -74,7 +74,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `nguoi-choi.md` 2.2, 2.3, 2.10. Chỉ có Oxy LOCKED (D-EXP-03), không tự hồi LOCKED (D-EXP-04), cảnh báo không tính đường về LOCKED (D-EXP-05) |
 | Mã web | `src/player/index.mjs` (`step`, `takeHits`, `warn`, `finish`), `player/interact.mjs` (`updateInteract`) |
 | Số | `map.json`: `OxygenProfile`, `OxygenConsumable`, `OxygenCache`, `OxyWarningProfile`, `ExtractionProfile`. `ThamSoDon.csv` (dung lượng theo cấp, hệ số Suit) |
-| Unity đang có | chưa rõ (đề đợt 54 ghi chưa có Oxy) |
+| Unity đang có | Chưa có. Mới có lệnh gỡ lỗi `ToggleInfiniteOxygen` chờ sẵn. Chưa có Recovery Corridor và Beacon |
 | Phải làm | Làm mới toàn bộ: thanh Oxy, hao, ba cảnh báo, bình, cache, hai đường về, thất bại. Co-op cần thêm Ngạt và Chia Oxy |
 | Co-op | Host giữ Oxy, số lần dùng cache, tổng đã hồi bằng bình, Recall, đã thoát. Máy khách hiện dự đoán (`ky-thuat.md` mục 3, PROPOSED) |
 | Phép kiểm chép sang được | `test/player.test.mjs`: "ca Oxy", "ca 7", "ca 8", "ca 9", các phép "Recall", "Corridor", "bình", "Cache" |
@@ -116,7 +116,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `nguoi-choi.md` 2.4.2, 2.4.3. `vat-pham.md`, `combat-driftlife.md` (tầm, ngưỡng bắt, sao). Bốn ô LOCKED (D-EXP-40), một hành động vừa đánh vừa bắt LOCKED (D-EXP-16), không thanh năng lượng hay minigame LOCKED (D-EXP-15) |
 | Mã web | `src/gear/index.mjs` (`step`, `use`, `fireTether`, `updateBeam`, `capture`), `gear/geometry.mjs`, `gear/c1.mjs`, `gear/so-tam.mjs` |
 | Số | `EquipmentLevelStats.csv`, `CaptureProfile.csv`, `StasisProfile.csv`, `RecoilProfile.csv`. Ngưỡng sao 30% và 70% còn nằm trong `gear/so-tam.mjs` |
-| Unity đang có | chưa rõ (đề đợt 54 ghi có thắt lưng, chưa có combat) |
+| Unity đang có | Có `ToolBeltModel.cs`, `ToolBeltService.cs`: gắn, tháo, chọn ô, đồng bộ. Danh sách dụng cụ và số ô đã cũ, `lech-voi-unity.md` mục 6. Chưa có bắn, chưa có bắt |
 | Phải làm | Tia ngắm, hồi bắn, đạn, luồng bắt với khoảng cứu vãn, sao, bắt tay lúc tê liệt, giật lùi |
 | Co-op | Host giữ ai đang bắt con nào, tiến độ, khoảng cứu vãn, thời gian Stasis, đạn. Máy bắn vẽ tia ngay, gửi hướng ngắm định kỳ (`ky-thuat.md` mục 3) |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs` (Toolbelt, Tether, Stasis, bắt tay, vật cản chắn). `test/gong-suc.test.mjs` là camera phóng khi Tether kéo |
@@ -150,7 +150,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `vat-pham.md`, `nguoi-choi.md` 2.5. Nhặt bằng tay, không tự hút LOCKED (D-EXP-09), hòm cần dụng cụ dùng Toolbelt (LOCKED D-EXP-10) |
 | Mã web | `gear/index.mjs` (`mine`, `onNodeDone`), `gear/nguon.mjs` (`toolReason`, `containerReason`), `map/index.mjs` (nghe `node:damage`), `player/interact.mjs` |
 | Số | `MiningToolStats.csv`, `ResourceNode.csv`, `LootEntry.csv`, `LootGroup.csv`, `map.json` `NodeInteraction` |
-| Unity đang có | chưa rõ (đề đợt 54 ghi chưa có khai thác) |
+| Unity đang có | Chưa có. `SpawnSlotKind.Resource` mới là chỗ đánh dấu trên mảnh map |
 | Phải làm | Độ bền mỏ, nhịp khoan, điều kiện dụng cụ và bậc, hòm, đồ rơi, dòng báo "cần Drill", "đầy kg" |
 | Co-op | Host cộng damage của mọi người, quyết vỡ, roll loot một lần |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node" trong `test/player.test.mjs`. `test/vo-node.test.mjs` là hình mỏ vỡ |
@@ -173,7 +173,7 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 2.4.1. Chỉ giới hạn kg, mang đầy không phạt LOCKED (D-EXP-02), vật thả nằm tới hết chuyến LOCKED (D-EXP-41) |
 | Mã web | `gear/cargo.mjs`, `gear/nguon.mjs` (`pickDrop`), `gear/index.mjs` (`cargo:drop`) |
 | Số | `ItemDefinition.csv` cột `UnitWeightKg`, `ThamSoDon.csv` `CargoStats`, `FloatRule.csv` |
-| Unity đang có | chưa rõ (đề đợt 54 ghi đã có túi đồ) |
+| Unity đang có | Có `ItemContainerModel.cs`, `InventoryService.cs`: thêm, bớt, chuyển, đồng bộ, có phép kiểm. Đếm bằng Khối, phải đổi sang gram và thêm mẫu sống từng con, `lech-voi-unity.md` mục 6 |
 | Phải làm | Đổi từ khối sang kg (`Docs/data-schema.md` theo GDD cũ). Mẫu sống lưu loài, sao, kg riêng từng con |
 | Co-op | Host giữ Cargo từng người và đồ dưới đất, nhặt là một giao dịch (hai người cùng bấm chỉ một người được) |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs`, phép "node: ... đầy kg thì không lấy" trong `test/player.test.mjs` |
@@ -196,7 +196,7 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Lead 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
 | Mã web | `src/nhan-vat/`: `dung.mjs`, `so-do.mjs`, `khoi.mjs` (dựng model), `dang.mjs` (góc khớp theo trạng thái), `viec.mjs` (đang làm gì), `buoc.mjs` (bước chân), `vu-khi.mjs` (súng và dụng cụ), `index.mjs`. Đọc `NHAN-VAT-3D.md`, mục "Sang Unity" |
 | Số | `dung.mjs` `NGUOI` (cỡ), `ThamSoDon.csv` `StationMovement` (đi, chạy), `RecoilProfile.csv` (giật súng) |
-| Unity đang có | chưa rõ |
+| Unity đang có | Có `Prefabs/Player/Player.prefab` và cảnh thử `Player_Test`. Hình tạm là phi hành gia chibi trong `Assets/Temp`. `PlayerMotor` lật hình trái phải bằng scale, model 3D thì phải xoay thay vì lật |
 | Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Ai dựng model cho Unity: chưa rõ, hỏi GDM |
 | Co-op | Hình tính ở từng máy từ trạng thái nhận được (vị trí, vận tốc, hướng ngắm, việc đang giữ, món đang cầm, choáng). Không gửi dáng qua mạng |
 | Phép kiểm chép sang được | `test/nhan-vat.test.mjs`: cỡ và chân chạm sàn, "vẽ model không đổi mô phỏng", "hai bàn tay khóa đúng chỗ nắm", "chân trụ trượt dưới 0,05 u", "vũ khí bậc 2" |
@@ -225,7 +225,7 @@ Dáng cần có (tên trạng thái, không phải tên clip): lơ lửng, cử 
 | Luật | `nguoi-choi.md` 2.7, 2.7b, `ux-ui.md`. Bảng phím và tay cầm ở GDD 2.7 |
 | Mã web | `src/core/input.mjs` (phím, chuột, giữ hay bấm), `src/ui/tay-cam.mjs` (tay cầm cho UI) |
 | Số | Trong mã |
-| Unity đang có | chưa rõ (đề đợt 54 ghi có Input System) |
+| Unity đang có | `Input/NoventInput.inputactions`, `GameInput.cs`, đổi bộ phím theo ngữ cảnh. Có di chuyển, phanh, E, chuột trái, F, Esc. Còn thiếu ở `lech-voi-unity.md` mục 17 |
 | Phải làm | Bộ action theo bảng GDD 2.7 cho cả chuột phím và tay cầm, gán lại được (trừ Esc, Start). Tay cầm lúc bay và đi trạm phải làm mới, web không có mã để tra |
 | Co-op | Input ở máy mình, không gửi phím thô. Gửi kết quả theo bảng quyền ở `ky-thuat.md` mục 3 |
 | Phép kiểm chép sang được | `test/player.test.mjs` (phím ra chuyển động, "hướng thân"). Phép kiểm input khác: chưa rõ |

@@ -20,7 +20,7 @@
 | Luật | `gdd/he-thong/map.md` 2.1, 2.9, 2.14, 3.11. Hình dáng LOCKED, mọi số PROPOSED |
 | Mã web | `src/map/dang.mjs` `dungDan`, `src/map/ghep-dang.mjs` `ghepDang`, `src/map/index.mjs` |
 | Số | `map-dang-a.json` (viền 489 đỉnh, 902 vật cố định, 4 khoảng đặc, 10 ngách), `greybox-map.json` (32 chunk, marker, trọng số), hằng số trong mã ở bảng cuối mục |
-| Unity đang có | chưa rõ (đề đợt 54 ghi có khung chunk) |
+| Unity đang có | Có định dạng mảnh: `ChunkLayout.cs`, `MapChunk.cs`, một prefab mẫu. Chưa có bộ ghép. Luật cổng và marker đã đổi, `lech-voi-unity.md` mục 14 và 16 |
 | Phải làm | bộ sinh map, nạp hình dáng cố định, va chạm, fog và map (phần hiển thị hỏi Dev 4, Dev 5) |
 | Co-op | Host chọn seed và pha. Máy khách dựng lại từ seed, hoặc host gửi kết quả. Dựng lại thì phải khớp tuyệt đối: cùng thứ tự bốc số, cùng phép tính (web dùng số double) |
 | Phép kiểm chép sang được | `test/dang-a.test.mjs`: cùng seed cùng map, mọi thứ trong viền và ngoài khối, đủ mười ngách và ba khu có Driftlife, Bụng Tàu bay xuyên được, 300 chuyến không trùng mã. `test/san-loi.test.mjs`: đi săn trên đúng dữ liệu đang chạy |
@@ -82,7 +82,7 @@ Hệ số khu (`SpawnProfile`): Gần 0,8, Giữa 0,8, Xa 1,05. Tỷ lệ hazard
 | Luật | `map.md` 2.14 ý 7 đến 10. Cỡ lực Lead đã chốt (PROTOTYPE) |
 | Mã web | `src/map/ria.mjs` `lucRia` (người chơi gọi mỗi bước) |
 | Số | `greybox-map.json` `MapBounds.OpenRim` |
-| Unity đang có | chưa rõ |
+| Unity đang có | Chưa có |
 | Phải làm | tính trong viền theo đa giác, lực cuốn, Recovery Corridor |
 | Co-op | mỗi máy tính cho người của mình, host kiểm vị trí |
 | Phép kiểm chép sang được | `test/ria.test.mjs`, `test/ria-nguoi-choi.test.mjs` |
@@ -105,7 +105,7 @@ Số đang chạy: đẩy 18 u/s, đủ lực sau 0,3 s, đưa vào sâu 8 u, nh
 | Luật | `map.md` 2.7, 2.10.1, 6.5 |
 | Mã web | `src/map/index.mjs`, `src/map/build.mjs` `buildCinder`, `src/map/loot.mjs` |
 | Số | `greybox-map.json` `CinderScene` (64 x 24, 37 vách, 6 khu C1 đến C7, 3 cửa, 3 Beacon, 4 hazard), `CinderEntrance`, `ThamSoDon.csv` `PowerSocket` |
-| Unity đang có | chưa có (đề đợt 54) |
+| Unity đang có | Có `SceneFlow.cs`: MainMenu, Station, Expedition, chỉ host đổi cảnh. Chưa có cảnh Cinder, `lech-voi-unity.md` mục 12 |
 | Phải làm | cảnh Cinder, chuyển cảnh, cửa, hòm, loot, trạng thái giữ giữa các chuyến |
 | Co-op | host giữ cửa, hòm, node, loot, cache. Mỗi người tự đổi cảnh (hỏi Tech Lead: hai người ở hai cảnh thì host mô phỏng cả hai) |
 | Phép kiểm chép sang được | `test/cinder.test.mjs`, phần cổng và cửa trong `test/map.test.mjs`, phần hòm và Blueprint trong `test/driftlife.test.mjs` |
@@ -131,7 +131,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Luật | `map.md` 2.3, 3.5 |
 | Mã web | `src/hazard/index.mjs` `step`, `check`, `src/hazard/phase.mjs` |
 | Số | `greybox-map.json` `HazardProfile`, `HazardMotion`, `TempValues` |
-| Unity đang có | chưa rõ |
+| Unity đang có | Chưa có. `SpawnSlotKind.Hazard` mới là chỗ đánh dấu |
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
 | Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (hỏi Tech Lead) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
