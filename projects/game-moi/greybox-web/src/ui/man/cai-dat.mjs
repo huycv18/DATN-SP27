@@ -49,6 +49,7 @@ const TRANG = [
   ] },
   { ten: 'Âm thanh', muc: [
     thanhAm('am-tong', 'amTong', 'tong', 'Âm lượng tổng', 'Chỉnh mọi âm trong game.'),
+    thanhAm('am-nhac', 'amNhac', 'nhac', 'Nhạc', 'Chỉ chỉnh nhạc nền.'),
     thanhAm('am-hieu-ung', 'amHieuUng', 'hieuUng', 'Hiệu ứng', 'Tiếng dụng cụ, va chạm và sinh vật.'),
     thanhAm('am-canh-bao', 'amCanhBao', 'canhBao', 'Cảnh báo', 'Bíp Oxy thấp và các tiếng báo nguy.'),
     thanhAm('am-giong', 'amGiong', 'giong', 'Giọng nói', 'Lời thoại của nhân vật và tiếng báo của trạm.'),

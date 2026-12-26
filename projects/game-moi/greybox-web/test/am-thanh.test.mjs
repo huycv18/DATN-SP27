@@ -1,4 +1,6 @@
 // Bộ phát âm thanh (GD-127): src/am-thanh/, chạy với AudioContext giả.
+import { readFileSync } from 'node:fs';
+import { mucAm } from '../src/data/cai-dat.mjs';
 import { test, assert, gan, busGia, docJson } from './khung.mjs';
 import { createMay } from '../src/am-thanh/may.mjs';
 import { createAmThanh } from '../src/am-thanh/index.mjs';
@@ -742,3 +744,8 @@ test('âm GD-141: sắp thoát đổi hẳn sang tiếng trượt, và mọi s�
   }
 });
 
+
+test('Cài đặt có thanh kéo cho mọi nhóm âm lượng', () => {
+  const ma = readFileSync(new URL('../src/ui/man/cai-dat.mjs', import.meta.url), 'utf8');
+  for (const nhom of Object.keys(mucAm())) assert.match(ma, new RegExp(`thanhAm\\('[\\w-]+', '\\w+', '${nhom}'`), nhom);
+});
