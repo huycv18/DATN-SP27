@@ -20,6 +20,7 @@ Nguồn chính về thiết kế cho Game Design, Dev và Art. Cập nhật 2026
 | Người chơi: di chuyển, Oxy, ngạt và cứu, Cargo, Toolbelt | [nguoi-choi.md](he-thong/nguoi-choi.md) |
 | Map: dải, zone, sinh map, bản đồ, khám phá, hazard, ngày và đêm, map nhánh | [map.md](he-thong/map.md) |
 | Độ sâu thị giác: lớp, bóng, che khuất | [do-sau-thi-giac.md](he-thong/do-sau-thi-giac.md) |
+| Nhạc nền: chủ đề, lớp theo tình huống, khoảng lặng, câu nhấn | [am-nhac.md](he-thong/am-nhac.md) |
 | Combat, bắt Driftlife, loài, boss | [combat-driftlife.md](he-thong/combat-driftlife.md) |
 | Tài nguyên, vật phẩm, công thức, trang bị, sản phẩm bán | [vat-pham.md](he-thong/vat-pham.md) |
 | Trạm, Shop, Giờ giao thương và 7 hoạt động | [tram-va-cang.md](he-thong/tram-va-cang.md) |
