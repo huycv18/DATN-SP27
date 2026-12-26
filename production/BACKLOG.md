@@ -128,12 +128,12 @@ Mã lớn nhất đã cấp: GD-129
 | GD-120 | game-moi | Khối sáng, khối tối, nguồn sáng, bóng đổ. Ba nơi mẫu trước, duyệt rồi mới làm loạt. Brief `projects/game-moi/briefs/dot37-anh-sang-bong-do.md` | Tech Lead, Art Lead | - | cả game có từ bản 106, chỉnh cuối vào bản 108 |  |
 | GD-121 | game-moi | Hệ thống VFX chạy bằng dữ liệu: đường đạn, năng lượng, người chơi, Driftlife, thế giới. Brief `projects/game-moi/briefs/dot38-vfx.md` | Dev 5, Art Lead | - | xong bốn nhóm, vào bản 108. Còn đo khung chậm cả game |  |
 | GD-122 | game-moi | Vũ khí cầm trên tay thành model 3D, dáng cầm hai tay khóa đúng chỗ nắm. Brief `projects/game-moi/briefs/dot39-cam-vu-khi-3d.md` | Tech Lead, Art Lead | - | xong, bản 104, Lead duyệt 25/12 |  |
-| GD-123 | game-moi | Bối cảnh Cảng trong giờ giao thương theo tranh KH07, cùng style và ánh sáng. Brief `projects/game-moi/briefs/dot40-cang-giao-thuong.md` | Art Lead, Tech Lead | - | sẵn sàng, làm sau 19:30 ngày 25/12 |  |
+| GD-123 | game-moi | Bối cảnh Cảng trong giờ giao thương theo tranh KH07, cùng style và ánh sáng. Brief `projects/game-moi/briefs/dot40-cang-giao-thuong.md` | Art Lead, Tech Lead | - | done (363516b5) |  |
 | GD-124 | game-moi | World Map phóng to, thu nhỏ, kéo dời. Đi bộ và chạy trong trạm chậm lại (1,4 và 2,3 u/s). Quyết định ở `projects/game-moi/DECISIONS.md` cuối file | Tech Lead | - | doing, bản 109 |  |
 | GD-125 | game-moi | Quái kẹt vật cản, số lượng và mật độ quái quá ít. Quyết định ở cuối `projects/game-moi/DECISIONS.md` | Dev 5 | - | doing, bản 109 |  |
 | GD-126 | game-moi | Đèn lập lòe dày hơn, thêm chớp sáng ở dây đứt và chớp xa sau mây. Đề ở brief đợt 37, bước 3 | Art Lead đặt chỗ và số, Tech Lead code | - | doing, bản 111 |  |
 | GD-127 | game-moi | SFX và âm nền MVP, đợt 1 là 18 âm mẫu cho Lead nghe. Đề `projects/game-moi/briefs/dot41-am-thanh.md` | Subagent âm thanh | - | doing |  |
-| GD-128 | game-moi | Lồng tiếng chương 1: 17 câu, 5 giọng, thêm câu ngắn lúc chơi. Cùng đề đợt 41 | gd-story soạn kịch bản thu | Lead đã chọn Ngọc Huyền cho mọi vai. Nghe 38 câu, rồi đồng bộ strings, GDD, game | doing |  |
+| GD-128 | game-moi | Lồng tiếng chương 1: 17 câu, 5 giọng, thêm câu ngắn lúc chơi. Cùng đề đợt 41 | gd-story soạn kịch bản thu | Lead đã chọn Ngọc Huyền cho mọi vai. Đã vào game từ bản 117. Lead còn nghe chấm, lời mới chưa dán Sheet | done |  |
 | GD-129 | game-moi | Tối ưu RAM và tốc độ, nhân vật không còn thành khối trụ. Đề `projects/game-moi/briefs/dot42-toi-uu.md` | Dev 5 phần A, Tech Lead phần B | - | doing, ưu tiên cao nhất |  |
 | GD-130 | game-moi | Game mượt: hết khựng lúc đổi nơi, nhịp khung theo màn, thử bộ vẽ WebGL. Đề `projects/game-moi/briefs/dot43-muot.md` | Tech Lead, Dev 5 | Xong phần chính ở 122. Còn: nền C2 hiện trễ khi máy quá tải, tới cửa Cinder khi không card | doing |  |
 | GD-131 | game-moi | Camera phóng dần khi kéo Tether, cảm giác gồng sức. Đề `projects/game-moi/briefs/dot44-gong-suc.md` | Dev 5 | Trong bản 116 | done |  |
@@ -141,3 +141,6 @@ Mã lớn nhất đã cấp: GD-129
 | GD-133 | game-moi | Mảnh trôi tầng giữa, bóng người và Driftlife rơi lên mảnh và tàu lớn, sinh vật lớp sâu dễ thấy hơn. Đề `projects/game-moi/briefs/dot47-tang-giua-va-bong.md` | Dev 1 | Lead góp ý bản 120, bóng và sinh vật vào 121, hình ART-82 đã duyệt, đang đưa vào 122 | done |  |
 | GD-134 | game-moi | Màn splash và loading: tải đủ hình Home và trạm mới vào game, có màn chuyển ngày khi ngủ. Đề `projects/game-moi/briefs/dot48-splash-loading.md` | Tech Lead, Art Lead (ART-80) | Bản đầu ghép hình sẵn có, tranh mới thay sau | done |  |
 | GD-135 | game-moi | Nén tài nguyên: hình đèn nửa cỡ, cắt mép, gộp file trùng, gói nhẹ hơn. Đề `projects/game-moi/briefs/dot49-nen-tai-nguyen.md` | Tech Lead, Dev 5, Art Lead | Gói nhẹ xong ở 122 (Demo 69 còn 48 MB). Bộ nhớ hình 284 MB, chưa đạt 180, ART-81 gác | doing |  |
+| GD-136 | game-moi | Ingrid và Linh đứng ở khoang của mình trên trạm, nói chuyện được. Đề `projects/game-moi/briefs/dot52-noi-dung-chuong-1.md` | Tech Lead giao Dev, Art Lead cắt hình | Tranh đã duyệt 2026-12-24 | todo |  |
+| GD-137 | game-moi | Ba dịch vụ tàu có cách chơi riêng: nạp, vá vỏ, chẩn đoán. Cùng đề đợt 52 | Tech Lead giao Dev | Luật B9.5 tới B11 đã có | todo |  |
+| GD-138 | game-moi | Nghe thử hai bài nhạc nền, chưa vào game. Cùng đề đợt 52 | Dev 1 | Lead nghe chọn | todo |  |
