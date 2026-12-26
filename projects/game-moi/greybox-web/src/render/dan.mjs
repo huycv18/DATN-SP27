@@ -54,7 +54,7 @@ export function createPainter(g, makeCanvas) {
   // Khung này hết giờ thì lấy bản có mức tối gần nhất, chưa có bản nào thì hình rỗng: để trống một hai khung chứ không chớp sáng giữa đêm.
   let rong = null;
   const gan = (cac, level) => cac.filter(Number.isFinite).sort((a, b) => Math.abs(a - level) - Math.abs(b - level))[0];
-  const YEN = 3000; // ms không cần mức tối nào mới thì coi là đêm đã ổn định
+  const YEN = 500; // ms không cần mức tối nào mới thì coi là đêm đã ổn định, chờ lâu hơn thì lúc ra bến giữ cả hai bản
   function tinted(img, level) {
     if (!level) {
       const cua = img.manh && tintedBy.get(img);

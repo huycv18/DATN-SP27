@@ -7,8 +7,9 @@ import { danhDau, goiHinh, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
 
 const TRAN = { nhe: 150e6, vua: 180e6, dep: 180e6 }; // byte, theo Chất lượng hình. Hình đang vẽ vượt mức này thì vẫn giữ đủ, chỉ thả hình đã thôi vẽ
 const NGHI = 1500; // ms không vẽ tới mới được thả
+const NGHI_PHU = 200; // ms, canvas phụ dựng lại rẻ nên chỉ chừa cái còn trong màn
 const LAU = 20000; // ms không vẽ tới thì thả dù kho chưa đầy: về trạm mà còn ôm hình của chuyến bay thì card giữ thừa vài trăm MB (GD-130)
-const NHIP_DON = 2000; // ms
+const NHIP_DON = 500; // ms
 const donPhu = new Set(); // kho canvas phụ dọn cùng nhịp với kho hình
 const NHO = 64 * 64; // px, hình nhỏ hơn thì để trình duyệt lo
 
@@ -102,6 +103,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   let lucDon = 0;
   const donLau = (nay) => {
     lucDon = nay;
+    don(nay); // vừa ra bến thì hình trạm hết việc mà không có hình mới nào vào để đẩy nó ra
     for (const [img, o] of kho) { if (nay - o.luc < LAU) break; bo(img, o); } // dùng gần nhất nằm cuối
     for (const f of donPhu) f(nay);
   };
@@ -218,7 +220,7 @@ export function createPhu({ tran = 45e6, gio = () => performance.now() } = {}) {
         cua.set(khoa, o = { canvas, byte: canvas.width * canvas.height * 4 || 0, luc: nay, cua, khoa });
         tong += o.byte;
         for (const v of xepLuc) {
-          if (tong <= tran || nay - v.luc < NGHI) break;
+          if (tong <= tran || nay - v.luc < NGHI_PHU) break;
           bo(v);
         }
       }
