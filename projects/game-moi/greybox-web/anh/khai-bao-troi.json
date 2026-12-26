@@ -1,0 +1,228 @@
+{
+ "images": {
+  "troi-vo-soc": {
+   "type": "sprite",
+   "file": "troi-vo-soc.webp",
+   "pxPerU": 108,
+   "anchorUp": 170,
+   "base": {
+    "w": 3.56,
+    "d": 3.16
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-dam": {
+   "type": "sprite",
+   "file": "troi-dam.webp",
+   "pxPerU": 108,
+   "anchorUp": 138,
+   "base": {
+    "w": 2.94,
+    "d": 2.55
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-ong": {
+   "type": "sprite",
+   "file": "troi-ong.webp",
+   "pxPerU": 108,
+   "anchorUp": 133,
+   "base": {
+    "w": 2.69,
+    "d": 2.46
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-nap": {
+   "type": "sprite",
+   "file": "troi-nap.webp",
+   "pxPerU": 108,
+   "anchorUp": 128,
+   "base": {
+    "w": 2.25,
+    "d": 2.37
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-cua-so": {
+   "type": "sprite",
+   "file": "troi-cua-so.webp",
+   "pxPerU": 108,
+   "anchorUp": 136,
+   "base": {
+    "w": 2.56,
+    "d": 2.51
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-pin": {
+   "type": "sprite",
+   "file": "troi-pin.webp",
+   "pxPerU": 108,
+   "anchorUp": 148,
+   "base": {
+    "w": 3.06,
+    "d": 2.75
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-suon": {
+   "type": "sprite",
+   "file": "troi-suon.webp",
+   "pxPerU": 108,
+   "anchorUp": 158,
+   "base": {
+    "w": 3.7,
+    "d": 2.93
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-cap": {
+   "type": "sprite",
+   "file": "troi-cap.webp",
+   "pxPerU": 108,
+   "anchorUp": 114,
+   "base": {
+    "w": 2.19,
+    "d": 2.1
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-quat": {
+   "type": "sprite",
+   "file": "troi-quat.webp",
+   "pxPerU": 108,
+   "anchorUp": 111,
+   "base": {
+    "w": 1.93,
+    "d": 2.06
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-thung": {
+   "type": "sprite",
+   "file": "troi-thung.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "w": 2.28,
+    "d": 2.14
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-lan-can": {
+   "type": "sprite",
+   "file": "troi-lan-can.webp",
+   "pxPerU": 108,
+   "anchorUp": 140,
+   "base": {
+    "w": 3.15,
+    "d": 2.58
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-san": {
+   "type": "sprite",
+   "file": "troi-san.webp",
+   "pxPerU": 108,
+   "anchorUp": 116,
+   "base": {
+    "w": 2.83,
+    "d": 2.14
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-da-1": {
+   "type": "sprite",
+   "file": "troi-da-1.webp",
+   "pxPerU": 108,
+   "anchorUp": 96,
+   "base": {
+    "w": 3.44,
+    "d": 1.79
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-da-2": {
+   "type": "sprite",
+   "file": "troi-da-2.webp",
+   "pxPerU": 108,
+   "anchorUp": 92,
+   "base": {
+    "w": 1.81,
+    "d": 1.71
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-bang-1": {
+   "type": "sprite",
+   "file": "troi-bang-1.webp",
+   "pxPerU": 108,
+   "anchorUp": 85,
+   "base": {
+    "w": 2.78,
+    "d": 1.57
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  },
+  "troi-bang-2": {
+   "type": "sprite",
+   "file": "troi-bang-2.webp",
+   "pxPerU": 108,
+   "anchorUp": 89,
+   "base": {
+    "w": 1.98,
+    "d": 1.65
+   },
+   "nguon": "GPT, cắt bằng art/C/28-manh-troi/cat_troi.py (ART-82)"
+  }
+ },
+ "use": {
+  "troi:near": [
+   "troi-vo-soc",
+   "troi-dam",
+   "troi-ong",
+   "troi-nap",
+   "troi-cua-so",
+   "troi-pin",
+   "troi-suon",
+   "troi-cap",
+   "troi-quat",
+   "troi-thung",
+   "troi-lan-can",
+   "troi-san"
+  ],
+  "troi:mid": [
+   "troi-vo-soc",
+   "troi-dam",
+   "troi-ong",
+   "troi-nap",
+   "troi-cua-so",
+   "troi-pin",
+   "troi-suon",
+   "troi-cap",
+   "troi-quat",
+   "troi-thung",
+   "troi-lan-can",
+   "troi-san"
+  ],
+  "troi:far": [
+   "troi-vo-soc",
+   "troi-dam",
+   "troi-ong",
+   "troi-nap",
+   "troi-cua-so",
+   "troi-pin",
+   "troi-suon",
+   "troi-cap",
+   "troi-quat",
+   "troi-thung",
+   "troi-lan-can",
+   "troi-san",
+   "troi-da-1",
+   "troi-da-2",
+   "troi-bang-1",
+   "troi-bang-2"
+  ]
+ }
+}

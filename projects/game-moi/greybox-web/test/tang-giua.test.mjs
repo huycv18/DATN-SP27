@@ -7,7 +7,7 @@ import { shadowProfile } from '../src/render/bang.mjs';
 import { khuTai } from '../src/map/vien.mjs';
 
 const data = docJson('../ban-giao/greybox-web/greybox-map.json');
-const L2 = { ...profilesOf(data).L2, FloatChance: [0.65, 0.85, 1] }; // bản 121 tắt mảnh chờ hình ART-82, luật vẫn kiểm theo số lúc bật
+const L2 = profilesOf(data).L2;
 
 // Số mảnh có tâm nằm trong màn 1920x1080 khi camera ở (x, z).
 const trongMan = (ds, x, z) => ds.filter((m) => {
@@ -24,7 +24,7 @@ test('khu nào cũng ra mảnh trôi: Gần thưa hơn Xa, cỡ 1 tới 3 u, sâ
       const khu = khuTai(ctx.map, x, z)?.id;
       if (!khu) continue;
       const ds = manhQuanh(L2, ctx.map, x, z, 0);
-      for (const m of ds) assert.ok(m.size >= 1 && m.size <= 3 && m.h >= -2.5 && m.h <= -1.5);
+      for (const m of ds) assert.ok(m.h >= -2.5 && m.h <= -1.5);
       (tong[khu] ??= []).push(trongMan(ds, x, z));
     }
   }

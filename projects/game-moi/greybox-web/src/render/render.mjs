@@ -387,28 +387,17 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return sprite;
   }
 
-  // Mảnh trôi tầng giữa (GD-133): hình L2 của Art, tối và nhạt hơn vật nhặt, không viền.
+  // Mảnh trôi tầng giữa (GD-133): 16 hình của Art (ART-82), vẽ đúng cỡ hình.
   const manhNho = new Map(); // phiên bản ảnh và tên hình -> canvas đã nướng
-  const manhArt = () => ['near', 'mid', 'far'].map((k) => images?.all(`L2:outer_belt_${k}`) ?? []);
+  const manhArt = () => ['near', 'mid', 'far'].map((k) => images?.all(`troi:${k}`) ?? []);
   function nuongManh(entry, prof) {
     const khoa = `${images.version}|${entry.name}`;
     let c = manhNho.get(khoa);
     if (c) return c;
     const img = entry.img;
     if (nong.laTrong(img)) return null; // chưa giải nén xong, khung sau làm
-    const k = Math.min(1, (prof.FloatSize[1] * PX_PER_U) / img.width); // không giữ to hơn cỡ lớn nhất trên màn
-    manhNho.set(khoa, c = painter.bake(img, { ...prof, BrightnessCap: prof.FloatBrightnessCap, Saturation: prof.FloatSaturation }, k, k));
-    // Hình gốc là bóng phẳng một màu: phủ sáng từ trên cho ra khối, bóng người rơi lên mới đọc được.
-    const v = c.getContext('2d');
-    const sang = v.createLinearGradient?.(0, 0, 0, c.height);
-    if (!sang) return c;
-    sang.addColorStop(0, 'rgba(150,140,195,0.45)'); // vật cảnh
-    sang.addColorStop(1, 'rgba(150,140,195,0)'); // vật cảnh
-    v.globalCompositeOperation = 'source-atop';
-    v.globalAlpha = 1; // bake để lại alpha của sương
-    v.fillStyle = sang;
-    v.fillRect(0, 0, c.width, c.height);
-    v.globalCompositeOperation = 'source-over';
+    // Độ sáng, bão hòa theo lớp L2, không phủ sương xanh.
+    manhNho.set(khoa, c = painter.bake(img, { ...prof, Fog: 0 }, 1, 1));
     return c;
   }
   /** Nướng sẵn lúc màn còn tối. false: còn ảnh chưa giải nén. */
@@ -427,13 +416,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const entry = list[Math.floor(m.art * list.length)];
       const canvas = entry && nuongManh(entry, prof);
       if (!canvas) continue;
-      const r = m.size * 0.45; // hình chừa mép trong, chân đế nhỏ hơn bề ngang một chút
+      const size = entry.img.width / entry.pxPerU;
+      const r = size * 0.45; // hình chừa mép trong, chân đế nhỏ hơn bề ngang một chút
       const poly = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4) * r, Math.sin((i * Math.PI) / 4) * r]);
-      out.push({ ...m, canvas, piece: { id: m.id, h: m.h, variant: { poly } } });
+      // Không card thì vẽ xoay tốn hơn 1 ms mỗi khung: để mảnh đứng thẳng.
+      out.push({ ...m, size, rot: caiDat.mayCham() ? 0 : m.rot, canvas, piece: { id: m.id, h: m.h, variant: { poly } } });
     }
     return out;
   }
-  function veManh(cam, list, night) {
+  function veManh(cam, list) { // không tự pha đêm: lớp đêm phủ sau đã làm tối một lần
     const k = cam.scale();
     for (const m of list) {
       const p = cam.toScreen(m.x, m.z, m.h);
@@ -442,7 +433,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (p.x < -w || p.x > SCREEN_W + w || p.y < -w || p.y > SCREEN_H + w) continue;
       g.translate(p.x, p.y);
       g.rotate(m.rot);
-      g.drawImage(painter.tinted(m.canvas, night), -w / 2, -h / 2, w, h);
+      g.drawImage(m.canvas, -w / 2, -h / 2, w, h);
       g.rotate(-m.rot);
       g.translate(-p.x, -p.y);
     }
@@ -531,6 +522,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const tilt = P.squash / Math.SQRT1_2;
     g.globalAlpha = p.alpha * s.weight;
     g.drawImage(sprite.canvas, q.x - (sprite.canvas.width * k) / 2, q.y - (sprite.canvas.height * k * tilt) / 2, sprite.canvas.width * k, sprite.canvas.height * k * tilt);
+    g.globalAlpha = 1;
+  }
+
+  // Đêm nền gần đen, bóng đen mất vào nền: đèn bộ đồ hắt một vệt sáng nhạt xuống đúng chỗ bóng rơi (GD-133).
+  function soiDuoi(cam, s, d, he, prof) {
+    const { lx, lz } = shadowPoint(s.x, s.z, d.hit.d, prof);
+    g.globalAlpha = d.weight * he;
+    glow(g, cam, lx, lz, 0.8, '#9C93D6', -d.hit.d); // vật cảnh
     g.globalAlpha = 1;
   }
 
@@ -1291,7 +1290,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const seen = visibleLayer('L2') && c.decor.L2 ? (c.map?.sights ?? []).filter((s) => s.kind === 'Silhouette' || raiNay > 0.5) : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
       const rai = (v) => (v.piece.landmark ? 1 : raiNay);
-      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) drawShadow(cam, { ...d, weight: d.weight * he * (s.player ? 1 : 0.45), x: s.x, z: s.z, width: s.width }, prof); }; // đàn đậm như người thì không tìm ra bóng mình
+      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) { if (night && s.player) soiDuoi(cam, s, d, he, prof); drawShadow(cam, { ...d, weight: d.weight * he * (s.player ? 1 : 0.45), x: s.x, z: s.z, width: s.width }, prof); } }; // đàn đậm như người thì không tìm ra bóng mình
       drawPieces(cam, layers.L4 ?? [], rai);
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
@@ -1301,7 +1300,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.ghi(noiSang, name, () => { drawPieces(cam, layers[name] ?? [], rai); canhSau(name); });
         // Đàn bơi: trên cảnh lớp đó, dưới sương. Sàn, mặt đất và vật đứng vẽ sau nên che đàn, chỉ thấy ở chỗ hở xuống khoảng không.
         if (visibleLayer(name)) songSau.ve(g, cam, name, time, SCREEN_W, SCREEN_H);
-        if (name === 'L2' && manh.length) anhSang.ghi(noiSang, name, () => veManh(cam, manh, night)); // sau đàn: đàn bơi dưới mảnh
+        if (name === 'L2' && manh.length) anhSang.ghi(noiSang, name, () => veManh(cam, manh)); // sau đàn: đàn bơi dưới mảnh
         if (name === 'L2' && seen.length) sights.draw(g, cam, seen, c.decor.L2.profile, time, SCREEN_W, SCREEN_H, ctx.creatures ?? []);
         if (coMau) khongGian.suong(name);
         if (canhNay && !phongNay) anhSang.xa(cam, noiSang, name);
@@ -1323,7 +1322,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.night = 0;
       }
       // Bến đã có anhSang.bong đổ bóng theo đèn: bóng sàn mờ đi theo để không thành hai bóng.
-      veBong('SAN', 1 - (noiSang?.phan('BEN-EMBER') ?? 0));
+      veBong('SAN', 0.65 * (1 - (noiSang?.phan('BEN-EMBER') ?? 0))); // sàn sát chân: đậm đủ hệ số thì đen đặc như lỗ thủng
       veBong('TAU', 1 - (noiSang?.phan('BEN-EMBER') ?? 0)); // sau sàn tranh: vẽ trước thì hành lang đè mất bóng
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.

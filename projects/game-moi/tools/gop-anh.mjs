@@ -14,7 +14,7 @@ const pictures = {}; // hình cho màn giao diện: 'KH05:broken', 'ingrid:vui'
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
 const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
 const icons = {};
-for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
+for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'khai-bao-troi.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
   'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json',
   ...(existsSync(join(ANH, 'canh')) ? readdirSync(join(ANH, 'canh')).filter((t) => t.endsWith('.json')).sort().map((t) => `canh/${t}`) : [])]) { // canh/: xuất từ file cảnh PhotoCraft, đè lên hình phòng cũ

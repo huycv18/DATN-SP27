@@ -450,7 +450,7 @@ export function manhQuanh(prof, map, cx, cz, time, { still = false, nua = false 
       const huong = 6.28 * r(7);
       const [h0, h1] = prof.HeightRange;
       out.push({
-        id: `M:${i},${j}`, khu, h: h0 + (h1 - h0) * r(8), size: prof.FloatSize[0] + (prof.FloatSize[1] - prof.FloatSize[0]) * r(9),
+        id: `M:${i},${j}`, khu, h: h0 + (h1 - h0) * r(8), 
         rot: (r(10) - 0.5) * 0.3 + (still ? 0 : 0.14 * Math.sin(t * 0.2 + 6.28 * r(11))), art: r(12),
         x: cx + f * (qx - cx) + troi * Math.cos(huong), z: cz + f * (qz - cz) + troi * Math.sin(huong),
       });
