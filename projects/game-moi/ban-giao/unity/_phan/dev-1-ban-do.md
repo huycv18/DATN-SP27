@@ -28,7 +28,7 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Huy chốt, câu ngắn PROPOSED |
+| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `loi-thoai.md`. Giọng Ngọc Huyền Huy chốt, câu ngắn PROPOSED |
 | Mã web | `src/am-thanh/giong.mjs`, `index.mjs` (`cauDangHien`, `capCang`), mã câu trong `src/data/thoai.mjs` |
 | Số | `bang-am.csv` (nhóm `giong`) |
 | Phải làm | trình đọc một câu một lúc, hàng câu của màn thoại, câu ngắn theo nhóm, thanh Giọng nói |

@@ -2,12 +2,17 @@
 
 Mỗi hệ thống: làm gì, luật ở đâu, mã web ở đâu, phải làm gì. Thứ tự làm ở `thu-tu-lam.md`, lỗi đã trả giá ở `bay-da-gap.md`.
 
-- Nền tảng
-- Người chơi và dụng cụ
-- Map, Driftlife, combat, Scrapmaw
-- Trạm, cảng, truyện, UI
-- Âm thanh và nhạc
-- Vẽ cảnh
+## Mục lục theo người làm
+
+Bốn cột đúng như bảng chia việc ở `thu-tu-lam.md`.
+
+| Người làm | Đọc các mục |
+|---|---|
+| Dev A: mạng và nền | [Vòng mô phỏng](#vòng-mô-phỏng)<br>[Sự kiện](#sự-kiện)<br>[Camera](#camera)<br>[Số ngẫu nhiên và seed](#số-ngẫu-nhiên-và-seed)<br>[Vòng một ngày](#vòng-một-ngày)<br>[Lưu](#lưu)<br>[Phiên chơi và co-op](#phiên-chơi-và-co-op) |
+| Dev B: người chơi | [Bay và lướt](#bay-và-lướt)<br>[Oxy, bình, cache và đường về](#oxy-bình-cache-và-đường-về)<br>[Dụng cụ, bắn và bắt](#dụng-cụ-bắn-và-bắt)<br>[Khai thác](#khai-thác)<br>[Túi đồ (Cargo)](#túi-đồ-cargo)<br>[Nhân vật 3D](#nhân-vật-3d)<br>[Điều khiển và tay cầm](#điều-khiển-và-tay-cầm)<br>[Đi lại trong trạm](#đi-lại-trong-trạm)<br>[Ba dịch vụ tàu](#ba-dịch-vụ-tàu) |
+| Dev C: map và sinh vật | [Chung cho mọi hệ thống](#chung-cho-mọi-hệ-thống)<br>[Bản đồ Vành đai ngoài (Ember)](#bản-đồ-vành-đai-ngoài-ember)<br>[Viền map và dòng cuốn](#viền-map-và-dòng-cuốn)<br>[Chuyến đi, hai cảnh và Station Cinder](#chuyến-đi-hai-cảnh-và-station-cinder)<br>[Hazard](#hazard)<br>[Điểm sinh và Driftlife: rải đàn](#điểm-sinh-và-driftlife-rải-đàn)<br>[Driftlife: hành vi](#driftlife-hành-vi)<br>[Combat: bắn, bắt, tê liệt](#combat-bắn-bắt-tê-liệt)<br>[Scrapmaw](#scrapmaw) |
+| Dev D: trạm và UI | [Sửa khoang và mốc truyện](#sửa-khoang-và-mốc-truyện)<br>[Vòng một ngày và lưu](#vòng-một-ngày-và-lưu)<br>[Kho](#kho)<br>[Xưởng: chế và nâng cấp](#xưởng-chế-và-nâng-cấp)<br>[Cửa khí: mang gì ra ngoài](#cửa-khí-mang-gì-ra-ngoài)<br>[Shop](#shop)<br>[Giờ giao thương: mở phiên, menu, kết toán](#giờ-giao-thương-mở-phiên-menu-kết-toán)<br>[Cảng: tàu, đơn, Fabricator, bảo trì](#cảng-tàu-đơn-fabricator-bảo-trì)<br>[Truyện và cảnh thoại](#truyện-và-cảnh-thoại)<br>[Chỉ dẫn người mới](#chỉ-dẫn-người-mới)<br>[UI: mọi màn](#ui-mọi-màn) |
+| Chung, làm song song từ chặng 2 | [SFX và âm nền](#sfx-và-âm-nền)<br>[Giọng nói](#giọng-nói)<br>[Nhạc nền](#nhạc-nền)<br>[Thứ tự vẽ một khung](#thứ-tự-vẽ-một-khung)<br>[Lớp sâu, sương và nền trời](#lớp-sâu-sương-và-nền-trời)<br>[Bóng rơi xuống lớp dưới](#bóng-rơi-xuống-lớp-dưới)<br>[Che khuất](#che-khuất)<br>[Ánh sáng theo nơi](#ánh-sáng-theo-nơi)<br>[Đêm](#đêm)<br>[Cỡ hình và viền](#cỡ-hình-và-viền)<br>[Đổi cảnh và nạp hình](#đổi-cảnh-và-nạp-hình)<br>[Ngân sách bộ nhớ hình](#ngân-sách-bộ-nhớ-hình) |
 
 ## Nền tảng
 
@@ -196,7 +201,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Web khác GDD | Theo bên nào |
 |---|---|
 | `nguoi-choi.md` 2.1 luật 6 còn ghi "bay thường 6 u tốn 1 Oxy", 2.7b còn ghi quãng trôi 1,5 u, quãng phanh 0,5 u | Theo web: 4,8 u tốn 1 Oxy, trôi 0,96 u, phanh 0,32 u |
-| GDD 2.6: Thruster cấp 1 gia tốc 20. Web chỉ đổi tốc độ và hồi Dash, gia tốc giữ 18 | Theo web, giữ 18 (GDM 2026-12-26). GDD đã sửa |
+| GDD 2.6: Thruster cấp 1 gia tốc 20. Web chỉ đổi tốc độ và hồi Dash, gia tốc giữ 18 | Theo web, giữ 18 (chốt 2026-12-26). GDD đã sửa |
 
 ### Oxy, bình, cache và đường về
 
@@ -224,6 +229,16 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 
 **Công thức mỗi bước:** Oxy = Oxy - hao nền (1) x hệ số môi trường (1) x (đang kéo ? 1,25 : 1) x dt - giá Dash - tổng sát thương. Dưới 0,000001 thì bằng 0. Không âm, không vượt dung lượng. Bình hồi min(40, 25% dung lượng - đã hồi bằng bình, dung lượng - Oxy) và vẫn mất cả bình.
 
+**Cảnh báo Oxy, đúng như bản web đang vẽ và kêu:**
+
+| Còn | Cột Oxy | Chữ và viền | Tiếng |
+|---|---|---|---|
+| 50% | Khí đổi sang hình có sọc, vẫn màu lam | Một dấu tam giác, không có chữ. Viền sáng lên một lần trong 0,6 giây | Một tiếng bíp và một câu của Trạm Ember, không lặp |
+| 25% | Vẫn sọc lam, vỏ cột đổi hình | "Oxy thấp". Bốn góc màn có nét đứt, viền và tam giác nháy theo nhịp 1,5 giây | Bíp lặp mỗi 1,5 giây, một câu của Trạm Ember |
+| 10% | Khí đỏ, vỏ đổi hình lần nữa | "Sắp hết Oxy". Viền đỏ không tắt hẳn, nháy theo nhịp 0,7 giây. Số Oxy to hơn | Bíp lặp mỗi 0,7 giây. Câu của Trạm Ember cắt được câu đang nói |
+
+Cột **không** chuyển vàng ở 50%. Bật Giảm chuyển động thì bỏ nháy, chữ vẫn hiện. Ngưỡng ở `OxyWarningProfile`, nhịp bíp ở `GreyboxRules`.
+
 **Ca biên đã có phép kiểm:**
 - Cảnh báo phát một lần khi tụt qua ngưỡng, hồi lên trên ngưỡng rồi tụt lại thì phát lại (phần phát lại chưa có phép kiểm).
 - Recall giữ xong đúng bước trúng đòn hoặc Oxy về 0: tính là thoát.
@@ -236,7 +251,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Web khác GDD | Theo bên nào |
 |---|---|
 | Web chỉ chơi một người: chưa có Ngạt, Chia Oxy, Ping, Trao đồ | Theo GDD 2.3.2 và 2.5. Số Chia Oxy REFERENCE, chốt cuối TBD-05 |
-| GDD 2.2 có vùng môi trường hao x 2,5 và x 4. Web chỉ có vùng thường x 1 | MVP chỉ làm vùng thường. Hai mức kia làm sau MVP, số chưa chạy thử (GDM 2026-12-26) |
+| GDD 2.2 có vùng môi trường hao x 2,5 và x 4. Web chỉ có vùng thường x 1 | MVP chỉ làm vùng thường. Hai mức kia làm sau MVP, số chưa chạy thử (chốt 2026-12-26) |
 | GDD 2.7 có hỗ trợ ngắm, gán lại mọi phím. Web chưa có | Theo GDD |
 
 ### Dụng cụ, bắn và bắt
@@ -284,7 +299,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Phải làm | Độ bền mỏ, nhịp khoan, điều kiện dụng cụ và bậc, hòm, đồ rơi, dòng báo "cần Drill", "đầy kg" |
 | Co-op | Host cộng damage của mọi người, quyết vỡ, roll loot một lần |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs`: "Drill: 9 nhịp", "nhả nút giữa chừng", "sai dụng cụ hay thiếu bậc", "hòm giữ E 3 giây", "hòm gia cố". `test/vo-node.test.mjs` là hình mỏ vỡ |
-| Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (giữ như web, GDM 2026-12-26) |
+| Web khác GDD | Hòm gia cố chỉ cần có dụng cụ đúng bậc trong Toolbelt, không bắt cầm trên tay (giữ như web, chốt 2026-12-26) |
 
 | Dụng cụ (cấp 1, cấp 2) | Mở được | Sát thương mỗi nhịp | Nhịp | Tầm |
 |---|---|---|---|---|
@@ -395,7 +410,7 @@ Tay cầm trong màn UI của web (bố cục Xbox): A chọn, B và Start thoá
 | Phải làm | bộ sinh map, nạp hình dáng cố định, va chạm, fog và map (phần hiển thị ở mục Trạm, cảng, truyện, UI và mục Vẽ cảnh) |
 | Co-op | Host chọn seed và pha. Máy khách dựng lại từ seed, hoặc host gửi kết quả. Dựng lại thì phải khớp tuyệt đối: cùng thứ tự bốc số, cùng phép tính (web dùng số double) |
 | Phép kiểm chép sang được | `test/dang-a.test.mjs`: cùng seed cùng map, mọi thứ trong viền và ngoài khối, đủ mười ngách và ba khu có Driftlife, Bụng Tàu bay xuyên được, 300 chuyến không trùng mã. `test/san-loi.test.mjs`: đi săn trên đúng dữ liệu đang chạy |
-| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. MVP theo web, không cần đủ (GDM 2026-12-26). Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
+| Web khác GDD | Đàn cố định của cụm mốc (`SpawnEntry` `SE-TW-4`, `LO-3`, `BR-4`, `ST-3`, `ST-4`, `CV-4`, mục 2.4 ý 9) không được sinh trên map có hình dáng, chỉ có đàn ở trạm `SE-EM-2`. Mục này PROPOSED nên đang theo web. MVP theo web, không cần đủ (chốt 2026-12-26). Ban đêm chưa có bảng tài nguyên riêng, dùng bảng ngày (mục 3.9 cũng ghi vậy) |
 
 **Công thức:**
 - Seed chuyến: chuyến đầu tiên của lượt chơi luôn là 47 (map đủ chỗ cho hướng dẫn). Từ chuyến 2: `h = saveSeed XOR (tripIndex * 0x9E3779B1)`, `h = (h XOR (h >>> 16)) * 0x85EBCA6B`, `seed = h XOR (h >>> 13)`, tất cả trên 32 bit không dấu.
@@ -503,7 +518,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 | Phải làm | ba loại, sự kiện trúng, mũi tên mép màn cho H01 (phần hình) |
 | Co-op | pha và vị trí là hàm thuần của số bước, mọi máy tự tính được. Trúng đòn thì máy của người bị trúng báo, host trừ Oxy (PROPOSED: báo kèm mã hazard và số bước. Host tính lại vị trí hazard ở bước đó, lệch quá 1 u thì bỏ) |
 | Phép kiểm chép sang được | `test/map.test.mjs`: 10 chu kỳ H02 và H03, lệch pha, H01, số lần trúng |
-| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. MVP theo web (GDM 2026-12-26) |
+| Web khác GDD | GDD nói Driftlife cũng trúng mảnh trôi (REFERENCE), web chỉ xét người chơi. MVP theo web (chốt 2026-12-26) |
 
 | | H01 | H02 | H03 |
 |---|---|---|---|
@@ -543,7 +558,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 4. Rải dọc đường bay chính trước: cứ 20 u một điểm, xác suất 95%, bỏ nếu đã có đàn trong 12 u, lệch đường 3 đến 6,5 u. Chỉ loài không cần chỗ bám riêng.
 5. Thiếu marker thì thêm chỗ thoáng, cách đàn khác 9 u.
 6. Phần còn lại: **bốc loài trước, rồi mới tìm marker có tag hợp** (Arc Eel cần `PoweredWreck`). Bốc 4 marker, lấy marker xa các đàn đã đặt nhất.
-7. Đánh mã duy nhất cho từng đàn (xem lỗi trùng mã ở `dev-3-bay.md`).
+7. Đánh mã duy nhất cho từng đàn (xem lỗi trùng mã ở `bay-da-gap.md`).
 
 Luật chặn: Sting Krill và Arc Eel cách cửa khí ít nhất 40 u. Khu Gần tối đa 1 đàn Sting Krill mỗi ô.
 
@@ -653,7 +668,7 @@ Phát hiện, mất, chết xảy ra qua sự kiện từ gear (`creature:damage
 | Phải làm | cả trận. Đường đi boss vòng quanh trụ lõi, lõi phòng phóng điện |
 | Co-op | host giữ toàn bộ trạng thái trận |
 | Phép kiểm chép sang được | các phép "Scrapmaw ..." trong `test/driftlife.test.mjs` |
-| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp. Ba ý mới ngày 2026-12-26 (PROPOSED, GDM) web chưa làm, Unity làm theo GDD: **62b** pha 2 quay mặt theo hướng bay và khóa hướng lúc báo trước cú lao (web luôn quay về phía người, còn xoay tới hết báo trước). **62c** Sting Krill được gọi chui ra từ tổ 0,5 s, chưa đánh nhưng đã nhận sát thương (web hiện ra cạnh lõi phòng và đe dọa ngay). **62d** xác giữ 0,4 s con nhỏ, 0,5 s Arc Eel, 1,5 s Scrapmaw, đồ rơi ngay, va chạm và đòn tắt từ khung đầu (web không giữ xác, chỉ phát hiệu ứng) |
+| Web khác GDD | Hệ số 2 người (HP boss và neo 1,6) có trong CSV (`CombatScalingProfile`) nhưng web chưa áp. Ba ý mới ngày 2026-12-26 (PROPOSED) web chưa làm, Unity làm theo GDD: **62b** pha 2 quay mặt theo hướng bay và khóa hướng lúc báo trước cú lao (web luôn quay về phía người, còn xoay tới hết báo trước). **62c** Sting Krill được gọi chui ra từ tổ 0,5 s, chưa đánh nhưng đã nhận sát thương (web hiện ra cạnh lõi phòng và đe dọa ngay). **62d** xác giữ 0,4 s con nhỏ, 0,5 s Arc Eel, 1,5 s Scrapmaw, đồ rơi ngay, va chạm và đòn tắt từ khung đầu (web không giữ xác, chỉ phát hiệu ứng) |
 
 | Số | Giá trị |
 |---|---|
@@ -1029,8 +1044,8 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Mã web | `src/trade/dich-vu.mjs`: `taoViec`, `thaNap`, `chonModule`, `viTriDiem`. `src/trade/index.mjs`: `newService`, `serviceDone` |
 | Số | `ThamSoDon.csv` (`ServiceProfile`, `RewardProfile`, `PatienceProfile.PostServicePatience` = 25 s). Số riêng từng dịch vụ nằm trong mã: `SO_TAM.dichVu` |
 | Phải làm | Ba loại việc, trạng thái Mời, Đã nhận, Xong, Từ chối |
-| Co-op | Host nắm trạng thái và kết quả. Thanh nạp: máy khách vẽ, lúc thả gửi mức thanh kèm mã giao dịch, host nhận mức đó nếu nằm trong khoảng thanh dâng được từ lúc bắt đầu giữ, cộng 250 ms trễ mạng (PROPOSED, Tech Lead) |
-| Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "Nạp năng lượng...", "Vá vỏ...", "Chẩn đoán...", "bảng B10, cả ba loại...", "ra dịch vụ...", "bốn luật dịch vụ của GDM" |
+| Co-op | Host nắm trạng thái và kết quả. Thanh nạp: máy khách vẽ, lúc thả gửi mức thanh kèm mã giao dịch, host nhận mức đó nếu nằm trong khoảng thanh dâng được từ lúc bắt đầu giữ, cộng 250 ms trễ mạng (PROPOSED) |
+| Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "Nạp năng lượng...", "Vá vỏ...", "Chẩn đoán...", "bảng B10, cả ba loại...", "ra dịch vụ...", "bốn luật dịch vụ của nhóm thiết kế" |
 | Web khác GDD | Không thấy khác về luật B9.5 tới B10 ở các ca đã có phép kiểm |
 
 | Dịch vụ | Cách làm | Số (trong mã) |
@@ -1057,7 +1072,7 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 |---|---|
 | Luật | `cot-truyen.md` 2.1 (luật 6, 8, 14, 16, 18, 19, 21), bảng "Thoại cảnh chương 1" |
 | Mã web | `src/data/thoai.mjs` (`CANH`, `NOI`, `BONG_BONG`, `cauNoi`), `src/game/index.mjs` (`datMoc`, `xongCanh`), `src/ui/man/thoai.mjs`, chân dung `src/ui/hinh-vat.mjs` |
-| Số | Chữ web đọc từ `src/data/thoai.mjs`, bảng nguồn là `strings/strings.tsv` (mã `VO_*`, `NOI_*`, còn thiếu 5 mã, xem `dev-4-bay.md`). Nét mặt theo câu nằm trong mã (`MAT`) |
+| Số | Chữ web đọc từ `src/data/thoai.mjs`, bảng nguồn là `strings/strings.tsv` (mã `VO_*`, `NOI_*`, còn thiếu 5 mã, xem `bay-da-gap.md`). Nét mặt theo câu nằm trong mã (`MAT`) |
 | Phải làm | Hàng chờ cảnh trong bản lưu, hộp thoại, lời theo trạng thái, giọng đọc theo mã câu |
 | Co-op | Host nắm mốc. Mỗi người chơi có hàng chờ cảnh riêng và xem mỗi cảnh nhiều nhất một lần (luật 19) |
 | Phép kiểm chép sang được | `test/tram.test.mjs`: "UI-53 hiện ở mốc truyện khi đã về trạm...", "cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã", "câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự", "GD-136: câu nói trên trạm theo trạng thái..." |
@@ -1550,16 +1565,16 @@ Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu v
 #### 4. Chưa rõ
 | Điều chưa rõ | Đã thấy | Hỏi ai |
 |---|---|---|
-| Chuẩn độ phân giải và cỡ chữ | Khung chuẩn 1920 x 1080, cỡ chữ 90, 100, 110, 125%, như bản web. Số px trong `ux-ui.md` ghi theo khung 1280 x 720 thì nhân 1,5 | Đã chốt, GDM 2026-12-26 |
-| Cài đặt theo tài liệu nào | Theo mã: 4 trang, có Âm thanh và Tốc độ khung hình | Đã chốt, GDM 2026-12-26 |
-| Chữ nguồn chuẩn cho Unity | Theo chữ đang hiện trong game. `strings.tsv` đã sửa cho khớp. Chỗ nào còn lệch thì tin bản web | Đã chốt, GDM 2026-12-26 |
-| Cargo dạng lưới hay danh sách | Danh sách, như bản web. Giới hạn duy nhất là kg | Đã chốt, GDM 2026-12-26 |
-| Đổi phím (UI-52) | Làm theo GDD, vì bản PC cần đổi phím. Web chưa dựng nên chưa có mẫu | Đã chốt, GDM 2026-12-26 |
+| Chuẩn độ phân giải và cỡ chữ | Khung chuẩn 1920 x 1080, cỡ chữ 90, 100, 110, 125%, như bản web. Số px trong `ux-ui.md` ghi theo khung 1280 x 720 thì nhân 1,5 | Đã chốt 2026-12-26 |
+| Cài đặt theo tài liệu nào | Theo mã: 4 trang, có Âm thanh và Tốc độ khung hình | Đã chốt 2026-12-26 |
+| Chữ nguồn chuẩn cho Unity | Theo chữ đang hiện trong game. `strings.tsv` đã sửa cho khớp. Chỗ nào còn lệch thì tin bản web | Đã chốt 2026-12-26 |
+| Cargo dạng lưới hay danh sách | Danh sách, như bản web. Giới hạn duy nhất là kg | Đã chốt 2026-12-26 |
+| Đổi phím (UI-52) | Làm theo GDD, vì bản PC cần đổi phím. Web chưa dựng nên chưa có mẫu | Đã chốt 2026-12-26 |
 | Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | Làm theo `ux-ui.md`, chưa ai chơi thử |
 | Tay cầm khi chơi | Web chỉ điều khiển menu | Unity làm theo mục 2.9 |
 | Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Canvas Scaler theo màn 1920 x 1080, nhân thêm hệ số cỡ chữ trong Cài đặt (PROPOSED) |
-| Màn Hết chương cho bản thật | Giữ tiêu đề, dòng đầu và bốn con số như web. Bỏ ba dòng xin góp ý, thay bằng: "Trạm Ember đã rời chỗ. Phía trước là Vành đai trong, nơi Lantern đang chờ." | Chữ PROPOSED, GDM 2026-12-26 |
-| Luật chọn sẵn món giữ ở UI-35 | Làm như web: mẫu sống nhiều sao nhất trước, rồi món có giá mua ở Shop cao nhất. Người chơi vẫn đổi được | PROPOSED, GDM 2026-12-26 |
+| Màn Hết chương cho bản thật | Giữ tiêu đề, dòng đầu và bốn con số như web. Bỏ ba dòng xin góp ý, thay bằng: "Trạm Ember đã rời chỗ. Phía trước là Vành đai trong, nơi Lantern đang chờ." | Chữ PROPOSED, chốt 2026-12-26 |
+| Luật chọn sẵn món giữ ở UI-35 | Làm như web: mẫu sống nhiều sao nhất trước, rồi món có giá mua ở Shop cao nhất. Người chơi vẫn đổi được | PROPOSED, chốt 2026-12-26 |
 | Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Ảnh mọi màn ở `08_ThamKhao` là mốc cuối |
 
 ## Âm thanh và nhạc
@@ -1592,7 +1607,7 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Huy chốt, câu ngắn PROPOSED |
+| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `loi-thoai.md`. Giọng Ngọc Huyền Huy chốt, câu ngắn PROPOSED |
 | Mã web | `src/am-thanh/giong.mjs`, `index.mjs` (`cauDangHien`, `capCang`), mã câu trong `src/data/thoai.mjs` |
 | Số | `bang-am.csv` (nhóm `giong`) |
 | Phải làm | trình đọc một câu một lúc, hàng câu của màn thoại, câu ngắn theo nhóm, thanh Giọng nói |
@@ -1755,7 +1770,11 @@ L0 trong bảng là mảnh rời. Hình L0 nằm trong tranh thì giữ nguyên 
 
 **Công thức xếp trước sau:** xem `dung-canh.md` mục 3. Hai vật mà khung hình trên màn không chạm nhau thì khỏi so. So xong thì xếp như một đồ thị "ai phải vẽ trước ai". Gặp vòng lặp thì lấy vật xa nhất ra trước.
 
-**Vật che người:**
+**Có hai cách, tùy nơi:** ở ngoài trời và Cinder thì khoét lỗ trên vật che. Trong trạm thì không khoét, vẽ lại người mờ 45% đè lên. Trạm làm khác vì đồ đạc đứng sát nhau, khoét lỗ là thủng nhiều món cùng lúc.
+
+**Trong trạm** (`tram/ve.mjs`): xét một điểm ở ngực người. Món nào vẽ sau người mà khung hình trên màn trùm điểm đó thì vẽ lại người với độ đậm 45%, trước lớp tiền cảnh L0. Chỉ làm cho người chơi, không làm cho Ingrid và Linh.
+
+**Vật che người, ngoài trời và Cinder:**
 1. Lấy ba điểm trên người ở độ cao 0,1, 0,5 và 1 u.
 2. Vật đặc cao trên 0,5 u, vẽ sau người, có khối trên màn trùm một trong ba điểm đó là vật che.
 3. Khoét một lỗ mờ hình bầu dục 270 x 189 px (bán kính, tính ở size 5) quanh người, mép tan trong 54 px. Giữa lỗ, vật che còn 25%.

@@ -1,6 +1,6 @@
 # Thứ tự làm ở Unity (GD-141)
 
-Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòng code nào. Nhãn PROPOSED: Huy và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
+Viết cho một dự án Unity mới, chưa có dòng code nào. Nhãn PROPOSED: Huy và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
 
 **Nguyên tắc:** mỗi chặng kết thúc bằng một thứ **chơi thử được bằng hai máy**, không chỉ một máy. Bản web chỉ chơi một mình nên co-op là phần rủi ro nhất, phải lộ ra sớm. Hình tạm dùng được tới hết chặng 5, luật đi trước.
 
@@ -47,7 +47,7 @@ Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòn
 | 5 | Đồng bộ phiên bán | Ba dịch vụ tàu, bê hàng | Sang trước chặng 6: Scrapmaw | Cảng, soạn hàng, Shop |
 | 6 | Chơi trọn bằng hai máy, sửa lỗi | Cảm giác đánh | Scrapmaw | Truyện, thoại, kết chương |
 
-**Chạy song song được** vì mỗi cột giữ một nhóm module riêng, chỉ gặp nhau qua sự kiện và yêu cầu. **Không chạy song song được:** chặng 0. Bốn cột của chặng 0 phải gộp xong trước khi ai viết hệ thống mới, vì vật phẩm, bản lưu và đường gửi yêu cầu là chỗ mọi hệ thống dựa vào.
+**Chạy song song được** vì mỗi cột giữ một nhóm module riêng, chỉ gặp nhau qua sự kiện và yêu cầu. **Riêng chặng 0:** bốn người vẫn làm song song theo bốn cột, nhưng chưa ai sang chặng 1 khi bốn cột chưa gộp lại và chạy được bằng hai máy, vì vật phẩm, bản lưu và đường gửi yêu cầu là chỗ mọi hệ thống dựa vào.
 
 ## Co-op phải tính ngay từ đầu ở đâu
 

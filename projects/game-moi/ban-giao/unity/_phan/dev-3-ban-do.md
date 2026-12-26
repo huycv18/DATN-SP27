@@ -171,7 +171,7 @@ Loot quay một lần lúc dựng chuyến, mỗi node một luồng con `loot` 
 4. Rải dọc đường bay chính trước: cứ 20 u một điểm, xác suất 95%, bỏ nếu đã có đàn trong 12 u, lệch đường 3 đến 6,5 u. Chỉ loài không cần chỗ bám riêng.
 5. Thiếu marker thì thêm chỗ thoáng, cách đàn khác 9 u.
 6. Phần còn lại: **bốc loài trước, rồi mới tìm marker có tag hợp** (Arc Eel cần `PoweredWreck`). Bốc 4 marker, lấy marker xa các đàn đã đặt nhất.
-7. Đánh mã duy nhất cho từng đàn (xem lỗi trùng mã ở `dev-3-bay.md`).
+7. Đánh mã duy nhất cho từng đàn (xem lỗi trùng mã ở `bay-da-gap.md`).
 
 Luật chặn: Sting Krill và Arc Eel cách cửa khí ít nhất 40 u. Khu Gần tối đa 1 đàn Sting Krill mỗi ô.
 

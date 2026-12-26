@@ -114,7 +114,11 @@ L0 trong bảng là mảnh rời. Hình L0 nằm trong tranh thì giữ nguyên 
 
 **Công thức xếp trước sau:** xem `dung-canh.md` mục 3. Hai vật mà khung hình trên màn không chạm nhau thì khỏi so. So xong thì xếp như một đồ thị "ai phải vẽ trước ai". Gặp vòng lặp thì lấy vật xa nhất ra trước.
 
-**Vật che người:**
+**Có hai cách, tùy nơi:** ở ngoài trời và Cinder thì khoét lỗ trên vật che. Trong trạm thì không khoét, vẽ lại người mờ 45% đè lên. Trạm làm khác vì đồ đạc đứng sát nhau, khoét lỗ là thủng nhiều món cùng lúc.
+
+**Trong trạm** (`tram/ve.mjs`): xét một điểm ở ngực người. Món nào vẽ sau người mà khung hình trên màn trùm điểm đó thì vẽ lại người với độ đậm 45%, trước lớp tiền cảnh L0. Chỉ làm cho người chơi, không làm cho Ingrid và Linh.
+
+**Vật che người, ngoài trời và Cinder:**
 1. Lấy ba điểm trên người ở độ cao 0,1, 0,5 và 1 u.
 2. Vật đặc cao trên 0,5 u, vẽ sau người, có khối trên màn trùm một trong ba điểm đó là vật che.
 3. Khoét một lỗ mờ hình bầu dục 270 x 189 px (bán kính, tính ở size 5) quanh người, mép tan trong 54 px. Giữa lỗ, vật che còn 25%.

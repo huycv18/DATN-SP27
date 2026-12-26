@@ -90,6 +90,16 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 
 **Công thức mỗi bước:** Oxy = Oxy - hao nền (1) x hệ số môi trường (1) x (đang kéo ? 1,25 : 1) x dt - giá Dash - tổng sát thương. Dưới 0,000001 thì bằng 0. Không âm, không vượt dung lượng. Bình hồi min(40, 25% dung lượng - đã hồi bằng bình, dung lượng - Oxy) và vẫn mất cả bình.
 
+**Cảnh báo Oxy, đúng như bản web đang vẽ và kêu:**
+
+| Còn | Cột Oxy | Chữ và viền | Tiếng |
+|---|---|---|---|
+| 50% | Khí đổi sang hình có sọc, vẫn màu lam | Một dấu tam giác, không có chữ. Viền sáng lên một lần trong 0,6 giây | Một tiếng bíp và một câu của Trạm Ember, không lặp |
+| 25% | Vẫn sọc lam, vỏ cột đổi hình | "Oxy thấp". Bốn góc màn có nét đứt, viền và tam giác nháy theo nhịp 1,5 giây | Bíp lặp mỗi 1,5 giây, một câu của Trạm Ember |
+| 10% | Khí đỏ, vỏ đổi hình lần nữa | "Sắp hết Oxy". Viền đỏ không tắt hẳn, nháy theo nhịp 0,7 giây. Số Oxy to hơn | Bíp lặp mỗi 0,7 giây. Câu của Trạm Ember cắt được câu đang nói |
+
+Cột **không** chuyển vàng ở 50%. Bật Giảm chuyển động thì bỏ nháy, chữ vẫn hiện. Ngưỡng ở `OxyWarningProfile`, nhịp bíp ở `GreyboxRules`.
+
 **Ca biên đã có phép kiểm:**
 - Cảnh báo phát một lần khi tụt qua ngưỡng, hồi lên trên ngưỡng rồi tụt lại thì phát lại (phần phát lại chưa có phép kiểm).
 - Recall giữ xong đúng bước trúng đòn hoặc Oxy về 0: tính là thoát.
