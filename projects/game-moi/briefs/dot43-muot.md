@@ -128,9 +128,22 @@ Mỗi ô ghi hai lượt. Dòng Ra bến tính cả lúc màn còn tối.
 Cập nhật sau `fb1d8fbd` (dành cho 120): đã xong phần cắt hình thành mảnh, thả hình khi đổi nơi, xếp thứ tự giải nén. Đi sáu phòng Cinder 20 lượt mỗi ca, 54.474 khung, thiếu sàn 0 (đếm ngay trước khi gộp với phần của Tech Lead, bản gộp chạy lại 10 lượt cũng 0). Chơi năm chuyến liền không thấy tab rò rỉ.
 
 Việc còn lại, theo thứ tự:
-1. Ra lại ngoài: có card chuyến đầu 86 và 116 ms, không card chuyến nào cũng 90 tới 98. Chưa biết nguyên nhân, lấy hồ sơ trước khi sửa.
-2. Không card, ra bến chuyến đầu 123 và 133 ms, tính cả màn tối. Riêng khung đầu lúc sáng màn 67 tới 83 (`do-ra-ben.mjs` của Tech Lead, đo trên `fb1d8fbd`), GDM chấp nhận cho 120.
-3. Không card, bến tới cửa Cinder 61 tới 84 ms, mỗi chuyến 2 tới 7 khung trên 50.
+Đã sửa ở `0f8b3e79` (bản cập nhật của 122). Nguyên nhân, ghi bằng tracing trên gói 120:
+- Ra lại ngoài, có card: trong Cinder không gọi phuNap nên lúc ra lại nó tưởng chưa đổi map, bỏ màn tối và vẽ cả cảnh trong một khung.
+- Ra lại ngoài và tới cửa Cinder, không card: hình vật rời lớn (ENV-18_v2, ENV-18_v4) bị giải nén lúc vẽ, viền của nó vẽ chồng 8 lần cả tấm, hơn 40 ms một hình.
+- Ra bến: đọc màu nóc ngược từ card 36 tới 70 ms (giờ tính một lần lúc còn trong trạm, vẫn là đọc từ card), tranh nền bản đồ nhỏ 2928x1820 giải nén 21 ms, tấm đệm cuộn bắt đầu lại từ dải đầu vì camera trôi trong màn tối.
+
+Số tạm, chờ bảng chính thức trên gói 122. Có card đo trên mã gần cuối. Không card đo trên mã cuối lúc phiên khác đang chạy Edge:
+
+| Lúc | Có card, chuyến 1 | Có card, chuyến 2 | Không card, chuyến 1 | Không card, chuyến 2 |
+|---|---|---|---|---|
+| Ra bến Ember | 43 | 33 | 65 | 37 |
+| Bến tới cửa Cinder | 31 | 42 | 77 | 63 |
+| Ra lại ngoài | 47 | 31 | 38 | 42 |
+
+1. Không card, ra bến chuyến đầu và tới cửa Cinder còn trên 50. Một phần do trình duyệt trả hình vừa giải nén về luồng chính (việc DecodeImageOnDecoderThread), 16 tới 17 ms một hình, xảy ra ngẫu nhiên ở mọi hình. Đã thử giải nén trong Worker, không bớt.
+2. Bộ nhớ hình lên 280 MB ngày, 287 đêm (đo tới hết khu Xa), trước là 241 và 249 ở bản 119. Nguồn lớn nhất là viền của hình lớn, 60 tới 68 MB: viền nặng bằng chính hình đó. Hướng: giữ viền ở dạng chỉ có mép.
+3. Có card, máy quá tải: Tech Lead gặp một lượt trong bảy thiếu 9 khung một mảnh nền C2. Chưa sửa. Ca có card giải nén 12 hình cùng lúc nên thứ tự ưu tiên sàn gần như không có tác dụng.
 4. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
 5. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
 
