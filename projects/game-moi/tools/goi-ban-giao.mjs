@@ -192,10 +192,10 @@ function main() {
     mkdirSync(dirname(join(nhap, dich)), { recursive: true });
     copyFileSync(nguon, join(nhap, dich));
   };
-  const chay = (lenh, ts, ten) => {
-    const r = spawnSync(lenh, ts, { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  const chay = (lenh, ts, ten, cwd = REPO) => {
+    const r = spawnSync(lenh, ts, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
     if (r.status === 0) return r.stdout;
-    luuY.push(`${ten} không chạy được: ${(r.error?.message ?? r.stderr ?? '').trim().split('\n').at(-1)?.slice(0, 300)}`);
+    loi.push(`${ten} không chạy được: ${(r.error?.message ?? r.stderr ?? '').trim().split('\n').at(-1)?.slice(0, 300)}`);
     return null;
   };
 
@@ -210,7 +210,7 @@ function main() {
     doi.set(nguon, dich);
     for (const p of ds) { chep(join(goc, p), `${dich}/${p}`); if (!doi.has(`${nguon}/${p}`)) doi.set(`${nguon}/${p}`, `${dich}/${p}`); nguonCua.set(`${dich}/${p}`, `${nguon}/${p}`); }
   }
-  for (const f of ['dung-canh.md', 'bang-am.csv']) doi.set(`${U}/${f}`, `${f === 'bang-am.csv' ? '05_AmThanh' : '04_Hinh'}/${f}`); // chủ của hai thư mục đó tự chép
+  for (const f of ['dung-canh.md', 'hoat-anh-can-ve.md', 'bang-am.csv']) doi.set(`${U}/${f}`, `${f === 'bang-am.csv' ? '05_AmThanh' : '04_Hinh'}/${f}`); // chủ của hai thư mục đó tự chép
 
   // Dữ liệu cho JsonUtility
   chay(process.execPath, [join(REPO, G, 'tools/xuat-json-unity.mjs'), join(nhap, '03_DuLieu')], 'xuat-json-unity.mjs');
@@ -227,7 +227,7 @@ function main() {
   const maNguon = join(nhap, '06_BanWeb/ma-nguon');
   if (chay('git', ['archive', '-o', tar, 'HEAD', ...['greybox-web', 'config', 'ban-giao/greybox-web', 'ban-giao/art/map-dang-a-ten.json', 'ban-giao/art/vu-khi-bac-1.md', 'strings', 'gdd/he-thong', ...['canh/xuat', 'canh/sinh', 'kiem-greybox', 'kiem-greybox-so', 'lib', 'am-thanh/edge'].map((t) => `tools/${t}.mjs`)].map((p) => `${G}/${p}`)], 'git archive') !== null) {
     mkdirSync(maNguon, { recursive: true });
-    chay(join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), ['-xf', tar, '-C', maNguon, '--strip-components=2'], 'giải nén mã web');
+    chay(join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), ['-xf', 'ma.tar', '-C', '06_BanWeb/ma-nguon', '--strip-components=2'], 'giải nén mã web', nhap); // tar.exe không mở được đường dẫn có dấu, nên đứng ở trong rồi gọi tên ngắn
     const bang = join(maNguon, 'greybox-web/anh/bang-anh.json');
     const icon = new Set(existsSync(bang) ? Object.values(JSON.parse(readFileSync(bang, 'utf8')).icons) : []);
     let bo = 0;
@@ -283,7 +283,7 @@ function main() {
   // Soát cả gói: phần mới ở nhap, phần của Art ở ra
   const cho = (p) => join(CUA_ART.includes(p.split('/')[0]) ? ra : nhap, p);
   const ds = [...cay(nhap), ...CUA_ART.flatMap((d) => cay(join(ra, d)).map((p) => `${d}/${p}`))].sort();
-  for (const [p, ai] of SINH) if (!existsSync(cho(p))) thieu.push([p, ai, 'chưa ai ghi']);
+  for (const [p, ai] of SINH) if (!ds.some((t) => t === p || t.startsWith(`${p}/`))) thieu.push([p, ai, 'chưa ai ghi']);
   const coFile = new Set([...ds, 'BANG-KE.md']);
   for (const p of ds) { let d = posix.dirname(p); while (d !== '.' && !coFile.has(d)) { coFile.add(d); d = posix.dirname(d); } }
   for (const p of nguonCua.keys()) { // link tới tài liệu không kèm theo thì bỏ link, giữ chữ
@@ -372,8 +372,10 @@ function main() {
   if (zip && loi.length) console.log('Chưa nén vì còn lỗi.');
   else if (zip) {
     const f = resolve(zip);
-    const r = spawnSync(join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), ['-a', '-cf', `${f}.dang-nen.zip`, '--exclude', '.goi', '-C', dirname(ra), basename(ra)], { encoding: 'utf8', windowsHide: true });
-    if (r.status === 0) { rmSync(f, { force: true }); renameSync(`${f}.dang-nen.zip`, f); console.log(`Đã nén: ${f}, ${mb(statSync(f).size)} MB`); } else { console.log(`Nén hỏng: ${r.error?.message ?? r.stderr}`); loi.push('nén hỏng'); }
+    const tam = 'dang-nen.zip'; // nén tại chỗ rồi mới chuyển đi, cũng vì tar.exe không nhận đường dẫn có dấu
+    const r = spawnSync(join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), ['-a', '-cf', tam, '--exclude', '.goi', basename(ra)], { cwd: dirname(ra), encoding: 'utf8', windowsHide: true });
+    if (r.status === 0) { rmSync(f, { force: true }); copyFileSync(join(dirname(ra), tam), f); console.log(`Đã nén: ${f}, ${mb(statSync(f).size)} MB`); } else { console.log(`Nén hỏng: ${r.error?.message ?? r.stderr}`); loi.push('nén hỏng'); }
+    rmSync(join(dirname(ra), tam), { force: true });
   }
   process.exit(loi.length ? 1 : 0);
 }
