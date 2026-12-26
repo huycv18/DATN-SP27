@@ -3,7 +3,7 @@ import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { path, screenPoly } from './khoi.mjs';
 import { textureMatrix, textureOffset, shiftMatrix, cellVariant, cellOffset } from './anh.mjs';
 import { MAU } from './mau.mjs';
-import { HAT_MEP, HAT_VAT, MEP_PHAN, hatMau, nightFill } from './dem.mjs';
+import { MEP_PHAN, MEP_SANG, hatMau, nightColor, nightFill, vatFill } from './dem.mjs';
 import { createPhu, laLon, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
@@ -54,24 +54,20 @@ export function createPainter(g, makeCanvas) {
     const c = canvas.getContext('2d');
     const kieu = Math.floor(level);
     c.drawImage(img, 0, 0);
-    if (kieu === 2) { // dải mép trên: hình trừ đi chính nó dời xuống, tô ánh hắt, rồi lót hình ở dưới
-      c.globalCompositeOperation = 'destination-out';
-      c.drawImage(img, 0, Math.max(3, Math.round(img.height * MEP_PHAN)));
-      c.globalCompositeOperation = 'source-in';
-      c.fillStyle = HAT_MEP;
-      c.fillRect(0, 0, img.width, img.height);
-      c.globalCompositeOperation = 'destination-over';
-      c.drawImage(img, 0, 0);
-    }
     c.globalCompositeOperation = 'source-atop';
-    c.fillStyle = nightFill(level - kieu);
+    c.fillStyle = kieu ? vatFill(level - kieu) : nightFill(level);
     c.fillRect(0, 0, img.width, img.height);
-    if (kieu) {
-      c.globalCompositeOperation = 'screen';
-      c.fillStyle = HAT_VAT;
-      c.fillRect(0, 0, img.width, img.height);
-      c.globalCompositeOperation = 'destination-in'; // screen tô cả chỗ trong suốt, cắt lại theo hình gốc
-      c.drawImage(img, 0, 0);
+    if (kieu === 2) { // dải mép trên: hình đã tối trừ đi chính nó dời xuống, cộng lại lên hình
+      const mep = makeCanvas(img.width, img.height);
+      const m = mep.getContext('2d');
+      m.drawImage(canvas, 0, 0);
+      m.globalCompositeOperation = 'destination-out';
+      m.drawImage(canvas, 0, Math.max(3, Math.round(img.height * MEP_PHAN)));
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = MEP_SANG;
+      c.drawImage(mep, 0, 0);
+      c.globalAlpha = 1;
+      mep.width = mep.height = 0;
     }
     return canvas;
   };
@@ -260,7 +256,7 @@ export function createPainter(g, makeCanvas) {
     tinted: (img, level) => tinted(img, muc(level)),
     get night() { return night; },
     set vat(co) { vat = co; },
-    hat: (mau) => (vat && night ? hatMau(mau) : mau),
+    hat: (mau, level) => (vat && level ? hatMau(mau, level) : nightColor(mau, level)),
     set night(level) { night = level; },
     set formula(f) { formula = f; },
     /** Xin trước hình và viền của nó. Trả true khi còn thiếu. */

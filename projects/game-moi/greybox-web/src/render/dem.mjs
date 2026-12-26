@@ -20,11 +20,13 @@ export function nightLevel(ctx) {
 
 const rgba = (hex, a) => `rgba(${hexToRgb(hex).join(',')},${a})`;
 export const nightFill = (level) => rgba(NIGHT_COLOR, level);
-// Vật cản ban đêm (GD-139): sau lớp đêm thì hắt lại ánh lạnh, không thì xác tàu tối chìm vào nền (đo được 1,08 lần).
-export const HAT_VAT = '#1E3E8A'; // screen: nâng chỗ tối nhiều, chỗ sáng gần như giữ nguyên
-export const HAT_MEP = 'rgba(170,205,255,0.85)'; // mép trên của hình rời
+// Vật cản ban đêm (GD-139): tối nhẹ hơn nền chứ không phủ màu lên, để còn sáng tối và nét mực. Ngả xám tím như đá ban ngày, không về xanh.
+const VAT_TOI = '#131116';
+const VAT_MUC = 0.45; // còn khoảng 0,55 độ sáng ban ngày, mức trên của khoảng 0,45 đến 0,55
+export const vatFill = (level) => rgba(VAT_TOI, Math.min(level, VAT_MUC));
+export const hatMau = (hex, level) => mix(hex, VAT_TOI, Math.min(level, VAT_MUC)); // mặt tô màu trơn, cùng tông với hình
+export const MEP_SANG = 0.7; // ánh hắt mép trên: điểm ảnh sáng thêm theo tỉ lệ này, nét mực đen vẫn đen
 export const MEP_PHAN = 0.025; // bề dày mép, theo chiều cao ảnh
-export const hatMau = (hex) => rgbToHex(hexToRgb(hex).map((v, i) => 255 - ((255 - v) * (255 - hexToRgb(HAT_VAT)[i])) / 255)); // cùng phép screen, cho mặt tô màu trơn
 export const nightColor = (hex, level) => (level ? mix(hex, NIGHT_COLOR, level) : hex);
 
 // Bỏ mảnh nào là cố định theo id, camera đi qua đi lại mảnh không chớp.
