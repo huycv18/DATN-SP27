@@ -131,7 +131,7 @@ export function sinhCSharp(tenLop, kieu, { nguon, bang = null }) {
 using System;
 using UnityEngine;
 
-namespace TheNovent.Handover
+namespace HandoverData
 {
     [Serializable]
     public class ${tenLop}
@@ -147,7 +147,7 @@ const NAP = `// Cách nạp mẫu. Gắn file json vào một trường TextAsse
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TheNovent.Handover
+namespace HandoverData
 {
     public static class HandoverJson
     {
@@ -216,6 +216,8 @@ const README = (ds) => `# Dữ liệu cho Unity
 | \`YNghia\` | Lời chú thích cạnh số. "Trong hàm:" là lời của cả hàm. \`chưa ghi\` thì đọc \`DoanMa\` và mở \`File\`, \`Dong\` trong \`06_BanWeb/ma-nguon/\` |
 | \`DonVi\` | Trống là chú thích không ghi, đừng đoán |
 | \`Nhan\` | \`chưa ghi\` nghĩa là chưa ai duyệt số đó: làm theo, để dễ đổi, như PROPOSED |
+
+Tia, nổ, bụi, khí, rung màn vẽ bằng mã, không có hình: \`02_KyThuat/hieu-ung-ve-bang-ma.csv\`, mỗi hiệu ứng một dòng. Số gốc của từng lớp ở \`VfxProfile.csv\`, tên lớp nằm ở cột \`VfxProfile\`.
 
 Không có trong bảng này: mức to nhỏ của từng tiếng (ở \`05_AmThanh/bang-am.csv\`), hình khối nhân vật và vũ khí (ở model trong \`04_Hinh/\`).
 

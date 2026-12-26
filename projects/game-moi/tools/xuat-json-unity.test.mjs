@@ -65,8 +65,8 @@ static class Thu {
   }
   static int Main(string[] t) {
     var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue }; int n = 0;
-    foreach (var d in File.ReadAllLines(t[0])) { var o = d.Split('|'); var s = File.ReadAllText(o[0]); var lop = Type.GetType("TheNovent.Handover." + o[1]); if (lop == null) throw new Exception("thieu lop " + o[1]); So(js.DeserializeObject(s), js.DeserializeObject(js.Serialize(js.Deserialize(s, lop))), o[1]); n++; }
-    var so = TheNovent.Handover.HandoverJson.Numbers(TheNovent.Handover.HandoverJson.Load<TheNovent.Handover.ThamSoDonTable>(new UnityEngine.TextAsset { text = File.ReadAllText(t[1]) }));
+    foreach (var d in File.ReadAllLines(t[0])) { var o = d.Split('|'); var s = File.ReadAllText(o[0]); var lop = Type.GetType("HandoverData." + o[1]); if (lop == null) throw new Exception("thieu lop " + o[1]); So(js.DeserializeObject(s), js.DeserializeObject(js.Serialize(js.Deserialize(s, lop))), o[1]); n++; }
+    var so = HandoverData.HandoverJson.Numbers(HandoverData.HandoverJson.Load<HandoverData.ThamSoDonTable>(new UnityEngine.TextAsset { text = File.ReadAllText(t[1]) }));
     Console.WriteLine(n + " lop nap dung, Oxy " + so["OxygenProfile/oxy_lv0/OxygenCapacity"]); return 0;
   }
 }`);
