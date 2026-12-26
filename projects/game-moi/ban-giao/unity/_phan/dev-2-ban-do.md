@@ -11,7 +11,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `gdd/he-thong/nguoi-choi.md` 2.1, 2.7, 2.7b. Quán tính, phanh, ngắm độc lập LOCKED (D-EXP-01). Tốc độ PROTOTYPE, số còn lại REFERENCE, miễn hại của Dash LOCKED (D-EXP-23) |
 | Mã web | `src/player/index.mjs` (`step`, `move`), `player/movement.mjs` (`approach`, `steer`), `player/collision.mjs` (`sweep`), `core/input.mjs` (`moveVector`) |
 | Số | `map.json`: `PlayerMovement`, `PlayerExtra`, `DashProfile`, `TempValues`. `ThamSoDon.csv` (tốc độ theo cấp), `RecoilProfile.csv` |
-| Phải làm | So từng số với bảng dưới. Thêm quãng phanh, đảo chiều, Dash, nới góc, tự gỡ kẹt, giật lùi khi bắn, quay mặt theo việc đang làm |
+| Phải làm | Bay quán tính, phanh, hãm, đảo chiều, Dash, va vật cản, nới góc, tự gỡ kẹt, giật lùi khi bắn, ngắm và quay mặt theo việc đang làm. Số theo bảng dưới |
 | Co-op | `ky-thuat.md` mục 3 (PROPOSED): máy của người đó tính vị trí, vận tốc, hướng ngắm, Dash. Host kiểm tốc độ. Máy khác nội suy. Trúng đòn, đẩy, choáng do host quyết rồi gửi về máy chủ nhân vật |
 | Phép kiểm chép sang được | `test/player.test.mjs`: "ca 1" đến "ca 6b", "Dash theo hướng bay", "Dash: Oxy phải lớn hơn chi phí", "ca 5", "nới góc", "nêm", "tự gỡ kẹt", "map thật: 1000 cú Dash". `test/keo-buong.test.mjs`: đang kéo không Dash, trúng đòn lúc qua cổng. Chú ý: các ca tính tay dùng số đóng băng trong bảng `SO` đầu file test (tốc độ 6 u/s, quay mặt 720 độ/giây, cache 1 lần), đổi theo số đang chạy |
 | Web khác GDD | Xem bảng dưới |
@@ -33,7 +33,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 - `approach(v, đích, a, dt)`: v đi thẳng về đích, mỗi bước tối đa a.dt. Quãng đi của bước dùng vận tốc trung bình (đầu + cuối)/2, chạm đích giữa bước thì tính đúng phần còn lại. Nhờ vậy quãng dừng khớp v2/2a.
 - Phím: vectơ dài 0 hoặc 1 (chéo đã chuẩn hóa). Không phím: đích 0, hãm 12. Có phím: đích = hướng x tốc độ tối đa, gia tốc 18. Nếu thành phần vận tốc theo hướng phím còn âm thì gia tốc 18 x 1,5 cho tới lúc nó về 0, rồi lại 18.
 - Phanh đang giữ: đích 0, hãm 36, bỏ qua phím.
-- Vị trí mới = vị trí + (vận tốc tự bay + lực ngoài).dt. Lực ngoài = kẹp(luồng + cú đẩy, 12) + lực rìa map (phần rìa không bị kẹp, thuộc map, xem Dev 3).
+- Vị trí mới = vị trí + (vận tốc tự bay + lực ngoài).dt. Lực ngoài = kẹp(luồng + cú đẩy, 12) + lực rìa map (phần rìa không bị kẹp, thuộc map, xem mục Map, Driftlife, combat, Scrapmaw).
 - Luồng (hazard `flow`): đặt ngay khi ở trong, ra khỏi thì tắt dần 12 u/s2. Cú đẩy: giữ đủ `pushTime` rồi tắt dần 12 u/s2.
 - Giật lùi khi bắn: vận tốc tự bay trừ hướng bắn x `PushSpeed` (đang giữ phím thì x 0,5). Bỏ qua khi đang Dash hoặc khi trôi lùi sẽ chui vào dải hazard.
 - Va chạm: hình tròn, chia bước con không quá nửa bán kính. Chạm vách thì bỏ thành phần vận tốc đâm vào, hai vách thành nêm thì dừng. Lấn góc không quá 0,25 u thì lách qua, giữ tốc độ.
@@ -73,7 +73,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 | Luật | `nguoi-choi.md` 2.2, 2.3, 2.10. Chỉ có Oxy LOCKED (D-EXP-03), không tự hồi LOCKED (D-EXP-04), cảnh báo không tính đường về LOCKED (D-EXP-05) |
 | Mã web | `src/player/index.mjs` (`step`, `takeHits`, `warn`, `finish`), `player/interact.mjs` (`updateInteract`) |
 | Số | `map.json`: `OxygenProfile`, `OxygenConsumable`, `OxygenCache`, `OxyWarningProfile`, `ExtractionProfile`. `ThamSoDon.csv` (dung lượng theo cấp, hệ số Suit) |
-| Phải làm | Làm mới toàn bộ: thanh Oxy, hao, ba cảnh báo, bình, cache, hai đường về, thất bại. Co-op cần thêm Ngạt và Chia Oxy |
+| Phải làm | Cả hệ thống: thanh Oxy, hao, ba cảnh báo, bình, cache, hai đường về, thất bại. Co-op cần thêm Ngạt và Chia Oxy |
 | Co-op | Host giữ Oxy, số lần dùng cache, tổng đã hồi bằng bình, Recall, đã thoát. Máy khách hiện dự đoán (`ky-thuat.md` mục 3, PROPOSED) |
 | Phép kiểm chép sang được | `test/player.test.mjs`: "ca Oxy", "ca 7", "ca 8", "ca 9", các phép "Recall", "Corridor", "bình", "Cache" |
 | Web khác GDD | Xem bảng dưới |
@@ -169,10 +169,10 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Luật | `nguoi-choi.md` 2.4.1. Chỉ giới hạn kg, mang đầy không phạt LOCKED (D-EXP-02), vật thả nằm tới hết chuyến LOCKED (D-EXP-41) |
 | Mã web | `gear/cargo.mjs`, `gear/nguon.mjs` (`pickDrop`), `gear/index.mjs` (`cargo:drop`) |
 | Số | `ItemDefinition.csv` cột `UnitWeightKg`, `ThamSoDon.csv` `CargoStats`, `FloatRule.csv` |
-| Phải làm | Đổi từ khối sang kg (`Docs/data-schema.md` theo GDD cũ). Mẫu sống lưu loài, sao, kg riêng từng con |
+| Phải làm | Sức chứa theo kg, cộng bằng gam nguyên. Mẫu sống lưu loài, sao, kg riêng từng con |
 | Co-op | Host giữ Cargo từng người và đồ dưới đất, nhặt là một giao dịch (hai người cùng bấm chỉ một người được) |
 | Phép kiểm chép sang được | `test/trang-bi.test.mjs`: "phế liệu rời bấm E", "bắt lúc đầy kg", "bình Oxy mang theo tính kg", "Blueprint trong hòm" |
-| Web khác GDD | Giữ 1 món khi thất bại do module game làm (phần Dev 4) |
+| Web khác GDD | Giữ 1 món khi thất bại do module game làm (mục Trạm, cảng, truyện, UI) |
 
 | Số | Giá trị |
 |---|---|
