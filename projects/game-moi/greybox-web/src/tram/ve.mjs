@@ -5,6 +5,7 @@ import { giuNguoi, veNguoi } from '../render/nguoi.mjs';
 import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
+import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
@@ -102,11 +103,34 @@ let bang = []; // các bảng tên đã vẽ ở khung này
 const daRa = new WeakMap(); // ván -> { mã: giờ bắt đầu bước ra khỏi buồng }
 const RA_GIAY = 1.2;
 const O_NGUOI = 288; // ô của ingrid-tram.webp và linh-tram.webp (ART-83): 216 px mỗi u, chân ở (144, 270)
-const DONG_TAC = [2, 3, 4, 4, 4, 3, 2]; // ba khung động tác, chạy xuôi rồi ngược
+const DONG_TAC = [2, 3, ...Array(8).fill(4), 3, 2]; // mỗi khung 0,12 giây, giữ cột 4 gần 1 giây (ART-83)
 /** Cột thân trên lúc này, 1 là đứng nghỉ. Hai lần làm động tác (nhấc cờ lê, chỉnh tai nghe) cách nhau 6 tới 14 giây. */
 export function cotNPC(time, lech) {
   const k = Math.floor(time / 10);
-  return DONG_TAC[Math.floor((time - k * 10 - 2 - 2 * Math.sin(k * 7 + lech)) / 0.16)] ?? 1;
+  return DONG_TAC[Math.floor((time - k * 10 - 2 - 2 * Math.sin(k * 7 + lech)) / 0.12)] ?? 1;
+}
+
+const NET = 2.2; // px màn, viền như model của Việt (hàm chup ở src/nhan-vat/index.mjs)
+const tam2 = new Map(); // mã -> [người đã ghép, người kèm viền]. Riêng từng người vì lớp đèn vẽ lại canvas sau.
+/** Ghép thân dưới với thân trên rồi mới viền bóng của cả người, viền riêng từng phần thì ra vạch ngang bụng. canh: cạnh ô, px màn. net: px thật mỗi px màn. */
+function ghepNguoi(ma, img, hang, cot, nhac, canh, net) {
+  const [than, ra] = tam2.get(ma) ?? tam2.set(ma, [0, 1].map(() => document.createElement('canvas'))).get(ma);
+  const px = Math.ceil((canh + 2 * NET) * net);
+  for (const c of [than, ra]) if (c.width !== px) c.width = c.height = px;
+  const [t, r] = [than.getContext('2d'), ra.getContext('2d')];
+  t.clearRect(0, 0, px, px);
+  const lop = (c, len) => t.drawImage(img, c * O_NGUOI, hang * O_NGUOI, O_NGUOI, O_NGUOI, NET * net, (NET - len) * net, canh * net, canh * net);
+  lop(0, 0);
+  lop(cot, nhac);
+  r.globalCompositeOperation = 'source-over';
+  r.clearRect(0, 0, px, px);
+  for (let i = 0; i < 12; i++) r.drawImage(than, Math.cos((i * Math.PI) / 6) * NET * net, Math.sin((i * Math.PI) / 6) * NET * net);
+  r.globalCompositeOperation = 'source-in';
+  r.fillStyle = VIEN;
+  r.fillRect(0, 0, px, px);
+  r.globalCompositeOperation = 'source-over';
+  r.drawImage(than, 0, 0);
+  return { hinh: ra, canh: px / net };
 }
 
 /**
@@ -129,13 +153,12 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
   const hang = gan && toi.y < q.y - 10 ? 1 : 0;
   const [cot, tho] = giamChuyenDong() ? [1, 0] : [cotNPC(time, ma.length), 1 + Math.sin(time * 2 + ma.length)]; // thở: thân trên nhấc 0 tới 2 px
   const k = (PX_U_TRANH / 216) * s; // px màn cho 1 px của file
-  const lop = (c, nhac) => g.drawImage(img, c * O_NGUOI, hang * O_NGUOI, O_NGUOI, O_NGUOI, -144 * k, -270 * k - nhac, O_NGUOI * k, O_NGUOI * k);
+  const nguoi = ghepNguoi(ma, img, hang, cot, tho, O_NGUOI * k, g.getTransform().a);
   g.save();
   g.globalAlpha *= hien;
   g.translate(...tren(q.x, q.y));
-  if (gan && toi.x > q.x) g.scale(-1, 1);
-  lop(0, 0);
-  lop(cot, tho);
+  if (gan ? toi.x > q.x : cho === NPC[ma].cho && NPC[ma].lat) g.scale(-1, 1);
+  g.drawImage(nguoi.hinh, -144 * k - NET, -270 * k - NET, nguoi.canh, nguoi.canh);
   g.restore();
 }
 
@@ -331,6 +354,10 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     dau(g, 'tram-muc-tieu', mx, my - (trong ? 40 : 56) + nhun, 56, '▼');
   }
 
-  if (mo && t.prompt) nhacE(g, cx, dinh, t.prompt.chu);
+  if (mo && t.prompt) {
+    // Nói chuyện thì ô nhắc nổi trên đầu người kia, không che mặt họ.
+    const cho = NPC[t.prompt.id] && choNPC(ctx.game, t.prompt.id);
+    if (cho) { const [x, y] = tren(...cho); nhacE(g, x, y - (CAO + 18) * s, t.prompt.chu); } else nhacE(g, cx, dinh, t.prompt.chu);
+  }
   g.restore();
 }

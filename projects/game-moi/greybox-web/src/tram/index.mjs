@@ -28,10 +28,12 @@ export const PHONG = {
   ENG1: { kh: 'KH13', e: diem(450, 830), bang: diem(455, 664), sua: 'Sửa Động cơ' },
   KH07: { kh: 'KH07', e: diem(1190, 555), bang: diem(1540, 390), chu: 'Vào cảng', sua: 'Sửa Cảng' },
 };
-// GD-136: mới cứu về thì đứng cạnh buồng của mình ở KH01, khoang kh sửa xong thì về khoang. Tọa độ PROPOSED.
+// GD-136: mới cứu về thì đứng cạnh buồng của mình ở KH01, khoang kh sửa xong thì về khoang. Chỗ ở KH01 là PROPOSED, chỗ ở khoang theo ảnh duyệt ART-83.
+// lat: ở khoang thì mặc định quay về phía phải.
+const oDat = (x, z) => { const p = sangTranh({ x, z }); return [p.x, p.y]; };
 export const NPC = {
-  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', buong: diem(400, 470), cho: diem(600, 318) },
-  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(455, 445), cho: diem(1207, 738) },
+  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(400, 470), cho: oDat(-1.21, 9.45) },
+  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(455, 445), cho: oDat(-0.55, -6.35) },
 };
 const MA = Object.keys(PHONG);
 
