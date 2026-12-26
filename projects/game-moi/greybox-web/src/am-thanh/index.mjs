@@ -5,8 +5,13 @@ import { createGiong } from './giong.mjs';
 import { SO_TAM as CANG } from '../trade/so-tam.mjs';
 import { TETHER, STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { DT } from '../core/loop.mjs';
+import { so as soBang } from '../trade/menu.mjs';
 
-const KHOAN = 'TOL-604'; // Thermal Cutter và Salvage Cutter có tiếng riêng ở đợt 2
+const CAT = { 'TOL-604': 'SFX_Mine_Drill', 'TOL-605': 'SFX_Mine_Thermal', 'TOL-606': 'SFX_Mine_Salvage' };
+const LOAI = { 'DL-G01': 0, 'DL-G02': 1, 'DL-G04': 2, 'DL-G05': 3, 'BS-1': 4 }; // đúng thứ tự file Alert và Hit
+const DON = { krill_charge: 0, eel_bite: 1, eel_electric: 2, scrapmaw_sweep: 3, scrapmaw_charge: 4 };
+const DE_Y = new Set(['alert', 'flee', 'attack']);
+const CACH_GAM = 0.8; // PROPOSED: cả đàn cùng thấy thì một loài kêu thưa ra
 const BAN = { [TETHER]: 'SFX_Tether_Fire', [STASIS]: 'SFX_Stasis_Fire', [RIFLE]: 'SFX_Rifle_Fire' };
 const TAU = { TA01: 0, TA02: 1 }; // còi riêng của từng tàu, đúng thứ tự file
 const NUT = { bam: [0, 1, 2], re: 3, dongY: 4, quayLai: 5 };
@@ -74,7 +79,13 @@ export function createAmThanh(ctx, {
   nghe('creature:hit', trung);
   nghe('hazard:hit', trung);
   nghe('gear:shot', ({ id }) => { if (BAN[id]) may.phat(BAN[id]); });
-  nghe('node:damage', () => { if (ctx.gear?.slots?.[ctx.gear.active] === KHOAN) may.phat('SFX_Mine_Drill'); });
+  nghe('node:damage', () => { const ten = CAT[ctx.gear?.slots?.[ctx.gear.active]]; if (ten) may.phat(ten); });
+  nghe('gear:shot', ({ hitId }) => { if (hitId === 'BS-1' && !ctx.boss?.exposed) may.phat('SFX_Boss_Armor_Clank'); });
+  nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
+  nghe('boss:down', () => may.phat('SFX_Core_Break'));
+  nghe('creature:died', ({ speciesId }) => { if (speciesId in LOAI) may.phat('SFX_Enemy_Hit', { ban: LOAI[speciesId] }); });
+  ctx.events.on('game:launch', () => may?.phat('SFX_Airlock_Cycle'));
+  ctx.events.on('trade:start', () => may?.phat('SFX_Session_Start'));
   nghe('node:done', ({ nodeId }) => { if (ctx.game && ctx.map.nodes.find((n) => n.id === nodeId)?.kind === 'Node') may.phat('SFX_Mine_Break'); });
   nghe('creature:captured', ({ id }) => {
     vuaBat = true;
@@ -91,7 +102,10 @@ export function createAmThanh(ctx, {
   const nguong = () => ({ thap: so('LowThreshold'), gap: so('CriticalThreshold'), nguy: so('EmergencyThreshold') });
   let bipLuc = -9; // giây mô phỏng của tiếng bíp gần nhất
   let cu = { kg: Infinity, phanh: false, toc: 0 };
-  nghe('trip:start', () => { cu.kg = Infinity; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
+  let sinhVat = new Map(); // id -> { st, don, hp } của khung trước
+  let trum = {}; // trạng thái trận Scrapmaw của khung trước
+  const gamLuc = new Map(); // loài -> giờ kêu gần nhất
+  nghe('trip:start', () => { cu.kg = Infinity; sinhVat.clear(); trum = {}; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
   let tauDaKeu = { trade: null, id: new Set() };
 
   // Chữ đang hiện quyết định câu trong cảnh: màn thoại gắn data-giong, bong bóng Tikko ở cảng theo đúng điều kiện của cang-hud.
@@ -136,6 +150,69 @@ export function createAmThanh(ctx, {
     chamCu = b.so;
   }
 
+  // Driftlife không phát sự kiện thấy người hay báo đòn, nên đọc ctx.creatures và ctx.boss mỗi khung.
+  function capSinhVat() {
+    for (const c of ctx.creatures ?? []) {
+      const loai = LOAI[c.speciesId];
+      if (loai === undefined) continue;
+      const truoc = sinhVat.get(c.id);
+      const don = c.attack?.phase === 'telegraph';
+      if (c.speciesId !== 'BS-1' && DE_Y.has(c.state) && (truoc?.st ?? 'drift') === 'drift' && ac.currentTime - (gamLuc.get(loai) ?? -9) >= CACH_GAM) {
+        gamLuc.set(loai, ac.currentTime);
+        may.phat('SFX_Enemy_Alert', { ban: loai });
+      }
+      if (don && !truoc?.don && c.attack.name in DON) may.phat('SFX_Enemy_Telegraph', { ban: DON[c.attack.name] });
+      if (truoc && c.hp < truoc.hp) {
+        if (c.part === 'anchor') { if (c.hp > 0) may.phat('SFX_Anchor_Crack'); } else may.phat('SFX_Enemy_Hit', { ban: loai });
+      }
+      sinhVat.set(c.id, { st: c.state, don, hp: c.hp });
+    }
+    const b = ctx.boss;
+    if (!b) return;
+    const vo = b.anchors?.filter((a) => a.broken).length ?? 0;
+    const phong = b.core?.attack?.phase === 'telegraph';
+    if (trum.state === 'idle' && b.state === 'p1') may.phat('SFX_Enemy_Alert', { ban: LOAI['BS-1'] });
+    if (vo > (trum.vo ?? vo)) may.phat('SFX_Anchor_Break');
+    if (b.state === 'transition' && trum.state && trum.state !== 'transition') may.phat('SFX_Boss_Phase');
+    if (phong && !trum.phong) may.phat('SFX_Core_Discharge');
+    trum = { state: b.state, vo, phong };
+  }
+
+  // Fabricator, giao hàng, tàu bỏ đi. Cũng đọc ctx.trade, mô phỏng cảng chỉ phát trade:start và trade:end.
+  let ben = { trade: null };
+  function capBen() {
+    const t = ctx.trade;
+    const mo = noiO() === 'port' && t?.state === 'open' && !ctx.debug?.paused;
+    const chay = mo && !!t.fab?.job && !t.overheated;
+    may.lap('SFX_Fabricator_Loop', chay ? 1 : 0);
+    may.lap('SFX_Cooling_Vent', mo && t.hold?.type === 'cool' ? 1 : 0, { tau: 0.06 });
+    may.lap('SFX_Heat_Warning', mo && !t.overheated && t.heat > 0 && t.heat >= soBang(ctx, 'Cooling', 'HeatWarningThreshold') ? 1 : 0);
+    if (!mo) return;
+    const day = !!t.fab?.blocked?.includes('khay chất thải đầy');
+    const xong = t.stats?.done ?? 0;
+    const tau = new Map((t.docks ?? []).filter((d) => d.ship).map((d) => [d.ship.id, d.ship.state]));
+    if (t === ben.trade) {
+      if (ben.job && t.fab.job !== ben.job) may.phat('SFX_Product_Ready');
+      if ((t.overheated && !ben.nong) || (day && !ben.day)) may.phat('SFX_Machine_Stop');
+      if (xong > ben.xong) may.phat('SFX_Delivery_Accepted');
+      if ([...tau].some(([id, s]) => s === 'undocking' && ben.tau.get(id) === 'waiting')) may.phat('SFX_Ship_Left');
+    }
+    ben = { trade: t, job: t.fab?.job, nong: !!t.overheated, day, xong, tau };
+  }
+
+  // Sửa khoang, lắp động cơ (ENG1) không có sự kiện: khoang đổi từ chưa sang đã sửa trong cùng một bản lưu.
+  // Về trạm sau chuyến cũng đọc ở đây, từ game.where.
+  let truocGame = { game: null };
+  function capGame() {
+    const g = ctx.game;
+    if (g && g === truocGame.game && Object.keys(g.rooms ?? {}).some((k) => g.rooms[k] && !truocGame.rooms[k])) {
+      may.phat('SFX_Repair_Confirm');
+      may.phat('SFX_Room_Online');
+    }
+    if (g?.where === 'station' && truocGame.where === 'trip') may.phat('SFX_Airlock_Breath');
+    truocGame = { game: g, where: g?.where, rooms: { ...g?.rooms } };
+  }
+
   function cap() {
     if (!may) return;
     const m = mucAm();
@@ -146,6 +223,8 @@ export function createAmThanh(ctx, {
     giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
     capCang();
     capBuoc();
+    capBen();
+    capGame();
 
     const bay = dangBay() && !ctx.debug?.paused;
     const pl = ctx.player;
@@ -162,8 +241,10 @@ export function createAmThanh(ctx, {
     may.lap('AMB_Helmet_Breath', bay ? 1 : 0, { ban: con <= n.nguy ? 3 : con <= n.gap ? 2 : con <= n.thap ? 1 : 0, tau: 0.4 });
     may.lap('AMB_Void_Outer', bay && ctx.map?.scene === 'wake' ? 1 : 0, { tau: 0.8 });
     may.lap('AMB_Station_Hum', ctx.game && noiO() !== 'trip' ? 1 : 0, { tau: 0.6 });
+    may.lap('SFX_Core_Expose_Loop', bay && ctx.boss?.exposed ? 1 : 0);
 
     if (bay) {
+      capSinhVat();
       const nhip = con <= n.nguy ? so('OxyEmergencyBeepSeconds', 'GreyboxRules') : con <= n.gap ? so('OxyCriticalBeepSeconds', 'GreyboxRules') : 0;
       const gio = ctx.tick * DT;
       if (nhip && gio - bipLuc >= nhip - 1e-9) { bipLuc = gio; may.phat('SFX_Oxy_Beep'); }

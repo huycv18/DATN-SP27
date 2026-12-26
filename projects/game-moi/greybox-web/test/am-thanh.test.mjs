@@ -43,8 +43,8 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ 18 âm đợt 1 và tiếng bước, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 19);
+test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
+  assert.equal(GOI.am.length, 44);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
@@ -151,7 +151,7 @@ async function game(them = {}, { khongMo, mucAm } = {}) {
     params: { 'PlayerMovement.MaxMoveSpeed': 5, 'OxyWarningProfile.LowThreshold': 0.5, 'OxyWarningProfile.CriticalThreshold': 0.25, 'OxyWarningProfile.EmergencyThreshold': 0.1, 'GreyboxRules.OxyCriticalBeepSeconds': 1.5, 'GreyboxRules.OxyEmergencyBeepSeconds': 0.7 },
     game: { where: 'trip' }, trip: { state: 'flying', cargoKg: 0 }, map: { scene: 'wake', nodes: [{ id: 'N', kind: 'Node' }, { id: 'L', kind: 'Loose' }] },
     player: { vx: 0, vz: 0, forceX: 0, forceZ: 0, oxygen: 100, oxygenMax: 100, mode: 'flying' },
-    gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
+    gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605', 'TOL-606'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
   };
   const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm });
   if (!khongMo) { cuaSo.ban('pointerdown'); await am.sanSang(); }
@@ -189,7 +189,14 @@ test('mỗi sự kiện ra đúng tiếng', async () => {
   assert.deepEqual(ra('gear:shot', { id: 'TOL-603' }), ['SFX_Rifle_Fire']);
   assert.deepEqual(ra('node:damage', { nodeId: 'N' }), ['SFX_Mine_Drill']);
   g.ctx.gear.active = 2;
-  assert.deepEqual(ra('node:damage', { nodeId: 'N' }), [], 'Thermal Cutter chờ đợt 2');
+  assert.deepEqual(ra('node:damage', { nodeId: 'N' }), ['SFX_Mine_Thermal']);
+  g.ctx.gear.active = 3;
+  assert.deepEqual(ra('node:damage', { nodeId: 'N' }), ['SFX_Mine_Salvage']);
+  assert.deepEqual(ra('door:open', { id: 'D1', by: 'socket' }), ['SFX_Door_Unlock']);
+  assert.deepEqual(ra('door:open', { id: 'D1' }), []);
+  assert.deepEqual(ra('boss:down'), ['SFX_Core_Break']);
+  assert.deepEqual(ra('creature:died', { speciesId: 'DL-G02' }), ['SFX_Enemy_Hit']);
+  assert.deepEqual(ra('gear:shot', { id: 'TOL-603', hitId: 'BS-1' }), ['SFX_Rifle_Fire', 'SFX_Boss_Armor_Clank']);
   assert.deepEqual(ra('node:done', { nodeId: 'N' }), ['SFX_Mine_Break']);
   assert.deepEqual(ra('node:done', { nodeId: 'L' }), []);
   assert.deepEqual(ra('creature:hit', { oxyLoss: 10 }), ['SFX_Player_Hit']);
@@ -483,4 +490,67 @@ test('bước chân không có WebGL: hình 2D đếm đủ bước, đứng yê
   const dem = di(1.4, 2);
   assert.ok(Math.abs(dem - mong) <= 1, `${dem} bước, mong ${mong.toFixed(1)}`);
   assert.equal(di(0, 2), 0);
+});
+
+// ---- Đợt 2 ----
+test('Driftlife và Scrapmaw: đổi trạng thái thì ra tiếng một lần', async () => {
+  const g = await game();
+  const con = { id: 'a', speciesId: 'DL-G05', state: 'drift', hp: 80, attack: null };
+  g.ctx.creatures = [con];
+  g.buoc();
+  const tieng = () => { g.ac.currentTime += 1; g.buoc(); const x = g.am.may().dangKeu().filter((t) => /Enemy|Anchor|Boss|Core/.test(t)); g.ac.nguon.filter((n) => !n.loop).forEach((n) => n.het()); return x; };
+  assert.deepEqual(tieng(), []);
+  con.state = 'alert';
+  assert.deepEqual(tieng(), ['SFX_Enemy_Alert']);
+  assert.deepEqual(tieng(), []);
+  Object.assign(con, { state: 'attack', attack: { name: 'eel_bite', phase: 'telegraph' } });
+  assert.deepEqual(tieng(), ['SFX_Enemy_Telegraph']);
+  assert.deepEqual(tieng(), []);
+  con.hp = 60;
+  assert.deepEqual(tieng(), ['SFX_Enemy_Hit']);
+  g.ctx.creatures = [{ id: 'N', speciesId: 'BS-1', part: 'anchor', state: 'drift', hp: 30 }];
+  g.ctx.boss = { state: 'idle', anchors: [{ broken: false }], core: {}, exposed: false };
+  tieng();
+  g.ctx.boss.state = 'p1';
+  g.ctx.creatures[0].hp = 20;
+  assert.deepEqual(tieng().sort(), ['SFX_Anchor_Crack', 'SFX_Enemy_Alert']);
+  g.ctx.boss.anchors[0].broken = true;
+  g.ctx.boss.state = 'transition';
+  assert.deepEqual(tieng().sort(), ['SFX_Anchor_Break', 'SFX_Boss_Phase']);
+  Object.assign(g.ctx.boss, { state: 'p2', exposed: true, core: { attack: { phase: 'telegraph' } } });
+  assert.deepEqual(tieng().filter((t) => t !== 'SFX_Core_Expose_Loop'), ['SFX_Core_Discharge']);
+  assert.ok(g.lap().includes('SFX_Core_Expose_Loop'));
+});
+
+test('cảng: Fabricator, quá nhiệt, làm mát, giao đúng, khách bỏ đi', async () => {
+  const g = await game({ game: { where: 'port', rooms: {} } });
+  g.ctx.c1 = { so: { Cooling: { c1: { HeatWarningThreshold: 70 } } } };
+  const trade = g.ctx.trade = { state: 'open', fab: { job: {}, blocked: [] }, overheated: false, heat: 0, hold: null, stats: { done: 0 }, docks: [{ ship: { id: 1, type: 'TA02', state: 'waiting' } }], orders: [] };
+  const tieng = () => { g.ac.currentTime += 1; g.buoc(); const x = g.am.may().dangKeu().filter((t) => AM[t] && !/AMB|Loop|Vent|Warning|Dock/.test(t)); g.ac.nguon.filter((n) => !n.loop).forEach((n) => n.het()); return x.sort(); };
+  tieng();
+  assert.ok(g.lap().includes('SFX_Fabricator_Loop'));
+  trade.fab.job = null;
+  trade.stats.done = 1;
+  assert.deepEqual(tieng(), ['SFX_Delivery_Accepted', 'SFX_Product_Ready']);
+  assert.ok(!g.lap().includes('SFX_Fabricator_Loop'));
+  trade.heat = 80;
+  trade.hold = { type: 'cool' };
+  tieng();
+  assert.ok(g.am.may().dangKeu().includes('SFX_Heat_Warning') && g.am.may().dangKeu().includes('SFX_Cooling_Vent'));
+  trade.overheated = true;
+  trade.docks[0].ship.state = 'undocking';
+  assert.deepEqual(tieng(), ['SFX_Machine_Stop', 'SFX_Ship_Left']);
+  trade.state = 'report';
+  tieng();
+  assert.deepEqual(g.lap(), ['AMB_Station_Hum']);
+});
+
+test('trạm: ra cửa khí, về trạm, sửa khoang. Nạp bản lưu khác thì không kêu sửa', async () => {
+  const g = await game({ game: { where: 'trip', rooms: { KH04: false } } });
+  const tieng = (fn) => { g.ac.currentTime += 1; fn?.(); g.buoc(); const x = g.am.may().dangKeu().filter((t) => AM[t] && !/AMB|Loop/.test(t)); g.ac.nguon.filter((n) => !n.loop).forEach((n) => n.het()); return x.sort(); };
+  tieng();
+  assert.deepEqual(tieng(() => g.ctx.events.emit('game:launch', {})), ['SFX_Airlock_Cycle']);
+  assert.deepEqual(tieng(() => { g.ctx.game.where = 'station'; }), ['SFX_Airlock_Breath']);
+  assert.deepEqual(tieng(() => { g.ctx.game.rooms.KH04 = true; }), ['SFX_Repair_Confirm', 'SFX_Room_Online']);
+  assert.deepEqual(tieng(() => { g.ctx.game = { where: 'station', rooms: { KH04: true, KH05: true } }; }), []);
 });

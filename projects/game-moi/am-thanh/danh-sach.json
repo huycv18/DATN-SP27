@@ -325,5 +325,394 @@
     "ghiChu": ""
    }
   ]
+ },
+ {
+  "ten": "SFX_Airlock_Cycle",
+  "viet": "Cửa khí đi ra",
+  "luc": "Ra khỏi trạm để đi chuyến",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Airlock_Cycle",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Airlock_Breath",
+  "viet": "Cửa khí về trạm",
+  "luc": "Vào lại trạm sau chuyến",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Airlock_Breath",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Door_Unlock",
+  "viet": "Mở cửa khóa nguồn",
+  "luc": "Kích nguồn mở cửa ở Cinder",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Door_Unlock",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Session_Start",
+  "viet": "Mở bán",
+  "luc": "Xác nhận Mở bán, nguyên liệu trôi vào Fabricator",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Session_Start",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Fabricator_Loop",
+  "viet": "Fabricator đang chế",
+  "luc": "Kêu suốt lúc máy chạy",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Fabricator_Loop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Product_Ready",
+  "viet": "Chế xong món",
+  "luc": "Thành phẩm ra quầy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Product_Ready",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Heat_Warning",
+  "viet": "Fabricator nóng",
+  "luc": "Nhiệt vượt mức cảnh báo",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Heat_Warning",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Machine_Stop",
+  "viet": "Fabricator dừng",
+  "luc": "Quá nhiệt hoặc khay chất thải đầy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Machine_Stop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Cooling_Vent",
+  "viet": "Làm mát",
+  "luc": "Giữ phím làm mát",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Cooling_Vent",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Repair_Confirm",
+  "viet": "Sửa khoang",
+  "luc": "Xác nhận sửa khoang hoặc lắp động cơ",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Repair_Confirm",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Room_Online",
+  "viet": "Khoang hoạt động",
+  "luc": "Khoang chuyển sang Hoạt động",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Room_Online",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Thermal",
+  "viet": "Cắt nhiệt",
+  "luc": "Mỗi nhịp Thermal Cutter",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Mine_Thermal",
+    "ghiChu": "Bản 1"
+   },
+   {
+    "ten": "SFX_Mine_Thermal_2",
+    "ghiChu": "Bản 2"
+   },
+   {
+    "ten": "SFX_Mine_Thermal_3",
+    "ghiChu": "Bản 3"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Salvage",
+  "viet": "Cưa vỏ tàu",
+  "luc": "Mỗi nhịp Salvage Cutter",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Mine_Salvage",
+    "ghiChu": "Bản 1"
+   },
+   {
+    "ten": "SFX_Mine_Salvage_2",
+    "ghiChu": "Bản 2"
+   },
+   {
+    "ten": "SFX_Mine_Salvage_3",
+    "ghiChu": "Bản 3"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Enemy_Alert",
+  "viet": "Driftlife thấy người chơi",
+  "luc": "Một con bắt đầu để ý, bỏ chạy hoặc lao vào",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Enemy_Alert_G01",
+    "ghiChu": "Driftmoth"
+   },
+   {
+    "ten": "SFX_Enemy_Alert_G02",
+    "ghiChu": "Skitter Ray"
+   },
+   {
+    "ten": "SFX_Enemy_Alert_G04",
+    "ghiChu": "Sting Krill"
+   },
+   {
+    "ten": "SFX_Enemy_Alert_G05",
+    "ghiChu": "Arc Eel"
+   },
+   {
+    "ten": "SFX_Enemy_Alert_BS1",
+    "ghiChu": "Scrapmaw"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Enemy_Telegraph",
+  "viet": "Báo trước đòn",
+  "luc": "Pha Báo trước của một đòn, đỉnh đúng lúc ra đòn",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Enemy_Telegraph_Krill",
+    "ghiChu": "Sting Krill lao chích"
+   },
+   {
+    "ten": "SFX_Enemy_Telegraph_EelBite",
+    "ghiChu": "Arc Eel lao cắn"
+   },
+   {
+    "ten": "SFX_Enemy_Telegraph_EelShock",
+    "ghiChu": "Arc Eel phóng điện"
+   },
+   {
+    "ten": "SFX_Enemy_Telegraph_Sweep",
+    "ghiChu": "Scrapmaw quét"
+   },
+   {
+    "ten": "SFX_Enemy_Telegraph_Charge",
+    "ghiChu": "Scrapmaw lao"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Enemy_Hit",
+  "viet": "Driftlife trúng đòn",
+  "luc": "Một con mất máu",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Enemy_Hit_G01",
+    "ghiChu": "Driftmoth"
+   },
+   {
+    "ten": "SFX_Enemy_Hit_G02",
+    "ghiChu": "Skitter Ray"
+   },
+   {
+    "ten": "SFX_Enemy_Hit_G04",
+    "ghiChu": "Sting Krill"
+   },
+   {
+    "ten": "SFX_Enemy_Hit_G05",
+    "ghiChu": "Arc Eel"
+   },
+   {
+    "ten": "SFX_Enemy_Hit_BS1",
+    "ghiChu": "Scrapmaw"
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Anchor_Crack",
+  "viet": "Điểm neo rạn",
+  "luc": "Tether trúng điểm neo",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Anchor_Crack",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Anchor_Break",
+  "viet": "Vỡ điểm neo",
+  "luc": "Một điểm neo vỡ",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Anchor_Break",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Boss_Armor_Clank",
+  "viet": "Vỏ giáp",
+  "luc": "Bắn vào Scrapmaw khi lõi chưa hở",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Boss_Armor_Clank",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Boss_Phase",
+  "viet": "Scrapmaw rời tổ",
+  "luc": "Vỡ đủ ba điểm neo",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Boss_Phase",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Core_Expose_Loop",
+  "viet": "Lõi đang lộ",
+  "luc": "Kêu suốt lúc lõi Scrapmaw hở",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Core_Expose_Loop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Core_Discharge",
+  "viet": "Lõi phòng phóng điện",
+  "luc": "Lõi phòng bắt đầu nạp, nổ sau 1,3 giây",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Core_Discharge",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Core_Break",
+  "viet": "Hạ Scrapmaw",
+  "luc": "Scrapmaw gục",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Core_Break",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Delivery_Accepted",
+  "viet": "Giao đúng đơn",
+  "luc": "Giao đúng sản phẩm cho tàu",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Delivery_Accepted",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Ship_Left",
+  "viet": "Khách bỏ đi",
+  "luc": "Tàu rời khi chưa được giao",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Ship_Left",
+    "ghiChu": ""
+   }
+  ]
  }
 ]

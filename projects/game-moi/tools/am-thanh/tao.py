@@ -1,4 +1,4 @@
-"""Tạo SFX của The Novent bằng tổng hợp số, không dùng mẫu âm nào. GD-127 đợt 1: 18 âm.
+"""Tạo SFX của The Novent bằng tổng hợp số, không dùng mẫu âm nào. GD-127: đợt 1 (18 âm), bước chân, đợt 2.
 
 Chạy ở projects/game-moi:
   python -X utf8 tools/am-thanh/tao.py                 cả bộ
@@ -404,7 +404,458 @@ def step(r):
     return loc(bao_hoa(x, 1.6), 'low', 2800, 1)  # ép bớt đỉnh, để Opus giải ra không chạm -1 dBFS
 
 
-# ---- Bảng 19 âm ----
+# ---- Đợt 2: cửa ----
+
+def _dap(r, n, diem, muc_do):
+    """Đường bao rồi mức: lối viết gọn cho một lớp nhiễu hơi."""
+    return can(nhieu_ve(r, n, diem[0]) * bao(n, diem[1]), muc_do)
+
+
+def _sap(r, x, luc, goc, muc):
+    """Chốt hay kẹp thép sập: tấm ngân trầm cộng tiếng lẫy."""
+    dat(x, can(go(r, mau(0.5), mode(r, goc, 10, 0.09, 0.45), 1.6, 0.5), muc), luc)
+    dat(x, can(go(r, mau(0.09), mode(r, goc * 6, 5, 0.01, 0.5), 0.3, 0.4), muc - 7), luc)
+
+
+def airlock_cycle(r):
+    """Kẹp mở, khí xả dài tụt áp, cửa trượt ra rồi đóng sập lại."""
+    n = mau(2.5)
+    x = np.zeros(n)
+    _sap(r, x, 0, 130, -13)
+    x += _dap(r, n, (lambda t, f: dinh(f, 2600 - 1500 * np.clip(t / 1.2, 0, 1), 0.7) + 0.5 * dinh(f, 500, 0.6),
+                     [(0, 0.001), (0.08, 0.05), (0.14, 1), (0.5, 0.45), (1.2, 0.03), (2.5, 0.0001)]), -15)
+    x += _dap(r, n, (lambda t, f: dinh(f, 190, 0.45) + 0.4 * dinh(f, 620, 0.3),
+                     [(0, 0.001), (0.6, 0.02), (0.8, 1), (1.6, 0.7), (1.85, 0.02), (2.5, 0.0001)]), -20)
+    x += can(sin_theo(duong(n, [(0, 70), (0.6, 95), (1.6, 120), (2.5, 80)])) * bao(n, [(0, 0.001), (0.65, 0.02), (0.85, 1), (1.75, 0.5), (1.9, 0.001), (2.5, 0.0001)]), -24)
+    _sap(r, x, 1.95, 96, -12)
+    _sap(r, x, 2.12, 210, -19)
+    return qua_mu(vang(bao_hoa(x, 1.6), phong(r, 0.8, 26, 2000), 0.16), he=0.45)
+
+
+def airlock_breath(r):
+    """Khóa khí cạch, rồi một hơi hít sâu nhẹ người."""
+    n = mau(1.5)
+    x = np.zeros(n)
+    _sap(r, x, 0, 260, -16)
+    dat(x, can(_hoi(r, mau(0.95), 'hit', 0.9, 0.92), -17), 0.3)
+    dat(x, can(go(r, mau(0.1), mode(r, 830, 5, 0.009), 0.4), -27), 1.3)
+    return qua_mu(vang(x, phong(r, 0.4, 12, 2500), 0.12), he=0.4)
+
+
+def door_unlock(r):
+    """Điện cấp vào trụ, rơ le đóng, hai chốt nặng rút ra."""
+    n = mau(1.9)
+    t = truc(n)
+    x = can((sin_theo(duong(n, [(0, 55), (0.7, 108), (1.9, 110)])) + 0.5 * sin_theo(duong(n, [(0, 165), (0.7, 325), (1.9, 330)])))
+            * bao(n, [(0, 0.05), (0.1, 0.2), (0.65, 1), (0.9, 0.5), (1.6, 0.03), (1.9, 0.0001)]), -20)
+    x += can(_tia_dien(r, n, 380 * np.exp(-t / 0.25), 2400) * bao(n, [(0, 1), (0.6, 0.2), (1.9, 0.0001)]), -24)
+    for luc in (0, 0.11):
+        dat(x, can(go(r, mau(0.08), mode(r, 1200, 5, 0.008), 0.3), -20), luc)
+    _sap(r, x, 0.72, 88, -10)
+    _sap(r, x, 1.02, 112, -12)
+    return qua_mu(vang(bao_hoa(x, 1.7), phong(r, 1.0, 30, 1800), 0.18), he=0.45)
+
+
+# ---- Đợt 2: Fabricator ----
+
+def session_start(r):
+    """Nguyên liệu lăn xuống phễu, máy lên vòng, chuông mở cảng."""
+    n = mau(1.9)
+    x = np.zeros(n)
+    for i in range(11):
+        luc = i * 0.055 + r.uniform(0, 0.025)
+        dat(x, can(go(r, mau(0.2), mode(r, r.uniform(240, 520), 7, 0.025, 0.45), 0.7, 0.5), -19 - i * 0.5), luc)
+    x += can(sum(sin_theo(duong(n, [(0, 30), (0.5, 40), (1.3, 100), (1.9, 100)]) * k, k) / k for k in range(1, 9))
+             * bao(n, [(0, 0.001), (0.45, 0.05), (1.3, 1), (1.6, 0.4), (1.9, 0.0001)]), -20)
+    for f, luc in [(392, 1.05), (587.3, 1.19)]:
+        dat(x, can(go(r, mau(0.7), [(f, 1, 0.16), (f * 2.01, 0.3, 0.08), (f * 3.9, 0.15, 0.03)], 0.9, 0.2), -20), luc)
+    return vang(x, phong(r, 0.6, 20, 2500), 0.15)
+
+
+def fabricator_loop(r):
+    """Máy chế: mô tơ đều, búa ép hai nhịp mỗi giây, băng chuyền sột soạt. Vòng 4 giây."""
+    n = mau(4)
+    t = truc(n)
+    moto = sum(np.sin(2 * np.pi * 55 * k * t + r.uniform(0, 6)) * k ** -0.9 for k in range(1, 14))
+    y = can(moto * (1 + 0.1 * np.sin(2 * np.pi * 4 * t)), -22, True)
+    bang = nhieu_ve(r, n, lambda u, f: dinh(f, 900, 0.8) + 0.4 * dinh(f, 2400, 0.5), True)
+    y += can(bang * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * t) ** 2), -27, True)
+    bua = np.zeros(n)
+    for i in range(8):
+        dat(bua, go(r, mau(0.3), mode(r, 150 if i % 2 == 0 else 205, 8, 0.045, 0.6), 1.4, 0.4), i * 0.5 + 0.06, 1 if i % 2 == 0 else 0.6, True)
+    y += can(bua, -20, True)
+    return pho(y, [(20, -30), (50, -2), (200, 0), (2000, -1), (5000, -10), (12000, -26), (24000, -60)])
+
+
+def product_ready(r):
+    """Khay đẩy thành phẩm ra quầy, chuông máy một tiếng đôi."""
+    n = mau(1.1)
+    x = np.zeros(n)
+    dat(x, can(go(r, mau(0.2), mode(r, 290, 8, 0.03, 0.5), 1.0, 0.4), -17), 0)
+    for f, luc, muc in [(880, 0.07, -15), (1318.5, 0.19, -16)]:
+        dat(x, can(go(r, mau(0.85), [(f, 1, 0.2), (f * 2.76, 0.22, 0.06), (f * 5.4, 0.08, 0.02)], 0.7, 0.15), muc), luc)
+    return vang(x, phong(r, 0.5, 14, 3000), 0.14)
+
+
+def heat_warning(r):
+    """Hơi rít qua khe, phồng lên từng nhịp gấp. Vòng 2 giây."""
+    n = mau(2)
+    t = truc(n)
+    nhip = 0.5 - 0.5 * np.cos(2 * np.pi * 2 * t)
+    rit = nhieu_ve(r, n, lambda u, f: dinh(f, 3100, 0.22) + 0.5 * dinh(f, 5200, 0.3) + 0.3 * dinh(f, 1500, 0.4), True)
+    coi = sin_theo(1568 * (1 + 0.03 * nhip)) + 0.3 * sin_theo(2349 * (1 + 0.03 * nhip))
+    y = can(rit * (0.25 + 0.75 * nhip ** 2), -18, True) + can(coi * nhip ** 3, -24, True)
+    return pho(y, [(20, -40), (400, -6), (1500, 0), (6000, -2), (11000, -18), (24000, -60)])
+
+
+def machine_stop(r):
+    """Cầu dao nhảy, mô tơ tụt vòng nặng nề, xì một hơi."""
+    n = mau(1.8)
+    x = np.zeros(n)
+    _sap(r, x, 0, 115, -11)
+    f = duong(n, [(0, 110), (0.15, 90), (0.8, 38), (1.8, 24)])
+    x += can(sum(sin_theo(f * k, k) * k ** -0.9 for k in range(1, 12)) * bao(n, [(0, 0.3), (0.03, 1), (0.6, 0.5), (1.2, 0.08), (1.8, 0.0001)]), -16)
+    x += _dap(r, n, (lambda t, f: dinh(f, 1800, 0.7), [(0, 0.001), (0.7, 0.02), (0.85, 1), (1.2, 0.12), (1.8, 0.0001)]), -22)
+    return vang(bao_hoa(x, 1.6), phong(r, 0.7, 22, 1800), 0.16)
+
+
+def cooling_vent(r):
+    """Van làm mát mở hết: hơi phun mạnh, ống rung. Vòng 2,5 giây."""
+    n = mau(2.5)
+    hoi = nhieu_ve(r, n, lambda u, f: dinh(f, 2300, 1.0) + 0.5 * dinh(f, 620, 0.7) + 0.35 * dinh(f, 6000, 0.6), True)
+    ong = nhieu_ve(r, n, lambda u, f: dinh(f, 140, 0.35), True)
+    y = can(hoi * (1 + 0.12 * troi(r, n, 11)), -18, True) + can(ong, -25, True)
+    return pho(y, [(20, -30), (80, -3), (400, 0), (6000, -2), (11000, -16), (24000, -60)])
+
+
+# ---- Đợt 2: sửa khoang ----
+
+def repair_confirm(r):
+    """Mỏ hàn xẹt hai đoạn, rồi súng vặn ốc siết hai phát."""
+    n = mau(1.6)
+    han = _tia_dien(r, n, 900, 3000) * (1 + 0.3 * troi(r, n, 20, False))
+    x = can(han * bao(n, [(0, 0.3), (0.01, 1), (0.28, 0.8), (0.33, 0.01), (0.4, 1), (0.62, 0.7), (0.68, 0.001), (1.6, 0.0001)]), -18)
+    for luc in (0.82, 1.14):
+        m = mau(0.24)
+        f = duong(m, [(0, 90), (0.06, 190), (0.18, 150), (0.24, 60)])
+        sung = sum(sin_theo(f * k, k) * k ** -0.6 for k in range(1, 14)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 34 * truc(m))))
+        dat(x, can(sung * bao(m, [(0, 0.1), (0.01, 1), (0.18, 0.8), (0.24, 0.001)]), -17), luc)
+        _sap(r, x, luc + 0.2, 340, -19)
+    return vang(bao_hoa(x, 1.5), phong(r, 0.5, 18, 2500), 0.14)
+
+
+def room_online(r):
+    """Cầu dao đóng, đèn bật từng dãy, quạt và biến áp lên tiếng."""
+    n = mau(2.8)
+    x = np.zeros(n)
+    _sap(r, x, 0, 100, -14)
+    for i, luc in enumerate((0.45, 0.75, 1.05)):
+        _sap(r, x, luc, 190 + 35 * i, -17)
+        dat(x, can(go(r, mau(0.4), [(400 * (1 + 0.25 * i), 1, 0.09), (800 * (1 + 0.25 * i), 0.3, 0.05)], 1.0), -22), luc + 0.02)
+    e = bao(n, [(0, 0.001), (0.5, 0.02), (1.6, 1), (2.2, 0.55), (2.8, 0.0001)])
+    u = sum(sin_theo(np.full(n, f), r.uniform(0, 6)) * a for f, a in [(100, 1), (100.6, 0.6), (200, 0.45), (300, 0.2), (400, 0.12)])
+    quat = nhieu_ve(r, n, lambda t, f: dinh(f, 200 + 250 * np.clip(t / 1.8, 0, 1), 0.9))
+    x += can(u * e, -20) + can(quat * e, -22)
+    return vang(x, phong(r, 0.9, 30, 2000), 0.18)
+
+
+# ---- Đợt 2: hai lưỡi cắt ----
+
+def mine_thermal(r):
+    """Một nhịp cắt nhiệt: lưỡi xèo trên băng, hơi bốc, vài vết rạn lách tách."""
+    n = mau(0.56)
+    b = bao(n, [(0, 0.08), (0.02, 1), (0.34, 0.8), (0.48, 0.15), (0.56, 0.0003)])
+    xeo = nhieu_ve(r, n, lambda t, f: dinh(f, r.uniform(3300, 4100), 0.6) + 0.6 * dinh(f, 1600, 0.45)) * (1 + 0.35 * troi(r, n, 35, False))
+    ran = lach_tach(r, n, 70, [(1350, 1, 0.012), (2300, 0.8, 0.008), (3900, 0.5, 0.004)], tan=0.8)
+    u = sin_theo(np.full(n, r.uniform(205, 225))) + 0.4 * sin_theo(np.full(n, 440.0))
+    x = can(xeo * b, -18) + can(ran * b, -18) + can(u * b, -23)
+    return qua_mu(bao_hoa(x, 1.5), he=0.55)
+
+
+def mine_salvage(r):
+    """Đĩa cưa rít lên rồi trầm xuống khi ăn vào kim loại, mối gắn bật."""
+    n = mau(0.6)
+    b = bao(n, [(0, 0.06), (0.04, 0.9), (0.12, 1), (0.4, 0.8), (0.52, 0.1), (0.6, 0.0003)])
+    f = duong(n, [(0, 520), (0.08, 760), (0.16, 470), (0.42, 440), (0.6, 600)]) * r.uniform(0.96, 1.04)
+    rang = bao_hoa(sin_theo(f) + 0.7 * sin_theo(f * 2.01) + 0.5 * sin_theo(f * 3.48) + 0.3 * sin_theo(f * 5.2), 2.5)
+    mat = nhieu_ve(r, n, lambda t, g: dinh(g, 2100, 0.5) + 0.5 * dinh(g, 900, 0.5)) * (1 + 0.5 * np.sin(2 * np.pi * 47 * truc(n)))
+    x = can(rang * b, -19) + can(mat * b, -19)
+    dat(x, can(go(r, mau(0.14), mode(r, r.uniform(300, 380), 8, 0.02, 0.4), 0.4, 0.5), -16), 0.45)
+    return qua_mu(bao_hoa(x, 1.6), he=0.65)
+
+
+# ---- Đợt 2: Driftlife ----
+
+def _hong(r, n, f, eq, rung=0.0, hz=30.0):
+    """Cổ họng sinh vật: họa âm theo đường cao độ f, run theo hz, rồi ép qua khoang cộng hưởng eq."""
+    f = f * (1 + 0.025 * troi(r, n, 14, False))
+    y = sum(sin_theo(f * k, r.uniform(0, 6)) * k ** -0.8 for k in range(1, 16))
+    y = y * (1 - rung * (0.5 - 0.5 * np.cos(2 * np.pi * np.cumsum(hz * (1 + 0.15 * troi(r, n, 3, False))) / SR)))
+    y += 0.25 * r.standard_normal(n) * np.abs(y)
+    return pho(np.concatenate([y, np.zeros(mau(0.05))]), eq)[:n]
+
+
+def _tach(r, x, luc, goc, muc):
+    dat(x, can(go(r, mau(0.08), [(goc, 1, 0.006), (goc * 1.73, 0.6, 0.004), (goc * 2.6, 0.35, 0.002)], 0.2, 0.4), muc), luc)
+
+
+_EQ_HONG = {  # khoang miệng từng loài
+    'moth': [(100, -30), (500, -8), (1100, 0), (2200, -6), (5000, -18), (24000, -60)],
+    'ray': [(100, -30), (600, -6), (1700, 0), (3000, -4), (6000, -20), (24000, -60)],
+    'krill': [(200, -40), (1200, -8), (2600, 0), (4200, -6), (9000, -24), (24000, -60)],
+    'eel': [(40, -12), (130, 0), (420, 2), (900, -6), (2500, -16), (24000, -60)],
+    'maw': [(25, -8), (60, 0), (180, 3), (480, -2), (1200, -12), (4000, -28), (24000, -60)],
+}
+
+
+def _canh(r, n, hz, giua):
+    """Cánh mỏng đập: nhiễu mềm bị chặt theo nhịp."""
+    g = nhieu_ve(r, n, lambda t, f: dinh(f, giua, 0.6))
+    return g * np.maximum(0, np.sin(2 * np.pi * np.cumsum(hz * (1 + 0.2 * troi(r, n, 4, False))) / SR)) ** 2
+
+
+def alert_moth(r):
+    n = mau(0.7)
+    b = bao(n, [(0, 0.1), (0.05, 1), (0.4, 0.6), (0.7, 0.0005)])
+    x = can(_canh(r, n, np.full(n, 26.0), 800) * b, -17)
+    for luc in (0.06, 0.2):
+        m = mau(0.12)
+        dat(x, can(_hong(r, m, duong(m, [(0, 520), (0.05, 760), (0.12, 610)]), _EQ_HONG['moth']) * bao(m, [(0, 0.1), (0.02, 1), (0.12, 0.001)]), -21), luc)
+    return qua_mu(x, he=0.55)
+
+
+def alert_ray(r):
+    n = mau(0.75)
+    x = np.zeros(n)
+    for i in range(6):
+        _tach(r, x, i * 0.045, 900 + 90 * i, -19)
+    m = mau(0.42)
+    dat(x, can(_hong(r, m, duong(m, [(0, 900), (0.08, 1150), (0.42, 520)]), _EQ_HONG['ray'], 0.5, 22) * bao(m, [(0, 0.1), (0.03, 1), (0.2, 0.6), (0.42, 0.001)]), -16), 0.24)
+    return qua_mu(vang(x, phong(r, 0.5, 18, 1800), 0.15), he=0.55)
+
+
+def alert_krill(r):
+    n = mau(0.6)
+    x = np.zeros(n)
+    luc = 0.0
+    for i in range(14):
+        _tach(r, x, luc, r.uniform(1900, 2600), -19 + 3 * np.sin(i / 13 * np.pi))
+        luc += r.uniform(0.022, 0.038)
+    m = mau(0.18)
+    dat(x, can(_hong(r, m, duong(m, [(0, 1100), (0.18, 1500)]), _EQ_HONG['krill'], 0.7, 55) * bao(m, [(0, 0.1), (0.02, 1), (0.18, 0.001)]), -20), 0.3)
+    return qua_mu(x, he=0.5)
+
+
+def alert_eel(r):
+    n = mau(1.2)
+    b = bao(n, [(0, 0.1), (0.12, 0.7), (0.35, 1), (0.8, 0.5), (1.2, 0.0005)])
+    g = _hong(r, n, duong(n, [(0, 78), (0.3, 112), (0.8, 90), (1.2, 62)]), _EQ_HONG['eel'], 0.6, 31)
+    x = can(g * b, -15) + can(_tia_dien(r, n, 130, 2100) * b, -24)
+    return qua_mu(vang(bao_hoa(x, 1.5), phong(r, 0.7, 24, 1200), 0.16), he=0.7)
+
+
+def alert_maw(r):
+    """Scrapmaw tỉnh: gầm sâu, sắt vụn quanh mình rung theo."""
+    n = mau(2.2)
+    b = bao(n, [(0, 0.08), (0.25, 0.7), (0.55, 1), (1.4, 0.55), (2.2, 0.0005)])
+    g = _hong(r, n, duong(n, [(0, 44), (0.5, 68), (1.3, 55), (2.2, 33)]), _EQ_HONG['maw'], 0.55, 19)
+    sat = lach_tach(r, n, 60, mode(r, 380, 7, 0.03, 0.5))
+    x = can(g * b, -13) + can(sat * b, -26)
+    return qua_mu(vang(bao_hoa(x, 2.0), phong(r, 1.5, 50, 900), 0.22), he=0.65)
+
+
+def hit_cua(loai, dai, f0, f1, chat):
+    """Trúng đòn: cú chạm vào thân mềm hay vỏ cứng, rồi tiếng kêu tụt cao độ."""
+    def ham(r):
+        n = mau(dai)
+        x = np.zeros(n)
+        dat(x, can(go(r, mau(0.12), [(chat, 1, 0.022), (chat * 1.6, 0.7, 0.015), (chat * 3.1, 0.3, 0.007)], 1.2, 0.6), -16), 0)
+        m = mau(dai - 0.02)
+        dat(x, can(_hong(r, m, duong(m, [(0, f0), (dai * 0.5, f1), (dai - 0.02, f1 * 0.85)]), _EQ_HONG[loai], 0.3, 34)
+                   * bao(m, [(0, 0.3), (0.015, 1), (dai * 0.45, 0.35), (dai - 0.02, 0.0005)]), -17), 0.012)
+        return qua_mu(bao_hoa(x, 1.6), he=0.6)
+    return ham
+
+
+def _len(n, dai, day=0.12):
+    """Đường bao của tiếng báo đòn: to dần suốt lúc báo trước rồi cắt gọn."""
+    return bao(n, [(0, day), (dai * 0.5, 0.4), (dai * 0.95, 1), (dai + 0.1, 0.0005)])
+
+
+def bao_krill(r):
+    """0,7 giây: càng gõ dồn dần, tiếng rít mảnh leo lên."""
+    dai = 0.7
+    n = mau(dai + 0.1)
+    x = can(_hong(r, n, duong(n, [(0, 700), (dai, 1900), (dai + 0.1, 1900)]), _EQ_HONG['krill'], 0.8, 40) * _len(n, dai), -17)
+    luc, buoc = 0.0, 0.1
+    while luc < dai:
+        _tach(r, x, luc, 1800 + 1400 * luc / dai, -19)
+        luc, buoc = luc + buoc, max(0.022, buoc * 0.82)
+    return qua_mu(x, he=0.3)
+
+
+def bao_ray_can(r):
+    """Arc Eel sắp lao cắn, 0,7 giây: rít lấy đà, cổ họng leo cao."""
+    dai = 0.7
+    n = mau(dai + 0.1)
+    g = _hong(r, n, duong(n, [(0, 90), (dai, 310), (dai + 0.1, 320)]), _EQ_HONG['ray'], 0.6, 26)
+    hoi = nhieu_ve(r, n, lambda t, f: dinh(f, 700 + 2600 * np.clip(t / dai, 0, 1), 0.35))
+    x = can(g * _len(n, dai), -16) + can(hoi * _len(n, dai, 0.06), -17)
+    return qua_mu(bao_hoa(x, 1.7), he=0.35)
+
+
+def bao_dien(r):
+    """Arc Eel sắp phóng điện, 1 giây: tụ nạp, ù leo cao, tia xẹt dày lên."""
+    dai = 1.0
+    n = mau(dai + 0.1)
+    f = duong(n, [(0, 160), (dai, 920), (dai + 0.1, 940)])
+    u = sin_theo(f) + 0.6 * sin_theo(f * 1.5) + 0.35 * sin_theo(f * 3.02)
+    u = u * (0.7 + 0.3 * np.sin(2 * np.pi * np.cumsum(duong(n, [(0, 12), (dai, 46), (dai + 0.1, 46)])) / SR))
+    tia = _tia_dien(r, n, duong(n, [(0, 40), (dai, 900), (dai + 0.1, 900)]), 3200)
+    x = can(u * _len(n, dai), -16) + can(tia * _len(n, dai), -18)
+    return qua_mu(bao_hoa(x, 1.5), he=0.3)
+
+
+def bao_quet(r):
+    """Scrapmaw vung quét, 1,3 giây: kim loại oằn rít lên, gầm dâng."""
+    dai = 1.3
+    n = mau(dai + 0.15)
+    g = _hong(r, n, duong(n, [(0, 46), (dai, 125), (dai + 0.15, 125)]), _EQ_HONG['maw'], 0.5, 24)
+    oan = sum(a * sin_theo(duong(n, [(0, f), (dai, f * 2.2), (dai + 0.15, f * 2.2)]) * (1 + 0.01 * troi(r, n, 9, False)), r.uniform(0, 6))
+              for f, a in [(290, 1), (447, 0.7), (731, 0.5)])
+    x = can(g * _len(n, dai), -14) + can(oan * _len(n, dai, 0.05), -18)
+    return qua_mu(vang(bao_hoa(x, 1.8), phong(r, 0.6, 24, 1500), 0.12), he=0.4)
+
+
+def bao_lao(r):
+    """Scrapmaw lấy đà lao, 1 giây: ba cú thở bơm dồn, còi cổ leo cao."""
+    dai = 1.0
+    n = mau(dai + 0.15)
+    x = can(_hong(r, n, duong(n, [(0, 70), (dai, 240), (dai + 0.15, 240)]), _EQ_HONG['maw'], 0.7, 33) * _len(n, dai), -15)
+    x += can(sin_theo(duong(n, [(0, 330), (dai, 1320), (dai + 0.15, 1320)])) * _len(n, dai, 0.03), -22)
+    for luc, muc in [(0, -17), (0.4, -15), (0.7, -13), (0.9, -12)]:
+        dat(x, can(go(r, mau(0.2), [(82, 1, 0.05), (150, 0.7, 0.03), (420, 0.3, 0.012)], 3), muc), luc)
+    return qua_mu(bao_hoa(x, 1.8), he=0.4)
+
+
+# ---- Đợt 2: Scrapmaw ----
+
+def anchor_crack(r):
+    """Điểm neo rạn: một tiếng nứt khô rồi vết nứt bò lan."""
+    n = mau(0.8)
+    x = np.zeros(n)
+    dat(x, can(go(r, mau(0.3), mode(r, 340, 10, 0.045, 0.35), 0.3, 0.6), -13), 0)
+    x += can(lach_tach(r, n, 420 * np.exp(-truc(n) / 0.2), mode(r, 1100, 6, 0.008, 0.5)) * bao(n, [(0, 1), (0.5, 0.3), (0.8, 0.0005)]), -18)
+    return qua_mu(vang(x, phong(r, 0.5, 20, 1500), 0.14), he=0.55)
+
+
+def anchor_break(r):
+    """Xúc tu đứt phựt, quật văng, con quái rống lên."""
+    n = mau(2.0)
+    x = np.zeros(n)
+    _sap(r, x, 0, 90, -10)
+    dat(x, can(lach_tach(r, mau(0.3), 900 * np.exp(-truc(mau(0.3)) / 0.08), mode(r, 700, 7, 0.012, 0.4)), -15), 0)
+    m = mau(0.45)
+    dat(x, can(nhieu_ve(r, m, lambda t, f: dinh(f, 1600 * np.exp(-np.maximum(t, 0) / 0.18) + 180, 0.5)) * bao(m, [(0, 0.1), (0.05, 1), (0.45, 0.001)]), -16), 0.05)
+    m = mau(1.55)
+    dat(x, can(_hong(r, m, duong(m, [(0, 130), (0.2, 165), (0.9, 90), (1.55, 48)]), _EQ_HONG['maw'], 0.6, 23)
+               * bao(m, [(0, 0.1), (0.1, 1), (0.8, 0.6), (1.55, 0.0005)]), -13), 0.4)
+    return qua_mu(vang(bao_hoa(x, 2.0), phong(r, 1.3, 45, 1000), 0.2), he=0.6)
+
+
+def armor_clank(r):
+    """Đạn dội vỏ giáp: tiếng sắt cụt, khô, không ngân."""
+    n = mau(0.34)
+    x = np.zeros(n)
+    dat(x, can(go(r, n, mode(r, 520, 8, 0.03, 0.35, meo=0.09), 0.25, 0.4), -14), 0)
+    dat(x, can(go(r, mau(0.12), [(140, 1, 0.02), (230, 0.6, 0.015)], 2), -20), 0)
+    return qua_mu(bao_hoa(x, 1.8), he=0.45)
+
+
+def boss_phase(r):
+    """Ba neo vỡ hết: một cú nện nặng, rồi tiếng rống khi nó rời tổ."""
+    n = mau(2.6)
+    x = np.zeros(n)
+    dat(x, can(sin_theo(duong(mau(1.0), [(0, 110), (0.1, 52), (1.0, 34)])) * bao(mau(1.0), [(0, 0.1), (0.008, 1), (0.3, 0.35), (1.0, 0.0005)]), -13), 0)
+    _sap(r, x, 0, 62, -12)
+    m = mau(2.1)
+    dat(x, can(_hong(r, m, duong(m, [(0, 60), (0.45, 150), (1.2, 118), (2.1, 42)]), _EQ_HONG['maw'], 0.65, 27)
+               * bao(m, [(0, 0.05), (0.35, 1), (1.3, 0.7), (2.1, 0.0005)]), -12), 0.45)
+    return qua_mu(vang(bao_hoa(x, 2.2), phong(r, 1.6, 55, 900), 0.22), he=0.6)
+
+
+def core_expose(r):
+    """Lõi lộ: nhịp đập như tim, hai nhịp một giây, điện rỉ ra. Vòng 2 giây."""
+    n = mau(2)
+    t = truc(n)
+    tim = np.zeros(n)
+    for i in range(4):
+        for tre, muc in [(0, 1), (0.13, 0.65)]:
+            m = mau(0.26)
+            dat(tim, sin_theo(duong(m, [(0, 118), (0.05, 74), (0.26, 58)])) * bao(m, [(0, 0.05), (0.008, 1), (0.1, 0.3), (0.26, 0.0005)]), i * 0.5 + tre, muc, True)
+    sang = sum(np.sin(2 * np.pi * f * t) for f in (440, 660, 881)) * (0.5 - 0.5 * np.cos(2 * np.pi * 2 * t)) ** 2
+    y = can(tim, -18, True) + can(sang, -27, True) + can(_tia_dien(r, n, np.full(n, 45.0), 2600, True), -28, True)
+    return pho(y, [(20, -30), (40, -2), (100, 0), (3000, -1), (8000, -14), (24000, -60)])
+
+
+def core_discharge(r):
+    """Lõi phòng ù lên 1,3 giây rồi nổ một vòng điện."""
+    n = mau(2.2)
+    t = truc(n)
+    f = duong(n, [(0, 85), (1.3, 620), (2.2, 620)])
+    u = sin_theo(f) + 0.5 * sin_theo(f * 2.01) + 0.3 * sin_theo(f * 3.03)
+    x = can(u * bao(n, [(0, 0.1), (0.7, 0.4), (1.28, 1), (1.34, 0.001), (2.2, 0.0001)]), -17)
+    x += can(_tia_dien(r, n, duong(n, [(0, 30), (1.3, 500), (2.2, 500)]), 2800) * bao(n, [(0, 0.2), (1.28, 1), (1.34, 0.01), (2.2, 0.0001)]), -23)
+    m = mau(0.85)
+    no = nhieu_ve(r, m, lambda t, f: dinh(f, 500 + 3200 * np.exp(-np.maximum(t, 0) / 0.09), 0.8))
+    dat(x, can(no * bao(m, [(0, 0.2), (0.004, 1), (0.1, 0.4), (0.85, 0.0005)]), -11), 1.3)
+    dat(x, can(_tia_dien(r, m, 1200 * np.exp(-truc(m) / 0.15), 3400), -18), 1.3)
+    dat(x, can(go(r, mau(0.5), [(64, 1, 0.12), (131, 0.6, 0.07)], 4), -15), 1.3)
+    return qua_mu(vang(bao_hoa(x, 2.0), phong(r, 0.9, 35, 1600), 0.16), he=0.45)
+
+
+def core_break(r):
+    """Scrapmaw gục: lõi vỡ, tiếng gầm tắt dần, lõi phòng ngân đều."""
+    n = mau(4.2)
+    x = np.zeros(n)
+    _sap(r, x, 0, 70, -10)
+    for i in range(40):
+        luc = r.exponential(0.22)
+        if luc < 1.4:
+            dat(x, can(go(r, mau(0.4), mode(r, r.uniform(700, 2000), 5, 0.05, 0.5), 0.3), -20 - 10 * luc), luc)
+    m = mau(2.8)
+    dat(x, can(_hong(r, m, duong(m, [(0, 140), (0.4, 105), (2.8, 26)]), _EQ_HONG['maw'], 0.7, 15)
+               * bao(m, [(0, 0.2), (0.15, 1), (1.2, 0.35), (2.8, 0.0005)]), -13), 0.12)
+    ngan = sum(a * sin_theo(np.full(n, f), r.uniform(0, 6)) for f, a in [(110, 1), (164.8, 0.6), (220, 0.5), (329.6, 0.25)])
+    x += can(ngan * bao(n, [(0, 0.001), (1.2, 0.02), (2.4, 1), (3.4, 0.5), (4.2, 0.0001)]), -23)
+    return qua_mu(vang(bao_hoa(x, 1.8), phong(r, 2.0, 60, 1100), 0.2), he=0.5)
+
+
+# ---- Đợt 2: giao hàng ----
+
+def delivery_accepted(r):
+    """Kiện hàng đặt xuống khay tàu, khay rút, hai nốt ưng ý đi lên."""
+    n = mau(0.95)
+    x = np.zeros(n)
+    dat(x, can(go(r, mau(0.2), [(150, 1, 0.035), (265, 0.7, 0.025), (610, 0.4, 0.012)], 2.0, 0.4), -15), 0)
+    dat(x, can(go(r, mau(0.2), mode(r, 700, 7, 0.02, 0.5), 0.5), -23), 0.07)
+    for f, luc in [(587.3, 0.15), (880, 0.27)]:
+        dat(x, can(go(r, mau(0.6), [(f, 1, 0.13), (f * 2, 0.3, 0.07), (f * 3.93, 0.2, 0.025)], 0.8, 0.2), -16), luc)
+    return vang(x, phong(r, 0.4, 14, 3000), 0.14)
+
+
+def ship_left(r):
+    """Còi ngắn đi xuống, bong bóng đơn vỡ. Trung tính, không chói."""
+    n = mau(1.2)
+    x = _coi(r, n, [(220, 1), (277.2, 0.6)], [(0, 0.16), (0.24, 0.42)], 560, 0.3)
+    x[mau(0.22):] *= np.linspace(1, 0.55, n - mau(0.22))
+    x = can(x, -18)
+    m = mau(0.1)
+    dat(x, can(sin_theo(duong(m, [(0, 620), (0.1, 190)])) * bao(m, [(0, 0.1), (0.003, 1), (0.1, 0.0005)]), -20), 0.82)
+    return loc(vang(x, phong(r, 0.9, 30, 1500), 0.2), 'low', 5000, 1)
+
+
+# ---- Bảng âm ----
 # tên: (tên tiếng Việt, lúc nào phát, nhóm mức, [(đuôi tên file, ghi chú, hàm)])
 BANG = {
     'SFX_Thrust_Loop': ('Bộ đẩy khi bay', 'Kêu suốt lúc bay, càng nhanh càng to', 'lap', [('', '', thrust)]),
@@ -426,6 +877,32 @@ BANG = {
     'AMB_Station_Hum': ('Nền trong trạm', 'Kêu suốt lúc ở trong trạm', 'nen', [('', '', station_hum)]),
     'AMB_Helmet_Breath': ('Tiếng thở trong mũ', 'Kêu suốt lúc ở ngoài, nhanh dần khi Oxy xuống 50%, 25%, 10%', 'nen', [('', 'Bình thường', helmet_breath(4.4, 5, 1.0)), ('_50', 'Oxy dưới 50%', helmet_breath(3.4, 6, 1.03)), ('_25', 'Oxy dưới 25%', helmet_breath(2.2, 8, 1.08)), ('_10', 'Oxy dưới 10%', helmet_breath(1.4, 12, 1.14))]),
     'AMB_Void_Outer': ('Nền Vành đai ngoài', 'Kêu suốt lúc bay ở Vành đai ngoài', 'nen', [('', '', void_outer)]),
+    # Đợt 2
+    'SFX_Airlock_Cycle': ('Cửa khí đi ra', 'Ra khỏi trạm để đi chuyến', 'mot-lan', [('', '', airlock_cycle)]),
+    'SFX_Airlock_Breath': ('Cửa khí về trạm', 'Vào lại trạm sau chuyến', 'mot-lan', [('', '', airlock_breath)]),
+    'SFX_Door_Unlock': ('Mở cửa khóa nguồn', 'Kích nguồn mở cửa ở Cinder', 'mot-lan', [('', '', door_unlock)]),
+    'SFX_Session_Start': ('Mở bán', 'Xác nhận Mở bán, nguyên liệu trôi vào Fabricator', 'mot-lan', [('', '', session_start)]),
+    'SFX_Fabricator_Loop': ('Fabricator đang chế', 'Kêu suốt lúc máy chạy', 'lap', [('', '', fabricator_loop)]),
+    'SFX_Product_Ready': ('Chế xong món', 'Thành phẩm ra quầy', 'mot-lan', [('', '', product_ready)]),
+    'SFX_Heat_Warning': ('Fabricator nóng', 'Nhiệt vượt mức cảnh báo', 'lap', [('', '', heat_warning)]),
+    'SFX_Machine_Stop': ('Fabricator dừng', 'Quá nhiệt hoặc khay chất thải đầy', 'mot-lan', [('', '', machine_stop)]),
+    'SFX_Cooling_Vent': ('Làm mát', 'Giữ phím làm mát', 'lap', [('', '', cooling_vent)]),
+    'SFX_Repair_Confirm': ('Sửa khoang', 'Xác nhận sửa khoang hoặc lắp động cơ', 'mot-lan', [('', '', repair_confirm)]),
+    'SFX_Room_Online': ('Khoang hoạt động', 'Khoang chuyển sang Hoạt động', 'mot-lan', [('', '', room_online)]),
+    'SFX_Mine_Thermal': ('Cắt nhiệt', 'Mỗi nhịp Thermal Cutter', 'mot-lan', [('', 'Bản 1', mine_thermal), ('_2', 'Bản 2', mine_thermal), ('_3', 'Bản 3', mine_thermal)]),
+    'SFX_Mine_Salvage': ('Cưa vỏ tàu', 'Mỗi nhịp Salvage Cutter', 'mot-lan', [('', 'Bản 1', mine_salvage), ('_2', 'Bản 2', mine_salvage), ('_3', 'Bản 3', mine_salvage)]),
+    'SFX_Enemy_Alert': ('Driftlife thấy người chơi', 'Một con bắt đầu để ý, bỏ chạy hoặc lao vào', 'mot-lan', [('_G01', 'Driftmoth', alert_moth), ('_G02', 'Skitter Ray', alert_ray), ('_G04', 'Sting Krill', alert_krill), ('_G05', 'Arc Eel', alert_eel), ('_BS1', 'Scrapmaw', alert_maw)]),
+    'SFX_Enemy_Telegraph': ('Báo trước đòn', 'Pha Báo trước của một đòn, đỉnh đúng lúc ra đòn', 'canh-bao', [('_Krill', 'Sting Krill lao chích', bao_krill), ('_EelBite', 'Arc Eel lao cắn', bao_ray_can), ('_EelShock', 'Arc Eel phóng điện', bao_dien), ('_Sweep', 'Scrapmaw quét', bao_quet), ('_Charge', 'Scrapmaw lao', bao_lao)]),
+    'SFX_Enemy_Hit': ('Driftlife trúng đòn', 'Một con mất máu', 'mot-lan', [('_G01', 'Driftmoth', hit_cua('moth', 0.28, 800, 420, 420)), ('_G02', 'Skitter Ray', hit_cua('ray', 0.34, 1100, 560, 330)), ('_G04', 'Sting Krill', hit_cua('krill', 0.22, 1700, 900, 900)), ('_G05', 'Arc Eel', hit_cua('eel', 0.46, 190, 90, 190)), ('_BS1', 'Scrapmaw', hit_cua('maw', 0.7, 150, 62, 110))]),
+    'SFX_Anchor_Crack': ('Điểm neo rạn', 'Tether trúng điểm neo', 'mot-lan', [('', '', anchor_crack)]),
+    'SFX_Anchor_Break': ('Vỡ điểm neo', 'Một điểm neo vỡ', 'mot-lan', [('', '', anchor_break)]),
+    'SFX_Boss_Armor_Clank': ('Vỏ giáp', 'Bắn vào Scrapmaw khi lõi chưa hở', 'mot-lan', [('', '', armor_clank)]),
+    'SFX_Boss_Phase': ('Scrapmaw rời tổ', 'Vỡ đủ ba điểm neo', 'mot-lan', [('', '', boss_phase)]),
+    'SFX_Core_Expose_Loop': ('Lõi đang lộ', 'Kêu suốt lúc lõi Scrapmaw hở', 'lap', [('', '', core_expose)]),
+    'SFX_Core_Discharge': ('Lõi phòng phóng điện', 'Lõi phòng bắt đầu nạp, nổ sau 1,3 giây', 'canh-bao', [('', '', core_discharge)]),
+    'SFX_Core_Break': ('Hạ Scrapmaw', 'Scrapmaw gục', 'mot-lan', [('', '', core_break)]),
+    'SFX_Delivery_Accepted': ('Giao đúng đơn', 'Giao đúng sản phẩm cho tàu', 'mot-lan', [('', '', delivery_accepted)]),
+    'SFX_Ship_Left': ('Khách bỏ đi', 'Tàu rời khi chưa được giao', 'mot-lan', [('', '', ship_left)]),
 }
 
 

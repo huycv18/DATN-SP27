@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Nén am-thanh/goc thành greybox-web/am-thanh/bo-am.json: Opus trong vỏ Ogg, cả bộ một file.
 // Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 1,5 MB.
+// Tham số "moi": chỉ nén file chưa có trong bo-am.json.
 //   ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" tools/am-thanh/nen.mjs   (đứng ở projects/game-moi)
 // Bộ nén là WebCodecs của Edge, nên đổi bản Edge thì số byte có thể khác, tiếng không khác.
 // Âm lặp được đệm thêm LE giây lấy từ chính vòng của nó ở hai đầu, bộ phát lặp phần giữa. Nhờ vậy độ trễ của Opus không làm lộ mối nối.
@@ -14,6 +15,7 @@ const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
 const GIONG = process.argv[2] === 'giong';
+const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NGUON = new URL(GIONG ? 'goc/giong/' : 'goc/', GOC);
 const TEN_RA = GIONG ? 'bo-giong.json' : 'bo-am.json';
 const TRAN = GIONG ? 1.5e6 : 4e6; // byte, cả bộ
@@ -103,6 +105,7 @@ async function so(ten, lap, le, chu) {
 const bang = GIONG
   ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', GOC), 'utf8'));
+const cu = new Map(CHI_MOI ? JSON.parse(readFileSync(new URL(TEN_RA, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f])) : []);
 const chu = createServer((req, res) => {
   const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
   res.writeHead(200, { 'Content-Type': m ? 'audio/wav' : 'text/html; charset=utf-8' });
@@ -118,6 +121,8 @@ try {
   for (const a of bang) {
     const le = a.lap ? LE * 48000 : 0;
     for (const f of a.file) {
+      const co = cu.get(f.ten);
+      if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
       const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT[kenh]})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
