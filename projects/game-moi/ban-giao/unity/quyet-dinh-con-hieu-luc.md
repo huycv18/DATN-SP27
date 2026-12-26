@@ -2,6 +2,8 @@
 
 Dành cho nhóm Dev Unity. Rút từ sổ quyết định tới hết ngày 2026-12-26. Chỉ giữ quyết định về game còn đúng. Quyết định đã bị thay nằm ở bảng "Đã bỏ, đừng làm theo" gần cuối file.
 
+**Huy** là chủ dự án, trong tài liệu còn gọi là **Lead**. **GDM** là trưởng phòng thiết kế.
+
 **Cách đọc nhãn**
 
 | Nhãn | Nghĩa | Được làm gì |
@@ -13,8 +15,8 @@ Dành cho nhóm Dev Unity. Rút từ sổ quyết định tới hết ngày 2026
 - Số mang nhãn REFERENCE trong GDD được ghi ở đây là PROTOTYPE, vì cũng chỉ là số để thử.
 - Một luật có thể LOCKED mà con số của nó thì không. Khi đó luật và số nằm ở hai hàng.
 - Ô TBD hoặc ô trống trong config là chưa có giá trị, không phải 0.
-- Hai nơi lệch nhau thì theo thứ tự: lời Lead mới nhất, `config/DecisionRegister.csv`, `00-khung-game.md`, GDD hệ thống, tab Sheet.
-- Mã D-, P-GDM-, I-, R0x-, GD- tra ở `config/DecisionRegister.csv`. Ngày tra ở `DECISIONS.md`. Mã GD- có ba chữ số là số việc, tra trong `DECISIONS.md`.
+- Hai nơi lệch nhau thì theo thứ tự ở trang đầu gói, `00_BAT-DAU-O-DAY.md`.
+- Mã D-, P-GDM-, I-, R0x-, GD- tra ở `config/DecisionRegister.csv`. Ngày tra ở `07_NhatKy/QuyetDinh/game.md`. Mã GD- có ba chữ số là số việc, tra trong `07_NhatKy/SoViec.md`.
 - Cột "Đọc thêm ở": `00-khung-game.md` nằm trong `gdd/`, các file GDD khác nằm trong `gdd/he-thong/`. Số đứng sau tên file là số mục.
 
 ## 1. Phạm vi và nền tảng

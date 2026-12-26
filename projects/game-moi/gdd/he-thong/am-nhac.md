@@ -52,7 +52,7 @@ Các lớp cùng độ dài chạy song song, chỉ mở hay đóng âm lượng
 | Khu Xa | Ở khu Xa | 8 giây | Tim đập chậm, thủy tinh rít, nốt chỏi |
 | **Nhà** | Cách cửa khí Ember dưới 60 u, càng gần càng rõ | Theo khoảng cách | Phím điện của trạm chơi chủ đề, như nghe vọng từ trong ra |
 | Nguy hiểm | Có Driftlife đang đuổi hoặc ra đòn trong 12 u | Vào 1 giây, ra 6 giây | Trống trầm dồn, dây căng |
-| Đêm | Pha Tối | Đổi lúc xuất phát | Chuông hạ một quãng tám, thưa bằng nửa |
+| Đêm | Pha Tối | Đổi lúc xuất phát | Chuông hạ một quãng tám, thưa bằng nửa. Chưa làm, chưa có file |
 
 Lớp Nhà là phần quan trọng nhất: hết Oxy, lạc đường, mà nghe thấy phím điện ấm dần lên là biết sắp về tới. Không thay mũi tên hay bản đồ, chỉ thêm cảm giác.
 

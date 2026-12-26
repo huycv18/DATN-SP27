@@ -7,7 +7,7 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 ## Làm trong 30 phút đầu
 
 1. **Chơi thử 15 phút.** Mở `06_BanWeb/The-Novent-Demo.html` bằng Edge hoặc Chrome, bấm Bắt đầu. Đi một chuyến, về trạm, ngủ một ngày.
-2. Đọc `02_KyThuat/thu-tu-lam.md`: làm gì trước, việc nào song song được.
+2. Đọc `02_KyThuat/thu-tu-lam.md`: làm gì trước, bốn vai Dev A, B, C, D chia việc thế nào. Chọn vai của bạn ở đó.
 3. Mở `02_KyThuat/ban-do-chuyen-doi.md`, tìm hệ thống mình nhận.
 
 ## Ba điều phải nhớ
@@ -15,7 +15,7 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | Điều | Vì sao |
 |---|---|
 | **Bản web là bản mẫu, không phải mã để dịch** | Nó cho thấy luật đúng chạy ra sao và cảm giác phải đạt. Kiến trúc Unity do nhóm Dev quyết. Gói này không giả định dự án của bạn đã có sẵn mã nào |
-| **Số nằm trong bảng, không viết vào mã** | Trong 963 số của chương 1 mới có 18 số chốt, còn lại sẽ chỉnh nhiều lần. Đổi số thì sửa CSV |
+| **Số nằm trong bảng, không viết vào mã** | Gần hết số của chương 1 mới là số để thử, sẽ chỉnh nhiều lần. Số đã chốt ghi `LOCKED` ở cột `Status`. Đổi số thì sửa CSV rồi chạy script trong `03_DuLieu/cong-cu/` để ra JSON |
 | **Co-op 2 người có trong MVP** | Bản web chỉ chơi một mình. Ai giữ quyền trạng thái nào ghi ở `ky-thuat.md` 2.2, phải tính từ đầu |
 
 ## Trong gói có gì
@@ -32,6 +32,8 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | `08_ThamKhao/` | Concept, ảnh mọi màn, file FigCraft | Cần nhìn đích đến |
 
 ## Đọc theo việc
+
+File GDD nằm ở `01_ThietKe/GDD/he-thong/`, tài liệu kỹ thuật ở `02_KyThuat/`. Mã nguồn web trong `06_BanWeb/` có kèm một bản GDD cho phép kiểm chạy được, đừng đọc bản đó.
 
 | Bạn làm | Đọc theo thứ tự |
 |---|---|
@@ -52,7 +54,15 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | REFERENCE | Lấy từ nghiên cứu, chưa kiểm | Chỉ dùng khi chưa có gì khác |
 | TBD | Chưa quyết | Đừng tự điền. Hỏi Huy |
 
-Hai chỗ lệch nhau thì tin theo thứ tự: `quyet-dinh-con-hieu-luc.md`, GDD hệ thống, bản web, Google Sheet. Google Sheet có thể chậm hơn GDD trong gói.
+**Hai chỗ lệch nhau thì tin theo thứ tự:**
+
+1. Mục LOCKED trong `01_ThietKe/quyet-dinh-con-hieu-luc.md`.
+2. Về con số: bảng trong `03_DuLieu/`, đó là số bản web đang chạy.
+3. Về luật và cách chạy: bản web. Riêng chỗ `ban-do-chuyen-doi.md` ghi "làm theo GDD" thì theo GDD.
+4. GDD hệ thống.
+5. Google Sheet, có thể chậm hơn gói.
+
+Huy là chủ dự án, tài liệu cũ gọi là **Lead**. **GDM** là trưởng phòng thiết kế. Mã như D-EXP-36, GD-141, ART-84 là số quyết định và số việc, chỉ cần khi tra `07_NhatKy/`.
 
 ## Từ điển ngắn
 
@@ -61,6 +71,15 @@ Hai chỗ lệch nhau thì tin theo thứ tự: `quyet-dinh-con-hieu-luc.md`, GD
 | u | Đơn vị độ dài. 1 u bằng chiều cao của Việt |
 | Tally | Tiền duy nhất trong game, chỉ kiếm được ở cảng |
 | Driftlife | Sinh vật sống ngoài không gian |
+| Ember | Trạm của người chơi. Station Ember |
+| Vành đai ngoài | Vùng bay của chương 1, chia ba khu Gần, Giữa, Xa |
+| Plasma Tether | Súng dây plasma, vừa làm yếu vừa bắt Driftlife |
+| Stasis Gun | Súng làm tê liệt |
+| Recovery Corridor | Hành lang ở rìa gần trạm, vào đó là về được, giữ hết đồ |
+| Recall Beacon | Cột gọi về đặt ngoài xa, giữ 5 giây để về |
+| Ngạt | Trạng thái hết Oxy khi chơi nhiều người, còn 12 giây để được cứu |
+| Fabricator | Máy chế hàng ở Cảng trong giờ bán |
+| RP | Điểm uy tín của Cảng, quyết định Hạng cảng |
 | Mẫu sống, mẫu chết | Driftlife bắt sống (1 tới 3 sao) hoặc bị hạ |
 | Chuyến | Một lần ra ngoài, 4 tới 6 phút |
 | Pha | Sáng, Chiều, Tối, Ngủ |

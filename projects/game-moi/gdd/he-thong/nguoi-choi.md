@@ -62,7 +62,7 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 3. Đẩy là gia tốc ngay, không độ trễ nạp lực. Đẩy ngược hướng đang trôi thì gia tốc nhân 1,5 để đảo chiều gọn (REFERENCE).
 4. Buông phím thì tự giảm tốc 12 u/s2. Từ tốc độ tối đa bậc 0 dừng sau 0,4 giây và đi thêm 0,96 u (tính ở 4,8 u/s).
 5. Phanh chủ động (giữ Space hoặc LT): giảm tốc 36 u/s2, dừng sau 0,13 giây và đi thêm 0,32 u (tính ở 4,8 u/s). Phanh không tốn Oxy. Đây là cách dừng đúng chỗ để khai thác và nhặt.
-6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng thân đang quay (luật 2). Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 6 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
+6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng thân đang quay (luật 2). Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 4,8 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
 7. Va chạm: nhân vật là hình tròn bán kính 0,4 u. Chạm tường thì mất thành phần vận tốc vuông góc và trượt dọc tường (PROTOTYPE `WallSlide`). Va tường không mất Oxy. Corner correction 0,25 u để không kẹt góc (PROTOTYPE).
 8. Lực ngoài (vent, dòng đẩy của hazard, `map.md`) cộng vào vận tốc, phần do lực ngoài gây ra chặn ở 12 u/s (PROTOTYPE `ExternalForceSpeedCap`). Trần này không áp cho Dash, cũng không áp cho dòng đẩy ở rìa map: bay tự do 4 u ngoài rìa, rồi đẩy vào 18 u/s, lên lực trong 0,3 giây, đưa vào sâu 8 u, nhả lái ở 6 u (LOCKED, Lead 2026-12-24, số đang chạy ở `greybox-map.json` `MapBounds.OpenRim`, luật ở `map.md` 2.14).
 9. Kẹt vào địa hình quá 2 giây thì tự đẩy ra điểm trống gần nhất (REFERENCE).
@@ -95,9 +95,9 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 
 | Ngưỡng | Hiển thị | Âm |
 |---|---|---|
-| 50% | Thanh chuyển vàng | Một tiếng khi vừa chạm, không lặp (PROPOSED, log GDM 133) |
-| 25% | Thanh đỏ nhấp nháy | Bíp lặp mỗi 1,5 giây |
-| 10% | Viền màn hình đỏ, thở dốc | Bíp lặp mỗi 0,7 giây |
+| 50% | Hiện tam giác cảnh báo, cột Oxy có sọc | Một tiếng khi vừa chạm, không lặp (PROPOSED, log GDM 133) |
+| 25% | Chữ "Oxy thấp", bốn góc màn viền vàng đứt nét | Bíp lặp mỗi 1,5 giây |
+| 10% | Chữ "Sắp hết Oxy", viền màn hình đỏ theo nhịp, số to, thở dốc | Bíp lặp mỗi 0,7 giây |
 
 10. Oxy chạm 0: Solo là thất bại ngay (mục 2.3.1). Co-op là Ngạt (mục 2.3.2). Chạm 0 khi chưa giữ xong Recall thì hủy Recall rồi xử như trên. Giữ xong đúng cùng lúc Oxy về 0 thì tính là đã thoát.
 
@@ -163,7 +163,7 @@ Ví dụ: "Bạn tôi về 0, tôi phanh sát bên, giữ V. Đồng hồ của 
 
 1. Cargo giới hạn duy nhất bằng kg. Không giới hạn số ô, mang đầy không bị phạt (LOCKED D-EXP-02, D-EXP-41A). Sức chứa theo cấp ở mục 2.6.
 2. Tài nguyên, mẫu chết và mẫu sống dùng chung một Cargo (LOCKED D-EXP-18). Vật nhiệm vụ nhỏ (như SMP-191) cũng vào Cargo và tính kg như món khác. Vật nhiệm vụ lớn phải kéo (như buồng ngủ đông) nằm ngoài Cargo, không tính kg (LOCKED D-EXP-62, mục 2.5). Cả hai loại không bao giờ mất vĩnh viễn. Trang bị ở Toolbelt không tính kg.
-3. Giao diện lưới, đề xuất 6 x 4 (24 ô), vượt thì cuộn hoặc chuyển trang (PROTOTYPE `DisplayGridColumns`, `DisplayGridRows`). Mỗi icon 1 x 1, không xoay, không xếp hình. Trang bị hiển thị riêng phía trên lưới.
+3. Giao diện danh sách, dài thì cuộn (PROPOSED 2026-12-26, thay lưới 6 x 4). Không xoay, không xếp hình. Trang bị hiển thị riêng phía trên lưới.
 4. Xếp chồng: tài nguyên cùng loại gộp một ô, vật tiêu hao gộp được. Mẫu sống gộp theo loài và sao nhưng mỗi cá thể lưu loài, sao và kg riêng. Mẫu sống và mẫu chết không gộp với nhau.
 5. Nhặt thủ công: ngắm hoặc đứng gần rồi bấm nhặt, không tự hút khi bay ngang (LOCKED D-EXP-09). Một lần bấm là đề xuất, tầm và thời gian nhặt TBD (`InventoryRules`).
 6. Vượt kg thì không nhặt được, vật nằm nguyên tại chỗ, hiện "Đầy kg". Không mất gì.
@@ -235,7 +235,7 @@ Vật kéo ở trong điểm tiếp nhận khi người cuối thoát thì tính
 |---|---|---|---|---|---|
 | Oxy (dung lượng) | 330 REFERENCE | 450 REFERENCE | 600 PROTOTYPE | 780 PROTOTYPE | 1000 PROTOTYPE |
 | Cargo (kg) | 30 PROTOTYPE | 40 PROTOTYPE | 55 PROTOTYPE | 75 PROTOTYPE | 100 PROTOTYPE |
-| Thruster: tốc độ, gia tốc | 4,8 u/s PROTOTYPE, 18 REFERENCE | 5,2 PROTOTYPE, 20 REFERENCE | 5,6, 22 REFERENCE cũ | 6,0, 24 REFERENCE cũ | Không có |
+| Thruster: tốc độ, gia tốc | 4,8 u/s PROTOTYPE, 18 REFERENCE | 5,2 PROTOTYPE, 18 REFERENCE | 5,6, 22 REFERENCE cũ | 6,0, 24 REFERENCE cũ | Không có |
 | Thruster: hồi Dash | 1,2 giây REFERENCE | 1,1 giây REFERENCE | 1,0 giây REFERENCE cũ | 0,9 giây REFERENCE cũ | Không có |
 | Thruster: Oxy mỗi Dash | 4 REFERENCE | 4 REFERENCE cũ | 3,5 REFERENCE cũ | 3 REFERENCE cũ | Không có |
 | Suit: giảm sát thương vào Oxy | 0% REFERENCE cũ | 10% PROPOSED (bản cũ 5%) | Đặt lại khi làm chương 2 (bản cũ 10%) | Đặt lại khi làm chương 3 (bản cũ 15%) | Không có |
@@ -295,7 +295,7 @@ Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7,
 | Trục X hoặc Z (hai phím) | 82,0 | 394 | 0,87 | 271 |
 | Dọc màn (W, S) | 67,0 | 322 | 0,71 | 221 |
 
-Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 1,5 u ra 142 px ngang và 100 px dọc, quãng phanh 0,5 u ra 47 px và 33 px.
+Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 0,96 u ra 91 px ngang và 64 px dọc, quãng phanh 0,32 u ra 30 px và 21 px.
 
 ### 2.8 Trong trạm
 
@@ -355,7 +355,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenConsumable | UsableWhenSuffocating | false | LOCKED |
 | OxygenCache | RestoreAmount | 60 | PROTOTYPE, số minh họa |
 | OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 4 (tổng số điểm mỗi chuyến, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
-| PlayerMovement | MaxMoveSpeed, Acceleration | 6, 18 (bậc 1: 6,5, 20) | REFERENCE |
+| PlayerMovement | MaxMoveSpeed, Acceleration | 4,8, 18 (bậc 1: 5,2, 18) | REFERENCE |
 | PlayerMovement | Deceleration, BrakeDeceleration | 12, 36 | REFERENCE |
 | PlayerMovement | TurnSpeed | 1200 độ/giây, nửa vòng 0,15 giây (đang chạy trên bản web) | PROPOSED, TBD-03 |
 | PlayerMovement | WallSlide, CornerCorrection, ExternalForceSpeedCap | bật, 0,25 u, 12 u/s | PROTOTYPE |
@@ -368,7 +368,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | TowProfile | Xem mục 2.5 | | PROTOTYPE |
 | CargoStats | CapacityKg bậc 0 đến 4 | 30, 40, 55, 75, 100 | PROTOTYPE |
 | SuitStats | Hệ số chống hazard, combat, kháng đẩy | 1, 1, 0 | PROTOTYPE, giá trị theo bậc TBD-19 |
-| InventoryRules | Lưới hiển thị | 6 x 4 | PROTOTYPE |
+| InventoryRules | Cách hiển thị | Danh sách có cuộn | PROPOSED |
 | InventoryRules | PickupInteractionRadius, Duration | TBD | TBD |
 | InventoryRules | InventorySlotCapEnabled, DropDespawnWithinTrip | false, false | LOCKED |
 | ToolbeltRules | SlotCount, MandatoryTetherSlots, SelectableSlots | 4, 1, 3 | LOCKED |
@@ -465,7 +465,7 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 | Thất bại | Màn chọn 1 đơn vị, phần còn lại mờ đi | Tiếng tắt dần | "Chọn một món giữ lại" | Cao |
 | Xem đồng đội | Camera theo đồng đội, khung "Đang xem" | Âm nền nhỏ | Tên người đang xem | Cao |
 | Nhặt, thả | Vật bay vào khi bấm, vật thả nằm lại có viền | Tick theo độ hiếm | "Bấm E để nhặt" | Cao |
-| Cargo | Lưới 6 x 4, thanh kg, cảnh báo đầy kg | Click | "Đầy kg, thả bớt" | Cao |
+| Cargo | Danh sách, thanh kg, cảnh báo đầy kg | Click | "Đầy kg, thả bớt" | Cao |
 | Bình, Cache | Nâng bình lên cổ, thanh Oxy dâng, hiện số bình còn | Xì nạp ấm | "Hồi từ bình có trần" | Trung bình |
 | Kéo vật | Dây kéo căng theo vật | Tiếng dây | "Giữ E để kéo" | Cao |
 | Recall | Vòng nạp quanh Beacon | Bíp tăng dần 5 giây | "Giữ F" | Cao |

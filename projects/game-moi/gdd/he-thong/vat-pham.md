@@ -176,7 +176,7 @@ Ngoài không gian không có chỗ tựa chân, bắn là bị đẩy ngược 
 | Người lùi ngược hướng bắn | 0,06 u (1,2 u/s) | 0,28 u (2,6 u/s) | 0,38 u (3,0 u/s) |
 | Súng thụt về rồi trả lại | 0,08 u trong 0,12 giây | 0,16 u trong 0,25 giây | 0,19 u trong 0,30 giây |
 | Thân ngả ra sau | 6 độ trong 0,2 giây | 16 độ trong 0,4 giây | 18 độ trong 0,45 giây |
-| Rung màn hình | Không | 5 px trong 0,12 giây | 6 px trong 0,14 giây |
+| Rung màn hình riêng của súng | Không | Không | Không |
 
 - Cột Plasma Rifle là số mới (PROPOSED, GD-116), chưa ai chơi thử. Quãng lùi tính như hai súng kia: bình phương lực đẩy chia cho hai lần độ hãm 12 u/s2. Bắn đều tay thì vẫn lùi trung bình 0,25 u mỗi giây như bản cũ.
 - Người lùi là thật, có trong mô phỏng. Đang giữ phím bay thì lực đẩy còn một nửa. Đang Dash thì không lùi.
