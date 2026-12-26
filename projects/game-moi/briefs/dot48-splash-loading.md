@@ -80,3 +80,16 @@ Hiện nay: `ngu` và `boQua` trong `src/game/index.mjs` đổi trạng thái ng
 - Lời "Đã lưu", "Chưa lưu được" ghi vào `strings/strings.tsv`.
 
 Xong khi: có phép kiểm bấm Ngủ hai lần liền chỉ sang một ngày, lưu hỏng thì không hiện "Đã lưu". Gửi GDM một ảnh giữa lúc chuyển ngày.
+
+## Ba tranh, mỗi lần mở một tranh (GD-134, ART-80, 2026-12-26)
+
+Lead: "cho hết vào đổi random cho đỡ chán dc mà". Dùng cả ba cảnh C, D, E, thay cho việc chọn một.
+
+- Mỗi lần mở game lấy ngẫu nhiên một tranh, không trùng tranh lần trước (nhớ trong trình duyệt). Lần đầu tiên luôn là C.
+- Chỉ tải tranh được chọn, hai tranh kia không tải, để mở game không chậm đi. Bản mờ của cả ba nhúng sẵn, mỗi bản dưới 6 KB.
+- Một lần mở chỉ hiện một tranh, không đổi giữa chừng.
+- Danh sách tranh nằm ở một chỗ, thêm tranh thứ tư chỉ thêm một dòng.
+- Trình duyệt không cho nhớ thì vẫn lấy ngẫu nhiên, không báo lỗi.
+- Mỗi tranh dưới 500 KB, ba lớp, cùng cỡ, cùng chỗ đặt logo và thanh loading.
+
+Phép kiểm: mở 20 lần liền không lần nào trùng tranh ngay trước đó, và chỉ có một tranh được tải.
