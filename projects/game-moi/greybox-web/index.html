@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Novent - greybox web</title>
 <style>
-  :root { --den: #000; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --lot: rgba(18,18,54,.86); --vien: #4E5A8A; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
+  @font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url(phong/montserrat.woff) format("woff"); } :root { --den: #000; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --nga: #F3EFE6; --lot: rgba(18,18,54,.78); --vien: #7C8AC4; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--den); color: var(--chu); }
   #khung { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
   #man { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
@@ -18,25 +18,31 @@
   #tai.mo { opacity: 0; }
   #tai .khung { position: relative; overflow: hidden; container-type: size; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
   #tai .khung > * { position: absolute; }
-  #tai .tranh { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Bản mờ vừa khung, ba lớp nét 2000x1160 dư 40 px mỗi mép để trôi không hở (ART-80). */
+  #tai .tranh { left: -2.0833%; top: -3.7037%; width: 104.1667%; height: 107.4074%; }
+  #tai .tranh.mo { left: 0; top: 0; width: 100%; height: 100%; }
   #tai .giua, #tai .gan { animation: splash-troi 5s ease-in-out infinite alternate; }
   #tai .giua { animation-duration: 7s; animation-delay: -3s; }
   @keyframes splash-troi { from { transform: translateY(-.4%); } to { transform: translateY(.4%); } }
   #tai.tinh .tranh { animation: none; }
   @media (prefers-reduced-motion: reduce) { #tai .tranh { animation: none; } }
-  #tai .logo { left: 28.6%; top: 6.6%; width: 42.7%; }
-  #tai .duoi { left: 50%; bottom: 9%; width: 40%; transform: translateX(-50%); box-sizing: border-box; padding: 1.2cqw 1.6cqw; border-radius: .6cqw; background: var(--lot); text-align: center; font-size: max(12px, 1.15cqw); font-weight: 600; }
-  #tai .thanh { height: .55cqw; min-height: 5px; margin: .8cqw 0 .6cqw; border-radius: 1cqw; overflow: hidden; background: var(--vien); }
-  #tai .thanh i { display: block; height: 100%; background: var(--cam); transform: scaleX(0); transform-origin: 0 0; transition: transform .2s; }
-  #tai p { margin: 0; }
-  #tai button { font: inherit; margin-left: 1cqw; padding: .5cqw 1.4cqw; border: 2px solid var(--vien); border-radius: .4cqw; background: none; color: inherit; cursor: pointer; }
+  /* Số theo khung 1920x1080, mẫu art/C/26-splash/mau-c-loading.png */
+  #tai .logo { left: 29.1667%; top: 5.1852%; width: 41.6667%; }
+  #tai .thanh { left: 34.375%; top: 86.1111%; width: 31.25%; height: .7292cqw; box-sizing: border-box; padding: .0521cqw; border: .1042cqw solid var(--vien); border-radius: .3646cqw; background: var(--lot); }
+  #tai .thanh i { display: block; width: 0; height: 100%; border-radius: .2083cqw; background: var(--cam); transition: width .2s; }
+  #tai p { margin: 0; color: var(--nga); font-size: max(11px, 1.3542cqw); font-weight: 500; white-space: nowrap; transform: translateY(-50%); }
+  #tai .so { left: 66.7708%; top: 86.7593%; }
+  #tai .meo, #tai .cham { left: 0; right: 0; top: 91.4815%; text-align: center; }
+  #tai .cham { top: 95.9259%; }
+  #tai button { font: inherit; margin-left: 1cqw; padding: .2cqw 1.2cqw; border: .1042cqw solid var(--vien); border-radius: .4167cqw; background: var(--lot); color: inherit; cursor: pointer; }
   #tai [hidden] { display: none; }
 </style>
 <script>
 // Tranh splash, mỗi dòng một tranh: tên, bản mờ, lớp xa, giữa, gần. Dòng đầu là tranh của lần mở đầu tiên, sau đó lấy ngẫu nhiên, không trùng lần trước.
 // Chỉ tranh được chọn mới tải. gom.mjs và mot-file.mjs đọc các đường dẫn ở đây.
 const TRANH = [
-  ['home', 'anh/splash/home-mo.webp', 'anh/splash/home-xa.webp', 'anh/splash/home-giua.webp', 'anh/splash/home-gan.webp'],
+  ['xac-tau', 'anh/splash/xac-tau-mo.webp', 'anh/splash/xac-tau-xa.webp', 'anh/splash/xac-tau-giua.webp', 'anh/splash/xac-tau-gan.webp'],
+  ['ngu-dong', 'anh/splash/ngu-dong-mo.webp', 'anh/splash/ngu-dong-xa.webp', 'anh/splash/ngu-dong-giua.webp', 'anh/splash/ngu-dong-gan.webp'],
 ];
 globalThis.NOVENT_TRANH = (() => {
   const boc = (ds) => ds[Math.floor(Math.random() * ds.length)];
@@ -56,13 +62,13 @@ globalThis.NOVENT_TRANH = (() => {
 <div id="tai"><div class="khung">
 <script>document.currentScript.replaceWith(...['mo', 'xa', 'giua', 'gan'].map((lop, i) => Object.assign(new Image(), { className: `tranh ${lop}`, alt: '', src: NOVENT_TRANH[i + 1] })));</script>
 <img class="logo" src="anh/the-novent-logo.png" alt="The Novent" fetchpriority="high">
-<div class="duoi"><p class="meo">Shift để lướt nhanh, Space để phanh</p>
+<p class="meo">Shift để lướt nhanh, Space để phanh</p>
 <div class="thanh" role="progressbar" aria-label="Đang tải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p class="so">0%</p>
-<p class="cham" role="status" hidden>Mạng đang chậm <button type="button" onclick="location.reload()">Tải lại</button></p></div>
+<p class="cham" role="status" hidden>Mạng đang chậm <button type="button" onclick="location.reload()">Tải lại</button></p>
 </div></div>
 <script>
 // Thanh tải, chạy được trước khi có file mã nào. Chỉ tăng. 20 giây không tiến thêm thì báo mạng chậm.
-globalThis.NOVENT_TAI = (t) => { const e = document.getElementById('tai'); if (!e) return; const cu = +(e.dataset.p ?? -1); const p = Math.max(cu, Math.min(100, Math.floor(t * 100))); if (p === cu) return; e.dataset.p = p; const lau = e.querySelector('.cham'); lau.hidden = true; clearTimeout(NOVENT_TAI.hen); NOVENT_TAI.hen = setTimeout(() => { lau.hidden = false; }, 20000); const b = e.querySelector('.thanh'); b.setAttribute('aria-valuenow', p); b.firstChild.style.transform = `scaleX(${p / 100})`; e.querySelector('.so').textContent = `${p}%`; };
+globalThis.NOVENT_TAI = (t) => { const e = document.getElementById('tai'); if (!e) return; const cu = +(e.dataset.p ?? -1); const p = Math.max(cu, Math.min(100, Math.floor(t * 100))); if (p === cu) return; e.dataset.p = p; const lau = e.querySelector('.cham'); lau.hidden = true; clearTimeout(NOVENT_TAI.hen); NOVENT_TAI.hen = setTimeout(() => { lau.hidden = false; }, 20000); const b = e.querySelector('.thanh'); b.setAttribute('aria-valuenow', p); b.firstChild.style.width = `${p}%`; e.querySelector('.so').textContent = `${p}%`; };
 NOVENT_TAI(0);
 </script>
 <div id="loi" hidden></div>

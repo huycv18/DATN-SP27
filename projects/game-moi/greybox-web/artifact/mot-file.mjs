@@ -52,6 +52,7 @@ const khoiDong = (GOC, KIEU) => {
 
 let html = readFileSync(join(goi, 'index.html'), 'utf8').replace(/<link rel="(?:module)?preload"[^>]*>\r?\n/g, '').replace(/<script>\(\(\) => \{ const ds[^\n]*\n/, ''); // một file thì không có gì để tải trước
 html = html.replace(/ src="(anh\/[^"]+)"|'(anh\/splash\/[^']+)'/g, (_, p, q) => { const f = p ?? q; const d = `data:${KIEU[f.split('.').pop()]};base64,${b64(f)}`; return p ? ` src="${d}"` : `'${d}'`; }); // splash hiện trước khi có mã
+html = html.replace(/url\((phong\/[\w.-]+)\)/g, (_, f) => `url(data:font/woff;base64,${b64(f)})`);
 const neo = '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>';
 const co = html.replaceAll('\r\n', '\n').split(neo);
 if (co.length !== 2) throw new Error('index.html không còn hai thẻ script đã biết');
