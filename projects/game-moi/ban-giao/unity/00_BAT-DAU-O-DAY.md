@@ -16,7 +16,7 @@ Mọi thứ cần để dựng chương 1 trong Unity: luật, số, hình, ti�
 | Điều | Vì sao |
 |---|---|
 | **Bản web là bản mẫu, không phải mã để dịch** | Nó cho thấy luật đúng chạy ra sao và cảm giác phải đạt. Kiến trúc Unity theo khung của The-Novent |
-| **Số nằm trong bảng, không viết vào mã** | Hơn một nửa số còn là đề xuất, sẽ chỉnh nhiều lần. Đổi số thì sửa CSV |
+| **Số nằm trong bảng, không viết vào mã** | Trong 963 số của chương 1 mới có 18 số chốt, còn lại sẽ chỉnh nhiều lần. Đổi số thì sửa CSV |
 | **Co-op 2 người có trong MVP** | Bản web chỉ chơi một mình. Ai giữ quyền trạng thái nào ghi ở `ky-thuat.md` 2.2, phải tính từ đầu |
 
 ## Trong gói có gì
