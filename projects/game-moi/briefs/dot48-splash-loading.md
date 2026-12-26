@@ -20,7 +20,7 @@ Hiện nay (`main.mjs`): mở trang là chữ "Đang tải..." trên nền đen,
 - Bật Giảm chuyển động thì tranh đứng yên, thanh vẫn chạy. Vào game rồi thì thả hình splash khỏi bộ nhớ.
 - Không áp cho `?do-toc-do` và màn trình chiếu.
 - Chạy được trên cả Artifact và Demo một file.
-- Chưa có tranh của Art thì ghép tạm `nen-home.webp`, logo và hình Việt, Niamh đang có. Tranh mới về chỉ thay file, không sửa mã.
+- Chưa có tranh của Art thì ghép tạm `nen-home.webp` và logo, không đặt nhân vật. Tranh mới về chỉ thay file, không sửa mã.
 
 Mẹo, lấy từ bảng phím đã duyệt ở Home:
 
@@ -41,12 +41,20 @@ Xong khi:
 ## Phần Art (ART-80)
 
 - Một tranh ngang 1920x1080, cùng cách vẽ với `nen-home.webp` (nét chì, tím tối, trắng ngà, cam). Là khoảnh khắc riêng, không chép lại Home.
-- Ý: Việt và Niamh bay về phía Station Ember sáng đèn, phía sau là xác tàu mẹ khổng lồ, mảnh vỡ trôi quanh, một bóng sinh vật lớn mờ dưới sâu. Nhìn là hiểu game: nhỏ bé, đi vớt đồ giữa bãi vỡ.
-- Giữ đúng ngoại hình Việt và Niamh đã chốt, dùng hình sẵn có làm mẫu. Logo dùng nguyên file của Lead, để lớp riêng.
+- **Không có nhân vật nào trong tranh** (Lead 2026-12-26: "game 4 nhân vật nên hãy chọn màn khác ko có nhân vật, dùng GPT mà gen ảnh"). Kể game bằng cảnh, trạm, xác tàu và sinh vật.
+- Gen bằng GPT (`/gpt-bridge`), đính kèm `nen-home.webp` và hình trạm đã duyệt làm mẫu. Ba cảnh để chọn:
+
+| Phác | Cảnh |
+|---|---|
+| C | Từ trong lòng xác tàu mẹ nhìn ra, trạm nhỏ sáng ở cuối vòm sườn, một sinh vật khổng lồ lướt ngang giữa vòm |
+| D | Trong buồng ngủ đông của Station Ember: bốn buồng xếp hàng, đèn ấm vừa bật, cửa sổ lớn phía sau nhìn ra bãi vỡ. Bốn buồng là bốn người chơi |
+| E | Nhìn từ trên xuống: trạm bé xíu sáng đèn, mảnh vỡ trôi, ngay bên dưới là bóng một sinh vật to gấp nhiều lần trạm |
+
+- Logo dùng nguyên file của Lead, để lớp riêng, không cho GPT vẽ chữ.
 - Chừa phần ba dưới giữa màn yên và tối cho thanh loading và dòng mẹo. Chừa chỗ cho logo.
-- Tách ba lớp (xa, giữa, nhân vật) để Dev cho trôi nhẹ.
+- Tách ba lớp (xa, giữa, gần) để Dev cho trôi nhẹ.
 - File gốc PhotoCraft có lớp. Bản xuất webp tổng dưới 500 KB, kèm bản mờ dưới 6 KB để nhúng.
-- Gửi GDM hai phác nhỏ trước, chọn một rồi mới vẽ kỹ. Không dùng tranh gốc của artist trong file đưa vào repo.
+- Gửi GDM ba phác trước, chọn một rồi mới làm kỹ. Không dùng tranh gốc của artist trong file đưa vào repo.
 
 ## Màn chuyển lúc ngủ và đổi buổi (GD-134, thêm 2026-12-26)
 

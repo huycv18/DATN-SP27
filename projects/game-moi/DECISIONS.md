@@ -1083,3 +1083,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-26, Lead: "khi ngủ mà ko có màn loading nên mình cx ko biết là đã ngủ hay chưa". Thêm màn chuyển ngày khoảng 3 giây lúc ngủ và dải báo đổi buổi lúc Bỏ qua pha vào GD-134. Chỉ là hình và tiếng, luật ngủ giữ nguyên.
 - 2026-12-26, Lead hỏi chuyển sang mobile, sau khi nghe chi phí thì chốt: "cứ làm PC trước". Không làm bản mobile, cũng không làm bản web chạm tay lúc này.
 - 2026-12-26, GDM chọn phác B cho tranh splash (ART-80): lòng xác tàu mẹ, trạm nhỏ sáng ở cuối, Việt và Niamh bay về. Vì khác hẳn Home và chừa chỗ yên cho thanh loading.
+- 2026-12-26, Lead: "game 4 nhân vật nên hãy chọn màn khác ko có nhân vật, dùng GPT mà gen ảnh". Thay lựa chọn phác B ở trên. Tranh splash không có nhân vật, Art gen ba cảnh mới bằng GPT, đề ở `briefs/dot48-splash-loading.md`.
