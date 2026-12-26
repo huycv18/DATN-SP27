@@ -7,7 +7,7 @@ import DO from '../src/nhan-vat/so-do.mjs';
 import { dungModel, taoNhanVat, NGUOI, TEN, HINH } from '../src/nhan-vat/index.mjs';
 import { dangCua, tronDang, datDang, gocMat, DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc, sai } from '../src/nhan-vat/buoc.mjs';
-import { VU_KHI, TAY_SAU, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
+import { VU_KHI, TAY_SAU, KHOA_SUNG, createCam, dungVuKhi } from '../src/nhan-vat/vu-khi.mjs';
 import { veNguoi, mauNguoi, co3d, hinhNguoi } from '../src/render/nguoi.mjs';
 import { oCua, HANG, taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -152,6 +152,7 @@ const camThu = (m, c, o, pl, giay = 1) => {
 test('vũ khí bậc 2: nâng cấp là đổi model trên tay, sáu món đều có bản riêng', () => {
   const m = dungModel(k, 'viet', 'ngoai');
   dungVuKhi(k, m);
+  KHOA_SUNG.forEach(m.dungMon);
   const dinh = (g) => { let n = 0; g.traverse((o) => { n += o.geometry?.attributes.position.count ?? 0; }); return n; };
   const hai = Object.keys(VU_KHI).filter((ma) => m.sung[`${ma}_b2`]);
   assert.deepEqual(hai.sort(), ['TOL-601', 'TOL-602', 'TOL-603', 'TOL-604', 'TOL-605', 'TOL-606']);
@@ -165,10 +166,22 @@ test('vũ khí bậc 2: nâng cấp là đổi model trên tay, sáu món đều
   }
 });
 
+test('vũ khí dựng rải ra nhiều khung: cầm món chưa tới lượt thì dựng ngay, còn lại về sau (đợt 51)', async () => {
+  const m = dungModel(k, 'viet', 'ngoai');
+  dungVuKhi(k, m);
+  assert.deepEqual(Object.keys(m.sung), ['TOL-601']);
+  const g = camThu(m, createCam(), { ma: 'TOL-603', bac: 2, dung: false, ban: false, giat: 0, goc: 0, trai: true }, PL(), 0.2);
+  assert.equal(g, m.sung['TOL-603_b2']);
+  assert.ok(g.visible && !m.sung['TOL-601'].visible);
+  for (let i = 0; i < 100 && Object.keys(m.sung).length < KHOA_SUNG.length; i++) await new Promise((xong) => { setTimeout(xong, 20); });
+  assert.deepEqual(Object.keys(m.sung).sort(), [...KHOA_SUNG].sort());
+  assert.deepEqual(Object.values(m.sung).filter((x) => x.visible), [g]);
+});
+
 test('vũ khí 3D: hai bàn tay khóa đúng chỗ nắm, nòng chỉ đúng hướng ngắm ở tám hướng, tay không quá vai (GD-122)', () => {
   for (const id of Object.keys(NGUOI)) {
     const m = dungModel(k, id, 'ngoai');
-    dungVuKhi(k, m);
+    dungVuKhi(k, m); KHOA_SUNG.forEach(m.dungMon);
     for (const [ma, v] of Object.entries(VU_KHI)) {
       m.khop.goc.updateMatrixWorld(true);
       m.sung[ma].rotation.set(0, 0, 0);

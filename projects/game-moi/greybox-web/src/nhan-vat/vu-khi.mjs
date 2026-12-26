@@ -174,6 +174,10 @@ const VAN_TOI_DA = 70 * RAD; // thân vặn quá chừng này thì hông theo
 const DOI = 0.1; // giây cất, và chừng đó để rút
 
 /** Dựng các món cho một model, ẩn sẵn. Trả { ma: nhóm }. */
+/** Mọi nhóm súng, 'ma' là bậc 1, 'ma_b2' là bậc 2. */
+export const KHOA_SUNG = Object.entries(VU_KHI).flatMap(([ma, v]) => (v.bac2 ? [ma, `${ma}_b2`] : [ma]));
+
+/** Gắn đồ cầm cho một người: m.sung là các nhóm đã dựng, m.dungMon(khóa) dựng nếu chưa có rồi trả nhóm. Dựng cả loạt trong một khung thì khựng 0,1 đến 0,2 giây, nên chỉ Plasma Tether (luôn đeo) dựng ngay, mỗi khung sau thêm một món. */
 export function dungVuKhi(k, m) {
   const { T } = k;
   const nam = (o, [x, z]) => { o.g[x ? 'rotateZ' : 'rotateX'](Math.PI / 2).translate(z, 0, 0); return o; }; // khối ống dựng dọc trục y, đặt nằm theo nòng (0) hay ngang (1)
@@ -188,18 +192,25 @@ export function dungVuKhi(k, m) {
   };
   const chat = k.chatVe(null);
   const ra = {};
-  for (const [ma, v] of Object.entries(VU_KHI)) for (const b2 of v.bac2 ? [false, true] : [false]) {
-    const khoa = b2 ? `${ma}_b2` : ma;
+  const dungMon = (khoa) => {
+    if (ra[khoa]) return ra[khoa];
+    const [ma, b2] = khoa.split('_');
+    const v = VU_KHI[ma];
     const g = ra[khoa] = k.nhom(m.khop.goc, [0, 0, 0], khoa);
     g.scale.setScalar(1 / m.cao);
     g.visible = false;
     k.gan(g, [...v.dung3d(d, b2), ...(b2 ? v.bac2(d) : [])], [0, 0, 0], chat);
     if (v.quay) { g.userData.quay = k.nhom(g, v.quay.tam, 'quay'); k.gan(g.userData.quay, [...v.quay.dung3d(d), ...(b2 ? v.quay.bac2?.(d) ?? [] : [])], [0, 0, 0], chat); }
-  }
+    return g;
+  };
   m.hongCho ??= ['P', 'T'].map((s) => m.khop[`hong${s}`].position.clone());
   m.sung = ra;
   m.T = T;
-  return ra;
+  m.dungMon = dungMon;
+  dungMon('TOL-601');
+  const cho = KHOA_SUNG.filter((x) => x !== 'TOL-601');
+  const tiep = () => { dungMon(cho.shift()); if (cho.length) setTimeout(tiep, 16); };
+  setTimeout(tiep, 16);
 }
 
 // Hệ trục từ hướng dọc và trục bản lề.
@@ -261,14 +272,14 @@ export function createCam() {
     sau(m, d, o) {
       const { T, khop } = m;
       const v = VU_KHI[st.ma];
-      const khoa = st.bac >= 2 && m.sung[`${st.ma}_b2`] ? `${st.ma}_b2` : st.ma;
-      for (const [ma, g] of Object.entries(m.sung)) g.visible = !!v && ma === khoa;
+      const khoa = st.bac >= 2 && v?.bac2 ? `${st.ma}_b2` : st.ma;
+      const g = v ? m.dungMon(khoa) : null;
+      for (const x of Object.values(m.sung)) x.visible = x === g;
       khop.dau.rotation.z = v ? d.dauZ : 0;
       const vanHong = v ? lech(st.hong, st.goc + d.van) : 0;
       const q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), vanHong);
       ['P', 'T'].forEach((s, i) => { const h = khop[`hong${s}`]; h.position.copy(m.hongCho[i]).applyQuaternion(q); h.quaternion.premultiply(q); });
       if (!v) return null;
-      const g = m.sung[khoa];
       const k = em(st.muc);
       const cat = 1 - em(gioi(st.rut, 0, 1)); // 1 là đang cất
       const tron = (ten) => v.nghi[ten] + (v.dung[ten] - v.nghi[ten]) * k;
