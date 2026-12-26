@@ -1,22 +1,24 @@
-# The Novent - gói tài nguyên cho Unity
+# Hình của The Novent
 
-Gói này đủ để bắt đầu dựng chương 1 trong Unity: hình, dữ liệu, tài liệu thiết kế, bản demo chơi được và file vẽ gốc.
+Mọi hình 2D của chương 1, PNG nền trong suốt, kèm model 3D của nhân vật và dụng cụ. Dùng được cho một project Unity bất kỳ, không cần module hay shader có sẵn nào.
 
-**Mở theo thứ tự:** `Reference/TheNovent_PlayableDemo.html` (bấm đúp là chơi, xem game chạy ra sao), rồi `Design/00_GameOverview.md`, rồi `AssetManifest.csv`.
+**Mở theo thứ tự:** `AssetManifest.csv` để biết từng file là gì, rồi `dung-canh.md` để biết ghép một cảnh ra sao.
 
 ## Có gì
 
-| Thư mục | Nội dung |
+| File, thư mục | Nội dung |
 |---|---|
-| `Art/` | Hình PNG nền trong suốt. Chép cả thư mục này vào `Assets/` |
-| `Data/Chapter1/` | Số của chương 1, mỗi bảng một CSV: vật phẩm, quái, sát thương, giá, nâng cấp |
-| `Data/Maps/` | Hình dáng map, vật cản, tên vùng, hình phòng trong trạm |
-| `Data/MasterConfig/` | Định nghĩa bảng, trường và luật kiểm dữ liệu |
-| `Data/Localization/` | Mọi chữ trong game, `strings.tsv` |
-| `Design/Systems/` | GDD từng hệ thống. Chương 1 ở `chuong-1.md`, phần Unity ở `ky-thuat.md` |
-| `Design/Handoff/` | Bố cục từng màn, tỉ lệ đồ vật, quy cách hình, kiến trúc bản demo web |
-| `Reference/` | Demo chơi được, tranh tổng thể, ảnh mọi màn UI. Không đưa vào build |
-| `Source/` | File vẽ nhiều lớp: PhotoCraft, Photoshop, FigCraft |
+| `AssetManifest.csv` | Mỗi hình và mỗi model một hàng: mã, tên, cỡ, PPU, pivot, chân đế, số khung, trạng thái |
+| `SceneLayout.csv` | Mỗi lượt đặt hình trong cảnh một hàng: ở đâu, lớp nào, vẽ thứ mấy, hiện khi nào |
+| `BoQua.csv` | Hình có trong bản web mà gói không lấy, kèm lý do |
+| `dung-canh.md`, `KiemDungLai/` | Cách dựng cảnh, và ảnh so bản dựng lại với game |
+| `Scenes/` | Hình rời của 35 nơi: phòng trong trạm, Cinder, bến, tám vùng ngoài trời |
+| `NhanVat3D/` | Model GLB của Việt, Niamh và dụng cụ cầm tay |
+| `Characters/`, `NPC/`, `Creatures/`, `Boss/` | Texture, chân dung, hình đứng, hình từng trạng thái |
+| `Tools/`, `Items/` | Dụng cụ, vật phẩm, điểm khai thác |
+| `Environment/` | Đá, xác tàu, hazard, phao, nền trời, mảnh vỡ trôi |
+| `StationEmber/`, `StationCinder/`, `Port/` | Tranh cả phòng, buồng ngủ đông, đồ rời ở cảng. Hình rời của phòng nằm ở `Scenes/` |
+| `UI/`, `Illustrations/`, `Splash/`, `Branding/` | Giao diện, tranh nền, màn mở đầu, logo |
 
 ## Đặt tên
 
@@ -25,49 +27,47 @@ Gói này đủ để bắt đầu dựng chương 1 trong Unity: hình, dữ li
 | Đầu tên | Là gì |
 |---|---|
 | `CHR_` | Nhân vật |
-| `DL-Gxx`, `BS-1` | Driftlife, boss Scrapmaw |
-| `TOL-` | Dụng cụ, vũ khí. `_Held` là hình cầm tay, `_Icon` là icon |
+| `DL-Gxx`, `BS-1`, `CORE_` | Driftlife, boss Scrapmaw, lõi phóng trong phòng boss |
+| `TOL-` | Dụng cụ, vũ khí. `_Held` là hình cầm tay, `_Icon` là icon, `_Tier2` là bậc 2 |
 | `SLV-` | Điểm khai thác và hòm trên map |
 | `RES-`, `COM-`, `CGO-`, `LIV-`, `SMP-`, `CON-`... | Vật phẩm trong kho |
-| `ENV-`, `VL_`, `L2_`, `NOOK-` | Map ngoài không gian |
-| `EMBER_`, `KHxx_` | Station Ember và từng phòng |
-| `C1_` đến `C7_`, `POD_` | Station Cinder |
-| `PORT_` | Cảng |
-| `UI_`, `ILL_` | Giao diện, tranh minh họa |
+| `ENV-`, `VL_`, `L2_`, `NOOK-`, `DRIFT_` | Map ngoài không gian |
+| `<Nơi>_<Lớp>_<số>` | Hình cảnh, ví dụ `C2_L1_040`. Tên món tiếng Việt ở `SceneLayout.csv` |
+| `PORT_`, `POD_`, `KHxx_`, `EMBER_` | Cảng, buồng ngủ đông, tranh phòng, tranh cả trạm |
+| `UI_`, `ILL_`, `SPLASH_` | Giao diện, tranh minh họa, màn mở đầu |
 
-**Hình mới sẽ giữ nguyên tên.** Gắn hình theo mã, nhận bản mới thì chép đè, không phải nối lại.
+**Hình thường giữ nguyên tên khi có bản mới**, chép đè là xong. Riêng hình cảnh đánh số theo thứ tự xuất, nhận bản mới thì thay cả `Scenes/` cùng `SceneLayout.csv`.
 
 ## Nhập vào Unity
 
 | Mục | Đặt |
 |---|---|
-| Pixels Per Unit, Pivot | Lấy ở cột `PixelsPerUnit`, `PivotX`, `PivotY` trong `AssetManifest.csv`. PPU khác nhau theo từng hình, đừng đặt chung một số |
+| Pixels Per Unit | Cột `PixelsPerUnit`. Khác nhau từng hình, đừng đặt chung một số. Cỡ hình trong game là `Width / PixelsPerUnit` u |
+| Pivot | Chọn Custom, điền `PivotX`, `PivotY`. Gốc ở góc dưới trái, 0 tới 1. Ô trống thì để Center |
 | Chân đế, chiều cao | Cột `Footprint`, `WorldHeight`, đơn vị u. 1 u bằng chiều cao của Việt |
+| Tờ nhiều khung | `CellWidth`, `CellHeight` nhỏ hơn cỡ hình thì cắt theo ô đó. Pivot tính trong một ô |
+| `Blend` | `Alpha` dùng vật liệu sprite thường. `Add` cần vật liệu cộng sáng, `Blend SrcAlpha One` |
 | Texture lát (`VL_..._Top`, `VL_..._Side`, `ENV-03`) | Wrap Mode là Repeat, không gộp atlas |
-| Camera | Orthographic, size 5,7, xoay (45, 45, 0). Chi tiết ở `ky-thuat.md` |
-| Thứ tự che nhau | Theo chân vật. Công thức và ca thử ở `ky-thuat.md` |
-| Font | Montserrat, giấy phép OFL. File kèm là `.woff`, Unity không đọc, tải bản TTF ở Google Fonts |
+| Camera | Orthographic, xoay (45, 45, 0). Sprite xoay cùng góc để quay mặt về camera |
+| Cỡ sinh vật | Mỗi con cùng loài phóng hình ngẫu nhiên 0,88 tới 1,12, giữ một số suốt đời con đó. Va chạm giữ nguyên |
+| Font | Montserrat, giấy phép OFL. File kèm là `.woff`, Unity không đọc, cần bản TTF |
 
 ## Hình nào dùng được tới đâu
 
-Cột `Status` trong `AssetManifest.csv`:
-
-| Status | Nghĩa |
+| `Status` | Nghĩa |
 |---|---|
-| `Final` | Đã chốt. Hiện chỉ có logo |
-| `Approved_Demo` | Giao diện đã duyệt hướng cho demo |
-| `ConceptTemp` | Hình tạm, phần lớn vẽ bằng AI. Dùng để dựng game, sẽ thay |
-| `WillExpand` | Map và phòng. Đang bổ sung bối cảnh, sẽ có thêm nhiều món |
-| `BeingRedone` | Vũ khí, dụng cụ. Đang vẽ lại từ đầu, chỉ gắn tạm |
-| `Reference` | Tranh để xem và dựng model |
+| `Final` | Huy đã chốt |
+| `Approved` | Đã duyệt, dùng tới khi có bản mới |
+| `ConceptTemp` | Hình tạm, AI vẽ. Dùng để dựng game, sẽ thay |
+| `WillReplace` | Biết chắc sẽ thay |
+| `Unknown` | Chưa xếp loại, hỏi Huy |
+
+Cột `MadeBy` ghi hình do ai làm: `AI`, `Artist`, `Code`, `Lead`, hoặc `Unknown` khi chưa rõ. Hình bản web không còn dùng thì không có trong gói, xem `BoQua.csv`.
 
 ## Chưa có trong gói
 
-- **Model 3D của Việt và Niamh cho Unity.** Bản demo dựng nhân vật bằng code three.js. Trong gói có tranh các góc và texture, cách làm ghi ở `Design/Handoff/NHAN-VAT-3D.md`.
-- Hoạt ảnh của quái: mỗi trạng thái hiện là một hình tĩnh.
-- Âm thanh và nhạc.
-- Hiệu ứng tia, nổ, bụi: demo vẽ bằng code.
-- Bối cảnh chi tiết của map và phòng: đang vẽ.
-- Nền trời là bản thử.
-
-Hỏi gì về thiết kế thì hỏi Huy. GDD bản đọc nhanh nằm trên Google Sheet "Game Design Document - The Novent".
+| Thiếu | Xem ở đâu |
+|---|---|
+| Hoạt ảnh của Driftlife và Scrapmaw. Mỗi trạng thái hiện là một hình tĩnh | `02_KyThuat/hoat-anh-can-ve.md`: từng trạng thái cần mấy khung, dài bao lâu |
+| File vẽ nhiều lớp (PhotoCraft, FigCraft, Photoshop) | Gói riêng `TheNovent_Source_Layers`. `NguonHinh.csv` trong gói đó ghi hình nào từ file nào |
+| Hiệu ứng tia, nổ, bụi. Bản web vẽ bằng mã, không có hình | Ảnh từng khung ở `08_ThamKhao/HieuUng/` |

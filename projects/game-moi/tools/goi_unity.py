@@ -1,13 +1,16 @@
 """Gom tài nguyên thành một thư mục đặt tên chuẩn để dev dựng game trong Unity.
-Chạy từ gốc repo: python -X utf8 projects/game-moi/tools/goi_unity.py [thư mục ra] [--khong-file-goc]
+Chỉ ra 04_Hinh/ và 08_ThamKhao/ (ART-84), chạy lại là xóa hai thư mục đó dựng lại, không đụng thư mục khác của gói.
+Chạy từ gốc repo: python -X utf8 projects/game-moi/tools/goi_unity.py [thư mục gói]
 Tên file: <Mã>_<TênTiếngAnh>[_<TrạngThái>].png. Đổi webp sang PNG vì Unity không nhập webp.
 Mã giữ nguyên theo GDD và file CSV, nên thay hình mới chỉ cần chép đè cùng tên."""
-import csv, json, re, shutil, sys
+import csv, fnmatch, json, math, re, shutil, sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
 
 G = Path("projects/game-moi"); ANH = G / "greybox-web/anh"; C16 = Path("art/C/16-concept-art-v2")
-RA = Path(next((a for a in sys.argv[1:] if not a.startswith("--")), "goi-unity/TheNovent_Resources"))
+KHO = Path("goi-unity"); RA = Path(sys.argv[1]) if len(sys.argv) > 1 else KHO / "TheNovent_Unity_Handover"; HINH, THAM = "04_Hinh", "08_ThamKhao"
 bang = json.loads((ANH / "bang-anh.json").read_text("utf8"))
 
 # Tên tiếng Anh theo mã: lấy ở GDD, chỗ GDD chưa có thì ghi ở đây
@@ -33,7 +36,7 @@ canh-bao=Warning can-sua=NeedsRepair thieu-navy=MissingNavy thieu=Missing du=Eno
 sua-duoc=Repairable muc-tieu=Objective da-sua=Repaired hong=Broken minh=Self huong=Heading nha=Home cua=Entrance beacon=Beacon cache=OxygenCache ngach=Nook map=Map tram=Station suong=Fog nen=Base cum=Clump mep=Edge bat=On tat=Off viet=Viet niamh=Niamh
 toi-giao-thuong=EveningTrade toi-di-dem=EveningNightRun toi-ngu=EveningSleep dung=Standing ke-trong=EmptyShelf icon=Icon ban-do=Map cach-choi=HowToPlay khong-chu=NoText che=Occluder san=Floor ket-chuong=ChapterEnd mo-dau=TitleScreen tau=Ship
 canh-cua-troi=DriftingDoor dong-bac=WallNE dong-nam=WallSE tay-bac=WallNW tay-nam=WallSW hanh-lang-tam=CorridorTemp ngang-cua=DoorLintel ngang=Lintel tru-nguon=PowerPost tru=Pillar tu-do=Lockers nam-dong=WallSouthEast nam-tay=WallSouthWest nam=WallS bac=WallN dong-kin=Closed be-nhat-ky=LogStand ban-may=MachineDesk ban-lai=HelmDesk be=Stand canh-bac=DoorLeafN canh-nam=DoorLeafS ghe=Chair o=Slot tay-w=WallW da=Rock
-luoi-thong-gio=VentGrille tam-va=PatchPlate thung=Hole vach-son=PaintStripe vet-nut=Crack hieu=Beacon vach=Wall noi=Talk tho=Idle len=North xuong=South phai=East trai=Left truoc=Front loi=Core""".split() for l in [l]]
+luoi-thong-gio=VentGrille tam-va=PatchPlate thung=Hole vach-son=PaintStripe vet-nut=Crack hieu=Beacon vach=Wall noi=Talk tho=Idle len=North xuong=South phai=East trai=Left truoc=Front loi=Core home=Home the-tram=StationCard tinh-day=WakeUp""".split() for l in [l]]
 CHU.sort(key=lambda x: -len(x[0])); TU = dict(CHU)
 GIU = re.compile(r"^(\d+|[A-F]\d?|[ab]|side|top|floor|roof|on|off|used|hot|full|broken|repaired|cracked|dead|attack\d?|open|stagger|transition|alert|drift|flee|stasis|p\d|v\d|n\d|NEO|[xnz]{1,3}z?|[NSE]|C\d|D\d|M\d|V\d|NoText)$")
 thieu = set()
@@ -57,64 +60,98 @@ theo_file = {}
 for k, v in bang["images"].items():
     for f in [v.get("file"), v.get("top"), v.get("side"), v.get("roof")] + [x for c in v.get("cells", []) for x in (c.get("top"), c.get("side"))]:
         if isinstance(f, str): theo_file.setdefault(f, []).append((k, v))
-hang, dung = [], set()
+CANH = [("-da-sua", "-Repaired"), ("-giao-thuong", "-Trading"), ("-hong", "-Broken"), ("-NGOAI", "-OUTSIDE")]
+LOP = {"san": "Floor", "ngoai": "Outside", "sang": "Light"}  # L0 tới L4 giữ nguyên
+SPLASH = {"xac-tau": "WreckedShip", "ngu-dong": "CryoBay", "nhin-tren": "FromAbove", "xa": "Far", "giua": "Mid", "gan": "Near", "mo": "Placeholder"}
+TROI = {"vo-soc": "StripedHull", "dam": "Truss", "ong": "Pipe", "nap": "Hatch", "cua-so": "BrokenWindow", "pin": "SolarPanel", "suon": "Rib", "cap": "CableBundle", "quat": "Fan", "thung": "Crate", "lan-can": "Railing", "san": "DeckPlate", "da": "Rock", "bang": "Ice"}
+COT = "File,AssetID,NameEN,NameVI,Kind,Layer,Scene,Blend,Frames,FrameIndex,CellWidth,CellHeight,CycleSeconds,BlinkSeconds,SpinSeconds,Width,Height,PixelsPerUnit,PivotX,PivotY,WorldHeight,Footprint,Status,MadeBy,SourceInRepo,Note".split(",")
+hang, dung, viec, bo_qua = [], {}, [], []
+f_tt = KHO / "_tham-khao/trang-thai-hinh.csv"
+luat = list(csv.DictReader(open(f_tt, encoding="utf-8-sig"))) if f_tt.exists() else []
 
 
-def ghi(src, thu_muc, ten, ma="", vi="", en="", tinh="ConceptTemp", meta=None, ghi_chu=""):
-    src = Path(src); d = RA / thu_muc / f"{ten}.png"; assert str(d).lower() not in dung, f"trùng tên {d} từ {src}"; dung.add(str(d).lower())
-    d.parent.mkdir(parents=True, exist_ok=True); im = Image.open(src); w, h = im.size
-    shutil.copyfile(src, d) if src.suffix == ".png" else im.convert("RGBA").save(d, compress_level=6)
+def trang_thai(src):
+    """Hàng trên cùng khớp thì thắng, không có thì Unknown."""
+    f = src.relative_to(ANH).as_posix() if src.is_relative_to(ANH) else src.as_posix()
+    return next(((l["Status"], l["MadeBy"], l["Source"]) for l in luat if fnmatch.fnmatchcase(f, l["Pattern"])), ("Unknown", "Unknown", ""))
+
+
+def dong_cua(m):
+    """Các cột chuyển động, dùng chung cho hai bảng."""
+    n, q = m.get("nhip") or ("", "", ""), m.get("quay") or [""]
+    return {"Frames": n[1] or 1, "FrameIndex": n[0] if m.get("nhip") else 0, "CycleSeconds": n[2], "BlinkSeconds": m.get("chop", ""), "SpinSeconds": q[0]}
+
+
+def ghi(src, thu_muc, ten, ma="", vi="", en="", meta=None, ghi_chu="", goc=HINH, **them):
+    src = Path(src); f = f"{thu_muc}/{ten}.png"; khoa = f"{goc}/{f}".lower()
+    if khoa in dung: raise SystemExit(f"Trùng tên {f}: {src} và {dung[khoa]}")
+    dung[khoa] = src; viec.append((src, RA / goc / f))
+    with Image.open(src) as im: w, h = im.size
     m = meta or {}; px = py = ""
     if "anchorUp" in m: px, py = .5, round(m["anchorUp"] / h, 4)
-    elif "anchor" in m: px, py = round(m["anchor"][0] / w, 4), round(1 - m["anchor"][1] / h, 4)
-    chan = m.get("foot") or m.get("base") or ""
-    hang.append([f"{thu_muc}/{ten}.png", ma, en, vi, m.get("type", "ui" if thu_muc.startswith("Art/UI") else "image"), w, h, m.get("pxPerU", ""), px, py, m.get("h", ""), json.dumps(chan) if chan else "", json.dumps(m["at"]) if "at" in m else "", m.get("room", ""), tinh, src.as_posix(), ghi_chu])
+    tt, ai, _ = trang_thai(src) if goc == HINH else ("Reference", "", "")
+    hang.append(dict.fromkeys(COT, "") | dong_cua(m) | {"File": f, "AssetID": ma, "NameEN": en, "NameVI": vi, "Kind": m.get("type", "ui" if thu_muc.startswith("UI") else "image"), "Blend": "Alpha", "CellWidth": w, "CellHeight": h, "Width": w, "Height": h, "PixelsPerUnit": m.get("pxPerU", ""), "PivotX": px, "PivotY": py, "WorldHeight": m.get("h", ""), "Footprint": json.dumps(m["base"]) if m.get("base") else "", "Status": tt, "MadeBy": ai, "SourceInRepo": src.as_posix(), "Note": ghi_chu, "_goc": goc} | them)
+    return f
+
+
+def to(o, ppu, px, py): return lambda p: dict(zip(("CellWidth", "CellHeight", "PixelsPerUnit", "PivotX", "PivotY", "Frames"), (o, o, ppu, px, py, (lambda c: c[0] // o * (c[1] // o))(Image.open(p).size))))
+
+
+O_2D, O_NPC = to(192, 101.0526, .5, .3139), to(288, 216, .5, .0625)  # src/nhan-vat/hinh-2d.mjs, src/tram/ve.mjs
 
 
 def mot_hinh(p):
     f = p.relative_to(ANH).as_posix(); s = p.stem; metas = theo_file.get(f, []); meta = metas[0][1] if metas else None
-    a = dict(meta=meta); en = lambda ma: pas(TEN[ma][1]); duoi = lambda t: f"_{t}" if t else ""
-    if s == "the-novent-logo": return ghi(p, "Art/Branding", "Logo_TheNovent", tinh="Final")
-    if f.startswith("nhan-vat/"):
-        ai, do = s.split("-"); return ghi(p, f"Art/Characters/{ai.title()}/Textures3D", f"CHR_{ai.title()}_{'SpaceSuit' if do == 'ngoai' else 'StationSuit'}_Atlas", f"CHR-{ai.upper()}", ghi_chu="Atlas UV của model dựng bằng three.js, chưa có file model cho Unity")
+    ghi_chu = f"Cũng dùng cho trạng thái {', '.join(m[1]['state'] for m in metas[1:] if m[1].get('state'))}" if len(metas) > 1 and metas[1][1].get("state") else ""
+    a = dict(meta=meta, ghi_chu=ghi_chu); en = lambda ma: pas(TEN[ma][1]); duoi = lambda t: f"_{t}" if t else ""
+    if s == "the-novent-logo": return ghi(p, "Branding", "Logo_TheNovent")
+    if f.startswith("splash/"):
+        t, l = s.rsplit("-", 1); return ghi(p, "Splash", f"SPLASH_{SPLASH[t]}_{SPLASH[l]}", ghi_chu="Bản mờ hiện trước lúc chờ ba lớp" if l == "mo" else "Chồng xa, giữa, gần")
+    if m := re.match(r"troi-([a-z-]+?)(?:-(\d))?$", s): return ghi(p, "Environment/DriftingDebris", f"DRIFT_{TROI[m[1]]}{duoi(m[2])}", "DRIFT", "Mảnh vỡ trôi", "Drifting Debris", **a)
+    if m := re.match(r"nhan-vat/(viet|niamh)-(tram|ngoai)(-2d)?\.", f):
+        do = f"CHR_{m[1].title()}_{'SpaceSuit' if m[2] == 'ngoai' else 'StationSuit'}"
+        if m[3]: return ghi(p, f"Characters/{m[1].title()}/Sprites", f"{do}_Sheet", f"CHR-{m[1].upper()}", ghi_chu="Bản 2D chụp từ model, 8 cột là 8 hướng, mỗi hàng một dáng. Chỉ để dự phòng, game dùng model 3D", **O_2D(p))
+        return ghi(p, f"Characters/{m[1].title()}/Textures3D", f"{do}_Atlas", f"CHR-{m[1].upper()}", ghi_chu="Atlas UV của model 3D, xem NhanVat3D")
+    if m := re.match(r"nhan-vat/(ingrid|linh)-tram\.", f):
+        return ghi(p, f"NPC/{m[1].title()}/Sprites", f"CHR_{m[1].title()}_Station_Sheet", f"NPC-{m[1].upper()}", ghi_chu="Cột 0 thân dưới, cột 1 đứng nghỉ, cột 2 tới 4 động tác tay. Hàng 0 nhìn từ trước, hàng 1 nhìn từ sau, đều quay trái", **O_NPC(p))
     if "chan-dung/" in f:
-        ai, t = s.split("_", 1); return ghi(p, f"Art/{'Characters' if ai in ('viet', 'niamh') else 'NPC'}/{ai.title()}/Portraits", f"CHR_{ai.title()}_Portrait_{dich(t)}", f"CHR-{ai.upper()}")
+        ai, t = s.split("_", 1); return ghi(p, f"{'Characters' if ai in ('viet', 'niamh') else 'NPC'}/{ai.title()}/Portraits", f"CHR_{ai.title()}_Portrait_{dich(t)}", f"CHR-{ai.upper()}")
     if s.startswith("NPC-"):
-        ai, t = s[4:].split("_"); return ghi(p, f"Art/NPC/{ai.title()}/Sprites", f"CHR_{ai.title()}_{dich(t)}", s.split("_")[0], **a)
-    if s == "tikko_tau": return ghi(p, "Art/NPC/Tikko/Portraits", "CHR_Tikko_Portrait_Ship", "TA-01")
+        ai, t = s[4:].split("_"); return ghi(p, f"NPC/{ai.title()}/Sprites", f"CHR_{ai.title()}_{dich(t)}", s.split("_")[0], **a)
+    if s == "tikko_tau": return ghi(p, "NPC/Tikko/Portraits", "CHR_Tikko_Portrait_Ship", "TA-01")
+    if m := re.match(r"CORE_phong(?:_(charge|fire))?$", s): return ghi(p, "Boss/Scrapmaw", f"CORE_Launcher_{(m[1] or 'idle').title()}", "CORE", "Lõi phóng", "Core Launcher", **a)
     if m := re.match(r"(DL-G\d\d|BS-1)_(.+)", s):
         nhom = pas(TEN[m[1]][1]); t = m[2].replace("NEO-", "Anchor").replace("p1", "Phase1").replace("p2", "Phase2"); t = "_".join({"loi": "Core", "trai": "Left"}.get(x, x[0].upper() + x[1:]) for x in t.split("_"))
-        return ghi(p, f"Art/{'Creatures' if m[1][0] == 'D' else 'Boss'}/{nhom}", f"{m[1]}_{nhom}_{t}", m[1], *reversed(TEN[m[1]][::-1]), **a)
+        return ghi(p, f"{'Creatures' if m[1][0] == 'D' else 'Boss'}/{nhom}", f"{m[1]}_{nhom}_{t}", m[1], *TEN[m[1]], **a)
     if m := re.match(r"(UPG-[A-Z]{3}-\d|[A-Z]{3}-\d{3})(?:_(.+))?$", s):
-        ma, t = m[1], m[2]; vi, e = TEN[ma]; cu = ma.startswith("TOL"); tt = "BeingRedone" if cu or ma in ("UPG-TET-2", "UPG-DRL-2", "UPG-THC-2", "UPG-SVC-2", "UPG-STA-2", "UPG-RIF-2") else "ConceptTemp"
-        t = {None: None, "icon": "Icon", "n1": "Crack1", "n2": "Crack2", "vo": "Broken"}[t]; the = cu or ma.startswith("SLV")
-        if the and t is None: t = "Held" if cu else "World"
-        elif the and t in ("Crack1", "Crack2", "Broken"): t = f"World_{t}"
-        else: t = "Icon"
-        return ghi(p, "Art/Tools" if cu else "Art/Items/World" if t.startswith("World") else "Art/Items/Icons", f"{ma}_{pas(e)}{duoi(t)}", ma, vi, e, tt, **a)
+        ma, t = m[1], m[2]; vi, e = TEN[ma]; cu = ma.startswith("TOL")
+        if cu: t = {None: "Held", "icon": "Icon", "b2": "Tier2_Held", "b2_icon": "Tier2_Icon", "kim": "Held_Needle", "dia": "Held_Blade", "than": "Held_Body"}[t]
+        elif ma.startswith("SLV"): t = {None: "World", "icon": "Icon", "n1": "World_Crack1", "n2": "World_Crack2", "vo": "World_Broken"}[t]
+        else: t = {None: "Icon"}[t]
+        return ghi(p, "Tools" if cu else "Items/World" if t.startswith("World") else "Items/Icons", f"{ma}_{pas(e)}_{t}", ma, vi, e, **a)
     if m := re.match(r"(ENV-\d\d)(?:_(.+))?$", s):
         vi, e = TEN[m[1]]; so = int(m[1][4:]); t = "_".join(TU.get(x) or ({"da": "Rock", "on": "On", "off": "Off", "used": "Used", "top": "Top", "side": "Side", "floor": "Floor"}.get(x) or x.upper()) for x in (m[2] or "a").split("_"))
         nhom = "Sky" if so == 1 else "Asteroids" if so == 7 else "Wreck" if so in (3, 9, 11) else "EmberExterior" if so < 17 else "CinderExterior" if so < 21 else "Hazards" if so in (28, 29, 31) else "Beacons" if so in (26, 27) else "Shatterline"
-        return ghi(p, f"Art/Environment/{nhom}", f"{m[1]}_{pas(e)}_{t}", m[1], vi, e, "WillExpand", **a)
+        return ghi(p, f"Environment/{nhom}", f"{m[1]}_{pas(e)}_{t}", m[1], vi, e, **a)
     if m := re.match(r"VL-(bo|keel|moc|xac|dan)_(.+)", s):
         lo = {"bo": "Shore", "keel": "Keel", "moc": "Landmark", "xac": "Wreck", "dan": "Decal"}[m[1]]; t = dich(m[2]) if m[1] == "dan" else "_".join(x.title() for x in m[2].split("_"))
-        return ghi(p, "Art/Environment/Wreck", f"VL_{lo}_{t}", f"VL-{m[1]}", tinh="WillExpand", **a)
-    if m := re.match(r"L2-(gan|giua|xa)_(.)", s): return ghi(p, "Art/Environment/DeepLayers", f"L2_{dict(gan='Near', giua='Mid', xa='Far')[m[1]]}_{m[2].upper()}", "L2", tinh="WillExpand", **a)
-    if m := re.match(r"ngach-(\d\d)", s): return ghi(p, "Art/Environment/Nooks", f"NOOK-{m[1]}_{NGACH[int(m[1]) - 1]}", f"NOOK-{m[1]}", tinh="WillExpand", **a)
-    if s.startswith("plug_"): return ghi(p, "Art/Environment/Nooks", f"NOOK_Plug_{s[-1].upper()}", "NOOK-PLUG", tinh="WillExpand", **a)
-    if m := re.match(r"(KH\d\d)(?:_(.+))?", s): return ghi(p, "Art/StationEmber/RoomPictures", f"{m[1]}_{pas(TEN[m[1]][1])}{duoi((m[2] or '').title())}", m[1], *TEN[m[1]], "WillExpand")
-    if s.startswith("POD-"): return ghi(p, "Art/StationCinder/Props", f"POD_{dict(INGRID='Ingrid', LINH='Linh', tat='Off')[s[4:]]}", s, "Buồng ngủ đông", "Cryo Pod", "WillExpand", **a)
-    if m := re.match(r"PH-(C\d)_(.+)", s): return ghi(p, f"Art/StationCinder/{m[1]}_{CIN[m[1]]}", f"{m[1]}_{phong(m[2])}", m[1], tinh="WillExpand", **a)
+        return ghi(p, "Environment/Wreck", f"VL_{lo}_{t}", f"VL-{m[1]}", **a)
+    if m := re.match(r"L2-(gan|giua|xa)_(.)", s): return ghi(p, "Environment/DeepLayers", f"L2_{dict(gan='Near', giua='Mid', xa='Far')[m[1]]}_{m[2].upper()}", "L2", **a)
+    if m := re.match(r"ngach-(\d\d)", s): return ghi(p, "Environment/Nooks", f"NOOK-{m[1]}_{NGACH[int(m[1]) - 1]}", f"NOOK-{m[1]}", **a)
+    if s.startswith("plug_"): return ghi(p, "Environment/Nooks", f"NOOK_Plug_{s[-1].upper()}", "NOOK-PLUG", **a)
+    if m := re.match(r"(KH\d\d)(?:_(.+))?", s): return ghi(p, "StationEmber/RoomPictures", f"{m[1]}_{pas(TEN[m[1]][1])}{duoi((m[2] or '').title())}", m[1], *TEN[m[1]])
+    if s.startswith("POD-"): return ghi(p, "StationCinder/Props", f"POD_{dict(INGRID='Ingrid', LINH='Linh', tat='Off')[s[4:]]}", s, "Buồng ngủ đông", "Cryo Pod", **a)
+    if m := re.match(r"PH-(C\d)_(.+)", s): return ghi(p, f"StationCinder/{m[1]}_{CIN[m[1]]}", f"{m[1]}_{phong(m[2])}", m[1], **a)
     if m := re.match(r"PORT-([A-Z0-9]+)(?:_(.+))?", s):
         lo = {"COOL": "CoolingUnit", "COUNTER": "Counter", "DOCK": "Dock", "FAB": "Fabricator", "FLOOR": "Floor", "STASH": "StashShelf", "TA01": "Ship_TA01", "TA02": "Ship_TA02", "WALL": "Wall", "WASTE": "WasteBin"}[m[1]]
-        if "/45/" not in f and (ANH / "tam-concept/E/45" / p.name).exists(): return  # bản trước khi xoay chéo cảng, không dùng nữa
-        t = "_".join({"doc": "Vertical"}.get(x) or dich(x).title() for x in (m[2] or "").split("_") if x); return ghi(p, "Art/Port", f"PORT_{lo}{duoi(t)}", f"PORT-{m[1]}", tinh="WillExpand", **a)
+        if "/45/" not in f and (ANH / "tam-concept/E/45" / p.name).exists(): return bo_qua.append((p, "Bản trước khi xoay chéo cảng, đã thay bằng bản cùng tên ở E/45"))
+        t = "_".join({"doc": "Vertical"}.get(x) or dich(x).title() for x in (m[2] or "").split("_") if x); return ghi(p, "Port", f"PORT_{lo}{duoi(t)}", f"PORT-{m[1]}", **a)
     if "/nen/" in f or f.startswith("ui/tranh/"):
         tram = s.startswith("tram-"); t = dich(s.replace("nen-", "", 1) if "/nen/" in f else s)
-        return ghi(p, "Art/StationEmber/FullStation" if tram else "Art/Illustrations", f"{'EMBER' if tram else 'ILL'}_{t}", tinh="WillExpand" if tram else "ConceptTemp")
+        return ghi(p, "StationEmber/FullStation" if tram else "Illustrations", f"{'EMBER' if tram else 'ILL'}_{t}")
     if f.startswith("ui/"):
         nhom = "MapMarkers" if f.startswith("ui/dau/") else {"khung": "Panels", "nut": "Buttons", "o": "Slots", "the": "Cards", "huy": "Badges", "oxy": "Gauges", "cargo": "Gauges", "doc": "Gauges", "kien": "Gauges", "dong": "Rows"}.get(s.split("-")[0], "Common")
-        return ghi(p, f"Art/UI/{nhom}", f"UI_{dich(s)}", tinh="Approved_Demo")
+        return ghi(p, f"UI/{nhom}", f"UI_{dich(s)}")
     raise SystemExit(f"Chưa có luật đặt tên cho {f}")
 
 
@@ -129,46 +166,95 @@ def phong(t):
     return dich(t)
 
 
-def chep(src, dst):
-    d = RA / dst; d.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src, d)
+def ten_canh(r):
+    for a, b in CANH: r = r.replace(a, b)
+    return r
 
 
-if __name__ == "__main__":
-    if RA.exists(): shutil.rmtree(RA)  # thư mục do chính script này sinh ra
-    for p in sorted(ANH.rglob("*")):
-        if p.suffix in (".webp", ".png") and "canh" not in p.relative_to(ANH).parts[:1]:
-            if p.suffix == ".png" and p.with_suffix(".webp").exists(): continue
-            mot_hinh(p)
-    assert not thieu, f"Chưa dịch: {sorted(thieu)}"
+def ten_mon(k, r):
+    """Như tenMon ở src/render/phong.mjs: đèn và món cùng tên thì ẩn hiện cùng nhau."""
+    return r + "|" + re.sub(r"^ph-[^_]+_", "", re.sub(r"^Đèn (và màn )?", "", k.split("|")[-1]), flags=re.I).lower()
+
+
+def canh():
+    """Hình cảnh: mỗi file ra một PNG đặt tên theo chỗ dùng đầu tiên, mỗi lượt đặt ra một hàng của SceneLayout.csv. Thứ tự vẽ là thứ tự trong bảng use, không phải thứ tự khai."""
+    anh, da, ds, mon = bang["images"], {}, [], {}
+    nhom = [(g, i, k, anh[k]) for g, l in bang["use"].items() for i, k in enumerate(l) if anh[k]["type"] == "room"]
+    du = [k for k, v in anh.items() if v["type"] == "room" and k not in {n[2] for n in nhom}]
+    if du: raise SystemExit(f"Hình cảnh khai mà không nơi nào dùng: {du[:5]}")
+    for g, i, k, v in nhom:
+        if v.get("foot"): mon.setdefault(ten_mon(k, v["room"]), []).append(i)
+    for g, i, k, v in nhom:
+        r, lop, so, vi = k.split("|", 3); noi, l = ten_canh(r), LOP.get(lop, lop); tron = "Add" if lop == "sang" else "Alpha"; d = dong_cua(v)
+        if v["file"] not in da:
+            da[v["file"]] = ghi(ANH / v["file"], f"Scenes/{noi}", f"{noi}_{l}_{so}", vi=vi, meta={**v, "base": v.get("foot")}, Kind="scene", Layer=l, Scene=noi, Blend=tron, PivotX=.5, PivotY=.5)
+        (w, h), (ax, ay), (x, z), ppu = v["px"], v["anchor"], v["at"], v["pxPerU"]
+        phai, len_ = (w / 2 - ax) / ppu, (ay - h / 2) / ppu / math.sqrt(.5)  # u trên màn từ điểm at tới tâm hình, đưa về mặt sàn ở góc 45, 45
+        t = v.get("tam") or ("", "")
+        ds.append({"Scene": noi, "Group": g if g.startswith("canh:") else "room", "Layer": l, "DrawOrder": i, "File": da[v["file"]], "CenterX": round(x + (phai + len_) * math.sqrt(.5), 4), "CenterZ": round(z + (len_ - phai) * math.sqrt(.5), 4),
+                   "PosX": x, "PosZ": z, "PivotX": round(ax / w, 6), "PivotY": round(1 - ay / h, 6), "PixelsPerUnit": ppu, "Width": w, "Height": h, "Footprint": json.dumps(v["foot"]) if v.get("foot") else "", "WorldHeight": v.get("h", ""),
+                   "DriftX": t[0], "DriftZ": t[1], "Blend": tron, **d, "SpinOnFloor": (v.get("quay") or ["", ""])[1], "Door": v.get("door", ""), "Show": v.get("show", ""), "SharedWith": v.get("shared", ""), "Replaces": ";".join(v.get("thay", [])),
+                   "Item": v.get("mon", ""), "LightOf": ";".join(map(str, mon.get(ten_mon(k, r), []))) if lop == "sang" else "", "NameVI": vi})
+    return ds
+
+
+def luu(v):
+    src, d = v; d.parent.mkdir(parents=True, exist_ok=True)
+    if src.suffix == ".png": shutil.copyfile(src, d)
+    else:
+        with Image.open(src) as im: im.convert("RGBA").save(d, compress_level=6)
+
+
+def bang_csv(f, cot, ds):
+    with open(f, "w", encoding="utf-8-sig", newline="") as o:
+        w = csv.DictWriter(o, cot, extrasaction="ignore"); w.writeheader(); w.writerows(ds)
+
+
+def tham_khao():
     # Tranh ba góc và biểu cảm để dựng model
-    for a, b in {"nhan-vat/chinh/turnaround-viet-v2": "Characters/Viet/Reference/CHR_Viet_StationSuit_Turnaround", "nhan-vat/chinh/turnaround-viet-ngoai-v2": "Characters/Viet/Reference/CHR_Viet_SpaceSuit_Turnaround", "nhan-vat/chinh/dang-viet": "Characters/Viet/Reference/CHR_Viet_Poses", "nhan-vat/chinh/bieu-cam-viet-v2": "Characters/Viet/Reference/CHR_Viet_Expressions",
-                 "nhan-vat/chinh/turnaround-niamh-v2": "Characters/Niamh/Reference/CHR_Niamh_StationSuit_Turnaround", "nhan-vat/chinh/turnaround-niamh-ngoai-v3-3": "Characters/Niamh/Reference/CHR_Niamh_SpaceSuit_Turnaround", "nhan-vat/chinh/dang-niamh": "Characters/Niamh/Reference/CHR_Niamh_Poses", "nhan-vat/chinh/bieu-cam-niamh-v2": "Characters/Niamh/Reference/CHR_Niamh_Expressions",
-                 "nguoi/turnaround-ingrid": "NPC/Ingrid/Reference/CHR_Ingrid_Turnaround", "nguoi/bieu-cam-ingrid": "NPC/Ingrid/Reference/CHR_Ingrid_Expressions", "nguoi/turnaround-linh": "NPC/Linh/Reference/CHR_Linh_Turnaround", "nguoi/bieu-cam-linh": "NPC/Linh/Reference/CHR_Linh_Expressions",
-                 "nguoi/turnaround-daskel": "NPC/Daskel/Reference/CHR_Daskel_Turnaround", "nguoi/bieu-cam-daskel": "NPC/Daskel/Reference/CHR_Daskel_Expressions", "nguoi/bieu-cam-maro": "NPC/Maro/Reference/CHR_Maro_Expressions", "nguoi/so-co": "NPC/_Shared/CHR_All_HeightChart"}.items():
-        ghi(C16 / f"{a}.png", f"Art/{b.rsplit('/', 1)[0]}", b.rsplit("/", 1)[1], tinh="Reference")
-    for i, t in enumerate(("Foundation", "UserFlow", "SpaceHUD", "Station", "Port", "MenusAndStory", "FirstTrip")): ghi(f"art/C/18-ui/figcraft/trang-{i}.png", "Reference/UIScreens", f"UIScreens_{i}_{t}", tinh="Reference")
+    for a, b in {"nhan-vat/chinh/turnaround-viet-v2": "Viet_StationSuit_Turnaround", "nhan-vat/chinh/turnaround-viet-ngoai-v2": "Viet_SpaceSuit_Turnaround", "nhan-vat/chinh/dang-viet": "Viet_Poses", "nhan-vat/chinh/bieu-cam-viet-v2": "Viet_Expressions",
+                 "nhan-vat/chinh/turnaround-niamh-v2": "Niamh_StationSuit_Turnaround", "nhan-vat/chinh/turnaround-niamh-ngoai-v3-3": "Niamh_SpaceSuit_Turnaround", "nhan-vat/chinh/dang-niamh": "Niamh_Poses", "nhan-vat/chinh/bieu-cam-niamh-v2": "Niamh_Expressions",
+                 "nguoi/turnaround-ingrid": "Ingrid_Turnaround", "nguoi/bieu-cam-ingrid": "Ingrid_Expressions", "nguoi/turnaround-linh": "Linh_Turnaround", "nguoi/bieu-cam-linh": "Linh_Expressions",
+                 "nguoi/turnaround-daskel": "Daskel_Turnaround", "nguoi/bieu-cam-daskel": "Daskel_Expressions", "nguoi/bieu-cam-maro": "Maro_Expressions", "nguoi/so-co": "All_HeightChart"}.items():
+        ghi(C16 / f"{a}.png", "Concept/Characters", f"CHR_{b}", goc=THAM)
+    for i, t in enumerate(("Foundation", "UserFlow", "SpaceHUD", "Station", "Port", "MenusAndStory", "FirstTrip")): ghi(f"art/C/18-ui/figcraft/trang-{i}.png", "Concept/UIScreens", f"UIScreens_{i}_{t}", goc=THAM)
     for a, b in {"map-ngoai/tong-the-chuong-1": "Map_0_Overview", "map-ngoai/khu-gan": "Map_1_NearZone", "map-ngoai/khu-giua": "Map_2_MidZone", "map-ngoai/khu-xa": "Map_3_FarZone", "map-ngoai/ember-mooring": "Map_EmberMooring", "map-ngoai/recovery-corridor": "Map_RecoveryCorridor", "map-ngoai/loi-vao-cinder": "Map_CinderEntrance", "map-ngoai/ba-hazard": "Map_ThreeHazards", "map-ngoai/oxygen-cache": "Map_OxygenCache", "map-ngoai/ran-vun": "Map_Shatterline",
                  "tram/01-ember-v2": "Ember_Exterior", "tram/04-cat-mai-v3": "Ember_Cutaway_Broken", "tram/05-cat-mai-da-sua": "Ember_Cutaway_Repaired", "tram/06-cang": "Ember_Port",
                  "cinder-trong/cinder-bay-khu": "Cinder_0_Overview", "cinder-trong/c1-cua-khi-v2": "Cinder_C1_BrokenAirlock", "cinder-trong/c2-hanh-lang": "Cinder_C2_MainCorridor", "cinder-trong/c3-ngu-dong-v3": "Cinder_C3_CryoBayLeft", "cinder-trong/c5-ngu-dong-phai": "Cinder_C5_CryoBayRight", "cinder-trong/c6-khoang-may-v3": "Cinder_C6_EngineRoom", "cinder-trong/c7-khoang-lai": "Cinder_C7_Cockpit",
-                 "driftlife/to-1-bon-driftlife": "Creatures_AllFour", "driftlife/to-2-dang-bao-don": "Creatures_AttackTells", "driftlife/to-3-scrapmaw": "Boss_Scrapmaw"}.items(): ghi(C16 / f"{a}.png", "Reference/ConceptSheets", b, tinh="Reference")
-    # Dữ liệu
-    for p in sorted((G / "config/chuong-1").glob("*")): chep(p, f"Data/Chapter1/{p.name}")
-    for p in sorted((G / "config").glob("*.*")): chep(p, f"Data/MasterConfig/{p.name}")
-    chep(G / "strings/strings.tsv", "Data/Localization/strings.tsv")
-    for a, b in {G / "ban-giao/greybox-web/map-dang-a.json": "OuterBelt_Shape", G / "ban-giao/art/map-dang-a-ten.json": "OuterBelt_PlaceNames", G / "ban-giao/greybox-web/greybox-map.json": "OuterBelt_And_Cinder_Layout", ANH / "ui/tranh/khoang.json": "StationEmber_RoomShapes", ANH / "ui/tranh/tram-che.json": "StationEmber_Occluders", ANH / "ui/tranh/map-vung.json": "WorldMap_Regions", ANH / "bang-anh.json": "Demo_ImageTable_Raw"}.items(): chep(a, f"Data/Maps/{b}.json")
-    for p in sorted((G / "greybox-web/phong").glob("*")): chep(p, f"Art/UI/Fonts/{p.name}")
-    # Tài liệu
-    chep(G / "gdd/00-khung-game.md", "Design/00_GameOverview.md")
-    for p in sorted((G / "gdd/he-thong").glob("*.md")): chep(p, f"Design/Systems/{p.name}")
-    for a in ("ban-giao/ui-concept/ux-tung-man.md", "ban-giao/art/quy-cach-nap-hinh.md", "ban-giao/art/object-nen-va-map.md", "ban-giao/art/ti-le-do-vat.md", "greybox-web/KIEN-TRUC.md", "greybox-web/NHAN-VAT-3D.md"): chep(G / a, f"Design/Handoff/{Path(a).name}")
-    chep(G / "ban-giao/goi-unity-README.md", "README.md")
-    if demo := next((a[7:] for a in sys.argv if a.startswith("--demo=")), None): chep(demo, "Reference/TheNovent_PlayableDemo.html")
-    # File vẽ gốc nhiều lớp
-    if "--khong-file-goc" not in sys.argv:
-        for p in sorted(Path("art/C/19-file-ve").rglob("*.p*")):
-            if p.suffix not in (".pcraft", ".psd") or p.name.startswith("PC-"): continue
-            chep(p, f"Source/{'PhotoCraft' if p.suffix == '.pcraft' else 'Photoshop'}/{p.name}")
-        chep("art/C/18-ui/figcraft/ui-concept-v2.figcraft", "Source/FigCraft/UI_AllScreens.figcraft")
-    with open(RA / "AssetManifest.csv", "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f); w.writerow("File,AssetID,NameEN,NameVI,Kind,Width,Height,PixelsPerUnit,PivotX,PivotY,WorldHeight,Footprint,RoomPosition,Room,Status,SourceInRepo,Note".split(",")); w.writerows(hang)
-    tong = [p for p in RA.rglob("*") if p.is_file()]; print(len(hang), "hình,", len(tong), "file,", round(sum(p.stat().st_size for p in tong) / 1e6), "MB")
+                 "driftlife/to-1-bon-driftlife": "Creatures_AllFour", "driftlife/to-2-dang-bao-don": "Creatures_AttackTells", "driftlife/to-3-scrapmaw": "Boss_Scrapmaw"}.items(): ghi(C16 / f"{a}.png", "Concept/Sheets", b, goc=THAM)
+
+
+if __name__ == "__main__":
+    # Đặt tên hết đã rồi mới xóa bản cũ: thiếu luật tên thì dừng ở đây, gói cũ còn nguyên.
+    for p in sorted(ANH.rglob("*")):
+        if p.suffix not in (".webp", ".png") or p.relative_to(ANH).parts[0] == "canh": continue
+        if p.suffix == ".png" and p.with_suffix(".webp").exists(): bo_qua.append((p, "Bản .png cũ, game dùng bản .webp cùng tên"))
+        elif (t := trang_thai(p))[0] == "Obsolete": bo_qua.append((p, t[2]))
+        else: mot_hinh(p)
+    if thieu: raise SystemExit(f"Chưa dịch: {sorted(thieu)}")
+    dat = canh(); tham_khao()
+    lay = {v[0] for v in viec}; bo_qua += [(p, "Không nơi nào dùng, bang-anh.json không khai") for p in sorted((ANH / "canh").rglob("*")) if p.suffix in (".webp", ".png") and p not in lay]
+    khai = {ANH / f for f in theo_file}; sot = khai - lay - {b[0] for b in bo_qua}
+    if sot: raise SystemExit(f"Có trong bang-anh.json mà gói không lấy và không có lý do: {sorted(sot)[:5]}")
+    for t in (HINH, THAM):
+        if (RA / t).exists(): shutil.rmtree(RA / t)  # chỉ hai thư mục của Art, thư mục khác trong gói là của phiên khác
+    with ThreadPoolExecutor(4) as x: list(x.map(luu, viec))
+    for a, b in {"_nhan-vat-3d": f"{HINH}/NhanVat3D", "_tham-khao": THAM, "_dung-canh": f"{HINH}/KiemDungLai"}.items():
+        if (KHO / a).exists(): shutil.copytree(KHO / a, RA / b, dirs_exist_ok=True, ignore=shutil.ignore_patterns(f_tt.name, "*.log"))
+        else: print(f"CẢNH BÁO: chưa có {a}, gói thiếu phần {b}")
+    for p in sorted((RA / HINH / "NhanVat3D").rglob("*.glb")): hang.append(dict.fromkeys(COT, "") | {"File": p.relative_to(RA / HINH).as_posix(), "Kind": "model", "_goc": HINH} | dict(zip(("Status", "MadeBy"), trang_thai(p.relative_to(RA / HINH)))))
+    for p in sorted((G / "greybox-web/phong").glob("*")): (RA / HINH / "UI/Fonts").mkdir(parents=True, exist_ok=True); shutil.copyfile(p, RA / HINH / "UI/Fonts" / p.name)
+    for a, b in {"goi-unity-README.md": "README.md", "unity/dung-canh.md": "dung-canh.md"}.items():
+        if (G / "ban-giao" / a).exists(): shutil.copyfile(G / "ban-giao" / a, RA / HINH / b)
+        else: print(f"CẢNH BÁO: chưa có ban-giao/{a}")
+    bang_csv(RA / HINH / "AssetManifest.csv", COT, [h for h in hang if h["_goc"] == HINH])
+    bang_csv(RA / HINH / "SceneLayout.csv", list(dat[0]), dat)
+    bang_csv(RA / HINH / "BoQua.csv", ["File", "Reason"], [{"File": p.as_posix(), "Reason": l} for p, l in bo_qua])
+    bang_csv(RA / THAM / "Concept/DanhSach.csv", ["File", "Width", "Height", "SourceInRepo"], [h for h in hang if h["_goc"] == THAM])
+    # Bảng và chữ trong gói không được lộ đường dẫn máy hay email
+    lo = [p.name for t in (HINH, THAM) for p in (RA / t).rglob("*") if p.suffix in (".csv", ".md", ".json", ".html") and re.search(r"[A-Za-z]:[\\/]+Users|/Users/|[\w.]+@[\w-]+\.\w", p.read_text("utf-8-sig"))]
+    if lo: raise SystemExit(f"File có đường dẫn máy hoặc email: {lo}")
+    for t in (HINH, THAM): l = [p for p in (RA / t).rglob("*") if p.is_file()]; print(t, len(l), "file,", round(sum(p.stat().st_size for p in l) / 1e6), "MB")
+    print(sum(h["_goc"] == HINH for h in hang), "hàng AssetManifest,", len(dat), "lượt đặt,", len({d["Scene"] for d in dat}), "nơi,", len(bo_qua), "hình bỏ qua")
+    print("Bỏ qua, chi tiết ở BoQua.csv:", dict(Counter(l for _, l in bo_qua)))
+    print("Trạng thái:", dict(Counter(h["Status"] for h in hang if h["_goc"] == HINH)))

@@ -3,6 +3,8 @@
 Cập nhật 2026-12-23, Art Leader. **Muốn biết đang làm gì, chờ ai thì xem file này trước.** Nội dung từng mục K ở `ke-hoach-concept-art.md`, asset MVP ở `../projects/game-moi/gdd/sheet/Assets.tsv`.
 Trạng thái: `sẵn sàng` / `đang làm` / `chờ duyệt` / `chờ chốt` / `chờ greybox` / `xong`. Chỉ Art Leader đổi trạng thái. Mã `ART-##` tăng dần, không dùng lại. Mã lớn nhất: ART-41.
 
+**Lead 2026-12-26: xong bản 130 thì dừng, chỉ làm bàn giao Unity.** Việc duy nhất đang chạy là ART-84. Mọi việc khác trong bảng này dừng ở trạng thái đang ghi, không vẽ thêm hình cho bản web. Dở dang đáng nhớ: ART-67 (file nhiều lớp: xong Skitter Ray, bảy hòm, 20 vật phẩm, dở Việt), ART-81 (hình đèn nửa cỡ, xong công cụ, chưa dùng), ART-30 (poster chờ Lead chọn phác), ART-60 (dọn danh sách asset theo luật nhân vật 3D). Dáng cầm trong ART-69 đã xong trong model 3D.
+
 **Lead 2026-12-23: nhân vật làm trước.** Đường găng là ART-15, 16, 18, 19, 20, luật ở `projects/the-novent/style-nhan-vat.md`. Duyệt bộ Việt và Niamh xong mới làm sprite, biểu cảm (ART-06). ART-01, 02, 17 làm nốt phần đang dở rồi dừng, ART-03 tạm dừng. Style chung ở `projects/the-novent/style-guide.md`.
 
 **Kết luận:** GDD đổi theo gói bàn giao 22/12 làm 2 nhóm concept đã duyệt phải vẽ lại (dụng cụ, mặt bằng Ember) và 2 nhóm phải sửa một phần (vỏ Ember, Scrapmaw). Camera isometric đã được Lead chốt 2026-12-20, nên SF1 đến SF3 hết vướng camera. Chưa có asset sản xuất nào trên 101 dòng MVP.
