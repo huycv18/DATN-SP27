@@ -369,13 +369,29 @@ def helmet_breath(chu_ky, so, cao):
 
 
 def void_outer(r):
-    """Nền trầm rất êm, chỉ dập dềnh chậm. Bản đầu có thép oằn mình và va xa: Lead nghe "kinh khủng" (2026-12-26), đã bỏ."""
-    n = mau(20)
+    """Gần như trống. Một nền rất trầm, vỏ xác lớn rè từng cụm, thép xa oằn mình vài lần, không lần nào cách đều."""
+    n = mau(40)
     y = np.zeros((n, 2))
     for i in range(2):
-        cham = troi(r, n, 0.1)
-        y[:, i] = nhieu_ve(r, n, lambda u, f: dinh(f, 110, 0.7) + 0.35 * dinh(f, 260, 0.6), True) * (1 + 0.12 * cham)
-    return pho(y, [(20, -40), (60, -8), (110, 0), (300, 0), (600, -10), (1200, -24), (3000, -45), (24000, -80)])
+        cham = troi(r, n, 0.08)
+        c = lambda u: cham[np.minimum((u * SR).astype(int), n - 1)]
+        y[:, i] += 1.0 * nhieu_ve(r, n, lambda u, f: dinh(f, 62 * 2 ** (0.15 * c(u)), 0.55) + 0.3 * dinh(f, 175, 0.5) + 0.05 * dinh(f, 620, 0.7), True) * (1 + 0.3 * cham)
+    xa = np.zeros(n)
+    for luc, dai, goc, muc in [(5.5, 4.2, 93, 1.0), (15.8, 3.0, 137, 0.6), (17.9, 5.0, 71, 0.85), (30.6, 3.6, 118, 0.75)]:
+        m = mau(dai)
+        t = truc(m)
+        keo = np.sin(np.pi * np.clip(t / dai, 0, 1)) ** 1.6
+        dinh_truot = np.maximum(0, 1 + 0.75 * troi(r, m, 13, False)) * keo
+        g = 1 + 0.035 * np.sin(np.pi * t / dai * r.uniform(0.8, 1.4)) * r.choice([-1, 1]) + 0.004 * troi(r, m, 5, False)
+        oan = sum(a * np.sin(2 * np.pi * np.cumsum(f * g) / SR + r.uniform(0, 6)) * (1 + 0.4 * troi(r, m, 3, False)) for f, a, _ in mode(r, goc, 9, 1, 0.75))
+        dat(xa, oan * dinh_truot, luc, 0.34 * muc, True)
+    for luc, goc, muc in [(11.3, 158, 0.7), (24.4, 104, 1.0), (24.9, 214, 0.35), (36.2, 131, 0.55)]:  # va xa
+        dat(xa, go(r, mau(3), mode(r, goc, 10, 0.75, 0.55), 6), luc, 1.5 * muc, True)
+    y += loc_vong(_hai_tai(r, xa, 3.6, 120, 700, 1.5), 900)
+    cum = np.exp(1.5 * troi(r, n, 0.12) - 1.6)
+    re = lach_tach(r, n, 26 * cum, mode(r, 520, 6, 0.012, 0.6), True, 0.8)
+    y += 0.42 * _hai_tai(r, re, 0.5, 20, 1500, 0.5)
+    return pho(y, [(20, -20), (38, -2), (60, 0), (300, 0), (900, -2), (2200, -8), (4500, -20), (9000, -40), (24000, -70)])
 
 
 def step(r):

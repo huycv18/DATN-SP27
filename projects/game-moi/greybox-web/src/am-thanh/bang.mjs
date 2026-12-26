@@ -8,7 +8,7 @@ export const BU_TONG = 10 ** (7.5 / 20); // bù cho hai thanh mặc định 80%,
 export const MUC_MAC_DINH = Object.freeze({ tong: 80, nhac: 70, hieuUng: 80, canhBao: 90, giong: 100 }); // %
 
 export const AM = {
-  SFX_Thrust_Loop: { nhom: 'hieuUng', muc: 0.25, uu: 9 },
+  SFX_Thrust_Loop: { nhom: 'hieuUng', muc: 0.5, uu: 9 },
   SFX_Brake: { nhom: 'hieuUng', muc: 0.5, uu: 3 },
   SFX_Dash: { nhom: 'hieuUng', muc: 0.7, uu: 5 },
   SFX_Oxy_Beep: { nhom: 'canhBao', muc: 0.8, uu: 10, giuCao: true }, // cảnh báo luôn một cao độ
@@ -25,10 +25,10 @@ export const AM = {
   SFX_Ship_Dock: { nhom: 'hieuUng', muc: 0.7, uu: 7, giuCao: true },
   SFX_UI_Click: { nhom: 'hieuUng', muc: 0.8, uu: 4 },
   AMB_Station_Hum: { nhom: 'hieuUng', muc: 0.9, uu: 9 },
-  AMB_Helmet_Breath: { nhom: 'hieuUng', muc: 0.3, uu: 9 },
-  AMB_Void_Outer: { nhom: 'hieuUng', muc: 0.4, uu: 9 },
+  AMB_Helmet_Breath: { nhom: 'hieuUng', muc: 0.7, uu: 9 },
+  AMB_Void_Outer: { nhom: 'hieuUng', muc: 0.9, uu: 9 },
   // Đợt 2
-  SFX_Airlock_Cycle: { nhom: 'hieuUng', muc: 0.45, uu: 7 },
+  SFX_Airlock_Cycle: { nhom: 'hieuUng', muc: 0.8, uu: 7 },
   SFX_Airlock_Breath: { nhom: 'hieuUng', muc: 0.7, uu: 6 },
   SFX_Door_Unlock: { nhom: 'hieuUng', muc: 0.9, uu: 7 },
   SFX_Session_Start: { nhom: 'hieuUng', muc: 0.7, uu: 6 },
