@@ -124,3 +124,21 @@ Chung cho cả ba: 1920x1080, logo giữa trên và thanh loading cùng một ch
 4. Lớp: trời và Skitter Ray (xa), trạm và quầng sáng (giữa), mảnh vỡ ở bốn góc (gần).
 
 Tối đa 4 lượt GPT mỗi tranh. Giao `mau-d*.png`, `mau-e*.png` cùng kiểu tên với C.
+
+## Làm file gốc và xuất (GDM duyệt màu C, D 26/12)
+
+Tên file theo khuôn mã đang đọc trong `greybox-web/index.html`: `anh/splash/<tên>-xa.webp`, `-giua.webp`, `-gan.webp`, `-mo.webp`.
+
+| Tranh | Tên |
+|---|---|
+| C | `xac-tau` |
+| D | `ngu-dong` |
+| E | `nhin-tren` |
+
+- Ba lớp xuất cùng cỡ 2000x1160, dư 40 px mỗi mép, để khi trôi không hở mép. Bản mờ 96x54 cắt đúng phần 1920x1080, không có logo. Xem `home-mo.webp` làm mẫu.
+- Mỗi tranh cả ba lớp dưới 500 KB, bản mờ dưới 6 KB. Lớp trong suốt: xóa sạch màu ở chỗ độ đục bằng 0.
+- Soi lại bản webp ghép từ ba lớp, cạnh bản PNG. Dải chuyển màu tối không được vỡ thành vằn.
+- C: cạnh thân trạm và tấm pin bắt chút cam của quầng, viền ngoài mềm hơn. Thân vẫn trắng ngà.
+- D: con ngoài cửa sổ lật ngang, bỏ viền sáng, tối hơn, nhỏ hơn 30%, bị xác tàu hoặc khung cửa sổ che một phần.
+- File gốc PhotoCraft nhiều lớp để trong `file-craft/PhotoCraft/`, không vào repo.
+- Ghi `art/C/26-splash/ban-giao.md`: dung lượng từng file, độ trôi tối đa từng lớp, vị trí logo, và thông số thanh loading trong ảnh mẫu (cỡ, bo góc, viền, màu nền, màu đầy, phông, cỡ chữ, màu chữ, vị trí phần trăm và dòng mẹo). Đo theo khung 1920x1080 và phần trăm chiều rộng khung.
