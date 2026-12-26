@@ -22,6 +22,7 @@ await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 const e = await moEdge(1920, 1080, ['--disable-gpu-vsync', '--disable-frame-rate-limit']);
 const DAU = `(() => {
   localStorage.clear();
+  localStorage.setItem('novent.caidat', '{"chatLuong":"vua","chatTay":true}'); // khóa mức Cân bằng: để Tự động thì máy đang bận là game tự hạ, hình còn nửa cỡ, số đo thấp hẳn
   const that = requestAnimationFrame.bind(window);
   let [ds, truoc, hen] = [[], 0, false];
   const f = (t) => { if (t - truoc < 16.4) { that(f); return; } truoc = t; hen = false; const nay = ds; ds = []; for (const h of nay) h(t); };
