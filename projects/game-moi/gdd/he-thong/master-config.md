@@ -186,7 +186,7 @@ Năm bảng sau thêm theo D-MAP-01, chưa nằm trong 129 bảng của bản đ
 
 ### 2.9 Hai Google Sheet, mỗi cái giữ gì
 
-PROPOSED, chờ Lead xác nhận:
+LOCKED D-GDD-08:
 
 | Sheet | Giữ | Người đọc chính | Khi hai nơi lệch |
 |---|---|---|---|

@@ -393,17 +393,7 @@ Những thứ từng có trong GDD cũ, tài liệu trong repo Unity hoặc code
 | Tới được Solace ở cuối game | Solace là mồi, kết mở | 2026-11-20 |
 | Khung Figma cũ, ảnh UX V2, wireframe PNG làm mẫu giao diện | Dựng theo `ux-ui.md` | 2026-12-23 |
 
-**Chữ và số cũ còn sót trong tài liệu.** Gặp thì theo cột phải.
-
-| Chỗ còn sót | Theo đúng là | Vì sao |
-|---|---|---|
-| `nguoi-choi.md` 3 Tham số, và cột Effect của UPG-THR-1 trong `UpgradeLevel.csv`: tốc độ 6 và 6,5 u/s | 4,8 và 5,2 u/s | `ThamSoDon.csv`, Lead giảm 20% ngày 2026-12-25 |
-| `so-hien-hanh.md`: mật độ Driftlife 35%, hệ số 0,6, 0,8, 1,4 | 69%, hệ số 0,8, 0,8, 1,05 | `ThamSoDon.csv`, GD-125 |
-| `ho-so-nhan-vat.md` 2b.1: một câu ghi Niamh 0,80 u | 0,94 u | Bộ hình mới, 2026-12-24 |
-| `00-khung-game.md`, `ky-thuat.md`: ngoài nhân vật thì mọi asset là 2D | Món đang cầm trên tay cũng là 3D | Lời Lead 2026-12-25, GD-122 |
-| `ky-thuat.md` 2.6: cả trạm dùng khung 5,7 | Phòng nhỏ 5,1 | 2026-12-25 |
-| `ky-thuat.md` 2.9: 12 x 8 chunk | 12 x 14, dùng 144 ô | `map.md` 3.1 |
-| `master-config.md` 2.9: vai hai Sheet chờ Lead xác nhận | Đã LOCKED | D-GDD-08 |
+Các chữ và số cũ còn sót trong GDD đã sửa ở nguồn ngày 2026-12-26: tốc độ bay, mật độ Driftlife, món cầm tay là 3D, cỡ khung phòng nhỏ, lưới sinh map.
 
 ## GDM đã trả lời, 2026-12-26
 
