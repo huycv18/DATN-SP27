@@ -11,7 +11,7 @@ Hiện mỗi trạng thái của Driftlife và Scrapmaw là **một hình tĩnh*
 1. **Bảng số quyết định thời gian, không phải clip.** Pha Báo trước, Đánh, Hồi co giãn theo `AttackPattern.csv`. Sát thương do mã xét theo pha, đừng gắn vào Animation Event của clip, vì số còn đổi.
 2. **Gây sát thương suốt pha Đánh**, mỗi đòn trúng tối đa một lần. Pha Báo trước và Hồi không gây gì (`behavior.mjs` `attackStep`, `strike`).
 3. **Khung cuối của Báo trước giữ lại** tới khi đòn ra, để người chơi kịp đọc. Thân sáng màu đòn: vàng `#FFB020` cho đòn hẹp, đỏ `#FF3B30` cho đòn vùng và nón tầm trên 3 u.
-4. **Mọi khung của một con cùng cỡ ảnh và cùng pivot.** Driftlife vẽ quay sang trái, máy tự lật. Đổi trạng thái thì vẽ cùng cỡ đầu, đừng để con vật to nhỏ khác nhau.
+4. **Mọi khung của một con cùng cỡ ảnh và cùng pivot.** Driftlife vẽ quay sang trái, máy tự lật. Đổi trạng thái thì vẽ cùng cỡ đầu, đừng để con vật đổi cỡ giữa hai trạng thái. Chuyện con to con nhỏ là do máy: mỗi con phóng hình ngẫu nhiên 0,88 tới 1,12 lúc sinh ra, giữ nguyên tới hết đời, va chạm không đổi (Lead chốt 2026-12-26).
 
 | Con | Cỡ khung hiện tại | PPU | Pivot (x, y từ đáy) |
 |---|---|---|---|
