@@ -57,7 +57,7 @@ Hiền, không có đòn. Bị bắn thì cả đám bơi ra xa.
 | Đang bị giữ | Chưa có, dùng `drift` | 1,2 s với Tether cấp 1, 1,14 s cấp 2 | 4 | Có | Không | 3 | `CaptureProfile` `CaptureDuration` x `EquipmentLevelStats` `CaptureDurationMultiplier` |
 | Tê liệt, lúc vào | `DL-G01_stasis` | 3 s với súng cấp 1, 4 s cấp 2, giữ khung cuối | 2 | Không | Không | 3 | `EquipmentLevelStats` `StasisDuration` x `StasisProfile` |
 | Tê liệt, lúc tỉnh | Chưa có, giữ `stasis` | 0,4 s | 2 | Không | Không | 3 | `StasisProfile` `WakeRecoveryDuration` |
-| Chết | `DL-G01_dead` | Chưa có số. Đề xuất 0,4 s rồi giữ khung cuối tới khi được nhặt | 4 | Không | Không | 3 | `creature:died` ở `creature/index.mjs`, vật rơi hiện ngay |
+| Chết | `DL-G01_dead` | 0,4 s rồi giữ khung cuối tới khi được nhặt (PROPOSED) | 4 | Không | Không | 3 | `combat-driftlife.md` 62d. Đồ rơi, tắt va chạm và đòn ngay khung đầu |
 
 `DL-G01_alert` có hình nhưng không bao giờ hiện, vì loài không có đòn thì không vào Cảnh giác (`behavior.mjs` `provoke`). Không cần vẽ thêm.
 
@@ -72,7 +72,7 @@ Thấy người là lướt đi, không bao giờ đánh.
 | Đang bị giữ | Chưa có, dùng `drift` | 2,5 s với Tether cấp 1, 2,38 s cấp 2 | 4 | Có | Không | 3 | Như Driftmoth |
 | Tê liệt, lúc vào | `DL-G02_stasis` | 3 s hoặc 4 s, giữ khung cuối | 2 | Không | Không | 3 | Như Driftmoth |
 | Tê liệt, lúc tỉnh | Chưa có, giữ `stasis` | 0,4 s | 2 | Không | Không | 3 | Như Driftmoth |
-| Chết | `DL-G02_dead` | Chưa có số. Đề xuất 0,4 s rồi giữ khung cuối | 4 | Không | Không | 3 | Như Driftmoth |
+| Chết | `DL-G02_dead` | 0,4 s rồi giữ khung cuối (PROPOSED) | 4 | Không | Không | 3 | Như Driftmoth |
 
 `DL-G02_alert` cũng không bao giờ hiện, cùng lý do. Đây là con duy nhất đã có file tách bộ phận (`DL-G02-skitter-ray.pcraft`).
 
@@ -85,11 +85,12 @@ Thấy người là lướt đi, không bao giờ đánh.
 | Trôi, và quay về | `DL-G04_drift` | Không giới hạn. Web giật 0,63 s một nhịp | 6 | Có | Không | 2 | `nhipLoai`, `behavior.mjs` `think` |
 | Cảnh giác | `DL-G04_alert` | 0,3 s, con thứ n trong bầy chờ thêm n x 0,25 s, giữ khung cuối | 3 | Không | Không | 1 | `AIProfile` `AggroDelay`, `PopulationProfile` `GroupAlertDelay` |
 | Đuổi và lượn chờ hồi chiêu | Chưa có riêng, dùng `alert` | Tới khi ra đòn hoặc bỏ đuổi, một nhịp 0,37 s | 4 | Có | Không | 2 | `render.mjs` `poseOf`, `nhipLoai` |
+| Chui ra từ tổ Scrapmaw | Chưa có | 0,5 s, chưa đánh | 4 | Không | Không | 2 | `combat-driftlife.md` 62c |
 | Lao chích | `DL-G04_attack` cho Báo trước và Đánh, `alert` cho Hồi | 0,7 + 0,4 + 0,6 s | 9, chia 4 + 2 + 3 | Không | 5 tới 6 | 1 | `AttackPattern` `krill_charge` |
 | Đang bị giữ | Chưa có, dùng `drift` | 1,6 s với Tether cấp 1, 1,52 s cấp 2 | 4 | Có | Không | 3 | Như Driftmoth |
 | Tê liệt, lúc vào | `DL-G04_stasis` | 3 s hoặc 4 s, giữ khung cuối | 2 | Không | Không | 3 | Như Driftmoth |
 | Tê liệt, lúc tỉnh | Chưa có, giữ `stasis` | 0,4 s | 2 | Không | Không | 3 | Như Driftmoth |
-| Chết | `DL-G04_dead` | Chưa có số. Đề xuất 0,4 s rồi giữ khung cuối | 4 | Không | Không | 3 | Như Driftmoth |
+| Chết | `DL-G04_dead` | 0,4 s rồi giữ khung cuối (PROPOSED) | 4 | Không | Không | 3 | Như Driftmoth |
 
 Choáng vì đâm vật cản dùng khung 7 của clip Lao chích, giữ thêm 0,6 s. `DL-G04_flee` chỉ là tên khác của `alert`, loài này không chạy.
 
@@ -107,7 +108,7 @@ Choáng vì đâm vật cản dùng khung 7 của clip Lao chích, giữ thêm 0
 | Đang bị giữ | Chưa có, dùng `drift` | 3,8 s với Tether cấp 2 | 6 | Có | Không | 3 | `CaptureProfile`: 4,0 s x 0,95, `MinCaptureTier` 2 |
 | Tê liệt, lúc vào | `DL-G05_stasis` | 1,8 s với súng cấp 1, 2,4 s cấp 2, giữ khung cuối | 2 | Không | Không | 3 | `StasisProfile` hệ số 0,6 |
 | Tê liệt, lúc tỉnh | Chưa có, giữ `stasis` | 0,6 s | 2 | Không | Không | 3 | `StasisProfile` `WakeRecoveryDuration` |
-| Chết | `DL-G05_dead` | Chưa có số. Đề xuất 0,5 s rồi giữ khung cuối | 5 | Không | Không | 3 | Như Driftmoth |
+| Chết | `DL-G05_dead` | 0,5 s rồi giữ khung cuối (PROPOSED) | 5 | Không | Không | 3 | Như Driftmoth |
 
 Choáng vì đâm vật cản dùng khung 8 của clip Lao cắn. `DL-G05_flee` chỉ là tên khác của `alert`.
 
@@ -127,11 +128,11 @@ Người vào phòng là trận bắt đầu ngay, không có dáng ngủ (`boss
 | Lao húc | `BS-1_p2_attack`, `BS-1_p2_attack_trai` | 1,0 + 0,5 s. Trúng người thì Hồi 2,5 s vẫn giữ dáng lao | 11, chia 5 + 3 + 3 | Không | 6 tới 8 | 1 | `AttackPattern` `scrapmaw_charge`, `phong.mjs` `dangBoss` |
 | Lao trượt, lộ lõi | `BS-1_p2_open` | 2,5 s: bật vỏ, đập nhịp, khép vỏ | 10, chia 3 + 4 lặp + 3 | Đoạn giữa | Không | 1 | `ThamSoDon` `VulnerableDurationA` |
 | Khựng vì trúng điện, lộ lõi | `BS-1_p2_stagger` | 6 s: ngã, đập nhịp, gượng dậy | 12, chia 3 + 6 lặp + 3 | Đoạn giữa | Không | 1 | `ThamSoDon` `VulnerableDurationB` |
-| Chết | `BS-1_dead` | Chưa có số. Đề xuất 1,5 s bằng mảnh vỏ văng đang có, rồi nằm lại | 8 | Không | Không | 2 | `VfxProfile` `boss_death_plate` |
+| Chết | `BS-1_dead` | 1,5 s rồi nằm lại (PROPOSED) | 8 | Không | Không | 2 | `combat-driftlife.md` 62d, `VfxProfile` `boss_death_plate` |
 
 - Lõi đập 1 nhịp mỗi giây, hai giây cuối nhanh dần tới 3 nhịp để báo sắp khép (`hieu-ung-song.mjs` `nhipLoi`). Đoạn lặp phải chạy nhanh dần theo, không phát đều.
-- Chỉ cú lao có hai hướng trái và phải. Các dáng khác luôn quay một phía, web không lật.
-- Gọi hai Sting Krill mỗi 20 s ở pha 1 chưa có dáng riêng cho Scrapmaw, hai con hiện ra đột ngột (`boss.mjs` `phase1`).
+- Pha 2 quay mặt theo hướng bay, lúc báo trước cú lao thì khóa hướng, không xoay theo người nữa (`combat-driftlife.md` 62b, PROPOSED). Bản web chưa làm: chỉ cú lao có hai hướng, các dáng khác luôn quay một phía. Bộ khung vẽ một phía rồi lật ngang.
+- Gọi hai Sting Krill mỗi 20 s ở pha 1 chưa có dáng riêng cho Scrapmaw. Hai con chui ra từ tổ trong 0,5 s, chưa đánh nhưng đã nhận sát thương được (`combat-driftlife.md` 62c, PROPOSED). Bản web chưa làm, hai con hiện ra đột ngột (`boss.mjs` `phase1`).
 
 ## Scrapmaw: ba neo và lõi của phòng
 
@@ -145,19 +146,25 @@ Mỗi neo 24 HP. Neo bắc và neo đông là một hình lật ngang, chỉ kh�
 
 Lõi phòng lúc chờ và neo lúc nguyên giữ hình tĩnh, không vẽ thêm.
 
-## Tổng số khung (PROPOSED)
+## Ba mức, làm từ mức 1 (PROPOSED)
 
-| Con | Ưu tiên 1 | Ưu tiên 2 | Ưu tiên 3 | Cộng |
+Cột Ưu tiên ở các bảng trên chính là ba mức này. **Chỉ có mức 1 là đã làm được game**, các trạng thái còn lại dùng hình tĩnh sẵn có, cộng rung và co như bản web.
+
+| Mức | Là gì | Số khung |
+|---|---|---|
+| **1. Bắt buộc** | Báo trước, đòn, lộ lõi: người chơi phải đọc được để né và đánh trả | 101 |
+| **2. Nên có** | Vòng bơi, chuyển pha, Scrapmaw chết, Sting Krill chui ra | 88 |
+| **3. Đẹp thêm** | Bị giữ, tê liệt, tỉnh, chết của bốn loài, neo rạn | 59 |
+
+| Con | Mức 1 | Mức 2 | Mức 3 | Cộng |
 |---|---|---|---|---|
 | Driftmoth | 0 | 10 | 12 | 22 |
 | Skitter Ray | 0 | 14 | 12 | 26 |
-| Sting Krill | 12 | 10 | 12 | 34 |
+| Sting Krill | 12 | 14 | 12 | 38 |
 | Arc Eel | 25 | 16 | 15 | 56 |
 | Scrapmaw thân | 47 | 34 | 4 | 85 |
 | Scrapmaw neo và lõi phòng | 17 | 0 | 4 | 21 |
-| **Cộng** | 101 | 84 | 59 | **244** |
-
-Ưu tiên 1 là phần người chơi phải đọc để né và đánh trả. Ưu tiên 2 là vòng bơi và các mốc của trận. Ưu tiên 3 làm sau, hình tĩnh cộng với rung và co như bản web vẫn đọc được.
+| **Cộng** | 101 | 88 | 59 | **248** |
 
 ## Không cần vẽ khung
 
@@ -169,11 +176,6 @@ Lõi phòng lúc chờ và neo lúc nguyên giữ hình tĩnh, không vẽ thêm
 | Vùng báo đòn, tia điện, bụi, vệt lao | `VfxProfile.csv`, vẽ bằng hiệu ứng |
 | Con vật ở lớp sâu | Dùng lại khung Trôi của Driftmoth, Skitter Ray và khung Bay đuổi của Scrapmaw, tô thành bóng (`song-sau.mjs`) |
 
-## Cần chốt
+## Chưa chốt
 
-| Câu hỏi | Ai | Đề xuất |
-|---|---|---|
-| Vẽ từng khung, hay tách bộ phận rồi gắn xương trong Unity | Lead và Dev | Gắn xương cho các vòng bơi (ưu tiên 2), vẽ từng khung cho đòn. Skitter Ray thử trước vì đã tách bộ phận |
-| Chết dài bao lâu | GDM | 0,4 s cho con nhỏ, 0,5 s cho Arc Eel, 1,5 s cho Scrapmaw |
-| Scrapmaw pha 2 có lật theo hướng bay không | GDM | Có, để khớp với cú lao hai hướng |
-| Hai Sting Krill được gọi ra từ đâu | GDM | Chui ra từ tổ, 4 khung, chưa tính vào tổng |
+**Vẽ từng khung hay gắn xương:** chờ Lead và Dev Unity. Art và GDM đề xuất gắn xương cho các vòng bơi (66 khung ở mức 2), vẽ từng khung cho đòn, vì nhóm có một artist. Skitter Ray thử trước vì đã tách bộ phận, các con khác phải tách lớp trước khi gắn xương. Mức 1 vẽ từng khung ở cả hai cách, nên bắt đầu được ngay.
