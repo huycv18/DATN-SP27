@@ -25,7 +25,7 @@ _dat, _phong, _xong = nhac.Ban.dat, nhac.phong, nhac.Ban.xong
 
 def dat_giu(self, x, *a, **k):
     _dat(self, x, *a, **k)
-    self.__dict__.setdefault('tieng', []).append(x)
+    self.__dict__.setdefault('tieng', []).append(x.astype(np.float32))  # giữ 32 bit cho nhẹ bộ nhớ
 
 
 def phong_giu(*a, **k):
@@ -81,11 +81,9 @@ def choi(r, cu, ts):
     return ham(r, *ts) if cu in ('sao', 'men', 'xat') else ham(*ts)
 
 
-# ---- Lớp nhạc ----
+# ---- Lớp nhạc: từng bài một, lớp nào xong ghi ngay, xong bài thì nhả tiếng từng nốt ----
 tram = nhac.tram_a()
-ngoai = nhac.khoang_a()
-he_tram, he_ngoai = nhac.he_muc([tram], -20), nhac.he_muc(ngoai, -23)
-gan, giua, xa = (nhac.CAC_BAN[f'khoang-a-{k}'] for k in ('gan', 'giua', 'xa'))
+he_tram = nhac.he_muc([tram], -20)
 B = nhac.CAC_BAN['tram-a']
 
 
@@ -99,18 +97,27 @@ for k in ('phim', 'phimDu', 'bass', 'moc', 'sao', 'xat'):
     y = lop(B, lambda e: ten_lop(e) == k) * he_tram
     tong = tong + y
     ghi('Nhac/Lop', f'BGM_Station_{k}', y, bai='tram', lop=k)
-assert np.abs(tong - tram * he_tram).max() < 1e-6, 'sáu lớp trạm cộng lại phải ra đúng bản A'
+assert np.abs(tong - tram * he_tram).max() < 1e-5, 'sáu lớp trạm cộng lại phải ra đúng bản A'
+del tong, tram
+B.tieng.clear()
 
+ngoai = nhac.khoang_a()
+he_ngoai = nhac.he_muc(ngoai, -23)
+gan, giua, xa = (nhac.CAC_BAN[f'khoang-a-{k}'] for k in ('gan', 'giua', 'xa'))
 nen, chude = lop(gan, lambda e: e[1] == 'men'), lop(gan, lambda e: e[1] != 'men')
-assert np.abs(nen + chude - ngoai[0]).max() < 1e-6
+assert np.abs(nen + chude - ngoai[0]).max() < 1e-5
 for k, y in (('nen', nen), ('chude', chude), ('giua', ngoai[1]), ('xa', ngoai[2])):
     ghi('Nhac/Lop', f'BGM_Wake_{k}', y * he_ngoai, bai='ngoai', lop=k)
+del nen, chude, ngoai, y
+for ban in (gan, giua, xa):
+    ban.tieng.clear()
 for k, ds in nhac.lop_them().items():  # Nhà và Nguy hiểm: chỉ game có, dựng bằng cùng nhạc cụ và tiếng vang ngoài không gian
     b = nhac.Ban(k, 72, 72)
     for t, cu, muc, ben, vang, *ts in ds:
         b.dat(choi(b.r, cu, ts), t, muc, ben, vang, lech=0)
     b.xong(5.5, 160, 2500)
     ghi('Nhac/Lop', f'BGM_Wake_{k}', lop(b, loc_hz=1600 if k == 'nha' else None) * he_ngoai, bai='ngoai', lop=k)
+    b.tieng.clear()
 
 # ---- Câu nhấn: khô, không vang, đúng như game phát ----
 r = hat('cau-nhan')

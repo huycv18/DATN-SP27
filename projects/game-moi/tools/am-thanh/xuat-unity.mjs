@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Xuất 05_AmThanh của gói bàn giao Unity (GD-141): WAV của SFX, âm nền, giọng, nhạc từng lớp, bang-am.csv, README.md.
 //   import { xuatAmThanh } from './am-thanh/xuat-unity.mjs'  rồi  xuatAmThanh('<gói>/05_AmThanh')
-//   ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/xuat-unity.mjs [thư mục ra]     bỏ trống thì ra gói, và chép bảng vào ban-giao/unity
+//   ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/xuat-unity.mjs [thư mục ra]     bỏ trống thì ra goi-unity/_them/05_AmThanh ở gốc repo, và chép bảng vào ban-giao/unity
 // Cần python (numpy, scipy) và am-thanh/goc (không lên git: dựng lại bằng tao.py, doc_vieneu.py).
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -178,7 +178,7 @@ export function xuatAmThanh(ra) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ra = process.argv[2] ?? join(GOC, '../../goi-unity/TheNovent_Unity_Handover/05_AmThanh') /* gói nằm ở gốc repo */;
+  const ra = process.argv[2] ?? join(GOC, '../../goi-unity/_them/05_AmThanh') /* gốc repo, goi-ban-giao.mjs chép từ đây vào gói */;
   console.log(`${xuatAmThanh(ra)} file âm, bảng và README ở ${ra}`);
   if (!process.argv[2]) copyFileSync(join(ra, 'bang-am.csv'), join(GOC, 'ban-giao/unity/bang-am.csv')); // bản bảng trong git
 }
