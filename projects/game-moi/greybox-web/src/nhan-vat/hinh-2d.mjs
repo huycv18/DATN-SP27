@@ -29,7 +29,7 @@ export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
   const anh = {};
   const dang = {};
   const nap = (id, bo) => (dang[`${id}|${bo}`] ??= napAnh(TEN_2D(id, bo)).then((a) => { anh[`${id}|${bo}`] = a; }));
-  const napDu = () => Promise.all(Object.keys(NGUOI).flatMap((id) => ['ngoai', 'tram'].map((bo) => nap(id, bo))));
+  const napDu = (cacBo = ['tram', 'ngoai']) => Promise.all(Object.keys(NGUOI).flatMap((id) => cacBo.map((bo) => nap(id, bo))));
   await (dau ? nap(dau, 'tram') : napDu());
   let to = null;
   let pha = 0;
@@ -39,7 +39,11 @@ export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
     hinh: null,
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, so = null } = {}) {
-      if (!anh[`${id}|${bo}`]) { nap(id, bo).catch(() => {}); return false; } // vừa đổi người mà tấm này chưa về
+      if (!anh[`${id}|${bo}`]) { // tấm này chưa về: mượn tấm đã có, trước hết là của chính người đó, đừng để ra khối trụ (GD-129)
+        nap(id, bo).catch(() => {});
+        const co = Object.keys(anh);
+        [id, bo] = (co.find((k) => k.startsWith(`${id}|`)) ?? co[0]).split('|');
+      }
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
       if (dung && so && ds < 1 && v > 0.12) {

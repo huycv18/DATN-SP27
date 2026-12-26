@@ -255,15 +255,18 @@ test('GD-129: không có 3D, mất ngữ cảnh hay đang nạp thì vẽ bằng
   assert.deepEqual(ve({ imageMode: 'khoi', nhanVat: ba, nguoi2d: hai }), [false, undefined, false, undefined]);
 });
 
-test('hình 2D: mở trang chỉ nạp một tấm, tấm chưa về thì không vẽ mà gọi nạp đúng một lần, napDu nạp nốt', async () => {
+test('hình 2D: mở trang chỉ nạp một tấm, tấm chưa về thì mượn tấm đã có chứ không ra khối trụ, và gọi nạp đúng một lần', async () => {
   const goi = [];
+  let hinh;
   const g = { clearRect() {}, drawImage() {} };
-  const n = await taoHinh2D({ makeCanvas: () => ({ getContext: () => g }), napAnh: async (ten) => { goi.push(ten); return {}; }, dau: 'niamh' });
+  const n = await taoHinh2D({ makeCanvas: () => ({ getContext: () => ({ clearRect() {}, drawImage: (a) => { hinh = a.ten; } }) }), napAnh: async (ten) => { goi.push(ten); return { ten }; }, dau: 'niamh' });
   assert.deepEqual(goi, ['niamh-tram-2d']);
-  const ve = (id) => n.ve(g, createCamera(), PL(), 0, { id, bo: 'tram' });
-  assert.deepEqual([ve('niamh'), ve('viet'), ve('viet')], [true, false, false]);
+  const ve = (id, bo = 'tram') => (n.ve(g, createCamera(), PL(), 0, { id, bo }) ? hinh : null);
+  assert.deepEqual([ve('niamh'), ve('viet'), ve('viet'), ve('niamh', 'ngoai')], Array(4).fill('niamh-tram-2d'));
+  await n.napDu(['tram']);
+  assert.deepEqual([ve('viet'), ve('viet', 'ngoai')], ['viet-tram-2d', 'viet-tram-2d']);
   await n.napDu();
-  assert.equal(ve('viet'), true);
+  assert.equal(ve('viet', 'ngoai'), 'viet-ngoai-2d');
   assert.deepEqual(goi.sort(), ['niamh-ngoai-2d', 'niamh-tram-2d', 'viet-ngoai-2d', 'viet-tram-2d']);
 });
 

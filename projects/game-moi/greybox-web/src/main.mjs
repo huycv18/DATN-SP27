@@ -340,6 +340,8 @@ async function main() {
   goc?.classList.toggle('tinh', giamChuyenDong());
   splash.theo('phong', document.fonts?.load('600 20px Montserrat'));
   splash.du().then(async () => {
+    const toiDa = (p) => Promise.race([p, new Promise((r) => { setTimeout(r, 4000); })]);
+    if (!khongHome) await toiDa(ctx.render.nguoi2d?.napDu(['tram']).catch((err) => console.warn(err.message))); // người kia, kẻo chọn sang rồi vào chơi mà chưa có hình
     moQuaHome();
     // Phần ngoài vách của trạm về đủ rồi mới tới bến và Cinder, để bấm vào chơi ngay không phải chờ. Quá 4 giây thì thôi.
     const hub = khongHome ? [] : images.all(`tram:${canhDau()[1]}`).filter((e) => e.room.lop === 'ngoai');
@@ -347,7 +349,6 @@ async function main() {
     coiCong = false;
     if (khongHome) return;
     // Từng thứ một theo lúc người chơi cần, mỗi thứ chờ tối đa 4 giây: người 3D, bến là chỗ ra ngoài đầu tiên, rồi mới mở cổng cho phần còn lại. Gói cảnh chỉ tải sẵn, chưa giải nén.
-    const toiDa = (p) => Promise.race([p, new Promise((r) => { setTimeout(r, 4000); })]);
     if (!mayCham()) await toiDa(nguoi3d ??= dung3D());
     const duNguoi = ctx.render.nguoi2d?.napDu().catch((err) => console.warn(err.message)); // máy có card thì đây là hình dự phòng
     if (GOI_CANH) await toiDa(layGoi('BEN-EMBER').catch(() => {}));
