@@ -212,8 +212,9 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
     trang.banDoMo = mo;
-    if (!mo) delete trang.anhVat?.world_map;
-    else if (trang.suong && trang.anhVat && !trang.anhVat.world_map) lamAnhVat('world_map');
+    const cu = trang.anhVat?.world_map;
+    if (!mo && cu) { cu.canvas.width = cu.canvas.height = 0; delete trang.anhVat.world_map; }
+    else if (mo && trang.suong && trang.anhVat && !trang.anhVat.world_map) lamAnhVat('world_map');
     trang.chonMap = null;
     ctx.events.emit(mo ? 'map:open' : 'map:close', {});
     viec.ve?.(); // chú giải và màn trạm đổi theo World Map
