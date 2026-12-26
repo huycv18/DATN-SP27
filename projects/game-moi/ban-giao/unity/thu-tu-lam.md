@@ -1,6 +1,6 @@
 # Thứ tự làm ở Unity (GD-141)
 
-Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòng code nào. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
+Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòng code nào. Nhãn PROPOSED: Huy và nhóm Unity quyết cuối. Không ghi số ngày, vì chưa có số đo tốc độ thật của nhóm.
 
 **Nguyên tắc:** mỗi chặng kết thúc bằng một thứ **chơi thử được bằng hai máy**, không chỉ một máy. Bản web chỉ chơi một mình nên co-op là phần rủi ro nhất, phải lộ ra sớm. Hình tạm dùng được tới hết chặng 5, luật đi trước.
 
