@@ -115,5 +115,5 @@
 | Người để thanh về 0 vẫn nghe vài tiếng lúc mở | Phát bù trước khi áp mức đã lưu | Áp mức trong Cài đặt trước khi phát tiếng đầu tiên | `index.mjs` `moRa` |
 | Mở bài ngoài không gian thì khựng khoảng 0,2 s và tốn thêm 75 MB | Vang bằng đáp ứng xung dài 6 s | Đo bộ nhớ và thời gian khung trước khi dùng Convolution dài. Unity dùng WAV đã có vang sẵn | `2985bc55` |
 | Bước ra cửa khí mà nhạc ngoài vào ngay, không có khoảng lặng | Giữa hai nơi có một đoạn không thuộc bài nào, mã quên bài trước đó | Nhớ bài có thật gần nhất, không nhớ "không bài" | `7c4333e1`, `test/nhac-nen.test.mjs` |
-| Ngoài không gian nghe ầm, mất cảm giác vắng | Nền và tiếng thép chồng lên bộ đẩy, cửa khí quá to. Bỏ hẳn tiếng thép thì Lead lại thấy thiếu | Giữ nền tiếng thép ở mức đã chốt, nhạc đặt dưới nó, chỉnh mức từng âm chứ không bỏ âm | `19737e25`, `b4e83ae1` |
+| Ngoài không gian nghe ầm, mất cảm giác vắng | Nền và tiếng thép chồng lên bộ đẩy, cửa khí quá to. Bỏ hẳn tiếng thép thì Huy lại thấy thiếu | Giữ nền tiếng thép ở mức đã chốt, nhạc đặt dưới nó, chỉnh mức từng âm chứ không bỏ âm | `19737e25`, `b4e83ae1` |
 | Lặp đúng một bản tiếng khoan, nhặt nghe như máy | Một file, một cao độ | 3 bản, không lặp bản vừa nghe, lệch cao độ 4% | `briefs/dot41-am-thanh.md` |
