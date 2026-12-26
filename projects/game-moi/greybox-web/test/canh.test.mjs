@@ -431,3 +431,15 @@ test('đèn xuyên vách (GD-130, bản 119): vách phòng nào đứng trước
   assert.equal(dungTruoc(bac, c5, P), true);
   assert.equal(dungTruoc(bac, c2, P), false);
 });
+
+test('đèn gắn trên vách ẩn cùng vách (ART-68)', async () => {
+  const { lopHien } = await import('../src/render/phong.mjs');
+  const chan = [[8, 4], [8.5, 8]];
+  const lop = [
+    { name: 'C1|L1|032|PH-C1_ngang-cua', room: { id: 'C1', lop: 'L1', foot: chan, show: 'own', shared: 'C2' } },
+    { name: 'C1|sang|004|Đèn và màn ngang-cua', room: { id: 'C1', lop: 'sang' } },
+    { name: 'C1|sang|000|Đèn chân vách và nắng ngoài cửa', room: { id: 'C1', lop: 'sang' } },
+  ];
+  assert.equal(lopHien(lop, 'C1', []).length, 3);
+  assert.deepEqual(lopHien(lop, 'C2', []).map((e) => e.name), ['C1|sang|000|Đèn chân vách và nắng ngoài cửa']);
+});

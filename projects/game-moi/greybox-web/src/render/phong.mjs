@@ -8,11 +8,17 @@ const SAU_CUA = { D1: ['C5'], D2: ['C6', 'C7'], D3: ['C7'] }; // cửa còn đó
 /** Các phòng chưa thấy được vì cửa còn đóng. */
 export const phongAn = (dong) => new Set(dong.flatMap((d) => SAU_CUA[d] ?? []));
 
-/** Các lớp đang hiện. lop: mọi ảnh phòng, o: phòng người đang đứng, dong: id các cửa còn đóng. */
+// "C1|sang|004|Đèn và màn ngang-cua" và "C1|L1|032|PH-C1_ngang-cua" cùng ra "C1|ngang-cua".
+const tenMon = ({ name = '', room }) => `${room.id}|${name.split('|').pop().replace(/^Đèn (và màn )?/, '').replace(/^ph-[^_]+_/i, '').toLowerCase()}`;
+
+/** Các lớp đang hiện, đèn gắn trên một món thì ẩn cùng món đó. lop: mọi ảnh phòng, o: phòng người đang đứng, dong: id các cửa còn đóng. */
 export function lopHien(lop, o, dong) {
   const an = phongAn(dong);
-  return lop.filter(({ room: r }) => !an.has(r.id) && (!r.door || dong.includes(r.door))
+  const hien = lop.filter(({ room: r }) => !an.has(r.id) && (!r.door || dong.includes(r.door))
     && (!r.show || (r.show === 'own' ? r.id === o || an.has(r.shared) : r.shared !== o)));
+  const con = new Set(hien.filter((e) => e.room.foot).map(tenMon));
+  const mat = new Set(lop.filter((e) => e.room.foot).map(tenMon).filter((t) => !con.has(t)));
+  return hien.filter((e) => e.room.lop !== 'sang' || !mat.has(tenMon(e)));
 }
 
 export function createPhong() {
