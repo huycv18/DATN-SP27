@@ -145,3 +145,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-137 | game-moi | Ba dịch vụ tàu có cách chơi riêng: nạp, vá vỏ, chẩn đoán. Cùng đề đợt 52 | Tech Lead giao Dev | Luật B9.5 tới B11 đã có | done (bản 125) |  |
 | GD-138 | game-moi | Nghe thử hai bài nhạc nền, chưa vào game. Cùng đề đợt 52 | Dev 1 | Lead nghe chọn | done, Lead chọn bản A cả hai bài |  |
 | GD-140 | game-moi | Hệ thống nhạc nền có chiều sâu: một chủ đề, lớp theo tình huống, khoảng lặng, câu nhấn. Thiết kế `projects/game-moi/gdd/he-thong/am-nhac.md`, đề `projects/game-moi/briefs/dot53-nhac-nen.md` | Dev 1 | Ba chặng, Lead nghe từng chặng | doing |  |
+| GD-141 | game-moi | Gói bàn giao toàn bộ sang Unity: tài liệu, hình, số, tiếng, nhật ký, bản đồ chuyển đổi. Đề `projects/game-moi/briefs/dot54-ban-giao-unity.md` | GDM, Tech Lead, Art Lead, gd-qa | - | doing |  |
