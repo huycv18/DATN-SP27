@@ -25,17 +25,21 @@ const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
 const CUNG_LUC = () => (mayCham() ? 2 : 12); // hình giải nén cùng lúc. Vẽ bằng CPU mà tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
+const THEM_SAN = 3; // chỗ dành riêng cho hình sàn, để nó không đợi hình phụ đang chiếm chỗ
+const conCho = (img) => dangMo < CUNG_LUC() + (img.san ? THEM_SAN : 0);
 let dangMo = 0;
 const choLuot = [];
 async function tuFile(img, thoi, luc) {
-  if (dangMo >= CUNG_LUC()) await new Promise((r) => { choLuot.push({ r, uu: () => luc() + (img.san ? 1000 : 0) }); });
+  if (!conCho(img)) await new Promise((r) => { choLuot.push({ r, img, uu: () => luc() + (img.san ? 1000 : 0) }); });
   else dangMo++;
   try {
     if (thoi()) throw new Error('đã thả');
     return await giaiNen(img, thoi);
   } finally {
     // Nhường lượt cho hình vừa được cần nhất, hình sàn trước: vào Cinder rồi lao thẳng sang C2 thì nền C2 không phải đợi sau chục hình phụ.
-    if (choLuot.length) choLuot.splice(choLuot.reduce((n, v, i) => (v.uu() > choLuot[n].uu() ? i : n), 0), 1)[0].r(); else dangMo--;
+    dangMo--;
+    const ke = choLuot.length ? choLuot.reduce((n, v, i) => (v.uu() > choLuot[n].uu() ? i : n), 0) : -1;
+    if (ke >= 0 && conCho(choLuot[ke].img)) { dangMo++; choLuot.splice(ke, 1)[0].r(); }
   }
 }
 async function giaiNen(img, thoi) {
@@ -51,13 +55,13 @@ async function giaiNen(img, thoi) {
 // Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải qua hàng chờ chung, để không khựng khung vẽ.
 const DAI = 128; // px cao mỗi dải
 let nhap = null;
-const lenCard = (ban, { tach, goi }, thoi) => new Promise((ok, hong) => {
+const lenCard = (ban, { tach, goi, san }, thoi) => new Promise((ok, hong) => {
   const viec = tungPhan(chep(ban, tach, goi));
   hang.xep(() => {
     if (thoi()) { ban.close(); hong(new Error('đã thả')); return false; } // kho không cần hình này nữa
     try { if (viec.tiep()) return true; ok(viec.het()); } catch (e) { hong(e); } // một hình hỏng không chặn các hình sau
     return false;
-  }, { gap: true });
+  }, { gap: true, san });
 });
 // tach: hình có thể trống nhiều thì đọc hết các dải trước, bỏ phần trống rồi mới chép.
 function* chep(ban, tach, goi) {
@@ -111,6 +115,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   const don = (nay) => {
     for (const [img, o] of kho) {
       if (tong <= tran() || nay - o.luc < NGHI) return;
+      if (img.san && nay - o.luc < LAU) continue; // sàn thả sau cùng: thiếu nó thì cả phòng trống
       bo(img, o);
     }
   };

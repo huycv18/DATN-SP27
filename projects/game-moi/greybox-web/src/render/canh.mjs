@@ -215,16 +215,23 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       }
     };
     const phong = Z.map((v) => `room:${v.ZoneID}`);
+    // Sàn các phòng, lần lượt theo thứ tự đưa vào: phòng trước đủ mới xin phòng sau, để hàng chờ không lẫn sàn phòng xa.
+    const xinSan = (khoa) => { for (const ten of khoa) { let thieu = false; for (const e of khoHinh.all(ten)) if (e.room?.lop === 'san' && nong.laTrong(xin(e))) thieu = true; if (thieu) return; } };
     const cong = ctx.map?.portals?.find((p) => (p.to === 'cinder' || p.to === 'wake') && Math.hypot((p.minX + p.maxX) / 2 - cam.x, (p.minZ + p.maxZ) / 2 - cam.z) <= GAN_CUA);
-    if (cong?.to === 'cinder') xinQuanh([...phong, 'canh:cinder'], (Z[0].Min[0] + Z[0].Max[0]) / 2, (Z[0].Min[1] + Z[0].Max[1]) / 2);
+    // Sàn hai phòng đầu xin trước hết: vào cửa rồi lướt thẳng sang phòng thứ hai mất chưa tới một giây.
+    if (cong?.to === 'cinder') xinSan(phong.slice(0, 2)), xinQuanh([...phong, 'canh:cinder'], (Z[0].Min[0] + Z[0].Max[0]) / 2, (Z[0].Min[1] + Z[0].Max[1]) / 2);
     const ve = ctx.data.CinderEntrance?.[0]?.ReturnPosition;
     if (cong?.to === 'wake' && ve) xinQuanh(['canh:wake'], ...ve);
     if (ctx.map?.scene !== 'cinder') return;
     // Mọi phòng kế ở gần, phòng gần xin trước: đứng ở chỗ vừa bước qua cửa thì thấy gì. Chỉ lấy một phòng thì từ C6 về C2 sàn hiện trễ. Phòng đang đứng có khoảng cách 0.
-    const ke = Z.map((v) => { const [x, z] = [Math.max(v.Min[0], Math.min(v.Max[0], cam.x)), Math.max(v.Min[1], Math.min(v.Max[1], cam.z))]; return { x, z, d: Math.hypot(x - cam.x, z - cam.z) }; })
-      .filter((v) => v.d > 0 && v.d < GAN_PHONG).sort((a, b) => a.d - b.d);
+    const ke = Z.map((v) => { const [x, z] = [Math.max(v.Min[0], Math.min(v.Max[0], cam.x)), Math.max(v.Min[1], Math.min(v.Max[1], cam.z))]; return { id: v.ZoneID, x, z, d: Math.hypot(x - cam.x, z - cam.z) }; })
+      .sort((a, b) => a.d - b.d);
     xinQuanh([...phong, 'canh:cinder'], cam.x, cam.z); // cả vách đang ẩn vì người đứng trong phòng đó, bước ra là nó hiện
-    for (const v of ke) xinQuanh(phong, v.x, v.z);
+    for (const v of ke) if (v.d > 0 && v.d < GAN_PHONG) xinQuanh(phong, v.x, v.z);
+    // Sàn mọi phòng giữ suốt lúc ở trong Cinder: máy quá tải thì một hình sàn mất hơn nửa giây mới xong, xin lúc tới gần là muộn. Phòng xa đợi tới khi không còn hình nào đang chờ.
+    const san = ke.map((v) => `room:${v.id}`);
+    if (performance.now() < xinDu) xinSan(phong.slice(0, 2)); // vừa vào cửa, camera còn ở chỗ cũ nên khoảng cách chưa tin được
+    else xinSan(nong.dangCho() ? san.slice(0, 2) : san);
   }
   const loc = (ds, lop) => ds.filter((d) => d.entry.room.lop === lop);
   return {
@@ -248,6 +255,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     ngoai(images, P) {
       return this.cua('canh:wake', images, P);
     },
+    /** Sàn hai phòng đầu của Cinder còn thiếu: màn tối đợi thêm, vì lướt sang phòng thứ hai chưa tới một giây. */
+    thieuSanDau: (images) => (ctx.data?.CinderScene?.Zones ?? []).slice(0, 2).some((v) => images.all(`room:${v.ZoneID}`).some((e) => e.room.lop === 'san' && nong.laTrong(e.img))),
     /** Phần nằm ngoài vách của Station Cinder: vỏ tàu tối quanh các phòng, để không chỗ nào là khoảng đen. */
     quanhCinder(images, P) { return this.cua('canh:cinder', images, P)?.nen ?? []; },
     cua(ten, images, P) {

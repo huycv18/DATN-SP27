@@ -1,9 +1,10 @@
 // Hàng chờ chung cho việc nặng lúc đổi nơi (GD-130): mỗi khung chỉ làm chừng HAN ms rồi nhường, để không khung nào khựng.
 export const HAN = 4; // ms mỗi khung
+const LAT_SAN = 4; // lát của hình sàn làm mỗi khung dù đã quá giờ: máy quá tải mà mỗi khung một lát thì nền phòng hiện trễ hơn một giây
 
 /** khung: hàm hẹn khung kế. Không có (chạy trong Node) thì lam() làm ngay, xep() không chạy nền, nơi cần sẽ tự làm nốt. */
 export function createHang({ han = HAN, gio = () => performance.now(), khung = () => globalThis.requestAnimationFrame } = {}) {
-  const cho = [[], []]; // việc gấp (hình của chỗ đang tới), rồi việc chuẩn bị trước
+  const cho = [[], [], []]; // hình sàn, việc gấp (hình khác của chỗ đang tới), rồi việc chuẩn bị trước
   let daLam = 0; // ms phần vẽ đã dùng qua lam() ở khung này
   let hen = false;
   const chay = () => {
@@ -12,14 +13,14 @@ export function createHang({ han = HAN, gio = () => performance.now(), khung = (
     const con = han - daLam;
     daLam = 0;
     try {
-      while (gio() - dau < con) {
-        const h = cho[0].length ? cho[0] : cho[1];
-        if (!h.length) return;
+      for (let lat = 0; gio() - dau < con || (lat < LAT_SAN && cho[0].length); lat++) {
+        const h = cho.find((v) => v.length);
+        if (!h) return;
         const viec = h.shift(); // lấy ra trước, việc hỏng thì không chặn việc sau
         if (viec()) h.unshift(viec);
       }
     } finally {
-      if (cho[0].length || cho[1].length) henKhung();
+      if (cho.some((v) => v.length)) henKhung();
     }
   };
   function henKhung() { if (!hen) { hen = true; khung()(chay); } }
@@ -35,9 +36,9 @@ export function createHang({ han = HAN, gio = () => performance.now(), khung = (
       return kq;
     },
     /** tiep: làm một lát vài ms, trả true khi còn. */
-    xep(tiep, { gap = false } = {}) {
+    xep(tiep, { gap = false, san = false } = {}) {
       if (!khung()) return;
-      cho[gap ? 0 : 1].push(tiep);
+      cho[san ? 0 : gap ? 1 : 2].push(tiep);
       henKhung();
     },
   };

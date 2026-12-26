@@ -1275,10 +1275,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       // Đổi map: chờ một nhịp cho map mới chạm vào hình nó cần, kể cả hình đã nạp sẵn từ trước cửa, rồi thả phần còn lại của map cũ.
-      if (doiMap?.map !== c.map) doiMap = { map: c.map, luc: doiMap && started };
+      if (doiMap?.map !== c.map) doiMap = { map: c.map, tu: started, luc: doiMap && started };
       if (doiMap.luc && started - doiMap.luc > 300) { nong.thaCu(doiMap.luc); doiMap.luc = null; }
       nhipBoss(time);
-      const thieu = () => [...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img));
+      // Vào Cinder thì đợi cả sàn phòng thứ hai, nhưng không quá 1,2 giây: máy rất chậm thì thà hiện dần.
+      const thieu = () => !(phongNay && started - doiMap.tu > 1200) && ([...canhNay.nen, ...canhNay.che, ...canhNay.khac].some((m) => visible(m.box) && nong.laTrong(m.entry.img)) || (!!phongNay && canh.thieuSanDau(images)));
       const tungDai = (lam) => Array(caiDat.mayCham() ? SO_DAI : 1).fill(lam);
       const sanNay = () => (phongNay ? [...canh.quanhCinder(images, P), ...phongNay.khac.filter((v) => v.entry.room.lop === 'ngoai'), ...phongNay.nen] : canhNay.nen);
       const soan = [

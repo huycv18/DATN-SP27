@@ -248,6 +248,12 @@ test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì v
   const nho = { ten: 'nho', width: 10, height: 10 };
   assert.equal(nong(nho), nho);
   assert.ok(!nong.cho(nho));
+  const [nen, d] = [{ ...hinh('nen'), san: true }, hinh('d')];
+  nong(nen); nong(d);
+  await null; await null; await null;
+  nay = 10000;
+  nong(a);
+  assert.ok(!dong.includes('nen') && dong.includes('d'), 'kho đầy thì hình sàn thả sau cùng');
 });
 
 test('hình khai mà chưa về thì kho báo đang tải, về rồi hoặc hỏng thì thôi', async () => {
@@ -324,6 +330,14 @@ test('hàng chờ chung: mỗi khung không quá hạn, việc gấp làm trư�
   assert.throws(mot, /hỏng/);
   mot();
   assert.equal(nhat.at(-1), 'kế');
+  nhat.length = 0; // máy quá tải, một lát đã quá hạn: hình sàn vẫn được bốn lát mỗi khung và đi trước
+  const cham = (ten, lat) => () => { gio += 9; nhat.push(ten); return --lat > 0; };
+  h.xep(cham('vách', 1), { gap: true });
+  h.xep(cham('sàn', 5), { gap: true, san: true });
+  mot();
+  assert.deepEqual(nhat, ['sàn', 'sàn', 'sàn', 'sàn']);
+  mot(); mot();
+  assert.deepEqual(nhat.slice(4), ['sàn', 'vách']);
   assert.equal(createHang({ khung: () => null }).lam(() => 5), 5);
 });
 
