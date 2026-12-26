@@ -138,6 +138,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   let nho = null;
   let tamDen = null; // tấm ghép đèn một phòng khi có vách phòng khác che
   let tranhVung = new Map(); // vùng nào hiện bao nhiêu ở khung này
+  const ngoaiDem = new Map(); // lớp sâu -> các vùng đang vẽ thẳng, chưa nằm trong tấm đệm
+  let doiDem = -1; // khung gần nhất có lớp đổi danh sách
   const cuon = new Map(); // lớp sâu -> tấm đệm cuộn, chỉ dùng khi trình duyệt vẽ bằng CPU (GD-130)
   const CHO_HINH = { width: 1 };
   // gom: mảng nhận hình đứng yên thay vì vẽ ngay
@@ -259,11 +261,16 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       const gom = mayCham() && taoCanvas ? [] : null;
       const lopNay = loc(ds, lop);
       if (!gom) { ve(cam, lopNay, P, { time }); return; }
-      const song = lopNay.filter((d) => (tranhVung.get(d.entry.room.id) ?? 1) !== 1 || !d.entry.room.tam || d.entry.room.chop || d.entry.room.nhip || d.entry.room.quay);
+      // Đổi danh sách vùng trong tấm đệm là vẽ lại cả tấm: mỗi khung chỉ một lớp được đổi, lớp kia dùng danh sách cũ thêm một khung.
+      const du = [...tranhVung].filter(([, v]) => v !== 1).map(([v]) => v);
+      const ma = du.join();
+      const cu = ngoaiDem.get(lop);
+      if (!cu || (cu.ma !== ma && doiDem !== khungSo)) { if (cu) doiDem = khungSo; ngoaiDem.set(lop, { ma, du }); }
+      const dem = ngoaiDem.get(lop);
+      const song = lopNay.filter((d) => dem.du.includes(d.entry.room.id) || !d.entry.room.tam || d.entry.room.chop || d.entry.room.nhip || d.entry.room.quay);
       ve(cam, lopNay.filter((d) => !song.includes(d)), P, { time, gom });
       if (!cuon.has(lop)) cuon.set(lop, createCuon({ makeCanvas: taoCanvas }));
-      const du = [...tranhVung].filter(([, v]) => v === 1).map(([v]) => v).join();
-      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${du}`, (img) => img.width <= 1, tungDai);
+      if (gom.length) cuon.get(lop).ve(g, gom, f * P.X(cam.x, cam.z), f * P.Y(cam.x, cam.z), cam.scale(), `${ban}|${dem.ma}`, (img) => img.width <= 1, tungDai);
       ve(cam, song, P, { time });
     },
     /** Các món đang đứng (dung) của phòng khác che trước phòng id, để đèn phòng id không sáng xuyên qua. */

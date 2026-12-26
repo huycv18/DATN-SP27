@@ -24,7 +24,20 @@ function giaiMa(chu) {
 const tra = (diem) => { diem.data.buffer.transfer?.(0); };
 
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
+const CUNG_LUC = 3; // hình giải nén cùng lúc. Tới gần Cinder xin cả chục hình một lần thì các luồng nền giành hết CPU, khung vẽ khựng 0,2 giây (GD-130)
+let dangMo = 0;
+const choLuot = [];
 async function tuFile(img, thoi) {
+  if (dangMo >= CUNG_LUC) await new Promise((r) => { choLuot.push(r); });
+  else dangMo++;
+  try {
+    if (thoi()) throw new Error('đã thả');
+    return await giaiNen(img, thoi);
+  } finally {
+    if (choLuot.length) choLuot.shift()(); else dangMo--; // nhường lượt cho hình kế
+  }
+}
+async function giaiNen(img, thoi) {
   const src = img.tai ? await img.tai() : img.src;
   const [, kieu, chu] = /^data:([^;,]+);base64,(.*)$/s.exec(src) ?? []; // bản Artifact giữ hình trong chữ
   const file = chu ? new Blob([giaiMa(chu)], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
@@ -40,7 +53,7 @@ let nhap = null;
 const lenCard = (ban, { tach, goi }, thoi) => new Promise((ok, hong) => {
   const viec = tungPhan(chep(ban, tach, goi));
   hang.xep(() => {
-    if (thoi?.()) { ban.close(); hong(new Error('đã thả')); return false; } // kho không cần hình này nữa
+    if (thoi()) { ban.close(); hong(new Error('đã thả')); return false; } // kho không cần hình này nữa
     try { if (viec.tiep()) return true; ok(viec.het()); } catch (e) { hong(e); } // một hình hỏng không chặn các hình sau
     return false;
   }, { gap: true });

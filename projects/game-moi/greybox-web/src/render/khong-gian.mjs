@@ -56,6 +56,7 @@ export function phaVung(mau, vung, sac, x, z) {
 
 const rgba = (hex, a) => `rgba(${hexToRgb(hex).join(',')},${a})`;
 
+const DAI_TROI = 4; // dải, 270 px mỗi dải
 const GIU_TROI = 0.13; // giây giữ tấm trời khi vẽ bằng CPU: nền trời trôi rất chậm, vẽ lại 7 lần mỗi giây là đủ
 
 export function createKhongGian({ g: man, makeCanvas, ctx, calm, vung }) {
@@ -139,20 +140,32 @@ export function createKhongGian({ g: man, makeCanvas, ctx, calm, vung }) {
       return true;
     },
     troi(cam, time) {
-      const veTroi = () => {
+      const veTroi = (cam, time) => {
         nen(1);
         haiMoc(nay, tinhVan, 'NebulaColor', ...dan(cam, 0.03, time, 1), nay.NebulaPercent / 100, 1.6);
         lat(sao(), ...dan(cam, 0.05, time, 2.5), nay.StarPercent / 100);
       };
-      if (!mayCham()) { veTroi(); return; }
+      if (!mayCham()) { veTroi(cam, time); return; }
       const [w, h] = [man.canvas.width, man.canvas.height];
-      if (troiNho?.c.width !== w) troiNho = { c: makeCanvas(w, h), luc: -Infinity };
-      const qua = time - troiNho.luc;
-      if (qua < 0 || qua > GIU_TROI || Math.hypot(cam.x - troiNho.x, cam.z - troiNho.z) > 3) {
-        Object.assign(troiNho, { luc: time, x: cam.x, z: cam.z });
-        g = troiNho.c.getContext('2d');
+      if (troiNho?.c.width !== w) troiNho = { c: makeCanvas(w, h), sau: makeCanvas(w, h), luc: -Infinity, x: 0, z: 0, viec: null };
+      const o = troiNho;
+      const xa = Math.hypot(cam.x - o.x, cam.z - o.z);
+      const het = time < o.luc || time - o.luc > 5 || xa > 8; // vừa đổi nơi: vẽ đủ ngay
+      if (het) o.viec = null;
+      if (het || (!o.viec && (time - o.luc > GIU_TROI || xa > 3))) Object.assign(o, { luc: time, x: cam.x, z: cam.z, viec: { cam: { x: cam.x, z: cam.z, proj: cam.proj }, time, nay, dai: 0 } });
+      // Vẽ dần vào tấm sau, mỗi khung một dải, đủ mới đổi tấm: vẽ cả tấm một khung thì cứ 0,13 giây lại khựng một nhịp.
+      for (const v = o.viec; o.viec; ) {
+        const nayCu = nay;
+        g = o.sau.getContext('2d');
         g.setTransform(w / SCREEN_W, 0, 0, h / SCREEN_H, 0, 0);
-        try { veTroi(); } finally { g = man; }
+        g.save();
+        g.beginPath();
+        g.rect(0, (v.dai * SCREEN_H) / DAI_TROI, SCREEN_W, SCREEN_H / DAI_TROI);
+        g.clip();
+        nay = v.nay;
+        try { veTroi(v.cam, v.time); } finally { g.restore(); g = man; nay = nayCu; }
+        if (++v.dai === DAI_TROI) { [o.c, o.sau] = [o.sau, o.c]; o.viec = null; }
+        if (!het) break;
       }
       man.drawImage(troiNho.c, 0, 0, SCREEN_W, SCREEN_H);
     },
