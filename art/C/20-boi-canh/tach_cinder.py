@@ -9,7 +9,7 @@ import cinder as K, cinder2 as Q, tach_phong as P, tach_c1 as T
 from cat_xanh_nhe import cat
 D, U, R = K.D, K.U, K.R; KB = json.loads((D.parents[2] / "projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json").read_text("utf8"))["images"]
 CUM = {"C3": ("CUM-103", "CUM-104"), "C5": ("CUM-105",), "C2": ("CUM-99", "CUM-100", "CUM-101", "CUM-102"), "C7": ("CUM-106", "CUM-107"), "C6": ()}
-HAT = {"C3": (1500, 1100, 1590, 1160), "C2": (2300, 1500, 2390, 1560), "C5": (1500, 1100, 1590, 1160), "C6": (1500, 1100, 1590, 1160), "C7": (1500, 1100, 1590, 1160)}
+HAT = {"C3": (2147, 959, 2237, 1019), "C2": (2300, 1500, 2390, 1560), "C5": (1404, 1062, 1494, 1122), "C6": (1833, 1103, 1923, 1163), "C7": (1712, 1116, 1802, 1176)}      # ô sàn trống lấy hạt giấy: dính nét vẽ là hình đó in lặp lại khắp chỗ sàn được vá
 BEN = {"C2": [(-60, 7.8, -60, 60), (7, 23.8, 12.6, 60)], "C3": [(-60, 100, -60, 11.4)], "C5": [(-60, 100, -60, 11.4), (-60, 22.0, -60, 60)], "C6": [(-60, 39.6, -60, 60)], "C7": [(-60, 55.6, -60, 12.4)]}      # phía của phòng khác: phòng đó tự vẽ phần ngoài, hai tờ chồng nhau là lộ mép giấy
 VACH_XA = {"C3": [(8, 24, 24, 24.5, 2.75)], "C2": [], "C5": [(26, 40, 24, 24.5, 2.45), (40, 40.5, 12, 24.5, 2.45)], "C6": [(40, 56, 12, 12.5, 2.45)], "C7": [(56, 64, 24, 24.5, 2.45), (64, 64.5, 0, 24.5, 2.45)]}      # vách không chung với phòng nào, nằm liền lớp sàn
 LO = {"PH-C2_ngang-C3": (10.35, 12.65, 12, 12.5, 1.95), "PH-C3_ngang-C2": (10.35, 12.65, 11.4, 12.1, 1.75), "PH-C5_ngang-C2": (27.4, 32.6, 11.4, 12.1, 1.75)}      # lòng cửa để trống
@@ -34,17 +34,31 @@ def cum(k, a):
     return ra
 
 
+# Hai đầu vách đông C3 còn đứng, ở hai phía khối sập. px của C3-kin.png
+DAU_SAP = [[(2474, 869), (2474, 831), (2498, 819), (2526, 809), (2552, 783), (2572, 763), (2598, 748), (2692, 800), (2701, 823), (2701, 971), (2664, 989), (2628, 963), (2522, 901)],
+           [(1804, 203), (1824, 189), (1982, 291), (1980, 314), (1954, 324), (1952, 366), (1968, 402), (1970, 434), (1960, 464), (1964, 528), (1819, 434), (1804, 445)]]
+ONG_SAP = [(1924, 154), (2082, 154), (2082, 284), (1989, 289), (1982, 274)]      # ống ngoài vách ngay trên đầu bắc: hình khối sập bắt dính từng khúc
+NGOAI_SAP = [(1900, 160), (1900, 330), (1994, 334), (2018, 330), (2104, 349), (2184, 346), (2309, 360), (2350, 414), (2414, 434), (2416, 456), (2384, 472), (2444, 480), (2532, 530), (2594, 589), (2596, 610), (2572, 642), (2600, 664), (2616, 684), (2636, 688), (2675, 655), (2722, 663), (2722, 160)]      # phía ngoài mép trên khối sập: ống và nóc của C3
+
+SUA_N5B = True      # False: đầu bắc khối sập giữ như hình cũ
+
+
+def hinh_sap(k3, b):
+    """Bóng khối sập trong tranh C3."""
+    L = b.mean(2); vung = ve_mat(k3, [da_giac(k3, 23.7, 26.1, 13.9, 22.3, 2.9)]); m = vung & (nd.gaussian_filter(L, 1.5) > 44); m = nd.binary_fill_holes(nd.binary_closing(m, iterations=9)) & vung; m = nd.binary_opening(m, iterations=4); l, _ = nd.label(m); c = np.bincount(l.ravel()); c[0] = 0; return l == c.argmax()
+
+
 def dong_sap(k, a):
-    """C5: khối bê tông cũ thay bằng vách sập kim loại chép từ C3, ép thấp còn 0,69 vì nó nằm trước người chơi. Trả mặt nạ."""
-    k3 = K.Kho("C3"); b = np.asarray(Image.open(D / "C3-kin.png").convert("RGB"), np.float32); H, W = a.shape[:2]; L = b.mean(2); vung = ve_mat(k3, [da_giac(k3, 23.7, 26.1, 13.9, 22.3, 2.9)]); m = vung & (nd.gaussian_filter(L, 1.5) > 44); m = nd.binary_fill_holes(nd.binary_closing(m, iterations=9)) & vung; m = nd.binary_opening(m, iterations=4); l, _ = nd.label(m); c = np.bincount(l.ravel()); c[0] = 0; m = l == c.argmax()
+    """C5: khối bê tông cũ thay bằng vách sập kim loại chép từ C3, ép thấp còn 0,69 vì nó nằm trước người chơi. Hai đầu vách còn đứng chép đúng cỡ, vì vách C3 ẩn khi người ở C5. Trả mặt nạ khối sập, mặt nạ hai đầu vách."""
+    k3 = K.Kho("C3"); b = np.asarray(Image.open(D / "C3-kin.png").convert("RGB"), np.float32); H, W = a.shape[:2]; dau_ = DAU_SAP if SUA_N5B else DAU_SAP[:1]; m = hinh_sap(k3, b) & ~ve_mat(k3, [*dau_, *([ONG_SAP] if SUA_N5B else [])]); l, _ = nd.label(m); c = np.bincount(l.ravel()); c[0] = 0; m = np.isin(l, np.flatnonzero(c > 2000))      # mẩu vụn còn lại sau khi bớt thì bỏ
+    o = O_va(k, a, {}, 560, 940, 1490, 1780); d = o.diem(-1233, 767); dau = np.zeros((H, W), bool); dau[o.z] = o.chep(o.mat(*[d(*v) for v in dau_]), -1233, 767, b)      # hai tranh lệch nhau (-1232,6; 767,3) px
     Y, X = np.mgrid[:H, :W].astype(np.float32); X5, _ = k.can(23.6, 18); X3, _ = k3.can(23.95, 18); xs = X - X5 + X3; doc = lambda kk, x0, Xs: kk.oy - (x0 + (x0 - (Xs - kk.ox) / (U * R))) * U / 2      # đáy vách ở cột Xs
     ys = doc(k3, 23.95, xs) - (doc(k, 23.6, X) - Y) / .69; al = nd.map_coordinates(m.astype(np.float32), [ys, xs], order=1, cval=0); al = nd.gaussian_filter(al, .6); v = np.dstack([nd.map_coordinates(b[..., i], [ys, xs], order=3, cval=0) for i in range(3)]); a[:] = a * (1 - al[..., None]) + v * al[..., None]; sap = al > .4
     # mẩu bê tông cũ còn ló sau vách: chép sàn cách đó 180 px đè lên
-    vach = ve_mat(k, [da_giac(k, 25.3, 26.3, 12, 15.6, .7), da_giac(k, 25.3, 26.3, 20.9, 24.6, .7)]); q = ve_mat(k, [da_giac(k, 23.6, 28.2, 14.6, 21.6, 1.4)]) & ~sap & ~vach & (a[..., 0] > 150) & (a[..., 0] > a[..., 2]); q = nd.binary_dilation(nd.binary_fill_holes(nd.binary_closing(q, iterations=8)), iterations=9) & ~sap & ~vach; w = nd.gaussian_filter(q.astype(np.float32), 2)[..., None] * ~sap[..., None]; a[:] = a * (1 - w) + np.roll(a, -180, 1) * w; return sap
+    vach = ve_mat(k, [da_giac(k, 25.3, 26.3, 12, 15.6, .7), da_giac(k, 25.3, 26.3, 20.9, 24.6, .7)]) | dau; q = ve_mat(k, [da_giac(k, 23.6, 28.2, 14.6, 21.6, 1.4)]) & ~sap & ~vach & (a[..., 0] > 150) & (a[..., 0] > a[..., 2]); q = nd.binary_dilation(nd.binary_fill_holes(nd.binary_closing(q, iterations=8)), iterations=9) & ~sap & ~vach; w = nd.gaussian_filter(q.astype(np.float32), 2)[..., None] * ~(sap | dau)[..., None]; a[:] = a * (1 - w) + np.roll(a, -180, 1) * w; return sap, dau & ~sap
 
 KHUAT = {}      # phần khuất sau cánh cửa, tranh gốc không có: tên lớp -> (mặt nạ, ảnh)
 VIEN = np.array((26, 18, 40), np.float32)      # màu nét viền
-DEN_LIEN = ("Dải máy khí góc tây", "Bình ôm", "PH-C6_tru-bac")      # món nằm sau vách phòng kế: đèn để liền trong hình, vì lớp đèn vẽ sau cùng sẽ sáng xuyên qua vách
 SUA_N6 = True      # ô thông C2 sang C3: ảnh chụp trong game 2026-12-26 thấy rõ mảng tối
 MEM_NGOAI = {"C6": .7}      # làm mềm phần ngoài vách, cách phòng quá 1,5 u, cho nhẹ file: độ mềm theo px. Chỗ này game phủ tối
 def chan_tai(k, m, x0, rong):
@@ -62,6 +76,14 @@ class O_va:
         m = Image.new("L", (s.k.co[0] * 2, s.k.co[1] * 2)); ImageDraw.Draw(m).line([(x * 2, y * 2) for x, y in d], fill=255, width=round(rong * 2), joint="curve"); return np.asarray(m.resize(s.k.co, Image.BOX), np.float32)[..., None] / 255 * day
     def ke(s, d, day, v=None): v = s.a if v is None else v; w = s.net(d, day); v[:] = v * (1 - w) + VIEN * w
     def khuat(s, ten, m, rgb): M, A = KHUAT.get(ten) or (np.zeros(s.a0.shape[:2], bool), np.zeros(s.a0.shape, np.uint8)); M[s.z] |= m; A[s.z] = np.clip(rgb, 0, 255).round(); KHUAT[ten] = (M, A)      # hai ô cùng một lớp thì không được chồng nhau
+
+    def chep(s, m, dx, dy, tu=None, goc=(0, 0)):
+        """Chép vật liệu vào mặt nạ m từ chỗ cách đó (-dx, -dy) px. tu: mảng của tranh phòng khác, goc: góc trái trên của mảng đó trong tranh. Trả m."""
+        ys, xs = np.nonzero(m); gx, gy = (s.z[1].start, s.z[0].start) if tu is None else (s.goc[0] - goc[0], s.goc[1] - goc[1]); ys2, xs2 = ys + gy - dy, xs + gx - dx; assert len(ys) and min(ys2.min(), xs2.min()) >= 0, "chỗ chép ra ngoài tranh"; s.a[ys, xs] = (s.a0 if tu is None else tu)[ys2, xs2]; return m
+    def chan_thang(s, ten, p, q, sau=70):
+        """Chân vách răng cưa: cắt thẳng theo đường p, q rồi kẻ lại nét."""
+        duoi = s.mat([p, q, (q[0], q[1] + sau), (p[0], p[1] + sau)]); s.ke([p, q], .9)
+        for t in (ten if isinstance(ten, tuple) else (ten,)): s.ds[t] &= ~duoi
 
     def keo_mau(s, *cap):
         """Kéo mặt vách bị ngả màu về màu một mảng mẫu cùng mặt. cap: (mặt nạ cần sửa, đa giác mẫu)."""
@@ -121,6 +143,8 @@ def va_c6(k, a, ds):
     bac = ve_mat(k, [da_giac(k, 39.4, 43.5, 6, 12.6, 2.6)])
     # bên nam: chân đẩy qua x 40,5. Bên bắc: đứng riêng thì che nhau thành vòng với vách thấp C6 và đầu vách C5, nên theo lớp trụ bắc, lớp này tự ẩn khi người ở C2
     nam = nd.binary_opening(binh & ~bac, iterations=2); ds["PH-C6_tru-bac"] |= goc_ & bac; ds["PH-C6_tay-bac"] &= ~ds["PH-C6_tru-bac"]; ds[f"Bình ôm bên nam cửa {chan_tai(k, nam, 40.55, .3)}"] = nam
+    # L5: chân ống của vách đông dính vào dải ống nam, nên còn thò lên vách thấp C7 khi vách đông ẩn. Trả về vách đông
+    o = O_va(k, a, ds, 2700, 1020, 2780, 1090); t = next(t for t in ds if t.startswith("Dải ống thấp nam đông")); m = o.ds[t] & o.mat(o.diem(0, 0)((2720, 1034), (2760, 1034), (2763, 1066), (2744, 1055), (2720, 1071))); o.ds[t] &= ~m; o.ds["PH-C6_dong-nam"] |= m
 
 
 def va_c2(k, a, ds, san):
@@ -156,6 +180,9 @@ def va_c2(k, a, ds, san):
     for t in ds:      # lỗ nhỏ trong vách: phòng kế sẽ ló qua
         if "_bac-" in t or "_ngang-D" in t or "_dong-" in t: ds[t] = nd.binary_fill_holes(ds[t]) & ~ds["PH-C2_D1_dong"] & ~ds["PH-C2_D2_dong"]
     if SUA_N6: va_n6(k, a, ds)
+    # V7: hai trụ cạnh C1 đang mang mẩu vòm của C1. Trụ bắc của C6 cùng cỡ, cùng dáng, không vướng đồ: chép sang cả hai
+    b = np.asarray(Image.open(D / "C6-kin.png").convert("RGB").crop((1030, 1280, 1160, 1470)), np.float32)
+    for t, dx, dy in (("PH-C2_tru-bac", 67, 805), ("PH-C2_tru-nam", 362, 1014)): o = O_va(k, a, ds, 1030 + dx, 1280 + dy, 1160 + dx, 1470 + dy); o.chep(o.ds[t], dx, dy, b, (1030, 1280))
 
 
 def va_n6(k, a, ds):
@@ -163,6 +190,28 @@ def va_n6(k, a, ds):
     o = O_va(k, a, ds, 1000, 1600, 1360, 2020); q = o.diem(1000, 1600, 2); a = o.a; long_ = o.mat(q((170, 428), (516, 182), (516, 405), (170, 646))); trai = o.mat(q((98, 400), (170, 425), (170, 684), (98, 640))); phai = o.mat(q((517, 180), (560, 145), (598, 85), (600, 430), (560, 456), (517, 432)))
     for t, m in o.ds.items(): m &= ~(long_ | trai | phai)
     o.ds["PH-C2_bac-1"] |= trai; o.ds["PH-C2_ngang-C3"] |= o.mat(q((171, 375), (516, 130), (516, 181), (171, 427))); o.ds["PH-C2_bac-2"] |= phai; tam = o.mat(q((100, 640), (212, 716), (165, 760), (98, 690))) & ~trai; w = nd.gaussian_filter(nd.binary_dilation(tam, iterations=3).astype(np.float32), 1.5)[..., None] * ~trai[..., None]; a[:] = a * (1 - w) + np.roll(a, -60, 1) * w; o.ds["PH-C2_bac-1"] &= ~tam
+
+
+def va_c3(k, a, ds):
+    """C3: vách đông không ôm mảng ống tối phía sau (V2), màu góc tây bắc (L2)."""
+    dau = np.zeros(a.shape[:2], bool); o = O_va(k, a, ds, 1780, 160, 2800, 1020); day = o.diem(0, 0); dau[o.z] = o.mat(*[day(*v) for v in DAU_SAP], day((2636, 688), (2675, 655), (2687, 664), (2686, 679), (2640, 708))); m = np.maximum.accumulate(nd.binary_dilation(hinh_sap(k, a) | dau, iterations=2), 0); m[o.z] &= ~o.mat(day(*NGOAI_SAP)) | nd.binary_dilation(dau, iterations=2)[o.z]; m[o.z] &= ~o.mat(day((2610, 745), (2688, 663), (2722, 663), (2722, 819), (2692, 799), (2600, 747))); ds["PH-C3_dong"] &= m
+    # L2: điểm đọc trên ảnh lỗi L2.webp
+    o = O_va(k, a, ds, 640, 900, 880, 1280); q = o.diem(634.2, 927.4); tay = q((100, 238), (182, 294), (182, 306), (100, 250))
+    o.keo_mau((o.mat(q((50, 70), (62, 52), (112, 20), (122, 40), (90, 80), (80, 90))), q((125, 20), (165, -5), (185, 2), (128, 42))), (o.mat(q((85, 92), (118, 62), (120, 192), (90, 210))), q((124, 62), (180, 30), (184, 170), (126, 192))), (o.mat(q((50, 78), (84, 94), (84, 243), (50, 220))), tay),
+        (o.mat(q((88, 210), (118, 190), (132, 200), (100, 222))), q((130, 212), (205, 262), (190, 274), (115, 222))), (o.mat(q((86, 216), (100, 226), (100, 254), (86, 244))), tay))
+
+
+def va_c5(k, a, ds):
+    """C5: hai bên cửa D1 và góc giáp C6. Điểm đọc trên các ảnh lỗi trong vung/soat-cinder/."""
+    # V10: trụ tây rộng hơn khối khai, viền của nó ở lại trên sàn khi trụ ẩn. V2, N5a: nối vách thấp tây tới đầu vách C3 (x 24,5), chép từ khúc vách thấp cách đó 14,4 u
+    o = O_va(k, a, ds, 1420, 1440, 1680, 1760); o.ds["PH-C5_tru-tay"] |= o.mat(o.diem(1259.4, 1390.5)((319, 110), (353, 87), (390, 113), (390, 226), (364, 244), (319, 214)))
+    m = o.chep(o.mat(o.diem(0, 0)((1462, 1641), (1496, 1617), (1529, 1641), (1529, 1678), (1462, 1727))), -965, 682)
+    for v in o.ds.values(): v &= ~m
+    o.ds["PH-C5_nam-tay"] |= m
+    # V3, L8: trụ nguồn trong tranh chỉ thò phần chân và một chấm đèn dưới tấm vách, đèn này còn sáng sang cả C2, C6. Bỏ phần đó, lấp bằng nóc bên dưới (nằm khuất sau sàn C2)
+    o = O_va(k, a, ds, 2040, 760, 2580, 1480); day = o.diem(0, 0); o.chep(o.mat(day((2100, 1285), (2170, 1235), (2170, 1340), (2100, 1340))), 0, -110); t = "PH-C5_tru-nguon"; o.chan_thang((t, "PH-C5_nam-dong"), *day((2063, 1310), (2253, 1174))); o.ds["PH-C5_tru-dong"] &= ~o.ds[t]      # lớp trụ nguồn còn phần trên tấm vách, để che mẩu vách C2 khi người ở phòng khác
+    # V4: phần khối khai cao hơn đỉnh vách thấp đang ôm chân vách đông, vẽ đè lên góc C6
+    o.ds["PH-C5_nam-dong"] &= ~o.mat(day((2262, 1066), (2501, 899), (2540, 925), (2560, 925), (2560, 780), (2262, 780))) | o.mat(o.diem(2359, 827, 4)((188, 600), (188, 440), (205, 408), (290, 368), (352, 326), (372, 311), (402, 315), (427, 342), (431, 370), (431, 432)))      # trừ đoạn ống băng: nền C6 vẽ sau sàn C5 nên ống phải nằm ở lớp vách thấp
 
 
 def chuan(ma):
@@ -184,13 +233,19 @@ def chuan(ma):
         ds[f"Dải máy vách nam [{x1 - x0:.1f}x0,6 cao 0,6]".replace(".", ",")] = nd.binary_fill_holes(do_ & ve_mat(k, [da_giac(k, x0 + .3, x1, y0, y0 + .75, 1.15)])); thap = []
     for m in thap: n = m.nen[0]; b = nd.binary_fill_holes(nd.binary_closing(nd.binary_dilation(bong(k, [m]), iterations=6) & ~san, iterations=4)); ds[f"{m.ten} [{n[1] - n[0]:.1f}x{n[3] - n[2]:.1f} cao .6]".replace(" .", " 0.").replace(".", ",")] = nd.binary_opening(b, iterations=3)
     if ma == "C5":
-        sap = dong_sap(k, a); da = [t for t in ds if "_da-" in t]; tam = {t: np.nonzero(ds[t])[1].mean() for t in da}; cot = np.arange(a.shape[1])[None]; gan = np.argmin([np.abs(cot - tam[t]) for t in da], 0)
-        for i, t in enumerate(da): ds[t] = sap & (gan == i)
+        sap, dau = dong_sap(k, a); da = [t for t in ds if "_da-" in t]; tam = {t: np.nonzero(ds[t])[1].mean() for t in da}; cot = np.arange(a.shape[1])[None]; gan = np.argmin([np.abs(cot - tam[t]) for t in da], 0)
+        for i, t in enumerate(da): ds[t] = (sap | dau) & (gan == i)
+        for t in ds: ds[t] = ds[t] if t in da else ds[t] & ~dau
+        va_c5(k, a, ds)
+    if ma == "C3": va_c3(k, a, ds)
     if ma == "C6": va_c6(k, a, ds)
     if ma == "C2": va_c2(k, a, ds, san)
     if ma == "C7":      # V9: dải máy khí gồm hai nhánh rời, nhánh sát vách tây tách riêng và đẩy chân qua x 56,5 để vách đông C6 che được. Góc trên trái tấm chắn trả về đúng lớp tấm chắn, khỏi thò lên vách C6. Vách thấp và ống sau nó giữ nguyên
         t = next(t for t in ds if t.startswith("Dải máy khí góc nam")); m = ds[t].copy(); m[:, 2390 - getattr(k, "goc", (0, 0))[0]:] = False; ds[t] &= ~m; ds[f"Dải máy khí góc tây {chan_tai(k, m, 56.55, .3)}"] = m; X_, Y_ = getattr(k, "goc", (0, 0)); ds["PH-C7_canh-bac"] |= ve_mat(k, [[(x - X_, y - Y_) for x, y in ((1421, 1114), (1428, 1109), (1428, 1096), (1448, 1096), (1516, 1148), (1516, 1200), (1421, 1196))]])
-    c = cum(k, a); ds = {**c, **ds}; het = np.zeros(a.shape[:2], bool); ra = {}
+        o = O_va(k, a, ds, 1740, 1400, 1900, 1580); o.chan_thang("PH-C7_canh-nam", *o.diem(1713, 1254.7)((62, 187), (163, 253)), sau=60)      # L7
+    gan_ = ds["PH-C3_tay"] if ma == "C3" else None; cu = a[gan_].copy() if ma == "C3" else None; c = cum(k, a); ds = {**c, **ds}
+    if ma == "C3": a[gan_] = cu      # L3: vách thấp tây đứng trước bàn trực, không để bàn vẽ lên mặt vách
+    het = np.zeros(a.shape[:2], bool); ra = {}
     # xếp gần trước: chân thấp nhất trên màn là gần nhất. Vách xa để sau cùng, cánh cửa đứng trước vách để không bị vách bên giành mất một mảng
     xa_ = lambda t: 0 if t not in KB else 1 if KB[t].get("door") else 2 if min(p[1] for p in KB[t]["foot"]) >= y1 - .1 or min(p[0] for p in KB[t]["foot"]) >= x1 - .1 else 0
     for t in sorted(ds, key=lambda t: (xa_(t), -np.percentile(np.nonzero(ds[t])[0], 97) if ds[t].any() else 0)): m = ds.pop(t) & ~het; giu = m.sum() > 300; het |= m & giu; ra.update({t: m} if giu else {})
@@ -206,7 +261,7 @@ def moc_noi(ma):
     k, a, ra, trong = chuan(ma); x0, x1, y0, y1 = K.HOP[ma]; w, h = k.co
     def nap(_): T.CO = (w, h); T.GIAY = tuple(round(v * T.TL) for v in T.CO); T.dac.__defaults__ = (4, T.CO, (0, 0)); T.LE = (0, 0); T.KHUNG_PHONG = (0, 0, T.GIAY[0] / T.TL, T.GIAY[1] / T.TL); return a, k.can, (0, 0)
     # vách chỉ hiện khi đứng trong phòng thì đèn để luôn trong tranh vách, khỏi sót ánh lúc vách ẩn
-    P.PHONG[ma] = dict(moc=(round((x0 + x1) / 2), round((y0 + y1) / 2)), no=(0, 0), hat=HAT[ma], mon={t: ("L1", "", []) for t in ra}); P.nap = nap; P.NGUONG = 3; P.THUNG = 1000; P.SAN_RIENG = trong; P.MEP = 110; P.KHUAT = KHUAT; P.HAT_MEM = 5 if ma == "C2" else 0; P.mat_na = lambda *_: {t: ra.pop(t) for t in list(ra)}; P.BO = ve_mat(k, [da_giac(k, *v, 0, -.01) for v in BEN[ma]]) & ~trong; rieng = np.zeros((h, w), bool); [rieng.__ior__(m) for t, m in ra.items() if KB.get(t, {}).get("show") == "own" or t.startswith(DEN_LIEN)]; goc_den = T.den_sang; T.den_sang = lambda G: goc_den(G) * ~nd.binary_dilation(rieng, iterations=6); P.E.hinh8 = lambda *_: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; Image.fromarray(np.uint8(trong * 255)).save(D / f"gpt/dan-{ma}-phong.png")
+    P.PHONG[ma] = dict(moc=(round((x0 + x1) / 2), round((y0 + y1) / 2)), no=(0, 0), hat=HAT[ma], mon={t: ("L1", "", []) for t in ra}); P.nap = nap; P.NGUONG = 3; P.THUNG = 1000; P.SAN_RIENG = trong; P.MEP = 110; P.KHUAT = KHUAT; P.HAT_MEM = 5 if ma == "C2" else 0; P.mat_na = lambda *_: {t: ra.pop(t) for t in list(ra)}; P.BO = ve_mat(k, [da_giac(k, *v, 0, -.01) for v in BEN[ma]]) & ~trong; rieng = np.zeros((h, w), bool); [rieng.__ior__(m) for t, m in ra.items() if KB.get(t, {}).get("show") == "own"]; goc_den = T.den_sang; T.den_sang = lambda G: goc_den(G) * ~nd.binary_dilation(rieng, iterations=6); P.E.hinh8 = lambda *_: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; Image.fromarray(np.uint8(trong * 255)).save(D / f"gpt/dan-{ma}-phong.png")
 if __name__ == "__main__":
     v, ma = sys.argv[1:3]
     if v == "soi":
