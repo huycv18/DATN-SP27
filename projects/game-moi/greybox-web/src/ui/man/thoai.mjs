@@ -1,11 +1,13 @@
 // UI-53 Hộp thoại truyện (ban-giao/ui-concept/ux-tung-man.md U1.4): chân dung đứng trên cảnh, lời ở đáy màn.
 // Enter, E, Space hay bấm bất kỳ đâu để sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 import { el, nut } from '../bo.mjs';
+import { CANH } from '../../data/thoai.mjs';
 import { chanDung } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 import { tranhTram } from './tram.mjs';
 
 export const id = 'thoai';
+const MA = new Map(Object.values(CANH).flat().map((d) => [d.cau, d.ma]));
 
 export function dung(mo, lam = {}) {
   const tiep = laFocus(nut({ chu: mo.cuoi ? 'Xong' : 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: lam.tiepCanh, khoa: 'tiep' }));
@@ -21,6 +23,7 @@ export function dung(mo, lam = {}) {
     ]),
   ]);
   e.addEventListener('click', (v) => { if (!v.target.closest('button')) lam.tiepCanh?.(); });
+  if (MA.has(mo.cau)) e.dataset.giong = MA.get(mo.cau); // am-thanh đọc câu đang hiện (GD-128)
   return e;
 }
 

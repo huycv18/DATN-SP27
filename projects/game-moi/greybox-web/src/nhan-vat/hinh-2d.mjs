@@ -33,10 +33,15 @@ export async function taoHinh2D({ makeCanvas, napAnh }) {
   let cu = null;
   return {
     hinh: null,
+    chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, so = null } = {}) {
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
-      if (dung && so && ds < 1 && v > 0.12) pha = (pha + ds / saiCua(id, v, so)) % 1;
+      if (dung && so && ds < 1 && v > 0.12) {
+        const moi = (pha + ds / saiCua(id, v, so)) % 1;
+        if (Math.floor(moi * 2) !== Math.floor(pha * 2)) this.chamSan += 1; // hai chân lệch nhau nửa bước đôi (buoc.mjs)
+        pha = moi;
+      }
       cu = { x: pl.x, z: pl.z };
       const { cot, hang } = oCua(pl, { bo, dung, tay, yawDeg: cam.yawDeg, di: so?.di, toc: so?.toc, pha });
       to ??= makeCanvas(O, O);

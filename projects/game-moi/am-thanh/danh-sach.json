@@ -52,6 +52,39 @@
   ]
  },
  {
+  "ten": "SFX_Step",
+  "viet": "Bước chân",
+  "luc": "Mỗi lần bàn chân chạm sàn trong trạm và ở cảng",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Step_1",
+    "ghiChu": "Bản 1"
+   },
+   {
+    "ten": "SFX_Step_2",
+    "ghiChu": "Bản 2"
+   },
+   {
+    "ten": "SFX_Step_3",
+    "ghiChu": "Bản 3"
+   },
+   {
+    "ten": "SFX_Step_4",
+    "ghiChu": "Bản 4"
+   },
+   {
+    "ten": "SFX_Step_5",
+    "ghiChu": "Bản 5"
+   },
+   {
+    "ten": "SFX_Step_6",
+    "ghiChu": "Bản 6"
+   }
+  ]
+ },
+ {
   "ten": "SFX_Player_Hit",
   "viet": "Trúng đòn",
   "luc": "Bị đánh trúng và mất Oxy",

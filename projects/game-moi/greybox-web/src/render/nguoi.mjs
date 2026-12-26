@@ -26,7 +26,10 @@ export function veNguoi(ctx, g, cam, pl, time, them = {}) {
   if (!bo) return false;
   if (!viecCua.has(ctx)) viecCua.set(ctx, createViec(ctx));
   const viec = viecCua.get(ctx)(pl, time, !!them.dung);
-  if (!bo.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, so: them.dung ? soBuoc(ctx) : null, ...them })) return false;
+  const so = them.dung ? soBuoc(ctx) : null;
+  if (!bo.ve(g, cam, pl, time, { id: nhanVat(), yen: giamChuyenDong(), viec, so, ...them })) return false;
+  // am-thanh đọc: so tăng là vừa có bàn chân chạm sàn.
+  if (so) ctx.render.buocChan = { so: bo.chamSan, chay: Math.hypot(pl.vx ?? 0, pl.vz ?? 0) > (so.di + so.toc) / 2 };
   tay = bo.banTay ?? null;
   voi = bo.voi ?? null;
   nong = bo.dauNong ?? null;

@@ -1,6 +1,8 @@
 // Nối âm thanh vào game: nghe sự kiện sẵn có, đọc ctx mỗi khung vẽ. Không đổi mô phỏng, không nằm trong MODULE_ORDER.
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
+import { createGiong } from './giong.mjs';
+import { SO_TAM as CANG } from '../trade/so-tam.mjs';
 import { TETHER, STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { DT } from '../core/loop.mjs';
 
@@ -11,11 +13,15 @@ const NUT = { bam: [0, 1, 2], re: 3, dongY: 4, quayLai: 5 };
 const NANG = 15; // Oxy mất một đòn từ mức này là đòn nặng (combat-driftlife.md 7b)
 const DUNG = 0.3; // u/s, chậm hơn thì coi như đứng yên
 const CAO_BAT = 0.35; // đầy vòng bắt thì cao độ tăng 35%
+const SAP_DI = 0.25; // PROPOSED: kiên nhẫn còn từng này thì Linh nhắc
+const TIKKO_LAU = 0.5; // PROPOSED: còn một nửa thì Tikko giục
+const BUOC_CHAY = 1.3; // chạy thì bước to hơn đi
 
 export function createAmThanh(ctx, {
   cuaSo = globalThis.window, mucAm = () => ({}),
   taoAC = () => new AudioContext({ latencyHint: 'interactive' }),
   layGoi = () => fetch('am-thanh/bo-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
 } = {}) {
   let ac = null;
@@ -54,6 +60,11 @@ export function createAmThanh(ctx, {
     nutRe = b;
   }, true);
 
+  const giong = createGiong({
+    may: () => may, gio: () => ac.currentTime, layGoi: layGiong, ngau, cam: () => mucAm().giong === 0,
+    giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
+  });
+
   const noiO = () => ctx.game?.where ?? 'trip';
   const dangBay = () => noiO() === 'trip' && ctx.trip?.state === 'flying';
   const nghe = (ten, fn) => ctx.events.on(ten, (d) => { if (may && dangBay()) fn(d ?? {}); });
@@ -70,7 +81,11 @@ export function createAmThanh(ctx, {
     const sao = ctx.gear?.feedback?.find((f) => f.kind === 'captured' && f.id === id)?.star || 1;
     may.phat('SFX_Capture_Success', { ban: sao - 1 });
   });
-  nghe('oxygen:warning', ({ level }) => { if (level === Math.round(nguong().thap * 100)) may.phat('SFX_Oxy_Beep'); });
+  nghe('oxygen:warning', ({ level }) => {
+    const thap = level === Math.round(nguong().thap * 100);
+    if (thap) may.phat('SFX_Oxy_Beep');
+    giong.ngan(thap ? 'oxyThap' : 'oxyCan');
+  });
 
   const so = (truong, bang = 'OxyWarningProfile') => ctx.params?.[`${bang}.${truong}`] ?? 0;
   const nguong = () => ({ thap: so('LowThreshold'), gap: so('CriticalThreshold'), nguy: so('EmergencyThreshold') });
@@ -79,11 +94,58 @@ export function createAmThanh(ctx, {
   nghe('trip:start', () => { cu.kg = Infinity; }); // đồ mang sẵn lúc ra cửa không phải đồ vừa nhặt
   let tauDaKeu = { trade: null, id: new Set() };
 
+  // Chữ đang hiện quyết định câu trong cảnh: màn thoại gắn data-giong, bong bóng Tikko ở cảng theo đúng điều kiện của cang-hud.
+  function cauDangHien() {
+    const man = doc?.querySelector?.('[data-giong]');
+    if (man) return man.dataset.giong.split(' ');
+    const t = ctx.trade;
+    const bong = noiO() === 'port' && t?.stage === 'tutorial' && t.stats.delivered
+      && t.docks.some((d) => d.ship?.type === CANG.tutorialShip && ['done', 'undocking'].includes(d.ship.state));
+    return bong ? ['VO_TIK_C18_0'] : [];
+  }
+
+  let cang = { trade: null };
+  function capCang() {
+    const t = ctx.trade;
+    if (noiO() !== 'port' || t?.state !== 'open') return;
+    if (t !== cang.trade) cang = { trade: t, job: null, nong: false, tau: new Map(), daGiuc: new Set() };
+    if (cang.job && t.fab.job !== cang.job) giong.ngan('monXong');
+    cang.job = t.fab.job;
+    if (t.overheated && !cang.nong) giong.ngan('quaNong');
+    cang.nong = t.overheated;
+    for (const { ship } of t.docks) {
+      if (!ship) continue;
+      const truoc = cang.tau.get(ship.id);
+      cang.tau.set(ship.id, ship.state);
+      const tikko = ship.type === CANG.tutorialShip;
+      if (ship.state === 'docking' && !truoc) giong.ngan('tauToi');
+      if (tikko && truoc === 'waiting' && ship.state === 'done') giong.ngan('tikkoDung');
+      if (ship.state !== 'waiting' || cang.daGiuc.has(ship.id)) continue;
+      const don = t.orders.find((o) => o.id === ship.orderId);
+      // Đang bận thì khung sau thử lại, mỗi tàu chỉ bị nhắc một lần.
+      if (don && don.patience / don.patienceMax <= (tikko ? TIKKO_LAU : SAP_DI) && giong.ngan(tikko ? 'tikkoCho' : 'sapDi')) cang.daGiuc.add(ship.id);
+    }
+  }
+
+  // Bước chân: nhịp là của nhan-vat/buoc.mjs, ở đây chỉ nghe số lần chạm sàn mà render/nguoi.mjs ghi lại.
+  let chamCu = null;
+  function capBuoc() {
+    const b = ctx.render?.buocChan;
+    if (!b) return;
+    if (chamCu !== null && b.so !== chamCu && ctx.game && noiO() !== 'trip' && !ctx.debug?.paused) may.phat('SFX_Step', { muc: b.chay ? BUOC_CHAY : 1 });
+    chamCu = b.so;
+  }
+
   function cap() {
     if (!may) return;
     const m = mucAm();
     const khoa = JSON.stringify(m);
     if (khoa !== mucCu) { mucCu = khoa; may.datMuc(m); }
+
+    if (ctx.game) giong.nap(); // vào game rồi mới tải giọng, không làm chậm lúc mở trang
+    giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
+    capCang();
+    capBuoc();
 
     const bay = dangBay() && !ctx.debug?.paused;
     const pl = ctx.player;
@@ -123,8 +185,6 @@ export function createAmThanh(ctx, {
 
   return {
     cap,
-    /** Phát một câu lồng tiếng (GD-128). dem: ArrayBuffer của file giọng. Chưa mở âm thì bỏ qua, chữ vẫn hiện. */
-    async noi(dem) { return may ? may.noi(await ac.decodeAudioData(dem)) : null; },
     may: () => may,
     sanSang: () => xongMo,
   };

@@ -394,13 +394,24 @@ def void_outer(r):
     return pho(y, [(20, -20), (38, -2), (60, 0), (300, 0), (900, -2), (2200, -8), (4500, -20), (9000, -40), (24000, -70)])
 
 
-# ---- Bảng 18 âm ----
+def step(r):
+    """Đế cao su dậm xuống sàn kim loại: cú bịch trầm, tấm sàn ngân rất ngắn, đế miết nhẹ."""
+    n = mau(0.14)
+    x = can(go(r, n, [(r.uniform(85, 112), 1, 0.022), (r.uniform(150, 190), 0.5, 0.016)], 5), -18)
+    dat(x, can(go(r, mau(0.09), mode(r, r.uniform(250, 340), 5, 0.016), 2.5), -21), 0.002)
+    mie = nhieu_ve(r, n, lambda t, f: dinh(f, r.uniform(650, 850), 0.7))
+    x += can(mie * bao(n, [(0, 0.02), (0.006, 1), (0.03, 0.25), (0.07, 0.03), (0.14, 0.0005)]), -24)
+    return loc(bao_hoa(x, 1.6), 'low', 2800, 1)  # ép bớt đỉnh, để Opus giải ra không chạm -1 dBFS
+
+
+# ---- Bảng 19 âm ----
 # tên: (tên tiếng Việt, lúc nào phát, nhóm mức, [(đuôi tên file, ghi chú, hàm)])
 BANG = {
     'SFX_Thrust_Loop': ('Bộ đẩy khi bay', 'Kêu suốt lúc bay, càng nhanh càng to', 'lap', [('', '', thrust)]),
     'SFX_Brake': ('Phanh', 'Bấm Phanh khi đang bay', 'mot-lan', [('', '', brake)]),
     'SFX_Dash': ('Dash', 'Bấm Dash', 'mot-lan', [('', '', dash)]),
     'SFX_Oxy_Beep': ('Bíp Oxy thấp', 'Một tiếng khi Oxy còn 50%. Còn 25% thì lặp mỗi 1,5 giây, còn 10% thì mỗi 0,7 giây', 'canh-bao', [('', '', oxy_beep)]),
+    'SFX_Step': ('Bước chân', 'Mỗi lần bàn chân chạm sàn trong trạm và ở cảng', 'mot-lan', [(f'_{i}', f'Bản {i}', step) for i in range(1, 7)]),
     'SFX_Player_Hit': ('Trúng đòn', 'Bị đánh trúng và mất Oxy', 'mot-lan', [('', '', player_hit)]),
     'SFX_Mine_Drill': ('Khoan quặng', 'Mỗi nhịp khoan vào quặng, nửa giây một nhịp', 'mot-lan', [('', 'Bản 1', mine_drill), ('_2', 'Bản 2', mine_drill), ('_3', 'Bản 3', mine_drill)]),
     'SFX_Mine_Break': ('Quặng vỡ', 'Khoan xong, khối quặng vỡ và đồ bung ra', 'mot-lan', [('', '', mine_break)]),

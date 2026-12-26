@@ -12,6 +12,7 @@ export const AM = {
   SFX_Brake: { nhom: 'hieuUng', muc: 0.5, uu: 3 },
   SFX_Dash: { nhom: 'hieuUng', muc: 0.7, uu: 5 },
   SFX_Oxy_Beep: { nhom: 'canhBao', muc: 0.8, uu: 10, giuCao: true }, // cảnh báo luôn một cao độ
+  SFX_Step: { nhom: 'hieuUng', muc: 0.25, uu: 1 }, // GD-128: nhỏ, hết chỗ thì bị cắt trước
   SFX_Player_Hit: { nhom: 'hieuUng', muc: 1, uu: 8 },
   SFX_Mine_Drill: { nhom: 'hieuUng', muc: 0.6, uu: 3 },
   SFX_Mine_Break: { nhom: 'hieuUng', muc: 0.9, uu: 6 },

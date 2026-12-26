@@ -62,6 +62,7 @@ export function createBuoc() {
   let dung = 0; // giây đứng yên
   let hien = { dai: 1, cham: 0.6 };
   const treo = []; // hướng của từng khúc tóc, khúc sau trễ hơn khúc trước
+  let vuaCham = 0; // số bàn chân vừa chạm sàn khi đang đi, ở lần dat gần nhất
   const chan = {}; // P, T: { tru, x, z: chỗ ghim, tu: chỗ nhấc so với người, nhac: pha lúc nhấc, giay }
   const TEN = [['P', 0, -1], ['T', 0.5, 1]]; // lệch pha, phía bên hông
 
@@ -73,6 +74,7 @@ export function createBuoc() {
   return {
     get tru() { return { P: chan.P?.tru ?? true, T: chan.T?.tru ?? true }; },
     get pha() { return pha; },
+    get vuaCham() { return vuaCham; },
     /** Đặt chân, hông, vai và tay lên dáng d đã làm mượt. pl: người (x, z, vx, vz), m: model, so: số ở StationMovement. */
     dat(d, pl, m, dt, { id = 'viet', so, tay = 0, yen = false } = {}) {
       const k = KIEU[id] ?? KIEU.viet;
@@ -99,6 +101,7 @@ export function createBuoc() {
       const toi = k.thang ? 0.5 * Math.sin(d.nga) * Math.cos(d.huongNga) : 0;
 
       const dat_ = {};
+      vuaCham = 0;
       for (const [ten, lech, ben] of TEN) {
         const c = chan[ten];
         const p = (pha + lech) % 1;
@@ -120,7 +123,7 @@ export function createBuoc() {
           const u = c.theoGiay ? c.giay / 0.17 : p < c.nhac - 0.02 ? 1 : (p - c.nhac) / Math.max(0.05, 1 - c.nhac);
           const e = em(kep(u, 0, 1));
           c.nay = [tron(c.tu[0], dich[0], e), tron(c.tu[1], dich[1], e)];
-          if (u >= 1) Object.assign(c, { tru: true, x: pl.x + dich[0], z: pl.z + dich[1], nay: null });
+          if (u >= 1) { Object.assign(c, { tru: true, x: pl.x + dich[0], z: pl.z + dich[1], nay: null }); if (di) vuaCham += 1; }
           else y += (c.tuCao - DE) * (1 - e) + k.cao * (0.45 + 0.55 * manh + 1.1 * chay) * Math.sin(Math.PI * kep(u, 0, 1) ** 0.8);
         }
         let day = 0;

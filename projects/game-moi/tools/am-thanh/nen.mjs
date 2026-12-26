@@ -1,18 +1,23 @@
 #!/usr/bin/env node
 // Nén am-thanh/goc thành greybox-web/am-thanh/bo-am.json: Opus trong vỏ Ogg, cả bộ một file.
+// Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 1,5 MB.
 //   ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" tools/am-thanh/nen.mjs   (đứng ở projects/game-moi)
 // Bộ nén là WebCodecs của Edge, nên đổi bản Edge thì số byte có thể khác, tiếng không khác.
 // Âm lặp được đệm thêm LE giây lấy từ chính vòng của nó ở hai đầu, bộ phát lặp phần giữa. Nhờ vậy độ trễ của Opus không làm lộ mối nối.
 // Nén xong thì giải nén lại và so với bản gốc, lệch thì thoát 1.
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { moEdge } from './edge.mjs';
 
 const GOC = new URL('../../am-thanh/', import.meta.url);
 const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
-const TRAN = 4e6; // byte, cả bộ MVP
+const GIONG = process.argv[2] === 'giong';
+const NGUON = new URL(GIONG ? 'goc/giong/' : 'goc/', GOC);
+const TEN_RA = GIONG ? 'bo-giong.json' : 'bo-am.json';
+const TRAN = GIONG ? 1.5e6 : 4e6; // byte, cả bộ
+const LANG_DAU = GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
 const BANG = Uint32Array.from({ length: 256 }, (_, i) => { let c = i << 24; for (let k = 0; k < 8; k++) c = c & 0x80000000 ? (c << 1) ^ 0x04c11db7 : c << 1; return c >>> 0; });
@@ -95,11 +100,13 @@ async function so(ten, lap, le, chu) {
   return { kenh: r.numberOfChannels, mau: r.length, mong: a.length, giong: tot, tre, dinh: 20 * Math.log10(dinh), dau: daut / 48, noi };
 }`;
 
-const bang = JSON.parse(readFileSync(new URL('danh-sach.json', GOC), 'utf8'));
+const bang = GIONG
+  ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
+  : JSON.parse(readFileSync(new URL('danh-sach.json', GOC), 'utf8'));
 const chu = createServer((req, res) => {
   const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
   res.writeHead(200, { 'Content-Type': m ? 'audio/wav' : 'text/html; charset=utf-8' });
-  res.end(m ? readFileSync(new URL(`goc/${m[1]}.wav`, GOC)) : `<!doctype html><script>${TRANG}</script>`);
+  res.end(m ? readFileSync(new URL(`${m[1]}.wav`, NGUON)) : `<!doctype html><script>${TRANG}</script>`);
 });
 await new Promise((xong) => { chu.listen(0, '127.0.0.1', xong); });
 const edge = await moEdge();
@@ -111,12 +118,12 @@ try {
   for (const a of bang) {
     const le = a.lap ? LE * 48000 : 0;
     for (const f of a.file) {
-      const kenh = readFileSync(new URL(`goc/${f.ten}.wav`, GOC)).readUInt16LE(22);
+      const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
       const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT[kenh]})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);
-      const loi = [k.giong < 0.9 && 'khác bản gốc', Math.abs(k.tre) > 96 && 'lệch giờ', k.dinh >= -1 && 'đỉnh', k.dau > 10 && 'lặng đầu', k.noi > 1 && 'mối nối', k.kenh !== kenh && 'số kênh', Math.abs(k.mau - k.mong) > 480 && 'độ dài'].filter(Boolean);
+      const loi = [k.giong < 0.9 && 'khác bản gốc', Math.abs(k.tre) > 96 && 'lệch giờ', k.dinh >= -1 && 'đỉnh', k.dau > LANG_DAU && 'lặng đầu', k.noi > 1 && 'mối nối', k.kenh !== kenh && 'số kênh', Math.abs(k.mau - k.mong) > 480 && 'độ dài'].filter(Boolean);
       hong += loi.length ? 1 : 0;
       tong += ogg.length;
       console.log(`| ${f.ten} | ${(ogg.length / 1000).toFixed(1)} | ${k.giong.toFixed(3)} | ${k.tre} | ${k.dinh.toFixed(1)} | ${k.dau.toFixed(1)} | ${k.noi === null ? '-' : k.noi.toFixed(2)} | ${loi.length ? `RỚT ${loi.join(', ')}` : 'ĐẠT'} |`);
@@ -129,7 +136,7 @@ try {
 }
 mkdirSync(RA, { recursive: true });
 const goi = JSON.stringify({ kieu: 'audio/ogg; codecs=opus', le: LE, am: bang });
-writeFileSync(new URL('bo-am.json', RA), goi);
+writeFileSync(new URL(TEN_RA, RA), goi);
 if (goi.length > TRAN) hong += 1;
-console.log(`\n${bang.length} âm, ${(tong / 1e6).toFixed(2)} MB Opus, bo-am.json ${(goi.length / 1e6).toFixed(2)} MB trên trần ${TRAN / 1e6} MB. ${hong} RỚT.`);
+console.log(`\n${bang.length} âm, ${(tong / 1e6).toFixed(2)} MB Opus, ${TEN_RA} ${(goi.length / 1e6).toFixed(2)} MB trên trần ${TRAN / 1e6} MB. ${hong} RỚT.`);
 process.exit(hong ? 1 : 0);

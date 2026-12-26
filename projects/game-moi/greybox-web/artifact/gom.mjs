@@ -71,6 +71,7 @@ for (const p of code) {
 for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, doc(WEB, 'thu-vien', p));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
 ghi('am-thanh/bo-am.json', doc(WEB, 'am-thanh/bo-am.json'));
+ghi('am-thanh/bo-giong.json', doc(WEB, 'am-thanh/bo-giong.json'));
 
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, doc(GAME, `ban-giao/greybox-web/${t}.json`));

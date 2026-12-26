@@ -126,6 +126,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     dungSan(id) { NUA = NUA_TRON; for (const bo of ['tram', 'ngoai']) { chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 }); if (bo === 'ngoai') { const m = kho.get(`${id}|ngoai`); for (const g of Object.values(m.sung)) g.visible = true; gl.render(canh, ong); for (const g of Object.values(m.sung)) g.visible = false; } } },
     get mat() { return mat; }, // vừa mất WebGL, chờ dựng lại
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
+    chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     // Trả false nếu lúc này không vẽ được.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
       if (mat) return false;
@@ -136,6 +137,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       if (dung && so) { // chân đặt sau cùng, không qua làm mượt, để không trượt
         buoc ??= createBuoc();
         dang = buoc.dat({ ...dang }, pl, lay(id, bo), dt, { id, so, tay, yen });
+        this.chamSan += buoc.vuaCham;
         for (const ten of ['hongP', 'hongT', 'goiP', 'goiT']) dangCu[ten] = dang[ten]; // cất cánh thì đi tiếp từ dáng này
       } else buoc = null;
       // sung: { ma, dung, ban, giat, x, z } món đang cầm có bản 3D, đang dùng, vừa bắn, súng thụt về (u), hướng ngắm.

@@ -3,6 +3,14 @@ import { test, assert, gan, busGia, docJson } from './khung.mjs';
 import { createMay } from '../src/am-thanh/may.mjs';
 import { createAmThanh } from '../src/am-thanh/index.mjs';
 import { AM, TOI_DA, HA_KHI_NOI, BU_TONG } from '../src/am-thanh/bang.mjs';
+import { createGiong, NHOM, CACH_NHOM } from '../src/am-thanh/giong.mjs';
+import { CANH, BONG_BONG } from '../src/data/thoai.mjs';
+import * as T from '../thu-vien/three.module.js';
+import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
+import { dungModel } from '../src/nhan-vat/index.mjs';
+import { DANG_THANG } from '../src/nhan-vat/dang.mjs';
+import { createBuoc, saiCua } from '../src/nhan-vat/buoc.mjs';
+import { taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
 
 const GOI = docJson('am-thanh/bo-am.json');
 
@@ -23,6 +31,10 @@ function acGia() {
   };
   return ac;
 }
+const MA_CANH = [...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma);
+const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat()];
+const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
+const xaHang = () => new Promise((xong) => setImmediate(xong));
 const goiGia = { le: 0.25, am: GOI.am.map((a) => ({ ...a, file: a.file.map((f) => ({ ...f, am: '' })) })) };
 async function may(them) {
   const ac = acGia();
@@ -31,8 +43,11 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ 18 âm đợt 1, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 18);
+test('gói âm: đủ 18 âm đợt 1 và tiếng bước, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
+  assert.equal(GOI.am.length, 19);
+  const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
+  assert.equal(chan.length, 6);
+  assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
   assert.deepEqual(GOI.am.map((a) => a.ten).sort(), Object.keys(AM).sort());
   assert.ok(JSON.stringify(GOI).length < 4e6);
   assert.ok(GOI.le > 0);
@@ -126,8 +141,9 @@ function cuaSoGia() {
   const tao = () => { const n = {}; return { n, addEventListener(t, fn) { (n[t] ??= []).push(fn); }, ban(t, e = {}) { for (const fn of n[t] ?? []) fn(e); } }; };
   return Object.assign(tao(), { document: Object.assign(tao(), { hidden: false }) });
 }
-async function game(them = {}, { khongMo } = {}) {
+async function game(them = {}, { khongMo, mucAm } = {}) {
   const ac = acGia();
+  ac.decodeAudioData = async (dem) => ({ ma: new TextDecoder().decode(dem) });
   let soLanTao = 0;
   const cuaSo = cuaSoGia();
   const ctx = {
@@ -137,7 +153,7 @@ async function game(them = {}, { khongMo } = {}) {
     player: { vx: 0, vz: 0, forceX: 0, forceZ: 0, oxygen: 100, oxygenMax: 100, mode: 'flying' },
     gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
   };
-  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, ngau: () => 0.5 });
+  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm });
   if (!khongMo) { cuaSo.ban('pointerdown'); await am.sanSang(); }
   const buoc = (n = 1) => { ctx.tick += n; ac.currentTime += n / 50; am.cap(); };
   const keu = () => { const d = am.may().dangKeu(); ac.nguon.filter((x) => !x.loop && !x.dung).forEach((x) => x.het()); return d.filter((t) => AM[t] && !/Loop|AMB/.test(t)); };
@@ -303,4 +319,168 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
   assert.equal(new Set(bon).size, 4);
   assert.equal(buf('click', nut(false, false, true)), null);
   assert.equal(buf('click', { target: { closest: () => null } }), null);
+});
+
+// ---- Giọng đọc (GD-128) ----
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng, đủ 38 câu, dưới 1,5 MB', () => {
+  const goi = docJson('am-thanh/bo-giong.json');
+  assert.equal(MA_CANH.length, 18);
+  assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
+  assert.ok(JSON.stringify(goi).length < 1.5e6);
+  for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
+});
+
+async function boGiong({ cam } = {}) {
+  const may = { doc: [], dung: 0, dang: false,
+    noi(dem) { may.doc.push(dem); may.dang = true; return () => { may.dung++; may.dang = false; }; },
+    dangKeu: () => (may.dang ? ['giong'] : []) };
+  const t = { gio: 0 };
+  const g = createGiong({ may: () => may, giai: async (b) => atob(b), gio: () => t.gio, layGoi: async () => giongGia, cam: () => !!cam, ngau: () => 0 });
+  await g.nap();
+  const het = () => { may.dang = false; };
+  return { g, may, t, het };
+}
+
+test('giọng: câu trong cảnh đọc lần lượt, bấm qua thì im, kể cả đang giải nén', async () => {
+  const { g, may, het } = await boGiong();
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
+  await xaHang();
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
+  assert.deepEqual(may.doc, ['VO_EMB_01'], 'câu sau chờ câu trước xong');
+  het();
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
+  await xaHang();
+  assert.deepEqual(may.doc, ['VO_EMB_01', 'VO_EMB_02']);
+  const truoc = may.dung;
+  g.canh(['VO_ING_01']);
+  assert.equal(may.dung, truoc + 1);
+  g.canh([]); // bấm qua trước khi giải nén xong
+  await xaHang();
+  assert.deepEqual(may.doc, ['VO_EMB_01', 'VO_EMB_02'], 'câu đã bấm qua thì không đọc');
+  assert.equal(may.dang, false);
+});
+
+test('giọng: không chồng nhau, cùng nhóm cách 20 giây, Oxy sắp cạn cắt được, câu trong cảnh đi trước', async () => {
+  const { g, may, t, het } = await boGiong();
+  assert.equal(g.ngan('monXong'), true);
+  await xaHang();
+  assert.equal(g.ngan('quaNong'), false, 'đang có giọng khác');
+  assert.equal(g.ngan('oxyCan'), true);
+  assert.equal(may.dung, 1);
+  await xaHang();
+  t.gio = CACH_NHOM - 1;
+  het();
+  assert.equal(g.ngan('oxyCan'), false, 'nhóm vừa nói');
+  assert.equal(g.ngan('quaNong'), true, 'bị từ chối thì chưa tính giờ');
+  await xaHang();
+  t.gio = CACH_NHOM;
+  het();
+  assert.equal(g.ngan('monXong'), true);
+  await xaHang();
+  g.canh(['VO_ING_01']);
+  await xaHang();
+  assert.equal(may.doc.at(-1), 'VO_ING_01');
+  t.gio = 3 * CACH_NHOM;
+  assert.equal(g.ngan('oxyCan'), false, 'Oxy không cắt câu trong cảnh');
+});
+
+test('giọng: thanh Giọng nói về 0 thì không đọc, không hạ tiếng khác', async () => {
+  const { g, may } = await boGiong({ cam: true });
+  g.canh(['VO_ING_01']);
+  g.ngan('oxyCan');
+  await xaHang();
+  assert.deepEqual(may.doc, []);
+});
+
+test('giọng nối với game: màn thoại, Oxy, cảng', async () => {
+  const g = await game();
+  let man = null;
+  g.cuaSo.document.querySelector = () => man && { dataset: { giong: man } };
+  const nghe = async () => { g.buoc(); await xaHang(); g.buoc(); const x = g.ac.nguon.filter((n) => n.buffer?.ma && !n.dung && !n.xong); for (const n of x) { n.xong = true; n.het(); } return x.map((n) => n.buffer.ma); };
+  await nghe(); // khung đầu trong game: tải giọng
+  man = 'VO_ING_01';
+  assert.deepEqual(await nghe(), ['VO_ING_01']);
+  man = null;
+  g.buoc(); // màn thoại đóng
+  g.ctx.events.emit('oxygen:warning', { level: 25 });
+  assert.equal(NHOM.oxyCan.includes((await nghe())[0]), true);
+
+  g.ctx.game.where = 'port';
+  const tau = (id, type, state) => ({ ship: { id, type, state, orderId: id } });
+  const trade = g.ctx.trade = { state: 'open', stage: 2, fab: { job: null }, overheated: false, stats: {}, docks: [tau(1, 'TA02', 'docking')], orders: [{ id: 1, patience: 10, patienceMax: 10 }, { id: 2, patience: 10, patienceMax: 10 }] };
+  assert.equal((await nghe())[0].slice(0, 6), 'VO_LIN');
+  trade.fab.job = { key: 'a' };
+  await nghe();
+  trade.fab.job = null;
+  assert.equal((await nghe())[0].slice(0, 6), 'VO_ING');
+  trade.docks = [tau(1, 'TA02', 'waiting'), tau(2, 'TA01', 'waiting')];
+  trade.orders[0].patience = 2;
+  assert.deepEqual([await nghe()].flat().map((m) => NHOM.sapDi.includes(m)), [true]);
+  g.ac.currentTime += CACH_NHOM;
+  assert.deepEqual(await nghe(), [], 'mỗi tàu chỉ nhắc một lần');
+  trade.docks[1].ship.state = 'done';
+  assert.equal(NHOM.tikkoDung.includes((await nghe())[0]), true);
+
+  g.ctx.trade = { ...trade, stage: 'tutorial', stats: { delivered: true }, docks: [tau(9, 'TA01', 'done')] };
+  assert.deepEqual(await nghe(), ['VO_TIK_C18_0'], 'bong bóng đi trước câu ngắn');
+  assert.deepEqual(await nghe(), []);
+});
+
+// ---- Bước chân (GD-128) ----
+const SO_BUOC = { nhipDi: 1.6, nhip: 2, cham: 0.5, di: 1.4, toc: 2.3 };
+function demBuoc(v, giay, yen = false) {
+  const m = dungModel(taoDoNghe(T), 'viet', 'tram');
+  const buoc = createBuoc();
+  const pl = { x: 0, z: 0, vx: v, vz: 0 };
+  let cham = 0;
+  for (let i = 0; i < giay * 60; i++) {
+    pl.x += v / 60;
+    buoc.dat({ ...DANG_THANG }, pl, m, 1 / 60, { id: 'viet', so: SO_BUOC, yen });
+    cham += buoc.vuaCham;
+  }
+  return cham;
+}
+
+test('bước chân: đi 2 giây ra đúng số bước theo nhịp chân, đứng yên thì 0, chạy dày hơn', () => {
+  const mong = (v) => (2 * 2 * v) / saiCua('viet', v, SO_BUOC); // hai chân, mỗi chân một lần mỗi bước đôi
+  for (const v of [1.4, 2.3]) assert.ok(Math.abs(demBuoc(v, 2) - mong(v)) <= 1, `${v} u/s: ${demBuoc(v, 2)} bước, mong ${mong(v).toFixed(1)}`);
+  assert.ok(demBuoc(2.3, 2) > demBuoc(1.4, 2));
+  assert.equal(demBuoc(0, 2), 0);
+  assert.equal(demBuoc(1.4, 2, true), demBuoc(1.4, 2), 'bật Giảm chuyển động vẫn đủ bước');
+});
+
+test('bước chân: chỉ kêu trong trạm và cảng, không kêu khi mở màn khác, chạy thì to hơn', async () => {
+  const g = await game();
+  g.ctx.render = { buocChan: { so: 3, chay: false } };
+  const tieng = (b) => { g.ac.currentTime += 1; if (b) g.ctx.render.buocChan = b; const truoc = g.ac.nguon.length; g.buoc(); return g.ac.nguon.slice(truoc).filter((n) => !n.loop).map((n) => n.toi.gain.value); };
+  g.ctx.game.where = 'station';
+  assert.deepEqual(tieng(), [], 'khung đầu chỉ ghi số');
+  assert.deepEqual(tieng(), [], 'đứng yên');
+  const [di] = tieng({ so: 4, chay: false });
+  const [chay] = tieng({ so: 5, chay: true });
+  gan(di, AM.SFX_Step.muc);
+  assert.ok(chay > di);
+  g.ctx.debug.paused = true;
+  assert.deepEqual(tieng({ so: 6 }), []);
+  g.ctx.debug.paused = false;
+  g.ctx.game.where = 'trip';
+  assert.deepEqual(tieng({ so: 7 }), []);
+  g.ctx.game.where = 'port';
+  assert.equal(tieng({ so: 8 }).length, 1);
+});
+
+test('bước chân không có WebGL: hình 2D đếm đủ bước, đứng yên thì không', async () => {
+  const veRong = { clearRect() {}, drawImage() {}, globalAlpha: 1 };
+  const bo = await taoHinh2D({ makeCanvas: () => ({ getContext: () => veRong }), napAnh: async () => ({}) });
+  const cam = { scale: () => 1, yawDeg: 45, toScreen: () => ({ x: 0, y: 0 }) };
+  const di = (v, giay) => {
+    const truoc = bo.chamSan;
+    const pl = { x: 0, z: 0, vx: v, vz: 0, faceX: 1, faceZ: 0 };
+    for (let i = 0; i < giay * 60; i++) { pl.x += v / 60; bo.ve(veRong, cam, pl, i / 60, { id: 'viet', bo: 'tram', dung: true, so: SO_BUOC }); }
+    return bo.chamSan - truoc;
+  };
+  const mong = (2 * 2 * 1.4) / saiCua('viet', 1.4, SO_BUOC);
+  const dem = di(1.4, 2);
+  assert.ok(Math.abs(dem - mong) <= 1, `${dem} bước, mong ${mong.toFixed(1)}`);
+  assert.equal(di(0, 2), 0);
 });
