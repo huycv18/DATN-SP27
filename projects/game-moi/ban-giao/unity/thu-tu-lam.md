@@ -33,6 +33,8 @@ Người giữ: Tech Lead. Viết cho một dự án Unity mới, chưa có dòn
 
 **Hình của chặng 7:** hoạt ảnh quái là phần dài nhất, 244 khung (`hoat-anh-can-ve.md`). Phải chọn vẽ từng khung hay gắn xương **trước khi Art bắt đầu**, nên quyết việc này ngay ở chặng 2, lúc con Driftlife đầu tiên vào game.
 
+**Tiếng của chặng 7:** phần có sẵn nằm ở `05_AmThanh`. Còn 79 âm cho bản MVP chưa có file, danh sách ở `am-con-thieu.csv` cùng thư mục. Nhạc mới có trạm và ngoài không gian, chưa có Cinder, Scrapmaw, Cảng, menu.
+
 ## Chia cho bốn Dev
 
 | Chặng | Dev A: mạng và nền | Dev B: người chơi | Dev C: map và sinh vật | Dev D: trạm và UI |
