@@ -941,3 +941,8 @@ test('ngủ: bấm hai lần liền chỉ sang một ngày, lưu hỏng thì kh�
   assert.deepEqual(nhan, [['Đã lưu']]);
   assert.ok(!chuLuu('Không lưu được: đầy').includes('Đã lưu'));
 });
+
+test('Ingrid và Linh có hình trong bảng hình do gop-anh.mjs dựng lại lúc đóng gói', () => {
+  const { pictures } = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  for (const n of ['ingrid', 'linh']) assert.equal(pictures[`nguoi-tram:${n}`], `nhan-vat/${n}-tram.webp`);
+});

@@ -60,6 +60,7 @@ const bang = { images, use, icons, pictures, trimSpacing: 3, ...(ct && { formula
 
 // Tranh trạm và tranh map (ART-56): không qua khai báo, tên cố định. Vùng bấm của trạm đi cùng bảng.
 for (const [k, f] of [['tram:hong', 'tram-hong'], ['tram:da-sua', 'tram-da-sua'], ['map:nen', 'map-khong-chu']]) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[k] = `ui/tranh/${f}.webp`;
+for (const n of ['ingrid', 'linh']) if (existsSync(join(ANH, `nhan-vat/${n}-tram.webp`))) pictures[`nguoi-tram:${n}`] = `nhan-vat/${n}-tram.webp`; // GD-136
 for (const f of ['the-tram', 'toi-giao-thuong', 'toi-di-dem', 'toi-ngu', 'tinh-day', 'dung-viet', 'dung-niamh', 'ke-trong', 'dong-co-sang']) if (existsSync(join(ANH, `ui/tranh/${f}.webp`))) pictures[f] = `ui/tranh/${f}.webp`;
 if (existsSync(join(ANH, 'ui/tranh/khoang.json'))) bang.khoang = Object.fromEntries(Object.entries(doc('ui/tranh/khoang.json').khoang).map(([k, { tam, vong, huy_hieu }]) => [k, { tam, vong, dau: huy_hieu ?? tam }]));
 
