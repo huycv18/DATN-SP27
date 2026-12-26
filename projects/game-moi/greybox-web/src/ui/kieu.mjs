@@ -137,7 +137,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-hop h2{font-size:var(--ui-co-panel)}
 .ui-hop .nut-hop{display:flex;justify-content:flex-end;align-items:flex-start;gap:16px}
 
-.ui-bao{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:480px;min-height:56px;top:var(--ui-co-le-doc);padding:6px 36px;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:6;
+.ui-bao{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:22em;min-height:56px;top:var(--ui-co-le-doc);padding:6px 36px;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:6;
   background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('the-ten', '24 34', 8)}}
 /* Đang bay: hạ xuống dưới tên khu. Mở Cargo: thêm lệch trái, tránh panel. */
 .ui-man-lop:empty~.ui-bao,.ui-man-lop:has([data-bay])~.ui-bao{top:194px}
