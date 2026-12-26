@@ -1,10 +1,10 @@
 # Mục lục quyển tư liệu thực tập - The Novent
 
-Bản 2, 2026-12-26. Xếp lại từ tổng thể tới chi tiết theo góp ý. Chưa duyệt. Không cố định số trang, chỉ cần trên 24 (đề bài ghi tối thiểu 24).
+Bản 3, 2026-12-26. Từ tổng thể tới chi tiết, nhận diện đứng đầu, theo góp ý. Chưa duyệt. Không cố định số trang, chỉ cần trên 24 (đề bài ghi tối thiểu 24).
 
 ## Hai luật xếp
 
-1. **Từ tổng thể tới chi tiết**, ở cả quyển và trong từng phần: cả đề tài, hướng chung, thế giới, người và vật trong đó, ứng dụng. Phần nào cũng mở bằng hình toàn cảnh rồi mới soi từng cái.
+1. **Từ tổng thể tới chi tiết**, ở cả quyển và trong từng phần: cả đề tài, nhận diện, thế giới, người và vật trong đó, ứng dụng. Phần nào cũng mở bằng hình toàn cảnh rồi mới soi từng cái.
 2. **Trang trái là I. Sưu tầm, nghiên cứu, hệ thống tư liệu. Trang phải là II. Triển khai, trình bày.** Trang trái nền sáng, trang phải nền tím tối. Chi tiết tương ứng đánh cùng một số.
 
 Mỗi trang trái có: ảnh thật, số chỉ vào chi tiết, 2 đến 3 điều học được, nguồn. Mỗi trang phải có: phác thảo, bản vẽ cuối, số khớp trang trái, một câu "Dùng vì".
@@ -23,21 +23,24 @@ Dấu * là nên có, thiếu giờ thì bỏ. Còn lại là bắt buộc.
 | 6 | Game tham khảo: Dave the Diver (vòng ngày đêm), Hades 2 (góc nhìn), Hardspace: Shipbreaker (nghề tháo xác tàu) | Thiếu ảnh và phân tích |
 | 7 | Bảng so sánh ba game với The Novent | Thiếu |
 
-## B. Hướng chung của cả game (3 cặp)
+## B. Nhận diện (3 cặp)
+
+Đặt đầu tiên vì logo, màu, chữ và cách vẽ quyết định mọi hình phía sau.
 
 | Cặp | I. Trang trái | II. Trang phải | Tình trạng |
 |---|---|---|---|
-| B1. Tinh thần | Con tàu Noah, tranh Edward Hicks 1846 | Cradle, Ember, đi tìm Solace. Câu "Nhặt từng mảnh, dựng lại đường về" | Có, ảnh tranh cần bản lớn |
-| B2. Phong cách | Tranh, game và phim có hình phẳng, bóng cứng, dáng phóng đại | Luật vẽ chung: nét, bóng, hình khối, chỗ để trống | Có luật vẽ. Thiếu ví dụ có nguồn |
-| B3. Màu và chữ | Ảnh vũ trụ thật, tàn lửa trong đêm, chữ kỹ thuật | Năm màu, tỉ lệ dùng màu, Space Grotesk | Có phần phải. Thiếu trang trái |
+| B1. Logo | Chữ sơn trên vỏ tàu, logo game cùng thể loại | Bản thử và logo cuối | Thiếu tham khảo. Hỏi Lead cách làm logo cuối |
+| B2. Màu và chữ | Ảnh vũ trụ thật, tàn lửa trong đêm, chữ kỹ thuật | Năm màu, tỉ lệ dùng màu, Space Grotesk | Có phần phải. Thiếu trang trái |
+| B3. Phong cách vẽ | Tranh, game và phim có hình phẳng, bóng cứng, dáng phóng đại | Luật vẽ chung: nét, bóng, hình khối, chỗ để trống | Có luật vẽ. Thiếu ví dụ có nguồn |
 
-## C. Thế giới (3 cặp)
+## C. Thế giới (4 cặp)
 
 | Cặp | I. Trang trái | II. Trang phải | Tình trạng |
 |---|---|---|---|
-| C1. Toàn cảnh | Sơ đồ trạm ISS, bản đồ rác vũ trụ quanh Trái Đất | Bản đồ chương 1, sơ đồ trạm Ember | Có hình game. Thiếu ảnh thật |
-| C2. Ngoài trạm | Pin trạm Mir vỡ 1997, sửa pin ISS 2007, tiểu hành tinh | Bãi xác tàu, Vương miện đá | Thiếu ảnh tiểu hành tinh |
-| C3. Trong trạm | Khoang ISS, xưởng cơ khí, nơi tàu thuyền ghé buôn bán | Xưởng, Cảng | Có hình game. Thiếu ảnh thật |
+| C1. Câu chuyện | Con tàu Noah, tranh Edward Hicks 1846 | Cradle, Ember, đi tìm Solace. Câu "Nhặt từng mảnh, dựng lại đường về" | Có, ảnh tranh cần bản lớn |
+| C2. Toàn cảnh | Sơ đồ trạm ISS, bản đồ rác vũ trụ quanh Trái Đất | Bản đồ chương 1, sơ đồ trạm Ember | Có hình game. Thiếu ảnh thật |
+| C3. Ngoài trạm | Pin trạm Mir vỡ 1997, sửa pin ISS 2007, tiểu hành tinh | Bãi xác tàu, Vương miện đá | Thiếu ảnh tiểu hành tinh |
+| C4. Trong trạm | Khoang ISS, xưởng cơ khí, nơi tàu thuyền ghé buôn bán | Xưởng, Cảng | Có hình game. Thiếu ảnh thật |
 
 Gợi ý cho Cảng: chợ nổi miền Tây, để bám văn hóa. Đây là đề xuất mới, hình Cảng hiện tại không vẽ từ đó. Chỉ đưa vào nếu chỉnh hình theo.
 
@@ -68,13 +71,14 @@ Hai điểm dễ bị bắt lỗi:
 | F1. Dụng cụ | Súng bắn lưới, gậy chích điện 1917 | Súng lưới, Dùi xung | Có, ảnh thật cần bản lớn |
 | F2*. Vật phẩm | Mặt cắt cáp, mảnh vỏ tàu, quặng, băng | Dây cáp đứt, Mảnh vỏ Cradle, quặng sắt, bộ mạch | Có icon và ảnh cáp. Thiếu ba ảnh |
 
-## G. Ứng dụng nhận diện (3 cặp)
+## G. Ứng dụng (2 cặp)
+
+Đặt cuối vì poster và giao diện ghép từ logo, màu, nhân vật và bối cảnh ở các phần trước.
 
 | Cặp | I. Trang trái | II. Trang phải | Tình trạng |
 |---|---|---|---|
-| G1. Logo | Chữ sơn trên vỏ tàu, logo game cùng thể loại | Bản thử và logo cuối | Thiếu tham khảo. Hỏi Lead cách làm logo cuối |
-| G2. Poster | Observer, The Ascent, Citizen Sleeper, Alien: Isolation, sáu kiểu bố cục | Phác bố cục, các vòng thử, poster cuối | Có nội dung và nhiều vòng nháp |
-| G3. Giao diện | Giao diện game tham khảo, bảng điều khiển tàu thật | Menu chính, Hộp thoại, Cài đặt | Có hình game. Thiếu tham khảo |
+| G1. Poster | Observer, The Ascent, Citizen Sleeper, Alien: Isolation, sáu kiểu bố cục | Phác bố cục, các vòng thử, poster cuối | Có nội dung và nhiều vòng nháp |
+| G2. Giao diện | Giao diện game tham khảo, bảng điều khiển tàu thật | Menu chính, Hộp thoại, Cài đặt | Có hình game. Thiếu tham khảo |
 
 ## H. Đúc kết (4 trang)
 
