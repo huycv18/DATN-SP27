@@ -186,3 +186,59 @@ Mỏ độ bền 90 (SLV-102, 103) vỡ sau 4,5 giây ở cấp 1, độ bền 1
 | Đồ vừa rơi | Văng 1,2 u/s, chậm dần, đứng sau 1 giây, không xuyên vật cản |
 
 **Công thức và thứ tự:** cộng kg bằng số nguyên gam. kg đang mang = chồng đồ + mẫu vật + số bình x 1,0. Blueprint và dụng cụ nặng 0. Nhặt chồng thì lấy vừa bao nhiêu lấy bấy nhiêu, phần dư nằm yên. Mẫu vật thì được cả con hoặc không. Bắt được con mà túi không đủ thì mẫu sống trôi tại chỗ. Phế liệu rời thừa thì rơi lại kèm "đầy kg".
+
+## Nhân vật 3D
+
+**Làm gì:** người chơi là model 3D (Việt, Niamh), mọi thứ khác là 2D. Mỗi người hai bộ đồ: EVA ngoài không gian, đồ trạm trong trạm và cảng. Dáng đổi theo việc đang làm, cầm đúng món đang chọn và đúng bậc.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `nguoi-choi.md` 7c (model 3D LOCKED, Lead 2026-12-24), `ho-so-nhan-vat.md` mục 7 (dáng, cỡ), `ky-thuat.md` luật 36c (ghép qua camera phụ, PROPOSED) |
+| Mã web | `src/nhan-vat/`: `dung.mjs`, `so-do.mjs`, `khoi.mjs` (dựng model), `dang.mjs` (góc khớp theo trạng thái), `viec.mjs` (đang làm gì), `buoc.mjs` (bước chân), `vu-khi.mjs` (súng và dụng cụ), `index.mjs`. Đọc `NHAN-VAT-3D.md`, mục "Sang Unity" |
+| Số | `dung.mjs` `NGUOI` (cỡ), `ThamSoDon.csv` `StationMovement` (đi, chạy), `RecoilProfile.csv` (giật súng) |
+| Unity đang có | chưa rõ |
+| Phải làm | Model, rig, hoạt ảnh cho 2 người x 2 bộ đồ, model 6 dụng cụ x 2 bậc, máy trạng thái chọn dáng. Ai dựng model cho Unity: chưa rõ, hỏi GDM |
+| Co-op | Hình tính ở từng máy từ trạng thái nhận được (vị trí, vận tốc, hướng ngắm, việc đang giữ, món đang cầm, choáng). Không gửi dáng qua mạng |
+| Phép kiểm chép sang được | `test/nhan-vat.test.mjs`: cỡ và chân chạm sàn, "vẽ model không đổi mô phỏng", "hai bàn tay khóa đúng chỗ nắm", "chân trụ trượt dưới 0,05 u", "vũ khí bậc 2" |
+| Web khác GDD | Không thấy. Model web dựng bằng code từ tranh, Unity cần model và rig thật (bảng "Sang Unity") |
+
+| Số | Giá trị |
+|---|---|
+| Chiều cao đo trên màn | Việt 1,0 u, Niamh 0,94 u. Model dựng cao hơn: x 1/0,905 và x 0,8/0,684 (camera chúc 45 độ làm người ngắn đi) |
+| Vùng va chạm | Tròn bán kính 0,4 u cho mọi người, không theo model |
+| Đi trong trạm | Đi 1,4 u/s, giữ hướng 1 giây thì chuyển dần trong 0,5 giây sang chạy 2,3 u/s. Gia tốc 16,7, dừng 25 u/s2 |
+| Ở cảng giờ giao thương | 4,75 u/s, bưng thùng x 0,85 |
+| Vũ khí | Xoay không quá 720 độ/giây, hai tay bám đúng chỗ nắm, nòng chỉ đúng hướng ngắm. Gốc model súng ở chỗ tay phải |
+
+Dáng cần có (tên trạng thái, không phải tên clip): lơ lửng, cử chỉ riêng khi đứng yên 5 giây (lặp mỗi 8 giây, mỗi người một kiểu), lấy đà, bay, vào cua, hãm, Dash, giữ luồng Tether, giật súng, khoan, cắt, nhặt, mở hòm, kéo buồng, Recall, uống Oxy, trúng đòn, choáng, ngạt. Ở sàn: đứng, đi, chạy, bưng, giao.
+
+**Thứ tự mỗi khung vẽ:** đọc việc đang làm, chọn dáng đích, làm mượt từ dáng cũ, cộng xung (giật, trúng đòn), đặt chân (chỉ khi ở sàn, sau làm mượt để chân không trượt), đặt súng theo hướng ngắm, rồi vẽ.
+
+**Ca biên:** đang bay thì người ngả về hướng bay dù mặt quay hướng khác. Ngạt thì model ngả màu. Đang kéo buồng, khoan ở mỏ, kích nguồn hay ngạt thì không cầm súng kiểu hai tay. Cài đặt "Giảm chuyển động" tắt rung và cử chỉ.
+
+## Điều khiển và tay cầm
+
+**Làm gì:** bàn phím và chuột chơi được trọn game. Tay cầm ở bản web mới đi được trong màn UI.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `nguoi-choi.md` 2.7, 2.7b, `ux-ui.md`. Bảng phím và tay cầm ở GDD 2.7 |
+| Mã web | `src/core/input.mjs` (phím, chuột, giữ hay bấm), `src/ui/tay-cam.mjs` (tay cầm cho UI) |
+| Số | Trong mã |
+| Unity đang có | chưa rõ (đề đợt 54 ghi có Input System) |
+| Phải làm | Bộ action theo bảng GDD 2.7 cho cả chuột phím và tay cầm, gán lại được (trừ Esc, Start). Tay cầm lúc bay và đi trạm phải làm mới, web không có mã để tra |
+| Co-op | Input ở máy mình, không gửi phím thô. Gửi kết quả theo bảng quyền ở `ky-thuat.md` mục 3 |
+| Phép kiểm chép sang được | `test/player.test.mjs` (phím ra chuyển động, "hướng thân"). Phép kiểm input khác: chưa rõ |
+| Web khác GDD | Web thiếu: tay cầm khi chơi, gán lại phím, V (Chia Oxy), T (Ping) |
+
+| Phím web | Việc | Kiểu |
+|---|---|---|
+| W A S D, mũi tên | Bay, đi | giữ |
+| Chuột, chuột trái, con lăn, 1 đến 4 | Ngắm, dùng dụng cụ, đổi ô | trỏ, nhấn hoặc giữ, nhấn |
+| Shift, Space | Dash, phanh | nhấn, giữ |
+| E, F, G | Tương tác, Recall, bình Oxy | E vừa nhấn vừa giữ, F và G giữ |
+| R | Từ chối dịch vụ ở cảng | nhấn |
+
+Hướng phím đọc theo màn rồi xoay 45 độ sang mặt phẳng: W = (0,707, 0,707), D = (0,707, -0,707) theo (X, Z). Cài đặt "Giữ hay bấm" (trợ năng): bấm một lần thay cho giữ, bấm lại hoặc xong việc thì nhả, 0,3 giây không có việc gì thì tự nhả. Bấm một lần được ghi lại cho tới bước mô phỏng kế, không mất giữa hai bước. Rời cửa sổ thì nhả hết.
+
+Tay cầm trong màn UI của web (bố cục Xbox): A chọn, B và Start thoát hoặc Tạm dừng, X là R, LB, RB là Q, E, LT, RT phóng bản đồ, D-pad và cần trái đi giữa các nút (ngưỡng 0,6, giữ 0,4 giây thì lặp mỗi 0,12 giây).
