@@ -32,8 +32,8 @@ export const PHONG = {
 // lat: ở khoang thì mặc định quay về phía phải.
 const oDat = (x, z) => { const p = sangTranh({ x, z }); return [p.x, p.y]; };
 export const NPC = {
-  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(400, 470), cho: oDat(-1.21, 9.45) },
-  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(455, 445), cho: oDat(-0.55, -6.35) },
+  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(390, 473), cho: oDat(-1.21, 9.45) },
+  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(462, 456), cho: oDat(-0.55, -6.35) },
 };
 const MA = Object.keys(PHONG);
 

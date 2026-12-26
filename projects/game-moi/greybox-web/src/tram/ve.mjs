@@ -156,10 +156,15 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
   const nguoi = ghepNguoi(ma, img, hang, cot, tho, O_NGUOI * k, g.getTransform().a);
   g.save();
   g.globalAlpha *= hien;
-  g.translate(...tren(q.x, q.y));
-  if (gan ? toi.x > q.x : cho === NPC[ma].cho && NPC[ma].lat) g.scale(-1, 1);
-  g.drawImage(nguoi.hinh, -144 * k - NET, -270 * k - NET, nguoi.canh, nguoi.canh);
+  const [fx, fy] = tren(q.x, q.y);
+  const lat = gan ? toi.x > q.x : cho === NPC[ma].cho && NPC[ma].lat;
+  g.translate(fx, fy);
+  if (lat) g.scale(-1, 1);
+  const trai = -144 * k - NET;
+  g.drawImage(nguoi.hinh, trai, -270 * k - NET, nguoi.canh, nguoi.canh);
   g.restore();
+  // Cho giuNguoi: lớp đèn cộng sau cùng không đè lên người này.
+  return { anh: nguoi.hinh, canh: nguoi.canh, x: lat ? fx - trai - nguoi.canh : fx + trai, y: fy - 270 * k - NET, lat };
 }
 
 // Thẻ chữ căn giữa tại (x, y), dòng đầu đậm, nằm ngoài HUD. Trả y đã đặt.
@@ -274,7 +279,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
   const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: choNPC(ctx.game, ma) }))
     .filter(({ cho }) => cho && !(tachLop && phongTai(...cho) !== t.phong)); // phòng bên chỉ thấy nóc
-  for (const { ma, cho } of coMat) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => veNPC(g, ctx, ma, cho, { me, time, tren, s }) });
+  for (const { ma, cho } of coMat) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve() { this.hinh = veNPC(g, ctx, ma, cho, { me, time, tren, s }); } });
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
   let daVe = new Set();
@@ -285,7 +290,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     const sau = mon.filter((d) => !daVe.has(d) && !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z))));
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
-    if (noiSang) anhSang.chep(cam, noiSang, n.ve, n.toi ? me : null, time); else n.ve();
+    if (noiSang) anhSang.chep(cam, noiSang, () => n.ve(), n.toi ? me : null, time); else n.ve();
   }
 
   const truoc = mon.filter((d) => !daVe.has(d));
@@ -305,7 +310,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   }
   if (tachLop) {
     anhSang?.phu(cam, noiSang, { phong: (id) => { const kh = id.split('-')[0]; return nocPhong(kh, kh).dinh; }, phat: lop('sang') }, time);
-    giuNguoi(ctx, g, cong, biChe);
+    // shortcut: đèn của đồ đứng trước Ingrid, Linh bị hụt đúng trong bóng người đó, khi nào thấy lỗ thì trừ hình món đó khỏi mặt nạ.
+    giuNguoi(ctx, g, cong, biChe, nguoi.map((n) => n.hinh));
   }
   sauCanh?.();
 
