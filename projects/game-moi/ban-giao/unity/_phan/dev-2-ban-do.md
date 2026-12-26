@@ -97,7 +97,7 @@ Số đọc từ mã và bảng đang chạy. Mã web ở `projects/game-moi/gre
 - Recall giữ xong đúng bước trúng đòn hoặc Oxy về 0: tính là thoát.
 - Bấm E ở Corridor đúng bước Oxy về 0: tính là thoát.
 - Nút về trạm chỉ bật sau khi đã rời Corridor một lần.
-- Trúng đòn thì hủy giữ Recall, bình, cache, trụ nguồn. Bình chưa mất. Việc khác (khai thác) chỉ hủy nếu đòn thuộc nhóm ngắt tương tác (`HitReaction.csv`).
+- Đòn hazard hủy mọi việc đang giữ. Đòn sinh vật hủy giữ Recall, bình, cache, trụ nguồn, việc giữ khác chỉ hủy nếu đòn thuộc nhóm ngắt tương tác (`HitReaction.csv`). Hủy bình thì bình chưa mất.
 - Một lúc chỉ một việc giữ. Thứ tự ưu tiên: Recall, bình, cổng, móc buồng, trụ nguồn, bắt tay, cache, khai thác.
 - Sau khi qua cổng, móc hay thả buồng phải nhả E mới giữ tiếp. Uống bình xong phải nhả G.
 
@@ -214,7 +214,7 @@ Dáng cần có (tên trạng thái, không phải tên clip): lơ lửng, cử 
 
 **Thứ tự mỗi khung vẽ:** đọc việc đang làm, chọn dáng đích, làm mượt từ dáng cũ, cộng xung (giật, trúng đòn), đặt chân (chỉ khi ở sàn, sau làm mượt để chân không trượt), đặt súng theo hướng ngắm, rồi vẽ.
 
-**Ca biên:** đang bay thì người ngả về hướng bay dù mặt quay hướng khác. Ngạt thì model ngả màu. Đang kéo buồng, khoan ở mỏ, kích nguồn hay ngạt thì không cầm súng kiểu hai tay. Cài đặt "Giảm chuyển động" tắt rung và cử chỉ.
+**Ca biên:** đang bay thì người ngả về hướng bay dù mặt quay hướng khác. Ngạt thì model ngả màu. Tay trái rời súng khi đang nhặt, kéo buồng, ngạt hoặc đang giữ việc khác ngoài khai thác và kích nguồn. Cài đặt "Giảm chuyển động" tắt rung và cử chỉ.
 
 ## Điều khiển và tay cầm
 
