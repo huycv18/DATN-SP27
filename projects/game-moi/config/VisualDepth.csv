@@ -28,7 +28,7 @@ LayerVisualProfile,L2,EdgeDensityCap,20,%,PROTOTYPE,
 LayerVisualProfile,L2,LocalContrastCap,22,%,PROTOTYPE,
 LayerVisualProfile,L2,ReceivesShadow,TRUE,,PROTOTYPE,
 LayerVisualProfile,L2,FloatCell,8,u,PROTOTYPE,"Mảnh trôi tầng giữa (GD-133): mỗi ô lưới nhiều nhất một mảnh"
-LayerVisualProfile,L2,FloatChance,0.65/0.85/1,x,PROTOTYPE,"Xác suất có mảnh ở khu Gần, Giữa, Xa: chừng 3.5, 4.6, 5.4 mảnh mỗi màn"
+LayerVisualProfile,L2,FloatChance,0/0/0,x,PROTOTYPE,"Xác suất có mảnh ở khu Gần, Giữa, Xa. Tắt ở bản 121 chờ hình mới ART-82, bật lại 0.65/0.85/1: chừng 3.5, 4.6, 5.4 mảnh mỗi màn"
 LayerVisualProfile,L2,FloatSize,1..3,u,PROTOTYPE,Bề ngang mảnh
 LayerVisualProfile,L2,FloatBrightnessCap,150,%,PROTOTYPE,"Hình gốc đã tối (28,33,72), nâng cho ra mặt, vẫn tối hơn vật nhặt"
 LayerVisualProfile,L2,FloatSaturation,60,%,PROTOTYPE,Nhạt màu hơn vật nhặt

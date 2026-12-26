@@ -104,3 +104,13 @@ Từ lúc mở trang tới khi Home hiện hẳn, mạng giả lập 20 Mbps, b�
 | Không card | 4,0 giây | 5,3 giây |
 
 Tranh mờ có ngay khung đầu, tranh nét sau 0,35 giây. Chờ thêm file âm thanh 3 MB thì có card mất 7,2 giây, nên âm thanh tải sau Home (GDM chấp nhận). Chỉ chờ đủ phòng ngủ, các phòng khác tải sau.
+
+## Còn lại (Tech Lead, dừng 2026-12-26 sau bản 121)
+
+Đã xong ở 121: splash ba tranh, thanh loading, chuyển ngày, dải đổi buổi, logo chờ trong game, phép thử ngắt mạng. Mã: `index.html`, `src/splash.mjs`, `src/render/cho.mjs`, `src/ui/lop.mjs` (`quaNgay`, `dai`), `artifact/gom.mjs`.
+
+1. Chưa ai nghe thử tiếng nắp buồng lúc ngủ (`game:sleep` trong `src/am-thanh/index.mjs`, đang dùng `SFX_Airlock_Cycle` và `SFX_Airlock_Breath` ở mức 0,7).
+2. File âm 3 MB tải sau Home, nên bấm rất nhanh thì vài tiếng bấm đầu có thể chưa kêu.
+3. Tới Home chậm hơn bản 120 khoảng 1,3 giây ở 20 Mbps. GD-135 kéo xuống.
+4. Phủ tối trong game chờ tối đa 3 giây (`CHO` trong `phu-nap.mjs`), mạng chậm hơn nữa thì vẫn vào cảnh khi hình chưa đủ.
+5. Lỗi mở trang còn hiện nguyên văn tiếng Anh ở góc trái dưới, ví dụ "Lỗi khi mở: Failed to fetch".
