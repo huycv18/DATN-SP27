@@ -1085,3 +1085,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-26, GDM chọn phác B cho tranh splash (ART-80): lòng xác tàu mẹ, trạm nhỏ sáng ở cuối, Việt và Niamh bay về. Vì khác hẳn Home và chừa chỗ yên cho thanh loading.
 - 2026-12-26, Lead: "game 4 nhân vật nên hãy chọn màn khác ko có nhân vật, dùng GPT mà gen ảnh". Thay lựa chọn phác B ở trên. Tranh splash không có nhân vật, Art gen ba cảnh mới bằng GPT, đề ở `briefs/dot48-splash-loading.md`.
 - 2026-12-26, Lead: "cho hết vào đổi random cho đỡ chán dc mà". Tranh splash dùng cả ba cảnh C (lòng xác tàu), D (buồng ngủ đông), E (nhìn từ trên), mỗi lần mở game một tranh ngẫu nhiên, không trùng lần trước.
+- 2026-12-26, Lead: "cũng lên nén tài nguyên lại cho game nhẹ và mượt". Mở GD-135 cho bản 122, đề ở `briefs/dot49-nen-tai-nguyen.md`. Đo thấy hình ánh đèn chiếm 504 trên khoảng 2.000 MB khi mở, thu nửa cỡ gần như không thấy khác. GDM quyết không dùng AVIF vì mở hình nặng hơn webp.
