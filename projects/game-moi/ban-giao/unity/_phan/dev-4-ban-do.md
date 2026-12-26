@@ -254,3 +254,134 @@ Lưu ý: cột `Effect` của `UPG-THR-1` trong `UpgradeLevel.csv` còn ghi "6 l
 **Thứ tự kiểm khi mua:** ở trạm, KH06 đã sửa ("Cần sửa Khoang liên lạc"), món tiến trình đã mở ("Mở sau đơn hướng dẫn"), chưa hết lượt trọn đời ("Đã mua"), còn hàng hôm nay ("Hết hàng hôm nay"), đủ Tally. Đủ thì trừ Tally, tăng số đã mua, cộng đồ.
 
 Danh sách xếp món bắt buộc qua chương lên đầu. Hàng đầy lại khi ngủ. Không mua lại đồ của người chơi.
+
+## Giờ giao thương: mở phiên, menu, kết toán
+
+**Làm gì:** buổi tối người chơi chọn món sẽ bán, nạp nguyên liệu một lần, rồi phục vụ tàu trong 300 giây và đọc báo cáo.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` B1 tới B3, B14 tới B17 |
+| Mã web | `src/trade/menu.mjs`: `products`, `planMenu`, `stageOf`, `price`. `src/game/index.mjs`: `kiemMoPhien`, `moPhien`, `ketPhien`. `src/trade/index.mjs`: `start`, `close` |
+| Số | `TradeProduct.csv`, `Ingredient.csv` (hàng `Trade`), `ThamSoDon.csv` (`TradeSession`, `Menu`, `RewardProfile`, `Reputation`) |
+| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
+| Phải làm | Menu, giao dịch nạp nguyên liệu, kết toán, báo cáo, RP và Hạng cảng |
+| Co-op | Host nắm menu, đơn, máy, dock, đồng hồ. Ví và kho chung. Số khách nhân 1,36 khi 2 người (`TradeCoopProfile`) |
+| Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "menu: dùng hàng tồn trước...", "phiên thường chạy đủ, nguyên liệu và Tally trước sau khớp", "bỏ mặc cả phiên...", "cùng seed và cùng phím ra cùng kết quả". `test/tram.test.mjs`: "phiên hướng dẫn qua màn..." |
+| Web khác GDD | (1) G68 (LOCKED D-TRADE-32): Current Rank đổi số tàu và tần suất dịch vụ. Web luôn dùng số của hạng 1. Theo GDD, số của hạng 2 trở lên chưa có. (2) B15: báo cáo web thiếu mục "Đã bán", số dịch vụ xong theo loại và lời thương nhân. Theo GDD (PROPOSED nhưng Dev nên chừa chỗ). (3) Web không nhân số khách co-op |
+
+**Công thức:**
+
+| Đại lượng | Công thức |
+|---|---|
+| Suất tối đa một món | hàng thành phẩm đang có + `min` theo từng nguyên liệu của `floor(có / cần)`. Món Driftlife: số mẫu đúng loài và đúng phẩm cấp (chết, 1, 2, 3 sao) |
+| Giá | hàng thường `PriceBase`. Hàng Driftlife `PriceDead` hoặc `PriceStar1..3` |
+| Tip | `round(giá × MaxTipRatio × kiên_nhẫn_còn / kiên_nhẫn_đầy)`, `MaxTipRatio` = 0,25 |
+| Tally cuối phiên | tiền hàng + tip + 20 × số dịch vụ xong |
+| RP | `max(0, RP cũ + thay đổi)`: đơn xong +2, giao nhanh (còn từ nửa kiên nhẫn) +1, dịch vụ xong +1, đơn hỏng -4, dịch vụ đã nhận mà hỏng -2, từ chối 0 |
+| Hạng cảng | 1 tới 5 theo RP 0, 70, 150, 300, 500. Hạng cao nhất từng đạt giữ mãi |
+
+**Thứ tự khi mở phiên:**
+
+1. Ở trạm, KH06 và KH07 đã sửa, pha Tối ("Cảng mở vào buổi tối").
+2. Menu có ít nhất một món, tối đa 4 loại.
+3. Mỗi dòng: lấy thành phẩm tồn trước, phần thiếu mới trừ nguyên liệu. Nguyên liệu dùng chung cộng dồn.
+4. Thiếu một thứ thì không trừ gì ("Thiếu nguyên liệu").
+5. Trừ kho một lần, chuyển sang cảng, bắt đầu phiên.
+
+**Phiên hướng dẫn** (chưa đạt C1.8): đúng 1 suất CGO-101, một tàu TA01 đến ở giây 2, chỉ có giao hàng. Thiếu phế liệu vẫn mở được. Hết kiên nhẫn thì đặt lại đơn, không trừ RP. Giao xong tàu đậu thêm 1 giây rồi phiên đóng.
+
+**Đóng phiên**, đúng thứ tự:
+
+1. Đóng khi hết 300 s, hoặc không còn tàu ở dock và (không còn tàu sẽ tới hay đã qua giây 270, hoặc đã hết suất).
+2. Đơn chưa giao tính là hỏng.
+3. Thành phẩm trên quầy, trên tay, trong ô cất và job đang chế về kho. Nguyên liệu nạp mà chưa dùng mất 100%.
+4. Cộng Tally, RP, tính hạng, đạt C1.8 nếu có giao. Sang pha Ngủ, lưu.
+
+Báo cáo web ghi một nguyên nhân máy dừng lâu nhất (quá nhiệt, khay đầy, quầy đầy) khi từ 1 giây trở lên.
+
+## Cảng: tàu, đơn, Fabricator, bảo trì
+
+**Làm gì:** người chơi nhìn đơn của tàu ở ba dock, lấy hàng máy chế ra quầy đem tới đúng tàu, giữ máy khỏi nóng và khỏi đầy chất thải.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` B4 tới B9.4, B11 tới B13 |
+| Mã web | `src/trade/index.mjs`: `arrivals`, `placeOrder`, `stepShips`, `stepFab`, `stepPlayer`. `src/trade/so-tam.mjs`. Vẽ: `src/render/cang.mjs`, HUD: `src/render/cang-hud.mjs` |
+| Số | `ThamSoDon.csv` (`DemandProfile`, `Ship`, `PatienceProfile`, `Fabricator`, `Cooling`, `Waste`, `DockReset`, `StationMovement`), `TradeProduct.csv` (`ProductionDuration`). Số tạm nằm trong mã: `src/trade/so-tam.mjs` |
+| Unity đang có | chưa có (theo brief) |
+| Phải làm | Toàn bộ mô phỏng cảng, bố cục 13 × 8 u, ba dock chữ U |
+| Co-op | Host mô phỏng và giữ đồng hồ. Máy khách gửi yêu cầu cầm, đặt, giao, làm dịch vụ. Vị trí người: máy của người đó |
+| Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "hướng dẫn: Tikko đặt một phế liệu...", "giao sai thì tàu không nhận...", "máy nóng lên, đầy khay thì đứng...", "đồ ở cảng chặn người...". `test/cang.test.mjs`: các phép "mô hình cảnh" |
+| Web khác GDD | B18: mỗi loại tàu có nhịp kiên nhẫn riêng (REFERENCE). Web dùng một số chung, và cứ 4 tàu có 1 tàu TA01, còn lại TA02 (tạm) |
+
+**Số chính của một phiên:**
+
+| Thứ | Giá trị |
+|---|---|
+| Số tàu | `max(18, round(25 × (1 ± 0,15)))` |
+| Giờ tới | chia 225 s thành số khung bằng số tàu, mỗi khung một tàu ở chỗ ngẫu nhiên. Tàu đầu nằm trong 30% đầu khung |
+| Hàng chờ ngoài | tối đa 3 tàu, chờ quá 30 s thì đi. Đến lúc hàng đầy cũng đi |
+| Vào dock, rời dock | 3 s, 2 s |
+| Kiên nhẫn đơn | 45 s ± 15% |
+| Ngừng nhận đơn mới | giây 270 |
+| Món của đơn | chọn đều giữa các họ còn suất, rồi đều giữa phẩm cấp của họ đó. Còn suất = menu - đã bán - đã nhận đơn |
+| Người | 4,75 u/s, cầm hàng × 0,85, bán kính 0,4 u, tầm với 1,1 u |
+
+Ngẫu nhiên: hạt giống `hash(saveSeed, "trade:{ngày}")`. Dịch vụ dùng luồng số riêng tách từ hạt giống đó, để thêm dịch vụ không làm đổi tàu và đơn.
+
+**Fabricator:**
+
+1. Duyệt đơn theo thứ tự đặt. Đơn đã có hàng trên quầy, trên tay hay đang chế thì bỏ qua. Có trong ô cất và quầy còn chỗ thì đưa ra quầy.
+2. Máy rảnh thì chế đơn đầu tiên còn thiếu mà menu còn nguyên liệu. Giữ sẵn một ô quầy (quầy có 3 ô). Quầy đầy hoặc khay chất thải đầy thì đứng.
+3. Tiến độ tăng `dt / ProductionDuration`, nhân 0,75 khi nhiệt từ 60.
+4. Xong thì hàng ra ô đã giữ, khay thêm 10.
+5. Nhiệt: máy chạy +3/s, máy nghỉ -1/s, trong khoảng 0 tới 100. Tới 100 thì tắt, về 70 mới chạy lại.
+
+**Việc tại chỗ:**
+
+| Chỗ | Cách làm | Kết quả |
+|---|---|---|
+| Ô quầy | bấm E | lấy hàng, hoặc đặt hàng đang cầm vào ô trống |
+| Ô cất | bấm E khi đang cầm | cất hàng |
+| Dock | bấm E khi cầm đúng món | giao. Cầm sai thì không mất hàng, không phạt |
+| Làm mát | giữ E | -15 nhiệt mỗi giây |
+| Nén chất thải | giữ E 2,5 s | -100 |
+| Khóa neo kẹt | giữ E 1,5 s | dock nhận tàu lại. 25% kẹt khi tàu rời |
+
+Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một lần bấm phải nhả E mới làm việc kế.
+
+**Mở dần:** phiên hướng dẫn chỉ giao hàng. Phiên thường đầu thêm nhiệt và chất thải. Khi đã nén và đã làm mát ít nhất một lần, từ phiên kế thêm khóa neo kẹt và ba dịch vụ.
+
+**Thứ tự trong một bước:** cộng thời gian, hết giờ thì đóng ngay. Rồi người, rồi tàu (hàng chờ, dock, kiên nhẫn), rồi Fabricator, rồi xét đóng sớm.
+
+## Ba dịch vụ tàu
+
+**Làm gì:** tàu nhờ nạp năng lượng, vá vỏ hoặc chẩn đoán, trước hoặc sau khi nhận hàng. Người chơi nhận (E) hoặc từ chối (R).
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `tram-va-cang.md` B9.5 tới B10 |
+| Mã web | `src/trade/dich-vu.mjs`: `taoViec`, `thaNap`, `chonModule`, `viTriDiem`. `src/trade/index.mjs`: `newService`, `serviceDone` |
+| Số | `ThamSoDon.csv` (`ServiceProfile`, `RewardProfile`, `PatienceProfile.PostServicePatience` = 25 s). Số riêng từng dịch vụ nằm trong mã: `SO_TAM.dichVu` |
+| Unity đang có | chưa có |
+| Phải làm | Ba loại việc, trạng thái Mời, Đã nhận, Xong, Từ chối |
+| Co-op | Host nắm trạng thái và kết quả. Thanh nạp: máy khách vẽ, host quyết trúng hay trượt (chưa rõ cách bù trễ, hỏi Tech Lead) |
+| Phép kiểm chép sang được | `test/giao-thuong.test.mjs`: "Nạp năng lượng...", "Vá vỏ...", "Chẩn đoán...", "bảng B10, cả ba loại...", "ra dịch vụ...", "bốn luật dịch vụ của GDM" |
+| Web khác GDD | Không thấy khác về luật B9.5 tới B10 ở các ca đã có phép kiểm |
+
+| Dịch vụ | Cách làm | Số (trong mã) |
+|---|---|---|
+| Nạp năng lượng | giữ E cho thanh dâng, thả trong vùng sáng | thanh 0,4 mỗi giây, vùng rộng 0,18, tâm ngẫu nhiên 0,6 tới 0,85. Thả trượt: thanh về 0, vùng đổi chỗ, chờ 0,5 s. Bước ra: về 0, không tính trượt |
+| Vá vỏ | giữ E ở từng điểm hở | 2 tới 4 điểm trong 4 chỗ dọc mép dock (lệch -1,5, -0,5, 0,5, 1,5 u, ngoài mép sàn 0,15 u), mỗi điểm 1,2 s. Điểm đã vá giữ nguyên |
+| Chẩn đoán | bấm E mở bảng 6 module, chọn module lỗi bằng phím 1 tới 6 hoặc chuột | chọn sai chờ 0,5 s. Bước ra thì bảng đóng, việc còn |
+
+| Luật chung | Chi tiết |
+|---|---|
+| Tỉ lệ nhờ | trước giao 15%, sau giao 25%, tối đa một lần mỗi phía |
+| Loại | ba lần mời đầu của bản lưu lần lượt là nạp, vá, chẩn đoán. Sau đó đều nhau |
+| Trước giao | dùng chung đồng hồ đơn |
+| Sau giao | đồng hồ riêng 25 s. Đã nhận mà hết giờ: -2 RP |
+| Nhận trước giao mà chưa xong lúc giao | thành dịch vụ sau giao |
+| Từ chối | không mất tiền, không mất RP. Từ chối sau giao thì tàu đi |
+| Xong | 20 Tally, +1 RP, trả ngay vào tiền phiên |
