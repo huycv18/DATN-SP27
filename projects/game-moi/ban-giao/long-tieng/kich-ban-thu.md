@@ -22,11 +22,11 @@ Khung thoại vẫn ghi tên gốc. Chỉ giọng đọc dùng cột Máy đọc
 
 | Chữ | Máy đọc | Là gì |
 |---|---|---|
-| Station Ember | xì tây sần ém bờ | Trạm của người chơi |
-| Ember | ém bờ | Gọi tắt của trạm, hoặc cả tổ |
+| Station Ember | xì tây sần em bơ | Trạm của người chơi |
+| Ember | em bơ | Gọi tắt của trạm, hoặc cả tổ |
 | Lantern | len tơn | Trạm bạn |
-| Cinder | xín đờ | Xác trạm đã vỡ |
-| Tikko | tích cô | Tên thương nhân |
+| Cinder | xin đờ | Xác trạm đã vỡ |
+| Tikko | ti cô | Tên thương nhân |
 | Oru | ô ru | Chủng tộc của Tikko |
 | Driftlife | đríp lai | Sinh vật ngoài không gian |
 | Oxy | ô xi | |
