@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Gói bàn giao sang Unity (GD-141, briefs/dot54-ban-giao-unity.md). Chạy lại là có bản mới, thiếu phần nào thì báo chứ không dừng.
-//   node projects/game-moi/tools/goi-ban-giao.mjs [--ra <thư mục>] [--zip <file.zip>] [--cho-bot 06_BanWeb,...]
+//   node projects/game-moi/tools/goi-ban-giao.mjs [--ra <thư mục>] [--zip <file.zip>] [--cho-bot 06_BanWeb,...] [--thu]
+// Mã web, phép kiểm hay bộ số còn thay đổi chưa commit thì dừng. Gom thử thì thêm --thu.
 // Chạy bằng Code.exe (ELECTRON_RUN_AS_NODE=1) để trích được số trong mã.
 // Mỗi thư mục một chủ: 04_Hinh và 08_ThamKhao do goi_unity.py ghi thẳng, script này chỉ đọc để soát. 05_AmThanh lấy ở goi-unity/_them. Còn lại khai ở bảng KE.
 // Thứ nặng không vào git thì đặt vào goi-unity/_them/<tên thư mục trong gói>/. File đặt tay thẳng vào gói vẫn được giữ.
@@ -74,6 +75,9 @@ export function khoaGoi(thuMuc, ai) {
   }
   return () => rmSync(f, { force: true });
 }
+
+/** Các file còn dở, từ lời của git status --porcelain. File mới tên _... hay .log là nháp của người khác, git không giữ nên cũng không vào gói. */
+export const dongDo = (chu) => chu.split('\n').filter((d) => d.trim() && !/^\?\? .*(?:\/_[^/]*|\.log)$/.test(d)).map((d) => d.trim());
 
 /** Thư mục nào bản mới ít file hơn bản cũ. dem: { tên: số file }. */
 export const botDi = (cu, moi, cho = []) => Object.keys(cu).filter((d) => (moi[d] ?? 0) < cu[d] && !cho.includes(d)).map((d) => `${d}: ${cu[d]} file xuống ${moi[d] ?? 0}`);
@@ -156,6 +160,12 @@ Mã nguồn ở đây không kèm hình của cảnh và giao diện, vì hình 
 function main() {
   const tham = (t) => { const i = process.argv.indexOf(t); return i > 0 ? process.argv[i + 1] : null; };
   const ra = resolve(tham('--ra') ?? join(REPO, 'goi-unity/TheNovent_Unity_Handover'));
+  // Mã web trong gói lấy ở commit, còn bảng số và JSON đọc từ đĩa: hai bên phải là một
+  const dangDo = ['greybox-web/src', 'greybox-web/test', 'greybox-web/anh', 'config', 'ban-giao/greybox-web', 'strings', 'gdd'].map((p) => `${G}/${p}`);
+  const git = spawnSync('git', ['-c', 'core.quotepath=off', 'status', '--porcelain', '--', ...dangDo], { cwd: REPO, encoding: 'utf8', windowsHide: true });
+  if (git.status !== 0) throw new Error(`git status không chạy được: ${git.stderr}`);
+  const do_ = dongDo(git.stdout);
+  if (do_.length && !process.argv.includes('--thu')) throw new Error(`Còn ${do_.length} file chưa commit, gom lúc này là lọt thứ chưa kiểm:\n${do_.slice(0, 20).map((t) => `  ${t}`).join('\n')}`);
   const moKhoa = khoaGoi(dirname(ra), 'goi-ban-giao.mjs (Dev 6)');
   process.on('exit', moKhoa);
   for (const t of ['SIGINT', 'SIGTERM']) process.on(t, () => process.exit(1));

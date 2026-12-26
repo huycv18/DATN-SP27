@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { botDi, CAM, doiDuongDan, goiFile, KE, KHOA, khoaGoi, linkChet, luatRieng } from './goi-ban-giao.mjs';
+import { botDi, CAM, dongDo, doiDuongDan, goiFile, KE, KHOA, khoaGoi, linkChet, luatRieng } from './goi-ban-giao.mjs';
 
 const doi = new Map([['projects/game-moi/gdd/he-thong/map.md', '01_ThietKe/GDD/he-thong/map.md'], ['projects/game-moi/strings/strings.tsv', '01_ThietKe/strings.tsv'], ['projects/game-moi/config/chuong-1', '03_DuLieu/csv']]);
 const o = { nguon: 'projects/game-moi/briefs/dot1.md', dich: '07_NhatKy/De/dot1.md', doi };
@@ -31,6 +31,7 @@ const qa = KE.find(([d]) => d === '07_NhatKy/KiemDinh')[3];
 assert.deepEqual([qa.test('GD-141-cau-hoi.md'), qa.test('GD-095-ria-map-mo.md')], [false, true]);
 
 assert.deepEqual(botDi({ a: 3, b: 2, c: 0, d: 5 }, { a: 2, b: 2, c: 1 }, ['d']), ['a: 3 file xuống 2']);
+assert.deepEqual(dongDo(' M a/src/x.mjs\n?? a/test/_do.mjs\n?? a/test/k.log\n?? a/src/moi.mjs\n'), ['M a/src/x.mjs', '?? a/src/moi.mjs']);
 assert.deepEqual(botDi({ a: 3 }, {}), ['a: 3 file xuống 0']);
 
 const tam = mkdtempSync(join(tmpdir(), 'novent-khoa-'));
