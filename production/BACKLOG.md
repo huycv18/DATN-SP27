@@ -139,3 +139,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-131 | game-moi | Camera phóng dần khi kéo Tether, cảm giác gồng sức. Đề `projects/game-moi/briefs/dot44-gong-suc.md` | Dev 5 | Trong bản 116 | done |  |
 | GD-132 | game-moi | Sinh vật sống ở các lớp sâu: đàn Driftmoth, Skitter Ray, bóng Scrapmaw. Đề `projects/game-moi/briefs/dot46-sinh-vat-lop-sau.md` | Dev 1 | Sau giọng đọc và bước chân, trong bản 120 | done |  |
 | GD-133 | game-moi | Mảnh trôi tầng giữa, bóng người và Driftlife rơi lên mảnh và tàu lớn, sinh vật lớp sâu dễ thấy hơn. Đề `projects/game-moi/briefs/dot47-tang-giua-va-bong.md` | Dev 1 | Lead góp ý bản 120, vào bản 121, GDM duyệt ảnh | doing |  |
+| GD-134 | game-moi | Màn splash và loading: tải đủ hình Home và trạm mới vào game. Đề `projects/game-moi/briefs/dot48-splash-loading.md` | Tech Lead, Art Lead (ART-80) | Bản đầu ghép hình sẵn có, tranh mới thay sau | doing |  |
