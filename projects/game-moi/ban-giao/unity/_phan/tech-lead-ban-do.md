@@ -49,7 +49,7 @@
 |---|---|
 | Luật | `ky-thuat.md` 2.6 luật 34 tới 42b. Góc (45, 45, 0) và orthographic là LOCKED |
 | Mã web | `core/camera.mjs` (`createProjection`, `createFollow`, `truotNgam`, `truotVeTram`, `bienCamera`), `core/gong-suc.mjs` |
-| Số | Nửa chiều cao khung 5 u, mượt 0,25 giây, vùng chết 1 u, cảng dùng 6,5 u. Biên: Ember x tối thiểu -2, Cinder x 3 tới 61 và z 3 tới 21 |
+| Số | Size (nửa chiều cao khung) 5,7 LOCKED, phòng nhỏ của trạm 5,1, cảng 6,5. Mượt 0,25 giây, vùng chết 1 u. Biên: Ember x tối thiểu -2, Cinder x 3 tới 61 và z 3 tới 21 |
 | Unity đang có | `Gameplay/Cameras/GameCamera.cs`, yaw 0. Xem `lech-voi-unity.md` mục 2 |
 | Phải làm | Thêm yaw, vùng chết, biên theo cảnh, trượt theo hướng ngắm |
 | Co-op | Mỗi máy một camera. Người đã thoát hoặc đã chết xem theo camera của đồng đội |
@@ -58,7 +58,7 @@
 
 **Công thức:**
 - Lên theo màn hình là (sin yaw, cos yaw) trên XZ, sang phải là (cos yaw, -sin yaw). Yaw 45 thì phím W ra (0,707, 0,707).
-- Ở khung 1080 px, 1 u cao 108 px khi vuông góc với hướng nhìn. 1 u trên mặt đất chiếu theo chiều dọc màn còn nhân sin 45 độ, 1 u chiều cao nhân cos 45 độ.
+- Ở màn 1080p và size 5,7, 1 u là 95 px khi vuông góc với hướng nhìn. Hình của Art vẽ theo 108 px mỗi u, hai số này khác nhau có chủ ý. 1 u trên mặt đất chiếu theo chiều dọc màn còn nhân sin 45 độ, 1 u chiều cao nhân cos 45 độ.
 - Bám: tâm đích chỉ dời khi người chơi ra khỏi vòng 1 u, rồi `SmoothDamp` tới đích với 0,25 giây.
 - Cầm súng có tầm trên 10 u và ngắm quá 55% nửa màn thì camera trượt về phía con trỏ, tối đa 4 u, hằng số thời gian 0,45 giây. Tính theo chỗ con trỏ **trên màn hình**, không theo khoảng cách trong thế giới, nếu không camera tự rượt chính nó.
 

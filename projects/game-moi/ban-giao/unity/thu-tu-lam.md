@@ -17,6 +17,8 @@ Người giữ: Tech Lead. Nhãn PROPOSED: Lead và nhóm Unity quyết cuối. 
 | 6. Scrapmaw và động cơ | Đánh Scrapmaw, lấy lõi, lắp động cơ, hết chương 1 | Chơi từ đầu tới hết chương bằng hai máy, không dùng lệnh gỡ lỗi | 4 và 5 |
 | 7. Cảm giác | Hình thật, đèn đêm, tiếng, nhạc, thoại, chỉ dẫn người mới | Người chưa chơi bao giờ tự đi hết ngày đầu | Chạy song song từ chặng 2 |
 
+**Hình của chặng 7:** hoạt ảnh quái là phần dài nhất, 244 khung (`hoat-anh-can-ve.md`). Phải chọn vẽ từng khung hay gắn xương **trước khi Art bắt đầu**, nên quyết việc này ngay ở chặng 2, lúc con Driftlife đầu tiên vào game.
+
 ## Chia cho bốn Dev
 
 | Chặng | Dev A: mạng và nền | Dev B: người chơi | Dev C: map và sinh vật | Dev D: trạm và UI |
