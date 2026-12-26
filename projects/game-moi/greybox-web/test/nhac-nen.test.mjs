@@ -159,8 +159,8 @@ test('nhac-may: đặt nốt đúng giờ, lớp đang đóng không tốn nút,
   for (const k of Object.keys(goc)) NHAC_CU[k] = (ac, kho, ra, t) => { goi.push([k, t]); return []; };
   try {
     const ts = () => ({ value: 1, setTargetAtTime() {} });
-    const nut = () => ({ connect() {}, disconnect() {}, gain: ts(), pan: ts(), frequency: ts(), Q: ts(), delayTime: ts() });
-    const ac = { currentTime: 0, createGain: nut, createStereoPanner: nut, createBiquadFilter: nut, createChannelMerger: nut, createDelay: nut };
+    const nut = () => ({ connect() {}, disconnect() {}, start() {}, stop() {}, gain: ts(), pan: ts(), frequency: ts(), Q: ts(), delayTime: ts() });
+    const ac = { currentTime: 0, createGain: nut, createStereoPanner: nut, createBiquadFilter: nut, createChannelMerger: nut, createDelay: nut, createOscillator: nut };
     const ch = BAI.ngoai;
     ac.sampleRate = 8000;
     ac.createBuffer = (c, n) => { const d = Array.from({ length: c }, () => new Float32Array(n)); return { getChannelData: (i) => d[i] }; };

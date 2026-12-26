@@ -154,13 +154,23 @@ export const NHAC_CU = {
 // Tiếng vang: bốn vòng trễ có lọc mỗi tai rồi hai bộ rải pha, thay cho đáp ứng dội của dsp.phong.
 // Không dùng ConvolverNode: đáp ứng 6 giây của bài ngoài không gian ngốn chừng 75 MB, mạng vòng trễ này chưa tới 1 MB.
 const TRE = [[29.7, 37.1, 43.7, 53.9], [31.3, 36.2, 45.9, 57.1]]; // ms, hai tai lệch nhau cho rộng
-export function vang(ac, dai, som, sang) {
+export function vang(ac, dai, som, sang, lac = 0) { // lac: ms trễ dao động, để vòng trễ không ngân kiểu kim loại
   const nut = [];
   const tao = (n, toi) => { nut.push(n); if (toi) n.connect(toi); return n; };
   const gain = (v, toi) => { const g = tao(ac.createGain(), toi); g.gain.value = v; return g; };
   const loc = (type, f, toi) => { const b = tao(ac.createBiquadFilter(), toi); b.type = type; b.frequency.value = f; b.Q.value = Q; return b; };
   const tre = (giay, toi) => { const d = tao(ac.createDelay(giay + 0.01), toi); d.delayTime.value = giay; return d; };
   const gop = tao(ac.createChannelMerger(2));
+  const may = [];
+  const dao = (lac ? [0.31, 0.43, 0.57, 0.71] : []).map((f) => { // bốn dao động chậm, lệch nhau
+    const o = tao(ac.createOscillator());
+    o.frequency.value = f;
+    o.start();
+    may.push(o);
+    const bien = gain(lac / 1000);
+    o.connect(bien);
+    return bien;
+  });
   const vao = gain(1);
   const dauVao = loc('highpass', 40);
   vao.connect(dauVao);
@@ -180,13 +190,14 @@ export function vang(ac, dai, som, sang) {
     let tong = 0;
     const giu = TRE[k].map((ms) => { const d = (ms * rai) / 1000; const g = 10 ** ((-3 * d) / dai); tong += 1 / (1 - g * g); return [d, g]; });
     const muc = gain(Math.sqrt(VANG_MUC / tong), ra);
-    for (const [d, g] of giu) {
+    for (const [i, [d, g]] of giu.entries()) {
       const v = tre(d, muc);
+      dao[(i + k * 2) % 4]?.connect(v.delayTime);
       dauVao.connect(v);
       v.connect(loc('lowpass', sang * 0.8, gain(g, v))); // tiếng cao tắt nhanh hơn
     }
   }
-  return { vao, ra: gop, nha: () => { for (const n of nut) n.disconnect(); dauVao.disconnect(); } };
+  return { vao, ra: gop, nha: () => { for (const o of may) o.stop(); for (const n of nut) n.disconnect(); dauVao.disconnect(); } };
 }
 const VANG_MUC = 4.5; // đáp ứng bên Python dồn năng lượng vào 40 Hz tới 9 kHz nên dải giữa vang hơn mức chuẩn 1, dò bằng so_nhac.py
 

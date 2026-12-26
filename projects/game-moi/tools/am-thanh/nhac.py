@@ -70,6 +70,8 @@ def xuat_not(he):
     so = {'tram': bai(['tram-a'], lop_tram),
           'ngoai': bai(['khoang-a-gan', 'khoang-a-giua', 'khoang-a-xa'], lambda k, e: ('nen' if e[1] == 'men' else 'chude') if k.endswith('gan') else k.rsplit('-', 1)[1])}
     so['ngoai']['lop'].update(lop_them())
+    dai, som, sang = so['ngoai']['vang']  # vòng trễ cho đuôi ngắn hơn dsp.phong, kéo thêm 12% và cho trễ dao động 0,8 ms
+    so['ngoai']['vang'] = [round(dai * 1.12, 2), som, sang, 0.8]
     so['ngoai']['loc'] = {'nha': 1600}  # lớp Nhà nghe như vọng từ trong trạm ra
     so['tram']['muc'], so['ngoai']['muc'] = tron(he['BGM_Station_Day_A']), tron(he['BGM_Wake_Near_A'])
     ma = '// Sinh bởi tools/am-thanh/nhac.py, đừng sửa tay. Một nốt: [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số của nhạc cụ].\n'

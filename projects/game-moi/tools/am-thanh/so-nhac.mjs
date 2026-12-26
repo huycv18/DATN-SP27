@@ -21,7 +21,7 @@ const e = await moEdge();
 const het = setTimeout(async () => { console.log('RỚT quá 90 s'); await e.dong(); process.exit(1); }, 90000);
 try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/index.html?khong`);
-  for (const [ten, bai, lop] of [['BGM_Station_Day_A', 'tram', ['day']], ['BGM_Wake_Near_A', 'ngoai', ['nen', 'chude']], ['BGM_Wake_Near_A_Mid', 'ngoai', ['giua']], ['BGM_Wake_Near_A_Far', 'ngoai', ['xa']]]) {
+  for (const [ten, bai, lop] of [['BGM_Station_Day_A', 'tram', ['phim', 'phimDu', 'bass', 'moc', 'sao', 'xat']], ['BGM_Wake_Near_A', 'ngoai', ['nen', 'chude']], ['BGM_Wake_Near_A_Mid', 'ngoai', ['giua']], ['BGM_Wake_Near_A_Far', 'ngoai', ['xa']]]) {
     console.log(await e.chay(`(async () => {
       const { moBai } = await import('/greybox-web/src/am-thanh/nhac-may.mjs');
       const { default: SO } = await import('/greybox-web/src/am-thanh/nhac-a.mjs');
