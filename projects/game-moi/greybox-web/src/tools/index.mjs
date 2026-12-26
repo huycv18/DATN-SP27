@@ -435,7 +435,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     Object.assign(trang, { xemBaoCao: true, menu: null, tamDung: false, hoiBo: false });
     viec.ve();
   });
-  ctx.events.on('trip:start', () => Object.assign(trang, { xemKetQua: false, phong: null, banDoMo: false, giuChon: null }));
+  ctx.events.on('trip:start', () => Object.assign(trang, { xemKetQua: false, phong: null, giuChon: null }));
+  ctx.events.on('game:launch', () => banDo(false)); // bản đồ mở trong trạm thì đóng lúc rời trạm. Chờ tới trip:start thì xóa nhầm cú M bấm ngay khi màn vừa sáng ở bến
   ctx.events.on('trip:end', () => {
     const g = ctx.game;
     if (!g) return;

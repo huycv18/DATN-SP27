@@ -138,6 +138,25 @@ if (thieu.length) {
     assert.match(dom.luu['novent.greybox'], /"nextIndex":2/);
   });
 
+  test('World Map: rời trạm thì đóng, bấm M ngay trước bước đầu của chuyến thì vẫn mở, bấm lại là đóng', async () => {
+    const { createWorld } = await import('../src/core/world.mjs');
+    const tools = await import('../src/tools/index.mjs');
+    const { ctx, step } = await createWorld(DU_LIEU, { seed: 0 });
+    const dom = domGia();
+    const { trang } = tools.init(ctx, { document: dom.document, canvas: dom.man, toCanvas: (e) => ({ x: e.clientX, y: e.clientY }) });
+    const su = [];
+    for (const n of ['map:open', 'map:close', 'trip:start']) ctx.events.on(n, () => su.push(n));
+    dom.phim('KeyM');
+    ctx.events.emit('game:launch', {});
+    assert.equal(trang.banDoMo, false);
+    dom.phim('KeyM');
+    step({});
+    assert.equal(trang.banDoMo, true);
+    dom.phim('KeyM');
+    assert.equal(trang.banDoMo, false);
+    assert.deepEqual(su, ['map:open', 'map:close', 'map:open', 'trip:start', 'map:close']);
+  });
+
   test('công cụ: ?map=cinder, phím 1 2 3 mở cửa, F3 đang chờ thì không, vẽ được trong Cinder', async () => {
     const { createWorld } = await import('../src/core/world.mjs');
     const tools = await import('../src/tools/index.mjs');
