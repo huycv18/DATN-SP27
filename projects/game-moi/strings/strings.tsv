@@ -393,3 +393,9 @@ UI_SPLASH_LAI	Tải lại	40	Splash
 UI_SLEEP_SAVED	Đã lưu	40	UI-44
 UI_SLEEP_FAIL	Chưa lưu được	40	UI-44
 UI_SLEEP_NEXT	Bấm phím bất kỳ để chơi tiếp	40	UI-44
+hint.svc.recharge	Giữ E, thả khi thanh vào vùng sáng	40	UI-40
+hint.svc.hull	Đến từng điểm hở sát tàu, giữ E để vá	40	UI-40
+hint.svc.diag	Chọn module khác hình, nhấp lệch nhịp	40	UI-40
+lbl.diag.title	Module nào có tín hiệu lạ?	30	UI-46
+lbl.diag.keys	Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi	48	UI-46
+lbl.diag.wrong	Chưa đúng, thử lại	24	UI-46

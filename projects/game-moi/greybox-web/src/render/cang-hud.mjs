@@ -444,8 +444,8 @@ function theViec(g, x, y, v) {
   chu(g, v.ghi, x + 16, y + 104, { mau: MAU.chuPhu });
 }
 
-// Thẻ đơn và thẻ dịch vụ nằm ngoài vách, cạnh khung dock, không che lối đi. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
-const CHO_THE = [{ don: [-521, -128], viec: [-770, 16] }, { don: [177, -140], viec: [197, 4] }, { don: [165, 74], viec: [165, 218] }];
+// Thẻ đơn và thẻ dịch vụ nằm ngoài vách, cạnh khung dock, không che lối đi. Dock 2 nằm dưới ô Tally, kể cả chữ 125%. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
+const CHO_THE = [{ don: [-521, -128], viec: [-770, 16] }, { don: [177, -96], viec: [197, 48] }, { don: [165, 74], viec: [165, 218] }];
 // Ngắt dòng theo từ, đo bằng canvas.
 function ngatDong(g, s, rong, co) {
   g.font = phongCanvas(co);
