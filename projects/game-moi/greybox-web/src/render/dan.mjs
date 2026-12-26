@@ -6,6 +6,7 @@ import { MAU } from './mau.mjs';
 import { nightFill } from './dem.mjs';
 import { createPhu, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
+import { dan } from './ghep-hinh.mjs';
 
 // Mặt trên giữ nguyên. Mặt bên tối dần từ trái sang phải màn: ở góc 45 mặt trái còn 82%, mặt phải còn 56%.
 // formula: độ sáng hai mặt do Art đặt.
@@ -41,6 +42,7 @@ export function createPainter(g, makeCanvas) {
   let night = 0;
   const tintedBy = new WeakMap(); // img -> Map mức tối -> canvas. Vật ở xa trạm tối hơn, nên một hình có thể cần vài mức cùng lúc
   const phaDem = (img, level) => {
+    if (img.manh) return { ...img, canvas: phaDem(img.canvas, level) };
     const canvas = makeCanvas(img.width, img.height);
     const c = canvas.getContext('2d');
     c.drawImage(img, 0, 0);
@@ -65,9 +67,9 @@ export function createPainter(g, makeCanvas) {
     if (!cua.has(level)) {
       const canvas = hang.lam(() => phaDem(img, level));
       if (!canvas) return cua.get(gan([...cua.keys()], level)) ?? (rong ??= makeCanvas(1, 1));
-      if (cua.size > 3) for (const [l, c] of cua) { cua.delete(l); c.width = c.height = 0; } // đổi ngày đêm thì bỏ bộ cũ
+      if (cua.size > 3) for (const [l, c] of cua) { cua.delete(l); const v = c.canvas ?? c; v.width = v.height = 0; } // đổi ngày đêm thì bỏ bộ cũ
       cua.set(level, canvas);
-      nong.kem(img, canvas);
+      nong.kem(img, canvas.canvas ?? canvas);
     }
     return cua.get(level);
   }
@@ -226,7 +228,8 @@ export function createPainter(g, makeCanvas) {
         const ring = ringOf(img, pad);
         g.drawImage(ring, X(box.x0 - pad * unit), Y(box.y0 - pad * unit), ring.width * unit * k, ring.height * unit * k);
       }
-      g.drawImage(nong(tinted(img, night)), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
+      const anh = tinted(img, night);
+      dan(g, anh.manh ? anh : nong(anh), X(box.x0), Y(box.y0), (box.x1 - box.x0) * k, (box.y1 - box.y0) * k);
       g.globalAlpha = moCu;
     },
     // Hộp { x, z, w, d, rotDeg } cao h: hai mặt bên thấy được rồi tới mặt trên. poly là đáy ngược chiều kim đồng hồ.

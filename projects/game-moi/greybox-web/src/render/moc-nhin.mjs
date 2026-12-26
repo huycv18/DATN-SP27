@@ -19,7 +19,11 @@ export function sightAt(s, f, cx, cz, time = 0) {
 }
 
 /** Độ rõ của bóng theo con thật gần nhất, tính ở chỗ mắt nhìn thấy bóng. */
-export const roBong = (p, that) => Math.max(0, Math.min(1, (Math.min(...that.map((c) => Math.hypot(c.x - p.x, c.z - p.z)), Infinity) - 6) / 2));
+export function roBong(p, that) {
+  let gan = Infinity;
+  for (let i = 0; i < that.length; i++) { const dx = that[i].x - p.x, dz = that[i].z - p.z; gan = Math.min(gan, dx * dx + dz * dz); }
+  return Math.max(0, Math.min(1, (Math.sqrt(gan) - 6) / 2));
+}
 
 // Đàn bơi ngang ở lớp sâu (đợt 26, phần C): mỗi ô 22 u một đàn, bơi hết ô thì mờ đi rồi vòng lại. Trung bình mỗi màn một đến hai đàn cho cả hai lớp.
 const O_DAN = 22;
@@ -121,9 +125,10 @@ export function createSights({ makeCanvas, findImage, bake, calm }) {
         if (!b) baked.set(key, b = silhouette({ contentId: d.loai, w }, { ...profile, ...SANG_DAN[lop] }));
         g.globalAlpha = d.ro * roBong(cam.toWorld(x0, p.y), that);
         if (g.globalAlpha <= 0.01) { g.globalAlpha = 1; continue; }
-        for (const [a, c, pha] of d.con) {
+        for (let i = 0; i < d.con.length; i++) {
+          const con = d.con[i];
           // Không save() cho từng con: mỗi lần để lại một bản trạng thái chờ dọn, tích lại hàng trăm MB (GD-129).
-          const [cx, cy] = [x0 + a * u, p.y + (c + Math.sin(timeOf(time) * 1.6 + pha * 6.3) * 0.07) * u];
+          const cx = x0 + con[0] * u, cy = p.y + (con[1] + Math.sin(timeOf(time) * 1.6 + con[2] * 6.3) * 0.07) * u;
           if (d.chieu <= 0) { g.drawImage(b.canvas, cx - b.ox * k, cy - b.oy * k, b.w * k, b.h * k); continue; }
           g.translate(cx, cy);
           g.scale(-1, 1); // hình gốc quay sang trái

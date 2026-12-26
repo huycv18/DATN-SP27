@@ -326,3 +326,36 @@ test('hàng chờ chung: mỗi khung không quá hạn, việc gấp làm trư�
   assert.equal(nhat.at(-1), 'kế');
   assert.equal(createHang({ khung: () => null }).lam(() => 5), 5);
 });
+
+test('tách hình theo khe trống: đủ mọi điểm có nét, mảnh không chồng nhau, trên tờ gọn cũng không', async () => {
+  const { danhDau, soCot, tachHinh } = await import('../src/render/ghep-hinh.mjs');
+  const { createRng } = await import('../src/core/rng.mjs');
+  const r = createRng(7);
+  let tach = 0;
+  for (let lan = 0; lan < 60; lan++) {
+    const [rong, cao] = [40 + r.int(500), 40 + r.int(500)];
+    const diem = new Uint32Array(rong * cao);
+    for (let k = 0; k < 1 + r.int(9); k++) { // vài mảng chữ nhật rời nhau, có cái chạm mép
+      const [x, y, w, h] = [r.int(rong), r.int(cao), 1 + r.int(90), 1 + r.int(90)];
+      for (let j = y; j < Math.min(cao, y + h); j++) for (let i = x; i < Math.min(rong, x + w); i++) diem[j * rong + i] = 0x40000001 + lan;
+    }
+    const cot = soCot(rong);
+    const co = new Uint8Array(cot * Math.ceil(cao / 16));
+    for (let y = 0; y < cao; y += 100) danhDau(co, cot, diem.subarray(y * rong, Math.min(cao, y + 100) * rong), rong, y);
+    const to = tachHinh(co, rong, cao);
+    if (!to) continue;
+    tach++;
+    const [phu, tren] = [new Uint8Array(rong * cao), new Uint8Array(to.rong * to.cao)];
+    for (const [sx, sy, w, h, x, y] of to.manh) {
+      assert.ok(x >= 0 && y >= 0 && x + w <= rong && y + h <= cao && sx + w <= to.rong && sy + h <= to.cao);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        assert.equal(tren[(sy + j) * to.rong + sx + i]++, 0, 'chồng trên tờ gọn');
+        const p = (y + j) * rong + x + i;
+        if (diem[p]) assert.equal(phu[p]++, 0, 'một điểm vẽ hai lần');
+        else phu[p] = 1;
+      }
+    }
+    for (let p = 0; p < diem.length; p++) if (diem[p]) assert.ok(phu[p], 'sót điểm có nét');
+  }
+  assert.ok(tach > 20, `chỉ ${tach} hình được tách`);
+});

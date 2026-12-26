@@ -28,7 +28,7 @@ import { createCanh } from './canh.mjs';
 import { createCuon } from './cuon.mjs';
 import { nong } from './nong.mjs';
 import { createPhuNap } from './phu-nap.mjs';
-import { createKhongGian, vaoTrong } from './khong-gian.mjs';
+import { createKhongGian, sauNhat, vaoTrong } from './khong-gian.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
@@ -629,7 +629,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     };
     const around = (x, z, r) => footprint({ shape: 'circle', x, z, r }, 8);
     // Vật nhỏ ở xa khung hình thì bỏ qua trước khi tính gì khác. Chừa 8 u cho hình to hơn va chạm và cho bóng rơi xuống lớp sâu.
-    const gan = (x, z) => { const [a, b, m] = [P.X(x, z), P.Y(x, z), 8 * PX_PER_U]; return visible({ x0: a - m, x1: a + m, y0: b - m, y1: b + m }); };
+    const hopGan = { x0: 0, x1: 0, y0: 0, y1: 0 }; // dùng lại một hộp, hàm này chạy cho mọi vật trên map
+    const gan = (x, z) => { const a = P.X(x, z), b = P.Y(x, z), m = 8 * PX_PER_U; hopGan.x0 = a - m; hopGan.x1 = a + m; hopGan.y0 = b - m; hopGan.y1 = b + m; return visible(hopGan); };
     const troiCua = (ho, id, x, z) => ({ dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, id, x, z, time) });
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
@@ -719,6 +720,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
     const deco = (key, id, x, z, r = 0.4, h = 1, extra = {}, state = null) => {
+      if (r < 2 && !gan(x, z)) return; // Rạn vụn là cụm to thì để khung hình của nó quyết định
       const entry = findImage([key], { id, state });
       if (!entry) return;
       const picture = spriteBox(entry, ...basePoint(x, z, 0, P), 1);
@@ -949,7 +951,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const k = Math.max(0, Math.min(1, (22 - Math.hypot(cam.x - map.spawn.x, cam.z - map.spawn.z)) / 16));
     const ben = k * k * (3 - 2 * k);
     let gan = null;
-    if (ben < 1) for (const [i, v] of cacVung().entries()) { const sau = Math.max(...v.vong.map((w) => vaoTrong(w, cam.x, cam.z))); if (!gan || sau > gan[1]) gan = [`VG${i + 1}`, sau]; }
+    if (ben < 1) for (const [i, v] of cacVung().entries()) { const sau = sauNhat(v.vong, cam.x, cam.z); if (!gan || sau > gan[1]) gan = [`VG${i + 1}`, sau]; }
     // Vào lòng The Keel thì nhường dần cho ánh sáng ở đó: tính theo khoảng cách ngang tới trục tàu, 24 u là chưa, 14 u là hết.
     const b = map.belly;
     let trong = 0;
@@ -1169,6 +1171,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       raiNay = canhNay && !phongNay ? canh.vung(cam, [...canhNay.nen, ...canhNay.khac], cacVung()) : 1;
       if (canhNay) canh.chon(cam, [...canhNay.nen, ...canhNay.che, ...canhNay.khac], P, visible);
       nhipBoss(time);
+      // Chỉ vẽ hazard ở quanh màn. Đường đi của mảnh trôi nằm giữa điểm đầu và điểm cuối.
+      const LE_HZ = 8 * PX_PER_U;
+      const hzGan = hazards.filter((h) => {
+        const [ax, az, bx, bz] = h.startX === undefined ? [h.x, h.z, h.x, h.z] : [h.startX, h.startZ, h.endX, h.endZ];
+        const [x0, y0, x1, y1] = [P.X(ax, az), P.Y(ax, az), P.X(bx, bz), P.Y(bx, bz)];
+        return visible({ x0: Math.min(x0, x1) - LE_HZ, x1: Math.max(x0, x1) + LE_HZ, y0: Math.min(y0, y1) - LE_HZ, y1: Math.max(y0, y1) + LE_HZ });
+      });
       const { items, casters, self, duoiTranh } = c.map ? sceneItems(view, c, visible) : { items: [], casters: [], self: null, duoiTranh: [] };
 
       painter.formula = images?.formula ?? null;
@@ -1243,7 +1252,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const attacks = ctx.game ? attacksOf(ctx) : [];
       if (ctx.game) trongPhong(cam, ctx.boss, 0, () => drawAttackFill(g, cam, attacks, itNhay() ? 0 : time)); // 0: đậm đều, không nhịp
       dungCu.veDuoi(g, cam, time); // vạch báo đòn và tia điện nằm trên nền vùng báo
-      for (const h of hazards) {
+      for (const h of hzGan) {
         const kind = hazardKind(h);
         const entry = kind === 'H01' ? null : findImage([h.id, h.type], { types: ['floor'] });
         if (entry) {
@@ -1320,7 +1329,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }
 
-      for (const h of hazards) drawHazardOutline(g, cam, h, time, itNhay());
+      for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);

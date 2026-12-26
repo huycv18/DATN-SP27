@@ -2,46 +2,77 @@
 // tính theo MB, đầy thì thả hình lâu không vẽ. Để trình duyệt tự lo thì nó giải nén lại ngay trong khung vẽ, phòng Cinder từng khựng tới 0,8 giây.
 import { chatLuong } from '../data/cai-dat.mjs';
 import { hang } from '../core/hang-cho.mjs';
+import { tungPhan } from '../core/tung-phan.mjs';
+import { danhDau, lienLai, soCot, tachHinh } from './ghep-hinh.mjs';
 
 const TRAN = { nhe: 150e6, vua: 330e6, dep: 330e6 }; // byte, theo Chất lượng hình
 const NGHI = 1500; // ms không vẽ tới mới được thả
 const NHO = 64 * 64; // px, hình nhỏ hơn thì để trình duyệt lo
 
+// Uint8Array.from kèm hàm đổi chậm hơn chục lần, mà việc này chạy trên luồng chính.
+function giaiMa(chu) {
+  const s = atob(chu);
+  const ra = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) ra[i] = s.charCodeAt(i);
+  return ra;
+}
+// Trả ngay vùng nhớ của một dải đã chép xong. Để trình duyệt tự dọn thì mỗi chuyến đọng lại 200 tới 300 MB (GD-130).
+const tra = (diem) => { diem.data.buffer.transfer?.(0); };
+
 // createImageBitmap nhận thẳng thẻ img thì giải nén ngay trên luồng chính, đúng cú khựng đang tránh. Đưa file cho nó thì nó làm ở luồng nền.
 async function tuFile(img) {
   const src = img.tai ? await img.tai() : img.src;
   const [, kieu, chu] = /^data:([^;,]+);base64,(.*)$/s.exec(src) ?? []; // bản Artifact giữ hình trong chữ
-  const file = chu ? new Blob([Uint8Array.from(atob(chu), (c) => c.charCodeAt(0))], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
+  const file = chu ? new Blob([giaiMa(chu)], { type: kieu }) : await (await fetch(src, { cache: 'force-cache' })).blob();
   // Nhẹ máy: hình cảnh còn nửa cỡ mỗi chiều, bộ nhớ còn một phần tư. Chỉ hình bối cảnh, vì khung của nó tính theo cỡ gốc trong bảng.
   const nho = img.tai && chatLuong() === 'nhe' && { resizeWidth: Math.ceil(img.width / 2), resizeHeight: Math.ceil(img.height / 2), resizeQuality: 'high' };
-  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)));
+  return lenCard(await (nho ? createImageBitmap(file, nho) : createImageBitmap(file)), img.tach);
 }
 
 // ImageBitmap vẽ thẳng thì Edge giữ ba bản: bộ nhớ trang, vùng chuyển sang card và card, 200 MB hình tốn hơn 600 MB.
 // Chép điểm ảnh vào một canvas thì chỉ còn bản trên card. Làm từng dải qua hàng chờ chung, để không khựng khung vẽ.
 const DAI = 128; // px cao mỗi dải
 let nhap = null;
-const lenCard = (ban) => new Promise((ok, hong) => {
-  const canvas = Object.assign(document.createElement('canvas'), { width: ban.width, height: ban.height });
-  const g = canvas.getContext('2d');
-  nhap ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  let y = 0;
+const lenCard = (ban, tach) => new Promise((ok, hong) => {
+  const viec = tungPhan(chep(ban, tach));
   hang.xep(() => {
-    try {
-      const cao = Math.min(DAI, ban.height - y);
-      nhap.canvas.width = ban.width; // đổi cỡ cũng là xóa sạch
-      nhap.canvas.height = cao;
-      nhap.drawImage(ban, 0, -y);
-      g.putImageData(nhap.getImageData(0, 0, ban.width, cao), 0, y);
-    } catch (e) { hong(e); return false; } // một hình hỏng không chặn các hình sau
-    y += DAI;
-    if (y < ban.height) return true;
-    ban.close();
-    canvas.close = () => { canvas.width = canvas.height = 0; };
-    ok(canvas);
+    try { if (viec.tiep()) return true; ok(viec.het()); } catch (e) { hong(e); } // một hình hỏng không chặn các hình sau
     return false;
   }, { gap: true });
 });
+// tach: hình có thể trống nhiều thì đọc hết các dải trước, bỏ phần trống rồi mới chép.
+function* chep(ban, tach) {
+  const { width, height } = ban;
+  const canvas = document.createElement('canvas');
+  const close = () => { canvas.width = canvas.height = 0; };
+  const mo = (rong, cao) => { canvas.width = rong; canvas.height = cao; return canvas.getContext('2d'); };
+  let g = tach ? null : mo(width, height);
+  const cot = soCot(width);
+  const co = tach && new Uint8Array(cot * soCot(height));
+  const dai = [];
+  nhap ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  for (let y = 0; y < height; y += DAI) {
+    const cao = Math.min(DAI, height - y);
+    nhap.canvas.width = width; // đổi cỡ cũng là xóa sạch
+    nhap.canvas.height = cao;
+    nhap.drawImage(ban, 0, -y);
+    const diem = nhap.getImageData(0, 0, width, cao);
+    if (tach) { danhDau(co, cot, new Uint32Array(diem.data.buffer), width, y); dai.push([y, cao, diem]); } else { g.putImageData(diem, 0, y); tra(diem); }
+    yield;
+  }
+  ban.close();
+  if (!tach) return Object.assign(canvas, { close });
+  const to = tachHinh(co, width, height) ?? { rong: width, cao: height, manh: [[0, 0, width, height, 0, 0]] };
+  g = mo(to.rong, to.cao);
+  for (const [sx, sy, w, h, x, y] of to.manh) {
+    for (const [y0, cao, diem] of dai) {
+      const [tren, duoi] = [Math.max(y, y0), Math.min(y + h, y0 + cao)];
+      if (tren < duoi) { g.putImageData(diem, sx - x, sy - y + y0, x, tren - y0, w, duoi - tren); yield; }
+    }
+  }
+  for (const [, , diem] of dai) tra(diem);
+  return { width, height, canvas, manh: to.manh, close };
+}
 
 /** tao: hàm ra bản giải nén. Trình duyệt không có thì mọi hình vẽ như cũ. trong: hình rỗng để dán thay hình chưa giải nén xong. */
 export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHinh = (img) => !!img?.tai || (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement),
@@ -64,8 +95,10 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       bo(img, o);
     }
   };
+  let ca = null; // tờ dùng chung để ghép lại một hình đã bỏ chỗ trống, chỉ giữ tới lần gọi sau
   /** Hình để dán: bản giải nén khi đã có, chưa có thì hình gốc và xin làm ngay. */
   function nong(img) {
+    if (img?.manh) return lienLai(img, ca ??= document.createElement('canvas'));
     if (!tao || !laHinh(img) || (img.width * img.height < NHO && !img.tai)) return img;
     const nay = gio();
     let o = kho.get(img);
@@ -79,11 +112,12 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     tong += o.byte;
     don(nay);
     tao(img).then((ban) => { if (o.bo) ban.close?.(); else {
-      const that = ban.width * ban.height * 4;
-      if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy nhỏ hơn cỡ gốc
+      const { width, height } = ban.canvas ?? ban;
+      const that = width * height * 4;
+      if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy và bản bỏ chỗ trống nhỏ hơn cỡ gốc
       o.ban = ban;
       cuaBan.set(ban, o);
-      ban.addEventListener?.('contextlost', () => bo(img, o)); // card khởi động lại thì canvas trắng, làm lại từ file
+      (ban.canvas ?? ban).addEventListener?.('contextlost', () => bo(img, o)); // card khởi động lại thì canvas trắng, làm lại từ file
     } }, () => {
       o.hong = true; // thẻ img thì vẽ hình gốc, hình chưa tải thì để trống rồi 5 giây sau thử lại
       if (img.tai) setTimeout(() => bo(img, o), 5000);
@@ -91,7 +125,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     return img;
   }
   /** Đang giải nén dở. Việc làm trước được thì chờ, đừng vẽ hình gốc. */
-  nong.cho = (img) => { if (nong.laTrong(img)) return true; nong(img); const o = kho.get(img); return !!o && !o.ban && !o.hong; };
+  nong.cho = (img) => { if (nong.laTrong(img)) return true; if (img?.manh) return false; nong(img); const o = kho.get(img); return !!o && !o.ban && !o.hong; };
   /** Như nong() nhưng chưa xong thì trả hình rỗng, không bao giờ bắt trình duyệt giải nén trong khung vẽ. */
   nong.lay = (img) => {
     const r = nong(img);

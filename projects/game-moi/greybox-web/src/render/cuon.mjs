@@ -1,6 +1,7 @@
 // Tấm đệm cuộn cho lớp cảnh đứng yên khi trình duyệt vẽ bằng CPU (GD-130). Vẽ lại cả lớp mỗi khung tốn hơn 10 ms.
 // Ở đây giữ lớp đã ghép trong một canvas cỡ màn, camera đi thì dịch tấm đó và chỉ vẽ dải mép mới lộ.
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { dan } from './ghep-hinh.mjs';
 
 /** Các dải phải vẽ khi tấm W x H dịch (dx, dy) px: [x, y, w, h]. Dịch quá nửa tấm thì vẽ lại cả tấm. */
 export function daiMoi(dx, dy, W, H) {
@@ -44,7 +45,7 @@ export function createCuon({ makeCanvas }) {
           const [x0, y0, x1, y1] = [box.x0 * s - px + W / 2, box.y0 * s - py + H / 2, box.x1 * s - px + W / 2, box.y1 * s - py + H / 2];
           if (x1 <= a || y1 <= b || x0 >= a + w || y0 >= b + h) continue;
           if (trong(img)) { o.thieu = true; continue; }
-          o.c.drawImage(img, x0, y0, x1 - x0, y1 - y0);
+          dan(o.c, img, x0, y0, x1 - x0, y1 - y0);
         }
         o.c.restore();
       }

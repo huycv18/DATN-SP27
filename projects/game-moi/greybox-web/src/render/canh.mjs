@@ -5,8 +5,9 @@ import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf, soanDecor } from './lop.mjs';
 import { mayCham, mucDen } from '../data/cai-dat.mjs';
 import { createCuon } from './cuon.mjs';
-import { vaoTrong } from './khong-gian.mjs';
+import { sauNhat } from './khong-gian.mjs';
 import { nong } from './nong.mjs';
+import { dan } from './ghep-hinh.mjs';
 import { hang } from '../core/hang-cho.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
@@ -19,7 +20,7 @@ export function theoVung(ds, vung, x, z) {
   let rai = 0;
   const co = new Set(ds.map((d) => d.entry.room.id));
   for (const [i, v] of vung.entries()) {
-    const sau = Math.max(...v.vong.map((w) => vaoTrong(w, x, z)));
+    const sau = sauNhat(v.vong, x, z);
     if (co.has(`VG${i + 1}`)) tranh.set(`VG${i + 1}`, kep01((sau + 8) / 4));
     else rai = Math.max(rai, kep01(0.5 + sau / 16));
   }
@@ -82,6 +83,9 @@ const NHIP_XIN = 10; // khung, xin một lần là đủ, kho giữ hình 1,5 gi
 export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: taoCanvas = null }) {
   // Map chuyến kế vừa dựng xong ở trạm: rải luôn lớp nền của nó.
   ctx.events?.on('map:soan-xong', ({ map }) => hang.xep(() => soanDecor(ctx.data, map, ctx.rng, ctx.params)));
+  // Số của các lớp, tính một lần cho mỗi khung.
+  let lopNho = { khung: -1, so: null };
+  const soLop = () => (lopNho.khung === khungSo ? lopNho : (lopNho = { khung: khungSo, so: profilesOf(ctx.data, ctx.params) })).so;
   let duoc = new Set();
   let khoHinh = null;
   const dang = (entry, time) => dangLuc(itNhay() ? { ...entry.room, chop: null } : entry.room, time, !calm() && duoc.has(`${entry.room.id}|${entry.room.mon}`));
@@ -126,7 +130,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   const ve = (cam, ds, P, { time = 0, che = null, gom = null } = {}) => {
     const k = cam.scale();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
-    const prof = profilesOf(ctx.data, ctx.params);
+    const prof = soLop();
     for (const { entry, box } of ds) {
       const { lop, tam, id } = entry.room;
       const mo = tranhVung.get(id) ?? 1;
@@ -147,8 +151,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       }
       if (!img || nong.laTrong(img)) continue; // chưa giải nén xong thì để nền tối, không khựng
       g.globalAlpha = (che && che.x > x && che.x < x + w && che.y > y && che.y < y + h ? 0.55 : 1) * mo;
-      if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => g.drawImage(img, x, y, w, h));
-      else g.drawImage(img, x, y, w, h);
+      if (goc) quayQuanh(x + w / 2, y + h / 2, goc, entry.room.quay[1], () => dan(g, img, x, y, w, h));
+      else dan(g, img, x, y, w, h);
     }
     g.globalAlpha = 1;
   };
@@ -169,7 +173,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   const tranhTat = (id) => tranhVung.get(id) === 0; // vùng đang tắt hẳn thì khoan nạp
   function amTruoc(cam, ds, P) {
     const k = cam.scale();
-    const prof = profilesOf(ctx.data, ctx.params);
+    const prof = soLop();
     const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     for (const { entry, box } of ds) {
       const { lop, tam } = entry.room ?? {};
@@ -233,7 +237,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     /** Một lớp sâu, vẽ ngay sau các mảnh rải cùng lớp. */
     sau(cam, ds, P, ban, lop, time) {
       if (ban !== banCu) { nuong.clear(); nangNuong = 0; banCu = ban; }
-      const f = profilesOf(ctx.data, ctx.params)[lop]?.Parallax ?? 1;
+      const f = soLop()[lop]?.Parallax ?? 1;
       const gom = mayCham() && taoCanvas ? [] : null;
       const lopNay = loc(ds, lop);
       if (!gom) { ve(cam, lopNay, P, { time }); return; }

@@ -25,14 +25,20 @@ export function vaoTrong(vong, x, z) {
   let trong = false;
   let gan = Infinity;
   for (let i = 0, j = vong.length - 1; i < vong.length; j = i++) {
-    const [ax, az] = vong[i];
-    const [bx, bz] = vong[j];
+    const ax = vong[i][0], az = vong[i][1], bx = vong[j][0], bz = vong[j][1]; // không tách mảng: hàm này chạy cả nghìn lượt mỗi khung
     if ((az > z) !== (bz > z) && x < ((bx - ax) * (z - az)) / (bz - az) + ax) trong = !trong;
-    const [dx, dz] = [bx - ax, bz - az];
+    const dx = bx - ax, dz = bz - az;
     const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
-    gan = Math.min(gan, Math.hypot(x - ax - dx * t, z - az - dz * t));
+    const ex = x - ax - dx * t, ez = z - az - dz * t;
+    gan = Math.min(gan, ex * ex + ez * ez);
   }
-  return trong ? gan : -gan;
+  return trong ? Math.sqrt(gan) : -Math.sqrt(gan);
+}
+/** Sâu nhất trong các vòng của một vùng. */
+export function sauNhat(cacVong, x, z) {
+  let sau = -Infinity;
+  for (let i = 0; i < cacVong.length; i++) sau = Math.max(sau, vaoTrong(cacVong[i], x, z));
+  return sau;
 }
 
 /** Pha màu vùng vào một màu nền. vung: [{ ten, vong }], sac: SpaceZoneTint. */
@@ -41,7 +47,7 @@ export function phaVung(mau, vung, sac, x, z) {
   for (const v of vung) {
     const s = sac.find((r) => r.ZoneName === v.ten);
     if (!s) continue;
-    const sau = Math.max(...v.vong.map((w) => vaoTrong(w, x, z)));
+    const sau = sauNhat(v.vong, x, z);
     const w = Math.max(0, Math.min(1, 0.5 + sau / RANH));
     if (w) ra = mix(ra, s.TintColor, (w * s.TintPercent) / 100);
   }
