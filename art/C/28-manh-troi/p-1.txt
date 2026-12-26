@@ -1,0 +1,21 @@
+Draw a game asset sheet with exactly six separate small pieces of spaceship wreckage drifting in space, arranged in a loose grid of three columns and two rows. Landscape image. The attached pictures are the big wrecked ship that these pieces broke off from.
+
+The six pieces:
+Top left: a torn piece of curved hull plating, two or three panels wide, with one broad faded burnt-orange stripe painted across it and jagged torn edges. The largest piece.
+Top middle: a short broken length of square lattice truss beam, thick bars, both ends snapped and bent.
+Top right: a snapped length of thick pipe with one elbow and one wide flange ring, a dark hollow visible at the broken end.
+Bottom left: a round hatch lid lying free, thick disc with a raised rim, a cross-shaped handle in the middle and one bent hinge arm.
+Bottom middle: a heavy rectangular window frame with rounded corners, a bit bent, holding big jagged shards of dark opaque indigo glass, the hole in the middle showing the flat background.
+Bottom right: a cracked solar panel, dark dull indigo cells with a coarse grid, one corner broken off, thick mauve frame with a stub of its mounting arm.
+
+Drawing style: copy the attached pictures exactly, as if the same artist drew these on the same day. Dark navy ink outline of even medium weight around every shape, thin dashed seam lines and a few small rivets on metal, flat cel shading in two or three tones, faint paper grain. Colours are the muted mauve grey, dusty purple and dark indigo of the attached pictures, a little darker and duller than they are. Torn metal edges are thin jagged lips with a narrow stain of rusty burnt orange, as in the attached pictures.
+
+View: high three-quarter view looking down from above, like the attached pictures. Every piece shows its top surface and part of its thick side edge, so it reads as a solid heavy object. The pieces are adrift and tumbling slowly: each one is tilted and turned a different way. None is seen flat from the front, none lies level, none is parallel to the image border.
+
+Shapes: chunky, compact, simple. Each piece must be recognisable from its silhouette alone when it is only 60 pixels wide. Far fewer small details than the attached pictures: big clean planes, only a few seams and rivets.
+
+Lighting: soft, even, no strong light direction, no cast shadows, no glow, no lamps, no lit screens, no bright rim light, no highlights near white. Nothing white, nothing ivory, nothing turquoise, teal, cyan or green in the pieces.
+
+Every piece is completely opaque and solid. Glass and solar cells are painted as dark opaque surfaces, nothing is see-through.
+
+Background: one perfectly flat solid green #00C83C everywhere, also inside the gaps and holes of the pieces. Leave wide empty green space around each piece. Pieces never touch, never overlap, and stay fully inside the image. No text, no letters, no numbers, no people, no small loose crumbs floating around.

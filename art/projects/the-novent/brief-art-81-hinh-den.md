@@ -35,3 +35,24 @@ Art Lead viết 2026-12-26. Đề gốc, đọc hết trước: `projects/game-m
 ## Giao
 
 Báo Art Lead: bảng bộ nhớ, danh sách hình giữ nguyên, danh sách quá cỡ, ảnh ghép và ảnh hiệu số. Ảnh để ở `art/C/27-hinh-den/`. Chưa commit.
+
+## Đang dừng (26/12, Lead dừng sau bản 121)
+
+**Đã xong:** công cụ `tools/canh/thu_den.py` và hai cờ `--den-nua-co`, `--ra` trong `xuat.mjs`, mặc định tắt. Tự kiểm đạt. Danh sách quá cỡ `art/C/27-hinh-den/qua-co.tsv`.
+
+**Số đã có:**
+
+| Đo | Kết quả |
+|---|---|
+| Thử bốn phòng trạm | 58,3 MB còn 13,3 MB, 7 trên 44 món giữ cỡ cũ |
+| Tắt cờ | Hai phòng thử ra giống hệt từng byte |
+| Hình sàn, vách, vật quá cỡ | 87 hình, xuất lại chỉ bớt khoảng 33 trên 1.155 MB |
+
+**Chưa làm:** chạy cả 291 hình, ảnh ghép và ảnh hiệu số ở C2, C7, HUB, xuất thật vào `anh/`.
+
+**Bước kế khi mở lại:**
+1. Dev 5 đo trước xem bộ nhớ lúc chơi giảm bao nhiêu. Game đã tự bỏ ô trống của hình đèn lúc nạp, nên mức giảm thật có thể nhỏ hơn số cộng mọi hình trong đề. Giảm ít thì bỏ việc này.
+2. Đáng làm thì chạy cả loạt lúc hai Dev không đo: `python -X utf8 tools/canh/thu_den.py thu <thư mục ra>`, rồi dựng ảnh so.
+3. GDM duyệt ảnh, xuất thật từ file gốc.
+
+Bản thử nằm ở `projects/game-moi/thu/`, ngoài repo, 2,7 MB.

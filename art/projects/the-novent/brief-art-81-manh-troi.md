@@ -42,3 +42,15 @@ Tên file còn số 81 vì phiên vẽ đang đọc, mã đúng là ART-82. Art 
 - Nhìn nửa giây phân biệt được mảnh trôi với vật nhặt và vật cản.
 - Đặt trên boong vg1, vg2 thì cùng nét, cùng họ màu, nhưng vẫn tách được khỏi boong, kể cả đêm khu Giữa.
 - Không mảnh nào trong mờ.
+
+## Đang dừng (26/12, Lead dừng sau bản 121)
+
+**Đã xong:** đủ 16 mảnh đã vẽ, tách nền, 229 KB, mở ra 4,7 MB. Art Lead soi trên cảnh thật, đạt. Tờ duyệt `art/C/28-manh-troi/to-duyet.png` và `to-16.png`. Hình ở `art/C/28-manh-troi/xuat/`. Tờ băng dùng `gpt-3b.png`, bản `gpt-3.png` bỏ vì băng giống đá.
+
+**Chưa làm:** GDM và Lead chưa duyệt, chưa vào game.
+
+**Bước kế khi mở lại:**
+1. GDM duyệt `to-duyet.png`.
+2. Chép 16 webp vào `greybox-web/anh/` kèm bảng khai.
+3. Dev sửa ba chỗ trong `render.mjs`: ban đêm mảnh đang bị làm tối hai lần, bỏ một lần. Bỏ lớp phủ xanh. Vẽ theo cỡ thật của hình. Không bỏ lần làm tối thừa thì đêm khu Giữa gần như không thấy mảnh, xem hàng cuối của tờ duyệt.
+4. Sửa mã cũ ART-81 còn ghi trong tiêu đề `to-16.png` và đầu `cat_troi.py`.
