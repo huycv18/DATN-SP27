@@ -394,7 +394,7 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 |---|---|
 | Luật | `cot-truyen.md` 2.1 (luật 6, 8, 14, 16, 18, 19, 21), bảng "Thoại cảnh chương 1" |
 | Mã web | `src/data/thoai.mjs` (`CANH`, `NOI`, `BONG_BONG`, `cauNoi`), `src/game/index.mjs` (`datMoc`, `xongCanh`), `src/ui/man/thoai.mjs`, chân dung `src/ui/hinh-vat.mjs` |
-| Số | Chữ: `strings/strings.tsv` (mã `VO_*`, `NOI_*`). Nét mặt theo câu nằm trong mã (`MAT`) |
+| Số | Chữ web đọc từ `src/data/thoai.mjs`, bảng nguồn là `strings/strings.tsv` (mã `VO_*`, `NOI_*`, còn thiếu 5 mã, xem `dev-4-bay.md`). Nét mặt theo câu nằm trong mã (`MAT`) |
 | Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
 | Phải làm | Hàng chờ cảnh trong bản lưu, hộp thoại, lời theo trạng thái, giọng đọc theo mã câu |
 | Co-op | Host nắm mốc. Mỗi người chơi có hàng chờ cảnh riêng và xem mỗi cảnh nhiều nhất một lần (luật 19) |
@@ -461,3 +461,444 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 Câu chữ từng mã lấy nguyên văn từ `strings.tsv` (tối đa 40 ký tự). Ô `{move}`, `{interact}`... đổi thành ô phím lúc vẽ.
 
 Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn (hạt giống 47) để đủ chỗ học từng thao tác. Số này chỉ đúng với bộ ghép map của web, Unity phải chọn hạt giống của mình.
+
+## UI: mọi màn
+
+**Làm gì:** mọi màn, HUD và lớp phụ người chơi nhìn thấy, kèm phím và chữ.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `gdd/he-thong/ux-ui.md` 2.1 tới 2.14, `ban-giao/ui-concept/ux-tung-man.md` |
+| Mã web | `src/ui/`, `src/tools/tram.mjs` (`moHinhTram`), `src/tools/index.mjs` (`capNhatDung`), `src/tram/hud.mjs`, `src/render/cang-hud.mjs` |
+| Số | Màu, cỡ chữ: `src/ui/mau.mjs`. Hình khung: `anh/ui/khai-bao-ui*.json` |
+| Unity đang có | khung UI panel (theo `briefs/dot54-ban-giao-unity.md`), từng màn thì chưa rõ |
+| Phải làm | Dựng các màn ở bảng tổng, đưa mọi chữ vào bảng chữ (web viết thẳng trong mã) |
+| Co-op | Mỗi máy tự vẽ, cài đặt theo máy. Từ 2 người không tạm dừng, menu ghi "Thời gian vẫn chạy" (C7, `ux-ui.md` 2.1 luật 3) |
+| Phép kiểm chép sang được | `test/ui.test.mjs`: "Kho: gộp mẫu theo loài và sao, sáu nhóm...", "HUD: tối đa ba thông báo một lúc...", "Cargo: gộp theo món...", "Bảng phím ở Cài đặt khớp phím mà game đang đọc" |
+| Web khác GDD | Web chỉ 1 người nên mọi màn đều dừng game, trừ Cargo, HUD và World Map lúc bay. Theo GDD khi co-op. Các chỗ lệch khác ở mục "Chưa rõ" cuối phần này |
+
+Nguồn là mã `greybox-web/src` ở commit 810fefe5. Đường dẫn trong bảng tính từ `src/`. Khung thiết kế 1920x1080, phóng theo chiều rộng khung game.
+
+Cách ghi chữ: `btn.*`, `title.*`, `lbl.*` là ID trong `strings/strings.tsv`. Giao diện không nạp `strings.tsv` lúc chạy, mọi chữ đang viết thẳng trong mã. ID ghi ở đây nghĩa là chữ trong mã trùng chuỗi đó. Chữ không có ID, hoặc khác chuỗi, ghi "mã".
+
+### 1. Bảng tổng
+| # | Mã UI | Tên | File | Điều kiện hiện | Mở / đóng | Đứng game |
+|---|---|---|---|---|---|---|
+| 1 | UI-01 | Màn mở đầu | ui/man/mo-dau.mjs | Chưa có ván, sau splash | tự mở / chọn thẻ | có |
+| 2 | UI-02 | Thế giới mới | ui/man/mo-dau.mjs | Bấm "Thế giới mới" hay "Bắt đầu" | nút / Esc | có |
+| 3 | UI-55 | Cách chơi | ui/man/mo-dau.mjs | Bấm "Cách chơi" ở UI-01 | nút / Esc | có |
+| 4 | UI-05 | Cảnh tỉnh dậy | ui/man/tinh-day.mjs | Đầu thế giới mới | tự mở / Esc hoặc bấm chuột | có |
+| 5 | UI-10 | HUD trạm | tram/hud.mjs, tram/ve.mjs | Ở trạm, không có màn nào đè | mặc định ở trạm | không |
+| 6 | UI-11 | Cửa khí | ui/man/cua-khi.mjs | E ở phòng Cửa khí | E / Esc | có |
+| 7 | UI-12 | Kho | ui/man/kho.mjs | Ở trạm | E ở phòng Kho, Tab / Esc | có |
+| 8 | UI-13 | Xưởng, tab Chế | ui/man/xuong.mjs | Khoang KH05 đã sửa | E / Esc | có |
+| 9 | UI-16 | Xưởng, tab Nâng cấp | ui/man/xuong.mjs | Như trên | tab / Esc | có |
+| 10 | UI-15 | Shop | ui/man/shop.mjs | Khoang KH06 đã sửa | E / Esc | có |
+| 11 | UI-17 | Sửa khoang | ui/man/khoang.mjs | E ở khoang hỏng | E / Esc | có |
+| 12 | UI-18 | Động cơ | ui/man/khoang.mjs | E ở phòng động cơ ENG1 | E / Esc | có |
+| 13 | UI-19 | Sổ tay | ui/man/so-tay.mjs | Ở trạm hoặc từ Tạm dừng | J / J, Esc | có |
+| 14 | UI-38 | Buổi tối | ui/man/buoi-toi.mjs | E ở Cảng đã sửa và mở phiên được | E / Esc | có |
+| 15 | UI-44 | Đi ngủ | ui/man/ngu.mjs | E ở Buồng ngủ đông | E / Esc | có |
+| 16 | UI-14 | Chuẩn bị bán | ui/man/chuan-bi-ban.mjs | Chọn "Giờ giao thương" ở UI-38 | nút / Esc | có |
+| 17 | UI-40 | HUD cảng | ui/man/cang.mjs | Đang phiên bán, không có màn đè | tự mở / hết phiên | không |
+| 18 | UI-46 | Bảng chẩn đoán | ui/man/cang.mjs | Làm dịch vụ Chẩn đoán | E / Esc | không |
+| 19 | UI-43 | Báo cáo phiên | ui/man/bao-cao.mjs | Phiên bán vừa hết | tự mở / Enter, Esc | có |
+| 20 | UI-30 | HUD ngoài không gian | ui/hud.mjs | Đang chuyến | tự mở | không |
+| 21 | UI-31 | Cargo | ui/man/cargo.mjs | Đang chuyến | Tab / Tab, Esc | không |
+| 22 | UI-33 | World Map | ui/man/ban-do.mjs, tools/ve.mjs | Trạm hoặc đang chuyến, không ở cảng | M / M, Esc | ở trạm có, đang chuyến không |
+| 23 | UI-35 | Chọn 1 món giữ | ui/man/ket-chuyen.mjs | Chuyến thất bại, có đồ (`g.pendingKeep`) | tự mở / chỉ bằng nút | có |
+| 24 | UI-36 | Kết quả chuyến | ui/man/ket-chuyen.mjs | Chuyến vừa kết thúc | tự mở / Enter | có |
+| 25 | UI-50 | Tạm dừng | ui/man/tam-dung.mjs | Esc khi đang chơi | Esc, Start / Esc | có |
+| 26 | UI-51 | Cài đặt | ui/man/cai-dat.mjs | Từ UI-01 hoặc UI-50 | nút / Esc | có |
+| 27 | UI-53 | Thoại | ui/man/thoai.mjs | Cảnh truyện đang chờ, hoặc nói với NPC | tự mở, E / Esc | có |
+| 28 | UI-54 | Hộp xác nhận | ui/bo.mjs (`xacNhan`) | Trước việc không hoàn tác | nút gọi / Esc | theo màn nền |
+| 29 | chưa có mã | Hết chương 1 | ui/man/het-chuong.mjs | Đạt mốc C1.9, chưa xem | tự mở / nút | có |
+
+Thứ tự ưu tiên khi nhiều điều kiện cùng đúng (`tools/tram.mjs`, `moHinhTram`), đúng trước thì thắng:
+
+Cài đặt, màn mở đầu (chưa có ván), tỉnh dậy, Sổ tay, Tạm dừng, chọn món giữ, đang chuyến (Cargo hoặc không màn), đang phiên bán (HUD cảng), báo cáo phiên, kết quả chuyến, cảnh truyện, hết chương, câu NPC, chuẩn bị bán, World Map, màn của phòng, HUD trạm.
+
+Đứng game tính ở `tools/index.mjs` (`capNhatDung`): mọi màn làm dừng, trừ Cargo và HUD trạm. Đang chuyến World Map không được tính là "màn" nên không dừng. Đang chơi mà cửa sổ mất focus hay đổi tab trình duyệt thì tự Tạm dừng.
+
+### 2. Từng màn
+#### UI-01 Màn mở đầu
+Nền là tranh Home, logo ảnh `the-novent-logo.png`, cột thẻ.
+
+| Thẻ hay nút | Phím | Việc | Khóa hay rỗng |
+|---|---|---|---|
+| "Chơi tiếp" (`btn.continue_world`) | Enter | Vào bản lưu. Dòng phụ "Ngày N, buổi X. Chương 1" (`lbl.save_summary`) | Chuyến dở: cảnh báo "Chuyến dở sẽ mất đồ và mất pha X" (`lbl.trip_open`) |
+| "Không đọc được bản lưu" (`err.save_read`) | - | Thẻ thay cho "Chơi tiếp" | Không bấm được. "Tạo thế giới mới sẽ ghi đè bản này" (`lbl.save_overwrite`) |
+| "Bắt đầu" (`btn.start`) | Enter | Sang UI-02 khi chưa có bản lưu | Dòng phụ `lbl.intro` |
+| "Thế giới mới" (`btn.new_world`) | - | Sang UI-02 | Chỉ hiện khi đã có bản lưu hoặc bản hỏng |
+| "Cách chơi" (`btn.howto`) | - | Sang UI-55 | |
+| "Bay thử" (mã) | - | Bay không lưu | Chỉ chế độ người thử |
+| "Cài đặt" (`btn.settings`) | - | Sang UI-51 | |
+- Thanh đáy: "↑ ↓ Chọn", "Enter Vào" (`hint.select`, `hint.enter`), góc "Demo chương 1" (`lbl.demo_tag`). Mũi tên không quay vòng ở màn này.
+- Trình duyệt tắt tăng tốc phần cứng thì có thêm dòng cảnh báo (mã): "Trình duyệt đang tắt tăng tốc phần cứng nên game chạy chậm".
+- Không có nút Thoát, không có Tham gia.
+
+#### UI-02 Thế giới mới
+| Phần | Nội dung |
+|---|---|
+| Tiêu đề | "Thế giới mới" (`btn.new_world`) |
+| Hai thẻ | "Việt ▽", "Niamh ◇". Bấm chuột chỉ chọn, Enter hoặc "Bắt đầu" mới vào |
+| Dòng phụ | "Hai người bay và làm việc như nhau." (`lbl.same_stats`) |
+| Thanh đáy | "← → Chọn", "Enter Bắt đầu", "Esc Quay lại" |
+| Đã có bản lưu | UI-54 "Ghi đè bản lưu cũ?" (mã), nút đỏ "Ghi đè" |
+
+#### UI-55 Cách chơi
+Khung trắng ngà, 8 dòng (mã). Dòng cuối "Cần bàn phím và chuột." (`lbl.need_kbm`). Esc quay lại.
+
+| Phím | Việc (mã) |
+|---|---|
+| W A S D | Bay |
+| Chuột trái | Dùng đồ đang cầm |
+| E | Nhặt, mở, về ở hành lang |
+| Shift, Space | Lướt nhanh, phanh |
+| F | Giữ: về ở Recall Beacon |
+| G | Giữ: dùng bình Oxy |
+| Tab, M | Túi đồ, bản đồ |
+| Esc | Tạm dừng |
+
+#### UI-05 Cảnh tỉnh dậy
+- Tranh toàn màn (chưa có tranh thì 4 buồng ngủ đông vẽ tạm), 2 câu radio `VO_EMB_01`, `VO_EMB_02` từ `data/thoai.mjs`.
+- Nút "Bỏ qua" (`btn.skip`), phím Esc. Bấm chuột chỗ bất kỳ cũng bỏ qua.
+- Hết cảnh hiện toast "Chương 1: Tỉnh dậy" (mã).
+
+#### UI-10 HUD trạm
+Trạm là cảnh đi lại trên canvas. WASD hoặc bấm chuột trái vào phòng để đi, E để dùng.
+
+| Khối | Nội dung |
+|---|---|
+| Đầu màn | "Station Ember", "Ngày N, pha X" (Sáng, Chiều, Tối, Ngủ), số Tally |
+| Nút | "Sổ tay" (J), "Kho" (Tab), "Bản đồ" (M), "Menu" (Esc). Bấm xong nút bỏ focus |
+| Mục tiêu | Một câu (mã), kèm tối đa 3 vật liệu còn thiếu và thông báo mốc |
+| Lỗi lưu | Dòng "▲ ..." |
+| Trong cảnh | Bảng tên phòng, huy hiệu "✕" hỏng, "✓" sửa được, "■" khóa, mũi tên "▼" ở phòng mục tiêu |
+
+Lời nhắc E trên đầu nhân vật (mã): "Ngủ", "Chế đồ", "Chuẩn bị ra ngoài", "Mở Kho", "Mua hàng", "Vào cảng", "Sửa Xưởng", "Sửa Liên lạc", "Sửa Khoang neo", "Sửa Động cơ", "Sửa Cảng", "Nói chuyện".
+
+Phòng (mã): "Buồng ngủ đông", "Kho", "Trung tâm kết nối", "Cửa khí", "Động cơ chính" và các khoang KH04 tới KH07. Khoang đã chạy mà chưa có màn riêng chỉ hiện toast "Lối vào Station Cinder đã mở" (KH04) hoặc "Đã lắp xong".
+
+Câu mục tiêu chính (mã, `mucTieuLuc`):
+- "Về buồng ngủ đông để qua ngày", "Đủ đồ rồi. Đi sửa X", "Tối: bán hàng, đi đêm hoặc đi ngủ"
+- "Ra cảng, giao đơn đầu cho Tikko", "Ngủ một giấc ngắn chờ cảng mở", "Ra Cửa khí kiếm đồ sửa Khoang neo"
+- "Vào Cinder, kéo buồng Ingrid về", "Ra ngoài kiếm đồ sửa Xưởng", "Vào Cinder, kéo buồng Linh về"
+- "Chế Bộ kích nguồn ở Xưởng", "Ra ngoài kiếm đồ chế Bộ kích nguồn", "Ra ngoài kiếm đồ sửa X"
+- "Mua Van tiết lưu ở Shop", "Kiếm Tally để mua Van tiết lưu", "Kiếm vật liệu lắp Động cơ"
+- "Hạ Scrapmaw, lấy lõi cho Động cơ", "Hết chương 1"
+
+#### UI-11 Cửa khí
+| Khối | Nội dung |
+|---|---|
+| Đầu | "Cửa khí" (`title.airlock`), "Chuẩn bị chuyến ngoài bãi vỡ" hoặc "Chuyến đêm" (mã) |
+| Trái "Trang bị" | Thẻ món, "✓ Đang đeo" hoặc "Chưa đeo". Rỗng: "Chưa có món nào ngoài Plasma Tether" |
+| Giữa | Nhân vật và 4 ô. Ô 1 ghi "cố định" (Plasma Tether), ô không có đồ ghi "Trống" |
+| Phải "Bộ đồ" | Oxy, Cargo kg, Tốc độ u/s, "Bình Oxy, kho còn N" với nút - và + |
+
+| Nút | Phím | Việc | Khóa |
+|---|---|---|---|
+| "Bản đồ" | M | Mở UI-33 đè lên | |
+| "Quay lại" (`btn.back`) | Esc | Về trạm | |
+| "Sẵn sàng" (`btn.ready`) hoặc "Đi đêm" (`btn.night`) | Enter | Vào chuyến | Hiện lý do dưới nút |
+| Ô 2 tới 4 | 1 tới 4 | Chọn ô để gắn đồ | "Ô 1 luôn là Plasma Tether" |
+
+#### UI-12 Kho
+- Đầu "Kho" (`title.storage`), nút "Đóng" (Esc).
+- Trái là nhóm: "Tất cả", Vật liệu, Linh kiện, Mẫu sống, Mẫu chết, Vật tư. Giữa là lưới ô. Phải là khung trắng chi tiết.
+- Chi tiết: "Đang có", "Mỗi đơn vị", "Dùng cho" (tối đa 4) hoặc "Chưa có công thức nào dùng". Bản thiết kế ghi "Bản thiết kế X".
+- Rỗng: "Kho chưa có gì. Ra ngoài nhặt về." (mã, khác `state.storage_empty` "Kho trống").
+
+#### UI-13 và UI-16 Xưởng
+Đầu "Xưởng" (`title.workshop`), "Đóng" (Esc). Hai tab "Chế" và "Nâng cấp" (`btn.craft`, `title.upgrade`).
+
+| Phần | Tab Chế | Tab Nâng cấp |
+|---|---|---|
+| Danh sách | "Đã có", "Đủ", "Đủ nếu tinh chế", "Thiếu", ổ khóa khi cần bản thiết kế | "Bình Oxy bộ đồ", "Cargo", "Thruster", "Vỏ bộ đồ". Trạng thái "Tối đa", "Đủ", "Thiếu", "Chưa có" |
+| Chi tiết | "Trong kho đang có N", vật liệu có/cần | Hình "Bậc 1 → Bậc 2", tác dụng, "Giá", "Đang có" |
+| Cột phải | "Số lượng" - giá trị + (tối đa 99), nút "Chế phần thiếu" (`btn.craft_missing`) | |
+| Nút chính | "Chế" | "Nâng cấp" (`btn.upgrade`) |
+- Rỗng: "Chưa có công thức mở". Nút -/+ chạm biên ghi "Ít nhất", "Tối đa".
+- Lý do khóa: "Cần sửa Xưởng", "Số lượng phải từ 1", "Đã có", "Cần bản thiết kế", "Trang bị chỉ chế một cái", "Không đủ vật liệu" (`err.no_material`), "Đã nâng", "Chưa có trang bị này", "Cần N Tally".
+- "Chế phần thiếu" mở UI-54 "Chế phần thiếu rồi chế X?" kèm "Tinh chế trước: ..." và "Nguyên liệu bị trừ: ...".
+- Toast: "X đã chế xong" (`toast.craft_done`), "Đã nâng X".
+
+#### UI-15 Shop
+- Đầu "Shop" (`title.shop`), "N Tally", "Đóng" (Esc). Danh sách xếp món cần cho truyện lên đầu, dòng phụ "Cần cho động cơ".
+- Dòng món: "Đã mua", "Hết hàng hôm nay" (`state.shop_sold`) hoặc "P Tally, còn N".
+- Chi tiết: "Giá", "Trong kho đang có", "Còn thiếu X Tally" hoặc "Có A, mua xong còn B Tally".
+- Nút "Mua" (`btn.buy`), khóa: "Không đủ Tally" (`err.no_tally`), "Đã mua", "Hết hàng hôm nay". Toast "Đã mua X".
+- Rỗng: "Hôm nay không có hàng" (mã, khác `state.shop_empty`).
+
+#### UI-17 Sửa khoang và UI-18 Động cơ
+| Màn | Nội dung | Nút |
+|---|---|---|
+| UI-17 | Tên khoang, hình, "Mở: X", vật liệu có/cần | "Quay lại" (Esc), "Sửa" (`btn.repair`) |
+| UI-18 | 3 cột: "Van tiết lưu" ("Mua ở Shop"), "Lõi của Scrapmaw" ("Hạ Scrapmaw"), "Vật liệu" ("Nhặt ngoài bãi vỡ") | "Quay lại", "Lắp giai đoạn" |
+
+| Khoang | Tên (mã) | Cần trước | Câu khóa | Mở |
+|---|---|---|---|---|
+| KH04 | Khoang neo | không | | Lối vào Station Cinder |
+| KH05 | Xưởng | C1.4 | Cần cứu Ingrid | Tinh chế, chế, nâng cấp |
+| KH06 | Khoang liên lạc và Shop | C1.6 | Cần cứu Linh | Shop |
+| KH07 | Cảng | C1.6 | Cần cứu Linh | Giờ giao thương |
+| ENG1 | Động cơ giai đoạn 1 | C1.8 | Cần xong đơn hướng dẫn | Đóng chương 1 |
+
+Thiếu đồ: "Không đủ vật liệu".
+
+#### UI-19 Sổ tay
+- Đầu "Sổ tay" (`title.notebook`), "Đóng" (Esc, có focus sẵn). J mở và đóng.
+- 3 cột: mục, danh sách, nội dung (khung trắng).
+- Mục: "Mục tiêu" (`tab.note.goal`), "Driftlife" (khi đã có mẫu), "Công thức" (khi KH05 đã sửa), "Cách chơi".
+- Mốc đã đạt ghi "Đạt vào ngày N".
+- "Cách chơi" (mã) có 3 bài: Bay, Trang bị và nhặt đồ, Đường về và Oxy. Ý chính: W A S D hoặc mũi tên để bay, chuột quay hướng, Shift Dash, Space phanh, chuột trái dùng đồ, 1 tới 4 hoặc con lăn đổi ô, E nhặt (giữ E mở hòm, bắt tay, qua cửa), Tab Cargo, M World Map, giữ F gọi Recall Beacon, giữ G dùng bình Oxy, hết Oxy chỉ giữ được một món.
+
+#### UI-38 Buổi tối
+Đầu "Tối nay làm gì?" (`title.evening`), "Ngày N, Tối. Tally T", "Quay lại" (Esc). Ba thẻ lớn, thẻ đầu tiên không khóa được chọn sẵn.
+
+| Thẻ | Dòng phụ (mã) | Câu khóa |
+|---|---|---|
+| "Giờ giao thương" (`btn.trade`) | "Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally". Phiên đầu: "Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko" | "Cần sửa Khoang liên lạc và Cảng", "Cảng mở vào buổi tối" |
+| "Đi đêm" (`btn.night`) | "Ra bãi vỡ ban đêm" | "Đi đêm mở sau đơn hướng dẫn", "Chưa tới tối" |
+| "Bỏ qua và đi ngủ" (mã, khác `btn.skip_evening`) | "Bỏ tối nay, sang Ngày N" | theo game |
+
+#### UI-44 Đi ngủ
+- "Đi ngủ", "Ngày N → N+1", "Đang là pha X", một dòng ghi chú (ví dụ "Tối nay chưa mở phiên bán").
+- Nút "Quay lại" (Esc), "Bỏ qua pha" (chỉ khi chưa ngủ được mà bỏ qua được), "Ngủ" (`btn.sleep`).
+- "Ngủ" được thì có focus sẵn, không thì hiện lý do (ví dụ "Buổi sáng không bỏ qua được").
+
+#### UI-14 Chuẩn bị bán
+Đầu "Chuẩn bị bán" (mã, khác `title.prepare` "Chuẩn bị phiên bán"), "Phiên dài N giây", "Quay lại" (Esc).
+
+| Cột | Nội dung |
+|---|---|
+| Trái "Làm được" | Món, "Thường", "✕ Chết" hoặc sao, "P Tally", "tối đa N". Rỗng: "Không đủ nguyên liệu cho món nào". Phiên đầu: "Tikko gọi 1 Hàng phế liệu. Kho thiếu phế liệu thì Tikko mang theo" |
+| Giữa "Menu a/4 loại" (`lbl.menu_slots`) | Món đã chọn với -/+, "Hết N", "Bỏ" (`btn.remove`), "Ô trống". Đầy: "Menu đầy: bỏ bớt một loại để thêm loại khác" |
+| Phải "Sẽ nạp" (khung trắng) | "Nguyên liệu nạp mà không dùng sẽ mất" (`lbl.loss_warning`), danh sách, "thiếu N", "Nạp N suất mới", "Dùng N có sẵn", "Doanh thu tối đa N Tally, chưa tính tip" |
+- Nút "Mở bán" (`btn.open_shift`), khóa: "Chưa chọn món nào", "Thiếu nguyên liệu", "Tối đa 4 loại", "Phiên hướng dẫn bán đúng 1 Hàng phế liệu".
+- UI-54 "Mở bán?" (khác `title.confirm_shift`). Thân: "Nạp N suất vào máy. Phần không dùng mất" (khác `lbl.confirm_load`) hoặc "Dùng N thành phẩm có sẵn, không nạp nguyên liệu mới".
+
+#### UI-40 HUD cảng
+| Vị trí | Nội dung |
+|---|---|
+| Trên giữa | "Còn m:ss" (đỏ khi từ 10 giây), "Ngừng nhận tàu" |
+| Phải | "Tally N", "+N Tally" hiện 1,5 giây, "Tàu chờ ngoài: N" |
+| Trái | Menu phiên, tối đa 5 dòng rồi "Và N món nữa". Mỗi dòng "a/b" hoặc "Hết" |
+| Một dòng gợi ý | Phiên đầu theo bước, lần đầu gặp dịch vụ có câu cách làm (`hint.svc.*`), còn lại là việc gấp |
+
+Câu gợi ý (mã): "Tikko sắp tới. Chờ tàu cập dock", "Chờ tàu đầu tiên" (`state.first_ship`), "Tàu đang cập. Đơn sẽ hiện cạnh tàu", "Fabricator tự chế theo đơn. Chờ hàng ra quầy", "Hàng đã ra quầy. Tới quầy, bấm E để lấy", "Mang hàng tới dock N rồi bấm E để giao", "Xong đơn đầu tiên", "Máy quá nhiệt: tới chỗ Làm mát, giữ E", "Khay chất thải đầy: tới khay, giữ E để nén", "Quầy đầy: lấy bớt hàng đi giao hoặc cất vào ô cất", "Có tàu chờ: tới dock N, giữ E để mở khóa neo".
+
+Phím ở cảng: WASD đi, E làm việc, R từ chối dịch vụ, Esc tạm dừng. Phiên chạy thời gian thực.
+
+Thẻ trong cảnh (`render/cang-hud.mjs`, canvas):
+
+| Thẻ | Nội dung (mã) |
+|---|---|
+| Dock | "Dock n: trống / đang cập / đang rời / có tàu / khóa neo kẹt" |
+| Đơn | Tên tàu ("Loose Bolt", "Tàu vội", "Tàu lạ"), món, sao hoặc "✕ Chết", số giây, thanh kiên nhẫn đổi mức ở 50% và 25% |
+| Dịch vụ | "Nạp năng lượng", "Vá vỏ", "Chẩn đoán" (`lbl.svc.*`), "+N Tally", "[E] Nhận [R] Từ chối", "Giữ E để vá", "Giữ E thả ở vùng sáng", "E Mở bảng" |
+| Fabricator | "Đang chế", "Chờ đơn", "Máy nóng", "Quá nhiệt", "Khay đầy", "Quầy đầy", thanh "Nhiệt", "Chất thải", hàng "Chờ chế" (tối đa 4 rồi +N) |
+| Giữ E | "Làm mát máy", "Nén chất thải", "Mở khóa neo", "Thả ra là làm lại" |
+| Nhắc E | "Lấy X", "Đặt lên quầy", "Cất vào ô cất", "Giao hàng", "Sai loại, tàu cần X" |
+
+#### UI-46 Bảng chẩn đoán
+- "Module nào có tín hiệu lạ?" (`lbl.diag.title`), số giây còn, 6 nút module.
+- Phím 1 tới 6 hoặc bấm chuột. "Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi" (`lbl.diag.keys`).
+- Sai: "Chưa đúng, thử lại" (`lbl.diag.wrong`). Esc đóng bảng, không mở Tạm dừng.
+
+#### UI-43 Báo cáo phiên
+Đầu "Báo cáo phiên" (mã, khác `title.report`). Nút "Tiếp tục" (`btn.continue`, Enter hoặc Esc).
+
+| Cột | Nội dung | Ẩn khi |
+|---|---|---|
+| "Kiếm được" | "N Tally", "Ví: N Tally", "Đơn giao được a/b", "Doanh thu sản phẩm", "Tip", "Dịch vụ" | dòng bằng 0 |
+| "Uy tín", "Cảng" | "Hạng N, cao nhất M", "Quyền đã mở không bị thu hồi" (`lbl.res.rank_keep`) | |
+| "Mất" | "Tàu bỏ đi" (khác `lbl.res.left`), nguyên liệu mất, "Chậm nhất ở: X", "Thành phẩm về kho" | không mất gì thì ghi "Không phí gì" |
+
+#### UI-30 HUD ngoài không gian
+DOM, không bấm chuột được. Mở World Map thì chỉ còn Oxy và cảnh báo. Tối đa 3 thông báo cùng lúc.
+
+| Khối | Hành vi |
+|---|---|
+| Cột Oxy | 20 đoạn (mỗi đoạn 5%), số N và "/max". Mức 50%: tam giác và cột sọc. 25%: "Oxy thấp" (`hud.oxy.low`), góc vàng đứt nét. 10%: "Sắp hết Oxy" (`hud.oxy.critical`), viền đỏ nhịp, số to |
+| Hao Oxy | "›› Hao nhanh" (`hud.oxy.fast`) khi kéo buồng hoặc hệ số Oxy lớn hơn 1 |
+| Dash hỏng | "✕ Không đủ Oxy để Dash", 1 giây |
+| Bình | "Bình xN (giữ G)", "Còn hồi được N Oxy" hoặc "Đã hồi tối đa chuyến này" (`hud.oxy.refill*`) |
+| Cargo | kg/max. Thanh hiện 3 giây sau khi kg đổi, từ 90% "▲ Gần đầy", đầy "▲ Đầy" |
+| Nhặt | Tối đa 3 dòng "+N tên (kg kg)", 3 giây |
+| Ô đồ | 4 ô, mờ sau 4 giây không dùng. Tên hiện 2 giây khi đổi ô. Có số đạn |
+| Mục tiêu | "Mục tiêu: X" kèm ngày 6 giây, rồi thu về cờ |
+| Khu | "Vành đai ngoài, khu Gần / Giữa / Xa", 2 giây |
+| Khác | Minimap góc trên phải (300x212, lề 96 và 54, còn nửa cỡ khi đánh Scrapmaw), chữ rìa map, dòng kéo buồng, trạng thái bắt |
+
+Lời nhắc cạnh vật (`render/nhac.mjs`, chữ từ `tools/logic.mjs`): tấm "[Giữ] [phím] việc", vòng giữ kèm "Thả phím để hủy" (`prompt.release`). Chữ: "Giữ E Bắt bằng tay", "E Nhặt", "E Về trạm", "Giữ F Gọi Recall Beacon", "Giữ E Lấy Oxy", "Giữ E Qua cửa", "Giữ E Vào Station Cinder", "Giữ E Ra ngoài", "Giữ E Kích nguồn", "Giữ E Móc dây kéo buồng", "E Thả buồng", "Giữ E Khai thác", "Đầy kg". Không bấm được thì ghi lý do: "Beacon chưa bật", "Cửa đóng", "Cửa khóa nguồn, kích ở trụ bên cạnh".
+
+Phản hồi lúc bắt (HUD-20, `render/bat.mjs`): vòng quanh con vật và thẻ "Đang bắt", "Giữ lại!", "Sắp thoát" (khi Grace còn dưới 40%), "Tê liệt", "Thoát", "Mẫu chết: tên", "Không tê liệt được", "Chỉ gây sát thương". Bắt được thì thẻ tên, sao, kg trong 2 giây.
+
+#### UI-31 Cargo
+- Bảng bên phải, game vẫn chạy. Đầu "Cargo", nút "Đóng" (Tab, Esc).
+- "▲ Đầy" hoặc "Còn X kg", thanh kg.
+- Thứ tự dòng: mẫu chết, rồi món không cần (nặng trước), rồi món mục tiêu có ghim "Đang cần" và số có/cần.
+- Chân: tên, "Mẫu chết." hoặc "Sống N sao.", "Thả xong còn X kg trống", số lượng -/+, nút "Thả" (R).
+- Khóa: "Đang ngạt" (`err.choking`), "Chuyến đã kết thúc". Rỗng: "Túi trống" (`state.bag_empty`).
+
+#### UI-33 World Map
+- "Bản đồ" (`title.map`), "M Đóng. Thời gian vẫn chạy" (vế sau chỉ khi thời gian chạy), bảng "Chú giải", khung bản đồ vẽ canvas. Không có nút, không có focus.
+- Chú giải (chỉ mục đang có): Bạn, Recovery Corridor, Recall Beacon, Lối vào Cinder, Station Ember, Ngách mở, Ngách đóng, Hẻm, Mốc lớn. Mỗi mục có ký hiệu riêng (`tools/tram.mjs`, `CHU_GIAI`).
+
+| Thao tác | Việc |
+|---|---|
+| Lăn chuột | Phóng quanh con trỏ, mỗi nấc x1,25 |
+| + / - | Phóng 1,25 hoặc 0,8 |
+| 0 | Trọn bản đồ |
+| Giữ chuột trái kéo | Dời |
+| Mũi tên | Đi lần lượt qua địa danh đã biết, thứ tự tây sang đông |
+| Rê chuột trong 44 px | Hiện mô tả địa danh |
+
+Mức phóng được nhớ tới khi tải lại trang. Bản đồ đang mở ở trạm thì đóng lúc rời trạm.
+
+#### UI-35 Chọn 1 món giữ
+- "Chọn 1 món giữ lại" (mã), "Chọn 1 món giữ, còn lại mất".
+- Lưới thẻ, khung "Giữ lại", "Các món còn lại sẽ mất" hoặc "Không mất món nào khác", "Vật nhiệm vụ không mất" (`lbl.quest_safe`).
+- Chọn sẵn: mẫu sống nhiều sao nhất, rồi theo giá Shop (luật tạm ghi trong mã).
+- Chỉ một nút "Giữ món này" (`btn.keep`). Không có Esc.
+
+#### UI-36 Kết quả chuyến
+- Tiêu đề (mã): "Đã về trạm", "Hết Oxy, chuyến thất bại" hoặc "Đã bỏ chuyến".
+- "Mang về kho: X kg" hoặc "Trong Cargo lúc kết thúc, đã mất". Lưới đồ. Rỗng: "Chuyến trống" (`lbl.empty_trip`) hoặc "Không có gì để mất" (`lbl.nothing_to_lose`).
+- "Giữ lại được: X", mốc đạt, câu động viên "Không sao, chuyến sau đi tiếp.". Nút "Tiếp tục" (Enter).
+
+#### UI-50 Tạm dừng
+| Nút | Phím | Việc |
+|---|---|---|
+| "Tiếp tục" (focus sẵn) | Esc | Chơi tiếp |
+| "Sổ tay" | J | UI-19 |
+| "Cài đặt" | | UI-51 |
+| "Về màn mở đầu" | | Đang ở trạm thì về thẳng, đang chuyến hay phiên thì hỏi UI-54 |
+
+Tiêu đề "Tạm dừng" (`title.paused`). UI-54 đang chuyến: "Thoát chuyến?", "Cargo X kg (N món) sẽ mất", "Vẫn mất một pha", nút "Thoát chuyến". Đang phiên: "Bỏ phiên?", "Mất toàn bộ nguyên liệu đã nạp", "Phiên này nhận 0 Tally", nút "Bỏ phiên".
+
+#### UI-51 Cài đặt
+4 trang: Hình ảnh, Âm thanh, Điều khiển, Hỗ trợ (`set.group_*`). Q/E hoặc bấm tab đổi trang, ↑↓ chọn dòng, ←→ chỉnh, R trả dòng đang chọn về mặc định, Esc quay lại. Mỗi dòng có một câu giải thích (`set.desc.*`).
+
+| Trang | Dòng | Giá trị | Mặc định |
+|---|---|---|---|
+| Hình ảnh | Toàn màn hình | Tắt, Bật (ẩn nếu trình duyệt không cho) | Tắt, không lưu |
+| Hình ảnh | Độ sáng | 40 tới 100%, bước 10 | 60 |
+| Hình ảnh | Chất lượng hình | Tự động, Nhẹ máy, Cân bằng, Đẹp nhất | Tự động |
+| Hình ảnh | Tốc độ khung hình (mã) | Tự động, 60, Theo màn hình | Tự động |
+| Hình ảnh | Cỡ chữ và nút (`set.ui_scale`) | 90, 100, 110, 125% | 100 |
+| Âm thanh | Âm lượng tổng, Hiệu ứng, Cảnh báo, Giọng nói | 0 tới 100, bước 10 | 80, 80, 90, 100 |
+| Điều khiển | Khi khoan, bắt, mở (`set.hold_toggle`) | Giữ phím, Bấm phím | Giữ phím |
+| Điều khiển | Bảng phím 2 cột | chỉ đọc, thêm "1 đến 4" đổi đồ, "R" từ chối ở cảng | |
+| Hỗ trợ | Gợi ý cho người mới | Bật, Tắt | Bật |
+| Hỗ trợ | Giảm rung và chuyển động | Bật, Tắt | theo hệ điều hành |
+| Hỗ trợ | Giảm nhấp nháy | Bật, Tắt | Tắt |
+- Lưu ở `localStorage` khóa `novent.caidat`, tách khỏi bản lưu thế giới.
+- Nền: từ UI-01 là tranh Home, từ Tạm dừng là cảnh game.
+- Không có thanh "Nhạc" dù game có nhạc và dữ liệu cài đặt có `amNhac` = 70.
+
+#### UI-53 Thoại
+- Chân dung (Việt, Niamh bên phải, người khác bên trái), tên, câu thoại (`VO_*`, `NOI_*`).
+- "Tiếp" hoặc "Xong" (E). Space, Enter, bấm chuột chỗ bất kỳ cũng qua câu. "Bỏ qua" (Esc) bỏ cả cảnh.
+
+#### UI-54 Hộp xác nhận
+"Quay lại" là nút chính có focus sẵn (Esc). Nút việc màu đỏ, mặc định "Xác nhận" (`btn.confirm`). Đóng hộp thì focus về nút đã mở nó.
+
+#### Hết chương 1 (chưa có mã)
+- "Hết chương 1", "Đầu đẩy sáng lại một phần. Sóng của Station Lantern vang lên trong khoang liên lạc".
+- Số liệu: ngày, chuyến ra ngoài (kèm số lần thất bại), phiên giao thương, hạng cảng cao nhất.
+- 3 câu chỉ cho bản demo: "Hết bản chơi thử. Cảm ơn bạn đã chơi!", "Bạn bí ở đâu? Thích đoạn nào?", "Kể cho người gửi link này nghe nhé.".
+- Nút "Về màn mở đầu", "Chơi tiếp" (chính, focus sẵn).
+
+#### Lớp phụ (đều chưa có mã)
+| Lớp | File | Hành vi |
+|---|---|---|
+| Splash | index.html, splash.mjs | 3 tranh, logo, thanh tải và %, mẹo `UI_TIP_01..04` đổi mỗi 4 giây, "Vào luôn" (`UI_SPLASH_VAO`), "Mạng đang chậm" kèm "Tải lại" sau 20 giây đứng. Tối thiểu 1,5 giây, mờ 0,4 giây, chặn phím |
+| Chuyển ngày | ui/lop.mjs `quaNgay` | Tối 0,6 giây, "Ngày N" lật sang "Ngày N+1", "Đã lưu" hoặc "Chưa lưu được" + "Bấm phím bất kỳ để chơi tiếp" (`UI_SLEEP_*`). Giữ 1,6 giây, lỗi lưu thì chờ phím |
+| Dải chuyển pha | ui/lop.mjs `dai` | 1 giây, ví dụ "Chiều → Tối", ẩn thoại trong lúc đó |
+| Màn che chờ | ui/lop.mjs `che` | Ví dụ "Đang mở cửa khí", mờ 0,2 giây, chặn thao tác |
+| Toast | ui/bo.mjs `baoDong` | Chỉ giữ cái mới nhất, 3 giây, chuyển màn thì xóa |
+| Thanh chỉ dẫn | ui/chi-dan.mjs, data/chi-dan.mjs, tools/chi-dan.mjs | Một gợi ý một lúc (`tut.*`, `demo.*`), chữ đọc ít nhất 8 giây, nhấp nháy sau 20 giây, có vòng và mũi tên chỉ đích, không dừng game, tắt bằng "Gợi ý cho người mới" |
+| Nhãn trong cảnh | render/nhan.mjs, render/song.mjs | Tên vật khi đứng gần, "Recall Beacon" kèm "Giữ F về trạm" |
+| Công cụ người thử | tools/bang.mjs, render/goc-nhin.mjs | F8 bảng số, H bài thử mù, C góc camera, đếm khung hình. Không thuộc bản cho người chơi |
+
+### 3. Quy ước chung
+#### Phím
+| Phím | Việc |
+|---|---|
+| Mũi tên | Xuống/phải tới mục sau, lên/trái về mục trước, quay vòng. Ở dòng cài đặt ←→ đổi giá trị |
+| Tab, Shift+Tab | Nhảy vùng (đầu, panel, chân). Một vùng thì đi từng nút. Riêng trong Cargo, Tab đóng bảng |
+| Enter | Bấm nút đang focus |
+| Space | Không bấm nút đang focus (tránh bấm nhầm lúc phanh). Trong thoại thì qua câu |
+| Esc | Lùi một lớp: màn che, World Map, F8, Cargo, Chuẩn bị bán, màn phòng, rồi bật/tắt Tạm dừng |
+| Chữ cái trên nút | Bấm nút đó (E, R, Q), không lặp khi giữ |
+| J / M / Tab | Sổ tay / World Map / Kho ở trạm, Cargo ngoài không gian |
+| Con lăn, 1 tới 4 | Đổi ô đồ khi chơi |
+
+#### Tay cầm (`ui/tay-cam.mjs`)
+| Nút | Phím giả |
+|---|---|
+| A, B, X | Enter, Esc, R |
+| LB, RB | Q, E |
+| LT, RT | -, + |
+| D-pad, cần trái (ngưỡng 0,6) | Mũi tên |
+| Start | Esc, kể cả khi không có màn |
+
+Ngoài Start, tay cầm chỉ chạy khi có màn đang mở. Bản web chưa đi lại và chưa bay được bằng tay cầm. Lặp sau 0,4 giây, mỗi 0,12 giây (chỉ mũi tên, -, +). Bảng phím tay cầm đầy đủ cho Unity nằm ở `gdd/he-thong/ux-ui.md` 2.9.
+
+#### Focus
+- Mở màn: phần tử `data-focus`, không có thì nút chính chưa khóa, không có nữa thì phần tử đầu.
+- Lớp trên cùng giữ focus: hộp xác nhận, rồi hộp giữa màn, rồi cả màn.
+- Vẽ lại cùng màn thì giữ nguyên focus và vị trí cuộn.
+- Nút thanh đáy và tab bấm được bằng chuột và phím tắt, nhưng mũi tên bỏ qua.
+- Mỗi màn một nút chính. Nút khóa luôn kèm câu lý do ngay dưới.
+
+#### Cỡ giao diện 90 / 100 / 110 / 125%
+| Đổi | Không đổi |
+|---|---|
+| 6 biến cỡ chữ và nút: tên màn, panel, chữ, chữ phụ, nhỏ nhất, nút. Làm tròn, sàn 20 px | Lề, khoảng cách, vị trí khung, canvas |
+| | Cỡ px viết cứng trong `ui/kieu.mjs`, chữ vẽ trên canvas (nhãn cảnh, thẻ cảng) |
+
+Ở 90% chữ phụ và chữ nhỏ nhất vẫn là 20 px vì chạm sàn.
+
+#### Cài đặt khác ảnh hưởng UI
+| Cài đặt | Tác dụng |
+|---|---|
+| Độ sáng | Lọc sáng nền và cảnh, hệ số giá trị / 60 |
+| Giảm rung và chuyển động | Bỏ nháy cảnh báo Oxy, bớt chuyển động trôi. Chữ cảnh báo vẫn hiện |
+| Giảm nhấp nháy | Đèn chớp chuyển sang sáng đều |
+| Gợi ý cho người mới | Bật/tắt thanh chỉ dẫn |
+
+#### Màu và cỡ (`ui/mau.mjs`)
+| Nhóm | Token và mã |
+|---|---|
+| Nền | nen #121236, panel #1B2050, o #252F63, nenTram #21204A |
+| Khung trắng | trang #F3EFE6, muc #1D2045, mucPhu #565A80, thieuTrang #B3261E, datTrang #176B58 |
+| Viền | vien #4E5A8A, vienNut #7C8AC4 |
+| Chữ | chu #EAF1FF, chuPhu #AAB6DC, khoa #7F89AD |
+| Nhấn | amber #F26B1D, oxy #62DDEB, canhBao #FFF08A, nguy #FF6B6B, dat #6FDDA0, hiem #B083F0 (tạm) |
+
+| Cỡ (px) | Giá trị |
+|---|---|
+| Chữ | tên màn 42, panel 30, chữ 22, phụ 20, nhỏ nhất 20 |
+| Bố cục | lề ngang 58, lề dọc 32, giữa panel 32, trong panel 24, khe 16, bo 12, viền 2, nút cao 56 |
+| Phông | Montserrat (dự phòng Segoe UI), độ đậm 500, 600, 700 |
+
+Khung, nút, ô là hình 9-slice của Art (`anh/ui/khai-bao-ui*.json`). Màu và phông chỉ khai ở `mau.mjs`, `kieu.mjs`, `bo.mjs`.
+
+### 4. Chưa rõ
+| Điều chưa rõ | Đã thấy | Hỏi ai |
+|---|---|---|
+| Chuẩn độ phân giải và cỡ chữ | `ux-ui.md` phần "Hiện hành" ghi khung 1280x720, chữ 100/150/200%. Mục 2.14 và mã dùng 1920x1080, 90/100/110/125% | GDM |
+| Cài đặt theo tài liệu nào | `ux-tung-man.md` ghi 3 trang, không có Âm thanh cho web. Mã có 4 trang, thêm Tốc độ khung hình | GDM |
+| Thanh "Nhạc" | Có `set.vol_music` và giá trị lưu, không có thanh kéo | GDM |
+| Chữ nguồn chuẩn cho Unity | Mã và `strings.tsv` lệch ở `title.report`, `title.prepare`, `title.confirm_shift`, `title.sleep`, `title.failed`, `lbl.confirm_load`, `lbl.res.left`, `btn.skip_evening`, `set.desc.quality` | GDM |
+| Cargo dạng lưới hay danh sách | GDD ghi lưới 6x4 (PROPOSED), mã là danh sách | GDM |
+| Đổi phím (UI-52) | GDD có, web chưa dựng. Bảng phím web chỉ đọc | GDM |
+| Màn co-op (UI-04, 34, 37, 39) và UI-21, 22 | Không có trong web. MVP có co-op 2 người | GDM, Tech Lead |
+| Tay cầm khi chơi | Web chỉ điều khiển menu. Unity làm theo 2.9 hay không | Tech Lead |
+| Phóng cỡ giao diện ở Unity | Web chỉ phóng chữ và nút theo biến, sót px cứng và canvas | Tech Lead |
+| Màn Hết chương cho bản thật | Chữ hiện tại là chữ xin góp ý của bản demo | GDM |
+| Luật chọn sẵn món giữ ở UI-35 | Mã ghi là luật tạm | GDM |
+| Tọa độ, kích thước từng khối | Không chép ở đây. Xem `ban-giao/ui-concept/ux-tung-man.md`, chỗ lệch thì đo `ui/kieu.mjs` | Tech Lead |
