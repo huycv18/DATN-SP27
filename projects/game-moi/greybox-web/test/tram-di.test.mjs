@@ -1,7 +1,7 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as tram from '../src/tram/index.mjs';
-import { cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
+import { cotNPC, cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -204,6 +204,15 @@ test('GD-136: chỗ đứng theo mốc, mới cứu thì ở Buồng ngủ đôn
       buoc(ctx);
       assert.ok(!tram.NPC[ctx.tram.prompt?.id], `người đứng che chỗ E của ${id}`);
     }
+  }
+});
+
+test('GD-136: người trên trạm làm động tác cách nhau 6 tới 14 giây, còn lại đứng nghỉ', () => {
+  for (const lech of [8, 10]) {
+    const dau = [];
+    for (let t = 0, truoc = 1; t < 600; t += 0.02) { const c = cotNPC(t, lech); if (truoc === 1 && c !== 1) dau.push(t); truoc = c; }
+    const cach = dau.slice(1).map((t, i) => t - dau[i]);
+    assert.ok(cach.length > 40 && cach.every((d) => d > 5.9 && d < 14.1), `${Math.min(...cach)} tới ${Math.max(...cach)}`);
   }
 });
 

@@ -101,11 +101,21 @@ let bang = []; // các bảng tên đã vẽ ở khung này
 
 const daRa = new WeakMap(); // ván -> { mã: giờ bắt đầu bước ra khỏi buồng }
 const RA_GIAY = 1.2;
+const O_NGUOI = 288; // ô của ingrid-tram.webp và linh-tram.webp (ART-83): 216 px mỗi u, chân ở (144, 270)
+const DONG_TAC = [2, 3, 4, 4, 4, 3, 2]; // ba khung động tác, chạy xuôi rồi ngược
+/** Cột thân trên lúc này, 1 là đứng nghỉ. Hai lần làm động tác (nhấc cờ lê, chỉnh tai nghe) cách nhau 6 tới 14 giây. */
+export function cotNPC(time, lech) {
+  const k = Math.floor(time / 10);
+  return DONG_TAC[Math.floor((time - k * 10 - 2 - 2 * Math.sin(k * 7 + lech)) / 0.16)] ?? 1;
+}
+
 /**
- * Vẽ một người trên trạm (GD-136): thở nhẹ, lại gần dưới 1,5 u thì quay mặt về phía người chơi, lần đầu thấy ở Buồng thì bước ra khỏi buồng.
- * Hình tạm một hướng. Hình ART-83 về thì thêm hướng sau và ba khung động tác.
+ * Vẽ một người trên trạm (GD-136): thân dưới đứng yên, thân trên thở và làm động tác. Người chơi lại gần dưới 1,5 u thì quay về phía đó.
+ * Hàng 0 là 3/4 trước, hàng 1 là 3/4 sau, đều quay trái. Lần đầu thấy ở Buồng ngủ đông thì bước ra khỏi buồng.
  */
-function veNPC(g, ctx, ma, cho, { me, time, tren, dat }) {
+function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
+  const img = anhMan(`nguoi-tram:${ma.slice(4).toLowerCase()}`);
+  if (!img) return;
   let p = tuTranh(...cho);
   let hien = 1;
   if (cho === NPC[ma].buong) {
@@ -114,15 +124,18 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, dat }) {
     hien = giamChuyenDong() ? 1 : Math.min(1, (time - luc[ma]) / RA_GIAY);
     p = giua(tuTranh(cho[0] - 40, cho[1] - 30), p, hien); // từ phía buồng
   }
-  const [x, y] = tren(sangTranh(p).x, sangTranh(p).y);
-  const quay = Math.hypot(me.x - p.x, me.z - p.z) < 1.5 && sangTranh(me).x > sangTranh(p).x;
-  const tho = giamChuyenDong() ? 0 : 0.012 * Math.sin(time * 2 + ma.length);
+  const [q, toi] = [sangTranh(p), sangTranh(me)];
+  const gan = Math.hypot(me.x - p.x, me.z - p.z) < 1.5;
+  const hang = gan && toi.y < q.y - 10 ? 1 : 0;
+  const [cot, tho] = giamChuyenDong() ? [1, 0] : [cotNPC(time, ma.length), 1 + Math.sin(time * 2 + ma.length)]; // thở: thân trên nhấc 0 tới 2 px
+  const k = (PX_U_TRANH / 216) * s; // px màn cho 1 px của file
+  const lop = (c, nhac) => g.drawImage(img, c * O_NGUOI, hang * O_NGUOI, O_NGUOI, O_NGUOI, -144 * k, -270 * k - nhac, O_NGUOI * k, O_NGUOI * k);
   g.save();
   g.globalAlpha *= hien;
-  g.translate(x, y);
-  g.scale(quay ? -1 : 1, 1 + tho);
-  g.translate(-x, -y);
-  dat(cam, ma, p);
+  g.translate(...tren(q.x, q.y));
+  if (gan && toi.x > q.x) g.scale(-1, 1);
+  lop(0, 0);
+  lop(cot, tho);
   g.restore();
 }
 
@@ -172,9 +185,9 @@ function nhacE(g, x, day, chu) {
 
 /**
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
- * dat(cam, khóa, { x, z }, trạng thái): đặt hình NPC, như dat của drawPort. sauCanh: gọi khi xong cảnh, trước chữ và dấu.
+ * sauCanh: gọi khi xong cảnh, trước chữ và dấu.
  */
-export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCanh = null, canh = () => [], anhSang = null } = {}) {
+export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = () => [], anhSang = null } = {}) {
   const t = ctx.tram;
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
@@ -238,7 +251,7 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
   const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: choNPC(ctx.game, ma) }))
     .filter(({ cho }) => cho && !(tachLop && phongTai(...cho) !== t.phong)); // phòng bên chỉ thấy nóc
-  for (const { ma, cho } of coMat) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => veNPC(g, ctx, ma, cho, { me, time, tren, dat }) });
+  for (const { ma, cho } of coMat) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => veNPC(g, ctx, ma, cho, { me, time, tren, s }) });
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
   let daVe = new Set();
