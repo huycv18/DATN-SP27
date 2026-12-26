@@ -414,6 +414,13 @@ def lufs(x):
     return -0.691 + 10 * np.log10(khoi.mean())
 
 
+def he_muc(lop, dich):
+    """Hệ số mức của một bài: chuẩn theo lớp nền, các lớp kia giữ tỉ lệ đã trộn."""
+    he = 10 ** ((dich - lufs(lop[0])) / 20)
+    dinh = np.abs(sum(lop)).max() * he
+    return he * min(1, 0.84 / dinh)  # cả ba lớp cùng bật vẫn không vỡ
+
+
 def ghi(ten, x):
     with wave.open(str(RA / f'{ten}.wav'), 'wb') as w:
         w.setnchannels(2)
@@ -429,9 +436,7 @@ def main():
     for ten, lop, dich in [('BGM_Station_Day_A', [tram_a()], -20), ('BGM_Station_Day_B', [tram_b()], -20),
                            ('BGM_Wake_Near_A', khoang_a(), -23), ('BGM_Wake_Near_B', khoang_b(), -23)]:
         ten_lop = [ten] if len(lop) == 1 else [ten, ten + '_Mid', ten + '_Far']
-        he = 10 ** ((dich - lufs(lop[0])) / 20)  # chuẩn theo lớp nền, hai lớp kia giữ tỉ lệ đã trộn
-        dinh = np.abs(sum(lop)).max() * he
-        he *= min(1, 0.84 / dinh)  # cả ba lớp cùng bật vẫn không vỡ
+        he = he_muc(lop, dich)
         muc[ten] = he
         for t, x in zip(ten_lop, lop):
             y = x * he
