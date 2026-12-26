@@ -112,21 +112,25 @@ Trần: khung nhanh tối đa bao nhiêu lần nếu bỏ hẳn một phần. Ng
 
 A1 tới A3 ở `f603a3b3`, camera gồng sức ở `d930524a`, cả hai trong bản 116. `07e04e8b` nạp trước hình lớp sâu và vỏ tàu quanh Cinder, dành cho 117, 600 phép đạt trên bản sạch.
 
-Khung dài nhất khi có card, nhịp khoảng 72 khung mỗi giây. Đo trên `d930524a` cộng `07e04e8b`, chưa có phần sửa `setSize` của Tech Lead ở `bcb6e169`. Số tạm: máy chưa yên, trang có một lần bị ẩn.
+Khung dài nhất trên đúng gói 120 (`2a91e699`), ms, đích 50. Đo 13:20 tới 13:35 ngày 2026-12-26: Edge ẩn, trang không bị ẩn lần nào, nhịp đặt 12 ms, hai lượt, mỗi lượt mở game mới rồi bay hai chuyến. Không phiên nào mở Edge hay chạy test lúc đo.
 
-| Lúc | ms | Mốc 50 ms |
-|---|---|---|
-| Ra bến Ember | 113 | Chưa đạt |
-| Bay từ bến tới cửa Cinder | 60 | Chưa đạt |
-| Vào Cinder, qua các phòng | 17 | Đạt |
-| Ra lại ngoài | 29 | Đạt |
+| Lúc | Có card, chuyến 1 | Có card, chuyến 2 | Không card, chuyến 1 | Không card, chuyến 2 |
+|---|---|---|---|---|
+| Ra bến Ember | 64, 69 | 38, 31 | 133, 123 | 65, 51 |
+| Bến tới cửa Cinder | 43, 40 | 42, 43 | 84, 83 | 72, 61 |
+| Vào Cinder | 27, 20 | 21, 22 | 25, 22 | 24, 26 |
+| Qua sáu phòng | 40, 31 | 36, 37 | 44, 42 | 35, 36 |
+| Ra lại ngoài | 86, 116 | 33, 35 | 95, 98 | 90, 92 |
+| Về trạm | 24, 22 | 49, 50 | 22, 23 | 26, 26 |
+
+Mỗi ô ghi hai lượt. Dòng Ra bến tính cả lúc màn còn tối.
 
 Cập nhật sau `fb1d8fbd` (dành cho 120): đã xong phần cắt hình thành mảnh, thả hình khi đổi nơi, xếp thứ tự giải nén. Đi sáu phòng Cinder 20 lượt mỗi ca, 54.474 khung, thiếu sàn 0 (đếm ngay trước khi gộp với phần của Tech Lead, bản gộp chạy lại 10 lượt cũng 0). Chơi năm chuyến liền không thấy tab rò rỉ.
 
 Việc còn lại, theo thứ tự:
-1. Không card, khung đầu lúc sáng màn khi ra bến: 67 tới 83 ms, đích 50. GDM chấp nhận cho 120, làm ở bản sau. Đo bằng `do-ra-ben.mjs` của Tech Lead, ba lượt trên `fb1d8fbd`.
-2. Không card, bay từ bến tới cửa Cinder: 93 tới 107 ms trên `77a8dfc6`, chưa đo lại sau `fb1d8fbd`.
-3. Đo lại bảng trên đúng gói 120, cả hai ca, lúc máy yên. Có card, chuyến đầu ra lại ngoài từng ra 103 ms: đo lại rồi mới sửa.
+1. Ra lại ngoài: có card chuyến đầu 86 và 116 ms, không card chuyến nào cũng 90 tới 98. Chưa biết nguyên nhân, lấy hồ sơ trước khi sửa.
+2. Không card, ra bến chuyến đầu 123 và 133 ms, tính cả màn tối. Riêng khung đầu lúc sáng màn 67 tới 83 (`do-ra-ben.mjs` của Tech Lead, đo trên `fb1d8fbd`), GDM chấp nhận cho 120.
+3. Không card, bến tới cửa Cinder 61 tới 84 ms, mỗi chuyến 2 tới 7 khung trên 50.
 4. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
 5. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
 
