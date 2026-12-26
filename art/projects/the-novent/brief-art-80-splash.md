@@ -76,3 +76,30 @@ GPT vẽ trọn từng cảnh, một tấm ngang mỗi cảnh. Không người, 
 - Phần ba dưới, giữa màn: tối và yên. Phần trên chừa chỗ cho logo.
 - Mỗi cảnh một lượt vẽ, thêm tối đa hai lượt sửa. Chạy `LUOT=2` qua hàng đợi.
 - Giao trong `art/C/26-splash/`: `phac-c.png`, `phac-d.png`, `phac-e.png` (1920x1080, không logo) và `phac-cde-loading.png` (ba cảnh có logo của Lead, thanh và mẹo giả), kèm prompt.
+
+## GDM chọn cảnh C (26/12), làm bản màu
+
+Giữ bố cục cảnh C: vòm sườn, trạm sáng ở cuối, sinh vật lướt ngang phía trước. Vẽ rời từng lớp ngay từ đầu, ghép lại thành bản màu.
+
+| Lớp | Ai vẽ | Yêu cầu |
+|---|---|---|
+| Xa | GPT, sửa từ `goc-c-v3.png` | Trời, vòm sườn, quầng sáng cam. Bỏ sinh vật và trạm, vẽ kín chỗ bị che. Chiều sâu và viền sáng trên sườn giữ như phác |
+| Giữa | Không vẽ mới | Trạm cắt nguyên từ `art/C/18-ui/nen-home/nen-home.png`: thân trắng ngà, pin đủ tấm màu xanh, sọc cam. Ánh vàng chỉ là quầng phía sau và viền, không nhuộm thân trạm |
+| Gần | GPT, trên nền phẳng để cắt | Skitter Ray khổng lồ, và vài mảnh vỡ gần |
+
+Skitter Ray phải đúng loài trong game. Ảnh mẫu: `art/C/16-concept-art-v2/driftlife/chinh/v2/skitter-ray-thuong.png` và `skitter-ray-luot-chay.png`. Đủ các dấu nhận ra loài:
+- Thân dẹt hình thoi, mũi nhọn, hai cánh rộng vuốt nhọn ra sau.
+- Hai sừng cuộn nhỏ hai bên mũi.
+- Đuôi dài mảnh, chót có ngạnh như mũi tên.
+- Dải zigzag sáng màu vắt ngang lưng.
+- **Ba** mắt nhỏ xếp hàng ở đầu. Để thành ba chấm sáng xanh nhạt, dịu, không có con ngươi, không quắc.
+
+Khác hình mẫu:
+- Con này là bóng tối khổng lồ: thân tím chàm sẫm, dải zigzag chỉ hơi sáng hơn thân. Viền sáng cam hắt từ trạm phía sau, bên trên.
+- Hàng đốm xanh của phác C không có ở loài này. Bỏ, thay bằng dải zigzag và ba mắt.
+- Nhìn xiên từ trên xuống, bay sang trái, đuôi vắt sang phải. Sải cánh rộng gấp nhiều lần trạm, không che trạm.
+- Cánh dưới dừng trên 70% chiều cao khung. Phần ba dưới, giữa màn để yên.
+
+Tối đa 5 lượt GPT cho cả hai lớp. Giao: `mau-c.png` (có logo), `mau-c-loading.png` (có thanh và mẹo giả), `mau-c-960.png`, và ba lớp PNG rời. Chưa làm file PhotoCraft, chưa xuất webp cho tới khi GDM duyệt màu.
+
+Tự kiểm: đặt con vật cạnh hình mẫu, đếm đủ năm dấu trên. Dịch ba lớp lệch nhau 40 px, không lộ lỗ hay mép cắt.
