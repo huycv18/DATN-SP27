@@ -1,13 +1,13 @@
 // Đọc file cảnh .pcraft ra hình và bảng vị trí cho game (GD-113). Không ghi gì vào file cảnh: gộp nhóm chỉ làm trong bộ nhớ của photocraft-cli.
 //   cd projects/game-moi && node tools/canh/xuat.mjs [C1 ...]     không ghi mã thì xuất mọi cảnh
-//   --den-nua-co: hình nhóm Ánh sáng còn nửa cỡ (thu_den.py). --ra <thư mục>: ghi ra chỗ khác để thử, không đụng anh/ và bảng hình
+//   --den-nua-co: hình nhóm Ánh sáng còn nửa cỡ (thu_den.py). --cat-mep: cắt mép gần trong suốt của sàn, vách, vật. --ra <thư mục>: ghi ra chỗ khác để thử, không đụng anh/ và bảng hình
 // Mỗi mục trong một nhóm là một món. Tên món có thể kèm cỡ chân "[rộng x sâu cao h]" theo u, đuôi "(chớp 3)", "(chạy 2)", "(quay 6)" thì tự chuyển động, xem dongTuTen.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { basePoint, PX_PER_U } from '../../greybox-web/src/render/anh.mjs';
@@ -143,8 +143,8 @@ export function tachMon(ten, con) {
 }
 
 /** Hình gốc 108 px mỗi u của một món, theo chữ đầu tên lớp: "DEC-002-a copy 3" lấy canh/mon/DEC-002-a.pcraft. */
-function monCua() {
-  const thu = join(RA, 'mon');
+function monCua(ra) {
+  const thu = join(ra, 'mon');
   const so = join(thu, 'kich-co.json');
   const co = existsSync(so) ? JSON.parse(readFileSync(so, 'utf8')) : {};
   return async (tenLop) => {
@@ -169,8 +169,8 @@ function monCua() {
   };
 }
 
-/** denNua: thu hình ánh đèn còn nửa cỡ (thu_den.py). ra: thư mục nhận hình và bảng vị trí. */
-export async function xuat(ma, { denNua = false, ra = RA } = {}) {
+/** denNua: thu hình ánh đèn còn nửa cỡ (thu_den.py). catMep: bỏ các hàng, cột ở mép mà độ đục không quá 2 trên 255. ra: thư mục nhận hình và bảng vị trí. */
+export async function xuat(ma, { denNua = false, catMep = false, ra = RA } = {}) {
   const tam = mkdtempSync(join(realpathSync.native(tmpdir()), 'canh-'));
   const cli = await moCli(tam);
   try {
@@ -236,7 +236,7 @@ export async function xuat(ma, { denNua = false, ra = RA } = {}) {
     const khungCu = existsSync(join(GOC, `${ma}.json`)) ? JSON.parse(readFileSync(join(GOC, `${ma}.json`), 'utf8')) : {};
     const thu = join(ra, ma);
     mkdirSync(thu, { recursive: true });
-    const kho = s < 1 ? monCua() : null;
+    const kho = s < 1 ? monCua(ra) : null;
     const images = {};
     const ds = [];
     const dung = new Set();
@@ -257,9 +257,10 @@ export async function xuat(ma, { denNua = false, ra = RA } = {}) {
       const quay = 'quay' in dongTuTen(o.ten, 0, 1);
       const laDen = denNua && o.lop === 'sang' && !goc108 && !quay; // món quay thì quay quanh tâm hình, cắt mép là lệch
       const o_ = goc108 || quay || laDen ? null : chiaO(w, h, o.lop);
-      const ten = goc108?.file ?? `${createHash('sha256').update(b).update(sua ? JSON.stringify(sua) : '').digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
+      const mep = catMep && !quay && ['san', 'L1', 'ngoai'].includes(o.lop);
+      const ten = goc108?.file ?? `${createHash('sha256').update(b).update(sua ? JSON.stringify(sua) : '').update(mep ? 'mep' : '').digest('hex').slice(0, 12)}.webp`; // hai món cùng hình thì chung một file
       if (!goc108 && !o_ && !laDen) {
-        if (!dung.has(ten) && !existsSync(join(thu, ten))) nen.push([join(tam, f), join(thu, ten), sua, null, null]);
+        if (!dung.has(ten) && (mep || !existsSync(join(thu, ten)))) nen.push([join(tam, f), join(thu, ten), sua, null, null, mep]); // cắt mép thì luôn làm lại, để biết đã cắt bao nhiêu
         dung.add(ten);
       }
       const e = { type: 'room', file: `canh/${ma}/${ten}`, pxPerU: pxu, at: [0, 0], anchor: [tron(mx - x), tron(my - y)], room: ma, lop: o.lop };
@@ -287,7 +288,7 @@ export async function xuat(ma, { denNua = false, ra = RA } = {}) {
       if (laDen) {
         const khoa = dat(e);
         const duong = join(tam, `den-${ds.length}.png`);
-        nen.push([join(tam, f), duong, sua, null, null]);
+        nen.push([join(tam, f), duong, sua, null, null, false]);
         nhomDen.set(o.so, [...(nhomDen.get(o.so) ?? []), { khoa, duong, neo: e.anchor }]);
         continue;
       }
@@ -296,14 +297,17 @@ export async function xuat(ma, { denNua = false, ra = RA } = {}) {
         const t2 = `${createHash('sha256').update(ten).update(JSON.stringify(manh)).digest('hex').slice(0, 12)}.webp`;
         const khoa = dat({ ...e, file: `canh/${ma}/${t2}`, anchor: [tron(e.anchor[0] - manh[0]), tron(e.anchor[1] - manh[1])] });
         dung.add(t2);
-        if (!existsSync(join(thu, t2))) nen.push([join(tam, f), join(thu, t2), sua, manh, khoa]);
+        if (mep || !existsSync(join(thu, t2))) nen.push([join(tam, f), join(thu, t2), sua, manh, khoa, mep]);
       }
     }
     // exportLayers chỉ ra bản không mất nét, bộ nén của PhotoCraft lại nặng gấp 20 lần Pillow. Chỉ nén hình mới đổi.
     if (nen.length) {
-      const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfrom PIL import ImageChops, ImageEnhance\ncu = None\nfor a, b, s, o, k in json.load(sys.stdin):\n  if cu and cu[0] == a:\n    i = cu[1]\n  else:\n   i = Image.open(a).convert('RGBA')\n   if s:\n    al = i.getchannel('A')\n    for n, cat in enumerate(s['cat']):\n      if cat:\n        d = max(1, min(s['tan'], (i.width if n % 2 == 0 else i.height)))\n        m = Image.linear_gradient('L')\n        m = m.rotate([90, 0, 270, 180][n], expand=True).resize((d, i.height) if n % 2 == 0 else (i.width, d))\n        t = Image.new('L', i.size, 255)\n        t.paste(m, [(0, 0), (0, 0), (i.width - d, 0), (0, i.height - d)][n])\n        al = ImageChops.multiply(al, t)\n    i = ImageEnhance.Brightness(i.convert('RGB')).enhance(s['sang']).convert('RGBA')\n    i.putalpha(al)\n   cu = (a, i)\n  if o:\n    i = i.crop((o[0], o[1], o[0] + o[2], o[1] + o[3]))\n    if not i.getchannel('A').getbbox():\n      print(k)\n      continue\n  i.save(b, compress_level=1) if b.endswith('.png') else i.save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 60000 });
+      const py = spawnSync(PY, ['-X', 'utf8', '-c', "import json, sys\nfrom PIL import Image\nfrom PIL import ImageChops, ImageEnhance\ncu = None\nfor a, b, s, o, k, mep in json.load(sys.stdin):\n  if cu and cu[0] == a:\n    i = cu[1]\n  else:\n   i = Image.open(a).convert('RGBA')\n   if s:\n    al = i.getchannel('A')\n    for n, cat in enumerate(s['cat']):\n      if cat:\n        d = max(1, min(s['tan'], (i.width if n % 2 == 0 else i.height)))\n        m = Image.linear_gradient('L')\n        m = m.rotate([90, 0, 270, 180][n], expand=True).resize((d, i.height) if n % 2 == 0 else (i.width, d))\n        t = Image.new('L', i.size, 255)\n        t.paste(m, [(0, 0), (0, 0), (i.width - d, 0), (0, i.height - d)][n])\n        al = ImageChops.multiply(al, t)\n    i = ImageEnhance.Brightness(i.convert('RGB')).enhance(s['sang']).convert('RGBA')\n    i.putalpha(al)\n   cu = (a, i)\n  if o:\n    i = i.crop((o[0], o[1], o[0] + o[2], o[1] + o[3]))\n    if not i.getchannel('A').getbbox():\n      print(k)\n      continue\n  if mep:\n    q = i.getchannel('A').point(lambda v: 255 if v > 2 else 0).getbbox()\n    if not q and o:\n      print(k)\n      continue\n    if q and q != (0, 0, *i.size):\n      i = i.crop(q)\n      print(b, q[0], q[1], sep='\\t')\n  i.save(b, compress_level=1) if b.endswith('.png') else i.save(b, 'WEBP', quality=82, method=4)"], { input: JSON.stringify(nen), encoding: 'utf8', timeout: 180000 });
       if (py.status) throw new Error(`${ma}: nén hình hỏng: ${py.stderr || py.error}`);
-      for (const khoa of py.stdout.split(/\r?\n/).filter(Boolean)) { delete images[khoa]; ds.splice(ds.indexOf(khoa), 1); } // ô không có gì
+      const ra1 = py.stdout.split(/\r?\n/).filter(Boolean);
+      for (const khoa of ra1.filter((v) => !v.includes('\t'))) { delete images[khoa]; ds.splice(ds.indexOf(khoa), 1); } // ô không có gì
+      const daCat = new Map(ra1.filter((v) => v.includes('\t')).map((v) => v.split('\t')).map(([f, x, y]) => [`canh/${ma}/${basename(f)}`, [Number(x), Number(y)]]));
+      for (const e of Object.values(images)) { const c = daCat.get(e.file); if (c) e.anchor = e.anchor.map((v, i) => tron(v - c[i])); } // mọi chỗ khai chung một file
     }
     if (nhomDen.size) {
       const py = spawnSync(PY, ['-X', 'utf8', '-B', fileURLToPath(new URL('thu_den.py', import.meta.url)), 'viec'], { input: JSON.stringify({ ra: thu, px: pxu, nhom: [...nhomDen.values()] }), encoding: 'utf8', timeout: 120000 });
@@ -333,8 +337,8 @@ export async function xuat(ma, { denNua = false, ra = RA } = {}) {
 }
 
 if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { 'den-nua-co': { type: 'boolean' }, ra: { type: 'string' } } });
-  const chon = { denNua: values['den-nua-co'], ...(values.ra && { ra: resolve(values.ra) }) };
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { 'den-nua-co': { type: 'boolean' }, 'cat-mep': { type: 'boolean' }, ra: { type: 'string' } } });
+  const chon = { denNua: values['den-nua-co'], catMep: values['cat-mep'], ...(values.ra && { ra: resolve(values.ra) }) };
   const ma = positionals.length ? positionals : readdirSync(CANH).filter((t) => t.endsWith('.pcraft')).map((t) => t.slice(0, -7));
   for (const t of ma) { const luc = Date.now(); const r = await xuat(t, chon); console.log(`${t}: ${r.mon} món, ${r.file} file, ${((Date.now() - luc) / 1000).toFixed(1)} giây`); }
   if (values.ra) process.exit(0); // bản thử: không gộp vào bảng hình của game

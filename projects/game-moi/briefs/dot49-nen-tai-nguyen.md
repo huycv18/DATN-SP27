@@ -69,3 +69,37 @@ Chưa sửa gì cho GD-135. Khi làm tiếp, theo thứ tự này:
 - Demo giữ hình nguyên byte trong trang thay cho base64. Hình trùng chỉ gói một lần, cây thư mục nguồn không đổi.
 - Cổng trong `artifact/soat-hinh.mjs`: file trùng thì dừng. Hình đèn quá 54 px một u hoặc 1.000.000 điểm thì dừng, trừ món trong `tools/canh/den-giu-co.json` được giữ 108 px. Còn bộ hình cũ thì theo mức cũ. Phép kiểm: `test/gom.test.mjs`.
 - Còn chậm trước Home: mã 2,7 MB và tám hình nhân vật 1,35 MB, trong khi Home chỉ chờ một bộ. Chỗ sửa ở `src/main.mjs` và `src/nhan-vat`, chưa ai nhận.
+
+## ART-81 tạm gác, 2026-12-26 15:50
+
+Hình ánh đèn nửa cỡ và cắt mép đã xuất đủ bộ, phần nhìn GDM duyệt, nhưng không đưa vào 122. Lúc chơi chỉ giảm 10 trên 263 MB ở đỉnh, vì game đã tự bỏ ô trống lúc nạp.
+
+Đo bằng `tools/do-bo-nho.mjs`, ban ngày, MB, bản cũ và bản mới:
+
+| Chặng | Hình cao nhất | Hình cuối chặng | Card cao nhất |
+|---|---|---|---|
+| Trong trạm | 95 và 84 | 86 và 75 | 607 và 540 |
+| Ra bến | 163 và 159 | 163 và 143 | 546 và 523 |
+| Khu Gần | 239 và 220 | 73 và 63 | 654 và 674 |
+| Khu Giữa | 225 và 212 | 213 và 200 | 785 và 718 |
+| Khu Xa | 263 và 253 | 206 và 196 | 746 và 761 |
+| Trong Cinder | 182 và 196 | 177 và 156 | 601 và 697 |
+| Bay về | 206 và 214 | 201 và 214 | 541 và 632 |
+| Về trạm | 202 và 198 | 70 và 61 | 685 và 582 |
+| Đỉnh cả chuyến | 263 và 253 | | 785 và 761 |
+
+- **Chỉ có một cặp, ban ngày.** Chưa biết độ dao động, không có số ban đêm. Dừng đo giữa chừng để nhường máy.
+- **Đỉnh trong Cinder tăng 14 MB và lúc bay về tăng 8 MB, chưa rõ vì sao.** Cuối chặng Cinder thì lại giảm 21 MB. Có thể chỉ là dao động.
+- Dung lượng tải giảm khoảng 5% ở bốn cảnh đã tính.
+
+**Mở lại khi:** máy yếu báo thiếu bộ nhớ hình, hoặc đích 180 MB thành bắt buộc. Lúc đó đo thêm ít nhất một cặp ngày và hai cặp đêm, và tìm ra vì sao Cinder tăng, rồi mới thay.
+
+**Cách làm lại**, đứng ở `projects/game-moi`:
+
+| Bước | Lệnh |
+|---|---|
+| Xuất cả bộ, khoảng 10 phút | `node tools/canh/xuat.mjs --den-nua-co --cat-mep --ra thu/bo-122 <mọi mã cảnh trừ CINDER-NGOAI>` |
+| Đối chiếu với bản trong game | `python -X utf8 -B tools/canh/doi_chieu.py thu/bo-122` |
+| Thay vào game, một lượt cả bộ | `node tools/canh/thay-bo.mjs thu/bo-122` |
+
+Bộ đã xuất nằm ở `projects/game-moi/thu/bo-122/` trên laptop, ngoài repo. File cảnh có sửa sau hôm nay thì phải xuất lại. Không thay lẻ từng cảnh: một hình đèn nửa cỡ lọt vào là cổng đóng gói báo lỗi các hình còn lại. CINDER-NGOAI không có file gốc `.pcraft` trên máy, giữ bản đang có.

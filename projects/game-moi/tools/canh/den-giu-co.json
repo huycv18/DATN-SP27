@@ -1,0 +1,91 @@
+{
+ "BEN-EMBER": [
+  "Đèn Cụm A Hàng chờ",
+  "Đèn Cụm E Trạm drone",
+  "Đèn Cụm F Nạp Oxy",
+  "Đèn cửa khí"
+ ],
+ "C1": [
+  "Đèn cứu hộ (chớp 3)",
+  "Đèn và màn bình khí góc nam",
+  "Đèn và màn bảng van"
+ ],
+ "C3": [
+  "Đèn dải hút hơi thấp [6,4x0,6 cao 0,6]",
+  "Đèn pH-C3_be-nhat-ky"
+ ],
+ "C6": [
+  "Đèn pH-C6_bac-goc [0,3x0,3]"
+ ],
+ "C7": [
+  "Đèn dải máy khí góc tây [0,3x3,13 cao 0,6]"
+ ],
+ "HUB-da-sua": [
+  "Đèn bàn holo",
+  "Đèn bàn điều phối",
+  "Đèn bảng khóa cửa đông",
+  "Đèn ghế 4",
+  "Đèn holo bãi vỡ",
+  "Đèn máy chủ",
+  "Đèn trạm drone",
+  "Đèn trụ cửa Khoang neo",
+  "Đèn trụ cửa Liên lạc",
+  "Đèn vách thấp tây nam",
+  "Đèn vách trạng thái",
+  "Đèn vách tây"
+ ],
+ "HUB-hong": [
+  "Máng sàn chập chờn 1 (chớp 3)",
+  "Máng sàn chập chờn 2 (chớp 5)",
+  "Sơ đồ trạm lập lòe (chớp 4)",
+  "Đèn trụ bắc lối sang Cảng",
+  "Đèn vách trạng thái"
+ ],
+ "KH04-da-sua": [
+  "Đèn ròng rọc",
+  "Đèn tời"
+ ],
+ "KH04-hong": [
+  "Dải LED sót (chớp 3)",
+  "Màn lực kéo nhiễu (chớp 5)",
+  "Đèn tủ điện (chớp 4)"
+ ],
+ "KH05-da-sua": [
+  "Đèn bàn chế tạo",
+  "Đèn lò tinh chế",
+  "Đèn máy in vật liệu"
+ ],
+ "KH05-hong": [
+  "Dải LED sót (chớp 3)",
+  "Màn lò nhiễu (chớp 5)",
+  "Đèn máy in vật liệu"
+ ],
+ "KH06-da-sua": [
+  "Đèn quầy bán",
+  "Đèn sàn và vách",
+  "Đèn vách nam và tây"
+ ],
+ "KH06-hong": [
+  "Dải LED sót (chớp 3)",
+  "Màn liên lạc nhiễu (chớp 5)",
+  "Đèn bộ đàm (chớp 4)"
+ ],
+ "KH07-da-sua": [
+  "Đèn bảng đơn và khay",
+  "Đèn cửa sang Trung tâm",
+  "Đèn máy phân loại hàng"
+ ],
+ "KH07-hong": [
+  "Dải LED sót 1 (chớp 3)",
+  "Màn đơn hàng nhiễu (chớp 5)",
+  "Đèn cổng dock (chớp 5)"
+ ],
+ "KH13-da-sua": [
+  "Đèn tủ đang chạy"
+ ],
+ "KH13-hong": [
+  "Màn bơm nhiễu (chớp 5)",
+  "Đèn tủ làm mát 1",
+  "Đèn tủ làm mát 2"
+ ]
+}
