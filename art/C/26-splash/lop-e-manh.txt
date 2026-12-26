@@ -1,0 +1,6 @@
+Cutout sheet, 16:9, on a perfectly flat, uniform, pure bright green background (#00FF00). No gradient, no shadow, no glow and no haze on the green.
+Eight separate pieces of a wrecked spaceship, seen exactly from above, floating flat, wide green gaps between all of them, nothing touches the picture edges:
+top row, large: 1) a big torn hull section with riveted steel plates and a faded orange stripe, jagged edges; 2) a broken curved hull rib, a steel arc with round lightening holes; 3) a big bent floor section with a missing plate and a snapped I-beam; 4) a second hull corner with exposed inner frames and two torn cables.
+bottom row, small: 5) a short steel truss; 6) a sealed supply crate from above; 7) a torn pipe with an open round end; 8) a small jagged plate.
+Reference image 1: take ONLY the drawing style from it: clean navy ink outlines, flat matte colors, subtle paper grain, dark indigo violet steel with slightly lighter edges. The light is cool and dim, only a thin faint amber edge on one side. All steel, no wood.
+RULES: no people, no creatures, no station, no text, no letters, no numbers, no logo, no frame, no green inside the pieces.

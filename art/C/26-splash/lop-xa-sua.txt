@@ -1,0 +1,5 @@
+Edit reference image 1. Keep everything exactly as it is: camera, 16:9 framing, all arches, cables, torn hull plates, orange stripes, sky, the big warm glow and its position, the violet haze, the dark calm bottom, drawing style and colors. Change ONLY the two walkways at the left and right sides.
+PROBLEM: they look like wooden piers with planks, posts and railings.
+CHANGE: turn both into the broken steel decks of a wrecked spaceship: thick riveted steel floor plates with torn, bent, jagged edges, plate seams and a few missing plates, carried by heavy steel I-beams with visible flanges and round lightening holes, snapped off and bent downward; broken pipes with open round ends and a few torn cables hang under the deck. Same position, same perspective, same size, same warm light from the glow along the edges facing it. The undersides fade into the violet haze as before.
+REMOVE: all railings, all fences, all wooden planks, all wooden posts and braces. In place of the railing on the right only two or three bent stubs of steel frame remain.
+RULES: no wood, no creatures, no station, no people, no text, no letters, no logo, no interface, no border.

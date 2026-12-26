@@ -10,7 +10,7 @@ Mọi số đo theo khung 1920x1080. Cột phần trăm tính theo **chiều r�
 |---|---|---|---|---|---|---|
 | C, xác tàu mẹ | `xac-tau` | 276.250 | 32.226 | 122.136 | 430.612 byte | 1.228 |
 | D, buồng ngủ đông | `ngu-dong` | 134.706 | 126.136 | 211.596 | 472.438 byte | 1.200 |
-| E, nhìn từ trên | `nhin-tren` | chưa xuất, chờ GDM duyệt màu | | | nén thử 322.066 byte | |
+| E, nhìn từ trên | `nhin-tren` | 105.898 | 33.104 | 109.632 | 248.634 byte | 774 |
 
 File gốc nhiều lớp: `file-craft/PhotoCraft/splash/<tên>.pcraft`, không vào repo. Dựng lại: `python -X utf8 -P art/C/26-splash/xuat.py c` (hoặc `d`, `e`).
 
@@ -33,7 +33,9 @@ Tính từ vị trí đứng yên, mỗi phía.
 |---|---|---|---|
 | C | 40 px | 0, đứng yên | 15 px. Từ 20 px đuôi hoặc cánh chạm trạm |
 | D | 40 px | 0, đứng yên | ngang 40 px, dọc 15 px. Dọc nhiều hơn thì chân buồng rời mặt sàn |
-| E | 40 px | 40 px | 40 px |
+| E | ngang 40 px, dọc 12 px. Dọc nhiều hơn thì cánh chạm chân logo | 40 px | 40 px |
+
+Ở E, sương tím và quầng cam loang rộng nằm trong lớp xa, phủ kín 2000x1160 và trôi cùng con vật, nên không có mép riêng. Lớp giữa chỉ có trạm và quầng sát trạm.
 
 Số của lớp gần ở C đo khi lớp giữa đứng yên. Cho cả hai cùng trôi thì độ lệch giữa hai lớp không quá 15 px.
 
@@ -66,6 +68,6 @@ Không có tấm nền phía sau. Thanh, phần trăm và mẹo nằm thẳng tr
 | Mẹo | chỗ đặt | giữa màn (960), tâm dòng ở 988, dưới tâm thanh 51 | 2,66 |
 | | chữ | Montserrat 500, 26, `#F3EFE6` | 1,35 |
 
-Phần trăm đặt ngoài thanh nên thanh vẫn ở đúng giữa màn. Tương phản thấp nhất của chữ trên tranh: C 16,5 lần, D 15,1 lần, E 15,1 lần.
+Phần trăm đặt ngoài thanh nên thanh vẫn ở đúng giữa màn. Tương phản thấp nhất của chữ trên tranh: C 16,5 lần, D 15,1 lần, E 14,7 lần.
 
 Xem mẫu: `mau-c-loading.png`, `mau-d-loading.png`, `mau-e-loading.png`.
