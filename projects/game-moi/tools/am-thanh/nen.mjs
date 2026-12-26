@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Nén am-thanh/goc thành greybox-web/am-thanh/bo-am.json: Opus trong vỏ Ogg, cả bộ một file.
+// Riêng âm dùng ngay ở Home ra bo-home.json cùng dạng, để cú bấm đầu không phải đợi cả bộ tải xong.
 // Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 1,5 MB.
-// Tham số "moi": chỉ nén file chưa có trong bo-am.json.
+// Tham số "moi": chỉ nén file chưa có trong bo-am.json hay bo-home.json.
 // Tham số "nhac": nén nhạc nghe thử (GD-138) thành am-thanh/goc/nhac.json, không vào game.
 //   ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" tools/am-thanh/nen.mjs   (đứng ở projects/game-moi)
 // Bộ nén là WebCodecs của Edge, nên đổi bản Edge thì số byte có thể khác, tiếng không khác.
@@ -15,6 +16,7 @@ const GOC = new URL('../../am-thanh/', import.meta.url);
 const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
+const HOME = ['SFX_UI_Click'];
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
@@ -108,7 +110,7 @@ async function so(ten, lap, le, chu) {
 const bang = GIONG
   ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
-const cu = new Map(CHI_MOI ? JSON.parse(readFileSync(new URL(TEN_RA, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f])) : []);
+const cu = new Map(CHI_MOI ? [TEN_RA, 'bo-home.json'].flatMap((t) => JSON.parse(readFileSync(new URL(t, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f]))) : []);
 const chu = createServer((req, res) => {
   const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
   res.writeHead(200, { 'Content-Type': m ? 'audio/wav' : 'text/html; charset=utf-8' });
@@ -143,8 +145,12 @@ try {
   chu.close();
 }
 mkdirSync(NOI_RA, { recursive: true });
-const goi = JSON.stringify({ kieu: 'audio/ogg; codecs=opus', le: LE, am: bang });
+const goiRa = (am) => JSON.stringify({ kieu: 'audio/ogg; codecs=opus', le: LE, am });
+const tach = TEN_RA === 'bo-am.json';
+const goi = goiRa(tach ? bang.filter((a) => !HOME.includes(a.ten)) : bang);
 writeFileSync(new URL(TEN_RA, NOI_RA), goi);
-if (goi.length > TRAN) hong += 1;
-console.log(`\n${bang.length} âm, ${(tong / 1e6).toFixed(2)} MB Opus, ${TEN_RA} ${(goi.length / 1e6).toFixed(2)} MB trên trần ${TRAN / 1e6} MB. ${hong} RỚT.`);
+const home = tach ? goiRa(bang.filter((a) => HOME.includes(a.ten))) : '';
+if (tach) writeFileSync(new URL('bo-home.json', NOI_RA), home);
+if (goi.length + home.length > TRAN) hong += 1;
+console.log(`\n${bang.length} âm, ${(tong / 1e6).toFixed(2)} MB Opus, ${TEN_RA} ${(goi.length / 1e6).toFixed(2)} MB, bo-home.json ${(home.length / 1e3).toFixed(0)} KB, trần ${TRAN / 1e6} MB. ${hong} RỚT.`);
 process.exit(hong ? 1 : 0);

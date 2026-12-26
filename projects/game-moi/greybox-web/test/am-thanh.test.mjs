@@ -12,7 +12,9 @@ import { DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc, saiCua } from '../src/nhan-vat/buoc.mjs';
 import { taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
 
-const GOI = docJson('am-thanh/bo-am.json');
+const BO = docJson('am-thanh/bo-am.json');
+const HOME = docJson('am-thanh/bo-home.json');
+const GOI = { ...BO, am: [...BO.am, ...HOME.am] };
 
 function acGia() {
   const ts = (v = 0) => ({ value: v, setTargetAtTime(x) { this.value = x; } });
@@ -50,6 +52,10 @@ test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, khớp bảng m�
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
   assert.deepEqual(GOI.am.map((a) => a.ten).sort(), Object.keys(AM).sort());
   assert.ok(JSON.stringify(GOI).length < 4e6);
+  assert.deepEqual(HOME.am.map((a) => a.ten), ['SFX_UI_Click']);
+  assert.ok(!BO.am.some((a) => a.ten === 'SFX_UI_Click'));
+  assert.equal(HOME.le, BO.le);
+  assert.ok(JSON.stringify(HOME).length < 4e4, 'gói Home phải nhỏ');
   assert.ok(GOI.le > 0);
   for (const a of GOI.am) for (const f of a.file) {
     assert.ok(f.dai > 0.02 && f.am.startsWith('T2dnU'), `${f.ten} phải là Ogg`); // "OggS"
@@ -181,7 +187,7 @@ async function game(them = {}, { khongMo, mucAm } = {}) {
     player: { vx: 0, vz: 0, forceX: 0, forceZ: 0, oxygen: 100, oxygenMax: 100, mode: 'flying' },
     gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605', 'TOL-606'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
   };
-  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm });
+  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGoiHome: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm });
   if (!khongMo) { cuaSo.ban('pointerdown'); await am.sanSang(); }
   const buoc = (n = 1) => { ctx.tick += n; ac.currentTime += n / 50; am.cap(); };
   const keu = () => { const d = am.may().dangKeu(); ac.nguon.filter((x) => !x.loop && !x.dung).forEach((x) => x.het()); return d.filter((t) => AM[t] && !/Loop|AMB/.test(t)); };
@@ -205,6 +211,36 @@ test('chỉ mở sau lần bấm đầu tiên, và chỉ mở một lần. Ẩn 
   g.cuaSo.document.hidden = false;
   g.cuaSo.document.ban('visibilitychange');
   assert.equal(g.ac.state, 'running');
+});
+
+test('gói Home tới trước thì tiếng bấm kêu ngay, gói lớn hỏng hay chưa về cũng vậy, cú bấm đầu được phát bù trong 0,3 giây', async () => {
+  const mot = async ({ tre, goiLon = () => new Promise(() => {}), tong }) => {
+    const ac = acGia();
+    const cuaSo = cuaSoGia();
+    let gio = 0;
+    let moHome;
+    const am = createAmThanh({ events: busGia() }, { cuaSo, taoAC: () => ac, dongHo: () => gio, ngau: () => 0.5, mucAm: () => (tong === undefined ? {} : { tong }),
+      truoc: new Promise(() => {}), truocHome: Promise.resolve(), layGoi: goiLon,
+      layGoiHome: () => new Promise((xong) => { moHome = () => xong({ le: goiGia.le, am: goiGia.am.filter((a) => a.ten === 'SFX_UI_Click') }); }),
+      layGiong: async () => giongGia });
+    const nut = { disabled: false, dataset: {}, classList: { contains: () => false }, closest: () => nut };
+    cuaSo.ban('keydown');
+    cuaSo.document.ban('click', { target: nut }); // Enter: click tới cùng lúc, máy chưa có
+    await xaHang();
+    gio = tre;
+    moHome();
+    await xaHang();
+    await xaHang();
+    return { am, cuaSo, nut, ac };
+  };
+  const g = await mot({ tre: 200 });
+  assert.deepEqual(g.am.may().dangKeu(), ['SFX_UI_Click']);
+  g.ac.currentTime += 1;
+  g.cuaSo.document.ban('click', { target: g.nut });
+  assert.equal(g.am.may().dangKeu().length, 2);
+  assert.deepEqual((await mot({ tre: 500 })).am.may().dangKeu(), [], 'muộn quá thì bỏ');
+  const hong = await mot({ tre: 100, goiLon: async () => { throw new Error('404'); } });
+  assert.deepEqual(hong.am.may().dangKeu(), ['SFX_UI_Click']);
 });
 
 test('mỗi sự kiện ra đúng tiếng', async () => {

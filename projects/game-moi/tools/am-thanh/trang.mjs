@@ -5,7 +5,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-const goi = doc('../../greybox-web/am-thanh/bo-am.json');
+const [bo, home] = ['bo-am', 'bo-home'].map((t) => JSON.parse(doc(`../../greybox-web/am-thanh/${t}.json`)));
+const goi = JSON.stringify({ ...bo, am: [...bo.am, ...home.am] });
 const ma = [doc('../../greybox-web/src/am-thanh/bang.mjs'), doc('../../greybox-web/src/am-thanh/may.mjs')]
   .join('\n').replace(/^import .*$/gm, '').replace(/^export /gm, '');
 

@@ -26,24 +26,35 @@ export function createAmThanh(ctx, {
   cuaSo = globalThis.window, mucAm = () => ({}),
   taoAC = () => new AudioContext({ latencyHint: 'interactive' }),
   layGoi = () => fetch('am-thanh/bo-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
+  truocHome = truoc, // gói nhỏ cho Home (tiếng bấm) được đi sớm hơn
+  dongHo = () => performance.now(),
 } = {}) {
   let ac = null;
-  let may = null; // có sau lần bấm đầu tiên và khi đã giải nén xong
+  let may = null; // có sau lần bấm đầu tiên và khi gói đầu tiên đã giải nén xong
+  let bamCho = null; // cú bấm tới lúc máy chưa có: { ban, luc }
   let mucCu = '';
   let xongMo = null;
   const doc = cuaSo?.document;
 
-  const goi = truoc.then(layGoi).catch((err) => { console.warn(`Không có âm thanh: ${err.message}`); return null; });
+  const tai = (sau, lay) => sau.then(lay).catch((err) => { console.warn(`Không có âm thanh: ${err.message}`); return null; });
+  const cacGoi = [tai(truocHome, layGoiHome), tai(truoc, layGoi)];
   async function moRa() {
     ac = taoAC();
-    const g = await goi;
-    if (!g) return;
     const m = createMay(ac, { ngau });
-    await m.nap(g);
-    may = m;
+    await Promise.all(cacGoi.map(async (goi) => {
+      const g = await goi; // gói nào về trước thì nạp trước, gói kia hỏng không kéo theo
+      if (!g) return;
+      await m.nap(g);
+      if (may) return;
+      may = m;
+      may.datMuc(mucAm()); // trước khi phát bù, kẻo người tắt tiếng vẫn nghe
+      if (bamCho && dongHo() - bamCho.luc <= 300) may.phat('SFX_UI_Click', { ban: bamCho.ban });
+      bamCho = null;
+    }));
   }
   const CU_CHI = ['pointerdown', 'keydown'];
   const mo = () => {
@@ -57,7 +68,10 @@ export function createAmThanh(ctx, {
   const nutCua = (e) => { const b = e.target?.closest?.('button'); return b && !b.disabled ? b : null; };
   doc?.addEventListener('click', (e) => {
     const b = nutCua(e);
-    if (b) may?.phat('SFX_UI_Click', { ban: b.dataset.lui ? NUT.quayLai : b.classList.contains('chinh') ? NUT.dongY : NUT.bam });
+    if (!b) return;
+    const ban = b.dataset.lui ? NUT.quayLai : b.classList.contains('chinh') ? NUT.dongY : NUT.bam;
+    if (may) may.phat('SFX_UI_Click', { ban });
+    else bamCho = { ban, luc: dongHo() }; // Enter cho click ngay sau keydown, lúc đó máy còn đang giải nén
   }, true);
   let nutRe = null;
   doc?.addEventListener('pointerover', (e) => {
