@@ -61,7 +61,7 @@ Mỗi bài là một nhóm lớp cùng độ dài. Phát tất cả cùng lúc t
 
 Giây vào và ra của lớp ngoài: nen 4, chude 2, giua 6, xa 8 (đạt khoảng 95% trong chừng đó giây). Lớp trạm khoảng 2 s.
 
-Sáu lớp trạm bật hết là đúng bản A Lead đã chọn. nen + chude là khu Gần, giua và xa là hai lớp thêm của bản A. nha và nguyhiem chỉ có trong game.
+Sáu lớp trạm bật hết là đúng bản A Huy đã chọn. nen + chude là khu Gần, giua và xa là hai lớp thêm của bản A. nha và nguyhiem chỉ có trong game.
 
 ### Lớp theo tình huống
 

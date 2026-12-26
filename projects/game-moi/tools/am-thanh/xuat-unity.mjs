@@ -178,7 +178,7 @@ export function xuatAmThanh(ra) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ra = process.argv[2] ?? join(GOC, 'goi-unity/TheNovent_Unity_Handover/05_AmThanh');
+  const ra = process.argv[2] ?? join(GOC, '../../goi-unity/TheNovent_Unity_Handover/05_AmThanh') /* gói nằm ở gốc repo */;
   console.log(`${xuatAmThanh(ra)} file âm, bảng và README ở ${ra}`);
   if (!process.argv[2]) copyFileSync(join(ra, 'bang-am.csv'), join(GOC, 'ban-giao/unity/bang-am.csv')); // bản bảng trong git
 }

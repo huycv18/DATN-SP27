@@ -28,7 +28,7 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 
 | Mục | Nội dung |
 |---|---|
-| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Lead chốt, câu ngắn PROPOSED |
+| Luật | `briefs/dot45-giong-vao-game.md`, kịch bản `ban-giao/long-tieng/kich-ban-thu.md`. Giọng Ngọc Huyền Huy chốt, câu ngắn PROPOSED |
 | Mã web | `src/am-thanh/giong.mjs`, `index.mjs` (`cauDangHien`, `capCang`), mã câu trong `src/data/thoai.mjs` |
 | Số | `bang-am.csv` (nhóm `giong`) |
 | Phải làm | trình đọc một câu một lúc, hàng câu của màn thoại, câu ngắn theo nhóm, thanh Giọng nói |
@@ -73,4 +73,4 @@ Số đọc từ mã đang chạy. Mã web ở `projects/game-moi/greybox-web/`.
 | Nhạc trở lại khi thấy cửa Cinder chưa làm (mới có đổi khu và về gần nhà) | GDD |
 | Ngoài về trạm: GDD nói lớp Nhà nối thẳng thành nhạc trạm, web tắt bài ngoài trong 2 s rồi phát bài trạm từ đầu | GDD nếu làm được gọn, chưa gấp |
 | Sửa xong khoang: GDD nói nhạc cụ tự giới thiệu rồi vào dàn, web cho vào dàn cùng lúc câu giới thiệu | GDD |
-| Bài Menu, Cinder, Scrapmaw, Cảng chưa có | chờ Lead mở chặng 3 |
+| Bài Menu, Cinder, Scrapmaw, Cảng chưa có | chờ Huy mở chặng 3 |
