@@ -120,13 +120,15 @@ Khung dài nhất khi có card, nhịp khoảng 72 khung mỗi giây. Đo trên 
 | Vào Cinder, qua các phòng | 17 | Đạt |
 | Ra lại ngoài | 29 | Đạt |
 
+Cập nhật sau `fb1d8fbd` (dành cho 120): đã xong phần cắt hình thành mảnh, thả hình khi đổi nơi, xếp thứ tự giải nén. Đi sáu phòng Cinder 20 lượt mỗi ca, 54.474 khung, thiếu sàn 0 (đếm ngay trước khi gộp với phần của Tech Lead, bản gộp chạy lại 10 lượt cũng 0). Chơi năm chuyến liền không thấy tab rò rỉ.
+
 Việc còn lại, theo thứ tự:
-1. Không có card: lấy hồ sơ cú khựng 0,3 giây lúc ra bến và 0,2 giây lúc vào Cinder.
-2. Đo lại bảng trên lúc máy yên, cả hai ca, trên bản đã có sửa `setSize`.
-3. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
-4. Vào Cinder và sang C2 còn hình chưa kịp nạp, lâu nhất 0,2 giây, mắt chưa thấy nháy.
-5. A4: rác bộ nhớ, chưa bắt đầu.
-6. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
-7. Cắt chỗ trống của hình: C2 bớt 49%, bến Ember 18%. Code cất ở thư mục ghi chú chung, `dev5-cat-hinh`. Bộ vẽ WebGL không đạt nên phần này tới lượt.
+1. Không card, khung đầu lúc sáng màn khi ra bến: 67 tới 83 ms, đích 50. GDM chấp nhận cho 120, làm ở bản sau. Đo bằng `do-ra-ben.mjs` của Tech Lead, ba lượt trên `fb1d8fbd`.
+2. Không card, bay từ bến tới cửa Cinder: 93 tới 107 ms trên `77a8dfc6`, chưa đo lại sau `fb1d8fbd`.
+3. Đo lại bảng trên đúng gói 120, cả hai ca, lúc máy yên. Có card, chuyến đầu ra lại ngoài từng ra 103 ms: đo lại rồi mới sửa.
+4. Lát dài nhất khi ghép map là 5 tới 8 ms lúc máy rảnh, có lúc 19 ms, chưa đạt hạn 4 ms.
+5. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
+
+Bẫy: đừng xin giải nén trước hình vật rời trong lúc bay. Có card thì số khung vẽ được tụt từ khoảng 6.600 còn 750 trong cùng một lượt đo. Chỉ xin lúc màn còn tối.
 
 Công cụ đo ở thư mục ghi chú chung, `dev5-do`. Đo ở nhịp thật (`NHIP=12`): thả hết nhịp thì việc của card dồn lại, sinh cú khựng giả tới 0,3 giây.
