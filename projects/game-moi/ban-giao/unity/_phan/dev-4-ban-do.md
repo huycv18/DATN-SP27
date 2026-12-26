@@ -385,3 +385,79 @@ Thả tay giữa chừng thì việc giữ làm lại từ đầu. Sau một l�
 | Nhận trước giao mà chưa xong lúc giao | thành dịch vụ sau giao |
 | Từ chối | không mất tiền, không mất RP. Từ chối sau giao thì tàu đi |
 | Xong | 20 Tally, +1 RP, trả ngay vào tiền phiên |
+
+## Truyện và cảnh thoại
+
+**Làm gì:** đạt mốc thì xếp một cảnh thoại, người chơi xem khi đã ở trạm. Người được cứu đứng trong trạm, bấm vào thì nói một câu theo tình hình.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `cot-truyen.md` 2.1 (luật 6, 8, 14, 16, 18, 19, 21), bảng "Thoại cảnh chương 1" |
+| Mã web | `src/data/thoai.mjs` (`CANH`, `NOI`, `BONG_BONG`, `cauNoi`), `src/game/index.mjs` (`datMoc`, `xongCanh`), `src/ui/man/thoai.mjs`, chân dung `src/ui/hinh-vat.mjs` |
+| Số | Chữ: `strings/strings.tsv` (mã `VO_*`, `NOI_*`). Nét mặt theo câu nằm trong mã (`MAT`) |
+| Unity đang có | chưa có (theo `briefs/dot54-ban-giao-unity.md`) |
+| Phải làm | Hàng chờ cảnh trong bản lưu, hộp thoại, lời theo trạng thái, giọng đọc theo mã câu |
+| Co-op | Host nắm mốc. Mỗi người chơi có hàng chờ cảnh riêng và xem mỗi cảnh nhiều nhất một lần (luật 19) |
+| Phép kiểm chép sang được | `test/tram.test.mjs`: "UI-53 hiện ở mốc truyện khi đã về trạm...", "cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã", "câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự", "GD-136: câu nói trên trạm theo trạng thái..." |
+| Web khác GDD | Web giữ một hàng chờ chung trong bản lưu (chỉ 1 người). Unity làm theo luật 19 |
+
+| Cảnh | Lúc xếp | Số câu |
+|---|---|---|
+| `UI-05` tỉnh dậy | tạo thế giới mới, hiện ngay. Sau đó hiện tên chương | 2 (radio) |
+| `C1.4` | cứu Ingrid | 2 |
+| `sua-KH05` | sửa Xưởng | 1 |
+| `C1.6` | cứu Linh | 2 |
+| `C1.7` | KH06 và KH07 cùng chạy | 2 |
+| `khen-mau` | mang mẫu sống 3 sao đầu tiên về, khi Ingrid đã ở trạm | 1 |
+| `C1.8` | giao xong đơn hướng dẫn. Trong phiên chỉ có một bong bóng Tikko, cảnh phát sau phiên | 3 |
+| `C1.9` | lắp động cơ. Phát trước màn hết chương | 4 |
+
+**Thứ tự hiện:** cảnh chỉ mở khi đang ở trạm, không có màn chuyển đang chạy, và hàng chờ có cảnh. Mỗi lần một cảnh, đọc hết thì lấy ra khỏi hàng, còn thì mở cảnh kế.
+
+**Hộp thoại:** chân dung đứng trên cảnh được làm tối (đen 30%), khung chữ ở đáy. Việt và Niamh đứng bên phải, người khác bên trái. Phím: E, Enter, Space hay bấm bất kỳ đâu sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
+
+**Lời theo trạng thái (Nói chuyện):** mỗi người có danh sách câu theo thứ tự ưu tiên, lấy câu đầu tiên đúng điều kiện và khác câu vừa nói. Một lần bấm một câu.
+
+| Người | Câu (ưu tiên từ trên) | Khi |
+|---|---|---|
+| Ingrid | NOI_ING_04 | đã hạ Scrapmaw, chưa có van |
+| | NOI_ING_03 | xong đơn hướng dẫn, chưa hạ Scrapmaw |
+| | NOI_ING_02 | Xưởng đã sửa |
+| | NOI_ING_01 | Xưởng chưa sửa |
+| Linh | NOI_LIN_04 | đã hạ Scrapmaw |
+| | NOI_LIN_03 | Cảng đã sửa, pha Tối |
+| | NOI_LIN_02 | Cảng đã sửa, không phải Tối |
+| | NOI_LIN_01 | Liên lạc hay Cảng chưa sửa |
+
+**Ca biên:** tải lại giữa chừng thì cảnh chưa đọc vẫn còn. Đang chuyển ngày thì cảnh chờ chuyển xong. Cảnh đã bỏ qua không hiện lại. Cảnh tỉnh dậy không nằm trong bản lưu, tải lại là không xem lại.
+
+## Chỉ dẫn người mới
+
+**Làm gì:** một dòng ở đáy màn nói việc cần làm lúc đó, kèm vòng sáng ở đích. Làm được rồi thì không nhắc nữa. Không khóa điều khiển.
+
+| Mục | Nội dung |
+|---|---|
+| Luật | `ux-ui.md` 2.10. Bản web làm theo `ban-giao/greybox-web/demo-d4.md` mục 2 tới 4 |
+| Mã web | `src/tools/chi-dan.mjs` (`BUOC`, `createChiDan`), `src/ui/chi-dan.mjs`, `src/data/chi-dan.mjs` |
+| Số | Trong mã: đọc 8 s, chưa làm sau 20 s thì đích nhấp nháy |
+| Unity đang có | chưa rõ |
+| Phải làm | Bảng bước (điều kiện hiện, điều kiện đã học, đích), một thanh chữ, vòng sáng, công tắc trong Cài đặt |
+| Co-op | Mỗi máy tự giữ tiến độ hướng dẫn của mình (`ky-thuat.md` luật 19) |
+| Phép kiểm chép sang được | `test/chi-dan.test.mjs`: "chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự...", "chuyến đầu: vòng một, dừng trong vòng hai...", "cảnh báo chiếm thanh, câu cũ quay lại sau" |
+| Web khác GDD | Web lưu bước đã học vào bản lưu thế giới (`flags.daHoc`). GDD để ở máy từng người: theo GDD |
+
+**Cách chọn:** mỗi khung duyệt bảng theo thứ tự ưu tiên (từ trên xuống). Bước đã học thì bỏ. Bước đã làm được (và bước phải xong trước đã xong) thì đánh dấu học. Lấy bước đầu tiên đủ điều kiện hiện.
+
+| Nhóm | Bước (theo thứ tự ưu tiên) |
+|---|---|
+| Cảnh báo (chiếm thanh) | `demo.oxy25` (Oxy ≤ 25%, nhắc lại mỗi chuyến), `tut.t14` (quái báo đòn trong 7 u) |
+| Bắt con vật | `tut.t39`, `tut.t19`, sau đó `tut.t13` |
+| Chuyến đầu | `tut.t04` (bay tới vòng sáng 12 u), `tut.t05` (dừng trong vòng 19 u), `tut.t02` |
+| Khai thác, nhặt, túi | `tut.t08` hoặc `demo.drill`, `tut.t38`, `tut.t07`, `tut.t11` |
+| Oxy và đường về | `demo.oxy50`, `demo.return`, `tut.t31`, `demo.rim`, `demo.nook`, `tut.t15`, `tut.t06` |
+| Ở trạm | `tut.t12`, `tut.t32`, `tut.t03` |
+| Cảng | `tut.t21`, `tut.t22`, `tut.t26` |
+
+Câu chữ từng mã lấy nguyên văn từ `strings.tsv` (tối đa 40 ký tự). Ô `{move}`, `{interact}`... đổi thành ô phím lúc vẽ.
+
+Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn (hạt giống 47) để đủ chỗ học từng thao tác. Số này chỉ đúng với bộ ghép map của web, Unity phải chọn hạt giống của mình.
