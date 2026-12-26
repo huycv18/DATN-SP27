@@ -130,7 +130,7 @@ nhom('cinder', { url: '?choi=1' }, [
   ['WorldMap_TrongCinder', 'World Map', 'src/ui/man/ban-do.mjs, src/tools/ve.mjs', UX('UI-33'), 'M trong Cinder', async (h) => { await h.phim('KeyM'); await h.cho(1); }],
   ['Cinder_C6_TruocTran', 'Scrapmaw trong C6: chưa vào trận', 'src/creature/boss.mjs, src/ui/hud.mjs', 'combat-driftlife.md 2.12', 'Vào C6', async (h) => { await h.phim('KeyM'); await phong('C6')(h); await h.duHinh(); await phong('C6')(h); await h.js('greybox.ctx.player.oxygen=greybox.ctx.player.oxygenMax'); }, { nhanh: true }],
   ['Scrapmaw_Pha1', 'Scrapmaw pha 1', 'src/creature/boss.mjs, src/ui/hud.mjs', 'combat-driftlife.md 2.12', 'Bắn Scrapmaw hoặc neo', async (h) => { await phong('C6')(h); await h.js("greybox.ctx.events.emit('creature:damage',{id:greybox.ctx.boss.id,amount:1,source:'TOL-603'})"); await h.cho(1.6); await phong("C6", 0.5)(h); await h.js('greybox.ctx.player.oxygen=greybox.ctx.player.oxygenMax*.8'); }, { nhanh: true }],
-  ['Scrapmaw_Pha2', 'Scrapmaw pha 2', 'src/creature/boss.mjs, src/ui/hud.mjs', 'combat-driftlife.md 2.12', 'Bứt hết ba neo', async (h) => { await h.js("(()=>{const c=greybox.ctx;for(const a of c.boss.anchors)c.events.emit('creature:damage',{id:c.boss.id+':'+a.id,amount:9999,source:'TOL-601'});return c.boss.state})()"); for (let i = 0; i < 40 && await h.js('greybox.ctx.boss?.state') !== 'p2'; i++) await h.cho(0.25); await phong('C6')(h); await h.js('greybox.ctx.player.oxygen=greybox.ctx.player.oxygenMax*.8'); }, { nhanh: true }],
+  ['Scrapmaw_Pha2', 'Scrapmaw pha 2', 'src/creature/boss.mjs, src/ui/hud.mjs', 'combat-driftlife.md 2.12', 'Bứt hết ba neo', async (h) => { await h.js("(()=>{const c=greybox.ctx;for(const a of c.boss.anchors)c.events.emit('creature:damage',{id:c.boss.id+':'+a.id,amount:9999,source:'TOL-601'});return c.boss.state})()"); for (let i = 0; i < 40 && await h.js('greybox.ctx.boss?.state') !== 'p2'; i++) await h.cho(0.25); await h.js("(()=>{const b=greybox.ctx.boss;return T.toi(Math.max(42,b.x-1.6),Math.max(1.5,b.z-1.6))})()"); await h.cho(0.25); await h.js('greybox.ctx.player.oxygen=greybox.ctx.player.oxygenMax*.8'); }, { nhanh: true }],
 ]);
 nhom('cinder-xong', { url: '?choi=1' }, [
   ['Scrapmaw_DaHa', 'Scrapmaw đã hạ, C6', 'src/creature/boss.mjs, src/ui/hud.mjs', 'combat-driftlife.md 2.12', 'Hạ Scrapmaw', async (h) => { const b = GIUA.flags; GIUA.flags = { ...b, bossDown: true }; await vaoCinder(h); GIUA.flags = b; await phong('C6')(h); await h.duHinh(); await phong('C6')(h); }],
@@ -202,8 +202,8 @@ try {
 } finally { await dong(); }
 const o = (v) => `"${String(v).replaceAll('"', '""')}"`;
 const fig = (m) => FIG[/UI-\d+/.exec(m.gdd)?.[0]] ?? ['', 'Chưa có trong FigCraft'];
-writeFileSync(join(RA, '../man-ui.csv'), `\uFEFF${[['Image', 'Screen', 'SourceFile', 'GDD', 'OpenBy', 'FigCraftFrame', 'Note'],
-  ...M.map((m) => [existsSync(join(RA, m.file)) ? `man/${m.file}` : '', m.man, m.ma, m.gdd, m.phim, ...fig(m)]),
-  ...THIEU.map(([man, gdd, ly]) => ['', man, '', gdd, '', FIG_THIEU[gdd] ?? '', `Không chụp được: ${ly}`])].map((r) => r.map(o).join(',')).join('\n')}\n`);
+writeFileSync(join(RA, '../man-ui.csv'), `\uFEFF${[['Image', 'Captured', 'Screen', 'SourceFile', 'GDD', 'OpenBy', 'FigCraftFrame', 'Note'],
+  ...M.map((m) => [...(existsSync(join(RA, m.file)) ? [`man/${m.file}`, 'Yes'] : ['', 'No']), m.man, m.ma, m.gdd, m.phim, ...fig(m)]),
+  ...THIEU.map(([man, gdd, ly]) => ['', 'No', man, '', gdd, '', FIG_THIEU[gdd] ?? '', `Không chụp được: ${ly}`])].map((r) => r.map(o).join(',')).join('\n')}\n`);
 console.log(`${can.length} màn, ${loi.length} lỗi`, loi);
 process.exit(loi.length ? 1 : 0);

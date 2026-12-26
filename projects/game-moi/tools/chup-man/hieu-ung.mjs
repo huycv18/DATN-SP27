@@ -1,6 +1,6 @@
-// ART-84 việc C: chụp từng hiệu ứng của VfxProfile.csv ngay trong cảnh game, ba tới bốn khung theo thời gian, ghi kèm hieu-ung.csv.
+// ART-84 việc C: chụp từng hiệu ứng của VfxProfile.csv ngay trong cảnh game, mỗi ca một ảnh lúc rõ nhất, ghi kèm hieu-ung.csv.
 //   node projects/game-moi/tools/chup-man/hieu-ung.mjs [tên ca hay nơi ...]     chạy từ gốc repo
-// Mô phỏng đứng yên, đồng hồ vẽ do script cấp từng 1/60 giây, nên giây ghi trong bảng đúng với hình. File game trên đĩa không đổi:
+// Mô phỏng đứng yên, đồng hồ vẽ do script cấp từng 1/60 giây, nên chụp đúng lúc cần. File game trên đĩa không đổi:
 // chỉ lúc gửi cho trình duyệt mới thêm một dòng để cầm được bộ phát hiệu ứng (ctx.__vfx).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -32,7 +32,7 @@ Object.assign(V, {
   async trong() { const { blocked } = await import('${GB}/gear/geometry.mjs'); const m = V.c.map; for (const n of m.nodes) for (const r of [5, 7, 9]) for (let i = 0; i < 12; i++) { const [x, z] = [n.x + Math.cos(i * Math.PI / 6) * r, n.z + Math.sin(i * Math.PI / 6) * r]; if (Array.from({ length: 24 }, (_, k) => k * Math.PI / 12).every((a) => !blocked(m, x, z, Math.cos(a), Math.sin(a), 5) && !blocked(m, x + Math.cos(a) * 5, z + Math.sin(a) * 5, -Math.cos(a), -Math.sin(a), 5)) && m.nodes.every((o) => Math.hypot(o.x - x, o.z - z) > 3)) return { x, z }; } throw new Error('không có khoảng trống'); },
   /** Camera nhìn vào giữa người và vật. */
   ngam(o) { const q = V.c.player; V.cam0 = o ? { x: (q.x + o.x) / 2, z: (q.z + o.z) / 2 } : { x: q.x + q.faceX, z: q.z + q.faceZ }; },
-  sach() { V.moi = null; V.giu = []; V.mat(); if (V.goc) T.toi(V.goc.x, V.goc.z); V.nhin = null; const c = V.c; Object.assign(c.gear, { notice: null, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, feedback: [] }); c.player.oxygen = c.player.oxygenMax * 0.8; for (const o of c.creatures ?? []) o.attack = null; },
+  sach() { V.moi = null; V.giu = []; V.mat(); if (V.goc) T.toi(V.goc.x, V.goc.z); V.nhin = null; const c = V.c; Object.assign(c.gear, { notice: null, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, feedback: [] }); c.player.oxygen = c.player.oxygenMax * 0.8; for (const o of c.creatures ?? []) { o.attack = null; if (!o.part && Math.hypot(o.x - c.player.x, o.z - c.player.z) < 14) o.x += 60; } }, // con vật của ca trước không lẫn vào ảnh ca sau
   ban(id, hitId, x = V.o2, z = -V.o2) { V.c.events.emit('gear:shot', { id, dirX: x, dirZ: z, hitId }); },
   bao(kind, o) { V.c.gear.tick += 1; V.c.gear.feedback = [{ kind, id: o.id, x: o.x, z: o.z, tick: V.c.gear.tick, by: 'stasis', star: 3, kg: 1, speciesId: o.speciesId }]; },
   p(dx = 0, h = 0.7) { const q = V.c.player; return { x: q.x + dx * V.o2, z: q.z - dx * V.o2, h }; },
@@ -78,7 +78,7 @@ const NOI = {
     ca('bat-tay', /^hand_caught$/, BAY, [0.03, 0.12, 0.22], "window.o=V.con('DL-G01',1.3)", "V.bao('captured',o);o.x+=60"),
     ca('stasis-Flesh', /^stasis_(vent_left|vent_right|puff|dart|prick|hex|motes|break)$/, BAY, [0.05, 0.3, 1.2, 1.68], ...((x) => [x[0], `${x[1]};V.moi=(t)=>{const con=1.6-t;Object.assign(o,con>0?{state:'stasis',stasisTime:con}:{state:'drift',stasisTime:0})}`])(ban('TOL-602', 'Flesh'))),
     ca('stasis-Miss', /^stasis_dart_miss$/, BAY, [0.04, 0.1, 0.2], ...ban('TOL-602', 'Miss')),
-    ca('khong-tac-dung', /^immune_/, BAY, [0.03, 0.1, 0.2], "V.cam('TOL-602');window.o=V.con('DL-G05',2.6)", "V.bao('immune',o)"),
+    ca('khong-tac-dung', /^immune_/, BAY, [0.03, 0.1, 0.2], "V.cam('TOL-602');window.o=V.con('DL-G01',2.6)", "V.bao('immune',o)"),
     khoan('TOL-604', 'SLV-102'), khoan('TOL-605', 'SLV-103'), khoan('TOL-606', 'SLV-105'),
     ca('khi-day', /^thrust_jet$/, BAY, [0.06, 0.4, 0.9], '', "V.moi=()=>{Object.assign(V.c.input,{moveX:V.o2,moveZ:-V.o2});Object.assign(V.c.player,{vx:5.5*V.o2,vz:-5.5*V.o2,mode:'flying'})}"),
     ca('phanh', /^thrust_brake$/, BAY, [0.08, 0.25, 0.5], '', "V.moi=(t)=>{const v=Math.max(1,6-t*9);V.c.input.brake=true;Object.assign(V.c.player,{vx:v*V.o2,vz:-v*V.o2,mode:'braking'})}"),
@@ -132,6 +132,18 @@ const NOI = {
 const BO = { shake_heavy: 'Rung màn, một ảnh tĩnh không thấy. Số ở VfxProfile.csv, cột Size là biên độ theo u', shake_phase: 'Rung màn, một ảnh tĩnh không thấy. Bụi và sóng cùng lúc xem ở boss-doi-pha',
   hold_struck: 'Khựng hình 0,05 giây, một ảnh tĩnh không thấy. Xem cú trúng ở rifle-Flesh', hold_break: 'Khựng hình 0,084 giây, một ảnh tĩnh không thấy. Xem ở boss-neo-vo', hold_death: 'Khựng hình 0,1 giây, một ảnh tĩnh không thấy. Xem ở boss-chet' };
 
+// Giây chụp của mỗi ca: lúc hiệu ứng rõ nhất. Hai, ba mốc khi các pha khác hẳn nhau (báo đòn rồi ra đòn).
+const HONG_CA = {}; // ca chụp hỏng hai lần: lý do
+const RO = {
+  'rifle-Flesh': [0.02], 'rifle-Metal': [0.12], 'rifle-Rock': [0.16], 'rifle-Miss': [0.04], 'het-dan': [0.06], 'tether-Flesh': [0.05], 'tether-Miss': [0.1], 'tether-giu': [0.7], 'tether-sap-tuot': [0.4], 'tether-bat-duoc': [0.12],
+  'tether-thoat': [0.12], 'bat-tay': [0.12], 'stasis-Flesh': [0.05, 0.6, 1.68], 'stasis-Miss': [0.08], 'khong-tac-dung': [0.07], 'khoan-TOL-604': [1.05], 'khoan-TOL-605': [1.05], 'khoan-TOL-606': [1.05], 'khi-day': [0.5], 'phanh': [0.25],
+  'dash': [0.12], 'trung-don': [0.16], 'oxy-25': [0.35], 'oxy-10': [0.35], 'nhat-do': [0.25, 0.48], 'tha-do': [0.15], 'nap-oxy': [0.6], 'nhan-oxy': [0.25], 'don-Line': [0.5, 0.75], 'don-ConeShort': [0.5, 0.72], 'don-Circle': [0.5, 0.68], 'don-Cone': [0.5, 0.72],
+  'bi-thuong': [0.2], 'dam-vat-can': [0.15], 'chet': [0.2], 'lap-lanh': [0.17], 'beacon-do-song': [0.5], 'beacon-thay': [0.25], 'goi-ve': [0.6], 'goi-ve-bo-do': [0.15], 'cua-khi-xi': [0.35], 'cam-nguon': [0.5], 'mo-cua-nguon': [0.2, 0.6, 1.05], 'den-chap': [0.1],
+  'boss-neo-trung': [0.15], 'boss-neo-nut': [0.2], 'boss-neo-vo': [0.35], 'boss-neo-hoi': [0.45], 'boss-chan-dan': [0.1], 'boss-doi-pha': [0.5], 'boss-lo-loi': [0.15], 'boss-loi-trung': [0.12], 'boss-khep-vo': [0.2], 'boss-chet': [0.35],
+  'sua-phong': [0.6], 'tau-ham': [0.6], 'tau-cap': [0.2], 'tau-roi': [0.35],
+};
+for (const n of Object.values(NOI)) for (const c of n.ca) { c.giay = RO[c.ten]; if (!c.giay) throw new Error(`ca ${c.ten} chưa có mốc giây`); }
+
 const dongBang = readFileSync('projects/game-moi/config/chuong-1/VfxProfile.csv', 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(',')).map(([id, event]) => ({ id, event }));
 for (const n of Object.values(NOI)) for (const c of n.ca) {
   c.ma = dongBang.filter((d) => c.dong.test(d.id) && !BO[d.id]).map((d) => d.id);
@@ -145,7 +157,7 @@ if (chon[0] === 'kiem') { console.log(dongBang.length, 'dòng,', Object.values(N
 mkdirSync(RA, { recursive: true });
 const loi = [];
 const { e, h, doi, duHinh, goc, dong } = await moTrang({ sua: { '/render/dung-cu.mjs': (s) => { const m = 'const vfx = createVfx(ctx, { calm, makeCanvas });'; if (!s.includes(m)) throw new Error('dung-cu.mjs đã đổi, sửa lại chỗ cầm vfx'); return s.replace(m, `${m} ctx.__vfx = vfx;`); } } });
-const file = (c, i) => `${c.ten}_${i + 1}_${String(Math.round(c.giay[i] * 1000)).padStart(4, '0')}ms.png`;
+const file = (c, i) => `${c.ten}${c.giay.length > 1 ? `_${i + 1}` : ''}.png`;
 try {
   for (const [noi, n] of Object.entries(NOI)) {
     const lam = n.ca.filter((c) => !chon.length || chon.includes(c.ten) || chon.includes(noi));
@@ -163,9 +175,9 @@ try {
       await e.chay(DO);
       if (noi === 'bay') await e.chay('(async()=>{V.goc=await V.trong();return 1})()');
       if (noi === 'tram' || noi === 'cang') await e.chay('V.sach=()=>{V.moi=null;V.giu=[]};V.ngam=()=>{};1');
-      for (const c of lam) {
+      for (const c of lam) for (let lan = 1; lan <= 2; lan++) {
         try {
-          await e.chay(`(async()=>{V.sach();${c.truoc};if(!${!!c.dung})V.ngam(V.nhin);V.dich=V.gio+2.5;return 1})()`);
+          await e.chay(`(async()=>{V.sach();${c.truoc};if(!${!!c.dung})V.ngam(V.nhin);V.dich=V.gio+1.7;return 1})()`);
           await e.ngu(300);
           await duHinh();
           await doi('V.gio>=V.dich', 'cảnh yên', 30).catch(async (l) => { throw new Error(`${l.message} ${await e.chay('JSON.stringify([V.gio,V.dich,V.khung,document.getElementById("loi")?.textContent,greybox.ctx.game?.where,greybox.ctx.trip?.state,document.querySelector(".ui-man-lop")?.textContent.slice(0,60)])')}`); });
@@ -181,16 +193,20 @@ try {
           }
           if (c.sau) await e.chay(`${c.sau},1`);
           console.log('chụp', c.ten, c.ma.length, 'dòng, hạt còn', await e.chay('V.c.__vfx.dem()'));
-        } catch (l) { loi.push(`${c.ten}: ${l.message.split('\n')[0]}`); console.log('LỖI', loi.at(-1)); }
+          break;
+        } catch (l) { console.log('LỖI', c.ten, 'lần', lan, l.message.split('\n')[0]); if (lan === 2) { loi.push(`${c.ten}: ${l.message.split('\n')[0]}`); HONG_CA[c.ten] = `Chụp hỏng hai lần: ${l.message.split('\n')[0]}`; } }
       }
     } catch (l) { loi.push(`nơi ${noi}: ${l.message.split('\n')[0]}`); console.log('LỖI', loi.at(-1)); }
   }
 } finally { await dong(); }
 const o = (v) => `"${String(v).replaceAll('"', '""')}"`;
 const su = Object.fromEntries(dongBang.map((d) => [d.id, d.event]));
-const hang = [['VfxProfileID', 'Event', 'Image', 'Seconds', 'Place', 'How', 'Note']];
-for (const c of Object.values(NOI).flatMap((n) => n.ca)) c.giay.forEach((g, i) => { if (existsSync(join(RA, file(c, i)))) hang.push([c.ma.join('|'), [...new Set(c.ma.map((m) => su[m]))].join('|'), `HieuUng/${file(c, i)}`, g, c.cho, c.goi || 'Dựng trạng thái game rồi để game tự phát', '']); });
-for (const [id, ly] of Object.entries(BO)) hang.push([id, su[id], '', '', '', '', ly]);
+const hang = [['VfxProfileID', 'Event', 'Image', 'Captured', 'Place', 'How', 'Note']];
+for (const c of Object.values(NOI).flatMap((n) => n.ca)) c.giay.forEach((g, i) => {
+  const co = existsSync(join(RA, file(c, i)));
+  hang.push([c.ma.join('|'), [...new Set(c.ma.map((m) => su[m]))].join('|'), co ? `HieuUng/${file(c, i)}` : '', co ? 'Yes' : 'No', c.cho, c.goi || 'Dựng trạng thái game rồi để game tự phát', co ? (/^boss-(neo-vo|lo-loi|loi-trung|khep-vo|chet)/.test(c.ten) ? 'Chỉ xem hiệu ứng. Hình con boss trong ảnh là dáng pha 1, còn trong game hiệu ứng này đi với dáng khác, xem hoat-anh-can-ve.md' : '') : HONG_CA[c.ten] ?? 'Chưa chụp kịp trong lượt này']);
+});
+for (const [id, ly] of Object.entries(BO)) hang.push([id, su[id], '', 'No', '', '', ly]);
 writeFileSync(join(RA, 'hieu-ung.csv'), `\uFEFF${hang.map((r) => r.map(o).join(',')).join('\n')}\n`);
 console.log(`${hang.length - 1} hàng, ${loi.length} lỗi`, loi);
 process.exit(loi.length ? 1 : 0);
