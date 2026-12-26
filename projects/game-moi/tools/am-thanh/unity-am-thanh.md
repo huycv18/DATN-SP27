@@ -5,7 +5,7 @@ Chưa đủ: tab AUDIO ASSETS LIST còn {{THIEU}} chưa có file riêng, xem `am
 
 | Thư mục | Nội dung |
 |---|---|
-| `SFX/` | tiếng động, mono. File tên có `_Loop` lặp liền đầu cuối |
+| `SFX/` | tiếng động, mono. File tên có `_Loop`, và `SFX_Tether_Slip`, lặp liền đầu cuối |
 | `Am-nen/` | nền trạm, nền Vành đai ngoài, tiếng thở 4 mức. Lặp liền |
 | `Giong/` | 38 câu giọng máy VieNeu-TTS v3 Turbo, giọng Ngọc Huyền (Apache-2.0, dùng thương mại được). Một giọng cho mọi vai, khác cao độ và tốc độ. Câu qua bộ đàm đã lọc sẵn |
 | `Nhac/Lop/` | nhạc tách lớp, lặp liền |

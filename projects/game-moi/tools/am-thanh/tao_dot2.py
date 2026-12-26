@@ -1,23 +1,8 @@
-"""Đợt 2 của âm MVP còn thiếu: 20 tiếng người chơi gặp nhiều mà đang im. Bản nghe thử, chưa vào game và gói.
+"""20 tiếng đợt 3 (Huy duyệt 2026-12-26). Chỉ là hàm và bảng, dựng bằng tao.py: python -X utf8 tools/am-thanh/tao.py UI_Panel_Open ..."""
 
-  python -X utf8 tools/am-thanh/tao_dot2.py
-Ra am-thanh/goc/thu/<Tên>.wav và ban-chay/nghe-thu-am-dot2.html ở gốc repo. Huy duyệt xong mới chuyển hàm sang tao.py.
-Tên, nghĩa, lúc kêu đọc từ tab AUDIO ASSETS LIST. Một tiến trình, nhẹ máy.
-"""
-import base64
-import csv
-import html
-import io
-import json
-import wave
-from pathlib import Path
-
-from tao import GOC, chuan  # tao đặt số luồng trước khi nạp numpy
 import numpy as np
 
-from dsp import SR, bao, bao_hoa, can, dat, dinh, dinh_that, duong, go, hat, lach_tach, loc, mau, mode, nhieu_ve, phong, qua_mu, sin_theo, troi, truc, vang
-
-GAME = GOC.parent
+from dsp import SR, bao, bao_hoa, can, dat, dinh, duong, go, hat, lach_tach, loc, mau, mode, nhieu_ve, phong, qua_mu, sin_theo, troi, truc, vang
 
 
 def chuong(r, f, giay, tat, muc):
@@ -165,52 +150,27 @@ def het_ngay(r):
     return vang(xep(2.1, (xi, 0), (cua, 0.45), (may, 0.3)), phong(r, 0.7, 15, 2000), 0.15)
 
 
-# tên: (nhóm, hàm). Nhóm quyết mức LUFS, như tao.py.
-BANG = {
-    'UI_Panel_Open': ('giao-dien', mo_bang), 'UI_Panel_Close': ('giao-dien', dong_bang), 'UI_Dialog_Advance': ('giao-dien', chu_tiep),
-    'UI_Tutorial_Pop': ('giao-dien', goi_y), 'UI_Purchase_Done': ('giao-dien', mua_xong), 'UI_Not_Enough_Tally': ('giao-dien', khong_du),
-    'SFX_Enemy_Defeated': ('mot-lan', ha_quai), 'SFX_Tether_Weak_Hit': ('mot-lan', tether_truot_vo), 'SFX_Tether_Slip': ('lap', tether_sap_thoat),
-    'SFX_Tether_Break': ('mot-lan', tether_dut), 'SFX_Stun': ('mot-lan', te_liet), 'SFX_Zone_Cross': ('mot-lan', qua_dai),
-    'SFX_Bag_Full': ('canh-bao', tui_day), 'SFX_Expedition_Fail': ('mot-lan', that_bai), 'SFX_Return_Station': ('mot-lan', ve_tram),
-    'SFX_Pod_Lock': ('mot-lan', khoa_buong), 'SFX_Craft_Done': ('mot-lan', che_xong), 'SFX_Tally_Coin': ('mot-lan', xu_tally),
-    'SFX_Ship_Served': ('mot-lan', tau_du_hang), 'SFX_Day_End': ('mot-lan', het_ngay),
-}
-
-
-def main():
-    with open(GAME / 'gdd/sheet/AUDIO ASSETS LIST.tsv', encoding='utf-8', newline='') as f:
-        tab = {d['Name']: d for d in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE)}
-    da_co = {a['ten'] for a in json.loads((GOC / 'danh-sach.json').read_text(encoding='utf-8'))}
-    assert len(BANG) <= 20 and not set(BANG) & da_co and set(BANG) <= set(tab), 'chỉ nhận âm có trong tab mà chưa có file, tối đa 20'
-    (GOC / 'goc/thu').mkdir(parents=True, exist_ok=True)
-    hang = []
-    for ten, (nhom, ham) in BANG.items():
-        x = chuan(ham(hat(ten)), nhom, nhom == 'lap')
-        giay, dinh_db = len(x) / SR, dinh_that(x)
-        assert 0.04 < giay < 3 and -30 < dinh_db <= -1, (ten, giay, dinh_db)
-        if nhom == 'lap':
-            assert abs(x[0] - x[-1]) <= 2 * np.abs(np.diff(x)).max(), (ten, 'mối nối kêu tách')
-        dem = io.BytesIO()
-        with wave.open(dem, 'wb') as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(SR)
-            w.writeframes(np.round(np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
-        (GOC / f'goc/thu/{ten}.wav').write_bytes(dem.getvalue())
-        d = tab[ten]
-        lap = ' loop' if nhom == 'lap' else ''
-        hang.append(f'<tr><td><code>{ten}</code></td><td>{html.escape(d["Mô tả"])}</td><td>{html.escape(d["Sự kiện phát"])}</td>'
-                    f'<td><audio controls{lap} preload="auto" src="data:audio/wav;base64,{base64.b64encode(dem.getvalue()).decode()}"></audio></td></tr>')
-        print(f'{ten}: {giay:.2f} s, đỉnh {dinh_db:.1f} dBFS')
-    trang = ('<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nghe thử âm đợt 2 - The Novent</title>'
-             '<style>body{font:15px system-ui;margin:24px;background:#10141c;color:#dde4f0}table{border-collapse:collapse}'
-             'td,th{border-bottom:1px solid #2a3244;padding:8px 10px;text-align:left;vertical-align:middle}audio{width:260px}</style>'
-             f'<h1>{len(hang)} âm mới, nghe thử</h1><p>Chưa vào game. Ghi lại tên âm nào cần sửa.</p>'
-             f'<table><tr><th>Tên</th><th>Nghe ra sao</th><th>Lúc nào kêu</th><th>Nghe</th></tr>{"".join(hang)}</table></html>')
-    ra = GAME.parents[1] / 'ban-chay/nghe-thu-am-dot2.html'
-    ra.write_text(trang, encoding='utf-8')
-    print(f'{ra.name}: {ra.stat().st_size / 2**20:.1f} MB')
-
-
-if __name__ == '__main__':
-    main()
+# Cùng khuôn với BANG của tao.py: tên: (tên Việt, lúc nào kêu, nhóm, [(đuôi, ghi chú, hàm)]). tao.py gộp vào.
+_DS = [
+    ('UI_Panel_Open', 'Mở bảng', 'Mở một màn hoặc bảng: Cargo, bản đồ, Kho, Xưởng, Shop, Cài đặt', 'giao-dien', mo_bang),
+    ('UI_Panel_Close', 'Đóng bảng', 'Đóng bảng bằng Esc, nút Đóng hay phím mở', 'giao-dien', dong_bang),
+    ('UI_Dialog_Advance', 'Sang câu thoại', 'Bấm sang câu tiếp trong hộp thoại truyện', 'giao-dien', chu_tiep),
+    ('UI_Tutorial_Pop', 'Gợi ý hướng dẫn', 'Một gợi ý hiện lần đầu trên HUD', 'giao-dien', goi_y),
+    ('UI_Purchase_Done', 'Mua xong', 'Mua xong một món ở Shop', 'giao-dien', mua_xong),
+    ('UI_Not_Enough_Tally', 'Không đủ Tally', 'Nhấn nút đang khóa vì thiếu Tally', 'giao-dien', khong_du),
+    ('SFX_Enemy_Defeated', 'Hạ Driftlife', 'Driftlife chết, thay tiếng trúng đòn của cú cuối', 'mot-lan', ha_quai),
+    ('SFX_Tether_Weak_Hit', 'Tether trúng mà chưa bắt', 'Tether trúng con chưa đủ yếu hoặc loài không bắt được', 'mot-lan', tether_truot_vo),
+    ('SFX_Tether_Slip', 'Sắp thoát', 'Lệch ngắm hoặc quá tầm khi đang giữ, còn cứu được', 'lap', tether_sap_thoat),
+    ('SFX_Tether_Break', 'Đứt Tether', 'Con đang giữ thoát', 'mot-lan', tether_dut),
+    ('SFX_Stun', 'Tê liệt', 'Stasis Gun làm một con Tê liệt', 'mot-lan', te_liet),
+    ('SFX_Zone_Cross', 'Qua ranh dải', 'Sang dải khác ở ngoài, cách nhau ít nhất 20 giây', 'mot-lan', qua_dai),
+    ('SFX_Bag_Full', 'Túi đầy', 'Không nhặt được vì quá kg Cargo', 'canh-bao', tui_day),
+    ('SFX_Expedition_Fail', 'Chuyến thất bại', 'Chuyến đi thất bại', 'mot-lan', that_bai),
+    ('SFX_Return_Station', 'Về tới trạm', 'Chuyến về được trạm', 'mot-lan', ve_tram),
+    ('SFX_Pod_Lock', 'Khóa buồng', 'Buồng ngủ đông kéo về tới nơi', 'mot-lan', khoa_buong),
+    ('SFX_Craft_Done', 'Chế xong', 'Chế xong một món ở Xưởng', 'mot-lan', che_xong),
+    ('SFX_Tally_Coin', 'Nhận Tally', 'Xong một dịch vụ cho tàu. Giao hàng đã có tiếng riêng', 'mot-lan', xu_tally),
+    ('SFX_Ship_Served', 'Tàu đủ hàng rời bến', 'Tàu rời bến sau khi giao đủ lúc còn từ 2/3 kiên nhẫn, liền nhau thì cao dần', 'mot-lan', tau_du_hang),
+    ('SFX_Day_End', 'Kết thúc ngày', 'Nắp buồng ngủ đóng lại', 'mot-lan', het_ngay),
+]
+DOT2 = {ten: (viet, luc, nhom, [('', '', ham)]) for ten, viet, luc, nhom, ham in _DS}

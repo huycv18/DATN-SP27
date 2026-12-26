@@ -926,12 +926,15 @@ def chuan(x, nhom, lap):
     return x * min(1, 10 ** ((-1.5 - dinh_that(x)) / 20))
 
 
+BU = {'UI_Purchase_Done': 2.3}  # dB: tiếng dài nên đo đều mức vẫn nghe nhỏ, bù cho ngang UI_Not_Enough_Tally (đo ở cửa sổ 50 ms)
+
+
 def lam(viec):
     ten, i = viec
     _, _, nhom, ds = BANG[ten]
     duoi, _, ham = ds[i]
     lap = nhom in ('lap', 'nen')
-    x = chuan(ham(hat(ten + duoi)), nhom, lap)
+    x = chuan(ham(hat(ten + duoi)), nhom, lap) * 10 ** (BU.get(ten, 0) / 20)
     y = np.round(np.clip(x, -1, 1) * 32767).astype('<i2')
     with wave.open(str(GOC / 'goc' / f'{ten}{duoi}.wav'), 'wb') as w:
         w.setnchannels(1 if y.ndim == 1 else y.shape[1])
@@ -939,6 +942,10 @@ def lam(viec):
         w.setframerate(SR)
         w.writeframes(y.tobytes())
     return f'{ten}{duoi}: {len(y) / SR:.2f} giây'
+
+
+from tao_dot2 import DOT2  # hàm tiếng đợt 3 để riêng file cho tao.py khỏi phình thêm
+BANG.update(DOT2)
 
 
 def main():

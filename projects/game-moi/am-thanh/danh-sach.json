@@ -714,5 +714,265 @@
     "ghiChu": ""
    }
   ]
+ },
+ {
+  "ten": "UI_Panel_Open",
+  "viet": "Mở bảng",
+  "luc": "Mở một màn hoặc bảng: Cargo, bản đồ, Kho, Xưởng, Shop, Cài đặt",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Panel_Open",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Panel_Close",
+  "viet": "Đóng bảng",
+  "luc": "Đóng bảng bằng Esc, nút Đóng hay phím mở",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Panel_Close",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Dialog_Advance",
+  "viet": "Sang câu thoại",
+  "luc": "Bấm sang câu tiếp trong hộp thoại truyện",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Dialog_Advance",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Tutorial_Pop",
+  "viet": "Gợi ý hướng dẫn",
+  "luc": "Một gợi ý hiện lần đầu trên HUD",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Tutorial_Pop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Purchase_Done",
+  "viet": "Mua xong",
+  "luc": "Mua xong một món ở Shop",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Purchase_Done",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Not_Enough_Tally",
+  "viet": "Không đủ Tally",
+  "luc": "Nhấn nút đang khóa vì thiếu Tally",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Not_Enough_Tally",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Enemy_Defeated",
+  "viet": "Hạ Driftlife",
+  "luc": "Driftlife chết, thay tiếng trúng đòn của cú cuối",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Enemy_Defeated",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tether_Weak_Hit",
+  "viet": "Tether trúng mà chưa bắt",
+  "luc": "Tether trúng con chưa đủ yếu hoặc loài không bắt được",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tether_Weak_Hit",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tether_Slip",
+  "viet": "Sắp thoát",
+  "luc": "Lệch ngắm hoặc quá tầm khi đang giữ, còn cứu được",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Tether_Slip",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tether_Break",
+  "viet": "Đứt Tether",
+  "luc": "Con đang giữ thoát",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tether_Break",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Stun",
+  "viet": "Tê liệt",
+  "luc": "Stasis Gun làm một con Tê liệt",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Stun",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Zone_Cross",
+  "viet": "Qua ranh dải",
+  "luc": "Sang dải khác ở ngoài, cách nhau ít nhất 20 giây",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Zone_Cross",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Bag_Full",
+  "viet": "Túi đầy",
+  "luc": "Không nhặt được vì quá kg Cargo",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Bag_Full",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Expedition_Fail",
+  "viet": "Chuyến thất bại",
+  "luc": "Chuyến đi thất bại",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Expedition_Fail",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Return_Station",
+  "viet": "Về tới trạm",
+  "luc": "Chuyến về được trạm",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Return_Station",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Pod_Lock",
+  "viet": "Khóa buồng",
+  "luc": "Buồng ngủ đông kéo về tới nơi",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Pod_Lock",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Craft_Done",
+  "viet": "Chế xong",
+  "luc": "Chế xong một món ở Xưởng",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Craft_Done",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tally_Coin",
+  "viet": "Nhận Tally",
+  "luc": "Xong một dịch vụ cho tàu. Giao hàng đã có tiếng riêng",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tally_Coin",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Ship_Served",
+  "viet": "Tàu đủ hàng rời bến",
+  "luc": "Tàu rời bến sau khi giao đủ lúc còn từ 2/3 kiên nhẫn, liền nhau thì cao dần",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Ship_Served",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Day_End",
+  "viet": "Kết thúc ngày",
+  "luc": "Nắp buồng ngủ đóng lại",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Day_End",
+    "ghiChu": ""
+   }
+  ]
  }
 ]

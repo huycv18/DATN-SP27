@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Xuất 05_AmThanh của gói bàn giao Unity (GD-141): WAV của SFX, âm nền, giọng, nhạc từng lớp, bang-am.csv, README.md.
 //   import { xuatAmThanh } from './am-thanh/xuat-unity.mjs'  rồi  xuatAmThanh('<gói>/05_AmThanh')
-//   ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/xuat-unity.mjs [thư mục ra]     bỏ trống thì ra goi-unity/_them/05_AmThanh ở gốc repo, và chép bảng vào ban-giao/unity
+//   ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/xuat-unity.mjs [thư mục ra] [--giu-nhac]     bỏ trống thì ra goi-unity/_them/05_AmThanh ở gốc repo, và chép bảng vào ban-giao/unity
 // Cần python (numpy, scipy) và am-thanh/goc (không lên git: dựng lại bằng tao.py, doc_vieneu.py).
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -31,7 +31,7 @@ const KHI = {
   SFX_Mine_Break: 'node:done với node quặng (kind Node)',
   SFX_Pickup: 'khối lượng Cargo tăng (trừ lần tăng do vừa bắt được con vật)',
   SFX_Tether_Fire: 'gear:shot, id Plasma Tether',
-  SFX_Tether_Hold_Loop: 'tia Tether khác idle. Đang tuột: mức 0,45. Cao độ 1 + 0,35 x tiến độ bắt',
+  SFX_Tether_Hold_Loop: 'tia Tether đang giữ (đang tuột thì tắt, thay bằng SFX_Tether_Slip). Cao độ 1 + 0,35 x tiến độ bắt',
   SFX_Capture_Success: 'creature:captured, bản 1-2-3 theo số sao',
   SFX_Stasis_Fire: 'gear:shot, id Stasis Gun',
   SFX_Rifle_Fire: 'gear:shot, id Plasma Rifle',
@@ -40,8 +40,8 @@ const KHI = {
   AMB_Station_Hum: 'đang chơi và ở trạm hoặc cảng. Đang ngủ đông: mức 0,3. Chuyển trong 0,6 s',
   AMB_Helmet_Breath: 'đang bay. Bản theo Oxy: thường / dưới mức thấp / dưới mức gấp / dưới mức nguy (OxyWarningProfile), chuyển chéo',
   AMB_Void_Outer: 'đang bay ở Vành đai ngoài (scene wake). Chuyển trong 0,8 s',
-  SFX_Airlock_Cycle: 'game:launch. game:sleep lúc đóng nắp: mức 0,7',
-  SFX_Airlock_Breath: 'về trạm sau chuyến. game:sleep lúc mở nắp: mức 0,7',
+  SFX_Airlock_Cycle: 'game:launch',
+  SFX_Airlock_Breath: 'game:sleep lúc mở nắp: mức 0,7. Về trạm mà không có trip:end (bỏ chuyến)',
   SFX_Door_Unlock: 'door:open do nguồn điện (by socket)',
   SFX_Session_Start: 'trade:start',
   SFX_Fabricator_Loop: 'ở cảng đang mở bán, Fabricator đang có việc và chưa quá nhiệt',
@@ -53,7 +53,7 @@ const KHI = {
   SFX_Room_Online: 'như SFX_Repair_Confirm',
   SFX_Enemy_Alert: 'một con (trừ Scrapmaw) rời trạng thái drift sang alert, flee, attack. Mỗi loài cách nhau 0,8 s. Scrapmaw: trận từ idle sang p1. Bản theo loài: G01, G02, G04, G05, BS-1',
   SFX_Enemy_Telegraph: 'đòn vào pha telegraph. Bản theo đòn: krill_charge, eel_bite, eel_electric, scrapmaw_sweep, scrapmaw_charge',
-  SFX_Enemy_Hit: 'máu giảm và con đó vừa nhận creature:damage (không tính điểm neo), hoặc creature:died. Bản theo loài',
+  SFX_Enemy_Hit: 'máu giảm và con đó vừa nhận creature:damage (không tính điểm neo) và còn trên 0. Đòn kết liễu dùng SFX_Enemy_Defeated. Bản theo loài',
   SFX_Anchor_Crack: 'điểm neo mất máu, còn trên 0',
   SFX_Anchor_Break: 'số điểm neo đã vỡ tăng',
   SFX_Boss_Armor_Clank: 'gear:shot trúng BS-1 khi lõi chưa hở',
@@ -63,6 +63,26 @@ const KHI = {
   SFX_Core_Break: 'sự kiện boss:down',
   SFX_Delivery_Accepted: 'số đơn đã giao tăng',
   SFX_Ship_Left: 'tàu đang chờ mà rời đi (waiting sang undocking)',
+  UI_Panel_Open: 'ui:man sang một bảng (cargo, bando, kho, xuong, shop, caidat, sotay, tamdung, khoang, cuakhi, menu). Thay tiếng bấm nút',
+  UI_Panel_Close: 'ui:man từ một bảng về không có gì hay về trạm. Không kêu nếu bảng đóng vì ra cửa, đi ngủ hoặc mở bán. Thay tiếng bấm nút',
+  UI_Dialog_Advance: 'ui:thoai, mỗi lần bấm sang câu. Thay tiếng bấm nút',
+  UI_Tutorial_Pop: 'ui:goiy, gợi ý hiện lần đầu',
+  UI_Purchase_Done: 'game:mua. Thay tiếng bấm nút',
+  UI_Not_Enough_Tally: 'nhấn xuống một nút đang khóa mà lý do khóa nhắc Tally',
+  SFX_Enemy_Defeated: 'creature:died (Scrapmaw không dùng, đã có SFX_Core_Break)',
+  SFX_Tether_Weak_Hit: 'gear:tether-miss: trúng mà chưa đủ yếu hoặc loài không bắt được',
+  SFX_Tether_Slip: 'tia Tether ở trạng thái slipping. Lặp, thay SFX_Tether_Hold_Loop',
+  SFX_Tether_Break: 'gear:tether-break: con đang giữ thoát khi còn sống',
+  SFX_Stun: 'creature:stasis',
+  SFX_Zone_Cross: 'zone:enter ở ngoài, khác dải đã báo gần nhất và cách tiếng trước từ 20 s. Dải lúc vừa ra cửa không báo',
+  SFX_Bag_Full: 'gear:note "đầy kg". Cách tiếng trước từ 5 s',
+  SFX_Expedition_Fail: 'trip:end, state failed. Nhạc không nhấn thêm câu',
+  SFX_Return_Station: 'trip:end, state extracted. Thay tiếng cửa khí và câu nhấn về trạm',
+  SFX_Pod_Lock: 'tow:delivered',
+  SFX_Craft_Done: 'game:che. Thay tiếng bấm nút',
+  SFX_Tally_Coin: 'trade:service (xong một dịch vụ). Giao hàng đã có SFX_Delivery_Accepted',
+  SFX_Ship_Served: 'trade:leave của tàu đã giao đủ khi còn từ 2/3 kiên nhẫn. Cao độ 1 + 0,06 x (số tàu liền nhau - 1), tối đa thêm 0,3',
+  SFX_Day_End: 'game:sleep lúc đóng nắp',
 };
 
 const KHI_LOP = {
@@ -75,7 +95,7 @@ const KHI_LOP = {
 const KHI_CAU = {
   sao3: ['bắt được mẫu 3 sao', 1], banVe: ['nhặt được bản vẽ (BPR-)', 2], 'sua:KH04': ['sửa xong Khoang neo', 3], 'sua:KH05': ['sửa xong Xưởng', 3],
   'sua:KH06': ['sửa xong Khoang liên lạc', 3], 'sua:KH07': ['sửa xong Cảng', 3], 'sua:ENG1': ['lắp xong Động cơ', 3],
-  ve: ['về trạm an toàn', 0], hong: ['chuyến thất bại', 0], ngayMoi: ['sang ngày mới', 0],
+  ve: ['không phát nữa: SFX_Return_Station thay', 0], hong: ['không phát nữa: SFX_Expedition_Fail thay', 0], ngayMoi: ['sang ngày mới', 0],
 };
 
 const so = (v) => String(Math.round(v * 1000) / 1000).replace('.', ',');
@@ -103,8 +123,23 @@ export function cauThoai() {
   return ra;
 }
 
-export function xuatAmThanh(ra) {
-  for (const t of ['SFX', 'Am-nen', 'Giong', 'Nhac']) rmSync(join(ra, t), { recursive: true, force: true });
+/** Dòng nhạc đọc lại từ bang-am.csv của lần xuất trước, cùng dạng với bảng xuat_nhac_unity.py in ra. */
+export function nhacCu(ra) {
+  const dong = readFileSync(join(ra, 'bang-am.csv'), 'utf8').split('\r\n').filter((d) => d.startsWith('Nhac/'));
+  if (!dong.length) throw new Error(`${ra} chưa có nhạc, chạy không kèm --giu-nhac`);
+  return dong.map((d) => {
+    const [, thuMuc, ten] = d.match(/^([^,]+)\/([^,/]+)\.wav,/);
+    const giay = Number(d.match(/(?:"(\d+,\d+)"|,(\d+))$/).slice(1).find(Boolean).replace(',', '.'));
+    if (thuMuc === 'Nhac/Lop') return { thuMuc, ten, giay, lop: ten.split('_').at(-1), bai: ten.includes('Station') ? 'tram' : 'ngoai' };
+    if (thuMuc === 'Nhac/Cau-nhan') return { thuMuc, ten, giay, cau: d.split(',')[1].slice(4) };
+    return { thuMuc, ten, giay };
+  });
+}
+
+/** giuNhac: chỉ làm lại tiếng và giọng, giữ nguyên WAV nhạc (dựng nhạc tốn hơn 1 GB RAM). */
+export function xuatAmThanh(ra, { giuNhac = false } = {}) {
+  const truoc = giuNhac ? nhacCu(ra) : null;
+  for (const t of ['SFX', 'Am-nen', 'Giong', ...(giuNhac ? [] : ['Nhac'])]) rmSync(join(ra, t), { recursive: true, force: true });
   const hang = []; // một dòng bang-am.csv cho mỗi file
   const chep = (nguon, thuMuc, ten) => {
     const tu = join(GOC, 'am-thanh', 'goc', nguon, `${ten}.wav`);
@@ -140,7 +175,7 @@ export function xuatAmThanh(ra) {
   }
 
   // Nhạc: python dựng lại từ nốt với tiếng vang gốc.
-  const bang = JSON.parse(execFileSync('python', ['-X', 'utf8', join(GOC, 'tools/am-thanh/xuat_nhac_unity.py'), ra], { input: JSON.stringify(CAU), maxBuffer: 1 << 24 }));
+  const bang = truoc ?? JSON.parse(execFileSync('python', ['-X', 'utf8', join(GOC, 'tools/am-thanh/xuat_nhac_unity.py'), ra], { input: JSON.stringify(CAU), maxBuffer: 1 << 24 }));
   for (const b of bang) {
     const file = `${b.thuMuc}/${b.ten}.wav`;
     if (b.lop) {
@@ -178,7 +213,9 @@ export function xuatAmThanh(ra) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ra = process.argv[2] ?? join(GOC, '../../goi-unity/_them/05_AmThanh') /* gốc repo, goi-ban-giao.mjs chép từ đây vào gói */;
-  console.log(`${xuatAmThanh(ra)} file âm, bảng và README ở ${ra}`);
-  if (!process.argv[2]) copyFileSync(join(ra, 'bang-am.csv'), join(GOC, 'ban-giao/unity/bang-am.csv')); // bản bảng trong git
+  const giuNhac = process.argv.includes('--giu-nhac');
+  const chiDinh = process.argv.slice(2).find((a) => !a.startsWith('--'));
+  const ra = chiDinh ?? join(GOC, '../../goi-unity/_them/05_AmThanh') /* gốc repo, goi-ban-giao.mjs chép từ đây vào gói */;
+  console.log(`${xuatAmThanh(ra, { giuNhac })} file âm, bảng và README ở ${ra}`);
+  if (!chiDinh) copyFileSync(join(ra, 'bang-am.csv'), join(GOC, 'ban-giao/unity/bang-am.csv')); // bản bảng trong git
 }
