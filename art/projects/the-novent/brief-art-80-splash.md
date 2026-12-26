@@ -103,3 +103,24 @@ Khác hình mẫu:
 Tối đa 5 lượt GPT cho cả hai lớp. Giao: `mau-c.png` (có logo), `mau-c-loading.png` (có thanh và mẹo giả), `mau-c-960.png`, và ba lớp PNG rời. Chưa làm file PhotoCraft, chưa xuất webp cho tới khi GDM duyệt màu.
 
 Tự kiểm: đặt con vật cạnh hình mẫu, đếm đủ năm dấu trên. Dịch ba lớp lệch nhau 40 px, không lộ lỗ hay mép cắt.
+
+## Dùng cả ba tranh (26/12)
+
+Lead: "cho hết vào đổi random cho đỡ chán dc mà". Mỗi lần mở game hiện một tranh ngẫu nhiên. **C làm trước, xong gửi luôn, không chờ D, E.** Xong tranh nào gửi tranh đó.
+
+Chung cho cả ba: 1920x1080, logo giữa trên và thanh loading cùng một chỗ, ba lớp chồng được khi trôi lệch 40 px, mỗi tranh dưới 500 KB cộng bản mờ dưới 6 KB. Tranh E dùng lại Skitter Ray đã đạt ở C làm mẫu, để ba tranh là cùng một con.
+
+### D, buồng ngủ đông
+
+1. Đẩy bốn buồng lên cao hơn, chân buồng dừng trên 72% chiều cao khung. Bốn buồng giữ nguyên hình.
+2. Ngoài cửa sổ: thêm bóng Skitter Ray bơi xa và vài mảnh vỡ trôi. Bóng nhỏ, tối, nhưng đọc ra loài.
+3. Lớp: ngoài cửa sổ (xa), phòng có ô cửa sổ khoét thủng (giữa), bốn buồng và hơi lạnh (gần). Lớp ngoài cửa sổ phải rộng hơn ô cửa, dư 40 px mỗi bên.
+
+### E, nhìn từ trên
+
+1. Skitter Ray sáng rõ hơn phác, có viền hắt sáng từ trạm. Xem ở độ sáng màn hình thấp vẫn thấy dáng.
+2. Trạm vẽ lại nhìn thẳng từ trên. Mặt bằng theo đúng `art/C/16-concept-art-v2/tram/03-so-do-ember-v1.png`: trung tâm tám cạnh, bảy khoang gắn quanh, Cảng dài bên phải, ba ống đẩy, ba tấm pin. Khoang vẽ nét đứt là chưa có, không vẽ. Chất liệu và chi tiết mái theo `tram/01-ember-v2.png`. Xóa hết chữ và nét đứt trong ảnh mẫu trước khi đưa GPT, chỉ để lại mặt bằng.
+3. Dời trạm và con vật lên cao. Không có cánh hay mảnh sáng nào trong vùng thanh loading.
+4. Lớp: trời và Skitter Ray (xa), trạm và quầng sáng (giữa), mảnh vỡ ở bốn góc (gần).
+
+Tối đa 4 lượt GPT mỗi tranh. Giao `mau-d*.png`, `mau-e*.png` cùng kiểu tên với C.
