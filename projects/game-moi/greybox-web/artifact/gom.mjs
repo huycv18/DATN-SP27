@@ -50,7 +50,7 @@ bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) =>
 for (const [k, f] of Object.entries(bang.icons)) bang.icons[k] = nhung(f);
 const TOI_DA_FILE = 512;
 
-const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs') && !p.startsWith('src/render/gl/')); // render/gl là phần thử, game chưa gọi tới
+const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
 for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);

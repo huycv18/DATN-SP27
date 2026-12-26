@@ -77,21 +77,23 @@ Bộ nhớ của 116 trên file đóng gói, có card, MB (`PrivatePageCount`). 
 - Tab không rò rỉ sau Ember: dọn rác xong còn 296 MB. Chưa ép dọn sau Cinder nên chưa khẳng định cho Cinder.
 - Việc nên làm: giảm rác mỗi khung và mỗi lần giải nén hình để tab không phình tới 1,8 GB trước khi trình duyệt dọn. Bộ nhớ card còn gấp hơn hai lần đích 600 MB, về trạm không thả bớt.
 
-### B2, B3: bộ vẽ WebGL (Dev 1, dừng 2026-12-26)
+### B2, B3: bộ vẽ WebGL - BỎ (đo 2026-12-26, HEAD 617f0a0e)
 
-Đã có phần thử trộn đèn một lượt shader (`greybox-web/src/render/gl/`, `test/gl.test.mjs`), chưa nối vào game. Test và cú pháp đạt. **Chưa đo, trang đo chưa chạy lần nào** trên trình duyệt.
+Một lượt trang đo ở bến Ember, Edge ẩn, 1080p, RTX 5060 Ti. Cây làm việc lúc đó có sửa chưa commit của phiên khác ở `render.mjs`, `nong.mjs`. Phần thử (`src/render/gl/`, `test/gl.test.mjs`) đã xóa, lấy lại từ 15e21e54.
 
-Mở trang đo (máy phải trống): chạy `phuc-vu.mjs`, mở Edge với `--disable-gpu-vsync --disable-frame-rate-limit` và `Emulation.setFocusEmulationEnabled`, vào `http://127.0.0.1:8797/greybox-web/src/render/gl/thu.html`. Trang tự thêm `?do-toc-do=1`, nạp hình 20 giây rồi đo ở độ nét 1 và 0,5. Số cuối ở `window.ketQua`, lỗi ở `window.ketQua.loi`.
+Trần: khung nhanh tối đa bao nhiêu lần nếu bỏ hẳn một phần. Ngưỡng làm tiếp 1,5.
 
-| Số trên trang | Ngưỡng |
-|---|---|
-| Khung trống | Gần 16,7 hay 6 ms là còn khóa nhịp màn, bỏ cả lượt đo |
-| Lệch không quá 3/255 | Dưới 99% điểm ảnh: đổi phóng bản đồ sang bicubic rồi đo lại, vẫn dưới thì bỏ |
-| Cả khung, `bo-tron`, `tat-den`, `bo-ve` | Đây là trần: nhanh tối đa bao nhiêu nếu bỏ hẳn phép trộn, lớp đèn, mọi `drawImage` lên khung chính. Phần nào trần dưới 1,5 lần thì không đưa phần đó lên shader |
-| Trộn `gl-chep-canh` so với `2d` | Trần đạt mà GL không nhanh hơn thì bỏ |
-| Kết luận cả đợt | Làm tiếp khi nhanh hơn từ 1,5 lần (CPU cộng card) hoặc RAM bớt từ 30%, không thì bỏ và ghi số |
+| Bỏ hẳn | Độ nét 1 | Độ nét 0,5 |
+|---|---|---|
+| Cả khung đủ (ms) | 1,78 | 2,09 |
+| Phép trộn (`bo-tron`) | 0,95 lần | 1,01 lần |
+| Lớp đèn (`tat-den`) | 1,02 lần | 1,34 lần |
+| Mọi `drawImage` lên khung chính (`bo-ve`) | 0,86 lần | 1,14 lần |
 
-Trang chưa đo RAM. Đường canvas 2D giữ nguyên làm chính trong mọi trường hợp.
+- Không phần nào đạt 1,5 lần: khung tốn chủ yếu ở CPU ngoài `drawImage` (1,67 trên 1,78 ms). Dừng ở đây.
+- Riêng phép trộn: 2D 0,14 và 0,23 ms, GL 0,14 và 0,15 ms. Lệch không quá 3/255 ở 99,99% điểm ảnh, ảnh giống nhưng không đáng.
+- Bộ nhớ: chưa đo. Phần thử chỉ thay phép trộn, không bỏ canvas nào và thêm texture, nên không thể bớt 30% (suy luận).
+- "Khung trống" đo ra 17,4 ms vì không có gì vẽ. Các mục có vẽ chạy 0,14 tới 2 ms nên rAF không bị khóa nhịp màn, lượt đo dùng được.
 
 ### Phần A (Dev 5, dừng 2026-12-26)
 
@@ -113,6 +115,6 @@ Việc còn lại, theo thứ tự:
 4. Vào Cinder và sang C2 còn hình chưa kịp nạp, lâu nhất 0,2 giây, mắt chưa thấy nháy.
 5. A4: rác bộ nhớ, chưa bắt đầu.
 6. GD-131: chưa so thời gian khung có và không có phóng camera, ràng buộc là không chậm hơn 1 ms.
-7. Cắt chỗ trống của hình: C2 bớt 49%, bến Ember 18%. Code cất ở thư mục ghi chú chung, `dev5-cat-hinh`, dùng khi bộ vẽ WebGL không đạt.
+7. Cắt chỗ trống của hình: C2 bớt 49%, bến Ember 18%. Code cất ở thư mục ghi chú chung, `dev5-cat-hinh`. Bộ vẽ WebGL không đạt nên phần này tới lượt.
 
 Công cụ đo ở thư mục ghi chú chung, `dev5-do`. Đo ở nhịp thật (`NHIP=12`): thả hết nhịp thì việc của card dồn lại, sinh cú khựng giả tới 0,3 giây.
