@@ -3,9 +3,11 @@ Chỉ ra 04_Hinh/ và 08_ThamKhao/ (ART-84), chạy lại là xóa hai thư mụ
 Chạy từ gốc repo: python -X utf8 projects/game-moi/tools/goi_unity.py [thư mục gói]
 Tên file: <Mã>_<TênTiếngAnh>[_<TrạngThái>].png. Đổi webp sang PNG vì Unity không nhập webp.
 Mã giữ nguyên theo GDD và file CSV, nên thay hình mới chỉ cần chép đè cùng tên."""
-import csv, fnmatch, json, math, re, shutil, sys
+import atexit, csv, fnmatch, json, math, os, re, shutil, sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from urllib.parse import unquote
 from pathlib import Path
 from PIL import Image
 
@@ -210,6 +212,28 @@ def bang_csv(f, cot, ds):
         w = csv.DictWriter(o, cot, extrasaction="ignore"); w.writeheader(); w.writerows(ds)
 
 
+def khoa_goi():
+    """Khóa chung với tools/goi-ban-giao.mjs: không hai script cùng ghi một gói. Chỉ gỡ khóa do mình tạo."""
+    f = RA.parent / ".dang-gom.json"; f.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(f, "x", encoding="utf8") as o: json.dump({"ai": "goi_unity.py", "luc": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"), "pid": os.getpid()}, o)
+    except FileExistsError: raise SystemExit(f"Gói đang bị khóa: {f.read_text('utf8')} ({f}). Chờ xong rồi chạy lại, khóa quá 30 phút thì hỏi người giữ")
+    atexit.register(f.unlink, missing_ok=True)
+
+
+CAM = re.compile(r"[A-Za-z]:[\\/]+(?:Users|DATN|GitHub)|/Users/|[\w.+-]+@[\w-]+\.\w|huyhao27|The-Novent(?!-[\w-]+\.(?:html|md)\b)|lech-voi-unity|doi-chieu-code-gdd|nhap-issue|Assets/_Project")
+
+
+def soat(goc):
+    """Như phép soát của goi-ban-giao.mjs: thông tin máy, tên repo Unity cũ, link chết trong .md."""
+    ra = []
+    for p in goc.rglob("*"):
+        if p.suffix not in (".csv", ".md", ".json", ".html", ".txt"): continue
+        chu = p.read_text("utf-8-sig"); ra += [f"{p.name}: có '{m}'" for m in sorted(set(CAM.findall(chu)))]
+        if p.suffix == ".md": ra += [f"{p.name}: link chết {l}" for l in re.findall(r"\]\(([^)\s#]+)", chu) if not re.match(r"[a-z][a-z+.-]*:", l, re.I) and not (p.parent / unquote(l)).exists()]
+    return ra
+
+
 def tham_khao():
     # Tranh ba góc và biểu cảm để dựng model
     for a, b in {"nhan-vat/chinh/turnaround-viet-v2": "Viet_StationSuit_Turnaround", "nhan-vat/chinh/turnaround-viet-ngoai-v2": "Viet_SpaceSuit_Turnaround", "nhan-vat/chinh/dang-viet": "Viet_Poses", "nhan-vat/chinh/bieu-cam-viet-v2": "Viet_Expressions",
@@ -225,6 +249,7 @@ def tham_khao():
 
 
 if __name__ == "__main__":
+    khoa_goi()
     # Đặt tên hết đã rồi mới xóa bản cũ: thiếu luật tên thì dừng ở đây, gói cũ còn nguyên.
     for p in sorted(ANH.rglob("*")):
         if p.suffix not in (".webp", ".png") or p.relative_to(ANH).parts[0] == "canh": continue
@@ -240,20 +265,19 @@ if __name__ == "__main__":
         if (RA / t).exists(): shutil.rmtree(RA / t)  # chỉ hai thư mục của Art, thư mục khác trong gói là của phiên khác
     with ThreadPoolExecutor(4) as x: list(x.map(luu, viec))
     for a, b in {"_nhan-vat-3d": f"{HINH}/NhanVat3D", "_tham-khao": THAM, "_dung-canh": f"{HINH}/KiemDungLai"}.items():
-        if (KHO / a).exists(): shutil.copytree(KHO / a, RA / b, dirs_exist_ok=True, ignore=shutil.ignore_patterns(f_tt.name, "*.log"))
+        if (KHO / a).exists(): shutil.copytree(KHO / a, RA / b, dirs_exist_ok=True, ignore=shutil.ignore_patterns(f_tt.name, "*.log", "DANG-DO.md", *(["HieuUng"] if (KHO / a / "DANG-DO.md").exists() else [])))
         else: print(f"CẢNH BÁO: chưa có {a}, gói thiếu phần {b}")
+        if (KHO / a / "DANG-DO.md").exists(): print(f"CẢNH BÁO: {a} đang làm dở, chưa lấy HieuUng, xem DANG-DO.md trong đó")
     for p in sorted((RA / HINH / "NhanVat3D").rglob("*.glb")): hang.append(dict.fromkeys(COT, "") | {"File": p.relative_to(RA / HINH).as_posix(), "Kind": "model", "_goc": HINH} | dict(zip(("Status", "MadeBy"), trang_thai(p.relative_to(RA / HINH)))))
     for p in sorted((G / "greybox-web/phong").glob("*")): (RA / HINH / "UI/Fonts").mkdir(parents=True, exist_ok=True); shutil.copyfile(p, RA / HINH / "UI/Fonts" / p.name)
-    for a, b in {"goi-unity-README.md": "README.md", "unity/dung-canh.md": "dung-canh.md"}.items():
+    for a, b in {"goi-unity-README.md": "README.md", "unity/dung-canh.md": "dung-canh.md", "unity/hoat-anh-can-ve.md": "hoat-anh-can-ve.md"}.items():
         if (G / "ban-giao" / a).exists(): shutil.copyfile(G / "ban-giao" / a, RA / HINH / b)
         else: print(f"CẢNH BÁO: chưa có ban-giao/{a}")
     bang_csv(RA / HINH / "AssetManifest.csv", COT, [h for h in hang if h["_goc"] == HINH])
     bang_csv(RA / HINH / "SceneLayout.csv", list(dat[0]), dat)
     bang_csv(RA / HINH / "BoQua.csv", ["File", "Reason"], [{"File": p.as_posix(), "Reason": l} for p, l in bo_qua])
     bang_csv(RA / THAM / "Concept/DanhSach.csv", ["File", "Width", "Height", "SourceInRepo"], [h for h in hang if h["_goc"] == THAM])
-    # Bảng và chữ trong gói không được lộ đường dẫn máy hay email
-    lo = [p.name for t in (HINH, THAM) for p in (RA / t).rglob("*") if p.suffix in (".csv", ".md", ".json", ".html") and re.search(r"[A-Za-z]:[\\/]+Users|/Users/|[\w.]+@[\w-]+\.\w", p.read_text("utf-8-sig"))]
-    if lo: raise SystemExit(f"File có đường dẫn máy hoặc email: {lo}")
+    if lo := [v for t in (HINH, THAM) for v in soat(RA / t)]: raise SystemExit("Gói ra rồi nhưng chưa giao được:\n  " + "\n  ".join(lo))
     for t in (HINH, THAM): l = [p for p in (RA / t).rglob("*") if p.is_file()]; print(t, len(l), "file,", round(sum(p.stat().st_size for p in l) / 1e6), "MB")
     print(sum(h["_goc"] == HINH for h in hang), "hàng AssetManifest,", len(dat), "lượt đặt,", len({d["Scene"] for d in dat}), "nơi,", len(bo_qua), "hình bỏ qua")
     print("Bỏ qua, chi tiết ở BoQua.csv:", dict(Counter(l for _, l in bo_qua)))
