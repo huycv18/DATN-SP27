@@ -25,7 +25,7 @@ const tenGon = (ctx, key) => {
 export const CACH_LAM = {
   recharge: 'Giữ E, thả khi thanh vào vùng sáng',
   hull: 'Đến từng điểm hở sát tàu, giữ E để vá',
-  diag: 'Chọn module khác hình, nhấp lệch nhịp',
+  diag: 'Chọn module sóng đứt, nhấp lệch nhịp',
 };
 function dichVuMoi(ctx) {
   const t = ctx.trade;
@@ -37,20 +37,21 @@ function dichVuMoi(ctx) {
   return moi ? CACH_LAM[moi.v.kind] : null;
 }
 
-/** Bảng chẩn đoán, null khi không mở. Module lỗi khác hình sóng và sáng lệch nhịp. Giảm chuyển động thì đứng yên, còn khác hình. */
+const DUT_NHIP = [1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1]; // module lỗi: mỗi số một nhịp, 1 là sáng
+/** Bảng chẩn đoán, null khi không mở. Năm module thường nhấp đều nhưng lệch pha nhau, module lỗi nhấp đứt nhịp. Giảm chuyển động thì đứng yên, còn khác hình sóng. */
 export function moHinhBang(ctx) {
   const t = ctx.trade;
   const { ship } = t.docks[t.board] ?? {};
   const dv = ship?.service;
   if (dv?.kind !== 'diag') return null;
   const don = t.orders.find((o) => o.id === ship.orderId);
-  const chan = Math.floor(t.time * SO_TAM.dichVu.nhipTinHieu) % 2 === 0;
+  const n = Math.floor(t.time * SO_TAM.dichVu.nhipTinHieu);
   const tinh = giamChuyenDong() || giamNhapNhay();
   return {
     giay: `${Math.max(0, Math.ceil((don ?? dv).patience))} giây`, cho: dv.wait > 0,
     o: Array.from({ length: SO_TAM.dichVu.soModule }, (_, i) => {
       const la = i + 1 === dv.loi;
-      return { la, sang: tinh || chan !== la, sai: dv.wait > 0 && dv.sai === i + 1 };
+      return { la, sang: tinh || (la ? DUT_NHIP[n % DUT_NHIP.length] === 1 : (n + i) % 2 === 0), sai: dv.wait > 0 && dv.sai === i + 1 };
     }),
   };
 }
@@ -114,7 +115,12 @@ const chu = (e, v) => {
   e.hidden = !s;
 };
 
-const SONG = { deu: 'M4 24q12-32 24 0t24 0 24 0 24 0 24 0', la: 'M4 24h18l8-20 10 38 10-38 10 38 10-38 8 20h46' };
+// Mỗi ô một độ cao và một pha, để phải nhìn từng sóng. Sóng của module lỗi đứt một nhịp ở giữa.
+const CAO = [18, 13, 16, 11, 15, 12];
+const songCua = (i, la) => `M${Array.from({ length: 41 }, (_, k) => {
+  const x = 4 + k * 3;
+  return `${x} ${(24 - (la && x > 50 && x < 78 ? 0 : CAO[i % CAO.length] * Math.sin(((x + i * 7) / 24) * 2 * Math.PI))).toFixed(1)}`;
+}).join('L')}`;
 // Sáu nút giữ nguyên phần tử, chỉ đổi lớp: vẽ lại theo nhịp nhấp thì cú bấm chuột bị mất.
 function taoBang(chon) {
   const giay = el('b');
@@ -137,7 +143,7 @@ function taoBang(chon) {
     dong.classList.toggle('ui-chu-nguy', mo.cho);
     mo.o.forEach((m, i) => {
       const x = o[i];
-      if (x.la !== m.la) { x.la = m.la; x.song.innerHTML = `<svg viewBox="0 0 128 48"><path d="${m.la ? SONG.la : SONG.deu}"/></svg>`; }
+      if (x.la !== m.la) { x.la = m.la; x.song.innerHTML = `<svg viewBox="0 0 128 48"><path d="${songCua(i, m.la)}"/></svg>`; }
       x.b.classList.toggle('sang', m.sang);
       x.b.classList.toggle('nguy', m.sai);
     });

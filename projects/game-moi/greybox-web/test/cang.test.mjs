@@ -154,9 +154,11 @@ test('bảng chẩn đoán: module lỗi khác hình và sáng lệch nhịp, 2 
   t.docks[dock].ship.service = { ...DV.diag(), when: 'pre', state: 'offered', wait: 0, patience: 25 };
   dungO(ctx, t.layout.docks[dock]);
   chay(ctx, 1, { interact: true, interactHeld: true });
-  const nhip = [0.1, 0.4, 0.6, 1.1].map((s) => { t.time = 100 + s; return cang.moHinhBang(ctx).o; });
-  for (const o of nhip) { assert.deepEqual(o.map((m) => m.la), [1, 2, 3, 4, 5, 6].map((i) => i === 3)); assert.ok(o.every((m) => m.sang !== o[2].sang || m.la)); }
-  assert.deepEqual(nhip.map((o) => o[0].sang), [true, true, false, true]);
+  const nhip = Array.from({ length: 12 }, (_, n) => { t.time = 96.1 + n / 2; return cang.moHinhBang(ctx).o; });
+  for (const o of nhip) assert.deepEqual(o.map((m) => m.la), [1, 2, 3, 4, 5, 6].map((i) => i === 3));
+  const deu = (i) => nhip.slice(1).every((o, n) => o[i].sang !== nhip[n][i].sang);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(deu), [true, true, false, true, true, true], 'chỉ module lỗi nhấp đứt nhịp');
+  assert.notEqual(nhip[0][0].sang, nhip[0][1].sang, 'module thường lệch pha nhau');
   datCaiDat({ giamChuyenDong: true });
   assert.ok(cang.moHinhBang(ctx).o.every((m) => m.sang));
   assert.equal(cang.moHinhBang(ctx).o.filter((m) => m.la).length, 1);

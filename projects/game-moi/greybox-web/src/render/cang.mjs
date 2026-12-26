@@ -2,7 +2,8 @@
 // Chữ, thẻ và thanh bám theo vật: cang-hud.mjs. HUD ở mép màn: src/ui/man/cang.mjs.
 // Hình khối và màu ở file này là PROPOSED, chỉ để nhìn ra việc nào ở đâu.
 import { so, toWorld, toScreen, parseKey } from '../trade/menu.mjs';
-import { HUONG_DOCK as OUT } from '../trade/so-tam.mjs';
+import { HUONG_DOCK as OUT, SO_TAM } from '../trade/so-tam.mjs';
+import { viTriDiem } from '../trade/dich-vu.mjs';
 import { createCamera } from '../core/camera.mjs';
 import { footprint } from './hinh.mjs';
 import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
@@ -228,8 +229,10 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
   if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng
-    const s = cam.toScreen(me.x, me.z, 0.5);
-    holdRing(g, s.x, s.y, 62 * cam.scale(), t.hold.progress);
+    const { i, diem } = t.hold;
+    const va = t.hold.type === 'service' && viTriDiem(i, t.docks[i].ship.service.diem[diem].lech, SO_TAM.dichVu.dauNgoaiMep); // vá vỏ: vòng ôm dấu điểm hở, không che người
+    const s = va ? cam.toScreen(va.x, va.z, 0.35) : cam.toScreen(me.x, me.z, 0.5);
+    holdRing(g, s.x, s.y, va ? 34 : 62 * cam.scale(), t.hold.progress);
   }
   // Thẻ và lời thoại bám chỗ tàu đậu, không trôi theo tàu lúc cập và rời. Tạm dừng thì ẩn cùng HUD.
   if (!ctx.debug?.paused) veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))));

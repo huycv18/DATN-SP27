@@ -91,7 +91,7 @@ export function moHinhVat(ctx) {
     const hien = dv?.state === 'offered' || dv?.state === 'accepted';
     const canh = p?.i === i && (p.type === 'accept' || p.type === 'service');
     const nhan = dv?.state === 'accepted';
-    const diem = dv?.diem?.map((d, k) => ({ ...viTriDiem(i, d.lech), xong: d.xong, gan: nhan && canh && p.diem === k }));
+    const diem = dv?.diem?.map((d, k) => ({ ...viTriDiem(i, d.lech, SO_TAM.dichVu.dauNgoaiMep), xong: d.xong, gan: nhan && canh && p.diem === k }));
     const daVa = diem?.filter((d) => d.xong).length;
     return {
       i, ten: TAU[s.type] ?? 'Tàu lạ', dangDung: s.state === 'waiting' || s.state === 'done',
@@ -535,9 +535,11 @@ export function veChuCang(g, cam, ctx, tauO) {
   // Dấu dịch vụ trên đầu tàu và các điểm hở trên thân.
   m.tau.forEach((tau, i) => {
     if (!tau?.dichVu) return;
-    const s = at(tauO[i], 1.5);
-    dia(g, s.x, s.y, 28, MAU.amber);
-    netDichVu(g, s.x, s.y, 15, tau.dichVu.loai, MAU.chu);
+    if (!(tau.dichVu.diem && tau.dichVu.nhan)) { // đang vá vỏ thì các điểm hở đã nói đủ
+      const s = at(tauO[i], 1.5);
+      dia(g, s.x, s.y, 28, MAU.amber);
+      netDichVu(g, s.x, s.y, 15, tau.dichVu.loai, MAU.chu);
+    }
     for (const d of tau.dichVu.diem ?? []) { const q = at(d, 0.35); veDiem(g, q.x, q.y, d); }
   });
 

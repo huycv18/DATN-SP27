@@ -23,6 +23,7 @@ export const SO_TAM = {
     vaGiay: 1.2,           // RepairDurationPerPoint
     choDiem: [-1.5, -0.5, 0.5, 1.5], // GD-137: chỗ có thể hở dọc mép dock, cách nhau 1 u
     diemNgoaiMep: 0.15,    // TẠM: điểm nằm ngoài mép sàn, trên thân tàu
+    dauNgoaiMep: 1,        // TẠM: chỗ vẽ dấu điểm hở, lùi về phía tàu để không che người đang vá
     soModule: 6,           // DisplayedModuleCount
     nhipTinHieu: 2,        // GD-137 SignalUpdateRate: lần đổi mỗi giây
   },

@@ -16,10 +16,10 @@ export function taoViec(rng, kind) {
   return { kind, diem: cho.map((lech) => ({ lech, xong: false })) };
 }
 
-/** Điểm hở nằm trên thân tàu, ngay ngoài mép sàn, cách tâm dock lech u dọc theo mép. */
-export function viTriDiem(i, lech) {
+/** Điểm hở nằm trên thân tàu, ngay ngoài mép sàn, cách tâm dock lech u dọc theo mép. ngoai lớn hơn thì ra xa về phía tàu. */
+export function viTriDiem(i, lech, ngoai = S.diemNgoaiMep) {
   const [u, v] = BO_CUC.docks[i];
-  return HUONG_DOCK[i][0] ? toWorld(BO_CUC.half.u + S.diemNgoaiMep, v + lech) : toWorld(u + lech, HUONG_DOCK[i][1] * (BO_CUC.half.v + S.diemNgoaiMep));
+  return HUONG_DOCK[i][0] ? toWorld(BO_CUC.half.u + ngoai, v + lech) : toWorld(u + lech, HUONG_DOCK[i][1] * (BO_CUC.half.v + ngoai));
 }
 
 export const vungSang = (dv) => [dv.tam - S.napRong / 2, dv.tam + S.napRong / 2];
