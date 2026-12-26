@@ -542,7 +542,7 @@ Rủi ro R05 nêu: Waste và Cooling có thể cho cùng một cảm giác "tớ
 | `Recharging.RetryAllowed` | true | PROTOTYPE |
 | `Recharging.RetryDelay` | 0.5 giây | PROTOTYPE |
 | `Recharging.WrongReleasePolicy` | RestartCycle | PROTOTYPE |
-| `Recharging.TargetVariation` | trống | TBD |
+| `Recharging.TargetVariation` | tâm ngẫu nhiên 0,6 tới 0,85 mỗi lần làm | PROPOSED |
 
 #### B9.6 Hull Repair (vá vỏ tàu)
 
@@ -563,7 +563,7 @@ Rủi ro R05 nêu: Waste và Cooling có thể cho cùng một cảm giác "tớ
 | `HullRepair.RepairDurationPerPoint` | 1.2 giây | PROTOTYPE |
 | `HullRepair.RequiredRepairOrder` | false | PROTOTYPE |
 | `HullRepair.ProgressPersistence` | KeepCompletedPoints | PROTOTYPE |
-| `HullRepair.DamageAnchorIDs` | trống | TBD |
+| `HullRepair.DamageAnchorIDs` | dọc mép dock, cách nhau ít nhất 1 u, đều đứng tới được | PROPOSED |
 
 #### B9.7 Diagnostics (chẩn đoán)
 
@@ -586,8 +586,8 @@ Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I
 | `Diagnostics.MaxFaultyModuleCount` | 1 | PROTOTYPE |
 | `Diagnostics.WrongSelectionPolicy` | RetryWithFeedback | PROTOTYPE |
 | `Diagnostics.WrongSelectionDelay` | 0.5 giây | PROTOTYPE |
-| `Diagnostics.AnomalyIntensity` | trống | TBD |
-| `Diagnostics.SignalUpdateRate` | trống | TBD |
+| `Diagnostics.AnomalyIntensity` | nhấp lệch nhịp và khác hình, không chỉ khác màu | PROPOSED |
+| `Diagnostics.SignalUpdateRate` | 2 lần mỗi giây | PROPOSED |
 
 ### B10. Dịch vụ theo giai đoạn
 
@@ -596,7 +596,7 @@ Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I
 - G41 (LOCKED D-TRADE-19, MVP): người chơi từ chối được, không mất tiền, không mất RP. Từ chối trước giao thì tàu tiếp tục chờ hàng. Từ chối sau giao thì tàu rời đi.
 - G42 (PROPOSED I-CFG-16, MVP): mỗi dịch vụ có trạng thái rõ là Mời, Đã nhận, Xong, Từ chối, Thất bại. Chỉ Đã nhận mới có thể thành Thất bại.
 - G43 (PROPOSED, MVP): không bấm gì thì tính như từ chối, không phạt.
-- G44 (PROPOSED, MVP): dịch vụ đã nhận mà thất bại mất 2 RP. Tàu nhờ trước khi giao 15%, sau khi giao 25%. Mỗi dịch vụ xong trả 20 Tally. Trọng số ba loại dịch vụ: TBD-26.
+- G44 (PROPOSED, MVP): dịch vụ đã nhận mà thất bại mất 2 RP. Tàu nhờ trước khi giao 15%, sau khi giao 25%. Mỗi dịch vụ xong trả 20 Tally. Trọng số ba loại dịch vụ: ra đều nhau (PROPOSED, TBD-26). Ba lần mời đầu tiên của bản lưu lần lượt là Recharging, Hull Repair, Diagnostics để giới thiệu từng loại (PROPOSED).
 - G45 (LOCKED D-TRADE-15, MVP): chỉ loại dịch vụ đã mở theo B11 mới xuất hiện.
 
 | Tình huống | Đồng hồ | Tiền hàng | RP | Tàu làm gì |
@@ -1198,3 +1198,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-24 | Camera size 6,5 (Lead chốt): khung nhìn cảng 23,1 x 18,4 u. Đoạn ô quầy 1 tới cửa neo 3 14,03 u ra 1166 px, lề khoảng 377 px mỗi bên, thay số 1515 px và lề 202 px của hàng lịch sử 2026-12-20 | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | G54: cảng xoay chéo, trục máy tới dock theo +X thay ngang màn. Sàn 13 x 8 u | Lead xem hình so hai hướng, chốt "Xoay chéo đi nhé" | GDM |
 | 2026-12-24 | Thêm G54b: máy và quầy ở cảng chặn người | Bản web đi xuyên đồ đặc nhìn sai, bot đo không đổi số đơn | GDM |
+| 2026-12-26 | Điền số cho Recharging, Hull Repair, Diagnostics và thứ tự giới thiệu ba dịch vụ | GD-137, chạy trên bản web 125 | GDM |

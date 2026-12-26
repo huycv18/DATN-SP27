@@ -141,6 +141,6 @@ Mã lớn nhất đã cấp: GD-129
 | GD-133 | game-moi | Mảnh trôi tầng giữa, bóng người và Driftlife rơi lên mảnh và tàu lớn, sinh vật lớp sâu dễ thấy hơn. Đề `projects/game-moi/briefs/dot47-tang-giua-va-bong.md` | Dev 1 | Lead góp ý bản 120, bóng và sinh vật vào 121, hình ART-82 đã duyệt, đang đưa vào 122 | done |  |
 | GD-134 | game-moi | Màn splash và loading: tải đủ hình Home và trạm mới vào game, có màn chuyển ngày khi ngủ. Đề `projects/game-moi/briefs/dot48-splash-loading.md` | Tech Lead, Art Lead (ART-80) | Bản đầu ghép hình sẵn có, tranh mới thay sau | done |  |
 | GD-135 | game-moi | Nén tài nguyên: hình đèn nửa cỡ, cắt mép, gộp file trùng, gói nhẹ hơn. Đề `projects/game-moi/briefs/dot49-nen-tai-nguyen.md` | Tech Lead, Dev 5, Art Lead | Gói nhẹ xong ở 122 (Demo 69 còn 48 MB). Bộ nhớ hình 284 MB, chưa đạt 180, ART-81 gác | doing |  |
-| GD-136 | game-moi | Ingrid và Linh đứng ở khoang của mình trên trạm, nói chuyện được. Đề `projects/game-moi/briefs/dot52-noi-dung-chuong-1.md` | Tech Lead giao Dev, Art Lead cắt hình | Tranh đã duyệt 2026-12-24 | todo |  |
-| GD-137 | game-moi | Ba dịch vụ tàu có cách chơi riêng: nạp, vá vỏ, chẩn đoán. Cùng đề đợt 52 | Tech Lead giao Dev | Luật B9.5 tới B11 đã có | todo |  |
+| GD-136 | game-moi | Ingrid và Linh đứng ở khoang của mình trên trạm, nói chuyện được. Đề `projects/game-moi/briefs/dot52-noi-dung-chuong-1.md` | Tech Lead giao Dev, Art Lead cắt hình | Tranh đã duyệt 2026-12-24 | doing (hình tạm ở 125) |  |
+| GD-137 | game-moi | Ba dịch vụ tàu có cách chơi riêng: nạp, vá vỏ, chẩn đoán. Cùng đề đợt 52 | Tech Lead giao Dev | Luật B9.5 tới B11 đã có | done (bản 125) |  |
 | GD-138 | game-moi | Nghe thử hai bài nhạc nền, chưa vào game. Cùng đề đợt 52 | Dev 1 | Lead nghe chọn | todo |  |
