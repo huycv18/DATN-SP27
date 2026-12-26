@@ -43,6 +43,29 @@ export const CANH = {
   ],
 };
 
+// Nói chuyện trên trạm (GD-136, briefs/dot52, PROPOSED, chưa có giọng). Trong mỗi người, câu hợp trạng thái hơn đứng trước.
+const n = (ma, ten, cau, khi) => ({ ma, ten, cau, khi });
+export const NOI = {
+  'NPC-INGRID': [
+    n('NOI_ING_04', 'Ingrid', 'Có cái van tiết lưu nữa là tôi cho động cơ nổ được.', (s) => s.haBoss && !s.coVan),
+    n('NOI_ING_03', 'Ingrid', 'Con ở lõi Cinder ấy, bứt neo của nó trước đã. Đừng có lao thẳng vào.', (s) => s.quaDon && !s.haBoss),
+    n('NOI_ING_02', 'Ingrid', 'Cần chế gì cứ bảo. Máy này tôi chỉnh lại rồi, chạy êm lắm.', (s) => s.xuong),
+    n('NOI_ING_01', 'Ingrid', 'Đứng nhìn thì xưởng nó không tự lành đâu nhé.', (s) => !s.xuong),
+  ],
+  'NPC-LINH': [
+    n('NOI_LIN_04', 'Linh', 'Nãy giờ tôi nín thở chờ bạn về đó. Ừ, thở được rồi.', (s) => s.haBoss),
+    n('NOI_LIN_03', 'Linh', 'Sóng đẹp lắm, mở cảng đi, tôi gọi khách cho.', (s) => s.cang && s.toi),
+    n('NOI_LIN_02', 'Linh', 'Tối nay có khách thì mình bán gì ta? Kiếm được gì ngon ngon thì mang về nha.', (s) => s.cang && !s.toi),
+    n('NOI_LIN_01', 'Linh', 'Tôi vẫn nghe thấy tiếng rè, tức là ngoài kia còn sóng đó nha.', (s) => !s.lienLac || !s.cang),
+  ],
+};
+/** Câu hợp nhất lúc này, tránh lặp câu vừa nói (maTruoc). */
+export function cauNoi(g, ma, coVan, maTruoc) {
+  const s = { xuong: !!g.rooms.KH05, lienLac: !!g.rooms.KH06, cang: !!g.rooms.KH07, toi: g.phase === 'evening', quaDon: !!g.milestones['C1.8'], haBoss: !!g.flags.bossDown, coVan: coVan || !!g.rooms.ENG1 };
+  const hop = NOI[ma].filter((c) => c.khi(s));
+  return hop.find((c) => c.ma !== maTruoc) ?? hop[0];
+}
+
 // Bong bóng trong phiên bán (UI-40), Dev 5 vẽ. Hiện lúc giao xong đơn hướng dẫn, không dừng phiên.
 export const BONG_BONG = {
   'C1.8': c('VO_TIK_C18_0', 'Tikko', 'Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho!'),

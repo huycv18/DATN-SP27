@@ -28,10 +28,10 @@ export const PHONG = {
   ENG1: { kh: 'KH13', e: diem(450, 830), bang: diem(455, 664), sua: 'Sửa Động cơ' },
   KH07: { kh: 'KH07', e: diem(1190, 555), bang: diem(1540, 390), chu: 'Vào cảng', sua: 'Sửa Cảng' },
 };
-// Chỗ đứng là PROPOSED, GDD chỉ ghi tên phòng.
+// GD-136: mới cứu về thì đứng cạnh buồng của mình ở KH01, khoang kh sửa xong thì về khoang. Tọa độ PROPOSED.
 export const NPC = {
-  'NPC-INGRID': { moc: 'C1.4', cho: diem(600, 318) },
-  'NPC-LINH': { moc: 'C1.6', cho: diem(1207, 738) },
+  'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', buong: diem(400, 470), cho: diem(600, 318) },
+  'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(455, 445), cho: diem(1207, 738) },
 };
 const MA = Object.keys(PHONG);
 
@@ -293,9 +293,10 @@ export function toiPhong(ctx, id) {
   return true;
 }
 
-export const coNguoi = (g, ma) => !!g.milestones[NPC[ma].moc];
+/** Chỗ đứng lúc này, px tranh. Chưa cứu thì null. */
+export const choNPC = (g, ma) => (g.milestones[NPC[ma].moc] ? NPC[ma][g.rooms[NPC[ma].kh] ? 'cho' : 'buong'] : null);
 
-// Lời nhắc ở chỗ E gần nhất. "Nói chuyện" chưa có câu thoại nên chưa hiện (GDM 2026-12-25).
+// Lời nhắc ở chỗ E gần nhất, của phòng hay của người.
 function loiNhac(g, p) {
   let tot = null;
   let d = TAM;
@@ -303,6 +304,11 @@ function loiNhac(g, p) {
     const chu = chay(g, id) ? PHONG[id].chu : PHONG[id].sua;
     const v = xa(p.x, p.y, ...PHONG[id].e);
     if (chu && v <= d) { d = v; tot = { id, chu }; }
+  }
+  for (const id of Object.keys(NPC)) {
+    const cho = choNPC(g, id);
+    const v = cho && xa(p.x, p.y, ...cho);
+    if (cho && v <= d && phongTai(p.x, p.y) === phongTai(...cho)) { d = v; tot = { id, chu: 'Nói chuyện' }; } // không nói xuyên vách
   }
   return tot;
 }

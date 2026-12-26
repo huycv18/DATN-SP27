@@ -8,7 +8,7 @@ import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
-import { CANH, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { CANH, NOI, cauNoi, THE_CHUONG_1 } from '../data/thoai.mjs';
 import { KET, THUA } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
@@ -409,13 +409,14 @@ export function hanhDong(ctx, ui, viec) {
       viec.bao?.(THE_CHUONG_1);
     },
     tiepCanh() {
+      if (ui.noi) return doi({ noi: null });
       const ds = CANH[ctx.game.flags.canh?.[0]];
       if (!ds) return;
       if ((ui.cau ?? 0) + 1 < ds.length) return doi({ cau: (ui.cau ?? 0) + 1 });
       ui.cau = 0;
       lam(() => game.xongCanh(ctx));
     },
-    boThoai() { ui.cau = 0; lam(() => game.xongCanh(ctx)); },
+    boThoai() { if (ui.noi) return doi({ noi: null }); ui.cau = 0; lam(() => game.xongCanh(ctx)); },
     choiTiep: () => (ctx.game ? lam(() => game.xemHetChuong(ctx)) : lam(() => viec.choiTiep())),
     hoiGhiDe: () => { ui.hoiGhiDe = true; ve(); },
     thoiGhiDe: () => { ui.hoiGhiDe = false; ve(); },
@@ -423,6 +424,11 @@ export function hanhDong(ctx, ui, viec) {
     // Trạm
     moPhong(id) {
       const g = ctx.game;
+      if (NOI[id]) { // người trên trạm (GD-136): một câu mỗi lần
+        const c = cauNoi(g, id, game.coTrongKho(ctx, 'ENG-101') > 0, (ui.daNoi ??= {})[id]);
+        ui.daNoi[id] = c.ma;
+        return doi({ noi: { ten: c.ten, cau: c.cau } });
+      }
       if (id === 'KH07' && g.rooms.KH07) {
         const k = game.kiemMoPhien(ctx);
         if (k.ok) return doi({ phong: 'buoitoi' }); // UI-38: bán, đi đêm hoặc ngủ
@@ -555,6 +561,7 @@ export function moHinhTram(ctx, ui, viec) {
   if (ui.xemKetQua && g.lastResult) return ra('ketqua', manKetChuyen, moKetQua(ctx));
   if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
+  if (ui.noi && g.where === 'station') return ra('thoai', manThoai, { ...ui.noi, cuoi: true, daSua: khoangDaSua(ctx) });
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));
   if (ui.banDoMo) return ra('bando', manBanDo, moBanDo(ctx, ui.suong?.thay));
   const phong = ui.phong ?? '';

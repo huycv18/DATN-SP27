@@ -375,6 +375,14 @@ VO_BRA_01	A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe
 VO_LIN_08	Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm!	80	UI-53
 VO_BRA_04	Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng.	80	UI-53
 VO_LIN_09	Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè!	80	UI-53
+NOI_ING_01	Đứng nhìn thì xưởng nó không tự lành đâu nhé.	80	UI-53
+NOI_ING_02	Cần chế gì cứ bảo. Máy này tôi chỉnh lại rồi, chạy êm lắm.	80	UI-53
+NOI_ING_03	Con ở lõi Cinder ấy, bứt neo của nó trước đã. Đừng có lao thẳng vào.	80	UI-53
+NOI_ING_04	Có cái van tiết lưu nữa là tôi cho động cơ nổ được.	80	UI-53
+NOI_LIN_01	Tôi vẫn nghe thấy tiếng rè, tức là ngoài kia còn sóng đó nha.	80	UI-53
+NOI_LIN_02	Tối nay có khách thì mình bán gì ta? Kiếm được gì ngon ngon thì mang về nha.	80	UI-53
+NOI_LIN_03	Sóng đẹp lắm, mở cảng đi, tôi gọi khách cho.	80	UI-53
+NOI_LIN_04	Nãy giờ tôi nín thở chờ bạn về đó. Ừ, thở được rồi.	80	UI-53
 UI_TIP_01	Shift để lướt nhanh, Space để phanh	40	Splash
 UI_TIP_02	Oxy sắp cạn thì giữ G để dùng bình	40	Splash
 UI_TIP_03	Giữ F ở Recall Beacon để về trạm	40	Splash

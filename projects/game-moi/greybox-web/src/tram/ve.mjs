@@ -12,7 +12,7 @@ import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, coNguoi, khoaTranh, maCanh, phongTai } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
@@ -98,6 +98,33 @@ export function tranhBang(daCo, x0, x1, y, cao, tren) {
   return y;
 }
 let bang = []; // các bảng tên đã vẽ ở khung này
+
+const daRa = new WeakMap(); // ván -> { mã: giờ bắt đầu bước ra khỏi buồng }
+const RA_GIAY = 1.2;
+/**
+ * Vẽ một người trên trạm (GD-136): thở nhẹ, lại gần dưới 1,5 u thì quay mặt về phía người chơi, lần đầu thấy ở Buồng thì bước ra khỏi buồng.
+ * Hình tạm một hướng. Hình ART-83 về thì thêm hướng sau và ba khung động tác.
+ */
+function veNPC(g, ctx, ma, cho, { me, time, tren, dat }) {
+  let p = tuTranh(...cho);
+  let hien = 1;
+  if (cho === NPC[ma].buong) {
+    const luc = daRa.get(ctx.game) ?? daRa.set(ctx.game, {}).get(ctx.game);
+    luc[ma] ??= time;
+    hien = giamChuyenDong() ? 1 : Math.min(1, (time - luc[ma]) / RA_GIAY);
+    p = giua(tuTranh(cho[0] - 40, cho[1] - 30), p, hien); // từ phía buồng
+  }
+  const [x, y] = tren(sangTranh(p).x, sangTranh(p).y);
+  const quay = Math.hypot(me.x - p.x, me.z - p.z) < 1.5 && sangTranh(me).x > sangTranh(p).x;
+  const tho = giamChuyenDong() ? 0 : 0.012 * Math.sin(time * 2 + ma.length);
+  g.save();
+  g.globalAlpha *= hien;
+  g.translate(x, y);
+  g.scale(quay ? -1 : 1, 1 + tho);
+  g.translate(-x, -y);
+  dat(cam, ma, p);
+  g.restore();
+}
 
 // Thẻ chữ căn giữa tại (x, y), dòng đầu đậm, nằm ngoài HUD. Trả y đã đặt.
 function theChu(g, x, y0, dong, tren) {
@@ -204,15 +231,14 @@ export function drawTram(g, ctx, { time }, { mo = null, dat = () => false, sauCa
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
     veLop(lop('ngoai'));
     veLop(lop('san'));
-    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }], time);
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && phongTai(...c) === t.phong).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
-  for (const [ma, { cho }] of Object.entries(NPC)) {
-    if (tachLop && phongTai(...cho) !== t.phong) continue; // phòng bên chỉ thấy nóc
-    if (coNguoi(ctx.game, ma)) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => dat(cam, ma, tuTranh(...cho)) });
-  }
+  const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: choNPC(ctx.game, ma) }))
+    .filter(({ cho }) => cho && !(tachLop && phongTai(...cho) !== t.phong)); // phòng bên chỉ thấy nóc
+  for (const { ma, cho } of coMat) nguoi.push({ p: { x: cho[0], y: cho[1] }, ve: () => veNPC(g, ctx, ma, cho, { me, time, tren, dat }) });
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
   let daVe = new Set();

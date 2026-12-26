@@ -2,7 +2,7 @@
 import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import { readFileSync } from 'node:fs';
-import { CANH } from '../src/data/thoai.mjs';
+import { CANH, NOI, cauNoi } from '../src/data/thoai.mjs';
 import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '../src/data/cai-dat.mjs';
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
@@ -847,6 +847,32 @@ test('câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự
     const dongTsv = chuoi.split(/\r?\n/).find((l) => l.startsWith(`${c.ma}\t`));
     if (dongTsv) assert.equal(c.cau, dongTsv.split('\t')[1], c.ma);
   }
+});
+
+test('GD-136: câu nói trên trạm theo trạng thái, không lặp câu vừa nói, E mở một câu rồi đóng', async () => {
+  const g = { rooms: {}, milestones: {}, flags: {}, phase: 'morning' };
+  const ma = (who, sua = {}, truoc, coVan = false) => cauNoi({ ...g, ...sua }, who, coVan, truoc).ma;
+  assert.equal(ma('NPC-INGRID'), 'NOI_ING_01');
+  assert.equal(ma('NPC-LINH'), 'NOI_LIN_01');
+  const don = { rooms: { KH05: true, KH06: true, KH07: true }, milestones: { 'C1.8': 1 } };
+  assert.deepEqual([ma('NPC-INGRID', don), ma('NPC-INGRID', don, 'NOI_ING_03')], ['NOI_ING_03', 'NOI_ING_02']);
+  assert.deepEqual([ma('NPC-LINH', don), ma('NPC-LINH', { ...don, phase: 'evening' })], ['NOI_LIN_02', 'NOI_LIN_03']);
+  const boss = { ...don, flags: { bossDown: true } };
+  assert.deepEqual([ma('NPC-INGRID', boss), ma('NPC-INGRID', boss, undefined, true), ma('NPC-LINH', boss)], ['NOI_ING_04', 'NOI_ING_02', 'NOI_LIN_04']);
+  const chuoi = readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/);
+  for (const c of Object.values(NOI).flat()) {
+    assert.ok([...c.cau].length <= 80, c.ma);
+    assert.ok(chuoi.includes(`${c.ma}\t${c.cau}\t80\tUI-53`), c.ma);
+  }
+
+  const { ctx } = await moi();
+  const ui = {};
+  const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
+  lam.moPhong('NPC-INGRID');
+  const man = moHinhTram(ctx, ui, {});
+  assert.deepEqual([man.loai, man.mo.ten, man.mo.cuoi], ['thoai', 'Ingrid', true]);
+  lam.tiepCanh();
+  assert.notEqual(moHinhTram(ctx, ui, {})?.loai, 'thoai');
 });
 
 test('UI-51: mở từ menu chính và menu tạm dừng, lưu khóa riêng, đóng thì về màn trước', async () => {

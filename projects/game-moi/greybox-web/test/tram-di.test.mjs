@@ -187,17 +187,22 @@ test('cảng đã sửa: bấm E ở cửa mới vào, đi ngang không tự và
   assert.deepEqual([ctx.tram.prompt.id, ctx.tram.prompt.chu], ['KH07', 'Vào cảng']);
 });
 
-test('Ingrid và Linh chỉ có mặt sau khi được cứu, đứng trên sàn, chưa có thoại thì không hiện Nói chuyện', () => {
+test('GD-136: chỗ đứng theo mốc, mới cứu thì ở Buồng ngủ đông, sửa khoang thì về khoang, tới gần thì nói chuyện', () => {
   const chua = tao();
-  for (const ma of Object.keys(tram.NPC)) assert.equal(tram.coNguoi(chua.game, ma), false);
-  for (const g of [game([], { 'C1.4': 1, 'C1.6': 1 }), DU()]) {
+  for (const ma of Object.keys(tram.NPC)) assert.equal(tram.choNPC(chua.game, ma), null);
+  for (const [g, phong] of [[game(['KH04'], { 'C1.4': 1, 'C1.6': 1 }), { 'NPC-INGRID': 'ngu', 'NPC-LINH': 'ngu' }], [DU(), { 'NPC-INGRID': 'KH05', 'NPC-LINH': 'KH06' }]]) {
     const ctx = tao(g);
-    const san = tram.taoSan(g);
-    for (const [ma, { cho }] of Object.entries(tram.NPC)) {
-      assert.ok(tram.diDuoc(san, ...cho), `${ma} đứng ngoài sàn`);
+    for (const ma of Object.keys(tram.NPC)) {
+      const cho = tram.choNPC(g, ma);
+      assert.equal(tram.phongTai(...cho), phong[ma], ma);
       Object.assign(ctx.tram, tram.tuTranh(...cho));
       buoc(ctx);
-      assert.ok(tram.PHONG[ctx.tram.prompt?.id ?? 'kho'], `${ma}: lời nhắc không phải của phòng`);
+      assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [ma, 'Nói chuyện']);
+    }
+    for (const [id, { e }] of Object.entries(tram.PHONG)) {
+      Object.assign(ctx.tram, tram.tuTranh(...e));
+      buoc(ctx);
+      assert.ok(!tram.NPC[ctx.tram.prompt?.id], `người đứng che chỗ E của ${id}`);
     }
   }
 });
