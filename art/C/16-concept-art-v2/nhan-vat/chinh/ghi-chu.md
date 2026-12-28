@@ -208,3 +208,10 @@ Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
 - Người dùng: "vạt áo trước ngực mei và váy phải theo tín hiệu vuông của nhân vật". Luật: áo choàng, vạt, váy cắt theo ký hiệu từng người (Việt tam giác, Jonas tròn, Niamh thoi, Mei vuông).
 - Vòng 6, 2026-12-28: "váy của mei xấu quá", vạt ngực và váy cắt vuông. Hai kiểu: `mei-hai-bo-v4-a.png` (xếp ly hộp chàm đậm), `mei-hai-bo-v4-b.png` (vạt vuông rời). Tờ `bon-nhan-vat-chinh-v6.png` dùng thử kiểu A. Prompt `gen/mj/p-mei-vuong-a.txt`, `-b.txt`. Chưa duyệt.
 - Vòng 7, 2026-12-28: "đồ trong trạm của jonas trông xấu" ra hai kiểu `jonas-do-trong-hai-kieu-v1.png` (A quần yếm, B áo khoác mở), ghép đủ hai bộ `jonas-hai-bo-v3-a.png`, `-b.png`. "mei tóc ngắn xoăn nụ cười dễ thương, cười này lố quá" ra `mei-hai-bo-v5.png` (váy kiểu A, vàng chanh kéo về `#D8E21F` bằng code). Tờ `bon-nhan-vat-chinh-v7.png` dùng Jonas kiểu A. Prompt `gen/mj/p-jonas-do-trong.txt`, `p-mei-toc-xoan.txt`. Chưa duyệt.
+
+## Bốn mặt cùng một cách vẽ, 2026-12-28 (chưa duyệt)
+
+- Người dùng: "style art mặt 4 người không giống nhau ấy mỗi người bị thành 1 cách vẽ", "t ưng jonas nhất đừng có đổi mặt của t", "chưa giống nhau nha. làm line mảnh lại đi đã". Tóc Mei theo hình người dùng gửi: bob ngắn quá cằm, mái thưa, gợn sóng lơi, đuôi vểnh, nâu đậm. Hình mẫu tóc không đưa vào repo.
+- Chuẩn: mặt Jonas chốt, không đổi nét mặt. Ba người kia vẽ theo. Nét chàm mảnh, nét trong mảnh hơn nét ngoài, một lớp bóng phẳng mép cứng, mắt cùng cấu trúc, không kẻ mắt đậm.
+- Ra `bon-mat-chung-net-v3.png`. Bản v1 (nét dày, quá đơn giản), v2 (nét còn dày) là vòng thử, không commit. Prompt `gen/mj/p-bon-dau-nhe.txt`, `p-bon-dau-manh.txt`.
+- Duyệt xong: đưa mặt và nét mảnh vào hình toàn thân cả bốn. Mặt cũ của Việt, Niamh đang có ở poster, tờ bốn góc, biểu cảm, pano, sticker, chưa thay ở đâu.
