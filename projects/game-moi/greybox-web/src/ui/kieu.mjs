@@ -15,6 +15,7 @@ const nut = (ten) => ['thuong', 'tro', 'bam', 'khoa'].map((t) => vien(`nut-${ten
 const [PHU, PHU_TRO, PHU_BAM, KHOA] = nut('phu');
 const [CHINH, CHINH_TRO, CHINH_BAM] = nut('chinh');
 const [NGUY, NGUY_TRO, NGUY_BAM] = nut('canh-bao');
+export const KHUNG_NUT_PHU = PHU; // nút chạm ở trạm mang cùng khung với nút phụ (ui/cham.mjs)
 const TRANG = '--ui-chu:var(--ui-muc);--ui-chu-phu:var(--ui-muc-phu);--ui-nguy:var(--ui-thieu-trang);--ui-dat:var(--ui-dat-trang);color:var(--ui-muc);background-color:var(--ui-trang)';
 
 export const KIEU = `${NAP_PHONG}

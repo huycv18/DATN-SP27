@@ -3,6 +3,7 @@
 import { el } from './bo.mjs';
 import { hinhVat } from './hinh-vat.mjs';
 import { bienCss, PHONG } from './mau.mjs';
+import { KHUNG_NUT_PHU } from './kieu.mjs';
 import { moHinhHudUi } from './hud.mjs';
 import { khungBanDo } from '../tools/logic.mjs';
 import { toolReason } from '../gear/nguon.mjs';
@@ -21,6 +22,13 @@ export function laManCham(query, cua, chon = 'tu') {
 export const CAN = { chet: 8, hanhTrinh: 48, duLucTram: 36, ngam: 16, ban: 24, nha: 20 };
 const VUNG = { rong: 270, tren: 90, trenPhai: 140 }; // vùng ngón cái, px (mục 1)
 const TRUOT_NHA = 32; // đang giữ mà ngón trượt ra khỏi nút quá chừng này mới là nhả
+// Bốn nút ở trạm theo thứ tự trên màn, mỗi nút một hình nét (khung 24 x 24).
+const HINH_TRAM = {
+  'Sổ tay': 'M6 3h12v18H6zM10 3v18',
+  Kho: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  'Bản đồ': 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
+  Menu: 'M4 6h16M4 12h16M4 18h16',
+};
 
 /** Kéo núm từ gốc. Quá hành trình thì đế trôi theo ngón (sửa thẳng vào goc). */
 export function keoCan(goc, tay) {
@@ -109,11 +117,11 @@ const KIEU = `
 .dt-can.keo{opacity:.9} /* không dùng .dung: trùng nút Tạm dừng, cần bị bóp còn 48 px */
 .dt-can i{position:absolute;left:30px;top:30px;width:48px;height:48px;border-radius:50%;background:var(--ui-chu-phu)}
 .dt .dash,.dt .phanh{width:56px;height:56px;border-radius:50%;margin:0 -28px -28px 0}
-.dt .dash{right:calc(var(--r) + 161px);bottom:calc(var(--b) + 35px)}
-.dt .phanh{right:calc(var(--r) + 153px);bottom:calc(var(--b) + 107px)}
-.dt .viec{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 143px);width:128px;height:52px;font-size:15px;line-height:1.15}
+.dt .dash{right:calc(var(--r) + 149px);bottom:calc(var(--b) + 35px)}
+.dt .phanh{right:calc(var(--r) + 141px);bottom:calc(var(--b) + 107px)}
+.dt .viec{right:calc(var(--r) + 4px);bottom:calc(var(--b) + 143px);width:128px;height:52px;font-size:15px;line-height:1.15}
 .dt .viec.giu{border-color:var(--ui-amber);border-width:3px}
-.dt .tu-choi{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 203px);width:128px}
+.dt .tu-choi{right:calc(var(--r) + 4px);bottom:calc(var(--b) + 203px);width:128px}
 .dt-o{position:absolute;left:50%;bottom:calc(var(--b) + 4px);transform:translateX(-50%);display:flex;gap:4px}
 .dt-o button{position:relative;width:48px;height:48px;padding:4px}
 .dt-o button.cam{border-color:var(--ui-amber);border-width:3px}
@@ -138,8 +146,12 @@ const KIEU = `
 .dt .dung{width:48px;height:48px}
 .dt .map{background:none;border:0}
 /* Ở góc phải dưới: góc trên đã có thẻ mục tiêu của trạm, và ở trạm không có cần phải. */
-.dt-tram{position:absolute;right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);display:flex;gap:4px}
-.dt .dt-tram button{position:relative;padding:0 8px}
+.dt-tram{position:absolute;right:calc(var(--r) + 12px);bottom:calc(var(--b) + 12px);display:flex;gap:12px}
+.dt .dt-tram button{position:relative;width:60px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;white-space:nowrap;
+  color:var(--ui-muc);background:var(--ui-trang);background-clip:padding-box;border-radius:10px;${KHUNG_NUT_PHU}}
+.dt .dt-tram button.bam{background-color:var(--ui-amber)}
+.dt-tram button::before{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:var(--hinh) center/contain no-repeat;mask:var(--hinh) center/contain no-repeat}
+${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i + 1}){--hinh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='${d}'/%3E%3C/svg%3E")}`).join('\n')}
 .dt .dong-ban-do{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);padding:0 12px}
 .dt-muc{position:absolute;max-width:180px;text-align:right;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
 .dt-bao{position:absolute;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);max-width:min(46vw,360px);text-align:center;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
@@ -237,7 +249,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const banDo = nut('map', '', { bam: () => phim('KeyM') });
   banDo.setAttribute('aria-label', 'Bản đồ');
   // Đang đi trong trạm: thay Minimap bằng Sổ tay, Kho, Bản đồ, Menu (mục 1).
-  const tram = el('div', 'dt-tram', [['Sổ tay', 'KeyJ'], ['Kho', 'Tab'], ['Bản đồ', 'KeyM'], ['Menu', 'Escape']].map(([ten, ma]) => nut(null, ten, { bam: () => phim(ma) })));
+  const tram = el('div', 'dt-tram', Object.keys(HINH_TRAM).map((ten, i) => nut(null, ten, { bam: () => phim(['KeyJ', 'Tab', 'KeyM', 'Escape'][i]) })));
   const mucTieu = el('div', 'dt-muc');
   const bao = el('div', 'dt-bao');
 
@@ -260,7 +272,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   };
   const veNghi = () => {
     const a = le();
-    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? a.l + 72 : cua.innerWidth - a.r - 72, cua.innerHeight - a.b - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('keo'); }
+    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? a.l + 60 : cua.innerWidth - a.r - 60, cua.innerHeight - a.b - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('keo'); }
   };
   const nhaCan = (ben) => {
     delete ngon[ben];
