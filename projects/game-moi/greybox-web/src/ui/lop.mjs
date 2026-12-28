@@ -115,7 +115,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     // data-bay: panel mở lúc đang bay (Cargo). Tab để công cụ đóng nó, mũi tên không lái nhân vật.
     const bay = !!lopMan.querySelector('[data-bay]');
     if (!nhap && /^Key[A-Z]$/.test(e.code)) {
-      const n = tren().querySelector(`[data-phim="${e.code.slice(3)}"]:not([disabled])`);
+      const n = tren().querySelector(`button[data-phim="${e.code.slice(3)}"]:not([disabled])`);
       if (n) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) n.click(); }
       return;
     }
