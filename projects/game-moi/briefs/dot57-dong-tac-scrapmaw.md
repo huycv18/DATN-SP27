@@ -60,7 +60,7 @@ Lõi năng lượng phòng phóng điện là đòn của trụ, không cần đ
 |---|---|
 | Rời tổ, 2 giây | Thân tháo khỏi trụ, xúc tu cụt rụng, càng bung ra lần lượt |
 | Bay | Sóng uốn chạy từ đầu tới đuôi, nghiêng người khi đổi hướng, càng chèo lệch nhịp |
-| Mở vỏ, cửa sổ A 3,2 giây | P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
+| Mở vỏ, cửa sổ A 4,8 giây | P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
 | Khựng, cửa sổ B 6 giây | Cả thân co giật theo tia điện, càng buông thõng, vỏ mở hết. Dùng dáng `BS-1_p2_stagger` |
 | Lõi trúng đạn | P2-LOI chớp, đầu giật ngược |
 | Lõi rạn một nấc, ba lần trước khi vỡ | P2-LOI đổi sang lớp nứt kế tiếp, hai mảnh vỏ sập lại trong 0,15 giây, đầu ngửa lên |
