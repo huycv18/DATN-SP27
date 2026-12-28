@@ -329,13 +329,13 @@ Cùng thời lượng và điểm ngắt ở 7.1, chỉ khác biên độ và đ
 | Nét | Việt | Niamh | Jonas | Mei |
 |---|---|---|---|---|
 | Tính cách lên hình | Chắc, mở vai | Gọn, để ý chung quanh | Nặng, chậm một nhịp | Nhún, nhanh |
-| Nhịp bước (nhân nhịp gốc) | 0,91 | 1,03 | 0,95 | 1,18 |
+| Nhịp bước (nhân nhịp gốc) | 0,91 | 1,03 | 1,05 đến 1,1, đi thì luôn có một chân chạm đất | 1,18 |
 | Độ nhún hông khi đi (nhân) | 0,8 | 0,85 | 1,2, lún sâu khi gót chạm | 1,4, bật lên |
-| Hai chân cách nhau (nhân) | 1,75 | 0,8 | 2,0, mũi mở ra | 0,9 |
+| Hai chân cách nhau (nhân) | 1,75 | 0,8 | 1,15 vì hông đã rộng, mũi mở ra | 0,9 |
 | Tay cách thân | 0,3 rad, vai mở | 0 rad, khuỷu sát | 0,45 rad, ôm vòng ngoài bụng | 0,15 rad, cẳng tay vểnh |
 | Trễ thân trên sau hông | 0,05 giây | 0,04 giây | 0,12 giây | 0,02 giây |
 | Quay đầu | Cằm hơi ngẩng, quay cùng ngực, 0,12 giây | Đầu đi trước 0,08 giây, lúc đứng liếc hai bên mỗi 4 giây | Đầu và vai quay một khối, 0,2 giây | Quay nhanh 0,08 giây, nghiêng đầu 8 độ, vượt đà |
-| Cử chỉ đứng yên (S2) | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai, ngẩng nhìn xa | Liếc đồng hồ Oxy ở cổ tay, gãi gáy, xoay vai | Khoanh tay trên bụng, đứng lâu, đẩy gọng kính | Vỗ balo hai cái (trong trạm không balo thì vỗ hai bên hông), nhún, xoay một vòng |
+| Cử chỉ đứng yên (S2) | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai, ngẩng nhìn xa | Liếc đồng hồ Oxy ở cổ tay, gãi gáy, xoay vai | Khoanh tay trên bụng, đứng lâu, đẩy gọng kính | Vỗ balo hai cái (trong trạm không balo thì vỗ hai bên hông), nhún, ngó quanh |
 | Trúng đòn (K7) | Gồng, lùi vai 0,7 biên, về thẳng ngay | Co người che mặt, liếc về phía đòn | Bụng nảy, người xoay chậm, về có hai nhịp | Văng cả người, tay chân xòe, biên 1,3 |
 | Đồ đi kèm lắc | Vạt áo ngang hông trễ 0,06, đèn đeo ngực đung đưa ±8 độ, búi tóc gần như đứng | Tóc dài bốn đốt trễ 0,08 mỗi đốt, ±25 độ, không cắt vào thân, hộp bên hông ±6 độ | Bụng nảy 4% sau hông 0,1, quai yếm giãn, hai bình và đèn xách lắc chậm ±5 độ | Váy xòe tới +20% khi xoay và dừng, tóc bob nảy, móc treo xích ±30 độ |
 
