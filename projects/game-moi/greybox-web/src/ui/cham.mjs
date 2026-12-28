@@ -101,7 +101,7 @@ const KIEU = `
 .dt button.bam{background:var(--ui-amber);color:var(--ui-muc)}
 .dt button.khoa{opacity:.55}
 .dt-can{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid var(--ui-vien-nut);background:var(--ui-nen-hud);opacity:.45}
-.dt-can.dung{opacity:.9}
+.dt-can.keo{opacity:.9} /* không dùng .dung: trùng nút Tạm dừng, cần bị bóp còn 48 px */
 .dt-can i{position:absolute;left:30px;top:30px;width:48px;height:48px;border-radius:50%;background:var(--ui-chu-phu)}
 .dt .dash,.dt .phanh{width:56px;height:56px;border-radius:50%;margin:0 -28px -28px 0}
 .dt .dash{right:calc(var(--r) + 161px);bottom:calc(var(--b) + 35px)}
@@ -240,7 +240,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   };
   const veNghi = () => {
     const a = le();
-    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? a.l + 72 : cua.innerWidth - a.r - 72, cua.innerHeight - a.b - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('dung'); }
+    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? a.l + 72 : cua.innerWidth - a.r - 72, cua.innerHeight - a.b - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('keo'); }
   };
   const nhaCan = (ben) => {
     delete ngon[ben];
@@ -255,7 +255,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     const n = ngon[ben];
     const k = keoCan(n.goc, { x: e.clientX, y: e.clientY });
     veKeo(ben, n.goc.x, n.goc.y, k);
-    can[ben].classList.add('dung');
+    can[ben].classList.add('keo');
     if (ben === 'trai') { trai.di = diTu(k, noi() === 'trip'); return; }
     const p = phaiTu(k, n.ban);
     if (p.ban && !n.ban) input.bam('fire');
