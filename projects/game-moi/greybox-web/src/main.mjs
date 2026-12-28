@@ -83,12 +83,13 @@ async function main() {
   };
   ctx.render.canvas = canvas;
   ctx.render.toCanvas = toCanvas;
-  const input = createInput(window, { toCanvas, canvas });
+  // Mọi nhánh cho điện thoại đi qua cờ này (?cham=1). Tay cầm không thuộc cờ.
+  const laCham = laManCham(query);
+  const input = createInput(window, { toCanvas, canvas, cham: laCham });
   input.datHutTay(hutCua(ctx, HUT_TAY));
-  // Mọi nhánh cho điện thoại đi qua cờ này. ?cham=1 để thử trên máy có chuột.
-  const laCham = laManCham(window, query);
   datManCham(laCham);
   document.documentElement.classList.toggle('cham', laCham);
+  if (laCham) document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
   // Ảnh thử trong anh/. Ảnh nạp xong lúc nào thì thay khối lúc đó.
   // Artifact chỉ chứa 512 file, nên bản đóng gói (artifact/gom.mjs) dồn hình của mỗi cảnh vào một file json. Máy chủ Demo đọc thẳng từng hình.
   const GOI_CANH = false;

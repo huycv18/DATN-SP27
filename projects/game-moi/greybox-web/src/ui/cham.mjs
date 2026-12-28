@@ -9,8 +9,9 @@ import { toolReason } from '../gear/nguon.mjs';
 import { TOOL_NAMES } from '../gear/so-tam.mjs';
 import { hutCua, dangCam, nodeGan, tamMo } from '../gear/hut.mjs';
 
-/** Màn chạm là con trỏ chính (điện thoại, máy tính bảng). ?cham=1 để thử trên máy bàn. */
-export const laManCham = (cua, query) => query.has('cham') || !!cua.matchMedia?.('(pointer: coarse)').matches;
+// shortcut: chưa tự nhận màn chạm, chỉ bật khi địa chỉ có ?cham=1. Chơi trọn được một chuyến bằng tay thì thêm
+// matchMedia('(pointer: coarse)') ở đây (GDM, GD-151).
+export const laManCham = (query) => query.get('cham') === '1';
 
 export const CAN = { chet: 8, hanhTrinh: 48, duLucTram: 36, ngam: 16, ban: 24, nha: 20 };
 const VUNG = { rong: 270, tren: 90, trenPhai: 140 }; // vùng ngón cái, px (mục 1)

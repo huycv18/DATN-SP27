@@ -84,7 +84,8 @@ export function createBamGiu() {
 
 // toCanvas(event) đổi tọa độ chuột sang tọa độ màn 1920 x 1080.
 // Có canvas thì bấm và lăn chỉ tính khi trỏ vào canvas, để bấm lên bảng hay menu không thành phát bắn.
-export function createInput(target, { toCanvas, canvas } = {}) {
+// cham: bật phần màn chạm. Tắt thì cú chạm vẫn là chuột giả của trình duyệt, như bản PC.
+export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
   const down = new Set();
   const latched = { dash: false, interact: false, decline: false, fire: false, slot: 0, slotStep: 0 };
   let fireHeld = false;
@@ -98,8 +99,10 @@ export function createInput(target, { toCanvas, canvas } = {}) {
   let ngamCan = false; // cần ngắm vừa được dùng thì con trỏ chuột cũ không còn là hướng ngắm
   let dangCham = false; // chạm màn hình thì trình duyệt còn phát chuột giả, bỏ qua để chạm không thành phát bắn
   let kieu = null; // thiết bị dùng gần nhất: 'phim' | 'tay' | 'cham', null khi chưa dùng gì. Màn chạm ẩn nút khi là phím hay tay cầm
-  target.addEventListener('pointerdown', (e) => { dangCham = e.pointerType === 'touch'; if (dangCham) { kieu = 'cham'; mouse = null; } }, true);
-  target.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') dangCham = false; }, true);
+  if (cham) {
+    target.addEventListener('pointerdown', (e) => { dangCham = e.pointerType === 'touch'; if (dangCham) { kieu = 'cham'; mouse = null; } }, true);
+    target.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') dangCham = false; }, true);
+  }
   // Thanh kéo, nút, ô đánh dấu đang được chọn không tính là đang gõ chữ.
   const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && !/^(range|checkbox|radio|button)$/.test(e.target?.type ?? '');
   target.addEventListener('keydown', (e) => {

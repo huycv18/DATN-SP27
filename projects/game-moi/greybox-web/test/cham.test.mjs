@@ -1,9 +1,10 @@
 // GD-151: cửa vào chung cho chuột phím, tay cầm, màn chạm (core/input.mjs) và phần chạm (ui/cham.mjs).
-import { test, assert, gan } from './khung.mjs';
+import { readFileSync } from 'node:fs';
+import { test, assert, gan, GOC } from './khung.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
-import { taoCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
+import { taoCham, laManCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
 import { hutHuong, chonDich, hutCua, HUT_TAY } from '../src/gear/hut.mjs';
 
 const gui = (cua, loai, them = {}) => cua.dispatchEvent(Object.assign(new Event(loai), them));
@@ -57,9 +58,28 @@ test('phím thắng cần, chuột thắng lại khi nhúc nhích, độ hút đ
   assert.ok(vao.read(createCamera(), me).aimActive, 'chuột nhúc nhích thì ngắm bằng chuột');
 });
 
-test('chạm không sinh chuột giả: không bắn, không đổi hướng ngắm', () => {
+test('không có ?cham=1 thì máy màn chạm ra như bản PC: không HUD chạm, cú chạm vẫn là chuột', () => {
+  const co = (q) => laManCham(new URLSearchParams(q));
+  assert.deepEqual([co(''), co('cham=0'), co('cham'), co('cham=1')], [false, false, false, true]);
   const cua = new EventTarget();
   const vao = createInput(cua);
+  gui(cua, 'pointerdown', { pointerType: 'touch' });
+  gui(cua, 'mousemove', { clientX: 5, clientY: 5 });
+  gui(cua, 'mousedown', { button: 0 });
+  const r = vao.read(createCamera(), me);
+  assert.deepEqual([r.fire, r.aimActive, vao.kieu()], [true, true, 'phim']);
+  // Trang và main.mjs: mọi thứ cho điện thoại nằm sau cờ.
+  const doc = (f) => readFileSync(new URL(f, GOC), 'utf8');
+  const trang = doc('index.html');
+  assert.ok(trang.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'));
+  assert.deepEqual(trang.split('\n').filter((d) => /dvh|touch-action/.test(d) && !d.includes('html.cham') && !d.includes('/*')), []);
+  const main = doc('src/main.mjs');
+  for (const dong of ['cham: laCham', 'datManCham(laCham)', "classList.toggle('cham', laCham)", 'const cham = laCham ? taoCham(']) assert.ok(main.includes(dong), dong);
+});
+
+test('chạm không sinh chuột giả: không bắn, không đổi hướng ngắm', () => {
+  const cua = new EventTarget();
+  const vao = createInput(cua, { cham: true });
   gui(cua, 'pointerdown', { pointerType: 'touch' });
   gui(cua, 'mousemove', { clientX: 5, clientY: 5 });
   gui(cua, 'mousedown', { button: 0 });
@@ -219,7 +239,7 @@ function dungCham(menu = () => null) {
     player: { x: 10, z: 10, oxygen: 200, oxygenMax: 330, bottles: 1, bottleLeft: 100, prompt: null },
     trip: { cargoKg: 3, nodesDone: [] }, map: { zones: [], nodes: [] }, cargo: { stacks: [] },
   };
-  const vao = createInput(d.cua, { canvas: d.canvas, toCanvas: () => ({ x: 0, y: 0 }) });
+  const vao = createInput(d.cua, { canvas: d.canvas, toCanvas: () => ({ x: 0, y: 0 }), cham: true });
   const cham = taoCham({ ctx, input: vao, canvas: d.canvas, goc: d.goc, menu, cua: d.cua, doc: d.doc });
   const lop = d.doc.body.con[0];
   return { ...d, ctx, vao, cham, lop, nut: (ten) => tim(lop, ten), doc_: () => vao.read(ctx.camera, ctx.player), xong: () => { globalThis.document = cu; } };
