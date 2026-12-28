@@ -5,6 +5,8 @@ import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, congXung, datDang, gocMat, DANG_THANG } from './dang.mjs';
 import { NGUOI, HINH, dungModel } from './dung.mjs';
 import { createBuoc } from './buoc.mjs';
+import { dungNguoiDa, coDa } from './dung-da.mjs';
+import { createDongTac } from './dong-tac.mjs';
 import { VU_KHI, createCam, dungVuKhi } from './vu-khi.mjs';
 import { PX_U } from '../core/camera.mjs';
 
@@ -71,11 +73,18 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const ra = makeCanvas(2, 2);
   let dangCu = null;
   let buoc = null; // bước chân của người đang đứng trên sàn
+  let dongTac = null; // chuyển động trên bộ xương, thay cho buoc khi dùng bản mới
+  let xuong = new URLSearchParams(globalThis.location?.search ?? '').get('xuong') === '1'; // GD-150: thêm ?xuong=1 để bật bản có xương, mặc định vẫn là khối rời
   let lucCu = null;
   let camSung = null; // dáng cầm vũ khí của người đang vẽ
 
-  const lay = (id, bo) => {
-    const khoa = `${id}|${bo}`;
+  const lay = (id, bo, da = false) => {
+    const khoa = `${id}|${bo}${da ? '|da' : ''}`;
+    if (da && !kho.has(khoa)) {
+      const m = dungNguoiDa(k, id, bo, chat);
+      kho.set(khoa, m);
+      canh.add(m.goc);
+    }
     if (!kho.has(khoa)) {
       const m = dungModel(k, id, bo, chat);
       // Bàn tay: đáy của cẳng tay phải, trong hệ của khớp khuỷu.
@@ -94,9 +103,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const khongCam = (m) => { ['P', 'T'].forEach((s, i) => m.khop[`hong${s}`].position.copy(m.hongCho[i])); };
 
   // Chụp model ở góc camera của game, thêm viền ngoài. Trả canvas vuông cạnh px, tâm là điểm cao 0,5 u trên đầu trục.
-  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0, sung = null }) {
-    const m = lay(id, bo);
-    datDang(m, dang);
+  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0, sung = null, da = false }) {
+    const m = lay(id, bo, da);
+    if (!da) datDang(m, dang); // bản có xương đã đặt dáng ở dong-tac.mjs
     if (m.sung) { if (sung && camSung) m.dangCam = camSung.sau(m, dang, sung); else { for (const g of Object.values(m.sung)) g.visible = false; m.dangCam = null; khongCam(m); } }
     if (ong.right !== NUA) { Object.assign(ong, { left: -NUA, right: NUA, top: NUA, bottom: -NUA }); ong.updateProjectionMatrix(); }
     k.datNgat(ngat);
@@ -143,8 +152,11 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         for (const g of sung) g.visible = false;
         await nghi();
         chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 });
+        if (xuong && coDa(id, bo)) { await nghi(); chup(id, bo, null, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1, da: true }); }
       }
     },
+    get xuong() { return xuong; },
+    set xuong(v) { xuong = v; },
     get mat() { return mat; }, // vừa mất WebGL, chờ dựng lại
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
@@ -155,7 +167,14 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       lucCu = time;
       dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay, viec, id }), dt);
       let dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
-      if (dung && so) { // chân đặt sau cùng, không qua làm mượt, để không trượt
+      const da = !!(xuong && dung && so && coDa(id, bo));
+      if (da) {
+        dongTac ??= createDongTac(T);
+        dongTac.dat(lay(id, bo, true), dangCu, pl, dt, { id, so, tay, yen, viec });
+        this.chamSan += dongTac.vuaCham;
+        buoc = null;
+      } else dongTac = null;
+      if (da) { /* dáng đã nằm trên xương */ } else if (dung && so) { // chân đặt sau cùng, không qua làm mượt, để không trượt
         buoc ??= createBuoc();
         dang = buoc.dat({ ...dang }, pl, lay(id, bo), dt, { id, so, tay, yen });
         this.chamSan += buoc.vuaCham;
@@ -167,14 +186,14 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0, sung: cam3d });
+      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0, sung: cam3d, da });
       const p = cam.toScreen(pl.x, pl.z, 0.5);
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
       this.hinh = { anh: hinh, canh: canhMan, x: p.x - canhMan / 2, y: p.y - canhMan / 2 }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
       g.globalAlpha = cu;
-      const m = kho.get(`${id}|${bo}`);
+      const m = lay(id, bo, da);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);
       this.banTay = v && { x: v.x * NUA, y: -v.y * NUA };
       const nong = m.dangCam?.localToWorld(new T.Vector3(...VU_KHI[camSung.ma].nong)).project(ong);

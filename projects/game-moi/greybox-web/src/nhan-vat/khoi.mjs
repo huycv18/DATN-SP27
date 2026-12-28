@@ -350,5 +350,5 @@ export function taoDoNghe(T) {
     cha.add(m);
   };
 
-  return { T, nhom, chatVe, ongDo, diaGoi, voCau, khanVai, ong, quai, vanhMu, cau, longMu, gan, kinhMu, den, datNgat: (v) => { ngat.value = v; }, datNet: (v) => { net.value = v; } };
+  return { T, vien, nhom, chatVe, ongDo, diaGoi, voCau, khanVai, ong, quai, vanhMu, cau, longMu, gan, kinhMu, den, datNgat: (v) => { ngat.value = v; }, datNet: (v) => { net.value = v; } };
 }

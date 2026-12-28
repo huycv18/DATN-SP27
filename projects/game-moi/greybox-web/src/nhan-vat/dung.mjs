@@ -125,10 +125,15 @@ const lungThang = (b, moc) => ({ ...b, hang: b.hang.map((h) => {
   return [y, x, rx, (truoc + sau) / 2, (truoc - sau) / 2];
 }) });
 
-export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
+/** Số đo của một người trong một bộ đồ, sau khi nắn (Việt: đường lưng, bàn tay nắm hờ). */
+export function soCua(id, bo) {
   const goc = DO[HINH(id, bo)];
   const nan = (b) => (bo === 'tram' && /^ban-tay/.test(b.ten) ? namTay(b) : /^(than|hong|dui-?[PT])$/.test(b.ten) ? lungThang(b, LUNG[bo]) : b);
-  const so = id === 'viet' ? { ...goc, boPhan: goc.boPhan.map(nan) } : goc;
+  return id === 'viet' ? { ...goc, boPhan: goc.boPhan.map(nan) } : goc;
+}
+
+export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
+  const so = soCua(id, bo);
   const r = RIENG[id];
   const { khop, cho } = khungKhop(k, so.khop);
   const theoKhop = {};
