@@ -80,9 +80,26 @@ CON = {
         dict(ten="dau", cha=None, chong=1, xoay=(425, 328), goc=(-30, 30), giu=[(0, 385), (55, 280), (132, 212), (165, 140), (290, 30), (480, 0), (518, 15), (470, 95), (540, 62), (605, 82), (595, 104), (520, 142), (640, 142), (655, 168), (590, 202), (500, 194), (438, 204), (446, 260), (448, 330), (444, 400), (432, 446), (370, 462), (250, 478), (190, 452), (90, 482), (46, 470)]),
     ]),
     # Pha 1: con đứng yên quanh trụ. 70,54 px mỗi u như tấm cũ.
-    "BS-1-p1": dict(tranh=D_ + "BS-1_p1.webp", muc="#1B1A2E", net=3, cu="tam-concept/D/BS-1_p1.webp", mat=70.54, matCu=70.54, neo=(191, 255.5), dat=(0, 0, 382), boPhan=[
-        dict(ten="than", cha=None, mauBu="#5E4F68", xoay=(190, 300), goc=(-6, 6), giu=[(0, 0), (382, 0), (382, 403), (0, 403)], bu=[(262, 68), (298, 74), (325, 96), (341, 125), (341, 165), (325, 195), (296, 220), (262, 228), (228, 219), (200, 199), (183, 174), (182, 145), (193, 115), (210, 90), (232, 76)]),
-        dict(ten="dau", cha="than", xoay=(262, 148), goc=(-14, 14), giu=[(262, 65), (280, 67), (298, 71), (313, 82), (325, 93), (335, 108), (341, 125), (344, 145), (341, 165), (335, 183), (325, 198), (312, 212), (296, 223), (278, 229), (262, 231), (244, 228), (228, 222), (212, 213), (200, 202), (190, 190), (183, 176), (179, 160), (179, 145), (184, 130), (190, 115), (198, 102), (206, 89), (218, 80), (232, 73), (246, 68)]),
+    "BS-1-p1": dict(tranh=D_ + "BS-1_p1.webp", muc="#1B1A2E", net=3, cu="tam-concept/D/BS-1_p1.webp", mat=70.54, matCu=70.54, neo=(191, 255.5), dat=(0, 0, 382), no=2, boPhan=[
+        dict(ten="khucSau", cha="khucDuoi", xoay=(195, 205), goc=(-6, 6), cung=dict(tam=(193, 208), R=113, nua=48, tu=166, den=378, phu=(112, 94, 116))),
+        dict(ten="napLoi", cha="khucDuoi", xoay=(191, 206), goc=(0, 0), tu=(D_ + "BS-1_loi.webp", [(2, 0), (162, 0), (162, 62), (82, 74), (2, 62)], (82, 56), 0, .9)),
+        dict(ten="loi", cha="khucDuoi", chong=1, xoay=(191, 240), goc=(0, 0), giu=[(122, 178), (135, 183), (170, 194), (205, 217), (225, 229), (244, 236), (260, 239), (260, 264), (235, 278), (200, 287), (160, 287), (128, 270), (122, 240)],
+             guong=191),
+        dict(ten="khucGiua", cha="khucDuoi", chong=1, xoay=(70, 150), goc=(-8, 8), giu=[(18, 185), (24, 160), (34, 128), (72, 90), (88, 84), (110, 100), (116, 140), (124, 172), (126, 196), (112, 206), (60, 200), (24, 200)],
+             xoa=[[(78, 116), (84, 88), (100, 70), (128, 60), (132, 130), (108, 134)], [(104, 122), (130, 120), (134, 190), (120, 192), (106, 168)]], vien=[[(80, 90), (80, 106), (92, 124), (108, 140), (116, 168), (124, 194)]]),
+        dict(ten="khucPhai", cha="khucDuoi", chong=1, xoay=(310, 215), goc=(-8, 8), giu=[(351, 152), (358, 158), (368, 190), (368, 238), (360, 276), (352, 294), (318, 288), (300, 266), (256, 266), (258, 240), (280, 238), (300, 231), (317, 220), (332, 205), (343, 188), (350, 168)],
+             vien=[[(354, 158), (350, 172), (342, 191), (330, 208), (314, 223), (296, 233), (274, 239)]]),
+        dict(ten="khucDuoi", cha=None, chong=1, xoay=(190, 320), goc=(-6, 6), giu=[(4, 215), (12, 198), (28, 190), (60, 190), (95, 200), (112, 222), (120, 248), (132, 260), (160, 281), (215, 281), (245, 267), (262, 258), (300, 260), (322, 286), (330, 300), (330, 340), (322, 352), (290, 382), (262, 394), (140, 396), (90, 377), (40, 332), (8, 270)],
+             xoa=[[(134, 346), (180, 334), (250, 324), (276, 342), (276, 396), (134, 400)]], bu=[(130, 340), (262, 326), (280, 344), (268, 388), (200, 394), (140, 390)], mauBu="#5E4F68", vien=[[(136, 392), (200, 396), (268, 388)]]),
+        dict(ten="cut", cha="khucPhai", chong=1, xoay=(306, 312), goc=(-30, 30), giu=[(296, 296), (312, 280), (330, 286), (352, 288), (376, 310), (374, 346), (354, 352), (320, 347), (300, 328)]),
+        dict(ten="de", cha="khucDuoi", chong=1, xoay=(205, 370), goc=(0, 0), giu=[(133, 350), (142, 344), (165, 337), (180, 332), (245, 324), (256, 328), (264, 336), (277, 344), (277, 382), (264, 394), (210, 401), (165, 400), (141, 394), (134, 380)]),
+        # Khối đầu: cổ, tấm vỏ, ống, hộp. Miệng là bốn lớp riêng nằm trên.
+        dict(ten="dau", cha="khucDuoi", chong=1, xoay=(170, 150), goc=(-22, 22), giu=[(76, 118), (80, 90), (122, 50), (134, 24), (165, 13), (194, 16), (198, 8), (240, 1), (262, 12), (282, 30), (322, 58), (338, 85), (352, 138), (345, 160), (336, 186), (313, 214), (296, 225), (262, 233), (228, 224), (206, 216), (186, 204), (166, 194), (140, 183), (124, 190), (112, 172), (106, 140), (104, 128), (86, 122)],
+             xoa=["MIENG"], bu=[(262, 68), (298, 74), (325, 96), (341, 125), (341, 165), (325, 195), (296, 220), (262, 228), (228, 219), (200, 199), (183, 174), (182, 145), (193, 115), (210, 90), (232, 76)], mauBu="#5E4F68", vien=[[(206, 218), (262, 234), (298, 226), (316, 214), (338, 186), (347, 158)]]),
+        dict(ten="hong", cha="dau", mieng="hong", xoay=(262, 150), goc=(0, 0)),
+        dict(ten="rangTrong", cha="dau", mieng="trong", xoay=(266, 152), goc=(-20, 20)),
+        dict(ten="vanh", cha="dau", mieng="vanh", xoay=(262, 148), goc=(-10, 10)),
+        dict(ten="rangNgoai", cha="dau", mieng="ngoai", xoay=(262, 148), goc=(-14, 14)),
     ]),
     # Pha 2: rời trụ, 99 px mỗi u như tấm cũ.
     "BS-1-p2": dict(tranh=D_ + "BS-1_p2.webp", muc="#1B1A2E", net=3, cu="tam-concept/D/BS-1_p2.webp", mat=99, matCu=99, neo=(245, 204.1), dat=(0, 0, 490), boPhan=[
@@ -98,8 +115,12 @@ CON = {
              bu=[(298, 82), (330, 84), (362, 114), (371, 150), (370, 205), (365, 238), (346, 264), (302, 286), (262, 285), (236, 276), (208, 264), (214, 236), (240, 212), (246, 150), (258, 112), (274, 95)], vien=[[(208, 262), (236, 276), (262, 286), (300, 289), (325, 281), (347, 266), (362, 248), (371, 226), (373, 205)]]),
         dict(ten="khoang", cha="than", an=1, xoay=(318, 246), goc=(0, 0), tu=(D_ + "BS-1_p2_open.webp", [(243, 128), (262, 116), (292, 112), (322, 116), (338, 132), (346, 150), (351, 172), (345, 200), (328, 220), (300, 231), (275, 230), (258, 218), (246, 200), (238, 176), (236, 150)], (293, 171), 0, .8)),
         dict(ten="loi", cha="khoang", an=1, xoay=(318, 246), goc=(-8, 8), tu=(D_ + "BS-1_p2_open.webp", [(279, 126), (301, 144), (309, 157), (312, 170), (307, 190), (303, 213), (287, 198), (274, 181), (267, 163), (273, 145)], (290, 170), 0, .8)),
-        dict(ten="voT", cha="than", chong=1, xoay=(263, 240), goc=(-20, 10), giu=[(251, 216), (258, 223), (270, 225), (279, 220), (281, 209), (295, 207), (321, 212), (323, 235), (319, 260), (306, 283), (296, 288), (277, 286), (273, 266), (266, 248), (254, 231)]),
-        dict(ten="voP", cha="than", chong=1, xoay=(366, 226), goc=(-10, 20), giu=[(324, 210), (345, 205), (355, 195), (362, 206), (370, 201), (370, 226), (361, 247), (346, 264), (325, 279), (300, 288), (317, 265), (324, 240)]),
+        *[dict(ten=f"nut{i}", cha="loi", an=1, xoay=(318, 246), goc=(0, 0), ve=v) for i, v in enumerate((
+            [[(313, 213), (318, 224), (312, 233), (321, 243), (317, 252), (326, 262)]],
+            [[(321, 243), (330, 239), (334, 244)], [(312, 233), (304, 236), (301, 242)], [(317, 252), (309, 257), (311, 266)]],
+            [[(326, 262), (324, 271), (328, 280)], [(309, 257), (302, 251)], [(330, 239), (327, 230), (331, 224)], [(318, 224), (324, 219)], [(311, 266), (317, 273)]]), 1)],
+        dict(ten="voT", cha="than", chong=1, xoay=(266, 251), truc=-21, goc=(-20, 10), giu=[(251, 216), (258, 223), (270, 225), (279, 220), (281, 209), (295, 207), (321, 212), (323, 235), (319, 260), (306, 283), (296, 288), (277, 286), (273, 266), (266, 248), (254, 231)]),
+        dict(ten="voP", cha="than", chong=1, xoay=(350, 246), truc=31, goc=(-10, 20), giu=[(324, 210), (345, 205), (355, 195), (362, 206), (370, 201), (370, 226), (361, 247), (346, 264), (325, 279), (300, 288), (317, 265), (324, 240)]),
         dict(ten="dau", cha="than", chong=1, xoay=(308, 148), goc=(-16, 16), giu=[(298, 80), (312, 82), (326, 81), (338, 86), (347, 96), (354, 103), (362, 111), (368, 124), (372, 140), (373, 155), (369, 170), (363, 184), (353, 195), (343, 203), (330, 209), (315, 211), (300, 209), (285, 204), (272, 197), (260, 186), (251, 173), (246, 159), (245, 143), (248, 127), (253, 113), (260, 101), (271, 93), (285, 85)]),
         dict(ten="c2Goc", cha="than", xoay=(202, 236), goc=(-40, 40), chong=1, giu=[(208, 212), (180, 211), (140, 225), (112, 245), (97, 268), (94, 290), (106, 304), (128, 306), (143, 294), (144, 281), (156, 269), (180, 261), (204, 259), (214, 248), (216, 226)]),
         dict(ten="c2Khuyu", cha="c2Goc", xoay=(119, 282), goc=(-50, 50), chong=1, giu=[(94, 278), (104, 262), (122, 257), (140, 264), (146, 280), (146, 292), (156, 314), (160, 332), (110, 337), (98, 315)]),
@@ -116,6 +137,17 @@ CON = {
         dict(ten="mong", cha=None, xoay=(200, 180), goc=(-40, 40), tu=("16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-quet-roi-to-a-1.png", [(45, 545), (41, 500), (55, 460), (80, 436), (90, 440), (80, 470), (95, 514), (108, 520), (120, 560), (116, 562), (110, 552), (98, 548), (84, 549), (68, 558), (60, 572), (62, 586), (54, 580)], (87, 556), 112, 1.5)),
     ]),
 }
+
+
+# Dáng khác dựng lại từ cùng ảnh bộ phận: góc đứng yên của từng bộ phận. Xuất <mã>-<dáng>.json.
+THE = {
+    "DL-G01": {"alert": dict(canhTruocT=24, canhTruocP=-14, canhSauT=-16, canhSauP=22, rauT=12, rauP=-8)},
+    "DL-G02": {"alert": dict(vayT=20, vayP=-16, vayP2=-28, duoi1=-6, duoi2=10, duoi3=24, duoi4=32, ngon=38)},
+    "DL-G04": {"alert": dict(than=16, dau=-8, cangXa=16, cangGan=20, dot2=-10, dot3=-12, duoi=-8, canhTruoc=-24, canhSau=-26, rauT=-34, rauP=-30)},
+}
+
+
+MIENG = [(262, 65), (280, 67), (298, 71), (313, 82), (325, 93), (335, 108), (341, 125), (344, 145), (341, 165), (335, 183), (325, 198), (312, 212), (296, 223), (278, 229), (262, 231), (244, 228), (228, 222), (212, 213), (200, 202), (190, 190), (183, 176), (179, 160), (179, 145), (184, 130), (190, 115), (198, 102), (206, 89), (218, 80), (232, 73), (246, 68)]
 
 
 def mat_na(co, da):
@@ -159,10 +191,44 @@ def doan(b, co):
     ra = np.zeros((co[1], co[0], 4)); x, y = b["xoay"]; a, c = x - DAU, int(y - r); w = min(o.shape[1], co[0] - a); ra[c:c + H, a:a + w] = o[:, :w]; return ra
 
 
+def cung(b, co):
+    """Khúc thân uốn vòng ở sau trụ, tranh không vẽ vì bị đầu che: lấy đốt lặp uốn theo cung tròn."""
+    q = b["cung"]; t = dot_lap(dict(lap=dict(cao=80, phu=q["phu"]), xoay=(0, 40)), (200, 80))[:, :116, :3]; YY, XX = np.mgrid[:co[1], :co[0]]; dx, dy = XX - q["tam"][0], YY - q["tam"][1]; r = np.hypot(dx, dy); g = np.degrees(np.arctan2(dy, dx)) % 360; g = np.where(g < q["tu"] - 90, g + 360, g)
+    v = (r - q["R"]) / q["nua"]; o = np.dstack([nd.map_coordinates(t[..., c], [np.clip(39.5 - v * 39.5, 0, 79), (np.radians(g) * q["R"] * 80 / (2 * q["nua"])) % 116], order=1, mode="nearest") for c in range(3)])
+    toi = .62 + .38 * np.clip((v + 1) / 2, 0, 1)[..., None]; return np.dstack([o * toi, 255 * np.clip((1 - np.abs(v)) * q["nua"] + .5, 0, 1) * ((g >= q["tu"]) & (g <= q["den"]))])
+
+
+def mieng(loai, goc):
+    """Tách miệng thành họng, răng trong, vành lợi, răng ngoài theo màu kem của răng."""
+    H, W = goc.shape[:2]; m = mat_na((W, H), MIENG); c = goc[..., :3]; cx, cy = 262, 150; YY, XX = np.mgrid[:H, :W]; r = np.hypot(XX - cx, YY - cy)
+    kem = (c.min(2) > 118) & (c[..., 0] - c[..., 2] > 12) & (c[..., 1] - c[..., 2] > 4) & (c[..., 0] - c[..., 1] < 48) & (m > .5); l, n = nd.label(nd.binary_opening(kem, iterations=1)); ngoai = np.zeros((H, W), bool); trong = ngoai.copy()
+    for i in range(1, n + 1):
+        v = l == i; dt = v.sum(); y, x = nd.center_of_mass(v)
+        if dt < 18: continue
+        if np.hypot(x - cx, y - cy) > 50 or dt > 330: ngoai |= v
+        else: trong |= v
+    rang = lambda v: nd.gaussian_filter(nd.binary_dilation(nd.binary_fill_holes(v), iterations=3).astype(float), .6)
+    a_ngoai, a_trong = rang(ngoai), rang(trong); hong_ = ((c[..., 0] < 128) & (r < 78) & (m > .5)); lo = nd.binary_fill_holes(nd.binary_opening(nd.binary_closing(hong_ | nd.binary_dilation(trong, iterations=3), iterations=4), iterations=3)); q, _ = nd.label(lo); s = np.bincount(q.ravel()); s[0] = 0; lo = q == s.argmax()
+    lo |= (ngoai | nd.binary_dilation(ngoai, iterations=3)) & (r < 62)
+    if loai == "ngoai": return np.dstack([c, a_ngoai * m * 255])
+    if loai == "trong": return np.dstack([c, a_trong * 255])
+    ban = lambda chon: nd.gaussian_filter(c[tuple(nd.distance_transform_edt(~chon, return_distances=False, return_indices=True))], (3, 3, 0))
+    bo_rang = nd.binary_dilation(ngoai | trong, iterations=4)
+    if loai == "hong": to = ban(lo & ~bo_rang & (c.max(2) < 120)); w = bo_rang[..., None]; o = np.where(w, to, c) * np.clip(.55 + r / 110, .5, 1)[..., None]; return np.dstack([o, 255 * np.clip(80 - r, 0, 1) * (m > .5)])
+    hong_mau = (c[..., 0] > 135) & (c[..., 0] - c[..., 1] > 45) & (m > .5) & ~bo_rang; to = ban(hong_mau); o = np.where(bo_rang[..., None], to, c); mep = nd.binary_dilation(lo, iterations=2) & ~lo; o[mep] = (60, 30, 44)
+    return np.dstack([o, 255 * m * (1 - nd.gaussian_filter(lo.astype(float), .6))])
+
+
 def cat(k):
     goc = np.asarray(Image.open(C / k["tranh"]).convert("RGBA"), float) if "tranh" in k else np.zeros((k["khung"][1], k["khung"][0], 4)); goc = np.pad(goc, ((0, k["them"][1]), (0, k["them"][0]), (0, 0))) if "them" in k else goc; co = (goc.shape[1], goc.shape[0]); muc = np.array([int(k["muc"][i:i + 2], 16) for i in (1, 3, 5)], float)
     truoc = np.zeros(goc.shape[:2]); ra = []
     for b in reversed(k["boPhan"]):
+        if "ve" in b:  # vết nứt vẽ tay: lòng tối, một bên mép bắt sáng
+            im = Image.new("RGBA", (co[0] * 4, co[1] * 4)); d = ImageDraw.Draw(im)
+            for mau, day, lech in (("#EAF7FF", 1.5, 1.1), ("#18264F", 2.1, 0)): [d.line([((x + lech) * 4, (y + lech) * 4) for x, y in v], fill=mau, width=round(day * 4), joint="curve") for v in b["ve"]]
+            ra.append((b, np.asarray(im.convert("RGBa").resize(co, Image.BOX).convert("RGBA"), float))); continue
+        if "cung" in b: ra.append((b, cung(b, co))); continue
+        if "mieng" in b: ra.append((b, mieng(b["mieng"], goc))); continue
         if "doan" in b: ra.append((b, doan(b, co))); continue
         if "tu" in b or "lap" in b: ra.append((b, tu_tam(b, co) if "tu" in b else dot_lap(b, co))); continue
         m = mat_na(co, b["giu"]) * (1 - truoc if not b.get("chong") else 1)
@@ -170,9 +236,11 @@ def cat(k):
         for q in k["boPhan"]:  # đầu của chính nó và đầu mà con của nó gắn vào
             if q.get("bo") and b["ten"] in (q["ten"], q["cha"]):
                 x, y = q["xoay"]; r = nd.distance_transform_edt(goc[..., 3] > 128)[y, x] * 1.06 + 2; YY, XX = np.mgrid[:co[1], :co[0]]; cy, cx = nd.center_of_mass(m * goc[..., 3]); ra_ngoai = (XX - x) * (x - cx) + (YY - y) * (y - cy) > 0; m = np.where(ra_ngoai, np.minimum(m, np.clip(r + .5 - np.hypot(XX - x, YY - y), 0, 1)), m)
-        for x in b.get("xoa", []): m = m * (1 - mat_na(co, x))
+        for x in b.get("xoa", []): m = m * (1 - mat_na(co, MIENG if x == "MIENG" else x))
         a = goc[..., 3] / 255 * m; rgb = goc[..., :3].copy()
         if b.get("loai"): a[b["loai"](rgb)] = 0  # màu của bộ phận đứng sau lọt vào đa giác
+        if "guong" in b:  # chỗ bị che lấy nửa bên kia, vật tròn đối xứng qua trục dọc
+            x2 = 2 * b["guong"] - np.arange(co[0]); dung = (x2 >= 0) & (x2 < co[0]); a2 = np.zeros_like(a); r2 = np.zeros_like(rgb); a2[:, dung] = a[:, x2[dung]]; r2[:, dung] = rgb[:, x2[dung]]; w = np.clip(1 - a, 0, 1)[..., None]; rgb = rgb * (1 - w) + r2 * w; a = np.maximum(a, a2)
         thay = a.copy(); bu = mat_na(co, b["bu"]) > .5 if b.get("bu") else a > 2
         sach = nd.binary_erosion(a > .99, iterations=k["net"] + 1) & (np.abs(rgb - muc).max(2) > 90)  # chỉ lấy màu ở chỗ không dính nét mực
         i = nd.distance_transform_edt(~sach, return_distances=False, return_indices=True); to = nd.gaussian_filter(rgb[i[0], i[1]], (7, 7, 0))
@@ -205,7 +273,7 @@ def xuat(ma):
     to = Image.new("RGBA", (rong, (y + h + 3) // 4 * 4)); dong = []
     for z, (b, im, bx) in enumerate(manh):
         X, Y = cho[b["ten"]]; to.paste(im, (X, Y))
-        dong.append(dict(ten=b["ten"], cha=b["cha"], o=[X, Y, im.width, im.height], dat=[round(bx[0] + x0 * tl, 2), round(bx[1] + y0 * tl, 2)], xoay=trong_khung(b["xoay"]), z=z, goc=list(b["goc"]), **({"an": True} if b.get("an") else {}), **({"nghi": b["nghi"]} if "nghi" in b else {}), **({"doan": b["doan"]} if "doan" in b else {}), **({"buoc": im.width - DU} if "lap" in b else {})))
+        dong.append(dict(ten=b["ten"], cha=b["cha"], o=[X, Y, im.width, im.height], dat=[round(bx[0] + x0 * tl, 2), round(bx[1] + y0 * tl, 2)], xoay=trong_khung(b["xoay"]), z=z, goc=list(b["goc"]), **({"truc": b["truc"]} if "truc" in b else {}), **({"an": True} if b.get("an") else {}), **({"nghi": b["nghi"]} if "nghi" in b else {}), **({"doan": b["doan"]} if "doan" in b else {}), **({"buoc": im.width - DU} if "lap" in b else {})))
     khung = k["khung"] if "khung" in k else Image.open(RA.parent / k["cu"]).size; RA.mkdir(exist_ok=True); to.save(RA / f"{ma}.webp", quality=92, alpha_quality=100, method=6)
     du = dict(ma=ma, anh=f"sinh-vat/{ma}.webp", pxPerU=mat, khung=dict(w=round(khung[0] * tl), h=round(khung[1] * tl), neo=[round(v * tl, 2) for v in k["neo"]]), boPhan=dong)
     if vien:  # bóng đặc nở ra một chút, cùng chỗ với ảnh gom. Vẽ hết lớp này trước rồi mới vẽ bộ phận.
@@ -213,6 +281,9 @@ def xuat(ma):
         for b, im, _ in manh: a = np.asarray(im.getchannel("A"), float) / 255; n = np.clip(r + .5 - nd.distance_transform_edt(a < .5), 0, 1); h = np.zeros((*a.shape, 4)); h[..., :3] = mau; h[..., 3] = n * 255; v.paste(Image.fromarray(h.round().astype("uint8"), "RGBA"), cho[b["ten"]])
         v.save(RA / f"{ma}-vien.webp", quality=80, alpha_quality=100, method=6); du["vien"] = f"sinh-vat/{ma}-vien.webp"
     (RA / f"{ma}.json").write_text(json.dumps(du, ensure_ascii=False, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("\n   }", " }") + "\n", "utf8"); json.loads((RA / f"{ma}.json").read_text("utf8"))
+    for dang, g in THE.get(ma, {}).items():
+        assert set(g) <= {b["ten"] for b in dong}; d2 = {**du, "ma": f"{ma}-{dang}", "boPhan": [{**b, **({"nghi": g[b["ten"]]} if b["ten"] in g else {})} for b in dong]}
+        (RA / f"{ma}-{dang}.json").write_text(json.dumps(d2, ensure_ascii=False, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("\n   }", " }") + "\n", "utf8")
     print(ma, to.size, (RA / f"{ma}.webp").stat().st_size // 1024, "KB", len(dong), "bộ phận"); return du, to, bo, co
 
 
@@ -229,8 +300,9 @@ def rap(du, to, goc={}, hien=(), le=0, nghi=True, vien=True):
     """Ráp bằng đúng bảng JSON. goc: { tên: độ } hoặc { tên: (độ, co dọc theo trục cánh) }."""
     K = 4; ten = {b["ten"]: b for b in du["boPhan"]}; W, H = (du["khung"]["w"] + 2 * le) * K, (du["khung"]["h"] + 2 * le) * K; o = Image.new("RGBA", (W, H))
     def bien(b):
-        q = goc.get(b["ten"], 0); q, sx = q if isinstance(q, tuple) else (q, 1); r = np.radians(q); x, y = b["xoay"]
-        m = np.array([[1, 0, x], [0, 1, y], [0, 0, 1.]]) @ np.array([[np.cos(r) * sx, -np.sin(r), 0], [np.sin(r) * sx, np.cos(r), 0], [0, 0, 1]]) @ np.array([[1, 0, -x], [0, 1, -y], [0, 0, 1.]])
+        q = goc.get(b["ten"], 0); q, sx, ex, ey = (*q, *(1, 0, 0)[len(q) - 1:]) if isinstance(q, tuple) else (q, 1, 0, 0); q += b.get("nghi", 0) if nghi and "doan" not in b else 0; r = np.radians(q); x, y = b["xoay"]
+        k = np.radians(b.get("truc", 0)); quay = lambda g: np.array([[np.cos(g), -np.sin(g), 0], [np.sin(g), np.cos(g), 0], [0, 0, 1.]])
+        m = np.array([[1, 0, x + ex], [0, 1, y + ey], [0, 0, 1.]]) @ quay(r) @ quay(k) @ np.diag([sx, 1, 1.]) @ quay(-k) @ np.array([[1, 0, -x], [0, 1, -y], [0, 0, 1.]])
         return (bien(ten[b["cha"]]) if b["cha"] else np.eye(3)) @ m
     lop = ([Image.open(RA.parent / du["vien"]).convert("RGBA")] if du.get("vien") and vien else []) + [to]
     for anh in lop:

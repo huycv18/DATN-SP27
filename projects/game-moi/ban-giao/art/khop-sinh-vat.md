@@ -25,27 +25,35 @@ Tấm chết `DL-G01_dead` nhuộm xám, dùng cùng bộ phận thì mã giảm
 
 ## Scrapmaw, BS-1
 
-Ba bảng: `BS-1-p1` (2 bộ phận), `BS-1-p2` (19), `BS-1-day` (4, dùng chung cho hai pha). Động tác theo `briefs/dot57-dong-tac-scrapmaw.md`.
+Ba bảng: `BS-1-p1` (13 bộ phận), `BS-1-p2` (22), `BS-1-day` (4, dùng chung cho hai pha). Động tác theo `briefs/dot57-dong-tac-scrapmaw.md`.
 
-Hai trường thêm:
+Ba trường thêm:
 
 | Trường | Nghĩa |
 |---|---|
 | `an` | Mặc định không vẽ. `khoang` và `loi` chỉ bật từ lúc vỏ bắt đầu mở |
+| `truc` | Hướng của bản lề, độ so với trục dọc. Co bề ngang thì co vuông góc với bản lề này: xoay `truc`, co, xoay ngược `truc`. Không có thì là 0 |
 | `buoc` | Chỉ có ở đốt lặp. Xếp đốt kế cách đốt trước đúng `buoc` px, vẽ đè lên phần dư 24 px. Đốt nằm ngang, gốc bên trái |
 
 | Mã trong bảng động tác | Bộ phận |
 |---|---|
-| P1-THAN, P1-DAU | `BS-1-p1`: `than`, `dau`. Hàm mở là phóng `dau` tới 1,1 |
+| P1-THAN | `BS-1-p1`: `khucDuoi` (gốc), `khucGiua` bên trái, `khucPhai` bên phải, `khucSau` vòng sau trụ. Thở: từng khúc phóng 1,03 tới 1,05, lệch pha nhau. `cut` là cục cụt để giật |
+| P1-DAU | `dau` gồm cổ, vỏ sắt, ống, hộp. Bốn lớp miệng là con của `dau`: `hong`, `rangTrong`, `vanh`, `rangNgoai`. Há: phóng `rangNgoai` 1,1. Ngậm: `rangNgoai` 0,84, `rangTrong` 0,7. Nhìn trái: lật ngang `dau` về âm 0,94. Dời được khoảng 28 px (0,4 u) mỗi phía, ngẩng 24 độ |
+| Trụ phòng | `loi` để sáng theo nhịp, `napLoi` là nắp, chỉ lộ khi đầu ngẩng, `de` là đế |
 | P1-CANG | `BS-1-day`: `dotCang` xếp nối, `mong` ở ngọn. Màu da thường, rộng 0,74 u |
 | P1-XT1 tới XT3 đã đứt | `BS-1-day`: `dotXT` xếp nối, `dauDut` ở ngọn, rộng 0,85 u. Lúc còn căng giữ ba tấm `BS-1_NEO-*` đang có |
 | P2-DAU, P2-THAN, P2-DUOI | `BS-1-p2`: `dau`, `than` và `dot1`, `duoi1` tới `duoi3`. Chuỗi cha con từ `than` ra đuôi |
-| P2-VO-T, P2-VO-P, P2-LOI | `voT`, `voP`, `khoang` và `loi`. Mở vỏ là lật như cánh cửa: co ngang từ 1 về âm 0,8 quanh điểm khớp, không phải xoay |
+| P2-VO-T, P2-VO-P, P2-LOI | `voT`, `voP`, `khoang` và `loi`. Mở vỏ là lật như cánh cửa: co ngang từ 1 về khoảng âm 0,8 quanh bản lề `truc`, không phải xoay |
 | P2-C1 tới C3 | `c1`, `c2`, `c3`, mỗi cái `Goc`, `Khuyu`, `Mong`. Đâm ở pha 2 thì ẩn `c1Khuyu`, `c1Mong`, nối `dotCang` và `mong` từ khớp khuỷu |
 
 - Tranh đã duyệt của pha 2 chỉ vẽ ba càng, càng thứ tư khuất sau thân nên không có hình. Đề ghi bốn càng: nếu cần đủ bốn thì vẽ lại `c1` ở sau thân.
 - Dáng "Khựng" dựng từ `BS-1-p2` có góc sẵn trong `DANG`, không giống hẳn tấm `BS-1_p2_stagger` cuộn tròn.
+- Vết nứt lõi: `nut1`, `nut2`, `nut3` là con của `loi`, mặc định ẩn, bật cộng dồn mỗi nấc một lớp.
 - Vỏ văng và mảnh lõi lúc chết: dùng `voP` và `loi` thu nhỏ.
+
+## Dáng cảnh giác dùng chung ảnh
+
+`DL-G01-alert.json`, `DL-G02-alert.json`, `DL-G04-alert.json` trỏ cùng ảnh gom với dáng nghỉ, thêm `nghi` là góc đứng yên của từng bộ phận. Dáng bỏ chạy của Driftmoth và Skitter Ray khép hẳn cánh, dựng từ bộ phận không giống tranh, nên giữ tấm cũ hoặc dùng dáng nghỉ đập cánh nhanh. Arc Eel cảnh giác khác màu, chưa có ảnh gom riêng.
 
 ## Skitter Ray, Sting Krill, Arc Eel
 

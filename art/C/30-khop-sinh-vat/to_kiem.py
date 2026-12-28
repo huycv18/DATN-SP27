@@ -17,12 +17,15 @@ DANG = {"DL-G01": [
                ("Chích, lao", dict(cangXa=-8, cangGan=-10, canhTruoc=16, canhSau=14, rauT=12, rauP=10, dot2=-4, dot3=-5)), ("Trúng đòn", dict(than=14, dau=12, dot2=-14, dot3=-16, duoi=-20, rauT=-16, rauP=-12, cangGan=-18)), ("Tê liệt", dict(dot2=8, dot3=12, duoi=16, quat=14, canhTruoc=16, canhSau=18, chan1=-20, chan2=-18, chan3=-16, cangXa=-16, cangGan=-14, rauT=14, rauP=14))],
     "DL-G05": [("Bơi, sóng một", dict(thanDai=[-14, -8, 10, 24, 20, -4, -26, -26, -4, 22])), ("Bơi, sóng hai", dict(thanDai=[14, 10, -8, -24, -22, 2, 24, 28, 8, -20])), ("Cuộn lấy đà", dict(thanDai=[4, 24, 40, 42, 44, 46, 48, 52, 56, 60], ham=-20, dau=-6)),
                ("Phóng, há hàm", dict(ham=-26, vayNguc=20, thanDai=[2, 2, -2, -3, 2, 3, 2, -3, -3, 3])), ("Trúng đòn", dict(thanDai=[30, 28, -10, -34, -30, 10, 30, 30, -10, -20])), ("Tê liệt, trôi", dict(thanDai=[10, 14, 8, -8, -16, -12, 4, 14, 16, 10]))],
-    "BS-1-p1": [("Đầu nhìn trái", dict(dau=-12)), ("Đầu nhìn phải", dict(dau=12)), ("Ngửa gầm, hàm mở", dict(dau=(-6, 1.1), than=-3)), ("Vặn lấy đà quét", dict(than=5, dau=8))],
+    # (độ, co ngang, dời x, dời y). Dời tính bằng px của bảng, 28 px là 0,4 u.
+    "BS-1-p1": [("Nhìn trái", dict(dau=(-6, -.94, 16, 4), khucGiua=(-3, 1.03))), ("Nhìn phải, thò ra", dict(dau=(12, 1.02, 28, 8), khucPhai=(3, 1.03), cut=10)), ("Ngửa gầm, há miệng", dict(dau=(-24, 1.04, -8, -30), rangNgoai=(0, 1.1), rangTrong=(0, 1.12), khucGiua=(-5, 1.05), khucPhai=(5, 1.05), cut=-22)),
+                ("Lấy đà, cúi rụt, ngậm", dict(dau=(20, .96, -14, 34), rangNgoai=(8, .84), rangTrong=(-10, .7), khucDuoi=(3, 1.03), khucGiua=(5, .96), khucPhai=(-5, .96), cut=24)), ("Thở vào", dict(khucGiua=(-3, 1.05, -5, -3), khucPhai=(3, 1.05, 5, -2), khucSau=(0, 1.04, 0, -7), dau=(-3, 1, 0, -8), rangTrong=(0, 1.06))),
+                ("Neo trúng, ngoảnh, giật", dict(dau=(-14, -.9, -6, -12), cut=(-28, 1.1), khucPhai=(6, 1.04, 6, 0), rangNgoai=(0, 1.08)))],
     "BS-1-p2": [("Bơi, sóng lên", dict(dot1=10, duoi1=14, duoi2=16, duoi3=18, c1Goc=-14, c2Goc=16, c3Goc=-12, c1Khuyu=-14, c2Khuyu=18)), ("Bơi, sóng xuống", dict(dot1=-12, duoi1=-18, duoi2=-22, duoi3=-24, c1Goc=20, c2Goc=-14, c3Goc=18, c3Khuyu=-16)),
                 ("Lấy đà lao", dict(than=14, dau=-10, dot1=18, duoi1=24, duoi2=26, duoi3=30, c1Goc=38, c1Khuyu=44, c2Goc=30, c2Khuyu=34, c3Goc=34, c3Khuyu=30)),
                 ("Lao, thân duỗi", dict(than=22, dau=-6, dot1=-16, duoi1=-26, duoi2=-28, duoi3=-20, c1Goc=42, c1Khuyu=30, c2Goc=38, c2Khuyu=26, c3Goc=36, c3Khuyu=34)),
-                ("Mở vỏ", dict(voT=(-8, -.8), voP=(8, -.9), dau=-8, c1Goc=-28, c2Goc=18, c3Goc=30)), ("Khựng, càng thõng", dict(than=-10, voT=(-14, -.85), voP=(14, -.95), dau=14, dot1=16, c1Goc=30, c1Khuyu=20, c2Khuyu=-14, c3Khuyu=-10, duoi1=20, duoi2=24, duoi3=26))]}
-HIEN = {"Mở vỏ": ("khoang", "loi"), "Khựng, càng thõng": ("khoang", "loi")}
+                ("Mở vỏ", dict(voT=(-6, -.75), voP=(6, -.8), dau=-8, c1Goc=-28, c2Goc=18, c3Goc=30)), ("Khựng, càng thõng", dict(than=-10, voT=(-10, -.85), voP=(10, -.9), dau=14, dot1=16, c1Goc=30, c1Khuyu=20, c2Khuyu=-14, c3Khuyu=-10, duoi1=20, duoi2=24, duoi3=26))]}
+HIEN = {"Mở vỏ": ("khoang", "loi", "nut1"), "Khựng, càng thõng": ("khoang", "loi", "nut1", "nut2", "nut3")}
 
 
 GAME = 1080 / (2 * 5.7)  # camera 5,7 trên màn 1080p
@@ -35,9 +38,9 @@ def tren(im, co, nen="#3b3f63"):
 def main(ma, ra):
     k = K.CON[ma]; du, to, bo, co = K.xuat(ma); du = json.loads((K.RA / f"{ma}.json").read_text("utf8")); to = Image.open(K.RA / f"{ma}.webp").convert("RGBA")
     o = Image.new("RGB", (1880, 1330), "#1E2142"); d = ImageDraw.Draw(o); d.text((30, 18), f"{ma}: bộ phận có khớp (GD-149)", font=F(34), fill="#F3EFE6")
-    n = len(bo); cot = min(n, 10); w = (1820 - 10 * (cot - 1)) // cot; ch = 250 if n <= 10 else 110
+    n = len(bo); cot = min(n, 10 if n <= 20 else 12); w = (1820 - 10 * (cot - 1)) // cot; ch = 250 if n <= 10 else 110
     for i, (b, a) in enumerate(bo):
-        im = Image.fromarray(a.round().astype("uint8"), "RGBA"); im = im.crop(im.getbbox()); o.paste(tren(im, (w, ch)), (30 + i % 10 * (w + 10), 75 + i // 10 * (ch + 40))); d.text((34 + i % 10 * (w + 10), 78 + ch + i // 10 * (ch + 40)), b["ten"], font=F(20, 0), fill="#F3EFE6")
+        im = Image.fromarray(a.round().astype("uint8"), "RGBA"); im = im.crop(im.getbbox()); o.paste(tren(im, (w, ch)), (30 + i % cot * (w + 10), 75 + i // cot * (ch + 40))); d.text((34 + i % cot * (w + 10), 78 + ch + i // cot * (ch + 40)), b["ten"], font=F(20, 0), fill="#F3EFE6")
     cu = Image.open(K.RA.parent / k["cu"]).convert("RGBA"); le = 300 if ma == "DL-G05" else 60; goc = K.rap(du, to, le=le); W, H = du["khung"]["w"], du["khung"]["h"]; VW, VH = goc.size
     # Đo khớp với tranh gốc ở cỡ tấm trong game, không tính lớp viền sáng.
     tranh = Image.open(K.C / k["tranh"]).convert("RGBA"); tl = W / cu.width; dat = k["dat"]; q = tranh.resize((round(dat[2] * tl * 4), round(dat[2] * tl * 4 * tranh.height / tranh.width)), Image.LANCZOS); chuan = Image.new("RGBA", (VW, VH)); chuan.alpha_composite(q, (round((dat[0] * tl + le) * 4), round((dat[1] * tl + le) * 4)))
@@ -72,5 +75,14 @@ def day(ra):
     o.convert("RGB").save(ra)
 
 
-if sys.argv[1] == "BS-1-day": day(sys.argv[2])
+def co_that(ma, ra):
+    """Bốn dáng đầu đặt cạnh nhau đúng cỡ trong game, camera 5,7 trên màn 1080p."""
+    du, to, *_ = K.xuat(ma); tl = GAME / du["pxPerU"] / 4; ds = [("Nghỉ", {})] + DANG[ma][:4]; hinh = [(t, K.rap(du, to, g, HIEN.get(t, ()), le=60)) for t, g in ds]; hinh = [(t, i.resize((round(i.width * tl), round(i.height * tl)), Image.LANCZOS)) for t, i in hinh]
+    w = max(i.getbbox()[2] - i.getbbox()[0] for _, i in hinh) + 24; h = max(i.height for _, i in hinh); o = Image.new("RGB", (w * len(hinh), h + 40), "#3b3f63"); d = ImageDraw.Draw(o)
+    for j, (t, i) in enumerate(hinh): b = i.getbbox(); o.paste(i.crop((b[0], 0, b[2], h)), (j * w + (w - b[2] + b[0]) // 2, 0), i.crop((b[0], 0, b[2], h))); d.text((j * w + 16, h + 4), t, font=F(24, 0), fill="#F3EFE6")
+    o.save(ra); print(o.size)
+
+
+if len(sys.argv) > 3: co_that(*sys.argv[1:3])
+elif sys.argv[1] == "BS-1-day": day(sys.argv[2])
 else: main(*sys.argv[1:3])
