@@ -97,7 +97,7 @@ export function createInput(target, { toCanvas, canvas } = {}) {
   const truocPad = new Set();
   let ngamCan = false; // cần ngắm vừa được dùng thì con trỏ chuột cũ không còn là hướng ngắm
   let dangCham = false; // chạm màn hình thì trình duyệt còn phát chuột giả, bỏ qua để chạm không thành phát bắn
-  let kieu = 'phim'; // thiết bị dùng gần nhất: 'phim' | 'tay' | 'cham'. Màn chạm ẩn nút khi khác 'cham'
+  let kieu = null; // thiết bị dùng gần nhất: 'phim' | 'tay' | 'cham', null khi chưa dùng gì. Màn chạm ẩn nút khi là phím hay tay cầm
   target.addEventListener('pointerdown', (e) => { dangCham = e.pointerType === 'touch'; if (dangCham) { kieu = 'cham'; mouse = null; } }, true);
   target.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') dangCham = false; }, true);
   // Thanh kéo, nút, ô đánh dấu đang được chọn không tính là đang gõ chữ.
@@ -147,6 +147,7 @@ export function createInput(target, { toCanvas, canvas } = {}) {
   return {
     nguon,
     kieu: () => kieu,
+    datHutTay(hut) { tayCam.hut = hut; },
     /** Nút vừa bấm từ nguồn ảo: 'dash' | 'interact' | 'fire' | 'decline'. */
     bam(ten) { latched[ten] = true; },
     chonO(so) { latched.slot = so; },

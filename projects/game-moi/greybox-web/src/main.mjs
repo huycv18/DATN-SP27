@@ -12,10 +12,12 @@ import { createNhip } from './core/nhip-khung.mjs';
 import { createNoiSuy } from './core/noi-suy.mjs';
 import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
-import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan, hinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
+import { taoCham, laManCham } from './ui/cham.mjs';
+import { hutCua, HUT_TAY } from './gear/hut.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
 import { tenNang } from './tools/tram.mjs';
@@ -82,6 +84,11 @@ async function main() {
   ctx.render.canvas = canvas;
   ctx.render.toCanvas = toCanvas;
   const input = createInput(window, { toCanvas, canvas });
+  input.datHutTay(hutCua(ctx, HUT_TAY));
+  // Mọi nhánh cho điện thoại đi qua cờ này. ?cham=1 để thử trên máy có chuột.
+  const laCham = laManCham(window, query);
+  datManCham(laCham);
+  document.documentElement.classList.toggle('cham', laCham);
   // Ảnh thử trong anh/. Ảnh nạp xong lúc nào thì thay khối lúc đó.
   // Artifact chỉ chứa 512 file, nên bản đóng gói (artifact/gom.mjs) dồn hình của mỗi cảnh vào một file json. Máy chủ Demo đọc thẳng từng hình.
   const GOI_CANH = false;
@@ -271,6 +278,7 @@ async function main() {
   // Vật tự bay: sinh vật, buồng đang kéo, người ở Cảng.
   const noiSuy = createNoiSuy(() => [...(ctx.creatures ?? []), ...(ctx.tow?.pods ?? []), ...(ctx.trade?.player ? [ctx.trade.player] : [])]);
   const docInput = () => input.read(ctx.camera, ctx.player, { khoaTayCam: lopChung(canvas).dangMo() !== null });
+  const cham = laCham ? taoCham({ ctx, input, canvas, goc: lopChung(canvas).goc, menu: () => lopChung(canvas).dangMo() }) : null;
   const stepper = createStepper(() => {
     prev = snapshot();
     noiSuy.nho();
@@ -319,6 +327,7 @@ async function main() {
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
       noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
       lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
+      cham?.capNhat(ctx.tick * DT);
       nhip.xong(performance.now() - now);
       amThanh.cap();
       times.push(seconds * 1000);
@@ -343,7 +352,7 @@ async function main() {
   splash.theo('phong', document.fonts?.load('600 20px Montserrat'));
   splash.du().then(async () => {
     const toiDa = (p) => Promise.race([p, new Promise((r) => { setTimeout(r, 4000); })]);
-    if (!khongHome) await toiDa(ctx.render.nguoi2d?.napDu(['tram']).catch((err) => console.warn(err.message))); // người kia, kẻo chọn sang rồi vào chơi mà chưa có hình
+    if (!khongHome && !laCham) await toiDa(ctx.render.nguoi2d?.napDu(['tram']).catch((err) => console.warn(err.message))); // người kia, kẻo chọn sang rồi vào chơi mà chưa có hình
     moQuaHome();
     // Phần ngoài vách của trạm về đủ rồi mới tới bến và Cinder, để bấm vào chơi ngay không phải chờ. Quá 4 giây thì thôi.
     const hub = khongHome ? [] : images.all(`tram:${canhDau()[1]}`).filter((e) => e.room.lop === 'ngoai');
@@ -352,7 +361,7 @@ async function main() {
     if (khongHome) return;
     // Từng thứ một theo lúc người chơi cần, mỗi thứ chờ tối đa 4 giây: người 3D, bến là chỗ ra ngoài đầu tiên, rồi mới mở cổng cho phần còn lại. Gói cảnh chỉ tải sẵn, chưa giải nén.
     if (!mayCham()) await toiDa(nguoi3d ??= dung3D());
-    const duNguoi = ctx.render.nguoi2d?.napDu().catch((err) => console.warn(err.message)); // máy có card thì đây là hình dự phòng
+    const duNguoi = ctx.render.nguoi2d?.napDu(undefined, laCham ? [nhanVat()] : undefined).catch((err) => console.warn(err.message)); // máy có card thì đây là hình dự phòng
     if (GOI_CANH) await toiDa(layGoi('BEN-EMBER').catch(() => {}));
     moCong();
     await Promise.all([loading, duNguoi]);

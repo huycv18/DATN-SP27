@@ -5,7 +5,7 @@ import { saiCua } from './buoc.mjs';
 import { NGUOI } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 
-export const O = 192; // px một ô
+export const O = 192; // px một ô lúc chụp. Lúc vẽ đọc từ bề rộng tấm, để bộ hình nửa cỡ dùng được
 export const RONG_O = 1.9; // u một ô phủ, như khung vẽ của model
 export const HUONG = 8;
 export const PHA = 6; // số khung một bước đôi
@@ -29,7 +29,7 @@ export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
   const anh = {};
   const dang = {};
   const nap = (id, bo) => (dang[`${id}|${bo}`] ??= napAnh(TEN_2D(id, bo)).then((a) => { anh[`${id}|${bo}`] = a; }));
-  const napDu = (cacBo = ['tram', 'ngoai']) => Promise.all(Object.keys(NGUOI).flatMap((id) => cacBo.map((bo) => nap(id, bo))));
+  const napDu = (cacBo = ['tram', 'ngoai'], cacNguoi = Object.keys(NGUOI)) => Promise.all(cacNguoi.flatMap((id) => cacBo.map((bo) => nap(id, bo))));
   await (dau ? nap(dau, 'tram') : napDu());
   let to = null;
   let pha = 0;
@@ -53,10 +53,12 @@ export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
       }
       cu = { x: pl.x, z: pl.z };
       const { cot, hang } = oCua(pl, { bo, dung, tay, yawDeg: cam.yawDeg, di: so?.di, toc: so?.toc, pha });
-      to ??= makeCanvas(O, O);
+      const tam = anh[`${id}|${bo}`];
+      const o = tam.width / HUONG;
+      if (!to || to.width !== o) to = makeCanvas(o, o);
       const t = to.getContext('2d');
-      t.clearRect(0, 0, O, O);
-      t.drawImage(anh[`${id}|${bo}`], cot * O, hang * O, O, O, 0, 0, O, O);
+      t.clearRect(0, 0, o, o);
+      t.drawImage(tam, cot * o, hang * o, o, o, 0, 0, o, o);
       const canh = RONG_O * PX_U * cam.scale();
       const nang = dung || yen || v > 1.2 ? 0 : Math.sin(time * 2.094) * 0.08 * PX_U * cam.scale(); // dập dềnh như model
       const p = cam.toScreen(pl.x, pl.z, 0.5);

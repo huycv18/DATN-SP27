@@ -15,6 +15,7 @@ let hien = { ...MAC_DINH };
 let noiLuu = null;
 let cham = false; // trình duyệt vẽ bằng CPU, main.mjs đo lúc mở
 let tuNhe = false; // máy vẽ không kịp nên tự vào Nhẹ máy, core/tu-ha.mjs
+let manCham = false; // điện thoại: bật sẵn Nhẹ máy, không coi là máy không có card (vẫn nạp 3D)
 
 export function napCaiDat(storage) {
   noiLuu = storage ?? null;
@@ -45,8 +46,9 @@ export const heSoSang = () => hien.doSang / 60;
 export const mayCham = () => cham;
 export const datMayCham = (v) => { cham = v; };
 export const datTuNhe = (v) => { tuNhe = v; };
+export const datManCham = (v) => { manCham = v; };
 export const tuChonMuc = () => hien.chatTay;
-export const chatLuong = () => ((cham || tuNhe) && !hien.chatTay ? 'nhe' : hien.chatLuong);
+export const chatLuong = () => ((cham || tuNhe || manCham) && !hien.chatTay ? 'nhe' : hien.chatLuong);
 export const mucBui = () => CHAT_LUONG[chatLuong()].bui; // Cân bằng là 1
 export const mucDen = () => CHAT_LUONG[chatLuong()].den;
 export const tocDo = () => hien.tocDo;

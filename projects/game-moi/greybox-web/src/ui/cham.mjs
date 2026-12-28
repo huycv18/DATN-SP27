@@ -1,0 +1,355 @@
+// GD-151: điều khiển và HUD cho màn chạm (ux/dien-thoai.md mục 1, 2). Tính bằng px thật của máy, không phóng theo khung 1920.
+// Chỉ main.mjs nạp file này khi là màn chạm. Cần và nút ghi vào nguồn ảo của core/input.mjs, luật chơi không đổi.
+import { el } from './bo.mjs';
+import { hinhVat } from './hinh-vat.mjs';
+import { bienCss, PHONG } from './mau.mjs';
+import { moHinhHudUi } from './hud.mjs';
+import { khungBanDo } from '../tools/logic.mjs';
+import { toolReason } from '../gear/nguon.mjs';
+import { TOOL_NAMES } from '../gear/so-tam.mjs';
+import { hutCua, dangCam, nodeGan, tamMo } from '../gear/hut.mjs';
+
+/** Màn chạm là con trỏ chính (điện thoại, máy tính bảng). ?cham=1 để thử trên máy bàn. */
+export const laManCham = (cua, query) => query.has('cham') || !!cua.matchMedia?.('(pointer: coarse)').matches;
+
+export const CAN = { chet: 8, hanhTrinh: 48, duLucTram: 36, ngam: 16, ban: 24, nha: 20 };
+const VUNG = { rong: 270, tren: 90, trenPhai: 140 }; // vùng ngón cái, px (mục 1)
+const TRUOT_NHA = 32; // đang giữ mà ngón trượt ra khỏi nút quá chừng này mới là nhả
+
+/** Kéo núm từ gốc. Quá hành trình thì đế trôi theo ngón (sửa thẳng vào goc). */
+export function keoCan(goc, tay) {
+  let dx = tay.x - goc.x;
+  let dy = tay.y - goc.y;
+  const d = Math.hypot(dx, dy);
+  if (d > CAN.hanhTrinh) {
+    const k = CAN.hanhTrinh / d;
+    goc.x += dx * (1 - k);
+    goc.y += dy * (1 - k);
+    dx *= k;
+    dy *= k;
+  }
+  return { dx, dy, d: Math.min(d, CAN.hanhTrinh) };
+}
+/** Cần trái sang hướng trên màn (y lên trên). Lúc bay ra khỏi vùng chết là đủ lực, ở trạm và cảng theo độ kéo. */
+export function diTu(k, bay) {
+  if (k.d <= CAN.chet) return null;
+  const m = (bay ? 1 : Math.min(1, k.d / CAN.duLucTram)) / Math.hypot(k.dx, k.dy);
+  return { x: k.dx * m, y: -k.dy * m };
+}
+/** Cần phải: quá 16 px là ngắm, quá 24 px là bắn, đang bắn thì dưới 20 px mới nhả. */
+export function phaiTu(k, dangBan) {
+  const ngam = k.d > CAN.ngam ? { x: k.dx / k.d, y: -k.dy / k.d } : null;
+  return { ngam, ban: dangBan ? k.d >= CAN.nha : k.d > CAN.ban };
+}
+/** Ngón đặt ở (x, y) thuộc vùng cần nào. an: lề an toàn { l, r }. */
+export function vungCham(x, y, rong, an = { l: 0, r: 0 }) {
+  if (x <= an.l + VUNG.rong && y >= VUNG.tren) return 'trai';
+  if (x >= rong - an.r - VUNG.rong && y >= VUNG.trenPhai) return 'phai';
+  return null;
+}
+
+const VIEC_GIU = { portal: 'Qua cổng', tow: 'Kéo', socket: 'Cắm nguồn', hand: 'Bắt', cache: 'Mở' };
+const VIEC_CANG = { take: 'Lấy', put: 'Đặt', stash: 'Cất', dispose: 'Giữ: Nén rác', cool: 'Giữ: Làm mát', reset: 'Giữ: Mở khóa', accept: 'Nhận việc' };
+const DICH_VU = { hull: 'Giữ: Vá', recharge: 'Giữ: Nạp', diag: 'Chẩn đoán' };
+
+/** Nút ngữ cảnh: { chu, viec: 'e' | 'recall' | 'khoan' | 'doiO' | 'khoa', giu } hoặc null khi không có việc. */
+export function nutNguCanh(ctx) {
+  const noi = ctx.game?.where ?? 'trip';
+  if (noi === 'station') return ctx.tram?.prompt ? { chu: ctx.tram.prompt.chu, viec: 'e', giu: false } : null;
+  if (noi === 'port') {
+    const p = ctx.trade?.prompt;
+    if (!p) return null;
+    const chu = p.type === 'deliver' ? `Giao tàu ${p.i + 1}` : p.type === 'service' ? DICH_VU[p.kind] ?? 'Giữ' : VIEC_CANG[p.type] ?? 'Dùng';
+    return { chu, viec: 'e', giu: ['dispose', 'cool', 'reset', 'service'].includes(p.type) && p.kind !== 'diag' };
+  }
+  const p = ctx.player?.prompt;
+  if (p) {
+    if (p.type === 'release') return { chu: 'Thả', viec: 'e', giu: false };
+    if (p.type === 'return') return { chu: 'Về trạm', viec: 'e', giu: false };
+    if (p.type === 'recall') return { chu: 'Về trạm', viec: 'recall', giu: true };
+    if (p.type === 'locked') return { chu: p.text, viec: 'khoa' };
+    if (p.type === 'full') return { chu: 'Đầy kg', viec: 'khoa' };
+    if (VIEC_GIU[p.type]) return { chu: VIEC_GIU[p.type], viec: 'e', giu: true };
+    if (p.type === 'drop') return { chu: 'Nhặt', viec: 'e', giu: false };
+    const n = ctx.map.nodes.find((o) => o.id === p.targetId);
+    const giu = n?.holdSeconds > 0;
+    return { chu: n?.kind === 'Container' ? 'Mở' : giu ? 'Khoan' : 'Nhặt', viec: 'e', giu };
+  }
+  // Mỏ phải khoan bằng chuột nên không nằm trong lời nhắc của phím E.
+  if (!ctx.gear || !ctx.player || ctx.trip?.state !== 'flying') return null;
+  const n = nodeGan(ctx, tamMo(ctx));
+  if (!n) return null;
+  const hop = (id) => id && TOOL_NAMES[id] && !toolReason(ctx, n, id);
+  const ten = (id) => (id === 'TOL-604' ? 'khoan' : 'dao cắt');
+  const id = dangCam(ctx);
+  if (hop(id)) return { chu: id === 'TOL-604' ? 'Khoan' : 'Cắt', viec: 'khoan', giu: true, node: n };
+  const o = ctx.gear.slots.findIndex(hop);
+  if (o >= 0) return { chu: `Cầm ${ten(ctx.gear.slots[o])}`, viec: 'doiO', o: o + 1, giu: false };
+  return { chu: toolReason(ctx, n, id) ?? 'Cần dụng cụ', viec: 'khoa' };
+}
+
+// Màu và phông lấy từ mau.mjs. z-index trên lớp giao diện phóng (30).
+const KIEU = `
+.dt{${bienCss()};position:fixed;inset:0;z-index:31;pointer-events:none;box-sizing:border-box;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  --l:env(safe-area-inset-left);--r:env(safe-area-inset-right);--b:env(safe-area-inset-bottom);--t:env(safe-area-inset-top);
+  color:var(--ui-chu);font:600 14px/1.3 ${PHONG};font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dt[hidden],.dt [hidden]{display:none!important}
+.dt *{box-sizing:border-box;margin:0;padding:0}
+.dt button{position:absolute;pointer-events:auto;touch-action:none;font:inherit;color:inherit;background:var(--ui-nen-hud);border:2px solid var(--ui-vien-nut);border-radius:12px;min-width:48px;min-height:48px}
+.dt button.bam{background:var(--ui-amber);color:var(--ui-muc)}
+.dt button.khoa{opacity:.55}
+.dt-can{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid var(--ui-vien-nut);background:var(--ui-nen-hud);opacity:.45}
+.dt-can.dung{opacity:.9}
+.dt-can i{position:absolute;left:30px;top:30px;width:48px;height:48px;border-radius:50%;background:var(--ui-chu-phu)}
+.dt .dash,.dt .phanh{width:56px;height:56px;border-radius:50%;margin:0 -28px -28px 0}
+.dt .dash{right:calc(var(--r) + 161px);bottom:calc(var(--b) + 35px)}
+.dt .phanh{right:calc(var(--r) + 153px);bottom:calc(var(--b) + 107px)}
+.dt .viec{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 143px);width:128px;height:52px;font-size:15px;line-height:1.15}
+.dt .viec.giu{border-color:var(--ui-amber);border-width:3px}
+.dt .tu-choi{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 203px);width:128px}
+.dt-o{position:absolute;left:50%;bottom:calc(var(--b) + 4px);transform:translateX(-50%);display:flex;gap:4px}
+.dt-o button{position:relative;width:48px;height:48px;padding:4px}
+.dt-o button.cam{border-color:var(--ui-amber);border-width:3px}
+.dt-o .ui-hud-icon,.dt-o img,.dt-o svg{width:100%;height:100%;object-fit:contain;fill:none;stroke:currentColor;stroke-width:5}
+.dt-o b{position:absolute;right:3px;bottom:0;font-size:13px}
+.dt .oxy{position:absolute;left:calc(var(--l) + 12px);top:calc(var(--t) + 8px);width:190px;height:36px;border:2px solid var(--ui-vien-nut);border-radius:8px;background:var(--ui-nen-hud);overflow:hidden}
+.dt .oxy i{position:absolute;left:0;top:0;bottom:0;background:var(--ui-hud-oxy);opacity:.45}
+.dt .oxy.muc50 i,.dt .oxy.muc25 i{background:var(--ui-hud-chu-y)}
+.dt .oxy.muc10 i{background:var(--ui-hud-mat)}
+.dt .oxy span{position:relative;display:block;text-align:center;line-height:32px;font-size:18px}
+.dt .kg{left:calc(var(--l) + 12px);top:calc(var(--t) + 48px);width:140px;min-height:48px}
+.dt .kg.day{border-color:var(--ui-hud-chu-y);color:var(--ui-hud-chu-y)}
+.dt .binh{left:calc(var(--l) + 210px);top:calc(var(--t) + 6px);width:48px;height:48px}
+.dt .dung{width:48px;height:48px}
+.dt .map{background:none;border:0}
+.dt-tram{position:absolute;right:calc(var(--r) + 8px);top:calc(var(--t) + 8px);display:flex;gap:4px}
+.dt .dt-tram button{position:relative;padding:0 8px}
+.dt .dong-ban-do{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);padding:0 12px}
+.dt-muc{position:absolute;max-width:180px;text-align:right;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
+.dt-bao{position:absolute;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);max-width:min(46vw,360px);text-align:center;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
+.dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
+.dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
+@media (orientation:portrait){.dt-xoay{display:grid}}
+@media (max-height:359px){.dt-muc{display:none}}
+/* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */
+.ui-goc.dt-may .ui-hud-man:not(.ui-tram):not(.ban-do)>:not(.ui-hud-vien):not(.ui-hud-goc),.ui-goc.dt-may .ui-tram .ui-phai .ui-nut{display:none}
+`;
+
+/** Dựng lớp chạm. Trả { capNhat(giay) } gọi mỗi khung hình. menu(): mã màn đang mở hoặc null. */
+export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua.document }) {
+  doc.head.append(el('style', null, KIEU));
+  const [trai, phai, nutE] = [input.nguon(), input.nguon(), input.nguon()];
+  phai.hut = hutCua(ctx);
+
+  // Phím của màn và công cụ (Tab, M, Esc) đi đúng đường của bàn phím.
+  const phim = (code) => { for (const loai of ['keydown', 'keyup']) doc.body.dispatchEvent(new cua.KeyboardEvent(loai, { code, key: code, bubbles: true, cancelable: true })); };
+
+  // Nút: mỗi ngón gắn với nút nó đặt xuống. giu: gọi khi đặt và khi nhả.
+  const nhaDs = [];
+  function nut(lop, chu, { bam, giu } = {}) {
+    const b = el('button', lop, chu);
+    b.type = 'button';
+    let ngon = null;
+    const nha = () => {
+      if (ngon === null) return;
+      ngon = null;
+      b.classList.remove('bam');
+      giu?.(false);
+    };
+    nhaDs.push(nha);
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (ngon !== null) return;
+      ngon = e.pointerId;
+      b.classList.add('bam');
+      bam?.();
+      giu?.(true);
+    });
+    b.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== ngon) return;
+      const r = b.getBoundingClientRect();
+      if (Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)) > TRUOT_NHA) nha();
+    });
+    for (const loai of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(loai, (e) => { if (e.pointerId === ngon) nha(); });
+    return b;
+  }
+
+  const dash = nut('dash', 'Dash', { bam: () => input.bam('dash') });
+  const phanh = nut('phanh', 'Phanh', { giu: (v) => { trai.giu.brake = v; } });
+  let viec = null; // việc đang hiện trên nút ngữ cảnh
+  let dangViec = null; // việc đang giữ
+  const nutViec = nut('viec', '', {
+    bam: () => {
+      if (!viec) return;
+      if (viec.viec === 'e') input.bam('interact');
+      else if (viec.viec === 'doiO') input.chonO(viec.o);
+      else if (viec.viec === 'khoan') input.bam('fire');
+    },
+    giu: (v) => {
+      if (!v) { dangViec = null; nutE.giu = {}; nutE.ngam = null; return; }
+      if (!viec?.giu) return;
+      dangViec = viec;
+      nutE.giu = viec.viec === 'recall' ? { recallHeld: true } : viec.viec === 'khoan' ? { fireHeld: true } : { interactHeld: true };
+    },
+  });
+  const tuChoi = nut('tu-choi', 'Từ chối', { bam: () => input.bam('decline') });
+
+  const oDs = [1, 2, 3, 4].map((so) => nut(null, '', { bam: () => input.chonO(so) }));
+  const hop = el('div', 'dt-o', oDs);
+  const oxyDay = el('i');
+  const oxySo = el('span');
+  const oxy = el('div', 'oxy', [oxyDay, oxySo]);
+  const kg = nut('kg', '', { bam: () => phim('Tab') });
+  const binh = nut('binh', '', { giu: (v) => { trai.giu.useOxygenHeld = v; } });
+  const dungLai = nut('dung', '❚❚', { bam: () => phim('Escape') });
+  dungLai.setAttribute('aria-label', 'Tạm dừng');
+  const banDo = nut('map', '', { bam: () => phim('KeyM') });
+  banDo.setAttribute('aria-label', 'Bản đồ');
+  // Đang đi trong trạm: thay Minimap bằng Sổ tay, Kho, Bản đồ, Menu (mục 1).
+  const tram = el('div', 'dt-tram', [['Sổ tay', 'KeyJ'], ['Kho', 'Tab'], ['Bản đồ', 'KeyM'], ['Menu', 'Escape']].map(([ten, ma]) => nut(null, ten, { bam: () => phim(ma) })));
+  const mucTieu = el('div', 'dt-muc');
+  const bao = el('div', 'dt-bao');
+
+  const veCan = () => { const e = el('div', 'dt-can', el('i')); e.num = e.firstChild; return e; };
+  const can = { trai: veCan(), phai: veCan() };
+  const lop = el('div', 'dt', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, phanh, nutViec, tuChoi]);
+  const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
+  const dongBanDo = nut('dong-ban-do', 'Đóng bản đồ', { bam: () => phim('KeyM') }); // World Map bản PC chỉ đóng bằng phím
+  const ngoai = el('div', 'dt', [dongBanDo, xoay]);
+  doc.body.append(lop, ngoai);
+
+  // Cần: ngón đặt lên tranh (canvas hay dải đen) trong vùng ngón cái. Nút của các lớp giao diện khác giữ nguyên.
+  const ngon = {}; // { trai: { id, goc, ban } , phai }
+  const le = () => { const s = cua.getComputedStyle(lop); return { l: parseFloat(s.paddingLeft) || 0, r: parseFloat(s.paddingRight) || 0, b: parseFloat(s.paddingBottom) || 0 }; };
+  const trenTranh = (t) => t === canvas || t === doc.body || t === doc.documentElement || t?.id === 'khung';
+  const veKeo = (ben, x, y, k) => {
+    const e = can[ben];
+    Object.assign(e.style, { left: `${x}px`, top: `${y}px` });
+    e.num.style.transform = `translate(${k.dx}px, ${k.dy}px)`;
+  };
+  const veNghi = () => {
+    const a = le();
+    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? a.l + 72 : cua.innerWidth - a.r - 72, cua.innerHeight - a.b - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('dung'); }
+  };
+  const nhaCan = (ben) => {
+    delete ngon[ben];
+    if (ben === 'trai') trai.di = null;
+    else { phai.ngam = null; phai.giu = {}; }
+    veNghi();
+  };
+  const nhaHet = () => { nhaCan('trai'); nhaCan('phai'); for (const n of nhaDs) n(); };
+  const tamDung = () => { nhaHet(); cua.dispatchEvent(new cua.Event('blur')); }; // blur: input nhả hết, chế độ Chơi tạm dừng
+  const noi = () => ctx.game?.where ?? 'trip';
+  const keo = (ben, e) => {
+    const n = ngon[ben];
+    const k = keoCan(n.goc, { x: e.clientX, y: e.clientY });
+    veKeo(ben, n.goc.x, n.goc.y, k);
+    can[ben].classList.add('dung');
+    if (ben === 'trai') { trai.di = diTu(k, noi() === 'trip'); return; }
+    const p = phaiTu(k, n.ban);
+    if (p.ban && !n.ban) input.bam('fire');
+    n.ban = p.ban;
+    phai.ngam = p.ngam;
+    phai.giu = { fireHeld: p.ban };
+  };
+  cua.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || lop.hidden || !trenTranh(e.target)) return;
+    e.preventDefault();
+    const ben = vungCham(e.clientX, e.clientY, cua.innerWidth, le());
+    if (ben && !ngon[ben] && (ben === 'trai' || noi() === 'trip')) {
+      ngon[ben] = { id: e.pointerId, goc: { x: e.clientX, y: e.clientY }, ban: false };
+      keo(ben, e);
+    } else if (noi() === 'station' && e.target === canvas) input.bamCanvas(ctx.render.toCanvas(e)); // chạm vào phòng để đi tới
+  });
+  cua.addEventListener('pointermove', (e) => { for (const ben of Object.keys(ngon)) if (ngon[ben].id === e.pointerId) keo(ben, e); });
+  cua.addEventListener('pointerup', (e) => { for (const ben of Object.keys(ngon)) if (ngon[ben].id === e.pointerId) nhaCan(ben); });
+  cua.addEventListener('pointercancel', (e) => { if (Object.values(ngon).some((n) => n.id === e.pointerId)) tamDung(); });
+  cua.addEventListener('resize', veNghi);
+  cua.addEventListener('contextmenu', (e) => e.preventDefault()); // giữ lâu không bật menu của trình duyệt
+  cua.matchMedia?.('(orientation: portrait)').addEventListener?.('change', (e) => { if (e.matches) tamDung(); });
+  veNghi();
+
+  const chu = (e, s) => { const v = s ?? ''; if (e.textContent !== v) e.textContent = v; e.hidden = !v; };
+  const so = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
+  let nho = {};
+  let oCu = '';
+  let baoCu = '';
+  let an = true;
+  ctx.events.on('trip:start', () => { nho = {}; });
+
+  return {
+    capNhat(giay) {
+      const kieu = input.kieu();
+      const hien = kieu !== 'phim' && kieu !== 'tay'; // có phím hay tay cầm thì ẩn, chạm lại thì hiện
+      goc.classList.toggle('dt-may', hien);
+      ngoai.hidden = !hien;
+      dongBanDo.hidden = menu() !== 'bando';
+      const tat = !hien || menu() !== null;
+      if (tat && !an) nhaHet();
+      an = tat;
+      lop.hidden = tat;
+      if (tat) return;
+
+      const o = noi();
+      const bay = o === 'trip' && !!ctx.player;
+      viec = nutNguCanh(ctx);
+      if (dangViec && viec?.viec !== dangViec.viec) { dangViec = null; nutE.giu = {}; nutE.ngam = null; }
+      if (dangViec?.viec === 'khoan' && viec?.node) { // tự ngắm mỏ đang khoan
+        const yaw = ((ctx.camera.yawDeg ?? 45) * Math.PI) / 180;
+        const [dx, dz] = [viec.node.x - ctx.player.x, viec.node.z - ctx.player.z];
+        nutE.ngam = { x: dx * Math.cos(yaw) - dz * Math.sin(yaw), y: dx * Math.sin(yaw) + dz * Math.cos(yaw) };
+      }
+      nutViec.hidden = !viec;
+      if (viec) {
+        chu(nutViec, viec.chu);
+        nutViec.classList.toggle('giu', !!viec.giu);
+        nutViec.classList.toggle('khoa', viec.viec === 'khoa');
+      }
+      const dock = o === 'port' && ctx.trade?.prompt && ['accept', 'service'].includes(ctx.trade.prompt.type);
+      tuChoi.hidden = !dock;
+      can.phai.hidden = dash.hidden = phanh.hidden = !bay;
+
+      const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;
+      for (const e of [oxy, kg, binh, mucTieu, bao, hop, banDo]) e.hidden = !mo;
+      tram.hidden = o !== 'station' || !ctx.game;
+      dungLai.hidden = !ctx.game || o === 'station';
+      const r = canvas.getBoundingClientRect();
+      const k = mo && ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
+      const ti = r.width / 1920;
+      if (k) Object.assign(banDo.style, { left: `${r.left + k.x * ti}px`, top: `${r.top + k.y * ti}px`, width: `${k.w * ti}px`, height: `${k.h * ti}px` });
+      banDo.hidden = !k;
+      const mepMap = k ? r.left + k.x * ti : r.right;
+      const dayMap = k ? r.top + (k.y + k.h) * ti : r.top;
+      Object.assign(dungLai.style, { left: `${mepMap - 56}px`, top: `${r.top + 8}px` });
+      if (!mo) return;
+
+      dash.classList.toggle('khoa', ctx.player.oxygen <= (ctx.params['DashProfile.DashOxyCost'] ?? 0));
+      chu(dash, dash.classList.contains('khoa') ? 'Dash ✕' : 'Dash');
+      oxyDay.style.width = `${mo.oxyMax > 0 ? Math.max(0, Math.min(1, mo.oxy / mo.oxyMax)) * 100 : 0}%`;
+      oxy.className = `oxy${mo.muc ? ` muc${mo.muc}` : ''}`;
+      chu(oxySo, `${mo.oxy}/${mo.oxyMax}`);
+      kg.hidden = mo.kgMax === null;
+      if (mo.kgMax !== null) { chu(kg, `${so(mo.kg)}/${so(mo.kgMax)} kg`); kg.classList.toggle('day', !!mo.day); }
+      binh.hidden = !mo.binh;
+      chu(binh, mo.binh ? `Bình ${ctx.player.bottles}` : '');
+      mucTieu.hidden = !mo.mucTieu;
+      chu(mucTieu, mo.mucTieu);
+      Object.assign(mucTieu.style, { right: `${Math.max(8, cua.innerWidth - r.right + 8)}px`, top: `${dayMap + 4}px` });
+      const dong = [['canh', mo.canhBao], ['', mo.haoNhanh ? '›› Hao nhanh' : null], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],
+        ['', mo.baoLoi], ['', mo.ria?.canhBao], ['', mo.ria?.cuon], ...mo.dong.map((s) => ['', s]), ...mo.nhat.map((s) => ['', s]), ['', mo.khu], ['', mo.ketThuc]].filter(([, s]) => s);
+      const chuoi = JSON.stringify(dong);
+      if (chuoi !== baoCu) { baoCu = chuoi; bao.replaceChildren(...dong.map(([c, s]) => el('div', c, s))); }
+      hop.hidden = !mo.o;
+      const chuoiO = JSON.stringify(mo.o);
+      if (chuoiO !== oCu) {
+        oCu = chuoiO;
+        (mo.o ?? []).forEach((s, i) => {
+          oDs[i].className = s.dung ? 'cam' : s.ten ? '' : 'khoa';
+          oDs[i].replaceChildren(...(s.ten ? [hinhVat(s.ten, 'ui-hud-icon') ?? el('small', null, s.ten.split(' ').pop())] : []), ...(s.dan === null || s.dan === undefined ? [] : [el('b', null, String(s.dan))]));
+          oDs[i].setAttribute('aria-label', s.ten ?? 'Ô trống');
+        });
+      }
+    },
+  };
+}

@@ -2,6 +2,9 @@
 import { test, assert, gan } from './khung.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
+import { napC1 } from '../src/data/chuong-1.mjs';
+import { taoCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
+import { hutHuong, chonDich, hutCua, HUT_TAY } from '../src/gear/hut.mjs';
 
 const gui = (cua, loai, them = {}) => cua.dispatchEvent(Object.assign(new Event(loai), them));
 const pad = (nut = [], axes = [0, 0, 0, 0]) => ({ axes, buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: nut.includes(i) })) });
@@ -91,4 +94,204 @@ test('tay cầm qua read: lái được, đang mở màn thì thôi', () => {
   assert.ok(r.moveX > 0 && r.moveZ < 0);
   assert.equal(r.dash, false, 'giữ từ trong màn ra thì không Dash');
   assert.equal(vao.kieu(), 'tay');
+});
+
+// ---- Lớp màn chạm (ui/cham.mjs) ----
+
+test('cần ảo: vùng ngón cái, đế trôi theo ngón, vùng chết, ngắm 16 px, bắn 24 px, nhả dưới 20 px', () => {
+  assert.equal(vungCham(100, 300, 844, { l: 47, r: 47 }), 'trai');
+  assert.equal(vungCham(700, 300, 844, { l: 47, r: 47 }), 'phai');
+  assert.deepEqual([vungCham(400, 300, 844), vungCham(100, 40, 844), vungCham(700, 100, 844)], [null, null, null]);
+  const goc = { x: 100, y: 300 };
+  const k = keoCan(goc, { x: 220, y: 300 });
+  assert.deepEqual([k.dx, k.d, goc.x], [48, 48, 172]);
+  assert.equal(diTu({ dx: 5, dy: 0, d: 5 }, true), null);
+  assert.deepEqual(diTu({ dx: 0, dy: -18, d: 18 }, true), { x: 0, y: 1 }, 'lúc bay ra khỏi vùng chết là đủ lực');
+  gan(diTu({ dx: 18, dy: 0, d: 18 }, false).x, 0.5, 1e-9);
+  const p = (d, ban) => phaiTu({ dx: d, dy: 0, d }, ban);
+  assert.deepEqual([p(12, false).ngam, p(20, false).ban, p(25, false).ban, p(22, true).ban, p(19, true).ban], [null, false, true, true, false]);
+});
+
+test('độ hút: trong cửa sổ thì kéo về mục tiêu theo lực, ngoài cửa sổ giữ nguyên, chọn góc lệch nhỏ nhất', () => {
+  const h = (do_) => ({ x: Math.cos((do_ * Math.PI) / 180), z: Math.sin((do_ * Math.PI) / 180) });
+  const goc = (v) => (Math.atan2(v.z, v.x) * 180) / Math.PI;
+  gan(goc(hutHuong(h(20), [h(0)], 25, 0.5)), 10, 1e-9);
+  gan(goc(hutHuong(h(30), [h(0)], 25, 0.5)), 30, 1e-9);
+  gan(goc(hutHuong(h(10), [h(30), h(0)], 35, 1)), 0, 1e-9);
+  gan(goc(hutHuong(h(170), [h(-170)], 25, 1)), -170, 1e-9);
+});
+
+test('mục tiêu hút theo món cầm: chỉ trong tầm, khóa con đang bám, khoan thì chỉ mỏ, boss không hút vào giáp', async () => {
+  const c1 = await napC1();
+  const con = (id, x, them = {}) => ({ id, x, z: 0, hp: 10, speciesId: 'DL-G01', ...them });
+  const ctx = { c1, player: { x: 0, z: 0 }, trip: { nodesDone: [] }, map: { nodes: [{ id: 'n', kind: 'Node', x: 0, z: 2 }] }, gear: { slots: ['TOL-601', 'TOL-604'], active: 0 }, creatures: [con('gan', 3), con('xa', 60)] };
+  assert.deepEqual([chonDich(ctx).dich, chonDich(ctx).cuaSo, chonDich(ctx).luc], [[{ x: 3, z: 0 }], 25, 0.5]);
+  ctx.gear.beam = { state: 'holding', targetId: 'xa' };
+  assert.deepEqual([chonDich(ctx).dich, chonDich(ctx).luc], [[{ x: 60, z: 0 }], 0.6]);
+  ctx.gear.beam = null;
+  ctx.gear.active = 1;
+  assert.deepEqual([chonDich(ctx).dich, chonDich(ctx).luc], [[{ x: 0, z: 2 }], 1]);
+  ctx.gear.active = 0;
+  ctx.creatures = [con('giap', 2, { speciesId: 'BS-1', part: 'armor' }), con('neo', 4, { speciesId: 'BS-1', part: 'anchor' })];
+  assert.deepEqual(chonDich(ctx).dich, [{ x: 4, z: 0 }]);
+});
+
+test('nút ngữ cảnh: theo lời nhắc, giữ hay bấm, mỏ cần đúng dụng cụ', async () => {
+  const c1 = await napC1();
+  const ctx = { c1, player: { x: 0, z: 0, prompt: null }, trip: { state: 'flying', nodesDone: [] }, map: { nodes: [] }, gear: { slots: ['TOL-601', 'TOL-604'], active: 0 } };
+  assert.equal(nutNguCanh(ctx), null);
+  ctx.player.prompt = { type: 'recall' };
+  assert.deepEqual([nutNguCanh(ctx).viec, nutNguCanh(ctx).giu], ['recall', true]);
+  ctx.player.prompt = { type: 'drop' };
+  assert.deepEqual([nutNguCanh(ctx).chu, nutNguCanh(ctx).giu], ['Nhặt', false]);
+  ctx.player.prompt = null;
+  ctx.map.nodes = [{ id: 'n', kind: 'Node', x: 0, z: 2, toolTag: 'Mineral', toolTier: 1 }];
+  assert.deepEqual([nutNguCanh(ctx).viec, nutNguCanh(ctx).o, nutNguCanh(ctx).chu], ['doiO', 2, 'Cầm khoan']);
+  ctx.gear.active = 1;
+  assert.deepEqual([nutNguCanh(ctx).viec, nutNguCanh(ctx).giu], ['khoan', true]);
+  assert.equal(nutNguCanh({ game: { where: 'station' }, tram: { prompt: { chu: 'Nói chuyện' } } }).chu, 'Nói chuyện');
+  assert.equal(nutNguCanh({ game: { where: 'port' }, trade: { prompt: { type: 'deliver', i: 1 } } }).chu, 'Giao tàu 2');
+});
+
+test('tay cầm hút 6 độ: trong cửa sổ bắn thẳng, ngoài thì giữ hướng cần, chuột không hút', async () => {
+  const c1 = await napC1();
+  const goc = (do_) => ({ x: Math.cos((do_ * Math.PI) / 180), z: Math.sin((do_ * Math.PI) / 180) });
+  const ctx = { c1, player: { x: 0, z: 0 }, gear: { slots: ['TOL-601'], active: 0 }, creatures: [{ id: 'a', x: 5, z: 0, hp: 1, speciesId: 'DL-G01' }] };
+  const h = hutCua(ctx, HUT_TAY);
+  gan(h(goc(5)).z, 0, 1e-9);
+  assert.deepEqual(h(goc(8)), goc(8));
+  const cua = new EventTarget();
+  const lech = theoMan(1, 0); // hướng cần sang phải trên màn
+  ctx.creatures = [{ id: 'a', x: 5 * (lech.x * Math.cos(0.05) - lech.z * Math.sin(0.05)), z: 5 * (lech.x * Math.sin(0.05) + lech.z * Math.cos(0.05)), hp: 1, speciesId: 'DL-G01' }];
+  cua.navigator = { getGamepads: () => [pad([], [0, 0, 1, 0])] };
+  const vao = createInput(cua);
+  vao.datHutTay(hutCua(ctx, HUT_TAY));
+  const r = vao.read(createCamera(), ctx.player);
+  gan(r.aimZ / r.aimX, ctx.creatures[0].z / ctx.creatures[0].x, 1e-9);
+});
+
+// DOM giả đủ cho taoCham: cây phần tử, lớp CSS, sự kiện.
+function domGia() {
+  const tao = (the = 'div') => {
+    const nghe = {};
+    const lop = new Set();
+    const e = {
+      nodeType: 1, the, con: [], style: {}, hidden: false, textContent: '',
+      classList: { add: (c) => lop.add(c), remove: (c) => lop.delete(c), toggle: (c, v) => ((v ?? !lop.has(c)) ? lop.add(c) : lop.delete(c)), contains: (c) => lop.has(c) },
+      set className(v) { lop.clear(); for (const c of String(v).split(' ').filter(Boolean)) lop.add(c); },
+      append: (...c) => e.con.push(...c),
+      replaceChildren: (...c) => { e.con = c; },
+      get firstChild() { return e.con[0]; },
+      setAttribute() {},
+      addEventListener: (t, f) => (nghe[t] ??= []).push(f),
+      dispatchEvent: (ev) => { for (const f of nghe[ev.type] ?? []) f(ev); },
+      getBoundingClientRect: () => ({ left: 100, top: 100, right: 156, bottom: 156, width: 56, height: 56 }),
+      phat: (t, them) => e.dispatchEvent({ type: t, preventDefault() {}, ...them }),
+    };
+    return e;
+  };
+  const nghe = {};
+  const xoay = {};
+  const cua = {
+    innerWidth: 844, innerHeight: 390,
+    addEventListener: (t, f) => (nghe[t] ??= []).push(f),
+    dispatchEvent: (ev) => { for (const f of nghe[ev.type] ?? []) f(ev); },
+    phat: (t, them) => cua.dispatchEvent({ type: t, target: canvas, pointerType: 'touch', preventDefault() {}, ...them }),
+    getComputedStyle: () => ({ paddingLeft: '47px', paddingRight: '47px', paddingBottom: '21px' }),
+    matchMedia: () => ({ addEventListener: (t, f) => { xoay.doi = f; } }),
+    Event: class { constructor(type) { this.type = type; } },
+    KeyboardEvent: class { constructor(type, o) { Object.assign(this, o, { type }); } },
+  };
+  const doc = { createElement: tao, head: tao(), body: tao(), documentElement: tao(), defaultView: cua };
+  const canvas = tao('canvas');
+  canvas.getBoundingClientRect = () => ({ left: 75, top: 0, right: 769, bottom: 390, width: 694, height: 390 });
+  return { cua, doc, canvas, xoay, goc: tao() };
+}
+const tim = (e, lop) => (e.classList.contains(lop) ? e : e.con.reduce((ra, c) => ra ?? (c.nodeType ? tim(c, lop) : null), null));
+
+function dungCham(menu = () => null) {
+  const d = domGia();
+  const cu = globalThis.document;
+  globalThis.document = d.doc;
+  const ctx = {
+    events: { on() {} }, camera: createCamera(), tick: 0,
+    params: { 'CargoStats.CapacityKg': 30, 'OxyWarningProfile.LowThreshold': 0.5, 'OxyWarningProfile.CriticalThreshold': 0.25, 'OxyWarningProfile.EmergencyThreshold': 0.1, 'ExtractionProfile.RecallCancelRange': 4 },
+    player: { x: 10, z: 10, oxygen: 200, oxygenMax: 330, bottles: 1, bottleLeft: 100, prompt: null },
+    trip: { cargoKg: 3, nodesDone: [] }, map: { zones: [], nodes: [] }, cargo: { stacks: [] },
+  };
+  const vao = createInput(d.cua, { canvas: d.canvas, toCanvas: () => ({ x: 0, y: 0 }) });
+  const cham = taoCham({ ctx, input: vao, canvas: d.canvas, goc: d.goc, menu, cua: d.cua, doc: d.doc });
+  const lop = d.doc.body.con[0];
+  return { ...d, ctx, vao, cham, lop, nut: (ten) => tim(lop, ten), doc_: () => vao.read(ctx.camera, ctx.player), xong: () => { globalThis.document = cu; } };
+}
+
+test('đa chạm: cần trái, cần phải và Dash cùng lúc, nhả ngón nào mất ngón đó', () => {
+  const t = dungCham();
+  try {
+    t.cham.capNhat(0);
+    t.cua.phat('pointerdown', { pointerId: 1, clientX: 120, clientY: 300 });
+    t.cua.phat('pointerdown', { pointerId: 2, clientX: 700, clientY: 300 });
+    t.cua.phat('pointermove', { pointerId: 1, clientX: 150, clientY: 300 });
+    t.cua.phat('pointermove', { pointerId: 2, clientX: 740, clientY: 300 });
+    t.nut('dash').phat('pointerdown', { pointerId: 3 });
+    let r = t.doc_();
+    assert.ok(r.moveX > 0 && r.moveZ < 0 && r.aimActive && r.fire && r.fireHeld && r.dash);
+    t.cua.phat('pointerup', { pointerId: 2, clientX: 2000, clientY: -50 });
+    r = t.doc_();
+    assert.deepEqual([r.moveX > 0, r.aimActive, r.fireHeld], [true, false, false], 'thả ngón phải ở ngoài màn');
+    t.cua.phat('pointerup', { pointerId: 1, clientX: -30, clientY: 900 });
+    assert.equal(t.doc_().moveX, 0);
+  } finally { t.xong(); }
+});
+
+test('nút giữ: ngón trượt quá 32 px là nhả, chạm vạch cam gọi về hay đổi app thì nhả hết và tạm dừng', () => {
+  const t = dungCham();
+  let dung = 0;
+  t.cua.addEventListener('blur', () => { dung += 1; });
+  try {
+    t.cham.capNhat(0);
+    const phanh = t.nut('phanh');
+    phanh.phat('pointerdown', { pointerId: 1 });
+    phanh.phat('pointermove', { pointerId: 1, clientX: 180, clientY: 120 });
+    assert.equal(t.doc_().brake, true, 'trượt 24 px vẫn giữ');
+    phanh.phat('pointermove', { pointerId: 1, clientX: 200, clientY: 120 });
+    assert.equal(t.doc_().brake, false);
+    phanh.phat('pointerdown', { pointerId: 2 });
+    t.cua.phat('pointerdown', { pointerId: 3, clientX: 120, clientY: 300 });
+    t.cua.phat('pointermove', { pointerId: 3, clientX: 160, clientY: 300 });
+    t.cua.phat('pointercancel', { pointerId: 3 });
+    const r = t.doc_();
+    assert.deepEqual([r.moveX, r.brake, dung], [0, false, 1]);
+    t.xoay.doi({ matches: true });
+    assert.equal(dung, 2, 'cầm dọc là tạm dừng');
+  } finally { t.xong(); }
+});
+
+test('mở màn hay chuyển sang phím thì ẩn nút và nhả cần, nút ngữ cảnh giữ recallHeld', () => {
+  let man = null;
+  const t = dungCham(() => man);
+  try {
+    t.ctx.player.prompt = { type: 'recall' };
+    t.cham.capNhat(0);
+    const viec = t.nut('viec');
+    assert.equal(viec.hidden, false);
+    viec.phat('pointerdown', { pointerId: 1 });
+    assert.equal(t.doc_().recallHeld, true);
+    t.cua.phat('pointerdown', { pointerId: 2, clientX: 120, clientY: 300 });
+    t.cua.phat('pointermove', { pointerId: 2, clientX: 160, clientY: 300 });
+    man = 'bando';
+    t.cham.capNhat(1);
+    assert.equal(tim(t.doc.body.con[1], 'dong-ban-do').hidden, false, 'bản đồ có nút đóng');
+    man = 'tamdung';
+    t.cham.capNhat(1);
+    const r = t.doc_();
+    assert.deepEqual([t.lop.hidden, r.moveX, r.recallHeld], [true, 0, false]);
+    man = null;
+    t.cua.dispatchEvent({ type: 'keydown', code: 'KeyW', isTrusted: true, target: t.canvas, preventDefault() {} });
+    t.cham.capNhat(2);
+    assert.equal(t.lop.hidden, true);
+    t.cua.phat('pointerdown', { pointerId: 3, clientX: 400, clientY: 200 });
+    t.cham.capNhat(3);
+    assert.equal(t.lop.hidden, false, 'chạm lại thì hiện');
+  } finally { t.xong(); }
 });
