@@ -330,12 +330,12 @@ Ví dụ: người chơi vào phòng, thấy ba xúc tu căng từ thân Scrapma
 
 | Đòn | Pha | Hình, tầm | Oxy | Báo trước (giây) | Đánh (giây) | Màu báo | Cách né |
 |---|---|---|---|---|---|---|---|
-| Đâm càng (mới) | 1 và 2 | Đường thẳng 12 u từ thân ra, rộng 1,6 u, khi người đứng từ 4 u trở ra. Với tới mọi góc phòng | 8 | 1,0 | 0,25 | Vàng | Bay ngang ra khỏi vệt, chừng 1,2 u |
-| Quét càng | 1 | Nón 120 độ, 4 u, khi người đứng trong 4 u | 10 | 1,3 | 0,3 | Đỏ | Bay lùi ra khỏi 4 u |
-| Quật xúc tu (mới) | 1 | Đường thẳng 12 u, rộng 1,6 u, nhắm vào chỗ người vừa né tới | 6 | 0,8 | 0,25 | Vàng | Né tiếp, đừng dừng lại ngắm sau cú né đầu |
-| Lao băng phòng, cú một | 2 | Thẳng 14 u, 14 u/s, rộng 2,8 u theo thân | 8 | 1,0 | Tới hết đường hoặc chạm vách | Vàng | Bay ngang chừng 1,8 u |
-| Lao băng phòng, cú hai và cú ba | 2 | Như trên, nhắm lại từ chỗ nó vừa dừng | 8 | 0,8 | Như trên | Vàng | Bay ngang ngay khi nó quay đầu, Dash thoải mái hơn. Cú cuối trượt thì mở cửa sổ A |
-| Quét đuôi (mới) | 2 | Vòng 3 u quanh thân, khi người đứng trong 3,4 u lúc vỏ khép | 10 | 1,0 | 0,3 | Đỏ | Bay ra trước khi cửa sổ A đóng |
+| Đâm càng (mới) | 1 và 2 | Đường thẳng 12 u từ thân ra, rộng 1,6 u, khi người đứng từ 4 u trở ra. Với tới mọi góc phòng | 7 | 1,0 | 0,25 | Vàng | Bay ngang ra khỏi vệt, chừng 1,2 u |
+| Quét càng | 1 | Nón 120 độ, 4 u, khi người đứng trong 4 u | 9 | 1,3 | 0,3 | Đỏ | Bay lùi ra khỏi 4 u |
+| Quật xúc tu (mới) | 1 | Đường thẳng 12 u, rộng 1,6 u, nhắm vào chỗ người vừa né tới | 5 | 1,1 | 0,25 | Vàng | Né tiếp, đừng dừng lại ngắm sau cú né đầu |
+| Lao băng phòng, cú một | 2 | Thẳng 14 u, 14 u/s, rộng 2,8 u theo thân | 7 | 1,0 | Tới hết đường hoặc chạm vách | Vàng | Bay ngang chừng 1,8 u |
+| Lao băng phòng, cú hai và cú ba | 2 | Như trên, nhắm lại từ chỗ nó vừa dừng | 7 | 1,0 | Như trên | Vàng | Bay ngang ngay khi nó quay đầu, Dash thoải mái hơn. Cú cuối trượt thì mở cửa sổ A |
+| Quét đuôi (mới) | 2 | Vòng 3 u quanh thân, khi người đứng trong 3,4 u lúc vỏ khép | 9 | 1,0 | 0,3 | Đỏ | Bay ra trước khi cửa sổ A đóng |
 | Lõi năng lượng phòng phóng điện | 2 | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 0,3 | Đỏ | Bay ra khỏi vòng. Trúng Scrapmaw thì mở cửa sổ B, khựng 6 giây |
 
 Bỏ đòn gọi 2 Sting Krill (PROPOSED). Bảng cũ đã ghi có thể bỏ. Krill lao cũng báo vệt vàng, chồng lên vệt của đòn đâm thì không đọc được nữa.
@@ -369,31 +369,31 @@ Sim trận (`sim/scrapmaw.mjs`, 300 chuỗi mỗi hồ sơ, bản in đủ ở `
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mới | Tether | 249 | 0% | 3% | 7% | 9 | hơn 8 | 2,0 | 2,2 | 0,6 | 12 | 17 | 17 |
-| Trung bình | Tether | 259 | 15% | 38% | 69% | 3 | 4 | 2,1 | 2,4 | 0,5 | 6 | 11 | 37 |
-| Giỏi | Tether | 267 | 91% | 96% | 100% | 1 | 1 | 2,0 | 2,3 | 0,5 | 3 | 7 | 74 |
-| Mới | Tether và Rifle cấp 1 | 249 | 1% | 35% | 53% | 3 | 5 | 1,5 | 1,8 | 0,6 | 13 | 19 | 36 |
-| Trung bình | Tether và Rifle cấp 1 | 259 | 65% | 92% | 100% | 1 | 2 | 1,5 | 1,8 | 0,5 | 8 | 13 | 65 |
-| Giỏi | Tether và Rifle cấp 1 | 267 | 100% | - | - | 1 | 1 | 1,3 | 1,6 | 0,5 | 3 | - | 128 |
+| Mới | Tether | 249 | 0% | 7% | 23% | 5 | hơn 8 | 2,2 | 2,4 | 0,6 | 11 | 16 | 23 |
+| Trung bình | Tether | 259 | 38% | 64% | 82% | 2 | 3 | 2,1 | 2,4 | 0,5 | 6 | 10 | 38 |
+| Giỏi | Tether | 267 | 100% | - | - | 1 | 1 | 2,0 | 2,3 | 0,5 | 1 | - | 106 |
+| Mới | Tether và Rifle cấp 1 | 249 | 14% | 56% | 74% | 2 | 4 | 1,6 | 1,9 | 0,6 | 12 | 20 | 47 |
+| Trung bình | Tether và Rifle cấp 1 | 259 | 91% | 92% | 100% | 1 | 1 | 1,5 | 1,9 | 0,5 | 7 | 11 | 84 |
+| Giỏi | Tether và Rifle cấp 1 | 267 | 100% | - | - | 1 | 1 | 1,3 | 1,6 | 0,5 | 1 | - | 162 |
 
 Cùng sim, khi đổi điều kiện, chỉ dùng Tether trừ chỗ ghi khác:
 
 | Điều kiện | Hồ sơ | Thắng lần 1 | Thắng ở lần thứ, P50 | P90 |
 |---|---|---|---|---|
-| Mang 2 Oxy Cell | Mới | 3% | 3 | 6 |
-| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 15% | 2 | 3 |
-| Bình Oxy cấp 1 | Mới | 5% | 3 | 6 |
-| Mang 2 Oxy Cell | Trung bình | 58% | 1 | 2 |
-| Đứng ôm sát Scrapmaw cả trận | Trung bình | 15% | 3 | 4 |
-| Đứng ôm sát Scrapmaw cả trận | Giỏi | 94% | 1 | 1 |
-| Phản ứng chậm thêm 0,1 giây | Trung bình | 8% | 3 | 6 |
-| Phản ứng nhanh hơn 0,1 giây | Trung bình | 23% | 2 | 4 |
-| Đọc hụt nhiều hơn 25% | Trung bình | 9% | 3 | 5 |
-| Đọc hụt ít hơn 25% | Trung bình | 24% | 2 | 4 |
+| Mang 2 Oxy Cell | Mới | 6% | 3 | 4 |
+| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 41% | 2 | 3 |
+| Bình Oxy cấp 1 | Mới | 13% | 2 | 4 |
+| Mang 2 Oxy Cell | Trung bình | 89% | 1 | 2 |
+| Đứng ôm sát Scrapmaw cả trận | Trung bình | 35% | 2 | 3 |
+| Đứng ôm sát Scrapmaw cả trận | Giỏi | 99% | 1 | 1 |
+| Phản ứng chậm thêm 0,1 giây | Trung bình | 14% | 2 | 4 |
+| Phản ứng nhanh hơn 0,1 giây | Trung bình | 72% | 1 | 2 |
+| Đọc hụt nhiều hơn 25% | Trung bình | 25% | 2 | 3 |
+| Đọc hụt ít hơn 25% | Trung bình | 49% | 2 | 3 |
 
 Trong một cửa sổ A 3,2 giây, trừ 0,4 giây kịp ngắm, Tether cấp 1 bắn được 4 phát là 12 sát thương, Rifle bắn được 2 phát. Một nấc lõi là 18,75, Rifle cấp 1 cần 2 phát, cấp 2 cần 1 phát. Cấp nào cũng phải qua ít nhất 4 cửa sổ mới vỡ lõi. Đo riêng 120 chuỗi: người trung bình có Rifle cấp 2 thắng trong 1,3 phút, ngắn hơn đích, coi là phần thưởng của nâng cấp (PROPOSED). Không có nấc rạn thì Rifle hạ lõi trong 3 cửa sổ và cả trận chỉ còn khoảng 1 phút. Tether vẫn không thừa: chỉ Tether cắt được ba xúc tu, và Tether một mình vẫn thắng.
 
-Trận thua của người trung bình là do hết Oxy sau chừng 11 cú trúng, cú nặng nhất 10 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thời gian trôi và Dash, nên muốn trận dễ hơn thì bớt nấc lõi hoặc độ bền xúc tu trước, bớt sát thương gần như không đổi kết quả. Người mới chỉ có Tether thì rất khó: quá nửa vẫn chưa thắng sau 8 lần. Có Rifle, hoặc mang 2 Oxy Cell, thì thắng ở khoảng lần thứ ba. Trận 2 người chưa đo lại với bộ đòn này.
+Trận thua của người trung bình là do hết Oxy sau chừng 10 cú trúng, cú nặng nhất 9 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thời gian trôi và Dash. Người mới chỉ có Tether thắng ở khoảng lần thứ năm, có người quá 8 lần. Có Rifle thì khoảng lần thứ hai, mang 2 Oxy Cell thì lần thứ ba. Muốn nới thêm cho người mới thì kéo dài báo trước của Quật xúc tu và cú lao sau trước tiên, vì cách đó không tạo chỗ đứng an toàn. Trận 2 người chưa đo lại với bộ đòn này.
 
 ### 2.13 The Wardens (Sau MVP, REFERENCE)
 

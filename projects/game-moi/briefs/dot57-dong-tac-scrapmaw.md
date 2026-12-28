@@ -31,7 +31,7 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 |---|---|---|---|
 | Đâm càng, vàng | 1,0 giây. P1-CANG thò ra khỏi gầm về phía vệt, co lại như lò xo, móng run. P1-DAU quay theo vệt, răng khép | 0,25 giây. P1-CANG phóng thẳng tới hết vệt trong 0,08 giây rồi ghim. P1-THAN giật lùi 0,15 u | 0,5 giây. Các đốt rút về từ gốc, móng về sau cùng |
 | Quét càng, đỏ | 1,3 giây. P1-CANG kéo hết về một bên nón, uốn cong. P1-THAN vặn theo. P1-DAU cúi, hàm mở dần | 0,3 giây. P1-CANG quạt đủ 120 độ, móng trễ sau khuỷu | 0,8 giây. Càng văng quá đà rồi rút vào gầm |
-| Quật xúc tu, vàng | 0,8 giây. Xúc tu đã đứt dựng ngược lên cao, đầu đứt lắc. Có hai xúc tu đứt thì thay nhau, cái này quật cái kia dựng | 0,25 giây. Xúc tu duỗi từ gốc ra ngọn, đập nằm dọc vệt | 0,3 giây. Nảy một nhịp rồi co cong về, vung loạn |
+| Quật xúc tu, vàng | 1,1 giây. Xúc tu đã đứt dựng ngược lên cao, đầu đứt lắc. Có hai xúc tu đứt thì thay nhau, cái này quật cái kia dựng | 0,25 giây. Xúc tu duỗi từ gốc ra ngọn, đập nằm dọc vệt | 0,3 giây. Nảy một nhịp rồi co cong về, vung loạn |
 
 ## Pha 1, ngoài đòn
 
@@ -48,7 +48,7 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 | Đòn | Lấy đà (báo trước) | Đánh | Thu |
 |---|---|---|---|
 | Lao cú một, vàng | 1,0 giây. Thân và đuôi co chữ S, bốn càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau | 0,4 giây. Càng xòe ra hãm, thân trượt quay đầu |
-| Lao cú hai và cú ba, vàng | 0,8 giây. Như cú một nhưng gắt hơn, không về dáng nghỉ ở giữa | Như cú một | Trượt: đâm vách, thân dồn lại, rồi sang mở vỏ. Trúng: hãm như cú một trong 1 giây, vỏ không mở |
+| Lao cú hai và cú ba, vàng | 1,0 giây. Như cú một nhưng gắt hơn, không về dáng nghỉ ở giữa | Như cú một | Trượt: đâm vách, thân dồn lại, rồi sang mở vỏ. Trúng: hãm như cú một trong 1 giây, vỏ không mở |
 | Đâm càng, vàng | 1,0 giây. Một càng trước kéo về sau vai, ba càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
 | Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
 
