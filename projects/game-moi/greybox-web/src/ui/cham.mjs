@@ -15,7 +15,7 @@ export function laManCham(query, cua, chon = 'tu') {
   const ep = query.get('cham');
   if (ep === '1' || ep === '0') return ep === '1';
   if (chon !== 'tu') return chon === 'bat';
-  return !!cua?.matchMedia?.('(pointer: coarse) and (hover: none)').matches;
+  return !!cua?.matchMedia?.('(hover: none) and (pointer: coarse)').matches;
 }
 
 export const CAN = { chet: 8, hanhTrinh: 48, duLucTram: 36, ngam: 16, ban: 24, nha: 20 };

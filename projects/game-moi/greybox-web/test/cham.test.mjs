@@ -60,11 +60,27 @@ test('phím thắng cần, chuột thắng lại khi nhúc nhích, độ hút đ
   assert.ok(vao.read(createCamera(), me).aimActive, 'chuột nhúc nhích thì ngắm bằng chuột');
 });
 
-test('tự nhận màn chạm: chỉ khi cảm ứng là con trỏ chính và không có chuột, Cài đặt Bật hay Tắt thắng', () => {
-  const may = (khop) => ({ matchMedia: (q) => ({ matches: q === '(pointer: coarse) and (hover: none)' && khop }) });
-  const co = (q, khop, chon) => laManCham(new URLSearchParams(q), may(khop), chon);
-  assert.deepEqual([co('', true), co('', false), co('', false, 'bat'), co('', true, 'tat')], [true, false, true, false]);
-  assert.deepEqual([co('cham=1', false, 'tat'), co('cham=0', true, 'bat')], [true, false]);
+// matchMedia giả theo máy thật: pointer và hover là của con trỏ chính, any là mọi con trỏ máy có.
+const may = ({ pointer, hover, any = [pointer] }) => ({
+  navigator: { maxTouchPoints: any.includes('coarse') ? 10 : 0 },
+  matchMedia: (q) => ({ matches: q.split(' and ').every((p) => {
+    const [, moi, ten, gia] = p.match(/^\((any-)?(pointer|hover): (\w+)\)$/);
+    return moi ? any.includes(gia) : (ten === 'pointer' ? pointer : hover) === gia;
+  }) }),
+});
+const MAY = {
+  banChuot: may({ pointer: 'fine', hover: 'hover' }),
+  laptopCamUng: may({ pointer: 'fine', hover: 'hover', any: ['fine', 'coarse'] }),
+  dienThoai: may({ pointer: 'coarse', hover: 'none' }),
+  mayBang: may({ pointer: 'coarse', hover: 'none', any: ['coarse', 'fine'] }),
+};
+
+test('tự nhận màn chạm theo con trỏ chính: điện thoại và máy tính bảng có, máy bàn và laptop cảm ứng không', () => {
+  const co = (ten, q = '', chon) => laManCham(new URLSearchParams(q), MAY[ten], chon);
+  assert.deepEqual(['banChuot', 'laptopCamUng', 'dienThoai', 'mayBang'].map((t) => co(t)), [false, false, true, true]);
+  assert.equal(co('dienThoai', '', 'tat'), false, 'người chơi tự Tắt');
+  assert.equal(co('banChuot', '', 'bat'), true);
+  assert.deepEqual([co('banChuot', 'cham=1', 'tat'), co('dienThoai', 'cham=0', 'bat')], [true, false]);
 });
 
 test('không phải màn chạm thì ra như bản PC: không HUD chạm, cú chạm vẫn là chuột', () => {
