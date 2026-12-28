@@ -1119,3 +1119,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-29 00:22: bản 131 đã lên Artifact (version 1798478557-ddff, gom từ 96eb631e): nâng cấp tốn Tally, sửa trận Scrapmaw, bóng đổ, Jonas và Mei, thanh Nhạc. 684 test đạt.
 - 2026-12-29, GDM: chấp nhận chương 1 dài 122 đến 123 phút với người trung bình khi mua thêm bốn dụng cụ hoặc Oxy và Cargo (đích 120), sau khi có trận Scrapmaw mới. Chỉ mua van là 99 phút. Không thêm luật đánh lại ngay trước cửa boss: nó đổi luật thua chuyến đang khóa, để Lead quyết sau khi chơi tay bản 132.
 - 2026-12-29, GDM: Scrapmaw pha 2 có ba càng theo đúng tranh đã duyệt, không vẽ thêm càng thứ tư. Bề ngang càng và xúc tu vẽ 0,74 u, vùng trúng đòn vẫn 1,6 u.
+- 2026-12-29 00:42: vá bản 131 trên Artifact (version 1798479774-d82c, gom từ 2096ad36): bóng sát sàn mềm hơn, người luôn có bóng chân trong phòng, dời chỗ đứng ở Xưởng.
