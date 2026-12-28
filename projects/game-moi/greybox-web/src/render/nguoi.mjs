@@ -25,7 +25,8 @@ export const soBuoc = (ctx) => { const s = ctx.c1?.so?.StationMovement?.c1; retu
 // bóng dáng người, cộng đèn xong thì đặt về chỗ cũ. che: người đang bị vật khác che thì thôi, kẻo khoét cả đèn của vật đó.
 const giu = []; // canvas tạm, một cái cho mỗi người
 // them: người khác cần giữ như người chơi (GD-136), mỗi người { anh, canh, x, y, lat }, lat: hình đang lật ngang.
-export function giuNguoi(ctx, g, veDen, che = false, them = []) {
+// khuat(c): vẽ các vật đứng trước người lên c theo tọa độ màn, phần người khuất sau chúng thì vẫn được cộng đèn.
+export function giuNguoi(ctx, g, veDen, che = false, them = [], khuat = null) {
   const ds = mucDen() && globalThis.document ? [!che && hinhNguoi(ctx), ...them].filter(Boolean) : [];
   const s = g.canvas.width / SCREEN_W;
   const mieng = ds.map((h, i) => {
@@ -41,6 +42,13 @@ export function giuNguoi(ctx, g, veDen, che = false, them = []) {
     if (h.lat) { c.translate(h.canh * s, 0); c.scale(-1, 1); }
     c.drawImage(h.anh, 0, 0, h.canh * s, h.canh * s);
     c.restore();
+    if (khuat) {
+      c.globalCompositeOperation = 'destination-out';
+      c.save();
+      c.setTransform(s, 0, 0, s, -x, -y);
+      khuat(c);
+      c.restore();
+    }
     return { anh: c.canvas, x: x / s, y: y / s, canh: canh / s };
   });
   veDen();

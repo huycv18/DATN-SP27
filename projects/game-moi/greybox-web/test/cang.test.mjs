@@ -394,3 +394,19 @@ else test(TEN_LOI, () => {
   giao(thuong);
   assert.equal(moHinhVat(thuong).loi, null);
 });
+
+test('cộng đèn sau cùng: phần người khuất sau quầy không bị giữ lại, đèn mặt quầy không in hình người', async () => {
+  const { giuNguoi } = await import('../src/render/nguoi.mjs');
+  const viec = [];
+  const but = (ten) => ({ canvas: { width: 1920, height: 1080 }, globalCompositeOperation: 'source-over', save() {}, restore() {}, translate() {}, scale() {}, setTransform: (...a) => viec.push([ten, 'dat', ...a]), drawImage(...a) { viec.push([ten, this.globalCompositeOperation, a[0]]); } });
+  const cu = globalThis.document;
+  globalThis.document = { createElement: () => { const c = but('giu'); return { getContext: () => c }; } };
+  try {
+    const g = but('man');
+    giuNguoi({ render: {} }, g, () => viec.push(['den']), true, [{ anh: 'nguoi', canh: 100, x: 40, y: 30 }], (c) => c.drawImage('quay'));
+  } finally { if (cu === undefined) delete globalThis.document; else globalThis.document = cu; }
+  const xoa = viec.findIndex((v) => v[2] === 'quay');
+  assert.deepEqual(viec[xoa], ['giu', 'destination-out', 'quay']);
+  assert.deepEqual(viec[xoa - 1], ['giu', 'dat', 1, 0, 0, 1, -40, -30]);
+  assert.ok(xoa > viec.findIndex((v) => v[2] === 'nguoi') && xoa < viec.findIndex((v) => v[0] === 'den'));
+});

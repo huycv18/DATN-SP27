@@ -108,10 +108,11 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const tam = canh.map((entry) => ({ entry, box: khungHinh(entry, P), ten: entry.name.split('|').pop() }));
   const lop = (l) => tam.filter((d) => d.entry.room.lop === l);
   const co = tam.length > 0;
-  const veTam = ({ entry, box: b }) => {
+  const veLen = (v, { entry, box: b }) => {
     const k = cam.scale();
-    dan(g, entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
+    dan(v, entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
   };
+  const veTam = (d) => veLen(g, d);
   // Đèn cửa neo chỉ sáng khi dock đó có tàu.
   const coTau = (ten) => { const m = /neo[- ](\d)$/.exec(ten); return !m || !!t.docks[m[1] - 1].ship; };
   const noiSang = co ? anhSang?.chon(CANH_CANG, 'port', time, { cam }) : null;
@@ -225,7 +226,10 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   lop('L1').filter(gan).forEach(veTam);
   const den = lop('sang').filter((d) => coTau(d.ten));
   g.save();
-  giuNguoi(ctx, g, () => { g.globalCompositeOperation = 'lighter'; den.forEach(veTam); g.globalCompositeOperation = 'source-over'; });
+  // Quầy hay vách đứng trước người thì đèn của nó vẫn sáng đủ, không in hình người đang khuất.
+  const [sauNguoi, sauVat] = [P.depth(me.x, me.z), (d) => { const v = vatCua(d.entry.room.foot); return P.depth(v.x, v.z); }];
+  const khuat = (c) => { for (const d of lop('L1')) if (gan(d) || sauVat(d) < sauNguoi) veLen(c, d); };
+  giuNguoi(ctx, g, () => { g.globalCompositeOperation = 'lighter'; den.forEach(veTam); g.globalCompositeOperation = 'source-over'; }, false, [], khuat);
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
