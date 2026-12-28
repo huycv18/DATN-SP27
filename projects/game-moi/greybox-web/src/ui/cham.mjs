@@ -149,6 +149,13 @@ const KIEU = `
 @media (max-height:359px){.dt-muc{display:none}}
 /* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */
 .ui-goc.dt-may .ui-hud-man:not(.ui-tram):not(.ban-do)>:not(.ui-hud-vien):not(.ui-hud-goc),.ui-goc.dt-may .ui-tram .ui-phai .ui-nut{display:none}
+/* Mục tiêu còn một dòng, chạm mới bung. Thẻ ở trạm nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */
+.ui-goc.dt-may .ui-the-muc-tieu{pointer-events:auto;width:900px;min-height:var(--nut-cham);justify-content:center}
+.ui-goc.dt-may .ui-the-muc-tieu h2,.ui-goc.dt-may .ui-the-muc-tieu .ui-hang,.ui-goc.dt-may .ui-the-muc-tieu .ui-phu{font-size:calc(var(--nut-cham)*.28)}
+.ui-goc.dt-may .ui-the-muc-tieu:not(.mo) h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-goc.dt-may .ui-the-muc-tieu:not(.mo)>:not(h2){display:none}
+.dt .dt-muc{pointer-events:auto;min-height:32px}
+.dt .dt-muc:not(.mo){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 `;
 
 /** Dựng lớp chạm. Trả { capNhat(giay) } gọi mỗi khung hình. menu(): mã màn đang mở hoặc null. */
@@ -161,6 +168,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     daXin = true;
     doc.documentElement.requestFullscreen?.()?.catch?.(() => {});
   }, true);
+  cua.addEventListener('click', (e) => e.target.closest?.('.ui-the-muc-tieu,.dt-muc')?.classList.toggle('mo'));
   const [trai, phai, nutE] = [input.nguon(), input.nguon(), input.nguon()];
   phai.hut = hutCua(ctx);
 

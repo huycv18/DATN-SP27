@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gom đúng những file trang cần để đăng lên Artifact. Không sửa gì trong src/, chỉ đổi đường dẫn ở bản gom.
-//   node artifact/gom.mjs <thư mục ra> [--gio "HH:MM ngày D/M"]
+//   node artifact/gom.mjs <thư mục ra> [--gio "HH:MM ngày D/M"] [--nho <thư mục do art/C/31-hinh-dien-thoai/xuat_nho.py ra>]
 // Thư mục ra phải chưa có hoặc do chính script này tạo (có file .gom).
 // Chỉ gom theo danh sách cho phép, nên test/, md, phuc-vu.mjs không lọt vào.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
@@ -111,11 +111,29 @@ for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g)
 for (const [canh, hinh] of Object.entries(goiCanh)) ghi(`anh/canh/${canh}.json`, JSON.stringify(hinh));
 
 // Hình phủ nhân vật 3D và hình 2D dự phòng, tên cố định theo người và bộ đồ
-for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh|jonas|mei)-(ngoai|tram)(-2d)?\.webp$/.test(t))) {
+const nguoi = readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh|jonas|mei)-(ngoai|tram)(-2d)?\.webp$/.test(t));
+for (const p of nguoi) {
   mkdirSync(join(ra, 'anh/nhan-vat'), { recursive: true });
   copyFileSync(join(WEB, 'anh/nhan-vat', p), join(ra, 'anh/nhan-vat', p));
   file.push(`anh/nhan-vat/${p}`);
 }
+
+// Bộ hình nhẹ cho điện thoại (GD-151). Tranh màn vẫn lấy file của bản PC, nên tên tranh trong bảng nhẹ phải có sẵn trong bản gom.
+const coNho = process.argv.indexOf('--nho');
+if (coNho > 0) {
+  const { dongGoi } = await import('../../../../art/C/31-hinh-dien-thoai/goi.mjs');
+  const A = join(resolve(process.argv[coNho + 1]), 'anh');
+  const bangNho = JSON.parse(doc(A, 'bang-anh.json'));
+  for (const e of Object.values(bangNho.images)) if (typeof e.khop === 'string') e.khop = JSON.parse(doc(WEB, 'anh', e.khop));
+  delete bangNho.icons;
+  bangNho.giaoDien = bang.giaoDien;
+  const nho = dongGoi(bangNho, (ten) => (existsSync(join(A, ten)) ? readFileSync(join(A, ten)) : null), nguoi.map((t) => `nhan-vat/${t}`));
+  const thieu = Object.values(JSON.parse(nho.bangAnh).pictures ?? {}).filter((t) => !t.startsWith('data:') && !file.includes(`anh/${t}`));
+  if (thieu.length) throw new Error(`Bộ nhẹ trỏ tranh màn không có trong bản gom: ${thieu.join(', ')}`);
+  ghi('anh/nho/bang-anh.json', nho.bangAnh);
+  ghi('anh/nho/goi.json', JSON.stringify(Object.fromEntries(Object.entries(nho.goi).map(([k, g]) => [k, Object.keys(g)]))));
+  for (const [k, g] of Object.entries(nho.goi)) ghi(`anh/nho/${k}.json`, JSON.stringify(g));
+} else console.warn('Không có --nho: điện thoại sẽ đọc hình của bản PC.');
 
 // Tranh splash theo danh sách TRANH trong index.html. Bản mờ nhúng thẳng để có ngay ở khung đầu, lớp nét chép kèm.
 const vo = doc(WEB, 'index.html').replace(/'anh\/(splash\/[\w-]+-mo\.webp)'/g, (_, f) => `'${nhung(f)}'`);

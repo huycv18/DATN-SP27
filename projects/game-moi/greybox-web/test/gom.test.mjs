@@ -2,6 +2,8 @@
 import { test, assert, docJson } from './khung.mjs';
 import { rutGon } from '../artifact/rut-gon.mjs';
 import { gopTrung, gopNho, soatTrung, soatDen } from '../artifact/soat-hinh.mjs';
+import { dongGoi } from '../../../../art/C/31-hinh-dien-thoai/goi.mjs';
+import { taoGoiNho } from '../src/render/goi-nho.mjs';
 
 test('rút gọn mã: chạy ra cùng kết quả, giữ chuỗi, biểu thức chính quy và chỗ xuống dòng thay chấm phẩy', () => {
   const ma = `// chú thích
@@ -79,4 +81,16 @@ test('bảng hình đang có: gộp xong không còn hai tên một nội dung',
   const ten = [...new Set(bangAnh.match(/[^"\\:]+\.(?:png|webp|jpg)/g))].filter((t) => lay(nguon.get(t) ?? t));
   assert.ok(ten.length > 900);
   soatTrung(ten.map((t) => [t, lay(nguon.get(t) ?? t)]));
+});
+
+test('bộ hình nhẹ: mọi hình trong bảng gói ra đều đọc lại được từ đúng gói, mỗi gói tải một lần', async () => {
+  const { bangAnh, goi } = dongGoi(bang, (t) => doc(t) ?? Buffer.from(t), ['nhan-vat/viet-ngoai.webp'], { nguoi: ['nhan-vat/*'], canh: ['canh/*', 'thieu.webp'] });
+  const daTai = [];
+  const nho = taoGoiNho(Object.fromEntries(Object.entries(goi).map(([k, g]) => [k, Object.keys(g)])), async (ten) => { daTai.push(ten); return goi[ten.slice(4)]; });
+  assert.ok(nho.co);
+  for (const e of Object.values(JSON.parse(bangAnh).images)) assert.match(await nho.lay(e.file), /^data:image\/webp;base64,/);
+  assert.match(await nho.lay('nhan-vat/viet-ngoai.webp'), /^data:/);
+  assert.equal(daTai.at(-1), 'nho/nguoi');
+  assert.equal(nho.lay('the-novent-logo.png'), null);
+  assert.equal(taoGoiNho(null).co, false);
 });
