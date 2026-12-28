@@ -2,6 +2,7 @@
 // Không nút, không focus: đang bay thì phím vẫn lái người.
 import { el, panel, phim } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
+import { mayManCham } from '../../data/cai-dat.mjs';
 
 export const id = 'ban-do';
 
@@ -16,7 +17,8 @@ export function dung(mo) {
     khung,
     chan,
     el('h1', null, 'Bản đồ'),
-    el('div', 'ui-phu dong', [phim('M', 'Esc'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
+    // Màn chạm đóng bằng nút "Đóng bản đồ", chữ "Đóng" đứng một mình ở đây bấm không được.
+    el('div', 'ui-phu dong', mayManCham() ? mo.dangBay && 'Thời gian vẫn chạy' : [phim('M', 'Esc'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
     panel({
       ten: 'Chú giải',
       con: mo.chuGiai.map((c) => {

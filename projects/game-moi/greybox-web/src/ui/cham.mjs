@@ -257,7 +257,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const can = { trai: veCan(), phai: veCan() };
   const lop = el('div', 'dt', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, phanh, nutViec, tuChoi]);
   const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
-  const dongBanDo = nut('dong-ban-do', 'Đóng bản đồ', { bam: () => phim('KeyM') }); // World Map bản PC chỉ đóng bằng phím
+  // World Map bản PC chỉ đóng bằng phím. Gửi Esc: phím M bị ô phím "M" trên chính màn đó nuốt mất (lop.mjs).
+  const dongBanDo = nut('dong-ban-do', 'Đóng bản đồ', { bam: () => phim('Escape') });
   const ngoai = el('div', 'dt', [dongBanDo, xoay]);
   doc.body.append(lop, ngoai);
 

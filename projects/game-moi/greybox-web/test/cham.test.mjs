@@ -332,6 +332,11 @@ test('mở màn hay chuyển sang phím thì ẩn nút và nhả cần, nút ng�
     man = 'bando';
     t.cham.capNhat(1);
     assert.equal(tim(t.doc.body.con[1], 'dong-ban-do').hidden, false, 'bản đồ có nút đóng');
+    const phimRa = [];
+    t.cua.KeyboardEvent = class { constructor(type, o) { Object.assign(this, o, { type }); } };
+    t.doc.body.dispatchEvent = (e) => phimRa.push(`${e.type} ${e.code}`);
+    tim(t.doc.body.con[1], 'dong-ban-do').phat('pointerdown', { pointerId: 9 });
+    assert.deepEqual(phimRa, ['keydown Escape', 'keyup Escape']);
     man = 'tamdung';
     t.cham.capNhat(1);
     const r = t.doc_();
