@@ -29,6 +29,8 @@ export const CHU = {
   'tut.t26': 'Xem phần Mất để biết đã phí gì',
 };
 export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
+// Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4). {interact} lấy chữ của nút ngữ cảnh đang hiện.
+export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', brake: 'Phanh', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
 
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',

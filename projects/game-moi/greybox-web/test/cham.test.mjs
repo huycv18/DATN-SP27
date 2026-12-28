@@ -1,6 +1,8 @@
 // GD-151: cửa vào chung cho chuột phím, tay cầm, màn chạm (core/input.mjs) và phần chạm (ui/cham.mjs).
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, GOC } from './khung.mjs';
+import { tachChu } from '../src/ui/chi-dan.mjs';
+import { CHU, PHIM_CHAM } from '../src/data/chi-dan.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -75,6 +77,11 @@ test('không có ?cham=1 thì máy màn chạm ra như bản PC: không HUD ch�
   assert.deepEqual(trang.split('\n').filter((d) => /dvh|touch-action/.test(d) && !d.includes('html.cham') && !d.includes('/*')), []);
   const main = doc('src/main.mjs');
   for (const dong of ['cham: laCham', 'datManCham(laCham)', "classList.toggle('cham', laCham)", 'const cham = laCham ? taoCham(']) assert.ok(main.includes(dong), dong);
+});
+
+test('màn chạm: câu chỉ dẫn nào cũng ghi tên nút trên màn, không còn tên phím', () => {
+  assert.deepEqual(tachChu('tut.t04', PHIM_CHAM), [{ phim: 'Cần trái' }, ' để bay tới vòng sáng']);
+  for (const ma of Object.keys(CHU)) for (const t of tachChu(ma, PHIM_CHAM)) if (t.phim) assert.ok(Object.values(PHIM_CHAM).includes(t.phim), `${ma}: ${t.phim}`);
 });
 
 test('chạm không sinh chuột giả: không bắn, không đổi hướng ngắm', () => {

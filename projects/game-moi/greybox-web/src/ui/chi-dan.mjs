@@ -1,6 +1,6 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el, phim } from './bo.mjs';
-import { CHU, PHIM } from '../data/chi-dan.mjs';
+import { CHU, PHIM, PHIM_CHAM } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. */
@@ -22,10 +22,13 @@ export function taoThanh() {
     if (!mo) { cu = ''; return; }
     e.dataset.o = o;
     e.classList.toggle('canh', mo.canh);
-    const s = JSON.stringify([mo.ma, mo.phim]);
+    const trang = e.ownerDocument;
+    const phimO = !trang?.documentElement?.classList.contains('cham') ? mo.phim
+      : { ...mo.phim, ...PHIM_CHAM, interact: trang.querySelector('.dt .viec:not([hidden])')?.textContent || PHIM_CHAM.interact };
+    const s = JSON.stringify([mo.ma, phimO]);
     if (s === cu) return;
     cu = s;
-    e.replaceChildren(...tachChu(mo.ma, mo.phim).map((t) => (t.phim ? phim(t.phim) : el('span', null, t))));
+    e.replaceChildren(...tachChu(mo.ma, phimO).map((t) => (t.phim ? phim(t.phim) : el('span', null, t))));
   };
   return e;
 }
