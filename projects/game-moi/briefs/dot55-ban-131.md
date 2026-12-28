@@ -60,7 +60,7 @@ Hình: nhánh `origin/feature/artist`, `art/C/16-concept-art-v2/nhan-vat/chinh/`
 
 - Art Lead: đo góc trước, nghiêng, sau, bảng màu, ảnh mặt, chân dung thoại, hình màn Home và màn chọn nhân vật, đúng khuôn đã làm cho Việt và Niamh (`greybox-web/NHAN-VAT-3D.md`). Cỡ theo tờ của Thơ: Jonas 0,94 u, Mei 0,82 u.
 - Dev: dựng model three.js hai bộ đồ, thêm vào danh sách chọn nhân vật, chụp hình 2D dự phòng. Vùng va chạm và chỉ số giữ như nhau cho cả bốn, chỉ khác hình. Jonas to ngang nên kiểm lọt cửa, đứng cạnh máy, cầm vũ khí với tay.
-- Việt và Niamh **giữ hình đang có trong game**. Thơ cũng vừa vẽ mặt và tỷ lệ mới cho hai người này, Lead chưa chốt đổi.
+- Việt và Niamh **giữ hình đang có trong game**. Lead chốt 2026-12-28: "Giữ hình cũ". Jonas và Mei chỉnh nét, độ đậm, cỡ đầu cho khớp hai người này, không đổi thiết kế của Thơ.
 - Bộ nhớ: hình ban đêm đang 395 MB. Chỉ nạp người đang chơi, không nạp cả bốn.
 
 ## Phản diện
