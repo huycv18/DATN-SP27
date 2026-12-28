@@ -2,7 +2,7 @@
 // Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv. Nền và viền vùng báo đòn vẫn ở song.mjs.
 import { FLY, creatureHeight } from './song.mjs';
 import { createBossFeedback } from './nhac.mjs';
-import { GIAY_GUC } from './khop.mjs';
+import { GIAY_LOI_VO } from './khop.mjs';
 
 const TAU = Math.PI * 2;
 const NGUONG = [0.7, 0.3]; // phần HP đổi mức thương tích (combat-driftlife.md mục 7)
@@ -138,7 +138,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     if (chetCho && (chetCho.con -= dt) <= 0) { const { o } = chetCho; chetCho = null; vfx.phat('boss:death', 'BS-1', 'Core', { ...o, x: p.x, z: p.z }, o); }
     for (const f of v.fx) {
       const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
-      if (f.kind === 'death') { chetCho = { o, con: GIAY_GUC }; continue; } // mảnh bung đúng lúc đổi sang xác
+      if (f.kind === 'death') { chetCho = { o, con: GIAY_LOI_VO }; continue; } // mảnh bung lúc lõi vỡ
       vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o, f.kind === 'break' ? { img: khucDut() } : undefined); // tia văng về phía người bắn
     }
     const san = { x: b.x, z: b.z, h: 0.1 };

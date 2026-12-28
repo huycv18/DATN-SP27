@@ -92,16 +92,35 @@ const MO_VO = { voT: [-6, -0.75], voP: [6, -0.8], dau: -8, c1Goc: -28, c2Goc: 18
 const KHUNG = { than: -10, voT: [-10, -0.85], voP: [10, -0.9], dau: 14, dot1: 16, c1Goc: 30, c1Khuyu: 20, c2Khuyu: -14, c3Khuyu: -10, duoi1: 20, duoi2: 24, duoi3: 26 };
 const LOI = ['khoang', 'loi', 'nut1'];
 const LAO_VOT = { ...LAO_P2, than: 28, duoi1: -32, duoi2: -34, duoi3: -26, c1Goc: 50, c2Goc: 46, c3Goc: 44 };
-// Vỡ tổ và chết (Art, soi bản 132): dựng bằng chính tấm pha 2, không thay cả con bằng một tranh đứng im.
+// Vỡ tổ và chết (Art soi bản 132, GDM chốt): dựng bằng bộ phận hai pha, không thay cả con bằng một tranh đứng im.
 const GAM_P2 = { than: -16, dau: -14, dot1: -14, duoi1: -22, duoi2: -26, duoi3: -30, c1Goc: -40, c1Khuyu: -24, c2Goc: 34, c2Khuyu: 20, c3Goc: -36, c3Khuyu: -24 };
 const GAM_VOT = { than: -18, dau: -16, dot1: -16, duoi1: -25, duoi2: -30, duoi3: -34, c1Goc: -42, c1Khuyu: -28, c2Goc: 39, c2Khuyu: 23, c3Goc: -41, c3Khuyu: -28 };
 const CHET = [...LOI, 'nut1', 'nut2', 'nut3'];
-export const GIAY_GUC = 0.55; // hất lên, giữ, gục rồi mới đổi sang xác
+export const GIAY_CHET = 1.5; // khựng, vỏ bung, lõi vỡ, rũ từ đầu tới đuôi rồi mới thành xác
+export const GIAY_LOI_VO = 0.6;
+// Tổ: đầu ngửa gầm rồi ba khúc thân nới ra từng khúc.
+const NGUA = { dau: [-20, 1.06, -8, -55], rangNgoai: [-8, 1.14], rangTrong: [12, 1.15], cut: -30 };
+const NGUA_T = { ...NGUA, dau: [20, -1.06, 22, -55] };
+const NOI1 = { khucGiua: [-14, 1.05, -22, -16] };
+const NOI2 = { ...NOI1, khucPhai: [14, 1.05, 24, -10] };
+const NOI3 = { ...NOI2, khucDuoi: [-10, 1.04, 0, 22], khucSau: [8, 1.03, 8, -16] };
+const toTu = (ngua) => ({
+  vo: { giay: 0.25, tienDo: true, moc: [{ ...ngua, rangNgoai: [-10, 1.15] }, ngua] },
+  noi: { giay: 0.7, tienDo: true, moc: [ngua, { ...ngua, ...NOI1 }, { ...ngua, ...NOI2 }, { ...ngua, ...NOI3 }] },
+});
+const [TO, TO_T] = [toTu(NGUA), toTu(NGUA_T)];
+Object.assign(P1, { vo: TO.vo, noi: TO.noi, voT: TO_T.vo, noiT: TO_T.noi });
+// Chết: khựng, bung hết vỏ, rồi rũ dần từ đầu tới đuôi.
+const VO_BUNG = { ...KHUNG, than: -14, dau: -18, voT: [-27, 1.12], voP: [27, 1.12], c1Goc: -40, c2Goc: 30, c3Goc: -34, duoi1: -20, duoi2: -26, duoi3: -30 };
+const RU1 = { ...VO_BUNG, dau: 34, than: 8 };
+const RU2 = { ...RU1, than: 30, c1Goc: 50, c1Khuyu: 40, c2Goc: 30, c3Goc: 44 };
+const RU3 = { ...RU2, dot1: -10, duoi1: 24 };
+const RU4 = { ...RU3, duoi2: 30, duoi3: 30 };
 const P2 = {
-  da: { giay: 1, moc: [{ ...LAY_DA, duoi3: 34 }] },
   gam: { giay: 0.18, tienDo: true, moc: [GAM_VOT, GAM_P2] },
-  hat: { giay: 1, moc: [{ ...KHUNG, than: -24, dau: -20, c1Goc: -40, c2Goc: 30, c3Goc: -34, duoi1: -20, duoi2: -26, duoi3: -30 }], hien: CHET },
-  guc: { giay: 1, moc: [{ ...KHUNG, than: 30, dau: 34, c1Goc: 50, c1Khuyu: 40, c2Goc: 30, c3Goc: 44, dot1: -10, duoi1: -24, duoi2: -30, duoi3: -30 }], hien: CHET },
+  sung: { giay: 1, moc: [KHUNG], hien: CHET },
+  bung: { giay: 1, moc: [VO_BUNG], hien: CHET },
+  ru: { giay: 0.9, tienDo: true, moc: [VO_BUNG, RU1, RU2, RU3, RU4], hien: CHET },
   troi: { giay: 1.2, moc: [LEN_P2, XUONG_P2] },
   bao: { giay: 1, tienDo: true, moc: [nua(LAY_DA), { ...LAY_DA, duoi3: 34 }] },
   lao: { giay: 0.25, tienDo: true, moc: [LAO_VOT, LAO_P2] },
@@ -141,11 +160,14 @@ DANG['DL-G05'] = {
 export const LE_RIENG = { 'DL-G05': [440, 130] };
 
 
-/** Tấm khớp và dáng của Scrapmaw. trai: đang quay sang trái màn hình. trung: neo vừa bị bắn. */
-export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity, doi = 0 } = {}) {
+/** Tấm khớp và dáng của Scrapmaw. trai: đang quay sang trái màn hình. trung: neo vừa bị bắn. doi: giây từ lúc đổi trạng thái. tam: ép tấm lúc mờ chéo. */
+export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity, doi = 0, tam } = {}) {
   const phase = don?.phase;
-  if (state === 'transition') return ['BS-1-p2', doi < 0.12 ? 'da' : doi < 1.35 ? 'gam' : doi < 1.6 ? 'da' : 'lao'];
-  if (state === 'dead') return ['BS-1-p2', doi < 0.25 ? 'hat' : 'guc'];
+  if (state === 'transition') {
+    if ((tam ?? (doi < 1.2 ? 'p1' : 'p2')) === 'p2') return ['BS-1-p2', doi < 1.35 ? 'gam' : 'lao'];
+    return ['BS-1-p1', `${doi < 0.5 ? 'vo' : 'noi'}${trai ? 'T' : ''}`];
+  }
+  if (state === 'dead') return ['BS-1-p2', doi < 0.3 ? 'sung' : doi < GIAY_LOI_VO ? 'bung' : 'ru'];
   if (state === 'p2') return ['BS-1-p2', staggered ? 'khung' : exposed ? 'mo' : phase === 'telegraph' ? 'bao' : phase === 'active' ? 'lao' : 'troi'];
   if (trung) return ['BS-1-p1', 'trung'];
   if (quay < 0.18) return ['BS-1-p1', (quay < 0.09 ? !trai : trai) ? 'quayT' : 'quay'];
@@ -181,8 +203,8 @@ export function gocCua(ma, dang, pha) {
 export function giayNoi(tu, toi) {
   if (toi === 'trung') return 0.04;
   if (toi === 'gam') return 0.08;
-  if (toi === 'hat') return 0.1;
-  if (toi === 'guc') return 0.3;
+  if (toi.startsWith('vo') || toi === 'sung') return 0.1;
+  if (toi === 'bung') return 0.08;
   if (toi.startsWith('bao')) return 0.12;
   if (toi.startsWith('danh') || toi === 'lao') return 0.05;
   if (toi === 'mo') return 0.18;

@@ -678,8 +678,6 @@ test('Scrapmaw chết: boss:down, mở D3, loot nhặt tay có SMP-191, chuyến
   const door = () => w.ctx.map.doors.find((d) => d.id === 'D3');
   const node = (id) => w.ctx.map.nodes.find((n) => n.id === id);
   assert.equal(door().open, true);
-  assert.equal(node('BS-1:LOOT'), undefined, 'thân còn đang gục, chưa rơi đồ');
-  w.run(0.6);
   assert.equal(node('BS-1:LOOT').kind, 'Loose');
   assert.deepEqual(node('BS-1:LOOT').loot.map((l) => [l.itemId, l.qty].join(' ')).sort(), ['RES-101 6', 'RES-104 2', 'SMP-191 1']);
   assert.equal(node('BOX-C6').contentId, 'SLV-112');

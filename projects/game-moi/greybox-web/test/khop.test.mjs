@@ -20,7 +20,7 @@ test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch g�
     assert.ok(existsSync(new URL(`anh/${rig.anh}`, WEB)), rig.anh);
     const bp = new Map(rig.boPhan.map((b) => [b.ten, b]));
     for (const [dang, d] of Object.entries(ds)) {
-      if (dang === 'hat' || dang === 'guc') continue; // dáng chết Art cho quá tầm khớp
+      if (['bung', 'ru'].includes(dang) || /^(vo|noi)T?$/.test(dang)) continue; // vỡ tổ và chết cho quá tầm khớp
       for (let i = 0; i < SO_KHUNG; i++) {
         for (const [ten, so] of Object.entries(gocKhung(d, i))) {
           const b = bp.get(ten);
@@ -131,9 +131,15 @@ test('nối dáng: đầu quay mặt thì độ co nhảy thẳng, góc vẫn tr
   assert.notEqual(themGoc(gocCua('BS-1-p1', 'bao', 1), 'BS-1-p1', { tho: 1 }).dau[3], y[2]);
 });
 
-test('vỡ tổ và chết: theo giờ của Art, dùng tấm pha 2, đổi xác sau khi gục', () => {
-  const trum = (state, doi) => dangTrum({ state }, null, { doi });
-  assert.deepEqual([0, 0.2, 1, 1.4, 1.8].map((s) => trum('transition', s)[1]), ['da', 'gam', 'gam', 'da', 'lao']);
-  assert.deepEqual([0, 0.3].map((s) => trum('dead', s)[1]), ['hat', 'guc']);
-  for (const s of ['transition', 'dead']) assert.equal(trum(s, 0)[0], 'BS-1-p2');
+test('vỡ tổ và chết: theo giờ GDM chốt, dùng bộ phận hai pha, chết 1,5 giây', () => {
+  const trum = (state, doi, them) => dangTrum({ state }, null, { doi, ...them }).join(' ');
+  assert.deepEqual([0, 0.8, 1.25, 1.8].map((s) => trum('transition', s)), ['BS-1-p1 vo', 'BS-1-p1 noi', 'BS-1-p2 gam', 'BS-1-p2 lao']);
+  assert.equal(trum('transition', 1.25, { tam: 'p1', trai: true }), 'BS-1-p1 noiT');
+  assert.deepEqual([0, 0.4, 1].map((s) => trum('dead', s)), ['BS-1-p2 sung', 'BS-1-p2 bung', 'BS-1-p2 ru']);
+  const [som, cuoi] = [gocCua('BS-1-p2', 'ru', 0.25), gocCua('BS-1-p2', 'ru', 1)];
+  assert.ok(som.dau[0] > 20 && som.duoi3[0] < 0 && cuoi.duoi3[0] > 0, 'đầu rũ trước, đuôi rũ sau');
+  for (const [ma, dang] of [['BS-1-p1', 'vo'], ['BS-1-p1', 'noiT']]) {
+    const ten = new Set(rigCua(ma).boPhan.map((b) => b.ten));
+    for (const bp of Object.keys(gocCua(ma, dang, 1)).filter((k) => !k.endsWith('Dai'))) assert.ok(ten.has(bp), `${ma} ${dang}: không có ${bp}`);
+  }
 });

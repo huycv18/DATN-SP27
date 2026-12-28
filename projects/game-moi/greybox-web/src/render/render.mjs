@@ -37,7 +37,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
-import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, GIAY_GUC, LE_RIENG } from './khop.mjs';
+import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, GIAY_CHET, LE_RIENG } from './khop.mjs';
 import { DON_TAY, daiTay, daiTrongPhong, veTay } from './tay.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
@@ -281,7 +281,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const noiCu = new Map(); // id sinh vật -> trạng thái nối dáng
   const dutLuc = new Map(); // id neo -> lúc đứt
   let thanCu = null; // thân Scrapmaw lần vẽ cuối, để còn hình lúc gục
-  const nhayXuong = (time) => Math.max(0, Math.min(1, (time - bossCu.luc - 1.6) / 0.4));
+  // Vỡ tổ: giây 1,2 tới 2 trượt khỏi trụ, cỡ thu dần. Đầu pha 1 to hơn đầu pha 2 chừng 1,66 lần.
+  const truot = (time) => { const k = Math.max(0, Math.min(1, (time - bossCu.luc - 1.2) / 0.8)); return k * k * (3 - 2 * k); };
   // Giờ lấy đà của từng đòn (bảng của Dev 3, GD-148): view đòn không mang theo.
   const GIAY_BAO = { scrapmaw_stab: 1, scrapmaw_sweep_near: 1.3, scrapmaw_whip: 1.1, scrapmaw_charge_long: 1, scrapmaw_charge_repeat: 1, scrapmaw_tail: 1 };
   let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
@@ -791,10 +792,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (cr.part === 'anchor') neoLuc = time;
       }
       const t = time - (mauCu.get(cr.id).luc);
-      // Scrapmaw thở nhẹ. Lúc vỡ tổ to 1,35, thu về 1 trong đoạn nhảy xuống.
-      const to = ctx.boss?.state === 'transition' ? 1.35 - 0.35 * nhayXuong(time) : 1;
+      // Scrapmaw thở nhẹ.
       const tho = giamChuyenDong() ? 0 : Math.sin(time * 2) * 0.012;
-      const boss = { dx: 0, dy: 0, xoay: 0, sx: to, sy: to + tho, uon: 0, pha: 0 };
+      const boss = { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1 + tho, uon: 0, pha: 0 };
       let nhip = cr.part === 'body' ? boss : cr.part ? null : nhipCon(cr, t);
       if (cr.part === 'anchor' && cr.hp > 0 && !giamChuyenDong()) { // xúc tu căng: rung mạnh dần khi neo sắp vỡ, giật khi trúng
         const giat = t >= 0 && t < 0.35 ? 1 - t / 0.35 : 0;
@@ -840,35 +840,44 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return [() => veTay(g, a, b, 0.9 * PX_PER_U * cam.scale(), ong.img, dau.img)];
       });
     };
-    const addCreature = (goc) => {
-      // Vỡ tổ: nhấc lên trước trụ lõi, rồi nhảy xuống chỗ đứng đầu pha 2 (2,6 u về phía cửa).
+    const addCreature = (goc, tam, alpha = 1) => {
       const vo = goc.part === 'body' && ctx.boss?.state === 'transition';
-      const k = vo ? nhayXuong(time) : 0;
-      const cr = vo ? { ...goc, x: goc.x - 1.2 - 1.4 * k, z: goc.z - 1.2 * (1 - k) } : goc;
+      if (vo && !tam) { // 0,15 giây mờ chéo giữa hai tấm, lúc thân đang động
+        const doi = time - bossCu.luc;
+        if (doi >= 1.2 && doi < 1.35) { const k = (doi - 1.2) / 0.15; addCreature(goc, 'p1', 1 - k); addCreature(goc, 'p2', k); return; }
+        tam = doi < 1.2 ? 'p1' : 'p2';
+      }
+      // Tấm pha 2 đứng trước trụ lõi rồi trượt tới chỗ đứng đầu pha 2 (2,6 u về phía cửa).
+      const k = vo ? truot(time) : 0;
+      const cr = vo && tam === 'p2' ? { ...goc, x: goc.x - 0.6 - 2 * k, z: goc.z - 0.6 * (1 - k) } : goc;
       if (goc.part === 'body' && ctx.boss?.state !== 'dead') thanCu = goc;
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
-      const poly = around(cr.x, cr.z, vo ? 0.6 : cr.radius); // chân nhỏ lại để xếp hẳn trước trụ
+      const poly = around(cr.x, cr.z, vo && tam === 'p2' ? 0.6 : cr.radius); // chân nhỏ lại để xếp hẳn trước trụ
       const h = creatureHeight(cr) + FLY;
       const dang = poseOf(cr, keys);
       const rig = khopCua(cr);
       const song = songOf(cr, dang);
+      if (vo && tam === 'p2') { const to = 1.66 - 0.66 * k; song.sx *= to; song.sy *= to; }
       if (rig && cr.part === 'body') {
         const a = cr.attack;
         const goc = a ? (a.dirDeg * Math.PI) / 180 : pl ? Math.atan2(pl.z - cr.z, pl.x - cr.x) : Math.PI;
         const ben = P.side(Math.cos(goc), Math.sin(goc));
-        if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0 && time - quayLuc >= 0.35 && !ctx.boss.exposed) { trumTrai = ben < 0; quayLuc = time; }
+        if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0 && time - quayLuc >= 0.4 && !ctx.boss.exposed) { trumTrai = ben < 0; quayLuc = time; }
         const tu = time - neoLuc;
         const doi = time - bossCu.luc; // giây từ lúc đổi trạng thái trùm
-        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc, doi });
+        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc, doi, tam });
         const { giay, motLan, tienDo } = DANG[ma][d];
         const giam = giamChuyenDong();
         // Lấy đà và đánh chạy theo giờ của đòn, dáng khác theo đồng hồ chung. Giảm chuyển động vẫn giữ lấy đà và đánh vì đó là thông tin né.
-        const pha = d === 'gam' ? (doi - 0.12) / giay : ctx.boss.state === 'transition' && d === 'lao' ? (doi - 1.6) / giay
+        const tuLuc = d.startsWith('vo') ? 0 : d.startsWith('noi') ? 0.5 : d === 'gam' ? 1.2 : d === 'ru' ? 0.6 : ctx.boss.state === 'transition' ? 1.35 : null; // dáng chạy theo giờ vỡ tổ, chết
+        const pha = tienDo && tuLuc !== null ? (doi - tuLuc) / giay
           : tienDo && a ? a.t / (d.startsWith('bao') ? (GIAY_BAO[a.name] ?? 1) : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
-        const nho = noiCu.get(cr.id) ?? noiCu.set(cr.id, {}).get(cr.id);
+        const khoa = tam ? `${cr.id}:${tam}` : cr.id; // lúc mờ chéo hai tấm nối dáng riêng
+        const nho = noiCu.get(khoa) ?? noiCu.set(khoa, {}).get(khoa);
+        if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
         const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
-        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
-        song.khop = { trum: true, ma, dang: d, pha, goc: goc1, hien: nho.hien };
+        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' || d === 'sung' || d.startsWith('vo') ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
+        song.khop = { trum: true, ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
           const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
@@ -887,8 +896,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (!song.khop.trum) khopVe.bo(rig, cr.id);
       }
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: !rig ? dang : cr.part !== 'body' ? null : ctx.boss.state === 'p2' ? 'p2' : 'p1',
-        song,
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: !rig ? dang : cr.part !== 'body' ? null : song.khop.ma === 'BS-1-p2' ? 'p2' : 'p1',
+        song, alpha,
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       const tay = cr.part === 'body' && look.image ? tayCua(cam, cr) : null;
@@ -938,7 +947,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (coBoss) {
       for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, {}, 'broken');
       if (ctx.boss.state === 'dead' && bossCu.thay) {
-        if (time - bossCu.luc < GIAY_GUC && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
+        if (time - bossCu.luc < GIAY_CHET && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
         else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true }, 'dead');
       }
     }
