@@ -51,6 +51,28 @@ Ba trường thêm:
 - Vết nứt lõi: `nut1`, `nut2`, `nut3` là con của `loi`, mặc định ẩn, bật cộng dồn mỗi nấc một lớp.
 - Vỏ văng và mảnh lõi lúc chết: dùng `voP` và `loi` thu nhỏ.
 
+**Lúc chuyển pha và lúc chết (soi clip bản 132, 29/12).** Bỏ hai chỗ đang thay cả con bằng một tranh đứng im. Dùng luôn tấm khớp `BS-1-p2`, không cần hình mới. Ảnh: `art/C/30-khop-sinh-vat/soi-scrapmaw-2.jpg`. Các dáng này mới ghép tĩnh, chưa chạy trong game.
+
+Tranh `BS-1_transition` có cái đầu to gấp 1,84 lần đầu ở pha 2, nên hết 2 giây là trùm nhỏ lại đột ngột. Mã đang bù 1,29 lần, chưa đủ.
+
+| Giây từ lúc vỡ tổ | Dáng | Cỡ | Vị trí |
+|---|---|---|---|
+| 0 tới 0,12 | Chớp cam như hiện tại, bên dưới đã là dáng lấy đà của pha 2 (thân co) | 1,35 | Trước trụ lõi, nhấc 0,8 u |
+| 0,12 tới 0,3 | Bung sang dáng gầm, vượt đà 15% rồi về | 1,35 | Như trên |
+| 0,3 tới 1,35 | Gầm: run như cuối lúc lấy đà, đuôi quật qua lại 10 độ | 1,35 | Như trên |
+| 1,35 tới 1,6 | Lấy đà | 1,35 | Như trên |
+| 1,6 tới 2 | Nhảy xuống bằng dáng lao | 1,35 về 1 | Bay tới chỗ đứng đầu pha 2, chạm sàn đúng giây thứ 2 |
+
+| Dáng mới | Góc |
+|---|---|
+| Gầm | than -16, dau -14, dot1 -14, duoi1 -22, duoi2 -26, duoi3 -30, c1Goc -40, c1Khuyu -24, c2Goc 34, c2Khuyu 20, c3Goc -36, c3Khuyu -24 |
+| Chết, hất lên | Như dáng khựng, đổi than -24, dau -20, c1Goc -40, c2Goc 30, c3Goc -34, duoi1 -20, duoi2 -26, duoi3 -30 |
+| Chết, gục | Như dáng khựng, đổi than 30, dau 34, c1Goc 50, c1Khuyu 40, c2Goc 30, c3Goc 44, dot1 -10, duoi1 -24, duoi2 -30, duoi3 -30 |
+
+Lúc chết: hất lên 0,1 giây, giữ 0,15, gục 0,3, rồi đổi sang tranh xác `BS-1_dead` đúng lúc mảnh vỡ bung. Nhãn Nhặt hiện sau khi đã đổi sang xác.
+
+**Trùm sát vách nam.** Càng được chìa qua mép vách thấp. Đồ thấp đặt sát vách đó (ống, hộp, bình) cũng vẽ dưới trùm, để cả con nằm chung một lớp.
+
 ## Dáng cảnh giác dùng chung ảnh
 
 `DL-G01-alert.json`, `DL-G02-alert.json`, `DL-G04-alert.json` trỏ cùng ảnh gom với dáng nghỉ, thêm `nghi` là góc đứng yên của từng bộ phận. Dáng bỏ chạy của Driftmoth và Skitter Ray khép hẳn cánh, dựng từ bộ phận không giống tranh, nên giữ tấm cũ hoặc dùng dáng nghỉ đập cánh nhanh. Arc Eel cảnh giác khác màu, chưa có ảnh gom riêng.
