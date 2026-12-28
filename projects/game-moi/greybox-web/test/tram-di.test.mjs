@@ -176,6 +176,8 @@ test('bấm chuột vào phòng thì tự đi, bấm W A S D thì bỏ đường
   assert.deepEqual([ctx.tram.dich, ctx.tram.duong.length], [null, 0]);
   buoc(ctx, { ...bam(1700, 950), fire: true });
   assert.equal(ctx.tram.dich, null);
+  // Bấm đúng chỗ E của phòng nào cũng tới phòng đó, kể cả Cảng có chỗ E ngoài vòng tường.
+  for (const id of PHONG) { buoc(ctx, bam(...tram.PHONG[id].e)); assert.equal(ctx.tram.tro, id); }
 });
 
 test('cảng đã sửa: bấm E ở cửa mới vào, đi ngang không tự vào. Từ cảng về đứng ở cửa cảng', () => {

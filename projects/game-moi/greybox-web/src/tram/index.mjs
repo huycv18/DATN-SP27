@@ -406,7 +406,7 @@ export function step(ctx, dt) {
     const p = sangTranh(t.cam.toWorld(s.x, s.y));
     // Bảng tên phòng bấm được như nóc phòng: phòng ngoài khung chỉ còn bảng ghim ở mép màn.
     const bang = ctx.render?.tramBang?.find((b) => s.x >= b.x0 && s.x <= b.x1 && s.y >= b.y0 && s.y <= b.y1);
-    t.tro = bang?.id ?? phongTai(p.x, p.y);
+    t.tro = bang?.id ?? phongTai(p.x, p.y) ?? MA.find((id) => xa(p.x, p.y, ...PHONG[id].e) <= TAM) ?? null; // chỗ E của Cảng ở hành lang nối, ngoài mọi vòng tường
     if (input.fire && t.tro) toiPhong(ctx, t.tro);
   }
 
