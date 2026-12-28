@@ -74,7 +74,7 @@ export function createAmThanh(ctx, {
       bamCho = null;
     }));
   }
-  const CU_CHI = ['pointerdown', 'keydown'];
+  const CU_CHI = ['pointerdown', 'pointerup', 'keydown']; // ngón tay: trình duyệt chỉ cho mở tiếng ở pointerup
   const mo = () => {
     if (ac) { if (ac.state === 'suspended' && !doc?.hidden) ac.resume(); return; }
     xongMo = moRa().catch((err) => console.warn(`Không mở được âm thanh: ${err.message}`));

@@ -3,7 +3,7 @@
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
-import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo } from '../../data/cai-dat.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 
 export const id = 'cai-dat';
@@ -57,6 +57,9 @@ const TRANG = [
   { ten: 'Điều khiển', bangPhim: true, muc: [
     { id: 'giu', ten: 'Khi khoan, bắt, mở', gia: giuHayBam, md: MAC_DINH.giuBam, ds: [['giu', 'Giữ phím'], ['bam', 'Bấm phím']], dat: dat('giuBam'),
       ta: 'Đổi sang Bấm phím: bấm một lần để làm, bấm lần nữa để dừng.' },
+    // shortcut: đổi xong phải mở lại trang, đổi nóng được khi HUD chạm gỡ ra lắp vào được.
+    { id: 'cham', ten: 'Điều khiển chạm', gia: dieuKhienCham, md: MAC_DINH.dieuKhienCham, ds: [['tu', 'Tự động'], ['bat', 'Bật'], ['tat', 'Tắt']], dat: dat('dieuKhienCham'),
+      ta: 'Cần và nút trên màn cảm ứng. Đổi xong mở lại trang.' },
   ] },
   { ten: 'Hỗ trợ', muc: [
     { id: 'goi-y', ten: 'Gợi ý cho người mới', gia: goiY, md: MAC_DINH.goiY, ds: TAT_BAT, dat: dat('goiY'),

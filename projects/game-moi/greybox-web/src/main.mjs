@@ -12,7 +12,7 @@ import { createNhip } from './core/nhip-khung.mjs';
 import { createNoiSuy } from './core/noi-suy.mjs';
 import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
-import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, napCaiDat, dieuKhienCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan, hinhMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
@@ -83,8 +83,9 @@ async function main() {
   };
   ctx.render.canvas = canvas;
   ctx.render.toCanvas = toCanvas;
-  // Mọi nhánh cho điện thoại đi qua cờ này (?cham=1). Tay cầm không thuộc cờ.
-  const laCham = laManCham(query);
+  // Mọi nhánh cho điện thoại đi qua cờ này. Tay cầm không thuộc cờ.
+  try { napCaiDat(window.localStorage); } catch { /* bị chặn: dùng mặc định */ }
+  const laCham = laManCham(query, window, dieuKhienCham());
   const input = createInput(window, { toCanvas, canvas, cham: laCham });
   input.datHutTay(hutCua(ctx, HUT_TAY));
   datManCham(laCham);
