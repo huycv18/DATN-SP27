@@ -18,7 +18,7 @@ export const TEN = { viet: 'Việt', niamh: 'Niamh', jonas: 'Jonas', mei: 'Mei' 
 const NUA_TRON = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NUA_SUNG = 1.1; // đang cầm vũ khí 3D thì nới ra cho đủ nòng
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
-export const XUONG_MAC_DINH = ['viet']; // ai dùng bản có xương khi không ghi gì trên địa chỉ trang. Để trống là cả nhóm về bộ khớp cũ
+export const XUONG_MAC_DINH = []; // ai dùng bản có xương khi không ghi gì trên địa chỉ trang. Để trống là cả nhóm về bộ khớp cũ
 const RAD = Math.PI / 180;
 
 /** Trình duyệt có vẽ bằng card đồ họa không. Tắt tăng tốc phần cứng hay chỉ có WebGL giả bằng CPU thì là không. */
