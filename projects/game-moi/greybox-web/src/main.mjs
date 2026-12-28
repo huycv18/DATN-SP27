@@ -307,7 +307,8 @@ async function main() {
 
   // Hạ độ nét chỉ đụng khung vẽ cảnh, chữ và nút là DOM nên vẫn nét. Người chơi tự chọn mức thì không tự đổi.
   const datNet = (net) => { const w = Math.round(SCREEN_W * net); if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round(SCREEN_H * net); } };
-  const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { cac: NAC_CPU, dau: 1 } : undefined);
+  // Điện thoại đứng ở 1440 (nấc 1), máy đang đo khỏe hơn điện thoại thật nhiều (GD-151).
+  const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { cac: NAC_CPU, dau: 1 } : laCham ? { dau: 1, san: 1 } : undefined);
 
   let noiCu = {};
   const nhip = createNhip(tocDo);
@@ -319,7 +320,7 @@ async function main() {
     noiCu = { map: ctx.map, where: ctx.game?.where };
     const nap = doiNoi || nong.dangCho() > 0;
     if (!nhip.toi(now, nap)) { requestAnimationFrame(frame); return; }
-    if (tuChonMuc()) datNet(mayCham() && chatLuong() === 'nhe' ? 0.5 : 1); else tuHa(now - last, nap);
+    if (tuChonMuc()) datNet(chatLuong() !== 'nhe' ? 1 : mayCham() ? 0.5 : laCham ? 0.75 : 1); else tuHa(now - last, nap);
     const seconds = Math.min(0.25, (now - last) / 1000);
     last = now;
     try {
