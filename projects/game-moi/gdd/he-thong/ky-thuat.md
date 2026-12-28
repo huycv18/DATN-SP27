@@ -295,7 +295,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
    - Điều khiển theo trục màn: phím phải đi (+X, -Z), phím lên đi (+X, +Z), đã chuẩn hóa. Chi tiết ở [nguoi-choi.md](nguoi-choi.md) 2.7b.
    - Bay dọc màn trông chậm hơn bay ngang khoảng 0,71 lần vì mặt phẳng nghiêng. Không bù tốc độ, để khoảng cách giữ đúng u.
     - Đang cầm súng tầm trên 10 u (Plasma Rifle) và ngắm gần mép màn thì camera trượt về phía con trỏ, vừa đủ để điểm cuối tầm cộng 0,7 u nằm trong khung, tối đa 4 u. Tầm 11 u thì trượt 3,64 u khi ngắm lên hoặc xuống, 1,57 u khi ngắm sang ngang (PROPOSED). Tính theo vị trí con trỏ trên màn, không theo khoảng cách từ người tới con trỏ, nếu không camera sẽ nhảy thay vì trượt. Buông ra thì trượt về.
-    - Trạm Ember và Station Cinder cũng dùng size 5,7, riêng phòng nhỏ của trạm dùng 5,1 (PROPOSED). Cảng giữ size 6,5 để ba tàu vừa một màn.
+    - Trạm Ember và Station Cinder cũng dùng size 5,7 ở mọi phòng, không đổi cỡ khi qua cửa (PROTOTYPE, từ bản 133, GD-146). Cảng chỉ đổi sang 6,5 khi phiên bán bắt đầu, để ba tàu vừa một màn. Trận Scrapmaw dùng 6 (PROPOSED, GD-148).
 36. **Sprite đứng:** NPC, thương nhân, Driftlife, Scrapmaw, vật nhặt, tàu, máy là sprite quay cùng góc camera nên không méo, cao h u ra h x 95 px trên màn. Pivot ở chân. Hitbox, tầm và vùng báo đòn tính theo điểm chân trên XZ. Vật cứng (xác tàu, vỏ, băng) vẽ thấy mặt trên và hai mặt bên, cao h u ra h x 67 px trên màn.
 36b. **Bóng theo khoảng cách:** công thức ở [do-sau-thi-giac.md](do-sau-thi-giac.md) mục 4.3. Cách làm:
    - Mỗi vật ở L1 bắn một tia thẳng xuống mỗi khung, chỉ nhìn layer riêng `MatNhanBong` (trigger của mảnh L2, L3). Mặt đầu tiên trong 5 u là mặt nhận, đặt một quad bóng ở đó.
