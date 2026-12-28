@@ -194,6 +194,18 @@
    "h": 56,
    "dung": "Ngách 10, đang đóng"
   },
+  "map-minh-jonas": {
+   "file": "ui/dau/map-minh-jonas.webp",
+   "w": 64,
+   "h": 64,
+   "dung": "Mình, bản Jonas. Không xoay"
+  },
+  "map-minh-mei": {
+   "file": "ui/dau/map-minh-mei.webp",
+   "w": 64,
+   "h": 64,
+   "dung": "Mình, bản Mei. Không xoay"
+  },
   "suong-nen": {
    "file": "ui/dau/suong-nen.webp",
    "w": 1472,

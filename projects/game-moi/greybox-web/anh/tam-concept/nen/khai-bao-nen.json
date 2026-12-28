@@ -45,6 +45,11 @@
     841
    ],
    "nguon": "nhan-vat/chinh/gen/niamh-ngoai-bay-2.png"
+  },
+  "nen-home-jonas": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-jonas.webp",
+   "nguon": "nhan-vat/chinh/bay-jonas-v2.png"
   }
  }
 }

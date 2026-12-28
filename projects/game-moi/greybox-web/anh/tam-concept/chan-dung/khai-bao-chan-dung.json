@@ -181,6 +181,13 @@
    "nguoi": "niamh",
    "state": "ngac_nhien",
    "nguon": "nhan-vat/chinh/gen/niamh-mat4b-1.png"
+  },
+  "jonas_binh_thuong": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/jonas_binh_thuong.webp",
+   "nguoi": "jonas",
+   "state": "binh_thuong",
+   "nguon": "nhan-vat/chinh/jonas-hai-bo-v6.png"
   }
  }
 }

@@ -283,6 +283,17 @@ def khop(q, x, y, W, H):
     return (q.crop(o), (max(0, x), max(0, y))) if o[2] > o[0] and o[3] > o[1] else (Image.new("RGBA", (1, 1)), (0, 0))
 
 
+# Khai cuối danh sách để hạt nét của các dấu trên không đổi
+@dau("map-minh-jonas", 64, dung="Mình, bản Jonas. Không xoay")
+def _(s):
+    s.tam(s.tr(32, 32, 12.4), "#1FB5D6")
+
+
+@dau("map-minh-mei", 64, dung="Mình, bản Mei. Không xoay")
+def _(s):
+    s.tam(s.hcn(21, 21, 43, 43, 3), "#D8E21F")
+
+
 def xuat():
     RA.mkdir(parents=True, exist_ok=True)
     kb = {}
