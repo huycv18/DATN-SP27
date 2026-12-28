@@ -215,3 +215,5 @@ Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
 - Chuẩn: mặt Jonas chốt, không đổi nét mặt. Ba người kia vẽ theo. Nét chàm mảnh, nét trong mảnh hơn nét ngoài, một lớp bóng phẳng mép cứng, mắt cùng cấu trúc, không kẻ mắt đậm.
 - Ra `bon-mat-chung-net-v3.png`. Bản v1 (nét dày, quá đơn giản), v2 (nét còn dày) là vòng thử, không commit. Prompt `gen/mj/p-bon-dau-nhe.txt`, `p-bon-dau-manh.txt`.
 - Duyệt xong: đưa mặt và nét mảnh vào hình toàn thân cả bốn. Mặt cũ của Việt, Niamh đang có ở poster, tờ bốn góc, biểu cảm, pano, sticker, chưa thay ở đâu.
+- Mặt tạm chốt, người dùng: "Tạm thế đi", "T sau chỉnh sau z". Đã đưa mặt và nét mảnh vào toàn thân: `jonas-hai-bo-v5.png`, `mei-hai-bo-v7.png`, `viet-niamh-trong-v1.png`, `viet-niamh-ngoai-v1.png`, tờ `bon-nhan-vat-chinh-v8.png`. Prompt `gen/mj/p-tt-*.txt`. Màu nhấn kéo về đúng mã bằng `keo_mau.py`, chàm dùng `#474770` (sáng hơn `#3A3A5C`) để còn đọc được nét. Chưa duyệt.
+- Còn: bốn góc cho cả bốn theo nét mới, dáng bay của Jonas và Mei, biểu cảm. Poster, pano, sticker, tờ biểu cảm vẫn là mặt cũ của Việt, Niamh.

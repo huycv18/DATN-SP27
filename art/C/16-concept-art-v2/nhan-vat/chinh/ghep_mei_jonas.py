@@ -14,7 +14,7 @@ from ghep_xoay import tach  # noqa: E402
 
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
-HAI_BO = {"JONAS": "jonas-hai-bo-v3-a.png", "MEI": "mei-hai-bo-v5.png"}
+HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v7.png"}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
@@ -71,9 +71,8 @@ def bon(ra):
     to = Image.new("RGB", (1920, 1080), NEN)
     d = ImageDraw.Draw(to)
     d.text((40, 30), "BỐN NHÂN VẬT CHÍNH", font=font(40), fill=CHU)
-    hop = (150, 182, 1890, 739)  # vùng hình trong tờ bốn góc, bỏ vạch kẻ
-    trong = {"VIỆT": goc(O / "turnaround-viet-v3.png", hop)[1], "NIAMH": goc(O / "turnaround-niamh-v3.png", hop)[1]}
-    v, n = goc(O / "do-ngoai-hai-nguoi-chot-10.png", (150, 130, 1530, 985), 2)
+    trong = dict(zip(("VIỆT", "NIAMH"), goc(O / "viet-niamh-trong-v1.png", None, 2)))
+    v, n = goc(O / "viet-niamh-ngoai-v1.png", None, 2)
     k = .97 * 560 / v.height  # Việt và Niamh đang bay, chân co, giữ nguyên tỉ lệ giữa hai người
     ngoai = {"VIỆT": (v, k * CAO["VIỆT"]), "NIAMH": (n, k)}
     for t in ("JONAS", "MEI"):
@@ -88,7 +87,7 @@ def bon(ra):
             dat(to, to_, x0 + x, 800)
             d.text((x0 + x, 812), t, font=font(22), fill=MAU[t], anchor="ma")
             dat(to, den(nho, nho.height), x0 + x, 1035)
-    d.text((1892, 1052), "Ảnh AI, concept, Jonas và Mei chưa duyệt", font=font(13, False), fill=XAM, anchor="ra")
+    d.text((1892, 1052), "Ảnh AI, concept, chưa duyệt", font=font(13, False), fill=XAM, anchor="ra")
     to.save(ra)
 
 
