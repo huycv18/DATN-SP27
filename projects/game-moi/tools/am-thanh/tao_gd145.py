@@ -331,6 +331,89 @@ def bao_ong(r):
     return xep(0.85, (cach(300, -23, 0.02)(r), 0), (xi, 0.05))
 
 
+# ---- Nhóm 4: Cinder và truyện ----
+
+def nen_dem(r):
+    return (can(u(r, [(33, 1), (49.5, 0.5)], 0.25), -32, True) + can(hoi_nen(r, 3400, 0.6, 0.4, 0.2), -38, True)
+            + rai(r, 2, lambda: chuong(r, r.uniform(1500, 2100), 0.9, 0.2, -40), 5))
+
+
+def trong_cinder(r):
+    return (can(u(r, [(46, 1), (92, 0.6), (139, 0.3)], 0.3), -28, True) + can(hoi_nen(r, 210, 1.3, 0.35, 0.3), -31, True)
+            + rai(r, 2, lambda: keu_cot(r, r.uniform(90, 160))) + rai(r, 2, lambda: can(bua(r, r.uniform(80, 130), -20), -34), 6))
+
+
+def loi_u(r):
+    t = truc(mau(VONG))
+    nhip = 0.45 + 0.55 * np.maximum(0, np.sin(np.pi * t / 2)) ** 4  # một nhịp mỗi hai giây
+    return can(u(r, [(37, 1), (74, 0.8), (111, 0.45), (148, 0.25), (222, 0.1)], 0.04) * nhip, -24, True) + can(hoi_nen(r, 1200, 0.8), -37, True)
+
+
+def dap_cua(r):
+    x = np.zeros(mau(2.4))
+    for luc, muc in ((0.1, -18), (0.55, -21)):
+        dat(x, can(go(r, mau(0.5), mode(r, 75, 6, 0.09, 0.7), 1.0, 0.5), muc), luc, 1, True)
+    keo = gio(r, 0.9, [(0, 260), (0.5, 420), (0.9, 220)], [(0, 0.001), (0.25, 1), (0.9, 0.001)], 0.5, -27)
+    dat(x, keo * (1 + 0.5 * troi(r, len(keo), 18, False)), 1.2, 1, True)
+    return x
+
+
+def keo_buong(r):
+    x = np.zeros(mau(1.0))
+    t = truc(len(x))
+    for luc in (0.0, 0.25, 0.5, 0.75):
+        dat(x, can(go(r, mau(0.12), mode(r, 210, 5, 0.02, 0.4), 0.7), -27), luc, 1, True)
+    return x + can(sum(np.sin(2 * np.pi * 70 * k * t) / k for k in (1, 2, 3, 5)), -27, True)
+
+
+def nhip_buong(r):
+    x = np.zeros(mau(1.6))
+    dat(x, not_coi(784, 0.12, -23, 0.008), 0.05)
+    return x
+
+
+def manh_moi(r):
+    return xep(1.0, (chuong(r, 987.8, 0.9, 0.3, -21), 0))
+
+
+def tinh_day(r):
+    x = np.zeros(mau(3.0))
+    for i in range(3):
+        dat(x, not_coi([(0, 520), (0.28, 470)], 0.28, -24, 0.03), 0.1 + i * 0.55)
+    dat(x, gio(r, 1.3, [(0, 4200), (1.3, 900)], [(0, 0.02), (0.08, 1), (1.3, 0.001)], 0.8, -22), 1.6)
+    dat(x, bua(r, 120, -23), 1.55)
+    return x
+
+
+def tau_oru(r):
+    x = np.zeros(mau(3.0))
+    luc = 0.0
+    while luc < 2.7:
+        gan = np.sin(np.pi * min(1, luc / 2.7)) * 0.8 + 0.2
+        dat(x, can(go(r, mau(0.14), mode(r, r.uniform(88, 104), 6, 0.022, 0.5), 0.6, 0.7), -21) * gan, luc)
+        luc += r.uniform(0.11, 0.15) + (0.09 if r.random() < 0.12 else 0)  # thỉnh thoảng hụt một nhịp
+    t = truc(len(x))
+    return x + can(sum(np.sin(2 * np.pi * 52 * k * t) / k for k in (1, 2, 3)), -28) * np.sin(np.pi * t / 3.0)
+
+
+def song_lantern(r):
+    """Giọng người giả bằng ba đỉnh cộng hưởng, không thành lời, chìm trong nhiễu radio."""
+    x = np.zeros(mau(3.2))
+    luc = 0.3
+    for _ in range(9):
+        dai, cao = r.uniform(0.1, 0.26), r.uniform(150, 230)
+        n = mau(dai)
+        day = sum(sin_theo(duong(n, [(0, cao), (dai, cao * r.uniform(0.85, 1.1))]) * k) / k for k in range(1, 24))
+        tieng = sum(dinh(np.maximum(np.fft.rfftfreq(n, 1 / SR), 1), f, 0.18) * a for f, a in ((r.uniform(400, 800), 1), (r.uniform(1100, 1900), 0.7), (2600, 0.25)))
+        am = np.fft.irfft(np.fft.rfft(day) * tieng, n)
+        dat(x, can(am, -22) * bao(n, [(0, 0.001), (0.03, 1), (dai * 0.7, 0.8), (dai, 0.001)]), luc)
+        luc += dai + r.uniform(0.02, 0.12)
+        if luc > 2.6:
+            break
+    nhieu = gio(r, 3.2, [(0, 1800), (3.2, 1500)], [(0, 0.001), (0.15, 1), (2.9, 0.8), (3.2, 0.001)], 0.9, -31)
+    return x + nhieu
+
+
 # (tên, nhóm mức âm, nghe ra sao, lúc nào kêu, hàm)
 NHOM = {
     '1': ('Trạm và Xưởng', [
@@ -387,6 +470,18 @@ NHOM = {
         ('SFX_Hazard_Warn_Cable', 'canh-bao', 'Rè điện lớn dần', 'Cáp chập sắp phóng', bao_cap),
         ('SFX_Hazard_Warn_Pipe', 'canh-bao', 'Gõ ống rồi xì hơi', 'Ống xì sắp phun', bao_ong),
     ], ['SFX_Ammo_Pickup: bản web chưa có đạn nhặt trên map.', 'SFX_Rarity_Chime: bản web chưa có độ hiếm.']),
+    '4': ('Cinder và truyện', [
+        ('AMB_Void_Night', 'nen', 'Ù thấp lạnh, gió mảnh, ping xa thưa', 'Đang ở chuyến đêm', nen_dem),
+        ('AMB_Cinder_Interior', 'nen', 'Kim loại rền, thép vặn', 'Trong hoặc gần Station Cinder', trong_cinder),
+        ('AMB_Core_Hum', 'nen', 'Ù lõi nặng, đập hai giây một nhịp', 'Trong khoang lõi của Scrapmaw', loi_u),
+        ('SFX_Door_Thumping', 'lap', 'Hai cú đập rồi tiếng kéo lê', 'Đứng gần cửa khoang máy chưa mở', dap_cua),
+        ('SFX_Cryo_Pod_Pull', 'lap', 'Mô tơ buồng gõ đều', 'Đang kéo buồng ngủ đông', keo_buong),
+        ('SFX_Pod_Pulse', 'lap', 'Một bíp mỗi nhịp', 'Buồng còn chạy trong tầm nghe', nhip_buong),
+        ('SFX_Story_Clue', 'mot-lan', 'Một tiếng chuông', 'Nhặt vật manh mối', manh_moi),
+        ('SFX_Wake_Alarm', 'canh-bao', 'Ba tiếng báo yếu rồi buồng xả khí', 'Cảnh tỉnh dậy đầu game', tinh_day),
+        ('SFX_Oru_Engine', 'mot-lan', 'Động cơ lọc xọc, hụt nhịp', 'Tàu Oru đầu tiên tới', tau_oru),
+        ('SFX_Lantern_Signal', 'mot-lan', 'Giọng không rõ lời trong nhiễu radio', 'Bắt được sóng Lantern', song_lantern),
+    ], ['SFX_Anchor_Lock: bản web chưa có cảnh neo trạm vào khối xác.']),
 }
 
 BU = {'SFX_Tip_Chime': -5}  # dB, hạ so với mức của nhóm
