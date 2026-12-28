@@ -365,41 +365,45 @@ Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về ph
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
-Sim trận (`sim/scrapmaw.mjs`, 500 chuỗi mỗi hồ sơ, bản in đủ ở `tools/ket-qua/sim-scrapmaw.md`). Không Oxy Cell, vào phòng còn 255 Oxy. Tỷ lệ trúng xúc tu 81, 86, 91% theo hồ sơ, lấy từ phép đo của GD-147. Cách người chơi phản ứng và quen đòn dần là giả định của sim, chưa có người chơi tay:
+Sim trận (`sim/scrapmaw.mjs`, 1500 chuỗi mỗi hồ sơ, bản in đủ ở `tools/ket-qua/sim-scrapmaw.md`). Không Oxy Cell. Vào phòng còn 292 Oxy là bay thẳng từ Cửa khí tới (Dev 3 đo thật), 255 là có ghé nhặt đồ dọc đường. Tỷ lệ trúng xúc tu 81, 86, 91% theo hồ sơ, lấy từ phép đo của GD-147. Cách người chơi phản ứng và quen đòn dần là giả định của sim, chưa có người chơi tay:
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mới | Tether | 255 | 0% | 9% | 14% | 6 | hơn 8 | 1,8 | 2,0 | 0,5 | 8 | 12 | 18 |
-| Trung bình | Tether | 255 | 41% | 64% | 74% | 2 | 3 | 1,7 | 2,0 | 0,5 | 4 | 7 | 30 |
-| Giỏi | Tether | 255 | 97% | 100% | - | 1 | 1 | 1,6 | 1,9 | 0,5 | 2 | 4 | 66 |
-| Mới | Tether và Rifle cấp 1 | 255 | 17% | 55% | 67% | 2 | 4 | 1,4 | 1,6 | 0,5 | 9 | 15 | 35 |
+| Mới | Tether | 292 | 2% | 18% | 35% | 4 | 7 | 1,9 | 2,1 | 0,5 | 10 | 15 | 29 |
+| Trung bình | Tether | 292 | 71% | 87% | 89% | 1 | 2 | 1,8 | 2,0 | 0,5 | 6 | 9 | 49 |
+| Giỏi | Tether | 292 | 100% | 100% | - | 1 | 1 | 1,6 | 1,9 | 0,5 | 2 | 2 | 104 |
+| Mới | Tether và Rifle cấp 1 | 292 | 33% | 64% | 83% | 2 | 3 | 1,5 | 1,7 | 0,5 | 12 | 18 | 53 |
+| Trung bình | Tether và Rifle cấp 1 | 292 | 97% | 100% | - | 1 | 1 | 1,4 | 1,6 | 0,5 | 5 | 11 | 94 |
+| Giỏi | Tether và Rifle cấp 1 | 292 | 100% | - | - | 1 | 1 | 1,3 | 1,4 | 0,5 | 2 | - | 137 |
+| Mới | Tether | 255 | 0% | 7% | 14% | 6 | hơn 8 | 1,8 | 2,0 | 0,5 | 8 | 12 | 18 |
+| Trung bình | Tether | 255 | 44% | 59% | 73% | 2 | 3 | 1,7 | 1,9 | 0,5 | 4 | 7 | 30 |
+| Giỏi | Tether | 255 | 97% | 100% | - | 1 | 1 | 1,6 | 1,9 | 0,5 | 2 | 4 | 68 |
+| Mới | Tether và Rifle cấp 1 | 255 | 18% | 48% | 66% | 2 | 4 | 1,4 | 1,6 | 0,5 | 9 | 15 | 35 |
 | Trung bình | Tether và Rifle cấp 1 | 255 | 89% | 100% | - | 1 | 2 | 1,3 | 1,6 | 0,5 | 5 | 9 | 62 |
 | Giỏi | Tether và Rifle cấp 1 | 255 | 100% | 100% | - | 1 | 1 | 1,3 | 1,4 | 0,5 | 2 | 6 | 100 |
 
-Cùng sim, khi đổi điều kiện, chỉ dùng Tether trừ chỗ ghi khác:
+Cùng sim, vào phòng còn 255 Oxy, khi đổi điều kiện, chỉ dùng Tether trừ chỗ ghi khác:
 
 | Điều kiện | Hồ sơ | Thắng lần 1 | Thắng ở lần thứ, P50 | P90 |
 |---|---|---|---|---|
-| Mang 2 Oxy Cell | Mới | 6% | 3 | 4 |
+| Mang 2 Oxy Cell | Mới | 9% | 3 | 4 |
 | Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 54% | 1 | 2 |
 | Bình Oxy cấp 1 | Mới | 24% | 2 | 3 |
-| Mang 2 Oxy Cell | Trung bình | 92% | 1 | 1 |
+| Mang 2 Oxy Cell | Trung bình | 91% | 1 | 1 |
 | Dash bằng một nửa | Trung bình | 41% | 2 | 3 |
 | Hai cáp chập vẫn bật | Trung bình | 30% | 2 | 4 |
-| Vào phòng còn 292 Oxy | Mới | 1% | 4 | 8 |
-| Vào phòng còn 292 Oxy | Trung bình | 72% | 1 | 2 |
-| Đứng ôm sát Scrapmaw cả trận | Trung bình | 44% | 2 | 3 |
+| Đứng ôm sát Scrapmaw cả trận | Trung bình | 41% | 2 | 3 |
 | Đứng ôm sát Scrapmaw cả trận | Giỏi | 96% | 1 | 1 |
-| Phản ứng chậm thêm 0,1 giây | Trung bình | 20% | 2 | 4 |
-| Phản ứng nhanh hơn 0,1 giây | Trung bình | 60% | 1 | 3 |
-| Đọc hụt nhiều hơn 25% | Trung bình | 30% | 2 | 3 |
-| Đọc hụt ít hơn 25% | Trung bình | 55% | 1 | 3 |
+| Phản ứng chậm thêm 0,1 giây | Trung bình | 19% | 2 | 4 |
+| Phản ứng nhanh hơn 0,1 giây | Trung bình | 63% | 1 | 2 |
+| Đọc hụt nhiều hơn 25% | Trung bình | 29% | 2 | 4 |
+| Đọc hụt ít hơn 25% | Trung bình | 54% | 1 | 3 |
 
-**Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Khi cáp đã tắt và xúc tu còn 21, script né bằng chuột phím của Dev 3 vào phòng 292 Oxy, thắng cả ba trận trong 70 đến 83 giây, còn 146 đến 169 Oxy. Với xúc tu 27, bot vào phòng 330 Oxy thắng trong 86 giây, còn 156 Oxy, mới đo một trận.
+**Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Khi cáp đã tắt và xúc tu còn 21, script né bằng chuột phím của Dev 3 vào phòng 292 Oxy, thắng cả ba trận trong 70 đến 83 giây, còn 146 đến 169 Oxy. Đây là mốc trên cho người chơi giỏi: cùng điều kiện, hồ sơ giỏi trong sim mất 93 giây ở P50, 76 giây ở P10. Với xúc tu 27, bot vào phòng 330 Oxy thắng trong 86 giây, còn 156 Oxy, mới đo một trận.
 
 Trong một cửa sổ A 4,8 giây, trừ 0,4 giây kịp ngắm, Tether cấp 1 bắn được 6 phát là 18 sát thương, đúng một nấc lõi. Rifle cấp 1 cần 2 phát cho một nấc, cấp 2 cần 1 phát. Cấp nào cũng phải qua ít nhất 4 cửa sổ mới vỡ lõi. Có Rifle thì trận còn khoảng 1,3 phút, ngắn hơn đích, coi là phần thưởng của trang bị (PROPOSED). Tether vẫn không thừa: chỉ Tether cắt được ba xúc tu, và Tether một mình vẫn thắng.
 
-Trận thua của người trung bình là do hết Oxy sau chừng 7 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Oxy lúc vào phòng quyết định nhiều: vào với 255 thì người trung bình thắng ngay lần đầu 41% số lượt, vào với 292 thì 72%. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ sáu, mang 2 Oxy Cell thì lần thứ ba. Trận 2 người chưa đo lại với bộ đòn này.
+Trận thua của người trung bình là do hết Oxy sau chừng 7 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Oxy lúc vào phòng quyết định nhiều: có ghé nhặt đồ, còn 255, thì người trung bình thắng ngay lần đầu 44% số lượt, bay thẳng tới, còn 292, thì 71%. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ sáu khi còn 255 và lần thứ tư khi còn 292. Còn 255 mà mang 2 Oxy Cell thì lần thứ ba. Trận 2 người chưa đo lại với bộ đòn này.
 
 ### 2.13 The Wardens (Sau MVP, REFERENCE)
 
