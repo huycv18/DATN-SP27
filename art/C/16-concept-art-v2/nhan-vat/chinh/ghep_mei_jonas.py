@@ -15,6 +15,8 @@ from ghep_xoay import tach  # noqa: E402
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
 HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v7.png"}
+# tỉ lệ thân giữa hình đứng và hình bay, đo theo bề ngang mũ
+BAY = {"JONAS": 1.14, "MEI": 1.20}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
@@ -68,26 +70,35 @@ def to_goc(nguon, ten, bo, ra):
 
 
 def bon(ra):
-    to = Image.new("RGB", (1920, 1080), NEN)
+    """Ba hàng: đồ trong trạm, đồ ngoài vũ trụ đứng yên, đồ ngoài vũ trụ bay."""
+    W, x4 = 1920, (420, 920, 1270, 1640)
+    ten = ("JONAS", "VIỆT", "NIAMH", "MEI")
+    lay = lambda p: goc(O / p, None, 2)
+    (jt, jd), (mt, md) = lay(HAI_BO["JONAS"]), lay(HAI_BO["MEI"])
+    vt, nt = lay("viet-niamh-trong-v1.png")
+    vd, nd = lay("viet-niamh-ngoai-dung-v1.png")
+    vb, nb = lay("viet-niamh-ngoai-v1.png")
+    jb, mb = lay("jonas-mei-bay-v1.png")
+    U = 560  # px cho 1 u
+    dung = lambda *im: [(i, U * CAO[t] / i.height) for t, i in zip(ten, im)]
+    kv = .97 * U * CAO["VIỆT"] / vb.height
+    # người bay co chân: giữ cỡ theo đầu và thân ở dáng đứng, không theo chiều cao khung hình
+    kj = U * CAO["JONAS"] / jd.height * BAY["JONAS"]
+    bay = [(jb, kj), (vb, kv), (nb, .97 * U / vb.height), (mb, U * CAO["MEI"] / md.height * BAY["MEI"])]
+    hang = (("Đồ trong trạm", dung(jt, vt, nt, mt), 0), ("Đồ ngoài vũ trụ, đứng yên", dung(jd, vd, nd, md), 0), ("Đồ ngoài vũ trụ, bay", bay, 1))
+    H = 740
+    to = Image.new("RGB", (W, 110 + H * 3 + 30), NEN)
     d = ImageDraw.Draw(to)
     d.text((40, 30), "BỐN NHÂN VẬT CHÍNH", font=font(40), fill=CHU)
-    trong = dict(zip(("VIỆT", "NIAMH"), goc(O / "viet-niamh-trong-v1.png", None, 2)))
-    v, n = goc(O / "viet-niamh-ngoai-v1.png", None, 2)
-    k = .97 * 560 / v.height  # Việt và Niamh đang bay, chân co, giữ nguyên tỉ lệ giữa hai người
-    ngoai = {"VIỆT": (v, k * CAO["VIỆT"]), "NIAMH": (n, k)}
-    for t in ("JONAS", "MEI"):
-        tr, ng = goc(O / HAI_BO[t], None, 2)
-        trong[t], ngoai[t] = tr, (ng, 560 * CAO[t] / tr.height)
-    for b, (x0, nhan) in enumerate(((40, "Đồ trong trạm"), (920, "Đồ ngoài trạm"))):
-        d.text((x0, 96), nhan, font=font(24), fill=CHU)
-        for x, t in zip(((164, 452, 640, 772), (166, 467, 692, 876))[b], ("JONAS", "VIỆT", "NIAMH", "MEI")):
-            im = trong[t] if b == 0 else ngoai[t][0]
-            f = 560 * CAO[t] / im.height if b == 0 else ngoai[t][1]
-            to_, nho = (im.resize((round(im.width * f * z), round(im.height * f * z)), Image.LANCZOS) for z in (.76, .3))
-            dat(to, to_, x0 + x, 800)
-            d.text((x0 + x, 812), t, font=font(22), fill=MAU[t], anchor="ma")
-            dat(to, den(nho, nho.height), x0 + x, 1035)
-    d.text((1892, 1052), "Ảnh AI, concept, chưa duyệt", font=font(13, False), fill=XAM, anchor="ra")
+    for h, (nhan, nguoi, lo) in enumerate(hang):
+        day = 110 + H * h + H - 50
+        d.text((40, day - 640), nhan, font=font(24), fill=CHU)
+        for x, t, (im, f) in zip(x4, ten, nguoi):
+            to_ = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
+            # hàng bay: canh giữa theo chiều dọc
+            dat(to, to_, x, day - (max(0, 600 - to_.height) // 2 if lo else 0))
+            d.text((x, day + 10), t, font=font(22), fill=MAU[t], anchor="ma")
+    d.text((W - 28, to.height - 28), "Ảnh AI, concept, chưa duyệt", font=font(13, False), fill=XAM, anchor="ra")
     to.save(ra)
 
 
