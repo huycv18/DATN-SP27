@@ -7,6 +7,7 @@ Tỷ lệ theo nhóm. Điện thoại ngang 390 px cao, vẽ ở 1,5 tới 2 px 
  - Hình rời dưới 108 (Scrapmaw 70 tới 99): giữ nguyên, thu nữa là mờ.
  - Hình phủ nhân vật 3D: nửa cỡ, uv là tỷ lệ nên bảng không đổi. Tấm nhiều ô (*-2d, ingrid, linh) giữ nguyên vì mã ghi cứng cỡ ô.
  - Bộ phận sinh vật: giữ nguyên, tọa độ trong bảng khớp là px. Muốn thu thì xuất lại bằng cat.py, không cắt đôi ảnh gom.
+ - Giữ nguyên vì mã vẽ theo cỡ thật của file: tranh trạm (tram:hong, tram:da-sua), người trên trạm (nguoi-tram:*), nền trời (sky).
  - Giao diện, icon, chân dung: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC. Tranh phủ màn rộng từ 1000 px: nửa cỡ.
 """
 import json, shutil, sys
@@ -21,10 +22,11 @@ G = DO.G
 def ke(phong=None):
     """{ file: chia } và bảng hình mới. chia 2 là nửa cỡ, 1 là chép nguyên."""
     d = json.loads((G / "bang-anh.json").read_text("utf8")); chia = {}
+    co_that = {d["pictures"][k] for k in d["pictures"] if k.startswith(("tram:", "nguoi-tram:"))}
     for ten, r in d["images"].items():
         if phong and r.get("room") != phong: continue
         fs = [r.get(k) for k in ("file", "top", "side") if r.get(k)] + [c[k] for c in r.get("cells", []) for k in ("top", "side") if c.get(k)]
-        c = 2 if r["type"] == "room" or r.get("pxPerU", 216) >= 108 else 1
+        c = 2 if r["type"] == "room" or (r.get("pxPerU", 216) >= 108 and ten not in d["use"]["sky"]) else 1
         for f in fs: assert chia.get(f, c) == c, (ten, f, "hai dòng muốn hai tỷ lệ"); chia[f] = c
         if r["type"] != "room" and c == 2:
             r["pxPerU"] = r.get("pxPerU", 216) / 2
@@ -32,7 +34,7 @@ def ke(phong=None):
     if not phong:
         for f, n in DO.nhom().items():
             if f in chia: continue
-            w = Image.open(G / f).width; chia[f] = 2 if n == "Nhân vật" and not f.endswith("-2d.webp") and not any(t in f for t in ("ingrid", "linh")) or n in ("Tranh màn, chân dung", "Splash") and w >= 1000 else 1
+            w = Image.open(G / f).width; chia[f] = 1 if f in co_that else 2 if n == "Nhân vật" and not f.endswith("-2d.webp") and not any(t in f for t in ("ingrid", "linh")) or n in ("Tranh màn, chân dung", "Splash") and w >= 1000 else 1
     return chia, d
 
 

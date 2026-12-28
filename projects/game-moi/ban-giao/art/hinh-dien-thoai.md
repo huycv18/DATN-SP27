@@ -1,47 +1,88 @@
 # Bộ hình nhẹ cho điện thoại (GD-151)
 
-Người viết: Art Lead, 2026-12-29. Đã có script và đã thử, chưa xuất vào repo. Khuôn file chờ Tech Lead chốt.
+Người viết: Art Lead, 2026-12-29. GDM đã duyệt chất lượng. Đã có script xuất và script xếp gói, chưa xuất vào repo. Khuôn gói chờ Tech Lead chốt.
 
-Kết luận: bộ nửa cỡ giảm một nửa dung lượng tải và gần hai phần ba bộ nhớ hình, nhìn trên điện thoại không khác bộ gốc.
+Kết luận: bộ nhẹ gộp được thành 16 gói theo vùng, cộng 26 hình lẻ và một bảng hình. Cả bản web lên 478 file, dưới trần 512. Cộng cỡ file thì phần tải trước Home khoảng 6,4 MB, dưới đích 10 MB. Chưa đo bằng trình duyệt trên điện thoại.
 
-| | Bộ gốc | Bộ nhẹ |
-|---|---|---|
-| Tải hết | 50,0 MB | 25,0 MB |
-| Mở hết cùng lúc | 2.530 MB | 912 MB |
-| Phòng nặng nhất, C2 | 252 MB | 63 MB |
-| Bến Ember | 203 MB | 51 MB |
+## Gói theo vùng
 
-Game chỉ mở hình quanh người nên không bao giờ mở hết. Số thật lúc chơi chưa đo.
+Mở MB là khi mở hết hình trong gói cùng lúc. Game chỉ mở hình quanh người nên số thật thấp hơn.
 
-## Từng nhóm
-
-| Nhóm | File | Tải, gốc và nhẹ (MB) | Mở, gốc và nhẹ (MB) | Cách xuất |
+| Gói | Có gì | Hình | Tải (MB) | Mở (MB) |
 |---|---|---|---|---|
-| Cảnh: ngoài vách | 196 | 11,1 và 4,3 | 685 và 171 | Nửa cỡ, còn 54 px mỗi u |
-| Cảnh: lớp đèn | 291 | 2,2 và 1,0 | 504 và 126 | Nửa cỡ |
-| Cảnh: sàn, nền | 125 | 6,9 và 2,7 | 352 và 88 | Nửa cỡ |
-| Vật rời, khối | 168 | 5,6 và 3,5 | 210 và 121 | Nửa cỡ nếu từ 108 px mỗi u, không thì giữ |
-| Cảnh: lớp sâu | 57 | 7,6 và 2,4 | 141 và 35 | Nửa cỡ |
-| Cảnh: vật L1 | 229 | 3,1 và 1,5 | 140 và 35 | Nửa cỡ |
-| Tranh màn, chân dung | 46 | 4,2 và 2,2 | 127 và 59 | Rộng từ 1000 px thì nửa cỡ |
-| Nhân vật | 16 | 2,5 và 1,8 | 112 và 92 | Hình phủ 3D nửa cỡ, tấm nhiều ô giữ |
-| Splash | 12 | 1,2 và 0,3 | 84 và 21 | Nửa cỡ |
-| Sinh vật, tấm cũ và bộ phận | 42 | 1,0 và 0,8 | 31 và 19 | Driftlife tấm cũ nửa cỡ. Scrapmaw và bộ phận khớp giữ |
-| Giao diện, icon | 211 | 1,6 và 1,6 | 39 và 39 | Giữ |
-| Không khai trong bảng | 139 | 3,1 và 3,1 | 106 và 106 | Giữ. Phần lớn là tấm cũ ở `tam-concept/`, nghi game không dùng, soát lại trước khi gói |
+| `tram-ngu` | Phòng ngủ KH01 | 13 | 0,19 | 10,2 |
+| `tram-giua` | Trung tâm, và hình nhiều phòng trạm dùng chung | 103 | 0,62 | 27,4 |
+| `tram-cua-kho` | KH02, KH03 | 31 | 0,42 | 18,9 |
+| `tram-xuong` | KH04, KH05, KH06 | 109 | 0,97 | 43,3 |
+| `tram-may` | KH13 | 60 | 0,43 | 18,6 |
+| `tram-cang` | KH07 và đồ ở cảng | 81 | 0,89 | 36,3 |
+| `ben` | Bến Ember, vỏ trạm nhìn từ ngoài | 119 | 1,87 | 57,6 |
+| `ngoai-chung` | Đá, mảnh trôi, xác tàu, hố, lớp sâu | 104 | 2,57 | 99,9 |
+| `ngoai-khu` | Tranh riêng của tám khu Vành đai ngoài | 45 | 1,94 | 27,9 |
+| `ngoai-keel` | Keel | 16 | 0,68 | 23,3 |
+| `cinder-ngoai` | Vỏ Cinder nhìn từ ngoài | 9 | 0,49 | 23,6 |
+| `cinder-1` | C1, C2, và hình nhiều phòng Cinder dùng chung | 134 | 1,41 | 76,8 |
+| `cinder-2` | C3, C5 | 77 | 0,99 | 50,4 |
+| `cinder-3` | C6, C7 | 89 | 1,00 | 49,3 |
+| `vat-sinh-vat` | Đồ rơi, dụng cụ, Driftlife | 54 | 0,27 | 4,1 |
+| `boss` | Scrapmaw và lõi | 23 | 0,66 | 13,9 |
+| Tổng | | 1.067 | 15,41 | 581,5 |
+
+- Tám khu Vành đai ngoài gộp một gói, vì từng khu chỉ 0,16 tới 0,35 MB, tách ra tốn thêm bảy file mà không nhanh hơn mấy.
+- Mở hết mọi gói `ngoai-*` cùng `vat-sinh-vat` là 155 MB, mở hết mọi gói `tram-*` cũng 155 MB. Cinder mở hết là 177 MB, chưa tính `cinder-ngoai`. Còn nhân vật và giao diện cộng thêm, nên đích 180 MB phải đo lúc chơi thật mới chắc.
+- Hình nhúng dạng chữ trong gói JSON nặng thêm một phần ba so với cột Tải, trước khi máy chủ nén.
+
+## Tải trước Home
+
+| Phần | MB |
+|---|---|
+| Mã game, trang, phông, dữ liệu, bảng hình | 3,5 |
+| Logo, một tranh splash, tranh Home | 0,7 |
+| Hình 2D bốn người ở trạm | 1,1 |
+| Gói `tram-ngu` và `tram-giua` dạng JSON | 1,1 |
+| Tổng | 6,4 |
+
+Số trên cộng từ cỡ file, mã chưa rút gọn vì máy này thiếu công cụ rút gọn. Chưa tính âm thanh 5 MB, thư viện 3D 2,3 MB và icon 0,5 MB: ba thứ này tải sau.
+
+## 139 file không khai trong bảng
+
+Script gom bản web (`artifact/gom.mjs`) chỉ lấy hình có trong bảng, nên 138 file đã nằm ngoài gói web sẵn, không cần loại gì thêm. File còn lại là logo, game có dùng. Tôi đã gom thử bản web và đối chiếu từng tên. 138 file giữ nguyên trong repo.
+
+| Thư mục | File |
+|---|---|
+| `tam-concept/D` (tấm cũ) | 77 |
+| `tam-concept/chan-dung` | 18 |
+| `tam-concept/E` | 15 |
+| Còn lại | 28 |
+
+## Hình nào thu, hình nào giữ
+
+| Nhóm | Cách xuất |
+|---|---|
+| Hình cảnh, mọi lớp | Nửa cỡ, còn 54 px mỗi u |
+| Vật rời, Driftlife tấm cũ | Nửa cỡ nếu từ 108 px mỗi u, không thì giữ |
+| Hình phủ nhân vật 3D, splash | Nửa cỡ |
+| Tranh màn rộng từ 1000 px | Nửa cỡ, trừ hai dòng dưới |
+| Tranh trạm `tram:hong`, `tram:da-sua`, nền trời | Giữ, mã vẽ theo cỡ thật của file nên thu là hỏng khung |
+| Tấm nhiều ô: `*-2d`, Ingrid, Linh | Giữ, mã ghi cứng cỡ ô |
+| Scrapmaw, bộ phận khớp, giao diện, icon, chân dung | Giữ, thu nữa là mờ |
+
+Hình lẻ nửa cỡ (26 file, 0,95 MB): hình phủ 3D 8, splash 9, tranh màn 9. Hình giữ nguyên thì dùng chung file với bản PC.
 
 ## Chất lượng
 
-Chạy game với hai bộ, chụp C2 và KH05 cùng chỗ (`art/C/31-hinh-dien-thoai/so-hai-bo.png`). Trên điện thoại vẽ 2 px thật mỗi px: C2 lệch thấy được 0,1% số điểm, KH05 0,7%. Bộ nhẹ không dùng cho PC.
+Chạy game với hai bộ, chụp C2 và KH05 cùng chỗ (`art/C/31-hinh-dien-thoai/so-hai-bo.png`). Trên điện thoại vẽ 2 px thật mỗi px: C2 lệch thấy được 0,1% số điểm, KH05 0,7%. Các vùng khác chưa chụp. Bộ nhẹ không dùng cho PC.
 
 ## Cách dùng
 
 - Xuất: `python -B -X utf8 art/C/31-hinh-dien-thoai/xuat_nho.py <thư mục ra> [phòng]`, cả bộ mất vài phút. Ra `anh/` cùng tên file và một `bang-anh.json` riêng, trong đó `pxPerU`, `anchorUp` của hình rời đã chia đôi. `px` của hình cảnh giữ cỡ gốc vì khung tính theo số đó.
+- Xếp gói: `python -B -X utf8 art/C/31-hinh-dien-thoai/goi.py <thư mục ra>`, in bảng trên và ghi `goi.json` dạng `{ gói: [file] }`. Hình trùng từng byte chỉ ghi một tên. Có phòng mới mà chưa xếp vùng thì script dừng và báo tên phòng.
 - Cân lại: `python -B -X utf8 art/C/31-hinh-dien-thoai/do.py [thư mục anh]`.
 - Thử trong game không cần chép vào repo: `node tools/canh/chup_so.mjs <thư mục ra> <thư mục anh nhẹ>`.
 
 ## Phải chốt với Tech Lead
 
-1. Mức Nhẹ máy đã tự thu hình cảnh còn nửa cỡ lúc mở (`nong.mjs`), nên riêng bộ nhớ của hình cảnh thì bật mức này là đủ. Bộ nhẹ thêm ba thứ mức đó không làm: tải nhẹ một nửa, không phải mở cỡ gốc rồi mới thu, và thu cả hình rời với hình phủ nhân vật. Dùng cả hai cùng lúc không bị thu hai lần, vì mức Nhẹ máy tính theo `px` gốc trong bảng.
-2. Để bộ nhẹ ở đâu và chọn lúc nào. Đề xuất: thư mục `anh-nho/` cùng tên file, chọn lúc mở trang theo màn chạm, xuất lúc gói bản web chứ không commit 1.500 file.
-3. Tấm nhân vật nhiều ô (`*-2d`, Ingrid, Linh) ghi cứng cỡ ô trong mã. Nhóm này mở ra 85 MB, hình phủ 3D chỉ 27 MB. Thu được nếu mã đọc cỡ ô từ hình, hoặc chỉ nạp người đang chơi.
+1. Khuôn gói. Đề xuất dùng đúng khuôn gói cảnh đang có: `anh/nho/<gói>.json` dạng `{ tên hình: dữ liệu }`, `gom.mjs` tự xuất lúc gói bản web, không commit hình. `noiHinh` trong `main.mjs` tra thêm hình nào ở gói nào.
+2. Hình trùng từng byte: bảng nhẹ phải trỏ về một tên, như `gopTrung` trong `soat-hinh.mjs` đang làm với bản PC.
+3. Mức Nhẹ máy đã tự thu hình cảnh còn nửa cỡ lúc mở (`nong.mjs`). Dùng cả hai cùng lúc không bị thu hai lần, vì mức đó tính theo `px` gốc trong bảng.
+4. Tấm nhân vật nhiều ô mở ra 85 MB nếu nạp cả sáu người. Đề nghị chỉ nạp người đang chơi.
