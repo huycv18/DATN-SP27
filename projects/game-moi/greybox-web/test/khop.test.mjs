@@ -138,6 +138,7 @@ test('vỡ tổ và chết: theo giờ GDM chốt, dùng bộ phận hai pha, ch
   assert.deepEqual([0, 0.4, 1].map((s) => trum('dead', s)), ['BS-1-p2 sung', 'BS-1-p2 bung', 'BS-1-p2 ru']);
   const [som, cuoi] = [gocCua('BS-1-p2', 'ru', 0.25), gocCua('BS-1-p2', 'ru', 1)];
   assert.ok(som.dau[0] > 20 && som.duoi3[0] < 0 && cuoi.duoi3[0] > 0, 'đầu rũ trước, đuôi rũ sau');
+  assert.ok(gocCua('BS-1-p1', 'noi', 1).loi[1] < 0.05, 'thân nới thì lõi trong tấm co mất');
   for (const [ma, dang] of [['BS-1-p1', 'vo'], ['BS-1-p1', 'noiT']]) {
     const ten = new Set(rigCua(ma).boPhan.map((b) => b.ten));
     for (const bp of Object.keys(gocCua(ma, dang, 1)).filter((k) => !k.endsWith('Dai'))) assert.ok(ten.has(bp), `${ma} ${dang}: không có ${bp}`);

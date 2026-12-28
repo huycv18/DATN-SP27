@@ -101,7 +101,7 @@ export const GIAY_LOI_VO = 0.6;
 // Tổ: đầu ngửa gầm rồi ba khúc thân nới ra từng khúc.
 const NGUA = { dau: [-20, 1.06, -8, -55], rangNgoai: [-8, 1.14], rangTrong: [12, 1.15], cut: -30 };
 const NGUA_T = { ...NGUA, dau: [20, -1.06, 22, -55] };
-const NOI1 = { khucGiua: [-14, 1.05, -22, -16] };
+const NOI1 = { khucGiua: [-14, 1.05, -22, -16], loi: [0, 0.01], napLoi: [0, 0.01] }; // lõi trong tấm co mất, trụ lõi thật đã ở sau. Đế (de) giữ: ẩn thì lòi mảng chưa vẽ
 const NOI2 = { ...NOI1, khucPhai: [14, 1.05, 24, -10] };
 const NOI3 = { ...NOI2, khucDuoi: [-10, 1.04, 0, 22], khucSau: [8, 1.03, 8, -16] };
 const toTu = (ngua) => ({

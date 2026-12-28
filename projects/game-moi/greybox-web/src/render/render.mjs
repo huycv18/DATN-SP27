@@ -876,7 +876,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const nho = noiCu.get(khoa) ?? noiCu.set(khoa, {}).get(khoa);
         if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
         const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
-        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' || d === 'sung' || d.startsWith('vo') ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
+        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' || d === 'sung' || /^(vo|noi)/.test(d) ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
         song.khop = { trum: true, ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
@@ -948,7 +948,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, {}, 'broken');
       if (ctx.boss.state === 'dead' && bossCu.thay) {
         if (time - bossCu.luc < GIAY_CHET && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
-        else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true }, 'dead');
+        else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true, sang: true }, 'dead'); // sáng như sinh vật, không tối theo phòng (Art)
       }
     }
 

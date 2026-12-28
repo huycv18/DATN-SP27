@@ -2,7 +2,7 @@
 // Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv. Nền và viền vùng báo đòn vẫn ở song.mjs.
 import { FLY, creatureHeight } from './song.mjs';
 import { createBossFeedback } from './nhac.mjs';
-import { GIAY_LOI_VO } from './khop.mjs';
+import { GIAY_CHET, GIAY_LOI_VO } from './khop.mjs';
 
 const TAU = Math.PI * 2;
 const NGUONG = [0.7, 0.3]; // phần HP đổi mức thương tích (combat-driftlife.md mục 7)
@@ -51,6 +51,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
   }
   let phaBoss = null;
   let chetCho = null; // mảnh vỡ chờ thân gục xong
+  let xacCho = 0; // giây tới lúc đổi sang tranh xác
   const boss = createBossFeedback();
   let phaCu = new Map(); // con đang ra đòn -> pha ở khung trước
   let mucCu = new Map(); // con vật -> mức thương tích ở khung trước
@@ -133,15 +134,16 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
   function scrapmaw(g, dt) {
     const v = boss(ctx);
     const b = ctx.boss;
-    if (!v || !b) { loi = phaBoss = chetCho = null; return; }
+    if (!v || !b) { loi = phaBoss = chetCho = null; xacCho = 0; return; }
     const p = ctx.player ?? b;
     if (chetCho && (chetCho.con -= dt) <= 0) { const { o } = chetCho; chetCho = null; vfx.phat('boss:death', 'BS-1', 'Core', { ...o, x: p.x, z: p.z }, o); }
     for (const f of v.fx) {
       const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
-      if (f.kind === 'death') { chetCho = { o, con: GIAY_LOI_VO }; continue; } // mảnh bung lúc lõi vỡ
+      if (f.kind === 'death') { chetCho = { o, con: GIAY_LOI_VO }; xacCho = GIAY_CHET; continue; } // mảnh bung lúc lõi vỡ
       vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o, f.kind === 'break' ? { img: khucDut() } : undefined); // tia văng về phía người bắn
     }
     const san = { x: b.x, z: b.z, h: 0.1 };
+    if (xacCho > 0 && (xacCho -= dt) <= 0) vfx.phat('boss:phase', 'BS-1', 'Roar', san); // chớp che cú đổi một khung (Art)
     if (phaBoss && phaBoss !== b.state && ['transition', 'p2'].includes(b.state)) vfx.phat('boss:phase', 'BS-1', b.state === 'p2' ? 'Free' : 'Roar', san);
     phaBoss = b.state;
     if (b.state === 'transition') vfx.giu(g, 'boss:roar', 'BS-1', null, san, san, dt);
