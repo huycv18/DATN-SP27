@@ -425,13 +425,16 @@ function theDichVu(g, x, y, d) {
   if (d.tienDo !== null) { thanhNgang(g, x + 16, yy, THE_DV - 32, d.tienDo); yy += 24; }
   if (!coHang(d)) return;
   yy += 14;
+  const cham = nhanPhim('E') === null; // màn chạm: việc bấm bằng nút bên phải, chữ trên thẻ không bấm được
   if (d.nhan) {
     if (!d.canh) chu(g, 'Đến điểm hở sát tàu', x + 16, yy);
     else if (d.moBang) chu(g, 'Đang xem bảng', x + 16, yy);
+    else if (cham) chu(g, d.loai === 'diag' ? 'Bấm Chẩn đoán để mở' : d.loai === 'hull' ? 'Giữ nút để vá' : 'Giữ nút, thả ở vùng sáng', x + 16, yy);
     else if (d.loai === 'diag') { phim(g, x + 16, yy, 'E'); chu(g, 'Mở bảng', x + 52, yy); }
-    else { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, d.loai === 'hull' ? 'để vá' : 'thả ở vùng sáng', x + (nhanPhim('E') === null ? 24 : 62) + w, yy); }
+    else { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, d.loai === 'hull' ? 'để vá' : 'thả ở vùng sáng', x + 62 + w, yy); }
     return;
   }
+  if (cham) return chu(g, 'Chọn bằng nút bên phải', x + 16, yy, { mau: MAU.chuPhu });
   phim(g, x + 16, yy, 'E');
   chu(g, 'Nhận', x + 52, yy, { mau: MAU.amber, dam: 700 });
   phim(g, x + 136, yy, PHIM_TU_CHOI);

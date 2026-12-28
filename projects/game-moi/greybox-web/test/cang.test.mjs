@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { test, assert, busGia, cho as choPhep } from './khung.mjs';
 import * as thoai from '../src/data/thoai.mjs';
+import { datNhap } from '../src/data/nhan-phim.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { planMenu, stageOf } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
@@ -135,6 +136,10 @@ test('dịch vụ trên màn: ba loại có hình riêng, thẻ nói đúng vi�
     assert.equal(cang.moHinh(ctx).goiY, cang.CACH_LAM[kind]);
     assert.equal(chuoi[`hint.svc.${kind}`], cang.CACH_LAM[kind]);
     assert.equal(chuoi[`lbl.svc.${kind}`], DICH_VU[kind]);
+    datNhap('cham');
+    assert.equal(cang.moHinh(ctx).goiY, cang.CACH_CHAM[kind]);
+    assert.doesNotMatch(cang.CACH_CHAM[kind], /\bE\b/);
+    datNhap(null);
     chay(ctx, 1, { interact: true, interactHeld: true });
     chay(ctx);
     const chu = chuTrenCanh(ctx).map((r) => r.s);
@@ -308,6 +313,9 @@ test('HUD cảng: phiên hướng dẫn chỉ từng bước từ lúc chờ tà
   t.hand = t.orders[0].key;
   t.counter = [null, null, null];
   assert.match(goi(), new RegExp(`dock ${t.orders[0].dock + 1}`));
+  datNhap('cham');
+  assert.match(goi(), /rồi bấm Giao$/);
+  datNhap(null);
 });
 
 test('Buổi tối: thẻ khóa nói lý do, đúng một nút chính, chuẩn bị bán mở menu', () => {

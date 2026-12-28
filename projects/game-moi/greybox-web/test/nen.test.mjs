@@ -1502,6 +1502,10 @@ test('nhãn: đồ rơi mang tên, Beacon đứng gần hiện tên và phím', 
   assert.deepEqual(beaconLines(b, { x: 1, z: 0, prompt: { type: 'recall', targetId: 'B1' } }), ['Recall Beacon']);
   assert.deepEqual(beaconLines({ ...b, active: false }, { x: 1, z: 0 }), ['Recall Beacon']);
   assert.deepEqual(beaconLines(b, { x: 9, z: 0 }), []);
+  const { datNhap } = await import('../src/data/nhan-phim.mjs');
+  datNhap('cham');
+  assert.deepEqual(beaconLines(b, { x: 1, z: 0 }), ['Recall Beacon', 'Lại gần để về trạm']);
+  datNhap(null);
   const flying = await frameAt(at);
   assert.ok(!chuDaViet(flying.log).includes('Recall Beacon'), 'Bay thử không thêm nhãn');
 });

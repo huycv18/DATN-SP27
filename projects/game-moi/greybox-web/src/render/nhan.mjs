@@ -1,6 +1,7 @@
 // Nhãn trên đồ. Chế độ Chơi không hiện mã, đứng gần mới hiện tên.
 // Bay thử và lúc bật công cụ đo (ctx.debug.measuring) thì giữ mã cho người thử.
 import { tenVat } from '../game/index.mjs';
+import { nhanPhim } from '../data/nhan-phim.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 
 export const NEAR = 3; // u, tính từ người tới vật
@@ -33,7 +34,7 @@ export function dropName(ctx, drop) {
 export function beaconLines(beacon, player) {
   if (!isNear(player, beacon)) return [];
   const prompted = player.prompt?.type === 'recall' && player.prompt.targetId === beacon.id;
-  return beacon.active === false || prompted ? ['Recall Beacon'] : ['Recall Beacon', 'Giữ F về trạm'];
+  return beacon.active === false || prompted ? ['Recall Beacon'] : ['Recall Beacon', nhanPhim('F') === null ? 'Lại gần để về trạm' : 'Giữ F về trạm']; // màn chạm chưa tới sát thì chưa có nút
 }
 
 export function writeName(g, text, x, y, align = 'left') {

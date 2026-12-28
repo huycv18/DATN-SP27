@@ -8,6 +8,7 @@ import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
 import { giamChuyenDong, giamNhapNhay } from '../../data/cai-dat.mjs';
+import { nhanPhim } from '../../data/nhan-phim.mjs';
 
 export const id = 'cang';
 export const hud = true;
@@ -27,6 +28,13 @@ export const CACH_LAM = {
   hull: 'Đến từng điểm hở sát tàu, giữ E để vá',
   diag: 'Chọn module sóng đứt, nhấp lệch nhịp',
 };
+// Màn chạm không có phím E: gọi đúng tên nút trên màn (ui/cham.mjs).
+export const CACH_CHAM = {
+  ...CACH_LAM,
+  recharge: 'Giữ nút Nạp, thả khi thanh vào vùng sáng',
+  hull: 'Đến từng điểm hở sát tàu, giữ nút Vá',
+};
+const theoNut = (phim, cham) => (nhanPhim('E') === null ? cham : phim);
 function dichVuMoi(ctx) {
   const t = ctx.trade;
   const p = t.prompt;
@@ -34,7 +42,7 @@ function dichVuMoi(ctx) {
   const [moi] = t.docks.map((d) => ({ i: d.index, v: d.ship?.service }))
     .filter(({ i, v }) => v && (v.state === 'accepted' || (v.state === 'offered' && p?.type === 'accept' && p.i === i)) && ctx.game.flags?.dichVu?.[v.kind] !== 'xong')
     .sort((a, b) => xa(a.i) - xa(b.i)); // nhận hai tàu thì chỉ việc của tàu đang đứng gần
-  return moi ? CACH_LAM[moi.v.kind] : null;
+  return moi ? theoNut(CACH_LAM, CACH_CHAM)[moi.v.kind] : null;
 }
 
 const DUT_NHIP = [1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1]; // module lỗi: mỗi số một nhịp, 1 là sáng
@@ -63,17 +71,17 @@ function goiY(ctx) {
   if (t.stage === 'tutorial') {
     if (!t.docks.some((d) => d.ship)) return t.time < 5 ? 'Tikko sắp tới. Chờ tàu cập dock' : 'Chờ tàu đầu tiên';
     if (!don) return t.stats.delivered ? 'Xong đơn đầu tiên' : 'Tàu đang cập. Đơn sẽ hiện cạnh tàu';
-    if (t.hand === don.key) return `Mang hàng tới dock ${don.dock + 1} rồi bấm E để giao`;
-    if (t.counter.includes(don.key)) return 'Hàng đã ra quầy. Tới quầy, bấm E để lấy';
+    if (t.hand === don.key) return `Mang hàng tới dock ${don.dock + 1} rồi ${theoNut('bấm E để giao', 'bấm Giao')}`;
+    if (t.counter.includes(don.key)) return `Hàng đã ra quầy. Tới quầy, ${theoNut('bấm E để lấy', 'bấm Lấy')}`;
     return 'Fabricator tự chế theo đơn. Chờ hàng ra quầy';
   }
   const moi = dichVuMoi(ctx);
   if (moi) return moi;
-  if (t.overheated) return 'Máy quá nhiệt: tới chỗ Làm mát, giữ E';
-  if (t.fab.blocked.includes('khay chất thải đầy')) return 'Khay chất thải đầy: tới khay, giữ E để nén';
+  if (t.overheated) return `Máy quá nhiệt: tới chỗ Làm mát, ${theoNut('giữ E', 'giữ nút Làm mát')}`;
+  if (t.fab.blocked.includes('khay chất thải đầy')) return `Khay chất thải đầy: tới khay, ${theoNut('giữ E để nén', 'giữ nút Nén rác')}`;
   if (t.fab.blocked.includes('quầy đầy')) return 'Quầy đầy: lấy bớt hàng đi giao hoặc cất vào ô cất';
   const ket = t.docks.find((d) => d.needsReset);
-  if (ket && t.queue.length) return `Có tàu chờ: tới dock ${ket.index + 1}, giữ E để mở khóa neo`;
+  if (ket && t.queue.length) return `Có tàu chờ: tới dock ${ket.index + 1}, ${theoNut('giữ E để mở khóa neo', 'giữ nút Mở khóa')}`;
   if (!t.stats.taken && !t.docks.some((d) => d.ship)) return 'Chờ tàu đầu tiên';
   return null;
 }
@@ -139,7 +147,7 @@ function taoBang(chon) {
     goc.hidden = !mo;
     if (!mo) return;
     chu(giay, mo.giay);
-    chu(dong, mo.cho ? 'Chưa đúng, thử lại' : 'Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi');
+    chu(dong, mo.cho ? 'Chưa đúng, thử lại' : theoNut('Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi', 'Chạm module để chọn. Đi ra chỗ khác để thôi'));
     dong.classList.toggle('ui-chu-nguy', mo.cho);
     mo.o.forEach((m, i) => {
       const x = o[i];
