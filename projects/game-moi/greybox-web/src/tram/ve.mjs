@@ -1,5 +1,5 @@
 // Vẽ cảnh trong trạm: tranh theo từng phòng, người, mảnh che, dấu trên phòng, lời nhắc E. Chỉ đọc ctx.tram.
-import { SCREEN_W, SCREEN_H, createCamera } from '../core/camera.mjs';
+import { SCREEN_W, SCREEN_H, PX_U, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
 import { giuNguoi, veNguoi } from '../render/nguoi.mjs';
 import { cylinder } from '../render/khoi.mjs';
@@ -308,7 +308,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
     veLop(lop('ngoai'));
     veLop(lop('san'));
-    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.3, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && phongTai(...c) === t.phong).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && phongTai(...c) === t.phong).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
@@ -326,6 +326,21 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     const sau = mon.filter((d) => !daVe.has(d) && !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z))));
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
+    // Đứng sát bàn máy thì tranh của bàn đè mất bóng trên sàn: tô thêm bóng ngay dưới chân người chơi.
+    if (n.toi) {
+      const c = cam.toScreen(q.x, q.z);
+      const r = 0.3 * PX_U * cam.scale();
+      const nen = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      nen.addColorStop(0, 'rgba(8,8,30,0.5)'); // vật cảnh
+      nen.addColorStop(0.6, 'rgba(8,8,30,0.35)'); // vật cảnh
+      nen.addColorStop(1, 'rgba(8,8,30,0)'); // vật cảnh
+      g.save();
+      g.translate(c.x, c.y);
+      g.scale(1, cam.proj().squash);
+      g.fillStyle = nen;
+      g.fillRect(-r, -r, r * 2, r * 2);
+      g.restore();
+    }
     if (noiSang) anhSang.chep(cam, noiSang, () => n.ve(), n.toi ? me : null, time); else n.ve();
   }
 

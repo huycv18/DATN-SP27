@@ -20,7 +20,7 @@ const diem = (x, y) => [x + LX, y + LY];
 // Khóa là mã phòng của moPhong. e: chỗ E, bang: chỗ bảng tên, px tranh, theo U1.3.
 export const PHONG = {
   ngu: { kh: 'KH01', e: diem(335, 450), bang: diem(346, 262), chu: 'Ngủ' },
-  KH05: { kh: 'KH05', e: diem(485, 270), bang: diem(540, 132), chu: 'Chế và nâng cấp', sua: 'Sửa Xưởng' },
+  KH05: { kh: 'KH05', e: diem(506, 326), bang: diem(540, 132), chu: 'Chế và nâng cấp', sua: 'Sửa Xưởng' },
   cuakhi: { kh: 'KH02', e: diem(1020, 260), bang: diem(985, 156), chu: 'Chuẩn bị ra ngoài' },
   kho: { kh: 'KH03', e: diem(1180, 390), bang: diem(1135, 276), chu: 'Mở Kho' },
   KH06: { kh: 'KH06', e: diem(1200, 665), bang: diem(1165, 610), chu: 'Mua hàng', sua: 'Sửa Liên lạc' },
