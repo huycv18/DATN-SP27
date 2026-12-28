@@ -11,7 +11,7 @@ export const NET_BAY = {
   viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, nhap: 0.12, xoay: 5, treo: { tuiHong: [2.2, 0.28, 16] } },
 };
 
-export function createDongTacBay(T) {
+export function createDongTacBay(T, dien = null) {
   const V3 = (...a) => new T.Vector3(...a);
   const e = new T.Euler();
   const quat = (x, y, z) => new T.Quaternion().setFromEuler(e.set(x, y, z, 'YXZ'));
@@ -37,10 +37,11 @@ export function createDongTacBay(T) {
   return {
     get nhap() { return nhap; }, // u, người đang nhô lên hay hụp xuống bao nhiêu, cho bóng dưới chân
     /** m: người dựng ở dung-da.mjs, d: dáng của dang.mjs đã làm mượt (và qua createCam().truoc khi cầm súng), viec: đang làm gì, cam: createCam() khi cầm súng 3D. */
-    dat(m, d, pl, dt, { id = 'viet', yen = false, viec = {}, cam = null } = {}) {
+    dat(m, d, pl, dt, { id = 'viet', yen = false, viec = {}, cam = null, kenh = {} } = {}) {
       if (cu && dt <= 0 && cu.m === m) return;
       const k = NET_BAY[id] ?? NET_BAY.viet;
       const { xuong: x, cho } = m;
+      const { chui: kChui = 0, lung: kLung = 0, van: kVan = 0, dau: kDau = 0, dui: kDui = 0, goi: kGoi = 0, hy: kY = 0, hz: kZ = 0, day: kDay = 0, siet: kSiet = 0 } = kenh; // động tác phủ thêm (khung-chinh.mjs)
       const nhe = yen ? 0.3 : 1;
       const n = k.nhip;
       gio += dt;
@@ -74,7 +75,7 @@ export function createDongTacBay(T) {
       if (cu && !yen) {
         if (tia !== null && cu.tia === null) { giat[0] = -ngam[0] * 0.26; giat[1] = -ngam[1] * 0.26; s('siet').v += 7; } // luồng vừa bám: vai siết lại, người bị ghì lùi
         if ((viec.ban ?? 9) < cu.ban) { const g = Math.max(11, viec.sung?.BodyTiltDeg ?? 5) * DO; giat[0] = -ngam[0] * g; giat[1] = -ngam[1] * g; }
-        if ((viec.dau ?? 9) < cu.dau) { const L = Math.hypot(viec.day?.x ?? 0, viec.day?.z ?? 0); if (L > 1e-6) { dau[0] = viec.day.x / L; dau[1] = -viec.day.z / L; } gapXung += 9; }
+        if ((viec.dau ?? 9) < cu.dau) { const L = Math.hypot(viec.day?.x ?? 0, viec.day?.z ?? 0); if (L > 1e-6) { dau[0] = viec.day.x / L; dau[1] = -viec.day.z / L; } }
         if (lao && !cu.lao) gapXung += 5; // co người rồi duỗi thẳng
         if (phanh && !cu.phanh) gapXung += 4.5;
       }
@@ -85,15 +86,15 @@ export function createDongTacBay(T) {
       const gocNga = d.goc + d.huongNga;
       const cang = tia === null ? 0 : 0.1 + 0.06 * Math.sin(gio * 7.85) * nhe; // giữ luồng: căng về sau, ghì theo nhịp 0,8 giây
       const theoDang = [Math.sin(gocNga) * d.nga - ngam[0] * cang, Math.cos(gocNga) * d.nga - ngam[1] * cang];
-      const dich = tuDo.map((q, i) => tron(q, theoDang[i], W));
+      const dich = tuDo.map((q, i) => tron(q, theoDang[i], W) + ngam[i] * kChui);
       const f = lao ? 2.6 : 1;
-      const tN = lo2('nguc', dich, [0, 1].map((i) => dv[i] * 0.22 * nhe + giat[i] * 31 + dau[i] * 5), 2 * f * n, lao ? 0.85 : 0.5, dt, 1.15);
+      const tN = lo2('nguc', dich, [0, 1].map((i) => dv[i] * 0.22 * nhe + giat[i] * 31 + dau[i] * 3), 2 * f * n, lao ? 0.85 : 0.5, dt, 1.15);
       const tH = lo2('hong', dich.map((q) => q * 0.92), [0, 1].map((i) => -dv[i] * 0.12 * nhe + giat[i] * 9 + dau[i] * 2), 1.45 * f * n, lao ? 0.85 : 0.46, dt, 1.15);
-      const gap = lo(s('gap'), 0.05 + 0.05 * tha + ham * 0.3 - (lao ? 0.1 : 0), 2.4, 0.5, dt) + 0.012 * Math.sin(gio * 2.1) * nhe;
+      const gap = lo(s('gap'), 0.05 + 0.05 * tha + ham * 0.3 - (lao ? 0.1 : 0), 2.4, 0.5, dt) + kLung + 0.012 * Math.sin(gio * 2.1) * nhe;
       s('gap').v += gapXung;
 
       // Hướng: hông theo súng của createCam, không súng thì trễ sau ngực rồi vượt nhẹ.
-      const matNguc = loGoc('matNguc', d.goc + (d.van ?? 0) + xoayCham, cam ? 7 : 4.2, 0.8, dt);
+      const matNguc = loGoc('matNguc', d.goc + (d.van ?? 0) + xoayCham, cam ? 7 : 4.2, 0.8, dt) + kVan;
       const hongDich = (cam?.hong ?? d.goc) + k.xoay * 1.2 * DO * Math.sin(gio * 0.8 - 0.9) * tha * nhe * (1 - muc);
       loGoc('matHong', hongDich, 2 * n, 0.52, dt);
       const lechHong = gan(loX.matHong.x - matNguc);
@@ -105,9 +106,14 @@ export function createDongTacBay(T) {
       x.goc.position.set(0, 0, 0);
       x.hong.quaternion.copy(qH);
       x.hong.position.set(0, cho.hong[1] - 0.5, cho.hong[2]).applyQuaternion(qH).add(V3(d.doiX ?? 0, 0.5, d.doiZ ?? 0));
-      const siet = lo(s('siet'), tia === null ? 0 : 0.35, 3.2, 0.45, dt);
+      const siet = lo(s('siet'), tia === null ? 0 : 0.35, 3.2, 0.45, dt) + kSiet;
       nhap = tron(k.nhap * tha * nhe * Math.sin(gio * 2.094), d.nang * m.cao, Math.max(W * 0.6, 1 - tha)); // 3 giây một nhịp
-      x.hong.position.y += nhap / m.cao;
+      x.hong.position.y += nhap / m.cao + kY;
+      x.hong.position.x += ngam[0] * kZ;
+      x.hong.position.z += ngam[1] * kZ;
+      const bat = lo2('bat', [0, 0], dau.map((q) => q * 3), 2.2, 0.6, dt, 0.16); // trúng đòn: cả người bật theo hướng đòn rồi về
+      x.hong.position.x += bat[0];
+      x.hong.position.z += bat[1];
       x.hong.position.x -= ngam[0] * siet * 0.07;
       x.hong.position.z -= ngam[1] * siet * 0.07;
 
@@ -118,7 +124,7 @@ export function createDongTacBay(T) {
       // Đầu: nhìn hướng ngắm, ngả ít hơn thân, trễ hơn ngực.
       const tD = lo2('dau', tN.map((q) => q * (lao ? 0.12 : 0.4)), [0, 0], 2.7, 0.5, dt, 0.8);
       const matDau = loGoc('matDau', d.goc + (d.van ?? 0) + d.dauY, 6.5, 0.75, dt);
-      const qD = nghieng(...tD).multiply(quat(d.dauX * (cam ? 1 : tron(0.4, 1, W)) + gap * 0.4, matDau, d.dauZ ?? 0));
+      const qD = nghieng(...tD).multiply(quat(d.dauX * (cam ? 1 : tron(0.4, 1, W)) + gap * 0.4 + kDau, matDau, d.dauZ ?? 0));
       const ngucThat = qH.clone().multiply(x.song1.quaternion).multiply(x.song2.quaternion).multiply(x.song3.quaternion);
       const qCo = ngucThat.clone().invert().multiply(qD);
       x.co.quaternion.identity().slerp(qCo, 0.4);
@@ -140,8 +146,8 @@ export function createDongTacBay(T) {
         const ong = lo(s(`ong${ten}`, dui + goiC), dui + tron(goiC, d[`goi${ten}`], W), (lao ? 4 : 1.75) * n * (pr ? 1 : 1.12), 0.5, dt);
         const chanW = lo(s(`ban${ten}`, ong + 0.5), ong + 0.5, 2.3 * n, 0.45, dt);
         const goi = kep(ong - dui, 0.04, 2.05);
-        x[`dui${ten}`].rotation.set(kep(dui - chuiH - gap * 0.3, -1.9, 0.75), ben * 0.12, kep(ws * (pr ? 0.95 : 1.05) + liecH, -0.5, 0.5) + ben * (0.05 + 0.09 * tha), 'YXZ');
-        x[`ongChan${ten}`].rotation.set(goi, 0, 0);
+        x[`dui${ten}`].rotation.set(kep(dui - chuiH - gap * 0.3 - kDui, -2.1, 0.75), ben * 0.12, kep(ws * (pr ? 0.95 : 1.05) + liecH, -0.5, 0.5) + ben * (0.05 + 0.09 * tha), 'YXZ');
+        x[`ongChan${ten}`].rotation.set(goi + kGoi * (pr ? 1 : 0.8), 0, 0);
         x[`banChan${ten}`].rotation.set(kep(chanW - ong, -0.15, 0.95), 0, 0);
         x[`muiChan${ten}`].rotation.set(kep((chanW - ong) * 0.3, -0.1, 0.35), 0, 0);
       }
@@ -171,6 +177,7 @@ export function createDongTacBay(T) {
       const l = lo2('lung', [0, 0], xung(-0.3), 3.6, 0.32, dt, 3 * DO);
       x.lung.rotation.set(trong(l, nf), 0, -trong(l, ns));
 
+      dien?.datTay(m, { P: cam ? 0 : 1 }); // tay phải đang giữ súng thì để vu-khi.mjs khóa
       datPhu(m);
       m.goc.updateMatrixWorld(true);
       lacTreo(T, s, m, k.treo, pl, hf, dt, nhe, nhay, (ten, b, doc, ngang) => b.rotation.set(doc, 0, ngang));
@@ -178,6 +185,8 @@ export function createDongTacBay(T) {
       const { nga } = m.khop;
       nga.quaternion.copy(nghieng(...tN)).multiply(quat(0, d.goc, 0));
       nga.position.copy(m.goc.worldToLocal(x.song3.getWorldPosition(V3()))).sub(V3(cho.song3[0], cho.song3[1] - 0.5, cho.song3[2]).applyQuaternion(nga.quaternion));
+      nga.position.x += ngam[0] * kDay;
+      nga.position.z += ngam[1] * kDay;
       cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, tia };
     },
   };

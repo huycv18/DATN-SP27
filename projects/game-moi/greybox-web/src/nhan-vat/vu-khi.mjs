@@ -221,7 +221,7 @@ const he = (T, doc, ban) => {
 };
 
 // Đặt một tay sao cho lòng bàn tay tới đúng dich (hệ thân), cùi chỏ hạ về phía cuiCho. muc 0 là giữ dáng cũ.
-function datTay(m, s, dich, cuiCho, muc) {
+export function datTay(m, s, dich, cuiCho, muc) {
   const { T, khop, long } = m;
   const [vai, khuyu] = [khop[`vai${s}`], khop[`khuyu${s}`]];
   const [u0, f0] = [khuyu.position, long[s]];

@@ -9,6 +9,7 @@ import { dungNguoiDa, coDa } from './dung-da.mjs';
 import { createDongTac } from './dong-tac.mjs';
 import { createDongTacBay } from './dong-tac-bay.mjs';
 import { datPhu } from './xuong.mjs';
+import { createDien, chonDien, canTrai } from './khung-chinh.mjs';
 import { VU_KHI, createCam, dungVuKhi } from './vu-khi.mjs';
 import { PX_U } from '../core/camera.mjs';
 
@@ -77,6 +78,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   let buoc = null; // bước chân của người đang đứng trên sàn
   let dongTac = null; // chuyển động trên bộ xương khi đứng trên sàn, thay cho buoc
   let dongTacBay = null; // và khi lơ lửng ngoài không gian
+  let dien = null; // động tác phủ thêm: bấm máy, nhặt, khoan, uống Oxy...
   let xuong = new URLSearchParams(globalThis.location?.search ?? '').get('xuong') === '1'; // GD-150: thêm ?xuong=1 để bật bản có xương, mặc định vẫn là khối rời
   let lucCu = null;
   let camSung = null; // dáng cầm vũ khí của người đang vẽ
@@ -175,9 +177,12 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const da = !!(xuong && coDa(id, bo) && (dung ? so : bo === 'ngoai'));
       if (da && !dung) dang = dangCu; // giật súng và trúng đòn do dong-tac-bay.mjs đẩy vào lò xo
       if (!da || dung) dongTacBay = null;
+      if (da && (dung ? !dongTac : !dongTacBay)) dien = createDien(T);
+      const dangDien = da ? chonDien(viec, pl, dung, time) : null;
+      const kenh = da ? dien.buoc(dangDien, dt) : null;
       if (da && !dung) { dongTac = buoc = null; } else if (da) {
-        dongTac ??= createDongTac(T);
-        dongTac.dat(lay(id, bo, true), dangCu, pl, dt, { id, so, tay, yen, viec });
+        dongTac ??= createDongTac(T, dien);
+        dongTac.dat(lay(id, bo, true), dangCu, pl, dt, { id, so, tay, yen, viec, kenh });
         this.chamSan += dongTac.vuaCham;
         buoc = null;
       } else dongTac = null;
@@ -188,9 +193,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         for (const ten of ['hongP', 'hongT', 'goiP', 'goiT']) dangCu[ten] = dang[ten]; // cất cánh thì đi tiếp từ dáng này
       } else buoc = null;
       // sung: { ma, dung, ban, giat, x, z } món đang cầm có bản 3D, đang dùng, vừa bắn, súng thụt về (u), hướng ngắm.
-      const cam3d = sung && VU_KHI[sung.ma] && !dung ? { ...sung, goc: gocMat(sung.x, sung.z), ep: pl.dashing ? 1 : Math.min(1, Math.max(0, (Math.hypot(pl.vx, pl.vz) - 3.6) / 1.2)), trai: (!viec.giu || viec.giu === 'socket' || viec.giu === 'node') && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' } : null;
+      const cam3d = sung && VU_KHI[sung.ma] && !dung ? { ...sung, goc: gocMat(sung.x, sung.z), ep: pl.dashing ? 1 : Math.min(1, Math.max(0, (Math.hypot(pl.vx, pl.vz) - 3.6) / 1.2)), trai: (!viec.giu || viec.giu === 'socket' || viec.giu === 'node') && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' && !canTrai(dangDien) } : null;
       if (cam3d) { camSung ??= createCam(); dang = camSung.truoc(dang, cam3d, dt); } else camSung = null;
-      if (da && !dung) { dongTacBay ??= createDongTacBay(T); dongTacBay.dat(lay(id, bo, true), dang, pl, dt, { id, yen, viec, cam: camSung }); }
+      if (da && !dung) { dongTacBay ??= createDongTacBay(T, dien); dongTacBay.dat(lay(id, bo, true), dang, pl, dt, { id, yen, viec, cam: camSung, kenh }); }
       this.nhap = dongTacBay?.nhap ?? 0;
       NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();

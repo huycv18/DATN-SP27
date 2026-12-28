@@ -102,5 +102,5 @@ export function dungNguoiDa(k, id, bo, chat, manhCua = null) {
   const khop = { goc, xoay: new T.Group(), nga: k.nhom(goc, [0, 0.5, 0], 'nga'), than: xuong.song3, dau: xuong.dau, lung: xuong.lung };
   for (const b of ['P', 'T']) Object.assign(khop, { [`vai${b}`]: xuong[`canhTay${b}`], [`khuyu${b}`]: xuong[`cangTay${b}`], [`hong${b}`]: xuong[`dui${b}`] });
   const long = longCua(T, so, (b) => cho[`cangTay${b}`]);
-  return { da: true, goc, xuong, cho, luoi, khung, cao: coModelCua(id), khop, long, tay: long.P, voi: voiCua(so, cho.lung) };
+  return { T, da: true, goc, xuong, cho, luoi, khung, cao: coModelCua(id), khop, long, tay: long.P, voi: voiCua(so, cho.lung) };
 }

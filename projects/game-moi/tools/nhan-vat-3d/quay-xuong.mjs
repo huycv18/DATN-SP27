@@ -1,5 +1,5 @@
 // Quay bản khối rời và bản có xương cạnh nhau (GD-150), cùng một người đi cùng một đường, vẽ bằng đúng vòng vẽ của game.
-// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra> [viet] [tram|ngoai]     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
+// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra> [viet] [tram|ngoai|tram-viec|ngoai-viec]     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
 import { createServer } from 'node:http';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,11 +8,12 @@ import { handle } from '../../greybox-web/phuc-vu.mjs';
 
 const ra = process.argv[2];
 const id = process.argv[3] ?? 'viet';
-const bo = process.argv[4] ?? 'tram';
+const canh = process.argv[4] ?? 'tram'; // -viec: các việc ngoài đi và bay (ho-so-nhan-vat.md 7.1)
 if (!ra) throw new Error('thiếu thư mục ra');
 mkdirSync(ra, { recursive: true });
 
-async function trong(id, bo) {
+async function trong(id, canh) {
+  const [bo, coViec] = canh.split('-');
   document.body.textContent = '';
   const [{ taoNhanVat }, { PX_U, createProjection }, { steer, approach }] = await Promise.all(['nhan-vat/index', 'core/camera', 'player/movement'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -58,14 +59,45 @@ async function trong(id, bo) {
     ['Chậm 3 lần: giật Rifle', 1, () => ({ ma: 'TOL-603', dung: true, ngam: A, ban: 0.25 }), 3],
     ['Chậm 3 lần: Tether bám', 1, (t) => ({ ma: 'TOL-601', dung: true, ngam: A, ban: 0.15, tia: t > 0.25 ? (t - 0.25) / 2.5 : undefined }), 3],
   ];
-  const DOAN = bo === 'tram' ? TRAM : BAY_;
+  const mot = (dai, f) => (t) => { const u = t % 1.6; return u < dai ? f(u) : {}; }; // làm một lần, nghỉ, làm lại
+  const TRAM_VIEC = [ // lệnh: [x, z, tốc độ, việc, đang bưng]
+    ['Bấm máy', 3.2, (t) => [...T, 0, mot(0.5, (u) => ({ mo: u }))(t)]],
+    ['Giữ E: sửa, làm nguội', 2.4, () => [...T, 0, { giu: 'cool' }]],
+    ['Nhặt rồi bưng đi', 3, (t) => (t < 0.5 ? [...T, 0, { nhat: Math.max(0, 1 - t / 0.35), lay: t }, 1] : [1, -1, 1.4, {}, 1])],
+    ['Giao hàng', 1.6, (t) => [...T, 0, t > 0.3 ? { dua: t - 0.3, nhat: Math.max(0, 1 - (t - 0.3) / 0.35) } : {}, t < 0.35 ? 1 : 0]],
+    ['Kéo cần', 2.7, () => [...T, 0, { giu: 'reset' }]],
+    ['Nói chuyện', 3, () => [...T, 0, { noi: true }]],
+    ['Đang bấm máy thì bỏ đi', 1.6, (t) => (t < 0.2 ? [...T, 0, { mo: t }] : [1, -1, 1.4, { mo: t }])],
+    ['Nằm trong buồng', 2, (t) => [...T, 0, { dien: ['nam', t] }]],
+    ['Tỉnh dậy', 3.4, (t) => [...T, 0, t < 3 ? { dien: ['tinhDay', t] } : {}]],
+    ['Mặc bộ đồ, sập mũ', 1.6, (t) => [...T, 0, t < 1 ? { dien: ['macDo', t] } : {}]],
+  ];
+  const t1 = { ma: 'TOL-601' };
+  const BAY_VIEC = [
+    ['Khoan', 2, () => ({ ma: 'TOL-604', dung: true, ngam: A, viec: { khoan: 'khoan' } })],
+    ['Cắt bằng Thermal Cutter', 2, () => ({ ma: 'TOL-605', dung: true, ngam: A, viec: { khoan: 'cat' } })],
+    ['Cắt bằng Salvage Cutter', 1.6, () => ({ ma: 'TOL-606', dung: true, ngam: A, viec: { khoan: 'cat', cua: true } })],
+    ['Kéo buồng ngủ đông', 2.4, () => ({ ...t1, di: A, viec: { keo: true } })],
+    ['Mở hòm', 2, () => ({ ...t1, ngam: A, viec: { giu: 'cache' } })],
+    ['Uống Oxy', 2.4, (t) => ({ ...t1, ngam: A, viec: t < 1.5 ? { giu: 'bottle', phan: t / 1.5 } : {} })],
+    ['Recall', 2.4, (t) => ({ ...t1, ngam: A, viec: t < 2 ? { giu: 'recall', phan: t / 2 } : {} })],
+    ['Nhặt đồ trôi', 1.6, (t) => ({ ...t1, ngam: A, viec: mot(0.35, (u) => ({ nhat: 1 - u / 0.35, lay: u }))(t) })],
+    ['Trúng đòn', 3.2, (t) => ({ ...t1, ngam: A, viec: mot(1, (u) => ({ dau: u, day: { x: t < 1.6 ? -1 : 0.4, z: t < 1.6 ? 0.6 : 1 } }))(t) })],
+    ['Ngạt', 2.4, () => ({ ...t1, ngam: A, mode: 'suffocating' })],
+    ['Va vách', 1.4, (t) => ({ ...t1, di: t < 0.5 ? A : [0, 0], ngam: A, dung_: t >= 0.5 && t < 0.52, viec: t > 0.5 ? { va: t - 0.5 } : {} })],
+    ['Hết đạn', 1.6, (t) => ({ ma: 'TOL-603', dung: true, ngam: A, viec: mot(0.5, (u) => ({ hetDan: u }))(t) })],
+    ['Qua cửa khí', 1.8, (t) => ({ ...t1, ngam: A, viec: { qua: t } })],
+  ];
+  const DOAN = coViec ? (bo === 'tram' ? TRAM_VIEC : BAY_VIEC) : bo === 'tram' ? TRAM : BAY_;
   const GIAT = { 'TOL-601': { lui: 1.2, GunKick: 0.08, GunTime: 0.12, BodyTiltDeg: 6, BodyTime: 0.2 }, 'TOL-603': { lui: 3, GunKick: 0.19, GunTime: 0.3, BodyTiltDeg: 18, BodyTime: 0.45 } }; // RecoilProfile
   const W = 1600; const H = 820;
   const to = document.body.appendChild(makeCanvas(W, H));
   const g = to.getContext('2d');
   const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 0, faceZ: -1, nhinX: 0, nhinZ: -1 };
   const gia = { x: 0, z: 0 };
-  const buoc = ([hx, hz, v], dt) => { // đúng số trong trạm: tăng 16,7, hãm 25, xoay 540 độ mỗi giây
+  let them = {}; // phần thêm cho ve() ở khung này
+  const buoc = ([hx, hz, v, viec = {}, tay = 0], dt) => {
+    them = { dung: true, so, tay, viec: { gia, ...viec } }; // đúng số trong trạm: tăng 16,7, hãm 25, xoay 540 độ mỗi giây
     const L = Math.hypot(hx, hz);
     Object.assign(pl, { nhinX: hx / L, nhinZ: hz / L });
     const [dx, dz] = [(hx / L) * v - pl.vx, (hz / L) * v - pl.vz];
@@ -78,21 +110,21 @@ async function trong(id, bo) {
     Object.assign(pl, { faceX: Math.cos(a + q), faceZ: Math.sin(a + q) });
   };
   let banCu = null;
-  let them = {}; // phần thêm cho ve() ở khung này
   const buocBay = (L, t, dt) => { // công thức vận tốc của trò chơi, số ở PlayerMovement và DashProfile
     const di = (L.di ?? [0, 0]).map((v, i, a) => v / (Math.hypot(...a) || 1));
     const cu = { x: pl.vx, z: pl.vz };
     const v = L.lao ? { x: di[0] * 15, z: di[1] * 15 } : pl.dashing ? { x: (cu.x / 15) * 4.8, z: (cu.z / 15) * 4.8 } : L.phanh ? approach(cu, { x: 0, z: 0 }, 36, dt).end : steer(cu, { x: di[0], z: di[1] }, { maxSpeed: 4.8, accel: 18, decel: 12, reverseMul: 2 }, dt).end;
     const h = L.ngam ?? (Math.hypot(...di) ? di : [pl.faceX, pl.faceZ]);
     const l = Math.hypot(...h);
-    Object.assign(pl, { faceX: h[0] / l, faceZ: h[1] / l, dashing: !!L.lao, mode: L.phanh ? 'braking' : 'flying', aiming: !!L.dung, hold: null });
+    Object.assign(pl, { faceX: h[0] / l, faceZ: h[1] / l, dashing: !!L.lao, mode: L.mode ?? (L.phanh ? 'braking' : 'flying'), aiming: !!L.dung, hold: null });
     const R = GIAT[L.ma];
     const ban = L.ban === undefined || t < L.ban ? 9 : t - L.ban;
     if (ban < 9 && L.ban !== banCu) { v.x -= pl.faceX * R.lui; v.z -= pl.faceZ * R.lui; }
     banCu = ban < 9 ? L.ban : null;
     for (const q of ['x', 'z']) gia[q] += (Math.max(-30, Math.min(30, (v[q] - cu[q]) / dt)) - gia[q]) * (1 - Math.exp(-10 * dt));
+    if (L.dung_) v.x = v.z = 0; // đụng vách
     Object.assign(pl, { vx: v.x, vz: v.z, x: pl.x + v.x * dt, z: pl.z + v.z * dt });
-    them = { tay: L.ma ? 1 : 0, haiTay: false, viec: { gia, giu: null, khoan: null, tia: L.tia ?? null, nhat: 0, keo: false, ban, sung: R ?? null, dau: 9, dung: 0 },
+    them = { tay: L.ma ? 1 : 0, haiTay: false, viec: { gia, giu: null, khoan: null, tia: L.tia ?? null, nhat: 0, keo: false, ban, sung: R ?? null, dau: 9, dung: 0, ...L.viec },
       sung: L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: ban < 0.2, giat: ban < R?.GunTime ? R.GunKick * (1 - ban / R.GunTime) : 0, x: pl.faceX, z: pl.faceZ } : null };
   };
   const san = (x0, y0, w, h, cx, cy, k) => { // sàn kẻ ô 0,5 u trôi theo người, để thấy bàn chân có đứng yên không
@@ -115,11 +147,11 @@ async function trong(id, bo) {
       san(x0, 0, W / 2, H, x0 + 330, 640, LON);
       g.save(); g.beginPath(); g.rect(x0, 0, W / 2, H); g.clip();
       const dau = performance.now();
-      nv[b].ve(g, cho(b, x0 + 330, 640, LON), pl, time, { id, bo, ...(bo === 'tram' ? { dung: true, viec: { gia }, so } : them) });
+      nv[b].ve(g, cho(b, x0 + 330, 640, LON), pl, time, { id, bo, ...them });
       ms[b].push(performance.now() - dau);
       g.restore();
       san(x0 + 580, 560, 200, 200, x0 + 680, 690, NHO);
-      nv[b].ve(g, cho(b, x0 + 680, 690, NHO), pl, time, { id, bo, ...(bo === 'tram' ? { dung: true, viec: { gia }, so } : them) });
+      nv[b].ve(g, cho(b, x0 + 680, 690, NHO), pl, time, { id, bo, ...them });
       g.strokeStyle = '#1F2238'; g.lineWidth = 2; g.strokeRect(x0 + 580, 560, 200, 200);
       g.fillStyle = '#1F2238'; g.font = '600 26px "Segoe UI"'; g.fillText(b ? 'Mới: có xương, da bám' : 'Cũ: khối rời', x0 + 24, 42);
       g.font = '18px "Segoe UI"'; g.fillText('Cỡ trong game', x0 + 582, 550);
@@ -150,7 +182,7 @@ async function trong(id, bo) {
       await new Promise((r) => { setTimeout(r, Math.max(0, moc - performance.now())); });
     }
     const O = 300;
-    const lay = cham === 3 || ten === DOAN[0][0] ? 12 : 0;
+    const lay = coViec || cham === 3 || ten === DOAN[0][0] ? 12 : 0;
     const d = lay ? makeCanvas(O * lay, O * 2) : null;
     let j = 0;
     for (let i = 0; i < n; i++) {
@@ -178,8 +210,8 @@ const e = await moEdge(1600, 900);
 const hetGio = setTimeout(async () => { console.error('quá 88 giây, tắt Edge'); await e.dong(); process.exit(1); }, 88000);
 try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/phuc-vu-trong`); // trang trống cùng gốc
-  const kq = await e.chay(`(${trong})(${JSON.stringify(id)}, ${JSON.stringify(bo)})`);
-  writeFileSync(join(ra, `${id}-${bo}-cu-moi.webm`), Buffer.from(kq.clip, 'base64'));
-  for (const [ten, b64] of kq.dai) writeFileSync(join(ra, `${id}-${bo}-${ten}.png`), Buffer.from(b64, 'base64'));
+  const kq = await e.chay(`(${trong})(${JSON.stringify(id)}, ${JSON.stringify(canh)})`);
+  writeFileSync(join(ra, `${id}-${canh}-cu-moi.webm`), Buffer.from(kq.clip, 'base64'));
+  for (const [ten, b64] of kq.dai) writeFileSync(join(ra, `${id}-${canh}-${ten}.png`), Buffer.from(b64, 'base64'));
   console.log(JSON.stringify({ ms: kq.ms, khung: kq.khung, dai: kq.dai.map(([t]) => t) }));
 } finally { clearTimeout(hetGio); await e.dong(); may.closeAllConnections(); may.close(); }

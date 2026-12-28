@@ -12,6 +12,8 @@ import { createDongTacBay } from '../src/nhan-vat/dong-tac-bay.mjs';
 import { createCam, dungVuKhi, VU_KHI, TAY_SAU } from '../src/nhan-vat/vu-khi.mjs';
 import { steer, approach } from '../src/player/movement.mjs';
 import { gocMat } from '../src/nhan-vat/dang.mjs';
+import { KHUNG, createDien, chonDien, canTrai, docKhung } from '../src/nhan-vat/khung-chinh.mjs';
+import { createViec } from '../src/nhan-vat/viec.mjs';
 import { soCua } from '../src/nhan-vat/dung.mjs';
 
 const k = taoDoNghe(T);
@@ -224,4 +226,65 @@ test('ngoài không gian: đổi hướng, Dash, phanh, đổi súng liên tục
   }
   const vang = (yen) => { const x = bay((t) => ({ di: t < 1 ? [1, 0] : [-1, 0], ngam: [1, 0] }), 2, { yen }).slice(60).map((o) => o.cho.muiChanP.x - o.cho.hong.x); return Math.max(...x) - Math.min(...x); };
   assert.ok(vang(true) < vang(false) * 0.95, `${vang(true).toFixed(2)} so với ${vang(false).toFixed(2)}`);
+});
+
+test('bảng động tác (7.1): khung theo thứ tự giờ, lặp thì khép kín, tay không với xa quá chiều dài cánh tay', () => {
+  for (const [ten, c] of Object.entries(KHUNG)) for (const [k, ds] of Object.entries({ ...c.than, ...(c.P && { P: c.P }), ...(c.T && { T: c.T }) })) {
+    assert.equal(ds[0][0], 0, `${ten} ${k}`);
+    gan(ds.at(-1)[0], c.giay, 1e-9, `${ten} ${k} khung cuối`);
+    assert.ok(ds.every((o, i) => !i || o[0] > ds[i - 1][0]), `${ten} ${k} lùi giờ`);
+    if (c.lap) assert.deepEqual(ds[0][1], ds.at(-1)[1], `${ten} ${k} không khép kín`);
+    if (k === 'P' || k === 'T') for (const [t, v] of ds) assert.ok(Math.hypot(...v) <= 1.12, `${ten} ${k} ở ${t}: với xa ${Math.hypot(...v).toFixed(2)}`);
+    for (const [t, v] of ds) assert.deepEqual([docKhung(ds, t, c.lap)].flat().map((x) => +x.toFixed(6)), [v].flat().map((x) => +x.toFixed(6)));
+  }
+});
+
+test('mọi động tác trong trạm và ngoài không gian: vào ra giữa chừng mà không khớp nào nhảy, không số hỏng', () => {
+  const TRAM = ['bamMay', 'lamMay', 'nhat', 'giao', 'keoCan', 'noi', 'nam', 'tinhDay', 'macDo'];
+  for (const ten of Object.keys(KHUNG)) {
+    const tram = TRAM.includes(ten);
+    const m = tram ? viet : ngoai;
+    const dien = createDien(T);
+    const dong = tram ? createDongTac(T, dien) : createDongTacBay(T, dien);
+    const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, mode: 'flying', hold: null };
+    let d = null;
+    let truoc = null;
+    const c = KHUNG[ten];
+    for (let i = 0; i < 60 * 3; i++) {
+      const t = i / 60 - 0.5;
+      const dang = t >= 0 && t < Math.min(1.7, c.lap ? 9 : c.giay * 0.7) ? [ten, t] : null; // bỏ dở ở 70%
+      d = tronDang(d, dangCua(pl, i / 60, { dung: tram, id: 'viet' }), 1 / 60);
+      const kenh = dien.buoc(dang, 1 / 60);
+      dong.dat(m, { ...d }, pl, 1 / 60, { id: 'viet', so: SO, kenh });
+      m.goc.updateMatrixWorld(true);
+      const cho = Object.fromEntries(Object.entries(m.xuong).map(([q, x]) => [q, x.getWorldPosition(new T.Vector3())]));
+      assert.ok(Object.values(cho).every((w) => w.toArray().every(Number.isFinite)), ten);
+      if (truoc && !(c.than?.nam && i < 32)) for (const q in cho) assert.ok(cho[q].distanceTo(truoc[q]) < 0.2, `${ten}: ${q} nhảy ${cho[q].distanceTo(truoc[q]).toFixed(2)} u ở ${t.toFixed(2)} giây`); // cảnh nằm vào thẳng thế nằm
+      truoc = cho;
+    }
+  }
+});
+
+test('chọn động tác đúng việc trong trò chơi: bấm máy, lấy, giao, kéo cần, nói chuyện, trúng đòn, uống Oxy, va vách, hết đạn', () => {
+  const nghe = {};
+  const ctx = { events: { on: (ten, f) => { nghe[ten] = f; } }, player: {}, cargo: { kg: 0 }, gear: { slots: ['TOL-601'], active: 0, mining: { nodeId: null } }, game: { flags: {} }, trade: { hand: null, hold: null } };
+  const viec = createViec(ctx);
+  const pl = { x: 0, z: 0, vx: 0, vz: 0, mode: 'flying', hold: null };
+  let gio = 10;
+  const chon = (dung) => chonDien(viec(pl, gio += 0.02, dung), pl, dung, gio)?.[0] ?? null;
+  const nghi = () => { gio += 3; };
+  assert.equal(chon(true), null);
+  nghe['tram:mo']({}); assert.equal(chon(true), 'bamMay'); nghi();
+  ctx.trade.hand = 'CGO-101'; assert.equal(chon(true), 'nhat'); nghi();
+  ctx.trade.hand = null; assert.equal(chon(true), 'giao'); nghi();
+  ctx.trade.hold = { type: 'reset', progress: 0.2 }; assert.equal(chon(true), 'keoCan');
+  ctx.trade.hold = { type: 'cool', progress: 0.2 }; assert.equal(chon(true), 'lamMay'); ctx.trade.hold = null;
+  ctx.game.flags.canh = ['C1.1']; assert.equal(chon(true), 'noi'); delete ctx.game.flags.canh;
+  assert.equal(chon(false), null);
+  pl.hold = { type: 'bottle', ticks: 30, duration: 75 }; assert.equal(chon(false), 'uong'); gan(viec(pl, gio += 0.02).phan, 0.4, 1e-9);
+  pl.hold = { type: 'recall', ticks: 1, duration: 10 }; assert.equal(chon(false), 'recall');
+  nghe['creature:hit']({ oxyLoss: 5, pushX: 1, pushZ: 0 }); assert.equal(chon(false), 'dau', 'trúng đòn đè lên việc đang làm'); pl.hold = null; nghi();
+  pl.vx = 4; chon(false); nghe['player:collide']({}); pl.vx = 0; assert.equal(chon(false), 'va'); nghi();
+  chon(false); nghe['gear:note']({ text: 'hết đạn' }); assert.equal(chon(false), 'hetDan');
+  assert.ok(canTrai(['uong', 0]) && !canTrai(['khoan', 0]) && !canTrai(null));
 });
