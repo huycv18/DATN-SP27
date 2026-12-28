@@ -1,7 +1,7 @@
 // Việt và Niamh bằng hình chụp sẵn từ chính model 3D (tools/nhan-vat-3d/chup-2d.mjs), dùng khi không có WebGL,
 // lúc WebGL vừa mất, hoặc khi model chưa nạp xong. Mỗi file: 8 cột theo hướng mặt, mỗi hàng một dáng.
 import { gocMat } from './dang.mjs';
-import { saiCua } from './buoc.mjs';
+import { saiCua } from './dong-tac.mjs';
 import { NGUOI } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 

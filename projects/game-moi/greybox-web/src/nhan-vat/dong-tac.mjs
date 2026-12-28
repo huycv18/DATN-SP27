@@ -141,6 +141,9 @@ export function doMem(T, s, m, { dy, dv, quay, dt, nhe }) {
   }
 }
 
+/** Độ dài một bước đôi (u) của người này ở tốc độ v, cho hình 2D dự phòng. */
+export const saiCua = (id, v, so) => sai(v, so, NET[id].nhip).dai;
+
 export function createDongTac(T, dien = null) {
   const V3 = () => new T.Vector3();
   const [A, B, C, D] = [V3(), V3(), V3(), V3()];

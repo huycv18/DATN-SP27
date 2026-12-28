@@ -8,10 +8,11 @@ import { handle } from '../../greybox-web/phuc-vu.mjs';
 const may = createServer((q, s) => handle(q, s));
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 const e = await moEdge(800, 600);
+const hetGio = setTimeout(async () => { console.error('quá 88 giây, tắt Edge'); await e.dong(); process.exit(1); }, 88000);
 // Chạy trong trang: đi thật từng khung 1/60 giây cho dáng vào nếp rồi mới chụp.
 async function chup(chon) {
   document.body.textContent = '';
-  const [{ taoNhanVat, NGUOI }, H, { createCamera }, { saiCua }] = await Promise.all(['nhan-vat/index', 'nhan-vat/hinh-2d', 'core/camera', 'nhan-vat/buoc'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
+  const [{ taoNhanVat, NGUOI }, H, { createCamera }, { saiCua }] = await Promise.all(['nhan-vat/index', 'nhan-vat/hinh-2d', 'core/camera', 'nhan-vat/dong-tac'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const nv = await taoNhanVat({ makeCanvas });
   if (!nv) throw new Error('máy chụp phải có WebGL');
@@ -55,4 +56,4 @@ try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/phuc-vu-trong`); // trang trống cùng gốc
   const ra = await e.chay(`(${chup})(${JSON.stringify(process.argv.slice(2))})`);
   for (const [ten, b64] of Object.entries(ra)) { const b = Buffer.from(b64, 'base64'); writeFileSync(new URL(`../../greybox-web/anh/nhan-vat/${ten}.webp`, import.meta.url), b); console.log(ten, `${Math.round(b.length / 1024)} KB`); }
-} finally { await e.dong(); may.closeAllConnections(); may.close(); }
+} finally { clearTimeout(hetGio); await e.dong(); may.closeAllConnections(); may.close(); }
