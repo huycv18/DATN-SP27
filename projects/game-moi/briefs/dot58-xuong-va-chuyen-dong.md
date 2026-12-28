@@ -58,7 +58,7 @@ Chỉ đổi hình. Tốc độ, va chạm, tầm nhặt, nhịp bắn, vị tr�
 | 4 | Jonas và Mei dựng thẳng trên bộ xương mới, không dựng trên bộ khớp cũ rồi làm lại | GDM |
 | 5 | Chụp lại hình 2D dự phòng. Xuất GLB có xương, da và clip cho dự án Unity (`tools/nhan-vat-3d/xuat-glb`) | Tech Lead |
 
-Bước 1 chưa được Lead gật thì chưa làm bước 3.
+Từ 2026-12-28 các cửa "Lead xem clip" do GDM duyệt thay, theo lời Lead "cứ tiếp tục làm và triển khai liên tục mà ko cần có tôi đi nhé" (DECISIONS). GDM đã gật bước 1 và 2 ngày 2026-12-29. Lead đã được gửi clip bước 1, chưa phản hồi. Lead chê thì quay lại sửa.
 
 Đo: thời gian vẽ nhân vật mỗi khung không quá 1,5 lần bản 130, bốn người cùng màn vẫn đủ nhịp khung. Không tăng bộ nhớ hình.
 
