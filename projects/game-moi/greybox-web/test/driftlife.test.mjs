@@ -13,6 +13,11 @@ const DT = 0.02;
 const data = docJson('../ban-giao/greybox-web/greybox-map.json');
 const c1 = await napC1();
 const c1Attack = (id) => attackDef((t) => c1[t], id);
+// Số của Scrapmaw đọc từ bảng: gd-combat cân lại thì test không phải sửa.
+const BOSS_MAU = c1.so.BossDefinition['BS-1'].MaxHP;
+const XUC_TU = c1.so.BossPart['BS-1-XT'].PartHP;
+const NAC = c1.so.BossPart['BS-1-LOI-NAC'];
+const conSauNac = (n) => BOSS_MAU - (n * BOSS_MAU) / NAC.CrackStages;
 
 // Chỉ map và creature. game giả đặt ctx.game, người là một điểm do test điều khiển.
 async function world({ seed = null, game = true } = {}) {
@@ -410,16 +415,17 @@ test('Scrapmaw pha 1: chỉ Tether phá xúc tu, bắn thân không tác dụng,
   assert.equal(w.ctx.boss.state, 'p1');
   assert.equal(w.ctx.creatures.filter((c) => c.speciesId === 'BS-1').length, 4);
   shoot(w, 'BS-1');
-  assert.equal(part(w.ctx, 'BS-1').hp, 75);
+  assert.equal(part(w.ctx, 'BS-1').hp, BOSS_MAU);
   shoot(w, 'BS-1:NEO-N', 3, 'TOL-603');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 30, 'Rifle không phá xúc tu');
-  for (let i = 0; i < 9; i++) shoot(w, 'BS-1:NEO-N');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 3);
+  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, XUC_TU, 'Rifle không phá xúc tu');
+  const phat = Math.ceil(XUC_TU / 3); // mỗi phát Tether 3
+  for (let i = 0; i < phat - 1; i++) shoot(w, 'BS-1:NEO-N');
+  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, XUC_TU - 3 * (phat - 1));
   shoot(w, 'BS-1:NEO-N');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined, 'đứt sau 10 phát');
+  assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined, `đứt sau ${phat} phát`);
   w.run(5);
   const hit = w.log.find((e) => e.name === 'creature:hit' && e.type === 'scrapmaw_sweep_near');
-  assert.ok(hit && hit.oxyLoss === 9);
+  assert.equal(hit?.oxyLoss, c1Attack('scrapmaw_sweep_near').oxy);
 });
 
 // Chờ tới lúc thân bắt đầu báo đòn tên name, người đứng theo cho.
@@ -539,16 +545,16 @@ function cuaSoA(w) {
   return cu;
 }
 
-test('Pha 2: hai cú lao liền, chỉ cú cuối trượt mới lộ lõi 3,2 giây, hết cửa sổ thì ra đòn khép', async () => {
+test('Pha 2: hai cú lao liền, chỉ cú cuối trượt mới lộ lõi, hết cửa sổ thì ra đòn khép', async () => {
   const w = await pha2();
   const body = part(w.ctx, 'BS-1');
   shoot(w, 'BS-1');
-  assert.equal(body.hp, 75, 'ngoài cửa sổ');
+  assert.equal(body.hp, BOSS_MAU, 'ngoài cửa sổ');
   assert.equal(cuaSoA(w), 2);
-  gan(w.ctx.boss.exposedTime, 3.2, 0.03, 'cửa sổ A');
+  gan(w.ctx.boss.exposedTime, NAC.VulnerableDurationA, 0.03, 'cửa sổ A');
   shoot(w, 'BS-1', 3, 'TOL-603');
-  assert.equal(body.hp, 72);
-  w.run(3);
+  assert.equal(body.hp, BOSS_MAU - 3);
+  w.run(NAC.VulnerableDurationA - 0.2);
   assert.equal(body.attack, null, 'vỏ còn mở thì không đánh');
   place(w.ctx, body.x + 2.5, body.z);
   until(w, () => body.attack, () => {}, 1);
@@ -598,18 +604,18 @@ test('Lõi rạn bốn nấc: tới nấc thì bỏ sát thương thừa, vỏ k
   const body = part(w.ctx, 'BS-1');
   assert.equal(cuaSoA(w), 2);
   shoot(w, 'BS-1', 100);
-  gan(body.hp, 56.25, 1e-9, 'nấc 1');
+  gan(body.hp, conSauNac(1), 1e-9, 'nấc 1');
   assert.equal(w.ctx.boss.cracks, 1);
   w.run(DT);
   assert.equal(w.ctx.boss.exposed, false);
   shoot(w, 'BS-1');
-  gan(body.hp, 56.25, 1e-9, 'vỏ đã khép');
+  gan(body.hp, conSauNac(1), 1e-9, 'vỏ đã khép');
   place(w.ctx, 41, 2);
   until(w, () => body.attack, () => {}, 0.2);
   assert.ok(['scrapmaw_stab', 'scrapmaw_tail'].includes(body.attack.name), body.attack.name);
   assert.equal(cuaSoA(w), 2);
   shoot(w, 'BS-1', 100);
-  gan(body.hp, 37.5, 1e-9, 'nấc 2');
+  gan(body.hp, conSauNac(2), 1e-9, 'nấc 2');
   place(w.ctx, 41, 2);
   assert.equal(cuaSoA(w), 3);
 });
@@ -637,7 +643,7 @@ test('Scrapmaw: dụ vào vùng phóng điện của lõi phòng thì khựng v�
   until(w, () => w.ctx.boss.staggered, () => place(w.ctx, 43.2, 6));
   gan(w.ctx.boss.exposedTime, 6, 0.05, 'giây lộ lõi');
   shoot(w, 'BS-1', 100);
-  gan(part(w.ctx, 'BS-1').hp, 56.25, 1e-9, 'một nấc');
+  gan(part(w.ctx, 'BS-1').hp, conSauNac(1), 1e-9, 'một nấc');
   w.run(DT);
   assert.ok(!w.ctx.boss.exposed && !w.ctx.boss.staggered);
 });
@@ -650,7 +656,7 @@ test('Scrapmaw: rời phòng quá 10 giây thì reset, chưa đủ thì giữ', 
   assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined);
   w.run(1.5);
   assert.equal(w.ctx.boss.state, 'idle');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 30);
+  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, XUC_TU);
 });
 
 test('Scrapmaw chết: boss:down, mở D3, loot nhặt tay có SMP-191, chuyến sau không sống lại', async () => {
