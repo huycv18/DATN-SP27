@@ -133,7 +133,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-10 | Ở: Station Ember, cụm module một tầng quanh trung tâm kết nối. Làm: đi tới phòng theo mục tiêu, xem Kho, công thức, bản đồ và Sổ tay từ xa (LOCKED D-ST-08). Về: cửa khí để ra ngoài. | Đi tới mục tiêu hiện tại |
 | UI-11 | Ở: Cửa khí trước chuyến. Làm: chọn 3 món cho Toolbelt, xem Oxy, kg túi và World Map, bấm Sẵn sàng thì bảng thu gọn lên HUD (D-UX-01). Host có nút Mời ra cạnh tên người chưa Ready (LOCKED D-GDD-06). Về: Esc đóng bảng khi chưa Ready, đã Ready thì bấm Bỏ sẵn sàng hoặc rời khu. | Ready |
 | UI-12 | Ở: Kho chung không giới hạn. Làm: xem số lượng, kg, sao của mẫu sống, lọc và tìm. Về: Esc. | Tìm một món |
-| UI-13 | Ở: Xưởng. Làm: tinh chế, chế hàng loạt, Craft Missing có xem trước cả chuỗi (LOCKED D-ST-04, cách xác nhận PROPOSED I-CFG-08), chế xong ngay. Về: Esc. | Chế |
+| UI-13 | Ở: Xưởng. Làm: thẻ Chế (tinh chế, vật tiêu hao, Bộ kích nguồn) chế hàng loạt được. Thẻ Nâng cấp gồm cả mua bốn món, giá Tally ghi ngay ở từng dòng, thiếu thì ghi thiếu bao nhiêu Tally và vật liệu gì. Craft Missing có xem trước cả chuỗi, không tự tinh chế ngầm (LOCKED D-ST-04, cách xác nhận PROPOSED I-CFG-08), xong ngay. Về: Esc. | Chế |
 | UI-16 | Ở: thẻ Nâng cấp của Xưởng. Làm: xem chỉ số trước và sau, vật liệu và Tally, nâng cấp có hiệu lực ngay. Về: Esc hoặc đổi thẻ. | Nâng cấp |
 | UI-15 | Ở: Shop ở Khoang liên lạc. Làm: mua linh kiện và vật tư có hạn theo ngày, giá cố định, không bán ngược. Về: Esc. | Mua |
 | UI-17 | Ở: phòng đang hỏng. Làm: xem vật liệu cần, bấm xác nhận một lần, xem cảnh sửa ngắn. Về: Esc hoặc bước ra. | Sửa |
@@ -492,7 +492,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T51 | Giao thành công mở manh mối boss | Sau phiên đầu, Tikko nói chuyện | Manh mối vào Sổ tay, khu Scrapmaw mở | Đọc | Đóng thoại | D-C1-02 |
 | T28 | Van qua chương mua ở Shop | Vào Khoang liên lạc sau phiên đầu | Van nằm đầu danh sách, giá hiện rõ | Xem, mua khi đủ Tally | Xem 1 lần | D-C1-03, D-ST-07 |
 | T48 | Buổi tối chọn bán, đi đêm hoặc bỏ qua | Pha Tối đầu tiên sau phiên đầu | UI-38 ba lựa chọn | Chọn một | Chọn xong | D-C1-07 |
-| T27 | Nâng cấp là tùy chọn, hiệu lực ngay | Đủ vật liệu và Tally cho một nâng cấp lần đầu | Thẻ Nâng cấp ở Xưởng | Xem trước và sau, nâng hoặc bỏ | Mua hoặc đóng | D-ST-04 |
+| T27 | Nâng cấp là tùy chọn, hiệu lực ngay | Đủ vật liệu và Tally cho một nâng cấp hoặc món mới lần đầu | Thẻ Nâng cấp ở Xưởng | Xem trước và sau, nâng hoặc bỏ | Mua hoặc đóng | D-ST-04 |
 | T42 | Chất thải đầy thì máy kẹt | Hoạt động Waste mở | Vạch chất thải gần đầy | Giữ Tương tác nén | Nén 1 lần | D-C1-04 |
 | T43 | Máy nóng thì chậm | Hoạt động Cooling mở | Vạch nhiệt đang cao | Giữ Tương tác làm mát | Làm mát 1 lần | D-C1-04 |
 | T44 | Dock cần reset trước khi đón tàu | Hoạt động Dock Reset mở | Một dock kẹt khóa | Giữ Tương tác ở dock | Reset 1 lần | D-C1-04 |

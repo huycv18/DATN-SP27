@@ -88,9 +88,9 @@ Ví dụ: "Mình về với 14 phế liệu và 2 con Driftmoth còn sống. Đ�
 
 15. **Đường thẳng (LOCKED D-EXP-44, K30).** Mỗi track đi từ cấp này sang cấp kế tiếp. Không chia nhánh, không phân điểm, không nhảy cấp. Cấp mới ghi giá trị tuyệt đối, không cộng dồn từ cấp trước.
 16. **Chung và riêng (LOCKED D-EXP-43, 63).** Oxy, Cargo, Thruster và Suit nâng một lần, cả nhóm cùng nhận. Vũ khí, dụng cụ và cấp của chúng thuộc từng người. Blueprint và công thức mở một lần cho cả nhóm.
-17. **Chi phí (LOCKED D-ST-04).** Một cấp tốn vật liệu và có thể tốn Tally. Xưởng trừ cả hai cùng lúc khi xác nhận. Thiếu một trong hai thì không trừ gì.
+17. **Chi phí (LOCKED D-ST-04, Lead 2026-12-28).** Một cấp tốn Tally cộng vật liệu tinh chế (COM), không đòi tài nguyên thô. Thermal Cutter, Salvage Cutter, Stasis Gun và Plasma Rifle là mốc từ bậc 0 (chưa có) lên bậc 1 ở thẻ Nâng cấp, nên chỉ mua được sau phiên bán đầu. Thiếu vật liệu tinh chế mà đủ đồ thô thì Xưởng hỏi trước khi tinh chế phần thiếu, không tự trừ. Xưởng trừ cả hai cùng lúc khi xác nhận. Thiếu một trong hai thì không trừ gì.
 18. **Có hiệu lực ngay (LOCKED D-ST-03).** Nâng cấp xong tức thời. Chuyến sau dùng giá trị mới.
-19. **Một mốc ở chương 1 (LOCKED D-C1-17).** Mỗi track có đúng một nâng cấp đáng kể trong chương 1. Chương sau không bị giới hạn này.
+19. **Một mốc ở chương 1 (LOCKED D-C1-17).** Mỗi track có đúng một nâng cấp đáng kể trong chương 1, không tính mốc mua món (bậc 0 lên 1). Chương sau không bị giới hạn này.
 20. **Cargo lớn dần (LOCKED D-EXP-42).** Cấp càng cao thì mỗi lần nâng cộng càng nhiều kg. Không có nâng cấp số ô hiển thị, và Toolbelt luôn là 4 ô.
 21. **Không ép mua (LOCKED D-C1-19, PROPOSED I-C1-14).** Không nâng cấp nào là điều kiện của boss, van hay qua chương. Vùng đã mở thì vào được dù trang bị yếu, đổi lại rủi ro cao hơn. Node cứng vẫn cần đúng bậc dụng cụ, luật ở [vat-pham.md](vat-pham.md).
 
@@ -152,6 +152,10 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 | UPG-BAG-1 | Cargo | Cả nhóm | 30 lên 40 kg (PROTOTYPE) | Chỉ là số: mang về nhiều hơn | 930 | Có | REFERENCE |
 | UPG-THR-1 | Thruster | Cả nhóm | Tốc độ 4,8 lên 5,2 u/s, gia tốc giữ 18, hồi Dash 1,2 xuống 1,1 giây (REFERENCE) | Chỉ là số: chuyến gọn hơn, né dễ hơn | 650 | Có | REFERENCE |
 | UPG-ENV-1 | Suit | Cả nhóm | Giảm sát thương vào Oxy 0% lên 10% (PROPOSED, bản cũ 5%) | Chỉ là số: chịu hazard và đòn tốt hơn, không phải vé vào vùng | 600 | Có | PROPOSED |
+| UPG-THC-1 | Thermal Cutter | Từng người | Chưa có lên bậc 1 | Mở khả năng: khai thác được băng | 150 | Có | PROPOSED |
+| UPG-SVC-1 | Salvage Cutter | Từng người | Chưa có lên bậc 1 | Mở khả năng: cắt được xác gắn cứng | 150 | Có | PROPOSED |
+| UPG-STA-1 | Stasis Gun | Từng người | Chưa có lên bậc 1, cần BPR-111 | Mở khả năng: làm tê liệt | 250 | Có | PROPOSED |
+| UPG-RIF-1 | Plasma Rifle | Từng người | Chưa có lên bậc 1, cần BPR-112 | Mở khả năng: bắn tỉa | 350 | Có | PROPOSED |
 | UPG-TET-2 | Plasma Tether | Từng người | Sát thương giữ 3 (LOCKED D-GDD-01 cho hướng gần phẳng), lực bắt 15 lên 25, tầm 7 lên 8 u, bậc bắt 1 lên 2 (PROTOTYPE) | Mở khả năng: bắt được loài kháng cự mạnh hơn (LOCKED D-EXP-19) | 450 | Có | PROPOSED |
 | UPG-DRL-2 | Mining Drill | Từng người | Mining Damage 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 | Đào nhanh hơn. Vành đai ngoài chưa có khoáng bậc 2 | 350 | Có | PROPOSED |
 | UPG-THC-2 | Thermal Cutter | Từng người | Như trên | Cắt băng nhanh hơn. Vành đai ngoài chưa có băng bậc 2 | 300 | Có | PROPOSED |
@@ -161,7 +165,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 
 - Vật liệu từng cấp ở [vat-pham.md](vat-pham.md) mục Nâng cấp.
 - Giá trị trước và sau của Oxy, Cargo, Thruster, Suit do [nguoi-choi.md](nguoi-choi.md) giữ. Chỉ số vũ khí và dụng cụ do [combat-driftlife.md](combat-driftlife.md) và [vat-pham.md](vat-pham.md) giữ.
-- Chi phí chế lần đầu của Thermal Cutter, Salvage Cutter, Stasis Gun và Plasma Rifle ở [vat-pham.md](vat-pham.md). Khoảng 300 đến 600 Tally ở trên là giá nâng cấp, không phải giá chế. Gói không cho số Tally nào cho việc chế.
+- Bốn mốc mua món (bậc 0 lên 1) tổng 900 Tally, khoảng 0,6 phiên bán. Sim chương 1 ngày 2026-12-28 (200 lượt): người trung bình mua đủ bốn món và Oxy mất 119 phút P50, chỉ mua van 97 phút.
 - Vật tư thường ở Shop cũng là khoản tùy chọn. Danh sách thử (PROPOSED):
 
 | Món | Tally | Số lượng mỗi ngày |

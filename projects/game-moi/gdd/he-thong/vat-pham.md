@@ -113,11 +113,11 @@ Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 s
 | ID | Trang bị | Vai trò | Cách mở | Sở hữu | Track nâng cấp | Chỉ số trọng tâm | Nhãn |
 |---|---|---|---|---|---|---|---|
 | TOL-601 | Plasma Tether | Vũ khí mặc định: gây damage và bắt | Có từ đầu | Mỗi người, ô 1 bắt buộc | UPG-TET | Damage, Capture Power, tầm, nhịp | MVP |
-| TOL-602 | Stasis Gun | Làm tê liệt, không sát thương | BPR-111, RCP-213, hoặc tìm thấy | Cá nhân | UPG-STA | Stasis Power, thời gian choáng, đạn | MVP |
-| TOL-603 | Plasma Rifle | Vũ khí combat | BPR-112, RCP-214, hoặc tìm thấy | Cá nhân | UPG-RIF | Damage, nhịp, đạn | MVP |
+| TOL-602 | Stasis Gun | Làm tê liệt, không sát thương | BPR-111 rồi mua ở thẻ Nâng cấp (UPG-STA-1), hoặc tìm thấy | Cá nhân | UPG-STA | Stasis Power, thời gian choáng, đạn | MVP |
+| TOL-603 | Plasma Rifle | Vũ khí combat | BPR-112 rồi mua ở thẻ Nâng cấp (UPG-RIF-1), hoặc tìm thấy | Cá nhân | UPG-RIF | Damage, nhịp, đạn | MVP |
 | TOL-604 | Mining Drill | Khai thác khoáng | Có từ đầu | Cá nhân | UPG-DRL | Mining Damage, nhịp, bậc | MVP |
-| TOL-605 | Thermal Cutter | Khai thác băng | RCP-211 sau cứu Ingrid và sửa Xưởng | Cá nhân | UPG-THC | Mining Damage, nhịp, bậc | MVP |
-| TOL-606 | Salvage Cutter | Cắt xác gắn cứng, mở hòm gia cố | RCP-212 sau cứu Ingrid và sửa Xưởng | Cá nhân | UPG-SVC | Mining Damage, nhịp, bậc | MVP |
+| TOL-605 | Thermal Cutter | Khai thác băng | Mua ở thẻ Nâng cấp (UPG-THC-1), sau phiên bán đầu | Cá nhân | UPG-THC | Mining Damage, nhịp, bậc | MVP |
+| TOL-606 | Salvage Cutter | Cắt xác gắn cứng, mở hòm gia cố | Mua ở thẻ Nâng cấp (UPG-SVC-1), sau phiên bán đầu | Cá nhân | UPG-SVC | Mining Damage, nhịp, bậc | MVP |
 | TOL-607 | Containment Gun | Bắt loài chuyên dụng | TBD | Cá nhân | - | TBD | Sau MVP |
 | TOL-401 | Bộ kích nguồn | Chìa mở cửa khóa nguồn ở Cinder | RCP-205 | Chung cả nhóm | - | - | MVP |
 | TOL-402 | Máy cắt thân tàu | Chìa vào Cradle Interior | BPR-105, RCP-206 | Chung cả nhóm | - | - | Sau MVP |
@@ -125,15 +125,15 @@ Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 s
 
 **E2. Mở khóa và sở hữu (D-EXP-22, 39, 43, D-C1-16. LOCKED).**
 - Plasma Tether và Mining Drill có từ đầu, mỗi người một bộ.
-- Thermal Cutter và Salvage Cutter: công thức mở cho cả nhóm khi đã cứu Ingrid và sửa Xưởng.
+- Thermal Cutter và Salvage Cutter: thẻ Nâng cấp bán cho cả nhóm sau phiên bán đầu (Lead 2026-12-28).
 - Stasis Gun và Plasma Rifle: mở bằng Blueprint, nhiệm vụ hoặc khám phá. Ở chương 1 cả hai Blueprint nằm trong Station Cinder: BPR-111 ở phòng của Ingrid (C3), BPR-112 ở phòng của Linh (C5), nên ai đi hết truyện cũng gặp (LOCKED D-GDD-09). Mất trong chuyến thất bại thì Blueprint xuất hiện lại tại chỗ cũ (PROPOSED).
-- Mở khóa một lần cho cả nhóm. Mỗi người tự chế hoặc tự tìm trang bị của mình. Người này chế không làm người kia tự có.
+- Mở khóa một lần cho cả nhóm. Mỗi người tự mua hoặc tự tìm trang bị của mình. Người này mua không làm người kia tự có.
 - Trang bị nhặt được trong chuyến dùng ngay và mang về để sở hữu lâu dài. Chỉ thành sở hữu khi thoát thành công, nhặt trùng món đã có thì không tự lên cấp (I-CFG-09, PROPOSED). Đổi chỗ, chuyển cho đồng đội, và có được chọn làm món giữ khi thất bại hay không: TBD (TBD-16).
 - Trang bị đã sở hữu không có độ bền, không mất khi thất bại.
 
 **E3. Đạn (D-EXP-21. LOCKED).** Plasma Tether không giới hạn đạn. Vũ khí phụ nạp đầy miễn phí đầu mỗi Expedition. Hết đạn thì không bắn được tới khi nhặt đạn trên map. Đổi ô không nạp lại. Số đạn đầu chuyến: Stasis Gun 6, Plasma Rifle 12. Mỗi hộp đạn nhặt được cho 2 và 4 (PROPOSED).
 
-**E4. Nâng cấp tuyến tính (K30, D-EXP-44, D-C1-17. LOCKED).** Mỗi trang bị tăng cấp theo một đường, không chia nhánh, không phân điểm. Chương 1 mỗi track có một mốc đáng kể (lên cấp 2), chương sau có thể thêm cấp. Cấp nâng cấp trang bị là của riêng từng người.
+**E4. Nâng cấp tuyến tính (K30, D-EXP-44, D-C1-17. LOCKED).** Mỗi trang bị tăng cấp theo một đường, không chia nhánh, không phân điểm. Chương 1 mỗi track có một mốc đáng kể (lên cấp 2), chương sau có thể thêm cấp. Bốn món không có từ đầu thêm mốc mua món (bậc 0 lên 1), trả bằng Tally và vật liệu tinh chế, mua xong tự vào ô trống của Toolbelt. Cấp nâng cấp trang bị là của riêng từng người.
 
 **E5. Chỉ số trọng tâm.** Plasma Tether theo cấp (PROTOTYPE, ReferenceValues). Cấp 2 là mốc chương 1, sát thương giữ 3 và nhịp giữ 0,8 như cấp 1, vì Lead chốt nâng cấp chỉ tăng sức bắt, tầm và cấp loài (LOCKED D-GDD-01, gói ghi 4 và 0,75). Cấp 3 đến 5 còn là số của gói, tăng tới 9 nên trái D-GDD-01. Làm chương 2 thì đặt lại: loài 10 HP muốn còn cửa 3 sao thì sát thương không được quá 3.
 
@@ -187,15 +187,15 @@ Ngoài không gian không có chỗ tựa chân, bắn là bị đẩy ngược 
 
 ### 2.5 Công thức và Xưởng
 
-**C1. Chế tức thời (K35, D-ST-03. LOCKED).** Tinh chế, chế trang bị và nâng cấp ở Xưởng xong ngay khi xác nhận, làm hàng loạt được (trừ trang bị, nâng cấp, sửa khoang). Không có hàng đợi và không chờ qua ngày. Giao dịch nguyên tử: host trừ đủ nguyên liệu rồi trả kết quả đúng một lần, thiếu một món thì không trừ gì.
+**C1. Chế tức thời (K35, D-ST-03. LOCKED).** Tinh chế, chế vật tiêu hao và nâng cấp (kể cả mua trang bị) ở Xưởng xong ngay khi xác nhận, làm hàng loạt được (trừ trang bị, nâng cấp, sửa khoang). Không có hàng đợi và không chờ qua ngày. Giao dịch nguyên tử: host trừ đủ nguyên liệu rồi trả kết quả đúng một lần, thiếu một món thì không trừ gì.
 
-**C2. Độ sâu chuỗi (D-ST-04. LOCKED).** Công thức cơ bản dùng tài nguyên thô. Công thức cao hơn dùng vật liệu tinh chế cộng thứ khác. Nâng cấp dùng vật liệu, cộng Tally nếu kinh tế quy định. Chuỗi Xưởng sâu nhất hiện là 2 bước (thô, tinh chế, thành phẩm).
+**C2. Độ sâu chuỗi (D-ST-04. LOCKED).** Công thức cơ bản dùng tài nguyên thô. Công thức cao hơn dùng vật liệu tinh chế cộng thứ khác. Nâng cấp dùng vật liệu tinh chế cộng Tally (Lead 2026-12-28). Thẻ Chế chỉ còn tinh chế, vật tiêu hao và Bộ kích nguồn. Chuỗi Xưởng sâu nhất hiện là 2 bước (thô, tinh chế, thành phẩm).
 
 **C3. Craft Missing (D-ST-04. LOCKED, chi tiết PROPOSED I-CFG-08).** Khi thiếu vật liệu tinh chế, bấm Craft Missing: xem trước kế hoạch gồm món sẽ tinh chế và nguyên liệu bị trừ, chọn nguyên liệu thay thế nếu công thức cho nhóm loài (gợi ý món GTĐ thấp trước), xác nhận một lần cho cả kế hoạch. Không tự lấy vật nhiệm vụ. Không đổi luật đạn.
 
-Ví dụ: "Chế Stasis Gun thiếu hai thỏi sắt. Tôi bấm Craft Missing, thấy nó sẽ nung 4 quặng, đồng ý một phát là xong cả súng."
+Ví dụ: "Mua Stasis Gun thiếu hai thỏi sắt. Tôi bấm Craft Missing, thấy nó sẽ nung 4 quặng, đồng ý một phát là xong cả súng."
 
-**C4. Công thức.** Nguyên liệu của Thermal Cutter và Salvage Cutter chỉ dùng thứ lấy được bằng tay, hòm và Mining Drill, theo điều kiện ở mục 5. Số lượng của chương 1 là PROPOSED.
+**C4. Công thức.** RCP-211 đến 214 là vật liệu của bốn mốc UPG-THC-1, SVC-1, STA-1, RIF-1. Nguyên liệu của Thermal Cutter và Salvage Cutter chỉ dùng thứ lấy được bằng tay, hòm và Mining Drill, theo điều kiện ở mục 5. Số lượng của chương 1 là PROPOSED.
 
 <!--B:RECIPE-->
 | Recipe ID | Tên | Nơi chế | Đầu vào | Đầu ra | Mở bằng | Nhãn |
@@ -207,10 +207,10 @@ Ví dụ: "Chế Stasis Gun thiếu hai thỏi sắt. Tôi bấm Craft Missing, 
 | RCP-105 | Lọc băng | Xưởng | 2 x RES-105 | 1 x COM-105 | Cứu Ingrid, sửa Xưởng | MVP |
 | RCP-131 | Nạp Bình Oxy nhỏ | Xưởng | 1 x COM-105, 1 x COM-101 | 1 x CON-101 | Cứu Ingrid, sửa Xưởng | MVP |
 | RCP-205 | Chế Bộ kích nguồn | Xưởng | 8 x RES-101, 6 x RES-102, 2 x RES-104 | 1 x TOL-401 | Sau khi sửa Xưởng | MVP |
-| RCP-211 | Chế Thermal Cutter | Xưởng | 2 x COM-101, 1 x COM-102 | 1 x TOL-605 | Cứu Ingrid, sửa Xưởng | MVP |
-| RCP-212 | Chế Salvage Cutter | Xưởng | 2 x COM-101, 2 x COM-102 | 1 x TOL-606 | Cứu Ingrid, sửa Xưởng | MVP |
-| RCP-213 | Chế Stasis Gun | Xưởng | 2 x COM-103, 1 x COM-104, 1 x COM-101 | 1 x TOL-602 | Blueprint Stasis Gun (BPR-111) | MVP |
-| RCP-214 | Chế Plasma Rifle | Xưởng | 2 x COM-103, 2 x COM-104 | 1 x TOL-603 | Blueprint Plasma Rifle (BPR-112) | MVP |
+| RCP-211 | Mua Thermal Cutter | Xưởng, thẻ Nâng cấp | 2 x COM-101, 1 x COM-102 | 1 x TOL-605 | Phiên bán đầu, 150 Tally | MVP |
+| RCP-212 | Mua Salvage Cutter | Xưởng, thẻ Nâng cấp | 2 x COM-101, 2 x COM-102 | 1 x TOL-606 | Phiên bán đầu, 150 Tally | MVP |
+| RCP-213 | Mua Stasis Gun | Xưởng, thẻ Nâng cấp | 2 x COM-103, 1 x COM-104, 1 x COM-101 | 1 x TOL-602 | Blueprint Stasis Gun (BPR-111), 250 Tally | MVP |
+| RCP-214 | Mua Plasma Rifle | Xưởng, thẻ Nâng cấp | 2 x COM-103, 2 x COM-104 | 1 x TOL-603 | Blueprint Plasma Rifle (BPR-112), 350 Tally | MVP |
 | RCP-151 | Ép tấm hợp kim chịu nhiệt | Xưởng | 3 x RES-201 | 1 x COM-201 | Chương 2 | Sau MVP |
 | RCP-152 | Luyện thỏi cobalt | Xưởng | 2 x RES-202 | 1 x COM-202 | Chương 2 | Sau MVP |
 | RCP-153 | Chế mạch cảm biến | Xưởng | 1 x RES-204, 1 x COM-104 | 1 x COM-203 | Chương 2 | Sau MVP |
@@ -426,8 +426,12 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | Nâng cấp | Track | Cấp đạt tới | Đầu vào (vật liệu) | Mở ở | Nhãn |
 |---|---|---|---|---|---|
 | UPG-OXY-1 | Oxy | 1 | 4 x COM-101, 2 x COM-105 | Chương 1 | MVP |
-| UPG-BAG-1 | Cargo | 1 | 3 x COM-102, 2 x COM-101, 2 x RES-102 | Chương 1 | MVP |
+| UPG-BAG-1 | Cargo | 1 | 3 x COM-102, 2 x COM-101 | Chương 1 | MVP |
 | UPG-THR-1 | Thruster | 1 | 2 x COM-103, 1 x COM-104, 1 x COM-101 | Chương 1 | MVP |
+| UPG-THC-1 | Thermal Cutter | 1 | 2 x COM-101, 1 x COM-102 | Chương 1 | MVP |
+| UPG-SVC-1 | Salvage Cutter | 1 | 2 x COM-101, 2 x COM-102 | Chương 1 | MVP |
+| UPG-STA-1 | Stasis Gun | 1 | 2 x COM-103, 1 x COM-104, 1 x COM-101 | Chương 1 | MVP |
+| UPG-RIF-1 | Plasma Rifle | 1 | 2 x COM-103, 2 x COM-104 | Chương 1 | MVP |
 | UPG-TET-2 | Plasma Tether | 2 | 2 x COM-103, 1 x COM-104, 1 x COM-102 | Chương 1 | MVP |
 | UPG-DRL-2 | Mining Drill | 2 | 2 x COM-103, 2 x COM-101, 1 x COM-102 | Chương 1 | MVP |
 | UPG-THC-2 | Thermal Cutter | 2 | 2 x COM-101, 2 x COM-102 | Chương 1 | MVP |
@@ -455,7 +459,7 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | Item ID | Tên (VI / EN [TẠM]) | Nhóm | Độ hiếm | kg | GTĐ | Dải | Nguồn nhận | Nguồn tiêu | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
 | RES-101 | Mảnh vỏ Cradle / Hull Shard | Phế liệu | Thường | 0,5 | 1,0 | Vành đai ngoài | SLV-101, SLV-104, SLV-105, SLV-111 | RCP-101, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, RCP-601 | MVP |
-| RES-102 | Dây cáp đứt / Frayed Cable | Phế liệu | Thường | 0,4 | 1,2 | Vành đai ngoài | SLV-101, SLV-104, SLV-111 | RCP-102, RCP-104, RCP-205, UPG-BAG-1, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-602 | MVP |
+| RES-102 | Dây cáp đứt / Frayed Cable | Phế liệu | Thường | 0,4 | 1,2 | Vành đai ngoài | SLV-101, SLV-104, SLV-111 | RCP-102, RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-602 | MVP |
 | RES-103 | Quặng sắt thiên thạch / Meteoric Iron Ore | Khoáng | Thường | 1,2 | 2,2 | Vành đai ngoài | SLV-102, SLV-112 | RCP-103, Sửa: Xưởng, Sửa: Khoang liên lạc, RCP-603, Sửa: Cảng | MVP |
 | RES-104 | Bo mạch cháy / Scorched Circuit | Linh kiện | Ít gặp | 0,3 | 3,0 | Vành đai ngoài | SLV-104, SLV-111, SLV-112, SLV-203 | RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng | MVP |
 | RES-105 | Băng nước đục / Murky Ice | Băng | Thường | 1 | 2,0 | Vành đai ngoài | SLV-103 | RCP-105, RCP-604 | MVP |
@@ -559,8 +563,8 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | ENG-105 | Lõi dẫn hướng rời bãi vỡ / Exit Guide Core | Linh kiện động cơ | Đặc biệt | TBD | - | - | RCP-207 | Sửa: Động cơ chính, giai đoạn 5 | Sau MVP |
 | BPR-105 | Blueprint Máy cắt thân tàu / Hull Cutter Blueprint | Blueprint | Hiếm | 0 | - | - | Hòm ở Station Flint | Mở RCP-206 | Sau MVP |
 | BPR-106 | Blueprint tiện ích cảng / Port Utility Blueprint | Blueprint | Hiếm | 0 | - | - | Nhiệm vụ của Trưởng cảng (PROPOSED) | Sửa: Bến mở rộng và tiện ích cảng | Sau MVP |
-| BPR-111 | Blueprint Stasis Gun / Stasis Gun Blueprint | Blueprint | Ít gặp | 0 | - | Vành đai ngoài | Station Cinder, C3 | Mở RCP-213 | MVP |
-| BPR-112 | Blueprint Plasma Rifle / Plasma Rifle Blueprint | Blueprint | Ít gặp | 0 | - | Vành đai ngoài | Station Cinder, C5 | Mở RCP-214 | MVP |
+| BPR-111 | Blueprint Stasis Gun / Stasis Gun Blueprint | Blueprint | Ít gặp | 0 | - | Vành đai ngoài | Station Cinder, C3 | Mở mua Stasis Gun (UPG-STA-1) | MVP |
+| BPR-112 | Blueprint Plasma Rifle / Plasma Rifle Blueprint | Blueprint | Ít gặp | 0 | - | Vành đai ngoài | Station Cinder, C5 | Mở mua Plasma Rifle (UPG-RIF-1) | MVP |
 | STY-101 | Nhật ký trạm / Station Log | Vật manh mối | Đặc biệt | 0 | - | - | Station Cinder | Sổ tay | MVP |
 | STY-102 | Mảnh lõi dẫn đường Cinder / Cinder Nav Core Fragment | Vật nhiệm vụ | Đặc biệt | TBD | - | - | Station Cinder | Nộp về trạm, Sửa: Khoang dẫn đường và bến Skiff | MVP |
 | STY-103 | Mảnh lõi dẫn đường Wick / Wick Nav Core Fragment | Vật nhiệm vụ | Đặc biệt | TBD | - | - | Station Wick | Nộp về trạm | Sau MVP |
@@ -611,7 +615,7 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | Không công thức nào cho ra tài nguyên thô | Không có vòng lặp tạo giá trị |
 | Công cụ không được cần nguyên liệu mà chỉ chính nó khai thác được | Tránh khóa cứng. Thermal Cutter không được đòi băng hay nước tinh khiết |
 | Đồ thị công thức, sửa khoang và mốc truyện không có vòng | D-C1-16, kiểm bằng script khi điền số TBD |
-| Băng và nước tinh khiết chỉ có sau Thermal Cutter | Sản phẩm CGO-104, CGO-113 và UPG-OXY-1 không thể có trước khi sửa Xưởng |
+| Băng và nước tinh khiết chỉ có sau Thermal Cutter | Sản phẩm CGO-104, CGO-113, UPG-OXY-1 và UPG-ENV-1 chỉ có sau khi mua Thermal Cutter, tức sau phiên bán đầu |
 | Mỗi vật phẩm vật lý phải có kg lớn hơn 0 | Cargo chỉ giới hạn bằng kg |
 
 ## Co-op
@@ -664,7 +668,7 @@ Nghiệm thu (đạt hoặc không):
 3. Hai người đánh một node nhanh hơn một người, số loot bằng nhau.
 4. Với Tether và Drill, lấy đủ vật liệu sửa Khoang neo và Xưởng.
 5. Chế và nâng cấp xong ngay, thiếu một món thì kho không đổi.
-6. Người 1 chế Thermal Cutter, người 2 không tự có.
+6. Người 1 mua Thermal Cutter, người 2 không tự có.
 7. Sản phẩm mang đúng cấp của mẫu đầu vào.
 8. Mọi nguyên liệu trong tab Recipe có trong ITEM LIST.
 
@@ -684,7 +688,7 @@ Nghiệm thu (đạt hoặc không):
 | 1 | Arc Eel bắt sống được ở chương 1 không, cần Tether cấp mấy? | Cho bắt với Tether cấp 2, đúng tinh thần D-EXP-19 | Lead chọn Tether cấp 2, D-GDD-02 |
 | 2 | Blueprint BPR-111, 112 lấy ở đâu trong chương 1? | A: một từ hòm SLV-112, một từ nhiệm vụ sau tutorial bán. B: cả hai ở Shop | Lead chọn đặt trong Station Cinder, D-GDD-09 |
 | 3 | SLV-112 đòi Salvage Cutter cấp 2 có hợp với chương 1 không? | Giữ làm phần thưởng quay lại Cinder (PROPOSED), hoặc hạ xuống bậc 1 | gd-world |
-| 4 | Nguyên liệu chế Thermal Cutter, Salvage Cutter, Plasma Rifle | Chỉ dùng tài nguyên lấy được bằng tay, hòm và Drill | Đã đặt số thử ở mục 2.5, chờ playtest |
+| 4 | Nguyên liệu mua Thermal Cutter, Salvage Cutter, Plasma Rifle | Chỉ dùng tài nguyên lấy được bằng tay, hòm và Drill | Đã đặt số thử ở mục 2.5, chờ playtest |
 | 5 | Mẫu cá thể nặng hơn Cargo còn lại lúc bắt xong | A: thả thành vật trôi nhặt sau. B: không cho bắt | gd-combat (TBD-12) |
 
 ## Lịch sử thay đổi

@@ -226,7 +226,7 @@ Vai của Linh lớn dần theo truyện (REFERENCE, Sau MVP): chương 2 gọi 
 ### A6. Xưởng
 
 - T21 (LOCKED D-ST-03, K35, MVP): tinh chế, chế và nâng cấp xong ngay khi xác nhận. Làm nhiều món một lần được. Không có hàng đợi, không có thời gian chờ.
-- T22 (LOCKED D-ST-04, MVP): công thức cơ bản dùng nguyên liệu thô. Công thức cao cấp dùng vật liệu tinh chế cộng nguyên liệu khác. Nâng cấp dùng vật liệu, thêm Tally nếu công thức có.
+- T22 (LOCKED D-ST-04, Lead 2026-12-28, MVP): công thức cơ bản dùng nguyên liệu thô. Công thức cao cấp dùng vật liệu tinh chế cộng nguyên liệu khác. Nâng cấp dùng vật liệu tinh chế cộng Tally, gồm cả mua Thermal Cutter, Salvage Cutter, Stasis Gun và Plasma Rifle. Luồng: khai thác, tinh chế, bán hàng, dùng Tally và đồ tinh chế để nâng cấp.
 - T23 (LOCKED D-ST-04, MVP): Craft Missing. Thiếu vật liệu tinh chế mà kho còn đủ nguyên liệu thô thì màn hình cho xem trước cả chuỗi chế, bấm xác nhận một lần là làm hết. Chi tiết chọn nguyên liệu thay thế: PROPOSED I-CFG-08.
 - T24 (LOCKED D-EXP-43, 63, C3, MVP): vũ khí và dụng cụ thuộc về người chế. Nâng cấp Suit, Oxy, Thruster, Cargo dùng chung cả nhóm.
 - T25 (LOCKED D-TRADE-03, R04-HUB, MVP): Xưởng và Fabricator là hai máy khác nhau. Hàng bán không bắt buộc đi qua Xưởng.
