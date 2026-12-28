@@ -429,7 +429,7 @@ function theDichVu(g, x, y, d) {
     if (!d.canh) chu(g, 'Đến điểm hở sát tàu', x + 16, yy);
     else if (d.moBang) chu(g, 'Đang xem bảng', x + 16, yy);
     else if (d.loai === 'diag') { phim(g, x + 16, yy, 'E'); chu(g, 'Mở bảng', x + 52, yy); }
-    else { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, d.loai === 'hull' ? 'để vá' : 'thả ở vùng sáng', x + 62 + w, yy); }
+    else { const w = chu(g, 'Giữ', x + 16, yy); phim(g, x + 24 + w, yy, 'E'); chu(g, d.loai === 'hull' ? 'để vá' : 'thả ở vùng sáng', x + (nhanPhim('E') === null ? 24 : 62) + w, yy); }
     return;
   }
   phim(g, x + 16, yy, 'E');
@@ -442,8 +442,8 @@ function theViec(g, x, y, v) {
   nen(g, x, y, THE_VIEC, 120);
   chu(g, v.ten, x + 16, y + 22, { dam: 700 });
   thanhNgang(g, x + 16, y + 42, THE_VIEC - 32, v.ti);
-  const w = chu(g, 'Giữ', x + 16, y + 78);
-  phim(g, x + 24 + w, y + 78, 'E');
+  // Màn chạm không có ô phím: chữ "Giữ" đứng một mình thì bỏ, nút trên màn đã ghi "Giữ: ...".
+  if (nhanPhim('E') !== null) phim(g, x + 24 + chu(g, 'Giữ', x + 16, y + 78), y + 78, 'E');
   chu(g, v.ghi, x + 16, y + 104, { mau: MAU.chuPhu });
 }
 
