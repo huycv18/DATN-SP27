@@ -314,12 +314,15 @@ function motChuong(R, p, mua, o = {}) {
   gom(kh('RPR-KH04')); them(GD.suaPhut); moc.neo = ph;
   vaoCinder(GD.cinderGiay); them(GD.truyen.ingrid * p.StoryPace); moc.ingrid = ph;
   gom(kh('RPR-KH05')); them(GD.suaPhut);
-  gom(gop(kh('RCP-205'), kh('RCP-212'))); g.salvage = 1; them(GD.suaPhut); moc.xuong = ph;
+  gom(kh('RCP-205')); them(GD.suaPhut); moc.xuong = ph;
   vaoCinder(GD.cinderGiay); them(GD.truyen.linh * p.StoryPace); moc.linh = ph;
   gom(gop(kh('RPR-KH06'), kh('RPR-KH07'))); them(GD.suaPhut * 2); moc.cang = ph;
   them(GD.truyen.huongDan * p.StoryPace); tien = 60; coCang = true; pha = 0; ngay++; them(GD.ngu); them(GD.truyen.manhMoi * p.StoryPace); moc.huongDan = ph; const chuyenTruoc = chuyenSo;
-  const dongCo = kh('RPR-ENG1'); let conMua = [...mua]; let thermalCan = true, bossLan = 0;
-  const canDung = () => gop(dongCo, thermalCan ? kh('RCP-211') : {}, ...conMua.slice(0, 1).map(u => kh(UPG[u].CostRecipeID)));
+  const dongCo = kh('RPR-ENG1'); let conMua = [...mua]; let bossLan = 0;
+  // Băng cần Thermal Cutter, nên ai định mua món tốn đồ từ băng thì mua dụng cụ đó trước.
+  const canBang = u => kh(UPG[u].CostRecipeID)['RES-105'];
+  if (conMua.some(canBang)) { conMua = conMua.filter(u => u !== 'UPG-THC-1'); conMua.splice(conMua.findIndex(canBang), 0, 'UPG-THC-1'); }
+  const canDung = () => gop(dongCo, ...conMua.slice(0, 1).map(u => kh(UPG[u].CostRecipeID)));
   const lapMenu = () => {
     const giu = canDung(), ds = [];
     for (const pr of B.TradeProduct) { const [[k, n]] = Object.entries(REC[pr.RecipeID]); if (k.startsWith('DL')) { const s = mau[k].reduce((a, b) => a + b, 0); if (s) ds.push({ id: pr.TradeProductID, n: s, gia: mau[k].reduce((a, c, b) => a + c * giaBac(pr, b), 0) / s, sinh: k }); } else { const t = tho(k); const x = Math.min(...Object.entries(t).map(([a, c]) => Math.floor(Math.max(0, (kho[a] || 0) - (giu[a] || 0)) / (c * n)))); if (x > 0 && !(pr.TradeProductID === 'CGO-104')) ds.push({ id: pr.TradeProductID, n: x, gia: pr.PriceBase, thoC: Object.fromEntries(Object.entries(t).map(([a, c]) => [a, c * n])) }); } }
@@ -328,9 +331,8 @@ function motChuong(R, p, mua, o = {}) {
     return { m, tong, chonDs };
   };
   for (let v2 = 0; v2 < 60; v2++) {
-    if (thermalCan && du(gop(kh('RCP-211')))) { tru(kh('RCP-211')); g.thermal = 1; thermalCan = false; them(0.3); }
     if (!van && tien >= SHOP['ENG-101'].PriceAmount && (o.vanTruoc !== false || !conMua.length)) { tien -= SHOP['ENG-101'].PriceAmount; van = true; moc.van = ph; }
-    while (conMua.length && (van || o.vanTruoc === false)) { const u = conMua[0], c = kh(UPG[u].CostRecipeID); if (tien < UPG[u].PriceAmount || !du(gop(c, o.vanTruoc === false ? {} : dongCo))) break; tien -= UPG[u].PriceAmount; tru(c); conMua.shift(); const [a, b] = { 'UPG-OXY-1': ['oxy', 1], 'UPG-BAG-1': ['bag', 1], 'UPG-THR-1': ['thr', 1], 'UPG-ENV-1': ['suit', 1], 'UPG-TET-2': ['tet', 2], 'UPG-DRL-2': ['drill', 2], 'UPG-THC-2': ['thermal', 2], 'UPG-SVC-2': ['salvage', 2] }[u] || ['x', 1]; g[a] = b; them(0.3); }
+    while (conMua.length && (van || o.vanTruoc === false)) { const u = conMua[0], c = kh(UPG[u].CostRecipeID); if ((UPG[u].FromLevel === 0 && /^TOL/.test(UPG[u].TargetID) && !phienSo) || tien < UPG[u].PriceAmount || !du(gop(c, o.vanTruoc === false ? {} : dongCo))) break; tien -= UPG[u].PriceAmount; tru(c); conMua.shift(); const [a, b] = { 'UPG-THC-1': ['thermal', 1], 'UPG-SVC-1': ['salvage', 1], 'UPG-OXY-1': ['oxy', 1], 'UPG-BAG-1': ['bag', 1], 'UPG-THR-1': ['thr', 1], 'UPG-ENV-1': ['suit', 1], 'UPG-TET-2': ['tet', 2], 'UPG-DRL-2': ['drill', 2], 'UPG-THC-2': ['thermal', 2], 'UPG-SVC-2': ['salvage', 2] }[u] || ['x', 1]; g[a] = b; them(0.3); }
     if (van && bossXong && du(dongCo) && !conMua.length) break;
     if (!bossXong && pha < 2 && v2 >= 1) { const b = boss(R, p); bossLan++; const cap = P('OxygenProfile', 'oxy_lv' + g.oxy, 'OxygenCapacity'), thang = b.oxy + 2 * GD.denCinder / (6 * p.NavigationEfficiency) + GD.bossGiay * p.StoryPace < cap; vaoCinder(GD.bossGiay + b.t / p.StoryPace, thang ? GD.homSauBoss : 0); if (thang) { bossXong = true; for (const [k, n] of Object.entries(roi(R, 'LT-191'))) kho[k] = (kho[k] || 0) + n; moc.boss = ph; } else hong++; continue; }
     if (pha < 2) { bay(canDung()); if (pha !== 2) continue; }
@@ -357,6 +359,7 @@ export function kiem() {
   const loi = []; const E = (r, m) => loi.push(`${r}: ${m}`);
   for (const [t, ds] of Object.entries(B)) { const pk = Object.keys(ds[0])[0]; if (!['Ingredient', 'ThamSoDon'].includes(t)) { const s = new Set(); for (const r of ds) { if (s.has(r[pk])) E('V-001', `${t} trùng ${r[pk]}`); s.add(r[pk]); } } }
   { const s = new Set(); for (const r of B.ThamSoDon) { const k = [r.Table, r.RowID, r.Field].join('.'); if (s.has(k)) E('V-001', 'trùng ' + k); s.add(k); } }
+  for (const u of B.UpgradeLevel) if (Object.keys(REC[u.CostRecipeID] || {}).some(k => !k.startsWith('COM'))) E('GD-142', `${u.UpgradeLevelID} có vật liệu chưa tinh chế`);
   for (const r of B.LootEntry) { if (!ITEM[r.ItemID]) E('V-002', `loot ${r.ItemID}`); if (!B.LootGroup.some(x => x.LootGroupID === r.LootGroupID)) E('V-002', r.LootGroupID); }
   for (const r of B.ResourceNode) if (!B.LootGroup.some(g => g.LootTableID === r.LootTableID)) E('V-002', `${r.ResourceNodeID} thiếu bảng rơi`);
   for (const r of B.SpawnEntry) if (!NODE[r.ContentID] && !CS[r.ContentID]) E('V-002', `spawn ${r.ContentID}`);
@@ -443,8 +446,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   for (const p of B.TradeProduct) { const [[k, n]] = Object.entries(REC[p.RecipeID]), nang = CS[k] ? (CS[k].MinWeight + CS[k].MaxWeight) / 2 : kg(tho(k)) * n, g = p.PriceBase ? [p.PriceBase] : [p.PriceDead, p.PriceStar3]; w(`| ${p.NameKey} | ${g.map(x => f(x / p.ProductionDuration)).join(' đến ')} | ${g.map(x => f(x / nang, 0)).join(' đến ')} |`); } w('');
   w('## 7. Cả chương 1, một người'); w(''); w('Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp động cơ. "Van trước" là mua van trước nâng cấp.'); w(''); w('| Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   let ketMax = 0; const dem = (p, m, oo) => { const tat = lap(R => chuong(R, p, m, oo)), ok = tat.filter(x => !x.ket); ketMax = Math.max(ketMax, 1 - ok.length / N); return ok; };
-  const O = 'UPG-OXY-1', C = 'UPG-BAG-1', T = 'UPG-THR-1', E = 'UPG-TET-2'; const het = Object.keys(UPG);
-  for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = dem(HS[h], m, oo), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} | ${N - k.length} |`); } w('');
+  const O = 'UPG-OXY-1', C = 'UPG-BAG-1', T = 'UPG-THR-1', E = 'UPG-TET-2'; const het = Object.keys(UPG), BON = ['UPG-THC-1', 'UPG-SVC-1', 'UPG-STA-1', 'UPG-RIF-1'];
+  for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Bốn dụng cụ, rồi van', BON, { vanTruoc: false }], ['tb_can_than', 'Bốn dụng cụ, Oxy, rồi van', [...BON, O], { vanTruoc: false }], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = dem(HS[h], m, oo), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} | ${N - k.length} |`); } w('');
   { const k = dem(HS.tb_can_than, [O], { vanTruoc: false }); w('Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): ' + ['neo', 'ingrid', 'xuong', 'linh', 'cang', 'huongDan', 'boss', 'van'].map(m => `${m} ${Math.round(phan(k.map(x => x.moc[m] ?? 999), .5))}`).join(', ') + `. Chuyến trước tutorial P50 ${phan(k.map(x => x.chuyenTruoc), .5)}. RP cuối chương P50 ${Math.round(phan(k.map(x => x.rp), .5))}.`); }
   const s = ra.join('\n') + '\n'; const file = co('--ra'); if (file) writeFileSync(file, s); console.log(s); const hong = ketMax > 0.01; if (hong) console.error(`Quá 1% lượt chơi không gom đủ vật liệu: ${pc(ketMax)}`); process.exitCode = l.length || hong ? 1 : 0;
 }

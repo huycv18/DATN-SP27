@@ -203,17 +203,18 @@ Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp đ�
 
 | Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tb_can_than | Chỉ van | 92 | 99 | 116 | 8 | 12 | 2 | 1423 | 49% | 0% | 100% | 0 |
-| tb_can_than | Tether 2, rồi van | 93 | 99 | 117 | 8 | 12 | 2 | 1429 | 49% | 0% | 100% | 0 |
-| tb_can_than | Oxy, rồi van | 97 | 113 | 130 | 9 | 14 | 3 | 1414 | 50% | 0% | 100% | 0 |
-| tb_can_than | Oxy, Cargo, rồi van | 112 | 120 | 141 | 9 | 14 | 3 | 1412 | 51% | 0% | 100% | 0 |
-| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 124 | 135 | 150 | 10 | 16 | 4 | 1409 | 50% | 0% | 100% | 0 |
-| tb_can_than | Mua hết | 170 | 179 | 195 | 12 | 20 | 6 | 1414 | 51% | 0% | 100% | 0 |
-| moi_can_than | Chỉ van | 106 | 114 | 139 | 8 | 13 | 2 | 1263 | 47% | 1% | 100% | 0 |
-| moi_can_than | Oxy, rồi van | 125 | 135 | 160 | 9 | 15 | 3 | 1228 | 48% | 1% | 100% | 0 |
-| tb_tham | Oxy, rồi van | 114 | 129 | 145 | 9 | 14 | 3 | 1429 | 56% | 5% | 100% | 0 |
-| gioi_can_bang | Oxy, rồi van | 84 | 93 | 109 | 8 | 13 | 2 | 1503 | 52% | 0% | 100% | 0 |
-| gioi_can_bang | Chỉ van | 81 | 88 | 96 | 8 | 12 | 2 | 1499 | 52% | 0% | 100% | 0 |
+| tb_can_than | Chỉ van | 91 | 97 | 114 | 8 | 12 | 2 | 1417 | 49% | 0% | 100% | 0 |
+| tb_can_than | Tether 2, rồi van | 91 | 98 | 114 | 8 | 12 | 2 | 1426 | 49% | 0% | 100% | 0 |
+| tb_can_than | Oxy, rồi van | 106 | 115 | 132 | 9 | 14 | 3 | 1413 | 50% | 0% | 100% | 0 |
+| tb_can_than | Oxy, Cargo, rồi van | 112 | 120 | 140 | 9 | 14 | 3 | 1416 | 50% | 0% | 100% | 0 |
+| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 128 | 135 | 154 | 10 | 16 | 4 | 1408 | 50% | 0% | 100% | 0 |
+| tb_can_than | Bốn dụng cụ, rồi van | 94 | 110 | 127 | 8 | 13 | 3 | 1403 | 49% | 0% | 100% | 0 |
+| tb_can_than | Bốn dụng cụ, Oxy, rồi van | 110 | 119 | 138 | 9 | 14 | 3 | 1402 | 49% | 0% | 100% | 0 |
+| tb_can_than | Mua hết | 176 | 194 | 228 | 12 | 21 | 7 | 1415 | 51% | 0% | 100% | 0 |
+| moi_can_than | Chỉ van | 102 | 112 | 138 | 8 | 13 | 2 | 1250 | 47% | 1% | 100% | 0 |
+| moi_can_than | Oxy, rồi van | 122 | 133 | 160 | 9 | 15 | 3 | 1213 | 47% | 1% | 100% | 0 |
+| tb_tham | Oxy, rồi van | 116 | 132 | 149 | 9 | 14 | 3 | 1427 | 55% | 5% | 100% | 0 |
+| gioi_can_bang | Oxy, rồi van | 86 | 99 | 111 | 8 | 13 | 3 | 1512 | 52% | 0% | 100% | 0 |
+| gioi_can_bang | Chỉ van | 80 | 86 | 95 | 8 | 12 | 2 | 1506 | 52% | 0% | 100% | 0 |
 
-Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): neo 16, ingrid 23, xuong 39, linh 46, cang 54, huongDan 61, boss 70, van 109. Chuyến trước tutorial P50 8. RP cuối chương P50 127.
-
+Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): neo 16, ingrid 23, xuong 35, linh 42, cang 53, huongDan 60, boss 69, van 111. Chuyến trước tutorial P50 8. RP cuối chương P50 137.
