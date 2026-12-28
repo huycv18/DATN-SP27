@@ -103,6 +103,19 @@ export function createPainter(g, makeCanvas) {
     } else if (img.manh && !img.mat && performance.now() - cua.tu > YEN) nong.thaGoc(img); // đêm chỉ cần bản pha màu (GD-130)
     return cua.get(level);
   }
+  const dems = [];
+  /** Bản sao của img tô đè một màu, vào canvas đệm thứ i. Chỉ dùng cho hình ghép sống (Scrapmaw). */
+  function phuMau(img, mau, i) {
+    const c = dems[i] ??= makeCanvas(img.width, img.height);
+    if (c.width !== img.width || c.height !== img.height) { c.width = img.width; c.height = img.height; }
+    const x = c.getContext('2d');
+    x.globalCompositeOperation = 'copy';
+    x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = mau;
+    x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
   const place = (cam) => {
     const k = cam.scale();
     const proj = cam.proj();
@@ -272,13 +285,13 @@ export function createPainter(g, makeCanvas) {
     // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, tai: { x, y, r } px màn thì chỉ sáng quanh đó, vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
     sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, tai = null, vien = null } = {}) {
       // Cả viền cũng làm từ bản đã giải nén, đừng bắt trình duyệt giải nén file gốc trong khung vẽ. Hình đã cắt mảnh thì để nguyên: qua nong() là ghép lại cả tấm mỗi khung.
-      if (!img.manh) img = laLon(img) ? nong.lay(img) : nong(img);
+      if (!img.manh && !img.song) img = laLon(img) ? nong.lay(img) : nong(img);
       if (nong.laTrong(img)) return;
       const { k, X, Y } = place(cam);
       const moCu = g.globalAlpha;
-      if (nhip || lat || loe || sam || vien) g.save(); // hình đứng yên chỉ đổi độ mờ, trả lại bằng tay: save() mỗi hình tích thành hàng trăm MB rác (GD-129)
+      if (nhip || lat || loe || sam || vien || img.song) g.save(); // hình đứng yên chỉ đổi độ mờ, trả lại bằng tay: save() mỗi hình tích thành hàng trăm MB rác (GD-129)
       g.globalAlpha = moCu * alpha;
-      if (nhip || lat || loe || sam || vien) {
+      if (nhip || lat || loe || sam || vien || img.song) {
         const unit = (box.x1 - box.x0) / img.width;
         const u = 108 * k;
         const n = nhip ?? { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0 };
@@ -298,13 +311,20 @@ export function createPainter(g, makeCanvas) {
           }
         };
         const pad = Math.max(1, Math.round(2 / unit));
-        if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; dat(ringOf(img, day, vien.mau), day); g.restore(); }
-        if (ringed) dat(ringOf(img, pad), pad);
-        dat(nong(tinted(img, muc(night, 1))), 0);
+        // Viền của hình ghép sống: tô đặc một bản rồi vẽ lệch tám hướng, mỗi khung.
+        const vienSong = (px, mau) => {
+          const bong = phuMau(img, mau, 0);
+          const [w, h] = [img.width * unit * k, img.height * unit * k];
+          for (let i = 0; i < 8; i++) g.drawImage(bong, -w / 2 + Math.cos((i * Math.PI) / 4) * px * k, -h / 2 + Math.sin((i * Math.PI) / 4) * px * k, w, h);
+        };
+        if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; if (img.song) vienSong(4, vien.mau); else dat(ringOf(img, day, vien.mau), day); g.restore(); }
+        if (ringed) { if (img.song) vienSong(2, MAU.ink); else dat(ringOf(img, pad), pad); }
+        const toi = muc(night, 1);
+        dat(!img.song ? nong(tinted(img, toi)) : toi ? phuMau(img, nightFill(toi), 1) : img, 0);
         if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
         if (loe) {
           g.globalAlpha *= loe;
-          const trang = ringOf(img, 0, '#FFFFFF');
+          const trang = img.song ? phuMau(img, '#FFFFFF', 2) : ringOf(img, 0, '#FFFFFF');
           if (!tai) dat(trang, 0);
           else { // chỉ giữ phần trắng quanh chỗ trúng
             dom ??= makeCanvas(1, 1);

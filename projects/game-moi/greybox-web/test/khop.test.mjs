@@ -1,13 +1,13 @@
 // Sinh vật cắt bộ phận có khớp (GD-149).
 import { readFileSync, existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { DANG, LE, SO_KHUNG, createKhop, dangKhop, ghepKhop, gocKhung } from '../src/render/khop.mjs';
+import { DANG, LE, SO_KHUNG, createKhop, dangKhop, dangTrum, ghepKhop, gocKhung } from '../src/render/khop.mjs';
 import { readImage } from '../src/render/anh.mjs';
 
 const WEB = new URL('../', import.meta.url);
 const doc = (f) => JSON.parse(readFileSync(new URL(f, WEB), 'utf8'));
 const BANG = doc('anh/bang-anh.json').images;
-const rigCua = (ma) => doc(`anh/${BANG[`${ma}_drift`].khop}`);
+const rigCua = (ma) => doc(`anh/${BANG[ma.startsWith('BS-1') ? `BS-1_${ma.slice(-2)}` : `${ma}_drift`].khop}`);
 const ctxGia = () => {
   const ra = [];
   const c = new Proxy({}, { get: (_, ten) => (...a) => ra.push([ten, ...a]), set: () => true });
@@ -25,7 +25,9 @@ test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch g�
           const b = bp.get(ten);
           assert.ok(b, `${ma} ${dang}: không có ${ten}`);
           assert.ok(goc >= b.goc[0] - 8 && goc <= b.goc[1] + 8, `${ma} ${dang} ${ten}: ${goc}`);
-          assert.ok(co >= 0.42 - 1e-9 && co <= 1 + 1e-9, `${ma} ${dang} ${ten}: co ${co}`);
+          const c = Math.abs(co); // co âm là lật: đầu và vỏ Scrapmaw
+          assert.ok(c >= 0.42 - 1e-9 && c <= 1.15 + 1e-9, `${ma} ${dang} ${ten}: co ${co}`);
+          assert.equal(Math.sign(co), Math.sign(gocKhung(d, 0)[ten]?.[1] ?? 1), `${ma} ${dang} ${ten}: đổi mặt giữa dáng thì bẹp`);
         }
       }
     }
@@ -82,4 +84,18 @@ test('khớp: khung đã ghép không quá trần bộ nhớ, ảnh viền vẽ 
   const ve = ra.filter((x) => x[0] === 'drawImage').map((x) => x[1]);
   const n = rig.boPhan.filter((b) => !b.an).length;
   assert.deepEqual([ve.length, ve.slice(0, n).every((x) => x === 'vien'), ve.slice(n).filter((x) => x === 'cam').length], [2 * n, true, 1]);
+});
+
+test('khớp Scrapmaw: dáng theo pha, hướng và đòn. Lõi chỉ hiện khi vỏ mở', () => {
+  const p1 = (don, o) => dangTrum({ state: 'p1' }, don, o).join(' ');
+  assert.equal(p1(null), 'BS-1-p1 troi');
+  assert.equal(p1({ phase: 'telegraph' }, { trai: true }), 'BS-1-p1 baoT');
+  assert.equal(p1({ phase: 'active' }), 'BS-1-p1 danh');
+  assert.equal(p1(null, { trung: true, trai: true }), 'BS-1-p1 trung');
+  assert.deepEqual(dangTrum({ state: 'p2', exposed: true }, { phase: 'active' }), ['BS-1-p2', 'mo']);
+  assert.deepEqual(dangTrum({ state: 'p2', staggered: true, exposed: true }, null), ['BS-1-p2', 'khung']);
+  for (const ma of ['BS-1-p1', 'BS-1-p2']) {
+    const rig = rigCua(ma);
+    for (const [dang, d] of Object.entries(DANG[ma])) for (const ten of d.hien ?? []) assert.ok(rig.boPhan.find((b) => b.ten === ten)?.an, `${dang} ${ten}`);
+  }
 });

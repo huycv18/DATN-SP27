@@ -1330,6 +1330,7 @@
   "BS-1_p1": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p1.webp",
+   "khop": "sinh-vat/BS-1-p1.json",
    "pxPerU": 70.54,
    "anchorUp": 147.5,
    "base": {
@@ -1427,6 +1428,7 @@
   "BS-1_p2": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2.webp",
+   "khop": "sinh-vat/BS-1-p2.json",
    "pxPerU": 99,
    "anchorUp": 206.9,
    "base": {

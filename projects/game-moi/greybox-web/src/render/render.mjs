@@ -37,7 +37,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
-import { createKhop, dangKhop, DANG } from './khop.mjs';
+import { createKhop, dangKhop, dangTrum, DANG } from './khop.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
@@ -238,7 +238,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
       let hinh = toi && nap ? daToi(entry.img) : entry.img;
-      if (song?.khop) ({ img: hinh, box: picture } = khopVe.khung(entry, song.khop.ma, song.khop.dang, song.khop.pha, picture));
+      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture));
       if (song?.khop) box = union(block, picture);
       if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
@@ -276,6 +276,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
+  let neoLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
@@ -304,7 +305,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const riengCu = new Map(); // mã -> số lệch riêng, khỏi băm lại mỗi khung
   const rieng = (ma) => riengCu.get(ma) ?? (riengCu.set(ma, lech(ma)), riengCu.get(ma));
   const huongCu = new Map(); // id con vật -> đang lật hay không
-  const khopVe = createKhop(makeCanvas);
+  // GD-149, GDM chốt: khung ghép sẵn giữ tối đa 12 MB trên PC, 4 MB ở mức Nhẹ máy và màn chạm.
+  const khopVe = createKhop(makeCanvas, () => (chatLuong() === 'nhe' || globalThis.matchMedia?.('(pointer: coarse)').matches ? 4 : 12) * 1024 * 1024);
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
@@ -759,6 +761,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     };
     // Con đã cắt bộ phận (bang-anh.json có "khop" ở tấm nghỉ) thì ảnh ghép lo mọi dáng còn sống.
     const khopCua = (cr) => {
+      if (cr.part === 'body') { // Scrapmaw: hai pha có khớp, lúc vỡ tổ và lúc chết giữ tranh
+        const pha = ctx.boss?.state === 'p2' ? 'p2' : ['idle', 'p1'].includes(ctx.boss?.state) ? 'p1' : null;
+        const e = pha && findImage(['BS-1'], { state: pha });
+        return e?.khop ? e : null;
+      }
       if (cr.part || !DANG[cr.speciesId] || cr.hp <= 0) return null;
       const e = findImage([cr.id, cr.speciesId], { id: cr.id });
       return e?.khop ? e : null;
@@ -770,7 +777,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (Math.abs(phai) > 0.25) huongCu.set(cr.id, phai > 0);
       const cu = mauCu.get(cr.id);
       if (!cu || cr.hp > cu.hp) mauCu.set(cr.id, { hp: cr.hp, luc: -1 });
-      else if (cr.hp < cu.hp) mauCu.set(cr.id, { hp: cr.hp, luc: time });
+      else if (cr.hp < cu.hp) {
+        mauCu.set(cr.id, { hp: cr.hp, luc: time });
+        if (cr.part === 'anchor') neoLuc = time;
+      }
       const t = time - (mauCu.get(cr.id).luc);
       // Scrapmaw thở nhẹ. Vừa thoát tổ thì to bằng lúc chuyển pha rồi thu lại trong nửa giây.
       const moi = ctx.boss?.state === 'p2' ? Math.max(0, 1 - (time - bossCu.luc) / 0.5) : 0;
@@ -796,7 +806,17 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const dang = poseOf(cr, keys);
       const rig = khopCua(cr);
       const song = songOf(cr, dang);
-      if (rig) {
+      if (rig && cr.part === 'body') {
+        const a = cr.attack;
+        const goc = a ? (a.dirDeg * Math.PI) / 180 : pl ? Math.atan2(pl.z - cr.z, pl.x - cr.x) : Math.PI;
+        const ben = P.side(Math.cos(goc), Math.sin(goc));
+        if (Math.abs(ben) > 0.25) trumTrai = ben < 0;
+        const tu = time - neoLuc;
+        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45 });
+        const { giay, motLan } = DANG[ma][d];
+        song.khop = { trum: true, ma, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay };
+        song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
+      } else if (rig) {
         const tu = time - mauCu.get(cr.id).luc;
         const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);
         const { giay, motLan } = DANG[cr.speciesId][d];
@@ -804,7 +824,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         song.khop = { ma: cr.speciesId, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id) };
       }
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: rig ? null : dang,
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: !rig ? dang : cr.part !== 'body' ? null : ctx.boss.state === 'p2' ? 'p2' : 'p1',
         song,
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
