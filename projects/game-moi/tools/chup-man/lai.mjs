@@ -3,6 +3,9 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GB } from './trang.mjs';
 
+// Edge ẩn mặc định vẽ chậm và tự mở tab tiện ích theo tài khoản Windows, đè lên tab game.
+export const CO_EDGE = ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--disable-extensions', '--disable-sync'];
+
 // ---- Chạy trong trang ----
 
 // Người chơi đọc vệt báo: trả hướng bay và chỗ ngắm theo toạ độ màn.
@@ -94,11 +97,12 @@ export function bayHuong(x, z, r) {
   return { huong: [den.x - tu.x, den.y - tu.y], xa: Math.hypot(x - p.x, z - p.z), st: c.trip.state, p: [+p.x.toFixed(1), +p.z.toFixed(1)] };
 }
 
+// Nạp trước mọi mã của trang: gom lỗi console vào sessionStorage.
+export const BAT_LOI = "(()=>{const g=(s)=>{const L=JSON.parse(sessionStorage.getItem('loi')||'[]');L.push(String(s).slice(0,300));sessionStorage.setItem('loi',JSON.stringify(L.slice(-40)))};addEventListener('error',(v)=>g(v.message||('không tải được '+(v.target?.src||v.target?.href))),true);addEventListener('unhandledrejection',(v)=>g('promise: '+(v.reason?.stack||v.reason)));const ce=console.error;console.error=(...a)=>{g('console.error: '+a.join(' '));ce(...a)}})()";
+
 // ---- Điều khiển ----
 
 export function dieuKhien({ e, h }, RA) {
-  // Edge ẩn đăng nhập theo Windows nên có lúc tự mở tab tiện ích đè lên, tab game khi đó chỉ còn khoảng 1,5 khung mỗi giây.
-  setInterval(() => e.lenh('Page.bringToFront').catch(() => {}), 1000).unref();
   let giu = false;
   const chuot = (type, x, y) => e.lenh('Input.dispatchMouseEvent', { type, x: Math.round(x), y: Math.round(y), button: type === 'mouseMoved' ? 'none' : 'left', buttons: giu ? 1 : 0, clickCount: 1 });
   const nhan = async (x, y, bam) => { if (bam !== giu) { giu = bam; await chuot(bam ? 'mousePressed' : 'mouseReleased', x, y); } await chuot('mouseMoved', x, y); };
@@ -135,7 +139,7 @@ export function dieuKhien({ e, h }, RA) {
       const dong = `${v.b?.s} ${v.neo} lõi ${v.b?.hp ?? '-'} | ${v.mt ?? ''}`;
       if (dong !== cu || giay >= ke) { cu = dong; ke = giay + 10; nk.push(`${giay}s oxy ${v.oxy} ${dong}`); }
       if (v.st !== 'flying') break;
-      if (!v.b || v.b.s === 'dead') { thang = v.b?.s === 'dead'; break; }
+      if (!v.b || v.b.s === 'dead') { thang = v.b?.s === 'dead'; if (thang) { await di([0, 0]); await h.cho(0.6); await chup('chet'); } break; }
       if (hinh === 0 && giay > 6) { await chup('pha1'); hinh = 1; }
       if (hinh === 1 && v.b.s === 'p2' && v.b.don) { await chup('pha2-don'); hinh = 2; }
       if (hinh === 2 && v.b.ex) { await chup('pha2-lo-loi'); hinh = 3; }

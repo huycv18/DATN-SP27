@@ -34,7 +34,7 @@ export const TRANG = `window.T = {
 };1`;
 
 /** sua: { đuôi đường dẫn: hàm sửa chữ } áp lúc gửi file cho trình duyệt, file trên đĩa giữ nguyên. */
-export async function moTrang({ sua = {}, hanGio = 2400 } = {}) {
+export async function moTrang({ sua = {}, hanGio = 2400, them = [] } = {}) {
   if (freemem() < 2.1e9) { console.log(`RAM trống ${(freemem() / 1e9).toFixed(1)} GB, chờ`); process.exit(2); }
   const may = createServer((req, res) => {
     const duong = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -50,7 +50,7 @@ export async function moTrang({ sua = {}, hanGio = 2400 } = {}) {
   const dong = async () => { await e?.dong(); may.closeAllConnections(); may.close(); };
   setTimeout(async () => { console.log('HẾT GIỜ, tắt Edge'); await dong(); process.exit(1); }, hanGio * 1e3).unref();
   try {
-    e = await moEdge(1920, 1080);
+    e = await moEdge(1920, 1080, them);
     for (const mien of ['Page', 'Network']) await e.lenh(`${mien}.enable`);
     await e.lenh('Emulation.setFocusEmulationEnabled', { enabled: true });
     await e.lenh('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });

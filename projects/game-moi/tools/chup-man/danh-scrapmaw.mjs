@@ -5,17 +5,18 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GIUA, TRANG, moTrang } from './trang.mjs';
-import { dieuKhien } from './lai.mjs';
+import { BAT_LOI, CO_EDGE, dieuKhien } from './lai.mjs';
 
 if (!process.argv[2]) { console.log('Thiếu thư mục ra'); process.exit(1); }
 const RA = resolve(process.argv[2]); mkdirSync(RA, { recursive: true });
 const LUOT = Number(process.argv[3]) || 0; // lệch phía né ban đầu để các lượt không đi y hệt nhau
 
-const t = await moTrang({ hanGio: 295 });
+const t = await moTrang({ hanGio: 295, them: CO_EDGE });
 const { e, h, doi, duHinh, goc } = t;
 const { go, phim, oxy, gan, bayToi, danhTran } = dieuKhien(t, RA);
 let ma = 0;
 try {
+  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: BAT_LOI });
   await e.lenh('Page.navigate', { url: `${goc}?choi=1` }); await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await h.cho(1.5);
   const luu = { ...GIUA, equipment: { 'TOL-601': 1 }, loadout: ['TOL-601', null, null, null], suit: { oxygen: 0, cargo: 0, thruster: 0, suit: 0 }, bottles: 0, blueprints: [] };
   await h.js(`T.bay(${JSON.stringify(luu)})`); await h.cho(1.5); await duHinh();
@@ -35,6 +36,7 @@ try {
   const tran = await danhTran(LUOT);
   const soCu = Object.values(tran.trung).reduce((a, o) => a + o.lan, 0);
   const nk = [`bay ${giayBay} s, Oxy xuất phát ${oxyXuatPhat}, vào Khoang máy ${oxyVao}`, ...tran.nk, `trúng ${JSON.stringify(tran.trung)}`,
+    `lỗi console: ${await h.js("sessionStorage.getItem('loi')") ?? 'không'}`,
     `KẾT QUẢ: ${tran.thang ? 'THẮNG' : 'THUA'} | Oxy vào phòng ${oxyVao} | trận ${tran.giay} s | trúng ${soCu} cú | Oxy còn ${await oxy()} | bay ${giayBay} s`];
   console.log(nk.join('\n')); writeFileSync(join(RA, 'ket-qua.txt'), `${nk.join('\n')}\n`);
   await h.cho(2.5);

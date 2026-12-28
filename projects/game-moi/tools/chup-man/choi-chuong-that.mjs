@@ -1,18 +1,27 @@
 // Chơi trọn chương 1 từ ván mới trên trang thật. Màn và phòng bấm chuột, phím thật. Đoạn bay dài và giờ bán chạy nhanh
 // bằng greybox.world.step với bot của bộ test. Chuyến bay đầu và trận Scrapmaw chạy tốc độ thật.
-// node projects/game-moi/tools/chup-man/choi-chuong-that.mjs <thư mục ra> [luu-<mốc>.json]   (chạy từ gốc bản sạch, git archive HEAD)
-// Đưa file bản lưu của một mốc thì chạy tiếp từ sau mốc đó, chỉ để sửa script. Lượt nộp phải chạy từ ván mới.
+// node projects/game-moi/tools/chup-man/choi-chuong-that.mjs <thư mục ra> <đoạn 1..4> [bản lưu đoạn trước]   (chạy từ gốc bản sạch, git archive)
+// Bốn đoạn chạy riêng: 1 ván mới tới sửa Xưởng, 2 cứu Linh tới đơn hướng dẫn của Tikko, 3 bán hàng, nâng cấp, mua Van, 4 Scrapmaw tới hết chương.
+// Đoạn sau mở bằng luu-doan-N.json đoạn trước để lại.
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { GB, TRANG, moTrang } from './trang.mjs';
-import { dieuKhien } from './lai.mjs';
+import { BAT_LOI, CO_EDGE, dieuKhien } from './lai.mjs';
 
 const RA = resolve(process.argv[2] ?? 'chuong-1');
-const TU = process.argv[3] && resolve(process.argv[3]);
+const SO = Number(process.argv[3] ?? 1);
+const TU = process.argv[4] && resolve(process.argv[4]);
+const NHOM = {
+  1: ['Ván mới', 'Sửa Khoang neo', 'Cứu Ingrid', 'Sửa Xưởng'],
+  2: ['Chế Bộ kích nguồn', 'Cứu Linh', 'Sửa Liên lạc', 'Sửa Cảng', 'Phiên bán đầu'],
+  3: ['Mua Thermal Cutter', 'Nâng cấp dùng Nước tinh khiết', 'Đủ tiền Van', 'Mua Van tiết lưu'],
+  4: ['Hạ Scrapmaw', 'Hết chương'],
+}[SO];
+if (!NHOM || (SO > 1) !== !!TU) { console.log('dùng: <thư mục ra> <đoạn 1..4> [bản lưu đoạn trước, từ đoạn 2]'); process.exit(1); }
 mkdirSync(RA, { recursive: true });
-const t = await moTrang({ hanGio: 1500 });
+const t = await moTrang({ hanGio: 900, them: CO_EDGE });
 const { e, h, doi, duHinh, goc } = t;
-const { bamChuot, go, di, phim, oxy, chup, gan, bayToi, danhTran } = dieuKhien(t, RA);
+const { nhan, bamChuot, go, di, phim, oxy, chup, gan, bayToi, danhTran } = dieuKhien(t, RA);
 const js = (m) => h.js(m);
 const BD = Date.now();
 const moc = []; // bảng mốc
@@ -67,15 +76,19 @@ const phong = async (id) => {
   await donMan();
   const nhac = () => js('(()=>{const t=greybox.ctx.tram;return {p:t?.prompt?.id??null,dich:t?.dich??null}})()');
   for (let lan = 0; lan < 4 && (await nhac()).p !== id; lan++) {
-    const p = await js(`(()=>{const c=greybox.ctx;const [ex,ey]=R.PHONG['${id}'].e;for(const [dx,dy] of [[0,0],[0,30],[30,0],[-30,0],[0,-30],[50,30]]){const w=R.tuTranh(ex+dx,ey+dy);const s=c.tram.cam.toScreen(w.x,w.z);if(document.elementFromPoint(s.x,s.y)?.tagName==='CANVAS')return {x:s.x,y:s.y}}return null})()`);
+    const diemPhong = () => js(`(()=>{const c=greybox.ctx;const [ex,ey]=R.PHONG['${id}'].e;for(const [dx,dy] of [[0,0],[0,30],[30,0],[-30,0],[0,-30],[50,30]]){const w=R.tuTranh(ex+dx,ey+dy);const s=c.tram.cam.toScreen(w.x,w.z);if(document.elementFromPoint(s.x,s.y)?.tagName==='CANVAS')return {x:s.x,y:s.y}}return null})()`);
+    let p = lan < 2 ? await diemPhong() : null;
+    // Chuột gần mép thì khung trôi theo: rê tới trước, đợi khung đứng rồi mới bấm đúng chỗ phòng đang hiện.
+    if (p) { await nhan(p.x, p.y, false); await h.cho(0.6); p = await diemPhong(); }
     if (p) {
       await bamChuot(p.x, p.y);
       for (let n = 0; n < 100; n++) { await h.cho(0.2); const q = await nhac(); if (!q.dich && (q.p === id || n > 10)) break; }
+      if ((await nhac()).p !== id) ghi(`bấm vào phòng ${id} tại (${Math.round(p.x)},${Math.round(p.y)}) không tới, trỏ ${await js('greybox.ctx.tram.tro')}`);
     } else {
       // Người chơi mới hay bấm vào bảng tên ở mép màn: thử một lần xem có đi được không.
-      if (!thuBang) {
+      const bang = thuBang ? null : await js(`(()=>{const b=(greybox.ctx.render.tramBang??[]).find((v)=>v.id==='${id}');return b?{x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2}:null})()`);
+      if (bang) {
         thuBang = true;
-        const bang = await js(`(()=>{const c=greybox.ctx;const w=R.tuTranh(...R.PHONG['${id}'].bang);const s=c.tram.cam.toScreen(w.x,w.z);return {x:Math.max(200,Math.min(1720,s.x)),y:Math.max(160,Math.min(940,s.y))}})()`);
         await anh(`phong-${id}-ngoai-khung`);
         await bamChuot(bang.x, bang.y); await h.cho(0.6);
         const q = await nhac();
@@ -84,25 +97,25 @@ const phong = async (id) => {
       const duong = await js(`(()=>{const c=greybox.ctx;R.toiPhong(c,'${id}');const d=c.tram.duong.map((q)=>[...q]);c.tram.duong=[];c.tram.dich=null;return d})()`);
       diPhim++;
       for (const [qx, qy] of duong) {
-        const t0 = Date.now();
+        const t0 = Date.now(); let cu = null; let dungTu = t0; let truc = 0;
         while (Date.now() - t0 < 8000) {
-          const v = await js(`(()=>{const q=R.sangTranh(greybox.ctx.tram);return [${qx}-q.x,${qy}-q.y,greybox.ctx.tram.prompt?.id??null]})()`);
+          const v = await js(`(()=>{const q=R.sangTranh(greybox.ctx.tram);return [${qx}-q.x,${qy}-q.y,greybox.ctx.tram.prompt?.id??null,q.x,q.y]})()`);
+          // Tựa vào khung cửa thì làm như người chơi: nhả ra, đi một trục một lúc rồi đi tiếp.
+          if (cu && Math.hypot(v[3] - cu[0], v[4] - cu[1]) < 1) {
+            if (Date.now() - dungTu > 600) { await di([0, 0]); await di(truc++ % 2 ? [0, v[1]] : [v[0], 0]); await h.cho(0.3); dungTu = Date.now(); }
+          } else dungTu = Date.now();
+          cu = [v[3], v[4]];
           if (v[2] === id || Math.hypot(v[0], v[1]) < 28) break;
           await di([v[0], v[1]]); await h.cho(0.04);
         }
         if ((await nhac()).p === id) break;
       }
       await di([0, 0]); await h.cho(0.4);
+      if ((await nhac()).p !== id) ghi(`đi bộ tới ${id} lần ${lan + 1} chưa tới, đứng ở ${await js('(()=>{const q=R.sangTranh(greybox.ctx.tram);return Math.round(q.x)+","+Math.round(q.y)})()')}, đường ${JSON.stringify(duong.map((q) => q.map(Math.round)))}`);
     }
   }
-  if ((await nhac()).p !== id) {
-    // Lái phím 8 hướng không lọt được thì để game tự đi (đúng đường một cú bấm chuột sẽ đi), ghi lại để biết.
-    ghi(`đi phím tới ${id} không tới (lời nhắc ${(await nhac()).p}), để game tự đi`);
-    await anh(`ket-duong-${id}`);
-    await js(`R.toiPhong(greybox.ctx,'${id}')`);
-    for (let n = 0; n < 100 && (await nhac()).p !== id; n++) await h.cho(0.2);
-  }
   { const q = await nhac(); if (q.p !== id) throw new Error(`đi tới phòng ${id} mà lời nhắc là ${q.p}`); }
+  if (diPhim && !daChup.has(`toi-${id}`) && id === 'KH04') { daChup.add(`toi-${id}`); await anh('KH04-di-bo-toi'); }
   await h.cho(0.2); await go('KeyE'); await h.cho(0.6);
 };
 const lam = async (viec, id) => { const m = await mucTieu(); viecs.push({ viec, cau: m?.cau, dich: m?.dich, phong: id }); ghi(`việc: ${viec} | mục tiêu: ${m?.cau} (${m?.dich})`); };
@@ -113,6 +126,9 @@ const nap = async () => {
   await js(`(async()=>{const [B,G,M,TT,R]=await Promise.all(['/greybox-web/test/bot.mjs','${GB}/game/index.mjs','${GB}/trade/menu.mjs','${GB}/tools/tram.mjs','${GB}/tram/index.mjs'].map((u)=>import(u)));
     Object.assign(window,{B,G,TT,R,M,NC:B.taoNguoiChoi(B.taoBot(greybox.world),G,M)});return 1})()`);
   await gan();
+  const khung = await js('new Promise((k)=>{let n=0;const t=performance.now();const f=()=>{n++;if(performance.now()-t<1000)requestAnimationFrame(f);else k(n)};requestAnimationFrame(f);setTimeout(()=>k(n),3000)})');
+  ghi(`trang vẽ ${khung} khung mỗi giây`);
+  if (khung < 30) throw new Error('trang vẽ quá chậm, game chạy không đúng tốc độ thật');
 };
 const nhanh = (ma) => js(`(()=>{${ma}})()`);
 const cargoVaKho = (id) => js(`G.coTrongKho(greybox.ctx,'${id}')`);
@@ -250,7 +266,7 @@ const chuyenDauThat = async () => {
 
 let ma = 0;
 try {
-  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "(()=>{const g=(s)=>{const L=JSON.parse(sessionStorage.getItem('loi')||'[]');L.push(String(s).slice(0,300));sessionStorage.setItem('loi',JSON.stringify(L.slice(-40)))};addEventListener('error',(v)=>g(v.message||('không tải được '+(v.target?.src||v.target?.href))),true);addEventListener('unhandledrejection',(v)=>g('promise: '+(v.reason?.stack||v.reason)));const ce=console.error;console.error=(...a)=>{g('console.error: '+a.join(' '));ce(...a)}})()" });
+  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: BAT_LOI });
   await e.lenh('Page.navigate', { url: goc });
   await nap();
   await doi("[...document.querySelectorAll('.ui-goc button')].some((b)=>b.offsetParent&&b.dataset.khoa==='tiep')", 'màn mở đầu', 60);
@@ -377,18 +393,17 @@ try {
       await ghiMoc('Hết chương');
     }],
   ];
-  let i = 0;
   if (TU) {
-    const ten = basename(TU).replace(/^luu-|\.json$/g, '');
-    i = DOAN.findIndex(([t]) => t === ten) + 1;
-    if (!i) throw new Error(`không có mốc ${ten}`);
     await js(`localStorage.setItem('novent.choi', ${JSON.stringify(readFileSync(TU, 'utf8'))})`);
     await e.lenh('Page.reload'); await h.cho(1.5); await nap();
     await doi("[...document.querySelectorAll('.ui-goc button')].some((b)=>b.offsetParent&&b.textContent.includes('Chơi tiếp'))", 'thẻ Chơi tiếp', 60);
-    await bam('Chơi tiếp'); await doi('greybox.ctx.game', 'bản lưu', 20); await donMan();
-    ghi(`CHẠY TIẾP từ mốc ${ten}, không phải lượt từ ván mới`);
+    await anh('mo-doan-home'); await bam('Chơi tiếp'); await doi('greybox.ctx.game', 'bản lưu', 20); await donMan();
+    ghi(`đoạn ${SO} mở bằng bản lưu đoạn trước`);
   }
-  for (; i < DOAN.length; i++) await DOAN[i][1]();
+  for (const [ten, chay] of DOAN) if (NHOM.includes(ten)) await chay();
+  writeFileSync(join(RA, `luu-doan-${SO}.json`), await js("localStorage.getItem('novent.choi')"));
+  const g = await js('({ngay:greybox.ctx.game.day,chuyen:greybox.ctx.game.tripIndex,phien:greybox.ctx.game.flags.soPhien??0,tally:greybox.ctx.game.tally})');
+  ghi(`ĐOẠN ${SO} XONG: ngày ${g.ngay}, chuyến ${g.chuyen}, ${g.phien} phiên bán, ${g.tally} Tally`);
 } catch (l) {
   console.log('LỖI', l.message); ghiChu.push(`LỖI ${l.message}`); ma = 1;
   await chup('loi').catch(() => {});
@@ -401,7 +416,7 @@ try {
   const ra = [...bang, '', `Số phiên bán ${soPhien}, số chuyến ${chuyenSo}, lần phải đi bộ bằng phím vì phòng ngoài khung ${diPhim}, câu thoại đã bấm ${cauThoai}, tổng ${Math.round((Date.now() - BD) / 1000)} s`, '',
     `Việc làm ở phòng khác đích của câu mục tiêu: ${lech.length}/${viecs.length}`, ...lech.map((v) => `- ${v.viec}: mục tiêu "${v.cau}" (${v.dich})`), '',
     `Lỗi console: ${loi.length ? '' : 'không'}`, ...loi.map((s) => `- ${s}`), '', ...ghiChu];
-  writeFileSync(join(RA, 'bang-moc.md'), `${ra.join('\n')}\n`);
+  writeFileSync(join(RA, `bang-moc-doan${SO}.md`), `${ra.join('\n')}\n`);
   console.log([...bang, `lỗi console ${loi.length}`, ...loi.slice(0, 10)].join('\n'));
   await t.dong();
 }
