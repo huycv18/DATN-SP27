@@ -324,7 +324,7 @@ Bộ kích nguồn xách một tay, dùng S9 với tay còn lại. Mỗi dòng S
 
 ### 7.2 Nét riêng từng người
 
-Cùng thời lượng và điểm ngắt ở 7.1, chỉ khác biên độ và độ trễ của hình. Số PROPOSED. Số của Việt và Niamh bắt đầu từ bảng `KIEU` đang chạy (`greybox-web/src/render/nhan-vat/buoc.mjs`).
+Cùng thời lượng và điểm ngắt ở 7.1, chỉ khác biên độ và độ trễ của hình. Số PROPOSED. Số của Việt và Niamh bắt đầu từ bảng `KIEU` đang chạy (`greybox-web/src/nhan-vat/buoc.mjs`).
 
 | Nét | Việt | Niamh | Jonas | Mei |
 |---|---|---|---|---|
