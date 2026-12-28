@@ -1214,7 +1214,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const xac = order.findIndex((it) => it.xac); // xác nằm trên sàn: người đứng sau không bị khuất
     const nguoi = order.findIndex((it) => it.sang === 'nguoi');
     if (nguoi >= 0 && xac > nguoi) order.splice(nguoi, 0, ...order.splice(xac, 1));
-    const t = order.find((it) => it.trum);
+    const t = order.find((it) => it.trum || it.xac); // xác theo đúng luật của trùm lúc sống (Art)
     if (!t || !isCinder(ctx.map) || ['idle', 'p1'].includes(ctx.boss?.state)) return;
     const tam = (it) => [0, 1].map((i) => it.poly.reduce((a, p) => a + p[i], 0) / it.poly.length);
     const [x, z] = tam(t);
