@@ -1121,3 +1121,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-29, GDM: Scrapmaw pha 2 có ba càng theo đúng tranh đã duyệt, không vẽ thêm càng thứ tư. Bề ngang càng và xúc tu vẽ 0,74 u, vùng trúng đòn vẫn 1,6 u.
 - 2026-12-29 00:42: vá bản 131 trên Artifact (version 1798479774-d82c, gom từ 2096ad36): bóng sát sàn mềm hơn, người luôn có bóng chân trong phòng, dời chỗ đứng ở Xưởng.
 - 2026-12-29, GDM: trận Scrapmaw giữ số ở 03bb2b8f (xúc tu 21, lõi 72, cửa sổ A 4,8 giây) dù sim cho người trung bình thắng ngay lần đầu 55% sau khi tắt cáp chập (55c5e63f). Lý do: người thật chậm tay thêm 0,1 giây đã về 32%, và đây là boss đầu tiên. Lead chơi tay bản 132 rồi chỉnh, nút chỉnh là độ bền xúc tu 24 hoặc 27 (PROPOSED).
+- 2026-12-29, GDM: nâng độ bền xúc tu Scrapmaw lên 27, thay dòng ngay trên. Dev 3 đo thật vào phòng còn 292 Oxy (sim giả định 255), ba trận chỉ Tether thắng cả ba trong 70 đến 83 giây, dư 146 đến 169 Oxy với script né không trễ.
