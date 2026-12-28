@@ -43,6 +43,8 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     const r = khung.getBoundingClientRect();
     if (!vao) Object.assign(goc.style, { left: `${r.left}px`, top: `${r.top}px` });
     goc.style.transform = `scale(${r.width / CO.rong})`;
+    // Cỡ 48 px màn thật tính theo px của khung 1920, cho nút trên màn chạm (ui/cham.mjs). Bản PC không dùng.
+    goc.style.setProperty('--nut-cham', `${Math.ceil((48 * CO.rong) / (r.width || CO.rong))}px`);
   }
   canh();
   cua.addEventListener('resize', canh);

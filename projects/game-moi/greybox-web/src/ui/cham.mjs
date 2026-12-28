@@ -118,6 +118,14 @@ const KIEU = `
 .dt .oxy i{position:absolute;left:0;top:0;bottom:0;background:var(--ui-hud-oxy);opacity:.45}
 .dt .oxy.muc50 i,.dt .oxy.muc25 i{background:var(--ui-hud-chu-y)}
 .dt .oxy.muc10 i{background:var(--ui-hud-mat)}
+/* Màn menu vẫn phóng theo khung 1920: nút đủ 48 px màn thật, bỏ gợi ý phím (ux/dien-thoai.md mục 3). */
+.ui-man-lop button{min-height:var(--nut-cham)!important;min-width:var(--nut-cham)}
+.ui-man-lop .ui-nut-so{height:var(--nut-cham);background-size:contain}
+.ui-man-lop button kbd,.ui-thanh-day kbd,.ui-thanh-day span.ui-phim-day{display:none}
+.ui-thanh-day{height:var(--nut-cham);background:none;border:0;pointer-events:none}
+.ui-thanh-day button{pointer-events:auto}
+.ui-thanh-day:not(:has(button)){display:none}
+.ui-mo-dau .cot-giua{top:560px}
 .dt .oxy span{position:relative;display:block;text-align:center;line-height:32px;font-size:18px}
 .dt .kg{left:calc(var(--l) + 12px);top:calc(var(--t) + 48px);width:140px;min-height:48px}
 .dt .kg.day{border-color:var(--ui-hud-chu-y);color:var(--ui-hud-chu-y)}
