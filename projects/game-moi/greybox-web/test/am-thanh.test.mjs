@@ -47,8 +47,8 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 64);
+test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 32 âm GD-145, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
+  assert.equal(GOI.am.length, 96);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
@@ -385,7 +385,8 @@ test('âm lặp theo nơi: bay, vào khoang tàu Cinder, tạm dừng, về tr�
   for (const where of ['station', 'port']) {
     g.ctx.game.where = where;
     g.buoc();
-    assert.deepEqual(g.lap(), ['AMB_Station_Hum']);
+    // ra cảng thêm tiếng nền phòng cảng (GD-145), hai lớp
+    assert.deepEqual(g.lap(), [...(where === 'port' ? ['AMB_Room_Port', 'AMB_Room_Port'] : []), 'AMB_Station_Hum']);
   }
   g.ctx.game = null; // Home
   g.buoc();
@@ -651,7 +652,7 @@ test('cảng: Fabricator, quá nhiệt, làm mát, giao đúng, khách bỏ đi'
   assert.deepEqual(tieng(), ['SFX_Machine_Stop', 'SFX_Ship_Left']);
   trade.state = 'report';
   tieng();
-  assert.deepEqual(g.lap(), ['AMB_Station_Hum']);
+  assert.deepEqual(g.lap(), ['AMB_Room_Port', 'AMB_Room_Port', 'AMB_Station_Hum']);
 });
 
 test('trạm: ra cửa khí, về trạm, sửa khoang. Nạp bản lưu khác thì không kêu sửa', async () => {
@@ -675,11 +676,12 @@ test('âm GD-141: mỗi việc kêu đúng một tiếng chính, một lần', a
   for (const [su, am, data] of [
     ['creature:died', 'SFX_Enemy_Defeated', { speciesId: 'DL-G01' }], ['creature:stasis', 'SFX_Stun'],
     ['gear:tether-miss', 'SFX_Tether_Weak_Hit'], ['gear:tether-break', 'SFX_Tether_Break'], ['tow:delivered', 'SFX_Pod_Lock'],
-    ['trade:service', 'SFX_Tally_Coin'], ['ui:goiy', 'UI_Tutorial_Pop'],
+    ['ui:goiy', 'UI_Tutorial_Pop'],
   ]) assert.deepEqual(ra(su, data), [am], su);
   assert.deepEqual(ra('creature:died', { speciesId: 'BS-1' }), [], 'thủ lĩnh đã có SFX_Core_Break');
   // tiếng bấm nút nhường tiếng chính
-  assert.deepEqual(bam('game:che'), ['SFX_Craft_Done']);
+  assert.deepEqual(bam('game:che'), ['SFX_Craft_Done', 'SFX_Craft_Machine']);
+  assert.deepEqual(bam('trade:service'), ['SFX_Service_Complete', 'SFX_Tally_Coin']);
   assert.deepEqual(bam('game:mua'), ['UI_Purchase_Done']);
   assert.deepEqual(bam('ui:thoai'), ['UI_Dialog_Advance']);
   assert.deepEqual(bam('ui:man', { tu: 'tram', den: 'kho' }), ['UI_Panel_Open']);
@@ -748,4 +750,37 @@ test('âm GD-141: sắp thoát đổi hẳn sang tiếng trượt, và mọi s�
 test('Cài đặt có thanh kéo cho mọi nhóm âm lượng', () => {
   const ma = readFileSync(new URL('../src/ui/man/cai-dat.mjs', import.meta.url), 'utf8');
   for (const nhom of Object.keys(mucAm())) assert.match(ma, new RegExp(`thanhAm\\('[\\w-]+', '\\w+', '${nhom}'`), nhom);
+});
+
+test('GD-145: chế một mẻ kêu một lần, nâng cấp có tiếng riêng, cửa không kêu dồn, tiếng nền phòng hai lớp', async () => {
+  const g = await game({ game: { where: 'station', blueprints: [] }, tram: { phong: null } });
+  g.buoc(); g.keu();
+  g.ctx.events.emit('game:che', {});
+  assert.deepEqual(g.keu().sort(), ['SFX_Craft_Done', 'SFX_Craft_Machine']);
+  g.ctx.events.emit('game:che', { nangCap: true });
+  assert.deepEqual(g.keu(), ['SFX_Upgrade_Done']);
+  g.ctx.tram.phong = 'KH05'; g.buoc(100);
+  assert.deepEqual(g.keu(), ['SFX_Room_Door_Open']);
+  assert.deepEqual(g.lap().filter((t) => t.startsWith('AMB_Room')), ['AMB_Room_Workshop', 'AMB_Room_Workshop']);
+  g.ctx.tram.phong = null; g.buoc(10);
+  assert.deepEqual(g.keu(), [], 'qua lại trong 1,5 giây thì im');
+  g.ctx.tram.phong = 'kho'; g.buoc(100);
+  assert.deepEqual(g.keu(), ['SFX_Room_Door_Open']);
+  g.ctx.game.blueprints.push('BPR-1'); g.buoc(10);
+  assert.deepEqual(g.keu(), ['SFX_Blueprint_Unlock']);
+});
+
+test('GD-145 cảng: một nhịp gấp cho cả ba dock, giao một đơn kêu tối đa ba tiếng lệch nhau', async () => {
+  const don = (i, con) => ({ id: i, dock: i, patience: con, patienceMax: 100 });
+  const trade = {
+    state: 'open', heat: 0, fab: {}, hold: null, stats: { done: 0, tips: 0 }, queue: [], orders: [don(0, 20), don(1, 10), don(2, 90)],
+    docks: [0, 1, 2].map((i) => ({ ship: { id: i + 1, state: 'waiting', orderId: i } })),
+  };
+  const g = await game({ game: { where: 'port' }, trade, c1: { so: {} } });
+  g.buoc(); g.keu();
+  assert.deepEqual(g.am.may().dangKeu().filter((t) => t === 'SFX_Dock_Timer'), ['SFX_Dock_Timer']);
+  trade.stats.done = 1; trade.stats.tips = 5; trade.queue.push({ id: 9 }); g.buoc(10);
+  assert.deepEqual(g.keu().sort(), ['SFX_Delivery_Accepted', 'SFX_Dock_Timer', 'SFX_Ship_Waiting', 'SFX_Tip_Chime']);
+  g.ctx.events.emit('trade:service', {}); g.ctx.events.emit('trade:served', { dock: 0, left: 1 }); g.ctx.events.emit('trade:leave', { dock: 0 });
+  assert.ok(g.keu().filter((t) => t !== 'SFX_Dock_Timer').length <= 3);
 });

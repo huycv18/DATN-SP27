@@ -29,6 +29,12 @@ const CACH_TUI_DAY = 5; // PROPOSED: dòng "đầy kg" hiện lại thì chừng
 // Màn và bảng có tiếng mở, đóng. Hộp thoại, cảnh, màn chuyển ngày không tính.
 const BANG_MO = new Set(['cargo', 'bando', 'kho', 'xuong', 'shop', 'caidat', 'sotay', 'tamdung', 'khoang', 'cuakhi', 'menu']);
 const CLICK = 'SFX_UI_Click';
+const CUA_CACH = 1.5; // giây, đi qua lại ở cửa trong khoảng này thì không kêu lại
+const LOAT = { cua: 0.3, lech: 0.08, toiDa: 3 }; // tiếng của một lần giao: xếp lệch 80 ms, tối đa ba
+const NEN_PHONG = { // khóa là PHONG ở tram/index.mjs
+  ngu: 'AMB_Room_Sleep', cuakhi: 'AMB_Room_Airlock', kho: 'AMB_Room_Storage', KH04: 'AMB_Room_Anchor',
+  KH05: 'AMB_Room_Workshop', KH06: 'AMB_Room_Comms', KH07: 'AMB_Room_Port', ENG1: 'AMB_Room_Engine',
+};
 
 export function createAmThanh(ctx, {
   cuaSo = globalThis.window, mucAm = () => ({}),
@@ -138,7 +144,11 @@ export function createAmThanh(ctx, {
     daKetChuyen = true;
     may?.phat(state === 'failed' ? 'SFX_Expedition_Fail' : 'SFX_Return_Station');
   });
-  ctx.events.on('game:che', () => may?.phat('SFX_Craft_Done', { thay: CLICK }));
+  ctx.events.on('game:che', ({ nangCap } = {}) => { // một lần cho cả mẻ: che() chỉ phát một sự kiện
+    if (nangCap) return may?.phat('SFX_Upgrade_Done', { thay: CLICK });
+    may?.phat('SFX_Craft_Done', { thay: CLICK });
+    may?.phat('SFX_Craft_Machine');
+  });
   ctx.events.on('game:mua', () => may?.phat('UI_Purchase_Done', { thay: CLICK }));
   ctx.events.on('ui:thoai', () => may?.phat('UI_Dialog_Advance', { thay: CLICK }));
   ctx.events.on('ui:goiy', () => may?.phat('UI_Tutorial_Pop'));
@@ -150,16 +160,36 @@ export function createAmThanh(ctx, {
     boDong = false;
   });
   for (const ten of ['game:launch', 'game:sleep', 'trade:start']) ctx.events.on(ten, () => { boDong = true; });
+  let loatDau = -99; let loatSo = 0;
+  const giao = (ten, them = {}) => {
+    if (!may) return;
+    if (may.ac.currentTime - loatDau > LOAT.cua) { loatDau = may.ac.currentTime; loatSo = 0; }
+    if (loatSo < LOAT.toiDa && may.phat(ten, { ...them, tre: LOAT.lech * loatSo })) loatSo += 1;
+  };
   let chuoi = 0; // số tàu liền nhau được giao nhanh
   const vui = new Set(); // bến có tàu đã giao đủ khi còn từ 2/3 kiên nhẫn
   ctx.events.on('trade:served', ({ dock, left }) => { if (left >= 2 / 3) vui.add(dock); else chuoi = 0; });
   ctx.events.on('trade:leave', ({ dock }) => {
     if (!vui.delete(dock)) return;
     chuoi += 1;
-    may?.phat('SFX_Ship_Served', { cao: 1 + 0.06 * Math.min(chuoi - 1, 5) });
+    giao('SFX_Ship_Served', { cao: 1 + 0.06 * Math.min(chuoi - 1, 5) });
   });
   ctx.events.on('trade:start', () => { chuoi = 0; vui.clear(); });
-  ctx.events.on('trade:service', () => may?.phat('SFX_Tally_Coin')); // giao hàng đã có SFX_Delivery_Accepted, không kêu thêm xu
+  ctx.events.on('trade:service', () => { giao('SFX_Service_Complete', { thay: CLICK }); giao('SFX_Tally_Coin'); }); // giao hàng đã có SFX_Delivery_Accepted, không kêu thêm xu
+  // GD-145, cảng
+  for (const [su, ten, them] of [['trade:take', 'SFX_Product_Take'], ['trade:wrong', 'SFX_Delivery_Wrong', { thay: CLICK }],
+    ['trade:stuck', 'SFX_Dock_Stuck'], ['trade:reset', 'SFX_Dock_Reset'], ['trade:request', 'SFX_Service_Request'],
+    ['trade:slip', 'SFX_Recharge_Slip'], ['trade:diag-wrong', 'SFX_Diagnostic_Wrong', { thay: CLICK }], ['trade:end', 'SFX_Session_End']]) {
+    ctx.events.on(su, () => may?.phat(ten, them));
+  }
+  let hangTruoc = null;
+  ctx.events.on('trade:start', () => { hangTruoc = ctx.game?.hangCaoNhat ?? null; });
+  ctx.events.on('ui:man', ({ den } = {}) => {
+    if (den !== 'baocao') return;
+    may?.phat('SFX_Trade_Summary', { thay: CLICK });
+    if (hangTruoc !== null && ctx.game?.hangCaoNhat > hangTruoc) may?.phat('SFX_Port_Rank_Up', { tre: 1.5 }); // sau tiếng chuông tổng kết
+    hangTruoc = null;
+  });
   ctx.events.on('game:launch', () => may?.phat('SFX_Airlock_Cycle'));
   let dangNgu = false; // nắp buồng ngủ đông đang đóng: tiếng trạm nhỏ lại
   ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Day_End', { muc: mo ? 0.7 : 1 }); });
@@ -267,6 +297,18 @@ export function createAmThanh(ctx, {
     may.lap('SFX_Fabricator_Loop', chay ? 1 : 0);
     may.lap('SFX_Cooling_Vent', mo && t.hold?.type === 'cool' ? 1 : 0, { tau: 0.06 });
     may.lap('SFX_Heat_Warning', mo && !t.overheated && t.heat > 0 && t.heat >= soBang(ctx, 'Cooling', 'HeatWarningThreshold') ? 1 : 0);
+    const giu = mo ? t.hold : null;
+    const dv = giu?.type === 'service' ? t.docks[giu.i]?.ship?.service : null;
+    may.lap('SFX_Waste_Press', giu?.type === 'dispose' ? 1 : 0, { tau: 0.06 });
+    may.lap('SFX_Recharge_Loop', dv?.kind === 'recharge' ? 1 : 0, { tau: 0.06, cao: 0.8 + 0.5 * (dv?.muc ?? 0) });
+    may.lap('SFX_Hull_Weld', dv?.kind === 'hull' ? 1 : 0, { tau: 0.06 });
+    // Ba dock cùng gấp vẫn chỉ một vòng, nhịp theo tàu gấp nhất.
+    let gap = 1;
+    for (const o of (mo && t.orders) || []) {
+      const s = t.docks[o.dock]?.ship;
+      if (s?.state === 'waiting' && s.orderId === o.id) gap = Math.min(gap, o.patience / o.patienceMax);
+    }
+    may.lap('SFX_Dock_Timer', gap <= SAP_DI ? 1 : 0, { cao: 1 + 0.5 * Math.max(0, 1 - gap / SAP_DI) });
     if (!mo) return;
     const day = !!t.fab?.blocked?.includes('khay chất thải đầy');
     const xong = t.stats?.done ?? 0;
@@ -274,10 +316,12 @@ export function createAmThanh(ctx, {
     if (t === ben.trade) {
       if (ben.job && t.fab.job !== ben.job) may.phat('SFX_Product_Ready');
       if ((t.overheated && !ben.nong) || (day && !ben.day)) may.phat('SFX_Machine_Stop');
-      if (xong > ben.xong) may.phat('SFX_Delivery_Accepted');
+      if (xong > ben.xong) giao('SFX_Delivery_Accepted');
+      if ((t.stats?.tips ?? 0) > ben.tip) giao('SFX_Tip_Chime');
+      if (t.queue?.some((s) => !ben.doi.has(s.id))) may.phat('SFX_Ship_Waiting'); // tàu mới phải đậu chờ ngoài
       if ([...tau].some(([id, s]) => s === 'undocking' && ben.tau.get(id) === 'waiting')) may.phat('SFX_Ship_Left');
     }
-    ben = { trade: t, job: t.fab?.job, nong: !!t.overheated, day, xong, tau };
+    ben = { trade: t, job: t.fab?.job, nong: !!t.overheated, day, xong, tau, tip: t.stats?.tips ?? 0, doi: new Set((t.queue ?? []).map((s) => s.id)) };
   }
 
   // Sửa khoang, lắp động cơ (ENG1) không có sự kiện: khoang đổi từ chưa sang đã sửa trong cùng một bản lưu.
@@ -342,6 +386,40 @@ export function createAmThanh(ctx, {
     });
   }
 
+  // GD-145: cửa và tiếng nền phòng, hộp xác nhận, bản thiết kế mới. Soi trạng thái mỗi khung, game không phải phát thêm sự kiện.
+  let phongCu; let cuaLuc = -99; let hopCu = false; let banVe = { g: null, so: 0 };
+  function capTram() {
+    const noi = noiO();
+    const phong = ctx.game && noi === 'station' ? ctx.tram?.phong ?? null : undefined;
+    const gio = ctx.tick * DT;
+    if (phong !== undefined && phongCu !== undefined && phong !== phongCu && Math.abs(gio - cuaLuc) >= CUA_CACH) {
+      may.phat(phong ? 'SFX_Room_Door_Open' : 'SFX_Room_Door_Close', { muc: 0.5 });
+      cuaLuc = gio;
+    }
+    phongCu = phong;
+    const o = noi === 'port' ? 'KH07' : phong;
+    for (const [p, ten] of Object.entries(NEN_PHONG)) {
+      const muc = ctx.game && p === o ? (dangNgu ? 0.3 : 1) : 0;
+      may.lap(ten, muc, { tau: 0.6 });
+      may.lap(ten, muc, { tau: 0.6, khoa: `${ten}.2`, cao: 0.83 }); // hai lớp lệch chu kỳ cho khỏi nghe ra vòng 6 giây
+    }
+    const hop = !!globalThis.document?.querySelector?.('[data-xac-nhan]');
+    if (hop && !hopCu) may.phat('UI_Confirm_Box_Open', { thay: CLICK });
+    hopCu = hop;
+    const so = ctx.game?.blueprints?.length ?? 0;
+    if (ctx.game && ctx.game === banVe.g && so > banVe.so) may.phat('SFX_Blueprint_Unlock');
+    banVe = { g: ctx.game, so };
+  }
+
+  // Thả thanh âm lượng thì phát mẫu của đúng đường vừa chỉnh. Nhạc đang kêu sẵn, giọng nói không có mẫu.
+  let mucTruoc = null; let thu = null;
+  function capThuAm(m) {
+    const doi = mucTruoc && (m.canhBao !== mucTruoc.canhBao ? 'SFX_Oxy_Beep' : (m.tong !== mucTruoc.tong || m.hieuUng !== mucTruoc.hieuUng) && 'UI_Volume_Test');
+    mucTruoc = { ...m };
+    if (doi) thu = { ten: doi, luc: may.ac.currentTime };
+    if (thu && may.ac.currentTime - thu.luc >= 0.25) { may.phat(thu.ten); thu = null; }
+  }
+
   function cap() {
     if (!may) return;
     const m = mucAm();
@@ -356,6 +434,8 @@ export function createAmThanh(ctx, {
     capBuoc();
     capBen();
     capGame();
+    capTram();
+    capThuAm(m);
 
     const bay = dangBay() && !ctx.debug?.paused;
     const pl = ctx.player;

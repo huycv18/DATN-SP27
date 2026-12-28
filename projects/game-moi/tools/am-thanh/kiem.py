@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from dsp import SR, dinh_that, do_to
+from tao import BU
 
 GOC = Path(__file__).resolve().parents[2] / 'am-thanh'
 
@@ -70,7 +71,7 @@ def main():
             if pho:
                 ve_pho(x, pho / f"{f['ten']}.png")
             muc = do_to(x, a['lap'])
-            to.setdefault(a['nhom'], []).append(muc)
+            to.setdefault(a['nhom'], []).append(muc - BU.get(a['ten'], 0))  # hạ có chủ ý thì không tính lệch
             dau = np.nonzero(np.abs(x).max(axis=1) > 1e-3)[0][0] / SR * 1000
             P = (np.abs(np.fft.rfft(x.mean(axis=1))) ** 2)
             F = np.fft.rfftfreq(len(x), 1 / SR)
@@ -79,7 +80,7 @@ def main():
     hong = 0
     print('| File | Nhóm | Giây | Kênh | LUFS | Lệch nhóm | Đỉnh dBFS | Lặng đầu ms | Nối vòng: bậc / phổ | Trọng tâm Hz | Trên 4 kHz | |\n|' + '---|' * 12)
     for ten, a, giay, kenh, muc, dinh, dau, noi, tam, cao in hang:
-        lech = muc - np.mean(to[a['nhom']])
+        lech = muc - BU.get(a['ten'], 0) - np.mean(to[a['nhom']])
         loi = [s for s, sai in [('đỉnh', dinh >= -1), ('độ to', np.ptp(to[a['nhom']]) >= 2), ('lặng đầu', dau > 10),
                                 ('mối nối', noi and (noi[0] > 1 or noi[1] > 99.5))] if sai]
         hong += bool(loi)

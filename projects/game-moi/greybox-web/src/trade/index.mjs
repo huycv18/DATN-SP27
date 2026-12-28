@@ -95,6 +95,7 @@ function placeOrder(ctx, st, ship) {
 
 // Ba loại ra đều nhau. Loại chưa gặp bao giờ thì ra trước, lần lượt từng loại (B11).
 function newService(ctx, st, when) {
+  ctx.events.emit('trade:request', {});
   const gap = (ctx.game.flags.dichVu ??= {}); // { loại: 'gap' | 'xong' }, theo bản lưu
   const kind = LOAI.find((k) => !gap[k]) ?? st.rngViec.pick(LOAI);
   gap[kind] ??= 'gap';
@@ -138,7 +139,10 @@ function deliver(ctx, st, dock) {
   const t = ctx.trade;
   const ship = t.docks[dock].ship;
   const order = t.orders.find((o) => o.id === ship?.orderId);
-  if (!order || t.hand !== order.key) return false; // giao sai thì hàng còn trên tay, không phạt (G33)
+  if (!order || t.hand !== order.key) { // giao sai thì hàng còn trên tay, không phạt (G33)
+    if (order && t.hand) ctx.events.emit('trade:wrong', {});
+    return false;
+  }
   const base = price(ctx, order.key);
   const left = Math.max(0, order.patience / order.patienceMax);
   t.hand = null;
@@ -206,7 +210,7 @@ function stepShips(ctx, st, dt) {
     } else if (ship.state === 'undocking' && (ship.timer -= dt) <= 1e-9) {
       dock.ship = null;
       // Khóa neo kẹt khi tàu rời (B9.4).
-      if (unlocked(st, 'reset') && st.rng() < so(ctx, 'DockReset', 'DefaultResetChance')) dock.needsReset = true;
+      if (unlocked(st, 'reset') && st.rng() < so(ctx, 'DockReset', 'DefaultResetChance')) { dock.needsReset = true; ctx.events.emit('trade:stuck', {}); }
     }
   }
 }
@@ -380,7 +384,7 @@ function stepPlayer(ctx, st, dt) {
 
   // Việc phải giữ không đóng chốt: phím thật gửi interact ở bước đầu rồi mới tới interactHeld.
   if (pressed && action && !phaiGiu(action)) {
-    if (action.type === 'take') { t.hand = t.counter[action.i]; t.counter[action.i] = null; }
+    if (action.type === 'take') { t.hand = t.counter[action.i]; t.counter[action.i] = null; ctx.events.emit('trade:take', {}); }
     else if (action.type === 'put') { t.counter[action.i] = t.hand; t.hand = null; }
     else if (action.type === 'stash') { bump(t.stash, t.hand); t.hand = null; }
     else if (action.type === 'deliver') deliver(ctx, st, action.i);
@@ -398,6 +402,7 @@ function stepPlayer(ctx, st, dt) {
     if (t.hold.type === 'service' && ship?.service?.kind === 'recharge' && ship.service.muc > 0) {
       if (action?.type !== 'service' || action.i !== t.hold.i) ship.service.muc = 0; // bước ra giữa chừng, không tính là thả sai
       else if (thaNap(ship.service, st.rngViec)) serviceDone(ctx, ship);
+      else ctx.events.emit('trade:slip', {});
     }
     t.hold = null;
   }
@@ -407,7 +412,9 @@ function stepPlayer(ctx, st, dt) {
 
 function pick(ctx, n) {
   const { ship } = ctx.trade.docks[ctx.trade.board];
+  const dangNghi = ship.service.wait > 0;
   if (chonModule(ship.service, n)) serviceDone(ctx, ship);
+  else if (!dangNghi) ctx.events.emit('trade:diag-wrong', {});
 }
 
 function work(ctx, st, action, dt) {
@@ -433,7 +440,7 @@ function work(ctx, st, action, dt) {
     ship.service.diem[action.diem].xong = true;
     if (ship.service.diem.every((d) => d.xong)) serviceDone(ctx, ship);
   } else if (action.type === 'dispose') { t.waste = Math.max(0, t.waste - SO_TAM.wasteRemoved); t.stats.disposed = true; }
-  else t.docks[action.i].needsReset = false;
+  else { t.docks[action.i].needsReset = false; ctx.events.emit('trade:reset', {}); }
   t.hold = null;
   st.useLatch = true;
 }

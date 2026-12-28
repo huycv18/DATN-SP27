@@ -300,7 +300,7 @@ export function nangCap(ctx, id, chon = {}) {
   // Dụng cụ mới thì tự vào ô trống của Toolbelt, hết ô thì để người chơi tự đổi.
   const o = [1, 2, 3].find((i) => !g.loadout[i]);
   if (!u.FromLevel && o && !g.loadout.includes(u.TargetID) && trangBiChonDuoc(ctx).includes(u.TargetID)) g.loadout[o] = u.TargetID;
-  ctx.events.emit('game:che', {});
+  ctx.events.emit('game:che', { nangCap: true });
   return xong(ctx);
 }
 

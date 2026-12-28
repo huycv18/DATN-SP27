@@ -24,6 +24,7 @@ const NGUON = new URL(GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
 const TEN_RA = GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 const TRAN = GIONG ? 1.5e6 : NHAC ? 16e6 : 4e6; // byte, cả bộ
+const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
 const LANG_DAU = GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
@@ -129,11 +130,11 @@ try {
       const co = cu.get(f.ten);
       if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
-      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT[kenh]})`);
+      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);
-      const loi = [k.giong < 0.9 && 'khác bản gốc', Math.abs(k.tre) > 96 && 'lệch giờ', k.dinh >= -1 && 'đỉnh', k.dau > LANG_DAU && 'lặng đầu', k.noi > 1 && 'mối nối', k.kenh !== kenh && 'số kênh', Math.abs(k.mau - k.mong) > 480 && 'độ dài'].filter(Boolean);
+      const loi = [k.giong < 0.9 && 'khác bản gốc', Math.abs(k.tre) > 96 && 'lệch giờ', k.dinh >= -1 && 'đỉnh', k.dau - le / 48 > LANG_DAU && 'lặng đầu', k.noi > 1 && 'mối nối', k.kenh !== kenh && 'số kênh', Math.abs(k.mau - k.mong) > 480 && 'độ dài'].filter(Boolean);
       hong += loi.length ? 1 : 0;
       tong += ogg.length;
       console.log(`| ${f.ten} | ${(ogg.length / 1000).toFixed(1)} | ${k.giong.toFixed(3)} | ${k.tre} | ${k.dinh.toFixed(1)} | ${k.dau.toFixed(1)} | ${k.noi === null ? '-' : k.noi.toFixed(2)} | ${loi.length ? `RỚT ${loi.join(', ')}` : 'ĐẠT'} |`);

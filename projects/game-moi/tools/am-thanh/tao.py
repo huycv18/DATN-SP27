@@ -946,6 +946,9 @@ def lam(viec):
 
 from tao_dot2 import DOT2  # 20 tiếng GD-141 để riêng file cho tao.py khỏi phình thêm
 BANG.update(DOT2)
+from tao_gd145 import BU as BU_145, DA_VAO  # GD-145
+BANG.update(DA_VAO)
+BU.update(BU_145)
 
 
 def main():

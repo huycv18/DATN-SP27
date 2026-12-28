@@ -974,5 +974,421 @@
     "ghiChu": ""
    }
   ]
+ },
+ {
+  "ten": "SFX_Craft_Machine",
+  "viet": "SFX_Craft_Machine",
+  "luc": "Chế hoặc tinh chế ở Xưởng",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Craft_Machine",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Upgrade_Done",
+  "viet": "SFX_Upgrade_Done",
+  "luc": "Xác nhận một nâng cấp",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Upgrade_Done",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Blueprint_Unlock",
+  "viet": "SFX_Blueprint_Unlock",
+  "luc": "Nhặt hoặc nhận bản thiết kế",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Blueprint_Unlock",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Confirm_Box_Open",
+  "viet": "UI_Confirm_Box_Open",
+  "luc": "Hiện hộp xác nhận",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Confirm_Box_Open",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "UI_Volume_Test",
+  "viet": "UI_Volume_Test",
+  "luc": "Thả thanh âm lượng ở Cài đặt",
+  "nhom": "giao-dien",
+  "lap": false,
+  "file": [
+   {
+    "ten": "UI_Volume_Test",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Room_Door_Open",
+  "viet": "SFX_Room_Door_Open",
+  "luc": "Cửa phòng trong trạm mở, mọi cửa dùng chung",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Room_Door_Open",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Room_Door_Close",
+  "viet": "SFX_Room_Door_Close",
+  "luc": "Cửa phòng trong trạm đóng, mọi cửa dùng chung",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Room_Door_Close",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Sleep",
+  "viet": "AMB_Room_Sleep",
+  "luc": "Phòng ngủ (KH01)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Sleep",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Airlock",
+  "viet": "AMB_Room_Airlock",
+  "luc": "Cửa khí (KH02)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Airlock",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Storage",
+  "viet": "AMB_Room_Storage",
+  "luc": "Kho (KH03)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Storage",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Anchor",
+  "viet": "AMB_Room_Anchor",
+  "luc": "Khoang neo (KH04)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Anchor",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Workshop",
+  "viet": "AMB_Room_Workshop",
+  "luc": "Xưởng (KH05)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Workshop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Comms",
+  "viet": "AMB_Room_Comms",
+  "luc": "Liên lạc (KH06)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Comms",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Port",
+  "viet": "AMB_Room_Port",
+  "luc": "Cảng (KH07)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Port",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Room_Engine",
+  "viet": "AMB_Room_Engine",
+  "luc": "Phòng động cơ (KH13)",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Room_Engine",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Product_Take",
+  "viet": "SFX_Product_Take",
+  "luc": "Lấy thành phẩm khỏi quầy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Product_Take",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Delivery_Wrong",
+  "viet": "SFX_Delivery_Wrong",
+  "luc": "Giao sai loại hoặc sai phẩm cấp",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Delivery_Wrong",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tip_Chime",
+  "viet": "SFX_Tip_Chime",
+  "luc": "Giao hàng có tip",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tip_Chime",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Ship_Waiting",
+  "viet": "SFX_Ship_Waiting",
+  "luc": "Tàu chờ ngoài khi cửa neo đầy",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Ship_Waiting",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Dock_Timer",
+  "viet": "SFX_Dock_Timer",
+  "luc": "Tàu sắp hết kiên nhẫn",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Dock_Timer",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Waste_Press",
+  "viet": "SFX_Waste_Press",
+  "luc": "Đang giữ phím nén chất thải",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Waste_Press",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Dock_Stuck",
+  "viet": "SFX_Dock_Stuck",
+  "luc": "Dock kẹt khóa sau khi tàu rời",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Dock_Stuck",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Dock_Reset",
+  "viet": "SFX_Dock_Reset",
+  "luc": "Giữ đủ để reset dock",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Dock_Reset",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Service_Request",
+  "viet": "SFX_Service_Request",
+  "luc": "Tàu nhờ một dịch vụ",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Service_Request",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Recharge_Loop",
+  "viet": "SFX_Recharge_Loop",
+  "luc": "Đang giữ phím nạp năng lượng",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Recharge_Loop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Recharge_Slip",
+  "viet": "SFX_Recharge_Slip",
+  "luc": "Thả phím ngoài vùng mục tiêu",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Recharge_Slip",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Hull_Weld",
+  "viet": "SFX_Hull_Weld",
+  "luc": "Đang giữ phím vá điểm hư",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Hull_Weld",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Diagnostic_Wrong",
+  "viet": "SFX_Diagnostic_Wrong",
+  "luc": "Chọn sai module",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Diagnostic_Wrong",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Service_Complete",
+  "viet": "SFX_Service_Complete",
+  "luc": "Xong một dịch vụ, kêu cùng tiếng xu đang có",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Service_Complete",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Session_End",
+  "viet": "SFX_Session_End",
+  "luc": "Hết giờ giao thương",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Session_End",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Trade_Summary",
+  "viet": "SFX_Trade_Summary",
+  "luc": "Hiện báo cáo phiên bán",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Trade_Summary",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Port_Rank_Up",
+  "viet": "SFX_Port_Rank_Up",
+  "luc": "Lên Hạng cảng",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Port_Rank_Up",
+    "ghiChu": ""
+   }
+  ]
  }
 ]

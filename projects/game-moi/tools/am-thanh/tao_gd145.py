@@ -12,7 +12,6 @@ from pathlib import Path
 import numpy as np
 
 from dsp import SR, bao, can, dat, dinh, dinh_that, duong, go, hat, lach_tach, mau, mode, nhieu_ve, sin_theo, troi, truc
-from tao import chuan
 from tao_dot2 import chuong, gio, xep
 
 VONG = 6.0  # giây, mọi tiếng nền phòng cùng độ dài
@@ -276,6 +275,9 @@ NHOM = {
 
 BU = {'SFX_Tip_Chime': -5}  # dB, hạ so với mức của nhóm
 
+# Nhóm đã vào game, tao.py gộp vào BANG và BU (GDM cho nhóm 1 và 2 vào bản 132).
+DA_VAO = {ten: (ten, luc, muc, [('', '', ham)]) for so in ('1', '2') for ten, muc, _, luc, ham in NHOM[so][1]}
+
 
 def wav64(x):
     y = np.round(np.clip(x, -1, 1) * 32767).astype('<i2')
@@ -289,6 +291,8 @@ def wav64(x):
 
 
 def main(so, ra):
+    from tao import chuan  # nhập trễ: tao.py lại nhập bảng DOT ở dưới
+
     ten_nhom, ds, chua = NHOM[so]
     hang, loi = [], []
     for ten, muc, nghe, luc, ham in ds:
