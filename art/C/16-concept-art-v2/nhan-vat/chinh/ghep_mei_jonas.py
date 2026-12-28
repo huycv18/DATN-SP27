@@ -12,11 +12,12 @@ O = Path(__file__).resolve().parent
 sys.path.insert(0, str(O.parents[1] / "nguoi"))
 from ghep_xoay import tach  # noqa: E402
 
+sys.path.insert(0, str(O))
+from thay_lua import NGUOI  # noqa: E402
+
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
 HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v7.png"}
-# tỉ lệ thân giữa hình đứng và hình bay, đo theo bề ngang mũ
-BAY = {"JONAS": 1.0, "MEI": 1.20}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
@@ -77,15 +78,10 @@ def bon(ra):
     (jt, jd), (mt, md) = lay(HAI_BO["JONAS"]), lay(HAI_BO["MEI"])
     vt, nt = lay("viet-niamh-trong-v1.png")
     vd, nd = lay("viet-niamh-ngoai-dung-v1.png")
-    vb, nb = lay("viet-niamh-ngoai-v1.png")
-    jb = lay("jonas-bay-hai-dang-v1.png")[0]  # 0 là dáng A nằm trôi, 1 là dáng B lướt nhẹ
-    mb = goc(O / "mei-bay-v2.png", None, 1)[0]
+    # người bay đã thay cùng một cỡ lửa, hệ số thu nằm trong thay_lua.py
+    bay = [(goc(O / f"bay-{t}-v1.png", None, 1)[0], NGUOI[t][2]) for t in ("jonas", "viet", "niamh", "mei")]
     U = 560  # px cho 1 u
     dung = lambda *im: [(i, U * CAO[t] / i.height) for t, i in zip(ten, im)]
-    kv = .97 * U * CAO["VIỆT"] / vb.height
-    # người bay co chân: giữ cỡ theo đầu và thân ở dáng đứng, không theo chiều cao khung hình
-    kj = U * CAO["JONAS"] / jd.height * BAY["JONAS"]
-    bay = [(jb, kj), (vb, kv), (nb, .97 * U / vb.height), (mb, U * CAO["MEI"] / md.height * BAY["MEI"])]
     hang = (("Đồ trong trạm", dung(jt, vt, nt, mt), 0), ("Đồ ngoài vũ trụ, đứng yên", dung(jd, vd, nd, md), 0), ("Đồ ngoài vũ trụ, bay", bay, 1))
     H = 740
     to = Image.new("RGB", (W, 110 + H * 3 + 30), NEN)
