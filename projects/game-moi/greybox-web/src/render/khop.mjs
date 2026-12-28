@@ -137,18 +137,21 @@ const song = (n, bien, pha) => Array.from({ length: n }, (_, i) => +(bien * Math
 const boi = (bien) => [0, 0.25, 0.5, 0.75].map((pha) => ({ thanDai: song(10, bien, pha) }));
 const VAY = { vayTDai: [6, 10, 14, 12, 8], vayPDai: [-4, -8, -12, -14, -10, -6], duoiDai: [-4, -6, -6, -4, 0, 4, 6, 6] };
 const CANH_G02 = { duoiDai: [-6, 0, 10, 22, 26, 26, 26, 20], vayTDai: [10, 12, 14, 12, 8], vayPDai: [-4, -8, -12, -14, -12, -8] }; // lệch nghỉ của DL-G02-alert
-const RE_TRE = { than: -18, duoiDai: [8, 12, 14, 16, 18, 18, 14, 10], vayTDai: [4, 6, 6, 4, 2] };
+const RE_TRE = { than: -18, duoiDai: [2, 4, 6, 8, 8, 6, 4, 2], vayTDai: [4, 6, 6, 4, 2] };
 DANG['DL-G02'] = {
   troi: { giay: 1.6, moc: [{}, VAY, {}, lat2(VAY)] },
   canhGiac: { giay: 0.9, moc: [CANH_G02, { ...CANH_G02, vayTDai: [4, 6, 8, 8, 4], vayPDai: [0, -2, -4, -6, -6, -4] }] },
-  hoang: { giay: 0.35, moc: [{ ...RE_TRE, ...VAY, duoiDai: RE_TRE.duoiDai }, { ...RE_TRE, ...lat2(VAY), duoiDai: RE_TRE.duoiDai }] },
+  hoang: { giay: 0.35, moc: [{ ...RE_TRE, ...VAY, duoiDai: RE_TRE.duoiDai }, { ...RE_TRE, ...lat2(VAY), duoiDai: RE_TRE.duoiDai.map((g) => -g) }] },
   trung: motLan({ than: 14, vayTDai: [-8, -14, -18, -16, -10], vayPDai: [6, 10, 16, 18, 14, 10], duoiDai: [-8, -14, -18, -20, -18, -12, -6, 0] }),
-  te: { giay: 1, moc: [{ duoiDai: [8, 14, 20, 24, 26, 24, 20, 12], vayTDai: [-4, -8, -10, -10, -8], vayPDai: [3, 6, 9, 10, 8, 6] }] },
+  te: { giay: 1, moc: [{ duoiDai: [4, 7, 10, 12, 13, 12, 10, 6], vayTDai: [-4, -8, -10, -10, -8], vayPDai: [3, 6, 9, 10, 8, 6] }] },
 };
 // Arc Eel: nghi là 1 lúc cuộn chữ S như tranh, 0 lúc duỗi thẳng để bơi và phóng.
 const CAM_DIEN = { mau: MAU_CANVAS.canhDon, bo: ['dau', 'ham'] };
+// Lúc trôi: sóng 12 độ trừ bớt một phần dáng nghỉ, con lệch nhịp thì đang duỗi hay đang cuộn khác nhau (Art soi trong game).
+const NGHI_LUON = [8, 24, 46, 54, 48, 18, -40, -72, -66, -30];
+const TROI_LUON = [[0.15, 0], [0.45, 0.25], [0.75, 0.5], [0.45, 0.75]].map(([bot, pha]) => ({ thanDai: song(10, 12, pha).map((g, i) => +(g - bot * NGHI_LUON[i]).toFixed(1)) }));
 DANG['DL-G05'] = {
-  troi: { giay: 2.2, moc: boi(4) },
+  troi: { giay: 3.2, moc: TROI_LUON },
   canhGiac: { giay: 1.2, moc: boi(6) },
   hoang: { giay: 0.6, nghi: 0, moc: [{ thanDai: [-14, -8, 10, 24, 20, -4, -26, -26, -4, 22] }, { thanDai: [14, 10, -8, -24, -22, 2, 24, 28, 8, -20] }] },
   bao: { giay: 0.3, nghi: 0, moc: [{ thanDai: [4, 24, 40, 42, 44, 46, 48, 52, 56, 56], ham: -20, dau: -6 }], to: CAM_DIEN },
