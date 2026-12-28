@@ -26,10 +26,10 @@ MUC = [
   ('nguoi/chinh/gen/maro-lm-nhe-4', 'Maro lộ mặt', 'Gián điệp của Daskel. Cao 1,8 u, tay cầm áo cải trang vừa cởi.', 0),
   ('nguoi/chinh/gen/maro-mau-c-1', 'Maro cải trang', 'Giả làm thương nhân, lưng gù, cao 1,7 u.', 0),
   ('nguoi/chinh/turnaround-daskel-v5', 'Daskel, bốn góc', '', 0),
-  ('nguoi/chinh/turnaround-maro-cai-trang-v3', 'Maro cải trang, bốn góc', '', 0),
-  ('nguoi/chinh/turnaround-maro-lo-mat-v4', 'Maro lộ mặt, bốn góc', '', 0),
+  ('nguoi/chinh/turnaround-maro-cai-trang-v4', 'Maro cải trang, bốn góc', '', 0),
+  ('nguoi/chinh/turnaround-maro-lo-mat-v5', 'Maro lộ mặt, bốn góc', '', 0),
   ('nguoi/chinh/bieu-cam-daskel-v5', 'Biểu cảm Daskel', '', 0),
-  ('nguoi/chinh/bieu-cam-maro-v5', 'Biểu cảm Maro', '', 0),
+  ('nguoi/chinh/bieu-cam-maro-v6', 'Biểu cảm Maro', '', 0),
   ('so-co-chung', 'So cỡ', 'Bảy người và bốn Driftlife cùng một tỉ lệ.', 1)]),
  ('npc', 'NPC', 'Ingrid và Linh', 'Hai người được cứu khỏi trạm Cinder trong chương 1.', [
   ('nguoi/chinh/dang-ingrid-v6', 'Ingrid', 'Kỹ sư, mở Xưởng. Cao 0,95 u, cờ lê dài gần bằng người.', 0),

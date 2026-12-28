@@ -24,7 +24,7 @@ Bản đang có đều đã duyệt ở mức concept, dùng làm nền để ch
 | Nhóm | Hình chính |
 |---|---|
 | NPC | `nguoi/turnaround-ingrid.png`, `turnaround-linh.png`, `bieu-cam-ingrid.png`, `bieu-cam-linh.png`, `nam-buong-ingrid-linh.png` |
-| Phản diện | `nguoi/turnaround-daskel.png`, `turnaround-maro-cai-trang.png`, `turnaround-maro-lo-mat.png`, `bieu-cam-daskel.png`, `bieu-cam-maro.png` |
+| Phản diện | `nguoi/chinh/turnaround-daskel-v5.png`, `turnaround-maro-cai-trang-v4.png`, `turnaround-maro-lo-mat-v5.png`, `bieu-cam-daskel-v5.png`, `bieu-cam-maro-v6.png` |
 | So cỡ | `nguoi/so-co.png` |
 | Driftlife | `driftlife/trang-thai/`: mỗi loài một tờ sáu trạng thái, `muc-thuong-tich.png`, hai tờ Scrapmaw |
 
