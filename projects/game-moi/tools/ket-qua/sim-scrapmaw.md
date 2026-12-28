@@ -27,38 +27,40 @@ Chạy bằng `sim/scrapmaw.mjs`, 500 chuỗi mỗi hồ sơ. Trừ chỗ ghi kh
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mới | Tether | 255 | 1% | 13% | 26% | 4 | hơn 8 | 1,7 | 1,9 | 0,4 | 8 | 12 | 22 |
-| Trung bình | Tether | 255 | 55% | 78% | 88% | 1 | 3 | 1,7 | 1,9 | 0,4 | 4 | 8 | 36 |
-| Giỏi | Tether | 255 | 97% | 100% | - | 1 | 1 | 1,5 | 1,8 | 0,4 | 2 | 3 | 80 |
-| Mới | Tether và Rifle cấp 1 | 255 | 19% | 56% | 77% | 2 | 3 | 1,3 | 1,6 | 0,4 | 9 | 15 | 50 |
-| Trung bình | Tether và Rifle cấp 1 | 255 | 95% | 92% | 100% | 1 | 1 | 1,2 | 1,5 | 0,4 | 5 | 9 | 76 |
-| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | - | - | 1 | 1 | 1,2 | 1,3 | 0,4 | 1 | - | 115 |
+| Mới | Tether | 255 | 0% | 9% | 14% | 6 | hơn 8 | 1,8 | 2,0 | 0,5 | 8 | 12 | 18 |
+| Trung bình | Tether | 255 | 41% | 64% | 74% | 2 | 3 | 1,7 | 2,0 | 0,5 | 4 | 7 | 30 |
+| Giỏi | Tether | 255 | 97% | 100% | - | 1 | 1 | 1,6 | 1,9 | 0,5 | 2 | 4 | 66 |
+| Mới | Tether và Rifle cấp 1 | 255 | 17% | 55% | 67% | 2 | 4 | 1,4 | 1,6 | 0,5 | 9 | 15 | 35 |
+| Trung bình | Tether và Rifle cấp 1 | 255 | 89% | 100% | - | 1 | 2 | 1,3 | 1,6 | 0,5 | 5 | 9 | 62 |
+| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | 100% | - | 1 | 1 | 1,3 | 1,4 | 0,5 | 2 | 6 | 100 |
 
 ## 4. Oxy của trận thua, hồ sơ trung bình
 
 | Thở theo thời gian | Trúng đòn | Dash | Cú trúng nặng nhất |
 |---|---|---|---|
-| 104 | 68 | 85 | 11 |
+| 106 | 63 | 88 | 11 |
 
-Cú trúng theo đòn, mọi trận trung bình, mỗi trận: `scrapmaw_stab` 2,2, `scrapmaw_charge_repeat` 1,5, `scrapmaw_charge_long` 1,2, `scrapmaw_whip` 0,4, `scrapmaw_room_discharge` 0,3, `scrapmaw_tail` 0,1.
+Cú trúng theo đòn, mọi trận trung bình, mỗi trận: `scrapmaw_stab` 2,3, `scrapmaw_charge_repeat` 1,4, `scrapmaw_charge_long` 1,1, `scrapmaw_whip` 0,5, `scrapmaw_room_discharge` 0,3, `scrapmaw_tail` 0,0.
 
 ## 5. Đổi điều kiện
 
 | Điều kiện | Hồ sơ | Thắng lần 1 | Thắng ở lần thứ, P50 | P90 |
 |---|---|---|---|---|
-| Mang 2 Oxy Cell | Mới | 20% | 2 | 4 |
-| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 62% | 1 | 2 |
-| Bình Oxy cấp 1 | Mới | 32% | 2 | 3 |
-| Mang 2 Oxy Cell | Trung bình | 93% | 1 | 1 |
-| Dash bằng một nửa | Trung bình | 53% | 1 | 2 |
-| Hai cáp chập vẫn bật | Trung bình | 42% | 2 | 3 |
-| Đứng ôm sát Scrapmaw cả trận | Trung bình | 54% | 1 | 2 |
-| Đứng ôm sát Scrapmaw cả trận | Giỏi | 98% | 1 | 1 |
-| Phản ứng chậm thêm 0,1 giây | Trung bình | 32% | 2 | 3 |
-| Phản ứng nhanh hơn 0,1 giây | Trung bình | 77% | 1 | 2 |
-| Đọc hụt nhiều hơn 25% | Trung bình | 40% | 2 | 3 |
-| Đọc hụt ít hơn 25% | Trung bình | 71% | 1 | 2 |
+| Mang 2 Oxy Cell | Mới | 6% | 3 | 4 |
+| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 54% | 1 | 2 |
+| Bình Oxy cấp 1 | Mới | 24% | 2 | 3 |
+| Mang 2 Oxy Cell | Trung bình | 92% | 1 | 1 |
+| Dash bằng một nửa | Trung bình | 41% | 2 | 3 |
+| Hai cáp chập vẫn bật | Trung bình | 30% | 2 | 4 |
+| Vào phòng còn 292 Oxy | Mới | 1% | 4 | 8 |
+| Vào phòng còn 292 Oxy | Trung bình | 72% | 1 | 2 |
+| Đứng ôm sát Scrapmaw cả trận | Trung bình | 44% | 2 | 3 |
+| Đứng ôm sát Scrapmaw cả trận | Giỏi | 96% | 1 | 1 |
+| Phản ứng chậm thêm 0,1 giây | Trung bình | 20% | 2 | 4 |
+| Phản ứng nhanh hơn 0,1 giây | Trung bình | 60% | 1 | 3 |
+| Đọc hụt nhiều hơn 25% | Trung bình | 30% | 2 | 3 |
+| Đọc hụt ít hơn 25% | Trung bình | 55% | 1 | 3 |
 
 ## 6. Đích
 
-- TRƯỢT trung bình thắng lần thứ 1
+Đạt cả: đứng yên không quá 4 giây, đòn nào cũng né được bằng bay thường, trung bình chỉ Tether thắng ở lần 2 hoặc 3 trong 1,5 đến 2 phút và còn từ 30 Oxy, người mới mang hai bình thắng ở lần 5 trở xuống, trận thua do nhiều cú trúng, ôm sát không dễ hơn đứng xa.

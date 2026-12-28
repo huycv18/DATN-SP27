@@ -48,7 +48,7 @@ BossPart,BS-1-LOI,HitboxRadius,1.0,PROPOSED,Bán kính trúng đạn khi lõi l�
 BossPart,BS-1-LOI-NAC,CrackStages,4,PROPOSED,GD-148. Số nấc rạn của lõi. Rạn một nấc thì vỏ khép ngay và sát thương thừa bị bỏ
 BossPart,BS-1-LOI-NAC,VulnerableDurationA,4.8,PROPOSED,GD-148. Sau cú lao cuối trượt. Đủ 6 phát Tether là một nấc lõi
 BossPart,BS-1-LOI-NAC,VulnerableDurationB,6,PROPOSED,GD-148. Khi dụ vào vùng phóng điện. Bằng số cũ
-BossPart,BS-1-XT,PartHP,21,PROPOSED,GD-148. Độ bền mỗi xúc tu. 7 phát Tether trúng
+BossPart,BS-1-XT,PartHP,27,PROPOSED,GD-148. Độ bền mỗi xúc tu. 9 phát Tether trúng
 BossPhase,BS-1-P2,TransitionDuration,2,REFERENCE,Chuyển sang pha lõi. Không ra đòn
 BossPhase,BS-1-P2,TransitionInvulnerability,2,REFERENCE,Giây miễn sát thương
 BossPhase,BS-1-P2,MovementProfileID,BS-1-P2,PROPOSED,Di chuyển giữa hai cú lao
