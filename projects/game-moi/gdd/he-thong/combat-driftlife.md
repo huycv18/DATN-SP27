@@ -282,7 +282,7 @@ Hai loài Sau MVP cần thêm dấu hướng vẽ phẳng quanh chân: mặt gư
 61. **Bỏ trận thì reset toàn bộ** (LOCKED D-EXP-31): HP, bộ phận, pha, sinh vật boss gọi ra, mọi mục tiêu cơ chế. Bỏ trận là không còn người chơi nào trong phòng quá 10 giây (REFERENCE), hoặc cả nhóm kết thúc chuyến. Người đang ngạt trong phòng vẫn tính là còn người.
 62. **Cửa phòng boss không khóa** (REFERENCE). Rút lúc nào cũng được. Boss và con nó gọi ra không rời phòng.
 62b. **Scrapmaw pha 2 quay mặt theo hướng bay** (PROPOSED). Lúc báo trước cú lao thì khóa hướng, không xoay theo người nữa, để người chơi đọc và né được.
-62c. **Sting Krill do Scrapmaw gọi chui ra từ tổ** (PROPOSED), mất 0,5 giây. Trong lúc chui ra chúng chưa đánh và đã nhận sát thương được.
+62c. **Sting Krill do Scrapmaw gọi chui ra từ tổ** (PROPOSED, không còn dùng vì trận đã bỏ gọi Krill, xem 2.12), mất 0,5 giây. Trong lúc chui ra chúng chưa đánh và đã nhận sát thương được.
 62d. **Xác lúc chết** (PROPOSED, chỉ là hình): 0,4 giây với con nhỏ, 0,5 giây với Arc Eel, 1,5 giây với Scrapmaw. Đồ rơi ra ngay, không chờ hết hoạt ảnh. Va chạm và đòn tắt ngay từ khung đầu.
 63. **Boss đã hạ không hồi sinh** (LOCKED D-EXP-31).
 64. **Loot boss là vật nhặt tay, tính kg** (LOCKED D-EXP-32). Loot thường theo luật giữ 1 món khi thất bại. Loot truyện được bảo vệ: mất thì xuất hiện lại ở khu boss, boss không cần sống lại. Không bao giờ có hai bản cùng lúc (V-017).
@@ -311,6 +311,7 @@ stateDiagram-v2
 66. **Pha 1, phá 3 điểm neo bằng Plasma Tether** (LOCKED D-C1-09). Mỗi điểm neo cùng xúc tu của nó là một bộ phận có độ bền riêng, chỉ Tether làm nó hỏng. Phá theo thứ tự nào cũng được. Bắn vào thân không có tác dụng, thân chớp xám và nảy tia để nói điều đó (PROPOSED). Xúc tu đang căng không chặn người bay qua và không chặn luồng Tether (PROPOSED). Mỗi neo vỡ: xúc tu đứt văng ra, Scrapmaw gầm và lộ thêm một mảng thân.
 66a. **Bắn chỗ nào trên xúc tu cũng trúng** (PROPOSED, GD-147, có từ bản 131). Cả đoạn từ chân neo tới sát thân nhận sát thương Tether như nhau và trừ chung vào một độ bền. Con trỏ chỉ vào hình xúc tu hay tấm neo là tính trúng, dù hình vẽ cao hơn mặt sàn. Tỷ lệ trúng đo được lên 81 đến 91%, trước đó dưới 25%. Bắn xúc tu bằng súng khác thì hiện dòng "xúc tu chỉ đứt bằng Plasma Tether".
 66b. **Giữ nút bắn thì Tether bắn tiếp vào Scrapmaw** theo nhịp 0,8 giây (PROPOSED, GD-147, có từ bản 131). Áp cho cả xúc tu, thân và lõi. Đây là ngoại lệ của luật 20, vì Scrapmaw không bắt được nên không có mẫu nào để giết nhầm.
+66c. **Hai cáp chập H02 trong Khoang máy tắt khi đánh Scrapmaw** (PROPOSED, GDM duyệt 2026-12-29). Tắt từ lúc trận vào pha 1, bật lại khi trận reset, Scrapmaw chết thì tắt luôn. Lý do trong truyện: Scrapmaw siết lõi năng lượng, hút hết điện của phòng. Lý do thiết kế: vệt báo đòn đã kín phòng, thêm tia điện thì người chơi mất Oxy vì thứ không phải boss.
 67. **Chuyển pha.** Neo thứ ba vỡ thì Scrapmaw rời tổ. Trong lúc chuyển nó miễn sát thương 2 giây (REFERENCE), không ra đòn.
 68. **Pha 2, đánh lõi khi lộ** (LOCKED D-C1-09). Scrapmaw bay và lao vào người chơi. Lõi nằm sau lớp vỏ, chỉ mở theo cửa sổ. Ngoài cửa sổ, đòn vào nó không có tác dụng (PROPOSED). Trong cửa sổ, mọi vũ khí gây sát thương đều được, Tether là đủ.
 68a. **Lõi rạn bốn nấc** (PROPOSED, GD-148). Mỗi nấc là một phần tư độ bền. Rạn tới nấc nào thì vỏ khép ngay, dù là cửa sổ A hay B và còn giờ, sát thương thừa bị bỏ, và Scrapmaw ra đòn khép. Lõi còn từ nửa trở xuống thì mỗi lượt nó lao ba cú thay vì hai. Nấc rạn cho người chơi đọc được tiến độ mà không cần thanh HP, và giữ cho súng mạnh không kết trận trong hai ba cửa sổ.
@@ -368,34 +369,35 @@ Sim trận (`sim/scrapmaw.mjs`, 500 chuỗi mỗi hồ sơ, bản in đủ ở `
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mới | Tether | 255 | 1% | 8% | 19% | 6 | hơn 8 | 1,7 | 1,9 | 0,4 | 8 | 11 | 18 |
-| Trung bình | Tether | 255 | 43% | 57% | 67% | 2 | 3 | 1,6 | 1,9 | 0,4 | 4 | 6 | 33 |
-| Giỏi | Tether | 255 | 96% | 100% | - | 1 | 1 | 1,5 | 1,8 | 0,4 | 1 | 3 | 70 |
-| Mới | Tether và Rifle cấp 1 | 255 | 27% | 58% | 55% | 2 | 4 | 1,3 | 1,5 | 0,4 | 9 | 14 | 37 |
-| Trung bình | Tether và Rifle cấp 1 | 255 | 91% | 91% | 100% | 1 | 1 | 1,2 | 1,5 | 0,4 | 4 | 8 | 71 |
-| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | 100% | - | 1 | 1 | 1,2 | 1,3 | 0,4 | 1 | 4 | 105 |
+| Mới | Tether | 255 | 1% | 13% | 26% | 4 | hơn 8 | 1,7 | 1,9 | 0,4 | 8 | 12 | 22 |
+| Trung bình | Tether | 255 | 55% | 78% | 88% | 1 | 3 | 1,7 | 1,9 | 0,4 | 4 | 8 | 36 |
+| Giỏi | Tether | 255 | 97% | 100% | - | 1 | 1 | 1,5 | 1,8 | 0,4 | 2 | 3 | 80 |
+| Mới | Tether và Rifle cấp 1 | 255 | 19% | 56% | 77% | 2 | 3 | 1,3 | 1,6 | 0,4 | 9 | 15 | 50 |
+| Trung bình | Tether và Rifle cấp 1 | 255 | 95% | 92% | 100% | 1 | 1 | 1,2 | 1,5 | 0,4 | 5 | 9 | 76 |
+| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | - | - | 1 | 1 | 1,2 | 1,3 | 0,4 | 1 | - | 115 |
 
 Cùng sim, khi đổi điều kiện, chỉ dùng Tether trừ chỗ ghi khác:
 
 | Điều kiện | Hồ sơ | Thắng lần 1 | Thắng ở lần thứ, P50 | P90 |
 |---|---|---|---|---|
-| Mang 2 Oxy Cell | Mới | 10% | 3 | 4 |
-| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 54% | 1 | 2 |
-| Bình Oxy cấp 1 | Mới | 23% | 2 | 3 |
-| Mang 2 Oxy Cell | Trung bình | 90% | 1 | 2 |
-| Dash bằng một nửa | Trung bình | 44% | 2 | 3 |
-| Đứng ôm sát Scrapmaw cả trận | Trung bình | 38% | 2 | 3 |
-| Đứng ôm sát Scrapmaw cả trận | Giỏi | 96% | 1 | 1 |
-| Phản ứng chậm thêm 0,1 giây | Trung bình | 21% | 2 | 5 |
-| Phản ứng nhanh hơn 0,1 giây | Trung bình | 69% | 1 | 2 |
-| Đọc hụt nhiều hơn 25% | Trung bình | 32% | 2 | 4 |
-| Đọc hụt ít hơn 25% | Trung bình | 60% | 1 | 3 |
+| Mang 2 Oxy Cell | Mới | 20% | 2 | 4 |
+| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 62% | 1 | 2 |
+| Bình Oxy cấp 1 | Mới | 32% | 2 | 3 |
+| Mang 2 Oxy Cell | Trung bình | 93% | 1 | 1 |
+| Dash bằng một nửa | Trung bình | 53% | 1 | 2 |
+| Hai cáp chập vẫn bật | Trung bình | 42% | 2 | 3 |
+| Đứng ôm sát Scrapmaw cả trận | Trung bình | 54% | 1 | 2 |
+| Đứng ôm sát Scrapmaw cả trận | Giỏi | 98% | 1 | 1 |
+| Phản ứng chậm thêm 0,1 giây | Trung bình | 32% | 2 | 3 |
+| Phản ứng nhanh hơn 0,1 giây | Trung bình | 77% | 1 | 2 |
+| Đọc hụt nhiều hơn 25% | Trung bình | 40% | 2 | 3 |
+| Đọc hụt ít hơn 25% | Trung bình | 71% | 1 | 2 |
 
-**Oxy của trận** gồm bốn phần: thở 1 mỗi giây, Dash 4 mỗi cú, trúng đòn, và hai cáp chập H02 nằm sẵn trong Khoang máy, 12 Oxy mỗi lần chạm. Sim cũ thiếu cáp chập và cho người chơi Dash quá ít nên ra 1,4 Oxy mỗi giây. Sim mới ra 2,2. Bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây. Bot không biết né cáp nên riêng cáp lấy của nó 12 đến 48 Oxy mỗi trận.
+**Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Chưa đo lại bot khi cáp tắt.
 
 Trong một cửa sổ A 4,8 giây, trừ 0,4 giây kịp ngắm, Tether cấp 1 bắn được 6 phát là 18 sát thương, đúng một nấc lõi. Rifle cấp 1 cần 2 phát cho một nấc, cấp 2 cần 1 phát. Cấp nào cũng phải qua ít nhất 4 cửa sổ mới vỡ lõi. Có Rifle thì trận còn khoảng 1,2 phút, ngắn hơn đích, coi là phần thưởng của trang bị (PROPOSED). Tether vẫn không thừa: chỉ Tether cắt được ba xúc tu, và Tether một mình vẫn thắng.
 
-Trận thua của người trung bình là do hết Oxy sau chừng 6 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ sáu, mang 2 Oxy Cell thì lần thứ ba. Muốn nới thêm thì kéo dài báo trước của Quật xúc tu và cú lao sau trước tiên, vì cách đó không tạo chỗ đứng an toàn. Trận 2 người chưa đo lại với bộ đòn này.
+Trận thua của người trung bình là do hết Oxy sau chừng 8 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Không có cáp chập, người trung bình thắng ngay lần đầu 55% số lượt. Phần dư đó là biên an toàn cho người phản ứng chậm: chậm thêm 0,1 giây thì về lần thứ hai. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ tư, mang 2 Oxy Cell thì lần thứ hai. Trận 2 người chưa đo lại với bộ đòn này.
 
 ### 2.13 The Wardens (Sau MVP, REFERENCE)
 
@@ -828,6 +830,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Luật 66c: hai cáp chập ở Khoang máy tắt khi đánh Scrapmaw. Chạy lại bảng sim, số trận giữ nguyên | GDM duyệt, cáp lấy 12 đến 48 Oxy mỗi trận của bot (GD-148) | gd-combat |
 | 2026-12-29 | Mục 2.12: bộ đòn mới của Scrapmaw (Đâm càng, Quật xúc tu, Quét đuôi, lao băng phòng hai cú), đánh theo lượt, nhịp đổi theo số neo, luật 68b đến 68e. Lõi rạn bốn nấc, lõi 75 thành 72, xúc tu 24 thành 21, cân theo mức Oxy đo trong game. Camera trận cỡ 6. Sửa luật 69: cửa sổ A mở sau cú lao cuối, 4,8 giây, nấp sau trụ thì không mở, cửa sổ B nạp 12 giây. Luật 66a, 66b chép cách trúng đạn đã có trong mã (GD-147). Bỏ gọi Sting Krill. Sim theo không gian thay bảng sim cũ | Lead chơi bản 130 chê boss tầm gần, tù, không đe dọa (GD-148) | gd-combat |
 | 2026-12-25 | Luật 49b, 49c: sinh vật vòng qua vật cản, lao trúng vật cản thì choáng thêm 0,6 giây. Đàn đông hơn: Driftmoth 6 đến 10, Skitter Ray 2 đến 3, Sting Krill 6 đến 9 (3.4) | Lead chơi thử thấy Arc Eel kẹt vào đá và quái quá ít (GD-125) | GDM giao, Dev 5 |
 | 2026-12-25 | GD-116: Plasma Rifle thành súng bắn tỉa (2.7 luật 37b đến 37d, bảng số phát), sát thương 8 thành 16, nhịp 0,4 thành 1,5 giây, 24 thành 12 đạn ở cấp 1. Stasis Gun bắn kim (2.7, mục 7). Chép lại số sim Scrapmaw (2.12) | Lead chốt dáng bảy vũ khí 25/12, brief `dot35-so-vu-khi-moi.md` | gd-combat |
