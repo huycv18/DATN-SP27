@@ -233,6 +233,104 @@ def len_hang(r):
     return xep(2.4, *not_, *[(chuong(r, f, 1.6, 0.45, -22), 0.72) for f in (523.3, 784, 1318.5)])
 
 
+# ---- Nhóm 3: ngoài không gian ----
+
+def cach(f, muc, tat=0.006):
+    return lambda r: can(go(r, mau(0.08), [(f, 1, tat), (f * 2.3, 0.4, tat * 0.5)], 1.0, 0.6), muc)
+
+
+def nap_oxy(r):
+    hoi = gio(r, 1.5, [(0, 700), (1.2, 2300), (1.5, 1600)], [(0, 0.05), (0.15, 1), (1.2, 0.8), (1.5, 0.001)], 0.8, -24)
+    am, n = song([(0, 150), (1.4, 250)], 1.5, (1, 0.3))
+    return xep(1.65, (hoi, 0), (can(am, -29) * bao(n, [(0, 0.01), (0.3, 1), (1.3, 0.6), (1.5, 0.001)]), 0), (cach(900, -25)(r), 1.45))
+
+
+def het_dan(r):
+    return xep(0.14, (cach(1900, -22)(r), 0), (cach(1100, -26)(r), 0.045))
+
+
+def sai_dung_cu(r):
+    chat = can(go(r, mau(0.35), [(710, 1, 0.06), (1130, 0.8, 0.045), (1870, 0.6, 0.03), (2930, 0.4, 0.015)], 1.6, 0.6), -19)
+    cao = gio(r, 0.1, [(0, 5200), (0.1, 3800)], [(0, 1), (0.1, 0.001)], muc=-29)
+    return xep(0.4, (chat, 0), (cao, 0.02))
+
+
+def mien_te(r):
+    am, n = song([(0, 480), (0.06, 620), (0.32, 210)], 0.32, (1, 0.4, 0.2))
+    return xep(0.36, (cach(2600, -25)(r), 0), (can(am * (1 + 0.5 * np.sin(2 * np.pi * 31 * truc(n))), -20) * bao(n, [(0, 0.01), (0.01, 1), (0.32, 0.001)]), 0.01))
+
+
+def mo_hom(r):
+    nap = gio(r, 0.3, [(0, 500), (0.3, 1700)], [(0, 0.05), (0.08, 1), (0.3, 0.001)], 0.7, -25)
+    return xep(0.6, (cach(640, -20, 0.015)(r), 0), (cach(980, -22, 0.012)(r), 0.09), (nap, 0.14), (bua(r, 170, -23), 0.4))
+
+
+def tha_do(r):
+    troi_ra = gio(r, 0.4, [(0, 1500), (0.4, 420)], [(0, 0.02), (0.08, 1), (0.4, 0.001)], muc=-28)
+    return xep(0.45, (can(go(r, mau(0.12), mode(r, 240, 5, 0.02, 0.5), 0.7), -23), 0), (troi_ra, 0.03))
+
+
+def luot_hut(r):
+    phut = lambda giay, muc: gio(r, giay, [(0, 1200), (giay, 600)], [(0, 1), (giay * 0.6, 0.3), (giay, 0.001)], muc=muc)
+    return xep(0.22, (phut(0.07, -23), 0), (phut(0.05, -28), 0.085), (cach(380, -24, 0.01)(r), 0.15))
+
+
+def thay_coc(r):
+    ping = chuong(r, 1318.5, 0.5, 0.12, -20)
+    return xep(1.1, (ping, 0), (ping, 0.18), (ping * 0.35, 0.42))
+
+
+def recall_giu(r):
+    x = np.zeros(mau(1.0))
+    for i, f in enumerate((880, 988)):
+        dat(x, not_coi(f, 0.09, -23, 0.006), 0.05 + i * 0.5)
+    am = sum(np.sin(2 * np.pi * f * truc(len(x))) for f in (110, 220))
+    return x + can(am, -34, True)
+
+
+def recall_huy(r):
+    am, n = song([(0, 700), (0.28, 240)], 0.28, (1, 0.3))
+    return xep(0.3, (can(am, -22) * bao(n, [(0, 0.01), (0.01, 1), (0.28, 0.001)]), 0))
+
+
+def recall_xong(r):
+    return xep(0.9, *[(not_coi(f, 0.08, -21, 0.005), luc) for f, luc in ((880, 0), (1109, 0.16), (1318, 0.29), (1760, 0.40))],
+               (gio(r, 0.3, [(0, 900), (0.3, 6000)], [(0, 0.02), (0.29, 1), (0.3, 0.001)], muc=-23), 0.42))
+
+
+def vao_hanh_lang(r):
+    return xep(1.5, (chuong(r, 587.3, 1.1, 0.3, -22), 0), (chuong(r, 880, 1.2, 0.34, -23), 0.16))
+
+
+def song_tram(r):
+    n = mau(VONG)
+    t = truc(n)
+    nhieu = nhieu_ve(r, n, lambda t, f: dinh(f, 1400, 0.8), True) * (0.7 + 0.3 * np.clip(troi(r, n, 1.5), -1, 1))
+    hop_am = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((220, 1), (330, 0.6), (440, 0.3)))
+    bip = np.zeros(n)
+    for i in range(3):
+        dat(bip, not_coi(1046.5, 0.07, -36, 0.008), 0.6 + i * 2.0)
+    return can(nhieu, -37, True) + can(hop_am * (1 + 0.3 * np.sin(2 * np.pi * t / 3)), -34, True) + bip
+
+
+def bao_manh(r):
+    vut = gio(r, 0.55, [(0, 300), (0.4, 1600), (0.55, 700)], [(0, 0.02), (0.4, 1), (0.55, 0.001)], 0.6, -21)
+    return xep(0.7, (vut, 0), *[(cach(f, -25, 0.012)(r), luc) for f, luc in ((520, 0.12), (430, 0.3), (610, 0.41))])
+
+
+def bao_cap(r):
+    n = mau(0.9)
+    re = sum(np.sin(2 * np.pi * 100 * k * truc(n)) / k for k in range(1, 14, 2))
+    lua = lach_tach(r, n, 220, [(3400, 1, 0.003), (6100, 0.6, 0.002)], False)
+    len_ = bao(n, [(0, 0.05), (0.8, 1), (0.9, 0.001)])
+    return (can(re, -24) + can(lua, -24)) * len_
+
+
+def bao_ong(r):
+    xi = gio(r, 0.8, [(0, 3200), (0.8, 5200)], [(0, 0.05), (0.6, 0.7), (0.75, 1), (0.8, 0.001)], 0.5, -21)
+    return xep(0.85, (cach(300, -23, 0.02)(r), 0), (xi, 0.05))
+
+
 # (tên, nhóm mức âm, nghe ra sao, lúc nào kêu, hàm)
 NHOM = {
     '1': ('Trạm và Xưởng', [
@@ -271,6 +369,24 @@ NHOM = {
         ('SFX_Trade_Summary', 'mot-lan', 'Sáu tiếng đếm rồi chuông', 'Hiện báo cáo phiên bán', tong_ket),
         ('SFX_Port_Rank_Up', 'mot-lan', 'Chuông đi lên rồi ngân', 'Lên Hạng cảng', len_hang),
     ], []),
+    '3': ('Ngoài không gian', [
+        ('SFX_Oxy_Refill', 'mot-lan', 'Xì nạp ấm một giây rưỡi rồi nấc khóa', 'Dùng bình Oxy hoặc lấy Oxy từ Cache', nap_oxy),
+        ('SFX_Ammo_Empty', 'mot-lan', 'Hai tiếng cạch khô', 'Bắn khi hết đạn', het_dan),
+        ('SFX_Tool_Wrong', 'mot-lan', 'Kim loại chát, rít ngắn', 'Sai dụng cụ hoặc thiếu bậc lên node', sai_dung_cu),
+        ('SFX_Stun_Immune', 'mot-lan', 'Dội bật ra, rung', 'Stasis Gun trúng loài miễn nhiễm', mien_te),
+        ('SFX_Container_Open', 'mot-lan', 'Hai nấc chốt, nắp bật, chạm cữ', 'Giữ đủ để mở hòm', mo_hom),
+        ('SFX_Item_Drop', 'mot-lan', 'Đẩy nhẹ rồi trôi xa', 'Thả một món khỏi Cargo', tha_do),
+        ('SFX_Dash_No_Oxy', 'mot-lan', 'Phụt hụt hai nhịp, khô', 'Bấm Dash khi thiếu Oxy', luot_hut),
+        ('SFX_Beacon_Found', 'mot-lan', 'Ping đôi có vọng', 'Lần đầu thấy Recall Beacon', thay_coc),
+        ('SFX_Recall_Charge', 'lap', 'Bíp đôi trên nền ù, game đẩy nhanh và cao dần', 'Đang giữ Recall Beacon', recall_giu),
+        ('SFX_Recall_Cancel', 'mot-lan', 'Tụt giọng tắt', 'Giữ Beacon bị hủy', recall_huy),
+        ('SFX_Recall_Complete', 'mot-lan', 'Bíp dồn lên rồi hút vào chớp sáng', 'Giữ đủ 5 giây', recall_xong),
+        ('SFX_Corridor_Enter', 'mot-lan', 'Hai nốt chuông mềm', 'Bay vào Recovery Corridor', vao_hanh_lang),
+        ('AMB_Corridor_Radio', 'nen', 'Sóng trạm ấm, bíp thưa', 'Đang ở Recovery Corridor', song_tram),
+        ('SFX_Hazard_Warn_Debris', 'canh-bao', 'Vút tới kèm đá lạo xạo, game lệch trái phải', 'Mảnh trôi sắp tới', bao_manh),
+        ('SFX_Hazard_Warn_Cable', 'canh-bao', 'Rè điện lớn dần', 'Cáp chập sắp phóng', bao_cap),
+        ('SFX_Hazard_Warn_Pipe', 'canh-bao', 'Gõ ống rồi xì hơi', 'Ống xì sắp phun', bao_ong),
+    ], ['SFX_Ammo_Pickup: bản web chưa có đạn nhặt trên map.', 'SFX_Rarity_Chime: bản web chưa có độ hiếm.']),
 }
 
 BU = {'SFX_Tip_Chime': -5}  # dB, hạ so với mức của nhóm
