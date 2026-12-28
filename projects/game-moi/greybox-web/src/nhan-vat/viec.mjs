@@ -3,7 +3,7 @@ const CAT = new Set(['TOL-605', 'TOL-606']);
 const NHAT = 0.35; // giây với tay sau khi nhặt được hay trao hàng
 
 export function createViec(ctx) {
-  const luc = { ban: -9, dau: -9, nhat: -9, dua: -9, mo: -9, va: -9, qua: -9, hetDan: -9, dung: 0 }; // giờ vẽ của lần gần nhất
+  const luc = { ban: -9, dau: -9, nhat: -9, dua: -9, mo: -9, va: -9, qua: -9, hetDan: -9, khoan: -9, thoi: -9, dung: 0 }; // giờ vẽ của lần gần nhất
   let gio = 0;
   let day = { x: 0, z: 0 }; // hướng bị đẩy của đòn vừa trúng
   let sung = null; // dòng RecoilProfile của súng vừa bắn
@@ -45,9 +45,11 @@ export function createViec(ctx) {
     const giu = viecGiu?.type ?? null;
     const keoTia = gear?.beam && gear.beam.state !== 'idle' ? gear.beam.progress : null;
     const khoan = gear?.mining?.nodeId ? (CAT.has(ma) ? 'cat' : 'khoan') : null;
+    if (khoan && !cu.khoan) luc.khoan = time;
+    if (!khoan && cu.khoan) luc.thoi = time;
     const ranh = !giu && keoTia === null && !khoan && !pl.aiming && Math.hypot(pl.vx ?? 0, pl.vz ?? 0) < 0.3 && time - luc.ban > 1 && time - luc.dau > 1;
     if (!ranh) luc.dung = time;
-    cu = { kg, tay, choang, vx: pl.vx ?? 0, vz: pl.vz ?? 0, time };
+    cu = { khoan, kg, tay, choang, vx: pl.vx ?? 0, vz: pl.vz ?? 0, time };
     return {
       gia, giu, khoan, sung, day,
       tia: keoTia, // 0 đến 1 theo thanh bắt, null là không giữ con nào
@@ -60,6 +62,7 @@ export function createViec(ctx) {
       phan: viecGiu ? viecGiu.progress ?? (viecGiu.duration ? viecGiu.ticks / viecGiu.duration : 0) : 0, // giữ phím được bao nhiêu phần
       noi: cang && !!ctx.game?.flags?.canh?.length, // đang mở hộp thoại
       cua: ma === 'TOL-606',
+      khoanTu: time - luc.khoan, thoi: time - luc.thoi, // từ lúc bắt đầu khoan hay cắt, từ lúc xong hay nhả
     };
   };
 }

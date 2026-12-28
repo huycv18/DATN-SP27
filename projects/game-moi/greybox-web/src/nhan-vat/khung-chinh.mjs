@@ -88,9 +88,12 @@ export const KHUNG = {
     T: [[0, [0.2, -0.4, 0.5]], [0.08, [-0.06, -0.34, 0.92]], [0.16, [-0.04, -0.3, 0.8]], [0.35, [0.1, -0.6, 0.3]]],
     than: { chui: [[0, 0], [0.08, 12], [0.35, 0]], dau: [[0, 0], [0.06, 16], [0.35, 0]], van: [[0, 0], [0.08, -14], [0.35, 0]] } },
   hetDan: { giay: 0.3, than: { dau: [[0, 0], [0.06, 3], [0.15, 17], [0.22, 14], [0.3, 0]], day: [[0, 0], [0.06, -0.008], [0.12, 0], [0.3, 0]] } }, // V5
-  khoan: { giay: 0.5, lap: true, than: { chui: [[0, 0], [0.15, 15], [0.3, 5], [0.5, 0]], day: [[0, -0.01], [0.15, 0.06], [0.3, 0.02], [0.5, -0.01]], siet: [[0, 0.1], [0.15, 0.5], [0.5, 0.1]] } }, // V8
-  cat: { giay: 1, lap: true, than: { van: [[0, -15], [0.5, 15], [1, -15]], day: [[0, 0], [0.25, 0.05], [0.5, 0], [0.75, 0.05], [1, 0]], chui: [[0, 3], [0.5, 10], [1, 3]] } }, // V9, dao nung kéo đường dài
-  cua: { giay: 0.5, lap: true, than: { chui: [[0, 8], [0.25, 15], [0.5, 8]], day: [[0, 0.015], [0.25, 0.045], [0.5, 0.015]], siet: [[0, 0.5], [0.5, 0.5]] } }, // V9, cưa đĩa đè xuống
+  // V8, V9: rướn tới trong 0,15 giây, vai gồng, rồi bị đẩy lùi rất chậm và rướn lại mỗi nhịp. Đầu mũi do vu-khi.mjs ghim đứng yên, thân chạy quanh nó.
+  // rung: biên rung tay và vai (độ), dap: hai chân khua giữ thăng bằng (độ).
+  khoan: { giay: 1, lap: true, than: { chui: [[0, 1], [0.15, 17], [0.3, 13], [0.6, 6], [1, 1]], hz: [[0, 0.03], [0.15, 0.09], [0.32, 0.078], [0.65, 0.05], [1, 0.03]], siet: [[0, 0.5], [0.15, 1], [0.4, 0.75], [1, 0.5]], dau: [[0, 4], [0.15, 9], [1, 4]], lung: [[0, 4], [0.15, 10], [0.6, 6], [1, 4]], rung: [[0, 2], [0.15, 2.6], [1, 2]], dap: [[0, 13], [1, 13]] } },
+  cat: { giay: 2.4, lap: true, than: { van: [[0, -13], [1.2, 13], [2.4, -13]], chui: [[0, 4], [0.15, 10], [1.2, 6], [1.35, 11], [2.4, 4]], hz: [[0, 0.02], [0.15, 0.05], [1.2, 0.02], [1.35, 0.05], [2.4, 0.02]], siet: [[0, 0.35], [2.4, 0.35]], dau: [[0, 10], [2.4, 10]], rung: [[0, 0.15], [2.4, 0.15]], dap: [[0, 9], [2.4, 9]] } }, // dao nung: êm, kéo chậm theo đường cắt
+  cua: { giay: 0.84, lap: true, than: { chui: [[0, 5], [0.15, 15], [0.24, 6], [0.34, 13], [0.6, 9], [0.84, 5]], hz: [[0, 0.03], [0.15, 0.115], [0.24, 0.05], [0.34, 0.1], [0.84, 0.03]], siet: [[0, 0.6], [0.24, 1], [0.84, 0.6]], dau: [[0, 9], [0.24, 3], [0.4, 10], [0.84, 9]], rung: [[0, 1.1], [0.24, 1.9], [0.45, 1.1], [0.84, 1.1]], dap: [[0, 11], [0.84, 11]] } }, // cưa đĩa: lưỡi ăn vào thì giật một cái
+  thoiKhoan: { giay: 0.5, than: { chui: [[0, 5], [0.12, 17], [0.3, -4], [0.5, 0]], hz: [[0, 0], [0.12, 0.05], [0.32, -0.01], [0.5, 0]], day: [[0, 0], [0.12, 0.05], [0.5, 0]], dau: [[0, 4], [0.14, 10], [0.5, 0]], dui: [[0, 0], [0.16, -14], [0.34, 8], [0.5, 0]] } }, // hết lực cản: chúi tới rồi về
 };
 
 // Đường cong đi qua mọi khung, đứng lại ở hai đầu (hay khép kín nếu lặp).
@@ -131,8 +134,9 @@ export function chonDien(viec, pl, dung, gio, id = null) {
   if (viec.giu && viec.giu !== 'socket' && viec.giu !== 'node') return ['moTay', gio];
   if (viec.nhat > 0) return ['nhatBay', viec.lay ?? 0];
   if (viec.keo) return ['keo', gio];
-  if (viec.khoan) return [viec.khoan === 'khoan' ? 'khoan' : viec.cua ? 'cua' : 'cat', gio];
+  if (viec.khoan) { const t = viec.khoanTu ?? gio; return [viec.khoan === 'khoan' ? 'khoan' : viec.cua ? 'cua' : 'cat', t + 0.1 * Math.sin(t * 2.3)]; } // nhịp rướn dài ngắn khác nhau, 0,8 tới 1,2 giây
   if (viec.va < 0.3) return ['va', viec.va];
+  if (viec.thoi < 0.5) return ['thoiKhoan', viec.thoi];
   if (viec.hetDan < 0.3) return ['hetDan', viec.hetDan];
   if (viec.qua < 1 && Math.hypot(pl.vx, pl.vz) < 2.5) return ['quaCua', viec.qua];
   return cuChi();
@@ -143,7 +147,14 @@ export const bienCua = (id, dien) => BIEN[id]?.[dien?.[0]] ?? 1;
 /** Động tác này có cần tay trái rời súng không. */
 export const canTrai = (dien) => !!(dien && KHUNG[dien[0]].T);
 
-const KENH = ['chui', 'lung', 'van', 'dau', 'nhin', 'dui', 'goi', 'hx', 'hy', 'hz', 'day', 'nam', 'siet'];
+/** Đầu mũi lúc khoan hay cắt, cho createCam ở vu-khi.mjs: khoan rung mạnh nhất, cưa vừa, dao nung êm và đưa chậm theo đường cắt. */
+export function muiKhoan(viec, yen = false) {
+  const tu = viec.khoanTu ?? 1;
+  const loai = viec.khoan === 'khoan' ? 'khoan' : viec.cua ? 'cua' : 'cat';
+  return { tu, rung: yen ? 0 : { khoan: 1.7, cua: 1, cat: 0.12 }[loai], keo: loai === 'cat' ? -0.07 * Math.cos((tu * Math.PI) / 1.2) + 0.07 : 0 };
+}
+
+const KENH = ['chui', 'lung', 'van', 'dau', 'nhin', 'dui', 'goi', 'hx', 'hy', 'hz', 'day', 'nam', 'siet', 'rung', 'dap'];
 /** Máy diễn: trộn sang động tác mới trong khoảng 0,1 giây từ đúng tư thế đang có. */
 export function createDien(T) {
   const lx = {};
@@ -160,7 +171,7 @@ export function createDien(T) {
       const ra = {};
       for (const k of KENH) {
         const ds = c?.than?.[k];
-        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) * (k === 'nam' ? 1 : bien) : 0, (k === 'nam' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet'].includes(k) ? 1 : DO);
+        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) * (k === 'nam' ? 1 : bien) : 0, (k === 'nam' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet', 'rung'].includes(k) ? 1 : DO);
       }
       for (const b of ['P', 'T']) {
         const h = tay[b];

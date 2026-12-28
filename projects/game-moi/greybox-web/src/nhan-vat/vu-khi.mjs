@@ -247,7 +247,7 @@ export function createCam() {
   const huongSung = { x: 0, y: 0 };
   return {
     huongSung,
-    /** Chỉnh d (dáng đã tính) trước khi datDang. o: { ma, bac, dung, ban, giat, goc: hướng ngắm, trai: tay trái còn rảnh, ep: 0 đến 1 đang lướt nhanh, quay: góc đĩa cưa }. Trả d mới. */
+    /** Chỉnh d (dáng đã tính) trước khi datDang. o: { ma, bac, dung, ban, giat, goc: hướng ngắm, trai: tay trái còn rảnh, khoan: { tu: giây từ lúc bắt đầu, rung: độ, keo: u đầu mũi đưa ngang } khi đang khoan hay cắt, ep: 0 đến 1 đang lướt nhanh, quay: góc đĩa cưa }. Trả d mới. */
     truoc(d, o, dt) {
       st ??= { goc: o.goc, hong: o.goc, yenTu: 0, muc: 0, trai: 1, ep: 0, ma: o.ma, bac: o.bac, rut: 1 };
       st.goc = toi(st.goc, o.goc, (o.ban ? 4 : 1) * TOC_XOAY * dt);
@@ -257,6 +257,12 @@ export function createCam() {
       const v = VU_KHI[st.ma];
       st.trai = gioi(st.trai + (o.trai && (o.dung || !v?.nghi.motTay) ? dt : -dt) / 0.15, 0, 1);
       st.ep += gioi((o.dung ? 0 : o.ep ?? 0) - st.ep, -dt / 0.1, dt / 0.1);
+      // Khoan và cắt: súng giơ lên xong là ghim đầu mũi tại chỗ, thân rướn, lùi hay rung thì tay co duỗi theo.
+      st.khoan = o.khoan ?? st.khoan;
+      st.gio = (st.gio ?? 0) + dt;
+      const giu = !!o.khoan && st.muc >= 1;
+      if (giu && !(st.ghim > 0)) st.mui = null;
+      st.ghim = gioi((st.ghim ?? 0) + (giu ? dt / 0.06 : -dt / 0.12), 0, 1);
       if (!v) return d;
       const k = em(st.muc);
       const van = (v.nghi.than + (v.dung.than - v.nghi.than) * k) * RAD;
@@ -294,6 +300,19 @@ export function createCam() {
       const p = khop.goc.worldToLocal(khop.nga.localToWorld(new T.Vector3(cho[0], cho[1] - 0.5 - cat * 0.08, cho[2])));
       g.position.copy(p).add(new T.Vector3(0, 0, -o.giat / m.cao).applyQuaternion(g.quaternion));
       g.updateMatrixWorld(true);
+      if (m.da && st.ghim > 0) {
+        const nong = new T.Vector3(...v.nong);
+        const quay = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), st.goc);
+        const mui = () => khop.goc.worldToLocal(g.localToWorld(nong.clone()));
+        st.mui ??= mui().applyQuaternion(quay.clone().invert()); // nhớ theo hướng ngắm, xoay người thì mũi xoay theo
+        const { rung = 0, keo = 0 } = st.khoan;
+        const r = rung * RAD * st.ghim;
+        g.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler(Math.sin(st.gio * 77) * r, Math.sin(st.gio * 91 + 1) * r * 0.7, 0)));
+        g.updateMatrixWorld(true);
+        const dich = st.mui.clone().add(new T.Vector3(keo / m.cao, 0, 0)).applyQuaternion(quay);
+        g.position.addScaledVector(dich.sub(mui()), em(st.ghim));
+        g.updateMatrixWorld(true);
+      }
       // Tay ngắn (Niamh) với không tới chỗ nắm thì ép súng sát người thêm cho vừa, khuỷu vẫn còn gập.
       for (const [s, diem, muc] of [['T', v.truoc, em(st.trai)], ['P', v.sau ?? TAY_SAU, 1]]) {
         const vai = khop.goc.worldToLocal(khop[`vai${s}`].getWorldPosition(new T.Vector3()));

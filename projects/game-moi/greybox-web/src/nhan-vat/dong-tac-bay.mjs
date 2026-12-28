@@ -9,9 +9,9 @@ const BEN = [['P', -1], ['T', 1]];
 /** Nét riêng từng người khi bay. nga: ngả theo đà (rad ở tốc độ lớn nhất), chan: chân thả lại, vang: chân văng khi đổi vận tốc, nhip: nhanh chậm chung. nhap: nhấp nhô lúc lơ lửng (u), xoay: thân xoay chậm qua lại (độ). */
 export const NET_BAY = {
   viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, nhap: 0.12, xoay: 5, treo: { tuiHong: [2.2, 0.28, 16] } },
-  niamh: { nga: 0.33, chan: 0.56, vang: 2.1, nhip: 1.12, nhap: 0.11, xoay: 6, treo: { tuiHong: [2.6, 0.28, 16] } },
+  niamh: { voi: 0.03, nga: 0.33, chan: 0.56, vang: 2.1, nhip: 1.12, nhap: 0.11, xoay: 6, treo: { tuiHong: [2.6, 0.28, 16] } },
   jonas: { nga: 0.3, chan: 0.42, vang: 1.6, nhip: 0.8, nhap: 0.11, xoay: 4, gapGoi: 1.45, binh: 5 }, // chậm một nhịp, ống quần ngắn nên gối gập ít
-  mei: { nga: 0.4, chan: 0.55, vang: 2.5, nhip: 1.28, nhap: 0.12, xoay: 6 },
+  mei: { voi: 0.05, nga: 0.4, chan: 0.55, vang: 2.5, nhip: 1.28, nhap: 0.12, xoay: 6 },
 };
 
 export function createDongTacBay(T, dien = null) {
@@ -44,7 +44,7 @@ export function createDongTacBay(T, dien = null) {
       if (cu && dt <= 0 && cu.m === m) return;
       const k = NET_BAY[id] ?? NET_BAY.viet;
       const { xuong: x, cho } = m;
-      const { chui: kChui = 0, lung: kLung = 0, van: kVan = 0, dau: kDau = 0, dui: kDui = 0, goi: kGoi = 0, hy: kY = 0, hz: kZ = 0, day: kDay = 0, siet: kSiet = 0 } = kenh; // động tác phủ thêm (khung-chinh.mjs)
+      const { chui: kChui = 0, lung: kLung = 0, van: kVan = 0, dau: kDau = 0, dui: kDui = 0, goi: kGoi = 0, hy: kY = 0, hz: kZ = 0, day: kDay = 0, siet: kSiet = 0, rung: kRung = 0, dap: kDap = 0 } = kenh; // động tác phủ thêm (khung-chinh.mjs)
       const nhe = yen ? 0.3 : 1;
       const n = k.nhip;
       gio += dt;
@@ -103,17 +103,18 @@ export function createDongTacBay(T, dien = null) {
       const lechHong = gan(loX.matHong.x - matNguc);
       if (Math.abs(lechHong) > 1.25) loX.matHong.x = matNguc + Math.sign(lechHong) * 1.25; // quay gấp thì hông bị kéo theo, không để trễ quá nửa vòng rồi lật bên
       const matHong = loX.matHong.x;
-      const run = d.run + (viec.khoan === 'khoan' && !yen ? Math.sin(gio * 60) * 0.02 : 0) + (viec.tia > 0 && !yen ? Math.sin(gio * 40) * 0.03 * viec.tia : 0);
+      const run = d.run + (yen ? 0 : Math.sin(gio * 71) * kRung * 0.35 * DO) + (viec.tia > 0 && !yen ? Math.sin(gio * 40) * 0.03 * viec.tia : 0);
       const qH = nghieng(...tH).multiply(quat(0, matHong, run));
       const qN = nghieng(...tN).multiply(quat(0, matNguc, run));
       x.goc.position.set(0, 0, 0);
       x.hong.quaternion.copy(qH);
       x.hong.position.set(0, cho.hong[1] - 0.5, cho.hong[2]).applyQuaternion(qH).add(V3(d.doiX ?? 0, 0.5, d.doiZ ?? 0));
       const siet = lo(s('siet'), tia === null ? 0 : 0.35, 3.2, 0.45, dt) + kSiet;
-      nhap = tron(k.nhap * tha * nhe * Math.sin(gio * 2.094), d.nang * m.cao, Math.max(W * 0.6, 1 - tha)); // 3 giây một nhịp
+      const ghi = lo(s('ghi'), viec.khoan ? 1 : 0, 2.5, 0.95, dt);
+      nhap = tron(k.nhap * tha * nhe * Math.sin(gio * 2.094), d.nang * m.cao, Math.max(W * 0.6, 1 - tha)) * (1 - 0.8 * ghi); // 3 giây một nhịp, đang ghì khoan thì gần như đứng
       x.hong.position.y += nhap / m.cao + kY;
-      x.hong.position.x += ngam[0] * kZ;
-      x.hong.position.z += ngam[1] * kZ;
+      x.hong.position.x += ngam[0] * (kZ + (k.voi ?? 0) * ghi);
+      x.hong.position.z += ngam[1] * (kZ + (k.voi ?? 0) * ghi);
       const bat = lo2('bat', [0, 0], dau.map((q) => q * 3), 2.2, 0.6, dt, 0.16); // trúng đòn: cả người bật theo hướng đòn rồi về
       x.hong.position.x += bat[0];
       x.hong.position.z += bat[1];
@@ -143,14 +144,15 @@ export function createDongTacBay(T, dien = null) {
         const pr = ten === 'P';
         const nhip = Math.sin(gio * (pr ? 1.57 : 1.18) + (pr ? 0 : 2.2)) * 0.24 * nhe * (0.35 + 0.65 * tha) * (lao ? 0 : 1);
         const lechC = lao ? (pr ? -0.03 : 0.03) : tron(pr ? 0.06 : -0.16, pr ? -0.62 : -0.08, tha) + nhip;
+        const khua = kDap * nhe * Math.sin(gio * 8.2 + (pr ? 0 : 2.4)); // hai chân khua lệch nhịp
         const goiC = lao ? 0.05 : tron(pr ? 0.42 : 0.3, pr ? 1.05 : 0.62, tha) + ham * 0.35 + Math.sin(gio * (pr ? 1.57 : 1.18) + (pr ? -0.9 : 1.3)) * 0.2 * tha * nhe;
         const chuiD = Math.cos(d.huongNga) * d.nga;
         const dui = lo(s(`dui${ten}`, -wf + lechC), tron(-wf + lechC, d[`hong${ten}`] + chuiD, W), (lao ? 5 : 3.4) * n, 0.75, dt); // góc đùi so với phương đứng, dương là ra sau
         const ong = lo(s(`ong${ten}`, dui + goiC), dui + tron(goiC, d[`goi${ten}`], W), (lao ? 4 : 1.75) * n * (pr ? 1 : 1.12), 0.5, dt);
         const chanW = lo(s(`ban${ten}`, ong + 0.5), ong + 0.5, 2.3 * n, 0.45, dt);
         const goi = kep(ong - dui, 0.04, k.gapGoi ?? 2.05);
-        x[`dui${ten}`].rotation.set(kep(dui - chuiH - gap * 0.3 - kDui, -2.1, 0.75), ben * 0.12, kep(ws * (pr ? 0.95 : 1.05) + liecH, -0.5, 0.5) + ben * (0.05 + 0.09 * tha), 'YXZ');
-        x[`ongChan${ten}`].rotation.set(Math.min(goi + kGoi * (pr ? 1 : 0.8), (k.gapGoi ?? 2.05) + 0.2), 0, 0);
+        x[`dui${ten}`].rotation.set(kep(dui - chuiH - gap * 0.3 - kDui + khua, -2.1, 0.75), ben * 0.12, kep(ws * (pr ? 0.95 : 1.05) + liecH, -0.5, 0.5) + ben * (0.05 + 0.09 * tha), 'YXZ');
+        x[`ongChan${ten}`].rotation.set(Math.min(goi + kGoi * (pr ? 1 : 0.8) + Math.max(0, khua) * 0.8, (k.gapGoi ?? 2.05) + 0.2), 0, 0);
         x[`banChan${ten}`].rotation.set(kep(chanW - ong, -0.15, 0.95), 0, 0);
         x[`muiChan${ten}`].rotation.set(kep((chanW - ong) * 0.3, -0.1, 0.35), 0, 0);
       }
@@ -167,7 +169,7 @@ export function createDongTacBay(T, dien = null) {
         const lac = Math.sin(gio * (pr ? 1.05 : 1.22) + (pr ? 1 : 3)) * 0.1 * tha * nhe;
         const vai = -trong(t2, nf) - trong(tN, nf) - (lao ? 0 : 0.32 + 0.24 * tha) + lac;
         const khuyu = lo(s(`khuyu${ten}`, -0.6), lao ? -0.06 : -0.45 - 0.45 * tha + lac, 1.9, 0.5, dt);
-        x[`baVai${ten}`].rotation.set(0, 0, ben * (0.05 * ham + 0.02 * Math.sin(gio * 2.1) * nhe + siet * 0.35), 'YXZ');
+        x[`baVai${ten}`].rotation.set(0, 0, ben * (0.05 * ham + 0.02 * Math.sin(gio * 2.1) * nhe + siet * 0.35 + (yen ? 0 : Math.sin(gio * 83 + (pr ? 0 : 1.7)) * kRung * DO)), 'YXZ');
         x[`baVai${ten}`].rotation.y = -ben * siet * 0.45;
         x[`canhTay${ten}`].rotation.set(tron(kep(vai, -1.5, 0.9), d[`vai${ten}`], theoTay), 0, tron(ben * xoe + trong(t2, ns) * 0.35, ben * (d.dang + d[`dang${ten}`]) - (pr ? 0 : d.vao), theoTay));
         x[`cangTay${ten}`].rotation.set(Math.min(-0.03, tron(khuyu, d[`khuyu${ten}`], theoTay)), 0, 0);

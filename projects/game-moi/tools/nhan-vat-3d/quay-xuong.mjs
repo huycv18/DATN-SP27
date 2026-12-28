@@ -75,10 +75,11 @@ async function trong(id, canh) {
     ['Mặc bộ đồ, sập mũ', 1.6, (t) => [...T, 0, t < 1 ? { dien: ['macDo', t] } : {}]],
   ];
   const t1 = { ma: 'TOL-601' };
+  const lam = (ma, dai) => (t) => ({ ma, dung: t < dai, ngam: A, viec: { cua: ma === 'TOL-606', ...(t < dai ? { khoan: ma === 'TOL-604' ? 'khoan' : 'cat', khoanTu: t } : { thoi: t - dai }) } }); // làm rồi nhả nút
   const BAY_VIEC = [
-    ['Khoan', 2, () => ({ ma: 'TOL-604', dung: true, ngam: A, viec: { khoan: 'khoan' } })],
-    ['Cắt bằng Thermal Cutter', 2, () => ({ ma: 'TOL-605', dung: true, ngam: A, viec: { khoan: 'cat' } })],
-    ['Cắt bằng Salvage Cutter', 1.6, () => ({ ma: 'TOL-606', dung: true, ngam: A, viec: { khoan: 'cat', cua: true } })],
+    ['Khoan', 3, lam('TOL-604', 2.3)],
+    ['Cắt bằng Thermal Cutter', 3.3, lam('TOL-605', 2.6)],
+    ['Cắt bằng Salvage Cutter', 3, lam('TOL-606', 2.3)],
     ['Kéo buồng ngủ đông', 2.4, () => ({ ...t1, di: A, viec: { keo: true } })],
     ['Mở hòm', 2, () => ({ ...t1, ngam: A, viec: { giu: 'cache' } })],
     ['Uống Oxy', 2.4, (t) => ({ ...t1, ngam: A, viec: t < 1.5 ? { giu: 'bottle', phan: t / 1.5 } : {} })],
@@ -101,6 +102,9 @@ async function trong(id, canh) {
     ['Bắn Tether, bám rồi giữ luồng', 2.6, (t) => ({ ma: 'TOL-601', dung: true, ngam: [0, -1], ban: 0.4, tia: t > 0.5 ? (t - 0.5) / 2.5 : undefined }), 1, 'ngoai'],
     ['Bay ngang, bắn Rifle', 2.4, (t) => ({ di: t < 1.2 ? C : [-s2, -s2], ma: 'TOL-603', dung: true, ngam: A, ban: t < 1.2 ? 0.5 : 1.7 }), 1, 'ngoai'],
     ['Trúng đòn', 3.2, (t) => ({ ma: 'TOL-601', ngam: A, viec: mot(1, (u) => ({ dau: u, day: { x: t < 1.6 ? -1 : 0.4, z: t < 1.6 ? 0.6 : 1 } }))(t) }), 1, 'ngoai'],
+    ['Khoan', 3, lam('TOL-604', 2.3), 1, 'ngoai'],
+    ['Cắt bằng Thermal Cutter', 3.3, lam('TOL-605', 2.6), 1, 'ngoai'],
+    ['Cắt bằng Salvage Cutter', 3, lam('TOL-606', 2.3), 1, 'ngoai'],
     ['Cử chỉ riêng', 4.4, (t) => [...T, 0, { dung: 5 + t }], 1, 'tram'],
   ];
   const DOAN = gon ? GON : coViec ? (bo === 'tram' ? TRAM_VIEC : BAY_VIEC) : bo === 'tram' ? TRAM : BAY_;

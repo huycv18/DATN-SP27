@@ -12,7 +12,7 @@ import { createDongTacBay } from '../src/nhan-vat/dong-tac-bay.mjs';
 import { createCam, dungVuKhi, VU_KHI, TAY_SAU } from '../src/nhan-vat/vu-khi.mjs';
 import { steer, approach } from '../src/player/movement.mjs';
 import { gocMat } from '../src/nhan-vat/dang.mjs';
-import { KHUNG, createDien, chonDien, canTrai, docKhung } from '../src/nhan-vat/khung-chinh.mjs';
+import { KHUNG, createDien, chonDien, canTrai, docKhung, muiKhoan } from '../src/nhan-vat/khung-chinh.mjs';
 import { createViec } from '../src/nhan-vat/viec.mjs';
 import { soCua } from '../src/nhan-vat/dung.mjs';
 
@@ -148,12 +148,12 @@ test('đường cong khung chính đi qua đúng từng khung và khép kín', (
 });
 
 // Bay với đúng công thức vận tốc của trò chơi. lenh(t): { di, phanh, lao, ngam, ma, dung, ban, viec }.
-const NGOAI_CUA = Object.fromEntries(Object.keys(NGUOI).map((id) => { const m = dungNguoiDa(k, id, 'ngoai', chat); dungVuKhi(k, m); for (const ma of ['TOL-602', 'TOL-603']) m.dungMon(ma); return [id, m]; }));
+const NGOAI_CUA = Object.fromEntries(Object.keys(NGUOI).map((id) => { const m = dungNguoiDa(k, id, 'ngoai', chat); dungVuKhi(k, m); for (const ma of ['TOL-602', 'TOL-603', 'TOL-604', 'TOL-605', 'TOL-606']) m.dungMon(ma); return [id, m]; }));
 const ngoai = NGOAI_CUA.viet;
 function bay(lenh, giay, { yen = false, id = 'viet' } = {}) {
   const m = NGOAI_CUA[id];
   const dt = 1 / 60;
-  const [dong, cam] = [createDongTacBay(T), createCam()];
+  const [dong, cam, dien] = [createDongTacBay(T), createCam(), createDien(T)];
   const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, mode: 'flying', hold: null };
   const gia = { x: 0, z: 0 };
   let d = null;
@@ -168,16 +168,17 @@ function bay(lenh, giay, { yen = false, id = 'viet' } = {}) {
     for (const q of ['x', 'z']) gia[q] += (Math.max(-30, Math.min(30, (v[q] - cu[q]) / dt)) - gia[q]) * (1 - Math.exp(-10 * dt));
     const viec = { gia, giu: null, khoan: null, tia: null, nhat: 0, ban: L.ban === undefined || t < L.ban ? 9 : t - L.ban, sung: { BodyTiltDeg: 18, BodyTime: 0.45 }, dau: 9, dung: 0, ...L.viec };
     d = tronDang(d, dangCua(pl, t, { yen, tay: L.ma ? 1 : 0, haiTay: false, viec, id }), dt);
-    const o = L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: viec.ban < 0.2, giat: 0, goc: gocMat(pl.faceX, pl.faceZ), trai: true, ep: pl.dashing ? 1 : 0 } : null;
+    const o = L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: viec.ban < 0.2, giat: 0, goc: gocMat(pl.faceX, pl.faceZ), trai: true, ep: pl.dashing ? 1 : 0, khoan: viec.khoan ? muiKhoan(viec, yen) : null } : null;
     const a = o ? cam.truoc(d, o, dt) : d;
     const truoc = JSON.stringify([pl, viec]);
-    dong.dat(m, a, pl, dt, { id, yen, viec, cam: o ? cam : null });
+    dong.dat(m, a, pl, dt, { id, yen, viec, cam: o ? cam : null, ...(L.viec && { kenh: dien.buoc(chonDien(viec, pl, false, t), dt) }) });
     const g = o ? cam.sau(m, a, o) : null;
     assert.equal(JSON.stringify([pl, viec]), truoc, 'không đổi người chơi');
     m.goc.updateMatrixWorld(true);
     const cho = Object.fromEntries(Object.entries(m.xuong).map(([ten, x]) => [ten, x.getWorldPosition(new T.Vector3())]));
     assert.ok(Object.values(cho).every((w) => w.toArray().every(Number.isFinite)), `khung ${i}`);
-    ra.push({ t, cho, g, pl: { ...pl }, tay: g && [['P', TAY_SAU], ['T', VU_KHI[g.name].truoc]].map(([s, cham]) => m.khop[`khuyu${s}`].localToWorld(m.long[s].clone()).distanceTo(g.localToWorld(new T.Vector3(...cham)))), nong: g && new T.Vector3(0, 0, 1).applyQuaternion(g.getWorldQuaternion(new T.Quaternion())) });
+    const mui = g && g.localToWorld(new T.Vector3(...VU_KHI[g.name].nong));
+    ra.push({ t, cho, mui, g, pl: { ...pl }, tay: g && [['P', TAY_SAU], ['T', VU_KHI[g.name].truoc]].map(([s, cham]) => m.khop[`khuyu${s}`].localToWorld(m.long[s].clone()).distanceTo(g.localToWorld(new T.Vector3(...cham)))), nong: g && new T.Vector3(0, 0, 1).applyQuaternion(g.getWorldQuaternion(new T.Quaternion())) });
   }
   return ra;
 }
@@ -189,6 +190,21 @@ test('ngoài không gian: hai tay luôn đúng chỗ nắm, nòng đúng hướn
       assert.ok(Math.max(...o.tay) < 0.03, `${id} ${ma} hướng ${h}: tay cách chỗ nắm ${Math.max(...o.tay).toFixed(3)}`);
       assert.ok(Math.abs(Math.atan2(o.nong.z, o.nong.x)) < 0.035, `${ma} hướng ${h}: nòng lệch`);
     }
+  }
+});
+
+test('khoan và cắt: đầu mũi đứng yên, thân rướn và lùi quanh nó, hai tay vẫn nắm đúng chỗ', () => {
+  const xa = (ds) => Math.max(...['x', 'y', 'z'].map((q) => Math.max(...ds.map((w) => w[q])) - Math.min(...ds.map((w) => w[q]))));
+  for (const id of Object.keys(NGUOI)) for (const [ma, khoan, cua] of [['TOL-604', 'khoan', false], ['TOL-605', 'cat', false], ['TOL-606', 'cat', true]]) {
+    const ra = bay((t) => ({ ngam: [1, 0], ma, dung: t > 0.2, viec: { cua, khoan: t >= 1 && t < 5 ? khoan : null, khoanTu: t - 1, thoi: t < 5 ? 9 : t - 5 } }), 6, { id });
+    const lam = ra.filter((o) => o.t >= 1.35 && o.t < 4.95);
+    const lech = xa(lam.map((o) => o.mui));
+    const tay = Math.max(...ra.filter((o) => o.t > 0.8).map((o) => Math.max(...o.tay)));
+    const than = xa(lam.map((o) => o.cho.baVaiT));
+    // Dao nung kéo đầu dao theo đường cắt, không đứng yên một chỗ.
+    if (!process.env.IN)     assert.ok(khoan === 'cat' && !cua ? lech > 0.05 && lech < 0.2 : lech < 0.02, `${id} ${ma}: đầu mũi xê ${lech.toFixed(3)}`);
+    assert.ok(than > 0.04, `${id} ${ma}: thân gần như đứng im ${than.toFixed(3)}`);
+    assert.ok(tay < 0.03, `${id} ${ma}: tay cách chỗ nắm ${tay.toFixed(3)}`);
   }
 });
 
