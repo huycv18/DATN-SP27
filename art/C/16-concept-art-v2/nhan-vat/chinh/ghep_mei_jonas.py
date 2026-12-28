@@ -14,7 +14,7 @@ from ghep_xoay import tach  # noqa: E402
 
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
-HAI_BO = {"JONAS": "jonas-hai-bo-v2.png", "MEI": "mei-hai-bo-v4-a.png"}
+HAI_BO = {"JONAS": "jonas-hai-bo-v3-a.png", "MEI": "mei-hai-bo-v5.png"}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
