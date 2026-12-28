@@ -123,7 +123,8 @@ const KIEU = `
 .dt .binh{left:calc(var(--l) + 210px);top:calc(var(--t) + 6px);width:48px;height:48px}
 .dt .dung{width:48px;height:48px}
 .dt .map{background:none;border:0}
-.dt-tram{position:absolute;right:calc(var(--r) + 8px);top:calc(var(--t) + 8px);display:flex;gap:4px}
+/* Ở góc phải dưới: góc trên đã có thẻ mục tiêu của trạm, và ở trạm không có cần phải. */
+.dt-tram{position:absolute;right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);display:flex;gap:4px}
 .dt .dt-tram button{position:relative;padding:0 8px}
 .dt .dong-ban-do{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);padding:0 12px}
 .dt-muc{position:absolute;max-width:180px;text-align:right;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
