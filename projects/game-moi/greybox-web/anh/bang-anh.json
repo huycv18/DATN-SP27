@@ -1192,41 +1192,12 @@
   "DL-G02_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_drift.webp",
+   "khop": "sinh-vat/DL-G02.json",
    "pxPerU": 216,
    "anchorUp": 130,
    "base": {
     "r": 0.5
    }
-  },
-  "DL-G02_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "alert"
-  },
-  "DL-G02_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_flee.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "flee"
-  },
-  "DL-G02_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "stasis"
   },
   "DL-G02_dead": {
    "type": "sprite",
@@ -1261,51 +1232,12 @@
   "DL-G05_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G05_drift.webp",
+   "khop": "sinh-vat/DL-G05.json",
    "pxPerU": 216,
    "anchorUp": 168,
    "base": {
     "r": 0.7
    }
-  },
-  "DL-G05_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "alert"
-  },
-  "DL-G05_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "flee"
-  },
-  "DL-G05_attack": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_attack.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "attack"
-  },
-  "DL-G05_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "stasis"
   },
   "DL-G05_dead": {
    "type": "sprite",
@@ -1316,16 +1248,6 @@
     "r": 0.7
    },
    "state": "dead"
-  },
-  "DL-G05_attack2": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_attack2.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "attack2"
   },
   "BS-1_p1": {
    "type": "sprite",
@@ -1376,24 +1298,6 @@
     "r": 0.6
    },
    "state": "broken"
-  },
-  "BS-1_tay": {
-   "type": "sprite",
-   "file": "sinh-vat/BS-1-tay.webp",
-   "pxPerU": 108,
-   "anchorUp": 48
-  },
-  "BS-1_tay-dut": {
-   "type": "sprite",
-   "file": "sinh-vat/BS-1-tay-dut.webp",
-   "pxPerU": 108,
-   "anchorUp": 48
-  },
-  "BS-1_tay-mong": {
-   "type": "sprite",
-   "file": "sinh-vat/BS-1-tay-mong.webp",
-   "pxPerU": 108,
-   "anchorUp": 48
   },
   "BS-1_NEO-S": {
    "type": "sprite",
@@ -33867,6 +33771,24 @@
     1000,
     556
    ]
+  },
+  "BS-1_tay": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
+  },
+  "BS-1_tay-dut": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay-dut.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
+  },
+  "BS-1_tay-mong": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay-mong.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
   }
  },
  "use": {
@@ -34136,34 +34058,19 @@
   ],
   "DL-G01": [
    "DL-G01_drift",
-   "DL-G01_alert",
-   "DL-G01_flee",
-   "DL-G01_stasis",
    "DL-G01_dead"
   ],
   "DL-G02": [
    "DL-G02_drift",
-   "DL-G02_alert",
-   "DL-G02_flee",
-   "DL-G02_stasis",
    "DL-G02_dead"
   ],
   "DL-G04": [
    "DL-G04_drift",
-   "DL-G04_alert",
-   "DL-G04_flee",
-   "DL-G04_attack",
-   "DL-G04_stasis",
    "DL-G04_dead"
   ],
   "DL-G05": [
    "DL-G05_drift",
-   "DL-G05_alert",
-   "DL-G05_flee",
-   "DL-G05_attack",
-   "DL-G05_stasis",
-   "DL-G05_dead",
-   "DL-G05_attack2"
+   "DL-G05_dead"
   ],
   "room:C1": [
    "C1|ngoai|050|Vỏ tàu quanh phòng",
@@ -34492,15 +34399,6 @@
    "CORE_phong",
    "CORE_phong_charge",
    "CORE_phong_fire"
-  ],
-  "BS-1:tay": [
-   "BS-1_tay"
-  ],
-  "BS-1:tay-dut": [
-   "BS-1_tay-dut"
-  ],
-  "BS-1:tay-mong": [
-   "BS-1_tay-mong"
   ],
   "BS-1:NEO-N": [
    "BS-1_NEO-N",
@@ -35697,6 +35595,15 @@
   ],
   "hold:TOL-401": [
    "TOL-401"
+  ],
+  "BS-1:tay": [
+   "BS-1_tay"
+  ],
+  "BS-1:tay-dut": [
+   "BS-1_tay-dut"
+  ],
+  "BS-1:tay-mong": [
+   "BS-1_tay-mong"
   ]
  },
  "icons": {
@@ -35799,8 +35706,8 @@
   "nen-mo-dau": "tam-concept/nen/nen-home.webp",
   "nen-home-viet": "tam-concept/nen/nen-home-viet.webp",
   "nen-home-niamh": "tam-concept/nen/nen-home-niamh.webp",
-  "nen-home-jonas": "tam-concept/nen/nen-home-jonas.webp",
   "nen-home-mei": "tam-concept/nen/nen-home-mei.webp",
+  "nen-home-jonas": "tam-concept/nen/nen-home-jonas.webp",
   "tram:hong": "ui/tranh/tram-hong.webp",
   "tram:da-sua": "ui/tranh/tram-da-sua.webp",
   "map:nen": "ui/tranh/map-khong-chu.webp",
@@ -39220,8 +39127,6 @@
   "dau:tram-muc-tieu": "ui/dau/tram-muc-tieu.webp",
   "dau:map-minh-viet": "ui/dau/map-minh-viet.webp",
   "dau:map-minh-niamh": "ui/dau/map-minh-niamh.webp",
-  "dau:map-minh-jonas": "ui/dau/map-minh-jonas.webp",
-  "dau:map-minh-mei": "ui/dau/map-minh-mei.webp",
   "dau:map-huong": "ui/dau/map-huong.webp",
   "dau:map-nha": "ui/dau/map-nha.webp",
   "dau:map-cua": "ui/dau/map-cua.webp",
@@ -39247,6 +39152,8 @@
   "dau:map-ngach-9-dong": "ui/dau/map-ngach-9-dong.webp",
   "dau:map-ngach-10": "ui/dau/map-ngach-10.webp",
   "dau:map-ngach-10-dong": "ui/dau/map-ngach-10-dong.webp",
+  "dau:map-minh-jonas": "ui/dau/map-minh-jonas.webp",
+  "dau:map-minh-mei": "ui/dau/map-minh-mei.webp",
   "dau:suong-nen": "ui/dau/suong-nen.webp",
   "dau:suong-cum": "ui/dau/suong-cum.webp",
   "dau:suong-mep": "ui/dau/suong-mep.webp"
