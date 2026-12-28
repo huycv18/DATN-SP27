@@ -4,6 +4,8 @@ import { createMay } from './may.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
+import { stripDistance } from '../hazard/phase.mjs';
+import { scenePods } from '../player/tow.mjs';
 import { CANH } from '../data/thoai.mjs';
 import { SO_TAM as CANG } from '../trade/so-tam.mjs';
 import { TETHER, STASIS, RIFLE } from '../gear/so-tam.mjs';
@@ -19,6 +21,7 @@ const BAN = { [TETHER]: 'SFX_Tether_Fire', [STASIS]: 'SFX_Stasis_Fire', [RIFLE]:
 const TAU = { TA01: 0, TA02: 1 }; // còi riêng của từng tàu, đúng thứ tự file
 const NUT = { bam: [0, 1, 2], re: 3, dongY: 4, quayLai: 5 };
 const NANG = 15; // Oxy mất một đòn từ mức này là đòn nặng (combat-driftlife.md 7b)
+const BAO_HAZARD = { MovingDebris: 'SFX_Hazard_Warn_Debris', ElectricCable: 'SFX_Hazard_Warn_Cable', Vent: 'SFX_Hazard_Warn_Pipe' };
 const DUNG = 0.3; // u/s, chậm hơn thì coi như đứng yên
 const CAO_BAT = 0.35; // đầy vòng bắt thì cao độ tăng 35%
 const SAP_DI = 0.25; // PROPOSED: kiên nhẫn còn từng này thì Linh nhắc
@@ -127,7 +130,13 @@ export function createAmThanh(ctx, {
   nghe('gear:tether-break', () => may.phat('SFX_Tether_Break'));
   nghe('tow:delivered', () => may.phat('SFX_Pod_Lock'));
   let tuiLuc = -99;
+  const daKeu = new Set(); // tiếng đã kêu trong lần giữ chuột này: giữ thì một lần, bấm lại mới kêu tiếp
+  // shortcut: gear:note chỉ phát khi dòng báo đổi, nên bấm lại trong lúc dòng cũ còn hiện (2 giây) thì im, cần thì cho gear phát theo lần bấm
+  const motLan = (ten) => { if (ctx.input?.fire && !daKeu.has(ten)) { daKeu.add(ten); may.phat(ten); } };
   nghe('gear:note', ({ text }) => {
+    if (text === 'hết đạn') motLan('SFX_Ammo_Empty');
+    else if (/^cần |^không bắt được|xúc tu chỉ đứt/.test(text)) motLan('SFX_Tool_Wrong');
+    else if (text === 'không tê liệt được') may.phat('SFX_Stun_Immune');
     if (text !== 'đầy kg' || ctx.tick * DT - tuiLuc < CACH_TUI_DAY) return;
     tuiLuc = ctx.tick * DT;
     may.phat('SFX_Bag_Full');
@@ -197,6 +206,65 @@ export function createAmThanh(ctx, {
   ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Day_End', { muc: mo ? 0.7 : 1 }); });
   ctx.events.on('trade:start', () => may?.phat('SFX_Session_Start'));
   nghe('node:done', ({ nodeId }) => { if (ctx.game && ctx.map.nodes.find((n) => n.id === nodeId)?.kind === 'Node') may.phat('SFX_Mine_Break'); });
+  nghe('node:done', ({ nodeId }) => { if (ctx.game && ctx.map.nodes.find((n) => n.id === nodeId)?.kind === 'Container') may.phat('SFX_Container_Open'); });
+  for (const [su, ten] of [['oxygen:restore', 'SFX_Oxy_Refill'], ['cargo:drop', 'SFX_Item_Drop'], ['beacon:found', 'SFX_Beacon_Found'], ['player:dash-fail', 'SFX_Dash_No_Oxy']]) nghe(su, () => may.phat(ten));
+  ctx.events.on('recall:cancel', () => may?.phat('SFX_Recall_Cancel'));
+  ctx.events.on('recall:done', () => may?.phat('SFX_Recall_Complete'));
+  ctx.events.on('ui:man', ({ den } = {}) => {
+    if (den === 'tinh-day') may?.phat('SFX_Wake_Alarm');
+    if (den === 'het-chuong') may?.phat('SFX_Lantern_Signal', { tre: 1 });
+  });
+
+  // GD-145, ngoài không gian và Cinder: đọc trạng thái mỗi khung.
+  const hazardLuc = new Map(); let hazardCuoi = -9; let dapLuc = null; let truoc145 = {};
+  function capNgoaiXa(bay) {
+    const p = ctx.player;
+    const map = ctx.map;
+    const cinder = bay && map?.scene === 'cinder';
+    const wake = bay && map?.scene === 'wake';
+    const c6 = cinder ? map.zones?.find((z) => z.id === 'C6') : null;
+    const cachC6 = (x, z) => Math.hypot(Math.max(c6.minX - x, 0, x - c6.maxX), Math.max(c6.minZ - z, 0, z - c6.maxZ));
+    may.lap('AMB_Void_Night', wake && ctx.game?.flags?.night ? 1 : 0, { tau: 0.8 });
+    may.lap('AMB_Cinder_Interior', cinder ? 1 : 0, { tau: 1 });
+    may.lap('AMB_Core_Hum', c6 && cachC6(p.x, p.z) === 0 ? 1 : 0, { tau: 1 });
+
+    const hl = map?.rim?.vien && map.corridor; // map có hình dáng: hành lang chỉ dài một đoạn
+    const trongHl = wake && p.x <= (ctx.data?.MapBounds?.RecoveryCorridor?.Max?.[0] ?? -Infinity) && (!hl || (p.z >= hl.minZ && p.z <= hl.maxZ));
+    may.lap('AMB_Corridor_Radio', trongHl ? 1 : 0, { tau: 1 });
+    if (trongHl && truoc145.hl === false) may.phat('SFX_Corridor_Enter');
+
+    // Tiếng đập sau cửa khoang máy: cách nhau không đều 6 tới 14 giây, to dần khi lại gần, vào trận thì tắt.
+    const d2 = cinder && (ctx.boss?.state ?? 'idle') === 'idle' && !ctx.game?.flags?.bossDown ? map.doors?.find((d) => d.id === 'D2') : null; // cửa vào khoang máy
+    const cua = d2 ? Math.hypot(d2.x - p.x, d2.z - p.z) : Infinity;
+    if (cua > 14) dapLuc = null;
+    else {
+      const gio = ctx.tick * DT;
+      dapLuc ??= gio + 1;
+      if (gio >= dapLuc) { may.phat('SFX_Door_Thumping', { muc: Math.max(0.25, 1 - cua / 16) }); dapLuc = gio + 6 + ngau() * 8; }
+    }
+
+    may.lap('SFX_Cryo_Pod_Pull', bay && ctx.tow?.attachedId ? 1 : 0, { tau: 0.2 });
+    const buong = bay && ctx.tow ? Math.min(Infinity, ...scenePods(ctx).filter((o) => o.id !== ctx.tow.attachedId).map((o) => Math.hypot(o.x - p.x, o.z - p.z))) : Infinity;
+    may.lap('SFX_Pod_Pulse', buong <= 8 ? 1 - buong / 10 : 0, { tau: 0.3 });
+
+    const giu = bay && p.hold?.type === 'recall' ? p.hold.progress : null;
+    may.lap('SFX_Recall_Charge', giu === null ? 0 : 1, { cao: 1 + 0.5 * (giu ?? 0), tau: 0.05 }); // nhanh và cao dần theo vòng giữ
+
+    const truyen = bay ? (ctx.cargo?.stacks ?? []).reduce((n, s) => n + (s.itemId.startsWith('STY-') ? s.qty : 0), 0) : null;
+    if (truyen > truoc145.truyen && truoc145.truyen !== null) may.phat('SFX_Story_Clue');
+    truoc145 = { hl: bay ? trongHl : undefined, truyen };
+
+    // Báo hazard: chỉ khi người trong tầm bị trúng, mỗi nguồn cách 4 giây, cả màn một tiếng một lúc (GDM: không thành dàn đồng ca).
+    for (const h of bay ? ctx.hazards ?? [] : []) {
+      if (h.phase !== 'telegraph' || !(h.kind in BAO_HAZARD)) continue;
+      const gio = ac.currentTime;
+      if (gio - hazardCuoi < 1.2 || gio - (hazardLuc.get(h.id) ?? -9) < 4) continue;
+      if (stripDistance(h, p.x, p.z) > (h.shape === 'circle' ? h.radius : h.width / 2) + 2) continue;
+      hazardLuc.set(h.id, gio);
+      hazardCuoi = gio;
+      may.phat(BAO_HAZARD[h.kind]);
+    }
+  }
   nghe('creature:captured', ({ id }) => {
     vuaBat = true;
     const sao = ctx.gear?.feedback?.find((f) => f.kind === 'captured' && f.id === id)?.star || 1;
@@ -446,6 +514,8 @@ export function createAmThanh(ctx, {
 
     const bay = dangBay() && !ctx.debug?.paused;
     const pl = ctx.player;
+    if (!ctx.input?.fire) daKeu.clear();
+    capNgoaiXa(bay);
     const toc = bay ? Math.hypot(pl.vx - (pl.forceX ?? 0), pl.vz - (pl.forceZ ?? 0)) : 0; // chỉ phần tự bay, bị luồng cuốn thì bộ đẩy không kêu
     const max = ctx.params?.['PlayerMovement.MaxMoveSpeed'] ?? 5;
     may.lap('SFX_Thrust_Loop', toc > DUNG ? 0.25 + 0.75 * Math.min(1, toc / max) : 0, { cao: 0.92 + 0.12 * Math.min(1.5, toc / max) });
@@ -484,6 +554,7 @@ export function createAmThanh(ctx, {
       if (ship?.state !== 'docking' || tauDaKeu.id.has(ship.id)) continue;
       tauDaKeu.id.add(ship.id);
       may.phat('SFX_Ship_Dock', { ban: TAU[ship.type] ?? TAU.TA02 });
+      if (ship.type === CANG.tutorialShip && ctx.trade.stage === 'tutorial') may.phat('SFX_Oru_Engine'); // tàu Oru đầu tiên tới cảng
     }
   }
 

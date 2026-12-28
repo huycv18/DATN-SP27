@@ -368,8 +368,8 @@ def keo_buong(r):
 
 
 def nhip_buong(r):
-    x = np.zeros(mau(1.6))
-    dat(x, not_coi(784, 0.12, -23, 0.008), 0.05)
+    x = can(hoi_nen(r, 260, 1.2, 0.2, 0.6, 1.6), -44, True)  # nền máy rất nhỏ: buồng còn chạy, và nhịp lặp không có quãng câm
+    dat(x, not_coi(784, 0.12, -23, 0.008), 0.0)
     return x
 
 
@@ -411,7 +411,7 @@ def song_lantern(r):
         luc += dai + r.uniform(0.02, 0.12)
         if luc > 2.6:
             break
-    nhieu = gio(r, 3.2, [(0, 1800), (3.2, 1500)], [(0, 0.001), (0.15, 1), (2.9, 0.8), (3.2, 0.001)], 0.9, -31)
+    nhieu = gio(r, 3.2, [(0, 1800), (3.2, 1500)], [(0, 0.2), (0.15, 1), (2.9, 0.8), (3.2, 0.001)], 0.9, -31)
     return x + nhieu
 
 
@@ -487,8 +487,8 @@ NHOM = {
 
 BU = {'SFX_Tip_Chime': -5, 'AMB_Void_Night': -5}  # dB, hạ so với mức của nhóm
 
-# Nhóm đã vào game, tao.py gộp vào BANG và BU (GDM cho nhóm 1 và 2 vào bản 132).
-DA_VAO = {ten: (ten, luc, muc, [('', '', ham)]) for so in ('1', '2') for ten, muc, _, luc, ham in NHOM[so][1]}
+# Nhóm đã vào game, tao.py gộp vào BANG và BU (GDM cho nhóm 1 và 2 vào bản 132, nhóm 3 và 4 vào 134).
+DA_VAO = {ten: (ten, luc, muc, [('', '', ham)]) for so in ('1', '2', '3', '4') for ten, muc, _, luc, ham in NHOM[so][1]}
 
 
 def wav64(x):

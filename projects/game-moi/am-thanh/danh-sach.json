@@ -1390,5 +1390,343 @@
     "ghiChu": ""
    }
   ]
+ },
+ {
+  "ten": "SFX_Oxy_Refill",
+  "viet": "SFX_Oxy_Refill",
+  "luc": "Dùng bình Oxy hoặc lấy Oxy từ Cache",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Oxy_Refill",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Ammo_Empty",
+  "viet": "SFX_Ammo_Empty",
+  "luc": "Bắn khi hết đạn",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Ammo_Empty",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Tool_Wrong",
+  "viet": "SFX_Tool_Wrong",
+  "luc": "Sai dụng cụ hoặc thiếu bậc lên node",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Tool_Wrong",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Stun_Immune",
+  "viet": "SFX_Stun_Immune",
+  "luc": "Stasis Gun trúng loài miễn nhiễm",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Stun_Immune",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Container_Open",
+  "viet": "SFX_Container_Open",
+  "luc": "Giữ đủ để mở hòm",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Container_Open",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Item_Drop",
+  "viet": "SFX_Item_Drop",
+  "luc": "Thả một món khỏi Cargo",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Item_Drop",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Dash_No_Oxy",
+  "viet": "SFX_Dash_No_Oxy",
+  "luc": "Bấm Dash khi thiếu Oxy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Dash_No_Oxy",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Beacon_Found",
+  "viet": "SFX_Beacon_Found",
+  "luc": "Lần đầu thấy Recall Beacon",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Beacon_Found",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Recall_Charge",
+  "viet": "SFX_Recall_Charge",
+  "luc": "Đang giữ Recall Beacon",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Recall_Charge",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Recall_Cancel",
+  "viet": "SFX_Recall_Cancel",
+  "luc": "Giữ Beacon bị hủy",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Recall_Cancel",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Recall_Complete",
+  "viet": "SFX_Recall_Complete",
+  "luc": "Giữ đủ 5 giây",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Recall_Complete",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Corridor_Enter",
+  "viet": "SFX_Corridor_Enter",
+  "luc": "Bay vào Recovery Corridor",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Corridor_Enter",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Corridor_Radio",
+  "viet": "AMB_Corridor_Radio",
+  "luc": "Đang ở Recovery Corridor",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Corridor_Radio",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Hazard_Warn_Debris",
+  "viet": "SFX_Hazard_Warn_Debris",
+  "luc": "Mảnh trôi sắp tới",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Hazard_Warn_Debris",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Hazard_Warn_Cable",
+  "viet": "SFX_Hazard_Warn_Cable",
+  "luc": "Cáp chập sắp phóng",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Hazard_Warn_Cable",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Hazard_Warn_Pipe",
+  "viet": "SFX_Hazard_Warn_Pipe",
+  "luc": "Ống xì sắp phun",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Hazard_Warn_Pipe",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Void_Night",
+  "viet": "AMB_Void_Night",
+  "luc": "Đang ở chuyến đêm",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Void_Night",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Cinder_Interior",
+  "viet": "AMB_Cinder_Interior",
+  "luc": "Trong hoặc gần Station Cinder",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Cinder_Interior",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "AMB_Core_Hum",
+  "viet": "AMB_Core_Hum",
+  "luc": "Trong khoang lõi của Scrapmaw",
+  "nhom": "nen",
+  "lap": true,
+  "file": [
+   {
+    "ten": "AMB_Core_Hum",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Door_Thumping",
+  "viet": "SFX_Door_Thumping",
+  "luc": "Gần cửa khoang máy, cách nhau không đều 6 tới 14 giây, tắt khi vào trận",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Door_Thumping",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Cryo_Pod_Pull",
+  "viet": "SFX_Cryo_Pod_Pull",
+  "luc": "Đang kéo buồng ngủ đông",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Cryo_Pod_Pull",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Pod_Pulse",
+  "viet": "SFX_Pod_Pulse",
+  "luc": "Buồng còn chạy trong tầm khoảng 8 u",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Pod_Pulse",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Story_Clue",
+  "viet": "SFX_Story_Clue",
+  "luc": "Nhặt vật manh mối",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Story_Clue",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Wake_Alarm",
+  "viet": "SFX_Wake_Alarm",
+  "luc": "Cảnh tỉnh dậy đầu game",
+  "nhom": "canh-bao",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Wake_Alarm",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Oru_Engine",
+  "viet": "SFX_Oru_Engine",
+  "luc": "Tàu Oru đầu tiên tới",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Oru_Engine",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Lantern_Signal",
+  "viet": "SFX_Lantern_Signal",
+  "luc": "Bắt được sóng Lantern",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
+   {
+    "ten": "SFX_Lantern_Signal",
+    "ghiChu": ""
+   }
+  ]
  }
 ]

@@ -18,7 +18,7 @@ const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
 const HOME = ['SFX_UI_Click'];
-const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Rifle|Door_Unlock|Enemy|Anchor|Boss|Core|Stun|Zone|Bag|Expedition)|AMB_(Helmet|Void))/;
+const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Rifle|Door_Unlock|Door_Thumping|Ammo|Tool|Container|Item|Beacon|Recall|Corridor|Hazard|Cryo|Pod_Pulse|Story|Enemy|Anchor|Boss|Core|Stun|Zone|Bag|Expedition)|AMB_(Helmet|Void|Cinder|Core|Corridor))/;
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';

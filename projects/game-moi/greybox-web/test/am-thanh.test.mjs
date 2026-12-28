@@ -48,8 +48,8 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 32 âm GD-145, khớp bảng mức, mỗi gói dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 96);
+test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 58 âm GD-145, khớp bảng mức, mỗi gói dưới 4 MB, âm lặp có đệm hai đầu', () => {
+  assert.equal(GOI.am.length, 122);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
@@ -394,7 +394,7 @@ test('âm lặp theo nơi: bay, vào khoang tàu Cinder, tạm dừng, về tr�
   g.ctx.gear.beam.state = 'idle';
   g.ctx.map.scene = 'cinder';
   g.buoc();
-  assert.deepEqual(g.lap(), ['AMB_Helmet_Breath'], 'bị luồng cuốn thì bộ đẩy im');
+  assert.deepEqual(g.lap(), ['AMB_Cinder_Interior', 'AMB_Helmet_Breath'], 'bị luồng cuốn thì bộ đẩy im');
   g.ctx.debug.paused = true;
   g.buoc();
   assert.deepEqual(g.lap(), []);
@@ -799,4 +799,38 @@ test('GD-145 cảng: một nhịp gấp cho cả ba dock, giao một đơn kêu 
   assert.deepEqual(g.keu().sort(), ['SFX_Delivery_Accepted', 'SFX_Dock_Timer', 'SFX_Ship_Waiting', 'SFX_Tip_Chime']);
   g.ctx.events.emit('trade:service', {}); g.ctx.events.emit('trade:served', { dock: 0, left: 1 }); g.ctx.events.emit('trade:leave', { dock: 0 });
   assert.ok(g.keu().filter((t) => t !== 'SFX_Dock_Timer').length <= 3);
+});
+
+test('GD-145 ngoài không gian: giữ chuột thì báo hết đạn một lần, hazard chỉ kêu trong tầm và không dồn', async () => {
+  const { ctx, am, ac, keu } = await game({ input: { fire: true } });
+  am.cap(); await xaHang();
+  const dem = (ten) => keu().filter((t) => t === ten).length;
+  for (let i = 0; i < 3; i++) { ac.currentTime += 1; ctx.events.emit('gear:note', { text: 'hết đạn' }); }
+  assert.equal(dem('SFX_Ammo_Empty'), 1);
+  ctx.input.fire = false; am.cap(); ctx.input.fire = true; ac.currentTime += 1;
+  ctx.events.emit('gear:note', { text: 'hết đạn' });
+  assert.equal(dem('SFX_Ammo_Empty'), 1, 'bấm lại thì kêu tiếp');
+  const [x, z] = [10, 5];
+  Object.assign(ctx.player, { x, z });
+  const ong = (id, tu) => ({ id, kind: 'Vent', phase: 'telegraph', shape: 'line', width: 2, startX: tu, startZ: z, endX: tu + 2, endZ: z });
+  ctx.hazards = [ong('a', x - 1), ong('b', x - 1), ong('xa', x + 40)];
+  am.cap(); ac.currentTime += 0.5; am.cap();
+  assert.equal(dem('SFX_Hazard_Warn_Pipe'), 1, 'hai ống cùng báo thì một tiếng, ống xa im');
+  ac.currentTime += 4; am.cap();
+  assert.equal(dem('SFX_Hazard_Warn_Pipe'), 1);
+});
+
+test('GD-145 cửa khoang máy: đập cách nhau 6 giây trở lên, xa thì im, vào trận thì tắt', async () => {
+  const { ctx, am, keu, buoc } = await game();
+  ctx.map = { scene: 'cinder', nodes: [], zones: [{ id: 'C6', minX: 40, maxX: 56, minZ: 0, maxZ: 12 }], doors: [{ id: 'D2', x: 40, z: 6 }, { id: 'D3', x: 56, z: 6 }] };
+  Object.assign(ctx.player, { x: 34, z: 6 });
+  am.cap(); await xaHang();
+  let lan = 0;
+  const chay = (giay) => { for (let i = 0; i < giay * 10; i++) { buoc(5); lan += keu().filter((t) => t === 'SFX_Door_Thumping').length; } };
+  chay(2);
+  assert.equal(lan, 1);
+  chay(4);
+  assert.equal(lan, 1, 'chưa đủ 6 giây thì chưa đập lại');
+  ctx.boss = { state: 'p1' }; chay(20);
+  assert.equal(lan, 1);
 });

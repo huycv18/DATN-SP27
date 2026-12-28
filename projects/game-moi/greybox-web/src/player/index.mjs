@@ -198,7 +198,7 @@ function move(ctx, state, p, dt, stunned) {
     state.invulnTicks = Math.round(p.dashInvuln / dt);
     dashCost = p.dashCost;
     ctx.events.emit('player:dash', {});
-  }
+  } else if (input.dash && !stunned && !noDash && !state.dashTicks && !state.cooldownTicks) ctx.events.emit('player:dash-fail', {}); // thiếu Oxy, cho tiếng lướt hụt
 
   let selfAvg;
   if (state.dashTicks) {
