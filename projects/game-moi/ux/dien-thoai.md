@@ -1,0 +1,168 @@
+# Chơi trên điện thoại (GD-151 bước 1a, PROPOSED)
+
+gd-ux, 2026-12-29. Đề: `briefs/dot59-dien-thoai.md`. Wireframe chạm thử: [dien-thoai.html](dien-thoai.html). Luật chơi và số giữ như PC, chỉ đổi cách bấm và cách bày.
+
+**Kết luận: giữ khung game 16:9, đặt nút theo mép màn thật (dùng luôn hai dải đen hai bên), giao diện chữ tính bằng px thật, không phóng theo khung 1920.**
+
+## 0. Ba điều Dev cần biết trước
+
+| Điều | Vì sao | Làm |
+|---|---|---|
+| Lớp giao diện đang phóng theo bề rộng khung / 1920 (`ui/lop.mjs`) | Ở 844 x 390 khung còn 693 px, chữ 22 còn khoảng 8 px | Màn chạm: không `scale`, thêm lớp `.dt` có CSS riêng theo px |
+| Tai thỏ và vạch dưới | Nút sát mép bấm trượt | `viewport-fit=cover`, mọi mép cộng `env(safe-area-inset-*)` |
+| Safari có thanh địa chỉ thì chiều cao thấp hơn 390 | Chưa đo, có thể còn khoảng 340 | Dùng `100dvh`, mọi bố cục phải vừa ở cao 320 |
+
+Lề an toàn dùng để vẽ (giả định, chạy thật thì đọc `env()`): 844 x 390 là trái phải 47, dưới 21. 915 x 412 là trái phải 32, dưới 16. Quy đổi mm khoảng 5,8 px mỗi mm (suy ra từ máy 6,1 inch).
+
+## 1. HUD lúc bay
+
+Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải, B là mép an toàn dưới.
+
+| Phần tử | Cỡ px (mm) | Neo | 844 x 390 | 915 x 412 |
+|---|---|---|---|---|
+| Oxy: số và cột | 190 x 36 | L+12, trên 8 | 154, 26 | 139, 26 |
+| Cargo, chạm để mở | 140 x 40 | dưới Oxy | 129, 66 | 114, 66 |
+| Bình Oxy, giữ để dùng, chỉ khi có bình | 48 x 48 (8,3) | phải Oxy | 283, 32 | 268, 32 |
+| Minimap, chạm mở Bản đồ | 112 x 80 | R-8, trên 8 | 733, 48 | 819, 48 |
+| Tạm dừng | 48 x 48 (8,3) | trái Minimap | 645, 32 | 731, 32 |
+| Mục tiêu, một dòng | 14 px chữ | dưới Minimap | 733, 102 | 819, 102 |
+| Toolbelt 4 ô | ô 48 x 48, hở 4 | giữa, B-4 | x 320 tới 524, y 341 | x 355 tới 559, y 367 |
+| Cần trái (bóng mờ khi chưa chạm) | đế 112 (19), núm 48 | L+72, B-72 | 119, 297 | 104, 324 |
+| Cần phải | đế 112, núm 48 | R-72, B-72 | 725, 297 | 811, 324 |
+| Dash | 56 x 56 (9,7) | R-161, B-35 | 636, 334 | 722, 361 |
+| Phanh | 56 x 56 (9,7) | R-153, B-107 | 644, 262 | 730, 289 |
+| Nút ngữ cảnh | 128 x 52 | R-78, B-169 | 719, 200 | 805, 227 |
+
+- Vùng ngón cái trái: x từ L tới L+270, y dưới 90. Đặt ngón ở đâu trong đó thì cần hiện ở đó.
+- Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ ba nút.
+- Vùng cấm đặt nút: hai dải tai thỏ, dải vạch dưới, ô giữa 260 x 180 quanh nhân vật.
+- Cảnh báo Oxy (HUD-21): viền bốn góc như PC, chữ đặt giữa trên, y 20. Không đè nút nào.
+- Đang bay không có nút Sổ tay (PC cũng chỉ mở ở trạm). Ở trạm, chỗ Minimap thay bằng Sổ tay, Kho, Bản đồ, mỗi nút 48.
+
+## 2. Luật cần và nút
+
+### Cần trái
+| Số | Giá trị |
+|---|---|
+| Vùng chết | 8 px |
+| Hành trình núm | 48 px, kéo quá thì đế trôi theo ngón |
+| Đầu ra khi bay | ra khỏi vùng chết là đủ lực, như phím, hướng tự do 360 độ |
+| Đầu ra ở trạm, cảng | theo độ kéo, đủ lực ở 36 px |
+
+### Cần phải
+- Kéo quá 16 px là ngắm, quá 24 px là bắn hoặc dùng dụng cụ (`fireHeld`, vừa qua ngưỡng thì gửi một `fire`). Dưới 20 px thì nhả. Thả ngón là dừng.
+- Chạm không kéo thì không bắn.
+
+### Độ hút (chỉ màn chạm)
+Góc lệch e là góc giữa hướng kéo và hướng tới mục tiêu. Góc bắn = e x (1 - lực hút) khi e nằm trong cửa sổ, ngoài cửa sổ giữ nguyên e. Chỉ xét mục tiêu trong tầm dụng cụ.
+
+| Lúc | Cửa sổ | Lực hút | Chọn mục tiêu |
+|---|---|---|---|
+| Bắn thường, Tether chưa bám | 25 độ | 0,5 | e nhỏ nhất |
+| Đang giữ luồng Tether | 50 độ | 0,6 | khóa con đang bám, không nhảy sang con khác |
+| Khoan, cắt | 35 độ | 1 | node gần nhất |
+| Scrapmaw | 35 độ | 0,6 | điểm neo trước, rồi lõi khi hở, không hút vào giáp |
+
+Đang giữ luồng, ngón được lệch tới dung sai của loài chia 0,4: DL-G02 35 độ, DL-G05 40, DL-G04 45, DL-G01 50. Thứ tự khó dễ giữ như PC. Grace, tầm và thời gian bắt không đổi.
+
+### Dash, Phanh, ô Toolbelt
+- Dash bấm một lần. Không đủ Oxy thì nút mờ, có dấu ✕. Phanh giữ.
+- Chạm ô Toolbelt là đổi đồ. Ô đang cầm viền cam.
+
+### Nút ngữ cảnh
+| Việc đang có | Chữ trên nút | Cách bấm |
+|---|---|---|
+| Nhặt | Nhặt | chạm |
+| Hòm, buồng ngủ, bắt tay | Mở, Kéo, Bắt | giữ, vòng đầy quanh nút |
+| Node trong tầm, chưa cầm đúng dụng cụ | Cầm khoan (hoặc dao cắt) | chạm để đổi ô |
+| Node trong tầm, đã cầm | Khoan | giữ, tự ngắm node |
+| Recall Beacon | Về trạm | giữ, thả là hủy |
+| Hành lang thu hồi | Về trạm | chạm |
+| Chỗ E ở trạm | tên việc đang dùng cho E | chạm |
+
+- Không có việc thì ẩn. Nhiều việc cùng lúc thì lấy đúng việc mà phím E đang chọn.
+- Đang giữ mà ngón trượt ra ngoài quá 32 px mới tính là nhả.
+- Cài đặt "Bấm phím" (bấm một lần thay cho giữ) áp cả cho nút này và cần phải.
+
+### Scrapmaw
+Dash và Phanh luôn hiện. Nút ngữ cảnh chỉ hiện khi có việc. Không thêm thanh máu hay bảng phase (LOCKED D-EXP-30).
+
+### Cảng, lúc giao hàng
+- Chỉ có cần trái, nút ngữ cảnh, và nút Từ chối (48, trên nút ngữ cảnh) khi đứng ở dock có dịch vụ. Cần phải, Dash, Phanh ẩn.
+- Chữ nút nêu đúng việc và đích: "Lấy Gel Oxy", "Giao tàu 2", "Giữ: Nén rác", "Giữ: Làm mát", "Giữ: Nạp".
+- Nạp năng lượng: giữ rồi thả trong vùng sáng. Thanh vẽ ở trên tàu nên ngón không che.
+- Bảng chẩn đoán: chạm thẳng module, ô tối thiểu 48.
+
+### Chung
+- Mỗi ngón gắn với phần tử nó đặt xuống (`pointerId`). `pointercancel`, chuyển app, xoay dọc: nhả hết và tạm dừng.
+- `touch-action: none` trên khung game, chặn cuộn, phóng và nhấn giữ hiện menu.
+- Cả hai cần đi vào cùng `input` với chuột phím (`core/input.mjs`). Có phím hoặc tay cầm thì ẩn nút chạm, chạm lại thì hiện.
+
+## 3. Bố cục màn thấp
+
+Chung: đầu màn 48 px (tên, Tally, Đóng 48 x 48), thân cuộn dọc, nút chính ghim đáy cao 48. Chữ thân 14, phụ 13 không dùng cho chữ cần đọc, tên màn 18. Bỏ thanh đáy gợi ý phím, ô phím trên nút, câu hướng dẫn lặp, ảnh trang trí.
+
+| Màn | Giữ | Bỏ | Cuộn |
+|---|---|---|---|
+| Kho | lưới ô 56 bên trái, chi tiết bên phải rộng 280, "Dùng cho" | chữ mô tả dài | lưới và chi tiết cuộn riêng |
+| Xưởng | hai thẻ Chế, Nâng cấp. Danh sách trái 240, chi tiết phải, vật liệu có/cần, số lượng − + 48 | hình trước và sau bậc (chỉ giữ một hình) | hai cột cuộn riêng, nút Chế ghim đáy |
+| Shop | danh sách, giá, đang có, nút Mua | hình lớn còn 72 px | như Xưởng |
+| Khoang (sửa) | tên, mở được gì, ba nhóm có/thiếu, nút Sửa | tranh khoang to | thân cuộn |
+| Cảng | góc trên trái: món đang có (icon 40 và số). Giữa trên: giờ. Góc trên phải: Tally, Tạm dừng. Thẻ gọi món trên tàu chữ 14 | khung menu to, gợi ý phím | không cuộn |
+| Cargo lúc bay | bảng bên phải rộng 300, kg, danh sách, Thả | mô tả | danh sách cuộn, thời gian vẫn chạy |
+| Bản đồ | tràn màn, kéo một ngón, chụm hai ngón, ba nút + − Trọn, nút Đóng | chú giải luôn mở (gom vào nút Chú giải) | không |
+| Sổ tay | mục trái 200, nội dung phải | | hai cột |
+| Thoại | dải đáy cao 132, chân dung 96, tên, câu. Chạm dải là Tiếp. Bỏ qua ở góc trên phải | che tối toàn màn đậm | câu dài thì cuộn |
+| Tạm dừng | Tiếp tục, Sổ tay, Cài đặt, Về màn mở đầu, một cột giữa 260 x 48 | dòng phím | không |
+
+Cửa khí, báo cáo buổi tối, Cài đặt, chuẩn bị bán theo cùng khuôn: một đầu, thân cuộn, nút chính ghim đáy. Cài đặt thêm "Cỡ nút" 100, 115, 130% và "Đổi bên hai cần" (đề xuất, làm ở bước 3). Đổi phím ẩn trên màn chạm.
+
+## 4. Chữ nhắc và dạy đầu game
+
+Giữ nguyên câu `tut.*`, chỉ đổi bảng tên phím (`data/chi-dan.mjs` `PHIM`, `tachChu` đã nhận bảng riêng). Ô phím vẽ thành hình nút giống trên màn.
+
+| Khóa | PC | Màn chạm |
+|---|---|---|
+| `{move}` | W A S D | Cần trái |
+| `{tool}` | Chuột trái | Cần phải |
+| `{interact}` | E | tên nút ngữ cảnh đang hiện |
+| `{dash}`, `{brake}` | Shift, Space | Dash, Phanh |
+| `{bag}` | Tab | Cargo |
+| `{map}` | M | Bản đồ nhỏ |
+| `{notebook}` | J | Sổ tay |
+| `{recall}` | F | Về trạm |
+| `{slot}` | 1 đến 4 | ô khoan |
+
+Câu viết cứng tên phím, cần bản chạm (chữ đề xuất, chưa thêm vào `strings.tsv`):
+
+| Đang là | Màn chạm |
+|---|---|
+| UI_TIP_01 | Chạm Dash để lướt, giữ Phanh để dừng |
+| UI_TIP_03 | Giữ Về trạm ở Recall Beacon để về |
+| UI_TIP_04 | Chạm Cargo xem túi, chạm bản đồ nhỏ để mở |
+| UI_SLEEP_NEXT | Chạm để chơi tiếp |
+| `hint.svc.recharge` | Giữ Nạp, thả khi thanh vào vùng sáng |
+| `lbl.diag.keys` | Chạm module có tín hiệu lạ |
+| `prompt.release` | Thả tay để hủy |
+| `MO_DAU.chan`, `lbl.need_kbm` | ẩn trên màn chạm |
+| Bảng Cách chơi (`MO_DAU.phim`) | bảng nút chạm có hình |
+| Cầm dọc | Xoay ngang máy để chơi |
+
+Ba bước dạy, mỗi bước xong bằng việc làm thật, không bằng nút OK:
+
+| Bước | Lúc | Hình và chữ | Xong khi |
+|---|---|---|---|
+| 1 Bay | vào T04 | bóng cần trái nhấp nháy, bàn tay kéo. "Đặt ngón cái trái rồi kéo để bay" | tới vòng sáng |
+| 2 Ngắm và dùng đồ | node đầu (T08) | mũi tên từ cần phải về node. "Kéo cần phải về phía quặng, giữ cho vỡ" | node vỡ |
+| 3 Nút ngữ cảnh | vật rơi đầu (T07) | nút Nhặt nhấp nháy. "Nút này đổi theo việc trước mặt" | nhặt xong |
+
+Dash và Phanh dạy ở đúng câu PC đang dạy.
+
+## 5. Nghiệm thu bước sau
+- Hai cỡ 844 x 390, 915 x 412 và cao 320: không nút nào đè nhau, đè Oxy, cảnh báo hay nhân vật.
+- Mọi vùng bấm từ 48 x 48 px thật, chữ thân từ 14 px thật.
+- Giữ cần trái, cần phải và bấm Dash cùng lúc: cả ba nhận.
+- Chuyển app lúc đang giữ cần: quay lại không trôi, game đang tạm dừng.
+- PC: không đổi hình, không đổi ngắm.
+
+Chưa biết, phải thử trên máy thật của Lead: cảm giác ngón, độ hút 0,6 có quá dễ không, chiều cao thật trong Safari.
