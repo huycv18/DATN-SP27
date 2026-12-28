@@ -28,6 +28,7 @@ Art đã dựng thử bằng đúng các đoạn này trên bản sao, chưa s�
   xamTim: '#BEB3C9', // vật cảnh
   daJonas: '#FDCCAD', // vật cảnh
   tocJonas: '#C07A62', // vật cảnh
+  kemJonas: '#FEE8DA', // vật cảnh
   longMuJonas: '#8FA9CC', // vật cảnh
 ```
 
@@ -40,6 +41,7 @@ Art đã dựng thử bằng đúng các đoạn này trên bản sao, chưa s�
     xach: { r: 5, diem: [[253, 280, 1137], [253, 262, 1135], [258, 255, 1131], [270, 254, 1123], [280, 258, 1115], [283, 270, 1112], [284, 288, 1112]] },
     san: { tam: [393, 280, 1210], co: [44, 5, 46] },
     ngua: 14,
+    quaiTram: { goc: [392, 182, 1185, 556], mau: 'kemJonas', rong: 21, day: 6, tam: [392, 330, 1180], diem: [[343, 326, 1246], [338, 305, 1236], [335, 284, 1218], [333, 267, 1190], [334, 263, 1165], [336, 270, 1135], [346, 292, 1108], [364, 322, 1090], [392, 362, 1080], [424, 403, 1085], [450, 434, 1093]] },
   },
 ```
 
@@ -60,8 +62,16 @@ Jonas không có `ongTho`, `quai`, `dayTui`, `bui`, nên `dungModel` phải bỏ
 ### Khác tranh
 
 - Khăn vai kết thúc ngang, trong tranh võng xuống ở giữa.
-- Tóc trên đỉnh là một chỏm trơn, không có ngọn tóc tua.
+- Tóc là một chỏm trơn cộng 11 ngọn nhọn (`ngon-toc0` tới `ngon-toc10`), ít ngọn hơn tranh.
 - Dây đeo và viền xanh nhòe một chút ở chỗ mặt trước chuyển sang mặt nghiêng.
+
+### Sửa sau khi GDM soi (2026-12-29)
+
+- `quaiTram`: hai quai yếm của đồ trạm là dải rời, dựng bằng `k.quai`, bên kia lấy đối xứng quanh `goc[0]`. Nét vẽ phần trên khuy đã xóa khỏi hình phủ, nên thiếu đoạn này thì Jonas không có quai.
+- Khăn vai nới rộng theo góc sau của tranh, phủ hết đầu vai.
+- `nguaTram` (Mei): ngửa đầu 14 độ ở đồ trạm để thấy mặt. Lúc ngửa phải xoay cùng nhau mọi bộ phận tên bắt đầu bằng `dau`, `chom-toc`, `ngon-toc`, `duoi-toc`, áp cho cả hai người và cả hai bộ đồ. Đồ trạm không có mũ nên trục xoay là khớp `dau`.
+- `duoi-toc0` tới `duoi-toc6` (Mei): đuôi tóc vểnh, tách rời để gắn xương nảy.
+- Bốn người cạnh nhau ở cỡ trong game: `art/C/17-demo-web/to-kiem-bon-nguoi.png`.
 
 ## Mei: đã sẵn sàng
 
@@ -96,7 +106,7 @@ Jonas không có `ongTho`, `quai`, `dayTui`, `bui`, nên `dungModel` phải bỏ
     den: { tam: [284, 338, 1186], r: 29, vanh: 'limeMei' },
     xach: { r: 3.2, diem: [[276, 312, 1180], [276, 292, 1180], [280, 286, 1183], [292, 286, 1194], [296, 292, 1197], [296, 312, 1197]] },
     san: { tam: [390.5, 254, 1223], co: [34, 4, 36] },
-    ngua: 16,
+    ngua: 16, nguaTram: 14,
   },
 ```
 
@@ -108,4 +118,4 @@ Mei có `ongTho` nhưng không có `quai`, `dayTui`, `bui`. Quai đèn dùng mà
 | Hai vòi xả | `voiP`, `voiT` như Jonas |
 | Đứng, đi, cử chỉ | Cần `KIEU.mei`, `CU_CHI.mei` (`ho-so-nhan-vat.md`: vỗ balo hai cái, nhún rồi xoay nhìn quanh) |
 
-Khác tranh: tóc không có hai lọn vểnh ở đuôi, nhìn nghiêng mặt chỉ hiện một dải hẹp phía trước, đế giày phẳng không có răng, móc khóa gấu bông in trên váy chứ không treo rời.
+Khác tranh: nhìn nghiêng mặt chỉ hiện một dải hẹp phía trước, đế giày phẳng không có răng, móc khóa gấu bông in trên váy chứ không treo rời.
