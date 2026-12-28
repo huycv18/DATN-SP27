@@ -1,6 +1,6 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el, phim } from './bo.mjs';
-import { CHU, PHIM, PHIM_CHAM } from '../data/chi-dan.mjs';
+import { CHU, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. */
@@ -11,20 +11,28 @@ export function tachChu(ma, rieng = {}) {
   });
 }
 
+/** Tên nút theo thứ đang cầm (input.kieu()). Chưa dùng gì thì theo máy: màn chạm hay bàn phím. */
+export function phimTheo(rieng, kieu, manCham, viec) {
+  const dung = kieu ?? (manCham ? 'cham' : 'phim');
+  if (dung === 'tay') return { ...rieng, ...PHIM_TAY };
+  if (dung === 'cham') return { ...rieng, ...PHIM_CHAM, interact: viec || PHIM_CHAM.interact };
+  return rieng;
+}
+
 export function taoThanh() {
   const e = el('div', 'ui-chi-dan');
   e.setAttribute('role', 'status');
   e.hidden = true;
   let cu = '';
   /** o: 'bay', 'cang' hay 'man', để thanh không đè lên thứ khác ở đáy màn. */
-  e.capNhat = (mo, o) => {
+  e.capNhat = (mo, o, kieu) => {
     e.hidden = !mo;
     if (!mo) { cu = ''; return; }
     e.dataset.o = o;
     e.classList.toggle('canh', mo.canh);
     const trang = e.ownerDocument;
-    const phimO = !trang?.documentElement?.classList.contains('cham') ? mo.phim
-      : { ...mo.phim, ...PHIM_CHAM, interact: trang.querySelector('.dt .viec:not([hidden])')?.textContent || PHIM_CHAM.interact };
+    const cham = !!trang?.documentElement?.classList.contains('cham');
+    const phimO = phimTheo(mo.phim, kieu, cham, cham ? trang.querySelector('.dt .viec:not([hidden])')?.textContent : '');
     const s = JSON.stringify([mo.ma, phimO]);
     if (s === cu) return;
     cu = s;

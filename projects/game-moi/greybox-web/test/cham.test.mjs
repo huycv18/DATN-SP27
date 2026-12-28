@@ -1,8 +1,8 @@
 // GD-151: cửa vào chung cho chuột phím, tay cầm, màn chạm (core/input.mjs) và phần chạm (ui/cham.mjs).
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, GOC } from './khung.mjs';
-import { tachChu } from '../src/ui/chi-dan.mjs';
-import { CHU, PHIM_CHAM } from '../src/data/chi-dan.mjs';
+import { tachChu, phimTheo } from '../src/ui/chi-dan.mjs';
+import { CHU, PHIM_CHAM, PHIM_TAY } from '../src/data/chi-dan.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -343,4 +343,15 @@ test('mở màn hay chuyển sang phím thì ẩn nút và nhả cần, nút ng�
     t.cham.capNhat(3);
     assert.equal(t.lop.hidden, false, 'chạm lại thì hiện');
   } finally { t.xong(); }
+});
+
+test('câu chỉ dẫn ghi nút theo thứ đang cầm, chưa dùng gì thì theo máy', () => {
+  const cau = (kieu, manCham, ma = 'tut.t04') => tachChu(ma, phimTheo({}, kieu, manCham))[0].phim;
+  assert.equal(cau('tay', false), 'Cần trái');
+  assert.equal(cau('cham', true), 'Cần trái');
+  assert.equal(cau('phim', true), 'W A S D', 'máy chạm cắm bàn phím thì ghi phím');
+  assert.equal(cau(null, false), 'W A S D');
+  assert.equal(phimTheo({ slot: '2' }, 'tay', false).slot, 'D-pad');
+  assert.equal(phimTheo({ slot: '2' }, 'phim', false).slot, '2');
+  for (const ma of Object.keys(CHU)) for (const t of tachChu(ma, phimTheo({}, 'tay', true))) if (t.phim) assert.ok(Object.values(PHIM_TAY).includes(t.phim), `${ma}: ${t.phim}`);
 });

@@ -29,6 +29,8 @@ export const CHU = {
   'tut.t26': 'Xem phần Mất để biết đã phí gì',
 };
 export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
+// Tay cầm, bố cục Xbox (core/input.mjs, ui/tay-cam.mjs). Sổ tay nằm trong menu Start.
+export const PHIM_TAY = { notebook: 'Start', move: 'Cần trái', brake: 'LT', interact: 'A', bag: 'Back', tool: 'RT', dash: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
 // Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4). {interact} lấy chữ của nút ngữ cảnh đang hiện.
 export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', brake: 'Phanh', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
 

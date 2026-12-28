@@ -88,6 +88,7 @@ async function main() {
   const laCham = laManCham(query, window, dieuKhienCham());
   const input = createInput(window, { toCanvas, canvas, cham: laCham });
   input.datHutTay(hutCua(ctx, HUT_TAY));
+  ctx.kieuNhap = input.kieu; // chỉ dẫn ghi tên nút theo thứ đang cầm
   datManCham(laCham);
   document.documentElement.classList.toggle('cham', laCham);
   if (laCham) document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';

@@ -469,7 +469,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   if (thanh) lopChung(man).goc.append(thanh);
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
-    thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : 'bay');
+    thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : 'bay', ctx.kieuNhap?.());
     if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong());
   });
 
