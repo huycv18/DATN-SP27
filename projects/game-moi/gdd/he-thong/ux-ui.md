@@ -127,7 +127,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | ID | Ba câu | Hành động chính |
 |---|---|---|
 | UI-01 | Ở: màn mở đầu. Làm: chơi tiếp, thế giới mới, xem cách chơi, cài đặt, tham gia bạn (khi có co-op). Về: thoát game. | Chơi tiếp thế giới gần nhất |
-| UI-02 | Ở: tạo thế giới mới. Làm: chọn Việt hoặc Niamh, khi co-op chạy thì thêm đặt tên và số người (MVP 1 hoặc 2, ô 3 và 4 khóa). Về: Esc về menu chính, chưa tạo gì. | Bắt đầu |
+| UI-02 | Ở: tạo thế giới mới. Làm: chọn một trong Việt, Niamh, Jonas, Mei, khi co-op chạy thì thêm đặt tên và số người (MVP 1 hoặc 2, ô 3 và 4 khóa). Về: Esc về menu chính, chưa tạo gì. | Bắt đầu |
 | UI-04 | Ở: tìm thế giới của bạn. Làm: chọn bạn hoặc nhập mã. Về: Esc về menu chính. | Vào |
 | UI-05 | Ở: cảnh tỉnh dậy hoặc cảnh người mới đến. Làm: xem, bấm một lần là bỏ qua cả cảnh. Về: tự sang trạm. | Bỏ qua |
 | UI-10 | Ở: Station Ember, cụm module một tầng quanh trung tâm kết nối. Làm: đi tới phòng theo mục tiêu, xem Kho, công thức, bản đồ và Sổ tay từ xa (LOCKED D-ST-08). Về: cửa khí để ra ngoài. | Đi tới mục tiêu hiện tại |
@@ -1246,3 +1246,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-24 | 2.14 viết lại theo giao diện mới: bố cục sang `ux-tung-man.md`, bảng màu và phông của D5. 2.1 quy tắc 8: nút chính cam Ember thay Amber. 2.10 thêm T60 đến T63 (PROPOSED) | Lead 2026-12-24, "Duyệt hướng này" |
 | 2026-12-24 | Cảng xoay chéo theo G54 mới, thay hàng máy tới dock ngang màn 1515 px. HCH-06 đổi hình ở 50% và 25% | Lead 2026-12-24 | GDM |
 | 2026-12-25 | GD-116: T50 tắt sau 1 phát thay vì 1 loạt, vì Plasma Rifle thành súng bắn tỉa (2.10) | Lead chốt dáng bảy vũ khí | gd-combat |
+| 2026-12-28 | GD-144: màn tạo thế giới chọn một trong bốn nhân vật | Lead 2026-12-28, DECISIONS | gd-character |

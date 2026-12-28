@@ -288,7 +288,7 @@ sequenceDiagram
 
 Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy camera của mình, camera không gửi qua mạng. Số px: `demo-gameplay/spec-canh-bay-ngoai.md` mục 1.
 
-34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, sau MVP là Jonas, Mei) và món đang cầm trên tay là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24 và 2026-12-25). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
+34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, Jonas, Mei) và món đang cầm trên tay là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24 và 2026-12-25). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
 35. **Camera:** Rotation (45, 45, 0) cố định, orthographic, người chơi không xoay được (LOCKED, Lead 2026-12-20).
    - Camera cách tâm nhìn 40 u dọc hướng nhìn, tức lệch (-20, +28,3, -20). Near 0,3, far 120.
    - Ở 1920 x 1080, size 5,7 (LOCKED 2026-12-25, bỏ chỉnh khung nhìn trong Cài đặt): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
@@ -596,3 +596,4 @@ Phần co-op của file này nằm ở mục 2.2 đến 2.3 (quyền, giao dịc
 | 2026-12-24 | Luật 43: cảng đặt theo trục X, Z, bỏ GameObject xoay Y 45 độ, điều kiện vừa một màn là dài cộng sâu không quá 21 u | Lead chốt xoay chéo cảng | GDM |
 | 2026-12-24 | Camera ngoài không gian, trạm và Cinder size 5,7 thay 6,5 (PROPOSED), cảng giữ 6,5, trượt theo Rifle tối đa 2 u (2.6 và các chỗ dẫn) | Lead: "nhân vật giờ lại hơi nhỏ" | gd-tech |
 | 2026-12-25 | GD-116: camera trượt theo Plasma Rifle vừa đủ thấy cuối tầm, tối đa 4 u thay 2 u (luật 35, PROPOSED) | Tầm 11 u vượt mép trên và mép dưới 8,06 u | gd-combat |
+| 2026-12-28 | GD-144: Jonas và Mei là model 3D trong MVP | Lead 2026-12-28, DECISIONS | gd-character |
