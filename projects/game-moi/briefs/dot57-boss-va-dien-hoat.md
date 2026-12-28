@@ -10,6 +10,7 @@ Việc: tái hiện trước, sửa sau. Bot trong `test/bot.mjs` thắng đư�
 
 GDM đọc `src/creature/boss.mjs` và `src/gear/index.mjs`, các hướng nghi (chưa xác nhận cái nào):
 
+0. Lead trả lời 2026-12-28: lúc đó dùng Plasma Tether, nên hướng 1 không phải nguyên nhân chính.
 1. Neo chỉ nhận sát thương từ Plasma Tether (`damage`, nhánh `source === TETHER`). Bắn bằng Plasma Rifle thì không mất máu, và câu nhắc "vỏ cứng, không tác dụng" chỉ hiện khi trúng thân, không hiện khi trúng neo. Người chơi không có cách nào biết.
 2. Luồng Tether hoặc phần tự ngắm trúng thân trước, vì thân ở giữa phòng có bán kính lớn. NEO-E nằm sau tổ nhìn từ cửa.
 3. Neo sát vách bắc và nam bị vách, sương tối hay tranh che, hoặc chỗ vẽ xúc tu không trùng chỗ trúng đạn.
