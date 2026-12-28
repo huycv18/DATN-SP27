@@ -1,6 +1,7 @@
 // Sinh vật cắt bộ phận có khớp (GD-149). Dữ liệu của Art ở anh/sinh-vat/, cách ghép ở ban-giao/art/khop-sinh-vat.md.
 // Mỗi khung cử động ghép một lần thành canvas riêng rồi đưa qua đường vẽ sprite cũ, nên viền, chớp trắng, tối đêm, lật vẫn như hình tĩnh.
 import { MAU_CANVAS } from '../ui/mau.mjs';
+import { veUon } from './uon.mjs';
 
 export const LE = 24; // px ở mật độ tấm nghỉ, chừa cho phần xoay ra ngoài khung
 export const SO_KHUNG = 12; // khung một vòng cử động
@@ -67,13 +68,16 @@ const NHIN_TRAI = { dau: [-6, -0.94, 16, 4], khucGiua: [-3, 1.03] };
 const RUT = { rangNgoai: [8, 0.84], rangTrong: [-10, 0.7], khucDuoi: [3, 1.03], khucGiua: [5, 0.96], khucPhai: [-5, 0.96], cut: 24 };
 const GAM = { rangNgoai: [0, 1.1], rangTrong: [0, 1.12], khucGiua: [-5, 1.05], khucPhai: [5, 1.05], cut: -22 };
 const NGOANH = { dau: [-14, -0.9, -6, -12], cut: [-28, 1.1], khucPhai: [6, 1.04, 6, 0], rangNgoai: [0, 1.08] };
+const RUT_NUA = { rangNgoai: [4, 0.92], rangTrong: [-5, 0.85], khucDuoi: [1.5, 1.015], khucGiua: [2.5, 0.98], khucPhai: [-2.5, 0.98], cut: 12 };
+const VOT = { rangNgoai: [0, 1.14], rangTrong: [0, 1.15], khucGiua: [-7, 1.07], khucPhai: [7, 1.07], cut: -30 };
 const P1 = {
   troi: { giay: 2.4, moc: [{}, { ...THO, dau: [-3, 1, 0, -8] }, {}, { dau: [6, 1, 8, 4], cut: 8 }] },
   troiT: { giay: 2.4, moc: [NHIN_TRAI, { ...THO, dau: [-3, -0.94, 14, -6] }, NHIN_TRAI, { dau: [-8, -0.94, 16, 8], cut: 8 }] },
-  bao: { giay: 0.24, moc: [{ ...RUT, dau: [20, 0.96, -14, 34] }, { ...RUT, dau: [18, 0.96, -12, 30] }] },
-  baoT: { giay: 0.24, moc: [{ ...RUT, dau: [-20, -0.96, 22, 34] }, { ...RUT, dau: [-18, -0.96, 21, 30] }] },
-  danh: { giay: 0.3, moc: [{ ...GAM, dau: [-24, 1, -8, -30] }, { ...GAM, dau: [-20, 1, -6, -24], rangTrong: [0, 1.04] }] },
-  danhT: { giay: 0.3, moc: [{ ...GAM, dau: [20, -1, 20, -30] }, { ...GAM, dau: [16, -1, 19, -24], rangTrong: [0, 1.04] }] },
+  // Lấy đà và đánh chạy một lần theo tiến độ của đòn (tienDo): cúi sâu dần, đánh vượt đà rồi mới về.
+  bao: { giay: 1, tienDo: true, moc: [{ ...RUT_NUA, dau: [10, 0.98, -7, 17] }, { ...RUT, dau: [20, 0.96, -14, 34] }] },
+  baoT: { giay: 1, tienDo: true, moc: [{ ...RUT_NUA, dau: [-10, -0.98, 19, 17] }, { ...RUT, dau: [-20, -0.96, 22, 34] }] },
+  danh: { giay: 0.22, tienDo: true, moc: [{ ...VOT, dau: [-28, 1.04, -10, -42] }, { ...GAM, dau: [-20, 1, -6, -24] }] },
+  danhT: { giay: 0.22, tienDo: true, moc: [{ ...VOT, dau: [26, -1.04, 22, -42] }, { ...GAM, dau: [16, -1, 19, -24] }] },
   trung: { ...motLan([NGOANH]), moc: [NGOANH, { ...NGOANH, dau: [-20, -0.9, -10, -18] }, NGOANH, NGOANH] },
   // Đổi bên đi qua dáng giữa (GDM): đầu thu bẹp và hạ thấp, mặt cũ rồi mặt mới.
   quay: { giay: 0.09, moc: [{ ...RUT, dau: [0, 0.5, 5, 26] }] },
@@ -87,15 +91,46 @@ const LAO_P2 = { than: 22, dau: -6, dot1: -16, duoi1: -26, duoi2: -28, duoi3: -2
 const MO_VO = { voT: [-6, -0.75], voP: [6, -0.8], dau: -8, c1Goc: -28, c2Goc: 18, c3Goc: 30 };
 const KHUNG = { than: -10, voT: [-10, -0.85], voP: [10, -0.9], dau: 14, dot1: 16, c1Goc: 30, c1Khuyu: 20, c2Khuyu: -14, c3Khuyu: -10, duoi1: 20, duoi2: 24, duoi3: 26 };
 const LOI = ['khoang', 'loi', 'nut1'];
+const LAO_VOT = { ...LAO_P2, than: 28, duoi1: -32, duoi2: -34, duoi3: -26, c1Goc: 50, c2Goc: 46, c3Goc: 44 };
 const P2 = {
   troi: { giay: 1.2, moc: [LEN_P2, XUONG_P2] },
-  bao: { giay: 0.24, moc: [LAY_DA, { ...LAY_DA, than: 11, duoi3: 34 }] },
-  lao: { giay: 0.3, moc: [LAO_P2, { ...LAO_P2, duoi2: -20, duoi3: -10 }] },
-  mo: { giay: 0.8, moc: [MO_VO, { ...MO_VO, c1Goc: -20, c2Goc: 10, c3Goc: 22, dau: -4 }], hien: LOI },
-  khung: { giay: 1.6, moc: [KHUNG, { ...KHUNG, duoi2: 30, duoi3: 32, dau: 16 }], hien: [...LOI, 'nut2', 'nut3'] },
+  bao: { giay: 1, tienDo: true, moc: [nua(LAY_DA), { ...LAY_DA, duoi3: 34 }] },
+  lao: { giay: 0.25, tienDo: true, moc: [LAO_VOT, LAO_P2] },
+  // Mở vỏ và khựng: đuôi và đầu đung đưa rõ để không đứng im.
+  mo: { giay: 0.9, moc: [{ ...MO_VO, duoi1: 10, duoi2: 12, duoi3: 14, dau: -14 }, { ...MO_VO, c1Goc: -20, c2Goc: 10, c3Goc: 22, duoi1: -6, duoi2: -8, duoi3: -8, dau: 0 }], hien: LOI },
+  khung: { giay: 1.2, moc: [KHUNG, { ...KHUNG, than: -4, duoi1: 12, duoi2: 14, duoi3: 16, dau: 4 }], hien: [...LOI, 'nut2', 'nut3'] },
 };
 DANG['BS-1-p1'] = P1;
 DANG['BS-1-p2'] = P2;
+
+// ---- Skitter Ray và Arc Eel: dải uốn (bộ phận tên đuôi Dai), góc từng khúc cộng dồn. Số lấy từ DANG của Art. ----
+const lat2 = (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.map((g) => -g)]));
+const song = (n, bien, pha) => Array.from({ length: n }, (_, i) => +(bien * Math.sin(2 * Math.PI * (pha - i / n))).toFixed(1));
+const boi = (bien) => [0, 0.25, 0.5, 0.75].map((pha) => ({ thanDai: song(10, bien, pha) }));
+const VAY = { vayTDai: [6, 10, 14, 12, 8], vayPDai: [-4, -8, -12, -14, -10, -6], duoiDai: [-4, -6, -6, -4, 0, 4, 6, 6] };
+const CANH_G02 = { duoiDai: [-6, 0, 10, 22, 26, 26, 26, 20], vayTDai: [10, 12, 14, 12, 8], vayPDai: [-4, -8, -12, -14, -12, -8] }; // lệch nghỉ của DL-G02-alert
+const RE_TRE = { than: -18, duoiDai: [8, 12, 14, 16, 18, 18, 14, 10], vayTDai: [4, 6, 6, 4, 2] };
+DANG['DL-G02'] = {
+  troi: { giay: 1.6, moc: [{}, VAY, {}, lat2(VAY)] },
+  canhGiac: { giay: 0.9, moc: [CANH_G02, { ...CANH_G02, vayTDai: [4, 6, 8, 8, 4], vayPDai: [0, -2, -4, -6, -6, -4] }] },
+  hoang: { giay: 0.35, moc: [{ ...RE_TRE, ...VAY, duoiDai: RE_TRE.duoiDai }, { ...RE_TRE, ...lat2(VAY), duoiDai: RE_TRE.duoiDai }] },
+  trung: motLan({ than: 14, vayTDai: [-8, -14, -18, -16, -10], vayPDai: [6, 10, 16, 18, 14, 10], duoiDai: [-8, -14, -18, -20, -18, -12, -6, 0] }),
+  te: { giay: 1, moc: [{ duoiDai: [8, 14, 20, 24, 26, 24, 20, 12], vayTDai: [-4, -8, -10, -10, -8], vayPDai: [3, 6, 9, 10, 8, 6] }] },
+};
+// Arc Eel: nghi là 1 lúc cuộn chữ S như tranh, 0 lúc duỗi thẳng để bơi và phóng.
+const CAM_DIEN = { mau: MAU_CANVAS.canhDon, bo: ['dau', 'ham'] };
+DANG['DL-G05'] = {
+  troi: { giay: 2.2, moc: boi(4) },
+  canhGiac: { giay: 1.2, moc: boi(6) },
+  hoang: { giay: 0.6, nghi: 0, moc: [{ thanDai: [-14, -8, 10, 24, 20, -4, -26, -26, -4, 22] }, { thanDai: [14, 10, -8, -24, -22, 2, 24, 28, 8, -20] }] },
+  bao: { giay: 0.3, nghi: 0, moc: [{ thanDai: [4, 24, 40, 42, 44, 46, 48, 52, 56, 56], ham: -20, dau: -6 }], to: CAM_DIEN },
+  danh: { giay: 0.3, nghi: 0, moc: [{ ham: -26, vayNguc: 20, thanDai: [2, 2, -2, -3, 2, 3, 2, -3, -3, 3] }], to: CAM_DIEN },
+  trung: { ...motLan({ thanDai: [30, 28, -10, -34, -30, 10, 30, 30, -10, -20] }), nghi: 0 },
+  te: { giay: 1, nghi: 0, moc: [{ thanDai: [10, 14, 8, -8, -16, -12, 4, 14, 16, 10] }] },
+};
+/** Con nào ghép thẳng mỗi khung (hình quá dài để giữ khung sẵn) và phần nới quanh khung, px theo mật độ của rig. */
+export const LE_RIENG = { 'DL-G05': [440, 130] };
+
 
 /** Tấm khớp và dáng của Scrapmaw. trai: đang quay sang trái màn hình. trung: neo vừa bị bắn. */
 export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity } = {}) {
@@ -115,16 +150,84 @@ export function gocKhung({ moc }, i) {
   const b = moc[(Math.floor(t) + 1) % moc.length];
   const k = (1 - Math.cos((t % 1) * Math.PI)) / 2;
   return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((ten) => {
+    if (ten.endsWith('Dai')) { // dải uốn: danh sách góc từng khúc
+      const [p, q] = [a[ten] ?? [], b[ten] ?? []];
+      return [ten, Array.from({ length: Math.max(p.length, q.length) }, (_, n) => (p[n] ?? 0) + ((q[n] ?? 0) - (p[n] ?? 0)) * k)];
+    }
     const y = doc(b[ten]);
     return [ten, doc(a[ten]).map((x, n) => x + (y[n] - x) * k)];
   }));
+}
+
+/** Góc mọi bộ phận của một dáng ở pha (số vòng, hoặc tiến độ 0 tới 1 với dáng tienDo). nghiDai: phần dáng nghỉ của dải uốn. */
+export function gocCua(ma, dang, pha) {
+  const d = DANG[ma][dang];
+  const vong = d.tienDo ? Math.min(1, Math.max(0, pha)) * (1 - 1 / d.moc.length) : d.motLan ? Math.min(0.999, Math.max(0, pha)) : ((pha % 1) + 1) % 1;
+  return { ...gocKhung(d, vong * SO_KHUNG), nghiDai: [d.nghi ?? 1] };
+}
+
+// ---- Nối dáng (Art, GDM): đổi dáng thì trộn từ góc đang vẽ sang dáng mới, không nhảy trong một khung. ----
+export function giayNoi(tu, toi) {
+  if (toi === 'trung') return 0.04;
+  if (toi.startsWith('bao')) return 0.12;
+  if (toi.startsWith('danh') || toi === 'lao') return 0.05;
+  if (toi === 'mo') return 0.18;
+  if (tu === 'mo') return 0.12;
+  if (toi === 'khung') return 0.2;
+  if (toi.startsWith('quay')) return 0.08;
+  if (tu.startsWith('danh') || tu === 'lao') return 0.25;
+  return 0.15;
+}
+
+/** Trộn hai bộ góc. Độ co đổi dấu (đầu quay mặt) thì nhảy thẳng cho khỏi bẹp, riêng vỏ đi qua 0 vì lật quanh bản lề. */
+export function tron(a, b, k) {
+  return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((ten) => {
+    if (ten.endsWith('Dai')) {
+      const [p, q] = [a[ten] ?? [], b[ten] ?? []];
+      return [ten, Array.from({ length: Math.max(p.length, q.length) }, (_, n) => (p[n] ?? 0) + ((q[n] ?? 0) - (p[n] ?? 0)) * k)];
+    }
+    const [p, q] = [a[ten] ?? [0, 1, 0, 0], b[ten] ?? [0, 1, 0, 0]];
+    return [ten, p.map((x, n) => (n === 1 && x * q[n] < 0 && !ten.startsWith('vo') ? q[n] : x + (q[n] - x) * k))];
+  }));
+}
+
+/**
+ * Gọi mỗi khung cho một con, nho là trạng thái riêng của nó. Trả bộ góc đã trộn khi đang đổi dáng, null khi đã vào dáng.
+ * nho.hien: bộ phận ẩn cần hiện, trong lúc trộn thì gồm cả của dáng cũ (lõi chỉ ẩn khi vỏ khép xong).
+ */
+export function noiDang(nho, ma, dang, pha, time) {
+  if (nho.dang !== undefined && (nho.dang !== dang || nho.ma !== ma)) {
+    nho.tu = nho.ma === ma ? (nho.ve ?? gocCua(nho.ma, nho.dang, nho.pha)) : null; // đổi tấm khớp thì không trộn được
+    nho.hienTu = nho.tu ? (nho.hien ?? []) : [];
+    nho.luc = time;
+    nho.giay = giayNoi(nho.dang, dang);
+  }
+  Object.assign(nho, { ma, dang, pha, hien: DANG[ma][dang].hien });
+  const k = nho.tu ? Math.max(0, Math.min(1, (time - nho.luc) / nho.giay)) : 1;
+  if (k >= 1) { nho.tu = null; nho.ve = null; return null; }
+  nho.hien = [...new Set([...nho.hienTu, ...(nho.hien ?? [])])];
+  nho.ve = tron(nho.tu, gocCua(ma, dang, pha), k * k * (3 - 2 * k));
+  return nho.ve;
+}
+
+/** Cộng chồng lên dáng của Scrapmaw: thở không bao giờ dừng, run ở cuối lúc lấy đà, đuôi vẫy lúc lao. tho, vay: -1 tới 1, rung: độ. */
+export function themGoc(goc, ma, { tho = 0, rung = 0, vay = 0 }) {
+  const cong = (ten, n, x) => { const v = goc[ten] ?? [0, 1, 0, 0]; goc[ten] = v.map((g, i) => (i !== n ? g : n === 1 ? g * (1 + x) : g + x)); };
+  if (ma === 'BS-1-p1') {
+    cong('khucGiua', 1, 0.022 * tho); cong('khucPhai', 1, 0.016 * tho); cong('dau', 3, -4 * tho); cong('dau', 0, rung);
+  } else {
+    for (const [ten, t, v] of [['duoi1', 2, 4], ['duoi2', 3, 5], ['duoi3', 4, 6]]) cong(ten, 0, t * tho + v * vay);
+    cong('dau', 0, rung);
+    cong('than', 1, 0.012 * tho);
+  }
+  return goc;
 }
 
 /**
  * Vẽ các bộ phận vào c, gốc tọa độ là góc trên trái của khung (mật độ của rig). Cùng phép ghép với rap() trong cat.py.
  * Có ảnh viền thì vẽ hết viền trước rồi mới vẽ ảnh thường. nhuom(b) trả hình thay thế cho bộ phận bị đổi màu, hoặc null.
  */
-export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [], sang = 0 } = {}) { // sang: độ sáng cộng thêm của lõi
+export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [], sang = 0, nghi = 1 } = {}) { // sang: độ sáng cộng thêm của lõi. nghi: phần dáng nghỉ của dải uốn
   const ten = new Map(rig.boPhan.map((b) => [b.ten, b]));
   const bien = (b) => {
     if (b.cha) bien(ten.get(b.cha));
@@ -143,6 +246,12 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
       const [x, y, w, h] = b.o;
       const thay = lop === anh && nhuom?.(b);
       c.save();
+      if (b.doan) { // dải uốn: chỉ theo bộ phận cha, góc từng khúc do veUon tính
+        if (b.cha) bien(ten.get(b.cha));
+        veUon(c, b, lop, goc[b.ten], nghi);
+        c.restore();
+        continue;
+      }
       bien(b);
       if (thay) c.drawImage(thay, b.dat[0], b.dat[1]);
       else c.drawImage(lop, x, y, w, h, b.dat[0], b.dat[1], w, h);
@@ -174,38 +283,46 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
     return cv;
   };
   const songCu = new WeakMap(); // mục hình -> canvas ghép lại mỗi khung
-  const noi = (box, rong, le) => {
-    const x = ((box.x1 - box.x0) / rong) * le;
-    return { x0: box.x0 - x, x1: box.x1 + x, y0: box.y0 - x, y1: box.y1 + x };
+  const mauCu = new WeakMap(); // mục hình -> bộ phận đã phủ màu báo đòn, ghép mỗi khung thì không tô lại
+  const nhuomCu = (entry, dang, to) => {
+    const nho = mauCu.get(entry) ?? mauCu.set(entry, new Map()).get(entry);
+    const tao = toMau(entry.khopAnh, to);
+    return (b) => { const khoa = `${dang}|${b.ten}`; if (!nho.has(khoa)) nho.set(khoa, tao(b)); return nho.get(khoa); };
   };
   return {
-    /** Scrapmaw chỉ có một con và hình lớn: ghép thẳng mỗi khung, mượt liên tục, không tốn bộ nhớ cho khung sẵn. */
-    song(entry, ma, dang, pha, box, sang) {
+    /** Hình lớn: ghép thẳng mỗi khung, mượt liên tục, không tốn bộ nhớ cho khung sẵn. khoa: mỗi con một canvas. */
+    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien } = {}) {
       const d = DANG[ma][dang];
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
       const w = rig.khung.w * tiLe;
-      let canvas = songCu.get(entry);
+      const [lx, ly] = LE_RIENG[ma]?.map((v) => Math.round(v * tiLe)) ?? (ma.startsWith('BS-1') ? [LE_TRUM, LE_TRUM] : [LE, LE]);
+      if (!songCu.has(entry)) songCu.set(entry, new Map());
+      let canvas = songCu.get(entry).get(khoa);
       if (!canvas) {
-        canvas = makeCanvas(Math.round(w) + LE_TRUM * 2, Math.round(rig.khung.h * tiLe) + LE_TRUM * 2);
+        canvas = makeCanvas(Math.round(w) + lx * 2, Math.round(rig.khung.h * tiLe) + ly * 2);
         canvas.song = true; // dan.mjs: hình đổi từng khung, đừng lấy viền hay bản tối đã nhớ
-        songCu.set(entry, canvas);
+        songCu.get(entry).set(khoa, canvas);
       }
       const c = canvas.getContext('2d');
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, canvas.width, canvas.height);
       c.imageSmoothingQuality = 'high';
-      c.translate(LE_TRUM, LE_TRUM);
+      c.translate(lx, ly);
       c.scale(tiLe, tiLe);
-      const vong = d.motLan ? Math.min(0.999, Math.max(0, pha)) : ((pha % 1) + 1) % 1;
-      ghepKhop(c, rig, entry.khopAnh, gocKhung(d, vong * SO_KHUNG), { hien: d.hien, sang });
-      return { img: canvas, box: noi(box, w, LE_TRUM) };
+      const g = goc ?? gocCua(ma, dang, pha);
+      ghepKhop(c, rig, entry.khopAnh, g, { hien: hien ?? d.hien, sang, nghi: g.nghiDai?.[0], vien: entry.khopVien, nhuom: d.to && nhuomCu(entry, dang, d.to) });
+      const k = (box.x1 - box.x0) / w;
+      return { img: canvas, box: { x0: box.x0 - lx * k, x1: box.x1 + lx * k, y0: box.y0 - ly * k, y1: box.y1 + ly * k } };
     },
+    /** Bỏ canvas riêng của một con đã trộn xong. */
+    bo(entry, khoa) { songCu.get(entry)?.delete(khoa); },
     /** Khung đang tới của một con và khung vẽ đã nới đều bốn phía theo LE. pha đếm theo số vòng. */
     khung(entry, ma, dang, pha, box) {
       const d = DANG[ma][dang];
       const vong = d.motLan ? Math.min(0.999, Math.max(0, pha)) : ((pha % 1) + 1) % 1;
-      const i = d.moc.length > 1 ? Math.floor(vong * SO_KHUNG) : 0;
+      const n = Math.min(32, Math.max(SO_KHUNG, Math.round(d.giay * 24))); // vòng dài thì nhiều khung hơn cho khỏi khựng
+      const i = d.moc.length > 1 ? Math.floor(vong * n) : 0;
       if (!ma_.has(entry)) ma_.set(entry, soMuc += 1);
       const khoa = `${ma_.get(entry)}|${dang}|${i}`;
       let canvas = kho.get(khoa);
@@ -219,7 +336,7 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
         c.imageSmoothingQuality = 'high';
         c.translate(LE, LE);
         c.scale(tiLe, tiLe);
-        ghepKhop(c, rig, entry.khopAnh, gocKhung(d, i), { vien: entry.khopVien, nhuom: d.to && toMau(entry.khopAnh, d.to) });
+        ghepKhop(c, rig, entry.khopAnh, gocKhung(d, (i * SO_KHUNG) / n), { vien: entry.khopVien, nhuom: d.to && toMau(entry.khopAnh, d.to), nghi: d.nghi });
         byte += canvas.width * canvas.height * 4;
       }
       kho.set(khoa, canvas);

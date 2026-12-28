@@ -50,7 +50,7 @@ for (const ten of Object.keys(images)) {
   if (/^TOL-\d+_(kim|dia|than)$/.test(ten)) use[ten] = [ten]; // hình rời: kim Stasis Gun, đĩa và thân Salvage Cutter
 }
 // Sinh vật cắt bộ phận có khớp (GD-149): tấm nghỉ mang bảng khớp ở sinh-vat/, dáng nào đã ghép từ bộ phận thì bỏ tấm cũ của dáng đó.
-for (const [ma, tam, bo] of [['DL-G01', 'drift', ['alert', 'flee', 'stasis']], ['DL-G04', 'drift', ['alert', 'flee', 'attack', 'stasis']], ['BS-1', 'p1', []], ['BS-1', 'p2', []]]) {
+for (const [ma, tam, bo] of [['DL-G01', 'drift', ['alert', 'flee', 'stasis']], ['DL-G04', 'drift', ['alert', 'flee', 'attack', 'stasis']], ['DL-G02', 'drift', ['alert', 'flee', 'stasis']], ['DL-G05', 'drift', ['alert', 'flee', 'attack', 'stasis', 'attack2']], ['BS-1', 'p1', []], ['BS-1', 'p2', []]]) {
   const khop = `sinh-vat/${ma === 'BS-1' ? `${ma}-${tam}` : ma}.json`;
   const ten = `${ma}_${tam}`;
   if (!images[ten] || !existsSync(join(ANH, khop))) continue;

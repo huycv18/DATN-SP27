@@ -26,7 +26,7 @@ import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls, mauNoc } from './than.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { createPhong, dangBoss, nutNeo } from './phong.mjs';
-import { createCanh } from './canh.mjs';
+import { createCanh, dungTruoc } from './canh.mjs';
 import { createCuon, SO_DAI } from './cuon.mjs';
 import { createPhu, laLon, nong } from './nong.mjs';
 import { hang } from '../core/hang-cho.mjs';
@@ -37,7 +37,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
-import { createKhop, dangKhop, dangTrum, DANG } from './khop.mjs';
+import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, LE_RIENG } from './khop.mjs';
 import { DON_TAY, daiTay, daiTrongPhong, veTay } from './tay.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
@@ -106,8 +106,9 @@ function decoOf(map, hazards, deco) {
     if (h.startX === undefined) continue;
     const kind = hazardKind(h);
     if (kind === 'H02') {
-      deco('H02:end', `${h.id}:a`, h.startX, h.startZ);
-      deco('H02:end', `${h.id}:b`, h.endX, h.endZ);
+      const tat = h.off ? { toi: 0.8 } : {};
+      deco('H02:end', `${h.id}:a`, h.startX, h.startZ, 0.4, 1, tat);
+      deco('H02:end', `${h.id}:b`, h.endX, h.endZ, 0.4, 1, tat);
     } else if (kind === 'H03') {
       const goc = Math.round((Math.atan2(h.endZ - h.startZ, h.endX - h.startX) * 180) / Math.PI / 45) * 45;
       deco(`H03:${(goc + 360) % 360}`, h.id, h.startX, h.startZ, 0.7);
@@ -239,7 +240,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
       let hinh = toi && nap ? daToi(entry.img) : entry.img;
-      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture, song.khop.sang));
+      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture, song.khop));
       if (song?.khop) box = union(block, picture);
       if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
@@ -277,6 +278,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
+  const noiCu = new Map(); // id sinh vật -> trạng thái nối dáng
+  // Giờ lấy đà của từng đòn (bảng của Dev 3, GD-148): view đòn không mang theo.
+  const GIAY_BAO = { scrapmaw_stab: 1, scrapmaw_sweep_near: 1.3, scrapmaw_whip: 1.1, scrapmaw_charge_long: 1, scrapmaw_charge_repeat: 1, scrapmaw_tail: 1 };
   let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
@@ -678,13 +682,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   // Hình Scrapmaw và vùng báo đòn to hơn phòng: cắt theo lòng phòng của con vật, để không thò ra ngoài vách.
-  // cao: phần dựng đứng được giữ lại phía trên sàn, 0 là chỉ mặt sàn.
-  function trongPhong(cam, o, cao, draw) {
+  // cao: phần dựng đứng được giữ lại phía trên sàn, 0 là chỉ mặt sàn. lo: nới hai cạnh phía trước cho càng, đuôi của thân trùm.
+  function trongPhong(cam, o, cao, draw, lo = 0) {
     const z = isCinder(ctx.map) && o ? ctx.map.zones?.find((v) => o.x >= v.minX && o.x <= v.maxX && o.z >= v.minZ && o.z <= v.maxZ) : null;
     if (!z) { draw(); return; }
     const at = (x, y, h) => { const p = cam.toScreen(x, y, h); return [p.x, p.y]; };
     g.save();
-    path(g, [at(z.minX, z.minZ, 0), at(z.maxX, z.minZ, 0), at(z.maxX, z.minZ, cao), at(z.maxX, z.maxZ, cao), at(z.minX, z.maxZ, cao), at(z.minX, z.maxZ, 0)]);
+    const [x0, z0] = [z.minX - lo, z.minZ - lo];
+    path(g, [at(x0, z0, 0), at(z.maxX, z0, 0), at(z.maxX, z0, cao), at(z.maxX, z.maxZ, cao), at(x0, z.maxZ, cao), at(x0, z.maxZ, 0)]);
     g.clip();
     draw();
     g.restore();
@@ -832,8 +837,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0) { trumTrai = ben < 0; quayLuc = time; }
         const tu = time - neoLuc;
         const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc });
-        const { giay, motLan } = DANG[ma][d];
-        song.khop = { trum: true, ma, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay };
+        const { giay, motLan, tienDo } = DANG[ma][d];
+        const giam = giamChuyenDong();
+        // Lấy đà và đánh chạy theo giờ của đòn, dáng khác theo đồng hồ chung. Giảm chuyển động vẫn giữ lấy đà và đánh vì đó là thông tin né.
+        const pha = tienDo && a ? a.t / (d.startsWith('bao') ? (GIAY_BAO[a.name] ?? 1) : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
+        const nho = noiCu.get(cr.id) ?? noiCu.set(cr.id, {}).get(cr.id);
+        const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
+        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: d.startsWith('bao') && pha > 2 / 3 ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : 0 });
+        song.khop = { trum: true, ma, dang: d, pha, goc: goc1, hien: nho.hien };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
           const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
@@ -844,7 +855,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);
         const { giay, motLan } = DANG[cr.speciesId][d];
         // Giảm chuyển động thì đứng ở khung đầu của dáng. Trúng đòn đếm từ lúc trúng, không theo đồng hồ chung.
-        song.khop = { ma: cr.speciesId, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id) };
+        const pha = giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id);
+        const nho = noiCu.get(cr.id) ?? noiCu.set(cr.id, {}).get(cr.id);
+        const goc = noiDang(nho, cr.speciesId, d, pha, time);
+        // Đang đổi dáng hoặc hình quá lớn thì ghép thẳng mỗi khung, còn lại lấy khung sẵn.
+        song.khop = { ma: cr.speciesId, dang: d, pha, goc, hien: nho.hien, khoa: cr.id, trum: !!goc || !!LE_RIENG[cr.speciesId] };
+        if (!song.khop.trum) khopVe.bo(rig, cr.id);
       }
       const look = dress(cam, keys, {
         x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: !rig ? dang : cr.part !== 'body' ? null : ctx.boss.state === 'p2' ? 'p2' : 'p1',
@@ -853,8 +869,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       });
       const tay = cr.part === 'body' && look.image ? tayCua(cam, cr) : null;
       const veThan = tay ? () => { if (tay.sau) tay.ve(); look.draw(); if (!tay.sau) tay.ve(); } : look.draw;
-      const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan) : look.draw;
-      add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true });
+      const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan, 3) : look.draw;
+      add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true, trum: cr.part === 'body' && !!look.image });
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -865,7 +881,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const picture = spriteBox(entry, ...basePoint(x, z, 0, P), 1);
       if (laLon(entry.img) && sapVao(picture) && painter.cho(entry.img, picture) && visible(picture)) vatCho++;
       const nhip = key === 'corridor:buoy' && troiCua('buoy', id, x, z); // phao trôi, dấu hiệu và miệng ống đứng yên
-      add(around(x, z, r), h, () => painter.sprite(cam, entry.img, picture, 1, false, nhip ? { nhip } : undefined), { box: picture, sang: key === 'corridor:buoy', ...extra });
+      const veCoc = () => painter.sprite(cam, entry.img, picture, 1, false, nhip ? { nhip } : undefined);
+      add(around(x, z, r), h, extra.toi ? dim(veCoc, extra.toi) : veCoc, { box: picture, sang: key === 'corridor:buoy', ...extra }); // toi: cọc cáp mất điện (GD-148)
     };
     decoOf(map, hazards, deco);
     // Phòng Cinder: vách, trụ, cánh cửa của Art thay khối vách, xếp trước sau cùng người.
@@ -915,7 +932,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       s.khung = { khoa: doiHinh, box: look.box, anh: laLon(look.anh) ? look.anh : null, tranh: look.tranh };
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
-      add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true });
+      add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true, ...(s.id === 'CINDER:CORE' && { theoHinh: true, con: 0.45 }) });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
       }
@@ -1077,7 +1094,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     for (let i = order.indexOf(self) + 1; i < order.length; i++) {
       const it = order[i];
       if (!it.solid || it.h <= 0.5) continue;
-      const shape = hull([...screenPoly(cam, it.poly, 0), ...screenPoly(cam, it.poly, it.h)]);
+      const o = cam.toScreen(0, 0, 0); const k = cam.scale(); const b = it.box; // theoHinh: xét theo khung hình, không theo khối (GD-148)
+      const shape = it.theoHinh ? [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]].map(([x, y]) => [o.x + x * k, o.y + y * k]) : hull([...screenPoly(cam, it.poly, 0), ...screenPoly(cam, it.poly, it.h)]);
       if (probes.some((p) => pointInPoly(p.x, p.y, shape))) out.add(it);
     }
     return out;
@@ -1153,6 +1171,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.restore();
   }
 
+  // Scrapmaw trôi trên sàn: vách thấp phía trước phòng vẽ trước nó, để càng và đuôi không chìm sau vách (Art, GDM).
+  function truocVach(order) {
+    const t = order.find((it) => it.trum);
+    if (!t || !isCinder(ctx.map)) return;
+    const [x, z] = [0, 1].map((i) => t.poly.reduce((a, p) => a + p[i], 0) / t.poly.length);
+    const zone = ctx.map.zones?.find((v) => x >= v.minX && x <= v.maxX && z >= v.minZ && z <= v.maxZ);
+    if (!zone) return;
+    const vach = order.slice(order.indexOf(t) + 1).filter((it) => it.phong && dungTruoc(it.poly, zone, P));
+    for (const v of vach) order.splice(order.indexOf(v), 1);
+    order.splice(order.indexOf(t), 0, ...vach);
+  }
+
   function drawScene(order, hidden, cam, pl, dt, noiSang) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const k = cam.scale();
@@ -1178,7 +1208,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       n.save();
       n.scale(W / 2, H / 2);
       const mat = n.createRadialGradient(1, 1, 0, 1, 1, 1);
-      const ro = (1 - LO.con) * fade;
+      const ro = (1 - (it.con ?? LO.con)) * fade;
       for (const [cho, muc] of [[0, 1], [1 - LO.tan / LO.rx, 1], [1 - LO.tan / LO.rx / 2, 0.5], [1, 0]]) mat.addColorStop(cho, `rgba(0,0,0,${(ro * muc).toFixed(3)})`); // vật cảnh
       n.fillStyle = mat;
       n.fillRect(0, 0, 2, 2);
@@ -1504,6 +1534,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
 
       const order = sortScene(items, P);
+      truocVach(order);
       const hidden = occluders(order, self, cam, pl);
       anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang));
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));

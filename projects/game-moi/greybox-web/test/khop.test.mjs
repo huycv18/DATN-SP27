@@ -1,7 +1,7 @@
 // Sinh vật cắt bộ phận có khớp (GD-149).
 import { readFileSync, existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { DANG, LE, SO_KHUNG, createKhop, dangKhop, dangTrum, ghepKhop, gocKhung } from '../src/render/khop.mjs';
+import { DANG, LE, SO_KHUNG, createKhop, dangKhop, dangTrum, ghepKhop, gocCua, gocKhung, noiDang, themGoc, tron } from '../src/render/khop.mjs';
 import { readImage } from '../src/render/anh.mjs';
 
 const WEB = new URL('../', import.meta.url);
@@ -21,9 +21,15 @@ test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch g�
     const bp = new Map(rig.boPhan.map((b) => [b.ten, b]));
     for (const [dang, d] of Object.entries(ds)) {
       for (let i = 0; i < SO_KHUNG; i++) {
-        for (const [ten, [goc, co]] of Object.entries(gocKhung(d, i))) {
+        for (const [ten, so] of Object.entries(gocKhung(d, i))) {
           const b = bp.get(ten);
           assert.ok(b, `${ma} ${dang}: không có ${ten}`);
+          if (b.doan) { // dải uốn: mỗi khúc một góc
+            assert.equal(so.length, b.doan, `${ma} ${dang} ${ten}`);
+            for (const g of so) assert.ok(g >= b.goc[0] - 8 && g <= b.goc[1] + 8, `${ma} ${dang} ${ten}: ${g}`);
+            continue;
+          }
+          const [goc, co] = so;
           assert.ok(goc >= b.goc[0] - 8 && goc <= b.goc[1] + 8, `${ma} ${dang} ${ten}: ${goc}`);
           const c = Math.abs(co); // co âm là lật: đầu và vỏ Scrapmaw
           assert.ok(c >= 0.42 - 1e-9 && c <= 1.15 + 1e-9, `${ma} ${dang} ${ten}: co ${co}`);
@@ -102,4 +108,24 @@ test('khớp Scrapmaw: dáng theo pha, hướng và đòn. Lõi chỉ hiện khi
     const rig = rigCua(ma);
     for (const [dang, d] of Object.entries(DANG[ma])) for (const ten of d.hien ?? []) assert.ok(rig.boPhan.find((b) => b.ten === ten)?.an, `${dang} ${ten}`);
   }
+});
+
+test('nối dáng: bắt đầu từ góc đang vẽ, hết giờ mới vào dáng mới, lõi còn hiện tới khi vỏ khép xong', () => {
+  const nho = {};
+  assert.equal(noiDang(nho, 'BS-1-p2', 'mo', 0, 0), null);
+  const dau = noiDang(nho, 'BS-1-p2', 'troi', 0, 1);
+  assert.deepEqual(dau.voT, gocCua('BS-1-p2', 'mo', 0).voT);
+  assert.ok(nho.hien.includes('loi'));
+  const giua = noiDang(nho, 'BS-1-p2', 'troi', 0, 1.06).voT[1];
+  assert.ok(giua > -0.75 && giua < 1, `vỏ đi qua giữa: ${giua}`);
+  assert.equal(noiDang(nho, 'BS-1-p2', 'troi', 0, 1.2), null);
+  assert.ok(!nho.hien?.includes('loi'));
+});
+
+test('nối dáng: đầu quay mặt thì độ co nhảy thẳng, góc vẫn trộn. Lấy đà cúi sâu dần, thở cộng lên mọi dáng', () => {
+  const [a, b] = [{ dau: [0, 1, 0, 0] }, { dau: [10, -1, 0, 0] }];
+  assert.deepEqual(tron(a, b, 0.5).dau, [5, -1, 0, 0]);
+  const y = [0, 0.5, 1].map((p) => gocCua('BS-1-p1', 'bao', p).dau[3]);
+  assert.ok(y[0] < y[1] && y[1] < y[2], y.join());
+  assert.notEqual(themGoc(gocCua('BS-1-p1', 'bao', 1), 'BS-1-p1', { tho: 1 }).dau[3], y[2]);
 });

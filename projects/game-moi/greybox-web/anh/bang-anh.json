@@ -1192,41 +1192,12 @@
   "DL-G02_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G02_drift.webp",
+   "khop": "sinh-vat/DL-G02.json",
    "pxPerU": 216,
    "anchorUp": 130,
    "base": {
     "r": 0.5
    }
-  },
-  "DL-G02_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "alert"
-  },
-  "DL-G02_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_flee.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "flee"
-  },
-  "DL-G02_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G02_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 130,
-   "base": {
-    "r": 0.5
-   },
-   "state": "stasis"
   },
   "DL-G02_dead": {
    "type": "sprite",
@@ -1261,51 +1232,12 @@
   "DL-G05_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G05_drift.webp",
+   "khop": "sinh-vat/DL-G05.json",
    "pxPerU": 216,
    "anchorUp": 168,
    "base": {
     "r": 0.7
    }
-  },
-  "DL-G05_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "alert"
-  },
-  "DL-G05_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "flee"
-  },
-  "DL-G05_attack": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_attack.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "attack"
-  },
-  "DL-G05_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "stasis"
   },
   "DL-G05_dead": {
    "type": "sprite",
@@ -1316,16 +1248,6 @@
     "r": 0.7
    },
    "state": "dead"
-  },
-  "DL-G05_attack2": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G05_attack2.webp",
-   "pxPerU": 216,
-   "anchorUp": 168,
-   "base": {
-    "r": 0.7
-   },
-   "state": "attack2"
   },
   "BS-1_p1": {
    "type": "sprite",
@@ -34140,9 +34062,6 @@
   ],
   "DL-G02": [
    "DL-G02_drift",
-   "DL-G02_alert",
-   "DL-G02_flee",
-   "DL-G02_stasis",
    "DL-G02_dead"
   ],
   "DL-G04": [
@@ -34151,12 +34070,7 @@
   ],
   "DL-G05": [
    "DL-G05_drift",
-   "DL-G05_alert",
-   "DL-G05_flee",
-   "DL-G05_attack",
-   "DL-G05_stasis",
-   "DL-G05_dead",
-   "DL-G05_attack2"
+   "DL-G05_dead"
   ],
   "room:C1": [
    "C1|ngoai|050|Vỏ tàu quanh phòng",
