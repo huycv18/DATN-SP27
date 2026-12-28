@@ -17,7 +17,7 @@ export async function moEdge(rong = 1280, cao = 900, them = []) {
   const cong = await new Promise((xong) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => xong(port)); }); });
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  const p = spawn(exe, ['--headless=new', `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, `--window-size=${rong},${cao}`, '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', '--no-first-run', ...them, 'about:blank'], { stdio: 'ignore', env });
+  const p = spawn(exe, ['--headless=new', '--disable-extensions', '--disable-sync', `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, `--window-size=${rong},${cao}`, '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion', '--no-first-run', ...them, 'about:blank'], { stdio: 'ignore', env });
   let trang;
   for (let i = 0; i < 50 && !trang; i++) {
     await ngu(300);

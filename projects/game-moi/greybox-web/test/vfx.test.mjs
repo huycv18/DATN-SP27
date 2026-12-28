@@ -1,4 +1,5 @@
 // Hiệu ứng chạy bằng bảng (GD-121): bảng đúng luật, đạn vẽ đúng khung trúng, kho hạt không tràn.
+import { GIAY_LOI_VO } from '../src/render/khop.mjs';
 import { test, assert, gan, busGia } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { docCsv } from '../src/data/chuong-1.mjs';
@@ -312,6 +313,8 @@ test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo
   assert.equal(lenh('fill'), 0);
   Object.assign(boss, { state: 'dead' });
   lenh('fill');
+  assert.ok(lenh('fill') < 20, 'thân chưa gục thì mảnh chưa bung');
+  for (let i = 0; i < GIAY_LOI_VO * 50; i++) lenh('fill');
   assert.ok(lenh('fill') > 20, 'lõi vỡ');
   for (let i = 0; i < 100; i++) lenh('fill');
   assert.equal(lenh('fill'), 0, 'tàn hết');
