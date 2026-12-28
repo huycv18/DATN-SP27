@@ -1,0 +1,14 @@
+{
+  "home": ["tam-concept/nen/*", "ui/tranh/the-tram.webp", "ui/tranh/dung-*"],
+  "nguoi-tram": ["tam-concept/chan-dung/*", "tam-concept/E/tikko*", "nhan-vat/ingrid*", "nhan-vat/linh*"],
+  "viet": ["nhan-vat/viet-*"],
+  "niamh": ["nhan-vat/niamh-*"],
+  "jonas": ["nhan-vat/jonas-*"],
+  "mei": ["nhan-vat/mei-*"],
+  "tranh-man": ["ui/tranh/*", "tam-concept/D/KH*"],
+  "cang": ["tam-concept/E/*"],
+  "scrapmaw": ["tam-concept/D/BS-1*", "tam-concept/D/CORE*", "sinh-vat/BS-1*"],
+  "sinh-vat": ["tam-concept/C/*", "sinh-vat/*"],
+  "vat-roi": ["tam-concept/B/*", "tam-concept/D/POD*"],
+  "ngoai-troi": ["tam-concept/A/*", "ENV-*", "VL-*", "L2-*", "troi-*", "ngach-*", "plug*"]
+}

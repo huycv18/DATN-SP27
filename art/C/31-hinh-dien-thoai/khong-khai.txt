@@ -1,0 +1,141 @@
+# 138 hình trong greybox-web/anh/ không khai trong bang-anh.json, không vào gói web (GD-151, 2026-12-29)
+# tam-concept/E/X và tam-concept/E/45/X trùng tên file: bảng hình dùng bản ở E/45, nên cột cuối có thể nhắc bang-anh.json mà file này vẫn không dùng
+# Tên | KB | nơi khác trong repo có nhắc đúng tên file
+ENV-03_side_a.png | 3 | art/C/06-moi-truong/art-17/ghi-chu.md, art/C/06-moi-truong/art-17/nguon/bang-anh-mau.json, art/C/06-moi-truong/art-34/nguon/ENV-03-07-dung/ghep.js, art/C/06-moi-truong/art-34/nguon/ENV-03-07-dung/lap.html và 4 file nữa
+ENV-03_side_b.png | 48 | art/C/06-moi-truong/art-17/ghi-chu.md, projects/game-moi/ban-giao/art/quy-cach-nap-hinh.md, projects/game-moi/greybox-web/KIEN-TRUC.md
+ENV-03_side_c.png | 58 | art/C/06-moi-truong/art-17/ghi-chu.md, projects/game-moi/greybox-web/KIEN-TRUC.md
+ENV-03_top_a.png | 5 | art/C/06-moi-truong/art-17/ghi-chu.md, art/C/06-moi-truong/art-17/nguon/bang-anh-mau.json, art/C/06-moi-truong/art-34/nguon/ENV-03-07-dung/ghep.js, art/C/06-moi-truong/art-34/nguon/ENV-03-07-dung/lap.html và 4 file nữa
+ENV-03_top_b.png | 70 | art/C/06-moi-truong/art-17/ghi-chu.md, projects/game-moi/ban-giao/art/quy-cach-nap-hinh.md, projects/game-moi/greybox-web/KIEN-TRUC.md
+ENV-03_top_c.png | 70 | art/C/06-moi-truong/art-17/ghi-chu.md, projects/game-moi/greybox-web/KIEN-TRUC.md
+ENV-07_a.png | 49 | art/C/06-moi-truong/art-17/ghi-chu.md, art/C/06-moi-truong/art-17/nguon/bang-anh-mau.json, art/C/06-moi-truong/art-17/nguon/do.ps1, art/C/06-moi-truong/art-17/nguon/ghep-b.html và 9 file nữa
+ENV-09_a.webp | 4 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-09_b.webp | 5 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-09_c.webp | 5 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-09_da_a.webp | 6 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-09_da_b.webp | 6 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-09_da_c.webp | 6 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-11_a.webp | 9 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+ENV-11_b.webp | 9 | art/C/17-demo-web/bang-d1.md, art/C/17-demo-web/do-d1.json, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+VL-dan_tam-va.webp | 5 | art/C/17-demo-web/bang-d1.md, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+VL-dan_thung.webp | 11 | art/C/17-demo-web/bang-d1.md, projects/game-moi/greybox-web/anh/khai-bao-D1.json
+canh/mon/vg1-cum-gian-pin-l-7a3bce18d05c.webp | 106 | projects/game-moi/greybox-web/anh/canh/mon/kich-co.json
+canh/mon/vg5-nen-cao-986d2f254e08.webp | 135 | projects/game-moi/greybox-web/anh/canh/mon/kich-co.json
+canh/mon/vg5-nen-phang-c437a14738db.webp | 101 | projects/game-moi/greybox-web/anh/canh/mon/kich-co.json
+tam-concept/A/ENV-14_a.webp | 69 | projects/game-moi/greybox-web/anh/tam-concept/A/DANH-SACH-A.md, projects/game-moi/greybox-web/anh/tam-concept/A/khai-bao-A.json
+tam-concept/C/DL-G01_alert.webp | 3 | art/projects/the-novent/brief-art-53-demo-concept.md, projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/C/DL-G01_flee.webp | 3 | projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/C/DL-G01_stasis.webp | 2 | projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/C/DL-G04_alert.webp | 2 | projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/C/DL-G04_attack.webp | 3 | projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/C/DL-G04_stasis.webp | 2 | projects/game-moi/greybox-web/anh/DANH-SACH.md, projects/game-moi/greybox-web/anh/tam-concept/C/khai-bao-C.json
+tam-concept/D/BS-1_loi.webp | 11 | art/C/30-khop-sinh-vat/cat.py, projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D-scrapmaw.json
+tam-concept/D/PH-C1_canh-cua-troi.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_dong-bac.webp | 12 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_dong-nam.webp | 13 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_hanh-lang-tam.webp | 4 | không
+tam-concept/D/PH-C1_nam.webp | 13 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_nen.webp | 90 | art/projects/the-novent/brief-art-68-boi-canh.md, projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_ngang-cua.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_tay-bac.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_tay-nam.webp | 6 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_tru-bac.webp | 6 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_tru-nam.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C1_tu-do.webp | 11 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_D1_dong.webp | 10 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_D2_dong.webp | 10 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_bac-1.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_bac-2.webp | 18 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_bac-3.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_bac-4.webp | 13 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_dong-bac.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_dong-nam.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_nam.webp | 36 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_nen.webp | 116 | art/projects/the-novent/brief-art-68-boi-canh.md, projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_ngang-C3.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_ngang-D1.webp | 13 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_ngang-D2.webp | 10 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_tay-bac.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_tay-nam.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_tru-bac.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_tru-nam.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C2_tru-nguon.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_be-nhat-ky.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_dong.webp | 32 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_nam-dong.webp | 12 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_nam-tay.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_nen.webp | 114 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_ngang-C2.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_tay.webp | 14 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_tru-dong.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C3_tru-tay.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_da-1.webp | 6 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_da-2.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_da-3.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_nam-dong.webp | 10 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_nam-tay.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_nen.webp | 122 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_tay-bac.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_tay-nam.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_tru-dong.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_tru-nguon.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C5_tru-tay.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_D3_dong.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_ban-may.webp | 6 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_dong-bac.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_dong-nam.webp | 18 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_nam-dong.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_nam-tay.webp | 8 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_nam.webp | 16 | không
+tam-concept/D/PH-C6_nen.webp | 114 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_ngang-cua.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_tay-bac.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_tay-nam.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_tru-bac.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C6_tru-nam.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_ban-lai.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_be-M3.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_canh-bac.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_canh-nam.webp | 3 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_ghe-1.webp | 4 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_ghe-2.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_nam.webp | 9 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_nen.webp | 87 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_o-V1.webp | 5 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_tay-bac.webp | 10 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_tay-nam.webp | 7 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_tru-bac.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/D/PH-C7_tru-nam.webp | 2 | projects/game-moi/greybox-web/anh/tam-concept/D/khai-bao-D.json
+tam-concept/E/PORT-COOL.webp | 7 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/E/PORT-COUNTER.webp | 3 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/E/PORT-DOCK_len.webp | 9 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-DOCK_phai.webp | 7 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-DOCK_phai_truoc.webp | 4 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/E/PORT-DOCK_xuong.webp | 9 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-FAB.webp | 6 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-FAB_hot.webp | 5 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-STASH.webp | 3 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/E/PORT-TA01.webp | 12 | art/C/18-ui/tranh_u2.py, projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json và 1 file nữa
+tam-concept/E/PORT-TA01_doc.webp | 10 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-TA02.webp | 9 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json, projects/game-moi/greybox-web/artifact/da-dang.json
+tam-concept/E/PORT-TA02_doc.webp | 8 | art/C/18-ui/tranh_u2.py, projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json và 1 file nữa
+tam-concept/E/PORT-WASTE.webp | 3 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/E/PORT-WASTE_full.webp | 5 | projects/game-moi/greybox-web/anh/bang-anh.json, projects/game-moi/greybox-web/anh/tam-concept/E/45/khai-bao-E.json, projects/game-moi/greybox-web/anh/tam-concept/E/khai-bao-E.json
+tam-concept/chan-dung/jonas_binh_thuong.webp | 23 | projects/game-moi/ban-giao/art/jonas-mei.md, projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/mei_binh_thuong.webp | 26 | projects/game-moi/ban-giao/art/jonas-mei.md, projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_binh_thuong.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_dau.webp | 20 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_lo.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_met.webp | 20 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_ngac_nhien.webp | 20 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_quyet_tam.webp | 20 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_so_ngat.webp | 20 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/niamh_vui.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_binh_thuong.webp | 22 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_dau.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_lo.webp | 22 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_met.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_ngac_nhien.webp | 21 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_quyet_tam.webp | 22 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_so_ngat.webp | 22 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/chan-dung/viet_vui.webp | 22 | projects/game-moi/greybox-web/anh/tam-concept/chan-dung/khai-bao-chan-dung.json
+tam-concept/nen/nen-ket-chuong.webp | 293 | art/C/17-demo-web/nen.py, art/C/17-demo-web/to_kiem_nguoi.py, art/C/17-demo-web/to_ti_le.py, art/projects/the-novent/brief-art-61-driftlife-ingrid-linh.md và 2 file nữa
