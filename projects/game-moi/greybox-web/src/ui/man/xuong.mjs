@@ -5,7 +5,7 @@ import { cot, nutDong } from './chung.mjs';
 
 export const id = 'xuong';
 
-const vatLieu = (ds) => ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
+const vatLieu = (ds) => ds.map((v) => hang({ nhan: v.ten, phu: v.phu, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
 const dong = (d, lam, ma) => {
   const e = hang({ nhan: d.ten, ma, muc: d.khoa ? undefined : d.muc, giaTri: (d.khoa && !/Tally$/.test(d.trangThai)) || /^(Đủ|Thiếu)$/.test(d.trangThai) ? '' : d.trangThai, khoaLai: d.khoa, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) });
   if (d.chon) e.dataset.focus = '1';

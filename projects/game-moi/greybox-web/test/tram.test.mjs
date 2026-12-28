@@ -544,6 +544,11 @@ test('Xưởng, Shop, Sổ tay: mô hình đủ dữ liệu, chế và chế ph�
   assert.equal(g.storage.items['COM-101'], 3);
   lam.theXuong('nang');
   assert.equal(xem().mo.chiTiet.ok, false);
+  const nuoc = () => { lam.chonCongThuc('UPG-OXY-1'); return xem().mo.chiTiet.vatLieu.map((v) => v.phu).filter(Boolean); };
+  assert.deepEqual(nuoc(), ['Lấy từ băng, cần Thermal Cutter'], 'thiếu nước thì chỉ cách lấy');
+  g.equipment['TOL-605'] = 1;
+  assert.deepEqual(nuoc(), [], 'có dụng cụ rồi thì thôi nhắc');
+  delete g.equipment['TOL-605'];
   const u = bac1(ctx, 'TOL-605');
   const dong = () => xem().mo.ds.find((d) => d.dich === 'TOL-605');
   assert.equal(xem().mo.ds.length, new Set(ctx.c1.UpgradeLevel.map((v) => v.TargetID)).size, 'mỗi món một dòng');

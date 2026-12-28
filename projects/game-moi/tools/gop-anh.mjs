@@ -49,6 +49,20 @@ for (const ten of Object.keys(images)) {
   if (/^TOL-\d+(_b2)?$/.test(ten)) use[`hold:${ten}`] = [ten];
   if (/^TOL-\d+_(kim|dia|than)$/.test(ten)) use[ten] = [ten]; // hình rời: kim Stasis Gun, đĩa và thân Salvage Cutter
 }
+// Sinh vật cắt bộ phận có khớp (GD-149): tấm nghỉ mang bảng khớp ở sinh-vat/, dáng nào đã ghép từ bộ phận thì bỏ tấm cũ của dáng đó.
+for (const [ma, tam, bo] of [['DL-G01', 'drift', ['alert', 'flee', 'stasis']], ['DL-G04', 'drift', ['alert', 'flee', 'attack', 'stasis']], ['BS-1', 'p1', []], ['BS-1', 'p2', []]]) {
+  const khop = `sinh-vat/${ma === 'BS-1' ? `${ma}-${tam}` : ma}.json`;
+  const ten = `${ma}_${tam}`;
+  if (!images[ten] || !existsSync(join(ANH, khop))) continue;
+  const { type, file, ...con } = images[ten];
+  images[ten] = { type, file, khop, ...con };
+  use[ma] = use[ma].filter((t) => !bo.some((d) => t === `${ma}_${d}`));
+}
+for (const t of ['tay', 'tay-dut', 'tay-mong']) { // xúc tu Scrapmaw là đốt lặp, vẽ dài theo vệt đòn
+  if (!existsSync(join(ANH, `sinh-vat/BS-1-${t}.webp`))) continue;
+  images[`BS-1_${t}`] = { type: 'sprite', file: `sinh-vat/BS-1-${t}.webp`, pxPerU: 108, anchorUp: 48 };
+  use[`BS-1:${t}`] = [`BS-1_${t}`];
+}
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
 for (const lop of ['L0', 'L2', 'L3']) delete use[lop];
 // Hình chưa khóa nào trỏ tới thì để ngoài bảng, trang khỏi phải tải.

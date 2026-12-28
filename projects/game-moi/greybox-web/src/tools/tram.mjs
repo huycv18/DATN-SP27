@@ -34,8 +34,12 @@ const { KHOANG, MOC, LOAI, TRANG_BI, TEN_PHA } = game;
 
 export const tenMau = (m) => `${LOAI[m.speciesId] ?? m.speciesId} ${m.live ? `sống ${m.star} sao` : 'chết'} (${so(m.kg)} kg)`;
 const lyDoMan = (lyDo) => (lyDo === 'Thiếu vật liệu' ? 'Không đủ vật liệu' : lyDo ?? null);
-const dongVatLieu = (ctx, inputs, n = 1) => inputs
-  .map((i) => ({ ten: game.tenVat(ctx, i.itemId), co: game.coTrongKho(ctx, i.itemId), can: i.qty * n }));
+// Băng chỉ cắt được bằng Thermal Cutter: thiếu băng hay nước mà chưa có món đó thì nói luôn cách lấy.
+const BANG_NUOC = ['RES-105', 'COM-105'];
+const dongVatLieu = (ctx, inputs, n = 1) => inputs.map((i) => {
+  const [co, can] = [game.coTrongKho(ctx, i.itemId), i.qty * n];
+  return { ten: game.tenVat(ctx, i.itemId), co, can, phu: co < can && BANG_NUOC.includes(i.itemId) && !ctx.game.equipment['TOL-605'] ? `Lấy từ băng, cần ${TRANG_BI['TOL-605'].ten}` : undefined };
+});
 const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.UnitWeightKg ?? 0);
 
 // ---- UI-53 ----
