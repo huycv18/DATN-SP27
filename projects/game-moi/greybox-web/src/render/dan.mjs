@@ -320,7 +320,8 @@ export function createPainter(g, makeCanvas) {
           for (let i = 0; i < 8; i++) g.drawImage(bong, -w / 2 + Math.cos((i * Math.PI) / 4) * px * k, -h / 2 + Math.sin((i * Math.PI) / 4) * px * k, w, h);
         };
         if (vien) { const day = pad * 2; g.save(); g.globalAlpha *= vien.muc; if (img.song) vienSong(4, vien.mau); else dat(ringOf(img, day, vien.mau), day); g.restore(); }
-        if (ringed) { if (img.song) vienSong(2, MAU.ink); else dat(ringOf(img, pad), pad); }
+        // Viền của hình ghép là tám lượt tô chồng: lúc đang mờ thì dồn thành bóng gần đen, nên bỏ viền (mục 1, Art).
+        if (ringed) { if (!img.song) dat(ringOf(img, pad), pad); else if (alpha >= 1) vienSong(2, MAU.ink); }
         const toi = muc(night, 1);
         dat(!img.song ? nong(tinted(img, toi)) : toi ? phuMau(img, nightFill(toi), 1) : img, 0);
         if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }

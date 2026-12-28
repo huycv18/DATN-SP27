@@ -904,7 +904,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const rut = cr.part === 'body' && look.image ? tayRut(cam, goc) : [];
       const veThan = tay || rut.length ? () => { for (const ve of rut) ve(); if (tay?.sau) tay.ve(); look.draw(); if (tay && !tay.sau) tay.ve(); } : look.draw;
       const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan, 3) : look.draw;
-      add(poly, h, look.image ? () => { than(); if (ctx.boss?.state !== 'dead' || cr.part !== 'body') drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true, trum: cr.part === 'body' && !!look.image });
+      add(poly, h, look.image ? () => { than(); if (ctx.boss?.state !== 'dead' || cr.part !== 'body') drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true, ...(cr.part === 'body' && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45 }) }); // trùm che người thì khoét như vách
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -1130,7 +1130,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const probes = [0.1, 0.5, 1].map((h) => cam.toScreen(pl.x, pl.z, h));
     for (let i = order.indexOf(self) + 1; i < order.length; i++) {
       const it = order[i];
-      if (!it.solid || it.h <= 0.5) continue;
+      if (!(it.solid || it.trum) || it.h <= 0.5) continue;
       const o = cam.toScreen(0, 0, 0); const k = cam.scale(); const b = it.box; // theoHinh: xét theo khung hình, không theo khối (GD-148)
       const shape = it.theoHinh ? [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]].map(([x, y]) => [o.x + x * k, o.y + y * k]) : hull([...screenPoly(cam, it.poly, 0), ...screenPoly(cam, it.poly, it.h)]);
       if (probes.some((p) => pointInPoly(p.x, p.y, shape))) out.add(it);
@@ -1231,7 +1231,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const k = cam.scale();
     for (const it of order) {
       let fade = it.id ? occlusion.get(it.id) ?? 0 : 0;
-      if (it.solid) {
+      if (it.solid || it.trum) {
         fade = hidden.has(it) ? Math.min(1, fade + dt / 0.15) : Math.max(0, fade - dt / 0.25);
         if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
       }
@@ -1256,7 +1256,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       n.fillStyle = mat;
       n.fillRect(0, 0, 2, 2);
       n.restore();
-      it.draw();
+      if (it.sang) anhSang.chep(cam, noiSang, it.draw); else it.draw();
       g.drawImage(nenLo, 0, 0, W, H, x0, y0, w, h);
     }
   }
