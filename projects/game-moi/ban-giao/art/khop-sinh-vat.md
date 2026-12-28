@@ -22,3 +22,27 @@ Bảy bộ phận: `than` (gốc), `canhTruocT`, `canhTruocP`, `canhSauT`, `canh
 Bộ nhớ: ảnh gom 256 x 140 là 140 KB, thay năm tấm 144 x 128 tổng 360 KB.
 
 Tấm chết `DL-G01_dead` nhuộm xám, dùng cùng bộ phận thì mã giảm độ no màu.
+
+## Scrapmaw, BS-1
+
+Ba bảng: `BS-1-p1` (2 bộ phận), `BS-1-p2` (19), `BS-1-day` (4, dùng chung cho hai pha). Động tác theo `briefs/dot57-dong-tac-scrapmaw.md`.
+
+Hai trường thêm:
+
+| Trường | Nghĩa |
+|---|---|
+| `an` | Mặc định không vẽ. `khoang` và `loi` chỉ bật từ lúc vỏ bắt đầu mở |
+| `buoc` | Chỉ có ở đốt lặp. Xếp đốt kế cách đốt trước đúng `buoc` px, vẽ đè lên phần dư 24 px. Đốt nằm ngang, gốc bên trái |
+
+| Mã trong bảng động tác | Bộ phận |
+|---|---|
+| P1-THAN, P1-DAU | `BS-1-p1`: `than`, `dau`. Hàm mở là phóng `dau` tới 1,1 |
+| P1-CANG | `BS-1-day`: `dotCang` xếp nối, `mong` ở ngọn. Màu da thường, rộng 0,74 u |
+| P1-XT1 tới XT3 đã đứt | `BS-1-day`: `dotXT` xếp nối, `dauDut` ở ngọn, rộng 0,85 u. Lúc còn căng giữ ba tấm `BS-1_NEO-*` đang có |
+| P2-DAU, P2-THAN, P2-DUOI | `BS-1-p2`: `dau`, `than` và `dot1`, `duoi1` tới `duoi3`. Chuỗi cha con từ `than` ra đuôi |
+| P2-VO-T, P2-VO-P, P2-LOI | `voT`, `voP`, `khoang` và `loi`. Mở vỏ là lật như cánh cửa: co ngang từ 1 về âm 0,8 quanh điểm khớp, không phải xoay |
+| P2-C1 tới C3 | `c1`, `c2`, `c3`, mỗi cái `Goc`, `Khuyu`, `Mong`. Đâm ở pha 2 thì ẩn `c1Khuyu`, `c1Mong`, nối `dotCang` và `mong` từ khớp khuỷu |
+
+- Tranh đã duyệt của pha 2 chỉ vẽ ba càng, càng thứ tư khuất sau thân nên không có hình. Đề ghi bốn càng: nếu cần đủ bốn thì vẽ lại `c1` ở sau thân.
+- Dáng "Khựng" dựng từ `BS-1-p2` có góc sẵn trong `DANG`, không giống hẳn tấm `BS-1_p2_stagger` cuộn tròn.
+- Vỏ văng và mảnh lõi lúc chết: dùng `voP` và `loi` thu nhỏ.

@@ -10,10 +10,16 @@ DANG = {"DL-G01": [
     ("Cánh xuống", dict(canhTruocT=(-30, .85), canhTruocP=(30, .85), canhSauT=-14, canhSauP=14, rauT=10, rauP=10)),
     ("Hoảng, lao", dict(than=-14, canhTruocT=(-26, .5), canhTruocP=(-6, .75), canhSauT=-20, canhSauP=20, rauT=25, rauP=25)),
     ("Trúng đòn", dict(than=16, canhTruocT=(25, .55), canhTruocP=(-20, 1), canhSauT=18, canhSauP=-10, rauT=-30, rauP=-26)),
-    ("Tê liệt, khép cánh", dict(canhTruocT=(-34, .42), canhTruocP=(34, .42), canhSauT=(10, .6), canhSauP=(-10, .6), rauT=30, rauP=-30))]}
+    ("Tê liệt, khép cánh", dict(canhTruocT=(-34, .42), canhTruocP=(34, .42), canhSauT=(10, .6), canhSauP=(-10, .6), rauT=30, rauP=-30))],
+    "BS-1-p1": [("Đầu nhìn trái", dict(dau=-12)), ("Đầu nhìn phải", dict(dau=12)), ("Ngửa gầm, hàm mở", dict(dau=(-6, 1.1), than=-3)), ("Vặn lấy đà quét", dict(than=5, dau=8))],
+    "BS-1-p2": [("Bơi, sóng lên", dict(dot1=10, duoi1=14, duoi2=16, duoi3=18, c1Goc=-14, c2Goc=16, c3Goc=-12, c1Khuyu=-14, c2Khuyu=18)), ("Bơi, sóng xuống", dict(dot1=-12, duoi1=-18, duoi2=-22, duoi3=-24, c1Goc=20, c2Goc=-14, c3Goc=18, c3Khuyu=-16)),
+                ("Lấy đà lao", dict(than=14, dau=-10, dot1=18, duoi1=24, duoi2=26, duoi3=30, c1Goc=38, c1Khuyu=44, c2Goc=30, c2Khuyu=34, c3Goc=34, c3Khuyu=30)),
+                ("Lao, thân duỗi", dict(than=22, dau=-6, dot1=-16, duoi1=-26, duoi2=-28, duoi3=-20, c1Goc=42, c1Khuyu=30, c2Goc=38, c2Khuyu=26, c3Goc=36, c3Khuyu=34)),
+                ("Mở vỏ", dict(voT=(-8, -.8), voP=(8, -.9), dau=-8, c1Goc=-28, c2Goc=18, c3Goc=30)), ("Khựng, càng thõng", dict(than=-10, voT=(-14, -.85), voP=(14, -.95), dau=14, dot1=16, c1Goc=30, c1Khuyu=20, c2Khuyu=-14, c3Khuyu=-10, duoi1=20, duoi2=24, duoi3=26))]}
+HIEN = {"Mở vỏ": ("khoang", "loi"), "Khựng, càng thõng": ("khoang", "loi")}
 
 
-GAME = 1080 / (2 * 5.7) / K.MAT_DO  # camera 5,7 trên màn 1080p
+GAME = 1080 / (2 * 5.7)  # camera 5,7 trên màn 1080p
 
 
 def tren(im, co, nen="#3b3f63"):
@@ -23,18 +29,39 @@ def tren(im, co, nen="#3b3f63"):
 def main(ma, ra):
     k = K.CON[ma]; du, to, bo, co = K.xuat(ma); du = json.loads((K.RA / f"{ma}.json").read_text("utf8")); to = Image.open(K.RA / f"{ma}.webp").convert("RGBA")
     o = Image.new("RGB", (1880, 1330), "#1E2142"); d = ImageDraw.Draw(o); d.text((30, 18), f"{ma}: bộ phận có khớp (GD-149)", font=F(34), fill="#F3EFE6")
-    n = len(bo); w = (1820 - 10 * (n - 1)) // n
+    n = len(bo); cot = min(n, 10); w = (1820 - 10 * (cot - 1)) // cot; ch = 250 if n <= 10 else 110
     for i, (b, a) in enumerate(bo):
-        im = Image.fromarray(a.round().astype("uint8"), "RGBA"); im = im.crop(im.getbbox()); o.paste(tren(im, (w, 250)), (30 + i * (w + 10), 75)); d.text((34 + i * (w + 10), 330), b["ten"], font=F(20, 0), fill="#F3EFE6")
+        im = Image.fromarray(a.round().astype("uint8"), "RGBA"); im = im.crop(im.getbbox()); o.paste(tren(im, (w, ch)), (30 + i % 10 * (w + 10), 75 + i // 10 * (ch + 40))); d.text((34 + i % 10 * (w + 10), 78 + ch + i // 10 * (ch + 40)), b["ten"], font=F(20, 0), fill="#F3EFE6")
     cu = Image.open(K.RA.parent / k["cu"]).convert("RGBA"); goc = K.rap(du, to); W, H = du["khung"]["w"], du["khung"]["h"]
-    mau = Image.new("RGBA", (W * 4, H * 4)); g = Image.open(K.C / k["tranh"]).convert("RGBA"); tl = K.MAT_DO / 216; q = g.resize((round(k["dat"][2] * tl * 4), round(k["dat"][2] * tl * 4 * g.height / g.width)), Image.LANCZOS); mau.alpha_composite(q, (round(k["dat"][0] * tl * 4), round(k["dat"][1] * tl * 4)))
+    mau = Image.new("RGBA", (W * 4, H * 4)); g = Image.open(K.C / k["tranh"]).convert("RGBA"); tl = du["khung"]["w"] / cu.width; q = g.resize((round(k["dat"][2] * tl * 4), round(k["dat"][2] * tl * 4 * g.height / g.width)), Image.LANCZOS); mau.alpha_composite(q, (round(k["dat"][0] * tl * 4), round(k["dat"][1] * tl * 4)))
     nho = lambda im: np.asarray(im.convert("RGBa").resize((W // 2, H // 2), Image.BOX), float); lech = np.abs(nho(goc) - nho(mau)).max(2); vung = (nho(goc)[..., 3] > 20) | (nho(mau)[..., 3] > 20); dat = (lech[vung] <= 24).mean() * 100
     x0, y0, x1, y1 = mau.getbbox(); e = 60; hop = (max(0, x0 - e), max(0, y0 - e), min(W * 4, x1 + e), min(H * 4, y1 + e))
     for i, (t, im) in enumerate((("Tranh gốc đã duyệt", mau), (f"Ráp lại từ JSON, {dat:.1f}% điểm khớp ở cỡ game", goc), ("Tấm cũ trong game, phóng to", cu.resize((W * 4, H * 4), Image.BICUBIC)))): o.paste(tren(im.crop(hop), (600, 400)), (30 + i * 610, 385)); d.text((34 + i * 610, 790), t, font=F(20, 0), fill="#F3EFE6")
-    for i, (t, g) in enumerate(DANG[ma]): o.paste(tren(K.rap(du, to, g).crop((0, 0, W * 4, H * 4)), (295, 270)), (30 + i * 305, 850)); d.text((34 + i * 305, 1125), t, font=F(20, 0), fill="#F3EFE6")
+    for i, (t, g) in enumerate(DANG[ma]): o.paste(tren(K.rap(du, to, g, HIEN.get(t, ())).crop((0, 0, W * 4, H * 4)), (295, 270)), (30 + i * 305, 850)); d.text((34 + i * 305, 1125), t, font=F(20, 0), fill="#F3EFE6")
     x = 30
-    for t, g in [("", {})] + DANG[ma]: im = K.rap(du, to, g).resize((round(W * GAME), round(H * GAME)), Image.LANCZOS); o.paste(tren(im, (150, 130)), (x, 1170)); x += 160
+    for t, g in [("", {})] + DANG[ma]: im = K.rap(du, to, g, HIEN.get(t, ())).resize((round(W * GAME / du["pxPerU"]), round(H * GAME / du["pxPerU"])), Image.LANCZOS); o.paste(tren(im, (150, 130)), (x, 1170)); x += 160
     d.text((x + 10, 1210), "Cỡ thật trong game, camera 5,7", font=F(20, 0), fill="#F3EFE6"); o.save(ra); print(f"khớp {dat:.2f}%")
 
 
-main(*sys.argv[1:3])
+def day(ra):
+    """Tờ của bộ dây: đốt lặp nối liền, rồi đâm càng và quật xúc tu dài 10 u trên phòng, kèm Scrapmaw pha 1."""
+    du, to, bo, co = K.xuat("BS-1-day"); B = {b["ten"]: b for b in du["boPhan"]}; p1, tp, *_ = K.xuat("BS-1-p1"); U = 108
+    lay = lambda t: to.crop((B[t]["o"][0], B[t]["o"][1], B[t]["o"][0] + B[t]["o"][2], B[t]["o"][1] + B[t]["o"][3]))
+    o = Image.new("RGBA", (1880, 1330), "#1E2142"); d = ImageDraw.Draw(o); d.text((30, 18), "BS-1-day: đốt lặp, móng, đầu đứt (GD-149)", font=F(34), fill="#F3EFE6")
+    for i, t in enumerate(B): im = lay(t); o.paste(tren(im, (440, 150), "#3b3f63"), (30 + i * 460, 75)); d.text((34 + i * 460, 228), t, font=F(20, 0), fill="#F3EFE6")
+    def chuoi(nen, goc, cong, dot, ngon, n, tl):
+        """Xếp n đốt từ gốc, mỗi đốt xoay thêm cong độ, rồi gắn ngọn. Trả lại điểm cuối."""
+        x, y = goc; a = cong[0]; w, h = B[dot]["buoc"], B[dot]["o"][3]; xep = []
+        for i in range(n): xep.append((dot, x, y, a, (0, h / 2))); r = np.radians(a); x += w * tl * np.cos(r); y += w * tl * np.sin(r); a += cong[1] + cong[2] * i
+        q = B[ngon]; xep.append((ngon, x - 6 * tl * np.cos(np.radians(a)), y - 6 * tl * np.sin(np.radians(a)), a, (q["xoay"][0] - q["dat"][0], q["xoay"][1] - q["dat"][1])))
+        for t, x, y, a, (gx, gy) in xep:
+            r = np.radians(a); m = np.array([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]]) / tl; e = np.array([gx, gy]) - m @ np.array([x, y]); nen.alpha_composite(lay(t).convert("RGBa").transform(nen.size, Image.AFFINE, (*m[0], e[0], *m[1], e[1]), Image.BICUBIC).convert("RGBA"))
+    for j, (ten, viec) in enumerate((("Đâm càng, vươn 10 u, rộng 0,74 u", [((330, 235), (0, 0, 0), "dotCang", "mong", 9)]), ("Quật xúc tu: dựng lấy đà và lúc uốn đang quật", [((330, 235), (-68, -7, 0), "dotXT", "dauDut", 3), ((330, 260), (28, -5, 0), "dotXT", "dauDut", 9)]))):
+        TL = .8; n = Image.new("RGBA", (1820, 490), "#3b3f63"); than = K.rap(p1, tp, dict(dau=8)); q = U / p1["pxPerU"] / 4; than = than.resize((round(than.width * q * TL), round(than.height * q * TL)), Image.LANCZOS)
+        for g, c, dt, ng, so in viec: chuoi(n, g, c, dt, ng, so, TL)
+        n.alpha_composite(than, (30, 10)); o.paste(n, (30, 265 + j * 525)); d.text((34, 758 + j * 525), ten, font=F(20, 0), fill="#F3EFE6")
+    o.convert("RGB").save(ra)
+
+
+if sys.argv[1] == "BS-1-day": day(sys.argv[2])
+else: main(*sys.argv[1:3])
