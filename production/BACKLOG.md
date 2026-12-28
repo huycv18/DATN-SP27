@@ -155,3 +155,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-148 | game-moi | Scrapmaw phải đe dọa: đòn với tới cả phòng, đổi nhịp theo neo. Cùng đề đợt 57 | gd-combat, Tech Lead giao Dev | Sim ba hồ sơ, GDM duyệt | doing |  |
 | GD-149 | game-moi | Diễn hoạt Scrapmaw và bốn Driftlife bằng hình cắt lớp. Cùng đề đợt 57 | Art Lead, Dev 1 | Lead xem clip Driftmoth | doing |  |
 | GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | doing |  |
+| GD-151 | game-moi | Bản web chơi được trên điện thoại bằng tay, cùng link. Đề `projects/game-moi/briefs/dot59-dien-thoai.md` | gd-ux, Tech Lead giao một Dev riêng | Sau bản 131 | doing |  |
