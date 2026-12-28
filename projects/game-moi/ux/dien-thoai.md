@@ -37,6 +37,7 @@ Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải
 - Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ ba nút.
 - Vùng cấm đặt nút: hai dải tai thỏ, dải vạch dưới, ô giữa 260 x 180 quanh nhân vật.
 - Cảnh báo Oxy (HUD-21): viền bốn góc như PC, chữ đặt giữa trên, y 20. Không đè nút nào.
+- Màn cao dưới 360 px thì ẩn dòng mục tiêu, nếu không nó đè nút ngữ cảnh.
 - Đang bay không có nút Sổ tay (PC cũng chỉ mở ở trạm). Ở trạm, chỗ Minimap thay bằng Sổ tay, Kho, Bản đồ, mỗi nút 48.
 
 ## 2. Luật cần và nút

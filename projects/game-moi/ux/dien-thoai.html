@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>The Novent - wireframe điện thoại</title>
+<style>
+:root{--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--panel:#1B2050;--o:#252F63;--vien:#7C8AC4;--chu:#EAF1FF;--phu:#AAB6DC;--cam:#F26B1D;--muc:#1D2045;--oxy:#62DDEB}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--chu);font:14px/1.35 Montserrat,"Segoe UI",system-ui,sans-serif}
+#san{position:fixed;inset:0;height:100dvh;touch-action:none}
+canvas{position:absolute;inset:0;margin:auto;width:min(100vw,calc(100dvh*16/9));height:min(100dvh,calc(100vw*9/16));background:#121236}
+button{font:inherit;color:var(--chu);background:var(--panel);border:2px solid var(--vien);border-radius:12px;min-width:48px;min-height:48px;touch-action:none}
+button.on,.o.chon{border-color:var(--cam)}
+.n{position:absolute}
+.tron{width:56px;height:56px;border-radius:50%;font-size:13px}
+.de{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid var(--vien);background:#1b205066;opacity:.45;pointer-events:none}
+.de i{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:var(--vien)}
+.de.on{opacity:1}
+.thanh{width:140px;height:10px;background:var(--o);border-radius:5px;overflow:hidden}.thanh b{display:block;height:100%;width:62%;background:var(--oxy)}
+#che{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;background:#121236f2;padding:0 calc(8px + var(--r)) var(--b) calc(8px + var(--l));z-index:3}
+#che[hidden],[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:12px;min-height:56px}header h1{font-size:18px;flex:1}
+main{flex:1;min-height:0;display:flex;gap:8px}
+.cot{overflow-y:auto;touch-action:pan-y;background:var(--panel);border:2px solid var(--vien);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cot button{flex:none;text-align:left;padding:0 12px}
+.to{flex:1}.chinh{background:var(--cam);border-color:var(--cam);color:var(--muc);font-weight:700}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px;align-content:start}
+footer{min-height:56px;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#xoay{display:none;position:fixed;inset:0;z-index:9;background:#121236;place-items:center;font-size:18px}
+@media (orientation:portrait){#xoay{display:grid}}
+@media (max-height:359px){#muctieu{display:none}}
+</style>
+</head>
+<body>
+<div id="san">
+  <canvas id="cv" width="960" height="540"></canvas>
+  <div class="n" style="left:calc(var(--l) + 12px);top:8px"><b style="color:var(--oxy)">Oxy 204 / 330</b><div class="thanh"><b></b></div></div>
+  <button class="n" data-man="Cargo" style="left:calc(var(--l) + 12px);top:46px;width:140px;min-height:40px">Cargo 18 / 30 kg</button>
+  <button class="n" data-bay style="left:calc(var(--l) + 212px);top:8px">Bình</button>
+  <button class="n" data-man="Bản đồ" style="right:calc(var(--r) + 8px);top:8px;width:112px;height:80px">Bản đồ</button>
+  <button class="n" data-man="Tạm dừng" style="right:calc(var(--r) + 128px);top:8px">II</button>
+  <div class="n" id="muctieu" style="right:calc(var(--r) + 8px);top:94px">Sửa Khoang neo</div>
+  <div class="n" id="belt" style="left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 4px);display:flex;gap:4px">
+    <button class="o chon">Tether</button><button class="o">Khoan</button><button class="o">Cắt</button><button class="o">Súng</button></div>
+  <button class="n tron" id="dash" style="right:calc(var(--r) + 133px);bottom:calc(var(--b) + 7px)">Dash</button>
+  <button class="n tron" id="phanh" style="right:calc(var(--r) + 125px);bottom:calc(var(--b) + 79px)">Phanh</button>
+  <button class="n" id="ngucanh" style="right:calc(var(--r) + 14px);bottom:calc(var(--b) + 143px);width:128px;min-height:52px">Nhặt</button>
+  <div class="de" id="trai"><i></i></div>
+  <div class="de" id="phai"><i></i></div>
+  <div class="n" id="tin" style="left:50%;transform:translateX(-50%);top:8px;text-align:center;color:var(--phu);pointer-events:none">Cần trái: bay. Cần phải: kéo để ngắm, quá nửa là bắn</div>
+  <div class="n" style="left:calc(var(--l) + 12px);top:92px;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+    <button id="menu">Xem các màn</button></div>
+</div>
+<div id="che" hidden><header><h1></h1><span>1.240 Tally</span><button id="dong">Đóng</button></header><main></main><footer></footer></div>
+<div id="xoay">Xoay ngang máy để chơi</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const cv = $('#cv'), g = cv.getContext('2d');
+// Điểm tính theo px canvas 960 x 540.
+const nguoi = { x: 480, y: 270 };
+const muc = [{ x: 700, y: 170, ten: 'Driftmoth' }, { x: 250, y: 380, ten: 'Quặng' }, { x: 640, y: 420, ten: 'Skitter Ray' }];
+let dash = 0, phanh = false, bam = null;
+
+// ---- Hai cần ảo ----
+const san = $('#san');
+function can(id, veX, veY) {
+  return { e: $('#' + id), ngon: null, x: 0, y: 0, goc: null, nha() { this.ngon = null; this.x = this.y = 0; this.goc = null; this.e.classList.remove('on'); this.ve(); },
+    ve() { const [x, y] = this.goc ?? [veX(), veY()]; this.e.style.left = x + 'px'; this.e.style.top = y + 'px';
+      this.e.firstChild.style.transform = `translate(${this.x}px,${this.y}px)`; } };
+}
+const le = (v) => parseFloat(getComputedStyle($('#xoay')).getPropertyValue(v)) || 0;
+const trai = can('trai', () => le('--l') + 72, () => san.clientHeight - le('--b') - 72);
+const phai = can('phai', () => san.clientWidth - le('--r') - 72, () => san.clientHeight - le('--b') - 72);
+san.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button')) return;
+  const w = san.clientWidth, h = san.clientHeight;
+  const c = e.clientX < le('--l') + 270 && e.clientY > 90 ? trai : e.clientX > w - le('--r') - 270 && e.clientY > Math.min(140, h / 2) ? phai : null;
+  if (!c || c.ngon !== null) return;
+  c.ngon = e.pointerId; c.goc = [e.clientX, e.clientY]; c.e.classList.add('on'); san.setPointerCapture(e.pointerId); c.ve();
+});
+san.addEventListener('pointermove', (e) => {
+  for (const c of [trai, phai]) if (c.ngon === e.pointerId) {
+    let dx = e.clientX - c.goc[0], dy = e.clientY - c.goc[1];
+    const d = Math.hypot(dx, dy);
+    if (d > 48) { c.goc[0] += dx * (1 - 48 / d); c.goc[1] += dy * (1 - 48 / d); dx *= 48 / d; dy *= 48 / d; } // đế trôi theo ngón
+    c.x = dx; c.y = dy; c.ve();
+  }
+});
+const tha = (e) => { for (const c of [trai, phai]) if (c.ngon === e.pointerId) c.nha(); };
+san.addEventListener('pointerup', tha);
+san.addEventListener('pointercancel', tha);
+const nhaHet = () => { trai.nha(); phai.nha(); phanh = false; bam = null; };
+addEventListener('blur', nhaHet);
+document.addEventListener('visibilitychange', nhaHet);
+addEventListener('resize', nhaHet);
+
+$('#dash').addEventListener('pointerdown', () => { dash = 0.18; });
+$('#phanh').addEventListener('pointerdown', (e) => { phanh = true; e.target.setPointerCapture(e.pointerId); });
+for (const k of ['pointerup', 'pointercancel']) $('#phanh').addEventListener(k, () => { phanh = false; });
+for (const o of document.querySelectorAll('.o')) o.addEventListener('pointerdown', () => { document.querySelector('.o.chon').classList.remove('chon'); o.classList.add('chon'); });
+$('#ngucanh').addEventListener('pointerdown', () => { $('#tin').textContent = 'Đã nhặt. Nút này đổi theo việc trước mặt'; });
+
+// ---- Độ hút (mục 2 của dien-thoai.md) ----
+const lech = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+function hut(goc) {
+  const [cua, luc] = bam ? [50, 0.6] : [25, 0.5];
+  let tot = null, nho = cua * Math.PI / 180;
+  for (const m of bam ? [bam] : muc) {
+    const e = Math.abs(lech(goc, Math.atan2(m.y - nguoi.y, m.x - nguoi.x)));
+    if (e <= nho) { nho = e; tot = m; }
+  }
+  if (!tot) return [goc, null];
+  const t = Math.atan2(tot.y - nguoi.y, tot.x - nguoi.x);
+  return [t + lech(goc, t) * (1 - luc), tot];
+}
+
+let truoc = 0;
+function khung(luc) {
+  const dt = Math.min(0.05, (luc - truoc) / 1000 || 0); truoc = luc;
+  const d = Math.hypot(trai.x, trai.y);
+  if (d > 8 && !phanh) {
+    const v = (dash > 0 ? 420 : 170) * dt / d;
+    nguoi.x = Math.max(20, Math.min(940, nguoi.x + trai.x * v));
+    nguoi.y = Math.max(20, Math.min(520, nguoi.y + trai.y * v));
+  }
+  dash -= dt;
+  g.clearRect(0, 0, 960, 540);
+  for (const m of muc) {
+    g.fillStyle = m === bam ? '#F26B1D' : '#4E5A8A'; g.beginPath(); g.arc(m.x, m.y, 22, 0, 7); g.fill();
+    g.fillStyle = '#EAF1FF'; g.font = '18px sans-serif'; g.textAlign = 'center'; g.fillText(m.ten, m.x, m.y - 30);
+  }
+  g.fillStyle = '#62DDEB'; g.beginPath(); g.arc(nguoi.x, nguoi.y, 16, 0, 7); g.fill();
+  const r = Math.hypot(phai.x, phai.y);
+  if (r > 16) {
+    const tho = Math.atan2(phai.y, phai.x);
+    const [goc, m] = hut(tho);
+    const ban = r > 24 || (bam && r >= 20);
+    bam = ban && m && Math.abs(lech(goc, Math.atan2(m.y - nguoi.y, m.x - nguoi.x))) < 0.3 ? m : null;
+    g.lineWidth = ban ? 6 : 2; g.strokeStyle = ban ? '#F26B1D' : '#AAB6DC';
+    g.beginPath(); g.moveTo(nguoi.x, nguoi.y); g.lineTo(nguoi.x + Math.cos(goc) * 260, nguoi.y + Math.sin(goc) * 260); g.stroke();
+  } else bam = null;
+  requestAnimationFrame(khung);
+}
+
+// ---- Các màn ----
+const nut = (ds) => ds.map((s) => `<button>${s}</button>`).join('');
+const cot = (noi, kieu = 'flex:1') => `<div class="cot" style="${kieu}">${noi}</div>`;
+const nhieu = (ten, n) => Array.from({ length: n }, (_, i) => `${ten} ${i + 1}`);
+const haiCot = (trai_, phaiNoi) => cot(nut(trai_), 'width:240px') + cot(phaiNoi);
+const MAN = {
+  'Kho': [`<div class="cot to"><div class="luoi">${nut(nhieu('Món', 30))}</div></div>` + cot('<b>Mảnh vỏ Cradle</b><p>Đang có 14</p><p>Dùng cho: Sửa Khoang neo</p>', 'width:280px'), ''],
+  'Xưởng': [haiCot(nhieu('Công thức', 12), '<b>Đạn Stasis</b><p>Mảnh vỏ 4 / 2 ✓</p><p>Dây cáp 1 / 3 ✕</p><p>Số lượng</p><div><button>−</button> 1 <button>+</button></div>'), '<button>Chế phần thiếu</button><button class="chinh">Chế</button>'],
+  'Shop': [haiCot(nhieu('Hàng', 10), '<b>Van tiết lưu</b><p>Giá 450 Tally ✓</p><p>Đang có 1.240 Tally</p>'), '<button class="chinh">Mua</button>'],
+  'Khoang': [['Vật liệu', 'Linh kiện', 'Tally'].map((t) => cot(`<b>${t}</b><p>Mảnh vỏ 14 / 14 ✓</p><p>Bo mạch 2 / 4 ✕</p>`)).join(''), '<button class="chinh">Sửa Khoang neo</button>'],
+  'Cảng': [cot(nut(['Gel Oxy x2', 'Pin x1', 'Tấm vá x0']), 'width:170px;align-self:flex-start') + '<div class="to" style="text-align:center">Còn 02:14<br><br>Tàu 2 gọi: Gel Oxy</div>', '<button>Từ chối</button><button class="chinh">Giao tàu 2</button>'],
+  'Bản đồ': ['<div class="cot to" style="align-items:center;justify-content:center">Kéo một ngón, chụm hai ngón</div>', '<button>Chú giải</button><button>−</button><button>+</button><button>Trọn</button>'],
+  'Sổ tay': [haiCot(['Mục tiêu', 'Driftlife', 'Trạm', 'Người', 'Ghi chép', 'Hướng dẫn'], nhieu('Dòng nội dung', 16).map((t) => `<p>${t}</p>`).join('')), ''],
+  'Thoại': ['<div class="to" style="display:flex;align-items:flex-end"><div class="cot" style="flex-direction:row;height:132px;width:100%"><div style="width:96px;background:var(--o);flex:none"></div><div><b>Ingrid</b><p>Khoang neo mà chạy lại thì tàu buôn ghé được. Mang mảnh vỏ về đây, tôi chỉ cách vá.</p></div></div></div>', '<button class="chinh">Tiếp</button>'],
+  'Tạm dừng': [`<div style="margin:auto;display:flex;flex-direction:column;gap:8px;width:260px">${nut(['Tiếp tục', 'Sổ tay', 'Cài đặt', 'Về màn mở đầu'])}</div>`, ''],
+  'Cargo': ['<div class="to"></div>' + cot(nut(nhieu('Món', 8)), 'width:300px'), '<button class="chinh">Thả</button>'],
+};
+function mo(ten) {
+  nhaHet();
+  $('#che').hidden = false;
+  $('#che h1').textContent = ten || 'Các màn';
+  $('#che main').innerHTML = ten ? MAN[ten][0] : `<div class="luoi" style="grid-template-columns:repeat(3,1fr);flex:1">${nut(Object.keys(MAN))}</div>`;
+  $('#che footer').innerHTML = ten ? MAN[ten][1] : '';
+}
+$('#menu').addEventListener('click', () => mo());
+for (const b of document.querySelectorAll('[data-man]')) b.addEventListener('click', () => mo(b.dataset.man));
+$('#che main').addEventListener('click', (e) => { const t = e.target.textContent; if ($('#che h1').textContent === 'Các màn' && MAN[t]) mo(t); });
+$('#dong').addEventListener('click', () => { $('#che').hidden = true; });
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+trai.ve(); phai.ve(); requestAnimationFrame(khung);
+</script>
+</body>
+</html>
