@@ -1,4 +1,6 @@
-# Đi lại trong trạm (GD-146, PROPOSED)
+# Đi lại trong trạm (GD-146, đã làm ở bản 133)
+
+**Trạng thái (2026-12-29): đã làm, bản 133 (commit 4aa19a08), GDM duyệt. Luật hiện hành ở `gdd/he-thong/tram-va-cang.md` A1 và `ux-ui.md` 2.7. File này giữ lại phần phân tích trước khi làm.**
 
 Người viết: gd-ux, 2026-12-28. Đề: `briefs/dot56-am-va-tram.md`. Bản đọc: mã bản 131 (`greybox-web/src/tram/`).
 
