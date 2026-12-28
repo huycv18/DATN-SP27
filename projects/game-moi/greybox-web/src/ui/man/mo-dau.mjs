@@ -1,8 +1,8 @@
 // UI-01 Home, UI-02 Thế giới mới (chọn nhân vật), UI-55 Cách chơi. Ba màn K4 dùng chung một mô hình,
 // đổi qua lại ngay tại đây vì không đụng gì tới game.
 import { el, nut, xacNhan, thanhDay, phimDay } from '../bo.mjs';
-import { MO_DAU } from '../../data/chi-dan.mjs';
-import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham } from '../../data/cai-dat.mjs';
+import { MO_DAU, CACH_CHAM } from '../../data/chi-dan.mjs';
+import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham, mayManCham } from '../../data/cai-dat.mjs';
 import { nenTranh, hinhMan } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
@@ -154,7 +154,10 @@ const cachChoi = (sang) => [
   tranhHome(),
   el('div', 'phu-toi'),
   el('h1', null, 'Cách chơi'),
-  el('div', 'giua-phim', [el('section', 'ui-panel trang', bangPhim()), el('p', 'ui-phu', MO_DAU.chan)]),
+  mayManCham()
+    ? el('div', 'giua-phim dt-cach', el('section', 'ui-panel trang', [el('p', null, CACH_CHAM.dau),
+      ...CACH_CHAM.muc.map(([ten, viec]) => el('div', 'ui-bang-phim', [el('b', null, ten), el('span', null, viec)]))]))
+    : el('div', 'giua-phim', [el('section', 'ui-panel trang', bangPhim()), el('p', 'ui-phu', MO_DAU.chan)]),
   thanhDay(null, phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: () => sang(null, 'cach') })),
 ];
 

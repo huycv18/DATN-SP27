@@ -434,6 +434,11 @@ button.the-tiep{cursor:pointer}
 .ui-ds-phim{display:flex;flex-direction:column}
 .ui-ds-phim .ui-bang-phim{min-height:72px;gap:32px;border-bottom:2px dashed var(--ui-chu-phu)}
 .ui-ds-phim .ui-bang-phim>span:first-child{width:250px;flex:none}
+.ui-mo-dau .giua-phim.dt-cach{left:160px;width:1600px;top:150px;max-height:800px;overflow-y:auto;touch-action:pan-y}
+.ui-mo-dau .dt-cach .ui-panel{padding:24px 56px;font-size:calc(var(--nut-cham)*.27);line-height:1.35}
+.ui-mo-dau .dt-cach p{margin:0 0 8px;text-align:center;font-weight:700}
+.ui-mo-dau .dt-cach .ui-bang-phim{gap:32px;align-items:baseline;min-height:0;padding:6px 0;border-bottom:2px dashed var(--ui-chu-phu)}
+.ui-mo-dau .dt-cach b{flex:none;width:420px}
 .ui-cai-dat::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(46% 74% at 50% 42%,var(--ui-hud-lot) 62%,color-mix(in srgb,var(--ui-hud-lot) 60%,transparent) 88%,color-mix(in srgb,var(--ui-hud-lot) 40%,transparent))} /* trên tranh Home, dưới chữ */
 .ui-cai-dat .ui-nen-tranh{z-index:-1}
 .ui-cai-dat .cot{position:absolute;inset:0 0 80px;display:flex;flex-direction:column;align-items:center;padding-top:150px}
