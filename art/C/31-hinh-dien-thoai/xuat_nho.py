@@ -7,9 +7,10 @@ Tỷ lệ theo nhóm. Điện thoại ngang 390 px cao, vẽ ở 1,5 tới 2 px 
  - Hình rời dưới 108 (Scrapmaw 70 tới 99): giữ nguyên, thu nữa là mờ.
  - Hình phủ nhân vật 3D: nửa cỡ, uv là tỷ lệ nên bảng không đổi.
  - Tranh phủ màn rộng từ 1000 px: nửa cỡ. Chân dung và tranh nhỏ hơn: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC.
+ - Tấm nhiều ô của người chơi (*-2d): ba phần tư, 144 px một ô. Điện thoại vẽ một ô cỡ 130 tới 145 px, nên nửa cỡ thì mờ. Bề rộng phải chia hết cho 8 cột.
  - Danh sách phải giữ nguyên cỡ dù to: GIU_CO bên dưới. Nhóm không xuất: KHONG_XUAT.
 """
-import json, shutil, sys
+import json, math, shutil, sys
 from fnmatch import fnmatch
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -23,7 +24,6 @@ GIU_CO = {
     "ui/tranh/tram-da-sua.webp": "như tram-hong, và vùng cắt từng phòng tính theo px của khung 1920 x 1080",
     "nhan-vat/ingrid-tram.webp": "tấm nhiều ô, src/tram/ve.mjs cắt ô theo cỡ px ghi trong mã",
     "nhan-vat/linh-tram.webp": "như ingrid-tram",
-    "nhan-vat/*-2d.webp": "tấm nhiều ô, src/nhan-vat/hinh-2d.mjs cắt ô theo cỡ px ghi trong mã",
     "ENV-01_b.png": "nền trời: src/render/render.mjs vẽ 1 px của file là 1 px màn, thu là mất phần dư để trôi",
     "sinh-vat/*": "ảnh gom bộ phận, tọa độ trong bảng khớp là px. Muốn thu thì xuất lại bằng cat.py",
 }
@@ -31,7 +31,7 @@ KHONG_XUAT = ("Không khai trong bảng", "Splash", "Giao diện", "Icon")  # d�
 
 
 def ke(phong=None):
-    """{ file: chia } và bảng hình mới. chia 2 là nửa cỡ, 1 là chép nguyên."""
+    """{ file: chia } và bảng hình mới. chia 2 là nửa cỡ, 4/3 là ba phần tư, 1 là chép nguyên."""
     d = json.loads((G / "bang-anh.json").read_text("utf8")); chia = {}
     giu = {m: 0 for m in GIU_CO}
     def co(f):
@@ -49,15 +49,18 @@ def ke(phong=None):
     if not phong:
         for f, n in DO.nhom().items():
             if f in chia or n in KHONG_XUAT: continue
-            chia[f] = 1 if co(f) else 2 if n == "Nhân vật" or n == "Tranh màn, chân dung" and Image.open(G / f).width >= 1000 else 1
+            chia[f] = 1 if co(f) else 4 / 3 if f.endswith("-2d.webp") else 2 if n == "Nhân vật" or n == "Tranh màn, chân dung" and Image.open(G / f).width >= 1000 else 1
         assert all(giu.values()), ("mẫu trong GIU_CO không khớp hình nào", giu)
     return chia, d
+
+
+def cat(v, c): return math.ceil(v / c - 1e-6)
 
 
 def mot(v):
     f, c, ra = v; a, b = G / f, Path(ra) / "anh" / f; b.parent.mkdir(parents=True, exist_ok=True)
     if c == 1: shutil.copyfile(a, b); return f, a.stat().st_size, b.stat().st_size, 0
-    im = Image.open(a); w, h = im.size; im = im.convert("RGBa" if "A" in im.getbands() or im.mode == "P" else "RGB").resize((-(-w // c), -(-h // c)), Image.LANCZOS)
+    im = Image.open(a); w, h = im.size; im = im.convert("RGBa" if "A" in im.getbands() or im.mode == "P" else "RGB").resize((cat(w, c), cat(h, c)), Image.LANCZOS)
     im = im.convert("RGBA") if im.mode == "RGBa" else im
     im.save(b, **(dict(quality=82, alpha_quality=90, method=5) if b.suffix == ".webp" else dict(optimize=True))); return f, a.stat().st_size, b.stat().st_size, 1
 
@@ -68,5 +71,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as t: kq = list(t.map(mot, [(f, c, str(ra)) for f, c in chia.items()], chunksize=16))
     (ra / "anh/bang-anh.json").write_text(json.dumps(d, ensure_ascii=False), "utf8")
     for f, c in chia.items():
-        a, b = Image.open(G / f).size, Image.open(ra / "anh" / f).size; assert b == (-(-a[0] // c), -(-a[1] // c)), f
-    print(f"{len(kq)} file, {sum(k[3] for k in kq)} file nửa cỡ, tải {sum(k[1] for k in kq) / 1e6:.1f} -> {sum(k[2] for k in kq) / 1e6:.1f} MB")
+        a, b = Image.open(G / f).size, Image.open(ra / "anh" / f).size; assert b == (cat(a[0], c), cat(a[1], c)) and (not f.endswith("-2d.webp") or b[0] % 8 == b[1] % (b[0] // 8) == 0), f
+    print(f"{len(kq)} file, {sum(k[3] for k in kq)} file thu nhỏ, tải {sum(k[1] for k in kq) / 1e6:.1f} -> {sum(k[2] for k in kq) / 1e6:.1f} MB")

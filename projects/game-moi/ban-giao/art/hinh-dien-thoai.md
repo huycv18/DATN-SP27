@@ -2,7 +2,7 @@
 
 Người viết: Art Lead, 2026-12-29. GDM đã duyệt chất lượng, Tech Lead đã chốt khuôn gói. Phần Art xong, Dev 2 nối vào `gom.mjs` và `main.mjs` ở bước 4 của GD-151. Không xuất hàng loạt, không commit hình sinh ra.
 
-Kết luận: bộ nhẹ gồm 23 gói theo vùng, một mục lục và một bảng hình, tải hết 26,9 MB. Không có file hình lẻ nào thêm vào bản web. Cả bản web lên khoảng 460 file, dưới trần 512. Cộng cỡ file thì phần tải trước Home khoảng 6,5 MB nếu chỉ nạp người đang chọn, 8,2 MB nếu nạp cả bốn người, đều dưới đích 10 MB. Chưa đo bằng trình duyệt trên điện thoại.
+Kết luận: bộ nhẹ gồm 23 gói theo vùng, một mục lục và một bảng hình, tải hết 26,4 MB. Không có file hình lẻ nào thêm vào bản web. Cả bản web lên khoảng 460 file, dưới trần 512. Cộng cỡ file thì phần tải trước Home khoảng 6,3 MB nếu chỉ nạp người đang chọn, 7,6 MB nếu nạp cả bốn người, đều dưới đích 10 MB. Chưa đo bằng trình duyệt trên điện thoại.
 
 ## Khuôn gói (Tech Lead chốt 2026-12-29)
 
@@ -15,7 +15,7 @@ Art giữ file xếp gói ở `art/C/31-hinh-dien-thoai/xep-goi.json`. Cột M�
 | Gói | Có gì | Hình | Gói (MB) | Mở (MB) |
 |---|---|---|---|---|
 | `home` | Tranh Home, thẻ trạm, dáng đứng lúc chọn người | 10 | 0,77 | 9,8 |
-| `viet`, `niamh`, `jonas`, `mei` | Hình phủ 3D và tấm nhiều ô của từng người | 4 mỗi gói | 0,47 tới 0,73 | 22 tới 23 |
+| `viet`, `niamh`, `jonas`, `mei` | Hình phủ 3D và tấm nhiều ô của từng người | 4 mỗi gói | 0,37 tới 0,54 | 13 tới 14 |
 | `nguoi-tram` | Chân dung, Ingrid và Linh trên trạm, Tikko | 17 | 0,64 | 18,2 |
 | `tranh-man` | Tranh trạm, bản đồ, khoang, các buổi tối | 23 | 2,49 | 48,8 |
 | `tram-ngu` | KH01 | 13 | 0,26 | 10,2 |
@@ -68,14 +68,15 @@ Script gom bản web chỉ lấy hình có trong bảng, nên 138 file này vố
 | Hình phủ nhân vật 3D | Nửa cỡ |
 | Tranh màn rộng từ 1000 px | Nửa cỡ, trừ hai dòng dưới |
 | Tranh trạm `tram:hong`, `tram:da-sua`, nền trời | Giữ, mã vẽ theo cỡ thật của file nên thu là hỏng khung |
-| Tấm nhiều ô: `*-2d`, Ingrid, Linh | Giữ, mã cắt ô theo cỡ px ghi trong mã |
+| Tấm 2D của bốn người chơi (`*-2d`) | Ba phần tư, 144 px một ô. Điện thoại vẽ một ô cỡ 130 tới 145 px nên nửa cỡ thì mờ. Mã đọc cỡ ô từ bề rộng hình (18f08a59) |
+| Tấm nhiều ô của Ingrid, Linh | Giữ, `src/tram/ve.mjs` vẫn cắt ô theo cỡ px ghi trong mã |
 | Scrapmaw, bộ phận khớp, giao diện, icon, chân dung | Giữ, thu nữa là mờ |
 
 Hình phải giữ nguyên cỡ dù to nằm ở `GIU_CO` trong `xuat_nho.py`, mỗi dòng kèm lý do. Tên trong danh sách không còn khớp hình nào thì script dừng.
 
 ## Chất lượng
 
-Chạy game với hai bộ, chụp C2 và KH05 cùng chỗ (`art/C/31-hinh-dien-thoai/so-hai-bo.png`). Trên điện thoại vẽ 2 px thật mỗi px: C2 lệch thấy được 0,1% số điểm, KH05 0,7%. Các vùng khác chưa chụp. Bộ nhẹ không dùng cho PC.
+Chạy game với hai bộ, chụp C2 và KH05 cùng chỗ (`art/C/31-hinh-dien-thoai/so-hai-bo.png`). Trên điện thoại vẽ 2 px thật mỗi px: C2 lệch thấy được 0,1% số điểm, KH05 0,7%. Bốn người chơi cũng đã chụp ở hai chỗ đó: bản 3D không thấy khác, bản 2D mềm hơn một chút. Các vùng khác chưa chụp. Bộ nhẹ không dùng cho PC.
 
 ## Cách dùng
 
