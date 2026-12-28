@@ -295,15 +295,15 @@ test('thứ tự vẽ: vách dài đúng ở cả hai bên, kể cả khi tâm v
 test('bóng: số theo do-sau-thi-giac.md 4.3', () => {
   const table = map.ShadowVisualProfile[0];
   const two = shadowParams(2, table);
-  assert.deepEqual([two.size, +two.alpha.toFixed(2), two.blur], [0.8, 0.73, 8]);
+  assert.deepEqual([two.size, +two.alpha.toFixed(2), two.blur], [0.8, 0.61, 9.6]);
   const far = shadowParams(4.5, table);
-  assert.deepEqual([+far.size.toFixed(2), +far.alpha.toFixed(2), far.blur], [0.55, 0.52, 18]);
+  assert.deepEqual([+far.size.toFixed(2), +far.alpha.toFixed(2), far.blur], [0.55, 0.44, 17.85]);
   assert.equal(shadowParams(5.1, table), null);
-  near(shadowParams(2, { ...table, StrengthMultiplier: 0.5 }).alpha, 0.43 * (1 - 2 / 10.5) * 0.5, 1e-9);
+  near(shadowParams(2, { ...table, StrengthMultiplier: 0.5 }).alpha, 0.353 * (1 - 2 / 11) * 0.5, 1e-9);
   // GD-143: sàn, mảnh trôi, tàu lớn khác nhau rõ, vật nhô lên thì bóng co, nhòe, nhạt.
   const nhin = (hit, cao = 0) => shadowParams(lookDistance(hit, cao, table), table);
   const [san, manh, tau] = [nhin({ layer: 'SAN', d: 0.25 }), nhin({ layer: 'L2', d: 2 }), nhin({ layer: 'TAU', d: 2.5 })];
-  for (const [a, b] of [[san, manh], [manh, tau]]) assert.ok(a.size - b.size > 0.15 && a.alpha - b.alpha > 0.12 && b.blur - a.blur >= 6);
+  for (const [a, b] of [[san, manh], [manh, tau]]) assert.ok(a.size - b.size > 0.15 && a.alpha - b.alpha > 0.1 && b.blur - a.blur >= 5);
   const [cao, thap] = [nhin({ layer: 'SAN', d: 0.25 }, 0.14), nhin({ layer: 'SAN', d: 0.25 }, -0.14)];
   assert.ok(cao.size < thap.size && cao.alpha < thap.alpha && cao.blur > thap.blur);
   assert.ok(nhin({ layer: 'TAU', d: 2.5 }, 9), 'cao mấy cũng không mất bóng');

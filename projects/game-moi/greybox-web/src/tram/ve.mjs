@@ -308,7 +308,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     if (t.phong) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
     veLop(lop('ngoai'));
     veLop(lop('san'));
-    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && phongTai(...c) === t.phong).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.3, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && phongTai(...c) === t.phong).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.

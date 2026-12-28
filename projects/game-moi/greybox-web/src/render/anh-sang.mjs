@@ -457,7 +457,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         }
         // Bóng chạm chân: luôn có để vật bám sàn.
         for (const [no, a] of [[0.22, 0.16], [0.1, 0.24]]) {
-          c.fillStyle = `rgba(8,8,30,${a})`; // vật cảnh
+          c.fillStyle = `rgba(8,8,30,${v.nguoi ? a * 1.7 : a})`; // vật cảnh. Người chơi đậm hơn để lúc nào cũng thấy chân chạm sàn
           ve(c, baoLoi(v.foot.map(([x, z]) => { const [ex, ez] = [x - v.x, z - v.z]; const e = Math.hypot(ex, ez) || 1; return diem(cam, x + (ex / e) * no, z + (ez / e) * no); })));
           c.fill();
         }

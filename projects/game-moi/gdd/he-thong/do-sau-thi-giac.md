@@ -100,8 +100,8 @@ Số đang chạy từ bản 131 (GD-143, PROTOTYPE), bảng `ShadowVisualProfil
 | Thông số | Công thức | Sàn, d = 0,25 | Mảnh trôi L2, d = 2 | Tàu lớn L3, tính như d = 4 | d lớn hơn 5 |
 |---|---|---|---|---|---|
 | Cỡ so với bề rộng vật | max(0,5, 1 - d/10) | 98% | 80% | 60% | Không bóng |
-| Độ đậm | max(0,2, 0,43 x (1 - d/10,5)) x 2,1 | 88% | 73% | 56% | Không bóng |
-| Độ nhòe, trên bóng rộng 128 px | 4 px mỗi u | 1 px | 8 px | 16 px | |
+| Độ đậm | max(0,2, 0,353 x (1 - d/11)) x 2,1 | 72% | 61% | 47% | Không bóng |
+| Độ nhòe, trên bóng rộng 128 px | 3 px cộng 3,3 px mỗi u | 4 px | 10 px | 16 px | |
 
 - Vật dập dềnh lên cao (4.4b) thì d cộng thêm độ cao lúc đó nhân 6 (`HeightGain`), xuống thấp thì trừ: bóng co, nhòe, nhạt theo nhịp của vật. Chỗ bóng rơi không đổi.
 - Đồ rơi ra cũng có bóng. Bề rộng bóng theo cỡ thật của vật.

@@ -110,7 +110,7 @@ export function shadowParams(d, p) {
   return {
     size: Math.max(p.SizeFloor, 1 - d / p.SizeDistanceDivisor),
     alpha: Math.min(1, Math.max(p.OpacityFloor, p.OpacityBase * (1 - d / p.OpacityDistanceDivisor)) * p.StrengthMultiplier),
-    blur: p.BlurPerUnit * d,
+    blur: p.BlurBase + p.BlurPerUnit * d,
   };
 }
 
