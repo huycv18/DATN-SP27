@@ -49,7 +49,7 @@ def main(ma, ra):
     for i, (t, im) in enumerate(ds): o.paste(tren(im.crop(im.getbbox()), (295, 270)), (30 + i * 305, 850)); d.text((34 + i * 305, 1125), t, font=F(20, 0), fill="#F3EFE6")
     x = 30; tl = GAME / du["pxPerU"] / 4
     for im in [goc] + [q for _, q in ds]: im = im.crop(im.getbbox()); im = im.resize((max(1, round(im.width * tl)), max(1, round(im.height * tl))), Image.LANCZOS); w = max(150, im.width + 10); o.paste(tren(im, (w, 130)), (x, 1170)); x += w + 8
-    d.text((30, 1303), "Hàng dưới: cỡ thật trong game, camera 5,7", font=F(20, 0), fill="#F3EFE6"); o.save(ra); print(f"khớp {dat:.2f}%")
+    d.text((30, 1303), "Hàng dưới: cỡ thật trong game, camera 5,7" if goc.height * tl <= 130 else "Hàng dưới: thu nhỏ, trong game con này to hơn", font=F(20, 0), fill="#F3EFE6"); o.save(ra); print(f"khớp {dat:.2f}%")
 
 
 def day(ra):
