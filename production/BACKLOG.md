@@ -149,10 +149,10 @@ Mã lớn nhất đã cấp: GD-129
 | GD-142 | game-moi | Nâng cấp công cụ và trang bị tốn Tally cộng vật liệu tinh chế. Đề `projects/game-moi/briefs/dot55-ban-131.md` | gd-tech, Tech Lead giao Dev | Lead chốt 2026-12-28 | done (bản 131, 132) |  |
 | GD-143 | game-moi | Bóng đổ to nhỏ, rõ mờ, đậm nhạt theo độ cao và lớp. Cùng đề đợt 55 | Tech Lead giao Dev | GDM soi ảnh | done (bản 131, 132) |  |
 | GD-144 | game-moi | Jonas và Mei vào game, hình của Thơ. Cùng đề đợt 55 | Art Lead, Tech Lead giao Dev | GDM soi ảnh | done (bản 131, 132) |  |
-| GD-145 | game-moi | Hoàn thiện tiếng động: 51 âm MVP của bản chơi đơn, cửa và nền từng phòng. Đề `projects/game-moi/briefs/dot56-am-va-tram.md` | Dev 1 | Lead nghe từng nhóm | doing |  |
+| GD-145 | game-moi | Hoàn thiện tiếng động: 51 âm MVP của bản chơi đơn, cửa và nền từng phòng. Đề `projects/game-moi/briefs/dot56-am-va-tram.md` | Dev 1 | Lead nghe từng nhóm | done (bản 132, 134), chờ Lead nghe |  |
 | GD-146 | game-moi | Đi lại và đổi phòng trong trạm liền mạch. Cùng đề đợt 56 | gd-ux, Tech Lead giao Dev | Lead xem clip một cặp phòng | done (bản 133) |  |
 | GD-147 | game-moi | Lỗi: không phá được neo thứ hai của Scrapmaw. Đề `projects/game-moi/briefs/dot57-boss-va-dien-hoat.md` | Tech Lead giao Dev | Chặn bản 131 | done (bản 131, 132) |  |
 | GD-148 | game-moi | Scrapmaw phải đe dọa: đòn với tới cả phòng, đổi nhịp theo neo. Cùng đề đợt 57 | gd-combat, Tech Lead giao Dev | Sim ba hồ sơ, GDM duyệt | done (bản 131, 132) |  |
-| GD-149 | game-moi | Diễn hoạt Scrapmaw và bốn Driftlife bằng hình cắt lớp. Cùng đề đợt 57 | Art Lead, Dev 1 | Lead xem clip Driftmoth | doing |  |
-| GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | doing |  |
-| GD-151 | game-moi | Bản web chơi được trên điện thoại bằng tay, cùng link. Đề `projects/game-moi/briefs/dot59-dien-thoai.md` | gd-ux, Tech Lead giao một Dev riêng | Sau bản 131 | doing |  |
+| GD-149 | game-moi | Diễn hoạt Scrapmaw và bốn Driftlife bằng hình cắt lớp. Cùng đề đợt 57 | Art Lead, Dev 1 | Lead xem clip Driftmoth | done (bản 132, 133) |  |
+| GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | done trên web (bản 134), còn xuất GLB |  |
+| GD-151 | game-moi | Bản web chơi được trên điện thoại bằng tay, cùng link. Đề `projects/game-moi/briefs/dot59-dien-thoai.md` | gd-ux, Tech Lead giao một Dev riêng | Sau bản 131 | doing (bản thử 133, 134) |  |
