@@ -62,22 +62,22 @@ def cua_phong_dong(r):
     return xep(0.66, (truot, 0), (bua(r, 105, -18), 0.33), (gio(r, 0.14, [(0, 4200), (0.14, 2400)], [(0, 1), (0.14, 0.001)], muc=-31), 0.44))
 
 
-def u(r, ds, lung=0.12):
+def u(r, ds, lung=0.12, giay=VONG):
     """Nền ù: các sin chạy tròn vòng, phình xẹp chậm."""
-    t = truc(mau(VONG))
-    return sum(a * np.sin(2 * np.pi * round(f * VONG) / VONG * t + r.uniform(0, 6)) for f, a in ds) * (1 + lung * troi(r, len(t), 0.4))
+    t = truc(mau(giay))
+    return sum(a * np.sin(2 * np.pi * round(f * giay) / giay * t + r.uniform(0, 6)) for f, a in ds) * (1 + lung * troi(r, len(t), 0.4))
 
 
-def hoi_nen(r, giua, rong, tho=0.15, nhip=0.5):
-    n = mau(VONG)
+def hoi_nen(r, giua, rong, tho=0.15, nhip=0.5, giay=VONG):
+    n = mau(giay)
     return nhieu_ve(r, n, lambda t, f: dinh(f, giua, rong), True) * (1 + tho * troi(r, n, nhip))
 
 
-def rai(r, so, tieng, muc_lech=4):
+def rai(r, so, tieng, muc_lech=4, giay=VONG):
     """Vài tiếng nhỏ rơi lệch nhịp trong vòng, không đều để khỏi nghe ra tiếng lặp."""
-    x = np.zeros(mau(VONG))
+    x = np.zeros(mau(giay))
     for i in range(so):
-        dat(x, tieng(), (i + r.uniform(0.15, 0.85)) * VONG / so, 10 ** (-r.uniform(0, muc_lech) / 20), True)
+        dat(x, tieng(), (i + r.uniform(0.15, 0.85)) * giay / so, 10 ** (-r.uniform(0, muc_lech) / 20), True)
     return x
 
 
@@ -303,14 +303,14 @@ def vao_hanh_lang(r):
 
 
 def song_tram(r):
-    n = mau(VONG)
+    n = mau(14.0)  # dài như tiếng nền phòng để khỏi nghe ra vòng lặp (GDM)
     t = truc(n)
     nhieu = nhieu_ve(r, n, lambda t, f: dinh(f, 1400, 0.8), True) * (0.7 + 0.3 * np.clip(troi(r, n, 1.5), -1, 1))
     hop_am = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((220, 1), (330, 0.6), (440, 0.3)))
     bip = np.zeros(n)
-    for i in range(3):
-        dat(bip, not_coi(1046.5, 0.07, -36, 0.008), 0.6 + i * 2.0)
-    return can(nhieu, -37, True) + can(hop_am * (1 + 0.3 * np.sin(2 * np.pi * t / 3)), -34, True) + bip
+    for luc in (0.6, 3.4, 5.9, 9.1, 11.8):
+        dat(bip, not_coi(1046.5, 0.07, -36, 0.008), luc)
+    return can(nhieu, -37, True) + can(hop_am * (1 + 0.3 * np.sin(2 * np.pi * 5 * t / 14)), -34, True) + bip
 
 
 def bao_manh(r):
@@ -327,26 +327,27 @@ def bao_cap(r):
 
 
 def bao_ong(r):
-    xi = gio(r, 0.8, [(0, 3200), (0.8, 5200)], [(0, 0.05), (0.6, 0.7), (0.75, 1), (0.8, 0.001)], 0.5, -21)
+    xi = gio(r, 0.8, [(0, 1300), (0.8, 2150)], [(0, 0.05), (0.6, 0.7), (0.75, 1), (0.8, 0.001)], 0.45, -21)  # giữ dải thấp, 2,5-5 kHz nghe chói (GDM)
     return xep(0.85, (cach(300, -23, 0.02)(r), 0), (xi, 0.05))
 
 
 # ---- Nhóm 4: Cinder và truyện ----
 
 def nen_dem(r):
-    return (can(u(r, [(33, 1), (49.5, 0.5)], 0.25), -32, True) + can(hoi_nen(r, 3400, 0.6, 0.4, 0.2), -38, True)
-            + rai(r, 2, lambda: chuong(r, r.uniform(1500, 2100), 0.9, 0.2, -40), 5))
+    return (can(u(r, [(33, 1), (49.5, 0.5)], 0.25, 14.0), -32, True) + can(hoi_nen(r, 3400, 0.6, 0.4, 0.2, 14.0), -38, True)
+            + rai(r, 2, lambda: chuong(r, r.uniform(1500, 2100), 0.9, 0.2, -40), 5, 14.0))
 
 
 def trong_cinder(r):
-    return (can(u(r, [(46, 1), (92, 0.6), (139, 0.3)], 0.3), -28, True) + can(hoi_nen(r, 210, 1.3, 0.35, 0.3), -31, True)
-            + rai(r, 2, lambda: keu_cot(r, r.uniform(90, 160))) + rai(r, 2, lambda: can(bua(r, r.uniform(80, 130), -20), -34), 6))
+    return (can(u(r, [(46, 1), (92, 0.6), (139, 0.3)], 0.3, 14.0), -28, True) + can(hoi_nen(r, 210, 1.3, 0.35, 0.3, 14.0), -31, True)
+            + rai(r, 4, lambda: keu_cot(r, r.uniform(90, 160)), giay=14.0) + rai(r, 4, lambda: can(bua(r, r.uniform(80, 130), -20), -34), 6, 14.0))
 
 
 def loi_u(r):
-    t = truc(mau(VONG))
-    nhip = 0.45 + 0.55 * np.maximum(0, np.sin(np.pi * t / 2)) ** 4  # một nhịp mỗi hai giây
-    return can(u(r, [(37, 1), (74, 0.8), (111, 0.45), (148, 0.25), (222, 0.1)], 0.04) * nhip, -24, True) + can(hoi_nen(r, 1200, 0.8), -37, True)
+    t = truc(mau(14.0))
+    nhip = 0.45 + 0.55 * np.sin(np.pi * t / 2) ** 4  # một nhịp mỗi hai giây
+    return (can(u(r, [(37, 1), (74, 0.8), (111, 0.45), (148, 0.25), (222, 0.1)], 0.04, 14.0) * nhip, -24, True)
+            + can(hoi_nen(r, 1200, 0.8, giay=14.0), -37, True))
 
 
 def dap_cua(r):
@@ -474,9 +475,9 @@ NHOM = {
         ('AMB_Void_Night', 'nen', 'Ù thấp lạnh, gió mảnh, ping xa thưa', 'Đang ở chuyến đêm', nen_dem),
         ('AMB_Cinder_Interior', 'nen', 'Kim loại rền, thép vặn', 'Trong hoặc gần Station Cinder', trong_cinder),
         ('AMB_Core_Hum', 'nen', 'Ù lõi nặng, đập hai giây một nhịp', 'Trong khoang lõi của Scrapmaw', loi_u),
-        ('SFX_Door_Thumping', 'lap', 'Hai cú đập rồi tiếng kéo lê', 'Đứng gần cửa khoang máy chưa mở', dap_cua),
+        ('SFX_Door_Thumping', 'mot-lan', 'Hai cú đập rồi tiếng kéo lê', 'Gần cửa khoang máy, cách nhau không đều 6 tới 14 giây, tắt khi vào trận', dap_cua),
         ('SFX_Cryo_Pod_Pull', 'lap', 'Mô tơ buồng gõ đều', 'Đang kéo buồng ngủ đông', keo_buong),
-        ('SFX_Pod_Pulse', 'lap', 'Một bíp mỗi nhịp', 'Buồng còn chạy trong tầm nghe', nhip_buong),
+        ('SFX_Pod_Pulse', 'lap', 'Một bíp mỗi nhịp', 'Buồng còn chạy trong tầm khoảng 8 u', nhip_buong),
         ('SFX_Story_Clue', 'mot-lan', 'Một tiếng chuông', 'Nhặt vật manh mối', manh_moi),
         ('SFX_Wake_Alarm', 'canh-bao', 'Ba tiếng báo yếu rồi buồng xả khí', 'Cảnh tỉnh dậy đầu game', tinh_day),
         ('SFX_Oru_Engine', 'mot-lan', 'Động cơ lọc xọc, hụt nhịp', 'Tàu Oru đầu tiên tới', tau_oru),
@@ -484,7 +485,7 @@ NHOM = {
     ], ['SFX_Anchor_Lock: bản web chưa có cảnh neo trạm vào khối xác.']),
 }
 
-BU = {'SFX_Tip_Chime': -5}  # dB, hạ so với mức của nhóm
+BU = {'SFX_Tip_Chime': -5, 'AMB_Void_Night': -5}  # dB, hạ so với mức của nhóm
 
 # Nhóm đã vào game, tao.py gộp vào BANG và BU (GDM cho nhóm 1 và 2 vào bản 132).
 DA_VAO = {ten: (ten, luc, muc, [('', '', ham)]) for so in ('1', '2') for ten, muc, _, luc, ham in NHOM[so][1]}
