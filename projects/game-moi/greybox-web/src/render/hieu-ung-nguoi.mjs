@@ -92,10 +92,11 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
       if (luong.dam <= 0) return;
       luong.chay += dt * (calm() ? 1.5 : 4);
       const voi = voiXa(cam, pl); // có model thì ra từ đáy ống xả, chưa có thì từ sau lưng
-      const a = voi ? vfx.tuMan(voi, 0.4) : { x: pl.x - ux * 0.25, z: pl.z - uz * 0.25, h: 0.5 };
+      const cho = voi.length ? voi.map((q) => vfx.tuMan(q, 0.4)) : [{ x: pl.x - ux * 0.25, z: pl.z - uz * 0.25, h: 0.5 }];
+      const a = cho[0];
       const [o, c] = [cam.toScreen(0, 0, 0), cam.toScreen(luong.cu.x, luong.cu.z, 0)];
       const dai = luong.dai * (0.4 + 0.6 * luong.dam);
-      const phun = (v) => vfx.giu(v, 'player:jet', null, null, a, { x: a.x - ux, z: a.z - uz, h: a.h }, dt, { xa: dai, dam: luong.dam, chay: luong.chay, cu: { x: c.x - o.x, y: c.y - o.y } });
+      const phun = (v) => cho.forEach((q) => vfx.giu(v, 'player:jet', null, null, q, { x: q.x - ux, z: q.z - uz, h: q.h }, dt / cho.length, { xa: dai, dam: luong.dam, chay: luong.chay, cu: { x: c.x - o.x, y: c.y - o.y } }));
       if (!makeCanvas) { phun(g); return; }
       // Lớp ánh sáng chỉ chừa vật vẽ bằng ảnh (anh-sang.mjs chep), nên luồng khí vẽ ra tờ riêng rồi dán. Dán đủ 9 số vì hình 5 số đầu tiên được coi là thân người.
       toKhi ??= makeCanvas(TO_KHI, TO_KHI);

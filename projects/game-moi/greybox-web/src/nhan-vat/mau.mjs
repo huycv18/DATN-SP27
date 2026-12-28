@@ -32,6 +32,22 @@ export const MAU = {
   vangNung: '#FFD07A', // vật cảnh
   doSung: '#D8483F', // vật cảnh
   vangSung: '#F5A417', // vật cảnh
+  lamJonas: '#1EB4D5', // vật cảnh
+  navyJonas: '#424468', // vật cảnh
+  navyJonasDam: '#353657', // vật cảnh
+  xamTim: '#BEB3C9', // vật cảnh
+  daJonas: '#FDCCAD', // vật cảnh
+  tocJonas: '#C07A62', // vật cảnh
+  kemJonas: '#FEE8DA', // vật cảnh
+  longMuJonas: '#8FA9CC', // vật cảnh
+  limeMei: '#D6E013', // vật cảnh
+  navyMei: '#454772', // vật cảnh
+  xamMei: '#DACBD0', // vật cảnh
+  kemMei: '#FEE9DC', // vật cảnh
+  daMei: '#FDDBC6', // vật cảnh
+  tocMei: '#85595F', // vật cảnh
+  tocMeiSang: '#8F5D66', // vật cảnh
+  longMuMei: '#C4C8DE', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh

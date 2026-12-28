@@ -109,7 +109,7 @@ for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g)
 for (const [canh, hinh] of Object.entries(goiCanh)) ghi(`anh/canh/${canh}.json`, JSON.stringify(hinh));
 
 // Hình phủ nhân vật 3D và hình 2D dự phòng, tên cố định theo người và bộ đồ
-for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh)-(ngoai|tram)(-2d)?\.webp$/.test(t))) {
+for (const p of readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^(viet|niamh|jonas|mei)-(ngoai|tram)(-2d)?\.webp$/.test(t))) {
   mkdirSync(join(ra, 'anh/nhan-vat'), { recursive: true });
   copyFileSync(join(WEB, 'anh/nhan-vat', p), join(ra, 'anh/nhan-vat', p));
   file.push(`anh/nhan-vat/${p}`);
@@ -144,7 +144,7 @@ html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" c
 // Nhường đường cho tranh splash (fetchpriority low). Thư viện 3D nạp sau Home nên không báo trước. Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
 const canTai = file.filter((p) => p.startsWith('src/')).filter((p) => !p.includes('do-toc-do'));
 const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin
-const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
+const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
 for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
 html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}">`).join('\n')}\n</head>`);
 html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; let n = 0; for (const l of ds) l.onload = l.onerror = () => NOVENT_TAI((++n / ds.length) * ${PHAN.ma / TONG}); })()</script>\n<div id="loi" hidden></div>`);

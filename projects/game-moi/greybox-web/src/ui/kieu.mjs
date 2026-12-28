@@ -392,6 +392,8 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-mo-dau .nguoi-home{position:absolute;pointer-events:none;animation:ui-dap-denh 5s ease-in-out infinite alternate}
 .ui-mo-dau .nguoi-home.viet{left:340px;top:480px;width:252px}
 .ui-mo-dau .nguoi-home.niamh{left:1376px;top:520px;width:145px;animation-duration:6s;animation-delay:-3s}
+.ui-mo-dau .nguoi-home.jonas{left:60px;top:120px;width:225px;animation-duration:7s;animation-delay:-2s}
+.ui-mo-dau .nguoi-home.mei{left:1640px;top:190px;width:165px;animation-duration:4.6s;animation-delay:-1s}
 .ui-mo-dau.tinh .nguoi-home{animation:none}
 .ui-mo-dau .bao-cham{position:absolute;left:50%;bottom:0;height:84px;z-index:1;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:center;gap:2px;width:max-content;text-align:center;font-size:var(--ui-co-phu)}
 @keyframes ui-dap-denh{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
@@ -417,7 +419,7 @@ button.the-tiep{cursor:pointer}
 .cot-giua .dang-chon small{color:var(--ui-muc)}
 .ui-goc .nut-home:focus,.ui-goc .the-tiep:focus{outline:0}
 .ui-goc .nut-home:focus::after,.ui-goc .the-tiep:focus::after{content:none}
-.ui-mo-dau .hai-the{position:absolute;left:520px;top:200px;width:880px;height:580px;display:flex;gap:40px}
+.ui-mo-dau .cac-the{position:absolute;left:160px;top:200px;width:1600px;height:580px;display:flex;gap:32px}
 .the-nguoi{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px;font:inherit;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-vien);border-radius:20px;cursor:pointer}
 .the-nguoi .nguoi{flex:1;min-height:0;width:100%;object-fit:contain}
 .the-nguoi b{font-size:var(--ui-co-panel)}

@@ -11,6 +11,9 @@ const DE = 0.02; // chỗ đo bàn chân, trên đế một chút, theo chiều 
 const KIEU = {
   viet: { nhun: 0.8, vai: 0.06, lac: 0.002, tay: 0.29, cao: 0.045, rong: 1.75, nhip: 0.905, rongDung: 2.3, mui: 0.175, vaiThem: 0.1, xoeTay: 0.3, tayChay: 0.45, lun: 0.0135, dau: 0.2, don: false, thang: true, ngoi: 0.002, got: 0.12 },
   niamh: { nhun: 0.85, vai: 0.1, lac: 0.045, tay: 0.32, cao: 0.055, rong: 0.8, nhip: 1.03, rongDung: 0.8, mui: 0, vaiThem: 0, xoeTay: 0, tayChay: 0.52, lun: 0, dau: 1, don: true, thang: false, ngoi: 0.006, got: 0.078 },
+  // Jonas nặng và chậm, đùi to nên tay buông xa thân. Mei nhẹ, bước ngắn và nhanh, chân nhấc cao, váy không khớp nên sải nhỏ.
+  jonas: { nhun: 0.7, vai: 0.07, lac: 0.02, tay: 0.24, cao: 0.04, rong: 1, nhip: 0.93, rongDung: 1, mui: 0.12, vaiThem: 0.05, xoeTay: 0.15, tayChay: 0.4, lun: 0.01, dau: 0.4, don: false, thang: true, ngoi: 0.002, got: 0.1 },
+  mei: { nhun: 1.15, vai: 0.1, lac: 0.03, tay: 0.36, cao: 0.06, rong: 0.9, nhip: 1.14, rongDung: 0.9, mui: 0, vaiThem: 0, xoeTay: 0.05, tayChay: 0.5, lun: 0, dau: 1.1, don: true, thang: false, ngoi: 0.006, got: 0.07 },
 };
 
 /** Sải bước đôi (u) và phần chạm đất của mỗi chân ở tốc độ v. so: { di, toc: tốc độ đi bộ và chạy nhẹ, nhipDi, nhip: bước đôi mỗi giây ở hai tốc độ đó, cham: u một chân ở trên đất }. */

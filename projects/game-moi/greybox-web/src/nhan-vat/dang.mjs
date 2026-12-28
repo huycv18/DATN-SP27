@@ -23,6 +23,14 @@ const CU_CHI = {
   niamh: [ // đưa cổ tay lên liếc đồng hồ Oxy
     { dai: 2.4, nga: 0.1, muc: { vaiT: -0.8, khuyuT: -2.1, dang: 0.15, dangT: 0.55, dauX: 0.4, dauY: -0.55, hongP: -0.1, hongT: -0.35, goiP: 0.3, goiT: 0.8 } },
   ],
+  jonas: [ // khoanh tay trên bụng, rồi đẩy gọng kính
+    { dai: 3, nga: -0.04, muc: { vaiP: -0.75, vaiT: -0.75, khuyuP: -1.7, khuyuT: -1.7, dangP: -0.35, dangT: -0.35, dauX: 0.12 } },
+    { dai: 1.4, nga: 0.04, muc: { vaiP: -1.35, khuyuP: -2.2, dangP: -0.3, dauX: 0.2 } },
+  ],
+  mei: [ // vỗ balo hai cái, rồi nhìn quanh
+    { dai: 1.8, nga: 0.05, muc: { vaiP: 0.7, khuyuP: -1.2, dangP: 0.35, dauX: -0.05, dauY: 0.6 } },
+    { dai: 1.8, nga: 0, muc: { dauY: -0.75, dauX: -0.12 } },
+  ],
 };
 function cuChi(d, id, giay) {
   if (giay < 5) return;

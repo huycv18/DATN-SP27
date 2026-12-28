@@ -4,7 +4,7 @@ import { createViec } from '../nhan-vat/viec.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 
 // Màu theo người đang điều khiển: vòng chân, vạch ngắm, viền khi bị che, đường dóng xuống bóng.
-const MAU_NGUOI = { viet: '#F26B1D', niamh: '#D6309B' }; // vật cảnh
+const MAU_NGUOI = { viet: '#F26B1D', niamh: '#D6309B', jonas: '#1FB5D6', mei: '#D8E21F' }; // vật cảnh
 export const mauNguoi = () => MAU_NGUOI[nhanVat()];
 
 const bo3d = (ctx) => (ctx.render?.nhanVat && !ctx.render.nhanVat.mat ? ctx.render.nhanVat : null);
@@ -75,10 +75,9 @@ export function dauNong(cam, pl) {
   const k = 108 * cam.scale();
   return { x: p.x + nong.x * k, y: p.y + nong.y * k };
 }
-/** Đáy vòi xả sau lưng trên màn và véc tơ phụt dài 1 u: { x, y, dx, dy }. null khi vẽ trụ hay mặc đồ trạm. Trễ một khung như banTay. */
+/** Đáy các vòi xả sau lưng trên màn và véc tơ phụt dài 1 u: [{ x, y, dx, dy }]. Rỗng khi vẽ trụ hay mặc đồ trạm. Trễ một khung như banTay. */
 export function voiXa(cam, pl) {
-  if (!voi) return null;
   const p = cam.toScreen(pl.x, pl.z, 0.5);
   const k = 108 * cam.scale();
-  return { x: p.x + voi[0].x * k, y: p.y + voi[0].y * k, dx: (voi[1].x - voi[0].x) * k, dy: (voi[1].y - voi[0].y) * k };
+  return (voi ?? []).map(([a, b]) => ({ x: p.x + a.x * k, y: p.y + a.y * k, dx: (b.x - a.x) * k, dy: (b.y - a.y) * k }));
 }

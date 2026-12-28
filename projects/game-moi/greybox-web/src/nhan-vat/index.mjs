@@ -1,4 +1,4 @@
-// Vẽ Việt và Niamh bằng three.js ra canvas riêng rồi đặt vào cảnh 2D như một hình sprite. Đặc tả: NHAN-VAT-3D.md.
+// Vẽ bốn người chơi bằng three.js ra canvas riêng rồi đặt vào cảnh 2D như một hình sprite. Đặc tả: NHAN-VAT-3D.md.
 // Không có WebGL thì taoNhanVat trả null, render/nguoi.mjs vẽ bằng hình 2D chụp sẵn (hinh-2d.mjs).
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
@@ -9,7 +9,7 @@ import { VU_KHI, createCam, dungVuKhi } from './vu-khi.mjs';
 import { PX_U } from '../core/camera.mjs';
 
 export { NGUOI, HINH, dungModel };
-export const TEN = { viet: 'Việt', niamh: 'Niamh' };
+export const TEN = { viet: 'Việt', niamh: 'Niamh', jonas: 'Jonas', mei: 'Mei' };
 const NUA_TRON = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NUA_SUNG = 1.1; // đang cầm vũ khí 3D thì nới ra cho đủ nòng
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
@@ -180,8 +180,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const nong = m.dangCam?.localToWorld(new T.Vector3(...VU_KHI[camSung.ma].nong)).project(ong);
       this.dauNong = nong ? { ma: camSung.ma, x: nong.x * NUA, y: -nong.y * NUA } : null;
       // Đáy vòi xả và điểm cách nó 1 đơn vị theo hướng phụt (-y của lưng), để khí đẩy ra đúng chỗ dù thân nghiêng.
-      const day = m.voi;
-      this.voi = day ? [0, 1].map((xa) => { const q = m.khop.lung.localToWorld(new T.Vector3(day[0], day[1] - xa, day[2])).project(ong); return { x: q.x * NUA, y: -q.y * NUA }; }) : null;
+      this.voi = m.voi.map((day) => [0, 1].map((xa) => { const q = m.khop.lung.localToWorld(new T.Vector3(day[0], day[1] - xa, day[2])).project(ong); return { x: q.x * NUA, y: -q.y * NUA }; }));
       return true;
     },
   };

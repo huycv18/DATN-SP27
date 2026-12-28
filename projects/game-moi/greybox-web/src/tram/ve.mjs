@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat } from '../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
@@ -230,12 +230,12 @@ function nhichThoai(ctx, me, s) {
   if (ten && !giamChuyenDong()) {
     const ma = `NPC-${ten.toUpperCase()}`;
     const cho = NPC[ma] && choNPC(ctx.game, ma);
-    const toiNoi = ten === { viet: 'Việt', niamh: 'Niamh' }[nhanVat()];
+    const toiNoi = ten === NHAN_VAT.find(([id]) => id === nhanVat())[1];
     const q = cho ? (phongTai(...cho) === ctx.tram.phong ? { x: cho[0], y: cho[1] } : null) : toiNoi ? sangTranh(me) : null;
     if (q) {
       const o = tuTranh(q.x, q.y);
       const p = cam.toScreen(o.x, o.z);
-      dich = dichThoai(p.x, p.y, !/^(Việt|Niamh)$/.test(ten));
+      dich = dichThoai(p.x, p.y, !NHAN_VAT.some(([, t]) => t === ten));
     }
   }
   const nay = performance.now();

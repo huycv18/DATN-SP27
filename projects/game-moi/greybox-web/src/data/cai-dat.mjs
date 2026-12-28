@@ -2,7 +2,7 @@
 export const KHOA_CAI_DAT = 'novent.caidat';
 export const CO_GIAO_DIEN = [0.9, 1, 1.1, 1.25];
 export const DO_SANG = { min: 40, max: 100, buoc: 10 }; // 60 là đúng màu Art vẽ
-export const NHAN_VAT = [['viet', 'Việt'], ['niamh', 'Niamh']];
+export const NHAN_VAT = [['viet', 'Việt'], ['niamh', 'Niamh'], ['jonas', 'Jonas'], ['mei', 'Mei']];
 // Chất lượng hình: hệ số lượng bụi so với mức đang vẽ, và đèn cùng quầng sáng có vẽ không.
 export const CHAT_LUONG = { nhe: { bui: 0.4, den: 0 }, vua: { bui: 1, den: 1 }, dep: { bui: 1.6, den: 1 } };
 export const GIU_BAM = ['giu', 'bam'];

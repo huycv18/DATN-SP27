@@ -54,7 +54,7 @@ function baoCham() {
 
 const tamGiac = (chu) => el('span', 'canh', [el('i'), chu]);
 
-// Tranh nền Home. Việt và Niamh là hai lớp riêng để dập dềnh.
+// Tranh nền Home. Mỗi người là một lớp riêng để dập dềnh.
 const tranhHome = () => nenTranh('nen-mo-dau', '50% 50%');
 
 /** Đích mũi tên của từng nút theo hàng (ux-tung-man.md U2.16). Trái phải chỉ đổi trong một hàng. */
@@ -97,6 +97,8 @@ function home(mo, lam, sang) {
     tranhHome(),
     hinhMan('nen-home-viet', 'nguoi-home viet'),
     hinhMan('nen-home-niamh', 'nguoi-home niamh'),
+    hinhMan('nen-home-jonas', 'nguoi-home jonas'),
+    hinhMan('nen-home-mei', 'nguoi-home mei'),
     el('h1', null, logo()),
     el('div', 'cot-giua', [the, theGioi, el('div', 'hang-duoi', duoi)]),
     mayCham() && baoCham(),
@@ -104,7 +106,7 @@ function home(mo, lam, sang) {
   ];
 }
 
-const DAU_NGUOI = { viet: '▽', niamh: '◇' };
+const DAU_NGUOI = { viet: '▽', niamh: '◇', jonas: '○', mei: '□' };
 function theGioiMoi(mo, lam, sang) {
   chon ??= nhanVat();
   const batDau = () => {
@@ -140,8 +142,8 @@ function theGioiMoi(mo, lam, sang) {
     tranhHome(),
     el('div', 'phu-toi'),
     el('h1', null, 'Thế giới mới'),
-    el('div', 'hai-the', the),
-    el('p', 'giong', 'Hai người bay và làm việc như nhau.'),
+    el('div', 'cac-the', the),
+    el('p', 'giong', 'Bốn người bay và làm việc như nhau.'),
     el('div', 'di', di),
     thanhDay([phimDay({ phim: '← →', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Bắt đầu' })],
       phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: () => sang(null, 'moi') })),
