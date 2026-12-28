@@ -173,12 +173,12 @@ test('nút ngữ cảnh: theo lời nhắc, giữ hay bấm, mỏ cần đúng d
   assert.equal(nutNguCanh({ game: { where: 'port' }, trade: { prompt: { type: 'deliver', i: 1 } } }).chu, 'Giao tàu 2');
 });
 
-test('tay cầm hút 6 độ: trong cửa sổ bắn thẳng, ngoài thì giữ hướng cần, chuột không hút', async () => {
+test('tay cầm hút 6 độ, lực 0,5: trong cửa sổ góc lệch còn một nửa, ngoài thì giữ hướng cần', async () => {
   const c1 = await napC1();
   const goc = (do_) => ({ x: Math.cos((do_ * Math.PI) / 180), z: Math.sin((do_ * Math.PI) / 180) });
   const ctx = { c1, player: { x: 0, z: 0 }, gear: { slots: ['TOL-601'], active: 0 }, creatures: [{ id: 'a', x: 5, z: 0, hp: 1, speciesId: 'DL-G01' }] };
   const h = hutCua(ctx, HUT_TAY);
-  gan(h(goc(5)).z, 0, 1e-9);
+  gan(h(goc(5)).z, goc(2.5).z, 1e-9);
   assert.deepEqual(h(goc(8)), goc(8));
   const cua = new EventTarget();
   const lech = theoMan(1, 0); // hướng cần sang phải trên màn
@@ -187,7 +187,8 @@ test('tay cầm hút 6 độ: trong cửa sổ bắn thẳng, ngoài thì giữ 
   const vao = createInput(cua);
   vao.datHutTay(hutCua(ctx, HUT_TAY));
   const r = vao.read(createCamera(), ctx.player);
-  gan(r.aimZ / r.aimX, ctx.creatures[0].z / ctx.creatures[0].x, 1e-9);
+  const giua = Math.atan2(lech.z, lech.x) + 0.025; // cần lệch 0,05 rad, hút còn một nửa
+  gan(Math.atan2(r.aimZ - ctx.player.z, r.aimX - ctx.player.x), giua, 1e-9);
 });
 
 // DOM giả đủ cho taoCham: cây phần tử, lớp CSS, sự kiện.

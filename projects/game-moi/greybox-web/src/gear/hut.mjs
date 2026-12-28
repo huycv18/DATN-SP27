@@ -4,8 +4,8 @@ import { toolReason } from './nguon.mjs';
 import { miningStats, weaponStats } from './c1.mjs';
 import { TOOL_NAMES, TETHER, BOSS_SPECIES, SO_TAM } from './so-tam.mjs';
 
-// PROPOSED TBD-12: 6 độ mỗi bên. Trong cửa sổ thì bắn thẳng vào mục tiêu.
-export const HUT_TAY = { cuaSo: 6, luc: 1 };
+// PROPOSED TBD-12: 6 độ mỗi bên, lực 0,5 (GDM, GD-151). Trong cửa sổ thì góc lệch còn một nửa.
+export const HUT_TAY = { cuaSo: 6, luc: 0.5 };
 
 // Hướng bắn lệch mục tiêu còn e x (1 - lực). Mục tiêu có góc lệch nhỏ nhất trong cửa sổ.
 export function hutHuong(h, dich, cuaSo, luc) {
