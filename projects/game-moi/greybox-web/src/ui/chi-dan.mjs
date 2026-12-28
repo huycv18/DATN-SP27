@@ -1,21 +1,21 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el } from './bo.mjs';
-import { CHU, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
+import { CHU, CHU_CHAM, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 
-/** Tách '{move} để bay' thành [{ phim }, 'chữ']. */
-export function tachChu(ma, rieng = {}) {
-  return (CHU[ma] ?? '').split(/(\{\w+\})/).filter(Boolean).map((t) => {
+/** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
+export function tachChu(ma, rieng = {}, cham = false) {
+  return ((cham && CHU_CHAM[ma]) || CHU[ma] || '').split(/(\{\w+\})/).filter(Boolean).map((t) => {
     const k = /^\{(\w+)\}$/.exec(t)?.[1];
     return k ? { phim: rieng[k] ?? PHIM[k] ?? k } : t;
   });
 }
 
 /** Tên nút theo thứ đang cầm (input.kieu()). Chưa dùng gì thì theo máy: màn chạm hay bàn phím. */
-export function phimTheo(rieng, kieu, manCham, viec) {
+export function phimTheo(rieng, kieu, manCham) {
   const dung = kieu ?? (manCham ? 'cham' : 'phim');
   if (dung === 'tay') return { ...rieng, ...PHIM_TAY };
-  if (dung === 'cham') return { ...rieng, ...PHIM_CHAM, interact: viec || PHIM_CHAM.interact };
+  if (dung === 'cham') return { ...rieng, ...PHIM_CHAM };
   return rieng;
 }
 
@@ -31,12 +31,13 @@ export function taoThanh() {
     e.dataset.o = o;
     e.classList.toggle('canh', mo.canh);
     const trang = e.ownerDocument;
-    const cham = !!trang?.documentElement?.classList.contains('cham');
-    const phimO = phimTheo(mo.phim, kieu, cham, cham ? trang.querySelector('.dt .viec:not([hidden])')?.textContent : '');
-    const s = JSON.stringify([mo.ma, phimO]);
+    const manCham = !!trang?.documentElement?.classList.contains('cham');
+    const dungCham = (kieu ?? (manCham ? 'cham' : 'phim')) === 'cham';
+    const phimO = phimTheo(mo.phim, kieu, manCham);
+    const s = JSON.stringify([mo.ma, phimO, dungCham]);
     if (s === cu) return;
     cu = s;
-    e.replaceChildren(...tachChu(mo.ma, phimO).map((t) => (t.phim ? el('kbd', null, t.phim) : el('span', null, t))));
+    e.replaceChildren(...tachChu(mo.ma, phimO, dungCham).map((t) => (t.phim ? el('kbd', null, t.phim) : el('span', null, t))));
   };
   return e;
 }

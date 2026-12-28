@@ -28,10 +28,25 @@ export const CHU = {
   'tut.t22': 'Tàu chờ có hạn, xem thanh trên tàu',
   'tut.t26': 'Xem phần Mất để biết đã phí gì',
 };
+// Màn chạm: ghép "tên nút + việc" đọc không ra câu nói, hoặc chỉ vào thứ không có trên màn, thì viết riêng.
+export const CHU_CHAM = {
+  'tut.t02': 'Mục tiêu ở góc phải, chạm vào để xem đủ', // lúc bay không có nút Sổ tay
+  'tut.t04': 'Kéo cần trái để bay tới vòng sáng',
+  'tut.t07': 'Tới sát phế liệu rồi bấm Nhặt',
+  'tut.t08': 'Giữ nút Khoan cho tới khi vỡ',
+  'tut.t11': 'Chạm ô kg để mở Cargo',
+  'tut.t13': 'Kéo cần phải về phía con vật để Tether bám',
+  'tut.t14': 'Thấy báo đòn thì bấm Dash để né',
+  'tut.t15': 'Tới Beacon rồi giữ nút Về trạm',
+  'tut.t32': 'Chạm nút Bản đồ để xem bản đồ lớn', // hiện lúc đang ở trạm, ở đó không có bản đồ nhỏ
+  'tut.t38': 'Tới sát container rồi giữ Mở',
+  'demo.drill': 'Chạm ô khoan để cầm lên',
+  'demo.return': 'Bay về hành lang sáng rồi bấm Về trạm',
+};
 export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', recall: 'F', map: 'M' };
 // Tay cầm, bố cục Xbox (core/input.mjs, ui/tay-cam.mjs). Sổ tay nằm trong menu Start.
 export const PHIM_TAY = { notebook: 'Start, rồi', move: 'Cần trái', brake: 'LT', interact: 'A', bag: 'Back', tool: 'RT', dash: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
-// Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4). {interact} lấy chữ của nút ngữ cảnh đang hiện.
+// Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4), cho câu nào không có trong CHU_CHAM.
 export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', brake: 'Phanh', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
 
 export const MO_DAU = {

@@ -3,7 +3,7 @@ import { datNhap, nhanPhim } from '../src/data/nhan-phim.mjs';
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, GOC } from './khung.mjs';
 import { tachChu, phimTheo } from '../src/ui/chi-dan.mjs';
-import { CHU, PHIM_CHAM, PHIM_TAY } from '../src/data/chi-dan.mjs';
+import { CHU, CHU_CHAM, PHIM_CHAM, PHIM_TAY } from '../src/data/chi-dan.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -367,4 +367,12 @@ test('ô phím theo thứ đang cầm: tay cầm ra nút, chạm thì ẩn, chu�
   assert.equal(nhanPhim('E', false, true), 'E', 'máy chạm cắm bàn phím thì ghi phím');
   datNhap(null);
   assert.deepEqual([nhanPhim('E', false, false), nhanPhim('E', false, true)], ['E', null]);
+});
+
+test('màn chạm: câu nào không đọc ra câu nói thì có câu viết riêng (GD-151)', () => {
+  for (const ma of Object.keys(CHU_CHAM)) assert.ok(CHU[ma], ma);
+  // Chỉ "Giữ Phanh để dừng gọn" còn ghép từ tên nút, thêm câu mới có ô phím thì phải đọc lại.
+  assert.deepEqual(Object.keys(CHU).filter((ma) => tachChu(ma, PHIM_CHAM, true).some((t) => t.phim)), ['tut.t05']);
+  assert.deepEqual(tachChu('tut.t32', PHIM_CHAM, true), ['Chạm nút Bản đồ để xem bản đồ lớn']);
+  assert.deepEqual(tachChu('tut.t32', {}), [{ phim: 'M' }, ' mở bản đồ'], 'máy tính giữ câu cũ');
 });
