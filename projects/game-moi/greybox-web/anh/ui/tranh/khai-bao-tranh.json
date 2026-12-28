@@ -33,6 +33,13 @@
    "dung": "Cửa khí, bản Niamh",
    "neo": "giữa cạnh dưới"
   },
+  "dung-mei": {
+   "file": "ui/tranh/dung-mei.webp",
+   "w": 271,
+   "h": 620,
+   "dung": "Màn chọn nhân vật, bản Mei",
+   "neo": "giữa cạnh dưới"
+  },
   "dung-jonas": {
    "file": "ui/tranh/dung-jonas.webp",
    "w": 450,

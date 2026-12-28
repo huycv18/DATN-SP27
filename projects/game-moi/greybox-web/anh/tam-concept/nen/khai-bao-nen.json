@@ -46,6 +46,11 @@
    ],
    "nguon": "nhan-vat/chinh/gen/niamh-ngoai-bay-2.png"
   },
+  "nen-home-mei": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-mei.webp",
+   "nguon": "nhan-vat/chinh/bay-mei-v4.png"
+  },
   "nen-home-jonas": {
    "type": "background",
    "file": "tam-concept/nen/nen-home-jonas.webp",

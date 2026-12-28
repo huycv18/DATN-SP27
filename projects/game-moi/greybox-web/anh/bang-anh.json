@@ -35839,6 +35839,7 @@
   "nen-home-viet": "tam-concept/nen/nen-home-viet.webp",
   "nen-home-niamh": "tam-concept/nen/nen-home-niamh.webp",
   "nen-home-jonas": "tam-concept/nen/nen-home-jonas.webp",
+  "nen-home-mei": "tam-concept/nen/nen-home-mei.webp",
   "tram:hong": "ui/tranh/tram-hong.webp",
   "tram:da-sua": "ui/tranh/tram-da-sua.webp",
   "map:nen": "ui/tranh/map-khong-chu.webp",
@@ -35852,6 +35853,7 @@
   "dung-viet": "ui/tranh/dung-viet.webp",
   "dung-niamh": "ui/tranh/dung-niamh.webp",
   "dung-jonas": "ui/tranh/dung-jonas.webp",
+  "dung-mei": "ui/tranh/dung-mei.webp",
   "ke-trong": "ui/tranh/ke-trong.webp",
   "dong-co-sang": "ui/tranh/dong-co-sang.webp"
  },

@@ -62,3 +62,50 @@ Jonas không có `ongTho`, `quai`, `dayTui`, `bui`, nên `dungModel` phải bỏ
 - Khăn vai kết thúc ngang, trong tranh võng xuống ở giữa.
 - Tóc trên đỉnh là một chỏm trơn, không có ngọn tóc tua.
 - Dây đeo và viền xanh nhòe một chút ở chỗ mặt trước chuyển sang mặt nghiêng.
+
+## Mei: đã sẵn sàng
+
+| Thứ | File | Ghi chú |
+|---|---|---|
+| Tranh bốn góc | `goc-mei-ngoai-v1.png`, `goc-mei-trong-v1.png`, cùng thư mục với Jonas | Chỉ đọc |
+| Số đo, hình phủ | `MEI_NGOAI`, `MEI_TRAM` trong `so_do.py`, `anh/nhan-vat/mei-ngoai.webp`, `mei-tram.webp` | |
+| Màn chọn nhân vật | `dung-mei`, 271 x 620 | Mei cao 508 px trong khung |
+| Home | `nen-home-mei`, 434 x 560 | Hiện rộng 215 px |
+| Dấu trên bản đồ | `dau:map-minh-mei` | Vuông, vàng chanh `#D8E21F` theo Slot 3 |
+| Chân dung thoại | `mei_binh_thuong.webp` | Một vẻ mặt, chưa khai, như Jonas |
+
+`mau.mjs`:
+
+```js
+  limeMei: '#D6E013', // vật cảnh
+  navyMei: '#454772', // vật cảnh
+  xamMei: '#DACBD0', // vật cảnh
+  kemMei: '#FEE9DC', // vật cảnh
+  daMei: '#FDDBC6', // vật cảnh
+  tocMei: '#85595F', // vật cảnh
+  tocMeiSang: '#8F5D66', // vật cảnh
+  longMuMei: '#C4C8DE', // vật cảnh
+```
+
+`dung.mjs`: `mei: { cao: 0.82, bu: 1.09 }` trong `NGUOI`. Trong `RIENG`:
+
+```js
+  mei: { // hai bình, tai gấu và váy nằm trong số đo
+    nhan: 'limeMei', long: 'longMuMei', goc: [390, 182, 1218, 556], tam: [390, 320, 1228],
+    ongTho: { mau: 'kemMei', r: 5, gan: 10, diem: [[381, 334, 1262], [379, 346, 1262], [372, 357, 1256], [364, 360, 1249], [357, 355, 1240], [354, 344, 1232]] },
+    den: { tam: [284, 338, 1186], r: 29, vanh: 'limeMei' },
+    xach: { r: 3.2, diem: [[276, 312, 1180], [276, 292, 1180], [280, 286, 1183], [292, 286, 1194], [296, 292, 1197], [296, 312, 1197]] },
+    san: { tam: [390.5, 254, 1223], co: [34, 4, 36] },
+    ngua: 16,
+  },
+```
+
+Mei có `ongTho` nhưng không có `quai`, `dayTui`, `bui`. Quai đèn dùng màu `navyMei`.
+
+| Chỗ Dev phải để ý | Vì sao |
+|---|---|
+| Váy gắn vào thân, không có khớp | Hông gập khoảng 0,4 rad thì chân chưa đâm qua váy (đã thử). Chạy hay co chân gập hơn thế phải xem lại, cần thì cho váy nghiêng theo chân trước |
+| Hai vòi xả | `voiP`, `voiT` như Jonas |
+| Đứng, đi, cử chỉ | Cần `KIEU.mei`, `CU_CHI.mei` (`ho-so-nhan-vat.md`: vỗ balo hai cái, nhún rồi xoay nhìn quanh) |
+
+Khác tranh: tóc không có hai lọn vểnh ở đuôi, nhìn nghiêng mặt chỉ hiện một dải hẹp phía trước, đế giày phẳng không có răng, móc khóa gấu bông in trên váy chứ không treo rời.
