@@ -1,5 +1,5 @@
 // Quay bản khối rời và bản có xương cạnh nhau (GD-150), cùng một người đi cùng một đường, vẽ bằng đúng vòng vẽ của game.
-// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra>     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
+// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra> [viet] [tram|ngoai]     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
 import { createServer } from 'node:http';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,12 +8,13 @@ import { handle } from '../../greybox-web/phuc-vu.mjs';
 
 const ra = process.argv[2];
 const id = process.argv[3] ?? 'viet';
+const bo = process.argv[4] ?? 'tram';
 if (!ra) throw new Error('thiếu thư mục ra');
 mkdirSync(ra, { recursive: true });
 
-async function trong(id) {
+async function trong(id, bo) {
   document.body.textContent = '';
-  const [{ taoNhanVat }, { PX_U, createProjection }] = await Promise.all(['nhan-vat/index', 'core/camera'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
+  const [{ taoNhanVat }, { PX_U, createProjection }, { steer, approach }] = await Promise.all(['nhan-vat/index', 'core/camera', 'player/movement'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const nv = [await taoNhanVat({ makeCanvas }), await taoNhanVat({ makeCanvas })];
   if (nv.includes(null)) throw new Error('máy quay phải có WebGL');
@@ -21,11 +22,12 @@ async function trong(id) {
   const so = { nhipDi: 1.6, nhip: 2, cham: 0.5, di: 1.4, toc: 2.3 }; // StationMovement
   const P = createProjection();
   const [T, S] = [[0, -1], [0, 1]]; // về phía người xem, chéo xuống phải, và quay lưng lại
-  const DOAN = [ // tên, giây, lệnh theo giây: [hướng x, z, tốc độ], tốc độ quay clip
+  const TRAM = [ // tên, giây, lệnh theo giây: [hướng x, z, tốc độ], tốc độ quay clip
     ['Đứng thở', 2.4, () => [...T, 0]],
     ['Bắt đầu đi, đi', 3, () => [...T, 1.4]],
     ['Chạy nhẹ', 2.6, () => [...T, 2.3]],
     ['Dừng', 1.4, () => [...T, 0]],
+    ['Đi bốn hướng', 4.4, (t) => [...[[0, -1], [1, 0], [0, 1], [-1, 0]][Math.min(3, Math.floor(t / 1.1))], 1.4]],
     ['Quay tại chỗ', 2.4, (t) => (t < 1.1 ? [...S, 0] : [1, -0.6, 0])],
     ['Đi rồi ngoặt', 3.6, (t) => (t < 0.9 ? [1, -1, 1.4] : t < 1.8 ? [-1, -1, 1.4] : t < 2.7 ? [0, -1, 1.4] : [1, 0, 1.4])],
     ['Đổi ý liên tục', 2.4, (t) => [[...T, 1.4], [1, 1, 1.4], [...T, 0], [-1, 0, 2.3], [1, 0, 1.4], [...T, 0]][Math.min(5, Math.floor(t / 0.36))]],
@@ -34,6 +36,28 @@ async function trong(id) {
     ['Chậm 3 lần: quay nửa vòng', 0.8, () => [-1, 1, 0], 3],
     ['Chậm 3 lần: ngoặt vuông góc', 1.4, (t) => (t < 0.7 ? [...T, 1.4] : [1, 0, 1.4]), 3],
   ];
+  const [A, B, C] = [[1, -1], [-1, 1], [1, 1]]; // sang phải màn, sang trái, lên sâu
+  const s2 = Math.SQRT1_2;
+  const BAY_ = [ // lệnh: { di, phanh, lao, ngam, ma, dung, ban }
+    ['Lơ lửng tay không', 4, () => ({})],
+    ['Bay tám hướng', 6.4, (t) => { const a = (Math.floor(t / 0.8) * Math.PI) / 4; return { di: [Math.sin(a), -Math.cos(a)], ma: 'TOL-601' }; }],
+    ['Thả phím, còn trôi', 1.8, () => ({ ma: 'TOL-601' })],
+    ['Bay rồi phanh', 2.2, (t) => ({ di: t < 0.9 ? A : [0, 0], phanh: t >= 0.9 && t < 1.2, ma: 'TOL-601' })],
+    ['Đổi hướng ngược lại', 2, (t) => ({ di: t < 0.8 ? A : B, ma: 'TOL-601' })],
+    ['Dash', 1.8, (t) => ({ di: t < 0.8 ? A : [0, 0], lao: t >= 0.4 && t < 0.62, ma: 'TOL-601' })],
+    ['Ngắm quanh bằng Rifle', 3, (t) => ({ ma: 'TOL-603', dung: true, ngam: [Math.sin(t * 2.1), -Math.cos(t * 2.1)] })],
+    ['Bay ngang, bắn Rifle', 2.4, (t) => ({ di: t < 1.2 ? C : [-s2, -s2], ma: 'TOL-603', dung: true, ngam: A, ban: t < 1.2 ? 0.5 : 1.7 })],
+    ['Bắn Tether', 1.6, (t) => ({ ma: 'TOL-601', dung: true, ngam: [0, -1], ban: t < 0.8 ? 0.3 : 1.1 })],
+    ['Đổi ý liên tục', 2.4, (t) => [{ di: A }, { di: B }, { di: [0, -1] }, { phanh: true }, { di: C, lao: t < 1.6 }, { di: B }][Math.min(5, Math.floor(t / 0.36))]],
+    ['Chậm 3 lần: đẩy đi', 0.9, () => ({ di: A, ma: 'TOL-601' }), 3],
+    ['Chậm 3 lần: phanh', 0.9, (t) => ({ phanh: t < 0.3, ma: 'TOL-601', ngam: A }), 3],
+    ['Chậm 3 lần: đổi hướng', 1.4, (t) => ({ di: t < 0.6 ? A : B, ma: 'TOL-601' }), 3],
+    ['Chậm 3 lần: Dash', 1.2, (t) => ({ di: t < 0.5 ? B : [0, 0], lao: t >= 0.15 && t < 0.37, ma: 'TOL-601' }), 3],
+    ['Chậm 3 lần: giật Rifle', 1, () => ({ ma: 'TOL-603', dung: true, ngam: A, ban: 0.25 }), 3],
+    ['Chậm 3 lần: giật Tether', 0.8, () => ({ ma: 'TOL-601', dung: true, ngam: A, ban: 0.25 }), 3],
+  ];
+  const DOAN = bo === 'tram' ? TRAM : BAY_;
+  const GIAT = { 'TOL-601': { lui: 1.2, GunKick: 0.08, GunTime: 0.12, BodyTiltDeg: 6, BodyTime: 0.2 }, 'TOL-603': { lui: 3, GunKick: 0.19, GunTime: 0.3, BodyTiltDeg: 18, BodyTime: 0.45 } }; // RecoilProfile
   const W = 1600; const H = 820;
   const to = document.body.appendChild(makeCanvas(W, H));
   const g = to.getContext('2d');
@@ -51,6 +75,24 @@ async function trong(id) {
     const q = Math.min((540 * Math.PI * dt) / 180, Math.abs(Math.atan2(Math.sin(c), Math.cos(c)))) * Math.sign(Math.atan2(Math.sin(c), Math.cos(c)));
     Object.assign(pl, { faceX: Math.cos(a + q), faceZ: Math.sin(a + q) });
   };
+  let banCu = null;
+  let them = {}; // phần thêm cho ve() ở khung này
+  const buocBay = (L, t, dt) => { // công thức vận tốc của trò chơi, số ở PlayerMovement và DashProfile
+    const di = (L.di ?? [0, 0]).map((v, i, a) => v / (Math.hypot(...a) || 1));
+    const cu = { x: pl.vx, z: pl.vz };
+    const v = L.lao ? { x: di[0] * 15, z: di[1] * 15 } : pl.dashing ? { x: (cu.x / 15) * 4.8, z: (cu.z / 15) * 4.8 } : L.phanh ? approach(cu, { x: 0, z: 0 }, 36, dt).end : steer(cu, { x: di[0], z: di[1] }, { maxSpeed: 4.8, accel: 18, decel: 12, reverseMul: 2 }, dt).end;
+    const h = L.ngam ?? (Math.hypot(...di) ? di : [pl.faceX, pl.faceZ]);
+    const l = Math.hypot(...h);
+    Object.assign(pl, { faceX: h[0] / l, faceZ: h[1] / l, dashing: !!L.lao, mode: L.phanh ? 'braking' : 'flying', aiming: !!L.dung, hold: null });
+    const R = GIAT[L.ma];
+    const ban = L.ban === undefined || t < L.ban ? 9 : t - L.ban;
+    if (ban < 9 && L.ban !== banCu) { v.x -= pl.faceX * R.lui; v.z -= pl.faceZ * R.lui; }
+    banCu = ban < 9 ? L.ban : null;
+    for (const q of ['x', 'z']) gia[q] += (Math.max(-30, Math.min(30, (v[q] - cu[q]) / dt)) - gia[q]) * (1 - Math.exp(-10 * dt));
+    Object.assign(pl, { vx: v.x, vz: v.z, x: pl.x + v.x * dt, z: pl.z + v.z * dt });
+    them = { tay: L.ma ? 1 : 0, haiTay: false, viec: { gia, giu: null, khoan: null, tia: null, nhat: 0, keo: false, ban, sung: R ?? null, dau: 9, dung: 0 },
+      sung: L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: ban < 0.2, giat: ban < R?.GunTime ? R.GunKick * (1 - ban / R.GunTime) : 0, x: pl.faceX, z: pl.faceZ } : null };
+  };
   const san = (x0, y0, w, h, cx, cy, k) => { // sàn kẻ ô 0,5 u trôi theo người, để thấy bàn chân có đứng yên không
     g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip();
     g.fillStyle = '#C9CED8'; g.fillRect(x0, y0, w, h); g.strokeStyle = '#B4BAC8'; g.lineWidth = 1.5; g.beginPath();
@@ -64,18 +106,18 @@ async function trong(id) {
   const ms = [[], []];
   let time = 0;
   const cho = (ben, cx, cy, k) => ({ yawDeg: 45, pitchDeg: 45, scale: () => k, toScreen: (x, z, h = 0) => ({ x: cx, y: cy + P.Y(0, 0, h) * k }) });
-  const LON = 5.9; const NHO = 5 / 5.1; // phóng to, và cỡ thật trong phòng (RoomCameraSize)
+  const LON = bo === 'tram' ? 5.9 : 4.7; const NHO = 5 / 5.1; // phóng to, và cỡ thật trong phòng (RoomCameraSize)
   const ve = (chu) => {
     for (const b of [0, 1]) {
       const x0 = b * (W / 2);
       san(x0, 0, W / 2, H, x0 + 330, 640, LON);
       g.save(); g.beginPath(); g.rect(x0, 0, W / 2, H); g.clip();
       const dau = performance.now();
-      nv[b].ve(g, cho(b, x0 + 330, 640, LON), pl, time, { id, bo: 'tram', dung: true, viec: { gia }, so });
+      nv[b].ve(g, cho(b, x0 + 330, 640, LON), pl, time, { id, bo, ...(bo === 'tram' ? { dung: true, viec: { gia }, so } : them) });
       ms[b].push(performance.now() - dau);
       g.restore();
       san(x0 + 580, 560, 200, 200, x0 + 680, 690, NHO);
-      nv[b].ve(g, cho(b, x0 + 680, 690, NHO), pl, time, { id, bo: 'tram', dung: true, viec: { gia }, so });
+      nv[b].ve(g, cho(b, x0 + 680, 690, NHO), pl, time, { id, bo, ...(bo === 'tram' ? { dung: true, viec: { gia }, so } : them) });
       g.strokeStyle = '#1F2238'; g.lineWidth = 2; g.strokeRect(x0 + 580, 560, 200, 200);
       g.fillStyle = '#1F2238'; g.font = '600 26px "Segoe UI"'; g.fillText(b ? 'Mới: có xương, da bám' : 'Cũ: khối rời', x0 + 24, 42);
       g.font = '18px "Segoe UI"'; g.fillText('Cỡ trong game', x0 + 582, 550);
@@ -84,7 +126,8 @@ async function trong(id) {
     g.fillRect(W / 2 - 1, 0, 2, H);
   };
   for (const n of nv) await n.dungSan(id);
-  for (let i = 0; i < 60; i++) { time += 1 / 60; buoc([...T, 0], 1 / 60); ve(''); }
+  const di1 = (lenh, t, dt) => (bo === 'tram' ? buoc(lenh(t), dt) : buocBay(lenh(t), t, dt));
+  for (let i = 0; i < 60; i++) { time += 1 / 60; di1(DOAN[0][2], 0, 1 / 60); ve(''); }
   // Dải khung: 12 khung mỗi động tác, hàng trên cũ, hàng dưới mới.
   const dai = [];
   const kieu = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8'].find((q) => MediaRecorder.isTypeSupported(q));
@@ -96,13 +139,21 @@ async function trong(id) {
   let moc = performance.now();
   for (const [ten, giay, lenh, cham = 1] of DOAN) {
     const n = Math.round(giay * 60 * cham);
+    if (cham > 1 && bo === 'ngoai') for (let i = 0; i < 48; i++) { // đứng yên lại đã, để dải khung chỉ có động tác đang soi
+      const { ma, ngam, dung, di } = lenh(0);
+      time += 1 / 60;
+      buocBay({ ma, dung, ngam: ngam ?? di }, 0, 1 / 60);
+      ve('');
+      moc += 1000 / 60;
+      await new Promise((r) => { setTimeout(r, Math.max(0, moc - performance.now())); });
+    }
     const O = 300;
-    const lay = cham === 3 || ten === 'Đứng thở' ? 12 : 0;
+    const lay = cham === 3 || ten === DOAN[0][0] ? 12 : 0;
     const d = lay ? makeCanvas(O * lay, O * 2) : null;
     let j = 0;
     for (let i = 0; i < n; i++) {
       const t = i / 60 / cham;
-      buoc(lenh(t), 1 / 60 / cham);
+      di1(lenh, t, 1 / 60 / cham);
       time += 1 / 60 / cham;
       ve(ten);
       if (d && i >= (n * j) / lay) { for (const b of [0, 1]) d.getContext('2d').drawImage(to, b * (W / 2), 40, 680, 680, j * O, b * O, O, O); j++; }
@@ -125,8 +176,8 @@ const e = await moEdge(1600, 900);
 const hetGio = setTimeout(async () => { console.error('quá 85 giây, tắt Edge'); await e.dong(); process.exit(1); }, 85000);
 try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/phuc-vu-trong`); // trang trống cùng gốc
-  const kq = await e.chay(`(${trong})(${JSON.stringify(id)})`);
-  writeFileSync(join(ra, `${id}-cu-moi.webm`), Buffer.from(kq.clip, 'base64'));
-  for (const [ten, b64] of kq.dai) writeFileSync(join(ra, `${id}-${ten}.png`), Buffer.from(b64, 'base64'));
+  const kq = await e.chay(`(${trong})(${JSON.stringify(id)}, ${JSON.stringify(bo)})`);
+  writeFileSync(join(ra, `${id}-${bo}-cu-moi.webm`), Buffer.from(kq.clip, 'base64'));
+  for (const [ten, b64] of kq.dai) writeFileSync(join(ra, `${id}-${bo}-${ten}.png`), Buffer.from(b64, 'base64'));
   console.log(JSON.stringify({ ms: kq.ms, khung: kq.khung, dai: kq.dai.map(([t]) => t) }));
 } finally { clearTimeout(hetGio); await e.dong(); may.closeAllConnections(); may.close(); }

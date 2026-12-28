@@ -111,7 +111,7 @@ export function createDongTacBay(T) {
       x.dau.quaternion.copy(x.co.quaternion).invert().multiply(qCo);
 
       // Chân: chỗ chân trôi về so với hông. Đổi vận tốc thì chân giữ đà cũ, rồi kéo theo sau.
-      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * nhe - giat[i] * 15 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao ? 1.15 : 0.85);
+      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * nhe - giat[i] * 11 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao ? 1.15 : 0.85);
       const [hf, hs] = [[Math.sin(matHong), Math.cos(matHong)], [Math.cos(matHong), -Math.sin(matHong)]];
       const trong = (q, h2) => q[0] * h2[0] + q[1] * h2[1];
       const [chuiH, liecH] = [trong(tH, hf), trong(tH, hs)];
