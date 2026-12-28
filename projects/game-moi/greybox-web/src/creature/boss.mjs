@@ -164,7 +164,7 @@ export function createBoss(ctx, shared) {
     b.core.view.attack = null;
     b.exposed = 0;
     ctx.events.emit('boss:down', { id: ID });
-    addBossLoot(ctx, ctx.map, v.x, v.z);
+    b.loot = 0.55; // đồ rơi sau khi thân gục xong (GD-149), khớp GIAY_GUC của render
   }
 
   // Hủy đòn đang ra và cả lượt.
@@ -303,7 +303,11 @@ export function createBoss(ctx, shared) {
   }
 
   function step(dt) {
-    if (!b || !room || b.state === 'dead') return;
+    if (!b || !room) return;
+    if (b.state === 'dead') {
+      if (b.loot > 0 && (b.loot -= dt) <= 0) addBossLoot(ctx, ctx.map, b.body.view.x, b.body.view.z);
+      return;
+    }
     const present = !!ctx.player && ctx.trip?.state !== 'failed';
     if (b.state !== 'idle') {
       b.empty = present && inRoom() ? 0 : b.empty + dt;

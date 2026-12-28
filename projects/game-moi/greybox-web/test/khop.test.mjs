@@ -20,6 +20,7 @@ test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch g�
     assert.ok(existsSync(new URL(`anh/${rig.anh}`, WEB)), rig.anh);
     const bp = new Map(rig.boPhan.map((b) => [b.ten, b]));
     for (const [dang, d] of Object.entries(ds)) {
+      if (dang === 'hat' || dang === 'guc') continue; // dáng chết Art cho quá tầm khớp
       for (let i = 0; i < SO_KHUNG; i++) {
         for (const [ten, so] of Object.entries(gocKhung(d, i))) {
           const b = bp.get(ten);
@@ -128,4 +129,11 @@ test('nối dáng: đầu quay mặt thì độ co nhảy thẳng, góc vẫn tr
   const y = [0, 0.5, 1].map((p) => gocCua('BS-1-p1', 'bao', p).dau[3]);
   assert.ok(y[0] < y[1] && y[1] < y[2], y.join());
   assert.notEqual(themGoc(gocCua('BS-1-p1', 'bao', 1), 'BS-1-p1', { tho: 1 }).dau[3], y[2]);
+});
+
+test('vỡ tổ và chết: theo giờ của Art, dùng tấm pha 2, đổi xác sau khi gục', () => {
+  const trum = (state, doi) => dangTrum({ state }, null, { doi });
+  assert.deepEqual([0, 0.2, 1, 1.4, 1.8].map((s) => trum('transition', s)[1]), ['da', 'gam', 'gam', 'da', 'lao']);
+  assert.deepEqual([0, 0.3].map((s) => trum('dead', s)[1]), ['hat', 'guc']);
+  for (const s of ['transition', 'dead']) assert.equal(trum(s, 0)[0], 'BS-1-p2');
 });
