@@ -236,6 +236,17 @@ test('mạng chậm: cảnh được khai ngay khi có bảng hình, không ch�
   assert.deepEqual([store.all('canh:wake').length, store.all('AN').length], [1, 1]);
 });
 
+test('kho hình: thả đúng hình được chỉ, hình vừa vẽ thì giữ', async () => {
+  const { createNong } = await import('../src/render/nong.mjs');
+  let nay = 0;
+  const nong = createNong({ laHinh: () => true, tran: () => 1e9, gio: () => nay, trong: () => ({}), tao: async () => ({ close() {} }) });
+  const [ben, moi, khac] = [1, 2, 3].map(() => ({ width: 1000, height: 1000, san: true }));
+  nong(ben); nong(khac);
+  nay = 3000; nong(moi);
+  nong.tha([ben, moi], 2000);
+  assert.equal(nong.tong(), 8e6);
+});
+
 test('kho hình giải nén sẵn: chưa xong thì vẽ hình gốc, xong thì vẽ bản sẵn, đầy thì thả hình lâu không vẽ', async () => {
   const { createNong } = await import('../src/render/nong.mjs');
   let nay = 0;

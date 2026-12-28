@@ -186,6 +186,8 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
     get spacing() { return spacing; },
     /** Nét và độ sáng vách của khối (anh/cong-thuc-than.json): { line, lineWidth (u), left, right }. */
     get formula() { return formula; },
+    /** Hình gốc của một khóa, để thả khỏi kho. Không chạm vào hình nên không làm giải nén. */
+    goc: (key) => listOf(key).map((e) => e.tho).filter(Boolean),
     /** Mọi hình khai cho một khóa, để rải chi tiết. */
     all(key) {
       if (key.startsWith(TRUOC_CUA)) for (const e of listOf('canh:wake')) if (e.room.id === BEN) e.img; // chạm vào là bắt đầu giải nén

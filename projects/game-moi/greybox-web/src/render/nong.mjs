@@ -228,6 +228,8 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
     for (const [img, o] of kho) { if (o.luc >= luc) break; bo(img, o); } // dùng gần nhất nằm cuối
     for (const f of donPhu) f(luc);
   };
+  /** Thả đúng các hình này nếu lần dùng cuối trước mốc luc. Cho hình xin trước mà nơi cần nó đã đi xa, khỏi chờ hết LAU. */
+  nong.tha = (imgs, luc) => { for (const img of imgs) { const o = kho.get(img); if (o && o.luc < luc) bo(img, o); } };
   /** Bao nhiêu hình đang giải nén dở. */
   nong.dangCho = () => { let n = 0; for (const o of kho.values()) if (!o.ban && !o.hong) n++; return n; };
   /** Các hình vừa vẽ trong nửa giây qua. */

@@ -48,7 +48,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
-import { maCanh } from '../tram/index.mjs';
+import { maCanh, PHONG } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
 import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
@@ -1371,6 +1371,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           ctx.render.stats.cho = true;
           ctx.render.stats.drawMs = performance.now() - started;
           return;
+        }
+        // Phòng đã rời (cửa đóng hẳn, không còn xin trước) thì thả hình của nó sau 1 giây, hình bến đi theo Cửa khí. Kho giữ sàn 20 giây, ôm thừa tới 100 MB (GD-151).
+        const tr = ctx.tram;
+        if (images && tr.cua) {
+          const xa = Object.keys(PHONG).filter((id) => id !== tr.phong && !tr.cua.nap.includes(id) && !(tr.cua[id]?.a > 0));
+          const bo = xa.flatMap((id) => images.goc(`tram:${maCanh(ctx.game, id)}`));
+          if (xa.includes('cuakhi')) bo.push(...images.all('canh:wake').filter((e) => e.room.id === 'BEN-EMBER').map((e) => e.tho));
+          nong.tha(bo, started - 1000);
         }
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         chePhim(time);
