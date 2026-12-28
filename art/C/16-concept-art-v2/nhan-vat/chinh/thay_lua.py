@@ -1,5 +1,5 @@
 """Bỏ lửa cũ, đặt cùng một luồng lửa mẫu, cùng cỡ trên tờ bốn người, cho cả bốn nhân vật bay.
-python -X utf8 -I thay_lua.py [TÊN ...]   ra bay-<tên>-v1.png"""
+python -X utf8 -I thay_lua.py [TÊN ...]   ra bay-<tên>-v<bản>.png"""
 import sys
 from pathlib import Path
 
@@ -15,8 +15,12 @@ NGUOI = {
     "viet": ("viet-niamh-ngoai-v1.png", (0, 0, 860, 1016), .642, 0, ((183, 513), (531, 515)), ()),
     "niamh": ("viet-niamh-ngoai-v1.png", (860, 0, 1593, 1016), .574, 0, ((182, 497), (404, 497)), ()),
     "jonas": ("gen/mj/jonas-b-lua-mau.png", None, .498, 21, ((245, 628), (860, 699)), ()),
-    "mei": ("mei-bay-v2.png", None, .627, 20, ((276, 401), (496, 410)), ()),
+    "mei": ("mei-bay-v3.png", None, .4175, 20, ((412, 608), (750, 615)), ()),
 }
+
+
+def ra(ten):
+    return O / f"bay-{ten}-v{2 if ten == 'mei' else 1}.png"
 
 
 def la_nen(im, moi):
@@ -77,7 +81,7 @@ def lam(ten):
     nen = la_nen(im, moi) & ~np.asarray(giu)
     if ten == "mei":  # bướm đêm treo đè lên lửa, giữ nguyên
         yy, xx = np.ogrid[:im.height, :im.width]
-        nen &= ((xx - 474) / 20) ** 2 + ((yy - 440) / 20) ** 2 > 1
+        nen &= ((xx - 711) / 30) ** 2 + ((yy - 655) / 28) ** 2 > 1
     duoi, phu = Image.new("RGB", im.size, NEN), Image.new("L", im.size)
     lua = luong_lua(CAO_LUA / f, RONG_LUA / f, goc)
     for x, y in mieng:
@@ -101,7 +105,7 @@ def lam(ten):
         o = k[450:493, 193:203]
         o[o.min(-1) > 150] = (46, 41, 82)
         im = Image.fromarray(k)
-    im.save(O / f"bay-{ten}-v1.png")
+    im.save(ra(ten))
     print(ten, im.size, "lửa trên tờ:", round(lua.height / 2 * f), "px")
 
 
