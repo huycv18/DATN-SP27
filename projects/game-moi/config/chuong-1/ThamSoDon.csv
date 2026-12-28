@@ -103,6 +103,7 @@ StationMovement,c1,WalkCadence,1.6,PROPOSED,Bước đôi mỗi giây ở WalkSp
 StationMovement,c1,StrideCadence,2,PROPOSED,Bước đôi mỗi giây từ MoveSpeed trở lên. Chỉ là hình (GD-124)
 StationMovement,c1,FootContactLength,0.5,PROPOSED,Quãng một bàn chân nằm trên sàn. Chỉ là hình (GD-119)
 StationMovement,c1,RoomCameraSize,5.1,PROPOSED,Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. Trước là 4.2 (GD-119)
+StationMovement,c1,DoorInPlace,0,PROPOSED,Công tắc cửa mở đóng tại chỗ (GD-146). 0 là đổi cảnh cả phòng như bản 131. 1 là bật cho cặp Trung tâm và Xưởng. Đủ mọi phòng mới để 1
 StationMovement,c1,DoorNameDistance,2.5,PROPOSED,Hiện tên phòng trên cửa khi tới gần chừng này u. Đang dựng thử cửa Xưởng (GD-146)
 StationMovement,c1,DoorNameHideDistance,2.7,PROPOSED,Tên đang hiện thì xa quá chừng này u mới ẩn. Đệm để đứng ở ngưỡng không nhấp nháy (GD-146)
 StationMovement,c1,DoorOpenDistance,1.8,PROPOSED,Tới gần cửa chừng này u thì phòng bên mở nóc (GD-146)

@@ -192,7 +192,9 @@ const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, da:
 /** Cỡ khung ở chỗ đang đứng: phòng nhỏ thì lại gần, Trung tâm và Cảng giữ khung khi bay. */
 // GD-146: dựng thử đúng một cặp. Trung tâm và Xưởng mở đóng tại chỗ, không đổi cảnh, cùng một cỡ camera. Phòng khác giữ lối cũ.
 export const CAP = 'KH05';
-export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' && phong !== CAP ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
+// Công tắc StationMovement.DoorInPlace. 0: trạm chạy như bản 131. Chưa đủ phòng thì để 0, một bản không trộn hai kiểu đổi phòng.
+const taiCho = (ctx) => so(ctx, 'StationMovement', 'DoorInPlace') === 1;
+export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' && !(phong === CAP && taiCho(ctx)) ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
 
 /** Điểm cửa (u): chỗ đường đi từ Trung tâm tới chỗ E của phòng cắt vòng tường. */
 export function diemCua(san, phong) {
@@ -230,7 +232,7 @@ export function capNhatCua(cu, { phong, d, dt, so, ngay = false }) {
 }
 
 function cua(t, ctx, st, dt) {
-  if (t.phong && t.phong !== CAP) { t.cua = null; return; }
+  if (!taiCho(ctx) || (t.phong && t.phong !== CAP)) { t.cua = null; return; }
   t.diemCua = st.cua;
   t.cua = capNhatCua(t.cua, { phong: t.phong, d: Math.hypot(t.x - st.cua.x, t.z - st.cua.z), dt, so: (f) => so(ctx, 'StationMovement', f), ngay: giamChuyenDong() });
 }

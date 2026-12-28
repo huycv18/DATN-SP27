@@ -11,7 +11,7 @@ import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
-import { baoLoi, vatCua, vatTron } from '../render/anh-sang.mjs';
+import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, CAP } from './index.mjs';
 
@@ -269,12 +269,11 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const P0 = cam.proj();
   const chieu = (x, z) => [P0.X(x, z), P0.Y(x, z)];
   const dungYen = giamChuyenDong();
-  const xep = (ma, a) => canh(ma).map((entry) => ({ entry, box: khungHinh(entry, P0), a: ['ngoai', 'san'].includes(entry.room.lop) && laNen(entry) ? 1 : a }));
-  const laNen = (entry) => entry.room.lop === 'ngoai' || /nền$/.test(entry.name);
+  const xep = (ma, a) => canh(ma).map((entry) => ({ entry, box: khungHinh(entry, P0), a: entry.room.lop === 'ngoai' ? 1 : a }));
+  const laNen = (entry) => /nền$/.test(entry.name);
   let ds = cap ? xep(maNay, cap.HUB.a) : canh(maNay).map((entry) => ({ entry, box: khungHinh(entry, P0) }));
   // Phòng bên: tranh ngoài vách của nó có nóc Trung tâm, dùng làm nóc khi Trung tâm đóng.
   const maBen = cap ? maCanh(ctx.game, CAP) : null;
-  const noc = cap ? baoLoi([0, 1.6].flatMap((h) => nocPhong('HUB', CAP).dinh.map(([x, z]) => { const p = cam.toScreen(x, z, h); return [p.x, p.y]; }))) : null;
   let nocHub = [];
   if (cap && ds.length) {
     // Vừa sửa xong phòng bên: tranh cũ mờ dần đi trên tranh mới, như phòng đang đứng.
@@ -331,21 +330,18 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   if (tachLop) {
     // Tranh phòng chưa phủ hết khung hình thì lót phần ngoài vách của Trung tâm ở dưới, cùng mốc tọa độ.
     if (t.phong && !cap) veLop(canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0) })));
+    // Trung tâm đóng: tranh ngoài của phòng bên lót dưới cùng, nóc Trung tâm của nó hiện qua đúng cái lỗ trong tranh ngoài Trung tâm.
+    // Đậm gấp đôi phần đã đóng để giữa lúc mờ không lộ chỗ tối phía dưới.
+    if (cap && cap.HUB.a < 1) {
+      g.globalAlpha = Math.min(1, 2 * (1 - cap.HUB.a));
+      veLop(nocHub);
+      g.globalAlpha = 1;
+    }
     veLop(lop('ngoai'));
     // Sàn phòng bên nằm trên nền Trung tâm, dưới đồ treo vách của Trung tâm.
     const san = lop('san');
     veLop(cap ? san.filter((d) => !d.ben && laNen(d.entry)) : san);
     if (cap) {
-      if (cap.HUB.a < 1) {
-        g.save();
-        g.beginPath();
-        noc.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-        g.closePath();
-        g.clip();
-        g.globalAlpha = 1 - cap.HUB.a;
-        veLop(nocHub);
-        g.restore();
-      }
       veLop(san.filter((d) => d.ben));
       veLop(san.filter((d) => !d.ben && !laNen(d.entry)));
     }
@@ -441,7 +437,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     // Trong phòng có cảnh tách lớp thì bảng tên nằm trên mép vách sau, không đè lên đồ.
     // Mép đó khuất dưới dải nút thì bảng sang bên trái phòng.
     if (trong && tachLop) {
-      const vach = ds.filter((d) => ['san', 'L1'].includes(d.entry.room.lop)).map((d) => d.box);
+      const vach = ds.filter((d) => (!cap || !!d.ben === (t.phong === CAP)) && ['san', 'L1'].includes(d.entry.room.lop)).map((d) => d.box);
       by = Math.min(by, (Math.min(...vach.map((b) => b.y0)) - oy0) * kz + SCREEN_H / 2 - 24);
       if (by < HUD.duoiNut + 20) bx = Math.max(150, (Math.min(...vach.map((b) => b.x0)) - ox0) * kz + SCREEN_W / 2 - 40);
     }

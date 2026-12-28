@@ -18,8 +18,10 @@ const tuTranh = (x, y) => tram.tuTranh(x + LX, y + LY);
 
 const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
 const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
-function tao(g = game(), coKhung = 5.7) {
-  const ctx = { c1: C1, events: busGia(), input: emptyInput(), camera: createCamera(), params: { 'Camera.Size': coKhung }, game: g, tick: 0 };
+// Bảng số với công tắc cửa tại chỗ (GD-146) đã bật.
+const BAT = { ...C1, so: { ...C1.so, StationMovement: { ...C1.so.StationMovement, c1: { ...C1.so.StationMovement.c1, DoorInPlace: 1 } } } };
+function tao(g = game(), coKhung = 5.7, c1 = C1) {
+  const ctx = { c1, events: busGia(), input: emptyInput(), camera: createCamera(), params: { 'Camera.Size': coKhung }, game: g, tick: 0 };
   ctx.mo = [];
   ctx.events.on('tram:mo', (e) => ctx.mo.push(e.id));
   tram.init(ctx);
@@ -310,7 +312,7 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       buoc(ctx, {}, 60);
       const c = sangTranh(ctx.tram.cam);
       const co = ctx.tram.cam.size;
-      gan(co, ctx.tram.phong && !['KH07', tram.CAP].includes(ctx.tram.phong) ? 5.1 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần, trừ cặp dựng thử của GD-146`);
+      gan(co, ctx.tram.phong && ctx.tram.phong !== 'KH07' ? 5.1 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần`);
       const [nx, ny] = [(960 * co) / tram.CO_TRANH, (540 * co) / tram.CO_TRANH];
       const chua = (100 * co) / tram.CO_TRANH; // chỗ cho HUD ở mép trên
       assert.ok(c.x - nx > -1e-6 && c.x + nx < CO[0] + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < CO[1] + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
@@ -405,7 +407,7 @@ test('GD-146: cửa Xưởng mở ở 1,8 u, đóng ở 2,4 u, giữa hai ngư�
 });
 
 test('GD-146: đi Trung tâm sang Xưởng rồi về, camera giữ 5,7 và cả hai phòng mở lúc ở cửa', () => {
-  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }), 5.7, BAT);
   veTram(ctx);
   for (const id of ['ngu', 'KH05']) diToi(ctx, id);
   const co = new Set();
@@ -425,7 +427,7 @@ test('GD-146: vẽ cặp phòng không đổi lỗi ở mọi chỗ, tranh phòn
   const veLen = [];
   const g = new Proxy({}, { get: (o, k) => o[k] ?? ((...a) => { if (k === 'drawImage') veLen.push(a[0].ten); return k === 'measureText' ? { width: 10 } : gia(); }), set: (o, k, v) => { o[k] = v; return true; } });
   const hinh = (ma) => ['ngoai', 'nền', 'san', 'L1', 'sang'].map((lop, i) => ({ name: `${ma}|x|0|${lop === 'nền' ? 'X nền' : lop}`, type: 'room', pxPerU: 108, img: { ten: `${ma}/${lop}`, width: 4000, height: 4000 }, room: { id: ma, at: [0, 0], anchor: [2000, 2000], lop: lop === 'nền' ? 'san' : lop, mon: i, h: 1, foot: null } }));
-  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }), 5.7, BAT);
   ctx.render = { anhSang: false };
   veTram(ctx);
   const ve = () => { veLen.length = 0; drawTram(g, ctx, { time: ctx.tick * DT }, { canh: hinh, dat: () => false }); return new Set(veLen); };
@@ -438,4 +440,13 @@ test('GD-146: vẽ cặp phòng không đổi lỗi ở mọi chỗ, tranh phòn
   ctx.tram.cua.HUB.a = 0;
   const dong = ve();
   assert.ok(dong.has('KH05-da-sua/ngoai') && !dong.has('HUB-da-sua/L1'), 'Trung tâm đóng thì lấy nóc từ tranh ngoài của Xưởng, bỏ đồ của Trung tâm');
+});
+
+test('GD-146: công tắc tắt (mặc định) thì trạm như bản 131: không mở đóng tại chỗ, Xưởng vẫn lại gần 5,1', () => {
+  assert.equal(C1.so.StationMovement.c1.DoorInPlace, 0, 'bảng số để tắt cho tới khi đủ phòng');
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+  veTram(ctx);
+  diToi(ctx, 'KH05');
+  buoc(ctx, {}, 60);
+  assert.deepEqual([ctx.tram.phong, ctx.tram.cua, ctx.tram.cam.size], ['KH05', null, 5.1]);
 });
