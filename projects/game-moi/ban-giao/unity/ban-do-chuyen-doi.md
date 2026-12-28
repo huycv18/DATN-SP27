@@ -732,6 +732,7 @@ Chỗ tương tác:
 | Hãm khi tự đi | `v ≤ √(2 × Deceleration × quãng_còn) + 0,2` (u/s) | |
 | Xoay thân | tối đa `TurnSpeed × dt` độ | 540 độ/s |
 | Cỡ khung camera | phòng nhỏ: `RoomCameraSize`. Trung tâm và Cảng: `Camera.Size`. Đổi theo `s(k)` trong `RoomCameraSeconds` | 5,1 và 5,7, trong 0,9 s. Giảm chuyển động thì đổi ngay |
+| Đổi từ bản 133 (GD-146) | `DoorInPlace` = 1: trạm liền một khối, mở nóc tại chỗ, một cỡ `Camera.Size`, dòng cỡ khung ở trên chỉ còn đúng khi công tắc bằng 0 | Luật mới: `gdd/he-thong/tram-va-cang.md` A1 |
 | Bán kính lời nhắc | khoảng cách trên sàn tới điểm E ≤ 83/55 ≈ 1,5 u | số nằm trong mã |
 
 **Thứ tự trong một bước mô phỏng:**
