@@ -114,6 +114,10 @@ export function shadowParams(d, p) {
   };
 }
 
+// Khoảng cách dùng để tính cỡ, nét, độ đậm (GD-143). Tàu lớn nhìn xa hơn chỗ bóng rơi, vật dập dềnh cao (u) lên thì bóng co và nhạt.
+// Đổi chỗ này không đổi chỗ bóng rơi.
+export const lookDistance = (hit, cao, prof) => Math.max(0, Math.min(prof.MaxReceiverDistance, (hit.layer === 'TAU' ? prof.ShipLookDistance : hit.d) + cao * prof.HeightGain));
+
 // Điểm bóng rơi xuống mặt ở sâu d, lệch theo OffsetDirection.
 export const shadowPoint = (x, z, d, prof) => ({
   lx: x + prof.OffsetDirection[0] * prof.OffsetPerHeight * d,

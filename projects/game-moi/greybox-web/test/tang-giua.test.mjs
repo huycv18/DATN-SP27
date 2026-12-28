@@ -2,7 +2,7 @@
 import { test, assert, docJson, duLieu6x4 } from './khung.mjs';
 import { loadModules, createWorld } from '../src/core/index.mjs';
 import { manhQuanh, profilesOf } from '../src/render/lop.mjs';
-import { matNhan, shadowParams, BONG_TAU } from '../src/render/hinh.mjs';
+import { matNhan, shadowParams, lookDistance, BONG_TAU } from '../src/render/hinh.mjs';
 import { shadowProfile } from '../src/render/bang.mjs';
 import { khuTai } from '../src/map/vien.mjs';
 
@@ -60,9 +60,9 @@ test('bóng: sàn tranh, rồi mảnh trôi, rồi tàu lớn, khoảng không t
   assert.deepEqual(matNhan(0, 0, prof, manh, khong, co), { d: 2, layer: 'L2', key: 'M:0' });
   assert.deepEqual(matNhan(20, 0, prof, manh, khong, co), { d: BONG_TAU, layer: 'TAU', key: 'tau' });
   assert.equal(matNhan(20, 0, prof, manh, khong, khong), null);
-  const [tren, tau] = [shadowParams(2, prof), shadowParams(BONG_TAU, prof)];
+  const [tren, tau] = [{ layer: 'L2', d: 2 }, { layer: 'TAU', d: BONG_TAU }].map((h) => shadowParams(lookDistance(h, 0, prof), prof));
   assert.ok(tren.alpha > tau.alpha && tren.size > tau.size, 'trên mảnh trôi bóng phải rõ hơn trên tàu lớn');
-  assert.equal(prof.ReceiverTransition, 0.15);
+  assert.equal(prof.ReceiverTransition, 0.25);
 });
 
 test('20 seed: mô phỏng y hệt khi bật và tắt mảnh trôi với bóng', async () => {

@@ -1,5 +1,5 @@
 // Lớp môi trường (đợt 26): mọi vật trôi lơ lửng theo một làn sóng chung, mỗi loại một hồ sơ ở FloatProfile.csv, luật chung ở FloatRule.csv.
-// Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt và bóng đứng nguyên.
+// Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt và chỗ bóng rơi đứng nguyên, bóng chỉ co và nhạt theo độ cao (hinh.mjs lookDistance).
 import { khuTai } from '../map/vien.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 

@@ -95,16 +95,22 @@ Ví dụ: người chơi đang khoan quặng thì một thanh dầm trôi qua g�
 
 Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 u: L2, hoặc L3 nếu bên dưới không có L2. Gọi d là khoảng cách tới mặt đó.
 
-| Thông số | Công thức | d = 2 | d = 4,5 | d lớn hơn 5 |
-|---|---|---|---|---|
-| Cỡ so với bề rộng vật | max(0,4, 1 - d/8) | 75% | 44% | Không bóng |
-| Độ đậm | max(0,12, 0,6 x (1 - d/6)) | 40% | 15% | Không bóng |
-| Độ nhòe | 1,5 px mỗi u | 3 px | 6,75 px | |
+Số đang chạy từ bản 131 (GD-143, PROTOTYPE), bảng `ShadowVisualProfile` trong `config/VisualDepth.csv`:
+
+| Thông số | Công thức | Sàn, d = 0,25 | Mảnh trôi L2, d = 2 | Tàu lớn L3, tính như d = 4 | d lớn hơn 5 |
+|---|---|---|---|---|---|
+| Cỡ so với bề rộng vật | max(0,5, 1 - d/10) | 98% | 80% | 60% | Không bóng |
+| Độ đậm | max(0,2, 0,43 x (1 - d/10,5)) x 2,1 | 88% | 73% | 56% | Không bóng |
+| Độ nhòe, trên bóng rộng 128 px | 4 px mỗi u | 1 px | 8 px | 16 px | |
+
+- Vật dập dềnh lên cao (4.4b) thì d cộng thêm độ cao lúc đó nhân 6 (`HeightGain`), xuống thấp thì trừ: bóng co, nhòe, nhạt theo nhịp của vật. Chỗ bóng rơi không đổi.
+- Đồ rơi ra cũng có bóng. Bề rộng bóng theo cỡ thật của vật.
 
 - Người chơi có thêm vòng màu slot bán kính 0,4 u ở tầm bay và vạch đứt nối xuống bóng.
 - Bên dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
-- Số đang chạy trên bản web từ bản 121 (PROTOTYPE, GDM duyệt ảnh 2026-12-26): độ đậm trong bảng nhân 1,8, cỡ nhỏ nhất 0,65 bề rộng vật, bóng Driftlife bằng 45% độ đậm của người. Thứ tự nhận: sàn tranh, mảnh trôi, tàu lớn L3 trong tranh (tính ở sâu 2,5 u).
-- L4 không nhận bóng. Thời gian chuyển bóng khi bay từ mặt nhận này sang mặt khác là TBD.
+- Bóng Driftlife bằng 45% độ đậm của người, trên sàn 29%, để bóng người luôn dễ tìm nhất. Thứ tự nhận: sàn tranh, mảnh trôi, tàu lớn L3 trong tranh (bóng rơi ở sâu 2,5 u). Ngoài các mặt đó là khoảng không, không có bóng.
+- Ban đêm và trên tàu lớn, đèn bộ đồ hắt một vệt sáng nhạt quanh bóng người để bóng không chìm vào nền tối.
+- L4 không nhận bóng. Bay từ mặt nhận này sang mặt khác thì bóng cũ mờ đi, bóng mới rõ dần trong 0,25 giây.
 
 ### 4.4 Chống rối mắt
 
@@ -115,7 +121,7 @@ Mỗi vật ở L1 đổ bóng thẳng xuống mặt đầu tiên gặp trong 5 
 
 ### 4.4b Vật trôi và dập dềnh
 
-Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong-1/FloatProfile.csv`, luật chung ở `FloatRule.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt, ngắm và bóng đứng yên.
+Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong-1/FloatProfile.csv`, luật chung ở `FloatRule.csv` (PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Chỉ là hình: vị trí mô phỏng, va chạm, tầm nhặt, ngắm và chỗ bóng rơi đứng yên, bóng chỉ co và nhạt theo độ cao (4.3).
 
 | Hồ sơ | Lên xuống (u) | Chu kỳ (giây) | Lắc hoặc xoay | Nét riêng |
 |---|---|---|---|---|
@@ -265,3 +271,4 @@ GD chỉnh ở tab `GD_VisualDepth` của Master Config: độ phủ L2 và L3, 
 | 2026-12-25 | Độ phủ L2, L3 mới theo khu và ở bến (5), vì map đang trống. Trần sáng, nhòe giữ số cũ | GD-113, Tech Lead chạy trên bản web `86f875e` |
 | 2026-12-25 | Thêm 5.1: nền, bụi, sương, độ tối theo khoảng cách. Vành đai ngoài bỏ trần tương phản chung (4.4) | GD-113, Tech Lead chạy trên bản web `9107068` |
 | 2026-12-26 | Bóng rơi được lên sàn tranh và tàu lớn L3, số bóng mới (4.3) | GD-133, `briefs/dot47-tang-giua-va-bong.md` |
+| 2026-12-28 | Bóng to nhỏ, rõ mờ, đậm nhạt theo mặt nhận và độ cao, số mới (4.3) | GD-143, Lead 2026-12-28 |

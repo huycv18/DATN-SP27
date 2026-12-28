@@ -3,7 +3,7 @@
 import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { MAU, shade } from './mau.mjs';
-import { footprint, screenBox, sortScene, shadowParams, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan, BONG_TAU } from './hinh.mjs';
+import { footprint, screenBox, sortScene, shadowParams, lookDistance, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan, BONG_TAU } from './hinh.mjs';
 import { flat, path, prism, cylinder, solid, ring, screenPoly } from './khoi.mjs';
 import { buildDecor, bakeVariant, bakeShadow, pieceAt, manhQuanh } from './lop.mjs';
 import { shadowProfile, shapeOf, scatterRadius, shapePoly } from './bang.mjs';
@@ -115,10 +115,10 @@ function decoOf(map, hazards, deco) {
 
 export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const g = canvas.getContext('2d', { alpha: false });
-  // Sprite bóng theo độ nhòe, nướng một lần cho mỗi mức 0,5 px.
+  // Sprite bóng theo độ nhòe, nướng một lần cho mỗi mức 1 px.
   const shadows = new Map();
   const shadowSprite = (blur) => {
-    const key = Math.round(blur * 2) / 2;
+    const key = Math.round(blur);
     if (!shadows.has(key)) shadows.set(key, bakeShadow(key, makeCanvas));
     return shadows.get(key);
   };
@@ -534,7 +534,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   function drawShadow(cam, s, prof) {
-    const p = shadowParams(s.hit.d, prof);
+    const p = shadowParams(lookDistance(s.hit, s.cao ?? 0, prof), prof);
     if (!p) return;
     const { lx, lz } = shadowPoint(s.x, s.z, s.hit.d, prof);
     const q = cam.toScreen(lx, lz, -s.hit.d);
@@ -546,7 +546,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.globalAlpha = 1;
   }
 
-  // Đêm nền gần đen, bóng đen mất vào nền: đèn bộ đồ hắt một vệt sáng nhạt xuống đúng chỗ bóng rơi (GD-133).
+  // Đêm và trên tàu lớn nền gần đen, bóng đen mất vào nền: đèn bộ đồ hắt một vệt sáng nhạt xuống đúng chỗ bóng rơi (GD-133).
   function soiDuoi(cam, s, d, he, prof) {
     const { lx, lz } = shadowPoint(s.x, s.z, d.hit.d, prof);
     g.globalAlpha = d.weight * he;
@@ -870,7 +870,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     };
     // nhip: vật trôi lơ lửng. Không có thì đứng yên hẳn.
     const thing = (keys, s, x, z, draw, { extra, extras, alpha, state, nhip = null } = {}) => {
-      casters.push({ id: keys[0], x, z, width: widthOf(s) });
+      casters.push({ id: keys[0], x, z, width: widthOf(s), cao: nhip?.dy });
       const poly = shapePoly(s, x, z);
       const extent = coCua(s);
       // Chỉ cửa vào Cinder là vật hộp, còn lại là sprite.
@@ -923,12 +923,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (ctx.game) {
       for (const cr of ctx.creatures ?? []) {
         if (!gan(cr.x, cr.z)) continue;
-        if (cr.part !== 'anchor') casters.push({ id: cr.id, x: cr.x, z: cr.z, width: cr.radius * 2 });
         addCreature(cr);
+        if (cr.part !== 'anchor') casters.push({ id: cr.id, x: cr.x, z: cr.z, width: cr.radius * 2, cao: dapDenh.cua(cr.speciesId, cr.id, cr.x, cr.z, time, { te: cr.state === 'stasis' }).dy }); // sau addCreature: nhịp của khung này đã tính, đây chỉ đọc lại
       }
       for (const drop of dropsHere()) {
         if (!gan(drop.x, drop.z)) continue;
         const nhip = troiCua(drop.specimen && !drop.specimen.live ? 'specimen_dead' : 'pickup', drop.id, drop.x, drop.z);
+        casters.push({ id: drop.id, x: drop.x, z: drop.z, width: 0.44, cao: nhip.dy });
         add(around(drop.x, drop.z, 0.22), 0.3, () => drawDrop(g, cam, drop, nhip, () => {
           // Con chết còn nguyên thân, buông lơi, trôi chậm, có viền nhặt (combat-driftlife.md mục 7).
           const loai = drop.specimen.speciesId;
@@ -1340,7 +1341,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const seen = visibleLayer('L2') && c.decor.L2 ? (c.map?.sights ?? []).filter((s) => s.kind === 'Silhouette' || raiNay > 0.5) : [];
       const canhSau = (lop) => { if (canhNay && visibleLayer(lop)) canh.sau(cam, canhNay.khac, P, images.version, lop, time); };
       const rai = (v) => (v.piece.landmark ? 1 : raiNay);
-      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && he > 0) { if (night && s.player) soiDuoi(cam, s, d, he, prof); drawShadow(cam, { ...d, weight: d.weight * he * (s.player ? 1 : lop === 'SAN' ? 0.29 : 0.45), x: s.x, z: s.z, width: s.width }, prof); } }; // đàn đậm như người thì không tìm ra bóng mình; trên sàn sát chân đàn còn nhạt hơn
+      const veBong = (lop, he = 1) => { for (const s of cast) for (const d of s.draws) if (d.hit.layer === lop && (he > 0 || s.player)) { if (s.player && (night || lop === 'TAU')) soiDuoi(cam, s, d, 1, prof); drawShadow(cam, { ...d, weight: d.weight * (s.player ? 1 : he * (lop === 'SAN' ? 0.29 : 0.45)), x: s.x, z: s.z, width: s.width, cao: s.cao }, prof); } }; // đàn đậm như người thì không tìm ra bóng mình; trên sàn sát chân đàn còn nhạt hơn
       drawPieces(cam, layers.L4 ?? [], rai);
       canhSau('L4');
       const coMau = !!khongGian.nay && !isCinder(c.map);
@@ -1371,17 +1372,19 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.ghi(noiSang, 'L1', () => veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), noiSang, time));
         painter.night = 0;
       }
-      // Bến đã có anhSang.bong đổ bóng theo đèn: bóng sàn mờ đi theo để không thành hai bóng.
+      // Bến đã có anhSang.bong đổ bóng theo nắng: bóng sàn của vật khác mờ đi theo để không thành hai bóng. Bóng dưới chân người thì luôn giữ.
       veBong('SAN', 1 - (noiSang?.phan('BEN-EMBER') ?? 0));
-      veBong('TAU', 1 - (noiSang?.phan('BEN-EMBER') ?? 0)); // sau sàn tranh: vẽ trước thì hành lang đè mất bóng
+      veBong('TAU'); // sau sàn tranh: vẽ trước thì hành lang đè mất bóng
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
       if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
-        const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor' && Math.hypot(v.x - cam.x, v.z - cam.z) < 20).map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
-        if (phongNay || noiSang.phan('BEN-EMBER')) anhSang.bong(cam, phongNay ? noiSang : { ...noiSang, muc: noiSang.muc * noiSang.phan('BEN-EMBER') }, [...mon, ...tron, ...(pl ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
+        // Ngoài trời chỉ vật đang ở trên sàn tranh mới có bóng này, ra khoảng không mà còn thì thành bóng lơ lửng.
+        const trenSan = (id) => phongNay || cast.some((s) => s.id === id && s.hit?.layer === 'SAN');
+        const tron = [...(ctx.creatures ?? []).filter((v) => v.part !== 'anchor' && trenSan(v.id) && Math.hypot(v.x - cam.x, v.z - cam.z) < 20).map((v) => vatTron(v.x, v.z, v.radius * 0.8, v.radius * 1.4)), ...(phongNay ? (c.map.solids ?? []).filter((s) => s.shape === 'circle').map((s) => vatTron(s.x, s.z, s.r, 2)) : [])];
+        if (phongNay || noiSang.phan('BEN-EMBER')) anhSang.bong(cam, phongNay ? noiSang : { ...noiSang, muc: noiSang.muc * noiSang.phan('BEN-EMBER') }, [...mon, ...tron, ...(pl && trenSan('player') ? [{ ...vatTron(pl.x, pl.z, 0.2, 1), nguoi: true }] : [])], time);
       }
       if (c.map) floor(cam, c.map, time);
       if (c.map) streaks(g, cam, c.map, time, SCREEN_W, SCREEN_H, ctx.rimFlow);

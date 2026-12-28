@@ -121,18 +121,39 @@ test('Xưởng: chưa sửa thì chưa chế, tinh chế nhiều, Craft Missing 
   assert.equal(game.che(ctx, 'RCP-101', 3).ok, false);
   assert.equal(game.che(ctx, 'RCP-101', 2).ok, true);
   assert.deepEqual(g.storage.items, { 'RES-101': 2, 'RES-102': 3, 'COM-101': 2 });
-  // Thermal Cutter cần 2 tấm thép và 1 dây bện: có sẵn thép, thiếu dây thì tinh chế từ cáp.
-  const k = game.kiemChe(ctx, 'RCP-211');
-  assert.equal(k.ok, false);
-  const t = game.kiemChe(ctx, 'RCP-211', 1, { cheThieu: true });
-  assert.deepEqual(t.cheTruoc, [{ recipeId: 'RCP-102', outputId: 'COM-102', n: 1 }]);
-  assert.equal(game.che(ctx, 'RCP-211', 1, { cheThieu: true }).ok, true);
-  assert.equal(g.equipment['TOL-605'], 1);
-  assert.deepEqual(g.storage.items, { 'RES-101': 2 });
-  assert.equal(game.che(ctx, 'RCP-211', 1, { cheThieu: true }).lyDo, 'Đã có');
-  // Stasis Gun cần Blueprint.
-  assert.match(game.kiemChe(ctx, 'RCP-213', 1, { cheThieu: true }).lyDo, /bản thiết kế/);
   assert.equal(game.kiemChe(ctx, 'RPR-KH04').ok, false);
+});
+
+const bac1 = (ctx, dich) => ctx.c1.UpgradeLevel.find((u) => u.TargetID === dich && u.FromLevel === 0);
+
+// Lead 2026-12-28: có dụng cụ mới thì phải bán hàng lấy Tally trước.
+test('bốn dụng cụ mua bằng Tally và đồ tinh chế, không ngầm lấy đồ thô, Craft Missing phải gọi rõ', async () => {
+  const { ctx, g } = await moi({ do_: { 'COM-101': 2, 'RES-102': 3 } });
+  g.rooms.KH05 = true;
+  for (const id of ['TOL-602', 'TOL-603', 'TOL-605', 'TOL-606']) {
+    assert.ok(!ctx.c1.Recipe.some((r) => r.OutputID === id), `${id} không còn ở thẻ Chế`);
+    assert.ok(bac1(ctx, id).PriceAmount > 0, `${id} tốn Tally`);
+  }
+  for (const u of ctx.c1.UpgradeLevel) for (const i of game.congThuc(ctx, u.CostRecipeID).inputs) assert.match(i.itemId, /^COM-/, `${u.UpgradeLevelID} chỉ nhận đồ tinh chế`);
+  const u = bac1(ctx, 'TOL-605');
+  const id = u.UpgradeLevelID;
+  assert.match(game.kiemNangCap(ctx, id).lyDo, new RegExp(`^Thiếu ${u.PriceAmount} Tally, 1 `));
+  g.tally = u.PriceAmount + 5;
+  assert.equal(game.nangCap(ctx, id).ok, false, 'thiếu đồ tinh chế thì không tự trừ đồ thô');
+  assert.deepEqual(g.storage.items, { 'COM-101': 2, 'RES-102': 3 });
+  const t = game.kiemNangCap(ctx, id, { cheThieu: true });
+  assert.deepEqual(t.cheTruoc, [{ recipeId: 'RCP-102', outputId: 'COM-102', n: 1 }]);
+  assert.equal(game.nangCap(ctx, id, { cheThieu: true }).ok, true);
+  assert.deepEqual([g.equipment['TOL-605'], g.tally, g.storage.items], [1, 5, {}]);
+  assert.equal(game.kiemNangCap(ctx, id).xong, true);
+  // Stasis Gun và Plasma Rifle cần bản thiết kế dù đủ tiền, đủ đồ.
+  g.tally = 9999;
+  for (const c of ['COM-101', 'COM-102', 'COM-103', 'COM-104']) g.storage.items[c] = 9;
+  for (const [dich, bpr] of [['TOL-602', 'BPR-111'], ['TOL-603', 'BPR-112']]) {
+    assert.equal(game.nangCap(ctx, bac1(ctx, dich).UpgradeLevelID).lyDo, 'Cần bản thiết kế');
+    g.blueprints.push(bpr);
+    assert.equal(game.nangCap(ctx, bac1(ctx, dich).UpgradeLevelID).ok, true);
+  }
 });
 
 test('ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố định, đổi chỗ khi trùng', async () => {
@@ -273,7 +294,7 @@ test('nâng cấp: hiện giá Tally, chưa đủ Tally thì chưa mua được,
   const { ctx, g } = await moi({ do_: du });
   g.rooms.KH05 = true;
   const k = game.kiemNangCap(ctx, 'UPG-OXY-1');
-  assert.deepEqual([k.ok, k.tally, k.lyDo], [false, 930, 'Cần 930 Tally']);
+  assert.deepEqual([k.ok, k.tally, k.lyDo], [false, 930, 'Thiếu 930 Tally']);
   assert.equal(game.nangCap(ctx, 'UPG-OXY-1').ok, false);
   assert.deepEqual(g.storage.items, du);
   g.tally = 1000;
@@ -322,7 +343,7 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   g.milestones['C1.8'] = 1;
   la('Tối: bán hàng, đi đêm hoặc đi ngủ', 'KH07');
   g.phase = 'morning';
-  la('Kiếm Tally để mua Van tiết lưu', 'cuakhi');
+  la('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu', 'cuakhi');
   g.tally = 99999;
   la('Mua Van tiết lưu ở Shop', 'KH06');
   g.storage.items['ENG-101'] = 1;
@@ -333,13 +354,12 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   la('Hết chương 1', null);
 });
 
-test('dụng cụ vừa chế tự vào ô trống của Toolbelt, hết ô thì thôi, không lặp', async () => {
+test('dụng cụ vừa mua tự vào ô trống của Toolbelt, hết ô thì thôi, không lặp', async () => {
   const { ctx, g } = await moi();
   g.rooms.KH05 = true;
-  const r = ctx.c1.Recipe.find((c) => c.OutputID === 'TOL-605') ?? ctx.c1.Recipe.find((c) => /^TOL-60[2-6]$/.test(c.OutputID));
-  if (r.OutputID in g.equipment) delete g.equipment[r.OutputID];
-  const cheThu = (loadout) => { g.loadout = loadout; delete g.equipment[r.OutputID]; for (const i of r.inputs) g.storage.items[i.itemId] = i.qty; for (const id of ctx.c1.ItemDefinition.map((d) => d.ItemID).filter((id) => id?.startsWith('BPR-'))) if (!g.blueprints.includes(id)) g.blueprints.push(id); const k = game.che(ctx, r.RecipeID); assert.equal(k.ok, true, k.lyDo); return g.loadout; };
-  assert.deepEqual(cheThu(['TOL-601', 'TOL-604', null, null]), ['TOL-601', 'TOL-604', r.OutputID, null]);
+  const u = bac1(ctx, 'TOL-605');
+  const cheThu = (loadout) => { g.loadout = loadout; delete g.equipment['TOL-605']; g.tally = u.PriceAmount; for (const i of game.congThuc(ctx, u.CostRecipeID).inputs) g.storage.items[i.itemId] = i.qty; const k = game.nangCap(ctx, u.UpgradeLevelID); assert.equal(k.ok, true, k.lyDo); return g.loadout; };
+  assert.deepEqual(cheThu(['TOL-601', 'TOL-604', null, null]), ['TOL-601', 'TOL-604', 'TOL-605', null]);
   assert.deepEqual(cheThu(['TOL-601', 'TOL-604', 'TOL-602', 'TOL-603']), ['TOL-601', 'TOL-604', 'TOL-602', 'TOL-603']);
 });
 
@@ -522,15 +542,22 @@ test('Xưởng, Shop, Sổ tay: mô hình đủ dữ liệu, chế và chế ph�
   lam.soLuong(3);
   lam.che();
   assert.equal(g.storage.items['COM-101'], 3);
-  lam.chonCongThuc('RCP-211');
-  assert.deepEqual([xem().mo.chiTiet.ok, xem().mo.chiTiet.cheThieu, xem().mo.hoi], [false, true, null]);
-  lam.hoiCheThieu();
-  assert.match(xem().mo.hoi.tinhChe, /^1 /);
-  assert.match(xem().mo.hoi.tru, /x\d/);
-  lam.cheThieu();
-  assert.equal(g.equipment['TOL-605'], 1);
   lam.theXuong('nang');
   assert.equal(xem().mo.chiTiet.ok, false);
+  const u = bac1(ctx, 'TOL-605');
+  const dong = () => xem().mo.ds.find((d) => d.dich === 'TOL-605');
+  assert.equal(xem().mo.ds.length, new Set(ctx.c1.UpgradeLevel.map((v) => v.TargetID)).size, 'mỗi món một dòng');
+  assert.deepEqual([dong().trangThai, dong().muc], [`${u.PriceAmount} Tally`, 'thieu'], 'giá thấy ngay ở dòng');
+  lam.chonCongThuc(u.UpgradeLevelID);
+  assert.equal(xem().mo.chiTiet.cheThieu, false, 'chưa có tiền thì chưa mời tinh chế');
+  g.tally = u.PriceAmount;
+  assert.deepEqual([dong().muc, xem().mo.chiTiet.ok, xem().mo.chiTiet.cheThieu, xem().mo.hoi], ['canh', false, true, null]);
+  lam.hoiCheThieu();
+  assert.match(xem().mo.hoi.tinhChe, /^1 /);
+  assert.match(xem().mo.hoi.tru, new RegExp(`x\\d.*, ${u.PriceAmount} Tally$`));
+  lam.cheThieu();
+  assert.deepEqual([g.equipment['TOL-605'], g.tally, xem().mo.hoi], [1, 0, null]);
+  assert.equal(xem().mo.chiTiet.dich, 'TOL-605', 'mua xong vẫn đứng ở món đó, sang bậc 2');
   lam.dong();
   lam.moPhong('KH06');
   assert.equal(xem().loai, 'shop');

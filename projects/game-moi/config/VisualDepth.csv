@@ -55,15 +55,17 @@ LayerVisualProfile,L4,ReceivesShadow,FALSE,,PROTOTYPE,
 LayerVisualProfile,L4,HasGameplay,FALSE,,LOCKED,D-MAP-01
 LayerVisualProfile,Sky,Parallax,0.05,x,PROTOTYPE,Nền trời
 ShadowVisualProfile,default,MaxReceiverDistance,5,u,PROTOTYPE,
-ShadowVisualProfile,default,SizeFloor,0.65,x,PROTOTYPE,"Cỡ = max(0.65, 1 - d/8). GD-133: 0.4 quá nhỏ trên tàu lớn"
-ShadowVisualProfile,default,SizeDistanceDivisor,8,,PROTOTYPE,
-ShadowVisualProfile,default,OpacityFloor,0.35,,PROTOTYPE,"Độ đậm = max(0.35, 0.6 x (1 - d/6)). GD-133: 0.12 không thấy trên nền tối"
-ShadowVisualProfile,default,OpacityBase,0.6,,PROTOTYPE,
-ShadowVisualProfile,default,OpacityDistanceDivisor,6,,PROTOTYPE,
-ShadowVisualProfile,default,BlurPerUnit,1.5,px/u,PROTOTYPE,
-ShadowVisualProfile,default,StrengthMultiplier,1.8,x,PROTOTYPE,"GD-133: nhìn trong game, đậm 0.4 gần như mất trên nền tối"
+ShadowVisualProfile,default,SizeFloor,0.5,x,PROTOTYPE,"Cỡ = max(0.5, 1 - d/10). GD-143"
+ShadowVisualProfile,default,SizeDistanceDivisor,10,,PROTOTYPE,
+ShadowVisualProfile,default,OpacityFloor,0.2,,PROTOTYPE,"Độ đậm = max(0.2, 0.43 x (1 - d/10.5)) rồi nhân StrengthMultiplier. GD-143"
+ShadowVisualProfile,default,OpacityBase,0.43,,PROTOTYPE,
+ShadowVisualProfile,default,OpacityDistanceDivisor,10.5,,PROTOTYPE,
+ShadowVisualProfile,default,BlurPerUnit,4,px/u,PROTOTYPE,GD-143. Tính trên bóng rộng 128 px
+ShadowVisualProfile,default,ShipLookDistance,4,u,PROTOTYPE,"GD-143: bóng trên tàu lớn rơi ở sâu 2.5 u nhưng cỡ, nét, độ đậm tính như xa 4 u"
+ShadowVisualProfile,default,HeightGain,6,x,PROTOTYPE,"GD-143: d cộng thêm độ cao dập dềnh nhân số này, để bóng co giãn thấy được"
+ShadowVisualProfile,default,StrengthMultiplier,2.1,x,PROTOTYPE,"GD-143. GD-133: nhìn trong game, đậm 0.4 gần như mất trên nền tối"
 ShadowVisualProfile,default,PlayerRingRadius,0.4,u,PROTOTYPE,
-ShadowVisualProfile,default,ReceiverTransition,0.15,giây,PROTOTYPE,GD-133
+ShadowVisualProfile,default,ReceiverTransition,0.25,giây,PROTOTYPE,GD-143
 OcclusionVisualProfile,default,MaxScreenCoverage,15,%,PROTOTYPE,D-MAP-01 ghi là giới hạn prototype
 OcclusionVisualProfile,default,ShowPlayerOutline,TRUE,,LOCKED,D-MAP-01
 OcclusionVisualProfile,default,EnemyOutlineWhenIdle,FALSE,,LOCKED,D-MAP-01

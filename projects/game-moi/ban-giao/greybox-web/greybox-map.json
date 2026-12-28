@@ -1625,7 +1625,7 @@
     {"LandmarkID": "LM-CINDER", "LayerID": "L1", "Center": [100,68], "Size": [3,1], "RotationDeg": 0, "Height": 2.5, "Note": "Đèn nháy trên vỏ Cinder, không va chạm"}
   ],
   "ShadowVisualProfile": [
-    {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.65, "SizeDistanceDivisor": 8, "OpacityFloor": 0.35, "OpacityBase": 0.6, "OpacityDistanceDivisor": 6, "BlurPerUnit": 1.5, "StrengthMultiplier": 1.8, "PlayerRingRadius": 0.4, "ReceiverTransition": 0.15, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
+    {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.5, "SizeDistanceDivisor": 10, "OpacityFloor": 0.2, "OpacityBase": 0.43, "OpacityDistanceDivisor": 10.5, "BlurPerUnit": 4, "ShipLookDistance": 4, "HeightGain": 6, "StrengthMultiplier": 2.1, "PlayerRingRadius": 0.4, "ReceiverTransition": 0.25, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
   ],
   "Camera": [
     {"CameraID": "iso_default", "Size": 5.7, "SmoothTime": 0.25, "DeadZone": 1, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
@@ -3007,7 +3007,7 @@
     {"Table": "GreyboxRules", "Fields": ["ConfirmReturnStopsOxyDrain", "ConfirmReturnBlocksDamage"], "Status": "PROPOSED", "Source": "log-gdm-tu-quyet.md số 129"},
     {"Table": "GreyboxRules", "Fields": ["WorldMapPausesGame"], "Status": "REFERENCE", "Source": "map.md 2.12"},
     {"Table": "HazardMotion", "Fields": ["PushMode", "PushDirection", "PushDuration"], "Status": "PROPOSED", "Source": "log-gdm-tu-quyet.md số 131, 135"},
-    {"Table": "ShadowVisualProfile", "Fields": ["MaxReceiverDistance", "SizeFloor", "SizeDistanceDivisor", "OpacityFloor", "OpacityBase", "OpacityDistanceDivisor", "BlurPerUnit", "StrengthMultiplier", "PlayerRingRadius", "ReceiverTransition"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv, do-sau-thi-giac.md 4.3"},
+    {"Table": "ShadowVisualProfile", "Fields": ["MaxReceiverDistance", "SizeFloor", "SizeDistanceDivisor", "OpacityFloor", "OpacityBase", "OpacityDistanceDivisor", "BlurPerUnit", "ShipLookDistance", "HeightGain", "StrengthMultiplier", "PlayerRingRadius", "ReceiverTransition"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv, do-sau-thi-giac.md 4.3"},
     {"Table": "ShadowVisualProfile", "Fields": ["OffsetPerHeight", "OffsetDirection"], "Status": "PROTOTYPE", "Source": "ky-thuat.md 2.6"},
     {"Table": "Camera", "Fields": ["EulerAngles"], "Status": "LOCKED", "Source": "ky-thuat.md 2.6, Lead 2026-12-20"},
     {"Table": "Camera", "Fields": ["Size"], "Status": "PROTOTYPE", "Source": "ky-thuat.md 2.6"},

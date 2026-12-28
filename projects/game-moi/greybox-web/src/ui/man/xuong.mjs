@@ -7,7 +7,7 @@ export const id = 'xuong';
 
 const vatLieu = (ds) => ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
 const dong = (d, lam, ma) => {
-  const e = hang({ nhan: d.ten, ma, muc: d.khoa ? undefined : d.muc, giaTri: d.khoa || /^(Đủ|Thiếu)$/.test(d.trangThai) ? '' : d.trangThai, khoaLai: d.khoa, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) });
+  const e = hang({ nhan: d.ten, ma, muc: d.khoa ? undefined : d.muc, giaTri: (d.khoa && !/Tally$/.test(d.trangThai)) || /^(Đủ|Thiếu)$/.test(d.trangThai) ? '' : d.trangThai, khoaLai: d.khoa, chon: d.chon, khoa: d.id, lam: () => lam.chon?.(d.id) });
   if (d.chon) e.dataset.focus = '1';
   return e;
 };
@@ -27,6 +27,8 @@ function phanChe(mo, lam) {
 
 // Dụng cụ có hình riêng cho bậc 2 thì đặt cạnh bậc 1 để thấy nâng cấp đổi gì.
 function hinhNang(ct) {
+  const cu = /^TOL-/.test(ct.dich);
+  if (cu && ct.moi) return hinhMa(ct.dich, 'ui-hinh-lon');
   const hai = hinhHaiBac(ct.dich, 'ui-hinh-lon');
   if (!hai) return hinhMa(ct.id, 'ui-hinh-lon');
   const cot = (h, i) => el('div', null, [h, el('span', 'ui-phu', `Bậc ${i + 1}`)]);
@@ -38,8 +40,8 @@ function phanNang(mo, lam) {
   return {
     ds: mo.ds.map((d) => dong(d, lam, /^TOL-/.test(d.dich) ? d.dich : d.id)), // dụng cụ có hình theo bậc, đồ của bộ đồ thì hình theo mã nâng cấp
     giua: ct && [hinhNang(ct), el('h2', null, ct.ten), el('div', 'ui-hieu-ung', ct.hieuUng), !ct.xong && vatLieu(ct.vatLieu)],
-    phai: ct && !ct.xong && [hang({ nhan: 'Giá', giaTri: `${ct.tally} Tally`, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }), hang({ nhan: 'Đang có', giaTri: `${ct.coTally} Tally` })],
-    chinh: ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: lam.nang, khoa: 'nang' }),
+    phai: ct && !ct.xong && [hang({ nhan: 'Giá', giaTri: `${ct.tally} Tally`, muc: ct.coTally >= ct.tally ? 'dat' : 'thieu' }), hang({ nhan: 'Đang có', giaTri: `${ct.coTally} Tally` }), ct.cheThieu && nut({ chu: 'Tinh chế phần thiếu', lam: lam.hoiCheThieu })],
+    chinh: ct && nut({ chu: 'Nâng cấp', chinh: true, tat: !ct.ok, lyDo: ct.lyDo, lam: () => lam.nang?.(), khoa: 'nang' }),
   };
 }
 
@@ -58,9 +60,9 @@ export function dung(mo, lam = {}) {
   });
   if (mo.hoi) {
     e.append(xacNhan({
-      ten: `Chế phần thiếu rồi chế ${mo.hoi.ten}?`,
-      heQua: [`Tinh chế trước: ${mo.hoi.tinhChe}`, `Nguyên liệu bị trừ: ${mo.hoi.tru}`],
-      dongY: { chu: 'Chế', lam: lam.cheThieu },
+      ten: mo.hoi.cau,
+      heQua: [`Tinh chế trước: ${mo.hoi.tinhChe}`, `Bị trừ: ${mo.hoi.tru}`],
+      dongY: { chu: mo.hoi.chu, lam: () => lam.cheThieu?.() },
       quayLai: { lam: lam.thoiCheThieu },
     }));
   }
@@ -73,17 +75,16 @@ const CHE = {
   ds: [
     { id: 'a', ten: 'Tấm thép nén', trangThai: 'Đủ', muc: 'dat', chon: true },
     { id: 'b', ten: 'Bộ kích nguồn', trangThai: 'Thiếu', muc: 'thieu', chon: false },
-    { id: 'c', ten: 'Stasis Gun', trangThai: 'Cần bản thiết kế', muc: 'thieu', chon: false },
   ],
   chiTiet: { ten: 'Tấm thép nén', coSan: 2, vatLieu: [vl('Mảnh vỏ Cradle', 24, 4)], n: 1, max: 6, ok: true, lyDo: null, cheThieu: false },
 };
 export const mau = {
   'Đủ vật liệu': CHE,
   'Thiếu, chế phần thiếu được': { ...CHE, chiTiet: { ...CHE.chiTiet, ok: false, lyDo: 'Không đủ vật liệu', max: 0, cheThieu: true, vatLieu: [vl('Mạch nguồn tái chế', 0, 2)] } },
-  'Hỏi chế phần thiếu': { ...CHE, hoi: { ten: 'Bộ kích nguồn', tinhChe: '2 Mạch nguồn', tru: 'Bo mạch hỏng x4, Dây cáp đứt x2' } },
+  'Hỏi chế phần thiếu': { ...CHE, hoi: { cau: 'Chế phần thiếu rồi chế Bộ kích nguồn?', chu: 'Chế', tinhChe: '2 Mạch nguồn', tru: 'Bo mạch hỏng x4, Dây cáp đứt x2' } },
   'Nâng cấp': {
     the: 'nang', hoi: null,
-    ds: [{ id: 'oxy', ten: 'Bình Oxy bộ đồ', trangThai: 'Thiếu', muc: 'thieu', chon: true }, { id: 'tui', ten: 'Cargo', trangThai: 'Tối đa', muc: 'dat', chon: false }],
-    chiTiet: { ten: 'Bình Oxy bộ đồ', hieuUng: '330 lên 450 Oxy', vatLieu: [vl('Tấm thép nén', 2, 6)], tally: 930, coTally: 120, ok: false, lyDo: 'Cần 930 Tally' },
+    ds: [{ id: 'oxy', ten: 'Bình Oxy bộ đồ', trangThai: '930 Tally', muc: 'thieu', chon: true }, { id: 'tui', ten: 'Cargo', trangThai: 'Tối đa', muc: 'dat', chon: false }, { id: 'sta', ten: 'Stasis Gun', trangThai: '300 Tally', muc: 'thieu', khoa: true, chon: false }],
+    chiTiet: { ten: 'Bình Oxy bộ đồ', hieuUng: '330 lên 450 Oxy', vatLieu: [vl('Tấm thép nén', 2, 6)], tally: 930, coTally: 120, ok: false, lyDo: 'Thiếu 810 Tally, 4 Tấm thép nén' },
   },
 };

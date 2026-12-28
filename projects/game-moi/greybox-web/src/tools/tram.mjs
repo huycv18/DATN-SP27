@@ -93,8 +93,10 @@ export function mucTieuLuc(ctx) {
   }
   if (sua && sua !== 'ENG1') return ra(`Ra ngoài kiếm đồ sửa ${KHOANG[sua].ten}`);
   if (g.rooms.ENG1) return { cau: 'Hết chương 1', dich: null };
+  // Có tiền rồi thì nhắc dụng cụ mới trước, bậc cao hơn để người chơi tự chọn.
+  if (ctx.c1.UpgradeLevel.some((u) => !u.FromLevel && u.TargetID.startsWith('TOL-') && game.kiemNangCap(ctx, u.UpgradeLevelID, { cheThieu: true }).ok)) return { cau: 'Dùng Tally và đồ tinh chế nâng cấp ở Xưởng', dich: 'KH05' };
   if (!game.coTrongKho(ctx, 'ENG-101')) {
-    return g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount) ? { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' } : ra('Kiếm Tally để mua Van tiết lưu');
+    return g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount) ? { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' } : ra('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu');
   }
   return ra(game.coTrongKho(ctx, 'SMP-191') ? 'Kiếm vật liệu lắp Động cơ' : 'Hạ Scrapmaw, lấy lõi cho Động cơ');
 }
@@ -159,7 +161,7 @@ function moCuaKhi(ctx, ui) {
 }
 
 // ---- UI-13, UI-16 ----
-const CONG_THUC_XUONG = (ctx) => ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest', 'Tool'].includes(r.Use));
+const CONG_THUC_XUONG = (ctx) => ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest'].includes(r.Use));
 const TEN_NANG = { Oxygen: 'Bình Oxy bộ đồ', Cargo: 'Cargo', Thruster: 'Thruster', Suit: 'Vỏ bộ đồ' };
 export const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
 
@@ -169,22 +171,38 @@ function cheToiDa(ctx, id) {
   return n;
 }
 
+// Hỏi trước khi tinh chế phần thiếu: chế gì trước, trừ gì. k là kết quả kiểm với cheThieu.
+const hoiThieu = (ctx, k, cau, chu, them = []) => ({
+  cau, chu,
+  tinhChe: k.cheTruoc.map((c) => `${c.n} ${game.tenVat(ctx, c.outputId)}`).join(', '),
+  tru: Object.entries(ctx.game.storage.items).map(([id, q]) => [id, q - (k.kho[id] ?? 0)]).filter(([, q]) => q > 0)
+    .map(([id, q]) => `${game.tenVat(ctx, id)} x${q}`).concat(them).join(', '),
+});
+
 function moXuong(ctx, ui) {
   const g = ctx.game;
   const x = ui.xuong ?? {};
   if (x.the === 'nang') {
-    const ds = ctx.c1.UpgradeLevel.map((u) => ({ u, k: game.kiemNangCap(ctx, u.UpgradeLevelID) }));
-    const dang = ds.find((d) => d.u.UpgradeLevelID === x.nang) ?? ds[0];
+    // Mỗi món một dòng: bậc kế tiếp, hết bậc thì bậc cuối.
+    const bang = ctx.c1.UpgradeLevel;
+    const ds = [...new Set(bang.map((u) => u.TargetID))].map((dich) => {
+      const bac = bang.filter((u) => u.TargetID === dich).sort((a, b) => a.FromLevel - b.FromLevel).map((u) => ({ u, k: game.kiemNangCap(ctx, u.UpgradeLevelID) }));
+      const d = bac.find(({ k }) => !k.xong) ?? bac.at(-1);
+      return { ...d, thieu: d.k.ok || d.k.xong ? null : game.kiemNangCap(ctx, d.u.UpgradeLevelID, { cheThieu: true }) };
+    });
+    const dang = ds.find((d) => d.u.TargetID === bang.find((u) => u.UpgradeLevelID === x.nang)?.TargetID) ?? ds[0];
+    const cheThieu = !!dang.thieu?.ok;
     return {
-      the: 'nang', hoi: null,
-      ds: ds.map(({ u, k }) => ({
+      the: 'nang',
+      hoi: x.hoi && cheThieu ? hoiThieu(ctx, dang.thieu, `Tinh chế phần thiếu rồi nâng cấp ${tenNang(dang.u)}?`, 'Nâng cấp', [`${dang.u.PriceAmount} Tally`]) : null,
+      ds: ds.map(({ u, k, thieu }) => ({
         id: u.UpgradeLevelID, dich: u.TargetID, ten: tenNang(u), chon: u === dang.u, xong: !!k.xong,
-        trangThai: k.xong ? 'Tối đa' : k.ok ? 'Đủ' : k.lyDo === 'Thiếu vật liệu' || k.lyDo.startsWith('Cần ') ? 'Thiếu' : 'Chưa có',
-        muc: k.xong || k.ok ? 'dat' : 'thieu',
+        trangThai: k.xong ? 'Tối đa' : `${u.PriceAmount} Tally`, khoa: !k.xong && /thiết kế/.test(k.lyDo ?? ''),
+        muc: k.xong || k.ok ? 'dat' : thieu.ok ? 'canh' : 'thieu',
       })),
       chiTiet: {
-        id: dang.u.UpgradeLevelID, dich: dang.u.TargetID, ten: tenNang(dang.u), xong: !!dang.k.xong, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
-        tally: dang.u.PriceAmount, coTally: g.tally, ok: dang.k.ok, lyDo: dang.k.ok ? null : dang.k.xong ? 'Tối đa' : lyDoMan(dang.k.lyDo),
+        id: dang.u.UpgradeLevelID, dich: dang.u.TargetID, moi: !dang.u.FromLevel, ten: tenNang(dang.u), xong: !!dang.k.xong, cheThieu, hieuUng: dang.u.Effect, vatLieu: dongVatLieu(ctx, dang.k.inputs),
+        tally: dang.u.PriceAmount, coTally: g.tally, ok: dang.k.ok, lyDo: dang.k.ok ? null : dang.k.xong ? 'Tối đa' : dang.k.lyDo,
       },
     };
   }
@@ -202,12 +220,7 @@ function moXuong(ctx, ui) {
   const k = game.kiemChe(ctx, r.RecipeID, n);
   const thieu = k.ok ? null : game.kiemChe(ctx, r.RecipeID, n, { cheThieu: true });
   const cheThieu = !!thieu?.ok && thieu.cheTruoc.length > 0;
-  const hoi = x.hoi && cheThieu ? {
-    ten: game.tenVat(ctx, r.OutputID),
-    tinhChe: thieu.cheTruoc.map((c) => `${c.n} ${game.tenVat(ctx, c.outputId)}`).join(', '),
-    tru: Object.entries(g.storage.items).map(([id, q]) => [id, q - (thieu.kho[id] ?? 0)]).filter(([, q]) => q > 0)
-      .map(([id, q]) => `${game.tenVat(ctx, id)} x${q}`).join(', '),
-  } : null;
+  const hoi = x.hoi && cheThieu ? hoiThieu(ctx, thieu, `Chế phần thiếu rồi chế ${game.tenVat(ctx, r.OutputID)}?`, 'Chế') : null;
   return {
     the: 'che', hoi, ds: dong,
     chiTiet: {
@@ -259,6 +272,7 @@ function moKhoang(ctx, id) {
 
 // ---- UI-19 ----
 const CACH_CHOI = [
+  { id: 'vong', ten: 'Kiếm Tally và nâng cấp', noi: ['Ra ngoài khai thác, mang tài nguyên về Kho', 'Xưởng, thẻ Chế: tinh chế đồ thô thành vật liệu', 'Buổi tối mở cảng bán hàng lấy Tally', 'Xưởng, thẻ Nâng cấp: dùng Tally và đồ tinh chế để có dụng cụ mới, đồ tốt hơn'] },
   { id: 'bay', ten: 'Bay', noi: ['W A S D hoặc mũi tên để bay. Chuột để quay hướng nhìn', 'Shift để Dash. Space (giữ) để phanh', 'M mở World Map, thời gian không dừng'] },
   { id: 'dung', ten: 'Trang bị và nhặt đồ', noi: ['Chuột trái dùng trang bị ở ô đang chọn. 1 đến 4 hoặc con lăn để đổi ô', 'E để nhặt, giữ E để mở hòm, bắt bằng tay, qua cửa', 'Tab mở Cargo'] },
   { id: 've', ten: 'Đường về và Oxy', noi: ['Vào Recovery Corridor rồi bấm E để về', 'Giữ F gọi Recall Beacon khi đã tìm ra Beacon', 'Giữ G dùng bình Oxy. Hết Oxy là thất bại, chỉ giữ được một món'] },
@@ -471,7 +485,7 @@ export function hanhDong(ctx, ui, viec) {
     chonKho: (chon) => doi({ khoUi: { ...ui.khoUi, chon } }),
     // Xưởng
     theXuong: (the) => xuong({ the, hoi: false }),
-    chonCongThuc: (id) => (ui.xuong?.the === 'nang' ? xuong({ nang: id }) : xuong({ id, n: 1, hoi: false })),
+    chonCongThuc: (id) => (ui.xuong?.the === 'nang' ? xuong({ nang: id, hoi: false }) : xuong({ id, n: 1, hoi: false })),
     soLuong: (n) => xuong({ n }),
     che() {
       const ct = moXuong(ctx, ui).chiTiet;
@@ -480,12 +494,13 @@ export function hanhDong(ctx, ui, viec) {
     hoiCheThieu: () => xuong({ hoi: true }),
     thoiCheThieu: () => xuong({ hoi: false }),
     cheThieu() {
+      if (ui.xuong?.the === 'nang') return this.nang({ cheThieu: true });
       const ct = moXuong(ctx, ui).chiTiet;
       return lam(() => game.che(ctx, ct.id, ct.n, { cheThieu: true }), () => { ui.xuong = { ...ui.xuong, hoi: false }; viec.bao?.(`${ct.ten} đã chế xong`, 'dat'); });
     },
-    nang() {
+    nang(chon) {
       const ct = moXuong(ctx, ui).chiTiet;
-      return lam(() => game.nangCap(ctx, ct.id), () => viec.bao?.(`Đã nâng ${ct.ten}`, 'dat'));
+      return lam(() => game.nangCap(ctx, ct.id, chon), () => { ui.xuong = { ...ui.xuong, nang: ct.id, hoi: false }; viec.bao?.(ct.moi && /^TOL-/.test(ct.dich) ? `Đã có ${ct.ten}` : `Đã nâng ${ct.ten}`, 'dat'); });
     },
     // Shop
     chonHang: (id) => doi({ shopChon: id }),

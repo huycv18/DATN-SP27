@@ -61,7 +61,7 @@ nhom('man-tram', { url: '?choi=1' }, [
   ['Kho_DayDu', 'Kho', 'src/ui/man/kho.mjs', UX('UI-12'), 'Tab hoặc E ở Kho', mo('kho')],
   ['Kho_Trong', 'Kho', 'src/ui/man/kho.mjs', UX('UI-12'), 'Tab hoặc E ở Kho', mo('kho', { storage: { items: {}, specimens: [] }, blueprints: [] })],
   ['Xuong_DuVatLieu', 'Xưởng: tinh chế và chế', xuong, UX('UI-13'), 'E ở Xưởng', mo('KH05')],
-  ['Xuong_ChePhanThieu', 'Xưởng: tinh chế và chế', xuong, UX('UI-13'), 'E ở Xưởng, chọn món thiếu vật liệu tinh chế', async (h) => { await mo('KH05', { storage: { items: { ...KHO, 'COM-101': 0, 'COM-102': 0, 'COM-103': 0, 'COM-104': 0 }, specimens: MAU }, equipment: { 'TOL-601': 1, 'TOL-604': 1 } })(h); await h.nut('Đủ nếu tinh chế'); }],
+  ['Xuong_ChePhanThieu', 'Xưởng: nâng cấp', xuong, UX('UI-16'), 'Xưởng, thẻ Nâng cấp, chọn món thiếu đồ tinh chế, nút Tinh chế phần thiếu', async (h) => { await mo('KH05', { storage: { items: { ...KHO, 'COM-101': 0, 'COM-102': 0, 'COM-103': 0, 'COM-104': 0 }, specimens: MAU }, equipment: { 'TOL-601': 1, 'TOL-604': 1 } })(h); await h.nut('Nâng cấp'); await h.nut('Thermal Cutter'); await h.nut('Tinh chế phần thiếu'); }],
   ['NangCap_DanhSach', 'Xưởng: nâng cấp', xuong, UX('UI-16'), 'Xưởng, thẻ Nâng cấp', async (h) => { await mo('KH05')(h); await h.nut('Nâng cấp'); }],
   ['NangCap_DungCu', 'Xưởng: nâng cấp', xuong, UX('UI-16'), 'Xưởng, thẻ Nâng cấp, chọn dụng cụ', (h) => h.nut('Plasma Tether')],
   ['Shop_DuTien', 'Shop', 'src/ui/man/shop.mjs', UX('UI-15'), 'E ở Khoang liên lạc', mo('KH06', { tally: 2400 })],

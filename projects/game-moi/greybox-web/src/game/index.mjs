@@ -11,7 +11,7 @@ export const PHIEN_BAN = 1;
 export const KHOA_LUU = 'novent.choi';
 export const TEN_PHA = { morning: 'Sáng', afternoon: 'Chiều', evening: 'Tối', sleep: 'Ngủ' };
 const PHA_SAU = { morning: 'afternoon', afternoon: 'evening', evening: 'sleep', sleep: 'sleep' };
-const BO_DOI = { Refine: true, Craft: true, Quest: true, Tool: true }; // công thức làm ở Xưởng
+const BO_DOI = { Refine: true, Craft: true, Quest: true }; // công thức làm ở Xưởng
 
 // Phần giữ ngoài ctx.game: bộ lưu, số gốc của params, cờ đang xuất phát.
 const phu = new WeakMap();
@@ -201,8 +201,6 @@ export function kiemChe(ctx, recipeId, n = 1, { cheThieu = false } = {}) {
   if (!Number.isInteger(n) || n < 1) return tu('Số lượng phải từ 1');
   if (laTrangBi(r.OutputID)) {
     if (ctx.game.equipment[r.OutputID]) return tu('Đã có');
-    const bp = TRANG_BI[r.OutputID].blueprint;
-    if (bp && !ctx.game.blueprints.includes(bp)) return tu('Cần bản thiết kế');
     if (n !== 1) return tu('Trang bị chỉ chế một cái');
   }
   const kh = keHoach(ctx, r.inputs, n, { cheThieu });
@@ -214,13 +212,8 @@ export function che(ctx, recipeId, n = 1, chon = {}) {
   if (!k.ok) return k;
   const r = congThuc(ctx, recipeId);
   ctx.game.storage.items = k.kho;
-  if (laTrangBi(r.OutputID)) {
-    ctx.game.equipment[r.OutputID] = 1;
-    // Vừa chế xong thì tự vào ô trống của Toolbelt, hết ô thì để người chơi tự đổi.
-    const l = ctx.game.loadout;
-    const o = [1, 2, 3].find((i) => !l[i]);
-    if (o && !l.includes(r.OutputID) && trangBiChonDuoc(ctx).includes(r.OutputID)) l[o] = r.OutputID;
-  } else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
+  if (laTrangBi(r.OutputID)) ctx.game.equipment[r.OutputID] = 1;
+  else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
   ctx.events.emit('game:che', {});
   return xong(ctx);
 }
@@ -277,7 +270,7 @@ export function xemHetChuong(ctx) {
 
 const capHienTai = (g, target) => (target.startsWith('TOL-') ? g.equipment[target] ?? 0 : g.suit[{ Oxygen: 'oxygen', Cargo: 'cargo', Thruster: 'thruster', Suit: 'suit' }[target]]);
 
-export function kiemNangCap(ctx, id, { cheThieu = true } = {}) {
+export function kiemNangCap(ctx, id, { cheThieu = false } = {}) {
   const u = ctx.c1.UpgradeLevel.find((x) => x.UpgradeLevelID === id);
   const ct = congThuc(ctx, u.CostRecipeID);
   const them = { tally: u.PriceAmount, inputs: ct.inputs };
@@ -287,13 +280,16 @@ export function kiemNangCap(ctx, id, { cheThieu = true } = {}) {
   if (cap >= u.ToLevel) return tu('Đã nâng', { ...them, xong: true });
   if (cap !== u.FromLevel) return tu('Chưa có trang bị này', them);
   if (!ctx.game.rooms.KH05) return tu('Cần sửa Xưởng', them);
+  const banVe = TRANG_BI[u.TargetID]?.blueprint;
+  if (!cap && banVe && !ctx.game.blueprints.includes(banVe)) return tu('Cần bản thiết kế', them);
   const kh = keHoach(ctx, ct.inputs, 1, { cheThieu });
-  if (ctx.game.tally < u.PriceAmount) return tu(`Cần ${u.PriceAmount} Tally`, { ...them, ...kh });
-  return kh.thieu.length ? tu('Thiếu vật liệu', { ...them, ...kh }) : { ok: true, ...them, ...kh };
+  const thieu = kh.thieu.map((t) => `${t.qty} ${tenVat(ctx, t.itemId)}`);
+  if (ctx.game.tally < u.PriceAmount) thieu.unshift(`${u.PriceAmount - ctx.game.tally} Tally`);
+  return thieu.length ? tu(`Thiếu ${thieu.join(', ')}`, { ...them, ...kh }) : { ok: true, ...them, ...kh };
 }
 
-export function nangCap(ctx, id) {
-  const k = kiemNangCap(ctx, id);
+export function nangCap(ctx, id, chon = {}) {
+  const k = kiemNangCap(ctx, id, chon);
   if (!k.ok) return k;
   const u = ctx.c1.UpgradeLevel.find((x) => x.UpgradeLevelID === id);
   const g = ctx.game;
@@ -301,6 +297,10 @@ export function nangCap(ctx, id) {
   g.tally -= u.PriceAmount;
   if (u.TargetID.startsWith('TOL-')) g.equipment[u.TargetID] = u.ToLevel;
   else g.suit[u.TargetID.toLowerCase()] = u.ToLevel;
+  // Dụng cụ mới thì tự vào ô trống của Toolbelt, hết ô thì để người chơi tự đổi.
+  const o = [1, 2, 3].find((i) => !g.loadout[i]);
+  if (!u.FromLevel && o && !g.loadout.includes(u.TargetID) && trangBiChonDuoc(ctx).includes(u.TargetID)) g.loadout[o] = u.TargetID;
+  ctx.events.emit('game:che', {});
   return xong(ctx);
 }
 
