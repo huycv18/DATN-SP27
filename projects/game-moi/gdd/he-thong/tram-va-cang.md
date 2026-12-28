@@ -150,6 +150,24 @@ flowchart TB
 | Buồng ngủ đông | Nhìn thấy từ trung tâm | Điểm kết ngày, co-op thấy ai đã sẵn sàng |
 | Động cơ chính | Thấy được phần đã sáng từ trung tâm | Mục tiêu dài hạn luôn ở trong mắt |
 
+#### Đi trong trạm: một nơi liền mạch (PROTOTYPE, GD-146, bản web 133)
+
+- Cả trạm là một khối. Qua cửa không đổi cảnh, phòng mở và đóng nóc tại chỗ. Camera một cỡ (`Camera.Size` 5,7), đi theo người, không phóng thu ở cửa.
+- Phòng đang đứng luôn mở. Phòng khác mở khi người tới cửa của nó trong `DoorOpenDistance`, đóng khi ra xa quá `DoorCloseDistance`, ở giữa giữ trạng thái cũ. Trung tâm tính theo cửa gần nhất.
+- Nóc mờ theo giờ trong `DoorFadeSeconds`, quay lại giữa chừng thì đảo chiều từ độ đang có. Bật Giảm chuyển động thì đổi ngay.
+- Chỉ đổi hình. Phím E, lời thoại và vùng đi được không đổi.
+
+| Tham số `StationMovement` | Số | Nhãn |
+|---|---|---|
+| `DoorOpenDistance` | 1,8 u | PROTOTYPE |
+| `DoorCloseDistance` | 2,4 u | PROTOTYPE |
+| `DoorFadeSeconds` | 0,35 giây | PROTOTYPE |
+| `DoorNameDistance` | 2,5 u | PROTOTYPE |
+| `DoorNameHideDistance` | 2,7 u | PROTOTYPE |
+| `DoorPreloadDistance` | 3,5 u | PROTOTYPE |
+
+Công tắc `DoorInPlace` = 1. Đặt 0 thì về cách đổi cảnh của bản 131, lúc đó `RoomCameraSize` và `RoomCameraSeconds` mới có tác dụng. Bảng tên cửa và dấu mục tiêu: [ux-ui.md](ux-ui.md) mục 2.7.
+
 ### A2. Xem từ xa, làm tại phòng
 
 - T6 (LOCKED D-ST-08, MVP): ở bất kỳ đâu trong trạm, người chơi mở xem được kho, nhiệm vụ, bản đồ và công thức. Muốn sửa, chế, nâng cấp, mua, mở phiên hoặc ngủ thì phải tới đúng phòng.
@@ -1200,3 +1218,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-24 | G54: cảng xoay chéo, trục máy tới dock theo +X thay ngang màn. Sàn 13 x 8 u | Lead xem hình so hai hướng, chốt "Xoay chéo đi nhé" | GDM |
 | 2026-12-24 | Thêm G54b: máy và quầy ở cảng chặn người | Bản web đi xuyên đồ đặc nhìn sai, bot đo không đổi số đơn | GDM |
 | 2026-12-26 | Điền số cho Recharging, Hull Repair, Diagnostics và thứ tự giới thiệu ba dịch vụ | GD-137, chạy trên bản web 125 | GDM |
+| 2026-12-29 | GD-146: A1 thêm luật trạm liền mạch (mở nóc tại chỗ, camera một cỡ 5,7, bỏ cỡ 5,1 của phòng nhỏ) theo bản web 133 | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
