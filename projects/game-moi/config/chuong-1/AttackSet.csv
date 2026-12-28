@@ -1,8 +1,6 @@
 AttackSetID,AttackIDs,Status,ProposedFields,Source,Note
 krill,krill_charge,REFERENCE,,combat-driftlife.md 3.5,Sting Krill
 eel,eel_bite|eel_electric,REFERENCE,,combat-driftlife.md 3.5,Arc Eel
-scrapmaw_p1,scrapmaw_sweep,REFERENCE,,combat-driftlife.md 2.12,Gọi Sting Krill nằm ở BossPhase
-scrapmaw_p2,scrapmaw_charge|scrapmaw_room_discharge,REFERENCE,,combat-driftlife.md 2.12,Phóng điện do phòng ra đòn và không chiếm nhịp của Scrapmaw
 scrapmaw_p1_open,scrapmaw_stab|scrapmaw_sweep_near,PROPOSED,,combat-driftlife.md 2.12,GD-148. Mở lượt pha 1. Lấy đòn đầu tiên trong tầm từ trái sang
 scrapmaw_p1_follow_1,scrapmaw_whip,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt khi còn 2 neo
 scrapmaw_p1_follow_2,scrapmaw_whip|scrapmaw_whip,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt khi còn 1 neo

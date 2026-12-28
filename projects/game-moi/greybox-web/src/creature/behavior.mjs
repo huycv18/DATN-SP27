@@ -176,8 +176,10 @@ export function endAttack(a) {
   a.view.attack = null;
 }
 
-// Nửa bề ngang của đòn lao: thân con vật hoặc nửa AttackWidth, lấy số lớn hơn.
-const halfWidth = (a, def) => Math.max(a.view.radius, (def.width ?? 0) / 2);
+// Nửa bề ngang: đòn lao lấy thân con vật hoặc nửa AttackWidth, số lớn hơn. Đường đứng yên chỉ rộng bằng AttackWidth.
+const halfWidth = (a, def) => (def.still ? def.width / 2 : Math.max(a.view.radius, (def.width ?? 0) / 2));
+// Đường đứng yên dài AttackLength tính từ mép thân.
+const reachOf = (a, def) => (def.still ? def.range + a.view.radius : def.range);
 
 function publishAttack(a) {
   const { def, name, phase, t, dirX, dirZ, originX, originZ } = a.attack;
@@ -188,7 +190,7 @@ function publishAttack(a) {
     x: line && phase !== 'telegraph' ? originX : v.x,
     z: line && phase !== 'telegraph' ? originZ : v.z,
     dirDeg: Math.atan2(dirZ, dirX) * DEG,
-    range: def.range,
+    range: reachOf(a, def),
     radius: line ? halfWidth(a, def) : def.range,
     ...(def.shape === 'cone' && { coneDeg: def.cone }),
   };
@@ -200,8 +202,12 @@ function strike(ctx, st, a) {
   const v = a.view;
   const p = ctx.player;
   if (a.attack.hit || !present(ctx) || p.invulnerable) return;
-  const reach = bodyRadius(p) + (def.shape === 'line' ? halfWidth(a, def) : def.range);
-  if (distTo(v, p) > reach) return;
+  const r = bodyRadius(p);
+  if (def.still) {
+    const { dirX, dirZ } = a.attack;
+    const doc = (p.x - v.x) * dirX + (p.z - v.z) * dirZ;
+    if (doc < -r || doc > reachOf(a, def) + r || Math.abs((p.x - v.x) * dirZ - (p.z - v.z) * dirX) > halfWidth(a, def) + r) return;
+  } else if (distTo(v, p) > r + (def.shape === 'line' ? halfWidth(a, def) : def.range)) return;
   if (def.shape !== 'line' && !def.ignoreSight && !lineOfSight(ctx.map, v.x, v.z, p.x, p.z)) return;
   if (def.shape === 'cone') {
     const off = Math.abs(((Math.atan2(p.z - v.z, p.x - v.x) - Math.atan2(a.attack.dirZ, a.attack.dirX)) * DEG + 540) % 360 - 180);
@@ -229,8 +235,12 @@ export function attackStep(ctx, st, a, dt) {
   at.t += dt;
   if (at.phase === 'telegraph') {
     // Còn xoay theo mục tiêu, hướng khóa khi hết Báo trước (2.2 mục 11). StartTelegraph thì khóa từ đầu.
-    if (present(ctx) && (at.def.lock !== 'StartTelegraph' || at.t <= dt + 1e-9)) {
-      face(a, ctx.player.x - v.x, ctx.player.z - v.z, dt);
+    const lockNow = at.def.lock === 'StartTelegraph';
+    if (present(ctx) && !(lockNow && at.locked)) {
+      at.locked = true;
+      // Khóa từ đầu thì khóa thẳng vào người, không lấy hướng mặt mới xoay được một bước.
+      if (lockNow) v.faceDeg = Math.atan2(ctx.player.z - v.z, ctx.player.x - v.x) * DEG;
+      else face(a, ctx.player.x - v.x, ctx.player.z - v.z, dt);
       at.dirX = Math.cos(v.faceDeg / DEG);
       at.dirZ = Math.sin(v.faceDeg / DEG);
     }
@@ -242,11 +252,12 @@ export function attackStep(ctx, st, a, dt) {
     }
   } else if (at.phase === 'active') {
     let dam = false;
-    if (at.def.shape === 'line') {
+    if (at.def.shape === 'line' && !at.def.still) {
       const far = Math.min(at.def.speed * dt, at.def.range - at.travel); // không lao quá AttackLength
       at.travel += far;
       const to = slide(ctx.map, v.x, v.z, at.dirX * far, at.dirZ * far, v.radius);
-      dam = a.spec?.wallStun && (to.x - v.x) * at.dirX + (to.z - v.z) * at.dirZ < far * 0.5;
+      a.clamp?.(to);
+      dam = a.spec?.wallStun != null && (to.x - v.x) * at.dirX + (to.z - v.z) * at.dirZ < far * 0.5;
       v.vx = (to.x - v.x) / dt;
       v.vz = (to.z - v.z) / dt;
       v.x = to.x;

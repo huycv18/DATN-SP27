@@ -9,7 +9,7 @@ export function rowOf(tables, table, key, id) {
 
 export const list = (cell) => (cell == null ? [] : String(cell).split('|'));
 
-const SHAPE = { Dash: 'line', Cone: 'cone', Area: 'circle' };
+const SHAPE = { Dash: 'line', Line: 'line', Cone: 'cone', Area: 'circle' };
 
 // Một đòn kèm phản ứng khi trúng, theo tên mà behavior.mjs đọc.
 export function attackDef(tables, id) {
@@ -18,7 +18,8 @@ export function attackDef(tables, id) {
   const shape = SHAPE[p.AttackType];
   if (!shape) throw new Error(`Không hiểu AttackType của ${id}: ${p.AttackType}`);
   return {
-    id: p.AttackPatternID, shape, weight: p.SelectionWeight ?? 1, min: p.MinActivationRange ?? 0, max: p.MaxActivationRange,
+    id: p.AttackPatternID, shape, still: p.AttackType === 'Line', // đường đứng yên, thân không lao
+    weight: p.SelectionWeight ?? 1, min: p.MinActivationRange ?? 0, max: p.MaxActivationRange,
     range: shape === 'circle' ? p.AttackRadius : p.AttackLength, width: p.AttackWidth, cone: p.AttackAngle,
     speed: p.AttackMoveSpeed, oxy: p.OxyDamage, telegraph: p.TelegraphDuration, active: p.ActiveDuration,
     recover: p.RecoveryDuration ?? 0, cooldown: p.Cooldown ?? 0, lock: p.TargetLockTiming,

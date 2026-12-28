@@ -104,7 +104,7 @@ const KHUNG = { size: 5.7, tiLe: 16 / 9, nghieng: 45, truot: 4, ngam: 0.4 }; // 
 export const mepMan = goc => { const a = goc * Math.PI / 180, lon = v => Math.max(1e-9, Math.abs(v)); return Math.min(KHUNG.size * KHUNG.tiLe / lon(Math.cos(a)), KHUNG.size / Math.sin(KHUNG.nghieng * Math.PI / 180) / lon(Math.sin(a))); };
 export function sungTia(v) {
   const than = Math.max(...Object.values(CS).map(c => c.HitboxRadius)), truot = g => Math.max(0, v.EffectiveRange + than - mepMan(g)); // cả thân con vật phải nằm trong khung
-  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), A = P('BossPart', 'BS-1-LOI', 'VulnerableDurationA'), C = P('BossPart', 'BS-1-LOI', 'VulnerableDurationB');
+  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), A = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationA'), C = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationB');
   return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, cuaA: nua(A) * v.DamagePerHit, cuaB: nua(C) * v.DamagePerHit, soCua: Math.ceil(loi / (nua(A) * v.DamagePerHit)), loi };
 }
 

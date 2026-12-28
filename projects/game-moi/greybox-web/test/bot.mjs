@@ -2,6 +2,7 @@
 import { tranhKhoi } from '../src/trade/index.mjs';
 import { toWorld, toScreen } from '../src/trade/menu.mjs';
 import { taoLuoi, truongKhoangCach } from '../src/metrics/duong.mjs';
+import { huongVong } from '../src/creature/boss.mjs';
 
 // Tìm đường là hàm thuần của vật cản, khung map và đích, nên nhớ lại được. Khóa gồm đủ các đầu vào đó.
 const NHO_TOI_DA = 300; // khoảng 0,4 MB một trường
@@ -263,31 +264,69 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
   let nhip = 0;
   const ban = (dich, di = {}) => { const nhan = nhip++ % 2 === 0; buoc({ slot: 1, aimX: dich.x, aimZ: dich.z, aimActive: true, fire: nhan, fireHeld: nhan, ...di }); };
 
+  // Người ở q có nằm trong vùng của đòn không, nới thêm mép them.
+  const trongDon = (a, q, them) => {
+    const g = (a.dirDeg * Math.PI) / 180;
+    const [dx, dz] = [q.x - a.x, q.z - a.z];
+    const r = 0.4 + them;
+    if (a.shape === 'line') {
+      const doc = dx * Math.cos(g) + dz * Math.sin(g);
+      return doc >= -r && doc <= a.range + a.radius + r && Math.abs(dx * Math.sin(g) - dz * Math.cos(g)) <= a.radius + r;
+    }
+    if (a.shape === 'cone' && Math.abs(((Math.atan2(dz, dx) - g) * 180 / Math.PI + 540) % 360 - 180) > a.coneDeg / 2 + 10) return false;
+    return Math.hypot(dx, dz) <= a.range + r;
+  };
+  // Chỗ gần nhất trong phòng boss không vệt nào trùm, không chui vào thân boss hay trụ.
+  const choThoat = (vung, p, than) => {
+    for (let s = 0.4; s < 9; s += 0.3) {
+      for (let i = 0; i < 24; i++) {
+        const g = (i * Math.PI) / 12;
+        const q = { x: p.x + Math.cos(g) * s, z: p.z + Math.sin(g) * s };
+        if (q.x < 40.6 || q.x > 55.4 || q.z < 0.6 || q.z > 11.4 || Math.hypot(q.x - 48, q.z - 6) < 1.6) continue;
+        if (Math.hypot(q.x - than.x, q.z - than.z) < than.radius + 0.4) continue;
+        if (!vung.some((a) => trongDon(a, q, 0.25))) return q;
+      }
+    }
+    return null;
+  };
+
   // Đánh Scrapmaw trong C6: phá ba neo, rồi nhử lõi vào chỗ lõi phòng phóng điện.
   const phan = (id) => ctx.creatures.find((c) => c.id === id);
   const danhBoss = () => {
-    chac(quaCua('cinder'), 'không vào được Cinder');
-    if (!toi(44, 6, { r: 1, han: 90 })) return;
-    for (const id of ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E']) {
-      // Đổi chỗ đứng quanh neo tới khi neo vỡ: thân boss có thể che đường ngắm.
-      for (let k = 0; k < 8 && phan(id) && dangBay() && !phaiVe(); k++) {
-        const neo = phan(id);
-        const tam = { x: 48, z: 6 };
-        const goc = Math.atan2(tam.z - neo.z, tam.x - neo.x) + ((k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 6;
-        toi(neo.x + Math.cos(goc) * 4, neo.z + Math.sin(goc) * 4, { r: 0.6, han: 8 });
-        for (let n = 0; n < 250 && phan(id) && dangBay(); n++) ban(phan(id), { brake: true });
-      }
-    }
-    for (let n = 0; n < 50 * 200 && !ctx.game.flags.bossDown && dangBay() && !phaiVe(); n++) {
+    if (ctx.map.scene !== 'cinder') chac(quaCua('cinder'), 'không vào được Cinder');
+    if (!toi(43, 6, { r: 1, han: 90 })) return;
+    let phia = 1;
+    let goc = { id: null, k: 0, hp: 0, tu: 0 };
+    for (let n = 0; n < 50 * 300 && !ctx.game.flags.bossDown && dangBay() && ctx.player.oxygen > 25; n++) { // đánh tới cùng, chừa chút Oxy để thoát
       const than = phan('BS-1');
       if (!than) break;
       const p = ctx.player;
-      const don = than.attack;
-      let dich = { x: 43.2, z: 6 };
-      if (don?.name === 'scrapmaw_charge' && don.phase !== 'recover') dich = { x: p.x, z: than.z > 6 ? than.z - 4 : than.z + 4 };
-      else if (ctx.boss.exposed) dich = Math.hypot(than.x - p.x, than.z - p.z) > 5 ? { x: than.x, z: than.z } : p;
+      const neo = ctx.creatures.find((c) => c.part === 'anchor');
+      // Có vệt báo trùm lên người thì bay ra chỗ an toàn gần nhất, vẫn bắn.
+      const vung = [than.attack, ctx.boss.core.attack].filter((a) => a && a.phase !== 'recover');
+      let dich = vung.some((a) => trongDon(a, p, 0.1)) ? choThoat(vung, p, than) : null;
+      const ne = !!dich;
+      let ngam = neo ? { x: (neo.x + neo.den.x) / 2, z: (neo.z + neo.den.z) / 2 } : than;
+      const xaThan = Math.hypot(than.x - p.x, than.z - p.z);
+      if (!dich) {
+        if (neo) {
+          // Đứng cách xúc tu 3 u phía trong phòng. 4 giây không rạn thêm thì đổi góc đứng.
+          if (goc.id !== neo.id || goc.hp !== neo.hp) goc = { id: neo.id, hp: neo.hp, k: goc.id === neo.id ? goc.k : 0, tu: n };
+          else if (n - goc.tu > 200) goc = { ...goc, k: goc.k + 1, tu: n };
+          const h = Math.atan2(6 - ngam.z, 48 - ngam.x) + ((goc.k % 2 ? 1 : -1) * Math.ceil(goc.k / 2) * Math.PI) / 5;
+          dich = { x: ngam.x + Math.cos(h) * 3.5, z: ngam.z + Math.sin(h) * 3.5 };
+        } else if (ctx.boss.exposed) dich = xaThan > 5.5 ? { x: than.x, z: than.z } : p;
+        else if (ctx.boss.core.ready) dich = { x: 48 - (than.x - 48) * 1.5, z: 6 - (than.z - 6) * 1.5 };
+        else if (xaThan < 4.5) dich = { x: p.x + (p.x - than.x), z: p.z + (p.z - than.z) };
+        else if (xaThan > 6.5) dich = { x: than.x, z: than.z };
+        else dich = { x: p.x - ((than.z - p.z) / xaThan) * phia, z: p.z + ((than.x - p.x) / xaThan) * phia };
+        dich = { x: Math.max(40.8, Math.min(55.2, dich.x)), z: Math.max(0.8, Math.min(11.2, dich.z)) };
+        if (vung.some((a) => trongDon(a, dich, 0.3))) dich = p;
+        if (n % 150 === 149) phia = -phia;
+      }
       const xa = Math.hypot(dich.x - p.x, dich.z - p.z);
-      ban(than, xa > 0.4 ? { moveX: (dich.x - p.x) / xa, moveZ: (dich.z - p.z) / xa } : { brake: true });
+      const [mx, mz] = xa > 0.3 ? huongVong(p, dich, { x: 48, z: 6 }, neo ? 2.3 : 1.5) : [0, 0];
+      ban(ngam, xa > 0.3 ? { moveX: mx, moveZ: mz, ...(ne && { dash: n % 50 === 0 }) } : { brake: true });
     }
   };
 

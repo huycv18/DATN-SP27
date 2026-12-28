@@ -135,27 +135,8 @@ function restart(ctx, st) {
 }
 
 // Sinh vật do Scrapmaw gọi: vào trận ngay, không rời phòng.
-function summons(ctx, st) {
-  const inCinder = () => st.scenes.get('cinder') ?? [];
-  const summoned = (a) => a.view.groupId.startsWith('BS-1:GOI');
-  return {
-    st,
-    changed: () => publish(ctx, st),
-    tables: tablesOf(ctx),
-    summonedAlive: () => inCinder().filter(summoned).length,
-    clearSummons: () => { if (st.scenes.has('cinder')) st.scenes.set('cinder', inCinder().filter((a) => !summoned(a))); },
-    summon: (speciesId, count, at, zone) => {
-      st.calls += 1;
-      const point = { id: `BS-1:GOI${st.calls}`, contentId: speciesId, x: at.x, z: at.z, count };
-      for (const a of spawnGroup(ctx, st, createRng(hashSeed(ctx.map.seed ?? 0, 'goi')), point)) {
-        a.zone = zone;
-        a.spec = { ...a.spec, disengage: Infinity, memory: Infinity };
-        setMode(a, 'alert', a.spec.aggroDelay);
-        inCinder().push(a);
-      }
-      publish(ctx, st);
-    },
-  };
+function bossShared(ctx, st) {
+  return { st, changed: () => publish(ctx, st), tables: tablesOf(ctx) };
 }
 
 // Cùng đàn, và đàn cùng loài ở gần (báo động lan).
@@ -177,9 +158,9 @@ const stateName = (a) => {
 };
 
 export function init(ctx) {
-  const st = { scenes: new Map(), time: 0, shieldUntil: 0, calls: 0 };
+  const st = { scenes: new Map(), time: 0, shieldUntil: 0 };
   states.set(ctx, st);
-  st.boss = createBoss(ctx, summons(ctx, st));
+  st.boss = createBoss(ctx, bossShared(ctx, st));
   restart(ctx, st);
   ctx.events.on('map:loaded', () => restart(ctx, st));
   ctx.events.on('trip:reset', () => restart(ctx, st));

@@ -394,7 +394,8 @@ async function arena(x = 44, z = 6) {
 }
 const part = (ctx, id) => ctx.creatures.find((c) => c.id === id);
 const shoot = (w, id, amount = 3, source = 'TOL-601') => w.emit('creature:damage', { id, amount, source });
-const breakAnchors = (w) => { for (const id of ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E']) shoot(w, id, 24); };
+const NEO = ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E'];
+const breakAnchors = (w) => { for (const id of NEO) shoot(w, id, 30); };
 function until(w, cond, each, seconds = 60) {
   for (let t = 0; t < seconds; t += DT) {
     if (cond()) return;
@@ -404,21 +405,89 @@ function until(w, cond, each, seconds = 60) {
   throw new Error('hết giờ chờ');
 }
 
-test('Scrapmaw pha 1: chỉ Tether phá neo, bắn thân không tác dụng, quét trúng người trong 4 u', async () => {
+test('Scrapmaw pha 1: chỉ Tether phá xúc tu, bắn thân không tác dụng, đứng trong 4 u thì ăn quét càng', async () => {
   const w = await arena(45, 8);
   assert.equal(w.ctx.boss.state, 'p1');
   assert.equal(w.ctx.creatures.filter((c) => c.speciesId === 'BS-1').length, 4);
   shoot(w, 'BS-1');
   assert.equal(part(w.ctx, 'BS-1').hp, 75);
   shoot(w, 'BS-1:NEO-N', 3, 'TOL-603');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 24, 'Rifle không phá neo');
-  for (let i = 0; i < 7; i++) shoot(w, 'BS-1:NEO-N');
+  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 30, 'Rifle không phá xúc tu');
+  for (let i = 0; i < 9; i++) shoot(w, 'BS-1:NEO-N');
   assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 3);
   shoot(w, 'BS-1:NEO-N');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined, 'vỡ sau 8 phát');
-  w.run(4);
-  const hit = w.log.find((e) => e.name === 'creature:hit' && e.type === 'scrapmaw_sweep');
-  assert.ok(hit && hit.oxyLoss === 8);
+  assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined, 'đứt sau 10 phát');
+  w.run(5);
+  const hit = w.log.find((e) => e.name === 'creature:hit' && e.type === 'scrapmaw_sweep_near');
+  assert.ok(hit && hit.oxyLoss === 9);
+});
+
+// Chờ tới lúc thân bắt đầu báo đòn tên name, người đứng theo cho.
+const choDon = (w, name, cho, seconds = 30) => {
+  const body = part(w.ctx, 'BS-1');
+  until(w, () => body.attack?.name === name && body.attack.phase === 'telegraph', cho, seconds);
+  return body;
+};
+const ghiDon = (w, ds) => {
+  const body = part(w.ctx, 'BS-1');
+  let truoc = null;
+  return () => {
+    const at = body.attack;
+    const khoa = at && at.phase === 'telegraph' && (!truoc || truoc.phase !== 'telegraph' || truoc.name !== at.name || at.t < truoc.t);
+    if (khoa) ds.push(at.name);
+    truoc = at ? { name: at.name, phase: at.phase, t: at.t } : null;
+  };
+};
+
+test('Đâm càng: khóa thẳng vào người ngay từ đầu, đứng yên thì trúng, bay ngang 1,3 u thì trượt, thân không nhúc nhích', async () => {
+  for (const [ne, trung] of [[0, 1], [1.3, 0]]) {
+    const w = await arena(41, 2);
+    const body = choDon(w, 'scrapmaw_stab', () => place(w.ctx, 41, 2));
+    const huong = Math.atan2(2 - body.z, 41 - body.x);
+    gan((body.attack.dirDeg * Math.PI) / 180, huong, 1e-6, 'hướng khóa');
+    gan(body.attack.range, 12 + body.radius, 1e-9, '12 u từ thân ra');
+    gan(body.attack.radius, 0.8, 1e-9, 'rộng 1,6 u');
+    const [x, z] = [body.x, body.z];
+    place(w.ctx, 41 - Math.sin(huong) * ne, 2 + Math.cos(huong) * ne);
+    w.run(1.4);
+    assert.equal(w.log.filter((e) => e.type === 'scrapmaw_stab').length, trung);
+    assert.ok(body.x === x && body.z === z);
+  }
+});
+
+test('Neo vỡ: hủy đòn đang ra, gầm 1,5 giây, rồi mỗi xúc tu đứt thêm một cú quật vào lượt', async () => {
+  const w = await arena(41, 2);
+  const luot = [];
+  const dung = () => place(w.ctx, 41, 2);
+  choDon(w, 'scrapmaw_stab', dung);
+  for (const [vo, quat] of [[0, 1], [1, 2]]) {
+    shoot(w, NEO[vo], 30);
+    const body = part(w.ctx, 'BS-1');
+    assert.equal(body.attack, null);
+    gan(w.ctx.boss.anchors.filter((a) => !a.broken).length, 2 - vo, 0, 'neo còn');
+    w.run(1.45);
+    assert.equal(body.attack, null, 'đang gầm');
+    assert.ok(w.ctx.boss.roar > 0);
+    luot.length = 0;
+    const ghi = ghiDon(w, luot);
+    until(w, () => luot.filter((n) => n === 'scrapmaw_stab').length === 2, () => { dung(); ghi(); });
+    assert.deepEqual(luot.slice(0, -1), ['scrapmaw_stab', ...Array(quat).fill('scrapmaw_whip')]);
+  }
+});
+
+test('Còn 3 neo: mỗi lượt một cú, cách nhau 3 giây', async () => {
+  const w = await arena(41, 2);
+  const lan = [];
+  let t = 0;
+  let truoc = null;
+  until(w, () => lan.length === 4, () => {
+    place(w.ctx, 41, 2);
+    t += DT;
+    const at = part(w.ctx, 'BS-1').attack;
+    if (at?.phase === 'telegraph' && !truoc) lan.push(t);
+    truoc = at;
+  });
+  for (let i = 1; i < 4; i++) gan(lan[i] - lan[i - 1], 3, 0.05, 'nhịp lượt');
 });
 
 test('Scrapmaw: chỗ nào trên xúc tu cũng trúng, mỗi xúc tu bắn được từ nhiều phía', async () => {
@@ -439,38 +508,114 @@ test('Scrapmaw: chỗ nào trên xúc tu cũng trúng, mỗi xúc tu bắn đư�
   }
 });
 
-test('Scrapmaw gọi Krill: tối đa 3 con, không rời phòng', async () => {
-  const w = await arena(41, 2);
-  w.run(21);
-  assert.equal(of(w.ctx, 'DL-G04').length, 2);
-  w.run(40);
-  assert.equal(of(w.ctx, 'DL-G04').length, 3);
-  for (const c of of(w.ctx, 'DL-G04')) assert.ok(c.x >= 40 && c.x <= 56 && c.z >= 0 && c.z <= 12);
-});
-
-test('Scrapmaw pha 2: lõi chỉ mất máu trong cửa sổ, lao trượt mở cửa sổ A', async () => {
-  const w = await arena();
+// Vào pha 2, người đứng yên tại (x, z), gom tên các đòn theo thứ tự.
+async function pha2(x = 41, z = 2) {
+  const w = await arena(x, z);
   breakAnchors(w);
-  assert.equal(w.ctx.boss.state, 'transition');
-  w.run(2.1);
-  assert.equal(w.ctx.boss.state, 'p2');
-  shoot(w, 'BS-1');
+  w.run(2.02);
+  return w;
+}
+// Né cú lao: bay ngang khỏi vệt, không đi vào trụ lõi.
+const neLao = (w) => {
   const body = part(w.ctx, 'BS-1');
+  const g = (body.attack.dirDeg * Math.PI) / 180;
+  for (let x = 40.6; x < 55.5; x += 0.5) {
+    for (const z of [0.6, 11.4, 3, 9]) {
+      if (Math.abs((x - body.x) * Math.sin(g) - (z - body.z) * Math.cos(g)) > 3 && Math.hypot(x - 48, z - 6) > 1.5) return place(w.ctx, x, z);
+    }
+  }
+  throw new Error('không còn chỗ né');
+};
+// Một lượt lao, né đủ n cú, trả lại lúc cửa sổ A vừa mở.
+function cuaSoA(w) {
+  const body = choDon(w, 'scrapmaw_charge_long', () => {});
+  let cu = 0;
+  let truoc = null;
+  until(w, () => w.ctx.boss.exposed, () => {
+    const at = body.attack;
+    if (at?.name.startsWith('scrapmaw_charge') && at.phase === 'active' && truoc !== 'active') { cu++; neLao(w); }
+    truoc = at?.phase ?? null;
+  });
+  return cu;
+}
+
+test('Pha 2: hai cú lao liền, chỉ cú cuối trượt mới lộ lõi 3,2 giây, hết cửa sổ thì ra đòn khép', async () => {
+  const w = await pha2();
+  const body = part(w.ctx, 'BS-1');
+  shoot(w, 'BS-1');
   assert.equal(body.hp, 75, 'ngoài cửa sổ');
-  until(w, () => body.attack?.name === 'scrapmaw_charge', () => place(w.ctx, body.x - 4, body.z));
-  assert.equal(body.attack.phase, 'telegraph');
-  until(w, () => body.attack?.phase !== 'telegraph');
-  place(w.ctx, body.x, body.z > 6 ? body.z - 4 : body.z + 4); // né ngang
-  until(w, () => body.attack?.phase === 'recover');
-  assert.equal(w.ctx.boss.exposed, true);
+  assert.equal(cuaSoA(w), 2);
+  gan(w.ctx.boss.exposedTime, 3.2, 0.03, 'cửa sổ A');
   shoot(w, 'BS-1', 3, 'TOL-603');
   assert.equal(body.hp, 72);
+  w.run(3);
+  assert.equal(body.attack, null, 'vỏ còn mở thì không đánh');
+  place(w.ctx, body.x + 2.5, body.z);
+  until(w, () => body.attack, () => {}, 1);
+  assert.equal(body.attack.name, 'scrapmaw_tail');
+});
+
+test('Pha 2: cú cuối trúng thì vỏ không mở', async () => {
+  const w = await pha2();
+  const body = part(w.ctx, 'BS-1');
+  let lo = false;
+  choDon(w, 'scrapmaw_charge_long', () => {});
+  until(w, () => body.attack?.name === 'scrapmaw_charge_repeat', () => {});
+  // Đứng ngay trước mũi cú cuối.
+  until(w, () => body.attack?.phase !== 'telegraph', () => {});
+  const g = (body.attack.dirDeg * Math.PI) / 180;
+  place(w.ctx, body.x + Math.cos(g) * 1.6, body.z + Math.sin(g) * 1.6);
+  until(w, () => !body.attack || body.attack.name !== 'scrapmaw_charge_repeat', () => { lo ||= w.ctx.boss.exposed; });
+  assert.ok(w.log.some((e) => e.type === 'scrapmaw_charge_repeat'), 'cú cuối phải trúng');
+  assert.ok(!lo && !w.ctx.boss.exposed);
+});
+
+test('Cú lao chạm vách hay trụ thì dừng và hồi ngay, không chờ hết 1 giây', async () => {
+  const w = await pha2();
+  const body = choDon(w, 'scrapmaw_charge_long', () => {});
+  until(w, () => body.attack.phase === 'active', () => {});
+  let giay = 0;
+  until(w, () => body.attack?.phase !== 'active', () => { giay += DT; });
+  assert.ok(giay < 0.9, `lao ${giay.toFixed(2)} giây`);
+  assert.equal(body.attack?.phase, 'recover');
+  assert.ok(body.x >= 41.4 - 1e-6 && body.x <= 54.6 + 1e-6 && body.z >= 1.4 - 1e-6 && body.z <= 10.6 + 1e-6, 'không ra khỏi phòng');
+});
+
+test('Trụ lõi phòng chắn đường thì không lao: đâm càng qua trụ, rồi bay vòng', async () => {
+  const w = await pha2(54, 6);
+  const body = part(w.ctx, 'BS-1');
+  const ds = [];
+  const ghi = ghiDon(w, ds);
+  until(w, () => ds.length > 0, () => { ghi(); });
+  assert.equal(ds[0], 'scrapmaw_stab');
+  w.run(2);
+  assert.ok(w.log.some((e) => e.type === 'scrapmaw_stab' && e.oxyLoss > 0), 'trụ không đỡ đòn đâm');
+  until(w, () => ds.includes('scrapmaw_charge_long'), () => { place(w.ctx, 54, 6); ghi(); });
+});
+
+test('Lõi rạn bốn nấc: tới nấc thì bỏ sát thương thừa, vỏ khép, ra đòn khép; còn nửa thì lao ba cú', async () => {
+  const w = await pha2();
+  const body = part(w.ctx, 'BS-1');
+  assert.equal(cuaSoA(w), 2);
+  shoot(w, 'BS-1', 100);
+  gan(body.hp, 56.25, 1e-9, 'nấc 1');
+  assert.equal(w.ctx.boss.cracks, 1);
+  w.run(DT);
+  assert.equal(w.ctx.boss.exposed, false);
+  shoot(w, 'BS-1');
+  gan(body.hp, 56.25, 1e-9, 'vỏ đã khép');
+  place(w.ctx, 41, 2);
+  until(w, () => body.attack, () => {}, 0.2);
+  assert.ok(['scrapmaw_stab', 'scrapmaw_tail'].includes(body.attack.name), body.attack.name);
+  assert.equal(cuaSoA(w), 2);
+  shoot(w, 'BS-1', 100);
+  gan(body.hp, 37.5, 1e-9, 'nấc 2');
+  place(w.ctx, 41, 2);
+  assert.equal(cuaSoA(w), 3);
 });
 
 test('Scrapmaw pha 2: người đứng thẳng sau trụ lõi thì boss vòng qua, không đứng ép vào trụ', async () => {
-  const w = await arena();
-  breakAnchors(w);
-  w.run(2.1);
+  const w = await pha2(44, 6);
   const body = part(w.ctx, 'BS-1');
   let [dung, lau, gan1] = [0, 0, 99];
   for (let t = 0; t < 20; t += DT) {
@@ -478,30 +623,34 @@ test('Scrapmaw pha 2: người đứng thẳng sau trụ lõi thì boss vòng qu
     place(w.ctx, 52, 6);
     w.run(DT);
     const xa = Math.hypot(body.x - 52, body.z - 6);
-    dung = !body.attack && !w.ctx.boss.staggered && xa > 3.5 && Math.hypot(body.x - x, body.z - z) < 0.01 ? dung + DT : 0;
+    dung = !body.attack && !w.ctx.boss.staggered && !w.ctx.boss.exposed && xa > 3.5 && Math.hypot(body.x - x, body.z - z) < 0.01 ? dung + DT : 0;
     [lau, gan1] = [Math.max(lau, dung), Math.min(gan1, xa)];
   }
   assert.ok(lau < 0.5, `đứng im ${lau.toFixed(1)} giây`);
   assert.ok(gan1 < 3.5, `gần nhất ${gan1.toFixed(1)} u`);
 });
 
-test('Scrapmaw: dụ vào vùng phóng điện của lõi phòng thì khựng và lộ lõi 6 giây', async () => {
+test('Scrapmaw: dụ vào vùng phóng điện của lõi phòng thì khựng và lộ lõi 6 giây, rạn một nấc thì khép ngay', async () => {
   const w = await arena();
   breakAnchors(w);
   w.run(2.1);
   until(w, () => w.ctx.boss.staggered, () => place(w.ctx, 43.2, 6));
   gan(w.ctx.boss.exposedTime, 6, 0.05, 'giây lộ lõi');
+  shoot(w, 'BS-1', 100);
+  gan(part(w.ctx, 'BS-1').hp, 56.25, 1e-9, 'một nấc');
+  w.run(DT);
+  assert.ok(!w.ctx.boss.exposed && !w.ctx.boss.staggered);
 });
 
 test('Scrapmaw: rời phòng quá 10 giây thì reset, chưa đủ thì giữ', async () => {
   const w = await arena();
-  shoot(w, 'BS-1:NEO-N', 24);
+  shoot(w, 'BS-1:NEO-N', 30);
   place(w.ctx, 38, 6);
   w.run(9);
   assert.equal(part(w.ctx, 'BS-1:NEO-N'), undefined);
   w.run(1.5);
   assert.equal(w.ctx.boss.state, 'idle');
-  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 24);
+  assert.equal(part(w.ctx, 'BS-1:NEO-N').hp, 30);
 });
 
 test('Scrapmaw chết: boss:down, mở D3, loot nhặt tay có SMP-191, chuyến sau không sống lại', async () => {
@@ -510,7 +659,13 @@ test('Scrapmaw chết: boss:down, mở D3, loot nhặt tay có SMP-191, chuyến
   breakAnchors(w);
   w.run(2.1);
   until(w, () => w.ctx.boss.staggered, () => place(w.ctx, 43.2, 6));
-  shoot(w, 'BS-1', 75);
+  // Mỗi nấc một cửa sổ.
+  shoot(w, 'BS-1', 100);
+  for (let i = 0; i < 3; i++) {
+    w.run(DT);
+    until(w, () => w.ctx.boss.staggered, () => place(w.ctx, 43.2, 6));
+    shoot(w, 'BS-1', 100);
+  }
   assert.equal(w.log.filter((e) => e.name === 'boss:down').length, 1);
   assert.equal(w.ctx.boss.state, 'dead');
   assert.equal(part(w.ctx, 'BS-1'), undefined);

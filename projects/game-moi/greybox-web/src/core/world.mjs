@@ -10,6 +10,16 @@ import { giamChuyenDong } from '../data/cai-dat.mjs';
 
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
+// Trận boss: lùi ra và lệch về giữa người với boss để thấy trọn thân (GD-148). Lệch tối đa BOSS_LECH u, người không ra mép.
+const BOSS_CAMERA_SIZE = 6; // PROPOSED
+const BOSS_LECH = 4;
+const bossDangDanh = (ctx) => (ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state) ? ctx.boss : null);
+function truotVeBoss(p, boss) {
+  const [dx, dz] = [(boss.x - p.x) / 2, (boss.z - p.z) / 2];
+  const k = Math.min(1, BOSS_LECH / (Math.hypot(dx, dz) || 1));
+  return { x: dx * k, z: dz * k };
+}
+
 // Thứ tự init, cũng là thứ tự step. Input nạp trước, camera chạy sau cùng.
 export const MODULE_ORDER = ['params', 'game', 'map', 'hazard', 'gear', 'creature', 'player', 'trade', 'metrics', 'tram'];
 
@@ -101,6 +111,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     camera.deadZone = param(ctx, 'Camera.DeadZone', 1);
   };
   applyCameraParams();
+  let dauTruong = 0; // 0 là khung thường, 1 là khung trận boss, chuyển dần
 
   const step = (input) => {
     Object.assign(ctx.input, emptyInput(), input);
@@ -120,7 +131,10 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     else if (ctx.player && where === 'trip') {
       const sung = ctx.gear?.slots?.[ctx.gear.active];
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
-      follow.update(ctx.player.x, ctx.player.z, DT, truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player), bienCamera(ctx.map));
+      const boss = bossDangDanh(ctx);
+      dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
+      if (!camera.userSize) camera.size += Math.max(0, BOSS_CAMERA_SIZE - camera.size) * dauTruong;
+      follow.update(ctx.player.x, ctx.player.z, DT, boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player), bienCamera(ctx.map));
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
