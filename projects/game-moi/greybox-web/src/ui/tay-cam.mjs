@@ -1,5 +1,5 @@
 // Tay cầm cho các màn giao diện: đổi nút thành đúng phím mà lớp màn đang nghe (ux-tung-man.md U2.17).
-// shortcut: lúc bay và đi trong trạm chưa lái được bằng tay cầm, chỉ có Start mở Tạm dừng. Cần thì thêm ở core/input.mjs.
+// Cần và nút lúc bay, đi trạm đọc ở core/input.mjs. Ở đây chỉ còn Start, Back (túi đồ), LB (bản đồ) khi không có màn.
 const NUT = { 0: 'Enter', 1: 'Escape', 2: 'KeyR', 4: 'KeyQ', 5: 'KeyE', 6: 'Minus', 7: 'Equal', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
 const START = 9;
 const LAP_LAI = /^(Arrow|Minus|Equal)/; // giữ thì lặp: đi giữa các nút, phóng bản đồ
@@ -12,6 +12,8 @@ export function docTayCam(pad, nho, giay, coMan) {
   const dang = new Set();
   if (coMan) for (const [i, ma] of Object.entries(NUT)) if (pad.buttons[i]?.pressed) dang.add(ma);
   if (pad.buttons[START]?.pressed) dang.add('Escape');
+  if (pad.buttons[8]?.pressed) dang.add('Tab');
+  if (!coMan && pad.buttons[4]?.pressed) dang.add('KeyM');
   const [x = 0, y = 0] = pad.axes;
   if (coMan && Math.abs(x) > CAN) dang.add(x > 0 ? 'ArrowRight' : 'ArrowLeft');
   if (coMan && Math.abs(y) > CAN) dang.add(y > 0 ? 'ArrowDown' : 'ArrowUp');

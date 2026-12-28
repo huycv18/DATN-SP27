@@ -270,10 +270,11 @@ async function main() {
   });
   // Vật tự bay: sinh vật, buồng đang kéo, người ở Cảng.
   const noiSuy = createNoiSuy(() => [...(ctx.creatures ?? []), ...(ctx.tow?.pods ?? []), ...(ctx.trade?.player ? [ctx.trade.player] : [])]);
+  const docInput = () => input.read(ctx.camera, ctx.player, { khoaTayCam: lopChung(canvas).dangMo() !== null });
   const stepper = createStepper(() => {
     prev = snapshot();
     noiSuy.nho();
-    const nhan = input.read(ctx.camera);
+    const nhan = docInput();
     const dangLam = !!(ctx.player?.hold?.type || ctx.trade?.hold || ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle'));
     world.step(giuHayBam() === 'bam' ? bamGiu(nhan, { dangLam, suaNay: (k) => k !== 'fireHeld' || GIU_CHUOT.includes(ctx.gear?.slots?.[ctx.gear.active]) }) : nhan);
   });
@@ -307,7 +308,7 @@ async function main() {
     last = now;
     try {
       // Đứng thì vẫn đọc input để bỏ cú Dash hay E bấm trong lúc che màn.
-      advanceSim(stepper, seconds, ctx.debug?.paused, () => input.read(ctx.camera));
+      advanceSim(stepper, seconds, ctx.debug?.paused, docInput);
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
       const cho = lerp(prev?.cam, ctx.camera, t);
