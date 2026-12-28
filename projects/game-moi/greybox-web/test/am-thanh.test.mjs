@@ -16,7 +16,8 @@ import { taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
 
 const BO = docJson('am-thanh/bo-am.json');
 const HOME = docJson('am-thanh/bo-home.json');
-const GOI = { ...BO, am: [...BO.am, ...HOME.am] };
+const NGOAI = docJson('am-thanh/bo-ngoai.json');
+const GOI = { ...BO, am: [...BO.am, ...NGOAI.am, ...HOME.am] };
 
 function acGia() {
   const ts = (v = 0) => ({ value: v, setTargetAtTime(x) { this.value = x; } });
@@ -47,13 +48,15 @@ async function may(them) {
   return { ac, m };
 }
 
-test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 32 âm GD-145, khớp bảng mức, dưới 4 MB, âm lặp có đệm hai đầu', () => {
+test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 32 âm GD-145, khớp bảng mức, mỗi gói dưới 4 MB, âm lặp có đệm hai đầu', () => {
   assert.equal(GOI.am.length, 96);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
   assert.deepEqual(GOI.am.map((a) => a.ten).sort(), Object.keys(AM).sort());
-  assert.ok(JSON.stringify(GOI).length < 4e6);
+  for (const g of [BO, NGOAI]) assert.ok(JSON.stringify(g).length < 4e6);
+  assert.equal(NGOAI.le, BO.le);
+  assert.ok(NGOAI.am.some((a) => a.ten === 'AMB_Helmet_Breath') && BO.am.some((a) => a.ten === 'AMB_Station_Hum'));
   assert.deepEqual(HOME.am.map((a) => a.ten), ['SFX_UI_Click']);
   assert.ok(!BO.am.some((a) => a.ten === 'SFX_UI_Click'));
   assert.equal(HOME.le, BO.le);
@@ -177,7 +180,7 @@ function cuaSoGia() {
   const tao = () => { const n = {}; return { n, addEventListener(t, fn) { (n[t] ??= []).push(fn); }, ban(t, e = {}) { for (const fn of n[t] ?? []) fn(e); } }; };
   return Object.assign(tao(), { document: Object.assign(tao(), { hidden: false }) });
 }
-async function game(them = {}, { khongMo, mucAm } = {}) {
+async function game(them = {}, { khongMo, mucAm, layGoiNgoai = async () => goiGia } = {}) {
   const ac = acGia();
   ac.decodeAudioData = async (dem) => ({ ma: new TextDecoder().decode(dem) });
   let soLanTao = 0;
@@ -190,13 +193,26 @@ async function game(them = {}, { khongMo, mucAm } = {}) {
     gear: { slots: ['TOL-601', 'TOL-604', 'TOL-605', 'TOL-606'], active: 1, beam: { state: 'idle', progress: 0 }, feedback: [] }, ...them,
   };
   const nhac = []; // nhạc nền có phép kiểm riêng (nhac-nen.test), ở đây chỉ xem game đưa gì sang
-  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGoiHome: async () => goiGia, layGiong: async () => giongGia, ngau: () => 0.5, mucAm, taoNhac: () => ({ cap: (c) => nhac.push(c) }) });
+  const am = createAmThanh(ctx, { cuaSo, taoAC: () => { soLanTao++; return ac; }, layGoi: async () => goiGia, layGoiHome: async () => goiGia, layGoiNgoai, layGiong: async () => giongGia, ngau: () => 0.5, mucAm, taoNhac: () => ({ cap: (c) => nhac.push(c) }) });
   if (!khongMo) { cuaSo.ban('pointerdown'); await am.sanSang(); }
   const buoc = (n = 1) => { ctx.tick += n; ac.currentTime += n / 50; am.cap(); };
   const keu = () => { const d = am.may().dangKeu(); ac.nguon.filter((x) => !x.loop && !x.dung).forEach((x) => x.het()); return d.filter((t) => AM[t] && !/Loop|AMB/.test(t)); };
   const lap = () => am.may().dangKeu().filter((t) => /Loop|AMB/.test(t)).sort();
   return { ac, am, ctx, cuaSo, buoc, keu, lap, nhac, soLanTao: () => soLanTao };
 }
+
+test('gói ngoài không gian: ở trạm chưa tải, đứng ở Cửa khí mới tải, và chỉ tải một lần', async () => {
+  let lan = 0;
+  const g = await game({}, { layGoiNgoai: async () => { lan += 1; return goiGia; } });
+  g.ctx.game = { where: 'station', rooms: {} };
+  g.ctx.tram = { phong: 'ngu' };
+  g.buoc(3);
+  assert.equal(lan, 0);
+  g.ctx.tram.phong = 'cuakhi';
+  g.buoc(3);
+  await new Promise((xong) => setTimeout(xong, 0));
+  assert.equal(lan, 1);
+});
 
 test('chỉ mở sau lần bấm đầu tiên, và chỉ mở một lần. Ẩn tab thì ngưng', async () => {
   const g = await game({}, { khongMo: true });

@@ -41,6 +41,7 @@ export function createAmThanh(ctx, {
   taoAC = () => new AudioContext({ latencyHint: 'interactive' }),
   layGoi = () => fetch('am-thanh/bo-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
@@ -52,6 +53,7 @@ export function createAmThanh(ctx, {
   let may = null; // có sau lần bấm đầu tiên và khi gói đầu tiên đã giải nén xong
   let bamCho = null; // cú bấm tới lúc máy chưa có: { ban, luc }
   let mucCu = '';
+  let coNgoai = false; // gói ngoài không gian đã gọi tải chưa
   let nhac = null;
   let xongMo = null;
   const doc = cuaSo?.document;
@@ -429,6 +431,11 @@ export function createAmThanh(ctx, {
     capNhac(m);
 
     if (ctx.game) giong.nap(); // vào game rồi mới tải giọng, không làm chậm lúc mở trang
+    // Gói ngoài không gian và Cinder tải khi đứng ở Cửa khí, hoặc đã ở ngoài (tiếp tục chuyến đang dở).
+    if (!coNgoai && (dangBay() || ctx.game?.where === 'trip' || ctx.tram?.phong === 'cuakhi')) {
+      coNgoai = true;
+      tai(truoc, layGoiNgoai).then((g) => g && may.nap(g));
+    }
     giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
     capCang();
     capBuoc();
