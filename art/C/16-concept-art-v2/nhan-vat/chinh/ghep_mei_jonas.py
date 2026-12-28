@@ -16,7 +16,7 @@ NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
 HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v7.png"}
 # tỉ lệ thân giữa hình đứng và hình bay, đo theo bề ngang mũ
-BAY = {"JONAS": 1.14, "MEI": 1.20}
+BAY = {"JONAS": 1.0, "MEI": 1.20}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
@@ -78,7 +78,8 @@ def bon(ra):
     vt, nt = lay("viet-niamh-trong-v1.png")
     vd, nd = lay("viet-niamh-ngoai-dung-v1.png")
     vb, nb = lay("viet-niamh-ngoai-v1.png")
-    jb, mb = lay("jonas-mei-bay-v2.png")
+    jb = lay("jonas-bay-hai-dang-v1.png")[0]  # 0 là dáng A nằm trôi, 1 là dáng B lướt nhẹ
+    mb = goc(O / "mei-bay-v2.png", None, 1)[0]
     U = 560  # px cho 1 u
     dung = lambda *im: [(i, U * CAO[t] / i.height) for t, i in zip(ten, im)]
     kv = .97 * U * CAO["VIỆT"] / vb.height
