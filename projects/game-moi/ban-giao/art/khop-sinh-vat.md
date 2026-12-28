@@ -77,8 +77,41 @@ Ba trường thêm:
 - Hướng tại khoảng cách s = `huong` + tổng của (nghi i + góc động i) nhân kẹp((s - i x L) / L, 0, 1), L là chiều dài một khúc.
 - Điểm kế tiếp = điểm trước + bề rộng lát theo hướng đó. Vẽ từ ngọn về gốc. Phần trước gốc vẽ một mảnh, theo `huong`.
 - Skitter Ray luôn cộng `nghi` vì đó là dáng của tranh. Arc Eel: `nghi` là dáng cuộn chữ S, bơi thẳng thì không cộng, chuyển dáng thì trộn từ 1 về 0.
-- Hàm mẫu: `uon()` và `rap()` trong `cat.py`. Arc Eel khoảng 155 lát, Skitter Ray khoảng 130 lát, vẽ hai lần nếu có lớp viền. Giảm số lát khi con nhỏ trên màn hoặc máy yếu.
+- Hàm mẫu: `uon()` và `rap()` trong `cat.py`, bản JS ở mục Cách vẽ dải uốn cuối tờ. Arc Eel khoảng 155 lát, Skitter Ray khoảng 130 lát, vẽ hai lần nếu có lớp viền. Giảm số lát khi con nhỏ trên màn hoặc máy yếu.
 
 Càng, đầu đỏ và điện tím lúc báo đòn là mã phủ màu, không có trong bộ phận. Vòng điện quanh Arc Eel vẫn lấy từ hiệu ứng đang có.
 
 Thân Arc Eel: đoạn sát cổ lấy từ chính tranh dáng nghỉ nên sọc và mép bụng liền với đầu, phần còn lại lấy từ dáng bị bắt.
+
+## Cách vẽ dải uốn
+
+Hàm JS chép dùng được ngay: `art/C/30-khop-sinh-vat/uon.mjs`, có `latUon()` tính vị trí từng lát và `veUon()` vẽ. Đã vẽ thử bằng canvas trong Edge ở bốn dáng (hai con, đứng yên và đang uốn), khớp hàm gốc từ 99,4% tới 99,8% số điểm.
+
+Các bước cho một bộ phận có `doan`:
+
+1. Đưa canvas về hệ tọa độ của bộ phận **cha**, tức gọi `bien()` với cha. Đừng gọi `bien()` với chính dải: `nghi` của dải là danh sách, cộng vào góc sẽ ra NaN và dải biến mất.
+2. Gọi `veUon(c, b, anh, goc, nghi)`. `goc` là danh sách góc động của từng khúc, độ, thiếu thì tính là 0. `nghi` là 1 với Skitter Ray, với Arc Eel là 1 lúc cuộn và 0 lúc bơi thẳng.
+3. Có lớp viền thì vẽ mọi bộ phận của cả con bằng ảnh viền trước, dải cũng gọi `veUon` với ảnh viền, rồi mới vẽ lại tất cả bằng ảnh thường. Đừng vẽ viền rồi ảnh thường cho từng bộ phận, viền sẽ cắt ngang thân.
+4. Thứ tự giữa các bộ phận vẫn theo `z`. Trong một dải thì vẽ lát ở ngọn trước, lát ở gốc sau cùng, để phần chồng luôn bị lát gần gốc hơn che.
+
+**Điểm nối.** Lát đầu tiên bắt đầu đúng ở `xoay`. Mỗi lát rộng `lat[0]`, vẽ dư thêm `lat[1]` về phía ngọn để không hở lúc cong. Phần ảnh nằm trước `xoay` là một mảnh liền, luôn theo `huong`, không uốn, nên chỗ dính với cha không bao giờ gãy. Góc của khúc đầu tăng dần từ 0 nên không có nếp gập ở gốc.
+
+**Ví dụ số: `duoiDai` của Skitter Ray.** `o` = [159, 262, 325, 87], `dat` = [332, 171], `xoay` = [350,05, 222,45], `huong` = -65,37, `doan` = 8, `lat` = [6, 8].
+
+- Gốc dải trong ảnh ở cột 350,05 - 332 = 18,05 và hàng 222,45 - 171 = 51,45.
+- Một khúc dài L = (325 - 18,05) / 8 = 38,37 px. Tất cả là 53 lát.
+
+| Lát | Cột cắt trong ảnh | Rộng | Đứng yên: x, y, góc | Mỗi khúc cộng 10 độ: x, y, góc |
+|---|---|---|---|---|
+| 0, trước gốc | 0 | 26,05 | 342,53, 238,86, -65,37 | 342,53, 238,86, -65,37 |
+| 1 | 18,05 | 14 | 350,05, 222,45, -65,37 | 350,05, 222,45, -64,59 |
+| 2 | 24,05 | 14 | 352,55, 217,00, -65,36 | 352,62, 217,03, -63,02 |
+| 10 | 72,05 | 14 | 373,00, 173,58, -61,10 | 378,72, 176,91, -46,24 |
+| 25 | 162,05 | 14 | 425,48, 100,75, -44,03 | 456,45, 134,83, -5,72 |
+| 52, ngọn | 324,05 | 0,95 | 559,05, 9,92, -29,67 | 598,07, 199,19, 50,33 |
+
+Ở ngọn, góc lệch đúng 80 độ, bằng 8 khúc nhân 10 độ. Mỗi lát vẽ bằng: dời tới x, y, xoay theo góc, rồi `drawImage(anh, o.x + cột, o.y, rộng, 87, 0, -51,45, rộng, 87)`.
+
+**Góc để bơi.** Cho sóng chạy từ gốc ra ngọn: góc khúc i = biên độ x sin(2 x pi x (t / chu kỳ - i / số khúc)). Góc cộng dồn nên biên độ mỗi khúc nhỏ thôi. Số thử đẹp: Arc Eel bơi thẳng [-14, -8, 10, 24, 20, -4, -26, -26, -4, 22], đuôi Skitter Ray quẫy về một phía [8, 12, 14, 16, 18, 18, 14, 10].
+
+**Tốc độ.** Vẽ cả con ở cỡ gốc trong Edge ẩn mất khoảng 0,7 tới 4,7 ms một lần trên máy này, số thô, chưa đo trong game. Vẽ thẳng 30 con mỗi khung là quá nặng, nên dựng sẵn các khung vào kho như `createKhop` đang làm với hai con đầu.
