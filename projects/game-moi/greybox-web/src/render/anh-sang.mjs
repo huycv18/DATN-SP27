@@ -155,11 +155,15 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   /** Trộn các nơi đang chiếu thành một bộ số: mỗi đèn giữ nơi của nó và độ sáng lúc này (k). Mức hình Nhẹ thì không có lớp này.
    *  dich: mã một nơi, hoặc { mã: phần } khi đứng giữa hai nơi, null là không nơi nào. Mỗi nơi sáng lên hay tắt đi trong 0,9 giây, cộng lại luôn đủ một phần nên không hụt sáng giữa chừng.
    *  canh đổi (trạm sang chuyến bay) thì vào thẳng. dem: 0 tới 1 theo đêm, chỉ ngoài trời tối thêm. */
-  function chon(dich, canh, time, { cam = null, dem = 0 } = {}) {
+  function chon(dich, canh, time, { cam = null, dem = 0, cong = false } = {}) {
     if (ctx.render.anhSang === false || !mucDen()) { tt = { canh: null, luc: time, w: new Map(), sua: null }; return null; }
     const muon = new Map(Object.entries(typeof dich === 'string' ? { [dich]: 1 } : dich ?? {}).filter(([id, w]) => w > 0 && noi(id)));
+    // cong (GD-146): hai phòng cùng mở, mỗi phòng sáng đủ theo độ mở của nó. Bên gọi tự mờ nên theo ngay, không chuyển thêm 0,9 giây.
     if (canh !== tt.canh) tt = { canh, luc: time, w: new Map(muon), sua: null };
-    else {
+    else if (cong) {
+      for (const id of muon.keys()) if (id.endsWith('-da-sua') && tt.w.get(id.replace('-da-sua', '-hong')) > 0.5) tt.sua = { id, luc: time };
+      tt = { ...tt, w: new Map(muon), luc: time };
+    } else {
       const qua = time - tt.luc;
       const buoc = qua > 1 ? 1 : Math.max(0, Math.min(0.1, qua)) / CHUYEN; // bỏ vẽ hơn một giây thì vào thẳng
       for (const id of muon.keys()) if (!tt.w.has(id)) {
@@ -175,8 +179,8 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const ds = [...tt.w].filter(([, w]) => w > 1e-4).map(([id, w]) => ({ ...noi(id), w }));
     const tong = ds.reduce((s, v) => s + v.w, 0);
     if (!tong) return null;
-    for (const s of ds) s.phan = s.w / tong;
-    const tb = (ten) => ds.reduce((s, v) => s + v.phan * (Number.isFinite(v[ten]) ? v[ten] : 0), 0);
+    for (const s of ds) s.phan = cong ? Math.min(1, s.w) : s.w / tong; // độ hiện của riêng nơi đó
+    const tb = (ten) => ds.reduce((s, v) => s + (v.w / tong) * (Number.isFinite(v[ten]) ? v[ten] : 0), 0);
     const chinh = ds.reduce((a, b) => (b.w > a.w ? b : a));
     const sac = bang('LightFlicker');
     const gan = (d) => (cam ? Math.hypot(d.x - cam.x, d.z - cam.z) : 0);
@@ -206,7 +210,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     const toi = (s) => s.toi * (1 - 0.22 * dem * (s.nang ? 1 : 0));
     return {
       id: chinh.id, muc: Math.min(1, tong), ds: ds.map((s) => ({ ...s, toi: toi(s) })), phan: (id) => ds.find((s) => s.id === id)?.phan ?? 0,
-      ngoai: tb('ngoai'), mau: [0, 1, 2].map((i) => ds.reduce((s, v) => s + v.phan * v.mau[i], 0)), toi: ds.reduce((s, v) => s + v.phan * toi(v), 0),
+      ngoai: tb('ngoai'), mau: [0, 1, 2].map((i) => ds.reduce((s, v) => s + (v.w / tong) * v.mau[i], 0)), toi: ds.reduce((s, v) => s + (v.w / tong) * toi(v), 0),
       nang: ds.find((s) => s.nang)?.nang ?? null, bongNang: tb('bongNang'), bongNguoi: tb('bongNguoi'), moiCao: tb('moiCao'), den: den.filter((d) => d.kieu !== 'FarFlash'), xa: den.filter((d) => d.kieu === 'FarFlash' && d.k > 0),
     };
   }
@@ -542,10 +546,13 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       s.clearRect(0, 0, W, H);
       const [P, kz] = [cam.proj(), cam.scale() / NHO];
       const [ox, oy] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
-      const inNho = ({ entry, box }, luot) => {
+      const inNho = ({ entry, box, a = 1 }, luot) => {
         const [x, y, w, h] = [(box.x0 - ox) * kz + W / 2, (box.y0 - oy) * kz + H / 2, (box.x1 - box.x0) * kz, (box.y1 - box.y0) * kz];
         const anh = x < W && y < H && x + w > 0 && y + h > 0 && nhoCua(entry.img, w, h);
-        if (anh) for (let i = 0; i < luot; i++) s.drawImage(anh, x, y, w, h);
+        if (!anh) return;
+        s.globalAlpha = a; // phòng đang mờ thì mặt đèn của nó cũng mờ
+        for (let i = 0; i < luot; i++) s.drawImage(anh, x, y, w, h);
+        s.globalAlpha = 1;
       };
       // Phòng bị che vẽ trước, xóa chỗ bị che, rồi mới tới phòng đứng trước nó.
       const theoPhong = [...new Set(phat.map((m) => m.entry.room.id))].map((id) => ({ id, che: chan(id) })).sort((a, b) => b.che.length - a.che.length);

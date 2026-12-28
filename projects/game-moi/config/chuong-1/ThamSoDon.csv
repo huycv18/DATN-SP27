@@ -117,6 +117,13 @@ StationMovement,c1,WalkCadence,1.6,PROPOSED,Bước đôi mỗi giây ở WalkSp
 StationMovement,c1,StrideCadence,2,PROPOSED,Bước đôi mỗi giây từ MoveSpeed trở lên. Chỉ là hình (GD-124)
 StationMovement,c1,FootContactLength,0.5,PROPOSED,Quãng một bàn chân nằm trên sàn. Chỉ là hình (GD-119)
 StationMovement,c1,RoomCameraSize,5.1,PROPOSED,Cỡ khung camera khi đứng trong phòng nhỏ. Trung tâm và Cảng dùng Camera.Size. Trước là 4.2 (GD-119)
+StationMovement,c1,DoorNameDistance,2.5,PROPOSED,Hiện tên phòng trên cửa khi tới gần chừng này u. Đang dựng thử cửa Xưởng (GD-146)
+StationMovement,c1,DoorNameHideDistance,2.7,PROPOSED,Tên đang hiện thì xa quá chừng này u mới ẩn. Đệm để đứng ở ngưỡng không nhấp nháy (GD-146)
+StationMovement,c1,DoorOpenDistance,1.8,PROPOSED,Tới gần cửa chừng này u thì phòng bên mở nóc (GD-146)
+StationMovement,c1,DoorCloseDistance,2.4,PROPOSED,Đi xa cửa quá chừng này u thì phòng phía sau đóng lại. Ở giữa giữ trạng thái cũ (GD-146)
+StationMovement,c1,DoorFadeSeconds,0.35,PROPOSED,Giây mờ nóc khi mở đóng. Quay lại giữa chừng thì đảo chiều từ độ đang có (GD-146)
+StationMovement,c1,DoorFadeByDistance,0,PROPOSED,0 là mờ theo giờ. 1 là độ mờ theo khoảng cách giữa hai ngưỡng mở và đóng (GD-146)
+StationMovement,c1,DoorPreloadDistance,3.5,PROPOSED,Tới gần cửa chừng này u thì xin trước hình phòng bên (GD-146)
 StationMovement,c1,RoomCameraSeconds,0.9,PROPOSED,Giây đổi cỡ khung khi qua cửa. Bật Giảm chuyển động thì đổi ngay (GD-119)
 RewardProfile,c1,MaxTipRatio,0.25,PROPOSED,Trần tip theo giá hàng. Nhân phần kiên nhẫn còn lại
 RewardProfile,c1,ServiceBaseReward,20,PROPOSED,

@@ -310,7 +310,7 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       buoc(ctx, {}, 60);
       const c = sangTranh(ctx.tram.cam);
       const co = ctx.tram.cam.size;
-      gan(co, ctx.tram.phong && ctx.tram.phong !== 'KH07' ? 5.1 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần`);
+      gan(co, ctx.tram.phong && !['KH07', tram.CAP].includes(ctx.tram.phong) ? 5.1 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần, trừ cặp dựng thử của GD-146`);
       const [nx, ny] = [(960 * co) / tram.CO_TRANH, (540 * co) / tram.CO_TRANH];
       const chua = (100 * co) / tram.CO_TRANH; // chỗ cho HUD ở mép trên
       assert.ok(c.x - nx > -1e-6 && c.x + nx < CO[0] + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < CO[1] + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
@@ -378,4 +378,64 @@ test('đang thoại thì cảnh chỉ nhích khi người nói nằm dưới khu
   assert.deepEqual(dichThoai(300, 540, true), { x: 300, y: 0 });
   assert.deepEqual(dichThoai(1600, 540, false), { x: -280, y: 0 });
   assert.deepEqual(dichThoai(300, 380, true), { x: 0, y: 0 }); // chân ở trên chân dung
+});
+
+test('GD-146: cửa Xưởng mở ở 1,8 u, đóng ở 2,4 u, giữa hai ngưỡng giữ nguyên, mờ đảo chiều được', () => {
+  const so = (them = {}) => (f) => them[f] ?? { DoorNameDistance: 2.5, DoorNameHideDistance: 2.7, DoorOpenDistance: 1.8, DoorCloseDistance: 2.4, DoorFadeSeconds: 0.35, DoorFadeByDistance: 0, DoorPreloadDistance: 3.5 }[f];
+  const chay = (cu, d, dt = 1, them, phong = null, ngay) => tram.capNhatCua(cu, { phong, d, dt, so: so(them), ngay });
+  let c = chay(null, 3, 0);
+  assert.deepEqual([c.HUB.a, c.KH05.a, c.ten, c.nap], [1, 0, false, true], 'đứng ở Trung tâm, còn xa cửa');
+  c = chay(c, 2.45);
+  assert.deepEqual([c.KH05.mo, c.ten], [false, true], 'thấy tên trước khi cửa mở');
+  c = chay(c, 2.6);
+  assert.equal(c.ten, true, 'nhúc nhích quanh 2,5 u không nhấp nháy');
+  c = chay(c, 1.8, 0.175);
+  assert.deepEqual([c.KH05.mo, c.KH05.a], [true, 0.5], 'mờ nửa chừng');
+  c = chay(c, 2.2, 0.07);
+  assert.ok(c.KH05.mo && c.KH05.a > 0.69, 'trong vùng đệm thì vẫn mở tiếp');
+  c = chay(c, 2.41, 0.07);
+  assert.ok(!c.KH05.mo && Math.abs(c.KH05.a - 0.5) < 1e-9, 'đảo chiều từ độ đang có');
+  c = chay(c, 2.2);
+  assert.deepEqual([c.KH05.mo, c.KH05.a], [false, 0], 'đã đóng thì trong vùng đệm vẫn đóng');
+  assert.equal(chay(c, 1.7, 0.01, {}, null, true).KH05.a, 1, 'Giảm chuyển động: đổi ngay');
+  assert.ok(Math.abs(chay(c, 2.1, 0.01, { DoorFadeByDistance: 1 }).KH05.a - 0.5) < 1e-9, 'mờ theo khoảng cách');
+  const vao = chay(chay(null, 1, 0), 0.1, 1, {}, 'KH05');
+  assert.deepEqual([vao.ten, vao.KH05.a], [false, 1], 'vừa bước qua cửa thì ẩn bảng tên');
+  assert.equal(chay(chay(vao, 3, 1, {}, 'KH05'), 2, 1, {}, 'KH05').ten, true, 'đi xa rồi quay lại thì hiện tên Trung tâm');
+});
+
+test('GD-146: đi Trung tâm sang Xưởng rồi về, camera giữ 5,7 và cả hai phòng mở lúc ở cửa', () => {
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+  veTram(ctx);
+  for (const id of ['ngu', 'KH05']) diToi(ctx, id);
+  const co = new Set();
+  const ghi = () => { if (!ctx.tram.phong || ctx.tram.phong === 'KH05') co.add(ctx.tram.cam.size); };
+  assert.ok(tram.toiPhong(ctx, 'cuakhi'));
+  const cua = [];
+  while (ctx.tram.duong.length) { buoc(ctx); ghi(); if (ctx.tram.cua) cua.push([ctx.tram.phong, ctx.tram.cua.HUB.a, ctx.tram.cua.KH05.a]); }
+  assert.ok(cua.some(([ph, hub, kh]) => ph === 'KH05' && hub === 1 && kh === 1), 'qua cửa: cả hai cùng mở');
+  assert.ok(cua.at(-1)[2] === 0, 'rời xa thì Xưởng đóng');
+  assert.deepEqual([...co], [5.7]);
+});
+
+test('GD-146: vẽ cặp phòng không đổi lỗi ở mọi chỗ, tranh phòng bên có mặt khi tới gần cửa', async () => {
+  const { drawTram } = await import('../src/tram/ve.mjs');
+  // Canvas giả: gọi hàm gì cũng được, đo chữ trả số.
+  const gia = () => new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'width' || k === 'height' ? 10 : gia()), apply: () => gia() });
+  const veLen = [];
+  const g = new Proxy({}, { get: (o, k) => o[k] ?? ((...a) => { if (k === 'drawImage') veLen.push(a[0].ten); return k === 'measureText' ? { width: 10 } : gia(); }), set: (o, k, v) => { o[k] = v; return true; } });
+  const hinh = (ma) => ['ngoai', 'nền', 'san', 'L1', 'sang'].map((lop, i) => ({ name: `${ma}|x|0|${lop === 'nền' ? 'X nền' : lop}`, type: 'room', pxPerU: 108, img: { ten: `${ma}/${lop}`, width: 4000, height: 4000 }, room: { id: ma, at: [0, 0], anchor: [2000, 2000], lop: lop === 'nền' ? 'san' : lop, mon: i, h: 1, foot: null } }));
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+  ctx.render = { anhSang: false };
+  veTram(ctx);
+  const ve = () => { veLen.length = 0; drawTram(g, ctx, { time: ctx.tick * DT }, { canh: hinh, dat: () => false }); return new Set(veLen); };
+  diToi(ctx, 'ngu');
+  diToi(ctx, 'kho');
+  assert.ok(!ve().has('KH05-da-sua/nền') || ctx.tram.phong === 'KH05', 'xa cửa thì không vẽ sàn Xưởng');
+  diToi(ctx, 'KH05');
+  const o = ve();
+  assert.ok(o.has('KH05-da-sua/nền') && o.has('HUB-da-sua/nền'), 'ở chỗ E của Xưởng: hai sàn cùng có');
+  ctx.tram.cua.HUB.a = 0;
+  const dong = ve();
+  assert.ok(dong.has('KH05-da-sua/ngoai') && !dong.has('HUB-da-sua/L1'), 'Trung tâm đóng thì lấy nóc từ tranh ngoài của Xưởng, bỏ đồ của Trung tâm');
 });

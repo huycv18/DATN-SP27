@@ -190,7 +190,50 @@ export function xoayBo(ctx, p, x, z, dt) {
 const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, da: { vx: 0, vz: 0 }, duong: [], dich: null }); t.cu = { x: t.x, z: t.z }; };
 
 /** Cỡ khung ở chỗ đang đứng: phòng nhỏ thì lại gần, Trung tâm và Cảng giữ khung khi bay. */
-export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
+// GD-146: dựng thử đúng một cặp. Trung tâm và Xưởng mở đóng tại chỗ, không đổi cảnh, cùng một cỡ camera. Phòng khác giữ lối cũ.
+export const CAP = 'KH05';
+export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' && phong !== CAP ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
+
+/** Điểm cửa (u): chỗ đường đi từ Trung tâm tới chỗ E của phòng cắt vòng tường. */
+export function diemCua(san, phong) {
+  const tu = sangTranh({ x: -3, z: 2 }); // một chỗ giữa sàn Trung tâm
+  let p = ganNhat(san, tu.x, tu.y);
+  for (const q of timDuong(san, p, PHONG[phong].e) ?? []) {
+    const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]));
+    for (let i = 1; i <= n; i++) {
+      const a = [p[0] + ((q[0] - p[0]) * i) / n, p[1] + ((q[1] - p[1]) * i) / n];
+      if (phongTai(...a) === phong) return tuTranh(...a);
+    }
+    p = q;
+  }
+  return tuTranh(...PHONG[phong].e);
+}
+
+/** Trạng thái hai cửa của cặp. cu: lần trước (null là vào thẳng), phong: nơi đang đứng, d: u tới điểm cửa, so: số ở StationMovement.
+ *  HUB, KH05: { mo: đang coi là mở, a: độ hiện 0 tới 1 }. ten: bảng tên cửa, nap: xin trước hình phòng bên. */
+export function capNhatCua(cu, { phong, d, dt, so, ngay = false }) {
+  const [mo, dong] = [so('DoorOpenDistance'), so('DoorCloseDistance')];
+  const theoXa = so('DoorFadeByDistance') && !ngay; // 0: mờ theo giờ, 1: mờ theo khoảng cách
+  // Vừa bước qua cửa thì bảng tên ẩn, tới khi đi xa hẳn rồi quay lại.
+  const vuaQua = !!cu && (cu.phong !== phong ? true : cu.vuaQua && d <= so('DoorNameHideDistance'));
+  const ten = !vuaQua && (d <= so('DoorNameDistance') || (d <= so('DoorNameHideDistance') && !!cu?.ten));
+  const ra = { phong, vuaQua, ten, nap: d <= so('DoorPreloadDistance') };
+  for (const [ma, trong] of [['HUB', !phong], [CAP, phong === CAP]]) {
+    const truoc = cu?.[ma];
+    const dangMo = trong || d <= mo || (d <= dong && !!truoc?.mo);
+    let a = dangMo ? 1 : 0;
+    if (theoXa) a = trong ? 1 : Math.max(0, Math.min(1, (dong - d) / (dong - mo)));
+    else if (truoc && !ngay) { const buoc = dt / so('DoorFadeSeconds'); a = truoc.a + Math.max(-buoc, Math.min(buoc, a - truoc.a)); }
+    ra[ma] = { mo: dangMo, a };
+  }
+  return ra;
+}
+
+function cua(t, ctx, st, dt) {
+  if (t.phong && t.phong !== CAP) { t.cua = null; return; }
+  t.diemCua = st.cua;
+  t.cua = capNhatCua(t.cua, { phong: t.phong, d: Math.hypot(t.x - st.cua.x, t.z - st.cua.z), dt, so: (f) => so(ctx, 'StationMovement', f), ngay: giamChuyenDong() });
+}
 
 function keoKhung(t, ctx, dt = Infinity) {
   const { cam } = t;
@@ -216,6 +259,7 @@ function vaoTram(ctx, st) {
   dat(t, ganNhat(st.san, ...cho));
   const p0 = sangTranh(t);
   t.phong = phongTai(p0.x, p0.y);
+  cua(t, ctx, st, 0);
   st.keo = createFollow(t.cam);
   st.keo.snap(t.x, t.z);
   keoKhung(t, ctx);
@@ -230,6 +274,7 @@ function capNhatSan(ctx, st) {
   if (st.khoa === khoa) return;
   st.khoa = khoa;
   st.san = taoSan(ctx.game);
+  st.cua = diemCua(st.san, CAP);
   if (!ctx.tram || st.game !== ctx.game) return;
   const p = sangTranh(ctx.tram);
   if (!diDuoc(st.san, p.x, p.y)) dat(ctx.tram, ganNhat(st.san, p.x, p.y)); // buồng vừa mở hay người vừa đứng vào chỗ đang đứng
@@ -387,6 +432,7 @@ export function step(ctx, dt) {
 
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
+  cua(t, ctx, st, dt);
   t.prompt = loiNhac(g, p);
   if (input.interact && t.prompt) ctx.events.emit('tram:mo', { id: t.prompt.id });
 
