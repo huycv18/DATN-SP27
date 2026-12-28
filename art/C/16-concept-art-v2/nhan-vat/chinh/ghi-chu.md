@@ -201,3 +201,5 @@ Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
 - Hai hướng đã bỏ: Jonas khối vuông rồi quả bóng, Mei khối vuông. Không dùng làm mẫu.
 - Khác GDD, trình Lead sau: Jonas 0,90 u (GDD 1,1 u, dáng vuông), Mei 0,82 u (GDD 0,9 u, đầu to tay chân ngắn). Ký hiệu theo GDD 24/12: Jonas hình tròn, Mei hình vuông.
 - Còn: bốn góc hai bộ đồ, biểu cảm, dáng bay ngoài trạm.
+- Vòng 2, 2026-12-28: "mei cho mảnh hơn dc k". Ra `mei-hai-bo-v2.png`, `bon-nhan-vat-chinh-v2.png`, prompt `gen/mj/p-mei-manh.txt`. Chỉ thân hẹp lại, mặt, đồ, chiều cao giữ. Chưa duyệt.
+- Vòng 3, 2026-12-28: "jonas nhìn trông cao to hơn", "trang phục của mei trông cute hơn", "mei gầy nữa", "chỉnh cả 2 đầu nhỏ xuống", "cho mei mặc thêm lớp váy cute ở ngoài", "trong trạm mei cũng k đeo gì sau lưng". Ra `jonas-hai-bo-v2.png`, `mei-hai-bo-v3.png`, `bon-nhan-vat-chinh-v3.png`. Prompt `gen/mj/p-jonas-to.txt`, `p-mei-cute.txt`, `p-mei-gay.txt`, `p-mei-vay.txt`. Chiều cao tờ ghép: Jonas 1,10 u (khớp GDD), Mei 0,82 u. Chưa duyệt. Mũ ngoài trạm của Jonas chưa có viền màu và tai nghe.
