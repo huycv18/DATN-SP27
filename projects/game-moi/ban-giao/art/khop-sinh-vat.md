@@ -105,6 +105,22 @@ Càng, đầu đỏ và điện tím lúc báo đòn là mã phủ màu, không 
 
 Thân Arc Eel: đoạn sát cổ lấy từ chính tranh dáng nghỉ nên sọc và mép bụng liền với đầu, phần còn lại lấy từ dáng bị bắt.
 
+**Số dáng sửa sau khi soi trong game (29/12).** Đã chạy thử trong game bằng cách thay số lúc mở trang, mã trong repo chưa đổi. Ảnh trước và sau: `art/C/30-khop-sinh-vat/soi-dai-uon.jpg`.
+
+| Con, dáng | Đang có | Đổi thành |
+|---|---|---|
+| Cả hai con | `nhipLoai` ở `dung-cu.mjs` vẫn uốn cả tấm (`uon` 0,05) khi con đã có khớp | Có khớp thì `uon` là 0. Uốn cả tấm cắt hình thành dải dọc, làm mép thân Arc Eel răng cưa |
+| Arc Eel, trôi | Cuộn chữ S, mỗi khúc chỉ lệch 4 độ, vòng 2,2 giây | Vòng 3,2 giây, bốn mốc ở bảng dưới. Con nào lệch nhịp thì đang duỗi hay đang cuộn khác nhau |
+| Skitter Ray, chạy trốn, `duoiDai` | 8, 12, 14, 16, 18, 18, 14, 10, đứng yên một phía | Quật hai bên: 2, 4, 6, 8, 8, 6, 4, 2 rồi đổi dấu |
+| Skitter Ray, tê liệt, `duoiDai` | 8, 14, 20, 24, 26, 24, 20, 12 | 4, 7, 10, 12, 13, 12, 10, 6. Đuôi thôi khép thành vòng |
+
+Arc Eel lúc trôi: góc mỗi khúc = sóng 12 độ trừ đi một phần dáng nghỉ (`nghi` trong bảng của con này).
+
+| Mốc | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Phần dáng nghỉ trừ đi | 0,15 | 0,45 | 0,75 | 0,45 |
+| Pha của sóng | 0 | 0,25 | 0,5 | 0,75 |
+
 ## Cách vẽ dải uốn
 
 Hàm JS chép dùng được ngay: `art/C/30-khop-sinh-vat/uon.mjs`, có `latUon()` tính vị trí từng lát và `veUon()` vẽ. Đã vẽ thử bằng canvas trong Edge ở bốn dáng (hai con, đứng yên và đang uốn), khớp hàm gốc từ 99,4% tới 99,8% số điểm.
