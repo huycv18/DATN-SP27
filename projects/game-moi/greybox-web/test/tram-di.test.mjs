@@ -18,8 +18,8 @@ const tuTranh = (x, y) => tram.tuTranh(x + LX, y + LY);
 
 const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
 const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
-// Bảng số với công tắc cửa tại chỗ (GD-146) đã bật.
-const BAT = { ...C1, so: { ...C1.so, StationMovement: { ...C1.so.StationMovement, c1: { ...C1.so.StationMovement.c1, DoorInPlace: 1 } } } };
+// Bảng số với công tắc cửa tại chỗ (GD-146) đã tắt: trạm như bản 131.
+const TAT = { ...C1, so: { ...C1.so, StationMovement: { ...C1.so.StationMovement, c1: { ...C1.so.StationMovement.c1, DoorInPlace: 0 } } } };
 function tao(g = game(), coKhung = 5.7, c1 = C1) {
   const ctx = { c1, events: busGia(), input: emptyInput(), camera: createCamera(), params: { 'Camera.Size': coKhung }, game: g, tick: 0 };
   ctx.mo = [];
@@ -312,7 +312,7 @@ test('khung hình trượt theo người và không ra ngoài mép tranh, cỡ k
       buoc(ctx, {}, 60);
       const c = sangTranh(ctx.tram.cam);
       const co = ctx.tram.cam.size;
-      gan(co, ctx.tram.phong && ctx.tram.phong !== 'KH07' ? 5.1 : khung, 1e-9, `${id}: phòng nhỏ thì lại gần`);
+      gan(co, khung, 1e-9, `${id}: cả trạm một cỡ khung`);
       const [nx, ny] = [(960 * co) / tram.CO_TRANH, (540 * co) / tram.CO_TRANH];
       const chua = (100 * co) / tram.CO_TRANH; // chỗ cho HUD ở mép trên
       assert.ok(c.x - nx > -1e-6 && c.x + nx < CO[0] + 1e-6 && c.y - ny > -chua - 1e-6 && c.y + ny < CO[1] + 1e-6, `${co}, ${id}: khung ra ngoài tranh`);
@@ -340,8 +340,8 @@ test('hai bảng tên không chồng nhau: bảng sau xuống dưới bảng tr�
   assert.equal(tranhBang(cu, 300, 500, 400, 40, 64), 400);
 });
 
-test('qua cửa thì cỡ khung đổi êm trong 0,9 giây, giảm chuyển động thì đổi ngay', () => {
-  const ctx = tao();
+test('công tắc cửa tắt: qua cửa thì cỡ khung đổi êm trong 0,9 giây, giảm chuyển động thì đổi ngay', () => {
+  const ctx = tao(game(), 5.7, TAT);
   diToi(ctx, 'kho');
   buoc(ctx, {}, 60);
   assert.equal(ctx.tram.cam.size, 5.1);
@@ -382,15 +382,15 @@ test('đang thoại thì cảnh chỉ nhích khi người nói nằm dưới khu
   assert.deepEqual(dichThoai(300, 380, true), { x: 0, y: 0 }); // chân ở trên chân dung
 });
 
-test('GD-146: cửa Xưởng mở ở 1,8 u, đóng ở 2,4 u, giữa hai ngưỡng giữ nguyên, mờ đảo chiều được', () => {
+test('GD-146: cửa mở ở 1,8 u, đóng ở 2,4 u, giữa hai ngưỡng giữ nguyên, mờ đảo chiều được', () => {
   const so = (them = {}) => (f) => them[f] ?? { DoorNameDistance: 2.5, DoorNameHideDistance: 2.7, DoorOpenDistance: 1.8, DoorCloseDistance: 2.4, DoorFadeSeconds: 0.35, DoorFadeByDistance: 0, DoorPreloadDistance: 3.5 }[f];
-  const chay = (cu, d, dt = 1, them, phong = null, ngay) => tram.capNhatCua(cu, { phong, d, dt, so: so(them), ngay });
+  const chay = (cu, d, dt = 1, them, phong = null, ngay) => tram.capNhatCua(cu, { phong, d: { KH05: d, kho: 10 }, dt, so: so(them), ngay });
   let c = chay(null, 3, 0);
-  assert.deepEqual([c.HUB.a, c.KH05.a, c.ten, c.nap], [1, 0, false, true], 'đứng ở Trung tâm, còn xa cửa');
+  assert.deepEqual([c.HUB.a, c.KH05.a, c.kho.a, c.ten, c.nap], [1, 0, 0, null, ['KH05']], 'đứng ở Trung tâm, còn xa cửa');
   c = chay(c, 2.45);
-  assert.deepEqual([c.KH05.mo, c.ten], [false, true], 'thấy tên trước khi cửa mở');
+  assert.deepEqual([c.KH05.mo, c.ten], [false, 'KH05'], 'thấy tên trước khi cửa mở');
   c = chay(c, 2.6);
-  assert.equal(c.ten, true, 'nhúc nhích quanh 2,5 u không nhấp nháy');
+  assert.equal(c.ten, 'KH05', 'nhúc nhích quanh 2,5 u không nhấp nháy');
   c = chay(c, 1.8, 0.175);
   assert.deepEqual([c.KH05.mo, c.KH05.a], [true, 0.5], 'mờ nửa chừng');
   c = chay(c, 2.2, 0.07);
@@ -402,49 +402,120 @@ test('GD-146: cửa Xưởng mở ở 1,8 u, đóng ở 2,4 u, giữa hai ngư�
   assert.equal(chay(c, 1.7, 0.01, {}, null, true).KH05.a, 1, 'Giảm chuyển động: đổi ngay');
   assert.ok(Math.abs(chay(c, 2.1, 0.01, { DoorFadeByDistance: 1 }).KH05.a - 0.5) < 1e-9, 'mờ theo khoảng cách');
   const vao = chay(chay(null, 1, 0), 0.1, 1, {}, 'KH05');
-  assert.deepEqual([vao.ten, vao.KH05.a], [false, 1], 'vừa bước qua cửa thì ẩn bảng tên');
-  assert.equal(chay(chay(vao, 3, 1, {}, 'KH05'), 2, 1, {}, 'KH05').ten, true, 'đi xa rồi quay lại thì hiện tên Trung tâm');
+  assert.deepEqual([vao.ten, vao.KH05.a], [null, 1], 'vừa bước qua cửa thì ẩn bảng tên');
+  assert.equal(chay(chay(vao, 3, 1, {}, 'KH05'), 2, 1, {}, 'KH05').ten, 'KH05', 'đi xa rồi quay lại thì hiện lại');
 });
 
-test('GD-146: đi Trung tâm sang Xưởng rồi về, camera giữ 5,7 và cả hai phòng mở lúc ở cửa', () => {
-  const ctx = tao(game(['KH05'], { 'C1.4': 1 }), 5.7, BAT);
+test('GD-146: chạy liền qua mọi phòng, camera giữ 5,7, qua cửa nào thì phòng đó và Trung tâm cùng mở', () => {
+  for (const g of [DU(), game()]) { // đã sửa hết và còn hỏng
+    const ctx = tao(g);
+    veTram(ctx);
+    for (const id of [...PHONG, 'ngu']) {
+      assert.ok(tram.toiPhong(ctx, id), `không có đường tới ${id}`);
+      let truoc = ctx.tram.phong;
+      while (ctx.tram.duong.length) {
+        buoc(ctx);
+        const { phong, cua, cam } = ctx.tram;
+        assert.equal(cam.size, 5.7);
+        if (phong !== truoc) { // đúng bước qua vòng tường
+          const ph = phong ?? truoc;
+          assert.deepEqual([cua.HUB.a, cua[ph].a], [1, 1], `${ph}: hai bên cửa cùng mở lúc bước qua`);
+          truoc = phong;
+        }
+      }
+    }
+    // Đứng yên sâu trong một phòng thì chỉ phòng đó mở.
+    buoc(ctx, {}, 60);
+    assert.deepEqual(PHONG.filter((id) => ctx.tram.cua[id].a > 0), ['ngu']);
+  }
+});
+
+test('GD-146: quay đầu giữa cửa thì mờ đảo chiều, không giật', () => {
+  const ctx = tao(DU());
   veTram(ctx);
-  for (const id of ['ngu', 'KH05']) diToi(ctx, id);
-  const co = new Set();
-  const ghi = () => { if (!ctx.tram.phong || ctx.tram.phong === 'KH05') co.add(ctx.tram.cam.size); };
-  assert.ok(tram.toiPhong(ctx, 'cuakhi'));
-  const cua = [];
-  while (ctx.tram.duong.length) { buoc(ctx); ghi(); if (ctx.tram.cua) cua.push([ctx.tram.phong, ctx.tram.cua.HUB.a, ctx.tram.cua.KH05.a]); }
-  assert.ok(cua.some(([ph, hub, kh]) => ph === 'KH05' && hub === 1 && kh === 1), 'qua cửa: cả hai cùng mở');
-  assert.ok(cua.at(-1)[2] === 0, 'rời xa thì Xưởng đóng');
-  assert.deepEqual([...co], [5.7]);
+  for (const id of ['kho', 'ngu']) diToi(ctx, id);
+  assert.ok(tram.toiPhong(ctx, 'KH05'));
+  let cu = 0;
+  const nhay = [];
+  for (let i = 0; i < 900 && ctx.tram.duong.length; i++) {
+    buoc(ctx);
+    const a = ctx.tram.cua.KH05.a;
+    nhay.push(Math.abs(a - cu));
+    cu = a;
+    if (ctx.tram.phong === 'KH05' && nhay.length) break;
+  }
+  for (let i = 0; i < 4; i++) for (const id of ['ngu', 'KH05']) { tram.toiPhong(ctx, id); for (let k = 0; k < 20; k++) { buoc(ctx); const a = ctx.tram.cua.KH05.a; nhay.push(Math.abs(a - cu)); cu = a; } }
+  assert.ok(Math.max(...nhay) <= DT / 0.35 + 1e-9, 'mỗi bước mờ không quá một nhịp');
 });
 
-test('GD-146: vẽ cặp phòng không đổi lỗi ở mọi chỗ, tranh phòng bên có mặt khi tới gần cửa', async () => {
-  const { drawTram } = await import('../src/tram/ve.mjs');
-  // Canvas giả: gọi hàm gì cũng được, đo chữ trả số.
+// Canvas giả: gọi hàm gì cũng được, đo chữ trả số. ve() trả hình đã vẽ và chữ đã viết.
+function manGia(drawTram, ctx, o) {
   const gia = () => new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'width' || k === 'height' ? 10 : gia()), apply: () => gia() });
-  const veLen = [];
-  const g = new Proxy({}, { get: (o, k) => o[k] ?? ((...a) => { if (k === 'drawImage') veLen.push(a[0].ten); return k === 'measureText' ? { width: 10 } : gia(); }), set: (o, k, v) => { o[k] = v; return true; } });
-  const hinh = (ma) => ['ngoai', 'nền', 'san', 'L1', 'sang'].map((lop, i) => ({ name: `${ma}|x|0|${lop === 'nền' ? 'X nền' : lop}`, type: 'room', pxPerU: 108, img: { ten: `${ma}/${lop}`, width: 4000, height: 4000 }, room: { id: ma, at: [0, 0], anchor: [2000, 2000], lop: lop === 'nền' ? 'san' : lop, mon: i, h: 1, foot: null } }));
-  const ctx = tao(game(['KH05'], { 'C1.4': 1 }), 5.7, BAT);
+  let [hinh, chu] = [[], []];
+  const g = new Proxy({}, { get: (m, k) => m[k] ?? ((...a) => { if (k === 'drawImage') hinh.push(a[0].ten); if (k === 'fillText') chu.push(a[0]); return k === 'measureText' ? { width: 10 } : gia(); }), set: (m, k, v) => { m[k] = v; return true; } });
+  const canh = (ma) => ['ngoai', 'nền', 'san', 'L1', 'sang'].map((lop, i) => ({ name: `${ma}|x|0|${lop === 'nền' ? 'X nền' : lop}`, type: 'room', pxPerU: 108, img: { ten: `${ma}/${lop}`, width: 4000, height: 4000 }, room: { id: ma, at: [0, 0], anchor: [2000, 2000], lop: lop === 'nền' ? 'san' : lop, mon: i, h: 1, foot: null } }));
+  return () => { [hinh, chu] = [[], []]; drawTram(g, ctx, { time: ctx.tick * DT }, { canh, dat: () => false, mo: o && { o } }); return { hinh: new Set(hinh), chu }; };
+}
+
+test('GD-146: vẽ cả trạm không lỗi, phòng bên có mặt khi tới gần cửa, Trung tâm đóng thì lấy nóc của phòng đang đứng', async () => {
+  const { drawTram } = await import('../src/tram/ve.mjs');
+  for (const [g, ban] of [[DU(), 'da-sua'], [game(), 'hong']]) {
+    const ctx = tao(g);
+    ctx.render = { anhSang: false };
+    veTram(ctx);
+    const ve = manGia(drawTram, ctx);
+    for (const id of PHONG) {
+      diToi(ctx, id);
+      buoc(ctx, {}, 30);
+      const kh = tram.PHONG[id].kh;
+      const o = ve().hinh;
+      const maPhong = tram.maCanh(ctx.game, id);
+      assert.ok(o.has(`${maPhong}/nền`), `${id} ${ban}: sàn phòng đang đứng`);
+      ctx.tram.cua.HUB.a = 0;
+      const dong = ve().hinh;
+      if (ctx.tram.phong === id) assert.ok(dong.has(`${maPhong}/ngoai`) && ![...dong].some((t) => t.startsWith('HUB-') && t.endsWith('/L1')), `${id}: nóc Trung tâm`);
+      assert.ok(kh);
+    }
+  }
+});
+
+test('GD-146: dấu mục tiêu chỉ từng cửa, phòng khác thì kèm "Tới: <tên phòng>"', async () => {
+  const { drawTram } = await import('../src/tram/ve.mjs');
+  const ctx = tao(DU());
   ctx.render = { anhSang: false };
   veTram(ctx);
-  const ve = () => { veLen.length = 0; drawTram(g, ctx, { time: ctx.tick * DT }, { canh: hinh, dat: () => false }); return new Set(veLen); };
+  const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'cuakhi' }));
+  const ve = manGia(drawTram, ctx, o);
   diToi(ctx, 'ngu');
-  diToi(ctx, 'kho');
-  assert.ok(!ve().has('KH05-da-sua/nền') || ctx.tram.phong === 'KH05', 'xa cửa thì không vẽ sàn Xưởng');
   diToi(ctx, 'KH05');
-  const o = ve();
-  assert.ok(o.has('KH05-da-sua/nền') && o.has('HUB-da-sua/nền'), 'ở chỗ E của Xưởng: hai sàn cùng có');
-  ctx.tram.cua.HUB.a = 0;
-  const dong = ve();
-  assert.ok(dong.has('KH05-da-sua/ngoai') && !dong.has('HUB-da-sua/L1'), 'Trung tâm đóng thì lấy nóc từ tranh ngoài của Xưởng, bỏ đồ của Trung tâm');
+  assert.ok(ve().chu.includes('Tới: T-cuakhi'), 'đang ở Xưởng');
+  diToi(ctx, 'kho');
+  diToi(ctx, 'ngu');
+  Object.assign(ctx.tram, { phong: null, cua: { ...ctx.tram.cua, phong: null } });
+  const chu = ve().chu;
+  assert.ok(chu.includes('T-cuakhi') && !chu.some((t) => String(t).startsWith('Tới:')), 'ở Trung tâm: tên phòng đích ở cửa của nó');
 });
 
-test('GD-146: công tắc tắt (mặc định) thì trạm như bản 131: không mở đóng tại chỗ, Xưởng vẫn lại gần 5,1', () => {
-  assert.equal(C1.so.StationMovement.c1.DoorInPlace, 0, 'bảng số để tắt cho tới khi đủ phòng');
-  const ctx = tao(game(['KH05'], { 'C1.4': 1 }));
+test('GD-146: bấm bảng tên ghim ở mép màn thì đi tới phòng đó, cả khi công tắc tắt', async () => {
+  const { drawTram } = await import('../src/tram/ve.mjs');
+  const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'KH04' }));
+  for (const c1 of [C1, TAT]) {
+    const ctx = tao(DU(), 5.7, c1);
+    ctx.render = { anhSang: false };
+    veTram(ctx); // đứng ở Cửa khí, Khoang neo ở ngoài khung
+    manGia(drawTram, ctx, o)();
+    const b = ctx.render.tramBang.filter((x) => x.id === 'KH04').at(-1);
+    assert.ok(b, 'có bảng Khoang neo để bấm');
+    const a = ctx.camera.toWorld((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
+    buoc(ctx, { aimActive: true, aimX: a.x, aimZ: a.z, fire: true });
+    assert.deepEqual([ctx.tram.tro, ctx.tram.dich], ['KH04', 'KH04']);
+    assert.ok(ctx.tram.duong.length, 'người bắt đầu đi');
+  }
+});
+
+test('GD-146: công tắc bật trong bảng số, tắt đi thì trạm như bản 131: không mở đóng tại chỗ, Xưởng lại gần 5,1', () => {
+  assert.equal(C1.so.StationMovement.c1.DoorInPlace, 1);
+  const ctx = tao(game(['KH05'], { 'C1.4': 1 }), 5.7, TAT);
   veTram(ctx);
   diToi(ctx, 'KH05');
   buoc(ctx, {}, 60);

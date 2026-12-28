@@ -13,7 +13,7 @@ import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, CAP } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai } from './index.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
@@ -54,7 +54,8 @@ export function cheNguoi(foot, chieu, p) {
   const d = foot.map((q) => chieu(...q)).sort((a, b) => a[0] - b[0]);
   return p[1] < yChan([d[0], d[3]], p[0]);
 }
-let doiBen = { nay: null, truoc: null, luc: 0 }; // tranh phòng bên của cặp, đổi khi vừa sửa xong
+const doiBen = new Map(); // mã phòng -> { nay, truoc, luc }: tranh phòng bên, đổi khi vừa sửa xong
+let nocCu = null; // phòng vừa đứng: tranh ngoài của nó còn làm nóc Trung tâm lúc đang mờ
 let doi = { nay: null, truoc: null, luc: 0 }; // phòng đang vẽ và phòng vừa rời, để mờ dần sang
 const MO = 0.3; // giây
 
@@ -62,6 +63,10 @@ const MO = 0.3; // giây
 const O_SAN = { HUB: [-8.15, 1.35, -2.55, 6.95], KH01: [-7.7, -3.8, 7.7, 11.8], KH02: [2.85, 6.35, 2.55, 5.45], KH03: [2.85, 6.2, -1.5, 1.5], KH04: [-7.85, -3.8, -7.85, -4.1], KH05: [-2.85, 0.9, 7.85, 11.95], KH06: [-2.85, 1.2, -7.7, -3.45], KH13: [-14.5, -9.5, -1.8, 3.3] };
 const CANG = [[1315, 690], [1740, 690], [1790, 635], [1790, 470], [1735, 410], [1300, 410], [1240, 470], [1240, 600]]; // Cảng nằm ngang, px của tranh 1920 x 1080
 const NOI = 0.55;
+/** Phòng phía trước Trung tâm (vách thấp) vẽ đè lên Trung tâm, phòng phía sau vẽ trước. */
+const sauXa = (id) => { const { dinh } = nocPhong(PHONG[id].kh, 'HUB'); return dinh.reduce((s, [x, z]) => s + x + z, 0) / dinh.length; };
+const oTruoc = (id) => nocPhong(PHONG[id].kh, 'HUB').h < 1;
+
 /** Mép nóc của phòng kh nhìn từ phòng dung: { dinh: [[x, z] x 8], h }. Phòng ở phía sau thì nóc cao 2 u, phòng ở phía trước chỉ 0,35 u. */
 export function nocPhong(kh, dung) {
   const dinhCua = (k) => {
@@ -262,8 +267,10 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const tren = (x, y) => [goc.x + x * s, goc.y + y * s];
 
   g.save();
-  // GD-146: trong cặp Trung tâm và Xưởng thì cảnh nền luôn là Trung tâm, phòng kia chồng lên tại chỗ. Không đổi cảnh khi qua cửa.
-  const cap = !t.phong || t.phong === CAP ? t.cua : null;
+  // GD-146: cảnh nền luôn là Trung tâm, phòng nào đang mở thì chồng lên tại chỗ. Không đổi cảnh khi qua cửa.
+  let cap = t.cua;
+  // Đang thoại thì game đứng, cửa đang mờ dở sẽ đứng hình: cho xong luôn.
+  if (cap && ctx.render.thoaiTen) cap = Object.fromEntries(Object.entries(cap).map(([ma, v]) => [ma, v && typeof v.a === 'number' ? { ...v, a: v.mo ? 1 : 0 } : v]));
   const maNay = maCanh(ctx.game, cap ? null : t.phong);
   if (doi.nay !== maNay) doi = { nay: maNay, truoc: doi.nay && time >= doi.luc && time - doi.luc < 3600 ? doi.nay : null, luc: time };
   const P0 = cam.proj();
@@ -272,21 +279,30 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const xep = (ma, a) => canh(ma).map((entry) => ({ entry, box: khungHinh(entry, P0), a: entry.room.lop === 'ngoai' ? 1 : a }));
   const laNen = (entry) => /nền$/.test(entry.name);
   let ds = cap ? xep(maNay, cap.HUB.a) : canh(maNay).map((entry) => ({ entry, box: khungHinh(entry, P0) }));
-  // Phòng bên: tranh ngoài vách của nó có nóc Trung tâm, dùng làm nóc khi Trung tâm đóng.
-  const maBen = cap ? maCanh(ctx.game, CAP) : null;
+  // Phòng bên đang mở hay sắp mở, xa trước gần sau. Tranh ngoài vách của phòng đang đứng có nóc Trung tâm, dùng làm nóc khi Trung tâm đóng.
+  const ben = cap ? Object.keys(PHONG).filter((id) => cap[id].a > 0 || cap.nap.includes(id)).sort((a, b) => sauXa(b) - sauXa(a)) : [];
   let nocHub = [];
-  if (cap && ds.length) {
-    // Vừa sửa xong phòng bên: tranh cũ mờ dần đi trên tranh mới, như phòng đang đứng.
-    if (doiBen.nay !== maBen) doiBen = { nay: maBen, truoc: doiBen.nay, luc: time };
-    const moBen = doiBen.truoc && !dungYen && time >= doiBen.luc ? Math.max(0, 1 - (time - doiBen.luc) / MO) : 0;
-    const lay = (ma, a) => canh(ma).map((entry) => ({ entry, box: khungHinh(entry, P0), a, ben: true }));
-    const ben = [...lay(maBen, cap[CAP].a), ...(moBen ? lay(doiBen.truoc, cap[CAP].a * moBen).filter((d) => d.entry.room.lop !== 'ngoai') : [])];
-    nocHub = ben.filter((d) => d.entry.room.lop === 'ngoai');
-    if (cap.nap) for (const d of [...ds, ...ben]) d.entry.img; // chạm vào là bắt đầu giải nén, kho giữ lại khi còn đứng gần
-    ds = [...ben.filter((d) => d.a > 0 && d.entry.room.lop !== 'ngoai'), ...ds];
+  if (ben.length && ds.length) {
+    nocCu = t.phong ?? nocCu;
+    const [sau, truoc] = [[], []];
+    for (const id of ben) {
+      const ma = maCanh(ctx.game, id);
+      let d = doiBen.get(id);
+      // Vừa sửa xong phòng bên: tranh cũ mờ dần đi trên tranh mới, như phòng đang đứng.
+      if (d?.nay !== ma) doiBen.set(id, (d = { nay: ma, truoc: d && time >= d.luc && time - d.luc < 3600 ? d.nay : null, luc: time }));
+      const moBen = d.truoc && !dungYen && time >= d.luc ? Math.max(0, 1 - (time - d.luc) / MO) : 0;
+      // Tường lửng phía nam là tấm phẳng nằm ngang đè lên Trung tâm, hiện nửa độ thì thành một vệt chữ nhật: cho vào muộn, rời sớm.
+      const lay = (m, a) => canh(m).map((entry) => ({ entry, box: khungHinh(entry, P0), a: /\|(Vách nam|Trụ và vách nam)/.test(entry.name) ? a ** 3 : a, ben: id }));
+      const cac = [...lay(ma, cap[id].a), ...(moBen ? lay(d.truoc, cap[id].a * moBen).filter((e) => e.entry.room.lop !== 'ngoai') : [])];
+      if (id === nocCu) nocHub = cac.filter((e) => e.entry.room.lop === 'ngoai');
+      if (cap.nap.includes(id)) for (const e of cac) if (e.entry.room.lop !== 'ngoai' || id === nocCu) e.entry.img; // chạm vào là bắt đầu giải nén, kho giữ lại khi còn đứng gần
+      (oTruoc(id) ? truoc : sau).push(...cac.filter((e) => e.a > 0 && e.entry.room.lop !== 'ngoai'));
+    }
+    if (cap.nap.length) for (const d of ds) d.entry.img;
+    ds = [...sau, ...ds, ...truoc];
   }
   /** Độ hiện của nơi ph (mã phòng, null là Trung tâm). */
-  const hienO = (ph) => (cap ? (ph === null ? cap.HUB.a : ph === CAP ? cap[CAP].a : 0) : ph === t.phong ? 1 : 0);
+  const hienO = (ph) => (cap ? cap[ph ?? 'HUB'].a : ph === t.phong ? 1 : 0);
   const duoc = dungYen ? new Set() : chonDong(ds, chieu(cam.x, cam.z), () => true);
   const [ox0, oy0] = chieu(cam.x, cam.z);
   const kz = cam.scale();
@@ -310,7 +326,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));
   // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới, đèn của nó cũng vậy.
   const conMo = doi.truoc && !dungYen ? Math.max(0, 1 - (time - doi.luc) / MO) : 0;
-  const cu = conMo ? canh(doi.truoc).map((entry) => ({ entry, box: khungHinh(entry, P0) })) : [];
+  // Liền mạch thì cảnh cũ chỉ còn phần trong Trung tâm: tranh ngoài của nó có nóc, sẽ trùm lên phòng đang mở.
+  const cu = conMo ? canh(doi.truoc).filter((e) => !cap || e.room.lop !== 'ngoai').map((entry) => ({ entry, box: khungHinh(entry, P0), a: cap ? cap.HUB.a : 1 })) : [];
   const cong = () => {
     if (!mucDen()) return;
     g.globalCompositeOperation = 'lighter';
@@ -322,7 +339,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     g.globalCompositeOperation = 'source-over';
   };
   const tachLop = ds.length > 0;
-  const noiSang = tachLop ? anhSang?.chon(cap ? { [maNay]: cap.HUB.a, [maBen]: cap[CAP].a } : maNay, 'tram', time, { cam, cong: !!cap }) : null;
+  const noiSang = tachLop ? anhSang?.chon(cap ? Object.fromEntries([[maNay, cap.HUB.a], ...ben.map((id) => [maCanh(ctx.game, id), cap[id].a])]) : maNay, 'tram', time, { cam, cong: !!cap }) : null;
   g.fillStyle = tachLop ? '#191628' : MAU.nenTram; // vật cảnh: chỗ tranh phòng chưa phủ tới thì tối như ngoài vách
   g.fillRect(0, 0, SCREEN_W, SCREEN_H);
   const nenTram = tachLop ? null : tranhNen(ctx.game); // ghép tranh cũ mất cả trăm ms, có cảnh tách lớp thì thôi
@@ -363,7 +380,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     // Món nằm sau người thì vẽ trước người, món nằm trước thì để lại cho lượt sau.
     const [a, b] = [n.p.x, n.p.y];
     const q = tuTranh(a, b);
-    const sau = mon.filter((d) => !daVe.has(d) && !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z))));
+    const treo = (d) => !!cap && /Ống vòng/.test(d.entry.name); // khung cáp treo trên cửa: người luôn vẽ đè lên, không hiện mờ xuyên qua
+    const sau = mon.filter((d) => !daVe.has(d) && (treo(d) || !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z)))));
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
     // Đứng sát bàn máy thì tranh của bàn đè mất bóng trên sàn: tô thêm bóng ngay dưới chân người chơi.
@@ -410,16 +428,22 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const dinh = cy - (CAO + 14) * s; // đáy lời nhắc, ngay trên đầu
   const nhun = giamChuyenDong() ? 0 : 6 * Math.sin(time * 5);
   bang = [];
-  // Bảng tên phòng bên kia ngay trên cửa. Đang có lời nhắc E thì ẩn cho khỏi chồng chữ.
-  const benKia = cap?.ten && !t.prompt ? (t.phong === CAP ? 'HUB' : CAP) : null;
-  const oCua = () => { const p = cam.toScreen(t.diemCua.x, t.diemCua.z, 1.4); return [p.x, p.y]; };
+  // Dấu mục tiêu dẫn từng cửa (tram-di-lai.md mục 5): đang ở phòng khác thì chỉ cửa ra, ở Trung tâm thì chỉ cửa phòng đích, tới nơi thì chỉ chỗ E.
+  const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
+  const cuaDan = dich && t.phong !== dich.id ? t.phong ?? dich.id : null;
+  // Bảng tên phòng bên kia ngay trên cửa. Đang có lời nhắc E, hay cửa đó đang có dấu mục tiêu, thì ẩn cho khỏi chồng chữ.
+  const benKia = !cap?.ten || t.prompt || cap.ten === cuaDan ? null : t.phong === cap.ten ? 'HUB' : t.phong ? null : cap.ten;
+  // Thẻ ở cửa nằm trên đầu người đang đứng ở cửa, không đè lên họ.
+  const oCua = (id) => { const p = sangTranh(t.diemCua[id]); const [x, y] = tren(p.x, p.y); return [x, y - (CAO + 14) * s - 24]; };
+  const DAU_PHONG = { hong: ['tram-hong', '✕'], duoc: ['tram-sua-duoc', '✓'], khoa: ['tram-khoa', '■'] };
   // Phòng đang đứng đặt bảng trước, bảng khác tránh nó.
   for (const o of [...(mo?.o ?? [])].sort((a, b) => (b.id === t.phong) - (a.id === t.phong))) {
     const P = PHONG[o.id];
     if (!P) continue;
     const [trong, tro, quaCua] = [t.phong === o.id, t.tro === o.id, benKia === o.id];
-    const mot = (cap?.[o.id]?.a ?? 0) > 0.5; // phòng đã mở nóc: không viền nóc, không huy hiệu trên nóc
-    if ((tro || o.mucTieu) && !trong && !mot) {
+    const mot = (cap?.[o.id].a ?? 0) > 0.5; // phòng đã mở nóc: không viền nóc, không huy hiệu trên nóc
+    const chiNoc = o.mucTieu && !cap; // liền mạch thì mục tiêu chỉ ở cửa, không chỉ thêm trên nóc
+    if ((tro || chiNoc) && !trong && !mot) {
       const noc = tachLop && nocPhong(P.kh, t.phong ? PHONG[t.phong].kh : 'HUB');
       const vong = noc && noc.dinh.map(([x, z]) => { const p = cam.toScreen(x, z, noc.h); return [(p.x - goc.x) / s, (p.y - goc.y) / s]; });
       g.save();
@@ -432,37 +456,55 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
       g.stroke();
       g.restore();
     }
-    if (o.dau && !trong && !mot) dau(g, { hong: 'tram-hong', duoc: 'tram-sua-duoc', khoa: 'tram-khoa' }[o.dau], ...tren(...HUY_HIEU[P.kh]), 48, { hong: '✕', duoc: '✓', khoa: '■' }[o.dau]);
-    let [bx, by] = quaCua ? oCua() : tren(...P.bang);
+    if (o.dau && !trong && !mot) dau(g, DAU_PHONG[o.dau][0], ...tren(...HUY_HIEU[P.kh]), 48, DAU_PHONG[o.dau][1]);
+    let [bx, by] = quaCua ? oCua(o.id) : tren(...P.bang);
     // Trong phòng có cảnh tách lớp thì bảng tên nằm trên mép vách sau, không đè lên đồ.
-    // Mép đó khuất dưới dải nút thì bảng sang bên trái phòng.
-    if (trong && tachLop) {
-      const vach = ds.filter((d) => (!cap || !!d.ben === (t.phong === CAP)) && ['san', 'L1'].includes(d.entry.room.lop)).map((d) => d.box);
+    if (trong && tachLop && cap) {
+      // Ghim một chỗ: giữa nóc phòng đang đứng. Khuất dưới HUD thì trượt theo mép, không nhảy sang bên.
+      const vong = VONG[P.kh];
+      [bx, by] = tren(vong.reduce((s0, v) => s0 + v[0], 0) / vong.length, Math.min(...vong.map((v) => v[1])));
+      by = Math.max(HUD.duoiNut + 20, by - 24);
+      if (by < HUD.duoiThe + 20) bx = Math.min(bx, HUD.theX - 100);
+      bx = Math.max(150, bx);
+    } else if (trong && tachLop) {
+      // Mép đó khuất dưới dải nút thì bảng sang bên trái phòng.
+      const vach = ds.filter((d) => ['san', 'L1'].includes(d.entry.room.lop)).map((d) => d.box);
       by = Math.min(by, (Math.min(...vach.map((b) => b.y0)) - oy0) * kz + SCREEN_H / 2 - 24);
       if (by < HUD.duoiNut + 20) bx = Math.max(150, (Math.min(...vach.map((b) => b.x0)) - ox0) * kz + SCREEN_W / 2 - 40);
     }
     // Phòng mục tiêu ở ngoài khung thì bảng tên và mũi tên nằm ở mép màn phía đó.
-    if (o.mucTieu && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); }
+    if (chiNoc && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); }
     // Bảng tên đè lên người hay lời nhắc thì đưa lên trên lời nhắc, trên đó là HUD thì đưa xuống dưới chân.
     by = Math.max(HUD.duoiNut + 20, by);
-    if ((trong || quaCua) && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
-    if (trong || tro || o.mucTieu || quaCua) {
+    if (((trong && !cap) || quaCua) && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
+    if (trong || tro || chiNoc || quaCua) {
       // Phòng hỏng: thêm dấu hỏng đang dùng cạnh bảng tên trên cửa.
-      if (quaCua && o.dau) dau(g, { hong: 'tram-hong', duoc: 'tram-sua-duoc', khoa: 'tram-khoa' }[o.dau], bx, by - 46, 40, { hong: '✕', duoc: '✓', khoa: '■' }[o.dau]);
+      if (quaCua && o.dau) dau(g, DAU_PHONG[o.dau][0], bx, by - 46, 40, DAU_PHONG[o.dau][1]);
       const them = o.dau === 'duoc' ? 'Sửa được' : o.dau && (tro || trong) ? o.ghiChu : null; // phòng chạy rồi thì chỉ còn tên
-      by = theChu(g, bx, by, [o.ten, them].filter(Boolean), o.mucTieu && !trong ? MUI : 0);
+      by = theChu(g, bx, by, [o.ten, them].filter(Boolean), chiNoc && !trong ? MUI : 0);
+      bang.at(-1).id = o.id;
     }
-    if (!o.mucTieu || t.prompt?.id === o.id) continue;
+    if (!o.mucTieu || (cap && !trong) || t.prompt?.id === o.id) continue;
     const [mx, my] = trong ? tren(...P.e) : [bx, by];
     dau(g, 'tram-muc-tieu', mx, my - (trong ? 40 : 56) + nhun, 56, '▼');
   }
 
-  if (benKia && !mo?.o.some((o) => o.id === benKia)) theChu(g, ...oCua(), [benKia === 'HUB' ? 'Trung tâm' : 'Xưởng'], 0);
+  if (benKia === 'HUB') theChu(g, ...oCua(t.phong), ['Trung tâm'], 0);
+  if (cuaDan && t.prompt?.id !== dich.id) {
+    // Ngoài khung thì ghim mép màn về phía cửa đó.
+    let [bx, by] = oCua(cuaDan);
+    bx = Math.max(200, Math.min(SCREEN_W - 200, bx));
+    by = Math.max(HUD.duoiNut + 20 + MUI, Math.min(SCREEN_H - 140, by));
+    by = theChu(g, bx, by, [t.phong ? `Tới: ${dich.ten}` : dich.ten], MUI);
+    bang.at(-1).id = dich.id;
+    dau(g, 'tram-muc-tieu', bx, by - 56 + nhun, 56, '▼');
+  }
 
   if (mo && t.prompt) {
     // Nói chuyện thì ô nhắc nổi trên đầu người kia, không che mặt họ.
     const cho = NPC[t.prompt.id] && choNPC(ctx.game, t.prompt.id);
     if (cho) { const [x, y] = tren(...cho); nhacE(g, x, y - (CAO + 18) * s, t.prompt.chu); } else nhacE(g, cx, dinh, t.prompt.chu);
   }
+  if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
 }
