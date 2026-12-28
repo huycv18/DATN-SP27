@@ -231,3 +231,4 @@ Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
 - 2026-12-28: "ok thêm 1 bản sihou": bộ bốn người bản 15 được ok. Thêm tờ bóng dáng `bon-nhan-vat-chinh-bong-v1.png` (`ghep_mei_jonas.py bong <ra.png>`, hàng bay bỏ lửa), tờ bóng dáng chưa duyệt. Đã đưa vào web tổng hợp, bản cũ giữ nguyên, chưa deploy.
 - 2026-12-28: bốn góc Jonas, Mei hai bộ đồ theo bản đã ok: `goc-jonas-trong-v1.png`, `goc-jonas-ngoai-v1.png`, `goc-mei-trong-v1.png`, `goc-mei-ngoai-v1.png`. Chưa duyệt.
 - 2026-12-28: bốn góc Niamh trong trạm `goc-niamh-trong-v1.png`, hông để trơn, áo gi lê dài tới thắt lưng. Chưa duyệt.
+- 2026-12-28: bốn góc Việt trong trạm `goc-viet-trong-v1.png`, sau lưng là vạt áo buộc ngang hông viền cam. Chưa duyệt.
