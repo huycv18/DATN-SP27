@@ -1,7 +1,8 @@
 // Đi lại trong Station Ember (Dev 5): sàn, tự đi, phím, lời nhắc, che trước sau, hai bản tranh theo từng khoang.
 import { test, assert, gan, busGia } from './khung.mjs';
+import { readFile } from 'node:fs/promises';
 import * as tram from '../src/tram/index.mjs';
-import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, nocPhong } from '../src/tram/ve.mjs';
+import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, neNguoi, nocPhong, KHOET } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
 import { createCamera } from '../src/core/camera.mjs';
@@ -340,6 +341,24 @@ test('hai bảng tên không chồng nhau: bảng sau xuống dưới bảng tr�
   assert.equal(tranhBang(cu, 300, 500, 400, 40, 64), 400);
 });
 
+test('trụ góc Khoang neo và cánh Cửa khí có trong bảng ảnh, cửa phòng khác thì không khoét (GD-146)', async () => {
+  const { use } = JSON.parse(await readFile(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  const khoet = Object.entries(use).filter(([k]) => k.startsWith('tram:')).flatMap(([k, v]) => v.filter((n) => KHOET.test(n)).map(() => k)).sort();
+  assert.deepEqual(khoet, ['tram:HUB-da-sua', 'tram:HUB-hong', 'tram:KH02-da-sua']);
+});
+
+test('thẻ ở cửa không lấn đầu người: lên trên đầu, vướng thẻ thì lên nữa, đụng HUD mới sang bên (GD-146)', () => {
+  const nguoi = { x0: 500, x1: 560, y0: 600, y1: 720 };
+  assert.deepEqual(neNguoi([], 430, 200, 400, 40, 64, nguoi), [430, 400], 'không chạm thì đứng yên');
+  assert.deepEqual(neNguoi([], 430, 200, 640, 40, 64, nguoi), [430, 580], 'lên trên đầu, đáy thẻ ngay mép chừa');
+  const the = [{ x0: 430, x1: 630, y0: 540, y1: 580 }]; // có thẻ tên phòng ngay trên đầu
+  assert.deepEqual(neNguoi(the, 430, 200, 640, 40, 64, nguoi), [430, 512], 'lên trên cả thẻ đó, không tụt xuống ngang người');
+  const sat = { x0: 500, x1: 560, y0: 130, y1: 250 }; // người sát dải nút trên
+  assert.equal(neNguoi([], 430, 200, 200, 40, 64, sat)[0], 568, 'hết chỗ phía trên, cửa bên phải thì sang phải');
+  assert.equal(neNguoi([], 330, 200, 200, 40, 64, sat)[0], 292, 'cửa bên trái thì sang trái');
+  assert.equal(neNguoi([], 1700, 200, 200, 40, 64, { ...sat, x0: 1800, x1: 1860 })[0], 1592, 'sát mép phải thì sang trái');
+});
+
 test('công tắc cửa tắt: qua cửa thì cỡ khung đổi êm trong 0,9 giây, giảm chuyển động thì đổi ngay', () => {
   const ctx = tao(game(), 5.7, TAT);
   diToi(ctx, 'kho');
@@ -428,6 +447,17 @@ test('GD-146: chạy liền qua mọi phòng, camera giữ 5,7, qua cửa nào t
     buoc(ctx, {}, 60);
     assert.deepEqual(PHONG.filter((id) => ctx.tram.cua[id].a > 0), ['ngu']);
   }
+});
+
+test('màn chạm: chỉ một phòng bên mở một lúc, giữa hai cửa thì cả hai đóng (GD-151)', () => {
+  const so = (f) => C1.so.StationMovement.c1[f];
+  const buoc = (d, phong = null) => tram.capNhatCua(null, { phong, d, dt: DT, so: (f) => Number(so(f)), mot: true });
+  const giua = buoc({ cuakhi: 1.9, kho: 1.9 });
+  assert.deepEqual([giua.cuakhi.a, giua.kho.a, giua.nap.length], [0, 0, 1]);
+  const gan = buoc({ cuakhi: 1, kho: 1.7 });
+  assert.deepEqual([gan.cuakhi.a, gan.kho.a, gan.kho.mo, gan.nap], [1, 0, false, ['cuakhi']]);
+  const trong = buoc({ cuakhi: 2, kho: 1.6 }, 'cuakhi');
+  assert.deepEqual([trong.cuakhi.a, trong.kho.a, trong.nap], [1, 0, ['cuakhi']]);
 });
 
 test('GD-146: quay đầu giữa cửa thì mờ đảo chiều, không giật', () => {

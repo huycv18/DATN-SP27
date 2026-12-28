@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, mayManCham, NHAN_VAT } from '../data/cai-dat.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
@@ -104,7 +104,26 @@ export function tranhBang(daCo, x0, x1, y, cao, tren) {
   for (const b of daCo) if (x0 < b.x1 && x1 > b.x0 && y - 20 - tren < b.y1 && y - 20 + cao > b.y0) y = b.y1 + 8 + tren + 20;
   return y;
 }
+/** Thẻ ở cửa lấn vùng đầu người (n đã chừa 20 px trên đỉnh đầu) thì dời lên trên đầu, vướng thẻ khác thì lên trên cả thẻ đó. Đụng HUD mới sang bên có cửa. Trả [mép trái, y]. */
+export function neNguoi(daCo, x0, rong, y, cao, tren, n) {
+  if (!(x0 < n.x1 && x0 + rong > n.x0 && y - 20 < n.y1 && y - 20 + cao > n.y0)) return [x0, y];
+  let len = n.y0 - cao + 20;
+  for (const b of [...daCo].sort((a, c) => c.y0 - a.y0)) if (x0 < b.x1 && x0 + rong > b.x0 && len - 20 - tren < b.y1 && len - 20 + cao > b.y0) len = b.y0 - cao + 12;
+  if (tranhHud(len, x0 + rong, tren) === len) return [x0, len];
+  // Sang phía có cửa, để mũi tên trên thẻ không chỉ ngược. Phía đó hết màn thì sang phía kia.
+  const ben = [n.x0 - 8 - rong, n.x1 + 8];
+  if (x0 + rong / 2 >= (n.x0 + n.x1) / 2) ben.reverse();
+  const x = ben.find((v) => v >= 8 && v + rong <= SCREEN_W - 8) ?? ben[0];
+  return [x, tranhBang(daCo, x, x + rong, tranhHud(y, x + rong, tren), cao, tren)];
+}
 let bang = []; // các bảng tên đã vẽ ở khung này
+
+// Trụ góc cửa Khoang neo (nằm trong tranh tường nam) và cánh cửa Cửa khí: người ở sau thì khoét quanh người, vật che còn 45%.
+// Cùng cỡ lỗ, mép tan và nhịp mờ với trụ lõi ở phòng boss (LO trong render.mjs).
+export const KHOET = /\|(Vách nam \[4,6|Cửa sang Trung tâm \[1,7)/;
+const LO = { rx: 270, ry: 189, tan: 54, con: 0.45 };
+const doMo = new Map(); // tên món -> { a, tam, luc }
+let nenLo = null;
 
 const daRa = new WeakMap(); // ván -> { mã: giờ bắt đầu bước ra khỏi buồng }
 const RA_GIAY = 1.2;
@@ -179,12 +198,13 @@ function veNPC(g, ctx, ma, cho, { me, time, tren, s }) {
 }
 
 // Thẻ chữ căn giữa tại (x, y), dòng đầu đậm, nằm ngoài HUD. Trả y đã đặt.
-function theChu(g, x, y0, dong, tren) {
+function theChu(g, x, y0, dong, tren, nguoi = null) {
   const co = [24, 20];
   const rong = Math.max(...dong.map((s, i) => { g.font = phongCanvas(co[i], i ? 'thuong' : 'rat'); return g.measureText(s).width; })) + 40;
   const cao = 40 + (dong.length - 1) * 28;
-  const x0 = Math.max(8, Math.min(SCREEN_W - 8 - rong, x - rong / 2));
-  const y = tranhBang(bang, x0, x0 + rong, tranhHud(y0, x0 + rong, tren), cao, tren);
+  let x0 = Math.max(8, Math.min(SCREEN_W - 8 - rong, x - rong / 2));
+  let y = tranhBang(bang, x0, x0 + rong, tranhHud(y0, x0 + rong, tren), cao, tren);
+  if (nguoi) [x0, y] = neNguoi(bang, x0, rong, y, cao, tren, nguoi);
   bang.push({ x0, x1: x0 + rong, y0: y - 20, y1: y - 20 + cao });
   tam(g, x0, y - 20, rong, cao);
   g.textAlign = 'center';
@@ -205,21 +225,29 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
+/** Bề rộng ô lời nhắc. Màn chạm không có phím nên ô chỉ còn chữ (GD-151). */
+function rongNhac(g, chu) {
+  g.font = phongCanvas(24, 'rat');
+  return g.measureText(chu).width + (mayManCham() ? 36 : 82);
+}
+
 /** Lời nhắc ngay trên đầu người: ô phím E rồi tới việc. */
 function nhacE(g, x, day, chu) {
-  g.font = phongCanvas(24, 'rat');
-  const w = g.measureText(chu).width + 82;
+  const w = rongNhac(g, chu);
   const x0 = Math.max(8, Math.min(SCREEN_W - 8 - w, x - w / 2));
   const y0 = Math.max(8, day - 48);
   tam(g, x0, y0, w, 48, { ray: MAU_HUD.chu });
-  g.fillStyle = MAU_HUD.chu;
-  g.fillRect(x0 + 18, y0 + 8, 32, 32);
-  g.textAlign = 'center';
-  g.fillStyle = MAU_HUD.lot;
-  g.fillText('E', x0 + 34, y0 + 33);
+  const le = mayManCham() ? 18 : 62;
+  if (!mayManCham()) {
+    g.fillStyle = MAU_HUD.chu;
+    g.fillRect(x0 + 18, y0 + 8, 32, 32);
+    g.textAlign = 'center';
+    g.fillStyle = MAU_HUD.lot;
+    g.fillText('E', x0 + 34, y0 + 33);
+  }
   g.textAlign = 'left';
   g.fillStyle = MAU_HUD.chu;
-  g.fillText(chu, x0 + 62, y0 + 33);
+  g.fillText(chu, x0 + le, y0 + 33);
 }
 
 /** Px màn cần đẩy cảnh để người nói (chân ở fx, fy) ra khỏi khung chữ đáy màn và chân dung. trai: chân dung bên trái. x sang phải, y lên trên. */
@@ -403,11 +431,43 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   }
 
   const truoc = mon.filter((d) => !daVe.has(d) && (d.a ?? 1) > 0);
-  veLop(truoc);
+  const khoet = (d) => {
+    const { name, room } = d.entry;
+    const n = nguoi.find((v) => {
+      const q = tuTranh(v.p.x, v.p.y), [x, y] = tren(v.p.x, v.p.y), ngang = (x - SCREEN_W / 2) / kz + ox0, cao = (y - CAO * s / 2 - SCREEN_H / 2) / kz + oy0;
+      return room.foot && cheNguoi(room.foot, chieu, chieu(q.x, q.z)) && ngang > d.box.x0 && ngang < d.box.x1 && cao > d.box.y0 && cao < d.box.y1;
+    });
+    const st = doMo.get(name) ?? { a: 0, tam: null, luc: time };
+    const dt = Math.max(0, Math.min(0.1, time - st.luc));
+    st.a = n ? Math.min(1, st.a + dt / 0.15) : Math.max(0, st.a - dt / 0.25);
+    st.luc = time;
+    if (n) { const [x, y] = tren(n.p.x, n.p.y); st.tam = [x, y - CAO * s / 2]; }
+    doMo.set(name, st);
+    if (!st.a || !globalThis.document) { veLop([d]); return; }
+    // Chép nền, vẽ vật đủ, rồi đắp nền lại qua mặt nạ tan dần ở mép.
+    const [rx, ry] = [LO.rx * kz, LO.ry * kz], [x0, y0] = [st.tam[0] - rx, st.tam[1] - ry];
+    const tl = g.canvas.width / SCREEN_W, [W, H] = [Math.ceil(rx * 2 * tl), Math.ceil(ry * 2 * tl)];
+    nenLo ??= document.createElement('canvas').getContext('2d');
+    if (nenLo.canvas.width < W || nenLo.canvas.height < H) { nenLo.canvas.width = Math.max(W, nenLo.canvas.width); nenLo.canvas.height = Math.max(H, nenLo.canvas.height); }
+    nenLo.globalCompositeOperation = 'source-over';
+    nenLo.clearRect(0, 0, nenLo.canvas.width, nenLo.canvas.height);
+    nenLo.drawImage(g.canvas, x0 * tl, y0 * tl, W, H, 0, 0, W, H);
+    nenLo.globalCompositeOperation = 'destination-in';
+    nenLo.save();
+    nenLo.scale(W / 2, H / 2);
+    const mat = nenLo.createRadialGradient(1, 1, 0, 1, 1, 1);
+    for (const [cho, muc] of [[0, 1], [1 - LO.tan / LO.rx, 1], [1 - LO.tan / LO.rx / 2, 0.5], [1, 0]]) mat.addColorStop(cho, `rgba(0,0,0,${((1 - LO.con) * st.a * muc).toFixed(3)})`); // vật cảnh
+    nenLo.fillStyle = mat;
+    nenLo.fillRect(0, 0, 2, 2);
+    nenLo.restore();
+    veLop([d]);
+    g.drawImage(nenLo.canvas, 0, 0, W, H, x0, y0, rx * 2, ry * 2);
+  };
+  for (const d of truoc) if (cap && KHOET.test(d.entry.name)) khoet(d); else veLop([d]);
   // Máy che ngực người thì vẽ người mờ đè lên, để không mất dấu.
   const nguc = chieu(me.x, me.z);
   nguc[1] -= 60;
-  const biChe = truoc.some(({ box, a = 1 }) => a > 0.5 && nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1);
+  const biChe = truoc.some(({ entry, box, a = 1 }) => !(cap && KHOET.test(entry.name)) && a > 0.5 && nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1);
   if (biChe) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
   if (tachLop) veLop(lop('L0'));
   if (conMo) {
@@ -428,6 +488,17 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const dinh = cy - (CAO + 14) * s; // đáy lời nhắc, ngay trên đầu
   const nhun = giamChuyenDong() ? 0 : 6 * Math.sin(time * 5);
   bang = [];
+  // Chỗ thẻ ở cửa phải tránh: người (chừa 20 px trên đỉnh đầu) và lời nhắc E đang hiện.
+  const than = { x0: cx - 0.3 * CAO * s, x1: cx + 0.3 * CAO * s, y0: cy - CAO * s - 24, y1: cy + 4 };
+  let nhac = null; // điểm đặt lời nhắc: giữa, đáy
+  if (mo && t.prompt) {
+    // Nói chuyện thì ô nhắc nổi trên đầu người kia, không che mặt họ.
+    const cho = NPC[t.prompt.id] && choNPC(ctx.game, t.prompt.id);
+    if (cho) { const [x, y] = tren(...cho); nhac = [x, y - (CAO + 18) * s]; } else nhac = [cx, dinh];
+    const nua = rongNhac(g, t.prompt.chu) / 2;
+    Object.assign(than, { x0: Math.min(than.x0, nhac[0] - nua), x1: Math.max(than.x1, nhac[0] + nua), y0: Math.min(than.y0, nhac[1] - 56) });
+  }
+  const giuaThe = () => (bang.at(-1).x0 + bang.at(-1).x1) / 2;
   // Dấu mục tiêu dẫn từng cửa (tram-di-lai.md mục 5): đang ở phòng khác thì chỉ cửa ra, ở Trung tâm thì chỉ cửa phòng đích, tới nơi thì chỉ chỗ E.
   const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
   const cuaDan = dich && t.phong !== dich.id ? t.phong ?? dich.id : null;
@@ -478,33 +549,29 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     by = Math.max(HUD.duoiNut + 20, by);
     if (((trong && !cap) || quaCua) && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
     if (trong || tro || chiNoc || quaCua) {
-      // Phòng hỏng: thêm dấu hỏng đang dùng cạnh bảng tên trên cửa.
-      if (quaCua && o.dau) dau(g, DAU_PHONG[o.dau][0], bx, by - 46, 40, DAU_PHONG[o.dau][1]);
       const them = o.dau === 'duoc' ? 'Sửa được' : o.dau && (tro || trong) ? o.ghiChu : null; // phòng chạy rồi thì chỉ còn tên
-      by = theChu(g, bx, by, [o.ten, them].filter(Boolean), chiNoc && !trong ? MUI : 0);
+      by = theChu(g, bx, by, [o.ten, them].filter(Boolean), chiNoc && !trong ? MUI : 0, quaCua ? than : null);
       bang.at(-1).id = o.id;
+      // Phòng hỏng: thêm dấu hỏng đang dùng trên bảng tên ở cửa.
+      if (quaCua && o.dau) dau(g, DAU_PHONG[o.dau][0], giuaThe(), by - 46, 40, DAU_PHONG[o.dau][1]);
     }
     if (!o.mucTieu || (cap && !trong) || t.prompt?.id === o.id) continue;
     const [mx, my] = trong ? tren(...P.e) : [bx, by];
     dau(g, 'tram-muc-tieu', mx, my - (trong ? 40 : 56) + nhun, 56, '▼');
   }
 
-  if (benKia === 'HUB') theChu(g, ...oCua(t.phong), ['Trung tâm'], 0);
+  if (benKia === 'HUB') theChu(g, ...oCua(t.phong), ['Trung tâm'], 0, than);
   if (cuaDan && t.prompt?.id !== dich.id) {
     // Ngoài khung thì ghim mép màn về phía cửa đó.
     let [bx, by] = oCua(cuaDan);
     bx = Math.max(200, Math.min(SCREEN_W - 200, bx));
     by = Math.max(HUD.duoiNut + 20 + MUI, Math.min(SCREEN_H - 140, by));
-    by = theChu(g, bx, by, [t.phong ? `Tới: ${dich.ten}` : dich.ten], MUI);
+    by = theChu(g, bx, by, [t.phong ? `Tới: ${dich.ten}` : dich.ten], MUI, than);
     bang.at(-1).id = dich.id;
-    dau(g, 'tram-muc-tieu', bx, by - 56 + nhun, 56, '▼');
+    dau(g, 'tram-muc-tieu', giuaThe(), by - 56 + nhun, 56, '▼');
   }
 
-  if (mo && t.prompt) {
-    // Nói chuyện thì ô nhắc nổi trên đầu người kia, không che mặt họ.
-    const cho = NPC[t.prompt.id] && choNPC(ctx.game, t.prompt.id);
-    if (cho) { const [x, y] = tren(...cho); nhacE(g, x, y - (CAO + 18) * s, t.prompt.chu); } else nhacE(g, cx, dinh, t.prompt.chu);
-  }
+  if (nhac) nhacE(g, ...nhac, t.prompt.chu);
   if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
 }

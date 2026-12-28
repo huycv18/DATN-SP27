@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 
 export const PX_U_TRANH = 55;
@@ -212,7 +212,8 @@ export function diemCua(san, phong) {
 
 /** Trạng thái các cửa. cu: lần trước (null là vào thẳng), phong: nơi đang đứng, d: { mã phòng: u tới điểm cửa }, so: số ở StationMovement.
  *  HUB và từng mã phòng: { mo: đang coi là mở, a: độ hiện 0 tới 1 }. ten: mã phòng của cửa đang hiện bảng tên, nap: các phòng xin trước hình. */
-export function capNhatCua(cu, { phong, d, dt, so, ngay = false }) {
+/** mot: điện thoại chỉ mở một phòng bên một lúc (bộ nhớ hình): phòng đang đứng hay gần cửa nhất, hai cửa gần ngang nhau thì cả hai đóng. */
+export function capNhatCua(cu, { phong, d, dt, so, ngay = false, mot = false }) {
   const [mo, dong] = [so('DoorOpenDistance'), so('DoorCloseDistance')];
   const theoXa = so('DoorFadeByDistance') && !ngay; // 0: mờ theo giờ, 1: mờ theo khoảng cách
   const ids = Object.keys(d);
@@ -220,7 +221,10 @@ export function capNhatCua(cu, { phong, d, dt, so, ngay = false }) {
   // Vừa bước qua cửa nào thì bảng tên cửa đó ẩn, tới khi đi xa hẳn rồi quay lại.
   const vuaQua = cu && cu.phong !== phong ? phong ?? cu.phong : cu?.vuaQua && d[cu.vuaQua] <= so('DoorNameHideDistance') ? cu.vuaQua : null;
   const ten = gan !== vuaQua && (d[gan] <= so('DoorNameDistance') || (d[gan] <= so('DoorNameHideDistance') && cu?.ten === gan)) ? gan : null;
-  const ra = { phong, vuaQua, ten, nap: ids.filter((id) => id === phong || d[id] <= so('DoorPreloadDistance')) };
+  const nap = ids.filter((id) => id === phong || d[id] <= so('DoorPreloadDistance'));
+  const duy = phong ?? gan; // phòng bên duy nhất được mở khi mot
+  const nhi = Math.min(...ids.filter((id) => id !== gan).map((id) => d[id]));
+  const ra = { phong, vuaQua, ten, nap: mot ? nap.filter((id) => id === duy) : nap };
   for (const ma of ['HUB', ...ids]) {
     const trong = ma === 'HUB' ? !phong : phong === ma;
     const xa = d[ma === 'HUB' ? gan : ma]; // Trung tâm mở theo cửa gần nhất
@@ -229,7 +233,11 @@ export function capNhatCua(cu, { phong, d, dt, so, ngay = false }) {
     let a = dangMo ? 1 : 0;
     if (theoXa) a = trong ? 1 : Math.max(0, Math.min(1, (dong - xa) / (dong - mo)));
     else if (truoc && !ngay) { const buoc = dt / so('DoorFadeSeconds'); a = truoc.a + Math.max(-buoc, Math.min(buoc, a - truoc.a)); }
-    ra[ma] = { mo: dangMo, a };
+    if (mot && ma !== 'HUB') {
+      // Nhường dần theo khoảng cách tới cửa nhì, để đổi phòng ở giữa hai cửa không giật.
+      if (ma !== duy) a = 0; else if (!trong) a = Math.min(a, Math.max(0, Math.min(1, (nhi - d[ma]) / (dong - mo))));
+    }
+    ra[ma] = { mo: dangMo && a > 0, a };
   }
   return ra;
 }
@@ -238,7 +246,7 @@ function cua(t, ctx, st, dt) {
   if (!taiCho(ctx)) { t.cua = null; return; }
   t.diemCua = st.cua;
   const d = Object.fromEntries(MA.map((id) => [id, Math.hypot(t.x - st.cua[id].x, t.z - st.cua[id].z)]));
-  t.cua = capNhatCua(t.cua, { phong: t.phong, d, dt, so: (f) => so(ctx, 'StationMovement', f), ngay: giamChuyenDong() });
+  t.cua = capNhatCua(t.cua, { phong: t.phong, d, dt, so: (f) => so(ctx, 'StationMovement', f), ngay: giamChuyenDong(), mot: mayManCham() });
 }
 
 function keoKhung(t, ctx, dt = Infinity) {
