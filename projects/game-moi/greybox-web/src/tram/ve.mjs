@@ -7,7 +7,8 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, mayManCham, NHAN_VAT } from '../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
+import { nhanPhim } from '../data/nhan-phim.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
@@ -225,25 +226,26 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
-/** Bề rộng ô lời nhắc. Màn chạm không có phím nên ô chỉ còn chữ (GD-151). */
+/** Bề rộng ô lời nhắc. Không có ô phím (màn chạm, GD-151) thì ô chỉ còn chữ. */
 function rongNhac(g, chu) {
   g.font = phongCanvas(24, 'rat');
-  return g.measureText(chu).width + (mayManCham() ? 36 : 82);
+  return g.measureText(chu).width + (nhanPhim('E') === null ? 36 : 82);
 }
 
-/** Lời nhắc ngay trên đầu người: ô phím E rồi tới việc. */
+/** Lời nhắc ngay trên đầu người: ô phím E (tay cầm: A) rồi tới việc. */
 function nhacE(g, x, day, chu) {
   const w = rongNhac(g, chu);
   const x0 = Math.max(8, Math.min(SCREEN_W - 8 - w, x - w / 2));
   const y0 = Math.max(8, day - 48);
   tam(g, x0, y0, w, 48, { ray: MAU_HUD.chu });
-  const le = mayManCham() ? 18 : 62;
-  if (!mayManCham()) {
+  const nut = nhanPhim('E');
+  const le = nut === null ? 18 : 62;
+  if (nut !== null) {
     g.fillStyle = MAU_HUD.chu;
     g.fillRect(x0 + 18, y0 + 8, 32, 32);
     g.textAlign = 'center';
     g.fillStyle = MAU_HUD.lot;
-    g.fillText('E', x0 + 34, y0 + 33);
+    g.fillText(nut, x0 + 34, y0 + 33);
   }
   g.textAlign = 'left';
   g.fillStyle = MAU_HUD.chu;

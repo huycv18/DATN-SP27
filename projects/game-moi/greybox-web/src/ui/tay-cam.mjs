@@ -1,5 +1,7 @@
 // Tay cầm cho các màn giao diện: đổi nút thành đúng phím mà lớp màn đang nghe (ux-tung-man.md U2.17).
 // Cần và nút lúc bay, đi trạm đọc ở core/input.mjs. Ở đây chỉ còn Start, Back (túi đồ), LB (bản đồ) khi không có màn.
+import { datNhap } from '../data/nhan-phim.mjs';
+
 const NUT = { 0: 'Enter', 1: 'Escape', 2: 'KeyR', 4: 'KeyQ', 5: 'KeyE', 6: 'Minus', 7: 'Equal', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
 const START = 9;
 const LAP_LAI = /^(Arrow|Minus|Equal)/; // giữ thì lặp: đi giữa các nút, phóng bản đồ
@@ -38,6 +40,7 @@ export function noiTayCam(cua, coMan) {
   const khung = (t) => {
     const pad = [...cua.navigator.getGamepads()].find(Boolean);
     if (!pad) { chay = false; return; }
+    if (pad.buttons.some((b) => b?.pressed) || pad.axes.some((v) => Math.abs(v) > CAN)) datNhap('tay'); // trên màn mở đầu chưa ai đọc input của lúc chơi
     for (const ma of docTayCam(pad, nho, t / 1000, coMan())) phat(ma);
     cua.requestAnimationFrame(khung);
   };

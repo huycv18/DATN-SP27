@@ -16,7 +16,7 @@ export function dung(mo) {
     khung,
     chan,
     el('h1', null, 'Bản đồ'),
-    el('div', 'ui-phu dong', [phim('M'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
+    el('div', 'ui-phu dong', [phim('M', 'Esc'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
     panel({
       ten: 'Chú giải',
       con: mo.chuGiai.map((c) => {

@@ -1,5 +1,6 @@
 // HUD-10 lời nhắc thao tác, HUD-14 vòng giữ, phản hồi trên Scrapmaw (GIAO-DIEN.md, ux-ui.md 2.6 và 2.14).
 // Thứ bám theo vật trong cảnh, vẽ trên canvas của phần vẽ. Chỉ đọc ctx, không đổi mô phỏng.
+import { nhanPhim } from '../data/nhan-phim.mjs';
 import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { moHinhHud } from '../tools/logic.mjs';
@@ -55,7 +56,8 @@ function drawPrompt(g, x, y, item) {
   g.font = phongHud(28);
   const width = (text) => g.measureText?.(text)?.width ?? text.length * 15;
   const lead = item.key && item.hold ? width('Giữ') + 12 : 0;
-  const keyW = item.key ? 36 + 12 : 0;
+  const nut = item.key ? nhanPhim(item.key) : null; // màn chạm thì không có ô phím
+  const keyW = nut ? 36 + 12 : 0;
   const total = lead + keyW + width(item.text) + 44;
   const left = clamp(x - total / 2, SAFE.x, SCREEN_W - SAFE.x - total);
   const top = clamp(y - 32, SAFE.y, SCREEN_H - SAFE.y - 54);
@@ -64,12 +66,12 @@ function drawPrompt(g, x, y, item) {
   g.textAlign = 'left';
   g.fillStyle = item.key ? H.chu : H.chuY;
   if (item.hold) { g.fillText('Giữ', at, top + 37); at += lead; }
-  if (item.key) {
+  if (nut) {
     g.fillStyle = H.chu;
     g.fillRect(at, top + 9, 36, 36);
     g.textAlign = 'center';
     g.fillStyle = H.lot;
-    g.fillText(item.key, at + 18, top + 37);
+    g.fillText(nut, at + 18, top + 37);
     g.textAlign = 'left';
     at += keyW;
     g.fillStyle = H.chu;

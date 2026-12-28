@@ -9,6 +9,8 @@ const PRESSED = { dash: ['ShiftLeft', 'ShiftRight'], interact: ['KeyE'], decline
 const BLOCKED = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
 // Phím theo màn hình rồi xoay theo góc camera sang XZ. Luôn dài 1 hoặc 0.
+import { datNhap } from '../data/nhan-phim.mjs';
+
 export function moveVector(down, yawDeg = 45) {
   const has = (dir) => MOVE_KEYS[dir].some((c) => down.has(c));
   const sx = (has('right') ? 1 : 0) - (has('left') ? 1 : 0);
@@ -99,15 +101,16 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
   let ngamCan = false; // cần ngắm vừa được dùng thì con trỏ chuột cũ không còn là hướng ngắm
   let dangCham = false; // chạm màn hình thì trình duyệt còn phát chuột giả, bỏ qua để chạm không thành phát bắn
   let kieu = null; // thiết bị dùng gần nhất: 'phim' | 'tay' | 'cham', null khi chưa dùng gì. Màn chạm ẩn nút khi là phím hay tay cầm
+  const dung = (k) => { kieu = k; datNhap(k); };
   if (cham) {
-    target.addEventListener('pointerdown', (e) => { dangCham = e.pointerType === 'touch'; if (dangCham) { kieu = 'cham'; mouse = null; } }, true);
+    target.addEventListener('pointerdown', (e) => { dangCham = e.pointerType === 'touch'; if (dangCham) { dung('cham'); mouse = null; } }, true);
     target.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') dangCham = false; }, true);
   }
   // Thanh kéo, nút, ô đánh dấu đang được chọn không tính là đang gõ chữ.
   const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && !/^(range|checkbox|radio|button)$/.test(e.target?.type ?? '');
   target.addEventListener('keydown', (e) => {
     if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.isTrusted) kieu = 'phim';
+    if (e.isTrusted) dung('phim');
     if (BLOCKED.has(e.code)) e.preventDefault();
     if (!e.repeat && !down.has(e.code)) {
       for (const [name, codes] of Object.entries(PRESSED)) if (codes.includes(e.code)) latched[name] = true;
@@ -132,7 +135,7 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
     if (dangCham) return;
     mouse = toCanvas ? toCanvas(e) : { x: e.clientX, y: e.clientY };
     ngamCan = false;
-    kieu = 'phim';
+    dung('phim');
   });
 
   // Chỉ một tay cầm, đọc mỗi bước. khoa: đang mở màn, cần và nút thuộc về màn (ui/tay-cam.mjs).
@@ -141,7 +144,7 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
     const t = pad ? docCanBay(pad, truocPad) : null;
     Object.assign(tayCam, !t || khoa ? { di: null, ngam: null, giu: {} } : { di: t.di, ngam: t.ngam, giu: t.giu });
     if (!t) return;
-    if (t.di || t.ngam || t.bam.length || t.buocO || truocPad.size) kieu = 'tay';
+    if (t.di || t.ngam || t.bam.length || t.buocO || truocPad.size) dung('tay');
     if (khoa) return;
     for (const ten of t.bam) latched[ten] = true;
     if (t.buocO) latched.slotStep = t.buocO;

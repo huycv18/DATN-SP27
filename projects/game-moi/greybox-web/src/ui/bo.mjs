@@ -1,5 +1,6 @@
 // Bộ khung chung (GIAO-DIEN.md). Mỗi hàm trả một phần tử DOM. Màn chỉ dùng các hàm này,
 // thiếu gì thì thêm ở đây, không chép riêng.
+import { nhanPhim, nhapDang } from '../data/nhan-phim.mjs';
 import { MAU } from './mau.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
 
@@ -22,7 +23,30 @@ const nutBam = (lop, con, khoa) => {
   return b;
 };
 
-export const phim = (chu) => el('kbd', null, chu);
+/** tay: tay cầm thì tra theo phím này thay cho chu. */
+export const phim = (chu, tay) => {
+  const k = el('kbd', null, chu);
+  k.setAttribute('data-phim', chu);
+  if (tay) k.setAttribute('data-tay', tay);
+  return k;
+};
+
+/** Đổi chữ mọi ô phím theo thứ đang cầm. Bảng phím (Cách chơi, Cài đặt) là bảng tra: màn chạm vẫn giữ tên phím. */
+export function veLaiPhim(doc) {
+  for (const k of doc.querySelectorAll('kbd[data-phim]')) {
+    const bang = !!k.closest('.ui-ds-phim, .bang-hai-cot');
+    const goc = (nhapDang() === 'tay' && k.getAttribute('data-tay')) || k.getAttribute('data-phim');
+    const chu = nhanPhim(goc, !bang && !!k.closest('.ui-man-lop')) ?? (bang && nhapDang() !== 'tay' ? goc : null);
+    const an = chu === null ? 'none' : '';
+    if (k.style.display !== an) k.style.display = an;
+    if (chu !== null && k.textContent !== chu) k.textContent = chu;
+  }
+  // Cụm chỉ còn chữ mà hết ô phím thì ẩn cả cụm.
+  for (const c of doc.querySelectorAll('span.ui-phim-day')) {
+    const an = [...c.querySelectorAll('kbd')].every((k) => k.style.display === 'none') ? 'none' : '';
+    if (c.style.display !== an) c.style.display = an;
+  }
+}
 
 /** Khung màn. chan: nút ở đáy, bên phải. Phím nằm trong nút, không có dòng nhắc phím riêng (ux-tung-man.md). */
 export function man({ ten, phu, phai, than, chan }) {

@@ -1,5 +1,6 @@
 // Chữ, thẻ và thanh bám theo vật trong cảng: HCH-05, 06, 11, 13 đến 18 và thẻ tại chỗ UI-46 (ux-ui.md 2.7, 2.14).
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
+import { nhanPhim } from '../data/nhan-phim.mjs';
 import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
@@ -332,7 +333,9 @@ function bangMay(g, m) {
   if (may.du) chu(g, `+${may.du}`, phai, y, { canh: 'right', vien: false });
 }
 
-function phim(g, x, y, k) {
+function phim(g, x, y, phimGoc) {
+  const k = nhanPhim(phimGoc);
+  if (k === null) return 28;
   g.fillStyle = MAU.nen;
   g.strokeStyle = MAU.chu;
   g.lineWidth = CO.vien;

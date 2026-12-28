@@ -2,7 +2,7 @@
 // Vòng bắt, vòng giữ và lời nhắc cạnh người vẽ trên canvas, không ở đây.
 //   moHinhHudUi(ctx, trang, giay, nho) -> mô hình | null   (null: không phải lúc bay)
 //   capNhatHud(ctx, trang, giay)        gọi mỗi khung hình từ src/tools/ve.mjs
-import { el, hinhDungCu } from './bo.mjs';
+import { el, hinhDungCu, phim } from './bo.mjs';
 import { hinhVat } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { lopChung } from './lop.mjs';
@@ -263,7 +263,7 @@ export function taoHud() {
       o.replaceChildren(...(mo.o ?? []).map((s) => {
         const het = s.dan === 0;
         return el('div', `ui-hud-slot${s.dung ? ' cam' : ''}${het ? ' het' : ''}${s.ten ? '' : ' trong'}`, [
-          el('kbd', null, s.so), hinhVat(s.ten, 'ui-hud-icon') ?? hinhDungCu(loaiDungCu(s.ten)), s.dan === null || s.dan === undefined ? null : el('span', 'dan', s.dan),
+          phim(String(s.so)), hinhVat(s.ten, 'ui-hud-icon') ?? hinhDungCu(loaiDungCu(s.ten)), s.dan === null || s.dan === undefined ? null : el('span', 'dan', s.dan),
         ]);
       }));
     }

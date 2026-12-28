@@ -1,4 +1,5 @@
 // GD-151: cửa vào chung cho chuột phím, tay cầm, màn chạm (core/input.mjs) và phần chạm (ui/cham.mjs).
+import { datNhap, nhanPhim } from '../src/data/nhan-phim.mjs';
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, GOC } from './khung.mjs';
 import { tachChu, phimTheo } from '../src/ui/chi-dan.mjs';
@@ -354,4 +355,16 @@ test('câu chỉ dẫn ghi nút theo thứ đang cầm, chưa dùng gì thì the
   assert.equal(phimTheo({ slot: '2' }, 'tay', false).slot, 'D-pad');
   assert.equal(phimTheo({ slot: '2' }, 'phim', false).slot, '2');
   for (const ma of Object.keys(CHU)) for (const t of tachChu(ma, phimTheo({}, 'tay', true))) if (t.phim) assert.ok(Object.values(PHIM_TAY).includes(t.phim), `${ma}: ${t.phim}`);
+});
+
+test('ô phím theo thứ đang cầm: tay cầm ra nút, chạm thì ẩn, chuột phím giữ nguyên', () => {
+  datNhap('tay');
+  assert.deepEqual(['E', 'J', 'Tab', 'M', 'Esc', '1', '2', '4'].map((p) => nhanPhim(p)), ['A', 'Start, rồi', 'Back', 'LB', 'Start', '◀', null, '▶']);
+  assert.deepEqual(['E', 'Enter', 'Esc', 'Q', 'M', '1'].map((p) => nhanPhim(p, true)), ['RB', 'A', 'B', 'LB', null, null], 'trên màn thì theo ui/tay-cam.mjs');
+  datNhap('cham');
+  assert.equal(nhanPhim('E'), null);
+  datNhap('phim');
+  assert.equal(nhanPhim('E', false, true), 'E', 'máy chạm cắm bàn phím thì ghi phím');
+  datNhap(null);
+  assert.deepEqual([nhanPhim('E', false, false), nhanPhim('E', false, true)], ['E', null]);
 });

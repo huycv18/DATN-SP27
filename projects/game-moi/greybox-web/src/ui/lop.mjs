@@ -1,6 +1,6 @@
 // Lớp phủ: phóng khung 1920 x 1080 theo khung game, một màn mở một lúc, giữ chỗ cuộn và focus
 // khi vẽ lại, phím. Màn đang mở không chặn mô phỏng: chỗ gọi tự quyết có dừng hay không.
-import { el } from './bo.mjs';
+import { el, veLaiPhim } from './bo.mjs';
 import { KIEU } from './kieu.mjs';
 import { CO } from './mau.mjs';
 import { noiTayCam } from './tay-cam.mjs';
@@ -170,6 +170,9 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   cua.addEventListener('keydown', phimXuong, true);
   cua.addEventListener('keyup', phimXuong, true);
   if (!vao) noiTayCam(cua, () => cu.khoa !== null);
+  // Ô phím dựng một lần rồi giữ, nên soát lại mỗi khung: đổi thiết bị là đổi chữ ngay.
+  const soatPhim = () => { veLaiPhim(doc); cua.requestAnimationFrame(soatPhim); };
+  if (!vao) cua.requestAnimationFrame?.(soatPhim);
 
   let oFps = null;
   return {

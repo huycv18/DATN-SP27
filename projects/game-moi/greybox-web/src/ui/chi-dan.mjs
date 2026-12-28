@@ -1,5 +1,5 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
-import { el, phim } from './bo.mjs';
+import { el } from './bo.mjs';
 import { CHU, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 
@@ -36,7 +36,7 @@ export function taoThanh() {
     const s = JSON.stringify([mo.ma, phimO]);
     if (s === cu) return;
     cu = s;
-    e.replaceChildren(...tachChu(mo.ma, phimO).map((t) => (t.phim ? phim(t.phim) : el('span', null, t))));
+    e.replaceChildren(...tachChu(mo.ma, phimO).map((t) => (t.phim ? el('kbd', null, t.phim) : el('span', null, t))));
   };
   return e;
 }
