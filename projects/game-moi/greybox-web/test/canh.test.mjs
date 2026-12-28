@@ -145,6 +145,27 @@ test('một hình đặt nhiều chỗ: chỉ tải một lần, lớp sâu ch�
   assert.deepEqual([tai, mo, ve], [1, 1, 3]);
 });
 
+test('lớp sâu không ai vẽ quá 10 giây thì thả bản mờ, vẽ lại thì làm lại', async () => {
+  const { createImageStore } = await import('../src/render/anh.mjs');
+  const { createCanh } = await import('../src/render/canh.mjs');
+  const store = createImageStore({ load: async () => ({ width: 100, height: 100 }), warn: () => {} });
+  await store.load({ images: { 'VG1|a': { type: 'room', file: 'canh/mon/a.webp', pxPerU: 108, at: [0, 0], anchor: [50, 50], room: 'VG1', lop: 'L2', tam: [0, 0] } }, use: { 'canh:wake': ['VG1|a'] } });
+  let mo = 0;
+  const ban = [];
+  const canh = createCanh({ g: { drawImage() {} }, painter: { bake: (img) => { mo++; ban.push({ ...img }); return ban.at(-1); } }, ctx: { data: { LayerVisualProfile: [{ LayerID: 'L2', Parallax: 0.85 }] }, params: {} }, calm: () => true });
+  const cam = { x: 0, z: 0, scale: () => 1 };
+  const ds = canh.ngoai(store, P).khac;
+  const ve = () => canh.sau(cam, ds, P, store.version, 'L2', 0);
+  ve();
+  for (let i = 0; i < 599; i++) canh.chon(cam, ds, P, () => false);
+  ve();
+  assert.equal(mo, 1, 'còn trong hạn thì giữ');
+  for (let i = 0; i < 600; i++) canh.chon(cam, ds, P, () => false);
+  assert.equal(ban[0].width, 0, 'quá hạn thì trả bộ nhớ');
+  ve();
+  assert.equal(mo, 2);
+});
+
 test('sửa một món trong kho thì chỉ xuất lại cảnh đang đặt món đó', async () => {
   const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');

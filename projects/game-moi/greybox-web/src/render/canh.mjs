@@ -82,6 +82,7 @@ export function chonDong(ds, tam, thay) {
 }
 
 const NUONG = 90e6; // byte cho các bản mờ của lớp sâu
+const NUONG_CU = 600; // khung không vẽ tới thì thả: trong phòng không ai vẽ lớp sâu
 const AM = 550; // px, hình còn cách mép màn chừng này thì giải nén trước, bay thường mất gần một giây mới tới. 350 thì bay nhanh còn trống 0,2 giây
 const GAN_CUA = 25; // u, tới gần cửa vào hay ra Cinder chừng này thì chuẩn bị hình bên kia
 const GAN_PHONG = 10; // u, còn cách phòng kế chừng này thì chuẩn bị hình của nó, gần hai giây bay
@@ -239,6 +240,12 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     /** Gọi đầu khung: chọn món nào được động. ds: mọi lớp của cảnh đang vẽ. */
     chon(cam, ds, P, thay) {
       khungSo++;
+      for (const [k, v] of nuong) { // dùng gần nhất nằm cuối, gặp bản còn mới là dừng
+        if (khungSo - v.luc < NUONG_CU) break;
+        nuong.delete(k);
+        nangNuong -= soByte(v.canvas);
+        v.canvas.width = v.canvas.height = 0;
+      }
       amTruoc(cam, ds, P);
       duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay);
     },
