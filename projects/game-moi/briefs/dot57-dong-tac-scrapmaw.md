@@ -6,7 +6,7 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 
 - Không vẽ tư thế mới cả con. Mọi đòn dựng được từ các hình đã duyệt: `BS-1_p1`, `BS-1_p1_attack`, `BS-1_p2` và các hình pha 2, `BS-1_NEO-*`.
 - **Một mảnh phải làm thêm: đốt ống nối lặp được.** Đâm càng và Quật xúc tu vươn tới 10 u, dài gấp ba càng đang vẽ. Lấy đoạn ống thẳng của xúc tu trong `BS-1_NEO-N` làm đốt, cắt sao cho hai đầu khớp nhau khi xếp nối. Mã xếp nhiều đốt cho đủ dài, không kéo giãn một tấm.
-- Vùng trúng là vệt thẳng rộng 1,6 u tính từ tâm thân. Càng và xúc tu lúc vươn hết phải nằm trong vệt, bề ngang nhìn thấy chừng 0,8 đến 1,2 u.
+- Vùng trúng là vệt thẳng rộng 1,6 u tính từ tâm thân. Càng và xúc tu lúc vươn hết phải nằm trong vệt, bề ngang nhìn thấy chừng 0,7 đến 1,2 u.
 - Đòn đánh được mọi hướng, nên càng vươn và xúc tu quật phải xoay quanh khớp gốc 360 độ. Khớp gốc nằm dưới thân. Khi hướng về phía sau lưng thì vẽ sau thân.
 - Màu báo đòn do mã phủ: vàng `#FFB020` cho đòn hẹp, đỏ `#FF3B30` cho đòn vùng. Art giao bộ phận màu thường. Càng đỏ sẵn trong `BS-1_p1_attack` phải có bản màu da.
 
@@ -23,7 +23,7 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 | P2-LOI | Lõi sáng và khoang ngực, thêm ba lớp vết nứt phủ lên lõi | 2 | `BS-1_p2_open` | Giữa ngực |
 | P2-THAN | Thân từ ba đốt | 2 | `BS-1_p2` | Đốt trước mang đầu |
 | P2-DUOI | Đuôi từ ba đốt | 2 | `BS-1_p2` | Đốt thân cuối |
-| P2-C1 tới P2-C4 | Bốn càng, mỗi cái gốc, khuỷu, móng. Một cái có thêm đốt lặp để đâm | 2 | `BS-1_p2` | Vai |
+| P2-C1 tới P2-C3 | Ba càng như tranh đã duyệt, mỗi cái gốc, khuỷu, móng. Một cái có thêm đốt lặp để đâm | 2 | `BS-1_p2` | Vai |
 
 ## Đòn pha 1
 
@@ -47,9 +47,9 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 
 | Đòn | Lấy đà (báo trước) | Đánh | Thu |
 |---|---|---|---|
-| Lao cú một, vàng | 1,0 giây. Thân và đuôi co chữ S, bốn càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau | 0,4 giây. Càng xòe ra hãm, thân trượt quay đầu |
+| Lao cú một, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau | 0,4 giây. Càng xòe ra hãm, thân trượt quay đầu |
 | Lao cú hai và cú ba, vàng | 1,0 giây. Như cú một nhưng gắt hơn, không về dáng nghỉ ở giữa | Như cú một | Trượt: đâm vách, thân dồn lại, rồi sang mở vỏ. Trúng: hãm như cú một trong 1 giây, vỏ không mở |
-| Đâm càng, vàng | 1,0 giây. Một càng trước kéo về sau vai, ba càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
+| Đâm càng, vàng | 1,0 giây. P2-C1 kéo về sau vai, hai càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
 | Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
 
 Lõi năng lượng phòng phóng điện là đòn của trụ, không cần động tác mới của Scrapmaw, chỉ cần dáng khựng dưới đây.
