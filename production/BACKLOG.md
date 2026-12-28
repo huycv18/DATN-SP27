@@ -149,3 +149,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-142 | game-moi | Nâng cấp công cụ và trang bị tốn Tally cộng vật liệu tinh chế. Đề `projects/game-moi/briefs/dot55-ban-131.md` | gd-tech, Tech Lead giao Dev | Lead chốt 2026-12-28 | doing |  |
 | GD-143 | game-moi | Bóng đổ to nhỏ, rõ mờ, đậm nhạt theo độ cao và lớp. Cùng đề đợt 55 | Tech Lead giao Dev | GDM soi ảnh | doing |  |
 | GD-144 | game-moi | Jonas và Mei vào game, hình của Thơ. Cùng đề đợt 55 | Art Lead, Tech Lead giao Dev | GDM soi ảnh | doing |  |
+| GD-145 | game-moi | Hoàn thiện tiếng động: 51 âm MVP của bản chơi đơn, cửa và nền từng phòng. Đề `projects/game-moi/briefs/dot56-am-va-tram.md` | Dev 1 | Lead nghe từng nhóm | doing |  |
+| GD-146 | game-moi | Đi lại và đổi phòng trong trạm liền mạch. Cùng đề đợt 56 | gd-ux, Tech Lead giao Dev | Lead xem clip một cặp phòng | doing |  |
