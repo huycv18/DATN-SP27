@@ -524,7 +524,24 @@ test('Scrapmaw: neo không báo "không bắt được", thân chưa lộ báo v
   const than = tao({ creatures: [boss('body')] });
   than.boss = { exposed: false };
   chay(than, 1, ban);
-  assert.equal(than.gear.notice, 'vỏ cứng, không tác dụng');
+  assert.equal(than.gear.notice, 'vỏ cứng, phá xúc tu trước');
+  than.boss.state = 'p2';
+  chay(than, 60, giu);
+  assert.equal(than.gear.notice, 'vỏ cứng, chờ lõi lộ ra');
+});
+
+// GD-147: Lead chơi thật chỉ phá được một neo. Hai lý do: chỉ chân neo trúng đạn, và giữ chuột chỉ ra một phát.
+test('Scrapmaw: giữ chuột thì Tether bắn tiếp theo nhịp vào xúc tu, súng khác thì báo rõ', () => {
+  const neo = { id: 'BS-1:N', speciesId: 'BS-1', part: 'anchor', x: 103, z: 104, den: { x: 103, z: 98 }, radius: 0.6, hp: 24, maxHp: 24, kg: 0, state: 'drift', stasisTime: 0 };
+  const ctx = tao({ creatures: [{ ...neo }] });
+  chay(ctx, 1, ban);
+  assert.equal(ctx.creatures[0].hp, 21, 'trúng giữa xúc tu, cách chân neo 4 u');
+  chay(ctx, 85, giu); // 1,7 giây, nhịp 0,8 giây
+  assert.equal(ctx.creatures[0].hp, 15);
+  const sung = tao({ creatures: [{ ...neo }], game: { loadout: ['TOL-601', 'TOL-603', null, null], equipment: { 'TOL-603': 1 } } });
+  chay(sung, 1, { slot: 2 });
+  chay(sung, 1, ban);
+  assert.equal(sung.gear.notice, 'xúc tu chỉ đứt bằng Plasma Tether');
 });
 
 test('đứng sát: tia còn chạm thân thì còn đang ngắm, xa thì vẫn theo ngưỡng 20 độ', () => {

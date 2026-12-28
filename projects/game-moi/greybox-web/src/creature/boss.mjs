@@ -76,7 +76,12 @@ export function createBoss(ctx, shared) {
       state: down() ? 'dead' : 'idle',
       body: agent(view(ID, 'body', core.x, core.z, BOSS.nestRadius, num.hp)),
       core: agent(view(`${ID}:CORE`, 'core', core.x, core.z, 0, 1)),
-      anchors: anchors.map((p) => { const q = inward(p); return { propId: p.id, view: view(`${ID}:${p.id}`, 'anchor', q.x, q.z, num.anchorRadius, num.anchorHp) }; }),
+      anchors: anchors.map((p) => {
+        const q = inward(p);
+        const xa = Math.hypot(q.x - core.x, q.z - core.z) || 1;
+        const den = { x: core.x + ((q.x - core.x) / xa) * BOSS.nestRadius, z: core.z + ((q.z - core.z) / xa) * BOSS.nestRadius }; // xúc tu nối neo với thân, bắn chỗ nào trên đó cũng trúng
+        return { propId: p.id, view: { ...view(`${ID}:${p.id}`, 'anchor', q.x, q.z, num.anchorRadius, num.anchorHp), den } };
+      }),
       next: 0, summonIn: num.summon.every, transition: 0, exposed: 0, stagger: 0, coreIn: 0, empty: 0,
     };
   }
@@ -127,6 +132,7 @@ export function createBoss(ctx, shared) {
   function abandon() {
     shared.clearSummons();
     b = fresh();
+    ctx.events.emit('boss:reset', {});
   }
 
   function start() {

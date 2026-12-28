@@ -4,6 +4,8 @@ export const SO_TAM = {
   starThree: 0.7,      // từ 70% HP là 3 sao
   noticeSeconds: 2,    // TẠM: thời gian hiện dòng lý do
   nodeRadius: 0.6,     // TẠM: bán kính trúng của node khi khoan
+  caoXucTu: [0, 0.5, 1, 1.5, 2], // TẠM: u, các độ cao của xúc tu và tấm neo Scrapmaw trên hình, để con trỏ chỉ vào hình là trúng (GD-147)
+  noiXucTu: 0.4,       // TẠM: u, con trỏ lệch ra ngoài mép hình chừng này vẫn tính
   feedbackSeconds: 2,  // GIAO-DIEN.md: thẻ phản hồi lúc bắt giữ 2 giây
 };
 

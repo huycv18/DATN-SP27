@@ -6,7 +6,7 @@ import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
 import { glow } from './dem.mjs';
 import { dinhKhungBat } from './bat.mjs';
-import { rayCircle } from '../gear/geometry.mjs';
+import { chamThan } from '../gear/geometry.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
 
 export const SPECIES = {
@@ -155,7 +155,7 @@ export function conNgam(creatures, pl, input) {
   let best = null;
   let gan = TAM_NGAM;
   for (const c of L ? creatures : []) {
-    const t = rayCircle(pl.x, pl.z, dx / L, dz / L, c.x, c.z, c.hitRadius ?? c.radius);
+    const t = chamThan(c, pl.x, pl.z, dx / L, dz / L);
     if (t !== null && t <= gan) { best = c; gan = t; }
   }
   return best;

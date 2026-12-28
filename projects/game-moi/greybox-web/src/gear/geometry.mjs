@@ -33,6 +33,16 @@ export function raySolid(s, x, z, ux, uz) {
   return near <= far ? near : null;
 }
 
+// Tia tới thân trúng đạn của một mục tiêu. den: đầu kia của xúc tu Scrapmaw, cả đoạn từ chân neo tới đó đều trúng được.
+export function chamThan(c, x, z, ux, uz) {
+  const r = c.hitRadius ?? c.radius;
+  if (!c.den) return rayCircle(x, z, ux, uz, c.x, c.z, r);
+  const [dx, dz] = [c.den.x - c.x, c.den.z - c.z];
+  const doan = { shape: 'box', x: c.x + dx / 2, z: c.z + dz / 2, w: Math.hypot(dx, dz), d: r * 2, rotDeg: (Math.atan2(dz, dx) * 180) / Math.PI };
+  const t = [rayCircle(x, z, ux, uz, c.x, c.z, r), rayCircle(x, z, ux, uz, c.den.x, c.den.z, r), raySolid(doan, x, z, ux, uz)].filter((v) => v !== null);
+  return t.length ? Math.min(...t) : null;
+}
+
 // Vật cản L1 (và cửa đóng) chắn giữa người và điểm cách max theo hướng (ux, uz).
 export function blocked(map, x, z, ux, uz, max) {
   for (const list of [map.solids || [], (map.doors || []).filter((d) => !d.open)]) {

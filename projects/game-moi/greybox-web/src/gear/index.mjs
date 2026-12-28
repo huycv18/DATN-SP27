@@ -3,7 +3,7 @@
 import { SO_TAM, TETHER, STASIS, RIFLE, BOSS_SPECIES, TOOL_NAMES } from './so-tam.mjs';
 import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } from './c1.mjs';
 import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
-import { rayCircle, blocked } from './geometry.mjs';
+import { rayCircle, chamThan, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 
@@ -81,12 +81,31 @@ export function handCapture(ctx, id) {
   capture(ctx, state, c);
 }
 
+// Con trỏ chỉ một điểm trên sàn, còn xúc tu và tấm neo của Scrapmaw vẽ cao hơn sàn: chỉ vào hình thì tia bay vọt qua.
+// Con trỏ đang nằm trên hình thì trả điểm dưới sàn của đúng chỗ đó.
+export function chiXucTu(ctx) {
+  const { aimX: x, aimZ: z } = ctx.input;
+  const cam = ctx.camera;
+  for (const c of cam && ctx.boss ? ctx.creatures ?? [] : []) {
+    if (!c.den) continue;
+    const s = cam.toScreen(x, z);
+    for (const h of SO_TAM.caoXucTu) {
+      const q = cam.toWorld(s.x, s.y + s.y - cam.toScreen(x, z, h).y);
+      const [dx, dz] = [c.den.x - c.x, c.den.z - c.z];
+      const k = Math.max(0, Math.min(1, ((q.x - c.x) * dx + (q.z - c.z) * dz) / (dx * dx + dz * dz)));
+      if (Math.hypot(q.x - c.x - dx * k, q.z - c.z - dz * k) <= c.radius + SO_TAM.noiXucTu) return { x: c.x + dx * k, z: c.z + dz * k };
+    }
+  }
+  return { x, z };
+}
+
 function aim(ctx) {
   const me = ctx.player;
   const input = ctx.input;
   if (input.aimActive) {
-    const len = Math.hypot(input.aimX - me.x, input.aimZ - me.z);
-    if (len > 1e-6) return { x: (input.aimX - me.x) / len, z: (input.aimZ - me.z) / len };
+    const d = chiXucTu(ctx);
+    const len = Math.hypot(d.x - me.x, d.z - me.z);
+    if (len > 1e-6) return { x: (d.x - me.x) / len, z: (d.z - me.z) / len };
   }
   return { x: me.faceX, z: me.faceZ };
 }
@@ -104,7 +123,7 @@ function firstHit(ctx, range, chiThay = false) {
   let bestT = range;
   for (const c of ctx.creatures || []) {
     if (c.hp <= 0 || (chiThay && !trongKhung(ctx, c))) continue;
-    const t = rayCircle(me.x, me.z, u.x, u.z, c.x, c.z, bodyOf(c));
+    const t = chamThan(c, me.x, me.z, u.x, u.z);
     if (t !== null && t <= bestT) { best = c; bestT = t; }
   }
   return best && !blocked(ctx.map, me.x, me.z, u.x, u.z, bestT) ? best : null;
@@ -112,9 +131,14 @@ function firstHit(ctx, range, chiThay = false) {
 
 function damage(ctx, state, id, amount, source) {
   const target = creature(ctx, id);
-  if (target?.speciesId === BOSS_SPECIES && target.part === 'body' && !ctx.boss?.exposed) note(ctx, state, 'vỏ cứng, không tác dụng');
+  if (target?.speciesId === BOSS_SPECIES && target.part === 'body' && !ctx.boss?.exposed) note(ctx, state, ctx.boss?.state === 'p2' ? 'vỏ cứng, chờ lõi lộ ra' : 'vỏ cứng, phá xúc tu trước');
+  if (target?.part === 'anchor' && source !== TETHER) note(ctx, state, 'xúc tu chỉ đứt bằng Plasma Tether');
   ctx.events.emit('creature:damage', { id, amount, source }); // Dev 3 trừ HP ngay
   const c = creature(ctx, id);
+  if (target?.part === 'anchor' && !c) {
+    const con = ctx.creatures.filter((v) => v.part === 'anchor').length;
+    note(ctx, state, con ? `đứt xúc tu, còn ${con}` : 'đứt hết xúc tu, chờ lõi lộ ra');
+  }
   return c && c.hp > 0 ? c : null;
 }
 
@@ -242,7 +266,9 @@ function use(ctx, state, id, dt) {
   }
   state.mine = { nodeId: null, ticks: 0 };
   const stats = id && weaponStats(ctx, id);
-  if (!input.fire || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
+  // Giữ chuột trên Scrapmaw thì Tether bắn tiếp theo nhịp: ở đây không có con nào để giữ luồng, bắt bấm từng phát là tưởng súng hỏng.
+  const ban = input.fire || (id === TETHER && input.fireHeld && !state.beam && stats && firstHit(ctx, Number(stats.EffectiveRange))?.speciesId === BOSS_SPECIES);
+  if (!ban || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
   state.cooldown[id] = Math.round(Number(stats.FireInterval) / dt);
   if (id === TETHER) { fireTether(ctx, state, stats); return; }
   const hit = firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE);
@@ -312,6 +338,7 @@ export function init(ctx) {
     state.uidSeq += 1;
     addDrop(ctx, state, x, z, { specimen: { uid: `mau:${state.uidSeq}`, speciesId, live: false, star: 0, kg } });
   });
+  on('boss:reset', (_, state) => { if (usable(ctx)) note(ctx, state, 'Scrapmaw mọc lại xúc tu'); });
   on('node:done', (data) => { if (usable(ctx)) onNodeDone(ctx, data); });
   on('oxygen:restore', ({ source }) => { if (source === 'bottle' && ctx.cargo) recount(ctx); });
   // Dev 4 mở Cargo và phát: { itemId, qty } hoặc { uid }.

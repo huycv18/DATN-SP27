@@ -6,6 +6,7 @@ import { attackDef } from '../src/creature/bang.mjs';
 import { createWorld, MODULE_ORDER } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { penetration } from '../src/player/collision.mjs';
+import { chamThan, blocked } from '../src/gear/geometry.mjs';
 import { isFree, lineOfSight } from '../src/creature/geometry.mjs';
 
 const DT = 0.02;
@@ -418,6 +419,24 @@ test('Scrapmaw pha 1: chỉ Tether phá neo, bắn thân không tác dụng, qu�
   w.run(4);
   const hit = w.log.find((e) => e.name === 'creature:hit' && e.type === 'scrapmaw_sweep');
   assert.ok(hit && hit.oxyLoss === 8);
+});
+
+test('Scrapmaw: chỗ nào trên xúc tu cũng trúng, mỗi xúc tu bắn được từ nhiều phía', async () => {
+  const w = await arena(45, 8);
+  for (const c of w.ctx.creatures.filter((o) => o.part === 'anchor')) {
+    const than = part(w.ctx, 'BS-1');
+    let phia = 0;
+    for (let k = 0; k < 16; k++) {
+      const [ux, uz] = [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)];
+      const giua = { x: (c.x + c.den.x) / 2, z: (c.z + c.den.z) / 2 };
+      const [x, z] = [giua.x - ux * 3, giua.z - uz * 3];
+      if (x < 40.5 || x > 55.5 || z < 0.5 || z > 11.5 || Math.hypot(x - 48, z - 6) < 2.3) continue;
+      const t = chamThan(c, x, z, ux, uz);
+      const vo = chamThan(than, x, z, ux, uz);
+      if (t !== null && t < 7 && (vo === null || t <= vo) && !blocked(w.ctx.map, x, z, ux, uz, t)) phia++;
+    }
+    assert.ok(phia >= 2, `${c.id}: ${phia} hướng`);
+  }
 });
 
 test('Scrapmaw gọi Krill: tối đa 3 con, không rời phòng', async () => {

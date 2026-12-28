@@ -559,6 +559,9 @@ function ketPhien(ctx, { tally = 0, rp = 0, sold = {}, leftover = {}, report = {
 export function nhiemVu(ctx) {
   const g = ctx.game;
   if (!g) return '';
+  // Đang đánh Scrapmaw thì chỉ nói việc trước mắt.
+  if (ctx.boss?.state === 'p1') return `Phá xúc tu của Scrapmaw bằng Plasma Tether, còn ${ctx.boss.anchors.filter((a) => !a.broken).length}/${ctx.boss.anchors.length}`;
+  if (ctx.boss?.state === 'p2') return 'Né cú lao của Scrapmaw, bắn vào lõi khi lõi lộ ra';
   if (!g.rooms.KH04) return 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo';
   if (!g.milestones['C1.4']) return 'Vào Station Cinder, móc buồng của Ingrid và kéo về Bến kéo';
   if (!g.rooms.KH05) return 'Sửa Xưởng';

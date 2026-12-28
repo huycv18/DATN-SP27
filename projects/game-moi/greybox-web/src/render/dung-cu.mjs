@@ -5,7 +5,7 @@ import { createHieuUngNguoi } from './hieu-ung-nguoi.mjs';
 import { createHieuUngCanh } from './hieu-ung-canh.mjs';
 import { choLoi, createHieuUngSong } from './hieu-ung-song.mjs';
 import { FLY, creatureHeight } from './song.mjs';
-import { raySolid } from '../gear/geometry.mjs';
+import { chamThan, raySolid } from '../gear/geometry.mjs';
 import { weaponStats } from '../gear/c1.mjs';
 
 const CAO = 0.74; // u, độ cao của bàn tay lúc duỗi ra cầm
@@ -89,6 +89,8 @@ export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
   const c = hitId && (ctx.creatures ?? []).find((v) => v.id === hitId);
   if (c) {
     if (c.part === 'body' && ctx.boss?.exposed) return { ...choLoi(c, ctx.boss), ket: 'Flesh' };
+    const t = c.den && chamThan(c, p.x, p.z, dirX, dirZ); // xúc tu: tóe đúng chỗ tia chạm
+    if (t !== null && t !== undefined) return { x: p.x + dirX * t, z: p.z + dirZ * t, h: giuaThan(c), ket: 'Metal' };
     const [dx, dz] = [p.x - c.x, p.z - c.z];
     const r = (c.radius * 0.6) / (Math.hypot(dx, dz) || 1);
     const vo = c.part; // vỏ Scrapmaw và neo
