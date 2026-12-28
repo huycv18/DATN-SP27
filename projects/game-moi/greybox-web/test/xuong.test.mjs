@@ -135,6 +135,23 @@ test('ngắt giữa chừng: đổi lệnh mỗi 0,37 giây mà không khớp n�
   assert.ok(truot(ra) < 0.05, `trượt ${truot(ra).toFixed(3)}`);
 });
 
+test('đổi hướng ngẫu nhiên: bàn chân không nhảy chỗ trong một khung, cả bốn người', () => {
+  for (const id of Object.keys(NGUOI)) for (const hat of [1, 11, 23, 32, 33]) {
+    let r = hat * 7919;
+    const ng = () => (r = (r * 48271) % 2147483647) / 2147483647;
+    let [den, L] = [0, [1, 0, 0]];
+    const ra = chay((t) => {
+      if (t >= den) { den = t + 0.1 + ng() * 0.67; const a = (Math.floor(ng() * 8) * Math.PI) / 4; L = [Math.cos(a), Math.sin(a), [0, 1.4, 1.4, 2.3, 2.3][Math.floor(ng() * 5)]]; }
+      return L;
+    }, 7, {}, id);
+    for (let i = 6; i < ra.length; i++) for (const q of ['muiChanP', 'muiChanT']) {
+      const [a, b, c] = [2, 1, 0].map((n) => ra[i - n].cho[q]);
+      const xa = Math.hypot(...c.map((v, j) => v - 2 * b[j] + a[j]));
+      assert.ok(xa < 0.2, `${id} hạt ${hat} khung ${i}: ${q} nhảy ${xa.toFixed(2)} u`);
+    }
+  }
+});
+
 test('dừng thì thân trên còn đà: ngực đổ tới rồi mới về, trong 0,3 giây. Giảm chuyển động thì đổ ít hơn', () => {
   const toi = (them) => { const ra = chay((t) => [1, 0, t < 1 ? 2.3 : 0], 2, them); const nga = ra.map((o) => o.cho.song3[0] - o.cho.hong[0]); const yen = nga.at(-1); const sau = nga.slice(62, 90).map((v) => v - yen); return [Math.max(...sau), sau.indexOf(Math.max(...sau))]; };
   const [lon, khung] = toi({});
@@ -201,6 +218,13 @@ test('khoan và cắt: đầu mũi đứng yên, thân rướn và lùi quanh n�
     const lech = xa(lam.map((o) => o.mui));
     const tay = Math.max(...ra.filter((o) => o.t > 0.8).map((o) => Math.max(...o.tay)));
     const than = xa(lam.map((o) => o.cho.baVaiT));
+    // Bắt đầu, làm và nhả: tay chân không khớp nào văng trong một khung.
+    let giat = 0;
+    for (let i = 56; i < ra.length; i++) for (const q of ['banTayP', 'banTayT', 'banChanP', 'banChanT']) {
+      const [a, b, c] = [2, 1, 0].map((n) => ra[i - n].cho[q]);
+      giat = Math.max(giat, Math.hypot(c.x - 2 * b.x + a.x, c.y - 2 * b.y + a.y, c.z - 2 * b.z + a.z));
+    }
+    assert.ok(giat < 0.06, `${id} ${ma}: tay hay chân văng ${giat.toFixed(3)} u trong một khung`);
     // Dao nung kéo đầu dao theo đường cắt, không đứng yên một chỗ.
     if (!process.env.IN)     assert.ok(khoan === 'cat' && !cua ? lech > 0.05 && lech < 0.2 : lech < 0.02, `${id} ${ma}: đầu mũi xê ${lech.toFixed(3)}`);
     assert.ok(than > 0.04, `${id} ${ma}: thân gần như đứng im ${than.toFixed(3)}`);

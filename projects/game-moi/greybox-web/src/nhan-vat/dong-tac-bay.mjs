@@ -161,11 +161,11 @@ export function createDongTacBay(T, dien = null) {
       const t2 = lo2('tay', lao ? huong.map((q) => -q * 1.1) : huong.map((q) => -q * nhanh * 0.42), xung(-1.25).map((q, i) => q - giat[i] * 8 - dau[i] * 5), (lao ? 3.4 : 1.5) * n, 0.42, dt, 1.1);
       const [nf, ns] = [[Math.sin(matNguc), Math.cos(matNguc)], [Math.cos(matNguc), -Math.sin(matNguc)]];
       const theoD = cam ? 1 : W;
-      const traiRanh = !!cam && !!VU_KHI[cam.ma]?.nghi.motTay && muc < 0.5; // món xách một tay thì tay trái ra giữ thăng bằng
+      const traiRanh = lo(s('traiRanh', 0), cam && VU_KHI[cam.ma]?.nghi.motTay && muc < 0.5 ? 1 : 0, 2.2, 0.95, dt); // món xách một tay thì tay trái ra giữ thăng bằng, chuyển dần cho tay khỏi văng
       const xoe = lo(s('xoe', 0.5), lao ? 0.06 : 0.34 + 0.28 * tha + ham * 0.75, 2.6, 0.6, dt);
       for (const [ten, ben] of BEN) {
         const pr = ten === 'P';
-        const theoTay = pr || !traiRanh ? theoD : W;
+        const theoTay = pr ? theoD : tron(theoD, W, traiRanh);
         const lac = Math.sin(gio * (pr ? 1.05 : 1.22) + (pr ? 1 : 3)) * 0.1 * tha * nhe;
         const vai = -trong(t2, nf) - trong(tN, nf) - (lao ? 0 : 0.32 + 0.24 * tha) + lac;
         const khuyu = lo(s(`khuyu${ten}`, -0.6), lao ? -0.06 : -0.45 - 0.45 * tha + lac, 1.9, 0.5, dt);

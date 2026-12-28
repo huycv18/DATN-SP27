@@ -152,6 +152,7 @@ export function createDongTac(T, dien = null) {
   const chan = {};
   let cu = null;
   let cuY = null;
+  let conQuay = 0;
   let [pha, manh, chay, dung, gio, vuaCham] = [0, 0, 0, 0, 0, 0];
 
   const quat = (x, y, z, q) => q.setFromEuler(e.set(x, y, z, 'YXZ'));
@@ -269,8 +270,9 @@ export function createDongTac(T, dien = null) {
       const dai = (cham * h.dai) / cao;
       const [hx, hz] = v > 0.05 ? [pl.vx / v, -pl.vz / v] : [fx, fz];
       const nhin = pl.nhinX === undefined ? mat : Math.atan2(pl.nhinX, -pl.nhinZ);
-      const con = gan(nhin - mat); // còn phải quay chừng này
-      const matChan = mat + (di ? 0 : kep(con, -1.3, 1.3));
+      const con = kep(gan(nhin - mat), -1.3, 1.3); // còn phải quay chừng này
+      conQuay = nhay ? con : conQuay + kep(con - conQuay, -20 * dt, 20 * dt); // đổi hướng nhìn lúc chân sắp chạm thì chỗ đặt không lật sang bên kia trong một khung
+      const matChan = mat + (di ? 0 : conQuay);
       const viTri = {};
       let thieu = 0; // hông phải hạ thêm bao nhiêu để chân trụ còn với tới
       for (const [ten, lechP, ben] of BEN) {
@@ -283,6 +285,8 @@ export function createDongTac(T, dien = null) {
         const dich = [ngang[0] + hx * truoc + mui(yaw)[0], ngang[1] + hz * truoc + mui(yaw)[1]]; // chỗ đặt khớp ngón, so với người
         const c = (chan[ten] ??= {});
         const p = (pha + lechP) % 1;
+        const hetNhip = c.theoGiay === false && p < c.p - 0.5; // nhịp vừa quay vòng: chân đang trên không phải đặt xuống, kể cả khi nó nhấc ngay đầu nhịp
+        c.p = p;
         if (nhay) Object.assign(c, { tru: true, bx: px + dich[0], bz: pz + dich[1], yaw, tuoi: 1, got: 0, g: 0, co: coChan(nc, dich[0], dich[1], yaw, 0, V3()) });
         const [rx, rz] = [c.bx - px - mui(c.yaw)[0], c.bz - pz - mui(c.yaw)[1]]; // chỗ dưới cổ chân so với người
         const doc = rx * hx + rz * hz;
@@ -296,7 +300,7 @@ export function createDongTac(T, dien = null) {
         if (!c.tru) {
           c.giay += dt;
           if (c.theoGiay === di) Object.assign(c, { theoGiay: !di, tu: c.co.clone(), tuYaw: c.yaw, tuG: c.g, giay: 0, dai: 0.17, nhac: Math.min(p, 0.9) }); // đang nhấc thì đi tiếp hay dừng lại
-          const u = kep(c.theoGiay ? c.giay / c.dai : p < c.nhac - 0.02 ? 1 : (p - c.nhac) / Math.max(0.05, 1 - c.nhac), 0, 1);
+          const u = kep(c.theoGiay ? c.giay / c.dai : hetNhip || p < c.nhac - 0.02 ? 1 : (p - c.nhac) / Math.max(0.05, 1 - c.nhac), 0, 1);
           const gCham = c.theoGiay ? 0 : theo(CHAN_DI, 1) * (1 - chay) + theo(CHAN_CHAY, 1) * chay;
           const cuoi = coChan(nc, dich[0], dich[1], yaw, gCham * Math.min(1, manh * 1.3), D);
           // Rời đất và chạm đất cùng vận tốc với sàn, nên chân không khựng ở hai đầu.

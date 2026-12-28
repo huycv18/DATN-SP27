@@ -171,7 +171,7 @@ export function createDien(T) {
       const ra = {};
       for (const k of KENH) {
         const ds = c?.than?.[k];
-        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) * (k === 'nam' ? 1 : bien) : 0, (k === 'nam' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet', 'rung'].includes(k) ? 1 : DO);
+        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) * (k === 'nam' ? 1 : bien) : 0, (k === 'nam' || k === 'dap' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet', 'rung'].includes(k) ? 1 : DO);
       }
       for (const b of ['P', 'T']) {
         const h = tay[b];
