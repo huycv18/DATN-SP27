@@ -1,4 +1,4 @@
-"""ART-84 việc B: nướng atlas và đóng GLB từ số liệu của lay.mjs.
+"""ART-84 việc B, GD-150 bước 5: nướng atlas và đóng GLB có xương, da và clip từ số liệu của lay.mjs.
 python -B -X utf8 dong_goi.py <thư mục tạm> <thư mục ra> [viet-ngoai ...]
 Shader trong game trộn ba góc tranh (trước, nghiêng, sau) theo hướng bề mặt. GLB chỉ có một bộ UV, nên mỗi mảnh được trải thẳng theo lưới dựng, rồi tính màu
 từng điểm đúng công thức của shader. Phần ngả tối theo đèn không nướng, để shader Unity làm."""
@@ -15,7 +15,7 @@ def nap(d, ten):
 
 def trai(m, so):
     """Một mảnh lưới: đủ cột (vòng khép kín thì lặp cột đầu), UV theo chiều dài thật."""
-    c, n = m["cot"], m["dinh"] // m["cot"]; assert c * n == m["dinh"], m; a = {k: so(m[k], w).reshape(n, c, w) for k, w in (("pos", 3), ("nor", 3), ("huong", 3), ("uvT", 2), ("uvN", 2), ("uvS", 2), ("mau", 4))}; ix = so(m["ix"]).astype(int).reshape(-1, 3); h, q = ix // c, ix % c
+    c, n = m["cot"], m["dinh"] // m["cot"]; assert c * n == m["dinh"], m; a = {k: so(m[k], w).reshape(n, c, w) for k, w in (("pos", 3), ("nor", 3), ("huong", 3), ("uvT", 2), ("uvN", 2), ("uvS", 2), ("mau", 4), *((("jo", 4), ("w", 4)) if "jo" in m else ()))}; ix = so(m["ix"]).astype(int).reshape(-1, 3); h, q = ix // c, ix % c
     if m["kin"]: q = np.where((q == 0) & (q.max(1) == c - 1)[:, None], c, q); a = {k: np.concatenate([v, v[:, :1]], 1) for k, v in a.items()}; c += 1
     kc = lambda v: np.r_[0, np.cumsum(np.maximum(v, 1e-5))]; u = kc(np.linalg.norm(np.diff(a["pos"], axis=1), axis=2).max(0)); w = kc(np.linalg.norm(np.diff(a["pos"], axis=0), axis=2).mean(1)); mau = a["mau"].reshape(-1, 4)
     return dict(a=a, ix=h * c + q, u=u, v=w, phang=tuple(np.round(mau[0, :3], 4)) if mau[:, 3].min() == 1 and np.ptp(mau, 0).max() < 1e-6 else None, co=np.array(m["co"], float), khop=m["khop"])
@@ -64,6 +64,10 @@ class Glb:
         s.j["accessors"].append(v); return len(s.j["accessors"]) - 1
     def luoi(s, pos, nor, uv, ix, chat): at = dict(POSITION=s.so(pos, "VEC3", 34962, True), NORMAL=s.so(nor, "VEC3", 34962)); at |= dict(TEXCOORD_0=s.so(uv, "VEC2", 34962)) if uv is not None else {}; return dict(attributes=at, indices=s.so(np.asarray(ix).reshape(-1).astype(np.uint32), "SCALAR", 34963), material=chat)
     def chat(s, ten, mau=(1, 1, 1, 1), hinh=None, hai=False): c = dict(name=ten, pbrMetallicRoughness=dict(baseColorFactor=list(mau), metallicFactor=0, roughnessFactor=1), extensions=dict(KHR_materials_unlit={})); c |= dict(doubleSided=True) if hai else {}; c |= dict(alphaMode="BLEND") if mau[3] < 1 else {}; c["pbrMetallicRoughness"] |= dict(baseColorTexture=dict(index=hinh)) if hinh is not None else {}; s.j["materials"].append(c); return len(s.j["materials"]) - 1
+    def da(s, jo, w, nghich, khop, goc):
+        """Thêm xương cho lưới: 4 xương mỗi đỉnh, ma trận dáng nghỉ."""
+        s.j["accessors"].append(dict(bufferView=s.khuc(np.asarray(jo).round().astype("<u2").tobytes(), 34962), componentType=5123, count=len(jo), type="VEC4")); j = len(s.j["accessors"]) - 1
+        s.j.setdefault("skins", []).append(dict(joints=khop, skeleton=goc, inverseBindMatrices=s.so(nghich, "MAT4"))); return dict(JOINTS_0=j, WEIGHTS_0=s.so(w / w.sum(1, keepdims=True), "VEC4", 34962))
     def ghi(s, f):
         s.b += bytes(-len(s.b) % 4); s.j["buffers"] = [dict(byteLength=len(s.b))]; j = json.dumps({k: v for k, v in s.j.items() if v != []}, ensure_ascii=False, separators=(",", ":")).encode(); j += b" " * (-len(j) % 4); f.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(j) + len(s.b)) + struct.pack("<II", len(j), 0x4E4F534A) + j + struct.pack("<II", len(s.b), 0x004E4942) + bytes(s.b))
 
@@ -92,20 +96,28 @@ def dung(d, ten, ra):
             ix = so(m["ix"]).astype(int).reshape(-1, 3); c = {"Glass": (*tuyen((.71, .8, .93)), .16), "Lamp": (*tuyen((1, .94, .78)), 1), "HelmetLining": (*tuyen(m["mau"] or (0, 0, 0)), 1)}[m["loai"]]; pr.append(g.luoi(so(m["pos"], 3), dv(so(m["nor"], 3)) * (-1 if m["lat"] else 1), None, ix[:, ::-1] if m["lat"] else ix, g.chat(m["loai"], c)))
         if pr: g.j["meshes"].append(dict(name=n, primitives=pr)); g.j["nodes"][ten_.index(n)]["mesh"] = len(g.j["meshes"]) - 1
     for diem in ("nong", "truoc", "sau") if cu else (): g.j["nodes"].append(dict(name=dict(nong="muzzle", truoc="gripLeft", sau="gripRight")[diem], translation=j[diem])); g.j["nodes"][0].setdefault("children", []).append(len(g.j["nodes"]) - 1)
-    nghi = {n["ten"]: np.r_[n["t"], n["r"]] for n in j["nut"]}
+    if j.get("xuong"):
+        P, N, V, I, J, S, dau = [], [], [], [], [], [], 0
+        for m, u in zip(ds, uvs): p = m["a"]["pos"].reshape(-1, 3); P.append(p); N.append(m["a"]["nor"].reshape(-1, 3)); V.append(u); I.append(m["ix"] + dau); J.append(m["a"]["jo"].reshape(-1, 4)); S.append(m["a"]["w"].reshape(-1, 4)); dau += len(p)
+        N = np.concatenate(N); N[np.linalg.norm(N, axis=1) < .5] = (0, 1, 0)      # đỉnh của nắp đã bỏ, không tam giác nào dùng
+        l = g.luoi(np.concatenate(P), dv(N), np.concatenate(V), np.concatenate(I), than); l["attributes"] |= g.da(np.concatenate(J), np.concatenate(S), so(j["nghich"], 16), [ten_.index(x) for x in j["xuong"]], ten_.index(j["xuong"][0]))
+        g.j["meshes"].append(dict(name="Body", primitives=[l])); g.j["nodes"].append(dict(name="Body", mesh=len(g.j["meshes"]) - 1, skin=0)); g.j["nodes"][0].setdefault("children", []).append(len(g.j["nodes"]) - 1)
+    nghi = {n["ten"]: np.r_[n["t"], n["r"], n["s"]] for n in j["nut"]}
     for c in j["clip"]:
         gio = {}; a = dict(name=c["ten"], channels=[], samplers=[], extras=dict(loop=c["lien"], speed=c["toc"]))
         for n, k in c["key"].items():
-            v = so(k, 7); q = v[:, 3:]; q = q * np.cumprod(np.r_[1, np.where((q[1:] * q[:-1]).sum(1) < 0, -1, 1)])[:, None]; q = dv(q)
-            for duong, w, cu_ in (("translation", v[:, :3], nghi[n][:3]), ("rotation", q, nghi[n][3:])):
+            v = so(k, 10); q = v[:, 3:7]; q = q * np.cumprod(np.r_[1, np.where((q[1:] * q[:-1]).sum(1) < 0, -1, 1)])[:, None]; q = dv(q)
+            for duong, w, cu_ in (("translation", v[:, :3], nghi[n][:3]), ("rotation", q, nghi[n][3:7]), ("scale", v[:, 7:], nghi[n][7:])):
                 dung_ = np.ptp(w, 0).max() < 1e-6
                 if dung_ and np.abs(w[0] - cu_).max() < 1e-6: continue
-                w = w[:1] if dung_ else w; t = gio.setdefault(len(w), g.so(np.arange(len(w)) * c["giay"] / c["n"], "SCALAR", khoang=True)); a["samplers"].append(dict(input=t, output=g.so(w, "VEC3" if duong[0] == "t" else "VEC4"), interpolation="LINEAR")); a["channels"].append(dict(sampler=len(a["samplers"]) - 1, target=dict(node=ten_.index(n), path=duong)))
+                w = w[:1] if dung_ else w; t = gio.setdefault(len(w), g.so(np.arange(len(w)) * c["giay"] / c["n"], "SCALAR", khoang=True)); a["samplers"].append(dict(input=t, output=g.so(w, "VEC4" if duong[0] == "r" else "VEC3"), interpolation="LINEAR")); a["channels"].append(dict(sampler=len(a["samplers"]) - 1, target=dict(node=ten_.index(n), path=duong)))
         g.j["animations"].append(a)
     ra.mkdir(parents=True, exist_ok=True); g.ghi(ra / f"{ten}.glb"); return j, ds, dam, cao
 
 
-TEN_KHOP = dict(goc="Gốc, giữa hai bàn chân", xoay="Xoay hướng mặt", nga="Ngả người, ở nửa chiều cao", than="Thân", dau="Cổ, đầu", lung="Đồ đeo lưng", vaiP="Vai phải", vaiT="Vai trái", khuyuP="Khuỷu phải", khuyuT="Khuỷu trái", hongP="Hông phải", hongT="Hông trái", goiP="Gối phải", goiT="Gối trái", toc1="Tóc khúc 1", toc2="Tóc khúc 2", toc3="Tóc khúc 3", toc4="Tóc khúc 4", toolSocket="Chỗ gắn dụng cụ, đổi theo clip cầm")
+TEN_KHOP = dict(nguoi="Cả model, giữ tỉ lệ", goc="Gốc, giữa hai bàn chân", hong="Hông", song1="Đốt sống dưới", song2="Đốt sống giữa", song3="Đốt sống trên, ngực", co="Cổ", dau="Đầu", lung="Đồ đeo lưng", baVai="Bả vai", canhTay="Cánh tay, khớp vai", khuyuPhu="Khớp phụ ở khuỷu, xoay nửa góc", cangTay="Cẳng tay, khớp khuỷu", banTay="Bàn tay", ngon="Bốn ngón", ngonCai="Ngón cái",
+                dui="Đùi, khớp hông", goiPhu="Khớp phụ ở gối, xoay nửa góc", ongChan="Ống chân, khớp gối", banChan="Bàn chân, khớp cổ chân", muiChan="Mũi chân", toc1="Tóc khúc 1", toc2="Tóc khúc 2", toc3="Tóc khúc 3", toc4="Tóc khúc 4", vat="Vạt áo", denNguc="Đèn ngực", tuiHong="Túi hông", hopHong="Hộp hông", bung="Bụng", vayTruoc="Váy trước", vaySau="Váy sau", vay="Váy bên", duoiToc="Đuôi tóc")
+def ten_khop(n): return TEN_KHOP.get(n) or TEN_KHOP[n[:-1]] + {"P": " phải", "T": " trái"}[n[-1]]
 
 
 def so_do(d, ra):
@@ -116,12 +128,12 @@ def so_do(d, ra):
         j = json.loads(f.read_text("utf8")); g = Doc(ra / f"{f.stem}.glb"); w = g.the(); p = np.concatenate([(w[n][:3, :3] @ g.mang(q["attributes"]["POSITION"]).T + w[n][:3, 3:]).T for n, i in g.ten.items() if "mesh" in g.nut[i] for q in g.j["meshes"][g.nut[i]["mesh"]]["primitives"]]); lo, hi = p.min(0), p.max(0); cho = lambda n, v: (w[n] @ np.r_[v, 1])[:3]
         if j.get("dungCu"):
             ghi(f.stem, "co", "dai", "", None, hi[2] - lo[2], "Dài theo nòng"); ghi(f.stem, "diem", "gripRight", "", cho(j["nut"][0]["ten"], j["sau"]), "", "Tay phải nắm"); ghi(f.stem, "diem", "gripLeft", "", cho(j["nut"][0]["ten"], j["truoc"]), "", "Tay trái đỡ"); ghi(f.stem, "diem", "muzzle", "", cho(j["nut"][0]["ten"], j["nong"]), "", "Đầu nòng"); continue
-        ghi(f.stem, "co", "cao_model", "", None, hi[1] - lo[1], "Cả đồ đang mặc, dáng nghỉ"); ghi(f.stem, "co", "ti_le_model", "", None, j["cao"], "Tỉ lệ ở nút goc"); ghi(f.stem, "co", "cao_tren_man", "", None, j["caoMan"], "Chiều cao thấy trên màn, camera chúc 45 độ, tính bằng u"); ghi(f.stem, "co", "rong_model", "", None, hi[0] - lo[0], "")
+        ghi(f.stem, "co", "cao_model", "", None, hi[1] - lo[1], "Cả đồ đang mặc, dáng nghỉ"); ghi(f.stem, "co", "ti_le_model", "", None, j["cao"], "Tỉ lệ ở nút nguoi"); ghi(f.stem, "co", "cao_tren_man", "", None, j["caoMan"], "Chiều cao thấy trên màn, camera chúc 45 độ, tính bằng u"); ghi(f.stem, "co", "rong_model", "", None, hi[0] - lo[0], "")
         for n in j["nut"]:
-            if n["ten"] != "toolSocket": ghi(f.stem, "khop", n["ten"], n["cha"] or "", w[n["ten"]][:3, 3], "", TEN_KHOP[n["ten"]])
-        for a, b, t in (("vaiP", "khuyuP", "bap_tay"), ("hongP", "goiP", "dui")): ghi(f.stem, "dot", t, "", None, np.linalg.norm(w[a][:3, 3] - w[b][:3, 3]), f"{TEN_KHOP[a]} tới {TEN_KHOP[b].lower()}")
-        for s, t in (("P", "phải"), ("T", "trái")): ghi(f.stem, "diem", f"long_ban_tay_{s}", f"khuyu{s}", cho(f"khuyu{s}", j["long"][s]), "", f"Lòng bàn tay {t}, chỗ nắm tay cầm")
-        if j["voi"]: ghi(f.stem, "diem", "day_voi_xa", "lung", cho("lung", j["voi"]), "", "Khí đẩy phụt ra, hướng xuống theo trục y của lung")
+            if n["ten"] != "toolSocket": ghi(f.stem, "khop", n["ten"], n["cha"] or "", w[n["ten"]][:3, 3], "", ten_khop(n["ten"]))
+        for a, b, t in (("canhTayP", "cangTayP", "bap_tay"), ("duiP", "ongChanP", "dui")): ghi(f.stem, "dot", t, "", None, np.linalg.norm(w[a][:3, 3] - w[b][:3, 3]), f"{ten_khop(a)} tới {ten_khop(b).lower()}")
+        for s, t in (("P", "phải"), ("T", "trái")): ghi(f.stem, "diem", f"long_ban_tay_{s}", f"cangTay{s}", cho(f"cangTay{s}", j["long"][s]), "", f"Lòng bàn tay {t}, chỗ nắm tay cầm")
+        for i, v in enumerate(j["voi"] or []): ghi(f.stem, "diem", f"day_voi_xa_{i + 1}", "lung", cho("lung", v), "", "Khí đẩy phụt ra, hướng xuống theo trục y của lung")
     (ra / "so-do.csv").write_text("\n".join(h) + "\n", "utf-8-sig"); return len(h) - 1
 
 

@@ -125,7 +125,8 @@ export function dungNguoiDa(k, id, bo, chat, manhCua = null) {
   const goc = new T.Group();
   goc.add(xuong.goc);
   goc.updateMatrixWorld(true);
-  const luoi = ganDa(T, goc, manhCua ? manhCua(k, so, cho) : manhNguoi(k, id, bo, so, cho, xuong, rieng), x, { chat: chatDa(T, chat(HINH(id, bo))), vien: vienDa(T, k.vien), mauVien });
+  const manhDu = () => manhNguoi(k, id, bo, so, cho, xuong, rieng);
+  const luoi = ganDa(T, goc, manhCua ? manhCua(k, so, cho, manhDu) : manhDu(), x, { chat: chatDa(T, chat(HINH(id, bo))), vien: vienDa(T, k.vien), mauVien });
   goc.updateMatrixWorld(true);
   const khung = new T.Skeleton(x.ds);
   for (const l of luoi) l.bind(khung, l.matrixWorld);

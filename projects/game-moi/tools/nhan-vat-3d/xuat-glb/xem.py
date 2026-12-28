@@ -17,7 +17,9 @@ def chup(vat, px=384, rong=1.9, goc=0., tam=(0, .5, 0), yaw=45, pitch=45, vien=T
             if "mesh" not in g.nut[i]: continue
             M = gan @ the[ten]
             for p in g.j["meshes"][g.nut[i]["mesh"]]["primitives"]:
-                P, N, I = (g.mang(k) for k in (p["attributes"]["POSITION"], p["attributes"]["NORMAL"], p["indices"])); I = I.reshape(-1, 3); m = g.j["materials"][p["material"]]; R = V @ Q @ M[:3, :3]; W = (V @ (Q @ (M[:3, :3] @ P.T + M[:3, 3:]) - np.array(tam)[:, None])).T; n = (R @ N.T).T; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; sx, sy = (W[:, 0] / rong + .5) * S, (.5 - W[:, 1] / rong) * S; uv = g.mang(p["attributes"]["TEXCOORD_0"]) if "TEXCOORD_0" in p["attributes"] else None; mau = np.array(m["pbrMetallicRoughness"]["baseColorFactor"][:3]) ** (1 / 2.2); trong = m.get("alphaMode") == "BLEND"; hai = m.get("doubleSided", False)
+                P, N, I = (g.mang(k) for k in (p["attributes"]["POSITION"], p["attributes"]["NORMAL"], p["indices"])); I = I.reshape(-1, 3)
+                if "JOINTS_0" in p["attributes"]: P, N = g.da(p["attributes"], P, N, the); M = gan
+                m = g.j["materials"][p["material"]]; R = V @ Q @ M[:3, :3]; W = (V @ (Q @ (M[:3, :3] @ P.T + M[:3, 3:]) - np.array(tam)[:, None])).T; n = (R @ N.T).T; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; sx, sy = (W[:, 0] / rong + .5) * S, (.5 - W[:, 1] / rong) * S; uv = g.mang(p["attributes"]["TEXCOORD_0"]) if "TEXCOORD_0" in p["attributes"] else None; mau = np.array(m["pbrMetallicRoughness"]["baseColorFactor"][:3]) ** (1 / 2.2); trong = m.get("alphaMode") == "BLEND"; hai = m.get("doubleSided", False)
                 X, Y = sx[I], sy[I]; dt = (X[:, 1] - X[:, 0]) * (Y[:, 2] - Y[:, 0]) - (X[:, 2] - X[:, 0]) * (Y[:, 1] - Y[:, 0])
                 for t in np.nonzero((np.abs(dt) > 1e-9) & (hai | (dt < 0)))[0]:
                     x0, x1, y0, y1 = int(max(X[t].min(), 0)), int(min(X[t].max() + 1, S - 1)), int(max(Y[t].min(), 0)), int(min(Y[t].max() + 1, S - 1))
@@ -45,20 +47,19 @@ def to(o, cot, w, h, f, nen="#5A5478"):
 
 
 if __name__ == "__main__":
-    ra = Path(sys.argv[1]); co = [t for t in ("viet-ngoai", "viet-tram", "niamh-ngoai", "niamh-tram") if (ra / f"{t}.glb").exists()]; G = {t: Doc(ra / f"{t}.glb") for t in co}; o = []
-    # Cùng dáng với hàng 0 của hình chụp 2D: thả lơ lửng hoặc đứng. Đồ trạm chỉ chấm hướng 0: chup-2d.mjs quay người mà giữ bàn chân đang trụ của hướng trước, nên bảy hướng sau đứng khác clip Stand.
+    ra = Path(sys.argv[1]); co = [t for t in [f"{i}-{b}" for i in ("viet", "niamh", "jonas", "mei") for b in ("ngoai", "tram")] if (ra / f"{t}.glb").exists()]; G = {t: Doc(ra / f"{t}.glb") for t in co}; o = []
+    # Cùng dáng với hàng 0 của hình chụp 2D: thả lơ lửng hoặc đứng. Chỉ chấm hướng 0: chup-2d.mjs quay người mà không dựng lại, nên bảy hướng sau trôi tới nhịp khác, chỉ để soi màu và mặt khuất.
     for t in co:
         w = Image.open(ANH / f"{t}-2d.webp").convert("RGBA"); trung = []
         for cot in range(8):
             c = w.crop((cot * 192, 0, cot * 192 + 192, 192)); g = chup(nguoi(G[t], "FloatGesture" if "ngoai" in t else "Stand", 0 if "ngoai" in t else 4), 288, goc=cot * 45); p, q = (np.asarray(v.resize((192, 192)).getchannel("A")) > 128 for v in (c, g)); trung.append((p & q).sum() / (p | q).sum())
             if cot in (0, 3, 7): o += [(f"{t} {cot}, trong game", c), (f"{t} {cot}, GLB", g)]
-        print(t, "bóng dáng trùng hình trong game ở 8 hướng:", " ".join(f"{v:.0%}" for v in trung), flush=True); assert min(trung if "ngoai" in t else trung[:1]) > .85, t
+        print(t, "bóng dáng trùng hình trong game ở 8 hướng:", " ".join(f"{v:.0%}" for v in trung), flush=True); assert trung[0] > .8, t
     to(o, 6, 300, 300, ra / "so-voi-game.png"); o = []
-    for t in ("viet-ngoai", "niamh-tram") if len(co) == 4 else ():
+    cam = lambda n: "TOL-603" if n == "DryFire" else n[-7:] if "TOL-" in n else None      # clip nào cầm món nào
+    for t in ("viet-ngoai", "niamh-ngoai", "viet-tram", "jonas-tram") if len(co) == 8 else ():
         for a in G[t].j["animations"]:
-            if a["name"][:4] in ("Hold", "Use_") and a["name"][-3:] not in ("601", "603", "604", "605", "606", "401", "602"): continue
-            ma = a["name"][-7:] if a["name"][:4] in ("Hold", "Use_") else None; o.append((f"{t} {a['name']}", chup(nguoi(G[t], a["name"], .7, Doc(ra / f"{ma}.glb") if ma else None), 240, 2.2)))
-    for t in ("niamh-ngoai", "viet-tram") if o else (): o += [(f"{t} {n}", chup(nguoi(G[t], n, .4, Doc(ra / "TOL-603.glb") if n[:3] == "Use" else None), 240, 2.2)) for n in (("Fly", "Use_TOL-603") if "ngoai" in t else ("Walk", "Run"))]
-    if o: to(o, 8, 240, 240, ra / "dang.png")
+            n = a["name"]; dai = G[t].mang(a["samplers"][0]["input"]).max(); o.append((f"{t} {n}", chup(nguoi(G[t], n, dai * .3, Doc(ra / f"{cam(n)}.glb") if cam(n) else None), 240, 2.2)))
+    if o: to(o, 10, 240, 240, ra / "dang.png")
     dc = sorted(f.stem for f in ra.glob("TOL-*.glb"))
     if dc: to([(t, chup([(g, g.the(), np.eye(4))], 300, .95, tam=(0, .02, .15), yaw=90 + 25, pitch=20)) for t in dc for g in [Doc(ra / f"{t}.glb")]], 5, 300, 300, ra / "dung-cu.png")

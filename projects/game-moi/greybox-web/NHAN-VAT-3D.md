@@ -67,16 +67,16 @@ Thư viện: `three` 0.188.0, giấy phép MIT, hai file `three.module.js` (675 
 
 ## Sang Unity
 
-Lead chốt nhân vật 3D cho cả Unity (2026-12-24). Cách ghép vào cảnh 2D ở `gdd/he-thong/ky-thuat.md` luật 36c (PROPOSED). Bảng dưới đọc từ code, chưa xuất hay nhập thử lần nào.
+Lead chốt nhân vật 3D cho cả Unity (2026-12-24). Cách ghép vào cảnh 2D ở `gdd/he-thong/ky-thuat.md` luật 36c (PROPOSED). Xuất GLB bằng `tools/nhan-vat-3d/xuat-glb`: `lay.mjs`, `dong_goi.py`, rồi `xem.py` để soi. Bản xuất ở `goi-unity/_nhan-vat-3d` trên máy, không vào gói web. Chưa nhập thử vào Unity.
 
 | Phần của bản web | Sang Unity |
 |---|---|
-| Hình khối (khối ống dựng từ số đo, `so-do.mjs`, `khoi.mjs`) | Mang được bằng cách xuất GLB. Cần thêm `GLTFExporter` của three.js, chưa có trong `thu-vien/`. Xuất thử: TBD |
-| Hình phủ `anh/nhan-vat/*.webp` và công cụ `cat_hinh.py`, `so_do.py` | Dùng lại ảnh. Uv riêng của ba góc có theo GLB đúng không: TBD |
+| Hình khối (`so-do.mjs`, `khoi.mjs`, `da.mjs`) | Có trong GLB: một lưới `Body` bám xương mỗi file |
+| Hình phủ `anh/nhan-vat/*.webp` | Có trong GLB: ba góc được nướng thành một atlas, chưa gồm phần ngả tối |
 | Shader phủ ba góc, màu lúc ngạt, kính mũ | Viết lại bằng shader Unity |
 | Viền mực từng bộ phận và viền ngoài quanh người | Viết lại |
-| Khớp (nhóm lồng nhau, không có xương và skin) | Vị trí khớp dùng làm tham chiếu. Rig xương và skin làm lại nếu cần khớp mềm |
-| Hoạt ảnh (`dang.mjs` tính góc khớp theo trạng thái) | Không xuất ra được clip. Làm clip theo `ho-so-nhan-vat.md` mục 7, hoặc chép công thức sang C#: chọn cách nào TBD |
+| Bộ xương (`xuong.mjs`) và da | Có trong GLB, đủ xương phụ, tối đa 4 xương mỗi đỉnh. Nhập kiểu Generic |
+| Hoạt ảnh | Có 35 clip đồ ngoài, 16 clip đồ trạm mỗi người. Phần tính liên tục theo vận tốc và ghim bàn chân thì làm lại, xem `xuat-glb/doc-truoc.md` |
 | Cỡ model (`bu` 1/0,905 cho Việt, 0,8/0,684 cho Niamh) | Đo lại trong Unity, đạt 83 px và 78 px trên màn |
 | Ghép qua canvas riêng | Cùng ý, làm lại bằng camera phụ và RenderTexture |
 
@@ -142,7 +142,7 @@ Ai dùng bản mới theo mặc định thì có tên trong `XUONG_MAC_DINH` ở
 | `dong-tac.mjs` | Chuyển động trên sàn: khung chính theo pha bước, lò xo ăn theo gia tốc, bàn chân ghim trên sàn. Nét riêng từng người ở bảng `NET` |
 
 - Quay cũ và mới cạnh nhau: `node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra>`.
-- Chuyển động tính bằng code nên chưa có clip để xuất. Bộ xương và da là loại GLB nhận được, xuất thử ở bước 5 của `briefs/dot58-xuong-va-chuyen-dong.md`.
+- Chuyển động tính bằng code. `tools/nhan-vat-3d/xuat-glb/lay.mjs` chạy đúng vòng vẽ của game rồi ghi lại thành clip cho Unity. Đổi dáng hay bộ xương thì xuất lại.
 - `viec.mjs` đọc trò chơi ra việc đang làm, `chonDien` chọn động tác. Thêm động tác: thêm một dòng ở `KHUNG` và một nhánh ở `chonDien`.
 - Nằm trong buồng, tỉnh dậy, mặc bộ đồ đã dựng nhưng trò chơi chưa có chỗ gọi: cảnh tỉnh dậy đang là tranh, mặc đồ chưa có cảnh. Gọi thử bằng `viec.dien = ['tinhDay', giây]`.
 - Chưa dựng: chia Oxy, trao đồ, được cứu, ping (chỉ có khi co-op), gục (trò chơi cắt cảnh ngay).
