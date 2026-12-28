@@ -51,7 +51,7 @@ test('Driftlife: bốn loài nhúc nhích khác nhau, tê liệt hay Giảm chuy
   assert.ok(bien(day('DL-G01'), 'sx') > 0.1);
   assert.ok(bien(day('DL-G02'), 'sy') > 0.1);
   assert.ok(bien(day('DL-G04'), 'xoay') > 0.1);
-  assert.ok(day('DL-G05').every((n) => n.uon > 0));
+  assert.ok(day('DL-G05').every((n) => n.uon === 0), 'Arc Eel uốn bằng dải của tấm khớp, không uốn cả tấm');
   assert.deepEqual(nhipLoai(con('DL-G05', { state: 'stasis' }), 3), nhipLoai(con('DL-G01'), 7, true));
 });
 

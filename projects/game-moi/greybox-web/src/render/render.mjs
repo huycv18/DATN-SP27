@@ -749,7 +749,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const [m0, m1] = [cam.toScreen(cr.x, cr.z, 0), cam.toScreen(cr.x + Math.cos(mat), cr.z + Math.sin(mat), 0)];
       const chuc = Math.max(-0.7, Math.min(0.7, Math.atan2(m1.y - m0.y, Math.abs(m1.x - m0.x)))) * (dapDenh.hoSo(cr.speciesId)?.HeadingTilt ?? 0) * (huongCu.get(cr.id) ? 1 : -1);
       const ra = { ...n, dy: n.dy + troi.dy, xoay: n.xoay + troi.xoay + (cr.state === 'stasis' ? 0 : chuc), sx: n.sx * co, sy: n.sy * co };
-      if (rig) ra.uon = 0; // dải uốn lo phần uốn: uốn thêm cả tấm thì mép thân răng cưa (Art, GDM)
       const xe = dungCu.xe(cr.id, dapDenh.luat('HitShiftTime') ?? 0.15); // trúng đạn thì xê theo hướng bắn, chỉ là hình
       if (xe) {
         const q = cam.toScreen(cr.x + xe.x, cr.z + xe.z, 0);

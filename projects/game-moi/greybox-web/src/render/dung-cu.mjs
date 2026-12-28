@@ -307,7 +307,7 @@ export function nhipLoai(c, time, calm = false, canh = 0.12) {
     ra.xoay = giat * 0.16;
     ra.sx = 1 - giat * 0.1;
   } else if (c.speciesId === 'DL-G05') { // Arc Eel uốn dọc thân
-    ra.uon = 0.05;
+    ra.uon = 0; // dải uốn của tấm khớp lo phần uốn: uốn thêm cả tấm thì mép thân răng cưa (Art, GDM)
     ra.pha = t * 5 * nhanh;
   }
   if (c.attack?.phase === 'telegraph') ra.dx = Math.sin(time * 55) * 0.03;
