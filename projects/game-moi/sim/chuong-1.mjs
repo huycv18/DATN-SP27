@@ -95,22 +95,8 @@ export function bat(R, loai, cap, p) {
 }
 
 // ---- Boss ----
-export function boss(R, p, { rifle = 0, nguoi = 1 } = {}) {
-  const he = nguoi > 1 ? P('CombatScalingProfile', 'boss_2p', 'BossHPScale') : 1, tet = EQ.tether_lv1, sung = rifle ? EQ['rifle_lv' + rifle] : null;
-  let t = 0, oxy = 0; const ne = 1 - p.DodgeSuccessRate;
-  let neo = 3 * P('BossPart', 'BS-1-NEO', 'PartHP') * he;
-  while (neo > 0) { t += tet.FireInterval; for (let i = 0; i < nguoi; i++) if (R() < p.CombatHitRate) neo -= tet.DamagePerHit; }
-  t += 3 * 5;
-  const n1 = t / P('BossPhase', 'BS-1-P1', 'AttackInterval'); for (let i = 0; i < n1; i++) oxy += R() < ne ? P('BossPhase', 'BS-1-P1', 'OxyDamage') : 1.5;
-  let loi = P('BossDefinition', 'BS-1', 'MaxHP') * he, dan = sung ? sung.AmmoCapacity : 0, cho = 8; t += 4;
-  const ban = giay => { for (let i = 0; i < nguoi; i++) { let g = giay - 0.4; while (g > 0) { const w = dan > 0 ? sung : tet; if (dan > 0) dan--; g -= w.FireInterval; if (g > -w.FireInterval && R() < p.CombatHitRate) loi -= w.DamagePerHit; } } };
-  while (loi > 0 && t < 600) {
-    const nhip = P('BossPhase', 'BS-1-P2', 'AttackInterval'); t += nhip; cho -= nhip;
-    oxy += R() < ne ? P('BossPhase', 'BS-1-P2', 'OxyDamage') : 1.5;
-    if (cho <= 0 && R() < p.DodgeSuccessRate) { ban(P('BossPart', 'BS-1-LOI', 'VulnerableDurationB')); cho = P('BossPhase', 'BS-1-P2', 'BaitInterval'); } else ban(P('BossPart', 'BS-1-LOI', 'VulnerableDurationA'));
-  }
-  return { t, oxy: oxy / nguoi + t };
-}
+// Trận Scrapmaw lấy từ scrapmaw.mjs (GD-148). File đó import từ file này nên khối chạy ở cuối nạp nó sau, gán vào SM.
+let SM;
 
 // ---- Plasma Rifle (GD-116) ----
 // Khung hình: ky-thuat.md luật 35. Từ người chơi tới mép màn đo trên mặt phẳng chơi. goc 0 là sang phải màn, 90 là lên trên.
@@ -295,7 +281,7 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
 function motChuong(R, p, mua, o = {}) {
   const kho = {}, mau = {}; for (const l in LOAI) mau[l] = [0, 0, 0, 0];
   const g = { oxy: 0, bag: 0, thr: 0, suit: 0, tet: 1, drill: 1, thermal: 0, salvage: 0 };
-  let ph = GD.truyen.mo * p.StoryPace, tien = 0, pha = 0, ngay = 1, chuyenSo = 0, hong = 0, phienSo = 0, van = false, bossXong = false, phutBay = 0, phutTram = ph, banTong = 0, rp = 0; const moc = {}, phienTien = [];
+  const thuaBoss = []; let ph = GD.truyen.mo * p.StoryPace, tien = 0, pha = 0, ngay = 1, chuyenSo = 0, hong = 0, phienSo = 0, van = false, bossXong = false, phutBay = 0, phutTram = ph, banTong = 0, rp = 0; const moc = {}, phienTien = [];
   const them = m => { ph += m; phutTram += m; };
   const thieu = c => { const r = {}; for (const [k, n] of Object.entries(c)) if ((kho[k] || 0) < n) r[k] = n - (kho[k] || 0); return r; };
   const gop = (...a) => a.reduce((s, c) => { for (const [k, n] of Object.entries(c)) s[k] = (s[k] || 0) + n; return s; }, {});
@@ -332,9 +318,11 @@ function motChuong(R, p, mua, o = {}) {
   };
   for (let v2 = 0; v2 < 60; v2++) {
     if (!van && tien >= SHOP['ENG-101'].PriceAmount && (o.vanTruoc !== false || !conMua.length)) { tien -= SHOP['ENG-101'].PriceAmount; van = true; moc.van = ph; }
-    while (conMua.length && (van || o.vanTruoc === false)) { const u = conMua[0], c = kh(UPG[u].CostRecipeID); if ((UPG[u].FromLevel === 0 && /^TOL/.test(UPG[u].TargetID) && !phienSo) || tien < UPG[u].PriceAmount || !du(gop(c, o.vanTruoc === false ? {} : dongCo))) break; tien -= UPG[u].PriceAmount; tru(c); conMua.shift(); const [a, b] = { 'UPG-THC-1': ['thermal', 1], 'UPG-SVC-1': ['salvage', 1], 'UPG-OXY-1': ['oxy', 1], 'UPG-BAG-1': ['bag', 1], 'UPG-THR-1': ['thr', 1], 'UPG-ENV-1': ['suit', 1], 'UPG-TET-2': ['tet', 2], 'UPG-DRL-2': ['drill', 2], 'UPG-THC-2': ['thermal', 2], 'UPG-SVC-2': ['salvage', 2] }[u] || ['x', 1]; g[a] = b; them(0.3); }
+    while (conMua.length && (van || o.vanTruoc === false)) { const u = conMua[0], c = kh(UPG[u].CostRecipeID); if ((UPG[u].FromLevel === 0 && /^TOL/.test(UPG[u].TargetID) && !phienSo) || tien < UPG[u].PriceAmount || !du(gop(c, o.vanTruoc === false ? {} : dongCo))) break; tien -= UPG[u].PriceAmount; tru(c); conMua.shift(); const [a, b] = { 'UPG-THC-1': ['thermal', 1], 'UPG-SVC-1': ['salvage', 1], 'UPG-OXY-1': ['oxy', 1], 'UPG-BAG-1': ['bag', 1], 'UPG-THR-1': ['thr', 1], 'UPG-ENV-1': ['suit', 1], 'UPG-TET-2': ['tet', 2], 'UPG-DRL-2': ['drill', 2], 'UPG-THC-2': ['thermal', 2], 'UPG-SVC-2': ['salvage', 2], 'UPG-RIF-1': ['rifle', 1], 'UPG-RIF-2': ['rifle', 2] }[u] || ['x', 1]; g[a] = b; them(0.3); }
     if (van && bossXong && du(dongCo) && !conMua.length) break;
-    if (!bossXong && pha < 2 && v2 >= 1) { const b = boss(R, p); bossLan++; const cap = P('OxygenProfile', 'oxy_lv' + g.oxy, 'OxygenCapacity'), thang = b.oxy + 2 * GD.denCinder / (6 * p.NavigationEfficiency) + GD.bossGiay * p.StoryPace < cap; vaoCinder(GD.bossGiay + b.t / p.StoryPace, thang ? GD.homSauBoss : 0); if (thang) { bossXong = true; for (const [k, n] of Object.entries(roi(R, 'LT-191'))) kho[k] = (kho[k] || 0) + n; moc.boss = ph; } else hong++; continue; }
+    if (!bossXong && pha < 2 && v2 >= 1) { const n = { ...(Object.values(SM.NGUOI).find(x => x.hs === p.PlayerBehaviorID) || SM.NGUOI.tb), hs: p.PlayerBehaviorID }, cap = l => P('OxygenProfile', 'oxy_lv' + l, 'OxygenCapacity');
+      const k = SM.tran(R, n, { lan: ++bossLan, rifle: g.rifle || 0, oxy: SM.oxyVao(n) + cap(g.oxy) - cap(0) }), thang = k.thang || !!o.thangNgay, truoc = ph; vaoCinder(GD.bossGiay + k.t / p.StoryPace, thang ? GD.homSauBoss : 0);
+      if (thang) { bossXong = true; for (const [kk, v] of Object.entries(roi(R, 'LT-191'))) kho[kk] = (kho[kk] || 0) + v; moc.boss = ph; } else { hong++; thuaBoss.push(ph - truoc); } continue; }
     if (pha < 2) { bay(canDung()); if (pha !== 2) continue; }
     const { m, tong, chonDs } = lapMenu();
     if (tong >= 8 && (!van || conMua.length)) {
@@ -345,7 +333,7 @@ function motChuong(R, p, mua, o = {}) {
     pha = 0; ngay++; them(GD.ngu);
   }
   them(GD.truyen.ket * p.StoryPace);
-  return { ph, ngay, chuyenSo, chuyenTruoc, hong, phienSo, phienTien, moc, phutBay, phutTram, xong: van && bossXong, banTong, rp, tien, bossLan };
+  return { ph, ngay, chuyenSo, chuyenTruoc, hong, phienSo, phienTien, moc, phutBay, phutTram, xong: van && bossXong, banTong, rp, tien, bossLan, thuaBoss };
 }
 
 // Lượt không gom đủ vật liệu sau 15 chuyến: trả { ket } để đếm, không dừng cả sim.
@@ -391,7 +379,7 @@ export function kiem() {
 
 export { B as BANG, P as thamSo, REC, UPG, PROD, CS, CP, EQ, LOAI, kg, phan, tb };
 
-if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, '\\').toLowerCase() || process.argv.includes('--chay')) {
+if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, '\\').toLowerCase() || process.argv.includes('--chay')) import('./scrapmaw.mjs').then(sm => { SM = sm;
   const co = (k, m) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : m; };
   const N = +co('--lan', 200), S0 = +co('--seed', 2212), HS = by('PlayerBehavior', 'PlayerBehaviorID'), ra = []; const w = s => ra.push(s), f = (x, n = 1) => x.toFixed(n).replace('.', ','), pc = x => Math.round(x * 100) + '%';
   const lap = fn => Array.from({ length: N }, (_, i) => fn(rng(S0 + i * 7919)));
@@ -400,8 +388,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   w('## 2. Nhu cầu vật liệu bắt buộc'); w(''); w('| Việc | kg thô | Vật liệu thô |'); w('|---|---|---|'); const tong = {}; for (const [r, ten] of [['RPR-KH04', 'Khoang neo'], ['RPR-KH05', 'Xưởng'], ['RCP-205', 'Bộ kích nguồn'], ['RPR-KH06', 'Khoang liên lạc'], ['RPR-KH07', 'Cảng'], ['RPR-ENG1', 'Động cơ giai đoạn 1']]) { const o = thoCong(r); for (const k in o) tong[k] = (tong[k] || 0) + o[k]; w(`| ${ten} | ${f(kg(o))} | ${Object.entries(o).map(([k, v]) => v + ' ' + k).join(', ')} |`); } w(`| Tổng | ${f(kg(tong))} | ${Object.entries(tong).map(([k, v]) => v + ' ' + k).join(', ')} |`); w('');
   w('## 3. Bắt sống'); w(''); w('| Loài | Tether | Hồ sơ | Chết | 1 sao | 2 sao | 3 sao | Giây mỗi con | Tally trung bình |'); w('|---|---|---|---|---|---|---|---|---|');
   for (const [lo, c] of [['DL-G01', 1], ['DL-G02', 1], ['DL-G04', 1], ['DL-G05', 2]]) for (const h of ['moi_can_than', 'tb_can_than', 'gioi_can_bang']) { const k = lap(R => bat(R, lo, c, HS[h])), d = b => k.filter(x => x.bac === b).length / N; w(`| ${lo} | ${c} | ${h} | ${pc(d(0))} | ${pc(d(1))} | ${pc(d(2))} | ${pc(d(3))} | ${f(tb(k.map(x => x.t)))} | ${Math.round(tb(k.map(x => giaBac(PROD[LOAI[lo]], x.bac))))} |`); } w('');
-  w('## 4. Scrapmaw'); w(''); w('| Hồ sơ | Vũ khí | Số người | Phút P50 | Phút P90 | Oxy mỗi người P50 | Oxy P90 |'); w('|---|---|---|---|---|---|---|');
-  for (const [h, r, n] of [['moi_can_than', 0, 1], ['tb_can_than', 0, 1], ['gioi_can_bang', 0, 1], ['tb_can_than', 1, 1], ['tb_can_than', 2, 1], ['tb_can_than', 0, 2]]) { const k = lap(R => boss(R, HS[h], { rifle: r, nguoi: n })); w(`| ${h} | ${r ? 'Tether và Rifle cấp ' + r : 'Tether cấp 1'} | ${n} | ${f(phan(k.map(x => x.t), .5) / 60)} | ${f(phan(k.map(x => x.t), .9) / 60)} | ${Math.round(phan(k.map(x => x.oxy), .5))} | ${Math.round(phan(k.map(x => x.oxy), .9))} |`); } w('');
+  w('## 4. Scrapmaw'); w(''); w('Trận lấy từ `sim/scrapmaw.mjs` (GD-148), số từng trận ở `tools/ket-qua/sim-scrapmaw.md`. Mục 7 gọi đúng hàm đó cho từng lần thử.'); w('');
   { const R1 = EQ.rifle_lv1, R2 = EQ.rifle_lv2, T1 = EQ.tether_lv1, [a, b, c] = [R1, R2, T1].map(sungTia), LO = [['Driftmoth', CS['DL-G01'].MaxHP], ['Skitter Ray', CS['DL-G02'].MaxHP], ['Sting Krill', CS['DL-G04'].MaxHP], ['Arc Eel', CS['DL-G05'].MaxHP], ['Lõi Scrapmaw', a.loi]];
     w('## 4b. Plasma Rifle'); w(''); w(`Khung hình size ${f(KHUNG.size)}, 16:9, đứng yên. Cần trượt là số u camera phải trượt để cả thân con vật ở cuối tầm (cộng ${f(a.than)} u) nằm trong khung.`); w('');
     w('| Hướng trên màn | Tới mép (u) | Cần trượt, cấp 1 | Cần trượt, cấp 2 | Còn thấy sau lưng, cấp 1 |'); w('|---|---|---|---|---|');
@@ -444,10 +431,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   for (const [ten, them4] of [['Quặng', { 'CGO-103': [6] }], ['Driftmoth', { 'CGO-151': [0, 0, 0, 6] }], ['Arc Eel, 3 suất', { 'CGO-154': [0, 0, 0, 3] }], ['Arc Eel, 6 suất', { 'CGO-154': [0, 0, 0, 6] }]]) { const k = lap(R => phien(R, HS.tb_can_than, { 'CGO-152': [0, 0, 0, 6], 'CGO-153': [0, 0, 0, 6], 'CGO-109': [6], ...them4 })), a = q => tb(k.map(x => x[q])); w(`| ${ten} | ${f(a('giao'))} | ${f(a('hong'))} | ${Math.round(a('tien'))} | ${f(a('rp'))} |`); } w('');
   w('Tiền mỗi giây máy và mỗi kg thô:'); w(''); w('| Sản phẩm | Tally mỗi giây máy | Tally mỗi kg |'); w('|---|---|---|');
   for (const p of B.TradeProduct) { const [[k, n]] = Object.entries(REC[p.RecipeID]), nang = CS[k] ? (CS[k].MinWeight + CS[k].MaxWeight) / 2 : kg(tho(k)) * n, g = p.PriceBase ? [p.PriceBase] : [p.PriceDead, p.PriceStar3]; w(`| ${p.NameKey} | ${g.map(x => f(x / p.ProductionDuration)).join(' đến ')} | ${g.map(x => f(x / nang, 0)).join(' đến ')} |`); } w('');
-  w('## 7. Cả chương 1, một người'); w(''); w('Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp động cơ. "Van trước" là mua van trước nâng cấp.'); w(''); w('| Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+  w('## 7. Cả chương 1, một người'); w(''); w('Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp động cơ. "Van trước" là mua van trước nâng cấp.'); w(''); w('| Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu | Lần đánh boss P50 | P90 | P50 nếu thắng ngay | Lượt quá 120 phút | Phút mỗi lần thua P50 |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   let ketMax = 0; const dem = (p, m, oo) => { const tat = lap(R => chuong(R, p, m, oo)), ok = tat.filter(x => !x.ket); ketMax = Math.max(ketMax, 1 - ok.length / N); return ok; };
   const O = 'UPG-OXY-1', C = 'UPG-BAG-1', T = 'UPG-THR-1', E = 'UPG-TET-2'; const het = Object.keys(UPG), BON = ['UPG-THC-1', 'UPG-SVC-1', 'UPG-STA-1', 'UPG-RIF-1'];
-  for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Bốn dụng cụ, rồi van', BON, { vanTruoc: false }], ['tb_can_than', 'Bốn dụng cụ, Oxy, rồi van', [...BON, O], { vanTruoc: false }], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = dem(HS[h], m, oo), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} | ${N - k.length} |`); } w('');
+  for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Bốn dụng cụ, rồi van', BON, { vanTruoc: false }], ['tb_can_than', 'Bốn dụng cụ, Oxy, rồi van', [...BON, O], { vanTruoc: false }], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = dem(HS[h], m, oo), k1 = dem(HS[h], m, { ...oo, thangNgay: true }), thua = k.flatMap(x => x.thuaBoss), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} | ${N - k.length} | ${phan(k.map(x => x.bossLan), .5)} | ${phan(k.map(x => x.bossLan), .9)} | ${Math.round(phan(k1.map(x => x.ph), .5))} | ${pc(k.filter(x => x.ph > 120).length / k.length)} | ${thua.length ? f(phan(thua, .5)) : '-'} |`); } w('');
   { const k = dem(HS.tb_can_than, [O], { vanTruoc: false }); w('Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): ' + ['neo', 'ingrid', 'xuong', 'linh', 'cang', 'huongDan', 'boss', 'van'].map(m => `${m} ${Math.round(phan(k.map(x => x.moc[m] ?? 999), .5))}`).join(', ') + `. Chuyến trước tutorial P50 ${phan(k.map(x => x.chuyenTruoc), .5)}. RP cuối chương P50 ${Math.round(phan(k.map(x => x.rp), .5))}.`); }
   const s = ra.join('\n') + '\n'; const file = co('--ra'); if (file) writeFileSync(file, s); console.log(s); const hong = ketMax > 0.01; if (hong) console.error(`Quá 1% lượt chơi không gom đủ vật liệu: ${pc(ketMax)}`); process.exitCode = l.length || hong ? 1 : 0;
-}
+});

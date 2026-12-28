@@ -306,31 +306,36 @@ Con số 65 và 16 phút chỉ là đầu vào của phép tính. Game không đ
 
 Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm từ đồ của hai chuyến trong ngày, mỗi chuyến 30 kg đầy túi, thì trung bình mỗi sản phẩm tốn tối đa 60 / 18 = 3,3 kg nguyên liệu. Với Cargo 40 kg là 80 / 18 = 4,4 kg. Đó là khi không giữ lại gì để sửa trạm, nên số thật phải thấp hơn.
 
-**Kết quả sim chương 1 (24/12/2026, trên map dáng A, mật độ đợt 26).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 200 lần mỗi dòng. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
+**Kết quả sim chương 1 (29/12/2026, trận Scrapmaw GD-148, mua bốn dụng cụ GD-142).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 200 lần mỗi dòng. Trận boss lấy từ `sim/scrapmaw.mjs`. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
 
-| Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Ngày | Chuyến | Phiên bán thường |
+| Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Đánh boss P50 (P90) | P50 nếu thắng ngay | Lượt quá 120 phút |
 |---|---|---|---|---|---|---|
-| Trung bình | Chỉ van | 94 | 88 đến 105 | 7 | 11 | 2 |
-| Trung bình | Tether cấp 2, rồi van | 95 | 89 đến 106 | 7 | 12 | 2 |
-| Trung bình | Oxy, rồi van | 109 | 96 đến 120 | 8 | 13 | 3 |
-| Trung bình | Oxy, Cargo, rồi van | 115 | 109 đến 128 | 9 | 14 | 3 |
-| Trung bình | Van, rồi Oxy, Cargo, Thruster | 132 | 124 đến 139 | 9 | 15 | 4 |
-| Trung bình | Mua hết | 174 | 166 đến 183 | 11 | 19 | 6 |
-| Mới chơi | Chỉ van | 108 | 102 đến 119 | 8 | 12 | 2 |
-| Mới chơi | Oxy, rồi van | 129 | 121 đến 139 | 9 | 14 | 3 |
-| Giỏi | Chỉ van | 83 | 77 đến 89 | 7 | 11 | 2 |
+| Trung bình | Chỉ van | 99 | 92 đến 115 | 2 (3) | 98 | 9% |
+| Trung bình | Tether cấp 2, rồi van | 101 | 92 đến 116 | 2 (3) | 99 | 9% |
+| Trung bình | Oxy, rồi van | 117 | 109 đến 138 | 2 (3) | 115 | 42% |
+| Trung bình | Oxy, Cargo, rồi van | 123 | 113 đến 144 | 2 (3) | 120 | 60% |
+| Trung bình | Bốn dụng cụ, rồi van | 111 | 100 đến 131 | 2 (3) | 111 | 26% |
+| Trung bình | Bốn dụng cụ, Oxy, rồi van | 122 | 111 đến 145 | 2 (3) | 118 | 54% |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 135 | 129 đến 153 | 2 (3) | 136 | 100% |
+| Trung bình | Mua hết | 195 | 175 đến 230 | 2 (3) | 195 | 100% |
+| Mới chơi | Chỉ van | 130 | 112 đến 173 | 5 (12) | 112 | 70% |
+| Mới chơi | Oxy, rồi van | 160 | 133 đến 220 | 5 (14) | 133 | 100% |
+| Giỏi | Chỉ van | 87 | 81 đến 96 | 1 (1) | 87 | 1% |
+| Giỏi | Oxy, rồi van | 100 | 87 đến 111 | 1 (1) | 100 | 3% |
+
+Mỗi lần thua boss tốn thêm khoảng 4,8 phút (người trung bình) và 5,2 phút (người mới): chuẩn bị, bay tới, đọc manh mối, đánh rồi làm lại.
 
 | Chỉ số | Mục tiêu | Sim | Đạt |
 |---|---|---|---|
-| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 94 đến 115 | Đạt |
-| Thời lượng, người giỏi và người mới mua thêm Oxy | 90 đến 120 phút | 83 khi chỉ mua van và 129 | Chưa đạt |
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 99 khi chỉ mua van, 122 khi mua bốn dụng cụ và Oxy | Lố ở lối mua nhiều |
+| Thời lượng, người giỏi và người mới | 90 đến 120 phút | Giỏi 87 đến 100, mới 130 đến 160 | Chưa đạt |
 | Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,1 và 4,1. Nhắm xa 3,9 và 4,1 | Sát mốc dưới, người mới nhắm xa dưới mốc |
 | Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 3,9, người giỏi 3,6, người tham 5,2, có Oxy và Cargo 5,4 | Chưa đạt hẳn |
 | Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
 | Thất bại, chơi tham | 15 đến 40% | Chừa 8 Oxy: 8% bay gần, 46% nhắm xa. Không chừa Oxy: 23% và 66%. Về muộn: 75% và 95% | Chưa đạt |
-| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.334 đến 1.368, người mới 1.179 đến 1.281, người giỏi 1.484 | Đạt |
+| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.399 đến 1.431, người mới 1.107 đến 1.215, người giỏi 1.502 đến 1.509 | Đạt, trừ người mới |
 | Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
-| Thời gian ở ngoài trời | Khoảng 60% | 45 đến 50%, riêng hồ sơ tham 55% | Chưa đạt |
+| Thời gian ở ngoài trời | Khoảng 60% | 48 đến 52%, riêng hồ sơ tham 55% | Chưa đạt |
 | Mọi lần chạy đều xong chương | 100% | 100% | Đạt |
 
 Đọc kết quả:
@@ -339,7 +344,7 @@ Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm
 - Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
 - Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 74 đến 99% số chuyến bay gần của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 47% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
 - Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
-- Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và trận Scrapmaw. Chưa sim cả chương. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.
+- Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và chưa sim cả chương. Trận Scrapmaw co-op chưa sim lại với bộ đòn GD-148. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm. Dòng về một chuyến bay, thất bại chuyến và máy chạy trong bảng dưới giữ số ngày 24/12, chưa đối lại.
 
 ### 3.5 RP và Hạng cảng
 
