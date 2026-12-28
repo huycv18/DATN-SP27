@@ -192,3 +192,12 @@ Không sinh ảnh, chạy lại được bằng `nguoi/chinh/mat5_dot4.py`.
 - Lưu đè: hai hình tí hon của `do-ngoai-hai-nguoi-chot-10.png`.
 - Giữ nguyên: `dang-cam-do-hai-nguoi`, `thao-tac-co-op`, `viet-bac-0-1`, `niamh-bac-0-1` (mặt nhỏ trong mũ, tóc đã đúng màu nâu).
 - Tờ soi: `nguoi/chinh/dot4-soi.png`.
+
+## Jonas và Mei, hai bộ đồ, 2026-12-28 (chưa duyệt)
+
+- Người dùng: "làm nốt cho t mei và jonas nhá", "cũng là 2 bộ đồ nha", "jonas tròn vo ấy", "nhìn lại mẫu cũ của jonas và mei nha".
+- Mẫu gốc: `dan-4-pc-style1v1-v23-mau-sach-1` và v11 (bản style đã duyệt). Dáng, mặt, tư thế theo mẫu, nét vẽ theo Việt và Niamh hiện tại.
+- Ra `jonas-hai-bo-v1.png`, `mei-hai-bo-v1.png`, tờ so `bon-nhan-vat-chinh-v1.png`. Script `ghep_mei_jonas.py`, prompt `gen/mj/p-jonas-mau.txt`, `p-mei-mau.txt`.
+- Hai hướng đã bỏ: Jonas khối vuông rồi quả bóng, Mei khối vuông. Không dùng làm mẫu.
+- Khác GDD, trình Lead sau: Jonas 0,90 u (GDD 1,1 u, dáng vuông), Mei 0,82 u (GDD 0,9 u, đầu to tay chân ngắn). Ký hiệu theo GDD 24/12: Jonas hình tròn, Mei hình vuông.
+- Còn: bốn góc hai bộ đồ, biểu cảm, dáng bay ngoài trạm.
