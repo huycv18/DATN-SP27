@@ -17,7 +17,7 @@ export const NET = {
   viet: {
     nhip: 0.905, rong: 1.75, rongDung: 2.3, mui: 10, // chân: nhân nhịp, khoảng hai chân, mũi mở
     chuiDi: 2, chuiChay: 5, nhun: 1, lac: 0.006, // thân
-    hong: 3, vai: 9, xoeTay: 17, vungDi: 17, vungChay: 26, gapDi: 19, gapChay: 84, // hông xoay, vai xoay ngược hông, tay
+    hong: 4, vai: 10.4, xoeTay: 17, vungDi: 17, vungChay: 26, gapDi: 19, gapChay: 84, // hông xoay, vai xoay ngược hông, tay
     nhac: 0.036, treThan: 0.05, nang: 1, cam: 3, // nhấc chân, thân trễ sau hông (giây), sức nặng lúc dừng, cằm ngẩng
     treo: { vatP: [2.6, 0.3, 26], vatT: [2.4, 0.3, 26], denNguc: [2.9, 0.25, 8] }, // đồ treo: nhịp lắc mỗi giây, độ tắt, góc lớn nhất
   },
@@ -38,7 +38,7 @@ export function vong(khung) {
   };
 }
 // Hông lên xuống trong một bước (0 là gót chạm sàn): đi thì lún ngay sau khi chạm rồi nhổm qua chân trụ, chạy thì lún giữa lúc chạm, bay lên khi rời đất.
-const HONG_DI = vong([[0, -0.019], [0.16, -0.0265], [0.5, -0.0045], [0.8, -0.009]]);
+const HONG_DI = vong([[0, -0.018], [0.16, -0.0215], [0.5, -0.0065], [0.8, -0.0105]]);
 const HONG_CHAY = vong([[0, -0.018], [0.3, -0.041], [0.62, -0.004], [0.8, 0.004]]);
 // Khuỷu tay trong một bước đôi, tính từ lúc tay cùng bên ra sau hết cỡ: gập thêm khi vung ra trước, duỗi khi ra sau.
 const KHUYU = vong([[0, -0.5], [0.3, -0.25], [0.55, 1], [0.8, 0.35]]);
@@ -135,7 +135,7 @@ export function createDongTac(T) {
       const dq = cu && !nhay ? quay - cu.quay : 0;
       cu = { m, x: pl.x, z: pl.z, vx, vz, v, mat, quay };
       const day = (ten, xung, f, z) => { const l = s(ten); l.v += xung; return lo(l, 0, f, z, dt); };
-      const nguc = nhe * kep(day('nguc', -dvT * (dvT < 0 ? 5 * k.nang : 3), 2.5, 0.42), -0.2, 0.24);
+      const nguc = nhe * kep(day('nguc', -dvT * (dvT < 0 ? 3.8 * k.nang : 3), 2.3, 0.36), -0.2, 0.24);
       const nguc2 = lo(s('nguc2'), nguc, 1 / (k.treThan * 3), 0.7, dt);
       const dauLac = lo(s('dauLac'), nguc2, 4.2, 0.5, dt);
       const nghieng = nhe * kep(day('nghieng', dvN * 1.15, 2.4, 0.5), -0.15, 0.15); // vào cua thì đổ vào trong
@@ -145,7 +145,7 @@ export function createDongTac(T) {
       const gia = lo(s('gia'), di ? 1 : 0, 3.2, 0.62, dt); // độ chúi vào ra có vượt đà
       const tha = lo(s('tay'), 0, 2.2, 0.35, dt); // tay văng thêm
       s('tay').v += dvT * 1.6 * nhe; // người vọt đi thì tay bị bỏ lại, dừng thì tay văng tới
-      const xoeThem = nhe * lo(s('xoe'), Math.min(0.3, Math.abs(quay) * 0.028), 3, 0.5, dt);
+      const xoeThem = nhe * lo(s('xoe'), Math.min(0.2, Math.abs(quay) * 0.018), 3, 0.5, dt);
 
       const lac = manh * nhe;
       const lacTay = manh * (1 - tay) * (yen ? 0.6 : 1);
