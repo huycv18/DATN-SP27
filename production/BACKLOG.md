@@ -154,5 +154,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-147 | game-moi | Lỗi: không phá được neo thứ hai của Scrapmaw. Đề `projects/game-moi/briefs/dot57-boss-va-dien-hoat.md` | Tech Lead giao Dev | Chặn bản 131 | done (bản 131, 132) |  |
 | GD-148 | game-moi | Scrapmaw phải đe dọa: đòn với tới cả phòng, đổi nhịp theo neo. Cùng đề đợt 57 | gd-combat, Tech Lead giao Dev | Sim ba hồ sơ, GDM duyệt | done (bản 131, 132) |  |
 | GD-149 | game-moi | Diễn hoạt Scrapmaw và bốn Driftlife bằng hình cắt lớp. Cùng đề đợt 57 | Art Lead, Dev 1 | Lead xem clip Driftmoth | done (bản 132, 133) |  |
-| GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | done trên web (bản 134), còn xuất GLB |  |
+| GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | done (bản 134, GLB d571d988), chờ Lead xem chuyển động và mở GLB trong Unity |  |
 | GD-151 | game-moi | Bản web chơi được trên điện thoại bằng tay, cùng link. Đề `projects/game-moi/briefs/dot59-dien-thoai.md` | gd-ux, Tech Lead giao một Dev riêng | Sau bản 131 | doing (bản thử 133, 134) |  |
