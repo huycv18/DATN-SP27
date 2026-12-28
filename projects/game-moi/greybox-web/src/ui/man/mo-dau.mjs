@@ -156,7 +156,7 @@ const cachChoi = (sang) => [
   el('h1', null, 'Cách chơi'),
   mayManCham()
     ? el('div', 'giua-phim dt-cach', el('section', 'ui-panel trang', [el('p', null, CACH_CHAM.dau),
-      ...CACH_CHAM.muc.map(([ten, viec]) => el('div', 'ui-bang-phim', [el('b', null, ten), el('span', null, viec)]))]))
+      ...[...CACH_CHAM.muc, ['Đường về và Oxy', CACH_CHAM.ve.join(' ')]].map(([ten, viec]) => el('div', 'ui-bang-phim', [el('b', null, ten), el('span', null, viec)]))]))
     : el('div', 'giua-phim', [el('section', 'ui-panel trang', bangPhim()), el('p', 'ui-phu', MO_DAU.chan)]),
   thanhDay(null, phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: () => sang(null, 'cach') })),
 ];

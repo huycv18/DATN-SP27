@@ -282,7 +282,7 @@ const CACH_CHOI = [
   { id: 've', ten: 'Đường về và Oxy', noi: ['Vào Recovery Corridor rồi bấm E để về', 'Giữ F gọi Recall Beacon khi đã tìm ra Beacon', 'Giữ G dùng bình Oxy. Hết Oxy là thất bại, chỉ giữ được một món'] },
 ];
 // Màn chạm: mục nào nói phím thì thay bằng bảng của trang Cách chơi (GD-151).
-const cachChoi = () => (mayManCham() ? [CACH_CHOI[0], { id: 'dk', ten: 'Điều khiển', noi: CACH_CHAM.muc.map(([ten, viec]) => `${ten}: ${viec}`) }] : CACH_CHOI);
+const cachChoi = () => (mayManCham() ? [CACH_CHOI[0], { id: 'dk', ten: 'Điều khiển', noi: CACH_CHAM.muc.map(([ten, viec]) => `${ten}: ${viec}`) }, { id: 've', ten: 'Đường về và Oxy', noi: CACH_CHAM.ve }] : CACH_CHOI);
 
 function moSoTay(ctx, ui) {
   const g = ctx.game;
