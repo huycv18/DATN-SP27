@@ -51,6 +51,13 @@ test('khớp: khung 0 là dáng mốc đầu, góc 0 thì ráp đúng chỗ theo
   assert.deepEqual(ve.map((x) => x.slice(2)), [...rig.boPhan].sort((a, b) => a.z - b.z).map((b) => [...b.o, ...b.dat, b.o[2], b.o[3]]));
 });
 
+test('khớp: bộ phận co gần hết thì không vẽ, khỏi còn một vạch', () => {
+  const { c, ra } = ctxGia();
+  const rig = rigCua('DL-G01');
+  ghepKhop(c, rig, 'anh', { [rig.boPhan[0].ten]: [0, 0.01, 0, 0] });
+  assert.equal(ra.filter((x) => x[0] === 'drawImage').length, rig.boPhan.length - 1);
+});
+
 test('khớp: mỗi khung ghép một lần, khung vẽ nới đều để hình không xê', () => {
   const rig = rigCua('DL-G01');
   let dung = 0;

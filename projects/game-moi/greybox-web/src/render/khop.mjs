@@ -283,6 +283,7 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
   for (const lop of vien ? [vien, anh] : [anh]) {
     for (const b of thuTu) {
       const [x, y, w, h] = b.o;
+      if (Math.abs(goc[b.ten]?.[1] ?? 1) < 0.05) continue; // co gần hết thì bỏ, vẽ ra chỉ còn một vạch (Art)
       const thay = lop === anh && nhuom?.(b);
       c.save();
       if (b.doan) { // dải uốn: chỉ theo bộ phận cha, góc từng khúc do veUon tính
