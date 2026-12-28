@@ -321,6 +321,17 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HTR-04 | Trạng thái phòng | Trên cửa phòng | Hỏng, Cần người phụ trách, Hoạt động | Biểu tượng khóa, ánh sáng |
 | HTR-05 | Ready thu gọn | Dưới mục tiêu ở UI-10 | Số người Ready trên số online, tên từng người theo màu slot, host có nút Mời ra. Hiện từ lúc có người Ready tới khi cả nhóm đi (D-UX-01) | Tick, hình slot, chữ |
 
+#### Đi trong trạm: tên phòng và dấu mục tiêu (UI-10, PROTOTYPE, bản web 133)
+
+Luật cửa mở đóng ở [tram-va-cang.md](tram-va-cang.md) A1.
+
+| Phần tử | Luật |
+|---|---|
+| Thẻ phòng đang đứng | Ghim trên nóc phòng, khuất dưới HUD thì trượt theo mép |
+| Thẻ ở cửa | Tên phòng bên kia, trên đầu người, hiện từ 2,5 u và ẩn khi quá 2,7 u. Chỉ cửa gần nhất. Vừa đi qua cửa nào thì thẻ cửa đó ẩn tới khi đi xa. Phòng hỏng thêm dấu hỏng |
+| Dấu mục tiêu | Dẫn từng cửa. Đang ở phòng khác: đặt ở cửa ra, kèm "Tới: <phòng>". Ở Trung tâm: đặt ở cửa phòng đích kèm tên. Ngoài khung thì ghim mép màn về phía cửa đó |
+| Bấm để tự đi | Bấm bảng tên (kể cả bảng ghim ở mép màn) hoặc nóc phòng thì nhân vật tự đi tới |
+
 #### Chuẩn bị phiên bán (UI-14)
 
 Vào: chọn Giờ giao thương ở UI-38, hoặc đứng ở cảng pha Tối. Trình tự:
@@ -1247,3 +1258,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-24 | Cảng xoay chéo theo G54 mới, thay hàng máy tới dock ngang màn 1515 px. HCH-06 đổi hình ở 50% và 25% | Lead 2026-12-24 | GDM |
 | 2026-12-25 | GD-116: T50 tắt sau 1 phát thay vì 1 loạt, vì Plasma Rifle thành súng bắn tỉa (2.10) | Lead chốt dáng bảy vũ khí | gd-combat |
 | 2026-12-28 | GD-144: màn tạo thế giới chọn một trong bốn nhân vật | Lead 2026-12-28, DECISIONS | gd-character |
+| 2026-12-29 | GD-146: mục 2.7 thêm thẻ tên phòng, dấu mục tiêu dẫn qua từng cửa, bấm bảng tên để tự đi | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
