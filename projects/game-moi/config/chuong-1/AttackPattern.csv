@@ -5,9 +5,9 @@ eel_electric,Area,3,0,2.5,,,2.5,,,15,1.0,0.3,1.2,8,1,EndTelegraph,area_blast,REF
 scrapmaw_sweep,Cone,1,0,16,4,,,120,,8,1.3,0.3,0.8,,1,EndTelegraph,area_blast,REFERENCE,MaxActivationRange|TelegraphDuration|ActiveDuration|RecoveryDuration,combat-driftlife.md 2.12,Pha 1. Báo trước 0.8 cũ nâng lên 1.3 theo luật 10. Nhịp theo BossPhase.AttackInterval
 scrapmaw_charge,Dash,1,0,5,5,2.0,,,10,10,1.0,0.5,2.5,,1,EndTelegraph,heavy,REFERENCE,MaxActivationRange|AttackWidth|ActiveDuration|RecoveryDuration,combat-driftlife.md 2.12,Pha 2. Trượt thì lõi mở suốt pha Hồi. Nhịp theo BossPhase.AttackInterval
 scrapmaw_room_discharge,Area,1,0,4,,,4,,,8,1.3,0.3,0,,1,StartTelegraph,area_blast,REFERENCE,MaxActivationRange|ActiveDuration|RecoveryDuration|TargetLockTiming,combat-driftlife.md 2.12,Tâm là tâm phòng. Nạp lại theo BossPhase.BaitInterval
-scrapmaw_stab,Line,1,4,12,12,1.6,,,,10,1.0,0.25,0.5,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Đâm càng. Đường đứng yên từ thân ra vách. Mã chưa đọc AttackType Line
-scrapmaw_sweep_near,Cone,1,0,4,4,,,120,,12,1.3,0.3,0.8,,1,EndTelegraph,area_blast,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quét càng khi người đứng trong 4 u. Thay scrapmaw_sweep khi Dev chuyển bộ đòn
-scrapmaw_whip,Line,1,0,12,12,1.6,,,,8,0.8,0.25,0.3,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quật xúc tu đứt. Chỉ nối sau đòn mở lượt. Mã chưa đọc AttackType Line
-scrapmaw_charge_long,Dash,1,0,16,14,2.0,,,14,10,1.0,1.0,0.4,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Lao băng phòng cú một. Trượt cũng chưa lộ lõi
-scrapmaw_charge_repeat,Dash,1,0,16,14,2.0,,,14,10,0.8,1.0,1.0,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Lao băng phòng cú hai. Trượt thì lộ lõi theo cửa sổ A
-scrapmaw_tail,Area,1,0,3.4,,,3,,,12,1.0,0.3,0.5,,1,StartTelegraph,area_blast,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quét đuôi quanh thân sau khi vỏ khép
+scrapmaw_stab,Line,1,4,12,12,1.6,,,,8,1.0,0.25,0.5,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Đâm càng. Đường đứng yên từ thân ra vách. Mã chưa đọc AttackType Line
+scrapmaw_sweep_near,Cone,1,0,4,4,,,120,,10,1.3,0.3,0.8,,1,EndTelegraph,area_blast,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quét càng khi người đứng trong 4 u. Thay scrapmaw_sweep khi Dev chuyển bộ đòn
+scrapmaw_whip,Line,1,0,12,12,1.6,,,,6,0.8,0.25,0.3,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quật xúc tu đứt. Chỉ nối sau đòn mở lượt. Mã chưa đọc AttackType Line
+scrapmaw_charge_long,Dash,1,0,16,14,2.0,,,14,8,1.0,1.0,0.4,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Lao băng phòng cú một. Trượt cũng chưa lộ lõi
+scrapmaw_charge_repeat,Dash,1,0,16,14,2.0,,,14,8,0.8,1.0,1.0,,1,StartTelegraph,heavy,PROPOSED,,combat-driftlife.md 2.12,GD-148. Lao băng phòng cú hai. Trượt thì lộ lõi theo cửa sổ A
+scrapmaw_tail,Area,1,0,3.4,,,3,,,10,1.0,0.3,0.5,,1,StartTelegraph,area_blast,PROPOSED,,combat-driftlife.md 2.12,GD-148. Quét đuôi quanh thân sau khi vỏ khép

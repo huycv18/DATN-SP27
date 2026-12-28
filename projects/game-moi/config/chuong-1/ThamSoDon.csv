@@ -48,6 +48,10 @@ BossPart,BS-1-NEO,HitboxRadius,0.6,PROPOSED,Bán kính trúng đạn. Lấy số
 BossPart,BS-1-LOI,VulnerableDurationA,2.5,PROPOSED,Sau mỗi cú lao trượt
 BossPart,BS-1-LOI,VulnerableDurationB,6,PROPOSED,Khi dụ vào vùng phóng điện
 BossPart,BS-1-LOI,HitboxRadius,1.0,PROPOSED,Bán kính trúng đạn khi lõi lộ. Tâm trùng tâm thân. Bằng nửa bề rộng đường lao
+BossPart,BS-1-LOI-NAC,CrackStages,4,PROPOSED,GD-148. Số nấc rạn của lõi. Rạn một nấc thì vỏ khép ngay và sát thương thừa bị bỏ
+BossPart,BS-1-LOI-NAC,VulnerableDurationA,3.2,PROPOSED,GD-148. Sau cú lao cuối trượt. Đủ 4 phát Tether hoặc 2 phát Rifle
+BossPart,BS-1-LOI-NAC,VulnerableDurationB,6,PROPOSED,GD-148. Khi dụ vào vùng phóng điện. Bằng số cũ
+BossPart,BS-1-XT,PartHP,30,PROPOSED,GD-148. Độ bền mỗi xúc tu. Thay PartHP của BS-1-NEO từ bản 132
 BossPhase,BS-1-P1,AttackInterval,4,PROPOSED,Pha neo. Quét 8 Oxy
 BossPhase,BS-1-P1,OxyDamage,8,REFERENCE,
 BossPhase,BS-1-P2,AttackInterval,6,PROPOSED,Pha lõi. Lao 10 Oxy
@@ -73,10 +77,15 @@ BossPhase,BS-1-P1-N1,AvailableAttackSetID,scrapmaw_p1_open,PROPOSED,GD-148. Đò
 BossPhase,BS-1-P1-N1,FollowUpAttackSetID,scrapmaw_p1_follow_2,PROPOSED,GD-148. Đòn nối. Đánh hết theo thứ tự
 BossPhase,BS-1-P1-N1,TransitionDuration,1.5,PROPOSED,GD-148. Như trên
 BossPhase,BS-1-P2-LOI,AttackInterval,5,PROPOSED,GD-148. Pha lõi. Lượt dài hơn thì chờ xong
-BossPhase,BS-1-P2-LOI,BaitInterval,15,PROPOSED,GD-148. Thay 18 của BS-1-P2. Giây lõi năng lượng phòng nạp lại
+BossPhase,BS-1-P2-LOI,BaitInterval,12,PROPOSED,GD-148. Thay 18 của BS-1-P2. Giây lõi năng lượng phòng nạp lại
 BossPhase,BS-1-P2-LOI,AvailableAttackSetID,scrapmaw_p2_open,PROPOSED,GD-148. Đòn mở lượt
 BossPhase,BS-1-P2-LOI,FollowUpAttackSetID,scrapmaw_p2_follow,PROPOSED,GD-148. Đòn nối. Trượt đòn cuối thì mở cửa sổ A
 BossPhase,BS-1-P2-LOI,ClosingAttackSetID,scrapmaw_p2_close,PROPOSED,GD-148. Đòn khép. Ra ngay khi cửa sổ A đóng
+BossPhase,BS-1-P2-LOI-NUA,AttackInterval,5,PROPOSED,GD-148. Pha lõi khi lõi còn từ nửa trở xuống
+BossPhase,BS-1-P2-LOI-NUA,BaitInterval,12,PROPOSED,GD-148. Giây lõi năng lượng phòng nạp lại
+BossPhase,BS-1-P2-LOI-NUA,AvailableAttackSetID,scrapmaw_p2_open,PROPOSED,GD-148. Đòn mở lượt
+BossPhase,BS-1-P2-LOI-NUA,FollowUpAttackSetID,scrapmaw_p2_follow_2,PROPOSED,GD-148. Đòn nối. Trượt đòn cuối thì mở cửa sổ A
+BossPhase,BS-1-P2-LOI-NUA,ClosingAttackSetID,scrapmaw_p2_close,PROPOSED,GD-148. Đòn khép
 TradeSession,c1,SessionDuration,300,REFERENCE,
 TradeSession,c1,ArrivalWindowEnd,225,REFERENCE,
 TradeSession,c1,LateOrderAcceptanceCutoff,270,PROPOSED,

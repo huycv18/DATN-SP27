@@ -43,7 +43,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 - `KnockbackForce` là vận tốc đẩy u/s, giữ trong `KnockbackDuration` giây. FieldRegistry đang ghi đơn vị "engine force", bản web và bộ số này dùng u/s.
 - `Cooldown` tính từ lúc hết pha Hồi. Ba đòn của Scrapmaw để trống `Cooldown`: nhịp ra đòn theo `BossPhase.AttackInterval`, tính từ đầu đòn này tới đầu đòn sau, phòng phóng điện theo `BossPhase.BaitInterval`.
 - `DetectionRadius`, `DetectionAngle`, `GroupFleeEnabled` chỉ nằm ở `CreatureStats.csv`.
-- Bộ đòn mới của Scrapmaw (GD-148) nằm ở các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1` (số neo còn lại) và `BS-1-P2-LOI` của `ThamSoDon.csv`. Cột thêm ngoài FieldRegistry: `FollowUpAttackSetID` (đòn nối, đánh hết theo thứ tự), `ClosingAttackSetID` (đòn khép sau cửa sổ A). Sát thương chỉ ở `AttackPattern.csv`. Mã chưa đọc các dòng này, bản web chạy `BS-1-P1`, `BS-1-P2` tới khi Dev chuyển. Kiểm số bằng `sim/scrapmaw.mjs`.
+- Bộ đòn mới của Scrapmaw (GD-148) nằm ở các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1` (số neo còn lại) `BS-1-P2-LOI`, `BS-1-P2-LOI-NUA` (lõi còn từ nửa trở xuống), `BS-1-XT` (độ bền xúc tu) và `BS-1-LOI-NAC` (cửa sổ, nấc rạn) của `ThamSoDon.csv`. Cột thêm ngoài FieldRegistry: `CrackStages` (số nấc rạn của lõi), `FollowUpAttackSetID` (đòn nối, đánh hết theo thứ tự), `ClosingAttackSetID` (đòn khép sau cửa sổ A). Sát thương chỉ ở `AttackPattern.csv`. Mã chưa đọc các dòng này, bản web chạy `BS-1-P1`, `BS-1-P2` tới khi Dev chuyển. Kiểm số bằng `sim/scrapmaw.mjs`.
 - Sát thương hai đòn boss cũ có ở cả `AttackPattern.csv` và `ThamSoDon.csv` (sim đọc). Đổi thì đổi cả hai.
 
 ## Trước khi nhập vào Master Config
