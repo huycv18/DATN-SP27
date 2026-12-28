@@ -36,6 +36,7 @@ export const PHONG = 'Montserrat, "Segoe UI", system-ui, sans-serif'; // file �
 
 // Chữ và nền vẽ thẳng lên canvas. Giá trị giữ đúng như đang vẽ, giao diện mới gộp dần với MAU.
 export const MAU_CANVAS = {
+  canhDon: '#F0A21E',             // càng và râu Sting Krill vàng cam khi ra đòn, theo tấm đánh cũ của Art
   chu: '#FFFFFF',                 // chữ trắng trên cảnh
   vienChu: '#18181C',             // viền chữ trên cảnh
   vienChuDam: 'rgba(0,0,0,0.75)', // viền chữ của HUD bản đồ (tools/ve.mjs)

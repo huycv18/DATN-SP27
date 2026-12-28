@@ -1172,41 +1172,12 @@
   "DL-G01_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G01_drift.webp",
+   "khop": "sinh-vat/DL-G01.json",
    "pxPerU": 216,
    "anchorUp": 64,
    "base": {
     "r": 0.4
    }
-  },
-  "DL-G01_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G01_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 64,
-   "base": {
-    "r": 0.4
-   },
-   "state": "alert"
-  },
-  "DL-G01_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G01_flee.webp",
-   "pxPerU": 216,
-   "anchorUp": 64,
-   "base": {
-    "r": 0.4
-   },
-   "state": "flee"
-  },
-  "DL-G01_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G01_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 64,
-   "base": {
-    "r": 0.4
-   },
-   "state": "stasis"
   },
   "DL-G01_dead": {
    "type": "sprite",
@@ -1270,51 +1241,12 @@
   "DL-G04_drift": {
    "type": "sprite",
    "file": "tam-concept/C/DL-G04_drift.webp",
+   "khop": "sinh-vat/DL-G04.json",
    "pxPerU": 216,
    "anchorUp": 54,
    "base": {
     "r": 0.35
    }
-  },
-  "DL-G04_alert": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G04_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 54,
-   "base": {
-    "r": 0.35
-   },
-   "state": "alert"
-  },
-  "DL-G04_flee": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G04_alert.webp",
-   "pxPerU": 216,
-   "anchorUp": 54,
-   "base": {
-    "r": 0.35
-   },
-   "state": "flee"
-  },
-  "DL-G04_attack": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G04_attack.webp",
-   "pxPerU": 216,
-   "anchorUp": 54,
-   "base": {
-    "r": 0.35
-   },
-   "state": "attack"
-  },
-  "DL-G04_stasis": {
-   "type": "sprite",
-   "file": "tam-concept/C/DL-G04_stasis.webp",
-   "pxPerU": 216,
-   "anchorUp": 54,
-   "base": {
-    "r": 0.35
-   },
-   "state": "stasis"
   },
   "DL-G04_dead": {
    "type": "sprite",
@@ -35838,8 +35770,8 @@
   "nen-mo-dau": "tam-concept/nen/nen-home.webp",
   "nen-home-viet": "tam-concept/nen/nen-home-viet.webp",
   "nen-home-niamh": "tam-concept/nen/nen-home-niamh.webp",
-  "nen-home-mei": "tam-concept/nen/nen-home-mei.webp",
   "nen-home-jonas": "tam-concept/nen/nen-home-jonas.webp",
+  "nen-home-mei": "tam-concept/nen/nen-home-mei.webp",
   "tram:hong": "ui/tranh/tram-hong.webp",
   "tram:da-sua": "ui/tranh/tram-da-sua.webp",
   "map:nen": "ui/tranh/map-khong-chu.webp",
@@ -39259,6 +39191,8 @@
   "dau:tram-muc-tieu": "ui/dau/tram-muc-tieu.webp",
   "dau:map-minh-viet": "ui/dau/map-minh-viet.webp",
   "dau:map-minh-niamh": "ui/dau/map-minh-niamh.webp",
+  "dau:map-minh-jonas": "ui/dau/map-minh-jonas.webp",
+  "dau:map-minh-mei": "ui/dau/map-minh-mei.webp",
   "dau:map-huong": "ui/dau/map-huong.webp",
   "dau:map-nha": "ui/dau/map-nha.webp",
   "dau:map-cua": "ui/dau/map-cua.webp",
@@ -39284,8 +39218,6 @@
   "dau:map-ngach-9-dong": "ui/dau/map-ngach-9-dong.webp",
   "dau:map-ngach-10": "ui/dau/map-ngach-10.webp",
   "dau:map-ngach-10-dong": "ui/dau/map-ngach-10-dong.webp",
-  "dau:map-minh-jonas": "ui/dau/map-minh-jonas.webp",
-  "dau:map-minh-mei": "ui/dau/map-minh-mei.webp",
   "dau:suong-nen": "ui/dau/suong-nen.webp",
   "dau:suong-cum": "ui/dau/suong-cum.webp",
   "dau:suong-mep": "ui/dau/suong-mep.webp"

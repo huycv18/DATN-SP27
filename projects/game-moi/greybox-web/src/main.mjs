@@ -128,7 +128,8 @@ async function main() {
       else quaHome.then(() => getJson('anh/icon.json')).then(datIcon).catch((err) => console.warn(err.message)); // bản đóng gói để riêng, Home không dùng icon
       napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung);
       coBang();
-      return images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') }); // bến Ember là chỗ ra ngoài đầu tiên
+      const khop = Object.values(table.images ?? {}).filter((e) => typeof e.khop === 'string'); // bảng khớp của sinh vật cắt bộ phận
+      return Promise.all(khop.map((e) => getJson(`anh/${e.khop}`).then((b) => { e.khop = b; }, (err) => console.warn(err.message)))).then(() => images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') })); // bến Ember là chỗ ra ngoài đầu tiên
     })
     .catch((err) => { hongBang = true; coBang(); console.warn(`anh/bang-anh.json không đọc được, vẽ khối: ${err.message}`); });
   const loading = napHinh();

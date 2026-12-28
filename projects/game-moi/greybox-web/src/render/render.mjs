@@ -37,6 +37,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
+import { createKhop, dangKhop, DANG } from './khop.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
@@ -236,7 +237,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     } else if (entry) {
       picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
-      const hinh = toi && nap ? daToi(entry.img) : entry.img;
+      let hinh = toi && nap ? daToi(entry.img) : entry.img;
+      if (song?.khop) ({ img: hinh, box: picture } = khopVe.khung(entry, song.khop.ma, song.khop.dang, song.khop.pha, picture));
+      if (song?.khop) box = union(block, picture);
       if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
     }
@@ -301,6 +304,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const riengCu = new Map(); // mã -> số lệch riêng, khỏi băm lại mỗi khung
   const rieng = (ma) => riengCu.get(ma) ?? (riengCu.set(ma, lech(ma)), riengCu.get(ma));
   const huongCu = new Map(); // id con vật -> đang lật hay không
+  const khopVe = createKhop(makeCanvas);
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
@@ -725,7 +729,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     // Một con: trôi theo lớp môi trường, cộng nét riêng của loài, khựng lúc vừa trúng đòn, duỗi về phía luồng lúc bị kéo.
     const nhipCon = (cr, tuTrung) => {
       const troi = dapDenh.cua(cr.speciesId, cr.id, cr.x, cr.z, time, { te: cr.state === 'stasis', nhanh: 0.5 + (0.5 * cr.hp) / cr.maxHp, mat: cr.faceDeg });
-      const n = nhipLoai(cr, troi.t, giamChuyenDong(), dapDenh.hoSo(cr.speciesId)?.WingSquash);
+      const rig = !!khopCua(cr); // có khớp thì cánh tự đập, thôi co ngang cả tấm
+      const n = nhipLoai(cr, troi.t, giamChuyenDong(), rig ? 0 : dapDenh.hoSo(cr.speciesId)?.WingSquash);
       const co = 0.88 + 0.24 * rieng(cr.id); // đàn có con to con nhỏ, va chạm giữ nguyên
       // Chúc đầu theo hướng đang bơi trên màn. Hình gốc quay trái, lật rồi thì quay phải nên góc đổi dấu.
       const mat = (cr.faceDeg * Math.PI) / 180;
@@ -751,6 +756,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         ra.sy *= 0.94;
       }
       return ra;
+    };
+    // Con đã cắt bộ phận (bang-anh.json có "khop" ở tấm nghỉ) thì ảnh ghép lo mọi dáng còn sống.
+    const khopCua = (cr) => {
+      if (cr.part || !DANG[cr.speciesId] || cr.hp <= 0) return null;
+      const e = findImage([cr.id, cr.speciesId], { id: cr.id });
+      return e?.khop ? e : null;
     };
     // Lật theo hướng nhìn trên màn (hình gốc quay sang trái), có khoảng lì để không lật qua lật lại.
     const songOf = (cr, dang) => {
@@ -783,9 +794,18 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const poly = around(cr.x, cr.z, cr.radius);
       const h = creatureHeight(cr) + FLY;
       const dang = poseOf(cr, keys);
+      const rig = khopCua(cr);
+      const song = songOf(cr, dang);
+      if (rig) {
+        const tu = time - mauCu.get(cr.id).luc;
+        const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);
+        const { giay, motLan } = DANG[cr.speciesId][d];
+        // Giảm chuyển động thì đứng ở khung đầu của dáng. Trúng đòn đếm từ lúc trúng, không theo đồng hồ chung.
+        song.khop = { ma: cr.speciesId, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id) };
+      }
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: dang,
-        song: songOf(cr, dang),
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: rig ? null : dang,
+        song,
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, look.draw) : look.draw;

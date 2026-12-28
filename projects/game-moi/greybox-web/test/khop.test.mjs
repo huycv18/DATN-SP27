@@ -1,0 +1,85 @@
+// Sinh vật cắt bộ phận có khớp (GD-149).
+import { readFileSync, existsSync } from 'node:fs';
+import { test, assert } from './khung.mjs';
+import { DANG, LE, SO_KHUNG, createKhop, dangKhop, ghepKhop, gocKhung } from '../src/render/khop.mjs';
+import { readImage } from '../src/render/anh.mjs';
+
+const WEB = new URL('../', import.meta.url);
+const doc = (f) => JSON.parse(readFileSync(new URL(f, WEB), 'utf8'));
+const BANG = doc('anh/bang-anh.json').images;
+const rigCua = (ma) => doc(`anh/${BANG[`${ma}_drift`].khop}`);
+const ctxGia = () => {
+  const ra = [];
+  const c = new Proxy({}, { get: (_, ten) => (...a) => ra.push([ten, ...a]), set: () => true });
+  return { c, ra };
+};
+
+test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch góc an toàn của Art không quá 8 độ', () => {
+  for (const [ma, ds] of Object.entries(DANG)) {
+    const rig = rigCua(ma);
+    assert.ok(existsSync(new URL(`anh/${rig.anh}`, WEB)), rig.anh);
+    const bp = new Map(rig.boPhan.map((b) => [b.ten, b]));
+    for (const [dang, d] of Object.entries(ds)) {
+      for (let i = 0; i < SO_KHUNG; i++) {
+        for (const [ten, [goc, co]] of Object.entries(gocKhung(d, i))) {
+          const b = bp.get(ten);
+          assert.ok(b, `${ma} ${dang}: không có ${ten}`);
+          assert.ok(goc >= b.goc[0] - 8 && goc <= b.goc[1] + 8, `${ma} ${dang} ${ten}: ${goc}`);
+          assert.ok(co >= 0.42 - 1e-9 && co <= 1 + 1e-9, `${ma} ${dang} ${ten}: co ${co}`);
+        }
+      }
+    }
+  }
+});
+
+test('khớp: khung 0 là dáng mốc đầu, góc 0 thì ráp đúng chỗ theo thứ tự z', () => {
+  assert.deepEqual(gocKhung(DANG['DL-G01'].troi, 0).canhTruocP, [-22, 0.52, 0, 0]);
+  const rig = rigCua('DL-G01');
+  const { c, ra } = ctxGia();
+  ghepKhop(c, rig, 'anh', {});
+  assert.ok(ra.filter((x) => x[0] === 'rotate').every((x) => Math.abs(x[1]) === 0));
+  const ve = ra.filter((x) => x[0] === 'drawImage');
+  assert.deepEqual(ve.map((x) => x.slice(2)), [...rig.boPhan].sort((a, b) => a.z - b.z).map((b) => [...b.o, ...b.dat, b.o[2], b.o[3]]));
+});
+
+test('khớp: mỗi khung ghép một lần, khung vẽ nới đều để hình không xê', () => {
+  const rig = rigCua('DL-G01');
+  let dung = 0;
+  const khop = createKhop((w, h) => { dung += 1; return { width: w, height: h, getContext: () => ctxGia().c }; });
+  const entry = { khop: rig, khopAnh: 'anh', pxPerU: 216 };
+  const box = { x0: 10, y0: 20, x1: 154, y1: 148 };
+  const a = khop.khung(entry, 'DL-G01', 'troi', 0, box);
+  assert.equal(khop.khung(entry, 'DL-G01', 'troi', 1, box).img, a.img);
+  assert.equal(dung, 1);
+  assert.deepEqual([a.img.width, a.img.height], [144 + 2 * LE, 128 + 2 * LE]);
+  assert.deepEqual(a.box, { x0: 10 - LE, y0: 20 - LE, x1: 154 + LE, y1: 148 + LE });
+  for (let i = 0; i < 3 * SO_KHUNG; i++) khop.khung(entry, 'DL-G01', 'troi', i / SO_KHUNG, box);
+  assert.equal(dung, SO_KHUNG);
+});
+
+test('khớp: dáng theo trạng thái, bảng hình mang ảnh gom theo tấm nghỉ', () => {
+  assert.deepEqual(['drift', 'alert', 'flee', 'held', 'stasis'].map((s) => dangKhop('DL-G01', s, false)), ['troi', 'canhGiac', 'hoang', 'hoang', 'te']);
+  assert.equal(dangKhop('DL-G01', 'drift', true), 'trung');
+  assert.equal(dangKhop('DL-G01', 'stasis', true), 'te');
+  assert.deepEqual(['telegraph', 'active', 'recover'].map((p) => dangKhop('DL-G04', 'attack', false, p)), ['bao', 'danh', 'canhGiac']);
+  assert.equal(dangKhop('DL-G01', 'attack', false, 'telegraph'), 'canhGiac', 'con không có dáng đòn');
+  const raw = { ...BANG['DL-G01_drift'], khop: rigCua('DL-G01') };
+  assert.equal(readImage(raw).files.khopAnh, 'sinh-vat/DL-G01.webp');
+  assert.deepEqual(Object.keys(readImage(BANG['DL-G01_drift']).files), ['file'], 'chưa thay bảng thì là hình tĩnh');
+});
+
+test('khớp: khung đã ghép không quá trần bộ nhớ, ảnh viền vẽ trước, đòn đổi màu càng', () => {
+  const tao = (w, h) => ({ width: w, height: h, getContext: () => ctxGia().c });
+  const khop = createKhop(tao, 3 * (144 + 2 * LE) * (128 + 2 * LE) * 4);
+  const entry = { khop: rigCua('DL-G01'), khopAnh: 'anh', pxPerU: 216 };
+  const box = { x0: 0, y0: 0, x1: 144, y1: 128 };
+  const dau = khop.khung(entry, 'DL-G01', 'troi', 0, box).img;
+  for (let i = 1; i < 5; i++) khop.khung(entry, 'DL-G01', 'troi', (i + 0.5) / SO_KHUNG, box); // giữa khung, khỏi lệch vì số thực
+  assert.notEqual(khop.khung(entry, 'DL-G01', 'troi', 0, box).img, dau, 'khung cũ nhất đã bị bỏ');
+  const rig = rigCua('DL-G04');
+  const { c, ra } = ctxGia();
+  ghepKhop(c, rig, 'anh', {}, { vien: 'vien', nhuom: (b) => (b.ten === 'cangGan' ? 'cam' : null) });
+  const ve = ra.filter((x) => x[0] === 'drawImage').map((x) => x[1]);
+  const n = rig.boPhan.filter((b) => !b.an).length;
+  assert.deepEqual([ve.length, ve.slice(0, n).every((x) => x === 'vien'), ve.slice(n).filter((x) => x === 'cam').length], [2 * n, true, 1]);
+});

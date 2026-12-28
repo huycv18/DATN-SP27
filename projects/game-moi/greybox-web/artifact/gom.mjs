@@ -47,6 +47,8 @@ const nhung = (f) => {
   return `data:image/webp;base64,${b.toString('base64')}`;
 };
 const bang = JSON.parse(doc(WEB, 'anh/bang-anh.json'));
+// Bảng khớp của sinh vật cắt bộ phận nhét thẳng vào bảng hình, ảnh gom đi theo như mọi hình trong bảng.
+for (const e of Object.values(bang.images)) if (typeof e.khop === 'string') e.khop = JSON.parse(doc(WEB, 'anh', e.khop));
 const khungCss = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => !k.startsWith('dau:')).map(([k, f]) => [k, nhung(f)]));
 // Hình canvas cần: dấu trên bản đồ, thanh kiên nhẫn, thanh dọc ở cảng.
 bang.giaoDien = Object.fromEntries(Object.entries(bang.giaoDien).filter(([k]) => /^(dau:|kien-nhan-|doc-|huy-hieu-canh-bao$|khung-phu-nho$)/.test(k)).map(([k, f]) => [k, nhung(f)]));

@@ -29,7 +29,8 @@ const muonHinh = (entry) => (entry.type === 'room' ? Object.defineProperty({ ...
 
 export function readImage(raw) {
   if (!raw || !TYPES.includes(raw.type)) return null;
-  const files = raw.type === 'block' ? { top: raw.top, side: raw.side } : { file: raw.file };
+  const khop = raw.khop?.anh ? raw.khop : null; // bộ phận có khớp (khop.mjs), main.mjs đã thay đường dẫn bằng bảng
+  const files = raw.type === 'block' ? { top: raw.top, side: raw.side } : { file: raw.file, ...(khop && { khopAnh: khop.anh }), ...(khop?.vien && { khopVien: khop.vien }) };
   if (!Object.values(files).every(safeFile)) return null;
   // Biến thể theo ô của khối: mỗi dòng { top, side, weight }, mặt thiếu thì dùng hình gốc.
   const cells = [];
@@ -48,6 +49,7 @@ export function readImage(raw) {
     edge: raw.edge ?? null,
     state: raw.state ?? null,
     asIs: raw.asIs === true, // lớp sâu không lọc màu thêm
+    ...(khop && { khop }),
   };
   const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
   if (row.type === 'room') {
