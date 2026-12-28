@@ -1,6 +1,6 @@
 """Tờ bốn góc của Jonas, Mei (hai bộ đồ) và tờ so cỡ bốn nhân vật chính, cùng khuôn turnaround-viet-v3.
 python -X utf8 -I ghep_mei_jonas.py <ảnh sinh ra> <JONAS|MEI> <trong|ngoài> <ra.png>
-python -X utf8 -I ghep_mei_jonas.py bon <ra.png>"""
+python -X utf8 -I ghep_mei_jonas.py bon|bong <ra.png>   bong là bản tô đen"""
 import sys
 from pathlib import Path
 
@@ -13,7 +13,7 @@ sys.path.insert(0, str(O.parents[1] / "nguoi"))
 from ghep_xoay import tach  # noqa: E402
 
 sys.path.insert(0, str(O))
-from thay_lua import NGUOI, ra as anh_bay  # noqa: E402
+from thay_lua import NGUOI, la_nen, ra as anh_bay  # noqa: E402
 
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
@@ -70,8 +70,33 @@ def to_goc(nguon, ten, bo, ra):
     to.save(ra)
 
 
-def bon(ra):
-    """Ba hàng: đồ trong trạm, đồ ngoài vũ trụ đứng yên, đồ ngoài vũ trụ bay."""
+def bo_lua(im):
+    """Bỏ luồng lửa khỏi người đã tách nền, để bóng đen chỉ còn dáng người và bình."""
+    nen = Image.new("RGB", (im.width + 20, im.height + 20), NEN)
+    nen.paste(im, (10, 10), im)
+    a = np.asarray(im).copy()
+    a[la_nen(nen, ())[10:-10, 10:-10], 3] = 0
+    lab, n = ndimage.label(a[..., 3] > 60)
+    a[lab != 1 + np.argmax(ndimage.sum(a[..., 3] > 60, lab, range(1, n + 1))), 3] = 0
+    return Image.fromarray(a)
+
+
+def va_lo(im, khe):
+    """Vá khe hẹp, lỗ nhỏ và phần kính mũ bị tách nhầm thành nền, giữ khoảng hở giữa tay và thân."""
+    a = np.asarray(im).copy()
+    m = np.pad(a[..., 3] > 100, 8)
+    m = (ndimage.binary_closing(m, iterations=khe) | m if khe else m)[8:-8, 8:-8]
+    lab, n = ndimage.label(ndimage.binary_fill_holes(m) & ~m)
+    for i, o in enumerate(ndimage.find_objects(lab), 1):
+        lo = lab == i
+        if lo.sum() < 400 or o[0].stop < im.height * .2:
+            m |= lo
+    a[..., 3] = np.maximum(a[..., 3], m * 255)
+    return Image.fromarray(a)
+
+
+def bon(ra, bong=False):
+    """Ba hàng: đồ trong trạm, đồ ngoài vũ trụ đứng yên, đồ ngoài vũ trụ bay. bong: tô đen cả tờ, bỏ lửa."""
     W, x4 = 1920, (420, 920, 1270, 1640)
     ten = ("JONAS", "VIỆT", "NIAMH", "MEI")
     lay = lambda p: goc(O / p, None, 2)
@@ -86,11 +111,13 @@ def bon(ra):
     H = 740
     to = Image.new("RGB", (W, 110 + H * 3 + 30), NEN)
     d = ImageDraw.Draw(to)
-    d.text((40, 30), "BỐN NHÂN VẬT CHÍNH", font=font(40), fill=CHU)
+    d.text((40, 30), "BỐN NHÂN VẬT CHÍNH" + (", BÓNG DÁNG" if bong else ""), font=font(40), fill=CHU)
     for h, (nhan, nguoi, lo) in enumerate(hang):
         day = 110 + H * h + H - 50
         d.text((40, day - 640), nhan, font=font(24), fill=CHU)
         for x, t, (im, f) in zip(x4, ten, nguoi):
+            if bong:
+                im = den(va_lo(bo_lua(im) if lo else im, 3 * lo), im.height)
             to_ = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
             # hàng bay: canh giữa theo chiều dọc
             dat(to, to_, x, day - (max(0, 600 - to_.height) // 2 if lo else 0))
@@ -99,4 +126,4 @@ def bon(ra):
     to.save(ra)
 
 
-bon(sys.argv[2]) if sys.argv[1] == "bon" else to_goc(*sys.argv[1:])
+bon(sys.argv[2], sys.argv[1] == "bong") if sys.argv[1] in ("bon", "bong") else to_goc(*sys.argv[1:])

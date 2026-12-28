@@ -8,7 +8,7 @@ from PIL import Image
 C = Path(__file__).resolve().parents[1] / "C"
 OUT = Path(__file__).resolve().parent / "img"
 
-# Chỉ ảnh đã duyệt (xem art/production/DECISIONS.md). Thêm ảnh mới vào đây sau khi người dùng duyệt.
+# Ảnh đã duyệt, tờ bóng dáng còn chờ duyệt có nhãn trên trang (xem art/production/DECISIONS.md). Thêm ảnh mới vào đây sau khi người dùng duyệt.
 DUYET = [
     "05-nhan-vat/style-ref-anime/dan-4-pc-v6-1.png",
     "05-nhan-vat/v6-k08/do-tram-v2-1.png",
@@ -24,6 +24,10 @@ DUYET = [
     "07-driftlife-boss/scrapmaw/scrapmaw-v4-1.png",
     "11-vu-khi-trang-bi/v6-k16/to1-v4-1.png",
     "11-vu-khi-trang-bi/v6-k16/to2-v4-1.png",
+    "16-concept-art-v2/nhan-vat/chinh/bon-nhan-vat-chinh-v15.png",
+    "16-concept-art-v2/nhan-vat/chinh/bon-nhan-vat-chinh-bong-v1.png",
+    "16-concept-art-v2/nhan-vat/chinh/jonas-hai-bo-v6.png",
+    "16-concept-art-v2/nhan-vat/chinh/mei-hai-bo-v11.png",
 ]
 
 OUT.mkdir(exist_ok=True)
