@@ -38,6 +38,7 @@ import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
 import { createKhop, dangKhop, dangTrum, DANG } from './khop.mjs';
+import { DON_TAY, daiTay, daiTrongPhong, veTay } from './tay.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
@@ -803,6 +804,20 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const diem = cr.part && cam.toScreen(cho?.x ?? cr.x, cho?.z ?? cr.z, cho?.h ?? 0.8);
       return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: (cr.part ? 0.25 : 0.5) * sangLen, tai: diem && { ...diem, r: 90 * cam.scale() }, vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
     };
+    // Tay vươn theo vệt của đòn Đâm càng và Quật xúc tu. Chỉ về phía sau màn thì vẽ dưới thân.
+    const tayCua = (cam, cr) => {
+      const don = cr.attack;
+      const dai = don ? daiTay(don) : 0;
+      const [ong, dau] = dai ? [findImage(['BS-1:tay']), findImage(['BS-1:' + DON_TAY[don.name]])] : [];
+      if (!ong?.img || !dau?.img) return null;
+      const run = don.phase === 'telegraph' && !giamChuyenDong() ? Math.sin(time * 40) * 0.05 : 0;
+      const goc = (don.dirDeg * Math.PI) / 180;
+      const diem = (d, ngang) => cam.toScreen(cr.x + Math.cos(goc) * d - Math.sin(goc) * ngang, cr.z + Math.sin(goc) * d + Math.cos(goc) * ngang, 0.6);
+      const a = diem(0.8, 0);
+      const phong = ctx.map.zones?.find((v) => cr.x >= v.minX && cr.x <= v.maxX && cr.z >= v.minZ && cr.z <= v.maxZ);
+      const b = diem(Math.max(0.8, daiTrongPhong(dai, phong, cr.x, cr.z, goc)), run);
+      return { sau: b.y < a.y, ve: () => veTay(g, a, b, 0.9 * PX_PER_U * cam.scale(), ong.img, dau.img) };
+    };
     const addCreature = (cr) => {
       const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
       const poly = around(cr.x, cr.z, cr.radius);
@@ -836,7 +851,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         song,
         lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
-      const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, look.draw) : look.draw;
+      const tay = cr.part === 'body' && look.image ? tayCua(cam, cr) : null;
+      const veThan = tay ? () => { if (tay.sau) tay.ve(); look.draw(); if (!tay.sau) tay.ve(); } : look.draw;
+      const than = cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan) : look.draw;
       add(poly, h, look.image ? () => { than(); drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true });
     };
 

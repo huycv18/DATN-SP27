@@ -1377,6 +1377,24 @@
    },
    "state": "broken"
   },
+  "BS-1_tay": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
+  },
+  "BS-1_tay-dut": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay-dut.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
+  },
+  "BS-1_tay-mong": {
+   "type": "sprite",
+   "file": "sinh-vat/BS-1-tay-mong.webp",
+   "pxPerU": 108,
+   "anchorUp": 48
+  },
   "BS-1_NEO-S": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_NEO-S.webp",
@@ -34474,6 +34492,15 @@
    "CORE_phong",
    "CORE_phong_charge",
    "CORE_phong_fire"
+  ],
+  "BS-1:tay": [
+   "BS-1_tay"
+  ],
+  "BS-1:tay-dut": [
+   "BS-1_tay-dut"
+  ],
+  "BS-1:tay-mong": [
+   "BS-1_tay-mong"
   ],
   "BS-1:NEO-N": [
    "BS-1_NEO-N",
