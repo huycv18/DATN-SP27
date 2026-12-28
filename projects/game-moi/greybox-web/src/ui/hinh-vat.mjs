@@ -23,19 +23,27 @@ export function napHinhVat(icons = {}, tenCua = () => null, loai = {}, bac = () 
   for (const ma of Object.keys(file)) anhVat(ma); // tải trước, đồ rơi ra là có hình ngay
 }
 
+// Bộ hình nhẹ (GD-151): tre(file) hứa ra data URI khi hình nằm trong gói, null thì lấy file thường. Gói tải hỏng cũng lấy file thường.
+let tre = () => null;
+const tuGoi = (f) => tre(f)?.catch(() => duong(f));
+const ganHinh = (e, f) => { const h = tuGoi(f); if (h) h.then((u) => { e.src = u; }); else e.src = duong(f); return e; };
+
 /** Tranh khoang và chân dung cho các màn. */
-export function napHinhMan(pictures = {}, khoang = {}, vung = []) {
+export function napHinhMan(pictures = {}, khoang = {}, vung = [], lay = () => null) {
   khoangTram = khoang;
   vungMap = vung;
-  man = Object.fromEntries(Object.entries(pictures).map(([k, f]) => [k, duong(f)]));
+  tre = lay;
+  man = pictures;
 }
+/** Địa chỉ hình của một khóa, để chờ tải trước. Không có thì null. */
+export const srcMan = (khoa) => Promise.resolve(man[khoa] ? tuGoi(man[khoa]) ?? duong(man[khoa]) : null);
 /** khoa thử lần lượt, null khi không có hình nào. */
 export function hinhMan(khoa, lop) {
   const f = [khoa].flat().map((k) => man[k]).find(Boolean);
   if (!f) return null;
   const e = document.createElement('img');
-  Object.assign(e, { src: f, alt: '', className: lop, draggable: false });
-  return e;
+  Object.assign(e, { alt: '', className: lop, draggable: false });
+  return ganHinh(e, f);
 }
 /** Tranh nền phủ cả màn, nằm sau mọi panel. viTri: object-position của Art, giữ phần chính khi khung đổi tỷ lệ. */
 export function nenTranh(khoa, viTri) {
@@ -51,7 +59,7 @@ export const cacVung = () => vungMap;
 export function anhMan(khoa) {
   const f = man[khoa];
   if (!f || typeof Image === 'undefined') return null;
-  if (!anh.has(f)) anh.set(f, Object.assign(new Image(), { src: f }));
+  if (!anh.has(f)) anh.set(f, ganHinh(new Image(), f));
   const e = anh.get(f);
   return e.complete && e.naturalWidth ? e : null;
 }

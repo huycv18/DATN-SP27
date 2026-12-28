@@ -1,7 +1,7 @@
 // Icon tra theo tên trên màn, và chuyển động bằng code của Driftlife.
 import { test, assert, docJson } from './khung.mjs';
 import { existsSync } from 'node:fs';
-import { napHinhVat, maTheoTen, hinhMa, hinhVat, hinhHaiBac } from '../src/ui/hinh-vat.mjs';
+import { napHinhVat, maTheoTen, hinhMa, hinhVat, hinhHaiBac, napHinhMan, hinhMan, srcMan } from '../src/ui/hinh-vat.mjs';
 import { nhipLoai, NONG, dauDungCu } from '../src/render/dung-cu.mjs';
 
 test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng món', () => {
@@ -139,4 +139,15 @@ test('đầu nòng: số khớp bảng của Art, tia ra ở trước mặt và 
   });
   assert.ok(phai[0] > 60 && Math.abs(phai[0] + trai[0]) < 0.01, `${phai} ${trai}`);
   assert.ok(phai[1] > 0 && Math.abs(phai[1] - trai[1]) < 0.01, 'nòng chúc xuống ở cả hai bên');
+});
+
+test('bộ hình nhẹ: tranh màn lấy từ gói, ngoài gói hay gói hỏng thì lấy file thường (GD-151)', async () => {
+  const cu = globalThis.document;
+  globalThis.document = { createElement: () => ({}) };
+  try {
+    napHinhMan({ a: 'ui/a.webp', b: 'ui/b.webp', c: 'ui/c.webp' }, {}, [], (f) => (f === 'ui/a.webp' ? Promise.resolve('data:A') : f === 'ui/b.webp' ? Promise.reject(new Error('mạng')) : null));
+    const ra = [hinhMan('a'), hinhMan('b'), hinhMan('c')];
+    assert.deepEqual(await Promise.all(['a', 'b', 'c', 'khong-co'].map(srcMan)), ['data:A', 'anh/ui/b.webp', 'anh/ui/c.webp', null]);
+    assert.deepEqual(ra.map((e) => e.src), ['data:A', 'anh/ui/b.webp', 'anh/ui/c.webp']);
+  } finally { globalThis.document = cu; napHinhMan(); }
 });

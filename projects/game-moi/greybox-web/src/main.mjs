@@ -15,7 +15,7 @@ import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
 import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, napCaiDat, dieuKhienCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
-import { napHinhVat, napHinhMan, hinhMan } from './ui/hinh-vat.mjs';
+import { napHinhVat, napHinhMan, srcMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { taoCham, laManCham } from './ui/cham.mjs';
 import { hutCua, HUT_TAY } from './gear/hut.mjs';
@@ -141,7 +141,7 @@ async function main() {
       const datIcon = (icons) => napHinhVat(icons, (ma) => nang(ma) ?? nameOf(ctx, ma), LOAI, (ma) => ctx.game?.equipment?.[ma] ?? 1);
       if (table.icons) datIcon(table.icons);
       else quaHome.then(() => getJson('anh/icon.json')).then(datIcon).catch((err) => console.warn(err.message)); // bản đóng gói để riêng, Home không dùng icon
-      napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung);
+      napHinhMan({ ...table.giaoDien, ...table.pictures }, table.khoang, table.vung, nho.lay);
       coBang();
       const khop = Object.values(table.images ?? {}).filter((e) => typeof e.khop === 'string'); // bảng khớp của sinh vật cắt bộ phận
       return Promise.all(khop.map((e) => getJson(`anh/${e.khop}`).then((b) => { e.khop = b; }, (err) => console.warn(err.message)))).then(() => images.load(table, { canNgay: (ten) => ten.startsWith('BEN-') })); // bến Ember là chỗ ra ngoài đầu tiên
@@ -170,7 +170,7 @@ async function main() {
   else {
     // shortcut: chỉ chờ phòng ngủ, nơi luôn dậy. Phòng khác nạp khi bước vào, có phủ tối che.
     const xong = new Set();
-    splash.theo('home', bangDoc.then(() => Promise.all(['nen-mo-dau', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei', 'the-tram', ...NHAN_VAT.map(([id]) => `dung-${id}`)].map((k) => { const h = hinhMan(k); return h && taiHinh(h.src); }))));
+    splash.theo('home', bangDoc.then(() => Promise.all(['nen-mo-dau', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei', 'the-tram', ...NHAN_VAT.map(([id]) => `dung-${id}`)].map((k) => srcMan(k).then((s) => s && taiHinh(s))))));
     splash.hoi('tram', () => {
       if (hongBang) return 1;
       const ds = images.all(`tram:${canhDau()[0]}`);
@@ -373,6 +373,7 @@ async function main() {
     const duNguoi = ctx.render.nguoi2d?.napDu(undefined, laCham ? [nhanVat()] : undefined).catch((err) => console.warn(err.message)); // máy có card thì đây là hình dự phòng
     if (GOI_CANH) await toiDa(layGoi(nho.co ? 'nho/ben' : 'canh/BEN-EMBER').catch(() => {}));
     moCong();
+    if (nho.co) for (const g of ['nho/nguoi-tram', 'nho/tranh-man']) layGoi(g).catch(() => {}); // chân dung và tranh màn, mở màn nào cũng có ngay
     await Promise.all([loading, duNguoi]);
     if (GOI_CANH) layGoi(nho.co ? 'nho/ngoai-khu' : 'canh/mon').catch(() => {}); // gói to nhất, sau cùng
   });

@@ -165,8 +165,9 @@ html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" c
 const canTai = file.filter((p) => p.startsWith('src/')).filter((p) => !p.includes('do-toc-do'));
 const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin
 const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
+// Máy chạm lấy tranh Home từ gói hình nhẹ nên không xin trước file của bản PC.
 for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
-html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}">`).join('\n')}\n</head>`);
+html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}" media="not all and (hover: none) and (pointer: coarse)">`).join('\n')}\n</head>`);
 html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; let n = 0; for (const l of ds) l.onload = l.onerror = () => NOVENT_TAI((++n / ds.length) * ${PHAN.ma / TONG}); })()</script>\n<div id="loi" hidden></div>`);
 ghi('index.html', html);
 
