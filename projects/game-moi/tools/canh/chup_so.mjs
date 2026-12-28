@@ -1,16 +1,16 @@
 // Chụp C2 và KH05 đã sửa ngay trong bản web để so với bản dựng lại từ gói Unity (ART-84, dung_lai.py đọc kết quả).
-//   node tools/canh/chup_so.mjs <thư mục ra>
+//   node tools/canh/chup_so.mjs <thư mục ra> [thư mục anh khác, ví dụ bộ hình nhẹ của điện thoại]
 // Mỗi nơi hai ảnh: -hinh là chỉ các lớp hình (ctx.render.anhSang = false), -game là đủ ánh sáng. Kèm <nơi>.json ghi camera.
 // Bật giảm chuyển động: khung 0, không chớp, nên hai bên cùng một trạng thái. Không người, không quái, không đồ nhặt, không HUD.
 // Riêng C2: mười khung đầu có người đứng trong phòng (t.cua) để game chọn đúng bộ vách, rồi mới bỏ người.
 import { createServer } from 'node:http';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { freemem } from 'node:os';
 import { join } from 'node:path';
 import { moEdge } from '../am-thanh/edge.mjs';
 import { handle } from '../../greybox-web/phuc-vu.mjs';
 
-const ra = process.argv[2];
+const [, , ra, anhKhac] = process.argv;
 if (!ra) throw new Error('dùng: chup_so.mjs <thư mục ra>');
 if (freemem() < 2e9) { console.log(`RAM trống ${(freemem() / 1e9).toFixed(1)} GB, chờ`); process.exit(2); }
 mkdirSync(ra, { recursive: true });
@@ -30,7 +30,13 @@ const VAO = {
     Object.assign(c.player, p); Object.assign(c.camera, p); __t.cam = p; __t.cua = 10; return JSON.stringify(c.map.zones.map((z) => [z.id, z.minX, z.maxX, z.minZ, z.maxZ])); })()`,
 };
 const NONG = "(await import('/greybox-web/src/render/nong.mjs')).nong";
-const may = createServer(handle);
+const may = createServer((q, s) => {
+  const ten = decodeURIComponent(/^\/greybox-web\/anh\/([^?]+)/.exec(q.url)?.[1] ?? '');
+  const f = anhKhac && ten && !ten.includes('..') && join(anhKhac, ten);
+  if (!f || !existsSync(f)) return handle(q, s);
+  s.writeHead(200, { 'content-type': f.endsWith('.json') ? 'application/json; charset=utf-8' : f.endsWith('.png') ? 'image/png' : 'image/webp' });
+  return s.end(readFileSync(f));
+});
 await new Promise((ok) => { may.listen(0, '127.0.0.1', ok); });
 let e;
 let ma = 0;
