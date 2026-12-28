@@ -41,18 +41,14 @@ CON = {
                  bu=[(466, 480), (468, 472), (492, 460), (516, 451), (545, 451), (545, 480), (500, 492), (470, 492)], xoa=[[(464, 462), (494, 452), (496, 480), (468, 484)], [(514, 444), (544, 444), (546, 470), (518, 472)]],
                  vien=[[(460, 477), (472, 469), (484, 463), (497, 456), (515, 452), (530, 450), (545, 450), (556, 453)], [(556, 453), (562, 470), (570, 489), (580, 508), (601, 520), (620, 539), (628, 552), (629, 564)]]),
         ]),
-    "DL-G02": dict(tranh="16-concept-art-v2/driftlife/chinh/v2/skitter-ray-thuong.png", muc="#101C3C", net=5, cu="tam-concept/C/DL-G02_drift.webp", neo=(154, 130), dat=(61, 7, 217), vien=("#C5DFF6", 2.5), boPhan=[
-        dict(ten="ngon", bo=1, cha="duoi4", chong=1, xoay=(1040, 106), goc=(-40, 40), giu=[(1008, 108), (1035, 88), (1046, 50), (1068, 25), (1090, 55), (1100, 12), (1218, 0), (1218, 14), (1152, 84), (1135, 104), (1066, 110), (1030, 134), (1012, 128)]),
-        dict(ten="duoi4", bo=1, cha="duoi3", chong=1, xoay=(928, 184), goc=(-30, 30), giu=[(884, 178), (920, 155), (980, 125), (1040, 88), (1066, 90), (1062, 112), (1000, 152), (945, 194), (908, 232), (886, 222)]),
-        dict(ten="duoi3", bo=1, cha="duoi2", chong=1, xoay=(826, 274), goc=(-26, 26), giu=[(778, 262), (810, 228), (860, 185), (920, 150), (950, 146), (962, 176), (905, 236), (860, 292), (832, 336), (790, 322)]),
-        dict(ten="duoi2", bo=1, cha="duoi1", chong=1, xoay=(738, 398), goc=(-22, 22), giu=[(672, 396), (700, 358), (740, 308), (790, 246), (834, 220), (870, 250), (866, 286), (815, 366), (780, 440), (740, 460), (690, 446)]),
-        dict(ten="duoi1", cha="than", chong=1, xoay=(655, 545), goc=(-16, 16), giu=[(520, 505), (590, 470), (640, 432), (690, 370), (740, 338), (800, 368), (790, 416), (740, 506), (712, 588), (702, 640), (650, 660), (570, 630), (520, 570)]),
+    # Đuôi và hai vây là dải uốn liền: song là đường sống trên tranh từ gốc ra ngọn, nua là nửa bề ngang lấy mẫu.
+    "DL-G02": dict(tranh="16-concept-art-v2/driftlife/chinh/v2/skitter-ray-thuong.png", muc="#101C3C", net=5, cu="tam-concept/C/DL-G02_drift.webp", neo=(154, 130), dat=(61, 7, 217), vien=("#C5DFF6", 2.5), them=(520, 0), boPhan=[
         dict(ten="sungT", cha="than", chong=1, xoay=(178, 1020), goc=(-25, 25), giu=[(55, 925), (120, 925), (168, 955), (192, 1010), (192, 1070), (170, 1070), (160, 1015), (140, 988), (110, 990), (108, 1020), (130, 1050), (100, 1058), (55, 1015)]),
         dict(ten="sungP", cha="than", chong=1, xoay=(262, 1066), goc=(-25, 25), giu=[(228, 1092), (250, 1060), (300, 1026), (360, 996), (405, 996), (440, 1030), (425, 1085), (370, 1112), (305, 1104), (305, 1078), (360, 1076), (366, 1050), (340, 1042), (290, 1062), (252, 1096)]),
-        dict(ten="vayP2", bo=1, cha="vayP", chong=1, xoay=(888, 738), goc=(-28, 28), giu=[(828, 668), (880, 670), (940, 652), (1010, 622), (1125, 540), (1140, 560), (1060, 680), (940, 780), (880, 822), (846, 838), (814, 790), (812, 720)]),
-        dict(ten="vayP", cha="than", chong=1, xoay=(655, 770), goc=(-20, 20), giu=[(568, 700), (600, 660), (660, 640), (712, 640), (760, 662), (830, 672), (900, 664), (948, 700), (950, 770), (880, 824), (780, 862), (680, 892), (620, 910), (580, 880), (562, 800)]),
-        dict(ten="vayT", cha="than", chong=1, xoay=(186, 735), goc=(-24, 24), giu=[(0, 485), (24, 480), (50, 560), (100, 610), (170, 634), (232, 636), (268, 680), (276, 760), (240, 824), (196, 848), (158, 850), (110, 770), (50, 680), (0, 620)]),
-        dict(ten="than", cha=None, chong=1, xoay=(420, 760), goc=(-25, 25), giu=[(150, 628), (230, 634), (420, 583), (520, 522), (610, 462), (680, 480), (718, 570), (722, 650), (740, 700), (720, 800), (650, 900), (560, 922), (420, 965), (330, 1012), (250, 1072), (176, 1165), (150, 1165), (170, 1010), (178, 930), (160, 850), (120, 780), (110, 690)]),
+        dict(ten="than", cha=None, chong=1, xoay=(420, 760), goc=(-25, 25), giu=[(246, 620), (420, 575), (520, 515), (585, 474), (712, 560), (700, 640), (654, 650), (654, 905), (560, 930), (420, 975), (330, 1022), (250, 1080), (176, 1165), (150, 1165), (170, 1010), (178, 930), (165, 860), (246, 830)]),
+        dict(ten="duoiDai", cha="than", xoay=(640, 585), goc=(-28, 28), doan=8, dai=dict(song=[(640, 585), (668, 520), (700, 452), (745, 380), (797, 305), (858, 236), (930, 180), (1000, 133), (1050, 96), (1105, 58), (1160, 30), (1214, 3)], nua=122, dau=30), giu=[(470, 505), (600, 460), (690, 366), (850, 186), (1000, 88), (1090, 0), (1218, 0), (1218, 110), (1060, 134), (900, 262), (800, 424), (730, 560), (706, 625), (690, 660), (560, 640)]),
+        dict(ten="vayTDai", lat=[3, 8], cha="than", xoay=(240, 738), goc=(-26, 26), doan=5, dai=dict(song=[(240, 738), (175, 728), (112, 690), (62, 622), (34, 550), (22, 484)], nua=118, dau=40), giu=[(0, 478), (40, 478), (80, 590), (170, 634), (310, 630), (310, 870), (150, 858), (60, 712), (0, 610)]),
+        dict(ten="vayPDai", cha="than", xoay=(640, 772), goc=(-22, 22), doan=6, dai=dict(song=[(640, 772), (740, 762), (840, 745), (930, 712), (1010, 660), (1075, 602), (1130, 546)], nua=136, dau=40), giu=[(560, 642), (715, 640), (820, 672), (950, 648), (1132, 538), (1146, 562), (1050, 706), (900, 826), (700, 896), (560, 930)]),
     ]),
     "DL-G04": dict(tranh="16-concept-art-v2/driftlife/chinh/v2/sting-krill-thuong.png", muc="#1D1440", net=6, cu="tam-concept/C/DL-G04_drift.webp", neo=(66, 54), dat=(26.5, 33.5, 83), vien=("#F1D2FF", 1.9), no=5, boPhan=[
         dict(ten="rauT", cha="dau", chong=1, xoay=(505, 222), goc=(-18, 18), giu=[(470, 218), (500, 196), (560, 148), (700, 68), (900, 0), (1260, 0), (1260, 40), (1100, 22), (900, 48), (700, 124), (560, 220), (490, 275)]),
@@ -74,7 +70,7 @@ CON = {
     ]),
     # Đầu lấy từ dáng nghỉ, thân lấy từ dáng duỗi thẳng (bi-bat) để uốn được hai chiều. Khớp ở bảng là lúc duỗi thẳng, `nghi` là góc của dáng nghỉ cuộn chữ S.
     "DL-G05": dict(tranh="16-concept-art-v2/driftlife/chinh/v2/arc-eel-thuong.png", muc="#141638", net=6, cu="tam-concept/C/DL-G05_drift.webp", neo=(260, 168), dat=(158, 39, 213), them=(1480, 100), boPhan=[
-        dict(ten="thanDai", cha="dau", xoay=(425, 328), goc=(-50, 50), nghi=[-4, 14, 40, 52, 50, 34, -14, -62, -70, -46], doan=10),
+        dict(ten="thanDai", cha="dau", xoay=(425, 328), goc=(-50, 50), nghi=[8, 24, 46, 54, 48, 18, -40, -72, -66, -30], doan=10),
         dict(ten="ham", cha="dau", chong=1, xoay=(318, 424), goc=(-28, 0), giu=[(36, 470), (90, 490), (180, 458), (270, 418), (330, 392), (352, 404), (346, 445), (250, 478), (120, 534), (70, 520)], bu=[(60, 478), (92, 488), (180, 456), (275, 414), (325, 396), (310, 372), (180, 410), (90, 440)], mauBu="#3A1838"),
         dict(ten="vayNguc", cha="dau", chong=1, xoay=(255, 484), goc=(-35, 35), giu=[(228, 470), (300, 462), (370, 470), (440, 542), (380, 562), (295, 548)]),
         dict(ten="dau", cha=None, chong=1, xoay=(425, 328), goc=(-30, 30), giu=[(0, 385), (55, 280), (132, 212), (165, 140), (290, 30), (480, 0), (518, 15), (470, 95), (540, 62), (605, 82), (595, 104), (520, 142), (640, 142), (655, 168), (590, 202), (500, 194), (438, 204), (446, 260), (448, 330), (444, 400), (432, 446), (370, 462), (250, 478), (190, 452), (90, 482), (46, 470)]),
@@ -142,7 +138,7 @@ CON = {
 # Dáng khác dựng lại từ cùng ảnh bộ phận: góc đứng yên của từng bộ phận. Xuất <mã>-<dáng>.json.
 THE = {
     "DL-G01": {"alert": dict(canhTruocT=24, canhTruocP=-14, canhSauT=-16, canhSauP=22, rauT=12, rauP=-8)},
-    "DL-G02": {"alert": dict(vayT=20, vayP=-16, vayP2=-28, duoi1=-6, duoi2=10, duoi3=24, duoi4=32, ngon=38)},
+    "DL-G02": {"alert": dict(vayTDai=[10, 12, 14, 12, 8], vayPDai=[-4, -8, -12, -14, -12, -8], duoiDai=[-6, 0, 10, 22, 34, 40, 38, 20])},
     "DL-G04": {"alert": dict(than=16, dau=-8, cangXa=16, cangGan=20, dot2=-10, dot3=-12, duoi=-8, canhTruoc=-24, canhSau=-26, rauT=-34, rauP=-30)},
 }
 
@@ -182,41 +178,37 @@ def dot_lap(b, co):
     ra = np.zeros((co[1], co[0], 4)); x, y = b["xoay"]; ra[y - H // 2:y - H // 2 + H, x:x + o.shape[1]] = np.dstack([o.clip(0, 255), np.full(o.shape[:2], 255.)]); return ra
 
 
-def doan(b, co):
-    """Thân cá điện: duỗi thẳng thân của dáng bị bắt thành một dải nằm ngang, thuôn dần về đuôi. Mã vẽ từng lát mỏng theo đường cong, xem uon()."""
-    n = b["doan"]; H, L, DAU = 246, 186 * b["doan"], 60; g = Image.open(C / "16-concept-art-v2/driftlife/chinh/v2/arc-eel-bi-bat.png").convert("RGBA")
-    v = np.asarray(g.transform((L + DAU, H), Image.QUAD, (930, 91, 948, 224, 118, 347, 100, 275), Image.BICUBIC), float); r = H / 2; X = np.arange(-DAU, L); t = np.clip(X / L, 0, 1); day = np.clip(1 - np.clip((t - .38) / .62, 0, 1) ** 1.6, .015, 1)
-    YY = (np.arange(H) - r + .5)[:, None] * np.ones(L + DAU); D_y = day * r * np.ones((H, 1)); o = np.dstack([nd.map_coordinates(v[..., c], [np.clip(YY / D_y * r + r - .5, 3, H - 4), np.arange(L + DAU) * np.ones((H, 1))], order=1) for c in range(4)])
-    net = np.clip(1 - (D_y - np.abs(YY)) / 8, 0, 1)[..., None]; o[..., :3] = o[..., :3] * (1 - net) + np.array((20, 22, 56.)) * net; o[..., 3] = 255 * np.clip(D_y - np.abs(YY), 0, 1)
+def dai_song(b, goc, co):
+    """Duỗi một phần của tranh dọc đường sống thành dải nằm ngang. Ghi `huong` (góc lúc rời gốc) và `nghi` (góc thêm ở mỗi khúc) để uốn lại đúng dáng tranh."""
+    from scipy.interpolate import CubicSpline
+    q = b["dai"]; P = np.array(q["song"], float); t = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; f = CubicSpline(t, P); u = np.linspace(0, t[-1], 4000); Q = f(u); s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; S = int(s_[-1]); D_ = f(u, 1); g = np.degrees(np.unwrap(np.arctan2(D_[:, 1], D_[:, 0])))
+    X = np.arange(-q["dau"], S); lay = lambda v: np.interp(X, s_, v); gx = np.radians(lay(g)); tam = np.stack([lay(Q[:, 0]), lay(Q[:, 1])]); tam[0] += np.minimum(X, 0) * np.cos(gx); tam[1] += np.minimum(X, 0) * np.sin(gx)
+    V = np.arange(-q["nua"], q["nua"]) + .5; sx = tam[0][None] - np.sin(gx)[None] * V[:, None]; sy = tam[1][None] + np.cos(gx)[None] * V[:, None]; v = goc.copy(); v[..., 3] *= mat_na((goc.shape[1], goc.shape[0]), b["giu"]); v[..., :3] *= v[..., 3:] / 255
+    o = np.dstack([nd.map_coordinates(v[..., c], [sy, sx], order=1) for c in range(4)]); o[..., :3] = np.where(o[..., 3:] > 0, o[..., :3] * 255 / np.maximum(o[..., 3:], 1e-3), 0)
+    n = b["doan"]; moc = np.interp(np.arange(n + 1) * S / n, s_, g); b["huong"] = round(float(moc[0]), 2); b["nghi"] = [round(float(x), 2) for x in np.diff(moc)]
+    ra = np.zeros((co[1], co[0], 4)); x, y = int(b["xoay"][0]) - q["dau"], int(b["xoay"][1]) - q["nua"]; h, w = min(o.shape[0], co[1] - y), min(o.shape[1], co[0] - x); assert x >= 0 and y >= 0 and w == o.shape[1] and h == o.shape[0], (b["ten"], "tràn khung"); ra[y:y + h, x:x + w] = o; return ra
+
+
+def doan(b, co, goc):
+    """Thân cá điện thành một dải nằm ngang. Đoạn sát cổ lấy từ chính tranh dáng nghỉ để liền với đầu, rồi hòa sang thân của dáng duỗi thẳng, giữ khớp hàng sọc và mép bụng. Thuôn dần về đuôi."""
+    n = b["doan"]; H, L, DAU = 246, 186 * b["doan"], 60; r = H / 2; X = np.arange(-DAU, L); Y = (np.arange(H) + .5) / H
+    # cổ: duỗi theo đường sống trên tranh dáng nghỉ
+    co_ = dict(b, dai=dict(song=[(425, 328), (490, 323), (560, 324), (620, 333), (672, 352), (715, 384)], nua=int(r), dau=DAU), doan=1, giu=[(300, 0), (900, 0), (900, 700), (560, 700), (300, 700)], xoay=(425, 328)); g1 = goc.copy(); g1[:206, 440:660, 3] = 0; cot = dai_song(co_, g1, (1100, 700)); v1 = cot[328 - int(r):328 + int(r), 425 - DAU:]; i = nd.distance_transform_edt(v1[..., 3] < 200, return_distances=False, return_indices=True); v1 = v1[i[0], i[1]]
+    # thân: duỗi dáng bị bắt, lặp tám nhịp sọc cho sọc dài bằng ở cổ
+    g = np.asarray(Image.open(C / "16-concept-art-v2/driftlife/chinh/v2/arc-eel-bi-bat.png").convert("RGBA"), float); VONG, TL, S0, X0 = 646, 1.25, 240, 884
+    cotY = lambda sx, f: ((91 + (930 - sx) * .2207) + 3) * (1 - f) + ((222 + (950 - sx) * .1506) - 3) * f  # mép trên và mép dưới của thân dáng duỗi
+    xs = np.arange(200, 960); luoi = np.linspace(0, 1, 160); doT = nd.map_coordinates(g[..., 0], [cotY(xs[None], luoi[:, None]), np.broadcast_to(xs, (160, len(xs)))], order=1); sang = doT > 170
+    mep = np.array([luoi[max((j for j in range(60, 150) if not sang[j, c] and sang[j + 1:j + 9, c].all()), default=108)] for c in range(len(xs))]); mep = nd.gaussian_filter1d(nd.median_filter(mep, 61), 20)
+    bien = .54 + (.66 - .54) * np.clip((X - 60) / 640, 0, 1)
+    def lay(sx): m = np.interp(sx, xs, mep); f = np.where(Y[:, None] < bien, Y[:, None] / bien * m, m + (Y[:, None] - bien) / (1 - bien) * (1 - m)); sx = np.broadcast_to(sx, f.shape); return np.dstack([nd.map_coordinates(g[..., c], [cotY(sx, f), sx], order=1) for c in range(3)])
+    q = (X - S0) / TL; q = np.where(q < 0, q, q % VONG); w = np.clip((q - VONG + 34) / 24, 0, 1)[None, :, None]; v2 = lay(X0 - q) * (1 - w) + lay(X0 - q + VONG) * w  # hòa ở khoảng trống giữa hai sọc
+    bung = Y[:, None] > bien; v2 = np.where(bung[..., None] & (v2.min(2) > 150)[..., None], np.minimum(v2 * (1.045, 1.075, 1.08), 250), v2)
+    k = np.clip((X - 187) / 12, 0, 1)[None, :, None]; dai1 = v1[:, :min(v1.shape[1], len(X)), :3]; dai1 = np.pad(dai1, ((0, 0), (0, len(X) - dai1.shape[1]), (0, 0)), mode="edge"); day_ = dai1 * (1 - k) + v2 * k
+    don = (X > 186) & (X < 216) & (Y[:, None] > .1) & (Y[:, None] < bien - .05) & (nd.maximum_filter(day_.min(2), 9) > 95); i = nd.distance_transform_edt(don, return_distances=False, return_indices=True); day_[don] = nd.gaussian_filter(day_[i[0], i[1]], (2, 2, 0))[don]  # mẩu sọc thừa ở chỗ hòa
+    t = np.clip(X / L, 0, 1); day = np.clip(1 - np.clip((t - .38) / .62, 0, 1) ** 1.6, .015, 1); YY = (np.arange(H) - r + .5)[:, None] * np.ones(len(X)); D_y = day * r * np.ones((H, 1))
+    o = np.dstack([nd.map_coordinates(day_[..., c], [np.clip(YY / D_y * r + r - .5, 0, H - 1), np.arange(len(X)) * np.ones((H, 1))], order=1) for c in range(3)] + [255 * np.clip(D_y - np.abs(YY), 0, 1)])
+    net = (np.clip(1 - (D_y - np.abs(YY)) / 6, 0, 1) * np.clip((X - 120) / 60, 0, 1))[..., None]; o[..., :3] = o[..., :3] * (1 - net) + np.array((20, 22, 56.)) * net
     ra = np.zeros((co[1], co[0], 4)); x, y = b["xoay"]; a, c = x - DAU, int(y - r); w = min(o.shape[1], co[0] - a); ra[c:c + H, a:a + w] = o[:, :w]; return ra
-
-
-def cung(b, co):
-    """Khúc thân uốn vòng ở sau trụ, tranh không vẽ vì bị đầu che: lấy đốt lặp uốn theo cung tròn."""
-    q = b["cung"]; t = dot_lap(dict(lap=dict(cao=80, phu=q["phu"]), xoay=(0, 40)), (200, 80))[:, :116, :3]; YY, XX = np.mgrid[:co[1], :co[0]]; dx, dy = XX - q["tam"][0], YY - q["tam"][1]; r = np.hypot(dx, dy); g = np.degrees(np.arctan2(dy, dx)) % 360; g = np.where(g < q["tu"] - 90, g + 360, g)
-    v = (r - q["R"]) / q["nua"]; o = np.dstack([nd.map_coordinates(t[..., c], [np.clip(39.5 - v * 39.5, 0, 79), (np.radians(g) * q["R"] * 80 / (2 * q["nua"])) % 116], order=1, mode="nearest") for c in range(3)])
-    toi = .62 + .38 * np.clip((v + 1) / 2, 0, 1)[..., None]; return np.dstack([o * toi, 255 * np.clip((1 - np.abs(v)) * q["nua"] + .5, 0, 1) * ((g >= q["tu"]) & (g <= q["den"]))])
-
-
-def mieng(loai, goc):
-    """Tách miệng thành họng, răng trong, vành lợi, răng ngoài theo màu kem của răng."""
-    H, W = goc.shape[:2]; m = mat_na((W, H), MIENG); c = goc[..., :3]; cx, cy = 262, 150; YY, XX = np.mgrid[:H, :W]; r = np.hypot(XX - cx, YY - cy)
-    kem = (c.min(2) > 118) & (c[..., 0] - c[..., 2] > 12) & (c[..., 1] - c[..., 2] > 4) & (c[..., 0] - c[..., 1] < 48) & (m > .5); l, n = nd.label(nd.binary_opening(kem, iterations=1)); ngoai = np.zeros((H, W), bool); trong = ngoai.copy()
-    for i in range(1, n + 1):
-        v = l == i; dt = v.sum(); y, x = nd.center_of_mass(v)
-        if dt < 18: continue
-        if np.hypot(x - cx, y - cy) > 50 or dt > 330: ngoai |= v
-        else: trong |= v
-    rang = lambda v: nd.gaussian_filter(nd.binary_dilation(nd.binary_fill_holes(v), iterations=3).astype(float), .6)
-    a_ngoai, a_trong = rang(ngoai), rang(trong); hong_ = ((c[..., 0] < 128) & (r < 78) & (m > .5)); lo = nd.binary_fill_holes(nd.binary_opening(nd.binary_closing(hong_ | nd.binary_dilation(trong, iterations=3), iterations=4), iterations=3)); q, _ = nd.label(lo); s = np.bincount(q.ravel()); s[0] = 0; lo = q == s.argmax()
-    lo |= (ngoai | nd.binary_dilation(ngoai, iterations=3)) & (r < 62)
-    if loai == "ngoai": return np.dstack([c, a_ngoai * m * 255])
-    if loai == "trong": return np.dstack([c, a_trong * 255])
-    ban = lambda chon: nd.gaussian_filter(c[tuple(nd.distance_transform_edt(~chon, return_distances=False, return_indices=True))], (3, 3, 0))
-    bo_rang = nd.binary_dilation(ngoai | trong, iterations=4)
-    if loai == "hong": to = ban(lo & ~bo_rang & (c.max(2) < 120)); w = bo_rang[..., None]; o = np.where(w, to, c) * np.clip(.55 + r / 110, .5, 1)[..., None]; return np.dstack([o, 255 * np.clip(80 - r, 0, 1) * (m > .5)])
-    hong_mau = (c[..., 0] > 135) & (c[..., 0] - c[..., 1] > 45) & (m > .5) & ~bo_rang; to = ban(hong_mau); o = np.where(bo_rang[..., None], to, c); mep = nd.binary_dilation(lo, iterations=2) & ~lo; o[mep] = (60, 30, 44)
-    return np.dstack([o, 255 * m * (1 - nd.gaussian_filter(lo.astype(float), .6))])
 
 
 def cat(k):
@@ -229,7 +221,8 @@ def cat(k):
             ra.append((b, np.asarray(im.convert("RGBa").resize(co, Image.BOX).convert("RGBA"), float))); continue
         if "cung" in b: ra.append((b, cung(b, co))); continue
         if "mieng" in b: ra.append((b, mieng(b["mieng"], goc))); continue
-        if "doan" in b: ra.append((b, doan(b, co))); continue
+        if "dai" in b: ra.append((b, dai_song(b, goc, co))); continue
+        if "doan" in b: ra.append((b, doan(b, co, goc))); continue
         if "tu" in b or "lap" in b: ra.append((b, tu_tam(b, co) if "tu" in b else dot_lap(b, co))); continue
         m = mat_na(co, b["giu"]) * (1 - truoc if not b.get("chong") else 1)
         if k.get("no") and b.get("chong"): m = nd.grey_dilation(m, k["no"] * 2 + 1)
@@ -273,7 +266,7 @@ def xuat(ma):
     to = Image.new("RGBA", (rong, (y + h + 3) // 4 * 4)); dong = []
     for z, (b, im, bx) in enumerate(manh):
         X, Y = cho[b["ten"]]; to.paste(im, (X, Y))
-        dong.append(dict(ten=b["ten"], cha=b["cha"], o=[X, Y, im.width, im.height], dat=[round(bx[0] + x0 * tl, 2), round(bx[1] + y0 * tl, 2)], xoay=trong_khung(b["xoay"]), z=z, goc=list(b["goc"]), **({"truc": b["truc"]} if "truc" in b else {}), **({"an": True} if b.get("an") else {}), **({"nghi": b["nghi"]} if "nghi" in b else {}), **({"doan": b["doan"]} if "doan" in b else {}), **({"buoc": im.width - DU} if "lap" in b else {})))
+        dong.append(dict(ten=b["ten"], cha=b["cha"], o=[X, Y, im.width, im.height], dat=[round(bx[0] + x0 * tl, 2), round(bx[1] + y0 * tl, 2)], xoay=trong_khung(b["xoay"]), z=z, goc=list(b["goc"]), **({"truc": b["truc"]} if "truc" in b else {}), **({"an": True} if b.get("an") else {}), **({"lat": b.get("lat", [6, 8])} if "doan" in b else {}), **({"huong": b["huong"]} if "huong" in b else {}), **({"nghi": b["nghi"]} if "nghi" in b else {}), **({"doan": b["doan"]} if "doan" in b else {}), **({"buoc": im.width - DU} if "lap" in b else {})))
     khung = k["khung"] if "khung" in k else Image.open(RA.parent / k["cu"]).size; RA.mkdir(exist_ok=True); to.save(RA / f"{ma}.webp", quality=92, alpha_quality=100, method=6)
     du = dict(ma=ma, anh=f"sinh-vat/{ma}.webp", pxPerU=mat, khung=dict(w=round(khung[0] * tl), h=round(khung[1] * tl), neo=[round(v * tl, 2) for v in k["neo"]]), boPhan=dong)
     if vien:  # bóng đặc nở ra một chút, cùng chỗ với ảnh gom. Vẽ hết lớp này trước rồi mới vẽ bộ phận.
@@ -282,15 +275,16 @@ def xuat(ma):
         v.save(RA / f"{ma}-vien.webp", quality=80, alpha_quality=100, method=6); du["vien"] = f"sinh-vat/{ma}-vien.webp"
     (RA / f"{ma}.json").write_text(json.dumps(du, ensure_ascii=False, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("\n   }", " }") + "\n", "utf8"); json.loads((RA / f"{ma}.json").read_text("utf8"))
     for dang, g in THE.get(ma, {}).items():
-        assert set(g) <= {b["ten"] for b in dong}; d2 = {**du, "ma": f"{ma}-{dang}", "boPhan": [{**b, **({"nghi": g[b["ten"]]} if b["ten"] in g else {})} for b in dong]}
+        assert set(g) <= {b["ten"] for b in dong}; d2 = {**du, "ma": f"{ma}-{dang}", "boPhan": [{**b, **({"nghi": [round(x + y, 2) for x, y in zip(b["nghi"], g[b["ten"]])] if "doan" in b else g[b["ten"]]} if b["ten"] in g else {})} for b in dong]}
         (RA / f"{ma}-{dang}.json").write_text(json.dumps(d2, ensure_ascii=False, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("\n   }", " }") + "\n", "utf8")
     print(ma, to.size, (RA / f"{ma}.webp").stat().st_size // 1024, "KB", len(dong), "bộ phận"); return du, to, bo, co
 
 
-def uon(b, goc, nghi=True, buoc=6, du=5):
-    """Chia dải thân thành lát dày `buoc` px, trả [(cột trái, bề rộng, x, y, góc)] trong khung của bộ phận. goc: danh sách góc của từng khớp."""
-    n = b["doan"]; x0 = b["xoay"][0] - b["dat"][0]; L = (b["o"][2] - x0) / n; g = [a + (c if nghi else 0) for a, c in zip(goc or [0] * n, b.get("nghi", [0] * n))]
-    huong = lambda s: np.radians(sum(a * min(1, max(0, (s - i * L) / L + .5)) for i, a in enumerate(g))); x, y = b["xoay"]; ra = []; q = x0; t0 = huong(0)
+def uon(b, goc, nghi=True):
+    """Chia dải thành lát rộng `buoc` px, trả [(cột trái, bề rộng, x, y, góc)] trong khung của bộ phận cha. goc: góc thêm của từng khúc.
+    Góc tại s cộng dồn dần trong từng khúc và bằng đúng `huong` ở gốc, nên gốc dải luôn liền với bộ phận cha."""
+    buoc, du = b.get("lat", (6, 8)); n = b["doan"]; x0 = b["xoay"][0] - b["dat"][0]; L = (b["o"][2] - x0) / n; g = [a + (c if nghi or "huong" in b else 0) for a, c in zip(goc or [0] * n, b.get("nghi", [0] * n))]; h0 = b.get("huong", 0)
+    huong = lambda s: np.radians(h0 + sum(a * min(1, max(0, (s - i * L) / L)) for i, a in enumerate(g))); x, y = b["xoay"]; ra = []; q = x0; t0 = np.radians(h0)
     ra.append((0, x0 + du, x - x0 * np.cos(t0), y - x0 * np.sin(t0), t0))
     while q < b["o"][2]: t = huong(q - x0 + buoc / 2); ra.append((q, min(buoc + du, b["o"][2] - q), x, y, t)); x += buoc * np.cos(t); y += buoc * np.sin(t); q += buoc
     return ra

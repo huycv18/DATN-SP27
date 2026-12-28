@@ -59,19 +59,26 @@ Ba trường thêm:
 
 | Con | Bộ phận | Ghép lại khớp tranh gốc |
 |---|---|---|
-| `DL-G02` | `than`, `vayT`, `vayP` rồi `vayP2`, đuôi `duoi1` tới `duoi4` rồi `ngon`, hai râu cuộn `sungT`, `sungP` | 96,4% |
+| `DL-G02` | `than`, hai râu cuộn `sungT`, `sungP`, ba dải uốn `duoiDai`, `vayTDai`, `vayPDai` | 88,6%, lệch ở mép vì đuôi và vây được duỗi ra rồi uốn lại |
 | `DL-G04` | `than`, `dau`, `dot2`, `dot3`, `duoi`, `quat`, hai càng `cangGan`, `cangXa`, `canhTruoc`, `canhSau`, ba chân, hai râu | 98,9% |
 | `DL-G05` | `dau`, `ham`, `vayNguc`, `thanDai` | Không đo, vì thân dựng lại từ dáng duỗi thẳng |
 
 **Lớp viền sáng (`vien`).** Skitter Ray và Sting Krill trong game có viền sáng quanh cả con. File `<mã>-vien.webp` cùng chỗ `o` với ảnh gom. Vẽ hết mọi bộ phận bằng ảnh viền trước, rồi vẽ lại mọi bộ phận bằng ảnh thường, cùng ma trận. Như vậy viền chỉ nằm ở mép ngoài, không cắt ngang thân.
 
-**Thân uốn liền (`doan`).** `thanDai` của Arc Eel là một dải nằm ngang, có 10 khớp cách đều từ `xoay` tới cuối dải. Mã vẽ từng lát đứng rộng 6 px, chồng thêm 5 px, xoay theo hướng tại chỗ đó:
+**Dải uốn liền (`doan`).** Thân Arc Eel (`thanDai`), đuôi và hai vây Skitter Ray là dải nằm ngang trong ảnh gom, gốc ở `xoay`, chia `doan` khúc đều nhau. Mã vẽ từng lát đứng, mỗi lát xoay theo hướng tại chỗ đó. Đổi so với bản 2026-12-29 sáng: góc bắt đầu từ 0 ngay tại gốc nên gốc dải luôn liền với bộ phận cha.
 
-- Hướng tại khoảng cách s = tổng của góc khớp i nhân kẹp((s - i x L) / L + 0,5, 0, 1), L là khoảng cách hai khớp.
-- Điểm kế tiếp = điểm trước + 6 px theo hướng đó. Vẽ từ đuôi về đầu.
-- `nghi` là mười góc của dáng nghỉ cuộn chữ S. Bơi thẳng thì không cộng `nghi`, chuyển giữa hai dáng thì trộn `nghi` từ 1 về 0.
-- Hàm mẫu: `uon()` và `rap()` trong `cat.py`. Một con khoảng 155 lát, giảm số lát khi con nhỏ trên màn hoặc máy yếu.
+| Trường | Nghĩa |
+|---|---|
+| `doan` | Số khúc |
+| `lat` | [bề rộng lát, phần chồng thêm], px |
+| `huong` | Góc của dải lúc rời gốc, độ. Không có thì là 0 |
+| `nghi` | Danh sách góc cộng thêm ở từng khúc để ra dáng đứng yên |
+
+- Hướng tại khoảng cách s = `huong` + tổng của (nghi i + góc động i) nhân kẹp((s - i x L) / L, 0, 1), L là chiều dài một khúc.
+- Điểm kế tiếp = điểm trước + bề rộng lát theo hướng đó. Vẽ từ ngọn về gốc. Phần trước gốc vẽ một mảnh, theo `huong`.
+- Skitter Ray luôn cộng `nghi` vì đó là dáng của tranh. Arc Eel: `nghi` là dáng cuộn chữ S, bơi thẳng thì không cộng, chuyển dáng thì trộn từ 1 về 0.
+- Hàm mẫu: `uon()` và `rap()` trong `cat.py`. Arc Eel khoảng 155 lát, Skitter Ray khoảng 130 lát, vẽ hai lần nếu có lớp viền. Giảm số lát khi con nhỏ trên màn hoặc máy yếu.
 
 Càng, đầu đỏ và điện tím lúc báo đòn là mã phủ màu, không có trong bộ phận. Vòng điện quanh Arc Eel vẫn lấy từ hiệu ứng đang có.
 
-Đầu Arc Eel lấy từ dáng nghỉ, thân từ dáng bị bắt, nên ở cổ sọc trắng không nối thẳng nhau, ở cỡ trong game khó thấy.
+Thân Arc Eel: đoạn sát cổ lấy từ chính tranh dáng nghỉ nên sọc và mép bụng liền với đầu, phần còn lại lấy từ dáng bị bắt.
