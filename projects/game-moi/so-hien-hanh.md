@@ -37,7 +37,7 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Tally ban đầu | 0 | PROPOSED | I-C1-11 |
 | Van tiết lưu | 2.000 Tally | PROTOTYPE | `config/Chapter-1-Balance-Overlay.csv` |
 | Nâng cấp Oxy, Cargo, Thruster | 930, 930, 650 Tally | REFERENCE | Như trên |
-| Giá nâng cấp vũ khí, dụng cụ | 300 đến 500 Tally tùy món | PROPOSED | `config/chuong-1/UpgradeLevel.csv` |
+| Giá nâng cấp vũ khí, dụng cụ | Mua món (bậc 0 lên 1) Thermal Cutter 150, Salvage Cutter 150, Stasis Gun 250, Plasma Rifle 350 Tally. Bậc 2: 300 đến 500 Tally tùy món | PROPOSED | `config/chuong-1/UpgradeLevel.csv` |
 | Suit cấp đầu | 600 Tally, giảm 10% Oxy mất vì đòn và hazard | PROPOSED | Như trên |
 | Giá sản phẩm chương 1 | Hàng thường 35 đến 65 Tally, hàng Driftlife 20 đến 210 | PROPOSED | `config/chuong-1/TradeProduct.csv` |
 | Vật liệu bắt buộc chương 1 | 95,8 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |

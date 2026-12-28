@@ -177,7 +177,7 @@ Ví dụ: "Tôi còn 1 kg, gặp con 3 sao nặng hơn. Tôi thả chồng phế
 
 1. 4 ô cố định suốt game: ô 1 luôn là Plasma Tether, 3 ô còn lại tự chọn vũ khí hoặc dụng cụ, không tách quota theo loại (LOCKED D-EXP-38, D-EXP-40). Không có nâng cấp số ô.
 2. Chọn Loadout ở trạm trong pha chuẩn bị. Ngoài không gian đổi ô đang cầm bằng phím 1 đến 4 hoặc bánh xe (D-pad trên tay cầm).
-3. Bộ MVP: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter (LOCKED D-C1-15). Mở dần: ban đầu Tether và Mining Drill, sau khi cứu Ingrid và có Xưởng thì Thermal Cutter và Salvage Cutter, Stasis Gun và Plasma Rifle từ Blueprint, nhiệm vụ hoặc khám phá (LOCKED D-C1-16). Containment Gun là Sau MVP. Chỉ số ở `vat-pham.md`, luật đánh ở `combat-driftlife.md`.
+3. Bộ MVP: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter (LOCKED D-C1-15). Mở dần: ban đầu Tether và Mining Drill, Thermal Cutter và Salvage Cutter mua ở thẻ Nâng cấp sau phiên bán đầu, Stasis Gun và Plasma Rifle từ Blueprint, nhiệm vụ hoặc khám phá (LOCKED D-C1-16). Containment Gun là Sau MVP. Chỉ số ở `vat-pham.md`, luật đánh ở `combat-driftlife.md`.
 4. Trang bị phụ nạp đầy đạn miễn phí đầu mỗi chuyến, hết đạn thì không dùng được, nhặt đạn trên map. Đổi ô hay đổi trang bị không tự nạp lại (LOCKED D-EXP-21). Plasma Tether không giới hạn đạn.
 5. Trang bị tìm thấy trong chuyến dùng được ngay và mang về thì sở hữu lâu dài (LOCKED D-EXP-39). Đề xuất: chỉ thành sở hữu lâu dài khi thoát thành công, thay trang bị cũ ngoài map thì quyền sở hữu món cũ vẫn ở trạm (PROPOSED, 06 mục 6).
 6. Đổi chỗ ngoài map, trang bị trùng, cấp của trang bị nhặt được, và Keep One Item có áp cho trang bị mới hay không: TBD-16.

@@ -100,7 +100,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Xưởng	- Tinh chế, chế, nâng cấp xong ngay, làm nhiều món một lần được\n- Thiếu vật liệu tinh chế mà đủ nguyên liệu thô thì xem trước cả chuỗi và xác nhận một lần\n- Khác với Fabricator ở cảng: Xưởng làm trang bị và vật liệu, Fabricator làm hàng bán		MVP
 		Shop	- Giá cố định. Linh kiện bắt buộc luôn có hàng khi truyện đã mở, không cần Hạng cảng\n- Vật tư thường giới hạn mỗi ngày trong game, cả nhóm dùng chung, sang ngày mới thì đầy lại\n- Không bán đồ hiếm, đồ boss. Không mua lại hàng của người chơi		MVP
 18	Người được cứu mở chức năng	Luật	- Người nằm trong một buồng ngủ đông còn chạy ở map nhánh. Người chơi tìm buồng và kéo về Ember\n- Cả nhóm kết thúc chuyến thì người đó tỉnh ngay trong ngày và giao việc sửa khoang của mình\n- Kéo thất bại thì buồng về chỗ cũ, không mất người\n- Người phụ trách không ăn, không ngủ, không đòi lương, không rời trạm	tram-va-cang.md mục Người được cứu và người phụ trách khoang	MVP một phần
-		Kỹ sư	- Người: Ingrid Halvorsen\n- Mở khi sửa xong khoang: Xưởng. Tinh chế, chế, nâng cấp, mở Thermal Cutter và Salvage Cutter		MVP
+		Kỹ sư	- Người: Ingrid Halvorsen\n- Mở khi sửa xong khoang: Xưởng. Tinh chế, chế, nâng cấp. Thermal Cutter và Salvage Cutter mua ở thẻ Nâng cấp sau phiên bán đầu		MVP
 		Thông dịch viên	- Người: Linh Tran\n- Mở khi sửa xong khoang: Khoang liên lạc và cảng. Shop, Giờ giao thương		MVP
 		Hoa tiêu	- Người: Rafael Ortega\n- Mở khi sửa xong khoang: Khoang dẫn đường và bến Skiff		Sau MVP
 		Nhà sinh học	- Người: Amara Okafor, tới Ember bằng xuồng Lantern\n- Mở khi sửa xong khoang: Phòng nghiên cứu và khoang sinh quyển		Sau MVP

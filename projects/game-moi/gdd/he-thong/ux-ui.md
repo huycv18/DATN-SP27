@@ -483,7 +483,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T15 | Beacon là lối thoát xa | Phát hiện Recall Beacon đầu tiên | Cột sáng, dấu trên Minimap | Giữ phím kích | Về được hoặc hủy 1 lần | D-EXP-08 |
 | T17 | Xưởng biến vật liệu thành đồ ngay | Xưởng vừa hoạt động | Một công thức đủ vật liệu | Chọn công thức, bấm Chế | Chế xong 1 món | D-ST-04 |
 | T40 | Bộ kích nguồn mở cửa khóa | Chế được Bộ kích nguồn, tới cửa khóa trong Cinder | Cửa khóa chắn lối tới khu trong | Tương tác cửa, chìa không chiếm ô Toolbelt | Cửa mở | chuong-1.md mục 1 |
-| T41 | Dụng cụ cho từng loại vật liệu | Chế xong Thermal Cutter hoặc Salvage Cutter | Node băng và xác gắn cứng trên đường | Đổi ô Toolbelt, khai thác | Khai thác 1 lần | D-EXP-13 |
+| T41 | Dụng cụ cho từng loại vật liệu | Mua xong Thermal Cutter hoặc Salvage Cutter | Node băng và xác gắn cứng trên đường | Đổi ô Toolbelt, khai thác | Khai thác 1 lần | D-EXP-13 |
 | T21 | Chọn Menu, nạp đủ nguyên liệu | Mở UI-14 lần đầu (cảng vừa sửa, pha Tối) | Đơn đầu dựng sẵn, Menu chọn sẵn | Xem Menu và cảnh báo mất, bấm Mở bán | Mở bán | D-TRADE-09, D-TRADE-11 |
 | T22 | Tàu đặt đơn, kiên nhẫn chạy từ lúc đó | Tàu đầu tiên vào dock | Bong bóng trên tàu | Chỉ nhìn | Sau 8 giây hoặc lấy hàng | D-TRADE-05 |
 | T23 | Máy tự chế, bạn lấy thành phẩm | Thành phẩm đầu tiên xong | Quầy thành phẩm sáng | Bấm Lấy | Lấy được | D-TRADE-01 |

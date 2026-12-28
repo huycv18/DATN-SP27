@@ -1,6 +1,6 @@
 STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 1	Mảnh vỏ Cradle	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Tấm vỏ lớn, Hòm kỹ thuật Seed	Ép tấm thép, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, Chế Hàng phế liệu	Hull Shard. Thường, 0,5 kg, Vành đai ngoài, MVP	MVP
-2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Nâng Cargo cấp 1, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Hàng cáp	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
+2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Hàng cáp	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
 3	Quặng sắt thiên thạch	Khoáng	Mạch quặng sắt, Kho hàng Seed gia cố	Luyện thỏi sắt, Sửa: Xưởng, Sửa: Khoang liên lạc, Chế Hàng quặng, Sửa: Cảng	Meteoric Iron Ore. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
 4	Bo mạch cháy	Linh kiện	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố, Hòm Cradle	Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng	Scorched Circuit. Ít gặp, 0,3 kg, Vành đai ngoài, MVP	MVP
 5	Băng nước đục	Băng	Tảng băng trôi	Lọc băng, Chế Hàng băng	Murky Ice. Thường, 1 kg, Vành đai ngoài, MVP	MVP
@@ -55,10 +55,10 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 54	Sản phẩm nuôi Shardbrood Hatchling	Sản phẩm nuôi	Khoang sinh quyển nuôi Mẫu sống Shardbrood Hatchling	Sản phẩm của loài (cấp mã khi làm chương)	Shardbrood Hatchling Farm Yield. Thường, kg chưa chốt, Vùng trung tâm, Sau MVP	Sau MVP
 55	Hạch thủ lĩnh Scrapmaw	Loot boss	Boss Scrapmaw	Sửa: Động cơ chính, giai đoạn 1	Scrapmaw Core. Đặc biệt, 2 kg, Vành đai ngoài, MVP	MVP
 56	Hạch Tempest Gulper	Loot boss	Boss Tempest Gulper	Dùng ở chương 2 (chỗ dùng chưa chốt)	Tempest Gulper Core. Đặc biệt, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
-57	Tấm thép nén	Vật liệu tinh chế	Ép tấm thép	Nạp Bình Oxy nhỏ, Chế Stasis Gun, Trộn Keo vá, Nâng Oxy cấp 1, Nâng Cargo cấp 1 và 2, Nâng Thruster cấp 1, Nâng Mining Drill cấp 2, Sửa: Động cơ chính, giai đoạn 1, Chế Hàng cơ khí, Chế Thermal Cutter, Chế Salvage Cutter, Nâng Thermal Cutter cấp 2, Nâng Salvage Cutter cấp 2, Nâng Suit cấp 1	Pressed Plate. Thường, 1,5 kg, Vành đai ngoài, MVP	MVP
-58	Dây dẫn bện	Vật liệu tinh chế	Bện dây dẫn	Nâng Cargo cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Cargo cấp 2, Chế Hàng điện tử, Chế Thermal Cutter, Chế Salvage Cutter, Nâng Thermal Cutter cấp 2, Nâng Stasis Gun cấp 2	Braided Conductor. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
-59	Thỏi sắt	Vật liệu tinh chế	Luyện thỏi sắt	Chế Stasis Gun, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Mining Drill cấp 3, Sửa: Động cơ chính, giai đoạn 1, Chế Plasma Rifle, Nâng Salvage Cutter cấp 2, Nâng Plasma Rifle cấp 2	Iron Ingot. Thường, 2,4 kg, Vành đai ngoài, MVP	MVP
-60	Mạch phục hồi	Vật liệu tinh chế	Phục hồi mạch	Chế Stasis Gun, Chế mạch cảm biến, Lắp Cầu chì dự phòng, Chế Kim sinh thiết, Sao bản dữ liệu, Chế Máy cắt thân tàu, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Cargo cấp 3, Chế Plasma Rifle, Nâng Stasis Gun cấp 2, Nâng Plasma Rifle cấp 2	Restored Circuit. Thường, 1 kg, Vành đai ngoài, MVP	MVP
+57	Tấm thép nén	Vật liệu tinh chế	Ép tấm thép	Nạp Bình Oxy nhỏ, Mua Stasis Gun, Trộn Keo vá, Nâng Oxy cấp 1, Nâng Cargo cấp 1 và 2, Nâng Thruster cấp 1, Nâng Mining Drill cấp 2, Sửa: Động cơ chính, giai đoạn 1, Chế Hàng cơ khí, Mua Thermal Cutter, Mua Salvage Cutter, Nâng Thermal Cutter cấp 2, Nâng Salvage Cutter cấp 2, Nâng Suit cấp 1	Pressed Plate. Thường, 1,5 kg, Vành đai ngoài, MVP	MVP
+58	Dây dẫn bện	Vật liệu tinh chế	Bện dây dẫn	Nâng Cargo cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Cargo cấp 2, Chế Hàng điện tử, Mua Thermal Cutter, Mua Salvage Cutter, Nâng Thermal Cutter cấp 2, Nâng Stasis Gun cấp 2	Braided Conductor. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
+59	Thỏi sắt	Vật liệu tinh chế	Luyện thỏi sắt	Mua Stasis Gun, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Mining Drill cấp 3, Sửa: Động cơ chính, giai đoạn 1, Mua Plasma Rifle, Nâng Salvage Cutter cấp 2, Nâng Plasma Rifle cấp 2	Iron Ingot. Thường, 2,4 kg, Vành đai ngoài, MVP	MVP
+60	Mạch phục hồi	Vật liệu tinh chế	Phục hồi mạch	Mua Stasis Gun, Chế mạch cảm biến, Lắp Cầu chì dự phòng, Chế Kim sinh thiết, Sao bản dữ liệu, Chế Máy cắt thân tàu, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Cargo cấp 3, Mua Plasma Rifle, Nâng Stasis Gun cấp 2, Nâng Plasma Rifle cấp 2	Restored Circuit. Thường, 1 kg, Vành đai ngoài, MVP	MVP
 61	Nước tinh khiết	Vật liệu tinh chế	Lọc băng	Nạp Bình Oxy nhỏ, Chế Kim sinh thiết, Nâng Oxy cấp 1, Chế Hàng nước tinh khiết, Nâng Suit cấp 1	Purified Water. Thường, 2 kg, Vành đai ngoài, MVP	MVP
 62	Tấm hợp kim chịu nhiệt	Vật liệu tinh chế	Ép tấm hợp kim chịu nhiệt	Nâng Oxy cấp 2, Nâng Cargo cấp 2, Sửa: Động cơ chính, giai đoạn 2, Chế Hàng hợp kim	Heat Alloy Plate. Hiếm, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 63	Thỏi cobalt	Vật liệu tinh chế	Luyện thỏi cobalt	Nâng Thruster cấp 2, Nâng Mining Drill cấp 3, Nâng Plasma Tether cấp 3, Sửa: Động cơ chính, giai đoạn 2	Cobalt Ingot. Hiếm, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
@@ -104,8 +104,8 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 103	Lõi dẫn hướng rời bãi vỡ	Linh kiện động cơ	Ghép Lõi dẫn hướng rời bãi vỡ	Sửa: Động cơ chính, giai đoạn 5	Exit Guide Core. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
 104	Blueprint Máy cắt thân tàu	Blueprint	Hòm ở Station Flint	Mở Chế Máy cắt thân tàu	Hull Cutter Blueprint. Hiếm, Sau MVP	Sau MVP
 105	Blueprint tiện ích cảng	Blueprint	Nhiệm vụ của Trưởng cảng	Sửa: Bến mở rộng và tiện ích cảng	Port Utility Blueprint. Hiếm, Sau MVP	Sau MVP
-106	Blueprint Stasis Gun	Blueprint	Station Cinder	Mở Chế Stasis Gun	Stasis Gun Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
-107	Blueprint Plasma Rifle	Blueprint	Station Cinder	Mở Chế Plasma Rifle	Plasma Rifle Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
+106	Blueprint Stasis Gun	Blueprint	Station Cinder	Mở Mua Stasis Gun	Stasis Gun Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
+107	Blueprint Plasma Rifle	Blueprint	Station Cinder	Mở Mua Plasma Rifle	Plasma Rifle Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
 108	Nhật ký trạm	Vật manh mối	Station Cinder	Sổ tay	Station Log. Đặc biệt, MVP	MVP
 109	Mảnh lõi dẫn đường Cinder	Vật nhiệm vụ	Station Cinder	Nộp về trạm, Sửa: Khoang dẫn đường và bến Skiff	Cinder Nav Core Fragment. Đặc biệt, kg chưa chốt, MVP	MVP
 110	Mảnh lõi dẫn đường Wick	Vật nhiệm vụ	Station Wick	Nộp về trạm	Wick Nav Core Fragment. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
@@ -130,11 +130,11 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 129	Buồng ngủ đông (có người)	Vật kéo	Station Cinder	Đưa về trạm để cứu người	Cryo Pod. Đặc biệt, Vành đai ngoài, MVP	MVP
 130	Kén thoát hiểm của Ilsume	Vật kéo	Cốt truyện chương 3	Đưa về trạm để cứu Sevra	Ilsume Escape Pod. Đặc biệt, Vùng trung tâm, Sau MVP	Sau MVP
 131	Plasma Tether	Trang bị	Có từ đầu	Vũ khí mặc định: gây damage và bắt	Plasma Tether. Mỗi người, ô 1 bắt buộc, MVP	MVP
-132	Stasis Gun	Trang bị	Blueprint Stasis Gun, Chế Stasis Gun, hoặc tìm thấy	Làm tê liệt, không sát thương	Stasis Gun. Cá nhân, MVP	MVP
-133	Plasma Rifle	Trang bị	Blueprint Plasma Rifle, Chế Plasma Rifle, hoặc tìm thấy	Vũ khí combat	Plasma Rifle. Cá nhân, MVP	MVP
+132	Stasis Gun	Trang bị	Blueprint Stasis Gun rồi Mua Stasis Gun, hoặc tìm thấy	Làm tê liệt, không sát thương	Stasis Gun. Cá nhân, MVP	MVP
+133	Plasma Rifle	Trang bị	Blueprint Plasma Rifle rồi Mua Plasma Rifle, hoặc tìm thấy	Vũ khí combat	Plasma Rifle. Cá nhân, MVP	MVP
 134	Mining Drill	Trang bị	Có từ đầu	Khai thác khoáng	Mining Drill. Cá nhân, MVP	MVP
-135	Thermal Cutter	Trang bị	Chế Thermal Cutter sau cứu Ingrid và sửa Xưởng	Khai thác băng	Thermal Cutter. Cá nhân, MVP	MVP
-136	Salvage Cutter	Trang bị	Chế Salvage Cutter sau cứu Ingrid và sửa Xưởng	Cắt xác gắn cứng, mở hòm gia cố	Salvage Cutter. Cá nhân, MVP	MVP
+135	Thermal Cutter	Trang bị	Mua Thermal Cutter sau phiên bán đầu	Khai thác băng	Thermal Cutter. Cá nhân, MVP	MVP
+136	Salvage Cutter	Trang bị	Mua Salvage Cutter sau phiên bán đầu	Cắt xác gắn cứng, mở hòm gia cố	Salvage Cutter. Cá nhân, MVP	MVP
 137	Containment Gun	Trang bị	chưa chốt	Bắt loài chuyên dụng	Containment Gun. Cá nhân, Sau MVP	Sau MVP
 138	Bộ kích nguồn	Trang bị	Chế Bộ kích nguồn	Chìa mở cửa khóa nguồn ở Cinder	Bộ kích nguồn. Chung cả nhóm, MVP	MVP
 139	Máy cắt thân tàu	Trang bị	Blueprint Máy cắt thân tàu, Chế Máy cắt thân tàu	Chìa vào Cradle Interior	Máy cắt thân tàu. Chung cả nhóm, Sau MVP	Sau MVP

@@ -275,7 +275,7 @@ flowchart TD
 | C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay. Lối vào N1, khu Ingrid (LOCKED D-C1-05) |
 | C1.3 | Một trạm khác | Tới lối vào N1 | N1 | Vật truyện của N1 hiện ra |
 | C1.4 | Người đầu tiên | Buồng của Ingrid về tới Ember | Ember | Ingrid tỉnh ngay trong ngày và giao quest sửa Xưởng KH05 (LOCKED D-ST-05) |
-| C1.5 | Xưởng sáng đèn | Xưởng KH05 Hoạt động | Ember, xưởng | Chế được Bộ kích nguồn TOL-401, mở Thermal Cutter và Salvage Cutter (LOCKED D-C1-16). Bộ kích nguồn mở khu Linh |
+| C1.5 | Xưởng sáng đèn | Xưởng KH05 Hoạt động | Ember, xưởng | Chế được Bộ kích nguồn TOL-401 (LOCKED D-C1-16). Thermal Cutter và Salvage Cutter mua sau phiên bán đầu (Lead 2026-12-28). Bộ kích nguồn mở khu Linh |
 | C1.6 | Người thứ hai | Buồng của Linh về tới Ember | Ember | Linh tỉnh ngay trong ngày và giao quest sửa KH06 và KH07 (LOCKED D-ST-05) |
 | C1.7 | Lời gọi đầu tiên | Khoang liên lạc KH06 Hoạt động và cảng KH07 Hoạt động | Ember, khoang liên lạc | Liên lạc, cảng, Shop. Phiên hướng dẫn Giờ giao thương mở được ngay trong ngày nếu đang ở pha Tối, khách là Tikko |
 | C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn đầu tiên cho Tikko | Ember, cảng | Manh mối Scrapmaw, khu Scrapmaw trong Cinder (cửa D2), van tiết lưu ở Shop, Night Expedition (LOCKED D-C1-02, 03, 07, cửa D2 LOCKED P-GDM-03) |

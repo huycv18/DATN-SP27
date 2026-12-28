@@ -39,7 +39,7 @@ function khoi(f, ten, fn) { const s = lay(f), m = s.match(new RegExp(`(^|\\n)\\d
 const o = ds => ds.length > 1 ? `"${ds.join('\n')}"` : ds[0];
 const thayO = (k, cot, moi) => { const r = new RegExp(`(\\t\\t${cot}\\t)("[^"]*"|[^\\t\\n]*)(\\t)`); if (!r.test(k)) thieu.push('ô ' + cot + ' ' + k.slice(0, 40)); return k.replace(r, (_, a, x, c) => a + moi + c); };
 const RC = 'gdd/sheet/Recipe.tsv', SV = 'gdd/sheet/Salvage.tsv', SH = 'gdd/sheet/Shop.tsv', IL = 'gdd/sheet/ITEM LIST.tsv';
-const tenRcp = { 'RCP-205': 'Chế Bộ kích nguồn', 'RCP-211': 'Chế Thermal Cutter', 'RCP-212': 'Chế Salvage Cutter', 'RCP-213': 'Chế Stasis Gun', 'RCP-214': 'Chế Plasma Rifle' };
+const tenRcp = { 'RCP-205': 'Chế Bộ kích nguồn', 'RCP-211': 'Mua Thermal Cutter', 'RCP-212': 'Mua Salvage Cutter', 'RCP-213': 'Mua Stasis Gun', 'RCP-214': 'Mua Plasma Rifle' };
 const dongVl = r => o(Object.entries(REC[r]).map(([k, n]) => `${n} x ${TEN[k]}`));
 for (const [r, t] of Object.entries(tenRcp)) khoi(RC, t, k => thayO(k, 'Ingredients', dongVl(r)));
 for (const p of B.TradeProduct) khoi(RC, 'Chế ' + p.NameKey, k => { const [[l, n]] = Object.entries(REC[p.RecipeID]); return thayO(thayO(k, 'Ingredients', SMP[l] ? `${n} x Mẫu chết ${TEN[l]} (ra hàng cấp chết) hoặc Mẫu sống ${TEN[l]} 1, 2, 3 sao (ra hàng đúng số sao)` : dongVl(p.RecipeID)), 'Output', `"1 x ${p.NameKey}\nThời gian: ${so(p.ProductionDuration)} giây (đề xuất)"`); });

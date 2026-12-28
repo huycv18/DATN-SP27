@@ -1,9 +1,9 @@
 STT	Task	Sub Task	Short Description	Ref	Phiên bản
-1	Luật chung	Cách mua	Nâng ở Xưởng, tốn vật liệu và Tally. Xác nhận là trừ một lần và có hiệu lực ngay	kinh-te-tien-trinh.md mục 2.3	MVP
+1	Luật chung	Cách mua	Nâng ở Xưởng, tốn Tally và vật liệu tinh chế. Xác nhận là trừ một lần và có hiệu lực ngay	kinh-te-tien-trinh.md mục 2.3	MVP
 		Đường thẳng	Mỗi track đi từng cấp, không chia nhánh, không phân điểm		MVP
 		Chung và riêng	Bình Oxy, Cargo, Thruster, Suit mua một lần cho cả nhóm. Vũ khí, dụng cụ và cấp của chúng là của từng người		MVP
 		Co-op	Giá không đổi theo số người. Hai người cùng nâng một dụng cụ thì trả hai lần		MVP
-		Chương 1	Mỗi track có đúng một nâng cấp đáng kể		MVP
+		Chương 1	Mỗi track có đúng một nâng cấp đáng kể, không tính mốc mua món		MVP
 		Không bắt buộc	Không nâng cấp nào là điều kiện để đánh boss, mua van hay qua chương. Chưa mua thì chương sau vẫn mua được với giá cũ		MVP
 2	Bình Oxy	Loại	Chỉ là số, dùng chung cả nhóm: ở ngoài lâu hơn và chịu được thêm đòn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
 		Cấp 1	Oxy 330 lên 450 (tham chiếu). 930 Tally (tham chiếu) và vật liệu. Chương 1		MVP
@@ -28,15 +28,19 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Cấp 2	Sức đào 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 (đề xuất). 350 Tally (đề xuất) và vật liệu. Chương 1		MVP
 		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
 8	Thermal Cutter	Loại	Dùng cho băng, của từng người. Tăng bậc khai thác thì phá được node cứng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 1	Mua món (chưa có lên bậc 1) ở thẻ Nâng cấp, sau phiên bán đầu. 150 Tally (đề xuất) và 2 Tấm thép nén, 1 Dây dẫn bện. Mua xong tự vào ô trống Toolbelt. Chương 1		MVP
 		Cấp 2	Sức cắt 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2 (đề xuất). 300 Tally (đề xuất) và 2 Tấm thép nén, 2 Dây dẫn bện. Chương 1		MVP
 		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
 9	Salvage Cutter	Loại	Dùng cho xác gắn cứng, của từng người. Tăng bậc khai thác thì tháo được xác cứng hơn	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 1	Mua món (chưa có lên bậc 1) ở thẻ Nâng cấp, sau phiên bán đầu. 150 Tally (đề xuất) và 2 Tấm thép nén, 2 Dây dẫn bện. Mua xong tự vào ô trống Toolbelt. Chương 1		MVP
 		Cấp 2	Sức cắt 10 lên 16, tầm 2 lên 2,5 u, bậc 1 lên 2, mở được Kho hàng Seed gia cố (đề xuất). 400 Tally (đề xuất) và 2 Thỏi sắt, 2 Tấm thép nén. Chương 1		MVP
 		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
 10	Stasis Gun	Loại	Chỉ là số, của từng người. Làm choáng, luôn không gây sát thương	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 1	Mua món (chưa có lên bậc 1) ở thẻ Nâng cấp, sau phiên bán đầu. Cần Blueprint Stasis Gun. 250 Tally (đề xuất) và 2 Thỏi sắt, 1 Mạch phục hồi, 1 Tấm thép nén. Mua xong tự vào ô trống Toolbelt. Chương 1		MVP
 		Cấp 2	Làm choáng 3 lên 4 giây, 6 lên 8 đạn, tầm 8 lên 9 u (đề xuất). 400 Tally (đề xuất) và 2 Mạch phục hồi, 1 Dây dẫn bện. Chương 1		MVP
 		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
 11	Plasma Rifle	Loại	Chỉ là số, của từng người. Vũ khí combat	kinh-te-tien-trinh.md mục 3.2, vat-pham.md	MVP
+		Cấp 1	Mua món (chưa có lên bậc 1) ở thẻ Nâng cấp, sau phiên bán đầu. Cần Blueprint Plasma Rifle. 350 Tally (đề xuất) và 2 Thỏi sắt, 2 Mạch phục hồi. Mua xong tự vào ô trống Toolbelt. Chương 1		MVP
 		Cấp 2	Sát thương 16 lên 20, 12 lên 15 đạn, tầm giữ 11 u (đề xuất). 500 Tally (đề xuất) và 2 Thỏi sắt, 2 Mạch phục hồi. Chương 1		MVP
 		Cấp sau	Giá và vật liệu chưa có. Sau MVP		Sau MVP
 12	Mở rộng khoang trạm	Loại	Xưởng cấp cao, khoang sinh quyển, bến mở rộng và cấp cao của các khoang khác. Nội dung và giá chưa có	kinh-te-tien-trinh.md mục 3.6, tram-va-cang.md	Sau MVP

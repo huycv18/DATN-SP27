@@ -47,7 +47,7 @@ Nút chính: Đóng.
 Vào từ: Trạm Station Ember. Ra tới: Trạm Station Ember.
 Bố cục: ux-tung-man.md, phần màn Kho."	MVP
 8	Xưởng: tinh chế và chế	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-13.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: Xưởng.
-Làm: tinh chế, chế hàng loạt, Craft Missing có xem trước cả chuỗi, chế xong ngay.
+Làm: thẻ Chế (tinh chế, vật tiêu hao, Bộ kích nguồn) chế hàng loạt, Craft Missing có xem trước cả chuỗi, chế xong ngay.
 Về: Esc.
 Ba thẻ Tinh chế, Chế, Nâng cấp.
 Craft Missing cho xem trước cả chuỗi và chọn vật liệu thay thế rồi xác nhận một lần.
@@ -56,7 +56,7 @@ Vào từ: Trạm Station Ember. Ra tới: Trạm Station Ember, Xưởng: nâng
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
 Bố cục: ux-tung-man.md, phần màn Xưởng: tinh chế và chế."	MVP
 9	Xưởng: nâng cấp	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-16.png"")"	ux-ui.md mục 2.4 và 2.5. Figma Wireframe MVP	"Ở: thẻ Nâng cấp của Xưởng.
-Làm: xem chỉ số trước và sau, vật liệu và Tally, nâng cấp có hiệu lực ngay.
+Làm: xem chỉ số trước và sau, vật liệu và Tally, gồm cả mua bốn món. Giá Tally ghi ở từng dòng, thiếu thì ghi thiếu bao nhiêu. Nâng cấp có hiệu lực ngay.
 Về: Esc hoặc đổi thẻ.
 Nút chính: Nâng cấp.
 Vào từ: Xưởng: tinh chế và chế. Ra tới: Xưởng: tinh chế và chế, Trạm Station Ember.

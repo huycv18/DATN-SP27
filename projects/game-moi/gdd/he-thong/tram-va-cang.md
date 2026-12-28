@@ -166,7 +166,7 @@ flowchart TB
 | Ngủ | Không | KH01 |
 | Xuất phát | Xem bản đồ | KH02 |
 
-Ví dụ: đang đứng ở kho, người chơi mở công thức Thermal Cutter, thấy thiếu 2 vật liệu và dòng "Chế ở Xưởng". Người chơi ghim món đó rồi ra cửa khí.
+Ví dụ: đang đứng ở kho, người chơi mở mục Thermal Cutter ở thẻ Nâng cấp, thấy thiếu 2 vật liệu và dòng "Chế ở Xưởng". Người chơi ghim món đó rồi ra cửa khí.
 
 ### A3. Sửa khoang
 
@@ -208,7 +208,7 @@ Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kế
 
 | Người | Khoang | Mở ngay khi sửa xong | Phạm vi |
 |---|---|---|---|
-| Ingrid Halvorsen, Kỹ sư | KH05 | Tinh chế, chế, nâng cấp. Mở Thermal Cutter và Salvage Cutter (LOCKED D-C1-16) | MVP |
+| Ingrid Halvorsen, Kỹ sư | KH05 | Tinh chế, chế, nâng cấp (gồm bán Thermal Cutter và Salvage Cutter sau phiên bán đầu, Lead 2026-12-28) | MVP |
 | Linh Tran, Thông dịch viên | KH06, KH07 | Shop, Giờ giao thương. Cả hai khoang xong là mốc C1.7 | MVP |
 | Rafael Ortega, Hoa tiêu | KH08, KH09 | Đọc lõi dẫn đường, Skiff tới map nhánh đã biết | Sau MVP |
 | Amara Okafor, Nhà sinh học | KH10, KH11 | Nghiên cứu mẫu, nuôi Driftlife. Mốc C3.7: cú lật Driftlife | Sau MVP |

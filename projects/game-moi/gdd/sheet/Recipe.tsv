@@ -38,31 +38,31 @@ Thời gian: tức thời"		MVP
 		Output	"1 x Bộ kích nguồn
 Thời gian: tức thời"		MVP
 		Unlock	Sau khi sửa Xưởng. Nhãn: MVP		MVP
-8	Chế Thermal Cutter	Type	Xưởng	vat-pham.md mục 2.5	MVP
+8	Mua Thermal Cutter	Type	Xưởng, thẻ Nâng cấp	vat-pham.md mục 2.5	MVP
 		Ingredients	"2 x Tấm thép nén
 1 x Dây dẫn bện"		MVP
 		Output	"1 x Thermal Cutter
 Thời gian: tức thời"		MVP
-		Unlock	Cứu Ingrid, sửa Xưởng. Nhãn: MVP		MVP
-9	Chế Salvage Cutter	Type	Xưởng	vat-pham.md mục 2.5	MVP
+		Unlock	Phiên bán đầu, 150 Tally. Nhãn: MVP		MVP
+9	Mua Salvage Cutter	Type	Xưởng, thẻ Nâng cấp	vat-pham.md mục 2.5	MVP
 		Ingredients	"2 x Tấm thép nén
 2 x Dây dẫn bện"		MVP
 		Output	"1 x Salvage Cutter
 Thời gian: tức thời"		MVP
-		Unlock	Cứu Ingrid, sửa Xưởng. Nhãn: MVP		MVP
-10	Chế Stasis Gun	Type	Xưởng	vat-pham.md mục 2.5	MVP
+		Unlock	Phiên bán đầu, 150 Tally. Nhãn: MVP		MVP
+10	Mua Stasis Gun	Type	Xưởng, thẻ Nâng cấp	vat-pham.md mục 2.5	MVP
 		Ingredients	"2 x Thỏi sắt
 1 x Mạch phục hồi
 1 x Tấm thép nén"		MVP
 		Output	"1 x Stasis Gun
 Thời gian: tức thời"		MVP
-		Unlock	Blueprint Stasis Gun (Blueprint Stasis Gun). Nhãn: MVP		MVP
-11	Chế Plasma Rifle	Type	Xưởng	vat-pham.md mục 2.5	MVP
+		Unlock	Blueprint Stasis Gun (Blueprint Stasis Gun), 250 Tally. Nhãn: MVP		MVP
+11	Mua Plasma Rifle	Type	Xưởng, thẻ Nâng cấp	vat-pham.md mục 2.5	MVP
 		Ingredients	"2 x Thỏi sắt
 2 x Mạch phục hồi"		MVP
 		Output	"1 x Plasma Rifle
 Thời gian: tức thời"		MVP
-		Unlock	Blueprint Plasma Rifle (Blueprint Plasma Rifle). Nhãn: MVP		MVP
+		Unlock	Blueprint Plasma Rifle (Blueprint Plasma Rifle), 350 Tally. Nhãn: MVP		MVP
 12	Ép tấm hợp kim chịu nhiệt	Type	Xưởng	vat-pham.md mục 2.5	Sau MVP
 		Ingredients	3 x Hợp kim nóng chảy		Sau MVP
 		Output	"1 x Tấm hợp kim chịu nhiệt

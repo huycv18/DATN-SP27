@@ -23,7 +23,7 @@ flowchart TD
   A["Tỉnh dậy, bay thử, nhặt phế liệu"] --> B["Sửa Khoang neo, Ember ngừng trôi"]
   B --> C["Vào Station Cinder, cứu Ingrid"]
   C --> D["Ingrid tỉnh trong ngày, sửa Xưởng"]
-  D --> E["Chế Bộ kích nguồn, mở Thermal Cutter và Salvage Cutter"]
+  D --> E["Chế Bộ kích nguồn"]
   E --> F["Mở khu trong của Cinder, cứu Linh"]
   F --> G["Linh tỉnh trong ngày, sửa Khoang liên lạc và Cảng"]
   G --> H["Tutorial Giờ giao thương: giao thành công đơn đầu"]
@@ -44,7 +44,7 @@ Hai nhánh sau tutorial chạy song song. Người chơi tự chọn kiếm ti�
 |---|---|---|---|
 | C1.2 | Khoang neo hoạt động | Lối vào Cinder, khu Ingrid | D-C1-05 |
 | C1.4 | Ingrid về tới Ember | Ingrid tỉnh cùng ngày, quest sửa Xưởng | D-ST-05 |
-| C1.5 | Xưởng hoạt động | Chế Bộ kích nguồn, Thermal Cutter, Salvage Cutter | D-C1-16 |
+| C1.5 | Xưởng hoạt động | Chế Bộ kích nguồn (hai máy cắt mua sau phiên bán đầu) | D-C1-16 |
 | C1.6 | Linh về tới Ember | Linh tỉnh cùng ngày, quest sửa Khoang liên lạc và Cảng | D-ST-05 |
 | C1.7 | Khoang liên lạc và Cảng hoạt động | Phiên tutorial, mở được ngay trong ngày nếu đang ở pha Tối | D-C1-04 |
 | C1.8 | Giao thành công đơn tutorial | Manh mối và khu Scrapmaw, van ở Shop, Night Expedition | D-C1-01, 02 |
@@ -71,8 +71,8 @@ Hai nhánh sau tutorial chạy song song. Người chơi tự chọn kiếm ti�
 |---|---|---|
 | Plasma Tether | Vũ khí mặc định, bắt Driftlife | Từ đầu |
 | Mining Drill | Khai thác khoáng | Từ đầu |
-| Thermal Cutter | Khai thác băng | Chế ở Xưởng sau C1.5 |
-| Salvage Cutter | Tháo xác gắn cứng | Chế ở Xưởng sau C1.5 |
+| Thermal Cutter | Khai thác băng | Mua ở thẻ Nâng cấp sau phiên bán đầu |
+| Salvage Cutter | Tháo xác gắn cứng | Mua ở thẻ Nâng cấp sau phiên bán đầu |
 | Stasis Gun | Làm choáng, không gây sát thương | Blueprint, nhiệm vụ, khám phá |
 | Plasma Rifle | Combat | Blueprint, nhiệm vụ, khám phá |
 
