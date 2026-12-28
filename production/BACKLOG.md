@@ -154,3 +154,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-147 | game-moi | Lỗi: không phá được neo thứ hai của Scrapmaw. Đề `projects/game-moi/briefs/dot57-boss-va-dien-hoat.md` | Tech Lead giao Dev | Chặn bản 131 | doing |  |
 | GD-148 | game-moi | Scrapmaw phải đe dọa: đòn với tới cả phòng, đổi nhịp theo neo. Cùng đề đợt 57 | gd-combat, Tech Lead giao Dev | Sim ba hồ sơ, GDM duyệt | doing |  |
 | GD-149 | game-moi | Diễn hoạt Scrapmaw và bốn Driftlife bằng hình cắt lớp. Cùng đề đợt 57 | Art Lead, Dev 1 | Lead xem clip Driftmoth | doing |  |
+| GD-150 | game-moi | Gắn lại xương, làm lại chuyển động bốn nhân vật 3D. Đề `projects/game-moi/briefs/dot58-xuong-va-chuyen-dong.md` | Tech Lead giao một Dev riêng, gd-character | Lead xem clip Việt | doing |  |
