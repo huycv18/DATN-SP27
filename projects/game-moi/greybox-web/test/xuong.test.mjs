@@ -201,6 +201,19 @@ test('ngoài không gian: đẩy đi thì chân thả lại sau, phanh thì châ
   assert.ok(dong(1.4, 2) > 0.02, 'dừng rồi thân còn lắc');
 });
 
+test('ngoài không gian: lơ lửng nhô lên hụp xuống 0,12 u, thân xoay chậm 4 tới 6 độ, hai chân lệch nhịp. Luồng Tether vừa bám thì người bị ghì lùi', () => {
+  const ra = bay(() => ({}), 9);
+  const bien = (ds) => (Math.max(...ds) - Math.min(...ds)) / 2;
+  gan(bien(ra.map((o) => o.cho.hong.y)), 0.12, 0.03, 'nhấp nhô');
+  const xoay = bien(ra.slice(60).map((o) => { const v = o.cho.canhTayP.clone().sub(o.cho.canhTayT); return Math.atan2(v.z, v.x); })) * (180 / Math.PI);
+  assert.ok(xoay >= 4 && xoay <= 6.5, `xoay ${xoay.toFixed(1)} độ`);
+  const chan = (ten) => ra.map((o) => o.cho[ten].x - o.cho.hong.x);
+  const [p, t] = [chan('muiChanP'), chan('muiChanT')];
+  assert.ok(bien(p) > 0.05 && bien(t) > 0.05 && bien(p.map((v, i) => v - t[i])) > 0.05, 'hai chân đung đưa lệch nhau');
+  const giu = bay((s) => ({ ma: 'TOL-601', dung: true, ngam: [1, 0], viec: { tia: s > 0.8 ? (s - 0.8) / 2 : null } }), 1.6).map((o) => o.cho.song3.x - o.cho.hong.x);
+  assert.ok(Math.min(...giu.slice(49, 62)) < giu[46] - 0.03, 'ngực lùi khi luồng bám');
+});
+
 test('ngoài không gian: đổi hướng, Dash, phanh, đổi súng liên tục mà không khớp nào nhảy tư thế. Giảm chuyển động thì chân văng ít hơn', () => {
   const S = Math.SQRT1_2;
   const lenh = (t) => { const i = Math.floor(t / 0.33) % 9; return { di: [[1, 0], [-1, 0], [0, 1], [0, 0], [S, -S], [-S, S], [0, 0], [1, 0], [0, -1]][i], phanh: i === 6, lao: i === 7 && t % 0.33 < 0.22, ma: i % 3 ? 'TOL-603' : 'TOL-601', ngam: [Math.cos(i * 2), Math.sin(i * 2)], dung: i % 2 === 0 }; };

@@ -3,11 +3,12 @@
 // thay đổi vận tốc thật của người chơi, nên đổi hướng hay ngắt lúc nào cũng liền. Việc khác (khoan, kéo, mở hòm...) theo dáng của dang.mjs.
 import { datPhu } from './xuong.mjs';
 import { lo, kep, tron, gan, lacTreo, DO } from './dong-tac.mjs';
+import { VU_KHI } from './vu-khi.mjs';
 
 const BEN = [['P', -1], ['T', 1]];
-/** Nét riêng từng người khi bay. nga: ngả theo đà (rad ở tốc độ lớn nhất), chan: chân thả lại, vang: chân văng khi đổi vận tốc, nhip: nhanh chậm chung. */
+/** Nét riêng từng người khi bay. nga: ngả theo đà (rad ở tốc độ lớn nhất), chan: chân thả lại, vang: chân văng khi đổi vận tốc, nhip: nhanh chậm chung. nhap: nhấp nhô lúc lơ lửng (u), xoay: thân xoay chậm qua lại (độ). */
 export const NET_BAY = {
-  viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, treo: { tuiHong: [2.2, 0.28, 16] } },
+  viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, nhap: 0.12, xoay: 5, treo: { tuiHong: [2.2, 0.28, 16] } },
 };
 
 export function createDongTacBay(T) {
@@ -31,8 +32,10 @@ export function createDongTacBay(T) {
   const loGoc = (ten, dich, f, z, dt) => { const a = s(ten, dich); return lo(a, a.x + gan(dich - a.x), f, z, dt); };
   let cu = null;
   let gio = 0;
+  let nhap = 0;
 
   return {
+    get nhap() { return nhap; }, // u, người đang nhô lên hay hụp xuống bao nhiêu, cho bóng dưới chân
     /** m: người dựng ở dung-da.mjs, d: dáng của dang.mjs đã làm mượt (và qua createCam().truoc khi cầm súng), viec: đang làm gì, cam: createCam() khi cầm súng 3D. */
     dat(m, d, pl, dt, { id = 'viet', yen = false, viec = {}, cam = null } = {}) {
       if (cu && dt <= 0 && cu.m === m) return;
@@ -60,32 +63,38 @@ export function createDongTacBay(T) {
       const day = [viec.gia?.x ?? 0, -(viec.gia?.z ?? 0)].map((q) => kep(q / 16, -1, 1));
       const ngam = [Math.sin(d.goc), Math.cos(d.goc)];
       const phanh = pl.mode === 'braking' && v > 0.3 ? 1 : 0;
+      const ham = lo(s('ham'), phanh, 3, 0.7, dt); // còn dư âm một nhịp sau khi đã dừng
+      const muc = cam?.muc ?? 0; // đang giơ súng
+      const xoayCham = k.xoay * DO * Math.sin(gio * 0.8) * tha * nhe * (1 - muc) * (lao ? 0 : 1);
 
       // Bắn: thân ngả ra sau rồi về, chân văng tới trễ hơn. Trúng đòn: gập bụng, bật theo hướng đòn.
       const [giat, dau] = [[0, 0], [0, 0]];
       let gapXung = 0;
+      const tia = viec.tia ?? null; // đang giữ luồng Tether: số là thanh bắt
       if (cu && !yen) {
-        if ((viec.ban ?? 9) < cu.ban) { const g = (viec.sung?.BodyTiltDeg ?? 5) * DO; giat[0] = -ngam[0] * g; giat[1] = -ngam[1] * g; }
+        if (tia !== null && cu.tia === null) { giat[0] = -ngam[0] * 0.26; giat[1] = -ngam[1] * 0.26; s('siet').v += 7; } // luồng vừa bám: vai siết lại, người bị ghì lùi
+        if ((viec.ban ?? 9) < cu.ban) { const g = Math.max(11, viec.sung?.BodyTiltDeg ?? 5) * DO; giat[0] = -ngam[0] * g; giat[1] = -ngam[1] * g; }
         if ((viec.dau ?? 9) < cu.dau) { const L = Math.hypot(viec.day?.x ?? 0, viec.day?.z ?? 0); if (L > 1e-6) { dau[0] = viec.day.x / L; dau[1] = -viec.day.z / L; } gapXung += 9; }
         if (lao && !cu.lao) gapXung += 5; // co người rồi duỗi thẳng
-        if (phanh && !cu.phanh) gapXung += 1.6;
+        if (phanh && !cu.phanh) gapXung += 4.5;
       }
 
       // Ngả của ngực, hông: vector ngang trong thế giới.
-      const troi = [0.13 * Math.sin(gio * 0.45 + 0.8) * tha * nhe, 0.13 * Math.cos(gio * 0.37) * tha * nhe];
+      const troi = [0.15 * Math.sin(gio * 0.71 + 0.8) * tha * nhe, 0.15 * Math.cos(gio * 0.53) * tha * nhe];
       const tuDo = [0, 1].map((i) => (lao ? huong[i] * 1.02 : huong[i] * nhanh * k.nga + day[i] * 0.2 + troi[i]));
       const gocNga = d.goc + d.huongNga;
-      const theoDang = [Math.sin(gocNga) * d.nga, Math.cos(gocNga) * d.nga];
+      const cang = tia === null ? 0 : 0.1 + 0.06 * Math.sin(gio * 7.85) * nhe; // giữ luồng: căng về sau, ghì theo nhịp 0,8 giây
+      const theoDang = [Math.sin(gocNga) * d.nga - ngam[0] * cang, Math.cos(gocNga) * d.nga - ngam[1] * cang];
       const dich = tuDo.map((q, i) => tron(q, theoDang[i], W));
       const f = lao ? 2.6 : 1;
       const tN = lo2('nguc', dich, [0, 1].map((i) => dv[i] * 0.22 * nhe + giat[i] * 31 + dau[i] * 5), 2 * f * n, lao ? 0.85 : 0.5, dt, 1.15);
       const tH = lo2('hong', dich.map((q) => q * 0.92), [0, 1].map((i) => -dv[i] * 0.12 * nhe + giat[i] * 9 + dau[i] * 2), 1.45 * f * n, lao ? 0.85 : 0.46, dt, 1.15);
-      const gap = lo(s('gap'), 0.05 + 0.05 * tha + phanh * 0.16 - (lao ? 0.1 : 0), 2.4, 0.5, dt) + 0.012 * Math.sin(gio * 2.1) * nhe;
+      const gap = lo(s('gap'), 0.05 + 0.05 * tha + ham * 0.3 - (lao ? 0.1 : 0), 2.4, 0.5, dt) + 0.012 * Math.sin(gio * 2.1) * nhe;
       s('gap').v += gapXung;
 
       // Hướng: hông theo súng của createCam, không súng thì trễ sau ngực rồi vượt nhẹ.
-      const matNguc = loGoc('matNguc', d.goc + (d.van ?? 0), cam ? 7 : 4.2, 0.8, dt);
-      const hongDich = cam?.hong ?? d.goc;
+      const matNguc = loGoc('matNguc', d.goc + (d.van ?? 0) + xoayCham, cam ? 7 : 4.2, 0.8, dt);
+      const hongDich = (cam?.hong ?? d.goc) + k.xoay * 1.2 * DO * Math.sin(gio * 0.8 - 0.9) * tha * nhe * (1 - muc);
       loGoc('matHong', hongDich, 2 * n, 0.52, dt);
       const lechHong = gan(loX.matHong.x - matNguc);
       if (Math.abs(lechHong) > 1.25) loX.matHong.x = matNguc + Math.sign(lechHong) * 1.25; // quay gấp thì hông bị kéo theo, không để trễ quá nửa vòng rồi lật bên
@@ -95,7 +104,12 @@ export function createDongTacBay(T) {
       const qN = nghieng(...tN).multiply(quat(0, matNguc, run));
       x.goc.position.set(0, 0, 0);
       x.hong.quaternion.copy(qH);
-      x.hong.position.set(0, cho.hong[1] - 0.5, cho.hong[2]).applyQuaternion(qH).add(V3(d.doiX ?? 0, 0.5 + d.nang, d.doiZ ?? 0));
+      x.hong.position.set(0, cho.hong[1] - 0.5, cho.hong[2]).applyQuaternion(qH).add(V3(d.doiX ?? 0, 0.5, d.doiZ ?? 0));
+      const siet = lo(s('siet'), tia === null ? 0 : 0.35, 3.2, 0.45, dt);
+      nhap = tron(k.nhap * tha * nhe * Math.sin(gio * 2.094), d.nang * m.cao, Math.max(W * 0.6, 1 - tha)); // 3 giây một nhịp
+      x.hong.position.y += nhap / m.cao;
+      x.hong.position.x -= ngam[0] * siet * 0.07;
+      x.hong.position.z -= ngam[1] * siet * 0.07;
 
       // Cột sống: chia đều góc giữa hông và ngực, cộng gập bụng.
       const lechN = qH.clone().invert().multiply(qN);
@@ -111,16 +125,16 @@ export function createDongTacBay(T) {
       x.dau.quaternion.copy(x.co.quaternion).invert().multiply(qCo);
 
       // Chân: chỗ chân trôi về so với hông. Đổi vận tốc thì chân giữ đà cũ, rồi kéo theo sau.
-      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * nhe - giat[i] * 11 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao ? 1.15 : 0.85);
+      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * (phanh ? 1.9 : 1) * nhe - giat[i] * 11 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao || ham > 0.05 ? 1.2 : 0.85);
       const [hf, hs] = [[Math.sin(matHong), Math.cos(matHong)], [Math.cos(matHong), -Math.sin(matHong)]];
       const trong = (q, h2) => q[0] * h2[0] + q[1] * h2[1];
       const [chuiH, liecH] = [trong(tH, hf), trong(tH, hs)];
       const [wf, ws] = [trong(w, hf), trong(w, hs)];
       for (const [ten, ben] of BEN) {
         const pr = ten === 'P';
-        const nhip = Math.sin(gio * (pr ? 1.31 : 1.13) + (pr ? 0 : 2.2)) * 0.13 * nhe * (0.35 + 0.65 * tha) * (lao ? 0 : 1);
+        const nhip = Math.sin(gio * (pr ? 1.57 : 1.18) + (pr ? 0 : 2.2)) * 0.24 * nhe * (0.35 + 0.65 * tha) * (lao ? 0 : 1);
         const lechC = lao ? (pr ? -0.03 : 0.03) : tron(pr ? 0.06 : -0.16, pr ? -0.62 : -0.08, tha) + nhip;
-        const goiC = lao ? 0.05 : tron(pr ? 0.42 : 0.3, pr ? 1.05 : 0.62, tha) + phanh * 0.25 + nhip * 0.6;
+        const goiC = lao ? 0.05 : tron(pr ? 0.42 : 0.3, pr ? 1.05 : 0.62, tha) + ham * 0.35 + Math.sin(gio * (pr ? 1.57 : 1.18) + (pr ? -0.9 : 1.3)) * 0.2 * tha * nhe;
         const chuiD = Math.cos(d.huongNga) * d.nga;
         const dui = lo(s(`dui${ten}`, -wf + lechC), tron(-wf + lechC, d[`hong${ten}`] + chuiD, W), (lao ? 5 : 3.4) * n, 0.75, dt); // góc đùi so với phương đứng, dương là ra sau
         const ong = lo(s(`ong${ten}`, dui + goiC), dui + tron(goiC, d[`goi${ten}`], W), (lao ? 4 : 1.75) * n * (pr ? 1 : 1.12), 0.5, dt);
@@ -136,15 +150,18 @@ export function createDongTacBay(T) {
       const t2 = lo2('tay', lao ? huong.map((q) => -q * 1.1) : huong.map((q) => -q * nhanh * 0.42), xung(-1.25).map((q, i) => q - giat[i] * 8 - dau[i] * 5), (lao ? 3.4 : 1.5) * n, 0.42, dt, 1.1);
       const [nf, ns] = [[Math.sin(matNguc), Math.cos(matNguc)], [Math.cos(matNguc), -Math.sin(matNguc)]];
       const theoD = cam ? 1 : W;
-      const xoe = lo(s('xoe', 0.5), lao ? 0.06 : 0.34 + 0.28 * tha + phanh * 0.5, 2.6, 0.6, dt);
+      const traiRanh = !!cam && !!VU_KHI[cam.ma]?.nghi.motTay && muc < 0.5; // món xách một tay thì tay trái ra giữ thăng bằng
+      const xoe = lo(s('xoe', 0.5), lao ? 0.06 : 0.34 + 0.28 * tha + ham * 0.75, 2.6, 0.6, dt);
       for (const [ten, ben] of BEN) {
         const pr = ten === 'P';
+        const theoTay = pr || !traiRanh ? theoD : W;
         const lac = Math.sin(gio * (pr ? 1.05 : 1.22) + (pr ? 1 : 3)) * 0.1 * tha * nhe;
         const vai = -trong(t2, nf) - trong(tN, nf) - (lao ? 0 : 0.32 + 0.24 * tha) + lac;
         const khuyu = lo(s(`khuyu${ten}`, -0.6), lao ? -0.06 : -0.45 - 0.45 * tha + lac, 1.9, 0.5, dt);
-        x[`baVai${ten}`].rotation.set(0, 0, ben * (0.05 * phanh + 0.02 * Math.sin(gio * 2.1) * nhe));
-        x[`canhTay${ten}`].rotation.set(tron(kep(vai, -1.5, 0.9), d[`vai${ten}`], theoD), 0, tron(ben * xoe + trong(t2, ns) * 0.35, ben * (d.dang + d[`dang${ten}`]) - (pr ? 0 : d.vao), theoD));
-        x[`cangTay${ten}`].rotation.set(Math.min(-0.03, tron(khuyu, d[`khuyu${ten}`], theoD)), 0, 0);
+        x[`baVai${ten}`].rotation.set(0, 0, ben * (0.05 * ham + 0.02 * Math.sin(gio * 2.1) * nhe + siet * 0.35), 'YXZ');
+        x[`baVai${ten}`].rotation.y = -ben * siet * 0.45;
+        x[`canhTay${ten}`].rotation.set(tron(kep(vai, -1.5, 0.9), d[`vai${ten}`], theoTay), 0, tron(ben * xoe + trong(t2, ns) * 0.35, ben * (d.dang + d[`dang${ten}`]) - (pr ? 0 : d.vao), theoTay));
+        x[`cangTay${ten}`].rotation.set(Math.min(-0.03, tron(khuyu, d[`khuyu${ten}`], theoTay)), 0, 0);
         x[`banTay${ten}`].rotation.set(cam ? 0 : 0.12 + lac, 0, cam ? 0 : -ben * 0.1);
         x[`ngon${ten}`].rotation.set(0, 0, -ben * (cam ? 1.15 : 0.3));
         x[`ngonCai${ten}`].rotation.set(cam ? -0.5 : 0, 0, 0);
@@ -161,7 +178,7 @@ export function createDongTacBay(T) {
       const { nga } = m.khop;
       nga.quaternion.copy(nghieng(...tN)).multiply(quat(0, d.goc, 0));
       nga.position.copy(m.goc.worldToLocal(x.song3.getWorldPosition(V3()))).sub(V3(cho.song3[0], cho.song3[1] - 0.5, cho.song3[2]).applyQuaternion(nga.quaternion));
-      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh };
+      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, tia };
     },
   };
 }

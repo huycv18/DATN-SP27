@@ -40,6 +40,7 @@ async function trong(id, bo) {
   const s2 = Math.SQRT1_2;
   const BAY_ = [ // lệnh: { di, phanh, lao, ngam, ma, dung, ban }
     ['Lơ lửng tay không', 4, () => ({})],
+    ['Lơ lửng cầm Tether', 3.2, () => ({ ma: 'TOL-601' })],
     ['Bay tám hướng', 6.4, (t) => { const a = (Math.floor(t / 0.8) * Math.PI) / 4; return { di: [Math.sin(a), -Math.cos(a)], ma: 'TOL-601' }; }],
     ['Thả phím, còn trôi', 1.8, () => ({ ma: 'TOL-601' })],
     ['Bay rồi phanh', 2.2, (t) => ({ di: t < 0.9 ? A : [0, 0], phanh: t >= 0.9 && t < 1.2, ma: 'TOL-601' })],
@@ -47,14 +48,15 @@ async function trong(id, bo) {
     ['Dash', 1.8, (t) => ({ di: t < 0.8 ? A : [0, 0], lao: t >= 0.4 && t < 0.62, ma: 'TOL-601' })],
     ['Ngắm quanh bằng Rifle', 3, (t) => ({ ma: 'TOL-603', dung: true, ngam: [Math.sin(t * 2.1), -Math.cos(t * 2.1)] })],
     ['Bay ngang, bắn Rifle', 2.4, (t) => ({ di: t < 1.2 ? C : [-s2, -s2], ma: 'TOL-603', dung: true, ngam: A, ban: t < 1.2 ? 0.5 : 1.7 })],
-    ['Bắn Tether', 1.6, (t) => ({ ma: 'TOL-601', dung: true, ngam: [0, -1], ban: t < 0.8 ? 0.3 : 1.1 })],
+    ['Bắn Tether, bám rồi giữ luồng', 3, (t) => ({ ma: 'TOL-601', dung: true, ngam: [0, -1], ban: 0.4, tia: t > 0.5 ? (t - 0.5) / 2.5 : undefined })],
+    ['Xách Salvage Cutter, phanh', 2, (t) => ({ di: t < 0.8 ? A : [0, 0], phanh: t >= 0.8 && t < 1.1, ma: 'TOL-606' })],
     ['Đổi ý liên tục', 2.4, (t) => [{ di: A }, { di: B }, { di: [0, -1] }, { phanh: true }, { di: C, lao: t < 1.6 }, { di: B }][Math.min(5, Math.floor(t / 0.36))]],
     ['Chậm 3 lần: đẩy đi', 0.9, () => ({ di: A, ma: 'TOL-601' }), 3],
     ['Chậm 3 lần: phanh', 0.9, (t) => ({ phanh: t < 0.3, ma: 'TOL-601', ngam: A }), 3],
     ['Chậm 3 lần: đổi hướng', 1.4, (t) => ({ di: t < 0.6 ? A : B, ma: 'TOL-601' }), 3],
     ['Chậm 3 lần: Dash', 1.2, (t) => ({ di: t < 0.5 ? B : [0, 0], lao: t >= 0.15 && t < 0.37, ma: 'TOL-601' }), 3],
     ['Chậm 3 lần: giật Rifle', 1, () => ({ ma: 'TOL-603', dung: true, ngam: A, ban: 0.25 }), 3],
-    ['Chậm 3 lần: giật Tether', 0.8, () => ({ ma: 'TOL-601', dung: true, ngam: A, ban: 0.25 }), 3],
+    ['Chậm 3 lần: Tether bám', 1, (t) => ({ ma: 'TOL-601', dung: true, ngam: A, ban: 0.15, tia: t > 0.25 ? (t - 0.25) / 2.5 : undefined }), 3],
   ];
   const DOAN = bo === 'tram' ? TRAM : BAY_;
   const GIAT = { 'TOL-601': { lui: 1.2, GunKick: 0.08, GunTime: 0.12, BodyTiltDeg: 6, BodyTime: 0.2 }, 'TOL-603': { lui: 3, GunKick: 0.19, GunTime: 0.3, BodyTiltDeg: 18, BodyTime: 0.45 } }; // RecoilProfile
@@ -90,7 +92,7 @@ async function trong(id, bo) {
     banCu = ban < 9 ? L.ban : null;
     for (const q of ['x', 'z']) gia[q] += (Math.max(-30, Math.min(30, (v[q] - cu[q]) / dt)) - gia[q]) * (1 - Math.exp(-10 * dt));
     Object.assign(pl, { vx: v.x, vz: v.z, x: pl.x + v.x * dt, z: pl.z + v.z * dt });
-    them = { tay: L.ma ? 1 : 0, haiTay: false, viec: { gia, giu: null, khoan: null, tia: null, nhat: 0, keo: false, ban, sung: R ?? null, dau: 9, dung: 0 },
+    them = { tay: L.ma ? 1 : 0, haiTay: false, viec: { gia, giu: null, khoan: null, tia: L.tia ?? null, nhat: 0, keo: false, ban, sung: R ?? null, dau: 9, dung: 0 },
       sung: L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: ban < 0.2, giat: ban < R?.GunTime ? R.GunKick * (1 - ban / R.GunTime) : 0, x: pl.faceX, z: pl.faceZ } : null };
   };
   const san = (x0, y0, w, h, cx, cy, k) => { // sàn kẻ ô 0,5 u trôi theo người, để thấy bàn chân có đứng yên không
@@ -173,7 +175,7 @@ async function trong(id, bo) {
 const may = createServer((q, s) => handle(q, s));
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 const e = await moEdge(1600, 900);
-const hetGio = setTimeout(async () => { console.error('quá 85 giây, tắt Edge'); await e.dong(); process.exit(1); }, 85000);
+const hetGio = setTimeout(async () => { console.error('quá 88 giây, tắt Edge'); await e.dong(); process.exit(1); }, 88000);
 try {
   await e.toi(`http://127.0.0.1:${may.address().port}/greybox-web/phuc-vu-trong`); // trang trống cùng gốc
   const kq = await e.chay(`(${trong})(${JSON.stringify(id)}, ${JSON.stringify(bo)})`);
