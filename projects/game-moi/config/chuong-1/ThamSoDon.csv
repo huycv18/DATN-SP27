@@ -62,6 +62,21 @@ BossPhase,BS-1-P2,TransitionDuration,2,REFERENCE,Chuyển sang pha lõi. Không 
 BossPhase,BS-1-P2,TransitionInvulnerability,2,REFERENCE,Giây miễn sát thương
 BossPhase,BS-1-P2,AvailableAttackSetID,scrapmaw_p2,REFERENCE,Bộ đòn pha lõi. combat-driftlife.md 2.12 và TBD-15
 BossPhase,BS-1-P2,MovementProfileID,BS-1-P2,PROPOSED,Di chuyển giữa hai cú lao
+BossPhase,BS-1-P1-N3,AttackInterval,3,PROPOSED,GD-148. Còn 3 neo. Giây từ đầu lượt này tới đầu lượt sau. Lượt dài hơn thì chờ xong
+BossPhase,BS-1-P1-N3,AvailableAttackSetID,scrapmaw_p1_open,PROPOSED,GD-148. Đòn mở lượt
+BossPhase,BS-1-P1-N2,AttackInterval,3.4,PROPOSED,GD-148. Còn 2 neo
+BossPhase,BS-1-P1-N2,AvailableAttackSetID,scrapmaw_p1_open,PROPOSED,GD-148. Đòn mở lượt
+BossPhase,BS-1-P1-N2,FollowUpAttackSetID,scrapmaw_p1_follow_1,PROPOSED,GD-148. Đòn nối. Đánh hết theo thứ tự
+BossPhase,BS-1-P1-N2,TransitionDuration,1.5,PROPOSED,GD-148. Neo vừa vỡ: hủy đòn đang ra và nghỉ bấy nhiêu giây
+BossPhase,BS-1-P1-N1,AttackInterval,3.8,PROPOSED,GD-148. Còn 1 neo
+BossPhase,BS-1-P1-N1,AvailableAttackSetID,scrapmaw_p1_open,PROPOSED,GD-148. Đòn mở lượt
+BossPhase,BS-1-P1-N1,FollowUpAttackSetID,scrapmaw_p1_follow_2,PROPOSED,GD-148. Đòn nối. Đánh hết theo thứ tự
+BossPhase,BS-1-P1-N1,TransitionDuration,1.5,PROPOSED,GD-148. Như trên
+BossPhase,BS-1-P2-LOI,AttackInterval,5,PROPOSED,GD-148. Pha lõi. Lượt dài hơn thì chờ xong
+BossPhase,BS-1-P2-LOI,BaitInterval,15,PROPOSED,GD-148. Thay 18 của BS-1-P2. Giây lõi năng lượng phòng nạp lại
+BossPhase,BS-1-P2-LOI,AvailableAttackSetID,scrapmaw_p2_open,PROPOSED,GD-148. Đòn mở lượt
+BossPhase,BS-1-P2-LOI,FollowUpAttackSetID,scrapmaw_p2_follow,PROPOSED,GD-148. Đòn nối. Trượt đòn cuối thì mở cửa sổ A
+BossPhase,BS-1-P2-LOI,ClosingAttackSetID,scrapmaw_p2_close,PROPOSED,GD-148. Đòn khép. Ra ngay khi cửa sổ A đóng
 TradeSession,c1,SessionDuration,300,REFERENCE,
 TradeSession,c1,ArrivalWindowEnd,225,REFERENCE,
 TradeSession,c1,LateOrderAcceptanceCutoff,270,PROPOSED,
