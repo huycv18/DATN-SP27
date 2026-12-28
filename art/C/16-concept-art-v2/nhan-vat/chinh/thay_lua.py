@@ -13,20 +13,20 @@ CAO_LUA, RONG_LUA = 165, 104  # px trên tờ bốn người, 560 px cho 1 u
 NGUOI = {
     "viet": ("viet-niamh-ngoai-v1.png", (0, 0, 860, 1016), .642, 0, ((183, 513), (531, 515)), ()),
     "niamh": ("viet-niamh-ngoai-v1.png", (860, 0, 1593, 1016), .574, 0, ((182, 497), (404, 497)), ()),
-    "jonas": ("gen/mj/jonas-b-lua-mau.png", None, .498, 21, ((245, 628), (860, 699)), ()),
-    "mei": ("mei-bay-v4.png", None, .4175, 20, ((412, 608), (750, 615)), ()),
+    "jonas": ("gen/mj/jonas-bay-co-mau.png", None, .535, 21, ((232, 655), (870, 717)), ()),
+    "mei": ("mei-bay-v5.png", None, .426, 20, ((412, 608), (750, 615)), ()),
 }
 
 
 def ra(ten):
-    return O / f"bay-{ten}-v{3 if ten == 'mei' else 1}.png"
+    return O / f"bay-{ten}-v{ {'jonas': 2, 'mei': 4}.get(ten, 1)}.png"
 
 
 def la_nen(im, moi):
     """Nền và lửa cũ: mọi điểm nối tới mép ảnh mà không cắt qua nét chàm đậm hay màu ngà của người."""
     a = np.asarray(im).astype(int)
     r, b, sang = a[..., 0], a[..., 2], a @ (.299, .587, .114)
-    lab, _ = ndimage.label((sang > 80) & (b >= r - 5))
+    lab, _ = ndimage.label(((sang > 80) & (b >= r - 5)) | ((sang > 50) & (b - r > 55)))  # vế sau: viền lửa cũ xanh đậm
     so = {lab[y, x] for x, y in ((3, 3), (im.width - 4, 3), (3, im.height - 4), (im.width - 4, im.height - 4), *moi)} - {0}
     return np.isin(lab, list(so))
 
