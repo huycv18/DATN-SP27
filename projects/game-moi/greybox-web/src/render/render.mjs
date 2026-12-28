@@ -1221,7 +1221,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const zone = ctx.map.zones?.find((v) => x >= v.minX && x <= v.maxX && z >= v.minZ && z <= v.maxZ);
     if (!zone) return;
     const satMep = (it) => { const [a, b] = tam(it); return a < zone.minX + 1.5 || b < zone.minZ + 1.5; };
-    const vach = order.slice(order.indexOf(t) + 1).filter((it) => it.sang !== 'nguoi' && (it.phong ? dungTruoc(it.poly, zone, P) : satMep(it)));
+    const vach = order.slice(order.indexOf(t) + 1).filter((it) => it.sang !== 'nguoi' && ((it.phong && dungTruoc(it.poly, zone, P)) || satMep(it)));
     for (const v of vach) order.splice(order.indexOf(v), 1);
     order.splice(order.indexOf(t), 0, ...vach);
   }
