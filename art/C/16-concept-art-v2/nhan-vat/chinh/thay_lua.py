@@ -8,19 +8,18 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 O = Path(__file__).resolve().parent
-NEN = (230, 230, 230)
 CAO_LUA, RONG_LUA = 165, 104  # px trên tờ bốn người, 560 px cho 1 u
 # tên: ảnh vào, vùng cắt, hệ số thu về tờ bốn người, góc lửa (độ, dương là ngả trái), miệng phụt, điểm mồi trong lỗ kín
 NGUOI = {
     "viet": ("viet-niamh-ngoai-v1.png", (0, 0, 860, 1016), .642, 0, ((183, 513), (531, 515)), ()),
     "niamh": ("viet-niamh-ngoai-v1.png", (860, 0, 1593, 1016), .574, 0, ((182, 497), (404, 497)), ()),
     "jonas": ("gen/mj/jonas-b-lua-mau.png", None, .498, 21, ((245, 628), (860, 699)), ()),
-    "mei": ("mei-bay-v3.png", None, .4175, 20, ((412, 608), (750, 615)), ()),
+    "mei": ("mei-bay-v4.png", None, .4175, 20, ((412, 608), (750, 615)), ()),
 }
 
 
 def ra(ten):
-    return O / f"bay-{ten}-v{2 if ten == 'mei' else 1}.png"
+    return O / f"bay-{ten}-v{3 if ten == 'mei' else 1}.png"
 
 
 def la_nen(im, moi):
@@ -82,7 +81,8 @@ def lam(ten):
     if ten == "mei":  # bướm đêm treo đè lên lửa, giữ nguyên
         yy, xx = np.ogrid[:im.height, :im.width]
         nen &= ((xx - 711) / 30) ** 2 + ((yy - 655) / 28) ** 2 > 1
-    duoi, phu = Image.new("RGB", im.size, NEN), Image.new("L", im.size)
+    mau = tuple(int(v) for v in np.median(np.asarray(im)[:40, :40].reshape(-1, 3), 0))  # nền của chính ảnh, để không lộ vệt lửa cũ
+    duoi, phu = Image.new("RGB", im.size, mau), Image.new("L", im.size)
     lua = luong_lua(CAO_LUA / f, RONG_LUA / f, goc)
     for x, y in mieng:
         cho = (x - lua.width // 2, y - lua.height // 2 - 6)

@@ -17,7 +17,7 @@ from thay_lua import NGUOI, ra as anh_bay  # noqa: E402
 
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
-HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v8.png"}
+HAI_BO = {"JONAS": "jonas-hai-bo-v5.png", "MEI": "mei-hai-bo-v9.png"}
 CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
