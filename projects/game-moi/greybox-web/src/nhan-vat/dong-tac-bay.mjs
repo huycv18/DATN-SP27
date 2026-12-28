@@ -2,7 +2,7 @@
 // Bộ đẩy đeo ở lưng nên ngực đi trước, hông theo, chân bị bỏ lại rồi văng qua. Mỗi đoạn thân là một lò xo ăn theo
 // thay đổi vận tốc thật của người chơi, nên đổi hướng hay ngắt lúc nào cũng liền. Việc khác (khoan, kéo, mở hòm...) theo dáng của dang.mjs.
 import { datPhu } from './xuong.mjs';
-import { lo, kep, tron, gan, lacTreo, DO } from './dong-tac.mjs';
+import { lo, kep, tron, gan, lacTreo, doMem, DO } from './dong-tac.mjs';
 import { VU_KHI } from './vu-khi.mjs';
 
 const BEN = [['P', -1], ['T', 1]];
@@ -10,6 +10,8 @@ const BEN = [['P', -1], ['T', 1]];
 export const NET_BAY = {
   viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, nhap: 0.12, xoay: 5, treo: { tuiHong: [2.2, 0.28, 16] } },
   niamh: { nga: 0.33, chan: 0.56, vang: 2.1, nhip: 1.12, nhap: 0.11, xoay: 6, treo: { tuiHong: [2.6, 0.28, 16] } },
+  jonas: { nga: 0.3, chan: 0.42, vang: 1.6, nhip: 0.8, nhap: 0.11, xoay: 4, gapGoi: 1.45, binh: 5 }, // chậm một nhịp, ống quần ngắn nên gối gập ít
+  mei: { nga: 0.4, chan: 0.55, vang: 2.5, nhip: 1.28, nhap: 0.12, xoay: 6 },
 };
 
 export function createDongTacBay(T, dien = null) {
@@ -146,9 +148,9 @@ export function createDongTacBay(T, dien = null) {
         const dui = lo(s(`dui${ten}`, -wf + lechC), tron(-wf + lechC, d[`hong${ten}`] + chuiD, W), (lao ? 5 : 3.4) * n, 0.75, dt); // góc đùi so với phương đứng, dương là ra sau
         const ong = lo(s(`ong${ten}`, dui + goiC), dui + tron(goiC, d[`goi${ten}`], W), (lao ? 4 : 1.75) * n * (pr ? 1 : 1.12), 0.5, dt);
         const chanW = lo(s(`ban${ten}`, ong + 0.5), ong + 0.5, 2.3 * n, 0.45, dt);
-        const goi = kep(ong - dui, 0.04, 2.05);
+        const goi = kep(ong - dui, 0.04, k.gapGoi ?? 2.05);
         x[`dui${ten}`].rotation.set(kep(dui - chuiH - gap * 0.3 - kDui, -2.1, 0.75), ben * 0.12, kep(ws * (pr ? 0.95 : 1.05) + liecH, -0.5, 0.5) + ben * (0.05 + 0.09 * tha), 'YXZ');
-        x[`ongChan${ten}`].rotation.set(goi + kGoi * (pr ? 1 : 0.8), 0, 0);
+        x[`ongChan${ten}`].rotation.set(Math.min(goi + kGoi * (pr ? 1 : 0.8), (k.gapGoi ?? 2.05) + 0.2), 0, 0);
         x[`banChan${ten}`].rotation.set(kep(chanW - ong, -0.15, 0.95), 0, 0);
         x[`muiChan${ten}`].rotation.set(kep((chanW - ong) * 0.3, -0.1, 0.35), 0, 0);
       }
@@ -174,8 +176,9 @@ export function createDongTacBay(T, dien = null) {
         x[`ngonCai${ten}`].rotation.set(cam ? -0.5 : 0, 0, 0);
       }
 
-      // Cụm bộ đẩy lắc trễ, tối đa 3 độ.
-      const l = lo2('lung', [0, 0], xung(-0.3), 3.6, 0.32, dt, 3 * DO);
+      doMem(T, s, m, { dy: cu ? (nhap - cu.nhap) / m.cao : 0, dv: [(dv[0] * hf[0] + dv[1] * hf[1]) / m.cao, (dv[0] * hs[0] + dv[1] * hs[1]) / m.cao], quay: cu && dt > 0 ? gan(matHong - cu.matHong) / dt : 0, dt, nhe });
+      // Cụm bộ đẩy lắc trễ, tối đa 3 độ, hai bình của Jonas 5 độ.
+      const l = lo2('lung', [0, 0], xung(-0.3), 3.6, 0.32, dt, (k.binh ?? 3) * DO);
       x.lung.rotation.set(trong(l, nf), 0, -trong(l, ns));
 
       dien?.datTay(m, { P: cam ? 0 : 1 }); // tay phải đang giữ súng thì để vu-khi.mjs khóa
@@ -188,7 +191,7 @@ export function createDongTacBay(T, dien = null) {
       nga.position.copy(m.goc.worldToLocal(x.song3.getWorldPosition(V3()))).sub(V3(cho.song3[0], cho.song3[1] - 0.5, cho.song3[2]).applyQuaternion(nga.quaternion));
       nga.position.x += ngam[0] * kDay;
       nga.position.z += ngam[1] * kDay;
-      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, tia };
+      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, tia, nhap, matHong };
     },
   };
 }

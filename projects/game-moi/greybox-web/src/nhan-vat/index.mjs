@@ -169,6 +169,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     get mat() { return mat; }, // vừa mất WebGL, chờ dựng lại
     chup, DANG_THANG, banTay: null, voi: null, dauNong: null, hinh: null,
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
+    hang: null, // chỗ thùng hàng đang bưng { truoc, cao }, u. null: bản khối rời, màn cảng dùng số cũ
     nhap: 0, // u, người đang nhô lên (dương) hay hụp xuống lúc lơ lửng, cho bóng dưới chân. Chỉ bản có xương
     // Trả false nếu lúc này không vẽ được.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
@@ -200,6 +201,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       if (cam3d) { camSung ??= createCam(); dang = camSung.truoc(dang, cam3d, dt); } else camSung = null;
       if (da && !dung) { dongTacBay ??= createDongTacBay(T, dien); dongTacBay.dat(lay(id, bo, true), dang, pl, dt, { id, yen, viec, cam: camSung, kenh }); }
       this.nhap = dongTacBay?.nhap ?? 0;
+      this.hang = dongTac?.hang ?? null;
       NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));

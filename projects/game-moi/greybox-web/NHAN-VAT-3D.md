@@ -128,7 +128,7 @@ Lead góp ý Việt đi bị cong lưng. Dựng model Unity thì theo số ở �
 - Dáng: nghiêng cả người từ cổ chân, đi 2 độ, chạy 5 độ. Gối chân trụ lúc giữa bước dưới 8 độ. Số riêng từng người ở `KIEU` trong `src/nhan-vat/buoc.mjs`.
 - Model không có khớp cột sống.
 
-## Bản có xương và da bám (GD-150, bước 1 đến 3: Việt, hai bộ đồ)
+## Bản có xương và da bám (GD-150: đủ bốn người, hai bộ đồ)
 
 Ai dùng bản mới theo mặc định thì có tên trong `XUONG_MAC_DINH` ở `src/nhan-vat/index.mjs`. Bỏ tên ra là người đó về bộ khớp cũ, để trống là cả nhóm về bản cũ. Xem nhanh: `?xuong=1` bật cho mọi người đã dựng, `?xuong=0` về bản cũ, hoặc đặt `greybox.ctx.render.nhanVat.xuong` khi đang chạy. Người chưa dựng thì tự dùng bản cũ.
 
@@ -136,7 +136,7 @@ Ai dùng bản mới theo mặc định thì có tên trong `XUONG_MAC_DINH` ở
 |---|---|
 | `xuong.mjs` | Bộ xương chung, 31 xương (thêm một xương cho cụm bộ đẩy, và xương cho đồ treo từng người), chỗ khớp lấy từ `so-do.mjs` của từng người. Khuỷu và gối có thêm một xương phụ xoay nửa góc để chỗ gập giữ bề dày |
 | `da.mjs` | Nối hai khối ống qua khớp thành một ống liền, chia trọng số, shader có bám xương. Hình phủ và nét mực dùng lại của `khoi.mjs` |
-| `dung-da.mjs` | Ráp cả người từ cùng các mảnh với bản cũ (`gomManh` ở `dung.mjs`). Đồ treo có xương riêng (`RIENG_DA`): hai tay áo buộc hông, đèn ngực, túi hông của Việt |
+| `dung-da.mjs` | Ráp cả người từ cùng các mảnh với bản cũ (`gomManh` ở `dung.mjs`). Đồ treo có xương riêng (`RIENG_DA`): hai tay áo buộc hông, đèn ngực, túi hông của Việt, tóc bốn đốt và hộp hông của Niamh, bụng Jonas, váy bốn xương và đuôi tóc của Mei. Jonas có khớp gối dời lên và tay áo tách khỏi khuỷu vì ống quần, ống tay ngắn |
 | `khung-chinh.mjs` | Bảng khung chính của từng động tác ở 7.1 (`KHUNG`): bấm máy, nhặt, giao, kéo cần, nói chuyện, nằm, tỉnh dậy, khoan, cắt, kéo buồng, uống Oxy, Recall, trúng đòn, ngạt, va, qua cửa khí. Phủ lên dáng đi hay dáng bay. Tay ghi bằng chỗ với tới, tính theo chiều dài cánh tay |
 | `dong-tac-bay.mjs` | Lơ lửng, bay, đổi hướng, phanh, Dash, giật súng: ngực, hông, chân, đầu, tay mỗi đoạn một lò xo ăn theo thay đổi vận tốc. Súng và khóa tay vẫn ở `vu-khi.mjs`. Nét riêng ở bảng `NET_BAY` |
 | `dong-tac.mjs` | Chuyển động trên sàn: khung chính theo pha bước, lò xo ăn theo gia tốc, bàn chân ghim trên sàn. Nét riêng từng người ở bảng `NET` |

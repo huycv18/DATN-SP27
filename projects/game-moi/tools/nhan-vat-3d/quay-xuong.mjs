@@ -1,5 +1,5 @@
 // Quay bản khối rời và bản có xương cạnh nhau (GD-150), cùng một người đi cùng một đường, vẽ bằng đúng vòng vẽ của game.
-// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra> [viet] [tram|ngoai|tram-viec|ngoai-viec]     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
+// node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra> [viet] [gon|tram|ngoai|tram-viec|ngoai-viec]     ra: clip webm, mỗi động tác một dải khung png, và thời gian vẽ mỗi khung.
 import { createServer } from 'node:http';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,7 +13,9 @@ if (!ra) throw new Error('thiếu thư mục ra');
 mkdirSync(ra, { recursive: true });
 
 async function trong(id, canh) {
-  const [bo, coViec] = canh.split('-');
+  let [bo, coViec] = canh.split('-'); // gon: bộ gọn cho một người, đổi đồ giữa chừng
+  const gon = canh === 'gon';
+  if (gon) bo = 'tram';
   document.body.textContent = '';
   const [{ taoNhanVat }, { PX_U, createProjection }, { steer, approach }] = await Promise.all(['nhan-vat/index', 'core/camera', 'player/movement'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -88,7 +90,20 @@ async function trong(id, canh) {
     ['Hết đạn', 1.6, (t) => ({ ma: 'TOL-603', dung: true, ngam: A, viec: mot(0.5, (u) => ({ hetDan: u }))(t) })],
     ['Qua cửa khí', 1.8, (t) => ({ ...t1, ngam: A, viec: { qua: t } })],
   ];
-  const DOAN = coViec ? (bo === 'tram' ? TRAM_VIEC : BAY_VIEC) : bo === 'tram' ? TRAM : BAY_;
+  const GON = [ // [tên, giây, lệnh, chậm, bộ đồ]
+    ['Đứng thở', 1.6, () => [...T, 0], 1, 'tram'],
+    ['Đi bốn hướng', 4.4, (t) => [...[[0, -1], [1, 0], [0, 1], [-1, 0]][Math.min(3, Math.floor(t / 1.1))], 1.4], 1, 'tram'],
+    ['Chạy nhẹ rồi dừng', 3, (t) => [1, -1, t < 2 ? 2.3 : 0], 1, 'tram'],
+    ['Bưng hàng đi', 2.4, () => [...T, 1.4, {}, 1], 1, 'tram'],
+    ['Lơ lửng', 3, () => ({}), 1, 'ngoai'],
+    ['Bay tám hướng', 4.8, (t) => { const a = (Math.floor(t / 0.6) * Math.PI) / 4; return { di: [Math.sin(a), -Math.cos(a)], ma: 'TOL-601' }; }, 1, 'ngoai'],
+    ['Dash', 1.8, (t) => ({ di: t < 0.8 ? A : [0, 0], lao: t >= 0.4 && t < 0.62, ma: 'TOL-601' }), 1, 'ngoai'],
+    ['Bắn Tether, bám rồi giữ luồng', 2.6, (t) => ({ ma: 'TOL-601', dung: true, ngam: [0, -1], ban: 0.4, tia: t > 0.5 ? (t - 0.5) / 2.5 : undefined }), 1, 'ngoai'],
+    ['Bay ngang, bắn Rifle', 2.4, (t) => ({ di: t < 1.2 ? C : [-s2, -s2], ma: 'TOL-603', dung: true, ngam: A, ban: t < 1.2 ? 0.5 : 1.7 }), 1, 'ngoai'],
+    ['Trúng đòn', 3.2, (t) => ({ ma: 'TOL-601', ngam: A, viec: mot(1, (u) => ({ dau: u, day: { x: t < 1.6 ? -1 : 0.4, z: t < 1.6 ? 0.6 : 1 } }))(t) }), 1, 'ngoai'],
+    ['Cử chỉ riêng', 4.4, (t) => [...T, 0, { dung: 5 + t }], 1, 'tram'],
+  ];
+  const DOAN = gon ? GON : coViec ? (bo === 'tram' ? TRAM_VIEC : BAY_VIEC) : bo === 'tram' ? TRAM : BAY_;
   const GIAT = { 'TOL-601': { lui: 1.2, GunKick: 0.08, GunTime: 0.12, BodyTiltDeg: 6, BodyTime: 0.2 }, 'TOL-603': { lui: 3, GunKick: 0.19, GunTime: 0.3, BodyTiltDeg: 18, BodyTime: 0.45 } }; // RecoilProfile
   const W = 1600; const H = 820;
   const to = document.body.appendChild(makeCanvas(W, H));
@@ -140,7 +155,7 @@ async function trong(id, canh) {
   const ms = [[], []];
   let time = 0;
   const cho = (ben, cx, cy, k) => ({ yawDeg: 45, pitchDeg: 45, scale: () => k, toScreen: (x, z, h = 0) => ({ x: cx, y: cy + P.Y(0, 0, h) * k }) });
-  const LON = bo === 'tram' ? 5.9 : 4.7; const NHO = 5 / 5.1; // phóng to, và cỡ thật trong phòng (RoomCameraSize)
+  const LON = bo === 'tram' && !gon ? 5.9 : 4.7; const NHO = 5 / 5.1; // phóng to, và cỡ thật trong phòng (RoomCameraSize)
   const ve = (chu) => {
     for (const b of [0, 1]) {
       const x0 = b * (W / 2);
@@ -171,7 +186,8 @@ async function trong(id, canh) {
   ms[0].length = ms[1].length = 0;
   may.start(1000);
   let moc = performance.now();
-  for (const [ten, giay, lenh, cham = 1] of DOAN) {
+  for (const [ten, giay, lenh, cham = 1, boNay = bo] of DOAN) {
+    if (boNay !== bo) { bo = boNay; Object.assign(pl, { vx: 0, vz: 0, faceX: 0, faceZ: -1, nhinX: 0, nhinZ: -1, dashing: false, mode: 'flying', aiming: false }); }
     const n = Math.round(giay * 60 * cham);
     if (cham > 1 && bo === 'ngoai') for (let i = 0; i < 48; i++) { // đứng yên lại đã, để dải khung chỉ có động tác đang soi
       const { ma, ngam, dung, di } = lenh(0);
@@ -182,7 +198,7 @@ async function trong(id, canh) {
       await new Promise((r) => { setTimeout(r, Math.max(0, moc - performance.now())); });
     }
     const O = 300;
-    const lay = coViec || cham === 3 || ten === DOAN[0][0] ? 12 : 0;
+    const lay = gon || coViec || cham === 3 || ten === DOAN[0][0] ? 12 : 0;
     const d = lay ? makeCanvas(O * lay, O * 2) : null;
     let j = 0;
     for (let i = 0; i < n; i++) {

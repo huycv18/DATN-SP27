@@ -4,6 +4,7 @@
 import { sai } from './buoc.mjs';
 import { datPhu } from './xuong.mjs';
 import { em } from './da.mjs';
+import { datTay } from './vu-khi.mjs';
 
 const TAU = Math.PI * 2;
 export const DO = Math.PI / 180;
@@ -13,6 +14,7 @@ export const gan = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // góc về kho
 const BEN = [['P', 0, -1], ['T', 0.5, 1]]; // tên, lệch pha, phía bên hông
 
 /** Nét riêng từng người (ho-so-nhan-vat.md 7.2). Đơn vị dài là chiều cao người, góc là độ. */
+// thung: chỗ thùng hàng khi bưng, u: tâm thùng cách người, đáy thùng cao, và chỗ đặt mỗi bàn tay [ngang, cao, trước]. Hình hàng rộng 0,45 u trên màn, tức thùng cạnh khoảng 0,32 u, như nhau với mọi người. Tay Mei ngắn thì ôm mép gần.
 export const NET = {
   viet: {
     nhip: 0.905, rong: 1.75, rongDung: 2.3, mui: 10, // chân: nhân nhịp, khoảng hai chân, mũi mở
@@ -20,6 +22,7 @@ export const NET = {
     hong: 4, vai: 10.4, xoeTay: 17, vungDi: 17, vungChay: 26, gapDi: 19, gapChay: 84, // hông xoay, vai xoay ngược hông, tay
     nhac: 0.036, treThan: 0.05, nang: 1, cam: 3, // nhấc chân, thân trễ sau hông (giây), sức nặng lúc dừng, cằm ngẩng
     treo: { vatP: [2.6, 0.3, 26], vatT: [2.4, 0.3, 26], denNguc: [2.9, 0.25, 8] }, // đồ treo: nhịp lắc mỗi giây, độ tắt, góc lớn nhất
+    thung: { truoc: 0.27, cao: 0.42, tay: [0.19, 0.58, 0.24] },
     lacHong: 1.7, dauTruoc: 5.5, // hông đánh (độ), đầu quay nhanh hay chậm
   },
   niamh: { // gọn, để ý chung quanh: đầu đi trước, hông đánh, tay sát thân
@@ -29,6 +32,23 @@ export const NET = {
     nhac: 0.042, treThan: 0.04, nang: 0.8, cam: 0,
     treo: { hopHong: [3, 0.3, 6] },
     lacHong: 4, dauTruoc: 7.5, liec: 24, don: 0.02,
+    thung: { truoc: 0.27, cao: 0.5, tay: [0.176, 0.67, 0.19] },
+  },
+  jonas: { // nặng, chậm một nhịp: lún sâu khi gót chạm, lạch bạch, đầu và vai quay một khối. Chân ngắn nên bước nhanh hơn một chút để đi lúc nào cũng có một chân chạm đất (GDM), chạy thì mỗi bước chạm đất ngắn hơn (quang: đi, chạy)
+    nhip: 1.08, rong: 1.15, rongDung: 1.1, mui: 14, quang: [1, 0.53],
+    chuiDi: 0, chuiChay: 4, nhun: 1.2, lac: 0.016,
+    hong: 4, vai: 7, xoeTay: 26, vungDi: 14, vungChay: 22, gapDi: 24, gapChay: 78,
+    nhac: 0.03, treThan: 0.12, nang: 1.3, cam: 0,
+    lacHong: 5, dauTruoc: 3, vangTay: 0.4,
+    thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },
+  },
+  mei: { // nhún, nhanh: bật lên mỗi bước, đầu quay nhanh và nghiêng
+    nhip: 1.18, rong: 0.9, rongDung: 0.95, mui: 0,
+    chuiDi: 3, chuiChay: 8, nhun: 1.4, lac: 0.008,
+    hong: 6, vai: 9, xoeTay: 9, vungDi: 22, vungChay: 30, gapDi: 27, gapChay: 92,
+    nhac: 0.055, treThan: 0.02, nang: 0.6, cam: 2,
+    lacHong: 3, dauTruoc: 9, nghiengDau: 8, don: 0.014,
+    thung: { truoc: 0.23, cao: 0.37, tay: [0.165, 0.53, 0.12] },
   },
 };
 
@@ -89,6 +109,38 @@ export function lacTreo(T, s, m, treo, pl, [fx, fz], dt, nhe, nhay, dat) {
   }
 }
 
+/** Phần mềm của Jonas và Mei: bụng nảy trễ sau hông, váy xòe khi xoay và bị đùi đẩy, đuôi tóc nảy. dy: hông vừa đổi độ cao bao nhiêu, dv: đổi vận tốc [dọc, ngang]. */
+export function doMem(T, s, m, { dy, dv, quay, dt, nhe }) {
+  const x = m.xuong;
+  if (x.bung) {
+    const [by, bz] = [s('bungY'), s('bungZ')];
+    by.v -= (dy / Math.max(dt, 1e-3)) * 0.35 * nhe * Math.min(1, dt * 60);
+    bz.v -= dv[0] * 0.05 * nhe;
+    lo(by, 0, 2.7, 0.26, dt); lo(bz, 0, 2.7, 0.3, dt);
+    x.bung.position.copy(x.bung.userData.cho ??= x.bung.position.clone()).add(new T.Vector3(0, kep(by.x, -0.025, 0.025), kep(bz.x, -0.02, 0.02)));
+  }
+  if (x.duoiToc) {
+    const t = s('duoiToc');
+    t.v -= (dy / Math.max(dt, 1e-3)) * 0.8 * nhe * Math.min(1, dt * 60);
+    lo(t, 0, 3.4, 0.25, dt);
+    x.duoiToc.position.copy(x.duoiToc.userData.cho ??= x.duoiToc.position.clone()).add(new T.Vector3(0, kep(t.x, -0.007, 0.007), 0)); // nảy nhiều hơn thì hở khỏi mái tóc
+    x.duoiToc.rotation.set(0, kep(-quay * 0.02, -0.2, 0.2), 0);
+  }
+  if (x.vayTruoc) {
+    s('loe').v += (Math.abs(dv[0]) + Math.abs(dv[1])) * 0.7 * nhe;
+    const loe = kep(lo(s('loe'), Math.min(0.24, Math.abs(quay) * 0.03) * nhe, 2.2, 0.35, dt), -0.04, 0.3);
+    const huong = (b) => new T.Vector3(0, -1, 0).applyQuaternion(x[`dui${b}`].quaternion);
+    const [p, t] = [huong('P'), huong('T')];
+    const truoc = Math.max(0, Math.atan2(p.z, -p.y), Math.atan2(t.z, -t.y));
+    const sau = Math.max(0, Math.atan2(-p.z, -p.y), Math.atan2(-t.z, -t.y));
+    const dat = (ten, dich) => lo(s(ten), dich, 6, 0.6, dt);
+    x.vayTruoc.rotation.set(-dat('vTruoc', truoc * 0.95) - loe, 0, 0);
+    x.vaySau.rotation.set(dat('vSau', sau * 0.8) + loe, 0, 0);
+    x.vayP.rotation.set(0, 0, -dat('vP', Math.max(0, Math.atan2(-p.x, -p.y)) * 0.9 + truoc * 0.15) - loe);
+    x.vayT.rotation.set(0, 0, dat('vT', Math.max(0, Math.atan2(t.x, -t.y)) * 0.9 + truoc * 0.15) + loe);
+  }
+}
+
 export function createDongTac(T, dien = null) {
   const V3 = () => new T.Vector3();
   const [A, B, C, D] = [V3(), V3(), V3(), V3()];
@@ -99,6 +151,7 @@ export function createDongTac(T, dien = null) {
   const s = (ten, x = 0) => (loX[ten] ??= { x, v: 0 });
   const chan = {};
   let cu = null;
+  let cuY = null;
   let [pha, manh, chay, dung, gio, vuaCham] = [0, 0, 0, 0, 0, 0];
 
   const quat = (x, y, z, q) => q.setFromEuler(e.set(x, y, z, 'YXZ'));
@@ -131,7 +184,10 @@ export function createDongTac(T, dien = null) {
     return ra.set(bx + Math.sin(yaw) * doc, y, bz + Math.cos(yaw) * doc);
   };
 
+  let hang = null;
+
   return {
+    get hang() { return hang; }, // chỗ thùng hàng lúc này { truoc, cao }, u, cho màn cảng vẽ đúng vào tay
     get pha() { return pha; },
     get tru() { return { P: chan.P?.tru ?? true, T: chan.T?.tru ?? true }; },
     get vuaCham() { return vuaCham; },
@@ -153,7 +209,7 @@ export function createDongTac(T, dien = null) {
       const h = sai(v, so, k.nhip);
 
       // Pha bước theo quãng đường, như bản cũ.
-      const cham = Math.min(0.5, (so.cham * tron(1, 0.8, chay)) / h.dai);
+      const cham = Math.min(0.5, (so.cham * tron(...(k.quang ?? [1, 0.8]), chay)) / h.dai);
       if (di && dung > 0) { pha = (1 + cham) / 2; s('hong').v -= 0.22 * nhe; } // chân phải bước trước từ nửa nhịp, chân trái đang trụ dưới người. Hông hạ lấy đà
       if (!di && dung === 0 && cu && !nhay) s('hong').v -= 0.55 * k.nang * nhe * kep(cu.v / so.di, 0.4, 1.8);
       dung = di ? 0 : dung + dt;
@@ -179,7 +235,7 @@ export function createDongTac(T, dien = null) {
       const gia = lo(s('gia'), di ? 1 : 0, 3.2, 0.62, dt); // độ chúi vào ra có vượt đà
       const tha = lo(s('tay'), 0, 2.2, 0.35, dt); // tay văng thêm
       s('tay').v += dvT * 1.6 * nhe; // người vọt đi thì tay bị bỏ lại, dừng thì tay văng tới
-      const xoeThem = nhe * lo(s('xoe'), Math.min(0.2, Math.abs(quay) * 0.018), 3, 0.5, dt);
+      const xoeThem = nhe * lo(s('xoe'), Math.min(0.2, Math.abs(quay) * 0.018) * (k.vangTay ?? 1), 3, 0.5, dt);
 
       const lac = manh * nhe;
       const lacTay = manh * (1 - tay) * (yen ? 0.6 : 1);
@@ -330,7 +386,7 @@ export function createDongTac(T, dien = null) {
       // Đầu: giữ gần đứng yên khi thân lắc, quay tới hướng muốn đi trước thân.
       const nhinDau = lo(s('nhin'), kep(con, -0.95, 0.95) + kep(quay * 0.02, -0.15, 0.15) + liec, k.dauTruoc, 0.72, dt);
       q3.copy(H.quaternion).multiply(x.song1.quaternion).multiply(x.song2.quaternion).multiply(x.song3.quaternion);
-      quat(chui * 0.45 - k.cam * DO * (1 - tay * 0.5) + (dauLac - nguc2) * 0.9 + dauLac * 0.45 + gapLung * 0.3 - tho2 * 0.01 + cuiM * 0.5 + kDau + kChui * 0.55 * (1 - kNam), mat + nhinDau - van * 0.25 + kNhin, -nghieng2 * 0.35 + 0.006 * lac * sin1, q2);
+      quat(chui * 0.45 - k.cam * DO * (1 - tay * 0.5) + (dauLac - nguc2) * 0.9 + dauLac * 0.45 + gapLung * 0.3 - tho2 * 0.01 + cuiM * 0.5 + kDau + kChui * 0.55 * (1 - kNam), mat + nhinDau - van * 0.25 + kNhin, -nghieng2 * 0.35 + 0.006 * lac * sin1 + kep(nhinDau * 2, -1, 1) * (k.nghiengDau ?? 0) * DO, q2);
       q1.copy(q3).invert().multiply(q2); // góc đầu so với ngực, chia cho cổ và đầu
       x.co.quaternion.identity().slerp(q1, 0.42);
       x.dau.quaternion.copy(q2.copy(x.co.quaternion).invert()).multiply(q1);
@@ -371,6 +427,21 @@ export function createDongTac(T, dien = null) {
           tong += g;
           x[`toc${i + 1}`].rotation.set(g - (i ? 0 : cuiD * 0.8), i ? 0 : -quayD * 0.55, lz);
         });
+      }
+      doMem(T, s, m, { dy: cuY === null || nhay ? 0 : H.position.y - cuY, dv: [dvT, dvN], quay, dt, nhe });
+      cuY = H.position.y;
+      // Bưng: hai bàn tay áp hai bên thùng thật. Thùng nhún trễ sau hông.
+      const nhunThung = lo(s('thung'), (H.position.y - cho.hong[1]) * cao, 3.2, 0.5, dt);
+      hang = k.thung && { truoc: k.thung.truoc, cao: k.thung.cao + nhunThung };
+      if (k.thung && bam > 0.01) {
+        m.goc.updateMatrixWorld(true);
+        const [tx, ty, tz] = k.thung.tay.map((q) => q / cao);
+        const w = em(bam);
+        for (const [ten, , ben] of BEN) {
+          const vaiX = m.khop[`vai${ten}`];
+          const dich = V3().set(fx * tz + fz * ben * tx, ty + nhunThung / cao, fz * tz - fx * ben * tx);
+          datTay(m, ten, vaiX.parent.worldToLocal(m.goc.localToWorld(dich)), V3().set(ben * 0.8, -0.8, -0.5), w);
+        }
       }
       dien?.datTay(m);
       datPhu(m);
