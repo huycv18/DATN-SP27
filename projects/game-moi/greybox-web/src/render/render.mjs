@@ -1099,7 +1099,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (pl) {
       const shape = shapeOf(ctx, 'Player');
       const r = pl.radius;
-      casters.push({ id: 'player', x: pl.x, z: pl.z, width: r * 2, player: true });
+      casters.push({ id: 'player', x: pl.x, z: pl.z, width: r * 2, player: true, cao: ctx.render.nhanVat?.nhap ?? 0 });
       const height = shape?.Height ?? 1;
       const poly = around(pl.x, pl.z, r);
       const look = dress(cam, ['player'], {
