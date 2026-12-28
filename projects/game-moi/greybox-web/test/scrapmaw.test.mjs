@@ -41,6 +41,25 @@ test('Thắng cả trận Scrapmaw chỉ với Plasma Tether cấp 1', async () 
   assert.ok(k.ha, `chưa hạ: ${JSON.stringify(k.boss)}, ${k.lech}`);
 });
 
+test('Trong trận hai cáp Khoang máy mất điện, trận reset thì có lại, hạ Scrapmaw rồi thì tắt luôn', async () => {
+  const { w, ctx } = await vaoPhong(1);
+  const cap = () => ctx.hazards.filter((h) => h.type === 'H02');
+  const chay = (giay, x, z) => { for (let i = 0; i < giay * 50; i++) { ctx.events.emit('player:teleport', { x, z }); w.step({}); } };
+  let trung = 0;
+  ctx.events.on('hazard:hit', (d) => { if (String(d.id ?? d.hazardId).includes('H02')) trung++; });
+  assert.equal(cap().length, 2);
+  chay(8, 44, 10);
+  assert.equal(ctx.boss.state, 'p1');
+  assert.ok(cap().every((h) => h.off && h.phase === 'idle'));
+  assert.equal(trung, 0, 'đứng giữa cáp không mất Oxy');
+  chay(12, 36, 6);
+  assert.equal(ctx.boss.state, 'idle');
+  assert.ok(cap().every((h) => !h.off));
+  ctx.game.flags.bossDown = true;
+  chay(0.1, 36, 6);
+  assert.ok(cap().every((h) => h.off));
+});
+
 test('Trong trận camera lùi ra và lệch về phía Scrapmaw, cả thân nằm trong khung', async () => {
   const { w, ctx } = await vaoPhong(1);
   for (const [x, z] of [[41, 1], [41, 11], [55, 1], [44, 6]]) {

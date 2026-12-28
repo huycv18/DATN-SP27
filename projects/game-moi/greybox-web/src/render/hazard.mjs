@@ -45,7 +45,8 @@ export function drawHazardFloor(g, cam, h, time, calm = false) {
   if (kind === 'H02') {
     // Tắt thì chỉ còn hai cọc. Quầng sáng trên sàn rộng đúng bằng vùng trúng, tia điện vẽ ở drawHazardOutline.
     const rong = h.width ?? 0.5;
-    if (h.phase === 'active') for (const phan of [1, 0.6]) flat(g, cam, stripPoly(h, rong * phan), 'rgba(255,230,90,0.22)');
+    if (h.off) flat(g, cam, stripPoly(h, rong + 0.4), 'rgba(8,8,24,0.45)'); // mất điện: vệt tối giữa hai cọc
+    else if (h.phase === 'active') for (const phan of [1, 0.6]) flat(g, cam, stripPoly(h, rong * phan), 'rgba(255,230,90,0.22)');
     else if (h.phase === 'warning') flat(g, cam, stripPoly(h, rong), calm || flicker(time, 12) ? 'rgba(255,230,90,0.2)' : 'rgba(255,230,90,0.07)');
   } else if (kind === 'H03') {
     const poly = stripPoly(h, h.width ?? 3);

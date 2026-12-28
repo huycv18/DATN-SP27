@@ -19,6 +19,10 @@ function sitesFor(map, mode) {
   });
 }
 
+// Luật 66c: Scrapmaw siết lõi hút hết điện, hai cáp Khoang máy nghỉ từ pha 1 tới khi trận reset. Hạ boss rồi thì tắt luôn.
+const matDien = (ctx, profileId) => profileId === 'H02' && ctx.map.scene === 'cinder'
+  && (ctx.game?.flags?.bossDown === true || ['p1', 'transition', 'p2', 'dead'].includes(ctx.boss?.state));
+
 function rebuild(ctx, st) {
   st.entries = sitesFor(ctx.map, st.mode).map((site) => ({
     site, item: { id: site.id }, inside: false, cycle: null, hits: 0, lastHit: -Infinity,
@@ -54,11 +58,13 @@ function update(ctx, st, e, dt) {
     : timedState({ ...common, active: p('ActiveDuration') }, st.n, dt);
 
   if (s.cycle !== e.cycle) { e.cycle = s.cycle; e.hits = 0; }
+  const off = matDien(ctx, id);
   Object.assign(item, {
     id: site.id,
     type: id,
     kind: profile.HazardType,
-    phase: s.phase,
+    phase: off ? 'idle' : s.phase,
+    off,
     shape: drift ? 'circle' : 'line',
     x: drift ? site.startX + ux * s.along : (site.startX + site.endX) / 2,
     z: drift ? site.startZ + uz * s.along : (site.startZ + site.endZ) / 2,
