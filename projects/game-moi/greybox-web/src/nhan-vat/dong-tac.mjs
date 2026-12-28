@@ -6,10 +6,10 @@ import { datPhu } from './xuong.mjs';
 import { em } from './da.mjs';
 
 const TAU = Math.PI * 2;
-const DO = Math.PI / 180;
-const kep = (v, a, b) => Math.min(b, Math.max(a, v));
-const tron = (a, b, k) => a + (b - a) * k;
-const gan = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // góc về khoảng nửa vòng
+export const DO = Math.PI / 180;
+export const kep = (v, a, b) => Math.min(b, Math.max(a, v));
+export const tron = (a, b, k) => a + (b - a) * k;
+export const gan = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // góc về khoảng nửa vòng
 const BEN = [['P', 0, -1], ['T', 0.5, 1]]; // tên, lệch pha, phía bên hông
 
 /** Nét riêng từng người (ho-so-nhan-vat.md 7.2). Đơn vị dài là chiều cao người, góc là độ. */
@@ -48,11 +48,36 @@ const CHAN_CHAY = [[0, 60], [0.3, 76], [0.6, 30], [0.85, -3], [1, -6]];
 const theo = (ds, u) => { let i = 0; while (i < ds.length - 2 && ds[i + 1][0] < u) i++; const [a, b] = [ds[i], ds[i + 1]]; return tron(a[1], b[1], em((u - a[0]) / (b[0] - a[0]))); };
 
 // Lò xo: s là { x, v }, f nhịp mỗi giây, z độ tắt (dưới 1 thì vượt đà rồi mới về).
-function lo(s, dich, f, z, dt) {
+export function lo(s, dich, f, z, dt) {
   const n = Math.max(1, Math.ceil(dt * 120));
   const w = TAU * f;
   for (let i = 0; i < n; i++) { s.v += (w * w * (dich - s.x) - 2 * z * w * s.v) * (dt / n); s.x += s.v * (dt / n); }
   return s.x;
+}
+
+/** Đồ treo là con lắc thật: chỗ treo đổi tốc độ thì đồ bị bỏ lại. dat(tên, xương, góc dọc, góc ngang) đặt lên xương. (fx, fz): hướng mặt. */
+export function lacTreo(T, s, m, treo, pl, [fx, fz], dt, nhe, nhay, dat) {
+  for (const [ten, [f, z, toiDa]] of Object.entries(treo ?? {})) {
+    const b = m.xuong[ten];
+    if (!b) continue;
+    const [lx, lz] = [s(`${ten}x`), s(`${ten}z`)];
+    const p = b.getWorldPosition(new T.Vector3());
+    p.x += pl.x;
+    p.z -= pl.z;
+    if (lx.p && dt > 0 && !nhay) {
+      const vt = p.clone().sub(lx.p).divideScalar(dt);
+      if (lx.vt) {
+        const [ax, az] = [vt.x - lx.vt.x, vt.z - lx.vt.z];
+        lx.v += ((ax * fx + az * fz) * 2.6 + (vt.y - lx.vt.y) * 0.9) * nhe;
+        lz.v += -(ax * fz - az * fx) * 2.6 * nhe;
+      }
+      lx.vt = vt;
+    }
+    lx.p = p;
+    const g = toiDa * DO;
+    const [x, y] = [lx, lz].map((l) => { lo(l, 0, f, z, dt); if (Math.abs(l.x) > g) { l.x = kep(l.x, -g, g); l.v *= -0.2; } return l.x; });
+    dat(ten, b, x, y);
+  }
 }
 
 export function createDongTac(T) {
@@ -316,34 +341,13 @@ export function createDongTac(T) {
         x[`ngon${ten}`].rotation.set(0, 0, -ben * (0.12 + 0.1 * chay * manh)); // nắm hờ, chạy thì nắm chặt hơn
       }
 
-      // Đồ treo: con lắc thật, chỗ treo đổi tốc độ thì đồ bị bỏ lại.
       datPhu(m);
       m.goc.updateMatrixWorld(true);
-      for (const [ten, [f, z, toiDa]] of Object.entries(k.treo ?? {})) {
-        const b = x[ten];
-        if (!b) continue;
-        const [lx, lz] = [s(`${ten}x`), s(`${ten}z`)];
-        const p = b.getWorldPosition(V3());
-        p.x += pl.x;
-        p.z -= pl.z;
-        const tr = lx.p;
-        if (tr && dt > 0 && !nhay) {
-          const vt = p.clone().sub(tr).divideScalar(dt);
-          if (lx.vt) {
-            const [ax, az] = [vt.x - lx.vt.x, vt.z - lx.vt.z];
-            lx.v += (ax * fx + az * fz) * 2.6 * nhe;
-            lz.v += -(ax * fz - az * fx) * 2.6 * nhe;
-            lx.v += (vt.y - lx.vt.y) * 0.9 * nhe;
-          }
-          lx.vt = vt;
-        }
-        lx.p = p;
-        const [m1, m2] = [lx, lz].map((l) => { lo(l, 0, f, z, dt); const g = toiDa * DO; if (Math.abs(l.x) > g) { l.x = kep(l.x, -g, g); l.v *= -0.2; } return l.x; });
+      lacTreo(T, s, m, k.treo, pl, [fx, fz], dt, nhe, nhay, (ten, b, doc, ngang) => {
         const ben = ten.at(-1);
         const dui = ben === 'P' || ben === 'T' ? viTri[ben].dui : 0;
-        // Vạt áo rủ thẳng xuống dù hông nghiêng, đùi đưa lên thì hất theo.
-        b.rotation.set(Math.min(m1 - chui * 0.7, -Math.max(0, dui - 0.2) * 0.5), 0, m2);
-      }
+        b.rotation.set(Math.min(doc - chui * 0.7, -Math.max(0, dui - 0.2) * 0.5), 0, ngang); // vạt áo rủ thẳng xuống dù hông nghiêng, đùi đưa lên thì hất theo
+      });
       return { pha, nang: H.position.y - cho.hong[1], chui, khop: { P: chan.P, T: chan.T } };
     },
   };

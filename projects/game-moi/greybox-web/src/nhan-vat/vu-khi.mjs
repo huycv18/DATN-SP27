@@ -275,10 +275,10 @@ export function createCam() {
       const khoa = st.bac >= 2 && v?.bac2 ? `${st.ma}_b2` : st.ma;
       const g = v ? m.dungMon(khoa) : null;
       for (const x of Object.values(m.sung)) x.visible = x === g;
-      khop.dau.rotation.z = v ? d.dauZ : 0;
       const vanHong = v ? lech(st.hong, st.goc + d.van) : 0;
       const q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), vanHong);
-      ['P', 'T'].forEach((s, i) => { const h = khop[`hong${s}`]; h.position.copy(m.hongCho[i]).applyQuaternion(q); h.quaternion.premultiply(q); });
+      if (!m.da) khop.dau.rotation.z = v ? d.dauZ : 0;
+      if (!m.da) ['P', 'T'].forEach((s, i) => { const h = khop[`hong${s}`]; h.position.copy(m.hongCho[i]).applyQuaternion(q); h.quaternion.premultiply(q); });
       if (!v) return null;
       const k = em(st.muc);
       const cat = 1 - em(gioi(st.rut, 0, 1)); // 1 là đang cất
@@ -301,12 +301,13 @@ export function createCam() {
         const du = xa.length() - 0.93 * (khop[`khuyu${s}`].position.length() + m.long[s].length());
         if (du > 0 && muc) { g.position.addScaledVector(xa.normalize(), -du * muc); g.updateMatrixWorld(true); }
       }
-      const nam = (diem) => khop.than.worldToLocal(g.localToWorld(new T.Vector3(...diem)));
-      datTay(m, 'P', nam(v.sau ?? TAY_SAU), new T.Vector3(-0.75, -1, -0.35), 1);
-      datTay(m, 'T', nam(v.truoc), new T.Vector3(0.45, -1, 0.1), em(st.trai));
+      const nam = (s, diem) => khop[`vai${s}`].parent.worldToLocal(g.localToWorld(new T.Vector3(...diem)));
+      datTay(m, 'P', nam('P', v.sau ?? TAY_SAU), new T.Vector3(-0.75, -1, -0.35), 1);
+      datTay(m, 'T', nam('T', v.truoc), new T.Vector3(0.45, -1, 0.1), em(st.trai));
       khop.goc.updateMatrixWorld(true);
       return g;
     },
+    get hong() { return st?.hong ?? null; }, // hướng hông, bản có xương đọc
     get muc() { return st?.muc ?? 0; },
     get ma() { return st?.ma ?? null; },
   };

@@ -1,5 +1,5 @@
 // Ráp một người có xương và da bám (GD-150) từ cùng số đo, hình phủ với bản khối rời ở dung.mjs.
-import { soCua, HINH, coModelCua } from './dung.mjs';
+import { soCua, HINH, coModelCua, gomManh, longCua, voiCua, CHO_LUNG } from './dung.mjs';
 import { taoXuong } from './xuong.mjs';
 import { chatDa, vienDa, noiOng, theoDoc, gapMotPhia, ganDa, em } from './da.mjs';
 import { VIEN } from './mau.mjs';
@@ -7,18 +7,35 @@ import { VIEN } from './mau.mjs';
 const mauVien = [1, 3, 5].map((i) => parseInt(VIEN.slice(i, i + 2), 16) / 255);
 const lay = (so, ten, b = '') => so.boPhan.find((p) => new RegExp(`^${ten}-?${b}$`).test(p.ten));
 
-/** Người đã có bản da bám, và đồ đi kèm riêng: xương thêm (đồ treo, có quán tính), màu da tay. */
+/** Người đã có bản da bám, và đồ đi kèm riêng: xương thêm (đồ treo, có quán tính), màu ngón cái dựng thêm khi tranh không có. */
 export const RIENG_DA = {
   viet: {
     tram: { ngonCai: 'daViet', treo: { vatP: ['hong', 'ong-aoP'], vatT: ['hong', 'ong-aoT'], denNguc: ['song3', 'den'] } },
+    ngoai: { treo: { tuiHong: ['hong', 'tui'] } },
   },
 };
 export const coDa = (id, bo) => !!RIENG_DA[id]?.[bo];
 
+const trongTay = (so, cho, b) => theoDoc(`baVai${b}`, [[cho[`canhTay${b}`][1] + 0.025, 0.03, `canhTay${b}`], [cho[`cangTay${b}`][1], gapMotPhia(cho[`cangTay${b}`][2], lay(so, 'tay-duoi', b).hang[1][4], 1), `cangTay${b}`, `khuyuPhu${b}`]]);
+const trongChan = (so, cho, b) => theoDoc('hong', [[cho[`dui${b}`][1] + 0.012, 0.026, `dui${b}`], [cho[`ongChan${b}`][1], gapMotPhia(cho[`ongChan${b}`][2], lay(so, 'ong', b).hang[1][4], -1), `ongChan${b}`, `goiPhu${b}`], [cho[`banChan${b}`][1], 0.014, `banChan${b}`]]);
+const trongGiay = (cho, b) => (x, y, z) => { const t = em((z - cho[`muiChan${b}`][2] + 0.014) / 0.028); return [[`banChan${b}`, 1 - t], [`muiChan${b}`, t]]; };
+// Thân: cong theo ba đốt sống, vai áo theo bả vai, gấu áo theo hai đùi.
+function trongThan(cho) {
+  const doc = theoDoc('co', [[cho.co[1] + 0.02, 0.02, 'song3'], [cho.song3[1], 0.045, 'song2'], [cho.song2[1], 0.04, 'song1'], [cho.song1[1], 0.032, 'hong']]);
+  const [xv, yv] = [Math.abs(cho.canhTayP[0]), cho.canhTayP[1]];
+  return (x, y, z) => {
+    const vai = 0.75 * em((Math.abs(x) - xv * 0.3) / (xv * 0.45)) * em((y - yv + 0.13) / 0.11);
+    const gau = 0.65 * em((cho.duiP[1] + 0.02 - y) / 0.06);
+    const trai = em(0.5 + x / 0.09);
+    const con = 1 - vai - gau;
+    return [...doc(x, y, z).map(([t, v]) => [t, v * con]), ...(vai ? [[x > 0 ? 'baVaiT' : 'baVaiP', vai]] : []), ...(gau ? [['duiT', gau * trai], ['duiP', gau * (1 - trai)]] : [])];
+  };
+}
+
 /** Mảnh và trọng số của một tay. */
 export function manhTay(k, so, cho, b, mauCai = null) {
   const [tren, duoi, tay] = ['tay-tren', 'tay-duoi', 'ban-tay'].map((t) => lay(so, t, b));
-  const w = theoDoc(`baVai${b}`, [[cho[`canhTay${b}`][1] + 0.025, 0.03, `canhTay${b}`], [cho[`cangTay${b}`][1], gapMotPhia(cho[`cangTay${b}`][2], duoi.hang[1][4], 1), `cangTay${b}`, `khuyuPhu${b}`]]);
+  const w = trongTay(so, cho, b);
   const ds = [...noiOng(k, tren, duoi).map((m) => [m, w]), [k.ongDo(tay), theoDoc(`banTay${b}`, [[cho[`ngon${b}`][1], 0.014, `ngon${b}`]])]];
   if (mauCai) { // ngón cái ép dọc mặt trước nắm tay, tranh chỉ có nét
     const [x, y, z] = cho[`ngonCai${b}`];
@@ -29,45 +46,61 @@ export function manhTay(k, so, cho, b, mauCai = null) {
 }
 /** Mảnh và trọng số của một chân. */
 export function manhChan(k, so, cho, b) {
-  const [tren, duoi, giay] = ['dui', 'ong', 'giay'].map((t) => lay(so, t, b));
-  const w = theoDoc('hong', [[cho[`dui${b}`][1] + 0.012, 0.026, `dui${b}`], [cho[`ongChan${b}`][1], gapMotPhia(cho[`ongChan${b}`][2], duoi.hang[1][4], -1), `ongChan${b}`, `goiPhu${b}`], [cho[`banChan${b}`][1], 0.014, `banChan${b}`]]);
-  const zMui = cho[`muiChan${b}`][2];
-  return [...noiOng(k, tren, duoi).map((m) => [m, w]), [k.ongDo(giay), (x, y, z) => { const t = em((z - zMui + 0.014) / 0.028); return [[`banChan${b}`, 1 - t], [`muiChan${b}`, t]]; }]];
+  const w = trongChan(so, cho, b);
+  return [...noiOng(k, lay(so, 'dui', b), lay(so, 'ong', b)).map((m) => [m, w]), [k.ongDo(lay(so, 'giay', b)), trongGiay(cho, b)]];
 }
-/** Thân liền từ cổ áo tới gấu áo: cong theo ba đốt sống, vai áo theo bả vai, gấu áo theo hai đùi. */
-export function manhThan(k, so, cho) {
-  const doc = theoDoc('co', [[cho.co[1] + 0.02, 0.02, 'song3'], [cho.song3[1], 0.045, 'song2'], [cho.song2[1], 0.04, 'song1'], [cho.song1[1], 0.032, 'hong']]);
-  const [xv, yv] = [Math.abs(cho.canhTayP[0]), cho.canhTayP[1]];
-  const w = (x, y, z) => {
-    const vai = 0.75 * em((Math.abs(x) - xv * 0.3) / (xv * 0.45)) * em((y - yv + 0.13) / 0.11);
-    const gau = 0.65 * em((cho.duiP[1] + 0.02 - y) / 0.06);
-    const trai = em(0.5 + x / 0.09);
-    const con = 1 - vai - gau;
-    return [...doc(x, y, z).map(([t, v]) => [t, v * con]), ...(vai ? [[x > 0 ? 'baVaiT' : 'baVaiP', vai]] : []), ...(gau ? [['duiT', gau * trai], ['duiP', gau * (1 - trai)]] : [])];
+
+// Khối đã nối liền ở trên thì bỏ bản rời. Khối còn lại chọn xương theo tên.
+const LIEN = /^(than|hong|(tay-tren|tay-duoi|ban-tay|dui|ong|giay)-?[PT])$/;
+const CUNG = /^(bang|khoa|den|nut-that|co-mu)$/; // món cứng trên thân: đi theo thân ở đúng chỗ nó nằm, không uốn
+function manhNguoi(k, id, bo, so, cho, xuong, rieng) {
+  const treo = Object.fromEntries(Object.entries(rieng.treo ?? {}).map(([x, [cha, ten]]) => [ten, theoDoc(cha, [[cho[x][1] - 0.012, 0.012, x]])]));
+  const than = trongThan(cho);
+  const mot = (x) => () => [[x, 1]];
+  const trongCua = (khop, ten, m) => {
+    if (treo[ten]) return treo[ten];
+    const b = /[PT]$/.exec(ten)?.[0];
+    if (b) {
+      if (/^vong-khuyu/.test(ten)) return mot(`khuyuPhu${b}`);
+      if (/^(vong-goi|goi)/.test(ten)) return mot(`goiPhu${b}`);
+      if (/^(soc-tay|dem-vai)/.test(ten)) return trongTay(so, cho, b);
+      if (/^(soc-dui|co-bot|co-quan)/.test(ten)) return trongChan(so, cho, b);
+      if (/^(co-gang|vong-tay)/.test(ten)) return mot(`cangTay${b}`);
+      if (/^ngon-cai/.test(ten)) return mot(`ngonCai${b}`);
+      if (/^de-?[PT]$/.test(ten)) return trongGiay(cho, b);
+    }
+    if (ten === 'co') return theoDoc('dau', [[cho.co[1] + 0.03, 0.02, 'co']]);
+    if (khop !== 'than') return mot(khop); // dau, lung
+    if (!CUNG.test(ten)) return than;
+    m.g.computeBoundingBox();
+    const w = than(...m.g.boundingBox.getCenter(new k.T.Vector3()).toArray());
+    return () => w.map((q) => [...q]);
   };
-  return noiOng(k, lay(so, 'than'), lay(so, 'hong')).map((m) => [m, w]);
-}
-function manhNguoi(k, so, cho, rieng) {
-  const xong = /^(than|hong|(tay-tren|tay-duoi|ban-tay|dui|ong|giay)-?[PT])$/;
-  const treo = Object.fromEntries(Object.entries(rieng.treo).map(([x, [cha, ten]]) => [ten, theoDoc(cha, [[cho[x][1] - 0.012, 0.012, x]])]));
-  const conLai = so.boPhan.filter((b) => !xong.test(b.ten)).map((b) => { const nen = { than: 'hong' }[b.khop] ?? b.khop; return [k.ongDo(b), treo[b.ten] ?? (() => [[nen, 1]])]; });
-  return [...manhThan(k, so, cho), ...['P', 'T'].flatMap((b) => [...manhTay(k, so, cho, b, rieng.ngonCai), ...manhChan(k, so, cho, b)]), ...conLai];
+  const ds = ['P', 'T'].flatMap((b) => [...manhTay(k, so, cho, b, rieng.ngonCai), ...manhChan(k, so, cho, b)]);
+  const hong = lay(so, 'hong');
+  ds.push(...(hong ? noiOng(k, lay(so, 'than'), hong) : [k.ongDo(lay(so, 'than'))]).map((m) => [m, than]));
+  gomManh(k, id, bo, so, xuong, cho, (khop, m, ten = '') => { if (!LIEN.test(ten)) ds.push([m, trongCua(khop, ten, m)]); });
+  return ds;
 }
 
 export function dungNguoiDa(k, id, bo, chat, manhCua = null) {
   const { T } = k;
   const so = soCua(id, bo);
-  const rieng = RIENG_DA[id]?.[bo];
-  const treo = Object.fromEntries(Object.entries(rieng?.treo ?? {}).map(([x, [cha, ten]]) => { const h = lay(so, ten).hang[0]; return [x, [cha, [h[1], h[0], h[3]]]]; }));
-  const x = taoXuong(T, so, treo);
+  const rieng = RIENG_DA[id]?.[bo] ?? {};
+  const treo = Object.fromEntries(Object.entries(rieng.treo ?? {}).map(([x, [cha, ten]]) => { const h = lay(so, ten).hang[0]; return [x, [cha, [h[1], h[0], h[3]]]]; }));
+  const x = taoXuong(T, so, { lung: ['song3', CHO_LUNG], ...treo });
+  const { xuong, cho } = x;
   const goc = new T.Group();
-  goc.add(x.xuong.goc);
+  goc.add(xuong.goc);
   goc.updateMatrixWorld(true);
-  const luoi = ganDa(T, goc, manhCua ? manhCua(k, so, x.cho) : manhNguoi(k, so, x.cho, rieng), x, { chat: chatDa(T, chat(HINH(id, bo))), vien: vienDa(T, k.vien), mauVien });
+  const luoi = ganDa(T, goc, manhCua ? manhCua(k, so, cho) : manhNguoi(k, id, bo, so, cho, xuong, rieng), x, { chat: chatDa(T, chat(HINH(id, bo))), vien: vienDa(T, k.vien), mauVien });
+  goc.updateMatrixWorld(true);
   const khung = new T.Skeleton(x.ds);
   for (const l of luoi) l.bind(khung, l.matrixWorld);
   goc.scale.setScalar(coModelCua(id));
-  const tay = new T.Vector3(...x.cho.ngonP.map((v, i) => v - x.cho.cangTayP[i])); // lòng bàn tay trong hệ của cẳng tay
-  // khop, tay, voi: đúng tên mà index.mjs đọc ở bản khối rời.
-  return { da: true, goc, xuong: x.xuong, cho: x.cho, luoi, khung, cao: coModelCua(id), khop: { goc, khuyuP: x.xuong.cangTayP }, tay, voi: [] };
+  // khop: đúng tên mà index.mjs và vu-khi.mjs đọc ở bản khối rời. nga là khung giữ súng, đi theo ngực (dong-tac-bay.mjs).
+  const khop = { goc, xoay: new T.Group(), nga: k.nhom(goc, [0, 0.5, 0], 'nga'), than: xuong.song3, dau: xuong.dau, lung: xuong.lung };
+  for (const b of ['P', 'T']) Object.assign(khop, { [`vai${b}`]: xuong[`canhTay${b}`], [`khuyu${b}`]: xuong[`cangTay${b}`], [`hong${b}`]: xuong[`dui${b}`] });
+  const long = longCua(T, so, (b) => cho[`cangTay${b}`]);
+  return { da: true, goc, xuong, cho, luoi, khung, cao: coModelCua(id), khop, long, tay: long.P, voi: voiCua(so, cho.lung) };
 }

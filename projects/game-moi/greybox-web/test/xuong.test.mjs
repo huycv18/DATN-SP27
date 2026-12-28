@@ -8,6 +8,10 @@ import { dungNguoiDa, manhTay, manhChan, coDa } from '../src/nhan-vat/dung-da.mj
 import { choXuong, datPhu } from '../src/nhan-vat/xuong.mjs';
 import { createDongTac, vong } from '../src/nhan-vat/dong-tac.mjs';
 import { createBuoc } from '../src/nhan-vat/buoc.mjs';
+import { createDongTacBay } from '../src/nhan-vat/dong-tac-bay.mjs';
+import { createCam, dungVuKhi, VU_KHI, TAY_SAU } from '../src/nhan-vat/vu-khi.mjs';
+import { steer, approach } from '../src/player/movement.mjs';
+import { gocMat } from '../src/nhan-vat/dang.mjs';
 import { soCua } from '../src/nhan-vat/dung.mjs';
 
 const k = taoDoNghe(T);
@@ -32,16 +36,16 @@ test('bộ xương nhận tỉ lệ của cả bốn người, cùng tên khớp
   }
 });
 
-test('Việt có xương: đứng thẳng thì trùng khít bản khối rời, trọng số mỗi đỉnh cộng lại bằng 1', () => {
-  assert.ok(coDa('viet', 'tram') && !coDa('viet', 'ngoai') && !coDa('niamh', 'tram'), 'bước 1 chỉ có Việt đồ trạm');
-  const cu = dungModel(k, 'viet', 'tram');
+test('Việt có xương, hai bộ đồ: đứng thẳng thì trùng khít bản khối rời, trọng số mỗi đỉnh cộng lại bằng 1', () => { for (const bo of ['tram', 'ngoai']) {
+  assert.ok(coDa('viet', bo) && !coDa('niamh', bo), 'mới có Việt');
+  const cu = dungModel(k, 'viet', bo);
   datDang(cu, DANG_THANG);
-  const moi = dungNguoiDa(k, 'viet', 'tram', chat);
+  const moi = dungNguoiDa(k, 'viet', bo, chat);
   const hop = [cu.khop.goc, moi.goc].map((g) => { g.updateMatrixWorld(true); return new T.Box3().setFromObject(g, true); });
   for (const mep of ['min', 'max']) for (const t of ['x', 'y', 'z']) gan(hop[1][mep][t], hop[0][mep][t], 0.012, `${mep} ${t}`);
   const w = moi.luoi[0].geometry.attributes.skinWeight;
   for (let i = 0; i < w.count; i++) gan(w.getX(i) + w.getY(i) + w.getZ(i) + w.getW(i), 1, 1e-5, `đỉnh ${i}`);
-});
+} });
 
 test('gập khuỷu và gối tới 120 độ ở cả bốn người: không bẹp, không hở khe', () => {
   for (const id of Object.keys(NGUOI)) for (const [chi, dau, manh, duoi] of [['khuyu', -1, manhTay, 'cangTayP'], ['gối', 1, manhChan, 'ongChanP']]) {
@@ -138,4 +142,73 @@ test('dừng thì thân trên còn đà: ngực đổ tới rồi mới về, tr
 test('đường cong khung chính đi qua đúng từng khung và khép kín', () => {
   const f = vong([[0, 1], [0.3, 3], [0.7, -2]]);
   for (const [p, v] of [[0, 1], [0.3, 3], [0.7, -2], [0.99999, 1]]) gan(f(p), v, 1e-3);
+});
+
+// Bay với đúng công thức vận tốc của trò chơi. lenh(t): { di, phanh, lao, ngam, ma, dung, ban, viec }.
+const ngoai = dungNguoiDa(k, 'viet', 'ngoai', chat);
+dungVuKhi(k, ngoai);
+for (const ma of ['TOL-602', 'TOL-603']) ngoai.dungMon(ma);
+function bay(lenh, giay, { yen = false } = {}) {
+  const m = ngoai;
+  const dt = 1 / 60;
+  const [dong, cam] = [createDongTacBay(T), createCam()];
+  const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, mode: 'flying', hold: null };
+  const gia = { x: 0, z: 0 };
+  let d = null;
+  const ra = [];
+  for (let i = 0; i < giay * 60; i++) {
+    const t = i * dt;
+    const L = { di: [0, 0], ...lenh(t) };
+    const cu = { x: pl.vx, z: pl.vz };
+    const v = L.lao ? { x: L.di[0] * 15, z: L.di[1] * 15 } : L.phanh ? approach(cu, { x: 0, z: 0 }, 36, dt).end : pl.dashing ? { x: (cu.x / 15) * 4.8, z: (cu.z / 15) * 4.8 } : steer(cu, { x: L.di[0], z: L.di[1] }, { maxSpeed: 4.8, accel: 18, decel: 12, reverseMul: 2 }, dt).end;
+    const h = L.ngam ?? (Math.hypot(...L.di) ? L.di : [pl.faceX, pl.faceZ]);
+    Object.assign(pl, { vx: v.x, vz: v.z, x: pl.x + v.x * dt, z: pl.z + v.z * dt, dashing: !!L.lao, mode: L.phanh ? 'braking' : 'flying', aiming: !!L.dung, faceX: h[0] / Math.hypot(...h), faceZ: h[1] / Math.hypot(...h) });
+    for (const q of ['x', 'z']) gia[q] += (Math.max(-30, Math.min(30, (v[q] - cu[q]) / dt)) - gia[q]) * (1 - Math.exp(-10 * dt));
+    const viec = { gia, giu: null, khoan: null, tia: null, nhat: 0, ban: L.ban === undefined || t < L.ban ? 9 : t - L.ban, sung: { BodyTiltDeg: 18, BodyTime: 0.45 }, dau: 9, dung: 0, ...L.viec };
+    d = tronDang(d, dangCua(pl, t, { yen, tay: L.ma ? 1 : 0, haiTay: false, viec, id: 'viet' }), dt);
+    const o = L.ma ? { ma: L.ma, bac: 1, dung: !!L.dung, ban: viec.ban < 0.2, giat: 0, goc: gocMat(pl.faceX, pl.faceZ), trai: true, ep: pl.dashing ? 1 : 0 } : null;
+    const a = o ? cam.truoc(d, o, dt) : d;
+    const truoc = JSON.stringify([pl, viec]);
+    dong.dat(m, a, pl, dt, { id: 'viet', yen, viec, cam: o ? cam : null });
+    const g = o ? cam.sau(m, a, o) : null;
+    assert.equal(JSON.stringify([pl, viec]), truoc, 'không đổi người chơi');
+    m.goc.updateMatrixWorld(true);
+    const cho = Object.fromEntries(Object.entries(m.xuong).map(([ten, x]) => [ten, x.getWorldPosition(new T.Vector3())]));
+    assert.ok(Object.values(cho).every((w) => w.toArray().every(Number.isFinite)), `khung ${i}`);
+    ra.push({ t, cho, g, pl: { ...pl }, tay: g && [['P', TAY_SAU], ['T', VU_KHI[g.name].truoc]].map(([s, cham]) => m.khop[`khuyu${s}`].localToWorld(m.long[s].clone()).distanceTo(g.localToWorld(new T.Vector3(...cham)))), nong: g && new T.Vector3(0, 0, 1).applyQuaternion(g.getWorldQuaternion(new T.Quaternion())) });
+  }
+  return ra;
+}
+
+test('ngoài không gian: hai tay luôn đúng chỗ nắm, nòng đúng hướng ngắm khi bay tám hướng và khi bắn', () => {
+  for (const ma of ['TOL-601', 'TOL-602', 'TOL-603']) for (let h = 0; h < 8; h++) {
+    const a = (h * Math.PI) / 4;
+    for (const o of bay((t) => ({ di: [Math.cos(a), Math.sin(a)], ngam: [1, 0], ma, dung: t > 0.2, ban: 0.8 }), 1.3).slice(30)) {
+      assert.ok(Math.max(...o.tay) < 0.03, `${ma} hướng ${h}: tay cách chỗ nắm ${Math.max(...o.tay).toFixed(3)}`);
+      assert.ok(Math.abs(Math.atan2(o.nong.z, o.nong.x)) < 0.035, `${ma} hướng ${h}: nòng lệch`);
+    }
+  }
+});
+
+test('ngoài không gian: đẩy đi thì chân thả lại sau, phanh thì chân văng tới trước rồi về, dừng rồi còn trôi nhẹ', () => {
+  const lech = (o) => (o.cho.banChanP.x + o.cho.banChanT.x) / 2 - o.cho.hong.x; // bàn chân so với hông, theo hướng bay
+  const ra = bay((t) => ({ di: t < 1.2 ? [1, 0] : [0, 0], phanh: t >= 1.2, ma: 'TOL-601' }), 3.2);
+  const luc = (a, b) => ra.filter((o) => o.t >= a && o.t < b).map(lech);
+  assert.ok(Math.min(...luc(0.2, 1.2)) < -0.25, `bay: chân lùi ${Math.min(...luc(0.2, 1.2)).toFixed(2)}`);
+  const yen = luc(2.9, 3.2).reduce((s, v) => s + v, 0) / 18;
+  assert.ok(Math.max(...luc(1.2, 2)) > yen + 0.1, `phanh: chân tới ${Math.max(...luc(1.2, 2)).toFixed(2)}, lúc yên ${yen.toFixed(2)}`);
+  const dong = (a, b) => { const ds = ra.filter((o) => o.t >= a && o.t < b).map((o) => o.cho.dau.x); return Math.max(...ds) - Math.min(...ds); };
+  assert.ok(dong(1.4, 2) > 0.02, 'dừng rồi thân còn lắc');
+});
+
+test('ngoài không gian: đổi hướng, Dash, phanh, đổi súng liên tục mà không khớp nào nhảy tư thế. Giảm chuyển động thì chân văng ít hơn', () => {
+  const S = Math.SQRT1_2;
+  const lenh = (t) => { const i = Math.floor(t / 0.33) % 9; return { di: [[1, 0], [-1, 0], [0, 1], [0, 0], [S, -S], [-S, S], [0, 0], [1, 0], [0, -1]][i], phanh: i === 6, lao: i === 7 && t % 0.33 < 0.22, ma: i % 3 ? 'TOL-603' : 'TOL-601', ngam: [Math.cos(i * 2), Math.sin(i * 2)], dung: i % 2 === 0 }; };
+  const ra = bay(lenh, 6);
+  for (let i = 4; i < ra.length; i++) for (const ten of ['hong', 'song3', 'dau', 'lung', 'ongChanP', 'ongChanT', 'muiChanP', 'muiChanT']) {
+    const xa = ra[i].cho[ten].distanceTo(ra[i - 1].cho[ten]);
+    assert.ok(xa < 0.24, `${ten} đi ${xa.toFixed(2)} u trong khung ${i}`);
+  }
+  const vang = (yen) => { const x = bay((t) => ({ di: t < 1 ? [1, 0] : [-1, 0], ngam: [1, 0] }), 2, { yen }).slice(60).map((o) => o.cho.muiChanP.x - o.cho.hong.x); return Math.max(...x) - Math.min(...x); };
+  assert.ok(vang(true) < vang(false) * 0.95, `${vang(true).toFixed(2)} so với ${vang(false).toFixed(2)}`);
 });

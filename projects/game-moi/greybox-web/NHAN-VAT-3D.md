@@ -128,17 +128,18 @@ Lead góp ý Việt đi bị cong lưng. Dựng model Unity thì theo số ở �
 - Dáng: nghiêng cả người từ cổ chân, đi 2 độ, chạy 5 độ. Gối chân trụ lúc giữa bước dưới 8 độ. Số riêng từng người ở `KIEU` trong `src/nhan-vat/buoc.mjs`.
 - Model không có khớp cột sống.
 
-## Bản có xương và da bám (GD-150, bước 1: Việt, đồ trong trạm)
+## Bản có xương và da bám (GD-150, bước 1 và 2: Việt, hai bộ đồ)
 
 Mặc định vẫn là bản khối rời. Bật bản mới: thêm `?xuong=1` vào địa chỉ trang, hoặc `greybox.ctx.render.nhanVat.xuong = true` khi đang chạy. Người và bộ đồ chưa có bản mới thì tự dùng bản cũ.
 
 | File trong `src/nhan-vat/` | Việc |
 |---|---|
-| `xuong.mjs` | Bộ xương chung, 31 xương (Việt thêm 3 xương cho đồ treo), chỗ khớp lấy từ `so-do.mjs` của từng người. Khuỷu và gối có thêm một xương phụ xoay nửa góc để chỗ gập giữ bề dày |
+| `xuong.mjs` | Bộ xương chung, 31 xương (thêm một xương cho cụm bộ đẩy, và xương cho đồ treo từng người), chỗ khớp lấy từ `so-do.mjs` của từng người. Khuỷu và gối có thêm một xương phụ xoay nửa góc để chỗ gập giữ bề dày |
 | `da.mjs` | Nối hai khối ống qua khớp thành một ống liền, chia trọng số, shader có bám xương. Hình phủ và nét mực dùng lại của `khoi.mjs` |
-| `dung-da.mjs` | Ráp cả người. Đồ treo có xương riêng (`RIENG_DA`): hai tay áo buộc hông, đèn ngực của Việt |
-| `dong-tac.mjs` | Chuyển động: khung chính theo pha bước, lò xo ăn theo gia tốc, bàn chân ghim trên sàn. Nét riêng từng người ở bảng `NET` |
+| `dung-da.mjs` | Ráp cả người từ cùng các mảnh với bản cũ (`gomManh` ở `dung.mjs`). Đồ treo có xương riêng (`RIENG_DA`): hai tay áo buộc hông, đèn ngực, túi hông của Việt |
+| `dong-tac-bay.mjs` | Lơ lửng, bay, đổi hướng, phanh, Dash, giật súng: ngực, hông, chân, đầu, tay mỗi đoạn một lò xo ăn theo thay đổi vận tốc. Súng và khóa tay vẫn ở `vu-khi.mjs`. Nét riêng ở bảng `NET_BAY` |
+| `dong-tac.mjs` | Chuyển động trên sàn: khung chính theo pha bước, lò xo ăn theo gia tốc, bàn chân ghim trên sàn. Nét riêng từng người ở bảng `NET` |
 
 - Quay cũ và mới cạnh nhau: `node tools/nhan-vat-3d/quay-xuong.mjs <thư mục ra>`.
 - Chuyển động tính bằng code nên chưa có clip để xuất. Bộ xương và da là loại GLB nhận được, xuất thử ở bước 5 của `briefs/dot58-xuong-va-chuyen-dong.md`.
-- Khi bưng hàng, bấm máy, nhặt đồ, tay vẫn theo dáng cũ trong `dang.mjs`.
+- Khi bưng hàng, bấm máy, nhặt đồ, khoan, kéo buồng, mở hòm, uống Oxy, ngạt thì đích của khớp vẫn lấy từ dáng cũ trong `dang.mjs`.

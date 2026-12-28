@@ -59,7 +59,7 @@ function khungKhop(k, so) {
   const xoay = k.nhom(goc, [0, 0, 0], 'xoay');
   const nga = k.nhom(xoay, [0, 0.5, 0], 'nga');
   const than = k.nhom(nga, [0, -0.5, 0], 'than');
-  const cho = { than: [0, 0, 0], dau: so.dau, lung: [0, 0.7, -0.15] };
+  const cho = { than: [0, 0, 0], dau: so.dau, lung: CHO_LUNG };
   const khop = { goc, xoay, nga, than, dau: k.nhom(than, cho.dau, 'dau'), lung: k.nhom(than, cho.lung, 'lung') };
   for (const [ten, s] of [['P', 1], ['T', -1]]) {
     for (const [con, cha] of [['vai', null], ['khuyu', 'vai'], ['hong', null], ['goi', 'hong']]) {
@@ -132,19 +132,23 @@ export function soCua(id, bo) {
   return id === 'viet' ? { ...goc, boPhan: goc.boPhan.map(nan) } : goc;
 }
 
-export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
-  const so = soCua(id, bo);
+/** Lòng bàn tay tính từ khớp khuỷu, chỗ khóa vào tay cầm của vũ khí. */
+export const longCua = (T, so, khuyu) => Object.fromEntries(['P', 'T'].map((s) => { const { hang } = so.boPhan.find((b) => b.ten === `ban-tay${s}` || b.ten === `ban-tay-${s}`); const h = hang[hang.length >> 1]; return [s, new T.Vector3(h[1], h[0], h[3]).sub(new T.Vector3(...khuyu(s)))]; }));
+/** Đáy các vòi xả trong khớp lưng: hàng cuối của khối là chỗ khí đẩy ra. Jonas và Mei có hai vòi. */
+export const voiCua = (so, lung) => so.boPhan.filter((b) => /^voi[PT]?$/.test(b.ten)).map((b) => b.hang.at(-1)).map((h) => [h[1] - lung[0], h[0] - lung[1], h[3] - lung[2]]);
+export const CHO_LUNG = [0, 0.7, -0.15];
+
+/** Mọi mảnh của một người trong một bộ đồ: khối đo từ tranh và món dựng riêng. nhan(khớp, mảnh, tên bộ phận). khop: chỗ gắn kính mũ và đèn, cho: chỗ các khớp lúc đứng thẳng. */
+export function gomManh(k, id, bo, so, khop, cho, nhan) {
   const r = RIENG[id];
-  const { khop, cho } = khungKhop(k, so.khop);
-  const theoKhop = {};
-  const them = (ten, ...m) => (theoKhop[ten] ??= []).push(...m);
+  const them = (ten, ...m) => m.forEach((x) => nhan(ten, x));
   const doNgua = bo === 'ngoai' ? r.ngua : r.nguaTram;
   const tamDau = doNgua && (bo === 'ngoai' ? so.boPhan.find((b) => b.cau).cau : cho.dau);
   const ngua = (m) => { // nét vẽ đã gắn theo tư thế thẳng nên xoay sau không lem
     if (tamDau) m.g.translate(0, -tamDau[1], -tamDau[2]).rotateX(-doNgua * Math.PI / 180).translate(0, tamDau[1], tamDau[2]);
     return m;
   };
-  for (const b of so.boPhan) { const m = b.cau ? k.voCau(b) : b.dia ? k.diaGoi(b) : k.ongDo(b); them(b.khop, /^(dau|chom-toc|ngon-toc|duoi-toc)/.test(b.ten) ? ngua(m) : m); }
+  for (const b of so.boPhan) { const m = b.cau ? k.voCau(b) : b.dia ? k.diaGoi(b) : k.ongDo(b); nhan(b.khop, /^(dau|chom-toc|ngon-toc|duoi-toc)/.test(b.ten) ? ngua(m) : m, b.ten); }
 
   const [gx, gy, gz, cao] = (bo === 'tram' && r.quaiTram?.goc) || r.goc;
   const diem = ([x, y, z]) => [(x - gx) / cao, 1 - (y - gy) / cao, (z - gz) / cao];
@@ -167,10 +171,14 @@ export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
     for (const o of [r.can, r.canDay, r.xach]) if (o) them('lung', k.ong(o.diem.map(diem), o.r / cao, r.mauDay));
   }
   if (id === 'niamh' && bo === 'tram') tocDai(k, khop, cho, them);
+}
+
+export function dungModel(k, id, bo, chat = () => k.chatVe(null)) {
+  const so = soCua(id, bo);
+  const { khop, cho } = khungKhop(k, so.khop);
+  const theoKhop = {};
+  gomManh(k, id, bo, so, khop, cho, (ten, m) => (theoKhop[ten] ??= []).push(m));
   for (const [ten, manh] of Object.entries(theoKhop)) k.gan(khop[ten], manh, cho[ten], chat(HINH(id, bo)));
   khop.goc.scale.setScalar(coModelCua(id));
-  // Lòng bàn tay tính từ khớp khuỷu, chỗ khóa vào tay cầm của vũ khí.
-  const long = Object.fromEntries(['P', 'T'].map((s) => { const { hang } = so.boPhan.find((b) => b.ten === `ban-tay${s}` || b.ten === `ban-tay-${s}`); const h = hang[hang.length >> 1]; return [s, new k.T.Vector3(h[1], h[0], h[3]).sub(new k.T.Vector3(...cho[`khuyu${s}`]))]; }));
-  const day = so.boPhan.filter((b) => /^voi[PT]?$/.test(b.ten)).map((b) => b.hang.at(-1)); // hàng cuối là đáy vòi xả, chỗ khí đẩy ra. Jonas và Mei có hai vòi
-  return { khop, long, chan: { hong: so.khop.hong, goi: so.khop.goi }, cao: coModelCua(id), voi: day.map((h) => [h[1] - cho.lung[0], h[0] - cho.lung[1], h[3] - cho.lung[2]]) };
+  return { khop, long: longCua(k.T, so, (s) => cho[`khuyu${s}`]), chan: { hong: so.khop.hong, goi: so.khop.goi }, cao: coModelCua(id), voi: voiCua(so, cho.lung) };
 }
