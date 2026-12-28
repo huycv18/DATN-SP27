@@ -78,7 +78,7 @@ def bon(ra):
     vt, nt = lay("viet-niamh-trong-v1.png")
     vd, nd = lay("viet-niamh-ngoai-dung-v1.png")
     vb, nb = lay("viet-niamh-ngoai-v1.png")
-    jb, mb = lay("jonas-mei-bay-v1.png")
+    jb, mb = lay("jonas-mei-bay-v2.png")
     U = 560  # px cho 1 u
     dung = lambda *im: [(i, U * CAO[t] / i.height) for t, i in zip(ten, im)]
     kv = .97 * U * CAO["VIỆT"] / vb.height
