@@ -55,6 +55,7 @@ export const MO_DAU = {
   phimThem: [['1 đến 4', 'Đổi đồ đang cầm'], ['R', 'Từ chối ở cảng']], // chỉ ở bảng của Cài đặt, bảng Cách chơi giữ tám dòng
   phim: [['W A S D', 'Bay'], ['Chuột trái', 'Dùng đồ đang cầm'], ['E', 'Nhặt, mở, về ở hành lang'], ['Shift, Space', 'Lướt nhanh, phanh'], ['F', 'Giữ: về ở Recall Beacon'], ['G', 'Giữ: dùng bình Oxy'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
 };
+export const BAT_YEU = 'Skitter Ray và Arc Eel phải bắn yếu bớt thì Tether mới bám.'; // Sổ tay máy tính cũng ghi câu này
 // Trang Cách chơi trên màn chạm (GD-151), thay bảng phím. Câu của GDM, đã sửa theo cách game chạy.
 export const CACH_CHAM = {
   dau: 'Cầm ngang điện thoại, chơi bằng hai ngón cái.',
@@ -65,7 +66,7 @@ export const CACH_CHAM = {
     ['Phanh', 'Giữ để dừng lại.'],
     ['Nút lớn bên phải', 'Hiện khi có việc để làm: nhặt, khoan, mở container, qua cổng.'],
     ['Thanh đồ ở dưới', 'Chạm một ô để đổi dụng cụ.'],
-    ['Bắt sống', 'Cầm Tether, giữ cần phải về phía con vật cho tới khi vòng đầy. Còn nhiều máu thì được nhiều sao.'],
+    ['Bắt sống', 'Cầm Tether, giữ cần phải về phía con vật cho tới khi vòng đầy. Còn nhiều máu thì được nhiều sao. ' + BAT_YEU],
   ],
 };
 export const THUA = { chon: 'Chọn 1 món giữ, còn lại mất', ve: 'Không sao, chuyến sau đi tiếp.' }; // tut.t53, demo.fail

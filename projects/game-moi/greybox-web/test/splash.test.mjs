@@ -1,7 +1,7 @@
 // Màn splash (GD-134): thanh chỉ tăng, phần hỏng không kẹt, mạng đứng thì có đường vào.
 import { readFileSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { MEO, PHAN, createTienDo, createSplash } from '../src/splash.mjs';
+import { MEO, MEO_CHAM, PHAN, createTienDo, createSplash } from '../src/splash.mjs';
 
 const ngu = (ms) => new Promise((xong) => { setTimeout(xong, ms); });
 const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -74,7 +74,8 @@ test('mẹo và chữ khớp strings.tsv, index.html đủ chỗ cho thanh', () 
   const chuoi = Object.fromEntries(doc('../../strings/strings.tsv').split(/\r?\n/).map((d) => d.split('\t')));
   for (const [ma, chu] of Object.entries(MEO)) assert.equal(chu, chuoi[ma], ma);
   const html = doc('../index.html');
-  for (const chu of [MEO.UI_TIP_01, chuoi.UI_SPLASH_CHAM, chuoi.UI_SPLASH_LAI, 'class="meo"', 'class="thanh"', 'class="so"', 'class="cham"']) assert.ok(html.includes(chu), chu);
+  assert.deepEqual(Object.keys(MEO_CHAM), Object.keys(MEO));
+  for (const chu of [MEO.UI_TIP_01, MEO_CHAM.UI_TIP_01, chuoi.UI_SPLASH_CHAM, chuoi.UI_SPLASH_LAI, 'class="meo"', 'class="thanh"', 'class="so"', 'class="cham"']) assert.ok(html.includes(chu), chu);
 });
 
 test('mở 20 lần: lần đầu là tranh đầu danh sách, không lần nào trùng lần trước, chỉ tải tranh được chọn', () => {

@@ -5,11 +5,11 @@
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
 import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
-import { nhanVat } from '../data/cai-dat.mjs';
+import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { CANH, NOI, cauNoi, THE_CHUONG_1 } from '../data/thoai.mjs';
-import { KET, THUA } from '../data/chi-dan.mjs';
+import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
 import * as manCuaKhi from '../ui/man/cua-khi.mjs';
@@ -278,9 +278,11 @@ function moKhoang(ctx, id) {
 const CACH_CHOI = [
   { id: 'vong', ten: 'Kiếm Tally và nâng cấp', noi: ['Ra ngoài khai thác, mang tài nguyên về Kho', 'Xưởng, thẻ Chế: tinh chế đồ thô thành vật liệu', 'Buổi tối mở cảng bán hàng lấy Tally', 'Xưởng, thẻ Nâng cấp: dùng Tally và đồ tinh chế để có dụng cụ mới, đồ tốt hơn'] },
   { id: 'bay', ten: 'Bay', noi: ['W A S D hoặc mũi tên để bay. Chuột để quay hướng nhìn', 'Shift để Dash. Space (giữ) để phanh', 'M mở World Map, thời gian không dừng'] },
-  { id: 'dung', ten: 'Trang bị và nhặt đồ', noi: ['Chuột trái dùng trang bị ở ô đang chọn. 1 đến 4 hoặc con lăn để đổi ô', 'E để nhặt, giữ E để mở hòm, bắt bằng tay, qua cửa', 'Tab mở Cargo'] },
+  { id: 'dung', ten: 'Trang bị và nhặt đồ', noi: ['Chuột trái dùng trang bị ở ô đang chọn. 1 đến 4 hoặc con lăn để đổi ô', 'E để nhặt, giữ E để mở hòm, bắt bằng tay, qua cửa', BAT_YEU, 'Tab mở Cargo'] },
   { id: 've', ten: 'Đường về và Oxy', noi: ['Vào Recovery Corridor rồi bấm E để về', 'Giữ F gọi Recall Beacon khi đã tìm ra Beacon', 'Giữ G dùng bình Oxy. Hết Oxy là thất bại, chỉ giữ được một món'] },
 ];
+// Màn chạm: mục nào nói phím thì thay bằng bảng của trang Cách chơi (GD-151).
+const cachChoi = () => (mayManCham() ? [CACH_CHOI[0], { id: 'dk', ten: 'Điều khiển', noi: CACH_CHAM.muc.map(([ten, viec]) => `${ten}: ${viec}`) }] : CACH_CHOI);
 
 function moSoTay(ctx, ui) {
   const g = ctx.game;
@@ -301,7 +303,7 @@ function moSoTay(ctx, ui) {
   } else if (idMuc === 'congthuc') {
     ds = CONG_THUC_XUONG(ctx).map((r) => ({ id: r.RecipeID, ten: game.tenVat(ctx, r.OutputID), noi: r.inputs.map((i) => `${game.tenVat(ctx, i.itemId)} x${i.qty}`) }));
   } else if (idMuc === 'cachchoi') {
-    ds = CACH_CHOI;
+    ds = cachChoi();
   } else {
     ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [game.nhiemVu(ctx)] },
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];

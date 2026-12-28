@@ -6,6 +6,12 @@ export const MEO = { // chữ theo strings/strings.tsv
   UI_TIP_03: 'Giữ F ở Recall Beacon để về trạm',
   UI_TIP_04: 'Bấm Tab xem túi đồ, M xem bản đồ',
 };
+export const MEO_CHAM = { // màn chạm (GD-151), cùng thứ tự với MEO
+  UI_TIP_01: 'Dash để lướt nhanh né đòn, giữ Phanh để dừng',
+  UI_TIP_02: 'Oxy sắp cạn thì giữ nút Bình để dùng',
+  UI_TIP_03: 'Giữ nút Về trạm ở Recall Beacon để về',
+  UI_TIP_04: 'Chạm ô kg để xem Cargo, chạm bản đồ nhỏ để xem bản đồ lớn',
+};
 /** Mỗi phần chiếm bao nhiêu trên thanh, gần đúng theo số KB phải tải. */
 export const PHAN = { ma: 48, bang: 17, nguoi: 8, home: 7, phong: 1, tram: 19 };
 export const TONG = Object.values(PHAN).reduce((a, b) => a + b, 0);
@@ -45,10 +51,10 @@ export function createSplash({ goc, ve = () => {}, cua = globalThis.window, gio 
   cua?.addEventListener('keydown', giuPhim, true);
   const nut = tim('button'); // trước khi có mã thì nút này là Tải lại
   if (nut) Object.assign(nut, { textContent: 'Vào luôn', onclick: () => boQua() });
-  const ds = Object.values(MEO);
   const dau = gio();
   const nhip = setInterval(() => {
     const meo = tim('.meo');
+    const ds = Object.values(goc?.ownerDocument?.documentElement?.classList.contains('cham') ? MEO_CHAM : MEO); // main gắn lớp sau khi dựng splash
     if (meo) meo.textContent = ds[Math.floor((gio() - dau) / DOI_MEO) % ds.length];
   }, 250);
   let het = false;
