@@ -19,7 +19,7 @@ async function trong(id, canh) {
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const nv = [await taoNhanVat({ makeCanvas }), await taoNhanVat({ makeCanvas })];
   if (nv.includes(null)) throw new Error('máy quay phải có WebGL');
-  nv[1].xuong = true;
+  [nv[0].xuong, nv[1].xuong] = [false, true];
   const so = { nhipDi: 1.6, nhip: 2, cham: 0.5, di: 1.4, toc: 2.3 }; // StationMovement
   const P = createProjection();
   const [T, S] = [[0, -1], [0, 1]]; // về phía người xem, chéo xuống phải, và quay lưng lại

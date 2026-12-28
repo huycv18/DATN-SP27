@@ -20,7 +20,8 @@ const k = taoDoNghe(T);
 const chat = () => k.chatVe(null);
 const VONG = 28;
 const SO = { nhipDi: 1.6, nhip: 2, cham: 0.5, di: 1.4, toc: 2.3 };
-const viet = dungNguoiDa(k, 'viet', 'tram', chat);
+const TRAM_CUA = { viet: dungNguoiDa(k, 'viet', 'tram', chat), niamh: dungNguoiDa(k, 'niamh', 'tram', chat) };
+const { viet } = TRAM_CUA;
 
 test('bộ xương nhận tỉ lệ của cả bốn người, cùng tên khớp, thứ tự từ chân lên đầu đúng, hai bên đối xứng', () => {
   let ten = null;
@@ -38,13 +39,13 @@ test('bộ xương nhận tỉ lệ của cả bốn người, cùng tên khớp
   }
 });
 
-test('Việt có xương, hai bộ đồ: đứng thẳng thì trùng khít bản khối rời, trọng số mỗi đỉnh cộng lại bằng 1', () => { for (const bo of ['tram', 'ngoai']) {
-  assert.ok(coDa('viet', bo) && !coDa('niamh', bo), 'mới có Việt');
-  const cu = dungModel(k, 'viet', bo);
+test('Việt và Niamh có xương, hai bộ đồ: đứng thẳng thì trùng khít bản khối rời, trọng số mỗi đỉnh cộng lại bằng 1', () => { for (const id of ['viet', 'niamh']) for (const bo of ['tram', 'ngoai']) {
+  assert.ok(coDa(id, bo) && !coDa('jonas', bo), 'chưa tới Jonas và Mei');
+  const cu = dungModel(k, id, bo);
   datDang(cu, DANG_THANG);
-  const moi = dungNguoiDa(k, 'viet', bo, chat);
+  const moi = dungNguoiDa(k, id, bo, chat);
   const hop = [cu.khop.goc, moi.goc].map((g) => { g.updateMatrixWorld(true); return new T.Box3().setFromObject(g, true); });
-  for (const mep of ['min', 'max']) for (const t of ['x', 'y', 'z']) gan(hop[1][mep][t], hop[0][mep][t], 0.012, `${mep} ${t}`);
+  for (const mep of ['min', 'max']) for (const t of ['x', 'y', 'z']) gan(hop[1][mep][t], hop[0][mep][t], 0.012, `${id} ${bo} ${mep} ${t}`);
   const w = moi.luoi[0].geometry.attributes.skinWeight;
   for (let i = 0; i < w.count; i++) gan(w.getX(i) + w.getY(i) + w.getZ(i) + w.getW(i), 1, 1e-5, `đỉnh ${i}`);
 } });
@@ -69,12 +70,12 @@ test('gập khuỷu và gối tới 120 độ ở cả bốn người: không b�
 });
 
 // Chạy với mô phỏng như trong trạm. lenh(t): [hướng x, hướng z, tốc độ].
-function chay(lenh, giay, them = {}) {
-  const m = viet;
+function chay(lenh, giay, them = {}, id = 'viet') {
+  const m = TRAM_CUA[id];
   const dt = 1 / 60;
   const dong = createDongTac(T);
   const cu = createBuoc();
-  const cuM = dungModel(k, 'viet', 'tram');
+  const cuM = dungModel(k, id, 'tram');
   const pl = { x: 0, z: 0, vx: 0, vz: 0, faceX: 1, faceZ: 0, nhinX: 1, nhinZ: 0 };
   let d = null;
   const ra = [];
@@ -90,11 +91,11 @@ function chay(lenh, giay, them = {}) {
     const g = Math.atan2(Math.sin(c), Math.cos(c));
     const xoay = a + Math.sign(g) * Math.min(Math.abs(g), 3 * Math.PI * dt);
     Object.assign(pl, { faceX: Math.cos(xoay), faceZ: Math.sin(xoay) });
-    d = tronDang(d, dangCua(pl, i * dt, { dung: true, id: 'viet', ...them }), dt);
+    d = tronDang(d, dangCua(pl, i * dt, { dung: true, id, ...them }), dt);
     const truoc = JSON.stringify(pl);
-    dong.dat(m, { ...d }, pl, dt, { id: 'viet', so: SO, ...them });
+    dong.dat(m, { ...d }, pl, dt, { id, so: SO, ...them });
     assert.equal(JSON.stringify(pl), truoc, 'không đổi người chơi');
-    cu.dat({ ...d }, pl, cuM, dt, { id: 'viet', so: SO, ...them });
+    cu.dat({ ...d }, pl, cuM, dt, { id, so: SO, ...them });
     m.goc.updateMatrixWorld(true);
     const cho = {};
     for (const [t, x] of Object.entries(m.xuong)) { const w = x.getWorldPosition(new T.Vector3()); assert.ok(w.toArray().every(Number.isFinite), `${t} khung ${i}`); cho[t] = [pl.x + w.x, w.y, pl.z - w.z]; }
@@ -105,10 +106,10 @@ function chay(lenh, giay, them = {}) {
 const truot = (ra) => { let xa = 0; for (const b of ['P', 'T']) { let dau = null; for (const o of ra) { if (!o.tru[b]) { dau = null; continue; } const q = o.cho[`muiChan${b}`]; dau ??= q; xa = Math.max(xa, Math.hypot(q[0] - dau[0], q[2] - dau[2])); } } return xa; };
 
 test('chân trụ không trượt quá 0,05 u, không lún sàn, nhịp bước bằng bản cũ', () => {
-  for (const [v, them] of [[0.8, {}], [1.4, {}], [2.3, {}], [4.75, {}], [4.04, { tay: 1 }], [2.3, { yen: true }]]) {
-    const ra = chay(() => [1, 0, v], 3, them).slice(60);
+  for (const id of ['viet', 'niamh']) for (const [v, them] of [[0.8, {}], [1.4, {}], [2.3, {}], [4.75, {}], [4.04, { tay: 1 }], [2.3, { yen: true }]]) {
+    const ra = chay(() => [1, 0, v], 3, them, id).slice(60);
     const xa = truot(ra);
-    assert.ok(xa < 0.05, `${v} u/s trượt ${xa.toFixed(3)} u`);
+    assert.ok(xa < 0.05, `${id} ${v} u/s trượt ${xa.toFixed(3)} u`);
     assert.ok(ra.every((o) => ['P', 'T'].every((b) => o.cho[`muiChan${b}`][1] > -0.01)), `${v}: chân lún`);
     const vongBuoc = (t) => ra.filter((o, i) => i && o[t] < ra[i - 1][t] - 0.5).length;
     assert.ok(Math.abs(vongBuoc('pha') - vongBuoc('phaCu')) <= 1, `${v}: nhịp ${vongBuoc('pha')} so với ${vongBuoc('phaCu')}`);

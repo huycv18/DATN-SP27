@@ -9,7 +9,7 @@ import { dungNguoiDa, coDa } from './dung-da.mjs';
 import { createDongTac } from './dong-tac.mjs';
 import { createDongTacBay } from './dong-tac-bay.mjs';
 import { datPhu } from './xuong.mjs';
-import { createDien, chonDien, canTrai } from './khung-chinh.mjs';
+import { createDien, chonDien, canTrai, bienCua } from './khung-chinh.mjs';
 import { VU_KHI, createCam, dungVuKhi } from './vu-khi.mjs';
 import { PX_U } from '../core/camera.mjs';
 
@@ -18,6 +18,7 @@ export const TEN = { viet: 'Việt', niamh: 'Niamh', jonas: 'Jonas', mei: 'Mei' 
 const NUA_TRON = 0.95; // nửa cạnh khung vẽ, u: đủ cho lúc ngả hết cỡ
 const NUA_SUNG = 1.1; // đang cầm vũ khí 3D thì nới ra cho đủ nòng
 const NET = 2; // vẽ to gấp đôi rồi thu lại cho mịn
+export const XUONG_MAC_DINH = ['viet']; // ai dùng bản có xương khi không ghi gì trên địa chỉ trang. Để trống là cả nhóm về bộ khớp cũ
 const RAD = Math.PI / 180;
 
 /** Trình duyệt có vẽ bằng card đồ họa không. Tắt tăng tốc phần cứng hay chỉ có WebGL giả bằng CPU thì là không. */
@@ -79,7 +80,9 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   let dongTac = null; // chuyển động trên bộ xương khi đứng trên sàn, thay cho buoc
   let dongTacBay = null; // và khi lơ lửng ngoài không gian
   let dien = null; // động tác phủ thêm: bấm máy, nhặt, khoan, uống Oxy...
-  let xuong = new URLSearchParams(globalThis.location?.search ?? '').get('xuong') === '1'; // GD-150: thêm ?xuong=1 để bật bản có xương, mặc định vẫn là khối rời
+  // GD-150: ?xuong=1 bật bản có xương cho mọi người đã dựng, ?xuong=0 về bộ khớp cũ, không ghi thì theo XUONG_MAC_DINH.
+  let xuong = { 1: true, 0: false }[new URLSearchParams(globalThis.location?.search ?? '').get('xuong')] ?? null;
+  const dungDa = (id, bo) => coDa(id, bo) && (xuong ?? XUONG_MAC_DINH.includes(id));
   let lucCu = null;
   let camSung = null; // dáng cầm vũ khí của người đang vẽ
 
@@ -149,7 +152,8 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     async dungSan(id) {
       for (const bo of ['tram', 'ngoai']) {
         await nghi();
-        const sung = Object.values(lay(id, bo).sung ?? {});
+        const da = dungDa(id, bo);
+        const sung = Object.values(lay(id, bo, da).sung ?? {});
         await nghi();
         for (const g of sung) g.visible = true;
         await gl.compileAsync(canh, ong);
@@ -157,8 +161,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         gl.render(canh, ong);
         for (const g of sung) g.visible = false;
         await nghi();
-        chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1 });
-        if (xuong && coDa(id, bo)) { await nghi(); lay(id, bo, true); await nghi(); chup(id, bo, null, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1, da: true }); }
+        chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1, da });
       }
     },
     get xuong() { return xuong; },
@@ -174,12 +177,12 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       lucCu = time;
       dangCu = tronDang(dangCu, dangCua(pl, time, { dung, yen, tay, haiTay, viec, id }), dt);
       let dang = yen ? dangCu : congXung(dangCu, pl, viec, time);
-      const da = !!(xuong && coDa(id, bo) && (dung ? so : bo === 'ngoai'));
+      const da = !!(dungDa(id, bo) && (dung ? so : bo === 'ngoai'));
       if (da && !dung) dang = dangCu; // giật súng và trúng đòn do dong-tac-bay.mjs đẩy vào lò xo
       if (!da || dung) dongTacBay = null;
       if (da && (dung ? !dongTac : !dongTacBay)) dien = createDien(T);
-      const dangDien = da ? chonDien(viec, pl, dung, time) : null;
-      const kenh = da ? dien.buoc(dangDien, dt) : null;
+      const dangDien = da ? chonDien(viec, pl, dung, time, yen || (sung && !dung) ? null : id) : null;
+      const kenh = da ? dien.buoc(dangDien, dt, bienCua(id, dangDien)) : null;
       if (da && !dung) { dongTac = buoc = null; } else if (da) {
         dongTac ??= createDongTac(T, dien);
         dongTac.dat(lay(id, bo, true), dangCu, pl, dt, { id, so, tay, yen, viec, kenh });

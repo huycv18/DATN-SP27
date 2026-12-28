@@ -75,7 +75,7 @@ function khungKhop(k, so) {
 // Tóc thả của Niamh lúc ở trong trạm (chinh/turnaround-niamh-v2.png). Rộng bằng đầu thêm khoảng 20%, ôm lưng, vuốt nhọn từ hông xuống ba lọn.
 // Đốt đầu dính sau đầu, chừa trán và mặt. Bốn đốt sau có khớp để trễ theo người.
 // Hàng: [cao, giữa ngang, nửa ngang, giữa dày, nửa dày], đơn vị là chiều cao cả người. Mặt trước của tóc đi sát sau lưng và hông.
-const TOC = [
+export const TOC = [
   [[[0.998, 0, 0.028, -0.018, 0.022], [0.975, 0, 0.046, -0.028, 0.03], [0.93, 0, 0.052, -0.036, 0.028], [0.885, 0, 0.054, -0.042, 0.024], [0.845, 0, 0.055, -0.052, 0.022], [0.81, 0, 0.055, -0.062, 0.02]]],
   [[[0.84, 0, 0.054, -0.052, 0.022], [0.78, 0, 0.056, -0.068, 0.02], [0.73, 0, 0.056, -0.07, 0.02], [0.695, 0, 0.056, -0.071, 0.02]]],
   [[[0.715, 0, 0.056, -0.07, 0.02], [0.67, 0, 0.056, -0.074, 0.02], [0.61, 0, 0.056, -0.084, 0.02], [0.565, 0, 0.056, -0.1, 0.019]]],
@@ -94,7 +94,7 @@ function tocDai(k, khop, cho, them) {
     const ten = i ? `toc${i}` : 'dau';
     if (i) {
       cho[ten] = [0, lon[0][0][0] - 0.015, lon[0][0][3]];
-      khop[ten] = k.nhom(cha, cho[ten].map((v, j) => v - goc[j]), ten);
+      khop[ten] ??= k.nhom(cha, cho[ten].map((v, j) => v - goc[j]), ten); // bản có xương đã dựng sẵn đốt tóc
       [cha, goc] = [khop[ten], cho[ten]];
     }
     lon.forEach((hang, n) => {

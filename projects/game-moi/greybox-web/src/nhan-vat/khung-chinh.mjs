@@ -50,8 +50,17 @@ export const KHUNG = {
     than: { chui: [[0, 0], [0.15, -8], [0.45, 26], [0.65, 14], [1, 0]], dui: [[0, 0], [0.2, 20], [0.5, -10], [0.68, -34], [1, 0]], goi: [[0, 0], [0.2, 40], [0.5, 10], [0.7, 26], [1, 0]], hz: [[0, 0], [0.15, -0.04], [0.45, 0.05], [1, 0]] } },
   va: { giay: 0.3, T: [[0, [0.3, -0.3, 0.6]], [0.06, [0, 0.05, 0.62]], [0.15, [0.1, 0, 0.8]], [0.3, [0.35, -0.4, 0.5]]], // K6
     than: { lung: [[0, 0], [0.06, 20], [0.3, 0]], dau: [[0, 0], [0.06, 16], [0.15, -12], [0.3, 0]], goi: [[0, 0], [0.08, 34], [0.3, 0]], dui: [[0, 0], [0.08, 26], [0.3, 0]] } },
+  // Cử chỉ riêng khi đứng yên 5 giây (S2, 7.2)
+  'cuChi-viet': { giay: 2.4, // đấm nhẹ nắm tay vào lòng bàn tay hai cái, vươn vai, ngẩng nhìn xa
+    T: [[0, NGHI], [0.3, [-0.42, -0.42, 0.52]], [1.05, [-0.42, -0.42, 0.52]], [1.45, [0.62, -0.5, -0.3]], [1.8, [0.6, -0.54, -0.28]], [2.4, NGHI]],
+    P: [[0, NGHI], [0.3, [-0.12, -0.42, 0.42]], [0.46, [-0.5, -0.4, 0.54]], [0.66, [-0.12, -0.42, 0.42]], [0.84, [-0.52, -0.4, 0.55]], [1.05, [-0.4, -0.42, 0.5]], [1.45, [0.62, -0.5, -0.3]], [1.8, [0.6, -0.54, -0.28]], [2.4, NGHI]],
+    than: { lung: [[0, 0], [0.4, 5], [1.05, 4], [1.45, -13], [1.8, -11], [2.4, 0]], dau: [[0, 0], [0.4, 14], [1, 12], [1.45, -14], [1.9, -10], [2.4, 0]], van: [[0, 0], [0.46, 7], [0.66, -5], [0.84, 8], [1.1, 0], [2.4, 0]], hy: [[0, 0], [0.46, -0.006], [1.45, 0.002], [2.4, 0]], nhin: [[0, 0], [1.3, 0], [1.7, 16], [2.1, 12], [2.4, 0]] } },
+  'cuChi-niamh': { giay: 2.6, // liếc đồng hồ Oxy ở cổ tay trái, gãi gáy, xoay vai
+    T: [[0, NGHI], [0.3, [-0.3, -0.2, 0.56]], [0.95, [-0.28, -0.18, 0.56]], [1.35, NGHI], [2.6, NGHI]],
+    P: [[0, NGHI], [0.95, NGHI], [1.3, [0.12, 0.36, -0.12]], [1.42, [0.08, 0.32, -0.16]], [1.54, [0.12, 0.38, -0.12]], [1.66, [0.08, 0.32, -0.16]], [2.1, [0.4, -0.7, 0.2]], [2.6, NGHI]],
+    than: { dau: [[0, 0], [0.25, 20], [0.9, 18], [1.3, 12], [1.7, 9], [2.1, 0], [2.6, 0]], nhin: [[0, 0], [0.25, 16], [0.9, 14], [1.3, -14], [1.7, -10], [2.2, 0], [2.6, 0]], van: [[0, 0], [0.3, -9], [0.95, -7], [1.4, 8], [2.1, -5], [2.35, 3], [2.6, 0]], siet: [[0, 0], [1.9, 0], [2.15, 0.7], [2.6, 0]], hx: [[0, 0], [0.4, 0.012], [1.7, 0.012], [2.6, 0]] } },
   dau: { giay: 0.36, T: [[0, [0.3, -0.4, 0.5]], [0.06, [-0.05, -0.35, 0.6]], [0.15, [0.62, 0.05, 0.6]], [0.36, [0.4, -0.5, 0.4]]], // K7: gập bụng, đầu và tay văng
-    than: { lung: [[0, 0], [0.07, 58], [0.16, 34], [0.36, 0]], dui: [[0, 0], [0.07, 52], [0.18, 30], [0.36, 0]], goi: [[0, 0], [0.09, 46], [0.2, 20], [0.36, 0]], dau: [[0, 0], [0.05, -12], [0.14, 26], [0.36, 0]] } },
+    than: { lung: [[0, 0], [0.07, 72], [0.16, 42], [0.36, 0]], dui: [[0, 0], [0.07, 66], [0.18, 38], [0.36, 0]], goi: [[0, 0], [0.09, 58], [0.2, 26], [0.36, 0]], dau: [[0, 0], [0.05, -12], [0.14, 26], [0.36, 0]] } },
   ngat: { giay: 1.5, lap: true, // K8
     P: [[0, [-0.32, 0.12, 0.36]], [0.75, [-0.3, 0.08, 0.4]], [1.5, [-0.32, 0.12, 0.36]]], T: [[0, [-0.3, 0.08, 0.4]], [0.75, [-0.32, 0.12, 0.36]], [1.5, [-0.3, 0.08, 0.4]]],
     than: { lung: [[0, 36], [0.75, 44], [1.5, 36]], dau: [[0, 18], [0.4, -4], [0.9, 22], [1.5, 18]], dui: [[0, 34], [0.35, 48], [0.75, 30], [1.1, 44], [1.5, 34]], goi: [[0, 46], [0.35, 60], [0.75, 40], [1.1, 58], [1.5, 46]] } },
@@ -95,8 +104,9 @@ export function docKhung(ds, t, lap) {
   return Array.isArray(a[1]) ? ra : ra[0];
 }
 
-/** Động tác đang làm: [tên trong KHUNG, giây từ lúc bắt đầu] hay null. viec: từ viec.mjs, dung: đứng trên sàn trạm. */
-export function chonDien(viec, pl, dung, gio) {
+/** Động tác đang làm: [tên trong KHUNG, giây từ lúc bắt đầu] hay null. viec: từ viec.mjs, dung: đứng trên sàn trạm. id: ai, để chọn cử chỉ riêng, bỏ trống khi bật Giảm chuyển động. */
+export function chonDien(viec, pl, dung, gio, id = null) {
+  const cuChi = () => { const c = KHUNG[`cuChi-${id}`]; const u = ((viec.dung ?? 0) - 5) % 8; return c && u >= 0 && u < c.giay ? [`cuChi-${id}`, u] : null; };
   if (viec.dien) return viec.dien; // gọi thẳng, cho cảnh và công cụ quay
   if (dung) {
     if (viec.noi) return ['noi', gio];
@@ -104,7 +114,7 @@ export function chonDien(viec, pl, dung, gio) {
     if (viec.dua < 0.4) return ['giao', viec.dua];
     if (viec.lay < 0.4) return ['nhat', viec.lay];
     if (viec.mo < 0.5) return ['bamMay', viec.mo];
-    return null;
+    return cuChi();
   }
   if (pl.mode === 'suffocating') return ['ngat', gio];
   if (viec.dau < 0.36) return ['dau', viec.dau];
@@ -117,8 +127,11 @@ export function chonDien(viec, pl, dung, gio) {
   if (viec.va < 0.3) return ['va', viec.va];
   if (viec.hetDan < 0.3) return ['hetDan', viec.hetDan];
   if (viec.qua < 1 && Math.hypot(pl.vx, pl.vz) < 2.5) return ['quaCua', viec.qua];
-  return null;
+  return cuChi();
 }
+/** Biên của từng người ở vài động tác (7.2), nhân vào phần thân. */
+const BIEN = { viet: { dau: 0.7 }, niamh: { noi: 0.8 }, jonas: { dau: 0.8 }, mei: { dau: 1.3, va: 1.3 } };
+export const bienCua = (id, dien) => BIEN[id]?.[dien?.[0]] ?? 1;
 /** Động tác này có cần tay trái rời súng không. */
 export const canTrai = (dien) => !!(dien && KHUNG[dien[0]].T);
 
@@ -131,7 +144,7 @@ export function createDien(T) {
   const tay = { P: { muc: 0 }, T: { muc: 0 } };
   return {
     /** Gọi mỗi khung. Trả các kênh thân, góc đã đổi ra rad. */
-    buoc(dien, dt) {
+    buoc(dien, dt, bien = 1) {
       const [ten, t] = dien ?? [];
       if (ten !== cu) { const n = KHUNG[ten]?.than?.nam; if (n && cu !== 'nam') Object.assign(s('nam'), { x: n[0][1], v: 0 }); cu = ten; } // cảnh nằm thì vào thẳng thế nằm
       const c = KHUNG[ten];
@@ -139,7 +152,7 @@ export function createDien(T) {
       const ra = {};
       for (const k of KENH) {
         const ds = c?.than?.[k];
-        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) : 0, (k === 'nam' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet'].includes(k) ? 1 : DO);
+        ra[k] = lo(s(k), ds ? docKhung(ds, luc, c.lap) * (k === 'nam' ? 1 : bien) : 0, (k === 'nam' || s('nam').x > 0.05) ? 3.2 : 9, 0.85, dt) * (['hx', 'hy', 'hz', 'day', 'nam', 'siet'].includes(k) ? 1 : DO);
       }
       for (const b of ['P', 'T']) {
         const h = tay[b];

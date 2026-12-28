@@ -130,7 +130,7 @@ Lead góp ý Việt đi bị cong lưng. Dựng model Unity thì theo số ở �
 
 ## Bản có xương và da bám (GD-150, bước 1 đến 3: Việt, hai bộ đồ)
 
-Mặc định vẫn là bản khối rời. Bật bản mới: thêm `?xuong=1` vào địa chỉ trang, hoặc `greybox.ctx.render.nhanVat.xuong = true` khi đang chạy. Người và bộ đồ chưa có bản mới thì tự dùng bản cũ.
+Ai dùng bản mới theo mặc định thì có tên trong `XUONG_MAC_DINH` ở `src/nhan-vat/index.mjs`. Bỏ tên ra là người đó về bộ khớp cũ, để trống là cả nhóm về bản cũ. Xem nhanh: `?xuong=1` bật cho mọi người đã dựng, `?xuong=0` về bản cũ, hoặc đặt `greybox.ctx.render.nhanVat.xuong` khi đang chạy. Người chưa dựng thì tự dùng bản cũ.
 
 | File trong `src/nhan-vat/` | Việc |
 |---|---|

@@ -1,5 +1,5 @@
 // Ráp một người có xương và da bám (GD-150) từ cùng số đo, hình phủ với bản khối rời ở dung.mjs.
-import { soCua, HINH, coModelCua, gomManh, longCua, voiCua, CHO_LUNG } from './dung.mjs';
+import { soCua, HINH, coModelCua, gomManh, longCua, voiCua, CHO_LUNG, TOC } from './dung.mjs';
 import { taoXuong } from './xuong.mjs';
 import { chatDa, vienDa, noiOng, theoDoc, gapMotPhia, ganDa, em } from './da.mjs';
 import { VIEN } from './mau.mjs';
@@ -13,7 +13,13 @@ export const RIENG_DA = {
     tram: { ngonCai: 'daViet', treo: { vatP: ['hong', 'ong-aoP'], vatT: ['hong', 'ong-aoT'], denNguc: ['song3', 'den'] } },
     ngoai: { treo: { tuiHong: ['hong', 'tui'] } },
   },
+  niamh: {
+    tram: { ngonCai: 'daNiamh', treo: { hopHong: ['duiT', 'hop-hong'] }, toc: true },
+    ngoai: { treo: { tuiHong: ['hong', 'tui'] } },
+  },
 };
+// Bốn đốt tóc nối từ sau đầu xuống, cùng chỗ khớp với tocDai ở dung.mjs.
+const dotToc = Object.fromEntries(TOC.slice(1).map((lon, i) => [`toc${i + 1}`, [i ? `toc${i}` : 'dau', [0, lon[0][0][0] - 0.015, lon[0][0][3]]]]));
 export const coDa = (id, bo) => !!RIENG_DA[id]?.[bo];
 
 const trongTay = (so, cho, b) => theoDoc(`baVai${b}`, [[cho[`canhTay${b}`][1] + 0.025, 0.03, `canhTay${b}`], [cho[`cangTay${b}`][1], gapMotPhia(cho[`cangTay${b}`][2], lay(so, 'tay-duoi', b).hang[1][4], 1), `cangTay${b}`, `khuyuPhu${b}`]]);
@@ -57,17 +63,19 @@ function manhNguoi(k, id, bo, so, cho, xuong, rieng) {
   const treo = Object.fromEntries(Object.entries(rieng.treo ?? {}).map(([x, [cha, ten]]) => [ten, theoDoc(cha, [[cho[x][1] - 0.012, 0.012, x]])]));
   const than = trongThan(cho);
   const mot = (x) => () => [[x, 1]];
+  const toc = rieng.toc && theoDoc('dau', ['toc1', 'toc2', 'toc3', 'toc4'].map((x) => [cho[x][1], 0.03, x])); // tóc liền qua các đốt
   const trongCua = (khop, ten, m) => {
     if (treo[ten]) return treo[ten];
+    if (toc && !ten && (khop === 'dau' || /^toc/.test(khop))) return toc;
     const b = /[PT]$/.exec(ten)?.[0];
     if (b) {
       if (/^vong-khuyu/.test(ten)) return mot(`khuyuPhu${b}`);
       if (/^(vong-goi|goi)/.test(ten)) return mot(`goiPhu${b}`);
-      if (/^(soc-tay|dem-vai)/.test(ten)) return trongTay(so, cho, b);
+      if (/^(soc-tay|dem-vai|cau-vai)/.test(ten)) return trongTay(so, cho, b);
       if (/^(soc-dui|co-bot|co-quan)/.test(ten)) return trongChan(so, cho, b);
-      if (/^(co-gang|vong-tay)/.test(ten)) return mot(`cangTay${b}`);
+      if (/^(co-gang|co-tay|vong-tay)/.test(ten)) return mot(`cangTay${b}`);
       if (/^ngon-cai/.test(ten)) return mot(`ngonCai${b}`);
-      if (/^de-?[PT]$/.test(ten)) return trongGiay(cho, b);
+      if (/^(vien-)?de-?[PT]$/.test(ten)) return trongGiay(cho, b);
     }
     if (ten === 'co') return theoDoc('dau', [[cho.co[1] + 0.03, 0.02, 'co']]);
     if (khop !== 'than') return mot(khop); // dau, lung
@@ -88,7 +96,7 @@ export function dungNguoiDa(k, id, bo, chat, manhCua = null) {
   const so = soCua(id, bo);
   const rieng = RIENG_DA[id]?.[bo] ?? {};
   const treo = Object.fromEntries(Object.entries(rieng.treo ?? {}).map(([x, [cha, ten]]) => { const h = lay(so, ten).hang[0]; return [x, [cha, [h[1], h[0], h[3]]]]; }));
-  const x = taoXuong(T, so, { lung: ['song3', CHO_LUNG], ...treo });
+  const x = taoXuong(T, so, { lung: ['song3', CHO_LUNG], ...treo, ...(rieng.toc && dotToc) });
   const { xuong, cho } = x;
   const goc = new T.Group();
   goc.add(xuong.goc);

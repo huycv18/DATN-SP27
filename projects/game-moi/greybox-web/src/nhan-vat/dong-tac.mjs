@@ -20,6 +20,15 @@ export const NET = {
     hong: 4, vai: 10.4, xoeTay: 17, vungDi: 17, vungChay: 26, gapDi: 19, gapChay: 84, // hông xoay, vai xoay ngược hông, tay
     nhac: 0.036, treThan: 0.05, nang: 1, cam: 3, // nhấc chân, thân trễ sau hông (giây), sức nặng lúc dừng, cằm ngẩng
     treo: { vatP: [2.6, 0.3, 26], vatT: [2.4, 0.3, 26], denNguc: [2.9, 0.25, 8] }, // đồ treo: nhịp lắc mỗi giây, độ tắt, góc lớn nhất
+    lacHong: 1.7, dauTruoc: 5.5, // hông đánh (độ), đầu quay nhanh hay chậm
+  },
+  niamh: { // gọn, để ý chung quanh: đầu đi trước, hông đánh, tay sát thân
+    nhip: 1.03, rong: 0.8, rongDung: 0.95, mui: 3,
+    chuiDi: 4, chuiChay: 10, nhun: 0.85, lac: 0.012,
+    hong: 6, vai: 8, xoeTay: 4, vungDi: 18, vungChay: 29, gapDi: 20, gapChay: 86,
+    nhac: 0.042, treThan: 0.04, nang: 0.8, cam: 0,
+    treo: { hopHong: [3, 0.3, 6] },
+    lacHong: 4, dauTruoc: 7.5, liec: 24, don: 0.02,
   },
 };
 
@@ -184,9 +193,13 @@ export function createDongTac(T, dien = null) {
       const chui = tron(k.chuiDi, k.chuiChay, chay) * kep(gia, 0, 1.6) * Math.min(1, manh * 1.4) * DO + nguc * 0.18 + kChui - tay * 0.05;
       const nangH = kY + tron(-0.0035, tron(HONG_DI(buoc), HONG_CHAY(buoc), chay) * k.nhun, manh) + lunHong + tho * 0.0008;
       const sin1 = Math.sin(TAU * pha);
-      const lech = -k.lac * lac * sin1 * (1 - chay * 0.5) + kX;
+      const lacH = k.lacHong * DO;
+      // Đứng lâu thì dồn sang một chân, 5 giây một lần, và liếc quanh mỗi 4 giây (nét của Niamh).
+      const donSang = lo(s('don'), k.don && !di && dung > 1.5 && !yen ? Math.sign(Math.sin((dung * Math.PI) / 5)) : 0, 0.9, 0.9, dt) * (k.don ?? 0);
+      const liec = lo(s('liec'), k.liec && !di && dung > 2 && !yen ? [0, 1, 0, -1][Math.floor(dung / 2) % 4] : 0, 2.2, 0.8, dt) * (k.liec ?? 0) * DO;
+      const lech = -k.lac * lac * sin1 * (1 - chay * 0.5) + kX + donSang;
       const toi = Math.sin(chui - kChui) * cho.hong[1] + kZ;
-      const nghiengHong = -0.03 * lac * sin1 - nghieng * 0.6;
+      const nghiengHong = -lacH * lac * sin1 - nghieng * 0.6 - donSang * 1.6;
       const matHong = mat + k.hong * DO * lac * song(0) - van * 0.35;
       // Nằm: ngả cả gốc ra sau quanh gót, dời về giữa. Chân vẫn giải như đang đứng.
       x.goc.quaternion.setFromAxisAngle(A.set(fz, 0, -fx), (-kNam * Math.PI) / 2);
@@ -308,14 +321,14 @@ export function createDongTac(T, dien = null) {
       const thang = -chui * 0.1;
       const cuiM = lo(s('cui'), tay * 0.02, 3.5, 0.8, dt) + kLung;
       const xoayP = (vai * song(0.02) - k.hong * DO * lac * song(0)) / 3;
-      const roll = (0.03 * lac * sin1 + nghieng * 0.35) / 2;
+      const roll = (lacH * lac * sin1 + nghieng * 0.35 + donSang * 1.6) / 2;
       quat(nguc * 0.3 + gapLung * 0.4 + thang + cuiM * 0.4, xoayP * 0.7 + van * 0.35, roll, x.song1.quaternion);
       quat(nguc * 0.35 + gapLung * 0.4 + cuiM * 0.35 - tho * 0.006, xoayP + van * 0.5 + kVan * 0.5, roll + (nghieng2 - nghieng) * 0.4, x.song2.quaternion);
       quat(nguc2 * 0.35 + gapLung * 0.3 + cuiM * 0.25 - tho * 0.014, xoayP * 1.3 + van * 0.5 + kVan * 0.5, -(0.012 * lac * Math.sin(TAU * (pha - treP))), x.song3.quaternion);
       x.song3.scale.set(1 + tho * 0.006, 1, 1 + tho * 0.014);
 
       // Đầu: giữ gần đứng yên khi thân lắc, quay tới hướng muốn đi trước thân.
-      const nhinDau = lo(s('nhin'), kep(con, -0.95, 0.95) + kep(quay * 0.02, -0.15, 0.15), 5.5, 0.72, dt);
+      const nhinDau = lo(s('nhin'), kep(con, -0.95, 0.95) + kep(quay * 0.02, -0.15, 0.15) + liec, k.dauTruoc, 0.72, dt);
       q3.copy(H.quaternion).multiply(x.song1.quaternion).multiply(x.song2.quaternion).multiply(x.song3.quaternion);
       quat(chui * 0.45 - k.cam * DO * (1 - tay * 0.5) + (dauLac - nguc2) * 0.9 + dauLac * 0.45 + gapLung * 0.3 - tho2 * 0.01 + cuiM * 0.5 + kDau + kChui * 0.55 * (1 - kNam), mat + nhinDau - van * 0.25 + kNhin, -nghieng2 * 0.35 + 0.006 * lac * sin1, q2);
       q1.copy(q3).invert().multiply(q2); // góc đầu so với ngực, chia cho cổ và đầu
@@ -343,6 +356,22 @@ export function createDongTac(T, dien = null) {
         x[`ngon${ten}`].rotation.set(0, 0, -ben * (0.12 + 0.1 * chay * manh)); // nắm hờ, chạy thì nắm chặt hơn
       }
 
+      if (x.toc1) { // tóc dài: đốt dưới trễ hơn đốt trên, chỉ hất ra sau, không cắt vào lưng
+        const gocDau = e.setFromQuaternion(q1, 'YXZ');
+        const [cuiD, quayD] = [gocDau.x, gocDau.y];
+        const hat = kep((v - 0.8) / 4, 0, 1) * 0.24;
+        let tong = 0;
+        [1.25, 0.55, -0.3, -0.65].forEach((phan, i) => {
+          const [tx, tz] = [s(`tocx${i}`), s(`tocz${i}`)];
+          tx.v += (dvT * 1.8 + Math.abs(dq) * 0.12) * nhe;
+          tz.v += (dvN * 1.8 - dq * 0.4) * nhe;
+          const lx = lo(tx, (i ? 0 : 0.035) + hat * phan + lac * (0.02 + 0.03 * i) * Math.sin(TAU * 2 * pha - 0.9 * i), 2.9 - 0.42 * i, 0.32, dt);
+          const lz = kep(lo(tz, -quay * 0.012 * nhe + lac * (0.03 + 0.03 * i) * Math.sin(TAU * pha - 0.6 - 0.85 * i), 2.4 - 0.32 * i, 0.28, dt), -0.32, 0.32);
+          const g = kep(lx, -tong, 0.44 - tong);
+          tong += g;
+          x[`toc${i + 1}`].rotation.set(g - (i ? 0 : cuiD * 0.8), i ? 0 : -quayD * 0.55, lz);
+        });
+      }
       dien?.datTay(m);
       datPhu(m);
       m.goc.updateMatrixWorld(true);

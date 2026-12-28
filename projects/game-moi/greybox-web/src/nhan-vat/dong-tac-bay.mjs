@@ -9,6 +9,7 @@ const BEN = [['P', -1], ['T', 1]];
 /** Nét riêng từng người khi bay. nga: ngả theo đà (rad ở tốc độ lớn nhất), chan: chân thả lại, vang: chân văng khi đổi vận tốc, nhip: nhanh chậm chung. nhap: nhấp nhô lúc lơ lửng (u), xoay: thân xoay chậm qua lại (độ). */
 export const NET_BAY = {
   viet: { nga: 0.36, chan: 0.5, vang: 1.95, nhip: 1, nhap: 0.12, xoay: 5, treo: { tuiHong: [2.2, 0.28, 16] } },
+  niamh: { nga: 0.33, chan: 0.56, vang: 2.1, nhip: 1.12, nhap: 0.11, xoay: 6, treo: { tuiHong: [2.6, 0.28, 16] } },
 };
 
 export function createDongTacBay(T, dien = null) {
@@ -56,7 +57,7 @@ export function createDongTacBay(T, dien = null) {
       const xung = (c) => dv.map((q) => q * c * nhe);
 
       // Đang làm việc khác thì theo dáng gốc, vào ra êm.
-      const khac = viec.giu || viec.khoan || viec.keo || viec.nhat > 0 || (viec.tia ?? null) !== null || pl.mode === 'suffocating' || pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0 || (!cam && !yen && (viec.dung ?? 0) >= 5);
+      const khac = viec.giu || viec.khoan || viec.keo || viec.nhat > 0 || (viec.tia ?? null) !== null || pl.mode === 'suffocating' || pl.mode === 'stunned' || (pl.stunTime ?? 0) > 0;
       const W = kep(lo(s('khac', khac ? 1 : 0), khac ? 1 : 0, 4.5, 0.95, dt), 0, 1);
       const nhanh = lao ? 1 : Math.min(1, v / 4.8);
       const tha = 1 - nhanh;
