@@ -204,7 +204,7 @@ Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid d
 | Bão hòa nhấn NPC (S của HSV) | tới 45% (đo 5 đến 42%) | 30% đến 55% | Dễ nhầm với người chơi | Hơi nhạt | Nhận diện | ước |
 | Chênh scale rig giữa preset | tối đa 20% quanh 1,0 u | 10% đến 25% | Khác biệt rõ | Dễ trùng | Rig | ước |
 | Số biểu cảm người chơi | 8 | 6 đến 10 | Tốn art | Thiếu cảm xúc | Art | ước |
-| Số clip ngoài không gian | 17 (MVP) | 14 đến 20 | Tốn art | Thiếu phản hồi | Art | ước (bảng 7), chốt khi artist có bản thử |
+| Số động tác ngoài không gian | 18, thêm 9 lớp dụng cụ (MVP) | 16 đến 22 | Tốn art | Thiếu phản hồi | Art | ước (bảng 7), chốt khi artist có bản thử |
 | Số clip trong trạm | 8 | 6 đến 10 | Tốn art | Thiếu | Art | ước |
 
 ## 4. Trường hợp biên
@@ -247,72 +247,112 @@ Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid d
 
 Yêu cầu chung: nhân vật người chơi là model 3D dựng từ tranh 2D (Lead 2026-12-24), NPC và thương nhân là 2D vector. Rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
-Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c), nên mỗi clip chỉ làm một lần trên rig, không nhân theo hướng vẽ. Ngoài không gian 17 clip, trong trạm 7 clip MVP. Ngoài không gian nhân vật lơ lửng, không clip nào có chân chạm sàn.
+Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c), mỗi động tác làm một lần trên bộ xương chung, không nhân theo hướng vẽ (GD-150, `briefs/dot58-xuong-va-chuyen-dong.md`). Ngoài không gian nhân vật lơ lửng, không động tác nào có chân chạm sàn. Toàn bộ số trong 7.1 và 7.2 là PROPOSED, trừ thời gian và tốc độ đã có ở `nguoi-choi.md`, `vat-pham.md` và config.
 
-Clip nhân vật người chơi ngoài không gian (mỗi clip dùng cho 4 skin):
+Luật chung cho mọi động tác:
 
-| # | Clip | Thời lượng | Loop | Nhãn |
+1. Lệnh ăn ngay ở khung 0. Di chuyển, Dash, phanh, bắn, đạn ra, đổi món và thời gian giữ phím không chờ hình. "Đà (hình)" là phần chỉ vẽ, chạy chồng lên lúc lệnh đã có hiệu lực.
+2. Lực đi từ xương dẫn, mỗi khớp ra xa trễ thêm 0,02 đến 0,04 giây: hông, cột sống, bả vai, tay. Đầu và đồ đi kèm về sau cùng.
+3. Ngắt: "bất cứ lúc nào" nghĩa là trộn sang động tác mới trong 0,1 giây từ đúng tư thế đang có, không nhảy về tư thế gốc. Trúng đòn, ngạt và gục đè lên mọi động tác.
+4. Chân trụ trượt không quá 0,05 u (`nguoi-choi.md` 2.8). Tay luôn nằm đúng chỗ nắm của món đang cầm, súng dài đủ hai tay. Mọi món cầm hai tay, trừ Bộ kích nguồn.
+5. Giảm chuyển động: biên độ lắc của đầu, thân thở và đồ đi kèm còn 30%, giữ tư thế nói lên việc đang làm.
+
+### 7.1 Bảng động tác dùng chung
+
+Cột khung: đà, đỉnh, vượt, về, tính bằng giây từ lúc bắt đầu. Động tác lặp ghi theo một vòng.
+
+Trong trạm:
+
+| # | Động tác | Khi nào chạy | Lặp | Giây | Khung chính | Ngắt | Xương dẫn |
+|---|---|---|---|---|---|---|---|
+| S1 | Đứng thở | Đứng yên | Lặp | 2,0 | Hít: ngực nâng ở 0,8. Vượt: vai lên trễ 0,1. Về: thở ra tới 2,0, gối chùng nhẹ | Bất cứ lúc nào | Cột sống giữa |
+| S2 | Cử chỉ riêng | Đứng yên 5 giây, không chạy khi đang điều khiển, tắt được | Một lần | 2,0 | Đà 0,3, đỉnh 0,9, vượt 1,1, về 2,0 (nội dung ở 7.2) | Bất cứ lúc nào | Hông |
+| S3 | Bắt đầu đi | Từ đứng sang có hướng | Một lần | 0,2 | Đà (hình) 0,05 hông hạ, đỉnh 0,12 thân ngả tới, vượt 0,16, về nhịp S4 ở 0,2 | Bất cứ lúc nào | Hông |
+| S4 | Đi | Đi 1,4 u/s | Lặp | Theo quãng đường, gốc 1,6 bước đôi mỗi giây | Gót chạm, lún, chân qua, nhổm. Tay ngược chân, vai xoay ngược hông | Bất cứ lúc nào | Hông |
+| S5 | Chạy nhẹ | Giữ hướng quá 1 giây (2,3 u/s), và giờ giao thương (4,75 u/s) | Lặp | Theo quãng đường, gốc 2,0 | Đạp, rời đất ngắn, tiếp đất, gối nhún. Thân ngả 8 độ, khuỷu gập 80 độ | Bất cứ lúc nào | Hông |
+| S6 | Dừng | Thả hướng | Một lần | 0,3 | Đà: không. Đỉnh 0,08 chân trước ghim, hông hạ. Vượt 0,16 thân và đầu đổ tới. Về 0,3 | Bất cứ lúc nào | Hông |
+| S7 | Quay tại chỗ | Đổi mặt khi đứng (540 độ/s) | Một lần | 0,35 cho 180 độ | Đà (hình) 0,04 đầu quay trước, đỉnh 0,17 thân, vượt 0,27, về 0,35 chân xoay theo | Bất cứ lúc nào | Đầu rồi hông |
+| S8 | Ngoặt khi đi | Đổi hướng quá 45 độ | Một lần, chồng lên S4, S5 | 0,25 | Đầu nhìn hướng mới ở 0,05, thân nghiêng vào cua 8 độ ở 0,12, vượt 0,18, về 0,25 | Bất cứ lúc nào | Đầu rồi cột sống |
+| S9 | Bấm máy | Tương tác với máy | Một lần | 0,5 | Đà 0,08 vai lùi, đỉnh 0,18 ngón chạm, vượt 0,24 ấn sâu, về 0,5 | Bất cứ lúc nào | Bả vai |
+| S10 | Nhặt | Nhặt vật trên sàn hoặc bàn | Một lần | 0,4 | Đà (hình) 0,05 mắt nhìn vật, đỉnh 0,18 gối gập, tay tới. Vượt 0,26, về 0,4 | Bất cứ lúc nào | Hông |
+| S11 | Bưng hàng | Cầm thành phẩm, đứng hoặc đi (còn 85% tốc độ) | Lặp | Theo S4, S5 | Lưng ngả sau 6 độ, khuỷu sát sườn, thùng nhún trễ 0,05 sau hông, bước ngắn | Bất cứ lúc nào | Hông |
+| S12 | Giao hàng | Giao thành phẩm cho tàu | Một lần | 0,4 | Đà 0,08 thùng kéo vào bụng, đỉnh 0,2 đưa hai tay ra, vượt 0,28, về 0,4 | Bất cứ lúc nào | Hông |
+| S13 | Kéo cần | Cần gạt | Một lần | 0,6 | Đà 0,12 vươn tay nắm cần, đỉnh 0,3 dồn trọng tâm ra sau, vượt 0,38 cần nảy, về 0,6 | Bất cứ lúc nào | Hông |
+| S14 | Nói chuyện | Đang mở thoại (nhân vật không có lời) | Lặp | 1,5 | Gật ở 0,3, dồn chân ở 0,8, một tay đưa nhẹ ở 1,1, về 1,5 | Bất cứ lúc nào | Đầu |
+| S15 | Nằm trong buồng | Trước khi tỉnh | Lặp | 3,0 | Nằm, ngực phập phồng, đầu nghiêng nhẹ | Khi tỉnh | Cột sống giữa |
+| S16 | Tỉnh dậy | Rời buồng ngủ đông | Một lần | 3,0 | Đà 0,6 ngón tay động, đỉnh 1,6 ngồi dậy, vượt 1,9 chúi đầu, về 3,0 đứng | Theo cảnh mở | Cột sống dưới |
+| S17 | Mặc bộ đồ | Ra chuyến | Một lần | 1,0 | Đà 0,15, đỉnh 0,5 sập mũ, vượt 0,65 vai nhún, về 1,0 | Theo chuyển cảnh | Bả vai |
+
+Ngoài không gian:
+
+| # | Động tác | Khi nào chạy | Lặp | Giây | Khung chính | Ngắt | Xương dẫn |
+|---|---|---|---|---|---|---|---|
+| K1 | Lơ lửng | Không đẩy, đã dừng | Lặp | 2,0 (đứng yên 5 giây thì chen S2) | Nhấp nhô ±0,2 u, xoay nhẹ ±4 độ, hai chân lệch pha, tay thả lỏng | Bất cứ lúc nào | Hông |
+| K2 | Đẩy đi tám hướng | Có hướng bay. Một bộ trộn theo góc giữa hướng bay và hướng mặt | Lặp | 0,8 | Vào: đà (hình) 0,05 thân gập, đỉnh 0,15 ngả theo lực đẩy 10 độ, vượt 0,22, về 0,3. Chân thả trễ 0,1 | Bất cứ lúc nào | Cột sống dưới (chỗ đeo bộ đẩy) |
+| K3 | Đổi hướng | Đẩy lệch quá 90 độ so với đà trôi | Một lần | 0,35 | Đà: không. Đỉnh 0,1 hông bẻ sang trước, chân văng theo đà cũ. Vượt 0,22, về 0,35 | Bất cứ lúc nào | Hông |
+| K4 | Trôi và phanh | Thả phím thì trôi 0,4 giây, giữ phanh thì dừng 0,13 giây | Một lần | 0,5 | Đỉnh 0,08 chân đưa trước, tay dang (trôi: biên nhỏ bằng nửa). Vượt 0,2 thân lắc ngược. Về 0,5 còn xoay nhẹ | Bất cứ lúc nào | Hông |
+| K5 | Dash | Lao 0,22 giây | Một lần | 0,45 | Đà (hình) 0,03 co người khi đã lao, đỉnh 0,1 duỗi thẳng, tay ép sát. Vượt 0,25 chân quăng. Về 0,45 | Sau 0,22 giây thì bất cứ lúc nào | Cột sống dưới |
+| K6 | Va đá | Chạm vách khi đang bay | Một lần | 0,3 | Đỉnh 0,06 bên chạm co lại, tay đỡ. Vượt 0,15 bật đầu. Về 0,3 | Bất cứ lúc nào | Bộ phận chạm, rồi cột sống |
+| K7 | Trúng đòn | Mất Oxy vì đòn | Một lần | 0,3 | Đỉnh 0,06 gập bụng, bật theo hướng đòn. Vượt 0,14 đầu và tay văng. Về 0,3 | Dash, đòn mới | Cột sống giữa |
+| K8 | Ngạt | Oxy về 0 ở co-op | Lặp | 1,5 | Hai tay ôm cổ mũ, người co, run nhỏ, chân đạp yếu | Khi được cứu, thoát, gục | Cột sống trên |
+| K9 | Uống Oxy | Giữ G (bình 1,5 giây) và Cache (2,0 giây) | Một lần, dài bằng thời gian giữ | 1,5 hoặc 2,0 | Đà 0,2 tay xuống đai, đỉnh 0,5 đưa bình lên cổ mũ và giữ, vượt: ngực phồng khi đầy, về 0,2 | Thả phím, trúng đòn, Dash | Bả vai |
+| K10 | Recall | Giữ F 5 giây | Lặp, mạnh dần | 1,0 mỗi vòng | Một tay giơ cao, tay kia giữ món, người rung tăng dần, khung cuối duỗi thẳng | Thả phím, trúng đòn, ra xa | Bả vai |
+| K11 | Kéo buồng ngủ đông | Đang gắn dây kéo | Lặp | 0,8 | Người đổ về trước, một tay vòng sau giữ dây, chân đạp luân phiên, giật nhẹ khi dây căng | Thả dây, ngạt | Hông |
+| K12 | Qua cửa khí | Cảnh cửa khí | Một lần | 1,0 | Đà 0,15 tay bám khung cửa, đỉnh 0,45 kéo người qua, vượt 0,65 chân quăng theo, về 1,0 | Theo chuyển cảnh, không kéo dài cảnh | Bả vai rồi hông |
+| K13 | Nhặt | Bấm E | Một lần | 0,2 | Đỉnh 0,08 tay rảnh với tới, mắt theo. Về 0,2 | Bất cứ lúc nào | Bả vai |
+| K14 | Chia Oxy | Giữ V gần đồng đội | Lặp | 0,8 | Một tay đặt lên bộ đồ bạn, đầu nghiêng nhìn, thân đưa theo nhịp nạp | Thả phím, trúng đòn | Bả vai |
+| K15 | Trao đồ | Giữ E 0,5 giây | Một lần | 0,5 | Đà 0,1, đỉnh 0,3 đưa tay, về 0,5 | Một người ngạt, thả phím | Bả vai |
+| K16 | Được cứu | Đạt ngưỡng thoát ngạt | Một lần | 1,0 | Đà 0,15 còn co, đỉnh 0,4 ưỡn ngực hít, vượt 0,6 tay dang, về 1,0 | Di chuyển | Cột sống giữa |
+| K17 | Gục và thất bại | Hết đồng hồ ngạt hoặc hết Oxy khi chơi một mình | Một lần | 1,5 | Đỉnh 0,4 người giật duỗi, vượt 0,7 tay chân buông, về 1,5 trôi xoay chậm | Không | Cột sống giữa |
+| K18 | Ping chỉ tay | Ping | Một lần | 0,3 | Đỉnh 0,1 tay chỉ, vượt 0,16, về 0,3 | Bất cứ lúc nào, khi đang giữ súng dài thì chỉ quay đầu | Bả vai |
+
+Dụng cụ và vũ khí (thân trên chạy riêng, chồng lên di chuyển):
+
+| # | Động tác | Khi nào chạy | Lặp | Giây | Khung chính | Ngắt | Xương dẫn |
+|---|---|---|---|---|---|---|---|
+| V1 | Cầm | Có món ở tay, không dùng | Lặp | 2,0 | Súng chúc xuống 20 độ, khuỷu lỏng, súng trễ theo thân 0,05 | Bất cứ lúc nào | Cột sống trên |
+| V2 | Ngắm | Đang dùng trang bị, giữ thêm 0,4 giây sau khi thôi | Lặp | Liên tục | Đầu quay trước, rồi ngực, rồi tay. Ba đốt sống chia góc xoay, hông theo khi lệch quá 60 độ. Đường đạn bám con trỏ ngay, không chờ thân | Bất cứ lúc nào | Cột sống trên |
+| V3 | Bắn | Bấm bắn | Một lần | Tether 0,3, Stasis 0,4, Rifle 0,6 | Đà: không, đạn ra khung 0. Đỉnh 0,05 súng thụt. Vượt 0,12. Về ở hết thời lượng | Phát sau, đổi món, Dash | Bả vai (Tether: hông) |
+| V4 | Giật | Sau mỗi phát | Một lần, chồng lên V3 | Stasis 0,4, Rifle 0,45, Tether 0,2 | Người lùi, súng thụt, thân ngả đúng bảng "Giật lùi khi bắn" (`vat-pham.md` 2.4). Đầu trễ 0,04, chân văng trễ 0,08 | Phát sau | Cột sống giữa |
+| V5 | Hết đạn | Bấm bắn khi hết đạn | Một lần | 0,3 | Đỉnh 0,06 bóp cò, súng không thụt, đầu liếc xuống súng ở 0,15, về 0,3 | Đổi món, bất cứ lúc nào | Đầu |
+| V6 | Đổi món | Phím 1 đến 4 | Một lần | 0,25 | Hình món mới hiện ở khung 0. Đỉnh 0,08 xoay vai đưa lên, vượt 0,16, về 0,25 | Bắn ngay được | Bả vai |
+| V7 | Giữ luồng Tether | Đang bắt | Lặp | 0,8 | Vác ngang hông hai tay, hai chân đạp, người ngả sau, căng dần theo thanh bắt, rung tăng khi mất ổn định. Đứt: giật ngược 0,15 | Thả phím | Hông |
+| V8 | Khoan | Giữ dùng Mining Drill | Lặp | 0,5 (một nhát 10 sát thương) | Đà (hình) 0,08 chỉ ở vòng đầu, đỉnh 0,15 ghì tới, rung nhỏ, về 0,5 | Thả phím, rời tầm | Cột sống giữa |
+| V9 | Cắt | Giữ dùng Thermal hoặc Salvage Cutter | Lặp | 0,5 | Thermal: kéo lưỡi nung theo đường dài. Salvage: đè đĩa cưa xuống, người rung theo đĩa | Thả phím, rời tầm | Cột sống giữa |
+
+Bộ kích nguồn xách một tay, dùng S9 với tay còn lại. Mỗi dòng S, K, V là một clip hoặc một lớp trộn trên bộ xương chung. Clip của NPC ở trạm (bước xuống từ xuồng hoặc Skiff, Amara và Yusuf, 2,0 giây, Sau MVP) không thuộc bảng này.
+
+### 7.2 Nét riêng từng người
+
+Cùng thời lượng và điểm ngắt ở 7.1, chỉ khác biên độ và độ trễ của hình. Số PROPOSED. Số của Việt và Niamh bắt đầu từ bảng `KIEU` đang chạy (`greybox-web/src/render/nhan-vat/buoc.mjs`).
+
+| Nét | Việt | Niamh | Jonas | Mei |
 |---|---|---|---|---|
-| 1 | Idle trôi | 2,0 | Có | MVP |
-| 2 | Bay (4 nghiêng theo hướng, blend) | 0,8 | Có | MVP |
-| 3 | Hãm | 0,3 | Không | MVP |
-| 4 | Lướt | 0,25 | Không | MVP |
-| 5 | Nhặt | 0,2 | Không | MVP |
-| 6 | Khai thác (Drill, Cutter) | 0,8 | Có | MVP |
-| 7 | Bắn vũ khí | 0,4 | Không | MVP |
-| 8 | Kéo vật | 0,8 | Có | MVP |
-| 9 | Kích Recall | 1,0 | Có | MVP |
-| 10 | Chia Oxy | 0,8 | Có | MVP |
-| 11 | Trao đồ | 0,5 | Không | MVP |
-| 12 | Trúng đòn | 0,3 | Không | MVP |
-| 13 | Ngạt | 1,5 | Có | MVP |
-| 14 | Được cứu | 1,0 | Không | MVP |
-| 15 | Gục và thất bại | 1,5 | Không | MVP |
-| 16 | Ping chỉ tay | 0,3 | Không | MVP |
-| 17 | Bắn Plasma Tether (giữ, kéo theo mục tiêu) | 0,5 | Không | MVP |
+| Tính cách lên hình | Chắc, mở vai | Gọn, để ý chung quanh | Nặng, chậm một nhịp | Nhún, nhanh |
+| Nhịp bước (nhân nhịp gốc) | 0,91 | 1,03 | 0,95 | 1,18 |
+| Độ nhún hông khi đi (nhân) | 0,8 | 0,85 | 1,2, lún sâu khi gót chạm | 1,4, bật lên |
+| Hai chân cách nhau (nhân) | 1,75 | 0,8 | 2,0, mũi mở ra | 0,9 |
+| Tay cách thân | 0,3 rad, vai mở | 0 rad, khuỷu sát | 0,45 rad, ôm vòng ngoài bụng | 0,15 rad, cẳng tay vểnh |
+| Trễ thân trên sau hông | 0,05 giây | 0,04 giây | 0,12 giây | 0,02 giây |
+| Quay đầu | Cằm hơi ngẩng, quay cùng ngực, 0,12 giây | Đầu đi trước 0,08 giây, lúc đứng liếc hai bên mỗi 4 giây | Đầu và vai quay một khối, 0,2 giây | Quay nhanh 0,08 giây, nghiêng đầu 8 độ, vượt đà |
+| Cử chỉ đứng yên (S2) | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai, ngẩng nhìn xa | Liếc đồng hồ Oxy ở cổ tay, gãi gáy, xoay vai | Khoanh tay trên bụng, đứng lâu, đẩy gọng kính | Vỗ balo hai cái (trong trạm không balo thì vỗ hai bên hông), nhún, xoay một vòng |
+| Trúng đòn (K7) | Gồng, lùi vai 0,7 biên, về thẳng ngay | Co người che mặt, liếc về phía đòn | Bụng nảy, người xoay chậm, về có hai nhịp | Văng cả người, tay chân xòe, biên 1,3 |
+| Đồ đi kèm lắc | Vạt áo ngang hông trễ 0,06, đèn đeo ngực đung đưa ±8 độ, búi tóc gần như đứng | Tóc dài bốn đốt trễ 0,08 mỗi đốt, ±25 độ, không cắt vào thân, hộp bên hông ±6 độ | Bụng nảy 4% sau hông 0,1, quai yếm giãn, hai bình và đèn xách lắc chậm ±5 độ | Váy xòe tới +20% khi xoay và dừng, tóc bob nảy, móc treo xích ±30 độ |
 
-Dáng đã dựng trên bản web (đợt 26, dựng bằng khớp, hòa giữa hai dáng 0,1 đến 0,2 giây, PROTOTYPE, Lead đã chơi trên bản web đợt 26, Lead có thể chỉnh). Mô phỏng, tầm, va chạm và thời gian dùng đồ không đổi theo dáng:
+Ngoài không gian cả bốn có cụm bộ đẩy lắc trễ 0,05 giây, ±3 độ. Vùng va chạm, tốc độ và chỉ số giống nhau cho cả bốn (luật 10).
 
-| Clip | Phải thấy gì |
-|---|---|
-| 1 Idle trôi | Người thả lơ lửng. Sau 5 giây đứng yên có cử chỉ riêng: Việt vươn vai nhìn xa, Niamh liếc đồng hồ Oxy ở cổ tay |
-| 2 Bay | Lấy đà thì gập người đẩy tới, vào cua thì nghiêng vào trong |
-| 3 Hãm | Chân đưa ra trước, tay dang |
-| 4 Lướt | Duỗi thẳng, tay ép sát người, vòi phụt dài |
-| 5 Nhặt | Với tay tới vật |
-| 6 Khai thác | Hai tay ghì cả ba món. Khoan: rung nhỏ. Thermal Cutter: kéo lưỡi nung theo đường dài. Salvage Cutter: đè đĩa cưa xuống, người rung theo đĩa |
-| 7 Bắn vũ khí | Hai tay giữ súng, thân ngả ra sau, tay co, mạnh theo súng (`vat-pham.md` 2.4). Plasma Rifle tì vai, ngả mạnh nhất |
-| 8 Kéo vật | Người đổ về trước, tay vòng ra sau giữ dây, chân đạp |
-| 9 Kích Recall | Giơ tay lên cao |
-| 12 Trúng đòn | Gập bụng 0,25 giây, bật theo hướng đòn |
-| 13 Ngạt | Hai tay ôm, người run |
-| 17 Bắn Plasma Tether | Súng phóng vác ngang hông, hai tay giữ, hai chân đạp, người ngả sau, căng dần theo thanh bắt |
+### 7.3 Câu kiểm bằng mắt khi soi clip
 
-Mọi trang bị cầm hai tay, trừ Bộ kích nguồn (LOCKED hướng dáng, Lead 2026-12-25). Dáng hai tay của clip 6, 7, 17 chưa dựng trên bản web. Các clip khác giữ dáng đã dựng, món đang cầm nằm ở tay sau (PROPOSED).
+Trả lời có hoặc không. Câu nào "không" thì trả lại.
 
-Ở cảng: đứng thì có thở, bưng thùng thì ngả lưng và bước ngắn, giao hàng thì đưa hai tay ra. Chưa dựng riêng: 10 Chia Oxy, 11 Trao đồ, 14 Được cứu, 15 Gục, 16 Ping.
-
-Clip trong trạm (isometric, đi 8 hướng, model quay theo hướng đi, `nguoi-choi.md` 7c):
-
-| # | Clip | Thời lượng | Loop | Nhãn |
-|---|---|---|---|---|
-| 1 | Idle | 2,0 | Có | MVP |
-| 2 | Đi | 0,8 | Có | MVP |
-| 4 | Mang thành phẩm (đi) | 0,8 | Có | MVP |
-| 5 | Lấy và giao thành phẩm | 0,4 | Không | MVP |
-| 6 | Tương tác | 0,5 | Không | MVP |
-| 7 | Mặc bộ đồ | 1,0 | Không | MVP |
-| 8 | Thức dậy từ buồng ngủ đông | 3,0 | Không | MVP |
-| 9 | Bước xuống từ xuồng hoặc Skiff (Amara, Yusuf) | 2,0 | Không | Sau MVP |
-
-Clip idle đứng tại chỗ riêng từng preset (GD-079, thay clip Idle chung ở dòng 1 khi đứng yên trong trạm, 2,0 giây loop, tắt được trong tùy chọn, không chạy khi đang điều khiển). Buồng của preset không ai chọn đóng nắp thành hòm dùng chung có biển tên, bấm vào hiện dòng ở `cot-truyen.md` mục "Dòng trên buồng đã tắt":
-
-| Preset | Clip idle | Nhãn |
-|---|---|---|
-| PC-1 Việt | Đấm nhẹ nắm tay vào lòng bàn tay, vươn vai rồi ngẩng nhìn ra xa | MVP |
-| PC-2 Jonas | Khoanh tay đứng yên lâu, thỉnh thoảng đẩy gọng kính dù kính không trượt | MVP |
-| PC-3 Mei | Vỗ balo hai cái, nhún tại chỗ rồi xoay tròn nhìn quanh | MVP |
-| PC-4 Niamh | Liếc đồng hồ Oxy, gãi gáy khi thấy mình bị nhìn, rồi xoay vai | MVP |
+1. Đi và chạy, tua chậm: chân đang trụ có đứng yên trên sàn không (không trượt)?
+2. Bắt đầu, dừng và ngoặt: hông có đi trước, rồi ngực, đầu và tay theo sau không?
+3. Dừng lại: tay, đầu hoặc đồ đi kèm có còn đà rồi mới yên không?
+4. Ngắt giữa chừng (đang giao hàng thì bỏ đi, đang đi thì quay ngược): có chuyển mượt, không nhảy tư thế không?
+5. Mọi góc và mọi động tác với súng dài: hai tay có nằm đúng chỗ nắm, không tay nào xuyên thân hay xuyên súng không?
+6. Gập khuỷu và gối hết cỡ, cỡ phóng to: khớp có liền, không hở, không bẹp không?
+7. Tô đen, bốn người đi cạnh nhau ở cỡ trong game: có chỉ đúng được ai là ai không?
+8. Ngoài không gian, ở cỡ trong game: chân có thả trễ, dừng rồi còn trôi xoay nhẹ, và bấm phím thì người đáp ngay không?
 
 Biến thể mảnh bộ đồ (xem `nguoi-choi.md` mục 2.6):
 
@@ -343,8 +383,8 @@ Danh sách yêu cầu để GDM đưa vào tab Assets:
 | CHR-NP | Người phụ | 4 | Sau MVP |
 | CHR-FACE | Biểu cảm người chơi | 8 | MVP |
 | CHR-PART | Mảnh bộ đồ theo 4 trục | 18 biến thể tổng (5, 4, 4, 5), MVP cần 8 (bình 2, Suit 2, bộ đẩy 2, Cargo 2) | MVP |
-| CHR-ANIM | Clip người chơi ngoài và trong trạm | 17 và 8 (cộng 1 Sau MVP) | MVP |
-| CHR-ANIM-PC-IDLE | Clip idle riêng 4 preset (bảng trên) | 4 | MVP |
+| CHR-ANIM | Động tác người chơi (bảng 7.1: trạm, không gian, dụng cụ) | 17, 18 và 9 | MVP |
+| CHR-ANIM-PC-IDLE | Clip idle riêng 4 preset (bảng 7.2) | 4 | MVP |
 | CHR-PROP-HOM | Hòm buồng ngủ đông của người đã mất: buồng đóng nắp kim loại kín, biển tên trên nắp, tên là chữ của game. Một asset dùng chung cho mọi buồng tắt | 1 | MVP |
 | CHR-ANIM-NPC | Clip riêng Ingrid, Linh, Tikko | 14 (bảng dưới) | MVP |
 | CHR-RIG | Rig nhân loại, rig Oru (Tikko, TA02), rig trẻ em (Wren) | 2 MVP, 3 tổng | MVP |
@@ -436,3 +476,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-24 | Dáng đã dựng trên bản web khớp danh sách clip (mục 7). Cỡ trên màn theo camera 5,7 | Đợt 26 phần D | gd-tech |
 | 2026-12-25 | GD-116: dáng cầm hai tay cho clip 6, 7, 17 (mục 7) | Lead chốt dáng bảy vũ khí | gd-combat |
 | 2026-12-28 | GD-144: Jonas 0,94 u dáng tròn, Mei 0,82 u dáng mảnh tóc bob xoăn nâu, ngoại hình theo hình Thơ, cả hai vào MVP. Bốn người chỉ khác hình. Việt, Niamh giữ nguyên | Lead 2026-12-28, DECISIONS | gd-character |
+| 2026-12-28 | GD-150: mục 7 thay bảng clip người chơi bằng bảng động tác (7.1), nét riêng bốn người (7.2), tám câu kiểm (7.3). Không đổi tốc độ, tầm, nhịp bắn. NPC giữ nguyên | Lead 2026-12-28, brief đợt 58 | gd-character |
