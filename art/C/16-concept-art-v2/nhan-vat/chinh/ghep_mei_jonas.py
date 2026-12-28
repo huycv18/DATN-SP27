@@ -14,8 +14,8 @@ from ghep_xoay import tach  # noqa: E402
 
 NEN, CHU, XAM = (230, 230, 230), (28, 33, 66), (110, 112, 125)
 MAU = {"VIỆT": (242, 107, 29), "NIAMH": (214, 48, 155), "JONAS": (20, 140, 168), "MEI": (138, 146, 10)}  # chữ Jonas, Mei đậm hơn màu slot để đọc được trên nền sáng
-HAI_BO = {"JONAS": "jonas-hai-bo-v2.png", "MEI": "mei-hai-bo-v3.png"}
-CAO = {"VIỆT": 1.00, "NIAMH": .94, "JONAS": .96, "MEI": .82}
+HAI_BO = {"JONAS": "jonas-hai-bo-v2.png", "MEI": "mei-hai-bo-v4-a.png"}
+CAO = {"VIỆT": 1.12, "NIAMH": .94, "JONAS": .94, "MEI": .82}
 font = lambda co, dam=True: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if dam else "segoeui.ttf"), co)
 
 
@@ -75,16 +75,16 @@ def bon(ra):
     trong = {"VIỆT": goc(O / "turnaround-viet-v3.png", hop)[1], "NIAMH": goc(O / "turnaround-niamh-v3.png", hop)[1]}
     v, n = goc(O / "do-ngoai-hai-nguoi-chot-10.png", (150, 130, 1530, 985), 2)
     k = .97 * 560 / v.height  # Việt và Niamh đang bay, chân co, giữ nguyên tỉ lệ giữa hai người
-    ngoai = {"VIỆT": (v, k), "NIAMH": (n, k)}
+    ngoai = {"VIỆT": (v, k * CAO["VIỆT"]), "NIAMH": (n, k)}
     for t in ("JONAS", "MEI"):
         tr, ng = goc(O / HAI_BO[t], None, 2)
         trong[t], ngoai[t] = tr, (ng, 560 * CAO[t] / tr.height)
     for b, (x0, nhan) in enumerate(((40, "Đồ trong trạm"), (920, "Đồ ngoài trạm"))):
         d.text((x0, 96), nhan, font=font(24), fill=CHU)
-        for x, t in zip(((178, 462, 640, 780), (180, 482, 698, 880))[b], ("JONAS", "VIỆT", "NIAMH", "MEI")):
+        for x, t in zip(((164, 452, 640, 772), (166, 467, 692, 876))[b], ("JONAS", "VIỆT", "NIAMH", "MEI")):
             im = trong[t] if b == 0 else ngoai[t][0]
             f = 560 * CAO[t] / im.height if b == 0 else ngoai[t][1]
-            to_, nho = (im.resize((round(im.width * f * z), round(im.height * f * z)), Image.LANCZOS) for z in (.80, .3))
+            to_, nho = (im.resize((round(im.width * f * z), round(im.height * f * z)), Image.LANCZOS) for z in (.76, .3))
             dat(to, to_, x0 + x, 800)
             d.text((x0 + x, 812), t, font=font(22), fill=MAU[t], anchor="ma")
             dat(to, den(nho, nho.height), x0 + x, 1035)
