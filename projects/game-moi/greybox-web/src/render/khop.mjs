@@ -75,6 +75,9 @@ const P1 = {
   danh: { giay: 0.3, moc: [{ ...GAM, dau: [-24, 1, -8, -30] }, { ...GAM, dau: [-20, 1, -6, -24], rangTrong: [0, 1.04] }] },
   danhT: { giay: 0.3, moc: [{ ...GAM, dau: [20, -1, 20, -30] }, { ...GAM, dau: [16, -1, 19, -24], rangTrong: [0, 1.04] }] },
   trung: { ...motLan([NGOANH]), moc: [NGOANH, { ...NGOANH, dau: [-20, -0.9, -10, -18] }, NGOANH, NGOANH] },
+  // Đổi bên đi qua dáng giữa (GDM): đầu thu bẹp và hạ thấp, mặt cũ rồi mặt mới.
+  quay: { giay: 0.09, moc: [{ ...RUT, dau: [0, 0.5, 5, 26] }] },
+  quayT: { giay: 0.09, moc: [{ ...RUT, dau: [0, -0.5, 11, 26] }] },
 };
 // Pha 2. Vỏ bật quanh bản lề (co âm), lõi và vết nứt chỉ hiện khi vỏ mở.
 const LEN_P2 = { dot1: 10, duoi1: 14, duoi2: 16, duoi3: 18, c1Goc: -14, c2Goc: 16, c3Goc: -12, c1Khuyu: -14, c2Khuyu: 18 };
@@ -95,10 +98,11 @@ DANG['BS-1-p1'] = P1;
 DANG['BS-1-p2'] = P2;
 
 /** Tấm khớp và dáng của Scrapmaw. trai: đang quay sang trái màn hình. trung: neo vừa bị bắn. */
-export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false } = {}) {
+export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity } = {}) {
   const phase = don?.phase;
   if (state === 'p2') return ['BS-1-p2', staggered ? 'khung' : exposed ? 'mo' : phase === 'telegraph' ? 'bao' : phase === 'active' ? 'lao' : 'troi'];
   if (trung) return ['BS-1-p1', 'trung'];
+  if (quay < 0.18) return ['BS-1-p1', (quay < 0.09 ? !trai : trai) ? 'quayT' : 'quay'];
   const d = phase === 'telegraph' ? 'bao' : phase === 'active' ? 'danh' : 'troi';
   return ['BS-1-p1', trai ? `${d}T` : d];
 }
@@ -120,7 +124,7 @@ export function gocKhung({ moc }, i) {
  * Vẽ các bộ phận vào c, gốc tọa độ là góc trên trái của khung (mật độ của rig). Cùng phép ghép với rap() trong cat.py.
  * Có ảnh viền thì vẽ hết viền trước rồi mới vẽ ảnh thường. nhuom(b) trả hình thay thế cho bộ phận bị đổi màu, hoặc null.
  */
-export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [] } = {}) {
+export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [], sang = 0 } = {}) { // sang: độ sáng cộng thêm của lõi
   const ten = new Map(rig.boPhan.map((b) => [b.ten, b]));
   const bien = (b) => {
     if (b.cha) bien(ten.get(b.cha));
@@ -142,6 +146,11 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
       bien(b);
       if (thay) c.drawImage(thay, b.dat[0], b.dat[1]);
       else c.drawImage(lop, x, y, w, h, b.dat[0], b.dat[1], w, h);
+      if (sang && lop === anh && b.ten === 'loi') {
+        c.globalCompositeOperation = 'lighter';
+        c.globalAlpha = sang;
+        c.drawImage(lop, x, y, w, h, b.dat[0], b.dat[1], w, h);
+      }
       c.restore();
     }
   }
@@ -171,7 +180,7 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
   };
   return {
     /** Scrapmaw chỉ có một con và hình lớn: ghép thẳng mỗi khung, mượt liên tục, không tốn bộ nhớ cho khung sẵn. */
-    song(entry, ma, dang, pha, box) {
+    song(entry, ma, dang, pha, box, sang) {
       const d = DANG[ma][dang];
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
@@ -189,7 +198,7 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
       c.translate(LE_TRUM, LE_TRUM);
       c.scale(tiLe, tiLe);
       const vong = d.motLan ? Math.min(0.999, Math.max(0, pha)) : ((pha % 1) + 1) % 1;
-      ghepKhop(c, rig, entry.khopAnh, gocKhung(d, vong * SO_KHUNG), { hien: d.hien });
+      ghepKhop(c, rig, entry.khopAnh, gocKhung(d, vong * SO_KHUNG), { hien: d.hien, sang });
       return { img: canvas, box: noi(box, w, LE_TRUM) };
     },
     /** Khung đang tới của một con và khung vẽ đã nới đều bốn phía theo LE. pha đếm theo số vòng. */

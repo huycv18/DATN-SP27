@@ -238,7 +238,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
       let hinh = toi && nap ? daToi(entry.img) : entry.img;
-      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture));
+      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture, song.khop.sang));
       if (song?.khop) box = union(block, picture);
       if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
@@ -276,7 +276,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
-  let neoLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
+  let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
@@ -787,6 +787,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const tho = giamChuyenDong() ? 0 : Math.sin(time * 2) * 0.012;
       const boss = { dx: 0, dy: 0, xoay: 0, sx: 1 + 0.286 * moi, sy: 1 + 0.286 * moi + tho, uon: 0, pha: 0 };
       let nhip = cr.part === 'body' ? boss : cr.part ? null : nhipCon(cr, t);
+      if (cr.part === 'anchor' && cr.hp > 0 && !giamChuyenDong()) { // xúc tu căng: rung mạnh dần khi neo sắp vỡ, giật khi trúng
+        const giat = t >= 0 && t < 0.35 ? 1 - t / 0.35 : 0;
+        nhip = { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0, pha: time * 38 + 6 * rieng(cr.id), cang: 0.025 + 0.05 * (1 - cr.hp / cr.maxHp) + 0.18 * giat };
+      }
       // Đổi dáng thì co còn 0,85 rồi bung ra trong 0,1 giây, cho khỏi giật.
       const d = dangCu.get(cr.id);
       if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
@@ -810,12 +814,16 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const a = cr.attack;
         const goc = a ? (a.dirDeg * Math.PI) / 180 : pl ? Math.atan2(pl.z - cr.z, pl.x - cr.x) : Math.PI;
         const ben = P.side(Math.cos(goc), Math.sin(goc));
-        if (Math.abs(ben) > 0.25) trumTrai = ben < 0;
+        if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0) { trumTrai = ben < 0; quayLuc = time; }
         const tu = time - neoLuc;
-        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45 });
+        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc });
         const { giay, motLan } = DANG[ma][d];
         song.khop = { trum: true, ma, dang: d, pha: giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
+        if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
+          const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
+          song.khop.sang = giamChuyenDong() ? 0.2 : 0.22 + 0.2 * Math.sin(d === 'mo' ? qua * (5 + 4 * qua) : time * 9);
+        }
       } else if (rig) {
         const tu = time - mauCu.get(cr.id).luc;
         const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);

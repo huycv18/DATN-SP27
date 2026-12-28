@@ -1577,7 +1577,7 @@ test('Driftlife lúc chơi: thiếu hình vẽ khối, có hình thì vẽ hình
   assert.equal(drawn(chase.log, 'moth-attack.png').length, 0, 'đang đuổi thì chưa báo đòn');
   assert.ok(styles(attack.log).size > 0 && attack.log.filter((c) => c[0] === 'ellipse').length > pictured.log.filter((c) => c[0] === 'ellipse').length, 'vòng đỏ lúc ra đòn');
   const anchor = await frameAt(at, { choi: {}, images, prepare: one({ speciesId: 'BS-1', part: 'anchor' }) });
-  assert.equal(drawn(anchor.log, 'neo.png').length, 1);
+  assert.ok(drawn(anchor.log, 'neo.png').length >= 1, 'xúc tu căng rung nên vẽ theo lát');
   assert.equal(drawn(anchor.log, 'than.png').length, 0, 'neo không lấy hình thân');
 });
 

@@ -302,11 +302,13 @@ export function createPainter(g, makeCanvas) {
         const dat = (anh, pad) => {
           if (anh === rong) return;
           const [w, h] = [anh.width * unit * k, anh.height * unit * k];
-          if (!n.uon) { g.drawImage(anh, -w / 2, -h / 2, w, h); return; }
+          if (!n.uon && !n.cang) { g.drawImage(anh, -w / 2, -h / 2, w, h); return; }
           const lat_ = 14; // chẻ dọc thân, mỗi lát nhấp nhô lệch pha
           for (let i = 0; i < lat_; i++) {
             const [a, b] = [Math.floor((i * anh.width) / lat_), Math.floor(((i + 1) * anh.width) / lat_)];
-            const y = Math.sin(n.pha + ((a - pad) / img.width) * 6) * n.uon * u;
+            const doc_ = (a - pad) / img.width;
+            // cang: dây căng rung, hai đầu (vách, thân) đứng yên
+            const y = n.cang ? Math.sin(Math.PI * Math.min(1, Math.max(0, doc_ + 0.5 / lat_))) * Math.sin(n.pha) * n.cang * u : Math.sin(n.pha + doc_ * 6) * n.uon * u;
             g.drawImage(anh, a, 0, b - a, anh.height, -w / 2 + a * unit * k, -h / 2 + y, (b - a) * unit * k + 0.6, h);
           }
         };

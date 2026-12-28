@@ -92,6 +92,10 @@ test('khớp Scrapmaw: dáng theo pha, hướng và đòn. Lõi chỉ hiện khi
   assert.equal(p1({ phase: 'telegraph' }, { trai: true }), 'BS-1-p1 baoT');
   assert.equal(p1({ phase: 'active' }), 'BS-1-p1 danh');
   assert.equal(p1(null, { trung: true, trai: true }), 'BS-1-p1 trung');
+  // Đổi sang trái: thu bẹp mặt cũ (phải) rồi mặt mới (trái), xong mới vào dáng.
+  assert.equal(p1(null, { trai: true, quay: 0.05 }), 'BS-1-p1 quay');
+  assert.equal(p1(null, { trai: true, quay: 0.12 }), 'BS-1-p1 quayT');
+  assert.equal(p1(null, { trai: true, quay: 0.2 }), 'BS-1-p1 troiT');
   assert.deepEqual(dangTrum({ state: 'p2', exposed: true }, { phase: 'active' }), ['BS-1-p2', 'mo']);
   assert.deepEqual(dangTrum({ state: 'p2', staggered: true, exposed: true }, null), ['BS-1-p2', 'khung']);
   for (const ma of ['BS-1-p1', 'BS-1-p2']) {
