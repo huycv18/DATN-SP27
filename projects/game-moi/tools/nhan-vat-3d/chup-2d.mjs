@@ -12,7 +12,7 @@ const hetGio = setTimeout(async () => { console.error('quá 88 giây, tắt Edge
 // Chạy trong trang: đi thật từng khung 1/60 giây cho dáng vào nếp rồi mới chụp.
 async function chup(chon) {
   document.body.textContent = '';
-  const [{ taoNhanVat, NGUOI }, H, { createCamera }, { saiCua }] = await Promise.all(['nhan-vat/index', 'nhan-vat/hinh-2d', 'core/camera', 'nhan-vat/dong-tac'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
+  const [{ taoNhanVat, NGUOI }, H, { createCamera }, { saiXuong }] = await Promise.all(['nhan-vat/index', 'nhan-vat/hinh-2d', 'core/camera', 'nhan-vat/dong-tac'].map((f) => import(`/greybox-web/src/${f}.mjs`)));
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const nv = await taoNhanVat({ makeCanvas });
   if (!nv) throw new Error('máy chụp phải có WebGL');
@@ -43,7 +43,7 @@ async function chup(chon) {
         chay(0, 1).vao(h.dung);
         for (const [ten, v] of [['di', so.di], ['chay', so.toc]]) {
           const c = chay(v, 2);
-          const giay = saiCua(id, v, so) / v;
+          const giay = saiXuong(id, v, so) / v;
           for (let i = 0; i < H.PHA; i++) { c.vao(h[ten] + i); for (let j = 0; j < 8; j++) c.buoc(giay / H.PHA / 8); }
         }
       }

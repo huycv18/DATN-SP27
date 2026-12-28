@@ -1,7 +1,7 @@
 // Việt và Niamh bằng hình chụp sẵn từ chính model 3D (tools/nhan-vat-3d/chup-2d.mjs), dùng khi không có WebGL,
 // lúc WebGL vừa mất, hoặc khi model chưa nạp xong. Mỗi file: 8 cột theo hướng mặt, mỗi hàng một dáng.
 import { gocMat } from './dang.mjs';
-import { saiCua } from './dong-tac.mjs';
+import { saiXuong } from './dong-tac.mjs';
 import { NGUOI } from './dung.mjs';
 import { PX_U } from '../core/camera.mjs';
 
@@ -47,7 +47,7 @@ export async function taoHinh2D({ makeCanvas, napAnh, dau = null }) {
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
       if (dung && so && ds < 1 && v > 0.12) {
-        const moi = (pha + ds / saiCua(id, v, so)) % 1;
+        const moi = (pha + ds / saiXuong(id, v, so)) % 1;
         if (Math.floor(moi * 2) !== Math.floor(pha * 2)) this.chamSan += 1; // hai chân lệch nhau nửa bước đôi (buoc.mjs)
         pha = moi;
       }
