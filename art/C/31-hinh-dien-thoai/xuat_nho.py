@@ -5,36 +5,52 @@ Tỷ lệ theo nhóm. Điện thoại ngang 390 px cao, vẽ ở 1,5 tới 2 px 
  - Cảnh 108 px mỗi u: nửa cỡ, còn 54. Bảng giữ nguyên `px`, vì khung của hình room tính theo cỡ gốc.
  - Hình rời có mật độ từ 108 trở lên: nửa cỡ, `pxPerU` và `anchorUp` trong bảng chia đôi.
  - Hình rời dưới 108 (Scrapmaw 70 tới 99): giữ nguyên, thu nữa là mờ.
- - Hình phủ nhân vật 3D: nửa cỡ, uv là tỷ lệ nên bảng không đổi. Tấm nhiều ô (*-2d, ingrid, linh) giữ nguyên vì mã ghi cứng cỡ ô.
- - Bộ phận sinh vật: giữ nguyên, tọa độ trong bảng khớp là px. Muốn thu thì xuất lại bằng cat.py, không cắt đôi ảnh gom.
- - Giữ nguyên vì mã vẽ theo cỡ thật của file: tranh trạm (tram:hong, tram:da-sua), người trên trạm (nguoi-tram:*), nền trời (sky).
- - Giao diện, icon, chân dung: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC. Tranh phủ màn rộng từ 1000 px: nửa cỡ.
+ - Hình phủ nhân vật 3D: nửa cỡ, uv là tỷ lệ nên bảng không đổi.
+ - Tranh phủ màn rộng từ 1000 px: nửa cỡ. Chân dung và tranh nhỏ hơn: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC.
+ - Danh sách phải giữ nguyên cỡ dù to: GIU_CO bên dưới. Nhóm không xuất: KHONG_XUAT.
 """
 import json, shutil, sys
+from fnmatch import fnmatch
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import do as DO
 G = DO.G
+# Đừng thu các hình này. Mẫu tên -> lý do. Mẫu không còn khớp hình nào thì script dừng.
+GIU_CO = {
+    "ui/tranh/tram-hong.webp": "src/tram/ve.mjs vẽ drawImage(hong, 0, 0) theo cỡ thật 1920 x 1080, thu là tranh trạm co vào góc",
+    "ui/tranh/tram-da-sua.webp": "như tram-hong, và vùng cắt từng phòng tính theo px của khung 1920 x 1080",
+    "nhan-vat/ingrid-tram.webp": "tấm nhiều ô, src/tram/ve.mjs cắt ô theo cỡ px ghi trong mã",
+    "nhan-vat/linh-tram.webp": "như ingrid-tram",
+    "nhan-vat/*-2d.webp": "tấm nhiều ô, src/nhan-vat/hinh-2d.mjs cắt ô theo cỡ px ghi trong mã",
+    "ENV-01_b.png": "nền trời: src/render/render.mjs vẽ 1 px của file là 1 px màn, thu là mất phần dư để trôi",
+    "sinh-vat/*": "ảnh gom bộ phận, tọa độ trong bảng khớp là px. Muốn thu thì xuất lại bằng cat.py",
+}
+KHONG_XUAT = ("Không khai trong bảng", "Splash", "Giao diện", "Icon")  # dùng chung với bản PC, hoặc game không dùng
 
 
 def ke(phong=None):
     """{ file: chia } và bảng hình mới. chia 2 là nửa cỡ, 1 là chép nguyên."""
     d = json.loads((G / "bang-anh.json").read_text("utf8")); chia = {}
-    co_that = {d["pictures"][k] for k in d["pictures"] if k.startswith(("tram:", "nguoi-tram:"))}
+    giu = {m: 0 for m in GIU_CO}
+    def co(f):
+        m = next((m for m in GIU_CO if fnmatch(f, m)), None)
+        if m: giu[m] += 1
+        return m
     for ten, r in d["images"].items():
         if phong and r.get("room") != phong: continue
         fs = [r.get(k) for k in ("file", "top", "side") if r.get(k)] + [c[k] for c in r.get("cells", []) for k in ("top", "side") if c.get(k)]
-        c = 2 if r["type"] == "room" or (r.get("pxPerU", 216) >= 108 and ten not in d["use"]["sky"]) else 1
+        c = 1 if any(map(co, fs)) else 2 if r["type"] == "room" or r.get("pxPerU", 216) >= 108 else 1
         for f in fs: assert chia.get(f, c) == c, (ten, f, "hai dòng muốn hai tỷ lệ"); chia[f] = c
         if r["type"] != "room" and c == 2:
             r["pxPerU"] = r.get("pxPerU", 216) / 2
             if r.get("anchorUp"): r["anchorUp"] /= 2
     if not phong:
         for f, n in DO.nhom().items():
-            if f in chia: continue
-            w = Image.open(G / f).width; chia[f] = 1 if f in co_that else 2 if n == "Nhân vật" and not f.endswith("-2d.webp") and not any(t in f for t in ("ingrid", "linh")) or n in ("Tranh màn, chân dung", "Splash") and w >= 1000 else 1
+            if f in chia or n in KHONG_XUAT: continue
+            chia[f] = 1 if co(f) else 2 if n == "Nhân vật" or n == "Tranh màn, chân dung" and Image.open(G / f).width >= 1000 else 1
+        assert all(giu.values()), ("mẫu trong GIU_CO không khớp hình nào", giu)
     return chia, d
 
 
