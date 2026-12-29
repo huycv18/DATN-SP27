@@ -49,14 +49,14 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 
 ## Kết quả sim
 
-Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và bắt bằng lưới nên hết hiệu lực (P-GDM-06). Sim đang dùng là `sim/chuong-1.mjs`, bản in ở `tools/ket-qua/sim-chuong-1.md` (bản 148) và `tools/ket-qua/sim-chuong-1-ban-149.md` (thêm 25% node Quặng ở khu Gần và Giữa). Từ 30/12 sim bốc từ 150 map thật của game, số trước đó dài hơn tới 10 phút, bảng trước và sau ở `gdd/he-thong/kinh-te-tien-trinh.md` 3.4. Cả hai tính vào phòng Scrapmaw với 285 Oxy. Đây là phép tính trên mô hình, chưa phải playtest.
+Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và bắt bằng lưới nên hết hiệu lực (P-GDM-06). Sim đang dùng là `sim/chuong-1.mjs`, bản in ở `tools/ket-qua/sim-chuong-1.md`, dùng chung cho bản 148 và 149. Từ 30/12 sim bốc từ 150 map thật của game, số trước đó dài hơn tới 10 phút, bảng trước và sau ở `gdd/he-thong/kinh-te-tien-trinh.md` 3.4. Sim tính vào phòng Scrapmaw với 285 Oxy. Đây là phép tính trên mô hình, chưa phải playtest.
 
-| Chỉ số, một người | Mục tiêu | Bản 148 | Bản 149 |
-|---|---|---|---|
-| Cả chương 1, người trung bình | 90 đến 120 phút | 99 (chỉ van), 118 (thêm Oxy), 134 (thêm Oxy, Cargo). GDM chấp nhận dài hơn | 95, 114, 133 |
-| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 130 và 83 | 127 và 81 |
-| Tối không đủ 8 suất để mở bán, người trung bình | Gần như không có | 1,3 mỗi lượt chơi | 1,1 |
-| Một chuyến | 4 đến 6 phút | 3,9 đến 5,8 | 3,8 đến 5,8 |
-| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | Cẩn thận 0 đến 9%. Tham 8% bay gần, 51% nhắm xa. Không chừa Oxy 22% và 68% | Cẩn thận 0 đến 8%. Tham 6% và 50%. Không chừa Oxy 18% và 65% |
-| Tally một phiên thường, chỉ van | Cân giá GD-183: 1.170 cộng trừ 10% | 1.236 | 1.218 |
-| Phần ngoài trời | Khoảng 60% | 50 đến 58%, gần đạt | 48 đến 57% |
+| Chỉ số, một người | Mục tiêu | Bản 148 và 149 |
+|---|---|---|
+| Cả chương 1, người trung bình | 90 đến 120 phút | 99 (chỉ van), 118 (thêm Oxy), 134 (thêm Oxy, Cargo). GDM chấp nhận dài hơn |
+| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 130 và 83 |
+| Tối không đủ 8 suất để mở bán, người trung bình | Gần như không có | 1,3 mỗi lượt chơi |
+| Một chuyến | 4 đến 6 phút | 3,9 đến 5,8 |
+| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | Cẩn thận 0 đến 9%. Tham 8% bay gần, 51% nhắm xa. Không chừa Oxy 22% và 68% |
+| Tally một phiên thường, chỉ van | Cân giá GD-183: 1.170 cộng trừ 10% | 1.236 |
+| Phần ngoài trời | Khoảng 60% | 50 đến 58%, gần đạt |

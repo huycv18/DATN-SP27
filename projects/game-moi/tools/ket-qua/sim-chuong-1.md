@@ -1,6 +1,6 @@
-# Kết quả sim cân bằng chương 1, bản 148, trên map thật
+# Kết quả sim cân bằng chương 1, bản 148 và 149, trên map thật
 
-Chạy bằng `sim/chuong-1.mjs`, 400 lần mỗi dòng, seed 2212. Số đọc từ `config/chuong-1/`, bỏ phần thêm 25% node Quặng. Đây là phép tính trên mô hình, không phải playtest.
+Chạy bằng `sim/chuong-1.mjs`, 400 lần mỗi dòng, seed 2212. Số đọc từ `config/chuong-1/`. Đây là phép tính trên mô hình, không phải playtest.
 
 ## 1. Kiểm tĩnh
 
