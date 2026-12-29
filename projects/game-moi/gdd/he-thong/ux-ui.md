@@ -314,6 +314,23 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số |
 | HCH-10 | Sơ đồ trạm thu nhỏ | Góc phải ở UI-10 | Cụm module, phòng hỏng, người chơi | Hình phòng |
 
+#### Món hai nguyên liệu (UI-14, HCH-13, GD-183, PROPOSED)
+
+Ảnh: `ux/wireframe-png/nguyen-lieu/`, dựng bằng `ux/ve-nguyen-lieu.py`. Hình món trong ảnh là hình kiện cũ đứng tạm. Không thêm câu giải thích.
+
+| Chỗ | Hiện gì |
+|---|---|
+| Thẻ món (Làm được, Menu) | Hình món, tên, mỗi nguyên liệu một ô gồm hình và "×n" cho một suất |
+| Sẽ nạp | Mỗi nguyên liệu một ô "cần/có", cộng dồn cả menu. Hai món chung nguyên liệu vào cùng một ô |
+| Không đủ để thêm một suất | Ô nguyên liệu đó trên thẻ có viền đỏ, số đỏ, dấu "!". Nút + tắt. Món chưa chọn thì hình mờ |
+| Menu vượt kho (menu chọn sẵn mà kho đã đổi) | Ô ở Sẽ nạp chuyển đỏ như trên, Mở bán tắt |
+| Fabricator lúc bán | Món đang chế = hai hình nguyên liệu, vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món. Không có trạng thái thiếu vì đã nạp đủ |
+
+- Nút + tính theo phần kho còn lại sau cả menu, không tính riêng từng món.
+- Điện thoại (962x325): thẻ món 303x61, hai cột, cuộn dọc, ba hàng thấy được. Ô hình nguyên liệu 22 px, số 14. − + và số nằm trên thẻ. Cột phải 256 px là Sẽ nạp (hai cột ô, tối đa 8) và Mở bán. Quay lại ở dưới lưới.
+- Máy tính: giữ ba cột đang chạy, thêm ô nguyên liệu vào thẻ, "Sẽ nạp" đổi từ "x32" sang ô hình "cần/có".
+- Loài sống dùng hình Driftlife, ô nguyên liệu không ghi sao. Phẩm cấp mẫu chọn như đang chạy.
+
 #### Hình kiện hàng ở cảng (HCH-04, 05, 06, 14, GD-180, PROPOSED)
 
 Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi ở GD-183, giữ tên file). Mọi chỗ chỉ thành phẩm dùng chung một hình CGO của món đó: thẻ đơn, quầy, đang cầm, ô cất, menu còn lại. Không dùng biểu tượng nguyên liệu thô.
