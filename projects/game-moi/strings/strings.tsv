@@ -399,3 +399,7 @@ hint.svc.diag	Chọn module sóng đứt, nhấp lệch nhịp	40	UI-40
 lbl.diag.title	Module nào có tín hiệu lạ?	30	UI-46
 lbl.diag.keys	Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi	48	UI-46
 lbl.diag.wrong	Chưa đúng, thử lại	24	UI-46
+VO_LIN_15	Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi!	60	UI-53
+VO_LIN_16	Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ.	80	UI-53
+VO_LIN_17	Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì.	80	UI-53
+VO_LIN_18	Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó.	80	UI-53

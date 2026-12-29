@@ -252,33 +252,35 @@ Lối vào map nhánh (luật 13):
 
 #### Chương 1 - Tỉnh dậy `MVP`
 
-Mục tiêu người chơi: hãm trôi và neo Ember, vớt hai người đầu tiên, sửa cảng, bán chuyến hàng đầu tiên, hạ Scrapmaw để lấy lõi cho động cơ, nghe được tiếng người khác. Thứ tự hệ thống và điều kiện không được kẹt ở [chuong-1.md](chuong-1.md).
+Mục tiêu người chơi: hãm trôi và neo Ember, bán chuyến hàng đầu tiên ngay tối ngày 1, vớt hai người đầu tiên, dựng lại cả cảng, hạ Scrapmaw để lấy lõi cho động cơ, nghe được tiếng người khác. Thứ tự hệ thống và điều kiện không được kẹt ở [chuong-1.md](chuong-1.md).
 
 - Cảnh mở: cảnh của C1.1, theo số người (mục 2.7). Trạm tối, xoay chậm, một dòng radio tự động của trạm.
 
 ```mermaid
 flowchart TD
   A["C1.1 Tỉnh dậy"] --> B["C1.2 Neo trạm, mở khu Ingrid"]
-  B --> C["C1.3 Tới Station Cinder"]
+  B --> T["C1.8 Tối ngày 1: đơn đầu cho Tikko, chưa ai dịch"]
+  T --> C["C1.3 Tới Station Cinder"]
   C --> D["C1.4 Ingrid về, tỉnh cùng ngày"]
   D --> E["C1.5 Xưởng chạy, chế Bộ kích nguồn"]
   E --> F["C1.6 Linh về, tỉnh cùng ngày"]
-  F --> G["C1.7 Liên lạc và cảng chạy"]
-  G --> H["C1.8 Đơn hướng dẫn cho Tikko giao xong"]
-  H --> I["Manh mối, khu Scrapmaw, van, Night Expedition"]
-  I --> J["C1.9 Lắp động cơ giai đoạn 1: van, lõi Scrapmaw, vật liệu"]
+  F --> H["C1.10 Linh đọc hình vẽ, mở khu Scrapmaw"]
+  F --> G["C1.7 Liên lạc và cảng chạy đủ"]
+  H --> J["C1.9 Lắp động cơ giai đoạn 1: van, lõi Scrapmaw, vật liệu"]
+  G --> J
 ```
 
 | Mốc | Tên | Điều kiện | Nơi | Mở gì |
 |---|---|---|---|---|
 | C1.1 | Tỉnh dậy | Bắt đầu thế giới | Ember, buồng ngủ đông KH01 | Cửa khí, Vành đai ngoài. Trang bị đầu: Plasma Tether và Mining Drill (LOCKED D-C1-16) |
-| C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay. Lối vào N1, khu Ingrid (LOCKED D-C1-05) |
+| C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Ngay tối đó Tikko cập một cửa neo và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
+| C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn cho Tikko | Ember, cảng chạy tạm một dock | Tally đầu tiên, hình vẽ của Tikko, tối nào cũng bán tạm được một dock. Night Expedition từ tối ngày 2 (LOCKED D-C1-07). Van vào danh mục Shop, mua được khi có Shop (LOCKED D-C1-03) |
 | C1.3 | Một trạm khác | Tới lối vào N1 | N1 | Vật truyện của N1 hiện ra |
 | C1.4 | Người đầu tiên | Buồng của Ingrid về tới Ember | Ember | Ingrid tỉnh ngay trong ngày và giao quest sửa Xưởng KH05 (LOCKED D-ST-05) |
 | C1.5 | Xưởng sáng đèn | Xưởng KH05 Hoạt động | Ember, xưởng | Chế được Bộ kích nguồn TOL-401 (LOCKED D-C1-16). Thermal Cutter và Salvage Cutter mua sau phiên bán đầu (Lead 2026-12-28). Bộ kích nguồn mở khu Linh |
 | C1.6 | Người thứ hai | Buồng của Linh về tới Ember | Ember | Linh tỉnh ngay trong ngày và giao quest sửa KH06 và KH07 (LOCKED D-ST-05) |
-| C1.7 | Lời gọi đầu tiên | Khoang liên lạc KH06 Hoạt động và cảng KH07 Hoạt động | Ember, khoang liên lạc | Liên lạc, cảng, Shop. Phiên hướng dẫn Giờ giao thương mở được ngay trong ngày nếu đang ở pha Tối, khách là Tikko |
-| C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn đầu tiên cho Tikko | Ember, cảng | Manh mối Scrapmaw, khu Scrapmaw trong Cinder (cửa D2), van tiết lưu ở Shop, Night Expedition (LOCKED D-C1-02, 03, 07, cửa D2 LOCKED P-GDM-03) |
+| C1.10 | Hình vẽ của Tikko | C1.6 xong và C1.8 xong, không kể thứ tự | Ember | Manh mối Scrapmaw, khu Scrapmaw trong Cinder (cửa D2, LOCKED D-C1-01, 02, 05, P-GDM-03) |
+| C1.7 | Lời gọi đầu tiên | Khoang liên lạc KH06 Hoạt động và cảng KH07 Hoạt động | Ember, khoang liên lạc | Liên lạc, đủ ba dock, Shop, các hoạt động Giờ giao thương mở lại theo thứ tự dạy (luật ở [tram-va-cang.md](tram-va-cang.md)) |
 | C1.9 | Sóng của Lantern (đóng chương) | Giai đoạn 1 của động cơ chính đã lắp (cần van tiết lưu ENG-101, loot Scrapmaw SMP-191 và vật liệu) | Ember, khoang liên lạc | Vành đai trong, lối vào N3, chương 2 (K25, LOCKED D-C1-03) |
 
 | Mã | Là gì | ID vật | Nơi | Hiện từ mốc | Nói điều gì |
@@ -293,27 +295,33 @@ flowchart TD
 Nhân vật xuất hiện: tổ Ember, Ingrid Halvorsen, Linh Tran, Tikko, Bram Kowalski (chỉ giọng qua sóng).
 
 Kiểu chơi mới và cách truyện đưa vào:
-- Khai thác: khoang neo cần vật liệu, đó là lý do của chuyến ra ngoài đầu tiên (C1.2).
+- Khai thác: khoang neo cần vật liệu, đó là lý do của chuyến ra ngoài đầu tiên (C1.2). Một chuyến là đủ đồ sửa.
 - Bắt sống: Ingrid không chịu được việc phá hỏng thứ còn nguyên. Lần đầu một mẫu sống ba sao về trạm, cô khen cách bắt bằng Plasma Tether mà không làm nát con vật (lời theo trạng thái, VO_ING_04). Cách bắt và sao chất lượng do [combat-driftlife.md](combat-driftlife.md) giữ.
-- Giờ giao thương: lời gọi của Linh được một dân gom phế liệu Oru nghe thấy. Tikko ghé vì tò mò và trở thành khách đầu tiên (C1.7). Tikko gom hộ một nhà sưu tầm chưa lộ mặt, chỉ nhắc bằng lời (VO_TIK_04). Người đó là Vaeth, tới chương 2 mới tự đến.
-- Scrapmaw: đơn đầu giao xong, Tikko trả ơn bằng một chuyện (cảnh của C1.8, VO_TIK_C18).
+- Giờ giao thương: Ember đứng yên thì đèn trạm lọt vào mắt một dân gom phế liệu Oru. Tikko cập bến ngay tối ngày 1, không ai gọi (C1.8). Tikko gom hộ một nhà sưu tầm chưa lộ mặt, chỉ nhắc bằng lời (VO_TIK_04, từ sau C1.6). Người đó là Vaeth, tới chương 2 mới tự đến.
+- Scrapmaw: giao đơn đầu xong, Tikko để lại một hình vẽ. Không ai hiểu cho tới khi Linh tỉnh (C1.10).
 
-Cảnh của C1.8 (cảnh ngắn, hộp thoại, phát sau phiên):
+##### Tối ngày 1: Tikko ghé, chưa ai dịch `MVP`
 
-| Mã | Câu |
-|---|---|
-| VO_TIK_C18_1 | Hàng ngon ghê! Mà Tikko không thích mắc nợ đâu, Tikko trả thêm một chuyện nha? |
-| VO_TIK_C18_2 | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. |
-| VO_TIK_C18_3 | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. |
+Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Người chơi một mình, không ai giải thích hộ.
 
-Trong phiên, lúc giao xong đơn, Tikko chỉ nói một bong bóng: VO_TIK_C18_0 "Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho!"
+| Lúc | Bong bóng hình | Người chơi hiểu |
+|---|---|---|
+| Tàu cập cửa neo | Con tàu nhỏ, mũi tên tới ô cửa sáng đèn, mặt cười | Thấy đèn nên ghé |
+| Gọi món | Kiện hàng phế liệu, dấu hỏi | Muốn mua hàng phế liệu |
+| Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
+| Nhận hàng | Kiện hàng, đồng Tally, mặt cười | Trả tiền, hài lòng |
+| Rời bến | Tờ hình vẽ đưa lại: con to ôm một quả cầu sáng, đứng sau một cánh cửa | Một lời nhắn chưa đọc được. Hình nằm trong Sổ tay |
+
+##### Linh đọc hình vẽ (C1.10) `MVP`
+
+Phát ngay sau câu tỉnh dậy của Linh, trước câu giao việc. Nếu lúc đó đơn đầu chưa giao thì phát sau phiên giao đơn. Linh đọc được chữ Oru cạnh hình, nên câu Tikko nói tối đó giờ được dịch: hai câu VO_TIK_C18_2 và VO_TIK_C18_3 phát lại bằng giọng đã có.
 
 Người vớt của chương:
 
 | Người | Đưa về thế nào | Quest mở | Cảnh truyện kèm quest | Mở (K12) |
 |---|---|---|---|---|
 | Ingrid Halvorsen | Kéo buồng từ khu Ingrid của Cinder | Sửa Xưởng KH05 | Cô tự tay kiểm từng món vật liệu người chơi giao, chê một món, nhận hết | Xưởng: tinh chế, chế và nâng cấp trang bị |
-| Linh Tran | Mở khu Linh bằng Bộ kích nguồn, kéo buồng về | Sửa khoang liên lạc KH06 và cảng KH07 | Cô phát lời gọi đầu tiên bằng ba thứ tiếng của The Veyl | Khoang liên lạc và cảng: gọi tàu, Giờ giao thương, Shop |
+| Linh Tran | Mở khu Linh bằng Bộ kích nguồn, kéo buồng về | Sửa khoang liên lạc KH06 và cảng KH07 | Cô đọc hình vẽ của Tikko (C1.10), rồi phát lời gọi đầu tiên của Ember bằng ba thứ tiếng của The Veyl | Khoang liên lạc và cảng: gọi tàu, Giờ giao thương, Shop |
 
 - Vai truyện của boss BS-1 Scrapmaw: nó làm tổ quanh lõi năng lượng ở khoang máy C6 của Cinder, giữ cả khoang máy lẫn lõi mà động cơ Ember cần (loot truyện SMP-191). Muốn lắp giai đoạn 1 thì phải hạ nó, đó là cách kết duy nhất (LOCKED D-C1-10). Cơ chế trận (phá điểm neo rồi đánh lõi) ở [combat-driftlife.md](combat-driftlife.md).
 - Vật truyện của boss: SMP-191 xuất hiện lại ở khu boss nếu bị mất trong chuyến (K33).
@@ -334,13 +342,38 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 | 4 | C1.4, giao quest Xưởng | VO_ING_06 | Ingrid | Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây. | Workshop's dead. Bring hull scrap, ore, cable and boards. | Hộp thoại |
 | 5 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
 | 6 | C1.6, Linh tỉnh | VO_LIN_04 | Linh | Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước. | Thanks for hauling me in. I talk a lot when I wake. Sorry in advance. | Hộp thoại |
-| 7 | C1.6, giao quest KH06 và KH07 | VO_LIN_05 | Linh | Sửa giúp tôi liên lạc với cảng đi, chứ không gọi được thì ai mà ghé. | Help me fix comms and the dock. If we can't call, no one comes. | Hộp thoại |
-| 8 | C1.7, lời gọi đầu tiên | VO_LIN_06 | Linh | A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở. | This is Station Ember. We are alive. Our dock is open. | Radio |
-| 9 | C1.7, lời gọi đầu tiên | VO_LIN_07 | Linh | Ai nghe được thì ghé nha, khách tới là được tiếp tử tế. | If you can hear us, come by. We treat guests well. | Radio |
-| 10 | C1.9, cảnh đóng | VO_BRA_01 | Bram | A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với. | Anyone out there? This is Lantern. Please, is anyone there? | Hộp thoại |
-| 11 | C1.9, cảnh đóng | VO_LIN_08 | Linh | Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm! | Lantern, this is Ember. We're here. We hear you clearly. | Hộp thoại |
-| 12 | C1.9, cảnh đóng | VO_BRA_04 | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Well, I'll be! Lantern's in the Inner Belt. Coordinates coming. My back hurts. | Hộp thoại |
-| 13 | C1.9, cảnh đóng | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | He means he's thrilled. There's a gap through the Shoals in this signal. | Hộp thoại |
+| 7 | C1.10, Linh đọc hình vẽ | VO_LIN_17 | Linh | Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì. | Wait, I can read this. Let me translate what Tikko was saying. | Hộp thoại |
+| 8 | C1.10, lời Tikko được dịch | VO_TIK_C18_2 | Tikko | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. | Listen, inside the Cinder wreck there is a big one hugging a core. Oru ships stay away. | Hộp thoại |
+| 9 | C1.10, lời Tikko được dịch | VO_TIK_C18_3 | Tikko | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. | That core? Your Ember engine wants it badly. Tikko will show you the door latch. | Hộp thoại |
+| 10 | C1.10, Linh gọi tên con vật | VO_LIN_18 | Linh | Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó. | The word beside it says Scrapmaw. It is behind the engine room door on Cinder. | Hộp thoại |
+| 11 | C1.6, giao quest KH06 và KH07 | VO_LIN_16 | Linh | Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ. | Help me fix comms and the dock. If we can call, more guests will come. | Hộp thoại |
+| 12 | C1.7, lời gọi đầu tiên | VO_LIN_06 | Linh | A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở. | This is Station Ember. We are alive. Our dock is open. | Radio |
+| 13 | C1.7, lời gọi đầu tiên | VO_LIN_15 | Linh | Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi! | All three berths are open. If you hear us, drop by! | Radio |
+| 14 | C1.9, cảnh đóng | VO_BRA_01 | Bram | A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với. | Anyone out there? This is Lantern. Please, is anyone there? | Hộp thoại |
+| 15 | C1.9, cảnh đóng | VO_LIN_08 | Linh | Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm! | Lantern, this is Ember. We're here. We hear you clearly. | Hộp thoại |
+| 16 | C1.9, cảnh đóng | VO_BRA_04 | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Well, I'll be! Lantern's in the Inner Belt. Coordinates coming. My back hurts. | Hộp thoại |
+| 17 | C1.9, cảnh đóng | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | He means he's thrilled. There's a gap through the Shoals in this signal. | Hộp thoại |
+
+Câu cần thu (chưa thu, chưa có giọng thì hiện chữ):
+
+| Mã | Thay cho | Vì sao |
+|---|---|---|
+| VO_LIN_15 | VO_LIN_07 | Cảng đã có khách từ ngày 1, lời mời giờ báo đủ ba cửa |
+| VO_LIN_16 | VO_LIN_05 | Câu cũ nói không gọi được thì không ai ghé, sai vì Tikko đã ghé |
+| VO_LIN_17 | Mới | Linh đọc hình vẽ |
+| VO_LIN_18 | Mới | Linh gọi tên Scrapmaw |
+
+Giọng đã thu nhưng mạch mới không phát: VO_LIN_05, VO_LIN_07, VO_TIK_C18_0, VO_TIK_C18_1. Giữ file và mã.
+
+##### Bản lưu cũ `MVP`
+
+Mã mốc cũ giữ nguyên nghĩa, chỉ thêm C1.10.
+
+| Bản lưu đang ở | Xử lý |
+|---|---|
+| Đã có C1.6 và C1.8 | Ghi C1.10 xong ngay khi mở, không phát cảnh, cửa D2 mở như cũ |
+| Đã có C1.2, chưa có C1.8 | Tối kế tiếp mở phiên hướng dẫn. Nếu Linh đã ở trạm thì Tikko có người dịch, C1.10 phát sau phiên |
+| Chưa có C1.2 | Theo mạch mới |
 
 #### Chương 2 - Không cô độc `Sau MVP`
 
@@ -607,7 +640,7 @@ Hành vi ở cảng của từng loại tàu do gd-quan giữ.
 
 | Thương nhân | Đoạn một | Đoạn hai | Đoạn ba | Mở sau mốc (đoạn một, hai, ba) |
 |---|---|---|---|---|
-| Tikko | Khoe một món đồ Trái Đất vừa gom được và đoán sai công dụng của nó | Kể vì sao dân Oru đi lẻ: con tàu là nhà, không có nơi nào để về | Nói vì sao vẫn ghé khi tàu khác đã bỏ: dân Oru không bỏ một ngọn đèn còn sáng | C1.8, C1.9, C4.7 |
+| Tikko | Khoe một món đồ Trái Đất vừa gom được và đoán sai công dụng của nó | Kể vì sao dân Oru đi lẻ: con tàu là nhà, không có nơi nào để về | Nói vì sao vẫn ghé khi tàu khác đã bỏ: dân Oru không bỏ một ngọn đèn còn sáng | C1.7, C1.9, C4.7 |
 | Ilsume | Dạy một nghi thức chào và chê cách Ember chào | Hé lộ thương hội của bà có lệnh tránh xa bãi vỡ, và bà vẫn tới | Hỏi nếu có người bị The Wardens tìm thì Ember có giấu không | C2.7, C3.1, C3.4 |
 | Vaeth | Hỏi tên từng con Driftlife đã mua, như hỏi thăm người quen | Kể bộ sưu tập là để giữ lại những loài sắp mất | Sau cú lật: đưa Amara ghi chép của mình về những đàn mang thẻ | C2.4, C2.8, C3.7 |
 | Dromm | Không nói gì, để lại một món phụ tùng không tính tiền | Một câu duy nhất, về Yusuf | Nói lý do vẫn tới giữa vòng phong tỏa: còn thiếu Yusuf một chén trà | C3.1, C3.2, C5.1 |
@@ -760,7 +793,7 @@ Số suy ra từ tham số:
 | 5 | Đơn hướng dẫn đầu tiên hỏng (hết giờ, chưa giao) | Đơn được đặt lại ở phiên sau cho tới khi giao được (cách cấp nguyên liệu: [chuong-1.md](chuong-1.md) và [tram-va-cang.md](tram-va-cang.md), LOCKED P-GDM-13). C1.8 đứng ở trạng thái Mở | `MVP` |
 | 6 | Người chơi ở trong vùng mới mở nhưng mốc mở lối vào map nhánh chưa xong | Lối vào đóng (luật 13). Vùng chưa mở bị chặn theo [map.md](map.md) | `MVP` |
 | 7 | Nhiều mốc xong liền nhau trong một lần kiểm | Cả chuỗi xong ngay (mục 2.3). Cảnh của chúng xếp hàng theo thứ tự mốc, mỗi điểm nghỉ phát một cảnh | `MVP` |
-| 8 | Van tiết lưu mua trước khi hạ Scrapmaw, hoặc hạ Scrapmaw trước khi mua van | Cả hai thứ tự đều được. Hai nhánh chạy song song sau C1.8. Vật liệu chưa đủ thì dòng mục tiêu ghi thứ còn thiếu | `MVP` |
+| 8 | Van tiết lưu mua trước khi hạ Scrapmaw, hoặc hạ Scrapmaw trước khi mua van | Cả hai thứ tự đều được. Hai nhánh chạy song song sau C1.10. Vật liệu chưa đủ thì dòng mục tiêu ghi thứ còn thiếu | `MVP` |
 | 9 | Nhặt vật manh mối theo thứ tự khác bảng | Được. Mốc chỉ xét đủ, không xét thứ tự nhặt | `MVP` |
 | 10 | Thẻ tên MM1.3 không được nhặt | Không chặn gì. Màn hình cuối vẫn hiện tên | `MVP` |
 | 11 | Chơi bốn người, Ember không có buồng tắt | Dùng biến thể cảnh tỉnh dậy cho bốn người. Lời mọi nhân vật không nhắc tới buồng tắt của Ember | `MVP` |
@@ -798,7 +831,7 @@ Số suy ra từ tham số:
 | Dữ liệu cảnh | Bảng: mã cảnh, mốc sở hữu hoặc điều kiện riêng (hai cảnh mở chương 4 và 5), loại (ngắn, dài), kênh, danh sách mã câu | `MVP` |
 | Dữ liệu vật truyện | Bảng: mã truyện, ID vật của [vat-pham.md](vat-pham.md), loại (manh mối, nhiệm vụ), map nhánh, khe, mốc làm nó hiện, mã mục Sổ tay, khoang nhận nếu là vật nhiệm vụ | `MVP` |
 | Loại điều kiện cần có | Bắt đầu thế giới. Tới một lối vào hoặc một khu. Một khoang Hoạt động. Một buồng ngủ đông về tới trạm. Giao thành công đơn hướng dẫn. Boss đã hạ. Boss xong (hạ hoặc xua, chỉ chương sau, REFERENCE). Đã nhặt một vật manh mối. Đã nộp một vật nhiệm vụ. Một vật hoặc sinh vật về tới kho. Giao xong đơn cho một tàu. Một tàu cập bến lần thứ n. Một phiên Giờ giao thương có một tàu đã xong. Sự cố đầu tiên xảy ra. Ngày kế tiếp sau một mốc (chỉ C3.7, C4.6). Giai đoạn động cơ xong. Mọi người có mặt xác nhận. Lần đầu vào một vùng (chỉ dùng cho radio và sự kiện hình mở chương 2, 3) | `MVP` |
-| Cửa và mở khóa theo mốc | Cửa khu Linh (chìa TOL-401), cửa D2 của khu Scrapmaw (C1.8), mở bán van ở Shop (C1.8), Night Expedition (C1.8) đều đọc trạng thái mốc | `MVP` |
+| Cửa và mở khóa theo mốc | Cửa khu Linh (chìa TOL-401), cửa D2 của khu Scrapmaw (C1.10), mở bán van ở Shop (C1.8), Night Expedition (C1.8) đều đọc trạng thái mốc | `MVP` |
 | Lưu | Trạng thái mọi mốc, mọi vật truyện, số lần cập bến của từng tàu có tên, số đơn đã giao cho từng thương nhân có tên, và với mỗi người chơi: hàng chờ cảnh và danh sách cảnh đã xem. Lưu theo thế giới của host | `MVP` |
 | Chuỗi văn bản | Mỗi câu một mã, tách khỏi code, dùng bảng dịch của Unity Localization. Chừa khung gấp đôi độ dài bản gốc | `MVP` |
 | Đồng bộ co-op | Trạng thái mốc và vật truyện là trạng thái chung, host quyết và đồng bộ. Hàng chờ cảnh và cảnh đã xem là của từng người. Cảnh phát riêng từng máy | `MVP` |
@@ -831,11 +864,11 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Buồng về tới trạm (C1.4, C1.6, C2.6) | Buồng đặt cạnh buồng ngủ đông của trạm, đèn đổi màu | Tiếng khóa buồng | Cảnh 3 câu | `MVP` |
 | Đánh thức người vớt | Cùng ngày, điểm nghỉ lúc vừa về trạm: buồng mở trong trạm, nhân vật bước ra | Như C1.1, ấm hơn | Cảnh 3 câu | `MVP` |
 | Mẫu sống ba sao đầu tiên về trạm | Ingrid nhìn con vật còn nguyên | Không | Lời theo trạng thái | `MVP` |
-| Đơn đầu giao xong (C1.8) | Tàu Loose Bolt còn đậu, sau phiên có hộp thoại | Âm báo đơn xong | Bong bóng rồi cảnh 3 câu | `MVP` |
+| Đơn đầu giao xong (C1.8) | Tàu Loose Bolt đưa lại một tờ hình vẽ | Âm báo đơn xong | Bong bóng hình, không chữ | `MVP` |
 | Hạ Scrapmaw | Lõi lộ ra giữa khoang máy, xúc tu rời vách | Nhạc boss tắt, lõi ngân đều | Không | `MVP` |
 | Vật manh mối | Phát sáng nhẹ, có một dấu riêng dùng chung cả game | Một tiếng chuông ngắn khi nhặt | Thông báo một dòng, mục Sổ tay | `MVP` |
 | Khoang mở tính năng | Khoang sáng đèn, có người đứng trong | Tiếng máy khởi động theo khoang | Tên tính năng | `MVP` |
-| Tàu đầu tiên (C1.7) | Tàu Oru nhỏ, chắp vá, cập bến lệch | Động cơ lọc xọc | Trong Giờ giao thương: lời bong bóng của Tikko | `MVP` |
+| Tàu đầu tiên (C1.8) | Tàu Oru nhỏ, chắp vá, cập bến lệch | Động cơ lọc xọc | Trong Giờ giao thương: bong bóng hình của Tikko | `MVP` |
 | Sóng của Lantern (C1.9) | Đèn khoang liên lạc nhấp theo giọng nói | Giọng người lẫn nhiễu | Cảnh 4 câu | `MVP` |
 | Cú lật Driftlife (C3.7) | Ảnh phóng to cái thẻ và vết cắt mô | Im lặng, bỏ nhạc nền | Cảnh 3 câu | `Sau MVP` |
 | Cuộc bắt cóc (C3.8), ở N4 | Tàu TA04 bị áp mạn, một kén thoát hiểm bị kéo đi giữa các tàu đang đậu | Nhạc bến tắt, chỉ còn sóng radio | Lời radio của Maro, một dòng mỗi lần | `Sau MVP` |
@@ -874,7 +907,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | 7 | Hai người chơi: người thứ nhất nhặt MM1.1, Sổ tay của người thứ hai có MM1.1 ở lần mở kế tiếp | Khi có build |
 | 8 | Đổi số người tỉnh dậy từ 1 tới 4: không câu thoại nào sai với số người | Đọc soát bảng chuỗi |
 | 9 | Che tên người nói: người đọc ngoài phòng đoán đúng ít nhất 2 trên 3 câu mẫu của mỗi người vớt | gd-qa |
-| 10 | Sau C1.8, người chơi nói được hai việc còn lại (hạ Scrapmaw, mua van) mà không mở Sổ tay, ít nhất 7 trên 10 người | Khi có build, chỉ tiêu ước |
+| 10 | Sau C1.10, người chơi nói được hai việc còn lại (hạ Scrapmaw, mua van) mà không mở Sổ tay, ít nhất 7 trên 10 người | Khi có build, chỉ tiêu ước |
 | 11 | Mỗi vật truyện có đủ ID trong [vat-pham.md](vat-pham.md), khe trong [map.md](map.md) và mốc làm nó hiện | Validator của gd-tech |
 | 12 | Chạy chuỗi mốc từng chương theo bảng "Vật nhiệm vụ và chỗ tiêu": không có trạng thái nào mà mốc đang mở cần một vật đã bị tiêu | Test của gd-tech |
 | 13 | Hai người chơi: mốc xong từ người nào cũng chỉ ghi một lần, mỗi người thấy mỗi cảnh nhiều nhất một lần | Khi có build |
@@ -1158,7 +1191,8 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 | SO_C1_7_MT | Sửa khoang liên lạc và cảng cho Linh. | Mục tiêu |
 | SO_C1_7_TT | Linh phát lời gọi đầu tiên ra bãi vỡ. | Tóm tắt |
 | SO_C1_8_MT | Mở giờ giao thương, giao đơn đầu cho tàu đầu tiên. | Mục tiêu |
-| SO_C1_8_TT | Tikko nhận đơn đầu và chỉ chỗ con vật giữ lõi. | Tóm tắt |
+| SO_C1_8_TT | Tikko lấy hàng, trả Tally và để lại một hình vẽ khó hiểu. | Tóm tắt |
+| SO_C1_10_TT | Linh đọc hình vẽ: con giữ lõi ở Cinder là Scrapmaw. | Tóm tắt |
 | SO_C1_9_MT | Hạ Scrapmaw lấy lõi, mua van, lắp động cơ. | Mục tiêu |
 | SO_C1_9_TT | Động cơ chạy. Sóng Lantern báo còn người sống. | Tóm tắt |
 | SO_MM1_1 | Nhật ký Cinder: một ánh chớp ngoài mạn tàu trước tiếng nổ. | Vật manh mối |
@@ -1252,3 +1286,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 31 | Điều kiện của C5.1 | Hết hiệu lực từ đợt 6: mốc này nay là hộ tống Sevra tới The Hearth. Xem dòng 38 | Lead sửa phản diện 2026-11-20 | Bản trước: tàu của Dromm cập bến | Rẻ |
 | 2026-12-23 | GD-105: thêm thoại cảnh chương 1 cho UI-05, C1.4, C1.6, C1.7, C1.9 (11 câu mới PROPOSED, mã VO_EMB, VO_ING_06, 07, VO_LIN_04 đến 09, VO_BRA_04) | Dev ghép vào greybox web | gd-story |
 | 2026-12-24 | Tóc Niamh trong trạm thả qua gối, thay đuôi ngựa | Lead lấy bản hình mới của nhánh Art, DECISIONS 2026-12-24 | GDM |
+| 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày 1. C1.8 xảy ra ngay sau C1.2, Tikko không ai dịch. Thêm mốc C1.10 (Linh đọc hình vẽ, mở khu Scrapmaw). Câu mới VO_LIN_15 đến 18 (PROPOSED, chưa thu). Thêm luật bản lưu cũ | Lead 2026-12-29, briefs/dot68-onboarding-ban-som.md | gd-story |
