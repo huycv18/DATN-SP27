@@ -49,12 +49,29 @@ Số nằm ở `SANG` trong `anh_phong.py`, màu nhân theo đỏ, lục, lam.
 - **Miệng luôn chếch về camera** (`dau.huong`), để hướng nào cũng còn thấy họng.
 - **Gốc xúc tu** (`rThanChoMoc`, `rXucTu`, `nganXucTu`): loe bằng da thân rồi thon dần, không có đường nối. Nếp chỉ ôm nửa vòng, chạy kín vòng thì thành ống ruột gà.
 - **Nếp da** (`ngan`, `nep`): chín ngấn quanh thân, nếp ngắn dồn dày ở phía sát trụ rồi mờ dần ra ngoài.
-- **Miệng** (`hong`): 10 răng to ở vành, ngắn vừa đủ để lộ 8 răng nhỏ phía sau. Răng nhỏ tối hơn một nấc và mọc từ một gờ lợi trong họng (`goLoi`), không để chân răng lơ lửng, họng phễu sâu, tâm gần đen. Hai vòng răng phải tách nhau ở cỡ điện thoại. Răng cong theo ảnh đích.
+- **Miệng** (`hong`): họng phễu sâu, tâm gần đen. Răng ở mục riêng bên dưới.
 - **Trụ lõi và ba neo giữ tranh 2D.** Neo dùng `BS-1_NEO-*_tam` (khóa `BS-1:NEO-N:tam`, có bản `cracked`), không dính xúc tu. Xúc tu 3D cắm vào giữa tấm bắc và đông, còn tấm nam thì vẽ sau cùng, che ngọn xúc tu. Trụ pha 1 dùng `CORE_phong_p1`, cao 2,45 u trước khi phóng, nằm lọt dưới đầu. Khối `tru` chỉ để ghi chiều sâu, tranh đặt vào phần khối đó lộ ra. Từ lúc rời tổ thì đổi sang `CORE_phong`.
 - **Vạch đen mảnh vắt ngang kính** trong ảnh đích và ảnh ghép là nét của khối thử, không vẽ.
 - **Đốm đỏ** có viền sẫm mảnh, hơi lồi.
 - **Mặt cắt ở ba xúc tu pha 1** chỉ để gọn tờ. Xúc tu thật kéo tới `neo`.
 - **Phía sau, đuôi và gầm** không có trong tranh duyệt, phần này suy ra từ hướng quấn và dáng bay.
+
+## Răng, móng, gai: phải sắc
+
+Lead chê răng 3D không sắc (2026-12-29). Áp cho cả hai phase, soi bằng `pha-1-mieng.png`. Số ở `nanh` trong cả hai file số đo, tính theo bán kính miệng. Răng trong hai tờ bốn góc là bản cũ, bỏ qua.
+
+| Trường | Nghĩa |
+|---|---|
+| `to` | 12 nanh ngoài: góc quanh miệng, độ dài. Bốn cái dài hẳn |
+| `chan`, `troi` | Chân răng chôn trong vành lợi. Trong 16% đầu của chiều dài, răng trồi ra trước 0,24 rồi nằm trên mặt lợi |
+| `rong` | Bề ngang gốc chia chiều dài: 0,4, tức dài gấp 2,5 lần bề ngang |
+| `nhoRa`, `cup`, `moc` | Lưng nanh nhô ra trước, mũi chìm vào họng, mũi ngoặt sang bên. Mọi nanh ngoặt cùng một chiều |
+| `nho` | Vòng trong: 10 cái mảnh như kim, sâu trong họng, tối hơn |
+| `dan` | Màu ở chân nhân 0,8, ở mũi nhân 1,18 |
+
+- **Bán kính giảm thẳng** từ gốc về 0. Đừng nối cong bán kính, răng sẽ phình giữa và thành hạt.
+- **Mũi răng không có viền.** Viền mỏng dần từ giữa răng và hết trước mũi, nếu không nét mực nuốt mất chỗ nhọn.
+- **Móng và gai** cùng luật, hàm `nhon` trong `khoi.py`.
 
 ## Phase 2 (GD-169)
 
