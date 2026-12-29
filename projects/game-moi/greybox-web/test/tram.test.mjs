@@ -694,7 +694,7 @@ test('menu phiên thường: nút cộng trừ, thiếu nguyên liệu thì khô
   const mon = xem().mo.ho.find((h) => h.ten === 'Bộ vá vỏ').hang[0].key;
   lam.themMon(mon);
   lam.datSuat(mon, xem().mo.menu[0].max);
-  assert.deepEqual(xem().mo.nap.map((n) => n.so), ['x8']);
+  assert.deepEqual(xem().mo.nap.map((n) => n.can), [8]);
   lam.datSuat(mon, xem().mo.menu[0].n - 1);
   lam.hoiMoBan();
   assert.ok(xem().mo.hoi, 'hỏi lại trước khi nạp');

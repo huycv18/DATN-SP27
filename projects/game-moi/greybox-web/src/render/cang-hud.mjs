@@ -27,15 +27,12 @@ const vong = (n, r = 1, lech = 0) => Array.from({ length: n }, (_, i) => {
 });
 export const HINH = {
   'CGO-101': { mau: '#C9A78A', ve: [[-0.9, -0.5], [0.2, -0.9], [0.9, -0.1], [0.5, 0.8], [-0.7, 0.7]] }, // vật cảnh
-  'CGO-102': { mau: '#E08AB8', ve: vong(16), lo: vong(16, 0.45) }, // vật cảnh
-  'CGO-103': { mau: '#F08A5A', ve: vong(6) }, // vật cảnh
-  'CGO-104': { mau: '#A9D4F5', ve: vong(4) }, // vật cảnh
-  'CGO-109': { mau: '#7FC48A', ve: vong(20) }, // vật cảnh
-  'CGO-113': { mau: '#7F9BF0', ve: [[0, -1], [0.65, 0.05], [0.6, 0.6], [0, 0.95], [-0.6, 0.6], [-0.65, 0.05]] }, // vật cảnh
-  'CGO-151': { mau: '#C9A0F0', ve: [[0, -0.2], [1, -0.9], [0.8, 0.5], [0, 0.3], [-0.8, 0.5], [-1, -0.9]] }, // vật cảnh
-  'CGO-152': { mau: '#D8D070', ve: [[0, -0.9], [1, 0], [0.15, 0.3], [0, 1], [-0.15, 0.3], [-1, 0]] }, // vật cảnh
-  'CGO-153': { mau: '#F0A0A0', ve: [[-0.9, -0.6], [0.4, -0.8], [1, 0], [0.4, 0.8], [-0.2, 0.6], [0.2, 0], [-0.2, -0.3]] }, // vật cảnh
-  'CGO-154': { mau: '#E8E8F0', ve: [[-0.3, -1], [0.7, -1], [0.15, -0.2], [0.7, -0.2], [-0.4, 1], [-0.05, 0.1], [-0.6, 0.1]] }, // vật cảnh
+  'CGO-115': { mau: '#F08A5A', ve: vong(16), lo: vong(16, 0.45) }, // vật cảnh
+  'CGO-116': { mau: '#A9D4F5', ve: vong(6) }, // vật cảnh
+  'CGO-161': { mau: '#7FC48A', ve: [[0, -0.2], [1, -0.9], [0.8, 0.5], [0, 0.3], [-0.8, 0.5], [-1, -0.9]] }, // vật cảnh
+  'CGO-162': { mau: '#7F9BF0', ve: [[0, -1], [0.65, 0.05], [0.6, 0.6], [0, 0.95], [-0.6, 0.6], [-0.65, 0.05]] }, // vật cảnh
+  'CGO-163': { mau: '#E08AB8', ve: [[-0.9, -0.6], [0.4, -0.8], [1, 0], [0.4, 0.8], [-0.2, 0.6], [0.2, 0], [-0.2, -0.3]] }, // vật cảnh
+  'CGO-164': { mau: '#D8D070', ve: [[-0.3, -1], [0.7, -1], [0.15, -0.2], [0.7, -0.2], [-0.4, 1], [-0.05, 0.1], [-0.6, 0.1]] }, // vật cảnh
 };
 const HINH_LA = { mau: '#E6E6F0', ve: vong(4, 1, Math.PI / 4) }; // vật cảnh
 export const hinhMon = (key) => HINH[parseKey(key).productId] ?? HINH_LA;
@@ -375,13 +372,18 @@ const BANG = { get x() { return (mayManCham() ? 320 : 480) + le(); }, day: 1026,
 function bangMay(g, m) {
   const { may } = m;
   const mau = may.xau ? NGUY : may.canh ? CANH : MAU.chu;
-  const h = (m.nhiet ? 4 : 2) * BANG.dong + 18;
+  const h = (m.nhiet ? 4 : 2) * BANG.dong + 18 + (may.dang ? 80 : 0);
   const { x, rong: w } = BANG;
   let y = BANG.day - h + 25;
   nen(g, x, BANG.day - h, w, h);
   const phai = x + w - 20;
   chu(g, 'Fabricator', x + 20, y, { dam: 700, vien: false });
   chu(g, may.chu[0], phai, y, { dam: 700, canh: 'right', mau, vien: false });
+  if (may.dang) { // HCH-13: hình món đang chế và vạch tiến độ
+    veMon(g, x + w / 2, y + 44, 20, may.dang.key);
+    thanhNgang(g, x + 20, y + 76, w - 40, may.dang.tienDo, MAU.chu);
+    y += 80;
+  }
   for (const [ten, v] of m.nhiet ? [['Nhiệt', m.nhiet], ['Chất thải', m.thai]] : []) {
     y += BANG.dong;
     const mauV = v.nguy ? NGUY : v.chu ? CANH : MAU.chu;
@@ -394,23 +396,28 @@ function bangMay(g, m) {
   }
   y += BANG.dong;
   chu(g, 'Chờ chế', x + 20, y, { vien: false });
-  may.hang.forEach((key, i) => veMon(g, x + 139 + i * 34, y, 11, key));
+  may.hang.forEach((key, i) => veMon(g, x + 142 + i * 40, y, 13, key));
   if (may.du) chu(g, `+${may.du}`, phai, y, { canh: 'right', vien: false });
 }
 
 // Bảng máy trên điện thoại: một dòng trạng thái, hai thanh kèm hình, hàng chờ. Nằm dưới ô giờ, vì đáy màn đã chật và sát khay.
-const BANG_DT = { rong: 160, cao: 122 };
+const BANG_DT = { rong: 196, cao: 137 };
 let choBang = { x: 0, y: 0 };
 /** Góc dưới trái của ô giờ (px khung), man/cang.mjs đo vì ô này có lúc hai dòng. */
 export const datBangDt = (x, y) => { choBang = { x, y }; };
 function bangMayDt(g, m, f) {
   const { may } = m;
   const { rong: w } = BANG_DT;
-  const h = m.nhiet ? BANG_DT.cao : 68;
+  const them = may.dang ? 58 : 0;
+  const h = (m.nhiet ? BANG_DT.cao : 83) + them;
   phong(g, choBang.x + 6, choBang.y + 14, f, (x, y) => {
     nen(g, x, y, w, h);
     chu(g, may.chu[0], x + 12, y + 20, { dam: 700, vien: false, mau: may.xau ? NGUY : may.canh ? CANH : MAU.chu });
-    let yy = y + 46;
+    if (may.dang) {
+      veMon(g, x + w / 2, y + 52, 16, may.dang.key);
+      thanhNgang(g, x + 10, y + 80, w - 20, may.dang.tienDo, MAU.chu);
+    }
+    let yy = y + 46 + them;
     for (const [hinh, v] of m.nhiet ? [['ic-nhiet', m.nhiet], ['ic-chat-thai', m.thai]] : []) {
       const img = anhMan(hinh);
       if (img) g.drawImage(img, x + 10, yy - 12, 24, 24);
@@ -420,8 +427,8 @@ function bangMayDt(g, m, f) {
       g.fillRect(x0 + rong * v.vach - 1, yy - 10, 3, 20);
       yy += 27;
     }
-    may.hang.forEach((key, i) => veMon(g, x + 22 + i * 30, yy + 2, 10, key));
-    if (may.du) chu(g, `+${may.du}`, x + w - 10, yy + 2, { canh: 'right', vien: false });
+    may.hang.forEach((key, i) => veMon(g, x + 24 + i * 44, yy + 8, 15.5, key));
+    if (may.du) chu(g, `+${may.du}`, x + w - 8, y + 20, { canh: 'right', vien: false }); // cạnh chữ trạng thái, hàng chờ đã chật
   });
 }
 

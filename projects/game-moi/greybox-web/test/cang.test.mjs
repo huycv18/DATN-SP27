@@ -100,7 +100,7 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];
   const kq = chuTrenCanh(ctx);
   assert.equal(kq.filter((r) => /Khay đầy/.test(r.s)).length, 1);
-  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 880 && r.y < 1026, s); }
+  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 800 && r.y < 1026, s); }
   assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
   assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
   assert.deepEqual(chu.filter((s) => MA.test(s)), []);
@@ -426,7 +426,7 @@ test('Chuẩn bị bán: chọn món, trừ nguyên liệu, thiếu thì khóa k
   assert.match(m.hoi, /^Nạp 2 suất/);
   assert.deepEqual(JSON.stringify([m.nap, m.menu.map((x) => x.ten), m.ho.map((h) => h.ten)]).match(MA), null);
   m = chuanBi.moHinh(ctx, { menu: { 'CGO-101': 999 }, hoiMo: true });
-  assert.ok(m.lyDo && m.thieu.length);
+  assert.ok(m.lyDo && m.nap.some((x) => x.thieu));
   assert.equal(m.hoi, null, 'không hỏi mở bán khi còn thiếu');
   const loai = [...new Set(chuanBi.moHinh(ctx, {}).ho.map((h) => h.hang[0].key))];
   m = chuanBi.moHinh(ctx, { menu: Object.fromEntries(loai.slice(0, 4).map((k) => [k, 1])) });
@@ -576,8 +576,29 @@ test('G11b: màn chuẩn bị báo thiếu đúng mẫu và giảm số suất k
   ctx.game.storage.items['RES-103'] = 2;
   const m = chuanBi.moHinh(ctx, { menu: { 'CGO-115': 1, 'CGO-161:2': 3 } });
   assert.equal(m.menu.find((d) => d.key === 'CGO-161:2').max, 1);
-  assert.deepEqual(m.thieu, [
-    { ten: 'Driftmoth ★★☆', so: 'thiếu 1' },
-    { ten: 'Quặng sắt thiên thạch', so: 'thiếu 2' },
-  ]);
+  assert.deepEqual(m.nap.filter((x) => x.thieu).map((x) => [x.ten, x.sao, x.can - x.co]), [['Quặng sắt thiên thạch', 0, 2], ['Driftmoth', 2, 1]]);
+});
+
+test('GD-183: thẻ món đỏ khi kho không đủ, xám khi menu lấy hết, nguyên liệu chung nháy, ô động cơ', () => {
+  const ctx = tao();
+  ctx.game.rooms.ENG1 = false;
+  ctx.game.storage.items = { 'RES-101': 4, 'RES-102': 3, 'RES-103': 1 };
+  ctx.game.storage.specimens = [];
+  const the = (m, ten) => m.ho.flatMap((h) => h.hang).find((x) => x.ten === ten);
+  let m = chuanBi.moHinh(ctx, { menu: { 'CGO-101': 1 } });
+  assert.deepEqual(the(m, 'Bộ vá vỏ').nl.map((x) => x.trang), ['het'], 'đã chọn, hết để thêm thì xám');
+  assert.equal(the(m, 'Bộ vá vỏ').mo, false);
+  assert.deepEqual(the(m, 'Bình đẩy').nl.map((x) => x.trang), ['thieu', 'het'], 'băng không có thì đỏ, vỏ bị menu lấy thì xám');
+  assert.equal(the(m, 'Bình đẩy').mo, true);
+  assert.deepEqual(m.nap.map((x) => [x.ten, x.co, x.can, x.thieu, x.dongCo]), [['Mảnh vỏ Cradle', 4, 4, false, true]]);
+  ctx.game.rooms.ENG1 = true;
+  assert.equal(chuanBi.moHinh(ctx, { menu: { 'CGO-101': 1 } }).nap[0].dongCo, false);
+
+  const ui = { menu: {} };
+  const lam = chuanBi.thaoTac({ ctx, ui, doi: (x) => Object.assign(ui, x) });
+  ctx.game.storage.items = { 'RES-101': 4, 'RES-105': 2 };
+  lam.themMon('CGO-116');
+  assert.deepEqual(ui.nhay, ['RES-101'], 'Bộ vá vỏ tụt vì chung Mảnh vỏ');
+  lam.datSuat('CGO-116', 0);
+  assert.deepEqual([ui.nhay, chuanBi.dongMenu(ui)], [[], []], 'bỏ về 0 thì ra khỏi menu, không nháy');
 });

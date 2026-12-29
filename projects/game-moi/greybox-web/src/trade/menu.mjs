@@ -36,7 +36,7 @@ export function productName(ctx, key) {
   return star === null ? name : star === 0 ? `${name} (chết)` : `${name} (${star} sao)`;
 }
 
-const matches = (specimen, speciesId, star) => specimen.speciesId === speciesId
+export const matches = (specimen, speciesId, star) => specimen.speciesId === speciesId
   && (star === 0 ? !specimen.live : specimen.live && specimen.star === star);
 
 // Số suất chế được từ kho hiện có, tính riêng cho một món.

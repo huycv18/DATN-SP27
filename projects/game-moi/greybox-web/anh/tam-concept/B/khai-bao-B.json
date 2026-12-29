@@ -18,52 +18,37 @@
   "CGO-101": {
    "file": "tam-concept/B/CGO-101.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo101_hang_phe_lieu.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-102": {
-   "file": "tam-concept/B/CGO-102.webp",
+  "CGO-115": {
+   "file": "tam-concept/B/CGO-115.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo102_hang_cap.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-103": {
-   "file": "tam-concept/B/CGO-103.webp",
+  "CGO-116": {
+   "file": "tam-concept/B/CGO-116.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo103_hang_quang.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-104": {
-   "file": "tam-concept/B/CGO-104.webp",
+  "CGO-161": {
+   "file": "tam-concept/B/CGO-161.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo104_hang_bang.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-109": {
-   "file": "tam-concept/B/CGO-109.webp",
+  "CGO-162": {
+   "file": "tam-concept/B/CGO-162.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo109_hang_do_trai_dat.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-113": {
-   "file": "tam-concept/B/CGO-113.webp",
+  "CGO-163": {
+   "file": "tam-concept/B/CGO-163.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/icon-vat-pham/ic_cgo113_hang_nuoc.png"
+   "nguon": "C/38-hang-ban/mon.py"
   },
-  "CGO-151": {
-   "file": "tam-concept/B/CGO-151.webp",
+  "CGO-164": {
+   "file": "tam-concept/B/CGO-164.webp",
    "type": "icon",
-   "nguon": "C/16-concept-art-v2/driftlife/chinh/v2"
-  },
-  "CGO-152": {
-   "file": "tam-concept/B/CGO-152.webp",
-   "type": "icon",
-   "nguon": "C/16-concept-art-v2/driftlife/chinh/v2"
-  },
-  "CGO-153": {
-   "file": "tam-concept/B/CGO-153.webp",
-   "type": "icon",
-   "nguon": "C/16-concept-art-v2/driftlife/chinh/v2"
-  },
-  "CGO-154": {
-   "file": "tam-concept/B/CGO-154.webp",
-   "type": "icon",
-   "nguon": "C/16-concept-art-v2/driftlife/chinh/v2"
+   "nguon": "C/38-hang-ban/mon.py"
   },
   "COM-101": {
    "file": "tam-concept/B/COM-101.webp",
