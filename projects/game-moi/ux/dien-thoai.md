@@ -199,7 +199,7 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 | Khung ngoài | `dt-khung-bat`, phủ vùng an toàn | x 32 tới 930 | x 47 tới 797 |
 | Đầu màn | `dt-khung-nap`: tên màn, Tally | y từ 5 | y từ 5 |
 | Lưới ô (Kho) | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
-| Thẻ ngang (Shop, Xưởng) | `dt-khung-nap` cao 56, hở 6, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 196 | 3 cột, rộng khoảng 152 |
+| Thẻ ngang (Shop, Xưởng) | `dt-the-ngang` cao 56, hở ngang 12, hở dọc 8, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng 194 | 3 cột, rộng 156 |
 | Cột việc, rộng 260 | `dt-khung-hong`, chữ tối | x 670 tới 930 | x 537 tới 797 |
 | Đóng, một chỗ cho Kho, Xưởng, Shop | `dt-nut-vai-*` 120 x 54, ngay trái cột việc | x 544, y 247 | x 411, y 307 |
 | Thẻ lọc, thẻ tab | `dt-nut-vai-*`, đang chọn dùng `-bam`, chữ được xuống hai dòng | dải trái nút Đóng | như bên |
@@ -212,7 +212,7 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 | Xưởng, Nâng cấp | thẻ: hình, tên, "Đủ", "Thiếu" hay "Tối đa". Khóa thêm `huy-hieu-khoa` | hình 48 cạnh tên, hiệu ứng, hàng ô vật liệu | "Nâng cấp - {x} Tally". Tinh chế phần thiếu được thì nút thành "Tinh chế phần thiếu", giá ghi ở dòng trên | như trên |
 | Shop | thẻ: hình, tên, giá (chữ đỏ khi không đủ Tally), hết hàng thì mờ, "Hết" thay giá, `huy-hieu-can-sua` cho món cần cho động cơ | hình 74, tên, Trong kho đang có, "Có {x}, mua xong còn {y}" | "Mua - {x} Tally" | không |
 
-- **Thẻ Shop, Xưởng:** hình 44 bên trái, bên phải là tên cỡ 14 (tối đa 2 dòng) và một dòng giá hoặc đủ thiếu. Đang chọn dùng `dt-the-chon`. Số đo ở `ban-giao/art/ui-dien-thoai.md`, mục "Thẻ ngang". Mỗi màn khoảng 7 món nên lưới ô 56 để trống phần lớn, còn thẻ cho đọc tên mà không phải chạm. Kho giữ lưới ô vì nhiều món.
+- **Thẻ Shop, Xưởng:** hình 44 bên trái, bên phải là tên cỡ 14 (tối đa 2 dòng) và một dòng giá hoặc đủ thiếu. Đang chọn dùng `dt-the-ngang-chon`. Số đo ở `ban-giao/art/ui-dien-thoai.md`, mục "Thẻ ngang". Mỗi màn khoảng 7 món nên lưới ô 56 để trống phần lớn, còn thẻ cho đọc tên mà không phải chạm. Kho giữ lưới ô vì nhiều món.
 - **Ô vật liệu** (Xưởng): ô 56, tối đa bốn ô hở 4, `dt-nhan` ghi "có/cần". Món thiếu có viền đỏ `#B3261E` 3 px và số đỏ. Đủ thì không viền. Chạm ô hiện tên món. Dưới hàng ô là dòng đỏ sẵn có, ví dụ "Thiếu 810 Tally, 4 Tấm thép nén".
 - Hộp hỏi chế phần thiếu giữ nguyên nội dung, khung `dt-khung-bat`, nút đồng ý ở đúng chỗ nút chính.
 - Lúc mở chọn sẵn món đầu. Kho trống, Shop không có hàng: một câu giữa lưới, cột việc ẩn, Đóng giữ chỗ.
@@ -241,6 +241,48 @@ Câu chính lấy dòng đầu tiên đúng, chỉ đọc dữ liệu sẵn có 
 Mảnh: không cần mảnh mới. Viền đỏ và làm mờ là CSS. Hình vật phẩm ở 96 px: Art Lead đã soi 6 món ở nét 2, dùng được, hơi mềm. Máy nét 3 chưa soi.
 
 Chưa thử trên máy. Rủi ro: ở 844 chữ trong thẻ Shop, Xưởng chỉ rộng khoảng 90 px, tên dài có thể bị cắt.
+
+### 3d. Cài đặt, Tạm dừng (GD-154)
+
+Thay dòng Tạm dừng ở bảng mục 3 và phần Cài đặt ở đoạn dưới bảng. Mục, giá trị, mặc định và thứ tự giữ nguyên như `cai-dat.mjs`, `tam-dung.mjs`. Máy tính giữ nguyên. Không cần mảnh mới.
+
+#### Cài đặt
+
+```
++--[ Cài đặt ]---------------------------+-------------+
+| Tỉ lệ khung hình      [‹] Tự động  [›] | tên mục     |
+| Chế độ màn hình       [‹] Cửa sổ   [›] | một câu     |
+| Độ sáng          [−] ====o==== [+] 100%| giải thích  |
+| Chất lượng hình       [‹] Tự động  [›] |             |
+| [Hình ảnh][Âm thanh][...][  Đóng  ]    |[VỀ MẶC ĐỊNH]|
++----------------------------------------+-------------+
+```
+
+| Phần | Luật | 962 x 325 | 844 x 390 |
+|---|---|---|---|
+| Khung, đầu màn, cột phải, Đóng | như Kho (mục 3c). Đóng thay Quay lại, về đúng chỗ đã mở | Đóng x 544, y 247 | x 411, y 307 |
+| Thẻ trang | bốn thẻ ở dải dưới như thẻ lọc của Kho, đang chọn `dt-the-chon`. Thay Q, E | mỗi thẻ khoảng 118 x 54 | khoảng 84 x 54, chữ hai dòng |
+| Hàng | `dt-khung-nap` cao 48, hở 2, tên mục cỡ 14 bên trái, điều khiển bên phải. Cuộn dọc, thanh 3 px | y 45 tới 243, thấy 4 hàng | y 45 tới 303, thấy 5 hàng |
+| Chọn một trong vài giá trị | `‹` và `›` là `dt-nut-vai-*` 48 x 48, giá trị ở giữa rộng 150. Chạm giá trị cũng sang giá trị kế | | |
+| Thanh kéo | `dt-tru-*`, `dt-cong-*` 48 x 48 hai đầu, mỗi lần một bước. Thanh giữa vùng chạm cao 48, núm 28, kéo ngang là chỉnh, kéo dọc là cuộn. Số % ở ngoài bên phải | thanh 150 | thanh 120 |
+| Cột phải | tên mục đang chọn, câu giải thích cỡ 14 (câu sẵn có). Đáy cột là "Về mặc định" (`dt-nut-vai-*` 240 x 54), thay phím R, áp cho mục đang chọn | | |
+| Đang kéo Độ sáng | khung và cột mờ còn 25% để thấy cảnh phía sau, hàng Độ sáng giữ rõ. Nhả tay thì hiện lại | | |
+
+- Trang Hình ảnh: Tỉ lệ khung hình, Chế độ màn hình đứng đầu, tiếp là Độ sáng, Chất lượng hình, Tốc độ khung hình, Cỡ chữ và nút (hai mục cuối phải cuộn ở 962).
+- Trang Điều khiển: trên màn chạm ẩn bảng phím. Chữ "Giữ phím", "Bấm phím" ghi là "Giữ nút", "Bấm nút".
+- Chế độ màn hình bị chặn thì hàng mờ, câu giải thích sẵn có ở cột phải.
+- Cỡ chữ và nút trên 100%: hàng được cao thêm, chấp nhận thấy ít hơn 4 hàng.
+
+#### Tạm dừng
+
+| Phần | Luật |
+|---|---|
+| Khung | `dt-khung-bat` 320 x 290 giữa màn, `dt-khung-nap` ghi "Tạm dừng", cảnh phía sau tối đi |
+| Nút | một cột, 260 x 54, hở 8: Tiếp tục (`dt-nut-thuong`), Sổ tay, Cài đặt, Về màn mở đầu (`dt-nut-vai-*`). Không cuộn |
+| Hỏi "Thoát chuyến?" | hộp hỏi như mục 3c, nút đồng ý không nằm chỗ nút Về màn mở đầu |
+| Phím | bỏ dòng phím |
+
+Chưa thử trên máy.
 
 ## 4. Chữ nhắc và dạy đầu game
 
