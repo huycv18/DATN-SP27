@@ -75,7 +75,10 @@ const vungNghi = (u, t, lech, nang = 0) => {
   const { nhip, nhipPhu, ra, ngang, cao } = NGHI.vung;
   const s = Math.sin((t * 2 * Math.PI) / nhip + lech - 0.9 * u); // ngọn trễ sau gốc
   const s2 = Math.sin((t * 2 * Math.PI) / nhipPhu + lech * 2 - 1.2 * u);
-  return [1.5 + ra * Math.sin(u * 1.4) * (1 - 0.45 * nang), (0.3 + ngang * (1 - 0.5 * nang) * s) * u * u + 0.4 * s2 * u, cao + 0.5 * Math.sin(Math.PI * u) * (1 + 0.3 * s2) + (2.4 * nang * u - 0.62) * u];
+  const nghi = [1.5 + ra * Math.sin(u * 1.4), (0.3 + ngang * s) * u * u + 0.4 * s2 * u, cao + 0.5 * Math.sin(Math.PI * u) * (1 + 0.3 * s2) - 0.62 * u];
+  if (!nang) return nghi;
+  const [d, n, h] = cong(QUAT.lui.dang, u);
+  return tron(nghi, [d + 0.35 * s2 * u * u, n + 0.8 * s * u * u, h + 0.3 * s * u * u], nang);
 };
 /** Các vòng lúc Quật: dựng như đuôi bọ cạp rồi dập từ gốc ra ngọn. thap: cuộn phẳng trên sàn vì có xúc tu căng chắn ngang. */
 export function vongQuat(T, D, t, lech, thap = false, nang = 0) {

@@ -74,7 +74,7 @@ export const QUAT = {
   gon: { tu: 1.17, toi: 1.35, bien: 0.15 }, // gợn ngang chạy ra ngọn lúc nằm sàn
   nay: { tu: 1.35, dai: 0.17, cao: 0.32 },
   ve: { tu: 1.45, dai: 0.6, tre: 0.35 }, // co về từng đốt: gốc trước, ngọn kéo lê sau 0,35 giây
-  lui: { tu: 2.2, lech: 88, cho: 1.6, dai: 1.8 }, // co ngắn rồi, từ T tu mới dạt sang hông thân, cách hướng camera lech độ, ngọn cong lên chực quật, giữ thêm cho giây nữa, rồi mới trôi về phía neo của nó trong dai giây
+  lui: { tu: 2.2, lech: 88, cho: 1.6, dai: 1.8, dang: [[1.5, 0, 1.0], [2.9, 0, 1.2], [4.0, 0, 2.2], [4.2, 0, 3.6], [3.4, 0, 4.6]] }, // co ngắn rồi, từ T tu mới dạt sang hông thân, cách hướng camera lech độ, ngọn cong lên chực quật, giữ thêm cho giây nữa, rồi mới trôi về phía neo của nó trong dai giây
 };
 
 /** Xúc tu đứt, giây tính từ lúc đứt. bien: biên độ quất, u. gam: đầu ngửa và há miệng, 0 tới 1. */
