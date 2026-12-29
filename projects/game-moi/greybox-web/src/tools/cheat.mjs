@@ -86,12 +86,12 @@ export function nhay(ctx, luu, mau, { roi, vao }) {
 // Mốc nhảy. mau: khóa trong cheat-mau.mjs. da: ván này đã qua mốc chưa.
 export const MOC_NHAY = [
   { mau: 'C1.1', ten: 'Tỉnh dậy', da: () => true },
-  { mau: 'C1.2', ten: 'Vào Cinder lần đầu', da: (g) => !!g.milestones['C1.2'] },
+  { mau: 'C1.2', ten: 'Sửa neo xong', da: (g) => !!g.milestones['C1.2'] },
+  { mau: 'C1.8', ten: 'Xong đơn đầu', da: (g) => !!g.milestones['C1.8'] },
   { mau: 'C1.4', ten: 'Cứu Ingrid xong', da: (g) => !!g.milestones['C1.4'] },
   { mau: 'C1.5', ten: 'Xưởng xong', da: (g) => !!g.milestones['C1.5'] },
   { mau: 'C1.6', ten: 'Cứu Linh xong', da: (g) => !!g.milestones['C1.6'] },
   { mau: 'C1.7', ten: 'Cảng xong', da: (g) => !!g.milestones['C1.7'] },
-  { mau: 'C1.8', ten: 'Xong đơn đầu', da: (g) => !!g.milestones['C1.8'] },
   { mau: 'mua van', ten: 'Ngay trước Scrapmaw', da: (g) => !!(g.milestones['C1.8'] && (g.storage.items['ENG-101'] || g.rooms.ENG1)) },
   { mau: 'hạ Scrapmaw', ten: 'Hạ Scrapmaw xong', da: (g) => !!g.flags.bossDown },
   { mau: 'C1.9', ten: 'Hết chương', da: (g) => !!g.milestones['C1.9'] },

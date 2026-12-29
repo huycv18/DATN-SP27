@@ -12,8 +12,8 @@ const RA = resolve(process.argv[2] ?? 'chuong-1');
 const SO = Number(process.argv[3] ?? 1);
 const TU = process.argv[4] && resolve(process.argv[4]);
 const NHOM = {
-  1: ['Ván mới', 'Sửa Khoang neo', 'Cứu Ingrid', 'Sửa Xưởng'],
-  2: ['Chế Bộ kích nguồn', 'Cứu Linh', 'Sửa Liên lạc', 'Sửa Cảng', 'Phiên bán đầu'],
+  1: ['Ván mới', 'Sửa Khoang neo', 'Phiên bán đầu', 'Cứu Ingrid', 'Sửa Xưởng'],
+  2: ['Chế Bộ kích nguồn', 'Cứu Linh', 'Sửa Liên lạc', 'Sửa Cảng'],
   3: ['Mua Thermal Cutter', 'Nâng cấp dùng Nước tinh khiết', 'Đủ tiền Van', 'Mua Van tiết lưu'],
   4: ['Hạ Scrapmaw', 'Hết chương'],
 }[SO];
@@ -287,6 +287,12 @@ try {
       await gomToi('sửa Khoang neo', 'RPR-KH04', "G.kiemSua(greybox.ctx,'KH04').ok");
       await sua('KH04'); await ghiMoc('Sửa Khoang neo');
     }],
+    ['Phiên bán đầu', async () => {
+    
+      ghi(`Tally trước phiên đầu: ${(await tt()).tally}`);
+      await ban('phiên bán đầu', [{ key: 'CGO-101', qty: 1 }]);
+      await ghiMoc('Phiên bán đầu');
+    }],
     ['Cứu Ingrid', async () => {
     
       for (let n = 0; n < 3 && !(await tt()).ms.includes('C1.4'); n++) await chuyen('cứu Ingrid', "NC.cuu('POD-INGRID')");
@@ -322,12 +328,6 @@ try {
     ['Sửa Cảng', async () => {
       await gomToi('sửa Cảng', 'RPR-KH07', "G.kiemSua(greybox.ctx,'KH07').ok");
       await sua('KH07'); await ghiMoc('Sửa Cảng');
-    }],
-    ['Phiên bán đầu', async () => {
-    
-      ghi(`Tally trước phiên đầu: ${(await tt()).tally}`);
-      await ban('phiên bán đầu', [{ key: 'CGO-101', qty: 1 }]);
-      await ghiMoc('Phiên bán đầu');
     }],
     ['Mua Thermal Cutter', async () => {
     

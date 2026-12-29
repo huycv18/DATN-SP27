@@ -138,6 +138,12 @@ async function choi(seed, diem, { tu = null, den = null, duLieu = DU_LIEU, gan =
     assert.ok(g.milestones['C1.2']);
     await moLai('C1.2');
   }
+  // Sửa neo là tối: đơn đầu bán ngay ở cảng tạm, trước khi đi cứu ai (GD-166).
+  if (!g.milestones['C1.8']) {
+    phien([{ key: 'CGO-101', qty: 1 }]);
+    assert.ok(g.milestones['C1.8']);
+    await moLai('C1.8');
+  }
   if (!g.milestones['C1.4']) {
     // Tắt trang giữa chuyến: bỏ chuyến, vẫn chơi tiếp được.
     if (!tu) {
@@ -166,11 +172,6 @@ async function choi(seed, diem, { tu = null, den = null, duLieu = DU_LIEU, gan =
     if (!g.rooms.KH07) toiKhiDu('RPR-KH07', () => game.sua(ctx, 'KH07'));
     assert.ok(g.milestones['C1.7']);
     await moLai('C1.7');
-  }
-  if (!g.milestones['C1.8']) {
-    phien([{ key: 'CGO-101', qty: 1 }]);
-    assert.ok(g.milestones['C1.8']);
-    await moLai('C1.8');
   }
 
   if (!g.rooms.ENG1 && !game.coTrongKho(ctx, 'ENG-101')) {
