@@ -11,9 +11,9 @@
   "src/am-thanh/nhac-a.mjs": "451ec3f45290f588",
   "src/am-thanh/nhac-may.mjs": "f9d95439da9a2d53",
   "src/am-thanh/nhac.mjs": "fd2dd59712d4d49c",
-  "src/core/camera.mjs": "9745223416dd8566",
+  "src/core/camera.mjs": "ee06764e0a0e27b4",
   "src/core/events.mjs": "8f9ff26f176047b7",
-  "src/core/gong-suc.mjs": "626d4bb263d979a8",
+  "src/core/gong-suc.mjs": "c391af06ed0bde30",
   "src/core/hang-cho.mjs": "0da0d8ba0dc9e38a",
   "src/core/index.mjs": "225da9ec2f7cbe66",
   "src/core/input.mjs": "a8a20efcb8fc049f",
@@ -24,7 +24,7 @@
   "src/core/rng.mjs": "dc8fdc558a0388d4",
   "src/core/tu-ha.mjs": "1ddeb9b79027f9b0",
   "src/core/tung-phan.mjs": "6248b25dd613fee5",
-  "src/core/world.mjs": "ded6d5ffa9458076",
+  "src/core/world.mjs": "8d7f7936b29484be",
   "src/creature/bang.mjs": "780604f40f4f24b0",
   "src/creature/behavior.mjs": "15df91758c04005b",
   "src/creature/boss.mjs": "6e414e5775eef91d",
@@ -191,7 +191,7 @@
   "am-thanh/bo-giong.json": "1cf87dfc342725b0",
   "am-thanh/bo-home.json": "9a75f7283996cc81",
   "am-thanh/bo-ngoai.json": "e15cf0621074e15c",
-  "du-lieu/greybox-map.json": "e8cc9203dc5f2bb3",
+  "du-lieu/greybox-map.json": "e68d3ab689212c1d",
   "du-lieu/map-dang-a.json": "99ae8df5ff460056",
   "du-lieu/chuong-1.json": "e4361f266ad82a38",
   "du-lieu/map-dang-a-ten.json": "e19b5912fac4de91",
@@ -480,7 +480,7 @@
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "4211bde46525a9f3",
-  "vo/ban-tin.json": "963c5bbe6e1aeee5",
+  "vo/ban-tin.json": "47d84b5e9a438e22",
   "index.html": "b8d2b0e9b70b8832"
  }
 }
