@@ -258,7 +258,7 @@ function moSoTay(ctx, ui) {
   } else {
     // Tờ Tikko vẽ xem lại được từ lúc giao đơn đầu (C1.8). Cứu Linh trước đơn đầu (bản lưu cũ) thì không có tờ này (cot-truyen.md, C1.10).
     const moc = Object.keys(g.milestones), coHinh = g.milestones['C1.8'] && !(g.milestones['C1.6'] && moc.indexOf('C1.6') < moc.indexOf('C1.8'));
-    const veTikko = { id: 've-tikko', ten: 'Hình vẽ của Tikko', hinh: 'ui/tranh/ve-tikko.webp', noi: g.milestones['C1.6'] ? ['Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi.'] : [] }; // câu ghi chú PROPOSED, chờ gd-story
+    const veTikko = { id: 've-tikko', ten: 'Hình vẽ của Tikko', hinh: 'ui/tranh/ve-tikko.webp', noi: g.milestones['C1.6'] ? ['Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.'] : [] };
     ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] }, ...(coHinh ? [veTikko] : []),
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];
   }
